@@ -36,7 +36,7 @@ function hooks() {
 function open() { GAME.phase = 'answer'; FR.lock(false); K.spots(true); hooks(); }
 async function tap(id) {
   if (GAME.phase !== 'answer') return;
-  if (id === 'ten') { GAME.phase = 'busy'; await K.fillTen(); await FR.say('A full tin is ten!'); open(); await FR.say('Now the ones. Tap the other tin.', { noRepeat: true }); return; }
+  if (id === 'ten') { GAME.phase = 'busy'; await K.fillTen(); await FR.say('A full tin is ten!'); open(); await FR.say('Now the ones. Tap the empty tin.', { noRepeat: true }); return; }
   if (id.startsWith('one')) { GAME.phase = 'busy'; await K.addOne(); open(); }
 }
 async function back() { NK.unlock(); if (GAME.phase !== 'answer') return; GAME.phase = 'busy'; await K.takeOne(); open(); }
@@ -44,18 +44,18 @@ async function check() {
   NK.unlock(); if (GAME.phase !== 'answer') return; GAME.phase = 'busy'; FR.lock(true); const k = R.n - 10, o = K.ones();
   if (K.tenFull() && o === k) { await FR.yes($('check'), FR.Word(R.n) + ' is ten and ' + FR.word(k) + '!'); const d = done; done = null; d(R.misses === 0); return; }
   FR.oops($('check')); R.misses++;
-  if (!K.tenFull()) await FR.say("Let's look. First a full ten. Tap the big tin.");
+  if (!K.tenFull()) await FR.say("Let's look. First a full ten. Tap the shining tin.");
   else { await FR.say("Let's look. " + FR.Word(R.n) + ' is ten and ' + FR.word(k) + '.'); await K.glowTen(); await FR.say('Ten.', { noRepeat: true });
     const ones = K.oneCakes(); await K.bumpAll(ones, i => FR.say(FR.Word(i + 1) + (i === ones.length - 1 ? '.' : ','), { noRepeat: true }));
-    await FR.say(o < k ? 'Put up ' + FR.word(k - o) + ' more.' : 'Take ' + FR.word(o - k) + ' back.'); }
+    await FR.say(o < k ? 'Put in ' + FR.word(k - o) + ' more.' : 'Take ' + FR.word(o - k) + ' back.'); }
   open();
 }
-const PLAN = [14, 12, 17, 15, 19, 13];
+const PLAN = [14, 11, 17, 16, 20, 18];
 function play(F, i) {
   return new Promise(async res => {
     const n = PLAN[i]; R = { n, misses: 0 }; done = res; GAME.phase = 'busy'; F.lock(true); K.show(0, 0);
     $('goal').innerHTML = numBig(n); await F.say('Build ' + F.word(n) + '.'); open();
-    await F.say(i === 0 ? 'First the ten. Tap the big tin.' : F.Word(n) + ' is ten and how many?', { repeat: 'A full tin, then the ones. Then check.' });
+    await F.say(i === 0 ? 'First the ten. Tap the shining tin.' : F.Word(n) + ' is ten and how many?', { repeat: 'A full tin, then the ones. Then check.' });
   });
 }
 function numBig(n) { const t = Math.floor(n / 10), o = n % 10; return '<span style="display:flex;height:100%;gap:2px">' + U5.num(t) + U5.num(o) + '</span>'; }

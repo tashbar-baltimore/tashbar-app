@@ -19,6 +19,9 @@
 .right .tf{ width:100%; } .tag{ font:900 clamp(20px,3vh,28px)/1 system-ui, sans-serif; color:#5A4A3A; }
 @media (max-width:760px), (max-aspect-ratio:4/5){ .stage{ grid-template-columns:1fr; grid-template-rows:auto auto; align-content:center; gap:18px; } .left .panel{ width:92vw; } .right .panel{ width:94vw !important; flex-direction:row; justify-content:center; } .right .tf{ width:48%; } }
 .right .panel{ width:min(38vw,360px); }
+#frames .tf:first-child .ctr{ background:radial-gradient(circle at 35% 30%,#FFC9DE,#FF5C9A 55%,#A8285F); }   /* the full ten is pink, the ones blue (like the muffin tins) */
+#frames .tf:last-child .ctr{ background:radial-gradient(circle at 35% 30%,#9BE0FF,#2F8FE8 55%,#123E8E); }
+.left .one .tracer{ width:100%; height:100%; }
 </style>
 </head>
 <body>
@@ -40,8 +43,8 @@
     for (var k = 0; k < pts.length; k += step) { hand.style.left = (pts[k][0] - 20) + 'px'; hand.style.top = (pts[k][1] - 8) + 'px'; await FR.wait(85); }
     await go; hand.style.transition = ''; FR.handHide();
   }
-  function newTracer(d, quiet) {
-    if (TR) TR.el.remove(); TR = U5.tracer(d); $('tp').appendChild(TR.el); if (quiet) return;
+  function newTracer(d, quiet, slot) {
+    if (TR) TR.el.remove(); TR = U5.tracer(d); $(slot || 'tp').appendChild(TR.el); if (quiet) return;
     TR.easy = R.easy; if (R.easy) TR.widen();
     TR.onOff = async function () {
       FR.oops($('tp')); R.misses++; GAME.phase = 'busy'; hooks();
@@ -49,12 +52,16 @@
       else { await FR.say("Let's look. Stay on the road. The green dot."); TR.rearm(); }
       GAME.phase = 'answer'; hooks();
     };
-    TR.onDone = async function () { GAME.phase = 'busy'; FR.lock(true); F2.glow(true); await FR.yes($('tp'), some(R.n)); F2.glow(false); var dd = done; done = null; if (dd) dd(R.misses === 0); };
+    TR.onDone = async function () { GAME.phase = 'busy'; FR.lock(true);
+      if (slot === 'one') {   /* the whole number: the 1 is written, now the ones */
+        TR = null; $('one').innerHTML = U5.num(1); NK.sound.pop(); var od = R.n % 10; newTracer(od); await FR.say('Now the ' + FR.word(od) + '.', { repeat: 'Trace the ' + FR.word(od) + '. Start at the green dot.' });
+        GAME.phase = 'answer'; FR.lock(false); hooks(); return; } F2.glow(true); await FR.yes($('tp'), some(R.n)); F2.glow(false); var dd = done; done = null; if (dd) dd(R.misses === 0); };
   }
   function play(F, n, opts) {
     return new Promise(async function (res) {
       var d = n === 20 ? 0 : n % 10; R = { n: n, misses: 0, easy: !!opts.easy }; show(n); newTracer(d); TR.lock(true); GAME.phase = 'busy'; F.lock(true);
-      if (n === 20) await F.say('Twenty is two tens. A two and a zero.'); else { await F.say(some(n)); await F.say('The one is the ten. Trace the ' + F.word(d) + '.', { repeat: 'Trace the ' + F.word(d) + '. Start at the green dot.' }); }
+      if (opts.whole) { $('one').innerHTML = ''; $('tp').innerHTML = ''; newTracer(1, false, 'one'); TR.lock(true); await F.say(some(n)); await F.say('Write it all! First the one, the ten.', { repeat: 'Trace the one. Start at the green dot.' }); }
+      else if (n === 20) await F.say('Twenty is two tens. A two and a zero.'); else { await F.say(some(n)); await F.say('The one is the ten. Trace the ' + F.word(d) + '.', { repeat: 'Trace the ' + F.word(d) + '. Start at the green dot.' }); }
       if (n === 20) await F.say('Trace the zero.', { repeat: 'Trace the zero. Start at the green dot.' });
       done = function (first) { easyNext = R.misses >= 2; res(first); }; GAME.phase = 'answer'; F.lock(false); TR.lock(false); hooks();
     });
@@ -71,7 +78,7 @@
       R = { n: 13, misses: 0 }; show(13); await F.say('Thirteen is ten and three. Watch me.'); await F.say('The one is the ten. I trace the three.');
       await showMe(3, 1800); await F.yes($('tp'), 'Ten and three, thirteen!');
     },
-    round: function (F, i) { var n = [14, 12, 16, 18, 15, 20][i], e = easyNext; easyNext = false; return play(F, n, { easy: e }); }
+    round: function (F, i) { var n = [14, 12, 16, 18, 15, 20][i], e = easyNext; easyNext = false; return play(F, n, { easy: e, whole: i === 3 || i === 4 }); }   /* rounds 4 and 5: he writes the whole number */
   });
 })();
 </script>

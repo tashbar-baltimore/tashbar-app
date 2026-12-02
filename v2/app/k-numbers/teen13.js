@@ -112,7 +112,7 @@ export function mount(host, opt) {
     /* tap spots: the ten tin (one tap fills it), and each cup of the ones tin (empty: add; full: take back) */
     spots(on) { unspot('ten'); for (let i = 0; i < 10; i++) unspot('one' + i); if (!on) return;
       if (!api.tenFull()) { spot('ten', TEN.g, { cls: 'side hint', r: narrow ? 0.85 : 1.8, y: 0.2, min: 100 }); return; }   /* first only the ten can be tapped */
-      ONES.cups.forEach((c, i) => spot('one' + i, c.anchor, { cls: 'cupspot', r: 0.33, y: 0.3, min: 52 })); },
+      ONES.cups.forEach((c, i) => { if (!c.cake) spot('one' + i, c.anchor, { cls: 'cupspot', r: 0.33, y: 0.3, min: 52 }); }); },   /* rings only on empty cups */
     async fillTen() { if (api.tenFull()) return; unspot('ten'); NK.sound.pop();
       for (let i = 0; i < 10; i++) { const c = TEN.cups[i]; if (c.cake) continue; c.cake = cupcake(false); c.anchor.add(c.cake); const k = c.cake; tween(300, e => { k.position.y = (1 - e) * 1.2; }); await new Promise(r => setTimeout(r, T(60))); }
       await new Promise(r => setTimeout(r, T(300))); },
@@ -121,7 +121,7 @@ export function mount(host, opt) {
       await tween(300, e => { k.position.y = (1 - e) * 1.2; }); return true; },
     async takeOne() { let i = -1; ONES.cups.forEach((c, j) => { if (c.cake) i = j; }); if (i < 0) return false; const c = ONES.cups[i], k = c.cake; c.cake = null; await tween(260, e => { k.position.y = e * 1.2; k.scale.setScalar(1 - e); }); c.anchor.remove(k); return true; },
     /* pencils (Bundle it) */
-    pencilMode(on) { TEN.g.visible = ONES.g.visible = !on; pcup.visible = on; api.spots(false); if (!on) { pencils.concat(bundled).forEach(p => p.parent && p.parent.remove(p)); pencils = []; bundled = []; } },
+    pencilMode(on) { TEN.g.visible = ONES.g.visible = !on; pcup.visible = on; if (kids[0]) kids[0].m.visible = !(on && narrow);   /* on a phone the cup would cut the first boy off */ api.spots(false); if (!on) { pencils.concat(bundled).forEach(p => p.parent && p.parent.remove(p)); pencils = []; bundled = []; } },
     setPencils(n) { api.pencilMode(true); pencils.concat(bundled).forEach(p => p.parent && p.parent.remove(p)); pencils = []; bundled = []; ribbon.visible = false;
       for (let j = 0; j < n; j++) { const p = pencil(j); p.rotation.x = -Math.PI / 2; if (narrow) { p.rotation.z = -Math.PI / 2; p.scale.setScalar(0.75); } p.position.copy(loosePos(j, n)); p.userData.id = 'pc' + j; scene.add(p); pencils.push(p); } },
     pencilSpots(on) { for (let j = 0; j < 20; j++) unspot('pc' + j); if (on) pencils.forEach(p => spot(p.userData.id, p, { r: 0.22, y: 0.1, min: 52 })); },

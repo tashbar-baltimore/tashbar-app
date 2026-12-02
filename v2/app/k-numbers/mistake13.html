@@ -40,12 +40,12 @@ function finish() { const d = done; done = null; d(R.misses === 0); }
 async function fixedIf(el) { const k = R.n - 10; if (K.ones() !== k) return open(); K.spots(false); await FR.yes(el, 'Fixed! ' + FR.Word(R.n) + ' is ten and ' + FR.word(k) + '.'); finish(); }
 async function tap(id, el) {
   if (GAME.phase !== 'answer' || !id.startsWith('one')) return;
-  if (K.ones() >= R.n - 10) { GAME.phase = 'busy'; FR.oops(el); await FR.say('That is too many. Look at the number.'); return open(); }
+  if (K.ones() >= R.n - 10) { GAME.phase = 'busy'; FR.oops(el); await FR.say(K.ones() === R.n - 10 ? 'Look. Yossi is right. Tap thumbs up.' : 'That is too many. Look at the number.'); return open(); }
   GAME.phase = 'busy'; await K.addOne(); fixedIf(el);
 }
 async function back() {
   NK.unlock(); if (GAME.phase !== 'answer') return;
-  if (K.ones() <= R.n - 10) { GAME.phase = 'busy'; FR.oops($('back')); await FR.say('Look. We need more ones, not less.'); return open(); }
+  if (K.ones() <= R.n - 10) { GAME.phase = 'busy'; FR.oops($('back')); await FR.say(K.ones() === R.n - 10 ? 'Look. Yossi is right. Tap thumbs up.' : 'Look. We need more ones, not fewer.'); return open(); }
   GAME.phase = 'busy'; await K.takeOne(); fixedIf($('back'));
 }
 async function ok() {
@@ -57,13 +57,13 @@ async function ok() {
   await FR.say(o < k ? 'Only ' + FR.word(o) + '. Put in ' + FR.word(k - o) + ' more.' : FR.Word(o) + ' is too many. Take ' + FR.word(o - k) + ' back.');
   open();
 }
-/* [number, ones Yossi put in]: one too few, right, one too many, the "1" mistake (fourteen read as one), right, one too few */
-const PLAN = [[16, 5], [13, 3], [17, 8], [14, 1], [18, 8], [12, 1]];
+/* [number, ones Yossi put in]: one too few, right, one too many, the "1" mistake (fourteen read as one), right, two too few */
+const PLAN = [[16, 5], [13, 3], [17, 8], [14, 1], [18, 8], [19, 7]];
 function play(F, i) {
   return new Promise(async res => {
     const [n, o] = PLAN[i]; R = { n, misses: 0 }; done = res; GAME.phase = 'busy'; F.lock(true); K.show(10, o); $('goal').innerHTML = numBig(n);
     await F.say('Yossi built ' + F.word(n) + '.'); open();
-    await F.say(i === 0 ? 'Count his ones. Fix it, or thumbs up.' : 'Is Yossi right? Count the ones.', { repeat: 'Tap a cup to add one. Minus takes one back. Or thumbs up.' });
+    await F.say(i === 0 ? 'Count his ones. Fix it, or thumbs up.' : 'Is Yossi right? Count the blue ones.', { repeat: 'Tap to add one. Minus takes one back. Or thumbs up.' });
   });
 }
 FR.game({
@@ -81,7 +81,7 @@ FR.game({
     await F.handTo($('ok')); await F.handTap(); F.handHide(); await F.say('Thumbs up!');
   },
   round: (F, i) => play(F, i),
-  endSay: s => s >= 2 ? 'Yossi says thank you! You fixed every one.' : 'Good checking! Let\'s play once more.'
+  endSay: s => s >= 2 ? 'Great checking! Yossi says thank you.' : 'Good checking! Let\'s play once more.'
 });
 </script>
 </body>

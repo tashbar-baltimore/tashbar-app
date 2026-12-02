@@ -43,7 +43,7 @@ async function tap(id) {
 }
 async function check() {
   NK.unlock(); if (GAME.phase !== 'answer' || R.step !== 'show') return; GAME.phase = 'busy'; FR.lock(true); H.lock(true); const k = R.n - 10;
-  if (H.count() === k) { await FR.yes($('check'), 'Ten and ' + FR.word(k) + ', ' + FR.word(R.n) + '!'); const d = done; done = null; d(R.misses === 0); return; }
+  if (H.count() === k) { $('cnt').innerHTML = '<span style="display:flex;height:100%;gap:2px">' + U5.num(1) + U5.num(k) + '</span>'; await FR.yes($('check'), 'Ten and ' + FR.word(k) + ', ' + FR.word(R.n) + '!'); const d = done; done = null; d(R.misses === 0); return; }
   FR.oops($('check')); R.misses++; await FR.say("Let's look. Count the loose pencils.");
   const l = K.loose(); await K.bumpAll(l, i => FR.say(FR.Word(i + 1) + (i === l.length - 1 ? '.' : ','), { noRepeat: true })); H.set(0); await FR.say('Show me again.'); open();
 }
@@ -51,7 +51,12 @@ const PLAN = [13, 16, 11, 18, 14, 17];
 function play(F, i) {
   return new Promise(async res => {
     const n = PLAN[i]; R = { n, step: 'bundle', misses: 0 }; done = res; GAME.phase = 'busy'; F.lock(true); H.set(0); H.lock(true); $('hh').hidden = $('check').hidden = true; requestAnimationFrame(() => K.fit());
-    K.setPencils(n); cnt(0); await F.say(i === 0 ? 'Pencils! Put ten in the cup.' : F.pick(['More pencils! Make a ten.', 'Put ten in the cup.'])); K.pencilSpots(true); open();
+    K.setPencils(n); cnt(0);
+    if (i >= 2) {   /* from round 3 the ten is made for him: he only finds the loose ones */
+      await F.say(F.pick(['Watch. Ten go in the cup.', 'Ten go in the cup. Watch.'])); while (K.bundledCount() < 10) await K.bundleOne(K.loose()[0].userData.id); cnt(10);
+      R.step = 'show'; $('hh').hidden = $('check').hidden = false; requestAnimationFrame(() => K.fit()); open();
+      await F.say('One ten! How many are loose? Show me.', { repeat: 'Count the pencils on the table. Show me.' }); return; }
+    await F.say(i === 0 ? 'Pencils! Put ten in the cup.' : F.pick(['More pencils! Make a ten.', 'Put ten in the cup.'])); K.pencilSpots(true); open();
     await F.say('Tap one pencil at a time. Count!', { repeat: 'Tap a pencil. It goes in the cup.' });
   });
 }
