@@ -2,11 +2,13 @@
 
 **For the next one to two weeks (from 2026-12-02), every builder session runs the master prompt below** (HoS 2026-12-02: "I really want this job to be the focus now of all the builders from for the next week or two"). The New Lessons prompt (`docs/lesson-redesign/PROMPTS.md`) waits until the sprint ends, except to finish a batch a session already started. The plan behind it: `docs/GAME-PLAN.md`. The work board: `docs/games/BOARD.md`. The shared core: `docs/games/CORE-API.md`.
 
-## Master prompt (Games Sprint, version 1.1, HoS 2026-12-02)
+**To start a builder, paste the short starter in `docs/games/START.md`** (it points here, so the newest version always wins).
+
+## Master prompt (Games Sprint, version 1.2, HoS 2026-12-02)
 
 ```
-TASHBAR LEARNING: THE GAMES SPRINT MASTER PROMPT, version 1.1 (HoS 2026-12-02)
-Paste this whole prompt, unchanged, into a fresh Claude session with tashbar-baltimore/tashbar-app selected. Run 6 to 8 accounts at a time, started a little apart.
+TASHBAR LEARNING: THE GAMES SPRINT MASTER PROMPT, version 1.2 (HoS 2026-12-02)
+Paste this whole prompt (or the short starter in docs/games/START.md), unchanged, into a fresh Claude session with tashbar-baltimore/tashbar-app selected. Start sessions a few at a time, a little apart, on the accounts the school already has (HoS 2026-12-02: "don't make 6 different accounts ... don't kill all the energy, all the credits in one shot ... others can pick up the work").
 ART: picture and model orders go by email to the HoS's image account: (the HoS's own copy has the address here; never write it in the repository, which is public). Finished art comes back to the Google Drive folder "Tashbar Art Inbox" (https://drive.google.com/drive/folders/1LnxEEeQjSyH_akldye9PqOqn3DpsOq6W).
 NEWEST VERSION WINS: at every wake-up, read docs/games/PROMPTS.md on a fresh origin/main. If its master prompt is newer than this one, follow it instead (the ART line above still holds).
 
@@ -73,7 +75,8 @@ PULL REQUEST: "Games <row>: ...", opened only when finished, reviewed and played
 TESTS: every game adds its checks to tests/lib/games.js (or its own tests/lib file, registered in tests/run.js): every item kind's answers are correct; a simulated boy reaches the answers-per-minute floor; the server pays exactly the rules in section 4 and never more than the cap; no page errors; the flat version works. Never weaken, skip or quarantine a test.
 AFTER IT OPENS, YOU OWN IT UNTIL IT IS LIVE: if its test fails or it gets the label "clash", merge origin/main into it and fix it before any new work (never rebase, never force-push).
 WAKE YOURSELF: schedule a check-in into THIS session every 90 minutes while you have an open pull request, otherwise every 3 hours ("Carry on where you stopped by the newest master prompt in docs/games/PROMPTS.md on origin/main. If nothing is left, say so in one line."). Nothing left on the board: take a seat, or say so in one line and stop.
-SAVE CREDITS: at most 2 helper agents at a time; model "sonnet" for chores (merges, running tests, catalog rows, emails). Read the reading list (CLAUDE.md, CONTRIBUTING.md, this prompt, docs/GAME-PLAN.md, docs/games/CORE-API.md, docs/WORLD.md) once per session; at a wake-up read only what changed.
+PACE YOURSELF (HoS 2026-12-02: "don't kill all the energy, all the credits in one shot"): one game at a time; at most 1 helper agent at a time, and model "sonnet" for every chore (merges, running tests, catalog rows, emails, screenshots); never run the whole test kit locally (GitHub runs it); no polling loops: wake on GitHub events and the scheduled check-ins only. Read the reading list (CLAUDE.md, CONTRIBUTING.md, this prompt, docs/GAME-PLAN.md, docs/games/CORE-API.md, docs/WORLD.md) once per session; at a wake-up read only what changed.
+OTHERS CAN PICK UP YOUR WORK: push your work branch and HANDOFF.md (done, next, problems, how to run your game's checks) at least every 30 minutes and before you stop for any reason, including when your credits run low. Anyone may then take over your row after 90 quiet minutes (STALE above) and carry on from your branch.
 Every commit ends with your Claude-Session line. When a pull request goes live, add a one-line CHANGE note to the Drive HQ LOG (folder 1NOL4XyWQgf5wm60gGNbmVG6ujY6RBIGS) if you can reach Drive.
 
 8. SEATS (take the first free one, top to bottom; lock it with claude/seat-game-<seat>)
