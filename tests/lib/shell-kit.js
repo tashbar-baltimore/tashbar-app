@@ -7,6 +7,11 @@
    Restores the page afterwards. */
 module.exports.page = async function (pg) {
   const fails = [], oks = [];
+  /* DELETED, NOT HIDDEN (HoS 2026-12-02: "delete all the old cycles, all the old ideas ... so that they don't keep on popping up"): none of
+     the old boxes or old ideas may come back into the boys' code */
+  { const fs = require('fs'), gone = /function (welcome|vHub|journeyHTML|p3Full|p3LevelUp|p3QuestParty|p3Mystery|p3Replay|p3Shabbos|p3Quest|breakCard|tlFindLevel|guideTag|morning)\(/;
+    ['Guides', 'TalkRebbe', 'DailyPath', 'PathfinderGo'].forEach(f => { if (fs.existsSync('src/' + f + '.html')) fails.push('new shell kit: the deleted old file src/' + f + '.html is back'); });
+    fs.readdirSync('src').filter(f => /\.html$/.test(f)).forEach(f => { const m = gone.exec(fs.readFileSync('src/' + f, 'utf8')); if (m) fails.push('new shell kit: the deleted old box or idea "' + m[1] + '" is back in src/' + f); }); }
   /* every shell file's styling has its own name (2026-12-02: ShProfile and ShPlaces both used "shp-css", so whichever page opened second had no styling at all) */
   { const fs = require('fs'), seen = {};
     fs.readdirSync('src').filter(f => /^(Sh[A-Za-z]*|ShellKit|ChumashPage|Portal[A-Za-z]*)\.html$/.test(f)).forEach(f => { const t = fs.readFileSync('src/' + f, 'utf8'), re = /s\.id='([a-z0-9-]+-css)'/g; let m; const mine = new Set();

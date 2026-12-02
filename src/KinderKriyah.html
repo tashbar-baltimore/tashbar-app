@@ -116,9 +116,8 @@ window.addEventListener('message',e=>{ try{ const d=e.data; if(!d||typeof d!=='o
     if(JSON.stringify(kq).length>12000) delete kq.played;
     if(JSON.stringify(kq).length>12000) return;
     A.st.kq=kq; clearTimeout(kT); kT=setTimeout(()=>{ try{ if(typeof saveStudent==='function') saveStudent(A.st); }catch(x){} },4000); }
-  else if(d.type==='talkToRebbe'){ close(true); if(typeof window.tlTalkRebbe!=='function') return; window.tlTalkRebbe();
-    const lesson=String(d.lesson||'').replace(/[^A-Za-z0-9 _-]/g,'').slice(0,40);
-    setTimeout(()=>{ try{ const ta=document.getElementById('tr-text'); if(ta&&!ta.value){ ta.value='I need help with a Kodesh Quest lesson'+(lesson?' ('+lesson+')':'')+'. '; ta.dispatchEvent(new Event('input')); ta.focus(); } }catch(x){} },60); }
+  else if(d.type==='talkToRebbe'){ close(true); const lesson=String(d.lesson||'').replace(/[^A-Za-z0-9 _-]/g,'').slice(0,40);
+    if(window.SHP) SHP.talk('I need help with a Kodesh Quest lesson'+(lesson?' ('+lesson+')':'')+'. '); }   /* the new Talk to my Rebbe page (the old box is deleted) */
 }catch(err){ console.error('Kodesh Quest progress',err); } });
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-kk]'); if(!b) return; const k=b.dataset.kk;
  if(k==='open') open(); else if(k==='all') open({kodesh:true}); else if(k==='land'){ e.preventDefault(); e.stopPropagation(); open({land:b.dataset.land,band:b.dataset.band}); } else close(); },true);
