@@ -384,7 +384,7 @@ if(typeof window.GM_PLAY!=='function') window.GM_PLAY=function(id){
  let c=''; try{ c=typeof WORLD!=='undefined'?(WORLD[pre]?pre:WORLD[alt]?alt:''):''; }catch(e){}
  const have=(typeof BANK_ALL!=='undefined'&&BANK_ALL[id])||(typeof GEN!=='undefined'&&GEN[id]);
  if(c&&have&&typeof startMission==='function') return startMission(c,id,'skill');
- try{ if(window.GM&&typeof GM.sync==='function'){ GM.tab='lib'; GM.sig=''; GM.sync(); } }catch(e){} };
+ try{ if(typeof toast==='function') toast('That lesson is not ready yet.'); }catch(e){} };   /* one door: never the old All my lessons page */
 
 /* ========== THE TWO PLACES ========== */
 K.place({id:'work',name:'My work',world:'k',icon:'ycw-ic-work',scene:'ycw-k-study',order:1,
