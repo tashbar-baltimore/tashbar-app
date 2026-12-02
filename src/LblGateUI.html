@@ -21,7 +21,8 @@
  function done(){ return store(doneKey())||[]; }
  function week(){ var p=plan(); if(!p) return 0; var n=0, d=new Date(); for(var i=0;i<7;i++){ var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()-i); if(i>0&&x.getDay()===6) break; var k='lg-done-'+p.sid+'-'+x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate(); n+=(store(k)||[]).length; if(x.getDay()===0) break; } return n; }
  function say(t){ try{ if(window.TLWorld) TLWorld.say(null,t); }catch(e){} }
- function msg(t){ var o=document.getElementById('lg-msg'); if(o) o.remove(); o=document.createElement('div'); o.id='lg-msg';
+ function msg(t){ if(window.SHK&&SHK.on&&SHK.on()&&SHK.pop&&window.TLK){ SHK.pop({id:'lg-msg',world:'k',title:'Not yet',icon:'🔒',body:'<p style="font-size:20px">'+t+'</p><div style="text-align:center">'+TLK.main('OK','data-shk="x"')+'</div>'}); say(t.replace(/<[^>]+>/g,'')); return; }   /* the new look (2026-12-02: no old boxes) */
+  var o=document.getElementById('lg-msg'); if(o) o.remove(); o=document.createElement('div'); o.id='lg-msg';
   o.innerHTML='<div class="box" role="alertdialog"><div>'+t+'</div><button class="w-btn" type="button">OK</button></div>'; document.body.appendChild(o);
   o.querySelector('button').onclick=function(){ o.remove(); }; say(t.replace(/<[^>]+>/g,'')); }
  function blocked(){ msg((window.TLWorld&&TLWorld.world==='navigators')?'This lesson is not part of your plan yet. Your teachers will open it when you are ready.':'That one opens later. Let’s do today’s lessons!'); }

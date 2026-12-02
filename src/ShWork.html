@@ -14,7 +14,7 @@
    Nothing is drawn by script at rest: movement is CSS only. Grade 2 and up only (SHK.on()). No double slash in this file. */
 (function(){
 if(!window.SHK||window.SHW) return;
-const K=window.SHK, W=window.SHW={tdl:{},desk:null,deskAt:0,pfd:{},goal:null,goalAt:0,steps:{},shown:{},say:false};
+const K=window.SHK, W=window.SHW={tdl:{},desk:null,deskAt:0,goal:null,goalAt:0,steps:{},shown:{},say:false};
 const E=K.esc, L=()=>window.TLK;
 const WORLDS={MATH:['🧮','Math'],READ:['📖','Reading'],LANG:['✍️','Writing'],SCI:['🔬','Science'],SOC:['🌍','Social Studies'],COMP:['💻','Computing'],HEB:['🔤','Lashon Hakodesh'],ELEC:['🛠️','Electives'],VOC:['🧰','Trades'],LIFE:['💰','Life & Money'],
  'K:KRI':['🔤','Kriyah'],'K:CHU':['📜','Chumash'],'K:RAS':['✒️','Rashi'],'K:MSH':['📚','Mishnayos'],'K:GEM':['🏛️','Gemara']};
@@ -60,7 +60,6 @@ function tdlData(){ const s=sid(), mine=W.tdl[s], old=window.TL_TDL;
  if(old&&old.by&&Object.prototype.hasOwnProperty.call(old.by,s)){ const oa=(old.asked&&old.asked[s])||0; if(!mine||oa>mine.at) return old.by[s]; }
  return mine?mine.d:null; }
 function desk(){ const s=st(); if(W.desk&&s&&W.desk.sid===s.id) return W.desk; const d=window.TL_DESK; return d&&s&&d.sid===s.id?d:null; }
-function pfdData(){ const s=sid(), o=window.TLPFD; return (o&&o.by&&o.by[s])||W.pfd[s]||null; }
 
 /* ---------- TODAY: his list (Grade 2 up, from the server) or the 3 rounds ---------- */
 const SUBJ=id=>{ const p=(/^([A-Z]+)\./.exec(String(id||''))||[])[1]||''; return p==='READ'?'READ':(p==='LANG'||p==='WRIT')?'LANG':p==='MATH'?'MATH':(p==='LK'||p==='HEB')?'KODESH':(p==='SCI'||p==='SS')?'KNOW':''; };
@@ -115,9 +114,8 @@ function refreshMap(){ const s=sid(); if(!s) return; const n=steps(); if(!(s in 
  K.call('kmMyMap').then(r=>{ if(r&&r.sid===s&&sid()===s){ window.TL_MAP=r; redraw(); } }).catch(()=>{}); }
 /* after a save: his list's count from the server and Today's path (only when the older add-ons that did this are gone, so nothing is asked twice) */
 try{ if(typeof saveStudent==='function'&&!W._ss){ W._ss=saveStudent; saveStudent=function(s0,cb){ return W._ss.call(this,s0,function(r){
-  try{ if(s0&&s0.id&&String(s0.id)===sid()){ if(!window.TL_TDL) askList().then(redraw); if(!window.TL_PFD&&r&&r.pfd){ W.pfd[s0.id]=r.pfd; if(r.pfd.moments&&r.pfd.moments.length) climb(r.pfd.moments); } } }catch(e){ console.error('ShWork save',e); }
+  try{ if(s0&&s0.id&&String(s0.id)===sid()){ if(!window.TL_TDL) askList().then(redraw); } }catch(e){ console.error('ShWork save',e); }
   if(cb) return cb.apply(this,arguments); }); }; } }catch(e){}
-try{ if(typeof loadStudent==='function'&&!W._ls){ W._ls=loadStudent; loadStudent=function(r){ const s0=W._ls.apply(this,arguments); try{ if(r&&r.id&&!window.TL_PFD){ if(r.pfd) W.pfd[r.id]=r.pfd; else delete W.pfd[r.id]; } }catch(e){} return s0; }; } }catch(e){}
 
 /* ---------- the look ---------- */
 function css(){ if(document.getElementById('shw-css')) return; const s=document.createElement('style'); s.id='shw-css'; s.textContent=`
@@ -237,9 +235,6 @@ function bigShout(){ const d=desk(), s0=st(); if(!d||!s0||K.open.length||!docume
 function seen(s,thanks){ s.seen=true; if(thanks) s.thanked=true; try{ const o=typeof window.tlRP==='function'&&window.tlRP(), x=o&&(o.shouts||[]).find(y=>y.id===s.id); if(x){ x.seen=true; if(thanks) x.thanked=true; } }catch(e){} K.call('sgShoutSeen',[s.id],!!thanks).catch(()=>{});
  if(s.kind==='torah'&&window.tlOH) setTimeout(()=>{ try{ window.tlOH.torah(s.by); }catch(e){} },350);
  if(K.open.indexOf('shw-rebbe')>=0) K.body('shw-rebbe',`<div class="shw-wrap">${rebbeHTML()||'<p>Nothing new.</p>'}</div>`); }
-/* the climb moment from Today's path (only when the older add-on that showed it is gone) */
-function climb(list){ const m=(list||[])[0]; if(!m||!K.on()) return; const up=m.kind==='up';
- K.pop({id:'shw-climb',world:'k',title:up?'Level up!':"Let's build this step",icon:up?'⛰️':'🧱',body:`<p style="font-size:19px">${up?'You climbed higher in <b>'+E(m.name)+'</b>. New stops are on your path.':'In <b>'+E(m.name)+'</b> we will make this step strong first. You’ve got this!'}</p><div class="shw-act">${L().main(up?'Next':'Start','data-shw="climbok"')}</div>`}); }
 
 /* ========== THE TRAIL (his map) ========== */
 function curWorld(ws){ const p=pick(ws); return ws.find(w=>w.k===W.world)||p; }
@@ -386,7 +381,7 @@ document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.tar
  if(a==='item'){ const it=W.panel&&W.panel.items[Number(b.getAttribute('data-i'))]; if(it&&it.run) it.run(); return; }
  if(a==='thanks'){ const d=desk(), s=d&&(d.shouts||[]).find(x=>x.id===id); if(!s||s.thanked) return; seen(s,true); return; }
  if(a==='shoutok'){ if(W.thank) W.thank(); return; }
- if(a==='climbok'){ K.close('shw-climb','x'); return; }
+
 });
 })();
 </script>

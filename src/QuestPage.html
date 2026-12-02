@@ -1771,11 +1771,7 @@ function tlAdvance(st){ if(!st||!st.place) return; let moved=false;
 Object.keys(st.place).forEach(c=>{ const P=tlPath(st,c); if(!P) return; const win=tlWindow(st,c);
 if(st.boss[c]&&win.length&&win.every(id=>mastered(st,id))){ const i=P.indexOf(win[win.length-1])+1; if(i<P.length){ st.win[c]={stamp:st.place[c].stamp,start:P[i]}; st.boss[c]=false; st.builds=(st.builds||0)+1; moved=true; } } });
 if(moved){ saveStudent(st); toast('The road ahead is open! Your next skills are ready.'); } }
-function tlFindLevelCard(st){ if(!st||(st.place&&st.place.MATH)||!window.TL_LEVEL_CHECK_ON) return '';   /* HoS 2026-12-01: no level check */
-return `<div class="tlfind"><span class="tli" aria-hidden="true">\u{1F9ED}</span><div class="tlt"><b>Find your math level</b><small>A quick check of a few questions. Then your own math lineup is ready.</small></div><button class="btn big" type="button" onclick="tlFindLevel()">Start</button></div>`; }
-function tlFindLevel(){ try{ sessionStorage.setItem('tl-check',JSON.stringify({token:SRV.token,at:Date.now()})); }catch(e){}
-run('msAppUrl').then(u=>{ overlay(`<div class="oe">\u{1F9ED}</div><h2>Find your math level</h2><p>A few questions to find where your math path starts.</p><a class="btn go big" target="_top" href="${esc(u+'?pl=1&check=1')}">Open the check</a>`); })
-.catch(()=>toast('Could not open the check. Try again.')); }
+function tlFindLevelCard(st){ return ''; }   /* the start of the level-panel chain (packs add their panels to it; SHK.subjects reads them). The old "Find your math level" card and its check are DELETED (2026-12-02). */
 document.head.insertAdjacentHTML('beforeend','<style>.tlpic{font-size:clamp(28px,6vw,44px);line-height:1.35;letter-spacing:4px;text-align:center;margin:6px 0 14px;white-space:pre-wrap}.tlfind{display:flex;align-items:center;gap:14px;background:#fff8e1;border:2px solid #e3b341;border-radius:18px;padding:14px 18px;margin:0 0 14px}.tlfind .tli{font-size:40px}.tlfind .tlt{flex:1}.tlfind b{display:block;font-size:19px}.tlfind small{color:#5d6779}</style>');
 </script>
 <script>
@@ -1903,45 +1899,6 @@ function award(st,key,list){ if(!st.badges.includes(key)){ st.badges.push(key); 
 /* ===== Journey Map + Boss Challenge (upgrade Phase 2, v22) ===== */
 const LANDS=[{"n":"The Village","e":"🏘️","c1":"#FEF3C7","c2":"#BBF7D0"},{"n":"Green Meadows","e":"🌾","c1":"#ECFCCB","c2":"#BEF264"},{"n":"Tall Forest","e":"🌲","c1":"#DCFCE7","c2":"#86EFAC"},{"n":"River Crossing","e":"🌉","c1":"#E0F2FE","c2":"#7DD3FC"},{"n":"Rolling Hills","e":"⛰️","c1":"#F7FEE7","c2":"#A3E635"},{"n":"Red Canyon","e":"🏜️","c1":"#FFEDD5","c2":"#FDBA74"},{"n":"Cactus Desert","e":"🌵","c1":"#FEF9C3","c2":"#FDE68A"},{"n":"Snowy Pass","e":"❄️","c1":"#F0F9FF","c2":"#CBD5E1"},{"n":"The Summit","e":"🏔️","c1":"#EEF2FF","c2":"#A5B4FC"}];
 function skLevel(id){ const m=String(id||'').match(/\.L(\d+)\./); const n=m?+m[1]:1; return Math.max(1,Math.min(9,n)); }
-function jPath(st,c){ return c==='VOC'?WEEK.VOC.slice():(tlPath(st,c)||WEEK[c][st.ranges[c]]||[]); }
-function jPos(st,c){ const P=jPath(st,c); const nx=nextFor(st,c); let i=nx?P.indexOf(nx):-1; if(i<0) i=P.findIndex(id=>!mastered(st,id)); return {P,i,nx}; }
-function jLandLabel(st,c){ const {P,i}=jPos(st,c); if(!P.length) return ''; const lv=skLevel(i>=0?P[i]:P[P.length-1]); return 'Level '+lv+' · '+LANDS[lv-1].n; }
-function jRow(st,c){
- const {P,i,nx}=jPos(st,c); if(!P.length) return '';
- const voc=c==='VOC', allDone=i<0;
- const win=voc?[]:coreList(st,c), wEnd=win[win.length-1], won=!voc&&!!st.boss[c], ready=!voc&&bossReady(st,c)&&!won;
- const cur=ready?wEnd:(allDone?P[P.length-1]:P[i]), lv=voc?0:skLevel(cur);
- const land=voc?{n:'Trades Workshop',e:'🔨',c1:'#FFF7ED',c2:'#FED7AA'}:LANDS[lv-1];
- const all=P.map((id,k)=>({id,k})).filter(s=>voc||skLevel(s.id)===lv);
- const doneN=all.filter(s=>mastered(st,s.id)).length;
- const here=all.findIndex(s=>s.id===cur); let a=0;
- if(all.length>7) a=Math.max(0,Math.min(all.length-7,(here<0?all.length:here)-2));
- const shown=all.slice(a,a+7), more0=a, more1=all.length-a-shown.length;
- const items=[]; shown.forEach(s=>{ items.push({t:'s',id:s.id,k:s.k}); if(!voc&&s.id===wEnd) items.push({t:'b'}); });
- const W=640,H=140,x0=more0?84:50,x1=W-150,n=items.length,gx=W-58,gy=70;
- const pts=items.map((it,k)=>[n>1?x0+(x1-x0)*k/(n-1):(x0+x1)/2, 80+20*Math.sin(k*1.3+.5)]);
- const road='M-20 '+(pts.length?pts[0][1]:gy).toFixed(1)+' '+pts.map(p=>'L'+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')+' L'+gx+' '+gy;
- const gid='jg-'+c, nl=voc?null:(lv<9?LANDS[lv]:null);
- let g=`<defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${land.c1}"/><stop offset="1" stop-color="${land.c2}"/></linearGradient></defs><rect x="0" y="0" width="${W}" height="${H}" rx="18" fill="url(#${gid})"/>`;
- [[28,28],[190,132],[330,24],[470,130],[110,128],[540,24],[260,128]].forEach(([x,y],k)=>{ g+=`<text x="${x}" y="${y}" font-size="${k%2?17:21}" opacity=".32" text-anchor="middle">${land.e}</text>`; });
- g+=`<path d="${road}" fill="none" stroke="#A47A3F" stroke-width="27" stroke-linecap="round" stroke-linejoin="round" opacity=".3"/><path d="${road}" fill="none" stroke="#F3E3BF" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/><path d="${road}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="8 9" stroke-linecap="round"/>`;
- if(more0) g+=`<g aria-label="${more0} earlier stops"><circle cx="34" cy="${pts[0][1]}" r="17" fill="#16A34A" opacity=".85"/><text x="34" y="${pts[0][1]+5}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">+${more0}</text></g>`;
- if(more1){ const mx=(x1+gx)/2-6; g+=`<text x="${mx}" y="${gy+30}" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">+${more1} more</text>`; }
- let markAt=null;
- items.forEach((it,k)=>{ const [x,y]=pts[k];
-  if(it.t==='b'){ if(ready) markAt=[x,y];
-   g+=`<g class="jstop jboss${ready?' jnow':''}" ${ready?`data-act="boss" data-c="${c}" role="button"`:'role="img"'} aria-label="Boss Challenge${won?', beaten':ready?', ready, play now':', locked'}">${ready?`<circle class="ring" cx="${x}" cy="${y}" r="27" fill="#F59E0B" opacity=".45"/>`:''}<circle cx="${x}" cy="${y}" r="22" fill="${won?'#FBBF24':ready?'#FFF7ED':'#fff'}" stroke="${won||ready?'#B45309':'#94A3B8'}" stroke-width="3"/><text x="${x}" y="${y+8}" text-anchor="middle" font-size="21">${won?'👑':WORLD[c].bf}</text><text x="${x}" y="${y+40}" text-anchor="middle" font-size="12" font-weight="700" fill="#7C2D12">BOSS</text></g>`; return; }
-  const d=mastered(st,it.id), now=!ready&&!allDone&&it.k===i;
-  const lbl=esc(skillName(it.id));
-  if(now){ markAt=[x,y]; g+=`<g class="jstop jnow" data-act="start" data-id="${esc(nx||it.id)}" data-c="${c}" role="button" aria-label="${lbl}, play now"><circle class="ring" cx="${x}" cy="${y}" r="21" fill="#F59E0B" opacity=".45"/><circle cx="${x}" cy="${y}" r="16" fill="#fff" stroke="#F59E0B" stroke-width="4"/><text x="${x+1}" y="${y+5}" text-anchor="middle" font-size="14" fill="#B45309" font-weight="700">▶</text></g>`; }
-  else if(d) g+=`<g class="jstop" data-act="start" data-id="${esc(it.id)}" data-c="${c}" role="button" aria-label="${lbl}, mastered"><circle cx="${x}" cy="${y}" r="15" fill="#16A34A" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="16" fill="#fff" font-weight="700">✓</text></g>`;
-  else g+=`<g role="img" aria-label="${lbl}, locked"><circle cx="${x}" cy="${y}" r="13" fill="#fff" stroke="#94A3B8" stroke-width="2.5" opacity=".92"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="12" fill="#64748B" font-weight="700">${it.k+1}</text></g>`;
- });
- g+= nl ? `<g role="img" aria-label="Next land: Level ${lv+1}, ${esc(nl.n)}"><circle cx="${gx}" cy="${gy}" r="30" fill="#fff" stroke="#64748B" stroke-width="3" stroke-dasharray="6 5"/><text x="${gx}" y="${gy+11}" text-anchor="middle" font-size="30" opacity=".6">${nl.e}</text><text x="${gx}" y="${gy+48}" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">LEVEL ${lv+1}</text></g>`
-     : `<g role="img" aria-label="End of the road"><text x="${gx}" y="${gy+12}" text-anchor="middle" font-size="34">🏁</text></g>`;
- if(markAt||allDone){ const [mx,my]=markAt||[gx,gy-14]; g+=`<g class="jmark" aria-hidden="true"><path d="M${mx} ${my-19} l-10 -13 a14 14 0 1 1 20 0z" fill="#4F46E5" stroke="#fff" stroke-width="2.5"/>${window.p3Marker&&p3Marker(st)?`<text x="${mx}" y="${my-31}" text-anchor="middle" font-size="22">${p3Marker(st)}</text>`:`<text x="${mx}" y="${my-37}" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">${esc((st.name||'?')[0])}</text>`}</g>`; }
- return `<div class="jrow" style="--wc:${WCOL[c]}"><div class="jh"><span class="ji" aria-hidden="true">${WORLD[c].icon}</span><b>${CURR[c].label}</b><span class="jl">${voc?'🔨 Trades Workshop':`Level ${lv} · ${land.e} ${esc(land.n)}`}</span><span class="jc">${doneN} of ${all.length} stops${nl?` · Next: ${nl.e} ${esc(nl.n)}`:''}</span></div>${voc?'':`<div class="jlands" aria-hidden="true">${LANDS.map((L,k)=>`<span class="${k+1<lv?'past':k+1===lv?'here':''}" title="Level ${k+1}: ${L.n}">${L.e}</span>`).join('')}</div>`}<div class="jmap"><svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${CURR[c].label} road: you are at ${voc?'the workshop':'Level '+lv+', '+esc(land.n)}">${g}</svg></div></div>`;
-}
 function jReveal(st,c){ const P=tlPath(st,c), win=coreList(st,c), last=win[win.length-1]; const j=P?P.indexOf(last):-1; const nx=(P&&j>=0)?P[j+1]:null; return {c,from:skLevel(last),to:nx?skLevel(nx):null}; }
 function jRevealHTML(r){ const v=r&&r.reveal; if(!v) return ''; const A1=LANDS[v.from-1], B=v.to?LANDS[v.to-1]:null;
  if(B&&v.to>v.from) return `<div class="reveal"><span class="rl">${A1.e}</span><span class="ra">➜</span><span class="rl big">${B.e}</span><div><small>New land unlocked!</small><b>Level ${v.to} · ${esc(B.n)}</b><span>Your ${CURR[v.c].label} road goes on.</span></div></div>`;
@@ -2082,7 +2039,7 @@ dropKey=id; outcome='mastered'; if(masteredCount(st)>=3) award(st,'hat',newB); i
 if(st.worlds.length>=4) award(st,'explorer',newB); if(placed(st)===slotsTotal(st)) award(st,'builder',newB);
 newB.filter(k=>k!=='saver').forEach(k=>{ const b=BADGES.find(x=>x[0]===k); if(b&&b[6]){ pay(st,b[6],`Badge: ${b[2]}`); payout.push([`Badge: ${b[2]}`,b[6]]); } });
 if(st.balance>=1000&&!st.badges.includes('saver')){ award(st,'saver',newB); pay(st,10,'Badge: $1,000 Club'); payout.push(['Badge: $1,000 Club',10]); }
-if(st.day.d!==today()) st.day={d:today(),n:0}; st.day.n++; A.session++; const p3r=window.p3Finish?p3Finish(st,p,outcome,stars):null;
+if(st.day.d!==today()) st.day={d:today(),n:0}; st.day.n++; A.session++;
 const rows=p.results.filter(Boolean).map(x=>({at:Date.now(),student:st.id,skill:x.skill,phase:p.kind==='boss'?'boss':x.phase,item:x.q,first:!!x.first&&!x.pending,tries:x.tries||1,hints:0,ms:0,ok:!!x.ok&&!x.pending}));
 SRV.pendingEv=SRV.pendingEv.concat(rows);
 const paid=payout.reduce((a,x)=>a+x[1],0);
@@ -2091,7 +2048,7 @@ if(res.daily){ r.payout.push(['Daily goal: 3 lessons today',res.daily]); }
 const extra=Math.round((res.balance-r.before.bal-paid-(res.daily||0))*100)/100;
 if(extra>0.004) r.payout.push(['Right answers',extra]);
 r.after.bal=res.balance; if((A.view==='result'&&A.res===r&&r.shown)||A.view==='hub') render(); });
-const prac=p.results.filter(r=>r&&r.phase==='practice'); A.res={st,pf:prac.filter(r=>r.first).length,pt:prac.length,outcome,right,total:checks.length,payout,stars,newB,before,after:{bal:st.balance,n:masteredCount(st),lvl:levelOf(masteredCount(st))},dropKey,c:p.c,id:p.id,kind:p.kind,score:p.score,shown:false}; if(outcome==='bosswin'&&dropKey) A.res.reveal=jReveal(st,p.c); A.res.p3=p3r;
+const prac=p.results.filter(r=>r&&r.phase==='practice'); A.res={st,pf:prac.filter(r=>r.first).length,pt:prac.length,outcome,right,total:checks.length,payout,stars,newB,before,after:{bal:st.balance,n:masteredCount(st),lvl:levelOf(masteredCount(st))},dropKey,c:p.c,id:p.id,kind:p.kind,score:p.score,shown:false}; if(outcome==='bosswin'&&dropKey) A.res.reveal=jReveal(st,p.c);
 A.view='result'; render(); scrollTo(0,0);
 }
 function vResult(){
@@ -2115,7 +2072,7 @@ ${r.outcome==='mastered'?`<div class="bigstars" aria-label="${r.stars} of 3 star
 <p class="msg">${esc(msg)}</p>${r.pt?`<p class="acc">Practice: ${r.pf} of ${r.pt} right on the first try</p>`:''}</div>
 ${tot?`<div class="pay slip"><div class="sliphead"><b>Tashbar Bank</b><span>Deposit · ${fdate(Date.now())}</span></div>${r.payout.map(x=>`<div class="pl ${r.shown?'in':''}"><span>${x[0]}</span><b>${fmt(x[1])}</b></div>`).join('')}<div class="pl tot ${r.shown?'in':''}"><span>Total deposit</span><b>${fmt(tot)}</b></div><div class="pl newbal ${r.shown?'in':''}"><span>New balance</span><b>${fmt(r.after.bal)}</b></div></div>`:''}
 <div class="res-xp xpbar" style="max-width:none"><div class="lab"><span>Skills mastered: ${L.n}</span><span>${L.toNext>0?skillsWord(L.toNext)+' to Level '+(L.l+1)+'!':'Every milestone reached!'}</span></div><div class="track"><div class="fill" id="rxp" style="width:${L.pct}%"></div></div></div>
-${jRevealHTML(r)}${window.p3ResultHTML?p3ResultHTML(r):''}<div id="nb">${r.shown?badgeHTML(r.newB):''}</div>
+${jRevealHTML(r)}<div id="nb">${r.shown?badgeHTML(r.newB):''}</div>
 <div class="res-btns">${btns}</div></div>`;
 }
 function runResult(){
@@ -2125,19 +2082,14 @@ if(r.outcome==='mastered') document.querySelectorAll('.bigstars span').forEach((
 const lines=[...document.querySelectorAll('.pay .pl')];
 lines.forEach((l,k)=>setTimeout(()=>l.classList.add('in'),900+k*350));
 const t=900+lines.length*350;
-if(r.outcome==='bosswin'&&r.reveal&&r.reveal.to&&r.reveal.to>r.reveal.from) setTimeout(()=>{ if(A.view!=='result'||A.res!==r||A.overlay) return; const B=LANDS[r.reveal.to-1]; SND.level(); confetti(); overlay(`<div class="oe">${B.e}</div><h2>Welcome to ${esc(B.n)}!</h2><p>You beat the Boss Challenge. Level ${r.reveal.to} of ${CURR[r.reveal.c].label} starts here.</p><button class="btn go big" data-act="closeov">Let’s go</button>`); },t+1200);
 if(r.payout.length) setTimeout(()=>flyCoins(document.querySelector('.pay .tot b'),document.getElementById('wallet'),Math.min(12,4+r.payout.length*2),()=>{ countUp(document.getElementById('bal'),r.before.bal,r.after.bal,900,fmt); const w=document.getElementById('wallet'); w&&w.classList.add('pop'); }),t);
-setTimeout(()=>{ const f=document.getElementById('rxp'); const La=lvlInfo(r.after.n); if(f) f.style.width=(La.l>lvlInfo(r.before.n).l?100:La.pct)+'%'; },t+600); if(window.p3RunResult) p3RunResult(r,t);
-else if(r.after.lvl>r.before.lvl) setTimeout(()=>{ if(A.view!=='result'||A.res!==r) return; SND.level(); confetti(); const La=lvlInfo(r.after.n); overlay(`<div class="oe">🆙</div><h2>Milestone reached!</h2><p>You have mastered ${La.n} skills. Look how far down the road you’ve come.</p><button class="btn go big" data-act="closeov">Keep going</button>`); },t+1500);
+setTimeout(()=>{ const f=document.getElementById('rxp'); const La=lvlInfo(r.after.n); if(f) f.style.width=(La.l>lvlInfo(r.before.n).l?100:La.pct)+'%'; },t+600);
 if(r.newB.length) setTimeout(()=>{ const nb=document.getElementById('nb'); if(nb) nb.innerHTML=badgeHTML(r.newB); SND.coin(4); },t+300);
-if(A.session>0&&A.session%3===0&&r.after.lvl===r.before.lvl) setTimeout(()=>{ if(A.view==='result'&&A.res===r&&!A.overlay) breakCard(); },t+2200);
 }
 function badgeCard(st,b){ const got=st.badges.includes(b[0]); const [n,m]=b[7](st); const pct=Math.round(Math.min(1,n/m)*100);
 return `<div class="badge2 t-${b[4]} ${got?'got':''}"><div class="medal"><span>${b[1]}</span></div><div class="bt"><span class="tier">${TIER[b[4]]}</span><b>${esc(b[2])}</b><span class="bhow">${esc(b[3])}</span>
 ${got?`<span class="bcheer">“${esc(b[8])}”</span><span class="earned">✓ Earned</span>`:`<div class="bprog"><i style="width:${pct}%"></i></div><span class="bn">${b[0]==='saver'?'$'+n+' of $1,000':n+' of '+m}${n>0&&n<m?` · ${b[0]==='saver'?'$'+(m-n):m-n} more to go!`:n===0?' · You can do this!':''}</span>`}</div><span class="rew">${b[5]}</span></div>`; }
 function badgeHTML(list){ return list.map(k=>{ const b=BADGES.find(x=>x[0]===k); if(!b) return ''; return `<div class="newbadge t-${b[4]}"><span class="bi">${b[1]}</span><span><small>Badge earned!</small>${esc(b[2])}<em>${esc(b[8])}</em></span><b>${b[5]}</b></div>`; }).join(' '); }
-function breakCard(){ let s=30; overlay(`<div class="oe">🧘</div><h2>Stretch break</h2><p>Three missions in a row. Stand up, stretch your arms, roll your shoulders. Your brain builds better after a short break.</p><div class="ring-txt" id="brk">${s}</div><br><button class="btn go big" data-act="closeov">I’m ready</button>`);
-const iv=setInterval(()=>{ const e=document.getElementById('brk'); if(!e){ clearInterval(iv); return; } s--; e.textContent=s>0?s:'✓'; if(s<=0) clearInterval(iv); },1000); }
 document.addEventListener('click',e=>{
 const b=e.target.closest('[data-act]'); if(!b) return; const a=b.dataset.act;
 if(a==='closeov-bg'&&e.target!==b) return;
