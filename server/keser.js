@@ -28,7 +28,7 @@
        A new code ends the old one and signs her out everywhere.
      - Codes and tokens are never written to a log. Errors never repeat what was sent.
      - Only the calls listed in GIRL and STAFF exist here; any other name (for example a boys' call) is refused.
-     - No money. Gems and house points (keser/GEMS.md) are counted here by the server only; the page never sets an amount.
+     - No money. Gems, house points and shop prices (keser/GEMS.md) are set here by the server only; the page never sets an amount.
 
    CALLS: route(body, ip, getDb, adminKey) with body = { api: 1, keser: '<call>', args: [...] }.
      girl:   signIn(code) · me(token) · saveSteps(token, steps) · signOut(token)
@@ -46,6 +46,9 @@
              3 lessons in one day 10, the treasure chest (that goal on 4 days of one week, Sunday to Friday) 50, a streak of 3 / 5 school days
              in a row 10 / 25. Every 1,000 gems of hers is 1 point for her house. Gems are never shown on staff screens.
              Her house: she taps it when she signs up; staff may change it (editGirl). M. Heinemann 2026-11-30.
+     shop:   myRoom(token).room · buyItem(token, id) · placeItem(token, id): her Gem Shop (M. Heinemann 2026-12-02). She spends gems on
+             things for her room (prices in SHOP, set here only); spending never lowers her house's points or her level, which count every
+             gem she earned. She may put up any thing she owns, free.
      points: the teachers' House Points app (M. Heinemann 2026-12-01: "a teacher can have the app open on her phone ... I can add points
              accordingly ... whenever we add points on the other app, it automatically adds on to the keser Learning app"). Every teacher may add
              points; a house gets +1, +5 or +10 at a time (never another amount: the server sets it). Undo takes back one adding: a teacher her own,
@@ -266,6 +269,29 @@ const BADGES = [
 ];
 const LABS = [{ id: 'rashi', name: 'Rashi Reader', what: 'Finish every Rashi Lab game',
   lessons: ['Rashi-Lookalikes', 'Rashi-Final-letters', 'Rashi-Letter-match', 'Rashi-Memory', 'Rashi-Word-match', 'Rashi-Odd-one-out', 'Rashi-Name-tags'] }];
+/* HER GEM SHOP (M. Heinemann 2026-12-02: "a room she decorates but with the crown that adds gems as she levels up. can it be like a store that she
+   can buy things with the gems as she gets them but still keeps the calculation for when she hits 1000 gems she gets a house point ... still have
+   some trophies in her room but have a place where she can buy things with her gems"). She spends gems on things for her room. Spending never
+   lowers her house's points or her level: those count every gem she EARNED (gems); what she spent is kept apart (spent). The server sets every
+   price and checks every buy. Price 0 = what her room starts with. One thing shows in each spot of her room; she may switch among what she owns. */
+const SHOP = [
+  ['wall-lilac', 'wall', 'Lilac paint', 0], ['wall-rose', 'wall', 'Rose polka dots', 150], ['wall-mint', 'wall', 'Mint stripes', 150], ['wall-sky', 'wall', 'Starry sky', 250], ['wall-gold', 'wall', 'Royal gold', 450],
+  ['window-plain', 'window', 'Plain window', 0], ['window-lace', 'window', 'Lace curtains', 120], ['window-velvet', 'window', 'Velvet curtains', 220],
+  ['bed-simple', 'bed', 'Simple bed', 0], ['bed-day', 'bed', 'Daybed with pillows', 350], ['bed-canopy', 'bed', 'Canopy bed', 600],
+  ['rug-none', 'rug', 'Wood floor', 0], ['rug-round', 'rug', 'Round pink rug', 100], ['rug-fringe', 'rug', 'Purple fringe rug', 180], ['rug-heart', 'rug', 'Heart rug', 220],
+  ['desk-none', 'desk', 'No desk', 0], ['desk-white', 'desk', 'White desk', 200], ['desk-wood', 'desk', 'Wood desk with books', 280],
+  ['chair-none', 'chair', 'No chair', 0], ['chair-bean', 'chair', 'Beanbag', 120], ['chair-arm', 'chair', 'Reading armchair', 300],
+  ['lamp-none', 'lamp', 'No lamp', 0], ['lamp-table', 'lamp', 'Table lamp', 80], ['lamp-fairy', 'lamp', 'Fairy lights', 160], ['lamp-chandelier', 'lamp', 'Chandelier', 420],
+  ['shelf-none', 'shelf', 'No shelf', 0], ['shelf-books', 'shelf', 'Bookshelf with seforim', 260], ['shelf-plants', 'shelf', 'Plant shelf', 180],
+  ['plant-none', 'plant', 'No plant', 0], ['plant-pot', 'plant', 'Potted plant', 60], ['plant-vase', 'plant', 'Vase of flowers', 90], ['plant-tree', 'plant', 'Little lemon tree', 160],
+  ['frame-none', 'frame', 'Empty wall', 0], ['frame-hills', 'frame', 'Picture of hills', 80], ['frame-flowers', 'frame', 'Picture of flowers', 80], ['frame-sea', 'frame', 'Picture of the sea', 120],
+  ['extra-none', 'extra', 'Nothing yet', 0], ['extra-bear', 'extra', 'Teddy bear', 100], ['extra-fish', 'extra', 'Goldfish bowl', 150], ['extra-candles', 'extra', 'Shabbos candlesticks', 200]
+].map(([id, slot, name, price]) => ({ id, slot, name, price }));
+const SHOP_BY = {}; SHOP.forEach(x => { SHOP_BY[x.id] = x; });
+const SLOTS = []; SHOP.forEach(x => { if (SLOTS.indexOf(x.slot) < 0) SLOTS.push(x.slot); });
+function shopOf(gd) { const owned = {}; SHOP.forEach(x => { if (!x.price || (gd.owned || {})[x.id]) owned[x.id] = 1; });
+  const placed = {}; SLOTS.forEach(sl => { const p = (gd.placed || {})[sl]; placed[sl] = p && owned[p] && SHOP_BY[p].slot === sl ? p : SHOP.find(x => x.slot === sl && !x.price).id; });
+  return { spend: Math.max(0, (gd.gems || 0) - (gd.spent || 0)), spent: gd.spent || 0, owned: Object.keys(owned), placed, shop: SHOP, slots: SLOTS }; }
 const levelOf = gems => { let i = 0; LEVELS.forEach((l, j) => { if (gems >= l[2]) i = j; }); return i; };
 /* a girl from before the room: count her right answers once, from her saved steps */
 async function countsFor(db, id, gd) {
@@ -341,7 +367,7 @@ const GIRL = {
   async myGems(db, ip, token) {
     const s = await session(db, token, 'girl'); const houses = await housePoints(db);
     const mine = (await db.collection('girls').doc(s.id).get()).data() || {}, gems = mine.gems || 0;
-    return { gems, house: mine.house || '', toNext: GEMS_PER_POINT - (gems % GEMS_PER_POINT), perPoint: GEMS_PER_POINT, houses };
+    return { gems, spend: Math.max(0, gems - (mine.spent || 0)), house: mine.house || '', toNext: GEMS_PER_POINT - (gems % GEMS_PER_POINT), perPoint: GEMS_PER_POINT, houses };
   },
   /* HER CROWN & TROPHY ROOM: her level, days in a row, badges (each a jewel in her crown) and trophies, with how close she is to each */
   async myRoom(db, ip, token) {
@@ -354,7 +380,28 @@ const GIRL = {
       level: { i: li, id: LEVELS[li][0], name: LEVELS[li][1], at: LEVELS[li][2], next: LEVELS[li + 1] ? { id: LEVELS[li + 1][0], name: LEVELS[li + 1][1], at: LEVELS[li + 1][2] } : null },
       levels: LEVELS.map(l => ({ id: l[0], name: l[1], at: l[2] })),
       streak: { now: streak, best: Math.max(gd.best || 0, streak) }, lessons: st.lessons, rights: st.rights,
-      badges: BADGES.map(b => ({ id: b.id, name: b.name, what: b.what, jewel: b.jewel, gems: b.gems, earned: !!got[b.id], have: Math.min(b.have(st), b.need), need: b.need })), trophies };
+      badges: BADGES.map(b => ({ id: b.id, name: b.name, what: b.what, jewel: b.jewel, gems: b.gems, earned: !!got[b.id], have: Math.min(b.have(st), b.need), need: b.need })), trophies,
+      room: shopOf(gd) };
+  },
+  /* her Gem Shop: buy a thing for her room (it goes straight into her room), or put up another thing she already owns */
+  async buyItem(db, ip, token, id) {
+    const s = await session(db, token, 'girl'), it = SHOP_BY[typeof id === 'string' ? id : ''];
+    if (!it) no('That is not in the shop.');
+    const ref = db.collection('girls').doc(s.id);
+    return db.runTransaction(async tx => { const g = await tx.get(ref), gd = g.exists ? g.data() : {}, owned = Object.assign({}, gd.owned || {});
+      if (!it.price || owned[it.id]) no('You already have that.');
+      if ((gd.gems || 0) - (gd.spent || 0) < it.price) no('You need ' + (it.price - ((gd.gems || 0) - (gd.spent || 0))).toLocaleString('en-US') + ' more gems for that. Keep learning!');
+      owned[it.id] = 1; const placed = Object.assign({}, gd.placed || {}, { [it.slot]: it.id }), spent = (gd.spent || 0) + it.price;
+      tx.set(ref, { owned, placed, spent }, { merge: true });
+      return Object.assign({ bought: it.name }, shopOf(Object.assign({}, gd, { owned, placed, spent }))); });
+  },
+  async placeItem(db, ip, token, id) {
+    const s = await session(db, token, 'girl'), it = SHOP_BY[typeof id === 'string' ? id : ''];
+    if (!it) no('That is not in the shop.');
+    const ref = db.collection('girls').doc(s.id), gd = (await ref.get()).data() || {};
+    if (it.price && !(gd.owned || {})[it.id]) no('Buy it in the shop first.');
+    const placed = Object.assign({}, gd.placed || {}, { [it.slot]: it.id }); await ref.set({ placed }, { merge: true });
+    return shopOf(Object.assign({}, gd, { placed }));
   },
   /* THE CLASSROOM BOARD (M. Heinemann 2026-11-30): the three houses' points and nothing else: no names, no gems of any girl, no sign-in */
   async houses(db) { return { houses: await housePoints(db), perPoint: GEMS_PER_POINT }; },
@@ -468,4 +515,4 @@ async function route(body, ip, getDb, adminKey) {
   }
 }
 
-module.exports = { route, DB_NAME, GIRL_CODE_LEN, STAFF_CODE_LEN, OWN_CODE_LEN, HOUSES, GEMS, POINT_STEPS, payFor, CROWNS, GRADES, START, summary, BADGES, LEVELS };
+module.exports = { route, DB_NAME, GIRL_CODE_LEN, STAFF_CODE_LEN, OWN_CODE_LEN, HOUSES, GEMS, POINT_STEPS, payFor, CROWNS, GRADES, START, summary, BADGES, LEVELS, SHOP };

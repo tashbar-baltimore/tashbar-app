@@ -318,7 +318,7 @@
   /* The Reader is a full screen of its own. The kit's tap opens it; when it closes, the activity goes on through the lesson player's
      own tap (window.OB.kitTap), so the lesson counts it like any other activity. reader:true = only inside a One Bite lesson (not in a
      unit check or a K-1 game, which refuse these two kinds). */
-  var TXT = /^[A-Z][A-Z0-9]*\.[A-Z0-9]+\.\d\d$/;
+  var TXT = /^[A-Z][A-Z0-9]*(\.[A-Z0-9]+){1,3}$/;   /* the same shape as the text loader (CoreKit.html TID): chapter ids like C23.B2.01 are allowed */
   function play() { try { return typeof A !== 'undefined' && A && A.play; } catch (e) { return null; } }
   function back(a, s) { setTimeout(function () { try { var p = play(); if (p && p.ob && p.ob.kit && p.ob.kit.s === s && W.OB && W.OB.kitTap) W.OB.kitTap(a, '', null); } catch (e) {} }, 0); }   /* only to the same activity that opened the book */
   function book(d, s, btn) {   /* the question (q) and any message are already on the lesson screen, so the card is just the book and its button */
