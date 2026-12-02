@@ -18,6 +18,7 @@ function school() {
   const TABLES = JSON.parse(vm.runInContext('JSON.stringify(TABLES)', rt.ctx)), bk = store.books[BOOK] = { tabs: {}, order: [] };
   TABLES.forEach(n => { bk.tabs['TL ' + n] = { rows: [['Record ID', 'Record JSON', 'Updated at (UTC)', 'Updated by']] }; bk.order.push('TL ' + n); });
   call('msBootstrap');
+  if (!bk.tabs.MS_Staff) { bk.tabs.MS_Staff = { rows: [['Staff ID', 'Name', 'Code hash', 'Role', 'Active', 'Updated']] }; bk.order.push('MS_Staff'); }   /* staff accounts (pictures only) */
   const H = (s, c) => vm.runInContext('msHash_(' + JSON.stringify(s) + ',' + JSON.stringify(c) + ')', rt.ctx);
   const names = ['Avi', 'Baruch', 'Chaim', 'Dovid', 'Eli', 'Fishel', 'Gedalya', 'Hillel', 'Yitzy', 'Moshe', 'Nachum', 'Shmuel'];
   const boys = names.map((n, i) => ['MADEUP' + String(i + 1).padStart(2, '0'), 'Made-up ' + n, String(8100 + i), 'grade ' + (3 + (i % 4))]);
@@ -30,6 +31,11 @@ function school() {
     bk.tabs.MS_State.rows.push([b[0], JSON.stringify({ id: b[0], skills: sk, fails }), new Date(), 1]); });   /* a few made-up steps climbed this week, so Reports has something to show */
   const tok = (t, id, name, role) => vm.runInContext("CacheService.getScriptCache().put('ms_tok_" + t + "', JSON.stringify({role:'staff',sid:null,pid:null,staff:null,who:{id:'" + id + "',name:'" + name + "',role:'" + role + "'}}), 600000)", rt.ctx);
   tok('st-head', 'STH', 'Made-up Head', 'head'); tok('st-t1', 'STT1', 'Made-up Teacher', 'teacher');
+  /* one made-up Block Builders workbook page, so Workbook pages has something to show (pictures only) */
+  try { vm.runInContext("CacheService.getScriptCache().put('ms_tok_kid-b', JSON.stringify({role:'kid',sid:'" + boys[1][0] + "'}), 600000)", rt.ctx); call('bbSave', 'kid-b', 'R01', { a: {}, strokes: [], score: 7, total: 8, done: 1 }); } catch (e) { console.log('(no workbook page: ' + e.message + ')'); }
+  /* one made-up writing piece sent from the Writing Workshop, so the Writing inbox has something to score (pictures only) */
+  try { vm.runInContext("CacheService.getScriptCache().put('ms_tok_kid-w', JSON.stringify({role:'kid',sid:'" + boys[0][0] + "'}), 600000)", rt.ctx);
+    call('cwSave', 'kid-w', { task: 'ZZTEST.OPIN.01', title: 'A Fish for Our Class', text: 'I think our class should get a fish. A fish is calm to watch. We can take turns to feed it. It teaches us to care for something. That is why we need a fish.', plan: { claim: 'We should get a fish', _labels: { claim: 'My opinion' } }, status: 'sent', rubric: ['Opinion', 'Reasons', 'Order', 'Capitals'], checks: [{ t: 'At least 5 sentences', ok: true }, { t: 'A closing sentence', ok: false }] }); } catch (e) { console.log('(no writing piece: ' + e.message + ')'); }
   /* levels: Math 3/4/5 and Reading 3/4 so the level groups and "lessons at their level" have something to show */
   boys.forEach((b, i) => { try { call('sgLevel', 'st-head', b[0], 'MATH', 3 + (i % 3)); call('sgLevel', 'st-head', b[0], 'READ', 3 + (i % 2)); } catch (e) {} });
   /* Students (2026-12-01): some made-up boys take more subjects, and one has missed his Math step 5 times in a row (needs help) */
@@ -73,6 +79,15 @@ function school() {
     if (steps.includes('pme')) { await click('#tp [data-pme]'); await pg.waitForTimeout(3000); await shot('pme'); }
     /* pg:<page>: open that staff portal page through its one tool, e.g. pg:reports, pg:classes */
     for (const st of steps.filter(x => /^pg:/.test(x))) { const k = st.slice(3); await pg.evaluate(k => { const b = document.createElement('button'); b.setAttribute('data-tool', String(TL_PORTAL.kit.toolIx('page:' + k))); b.hidden = true; document.getElementById('tp').appendChild(b); b.click(); b.remove(); }, k); await pg.waitForTimeout(3500); await shot('pg-' + k); }
+    /* walk a portal page step by step (pictures only): o:<page> opens it (no picture), c:<css> clicks, e:<js> runs (~ = comma), f:<css>=<text> types, y:<px> scrolls, s:<name> shoots, w:<ms> waits */
+    for (const st of steps.filter(x => /^[ocfyswe]:/.test(x))) { const v = st.slice(2);
+      if (st[0] === 'e') { await pg.evaluate(v.replace(/~/g, ',')); await pg.waitForTimeout(500); }   /* e:<js>: set up made-up data on the page (pictures only) */
+      if (st[0] === 'o') { await pg.evaluate(k => { const b = document.createElement('button'); b.setAttribute('data-tool', String(TL_PORTAL.kit.toolIx('page:' + k))); b.hidden = true; document.getElementById('tp').appendChild(b); b.click(); b.remove(); }, v); await pg.waitForTimeout(3000); }
+      if (st[0] === 'c') await click(v.replace(/~/g, ','));
+      if (st[0] === 'f') { const k = v.lastIndexOf('='); await pg.fill(v.slice(0, k), v.slice(k + 1)).catch(() => console.log('  (no field ' + v + ')')); await pg.waitForTimeout(500); }
+      if (st[0] === 'y') await pg.evaluate(y => { const m = document.getElementById('tpM'); if (m) m.scrollTop = Number(y); }, v);
+      if (st[0] === 'w') await pg.waitForTimeout(Number(v));
+      if (st[0] === 's') await shot(v); }
     /* pboy: the staff portal's page for one made-up boy (src/PortalBoy.html adds his map, picks, work, parent report, parents), shot at 3 scroll spots */
     if (steps.includes('pboy')) { await pg.evaluate(() => { const b = ((S.d && S.d.boys) || []).find(x => !x.test); if (b && window.TL_PORTAL) TL_PORTAL.kit.openBoy(b.id); }); await pg.waitForTimeout(4000);
       for (const [i, y] of [[1, 0], [2, 700], [3, 1400]]) { await pg.evaluate(y => { const m = document.getElementById('tpM') || document.getElementById('tp'); if (m) m.scrollTop = y; const t = document.getElementById('tp'); if (t) t.scrollTop = y; }, y); await shot('pboy' + i); }
