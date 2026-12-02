@@ -5,6 +5,8 @@
      UPDATE=1       rewrite tests/baseline.json from this run (use only when a number is meant to change)
      PAGES=4        how many kid pages play lessons side by side (default 4; PAGES=1 plays them all on one page, as before)
      LANE=keser     the Keser-only lane: static checks, art library, 2.0 and Keser checks and Keser tests only (CI uses it for keser/ + art/ changes)
+     LANE=quick     the quick lane: static checks, art library, the site built from this repository (page, staff page, parts, every
+                    world picture) and the sign-in screen opened as a made-up boy (CI uses it for changes only in web/ tools/ docs/ art/)
      PART=1/2       play only this part of the lessons (sampled lessons and One Bite bites, every 2nd one starting with the 1st);
                     everything else runs in full. CI runs every part on its own machine and passes only if every part passed.
    Everything runs against a pretend server with made-up kids. No Google account, no real student data.
@@ -49,6 +51,11 @@ function staticChecks() {
   try { const cf = require('./lib/cssfont.js')(); cf.fails.forEach(fail); cf.oks.forEach(ok); } catch (e) { fail('CSS font check crashed: ' + String(e).slice(0, 200)); }
   /* LESSON DATA FILES (B1b): a listed lesson must be in the data file it names (two PRs once shared a file name and 6 lessons vanished) */
   try { const cd = require('./lib/corefiles.js')(); cd.fails.forEach(fail); cd.oks.forEach(ok); } catch (e) { fail('lesson data files check crashed: ' + String(e).slice(0, 200)); }
+  /* ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): every src/U_*.html must be named in TL_UNIT_FILES, or it would silently not load */
+  { const uj = fs.readFileSync(path.join(B.SRC, 'Units.js'), 'utf8'), named = new Set((uj.match(/'U_[A-Z0-9_]+'/g) || []).map(x => x.slice(1, -1)));
+    const uf = files.filter(f => /^U_.*\.html$/.test(f)).map(f => f.replace(/\.html$/, '')), miss = uf.filter(n => !named.has(n));
+    miss.forEach(n => fail('src/' + n + '.html is a unit file that src/Units.js TL_UNIT_FILES does not name, so it would not load (unit files are U_<row>.html, row as on BOARD.md)'));
+    if (!miss.length) ok('one file per unit: ' + uf.length + ' unit file(s), each named in Units.js (' + named.size + ' units listed)'); }
 }
 
 /* No leftover merge-conflict marks in any text file in the repository (25 Nov: #484 left them in docs/CORE-GROWTH-LANES.md). */
@@ -76,6 +83,25 @@ function picsCheck() {
     const lines = String((e.stdout || '') + (e.stderr || '') || e).trim().split('\n');
     lines.slice(0, -1).slice(0, 40).forEach(l => fail('pictures: ' + l)); fail('pictures: ' + lines[lines.length - 1]);
   } finally { try { fs.unlinkSync(tmp); } catch (e) {} }
+}
+
+/* QUICK LANE: build the site from this repository the way firebase-deploy does (TL_FROM_REPO=1 node web/build.js) into a temporary
+   folder, then check what a boy's browser needs is there: the student page, the staff page, the lesson parts and every world picture. */
+function quickSite() {
+  const { execFileSync } = require('child_process'), os = require('os'), OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'tl-site-'));
+  try {
+    execFileSync('node', [path.join(B.ROOT, 'web', 'build.js')], { cwd: B.ROOT, stdio: 'pipe', maxBuffer: 64 << 20, env: Object.assign({}, process.env, { TL_FROM_REPO: '1', TL_OUT: OUT }) });
+    const need = ['index.html', 'boot.js', 'sw.js', 'page-hash.json', 'parts/manifest.json', 'staff/index.html'].filter(f => !fs.existsSync(path.join(OUT, f)));
+    if (need.length) fail('quick lane: the site build is missing ' + need.join(', '));
+    const m = JSON.parse(fs.readFileSync(path.join(OUT, 'parts', 'manifest.json'), 'utf8')), lost = (m.order || []).filter(h => !fs.existsSync(path.join(OUT, 'parts', h + '.js')));
+    if (!(m.order || []).length || lost.length) fail('quick lane: lesson parts missing from the site build (' + lost.length + ' of ' + (m.order || []).length + ')');
+    const src = fs.readFileSync(path.join(B.SRC, 'ClassMode.html'), 'utf8'), y = src.match(/const YCW_ART=\{([\s\S]*?)\};/), want = [];
+    if (y) y[1].replace(/'([a-z0-9-]+)':(\d+)/g, (_, n, k) => { k = +k; if (k > 1) for (let i = 1; i <= k; i++) want.push(n + '-' + i + '.webp'); else want.push(n + '.webp'); });
+    const miss = want.filter(f => !fs.existsSync(path.join(OUT, 'pics', f)));
+    if (!want.length || miss.length) fail('quick lane: world pictures missing from the site build: ' + (miss.slice(0, 8).join(', ') || 'YCW_ART not found'));
+    if (!need.length && !lost.length && want.length && !miss.length) ok('quick lane: the site builds from this repository: student and staff pages, ' + m.order.length + ' lesson parts, all ' + want.length + ' world pictures');
+  } catch (e) { fail('quick lane: the site build failed: ' + String((e.stderr || '') + (e.stdout || '') || e).trim().split('\n').slice(-3).join(' | ').slice(0, 400)); }
+  finally { try { fs.rmSync(OUT, { recursive: true, force: true }); } catch (e) {} }
 }
 
 /* Keser Girls 3.0 (keser/README.md): every test a Keser piece brings in keser/tests/*.js runs here */
@@ -254,6 +280,11 @@ async function kidTests(browser) {
       if (g.goal === want[0] && g.play === km.map.subjects.MATH.now && g.noMap && g.lib && g.back && g.rounds === 3 && g.locked && g.tabs === 1 && g.plays === 1 && H.n === 6 && H.equal && H.canteen) ok('home: 6 equal tiles (work first, Canteen its own door), the kit house top left elsewhere; map: one PLAY, Change subject; My profile; next level + real skill, path with BOSS, PLAY starts it, locked says so, All lessons is a game screen, no old pages; missions: 3 rounds, Arcade locked until cleared'); }
     /* TODAY'S LIST on My work (Core Growth job D, tests/lib/dailyplan.js) */
     try { const dp = await require('./lib/dailyplan.js').page(pg, km.map); dp.fails.forEach(fail); dp.oks.forEach(ok); } catch (e) { fail("today's list page test crashed: " + String(e && e.stack || e).slice(0, 300)); }
+    /* THE NEW SHELL (docs/SHELL-CONTRACT.md): every tests/lib/shell-*.js file checks its own places on the page (each restores the page afterwards) */
+    for (const f of require('fs').readdirSync(require('path').join(__dirname, 'lib')).filter(f => /^shell-[a-z0-9-]+\.js$/.test(f)).sort()) {
+      try { const sr = await require('./lib/' + f).page(pg, km.map); sr.fails.forEach(fail); sr.oks.forEach(ok); } catch (e) { fail('new shell test ' + f + ' crashed: ' + String(e && e.stack || e).slice(0, 300)); }
+    }
+    try { const yp = await require('./lib/classesbucket.js').page(pg); yp.fails.forEach(fail); yp.oks.forEach(ok); } catch (e) { fail('your classes & bucket page test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   }
   catch (e) { fail('map home test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   /* CORE GROWTH (tests/lib/core.js, job T): every core lesson reached the page, no clash with an existing lesson */
@@ -320,7 +351,23 @@ async function staffTests(browser) {
     try { const k = require('./lib/kesercheck.js')(); k.fails.forEach(fail); k.oks.forEach(ok); } catch (e) { fail('Keser Girls 3.0 check crashed: ' + String(e).slice(0, 200)); }
     console.log('\nKESER-ONLY LANE: boys\' lesson and staff pages not played (this change touches only keser/ and art/)');
     console.log(fails.length ? '\n' + fails.length + ' FAILURE(S)' : '\nALL TESTS PASSED'); process.exit(fails.length ? 1 : 0);
-  } else if (process.env.LANE) { console.log('FAIL  LANE must be "keser" or not set (got "' + process.env.LANE + '")'); process.exit(1); }
+  } else if (process.env.LANE === 'quick') {
+    /* QUICK LANE (Esti 2026-11-29, issue #806: "yes build it"): a pull request that changes ONLY web/, tools/, docs/ and art/ cannot change
+       a lesson, the app code (src/) or a pack, so the lessons are not played. Everything such a change CAN break still runs: every static
+       check above (files, packs, picture links, conflict marks, the art library and the world pictures on the site), a real site build
+       from this repository (what firebase-deploy publishes), and the sign-in screen opened as a made-up boy. */
+    try { quickSite(); } catch (e) { fail('quick lane site build crashed: ' + String(e && e.stack || e).slice(0, 400)); }
+    const browser = await chromium.launch();
+    try { const K = B.kid(); K.loadErrors.forEach(e => fail('server file failed to load: ' + e));
+      const { ctx, pg, errs } = await openPage(browser, K.page, K); await pg.goto('http://app.test/', { waitUntil: 'commit' });
+      await pg.waitForFunction(() => [...document.querySelectorAll('button')].some(b => /^\s*[0-9]\s*$/.test(b.textContent)), null, { timeout: 90000 })
+        .then(() => ok('quick lane: the sign-in keypad shows for a made-up boy'), () => fail('quick lane: the sign-in keypad did not show in 90 seconds'));
+      await pg.waitForTimeout(2000); errs.forEach(e => fail('kid page (quick lane): ' + e)); await ctx.close(); }
+    catch (e) { fail('quick lane sign-in check crashed: ' + String(e && e.stack || e).slice(0, 400)); }
+    await browser.close();
+    console.log('\nQUICK LANE: lessons and staff pages not played (this change touches only web/, tools/, docs/ and art/)');
+    console.log(fails.length ? '\n' + fails.length + ' FAILURE(S)' : '\nALL TESTS PASSED'); process.exit(fails.length ? 1 : 0);
+  } else if (process.env.LANE) { console.log('FAIL  LANE must be "keser", "quick" or not set (got "' + process.env.LANE + '")'); process.exit(1); }
   const browser = await chromium.launch();
   try { await kidTests(browser); await staffTests(browser); } catch (e) { fail('test run crashed: ' + String(e && e.stack || e).slice(0, 400)); }
   try { const v = require('./lib/v2check.js')(); v.fails.forEach(fail); v.oks.forEach(ok); } catch (e) { fail('2.0 check crashed: ' + String(e).slice(0, 200)); }
@@ -339,6 +386,8 @@ async function staffTests(browser) {
   catch (e) { fail('staff card test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   try { const d = require('./lib/dailyplan.js').server(); d.fails.forEach(fail); d.oks.forEach(ok); }
   catch (e) { fail("today's list test crashed: " + String(e && e.stack || e).slice(0, 300)); }
+  try { const yc = require('./lib/classesbucket.js')(); yc.fails.forEach(fail); yc.oks.forEach(ok); }   /* Your Classes & Bucket (src/ClassesBucket.js) */
+  catch (e) { fail('your classes & bucket test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   try { const fc = require('./lib/flagchecker.js')(); fc.fails.forEach(fail); fc.oks.forEach(ok); } catch (e) { fail('flag checker check crashed: ' + String(e).slice(0, 200)); }   /* HoS 2026-11-24: docs/FLAG-CHECKER.md */
   try { const l = require('./lib/levelpass.js')(); l.fails.forEach(fail); if (!l.fails.length) ok('level checks and the 🎫 Level Pass: 25% before the check, full pay after, known skills skipped and not paid, one check per level, staff placement wins, no check = never cut'); report.timings.levelCheckStartMs = l.ms.start; report.timings.levelCheckSaveMs = l.ms.save; }
   catch (e) { fail('level pass test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
