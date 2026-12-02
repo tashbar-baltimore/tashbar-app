@@ -17,6 +17,12 @@
    - **Team library:** the rules, the lesson design, the picture rules, the feature lists.
 3. **About:** the programs, how it teaches (review, I do, we do, you do, check), the ladder, "he starts where he is" (his level, help built in, calm mode), who it is for, and the sign-in doors.
 
+## Code Aleph reader (HoS 2026-12-02)
+- **What:** `/explore/aleph/`, every Code Aleph book and chapter, the story bible, the word list, the teacher guide and tests, the pictures and printed PDFs, for everyone involved (editors, proofreaders, teachers, the team). HoS: "everyone that's going to be involved should have access ... see it, proofread it, experience it." Code Aleph's own CLAUDE.md says the same ("Sharing"), strict again for the final printed version.
+- **How:** at every publish, `.github/workflows/firebase-deploy.yml` makes a read-only checkout of the private `tashbar-baltimore/code-aleph` (secret `CODE_ALEPH_TOKEN`: a fine-grained token, Contents read-only, that repository only) and `tools/aleph-reader.js` turns it into pages. Nothing from Code Aleph is stored in this public repository.
+- **To close access:** set `ALEPH_OPEN = false` in `web/build.js` and publish; `web/deploy_add.py` removes `/explore/aleph/` from the site (`_drop.json`).
+- **Until the secret is saved:** nothing changes on the site; the Explorer's "Read the books" button stays hidden.
+
 ## Next layers (in order; each its own small pull request)
 1. **A real look at each program without signing in:** a demo boy (made-up, no records saved) so a visitor can play a sample lesson in each grade, and 2.0 / Keser look links on their cards. (Today Preview needs a staff sign-in.)
 2. **Every unit and book:** the Round 2 units (`src/Units.js`) and the chapter books, each with its opening picture, its "I can" lines and a Preview button.
