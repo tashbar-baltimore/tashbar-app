@@ -102,42 +102,5 @@ function server() {
   if (!fails.length) oks.push("today's list (server, TEST- boys): core first from his own map, empty subjects go to Reading, covered only by paid mastery, 3 lessons no longer pay, the whole list pays the same bonus once (chest counts it), staff amount per boy; on for real boys too (switch 'test' = old rule); K-1 unchanged");
   return { fails, oks, demo };
 }
-/* the page: "My work" with a list (one row per thing, "0 of 6 done", Next, Arcade locked) and when it is all done */
-async function page(pg, map) {
-  const fails = [], oks = [];
-  const r = await pg.evaluate(async M0 => { const sleep = ms => new Promise(r => setTimeout(r, ms)), o = {}, sid = 'TEST-DPPAGE', tok = SRV.token;
-    const M = JSON.parse(JSON.stringify(M0)); M.sid = sid; SRV.token = null;   /* no server here: the list is handed in below */
-    A.overlay = null; A.play = null; window.TL_MAP = M; A.st = loadStudent({ id: sid, name: 'Made-up Boy D' }); A.view = 'hub'; GM.sid = ''; await sleep(20);
-    const mid = M.subjects.MATH.now, rid = M.subjects.READ.now, items = [{ k: 'READ', n: 2, c: 0, ids: [], w: 'READ', name: 'Reading' }, { k: 'LANG', n: 1, c: 0, ids: [], w: 'LANG', name: 'Writing' },
-      { k: 'MATH', n: 1, c: 0, ids: [], w: 'MATH', name: 'Math' }, { k: 'KODESH', n: 1, c: 0, ids: [], w: 'K:CHU', name: 'Kodesh' }, { k: 'KNOW', n: 1, c: 0, ids: [], w: 'SCI', name: 'Science' }];
-    window.TL_TDL.by[sid] = { v: 1, on: true, items, done: 0, total: 6, complete: false, paid: false }; render(); await sleep(30);
-    const gm = document.getElementById('gm'); const go = async t => { const h = document.querySelector('#gm .tlk-home[data-gmnav=home]'); if (h) { h.click(); await sleep(30); } const b = gm.querySelector('.gm-hts [data-gmnav=' + t + ']'); if (b) { b.click(); await sleep(30); } };
-    await go('home'); o.homeLine = (gm.querySelector('.gm-hi p') || {}).textContent || '';
-    await go('missions'); o.rows = gm.querySelectorAll('.gm-rd:not(.final):not(.rebbe)').length; o.live = gm.querySelectorAll('.gm-rd.live').length; o.head = (gm.querySelector('.gm-marq') || {}).textContent || '';
-    o.first = (gm.querySelector('.gm-rd.live') || {}).dataset ? gm.querySelector('.gm-rd.live').dataset.id : ''; o.next = (gm.querySelector('.gm-cta .gm-play') || {}).textContent || ''; o.timer = /minute|timer|⏱/i.test(gm.textContent);
-    o.readIds = [...gm.querySelectorAll('.gm-rd[data-id]')].filter(b => /READING/.test(b.textContent)).map(b => b.dataset.id);
-    await go('games'); o.locked = !!gm.querySelector('.gm-lock'); o.lockText = (gm.querySelector('.gm-lock') || {}).textContent || '';
-    /* he masters a Reading lesson on this page: the row turns done at once */
-    A.st.skills = A.st.skills || {}; A.st.skills[rid] = { m: true, at: Date.now(), first: true, stars: 3 }; GM.sig = ''; await go('missions'); o.after = (gm.querySelector('.gm-marq h1') || {}).textContent || ''; o.won = gm.querySelectorAll('.gm-rd.won').length;
-    /* the server says the whole list is done */
-    window.TL_TDL.by[sid] = { v: 1, on: true, items: items.map(x => Object.assign({}, x, { c: x.n, ids: Array.from({ length: x.n }, (_, i) => x.k + '.X.L05.0' + i) })), done: 6, total: 6, complete: true, paid: true };
-    GM.sig = ''; await go('missions'); o.doneHead = (gm.querySelector('.gm-marq') || {}).textContent || ''; await go('games'); o.open = !gm.querySelector('.gm-lock');
-    /* a boy with no list keeps the 3 rounds */
-    delete window.TL_TDL.by[sid]; GM.sig = ''; await go('missions'); o.old = gm.querySelectorAll('.gm-rd:not(.final):not(.rebbe)').length;
-    delete A.st.skills[rid]; window.TL_MAP = null; SRV.token = tok; A.view = 'hub'; return o; }, map);
-  const chk = (c, msg) => { if (!c) fails.push("today's list (page): " + msg); };
-  chk(r.rows === 6 && r.live === 1, 'My work must show one row per thing on the list, one live (got ' + r.rows + ' rows, ' + r.live + ' live)');
-  chk(/TODAY'S LIST/.test(r.head) && /0 of 6 done/.test(r.head), 'the top must say "TODAY\'S LIST · 0 of 6 done" (got "' + r.head + '")');
-  chk(/0 of 6 done today/.test(r.homeLine), 'the home line must say "0 of 6 done today" (got "' + r.homeLine + '")');
-  chk(r.first === map.subjects.READ.now, 'the first live row is his next Reading step, core first (got ' + r.first + ')');
-  chk(r.readIds.length === 2 && r.readIds[0] !== r.readIds[1], 'two Reading lines show this step and the one after it, not the same lesson twice (got ' + r.readIds + ')');
-  chk(/Next/.test(r.next), 'one Next button walks him through the list (got "' + r.next + '")');
-  chk(!r.timer, 'no minutes and no timers on My work');
-  chk(r.locked && /6 more things on today's list/.test(r.lockText), 'the Arcade is locked until the list is done, and says so (got "' + r.lockText + '")');
-  chk(/1 of 6 done/.test(r.after) && r.won === 1, 'a lesson he masters shows as done at once (got "' + r.after + '", ' + r.won + ' done)');
-  chk(/All done/.test(r.doneHead) && r.open, 'when the whole list is done: "All done" and the Arcade opens (got "' + r.doneHead + '", open ' + r.open + ')');
-  chk(r.old === 3, 'a boy with no list keeps the 3 rounds (got ' + r.old + ')');
-  if (!fails.length) oks.push("today's list (page): My work shows one row per thing (core first), \"0 of 6 done\", one Next button, no timers, Arcade locked; a mastered lesson turns done at once; all done opens the Arcade; no list = the 3 rounds as before");
-  return { fails, oks };
-}
-module.exports = { server, page };
+/* the page: the old map's My work page was deleted (2026-12-02, docs/ONE-DOOR.md); tests/lib/shell-work.js checks the same list on the new My work. */
+module.exports = { server };

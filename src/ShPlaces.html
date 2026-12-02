@@ -6,7 +6,7 @@
    Music panel, TalkRebbe). Buttons come only from the button kit (window.TLK); every place is a full page with the house top left.
    The server sets every money amount: this file only shows what the server sends (the canteen's cart line adds up the prices the
    server sent, as a money lesson; the server checks and charges). Nothing here pays, saves mastery or changes money.
-   Attributes are data-shp="..." (never the old data-cno / data-bl / data-tr / data-act), so the old screens never hear these taps.
+   Attributes are data-shp="..." (never an old screen's own attributes), so no old code hears these taps.
    Grade 2 and up only (SHK.on()); K-1 boys keep their games and see none of this. */
 (function(){
 if(!window.SHK||window.SHP) return;
