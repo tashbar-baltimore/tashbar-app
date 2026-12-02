@@ -1,0 +1,87 @@
+<!-- PortalAdmin.html (ONE DOOR, HoS approval 2026-12-01, docs/ONE-DOOR.md): Administration tools rebuilt in the staff portal, one door each.
+     School settings › Music for everyone (music): the boys' music on or off for the whole school (sound effects stay).
+     Store and canteen › Store orders (store): prizes the boys bought, waiting first: Handed out, or Cancel and refund (with why);
+       what was given back to Tashbar, Canteen Cash from Canteen Cards this week, recent store activity.
+     Staff › Staff accounts (staffacc, Head of School): every staff member's account (name, role, on or off), new account, change one,
+       a new sign-in code (given in person; never shown again).
+     docs/one-door/STAFF-FEATURES.md rows 194, 195, 226-230. Server calls (existing): sgMusicSet (MusicServer.js), stStaffOrders, stStaffSet
+     (the store; the server sets every amount and does every refund), crStaffAdmin, crStaffSave (Classroom.js). No double slash in this file. -->
+<style>
+#tp .ad-card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 16px;margin:0 0 12px}
+#tp .ad-card h3{font-size:17px;font-weight:800;margin:0 0 8px}
+#tp .ad-line{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
+#tp .ad-line:first-of-type{border-top:0}
+#tp .ad-line .ad-em{font-size:26px;flex:none}
+#tp .ad-line .ad-t{flex:1 1 220px;min-width:0}
+#tp .ad-line small{display:block;color:var(--mut);font-size:13.5px}
+#tp .ad-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 12px}
+#tp .ad-nums div{border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 14px;color:var(--mut);font-size:14px}
+#tp .ad-nums b{display:block;color:var(--ink);font-size:24px;font-weight:800}
+#tp .ad-ed{border:2px solid var(--navy);border-radius:16px;background:#fff;padding:16px;margin:0 0 16px;display:flex;flex-direction:column;gap:12px}
+#tp .ad-ed h3{margin:0;font-size:18px;font-weight:800}
+#tp .ad-big{font-size:20px;font-weight:800;margin:0 0 10px}
+@media (max-width:700px){ #tp .ad-nums{grid-template-columns:1fr} }
+</style>
+<script>
+(function wait(){
+ if(!window.TL_PORTAL||!TL_PORTAL.add||!TL_PORTAL.kit) return setTimeout(wait,60);
+ var K=TL_PORTAL.kit, P=K.P, esc=K.esc, call=K.call, tok=K.tok, toast=K.toast, me=K.me;
+ var A=P.AD={music:null,store:null,cancel:null,staff:null,ed:null,busy:false,err:''};
+ function msg(e){ return String(e&&e.message||e).replace(/^Error:\s*/,''); }
+ function money(c){ var n=Number(c)||0; return (n<0?'−':'')+'T$'+(Math.abs(n)/100).toFixed(2).replace(/\.00$/,''); }
+ function when(t){ if(!t) return ''; try{ var d=new Date(t); return d.toLocaleDateString(undefined,{month:'short',day:'numeric'})+' '+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}); }catch(e){ return ''; } }
+ function wrap(path,title,lead,body){ return K.head(path,title,lead)+'<div class="p-w p-band">'+(A.err?'<div class="p-note">'+esc(A.err)+'</div>':'')+body+'</div>'+K.foot(); }
+ function draw(v){ if(P.view===v) K.render(); }
+
+ /* ---------- Music for everyone ---------- */
+ function musicHTML(){ var off=A.music==null?!!me().musicOff:A.music;
+  return wrap('Administration › School settings','Music for everyone','The boys’ music for the whole school. Sound effects always work.',
+   '<div class="ad-card"><p class="ad-big">'+(off?'🔇 Music is off for everyone.':'🎵 Music is on. Each boy picks his own music.')+'</p><div class="p-acts"><button type="button" class="p-btn" data-pp="music" data-v="'+(off?'on':'off')+'"'+(A.busy?' disabled':'')+'>'+(off?'Turn music on':'Turn music off for everyone')+'</button></div></div>'); }
+
+ /* ---------- Store orders ---------- */
+ function loadStore(){ A.store=null; A.err=''; K.render(); call('stStaffOrders',tok()).then(function(d){ A.store=d||{waiting:[],recent:[]}; draw('store'); }).catch(function(e){ A.err=msg(e); A.store={waiting:[],recent:[]}; draw('store'); }); }
+ function storeHTML(){ var D=A.store, path='Administration › Store and canteen', T='Store orders', lead='Real prizes the boys bought. Hand the prize to the boy, then tap Handed out. If it cannot happen, Cancel and refund gives him all his money back.';
+  if(!D) return wrap(path,T,lead,'<div class="p-empty">Loading…</div>');
+  var h='<div class="ad-nums"><div>Prizes waiting<b>'+D.waiting.length+'</b></div><div>Given back to Tashbar<b>'+esc(money(D.given))+'</b></div><div>Canteen Cash from Canteen Cards this week<b>'+esc(money(D.cardsWeek))+'</b></div></div>';
+  h+='<div class="ad-card"><h3>Waiting to be handed out</h3>'+(D.waiting.length?D.waiting.map(function(o){ var c=A.cancel===o.id;
+    return '<div class="ad-line"><span class="ad-em" aria-hidden="true">'+esc(o.emoji||'🎁')+'</span><span class="ad-t"><b>'+esc(o.label)+'</b><small>'+esc(o.name)+' · '+esc(money(o.cents))+' · '+esc(when(o.at))+'</small></span>'
+     +(c?'<span style="flex:1 1 100%"><label class="p-f"><span>Why is it cancelled? He gets all his money back.</span><input class="p-in" id="adWhy" maxlength="120"></label><span class="p-acts"><button type="button" class="p-btn p-red" data-pp="cancelgo" data-id="'+esc(o.id)+'"'+(A.busy?' disabled':'')+'>Cancel and refund</button><button type="button" class="p-btn p-light" data-pp="cancelx">Keep the order</button></span></span>'
+      :'<span class="p-acts" style="margin:0"><button type="button" class="p-btn" data-pp="handed" data-id="'+esc(o.id)+'"'+(A.busy?' disabled':'')+'>✅ Handed out</button><button type="button" class="p-btn p-light" data-pp="cancel" data-id="'+esc(o.id)+'">Cancel and refund</button></span>')+'</div>'; }).join(''):'<p class="p-small2">No prizes waiting. 🎉</p>')+'</div>';
+  h+='<div class="ad-card"><h3>Recent store activity</h3>'+((D.recent||[]).length?D.recent.map(function(o){ return '<div class="ad-line"><span class="ad-em" aria-hidden="true">'+esc(o.emoji||'🎁')+'</span><span class="ad-t"><b>'+esc(o.label)+'</b><small>'+esc(o.name)+' · '+esc(money(o.cents))+' · '+esc(o.status)+' · '+esc(when(o.upd||o.at))+'</small></span></div>'; }).join(''):'<p class="p-small2">Nothing yet.</p>')+'</div>';
+  return wrap(path,T,lead,h); }
+
+ /* ---------- Staff accounts (Head of School) ---------- */
+ var ROLES=[['rebbe','Rebbe'],['teacher','Teacher'],['head','Head of School'],['office','Office'],['canteen','Canteen only']];
+ function roleName(r){ var x=ROLES.filter(function(y){ return y[0]===r; })[0]; return x?x[1]:r; }
+ function loadStaff(){ A.staff=null; A.ed=null; A.err=''; K.render(); call('crStaffAdmin',tok()).then(function(l){ A.staff=l||[]; draw('staffacc'); }).catch(function(e){ A.staff=[]; A.err=msg(e); draw('staffacc'); }); }
+ function staffHTML(){ var path='Administration › Staff', T='Staff accounts', lead='Every staff member signs in with his or her own code, so their messages, classes and lessons are their own. Give a code in person.';
+  if(!me().head&&A.staff&&!A.staff.length&&A.err) return wrap(path,T,lead,'');
+  if(!A.staff) return wrap(path,T,lead,'<div class="p-empty">Loading…</div>');
+  var h='', E=A.ed;
+  if(E) h+='<div class="ad-ed"><h3>'+(E.id?'Change '+esc(E.name):'New staff account')+'</h3>'
+   +'<label class="p-f"><span>Name</span><input class="p-in" id="adSn" maxlength="60" value="'+esc(E.name)+'" placeholder="For example: Rabbi Cohen"></label>'
+   +'<label class="p-f"><span>Role</span><select class="p-in" id="adSr">'+ROLES.map(function(r){ return '<option value="'+r[0]+'"'+(r[0]===E.role?' selected':'')+'>'+r[1]+'</option>'; }).join('')+'</select></label>'
+   +'<label class="p-f"><span>'+(E.id?'New sign-in code (leave empty to keep the old one)':'Sign-in code (4 to 8 numbers)')+'</span><input class="p-in" id="adSc" inputmode="numeric" autocomplete="off" maxlength="8" value="'+esc(E.code||'')+'"></label>'
+   +(E.id?'<label class="p-chk"><input type="checkbox" id="adSa"'+(E.active?' checked':'')+'> The account is on (can sign in)</label>':'')
+   +'<div class="p-acts"><button type="button" class="p-btn" data-pp="stsave"'+(A.busy?' disabled':'')+'>Save</button><button type="button" class="p-btn p-light" data-pp="stx">Cancel</button></div></div>';
+  else h+='<div class="p-acts" style="margin:0 0 14px"><button type="button" class="p-btn" data-pp="stnew">+ New staff account</button></div>';
+  h+='<div class="ad-card">'+(A.staff.length?A.staff.map(function(x){ return '<div class="ad-line"><span class="ad-t"><b>'+esc(x.name)+'</b><small>'+esc(roleName(x.role))+(x.active?'':' · off')+'</small></span><button type="button" class="p-btn p-light" data-pp="stedit" data-id="'+esc(x.id)+'">Change</button></div>'; }).join(''):'<p class="p-small2">No staff accounts yet.</p>')+'</div>';
+  return wrap(path,T,lead,h); }
+
+ function click(d){ var t=tok();
+  if(d.pp==='music'){ var off=d.v==='off'; A.busy=true; K.render(); call('sgMusicSet',t,off).then(function(r){ A.busy=false; A.music=!!(r&&r.off); try{ var D=me(); if(D) D.musicOff=A.music; }catch(e){} toast(A.music?'Music is off for the whole school. Sound effects still work.':'Music is on. Each boy picks his own music.'); K.render(); }).catch(function(e){ A.busy=false; toast(msg(e)); K.render(); }); return; }
+  if(d.pp==='handed'||d.pp==='cancelgo'){ var note=d.pp==='cancelgo'?((document.getElementById('adWhy')||{}).value||''):''; A.busy=true; K.render();
+   call('stStaffSet',t,d.id,d.pp==='handed'?'handed':'cancel',note).then(function(r){ A.busy=false; A.cancel=null; A.store=r||A.store; toast(d.pp==='handed'?'Handed out.':'Cancelled. He got his money back.'); K.render(); }).catch(function(e){ A.busy=false; A.err=msg(e); K.render(); }); return; }
+  if(d.pp==='cancel'){ A.cancel=d.id; K.render(); var w=document.getElementById('adWhy'); if(w) w.focus(); return; }
+  if(d.pp==='cancelx'){ A.cancel=null; K.render(); return; }
+  if(d.pp==='stnew'){ A.ed={name:'',role:'teacher',active:true}; K.render(); return; }
+  if(d.pp==='stedit'){ var x=(A.staff||[]).filter(function(y){ return y.id===d.id; })[0]; if(x) A.ed={id:x.id,name:x.name,role:x.role,active:x.active}; K.render(); var m=document.getElementById('tpM'); if(m) m.scrollTop=0; return; }
+  if(d.pp==='stx'){ A.ed=null; A.err=''; K.render(); return; }
+  if(d.pp==='stsave'&&A.ed){ var E=A.ed, v=function(id){ var n=document.getElementById(id); return n?n.value:''; }, a=document.getElementById('adSa');
+   var row={name:v('adSn'),role:v('adSr'),code:v('adSc').replace(/\D/g,''),active:a?a.checked:true}; if(E.id) row.id=E.id; A.busy=true; A.err=''; K.render();
+   call('crStaffSave',t,row).then(function(r){ A.busy=false; A.staff=r||[]; A.ed=null; toast('Staff account saved.'); K.render(); }).catch(function(e){ A.busy=false; A.err=msg(e); E.name=row.name; E.role=row.role; E.active=row.active; E.code=row.code; K.render(); }); return; } }
+ TL_PORTAL.add('music',{ load:function(){ A.music=null; A.err=''; K.render(); }, html:musicHTML, click:click });
+ TL_PORTAL.add('store',{ load:function(){ A.cancel=null; loadStore(); }, html:storeHTML, click:click });
+ TL_PORTAL.add('staffacc',{ load:loadStaff, html:staffHTML, click:click });
+})();
+</script>

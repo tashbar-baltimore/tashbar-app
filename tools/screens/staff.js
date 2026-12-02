@@ -18,6 +18,7 @@ function school() {
   const TABLES = JSON.parse(vm.runInContext('JSON.stringify(TABLES)', rt.ctx)), bk = store.books[BOOK] = { tabs: {}, order: [] };
   TABLES.forEach(n => { bk.tabs['TL ' + n] = { rows: [['Record ID', 'Record JSON', 'Updated at (UTC)', 'Updated by']] }; bk.order.push('TL ' + n); });
   call('msBootstrap');
+  if (!bk.tabs.MS_Staff) { bk.tabs.MS_Staff = { rows: [['Staff ID', 'Name', 'Code hash', 'Role', 'Active', 'Updated']] }; bk.order.push('MS_Staff'); }   /* staff accounts (pictures only) */
   const H = (s, c) => vm.runInContext('msHash_(' + JSON.stringify(s) + ',' + JSON.stringify(c) + ')', rt.ctx);
   const names = ['Avi', 'Baruch', 'Chaim', 'Dovid', 'Eli', 'Fishel', 'Gedalya', 'Hillel', 'Yitzy', 'Moshe', 'Nachum', 'Shmuel'];
   const boys = names.map((n, i) => ['MADEUP' + String(i + 1).padStart(2, '0'), 'Made-up ' + n, String(8100 + i), 'grade ' + (3 + (i % 4))]);

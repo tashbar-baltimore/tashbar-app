@@ -253,13 +253,13 @@
  ['admin','Parents and families','Family contacts','Phone and email.','Head of School','k:fam|Tap Contacts.'],
  ['admin','Schools','Schools, families and pods','Make one; print welcome cards.','Head of School','k:schools'],
  ['admin','Schools','Move boys between schools','One boy or several.','School admin','k:access|Open the Students tab.'],
- ['admin','Staff','Staff accounts','Add staff; set codes.','Head of School','k:staff'],
+ ['admin','Staff','Staff accounts','Add staff; set codes.','Head of School','page:staffacc'],
  ['admin','Staff','Who sees which boys','Each staff member’s boys.','School admin','k:access|Open the Staff tab.'],
  ['admin','Staff','Every answer to a boy','Every answer staff sent, with his note.','Head of School','page:replies'],
  ['admin','School settings','Teacher Time for the school','Periods, and who has it.','Head of School','page:ycset'],
- ['admin','School settings','Music for everyone','On or off for the school.','All staff','k:music'],
+ ['admin','School settings','Music for everyone','On or off for the school.','All staff','page:music'],
  ['admin','School settings','Departments','Course map, people, to-do, lesson review.','Department heads','k:dept'],
- ['admin','Store and canteen','Store orders','Hand out, or cancel and refund.','All staff','k:store'],
+ ['admin','Store and canteen','Store orders','Hand out, or cancel and refund.','All staff','page:store'],
  ['admin','Store and canteen','Canteen hours and crew','When the canteen runs; which boys are on the Canteen Crew.','All staff','page:canteenhours'],
  ['admin','Store and canteen','Canteen and menu','The kiosk and its menu.','All staff','k:canteen'],
  ['admin','Store and canteen','Monthly prizes','Most improved and the school goal.','Head of School','k:month|Prizes are under Stars & certificates.']];
@@ -311,10 +311,10 @@
   var by={}; ((D.ready&&D.ready.ready)||[]).forEach(function(x){ by[x.sid]=by[x.sid]||{sid:x.sid,name:x.name}; }); var RL=Object.keys(by).map(function(k){ return by[k]; });
   if(RL.length) r.push({ic:'🎓',t:RL.length+(RL.length===1?' boy is':' boys are')+' ready for a level bechina',s:boysB(RL),go:tGo('k:ready','Give the bechina')});
   var PK=((D.desk&&D.desk.picks)||[]).filter(function(p){ return !p.done; }); if(PK.length){ var pb={}; PK.forEach(function(p){ pb[p.sid]={sid:p.sid,name:p.name||p.sid}; });
-   r.push({ic:'📌',t:PK.length+' picked lesson'+(PK.length===1?' is':'s are')+' not done yet',s:boysB(Object.keys(pb).map(function(k){ return pb[k]; })),go:tGo('k:picks','See the picks')}); }
+   r.push({ic:'📌',t:PK.length+' picked lesson'+(PK.length===1?' is':'s are')+' not done yet',s:boysB(Object.keys(pb).map(function(k){ return pb[k]; })),go:tGo('page:assign','See what you gave')}); }
   var SL=(Array.isArray(D.rv)?D.rv:[]).filter(function(x){ return x.slip>0; }); if(SL.length) r.push({ic:'📉',t:SL.length+(SL.length===1?' boy has':' boys have')+' skills slipping',s:boysB(SL),go:tGo('k:slip','See who')});
   var MS=(Array.isArray(D.msg)?D.msg:[]).filter(function(m){ return !m.read; }); if(MS.length) r.push({ic:'✉️',t:MS.length+' new message'+(MS.length===1?'':'s'),s:'',go:tGo('page:messages','Read')});
-  var SW=(D.store&&D.store.waiting)||[]; if(SW.length) r.push({ic:'🏪',t:SW.length+' prize'+(SW.length===1?'':'s')+' to hand out',s:'',go:tGo('k:store','Hand them out')});
+  var SW=(D.store&&D.store.waiting)||[]; if(SW.length) r.push({ic:'🏪',t:SW.length+' prize'+(SW.length===1?'':'s')+' to hand out',s:'',go:tGo('page:store','Hand them out')});
   var RP=(D.rep&&D.rep.reports)||[]; if(RP.length) r.push({ic:'🚩',t:RP.length+' problem report'+(RP.length===1?'':'s')+' about a lesson',s:'',go:tGo('k:rep','See the reports')});
   return r; }
  function home(){ var d=me(), first=String(d.staffName||'').split(' ')[0]; loadToday(false);
