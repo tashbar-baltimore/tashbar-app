@@ -249,8 +249,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { t: '*Teach it back*: help your chavrusa fix his line.',
         act: { type: 'write', q: 'Your chavrusa wrote: "Moshe told Ari that he was late." Teach him the fix.', what: 'sentence', sentence: false,
           keys: [{ w: ['unclear', 'who is he', 'who he is', 'who was late', 'which one', 'which boy', 'either boy', 'two people', 'two boys', 'moshe or ari', 'could mean', 'could be', 'not clear', 'confusing', 'confuses', 'does not know who', 'do not know who', 'nobody knows', 'cannot tell'], neg: false, tip: 'First: say what a new reader cannot tell.' },
-            { w: ['the name', 'his name', 'right name', 'boy\'s name', 'ari\'s name', 'instead of he', 'he to ari', 'he to moshe', 'with ari', 'with ari\'s', 'with moshe', 'for ari', 'for moshe', 'to ari', 'to moshe', 'use ari', 'write ari', 'say ari', 'put ari', 'that ari was', 'ari was late', 'you are late', 'you were late', 'i was late'], neg: false, tip: 'Then: say how to fix it.' }],
-          traps: [{ w: ['is fine', 'is clear', 'nothing wrong', 'add a comma', 'spelling', 'keep he', 'keep it', 'ari that he', 'told ari he', 'use he', 'like he', 'instead of a name', 'he instead', 'at the start', 'louder', 'he and she'], tip: 'A new reader cannot tell who was late. What fixes that?' }],
+            { w: ['the name', 'his name', 'right name', 'boy\'s name', 'ari\'s name', 'instead of he', 'he to ari', 'he to moshe', 'with ari', 'with ari\'s', 'with moshe', 'for ari', 'for moshe', 'name the', 'name him', 'name who', 'it to ari', 'it to moshe', 'change it to', 'i am late', 'use ari', 'write ari', 'say ari', 'put ari', 'that ari was', 'ari was late', 'you are late', 'you were late', 'i was late'], neg: false, tip: 'Then: say how to fix it.' }],
+          traps: [{ w: ['is fine', 'is clear', 'nothing wrong', 'add a comma', 'spelling', 'keep he', 'keep it', 'ari that he', 'told ari he', 'use he', 'like he', 'instead of a name', 'he instead', 'at the start', 'louder', 'he and she', 'name he'], tip: 'A new reader cannot tell who was late. What fixes that?' }],
           caps: false, min: 5, max: 35, model: 'It is unclear: who was late? Use the name: Moshe told Ari that Ari was late.',
           say: 'Write the fix for your chavrusa.',
           how: ['First: who could he be?', 'Then: how does the reader know? Like this: "Avi met Dov, and Dov smiled."'] } }
@@ -296,9 +296,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     why: 'One kind of mistake per pass means far fewer mistakes slip through.',
     hook: { kind: 'whatswrong', pic: '🔍',
       m: { type: 'photo', id: 'w48-g8u1-opener', file: 'w48-g8u1-opener.webp', w: 1100, h: 620, alt: 'Two boys check a page proof with red pens beside stacks of the finished school newspaper', cap: 'Editing the Beacon' },
-      t: 'Benny looked for every kind of mistake in one read. Three slipped through.',
+      t: 'Benny read his report once, fast. Three mistakes slipped through.',
       q: 'What went wrong with his editing?',
-      o: ['One read hunted too many things', 'He used a red pen', 'Nothing went wrong'],
+      o: ['He hunted every kind of mistake at once', 'He used a red pen', 'Nothing went wrong'],
       pay: 'Edit in passes, big to small: the *sentences pass* first, the *marks pass* last.' },
     learn: [
       { t: 'Three passes: *sentences pass*, words pass, *marks pass*. Fixing a sentence changes its words and marks. So go big first.',
@@ -312,8 +312,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         why: 'New sentences need new marks. The *marks pass* is last.' } },
       { t: '*Teach it back*: reading forward is the *wrong tool*. It misses spelling. Help your chavrusa.',
         act: { type: 'write', q: 'Your chavrusa reads his report forward, fast, to find spelling. Teach him the fix.', what: 'sentence', sentence: false,
-          keys: [{ w: ['backward', 'backwards', 'from the end', 'last word', 'bottom up', 'reverse', 'back to front', 'end to'], neg: false, tip: 'Say which way the words pass reads.' }],
-          traps: [{ w: ['forward', 'faster', 'fast', 'read it fast', 'skim', 'read it again', 'spell check', 'more carefully', 'aloud', 'out loud', 'from the start', 'from the beginning', 'first word', 'slowly', 'run-on', 'finger'], tip: 'That tool misses spelling. How does a pro read for words?' }],
+          keys: [{ w: ['backward', 'backwards', 'from the end', 'last word first', 'from the last word', 'at the last word', 'bottom up', 'reverse', 'back to front', 'end to'], neg: false, tip: 'Say which way the words pass reads.' }],
+          traps: [{ w: ['forward', 'faster', 'fast', 'read it fast', 'skim', 'read it again', 'spell check', 'more carefully', 'aloud', 'out loud', 'from the start', 'from the beginning', 'from the first word', 'at the first word', 'slowly', 'run-on', 'finger'], tip: 'That tool misses spelling. How does a pro read for words?' }],
           caps: false, min: 5, max: 35, model: 'That is the wrong tool. Read it backward, last word first, so each word stands alone.',
           say: 'Write the fix for your chavrusa.',
           how: ['Look back at the pro tools.', 'Which way makes each word stand alone? Like this: "Read the list from the bottom up."'] } }

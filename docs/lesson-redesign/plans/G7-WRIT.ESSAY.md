@@ -111,7 +111,7 @@ Fair answers pass; copying the prompt and mixed-up answers get a tip, not a pass
 
 | # | Screen | What he sees and does | How it teaches the skill | Check |
 |---|---|---|---|---|
-| 1 | Hook (`whatswrong`, page proof) | Benny read once, fast, to fix everything; three mistakes slipped through: one read hunted too many things. | Why passes. | 2 |
+| 1 | Hook (`whatswrong`, page proof) | Benny read his report once, fast; three mistakes slipped through: he hunted every kind of mistake at once. | Why passes. | 2 |
 | 2 | Try it 1, REVIEW (dictation) | Yitzy's Hatzalah line "Does the ambulance have a siren?" built with the right spelling and mark (ambulanse, siren. are extra). | Pulls COPS. | (bridge) |
 | 3 | I do 1 (table) | The three passes, big to small, what each hunts and its tool. | The check's names. | 1, 2 |
 | 4 | I do 2 (table) | Benny's draft pass by pass: a fragment joined, Their -> There, mr. -> Mr. | One worked example per pass. | 1, 3 |
