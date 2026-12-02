@@ -6,7 +6,7 @@
 
 **The HoS decided (2026-12-02, his words):** "go with all your suggestions. Start with your math facts. Independently, we're going to be working on the Kriya ... I'm just saying 3D because I think that it's more interesting for the kids. I think that the game should have some sort of plot ... We shouldn't be replacing what we have in the regular curriculum ... when we talk about independent study, when we talk about what a kid needs to do every day, and this is going to be part of the plan."
 
-Status: **APPROVED by the HoS 2026-12-02.** His answers are in section 8.
+Status: **APPROVED by the HoS 2026-12-02.** His answers are in section 8. **The Games Sprint** (all builders, one to two weeks) runs from `docs/games/PROMPTS.md`, with the board `docs/games/BOARD.md` and the shared core `docs/games/CORE-API.md`.
 
 ## 0. What changes and what stays
 - **Nothing in the regular curriculum is removed.** Every lesson, unit and bank stays in the app. Teachers can still assign it in Teacher Time, in a classroom, or as review. The Round 2 lesson board keeps going.
