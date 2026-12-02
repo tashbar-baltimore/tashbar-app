@@ -105,7 +105,7 @@ export function startGame(cfg) {
   const $ = s => document.querySelector(s);
   $('#gtitle').textContent = cfg.title || document.title;   /* the game's name is always on screen (K-CLARITY-RULES 13) */
   const facers = [], _fq = new THREE.Quaternion(), solidLabels = [];   /* solidLabels: on a phone they float over their own box, never between two rows */   /* box labels that always face the camera (a circle label never looks like an oval, K-CLARITY-RULES 9) */
-  const W = window.__shp = { hasBonus: !!(cfg.bonus || cfg.bonusRounds), hasChant: !!(cfg.fixLesson || cfg.patternLesson || (cfg.lessons || []).some(l => l.chant)), nb: cfg.boxes.length, game: cfg.id, name: 'start', misses: 0, stars: 0, said: [], done: false, again: 0, found: 0, ready: false };
+  const W = window.__shp = { hasBonus: !!(cfg.bonus || cfg.bonusRounds), hasChant: false /* Esti 2026-12-02: no clap-along chant in Shapes */, nb: cfg.boxes.length, game: cfg.id, name: 'start', misses: 0, stars: 0, said: [], done: false, again: 0, found: 0, ready: false };
   const wait = ms => new Promise(r => setTimeout(r, FAST ? 0 : ms));
   const NB = cfg.boxes.length;
   const sortBox = (color, scale) => cfg.boxes.findIndex(b => cfg.sortBy === 'color' ? b.acceptColor === color : (scale >= 0.85) === (b.acceptSize === 'big'));
@@ -652,10 +652,7 @@ export function startGame(cfg) {
       if (o.solid === 'cyl' || o.solid === 'cube') o.turn.rotation.x = 0.45;   /* its top leans toward him, so a cylinder's circle end (a cube's top face) shows (review 2) */
       steps.push('This is a ' + L.word + '.', L.like, () => solidAction(o, L.action), ...(L.rule || []));
       if (L.tap) steps.push(L.tap, () => { setName('tap'); task = [L.tap]; return tapShape(o, L.tap, () => Promise.all([say(L.tapSay || 'Yes!'), solidAction(o, L.action)])); }, () => { setName('learn'); task = null; });
-      if (!L.chant) return steps;
-      steps.push(() => { chant(true); }, 'Clap it with me! Tap the hands.');
-      L.chant.forEach(c => steps.push(c[0], () => claps(o, c[1])));
-      steps.push(() => { chant(false); burst(o.g.position, 30); chime(true); return cheer(mendy); });
+      steps.push(() => { burst(o.g.position, 30); chime(true); return cheer(mendy); });   /* Esti 2026-12-02: no clap-along chant; a short celebration instead */
       return steps;
     }
     if (L.short) {   /* the sorter's quick review: name it, count its corners (or trace it round), its rule */
@@ -665,7 +662,7 @@ export function startGame(cfg) {
       (L.rule || []).forEach(r => { if (n && /side/i.test(r)) { steps.push(() => clearCorners(o), r, ...sideSteps(o).slice(0, -3), () => { tracer.visible = false; }, () => wait(400), () => clearBars(o)); } else steps.push(r); });   /* a rule about sides lights every side */
       steps.push(() => { clearCorners(o); return wait(200); });
       if (L.tapCorners && n) steps.push('Your turn! Tap each corner.', () => { setName('tap'); task = ['Tap each corner.']; return tapCorners(o); }, () => { setName('learn'); task = null; }, cap(WORDS[n]) + ' corners!', () => clearCorners(o));
-      if (L.chant) { steps.push(() => { chant(true); }, 'Clap it with me! Tap the hands.'); L.chant.forEach(c => steps.push(c[0], () => claps(o, c[1], c[2]))); steps.push(() => { chant(false); return cheer(mendy); }); }
+      steps.push(() => cheer(mendy));   /* Esti 2026-12-02: no clap-along chant */
       steps.push(() => glowOutline(o, false));
       return steps;
     }
@@ -681,8 +678,8 @@ export function startGame(cfg) {
       steps.push(() => { clearCorners(o); return wait(300); }, 'Your turn! Tap each corner and count.', () => { setName('tap'); task = ['Tap each corner.']; return tapCorners(o); },
         () => { setName('learn'); task = null; }, cap(WORDS[n]) + ' corners! Great counting!', () => clearCorners(o), ...(L.rule || []));
     }
-    steps.push(() => { chant(true); o.marks.forEach(m => { m.material = cMat(o); m.scale.setScalar(1.15); }); }, 'Clap it with me! Tap the hands.');
-    L.chant.forEach(c => steps.push(c[0], () => claps(o, c[1], c[2])));
+    
+    
     steps.push(() => { chant(false); burst(o.g.position, 30); chime(true); clearCorners(o); clearBars(o); return cheer(mendy); });
     if (L.noTurn) { steps.push(() => glowOutline(o, false)); return steps; }
     if (L.turn != null) steps.push(L.turnLine || 'Watch. I turn it.', () => tween(1100, k => { o.turn.rotation.z = ease(k) * L.turn; }), 'Still a ' + L.word + '!');
@@ -774,8 +771,8 @@ export function startGame(cfg) {
       'Where is the gap? Tap it!', () => { setName('tap'); task = ['Tap the gap.']; return tapPoint(gapWorld, 'Tap the gap.'); }, () => { setName('learn'); task = null; },
       'Yes! That is the gap.', 'Watch. I close it.', () => closeIt(), () => { ball.visible = true; ball.position.set(0, -0.2, 0.15); return roll(false); }, 'Now the ball stays in!',
       ...L.rule,
-      () => { chant(true); }, 'Clap it with me! Tap the hands.'];
-    L.chant.forEach(c => steps.push(c[0], () => claps(OL, c[1])));
+      ];
+    
     steps.push(() => { chant(false); return cheer(mendy); });
     return play(steps);
   }
@@ -981,8 +978,8 @@ export function startGame(cfg) {
     const steps = [() => { cheer(mendy); }, ...cfg.intro, { wait: 200 }, L.first, () => sing(null, L.say), 'The same part repeats!',
       () => coreGlow(true), L.coreLine, () => wait(500), () => coreGlow(false),
       'Your turn! Tap each one to sing.', () => { setName('tap'); task = ['Tap each one.']; return tapBeads(); }, () => { setName('learn'); task = null; },
-      () => { chant(true); }, 'Clap the pattern with me!'];
-    L.chant.forEach(c => steps.push(c[0], () => claps({ marks: [], g: PS.parts[0] }, c[1])));
+      ];
+    
     steps.push(() => { chant(false); return cheer(mendy); });
     return play(steps);
   }
@@ -1127,8 +1124,8 @@ export function startGame(cfg) {
     const both = { marks: [], g: new THREE.Group() }; scene.add(both.g);
     const steps = [() => { cheer(mendy); }, ...cfg.intro, { wait: 200 }, L.first, 'Watch them slide together.', join, L.made, () => burst(at.clone(), 26),
       L.again, apart, 'Your turn! Tap a triangle.', () => { setName('tap'); task = ['Tap a triangle.']; return tapShape(a, 'Tap a triangle.', () => join().then(() => say(L.made))); }, () => { setName('learn'); task = null; },
-      ...L.rule, () => { chant(true); }, 'Clap it with me! Tap the hands.'];
-    L.chant.forEach(c => steps.push(c[0], () => claps(a, c[1])));
+      ...L.rule, ];
+    
     steps.push(() => { chant(false); return cheer(mendy); }, () => { [a, b].forEach(o => { scene.remove(o.g); shapes.splice(shapes.indexOf(o), 1); }); scene.remove(both.g); });
     return play(steps);
   }
@@ -1235,8 +1232,8 @@ export function startGame(cfg) {
     let b2 = null;
     steps.push(() => placeAt(ball, 'top').then(() => { b2 = ball2(); }), 'Two ' + BW + 's. One is on top. One is under.',
       'Tap the ' + BW + ' on top!', () => { setName('tap'); task = ['Tap the ' + BW + ' on top.']; return tapShape(ball, 'Tap the ' + BW + ' on top.', () => Promise.all([say('Yes! On top!'), solidAction(ball, 'spin')])); }, () => { setName('learn'); task = null; },
-      ...L.rule, () => { chant(true); }, 'Clap it with me! Tap the hands.');
-    L.chant.forEach(c => steps.push(c[0], () => claps(ball, c[1])));
+      ...L.rule, );
+    
     steps.push(() => { chant(false); return cheer(mendy); }, () => { [ball, b2].forEach(o => { if (o) { scene.remove(o.g); shapes.splice(shapes.indexOf(o), 1); } }); });
     return play(steps);
   }
@@ -1374,8 +1371,8 @@ export function startGame(cfg) {
     const steps = [() => { cheer(mendy); }, ...cfg.intro, { wait: 200 }, L.first, 'The red one looks longer.', 'But look! They do not start together.',
       'Watch. I line them up at the start.', () => alignRod(a), () => alignRod(b), 'Now we can see!', 'The blue one is longer!', () => burst(b.g.position.clone().setY(1), 26),
       'Your turn! Tap the longer one.', () => { setName('tap'); task = ['Tap the longer one.']; return tapShape(b, 'Tap the longer one.', () => Promise.all([say('Yes! Longer!'), tween(500, k => { b.g.position.y = ROD_Y + Math.sin(Math.PI * k) * 0.4; })])); },
-      () => { setName('learn'); task = null; }, ...L.rule, () => { chant(true); }, 'Clap it with me! Tap the hands.'];
-    L.chant.forEach(c => steps.push(c[0], () => claps({ marks: [], g: b.g }, c[1])));
+      () => { setName('learn'); task = null; }, ...L.rule, ];
+    
     steps.push(() => { chant(false); return cheer(mendy); });
     return play(steps);
   }
@@ -1506,8 +1503,8 @@ export function startGame(cfg) {
       'Now the big ' + b.word + '.', () => putOnPan(b, 1), () => wait(900), 'The ' + a.word + ' side is still down.', 'The heavy side goes down!', 'The ' + a.word + ' is heavy. The ' + b.word + ' is light.',   /* review 2: "the heavy side goes down" only once BOTH are on (one thing alone always tips it) */   /* the words name what he sees (a balloon is a balloon) */
       'Your turn! Tap the heavy one.', () => { setName('tap'); task = ['Tap the heavy one.']; W.tapPt = () => toScreen(a.g.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, 0.3, 0)));
         return tapPoint(() => a.g.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, 0.3, 0)), 'Tap the heavy one.'); }, () => { setName('learn'); task = null; }, 'Yes! The ' + a.word + ' is heavy.',
-      ...L.rule, () => { chant(true); }, 'Clap it with me! Tap the hands.'];
-    L.chant.forEach(c => steps.push(c[0], () => claps({ marks: [], g: BS.beam }, c[1])));
+      ...L.rule, ];
+    
     steps.push(() => { chant(false); return cheer(mendy); });
     return play(steps);
   }
@@ -1526,7 +1523,7 @@ export function startGame(cfg) {
     shapes.splice(0).forEach(o => { if (o.g.parent) o.g.parent.remove(o.g); }); if (BS) { scene.remove(BS.g); BS = null; }
     mistake();
   }
-  if (BALANCED) { W.wrongBox = 9; W.nb = 2; W.hasChant = true; }
+  if (BALANCED) { W.wrongBox = 9; W.nb = 2; }
 
   function setName(n) { W.name = n; }
   async function learn() {

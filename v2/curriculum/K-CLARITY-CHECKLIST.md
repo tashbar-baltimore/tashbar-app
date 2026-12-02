@@ -362,3 +362,8 @@ After round 10 (small, tested and looked at): the two counted rows have a clear 
 | 12 | Shape party 1, 2, 3, Graduation day | 4, 4, 4, 4 (round 6) |
 
 **Every game scores 4 or more.** None reached 5; the small points each reviewer still found are in the rounds above, with the choices made.
+
+## Esti's look, 2026-12-02: no "clap it with me"
+**Esti's words:** "With the shapes, I don't really get what the point of having the clapping it out with the person. I feel like we should probably take out the clapping it out because I don't really understand what goal it gets with doing that."
+- **Changed (every Shapes game, through `kit.js`):** the "Clap it with me! Tap the hands." chant at the end of each lesson (and "Clap the pattern with me!" in the pattern lessons) is gone, with its clap button. The lesson still names the shape, counts its corners and sides with him, lets him tap each corner, and ends with a short celebration; then the game goes on as before.
+- **Tests:** the Shapes unit tests used to require the clap chant; they now fail if any clapping plays.

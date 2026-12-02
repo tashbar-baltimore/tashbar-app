@@ -81,7 +81,7 @@ module.exports = async function (browser) {
         for (const z of ['top', 'under', 'left', 'right', 'front', 'behind']) if (zz[z] !== z) bad(L + ': a drop on the "' + z + '" place counts as "' + zz[z] + '"');
         if (zz.behindMid !== 'behind') bad(L + ': a drop behind the middle of the bridge counts as "' + zz.behindMid + '", not behind');
       }
-      if (st.hasChant && !(st.claps >= 6)) bad(L + ': the clap chant did not play');
+      if (st.claps || st.boyClaps) bad(L + ': a clap-along chant still plays (Esti 2026-12-02: no clapping in Shapes)');
       await drawn('the game');
       if (!perfect) {
         await pg.evaluate(() => window.__shp.idleNow()); await pg.waitForTimeout(80);
