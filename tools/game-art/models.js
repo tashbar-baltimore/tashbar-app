@@ -98,11 +98,14 @@ const MODELS = {
       quad(g, [s * 0.7, 0.05, 0.22], [s * 1.35, 0.12, 0.08], [s * 1.35, 0.12, -0.2], [s * 0.7, 0.05, -0.18], tip); quad(g, [s * 0.7, 0.04, -0.18], [s * 1.35, 0.11, -0.2], [s * 1.35, 0.11, 0.08], [s * 0.7, 0.04, 0.22], shade(tip, 0.8));
       return g; };
     return { parts: [P('eagle', body, [0, 0, 0], [P('wingL', wing(1), [0.12, 0.05, 0]), P('wingR', wing(-1), [-0.12, 0.05, 0])])] }; },
-  /* a stone gate: two thick pillars with gold tops and a stone lintel between them (no overhang, no arch, no cross bars: never a shrine gate) */
-  'game-gate': () => ({ parts: [P('gate', merge(box(-1.7, 0, -0.45, -1.0, 3.3, 0.45, C.stone), box(1.0, 0, -0.45, 1.7, 3.3, 0.45, C.stone), box(-1.0, 2.75, -0.35, 1.0, 3.3, 0.35, C.stoneLight),
-      box(-1.8, -0.01, -0.55, -0.9, 0.4, 0.55, C.stoneDark), box(0.9, -0.01, -0.55, 1.8, 0.4, 0.55, C.stoneDark), box(-1.78, 3.3, -0.53, -0.92, 3.48, 0.53, C.gold), box(0.92, 3.3, -0.53, 1.78, 3.48, 0.53, C.gold)))] }),
-  /* a lantern on a post (lit at the end of a bridge) */
-  'game-lantern': () => ({ parts: [P('lantern', merge(cyl(0.06, 0.05, 1.6, 6, C.woodDark), box(-0.14, 1.6, -0.14, 0.14, 1.95, 0.14, C.lantern, { top: 1.2 }), cyl(0.2, 0, 0.18, 4, C.goldDeep, { y0: 1.95 })))] }),
+  /* a stone gateway: a thick wall with a square doorway, a gold band on the lintel (no overhang, no arch, no cross bars: never a shrine gate) */
+  'game-gate': () => ({ parts: [P('gate', merge(box(-2.2, 0, -0.5, -0.9, 3.4, 0.5, C.stone), box(0.9, 0, -0.5, 2.2, 3.4, 0.5, C.stone), box(-0.9, 2.6, -0.45, 0.9, 3.4, 0.45, C.stoneLight),
+      box(-2.3, -0.01, -0.6, 2.3, 0.3, 0.6, C.stoneDark), box(-2.25, 3.4, -0.55, 2.25, 3.62, 0.55, C.stoneDark), box(-0.9, 2.95, 0.451, 0.9, 3.1, 0.47, C.gold), box(-0.9, 2.95, -0.47, 0.9, 3.1, -0.451, C.gold)))] }),
+  /* a lantern on a post: four corner posts, a glowing core, a roof and a ring handle (lit at the end of a bridge) */
+  'game-lantern': () => ({ parts: [P('lantern', merge(cyl(0.06, 0.05, 1.6, 6, C.woodDark), box(-0.17, 1.6, -0.17, 0.17, 1.64, 0.17, C.goldDeep),
+      box(-0.17, 1.64, -0.17, -0.13, 1.98, -0.13, C.goldDeep), box(0.13, 1.64, -0.17, 0.17, 1.98, -0.13, C.goldDeep), box(-0.17, 1.64, 0.13, -0.13, 1.98, 0.17, C.goldDeep), box(0.13, 1.64, 0.13, 0.17, 1.98, 0.17, C.goldDeep),
+      move(ico(0.11, 1, C.lantern, 0, 1.3, true), 0, 1.81, 0), cyl(0.24, 0, 0.16, 4, C.goldDeep, { y0: 1.98 }), box(-0.015, 2.14, -0.015, 0.015, 2.2, 0.015, C.goldDeep),
+      move(rotX(cyl(0.05, 0.05, 0.015, 8, C.goldDeep, { open: true }), Math.PI / 2), 0, 2.25, 0)))] }),
   /* a crystal (a found piece, a key) */
   'game-crystal': () => ({ parts: [P('crystal', merge(cyl(0.18, 0.26, 0.35, 6, C.crystalDeep), cyl(0.26, 0, 0.6, 6, C.crystal, { y0: 0.35 })))] }),
   /* the boy (him, the player): 1.4 m, a kippah, a white long-sleeved shirt, tzitzis strings, dark trousers. Parts: head, armL, armR, legL, legR */
@@ -118,7 +121,7 @@ function person(o) { const s = o.h;   /* s scales a 1.4 m boy */
   const head = merge(move(ico(0.15, 2, C.skin, 0, 1.08, true), 0, 0.15, 0), box(-0.04, -0.02, -0.04, 0.04, 0.04, 0.04, C.skin),
     /* hair: a cap over the top and back of the head, leaving the forehead and face clear */
     !o.hat ? move(scale(ico(0.158, 1, C.hair, 0), 1.0, 0.62, 0.98), 0, 0.235, -0.035) : move(scale(ico(0.156, 1, C.hair, 0), 1, 0.7, 1), 0, 0.2, -0.05),
-    o.kippah ? move(cyl(0.095, 0.07, 0.04, 10, C.kippah), 0, 0.305, -0.04) : G(),
+    o.kippah ? move(scale(ico(0.12, 1, C.kippah, 0, 0.32), 1, 1, 1), 0, 0.29, -0.035) : G(),
     o.hat ? merge(move(cyl(0.24, 0.22, 0.022, 14, C.hat), 0, 0.26, 0), move(cyl(0.15, 0.118, 0.095, 14, C.hat), 0, 0.278, 0), move(cyl(0.152, 0.146, 0.026, 14, C.band, { open: true }), 0, 0.282, 0)) : G(),
     o.beard ? merge(move(scale(ico(0.12, 1, C.beard, 0), 1.05, 1.0, 0.75), 0, 0.02, 0.07), move(scale(ico(0.09, 1, C.beard, 0), 1, 1.2, 0.7), 0, -0.07, 0.08)) : G(),
     /* eyes, eyebrows and a smile line, just in front of the face */

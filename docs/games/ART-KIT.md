@@ -48,7 +48,7 @@ Low-poly and flat-shaded, colours in the vertices (no textures), 3-110 KB each, 
 | `game-plank` | a wooden bridge plank | |
 | `game-pine`, `game-rock`, `game-cloud`, `game-peak`, `game-island` | the world: a pine, a rock, a cloud, a snowy peak (8 m), a floating island (a place on the trail) | |
 | `game-eagle` | the eagle | `wingL`, `wingR` (rotate on z to flap) |
-| `game-gate` | a stone gate (a new place opened by mastery) | |
+| `game-gate` | a stone gateway with a square doorway (a new place opened by mastery) | |
 | `game-lantern`, `game-crystal` | a lantern on a post, a blue crystal (a found piece, a key) | |
 | `game-boy` | **the player**: a boy with a kippah, a white long-sleeved shirt, tzitzis, dark trousers (1.4 m) | `body`, `head`, `armL`, `armR`, `legL`, `legR` (rotate on x to walk) |
 | `game-guide` | **the guide**: a rebbe with a black hat, a beard, a dark suit (1.8 m) | the same as the boy |
