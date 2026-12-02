@@ -12,6 +12,9 @@ const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 const tween = (ms, fn) => new Promise(res => { const t0 = performance.now(), d = T(ms); (function f() { const t = Math.min(1, (performance.now() - t0) / d); fn(ease(t), t); if (t < 1) requestAnimationFrame(f); else res(); })(); });
 const wait = ms => new Promise(r => setTimeout(r, T(ms)));
 
+/* a number of any size drawn digit by digit (U5.num draws one numeral) */
+export const digits = n => String(n).split('').map(d => window.U5 ? U5.num(+d) : d).join('');
+
 export function mount(host, opt) {
   opt = Object.assign({ band: null, kids: ['avi', 'mendy'] }, opt || {});
   host.classList.add('p6world');
@@ -83,7 +86,7 @@ export function mount(host, opt) {
   function unspot(id) { const d = spots.get(id); if (d) { d.el.remove(); spots.delete(id); } }
   layer.addEventListener('pointerdown', e => { const s = e.target.closest('.tspot'); if (!s || !api.onTap) return; NK.unlock(); api.onTap(s.dataset.id, s, e); });
   function tag(i, n) { let d = tags.get(i); if (!d) { d = { el: document.createElement('div') }; d.el.className = 'ttag'; layer.appendChild(d.el); tags.set(i, d); }
-    d.obj = cars[i].g; d.el.innerHTML = n == null ? '<b>?</b>' : (window.U5 ? U5.num(n) : n); d.el.style.display = ''; }
+    d.obj = cars[i].g; d.el.innerHTML = n == null ? '<b>?</b>' : digits(n); d.el.style.display = ''; }
   function untag(i) { const d = tags.get(i); if (d) { d.el.remove(); tags.delete(i); } }
   const v = new THREE.Vector3(), v2 = new THREE.Vector3();
   function place() {
@@ -130,6 +133,9 @@ export function mount(host, opt) {
       fill(l, l.crates.length + 1); const b = l.crates[l.crates.length - 1]; NK.sound.pop(); await tween(260, e => { b.position.y = (1 - e) * 0.8; }); },
     async takeCrate() { const l = cars[cars.length - 1]; if (!l || !l.crates.length) return; const b = l.crates.pop(); await tween(240, e => { b.position.y = e * 0.8; b.scale.setScalar(1 - e); }); b.parent.remove(b);
       if (!l.crates.length) { train.remove(l.g); cars.pop(); untag(cars.length); placeTrain(); } },
+    /* the last car leaves (rolls off to the right) */
+    async dropCar() { const c = cars.pop(); if (!c) return; untag(cars.length); const x0 = c.g.position.x; await tween(450, e => { c.g.position.x = x0 + e * 3; c.g.scale.setScalar(1 - e * 0.6); }); train.remove(c.g); c.g.scale.setScalar(1);
+      const t0 = train.position.x, t1 = anchor - carX(Math.max(0, cars.length - 1)); await tween(350, e => { train.position.x = t0 + (t1 - t0) * e; }); if (waiting) layout(); },
     tag(i, n) { if (cars[i]) tag(i, n); }, untag, untagAll() { [...tags.keys()].forEach(untag); },
     async bumpCar(i) { const c = cars[i]; if (!c) return; await tween(380, (e, t) => c.crates.forEach(b => { b.position.y = Math.sin(Math.PI * t) * 0.35; })); },
     async bumpCrates(i, say) { const c = cars[i]; if (!c) return; for (let j = 0; j < c.crates.length; j++) { const b = c.crates[j]; await tween(220, (e, t) => { b.position.y = Math.sin(Math.PI * t) * 0.3; }); b.position.y = 0; if (say) await say(j); } },
