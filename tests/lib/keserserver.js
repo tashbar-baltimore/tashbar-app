@@ -128,11 +128,11 @@ module.exports = async function keserServer() {
       t(!((await call('girls', [ST])).result || []).some(g => g.id === su2.result.me.id), 'a removed girl is off the list');
       /* gems and house points (keser/GEMS.md, M. Heinemann 2026-11-30) */
       { const T = si.result.token; let r = await call('saveSteps', [T, [{ sid: 'g1', lesson: 'L.A', step: 'q', q: 'x', right: true }, { sid: 'g2', lesson: 'L.A', step: 'q', q: 'x', right: false }, { sid: 'g3', lesson: 'L.A', step: 'end', done: true }]]);
-        t(r.ok && r.result.gems === 11, 'a right answer pays 1 gem, a wrong one none, a finished lesson 10 (got ' + (r.result && r.result.gems) + ')');
+        t(r.ok && r.result.gems === 11 + 5 && r.result.badges.join() === 'First Step', 'a right answer pays 1 gem, a wrong one none, a finished lesson 10, and her first lesson earns the First Step badge (5) (got ' + (r.result && r.result.gems) + ')');
         r = await call('saveSteps', [T, [{ sid: 'g1', lesson: 'L.A', step: 'q', q: 'x', right: true }, { sid: 'g3', lesson: 'L.A', step: 'end', done: true }]]); t(r.ok && r.result.gems === 0, 'the same steps sent again pay nothing');
         r = await call('saveSteps', [T, [{ sid: 'g4', lesson: 'L.A', step: 'end', done: true }]]); t(r.ok && r.result.gems === 0, 'finishing the same lesson again pays nothing');
-        r = await call('saveSteps', [T, [{ sid: 'g5', lesson: 'L.B', step: 'end', done: true }, { sid: 'g6', lesson: 'L.C', step: 'end', done: true }]]); t(r.ok && r.result.gems === 30, 'the third lesson in one day pays the daily goal (10 + 10 + 10 extra)');
-        const my = await call('myGems', [T]); t(my.ok && my.result.gems === 41 && my.result.house === 'malchus' && my.result.toNext === 959 && my.result.houses.malchus === 0, 'myGems: her gems, her house, how many to her next house point');
+        r = await call('saveSteps', [T, [{ sid: 'g5', lesson: 'L.B', step: 'end', done: true }, { sid: 'g6', lesson: 'L.C', step: 'end', done: true }]]); t(r.ok && r.result.gems === 30 + 5 && r.result.badges.join() === 'Goal Getter', 'the third lesson in one day pays the daily goal (10 + 10 + 10 extra) and the Goal Getter badge (5)');
+        const my = await call('myGems', [T]); t(my.ok && my.result.gems === 51 && my.result.house === 'malchus' && my.result.toNext === 949 && my.result.houses.malchus === 0, 'myGems: her gems, her house, how many to her next house point');
         t(/girls only/.test(err(await call('myGems', [ST]))), 'staff cannot call myGems');
         db.docs.get('girls/' + su.result.me.id).gems = 2950; const m2 = await call('myGems', [T]); t(m2.result.houses.malchus === 2 && m2.result.toNext === 50, 'every 1,000 of her gems is a point for her house');
         const ed = await call('editGirl', [ST, su.result.me.id, { house: 'kehuna' }]); t(ed.ok && ed.result.house === 'kehuna' && (await call('myGems', [T])).result.houses.kehuna === 2, 'a teacher can change her house, and her points move with her');
@@ -160,11 +160,33 @@ module.exports = async function keserServer() {
           t(!JSON.stringify(tp.result).match(/gems|code/i), 'House Points app: no girl\'s gems or any code on the teachers\' screen');
           await call('undoPoints', [ST, leads.id]); }
         /* streaks and the treasure chest, by the day (Shabbos does not break a streak) */
-        const P = K.payFor, st = (d, n, goal) => ({ [d]: { n: n || 1, goal: !!goal } });
+        const ALL = {}; K.BADGES.forEach(b => { ALL[b.id] = 1; });   /* every badge already earned, so these check only the streak and chest gems */
+        const P = (g, f, d) => K.payFor(Object.assign({ badges: ALL }, g), f, d), st = (d, n, goal) => ({ [d]: { n: n || 1, goal: !!goal } });
         t(P({ days: Object.assign(st('2026-11-29'), st('2026-11-30')) }, [{ right: true }], '2026-12-01').gems === 1 + 10, 'a third school day in a row pays the 3-day streak');
         t(P({ days: Object.assign(st('2026-11-26'), st('2026-11-27'), st('2026-11-29'), st('2026-11-30')) }, [{ right: true }], '2026-12-01').gems === 1 + 25, 'a fifth school day in a row pays the 5-day streak (Shabbos skipped)');
         t(P({ days: Object.assign(st('2026-11-29'), st('2026-11-30')) }, [{ right: true }], '2026-12-02').gems === 1, 'a missed school day breaks the streak');
         t(P({ days: Object.assign(st('2026-11-29', 3, 1), st('2026-11-30', 3, 1), st('2026-12-01', 3, 1), st('2026-12-02', 2)) }, [{ done: true, lesson: 'Z' }], '2026-12-02').gems === 10 + 10 + 50, 'the daily goal on a fourth day of the week opens the treasure chest (50)');
+        /* THE CROWN & TROPHY ROOM (M. Heinemann 2026-12-01): badges by the day, each once; levels and trophies by her gems */
+        let q = K.payFor({ days: Object.assign(st('2026-11-29'), st('2026-11-30')), badges: { first: 1 }, rights: 99, fin: { a: 1 } }, [{ right: true }], '2026-12-01');
+        t(q.gems === 1 + 10 + 5 + 5 && q.newBadges.join() === 'Sharp Eyes,On a Roll' && q.rights === 100 && q.best === 3, 'her 100th right answer and a 3-day streak earn Sharp Eyes and On a Roll (5 + 5) (got ' + q.gems + ' ' + q.newBadges + ')');
+        q = K.payFor(Object.assign({ days: Object.assign(st('2026-11-29'), st('2026-11-30')) }, q), [{ right: true }], '2026-12-01');
+        t(q.newBadges.length === 0, 'a badge is earned only once');
+        db.docs.get('girls/' + su.result.me.id).gems = 51;   /* an earlier check set 2,950 */
+        const R = await call('myRoom', [T]); const rm = R.result || {};
+        t(R.ok && rm.gems === 51 && rm.level.name === 'Pearl' && rm.level.next.name === 'Amethyst' && rm.level.next.at === 100, 'myRoom: her gems and jewel level (Pearl, next Amethyst at 100) (got ' + JSON.stringify([R.error, rm.gems, rm.level]) + ')');
+        t(rm.badges && rm.badges.length === 12 && rm.badges.filter(b => b.earned).map(b => b.id).join() === 'first,goal' && rm.badges.find(b => b.id === 'lessons10').have === 3, 'myRoom: twelve badges, the ones she earned, and how close she is (3 of 10 lessons)');
+        t(rm.trophies && rm.trophies.length === 7 && !rm.trophies.some(x => x.earned) && rm.streak.now === 1 && rm.lessons === 3 && rm.rights === 1, 'myRoom: seven trophies (none yet), 1 day in a row, 3 lessons, 1 right answer (got ' + JSON.stringify([rm.streak, rm.lessons, rm.rights, (rm.trophies || []).length]) + ')');
+        t(/girls only/.test(err(await call('myRoom', [ST]))), 'staff cannot call myRoom');
+        const gid = su.result.me.id, gdoc = db.docs.get('girls/' + gid), keepG = gdoc.gems; gdoc.gems = 1600;
+        const R2 = (await call('myRoom', [T])).result; t(R2.level.name === 'Ruby' && R2.trophies.filter(x => x.earned).map(x => x.name).join() === 'Amethyst Trophy,Sapphire Trophy,Emerald Trophy,Ruby Trophy', 'at 1,600 gems she is Ruby and has the Amethyst, Sapphire, Emerald and Ruby trophies');
+        gdoc.gems = 95; r = await call('saveSteps', [T, Array.from({ length: 5 }, (_, i) => ({ sid: 'lv' + i, lesson: 'L.A', step: 'q', q: 'x', right: true }))]);
+        t(r.ok && r.result.level === 'Amethyst', 'crossing 100 gems tells her she reached the Amethyst level');
+        gdoc.gems = keepG;
+        const rl = ['Rashi-Lookalikes', 'Rashi-Final-letters', 'Rashi-Letter-match', 'Rashi-Memory', 'Rashi-Word-match', 'Rashi-Odd-one-out', 'Rashi-Name-tags'];
+        await call('saveSteps', [T, rl.map((l, i) => ({ sid: 'rl' + i, lesson: l, step: 'end', done: true }))]);
+        t((await call('myRoom', [T])).result.trophies.find(x => x.id === 'lab-rashi').earned, 'finishing every Rashi Lab game earns the Rashi Reader trophy');
+        /* a girl from before the room: her right answers are counted once from her saved steps */
+        const old = db.docs.get('girls/' + gid); delete old.rights; const R3 = (await call('myRoom', [T])).result; t(R3.rights === 6, 'a girl from before the room gets her right answers counted from her saved steps (got ' + R3.rights + ')');
       }
       for (let i = 0; i < 10; i++) await call('signUp', [{ first: 'Made', last: 'Up' + 'abcdefghij'[i], grade: '2', code: '10' + (10 + i), house: 'kehuna' }], '10.41.0.1');
       t(/Too many tries/.test(err(await call('signUp', [{ first: 'Made', last: 'Upk', grade: '2', code: '1099', house: 'malchus' }], '10.41.0.1'))), 'one device can make only 10 sign-ups in ten minutes');

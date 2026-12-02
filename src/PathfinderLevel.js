@@ -19,7 +19,8 @@
    (f) kmMapFor_ adds .lc to his map (it rides with sign-in): no extra trip to the server on the way home.
    Storage: PF_Passes (one row per check taken). Answers also go to PF_Answers (phase "level check"). */
 var PF_LC = {
-  ON: true,
+  ON: false,   /* HoS DECISION 2026-12-01: "turn off the level check everywhere ... instantly a kid can get right into the work". Off = no
+                  "Level check first" stop on his map, every lesson pays in full, nothing waits. Passes and skipped skills already saved still count. */
   SUBJ: ['MATH', 'READ'],
   CAP: 10,          /* questions at most */
   MIN: 3,           /* a level with fewer usable questions has no check (and so is never cut) */
@@ -71,8 +72,12 @@ function pfLcPick_(subj, lvl, seen, appr, salt) {
 }
 /* Is there a level check at this subject level? (static: the bank and the built lessons; never his own answers) */
 var PF_LC_AV_ = {};
-function pfLcAvail_(subj, lvl, appr) {
-  if (!PF_LC.ON || PF_LC.SUBJ.indexOf(subj) < 0 || !(lvl >= PF_LC.FROM_LEVEL && lvl <= 9)) return false;
+/* HoS DECISION 2026-12-02: "there should be level check bonuses at the end of each ... unit or level for an optional extra money,
+   take it or leave it". So PF_LC.ON (off) only stops the check from GATING him (no "Level check first" stop, full pay); the check
+   itself still exists for the optional bonus (BonusTests.js). pfLcBank_ = is there a check here at all; pfLcAvail_ = does it gate. */
+function pfLcAvail_(subj, lvl, appr) { return !!PF_LC.ON && pfLcBank_(subj, lvl, appr); }
+function pfLcBank_(subj, lvl, appr) {
+  if (PF_LC.SUBJ.indexOf(subj) < 0 || !(lvl >= PF_LC.FROM_LEVEL && lvl <= 9)) return false;
   var key = subj + '|' + lvl + '|' + appr; if (key in PF_LC_AV_) return PF_LC_AV_[key];
   var ids = pfLcPick_(subj, lvl, {}, appr, 'avail'), sk = {}, story = ''; ids.forEach(function (id) { var it = pfIx_().byId[id]; sk[it.skill] = 1; if (it.passage) story = it.passage; });
   var words = story && PF_BANK.passages[story] ? String(PF_BANK.passages[story].text || '').split(/\s+/).length : 0;
@@ -80,7 +85,7 @@ function pfLcAvail_(subj, lvl, appr) {
   return (PF_LC_AV_[key] = ids.length >= PF_LC.MIN && Object.keys(sk).length >= PF_LC.MIN_SKILLS);
 }
 var PF_LC_MIN_ = {};
-function pfLcMinutes_(subj, lvl, appr) { return pfLcAvail_(subj, lvl, appr) ? PF_LC_MIN_[subj + '|' + lvl + '|' + appr] || PF_LC.MINUTES : 0; }
+function pfLcMinutes_(subj, lvl, appr) { return pfLcBank_(subj, lvl, appr) ? PF_LC_MIN_[subj + '|' + lvl + '|' + appr] || PF_LC.MINUTES : 0; }
 /* His passes: {MATH: {'5': {at, right, of, old}}, READ: {...}, known: {skill: 1}}. Cached 6 hours and written through on every save
    (the only way a pass is added), with a memo for this request. */
 var PF_LP_MEMO_ = {};
@@ -105,10 +110,10 @@ function pfLevelRate_(sid, lessonId) {
   if (!subj || !lvl || !pfLcAvail_(subj, lvl, pfAppr_(sid))) return 1;
   return pfLcHas_(sid, subj, lvl) ? 1 : PF_REWARD.rate;
 }
-/* for the boy's map (kmMapFor_): per subject, levels 1-9: 0 = no check there, 1 = check waiting (lessons there pay 25%), 2 = Level Pass;
+/* for the boy's map (kmMapFor_): per subject, levels 1-9: 0 = no check there, 1 = check waiting (lessons there pay 25% while PF_REWARD.ON), 2 = Level Pass;
    plus the skills he already knows (skipped). */
 function pfLcMap_(sid) {
-  var p = pfLcPasses_(sid), appr = pfAppr_(sid), out = { min: {}, known: Object.keys(p.known || {}) };
+  var p = pfLcPasses_(sid), appr = pfAppr_(sid), out = { min: {}, known: Object.keys(p.known || {}), cut: !!(typeof PF_REWARD !== 'undefined' && PF_REWARD.ON) };   /* cut: the 25% pay cut is on (off since HoS 2026-12-01); the page names pay only while it is */
   PF_LC.SUBJ.forEach(function (k) { var a = [], m = []; for (var L = 1; L <= 9; L++) { a.push(!pfLcAvail_(k, L, appr) ? 0 : p[k][String(L)] ? 2 : 1); m.push(pfLcMinutes_(k, L, appr)); } out[k] = a; out.min[k] = m; });
   return out;
 }
@@ -140,16 +145,16 @@ function pfLcItems_(q) {
 /* the boy opens the check for one subject level. null = no check there; {done: true} = he already has this Level Pass */
 function pfLevelCheckStart(token, subj, lvl) {
   var q = pfLcKid_(token, subj, lvl);
-  if (!pfLcAvail_(q.subj, q.lvl, q.appr)) return null;
+  if (!pfLcBank_(q.subj, q.lvl, q.appr)) return null;
   if (pfLcHas_(q.sid, q.subj, q.lvl)) return { done: true, subject: q.subj, level: q.lvl };
   var ids = pfLcItems_(q); if (!ids.length) return null;
   var fake = { ans: [], eng: 'E', appr: q.appr };
   return { subject: q.subj, level: q.lvl, minutes: pfLcMinutes_(q.subj, q.lvl, q.appr), items: ids.map(function (id) { var o = pfPresent_(pfIx_().byId[id], fake, q.sid + '|lc'); delete o.n; delete o.minMs; return o; }) };
 }
-/* answers: [{item, value}]. Scored here. Saves his Level Pass (any score) and the skills he already knows. Pays nothing. */
+/* answers: [{item, value}]. Scored here. Saves his Level Pass (any score) and the skills he already knows. Pays only the bonus for taking it (BonusTests.js, HoS 2026-12-01). */
 function pfLevelCheckSave(token, subj, lvl, answers) {
   var q = pfLcKid_(token, subj, lvl);
-  if (!pfLcAvail_(q.subj, q.lvl, q.appr)) throw new Error('There is no level check here.');
+  if (!pfLcBank_(q.subj, q.lvl, q.appr)) throw new Error('There is no level check here.');
   return pfLock_(function () {
     PF_LP_MEMO_ = {}; try { CacheService.getScriptCache().remove('pf_lp_' + q.sid); } catch (e) {}
     var have = pfLcPasses_(q.sid)[q.subj][String(q.lvl)];
@@ -169,7 +174,9 @@ function pfLevelCheckSave(token, subj, lvl, answers) {
     PF_LP_MEMO_ = {}; try { CacheService.getScriptCache().remove('pf_lp_' + q.sid); } catch (e) {}
     pfLcPasses_(q.sid);   /* re-read and re-cache with the new pass */
     var names = {}; (plList_(q.subj) || []).forEach(function (x) { names[x[0]] = [x[1], x[2] || '']; });
-    return { subject: q.subj, level: q.lvl, pass: true, right: right, of: ids.length, known: known, names: known.map(function (id) { return names[id] || [id, '']; }) };
+    /* BONUS TESTS (BonusTests.js, HoS DECISION 2026-12-01): taking it, any score, pays the bonus once; the server sets the amount */
+    var bonus = 0; try { if (typeof btLevelPaid_ === 'function') bonus = btLevelPaid_(q.sid, q.subj, q.lvl, sc.filter(function (s) { return s.code !== 'blank'; }).length, ids.length); } catch (e) { bonus = 0; }
+    return { subject: q.subj, level: q.lvl, pass: true, right: right, of: ids.length, known: known, names: known.map(function (id) { return names[id] || [id, '']; }), bonus: bonus, balance: bonus ? msBalanceDollars_(q.sid) : null };
   });
 }
 /* staff Pathfinder report (pfReport .levelChecks): every level check he took */

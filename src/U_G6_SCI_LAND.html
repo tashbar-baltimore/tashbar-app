@@ -123,9 +123,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           show: [0, 1], extra: ['The core pours lava straight up.'],
           tell: { 'The core pours lava straight up.': 'Magma forms in the mantle, not the core.' },
           say: 'Read the first two steps. Put the last two in their boxes.',
-          how: ['Read each box, from deep down up.', 'Ask: what happens when the *pressure* is too great?'] } },
+          how: ['Read each box, from deep down to the top.', 'Ask: what happens when the pressure gets too big?'] } },
       /* I do 3: silica, the key word that makes lava sticky, with a real glassy rock */
-      { t: 'Sticky lava has more *silica*, like glass and sand. Silica makes lava thick, so gas gets trapped.',
+      { t: 'Sticky lava has more *silica*. Glass and sand are made of silica. Silica makes lava thick, so gas gets trapped.',
         m: M('obsidian-black-glassy', 'Obsidian: glassy rock from lava full of silica') },
       /* I do 4: the worked chart of runny and sticky lava, as he would teach it back; he finishes the last row */
       { t: 'Teach a chavrusa: *runny* lava or *sticky* lava?',
@@ -332,7 +332,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     'Order these from coolest to hottest.': 'Ask: how deep does each one come from?\nThe deeper it comes from, the hotter it is.\nLike this: soup is cooler than lava, and lava is cooler than the deep mantle.\nPut the coolest first.' }) });
   KEEP('SCI.LAND.L07.02', { unit: 'U_G6_SCI_LAND', s: 'Magma rises and waits.\nPressure builds, and it bursts out as lava.\nRunny lava flows; sticky lava explodes.', q: BOTH({
     'Hawaii’s volcanoes ooze rivers of lava instead of exploding. What kind of lava do they have?': 'Rivers flow; they do not blast.\nWhich lava lets the gas slip out, so it flows?\nLike this: water pours out of a cup; cold honey sticks.\nTap the lava that flows.',
-    'Lava at 1,150°C cools to 700°C and stops flowing. How many degrees did it cool?': 'Take the end temperature away from the start temperature.\nLike this: 1,200 °C to 700 °C: 1,200 − 700 = 500 degrees.\nType how many degrees it cooled.',
+    'Why does magma rise up toward the surface?': 'Think back to the cork in water. Why does it pop up?\nAsk the same question about magma and the rock around it.\nLike this: oil floats on water, because oil is lighter for its size.',
     'Order these from the deepest to the highest.': 'Follow the magma from underground up to the sky.\nIt waits deep down, rises up the tube, comes out the top.\nLike this: a basement, the stairs, the roof, the sky above.\nPut the deepest first.' }) });
   KEEP('SCI.LAND.L07.03', { unit: 'U_G6_SCI_LAND', s: 'Stuck plates slip and shake the ground.\nEach magnitude step is 10 times more.\nDrop, cover, hold on; outside, an open spot.', q: BOTH({
     'You are outside when the ground starts shaking. Where should you go?': 'Ask: what could fall on me here?\nTrees, walls and wires can fall when the ground shakes.\nLike this: at a park, go to the middle of the grass.\nTap the spot where nothing can fall.',
@@ -342,5 +342,18 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     'In the middle of the Atlantic Ocean, two plates pull apart. What fills the gap?': 'When plates pull apart, something rises from below.\nIt fills the gap, then cools into new rock.\nLike this: a crack in the ice fills with water from below, then freezes.\nTap what comes up from under the crust.',
     'Iceland is pulling apart about 2 cm each year. How many cm wider will it get in 30 years?': 'Distance = cm each year × number of years.\nLike this: 4 cm a year for 10 years: 4 × 10 = 40 cm.\nType the answer.',
     'Order the GPS steps that show a plate is moving.': 'Set up the station before you can measure.\nMeasure once, wait a year, measure again, then compare.\nLike this: mark your height on a wall, mark it again next year, then compare.\nPut the steps in order.' }) });
+  /* Quality look 2026-12-02 (issue #1182): Show me check 2 asked a subtraction (1,150 - 700), not this lesson's skill. It now asks why
+     magma rises (taught on learn card 2). The shared pack (packs/ScienceMore2.html) is unchanged: the check list is fixed here, at load and
+     each time the lesson is built. */
+  var OLDQ = 'Lava at 1,150°C cools to 700°C and stops flowing. How many degrees did it cool?', NEWQ = 'Why does magma rise up toward the surface?';
+  function magmaQ(L) { try {
+    var BA = typeof BANK_ALL !== 'undefined' ? BANK_ALL : null, C = L || (BA && BA['SCI.LAND.L07.02'] && BA['SCI.LAND.L07.02'].check);
+    (Array.isArray(C) ? C : []).forEach(function (c) { if (!c || c.q !== OLDQ) return; delete c.t; delete c.a;
+      c.q = NEWQ; c.o = ['It is less dense than the rock around it', 'The ash cloud pulls it up', 'It is colder than the rock around it']; c.h = 'Think of a cork under water.'; });
+  } catch (e) {} }
+  magmaQ();
+  window.TL_PIC_MAP = window.TL_PIC_MAP || {};
+  window.TL_PIC_MAP['SCI.LAND.L07.02|' + NEWQ] = { id: 'volcano-inside-drawing', mark: [] };
+  try { if (typeof buildMission === 'function') { var bmL = buildMission; buildMission = function (id) { if (id === 'SCI.LAND.L07.02') magmaQ(); return bmL.apply(this, arguments); }; } } catch (e) {}
 })(window.ONE_BITE, window.TL_DO);
 </script>

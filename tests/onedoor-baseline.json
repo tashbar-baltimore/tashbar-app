@@ -1,29 +1,29 @@
 {
  "_note": "One door (docs/ONE-DOOR.md): what is left of the old screens. These numbers may only go DOWN. Never raise one.",
  "boy": {
-  "old button tour (TLTOUR / pftour)": 7,
-  "old level check (tlOpenCheck)": 5,
-  "old placement pages (tlFindLevel / tlFindReadLevel)": 5,
+  "old button tour (TLTOUR / pftour)": 0,
+  "old level check (tlOpenCheck)": 0,
+  "old placement pages (tlFindLevel / tlFindReadLevel)": 0,
   "old level panels (tlFindLevelCard)": 4,
   "old Chumash page (tlChm)": 15,
   "old mastery review (tlMasteryQuick)": 2,
   "old Daily Mix (TLREVIEW)": 4,
   "old Kinder Kriyah frame (tlKinderKriyah)": 2,
-  "old Block Builders frame (BBX.openBook)": 3,
-  "old Chumash Lab frame (CLAB.openLab)": 3,
-  "old music panel (openMusicPanel)": 1,
-  "old Library (data-bl-open)": 1,
-  "old Store (tlStore)": 1,
-  "old Canteen (data-cno)": 2,
-  "old map pages (GM.tab)": 3,
-  "old map buttons (data-gmnav)": 1,
+  "old Block Builders frame (BBX.openBook)": 2,
+  "old Chumash Lab frame (CLAB.openLab)": 2,
+  "old music panel (openMusicPanel)": 0,
+  "old Library (data-bl-open)": 0,
+  "old Store (tlStore)": 0,
+  "old Canteen (data-cno)": 1,
+  "old map pages (GM.tab)": 2,
+  "old map buttons (data-gmnav)": 0,
   "old Talk to my Rebbe (tlTalkRebbe)": 0
  },
  "staff": {
-  "portal tools that open the classic staff screen": 36,
-  "two portal doors to the same classic tool": 10,
+  "portal tools that open the classic staff screen": 33,
+  "two portal doors to the same classic tool": 9,
   "portal tools that are only a description (info)": 0,
-  "\"Classic staff screen\" button": 1,
+  "\"Classic staff screen\" button": 0,
   "words about the app on the staff portal": 0
  }
 }

@@ -15,24 +15,42 @@ module.exports = function levelPass() {
   TABLES.forEach(n => { bk.tabs['TL ' + n] = { rows: [['Record ID', 'Record JSON', 'Updated at (UTC)', 'Updated by']] }; bk.order.push('TL ' + n); });
   call('msBootstrap');
   const H = (s, c) => vm.runInContext('msHash_(' + JSON.stringify(s) + ',' + JSON.stringify(c) + ')', rt.ctx);
-  const boys = [['TESTLP01', 'Made-up Boy A', '7311', 'grade 5'], ['TESTLP02', 'Made-up Boy B', '7312', 'grade 4']];
+  const boys = [['TESTLP01', 'Made-up Boy A', '7311', 'grade 5'], ['TESTLP02', 'Made-up Boy B', '7312', 'grade 4'], ['TESTLP03', 'Made-up Boy C', '7313', 'grade 4']];
   const roster = bk.tabs.MS_Roster.rows; boys.forEach((b, i) => { const row = roster[0].map(() => ''); row[0] = b[0]; row[1] = b[1]; row[5] = 'lpsalt' + i; row[6] = H('lpsalt' + i, b[2]); row[7] = true; row[8] = b[3]; roster.push(row); });
   vm.runInContext("CacheService.getScriptCache().put('ms_tok_lp-staff', JSON.stringify({role:'staff',sid:null,pid:null,staff:null,who:{id:'LPT',name:'Made-up Rebbe',role:'head'}}), 600)", rt.ctx);
   const place = (sid, key, level) => { try { call('libApply', 'lp-staff', { action: 'place', boys: [sid], key, level }); } catch (e) { fails.push('level pass: placing ' + key + ' ' + level + ' failed: ' + e.message); } };
   place('TESTLP01', 'MATH', 5); place('TESTLP01', 'READ', 5);
-  bk.tabs.MS_State.rows.push(['TESTLP01', JSON.stringify({ id: 'TESTLP01', skills: {} }), new Date(), 1], ['TESTLP02', JSON.stringify({ id: 'TESTLP02', skills: {} }), new Date(), 1]);
+  bk.tabs.MS_State.rows.push(['TESTLP01', JSON.stringify({ id: 'TESTLP01', skills: {} }), new Date(), 1], ['TESTLP02', JSON.stringify({ id: 'TESTLP02', skills: {} }), new Date(), 1], ['TESTLP03', JSON.stringify({ id: 'TESTLP03', skills: {} }), new Date(), 1]);
   const chk = (c, msg) => { if (!c) fails.push('level pass: ' + msg); return c; };
   /* pay one right answer in a lesson through the real msSave; returns the cents the ledger row got */
   let n = 0; const pay = (tok, sid, skill) => { n++; const before = ev("moneyRowsFor_('" + sid + "').length");
     call('msSave', tok, sid, { id: sid, skills: {} }, [{ skill, phase: 'practice', item: 'q' + n, ok: true, first: false, at: Date.now() }], []);
     const rows = ev("moneyRowsFor_('" + sid + "')").slice(before).filter(r => r.lessonId === skill && r.type === 'earn'); return rows.length ? rows[0].cents : null; };
+  /* 0. HoS DECISION 2026-12-01 ("turn off the level check everywhere ... instantly a kid can get right into the work"): with the real
+        setting (PF_LC.ON false) no level waits on his map and every lesson pays in full; the check itself stays, optional (HoS 2026-12-02). */
+  { chk(ev('PF_LC.ON') === false, 'the level check must be OFF (HoS 2026-12-01)');
+    const sc = call('msSignInFast', '7313'), MC = sc && sc.map; chk(MC && MC.lc && ['MATH', 'READ'].every(k => MC.lc[k].every(v => v === 0)), 'level check off: no level check waits on his map (got ' + JSON.stringify(MC && MC.lc && [MC.lc.MATH, MC.lc.READ]) + ')');
+    const cL5 = MC && MC.subjects.MATH.skills.filter(y => y[1])[0]; const c0 = cL5 ? pay(sc.token, 'TESTLP03', cL5[0]) : null; chk(c0 === 100, 'level check off: a Math lesson pays in full with no check (got ' + c0 + ')');
+    /* HoS DECISION 2026-12-02: the check stays as an optional bonus ("take it or leave it"): it opens if he chooses it, but never gates him */
+    const opt = call('pfLevelCheckStart', sc.token, 'MATH', 5); chk(opt && (opt.done || (opt.items || []).length), 'level check off: the optional bonus check still opens when he chooses it (HoS 2026-12-02)');
+    chk(ev('pfRewardRate_("TESTLP03")') === 1, 'level check off: the Store and Canteen note says full pay'); }
+  /* the rest proves the machinery still works, should the Head of School ever switch it back on */
+  vm.runInContext('PF_LC.ON = true', rt.ctx);
   const si = call('msSignInFast', '7311'); if (!si || !si.ok || si.sid !== 'TESTLP01') return { fails: fails.concat('level pass: made-up boy A could not sign in'), ms, notes };
   const tok = si.token, M = si.map;
   if (!chk(M && M.lc && Array.isArray(M.lc.MATH) && M.lc.MATH.length === 9, 'the map that rides with sign-in must carry .lc (the level checks)')) return { fails, ms, notes };
   chk(M.lc.MATH[4] === 1, 'Math Level 5 must have a level check waiting (got ' + M.lc.MATH[4] + ')');
   chk(!JSON.stringify(M.lc).match(/TESTLP02|7311|lpsalt/), 'the level check list holds only his own data');
   const mathL5 = M.subjects.MATH.skills.filter(y => y[1]).map(y => y[0]);
-  /* 1. no pass at a checkable level: 25% */
+  /* 0. HoS DECISION 2026-12-01 ("take out all pathfinder tests and pre lesson checks for now"): the check no longer pops before a lesson,
+     so the shipped default is NO cut (PF_REWARD.ON false): a boy whose level check waits gets full pay, and his map says no cut (lc.cut).
+     The cut mechanism below is still tested, with PF_REWARD.ON switched on inside this test only. */
+  chk(ev('PF_REWARD.ON') === false, 'HoS 2026-12-01: the 25% pay cut must ship OFF (PF_REWARD.ON is ' + ev('PF_REWARD.ON') + ')');
+  chk(M.lc.cut === false, 'with the cut off, the map must say so (lc.cut false; got ' + M.lc.cut + ')');
+  { const c0 = pay(tok, 'TESTLP01', mathL5[0]); chk(c0 === 100, 'HoS 2026-12-01: with the shipped default, a Math Level 5 right answer before the level check pays in full (got ' + c0 + ')'); }
+  vm.runInContext('PF_REWARD.ON = true', rt.ctx);
+  chk(call('kmMyMap', tok).lc.cut === true, 'with the cut on, the map must say so (lc.cut true)');
+  /* 1. no pass at a checkable level: 25% (mechanism, PF_REWARD.ON true) */
   const c1 = pay(tok, 'TESTLP01', mathL5[0]); chk(c1 === 25, 'before the level check a Math Level 5 right answer pays 25¢ of $1 (got ' + c1 + ')');
   /* 2. a level with no check is never cut: Kodesh, Writing, and any Math/Reading level the bank cannot check */
   const ck = pay(tok, 'TESTLP01', 'LK.CHU.L03.03'); chk(ck === 100, 'a Kodesh lesson is never cut (got ' + ck + ')');
@@ -90,6 +108,7 @@ module.exports = function levelPass() {
   try { const rep = call('pfReport', 'lp-staff', 'TESTLP01'); chk(rep.levelChecks && rep.levelChecks.length === 1 && rep.levelChecks[0].level === 5 && rep.levelChecks[0].known.length === 2, 'the staff Pathfinder report lists the level check'); } catch (e) { fails.push('level pass: staff pfReport failed: ' + e.message); }
   try { const g = call('pfGateInfo', tok); chk(g && !g.show, 'the big Pathfinder gate is retired (pfGateInfo.show must be false)'); } catch (e) { fails.push('level pass: pfGateInfo failed: ' + e.message); }
   notes.push('checkable levels: MATH ' + M.lc.MATH.join('') + ' READ ' + M.lc.READ.join('') + ' (0 none, 1 waiting, 2 pass)');
+  vm.runInContext('PF_REWARD.ON = false', rt.ctx);
   return { fails, ms, notes };
 };
 if (require.main === module) { const r = module.exports(); console.log(JSON.stringify(r.ms), r.notes.join(' | ')); console.log(r.fails.length ? r.fails.join('\n') : 'LEVEL PASS OK'); }

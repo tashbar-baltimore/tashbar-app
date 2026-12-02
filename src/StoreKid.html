@@ -126,7 +126,8 @@ body.st-theme-gold{background:linear-gradient(160deg,#FEF3C7,#E9C46A 50%,#B08968
 .stcard .pr,.stcard .tag,.stcard .need,.stlist .li .st,.stcard .soon{background:none;box-shadow:none;padding:0;border-radius:0}
 .stcard .tag{z-index:3}
 .stcard:has(>.tag) .stpv{margin-top:26px}
-.stcard .pr .tlk-pill{font-size:17px;padding:5px 12px}.stbal .tlk-box{text-align:right}.stbal .tlk-box b{font-size:30px;line-height:1.05}.stbal .tlk-box small{font-size:11px;display:block}
+.stcard .pr .tlk-pill{font-size:17px;padding:5px 12px}.stbal .tlk-box{text-align:right}
+.stbal{display:flex;align-items:center;gap:10px}.stbal .tl-fxt{flex:none}.stbal .tlk-box b{font-size:30px;line-height:1.05}.stbal .tlk-box small{font-size:11px;display:block}
 .stbal span.tlk-box{display:inline-grid;opacity:1;font-size:inherit;text-transform:none;letter-spacing:0}.stbal .tlk-box small{text-transform:uppercase;letter-spacing:.06em}.stbal .tlk-box b{color:inherit;text-shadow:none;font-weight:800}
 .stkpis span.tlk-box{display:grid;text-align:left;padding:12px 14px;font-size:inherit}.stkpis span.tlk-money{color:var(--tlk-money-fg)}.stkpis span.tlk-prog{color:var(--tlk-prog-fg)}.stkpis .tlk-box b{color:inherit;font-size:24px}
 .stset{background:none;padding:0;color:#C4B5FD}
@@ -230,6 +231,7 @@ function syncOwned(){ const s=ST(); s.owned=(T.info&&T.info.owned)||[]; Object.k
 
 /* ---------- 3+4. payday and interest (once a week) ---------- */
 function weekly(){ try{ const I=T.info, s=ST(); if(!I||A.view!=='hub'||modalOpen()) return;
+  if(window.SHK&&SHK.on()) return;   /* ONE DOOR (docs/ONE-DOOR.md): the new shell's My money shows payday itself; never the old Store */
   const dow=new Date().getDay(); if((dow===4||dow===5)&&s.payday!==I.week.week&&I.week.earned>0){ s.payday=I.week.week; save(); setTimeout(()=>{ T.tab='week'; openStore(true); paydayShow(); },1500); }
 }catch(e){} }
 function save(){ try{ clearTimeout(T.sv); T.sv=setTimeout(()=>{ try{ saveStudent(A.st); }catch(e){} },1500); }catch(e){} }
@@ -249,7 +251,7 @@ function draw(){ if(!T.open) return; let o=document.getElementById('tlstore'); c
   const I=T.info, bal=Number(A.st.balance)||0;
   o.innerHTML=`<div class="stbox" role="dialog" aria-modal="true" aria-label="Tashbar Store">${window.TLK?TLK.x('data-st="close"','tr'):'<button class="stx" data-st="close" aria-label="Close the store">✕</button>'}
    <div class="sthead"><h2>🏪 Tashbar Store</h2><small>Spend it, save it, or give it. Everything here is paid with your Tashbar cash.</small>
-   <div class="stbal">${window.TLK?TLK.box('money','My money',$(bal)):'<span>My money</span><b>'+$(bal)+'</b>'}</div>${I&&I.pf<1&&window.tlQuarterHTML?window.tlQuarterHTML(I.pf,true):''}
+   <div class="stbal">${window.tlFxToolHTML?window.tlFxToolHTML():''}${window.TLK?TLK.box('money','My money',$(bal)):'<span>My money</span><b>'+$(bal)+'</b>'}</div>${I&&I.pf<1&&window.tlQuarterHTML?window.tlQuarterHTML(I.pf,true):''}
    <div class="sttabs" role="tablist">${TABS.map(t=>T.tab===t[0]?`<span class="stcur" role="tab" aria-selected="true">${P('now',t[1])}</span>`:KQ(t[1],`role="tab" aria-selected="false" data-st="tab" data-t="${t[0]}"`)).join('')}</div></div>
    <div class="stbody">${!I?'<p>Opening the store…</p>':body(I,bal)}<p class="err" role="alert">${E(T.err)}</p></div>${T.confirm?conf(T.confirm,bal):''}</div>`;
   const b=o.querySelector('.stbody'); if(b) b.scrollTop=keep;
@@ -362,10 +364,13 @@ render=function(){ const out=_r.apply(this,arguments); try{
 
 /* upgrades in play: buddy cheers, silly sounds, star trail */
 const _p3=window.p3Ans;
-window.p3Ans=function(p,it,ok){ try{ if(ok){ const w=ST().wear||{}, calm=!!(window.tlCalm&&window.tlCalm());   /* COINS OFF THE LESSON (OneBite.html): no fireworks or pet over the lesson; the sounds stay */
-  if(w.combo==='bonus-combo'&&p&&p.combo>0&&p.combo%3===0&&!calm) setTimeout(fireworks,250);
+window.p3Ans=function(p,it,ok){ try{ if(ok){ const w=ST().wear||{}, calm=!!(window.tlCalm&&window.tlCalm()), off=!!(window.tlEffectsOff&&window.tlEffectsOff()), PR=window.tlPerch;
+  /* EFFECTS SWITCH (HoS 2026-12-01: "bought items should be brought into lessons"): in a lesson the pet and the fireworks show in an empty spot
+     (tlPerch, OneBite.html), never on the lesson; with his effects off they do not show at all. The sounds stay. */
+  if(w.combo==='bonus-combo'&&p&&p.combo>0&&p.combo%3===0&&!off) setTimeout(calm?()=>{ if(PR) PR.burst(TAPS['tap-fireworks'].cols); }:fireworks,250);
   if(w.sound==='sound-duck') setTimeout(quack,140); if(w.sound==='sound-drum') setTimeout(drum,140);
-  const pet=w.pet&&item(w.pet); if(pet&&!rmo()&&!calm){ const q=document.querySelector('.qcard'); const [x,y]=q?[q.getBoundingClientRect().right-40,q.getBoundingClientRect().top+10]:[innerWidth-90,120]; const e=document.createElement('i'); e.className='stpop'; e.textContent=pet.emoji; e.style.left=x+'px'; e.style.top=y+'px'; document.body.appendChild(e); e.animate([{transform:'translateY(30px) scale(.4)',opacity:0},{transform:'translateY(-20px) scale(1.2) rotate(-10deg)',opacity:1,offset:.4},{transform:'translateY(0) scale(1)',opacity:0}],{duration:1100}).onfinish=()=>e.remove(); }
+  const pet=w.pet&&item(w.pet); if(pet&&!rmo()&&!off&&calm){ if(PR) PR.pet(pet.emoji); }
+  else if(pet&&!rmo()&&!off){ const q=document.querySelector('.qcard'); const [x,y]=q?[q.getBoundingClientRect().right-40,q.getBoundingClientRect().top+10]:[innerWidth-90,120]; const e=document.createElement('i'); e.className='stpop'; e.textContent=pet.emoji; e.style.left=x+'px'; e.style.top=y+'px'; document.body.appendChild(e); e.animate([{transform:'translateY(30px) scale(.4)',opacity:0},{transform:'translateY(-20px) scale(1.2) rotate(-10deg)',opacity:1,offset:.4},{transform:'translateY(0) scale(1)',opacity:0}],{duration:1100}).onfinish=()=>e.remove(); }
 } }catch(e){} return _p3?_p3.apply(this,arguments):undefined; };
 /* ---------- 8. FUN SHOP 2 ---------- */
 const hasIt=id=>owned(id)||((ST().owned||[]).indexOf(id)>=0);

@@ -32,8 +32,12 @@ function pfHandoffRedeem(code) {
    PF_REWARD.rate ONLY for a lesson in a Math / Reading level that has a level check and where he has no Level Pass yet
    (pfLevelRate_ in PathfinderLevel.js). Not cut, as before: the Pathfinder's own pay (lessonId PATHFINDER), staff rows (e.by),
    interest, store, gifts, refunds; and now also every earning that is not a lesson in such a level (Kodesh, other subjects,
-   streaks, daily goal, treasure chest). PF_REWARD.ON = false turns every cut off. */
-var PF_REWARD = { ON: true, rate: 0.25 };
+   streaks, daily goal, treasure chest). PF_REWARD.ON = false turns every cut off.
+   HEAD OF SCHOOL DECISION 2026-12-01: "lets take out all pathfinder tests and pre lesson checks for now ... until its up and running we
+   should have it as an assessment feature and or an administrative option or as a bonus add on". The level check no longer pops before
+   a lesson (PathfinderCard.html PF_LC_BEFORE = 'off'), so no boy may be underpaid for a check he is no longer asked to take: the cut is
+   OFF (every lesson pays in full). The mechanism stays, tested with ON = true (tests/lib/levelpass.js). */
+var PF_REWARD = { ON: false, rate: 0.25 };
 /* the share for one earning (Money.js) */
 function pfLessonRate_(sid, lessonId) { try { return typeof pfLevelRate_ === 'function' ? pfLevelRate_(String(sid || ''), lessonId) : 1; } catch (e) { return 1; } }
 /* for the Store and Canteen note (Canteen.js cnPfRate_): a quarter while a level he is on now still waits for its check */
