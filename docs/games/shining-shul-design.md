@@ -1,5 +1,16 @@
 # The Shining Shul: the design (How to daven)
 
+> **HoS decisions (2026-12-02): "You got it right ... all these things."** The direction is now **"Counted"**, binding on every round:
+> - **Main target: the older boy (about 11-14) who is not comfortable in shul**; younger boys can play too.
+> - **Story:** he turns bar mitzvah in 30 days and will be counted in the minyan. Each world is a morning in shul before that day, with **a mentor** beside him (an older bochur, kind and funny, never embarrassing). The suspense: every morning the shul waits for a minyan, and the countdown runs. The finale: his bar mitzvah morning: he walks in, he makes the tenth, the shul cheers, he leads Ashrei.
+> - **Comfort first:** a "You are here" strip of the whole morning (with the page in his siddur once the HoS names the siddur); the mentor whispers what is coming before each moment; each new part is practised first in the empty shul with the mentor, then with the minyan; one line of heart (why) for each part; real situations (coming late and catching up, losing his place, a kibbud like opening the Aron, a friend talking to him, someone in Shemoneh Esrei in his way); spaced review.
+> - **Cast:** a new older main boy and the mentor, in a calmer, more grown-up style (not the young Zoomers). The shul room pictures stay, redrawn with plain window panes (no cross shapes).
+> - **Tefillin:** a later world on putting on tefillin and its moments.
+> - **The microphone:** later (answers said aloud); tapping for now.
+> - **Minhag questions:** the defaults in `docs/games/shining-shul-minhagim.md` stand.
+>
+> Sections a-j below are the first design; where they differ from this box (the Zoomers, Zeidy Shlomo's return, Grades 2-5), this box wins.
+
 Made with `docs/games/GAME-BUILDER-PROMPT.md` v2, 2026-12-01. Asked for by the HoS the same day: a separate game for **"what to do when, how to do it"** in davening and **"how to conduct himself in a shul"**, next to Morning Express (which is only about saying the words).
 
 **The HoS's words for this game (2026-12-01):** "Everything [should] have an element of suspense ... but happy vibes ... all the relationships should be happy, should be fun, should be exciting, should be purposeful. That davening accomplishes something, davening is something to look forward to."

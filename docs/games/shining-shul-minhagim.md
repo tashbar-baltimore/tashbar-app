@@ -47,7 +47,7 @@ Never the Divine Name in writing: ה׳, אלקים, ה׳ צְבָקוֹת.
 
 ## Fresh review (2026-12-02)
 A fresh reviewer checked all 32 rows: Hebrew correct, no Divine Name, every line 12 words or fewer. Fixed: rows 15 (when to let go), 19 (the bow words), 21 (a wrong choice that could also be right), 16 (no Amen and no talking after Ga'al Yisrael), 26 and 28 (wording).
-**Doubts for a rebbe** (the game follows the row as written until a rebbe says otherwise):
+**Doubts for a rebbe** (HoS 2026-12-02: the suggested defaults stand: yes to 1, 3, 4, 5, 6, 7, 8, 9; row 13 aloud so he hears himself; row 16 stand at צוּר יִשְׂרָאֵל):
 1. Row 1: calm inside the door, though we hurry to shul: right lesson?
 2. Row 13: how loud is "aloud" for a boy's first pasuk of Shema?
 3. Row 16: stand at צוּר יִשְׂרָאֵל, at תְּהִלּוֹת לְאֵל עֶלְיוֹן, or only before the steps?

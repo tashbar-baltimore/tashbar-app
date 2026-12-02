@@ -40,3 +40,32 @@ Ordered from the HoS's image account by email (Game Builder prompt v2, Part 5). 
 
 ## Status
 - 2026-12-02: ordered by email (subject "Tashbar picture order SS-1: The Shining Shul, 20 pictures").
+
+## Order SS-2 (2026-12-02): the "Counted" direction (HoS: older boy, mentor, calmer style, plain windows)
+Emailed in the SS-1 thread. **Stop** the SS-1 items not yet sent that use the young Zoomers (4-11, 16-17); SS-1's title and Zeidy's return (1, 18) are no longer used. **Keep:** the room (2, 3, redrawn as below), chazzan (12), siddur shelf (13), door (14), the man in Shemoneh Esrei (15), effects (19), wood (20).
+
+**Style for SS-2 (replaces the Pixar look for people):** "A calmer, more grown-up graphic-novel illustration with cinematic warm light: realistic proportions, not cartoony, real-world shul, honey wood and morning sun." Same rules line.
+
+**New cast:**
+- **Eli** (the main boy, 12, almost bar mitzvah): medium build, short dark-brown hair, black velvet kippah, white shirt, dark pants, tzitzis out, a slightly unsure but friendly face that grows more confident.
+- **Shimmy** (the mentor, 18, a yeshiva bochur): tall, short beard starting, black hat and jacket, a big warm smile, easy and funny.
+- **Reb Dovid the gabbai** and **Reb Ezra the chazzan** as in SS-1, in the new style.
+- **The minyan:** nine men of all ages in the new style.
+
+| # | File | Screen | Size (px) | Prompt |
+|---|---|---|---|---|
+| 1 | ss2-shul-dawn | Room at dawn (replaces SS-1 #2) | 1600x900 | The same room and angle as the picture already made (attached), but every window a plain single pane of glass with no crossbars at all. |
+| 2 | ss2-shul-sun | Room in full sun (replaces SS-1 #3) | 1600x900 | As 1, in full golden morning sun. |
+| 3 | ss2-title | Title screen | 1600x900 | Eli standing at the bottom of the shul steps at sunrise looking up at the open glowing door, a little unsure; Shimmy on the top step turning back with a big smile and a wave to come in. Plain window panes. |
+| 4 | ss2-eli-sheet | His moves | 2560x512, 5 frames of 512x512, white, same scale | Eli: sitting with a siddur; standing; bowing; covering his eyes with his right hand; on his toes with feet together. |
+| 5 | ss2-eli-sheet-2 | More moves | 2560x512, 5 frames, white, same scale | Eli: holding the two front tzitzis; kissing his tzitzis; a small step forward with feet together; sitting with his head resting on his left arm; looking lost in his siddur. |
+| 6 | ss2-shimmy-sheet | The mentor | 2560x512, 5 frames, white, same scale | Shimmy: leaning over to whisper kindly; pointing at the right place in Eli's siddur; thumbs-up; laughing warmly; arm around Eli's shoulder. |
+| 7 | ss2-minyan-sitting | The minyan | 1600x900, transparent | Nine men and Eli sitting on benches seen from behind and to the side, siddurim open, tallisos on the men. |
+| 8 | ss2-minyan-standing | The minyan | 1600x900, transparent | The same people, same angle and size, standing. |
+| 9 | ss2-minyan-bow | The minyan | 1600x900, transparent | The same people, bowing together. |
+| 10 | ss2-minyan-kedusha | Kedusha | 1600x900, transparent | The same people, feet together, rising on their toes, faces lifted. |
+| 11 | ss2-gabbai-sheet | The gabbai | 2048x512, 4 frames, white | Reb Dovid: handing out a siddur; thumbs-up; counting the men on his fingers, hopeful; arms wide with joy. |
+| 12 | ss2-counted | The finale | 1600x900 | Eli walking into the bright shul on his bar mitzvah morning, new tefillin bag under his arm; the gabbai joyfully counting him as the tenth; Shimmy and the men smiling and welcoming him. |
+| 13 | ss2-ashrei | The finale | 1600x900 | Eli standing at the amud, a little nervous and proud, leading the shul; Shimmy giving a thumbs-up from the bench. |
+| 14 | ss2-kedusha-light | Big moment | 1600x900 | The whole shul (new style) rising on their toes together as golden light sweeps up the room. |
+| 15 | ss2-shema-hush | Big moment | 1600x900 | The shul quiet and still, every man and Eli covering their eyes, soft light filling the room. |
