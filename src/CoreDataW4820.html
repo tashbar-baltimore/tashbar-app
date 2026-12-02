@@ -27,7 +27,7 @@
     {t:'sort', q:'Too big, or about one thing?', bins:[{id:'B',label:'📚 Too big'},{id:'O',label:'🎯 About one thing'}],
       items:[{label:'What is everything about the ocean?',bin:'B'},{label:'How do all animals get ready for winter?',bin:'B'},{label:'What is everything about birds?',bin:'B'},{label:'How do geese fly such a long way?',bin:'O'},{label:'How do birds use the sun?',bin:'O'},{label:'Why do birds fly south in the fall?',bin:'O'}],
       h:'Everything and all make a question too big. A question about one thing can be answered in a short report.'},
-    {t:'write', q:'Your turn. Pick a topic you wonder about: birds, the harbor, the moon or trains. Write three research questions about it. Check each one: Is it about one thing? Does it need more than one word to answer? Circle your best one.', min:0, checks:['❓ My questions start with How or Why.','🎯 Each one asks about one thing, not everything.','📚 A book could answer my best question.'], h:'Start with How or Why. Then ask about one thing you really wonder about. If one word answers it, turn it around.'}
+    {t:'write', q:'Your turn. Pick a topic you wonder about: birds, the harbor, the moon or trains. Write three research questions about it. Check each one: Is it about one thing? Does it need more than one word to answer? Circle your best one.', min:15, checks:['❓ My questions start with How or Why.','🎯 Each one asks about one thing, not everything.','📚 A book could answer my best question.'], h:'Start with How or Why. Then ask about one thing you really wonder about. If one word answers it, turn it around.'}
   ],
   check:[
     {q:'Binyamin wonders about the Baltimore harbor. He writes: “What is everything about the ocean?” What is wrong?', o:['Too big','Yes or no','Good research question'], h:'Does it ask about one thing, or about everything?'},
@@ -61,7 +61,7 @@
     {t:'sort', q:'Article: “Canada geese fly in a V shape, which saves energy on the long trip.” Keep it in the note, or leave it out?', bins:[{id:'K',label:'📝 Key word: keep'},{id:'L',label:'✂️ Little word: leave out'}],
       items:[{label:'geese',bin:'K'},{label:'V shape',bin:'K'},{label:'saves energy',bin:'K'},{label:'which',bin:'L'},{label:'in a',bin:'L'},{label:'on the',bin:'L'}],
       h:'Keep the words that hold the fact: who, what, and what it does. Leave out little words.'},
-    {t:'write', q:'Your turn. Here is the practice article, How Birds Find Their Way: “The earth acts like a giant magnet. Many birds can sense the earth’s magnetism, almost like a compass inside them. Birds also follow things they can see from the sky, like rivers, coasts and mountains.” Take one note for each sentence, in key words. Then take notes the same way from one page of a real book on your own research question.', min:0, checks:['📝 Each note is 2 to 5 key words.','📋 I did not copy a whole sentence.','✅ I checked the text: every note is still true.'], h:'Read one sentence. Cover it. Ask: what is the fact? Write only the words that hold it. Then uncover and check.'}
+    {t:'write', q:'Your turn. Here is the practice article, How Birds Find Their Way: “The earth acts like a giant magnet. Many birds can sense the earth’s magnetism, almost like a compass inside them. Birds also follow things they can see from the sky, like rivers, coasts and mountains.” Take one note for each sentence, in key words. Then take notes the same way from one page of a real book on your own research question.', min:12, checks:['📝 Each note is 2 to 5 key words.','📋 I did not copy a whole sentence.','✅ I checked the text: every note is still true.'], h:'Read one sentence. Cover it. Ask: what is the fact? Write only the words that hold it. Then uncover and check.'}
   ],
   check:[
     {q:'Dovid reads a book about the harbor: “Big ships use tugboats to turn in the harbor.” His note says: “Big ships use tugboats to turn in the harbor.” What is wrong?', o:['Copied','Lost the fact','Key words'], h:'Is the note the whole sentence, word for word?'},
@@ -95,7 +95,7 @@
       h:'The book told about fall, the sun and the stars. The article told about magnetism, rivers and geese. Both sources go on the list.'},
     {t:'pairs', q:'Match each mistake to its fix.', pairs:[['“a library book”','Write its title and author.'],['Title and author mixed up','The author is the person after “by.”'],['A fact from the article, but no article on the list','Add a line for the article.']],
       h:'What is wrong? Find the fix for that problem.'},
-    {t:'write', q:'Your turn. Find two sources on your research question: two books, or a book and an article, from home, school or the library. Under your notes, write “Where I Found It.” Then write one line for each source: the title, then by, then the author.', min:0, checks:['📕 Each line has the title.','✍️ Each line has the author, after “by.”','📚 Every source I took notes from is on my list.'], h:'Look on the cover or at the top for the title. Look for “by” to find the author. One line for each source.'}
+    {t:'write', q:'Your turn. Find two sources on your research question: two books, or a book and an article, from home, school or the library. Under your notes, write “Where I Found It.” Then write one line for each source: the title, then by, then the author.', min:12, checks:['📕 Each line has the title.','✍️ Each line has the author, after “by.”','📚 Every source I took notes from is on my list.'], h:'Look on the cover or at the top for the title. Look for “by” to find the author. One line for each source.'}
   ],
   check:[
     {q:'Binyamin’s book cover says: Trains of Long Ago, by Peter Lang. What is “Peter Lang”?', o:['Author','Title','Tells nothing'], h:'Which name comes after “by”?'},
@@ -129,7 +129,7 @@
     {t:'sort', q:'Revising now, or editing later?', bins:[{id:'V',label:'🔧 Revising (ARMS)'},{id:'E',label:'✏️ Editing (later)'}],
       items:[{label:'Add a detail the reader needs',bin:'V'},{label:'Remove an off-topic sentence',bin:'V'},{label:'Move the wrap-up sentence to the end',bin:'V'},{label:'Swap a weak word for a better one',bin:'V'},{label:'Fix a spelling',bin:'E'},{label:'Put in a capital letter',bin:'E'},{label:'Put a period at the end',bin:'E'}],
       h:'Revising changes the meaning. Editing fixes spelling, capitals and marks.'},
-    {t:'write', q:'Your turn. Take a paragraph you wrote this year, or your bird or research paragraph. Read it out loud. Ask the ARMS questions: Is something missing? Is something extra? Is a sentence out of place? Is a word weak? Make your changes, and mark each one A, R, M or S in the margin.', min:0, checks:['➕ I added a word or detail the reader needed.','✂️ I removed or moved a sentence that was off topic or out of place.','🔁 I swapped at least one weak word for a better one.'], h:'Read it aloud, slowly. Stop at each sentence and ask the four ARMS questions. Leave spelling for later.'}
+    {t:'write', q:'Your turn. Take a paragraph you wrote this year, or your bird or research paragraph. Read it out loud. Ask the ARMS questions: Is something missing? Is something extra? Is a sentence out of place? Is a word weak? Make your changes, and mark each one A, R, M or S in the margin.', min:20, checks:['➕ I added a word or detail the reader needed.','✂️ I removed or moved a sentence that was off topic or out of place.','🔁 I swapped at least one weak word for a better one.'], h:'Read it aloud, slowly. Stop at each sentence and ask the four ARMS questions. Leave spelling for later.'}
   ],
   check:[
     {q:'Dovid’s paragraph is about how a lighthouse helps ships at night. One sentence says: “My Zeidy likes fishing.” Which ARMS move fixes it?', o:['Remove','Add','Substitute'], h:'Is the sentence about how a lighthouse helps ships?'},
@@ -163,7 +163,7 @@
     {t:'sort', q:'Ready for the Gazette, or still needs a COPS fix?', bins:[{id:'R',label:'✅ Ready'},{id:'F',label:'🚧 Needs a COPS fix'}],
       items:[{label:'Birds follow rivers, coasts and mountains.',bin:'R'},{label:'Many birds fly south in the fall.',bin:'R'},{label:'birds follow rivers.',bin:'F'},{label:'Birds follow rivers coasts and mountains.',bin:'F'},{label:'Birds use the stars at nite.',bin:'F'}],
       h:'Check C, O, P and S. Look for commas in a list, too.'},
-    {t:'write', q:'Your turn. Take the paragraph you revised with ARMS. Now edit it with COPS. Read it four times: once for Capitals, once out loud for Order of words, once for Punctuation, once for Spelling. Fix each thing you find.', min:0, checks:['🔠 C: Every sentence and every name starts with a capital.','🗣️ O: I read it aloud: the words are in order, none missing.','❗ P and S: Every sentence has an end mark, and I checked my spelling.'], h:'One COPS letter at a time. Read slowly. Point to each word with your finger for Spelling.'}
+    {t:'write', q:'Your turn. Take the paragraph you revised with ARMS. Now edit it with COPS. Read it four times: once for Capitals, once out loud for Order of words, once for Punctuation, once for Spelling. Fix each thing you find.', min:20, checks:['🔠 C: Every sentence and every name starts with a capital.','🗣️ O: I read it aloud: the words are in order, none missing.','❗ P and S: Every sentence has an end mark, and I checked my spelling.'], h:'One COPS letter at a time. Read slowly. Point to each word with your finger for Spelling.'}
   ],
   check:[
     {q:'Dovid’s report says: “A lighthouse helps ships at night” with no mark at the end. Which COPS letter fixes it?', o:['Punctuation','Capitals','Spelling'], h:'What is missing at the end?'},
@@ -197,7 +197,7 @@
       h:'A full answer tells the detail from the text: it saves energy. “Because they do” tells nothing.'},
     {t:'pairs', q:'Match each mistake to its fix.', pairs:[['Guess, not from the text','Find the sentence in the text.'],['Detail does not answer','Reread the question, then find the right detail.'],['No detail','Add the detail from the text.']],
       h:'What went wrong? Find the step that fixes it.'},
-    {t:'write', q:'Your turn. Read this page of the practice book: “In the fall, many birds fly south, where they can find more food for the winter. Birds use the sun to tell which way is south. Birds that fly at night use the stars instead.” Answer in full sentences, each with a detail from the text. 1. Why do many birds fly south in the fall? 2. How do birds that fly at night find the way?', min:0, checks:['❓ I read each question: what does it ask?','🔍 Each answer uses a detail from the text.','✅ I turned the question around into a full sentence.'], h:'For each question, find the sentence that answers it. Start your answer with the question turned around. Then add the detail.'}
+    {t:'write', q:'Your turn. Read this page of the practice book: “In the fall, many birds fly south, where they can find more food for the winter. Birds use the sun to tell which way is south. Birds that fly at night use the stars instead.” Answer in full sentences, each with a detail from the text. 1. Why do many birds fly south in the fall? 2. How do birds that fly at night find the way?', min:16, checks:['❓ I read each question: what does it ask?','🔍 Each answer uses a detail from the text.','✅ I turned the question around into a full sentence.'], h:'For each question, find the sentence that answers it. Start your answer with the question turned around. Then add the detail.'}
   ],
   check:[
     {q:'Text: “A tugboat is small but strong. It pushes big ships into their place at the dock.” Question: What does a tugboat do? Binyamin answers: “It pushes big ships into their place at the dock.” What kind of answer is it?', o:['Answers from the text','Guess, not from the text','Detail does not answer'], h:'Is his answer in the text? Does it tell what a tugboat does?'},
@@ -462,5 +462,30 @@
         why:{q:'How do you know “Birds use the sun.” does not answer?', o:['It is about finding the way, not why they go','It is a guess','It is not in the text','It has no capital'], a:'It is about finding the way, not why they go'}}] },
   };
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
+  /* Unit 5 "Little Researcher" (W48.U45) ends in a real piece for the teacher (gap A3b): a short research report with its sources.
+     No caps check: the source list at the end (Title, by Author) has no end mark. COPS is his own check instead. */
+  var PIECE = { id: 'W48.G4.P5', title: 'My Research Report', grade: 4, kind: 'research',
+    prompt: 'Be a little researcher for the Glen Avenue Gazette. Ask a How or Why question about one thing you wonder about, like why challah dough rises, how geese find their way south, or how a sofer makes his ink. Find the answer in two sources your teacher says are OK: a library book, a kids’ article, or an expert you ask. Take key-word notes. Write two paragraphs in your own words. Revise with ARMS and edit with COPS. At the end, list each source: Title, by Author.',
+    strategy: { name: 'Little Researcher', steps: [['Q', 'A good question: How or Why'], ['N', 'Notes, not copies'], ['S', 'Sources: Title, by Author']],
+      more: [['A', 'ARMS: Add, Remove, Move, Substitute'], ['C', 'COPS: Capitals, Order, Punctuation, Spelling']] },
+    plan: [ { k: 'topic', label: 'Q · My question and topic sentence', hint: 'Why does challah dough rise? It rises because of yeast.' },
+            { k: 'g1', label: 'N · Key-word notes for paragraph 1', hint: 'yeast eats sugar, makes gas' },
+            { k: 'g2', label: 'N · Key-word notes for paragraph 2', hint: 'gas bubbles, dough puffs up' },
+            { k: 'end', label: 'My ending: the answer in one sentence', hint: 'So, …' },
+            { k: 'src', label: 'S · My sources (Title, by Author)', hint: 'the title, by the author' } ],
+    starters: ['Why does', 'This is because', 'In fact,', 'Also,', 'So,', 'Sources:'],
+    min: 80,
+    checks: [
+      { t: 'I wrote at least 6 sentences.', sentences: 6 },
+      { t: 'My first sentence tells my question or my topic.', first: 'topic' },
+      { t: 'I listed each source: Title, by Author.', any: ['by'] },
+      { t: 'I used every part of my plan.', plan: true },
+      { t: 'I wrote my notes and sentences in my own words, not copied.', self: true },
+      { t: 'I revised with ARMS, then edited with COPS.', self: true } ],
+    rubric: ['A good How or Why question, answered', 'Facts in my own words, in two paragraphs', 'Each source listed: Title, by Author', 'Revised with ARMS and edited with COPS'],
+    pics: ['🔍', '📚', '🦆', '🍞'] };
+  if (window.TLCORE && TLCORE.units) TLCORE.units.add({ id: 'W48.U45', pre: 'lessons', title: 'Little Researcher', c: 'WRIT', grade: 4,
+    skills: ['WRIT.RES.L05.01', 'WRIT.RES.L05.02', 'WRIT.RES.L05.03', 'WRIT.ESSAY.L05.06', 'WRIT.ESSAY.L05.07', 'WRIT.PARA.L05.21'],
+    review: ['WRIT.ESSAY.L05.03', 'WRIT.ESSAY.L05.04', 'WRIT.PARA.L05.20'], n: 10, task: PIECE });
 })();
 </script>

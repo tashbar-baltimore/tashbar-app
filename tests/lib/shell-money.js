@@ -127,7 +127,7 @@ module.exports.page = async function (pg) {
         o.week = title('bank') === 'My money history' && /Earned this week/.test((q('#shk-bank') || {}).textContent || '');
         shmTap('#shk-bank .shk-top .tlk-back'); await sleep(60); shmTap('#shk-bank [data-shm="store"][data-t="fun"]'); await sleep(2600); document.querySelectorAll('.shk-fly').forEach(f => f.remove());
         /* the canteen tab leads to the canteen */
-        shmTap('#shk-store [data-shm="tab"][data-t="canteen"]'); await sleep(40); o.toCanteen = !!q('#shk-store [data-shgo="canteen"],#shk-store [data-cno="open"]');
+        shmTap('#shk-store [data-shm="tab"][data-t="canteen"]'); await sleep(40); o.toCanteen = !!q('#shk-store [data-shgo="canteen"]') && !q('#shk-store [data-cno]');
         /* the house closes the Store and My money together */
         shmTap('#shk-store .shk-top .tlk-home'); await sleep(200); o.homeClosed = !q('#shk-store') && !q('#shk-bank');
       }
@@ -181,7 +181,7 @@ module.exports.page = async function (pg) {
     chk(o.giveTitle, 'Give opens in My money (with Back) and shows the Builders’ Wall');
     chk(o.search && o.sendWord && o.giftAsk && o.giftArgs, 'send money to a friend (in My money): search, pick, amount, Send, stBuy("gift", {to, amount})');
     chk(o.week, 'My money history opens in My money and shows what he earned this week');
-    chk(o.toCanteen, 'the Canteen Cards tab leads to the canteen');
+    chk(o.toCanteen, 'the Canteen Cards tab leads to the Canteen place (never the old canteen)');
     chk(o.homeClosed, 'the house closes the Store and My money together');
     chk(o.noBack, 'the Store opened from the home has no Back');
     chk(o.payday, 'payday opens My money history with PAYDAY');

@@ -6,10 +6,10 @@
      page(pg):  on the boy page, every one of those units (grade 2+) is registered (U.add did not refuse it), has a task for its
                 own grade that the Workshop accepts (TLCORE.write.err is ''), asks for at least the grade minimum (25 Gr 2-5,
                 35 Gr 6-8), has a task id no other unit uses, and opens in the Workshop from U.project().
-   JOBS: W13 (Writing K-3). Gap A3b adds 'W48' here when every live W48 unit has its piece. Never remove a job. */
+   JOBS: W13 (Writing K-3), W48 (Writing 4-8, gap A3b). Never remove a job. */
 const fs = require('fs'), path = require('path');
 const SRC = path.join(__dirname, '..', '..', 'src');
-const JOBS = ['W13'];
+const JOBS = ['W13', 'W48'];
 
 function source() {
   const units = [], re = /TLCORE\.units\.add\(\{\s*id:\s*'([A-Z0-9]+)\.U(\d)(\d)'[^}]*?grade:\s*(\d+)/g;

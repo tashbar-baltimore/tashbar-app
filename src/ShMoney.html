@@ -447,8 +447,8 @@ function tabHTML(I,b){ const items=(I.items||[]).filter(x=>x.cat===M.tab);
    if(g==='holiday'){ list=list.slice().sort((a,c)=>(c.open?1:0)-(a.open?1:0)); sub=seas.length?'Now open: '+seas.map(z=>z.emoji+' '+z.name).join(' and ')+'. Holiday editions are sold only in the weeks before each Yom Tov, and they are yours forever.':'Holiday editions are sold only in the weeks before each Yom Tov. Once you buy one, it is yours forever.'; }
    return `<h3 class="shm-shelf">${t}<small>${E(sub)}</small></h3>${grid(list,b)}`; }).join(''); }
  if(M.tab==='real') return note(`🎁 Real prizes: after you buy one, a rebbe or teacher hands it to you. If it can’t happen, you get all your money back. Up to ${E(I.openPrizes)} prizes can wait at a time.`)+grid(items,b);
- if(M.tab==='canteen'){ const c=I.canteen||{}, go=K.places().some(d=>d.id==='canteen')?'data-shgo="canteen" data-shdoor="canteen"':'data-cno="open"';
-  return `<section class="shk-card"><p class="shm-note">🍕 Your <b>canteen money</b> buys food at the canteen. You order in the app, and the money comes off right away.</p><div class="shm-acts" style="justify-content:flex-start">${Q('Go to the canteen',go)}</div></section>`
+ if(M.tab==='canteen'){ const c=I.canteen||{}, go='data-shgo="canteen" data-shdoor="canteen"';   /* one door: the Canteen in the Golden City, never the old canteen */
+  return `<section class="shk-card"><p class="shm-note">🍕 Your <b>canteen money</b> buys food at the canteen. You order in the app, and the money comes off right away.</p>${go?`<div class="shm-acts" style="justify-content:flex-start">${Q('Go to the canteen',go)}</div>`:''}</section>`
    +note(`💳 A Canteen Card turns Tashbar cash into canteen money: <b>${$(c.rate)} Tashbar = $1.00 canteen money</b>. This week you can still get <b>${$(Math.max(0,(c.weekMax-c.weekUsed)/100))}</b> of canteen money.${c.cash!==null&&c.cash!==undefined?` Your canteen money now: <b>${$(c.cash)}</b>.`:' (You need a canteen money account. Ask the office.)'}`)+grid(items,b); }
  if(M.tab==='give') return giveHTML(I,b);
  if(M.tab==='week') return weekHTML(I);
