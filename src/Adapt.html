@@ -5,8 +5,12 @@
       he does the full lesson (normal retry). He can always choose the full lesson.
    2. Step back: when the page says "check in" (same skill failed twice), offer a 2-question warm-up on the skill he
       mastered just before in that subject (Review, no money). The staff "Needs you now" strip shows him too.
-   State: st.ff[subject] = perfect masteries in a row. ===== */
+   State: st.ff[subject] = perfect masteries in a row.
+   HEAD OF SCHOOL DECISION 2026-12-01: "lets take out all pathfinder tests and pre lesson checks for now ... Just jump right into the lesson".
+   window.AD_FAST (default 'off') no longer offers part 1 (the Fast track test-out) when a lesson starts; 'on' brings it back.
+   Part 2 (Step back) is unchanged. ===== */
 (function(){
+if(window.AD_FAST==null) window.AD_FAST='off';   /* HoS 2026-12-01: no test-out offer before a lesson */
 const subjOf=id=>{ const p=String(id).split('.')[0]; return p==='LANG'?'WRIT':p; };
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function nameOf(id){ try{ return (BANK_ALL[id]&&BANK_ALL[id].name)||(typeof skillName==='function'?skillName(id):id); }catch(e){ return id; } }
@@ -14,7 +18,7 @@ function close(){ const o=document.getElementById('tlad-ov'); if(o) o.remove(); 
 function box(html){ close(); const o=document.createElement('div'); o.id='tlad-ov'; o.setAttribute('role','dialog'); o.innerHTML=`<div class="bx">${html}</div>`; document.body.appendChild(o); const f=o.querySelector('button'); f&&f.focus(); }
 const _s=window.startMission;
 if(typeof _s==='function') window.startMission=function(c,id,kind){ const r=_s.apply(this,arguments);
- try{ const p=A.play, st=A.st; if(!p||p.replay||(kind&&kind!=='skill')) return r; if(((st.ff||{})[c]||0)<2) return r;
+ try{ if(window.AD_FAST!=='on') return r; const p=A.play, st=A.st; if(!p||p.replay||(kind&&kind!=='skill')) return r; if(((st.ff||{})[c]||0)<2) return r;
   if(!p.items.some(i=>i&&i.phase==='check')) return r;
   setTimeout(()=>box(`<div class="ic">⚡</div><h2>You are flying!</h2><p>You mastered your last skills perfectly. Want to try the 3 check questions for <b>${esc(nameOf(id))}</b> right now? Get all 3 right and you skip ahead.</p><button type="button" class="go" data-tlad="fast">⚡ Fast track</button><button type="button" class="alt" data-tlad="close">Do the full lesson</button>`),350);
  }catch(e){ console.error('Adapt start',e); } return r; };

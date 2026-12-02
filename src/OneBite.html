@@ -21,6 +21,10 @@
 if(typeof render!=='function'||typeof A==='undefined'||typeof startMission!=='function') return;
 const OB=window.OB=window.OB||{}; if(OB.on) return; OB.on=true;
 if(!window.OB_LIVE) window.OB_LIVE='on';   /* HoS DECISION 2026-11-22: "the one bite should go live and be turned on for everyone" */
+/* HoS DECISION 2026-12-01: "lets take out all pathfinder tests and pre lesson checks for now ... Just jump right into the lesson".
+   window.OB_READY (default 'off'): the READY CHECK (bite.ready) no longer plays before the teaching; "Let's go" goes straight to Watch.
+   (Its bridge, which only a ready-check miss could open, rests with it.) 'on' brings both back. The ready data stays in the bites. */
+if(window.OB_READY==null) window.OB_READY='off';
 window.ONE_BITE=window.ONE_BITE||{};
 const STEPS=['Today','Watch','With me','Your turn','Show me','Done'];
 /* NEW LESSONS (HoS 2026-11-27, docs/lesson-redesign/DESIGN.md): a lesson with hook + learn + play plays five parts, every tap makes him think:
@@ -541,7 +545,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-ob],[data
   else if(a==='khelp'){ const k=ob.kit; if(!k||!k.help||!k.help.length||ob.stage!=='your') return; ob.ret={kit:k}; ob.stage='learn'; ob.li=k.help[k.hk%k.help.length]; k.hk++; learnCard(p); }
   else if(a==='wpick'){ if(ob.wsel==null){ ob.wsel=+b.dataset.k; const c=(ob.bite.learn||[])[ob.li]||{}; try{ if(typeof SND!=='undefined'&&c.who&&ob.wsel===+c.who.a) SND.right(1); }catch(x){} } render(); return; }
   else if(a==='lnext'){ learnNext(p); }
-  else if(a==='go'){ ob.stage=(ob.bite.ready&&ob.bite.ready.length)?'ready':ob.bite.watch?'watch':postWatch(p); }
+  else if(a==='go'){ ob.stage=(window.OB_READY==='on'&&ob.bite.ready&&ob.bite.ready.length)?'ready':ob.bite.watch?'watch':postWatch(p); }   /* OB_READY: HoS 2026-12-01, no ready check before the teaching */
   else if(a==='rpick'){ const q=ob.bite.ready[ob.ri]; ob.rsel=+b.dataset.k; if(q.o[ob.rsel]!==q.a) ob.rmiss++; render(); return; }
   else if(a==='rnext'){ ob.rsel=null; ob.ri++; if(ob.ri>=ob.bite.ready.length){ ob.stage=(ob.rmiss>=2||(ob.rmiss>=1&&ob.bite.ready.length===1))&&ob.bite.bridge&&has(ob.bite.bridge)?'bridge':ob.bite.watch?'watch':postWatch(p); } }
   else if(a==='bridge'){ const br=ob.bite.bridge; OB.pendingRet={bridge:br,id:p.id,c:p.c}; return startMission(worldFor(br)||p.c,br,'skill'); }
