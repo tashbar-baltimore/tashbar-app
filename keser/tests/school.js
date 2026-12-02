@@ -2,7 +2,7 @@
    builds, is served like the real site, opens at Chromebook (1366x768) and phone size with no errors, fits the screen, stands in the same Keser
    Academy hall as the app, shows every picture, every menu word leads to its part of the page, the three doors (Families, Our Girls, Join Keser)
    go to the right places, the girls' door opens the app, the calendar is kept with the site, outside links are https and open in a new tab,
-   and the phone menu opens and closes. */
+   the phone menu opens and closes, and the entrance (doors that open into the website; Skip) plays once per visit. */
 const path = require('path'), os = require('os'), fs = require('fs'), cp = require('child_process'), http = require('http');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.txt': 'text/plain', '.webp': 'image/webp', '.png': 'image/png', '.mp3': 'audio/mpeg', '.pdf': 'application/pdf', '.woff2': 'font/woff2' };
 module.exports = async (browser) => {
@@ -20,7 +20,19 @@ module.exports = async (browser) => {
       pg.on('pageerror', e => errs.push(String(e))); pg.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
       pg.on('requestfailed', q => { if (q.url().startsWith('http://127.0.0.1')) errs.push('could not load ' + q.url()); });
       await pg.route(u => !String(u).startsWith('http://127.0.0.1'), r => r.abort());   /* never reach the real outside sites from a test */
-      await pg.goto(url); await pg.waitForTimeout(1500);
+      await pg.goto(url); await pg.waitForTimeout(1200);
+      /* THE ENTRANCE (M. Heinemann 2026-12-02): the doors show first; Open the doors (Chromebook) or Skip (phone) brings her in */
+      const ent = await pg.evaluate(() => { const e = document.getElementById('entrance'), r = e && e.getBoundingClientRect();
+        return { up: !!(e && r.width >= innerWidth - 1 && getComputedStyle(e).visibility !== 'hidden'), doors: document.querySelectorAll('#entrance .ent-door').length, locked: document.documentElement.classList.contains('ent-lock') }; });
+      if (!ent.up || ent.doors !== 2) bad(name, 'the entrance with its two doors does not show first');
+      if (!ent.locked) bad(name, 'the website can be scrolled behind the entrance');
+      await pg.screenshot({ path: path.join(shots, 'keser-school-' + name + '-entrance.png') });
+      if (name === 'chromebook') { await pg.click('#ent-open'); await pg.waitForTimeout(900); await pg.screenshot({ path: path.join(shots, 'keser-school-chromebook-doors-open.png') }); await pg.waitForTimeout(2200); }
+      else { await pg.click('#ent-skip'); await pg.waitForTimeout(1300); }
+      const after = await pg.evaluate(() => ({ gone: !document.getElementById('entrance'), locked: document.documentElement.classList.contains('ent-lock') }));
+      if (!after.gone || after.locked) bad(name, (name === 'chromebook' ? 'Open the doors' : 'Skip') + ' does not bring her into the website');
+      await pg.reload(); await pg.waitForTimeout(600);
+      if (await pg.evaluate(() => !!document.getElementById('entrance'))) bad(name, 'the entrance plays again on the same visit');
       /* scroll to the end so every lazy picture loads */
       await pg.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo({ top: y, behavior: 'instant' }); await new Promise(r => setTimeout(r, 60)); } window.scrollTo({ top: 0, behavior: 'instant' }); });
       await pg.waitForFunction(() => [...document.images].every(i => i.complete && i.naturalWidth > 0), null, { timeout: 8000 }).catch(() => {});
@@ -68,6 +80,6 @@ module.exports = async (browser) => {
       await ctx.close();
     }
   } finally { srv.close(); fs.rmSync(out, { recursive: true, force: true }); }
-  if (!fails.length) oks.push('Keser website (/school/): in the Keser hall at Chromebook and phone size, every picture shows, every menu word and door leads to its place, the girls\' door opens the app, the calendar is kept with the site, phone menu works, no errors');
+  if (!fails.length) oks.push('Keser website (/school/): in the Keser hall at Chromebook and phone size, every picture shows, every menu word and door leads to its place, the girls\' door opens the app, the calendar is kept with the site, phone menu works, the entrance doors open into it once per visit (and Skip), no errors');
   return { fails, oks };
 };

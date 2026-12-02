@@ -8,6 +8,7 @@
 <title>Keser Academy for Girls</title>
 <link rel="stylesheet" href="../kit.css">
 <link rel="stylesheet" href="../academy.css">
+<link rel="stylesheet" href="entrance.css">
 <style>
 /* THE KESER WEBSITE (M. Heinemann 2026-12-02): "i want to create a website for keser using the app so that they match and look the same."
    For everyone (families, the girls, new families); the school website's words and pictures that make sense are kept.
@@ -135,6 +136,29 @@ footer .k-foil{ font-size:clamp(20px,2.2vw,26px); display:block; margin-bottom:8
 </style>
 </head>
 <body data-academy>
+<div class="ent" id="entrance" role="dialog" aria-modal="true" aria-label="Welcome to Keser Academy for Girls">
+  <div class="ent-stage" aria-hidden="true">
+    <div class="ent-scene">
+      <div class="ent-wall"></div>
+      <div class="ent-floor"></div>
+      <i class="ent-lamp a"></i><i class="ent-lamp b"></i>
+      <div class="ent-arch">
+        <div class="ent-transom"><img src="/pics/keser-logo-mark.webp" alt=""></div>
+        <div class="ent-way">
+          <div class="ent-light"></div>
+          <div class="ent-door l"><i class="p p1"></i><i class="p p2"></i><b class="crest"></b><u></u></div>
+          <div class="ent-door r"><i class="p p1"></i><i class="p p2"></i><b class="crest"></b><u></u></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <canvas class="ent-dust" aria-hidden="true"></canvas>
+  <div class="ent-ui"><p>Welcome to</p><h1 class="k-foil">Keser Academy for Girls</h1></div>
+  <div class="ent-go">
+    <button class="k-btn" id="ent-open" type="button">Open the doors</button>
+    <button class="k-link" id="ent-skip" type="button">Skip</button>
+  </div>
+</div>
 <div class="wrap">
 <header class="top">
   <a class="brand" href="#home" aria-label="Keser Academy for Girls, top of the page"><img src="/pics/keser-logo-mark.webp" alt=""><span><b>Keser Academy</b><small>for Girls</small></span></a>
@@ -320,6 +344,7 @@ footer .k-foil{ font-size:clamp(20px,2.2vw,26px); display:block; margin-bottom:8
 </div>
 <script src="../academy.js"></script>
 <script src="../sparkle.js"></script>
+<script src="entrance.js"></script>
 <script>
 /* the phone menu, and each panel rising into view as she scrolls */
 (function () {
