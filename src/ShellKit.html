@@ -39,6 +39,7 @@ function scene(name,world,o){ const w=W(world); o=o||{};
  const drift=has('ycw-fx-'+(w==='k'?'petals':'glints'))?`<div class="shk-l shk-float">${pic('ycw-fx-'+(w==='k'?'petals':'glints'))}</div>`:'';   /* petals drift in the kingdom, gold sparkles in the city (CSS only), behind the cards */
  return `<div class="shk-bg shk-w-${w}" aria-hidden="true"><div class="shk-paint"></div>${place}${clouds}${light}${drift}<div class="shk-veil${o.veil===false?' shk-noveil':''}"></div></div>`; }
 function css(){ if(document.getElementById('shk-css')) return; const s=document.createElement('style'); s.id='shk-css'; s.textContent=`
+body.shk-boy #tlmenu{display:none!important}   /* ONE DOOR (2026-12-02): the old corner menu repeated Sign out (home), Sound and Music (Me) and Talk to my Rebbe (Me); the shell has each once. Its engine (TL_MENU) and the quiet-minutes sign-out stay. */
 body:has(#sh-home) #tlmenu,body:has(.shk-page) #tlmenu{--cm-dot:#1E1B4B}
 body:has(#sh-home) #tlmenu:not(.open) .cm-bub,body:has(.shk-page) #tlmenu:not(.open) .cm-bub{box-shadow:0 0 0 3px rgba(255,253,245,.95),0 3px 10px rgba(30,27,75,.3)}
 .shk-page,.shk-pop,.shk-fly{position:fixed;inset:0;box-sizing:border-box;font-family:inherit;color:#1E1B4B}

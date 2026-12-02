@@ -67,7 +67,8 @@ function homeHTML(){ const Q=K(), T=today(), kp=SHK.places('k').filter(d=>d.id!=
  ${led}`; }
 let sig='';
 function want(){ return live()&&!locked()&&A.view==='hub'&&!A.overlay&&document.body.classList.contains('gm-on')&&!!K(); }
-window.SH_SYNC=function(){ let el=document.getElementById('sh-home');
+window.SH_SYNC=function(){ try{ document.body.classList.toggle('shk-boy',SHK.on()); }catch(e){}   /* ONE DOOR: a boy in the new shell (grade 2 and up) */
+ let el=document.getElementById('sh-home');
  if(!want()){ if(el){ el.remove(); sig=''; SHK.mark&&SHK.mark(); } return; }
  css(); const html=homeHTML();
  if(!el){ el=document.createElement('div'); el.id='sh-home'; el.className='shk-w-k'; el.setAttribute('role','main'); el.setAttribute('aria-label','My home');
