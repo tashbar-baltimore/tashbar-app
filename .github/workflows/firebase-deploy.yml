@@ -68,6 +68,15 @@ jobs:
             --set-secrets=TL_EXPORT_KEY=tl-export-key:latest \
             --update-env-vars=TL_SELFBUILD=${{ inputs.what == 'publish-from-github' && '1' || '0' }} --quiet
 
+      # The Code Aleph reader (HoS 2026-12-02): a read-only checkout of the private repository, used only to build /explore/aleph/.
+      # Needs the secret CODE_ALEPH_TOKEN (read-only, Contents of tashbar-baltimore/code-aleph); without it this step does nothing.
+      - name: Check out Code Aleph for its reader (read-only)
+        if: inputs.what != 'server'
+        env: { CA_TOKEN: '${{ secrets.CODE_ALEPH_TOKEN }}' }
+        run: |
+          if [ -n "$CA_TOKEN" ]; then
+            git clone --depth 1 "https://x-access-token:${CA_TOKEN}@github.com/tashbar-baltimore/code-aleph" "$RUNNER_TEMP/code-aleph" && echo "CODE_ALEPH_DIR=$RUNNER_TEMP/code-aleph" >> "$GITHUB_ENV" || echo "Code Aleph checkout failed; the reader is skipped"
+          else echo "No CODE_ALEPH_TOKEN yet; the reader is skipped"; fi
       - name: Build the site from the live server
         if: inputs.what == 'site' || inputs.what == 'both'
         run: node web/build.js
