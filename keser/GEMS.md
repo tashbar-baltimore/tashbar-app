@@ -33,7 +33,7 @@ Not carried over: interest (the school has none) and the monthly money prizes (t
 
 M. Heinemann: "i like a room she decorates but with the crown that adds gems as she levels up. can it be like a store that she can buy things with the gems as she gets them but still keeps the calculation for when she hits 1000 gems she gets a house point. and maybe still have some trophies in her room but have a place where she can buy things with her gems".
 
-- Her room (`app/room/`) is a picture of a girl's bedroom drawn in code. Her crown hangs on the wall and gets a jewel at each level, as below.
+- Her room (`app/room/`) is built from M. Heinemann's own pictures (order 10 in `PICTURE-ORDERS.md`: the room, wallpapers, furniture, the crown, jewels and trophies; she made them in her image chat). Her crown hangs on the wall and gets a jewel at each level, as below.
 - The **Gem Shop** sells 40 things for 11 spots in her room (walls, windows, beds, rugs, desks, chairs, lights, shelves, plants, pictures, the windowsill), from 60 to 600 gems. Each spot starts with a free thing. The list and prices are `SHOP` in `server/keser.js`.
 - Before she buys, a card shows her room with the new thing in it and asks "Buy the ...?" (Yes, buy it / Not now). What she buys goes straight into her room. She can switch back to anything she owns, free.
 - **Spending never lowers her level or her house's points:** those count every gem she EARNED. What she spent is kept apart. Her world's gem counter shows the gems she can spend; the House Points board shows what she earned and what she has to spend.

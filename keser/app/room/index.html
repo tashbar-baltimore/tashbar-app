@@ -114,6 +114,9 @@ section.myroom{ margin-top:0; scroll-margin-top:72px; } section#shop{ scroll-mar
 .item.up{ background:linear-gradient(160deg,rgba(246,227,176,.2),rgba(255,255,255,.05)); box-shadow:inset 0 0 0 2px var(--gold2), 0 0 18px rgba(246,227,176,.2); }
 .item .pic{ width:100%; aspect-ratio:4/3; border-radius:12px; overflow:hidden; background:#EADDF6; }
 .item .pic svg{ display:block; width:100%; height:100%; }
+.item .pic img{ display:block; width:100%; height:100%; object-fit:contain; padding:8px; }
+.item .pic .tile{ display:block; width:100%; height:100%; background-size:96px 96px; }
+.item .pic .layer{ position:relative; display:block; width:100%; height:100%; } .item .pic .layer img{ position:absolute; inset:0; } .item .pic .layer img.under{ padding:22px 30px 10px; }
 .item b{ font-size:15.5px; line-height:1.2; }
 .item .price{ display:inline-flex; align-items:center; gap:4px; font-weight:800; color:var(--gold1); font-size:15px; }
 .item .price svg{ width:16px; height:16px; }
