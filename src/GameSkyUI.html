@@ -297,6 +297,12 @@
     for (var k = 0; k < 7; k++) { var z = z0 + ((k * 2.3 + V.t * 0.8) % Math.max(1, E - z0)), a = P(-7 + Math.sin(k) * 2, y, z), b = P(-4 + Math.sin(k) * 2, y, z), c = P(4 + Math.cos(k) * 2, y, z + 0.6), d = P(7 + Math.cos(k) * 2, y, z + 0.6);
       if (a && b) { X.beginPath(); X.moveTo(a[0], a[1]); X.lineTo(b[0], b[1]); X.stroke(); } if (c && d) { X.beginPath(); X.moveTo(c[0], c[1]); X.lineTo(d[0], d[1]); X.stroke(); } }
   }
+  var GLOW = {};
+  function glowSprite(c0, c1) {   /* one soft light drawn once and reused (a gradient per lantern per frame is slow on a Chromebook) */
+    var key = c0 + c1; if (GLOW[key]) return GLOW[key];
+    var cv = document.createElement('canvas'); cv.width = cv.height = 64; var g = cv.getContext('2d'), gr = g.createRadialGradient(32, 32, 1, 32, 32, 32);
+    gr.addColorStop(0, c0); gr.addColorStop(0.35, c1); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); GLOW[key] = cv; return cv;
+  }
   function lanterns(glow) {
     var T = V.tws; if (!T || !T.fogOn) return;
     Object.keys(T.lamp).forEach(function (k) {
@@ -305,8 +311,7 @@
       if (!glow) { X.strokeStyle = '#5b4426'; X.lineWidth = Math.max(1, top0[2] * 0.04); X.beginPath(); X.moveTo(base[0], base[1]); X.lineTo(top0[0], top0[1]); X.stroke();
         X.fillStyle = '#6d5a3c'; X.beginPath(); X.moveTo(top0[0] - u * 1.2, top0[1] - u); X.lineTo(top0[0], top0[1] - u * 2); X.lineTo(top0[0] + u * 1.2, top0[1] - u); X.closePath(); X.fill(); X.fillRect(top0[0] - u, top0[1] + u, u * 2, u * 0.35); return; }
       var on = Math.min(1, (V.t - L.t) / 0.25), r = Math.max(3, top0[2] * (0.06 + 0.07 * L.s)) * on;
-      var g = X.createRadialGradient(top0[0], top0[1], 1, top0[0], top0[1], r * 3); g.addColorStop(0, 'rgba(255,226,130,.95)'); g.addColorStop(0.35, 'rgba(255,210,100,.45)'); g.addColorStop(1, 'rgba(255,210,100,0)');
-      X.fillStyle = g; X.fillRect(top0[0] - r * 3, top0[1] - r * 3, r * 6, r * 6); X.fillStyle = '#fff1b8'; X.beginPath(); X.arc(top0[0], top0[1], Math.max(2, r * 0.35), 0, Math.PI * 2); X.fill();
+      X.drawImage(glowSprite('rgba(255,226,130,.95)', 'rgba(255,210,100,.45)'), top0[0] - r * 3, top0[1] - r * 3, r * 6, r * 6); X.fillStyle = '#fff1b8'; X.beginPath(); X.arc(top0[0], top0[1], Math.max(2, r * 0.35), 0, Math.PI * 2); X.fill();
     });
   }
   function fog() {
@@ -315,7 +320,7 @@
     var g = X.createLinearGradient(0, 0, 0, foot); g.addColorStop(0, 'rgba(238,243,247,' + a + ')'); g.addColorStop(Math.min(0.95, (HZ() + V.h * 0.06) / Math.max(1, foot)), 'rgba(238,243,247,' + a + ')'); g.addColorStop(1, 'rgba(238,243,247,0)');
     X.fillStyle = g; X.fillRect(0, 0, V.w, foot);
     X.fillStyle = 'rgba(255,255,255,' + (0.25 * T.fog) + ')';
-    for (var i = 0; i < 5; i++) { var x = ((rnd(i + 70) * V.w * 1.5 + V.t * (10 + i * 4)) % (V.w * 1.5)) - V.w * 0.25, y = HZ() + V.h * (0.02 + 0.1 * rnd(i + 80)); X.beginPath(); X.ellipse(x, y, V.w * 0.18, V.h * 0.035, 0, 0, Math.PI * 2); X.fill(); }
+    for (var i = 0; i < 3; i++) { var x = ((rnd(i + 70) * V.w * 1.5 + V.t * (10 + i * 4)) % (V.w * 1.5)) - V.w * 0.25, y = HZ() + V.h * (0.02 + 0.1 * rnd(i + 80)); X.beginPath(); X.ellipse(x, y, V.w * 0.18, V.h * 0.035, 0, 0, Math.PI * 2); X.fill(); }
   }
   function anchors() {
     var T = V.tws; if (!T || !T.wind) return;
@@ -328,8 +333,7 @@
   }
   function paceLight() {
     var p = paceAt(); if (p < 0) return; var z = p * SP, q = P(1.9 + swayX(z), 1.1 - Math.sin(Math.min(1, z / endZ()) * Math.PI) * 0.45 + 0.1, z); if (!q) return;
-    var r = Math.max(5, q[2] * 0.22), g = X.createRadialGradient(q[0], q[1], 1, q[0], q[1], r * 3); g.addColorStop(0, 'rgba(225,245,255,.95)'); g.addColorStop(0.4, 'rgba(140,205,255,.55)'); g.addColorStop(1, 'rgba(140,205,255,0)');
-    X.fillStyle = g; X.fillRect(q[0] - r * 3, q[1] - r * 3, r * 6, r * 6);
+    var r = Math.max(5, q[2] * 0.22); X.drawImage(glowSprite('rgba(225,245,255,.95)', 'rgba(140,205,255,.55)'), q[0] - r * 3, q[1] - r * 3, r * 6, r * 6);
   }
 
   /* ---------- the cast: the boy (the player) and Reb Ezra (the guide) ----------
