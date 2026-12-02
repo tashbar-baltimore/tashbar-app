@@ -78,7 +78,7 @@ if(typeof _vr==='function') window.vResult=function(){ let h=_vr.apply(this,argu
  }catch(e){ console.error('Daily Mix result',e); } return h; };
 const _find=window.tlFindLevelCard;
 window.tlFindLevelCard=function(st){ let h=''; try{ if(!(A.view==='play'&&A.play&&A.play.kind==='review')) fxBack(); }catch(e){} try{ h=card(st); }catch(e){ console.error('Review card',e); } try{ h+=_find?_find(st):''; }catch(e){} return h; };
-document.addEventListener('click',function(e){ const m=e.target.closest&&e.target.closest('[data-rvmix]'); if(m){ e.preventDefault(); e.stopPropagation(); return startMix(); }
+document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('[data-rvmix],[data-rvfix],[data-rv]')) try{ if(window.TLK&&TLK.sfx) TLK.sfx('lesson'); }catch(x){} const m=e.target.closest&&e.target.closest('[data-rvmix]'); if(m){ e.preventDefault(); e.stopPropagation(); return startMix(); }
  const fx=e.target.closest&&e.target.closest('[data-rvfix]'); if(fx){ e.preventDefault(); e.stopPropagation(); return fixNow(fx.getAttribute('data-rvfix')); }
  const b=e.target.closest&&e.target.closest('[data-rv]'); if(!b) return; e.preventDefault(); e.stopPropagation(); start(b.getAttribute('data-rv')); },true);
 try{ if(!document.getElementById('tl-rv-css')){ const s=document.createElement('style'); s.id='tl-rv-css'; s.textContent=`
@@ -138,8 +138,10 @@ function build(){ const p=pool(); if(p.length<3) return null; const seen=new Set
  return list; }
 /* ---------- sound (tiny WebAudio, no files) ---------- */
 let AC=null; function tone(f,d,type,vol,when){ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const t=AC.currentTime+(when||0); const o=AC.createOscillator(), g=AC.createGain(); o.type=type||'sine'; o.frequency.setValueAtTime(f,t); g.gain.setValueAtTime(vol||.12,t); g.gain.exponentialRampToValueAtTime(.0001,t+d); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+d); }catch(e){} }
-const SND={ ok:()=>{ tone(660,.12,'triangle'); tone(990,.18,'triangle',.12,.1); }, no:()=>{ tone(196,.25,'sawtooth',.06); }, stamp:()=>{ tone(90,.25,'square',.15); tone(60,.3,'sine',.2,.02); }, tick:()=>tone(1200,.04,'square',.04),
- fanfare:()=>{ [523,659,784,1047].forEach((f,i)=>tone(f,.25,'triangle',.12,i*.12)); } };
+/* the shared sound library first (TLK.sfx); the tones are the fallback while it loads */
+function lib(n){ try{ return !!(window.TLK&&TLK.sfx&&TLK.sfx(n)); }catch(e){ return false; } }
+const SND={ ok:()=>{ if(lib('right')) return; tone(660,.12,'triangle'); tone(990,.18,'triangle',.12,.1); }, no:()=>{ if(lib('wrong')) return; tone(196,.25,'sawtooth',.06); }, stamp:()=>{ if(lib('thunk')) return; tone(90,.25,'square',.15); tone(60,.3,'sine',.2,.02); }, tick:()=>{ if(lib('tick')) return; tone(1200,.04,'square',.04); },
+ fanfare:()=>{ if(lib('done')) return; [523,659,784,1047].forEach((f,i)=>tone(f,.25,'triangle',.12,i*.12)); } };
 function say(t){ try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(String(t).replace(/[^\w\s.,!?'$%:;\-()]/g,' ')); u.rate=.95; speechSynthesis.speak(u); }catch(e){} }
 const RM=(()=>{ try{ return matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } })();
 /* ---------- best score, this device only ---------- */

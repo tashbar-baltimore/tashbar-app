@@ -145,14 +145,14 @@ function unshield(ovId){ const ov=document.getElementById(ovId), c=ov&&ov.queryS
   setTimeout(()=>{ c.classList.add('k1-gone'); setTimeout(()=>{ try{ c.remove(); }catch(e){} },300); },600); }
 K1O.shown=ovId=>{ const ov=document.getElementById(ovId); return !!(ov&&!ov.querySelector('.k1-wait')); };
 function play(id){ const p=subjects().find(x=>x.k===K1O.subj); if(!p||!window[p.g]||typeof window[p.g].open!=='function') return;
-  try{ if(typeof SND!=='undefined'&&SND.tap) SND.tap(); }catch(e){}
+  try{ if(window.TLK&&TLK.sfx&&TLK.sfx('enter')){} else if(typeof SND!=='undefined'&&SND.tap) SND.tap(); }catch(e){}   /* opening a game: the library's enter sound, else the old tap */
   A.overlay=null; window[p.g].open(id); OVS.forEach(dress); OVS.forEach(ov=>shield(ov,id)); }
 
 document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.target.closest('#k1o [data-k1]'); if(!b) return; e.preventDefault(); e.stopPropagation();
   const a=b.dataset.k1;
   if(a==='play') return play(b.dataset.id);
-  if(a==='subj'){ K1O.subj=b.dataset.s; try{ if(typeof SND!=='undefined'&&SND.tap) SND.tap(); }catch(x){} paint(); return; }
-  if(a==='locked'){ b.classList.remove('k1-no'); void b.offsetWidth; b.classList.add('k1-no'); try{ if(typeof speak==='function') speak('Play the game before it first!'); }catch(x){} return; }
+  if(a==='subj'){ K1O.subj=b.dataset.s; try{ if(window.TLK&&TLK.sfx&&TLK.sfx('tab')){} else if(typeof SND!=='undefined'&&SND.tap) SND.tap(); }catch(x){} paint(); return; }
+  if(a==='locked'){ b.classList.remove('k1-no'); void b.offsetWidth; b.classList.add('k1-no'); try{ if(window.TLK&&TLK.sfx) TLK.sfx('locked'); }catch(x){} try{ if(typeof speak==='function') speak('Play the game before it first!'); }catch(x){} return; }
   if(a==='say') sayHi(); },true);
 
 /* ---------- hooks: every home redraw shows the shelf; no pop-ups; no level checks ---------- */

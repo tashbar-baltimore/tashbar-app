@@ -305,6 +305,12 @@ module.exports = async function (pg, shots) {
         if (!judge(mm, '3x60=180+20=200').ok) out.bad.push('write math: 3x60=180+20=200 (no spaces) must pass');
         if (!judge(ft, '30 - 18 = 12, 12 / 2 = 6').ok || judge(ft, '6 x 2 = 12 so 12 feet').ok) out.bad.push('write math: the number after the last = decides (6 passes, 12 does not)');
         [{ w: ['2.5'], tip: 'x' }, { w: ['1/2'], tip: 'x' }].forEach(k => { if (!/whole numbers/.test(OBK.err(Object.assign({}, mm, { keys: [k] }), 'E45') || '')) out.bad.push('write math: a decimal or fraction key must be refused by name'); }); } }
+    /* write: the full-sentence note never holds back a real sentence (KIT-WISHLIST line 30) */
+    { const W = OBK.types.write, op = { type: 'write', what: 'sentence', q: 'Write your opinion.', min: 4, max: 14, model: 'Every boy should learn to swim this year.' };
+      const msg = t => { const s = OBK.init(op); s.text = t; const r = W.judge(op, s) || {}; return r.msg || ''; };
+      ['It would bring fathers and sons closer together.', 'Every boy should take swimming lessons this year.', 'Zeidy always takes two big pieces.', 'Swimming keeps every boy safe near water.']
+        .forEach(t => { if (/full sentence/.test(msg(t))) out.bad.push('write: a real sentence was told to be a full sentence: "' + t + '"'); });
+      ['fathers sons closer together trip', 'boys swimming lessons summer pool'].forEach(t => { if (!/full sentence|list of words/.test(msg(t))) out.bad.push('write: a bare word list was not held back: "' + t + '"'); }); }
     /* longdiv: long division round by round (KIT-WISHLIST line 26) */
     { [{ type: 'longdiv' }, { type: 'longdiv', n: 5, d: 7 }, { type: 'longdiv', n: 100, d: 1 }, { type: 'longdiv', n: 100, d: 100 }, { type: 'longdiv', n: 123456, d: 3 }, { type: 'longdiv', n: 74.5, d: 3 }]
        .forEach(d => { if (!OBK.err(d, 'E45')) out.bad.push('longdiv: bad data was not refused (' + JSON.stringify(d) + ')'); });
@@ -454,7 +460,7 @@ module.exports = async function (pg, shots) {
       const stage = document.createElement('div'); stage.className = 'cka-vtext'; stage.hidden = true; document.body.appendChild(stage);   /* the voice screen is "on" while these taps run (the reader stops when it is gone) */
       if (md) md.getUserMedia = function () { asked++; return Promise.reject(new Error('no')); };
       const s = OBK.init(V), sayAt = () => OBK.say(Object.assign({ say: 'Listen to the reader read the scoops.' }, V), s);
-      if (TLCORE.voiceMic !== false || !s.nomic) out.bad.push('voice: the microphone must be OFF until the HoS decides (TLCORE.voiceMic false, nothing recorded)');
+      if (!s.nomic) out.bad.push('voice: recording is taken out (HoS 2026-11-30): nothing may be recorded');
       if (sayAt() !== 'Listen to the reader read the scoops.') out.bad.push('voice: on the first step the orange line must be the lesson\'s own say');
       T.tap(V, s, 'go'); if (s.step !== 0) out.bad.push('voice: he must hear the reader to the end before going on');
       T.tap(V, s, 'model'); if (s.heard || s.play !== 'good') out.bad.push('voice: tapping the reader must not count until the reader has finished');
@@ -467,7 +473,7 @@ module.exports = async function (pg, shots) {
       const g = T.tap(V, s, 'pick', String(1 - s.good)); if (g !== 'miss' || !/middle of a scoop/.test(s.msg || '') || !s.off[1 - s.good]) out.bad.push('voice: picking the broken reader must be a miss that says why');
       T.tap(V, s, 'pick', String(s.good)); if (s.step !== 2) out.bad.push('voice: picking the good reader did not open his turn');
       T.tap(V, s, 'go'); if (!s.rec) out.bad.push('voice: Start did not start his reading');
-      if (asked) out.bad.push('voice: the browser was asked for the microphone while it is off');
+      if (asked) out.bad.push('voice: the browser was asked for the microphone (recording is taken out, HoS 2026-11-30)');
       if (!/Tap Done/.test(sayAt())) out.bad.push('voice: while he reads the orange line must say to tap Done at the end');
       if (T.tap(V, s, 'stop') !== undefined || s.rec || s.step !== 2 || !/Too fast/.test(s.msg || '')) out.bad.push('voice: Done right away (faster than anyone reads) must say to read every word, never a miss, and start that read over');
       T.tap(V, s, 'go'); s.t0 = Date.now() - 12000; T.tap(V, s, 'stop'); if (s.step !== 3 || !(s.sec[0] >= 11.9)) out.bad.push('voice: the first read did not save its time and move to the hard words');
@@ -481,18 +487,10 @@ module.exports = async function (pg, shots) {
       const s0 = OBK.init(V), v0 = T.view(V, s0, {});
       if ((v0.match(/class="cka-vsc"/g) || []).length !== 4) out.bad.push('voice: the scoops must show as 4 groups');
       if (/[\/]/.test(v0.replace(/<\/[a-z]+>/g, ''))) out.bad.push('voice: a scoop mark (/) is printed on screen');
-      /* the HoS may turn the microphone on later: then each read is recorded in memory only, "Hear mine" plays it, and the microphone stops */
-      if (md && window.MediaRecorder) { const MR0 = window.MediaRecorder; let started = 0, stopped = 0; const track = () => ({ getTracks: () => [{ stop() { stopped++; } }] });
-        window.MediaRecorder = function () { const me = this; me.state = 'inactive'; me.mimeType = 'audio/webm'; me.start = () => { started++; me.state = 'recording'; }; me.stop = () => { me.state = 'inactive'; me.ondataavailable({ data: new Blob(['x'], { type: 'audio/webm' }) }); me.onstop(); }; };
-        md.getUserMedia = () => Promise.resolve(track());
-        TLCORE.voiceMic = true; const m = OBK.init(V); m.heard = true; T.tap(V, m, 'go'); m.h = { 0: 1, 1: 1 }; T.tap(V, m, 'pick', String(m.good)); T.tap(V, m, 'go'); await sleep(30);
-        m.t0 = Date.now() - 8000; T.tap(V, m, 'stop'); await sleep(30);
-        if (m.nomic || !started || !/data-obk="mine"/.test(T.view(V, m, {}))) out.bad.push('voice: with the microphone on, his reading must be recorded and "Hear mine" offered');
-        if (!stopped) out.bad.push('voice: with the microphone on, Done must stop the microphone');
-        stopped = 0; let resolve; md.getUserMedia = () => new Promise(x => { resolve = x; });
-        const m2 = OBK.init(V); m2.heard = true; T.tap(V, m2, 'go'); m2.h = { 0: 1, 1: 1 }; T.tap(V, m2, 'pick', String(m2.good)); T.tap(V, m2, 'go'); T.tap(V, m2, 'stop'); resolve(track()); await sleep(30);
-        if (!stopped) out.bad.push('voice: Done before the browser answered must still stop the microphone when it answers');
-        TLCORE.voiceMic = false; window.MediaRecorder = MR0; OBK.init(V); }
+      /* recording is taken out (HoS 2026-11-30): even with an old switch set, nothing asks for the microphone */
+      { asked = 0; TLCORE.voiceMic = true; const m = OBK.init(V); m.heard = true; T.tap(V, m, 'go'); m.h = { 0: 1, 1: 1 }; T.tap(V, m, 'pick', String(m.good)); T.tap(V, m, 'go'); await sleep(30);
+        if (asked || !m.nomic || /data-obk="mine"/.test(T.view(V, m, {}))) out.bad.push('voice: recording must stay out even if TLCORE.voiceMic is set');
+        delete TLCORE.voiceMic; OBK.init(V); }
       if (md) md.getUserMedia = gum;
       { const sp = TLCORE.voiceSpoken, g1 = sp(V, 'good').str, b1 = sp(V, 'bad').str, r1 = sp({ text: 'Avi ran home fast.' }, 'bad').str;
         if (!/Moshe, baked muffins, in the kitchen, on Friday/.test(g1)) out.bad.push('voice: the good reader must pause at the end of each scoop (got "' + g1 + '")');
@@ -705,7 +703,7 @@ module.exports = async function (pg, shots) {
         if (st === 'do' || st === 'your') { const k = p.ob.kit, d = k.acts[k.i], key = st + k.i;
           if (key !== lastKey) { lastKey = key; out.kinds[d.type] = (out.kinds[d.type] || 0) + 1; await sleep(20);
             if (document.documentElement.scrollWidth > innerWidth + 1) { err = d.type + ': scrolls sideways at ' + innerWidth + ' px'; break; }
-            const tiny = () => [...app.querySelectorAll('.obk [data-obk]')].filter(el => { const r = el.getBoundingClientRect(); return r.width > 0 && Math.min(r.width, r.height) < 44; });
+            const tiny = () => [...app.querySelectorAll('.obk [data-obk]')].filter(el => { const r = el.getBoundingClientRect(); return r.width > 0 && Math.min(el.offsetWidth, el.offsetHeight) < 44; });   /* layout size (issue #946) */
             let small = tiny(); if (small.length) { await sleep(400); small = tiny(); }   /* a screen that is still animating in (or a word still snapping into place) is measured again: only a target that STAYS under 44 px fails */
             if (small.length) { const r = small[0].getBoundingClientRect(); err = d.type + ': a tap target is smaller than 44 px (' + small[0].className + ', ' + Math.round(r.width) + 'x' + Math.round(r.height) + ')'; break; }
             if (d.type === 'edit') { const hid = [...app.querySelectorAll('.cke-w[data-obk=w]')].filter(el => el.textContent.length > 3).find(el => { const r = el.getBoundingClientRect(); return [r.left + 1, r.right - 1].some(x => { const h = document.elementFromPoint(x, r.top + r.height / 2); return h && h.closest('.cke-w') && h.closest('.cke-w') !== el; }); });

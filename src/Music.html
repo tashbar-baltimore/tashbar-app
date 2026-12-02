@@ -14,15 +14,18 @@ function muLoadSfx(){ const c=muCtx(); if(!c) return; Object.keys(MU_SFX).forEac
 function muFx(k,vol,rate){ try{ if(!SND.on) return false; const c=muCtx(), b=MU.sfx[k]; if(!c||!b) return false; const s=c.createBufferSource(), g=c.createGain(); s.buffer=b; if(rate) s.playbackRate.value=rate; g.gain.value=(vol==null?.8:vol)*muSfxVol(); s.connect(g); g.connect(c.destination); s.start(); return true; }catch(e){ return false; } }
 function muSfxVol(){ const m=muPrefs(); return .35+.65*(m.vol==null?.6:m.vol); }
 function muPrefs(){ const st=A.st; if(!st) return {mood:'off',vol:.6}; st.music=st.music||{mood:'off',vol:.6}; if(st.music.mood==='niggun') st.music.mood='off'; if(st.music.mood==='club') st.music.mood='mix'; return st.music; }
-/* real sound effects in place of the synth beeps (synth stays as a fallback until the files decode) */
+/* real sound effects in place of the synth beeps (synth stays as a fallback until the files decode).
+   HoS 2026-12-01 ("use the library sounds for right and wrong ... everything means everything"): the shared sound library (TLK.sfx, src/UiKit.html) plays first;
+   these five recordings play only when the library has not loaded yet. */
+function tlkFx(n){ try{ return !!(window.TLK&&TLK.sfx&&TLK.sfx(n)); }catch(e){ return false; } }
 (function(){ const o={right:SND.right.bind(SND),wrong:SND.wrong.bind(SND),coin:SND.coin.bind(SND),win:SND.win.bind(SND),level:SND.level.bind(SND),tap:SND.tap.bind(SND)};
- SND.right=function(combo){ if(!muFx('right',.75,1+Math.min(combo||0,8)*.03)) o.right(combo); };
- SND.wrong=function(){ if(!muFx('miss',.6)) o.wrong(); };
- SND.coin=function(i){ if(!muFx('coin',.55,1+((i||0)%4)*.05)) o.coin(i); };
- SND.win=function(){ if(!muFx('mastered',.8)) o.win(); };
- SND.level=function(){ if(!muFx('fanfare',.9)) o.level(); };
- SND.tap=function(){ if(!muFx('tap',.5)) o.tap(); };
- if(typeof window.p3Fanfare==='function') window.p3Fanfare=function(){ if(!muFx('fanfare',.95)) o.level(); };
+ SND.right=function(combo){ if(tlkFx((combo||0)>=3&&(combo||0)%3===0?'combo':'right')) return; if(!muFx('right',.75,1+Math.min(combo||0,8)*.03)) o.right(combo); };
+ SND.wrong=function(){ if(tlkFx('wrong')) return; if(!muFx('miss',.6)) o.wrong(); };
+ SND.coin=function(i){ if(tlkFx((i||0)>=3?'badge':'coin')) return; if(!muFx('coin',.55,1+((i||0)%4)*.05)) o.coin(i); };
+ SND.win=function(){ let si=false; try{ si=A.view==='signin'; }catch(e){} if(tlkFx(si?'welcome':'done')) return; if(!muFx('mastered',.8)) o.win(); };
+ SND.level=function(){ if(tlkFx('level')) return; if(!muFx('fanfare',.9)) o.level(); };
+ SND.tap=function(){ if(tlkFx('tap')) return; if(!muFx('tap',.5)) o.tap(); };
+ if(typeof window.p3Fanfare==='function') window.p3Fanfare=function(){ if(tlkFx('level')) return; if(!muFx('fanfare',.95)) o.level(); };
  document.addEventListener('pointerdown',()=>{ muCtx(); muLoadSfx(); },{once:true,capture:true});
 })();
 /* ---------- music ---------- */
@@ -173,7 +176,7 @@ function muPlay(next){ const m=muPrefs(); if(!SRV.token||!A.st||m.mood==='off'||
  (t.synth?Promise.resolve(''):muFetch(t)).then(url=>{ MU.loading=false; if(muPrefs().mood!==t.pick) return; if(MU.audio) MU.audio.pause(); const a=t.synth?muClubPlayer(t):new Audio(url); a.volume=0; a.onended=()=>{ if(MU.audio===a) muPlay(true); }; MU.audio=a; MU.track=t; a.play().then(()=>muFade(muTarget(),1200)).catch(()=>{}); muUI(); muToast(t); })
   .catch(e=>{ MU.loading=false; console.error('Music',e); muUI(); toast('The music didn’t load. Check the Wi-Fi.'); }); }
 function muLoadInfo(){ if(MU.info||!SRV.token) return Promise.resolve(MU.info); return run('msMusicInfo',SRV.token).then(i=>{ MU.info=i; return i; }).catch(()=>null); }
-function muPlace(){ if(A.view==='play'&&A.play){ const it=A.play.items[A.play.i]; return A.play.c==='READ'||(it&&(it.p||it.t==='write'))?.25:.45; } return 1; }
+function muPlace(){ try{ if(window.tlQuiet&&window.tlQuiet()) return 0; }catch(e){} if(A.view==='play'&&A.play){ const it=A.play.items[A.play.i]; return A.play.c==='READ'||(it&&(it.p||it.t==='write'))?.25:.45; } return 1; }
 function muUI(){ const b=document.getElementById('mubtn'); if(b){ const m=muPrefs(); b.textContent=m.mood==='off'?'🎵':MU.loading?'⏳':muIcon(m.mood); b.setAttribute('aria-label','Music: '+m.mood); }
  const np=document.getElementById('munow'); if(np){ np.innerHTML=MU.loading?'<span class="mueq"><i></i><i></i><i></i></span><b>Getting the music ready…</b>':MU.track?`<span class="mueq on"><i></i><i></i><i></i><i></i></span><span class="mut"><small>Now playing</small><b>${esc(MU.track.title)}</b><small>${esc(MU.track.by)}</small></span><button class="btn munext" data-act="munext" aria-label="Next song">Next ⏭</button>`:''; np.classList.toggle('show',!!(MU.loading||MU.track)); } muPill(); }
 function muToast(t){ try{ if(A.view!=='hub'||!t) return; const el=document.getElementById('mutoast')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'mutoast'}));

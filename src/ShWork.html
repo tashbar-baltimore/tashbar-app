@@ -31,6 +31,10 @@ function mast(id){ const s=st(), x=s&&s.skills&&s.skills[id]; return !!(x&&x.m)|
 function known(id){ const m=M(); return !!(m&&m.lc&&m.lc.known&&m.lc.known.indexOf(id)>=0)&&!mast(id); }
 function done(id){ return mast(id)||known(id); }
 function lcOf(w){ return w&&!w.isK&&w.now&&typeof window.tlLevelCheckFor==='function'?window.tlLevelCheckFor(w.now):null; }
+/* HoS 2026-12-01 ("take out all pathfinder tests and pre lesson checks for now"): the level check no longer comes first (PathfinderCard.html
+   PF_LC_BEFORE, default 'off'). Start opens his lesson; the "Level check" stop and a quiet "Level check" button open it BY CHOICE. */
+const lcFirst=()=>window.PF_LC_BEFORE!=='off';
+function lcByChoice(id){ stopSay(); return typeof window.tlLevelCheckByChoice==='function'?window.tlLevelCheckByChoice(id,K.openLesson):K.openLesson(id); }
 function nm(id){ const m=M(), n=m&&m.names&&m.names[id]; if(n) return n; try{ if(typeof BANK_ALL!=='undefined'&&BANK_ALL[id]&&BANK_ALL[id].name) return [BANK_ALL[id].name,'']; }catch(e){} return [String(id),'']; }
 const realLevel=n=>!!(n[1]&&/ Level \d+$/.test(n[1]));
 function day(at){ const d=new Date(Number(at)||0); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
@@ -83,6 +87,7 @@ function lockText(P){ return P.list?`Finish ${P.left} more thing${P.left===1?'':
 K.today=function(){ const ws=worlds(), P=plan(ws); return {done:P.done,total:P.total||ROUNDS,left:P.left,open:!!P.open,list:!!P.list,line:P.rounds.length?(P.open?'All your work is done today!':P.done+' of '+(P.total||ROUNDS)+' done today'):'',lock:P.open?'':lockText(P)}; };
 
 /* ---------- server calls this place needs (the old hidden home used to make them) ---------- */
+K.redrawWork=()=>redraw();
 function redraw(){ try{ if(K.open.indexOf('work')>=0) K.body('work',workHTML()); if(K.open.indexOf('map')>=0) K.body('map',mapHTML()); }catch(e){ console.error('ShWork redraw',e); } }
 function askList(){ const s=sid(); if(!s) return Promise.resolve(); return K.call('tdlToday').then(d=>{ if(sid()===s) W.tdl[s]={d:d&&d.on?d:null,at:Date.now()}; }).catch(()=>{}); }
 function askDesk(force){ const s=st(); if(!s) return Promise.resolve(); if(!force&&W.desk&&W.desk.sid===s.id&&Date.now()-W.deskAt<180000) return Promise.resolve();
@@ -114,7 +119,7 @@ function css(){ if(document.getElementById('shw-css')) return; const s=document.
 .shw-now .shw-big{display:flex;gap:16px;align-items:center}
 .shw-now .shw-big img,.shw-now .shw-big .shw-emo{width:84px;height:84px;object-fit:contain;flex:none;font-size:56px;line-height:84px;text-align:center}
 .shw-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.shw-head small{display:block;font-size:13px;font-weight:900;letter-spacing:.12em;color:#7A5B00}
+.shw-head small{display:block;font-size:16px;font-weight:900;letter-spacing:.12em;color:#7A5B00}
 .shw-head h2{margin:2px 0 0}
 .shw-rows{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .shw-rows>*{min-width:0;width:100%;box-sizing:border-box}
@@ -122,20 +127,20 @@ function css(){ if(document.getElementById('shw-css')) return; const s=document.
 .shw-row .n,.shw-done .n{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:900;background:#EEF2FF;color:#3730A3}
 .shw-row.live{border:2.5px solid #F5C542}.shw-row.live .n{background:#F5C542;color:#3A2600}
 .shw-row .t,.shw-done .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.shw-row .t b,.shw-done .t b{font-size:15px;font-weight:900;letter-spacing:.04em;color:#1E1B4B}
-.shw-row .t span,.shw-done .t span{font-size:15px;color:#4B4A6A;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.shw-row .t b,.shw-done .t b{font-size:16px;font-weight:900;letter-spacing:.04em;color:#1E1B4B}
+.shw-row .t span,.shw-done .t span{font-size:16px;color:#4B4A6A;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .shw-done{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:18px;background:rgba(236,253,245,.9);min-height:56px}
 .shw-done .n{background:#22C55E;color:#fff}
 .shw-done.wait .n{background:#E5E7EB;color:#4B5563}
-.shw-chest{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:15px;font-weight:800;color:#3B3A5A}
+.shw-chest{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:16px;font-weight:800;color:#3B3A5A}
 .shw-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .shw-tile{padding:14px!important;gap:6px;min-height:112px}
 .shw-tile .ic{font-size:34px;line-height:40px;height:40px}.shw-tile .ic img{width:44px;height:44px;object-fit:contain}
-.shw-tile b{font-size:17px;font-weight:900;color:#1E1B4B}.shw-tile small{font-size:14px;color:#4B4A6A}
-.shw-tile q{font-size:14px;color:#6D28D9;font-weight:700}
+.shw-tile b{font-size:17px;font-weight:900;color:#1E1B4B}.shw-tile small{font-size:16px;color:#4B4A6A}
+.shw-tile q{font-size:16px;color:#6D28D9;font-weight:700}
 .shw-shout{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:linear-gradient(120deg,rgba(254,243,199,.95),rgba(252,231,243,.95) 55%,rgba(237,233,254,.95))}
 .shw-shout.star{background:linear-gradient(120deg,#FDE68A,#FBBF24)}
-.shw-shout .ic{font-size:36px;flex:none}.shw-shout .tx{flex:1;min-width:0}.shw-shout b{display:block;font-size:17px;color:#1E1B4B}.shw-shout small{display:block;font-size:13px;color:#57534E;font-weight:700;margin-top:2px}
+.shw-shout .ic{font-size:36px;flex:none}.shw-shout .tx{flex:1;min-width:0}.shw-shout b{display:block;font-size:17px;color:#1E1B4B}.shw-shout small{display:block;font-size:16px;color:#57534E;font-weight:700;margin-top:2px}
 .shw-bar{display:block;height:12px;border-radius:999px;background:#EDE9FE;overflow:hidden;margin-top:6px}.shw-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#8B5CF6,#22C55E)}
 .shw-list{display:grid;gap:10px}
 /* THE TRAIL */
@@ -153,7 +158,7 @@ function css(){ if(document.getElementById('shw-css')) return; const s=document.
 .shw-stop .pad .num{position:relative;font-size:22px;font-weight:900;color:#fff;text-shadow:0 2px 0 #7A5B00,0 0 6px rgba(0,0,0,.35)}
 .shw-stop .pad .emo{position:relative;font-size:24px}
 .shw-stop .lab{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-.shw-stop .lab b{font-size:14px;line-height:1.2;color:#1E1B4B;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.shw-stop .lab b{font-size:16px;line-height:1.2;color:#1E1B4B;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .shw-stop .tlk-pill{white-space:normal;line-height:1.2;align-self:flex-start}
 .shw-stop.s-lock{opacity:.86}.shw-stop.s-lock .pad img{filter:grayscale(.6)}
 .shw-stop.s-now{width:240px;border:3px solid #F5C542;animation:shw-ring 2.8s ease-in-out infinite alternate;z-index:2}
@@ -167,13 +172,13 @@ function css(){ if(document.getElementById('shw-css')) return; const s=document.
 .shw-tree{display:grid;gap:12px}
 .shw-nodes{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
 .shw-node{padding:10px 12px!important;min-height:74px;gap:4px}
-.shw-node b{font-size:14px;color:#1E1B4B}
-.shw-say{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:#4B4A6A}
+.shw-node b{font-size:16px;color:#1E1B4B}
+.shw-say{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800;color:#4B4A6A}
 .shw-sheet p{font-size:16px;margin:6px 0}
 @media (prefers-reduced-motion:reduce){.shw-now,.shw-stop.s-now,.shw-intro,.shw-msg{animation:none!important}}
 @media (max-width:820px){.shw-map{grid-template-columns:1fr;padding-bottom:250px}.shw-side{position:static}.shw-two{grid-template-columns:1fr}
  .shw-side .shw-goal{position:fixed;left:10px;right:10px;bottom:10px;z-index:5;max-height:46vh;overflow:auto;padding:12px 14px}.shw-side .shw-goal h2{font-size:21px}.shw-side .shw-goal .shw-learn{margin-bottom:4px}.shw-side .shw-goal .shw-act{margin-top:6px}}
-@media (max-width:600px){.shw-stop{width:156px}.shw-stop.s-now,.shw-stop.s-boss{width:172px}.shw-stop .pad{width:50px;height:42px}.shw-stop.s-boss .pad{width:62px;height:58px}.shw-stop .lab b{font-size:13px}.shw-now .shw-big img,.shw-now .shw-big .shw-emo{width:60px;height:60px;font-size:40px;line-height:60px}.shw-tiles{grid-template-columns:1fr}}`; document.head.appendChild(s); }
+@media (max-width:600px){.shw-stop{width:156px}.shw-stop.s-now,.shw-stop.s-boss{width:172px}.shw-stop .pad{width:50px;height:42px}.shw-stop.s-boss .pad{width:62px;height:58px}.shw-stop .lab b{font-size:16px}.shw-now .shw-big img,.shw-now .shw-big .shw-emo{width:60px;height:60px;font-size:40px;line-height:60px}.shw-tiles{grid-template-columns:1fr}}`; document.head.appendChild(s); }
 const pill=(k,t)=>L()?L().pill(k,t):'<span>'+E(t)+'</span>';
 const box=(k,l,v)=>L()?L().box(k,l,v):'<span>'+E(l)+' '+E(v)+'</span>';
 function badge(k,cls){ return BADGE[k]?`<img class="${cls||''}" src="/pics/${BADGE[k]}.webp" alt="" draggable="false" decoding="async">`:''; }
@@ -183,6 +188,8 @@ const subjOfId=id=>{ const p=String(id).split('.'); if(p[0]==='LK') return 'K:'+
 const wordOf=id=>(WORLDS[subjOfId(id)]||['⭐',''])[1];
 
 /* ========== MY WORK ========== */
+/* "Do this now" (the one next lesson), shared with the home's Start so both open the same lesson (HoS 2026-12-01, docs/SHELL-ROUTES-AUDIT.md) */
+K.workNow=function(){ try{ const ws=worlds(), P=plan(ws), r=P.rounds.find(x=>!x.won&&x.w); if(r) return r.w.now||''; const pk=pick(ws); return (pk&&pk.now)||''; }catch(e){ return ''; } };
 function workHTML(){ const ws=worlds(), P=plan(ws), pk=pick(ws), T=P.total||ROUNDS;
  let live=null, rows='';
  P.rounds.forEach((r,i)=>{ const num=i+1;
@@ -206,7 +213,9 @@ function workHTML(){ const ws=worlds(), P=plan(ws), pk=pick(ws), T=P.total||ROUN
  else if(pk&&pk.now) now=nowCard(pk,pk.now,pk.name,'Start',P.open?'Your work is done. Keep climbing!':'');
  else now=`<section class="shk-card shw-card shw-now" aria-label="Do this now"><div class="shw-k">${pill('prog','All clear')}</div><h2>${M()?'Every subject is cleared!':'Your map is almost ready!'}</h2><p>${M()?'Your rebbe or teacher opens your next unit.':'Your rebbe or teacher sets your level. Until then, find your level or pick any lesson.'}</p></section>`;
  const todayCard=`<section class="shk-card shw-card shw-today"><div class="shw-head"><div>${head}</div>${pill('prog',P.rounds.length?P.done+' of '+T+' done':'All clear')}</div><p>${E(why)}</p><div class="shw-rows">${rows}</div>${chest}</section>`;
- return `<div class="shw-wrap">${now}${todayCard}${pathHTML()}${rebbeHTML()}${moreWorkHTML()}</div>`; }
+ /* the Canteen Crew's work (src/ShPlaces.html SHK.crewCard): only for a boy on the crew; the orders open only in canteen hours */
+ const crew=(typeof K.crewCard==='function'&&K.crewCard())||'';
+ return `<div class="shw-wrap">${now}${todayCard}${crew}${pathHTML()}${rebbeHTML()}${moreWorkHTML()}</div>`; }
 /* TODAY'S PATH (Pathfinder D): only boys the server sends a path to (TEST- boys today). Kodesh first, one stop per subject, a booster stop last. */
 function pathHTML(){ const d=pfdData(), s=st(); if(!d||!Array.isArray(d.stops)||!d.stops.length||!s) return '';
  const playable=id=>{ try{ return !!((typeof GEN!=='undefined'&&GEN[id])||(typeof BANK_ALL!=='undefined'&&BANK_ALL[id])); }catch(e){ return false; } };
@@ -232,7 +241,7 @@ function rebbeHTML(){ const d=desk(); if(!d) return ''; const P=d.picks||[], S=d
  let h='';
  if(star) h+=`<div class="shw-shout star"><span class="ic" aria-hidden="true">⭐</span><span class="tx"><small>STAR OF THE WEEK · from ${E(star.by)}</small><b>${E(star.text)}</b></span>${ty(star)}</div>`;
  h+=goals.map(s=>{ const p=s.progress, pc=Math.round(100*p.done/Math.max(1,p.total)), ok=p.done>=p.total; return `<div class="shw-shout"><span class="ic" aria-hidden="true">${ok?'🏆':'🎯'}</span><span class="tx"><small>${ok?'Goal reached!':'My goal'} · from ${E(s.by)}</small><b>${E(s.text)}</b><span class="shw-bar"><i style="width:${Math.max(3,pc)}%"></i></span><small>${E(p.track)} through Level ${E(p.level)}: ${p.done} of ${p.total} lessons${ok?'':' · '+(p.total-p.done)+' to go!'}</small></span></div>`; }).join('');
- h+=rest.map(s=>`<div class="shw-shout"><span class="ic" aria-hidden="true">${s.kind==='torah'?'📜':s.kind==='shabbos'?'🕯️':s.kind==='goal'?'🎯':'🎉'}</span><span class="tx"><b>${E(s.text)}</b><small>${s.kind==='torah'?'Torah moment':s.kind==='shabbos'?'Good Shabbos':s.kind==='goal'?'Your goal':'Shout-out'} from ${E(s.by)} · ${E(ago(s.at))}</small></span>${ty(s)}</div>`).join('');
+ h+=rest.map(s=>`<div class="shw-shout"><span class="ic" aria-hidden="true">${s.kind==='torah'?'📜':s.kind==='shabbos'?'🕯️':s.kind==='goal'?'🎯':s.kind==='reply'?'💬':'🎉'}</span><span class="tx"><b>${E(s.text)}</b><small>${s.kind==='torah'?'Torah moment':s.kind==='shabbos'?'Good Shabbos':s.kind==='goal'?'Your goal':s.kind==='reply'?'A reply':'Shout-out'} from ${E(s.by)} · ${E(ago(s.at))}</small></span>${ty(s)}</div>`).join('');
  const open=P.filter(p=>!pickDone(p)).slice(0,4), fin=P.filter(pickDone).slice(0,2);
  if(open.length||fin.length) h+=`<div class="shw-tiles">${open.map(p=>{ const n=nm(p.id)[0]!==p.id?nm(p.id)[0]:(p.name||p.id); return `<button type="button" class="tlk tlk-tile shw-tile shw-pick" data-shw="play" data-id="${E(p.id)}"><span class="ic" aria-hidden="true">📌</span><b>${E(n)}</b><small>From ${E(p.by||'your rebbe')}</small>${p.note?`<q>${E(p.note)}</q>`:''}${pill('now','Picked for you')}</button>`; }).join('')}${fin.map(p=>`<div class="shk-card shw-tile" style="box-shadow:none"><span class="ic" aria-hidden="true">✅</span><b>${E(nm(p.id)[0]!==p.id?nm(p.id)[0]:(p.name||p.id))}</b><small>Done! ${E(p.by||'Your rebbe')} will see it</small></div>`).join('')}</div>`;
  return `<section class="shk-card shw-card"><h3>💌 From my rebbe</h3><div class="shw-list">${h}</div></section>`; }
@@ -247,9 +256,9 @@ function moreWorkHTML(){ let h='';
 function shoutSeenElsewhere(id){ try{ const d=typeof window.tlRP==='function'&&window.tlRP(); return !!(d&&(d.shouts||[]).some(x=>x.id===id&&x.seen)); }catch(e){ return false; } }
 function bigShout(){ const d=desk(), s0=st(); if(!d||!s0||K.open.indexOf('work')<0||K.open.indexOf('shw-shout')>=0) return;
  const s=(d.shouts||[]).find(x=>!x.seen&&!W.shown[x.id]&&!shoutSeenElsewhere(x.id)); if(!s) return; W.shown[s.id]=1;
- const first=String(s0.name||'').split(' ')[0], kind=s.kind, icon=kind==='torah'?'📜':kind==='shabbos'?'🕯️':kind==='star'?'⭐':kind==='goal'?'🎯':'🎉';
- const tag=kind==='torah'?'A Torah moment from':kind==='shabbos'?'Good Shabbos from':kind==='star'?'Star of the week · from':kind==='goal'?'A goal from':'A shout-out from';
- const h2=kind==='torah'?'A Torah moment, '+first+'!':kind==='shabbos'?'Good Shabbos, '+first+'!':kind==='star'?'You are the Star of the Week, '+first+'!':kind==='goal'?'Here is your goal!':'Way to go, '+first+'!';
+ const first=String(s0.name||'').split(' ')[0], kind=s.kind, icon=kind==='torah'?'📜':kind==='shabbos'?'🕯️':kind==='star'?'⭐':kind==='goal'?'🎯':kind==='reply'?'💬':'🎉';
+ const tag=kind==='torah'?'A Torah moment from':kind==='shabbos'?'Good Shabbos from':kind==='star'?'Star of the week · from':kind==='goal'?'A goal from':kind==='reply'?'A reply from':'A shout-out from';
+ const h2=kind==='torah'?'A Torah moment, '+first+'!':kind==='shabbos'?'Good Shabbos, '+first+'!':kind==='star'?'You are the Star of the Week, '+first+'!':kind==='goal'?'Here is your goal!':kind==='reply'?'Your note got an answer, '+first+'!':'Way to go, '+first+'!';
  let thanked=false;
  K.pop({id:'shw-shout',world:'k',title:tag+' '+s.by,icon,body:`<div class="shw-sheet" style="text-align:center"><div style="font-size:72px;line-height:1.1" aria-hidden="true">${icon}</div><h2 style="margin:6px 0">${E(h2)}</h2><p style="font-size:19px;white-space:pre-wrap">${E(s.text)}</p>${kind==='goal'&&s.progress?`<p>${E(s.progress.track)} through Level ${E(s.progress.level)}: ${s.progress.done} of ${s.progress.total} lessons done</p>`:''}<div class="shw-act" style="justify-content:center">${L().main('Thank you','data-shw="shoutok" data-id="'+E(s.id)+'"')}</div></div>`,
   onClose:how=>{ if(!thanked) seen(s,false); }});
@@ -264,14 +273,17 @@ function climb(list){ const m=(list||[])[0]; if(!m||!K.on()) return; const up=m.
 
 /* ========== THE TRAIL (his map) ========== */
 function curWorld(ws){ const p=pick(ws); return ws.find(w=>w.k===W.world)||p; }
+/* ONE GOLD START (HoS 2026-12-01, docs/SHELL-ROUTES-AUDIT.md): the only gold Start is today's lesson (My work and the home); on My map the
+   subject's next level has a quiet Start and no "Today's pick", so two screens never offer two different-looking "do this" lessons. */
 function goalHTML(w,isPick){ const lc=lcOf(w), n=w.now?nm(w.now):null;
  const say=t=>`<span class="shw-say">${L().tool('🔊','Read it to me','data-shw="say" data-text="'+E(t)+'"')}</span>`;
- if(lc){ const t=`Level check first. ${w.name} Level ${lc.L}. About ${lc.min} minutes. Questions you get right are skills you skip, and taking it unlocks full pay at this level. Tap Start!`;
-  return `<section class="shk-card shw-card shw-goal shw-lcg"><div class="shw-k">${pill('subj','Level check · '+w.name+' Level '+lc.L)}${isPick?pill('now',"Today's pick"):''}</div><h2>🎫 Level Check</h2><div class="shw-learn">⏭ <b>Skip what you know</b> · <b>unlock full pay</b> at Level ${E(lc.L)}</div><p class="m">About ${E(lc.min)} minutes · then: ${E(n[0])}</p><div class="shw-act">${L().main('Start','data-shw="play" data-id="'+E(w.now)+'"')}${say(t)}</div></section>`; }
+ if(lc&&lcFirst()){ const t=`Level check first. ${w.name} Level ${lc.L}. About ${lc.min} minutes. Questions you get right are skills you skip, and taking it unlocks full pay at this level. Tap Start!`;
+  return `<section class="shk-card shw-card shw-goal shw-lcg"><div class="shw-k">${pill('subj','Level check · '+w.name+' Level '+lc.L)}</div><h2>🎫 Level Check</h2><div class="shw-learn">⏭ <b>Skip what you know</b> · <b>unlock full pay</b> at Level ${E(lc.L)}</div><p class="m">About ${E(lc.min)} minutes · then: ${E(n[0])}</p><div class="shw-act">${L().quiet('Start','data-shw="play" data-id="'+E(w.now)+'"')}${say(t)}</div></section>`; }
  if(!w.now) return `<section class="shk-card shw-card shw-goal"><div class="shw-k">${pill('prog','Cleared')}</div><h2>🏆 ${E(w.name)} unit cleared!</h2><p>Your rebbe or teacher opens your next unit. Pick another subject in My subjects.</p></section>`;
  const left=toBoss(w), meta=left===0?pill('now','Boss level')+pill('subj','Beat it to finish '+w.unitName):pill('subj',w.name+' · Level '+w.level)+pill('prog',left+' level'+(left===1?'':'s')+' to the boss');
  const t=`Your next level: ${n[0]}.${n[1]?(realLevel(n)?' A real '+n[1]+' skill.':' You will learn: '+n[1]+'.'):''} Tap Start!`;
- return `<section class="shk-card shw-card shw-goal"><div class="shw-k">${pill('now','Your next level')}${isPick?pill('now',"Today's pick"):''}</div><h2>${E(n[0])}</h2>${learnLine(n)}<div class="shw-k">${meta}</div><div class="shw-act">${L().main('Start','data-shw="play" data-id="'+E(w.now)+'"')}${say(t)}</div></section>`; }
+ const lcB=lc?L().quiet('🎫 Level check','data-shw="lc" data-id="'+E(w.now)+'"'):'', lcP=lc?`<p class="m">🎫 Level check if you want: skip what you know. About ${E(lc.min)} minutes.</p>`:'';
+ return `<section class="shk-card shw-card shw-goal"><div class="shw-k">${pill('now','Your next level')}</div><h2>${E(n[0])}</h2>${learnLine(n)}<div class="shw-k">${meta}</div>${lcP}<div class="shw-act">${L().quiet('Start','data-shw="play" data-id="'+E(w.now)+'"')}${lcB}${say(t)}</div></section>`; }
 function trailHTML(w){
  const all=w.ids, ni=w.now?all.indexOf(w.now):all.length-1, from=ni>12?ni-12:0, ids=all.slice(from), N=ids.length, gap=124, top=70, H=top+(N-1)*gap+110+(from?40:0), lc=lcOf(w);
  const X=[50,76,50,24], pos=i=>{ const j=N-1-i; return [X[j%4],top+i*gap]; };   /* the boss at the top, his first stop at the bottom: he climbs up */
@@ -284,26 +296,27 @@ function trailHTML(w){
   h+=`<span class="shw-at" style="left:${p[0]}%;top:${p[1]}px"><button type="button" class="tlk tlk-tile shw-stop ${cls}" data-shw="node" data-id="${E(id)}" aria-label="Step ${num}: ${E(n[0])}${n[1]?': '+E(n[1]):''}"><span class="pad">${pad}</span><span class="lab"><b>${E(n[0])}</b>${lab}</span></button></span>`; });
  if(from) h+=`<span class="shw-more" style="top:${H-40}px">${pill('prog','✓ '+from+' more cleared')}</span>`;
  return `<section class="shw-trail" style="height:${H}px" aria-label="The trail up the mountain">${h}</section>`; }
-function noMapHTML(){ const lv=findLevels();
- return `<div class="shw-wrap"><section class="shk-card shw-card"><h2>🗺️ Your map is almost ready!</h2><p>Your rebbe or teacher sets your level. Until then, find your level or pick any lesson.</p><div class="shw-act">${lv?L().quiet('Find my levels','data-shw="levels"'):''}${L().quiet('My subjects','data-shw="subjects"')}</div></section></div>`; }
+function noMapHTML(){   /* HoS 2026-12-01: no level check; he goes straight to a lesson */
+ return `<div class="shw-wrap"><section class="shk-card shw-card"><h2>🗺️ Your map is almost ready!</h2><p>Pick any lesson and start now.</p><div class="shw-act">${L().quiet('My subjects','data-shw="subjects"')}</div></section></div>`; }
 function mapHTML(){ const ws=worlds(); if(!ws.length) return noMapHTML();
  const p=pick(ws), w=curWorld(ws); W.world=w.k; const left=toBoss(w), K2=k2(ws);
- const unit=`<section class="shk-card shw-card shw-unit"><b>${badge(w.k,'shw-badge')||w.icon+' '}${E(w.unitName)}</b><div class="shw-k" style="margin-top:6px">${pill('subj',w.name+' · Level '+w.level)}${w.now?(left?pill('prog',left+' to the boss'):pill('now','Boss now!')):pill('prog','Cleared')}</div><div class="shw-act" style="margin-top:8px">${L().quiet(ws.length>1?'Change subject':'My subjects','data-shw="subjects"','tlk-small')}${K2?'':L().quiet('Skill tree','data-shw="tree"','tlk-small')}</div></section>`;
+ /* ONE DOOR (docs/ONE-DOOR.md): Torah Tracks, My Library, the Workshop and the Arena live here, in My learning, and nowhere else */
+ const more=(K.inside?K.inside('map'):[]).map(d=>{ const t=K.placeTag(d.id); return t?L().quiet(d.name,t.attrs,'tlk-small'):''; }).join('');
+ const unit=`<section class="shk-card shw-card shw-unit"><b>${badge(w.k,'shw-badge')||w.icon+' '}${E(w.unitName)}</b><div class="shw-k" style="margin-top:6px">${pill('subj',w.name+' · Level '+w.level)}${w.now?(left?pill('prog',left+' to the boss'):pill('now','Boss now!')):pill('prog','Cleared')}</div><div class="shw-act" style="margin-top:8px">${L().quiet(ws.length>1?'Change subject':'My subjects','data-shw="subjects"','tlk-small')}${K2?'':L().quiet('Skill tree','data-shw="tree"','tlk-small')}${L().quiet('All my lessons','data-shp="lessons"','tlk-small')}${more}</div></section>`;
  return `<div class="shw-map"><aside class="shw-side">${goalHTML(w,p&&w.k===p.k)}${unit}</aside>${trailHTML(w)}</div>`; }
 function intro(){ try{ const s=sid(), key='shw-zoom:'+s+':'+new Date().toDateString(); if(!s||W.zoom===key) return; W.zoom=key; try{ if(localStorage.getItem(key)) return; localStorage.setItem(key,'1'); }catch(e){}
  const t=document.querySelector('#shk-map .shw-trail'); if(t) t.classList.add('shw-intro'); }catch(e){} }
 function scrollToNow(){ try{ const pg=document.getElementById('shk-map'), n=pg&&pg.querySelector('.shw-stop.s-now'); if(!n) return; const r=n.getBoundingClientRect(), want=r.top+pg.scrollTop-pg.clientHeight*0.45; if(want>0) pg.scrollTop=Math.round(want); }catch(e){} }
-function openMap(){ css(); refreshMap(); K.page({id:'map',world:'k',scene:'ycw-k-trail',title:'My map',icon:'ycw-ic-trail',body:mapHTML(),onClose:()=>{ stopSay(); }});
+function openMap(){ css(); refreshMap(); K.page({id:'map',world:'k',scene:'ycw-k-trail',title:'My learning',icon:'ycw-ic-trail',body:mapHTML(),onClose:()=>{ stopSay(); }});
  scrollToNow(); intro(); }
 function lockMsg(b,id){ const tr=b.closest('.shw-trail'); if(!tr) return; tr.querySelectorAll('.shw-msg').forEach(x=>x.remove()); const n=nm(id), w=curWorld(worlds());
  const el=document.createElement('div'); el.className='shw-msg'; el.setAttribute('role','status'); const at=b.closest('.shw-at')||b; el.style.left=at.style.left; el.style.top=(parseFloat(at.style.top)+40)+'px';
  el.innerHTML=pill('lock','Locked · '+(w&&w.now&&b.classList.contains('s-lock')?'clear '+nm(w.now)[0]+' first':n[0])); tr.appendChild(el); clearTimeout(W.msgT); W.msgT=setTimeout(()=>{ el.remove(); },2600); }
-/* MY SUBJECTS (change subject + more to learn + Find my levels): an inner page with the round Back */
+/* MY SUBJECTS (change subject + more to learn; no level check, HoS 2026-12-01): an inner page with the round Back */
 function subjectsHTML(){ const ws=worlds(), cur=W.world, S=subjectsList();
- const tiles=ws.map(w=>{ const lc=lcOf(w); return `<button type="button" class="tlk tlk-tile shw-tile${w.k===cur?' on':''}" data-shw="world" data-k="${E(w.k)}"><span class="ic">${badge(w.k)||E(w.icon)}</span><b>${E(w.name)}</b><small>${w.cleared?'All cleared':lc?'Level check first':'Level '+E(w.level)+(w.k===cur?' · on your map now':'')}</small>${w.cleared?pill('prog','Cleared'):pill('subj','Level '+w.level)}</button>`; }).join('');
+ const tiles=ws.map(w=>{ const lc=lcOf(w); return `<button type="button" class="tlk tlk-tile shw-tile${w.k===cur?' on':''}" data-shw="world" data-k="${E(w.k)}"><span class="ic">${badge(w.k)||E(w.icon)}</span><b>${E(w.name)}</b><small>${w.cleared?'All cleared':lc&&lcFirst()?'Level check first':'Level '+E(w.level)+(w.k===cur?' · on your map now':'')}</small>${w.cleared?pill('prog','Cleared'):pill('subj','Level '+w.level)}</button>`; }).join('');
  const more=S.filter(x=>x.kind==='panel').map(x=>`<button type="button" class="tlk tlk-tile shw-tile" data-shw="panel" data-k="${E(x.k)}"><span class="ic" aria-hidden="true">${E(x.icon)}</span><b>${E(x.name)}</b><small>${E(x.sub)}</small>${x.items.some(i=>i.state==='go')?pill('now','Open'):pill('lock','Not open yet')}</button>`).join('');
- const lv=S.find(x=>x.kind==='find');
- return `<div class="shw-wrap">${ws.length?`<section class="shk-card shw-card"><h3>On my map</h3><div class="shw-tiles">${tiles}</div></section>`:''}${lv?`<section class="shk-card shw-card"><h3>🧭 Find my levels</h3><p>${E(lv.sub)}</p><div class="shw-act">${L().quiet('Find my levels','data-shw="levels"')}</div></section>`:''}${more?`<section class="shk-card shw-card"><h3>More to learn</h3><div class="shw-tiles">${more}</div></section>`:''}</div>`; }
+ return `<div class="shw-wrap">${ws.length?`<section class="shk-card shw-card"><h3>On my map</h3><div class="shw-tiles">${tiles}</div></section>`:''}${more?`<section class="shk-card shw-card"><h3>More to learn</h3><div class="shw-tiles">${more}</div></section>`:''}</div>`; }
 function openSubjects(){ css(); K.page({id:'shw-subjects',world:'k',scene:'ycw-k-trail',title:'My subjects',icon:'ycw-ic-trail',back:true,body:subjectsHTML(),onBack:()=>K.close('shw-subjects','back'),onClose:how=>{ if(how==='home') K.closeAll(); }}); }
 /* THE SKILL TREE: one branch per kind of skill in his level; tap a skill for its card */
 function treeHTML(w){ const c=w.c||{}, sk=c.skills||[], S=c.strands||{}, br=[], idx={};
@@ -329,11 +342,10 @@ function say(t){ if(W.say){ stopSay(); return; } try{ const u=new SpeechSynthesi
 /* ========== SHK.subjects(): his subjects and level panels ==========
    One clean list instead of the tlFindLevelCard chain on the old hub. The packs still describe their own panels (they are lesson files and
    stay as they are); this reads what each one offers him now and gives every panel the same shape:
-   {k, kind:'map'|'panel'|'find'|'place', name, icon, sub, level, now, items:[{label, group, state:'go'|'lock', run()}], open()}
+   {k, kind:'map'|'panel'|'place', name, icon, sub, level, now, items:[{label, group, state:'go'|'lock', run()}], open()}
    - 'map'   a subject on his map (opens the Trail on that subject)
    - 'panel' a subject or track outside his map (Limudei Kodesh, Science, Electives, Fact Finders, Spark Path, Computer Town, Life & Money,
              Social Studies, B'Simcha, Hashem Moments, the Kindergarten to Grade 6 packs, Algebra Ascent, Practice Again, Daily Mix ...)
-   - 'find'  Find my levels (math, reading, social studies), while any has no level yet
    - 'place' a card that belongs to another new-shell place (Mistake Detective and Kodesh Quest: the Game Pavilion; Talk to my Rebbe; the school goal: My work) */
 const PLACE_CARDS={mdcard:'games',kkcard:'games',trcard:'talk',sgoal:'work'};
 const txt=e=>e?(e.textContent||'').replace(/\s+/g,' ').trim():'';
@@ -351,25 +363,17 @@ function panelOf(sec){ const cls=String(sec.className||'').split(/\s+/).filter(B
   items.push({label,group,state:lock?'lock':'go',run:lock?null:()=>fire(b)}); });
  const note=items.length?'':[...sec.querySelectorAll('p')].filter(p=>!p.querySelector('button')).map(txt).find(Boolean)||'';
  return {k,kind:PLACE_CARDS[k]?'place':'panel',place:PLACE_CARDS[k]||'',name,icon,sub:txt(sm)||note,note,items,open(){ openPanel(k); }}; }
-function findLevels(){ const s=st(); if(!s) return null; const P=s.place||{}, left=[['MATH','Math'],['READ','Reading'],['SOC','Social Studies']].filter(x=>!P[x[0]]);
- if(!left.length||!(typeof window.tlOpenCheck==='function'||typeof window.tlFindLevel==='function')) return null;
- return {k:'levels',kind:'find',name:'Find my levels',icon:'🧭',sub:left.map(x=>x[1]).join(' · ')+': a quick check each. Not for marks.',left,items:[],open(){ openLevels(); }}; }
 function subjectsList(){ const out=[], s=st(); if(!s) return out;
  worlds().forEach(w=>out.push({k:w.k,kind:'map',name:w.name,icon:w.icon,sub:w.cleared?'All cleared':'Level '+w.level,level:w.level,now:w.now,items:[],open(){ W.world=w.k; K.closeAll(); K.go('map'); }}));
  let h=''; try{ h=typeof window.tlFindLevelCard==='function'?window.tlFindLevelCard(s)||'':''; }catch(e){ console.error('ShWork subjects',e); }
  const box=document.createElement('div'); box.innerHTML=h; let lv=false;
  [...box.children].forEach(sec=>{ if(sec.classList.contains('tlfind')){ lv=true; return; } if(sec.tagName==='STYLE'||sec.tagName==='SCRIPT') return; out.push(panelOf(sec)); });
- const f=findLevels(); if(f) out.push(f); else if(lv) out.push({k:'levels',kind:'find',name:'Find my levels',icon:'🧭',sub:'A quick check of a few questions.',left:[],items:[],open(){ openLevels(); }});
  return out; }
 K.subjects=function(){ try{ return subjectsList(); }catch(e){ console.error('ShWork subjects',e); return []; } };
 function openPanel(k){ const x=subjectsList().find(y=>y.k===k); if(!x) return; css(); W.panel=x;
  const groups=[]; x.items.forEach((it,i)=>{ let g=groups.find(z=>z.name===it.group); if(!g){ g={name:it.group,items:[]}; groups.push(g); } g.items.push([it,i]); });
- const body=`<div class="shw-wrap"><section class="shk-card shw-card"><div class="shw-big" style="display:flex;gap:12px;align-items:center"><span style="font-size:48px" aria-hidden="true">${E(x.icon)}</span><div><h2>${E(x.name)}</h2>${x.sub?`<p>${E(x.sub)}</p>`:''}</div></div>${x.note&&x.note!==x.sub?`<p>${E(x.note)}</p>`:''}</section>${groups.map(g=>`<section class="shk-card shw-card">${g.name&&g.name!==x.name?`<h3>${E(g.name)}</h3>`:''}<div class="shw-nodes">${g.items.map(([it,i])=>it.state==='go'?`<button type="button" class="tlk tlk-tile shw-node" data-shw="item" data-i="${i}"><b>${E(it.label)}</b>${pill('now','Open')}</button>`:`<div class="shk-card shw-node" style="box-shadow:none;padding:10px 12px"><b style="font-size:14px">${E(it.label)}</b> ${pill('lock','Locked')}</div>`).join('')}</div></section>`).join('')}</div>`;
+ const body=`<div class="shw-wrap"><section class="shk-card shw-card"><div class="shw-big" style="display:flex;gap:12px;align-items:center"><span style="font-size:48px" aria-hidden="true">${E(x.icon)}</span><div><h2>${E(x.name)}</h2>${x.sub?`<p>${E(x.sub)}</p>`:''}</div></div>${x.note&&x.note!==x.sub?`<p>${E(x.note)}</p>`:''}</section>${groups.map(g=>`<section class="shk-card shw-card">${g.name&&g.name!==x.name?`<h3>${E(g.name)}</h3>`:''}<div class="shw-nodes">${g.items.map(([it,i])=>it.state==='go'?`<button type="button" class="tlk tlk-tile shw-node" data-shw="item" data-i="${i}"><b>${E(it.label)}</b>${pill('now','Open')}</button>`:`<div class="shk-card shw-node" style="box-shadow:none;padding:10px 12px"><b style="font-size:16px">${E(it.label)}</b> ${pill('lock','Locked')}</div>`).join('')}</div></section>`).join('')}</div>`;
  K.page({id:'shw-panel',world:'k',scene:'ycw-k-library',title:x.name,icon:x.icon,back:true,body,onBack:()=>K.close('shw-panel','back'),onClose:how=>{ if(how==='home') K.closeAll(); }}); }
-function openLevels(){ const f=findLevels(); const P=(st()&&st().place)||{};
- const rows=[['MATH','MATH','Math'],['READ','READ','Reading'],['SOC','SS','Social Studies']].map(r=>(P[r[0]]?L().quiet(r[2]+' · check again','data-shw="check" data-s="'+r[1]+'"'):L().quiet(r[2],'data-shw="check" data-s="'+r[1]+'"'))).join('');
- K.pop({id:'shw-levels',world:'k',title:'Find my levels',icon:'🧭',body:`<p style="font-size:17px">A short check for each subject finds where your own path starts. Not for marks.</p><div class="shw-list">${rows}</div>${f?'':'<p>All your levels are found.</p>'}`}); }
-function check(s){ K.closeAll(); if(typeof window.tlOpenCheck==='function') return window.tlOpenCheck(s); if(s==='READ'&&typeof window.tlFindReadLevel==='function') return window.tlFindReadLevel(); if(typeof window.tlFindLevel==='function') return window.tlFindLevel(); }
 
 /* STAND-IN for the seam (issue SHELL-KIT #647): SHK.openLesson calls window.GM_PLAY, which GameMap.html sets in the wrong scope today.
    Only when it is missing: the same steps as the map's Play (a K game pack that has the lesson, else startMission(world, id, 'skill')). */
@@ -380,7 +384,7 @@ if(typeof window.GM_PLAY!=='function') window.GM_PLAY=function(id){
  let c=''; try{ c=typeof WORLD!=='undefined'?(WORLD[pre]?pre:WORLD[alt]?alt:''):''; }catch(e){}
  const have=(typeof BANK_ALL!=='undefined'&&BANK_ALL[id])||(typeof GEN!=='undefined'&&GEN[id]);
  if(c&&have&&typeof startMission==='function') return startMission(c,id,'skill');
- try{ if(window.GM&&typeof GM.sync==='function'){ GM.tab='lib'; GM.sig=''; GM.sync(); } }catch(e){} };
+ try{ if(typeof toast==='function') toast('That lesson is not ready yet.'); }catch(e){} };   /* one door: never the old All my lessons page */
 
 /* ========== THE TWO PLACES ========== */
 K.place({id:'work',name:'My work',world:'k',icon:'ycw-ic-work',scene:'ycw-k-study',order:1,
@@ -388,7 +392,7 @@ K.place({id:'work',name:'My work',world:'k',icon:'ycw-ic-work',scene:'ycw-k-stud
  sub:()=>{ const ws=worlds(), P=plan(ws), r=P.rounds.find(x=>!x.won&&x.w); return r?nm(r.w.now)[0]:P.open?'All your work is done today!':''; },
  pill:()=>{ const t=K.today(); return t.left&&!t.open?pill('now','Do this now'):pill('prog',t.open?'All done':t.line); },
  open:()=>{ css(); K.page({id:'work',world:'k',scene:'ycw-k-study',title:'My work',icon:'ycw-ic-work',body:workHTML()}); refreshWork(); bigShout(); }});
-K.place({id:'map',name:'My map',world:'k',icon:'ycw-ic-trail',scene:'ycw-k-trail',order:2,
+K.place({id:'map',name:'My learning',world:'k',icon:'ycw-ic-trail',scene:'ycw-k-trail',order:2,
  show:()=>K.on(),
  sub:()=>{ const ws=worlds(), w=curWorld(ws); return w?w.name+' · Level '+w.level:'Your map is almost ready'; },
  pill:()=>{ const w=curWorld(worlds()); return w&&w.now?pill('prog',toBoss(w)+' to the boss'):''; },
@@ -401,7 +405,9 @@ document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.tar
  const a=b.getAttribute('data-shw'), id=b.getAttribute('data-id'); e.preventDefault();
  try{ if(typeof SND!=='undefined'&&SND.tap&&a!=='play') SND.tap(); }catch(x){}
  if(a==='play'){ stopSay(); return K.openLesson(id); }
- if(a==='node'){ const w=curWorld(worlds()); if(done(id)||(w&&id===w.now)){ stopSay(); return K.openLesson(id); } return lockMsg(b,id); }
+ if(a==='lc') return lcByChoice(id);
+ if(a==='node'){ const w=curWorld(worlds()); if(w&&id===w.now&&!lcFirst()&&lcOf(w)) return lcByChoice(id);   /* the "Level check" stop: his check, by choice */
+  if(done(id)||(w&&id===w.now)){ stopSay(); return K.openLesson(id); } return lockMsg(b,id); }
  if(a==='say') return say(b.getAttribute('data-text')||'');
  if(a==='subjects') return openSubjects();
  if(a==='world'){ W.world=b.getAttribute('data-k'); K.close('shw-subjects','back'); if(K.open.indexOf('map')>=0){ K.body('map',mapHTML()); scrollToNow(); } else K.go('map'); return; }
@@ -409,8 +415,6 @@ document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.tar
  if(a==='tn') return treeSheet(id,b.getAttribute('data-st'));
  if(a==='panel') return openPanel(b.getAttribute('data-k'));
  if(a==='item'){ const it=W.panel&&W.panel.items[Number(b.getAttribute('data-i'))]; if(it&&it.run) it.run(); return; }
- if(a==='levels') return openLevels();
- if(a==='check') return check(b.getAttribute('data-s'));
  if(a==='thanks'){ const d=desk(), s=d&&(d.shouts||[]).find(x=>x.id===id); if(!s||s.thanked) return; seen(s,true); return; }
  if(a==='shoutok'){ if(W.thank) W.thank(); return; }
  if(a==='climbok'){ K.close('shw-climb','x'); return; }

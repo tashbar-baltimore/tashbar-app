@@ -30,7 +30,7 @@ try{ if(!document.getElementById('yc-staff-css')){ const s=document.createElemen
 const _render=render;
 render=function(){ _render.apply(this,arguments);
   try{ const bar=document.querySelector('#app .bar'); if(bar&&!bar.querySelector('[data-yc]')){ const after=bar.querySelector('[data-sx="cls"]')||bar.querySelector('.tmb')||bar.firstChild;
-    const html=`<button class="add" data-yc="open">🕐 Your Classes &amp; Bucket</button>`;
+    const html=`<button class="add" data-yc="open">🕐 Your classes &amp; independent work</button>`;
     if(after&&after.insertAdjacentHTML) after.insertAdjacentHTML('afterend',html); else bar.insertAdjacentHTML('afterbegin',html); }
     if(S.page==='ycp'){ const a=document.getElementById('app'); if(a) a.insertAdjacentHTML('beforeend',page()); }
   }catch(e){ console.error('StaffClasses',e); } };
@@ -40,18 +40,18 @@ function lessonName(id){ if(/^SHEET\./.test(id)){ const w=Y.sheets.find(x=>x.ski
 function boyName(id){ return (Y.boys&&Y.boys[id])||id; }
 function times(c){ const P=Y.d.settings.periods[c.period]; if(!P) return ''; const t=c.today&&c.today.from?c.today:(c.from?c:P); return h12(t.from)+'–'+h12(t.to)+(c.today&&c.today.from?' (changed for today)':c.from?' (this class)':''); }
 function page(){ const D=Y.d;
-  if(!D) return wrap('🕐 Your Classes & Bucket','<p>Loading…</p>');
+  if(!D) return wrap('🕐 Your classes & independent work','<p>Loading…</p>');
   if(Y.edit) return wrap(Y.edit.title,editForm());
   const P=D.settings.periods, live=D.settings.live;
-  let h=`<p class="soft" style="color:var(--soft);margin:0 0 6px">Monday to Thursday afternoons. In each Teacher Time a boy can open <b>only</b> what his teacher assigned for that day. If nothing is assigned, he goes to Independent Study.</p>
+  let h=`<p class="soft" style="color:var(--soft);margin:0 0 6px">Monday to Thursday afternoons. In each Teacher Time a boy can open only what his teacher assigned for that day. If nothing is assigned, he goes to Independent Study.</p>
   <div class="ycsum">${['T1','T2','IS'].map(k=>`<div><b>${PER[k]}</b>${h12(P[k].from)}–${h12(P[k].to)}</div>`).join('')}</div>
   <p style="margin:4px 0 10px;font-size:14px">${live==='on'?'✅ On for every boy who is in a class.':live==='test'?'🧪 On for test boys only (TEST- accounts). Real boys use the app as usual.':'⏸️ Switched off. Every boy uses the app as usual.'}${D.me.head?' <button class="q" data-yc="settings">Change times or switch</button>':''}</p>`;
   if(D.overrides.length) h+=`<div class="sec"><h3>Right now</h3>${D.overrides.map(o=>`<div class="fix"><span><b>${o.mode==='free'?'🎈 Free Play':'📚 Independent Study now'}</b>${o.cls?' · '+esc(o.cls):''} · ${o.sids.length} boy${o.sids.length===1?'':'s'} · until ${esc(clock(o.until))}<br><small style="color:var(--soft)">${o.sids.map(boyName).map(esc).join(', ')}</small></span><button data-yc="endov" data-id="${esc(o.id)}">End</button></div>`).join('')}</div>`;
-  h+=`<div class="ycs"><h4>📝 Worksheets</h4><div class="soft">Upload a worksheet (a PDF or a photo) or write one here. The boys write, draw and type right on it, then hand it in. Assign it like a lesson, or put it in a bucket.</div>
+  h+=`<div class="ycs"><h4>📝 Worksheets</h4><div class="soft">Upload a worksheet (a PDF or a photo) or write one here. The boys write, draw and type right on it, then hand it in. Assign it like a lesson, or add it to independent work.</div>
   <div class="row"><button data-yc="upload">⬆️ Upload a worksheet</button><button data-yc="write">✍️ Write a worksheet</button><button data-sx="les">📝 Build a quiz lesson</button></div>
   ${Y.sheets.filter(w=>w.mine).slice(0,30).map(w=>`<div class="fix"><span><b>${esc(w.title)}</b> <small style="color:var(--soft)">· ${w.pages} page${w.pages===1?'':'s'}${w.kind==='text'?' · written here':''}</small></span><span><button class="q" data-yc="work" data-id="${esc(w.id)}">See their work</button> <button class="q" data-yc="delsheet" data-id="${esc(w.id)}">Remove</button></span></div>`).join('')}</div>`;
-  h+=`<div class="ycs"><h4>🔑 Who gets what, when</h4><div class="soft">During the afternoon everything is shut except class work and the bucket. Open parts of the app for your boys at set times (for example: after 3:00, boys who finished their core get the Canteen and Chavrusa duels). You can also take something away from one boy until a day you pick.</div><div class="row"><button data-yc="acc">Open the panel</button></div></div>`;
-  h+=`<div class="ycs"><h4>📚 Independent Study buckets</h4><div class="soft">Each boy's daily list for Independent Study: core things he must do (any order), then add-ons (electives, trades, extras) that open once his core is done. It stays the same every day until you change it.</div><div class="row"><button data-yc="bkt">Set up buckets</button></div></div>`;
+  h+=`<div class="ycs"><h4>🔑 Who gets what, when</h4><div class="soft">During the afternoon everything is shut except class work and independent work. Open parts of the app for your boys at set times (for example: after 3:00, boys who finished their core get the Canteen and Chavrusa duels). You can also take something away from one boy until a day you pick.</div><div class="row"><button data-yc="acc">Open the panel</button></div></div>`;
+  h+=`<div class="ycs"><h4>📚 Independent work</h4><div class="soft">Each boy's daily list for Independent Study: core things he must do (any order), then add-ons (electives, trades, extras) that open once his core is done. It stays the same every day until you change it.</div><div class="row"><button data-yc="bkt">Set up independent work</button></div></div>`;
   if(!D.classes.length) h+=`<div class="ycs"><h4>You have no classes yet</h4><p class="soft">Make a class first (its name, subject and boys), then come back here to say which Teacher Time it is.</p><div class="row"><button data-sx="cls">👥 Make a class</button></div></div>`;
   h+=D.classes.map(c=>{ const todayW=c.assigned.find(a=>a.date===D.today), next=c.assigned.filter(a=>a.date>D.today);
     const work=!c.period?`<div class="ycwork none">Not in the afternoon schedule. Pick Teacher Time 1 or 2 to use it.</div>`:
@@ -62,7 +62,7 @@ function page(){ const D=Y.d;
     ${work}
     ${c.period?`<div class="row"><button data-yc="assign" data-id="${esc(c.id)}">📝 Assign work</button><button data-yc="times" data-id="${esc(c.id)}">🕐 Change times</button></div>
     <div class="row"><span class="soft">Right now:</span><button data-yc="now" data-mode="IS" data-id="${esc(c.id)}">📚 Independent Study now</button><button data-yc="now" data-mode="free" data-id="${esc(c.id)}">🎈 Free Play</button><button data-yc="now" data-mode="work" data-id="${esc(c.id)}">🔁 Different work now</button></div>`:''}</div>`; }).join('');
-  return wrap('🕐 Your Classes & Bucket',h); }
+  return wrap('🕐 Your classes & independent work',h); }
 
 /* ---------- forms ---------- */
 function boysPick(c,sel){ return `<div class="tmboys"><button class="${!sel.length?'on':''}" data-yc="allboys">${!sel.length?'✓ ':''}The whole class</button>${c.sids.map(id=>`<button class="${sel.includes(id)?'on':''}" data-yc="boy" data-id="${esc(id)}">${sel.includes(id)?'✓ ':''}${esc(boyName(id))}</button>`).join('')}</div>`; }
@@ -118,7 +118,7 @@ function editForm(){ const E2=Y.edit, c=Y.d.classes.find(x=>x.id===E2.id)||{sids
     <div class="row" style="margin-top:10px"><button class="q" data-yc="backwork">‹ Back to the list</button></div>`; }
   if(E2.kind==='bkt'){ const BK=Y.bk; if(!BK) return '<p>Loading…</p>';
     const q=(E2.bq||'').toLowerCase(), boys=BK.boys.filter(b=>!q||b.name.toLowerCase().includes(q)).slice(0,200);
-    const sum=id=>{ const b=BK.buckets[id]; return b?`${b.core.length} core${b.addons.length?' · '+b.addons.length+' add-on'+(b.addons.length===1?'':'s'):''}`:'no bucket'; };
+    const sum=id=>{ const b=BK.buckets[id]; return b?`${b.core.length} core${b.addons.length?' · '+b.addons.length+' add-on'+(b.addons.length===1?'':'s'):''}`:'no independent work'; };
     const lineList=(arr,part)=>arr.length?arr.map((x,i)=>`<div class="fix"><span>${x.t==='subj'?'🎯 ':x.t==='sheet'?'📝 ':x.t==='game'?'🏃 ':'📘 '}${esc(x.t==='subj'||x.t==='sheet'||x.t==='game'?x.name:(Y.catMap[x.id]||x.name||x.id))}</span><button class="q" data-yc="bdel" data-part="${part}" data-i="${i}">Remove</button></div>`).join(''):`<p class="soft" style="color:var(--soft)">${part==='core'?'Nothing yet. Add 3 to 6 things he must do.':'No add-ons yet (optional).'}</p>`;
     const adder=part=>`<div class="ycdays">${BK.subjects.map(x=>`<button class="q" data-yc="badd" data-part="${part}" data-k="${esc(x.k)}">+ ${esc(x.name)}</button>`).join('')}${DASH_DAY_READY?`<button class="q" data-yc="bdash" data-part="${part}" title="The Kriah running game (grade 2 and up). Done when he finishes a run that day.">+ 🏃 Midbar Dash</button>`:''}</div>`;
     const ls=(E2.lq||'').toLowerCase(), found=ls.length>1?(Y.cat||[]).filter(x=>x[1].toLowerCase().includes(ls)||x[0].toLowerCase().startsWith(ls)).slice(0,40):[];
@@ -130,12 +130,12 @@ function editForm(){ const E2=Y.edit, c=Y.d.classes.find(x=>x.id===E2.id)||{sids
     ${Y.sheets.length?`<div class="sec"><h3>Or add a worksheet</h3>${Y.sheets.slice(0,30).map(w=>`<div class="fix"><span>📝 ${esc(w.title)}</span><span><button class="q" data-yc="bsheet" data-part="core" data-id="${esc(w.id)}">+ Core</button> <button class="q" data-yc="bsheet" data-part="addons" data-id="${esc(w.id)}">+ Add-on</button></span></div>`).join('')}</div>`:''}
     <div class="sec"><h3>Or add one exact lesson</h3><div class="sxf"><label>Find a lesson<input id="yc-lq" value="${esc(E2.lq||'')}" placeholder="Type at least 2 letters"></label></div>
     ${found.length?`<div class="sxpick">${found.map(x=>`<div class="fix"><span>${esc(x[1])}</span><span><button class="q" data-yc="blesson" data-part="core" data-id="${esc(x[0])}">+ Core</button> <button class="q" data-yc="blesson" data-part="addons" data-id="${esc(x[0])}">+ Add-on</button></span></div>`).join('')}</div>`:''}</div>
-    <button class="big a" data-yc="savebkt" ${Y.busy||!E2.sids.length?'disabled':''}>${E2.core.length?'Save for '+E2.sids.length+' boy'+(E2.sids.length===1?'':'s'):'Take the bucket away from '+E2.sids.length+' boy'+(E2.sids.length===1?'':'s')}</button> <button class="q" data-yc="cancel">Cancel</button>`; }
+    <button class="big a" data-yc="savebkt" ${Y.busy||!E2.sids.length?'disabled':''}>${E2.core.length?'Save for '+E2.sids.length+' boy'+(E2.sids.length===1?'':'s'):'Take independent work away from '+E2.sids.length+' boy'+(E2.sids.length===1?'':'s')}</button> <button class="q" data-yc="cancel">Cancel</button>`; }
   if(E2.kind==='acc'){ const A2=Y.acc; if(!A2) return '<p>Loading…</p>';
     const dn=id=>{ const d=A2.doors.find(x=>x.id===id); return d?d.icon+' '+d.name:id; }, DY=['','Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
     const who=r=>r.classId?(r.cls||'a class'):(r.sids.length+' boy'+(r.sids.length===1?'':'s'));
     let h2=`<div class="sec"><h3>Opening times</h3>`;
-    h2+=A2.rules.length?A2.rules.map(r=>`<div class="fix"><span><b>${esc(h12(r.from))}–${esc(h12(r.to))}</b> ${esc((r.days||[]).map(d=>DY[d]).join(' '))} · ${esc(who(r))}${r.when==='core'?' · <b>after their core is done</b>':''}<br><small style="color:var(--soft)">${r.doors.map(dn).map(esc).join(' · ')} · by ${esc(r.by)}</small></span>${r.mine||Y.d.me.head?`<span><button class="q" data-yc="editrule" data-id="${esc(r.id)}">Change</button> <button class="q" data-yc="delrule" data-id="${esc(r.id)}">Remove</button></span>`:''}</div>`).join(''):'<p class="soft" style="color:var(--soft)">No opening times yet. In the afternoon, only class work and the bucket are open.</p>';
+    h2+=A2.rules.length?A2.rules.map(r=>`<div class="fix"><span><b>${esc(h12(r.from))}–${esc(h12(r.to))}</b> ${esc((r.days||[]).map(d=>DY[d]).join(' '))} · ${esc(who(r))}${r.when==='core'?' · <b>after their core is done</b>':''}<br><small style="color:var(--soft)">${r.doors.map(dn).map(esc).join(' · ')} · by ${esc(r.by)}</small></span>${r.mine||Y.d.me.head?`<span><button class="q" data-yc="editrule" data-id="${esc(r.id)}">Change</button> <button class="q" data-yc="delrule" data-id="${esc(r.id)}">Remove</button></span>`:''}</div>`).join(''):'<p class="soft" style="color:var(--soft)">No opening times yet. In the afternoon, only class work and independent work are open.</p>';
     h2+=`<div class="row"><button class="q" data-yc="newrule">+ New opening time</button></div></div>`;
     h2+=`<div class="sec"><h3>Taken away</h3>`;
     h2+=A2.takeaways.length?A2.takeaways.map(t=>`<div class="fix"><span><b>${esc(t.names.join(', '))}</b> · ${t.doors.map(dn).map(esc).join(' · ')}<br><small style="color:var(--soft)">until ${esc(new Date(t.until).toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))}${t.why?' · '+esc(t.why):''} · by ${esc(t.by)}</small></span>${t.mine||Y.d.me.head?`<button class="q" data-yc="giveback" data-id="${esc(t.id)}">Give it back now</button>`:''}</div>`).join(''):'<p class="soft" style="color:var(--soft)">Nothing is taken away.</p>';
@@ -196,7 +196,7 @@ async function doUpload(E2,files){ Y.err=''; if(!String(E2.stitle||'').trim()){ 
     if(pdf) pages=await pdfPages(pdf); else { for(const f of files.slice(0,20)){ if(!/^image\/(jpeg|png)$/.test(f.type)) throw new Error(f.name+': please use a PDF, JPG or PNG.'); pages.push(await toJpeg(await readUrl(f),1600)); } }
     const n=await run('ycSheetNew',S.token,{title:E2.stitle,kind:'pages'});
     for(let i=0;i<pages.length;i++){ E2.prog='Uploading page '+(i+1)+' of '+pages.length+'…'; render(); await run('ycSheetPage',S.token,n.id,i,pages[i]); }
-    Y.sheets=await run('ycSheetReady',S.token,n.id,pages.length); Y.busy=false; Y.edit=null; render(); toast('Uploaded. Assign it to a class or put it in a bucket.');
+    Y.sheets=await run('ycSheetReady',S.token,n.id,pages.length); Y.busy=false; Y.edit=null; render(); toast('Uploaded. Assign it to a class or add it to independent work.');
   }catch(e){ Y.busy=false; E2.prog=''; Y.err=msg(e); render(); } }
 async function showWork(a2){ const box=document.getElementById('yc-view'); if(!box||!a2) return; const sh=a2.sheet, work=a2.work||{pages:[]}; box.innerHTML='';
   for(let i=0;i<(sh.pages||1);i++){ let src; try{ src=sh.kind==='text'?textPage(sh,i):await run('ycSheetImg',S.token,sh.id,i); }catch(e){ box.insertAdjacentHTML('beforeend','<p>Page '+(i+1)+' did not load.</p>'); continue; }
@@ -206,7 +206,14 @@ async function showWork(a2){ const box=document.getElementById('yc-view'); if(!b
     g.fillStyle='#1E3A8A'; g.font='600 '+Math.round(18*c.width/900)+'px Barlow,Arial,sans-serif'; (p.t||[]).forEach(t=>{ String(t.v||'').split('\n').forEach((l,k)=>g.fillText(l,t.x*f+6,t.y*f+Math.round(22*c.width/900)*(k+1))); });
     box.appendChild(c); } }
 /* ---------- load and act ---------- */
-function load(){ Promise.all([run('ycMine',S.token),run('crLessons',S.token).catch(()=>[]),run('crClasses',S.token).catch(()=>null),run('ycSheets',S.token).catch(()=>[])]).then(([d,l,c,w])=>{ Y.d=d; Y.les=l||[]; Y.sheets=w||[]; Y.boys={}; ((c&&c.boys)||[]).forEach(b=>Y.boys[b.id]=b.name); render(); }).catch(e=>{ Y.err=msg(e); Y.d={settings:{periods:{T1:{},T2:{},IS:{}},days:[],live:'off'},me:{},classes:[],overrides:[],days:[]}; render(); });
+/* The Teach tab's Assign (Moshe 2026-12-01): open Assign work for one class with a skill already picked. If that day already has work,
+   it keeps its boys and adds the skill; if not, it picks the boys who have not mastered it. Nothing is saved until the teacher taps Save. */
+window.YCA=function(cid,skills,sids){ Y.pend={cid:String(cid||''),skills:(skills||[]).map(String),sids:(sids||[]).map(String)}; const x=document.createElement('button'); x.type='button'; x.hidden=true; x.setAttribute('data-yc','open'); document.body.appendChild(x); try{ x.click(); }finally{ setTimeout(()=>x.remove(),0); } };
+function pend(){ const P=Y.pend; Y.pend=null; if(!P||!Y.d) return; const c=Y.d.classes.find(x=>x.id===P.cid); if(!c) return;
+  const d=Y.d.days.find(x=>Y.d.settings.days.includes(dow(x)))||Y.d.today, w=c.assigned.find(x=>x.date===d), sk=w?w.skills.slice():[];
+  P.skills.forEach(k=>{ if(sk.indexOf(k)<0&&sk.length<12) sk.push(k); });
+  Y.edit={kind:'assign',id:c.id,title:'Assign work: '+c.name,date:d,skills:sk,sids:w?w.sids.slice():(P.sids.length===c.sids.length?[]:P.sids.slice())}; Y.q=''; }
+function load(){ Promise.all([run('ycMine',S.token),run('crLessons',S.token).catch(()=>[]),run('crClasses',S.token).catch(()=>null),run('ycSheets',S.token).catch(()=>[])]).then(([d,l,c,w])=>{ Y.d=d; Y.les=l||[]; Y.sheets=w||[]; Y.boys={}; ((c&&c.boys)||[]).forEach(b=>Y.boys[b.id]=b.name); pend(); render(); }).catch(e=>{ Y.err=msg(e); Y.d={settings:{periods:{T1:{},T2:{},IS:{}},days:[],live:'off'},me:{},classes:[],overrides:[],days:[]}; render(); });
   if(!Y.cat) run('crCatalog',S.token).then(c=>{ Y.cat=c||[]; Y.catMap={}; Y.cat.forEach(x=>Y.catMap[x[0]]=x[1]); if(S.page==='ycp') render(); }).catch(()=>{}); }
 function press(v){ const x=document.createElement('button'); x.type='button'; x.hidden=true; x.setAttribute('data-sx',v); document.body.appendChild(x); try{ x.click(); }finally{ setTimeout(()=>x.remove(),0); } }
 function act(fn,args,done){ Y.busy=true; Y.err=''; render(); return run(fn,S.token,...args).then(r=>{ Y.busy=false; done(r); render(); }).catch(e=>{ Y.busy=false; Y.err=msg(e); render(); }); }
@@ -242,7 +249,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closes
   if(a==='write'){ Y.edit={kind:'write',title:'✍️ Write a worksheet',wtitle:'',wlines:''}; return render(); }
   if(a==='doupload'&&E2){ const f=document.getElementById('yc-file'), t=document.getElementById('yc-st'); E2.stitle=t?t.value:''; return doUpload(E2, f&&f.files?[...f.files]:[]); }
   if(a==='dowrite'&&E2){ const t=document.getElementById('yc-wt'), l=document.getElementById('yc-wl'); E2.wtitle=t?t.value:''; E2.wlines=l?l.value:'';
-    return act('ycSheetNew',[{title:E2.wtitle,kind:'text',lines:E2.wlines.split('\n').map(x=>x.trim()).filter(Boolean)}],r=>{ Y.sheets=r.sheets||Y.sheets; Y.edit=null; toast('Worksheet made. Assign it to a class or put it in a bucket.'); }); }
+    return act('ycSheetNew',[{title:E2.wtitle,kind:'text',lines:E2.wlines.split('\n').map(x=>x.trim()).filter(Boolean)}],r=>{ Y.sheets=r.sheets||Y.sheets; Y.edit=null; toast('Worksheet made. Assign it to a class or add it to independent work.'); }); }
   if(a==='delsheet'){ if(!confirm('Remove this worksheet? Boys who already handed it in keep their work.')) return; return act('ycSheetDelete',[id],r=>{ Y.sheets=r||[]; }); }
   if(a==='work'){ Y.edit={kind:'work',title:'📝 Their work',sid:id,w:null}; render(); return run('ycSheetWork',S.token,id).then(w=>{ if(Y.edit&&Y.edit.kind==='work'){ Y.edit.w=w; render(); } }).catch(e2=>{ Y.err=msg(e2); render(); }); }
   if(a==='reopen'&&E2) return act('ycSheetReopen',[E2.w.sheet.id,b.dataset.sid],w=>{ E2.w=w; toast('He can fix his sheet and hand it in again.'); });
@@ -251,7 +258,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closes
   if(a==='backwork'&&Y.back){ Y.edit=Y.back; Y.back=null; return render(); }
   if(a==='bdash'&&E2){ const L=E2[b.dataset.part]; if(!L.some(x=>x.t==='game')) L.push({t:'game',id:'DASH',name:'Midbar Dash (Kriah run)'}); toast('Added.'); return render(); }   /* HoS 2026-11-30: Midbar Dash as part of his day */
   if(a==='bsheet'&&E2){ const w=Y.sheets.find(x=>x.id===id); if(w) E2[b.dataset.part].push({t:'sheet',id:w.id,name:w.title}); toast('Added.'); return render(); }
-  if(a==='bkt'){ Y.edit={kind:'bkt',title:'📚 Independent Study buckets',sids:[],core:[],addons:[],bq:'',lq:''}; render();
+  if(a==='bkt'){ Y.edit={kind:'bkt',title:'📚 Independent work',sids:[],core:[],addons:[],bq:'',lq:''}; render();
     if(!Y.groups) run('sgGroups',S.token).then(g=>{ Y.groups=g||[]; if(Y.edit&&Y.edit.kind==='bkt') render(); }).catch(()=>{ Y.groups=[]; });
     return run('ycBuckets',S.token).then(r=>{ Y.bk=r; render(); }).catch(e2=>{ Y.err=msg(e2); render(); }); }
   if(a==='bgrp'&&E2&&Y.bk){ const g=bucketGroups(Y.bk).find(x=>x.id===id); if(!g) return; const all=g.sids.every(x=>E2.sids.includes(x));
@@ -263,7 +270,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closes
   if(a==='badd'&&E2){ const k=b.dataset.k, nm=(Y.bk.subjects.find(x=>x.k===k)||{}).name||k; E2[b.dataset.part].push({t:'subj',k,name:nm+' at his level'}); return render(); }
   if(a==='blesson'&&E2){ E2[b.dataset.part].push({t:'lesson',id,name:Y.catMap[id]||id}); toast('Added.'); return render(); }
   if(a==='bdel'&&E2){ E2[b.dataset.part].splice(+b.dataset.i,1); return render(); }
-  if(a==='savebkt'&&E2) return act('ycSaveBucket',[E2.sids,E2.core,E2.addons],r=>{ Y.bk=r; toast(E2.core.length?'Saved for '+E2.sids.length+' boy'+(E2.sids.length===1?'':'s')+'.':'Bucket taken away.'); E2.sids=[]; E2.core=[]; E2.addons=[]; });
+  if(a==='savebkt'&&E2) return act('ycSaveBucket',[E2.sids,E2.core,E2.addons],r=>{ Y.bk=r; toast(E2.core.length?'Saved for '+E2.sids.length+' boy'+(E2.sids.length===1?'':'s')+'.':'Independent work taken away.'); E2.sids=[]; E2.core=[]; E2.addons=[]; });
   if(a==='acc'){ Y.edit={kind:'acc',title:'🔑 Who gets what, when'}; render(); return run('ycAccess',S.token).then(r=>{ Y.acc=r; render(); }).catch(e2=>{ Y.err=msg(e2); render(); }); }
   if(a==='backacc'){ Y.edit={kind:'acc',title:'🔑 Who gets what, when'}; return render(); }
   if(a==='newrule'){ const c=(Y.acc.classes[0]||{}).id||''; Y.edit={kind:'rule',title:'New opening time',r:{doors:[],days:[1,2,3,4],from:'15:00',to:'15:30',when:'core',classId:c,sids:[]}}; return render(); }

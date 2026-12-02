@@ -1,5 +1,7 @@
 # New Lessons: the design (HoS 2026-11-27)
 
+> **Master prompt 5 (HoS 2026-12-01) wins where this page disagrees:** every lesson states its skill and what it builds on, and teaches in the proven order (review, I do, we do, you do, check). "Every screen should look different" now means different content, tools and problems, not a different order. See `PROMPTS.md`.
+
 **What the HoS asked for, in his words:** "I am not loving the way the lessons flow. The boys still have a lot of repetitive clicking that does not encourage understanding and it is boring. Redo the way lessons are taught, add much better informative graphics and interactive lessons and fun different ways to learn, and teach it in simple, quick, super kid-friendly language." Text "should be easy and fun to read, lay on the screen nicely, and the words that matter should be highlighted and pop." Hooks: "a picture, puzzle, a cool hook ... shouldn't be repetitive and boring, and they shouldn't be like the same three things."
 
 **HoS decisions (2026-11-27):** fewer, deeper activities instead of the fixed 2 + 5 · the fixed six steps change · done in 1.0 · go live.
@@ -29,7 +31,7 @@ At least 2 screens where he builds, solves, places, writes or explains. Judging 
 Colorful and informative, never decoration: a model he works with, a scene, a diagram, a map, a timeline.
 - Reuse `art/` first.
 - Draw diagrams, number lines, bar models, maps and fraction bars in code, and add them to `art/` with a catalog row.
-- Order the rest in `docs/art-orders/QUEUE.md`; the art desk sends the orders.
+- Order the rest in `docs/art-orders/<row>.md` (one file per unit; QUEUE.md holds older lines).
 
 ### 5. Lesson styles (`style:` on the lesson; the gate needs it; 9 styles)
 | style | What happens |
@@ -43,7 +45,7 @@ Colorful and informative, never decoration: a model he works with, a scene, a di
 | `teachback` | He explains the steps in order, with the reason. |
 | `mission` | A real job from frum family life. |
 | `immersive` | The concept comes alive in 3D so he can see and touch it (HoS 2026-11-29: "not tacky, not a silly kindergarten thing; only an enhancement to understand what is being taught, more tangible, especially for special education"). The cubes become real blocks he turns and regroups; a sentence becomes pieces that fit together; he stands inside the story's place; he turns the science model and sees inside. Use it only when the 3D shows something about THIS concept a flat picture cannot. Calm, clean, real-looking; no gimmicks. Built with the `scene3d` kit kind. |
-The player still shows THINK, LEARN, TRY IT, SHOW ME, DONE. The style decides what happens inside.
+The player still shows THINK, LEARN, TRY IT, SHOW ME, DONE; the dots follow the step he is on. The style decides what happens inside, and its `flow` (5b) decides the order.
 
 ### 6. The rules the quality gate checks for a Round 2 lesson (`tests/lib/obquality.js`)
 Every Round 1 rule still applies (hook, learn, count, kinds, repeat, typing, say, song, why, teach, bite), EXCEPT two:
@@ -66,6 +68,13 @@ Across the unit (its Round 2 lessons in lesson order):
 - `phrase`: "Mistake Detective" at most once per unit, and no Try it line starting "Challenge" two lessons in a row.
 
 **The side-by-side test** (a person, not the gate): put one screen from each lesson of the unit side by side. If a boy would feel a pattern by lesson 5, redesign.
+
+### 5b. Lesson flows: every style has its own shape (KIT-WISHLIST 31; HoS 2026-12-01: "most styles should break that order")
+A Round 2 lesson sets `flow`, the order of its steps. Show me (the 3 check questions) always comes last, then Done. Write it as a recipe name or as a list.
+- **Recipes** (built from the lesson's own learn cards L and Try its T): `classic` H L L L T T T (the old order; at most 1 lesson in 4 of a unit) · `discover` H T L L L T T (he tries first, then the cards that name what he found) · `levels` and `case` H T L T L T (easy Try it, learn, harder ...; or clue, learn, clue ... the last Try it is the solve) · `story` H L T L T L T (beats: a learn card, then its Try it at once) · `build` / `workshop` H L T L L T T (I do, the long build, a tip, he finishes) · `teachback` H L T L L T T · `immersive` H L, then the big moment with the other learn cards as 💡 Help cards inside it, then the other Try its · `mission` the big moment first with every learn card as a Help card. With very few cards a recipe can come out as the old order: write a list instead.
+- **A list**: `flow:['hook','learn:0','try:0','learn:1','learn:2','try:1','learn:3','try:2','check']`. `learn:N` is learn card N on its own screen; `try:N` is `play[N]`; `help:N` keeps learn card N as a Help card inside the next Try it (he taps 💡 Help card, the card opens, Next brings him back to his work exactly as he left it; a help card he did not open plays once right after that Try it, so the teaching is never skipped; an activity help card has a "Back to my work" button too).
+- **Rules** (the gate refuses a broken flow and names why): `hook` first, `check` last; every learn card once (as `learn` or `help`) and every Try it once, each in its own order; a `help` step sits right before a Try it. Across a unit: `flowmix` (no flow or `classic` in more than 1 lesson in 4), `flowrepeat` (the same shape as the lesson before).
+- Write the cards for the order they play in: a Try it that comes before any teaching needs a full "How to do it" (the first Try it shows every line) and a story he can start without the rule.
 
 ### 6b. Screen layout: what a boy sees on every screen (HoS 2026-11-29, binding)
 HoS: "Every time I look at a page, I'm not going to wonder, what do they want from me here? What am I supposed to be doing?" The player draws every screen the same way (`src/OneBite.html`, "the screen"); the lesson data must feed it well. Samples: `docs/screens/layout-samples/v4-*` and the real screens in the pull request.
@@ -138,6 +147,8 @@ B['MATH.OPS.L03.01'] = { band:'B23', pic:'🧱',
 - Grades 4–5 (E45): 2+ activities with "tap the reason" (`why:{...}`).
 - Grades 6–8 (M68): one card is teach-it-back ("Tell your chavrusa the 3 steps").
 - Lessons still in the old shape keep playing the old way until they are redone.
+- **Quiet mode (HoS 2026-12-01, issue #469):** a solemn lesson adds `quiet:true` (now: the Holocaust `SS.JHIST.L08.04`, the Crusades `SS.HIST.L08.01`). It plays with no coins, streak banners, confetti, FIRST TRY!, sky shows or music; the green check and the right sound stay, and the server still pays. A rebuild of such a lesson keeps `quiet:true` (`tests/lib/quietmode.js` fails without it).
+- **Solemn (HoS 2026-12-01: "The Holocaust lesson should move everything off the screen and should go into like a darker mode, and a quiet mode"):** `solemn:true` (now only the Holocaust `SS.JHIST.L08.04`; the Crusades lesson stays quiet only) is quiet mode plus a calm dark look for the whole lesson and its Done screen, and no money on the screen at all (no money meter, no "YOU EARNED" box; the server still pays). The dark look is made by the player (`solemnPaint` in `src/OneBite.html`, the kit's `body.tlk-dark` hook), so a lesson needs no colors of its own. A rebuild keeps `solemn:true` (`tests/lib/quietmode.js` fails without it).
 
 ## The new quality gate (`tests/lib/obquality.js`)
 For a new-shape lesson (has `hook`, `learn`, `play`), the build fails unless:

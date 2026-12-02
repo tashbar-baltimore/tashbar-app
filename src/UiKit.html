@@ -29,6 +29,20 @@
   --tlk-lock-bg:#F1F5F9;  --tlk-lock-fg:#475569;
   --tlk-subj-bg:#FCE7F3;  --tlk-subj-fg:#9D174D;
 }
+/* DARK (HoS 2026-12-01, the solemn lessons: "a darker mode, and a quiet mode"): the kit's ONE theme hook. A screen that needs the calm dark
+   look puts the class tlk-dark on body; only these colors change, never a shape, a size, a word or a rule. docs/BUTTON-SYSTEM.md, "Dark". */
+body.tlk-dark{
+  --tlk-ink:#E5E7EB; --tlk-ink-2:#B8BFCC; --tlk-line:#465063; --tlk-white:#252C38;
+  --tlk-gold:#D9B65E; --tlk-gold-ink:#1C1300; --tlk-purple:#4A5180;
+  --tlk-lift:0 4px 14px rgba(0,0,0,.40); --tlk-lift-gold:0 4px 14px rgba(0,0,0,.40); --tlk-lift-purple:0 4px 14px rgba(0,0,0,.40); --tlk-settled:0 1px 2px rgba(0,0,0,.4);
+  --tlk-off-bg:#2C3442; --tlk-off-fg:#9AA3B2; --tlk-key-bg:#5B4632; --tlk-key-fg:#F3D9B8;
+  --tlk-money-bg:#163428; --tlk-money-fg:#A7E3C4;
+  --tlk-prog-bg:#16304A;  --tlk-prog-fg:#AFD4F2;
+  --tlk-now-bg:#3D3220;   --tlk-now-fg:#F1D9A6;
+  --tlk-rank-bg:#2E2748;  --tlk-rank-fg:#D3C8F5;
+  --tlk-lock-bg:#2A303B;  --tlk-lock-fg:#C2C8D2;
+  --tlk-subj-bg:#3A2232;  --tlk-subj-fg:#F2C2DA;
+}
 /* ---------- buttons (two classes, so a screen's "footer buttons are links" style can never win over them) ---------- */
 .tlk.tlk-main,.tlk.tlk-quiet,.tlk.tlk-x,.tlk.tlk-home,.tlk.tlk-back,.tlk.tlk-tool,.tlk.tlk-tile{
   -webkit-appearance:none;appearance:none;box-sizing:border-box;margin:0;cursor:pointer;text-decoration:none;font-family:inherit;line-height:1.15;
@@ -53,7 +67,7 @@
 /* tapped: the shadow drops and the button settles onto the page */
 .tlk:is(.tlk-main,.tlk-quiet,.tlk-x,.tlk-home,.tlk-back,.tlk-tool,.tlk-tile):active:not([disabled]){box-shadow:var(--tlk-settled);transform:translateY(2px)}
 .tlk:is(.tlk-main,.tlk-quiet,.tlk-x,.tlk-home,.tlk-back,.tlk-tool,.tlk-tile):focus-visible{outline:3px solid #FDE047;outline-offset:3px}
-.tlk:is(.tlk-main,.tlk-quiet)[disabled]{background:#E5E7EB;color:#9CA3AF;border-color:#E5E7EB;box-shadow:none;cursor:default}
+.tlk:is(.tlk-main,.tlk-quiet)[disabled]{background:var(--tlk-off-bg,#E5E7EB);color:var(--tlk-off-fg,#9CA3AF);border-color:var(--tlk-off-bg,#E5E7EB);box-shadow:none;cursor:default}
 /* where the out-buttons sit: X on a pop-up top right; X in a lesson and the HOUSE on a full page top left */
 .tlk-at-tr{position:absolute;top:12px;right:12px;z-index:2}
 .tlk-at-tl{position:absolute;top:12px;left:12px;z-index:2}
@@ -69,7 +83,7 @@
 .tlk-lock{background:var(--tlk-lock-bg);color:var(--tlk-lock-fg)}
 .tlk-subj{background:var(--tlk-subj-bg);color:var(--tlk-subj-fg)}
 /* KEY WORD (HoS 2026-11-27: "the words that matter should be highlighted and pop"): a warm marker behind the word, inside the text. Not a pill, not a button. */
-.tlk-key{background:linear-gradient(transparent 52%,#FFD8A8 52%,#FFD8A8 92%,transparent 92%);color:#9A3412;font-weight:800;padding:0 .08em;border-radius:2px;box-shadow:none;border:0;cursor:inherit;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.tlk-key{background:linear-gradient(transparent 52%,var(--tlk-key-bg,#FFD8A8) 52%,var(--tlk-key-bg,#FFD8A8) 92%,transparent 92%);color:var(--tlk-key-fg,#9A3412);font-weight:800;padding:0 .08em;border-radius:2px;box-shadow:none;border:0;cursor:inherit;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 /* ---------- the question pop-up: a main button and a quiet "Not now", no X ---------- */
 .tlk-ask{display:grid;gap:12px;justify-items:center;text-align:center}
 .tlk-ask .tlk-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
@@ -118,5 +132,118 @@ window.TLK={ X_SVG:X_SVG, HOME_SVG:HOME_SVG, BACK_SVG:BACK_SVG, WORDS:WORDS, KIN
   ask:function(o){ o=o||{}; return '<div class="tlk-ask">'+(o.icon?'<div aria-hidden="true" style="font-size:40px;line-height:1">'+o.icon+'</div>':'')+'<h2 style="margin:0">'+esc(o.title||'')+'</h2>'+(o.text?'<p style="margin:0">'+esc(o.text)+'</p>':'')+
     '<div class="tlk-actions">'+window.TLK.main(o.yes||WORDS.start,o.yesAttrs)+window.TLK.quiet(o.no||WORDS.notNow,o.noAttrs)+'</div></div>'; }
 };
+})();
+</script>
+<script>
+/* TLK SOUND (HoS 2026-12-01: "we should be putting sound effects literally everywhere in this app ... we can even build our own library of sound effects").
+   The button system now sounds as well as looks: every kit button, toggle and tab clicks, and the boy's moments (right, not yet, lesson done,
+   badge, streak, money, page open, card flip, drag and drop, typing) play a sound from the shared library art/sounds (sfx-*, Kenney.nl, CC0).
+   The look and every rule of the kit stay the same (docs/BUTTON-SYSTEM.md, "Sound").
+   - TLK.sfx(name): plays one moment (names in EV below). Silent until the boy has tapped once (never autoplay), and quiet by default.
+   - The boy's mute is the app's Sound switch (the corner menu, SND.on); TLK remembers it on this device (localStorage tlk-sfx).
+   - Never on staff screens; in a solemn lesson (body.tlk-dark) and the quiet time after it (body.tl-quiet) only right and not yet; "Reduce motion" = softer,
+     and no clicks while typing; the read-aloud "quiet" mode keeps only the answer and celebration sounds.
+   - A sound that is not loaded yet falls back to the app's old made-on-the-device beep, so nothing is ever silent by mistake.
+   - Music.html (loaded later) still plays its own five recorded Kenney sounds for right, not yet, coin, mastered and the level-up fanfare;
+     these library sounds play for those when Music's are not ready, and for every other moment.
+   No slash-slash in this file. */
+(function(){
+if(!window.TLK||window.TLK.sfx) return;
+var T=window.TLK, AC=window.AudioContext||window.webkitAudioContext, ctx=null, master=null, buf={}, loading={}, armed=false, last={}, KEY='tlk-sfx';
+var MASTER=0.5;
+/* every moment: the library files it picks from (one at random), its loudness (0-1) and its group (ui = kit clicks, type = typing, fb = answers and celebrations) */
+var EV={
+  tap:{f:['sfx-tap-1'],v:.45,g:'ui'}, quiet:{f:['sfx-tap-2'],v:.4,g:'ui'}, tool:{f:['sfx-select-1'],v:.45,g:'ui'}, tile:{f:['sfx-tap-3'],v:.5,g:'ui'},
+  select:{f:['sfx-select-1','sfx-select-2'],v:.4,g:'ui'}, toggleOn:{f:['sfx-toggle-on'],v:.45,g:'ui'}, toggleOff:{f:['sfx-toggle-off'],v:.45,g:'ui'},
+  tab:{f:['sfx-switch-1','sfx-switch-2'],v:.4,g:'ui'}, tick:{f:['sfx-tab-1','sfx-tab-2','sfx-tick'],v:.35,g:'ui'},
+  open:{f:['sfx-open-1','sfx-open-2'],v:.4,g:'ui'}, close:{f:['sfx-close-1','sfx-close-2'],v:.4,g:'ui'}, back:{f:['sfx-back'],v:.45,g:'ui'},
+  page:{f:['sfx-page-1','sfx-whoosh'],v:.35,g:'ui'}, lesson:{f:['sfx-page-2'],v:.5,g:'ui'}, enter:{f:['sfx-enter'],v:.4,g:'ui'},
+  type:{f:['sfx-type-1','sfx-type-2','sfx-type-3','sfx-type-4'],v:.22,g:'type'},
+  flip:{f:['sfx-flip-1','sfx-flip-2','sfx-flip-3'],v:.5,g:'fb'}, place:{f:['sfx-place-1','sfx-place-2','sfx-card-place-1','sfx-card-place-2'],v:.5,g:'fb'},
+  pick:{f:['sfx-pick'],v:.35,g:'fb'}, drop:{f:['sfx-drop-1','sfx-drop-2','sfx-drop-3'],v:.5,g:'fb'}, snap:{f:['sfx-snap'],v:.45,g:'fb'},
+  pop:{f:['sfx-pop-1','sfx-pop-2'],v:.4,g:'fb'}, thunk:{f:['sfx-thunk'],v:.45,g:'fb'}, locked:{f:['sfx-locked'],v:.4,g:'fb'},
+  right:{f:['sfx-right-1','sfx-right-2','sfx-right-3','sfx-right-4'],v:.55,g:'fb'}, combo:{f:['sfx-combo-1','sfx-combo-2','sfx-combo-3'],v:.5,g:'fb'},
+  wrong:{f:['sfx-wrong-1','sfx-wrong-2','sfx-wrong-3'],v:.4,g:'fb'},
+  done:{f:['sfx-done-1','sfx-done-2','sfx-done-3','sfx-done-4'],v:.55,g:'fb',big:1}, mastered:{f:['sfx-mastered'],v:.5,g:'fb',big:1},
+  level:{f:['sfx-level-1','sfx-level-2'],v:.5,g:'fb',big:1}, badge:{f:['sfx-badge-1','sfx-badge-2'],v:.5,g:'fb',big:1},
+  streak:{f:['sfx-streak-1','sfx-streak-2'],v:.5,g:'fb',big:1}, coin:{f:['sfx-coin-1','sfx-coin-2','sfx-coin-3','sfx-coin-stack-1','sfx-coin-stack-2'],v:.45,g:'fb'},
+  star:{f:['sfx-star-1','sfx-star-2','sfx-star-3'],v:.45,g:'fb'}, welcome:{f:['sfx-welcome'],v:.5,g:'fb',big:1},
+  slide:{f:['sfx-slide-1','sfx-slide-2','sfx-slide-3'],v:.5,g:'fb'}, shuffle:{f:['sfx-shuffle','sfx-card-fan'],v:.45,g:'fb'},
+  dice:{f:['sfx-dice-1','sfx-dice-2'],v:.5,g:'fb'}, warp:{f:['sfx-warp-1','sfx-warp-2','sfx-door-slide'],v:.4,g:'fb'},
+  best:{f:['sfx-streak-2'],v:.5,g:'fb',big:1},
+  /* the voice (a man's voice, Kenney Voiceover Pack): said AFTER a big moment's tune (SAY below), and "Ready? Go!" before a timed round */
+  say:{f:['sfx-say-correct','sfx-say-congratulations','sfx-say-level-up','sfx-say-power-up','sfx-say-new-highscore','sfx-say-ready','sfx-say-go','sfx-say-mission-completed','sfx-say-objective-achieved','sfx-say-you-win'],v:.6,g:'voice'},
+  ready:{f:['sfx-say-ready'],v:.6,g:'voice'}, go:{f:['sfx-say-go'],v:.65,g:'voice'}
+};
+/* which words follow which big moment (one at random); the voice waits for the tune, never talks over read-aloud, and is off in the "quiet" read-aloud mode */
+var SAY={ done:['sfx-say-congratulations','sfx-say-mission-completed','sfx-say-objective-achieved'], mastered:['sfx-say-you-win','sfx-say-mission-completed'],
+  level:['sfx-say-level-up'], streak:['sfx-say-power-up'], combo:['sfx-say-correct'], best:['sfx-say-new-highscore'] };
+var BASE=/\.web\.app$|\.firebaseapp\.com$|^localhost$|^127\./.test(location.hostname)?'/sounds/':'https://tashbar-learning-live.web.app/sounds/';
+var EXT=(function(){ try{ var a=document.createElement('audio'); return a.canPlayType&&a.canPlayType('audio/ogg; codecs="vorbis"')?'.ogg':'.mp3'; }catch(e){ return '.mp3'; } })();
+function snd(){ try{ return typeof SND!=='undefined'&&SND?SND:null; }catch(e){ return null; } }
+function mem(v){ try{ if(v===undefined) return localStorage.getItem(KEY); localStorage.setItem(KEY,v); }catch(e){} return null; }
+function reduced(){ try{ return matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } }
+function vquiet(){ try{ return localStorage.getItem('tb-vmode')==='quiet'; }catch(e){ return false; } }
+/* a boy screen: not before sign-in has a person (the keypad still clicks), never a staff screen */
+function staff(){ try{ if(typeof A!=='undefined'&&A&&(A.who==='staff'||/^staff/i.test(String(A.view||'')))) return true; }catch(e){} return /\/staff\b/.test(location.pathname)||document.body&&document.body.classList.contains('tl-staff'); }
+function on(name){ var S=snd(); if(S&&S.on===false) return false; if(mem()==='off') return false; if(staff()) return false;
+  var b=document.body; if(b&&(b.classList.contains('tlk-dark')||b.classList.contains('tl-quiet'))) return name==='right'||name==='wrong'; return true; }   /* the solemn lesson keeps only right and not yet (as OneBite's quiet time does) */
+function init(){ if(ctx) return true; if(!AC) return false; try{ ctx=new AC(); master=ctx.createGain(); master.gain.value=MASTER; master.connect(ctx.destination); return true; }catch(e){ ctx=null; return false; } }
+function load(id){ if(buf[id]||loading[id]||!init()) return; loading[id]=1;
+  try{ fetch(BASE+id+EXT).then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(function(a){ return new Promise(function(ok,no){ var p=ctx.decodeAudioData(a,ok,no); if(p&&p.then) p.then(ok,no); }); })
+    .then(function(b){ buf[id]=b; }).catch(function(){ loading[id]=2; }); }catch(e){ loading[id]=2; } }
+function preload(){ for(var n in EV) if(!EV[n].big) EV[n].f.forEach(load); setTimeout(function(){ for(var n in EV) EV[n].f.forEach(load); },2500); }   /* the small sounds at once (about 150 KB), the tunes a moment later */
+function arm(){ if(armed) return; armed=true; if(!init()) return; try{ if(ctx.state==='suspended') ctx.resume(); }catch(e){} preload(); }
+/* plays one moment; returns true when a library sound played (false: muted, or not loaded yet, so the caller may use its old beep) */
+function sfx(name,o){ o=o||{}; var e=EV[name]; if(!e||!armed||!on(name)) return false;
+  var rm=reduced(); if(e.g!=='fb'&&vquiet()) return false; if(e.g==='type'&&rm) return false;
+  var now=Date.now(), ch=e.g==='fb'?name:e.g; if(last[ch]&&now-last[ch]<(e.g==='type'?35:70)) return true; last[ch]=now;
+  var id=o.i!=null?e.f[Math.min(e.f.length-1,Math.max(0,o.i))]:e.f[Math.floor(Math.random()*e.f.length)], b=buf[id];
+  if(!b){ load(id); return false; }
+  try{ if(ctx.state==='suspended') ctx.resume(); var s=ctx.createBufferSource(), g=ctx.createGain(); s.buffer=b; g.gain.value=e.v*(o.v==null?1:o.v)*(rm?.6:1)*(e.big&&rm?.7:1);
+    if(o.rate) s.playbackRate.value=o.rate; s.connect(g); g.connect(master); s.start(); if(SAY[name]&&o.say!==false) voice(SAY[name],Math.min(b.duration,1.1)); return true; }catch(x){ return false; } }
+function talking(){ try{ return !!(window.speechSynthesis&&speechSynthesis.speaking); }catch(e){ return false; } }
+function voice(list,after){ var id=list[Math.floor(Math.random()*list.length)]; load(id);
+  setTimeout(function(){ var b=buf[id]; if(!b||!on('say')||vquiet()||talking()) return; try{ var s=ctx.createBufferSource(), g=ctx.createGain(); s.buffer=b; g.gain.value=EV.say.v*(reduced()?.6:1); s.connect(g); g.connect(master); s.start(); }catch(e){} },after*1000); }
+T.sfx=sfx; T.SFX=EV; T.readyGo=function(){ if(sfx('ready')) setTimeout(function(){ sfx('go'); },850); }; T.sfxFiles=function(){ var a=[]; for(var n in EV) EV[n].f.forEach(function(f){ if(a.indexOf(f)<0) a.push(f); }); return a; };
+T.sfxOn=on; T.sfxMute=function(m){ mem(m?'off':'on'); var S=snd(); if(S) S.on=!m; };
+
+/* the app's old beeps (SND in QuestPage) now play the library; the mute switch (SND.on) is remembered on this device */
+function hook(){ var S=snd(); if(!S||S.__tlk) return !!S; S.__tlk=1;
+  if(mem()==='off') S.on=false;
+  try{ var v=S.on; Object.defineProperty(S,'on',{configurable:true,enumerable:true,get:function(){ return v; },set:function(x){ v=x!==false; mem(v?'on':'off'); }}); }catch(e){}
+  var wrap=function(k,fn){ var old=S[k]; if(typeof old!=='function') return; S[k]=function(){ var args=arguments; if(fn.apply(this,args)) return; return old.apply(this,args); }; };
+  wrap('tap',function(){ return sfx('tap'); });
+  wrap('right',function(c){ c=+c||0; return c>=3&&c%3===0?sfx('combo'):sfx('right'); });
+  wrap('wrong',function(){ return sfx('wrong'); });
+  wrap('coin',function(i){ return (+i||0)>=3?sfx('badge'):sfx('coin',{v:.8}); });
+  wrap('win',function(){ var si=false; try{ si=typeof A!=='undefined'&&A&&A.view==='signin'; }catch(e){} return sfx(si?'welcome':'done'); });   /* QuestPage plays "win" for a good sign-in too */
+  wrap('level',function(){ return sfx('level'); });
+  wrap('thunk',function(){ return sfx('thunk'); });
+  wrap('boss',function(){ return sfx('thunk',{rate:.8}); });
+  return true; }
+var tries=0; (function wait(){ if(hook()||++tries>60) return; setTimeout(wait,250); })();
+
+/* every kit button, toggle and tab clicks (one listener for the whole page, so a redrawn screen keeps its sounds) */
+function kitSound(b){ var c=b.classList;
+  if(c.contains('tlk-x')) return 'close'; if(c.contains('tlk-home')||c.contains('tlk-back')) return 'back'; if(c.contains('tlk-tool')) return 'tool';
+  if(c.contains('tlk-tile')) return 'tile'; if(c.contains('tlk-quiet')) return 'quiet'; return 'tap'; }
+document.addEventListener('pointerdown',function(e){ arm(); var t=e.target; if(!t||!t.closest) return;
+  var b=t.closest('.tlk.tlk-main,.tlk.tlk-quiet,.tlk.tlk-x,.tlk.tlk-home,.tlk.tlk-back,.tlk.tlk-tool,.tlk.tlk-tile');
+  if(b){ if(!b.disabled) sfx(kitSound(b)); return; }
+  var tab=t.closest('[role="tab"]'); if(tab){ if(tab.getAttribute('aria-selected')!=='true') sfx('tab'); return; }
+  var sw=t.closest('[role="switch"],[aria-pressed]'); if(sw){ var was=(sw.getAttribute('aria-checked')||sw.getAttribute('aria-pressed'))==='true'; sfx(was?'toggleOff':'toggleOn'); } },true);
+document.addEventListener('keydown',function(e){ arm(); if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.closest&&e.target.closest('.tlk')) sfx(kitSound(e.target.closest('.tlk'))); },true);
+document.addEventListener('change',function(e){ var t=e.target; if(t&&t.type==='checkbox'&&!t.closest('[role="switch"]')) sfx(t.checked?'toggleOn':'toggleOff'); },true);
+/* typing letters: a soft key click (never for a password) */
+document.addEventListener('input',function(e){ var t=e.target; if(!t||t.type==='password'||!/^(INPUT|TEXTAREA)$/.test(t.tagName)&&!t.isContentEditable) return; sfx('type'); },true);
+/* drag and drop (the browser's own drag; the lesson kit's drag calls TLK.sfx itself) */
+document.addEventListener('dragstart',function(){ sfx('pick'); },true);
+document.addEventListener('drop',function(){ sfx('drop'); },true);
+/* a page opening: when the boy page changes screen or opens a pop-up (QuestPage keeps its screen in A.view and A.overlay) */
+var seen={v:null,o:null}; setInterval(function(){ try{ if(typeof A==='undefined'||!A) return; var v=A.view, o=!!A.overlay;
+  if(seen.v!==null&&v!==seen.v){ if(v==='play') sfx('lesson'); else if(v!=='result'&&v!=='signin') sfx('page'); }
+  else if(seen.v!==null&&o!==seen.o&&v!=='result') sfx(o?'open':'close');
+  seen.v=v; seen.o=o; }catch(e){} },150);
 })();
 </script>

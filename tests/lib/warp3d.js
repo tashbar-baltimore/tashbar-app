@@ -20,6 +20,11 @@ module.exports = async function (pg) {
       const keys = [...document.querySelectorAll('.sg5keys button[data-act="pin"]')].map(b => b.dataset.n).sort().join('');
       if (keys !== '0123456789') bad.push('the keypad must keep its 10 number keys (got ' + keys + ')');
       if (!document.querySelector('.sg5keys [data-act="del"]') || !document.querySelector('[data-act="signin"]')) bad.push('the keypad lost Delete or Let\'s go');
+      /* THE NEW-SHELL SIGN-IN (2026-11-30): the shell's own pieces in front of the Gate, kit buttons only; TL_SIGNIN_SHELL=false brings back the old card */
+      if (!document.querySelector('#app .sgd .sgd-plate') || !document.body.classList.contains('sgk-on')) bad.push('the new-shell sign-in (plaque, glass card, kit keypad) is not drawn in front of the Gate');
+      const nonKit = [...document.querySelectorAll('#app .sgd button')].filter(b => !b.classList.contains('tlk')).length; if (nonKit) bad.push('the new-shell sign-in has ' + nonKit + ' buttons not from the kit');
+      A.pin = '12'; render(); await sleep(50); if (document.querySelectorAll('#app .sgd-tb.on').length !== 2) bad.push('the code boxes must fill as numbers go in'); A.pin = ''; render();
+      window.TL_SIGNIN_SHELL = false; render(); await sleep(100); if (document.querySelector('#app .sgd') || !document.querySelector('#app .sg5keys [data-act="pin"]')) bad.push('TL_SIGNIN_SHELL=false must bring back the old card with its keypad'); delete window.TL_SIGNIN_SHELL; render(); await sleep(100);
       window.TL_GATE = false; render(); await sleep(500);
       if (!on() || !document.body.classList.contains('w3d-si') || !cv() || getComputedStyle(cv()).display === 'none') bad.push('with TL_GATE=false the galaxy keypad does not come back');
       if (cv() && getComputedStyle(cv()).pointerEvents !== 'none') bad.push('the 3D layer must never catch a tap');
@@ -32,10 +37,10 @@ module.exports = async function (pg) {
       window.TL_W3D = false; A.view = 'signin'; render(); await sleep(500);
       if (on()) bad.push('the off switch TL_W3D=false does not turn the 3D layer off');
     } catch (e) { bad.push('crashed: ' + String(e).slice(0, 160)); }
-    finally { delete window.TL_W3D; delete window.TL_GATE; window.OB_LIVE = keepOb; Object.assign(A, keep); render(); await sleep(450); }
+    finally { delete window.TL_W3D; delete window.TL_GATE; delete window.TL_SIGNIN_SHELL; window.OB_LIVE = keepOb; Object.assign(A, keep); render(); await sleep(450); }
     return { bad };
   });
   r.bad.forEach(b => out.fails.push('3D sign-in/home: ' + b));
-  if (!r.bad.length) out.oks.push('sign-in keypad: the bright kingdom Gate behind it (all keys kept, never catches a tap), gone in lessons; the galaxy rests and comes back with TL_GATE=false; off switches work');
+  if (!r.bad.length) out.oks.push('sign-in keypad: the new-shell sign-in (plaque, glass card, kit keypad) with the bright kingdom Gate behind it (all keys kept, never catches a tap), gone in lessons; the galaxy rests and comes back with TL_GATE=false; off switches work');
   return out;
 };

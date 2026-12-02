@@ -80,7 +80,7 @@ function lift(html){
  return t.innerHTML; }
 HL._vHub=HL._vHub||vHub;
 vHub=function(){ const h=HL._vHub.apply(this,arguments); try{ css(); return lift(h); }catch(e){ console.error('HomeLift',e); return h; } };
-setInterval(()=>{ try{ document.body.classList.toggle('hl-hub',A.view==='hub'); const b=document.querySelector('.hlbig'); if(!b||RM()) return; const nb=BIG[Math.floor(Date.now()/7000)%BIG.length]; if(b.textContent!==nb){ b.style.opacity=0; setTimeout(()=>{ b.textContent=nb; b.style.opacity=1; },500); } }catch(e){} },1000);
+setInterval(()=>{ try{ document.body.classList.toggle('hl-hub',A.view==='hub'); const b=document.querySelector('.hlbig'); if(!b||RM()||document.body.classList.contains('shk-on')) return;   /* the new look covers this old home: its line rests (Chromebook speed) */ const nb=BIG[Math.floor(Date.now()/7000)%BIG.length]; if(b.textContent!==nb){ b.style.opacity=0; setTimeout(()=>{ b.textContent=nb; b.style.opacity=1; },500); } }catch(e){} },1000);
 /* ---------- 3: Olam Haba glow ---------- */
 const KEY='hl-oh-'+new Date().toDateString();
 let hits=0; try{ hits=parseInt(localStorage.getItem(KEY)||'0',10)||0; }catch(e){}
@@ -99,7 +99,7 @@ try{ new MutationObserver(ms=>{ for(const m of ms) for(const n of m.addedNodes){
   if(n.classList&&n.classList.contains('ohp')) setTimeout(()=>watch(n,true),0);
   else if(n.classList&&n.classList.contains('rise')&&Math.random()<.35) setTimeout(()=>watch(n,false),0); } })
  .observe(document.body,{childList:true,subtree:true}); }catch(e){}
-setInterval(()=>{ try{ dress(); }catch(e){} },4000);
+setInterval(()=>{ try{ if(!document.body.classList.contains('shk-on')) dress(); }catch(e){} },4000);   /* the new look hides #ohsky: no style check while it is hidden (Chromebook speed, 2026-11-30) */
 /* ---------- 4: a warm welcome (v209, Head of School 2026-11-15: "much more warm and welcoming, not as in your face") ----------
    Replaces only the LOOK of welcome(): no box, a soft sunrise glow, his first name, one warm line, a calm row of three small facts,
    and one gold "Let's begin" button (same data-act="closeov"). A glowing gold sunrise sits on top (Rabbi K is not used here, HoS 2026-11-15). Same facts as before:

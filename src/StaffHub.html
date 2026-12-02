@@ -1,0 +1,350 @@
+<style>
+/* TASHBAR LEARNING, the curriculum pages (HoS 2026-12-01). Lives inside the Curriculum Preview page (Access.js cpPage_), so every
+   lesson and game here is the real one, played in the preview sandbox (nothing saved, no money). Shown two ways:
+   - inside the new staff portal (StaffPortal.html), which owns the top bar: ?cp=1&hub=1&embed=1#<page>
+   - on its own from the Curriculum Preview's "Tashbar Learning" button: ?cp=1&hub=1
+   HoS rules: everything has ONE home and ONE way to it; every skill is shown on its ladder (what it builds on, what it leads to).
+   Pages (by #hash): ks-<strand> Kodesh ladder step, ks-HEB, gs-<SUBJ>[~level], ls-<SUBJ>, ls-ELEC-<strand>, games, game-<n>, review, find-<words>.
+   TWO MODES (audit 2026-12-01: the curriculum used to load ~50 MB of lessons just to list skills):
+   - LIGHT, on the staff page (no #cp element): the ladders come from the server's saved list (Access.js hubCatalog, ~300 KB),
+     no lesson is loaded; "Try it as a boy", "See every screen", a game or a boy's screen ask the portal (TL_PORTAL.play) to
+     open the full page for just that.
+   - FULL, in the Curriculum Preview page: every lesson is loaded; it saves a fresh list when the lessons changed
+     (hubSaveCatalog), and runs what the portal asked for (?play=kind:id), then hands back (TL_PORTAL.closePlay).
+   Classes start with h- and #hub resets every inherited style, because the student page around it styles common class names. */
+body.hb-on #pkBar,body.hb-on #tlcash{display:none!important}
+body.hb-on #cpF{z-index:2147483646!important}
+#cpBack{left:16px!important;top:12px!important;transform:none!important;z-index:2147483644!important}
+#hub{--ink:#14213d;--mut:#5a6478;--line:#e3e7f0;--soft:#f4f6fb;--navy:#14213d;--gold:#f2b84b;--pri:#2448c9;
+ position:fixed;inset:0;z-index:2147483645;display:none;flex-direction:column;background:#fff;color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+#hub *,#hub *:before,#hub *:after{box-sizing:border-box;box-shadow:none;text-shadow:none;animation:none;transform:none;outline:0;border:0 solid var(--line);float:none;position:static;width:auto;height:auto;min-width:0;min-height:0;max-width:none;max-height:none;filter:none;letter-spacing:normal;text-transform:none;opacity:1;margin:0;padding:0;background:none;color:inherit;font:inherit}
+#hub :focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+#hub button{cursor:pointer;text-align:left}
+#hub .h-w{max-width:1160px;margin:0 auto;padding:0 24px}
+#hub .h-hd{background:#fff;border-bottom:1px solid var(--line);position:relative;z-index:6}
+#hub .h-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:58px}
+#hub .h-logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;white-space:nowrap}
+#hub .h-logo i{width:34px;height:34px;border-radius:9px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-style:normal;font-weight:800}
+#hub .h-logo small{display:block;font-size:11.5px;font-weight:600;color:var(--mut)}
+#hub .h-find{flex:0 1 280px;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:8px 14px;font-size:14px}
+#hub .h-nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:-10px;padding-bottom:8px}
+#hub .h-nav button{padding:8px 10px;border-radius:8px;font-weight:700;font-size:15px;white-space:nowrap;flex:0 0 auto}
+#hub .h-nav button:hover{background:var(--soft)}
+#hub .h-nav button.h-open{background:var(--navy);color:#fff}
+#hub .h-nav button.h-on{color:var(--pri)}
+#hub .h-nav button.h-open.h-on{color:#fff}
+#hub .h-v{font-size:9px;opacity:.55;margin-left:5px}
+#hub .h-mm{position:absolute;left:0;right:0;top:100%;background:var(--soft);border-bottom:1px solid var(--line);box-shadow:0 24px 44px rgba(20,33,61,.16);max-height:calc(100vh - 130px);overflow:auto}
+#hub .h-mmin{padding-top:20px;padding-bottom:26px}
+#hub .h-mmh{font-size:14px;color:var(--mut);margin:0 0 16px}
+#hub .h-grp{margin:0 0 18px}
+#hub .h-grp h4{margin:0 0 8px;font-size:13px;color:var(--mut);font-weight:700}
+#hub .h-boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:8px}
+#hub .h-bx{display:flex;flex-direction:column;gap:2px;width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+#hub .h-bx:hover{border-color:var(--pri);background:#eef2ff}
+#hub .h-bx b{font-size:14.5px;font-weight:700;line-height:1.3}
+#hub .h-bx span{font-size:12.5px;color:var(--mut)}
+#hub .h-bx em{font-style:normal;font-size:11.5px;font-weight:800;color:var(--pri)}
+#hub main{flex:1;overflow:auto;display:block}
+#hub .h-ph{background:var(--soft);border-bottom:1px solid var(--line)}
+#hub .h-ph .h-w{padding-top:24px}
+#hub .h-path{font-size:13.5px;color:var(--mut)}
+#hub .h-ph h1{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:6px 0 4px;line-height:1.15}
+#hub .h-lead{color:var(--mut);margin:0 0 4px;max-width:46em}
+#hub .h-facts{display:flex;gap:26px;flex-wrap:wrap;margin:12px 0 0;padding-bottom:18px;font-size:14px;color:var(--mut)}
+#hub .h-facts b{display:block;font-size:22px;color:var(--ink);font-weight:800}
+#hub .h-jump{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--line);margin-top:4px}
+#hub .h-jump button{padding:11px 14px;font-weight:700;font-size:14px;color:var(--mut);white-space:nowrap;flex:0 0 auto}
+#hub .h-jump button:hover{color:var(--ink)}
+#hub .h-band{padding-top:32px;padding-bottom:60px}
+#hub .h-key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:0 0 16px}
+#hub .h-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;flex:0 0 auto}
+#hub .h-lvl{display:block;border:1px solid var(--line);border-radius:16px;margin:0 0 18px;overflow:hidden}
+#hub .h-lvlh{display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--soft);border-bottom:1px solid var(--line)}
+#hub .h-lvlh h3{margin:0;font-size:17px;font-weight:800;flex:1}
+#hub .h-lvlh small{color:var(--mut);font-size:13px;white-space:nowrap}
+#hub .h-meter{width:120px;height:6px;border-radius:999px;background:var(--line);overflow:hidden;display:flex;flex:0 0 auto}
+#hub .h-meter i{display:block;height:100%}
+#hub .h-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;padding:11px 18px;border-top:1px solid var(--line)}
+#hub .h-lvl>.h-row:first-of-type{border-top:0}
+#hub .h-row:hover{background:var(--soft)}
+#hub .h-step{height:28px;border-radius:8px;background:var(--soft);color:var(--mut);display:grid;place-items:center;font-size:12.5px;font-weight:700}
+#hub .h-row:hover .h-step{background:#fff}
+#hub .h-sk b{font-weight:600;display:inline}
+#hub .h-sk small{display:block;color:var(--mut);font-size:13px}
+#hub .h-nos{font-size:11.5px;font-weight:700;color:#8a5a00;background:#fff1cc;border-radius:999px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+#hub .h-st{display:inline-flex;align-items:center;font-size:13px;color:var(--mut);white-space:nowrap}
+#hub .h-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+#hub .h-card{border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px}
+#hub .h-card h3{font-size:17px;font-weight:800}
+#hub .h-card p{color:var(--mut);font-size:14.5px}
+#hub .h-m{font-size:13px;color:var(--mut)}
+#hub .h-go{align-self:flex-start;margin-top:8px;background:var(--navy);color:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px}
+#hub h2{font-size:24px;font-weight:800;letter-spacing:-.01em;margin:0 0 10px}
+#hub .h-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:16px}
+#hub table{border-collapse:collapse;width:100%;font-size:14px;display:table}
+#hub thead{display:table-header-group}#hub tbody{display:table-row-group}#hub tr{display:table-row}
+#hub th,#hub td{display:table-cell;padding:9px 8px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+#hub th:first-child,#hub td:first-child{text-align:left;padding-left:16px}
+#hub thead th{font-size:12.5px;color:var(--mut);font-weight:700;background:var(--soft)}
+#hub .h-cell{display:inline-block;min-width:46px;padding:4px 6px;border-radius:8px;font-weight:800;line-height:1.1}
+#hub .h-cell small{display:block;font-weight:600;font-size:11px;opacity:.85}
+#hub .h-c0{background:#fde3e3;color:#9a1b1b}#hub .h-c1{background:#fff1cc;color:#7a5200}#hub .h-c2{background:#dff3e6;color:#17663a}#hub .h-c3{background:#1f8a4c;color:#fff}#hub .h-cn{color:var(--line)}
+#hub .h-thin{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 10px}
+#hub .h-thin .h-cell{grid-row:span 2}
+#hub .h-thin b{font-size:15px;font-weight:700}
+#hub .h-thin span{font-size:13.5px;color:var(--mut)}
+#hub .h-note{background:#fff7e3;color:#5c4300;border:1px solid #f1dfae;border-radius:12px;padding:12px 16px;font-size:14px;margin:0 0 20px}
+#hub .h-empty{color:var(--mut);padding:60px 0;text-align:center}
+#hub .h-shade{position:fixed;inset:0;background:rgba(20,33,61,.38);z-index:9}
+#hub .h-panel{position:absolute;top:0;right:0;bottom:0;width:min(440px,100%);background:#fff;padding:24px;overflow:auto;display:flex;flex-direction:column;gap:14px}
+#hub .h-panel h2{font-size:24px;line-height:1.2;margin:0}
+#hub .h-x{align-self:flex-end;font-weight:700;color:var(--mut);padding:6px 10px;border-radius:8px}
+#hub .h-x:hover{background:var(--soft)}
+#hub .h-dl{display:grid;grid-template-columns:118px minmax(0,1fr);gap:9px 12px;font-size:14.5px}
+#hub .h-dl dt{color:var(--mut);display:block}#hub .h-dl dd{font-weight:600;display:block}
+#hub .h-dl ul{padding-left:16px;list-style:disc}#hub .h-dl li{display:list-item}
+#hub .h-small{font-size:13.5px;color:var(--mut)}
+#hub .h-acts{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+#hub .h-act{display:flex;align-items:center;gap:14px;width:100%;border:1px solid var(--line);border-radius:14px;padding:13px 16px}
+#hub .h-act:hover{border-color:var(--pri);background:#eef2ff}
+#hub .h-act i{font-style:normal;font-size:20px;width:26px;text-align:center}
+#hub .h-act b{display:block;font-size:15px;font-weight:700}
+#hub .h-act small{display:block;color:var(--mut);font-size:13px}
+#hub [hidden]{display:none!important}
+#hub.h-embed .h-hd{display:none}
+#hub.h-ghost>*{visibility:hidden}
+body.hb-play #cpBack{display:none!important}
+#hub.h-lite{position:relative;inset:auto;z-index:auto;flex:1 1 auto;min-height:0}
+@media(max-width:600px){#hub .h-w{padding:0 16px}#hub .h-bar{flex-wrap:wrap;height:auto;padding:10px 0 8px}#hub .h-find{flex:1 1 100%}#hub .h-row{grid-template-columns:36px minmax(0,1fr)}#hub .h-row .h-st{grid-column:2}#hub .h-ph h1{font-size:28px}#hub .h-boxes{grid-template-columns:repeat(2,minmax(0,1fr))}#hub .h-lvlh{flex-wrap:wrap}#hub .h-meter{width:70px}}
+</style>
+<div id="hub" role="dialog" aria-label="Tashbar Learning">
+ <header class="h-hd"><div class="h-w h-bar"><button class="h-logo" data-go="" aria-label="Start"><i>T</i><span>Tashbar Learning<small id="hbWho">Staff · curriculum</small></span></button><input class="h-find" id="hbQ" type="search" placeholder="Find a skill…" aria-label="Find a skill"></div>
+  <div class="h-w"><nav class="h-nav" id="hbNav" aria-label="Curriculum"></nav></div><div class="h-mm" id="hbMM" hidden><div class="h-w h-mmin" id="hbMMin"></div></div></header>
+ <main id="hbM"><div class="h-empty">Loading every lesson… this takes a few seconds the first time.</div></main>
+ <div class="h-shade" id="hbDr" hidden><div class="h-panel" id="hbPn" role="dialog" aria-modal="true" aria-label="Skill"></div></div>
+</div>
+<script>
+(function(){
+ if(window.TL_HUB) return;
+ var SUBJ={MATH:['Math','Counting to algebra, one clear step at a time.',1],READ:['Reading','Phonics, fluency, words, and understanding what he reads.',1],LANG:['Writing & Language','Grammar, sentences, paragraphs and essays.',1],SCI:['Science','Animals, plants, the body, the sky, and how things work.',1],SS:['Social Studies','Maps, community, history and Jewish history.',1],COMP:['Computing & Code','Using a computer, typing, and real coding.',1],
+  LK:['Limudei Kodesh','From Aleph-Beis to Gemara.',1],HEB:['Lashon Hakodesh','Reading Hebrew, words, and dikduk.',0],LIFE:['Life & Money','Money smarts, budgeting, and how to study.',0],ELEC:['Electives','Art, music, logic, speaking and hands-on skills.',0],VOC:['Trades','Real job skills: crews, measuring, safety.',0],SIM:["B'Simcha",'Joy, middos, and a happy heart.',0]};
+ var GS=['MATH','READ','LANG','SCI','SS','COMP'];
+ var TOPIC={'MATH.NUM':'Numbers and counting','MATH.OPS':'Operations','MATH.PV':'Place value','MATH.FRAC':'Fractions and decimals','MATH.GEO':'Geometry','MATH.MEAS':'Measurement, time and money','MATH.STAT':'Data and graphs','MATH.ALG':'Patterns and algebra','MATH.FUNC':'Functions','SS.CIV':'Government and citizenship','SS.COMM':'Community','SS.ECON':'Money and work','SS.GEO':'Maps and geography','SS.HIST':'History','SS.JHIST':'Jewish history','COMP.DIG':'Using a computer','COMP.PROG':'Coding','COMP.TYPE':'Typing','LK.KRI':'Kriyah','LK.MIN':'Minhagim','LK.LSH':'Lashon Hakodesh','LK.CHU':'Chumash','LK.RAS':'Rashi','LK.MSH':'Mishnayos','LK.GEM':'Gemara','LK.HAL':'Halacha','LK.TEF':'Tefillah','LK.YT':'Yomim Tovim','LK.MID':'Middos','LK.PAR':'Parsha','LK.NAV':'Navi','LK.CHEM':'Chemdas','LK.TRY':'Taryag Mitzvos','HEB.GRAM':'Dikduk','HEB.READ':'Reading Hebrew','HEB.VOC':'Words','LIFE.BUD':'Budgeting','LIFE.FIN':'Money smarts','LIFE.STUDY':'How to study','ELEC.ART':'Art','ELEC.BEAT':'Rhythm','ELEC.FIX':'Fixing things','ELEC.FNATURE':'Fun facts: nature','ELEC.FNUM':'Fun facts: numbers','ELEC.FPAST':'Fun facts: the past','ELEC.FTECH':'Fun facts: technology','ELEC.FUSA':'Fun facts: the USA','ELEC.FWORLD':'Fun facts: the world','ELEC.KITCH':'Kitchen skills','ELEC.KNOT':'Knots','ELEC.LOGIC':'Logic puzzles','ELEC.MUS':'Music','ELEC.NUC':'Nuclear science','ELEC.PHOTO':'Photography','ELEC.PIANO':'Piano','ELEC.SEW':'Sewing','ELEC.SPEAK':'Public speaking','ELEC.WOOD':'Woodworking','VOC.CREW':'Working on a crew','VOC.MEAS':'Measuring on the job','VOC.SAFE':'Safety'};
+ var KABOUT={KRI:'Aleph-Beis, nekudos, then smooth reading.',CHU:'Reading and understanding the pesukim.',RAS:'Reading Rashi and his questions on the pasuk.',MSH:'Reading and understanding a Mishnah.',GEM:'The Gemara’s words, flow and reasoning.',NAV:'The stories and lessons of Navi.',TEF:'Davening: the words, their meaning and the order.',HAL:'Brachos and daily halachos.',YT:'The Yomim Tovim, their mitzvos and minhagim.',PAR:'The weekly parsha and its lessons.',MID:'Good middos and Pirkei Avos.',CHEM:'Core Jewish knowledge, step by step.',TRY:'The 613 mitzvos.',MIN:'Minhagim.'};
+ var ST={r2:['New lesson','Finished in the new shape (Round 2)'],nf:['New shape, Round 1','To be redone by the Round 2 rules'],gm:['Game lesson','Taught by a full game lesson'],ob:['Older lesson','A lesson in the old shape'],pr:['Practice only','Questions and Teacher Time, no full lesson yet'],pl:['Not built yet','Planned, no lesson yet']};
+ var ORDER=['r2','nf','gm','ob','pr','pl'], DOT={r2:'#1f8a4c',nf:'#2bb3a3',gm:'#5b6cf0',ob:'#d99a00',pr:'#9aa3b5',pl:'#d64545'};
+ /* stand-alone games: [group, name, what, for whom, how it opens (tried in order), arguments]. A game that teaches one skill lives on that skill's ladder. */
+ var GAMES=[['Kodesh games','Kodesh Quest','51 Kodesh games and the Island Lessons: Kriyah, Chumash, Parsha and more.','K–8',['tlKinderKriyah']],['Kodesh games','Torah Tracks','36 Kodesh lessons on three tracks, with a passport he stamps.','K–8, three bands',['tlTT.passport']],['Kodesh games','Taryag Quest','The 613 mitzvos across 14 worlds.','All grades',['TL_TRY_OPEN']],['Kodesh games','Chumash & Timeline Lab','Six hands-on labs: build the pasuk, the timeline, the map.','Grade 3 and up',['CLAB.openLab']],['Kodesh games','Chumash by Parsha','The Chumash page of the week, pasuk by pasuk.','All grades',['tlChm.open']],
+  ['Play together','Chavrusa Arena','Duels with a friend by code, or pass-and-play on one screen.','All grades',['tlArena.open']],['Review games','Mistake Detective','Six cases: find the mistake and fix it.','All grades',['TL_MD.open']],['Review games','Daily Mix','A mixed review of skills he already knows.','All grades',['TLREVIEW.startMix']],['Workbooks','Block Builders workbook','The family workbook for carrying and borrowing, with a pen.','Math levels 2–4',['BBX.openBook']],
+  ['Free time','The Golden City','Free time: the city in the clouds with the Game Pavilion, the Store and the Canteen.','Grade 2 and up',['SHK.go'],['city']],['Free time','Game Pavilion','The free-time games place in the Golden City.','All grades',['SHK.go'],['games']],['Free time','Joke Jar','Clean jokes to crack between lessons.','All grades',['tlJokeJarShow']],['Free time','Music player','Learning songs and calm music.','All grades',['TL_EM.player','TashbarMusic.play']]];
+ var PACKS=['KL','KR','KK','KSC','KWR','KEL','G1M','G1R','G1S','G1W','G2M','G2R','G2S','G2W','G3M','G3R','G3S','G3W','G4M','G5M','G6M','ALGA'];
+ var READL={PA:1,PHON:1,FLU:1,LV:1,VOC:1,COMP:1,LIT:1};
+
+ var H={data:null,all:[],ID:{},BY:{},NEXT:{},menu:null,q:'',embed:false,left:[]};
+ var LITE=!document.getElementById('cp');
+ function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+ function $(id){ return document.getElementById(id); }
+ function call(fn){ var a=[].slice.call(arguments,1); return new Promise(function(res,rej){ google.script.run.withSuccessHandler(res).withFailureHandler(function(e){ rej(e&&e.message?e.message:String(e)); })[fn].apply(null,a); }); }
+ function sess(){ try{ return JSON.parse(sessionStorage.getItem('tl-session')||'null'); }catch(e){ return null; } }
+ function bank(){ try{ return typeof BANK_ALL!=='undefined'?BANK_ALL:null; }catch(e){ return null; } }
+ function subjOf(id){ var p=String(id).split('.')[0]; return p==='WRIT'?'LANG':p==='SOC'?'SS':p; }
+ function lvl(id){ var m=/\.L(\d+)/.exec(id); return m?Number(m[1]):0; }
+ function code(x){ return x.s==='SIM'?'SIM':(x.t.split('.')[1]||x.t); }
+ function strand(x){ return x.ln||TOPIC[x.t]||(x.s==='SIM'?"B'Simcha":x.t); }
+ function lvName(s,L){ return !L?'Not on a level yet':SUBJ[s]&&SUBJ[s][2]?(L===1?'Kindergarten':L>9?'After Grade 8':'Grade '+(L-1)):'Level '+L; }
+ function packOf(id){ for(var i=0;i<PACKS.length;i++){ try{ var P=window[PACKS[i]]; if(P&&P.has&&P.has(id)) return PACKS[i]; }catch(e){} } return ''; }
+
+ /* ---------- the catalog: the lessons on this page, merged with the ladders (Skill Flow) and the planned list ---------- */
+ function build(){
+  var B=bank()||{}, T=window.TL_TEACH||{}, OB=window.ONE_BITE||{}, MK=(typeof MK8!=='undefined'?MK8:{}), ids={}, names={}, sk={};
+  Object.keys(B).forEach(function(k){ ids[k]=1; });
+  [MK,T,window.TL_DO||{},OB].forEach(function(src){ Object.keys(src).forEach(function(k){ if(!ids[k]&&/^[A-Z]+\.[A-Z0-9]*\.?L\d+/.test(k)) ids[k]=2; }); });
+  var lad=(H.data&&H.data.lad)||{}; Object.keys(lad).forEach(function(k){ (lad[k]||[]).forEach(function(x){ names[x[0]]=x[1]; if(x[2]) sk[x[0]]=String(x[2]); if(!ids[x[0]]) ids[x[0]]=3; }); });
+  var SF={}; ((H.data&&H.data.sf)||[]).forEach(function(r){ SF[r[0]]={ln:r[1],li:r[2],o:r[3],g:r[4],sk:r[5],pre:r[6]||[],n:r[7],sub:r[8],lane:r[9]}; if(!ids[r[0]]) ids[r[0]]=4; });
+  var all=[];
+  Object.keys(ids).forEach(function(id){ var f=SF[id], plan=/^PLAN\./.test(id), s;
+   if(f&&plan) s=f.sub==='KODESH'?'LK':f.sub==='MATH'?'MATH':f.sub==='SCIENCE'?'SCI':READL[f.lane]?'READ':'LANG'; else s=subjOf(id);
+   if(!SUBJ[s]) return;
+   var ob=OB[id], nf=!!(ob&&ob.hook&&typeof ob.hook==='object'&&Array.isArray(ob.learn)&&ob.learn.length&&Array.isArray(ob.play)&&ob.play.length);
+   var playable=ids[id]===1||!!MK[id]||!!T[id]||!!ob, pk=packOf(id), st=!playable&&!pk?'pl':nf?(ob.style!=null?'r2':'nf'):pk?'gm':ob?'ob':'pr';
+   var nm=''; try{ nm=skillName(id); }catch(e){} if(!nm||nm===id) nm=names[id]||(f&&f.n)||(ob&&ob.today)||((B[id]||{}).name)||id;
+   var L=lvl(id); if(!L&&f&&f.g) L=f.g==='K'?1:(Number(f.g)+1||0);
+   var t=f&&plan?s+'.'+f.lane:(s==='SIM'?'SIM':id.split('.').slice(0,2).join('.'));
+   all.push({id:id,s:s,L:L,t:t,n:String(nm),sk:(f&&f.sk)||sk[id]||'',ln:f?f.ln:'',li:f?f.li:99,o:f?f.o:1e7,pre:f?f.pre:[],st:st,tt:!!T[id],pk:pk}); });
+  index(all); }
+ /* steps, lookups and "leads to" for a list of skills (built here, or read from the server's saved list) */
+ function index(all){
+  all.sort(function(a,b){ return a.s.localeCompare(b.s)||((a.L||99)-(b.L||99))||(a.o-b.o)||a.id.localeCompare(b.id,'en',{numeric:true}); });
+  var n={}; H.ID={}; H.BY={}; H.NEXT={};
+  all.forEach(function(x){ var h=homeOf(x); x.step=n[h]=(n[h]||0)+1; H.ID[x.id]=x; (H.BY[x.s+'|'+x.L]=H.BY[x.s+'|'+x.L]||[]).push(x); });
+  all.forEach(function(x){ x.pre.forEach(function(p){ (H.NEXT[p]=H.NEXT[p]||[]).push(x.id); }); });
+  H.all=all; }
+ var CK=['id','s','L','t','n','sk','ln','li','o','pre','st','tt','pk'];
+ function packCat(){ return JSON.stringify({all:H.all.map(function(x){ return CK.map(function(k){ return k==='tt'?(x.tt?1:0):x[k]; }); })}); }
+ function unpackCat(text){ var a=JSON.parse(text).all; index(a.map(function(r){ var x={}; CK.forEach(function(k,i){ x[k]=r[i]; }); x.tt=!!x.tt; x.pre=x.pre||[]; return x; })); }
+ function tally(a){ var c={n:a.length,r2:0,nf:0,gm:0,ob:0,pr:0,pl:0,blank:0}; a.forEach(function(x){ c[x.st]++; if(!x.sk) c.blank++; }); c.built=c.n-c.pl; c.ready=c.r2+c.nf+c.gm; return c; }
+ function meter(c){ return '<span class="h-meter" title="'+esc(ORDER.map(function(k){ return c[k]+' '+ST[k][0].toLowerCase(); }).join(', '))+'">'+ORDER.map(function(k){ return '<i style="width:'+(c.n?100*c[k]/c.n:0)+'%;background:'+DOT[k]+'"></i>'; }).join('')+'</span>'; }
+ function shade(c){ return !c.n?'h-cn':!c.built?'h-c0':c.ready/c.n>=.7?'h-c3':c.ready/c.n>=.25?'h-c2':'h-c1'; }
+ function homeOf(x){ return GS.indexOf(x.s)>=0?'gs-'+x.s:x.s==='LK'?'ks-'+code(x):x.s==='HEB'?'ks-HEB':x.s==='ELEC'?'ls-ELEC-'+code(x):'ls-'+x.s; }
+ function pathOf(x){ if(GS.indexOf(x.s)>=0) return 'General Studies › '+SUBJ[x.s][0]+' › '+lvName(x.s,x.L); if(x.s==='LK') return 'Limudei Kodesh › '+strand(x); if(x.s==='HEB') return 'Limudei Kodesh › Lashon Hakodesh'; if(x.s==='ELEC') return 'Skills › Electives › '+strand(x); return 'Skills › '+SUBJ[x.s][0]; }
+ function uniq(a){ return a.filter(function(v,i){ return a.indexOf(v)===i; }); }
+ function levels(s){ return uniq(H.all.filter(function(x){ return x.s===s; }).map(function(x){ return x.L; })).sort(function(a,b){ return (a||99)-(b||99); }); }
+ function strandsOf(s){ return uniq(H.all.filter(function(x){ return x.s===s; }).map(code)); }
+ function kodeshSteps(){ var f=function(t){ return Math.min.apply(null,H.all.filter(function(x){ return x.s==='LK'&&code(x)===t; }).map(function(x){ return x.li; })); };
+  var ks=strandsOf('LK').sort(function(a,b){ return f(a)-f(b); });
+  var k=ks.map(function(t){ return {go:'ks-'+t,a:H.all.filter(function(x){ return x.s==='LK'&&code(x)===t; })}; });
+  k.splice(1,0,{go:'ks-HEB',a:H.all.filter(function(x){ return x.s==='HEB'; }),name:'Lashon Hakodesh'}); return k; }
+ function span(a){ var L=a.map(function(x){ return x.L; }).filter(function(l){ return l&&l<=9; }); if(!L.length) return ''; var lo=Math.min.apply(null,L), hi=Math.max.apply(null,L); return lo===hi?lvName('MATH',lo):(lo===1?'K':'Grade '+(lo-1))+'–'+(hi-1); }
+
+ /* ---------- the top bar (only when shown on its own; inside the staff portal, the portal owns the top bar) ---------- */
+ var MENUS=[['ks','Limudei Kodesh'],['gs','General Studies'],['ls','Skills'],['games','Games'],['review','Review']];
+ function nav(){ var v=location.hash.slice(1); $('hbNav').innerHTML=MENUS.map(function(m){ var on=v.indexOf(m[0])===0||(m[0]==='games'&&v.indexOf('game-')===0);
+   return '<button data-hm="'+m[0]+'" class="'+(on?'h-on ':'')+(H.menu===m[0]?'h-open':'')+'">'+esc(m[1])+(m[0]==='review'?'':'<span class="h-v">▼</span>')+'</button>'; }).join('');
+  $('hbMM').hidden=!H.menu; $('hbMMin').innerHTML=H.menu?drop(H.menu):''; }
+ function bx(title,sub,go,num){ return '<button class="h-bx" data-go="'+esc(go)+'">'+(num?'<em>'+esc(num)+'</em>':'')+'<b>'+esc(title)+'</b>'+(sub?'<span>'+esc(sub)+'</span>':'')+'</button>'; }
+ function grp(h,boxes){ return '<div class="h-grp">'+(h?'<h4>'+esc(h)+'</h4>':'')+'<div class="h-boxes">'+boxes.join('')+'</div></div>'; }
+ function cnt(a){ return a.length+(a.length===1?' skill':' skills'); }
+ function drop(m){
+  if(m==='ks') return '<p class="h-mmh">The Kodesh ladder, in order: each subject builds on the one before it.</p>'+grp('',kodeshSteps().map(function(k,i){ return bx(k.name||strand(k.a[0]),[span(k.a),cnt(k.a)].filter(Boolean).join(' · '),k.go,'Step '+(i+1)); }));
+  if(m==='gs') return '<p class="h-mmh">Each subject is one page: its whole skill ladder, Kindergarten to Grade 8. Pick a grade to jump to it.</p>'+GS.map(function(s){ return grp(SUBJ[s][0],levels(s).filter(function(L){ return L&&L<=9; }).map(function(L){ return bx(lvName(s,L),cnt(H.BY[s+'|'+L]||[]),'gs-'+s+'~'+L); })); }).join('');
+  if(m==='ls') return grp('Life skills',['LIFE','VOC','SIM'].map(function(s){ return bx(SUBJ[s][0],cnt(H.all.filter(function(x){ return x.s===s; })),'ls-'+s); }))+grp('Electives',strandsOf('ELEC').map(function(t){ var a=H.all.filter(function(x){ return x.s==='ELEC'&&code(x)===t; }); return bx(strand(a[0]),cnt(a),'ls-ELEC-'+t); }));
+  if(m==='games'){ var g={}; GAMES.forEach(function(x,i){ (g[x[0]]=g[x[0]]||[]).push(bx(x[1],x[3],'game-'+i)); }); return '<p class="h-mmh">Stand-alone games that cover many skills. A game that teaches one skill lives on that skill’s ladder.</p>'+Object.keys(g).map(function(k){ return grp(k,g[k]); }).join(''); }
+  return ''; }
+
+ /* ---------- pages ---------- */
+ function head(path,title,lead,facts,jump){ return '<div class="h-ph"><div class="h-w"><div class="h-path">'+esc(path)+'</div><h1>'+esc(title)+'</h1>'+(lead?'<p class="h-lead">'+esc(lead)+'</p>':'')+(facts?'<div class="h-facts">'+facts+'</div>':'<div style="height:18px"></div>')+(jump||'')+'</div></div>'; }
+ function factsOf(c){ return [[c.built,'skills a boy can play'],[c.r2,'new lessons'],[c.gm,'game lessons'],[c.ob+c.pr,'older or practice'],[c.pl,'not built yet'],[c.blank,'skills not written yet']].filter(function(x,i){ return i<2||x[0]; }).map(function(x){ return '<div><b>'+x[0]+'</b>'+x[1]+'</div>'; }).join(''); }
+ function key(){ return '<div class="h-key">'+ORDER.map(function(k){ return '<span><i class="h-dot" style="background:'+DOT[k]+'"></i>'+ST[k][0]+'</span>'; }).join('')+'</div>'; }
+ function row(x,where){ return '<button class="h-row" data-sk="'+esc(x.id)+'"><span class="h-step">'+x.step+'</span><span class="h-sk">'+(x.sk?'<b>'+esc(x.sk)+'</b>':'<b>'+esc(x.n)+'</b><span class="h-nos">skill not written yet</span>')+'<small>'+(where?esc(pathOf(x))+' · ':'')+esc(strand(x))+(x.sk&&x.n!==x.sk?' · lesson “'+esc(x.n)+'”':'')+'</small></span><span class="h-st"><i class="h-dot" style="background:'+DOT[x.st]+'"></i>'+ST[x.st][0]+'</span></button>'; }
+ function ladder(list){ var g={}; list.forEach(function(x){ (g[x.L]=g[x.L]||[]).push(x); }); var Ls=Object.keys(g).map(Number).sort(function(a,b){ return (a||99)-(b||99); });
+  return Ls.map(function(L){ var c=tally(g[L]); return '<section class="h-lvl" id="hb-lv-'+L+'"><div class="h-lvlh"><h3>'+esc(lvName(list[0].s,L))+'</h3>'+meter(c)+'<small>'+c.n+' skills'+(c.pl?' · '+c.pl+' not built':'')+'</small></div>'+g[L].map(function(x){ return row(x); }).join('')+'</section>'; }).join(''); }
+ function ladderPage(path,title,lead,list){ if(!list.length) return start(); var c=tally(list), Ls=uniq(list.map(function(x){ return x.L; })).sort(function(a,b){ return (a||99)-(b||99); });
+  var jump=Ls.length>1?'<div class="h-jump">'+Ls.map(function(L){ return '<button data-jump="hb-lv-'+L+'">'+esc(lvName(list[0].s,L))+'</button>'; }).join('')+'</div>':'';
+  return head(path,title,lead,factsOf(c),jump)+'<div class="h-w h-band"><p class="h-lead" style="margin-bottom:14px">Every skill in climbing order. Each step builds on the one before it; the number is its step on this ladder. Tap a skill to see it.</p>'+key()+ladder(list)+'</div>'; }
+ function start(){ var c=tally(H.all); return head('Tashbar Learning','The curriculum','Pick a section in the top bar: the Kodesh ladder, General Studies, Skills, or Games. Every skill has one home.',factsOf(c)); }
+ function gameCard(i){ var g=GAMES[i]; return '<div class="h-card"><h3>'+esc(g[1])+'</h3><p>'+esc(g[2])+'</p><span class="h-m">For: '+esc(g[3])+'</span>'+(canOpen(g)?'<button class="h-go" data-open="'+i+'">Play it ▶</button>':'')+'</div>'; }
+ function gamesPage(){ return head('Games','Games','Stand-alone games that cover many skills. Play any as a made-up boy: nothing is saved.')+'<div class="h-w h-band"><div class="h-cards">'+GAMES.map(function(g,i){ return gameCard(i); }).join('')+'</div></div>'; }
+ function gamePage(i){ var g=GAMES[i]; return head('Games › '+g[0],g[1],g[2])+'<div class="h-w h-band"><div class="h-cards">'+gameCard(i)+'</div></div>'; }
+ function review(){ var A=tally(H.all), cols=[1,2,3,4,5,6,7,8,9];
+  var tab='<div class="h-scroll"><table><thead><tr><th>Subject</th>'+cols.map(function(L){ return '<th>'+(L===1?'K':L-1)+'</th>'; }).join('')+'<th>Written</th></tr></thead><tbody>'+GS.map(function(s){ var all=tally(H.all.filter(function(x){ return x.s===s; }));
+   return '<tr><td><b>'+SUBJ[s][0]+'</b></td>'+cols.map(function(L){ var c=tally(H.BY[s+'|'+L]||[]); return '<td>'+(c.n?'<span class="h-cell '+shade(c)+'">'+c.built+'<small>'+c.ready+' ready</small></span>':'<span class="h-cn">·</span>')+'</td>'; }).join('')+'<td>'+(all.n-all.blank)+' / '+all.n+'</td></tr>'; }).join('')+'</tbody></table></div>';
+  var ktab='<div class="h-scroll"><table><thead><tr><th>Kodesh, in ladder order</th><th>Skills</th><th>Playable</th><th>Ready</th><th>Not built</th></tr></thead><tbody>'+kodeshSteps().map(function(k,i){ var c=tally(k.a); return '<tr><td><b>'+(i+1)+'. '+esc(k.name||strand(k.a[0]))+'</b></td><td>'+c.n+'</td><td>'+c.built+'</td><td>'+c.ready+'</td><td>'+c.pl+'</td></tr>'; }).join('')+'</tbody></table></div>';
+  var thin=[]; Object.keys(H.BY).forEach(function(k){ var a=H.BY[k], c=tally(a), need=c.n-c.r2-c.gm; if(need>0&&a[0].L) thin.push({x:a[0],c:c,need:need,sh:shade(c)}); });
+  var rk={'h-c0':0,'h-c1':1,'h-c2':2,'h-c3':3}; thin.sort(function(a,b){ return rk[a.sh]-rk[b.sh]||((GS.indexOf(b.x.s)>=0)-(GS.indexOf(a.x.s)>=0))||b.need-a.need; });
+  return head('Review','Curriculum review','What we have, what is thin, and where to work next.',factsOf(A))+'<div class="h-w h-band"><div class="h-note"><b>For the team.</b> To take a unit, claim its row on docs/lesson-redesign/BOARD.md. “Ready” means a new-shape lesson or a full game lesson. “Written” means the skill is written in plain words on its ladder.</div>'
+   +'<h2>General studies by grade</h2>'+tab+'<h2 style="margin-top:30px">The Kodesh ladder</h2>'+ktab
+   +'<h2 style="margin-top:30px">Thinnest spots first</h2>'+thin.slice(0,40).map(function(t){ return '<div class="h-thin"><span class="h-cell '+t.sh+'">'+t.c.built+'<small>of '+t.c.n+'</small></span><b>'+esc(GS.indexOf(t.x.s)>=0?pathOf(t.x):SUBJ[t.x.s][0]+' · '+lvName(t.x.s,t.x.L))+'</b><span>'+[t.c.pl&&t.c.pl+' not built',t.c.pr&&t.c.pr+' practice only',t.c.ob&&t.c.ob+' older lessons',t.c.nf&&t.c.nf+' Round 1 to redo'].filter(Boolean).join(' · ')+'</span></div>'; }).join('')+'</div>'; }
+ function search(q){ var w=q.toLowerCase(), A=H.all.filter(function(x){ return (x.sk+' '+x.n+' '+x.id+' '+strand(x)).toLowerCase().indexOf(w)>=0; }).slice(0,200);
+  return head('Find','Skills matching “'+q+'”',A.length+(A.length===200?'+':'')+' found. Each one shows where it lives.')+'<div class="h-w h-band"><section class="h-lvl">'+(A.length?A.map(function(x){ return row(x,true); }).join(''):'<div class="h-empty">Nothing matches.</div>')+'</section></div>'; }
+ function page(){ if(!H.all.length) return; var v=LITE?(H.v||''):decodeURIComponent(location.hash.slice(1)), q=H.q, h, K, i, s;
+  panelClose(); H.menu=null;
+  if(q) h=search(q);
+  else if(v.indexOf('find-')===0) h=search(v.slice(5));
+  else if(v.indexOf('gs-')===0){ s=v.slice(3).split('~')[0]; h=SUBJ[s]?ladderPage('General Studies',SUBJ[s][0],SUBJ[s][1],H.all.filter(function(x){ return x.s===s; })):start(); }
+  else if(v.indexOf('ks-')===0){ K=kodeshSteps(); i=-1; K.forEach(function(k,j){ if(k.go===v) i=j; }); h=K[i]?ladderPage('Limudei Kodesh › Step '+(i+1)+' of '+K.length,K[i].name||strand(K[i].a[0]),v==='ks-HEB'?SUBJ.HEB[1]:(KABOUT[v.slice(3)]||''),K[i].a):start(); }
+  else if(v.indexOf('ls-ELEC-')===0){ var t=v.slice(8), l=H.all.filter(function(x){ return x.s==='ELEC'&&code(x)===t; }); h=l.length?ladderPage('Skills › Electives',strand(l[0]),'',l):start(); }
+  else if(v.indexOf('ls-')===0){ s=v.slice(3); h=SUBJ[s]?ladderPage('Skills',SUBJ[s][0],SUBJ[s][1],H.all.filter(function(x){ return x.s===s; })):start(); }
+  else if(v==='games') h=gamesPage();
+  else if(v.indexOf('game-')===0&&GAMES[+v.slice(5)]) h=gamePage(+v.slice(5));
+  else if(v==='review') h=review();
+  else h=start();
+  $('hbM').innerHTML=h; $('hbM').scrollTop=0; nav();
+  var L=v.split('~')[1], el=L&&$('hb-lv-'+L); if(el) el.scrollIntoView(); }
+
+ /* ---------- one skill: a side panel with what it is, where it sits on the ladder, and every way to open it ---------- */
+ function panel(id){ var x=H.ID[id]; if(!x) return;
+  var sib=H.all.filter(function(y){ return homeOf(y)===homeOf(x); }), i=sib.indexOf(x), same=sib.filter(function(y){ return code(y)===code(x); }), j=same.indexOf(x);
+  var pre=(x.pre||[]).map(function(p){ return H.ID[p]; }).filter(Boolean); if(!pre.length&&(same[j-1]||sib[i-1])) pre.push(same[j-1]||sib[i-1]);
+  var nxt=(H.NEXT[id]||[]).map(function(p){ return H.ID[p]; }).filter(Boolean); if(!nxt.length&&(same[j+1]||sib[i+1])) nxt.push(same[j+1]||sib[i+1]);
+  var nm=function(y){ return esc(y.sk||y.n)+' <span class="h-small">('+esc(homeOf(y)===homeOf(x)?lvName(y.s,y.L):pathOf(y))+')</span>'; };
+  var list=function(a){ return a.length?(a.length===1?nm(a[0]):'<ul>'+a.map(function(y){ return '<li>'+nm(y)+'</li>'; }).join('')+'</ul>'):'<span class="h-small">Nothing: this is where it starts or ends.</span>'; };
+  var acts=[]; if(x.st!=='pl'){ acts.push(['▶','Try it as a boy','The whole lesson, exactly as he sees it. Nothing is saved.','data-kid']); acts.push(['🔍','See every screen','Screen by screen, with the answers.','data-fb']); }
+  if(x.pk) acts.push(['🎮','Play its game','The game lesson that teaches this skill.','data-pk="'+x.pk+'" data-id']);
+  $('hbPn').innerHTML='<button class="h-x" data-x="1">Close ✕</button><div class="h-path">'+esc(pathOf(x))+' · step '+x.step+'</div><h2>'+esc(x.sk||x.n)+'</h2>'+(!x.sk?'<p class="h-note" style="margin:0">The skill for this step is not written in plain words yet.</p>':'')
+   +'<dl class="h-dl">'+(x.sk&&x.n!==x.sk?'<dt>Lesson name</dt><dd>“'+esc(x.n)+'”</dd>':'')+'<dt>Strand</dt><dd>'+esc(strand(x))+'</dd><dt>Builds on</dt><dd>'+list(pre)+'</dd><dt>Leads to</dt><dd>'+list(nxt)+'</dd><dt>Status</dt><dd><i class="h-dot" style="background:'+DOT[x.st]+'"></i>'+ST[x.st][0]+'<div class="h-small">'+ST[x.st][1]+'</div></dd><dt>Teacher Time</dt><dd>'+(x.tt?'Yes':'No')+'</dd><dt>Skill id</dt><dd class="h-small" style="font-weight:400">'+esc(x.id)+'</dd></dl>'
+   +(acts.length?'<div class="h-acts">'+acts.map(function(a){ return '<button class="h-act" '+a[3]+'="'+esc(x.id)+'"><i>'+a[0]+'</i><span><b>'+a[1]+'</b><small>'+a[2]+'</small></span></button>'; }).join('')+'</div>':'<p class="h-small">This skill is planned. Its lesson is not built yet.</p>');
+  $('hbDr').hidden=false; }
+ function panelClose(){ var d=$('hbDr'); if(d) d.hidden=true; }
+
+ /* ---------- opening lessons and games, as a made-up boy (the Curriculum Preview sandbox) ---------- */
+ function resolve(p){ try{ return String(p).split('.').reduce(function(o,k){ return o==null?undefined:o[k]; },window); }catch(e){ return undefined; } }
+ function canOpen(g){ return LITE?!!(g&&g[4]):!!(g&&g[4]&&g[4].some(function(f){ return typeof resolve(f)==='function'; })); }
+ function openThing(g){ var name=null; g[4].some(function(f){ if(typeof resolve(f)==='function'){ name=f; return true; } return false; }); if(!name) return;
+  try{ window.TL_CP.asKid(); var before=lastKids(); var ctx=name.split('.').slice(0,-1).join('.'); resolve(name).apply(ctx?resolve(ctx):window,g[5]||[]); watch(before); }
+  catch(e){ alert('Could not open it here: '+e.message); try{ window.TL_CP.staff(); }catch(x){} } }
+ /* a game opens as its own layer; before the next one opens, the last one's layers close; when a layer closes itself, the hub comes back */
+ function layers(){ var out=[]; [].forEach.call(document.body.querySelectorAll('body > *, body > * > *'),function(e){ if(/^(hub|cp|cpBack|cpF|pkBar|tlcash|tlms-fx)$/.test(e.id)) return; try{ var cs=getComputedStyle(e); if(cs.position==='fixed'&&cs.display!=='none'&&cs.visibility!=='hidden'&&e.offsetWidth>200&&(parseInt(cs.zIndex)||0)>=100) out.push(e); }catch(x){} }); return out; }
+ function lastKids(){ (H.left||[]).forEach(function(e){ try{ if(document.body.contains(e)) e.style.display='none'; }catch(x){} }); H.left=[]; return layers(); }
+ function backOn(){ var k=$('cpBack'), hub=$('hub'); if(k&&hub&&hub.style.display==='none'){ k.style.display='block'; k.textContent='← Back'; } }
+ function watch(before){ setTimeout(backOn,300); setTimeout(backOn,1200); setTimeout(function(){ var added=layers().filter(function(e){ return before.indexOf(e)<0; }); H.left=added; if(!added.length) return;
+   var t=setInterval(function(){ var hub=$('hub'); if(hub&&hub.style.display!=='none'){ clearInterval(t); return; }
+    if(added.every(function(e){ try{ return !document.body.contains(e)||getComputedStyle(e).display==='none'||getComputedStyle(e).visibility==='hidden'; }catch(x){ return true; } })){ clearInterval(t); try{ window.TL_CP.staff(); }catch(x){} } },400); },500); }
+
+ /* ---------- clicks ---------- */
+ document.addEventListener('click',function(e){ var hub=$('hub'); if(!hub||hub.style.display==='none'||!hub.contains(e.target)) return;
+  if(e.target.id==='hbDr'){ panelClose(); return; }
+  var b=e.target.closest('[data-hm],[data-go],[data-kid],[data-fb],[data-open],[data-pk],[data-sk],[data-x],[data-jump]');
+  if(!b){ if(H.menu&&!e.target.closest('#hbMM')){ H.menu=null; nav(); } return; }
+  e.preventDefault();
+  if(b.hasAttribute('data-x')) return panelClose();
+  if(b.hasAttribute('data-sk')) return panel(b.getAttribute('data-sk'));
+  if(b.hasAttribute('data-jump')){ var el=$(b.getAttribute('data-jump')); if(el) el.scrollIntoView({behavior:'smooth'}); return; }
+  if(b.hasAttribute('data-hm')){ var m=b.getAttribute('data-hm'); if(m==='review'){ go('review'); return; } H.menu=H.menu===m?null:m; nav(); return; }
+  if(LITE&&(b.hasAttribute('data-kid')||b.hasAttribute('data-fb')||b.hasAttribute('data-pk')||b.hasAttribute('data-open'))){ panelClose();
+   var spec=b.hasAttribute('data-kid')?'kid:'+b.getAttribute('data-kid'):b.hasAttribute('data-fb')?'fb:'+b.getAttribute('data-fb'):b.hasAttribute('data-pk')?'pk:'+b.getAttribute('data-pk')+':'+b.getAttribute('data-id'):'game:'+b.getAttribute('data-open');
+   if(window.TL_PORTAL&&TL_PORTAL.play) TL_PORTAL.play(spec); return; }
+  if(b.hasAttribute('data-kid')){ panelClose(); lastKids(); window.TL_CP.kid(b.getAttribute('data-kid')); setTimeout(backOn,300); return; }
+  if(b.hasAttribute('data-fb')){ panelClose(); window.TL_CP.flip(b.getAttribute('data-fb')); return; }
+  if(b.hasAttribute('data-pk')){ var P=window[b.getAttribute('data-pk')]; panelClose(); if(!P||!P.open){ alert('This game is not loaded here.'); return; } try{ window.TL_CP.asKid(); var before=lastKids(); P.open(b.getAttribute('data-id')); watch(before); }catch(x){ alert('Could not open it here: '+x.message); try{ window.TL_CP.staff(); }catch(y){} } return; }
+  if(b.hasAttribute('data-open')){ openThing(GAMES[Number(b.getAttribute('data-open'))]); return; }
+  go(b.getAttribute('data-go')); });
+ function go(v){ H.q=''; $('hbQ').value=''; if(LITE){ H.v=v; page(); return; } if(location.hash.slice(1)===v) page(); else location.hash=v; }
+ document.addEventListener('keydown',function(e){ if(e.key!=='Escape') return; if(!$('hbDr').hidden) panelClose(); else if(H.menu){ H.menu=null; nav(); } });
+ var qt=null; $('hbQ').addEventListener('input',function(){ clearTimeout(qt); qt=setTimeout(function(){ H.q=$('hbQ').value.trim(); page(); },300); });
+ if(!LITE) addEventListener('hashchange',page);
+
+ /* ---------- start ---------- */
+ function denied(msg){ $('hbM').innerHTML='<div class="h-empty"><h2>Staff only</h2><p>'+esc(msg||'Please sign in with your staff code first.')+'</p></div>'; }
+ /* the lessons arrive in pieces after the page opens (Speed.js); wait until the last piece (K1Only) ran, or the lesson count stops growing */
+ function obN(){ try{ return Object.keys(window.ONE_BITE||{}).length; }catch(e){ return 0; } }
+ function boot(n,last,same){ var B=bank(), k=obN(), ok=B&&Object.keys(B).length>200&&window.TL_TB&&window.TL_CP;
+  same=(k===last)?(same||0)+1:0;
+  if(ok&&(window.K1O||(k>0&&same>=10))){ build(); page(); after(); return; }
+  if(n>240){ if(B){ build(); page(); after(); } return; } setTimeout(function(){ boot(n+1,k,same); },500); }
+ function after(){ var s=sess(); if(H.data&&H.data.v&&H.data.catV!==H.data.v&&s&&s.token) call('hubSaveCatalog',s.token,H.data.v,packCat()).catch(function(){});
+  if(H.play) setTimeout(function(){ runPlay(H.play); },300); }
+ /* the portal asked this page to play one thing: kid:<skill>, fb:<skill>, pk:<pack>:<skill>, game:<n>, place:<boy screen> */
+ function parentPortal(){ try{ return window.parent&&window.parent!==window&&window.parent.TL_PORTAL; }catch(e){ return null; } }
+ function runPlay(spec){ var p=String(spec).split(':'), k=p[0], hub=$('hub'), F=$('cpF');
+  /* the hub stays "open" but unseen: each player hides it while it runs and shows it again when the boy's screen closes,
+     and that is when the portal closes this page (one Back, whichever way he left) */
+  hub.classList.add('h-ghost'); document.body.classList.add('hb-play');
+  try{
+   if(k==='kid'){ lastKids(); window.TL_CP.kid(p.slice(1).join(':')); }
+   else if(k==='fb') window.TL_CP.flip(p.slice(1).join(':'));
+   else if(k==='pk'){ var P=window[p[1]]; window.TL_CP.asKid(); var before=lastKids(); P.open(p.slice(2).join(':')); watch(before); }
+   else if(k==='game') openThing(GAMES[Number(p[1])]);
+   else if(k==='place'){ window.TL_CP.asKid(); var before2=lastKids(); if(window.SHK&&SHK.go) SHK.go(p[1]); watch(before2); }
+  }catch(e){ alert('Could not open it here: '+e.message); }
+  var started=false, t=setInterval(function(){ var shown=hub.style.display!=='none', f=F&&F.style.display==='flex';
+   if(!started){ if(!shown||f) started=true; return; }
+   if(shown&&!f){ clearInterval(t); done(); } },500); }
+ function done(){ var pp=parentPortal(); if(pp&&pp.closePlay) pp.closePlay(); }
+ function syncBody(){ try{ var on=$('hub').style.display!=='none'; document.body.classList.toggle('hb-on',on); if(on&&$('cpBack')) $('cpBack').textContent='← Back to staff view'; }catch(e){} }
+ try{ new MutationObserver(syncBody).observe($('hub'),{attributes:true,attributeFilter:['style']}); }catch(e){}
+ function open(){ $('hub').style.display='flex'; if(H.data) return; var s=sess(); if(!s||s.role!=='staff'||!s.token) return denied();
+  if(LITE){ H.data={}; lite(s.token,0); return; }
+  call('hubData',s.token).then(function(r){ H.data=r||{}; $('hbWho').textContent='Staff · '+((r&&r.name)||''); boot(0); }).catch(function(e){ denied(e); }); }
+ function lite(t,n){ call('hubCatalog',t).then(function(r){ if(r&&r.cat){ try{ unpackCat(r.cat); page(); if(H.warm&&window.TL_PORTAL) TL_PORTAL.unwarm(); return; }catch(e){} }
+   if(!n){ $('hbM').innerHTML='<div class="h-empty">Getting the curriculum ready. The first time after an update this takes about a minute; after that it opens at once.</div>'; H.warm=true; if(window.TL_PORTAL&&TL_PORTAL.warm) TL_PORTAL.warm(); }
+   if(n<60) setTimeout(function(){ lite(t,n+1); },5000); else $('hbM').innerHTML='<div class="h-empty">The curriculum could not get ready. Please reload the page.</div>'; })
+  .catch(function(e){ denied(e); }); }
+ window.TL_HUB={ open:open, index:function(){ return {all:H.all}; }, go:function(v){ H.q=''; $('hbQ').value=''; if(LITE){ H.v=v; page(); } else go(v); }, find:function(q){ H.q=q; page(); }, lite:LITE, play:function(spec){ runPlay(spec); } };
+ function auto(){ if(LITE){ H.embed=true; $('hub').classList.add('h-embed','h-lite'); return; }
+  var srch=String(location.search||''); try{ var m=/[?&]play=([^&]+)/.exec(srch); if(m) H.play=decodeURIComponent(m[1]);
+   if(/[?&]embed=1(&|$)/.test(srch)){ H.embed=true; $('hub').classList.add('h-embed'); } if(/[?&]hub=1(&|$)/.test(srch)) return open();
+   google.script.url.getLocation(function(l){ var p=(l&&l.parameter)||{}; if(p.play) H.play=String(p.play); if(p.embed==='1'){ H.embed=true; $('hub').classList.add('h-embed'); } if(p.hub==='1') open(); }); }catch(e){} }
+ auto();
+})();
+</script>
