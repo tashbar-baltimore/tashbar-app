@@ -1,6 +1,6 @@
 <script>
 /* U_G7_WRIT_ESSAY.html: Grade 7 essays, WRIT.ESSAY.L08 (Round 2, master prompt 5). Batch 1: cause and effect (.04), a plot plan whose
-   stakes climb (.05), compare two texts (.06). Built by https://claude.ai/code/session_013qbMrdtrvzJNv18gxoJ9W3.
+   stakes climb (.05), compare two texts (.06). Batch 2: revise for a new reader (.07), edit in three passes (.08). Built by https://claude.ai/code/session_013qbMrdtrvzJNv18gxoJ9W3.
    Plan: docs/lesson-redesign/plans/G7-WRIT.ESSAY.md. The Round 1 versions (src/CoreDataW489.html, src/CoreDataW4814.html, src/CoreDataW4824.html)
    stay and are replaced here.
    ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
@@ -216,6 +216,135 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     done: 'Say *what it says*, *how it says it*, then *why they differ*.'
   });
 
+  /* .07 Revise for a reader (W.7.5): read a draft as a new reader who was not there, stop where he would have to ask, name the stop (an unclear
+     he or it, an undefined word, a missing step, a jump) and fix it (the name, the meaning, the step in order, a link). Proven order: review (revise
+     the whole piece: parts in the order things happen, WRIT.ESSAY.L06.09), I do (Yoni's lost-and-found draft: the four stops, then the four fixes;
+     he sorts six lines with help), we do (Eli's how-the-Beacon-is-made chain with its missing step put back), you do (Eli's game report with an
+     unclear he, an undefined word and a missing step: the big moment). */
+  L('WRIT.ESSAY.L08.07', {
+    band: 'M68', style: 'case', flow: 'explicit', pic: '🧭',
+    today: 'I can fix what will confuse a new reader',
+    bridge: 'WRIT.ESSAY.L06.09', bridgeName: 'Revise the Whole Thing',
+    why: 'Your reader cannot read your mind. Clear writing never makes him guess.',
+    hook: { kind: 'mystery', pic: '🕵️',
+      m: { type: 'photo', id: 'lang-sent-lost-found-note', file: 'lang-sent-lost-found-note.webp', w: 1100, h: 620, alt: 'A puzzled boy reads a small note pinned to a school bulletin board, next to a bench by a door', cap: 'Yoni\'s lost-and-found news' },
+      t: 'Yoni\'s news item says: "Owners must give a siman." A fifth grader stops.',
+      q: 'Why did the fifth grader stop reading?',
+      o: ['He does not know what a siman is', 'The line has no period', 'He read it too fast'],
+      pay: 'A *new reader* was not there. He cannot ask you, so the page must explain.' },
+    learn: [
+      { t: 'Akiva reads Yoni\'s draft like a *new reader*. He was not there. Where would he stop?',
+        m: { type: 'table', head: ['Yoni wrote', 'A new reader asks'],
+          rows: [['... and he cried.', 'Who cried?'], ['... give a siman.', 'What is a siman?'],
+            ['Then owners take them.', 'How do they know?'], ['Avishai is in sixth grade.', 'How does it connect?']] } },
+      { t: 'Then fix each stop. An *unclear he or it* gets the name.',
+        m: { type: 'table', head: ['The stop', 'Yoni\'s fix'],
+          rows: [['Unclear he or it', '... and Mr. Blum cried.'], ['Undefined word', 'a siman, a sign the item is his'], ['Missing step', 'Yoni posts a list in the hall.'], ['A jump', 'Avishai, a sixth grader, found the most.']], hi: [[0, 1], [1, 1], [2, 1], [3, 1]] } },
+      { t: 'Sort six lines with me. Which question would a *new reader* ask?',
+        act: { type: 'sort', q: 'Lines from Benny\'s Beacon drafts.', bins: ['Unclear he or it', 'Undefined word', 'Missing step'],
+          cards: [['Dov played Tzvika, and he won.', 0], ['The cup hit the tray, and it cracked.', 0], ['Our printer needs a new fuser.', 1],
+            ['Zaidy fixed the clock\'s escapement.', 1], ['Abba mixed the dough. Then we ate the challah.', 2], ['We lost the key. Then we were inside.', 2]],
+          say: 'Sort each line by the question a reader asks.',
+          how: ['Who is he? What is it? An *unclear he or it*. What does it mean? An *undefined word*.', 'What happened in between? A *missing step*.'] } },
+      { t: '*Teach it back*: help your chavrusa fix his line.',
+        act: { type: 'write', q: 'Your chavrusa wrote: "Moshe told Ari that he was late." Teach him the fix.', what: 'sentence', sentence: false,
+          keys: [{ w: ['unclear', 'who is he', 'who was late', 'which one', 'which boy', 'two people', 'two boys', 'could mean', 'could be', 'not clear', 'confusing', 'confuses', 'does not know who', 'cannot tell'], neg: false, tip: 'First: say what a new reader cannot tell.' },
+            { w: ['the name', 'a name', 'his name', 'name instead', 'use moshe', 'use ari', 'write moshe', 'write ari', 'say moshe', 'say ari', 'put moshe', 'put ari', 'that ari was', 'that moshe was', 'ari was late', 'moshe was late'], neg: false, tip: 'Then: say how to fix it.' }],
+          traps: [{ w: ['is fine', 'is clear', 'nothing wrong', 'add a comma', 'spelling', 'keep he', 'keep it'], tip: 'A new reader cannot tell who was late. What fixes that?' }],
+          caps: false, min: 5, max: 35, model: 'It is unclear: who was late? Use the name: Moshe told Ari that Ari was late.',
+          say: 'Write the fix for your chavrusa.',
+          how: ['First: who could he be?', 'Then: how does the reader know? Like this: "Avi met Dov, and Dov smiled."'] } }
+    ],
+    play: [
+      { review: true, type: 'timeline',
+        m: { type: 'photo', id: 'r1-bakery-matzah-boys', file: 'r1-bakery-matzah-boys.webp', w: 1100, h: 619, alt: 'Three boys in aprons roll round matzos at a floured table while an older man watches', cap: 'Baking matzah' },
+        q: 'Avi\'s report: how we bake matzah. His paragraphs are out of order.',
+        start: 'The opener asks how', end: 'The ending wraps it up',
+        cards: ['First', 'Next', 'Last'],
+        events: [['Mix the flour and water.', 0, 'What must happen before anything else?'], ['Roll the dough thin.', 1, 'You roll it after it is mixed.'], ['Bake it in the hot oven.', 2, 'It goes in the oven when it is ready.']],
+        say: 'Put each paragraph in the order things happen.',
+        how: ['Revise the whole piece: what happens first?', 'Like this: for tea, boil the water before you pour.'] },
+      { type: 'organizer', shape: 'chain', join: 'then',
+        m: { type: 'photo', id: 'w48-g6u1-opener', file: 'w48-g6u1-opener.webp', w: 1100, h: 620, alt: 'Five boys around a newsroom table covered in papers and photos, talking over which story to run', cap: 'The Beacon newsroom' },
+        q: 'Eli wrote: "Benny writes a story. Then Mr. Gross prints it." A reader asks: who checks it?',
+        cards: ['Benny writes a story.', 'Akiva checks every line.', 'Mr. Gross prints the pages.', 'Boys hand out the Beacon.'],
+        slots: ['First', 'Next', 'Then', 'Last'], show: [0], extra: ['Then he smiled.'],
+        tell: { 'Then he smiled.': 'Who is he? A new reader cannot tell.' },
+        say: 'Build the chain with the missing step put back.',
+        how: ['The first box is done. What must happen before printing?', 'Each step leads to the next. Leave out a line he cannot follow.'] },
+      { type: 'edit',
+        story: 'Eli\'s notes say Tzvika scored first and later hit two threes. Fix the three spots that stop a new reader.',
+        t: 'Dov passed to Tzvika, and he scored. We ran our give-and-go. Down by six, we called time-out. Then we won the game.',
+        fix: [{ at: 'he', to: 'Tzvika', o: ['Dov', 'it'], why: 'Who scored? Use the name.' },
+          { at: 'give-and-go.', to: 'give-and-go: pass, cut, catch it back.', o: ['give-and-go again.', 'give-and-go, our best play.'], why: 'A new reader needs the meaning.' },
+          { at: 'Then', to: 'Tzvika hit two threes. Then', o: ['Then, luckily,', 'Then suddenly'], why: 'How did we catch up? Add the step.' }],
+        say: 'Find the three spots that stop a new reader. Fix each one.',
+        how: ['Read it as a boy who was not at the game.', 'Ask at each line: who? what does it mean? how did that happen?'] }
+    ],
+    done: 'Read like a *new reader*. Stop, name the problem, and fix it.'
+  });
+
+  /* .08 Edit like a pro (W.7.5, L.7.1-2): edit a whole piece in three passes, biggest to smallest: the sentences pass (read aloud: fragments,
+     run-ons), the words pass (read backward: their/there, past/passed, spelling), the marks pass (a finger on each mark: capitals, end marks);
+     the mistakes out of order and wrong tool. Proven order: review (edit with COPS, WRIT.ESSAY.L05.07), I do (the three passes and their tools;
+     Benny's draft pass by pass; who's right about commas first; teach back the wrong tool), we do (Akiva's three fixes in pro order), you do
+     (Yoni's chesed fair report edited in the three passes: the big moment). */
+  L('WRIT.ESSAY.L08.08', {
+    band: 'M68', style: 'levels', flow: 'explicit', pic: '🖊️',
+    today: 'I can edit a whole piece in three passes',
+    bridge: 'WRIT.ESSAY.L05.07', bridgeName: 'Edit with COPS',
+    why: 'One kind of mistake per pass means far fewer mistakes slip through.',
+    hook: { kind: 'whatswrong', pic: '🔍',
+      m: { type: 'photo', id: 'w48-g8u1-opener', file: 'w48-g8u1-opener.webp', w: 1100, h: 620, alt: 'Two boys check a page proof with red pens beside stacks of the finished school newspaper', cap: 'Editing the Beacon' },
+      t: 'Benny read his report once, fast, to fix everything. Three mistakes slipped through.',
+      q: 'What went wrong with his editing?',
+      o: ['One read hunted too many things', 'He used a red pen', 'Nothing went wrong'],
+      pay: 'Edit in passes, big to small: the *sentences pass* first, the *marks pass* last.' },
+    learn: [
+      { t: 'Akiva edits in three passes. Big to small: *sentences pass*, *words pass*, *marks pass*.',
+        m: { type: 'table', head: ['Pass', 'It hunts, with this tool'],
+          rows: [['1. Sentences', 'Fragments, run-ons: read it aloud.'], ['2. Words', 'Wrong words: read it backward.'], ['3. Marks', 'Capitals, end marks: a finger on each mark.']] } },
+      { t: 'Benny\'s draft through the *sentences pass*, then words, then marks.',
+        m: { type: 'table', head: ['Pass', 'Akiva\'s fix'],
+          rows: [['Sentences', '"Because it rained." joins the line before.'], ['Words', '"Their was $200" becomes "There was $200".'], ['Marks', '"mr. Blum" becomes "Mr. Blum".']], hi: [[0, 1], [1, 1], [2, 1]] } },
+      { who: { q: 'Shimon fixed every comma first. Then he split two run-ons. Who is right?',
+        o: [['Yossi', '*Out of order*: the sentences pass comes first.'], ['Ari', 'Fine: commas are quick to fix.']], a: 0,
+        why: 'New sentences need new marks. The *marks pass* is last.' } },
+      { t: '*Teach it back*: help your chavrusa pick the right tool.',
+        act: { type: 'write', q: 'Your chavrusa reads his report forward, fast, to find spelling. Teach him the fix.', what: 'sentence', sentence: false,
+          keys: [{ w: ['backward', 'backwards', 'last word first', 'from the end', 'one word at a time', 'word by word', 'each word alone', 'each word by itself'], neg: false, tip: 'Say which tool the words pass needs.' }],
+          traps: [{ w: ['forward', 'faster', 'read it fast', 'skim', 'read it again', 'spell check', 'more carefully', 'read it aloud', 'out loud'], tip: 'That tool misses spelling. How does a pro read for words?' }],
+          caps: false, min: 5, max: 35, model: 'That is the wrong tool. Read it backward, last word first, so each word stands alone.',
+          say: 'Write the fix for your chavrusa.',
+          how: ['Look back at the pro tools.', 'Which tool makes each word stand alone? Like this: "Read the list from the bottom up."'] } }
+    ],
+    play: [
+      { review: true, type: 'dictation',
+        m: { type: 'photo', id: 'core-t-workshop', file: 'core-t-workshop.webp', w: 870, h: 620, alt: 'A boy writing at a desk with a plan of notes on the wall', cap: 'Yitzy checks his report' },
+        q: 'Yitzy checks his Hatzalah report with COPS. Build his next line.',
+        hear: 'Does the ambulance have a siren?', w: ['Does', 'the', 'ambulance', 'have', 'a', 'siren?'], extra: ['ambulanse', 'siren.'],
+        say: 'Build the line you hear. Check C, O, P and S.',
+        how: ['Capital first. Spell each word right.', 'Is it telling or asking? Pick the end mark.'] },
+      { type: 'order',
+        m: { type: 'photo', id: 'core-c45-b1-ch10', file: 'core-c45-b1-ch10.webp', w: 1100, h: 825, alt: 'In a backyard sukkah on a windy day, a boy shows a homemade wind alarm to his rebbe and the boys', cap: 'Akiva\'s sukkah report' },
+        q: 'Akiva\'s sukkah report has three mistakes. Put his fixes in pro order.',
+        steps: ['Split the run-on "The wind blew the walls fell."', 'Change "past" to "passed" in "We past the shul."', 'Add a period after "Yom Tov"'],
+        extra: ['Add a new fact about the wind.'],
+        say: 'Put the fixes in the order a pro makes them.',
+        how: ['Name each pass: sentences, words or marks.', 'Big to small. A new fact is not editing.'] },
+      { type: 'edit',
+        story: 'Yoni\'s Beacon report on the chesed fair. Edit it in three passes: sentences, words, marks.',
+        t: 'Our chesed fair raised $500. The boys sold rugelach, we sold out. By noon, their were no boxes left. mr. Gross thanked us. Who will run it next year.',
+        fix: [{ at: 'rugelach,', to: 'rugelach, and', o: ['rugelach!', 'rugelach, then'], why: 'Sentences pass: join two whole thoughts with and.' },
+          { at: 'their', to: 'there', o: ['they\'re', 'thier'], why: 'Words pass: there were, not their were.' },
+          { at: 'mr.', to: 'Mr.', o: ['MR.', 'mister.'], why: 'Marks pass: a title starts with a capital.' },
+          { at: 'year.', to: 'year?', o: ['year!', 'year,'], why: 'Marks pass: it asks, so it needs a question mark.' }],
+        say: 'Edit in three passes. Fix all four mistakes.',
+        how: ['Pass 1: read it aloud. Pass 2: read it backward.', 'Pass 3: put a finger on each mark.'] }
+    ],
+    done: 'Edit big to small: *sentences pass*, *words pass*, *marks pass*.'
+  });
+
   HOW('WRIT.ESSAY.L08.04', {
     'Eli’s report: “The new library opened near the yeshiva. Because of this, boys can borrow books after Maariv, the chess club has a room, and the Beacon staff has a quiet room to write.” Which is it: one cause, many effects; a chain; or flipped?':
       'Find the cause: what happened first?\nTake each effect. Did the cause make it, or did the effect before it?\nLike this: "The oven broke. This left the kugel raw. As a result, dinner was late." Late dinner came from the raw kugel, not straight from the oven.',
@@ -241,6 +370,22 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       'Start with the topic both texts share.\nNext, what each says. Then how each says it.\nEnd with why they differ. Leave out a line that compares nothing. Like this: "Both show Baltimore. ... They differ because a map guides, and a story moves us."'
   });
 
+  HOW('WRIT.ESSAY.L08.07', {
+    'Gavriel’s trip report: “Mr. Gross showed Yoni the map, and he pointed to the trail.” What will confuse a reader: unclear he or it, jump, or undefined word?':
+      'Read the line as a boy who was not on the trip. Where would he stop?\nDraw an arrow from each he or it. How many people could it point to?\nLike this: "We ate kugel. Then the bus was late." He asks how the two connect: a jump.',
+    'Gavriel’s trip report: “The trail has three switchbacks.” A fifth grader asks, “What is a switchback?” What will confuse a reader: undefined word, missing step, or unclear he or it?':
+      'Read the reader\'s question. What does he want to know?\nIs it "Who?", "What does that word mean?" or "What happened in between?"\nLike this: "We packed. Then we were home." He asks what happened in between: a missing step.',
+    'Gavriel adds his missing step. Build his fixed paragraph in order.':
+      'Follow the trip in the order it happened.\nEach line must lead to the next, with no step skipped. Leave out a line a new reader cannot follow.\nLike this: "We reached shul. Abba handed out siddurim. We davened. Then we sang."'
+  });
+  HOW('WRIT.ESSAY.L08.08', {
+    'Eli’s debate report: “After the judges added up the points.” Which pass catches it: sentences pass, words pass, or marks pass?':
+      'Read it aloud. Is it a whole thought, or does it leave you waiting?\nThen check each word, then each mark.\nLike this: "Their was a cake." The thought is whole; one word is wrong. "mr. Blum smiled." Words are right; one mark is wrong.',
+    'Gavriel reads his trip report backward first and fixes the spelling. Then he reads it aloud and splits two run-ons. Which mistake is it: out of order, wrong tool, or no mistake?':
+      'List his passes in the order he did them.\nCompare with the pro order: sentences, words, marks. Then check each pass\'s tool.\nLike this: Dov read aloud for run-ons, then backward for spelling, then pointed at each mark. Right order, right tools.',
+    'Eli’s debate report has three mistakes. Put his fixes in the order a pro makes them.':
+      'Name the pass for each fix: sentences, words or marks.\nPut them big to small. Leave out a change that adds a new idea: that is revising.\nLike this: split "We ran we won." first, fix "past" next, add the capital last.'
+  });
   /* .04 Show me, check 2 (shared file src/CoreDataW489.html): "The crowd cheered, which led to Benny scoring" could be defended (a cheering crowd can
      spur a player). The check list is the same object in BANK_ALL, and this file loads after it: the question now uses a link that is plainly
      backwards. The shared file is unchanged. */

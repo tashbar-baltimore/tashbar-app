@@ -85,7 +85,49 @@ Fair answers pass; copying the prompt and mixed-up answers get a tip, not a pass
 - .06 paragraph: four fair answers pass; the two texts copied, two summaries, and no why are caught.
 - **Known limits:** the write kit shows the text (p) as one paragraph, so the two .06 texts cannot sit on separate lines (the .05 events moved to the numbered plan chips, one per event); the kit caps a write at 40 words, so a very long fair paragraph gets "say it in 40 words" (a note, not a strike); the order check cannot see a why line written first when the same sentence also names the texts and their tools (the self-compare with the model shows the order).
 
-## Batch 2 (.07 revise for a reader, .08 edit in three passes): limits from batch 1
-- Read the checks first: .07 (unclear he or it, undefined word, a missing step put back in order); .08 (sentences pass, words pass, marks pass; out of order; the fixes in pro order).
-- Across the five lessons the gate allows: "Who's right?" in at most 2 lessons and never two in a row (.06 has one, so not .07); the reading organizer in at most 2 (.04 has one); an order strip in at most 1 (none yet: .07 or .08 may use it, likely for the fixed paragraph or the pass order); "write" as the last Try it in only 1 lesson (.06 has it: .07 and .08 must end on another kind, e.g. edit); one "What's wrong?" opening; one puzzle-first flow is still free.
-- .08's three passes and .07's reader fixes are edit-shaped: an edit big moment needs 3+ fixes chosen because the text needs them, and every sentence of its text 10 words or fewer.
+## WRIT.ESSAY.L08.07 Revise for a Reader (style `case`, batch 2)
+- **SKILL:** I can fix what will confuse a new reader.
+- **BUILDS ON:** WRIT.ESSAY.L06.09 (Revise the Whole Thing: parts in the right order, missing parts, fit). Why not .06: comparing two texts is not a step of revising; the lesson before .07 in the boy's order is only the one before it. Revising the whole piece (a part out of order, a part missing) is the skill .07 zooms in on, line by line, and its review pulls it (paragraphs back in the order things happen).
+- **READY WHEN:** he reads a draft as a boy who was not there, stops where that boy would have to ask, names the stop (an unclear he or it, an undefined word, a missing step, a jump) and fixes it (the name, the meaning, the step put back in order).
+- **Rules kept:** no "Who's right?" (.06 has one); the reading organizer (the unit's second); ends on edit, not write.
+
+| # | Screen | What he sees and does | How it teaches the skill | Check |
+|---|---|---|---|---|
+| 1 | Hook (`mystery`, lost-and-found note) | "Owners must give a siman." A fifth grader stops: why? (he does not know what a siman is). | A new reader cannot ask you. | 2 |
+| 2 | Try it 1, REVIEW (timeline, matzah) | Avi's matzah paragraphs back in the order things happen: mix, roll, bake. | Pulls the bridge: whole-piece order. | (bridge) |
+| 3 | I do 1 (table) | Yoni's draft and where a new reader stops: "Who cried?" "What is a siman?" "How do they know?" "How does it connect?" | Step 1: read as a boy who was not there. | 1, 2 |
+| 4 | I do 2 (table) | The four stops by name and Yoni's fix for each (the name, the meaning, the step, a link). | Step 2: name it, fix it (the check's names). | 1, 2, 3 |
+| 5 | I do 3 (sort, with help) | Six lines from Benny's drafts into unclear he or it / undefined word / missing step. | Tells the stops apart with help. | 1, 2 |
+| 6 | Teach it back (write) | "Moshe told Ari that he was late.": unclear, use the name. | Says the check. | 1 |
+| 7 | Try it 2, WE DO (organizer chain, newsroom) | Eli skipped who checks the story: first box shown; he places Akiva checks every line, prints, hands out; "Then he smiled." fits nowhere (who is he?). | The missing step put back in order (check 3's shape, other words). | 3 |
+| 8 | Try it 3, BIG MOMENT (edit) | Eli's game report: "he" -> Tzvika, "give-and-go." -> its meaning, "Then" -> "Tzvika hit two threes. Then". | The whole skill on a real text. | 1, 2, 3 |
+| 9 | Show me, Done | | | |
+
+## WRIT.ESSAY.L08.08 Edit Like a Pro (style `levels`, batch 2)
+- **SKILL:** I can edit a whole piece in three passes.
+- **BUILDS ON:** WRIT.ESSAY.L05.07 (Edit with COPS). Why not .07: .07 revises what a reader understands; .08 edits sentences, words and marks, the COPS checks regrouped into three passes (order of words and whole thoughts: sentences; spelling: words; capitals and punctuation: marks). Its review is a COPS line.
+- **READY WHEN:** he names the pass that catches a mistake (a fragment or run-on: sentences pass; a wrong word or spelling: words pass; a capital or end mark: marks pass), knows each pass's tool (read aloud, read backward, a finger on each mark), spots "out of order" and "wrong tool", and orders fixes big to small, leaving out a change that is revising.
+- **Rules kept:** the unit's second "Who's right?" (not next to .06's); the unit's one order strip; the unit's one "What's wrong?" opening; ends on edit.
+
+| # | Screen | What he sees and does | How it teaches the skill | Check |
+|---|---|---|---|---|
+| 1 | Hook (`whatswrong`, page proof) | Benny read once, fast, to fix everything; three mistakes slipped through: one read hunted too many things. | Why passes. | 2 |
+| 2 | Try it 1, REVIEW (dictation) | Yitzy's Hatzalah line "Does the ambulance have a siren?" built with the right spelling and mark (ambulanse, siren. are extra). | Pulls COPS. | (bridge) |
+| 3 | I do 1 (table) | The three passes, big to small, what each hunts and its tool. | The check's names. | 1, 2 |
+| 4 | I do 2 (table) | Benny's draft pass by pass: a fragment joined, Their -> There, mr. -> Mr. | One worked example per pass. | 1, 3 |
+| 5 | Who's right? | Shimon fixed commas first, then split run-ons: out of order (Yossi), not "commas are quick" (Ari). | Out of order (check 2). | 2 |
+| 6 | Teach it back (write) | A chavrusa reads forward, fast, for spelling: wrong tool; read backward. | Wrong tool (check 2). | 2 |
+| 7 | Try it 2, WE DO (order, sukkah) | Akiva's three fixes in pro order (split a run-on, past -> passed, a period), a new fact left out. | Check 3's shape, other words. | 1, 3 |
+| 8 | Try it 3, BIG MOMENT (edit) | Yoni's chesed fair report: "rugelach, we sold out" joined with and; their -> there; mr. -> Mr.; year. -> year?; each fix's rule names its pass. | The three passes on a whole piece. | 1, 3 |
+| 9 | Show me, Done | | | |
+
+## Batch 2 check questions
+- **.07:** "Mr. Gross showed Yoni the map, and he pointed to the trail.": unclear he or it. "What is a switchback?": undefined word. Order Gavriel's trip paragraph with the missing step (extra "Then he smiled.").
+- **.08:** "After the judges added up the points.": sentences pass. Gavriel backward first, then aloud: out of order. Eli's fixes in pro order (extra "Add a new reason for the trophy.").
+- **Fairness:** one defensible answer each once taught; no lesson screen prints a check answer (other drafts: lost and found, Benny's drafts, the newsroom chain, a game report; Benny's wallet story, Akiva's sukkah, the chesed fair). No check question changed. All 6 get their own HOW box (unit file); the .07 and .08 examples show the other kinds of stop or pass, and the .08 order example uses other fixes.
+
+## Batch 2 write screens (es/wt2.js on the builder's scratchpad)
+- .07 teach back passes "Which boy was late? Use his name.", "He could be Moshe or Ari. Write the name instead of he."; refuses the line copied, "It is fine", "add a comma", spelling, "Keep he". Keys are phrases (who was late, which boy, use moshe ...), not bare topic words.
+- .08 teach back passes "Read it backwards, last word first.", "Do not read forward. Start from the end, one word at a time."; refuses the prompt copied, "Read it again more carefully", "Read it aloud", spell check, "Read it faster".
+- **Pictures to order later (none ordered):** a boy reading a classmate's draft with question marks in the margin (the .07 edit), a Beacon page with three red-pen marks (the .08 edit). The big-moment edits show no picture: with one, the text sat under the bottom bar at 1366x768.
+- **Known limit:** the timeline (.07 review) stacks its cards down the page at 1366x768, so the last card needs a scroll.
