@@ -75,6 +75,8 @@ function sgPage_() {
   try { add += HtmlService.createHtmlOutputFromFile('StaffPortal').getContent(); } catch (e) {}
   try { add += HtmlService.createHtmlOutputFromFile('PortalProgress').getContent(); } catch (e) {}   /* HoS 2026-12-01: Progress (Today, General Studies, Limudei Kodesh) in the portal, one page */   /* HoS 2026-12-01: TASHBAR LEARNING, the new staff portal (front door over the classic screen; every box opens the real tool) */   /* HoS 2026-11-19: the new staff home (5 areas: Students, Today, Curriculum, Reports, School). LAST: it organizes all the others */   /* Library & One-Tap Command Center (Library.js); floating button, own overlay, LAST */
   try { add += HtmlService.createHtmlOutputFromFile('PortalMessages').getContent(); } catch (e) {}
+  try { add += HtmlService.createHtmlOutputFromFile('PortalWriting').getContent(); } catch (e) {}   /* Writing inbox */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalBechina').getContent(); } catch (e) {}   /* Bechina: who is ready, He passed, Undo */
   try { add += HtmlService.createHtmlOutputFromFile('PortalTeacherTime').getContent(); } catch (e) {}   /* Teacher Time: right now, your schedule, the school times */
   try { add += HtmlService.createHtmlOutputFromFile('PortalClassWork').getContent(); } catch (e) {}   /* Teacher Time work, Who gets what when */
   try { add += HtmlService.createHtmlOutputFromFile('PortalWorksheets').getContent(); } catch (e) {}   /* Worksheets */

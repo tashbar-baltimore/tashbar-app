@@ -1,0 +1,70 @@
+<!-- PortalBechina.html (HoS 2026-12-01: "so simple. One click. Everything should have a home").
+     ONE page, Teachers › Check work › Bechina, in the staff portal (StaffPortal.html). It replaces the classic "Ready for a level
+     bechina" card (StaffDesk.html, on the Limudei Kodesh grid). Who is ready: every boy who finished a whole Kodesh level in the app
+     and has no bechina on it yet. Tap a boy: each level he is ready on, "He passed" (saved with your name and date), Undo, his page.
+     Server calls (all existing): sgBechinaReady, sgLevelBechina (undo = the same call with undo true), sgGroups. Staff only; no money. -->
+<style>
+#tp .bc-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+#tp .bc-bar .p-in{max-width:260px}
+#tp .bc-boys{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+#tp .bc-boy{display:flex;flex-direction:column;gap:2px;width:100%;border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:#fff}
+#tp .bc-boy:hover{border-color:var(--pri);background:#eef2ff}
+#tp .bc-boy b{font-weight:700;font-size:16px}
+#tp .bc-boy span{font-size:13.5px;color:var(--mut)}
+#tp .bc-lv{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+#tp .bc-lv h3{font-size:17px;font-weight:800}
+#tp .bc-lv p{font-size:13.5px;color:var(--mut)}
+#tp .bc-ok{background:#e6f6ec;border-color:#b5e2c5}
+#tp .bc-ok p{color:#17663a;font-weight:700}
+#tp .bc-pn .p-btn{justify-content:center}
+@media (max-width:700px){ #tp .bc-bar .p-in{max-width:none;flex:1 1 100%} }
+</style>
+<script>
+(function wait(){
+ if(!window.TL_PORTAL||!TL_PORTAL.add) return setTimeout(wait,60);
+ var K=TL_PORTAL.kit, P=K.P, $=K.$, esc=K.esc, call=K.call, tok=K.tok;
+ var B=P.BC={data:null,err:'',grp:'',groups:null,sid:null,name:'',passed:{},busy:false};
+
+ function load(){ B.err=''; K.render();
+  if(!B.groups) call('sgGroups',tok()).then(function(g){ B.groups=g||[]; if(P.view==='bechina') K.render(); }).catch(function(){ B.groups=[]; });
+  call('sgBechinaReady',tok()).then(function(r){ B.data=r||{ready:[]}; if(P.view==='bechina') K.render(); }).catch(function(e){ B.err=String(e); B.data=B.data||{ready:[]}; if(P.view==='bechina') K.render(); }); }
+ function inGrp(id){ if(!B.grp) return true; var g=(B.groups||[]).filter(function(x){ return x.id===B.grp; })[0]; return !g||g.sids.indexOf(id)>=0; }
+ function ago(t){ if(!t) return ''; var d=Math.floor((Date.now()-t)/86400000); return d<1?'today':d===1?'yesterday':d+' days ago'; }
+ function byBoy(){ var by={}, out=[]; ((B.data&&B.data.ready)||[]).forEach(function(x){ if(!inGrp(x.sid)) return; if(!by[x.sid]){ by[x.sid]={sid:x.sid,name:x.name,list:[],at:0}; out.push(by[x.sid]); } by[x.sid].list.push(x); by[x.sid].at=Math.max(by[x.sid].at,x.at||0); });
+  return out.sort(function(a,b){ return b.at-a.at||a.name.localeCompare(b.name); }); }
+ function key(x){ return x.sid+'|'+x.k+'|'+x.level; }
+
+ function html(){ var h=K.head('Teachers › Check work','Bechina','Boys who finished a whole Limudei Kodesh level in the app. Give him the bechina in person. Tap his name, then “He passed”.');
+  h+='<div class="p-w p-band">'+(B.err?'<div class="p-note">'+esc(B.err)+'</div>':'');
+  if(!B.data) return h+'<div class="p-empty">Loading…</div></div>'+K.foot();
+  var L=byBoy();
+  h+='<div class="bc-bar"><select class="p-in" id="bcG"><option value="">All my boys</option>'+(B.groups||[]).map(function(g){ return '<option value="'+esc(g.id)+'"'+(B.grp===g.id?' selected':'')+'>'+esc(g.name)+' ('+g.sids.length+')</option>'; }).join('')+'</select><span class="p-small2">'+(L.length?L.length+(L.length===1?' boy is':' boys are')+' ready':'')+'</span></div>';
+  if(!L.length) return h+'<div class="p-empty">Nobody is ready for a bechina right now.</div></div>'+K.foot();
+  h+='<div class="bc-boys">'+L.map(function(b){ return '<button class="bc-boy" data-pp="boy" data-id="'+esc(b.sid)+'"><b>'+esc(b.name)+'</b><span>'+b.list.map(function(x){ return esc(x.track)+' Level '+x.level; }).join(' · ')+'</span></button>'; }).join('')+'</div>';
+  h+='<p class="p-small2" style="margin-top:14px">“He passed” is saved with your name and the date. It marks every lesson of that level done.</p>';
+  return h+'</div>'+K.foot(); }
+
+ function panel(){ var sid=B.sid; if(!sid) return;
+  var ready=((B.data&&B.data.ready)||[]).filter(function(x){ return x.sid===sid; }), done=Object.keys(B.passed).map(function(k){ return B.passed[k]; }).filter(function(x){ return x.sid===sid; });
+  var h='<button class="p-x" data-x="1">Close ✕</button><div class="bc-pn" style="display:flex;flex-direction:column;gap:12px"><h2>'+esc(B.name)+'</h2>';
+  h+=done.map(function(x){ return '<div class="bc-lv bc-ok"><h3>'+esc(x.track)+' · Level '+x.level+'</h3><p>✓ Passed. Saved with your name and today’s date.</p><button class="p-btn p-light" data-pp="undo" data-key="'+esc(key(x))+'"'+(B.busy?' disabled':'')+'>Undo</button></div>'; }).join('');
+  h+=ready.map(function(x){ return '<div class="bc-lv"><h3>'+esc(x.track)+' · Level '+x.level+'</h3><p>All '+x.n+' lessons done in the app'+(x.at?', finished '+esc(ago(x.at)):'')+'.</p><button class="p-go" data-pp="pass" data-key="'+esc(key(x))+'"'+(B.busy?' disabled':'')+'>He passed</button></div>'; }).join('');
+  if(!ready.length&&!done.length) h+='<p class="p-small2">Nothing waiting for him.</p>';
+  h+='<button class="p-btn p-light" data-pp="page" data-id="'+esc(sid)+'">Open his page</button></div>';
+  $('tpPn').innerHTML=h; }
+ function find(k){ var L=(B.data&&B.data.ready)||[]; for(var i=0;i<L.length;i++) if(key(L[i])===k) return L[i]; return B.passed[k]; }
+
+ function click(d,b){
+  if(d.pp==='boy'){ var x=((B.data&&B.data.ready)||[]).filter(function(r){ return r.sid===d.id; })[0]; B.sid=d.id; B.name=x?x.name:d.id; panel(); $('tpDr').hidden=false; $('tpPn').scrollTop=0; return; }
+  if(d.pp==='page'){ $('tpDr').hidden=true; K.openBoy(d.id); return; }
+  if(d.pp==='pass'||d.pp==='undo'){ if(B.busy) return; var it=find(d.key); if(!it) return; var undo=d.pp==='undo'; B.busy=true; panel();
+   call('sgLevelBechina',tok(),it.sid,it.k,it.level,undo).then(function(r){ B.busy=false; B.data=r||B.data;
+     if(undo){ delete B.passed[d.key]; K.toast('Undone: '+it.track+' Level '+it.level+' is back on his list.'); }
+     else { B.passed[d.key]=it; K.toast('Saved: '+it.name+' passed '+it.track+' Level '+it.level+'. Mazel tov!'); }
+     panel(); K.render(); })
+    .catch(function(e){ B.busy=false; panel(); K.toast(String(e).replace(/^Error:\s*/,'')); }); return; }
+ }
+ document.addEventListener('change',function(e){ if(e.target&&e.target.id==='bcG'){ B.grp=e.target.value; K.render(); } });
+ TL_PORTAL.add('bechina',{ load:load, html:html, click:click });
+})();
+</script>
