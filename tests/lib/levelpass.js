@@ -27,11 +27,12 @@ module.exports = function levelPass() {
     call('msSave', tok, sid, { id: sid, skills: {} }, [{ skill, phase: 'practice', item: 'q' + n, ok: true, first: false, at: Date.now() }], []);
     const rows = ev("moneyRowsFor_('" + sid + "')").slice(before).filter(r => r.lessonId === skill && r.type === 'earn'); return rows.length ? rows[0].cents : null; };
   /* 0. HoS DECISION 2026-12-01 ("turn off the level check everywhere ... instantly a kid can get right into the work"): with the real
-        setting (PF_LC.ON false) no level waits on his map, every lesson pays in full and the check does not open. */
+        setting (PF_LC.ON false) no level waits on his map and every lesson pays in full; the check itself stays, optional (HoS 2026-12-02). */
   { chk(ev('PF_LC.ON') === false, 'the level check must be OFF (HoS 2026-12-01)');
     const sc = call('msSignInFast', '7313'), MC = sc && sc.map; chk(MC && MC.lc && ['MATH', 'READ'].every(k => MC.lc[k].every(v => v === 0)), 'level check off: no level check waits on his map (got ' + JSON.stringify(MC && MC.lc && [MC.lc.MATH, MC.lc.READ]) + ')');
     const cL5 = MC && MC.subjects.MATH.skills.filter(y => y[1])[0]; const c0 = cL5 ? pay(sc.token, 'TESTLP03', cL5[0]) : null; chk(c0 === 100, 'level check off: a Math lesson pays in full with no check (got ' + c0 + ')');
-    chk(call('pfLevelCheckStart', sc.token, 'MATH', 5) === null, 'level check off: the check does not open');
+    /* HoS DECISION 2026-12-02: the check stays as an optional bonus ("take it or leave it"): it opens if he chooses it, but never gates him */
+    const opt = call('pfLevelCheckStart', sc.token, 'MATH', 5); chk(opt && (opt.done || (opt.items || []).length), 'level check off: the optional bonus check still opens when he chooses it (HoS 2026-12-02)');
     chk(ev('pfRewardRate_("TESTLP03")') === 1, 'level check off: the Store and Canteen note says full pay'); }
   /* the rest proves the machinery still works, should the Head of School ever switch it back on */
   vm.runInContext('PF_LC.ON = true', rt.ctx);
