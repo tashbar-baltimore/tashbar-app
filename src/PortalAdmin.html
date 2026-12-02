@@ -1,7 +1,7 @@
 <!-- PortalAdmin.html (ONE DOOR, HoS approval 2026-12-01, docs/ONE-DOOR.md): Administration tools rebuilt in the staff portal, one door each.
      School settings › Music for everyone (music): the boys' music on or off for the whole school (sound effects stay).
      Store and canteen › Store orders (store): prizes the boys bought, waiting first: Handed out, or Cancel and refund (with why);
-       what was given back to Tashbar, Canteen Cash from Canteen Cards this week, recent store activity.
+       recent store activity. No money amounts are shown (CLAUDE.md: none on staff screens).
      Staff › Staff accounts (staffacc, Head of School): every staff member's account (name, role, on or off), new account, change one,
        a new sign-in code (given in person; never shown again).
      docs/one-door/STAFF-FEATURES.md rows 194, 195, 226-230. Server calls (existing): sgMusicSet (MusicServer.js), stStaffOrders, stStaffSet
@@ -28,7 +28,6 @@
  var K=TL_PORTAL.kit, P=K.P, esc=K.esc, call=K.call, tok=K.tok, toast=K.toast, me=K.me;
  var A=P.AD={music:null,store:null,cancel:null,staff:null,ed:null,busy:false,err:''};
  function msg(e){ return String(e&&e.message||e).replace(/^Error:\s*/,''); }
- function money(c){ var n=Number(c)||0; return (n<0?'−':'')+'$'+(Math.abs(n)/100).toFixed(2).replace(/\.00$/,''); }
  function when(t){ if(!t) return ''; try{ var d=new Date(t); return d.toLocaleDateString(undefined,{month:'short',day:'numeric'})+' '+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}); }catch(e){ return ''; } }
  function wrap(path,title,lead,body){ return K.head(path,title,lead)+'<div class="p-w p-band">'+(A.err?'<div class="p-note">'+esc(A.err)+'</div>':'')+body+'</div>'+K.foot(); }
  function draw(v){ if(P.view===v) K.render(); }
@@ -42,12 +41,12 @@
  function loadStore(){ A.store=null; A.err=''; K.render(); call('stStaffOrders',tok()).then(function(d){ A.store=d||{waiting:[],recent:[]}; draw('store'); }).catch(function(e){ A.err=msg(e); A.store={waiting:[],recent:[]}; draw('store'); }); }
  function storeHTML(){ var D=A.store, path='Administration › Store and canteen', T='Store orders', lead='Real prizes the boys bought. Hand the prize to the boy, then tap Handed out. If it cannot happen, Cancel and refund gives him all his money back.';
   if(!D) return wrap(path,T,lead,'<div class="p-empty">Loading…</div>');
-  var h='<div class="ad-nums"><div>Prizes waiting<b>'+D.waiting.length+'</b></div><div>Given back to Tashbar<b>'+esc(money(D.given))+'</b></div><div>Canteen Cash from Canteen Cards this week<b>'+esc(money(D.cardsWeek))+'</b></div></div>';
-  h+='<div class="ad-card"><h3>Waiting to be handed out</h3>'+(D.waiting.length?D.waiting.map(function(o){ var c=A.cancel===o.id;
-    return '<div class="ad-line"><span class="ad-em" aria-hidden="true">'+esc(o.emoji||'🎁')+'</span><span class="ad-t"><b>'+esc(o.label)+'</b><small>'+esc(o.name)+' · '+esc(money(o.cents))+' · '+esc(when(o.at))+'</small></span>'
+  var h='';   /* no money amounts on staff screens (CLAUDE.md): what to hand out, to whom, when */
+  h+='<div class="ad-card"><h3>Waiting to be handed out ('+D.waiting.length+')</h3>'+(D.waiting.length?D.waiting.map(function(o){ var c=A.cancel===o.id;
+    return '<div class="ad-line"><span class="ad-em" aria-hidden="true">'+esc(o.emoji||'🎁')+'</span><span class="ad-t"><b>'+esc(o.label)+'</b><small>'+esc(o.name)+' · '+esc(when(o.at))+'</small></span>'
      +(c?'<span style="flex:1 1 100%"><label class="p-f"><span>Why is it cancelled? He gets all his money back.</span><input class="p-in" id="adWhy" maxlength="120"></label><span class="p-acts"><button type="button" class="p-btn p-red" data-pp="cancelgo" data-id="'+esc(o.id)+'"'+(A.busy?' disabled':'')+'>Cancel and refund</button><button type="button" class="p-btn p-light" data-pp="cancelx">Keep the order</button></span></span>'
       :'<span class="p-acts" style="margin:0"><button type="button" class="p-btn" data-pp="handed" data-id="'+esc(o.id)+'"'+(A.busy?' disabled':'')+'>✅ Handed out</button><button type="button" class="p-btn p-light" data-pp="cancel" data-id="'+esc(o.id)+'">Cancel and refund</button></span>')+'</div>'; }).join(''):'<p class="p-small2">No prizes waiting. 🎉</p>')+'</div>';
-  h+='<div class="ad-card"><h3>Recent store activity</h3>'+((D.recent||[]).length?D.recent.map(function(o){ return '<div class="ad-line"><span class="ad-em" aria-hidden="true">'+esc(o.emoji||'🎁')+'</span><span class="ad-t"><b>'+esc(o.label)+'</b><small>'+esc(o.name)+' · '+esc(money(o.cents))+' · '+esc(o.status)+' · '+esc(when(o.upd||o.at))+'</small></span></div>'; }).join(''):'<p class="p-small2">Nothing yet.</p>')+'</div>';
+  h+='<div class="ad-card"><h3>Recent store activity</h3>'+((D.recent||[]).length?D.recent.map(function(o){ return '<div class="ad-line"><span class="ad-em" aria-hidden="true">'+esc(o.emoji||'🎁')+'</span><span class="ad-t"><b>'+esc(o.label)+'</b><small>'+esc(o.name)+' · '+esc(o.status)+' · '+esc(when(o.upd||o.at))+'</small></span></div>'; }).join(''):'<p class="p-small2">Nothing yet.</p>')+'</div>';
   return wrap(path,T,lead,h); }
 
  /* ---------- Staff accounts (Head of School) ---------- */
