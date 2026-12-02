@@ -231,6 +231,7 @@ function syncOwned(){ const s=ST(); s.owned=(T.info&&T.info.owned)||[]; Object.k
 
 /* ---------- 3+4. payday and interest (once a week) ---------- */
 function weekly(){ try{ const I=T.info, s=ST(); if(!I||A.view!=='hub'||modalOpen()) return;
+  if(window.SHK&&SHK.on()) return;   /* ONE DOOR (docs/ONE-DOOR.md): the new shell's My money shows payday itself; never the old Store */
   const dow=new Date().getDay(); if((dow===4||dow===5)&&s.payday!==I.week.week&&I.week.earned>0){ s.payday=I.week.week; save(); setTimeout(()=>{ T.tab='week'; openStore(true); paydayShow(); },1500); }
 }catch(e){} }
 function save(){ try{ clearTimeout(T.sv); T.sv=setTimeout(()=>{ try{ saveStudent(A.st); }catch(e){} },1500); }catch(e){} }
