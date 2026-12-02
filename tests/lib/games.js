@@ -155,6 +155,12 @@ function server() {
   const cb = []; for (let i = 0; i < 14; i++) cb.push(ans('A3', items('A3')[i % 11], 1500)); for (let i = 0; i < 4; i++) cb.push(ans('A2', items('A2')[i + 2], 1400));
   const c3 = res('gcSave', C.token, 'TESTGC03', 'sky', { id: startC(), mode: 'play', lv: 'A3', answers: cb });
   if (!c3 || !(c3.mastered || []).includes('A2')) f('4 review facts on a built bridge, all right at speed on a later day, master it (got ' + JSON.stringify(c3 && c3.mastered) + ')');
+  setDay('2026-12-12');
+  const cw = []; for (let i = 0; i < 14; i++) cw.push(ans('A4', items('A4')[i % 11], 1500, i < 4)); for (let i = 0; i < 4; i++) cw.push(ans('A3', items('A3')[i + 2], 1400));
+  const c4 = res('gcSave', C.token, 'TESTGC03', 'sky', { id: startC(), mode: 'play', lv: 'A4', answers: cw });
+  if (!c4 || (c4.mastered || []).includes('A3')) f('review facts count only inside a real round (90%+ right): a weak round must not master a built bridge (got ' + JSON.stringify(c4 && { m: c4.mastered, e: c4.error }) + ')');
+  const bl = ev("JSON.stringify((function(){var st=gcState_('TESTGC03','sky');GC_GAMES.sky.levels.forEach(function(l){st.lv[l.id]={s:'mastered',q:[]};});st.lv.D2={s:'built',q:['2026-12-12']};gcPutState_('TESTGC03','sky',st);return gcBucketLine_('TESTGC03','sky','2026-12-12');})())");
+  if (!bl || bl === 'null' || bl.indexOf('All dividing') < 0) f('a built bridge still waiting for its second day keeps the game on Independent Study (got ' + bl + ')');
 
   /* 8. the $25 cap: many rounds in one day never pass it */
   setDay('2026-12-07');

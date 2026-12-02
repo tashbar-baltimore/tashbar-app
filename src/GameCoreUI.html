@@ -103,10 +103,10 @@
       var ls = v.levels.filter(function (l) { return l.ch === c.id; }), all = ls.length && ls.every(done), won = v.boss && v.boss[c.id];
       return '<div class="tlg-ch"><b>' + esc(c.name) + '</b>' + (won ? ' ' + K().pill('prog', 'You passed the chapter test!') : '') + '<div class="tlg-stones">' +
         ls.map(function (l) { var s0 = l.id === v.cur ? 'working' : l.state; return '<span class="tlg-st ' + esc(s0) + '">' + esc(l.name) + (l.best ? ' · best ' + (l.best / 1000).toFixed(1) + ' seconds' : '') + '</span>'; }).join('') + '</div>' +
-        (all && (!won || ls.some(function (l) { return l.state === 'placed'; })) ? '<div class="tlg-acts">' + K().quiet('Chapter test: ' + c.name, 'data-tlg="boss" data-ch="' + esc(c.id) + '"') + '</div>' : '') + '</div>';
+        (all && (!won || ls.some(function (l) { return l.state === 'placed' || l.state === 'built'; })) ? '<div class="tlg-acts">' + K().quiet('Chapter test: ' + c.name, 'data-tlg="boss" data-ch="' + esc(c.id) + '"') + '</div>' : '') + '</div>';
     }).join('');
     var main = cur ? K().main('Build: ' + cur.name, 'data-tlg="play"') : '';
-    var old = v.levels.filter(function (l) { return l.state === 'placed' || l.state === 'built'; })[0] || v.levels.filter(function (l) { return l.state === 'mastered'; }).sort(function (a, b) { return (b.best || 9e9) - (a.best || 9e9); })[0];   /* a placed bridge first (one more strong day masters it), else his slowest built one */
+    var old = v.levels.filter(function (l) { return l.state === 'placed' || l.state === 'built'; })[0] || v.levels.filter(function (l) { return l.state === 'mastered'; }).sort(function (a, b) { return (b.best || 9e9) - (a.best || 9e9); })[0];   /* a placed or built bridge first (one more strong day masters it), else his slowest mastered one */
     var again = cur && cur.ch === ((v.chapters || [])[0] || {}).id && v.placed ? K().quiet('Find my bridge again', 'data-tlg="replace"') : '';
     var oldBtn = old ? K().quiet('Practise an old bridge: ' + old.name, 'data-tlg="old" data-lv="' + esc(old.id) + '"') : '';
     var mt = hook('mapTop', v), mtHtml = mt && typeof mt === 'object' ? mt.html || '' : mt || '', mtSay = mt && typeof mt === 'object' ? mt.say || '' : '';
@@ -252,9 +252,9 @@
     var oks = R.answers.filter(function (a) { return a.ok; }), acc = R.answers.length ? oks.length / R.answers.length : 0, med = median(oks.map(function (a) { return a.ms; }).filter(function (x) { return x >= 400; }));
     var tgt = S.view.target * (S.push ? 0.8 : 1);
     var stars = [acc >= 0.9, med && med <= tgt, !R.answers.some(function (a) { return a.h; })];
-    var lv = lvOf(R.lv), mastered = (res.mastered || []).length, k = K();
+    var lv = lvOf(R.lv), mastered = (res.mastered || []).indexOf(R.lv) >= 0, others = (res.mastered || []).filter(function (id) { return id !== R.lv; }).map(function (id) { return (lvOf(id) || {}).name || id; }), k = K();
     var boss = R.mode === 'boss', nt = res.note || {}, goal = ((nt.target || S.view.target) / 1000).toFixed(1);
-    var head = boss ? (res.bossWon ? 'You passed the chapter test!' : 'Chapter test: not yet') : mastered ? 'Bridge built for good!' : res.built ? 'Bridge built!' : R.stones >= R.need ? 'Bridge crossed!' : 'Good work!';
+    var head = boss ? (res.bossWon ? 'You passed the chapter test!' : 'Chapter test: not yet') : mastered || (others.length && !res.built) ? 'Bridge built for good!' : res.built ? 'Bridge built!' : R.stones >= R.need ? 'Bridge crossed!' : 'Good work!';
     var lines = [];
     if (boss) lines.push(res.bossWon ? 'Every bridge in this chapter is yours.' : 'You got ' + oks.length + ' of ' + R.answers.length + '. Pass with 9 out of 10 right, at ' + goal + ' seconds a fact.');
     else if (mastered) lines.push('You mastered ' + (lv ? lv.name : 'this bridge') + '. The trail goes higher!');
@@ -263,6 +263,7 @@
     else if (nt.n != null && nt.n < nt.need) lines.push('Good practice! Play another round on ' + (lv ? lv.name : 'this bridge') + ' to count it.');
     else if (nt.acc != null && nt.acc < 90) lines.push('You got ' + nt.acc + ' out of 100 right. Aim for 9 out of 10.');
     else if (nt.med) lines.push('Goal: ' + goal + ' seconds a fact. You: ' + (nt.med / 1000).toFixed(1) + '. Try to get a little faster.');
+    if (!boss && others.length) lines.push('Your review made ' + others.join(' and ') + ' strong for good!');
     if (res.newBest) lines.push('New best: ' + (res.best / 1000).toFixed(1) + ' seconds a fact!');
     var mins = (Date.now() - S.opened) / 60000, enough = mins >= 8;
     if (enough) lines.push('Great practice today. Time to go back to your list.');

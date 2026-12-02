@@ -272,7 +272,7 @@ YC.MAXCORE = 8; YC.MAXADD = 12;
    one he has not mastered). The review line opens the Quick review of his due old lessons (MasteryReview.html's schedule, st.mr). */
 /* GAMES (HoS 2026-12-02, docs/GAME-PLAN.md section 0: "when we talk about independent study, when we talk about what a kid needs to do every
    day, and this is going to be part of the plan"): the standard list also has the math facts game, The Sky Bridges ({t:'game', k:'sky'}),
-   every day until he has built every bridge (src/GameCore.js gcBucketLine_: done = one round today; left out for K-1 and when all are built). */
+   every day until he has built every bridge (src/GameCore.js gcBucketLine_: done = one round today; left out for K-1 and when all are mastered or placed). */
 YC.AUTO = { core: [{ t: 'subj', k: 'MATH' }, { t: 'game', k: 'sky' }, { t: 'subj', k: 'READ' }, { t: 'subj', k: 'LANG' }, { t: 'review' }],
   addons: [{ t: 'subj', k: 'SCI' }, { t: 'subj', k: 'SOC' }, { t: 'subj', k: 'COMP' }] };
 YC.REVIEW = 'MR.REVIEW';   /* the review line's id: ClassMode.html starts the Quick review for it */

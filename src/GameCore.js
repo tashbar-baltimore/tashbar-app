@@ -201,7 +201,8 @@ function gcSave(token, sid, game, round) {
         if (!x1.s) x1.s = 'working';
       }
     }
-    if (mode === 'play') {
+    var rn = 0, rok = 0; Object.keys(stats).forEach(function (id) { rn += stats[id].n; rok += stats[id].ok; });
+    if (mode === 'play' && rn >= GC.MIN_Q && rok / rn >= GC.ACC) {   /* review counts only inside a real round: 12+ answers, 90%+ right (review 2026-12-02) */
       Object.keys(stats).forEach(function (id) {
         var sx = stats[id], xl = st.lv[id]; if (!xl || xl.s !== 'built' || id === String(round.lv || '')) return;
         if (sx.n >= 4 && sx.ok === sx.n && sx.ms.length === sx.n && gcMedian_(sx.ms) <= target) {   /* review facts in a later round: a second strong day for that bridge */
@@ -233,12 +234,14 @@ function gcSave(token, sid, game, round) {
 }
 
 /* ---------- Independent Study (src/ClassesBucket.js): his game line for today ----------
-   { t:'game', k:'GAME', name, skill:'GAME.<id>', lesson, done } ; done = he played one round of it today; null for a K-1 boy and when he
-   has built every level (nothing left to practise). ClassMode.html opens TLGAME for skill ids that start with GAME. */
+   { t:'game', k:'GAME', name, skill:'GAME.<id>', lesson, done } ; done = he played one round of it today; null for a K-1 boy and when every
+   level is mastered or placed (a built level still waiting for its second day keeps the line). ClassMode.html opens TLGAME for skill ids that start with GAME. */
 function gcBucketLine_(sid, game, day) {
   var G = GC_GAMES[String(game || '')]; if (!G) return null; G.id = String(game);
   if (gcYoung_(sid)) return null;
-  var st = gcState_(sid, G.id), cur = gcCur_(G, st); if (!cur) return null;
+  var st = gcState_(sid, G.id), cur = gcCur_(G, st);
+  if (!cur) G.levels.some(function (l) { var x = st.lv[l.id]; if (x && x.s === 'built') { cur = l.id; return true; } return false; });   /* every bridge built, one still waits for its second day */
+  if (!cur) return null;
   var lv = G.levels[gcIdx_(G, cur)], d = st.days[day || gcDay_()] || {};
   return { t: 'game', k: 'GAME', name: G.name, skill: 'GAME.' + G.id, lesson: G.name + ': ' + (st.placed ? lv.name : 'find your bridge'), done: (d.r || 0) >= 1 };
 }
