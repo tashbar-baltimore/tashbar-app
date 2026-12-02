@@ -30,18 +30,22 @@ if (pi > 0) {
   /* every library picture the 3D game can ask for */
   const want = Object.keys(D.art).filter((b) => /^dash-(run|moves|ride|camel|plaques|door-rooms|zeidy|stars|w\d|path|bridge-path|props|great-gate|open-w|fx|treasure)/.test(b) && !/^dash-w\db-|-near$|-sky-noon/.test(b)), art = {};
   want.forEach((b) => { const n = D.art[b] === 1 ? [b] : Array.from({ length: D.art[b] }, (_, i) => b + '-' + (i + 1)); n.forEach((x) => { const f = path.join(ROOT, 'art', 'pics', x + '.webp'); if (fs.existsSync(f)) art[x] = fs.readFileSync(f).toString('base64'); }); });
-  fs.writeFileSync(path.join(dir, 'assets.js'), 'window.MD3_ASSETS=' + JSON.stringify(art) + ';\n');
+  /* the sounds a boy hears: the rebbe's recorded clips for every world that is ready, and the shared sound library the game uses (art/sounds) */
+  const snd = {}, names = [].concat.apply([], D.worlds.filter((w) => D.clipsReady[w.id]).map((w) => D.clipsFor(w.id)));
+  const lib = /'(sfx-[a-z0-9-]+)'/g, au = fs.readFileSync(path.join(HERE, 'src', 'audio.js'), 'utf8'); let m; while ((m = lib.exec(au))) names.push(m[1]);
+  names.forEach((n) => { const f = path.join(ROOT, 'art', 'sounds', n + '.mp3'); if (!snd[n] && fs.existsSync(f)) snd[n] = fs.readFileSync(f).toString('base64'); });
+  fs.writeFileSync(path.join(dir, 'assets.js'), 'window.MD3_ASSETS=' + JSON.stringify(art) + ';\nwindow.MD3_SOUNDS=' + JSON.stringify(snd) + ';\n');
   /* the pretend app: a made-up boy with every level open; pictures from assets.js; saves kept only in this page */
   const fake = `(function(){ var boy={v:1,pl:1,rn:'ari',r0:'ari',lv:{}}; window.MD_DATA_PREVIEW=1;
   function reply(m){ m.dash=1; window.postMessage(m,'*'); }
   function buf(b64){ var s=atob(b64),u=new Uint8Array(s.length); for(var i=0;i<s.length;i++) u[i]=s.charCodeAt(i); return u.buffer; }
   window.MD3_FAKE=function(m){ if(m.t==='hello'){ var D=window.MD_DATA; D.worlds.forEach(function(w){ w.levels.forEach(function(l){ boy.lv[l.id]=4; }); }); reply({t:'init',p:boy,test:true,sound:true,reduce:/reduce/.test(location.search),focus:false,grade:'3',mastered:[]}); }
     else if(m.t==='pics'){ m.names.forEach(function(n){ var a=window.MD3_ASSETS[n]; setTimeout(function(){ reply({t:'pic',name:n,buf:a?buf(a):null}); },0); }); }
-    else if(m.t==='clips'){ m.names.forEach(function(n){ reply({t:'clip',name:n,buf:null}); }); }
+    else if(m.t==='clips'){ m.names.forEach(function(n){ var a=(window.MD3_SOUNDS||{})[n]; setTimeout(function(){ reply({t:'clip',name:n,buf:a?buf(a):null}); },0); }); }
     else if(m.t==='save'){ window.__saved=m.p; } else if(m.t==='say'){ setTimeout(function(){ reply({t:'spoke',id:m.id}); },600); } }; })();`;
   let html = fs.readFileSync(path.join(OUT, 'index.html'), 'utf8').replace(/\?v=__V__/g, '').replace('<script src="kit.js"></script>', '<script src="assets.js"></script>\n<script src="fake.js"></script>\n<script src="kit.js"></script>');
   html = html.replace('url(vendor/frank-ruhl-libre-hebrew-700.woff2)', 'url(data:font/woff2;base64,' + fs.readFileSync(path.join(OUT, 'vendor', 'frank-ruhl-libre-hebrew-700.woff2')).toString('base64') + ')');   /* a plain file cannot load a font file */
   fs.writeFileSync(path.join(dir, 'index.html'), html); fs.writeFileSync(path.join(dir, 'fake.js'), fake); fs.writeFileSync(path.join(dir, 'kit.js'), kit);
   ['game.js', 'data.js', 'learn.js', 'vendor/frank-ruhl-libre-hebrew-700.woff2', 'vendor/frank-ruhl-libre-OFL.txt', 'vendor/three-LICENSE.txt'].forEach((f) => fs.copyFileSync(path.join(OUT, f), path.join(dir, f)));
-  console.log('preview: ' + path.join(dir, 'index.html') + ' (' + Object.keys(art).length + ' pictures, ' + Math.round(fs.statSync(path.join(dir, 'assets.js')).size / 1048576) + ' MB)');
+  console.log('preview: ' + path.join(dir, 'index.html') + ' (' + Object.keys(art).length + ' pictures, ' + Object.keys(snd).length + ' sounds, ' + Math.round(fs.statSync(path.join(dir, 'assets.js')).size / 1048576) + ' MB)');
 }
