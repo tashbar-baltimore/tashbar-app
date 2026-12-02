@@ -21,7 +21,15 @@ function numeralTexture(n) {
     /* a round white sign with a soft gold edge, so the number reads clearly from any angle */
     x.fillStyle = '#FFFFFF'; x.beginPath(); x.arc(128, 128, 118, 0, Math.PI * 2); x.fill(); x.lineWidth = 10; x.strokeStyle = '#F2C14E'; x.stroke();
     const hh = h, w = hh * img.width / img.height; x.drawImage(img, 128 - w / 2, 128 - hh / 2 + 2, w, hh); t.needsUpdate = true; };
-  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(U5.num(n).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="' + (n === 10 ? 190 : n > 5 ? 150 : 100) + '" height="' + (n > 5 ? 220 : 140) + '" '));
+  const svgOf = k => U5.num(k).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="' + (k === 10 ? 190 : k > 5 ? 150 : 100) + '" height="' + (k > 5 ? 220 : 140) + '" ');
+  if (n > 10) {   /* 11-20 (Unit 13): two numerals side by side, drawn one after the other */
+    const parts = [Math.floor(n / 10), n % 10], imgs = parts.map(() => new Image()); let left = 2;
+    const draw = () => { if (--left) return; const x = c.getContext('2d'); x.fillStyle = '#FFFFFF'; x.beginPath(); x.arc(128, 128, 118, 0, Math.PI * 2); x.fill(); x.lineWidth = 10; x.strokeStyle = '#F2C14E'; x.stroke();
+      const hh = 128, ws = imgs.map(im => hh * im.width / im.height), tot = ws[0] + ws[1] + 6; let cx = 128 - tot / 2; imgs.forEach((im, k) => { x.drawImage(im, cx, 128 - hh / 2 + 2, ws[k], hh); cx += ws[k] + 6; }); t.needsUpdate = true; };
+    imgs.forEach((im, k) => { im.onload = draw; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgOf(parts[k])); });
+    return (numTex[n] = t);
+  }
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgOf(n));
   return (numTex[n] = t);
 }
 let emptyTex = null;
@@ -97,14 +105,14 @@ export function mount(host, opt) {
     k.add(card); const sh = new THREE.Mesh(new THREE.CircleGeometry(0.45, 24), new THREE.MeshBasicMaterial({ color: '#4A6A30', transparent: true, opacity: 0.25, depthWrite: false }));
     sh.rotation.x = -Math.PI / 2; sh.scale.set(1, 0.55, 1); sh.renderOrder = 1; scene.add(sh);
     const H = 2.5, cache = {}; let cur = '';   /* the boys are big enough to find at once (K clarity 9) */
-    const api = { n: opt.from, z: z, obj: k, shadow: sh, y: TOP, lift: 0,   /* lift: stand higher, on top of the number sign (Unit 12) */
+    const api = { n: opt.from, z: z, obj: k, shadow: sh, y: TOP, lift: 0, dx: 0,   /* lift: stand higher, on top of the number sign (Unit 12); dx: stand a little to the side (Unit 13 race: two boys on one stone) */
       pose(p) { cur = p; (cache[p] = cache[p] || new Promise(res => loader.load('art/' + who + '-' + p + '.png', t => { t.colorSpace = THREE.SRGBColorSpace; res(t); }, undefined, () => res(null)))).then(t => {
         if (cur !== p) return; if (!t) { if (p !== 'idle') api.pose('idle'); return; } card.material.map = t; card.material.visible = true; card.material.needsUpdate = true; card.scale.set(H * t.image.width / t.image.height, H, 1); card.position.y = H / 2; }); },
-      place(n) { api.n = n; k.position.set(X(n, opt.from), TOP + api.lift, z); sh.position.set(k.position.x, 0.33, z); },
+      place(n) { api.n = n; k.position.set(X(n, opt.from) + api.dx, TOP + api.lift, z); sh.position.set(k.position.x, 0.33, z); },
       show(on) { k.visible = sh.visible = on; },
       /* hop one stone at a time; onStep(n) runs as he lands (say the number there) */
       async hop(to, onStep) { const dir = to > api.n ? 1 : -1;
-        while (api.n !== to) { const a = api.n, b = a + dir, x0 = X(a, opt.from), x1 = X(b, opt.from), dur = T(380), t0 = performance.now();
+        while (api.n !== to) { const a = api.n, b = a + dir, x0 = X(a, opt.from) + api.dx, x1 = X(b, opt.from) + api.dx, dur = T(380), t0 = performance.now();
           await new Promise(res => { (function f() { const t = Math.min(1, (performance.now() - t0) / dur), e = ease(t);
             k.position.x = x0 + (x1 - x0) * e; k.position.y = TOP + api.lift + Math.sin(Math.PI * t) * 0.75; k.scale.set(1 + (t > .9 ? .08 : 0), 1 - (t > .9 ? .08 : 0), 1); sh.position.x = k.position.x; sh.scale.setScalar(1 - Math.sin(Math.PI * t) * .35);
             if (t < 1) requestAnimationFrame(f); else { k.scale.set(1, 1, 1); res(); } })(); });
