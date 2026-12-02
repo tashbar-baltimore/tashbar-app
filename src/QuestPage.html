@@ -2049,7 +2049,7 @@ function overlay(inner){ if(A.play) A.play.shownAt=Date.now()+600; inner=inner.r
 function vPlay(){
 const p=A.play, it=p.items[p.i], c=p.c, locked=p.fb&&(p.fb.ok||it.phase==='check'), cooling=!!(p.cool&&Date.now()<p.cool);
 const groups=p.kind==='boss'?[['check','Boss']]:[['teach','Learn'],['practice','Practice'],['check','On your own']];
-let trail='<div class="trail">'+groups.map(([ph,lab])=>{ const idx=p.items.map((x,k)=>x.phase===ph?k:-1).filter(k=>k>=0); if(!idx.length) return '';
+let trail=p.kind==='boss'?'':'<div class="trail">'+groups.map(([ph,lab])=>{ const idx=p.items.map((x,k)=>x.phase===ph?k:-1).filter(k=>k>=0); if(!idx.length) return '';
 return `<div class="seg ${it.phase===ph?'cur':''}"><span class="sl">${lab}</span><div class="pips">${idx.map(k=>`<i class="pip ${k<p.i||(k===p.i&&locked)?(p.results[k]&&p.results[k].ok?'ok':'miss'):k===p.i?'cur':''}"></i>`).join('')}</div></div>`; }).join('')+'</div>';
 let boss='';
 if(p.kind==='boss'){ const right=p.results.filter(r=>r&&r.ok).length; boss=`<div class="bossname" id="bossn"><span class="bf">${WORLD[c].bf}</span>${WORLD[c].boss}</div><div class="bosshp" aria-label="Boss strength">${p.items.map((x,k)=>`<i class="${k<right?'gone':''}"></i>`).join('')}</div>`; }
