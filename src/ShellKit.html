@@ -324,8 +324,11 @@ css();
  const wake=()=>{ clearTimeout(t); const d=b(); if(d&&d.classList.contains('shk-calm')) d.classList.remove('shk-calm'); t=setTimeout(()=>{ const e=b(); if(e&&e.classList.contains('shk-on')) e.classList.add('shk-calm'); },8000); };
  ['pointerdown','pointermove','keydown','touchstart','wheel','scroll'].forEach(k=>document.addEventListener(k,wake,{capture:true,passive:true})); wake(); })();
 /* Who he is: grade from his own map (the same rule ClassMode uses); the shell is for grade 2 and up, never under a K-1 game. */
-function grade(){ try{ const m=window.TL_MAP; if(m&&typeof A!=='undefined'&&A.st&&String(m.sid||'')===String(A.st.id)) return m.grade; }catch(e){} return null; }
-function on(){ const g=grade(); return g!=null&&g!==''&&Number(g)>=2&&!document.body.classList.contains('k1-home'); }
+function grade(){ try{ const m=window.TL_MAP; if(m&&typeof A!=='undefined'&&A.st&&String(m.sid||'')===String(A.st.id)) return m.grade;
+  const k=window.K1O; if(k&&A.st&&k.sid===A.st.id&&k.grade!=null) return k.grade; }catch(e){} return null; }
+/* the new shell is his home for grade 2 and up, AND while his grade is not known yet (no map yet, a new boy): the old hub page is deleted
+   (2026-12-02), so a boy must never see an empty page. Kindergarten and Grade 1 (K1Only sets body.k1-home) keep their game path. */
+function on(){ let st=null; try{ st=typeof A!=='undefined'&&A.st; }catch(e){} if(!st||document.body.classList.contains('k1-home')) return false; const g=grade(); return g==null||g===''||!isFinite(Number(g))||Number(g)>=2; }
 const young=()=>!!(window.TLK&&TLK.young(grade()));
 function money(){ try{ return '$'+(Number(A.st&&A.st.balance)||0).toFixed(2); }catch(e){ return '$0.00'; } }
 /* Server calls go through the page's own run(): the same calls, the same token. */
