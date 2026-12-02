@@ -35,9 +35,9 @@ export function mount(host, opt) {
   /* the station: soft grass, a painted country station all around (order N14; the garden until it comes), a stone platform, the track */
   const grassM = new THREE.MeshStandardMaterial({ color: '#B9D39A', roughness: 0.95 }); tex(['garden-ground.jpg'], t => { grassM.map = rep(t, 14, 14); grassM.color.set('#FFFFFF'); grassM.needsUpdate = true; });
   const grass = new THREE.Mesh(new THREE.PlaneGeometry(140, 140), grassM); grass.rotation.x = -Math.PI / 2; grass.position.y = -0.02; grass.receiveShadow = true; scene.add(grass);
-  if (!FAST) tex(['station-panorama.jpg', 'garden-panorama.jpg'], t => { t.wrapS = THREE.MirroredRepeatWrapping; t.repeat.x = -2; t.offset.x = 1; const R = 26, span = 2.8, H = R * span / 2 * t.image.height / t.image.width;
+  if (!FAST) tex(['station-panorama.jpg', 'garden-panorama.jpg'], t => { t.wrapS = THREE.RepeatWrapping; t.repeat.x = -1; t.offset.x = 1;   /* once, the right way round: the open hill in the middle */ const R = 26, span = 2.8, H = R * span / 2 * t.image.height / t.image.width;
     const back = new THREE.Mesh(new THREE.CylinderGeometry(R, R, H, 96, 1, true, Math.PI - span / 2, span), new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide, color: '#F2F2F2' }));
-    back.position.set(0, H * 0.4 - 1.2, 16); scene.add(back); });
+    back.position.set(0, H * 0.23, 16); scene.add(back); });   /* the painted platform and track (the bottom quarter) sink below the ground: only one track shows, ours */
   const stoneM = new THREE.MeshStandardMaterial({ color: '#D9D4CC', roughness: 0.9 }); tex(['platform-stone.jpg', 'stone-top.jpg'], t => { stoneM.map = rep(t, 16, 2); stoneM.color.set('#FFFFFF'); stoneM.needsUpdate = true; });
   const platform = new THREE.Mesh(new THREE.BoxGeometry(60, 0.3, 2.4), stoneM); platform.position.set(0, 0.15, -2.4); platform.receiveShadow = true; scene.add(platform);
   const railM = new THREE.MeshStandardMaterial({ color: '#8B8F96', roughness: 0.4, metalness: 0.6 }), sleeperM = new THREE.MeshStandardMaterial({ color: '#8A6A4C', roughness: 0.9 });
