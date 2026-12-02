@@ -12,7 +12,7 @@
      the frame may not leave for another site or open a new window; TL_TORAHGAMES_OFF = true hides it).
    - WORKSHOP (place 'workshop', no door of its own): Block Builders (door 'blockbuilders', Math level 2-4 or TEST- boys) and the Chumash & Timeline Lab
      (door 'chumashlab', grade 3 and up or TEST- boys). Both workbooks keep their own engines (BBX, CLAB).
-   - The Arena and the Pavilion open only when his work is done ("Opens when your work is done"), as the Arcade does today. The Daily Mix stays open.
+   - The Arena and the Pavilion are open all day: everything is learning, nothing is a reward (school 2026-12-02).
    Buttons only from the kit (window.TLK). Grade 2 and up only (SHK.on()). Timers run only while a game is being played; nothing is drawn by script at rest. */
 (function(){
 if(!window.SHK||window.SHC) return;
@@ -30,18 +30,8 @@ const me=()=>(typeof A!=='undefined'&&A&&A.st)||{};
 const first=()=>String(me().name||'').split(' ')[0]||'You';
 const save=()=>{ try{ if(typeof saveStudent==='function'&&A.st) saveStudent(A.st); }catch(e){} };
 
-/* ================= when the games open: his work for today is done (the same rule as the Arcade) ================= */
-function day(at){ const d=new Date(Number(at)||Date.now()); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
-function workDone(){
- try{ if(typeof K.workDone==='function') return !!K.workDone(); }catch(e){}
- try{ if(typeof window.tlDailyPlan==='function'){ const dp=window.tlDailyPlan([]); if(dp) return !!dp.open; } }catch(e){}
- if(!window.TL_MAP) return true;
- const t=day(), sk=me().skills||{}; return Object.keys(sk).filter(id=>sk[id]&&sk[id].m&&day(sk[id].at)===t).length>=3; }
-function left(){ try{ if(typeof window.tlDailyPlan==='function'){ const dp=window.tlDailyPlan([]); if(dp) return {n:dp.left,list:true}; } }catch(e){}
- const t=day(), sk=me().skills||{}; return {n:Math.max(1,3-Object.keys(sk).filter(id=>sk[id]&&sk[id].m&&day(sk[id].at)===t).length),list:false}; }
-function lockedH(extra){ const l=left();
- return card(`<div class="cy-lock">${K.has('ycb-ic-lock')?K.img('ycb-ic-lock','cy-lockic'):'<span class="cy-lockic" aria-hidden="true">🔒</span>'}<div><h2>Opens when your work is done</h2><p>${l.list?`Finish ${l.n} more thing${l.n===1?'':'s'} on today's list, then come back to play.`:`Clear ${l.n} more round${l.n===1?'':'s'} of your work, then come back to play.`}</p>${P('lock','Locked')}</div></div><div class="cy-row">${M('Go to my work','data-cy="towork"')}</div>`,'cy-glow')+(extra||''); }
-function toWork(id){ K.close(id,'home'); }   /* his work is on the home */
+/* EVERYTHING IS LEARNING (school 2026-12-02: "there are no arcade games anywhere. evrything is educational"): the Arena and the Pavilion
+   are open all day, never a reward locked behind his list. */
 
 /* ================= one page per place; its inner screens redraw it (the round Back appears only on an inner screen) ================= */
 const PG={};
@@ -113,8 +103,8 @@ const C=(fn,...a)=>{ const g=R.gen; return K.call(fn,...a).then(v=>g===R.gen?v:n
 function loadStats(){ C('arMyStats').then(s=>{ R.stats=s; if(R.v==='home') aDraw(); }).catch(()=>{}); }
 function cfLoad(){ C('arCfList').then(x=>{ R.cfl=x; if(R.v==='home') aDraw(); }).catch(()=>{}); }
 const ADEF={scene:'ycw-c-arena',title:'Chavrusa Arena',onBack:()=>aAct('home'),onClose:()=>{ stopAll(); R.gen++; R.m=null; R.g=null; }};
-function aOpen(){ if(!K.on()) return; ADEF.icon=icon('ycw-ic-arena','ycb-ic-duels'); if(!workDone()){ R.v='locked'; view('arena',ADEF,false,lockedH()); return; } reset(); aDraw(); loadStats(); cfLoad(); try{ if(LX('enter')) return; SND.tap&&SND.tap(); }catch(e){} }
-function aDraw(){ if(R.v==='locked') return; const v=R.v, inner=['home','play','count'].indexOf(v)<0;
+function aOpen(){ if(!K.on()) return; ADEF.icon=icon('ycw-ic-arena','ycb-ic-duels'); reset(); aDraw(); loadStats(); cfLoad(); try{ if(LX('enter')) return; SND.tap&&SND.tap(); }catch(e){} }
+function aDraw(){ const v=R.v, inner=['home','play','count'].indexOf(v)<0;
  const H={home:homeH,subj:subjH,topic:topicH,wait:waitH,join:joinH,count:countH,play:playH,waitEnd:waitEndH,done:doneH,pp:ppH,class:classH,cf:cfH,cfdone:cfDoneH}[v]||homeH;
  const keep=(v==='topic'||v==='done'||v==='play')&&R.lastV===v; R.lastV=v;
  if(!document.getElementById('shk-arena')&&R.started) return; R.started=true;
@@ -256,7 +246,7 @@ function themEv(){ try{ const m=R.m; if(!m||!m.them||(R.v!=='play'&&R.v!=='waitE
  R.lead=lead; }catch(e){} }
 function cheersIn(Lc){ (Lc||[]).forEach(c=>{ if(R.seenCh[c.id]) return; R.seenCh[c.id]=1; if(Date.now()+(R.off||0)-c.t>15000) return; const X=CHEERS[c.k]; if(!X) return; banner('arena',X[0]+' '+c.from+': '+X[1],'ok'); FX.them(); }); }
 function aAct(a,b){ R.err='';
- if(a==='towork') return toWork('arena');
+
  if(a==='home'){ stopAll(); R.cf=null; R.g=null; R.m=null; R.pp=null; R.v='home'; aDraw(); loadStats(); cfLoad(); return; }
  if(a==='new'){ R.mode='live'; R.v='subj'; return aDraw(); }
  if(a==='ppnew'){ R.mode='pp'; R.pp={step:'names',n:[first()==='You'?'Player 1':first(),'']}; R.v='pp'; return aDraw(); }
@@ -320,7 +310,7 @@ function kqOk(){ return typeof window.tlKinderKriyah==='function'; }
 function gOpen(){ if(!K.on()) return; GDEF.icon=icon('ycw-ic-games','ycw-ic-detective'); G.v='menu'; gDraw(); }
 function gDraw(){ const back=G.v!=='menu'; view('games',GDEF,back,`<div class="cy-wrap cy-pav">${G.v==='menu'?menuH():G.v==='tg'?tgH():mdH()}</div>`,G.v==='md'&&G.keep); G.keep=false; }
 function mixTile(){ const d=mixDue(); if(!d.length) return ''; return tile('🔀','Daily Mix',d.length+' skill'+(d.length===1?'':'s')+' you already know: keep them strong','data-cy="mix"',P('now','Today'));}
-function menuH(){ if(!workDone()){ const mx=mixTile(); return lockedH(mx?`<div class="shk-tiles cy-menu">${mx}</div>`:''); }
+function menuH(){
  const best=mdBest();
  return card(`<div class="cy-hero"><div class="cy-medal" aria-hidden="true">🎪</div><div class="cy-grow"><h2>Play and learn</h2><p>Every right answer still counts.</p></div></div>`,'cy-glow')
   +`<div class="shk-tiles cy-menu">${mdOk()?tile(icon('ycw-ic-detective','🕵️'),'Mistake Detective','Spot it. Fix it. Prove it. 6 cases from your lessons.','data-cy="md"',best?P('rank','Your best: ⭐ '+best):''):''}${kqOk()?tile(icon('ycw-ic-kodesh','📜'),'Kodesh Quest','Games at every Kodesh level: letters, brachos, pesukim, the parsha and more','data-cy="kq"',P('subj','Kodesh')):''}${tgOk()?tile('🎮','Torah Games','Chumash, Gemara, nekudos and more from TorahGames.org','data-cy="tg"',P('subj','Kodesh')):''}${mixTile()}${typeof window.tlJokeBook==='function'?tile('😂','My Joke Book','Every joke you cracked after a lesson','data-cy="jokes"'):''}</div>`
@@ -384,7 +374,7 @@ function mdAns(k,b){ const D=G.md, c=D.list[D.i], A1=D.ans; if(A1[k]!=null) retu
  const last=(k==='s3'); if(!last){ if((k==='s1'&&A1.s1===c.trap)||(k==='s2'&&norm(c.fix[A1.s2])===norm(c.right))) FX.ding(); else FX.buzz(); }
  G.keep=true; gDraw(); try{ const el=document.getElementById('shk-games'); el.scrollTo({top:el.scrollHeight,behavior:RM()?'auto':'smooth'}); }catch(e){} }
 function gAct(a,b){
- if(a==='towork') return toWork('games');
+
  if(a==='menu'){ G.v='menu'; return gDraw(); }
  if(a==='md'||a==='mdgo'){ if(a==='md'||!G.md||G.md.step==='end') return mdStart(); G.md.step=1; return gDraw(); }
  if(a==='mdnext'){ const D=G.md; D.i++; D.ans={}; if(D.i>=D.list.length){ D.step='end'; const b0=mdBest(); D.newBest=D.pts>b0&&b0>0; if(D.pts>b0){ try{ localStorage.setItem(bestKey(),String(D.pts)); }catch(e){} } FX.fan(); confetti('games',50); if(D.newBest) setTimeout(()=>LX('best'),900); } return gDraw(); }
@@ -410,9 +400,9 @@ function wAct(a){ if(a==='bb'){ K.closeAll(); try{ BBX.openBook(); }catch(e){ co
 
 /* ================= the places (docs/SHELL-CONTRACT.md) ================= */
 K.place({id:'arena',name:'Chavrusa Arena',world:'c',icon:icon('ycw-ic-arena','ycb-ic-duels'),scene:'ycw-c-arena',door:'arena',order:60,
- sub:()=>workDone()?'Duel a chavrusa in any subject':'Opens when your work is done', pill:()=>workDone()?(R.stats?P('rank',title(R.stats.pts).t[1]+' · '+R.stats.pts+' points'):''):P('lock','Locked'), show:()=>K.on(), open:aOpen});
+ sub:()=>'Duel a chavrusa in any subject', pill:()=>R.stats?P('rank',title(R.stats.pts).t[1]+' · '+R.stats.pts+' points'):'', show:()=>K.on(), open:aOpen});
 K.place({id:'games',name:'Game Pavilion',world:'c',icon:icon('ycw-ic-games','ycw-ic-detective'),scene:'ycw-c-pavilion',door:'games',order:61,
- sub:()=>workDone()?'Mistake Detective, Kodesh Quest and Torah Games':'Opens when your work is done', pill:()=>workDone()?'':P('lock','Locked'), show:()=>K.on()&&(mdOk()||kqOk()), open:gOpen});
+ sub:()=>'Mistake Detective, Kodesh Quest and Torah Games', show:()=>K.on()&&(mdOk()||kqOk()), open:gOpen});
 K.place({id:'workshop',name:'The Workshop',world:'c',icon:icon('ycw-ic-blocks','🛠️'),scene:'ycw-c-workshop',order:62,
  sub:()=>[bbOk()?'Block Builders':'',clOk()?'Chumash Lab':''].filter(Boolean).join(' and '), show:()=>K.on()&&(bbOk()||clOk()), open:wOpen});
 
@@ -505,6 +495,6 @@ document.addEventListener('keydown',e=>{ const open=K.open, top=open[open.length
 @keyframes cy-fall{to{transform:translate3d(0,105vh,0) rotate(540deg)}}
 @media (max-width:600px){.cy-menu,.cy-tg{grid-template-columns:1fr 1fr}.cy-hero{gap:12px}.cy-medal{width:60px;height:60px;font-size:34px}.cy-code b{width:52px;height:66px;font-size:36px}.cy-sc{font-size:36px}.cy-board{gap:6px}.cy-pod{padding:12px 6px}.cy-vs{font-size:20px}.cy-count b{font-size:84px}.cy-pw{grid-template-columns:1fr}.cy-pwi{grid-template-columns:auto auto 1fr;justify-items:start;align-items:center;text-align:left}.cy-banner{font-size:18px;bottom:20px}}
 @media (prefers-reduced-motion:reduce){.cy-medal,.cy-crown,.cy-pop,.cy-stampgo,.cy-banner{animation:none!important}.cy-bar i,.cy-fuse i{transition:none}}`; document.head.appendChild(s); })();
-window.SHC={workDone,arena:R,md:G,bbOk,clOk,build,skillsBy};
+window.SHC={arena:R,md:G,bbOk,clOk,build,skillsBy};
 })();
 </script>
