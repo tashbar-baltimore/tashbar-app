@@ -7,6 +7,11 @@
    Restores the page afterwards. */
 module.exports.page = async function (pg) {
   const fails = [], oks = [];
+  /* every shell file's styling has its own name (2026-12-02: ShProfile and ShPlaces both used "shp-css", so whichever page opened second had no styling at all) */
+  { const fs = require('fs'), seen = {};
+    fs.readdirSync('src').filter(f => /^(Sh[A-Za-z]*|ShellKit|ChumashPage|Portal[A-Za-z]*)\.html$/.test(f)).forEach(f => { const t = fs.readFileSync('src/' + f, 'utf8'), re = /s\.id='([a-z0-9-]+-css)'/g; let m; const mine = new Set();
+      while ((m = re.exec(t))) mine.add(m[1]); mine.forEach(id => { (seen[id] = seen[id] || []).push(f); }); });
+    Object.keys(seen).filter(id => seen[id].length > 1).forEach(id => fails.push('new shell kit: two files use the same styling name "' + id + '" (' + seen[id].join(', ') + '): whichever page opens second has no styling')); }
   const o = await pg.evaluate(async () => {
     const sleep = ms => new Promise(r => setTimeout(r, ms)), o = {};
     const K = window.SHK; o.kit = !!K; if (!K) return o;

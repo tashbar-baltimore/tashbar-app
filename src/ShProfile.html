@@ -59,7 +59,7 @@ const pill=(k,t)=>Q().pill(k,t), box=(k,l,v)=>Q().box(k,l,String(v));
 const sec=(t,extra)=>`<h2 class="shp-h">${t}${extra?' '+extra:''}</h2>`;
 const card=(h,cls)=>`<div class="shk-card shp-card${cls?' '+cls:''}">${h}</div>`;
 const tileB=(ic,ti,sub,attrs,extra)=>`<button type="button" class="tlk tlk-tile shk-tile shp-tile" ${attrs}><span class="shp-in">${K.ic(ic)}<b>${esc(ti)}</b>${sub?`<small>${esc(sub)}</small>`:''}${extra||''}</span></button>`;
-function css(){ if(document.getElementById('shp-css')) return; const s=document.createElement('style'); s.id='shp-css'; s.textContent=`
+function css(){ if(document.getElementById('shpr-css')) return; const s=document.createElement('style'); s.id='shpr-css';   /* its own name: ShPlaces uses shp-css (the two once shared one, so whichever page opened second had no styling) */ s.textContent=`
 .shp-cols{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
 .shp-me{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:10px;text-align:center;position:sticky;top:76px}
 .shp-big{width:124px;height:124px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#FFFDF5,#FFE8A8 70%,#F4C95D);box-shadow:0 0 0 6px rgba(255,255,255,.9),0 0 0 9px #E9C46A,0 16px 34px rgba(120,80,10,.25);animation:shp-glow 5s ease-in-out infinite alternate}
@@ -70,7 +70,7 @@ function css(){ if(document.getElementById('shp-css')) return; const s=document.
 .shp-how{display:grid;gap:10px}.shp-how>div{display:flex;gap:12px;align-items:flex-start}.shp-how span{font-size:26px;width:36px;text-align:center}.shp-how p{margin:0;font-size:17px}
 .shp-set{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;min-width:0;box-sizing:border-box;justify-content:space-between;padding:6px 0;border-top:1px solid rgba(30,27,75,.08)}.shp-set>.tlk{margin-left:auto;max-width:100%}   /* 2026-11-30: the buttons wrap inside the card (they spilled into the next column at 1366) */
 .shp-set>span:first-child{font-weight:800}
-.shp-sets{min-width:min(420px,80vw)}#shk-profile .shp-cols{padding-bottom:170px}@media (max-width:600px){#shk-profile .shp-cols{padding-bottom:240px}body:not(#shk-z) #shk-profile .shk-ledge .shk-ltags{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px 2px!important}#shk-profile .shk-ledge .shk-tlab{font-size:12px;overflow-wrap:normal!important;word-break:normal!important}}.shp-sets .shp-set{font-size:18px;padding:12px 2px}.shp-sets .shp-set>span:first-child{flex:1 1 auto}
+.shp-sets{min-width:min(420px,80vw)}#shk-profile .shp-cols{padding-bottom:170px}@media (max-width:600px){#shk-profile .shp-cols{padding-bottom:240px}body:not(#shk-z) #shk-profile .shk-ledge .shk-ltags{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px 0!important}body:not(#shk-z) #shk-profile .shk-ledge .tlk.tlk-tile.shk-tag{width:100%!important;max-width:none!important;flex:none!important;padding-left:0!important;padding-right:0!important}#shk-profile .shk-ledge .shk-tlab{font-size:11px!important;overflow-wrap:normal!important;word-break:normal!important}}.shp-sets .shp-set{font-size:18px;padding:12px 2px}.shp-sets .shp-set>span:first-child{flex:1 1 auto}
 .shp-main{display:grid;gap:14px;min-width:0}
 .shp-h{margin:4px 2px 0;font-size:20px;font-weight:900;display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:#1E1B4B;text-shadow:0 1px 0 rgba(255,255,255,.8)}
 .shk-body>.shp-card,.shk-body>.shp-tiles,.shk-body>.shp-nodes,.shk-body>.shp-hand,.shk-body>.shp-stamps,.shk-body>.shp-shelves{margin-bottom:14px}
