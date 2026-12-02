@@ -37,7 +37,8 @@
     try { sessionStorage.setItem('keser-site-entered', '1'); } catch (e) {}
     root.classList.remove('ent-lock'); ent.classList.add('gone'); document.body.classList.add('site-in');
     setTimeout(function () { cancelAnimationFrame(raf); ent.remove(); }, 1000);
-    var h = document.querySelector('.hero h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+    dispatchEvent(new Event('keser:entered'));
+    var h = document.querySelector('.hall-title h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
   }
   function open() {
     if (going) return; going = true;

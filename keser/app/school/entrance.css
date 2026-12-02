@@ -105,4 +105,4 @@ html.ent-lock, html.ent-lock body{ overflow:hidden; }
   .ent-lamp::before,.ent-lamp::after,.ent-way::after,.ent-transom img,.ent-go .k-btn{ animation:none; }
   .site-in .hero > *,.site-in .doors .door{ animation:none; }
 }
-.hero h1:focus{ outline:none; }
+.hall-title h1:focus{ outline:none; }
