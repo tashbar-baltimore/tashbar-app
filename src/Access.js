@@ -333,7 +333,7 @@ function acSelfTest() { return { schools: acSchools_().length, parents: acParent
    server call (save, money, progress) is answered on the page itself and never sent. Staff only (cpLoad checks the session). ---------- */
 function cpPrelude_() {
   return '<script>(function(){ try{ var g=window.google&&google.script; if(!g) return; var real=g.run;' +
-    ' var ALLOW={msQuestTools:1,msQuestToolsGet:1,msQuestToolsParts:1,msAppUrl:1,cpLoad:1,hubData:1,hubSaveCatalog:1,cgSync:1,cgReview:1};' +
+    ' var ALLOW={msQuestTools:1,msQuestToolsGet:1,msQuestToolsParts:1,msAppUrl:1,cpLoad:1,hubData:1,hubSaveCatalog:1,cgSync:1,cgReview:1,gcPreview:1};' +
     ' function mk(){ var s=null,f=null,u=null,p=new Proxy({}, {get:function(t,k){' +
     '  if(k==="withSuccessHandler") return function(fn){ s=fn; return p; }; if(k==="withFailureHandler") return function(fn){ f=fn; return p; }; if(k==="withUserObject") return function(o){ u=o; return p; };' +
     '  if(ALLOW[k]) return function(){ var r=real; if(s) r=r.withSuccessHandler(s); if(f) r=r.withFailureHandler(f); if(u!==null) r=r.withUserObject(u); return r[k].apply(r,arguments); };' +
@@ -343,7 +343,8 @@ function cpPrelude_() {
 }
 function cpPage_() {
   var page = HtmlService.createHtmlOutputFromFile('QuestPage').getContent(), add = '';
-  try { add = HtmlService.createHtmlOutputFromFile('CurriculumPreview').getContent(); } catch (e) {}
+  try { add = HtmlService.createHtmlOutputFromFile('UiKit').getContent(); } catch (e) {}   /* the button system (window.TLK), as on the boy's page (sgQuest_): the games and the lessons the preview plays draw their buttons with it */
+  try { add += HtmlService.createHtmlOutputFromFile('CurriculumPreview').getContent(); } catch (e) {}
   try { add += HtmlService.createHtmlOutputFromFile('CurriculumGuide').getContent(); } catch (e) {}   /* v243 takeover2: Curriculum Guide overview, coverage, What's new, review status (server: CurriculumReview.js) */
   try { add += HtmlService.createHtmlOutputFromFile('CgIntent').getContent(); } catch (e) {}   /* v349 cloud builder 1: esti1@ TL_CG_INTENT1+2, staff-only TL_INTENT + TL_METHOD data for the Curriculum Guide */
   try { add += HtmlService.createHtmlOutputFromFile('PreviewKid').getContent(); } catch (e) {}

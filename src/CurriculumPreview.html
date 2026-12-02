@@ -250,7 +250,9 @@
   try{ A.overlay=null; A.play=null; A.view='hub'; render(); }catch(e){}
   document.getElementById('cpBack').style.display='none'; document.getElementById('cp').style.display='flex';
   if(C.fromHub){ C.fromHub=false; var hb=document.getElementById('hub'); if(hb) hb.style.display='flex'; } }
- window.TL_CP={ kid:kid, flip:function(id){ flip(id); }, asKid:asKid, staff:staff, list:function(){ var hb=document.getElementById('hub'); if(hb) hb.style.display='none'; } };   /* used by the Tashbar Hub (StaffHub.html) */
+ function game(id){   /* a practice game (TLGAME, src/GameCoreUI.html) as a made-up boy: every level and chapter test open, nothing saved, no money (2026-12-02: "unlock all the features ... so that I can go in there, I can play") */
+  try{ asKid(); if(!(window.TLGAME&&TLGAME.open(id,{from:'preview',preview:C.token,grade:5,onClose:function(){ staff(); }}))){ alert('Could not open that game.'); staff(); } }catch(e){ alert('Could not open that game: '+e.message); staff(); } }
+ window.TL_CP={ kid:kid, game:game, flip:function(id){ flip(id); }, asKid:asKid, staff:staff, list:function(){ var hb=document.getElementById('hub'); if(hb) hb.style.display='none'; } };   /* used by the Tashbar Hub (StaffHub.html) */
  document.getElementById('cpBack').onclick=staff;
  document.getElementById('cpNav').onclick=function(){ document.getElementById('cpN').classList.toggle('open'); };
  document.getElementById('cpStaff').onclick=function(){ var go=function(u){ window.open(u+'?sg=1','_top'); }; if(C.url) go(C.url); else call('msAppUrl').then(go); };
