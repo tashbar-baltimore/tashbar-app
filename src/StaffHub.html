@@ -261,11 +261,23 @@ body.hb-play #cpBack{display:none!important}
   var list=function(a){ return a.length?(a.length===1?nm(a[0]):'<ul>'+a.map(function(y){ return '<li>'+nm(y)+'</li>'; }).join('')+'</ul>'):'<span class="h-small">Nothing: this is where it starts or ends.</span>'; };
   var acts=[]; if(x.st!=='pl'){ acts.push(['▶','Try it as a boy','The whole lesson, exactly as he sees it. Nothing is saved.','data-kid']); acts.push(['🔍','See every screen','Screen by screen, with the answers.','data-fb']); }
   if(x.pk) acts.push(['🎮','Play its game','The game lesson that teaches this skill.','data-pk="'+x.pk+'" data-id']);
+  if(x.st!=='pl'&&window.TL_PORTAL&&TL_PORTAL.lessonPlan) acts.push(['🖨','Lesson plan','Teach steps, questions and answers, ready to print.','data-plan']);   /* Teachers › Prepare › Lesson plans: the plan lives with its lesson (PortalLessonPlan.html) */
+  if(x.st==='pl'&&sess()) acts.push(['📝','Ask for this lesson','It goes on your department’s To do list.','data-ask']);   /* Departments.js dpMine, DeptTodo.js dpTask */
   $('hbPn').innerHTML='<button class="h-x" data-x="1">Close ✕</button><div class="h-path">'+esc(pathOf(x))+' · step '+x.step+'</div><h2>'+esc(x.sk||x.n)+'</h2>'+(!x.sk?'<p class="h-note" style="margin:0">The skill for this step is not written in plain words yet.</p>':'')
-   +'<dl class="h-dl">'+(x.sk&&x.n!==x.sk?'<dt>Lesson name</dt><dd>“'+esc(x.n)+'”</dd>':'')+'<dt>Strand</dt><dd>'+esc(strand(x))+'</dd><dt>Builds on</dt><dd>'+list(pre)+'</dd><dt>Leads to</dt><dd>'+list(nxt)+'</dd><dt>Status</dt><dd><i class="h-dot" style="background:'+DOT[x.st]+'"></i>'+ST[x.st][0]+'<div class="h-small">'+ST[x.st][1]+'</div></dd><dt>Teacher Time</dt><dd>'+(x.tt?'Yes':'No')+'</dd><dt>Skill id</dt><dd class="h-small" style="font-weight:400">'+esc(x.id)+'</dd></dl>'
-   +(acts.length?'<div class="h-acts">'+acts.map(function(a){ return '<button class="h-act" '+a[3]+'="'+esc(x.id)+'"><i>'+a[0]+'</i><span><b>'+a[1]+'</b><small>'+a[2]+'</small></span></button>'; }).join('')+'</div>':'<p class="h-small">This skill is planned. Its lesson is not built yet.</p>');
+   +'<dl class="h-dl">'+(x.sk&&x.n!==x.sk?'<dt>Lesson name</dt><dd>“'+esc(x.n)+'”</dd>':'')+'<dt>Strand</dt><dd>'+esc(strand(x))+'</dd><dt>Builds on</dt><dd>'+list(pre)+'</dd><dt>Leads to</dt><dd>'+list(nxt)+'</dd><dt>Status</dt><dd><i class="h-dot" style="background:'+DOT[x.st]+'"></i>'+ST[x.st][0]+'<div class="h-small">'+ST[x.st][1]+'</div></dd><dt>Teacher Time</dt><dd>'+(x.tt?'Yes':'No')+'</dd><dt>Skill id</dt><dd class="h-small" style="font-weight:400">'+esc(x.id)+'</dd></dl><p class="h-note" id="hbAsk" style="margin:0" hidden></p>'
+   +(x.st==='pl'?'<p class="h-small">This skill is planned. Its lesson is not built yet.</p>':'')+(acts.length?'<div class="h-acts">'+acts.map(function(a){ return '<button class="h-act" '+a[3]+'="'+esc(x.id)+'"><i>'+a[0]+'</i><span><b>'+a[1]+'</b><small>'+a[2]+'</small></span></button>'; }).join('')+'</div>':'');
   $('hbDr').hidden=false; }
  function panelClose(){ var d=$('hbDr'); if(d) d.hidden=true; }
+ /* Lesson plans (was the classic course map): print a built lesson as a plan, or ask your department for a missing one */
+ function plan(id){ var x=H.ID[id]; if(!x) return; panelClose(); var sib=H.all.filter(function(y){ return homeOf(y)===homeOf(x)&&y.st!=='pl'; });
+  TL_PORTAL.lessonPlan(id,{path:pathOf(x),name:x.sk||x.n,list:sib.map(function(y){ return [y.id,y.sk||y.n,pathOf(y)]; })}); }
+ function ask(id,dept,btn){ var x=H.ID[id], n=$('hbAsk'), say=function(t){ if(n){ n.innerHTML=t; n.hidden=false; } }; if(!x) return; var t=sess().token; btn.disabled=true;
+  var send=function(d){ return call('dpTask',t,d.id,'add',{text:'Need a lesson: '+(x.sk||x.n)+' ('+x.id+'), '+pathOf(x)}).then(function(){ say('✓ Asked. It is on the '+esc(d.name)+' To do list.'); }); };
+  (dept?send({id:dept,name:btn.textContent}):call('dpMine',t).then(function(r){ var L=(r&&r.depts)||[];
+   if(!L.length){ btn.disabled=false; say('You are not in a department yet. Ask the Head of School to add you.'); return; }
+   if(L.length===1) return send(L[0]);
+   btn.disabled=false; say('Which department? '+L.map(function(d){ return '<button class="h-go" style="margin:4px 4px 0 0" data-askd="'+esc(d.id)+'" data-id="'+esc(id)+'">'+esc(d.name)+'</button>'; }).join('')); }))
+   .catch(function(e){ btn.disabled=false; say('Not sent: '+esc(e)); }); }
 
  /* ---------- opening lessons and games, as a made-up boy (the Curriculum Preview sandbox) ---------- */
  function resolve(p){ try{ return String(p).split('.').reduce(function(o,k){ return o==null?undefined:o[k]; },window); }catch(e){ return undefined; } }
@@ -284,11 +296,13 @@ body.hb-play #cpBack{display:none!important}
  /* ---------- clicks ---------- */
  document.addEventListener('click',function(e){ var hub=$('hub'); if(!hub||hub.style.display==='none'||!hub.contains(e.target)) return;
   if(e.target.id==='hbDr'){ panelClose(); return; }
-  var b=e.target.closest('[data-hm],[data-go],[data-kid],[data-fb],[data-open],[data-pk],[data-sk],[data-x],[data-jump]');
+  var b=e.target.closest('[data-hm],[data-go],[data-kid],[data-fb],[data-open],[data-pk],[data-sk],[data-x],[data-jump],[data-plan],[data-ask],[data-askd]');
   if(!b){ if(H.menu&&!e.target.closest('#hbMM')){ H.menu=null; nav(); } return; }
   e.preventDefault();
   if(b.hasAttribute('data-x')) return panelClose();
   if(b.hasAttribute('data-sk')) return panel(b.getAttribute('data-sk'));
+  if(b.hasAttribute('data-plan')){ plan(b.getAttribute('data-plan')); return; }
+  if(b.hasAttribute('data-ask')||b.hasAttribute('data-askd')){ ask(b.getAttribute('data-ask')||b.getAttribute('data-id'),b.getAttribute('data-askd'),b); return; }
   if(b.hasAttribute('data-jump')){ var el=$(b.getAttribute('data-jump')); if(el) el.scrollIntoView({behavior:'smooth'}); return; }
   if(b.hasAttribute('data-hm')){ var m=b.getAttribute('data-hm'); if(m==='review'){ go('review'); return; } H.menu=H.menu===m?null:m; nav(); return; }
   if(LITE&&(b.hasAttribute('data-kid')||b.hasAttribute('data-fb')||b.hasAttribute('data-pk')||b.hasAttribute('data-open'))){ panelClose();

@@ -4,10 +4,9 @@
          change one (name, shown as, phone, email, children, code on or off), a new code (shown once; the old one stops working);
        Administration › Staff › Who sees which boys (scope): each staff member's role, school and whether they see the whole school or only
          their classes (the Head of School always sees everything);
-       Administration › Schools › Move boys between schools (movesch, Head of School): pick boys, move them to a school; and the schools
-         themselves (rename, kind, add a school or family), which were the panel's Schools tab.
+       (Moving boys between schools and the schools themselves live on Administration › Schools, PortalSchools.html: one home.)
      docs/one-door/STAFF-FEATURES.md rows 64-67, 201-206. Server calls (existing, src/Access.js): acAdminLoad, acSaveParent, acParentNewCode,
-     acSaveStaffScope, acMoveStudents, acSaveSchool. No money here. No double slash in this file. -->
+     acSaveStaffScope. No money here. No double slash in this file. -->
 <style>
 #tp .ac2-card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 16px;margin:0 0 12px}
 #tp .ac2-card h3{font-size:17px;font-weight:800;margin:0 0 6px}
@@ -32,7 +31,7 @@
  var ROLE={head:'Head of School',admin:'School admin',rebbe:'Rebbe',teacher:'Teacher',office:'Office',canteen:'Canteen'};
  var KIND={school:'School',family:'Family',homeschool:'Homeschool',group:'Group'};
  function msg(e){ return String(e&&e.message||e).replace(/^Error:\s*/,''); }
- function on(){ return P.view==='parents'||P.view==='scope'||P.view==='movesch'; }
+ function on(){ return P.view==='parents'||P.view==='scope'; }
  function load(){ A.d=null; A.err=''; A.ed=null; A.code=''; A.sel=[]; K.render(); call('acAdminLoad',tok()).then(function(d){ A.d=d; if(on()) K.render(); }).catch(function(e){ A.err=msg(e); if(on()) K.render(); }); }
  function reload(then){ return call('acAdminLoad',tok()).then(function(d){ A.d=d; if(then) then(); K.render(); }); }
  function schoolName(id){ var s=((A.d&&A.d.schools)||[]).filter(function(x){ return x.id===id; })[0]; return s?s.name:id; }
@@ -73,18 +72,6 @@
     +'<button type="button" class="p-btn" data-pp="ssave" data-id="'+esc(x.id)+'">Save</button></div>'; }).join('')+'</div><p class="ac2-m">New staff codes are made in Administration › Staff › Staff accounts.</p>';
   return h; }); }
 
- /* ---------- Move boys between schools (and the schools themselves) ---------- */
- function moveHTML(){ return wrap('Administration › Schools','Move boys between schools','Pick boys and move them to a school. People in a school see only that school’s boys.',function(){
-  var d=A.d; if(!d.me.head) return '<div class="p-note">Only the Head of School moves boys between schools.</div>';
-  var q=A.q.toLowerCase(), list=d.students.filter(function(s){ return !q||s.name.toLowerCase().indexOf(q)>=0; });
-  var h='<div class="ac2-card"><h3>Move boys</h3><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px"><input class="p-in" id="asF" style="max-width:280px" value="'+esc(A.q)+'" placeholder="Find a boy…" autocomplete="off">'
-   +'<span>to</span><select class="p-in" id="asTo" style="width:auto">'+d.schools.filter(function(s){ return s.active!==false; }).map(function(s){ return '<option value="'+esc(s.id)+'">'+esc(s.name)+'</option>'; }).join('')+'</select>'
-   +'<button type="button" class="p-btn" data-pp="move"'+(A.sel.length&&!A.busy?'':' disabled')+'>Move '+(A.sel.length?A.sel.length+' boy'+(A.sel.length===1?'':'s'):'the picked boys')+'</button></div>'
-   +'<div class="p-boys" style="max-height:340px">'+list.slice(0,300).map(function(s){ var o=A.sel.indexOf(s.id)>=0; return '<button type="button" class="p-boy'+(o?' p-sel':'')+'" data-pp="mv" data-id="'+esc(s.id)+'">'+(o?'✓ ':'')+esc(s.name)+' <small>· '+esc(schoolName(s.school))+'</small></button>'; }).join('')+'</div></div>';
-  h+='<div class="ac2-card"><h3>Schools</h3><p class="ac2-m">A school can be a real school, a family or a homeschool group.</p>'+d.schools.map(function(s){ var n=d.students.filter(function(x){ return x.school===s.id; }).length;
-   return '<div class="ac2-line" data-sc="'+esc(s.id)+'"><input class="p-in ac2-n" style="flex:1 1 200px" value="'+esc(s.name)+'" aria-label="Name"><select class="p-in ac2-k" aria-label="Kind">'+d.kinds.map(function(k){ return '<option value="'+k+'"'+(s.kind===k?' selected':'')+'>'+(KIND[k]||k)+'</option>'; }).join('')+'</select><span class="ac2-m">'+n+' boys</span><button type="button" class="p-btn p-light" data-pp="scsave" data-id="'+esc(s.id)+'">Save</button></div>'; }).join('')
-   +'<div class="ac2-line"><input class="p-in" id="aNs" style="flex:1 1 200px" placeholder="For example: The Levy family" aria-label="New school or family"><select class="p-in" id="aNk" aria-label="Kind">'+d.kinds.map(function(k){ return '<option value="'+k+'">'+(KIND[k]||k)+'</option>'; }).join('')+'</select><button type="button" class="p-btn" data-pp="scadd">Add</button></div></div>';
-  return h; }); }
 
  function keepP(){ var E=A.ed; if(!E) return; var v=function(id){ var x=document.getElementById(id); return x?x.value:''; }; E.name=v('apN'); E.title=v('apT'); E.phone=v('apP'); E.email=v('apE'); var a=document.getElementById('apA'); if(a) E.active=a.checked; }
  function click(d,b){ var t=tok(), fail=function(e){ A.busy=false; toast(msg(e)); K.render(); };
@@ -98,15 +85,10 @@
   if(d.pp==='pcode'){ if(b.dataset.sure!=='1'){ b.dataset.sure='1'; b.textContent='Tap again: the old code stops working'; return; }
    call('acParentNewCode',t,d.id).then(function(r){ A.code=(r&&r.code)||''; K.render(); var m=document.getElementById('tpM'); if(m) m.scrollTop=0; }).catch(fail); return; }
   if(d.pp==='ssave'){ var row=b.closest('[data-st]'); call('acSaveStaffScope',t,d.id,row.querySelector('.ac2-s').value,row.querySelector('.ac2-m2').value,row.querySelector('.ac2-r').value).then(function(){ toast('Saved.'); reload(); }).catch(fail); return; }
-  if(d.pp==='mv'){ var j=A.sel.indexOf(d.id); if(j<0) A.sel.push(d.id); else A.sel.splice(j,1); K.render(); return; }
-  if(d.pp==='move'&&A.sel.length){ var to=(document.getElementById('asTo')||{}).value, n=A.sel.length; A.busy=true; K.render();
-   call('acMoveStudents',t,A.sel.slice(),to).then(function(){ A.busy=false; return reload(function(){ A.sel=[]; toast('Moved '+n+' boy'+(n===1?'':'s')+' to '+schoolName(to)+'.'); }); }).catch(fail); return; }
-  if(d.pp==='scsave'){ var r2=b.closest('[data-sc]'); call('acSaveSchool',t,{id:d.id,name:r2.querySelector('.ac2-n').value,kind:r2.querySelector('.ac2-k').value}).then(function(){ toast('Saved.'); reload(); }).catch(fail); return; }
-  if(d.pp==='scadd'){ call('acSaveSchool',t,{name:(document.getElementById('aNs')||{}).value||'',kind:(document.getElementById('aNk')||{}).value||'school'}).then(function(){ toast('Added.'); reload(); }).catch(fail); return; } }
+ }
  function input(e){ var id=e.target&&e.target.id; if(id!=='apF'&&id!=='asF') return; if(id==='apF'){ keepP(); A.kq=e.target.value; } else A.q=e.target.value;
   clearTimeout(A.qt); A.qt=setTimeout(function(){ K.render(); var x=document.getElementById(id); if(x){ x.focus(); x.setSelectionRange(x.value.length,x.value.length); } },200); }
  TL_PORTAL.add('parents',{ load:load, html:parentsHTML, click:click, input:input });
  TL_PORTAL.add('scope',{ load:load, html:scopeHTML, click:click, input:input });
- TL_PORTAL.add('movesch',{ load:function(){ A.q=''; load(); }, html:moveHTML, click:click, input:input });
 })();
 </script>

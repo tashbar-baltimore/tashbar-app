@@ -1,0 +1,238 @@
+<!-- PortalSchools.html (ONE DOOR, HoS approval 2026-12-01, docs/ONE-DOOR.md): Administration › Schools › Schools, families and pods, in the staff portal.
+     ONE page for what the classic screen had in two places: the Schools & Families screen (SchoolBuilderPage.html) and the Students and
+     Schools tabs of Access (StaffAccess.html). docs/one-door/STAFF-FEATURES.md rows 67, 205, 206.
+     - Every school, family, homeschool pod and group, with its boys, parents and staff counts. Open one: its boys (each name opens his page)
+       and its parents (each child's name opens his page).
+     - Tick boys (in one school, or found by name in any school) and move them to another school, with Undo. Head of School only (the server says so).
+     - Add boys (one by one or a pasted list); new sign-in codes for ticked boys. Every new code goes on a welcome card, printed right
+       here (the codes are shown only once). Parents: each name, and "Add or change parents", open the one Parents page (PortalAccess.html).
+     - Name and look (name and kind for the Head of School; emoji and color for school admins too).
+     - Make a new one (Head of School): what it is, its name and look, its boys and parents, in one form.
+     It is also the one home of "Move boys between schools" and the schools list (rename, kind, add one), which were PortalAccess.html's movesch page.
+     Server calls (all existing): sbLoad, sbCreate, sbAddKids, sbMove, sbStyle, sbNewCode (src/SchoolBuilder.js). No money anywhere on it. -->
+<style>
+#tp .sc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+#tp .sc-card{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 16px;border-top:5px solid var(--c,#4F46E5)}
+#tp .sc-card:hover{border-color:var(--pri);background:#f6f8ff}
+#tp .sc-em{flex:0 0 auto;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:26px;background:var(--soft)}
+#tp .sc-card small{display:block;font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+#tp .sc-card b{display:block;font-size:17px;font-weight:800;line-height:1.25}
+#tp .sc-card span.n{display:block;font-size:13.5px;color:var(--mut);margin-top:2px}
+#tp .sc-box{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 16px}
+#tp .sc-box h3{font-size:17px;font-weight:800;margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#tp .sc-box h3 .p-link{font-size:13px}
+#tp .sc-rows{display:flex;flex-direction:column}
+#tp .sc-row{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line);min-height:44px}
+#tp .sc-row:first-child{border-top:0}
+#tp .sc-row small{color:var(--mut);font-size:13px;margin-left:auto;white-space:nowrap}
+#tp .sc-row .sc-sch{margin-left:auto;font-size:13px}
+#tp .sc-tick{flex:0 0 auto;width:28px;height:28px;border:2px solid #cbd5e1;border-radius:8px;background:#fff;display:grid;place-items:center;font-weight:800;color:#fff;font-size:16px}
+#tp .sc-tick.on{background:var(--navy);border-color:var(--navy)}
+#tp .sc-par{padding:8px 0;border-top:1px solid var(--line)}#tp .sc-par:first-child{border-top:0}
+#tp .sc-par b{font-weight:700}#tp .sc-par .p-small2{display:block;margin-top:2px}
+#tp .sc-bar{position:sticky;bottom:0;z-index:2;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;border:2px solid var(--navy);border-radius:16px;padding:12px 14px;margin-top:16px;box-shadow:0 -8px 24px rgba(20,33,61,.12)}
+#tp .sc-bar b{font-size:15.5px}
+#tp .sc-bar select{width:auto;min-width:180px;flex:0 1 260px}
+#tp .sc-form{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+#tp .sc-kid{display:grid;grid-template-columns:minmax(0,1fr) 110px 40px;gap:8px;align-items:center}
+#tp .sc-x{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);color:var(--mut);font-weight:800}
+#tp .sc-pr{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1fr);gap:8px}
+#tp .sc-emos{display:flex;flex-wrap:wrap;gap:6px}
+#tp .sc-emos button{width:46px;height:46px;border-radius:12px;border:2px solid var(--line);background:#fff;font-size:24px}
+#tp .sc-emos button.on{border-color:var(--navy);background:#eef2ff}
+#tp .sc-cols{display:flex;flex-wrap:wrap;gap:8px}
+#tp .sc-cols button{width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}
+#tp .sc-cols button.on{box-shadow:0 0 0 3px var(--navy)}
+#tp .sc-undo{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#tp .sc-err{color:#b42318;font-weight:700;margin:6px 0 0}
+#tp .sc-wcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:16px}
+#tp .sc-wc{border:2px solid #e5e7eb;border-radius:16px;overflow:hidden;background:#fff;break-inside:avoid;page-break-inside:avoid}
+#tp .sc-wc .t{padding:10px 14px;color:#fff;font-weight:800;font-size:16px}
+#tp .sc-wc .m{padding:12px 14px}
+#tp .sc-wc .hi{font-size:19px;font-weight:800;margin:0 0 4px}
+#tp .sc-wc .code{font:900 38px ui-monospace,Menlo,monospace;letter-spacing:.25em;color:#14213d;margin:6px 0}
+#tp .sc-wc ol{margin:6px 0 0 18px;padding:0;font-size:13px;color:#374151;list-style:decimal}#tp .sc-wc li{display:list-item}
+#tp .sc-wc .u{font:12px ui-monospace,monospace;color:#6b7280;word-break:break-all;margin-top:6px}
+@media (max-width:700px){ #tp .sc-pr{grid-template-columns:1fr} #tp .sc-kid{grid-template-columns:minmax(0,1fr) 90px 40px} #tp .sc-bar select{flex:1 1 100%} }
+@media print{body.sc-printing *{visibility:hidden!important}body.sc-printing #scPaper,body.sc-printing #scPaper *{visibility:visible!important}body.sc-printing #scPaper{position:absolute;left:0;top:0;width:100%;margin:0;grid-template-columns:repeat(2,1fr)}}
+</style>
+<script>
+(function wait(){
+ if(!window.TL_PORTAL||!TL_PORTAL.add) return setTimeout(wait,60);
+ var K=TL_PORTAL.kit, P=K.P, $=K.$, esc=K.esc, call=K.call, tok=K.tok;
+ var C=P.SC={d:null,err:'',v:'home',id:'',sel:{},q:'',bq:'',to:'',ask:'',undo:null,add:null,paste:null,par:null,st:null,nw:null,cards:null,busy:false,msg:''};
+ var KIND=[['family','🏡','A family','The Cohen Family'],['homeschool','🌱','A homeschool pod','Sunrise Homeschool Pod'],['group','👥','A group','Thursday Night Shiur'],['school','🏫','A school','Yeshiva Ketana of …']];
+ var KNAME={school:'School',family:'Family',homeschool:'Homeschool pod',group:'Group'};
+ var GR=['K','1','2','3','4','5','6','7','8'], TITLES=['Abba','Ima','Mr.','Mrs.','Rabbi','Rebbetzin','Dr.'];
+
+ function load(){ C.err=''; C.v='home'; C.sel={}; C.ask=''; C.undo=null; C.msg=''; fetch(); }
+ function fetch(){ return call('sbLoad',tok()).then(function(d){ C.d=d||{canAdmin:false}; if(P.view==='schools') K.render(); }).catch(function(e){ C.err=String(e&&e.message||e); if(P.view==='schools') K.render(); }); }
+ function sw(v){ C.v=v; C.err=''; P.rv=null; K.render(); }
+ function sch(id){ return ((C.d&&C.d.schools)||[]).filter(function(s){ return s.id===id; })[0]||{id:id,name:id,emoji:'🏫',color:'#4F46E5',kind:'school'}; }
+ function kid(id){ return ((C.d&&C.d.kids)||[]).filter(function(k){ return k.id===id; })[0]; }
+ function boyB(id,n){ return '<button type="button" class="p-nm" data-boy="'+esc(id)+'">'+esc(n)+'</button>'; }
+ function parB(n){ var i=K.toolIx?K.toolIx('page:parents'):-1; return i<0?'<b>'+esc(n)+'</b>':'<button type="button" class="p-nm" data-tool="'+i+'">'+esc(n)+'</button>'; }
+ function plural(n,w){ return n+' '+w+(n===1?'':'s'); }
+ function gr(g){ return g===''||g==null?'':(g==='K'?'K':'Gr '+g); }
+ function gsel(f,i,v){ return '<select class="p-in" data-f="'+f+'" data-i="'+i+'" aria-label="Grade"><option value="">Grade</option>'+GR.map(function(g){ return '<option value="'+g+'"'+(String(v)===g?' selected':'')+'>'+(g==='K'?'K':'Grade '+g)+'</option>'; }).join('')+'</select>'; }
+ function tick(id){ var on=!!C.sel[id], k=kid(id); return '<button type="button" class="sc-tick'+(on?' on':'')+'" data-pp="tick" data-id="'+esc(id)+'" aria-pressed="'+on+'" aria-label="Tick '+esc(k?k.name:id)+'">'+(on?'✓':'')+'</button>'; }
+ function shell(title,lead,body){ return K.head('Administration › Schools',title,lead)+'<div class="p-w p-band">'+(C.err?'<div class="p-note">'+esc(C.err)+'</div>':'')+body+'</div>'+K.foot(); }
+
+ /* ---------- every school ---------- */
+ function homePage(){ var D=C.d;
+  if(!D) return shell('Schools, families and pods','','<p class="p-lead">Loading…</p>');
+  if(!D.canAdmin) return shell('Schools, families and pods','','<p class="p-note">Only the Head of School and school admins can open this.</p>');
+  var h=(D.head?'<div class="p-acts" style="margin:0 0 16px"><button class="p-btn" data-pp="new">Make a new one</button></div>':'');
+  h+='<div class="sc-grid">'+D.schools.map(function(s){ return '<button type="button" class="sc-card" style="--c:'+esc(s.color)+'" data-pp="open" data-id="'+esc(s.id)+'"><span class="sc-em" style="background:'+esc(s.color)+'22">'+esc(s.emoji)+'</span><span><small>'+esc(KNAME[s.kind]||'School')+(s.def?' · home school':'')+'</small><b>'+esc(s.name)+'</b><span class="n">'+plural(s.kids,'boy')+' · '+plural(s.parents,'parent')+' · '+s.staff+' staff</span></span></button>'; }).join('')+'</div>';
+  h+='<div class="sc-box" style="margin-top:18px"><h3>Find a boy in any school</h3><input class="p-in" id="scQ" data-f="q" value="'+esc(C.q)+'" placeholder="Type part of his name…" autocomplete="off"><div class="sc-rows" id="scRes" style="margin-top:6px">'+found()+'</div></div>';
+  return shell('Schools, families and pods','Each one is a private space: its own boys, parents and staff. Tap one to open it.',h+undoNote()+bar()); }
+ function found(){ var q=C.q.trim().toLowerCase(); if(!q) return '';
+  var L=C.d.kids.filter(function(k){ return k.name.toLowerCase().indexOf(q)>=0; }).slice(0,40);
+  if(!L.length) return '<p class="p-small2" style="margin:6px 0 0">No boy matches.</p>';
+  return L.map(function(k){ var s=sch(k.school); return '<div class="sc-row">'+(C.d.head?tick(k.id):'')+boyB(k.id,k.name)+(k.grade?' <span class="p-small2">'+esc(gr(k.grade))+'</span>':'')+'<button type="button" class="p-link sc-sch" data-pp="open" data-id="'+esc(s.id)+'">'+esc(s.emoji+' '+s.name)+'</button></div>'; }).join(''); }
+
+ /* ---------- one school ---------- */
+ function schoolPage(){ var D=C.d, s=sch(C.id);
+  if(!D) return shell('…','','<p class="p-lead">Loading…</p>');
+  var kids=D.kids.filter(function(k){ return k.school===s.id; }), pars=D.parents.filter(function(p){ return p.school===s.id; });
+  var h='<div class="p-acts" style="margin:0 0 16px"><button class="p-btn p-light" data-pp="home">← All schools</button><button class="p-btn p-light" data-pp="style">Name and look</button></div>';
+  if(C.st) h+=styleBox(s);
+  h+='<div class="p-cards2">';
+  /* boys */
+  var q=C.bq.trim().toLowerCase();
+  h+='<div class="sc-box"><h3>Boys ('+kids.length+')'+(kids.length?'<button type="button" class="p-link" data-pp="all">Tick all</button>':'')+'</h3>';
+  if(kids.length>12) h+='<input class="p-in" id="scBq" data-f="bq" value="'+esc(C.bq)+'" placeholder="Find a boy here…" autocomplete="off" style="margin:0 0 6px">';
+  h+='<div class="sc-rows" id="scBoys">'+boyRows(kids,q)+'</div>';
+  h+=C.add?addForm():'<div class="p-acts" style="margin-top:10px"><button class="p-btn p-light" data-pp="addkids">Add boys</button></div>';
+  h+='</div>';
+  /* parents */
+  h+='<div class="sc-box"><h3>Parents ('+pars.length+')</h3><div class="sc-rows">'+(pars.length?pars.map(function(p){ var ks=(p.sids||[]).map(function(i){ var k=kid(i); return k?boyB(k.id,k.name):''; }).filter(Boolean);
+    return '<div class="sc-par">'+parB((p.title?p.title+' ':'')+p.name)+'<span class="p-small2">Sees only: '+(ks.length?ks.join(', '):'no one yet')+'</span></div>'; }).join(''):'<p class="p-small2" style="margin:0">No parents yet.</p>')+'</div>';
+  var pi=K.toolIx?K.toolIx('page:parents'):-1; if(pi>=0) h+='<div class="p-acts" style="margin-top:10px"><button class="p-btn p-light" data-tool="'+pi+'">Add or change parents, new codes</button></div>';
+  h+='</div></div>';
+  var lead=(KNAME[s.kind]||'School')+(s.def?' · home school':'')+' · '+plural(s.kids,'boy')+' · '+plural(s.parents,'parent')+' · '+s.staff+' staff';
+  return shell(s.name,lead,h+undoNote()+bar()); }
+ function boyRows(kids,q){ var L=q?kids.filter(function(k){ return k.name.toLowerCase().indexOf(q)>=0; }):kids;
+  if(!kids.length) return '<p class="p-small2" style="margin:0">No boys yet.</p>';
+  if(!L.length) return '<p class="p-small2" style="margin:0">No boy matches.</p>';
+  return L.map(function(k){ return '<div class="sc-row">'+tick(k.id)+boyB(k.id,k.name)+(k.grade?'<small>'+esc(gr(k.grade))+'</small>':'')+'</div>'; }).join(''); }
+ function addForm(){ var h='<div class="sc-form"><b>Add boys</b><p class="p-small2" style="margin:0">Each boy gets his own 4-number sign-in code. You print it on a welcome card next.</p>';
+  h+=C.add.map(function(x,i){ return '<div class="sc-kid"><input class="p-in" data-f="an" data-i="'+i+'" value="'+esc(x.name)+'" placeholder="First and last name" maxlength="60">'+gsel('ag',i,x.grade)+'<button type="button" class="sc-x" data-pp="adel" data-i="'+i+'" aria-label="Remove this line">✕</button></div>'; }).join('');
+  h+='<div class="p-acts"><button class="p-btn p-light" data-pp="amore">+ Another boy</button><button class="p-btn p-light" data-pp="paste">Paste a list</button></div>';
+  if(C.paste!=null) h+='<textarea class="p-in" data-f="paste" rows="4" placeholder="One boy per line: name, grade&#10;Moshe Cohen, 3&#10;Dovid Levy, K">'+esc(C.paste)+'</textarea><div class="p-acts"><button class="p-btn p-light" data-pp="pastego">Put these in the list</button></div>';
+  h+='<div class="p-acts"><button class="p-btn" data-pp="ago"'+(C.busy?' disabled':'')+'>'+(C.busy?'Adding…':'Add and make codes')+'</button><button class="p-btn p-light" data-pp="acancel">Cancel</button></div></div>';
+  return h; }
+ function styleBox(s){ var st=C.st, D=C.d;
+  var h='<div class="sc-box" style="margin:0 0 16px"><h3>Name and look</h3><div class="sc-form" style="margin:0">';
+  if(D.head) h+='<label class="p-f"><span>Name</span><input class="p-in" data-f="sname" value="'+esc(st.name)+'" maxlength="80"></label><span class="p-small2">What it is</span><div class="p-pills">'+KIND.map(function(k){ return '<button type="button" class="p-pill'+(st.kind===k[0]?' p-sel':'')+'" data-pp="skind" data-k="'+k[0]+'">'+k[1]+' '+esc(KNAME[k[0]])+'</button>'; }).join('')+'</div>';
+  h+='<span class="p-small2">Its picture</span><div class="sc-emos">'+D.emojis.map(function(e){ return '<button type="button" class="'+(st.emoji===e?'on':'')+'" data-pp="semo" data-e="'+esc(e)+'" aria-label="Picture '+esc(e)+'">'+esc(e)+'</button>'; }).join('')+'</div>';
+  h+='<span class="p-small2">Its color</span><div class="sc-cols">'+D.colors.map(function(c){ return '<button type="button" class="'+(st.color===c?'on':'')+'" data-pp="scol" data-c="'+esc(c)+'" style="background:'+esc(c)+'" aria-label="Color"></button>'; }).join('')+'</div>';
+  h+='<div class="p-acts"><button class="p-btn" data-pp="ssave"'+(C.busy?' disabled':'')+'>Save</button><button class="p-btn p-light" data-pp="style">Cancel</button></div></div></div>';
+  return h; }
+
+ /* ---------- ticked boys: move (Head of School), new codes ---------- */
+ function bar(){ var ids=Object.keys(C.sel); if(!ids.length) return '';
+  var D=C.d, here=C.v==='school'?C.id:'', dest=D.schools.filter(function(s){ return s.id!==here; });
+  if(!C.to||C.to===here||!dest.some(function(s){ return s.id===C.to; })) C.to=dest.length?dest[0].id:'';
+  var h='<div class="sc-bar" role="region" aria-label="Ticked boys"><b>'+plural(ids.length,'boy')+' ticked</b>';
+  if(C.ask==='codes') return h+'<span>New codes for them? Their old codes stop working at once.</span><button class="p-btn" data-pp="codesgo"'+(C.busy?' disabled':'')+'>'+(C.busy?'Making codes…':'Yes, make new codes')+'</button><button class="p-btn p-light" data-pp="nocodes">Cancel</button></div>';
+  if(D.head&&dest.length) h+='<span>Move to</span><select class="p-in" data-f="to" aria-label="Move to">'+dest.map(function(s){ return '<option value="'+esc(s.id)+'"'+(s.id===C.to?' selected':'')+'>'+esc(s.emoji+' '+s.name)+'</option>'; }).join('')+'</select><button class="p-btn" data-pp="move"'+(C.busy?' disabled':'')+'>'+(C.busy?'Moving…':'Move')+'</button>';
+  h+='<button class="p-btn p-light" data-pp="codes">New codes and cards</button><button class="p-btn p-light" data-pp="none">Clear</button>';
+  if(!D.head) h+='<span class="p-small2" style="flex:1 1 100%">Only the Head of School moves boys between schools.</span>';
+  return h+'</div>'; }
+ function undoNote(){ var u=C.undo; if(!u&&!C.msg) return '';
+  return '<div class="p-note sc-undo" style="margin:16px 0 0"><span>'+esc(u?u.msg:C.msg)+'</span>'+(u?'<button class="p-btn p-light" data-pp="undo"'+(C.busy?' disabled':'')+'>Undo</button>':'')+'</div>'; }
+
+ /* ---------- make a new one (Head of School) ---------- */
+ function newPage(){ var W=C.nw, D=C.d, k=KIND.filter(function(x){ return x[0]===W.kind; })[0];
+  var h='<div class="p-acts" style="margin:0 0 16px"><button class="p-btn p-light" data-pp="home">← All schools</button></div><div class="sc-form" style="max-width:760px;gap:16px">';
+  h+='<div class="p-stp"><h3><em>1</em>What is it?</h3><div class="p-pills">'+KIND.map(function(x){ return '<button type="button" class="p-pill'+(W.kind===x[0]?' p-sel':'')+'" data-pp="nkind" data-k="'+x[0]+'">'+x[1]+' '+esc(x[2])+'</button>'; }).join('')+'</div></div>';
+  h+='<div class="p-stp"><h3><em>2</em>Its name and look</h3><input class="p-in p-big" data-f="nname" value="'+esc(W.name)+'" placeholder="'+esc(k?k[3]:'Its name')+'" maxlength="80">';
+  h+='<div class="sc-emos">'+D.emojis.map(function(e){ return '<button type="button" class="'+((W.emoji||(k&&k[1]))===e?'on':'')+'" data-pp="nemo" data-e="'+esc(e)+'" aria-label="Picture '+esc(e)+'">'+esc(e)+'</button>'; }).join('')+'</div>';
+  h+='<div class="sc-cols">'+D.colors.map(function(c){ return '<button type="button" class="'+(W.color===c?'on':'')+'" data-pp="ncol" data-c="'+esc(c)+'" style="background:'+esc(c)+'" aria-label="Color"></button>'; }).join('')+'</div></div>';
+  h+='<div class="p-stp"><h3><em>3</em>Its boys</h3><p class="p-small2" style="margin:0">Each boy gets his own sign-in code, on a welcome card.</p>'+W.kids.map(function(x,i){ return '<div class="sc-kid"><input class="p-in" data-f="nn" data-i="'+i+'" value="'+esc(x.name)+'" placeholder="First and last name" maxlength="60">'+gsel('ng',i,x.grade)+'<button type="button" class="sc-x" data-pp="ndel" data-i="'+i+'" aria-label="Remove this line">✕</button></div>'; }).join('')+'<div class="p-acts"><button class="p-btn p-light" data-pp="nmore">+ Another boy</button></div></div>';
+  h+='<div class="p-stp"><h3><em>4</em>Parents (you can add them later)</h3><p class="p-small2" style="margin:0">Each parent gets a code and sees only these boys.</p>'+W.parents.map(function(p,i){ return '<div class="sc-pr"><select class="p-in" data-f="npt" data-i="'+i+'" aria-label="Title"><option value="">Title</option>'+TITLES.map(function(t){ return '<option'+(p.title===t?' selected':'')+'>'+t+'</option>'; }).join('')+'</select><input class="p-in" data-f="npn" data-i="'+i+'" value="'+esc(p.name)+'" placeholder="Parent’s name" maxlength="80"><input class="p-in" data-f="npe" data-i="'+i+'" value="'+esc(p.email)+'" placeholder="Email (if you have it)" maxlength="120"></div>'; }).join('')+'<div class="p-acts"><button class="p-btn p-light" data-pp="npmore">+ Another parent</button></div></div>';
+  h+='<button class="p-go" data-pp="create"'+(C.busy?' disabled':'')+'>'+(C.busy?'Making it…':'Make it')+'</button></div>';
+  return shell('Make a new one','A family, a homeschool pod, a group or a school, with its boys and parents.',h); }
+
+ /* ---------- welcome cards (each code is shown only once) ---------- */
+ function wcard(name,code,s,par,kidsList){ var url=(C.d&&C.d.url)||'';
+  return '<div class="sc-wc"><div class="t" style="background:'+esc(s.color||'#4F46E5')+'">'+esc((s.emoji||'🏫')+' '+(s.name||''))+'</div><div class="m"><div class="hi">'+(par?'Welcome, '+esc(name)+'!':'Hi '+esc(String(name).split(' ')[0])+'!')+'</div><div>'+(par?'Your parent code:':'Your secret code:')+'</div><div class="code">'+esc(code)+'</div>'+(par?'<div>You see only: <b>'+esc(kidsList||'')+'</b></div>':'')+'<ol><li>Open the learning app'+(url?' (link below)':'')+'.</li><li>Tap your 4 numbers.</li><li>'+(par?'See your child’s learning and notes.':'Start learning!')+'</li></ol>'+(url?'<div class="u">'+esc(url)+'</div>':'')+'</div></div>'; }
+ function cardsPage(){ var W=C.cards, s=sch(W.school);
+  var h='<div class="p-note">These codes are shown only now. Print the cards or write the codes down before you leave this page.</div>';
+  h+='<div class="p-acts" style="margin:0 0 6px;max-width:520px"><button class="p-go" data-pp="print" style="flex:1 1 220px">Print welcome cards</button><button class="p-btn p-light" data-pp="open" data-id="'+esc(s.id)+'">Back to '+esc(s.name)+'</button></div>';
+  h+='<div class="sc-wcs" id="scPaper">'+W.list.map(function(x){ return wcard(x.name,x.code,s,x.par,x.kids); }).join('')+'</div>';
+  return shell('Welcome cards',W.title,h); }
+ function showCards(school,title,list){ C.cards={school:school,title:title,list:list}; C.sel={}; C.ask=''; C.undo=null; C.msg=''; sw('cards'); }
+
+ function html(){ if(C.v==='cards'&&C.cards) return cardsPage(); if(C.v==='new'&&C.nw&&C.d) return newPage(); if(C.v==='school') return schoolPage(); return homePage(); }
+
+ function busy(p){ C.busy=true; K.render(); return p.then(function(r){ C.busy=false; return r; },function(e){ C.busy=false; C.err=String(e&&e.message||e); K.render(); K.toast(C.err); throw e; }); }
+ function parseList(t){ return String(t||'').split(/\n+/).map(function(l){ return l.trim(); }).filter(Boolean).map(function(l){ var m=/^(.*?)[,\t;]\s*(?:grade\s*)?(K|k|\d)\s*$/.exec(l); return {name:m?m[1].trim():l,grade:m?String(m[2]).toUpperCase():''}; }); }
+ function moveGroups(ids,to,done){ /* boys may come from several schools: Undo puts each one back where he was */
+  var from={}; ids.forEach(function(i){ var k=kid(i); if(k) from[i]=k.school; });
+  return busy(call('sbMove',tok(),ids,to)).then(function(r){ C.d=r.load; done(from); }); }
+
+ function click(d,b){ var D=C.d;
+  if(d.pp==='open'){ C.id=d.id; C.sel={}; C.ask=''; C.bq=''; C.add=null; C.paste=null; C.par=null; C.st=null; C.msg=''; if(C.v!=='school'&&C.v!=='home') C.undo=null; sw('school'); return; }
+  if(d.pp==='home'){ C.sel={}; C.ask=''; C.add=null; C.par=null; C.st=null; C.msg=''; sw('home'); return; }
+  if(d.pp==='tick'){ if(C.sel[d.id]) delete C.sel[d.id]; else C.sel[d.id]=1; C.ask=''; K.render(); return; }
+  if(d.pp==='all'){ D.kids.forEach(function(k){ if(k.school===C.id) C.sel[k.id]=1; }); K.render(); return; }
+  if(d.pp==='none'){ C.sel={}; C.ask=''; K.render(); return; }
+  if(d.pp==='move'){ var ids=Object.keys(C.sel), to=C.to, t=sch(to); if(!ids.length||!to) return;
+   moveGroups(ids,to,function(from){ C.sel={}; C.undo={from:from,msg:'Moved '+plural(ids.length,'boy')+' to '+t.name+'.'}; K.render(); K.toast('Moved to '+t.name+'.'); }).catch(function(){}); return; }
+  if(d.pp==='undo'&&C.undo){ var F=C.undo.from, by={}; Object.keys(F).forEach(function(i){ (by[F[i]]=by[F[i]]||[]).push(i); });
+   var keys=Object.keys(by), step=function(j){ if(j>=keys.length){ C.undo=null; C.msg='Moved back.'; K.render(); return; } busy(call('sbMove',tok(),by[keys[j]],keys[j])).then(function(r){ C.d=r.load; step(j+1); }).catch(function(){}); }; step(0); return; }
+  if(d.pp==='codes'){ C.ask='codes'; K.render(); return; }
+  if(d.pp==='nocodes'){ C.ask=''; K.render(); return; }
+  if(d.pp==='codesgo'){ var list=Object.keys(C.sel), out=[], school=C.v==='school'?C.id:(kid(list[0])||{}).school;
+   var go=function(i){ if(i>=list.length){ C.busy=false; showCards(school,'New sign-in codes. The old codes no longer work.',out.map(function(r){ return {name:r.name,code:r.code}; })); fetch(); return; }
+    call('sbNewCode',tok(),list[i]).then(function(r){ out.push(r); go(i+1); }).catch(function(e){ C.busy=false; C.err=String(e&&e.message||e); if(out.length) showCards(school,'New sign-in codes. The old codes no longer work.',out.map(function(r){ return {name:r.name,code:r.code}; })); else K.render(); }); };
+   C.busy=true; K.render(); go(0); return; }
+  /* add boys */
+  if(d.pp==='addkids'){ C.msg=''; C.add=[{name:'',grade:''},{name:'',grade:''}]; C.paste=null; K.render(); return; }
+  if(d.pp==='amore'){ C.add.push({name:'',grade:''}); K.render(); focusLast('an'); return; }
+  if(d.pp==='adel'){ C.add.splice(+d.i,1); if(!C.add.length) C.add.push({name:'',grade:''}); K.render(); return; }
+  if(d.pp==='paste'){ C.paste=C.paste==null?'':null; K.render(); return; }
+  if(d.pp==='pastego'){ var pl=parseList(C.paste); if(!pl.length) return; C.add=C.add.filter(function(x){ return x.name.trim(); }).concat(pl); C.paste=null; K.render(); return; }
+  if(d.pp==='acancel'){ C.add=null; C.paste=null; C.err=''; K.render(); return; }
+  if(d.pp==='ago'){ var ks=C.add.filter(function(x){ return x.name.trim(); }); if(!ks.length){ K.toast('Type at least one name.'); return; }
+   var bad=ks.filter(function(x){ return !x.grade; })[0]; if(bad){ K.toast('Pick a grade for '+bad.name+'.'); return; }
+   C.err=''; busy(call('sbAddKids',tok(),C.id,ks)).then(function(r){ C.add=null; showCards(C.id,plural(r.kids.length,'new boy')+'. Each card has his sign-in code.',r.kids.map(function(k){ return {name:k.name,code:k.code}; })); fetch(); }).catch(function(){}); return; }
+  /* name and look */
+  if(d.pp==='style'){ if(C.st){ C.st=null; } else { var s=sch(C.id); C.st={name:s.name,kind:s.kind,emoji:s.emoji,color:s.color}; } K.render(); return; }
+  if(d.pp==='skind'){ C.st.kind=d.k; K.render(); return; }
+  if(d.pp==='semo'){ C.st.emoji=d.e; K.render(); return; }
+  if(d.pp==='scol'){ C.st.color=d.c; K.render(); return; }
+  if(d.pp==='ssave'){ var st=C.st, x={emoji:st.emoji,color:st.color}; if(D.head){ if(st.name.trim().length<2){ K.toast('Type a name.'); return; } x.name=st.name.trim(); x.kind=st.kind; }
+   C.err=''; busy(call('sbStyle',tok(),C.id,x)).then(function(nd){ C.d=nd; C.st=null; K.render(); K.toast('Saved.'); }).catch(function(){}); return; }
+  /* make a new one */
+  if(d.pp==='new'){ C.nw={kind:'',name:'',emoji:'',color:D.colors[D.schools.length%D.colors.length],kids:[{name:'',grade:''},{name:'',grade:''}],parents:[{title:'',name:'',email:''}]}; C.sel={}; C.undo=null; C.msg=''; sw('new'); return; }
+  if(d.pp==='nkind'){ C.nw.kind=d.k; K.render(); return; }
+  if(d.pp==='nemo'){ C.nw.emoji=d.e; K.render(); return; }
+  if(d.pp==='ncol'){ C.nw.color=d.c; K.render(); return; }
+  if(d.pp==='nmore'){ C.nw.kids.push({name:'',grade:''}); K.render(); focusLast('nn'); return; }
+  if(d.pp==='ndel'){ C.nw.kids.splice(+d.i,1); if(!C.nw.kids.length) C.nw.kids.push({name:'',grade:''}); K.render(); return; }
+  if(d.pp==='npmore'){ C.nw.parents.push({title:'',name:'',email:''}); K.render(); return; }
+  if(d.pp==='create'){ var W=C.nw; if(!W.kind){ K.toast('Pick what it is: a family, a pod, a group or a school.'); return; } if(W.name.trim().length<2){ K.toast('Type its name.'); return; }
+   var kk=W.kids.filter(function(x){ return x.name.trim(); }), nb=kk.filter(function(x){ return !x.grade; })[0]; if(nb){ K.toast('Pick a grade for '+nb.name+'.'); return; }
+   var kind=KIND.filter(function(x){ return x[0]===W.kind; })[0];
+   C.err=''; busy(call('sbCreate',tok(),{name:W.name.trim(),kind:W.kind,emoji:W.emoji||kind[1],color:W.color,kids:kk,parents:W.parents.filter(function(p){ return p.name.trim(); })})).then(function(r){
+    return call('sbLoad',tok()).then(function(nd){ C.d=nd; C.nw=null;
+     var list=r.kids.map(function(k){ return {name:k.name,code:k.code}; }).concat(r.parents.map(function(p){ return {name:(p.title?p.title+' ':'')+p.name,code:p.code,par:1,kids:p.kids.join(', ')}; }));
+     if(list.length) showCards(r.id,r.name+' is ready. Each card has a sign-in code.',list); else { C.id=r.id; C.msg=r.name+' is ready. Add its boys below.'; sw('school'); } }); }).catch(function(){}); return; }
+  if(d.pp==='print'){ setTimeout(function(){ document.body.classList.add('sc-printing'); window.print(); setTimeout(function(){ document.body.classList.remove('sc-printing'); },500); },60); return; }
+ }
+ function focusLast(f){ setTimeout(function(){ var l=document.querySelectorAll('#tp [data-f='+f+']'); if(l.length) l[l.length-1].focus(); },30); }
+ function input(e){ var t=e.target, f=t.dataset&&t.dataset.f, i=+(t.dataset&&t.dataset.i), v=t.value; if(!f) return;
+  if(f==='q'){ C.q=v; var r=$('scRes'); if(r) r.innerHTML=found(); return; }
+  if(f==='bq'){ C.bq=v; var b=$('scBoys'); if(b) b.innerHTML=boyRows(C.d.kids.filter(function(k){ return k.school===C.id; }),v.trim().toLowerCase()); return; }
+  if(f==='to'){ C.to=v; return; }
+  if(f==='an') C.add[i].name=v; else if(f==='ag') C.add[i].grade=v; else if(f==='paste') C.paste=v;
+  else if(f==='pt') C.par.title=v; else if(f==='pn') C.par.name=v; else if(f==='pe') C.par.email=v;
+  else if(f==='sname') C.st.name=v;
+  else if(f==='nname') C.nw.name=v; else if(f==='nn') C.nw.kids[i].name=v; else if(f==='ng') C.nw.kids[i].grade=v;
+  else if(f==='npt') C.nw.parents[i].title=v; else if(f==='npn') C.nw.parents[i].name=v; else if(f==='npe') C.nw.parents[i].email=v; }
+ TL_PORTAL.add('schools',{ load:load, html:html, click:click, input:input });
+})();
+</script>

@@ -4,6 +4,7 @@ Read from `origin/main` (2026-12-01) and the open PR #1132 branch `claude/exciti
 
 
 **Done since this list was made (newest first; a row listed here has a home in the portal now):**
+- 2026-12-02, the last four classic doors: Teachers › Prepare › Lesson plans (`src/PortalLessonPlan.html`: pick a lesson on the shelf, or tap Lesson plan on any lesson in the curriculum; print, previous and next, Try it as a boy, Assign it; a planned lesson has Ask for this lesson; rows 119, 121, 122), Teachers › Give work › This week (`src/PortalWeek.html`: the week's summary, shout-outs and Star of the week, Parsha, Chumash page levels, Chavrusa Arena, one goal; rows 87, 173-178, 180-182), Administration › Schools › Schools, families and pods (`src/PortalSchools.html`: every school, family and pod with its boys and parents, move boys with Undo, add boys, codes and welcome cards, name and look, make one; it is now also the one home of moving boys and the schools list, so the separate Move boys page is gone; rows 67, 205, 206, 208-214), Administration › School settings › Departments (`src/PortalDept.html`, rows 54, 123-135). No portal tool opens the classic staff screen any more. **No home yet:** Teach it together (17), the skill flow chart (106), the course map's download (118), Class Chidon (183).
 - 2026-12-02, Teachers › Teach › **Walk-around** (`src/PortalWalk.html`): needs you now, working, not started, a class or group to show; per boy his page, a Torah moment and a shout-out; Good Shabbos message to all; the class Olam Haba sky (rows 3, 38, 88, 184–186). **Same-step groups** (rows 92). Teachers › Check work › **Writing inbox** (`src/PortalWriting.html`): read, score each row, note, send back or publish (rows 220–223). Teachers › Prepare › **Playlists** (`src/PortalLib.html`): every playlist, Give it (Assign work with its lessons picked), new from the shelf, change, delete (row 149). Administration › **Music for everyone**, **Store orders** (hand out, cancel and refund with why, totals, recent) and **Staff accounts** (Head: new, change, new code, on/off) (`src/PortalAdmin.html`, rows 194, 195, 226–230). Today’s “picked lessons not done” line now opens Assign work › What you gave (it pointed at a classic tool with no door). Teachers › Track progress › **Forgot a skill**, **Where boys get stuck**, **Lesson problem reports**; Encourage › **Stars and certificates**; Administration › **Monthly prizes** (`src/PortalTrack.html`, rows 72, 93–100). Administration › Boys › **Set levels** (`src/PortalLevels.html`): one page for the two classic doors Set levels and Boys with no level (rows 49–54). **Tashbar Points** and **Canteen and menu** open their own pages directly (rows 231, 232). Administration › **Grades and class lists** (`src/PortalGrades.html`, rows 215–218; row 219, Learn by level on a boy’s page, still lives on the classic Find a student page). The classic **Access & Parents** panel split into Administration › **Parents**, Staff › **Who sees which boys**, Schools › **Move boys between schools** (with the Schools tab: rename, kind, add) (`src/PortalAccess.html`, rows 64–67, 201–206). Teachers › Prepare › **Write my own lesson** (`src/PortalLib.html`, rows 191–193). Parents › **Friday family message** and Administration › **Family contacts** (`src/PortalFamily.html`, rows 196–199). Teachers › Check work › **Workbook pages** (`src/PortalWorkbook.html`, rows 224, 225; it needs BlockBuildersData.html and BlockBuildersUI.html, which boys use too, to stay on the staff page). Teachers › Check work › **Bechina** with Bechina day (`src/PortalBechina.html`, rows 45–48). 4 tools still open the classic screen: Lesson plans (Course map), This week, Schools, families and pods, Departments.
 - 2026-12-02, **Your Classes split into its own pages** (`src/PortalYC.html`; the classic drawer had 7 portal doors): Teachers › Plan › Class schedule (which Teacher Time, today-only and usual times, today and coming up, Change who is in it), Give work › Work for a day (class, day, up to 12 lessons from the shelf or his worksheets and own lessons, the whole class or chosen boys), Teach › Independent Study or Free Play now (with End, and Different work now), Prepare › Worksheets (upload a PDF or photos, write one, their work, one boy’s sheet, let him fix it, remove), Plan › Who gets what, when (opening times, take away, give back), Administration › School settings › Teacher Time for the school (Head). Rows 152–165, 167–172.
 - 2026-12-01, the last two: Progress › General Studies, tap a square: the skills of any level (peek, row 21) with his ✓; tap a skill: my boys mastered / working on it / needs help / not there yet (row 112). **The "Classic staff screen" button is gone.** Tools that still open a classic tool show the "Tashbar Learning" tile to come back (35 left, the counter in tests/onedoor-baseline.json).
@@ -39,7 +40,7 @@ Read from `origin/main` (2026-12-01) and the open PR #1132 branch `claude/exciti
 | 14 | New class / edit class (name, subject, pick boys) | StaffMore `newcls`/`editcls`/`savecls` | crSaveClass | All staff | Teachers › Class now | page:class (built; crSaveClass) |
 | 15 | Remove a class | StaffMore `delcls` | crDeleteClass | All staff | Teachers › Class now | page:class (built) |
 | 16 | Start one of my classes with up to 12 lessons and a length | StaffMore `startcls`/`pick`/`min`/`go` | crCatalog, crLessons, crStartClass | All staff | Teachers › Class now | page:class (built; clsStart) |
-| 17 | Teach it together: boys stuck on the same lesson, start a short class for them | StaffDesk This week `teach`/`teach1`/`teachgo` | sgTeachTogether | All staff | Teachers › Give work › This week | k:wk |
+| 17 | Teach it together: boys stuck on the same lesson, start a short class for them | StaffDesk This week `teach`/`teach1`/`teachgo` | sgTeachTogether | All staff | Teachers › Give work › This week | MISSING (Teach it together: not on Same-step groups or This week yet) |
 | 18 | Calendar and lesson planner (block out time, plan per block, start it) | (new in portal; no classic screen) | calList, calSave, calDelete, calSetup, calStart | All staff | Teachers › Plan › Calendar and lesson planner | page:calendar (built) |
 | | **General Studies grid** | | | | | |
 | 19 | General Studies grid: every boy × every subject, colored squares | StaffScreen `gridHTML` + StaffPlus tab `gs` | sgLoad | All staff | Teachers › Track progress › General Studies grid | k:gs → #1132: page:progress (GS tab) |
@@ -95,7 +96,7 @@ Read from `origin/main` (2026-12-01) and the open PR #1132 branch `claude/exciti
 | 64 | Link an existing parent to him | StudentLookupUI `link` | slLinkParent | School admin | Find a boy / Administration › Parents | page:parents (built; also on his page) |
 | 65 | Remove a parent from him | StudentLookupUI `unlink` | slUnlinkParent | School admin | same | page:parents (built; also on his page) |
 | 66 | Add a new parent from his page | StudentLookupUI `newpar`/`addpar` | acSaveParent | School admin | same | page:parents (built) |
-| 67 | Move him to a school or family group | StudentLookupUI `move` | acMoveStudents | Head | Administration › Schools › Move boys between schools | page:movesch (built, Head) |
+| 67 | Move him to a school or family group | StudentLookupUI `move` | acMoveStudents | Head | Administration › Schools › Move boys between schools | page:schools (built: tick boys, Move, Undo; Name and look; Make one) |
 | 68 | Sign-in code: see it, give a new one | StudentLookupUI `ask`/`code`; StaffScreen `setcode`/`gencode` | sgFreeCode, sgSetCode | All staff | Find a boy | k:find → #1132: page:boys (built) |
 | 69 | Set a specific code typed by staff | StaffScreen `setcode` (`cd-code`) | sgSetCode | All staff | Find a boy | k:find → #1132: MISSING (new page only makes a free code) |
 | 70 | His day, minute by minute | StaffPlus card `.sp-day`; StaffHome `day` | sgBoyDay | All staff | Find a boy | k:find → #1132: page:boys (built) |
@@ -115,7 +116,7 @@ Read from `origin/main` (2026-12-01) and the open PR #1132 branch `claude/exciti
 | 84 | Goal note tied to a track and level | StaffDesk `save` (goal + tk/tl) | sgNote | All staff | Find a boy | k:find → #1132: MISSING |
 | 85 | Delete a note (tap twice) | StaffDesk `del` | sgNoteDelete | All staff | Find a boy | k:find → #1132: MISSING |
 | 86 | Send a shout-out (big on his screen) | StaffDesk `jshout`/`shout`/`popgo`; StaffHome `shout` | sgNote (praise, to boy) | All staff | Find a boy | k:find → #1132: page:boys (built) |
-| 87 | Star of the week message | StaffDesk `star`/`popgo` | sgNote (star) | All staff | Teachers › Give work › This week | k:wk |
+| 87 | Star of the week message | StaffDesk `star`/`popgo` | sgNote (star) | All staff | Teachers › Give work › This week | page:week (built) |
 | 88 | Torah moment for one boy | StaffLive `torah`/`tmgo`; StaffHome `torah` | sgNote | All staff | NONE (only inside Walk-around) | page:walk 📜 (built; also on his page as a note) |
 | 89 | Parent report for one boy (pick notes to include, note to parents, print) | StaffDesk `rep`/`repprint`; StaffHome `rep` | sgWeek, sgNotes | All staff | Find a boy (described) | k:find → #1132: MISSING |
 | 90 | Jump links inside the card (to picks, notes) | StaffDesk `jump` | (none) | All staff | Find a boy | k:find → #1132: page:boys (one page) |
@@ -136,10 +137,10 @@ Read from `origin/main` (2026-12-01) and the open PR #1132 branch `claude/exciti
 | | **Curriculum views** | | | | | |
 | 104 | Curriculum map: lessons built on the ladder per subject and level | StaffScreen `map` (A.map) | (S.d) | All staff | General Studies menu (StaffHub pages) | page (curriculum menus, built) |
 | 105 | Kodesh ladder: which Kodesh lessons are built | StaffScreen `lk` (A.lk) | sgKodesh | All staff | Limudei Kodesh menu (StaffHub pages) | page (built) |
-| 106 | Skill flow chart / curriculum tree, by subject, topic, zoom | SkillFlowUI (`data-sfopen`, A.tree) | sfFlow | All staff | NONE as a tool (Course map has a "Skill flow" tab) | k:cmap (indirect) — tree itself MISSING as a portal door |
-| 107 | Skill flow: place a boy at this stop | SkillFlowUI `place` | libApply (place) | All staff | via Course map | k:cmap |
+| 106 | Skill flow chart / curriculum tree, by subject, topic, zoom | SkillFlowUI (`data-sfopen`, A.tree) | sfFlow | All staff | NONE as a tool (Course map has a "Skill flow" tab) | MISSING (the curriculum menus show each subject's ladder; the flow chart itself has no portal door) |
+| 107 | Skill flow: place a boy at this stop | SkillFlowUI `place` | libApply (place) | All staff | via Course map | page:levels (built) |
 | 108 | Skill flow: play the lesson as a boy | SkillFlowUI `play` | (opens `?cp=1&skill=`) | All staff | Curriculum menus › Try it as a boy | play (built) |
-| 109 | Skill flow: boys on this step → open boy | SkillFlowUI `boy` | (none) | All staff | via Course map | k:cmap |
+| 109 | Skill flow: boys on this step → open boy | SkillFlowUI `boy` | (none) | All staff | via Course map | page:progress (built: tap a skill, my boys on it) |
 | 110 | See what the kids see (play any lesson as a boy) | SchoolBuilderPage `see`, A.see | msAppUrl (`?cp=1`) | All staff | Curriculum menus + Students section "play:" boxes | play (built) |
 | 111 | Teach tab: search every skill, class pills, subject and grade pills | StaffTeach `wt` | sfFlow | All staff | Curriculum menus (StaffHub) + "Find a skill" | page (built, but no class pills) |
 | 112 | Teach tab: each skill's color tags for MY boys (mastered/working/needs help/not started) | StaffTeach skill rows | sfFlow, (S.d) | All staff | NONE | MISSING |
@@ -147,26 +148,26 @@ Read from `origin/main` (2026-12-01) and the open PR #1132 branch `claude/exciti
 | 114 | Teach tab: Assign / Assign to the ones not done | StaffTeach `asg` | (opens Assign work) | All staff | Teachers › Give work › Assign work | k:lib → #1132: page:assign (no "not done" preset) |
 | 115 | Teach tab: See it on the curriculum tree | StaffTeach `tree` | sfFlow | All staff | NONE | MISSING (tree) |
 | | **Course map, departments** | | | | | |
-| 116 | Whole-school course map: big picture / every lesson / gaps / skill flow | DeptMapUI `[data-dmap=school]` | dmMap | All staff | Teachers › Prepare › Lesson plans | k:cmap |
-| 117 | Course map: subject family filter | DeptMapUI `fam` | dmMap | All staff | Lesson plans | k:cmap |
-| 118 | Course map: download as spreadsheet | DeptMapUI `csv` | (none) | All staff | Lesson plans | k:cmap |
-| 119 | Course map: Assign a skill to boys (picker, grade tick) | DeptMapUI `assign` | libRoster, libApply (assign) | All staff | Lesson plans | k:cmap |
-| 120 | Course map: Start boys here (placement) | DeptMapUI `place` | libApply (place) | All staff | Lesson plans | k:cmap |
-| 121 | Course map: Ask for a missing lesson | DeptMapUI `ask` | dpTask | All staff | Lesson plans | k:cmap |
-| 122 | Lesson plan: open, previous/next, print | DeptMapUI `dmplan` | dmMap | All staff | Lesson plans | k:cmap |
-| 123 | Departments: my departments list | DepartmentsPage `#dp-btn` | dpMine | Dept members / Head | Administration › School settings › Departments | k:dept |
-| 124 | Open a department (Course map, Curriculum, To do, Students, People tabs) | DepartmentsPage `open`/`tab` | dpOpen | Dept members | Departments | k:dept |
-| 125 | Set up departments (who is in each) | DepartmentsPage `admin` | dpAdmin | Head | Departments | k:dept |
-| 126 | Add / remove a person in a department | DepartmentsPage `add`/`rm` | dpSave | Head (dept head for members) | Departments | k:dept |
-| 127 | Lessons without a shelf: put a lesson in a department | DepartmentsPage `move` | dpSave | Head / dept head | Departments | k:dept |
-| 128 | Make a department (name, icon, goal, subjects, lesson codes) | DeptCurrUI `mkdept` | dpDeptAdd | Head | Departments | k:dept |
-| 129 | Retire a department | DeptCurrUI `rmdept` | dpDeptRetire | Head | Departments | k:dept |
-| 130 | Department Curriculum grid (track × grade, flagged, to review) | DeptCurrUI `cell`/`f`/`clr`/`more` | dpCurr | Dept members | Departments | k:dept |
-| 131 | Approve / flag / clear a lesson review | DeptCurrUI `rv` | dpReview | Dept head / Head | Departments | k:dept |
-| 132 | Ask for a lesson (empty cell) / add a task from a lesson | DeptCurrUI `ask`/`task` | dpTask | Dept members | Departments | k:dept |
-| 133 | Department To do board: list, add, tick, remove, refresh | DeptTodoUI `add`/`tog`/`remove`/`reload` | dpTodo, dpTask | Dept members | Departments | k:dept |
-| 134 | To do: mark a problem report fixed | DeptTodoUI `rep` | dpTask | Dept members | Departments | k:dept |
-| 135 | Department Students tab → open a boy | DepartmentsPage `boy` | dpOpen | Dept members | Departments | k:dept |
+| 116 | Whole-school course map: big picture / every lesson / gaps / skill flow | DeptMapUI `[data-dmap=school]` | dmMap | All staff | Teachers › Prepare › Lesson plans | page:dept › a department's lessons in teaching order, with filters (built); the curriculum menus |
+| 117 | Course map: subject family filter | DeptMapUI `fam` | dmMap | All staff | Lesson plans | page:dept › a department's lessons in teaching order, with filters (built); the curriculum menus |
+| 118 | Course map: download as spreadsheet | DeptMapUI `csv` | (none) | All staff | Lesson plans | MISSING (no download as a spreadsheet yet) |
+| 119 | Course map: Assign a skill to boys (picker, grade tick) | DeptMapUI `assign` | libRoster, libApply (assign) | All staff | Lesson plans | page:lessonplan (built: pick a lesson or tap Lesson plan on it in the curriculum; Assign it; Ask for this lesson) |
+| 120 | Course map: Start boys here (placement) | DeptMapUI `place` | libApply (place) | All staff | Lesson plans | page:levels (built) |
+| 121 | Course map: Ask for a missing lesson | DeptMapUI `ask` | dpTask | All staff | Lesson plans | page:lessonplan (built: pick a lesson or tap Lesson plan on it in the curriculum; Assign it; Ask for this lesson) |
+| 122 | Lesson plan: open, previous/next, print | DeptMapUI `dmplan` | dmMap | All staff | Lesson plans | page:lessonplan (built: pick a lesson or tap Lesson plan on it in the curriculum; Assign it; Ask for this lesson) |
+| 123 | Departments: my departments list | DepartmentsPage `#dp-btn` | dpMine | Dept members / Head | Administration › School settings › Departments | page:dept (built) |
+| 124 | Open a department (Course map, Curriculum, To do, Students, People tabs) | DepartmentsPage `open`/`tab` | dpOpen | Dept members | Departments | page:dept (built) |
+| 125 | Set up departments (who is in each) | DepartmentsPage `admin` | dpAdmin | Head | Departments | page:dept (built) |
+| 126 | Add / remove a person in a department | DepartmentsPage `add`/`rm` | dpSave | Head (dept head for members) | Departments | page:dept (built) |
+| 127 | Lessons without a shelf: put a lesson in a department | DepartmentsPage `move` | dpSave | Head / dept head | Departments | page:dept (built) |
+| 128 | Make a department (name, icon, goal, subjects, lesson codes) | DeptCurrUI `mkdept` | dpDeptAdd | Head | Departments | page:dept (built) |
+| 129 | Retire a department | DeptCurrUI `rmdept` | dpDeptRetire | Head | Departments | page:dept (built) |
+| 130 | Department Curriculum grid (track × grade, flagged, to review) | DeptCurrUI `cell`/`f`/`clr`/`more` | dpCurr | Dept members | Departments | page:dept (built) |
+| 131 | Approve / flag / clear a lesson review | DeptCurrUI `rv` | dpReview | Dept head / Head | Departments | page:dept (built) |
+| 132 | Ask for a lesson (empty cell) / add a task from a lesson | DeptCurrUI `ask`/`task` | dpTask | Dept members | Departments | page:dept (built) |
+| 133 | Department To do board: list, add, tick, remove, refresh | DeptTodoUI `add`/`tog`/`remove`/`reload` | dpTodo, dpTask | Dept members | Departments | page:dept (built) |
+| 134 | To do: mark a problem report fixed | DeptTodoUI `rep` | dpTask | Dept members | Departments | page:dept (built) |
+| 135 | Department Students tab → open a boy | DepartmentsPage `boy` | dpOpen | Dept members | Departments | page:dept (built) |
 | | **Library and assigning** | | | | | |
 | 136 | Library & Command Center: shelves, search every lesson | StaffLibrary `#lbx-btn` | libCatalog, libRoster | All staff | Teachers › Prepare › Playlists (and Assign work in main) | k:lib |
 | 137 | Tick boys, group chips, Everyone, Clear, find a boy | StaffLibrary left pane | libRoster | All staff | Library | k:lib → #1132: page:assign (built) |
@@ -207,17 +208,17 @@ Read from `origin/main` (2026-12-01) and the open PR #1132 branch `claude/exciti
 | 171 | Give it back now | StaffClasses `giveback` | ycGiveBack | All staff | Who gets what, when | page:ycacc (built) |
 | 172 | School afternoon schedule: Teacher Time off/test/on, period times | StaffClasses `settings`/`live`/`savesettings` | ycSaveSettings | Head | Administration › School settings › Teacher Time for the school | page:ycset (built) |
 | | **This week (StaffDesk + StaffLive)** | | | | | |
-| 173 | This week summary: shining, big jump, needs a nudge, stuck on the same lesson, lessons mastered, where they are now | StaffDesk tab `wk` | sgWeek | All staff | Teachers › Give work › This week | k:wk |
-| 174 | Week back / this week / reload | StaffDesk `wkb`/`wkre` | sgWeek | All staff | This week | k:wk |
-| 175 | Copy or email the weekly summary | StaffDesk `wkcopy`/`wkmail` | (none) | All staff | This week | k:wk |
-| 176 | From their rebbe and teachers (this week's notes) | StaffDesk | sgWeekNotes | All staff | This week | k:wk |
-| 177 | One goal for the whole class (sent to every boy) | StaffDesk `cg`/`cggo` | sgNoteMany (goal) | All staff | This week | k:wk |
-| 178 | Shout-out from the week list (mazel tov / big jump) | StaffDesk `shout` | sgNote | All staff | This week | k:wk |
-| 179 | Parent reports for the whole class | StaffDesk `repall` | sgWeek, sgNotes | All staff | This week | k:wk |
-| 180 | Parsha of the week: set, level, note, clear | StaffLive `parset`/`parclr` | sgParshaInfo, sgSetParsha | All staff | This week | k:wk |
-| 181 | Chavrusa Arena: open / close, list | StaffLive `aron`/`aroff`/`arlist` | arSet | All staff | This week | k:wk |
-| 182 | Chumash by Parsha: set the page level for everyone | StaffLive `chmopen`/`chall` | sgChmSetLevel | All staff | This week | k:wk |
-| 183 | Class Chidon: pick subject/topic or Parsha, teams, start, reveal, next, end, play again | StaffLive `chnew`/`subj`/`teams`/`go`/`start`/`reveal`/`next`/`end` | chOpen, chPoll, chStep, sgPickCatalog | All staff | NONE (inside This week only) | k:wk (not listed in TOOLS) |
+| 173 | This week summary: shining, big jump, needs a nudge, stuck on the same lesson, lessons mastered, where they are now | StaffDesk tab `wk` | sgWeek | All staff | Teachers › Give work › This week | page:week (built) |
+| 174 | Week back / this week / reload | StaffDesk `wkb`/`wkre` | sgWeek | All staff | This week | page:week (built) |
+| 175 | Copy or email the weekly summary | StaffDesk `wkcopy`/`wkmail` | (none) | All staff | This week | page:week (built) |
+| 176 | From their rebbe and teachers (this week's notes) | StaffDesk | sgWeekNotes | All staff | This week | page:week (built) |
+| 177 | One goal for the whole class (sent to every boy) | StaffDesk `cg`/`cggo` | sgNoteMany (goal) | All staff | This week | page:week (built) |
+| 178 | Shout-out from the week list (mazel tov / big jump) | StaffDesk `shout` | sgNote | All staff | This week | page:week (built) |
+| 179 | Parent reports for the whole class | StaffDesk `repall` | sgWeek, sgNotes | All staff | This week | page:famweek (built: one weekly page per boy, print all; This week has a button to it) |
+| 180 | Parsha of the week: set, level, note, clear | StaffLive `parset`/`parclr` | sgParshaInfo, sgSetParsha | All staff | This week | page:week (built) |
+| 181 | Chavrusa Arena: open / close, list | StaffLive `aron`/`aroff`/`arlist` | arSet | All staff | This week | page:week (built) |
+| 182 | Chumash by Parsha: set the page level for everyone | StaffLive `chmopen`/`chall` | sgChmSetLevel | All staff | This week | page:week (built) |
+| 183 | Class Chidon: pick subject/topic or Parsha, teams, start, reveal, next, end, play again | StaffLive `chnew`/`subj`/`teams`/`go`/`start`/`reveal`/`next`/`end` | chOpen, chPoll, chStep, sgPickCatalog | All staff | NONE (inside This week only) | MISSING (Class Chidon: no portal door yet) |
 | 184 | Class Olam Haba sky (full screen) | StaffLive `sky`/`skyfs` | sgClassSky | All staff | NONE (inside Walk-around / This week) | page:walk › Class Olam Haba sky (built) |
 | 185 | Good Shabbos message to all | StaffLive `shab`/`tmgo` | sgNoteMany | All staff | NONE (inside Walk-around / This week) | page:walk › Good Shabbos message to all (built) |
 | 186 | Torah moment for several boys | StaffLive `torah` (many) | sgNoteMany | All staff | NONE (inside Walk-around) | page:walk (built, one boy at a time) |
@@ -237,20 +238,20 @@ Read from `origin/main` (2026-12-01) and the open PR #1132 branch `claude/exciti
 | 198 | Edit a family contact (parents, email, phone) | StaffScreen `famedit`/`famsave` | sgFamilySet | Head | Administration › Parents and families › Family contacts | page:famcontacts (built, Head) |
 | 199 | Paste a list of family contacts | StaffScreen `fambulk` | sgFamilyBulk | Head | Family contacts | page:famcontacts (built, Head) |
 | 200 | Families & access chooser (Families, Access, Schools) | StaffHome `dlg:fam` (A.famall) | (none) | School admin | Administration (groups) | built (portal groups replace it) |
-| 201 | Access & Parents panel | StaffAccess `#acOpen` | acAdminLoad, acMyScope | School admin | Administration › Parents and families › Parents | page:parents / page:scope / page:movesch (built; the panel is split) |
+| 201 | Access & Parents panel | StaffAccess `#acOpen` | acAdminLoad, acMyScope | School admin | Administration › Parents and families › Parents | page:parents / page:scope / page:schools (built; the panel is split) |
 | 202 | Parents tab: add / edit a parent, his children, title, phone, email, active | StaffAccess Parents | acSaveParent | School admin | Parents | page:parents (built) |
 | 203 | New parent code | StaffAccess `[data-code]` | acParentNewCode | School admin | Parents | page:parents (built; asks once, shown once) |
 | 204 | Staff tab: each staff member's school, scope (whole school / my classes), role | StaffAccess Staff | acSaveStaffScope | School admin (admin role: Head) | Administration › Staff › Who sees which boys | page:scope (built) |
-| 205 | Students tab: move picked students to a school | StaffAccess Students | acMoveStudents | Head (portal says School admin) | Administration › Schools › Move boys between schools | page:movesch (built; the tool now says Head of School, as the server does) |
-| 206 | Schools tab: add a school, rename, kind | StaffAccess Schools | acSaveSchool | Head | NONE (Schools, families and pods is the closest) | page:movesch › Schools (built, Head) |
+| 205 | Students tab: move picked students to a school | StaffAccess Students | acMoveStudents | Head (portal says School admin) | Administration › Schools › Move boys between schools | page:schools (built: tick boys, Move, Undo; Name and look; Make one) |
+| 206 | Schools tab: add a school, rename, kind | StaffAccess Schools | acSaveSchool | Head | NONE (Schools, families and pods is the closest) | page:schools (built: tick boys, Move, Undo; Name and look; Make one) |
 | 207 | Curriculum button in Access panel | StaffAccess `#acCur` | msAppUrl | School admin | Curriculum menus | page (built) |
-| 208 | Schools & Families home (every school, family, pod, kids, parents) | SchoolBuilderPage `open`/`school`/`home` | sbLoad, acMyScope | School admin / Head | Administration › Schools › Schools, families and pods | k:schools |
-| 209 | Make a school, family or pod (wizard: kind, name and look, kids, parents) | SchoolBuilderPage `wiz`/`kind`/... | sbCreate | Head | Schools, families and pods | k:schools |
-| 210 | Add kids (type or paste a list) | SchoolBuilderPage `addkids`/`kpaste`/`ago` | sbAddKids | School admin | Schools, families and pods | k:schools |
-| 211 | Add a parent to a school/family | SchoolBuilderPage `addpar`/`pgo` | acSaveParent | School admin | Schools, families and pods | k:schools |
-| 212 | Move kids between groups, Undo | SchoolBuilderPage `pick`/`move`/`undo` | sbMove | School admin | Schools, families and pods | k:schools |
-| 213 | New codes and welcome cards, print | SchoolBuilderPage `codes`/`print` | sbNewCode | School admin | Schools, families and pods | k:schools |
-| 214 | Name and look (emoji, color) | SchoolBuilderPage `style`/`ssave` | sbStyle | School admin | Schools, families and pods | k:schools |
+| 208 | Schools & Families home (every school, family, pod, kids, parents) | SchoolBuilderPage `open`/`school`/`home` | sbLoad, acMyScope | School admin / Head | Administration › Schools › Schools, families and pods | page:schools (built) |
+| 209 | Make a school, family or pod (wizard: kind, name and look, kids, parents) | SchoolBuilderPage `wiz`/`kind`/... | sbCreate | Head | Schools, families and pods | page:schools (built) |
+| 210 | Add kids (type or paste a list) | SchoolBuilderPage `addkids`/`kpaste`/`ago` | sbAddKids | School admin | Schools, families and pods | page:schools (built) |
+| 211 | Add a parent to a school/family | SchoolBuilderPage `addpar`/`pgo` | acSaveParent | School admin | Schools, families and pods | page:schools › Make one (parents with the new family) and page:parents (add a parent; the Schools page's parent names open it) |
+| 212 | Move kids between groups, Undo | SchoolBuilderPage `pick`/`move`/`undo` | sbMove | School admin | Schools, families and pods | page:schools (built) |
+| 213 | New codes and welcome cards, print | SchoolBuilderPage `codes`/`print` | sbNewCode | School admin | Schools, families and pods | page:schools (built) |
+| 214 | Name and look (emoji, color) | SchoolBuilderPage `style`/`ssave` | sbStyle | School admin | Schools, families and pods | page:schools (built) |
 | | **Grades and class lists** | | | | | |
 | 215 | Class lists and grades panel | GradeIntakeUI `#giBtn` | lblGradesToConfirm | School admin | Administration › Grades and classes › Grades and class lists | page:grades (built) |
 | 216 | Paste a class list: preview, save all | GradeIntakeUI `preview`/`save` | lblClassPreview, lblClassSave | School admin | Grades and class lists | page:grades (built) |
