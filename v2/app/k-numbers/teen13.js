@@ -61,6 +61,20 @@ export function mount(host, opt) {
   const TEN = makeTin(), ONES = makeTin();
   function put(tin, i, blue) { const c = tin.cups[i]; if (c.cake) return; c.cake = cupcake(blue); c.anchor.add(c.cake); }
   function clearTin(tin) { tin.cups.forEach(c => { if (c.cake) { c.anchor.remove(c.cake); c.cake = null; } }); }
+
+  /* ---------------- pencils to bundle (Bundle it): loose pencils on the table; ten go into the cup and get a ribbon ---------------- */
+  const pencilCols = ['#FFB31A', '#4FA8FF', '#22B45E', '#FF6FA8', '#A779FF'];
+  const woodM = new THREE.MeshStandardMaterial({ color: '#F1D3A1', roughness: 0.7 }), leadM = new THREE.MeshStandardMaterial({ color: '#3B3B48' });
+  function pencil(j) { const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 1.1, 6), new THREE.MeshStandardMaterial({ color: pencilCols[j % 5], roughness: 0.5 })); b.castShadow = true; g.add(b);
+    const tip = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.2, 6), woodM); tip.position.y = 0.65; g.add(tip); const pt = new THREE.Mesh(new THREE.ConeGeometry(0.025, 0.07, 6), leadM); pt.position.y = 0.74; g.add(pt); return g; }
+  const pcup = new THREE.Group(); scene.add(pcup); pcup.visible = false;
+  { const m = new THREE.MeshStandardMaterial({ color: '#E8D2B0', roughness: 0.6, side: THREE.DoubleSide }); const c = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.38, 0.8, 32, 1, true), m); c.position.y = 0.4; c.castShadow = true; pcup.add(c);
+    const b = new THREE.Mesh(new THREE.CircleGeometry(0.38, 32), m); b.rotation.x = -Math.PI / 2; b.position.y = 0.02; pcup.add(b); }
+  const ribbon = new THREE.Mesh(new THREE.TorusGeometry(0.44, 0.06, 10, 40), new THREE.MeshStandardMaterial({ color: '#E8384F', roughness: 0.5 })); ribbon.rotation.x = Math.PI / 2; ribbon.position.y = 0.5; ribbon.visible = false; pcup.add(ribbon);
+  let pencils = [], bundled = [];
+  const loosePos = (j, n) => { const per = narrow ? 5 : 10, row = Math.floor(j / per), col = j % per, inRow = Math.min(per, n - row * per); if (narrow) { const c2 = Math.floor(j / 7), r2 = j % 7; return new THREE.Vector3(-1.05 + c2 * 1.15, 0.08, -0.45 + r2 * 0.32); }   /* phone: shorter pencils lying sideways, three columns of seven */
+    return new THREE.Vector3((col - (inRow - 1) / 2) * 0.42 + 0.9, 0.08, row * 1.1); };   /* phone: rows of five */
+
   /* ---------------- tap spots ---------------- */
   const layer = document.createElement('div'); layer.className = 'p6layer'; host.appendChild(layer);
   const spots = new Map();
@@ -77,7 +91,7 @@ export function mount(host, opt) {
   function band() { const b = typeof opt.band === 'function' ? opt.band() : opt.band; return b || [0, Hh]; }
   function layout() {
     TEN.g.position.set(narrow ? 0 : -2.35, 0, narrow ? -1.15 : 0.3); ONES.g.position.set(narrow ? 0 : 2.35, 0, narrow ? 1.35 : 0.3); TEN.g.scale.setScalar(narrow ? 0.85 : 0.88); ONES.g.scale.setScalar(narrow ? 0.85 : 0.88);
-    kids.forEach((k, i) => k.m.position.set(narrow ? (i ? 1.9 : -1.9) : (i ? 4.0 : -4.0), 0.35, -3.1));
+    kids.forEach((k, i) => k.m.position.set(narrow ? (i ? 1.9 : -1.9) : (i ? 4.0 : -4.0), 0.35, -3.1)); pcup.position.set(narrow ? -1.65 : -3.2, 0, narrow ? -1.3 : 0.3); pcup.scale.setScalar(narrow ? 1.25 : 1.15);
   }
   function fit() {
     Wd = host.clientWidth || innerWidth; Hh = host.clientHeight || innerHeight; renderer.setSize(Wd, Hh, false); narrow = Wd < Hh * 0.95 || Wd < 700; layout();
@@ -106,6 +120,17 @@ export function mount(host, opt) {
     async addOne() { const i = ONES.cups.findIndex(c => !c.cake); if (i < 0) return false; const c = ONES.cups[i]; c.cake = cupcake(true); c.anchor.add(c.cake); const k = c.cake; NK.sound.pop();
       await tween(300, e => { k.position.y = (1 - e) * 1.2; }); return true; },
     async takeOne() { let i = -1; ONES.cups.forEach((c, j) => { if (c.cake) i = j; }); if (i < 0) return false; const c = ONES.cups[i], k = c.cake; c.cake = null; await tween(260, e => { k.position.y = e * 1.2; k.scale.setScalar(1 - e); }); c.anchor.remove(k); return true; },
+    /* pencils (Bundle it) */
+    pencilMode(on) { TEN.g.visible = ONES.g.visible = !on; pcup.visible = on; api.spots(false); if (!on) { pencils.concat(bundled).forEach(p => p.parent && p.parent.remove(p)); pencils = []; bundled = []; } },
+    setPencils(n) { api.pencilMode(true); pencils.concat(bundled).forEach(p => p.parent && p.parent.remove(p)); pencils = []; bundled = []; ribbon.visible = false;
+      for (let j = 0; j < n; j++) { const p = pencil(j); p.rotation.x = -Math.PI / 2; if (narrow) { p.rotation.z = -Math.PI / 2; p.scale.setScalar(0.75); } p.position.copy(loosePos(j, n)); p.userData.id = 'pc' + j; scene.add(p); pencils.push(p); } },
+    pencilSpots(on) { for (let j = 0; j < 20; j++) unspot('pc' + j); if (on) pencils.forEach(p => spot(p.userData.id, p, { r: 0.22, y: 0.1, min: 52 })); },
+    loose: () => pencils.slice(), bundledCount: () => bundled.length,
+    async bundleOne(id) { const p = pencils.find(x => x.userData.id === id) || pencils[0]; if (!p || bundled.length >= 10) return false; unspot(p.userData.id); pencils.splice(pencils.indexOf(p), 1); NK.sound.pop();
+      const j = bundled.length, a = j / 10 * Math.PI * 2, to = pcup.position.clone().add(new THREE.Vector3(Math.cos(a) * 0.2, 0.75, Math.sin(a) * 0.2)), from = p.position.clone(), r0 = p.rotation.x, z0 = p.rotation.z; bundled.push(p);
+      await tween(380, e => { p.position.lerpVectors(from, to, e); p.position.y += Math.sin(Math.PI * e) * 0.8; p.rotation.x = r0 * (1 - e); p.rotation.z = z0 * (1 - e); }); p.position.copy(to); p.rotation.x = 0; p.rotation.z = 0;
+      if (bundled.length === 10) { ribbon.visible = true; await tween(400, e => { ribbon.scale.setScalar(0.6 + 0.4 * e); }); } return true; },
+    bundledList: () => bundled.slice(), ribbonOn: () => ribbon.visible,
     tenCakes: () => TEN.cups.filter(c => c.cake).map(c => c.cake), oneCakes: () => ONES.cups.filter(c => c.cake).map(c => c.cake),
     async bumpAll(list, say) { for (let i = 0; i < list.length; i++) { const o = list[i], y0 = o.position.y; await tween(240, (e, t) => { o.position.y = y0 + Math.sin(Math.PI * t) * 0.35; }); o.position.y = y0; if (say) await say(i); } },
     async glowTen() { const cs = api.tenCakes(); await tween(500, (e, t) => cs.forEach(o => { o.position.y = Math.sin(Math.PI * t) * 0.3; })); },

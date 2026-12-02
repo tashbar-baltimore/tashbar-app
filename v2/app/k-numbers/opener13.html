@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teen Numbers — Kindergarten Numbers</title>
+<!-- Kindergarten Numbers, Unit 13 "Teen numbers": the UNIT OPENER, a short lesson at the calm 3D bakery with two muffin tins.
+     The left tin holds ten: one tap fills it ("a full tin is ten"). Three more go in the right tin: eleven, twelve, thirteen. "Ten and three, thirteen!"
+     The written 16: the 1 is the ten, the 6 is six more. The call-and-answer song "Ten and three..." "thirteen!" (stand up).
+     His turn: fourteen; he shows on two hands how many go with the ten (four). He taps the big arrow to go on. -->
+<script type="importmap">{ "imports": { "three": "./lib/three.module.min.js" } }</script>
+<link rel="stylesheet" href="frame.css"><link rel="stylesheet" href="unit5.css"><link rel="stylesheet" href="unit6.css"><link rel="stylesheet" href="unit10.css"><link rel="stylesheet" href="hands-side.css">
+<style>#go{ visibility:hidden; animation:pulse 1.2s infinite; } #go.on{ visibility:visible; } #hh[hidden], #check[hidden], .sent[hidden]{ display:none; }
+.sent{ display:flex; align-items:center; gap:6px; background:#fff; border-radius:20px; padding:6px 12px; } .sent .n{ height:clamp(52px,8vh,68px); display:flex; } .sent .n svg{ height:100%; width:auto; }
+.sent b{ font:900 clamp(30px,5vh,44px)/1 system-ui, sans-serif; color:#5A4A3A; } .sent b.plus{ color:#22B45E; }
+@media (max-width:760px), (max-aspect-ratio:4/5){ .ui{ flex-wrap:wrap; width:min(100%,370px); } }</style>
+</head>
+<body>
+<div id="world"></div>
+<div id="game" class="locked"><div class="stage s6" id="stage">
+  <div class="ui" id="panel">
+    <div class="sent" id="sent" hidden></div>
+    <div id="hh" hidden></div>
+    <button id="check" class="bigbtn btn3d b-sun" aria-label="Check" hidden><svg viewBox="0 0 48 48"><path d="M10 25l9 9 19-20" stroke="#2B2350" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button id="go" class="bigbtn btn3d b-green" aria-label="Go on"><svg viewBox="0 0 48 48"><path d="M8 24h28M26 12l12 12-12 12" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+</div></div>
+<script src="kit.js"></script><script src="frame.js"></script><script src="unit5.js"></script>
+<script type="module">
+import { mount } from './teen13.js';
+const $ = id => document.getElementById(id);
+let K, H, done, asking = false;
+const band = () => [innerWidth < 760 ? 80 : 92, $('panel').getBoundingClientRect().top - 8];
+const big = n => '<span class="n">' + (n > 9 ? U5.num(1) + U5.num(n % 10) : U5.num(n)) + '</span>';
+function sent(n, k) { $('sent').hidden = false; $('sent').innerHTML = big(n) + '<b>=</b>' + big(10) + '<b class="plus">+</b>' + (k == null ? '<b>?</b>' : big(k)); requestAnimationFrame(() => K.fit && K.fit()); }
+function only(n) { $('sent').hidden = false; $('sent').innerHTML = big(n); }
+const SLIDES = [
+  async F => { K.show(0, 0); await F.say('A muffin tin holds ten.'); await K.fillTen(); await F.say('A full tin is ten!');
+    await F.say('Now some more. Count on from ten.', { noRepeat: true }); for (const n of [11, 12, 13]) { await K.addOne(); await F.say(F.Word(n) + '!', { noRepeat: true }); }
+    only(13); await F.say('Ten and three, thirteen!'); },
+  async F => { K.show(10, 6); only(16); await F.say('This is sixteen.'); await K.glowTen(); await F.say('The one means one full ten.');
+    const ones = K.oneCakes(); await K.bumpAll(ones, i => F.say(F.Word(i + 1) + (i === ones.length - 1 ? '.' : ','), { noRepeat: true }));
+    sent(16, 6); await F.say('The six means six more. Ten and six!'); },
+  async F => { $('sent').hidden = true; await F.say('A song! I start, you finish.'); await F.chant('Ten and three...', true, 'thirteen!'); },
+  async F => { K.show(10, 4); sent(14, null); await F.say('Your turn! This is fourteen.');
+    asking = true; $('hh').hidden = $('check').hidden = false; $('go').hidden = true; requestAnimationFrame(() => K.fit && K.fit());
+    await F.say('Ten and how many? Show me.', { repeat: 'Count the cupcakes in the small tin. Show me.' }); }
+];
+FR.game({
+  id: 'u13-opener', title: 'Teen Numbers', rounds: SLIDES.length, stars: () => 3,
+  hero: '<div class="hero6"><img src="art/mendy-happy.png" alt=""></div>',
+  endSay: () => "Great! Now let's build teen numbers!",
+  init() {
+    K = mount($('world'), { kids: ['mendy', 'dovid'], band }); H = U5.hands(0, true); $('hh').appendChild(H.el);
+    $('go').addEventListener('click', () => { if (GAME.phase !== 'answer' || asking) return; NK.sound.pop(); $('go').classList.remove('on'); GAME.phase = 'busy'; const d = done; done = null; d(true); });
+    $('check').addEventListener('click', async () => { NK.unlock(); if (GAME.phase !== 'answer' || !asking) return; GAME.phase = 'busy'; H.lock(true);
+      if (H.count() !== 4) { FR.oops($('check')); await FR.say("Let's look. The big tin is ten. Count the small tin:"); const it = K.oneCakes();
+        await K.bumpAll(it, i => FR.say(FR.Word(i + 1) + (i === it.length - 1 ? '.' : ','), { noRepeat: true })); H.set(0); H.lock(false); await FR.say('Show me on your hands.'); GAME.phase = 'answer'; return; }
+      asking = false; sent(14, 4); await FR.yes($('check'), 'Yes! Fourteen is ten and four!'); const d = done; done = null; d(true); });
+  },
+  round: (F, i) => new Promise(async res => {
+    GAME.phase = 'busy'; F.lock(true); $('go').classList.remove('on'); await SLIDES[i](F); done = res; GAME.phase = 'answer'; F.lock(false);
+    if (asking) { H.lock(false); GAME.right = () => H.moves(4, '#hh').concat([{ tap: '#check' }]); GAME.wrong = () => H.moves(3, '#hh').concat([{ tap: '#check' }]); }
+    else { GAME.right = () => [{ tap: '#go' }]; GAME.wrong = null; $('go').classList.add('on'); }
+  })
+});
+</script>
+</body>
+</html>
