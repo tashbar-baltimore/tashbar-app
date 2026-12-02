@@ -17,6 +17,10 @@ const GONE = [
       [/className='tlpanels'|\.tlpanels\b/, 'the old home "More worlds" panel row (Shine)'], [/#app:has\(>header\.hero\)/, 'the old home order rules (Shine)'],
       [/lg-today|function filterLib\(|function decorate\(\)\{\s*if\(!LG/, 'the old home Today box and Library filters (LblGateUI)'], [/getElementById\('hlx-lib'\)|#hlx-shelf/, 'the old Library shelf (hlx-*)'],
       [/\.hptile\b/, 'an old home tile (hptile)'], [/#tlmenu\b/, 'the old corner menu (#tlmenu)'], [/\.tl-out\b/, 'the old floating Sign out (.tl-out)']] }
+  /* 4. QuestPage: the old sign-in card, the old hub helpers and the old end-of-lesson pieces (one result screen in the new look) */
+  ,{ code: [[/class="si2"|\.si2\b|class="pad2|\.keys2\b|class="waiting"/, 'the old sign-in card (QuestPage vSignin)'], [/window\.TL_SIGNIN_SHELL/, 'the old sign-in off switch (it brought back the old card)'],
+      [/function ladderHTML\(|function badgeCard\(|function ringSVG\(/, 'the old hub helpers (level ladder, badge cards, ring)'], [/function jRevealHTML\(|id=\\?"journey-css/, 'the old journey map and its new-land reveal'],
+      [/class="pay slip"|class="res-xp|function badgeHTML\(/, 'the old end-of-lesson bank slip, level bar and badge cards'], [/K\.pop\(\{ id:'shm-pay'/, 'the paycheck pop-up over the result screen (My money shows the lines)']] }
 ];
 module.exports = function () {
   const root = path.join(__dirname, '..', '..'), fails = [], oks = [];

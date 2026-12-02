@@ -10,8 +10,8 @@
    Server: stInfo and stBuy (src/Store.js) through SHK.call; his goal and what he wears save with saveStudent (msSave). THE SERVER SETS
    EVERY AMOUNT: this file shows the balance, prices and rows the server sends and never sets a price, a reward or a balance.
    THE MONEY ENGINE (moved here from StoreKid.html so the old file can be deleted): the store items' effects (tap blasts, trails, app colors,
-   buddies, sounds, fireworks, the confetti cannon; window.TL_STORE_FX, tlTapStyle, tlStoreTrailOn), the money badge (#tlcash), the paycheck
-   receipt after a lesson and Thursday/Friday payday. While StoreKid.html is still loaded it keeps doing these, so the engine here switches
+   buddies, sounds, fireworks, the confetti cannon; window.TL_STORE_FX, tlTapStyle, tlStoreTrailOn), the money badge (#tlcash), and Thursday/Friday
+   payday (the paycheck pop-up after a lesson is deleted: My money shows his latest deposit). While StoreKid.html is still loaded it keeps doing these, so the engine here switches
    itself on only when StoreKid is gone (no double receipts, no double trails). SHM.fx holds the same tables either way.
    Grade 2 and up only (SHK.on()); never anything for a Kindergarten or Grade 1 boy. Nothing is drawn by script at rest: no timers that
    change the page; movement is CSS, or a short burst right after he taps. No double slash anywhere in this file. */
@@ -120,14 +120,6 @@ const item=id=>M.info?(M.info.items||[]).find(x=>x.id===id):null;
 .shm-rain{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .shm-rain i{position:absolute;top:-40px;font-style:normal;font-size:26px;animation:shm-fall 2.6s ease-in both}
 @keyframes shm-fall{to{transform:translateY(260px) rotate(200deg);opacity:0}}
-.shm-recpop .shk-card{max-width:440px}
-.shm-paper{position:relative;background:#FFFEF7;border-radius:8px;padding:16px 18px 20px;font:600 16px/1.35 ui-monospace,Menlo,Consolas,monospace;color:#1F2937;box-shadow:inset 0 0 0 1px #F1E7C4}
-.shm-paper .sub{text-align:center;color:#6B7280;font-size:16px;margin-bottom:10px}
-.shm-paper .ln{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed #D1D5DB;animation:shm-print .3s ease both;animation-delay:calc(var(--i,0) * .26s + .25s)}
-.shm-paper .ln.tot{border-bottom:0;border-top:3px double #1F2937;margin-top:6px;padding-top:10px;font-size:22px;font-weight:800}
-@keyframes shm-print{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-.shm-stamp{display:block;width:max-content;margin:10px auto 0;border:4px solid #DC2626;color:#DC2626;font:900 26px system-ui,sans-serif;padding:0 14px;border-radius:10px;letter-spacing:.12em;opacity:0;transform:rotate(-8deg) scale(2.2);animation:shm-stamp .35s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(var(--n,1) * .26s + .6s)}
-@keyframes shm-stamp{to{transform:rotate(-8deg) scale(1);opacity:.9}}
 .shm-acts{display:flex;justify-content:center;margin-top:14px}
 .shm-fly{position:fixed;z-index:2147483400;pointer-events:none;font-size:30px;will-change:transform}
 #tlcash.shm-badge{position:fixed;left:16px;bottom:16px;z-index:2147483300;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 14px;border-radius:14px;background:rgba(255,255,255,.94);border:1px solid #D1FAE5;pointer-events:none}
@@ -150,7 +142,7 @@ body.st-theme-gold{background:linear-gradient(160deg,#FEF3C7,#E9C46A 50%,#B08968
  .shm-rows .r{grid-template-columns:1fr auto;gap:2px 10px}.shm-rows .r small{grid-column:1/-1}.shm-rows .r em{grid-column:2}
  .shm .shk-tiles{grid-template-columns:1fr 1fr}.shm .tlk.tlk-tile.shk-tile{padding:12px}.shm-grid{grid-template-columns:1fr}.shm-week{gap:4px}.shm-club{grid-template-columns:1fr}
  .shm .shk-top .tlk-pill{font-size:16px;padding:6px 10px}.shm .shk-top:has(.tlk-back)>.tlk-pill{display:none}.shm .shk-top:has(.tlk-back){flex-wrap:wrap;row-gap:8px}.shm .shk-top:has(.tlk-back) .shk-plaque{min-width:auto;flex:0 0 auto}.shm .shk-top .shk-plaque img{width:30px;height:30px}#tlcash.shm-badge{left:10px;bottom:10px}}
-@media (prefers-reduced-motion:reduce){.shm-coin img,.shm-coin span,.shm-shine,.shm-item,.shm-item .em,.shm-sky span,.shm-week i,.shm-rain i,.stpet,.st-frame-fire,.st-frame-rainbow{animation:none!important}.shm-paper .ln,.shm-stamp{animation-duration:.01s!important;animation-delay:0s!important}}`; document.head.appendChild(s); })();
+@media (prefers-reduced-motion:reduce){.shm-coin img,.shm-coin span,.shm-shine,.shm-item,.shm-item .em,.shm-sky span,.shm-week i,.shm-rain i,.stpet,.st-frame-fire,.st-frame-rainbow{animation:none!important}.shm-stamp{animation-duration:.01s!important;animation-delay:0s!important}}`; document.head.appendChild(s); })();
 
 /* ---------- sounds (made here, no files; off when his sound is off) ---------- */
 /* 2026-12-01 sound everywhere: register, printer, stamp and hooray try the shared library (TLK.sfx) first; the made-here sound is the fallback. The bought duck and drum sounds stay as they are. */
@@ -161,8 +153,6 @@ function noise(w,d,v,hz){ const c=ac(); if(!c) return; const t=c.currentTime+w, 
 function quack(){ const c=ac(); if(!c) return; const t=c.currentTime, o=c.createOscillator(), g=c.createGain(), f=c.createBiquadFilter(); o.type='sawtooth'; o.frequency.setValueAtTime(620,t); o.frequency.exponentialRampToValueAtTime(330,t+.18); f.type='bandpass'; f.frequency.value=1100; f.Q.value=3; g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(.3,t+.02); g.gain.exponentialRampToValueAtTime(.001,t+.22); o.connect(f); f.connect(g); g.connect(c.destination); o.start(t); o.stop(t+.25); }
 function drum(){ tone(110,0,.18,.35,'sine'); tone(160,.12,.16,.3,'sine'); noise(.24,.35,.25,4000); }
 function register(){ if(LX('coin')) return; noise(0,.06,.35,1500); tone(1760,.06,.5,.12,'sine'); tone(2637,.12,.6,.1,'sine'); tone(3520,.2,.7,.08,'sine'); }
-function printer(n){ if(LX('tick',{v:.7})) return; for(let k=0;k<n;k++) noise(k*.06,.04,.12,3000); }
-function thunk(){ if(LX('thunk')) return; tone(90,0,.25,.4,'sine'); noise(0,.08,.25,600); }
 function hooray(){ if(LX('done')) return; [[523,0],[659,.1],[784,.2],[1047,.32],[1319,.46],[1568,.6]].forEach(([f,w])=>{ tone(f,w,.45,.12,'triangle'); }); }
 function confettiBurst(){ try{ if(typeof confetti==='function') confetti(); }catch(e){} }
 function bills(){ return ST().wear&&ST().wear.coins==='gold-coins'?['🪙','🪙','💰','🥇']:['💵','💵','💵','💰']; }
@@ -506,7 +496,7 @@ function spendShow(x,spent){ try{ const box=document.querySelector('#shk-store .
  register(); setTimeout(hooray,450); if(x.kind==='donate'||x.cents>=100000) setTimeout(confettiBurst,600); }catch(e){} }
 
 /* ---------- taps inside the money places ---------- */
-document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.target.closest('[data-shm]'); if(!b||!b.closest('#shk-bank,#shk-store,#shk-shm-pay')) return;
+document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.target.closest('[data-shm]'); if(!b||!b.closest('#shk-bank,#shk-store')) return;
  if(b.disabled) return; const a=b.getAttribute('data-shm');
  if(a==='view'){ openBank(b.dataset.v); return; }
  if(a==='lesson'){ K.openLesson(b.dataset.id); return; }
@@ -520,7 +510,6 @@ document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.tar
  if(a==='goal'){ const s=ST(); if(s.goal===b.dataset.id) delete s.goal; else s.goal=b.dataset.id; save(); drawStore(); return; }
  if(a==='wear'){ const x=item(b.dataset.id), s=ST(); if(!x) return; if(s.wear[x.slot]===x.id) delete s.wear[x.slot]; else s.wear[x.slot]=x.id; save(); drawStore(); refreshFx(); return; }
  if(a==='amt'){ M.gift.amt=Number(b.dataset.a)||5; drawStore(); return; }
- if(a==='deposit'){ K.close('shm-pay','x'); return; }
 });
 document.addEventListener('click',e=>{ const el=e.target&&e.target.closest&&e.target.closest('.shm-pv'); if(el){ el._run=0; pvRun(el); } });
 document.addEventListener('input',e=>{ if(e.target&&e.target.id==='shm-gq'){ M.gift.q=e.target.value; const pos=e.target.selectionStart; drawStore(); const n=document.getElementById('shm-gq'); if(n){ n.focus(); try{ n.setSelectionRange(pos,pos); }catch(x){} } } });
@@ -529,14 +518,8 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&M.ask&&(isOpen('st
 
 /* ================= THE PAYCHECK (after a lesson) and PAYDAY ================= */
 function group(rows){ const m=new Map(); rows.forEach(r=>{ const k=String(r.why||'Earned')+'|'+r.amt; const g=m.get(k)||{why:String(r.why||'Earned'),amt:Number(r.amt)||0,n:0}; g.n++; m.set(k,g); }); return [...m.values()].sort((a,b)=>b.amt*b.n-a.amt*a.n); }
-function receipt(rows){ if(!rows||!rows.length||isOpen('shm-pay')||k1()) return false;
- const g=group(rows), tot=rows.reduce((a,r)=>a+(Number(r.amt)||0),0), d=new Date();
- const lines=g.map((x,k)=>`<div class="ln" style="--i:${k}"><span>${x.n>1?x.n+' × ':''}${E(why(x.why).slice(0,46))}</span><b>${$(x.amt*x.n)}</b></div>`).join('');
- K.pop({ id:'shm-pay', world:'k', cls:'shm-recpop', title:'Paycheck', icon:K.has('ycw-ui-coin')?'ycw-ui-coin':'💵',
-  body:`<div class="shm-paper" style="--n:${g.length+1}"><div class="sub">TASHBAR BANK · ${E(d.toLocaleDateString([],{weekday:'long',month:'short',day:'numeric'}))}<br>Pay to: ${E((A.st&&A.st.name)||'')}</div>${lines}<div class="ln tot" style="--i:${g.length}"><span>TOTAL</span><b>${$(tot)}</b></div><span class="shm-stamp">PAID</span></div><div class="shm-acts">${MN('Put it in my bank','data-shm="deposit"')}</div>`,
-  onClose:()=>{ try{ const p=document.getElementById('tlcash'), [tx,ty]=p&&getComputedStyle(p).display!=='none'?center(p):[60,innerHeight-40]; flyMoney(innerWidth/2,innerHeight/2,tx,ty,Math.min(20,6+Math.round(tot/2))); register(); if(p){ p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump'); } }catch(e){} } });
- try{ printer(g.length+1); setTimeout(thunk,(g.length+1)*260+600); }catch(e){}
- return true; }
+/* (2026-12-02, ONE DOOR: "one result screen": the paycheck pop-up after a lesson is DELETED. The lesson's Done screen shows what he earned;
+   the lines are in My money, "My latest deposit".) */
 /* payday: Thursday or Friday, once a week, when he earned something this week: My money opens on My money this week with PAYDAY */
 function weekly(){ try{ const I=M.info, s=ST(); if(!I||!I.week||A.view!=='hub'||k1()||K.open.length||A.overlay) return false;
  if(isPayday()&&s.payday!==I.week.week&&I.week.earned>0){ s.payday=I.week.week; save(); paydayShow(); return true; } }catch(e){} return false; }
@@ -576,13 +559,8 @@ function install(){ if(M.engine||window.TLSTORE) return false; M.engine=true;
   const pet=w.pet&&item(w.pet); if(pet&&!rmo()&&!off&&calm){ if(PR) PR.pet(pet.emoji); }
   else if(pet&&!rmo()&&!off){ const q=document.querySelector('.qcard'); const [x,y]=q?[q.getBoundingClientRect().right-40,q.getBoundingClientRect().top+10]:[innerWidth-90,120]; const e=document.createElement('i'); e.className='stpop'; e.textContent=pet.emoji; e.style.left=x+'px'; e.style.top=y+'px'; document.body.appendChild(e); e.animate([{transform:'translateY(30px) scale(.4)',opacity:0},{transform:'translateY(-20px) scale(1.2) rotate(-10deg)',opacity:1,offset:.4},{transform:'translateY(0) scale(1)',opacity:0}],{duration:1100}).onfinish=()=>e.remove(); }
  } }catch(e){} return _p3?_p3.apply(this,arguments):undefined; };
- /* the paycheck: a lesson started; when its result shows with new money rows, the receipt prints */
- const _sm=window.startMission||(typeof startMission==='function'?startMission:null);
- if(_sm){ startMission=function(){ try{ M.lesson={at:Date.now(),done:false}; }catch(e){} return _sm.apply(this,arguments); }; }
  const _r=render;
  render=function(){ let out; try{ out=_r.apply(this,arguments); } finally { try{
-  if(M.lesson&&!M.lesson.done&&A.st&&window.tlQuiet&&window.tlQuiet()) M.lesson.done=true;   /* QUIET MODE (issue #469): no paycheck show after a quiet lesson */
-  const L=M.lesson; if(L&&!L.done&&A.st){ if(A.view==='result'){ const rows=ledger().filter(r=>r.at>=L.at-3000&&Number(r.amt)>0); if(rows.length){ L.done=true; setTimeout(()=>receipt(rows),900); } } else if(A.view!=='play') L.done=true; }
   if(A.st&&A.view==='hub'&&!k1()){ if(!M.info||Date.now()-M.at>60000) load().then(weekly); else weekly(); }
   colors(); dressHome(); badge();
  }catch(e){ console.error('ShMoney',e); } } return out; };
@@ -595,7 +573,7 @@ const BANK={ id:'bank', name:'My money', world:'k', get icon(){ return K.has('yc
 const STORE={ id:'store', name:'Store', world:'c', get icon(){ return K.has('ycb-ic-store')?'ycb-ic-store':'🛍️'; }, scene:'ycw-c-market', door:'store', order:31,
  sub:()=>'The Grand Market', pill:()=>{ const x=goalItem(); return x&&bal()>=x.cents/100?P('now','You can buy your goal!'):P('money',$(bal())); }, show:()=>K.on(), open:()=>openStore(M.tab||'fun') };
 K.place(BANK); K.place(STORE);
-Object.assign(M,{ load, openBank, openStore, drawStore, receipt, weekly, paydayShow, install, badge, nameHTML, goalLine, cannonHTML, themeClass, colors, pvRun });
+Object.assign(M,{ load, openBank, openStore, drawStore, weekly, paydayShow, install, badge, nameHTML, goalLine, cannonHTML, themeClass, colors, pvRun });
 /* StoreKid.html loads before this file; when it is gone, the engine here takes over by itself */
 install();
 })();

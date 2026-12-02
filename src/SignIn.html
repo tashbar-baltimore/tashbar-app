@@ -72,9 +72,9 @@ SI.gate=gate;
    is on (SND). Reduce motion: no spinning, swinging, flying or dust; the doors fade open and the light fades onto his home.
    Same actions as before: data-act pin / del / signin, typing, the 4th number signs in by itself, A.busy / A.err. The keys keep the
    class sg5keys (tests/lib/warp3d.js). No cross shapes anywhere (no bars across the seam; the sunburst has 36 even rays).
-   Only with the Gate (TL_GATE !== false), only on the boy page. Off switch: window.TL_SIGNIN_SHELL = false (the old card). */
+   Only on the boy page. There is no other sign-in card: QuestPage.html draws only the staff hand-off (2026-12-02). */
 var HEB=function(){ try{ return new Intl.DateTimeFormat('en-u-ca-hebrew',{day:'numeric',month:'long',year:'numeric'}).format(new Date()); }catch(e){ return ''; } };
-var siOn=function(){ try{ return window.TL_SIGNIN_SHELL!==false&&window.TL_GATE!==false&&A.view==='signin'&&!A.staffUrl&&!!window.TLK; }catch(e){ return false; } };
+var siOn=function(){ try{ return A.view==='signin'&&!A.staffUrl&&!!window.TLK; }catch(e){ return false; } };
 var LIFT=['You’ve got this!','Every question makes you stronger.','One step at a time, all the way up.','Today is a great day to learn.','Your Rebbeim are proud of you.','Mistakes help you grow.'];
 var LK={n:0,at:0,err:''};   /* n: numbers typed at the last drawing; at: when the unlocking began; err: the last wrong-code message (its thud plays once) */
 var tone=function(f,d,ty,w,v){ try{ if(typeof SND!=='undefined'&&SND.t&&SND.on!==false) SND.t(f,d,ty||'square',w||0,v||.08); }catch(e){} };
