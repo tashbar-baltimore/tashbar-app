@@ -47,7 +47,7 @@ function css(){ if(document.getElementById('tm-css')) return; const s=document.c
 const YCW_ART={   /* name: slices. Filled in as the pictures arrive and pass their check (art/CATALOG.md) */
  'ycb-paper':1,'ycb-paper-done':1,'ycb-done-tray':1,'ycb-confetti':1,'ycb-ic-lock':1,'ycb-ic-worksheet':1,'ycb-ic-science':1,'ycb-ic-electives':1,
  'ycb-ic-trades':1,'ycb-ic-canteen':1,'ycb-ic-duels':1,'ycb-ic-store':1,'ycw-ic-detective':1,'ycw-ic-blocks':1,'ycw-ic-lab':1,'ycw-ic-library':1,'ycw-ic-calm':1,
- 'ycw-k-sky':3,'ycw-k-far':3,'ycw-k-mid':3,'ycw-k-near':3,'ycw-k-hall':3,'ycw-k-spring':3,'ycw-k-terrace':3,'ycw-k-gate':3,'ycw-k-library':3,'ycw-k-summit':3,'ycw-k-nook':3,'ycw-k-trail':4,
+ 'ycw-k-sky':3,'ycw-k-far':3,'ycw-k-mid':3,'ycw-k-near':3,'ycw-k-hall':3,'ycw-k-spring':3,'ycw-k-terrace':3,'ycw-k-gate-hd-alt':3,'ycw-k-gate-hd-open-alt':3,'ycw-k-library':3,'ycw-k-summit':3,'ycw-k-nook':3,'ycw-k-trail':4,
  'ycw-c-sky':3,'ycw-c-far':3,'ycw-c-mid':3,'ycw-c-near':3,'ycw-c-square':3,'ycw-c-skygate':3,'ycw-c-canteen':3,'ycw-c-market':3,'ycw-c-arena':3,'ycw-c-pavilion':3,'ycw-c-workshop':3,'ycw-c-calm':3,
  'ycw-fx-cloudwall':3,'ycw-fx-rays':3,'ycw-fx-mist':3,'ycw-k-birds':1,'ycw-k-bridge':1,'ycw-c-gondola':1,'ycw-fx-trail':1,'ycw-ui-plaque-kingdom':1,'ycw-ui-plaque-city':1,'ycw-ui-ring':1,
  'ycb-bucket-back':1,'ycb-bucket-glow':1,'ycb-sparkles':1,'ycb-ic-math':1,'ycb-ic-reading':1,'ycb-ic-writing':1,'ycb-ic-chumash':1,
@@ -55,7 +55,7 @@ const YCW_ART={   /* name: slices. Filled in as the pictures arrive and pass the
  'ycw-ic-work':1,'ycw-ic-trail':1,'ycw-ic-profile':1,'ycw-ic-music':1,'ycw-ic-talk':1,'ycw-ic-tracks':1,'ycw-ic-games':1,'ycw-ui-coin':1,'ycw-ui-star':1 };
 const YCI=n=>YCW_ART[n]?`<img src="/pics/${n}.webp" alt="" draggable="false">`:'';
 const YCP=(n,cls)=>{ const k=YCW_ART[n]; if(!k) return ''; const one=i=>`<img src="/pics/${n}${k>1?'-'+(i+1):''}.webp" alt="" draggable="false" decoding="async">`; return `<div class="ycw-pic ${cls||''}">${Array.from({length:k},(_,i)=>one(i)).join('')}</div>`; };
-const YCW_SCENES={ gate:{part:'k',x:-1,y:0,place:'ycw-k-gate'}, terrace:{part:'k',x:0,y:0,place:'ycw-k-terrace'}, hall:{part:'k',x:1,y:0,place:'ycw-k-hall'},
+const YCW_SCENES={ gate:{part:'k',x:-1,y:0,place:'ycw-k-gate-hd-open-alt'}, terrace:{part:'k',x:0,y:0,place:'ycw-k-terrace'}, hall:{part:'k',x:1,y:0,place:'ycw-k-hall'},
   spring:{part:'k',x:2,y:0,place:'ycw-k-spring'}, trail:{part:'k',x:3,y:0,place:'ycw-k-trail'}, city:{part:'c',x:2,y:1,place:'ycw-c-square'} };
 const YCW={el:null,scene:'',cam:{x:0,y:0},fly:null,raf:0,reduce:false};
 try{ YCW.reduce=matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
@@ -105,12 +105,12 @@ function ycCss(){ if(document.getElementById('yc-css')) return; const s=document
 body.yc-world #tl-tourhint{display:none!important}
 body.yc-home.gm-home #ycworld{display:block;z-index:29}
 #ycgate{position:fixed;inset:0;z-index:2147483600;pointer-events:none;overflow:hidden;background:transparent;opacity:0}#ycgate.ycg-go{opacity:1;background:#FFF6DA;animation:ycgOut 3.4s ease-in forwards}#ycgate:not(.ycg-go) *{animation-play-state:paused!important}
-#ycgate .ycg-scene{position:absolute;inset:0;container-type:size;animation:ycgFly 3.2s cubic-bezier(.55,0,.6,1) forwards;transform-origin:62% 46%}
+#ycgate .ycg-scene{position:absolute;inset:0;container-type:size;animation:ycgFly 3.2s cubic-bezier(.55,0,.6,1) forwards;transform-origin:50% 43%}
 #ycgate .ycw-pic{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100cqw,177.78cqh);height:max(100cqh,56.25cqw);display:flex}#ycgate .ycw-pic img{flex:1 1 0;min-width:0;height:100%;object-fit:fill}
-#ycgate .ycg-doors{position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);transform:translate(-50%,-50%);animation:ycgDoors 1.3s .35s ease-in forwards}
-#ycgate .ycg-flash{position:absolute;inset:0;background:radial-gradient(circle at 62% 46%,rgba(255,244,200,1),rgba(255,230,150,.6) 30%,rgba(255,230,150,0) 60%);opacity:0;animation:ycgFlash 3.2s ease-in forwards}
+#ycgate .ycg-shut{animation:ycgDoors 1.1s .35s ease-in forwards}
+#ycgate .ycg-flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 43%,rgba(255,244,200,1),rgba(255,230,150,.6) 30%,rgba(255,230,150,0) 60%);opacity:0;animation:ycgFlash 3.2s ease-in forwards}
 @keyframes ycgFly{0%{transform:scale(1)}35%{transform:scale(1.08)}100%{transform:scale(3.2)}}
-@keyframes ycgDoors{to{opacity:0;transform:translate(-50%,-50%) scale(1.25)}}
+@keyframes ycgDoors{to{opacity:0}}
 @keyframes ycgFlash{0%,45%{opacity:0}85%{opacity:1}100%{opacity:1}}
 @keyframes ycgOut{0%,88%{opacity:1}100%{opacity:0}}
 body.yc-home.gm-home #gm{background:transparent!important}
@@ -428,10 +428,12 @@ function ycCityCss(){ if(document.getElementById('yc-city')) return; const st=do
 setInterval(()=>{ try{ const b=document.body, g=window.TL_MAP&&TL_MAP.grade, mine=window.TL_MAP&&A.st&&String(TL_MAP.sid||'')===String(A.st.id);
   const on=!!(mine&&g!=null&&g>=2&&!b.classList.contains('k1-home')); if(on){ ycCityCss(); if(!b.classList.contains('yc-city')) b.classList.add('yc-city'); } else if(b.classList.contains('yc-city')) b.classList.remove('yc-city'); }catch(e){} },700);
 /* THE GATE (docs/WORLD.md): right after he signs in (grade 2 and up), the Gate of the Mountain Kingdom: its doors open in golden light
-   and the camera flies through to his home (about 3 seconds). Taps go straight through to the page; reduce motion skips it. */
-function ycGate(){ if(YCW.reduce||!YCW_ART['ycw-k-gate']||document.getElementById('ycgate')) return; ycCss();
+   and the camera flies straight through the middle of the doorway to his home (about 3 seconds). Taps go straight through to the page;
+   reduce motion skips it. The HD Gate (order GATE-1): the closed painting fades to the open one as the camera moves in. When he signed in
+   at the Gate's doors, the sign-in has already flown him through them (Warp3D.html, THE RUSH; window.TL_GATE_RUSH), so this does not play again. */
+function ycGate(){ if(YCW.reduce||!YCW_ART['ycw-k-gate-hd-open-alt']||document.getElementById('ycgate')) return; if(Date.now()-(window.TL_GATE_RUSH||0)<20000) return; ycCss();
  const g=document.createElement('div'); g.id='ycgate'; g.setAttribute('aria-hidden','true');
- g.innerHTML=`<div class="ycg-scene">${YCP('ycw-k-gate')}</div>${YCW_ART['ycw-k-gate-doors']?'<img class="ycg-doors" src="/pics/ycw-k-gate-doors.webp" alt="">':''}<div class="ycg-flash"></div>`;
+ g.innerHTML=`<div class="ycg-scene">${YCP('ycw-k-gate-hd-open-alt')}${YCP('ycw-k-gate-hd-alt','ycg-shut')}</div><div class="ycg-flash"></div>`;
  document.body.appendChild(g); const imgs=[...g.querySelectorAll('.ycg-scene img')]; let started=false;
  const go=()=>{ if(started) return; started=true; g.classList.add('ycg-go'); try{ if(!tmS('page',{i:1})) SND.whoosh&&SND.whoosh(); }catch(e){} setTimeout(()=>g.remove(),3600); };
  const check=()=>{ if(imgs.every(i=>i.complete&&i.naturalWidth)) go(); }; imgs.forEach(i=>i.addEventListener('load',check)); check();
