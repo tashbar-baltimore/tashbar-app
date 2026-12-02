@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Counting to 100 — Kindergarten Numbers</title>
+<!-- Kindergarten Numbers, Unit 14 "Counting to 100": the UNIT OPENER, a short lesson at the calm 3D train station.
+     A train car carries ten crates: we count them, one to ten, "one car is ten!". More cars roll in: ten, twenty, thirty (count by tens).
+     By ones across a ten: twenty-seven, twenty-eight, twenty-nine... the car is full: THIRTY (not "twenty-ten", not "twenty").
+     The call-and-answer song "Ten, twenty, thirty, forty, fifty..." "sixty, seventy, eighty, ninety, one hundred!" (stand up, jump on each ten).
+     His turns: make forty (tap the waiting car, each car is ten, then check), then make seventy when the train already has five cars. -->
+<script type="importmap">{ "imports": { "three": "./lib/three.module.min.js" } }</script>
+<link rel="stylesheet" href="frame.css"><link rel="stylesheet" href="unit6.css"><link rel="stylesheet" href="unit14.css">
+<style>#go{ display:none; animation:pulse 1.2s infinite; } #go.on{ display:flex; } #check[hidden], #back[hidden], .goal[hidden]{ display:none; } #back svg{ width:52%; height:52%; }</style>
+</head>
+<body>
+<div id="world"></div>
+<div id="game" class="locked"><div class="stage s6" id="stage">
+  <div class="ui" id="panel">
+    <div class="goal" id="goal" hidden></div>
+    <button id="back" class="bigbtn btn3d b-white" aria-label="Send one car away" hidden><svg viewBox="0 0 48 48"><path d="M12 24h24" stroke="#2B2350" stroke-width="7" stroke-linecap="round"/></svg></button>
+    <button id="check" class="bigbtn btn3d b-sun" aria-label="Check" hidden><svg viewBox="0 0 48 48"><path d="M10 25l9 9 19-20" stroke="#2B2350" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button id="go" class="bigbtn btn3d b-green" aria-label="Go on"><svg viewBox="0 0 48 48"><path d="M8 24h28M26 12l12 12-12 12" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+</div></div>
+<script src="kit.js"></script><script src="frame.js"></script><script src="unit5.js"></script>
+<script type="module">
+import { mount, digits } from './train14.js';
+const $ = id => document.getElementById(id);
+let K, done, asking = 0;   /* the number he is asked to make (0: not asking) */
+const band = () => [innerWidth < 760 ? 80 : 92, $('panel').getBoundingClientRect().top - 8];
+function goal(n) { $('goal').hidden = n == null; if (n != null) $('goal').innerHTML = '<span class="big">' + digits(n) + '</span>'; requestAnimationFrame(() => K.fit && K.fit()); }
+function tags() { K.untagAll(); for (let i = 0; i < K.cars(); i++) K.tag(i, (i + 1) * 10); }
+const ask = (n, s, line) => async F => {
+  K.set(s, 0); tags(); goal(n); await F.say(line);
+  if (s) await F.say('The train has ' + F.word(s * 10) + '. Count on by tens.');
+  asking = n; $('check').hidden = $('back').hidden = false; $('go').hidden = true; K.wait(K.cars() < 10); requestAnimationFrame(() => K.fit && K.fit());
+  await F.say('Tap the car. Then check.', { repeat: 'Each car is ten. Tap the car.' });
+};
+const SLIDES = [
+  async F => { K.set(0, 0); goal(null); await F.say('A train car carries crates.'); K.wait(true); await K.rollIn(); await F.say("Let's count the crates.");
+    await K.bumpCrates(0, j => F.say(F.Word(j + 1) + (j === 9 ? '!' : ','), { noRepeat: true })); K.tag(0, 10); await F.say('One full car is ten!'); },
+  async F => { await F.say('More cars! Count by tens.'); for (let c = 2; c <= 3; c++) { K.wait(true); await K.rollIn(); K.tag(c - 1, c * 10); await F.say(F.Word(c * 10) + '!', { noRepeat: true }); }
+    await K.look(0); for (let i = 0; i < 3; i++) { await K.look(i); await K.bumpCar(i); await F.say(F.Word((i + 1) * 10) + (i === 2 ? '!' : ','), { noRepeat: true }); } await K.home(); },
+  async F => { K.set(2, 7); K.untagAll(); goal(27); await F.say('Twenty-seven. Now count by ones.');
+    for (const n of [28, 29]) { await K.addCrate(); goal(n); await F.say(F.Word(n) + ',', { noRepeat: true }); }
+    await F.say('One more. What comes next?'); await F.wait(1200); await K.addCrate(); goal(30); tags(); await F.say('Thirty! The car is full.'); await F.say('After twenty-nine comes thirty.'); },
+  async F => { K.set(10, 0); tags(); goal(100); await F.say('Ten cars is one hundred!'); await F.say('Jump on each ten!');
+    await F.chant('Ten, twenty, thirty, forty, fifty...', true, 'sixty, seventy, eighty, ninety, one hundred!'); goal(null); },
+  ask(40, 0, 'Your turn! Make forty.'),
+  ask(70, 5, 'One more! Make seventy.')
+];
+async function tapCar(id) { if (GAME.phase !== 'answer' || !asking || id !== 'car') return; GAME.phase = 'busy';
+  await K.rollIn(); const c = K.cars(); K.tag(c - 1, c * 10); await FR.say(FR.Word(c * 10) + '!', { noRepeat: true }); K.wait(c < 10); hooks(); GAME.phase = 'answer'; }
+function hooks() { const want = asking / 10, have = K.cars();
+  GAME.right = () => have < want ? [{ tap: '.tspot[data-id="car"]' }] : have > want ? [{ tap: '#back' }] : [{ tap: '#check' }];
+  GAME.wrong = have === want ? () => [{ tap: '.tspot[data-id="car"]' }, { tap: '#check' }] : null; }
+FR.game({
+  id: 'u14-opener', title: 'Counting to 100', rounds: SLIDES.length, stars: () => 3,
+  hero: '<div class="hero6"><img src="art/mendy-happy.png" alt=""></div>',
+  endSay: () => "All aboard! Now let's count to one hundred!",
+  init() {
+    K = mount($('world'), { kids: ['mendy', 'avi'], band }); K.onTap = id => tapCar(id);
+    $('go').addEventListener('click', () => { if (GAME.phase !== 'answer' || asking) return; NK.sound.pop(); $('go').classList.remove('on'); GAME.phase = 'busy'; const d = done; done = null; d(true); });
+    $('back').addEventListener('click', async () => { NK.unlock(); if (GAME.phase !== 'answer' || !asking || !K.cars()) return; GAME.phase = 'busy'; K.wait(false); await K.dropCar(); K.wait(K.cars() < 10); hooks(); GAME.phase = 'answer'; });
+    $('check').addEventListener('click', async () => { NK.unlock(); if (GAME.phase !== 'answer' || !asking) return; GAME.phase = 'busy'; K.wait(false);
+      const want = asking / 10, have = K.cars();
+      if (have !== want) { FR.oops($('check')); await FR.say("Let's look. Count the cars by tens."); K.untagAll();
+        for (let i = 0; i < have; i++) { await K.look(i); await K.bumpCar(i); K.tag(i, (i + 1) * 10); await FR.say(FR.Word((i + 1) * 10) + (i === have - 1 ? '.' : ','), { noRepeat: true }); }
+        await K.home(); await FR.say(have < want ? 'We need ' + FR.word(asking) + '. Bring in more.' : 'Too many! Send ' + FR.word(have - want) + ' away.');
+        K.wait(K.cars() < 10); hooks(); GAME.phase = 'answer'; return; }
+      const n = asking; asking = 0; $('check').hidden = $('back').hidden = true; $('go').hidden = false;
+      await FR.yes($('check'), FR.Word(want) + ' cars of ten is ' + FR.word(n) + '!'); const d = done; done = null; d(true); });
+  },
+  round: (F, i) => new Promise(async res => {
+    GAME.phase = 'busy'; F.lock(true); $('go').classList.remove('on'); await SLIDES[i](F); done = res; GAME.phase = 'answer'; F.lock(false);
+    if (asking) hooks(); else { GAME.right = () => [{ tap: '#go' }]; GAME.wrong = null; $('go').classList.add('on'); }
+  })
+});
+</script>
+</body>
+</html>
