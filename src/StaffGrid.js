@@ -79,6 +79,7 @@ function sgPage_() {
   try { add += HtmlService.createHtmlOutputFromFile('PortalBechina').getContent(); } catch (e) {}   /* Bechina: who is ready, Passed with Undo, the sheet, Bechina day */
   try { add += HtmlService.createHtmlOutputFromFile('PortalLessonPlan').getContent(); } catch (e) {}   /* Lesson plans: pick a lesson, print its plan (also from each lesson in the curriculum) */
   try { add += HtmlService.createHtmlOutputFromFile('PortalWeek').getContent(); } catch (e) {}   /* This week: the summary, Parsha, one goal */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalChidon').getContent(); } catch (e) {}   /* one door: Class Chidon (the quiz game on the projector) */
   try { add += HtmlService.createHtmlOutputFromFile('PortalSchools').getContent(); } catch (e) {}   /* Schools, families and pods; move boys between schools */
   try { add += HtmlService.createHtmlOutputFromFile('PortalDept').getContent(); } catch (e) {}   /* Departments */
   try { add += HtmlService.createHtmlOutputFromFile('PortalBoy').getContent(); } catch (e) {}
