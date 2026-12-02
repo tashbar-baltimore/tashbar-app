@@ -1,0 +1,63 @@
+<!-- PortalLib.html (ONE DOOR, HoS approval 2026-12-01, docs/ONE-DOOR.md): Teachers › Prepare › Playlists, in the staff portal (it was
+     only inside the classic Library). A playlist is a set of lessons to give again. Every playlist with who made it and its lessons;
+     Give it (opens the one Assign work page with its lessons already picked: who and when are picked there); make a new one from the lesson
+     shelf; change one (name, add or take out lessons); delete (the person who made it, or the Head of School).
+     docs/one-door/STAFF-FEATURES.md row 149. Server calls (existing, src/Library.js): libPlaylists, libSavePlaylist, libDeletePlaylist,
+     libRoster (who I am); lesson names from sgPickCatalog. Nothing here pays money. No double slash in this file. -->
+<style>
+#tp .pl-card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 16px;margin:0 0 12px}
+#tp .pl-card h3{font-size:17px;font-weight:800;margin:0 0 2px}
+#tp .pl-card .m{color:var(--mut);font-size:13.5px;margin:0 0 8px}
+#tp .pl-ls{margin:0 0 8px;padding:0 0 0 18px;font-size:14.5px}
+#tp .pl-ed{border:2px solid var(--navy);border-radius:16px;background:#fff;padding:16px;margin:0 0 16px;display:flex;flex-direction:column;gap:12px}
+#tp .pl-ed h3{margin:0;font-size:18px;font-weight:800}
+#tp .pl-ed h4{margin:0 0 6px;font-size:15px;font-weight:800}
+</style>
+<script>
+(function wait(){
+ if(!window.TL_PORTAL||!TL_PORTAL.add||!TL_PORTAL.kit||!TL_PORTAL.kit.shBox) return setTimeout(wait,60);
+ var K=TL_PORTAL.kit, P=K.P, esc=K.esc, call=K.call, tok=K.tok, toast=K.toast;
+ var L=P.PL={list:null,me:{},names:{},ed:null,err:'',busy:false};
+ function msg(e){ return String(e&&e.message||e).replace(/^Error:\s*/,''); }
+ function nm(id){ return L.names[id]||id; }
+ function mine(p){ return p.ownerId===String(L.me.id||'')||!!L.me.head; }
+ P.SH=P.SH||{}; P.SH.hook=P.SH.hook||{};
+ P.SH.hook.pladd={ sids:function(){ return []; }, picked:function(){ return L.ed?L.ed.cards.slice():[]; } };
+ function load(){ L.err=''; L.ed=null; K.render(); var t=tok();
+  Promise.all([call('libPlaylists',t),call('libRoster',t).catch(function(){ return {}; }),K.pickCat()]).then(function(r){ L.list=r[0]||[]; L.me=(r[1]&&r[1].me)||{}; (r[2]||[]).forEach(function(x){ L.names[x[0]]=x[1]; }); if(P.view==='playlists') K.render(); })
+   .catch(function(e){ L.list=L.list||[]; L.err=msg(e); K.render(); }); }
+ function edHTML(){ var E=L.ed; if(!E) return '';
+  return '<div class="pl-ed"><h3>'+(E.id?'Change the playlist':'New playlist')+'</h3>'
+   +'<label class="p-f"><span>Name</span><input class="p-in" id="plN" maxlength="60" value="'+esc(E.name)+'" placeholder="For example: Fractions week"></label>'
+   +'<div><h4>Lessons <small class="p-cnt">'+E.cards.length+'</small></h4><div class="p-chips">'+(E.cards.length?E.cards.map(function(id,i){ return '<span class="p-chip">'+esc(nm(id))+' <button type="button" data-pp="plrm" data-i="'+i+'" aria-label="Take it out">✕</button></span>'; }).join(''):'<span class="p-small2">No lessons yet. Add them from the shelf below.</span>')+'</div></div>'
+   +'<div><h4>Look through the lessons</h4>'+K.shBox('pladd',true)+'</div>'
+   +'<div class="p-acts"><button type="button" class="p-btn" data-pp="plsave"'+(L.busy||!E.cards.length?' disabled':'')+'>Save the playlist</button><button type="button" class="p-btn p-light" data-pp="plx">Cancel</button></div></div>'; }
+ function html(){ var h=K.head('Teachers › Prepare','Playlists','A set of lessons to give again. Give it to a boy, a group or a class in one go.')+'<div class="p-w p-band">';
+  if(L.err) h+='<div class="p-note">'+esc(L.err)+'</div>';
+  if(!L.list) return h+'<div class="p-empty">Loading the playlists…</div></div>'+K.foot();
+  h+=edHTML();
+  if(!L.ed) h+='<div class="p-acts" style="margin:0 0 14px"><button type="button" class="p-btn" data-pp="plnew">+ New playlist</button></div>';
+  h+=L.list.length?L.list.map(function(p){ return '<div class="pl-card"><h3>'+esc(p.name)+'</h3><p class="m">By '+esc(p.owner)+' · '+p.cards.length+(p.cards.length===1?' lesson':' lessons')+'</p>'
+    +'<ol class="pl-ls">'+p.cards.slice(0,12).map(function(id){ return '<li>'+esc(nm(id))+'</li>'; }).join('')+(p.cards.length>12?'<li>and '+(p.cards.length-12)+' more</li>':'')+'</ol>'
+    +'<div class="p-acts"><button type="button" class="p-btn" data-pp="plgive" data-id="'+esc(p.id)+'">Give it</button>'+(mine(p)?'<button type="button" class="p-btn p-light" data-pp="pledit" data-id="'+esc(p.id)+'">Change</button><button type="button" class="p-btn p-red" data-pp="pldel" data-id="'+esc(p.id)+'">Delete</button>':'')+'</div></div>'; }).join('')
+   :'<div class="p-empty">No playlists yet.</div>';
+  return h+'</div>'+K.foot(); }
+ function keep(){ var n=document.getElementById('plN'); if(n&&L.ed) L.ed.name=n.value; }
+ function byId(id){ return (L.list||[]).filter(function(p){ return p.id===id; })[0]; }
+ function click(d,b){
+  if(d.pp==='plnew'){ L.ed={id:'',name:'',cards:[]}; K.render(); return; }
+  if(d.pp==='pledit'){ var p=byId(d.id); if(p) L.ed={id:p.id,name:p.name,cards:p.cards.slice()}; K.render(); var m=document.getElementById('tpM'); if(m) m.scrollTop=0; return; }
+  if(d.pp==='plx'){ L.ed=null; K.render(); return; }
+  if(d.pp==='plrm'&&L.ed){ keep(); L.ed.cards.splice(Number(d.i),1); K.render(); return; }
+  if(d.pp==='plsave'&&L.ed){ keep(); var E=L.ed; if(!String(E.name).trim()){ toast('Give the playlist a name.'); return; } L.busy=true; K.render();
+   call('libSavePlaylist',tok(),{id:E.id||'',name:E.name,cards:E.cards}).then(function(list){ L.busy=false; L.list=list||[]; L.ed=null; toast('Saved the playlist “'+E.name+'”.'); K.render(); }).catch(function(e){ L.busy=false; toast('Not saved: '+msg(e)); K.render(); }); return; }
+  if(d.pp==='pldel'){ if(b.dataset.sure!=='1'){ b.dataset.sure='1'; b.textContent='Tap again to delete'; return; }
+   call('libDeletePlaylist',tok(),d.id).then(function(list){ L.list=list||[]; toast('Playlist deleted.'); K.render(); }).catch(function(e){ toast('Not deleted: '+msg(e)); }); return; }
+  if(d.pp==='plgive'){ var g=byId(d.id); if(!g) return; if(P.SH) P.SH.open=null; P.A={sids:[],what:g.cards.slice(0,40).map(function(id){ return {id:id,name:nm(id)}; }),due:'',note:'',q:'',grp:''};
+   var t=document.createElement('button'); t.type='button'; t.hidden=true; t.setAttribute('data-tool',String(K.toolIx('page:assign'))); document.getElementById('tp').appendChild(t); t.click(); t.remove(); toast('“'+g.name+'” is picked. Now pick who, and when it is due.'); return; } }
+ /* a lesson picked on the shelf (its buttons carry data-pladd) goes into the playlist being made */
+ document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('#tp [data-pladd]'); if(!b||!L.ed||P.view!=='playlists') return; e.preventDefault(); e.stopPropagation(); keep();
+  var id=b.dataset.pladd, i=L.ed.cards.indexOf(id); if(i>=0) L.ed.cards.splice(i,1); else { L.ed.cards.push(id); if(b.dataset.n) L.names[id]=b.dataset.n; } K.render(); },true);
+ TL_PORTAL.add('playlists',{ load:load, html:html, click:click });
+})();
+</script>
