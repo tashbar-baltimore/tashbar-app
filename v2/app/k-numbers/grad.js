@@ -45,7 +45,7 @@ async function setup(F, r) {
   switch (r.kind) {
     case 'flash': await F.say('Quick look! How many?'); K.show(r.n, 0); await sleep(1800); K.show(0, 0); return 'Show me how many you saw.';
     case 'count': K.show(r.n, 0); await F.say('Count the cupcakes.'); return 'How many? Show me.';
-    case 'after': fact(big(r.n) + '<b>,</b><b class="q">?</b>'); await F.say(F.Word(r.n) + '. What comes next?'); return hands ? 'Show me on your hands.' : 'Tap the next number.';
+    case 'after': if (r.n === 19) K.show(10, 9); fact(big(r.n) + '<b>,</b><b class="q">?</b>'); await F.say(F.Word(r.n) + '. What comes next?'); return hands ? 'Show me on your hands.' : 'Tap the next number.';
     case 'find': K.show(r.n, 0); await F.say('How many cupcakes?'); return 'Find that number.';
     case 'five': K.show(5, r.b); await F.say('Five pink, and some blue.'); return 'How many in all? Show me.';
     case 'onemore': fact(big(r.n) + '<b class="plus">+</b>' + big(1)); await F.say('One more than ' + F.word(r.n) + '?'); return hands ? 'Show me on your hands.' : 'Tap the number.';
@@ -85,7 +85,12 @@ async function help() {
     case 'teen': await FR.say("Let's look. The full tin is ten."); await K.glowTen(); await FR.say('Count the blue ones.', { noRepeat: true }); await countList(K.oneCakes(), 1); break;
     case 'after': case 'onemore': { const n = r.n;
       if (n <= 9) { await FR.say("Let's look. Count with me."); K.show(n, 0); await countList(K.tenCakes(), 1); await FR.say('One more!', { noRepeat: true }); await K.addOne(); await sleep(300); await FR.say(FR.Word(n + 1) + '.', { noRepeat: true }); K.show(0, 0); break; }
-      await FR.say("Let's look. Count on with me."); for (const x of [n - 2, n - 1, n]) if (x >= 0) await FR.say(FR.Word(x) + ',', { noRepeat: true }); await FR.say('What comes next? Find it.'); break; }
+      await FR.say("Let's look. Count on with me.");
+      for (const x of [n - 2, n - 1, n]) if (x >= 0) await FR.say(FR.Word(x) + ',', { noRepeat: true });
+      if (n % 10 === 9) await FR.say('After nine comes a new ten.', { noRepeat: true });
+      if (r.misses >= 2) { const c = $('cards').querySelector('.numcard[data-n="' + (n + 1) + '"]'); if (c) c.classList.add('hint'); }   /* a second slip: the right card glows */
+      await FR.say('What comes next? Find it.'); break; }
+
     case 'more': await FR.say("Let's look. Count the pink."); await countList(K.tenCakes(), 1); await FR.say('Now the blue.', { noRepeat: true }); await countList(K.oneCakes(), 1);
       await FR.say('Which number is bigger? Find it.'); break;
   }
@@ -138,6 +143,7 @@ export function start(c) {
       if (K.narrow && K.narrow()) K.showKids(false);   /* on a phone the hands panel is tall: the boys would be cut off */
       $('go').addEventListener('click', () => { if (GAME.phase !== 'answer' || !R || R.kind !== 'slide') return; NK.sound.pop(); $('go').classList.remove('on'); $('go').hidden = true; GAME.phase = 'busy'; finish(); });
       const nb = $('namesave'); if (nb) nb.addEventListener('click', () => { const v = $('name').value.trim(); if (!v) return; saveName(v); $('certname').textContent = v; $('namebox').hidden = true; $('namechange').hidden = false; NK.sound.pop(); });
+      if (nb) $('name').addEventListener('keydown', e => { if (e.key === 'Enter') nb.click(); });
       const nc = $('namechange'); if (nc) nc.addEventListener('click', () => { $('name').value = ''; $('namebox').hidden = false; nc.hidden = true; $('name').focus(); });   /* a shared Chromebook: the grown-up types the next boy's name */
     },
     demo: c.demo ? F => c.demo(F, { K, H, big, fact, fit }) : undefined,

@@ -31,8 +31,11 @@
 <script src="kit.js"></script><script src="frame.js"></script><script src="unit5.js"></script>
 <script type="module">
 import { start } from './grad.js';
-const POOL = [{ kind: 'flash', n: 4 }, { kind: 'five', b: 3 }, { kind: 'count', n: 9 }, { kind: 'teen', n: 18 }, { kind: 'add', a: 6, b: 2 }, { kind: 'part', w: 10, a: 4 }, { kind: 'after', n: 59 },
-  { kind: 'more', a: 3, b: 8 }, { kind: 'sub', a: 7, b: 2 }, { kind: 'find', n: 5 }, { kind: 'onemore', n: 9 }];
+/* two rounds from each part of the year: Units 1-5, 6-10, 11-14 */
+const POOL = [[{ kind: 'flash', n: 4 }, { kind: 'five', b: 3 }, { kind: 'count', n: 9 }, { kind: 'find', n: 5 }],
+  [{ kind: 'more', a: 3, b: 8 }, { kind: 'onemore', n: 9 }, { kind: 'part', w: 10, a: 4 }, { kind: 'part', w: 7, a: 3 }],
+  [{ kind: 'add', a: 6, b: 2 }, { kind: 'sub', a: 7, b: 2 }, { kind: 'teen', n: 18 }, { kind: 'after', n: 59 }]];
+const draw = () => FR.shuffle(POOL.flatMap(g => FR.shuffle(g).slice(0, 2))).concat([{ kind: 'cert' }]);
 start({
   id: 'u15-mixed', title: 'Graduation',
   hero: '<div class="hero6"><img src="art/mendy-happy.png" alt=""><img src="art/avi-happy.png" alt=""></div>',
@@ -43,7 +46,7 @@ start({
     await F.handTo(H.el, .3, .6); for (let k = 1; k <= 4; k++) { await F.handTap(); H.set(k); NK.sound.pop(); }
     await F.handTo(document.getElementById('check')); await F.handTap(); F.handHide(); await F.say('Four!'); H.set(0);
   },
-  plan: FR.shuffle(POOL).slice(0, 6).concat([{ kind: 'cert' }]), fresh: () => FR.shuffle(POOL).slice(0, 6).concat([{ kind: 'cert' }]),
+  plan: draw(), fresh: draw,
   stars: S => NK.starsFor(S.first - 1, 6), practice: 'grad-parade1.html',   /* the certificate round is not a question: stars come from the six */
   endSay: () => 'Mazel tov, graduate! Play again any time.'
 });

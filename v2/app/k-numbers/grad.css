@@ -16,3 +16,4 @@
 #cards .numcard.tin-pink{ border:5px solid #FF7FAE; background:#FFF0F5; } #cards .numcard.tin-blue{ border:5px solid #4FA8FF; background:#EEF6FF; }
 #namechange{ margin-top:8px; background:none; border:0; color:#8A7A5A; font-size:15px; text-decoration:underline; cursor:pointer; padding:6px; }
 #namechange[hidden]{ display:none; }
+#cards .numcard.hint{ box-shadow:0 0 0 6px #FFC93D, 0 6px 0 #D8C9A8; animation:pulse 1.2s infinite; }
