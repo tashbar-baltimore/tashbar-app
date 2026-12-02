@@ -58,7 +58,7 @@ function server() {
   /* 3b. a strong boy who placed out of everything: still a next step (the chapter test), never a dead end */
   vm.runInContext('(function(){ var st = gcState_("TESTGK01", "sky"); GC_GAMES.sky.levels.forEach(function (l) { if (!st.lv[l.id] || st.lv[l.id].s !== "mastered") st.lv[l.id] = { s: "placed" }; }); gcPutState_("TESTGK01", "sky", st); })()', rt.ctx);
   const vp = res('gcKingdom', A.token, SID);
-  if (!vp.next || vp.next.game !== 'sky' || !/Win the The Meadow Valley test|Win the Meadow Valley test/.test(vp.next.hint || '') && !/test to light its lanterns/.test(vp.next.hint || '')) f('a boy with every level placed still gets a next step: the chapter test (got ' + JSON.stringify(vp.next) + ')');
+  if (!vp.next || vp.next.game !== 'sky' || vp.next.hint !== 'Win the Meadow Valley test to light its lanterns.') f('a boy with every level placed still gets a next step: the chapter test (got ' + JSON.stringify(vp.next) + ')');
   if (!(vp.light.glow > 0 && vp.light.glow < 0.2)) f('the Summit Lamp counts every region of the Kingdom, the sleeping ones as dark (got ' + vp.light.glow + ')');
   vm.runInContext('(function(){ var st = gcState_("TESTGK01", "sky"); GC_GAMES.sky.levels.forEach(function (l) { if (st.lv[l.id].s === "placed") delete st.lv[l.id]; }); gcPutState_("TESTGK01", "sky", st); })()', rt.ctx);
   res('gcKingdom', A.token, SID);

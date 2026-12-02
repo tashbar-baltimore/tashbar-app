@@ -69,7 +69,7 @@ function gkStep_(G, st, cur) {
   if (cur) { var lv = G.levels[gcIdx_(G, cur)]; return { part: part(lv), level: cur, hint: st.placed ? 'Next: ' + lv.name + (chName(lv.ch) ? ' in ' + chName(lv.ch) : '') + '.' : 'Start with a quick check that finds your level.' }; }
   for (var i = 0; i < G.levels.length; i++) {
     var l = G.levels[i], x = st.lv[l.id] || {}; if (x.s === 'mastered') continue;
-    if (x.s === 'placed' && l.ch && !(st.boss || {})[l.ch]) return { part: part(l), level: l.id, hint: 'Win the ' + chName(l.ch) + ' test to light its lanterns.' };
+    if (x.s === 'placed' && l.ch && !(st.boss || {})[l.ch]) return { part: part(l), level: l.id, hint: 'Win the ' + chName(l.ch).replace(/^The /, '') + ' test to light its lanterns.' };
     return { part: part(l), level: l.id, hint: 'One more strong day on ' + l.name + ' lights its lantern.' };
   }
   return null;
