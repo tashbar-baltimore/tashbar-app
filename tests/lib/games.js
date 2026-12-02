@@ -260,7 +260,7 @@ async function page(pg) {
             TLGAME.state().opened = Date.now() - 9 * 60000;
             const r1 = await round([4]);
             if (!r1.pills.some(p => /High and dry: 3/.test(p))) bad('grows: the River Gorge counts the stones lifted by 3 in a row (pills ' + JSON.stringify(r1.pills.slice(0, 6)) + ')');
-            if (!/stones high and dry|a perfect crossing/.test(r1.end)) bad('grows: the River Gorge end card says how many stones are high and dry (got "' + r1.end.replace(/\s+/g, ' ').slice(0, 200) + '")');
+            if (!/a perfect crossing/.test(r1.end)) bad('grows: every stone of a run of 3 or more is lifted, so one early miss and then right answers end in a perfect crossing (got "' + r1.end.replace(/\s+/g, ' ').slice(0, 200) + '")');
             if (!/Next time: /.test(r1.end)) bad('grows: after 8 minutes the end card says what comes next time');
             tap('[data-tlg="map"]'); await waitFor(() => Q('#tlg [data-tlg="play"]'));
             if (Q('#tlg .sky-moment')) bad('grows: the chapter moment shows once, not after every round');

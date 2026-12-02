@@ -223,41 +223,44 @@
      different goals"; design docs/games/designs/G-E1G.md). Each chapter adds one new thing to DO with his answers, and the Summit Road brings
      them back together. A twist never takes a stone away, never slows him down, and never runs a clock while he is still getting facts
      wrong (the speed light waits until he has 8 of 10 right).
-       c2 The River Gorge: the river rises a notch every 4 answers; 3 right in a row lifts every stone since the last lift high and dry.
-       c3 The Pine Cliffs: fog hides the far cliff; every right fact hangs a lantern; 5 in a row blows the fog away.
+       c2 The River Gorge: the river rises a notch every 4 answers; a run of 3 or more right in a row lifts that run's stones high and dry.
+       c3 The Pine Cliffs: fog hides the far cliff; every right fact hangs a lantern; 5 in a row blows the fog away; 2 misses close together bring it back.
        c4 The High Falls: a gust at stone 6 and 13 sways the bridge; 5 right in a row during a gust ties the anchor ropes.
-       c5 The Eagle Peaks: a speed light runs along the rope at his own best speed; ahead of it at stone 10 and 20, the eagle lifts him.
-       c6 The Summit Road: the river, a gust at stone 10, and the speed light to the end. */
+       c5 The Eagle Peaks: a speed light runs along the rope at his own best speed; ahead of it at stone 9 and 17, the eagle lifts him.
+       c6 The Summit Road: the river, a gust at stone 10, and the speed light to stone 17. */
   var TW = { c2: 'river', c3: 'fog', c4: 'wind', c5: 'pace', c6: 'all' };
   function nowMs() { return window.performance && performance.now ? performance.now() : Date.now(); }
   function setupTwist(o) {
     V.tws = null; V.tw = o.mode === 'place' ? '' : (TW[o.ch] || '');
     if (!V.tw) return;
     var all = V.tw === 'all', need = V.need, T = { kind: V.tw, river: V.tw === 'river' || all, fogOn: V.tw === 'fog', wind: V.tw === 'wind' || all, pace: V.tw === 'pace' || all,
-      water: -3.2, waterT: -3.2, dry: {}, lastLift: 0, lifted: -9, fog: 1, fogT: 1, cleared: false, lamp: {}, gustAt: [], gust: null, anchored: [], amp: 0, ampT: 0,
-      n: 0, ok: 0, paceOn: false, p0: 0, b0: 0, per: 3300, rides: 0, checks: [], step: 3.45 / Math.max(1, need / 4) };
+      water: -1.2, waterT: -1.2, dry: {}, run0: 0, lifted: -9, fog: 1, fogT: 1, cleared: false, everCleared: false, misses: [], lamp: {}, gustAt: [], gust: null, anchored: [], amp: 0, ampT: 0,
+      n: 0, ok: 0, last: [], woke: false, paceOn: false, p0: 0, b0: 0, per: 3300, rides: 0, checks: [], gi: 0, gusts: 0, step: 1.45 / Math.max(1, need / 4) };
     if (V.tw === 'wind') for (var g = 6; g <= need - 5; g += 7) T.gustAt.push(g);   /* 6 and 13 (and 20 in hard mode): always room for 5 in a row after */
     if (all) T.gustAt = need >= 30 ? [10, 20] : [10];
-    if (V.tw === 'pace') for (var c = 10; c <= need; c += 10) T.checks.push(c);
-    if (all) T.checks = [need];
+    if (V.tw === 'pace') for (var c = 9; c <= need - 3; c += 8) T.checks.push(c);   /* 9 and 17 (and 25): the ride ends before the end card */
+    if (all) T.checks = [need - 3];
     var st0 = window.TLGAME.state(), v = st0 && st0.view, lv = o.level && v ? v.levels.filter(function (l) { return l.id === o.level.id; })[0] : null;
-    var base = lv && lv.best ? lv.best : ((v && v.target) || 3000) * (st0 && st0.push ? 0.8 : 1);
-    T.per = base + 300;   /* his best (or the goal) per fact, plus the quarter second the core waits between facts */
+    var goal = ((v && v.target) || 3000) * (st0 && st0.push ? 0.8 : 1), base = lv && lv.best ? Math.min(lv.best, goal) : goal * 0.85;
+    T.per = base + 300;   /* his best (no slower than the goal; a little faster than the goal before he has a best) per fact, plus the quarter second the core waits between facts */
     V.tws = T;
   }
   function paceAt() { var T = V.tws; if (!T || !T.paceOn) return -1; return Math.min(V.need, T.b0 + (nowMs() - T.p0) / T.per); }
   function twistAnswer(r, api) {
     var T = V.tws; if (!T) return;
-    T.n++; if (r.ok) T.ok++;
+    T.n++; if (r.ok) T.ok++; T.last.push(r.ok ? 1 : 0); if (T.last.length > 10) T.last.shift();
     var sfx = function (n) { try { api && api.sfx && api.sfx(n); } catch (e) {} };
     if (T.river) {
       if (T.n % 4 === 0) T.waterT = Math.min(0.25, T.waterT + T.step);
-      if (r.ok && r.streak % 3 === 0 && V.stones > T.lastLift) { for (var i = T.lastLift; i < V.stones; i++) T.dry[i] = V.t; T.lastLift = V.stones; T.lifted = V.t; sfx('slide'); }
+      if (!r.ok) T.run0 = V.stones;   /* a new run starts at the next stone */
+      else if (r.streak >= 3) { var up = 0; for (var i = Math.max(T.run0, V.stones - r.streak); i < V.stones; i++) if (T.dry[i] == null) { T.dry[i] = V.t; up++; } if (up) { T.lifted = V.t; sfx('slide'); } }
     }
     if (T.fogOn) {
       if (r.ok) T.lamp[V.stones - 1] = { t: V.t, s: Math.min(1, 0.4 + r.streak * 0.12) };
+      if (!r.ok) { T.misses.push(T.n); T.misses = T.misses.filter(function (m) { return m > T.n - 5; }); }
+      if (T.cleared && T.misses.length >= 2) { T.cleared = false; T.fogT = 0.6; T.misses = []; }   /* 2 misses close together: the fog drifts back */
       if (!T.cleared) {
-        if (r.ok && r.streak >= 5) { T.cleared = true; T.fogT = 0; sfx('star'); burstAt(V.w * 0.5, HZ(), 24, ['#ffffff', '#fff3c4', '#ffd65a']); }
+        if (r.ok && r.streak >= 5) { T.cleared = true; T.everCleared = true; T.fogT = 0; T.misses = []; sfx('star'); burstAt(V.w * 0.5, HZ(), 24, ['#ffffff', '#fff3c4', '#ffd65a']); }
         else T.fogT = r.ok ? Math.max(0, 1 - r.streak / 5) : Math.max(T.fogT, 0.75);
       }
     }
@@ -266,10 +269,10 @@
         T.gust.got = r.ok ? T.gust.got + 1 : 0;
         if (T.gust.got >= 5) { T.anchored.push(V.stones - 1); T.gust = null; T.ampT = 0; sfx('snap'); var pa = P(0, SH, (V.stones - 0.5) * SP); if (pa) burstAt(pa[0], pa[1], 16, ['#ffd65a', '#f2b544', '#ffffff']); }
       }
-      if (r.ok && !T.gust && T.gustAt.indexOf(V.stones) >= 0) { T.gust = { got: 0, at: V.stones }; T.ampT = 1; sfx('slide'); }
+      if (r.ok && !T.gust && T.gi < T.gustAt.length && V.stones >= T.gustAt[T.gi]) { T.gi++; T.gusts++; T.gust = { got: 0, at: V.stones }; T.ampT = 1; sfx('slide'); }
     }
     if (T.pace) {
-      var good = T.n >= 5 && T.ok / T.n >= 0.8;
+      var good = T.last.length >= 5 && T.last.reduce(function (a, b) { return a + b; }, 0) / T.last.length >= 0.8; if (good) T.woke = true;   /* 8 of his last 10 */
       if (good && !T.paceOn) { T.paceOn = true; T.p0 = nowMs(); T.b0 = V.stones; }
       else if (!good && T.paceOn) T.paceOn = false;   /* never a clock while he is getting facts wrong */
       if (r.ok && T.checks.indexOf(V.stones) >= 0) {
@@ -284,12 +287,12 @@
   }
   function twistBusy() {
     var T = V.tws; if (!T) return V.ride != null && V.t - V.ride < 1.6;
-    return T.amp > 0.01 || T.paceOn || Math.abs(T.water - T.waterT) > 0.01 || Math.abs(T.fog - T.fogT) > 0.01 || V.t - T.lifted < 0.6 || (V.ride != null && V.t - V.ride < 1.6);
+    return T.amp > 0.01 || Math.abs(T.water - T.waterT) > 0.01 || Math.abs(T.fog - T.fogT) > 0.01 || V.t - T.lifted < 0.6 || (V.ride != null && V.t - V.ride < 1.6);
   }
   function dryCount() { var T = V.tws; return T ? Object.keys(T.dry).length : 0; }
   function swayX(z) { var T = V.tws; if (!T || T.amp < 0.005 || V.reduce) return 0; return T.amp * 0.6 * Math.sin(V.t * 2.3) * Math.sin(Math.PI * Math.max(0, Math.min(1, z / endZ()))); }
   function raiseOf(i) { var T = V.tws; if (!T || !T.river || T.dry[i] == null) return 0; var a = V.reduce ? 1 : Math.min(1, (V.t - T.dry[i]) / 0.35); return 0.7 * (1 - (1 - a) * (1 - a)); }
-  function wetOf(i) { var T = V.tws; return !!(T && T.river && V.laid[i] && T.dry[i] == null && T.water > -0.2); }
+  function wetOf(i) { var T = V.tws; return !!(T && T.river && V.laid[i] && T.dry[i] == null); }
   function water() {
     var T = V.tws; if (!T || !T.river) return; var E = endZ(), y = T.water, z0 = Math.max(V.camZ + 0.4, 0.05);
     quad([P(-9, y, z0), P(9, y, z0), P(9, y, E - 0.1), P(-9, y, E - 0.1)], 'rgba(64,150,205,.62)');
@@ -395,12 +398,12 @@
 
   /* ---------- the story moments and the trail map (the core's mapTop hook) ---------- */
   var MOMENT = {
-    c1: ['The storm took every bridge on our trail.', 'Each right answer lays a stone. Let’s build!'],
-    c2: ['The River Gorge! The water rises as we build.', 'Get 3 right in a row. That lifts the stones high and dry.'],
-    c3: ['Fog on the Pine Cliffs! We cannot see across.', 'Each right answer lights a lantern. 5 in a row blows the fog away.'],
-    c4: ['The High Falls! Strong wind blows off the water.', 'When the wind comes, get 5 in a row. That ties the anchor ropes.'],
-    c5: ['The Eagle Peaks! A light runs along the rope at your best speed.', 'Beat the light, and the eagle lifts you up!'],
-    c6: ['The Summit Road! The river, the wind and the eagle, all together.', 'Build it, and the Summit Lamp shines again.'],
+    c1: ['Our first gorge is gentle. Good for learning.', 'Type the answer and watch your stone drop in!'],
+    c2: ['Here the water rises as we build.', 'Get 3 or more right in a row. That lifts the stones high and dry.'],
+    c3: ['Thick fog! We cannot see across.', 'Each right answer lights a lantern. 5 in a row blows the fog away.'],
+    c4: ['Strong wind blows off the falls.', 'When the wind comes, get 5 in a row. That ties the anchor ropes.'],
+    c5: ['Get 8 of 10 right, and a light runs along the rope at your best speed.', 'Beat the light, and the eagle lifts you up!'],
+    c6: ['The river, the wind and the eagle, all together.', 'Build it, and the Summit Lamp shines again.'],
     done: ['You built every bridge! The Summit Lamp shines again.', 'Come back to keep your bridges strong.']
   };
   var GOAL = { c1: 'Lay all the stones.', c2: 'Keep every stone dry.', c3: 'Clear the fog: 5 in a row.', c4: 'Anchor every gust: 5 in a row.', c5: 'Ride the eagle: beat your speed light.', c6: 'Dry, anchored and ahead of the light.' };
@@ -440,20 +443,22 @@
   function hud(R) {
     var T = V && V.tws, k = window.TLK; if (!T || !k || !R || R.mode === 'place') return '';
     if (T.wind && T.gust) return k.pill('now', 'Wind! Steady ' + T.gust.got + ' of 5');
-    if (T.kind === 'river' || T.kind === 'all') return k.pill('prog', 'High and dry: ' + dryCount());
-    if (T.kind === 'fog') return k.pill('prog', T.cleared ? 'Fog cleared!' : 'Fog: 5 in a row clears it');
+    var p = paceAt(), ahead = p >= 0 ? (V.stones >= p ? 'Ahead of the light' : 'Catch the light') : '';
+    if (T.kind === 'all') return k.pill('prog', 'Dry: ' + dryCount() + (ahead ? ' · ' + ahead : ''));
+    if (T.kind === 'river') return k.pill('prog', 'High and dry: ' + dryCount());
+    if (T.kind === 'fog') return k.pill('prog', T.cleared ? 'Fog cleared!' : 'Fog: ' + Math.min(4, R.streak || 0) + ' of 5 in a row');
     if (T.kind === 'wind') return k.pill('prog', 'Anchored ' + T.anchored.length + ' of ' + T.gustAt.length);
-    if (T.kind === 'pace') return k.pill('prog', 'Eagle rides ' + T.rides + ' of ' + T.checks.length);
+    if (T.kind === 'pace') return k.pill('prog', 'Eagle ' + T.rides + ' of ' + T.checks.length + (ahead ? ' · ' + ahead : ''));
     return '';
   }
   function endLines(sum) {
     var T = V && V.tws, out = [];
     if (T && sum.mode !== 'place') {
-      var stones = sum.stones || 0, d = dryCount(), gusts = T.gustAt.filter(function (g) { return g <= stones; }).length;
+      var stones = sum.stones || 0, d = dryCount(), gusts = T.gusts;
       if (T.river) out.push(d >= stones && stones ? 'Every stone high and dry: a perfect crossing!' : d + ' of ' + stones + ' stones high and dry. 3 in a row lifts them.');
-      if (T.fogOn) out.push(T.cleared ? 'You cleared the fog!' : 'Get 5 in a row to clear the fog.');
+      if (T.fogOn) out.push(T.cleared ? 'You cleared the fog!' : T.everCleared ? 'The fog came back. 5 in a row clears it.' : 'Get 5 in a row to clear the fog.');
       if (T.wind && gusts) out.push(T.anchored.length >= gusts ? 'Every gust anchored. The bridge holds strong!' : T.anchored.length + ' of ' + gusts + (gusts === 1 ? ' gust' : ' gusts') + ' anchored. 5 in a row ties the ropes.');
-      if (T.pace) out.push(T.rides ? 'The eagle lifted you ' + (T.rides === 1 ? 'once!' : T.rides + ' times!') : 'Beat your speed light to ride the eagle.');
+      if (T.pace) out.push(T.rides ? 'The eagle lifted you ' + (T.rides === 1 ? 'once!' : T.rides + ' times!') : T.woke ? 'Beat your speed light to ride the eagle.' : 'Get 8 of 10 right to wake the speed light.');
     }
     if (sum.enough) {
       var st0 = window.TLGAME.state(), v = st0 && st0.view, cur = v && v.levels.filter(function (l) { return l.id === sum.cur; })[0], ch = cur && (v.chapters || []).filter(function (c) { return c.id === cur.ch; })[0];
@@ -501,9 +506,9 @@
     if (!CH && !ART.gorge) cliffs(); else pillars();
     water(); ropes(); bridge(); lanterns(false); fog(); lanterns(true); anchors(); paceLight(); boy(); nearCliff(); eagle(); sparks(dt);
     if (V.summit >= 0 && (ART.summitBridge || ART.summit)) { X.globalAlpha = Math.max(0, Math.min(1, (V.t - V.summit) / 1.2)); cover(ART.summitBridge || ART.summit, null, 0); X.globalAlpha = 1; }
-    /* a slow Chromebook: when drawing the world itself takes more than 28 ms a frame on average (under about 30 frames a second) after
+    /* a slow Chromebook: when drawing the world itself takes more than 22 ms a frame on average (the whole frame then runs under about 30 frames a second) after
        2 seconds of moving frames, switch to the flat side view for the rest of this visit */
-    if (busy) { var cost = now() - t0; V.frames++; V.cost = V.frames < 2 ? cost : V.cost * 0.92 + cost * 0.08; if (V.frames > 60 && V.cost > 28) { V.flat = true; size(); } }
+    if (busy) { var cost = now() - t0; V.frames++; V.cost = V.frames < 2 ? cost : V.cost * 0.92 + cost * 0.08; if (V.frames > 60 && V.cost > 22) { V.flat = true; size(); } }
   }
   function now() { return window.performance && performance.now ? performance.now() : Date.now(); }
 
@@ -513,7 +518,7 @@
     story: { lines: ['A winter storm took every bridge on the mountain trail.', 'Reb Ezra the bridge builder needs a sharp helper: you!', 'Every right answer puts down a stone. Build the bridges and climb to the top.'], say: 'A winter storm took every bridge on the mountain trail. Reb Ezra the bridge builder needs a sharp helper: you! Every right answer puts down a stone. Build the bridges and climb to the top.' },
     answer: function (lv, d) { return calc(lv.op, d[0], d[1]); },
     show: function (it) { if (it.op === '+?') return { pre: it.d[0] + ' + ', post: ' = ' + it.d[1], text: it.d[0] + ' + ? = ' + it.d[1], say: it.d[0] + ' plus what makes ' + it.d[1] + '?' }; return { text: it.d[0] + ' ' + OPS[it.op] + ' ' + it.d[1], say: it.d[0] + ' ' + OPW[it.op] + ' ' + it.d[1] }; },
-    howTo: function (it) { var steps = (TIPS[it.lv] || TIPS.A6)(it.d[0], it.d[1]); var ans = String(calc(it.op, it.d[0], it.d[1])), hide = function (x) { return x.replace(new RegExp('(^|[^0-9])' + ans + '(?![0-9])', 'g'), '$1?'); };
+    howTo: function (it) { var steps = (TIPS[it.lv] || TIPS.A6)(it.d[0], it.d[1]); var ans = String(calc(it.op, it.d[0], it.d[1])), keep = ans === String(it.d[0]) || ans === String(it.d[1]), hide = function (x) { return keep ? x : x.replace(new RegExp('(^|[^0-9])' + ans + '(?![0-9])', 'g'), '$1?'); };
       return { steps: steps.slice(0, -1).map(hide).concat(['Now you try: ' + (it.op === '+?' ? it.d[0] + ' + ? = 10' : it.d[0] + ' ' + OPS[it.op] + ' ' + it.d[1]) + '.']), example: example(it) }; },
     why: why,
     mapTop: mapTop,
