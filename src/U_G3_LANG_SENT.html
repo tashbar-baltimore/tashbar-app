@@ -10,17 +10,17 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   /* .01 Simple, compound, complex (levels: one idea, two joined ideas, an idea that needs help; setting: the Lag BaOmer bonfire) */
   L('LANG.SENT.L04.01', {
     band: 'B23', pic: '🔥', style: 'levels',
-    today: 'Tell simple, compound and complex sentences apart',
+    today: 'I can tell simple, compound and complex sentences apart',
     why: 'Short, joined and leaning sentences make writing easy.',
     hook: { kind: 'puzzle', pic: '🔥', m: { type: 'photo', id: 'bonfire-by-lake', file: 'bonfire-by-lake.webp', w: 1100, h: 744, alt: 'A big bonfire burning at night beside a lake', cap: 'Lag BaOmer night' }, t: 'We sang. We sang, and Eli drummed. When the fire grew, we sang.', q: 'What changes each time?',
-      pay: 'Simple: one idea. Compound: two joined. Complex: one leans on another!' },
+      pay: 'A *simple* sentence has one idea. A *compound* one joins two. In a *complex* one, one part leans on another!' },
     learn: [
       { t: 'A *simple* sentence is one whole idea.', act: { type: 'sort', bins: ['a whole idea', 'not a whole idea'],
         cards: [['The fire crackled.', 0], ['when the wood burned', 1], ['We roasted corn.', 0], ['after the bus came', 1], ['Ari found sticks.', 0], ['because the bus was late', 1]],
         say: 'Sort each one: a whole idea, or not.', how: 'Read it alone. Does it tell a whole thought?' } },
-      { t: 'Two ideas joined by and, but, so: *compound*.', act: { type: 'cloze', t: 'The fire was hot, ___ we stepped back.', o: ['so', 'or', 'because'], a: 'so',
+      { t: 'Join two ideas with "and," "but" or "so." That is *compound*.', act: { type: 'cloze', t: 'The fire was hot, ___ we stepped back.', o: ['so', 'or', 'because'], a: 'so',
         say: 'Pick the word that joins the two ideas.', how: 'Two whole ideas, and the second is what happened next. Which joiner fits?' } },
-      { t: 'A part with when, if, because leans: *complex*.', m: { type: 'organizer', shape: 'compare', cols: ['simple', 'compound', 'complex'], rows: ['example'], cards: ['We sang.', 'We sang, and Eli drummed.', 'When the fire grew, we sang.'] } },
+      { t: 'A part with "when," "if" or "because" leans. That is *complex*.', m: { type: 'organizer', shape: 'compare', cols: ['simple', 'compound', 'complex'], rows: ['example'], cards: ['We sang.', 'We sang, and Eli drummed.', 'When the fire grew, we sang.'] } },
       { t: 'Show the three *kinds* with your hands!', m: { type: 'move', t: 'One finger: simple! Two fingers side by side: compound! One hand resting on the other: complex!' } } ],
     play: [
       { type: 'organizer', shape: 'compare', title: 'Bonfire sentences', cols: ['simple', 'compound', 'complex'], rows: ['the fire', 'the food'],
@@ -37,43 +37,43 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   /* .02 When, if and since (case: the case of the half sentences; setting: a rainy Sunday at home) */
   L('LANG.SENT.L04.02', {
     band: 'B23', pic: '🌧️', style: 'case',
-    today: 'Join ideas with when, if and since',
+    today: 'I can join ideas with when, if and since',
     why: 'When, if and since tell when, maybe, or why. They make one idea lean on another.',
     hook: { kind: 'mystery', pic: '🚪', m: { type: 'photo', id: 'puddles-on-dirt-road', file: 'puddles-on-dirt-road.webp', w: 1100, h: 733, alt: 'Puddles of rain water on a dirt road between green bushes', cap: 'A rainy Sunday' }, t: 'Look at the door sign. It says: When the rain stops.', q: 'What is wrong with the sign?', o: ['It needs the rest.', 'It needs a question mark.', 'Nothing is wrong.'],
-      pay: 'When the rain stops ... what? A *when* part needs the rest of the sentence!' },
+      pay: '"When the rain stops," then what? A *when* part needs the rest of the sentence!' },
     learn: [
-      { t: 'Parts with *when*, *if*, *since*, *after* need more.', act: { type: 'findall', q: 'Rainy Sunday notes', grid: ['when the rain stops', 'we play ball', 'if it thunders', 'Ima made soup', 'since it is wet', 'after lunch ends'], find: ['when the rain stops', 'if it thunders', 'since it is wet', 'after lunch ends'], findSay: 'part that needs more',
+      { t: 'Parts with *when*, *if*, *since*, *after* need more.', act: { type: 'findall', q: 'Rainy Sunday notes: which parts need more?', grid: ['when the rain stops', 'we play ball', 'if it thunders', 'Ima made soup', 'since it is wet', 'after lunch ends'], find: ['when the rain stops', 'if it thunders', 'since it is wet', 'after lunch ends'], findSay: 'part that needs more',
         say: 'Tap every part that needs more.', how: 'Read it alone. Does it leave you asking: then what?' } },
       { t: 'Each *joiner* has its own meaning.', act: { type: 'match', pairs: [['when', 'at that time'], ['if', 'maybe, nobody knows yet'], ['since', 'because']],
         say: 'Match each joiner to what it means.', how: 'Say a sentence with each one. What does it tell you?' } },
       { t: 'The orange part *leans* on a whole idea.', m: { type: 'tiles', w: ['When', 'the', 'rain', 'stops,', 'we', 'play', 'ball.'], hi: [0, 1, 2, 3] } } ],
     play: [
-      { type: 'combine', a: 'Eli wore boots.', b: 'The street was wet.', o: ['since', 'but', 'or'], j: 'since',
+      { type: 'combine', q: 'Why did Eli wear boots?', a: 'Eli wore boots.', b: 'The street was wet.', o: ['since', 'but', 'or'], j: 'since',
         say: 'Join them to tell why Eli wore boots.', how: 'The second idea is the reason. Which joiner means *because*?' },
       { type: 'write', q: 'The lights flicker in the storm. Finish the sentence.', what: 'sentence', start: 'If the lights shut off,',
         model: 'If the lights shut off, we will light candles.', keys: [{ w: ['will', 'can', 'could', 'might', 'would', 'should', "i'll", "we'll", "they'll", "he'll", 'stay', 'play', 'read', 'bake', 'build', 'learn', 'light', 'use', 'get', 'find', 'sit', 'sing', 'tell', 'eat', 'wear', 'have', 'draw', 'wait', 'call', 'look', 'grab', 'take', 'drive', 'bring', 'turn', 'make', 'hold', 'open', 'sleep', 'tell', 'need', 'put', 'ask', 'help', 'fix', 'hide', 'hug', 'cuddle', 'sing', 'daven', 'count', 'listen', 'go', 'gets', 'get', 'feel', 'run', 'search', 'pull'], tip: 'Tell what you will do if the lights shut off.' }],
         min: 3, max: 10, say: 'Finish the sentence. Tell what you will do.', how: 'The *if* part is done. Add a whole idea: what will you do?' },
       { type: 'dictation', hear: 'When the rain stopped, we jumped in puddles.', w: ['When', 'the', 'rain', 'stopped,', 'we', 'jumped', 'in', 'puddles.'], extra: ['stopped', 'If'],
-        say: 'Hear it, then build the sentence with its comma.', how: 'When the *when* part comes first, a comma follows it.' } ],
+        say: 'Listen, then build the sentence with its comma.', how: 'When the *when* part comes first, a comma follows it.' } ],
     done: '*When*, *if* and *since* start a part that leans on a whole idea!'
   });
 
   /* .03 Fix a run-on (workshop: he edits the class newsletter; setting: the Yeshiva Weekly) */
   L('LANG.SENT.L04.03', {
     band: 'B23', pic: '📰', style: 'workshop',
-    today: 'Fix a run-on: split it or join it',
+    today: 'I can fix a run-on by splitting or joining it',
     why: 'A run-on squashes two ideas together. A stop or a joiner makes it easy to read.',
-    hook: { kind: 'notice', pic: '📰', m: { type: 'photo', id: 'kettle-with-steam', file: 'kettle-with-steam.webp', w: 1100, h: 477, alt: 'A copper kettle on the stove with white steam coming out of its spout', cap: 'In the class paper: Zeidy and his kettle' }, t: 'Read the class paper. The kettle whistled Zeidy poured tea.', q: 'Where should you stop?',
+    hook: { kind: 'notice', pic: '📰', m: { type: 'photo', id: 'kettle-with-steam', file: 'kettle-with-steam.webp', w: 1100, h: 477, alt: 'A copper kettle on the stove with white steam coming out of its spout', cap: 'In the class paper: Zeidy and his kettle' }, t: 'Read the class paper. It says: "The kettle whistled Zeidy poured tea."', q: 'Where should you stop?',
       pay: 'After *whistled*! Two ideas need a stop, or a joiner like *so*.' },
     learn: [
       { t: 'Stop at the end of each *idea*!', m: { type: 'move', t: 'Read a sentence out loud. Clap at the end. Two ideas: two claps, or one joiner!' } },
-      { t: 'A *run-on*: two ideas, no period, no joiner.', act: { type: 'sort', bins: ['written right', 'a run-on'],
+      { t: 'A *run-on* has two ideas and no stop.', act: { type: 'sort', bins: ['written right', 'a run-on'],
         cards: [['The bell rang we ran out.', 1], ['The bell rang, so we ran out.', 0], ['Dovi slipped he got up fast.', 1], ['Dovi slipped. He got up fast.', 0], ['The phone rang, Eli answered it.', 1], ['The phone rang, and Eli answered it.', 0]],
         say: 'Sort each one: written right, or a run-on.', how: 'Find the two ideas. Is there a period, or a comma plus a joiner?' } },
-      { t: 'Fix it: *split* with a period and capital.', act: { type: 'tiles', w: ['The', 'kettle', 'whistled.', 'Zeidy', 'poured', 'tea.'], extra: ['whistled', 'tea'],
-        say: 'Split the run-on: The kettle whistled Zeidy poured tea.', how: 'The first idea ends with a period. The next starts with a capital.' } } ],
+      { t: '*Split* it with a period and a capital.', act: { type: 'tiles', w: ['The', 'kettle', 'whistled.', 'Zeidy', 'poured', 'tea.'], extra: ['whistled', 'tea'],
+        say: 'Split the run-on: "The kettle whistled Zeidy poured tea."', how: 'The first idea ends with a period. The next starts with a capital.' } } ],
     play: [
-      { type: 'edit', t: 'The fair was fun we won a prize. Rebbe smiled at us.', fix: [{ at: 'fun', to: 'fun.', o: ['fun,'], why: 'Two ideas: put a period after fun.' }, { at: 'we', to: 'We', o: ['Us'], why: 'A new sentence starts with a capital.' }],
+      { type: 'edit', t: 'The fair was fun we won a prize. Rebbe smiled at us.', fix: [{ at: 'fun', to: 'fun.', o: ['fun,'], why: 'There are two ideas. Put a period after "fun."' }, { at: 'we', to: 'We', o: ['Us'], why: 'A new sentence starts with a capital.' }],
         say: 'Fix the run-on in our class paper.', how: 'Find where the first idea ends. Then fix the start of the next one.' },
       { type: 'combine', a: 'It rained hard.', b: 'We played inside.', o: ['so', 'if', 'or'], j: 'so',
         say: 'Fix "It rained hard we played inside" by joining it.', how: 'Which joiner shows the *result* of the rain?' },
@@ -85,15 +85,15 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   /* .04 Combine short sentences (mission: a letter to Zeidy in Eretz Yisrael that sounds less choppy; setting: writing to Zeidy) */
   L('LANG.SENT.L04.04', {
     band: 'B23', pic: '✉️', style: 'mission',
-    today: 'Combine two short sentences into one',
+    today: 'I can combine two short sentences into one',
     why: 'Joining short sentences makes your letter smooth, like real writing.',
     hook: { kind: 'riddle', pic: '✉️', m: { type: 'photo', id: 'core-w13-letter-today', file: 'core-w13-letter-today.webp', w: 1100, h: 619, alt: 'A boy puts a thank-you letter into an envelope as his grandfather smiles', cap: 'A letter for Zeidy' }, t: 'I am one sentence made from two. Nothing repeats in me.', q: 'Which one am I?', o: ['Ari read and wrote.', 'Ari read. Ari wrote.', 'Ari read Ari wrote.'],
       pay: '*Ari read and wrote.* The part that repeats is said only once!' },
     learn: [
-      { t: 'Skated and slid are *actions*. Say Yossi once.', act: { type: 'combine', a: 'Yossi skated.', b: 'Yossi slid.', o: ['and', 'if', 'because'], j: 'and', r: 'Yossi skated and slid.',
+      { t: '"Skated" and "slid" are *actions*. Say "Yossi" once.', act: { type: 'combine', a: 'Yossi skated.', b: 'Yossi slid.', o: ['and', 'if', 'because'], j: 'and', r: 'Yossi skated and slid.',
         say: 'Join the two sentences into one.', how: 'Yossi is in both. Say his name *once*.' } },
-      { t: 'Gray and soft are *describers*. Join them with *and*.', act: { type: 'tiles', w: ['The', 'kitten', 'is', 'gray', 'and', 'soft.'], extra: ['kitten.'],
-        say: 'Build one sentence from: The kitten is gray. The kitten is soft.', how: 'Say *The kitten is* once. Then join the two describers.' } },
+      { t: '"Gray" and "soft" are *describers*. Join them with *and*.', act: { type: 'tiles', w: ['The', 'kitten', 'is', 'gray', 'and', 'soft.'], extra: ['kitten.'],
+        say: 'Build one sentence from "The kitten is gray. The kitten is soft."', how: 'Say "The kitten is" once. Then join the two describers.' } },
       { t: 'A describer can sit *before* the thing.', m: { type: 'tiles', w: ['We', 'climbed', 'the', 'steep', 'hill.'], hi: [3] } } ],
     play: [
       { type: 'write', q: 'Your letter says: "The pond was frozen. We skated on the pond."', what: 'sentence', model: 'We skated on the frozen pond.',
@@ -101,7 +101,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Write it as one smooth sentence.', how: 'Find the word said twice. Where can the describer go?' },
       { type: 'match', pairs: [['The box was big. Moshe opened the box.', 'Moshe opened the big box.'], ['The box was big. The box was heavy.', 'The box was big and heavy.'], ['Moshe opened the box. Moshe smiled.', 'Moshe opened the box and smiled.']],
         say: 'Match each choppy pair to its smooth sentence.', how: 'Find what repeats in each pair. Then find the sentence that says it once.' },
-      { type: 'findall', q: 'Your letter to Zeidy', grid: ['We baked and ate.', 'We baked. We ate.', 'We ate the sweet cake.', 'The cake was sweet. We ate the cake.', 'Abba read and smiled.', 'Abba read. Abba smiled.'], find: ['We baked and ate.', 'We ate the sweet cake.', 'Abba read and smiled.'], findSay: 'smooth sentence',
+      { type: 'findall', q: 'Which sentences are smooth for Zeidy\'s letter?', grid: ['We baked and ate.', 'We baked. We ate.', 'We ate the sweet cake.', 'The cake was sweet. We ate the cake.', 'Abba read and smiled.', 'Abba read. Abba smiled.'], find: ['We baked and ate.', 'We ate the sweet cake.', 'Abba read and smiled.'], findSay: 'smooth sentence',
         say: 'Tap every smooth sentence for the letter.', how: 'A smooth sentence says the repeat only once.' } ],
     done: 'You combined short sentences: say the *repeat* once!'
   });
