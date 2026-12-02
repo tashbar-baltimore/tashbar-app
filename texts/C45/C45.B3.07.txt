@@ -1,0 +1,75 @@
+id: C45.B3.07
+title: Zeidy Yusupov's Story
+grade: 4
+kind: chapter
+book: The Bridge Builders
+chapter: 7
+topic: The Glen Avenue Crew
+source: original
+pic: g4-bridge-cover.webp
+---
+[pic: g4-bridge-c7b.webp]
+Zeidy Yusupov's apartment always smelled like tea with mint and something baking. On the low table by the window, the chessboard was already set up, the white pieces facing Binyamin, the way they always were.
+
+"You are quiet today," said Zeidy, moving his first pawn. "Quieter than usual. And you are usually very quiet."
+
+Binyamin moved his knight. "Our bridge broke," he said. "At the practice test. Because of one corner. Somebody glued it too fast."
+
+"Somebody," said Zeidy. He raised one bushy white eyebrow.
+
+"Tzvi Hirsch," said Binyamin. "But he said sorry. And I yelled, and I said sorry too. We're building it again. But Zeidy, what if it breaks again? On the real day? What if we lose?"
+
+Zeidy did not answer right away. He took a slow sip of tea. Then he leaned back in his chair, the way he did when a story was coming.
+
+"When I was a boy in Bukhara," he said, "my grandfather told me about a village in the mountains. Let me tell it to you the way he told it to me."
+===
+"Long ago, in a village high in the mountains, a river ran through the middle of the valley. On one side were the houses. On the other side were the fields. Every spring, the river rose and swept away the little wooden bridge, and every spring, the families argued.
+
+"The baker said, 'The bridge is not my job. I bake bread.' The weaver said, 'The bridge is not my job. I weave cloth.' The shepherd said, 'My sheep can swim.' And so, every spring, the people waited on their side of the river until the water went down, and the bread and the cloth and the wheat could not cross.
+
+"One spring, an old stonemason came to the village. He looked at the river. Then he went to each family and asked for one thing. Not money. Just one stone. 'Bring me one stone,' he said, 'the best stone you can find.'
+
+"The baker brought a stone. The weaver brought a stone. Even the shepherd brought a stone, grumbling. The stonemason set each stone in its place, one beside the other, in a great curve over the water. And when the last family brought the last stone and he set it at the very top, in the middle, the curve stood by itself.
+
+"That spring, the river rose higher than anyone could remember. It roared against the bridge all night. In the morning, the people came out, afraid. And there stood the stone bridge, every stone in its place, holding the others up.
+
+"The old stonemason said, 'Each stone alone would sink in the river. Together, they hold each other up. Not one stone is the bridge. All of them are the bridge.'"
+===
+Zeidy stopped. The chessboard was forgotten.
+
+"The stone at the top," said Binyamin slowly, "that's the keystone. Dovid's Abba told us. In an arch, the top stone pushes on the others, and they push back. If you take one out, it all falls."
+
+Zeidy smiled. "You see? My grandfather knew engineering and did not know the word."
+
+Binyamin thought about it. "Tzvi Hirsch's corner was one stone," he said. "It was the one that wasn't in its place."
+
+"And whose job was it to see that?" asked Zeidy gently.
+
+Binyamin was quiet for a long moment. "Everybody's," he said finally. "Nosson saw it. I saw it, a little. We didn't say anything."
+
+"Now you say things," said Zeidy. "Now every stone is in its place." He moved his bishop. "Your move."
+===
+On Tuesday, in English class, Mr. Halpern read the class an old fable by a Greek storyteller named Aesop. It was called The Bundle of Sticks.
+
+In the fable, a father had sons who were always quarreling. One day, he gave each son a single stick and told him to break it. Snap, snap, snap: each son broke his stick easily. Then the father tied a bundle of sticks together with a cord and handed it around. Each son pushed and pulled with all his might. Not one of them could break the bundle.
+
+"Alone, you are like one stick," said the father. "Together, no one can break you."
+
+Mr. Halpern closed the book. "Who can tell me what this story teaches?" he asked.
+
+Binyamin's hand went up first, which surprised everybody, because Binyamin almost never raised his hand.
+
+"Together you are stronger than alone," he said. "And I know another story that teaches the same thing. It's about a village and a stone bridge. But it's different, too. In the fable, the father ties them together. In my Zeidy's story, nobody ties them. They each have to choose to bring a stone."
+
+Mr. Halpern looked at him for a long moment. "That," he said, "is an excellent answer. Two stories, the same lesson, told in two different ways." He wrote on the board: Same theme. Different tale.
+
+Tzvi Hirsch leaned over and whispered, "Your Zeidy's story is better. It has a bridge."
+
+The science fair was less than a week away.
+--- words
+stonemason: a person who builds with stone
+grumbling: complaining in a low voice
+keystone: the top stone in the middle of an arch, which holds the others in place
+fable: a short old story, often with animals or simple people, that teaches a lesson
+quarreling: arguing angrily
+Bukhara: an old city in Uzbekistan, in Central Asia

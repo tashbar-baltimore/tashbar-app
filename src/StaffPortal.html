@@ -219,6 +219,7 @@
  ['teachers','Prepare','Write my own lesson','Your own quiz for your boys.','All staff','page:myles'],
  ['teachers','Prepare','Worksheets','Write one or upload a PDF; see their work.','All staff','page:ycsheets'],
  ['teachers','Prepare','Playlists','A set of lessons to give again.','All staff','page:playlists'],
+ ['teachers','Prepare','Skill flow chart','Each topic, skill to skill, from Kindergarten up; what is missing.','All staff','page:flow'],
  ['teachers','Teach','Independent Study or Free Play now','Switch your class right now.','All staff','page:ycnow'],
  ['teachers','Teach','Walk-around','Phone view: who needs you now.','All staff','page:walk'],
  ['teachers','Teach','Class Chidon','A quiz game on the projector, in shevatim teams.','All staff','page:chidon'],
@@ -590,7 +591,7 @@
  document.addEventListener('click',function(e){ var tp=$('tp'); if(!tp||tp.style.display==='none'||!tp.contains(e.target)) return;
   if(e.target.id==='tpDr'){ closeEd(); return; }
   var pb=e.target.closest('[data-pp]'); if(pb&&PAGES[P.view]&&PAGES[P.view].click){ e.preventDefault(); PAGES[P.view].click(pb.dataset,pb,e); return; }
-  var b=e.target.closest('[data-nq],[data-tdseen],[data-pb],[data-pm],[data-atake],[data-agrp],[data-atick],[data-aclr],[data-awrm],[data-awadd],[data-adue],[data-ago],[data-anew],[data-aundo],[data-nk],[data-boy],[data-bcode],[data-bsave],[data-bnote],[data-bday],[data-bfix],[data-brm],[data-brm2],[data-brm0],[data-bpin],[data-addgo],[data-addmore],[data-unplay],[data-m],[data-go],[data-cur],[data-tool],[data-out],[data-wk],[data-new],[data-blk],[data-x],[data-save],[data-del],[data-start],[data-addl],[data-rml],[data-csel],[data-cnew],[data-cedit],[data-cwrm],[data-cwadd],[data-cmin],[data-cstart],[data-ctick],[data-csave],[data-cback],[data-cdel],[data-more],[data-end]');
+  var b=e.target.closest('[data-nq],[data-tdseen],[data-pb],[data-atake],[data-agrp],[data-atick],[data-aclr],[data-awrm],[data-awadd],[data-adue],[data-ago],[data-anew],[data-aundo],[data-nk],[data-boy],[data-bcode],[data-bsave],[data-bnote],[data-bday],[data-bfix],[data-brm],[data-brm2],[data-brm0],[data-bpin],[data-addgo],[data-addmore],[data-unplay],[data-m],[data-go],[data-cur],[data-tool],[data-out],[data-wk],[data-new],[data-blk],[data-x],[data-save],[data-del],[data-start],[data-addl],[data-rml],[data-csel],[data-cnew],[data-cedit],[data-cwrm],[data-cwadd],[data-cmin],[data-cstart],[data-ctick],[data-csave],[data-cback],[data-cdel],[data-more],[data-end]');
   if(!b){ if(P.menu&&!e.target.closest('#tpMM')){ P.menu=null; nav(); } return; }
   e.preventDefault(); var d=b.dataset;
   if(d.unplay){ closePlay(); return; }

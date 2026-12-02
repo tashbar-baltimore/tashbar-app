@@ -6,7 +6,7 @@
          (row 148).
        Administration › School settings › Pathfinder export (pfexport, was hidden inside the Library): the day's five Pathfinder files,
          app codes only, to download (row 146).
-     Server calls (existing): lblPlanStaff, lblSetOpen (LearnByLevel.js), libHistory (Library.js), pfExportToday (PathfinderExport.js).
+     Server calls (existing): libHistory (Library.js), pfExportToday (PathfinderExport.js).
      No money here. No double slash in this file. -->
 <style>
 #tp .pm-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
@@ -23,36 +23,12 @@
 </style>
 <script>
 (function wait(){
- if(!window.TL_PORTAL||!TL_PORTAL.add||!TL_PORTAL.boy||!TL_PORTAL.kit||!TL_PORTAL.kit.card) return setTimeout(wait,60);
+ if(!window.TL_PORTAL||!TL_PORTAL.add||!TL_PORTAL.kit) return setTimeout(wait,60);
  var K=TL_PORTAL.kit, P=K.P, $=K.$, esc=K.esc, call=K.call, tok=K.tok, toast=K.toast;
  var NAMES={ KRI:'Kriyah', CHU:'Chumash', RAS:'Rashi', MSH:'Mishnayos', GEM:'Gemara', NAV:'Navi', MATH:'Math', READ:'Reading', WRIT:'Writing', SCI:'Science', SS:'Social Studies', COMP:'Computer Town', ARTS:'Thinking & Arts', NUC:'Journey Into the Atom', SPARK:'Spark Path', VOC:'Trades Co', LIFE:'Life & Money', FF:'Fact Finders', LSH:'Lashon Hakodesh', HAL:'Halacha', TEF:'Tefillah', YT:'Yomim Tovim', MID:'Middos', PAR:'Parsha', CHEM:'Chemdas', TRY:'Taryag Quest', HM:'Hashem Moments', SIM:'B’Simcha' };
  var M=P.PM={lbl:{},hist:null,histErr:'',pf:null,pfErr:'',pfBusy:false};
  function msg(e){ return String(e&&e.message||e).replace(/^Error:\s*/,''); }
  function nm(k){ return NAMES[k]||k; }
-
- /* ---------- his page: Learn by level ---------- */
- function lblLoad(sid){ M.lbl[sid]=null; call('lblPlanStaff',tok(),sid).then(function(p){ M.lbl[sid]=p||{}; if(P.view==='boy'&&P.boy&&P.boy.sid===sid) K.render(); }).catch(function(e){ M.lbl[sid]={err:msg(e)}; if(P.view==='boy') K.render(); }); }
- function lblCard(b){ var p=M.lbl[b.sid], h='';
-  if(!p) h='<p class="p-small2">Loading…</p>';
-  else if(p.err) h='<div class="p-note">'+esc(p.err)+'</div>';
-  else { if(!p.world) h+='<p class="p-small2">No grade on file. Set his grade on this page, so the app knows his look and his subjects.</p>';
-   else h+='<p><b>His look:</b> '+esc(p.world.name)+(p.gradeUnconfirmed?' <span class="p-small2">(from his own answer, grade '+esc(p.lookGrade)+'; confirm it in Grades and class lists)</span>':'')+'</p>'
-    +'<p class="p-small2" style="margin:8px 0 2px">His subjects and levels (boys never see level numbers):</p><div class="pm-chips">'+(p.open||[]).map(function(k){ var l=(p.levels||{})[k]||{}; return '<span class="pm-chip'+((p.extra||[]).indexOf(k)>=0?' x':'')+'">'+esc(nm(k))+(l.level?' · Level '+esc(l.level):'')+'</span>'; }).join('')+'</div>'
-    +'<p style="margin:8px 0 0"><b>Today:</b> '+((p.today||[]).map(nm).map(esc).join(', ')||'—')+'</p>';
-   var more=Object.keys(NAMES).filter(function(k){ return (p.open||[]).indexOf(k)<0; });
-   h+='<div class="pm-row"><select class="p-in" id="pmOpen" aria-label="Open a subject for him"><option value="">Open one more subject for him…</option>'+more.map(function(k){ return '<option value="'+k+'">'+esc(nm(k))+'</option>'; }).join('')+'</select><button type="button" class="p-btn p-light" data-pm="open">Open it</button></div>'
-    +((p.extra||[]).length?'<div class="pm-row">'+p.extra.map(function(k){ return '<button type="button" class="p-btn p-light" data-pm="close" data-k="'+esc(k)+'">Close '+esc(nm(k))+' for him</button>'; }).join('')+'</div>':'')
-    +'<p class="p-small2">Only he sees a subject you open here.</p>'; }
-  return K.card('Learn by level',h); }
- TL_PORTAL.boy({
-  load:lblLoad,
-  cards:function(b,C){ if(!b.info) return null; var o={}; o.levels=(C.levels||'')+lblCard(b); return o; },
-  click:function(btn,d){ if(!d.pm) return false; var sid=P.boy&&P.boy.sid; if(!sid) return true;
-   if(d.pm==='open'){ var k=($('pmOpen')||{}).value; if(!k){ toast('Pick a subject first.'); return true; } btn.disabled=true;
-    call('lblSetOpen',tok(),sid,k,true).then(function(){ toast(nm(k)+' is open for him.'); lblLoad(sid); }).catch(function(e){ btn.disabled=false; toast(msg(e)); }); return true; }
-   if(d.pm==='close'){ btn.disabled=true; call('lblSetOpen',tok(),sid,d.k,false).then(function(){ toast(nm(d.k)+' is closed for him.'); lblLoad(sid); }).catch(function(e){ btn.disabled=false; toast(msg(e)); }); return true; }
-   return false; }
- });
 
  /* ---------- Administration › Boys › Work given log ---------- */
  function histLoad(){ M.hist=null; M.histErr=''; K.render(); call('libHistory',tok()).then(function(h){ M.hist=h||[]; if(P.view==='libhist') K.render(); }).catch(function(e){ M.histErr=msg(e); if(P.view==='libhist') K.render(); }); }

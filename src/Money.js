@@ -35,7 +35,13 @@ var MONEY = {
     monthImproved1:  { cents: 10000, label: 'Most improved this month: 1st place' },
     monthImproved2:  { cents: 7500,  label: 'Most improved this month: 2nd place' },
     monthImproved3:  { cents: 5000,  label: 'Most improved this month: 3rd place' },
-    monthSchoolGoal: { cents: 2500,  label: 'School goal reached this month' }
+    monthSchoolGoal: { cents: 2500,  label: 'School goal reached this month' },
+    /* Head of School DECISION 2026-12-02 (docs/GAME-PLAN.md section 8, "go with all your suggestions"): practice games (src/GameCore.js).
+       10 cents a right answer, $1 for every 10 right in a row, $3 for a new best on a level (once a day per level); at most $25 a day from
+       all games together (GC.CAP_CENTS in GameCore.js). Kodesh games pay the same (HoS 2026-12-02). */
+    gameRight:       { cents: 10,   label: 'Practice game: right answer' },
+    gameStreak:      { cents: 100,  label: 'Practice game: 10 right in a row' },
+    gameBest:        { cents: 300,  label: 'Practice game: beat your best' }
   },
   /* v378 Head of School 2026-11-17: NO INTEREST. "Jews don't give each other interest and they don't charge interest" (ribbis).
      Interest is taught only as a topic in the financial literacy class. Old 'interest' rows already paid stay in the ledger. */
@@ -139,10 +145,10 @@ function moneyWeekStart_(day) { return moneyShift_(day, -moneyDow_(day)); }   /*
 function moneyRule_(name) { var r = MONEY.RULES[name]; if (!r) throw Error('Unknown T$ rule.'); return r.cents; }
 function moneyRowsFor_(sid) { var st = moneyStore_(); if (st.rowsFor) return st.rowsFor(sid); return st.rows().filter(function (r) { return r.sid === sid; }); }
 function moneyBalance_(sid) { return moneyRowsFor_(sid).reduce(function (a, r) { return a + r.cents; }, 0); }
-/* v231: keys that always name their own boy and are only ever paid to him (ms:<sid>:, streak3/5:<sid>:, interest:<sid>:, daily3:<sid>:, chest:<sid>:, bt:<sid>: the bonus tests, BonusTests.js)
+/* v231: keys that always name their own boy and are only ever paid to him (ms:<sid>:, streak3/5:<sid>:, interest:<sid>:, daily3:<sid>:, chest:<sid>:, bt:<sid>: the bonus tests, BonusTests.js, gc:<sid>: the practice games, GameCore.js)
    are checked in that boy's rows. Every other key (prizes, gifts to a friend, refunds, store, Pathfinder, staff fixes) is checked in the whole ledger, as before. */
 function moneyHasKey_(key) {
-  var m = /^(ms|streak3|streak5|interest|daily3|chest|bt):([A-Za-z0-9_.\-]+):/.exec(String(key)), st = moneyStore_();
+  var m = /^(ms|streak3|streak5|interest|daily3|chest|bt|gc):([A-Za-z0-9_.\-]+):/.exec(String(key)), st = moneyStore_();
   if (m && st.rowsFor) return st.rowsFor(m[2]).some(function (r) { return r.key === key; });
   return st.rows().some(function (r) { return r.key === key; });
 }

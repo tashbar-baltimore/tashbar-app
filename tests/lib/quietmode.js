@@ -11,13 +11,15 @@
         "coins off the lesson" (HoS 2026-12-01, tests/lib/calmcoins.js) that is the ching and the money meter going up during the lesson,
         and the coins raining into the meter on its Done screen.
    SOLEMN (HoS 2026-12-01: "The Holocaust lesson should move everything off the screen and should go into like a darker mode, and a quiet mode"):
+     The Grade 8 Holocaust lesson (SS.JHIST.L09.01, HoS 2026-12-01: "it should go live quiet and dark with no money") is checked exactly like
+     the Grade 7 one in 5-7 below (every screen dark, AA contrast, no money, also on Done), and is quiet (1).
      5. the Holocaust lesson is solemn (solemn:true), the Crusades lesson is NOT (quiet only), the control lesson is not;
      6. on every kind of screen the Holocaust lesson shows (Today, Ready, Watch me, each With me / Your turn activity, a Show me question after a
         right answer, Done): the page is dark (body.tl-solemn, the kit's body.tlk-dark), every word he can see has at least WCAG AA contrast with
         what is behind it (4.5 : 1; 3 : 1 for big words), and NO money anywhere: no money meter, no money chip, no "YOU EARNED" box, no "$"
         amount in any words on the screen, also on Done when the server paid (the boy has $12.50 and Done is given a +$1.50 payout);
      7. the Crusades lesson and the control lesson stay light (no dark look), and the dark look ends when he leaves the lesson. */
-const QUIET = ['SS.JHIST.L08.04', 'SS.HIST.L08.01'], LOUD = 'SS.JHIST.L08.03';
+const QUIET = ['SS.JHIST.L08.04', 'SS.HIST.L08.01', 'SS.JHIST.L09.01'], LOUD = 'SS.JHIST.L08.03';
 
 const run = pg => pg.evaluate(async ({ QUIET, LOUD }) => {
   const sleep = ms => new Promise(r => setTimeout(r, ms)), out = { bad: [] }, bad = m => out.bad.push(m);
@@ -81,12 +83,12 @@ const run = pg => pg.evaluate(async ({ QUIET, LOUD }) => {
   return out;
 }, { QUIET, LOUD });
 
-const SOLEMN = 'SS.JHIST.L08.04';
-const solemnRun = pg => pg.evaluate(async ({ QUIET, LOUD, SOLEMN }) => {
+const SOLEMNS = ['SS.JHIST.L08.04', 'SS.JHIST.L09.01'];
+const solemnRun = (pg, SOLEMN) => pg.evaluate(async ({ QUIET, LOUD, SOLEMN, SOLEMNS }) => {
   const sleep = ms => new Promise(r => setTimeout(r, ms)), out = { bad: [], screens: 0 }, bad = m => { if (out.bad.indexOf(m) < 0) out.bad.push(m); };
   if (typeof window.tlSolemn !== 'function' || !OB.solemnId) { bad('solemn mode (window.tlSolemn, OB.solemnId) is not on the page'); return out; }
   if (!OB.solemnId(SOLEMN)) bad(SOLEMN + ' must be solemn (solemn:true): the HoS asked for the dark, quiet look');
-  QUIET.filter(id => id !== SOLEMN).concat([LOUD]).forEach(id => { if (OB.solemnId(id)) bad(id + ' must not be solemn (only the Holocaust lesson is dark)'); });
+  QUIET.filter(id => SOLEMNS.indexOf(id) < 0).concat([LOUD]).forEach(id => { if (OB.solemnId(id)) bad(id + ' must not be solemn (only the Holocaust lessons are dark)'); });
   const rgb = t => { const m = /rgba?\(([^)]+)\)/.exec(t || ''); if (!m) return null; const v = m[1].split(/[\s,\/]+/).filter(Boolean).map(Number); return { r: v[0], g: v[1], b: v[2], a: v.length > 3 ? v[3] : 1 }; };
   const lum = c => { const f = x => { x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }; return .2126 * f(c.r) + .7152 * f(c.g) + .0722 * f(c.b); };
   const over = (t, u) => ({ r: t.r * t.a + u.r * (1 - t.a), g: t.g * t.a + u.g * (1 - t.a), b: t.b * t.a + u.b * (1 - t.a), a: 1 });
@@ -130,14 +132,14 @@ const solemnRun = pg => pg.evaluate(async ({ QUIET, LOUD, SOLEMN }) => {
     if (!document.querySelector('#app .ob-done')) bad('no Done screen');
     A.view = 'hub'; A.res = null; render(); await sleep(30); OB.quietSync();
     if (document.body.classList.contains('tl-solemn') || document.body.classList.contains('tlk-dark') || window.tlSolemn()) bad('the dark look did not end when he left the lesson');
-    for (const id of QUIET.filter(x => x !== SOLEMN).concat([LOUD])) { startMission(window.__obWorldOf ? __obWorldOf(id) : 'SS', id, 'skill'); await sleep(80); OB.quietSync();
+    for (const id of QUIET.filter(x => SOLEMNS.indexOf(x) < 0).concat([LOUD])) { startMission(window.__obWorldOf ? __obWorldOf(id) : 'SS', id, 'skill'); await sleep(80); OB.quietSync();
       if (window.tlSolemn() || document.body.classList.contains('tl-solemn') || document.body.classList.contains('tlk-dark')) bad(id + ': the dark look is on in a lesson that is not solemn');
       const bg = rgb(getComputedStyle(document.body).backgroundColor); if (bg && bg.a > 0.5 && lum(bg) < 0.3) bad(id + ': the page is dark in a lesson that is not solemn');
       A.view = 'hub'; A.play = null; render(); await sleep(20); }
   } catch (e) { bad('crashed: ' + String(e && e.stack || e).slice(0, 240)); }
   finally { window.OB_LIVE = prev; A.play = null; A.res = null; A.overlay = null; A.view = 'hub'; try { render(); OB.quietSync(); } catch (e) {} }
   return out;
-}, { QUIET, LOUD, SOLEMN });
+}, { QUIET, LOUD, SOLEMN, SOLEMNS });
 
 module.exports = async function quietMode(pg) {
   const fails = [], oks = [], size = pg.viewportSize();
@@ -146,10 +148,10 @@ module.exports = async function quietMode(pg) {
     try { await pg.setViewportSize({ width: w, height: h }); const r = await run(pg); r.bad.forEach(b => fails.push('Quiet mode (' + tag + '): ' + b)); }
     catch (e) { fails.push('Quiet mode (' + tag + ') crashed: ' + String(e && e.stack || e).slice(0, 200)); }
     try { await pg.evaluate(src => { if (!window.__obkStep) window.__obkStep = (0, eval)('(' + src + ')'); }, require('./onebite.js').obkStep.toString());
-      const r = await solemnRun(pg); r.bad.forEach(b => fails.push('Solemn lesson (' + tag + '): ' + b)); if (r.screens < 8) fails.push('Solemn lesson (' + tag + '): only ' + r.screens + ' screens were looked at (want every kind, 8 or more)'); }
+      for (const id of SOLEMNS) { const r = await solemnRun(pg, id); r.bad.forEach(b => fails.push('Solemn lesson ' + id + ' (' + tag + '): ' + b)); if (r.screens < 8) fails.push('Solemn lesson ' + id + ' (' + tag + '): only ' + r.screens + ' screens were looked at (want every kind, 8 or more)'); } }
     catch (e) { fails.push('Solemn lesson (' + tag + ') crashed: ' + String(e && e.stack || e).slice(0, 200)); }
   }
   if (size) await pg.setViewportSize(size);
-  if (!fails.length) oks.push('Quiet mode (issue #469): the Holocaust and Crusades lessons are quiet; 3 right in a row there show no coins, banners, confetti or FIRST TRY!, the cheer stays calm, the green check shows, the Done screen is calm; the lesson next to it still gets its show; the Holocaust lesson is solemn: dark on every screen with every word at WCAG AA, no money anywhere (also on Done), the Crusades and control lessons stay light (1366 x 768 and 390 px)');
+  if (!fails.length) oks.push('Quiet mode (issue #469): the Holocaust and Crusades lessons are quiet; 3 right in a row there show no coins, banners, confetti or FIRST TRY!, the cheer stays calm, the green check shows, the Done screen is calm; the lesson next to it still gets its show; the Holocaust lessons (Grades 7 and 8) are solemn: dark on every screen with every word at WCAG AA, no money anywhere (also on Done), the Crusades and control lessons stay light (1366 x 768 and 390 px)');
   return { fails, oks };
 };
