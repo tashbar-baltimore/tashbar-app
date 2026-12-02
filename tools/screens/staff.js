@@ -79,8 +79,9 @@ function school() {
     if (steps.includes('pme')) { await click('#tp [data-pme]'); await pg.waitForTimeout(3000); await shot('pme'); }
     /* pg:<page>: open that staff portal page through its one tool, e.g. pg:reports, pg:classes */
     for (const st of steps.filter(x => /^pg:/.test(x))) { const k = st.slice(3); await pg.evaluate(k => { const b = document.createElement('button'); b.setAttribute('data-tool', String(TL_PORTAL.kit.toolIx('page:' + k))); b.hidden = true; document.getElementById('tp').appendChild(b); b.click(); b.remove(); }, k); await pg.waitForTimeout(3500); await shot('pg-' + k); }
-    /* walk a portal page step by step (pictures only): o:<page> opens it (no picture), c:<css> clicks, f:<css>=<text> types, y:<px> scrolls, s:<name> shoots, w:<ms> waits */
-    for (const st of steps.filter(x => /^[ocfysw]:/.test(x))) { const v = st.slice(2);
+    /* walk a portal page step by step (pictures only): o:<page> opens it (no picture), c:<css> clicks, e:<js> runs (~ = comma), f:<css>=<text> types, y:<px> scrolls, s:<name> shoots, w:<ms> waits */
+    for (const st of steps.filter(x => /^[ocfyswe]:/.test(x))) { const v = st.slice(2);
+      if (st[0] === 'e') { await pg.evaluate(v.replace(/~/g, ',')); await pg.waitForTimeout(500); }   /* e:<js>: set up made-up data on the page (pictures only) */
       if (st[0] === 'o') { await pg.evaluate(k => { const b = document.createElement('button'); b.setAttribute('data-tool', String(TL_PORTAL.kit.toolIx('page:' + k))); b.hidden = true; document.getElementById('tp').appendChild(b); b.click(); b.remove(); }, v); await pg.waitForTimeout(3000); }
       if (st[0] === 'c') await click(v.replace(/~/g, ','));
       if (st[0] === 'f') { const k = v.lastIndexOf('='); await pg.fill(v.slice(0, k), v.slice(k + 1)).catch(() => console.log('  (no field ' + v + ')')); await pg.waitForTimeout(500); }
