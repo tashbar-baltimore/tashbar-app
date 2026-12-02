@@ -1,12 +1,10 @@
 <style>
 /* TASHBAR LEARNING, THE STAFF PORTAL (HoS 2026-12-01: "make this the new staff portal ... everything only has one button,
-   everything only goes one place ... the natural place you would look"). The staff page's front door, drawn over the classic
-   staff screen (StaffHome.html and the tools it organizes), which stays underneath: every box here opens the REAL tool.
+   everything only goes one place ... the natural place you would look"). The staff page itself: the classic staff screen and its
+   add-on files are deleted (2026-12-02); StaffScreen.html only signs in and loads the staff data once. Every tool is a page here.
    Top bar: Limudei Kodesh, General Studies, Skills, Games (the curriculum pages, StaffHub.html inside the Curriculum Preview,
    so lessons play for real), Students, Teachers, Parents, Administration (every tool in the app, each in ONE place), Review.
    New here: the Calendar and lesson planner (Calendar.js) and, for the Head of School, every reply staff sent to a boy (Classroom.js).
-   No "Classic staff screen" button any more (ONE DOOR, docs/ONE-DOOR.md); a tool that still opens the classic screen shows the
-   "Tashbar Learning" tile to come back here, until it is rebuilt in the portal.
    Classes start with p- and #tp resets inherited styles, because the staff page styles many common class names. */
 #tp{--ink:#14213d;--mut:#5a6478;--line:#e3e7f0;--soft:#f4f6fb;--navy:#14213d;--gold:#f2b84b;--pri:#2448c9;
  position:fixed;inset:0;z-index:2147483000;display:none;flex-direction:column;background:#fff;color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
@@ -172,7 +170,6 @@
 #tp .p-kid b{font-size:14px;font-weight:700}
 #tp .p-kid small{font-size:12px;color:var(--mut)}
 #tp .p-kid.p-done{background:#f1faf4}
-#tpBack{position:fixed;left:16px;top:12px;z-index:2147483647;display:none;background:#14213d;color:#fff;border:0;border-radius:999px;padding:10px 16px;font:700 14px Figtree,system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
 #tpToast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483647;background:#14213d;color:#fff;padding:10px 16px;border-radius:12px;font:700 14px Figtree,system-ui,sans-serif;display:none;max-width:calc(100vw - 32px)}
 @media(max-width:900px){#tp .p-cards2{grid-template-columns:1fr}#tp .p-steps{grid-template-columns:1fr}#tp .p-map{grid-template-columns:repeat(2,minmax(0,1fr))}#tp .p-days{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#tp .p-w{padding-left:16px;padding-right:16px}#tp .p-bar{flex-wrap:wrap;height:auto;padding:10px 0 8px}#tp .p-right{flex:1 1 100%}#tp .p-map{grid-template-columns:1fr}#tp .p-boxes{grid-template-columns:repeat(2,minmax(0,1fr))}#tp .p-hero h1{font-size:30px}#tp .p-days{grid-template-columns:1fr}#tp .p-row2{grid-template-columns:1fr 1fr}#tp .p-dl{grid-template-columns:1fr}}
@@ -187,7 +184,7 @@
  <iframe class="p-pf" id="tpPF" title="Playing as a made-up boy" hidden></iframe>
  <div class="p-shade" id="tpDr" hidden><div class="p-panel" id="tpPn" role="dialog" aria-modal="true" aria-label="Calendar block"></div></div>
 </div>
-<button id="tpBack" type="button">← Tashbar Learning</button>
+
 <div id="tpToast" role="status"></div>
 <script>
 (function(){
@@ -201,7 +198,7 @@
  function toast(m){ var t=$('tpToast'); t.textContent=m; t.style.display='block'; clearTimeout(toast.t); toast.t=setTimeout(function(){ t.style.display='none'; },4200); }
 
  /* ---------- every tool in the app, each in ONE place: [section, group, name, what it does, who, how it opens]
-    how: 'k:<StaffHome tool>' (optionally '>selector' clicked once it is open, '|hint' shown), 'page:<portal page>', 'go:<query>' (its own page, e.g. so=1), 'info' (a page that explains it) ---------- */
+    how: 'page:<portal page>', 'go:<query>' (its own page, e.g. so=1), 'info' (a page that explains it) ---------- */
  var TOOLS=[
  ['students','His day','My work','Today’s list, bonus round, picked lessons.','Grade 2 and up','play:place:work'],
  ['students','His day','My learning','His path, levels, Torah Tracks, Library, Workshop, Arena.','Grade 2 and up','play:place:map'],
@@ -219,17 +216,18 @@
  ['teachers','Plan','Calendar and lesson planner','Block out time; each block is your plan.','All staff','page:calendar'],
  ['teachers','Plan','Class schedule','Which Teacher Time each class is, and its times.','All staff','page:ycsched'],
  ['teachers','Plan','Who gets what, when','What opens when; take something away.','All staff','page:ycacc'],
- ['teachers','Prepare','Lesson plans','Print any lesson as a plan; ask for a missing one.','All staff','k:cmap'],
  ['teachers','Prepare','Write my own lesson','Your own quiz for your boys.','All staff','page:myles'],
  ['teachers','Prepare','Worksheets','Write one or upload a PDF; see their work.','All staff','page:ycsheets'],
  ['teachers','Prepare','Playlists','A set of lessons to give again.','All staff','page:playlists'],
+ ['teachers','Prepare','Skill flow chart','Each topic, skill to skill, from Kindergarten up; what is missing.','All staff','page:flow'],
  ['teachers','Teach','Independent Study or Free Play now','Switch your class right now.','All staff','page:ycnow'],
  ['teachers','Teach','Walk-around','Phone view: who needs you now.','All staff','page:walk'],
+ ['teachers','Teach','Class Chidon','A quiz game on the projector, in shevatim teams.','All staff','page:chidon'],
  ['teachers','Teach','Same-step groups','Boys on the same step, to teach together.','All staff','page:groups'],
  ['teachers','Give work','Assign work','Any lesson to a boy, group or class, with a due date; see who finished.','All staff','page:assign'],
  ['teachers','Give work','Work for a day','A day’s work for your class.','All staff','page:ycday'],
  ['teachers','Give work','Independent Study','Each boy’s levels and his afternoon list, in one place.','All staff','page:study'],
- ['teachers','Give work','This week','Parsha, teach it together, the week’s summary.','All staff','k:wk'],
+ ['teachers','Give work','This week','The week’s summary, Parsha and Chumash, the Arena, one goal for the class.','All staff','page:week'],
  ['teachers','Check work','Writing inbox','Read, score, send back, publish.','All staff','page:writing'],
  ['teachers','Check work','Workbook pages','Block Builders pages and pen work.','All staff','page:workbook'],
  ['teachers','Check work','Bechina','Who is ready; one boy at a time.','All staff','page:bechina'],
@@ -245,19 +243,21 @@
  ['parents','The school sends','Friday family message','His week, to print or email.','All staff','page:famweek'],
  ['admin','Boys','Find a boy','His page: code, name and grade, levels, notes, shout-outs, his day, a pinned lesson, parents, remove.','All staff','page:boys'],
  ['admin','Boys','Add a boy','A new boy and his sign-in code.','All staff','page:addboy'],
+ ['admin','Boys','Work given log','Every time staff gave work, placed boys or marked a lesson passed.','All staff','page:libhist'],
  ['admin','Boys','Set levels','Who has no level yet; one boy or several, with Undo.','All staff','page:levels'],
  ['admin','Grades and classes','Classes','Every class with its teacher and boys; boys in no class.','All staff','page:classes'],
  ['admin','Grades and classes','Grades and class lists','Class lists, grades, move everyone up.','School admin','page:grades'],
  ['admin','Parents and families','Parents','Add a parent, link his children, new code.','School admin','page:parents'],
  ['admin','Parents and families','Family contacts','Phone and email.','Head of School','page:famcontacts'],
- ['admin','Schools','Schools, families and pods','Make one; print welcome cards.','Head of School','k:schools'],
+ ['admin','Schools','Schools, families and pods','Make one; add kids and parents; print welcome cards.','Head of School','page:schools'],
  ['admin','Schools','Move boys between schools','One boy or several; rename or add a school.','Head of School','page:movesch'],
  ['admin','Staff','Staff accounts','Add staff; set codes.','Head of School','page:staffacc'],
  ['admin','Staff','Who sees which boys','Each staff member’s boys.','School admin','page:scope'],
  ['admin','Staff','Every answer to a boy','Every answer staff sent, with his note.','Head of School','page:replies'],
  ['admin','School settings','Teacher Time for the school','Periods, and who has it.','Head of School','page:ycset'],
+ ['admin','School settings','Pathfinder export','The day’s five Pathfinder files, app codes only.','Head of School','page:pfexport'],
  ['admin','School settings','Music for everyone','On or off for the school.','All staff','page:music'],
- ['admin','School settings','Departments','Course map, people, to-do, lesson review.','Department heads','k:dept'],
+ ['admin','School settings','Departments','Its lessons and their review, to do, boys, people.','Department heads','page:dept'],
  ['admin','Store and canteen','Store orders','Hand out, or cancel and refund.','All staff','page:store'],
  ['admin','Store and canteen','Canteen hours and crew','When the canteen runs; which boys are on the Canteen Crew.','All staff','page:canteenhours'],
  ['admin','Store and canteen','Canteen and menu','The kiosk and its menu.','All staff','go:canteen=1'],
@@ -363,19 +363,13 @@
  /* first open after an update: the saved list is old, so the full page loads once (out of sight) and saves a fresh one */
  function warm(){ var f=$('tpPF'); if(!f.getAttribute('src')) f.setAttribute('src',pfBase()); }
 
- /* ---------- opening a real tool of the classic staff screen ---------- */
+ /* ---------- opening a tool ---------- */
  function openTool(i){ var t=TOOLS[i], how=t[5];
   if(how==='info'){ P.tool=i; P.toolSec=t[0]; go('tool'); return; }
   if(how.indexOf('play:')===0){ P.menu=null; nav(); play(how.slice(5)); return; }
   if(how.indexOf('go:')===0){ var u=(me().appUrl||location.origin+'/'), x=document.createElement('a'); x.href=u+(u.indexOf('?')<0?'?':'&')+how.slice(3); document.body.appendChild(x); x.click(); x.remove(); return; }   /* its own page (Tashbar Points ?so=1, the canteen kiosk ?canteen=1), not the classic screen; FireLinks.html carries the sign-in */
   if(how.indexOf('page:')===0){ go(how.slice(5)); if(how==='page:calendar') loadCal(); if(how==='page:boys') loadBoys(); if(how==='page:addboy'){ P.add={name:'',grade:'',code:''}; render(); } if(how==='page:class') loadClass(); if(how==='page:replies') loadReplies(); if(how==='page:assign') loadAssign(); var pg=PAGES[how.slice(5)]; if(pg&&pg.load) pg.load(); return; }
-  var m=/^k:([a-z]+)(?:>([^|]+))?(?:\|(.*))?$/.exec(how); if(!m) return;
-  if(!window.SH||!SH.run){ toast('This tool is not ready yet. Try again in a moment.'); return; }
-  away(); try{ SH.run(m[1]); }catch(e){ toast('Could not open it: '+e.message); }
-  if(m[2]) setTimeout(function(){ var b=document.querySelector(m[2]); if(b) b.click(); },1200);
-  if(m[3]) toast(m[3]); }
- function away(){ $('tp').style.display='none'; $('tpBack').style.display='block'; document.documentElement.classList.remove('tp-on'); P.menu=null; }
- function back(){ try{ var d=document.querySelector('#sh-dlg'); if(d) d.remove(); }catch(e){} $('tpBack').style.display='none'; showPortal(); }
+  }
  function showPortal(){ $('tp').style.display='flex'; P.shown=true; document.documentElement.classList.add('tp-on'); render(); }
 
  /* ---------- the calendar and lesson planner (Calendar.js) ---------- */
@@ -641,7 +635,7 @@
   if(d.go!=null){ go(d.go||'home'); return; }
   if(d.cur){ var sec=/^ks-/.test(d.cur)?'ks':/^gs-/.test(d.cur)?'gs':/^ls-/.test(d.cur)?'ls':/^game/.test(d.cur)?'games':''; openCur(d.cur,sec); return; }
   if(d.tool){ P.menu=null; openTool(Number(d.tool)); return; }
-  if(d.out){ var o=document.querySelector('#app [data-act=out]'); hide(); if(o) o.click(); return; }
+  if(d.out){ hide(); if(window.TL_STAFF) TL_STAFF.signOut(); return; }
   if(d.wk!=null){ P.wk=d.wk==='0'?0:P.wk+Number(d.wk); render(); return; }
   if(d.new){ editor({date:d.new,start:'13:20',end:'13:55',weekly:false,lessons:[],how:'whole'}); return; }
   if(d.blk){ var bl=(P.cal||[]).filter(function(x){ return x.id===d.blk; })[0]; if(bl) editor(bl); return; }
@@ -678,14 +672,13 @@
   if(id==='tpCb'){ var f=P.C.form; f.q=e.target.value; f.name=$('tpCnm').value; f.subject=$('tpCsu').value; clearTimeout(P.cbt); P.cbt=setTimeout(function(){ render(); var x=$('tpCb'); if(x){ x.focus(); x.setSelectionRange(x.value.length,x.value.length); } },250); } });
  document.addEventListener('keydown',function(e){ if(e.key!=='Escape'||$('tp').style.display==='none') return; if(!$('tpDr').hidden) closeEd(); else if(P.menu){ P.menu=null; nav(); } });
  var qt=null; $('tpQ').addEventListener('input',function(){ clearTimeout(qt); var v=this.value.trim(); qt=setTimeout(function(){ if(v) openCur('','',v); },350); });
- $('tpBack').onclick=back;
 
  /* ---------- start: the portal is the staff front door once a staff member is signed in ---------- */
- function hide(){ $('tp').style.display='none'; $('tpBack').style.display='none'; P.shown=false; document.documentElement.classList.remove('tp-on'); }
- window.TL_PORTAL={ add:function(k,d){ PAGES[k]=d; }, boy:function(x){ BOYX.push(x); }, kit:{ shBox:shBox, shDraw:shDraw, card:card, KINDS:KINDS, pickCat:pickCat, toolIx:toolIx, P:P, $:$, esc:esc, call:call, tok:tok, me:me, toast:toast, head:head, foot:foot, render:render, go:go, openBoy:openBoy, ymd:ymd }, play:play, closePlay:closePlay, warm:warm, unwarm:function(){}, show:function(){ try{ sessionStorage.removeItem('tl-portal'); }catch(e){} $('tpBack').style.display='none'; showPortal(); }, hide:hide };
+ function hide(){ $('tp').style.display='none'; P.shown=false; document.documentElement.classList.remove('tp-on'); }
+ window.TL_PORTAL={ add:function(k,d){ PAGES[k]=d; }, boy:function(x){ BOYX.push(x); }, kit:{ shBox:shBox, shDraw:shDraw, card:card, KINDS:KINDS, pickCat:pickCat, toolIx:toolIx, P:P, $:$, esc:esc, call:call, tok:tok, me:me, toast:toast, head:head, foot:foot, render:render, go:go, openBoy:openBoy, ymd:ymd }, play:play, closePlay:closePlay, warm:warm, unwarm:function(){}, show:function(){ showPortal(); }, hide:hide };
  setInterval(function(){ var d=me(), on=false; try{ on=!!(typeof S!=='undefined'&&S.token); }catch(e){}   /* signed in (StaffScreen sets S.token at once): show at once, no flash of the classic screen */
   if(on&&P.shown&&P.view==='home'&&P.named!==(d.staffName||'')){ P.named=d.staffName||''; $('tpWho').textContent='Staff · '+P.named; render(); }
-  if(on&&!P.shown&&$('tpBack').style.display!=='block'){ var classic=false; try{ sessionStorage.removeItem('tl-portal'); }catch(e){} if(!classic){ $('tpWho').textContent='Staff · '+(d.staffName||''); showPortal(); } }
+  if(on&&!P.shown){ $('tpWho').textContent='Staff · '+(d.staffName||''); showPortal(); }
   if(!on&&P.shown) hide(); },700);
 })();
 </script>
