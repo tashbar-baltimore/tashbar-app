@@ -1,11 +1,11 @@
 <script>
-/* U_G2_READ_BOOKS.html: Grade 2 chapter books "Shmuli in Grade 2", READ.LIT.L03.05-.08 (Round 2). Built by https://claude.ai/code/session_011aBuQrM6B2ZgAZp9bEKYLB
+/* U_G2_READ_BOOKS.html: Grade 2 chapter books "Shmuli in Grade 2", READ.LIT.L03.02 and .05-.08 (Round 2). Built by https://claude.ai/code/session_011aBuQrM6B2ZgAZp9bEKYLB
    ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here. Plan: docs/core-growth/G2-CHAPTER-BOOKS.md.
    Each book lesson sits right after the phonics lesson whose pattern the book uses (src/CoreDataF.js rows), and follows master prompt 5:
      review (Try it 1, the pattern from the phonics lesson, in real words from the book), I do (a think-aloud on reading a pattern
      word, a think-aloud on picturing a page), we do (chapter 1 opened in the Reader, a "picture the page" label on the real page
      picture, chapter 2 opened in the Reader), you do (a second label, chapter 3 alone, find the sentence that proves it, then the big
-     moment: put the story's events in order), check (Show me: a different tap kind in the third question). Hooks: .05 you pick,
+     moment: put the story's events in order), check (Show me: a different tap kind in the third question). Hooks: .02 riddle, .05 you pick,
      .06 puzzle, .07 challenge, .08 look closely. Captions and alts never name the answer to a check question.
    The engine copy (teach, practice, check) is in src/CoreDataFH6.html. The cover and page pictures g2-<slug>-*.webp are ordered
    (docs/art-orders/QUEUE.md, G2-BOOKS-1..); until they arrive in art/ the opening shows the emoji.
@@ -38,7 +38,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Find the sentence that proves it.', how: c.proofHow },
       { type: 'timeline', m: photo(c.slug, c.tlPic, c.tlAlt, c.tlCap), q: c.tlQ,
         start: c.tlStart, end: c.tlEnd, cards: ['First', 'Next', 'Then', 'Last'], show: [[c.tl[0][0], 0]], events: c.tl.slice(1),
-        say: 'Put each event in its place, in order.', how: ['Find the first event. It starts the book.', 'The last event is how the book ends.'] }
+        say: 'Put each event in its place, in order.', how: ['The first event is done for you.', 'Find what comes next. The last event ends the book.'] }
     ];
     L(id, {
       band: 'B23', style: 'build', flow: 'explicit', pic: c.pic,
@@ -56,6 +56,40 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     });
   }
 
+
+  /* .02 Shaul Can Draw: aw, au, al (builds on READ.LV.L03.03 Saw, Haul, Ball). Checked against F.G2.01.1-3. Hook: riddle. */
+  book('READ.LIT.L03.02', {
+    slug: 'draw', pic: '🖍️', texts: ['F.G2.01.1', 'F.G2.01.2', 'F.G2.01.3'], hookKind: 'riddle',
+    today: 'I can read a book with aw, au and al',
+    bridge: 'READ.LV.L03.03',
+    why: 'Now you can read a whole book yourself!',
+    coverAlt: 'Three boys and a bunny by a brick wall. One boy peeks over it.', coverCap: 'Shaul Can Draw',
+    hookT: 'I am soft. I touch the grass. A bunny hops on four of me.', hookQ: 'What am I?', hookO: ['a paw', 'a wing', 'a tail'],
+    hookPay: 'A *paw*! It has the *aw* team. Watch for *aw* words.',
+    l0t: 'I see *aw* in lawn. Aw says aw. I blend: l, aw, n. Lawn!', l0w: ['l', 'aw', 'n'], l0hi: 1,
+    l1t: 'I read: "Hop sat on the grass." I stop. I *picture* a bunny on green grass.', l1pic: 'c1p1', l1alt: 'Two boys play ball on a lawn while a white bunny sits on the grass', l1cap: 'Picture page 1',
+    t1page: 4, t1: lab('draw', 'c1p4', 'Two boys press their ears to a tall brick wall while a bunny listens too', 'The boys stood by the wall. It was too tall to get over. Then a small sound came from the wall. Scrape, scrape, scrape.', [{ x: 37, y: 22, lx: 10, ly: 8, name: 'Dov' }, { x: 69, y: 32, lx: 50, ly: 8, name: 'Shmuli' }, { x: 85, y: 29, lx: 88, ly: 8, name: 'scrape sound' }, { x: 90, y: 50, lx: 88, ly: 92, name: 'tall wall' }], ['ball']),
+    t2page: 3, t2: lab('draw', 'c2p3b', 'One boy calls through a crack in a tall brick wall; on the other side a boy jumps, next to moving boxes', '"Hello!" called Shmuli. The boy jumped. "I am Shaul," he said. "We just got here."', [{ x: 27, y: 46, lx: 12, ly: 8, name: 'Shmuli' }, { x: 30, y: 62, lx: 30, ly: 92, name: 'crack' }, { x: 75, y: 45, lx: 62, ly: 8, name: 'Shaul jumped' }, { x: 91, y: 58, lx: 86, ly: 92, name: 'just got here' }], ['Dov']),
+    l3t: 'What does Shmuli see?',
+    reviewStory: 'Remember the lawn? Build this sentence. Use aw and al words.',
+    dictEx: 'Like this: "l-aw-n" is lawn.',
+    dictHear: 'Dov saw the ball go over the tall wall.', dictW: ['Dov', 'saw', 'the', 'ball', 'go', 'over', 'the', 'tall', 'wall.'], dictExtra: ['sow', 'tal'],
+    proofQ: 'Shaul can draw. What can he not do? Find the sentence.', proof: 'kick at all', proofLook: 'what Shaul cannot do',
+    proofHow: 'Find the page where Shaul looks down. What does he say he can\'t do?',
+    tlPic: 'c2p4', tlAlt: 'A boy hands a ball back through an opening in a brick wall while two boys reach and point', tlCap: 'The ball comes back',
+    tlQ: 'Put the book in order. The first one is done.',
+    tlStart: 'The boys play ball', tlEnd: 'Shaul has his turn',
+    tl: [['Dov kicks the ball over the wall.'], ['Shmuli looks through a crack in the wall.', 1, 'He wants his ball back.'], ['Shaul gives the ball back.', 2, 'Shmuli says thank you.'], ['Shaul kicks the ball over the wall.', 3, 'Now it is his turn to play.']],
+    done: 'You read a whole *chapter* book with aw, au and al! You pictured it and proved it.'
+  });
+  HOW('READ.LIT.L03.02', {
+    'Where did the ball land after Dov\'s big kick?': 'Think of chapter 1. Find where the ball went.\nLike this: a kite hit a roof. It landed there.',
+    'What was Shaul drawing on the path?': 'Think of chapter 2. Find the page about drawing.\nLike this: "Moshe drew a big boat." Moshe drew a boat.',
+    'Who did what in the book?': 'Think of each one. Match it to one thing it did.\nLike this: "Dani spilled the cup." Dani did that.',
+    'Which word has the letters au?': 'Look at each word. Find a, then u next to it.\nLike this: "sauce" has au.',
+    'Why did Shaul say, "I know a boy who lives there"?': 'Think of where the ball went. Who lives there?\nLike this: a ball lands in Dani\'s yard. Dani lives there.',
+    'In chalk, what do the letters al say?': 'Say chalk slowly. Listen to the middle.\nLike this: say "w-al-k." Hear the middle part.'
+  });
 
   /* .05 The Backyard Campout: silent e in long words (builds on READ.PHON.L03.06 Silent E in Long Words). Checked against F.G2.07.1-3. Hook: you pick. */
   book('READ.LIT.L03.05', {

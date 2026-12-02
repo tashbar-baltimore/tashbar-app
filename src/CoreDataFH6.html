@@ -2,10 +2,34 @@
 /* CoreDataFH6.html: Core Growth job F, Grade 2 CHAPTER BOOKS "Shmuli in Grade 2" (HoS 2026-12-01: "Start grade 2 books the same way.
    Upgraded ... Very enjoyable, very age appropriate, skill appropriate, helpful."). Plan: docs/core-growth/G2-CHAPTER-BOOKS.md.
    Each book is a lesson right after the phonics lesson whose pattern it uses: the lesson here is the engine copy (teach, practice, check);
-   the Round 2 lesson the boy plays is in src/U_G2_READ_BOOKS.html. The books are texts/F/F.G2.07.1-3, F.G2.08.1-3, F.G2.09.1-3, F.G2.10.1-3.
+   the Round 2 lesson the boy plays is in src/U_G2_READ_BOOKS.html. The books are texts/F/F.G2.01.1-3 and F.G2.07.1-3 to F.G2.10.1-3 (three chapters each).
    Every answer below was checked against the exact chapter text. Keep this file under 150 KB. No double slash in this file. */
 (function () {
   var LESSONS = {
+    'READ.LIT.L03.02':{name:'Book: Shaul Can Draw',
+      teach:[
+        {q:'In lawn, what sound do the letters aw make?', o:['aw','ow','oo'], how:'Say it slowly: l-aw-n. The aw team says aw.'},
+        {q:'In ball, what do the letters al say?', o:['aw','al as in pal','ay'], how:'Say b-all. The al in ball says aw.'},
+        {q:'Good readers picture the page. What do you picture for chapter 1?', o:['the lawn, the ball and the tall wall','a boat at sea','a bus in the snow'], how:'Read a page, then close your eyes. What do you see?'}
+      ],
+      practice:[
+        {t:'sort', q:'Which team makes the aw sound in the word?', bins:[{id:'aw',label:'aw'},{id:'au',label:'au'},{id:'al',label:'al'}], items:[{label:'hawk',bin:'aw'},{label:'draw',bin:'aw'},{label:'haul',bin:'au'},{label:'August',bin:'au'},{label:'ball',bin:'al'},{label:'wall',bin:'al'}], h:'Look for the two letters that say aw.'},
+        {t:'pairs', q:'Match each word from the book to what it means.', pairs:[['hawk','a big bird with sharp eyes'],['chalk','a soft stick to draw with'],['August','a summer month']], h:'Think back to the book.'},
+        {t:'order', q:'Put the story in order.', tiles:['Dov kicks the ball over the wall.','Shmuli looks through a crack in the wall.','Shaul gives the ball back.','Shaul kicks the ball over the wall.'], h:'What happened first? What happened last?'},
+        {t:'spotall', q:'Tap every word that has aw, au or al.', cells:[{label:'lawn',ok:true},{label:'tall',ok:true},{label:'draw',ok:true},{label:'Hop',ok:false},{label:'big',ok:false},{label:'wall',ok:true}], h:'Look for the aw sound in each word.'},
+        {t:'pairs', q:'Who said it in the book?', pairs:[['Shmuli','That was my best ball.'],['Dov','Let\'s call him.'],['Shaul','I am Shaul.']], h:'Think about who was talking.'},
+        {t:'pairs', q:'Match each question to its answer in the book.', pairs:[['Where did the ball land after Dov\'s big kick?','in the yard next door'],['What was Shaul drawing on the path?','a hawk'],['What can Shaul not do well?','kick a ball']], h:'Think back to the book.'}
+      ],
+      check:[
+        {q:'Where did the ball land after Dov\'s big kick?', o:['in the yard next door','in a pond','under a bench']},
+        {q:'What was Shaul drawing on the path?', o:['a hawk','a ball','a wall']},
+        {t:'pairs', q:'Who did what in the book?', chk:true, pairs:[['Dov','gave a big yawn'],['Shmuli','said "You can draw so well!"'],['Hop','lifted a paw and looked']], h:'Think about each one.'}
+      ],
+      re:[
+        {q:'Which word has the letters au?', o:['August','lawn','tall']},
+        {q:'Why did Shaul say, "I know a boy who lives there"?', o:['The ball landed in Shaul\'s own yard.','He knew Hop.','He lost his chalk.']},
+        {q:'In chalk, what do the letters al say?', o:['aw','al as in pal','ay']}
+      ]},
     'READ.LIT.L03.05':{name:'Book: The Backyard Campout',
       teach:[
         {q:'In cupcake, what does the a say?', o:['its name, ay','ah','uh'], how:'Say cup-cake. The silent e makes the a say its name.'},
