@@ -50,10 +50,16 @@ Low-poly and flat-shaded, colours in the vertices (no textures), 3-110 KB each, 
 | `game-eagle` | the eagle | `wingL`, `wingR` (rotate on z to flap) |
 | `game-gate` | a stone gateway with a square doorway (a new place opened by mastery) | |
 | `game-lantern`, `game-crystal` | a lantern on a post, a blue crystal (a found piece, a key) | |
-| `game-boy` | **the player**: a boy with a kippah, a white long-sleeved shirt, tzitzis, dark trousers (1.4 m) | `body`, `head`, `armL`, `armR`, `legL`, `legR` (rotate on x to walk) |
-| `game-guide` | **the guide**: a rebbe with a black hat, a beard, a dark suit (1.8 m) | the same as the boy |
+| `game-boy` | **the player** (a stand-in until the real 3D characters arrive): a boy with a kippah, a white long-sleeved shirt, tzitzis, dark trousers (1.4 m) | `body`, `head`, `armL`, `armR`, `legL`, `legR` (rotate on x to walk) |
+| `game-guide` | **the guide** (a stand-in until the real 3D characters arrive): a rebbe with a black hat, a beard, a dark suit (1.8 m) | the same as the boy |
 
 The player and the guide are the same in every game (`PROMPTS.md` section 3i). Recolour the boy's shirt only for a team or a duel, never his kippah or tzitzis.
+
+**`game-boy` and `game-guide` are stand-ins.** Real, finished 3D characters will come later. Build your game so they drop in without a code change:
+- Load the character only by its id (`game-boy`, `game-guide`) through one loader function in your game; never copy its parts into your own code.
+- Move it only by these part names: `body`, `head`, `armL`, `armR`, `legL`, `legR` (and the eagle's `wingL`, `wingR`). The real characters will keep the same names, scale (1 unit = 1 m), feet on y = 0, facing +z. If they come with their own animations (walk, cheer, point), use those when present and fall back to turning the parts.
+- Never depend on the stand-in's look (its colours, its blocky shape, where its hands are).
+- The real characters will be new library files with their own ids; one line in each game's loader switches to them.
 
 Models are made by `node tools/game-art/models.js` (then the flat pictures are drawn from them). The same rule: never replace or rename a library file; a changed model gets a new id and a catalog row.
 
