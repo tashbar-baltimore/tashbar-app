@@ -35,7 +35,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           rows: [['Akiva spoke.', 'simple: one stands'],
             ['Akiva spoke, and Eli answered.', 'compound: two stand'],
             ['When the bell rang, Akiva spoke.', 'complex: one stands, one leans'],
-            ['When the bell rang, Akiva spoke, and Eli answered.', 'compound-complex: two independent clauses and at least one dependent clause']],
+            ['When the bell rang, Akiva spoke, and Eli answered.', 'compound-complex: two stand, one leans']],
           hi: [[3, 1]] } },
       { t: 'Careful: a *phrase* has no subject and verb. It is not a clause.',
         m: { type: 'table', head: ['Sentence', 'Kind'],
@@ -45,9 +45,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         act: { type: 'cloze', q: 'Count the clauses first: which stand, which lean?', t: '"Although Eli lost, he smiled, and we clapped." It is ___.', o: ['compound-complex', 'complex', 'compound'], a: 'compound-complex',
           say: 'Pick the kind. Count the clauses first.',
           how: ['Although makes "Eli lost" lean. Now find the ones that stand.', 'Like this: "When it snowed, we stayed in, and Abba cooked": two stand, one leans.'] } },
-      { t: '*Joining words* (and, but, so) join two clauses that stand. A comma goes before them. *Leaning words* (although, because, when) make a clause lean. A comma comes only where an opening leaning clause ends.',
+      { t: '*Joining words* (and, but, so) join two clauses that stand. A comma goes before them. *Leaning words* (although, because, when) make a clause lean. Leaning clause first? Put a comma where it ends.',
         m: { type: 'table', head: ['Word', 'What it does'],
-          rows: [['and', 'joins: one more idea'], ['but', 'joins: a contrast'], ['so', 'joins: a result'], ['although', 'leans: despite this'], ['because', 'leans: a reason']],
+          rows: [['and', 'joins: one more idea'], ['but', 'joins: a contrast'], ['so', 'joins: a result'], ['although', 'leans: a surprise'], ['because', 'leans: a reason']],
           hi: [[2, 1]] },
         act: { type: 'dictation', q: 'Listen to the judge\'s note. Build it with both commas.', hear: 'When the timer beeped, Akiva stopped, and Eli began.',
           w: ['When', 'the', 'timer', 'beeped,', 'Akiva', 'stopped,', 'and', 'Eli', 'began.'], extra: ['beeped', 'and,'],
@@ -68,24 +68,24 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         q: 'Akiva practiced his debate speech. Join his two notes so one clause leans.',
         a: 'Akiva practiced every night.', b: 'He wanted to win the debate.', o: ['because', 'and', 'but'], j: 'because',
         say: 'Join them. Pick the word that makes one clause lean.',
-        how: ['And and but keep both clauses standing.', 'Pick the word that tells why. Like this: "Dov ate because he was hungry."'] },
+        how: ['"And" and "but" keep both clauses standing.', 'Pick the word that tells why. Like this: "Dov ate because he was hungry."'] },
       { type: 'tiles',
         m: P('w48-glue-words', 800, 600, 'A boy links paper notes on a corkboard with red string while a friend points to one link', 'Shmuel links his notes'),
         q: 'Shmuel has three notes: "The debate ended. Eli lost. He smiled." Build them into one compound-complex sentence.',
         w: ['When the debate ended,', 'Eli lost,', 'but', 'he smiled.'], extra: ['so', 'Eli lost'],
         say: 'Build the sentence. Pick the right link and commas.',
-        how: ['Start with the leaning clause. A comma ends it.', 'Lost, yet he smiled: a contrast. Like this: "It rained, but we played."'] },
+        how: ['Start with the leaning clause. A comma ends it.', 'He lost, yet he smiled. That is a contrast. Like this: "It rained, but we played."'] },
       { type: 'edit',
         m: P('read-lit-c68-proved-guessed-board', 1100, 620, 'Boys in their school newsroom at a whiteboard and a table with a laptop', 'Yaakov writes it up'),
         story: 'Yaakov wrote up the debate for the school paper. It has five mistakes in links and commas.',
         t: 'When the bell rang the debate began, and Eli spoke. Because Eli was sick, he spoke well, and we clapped. Akiva had proof, but he won when the judges voted. After Akiva won, Eli smiled and, the boys shook hands.',
         fix: [{ at: 'rang', to: 'rang,', o: ['rang.', 'rung'], why: '"When the bell rang" leans. A comma ends it.', hint: 'Where does the leaning clause end?' },
-          { at: 'Because', to: 'Although', o: ['So', 'And'], why: 'He spoke well despite this: although.', hint: 'Is being sick a reason to speak well?' },
+          { at: 'Because', to: 'Although', o: ['So', 'And'], why: 'He was sick, yet he spoke well. That is a surprise: although.', hint: 'Is being sick a reason to speak well?' },
           { at: 'but', to: 'so', o: ['although', 'because'], why: 'He had proof. Winning is the result.', hint: 'Is winning a contrast, or a result?' },
-          { at: 'smiled', to: 'smiled,', o: ['smiled.', 'smiles'], why: 'Two clauses stand. A comma goes before and.', hint: 'Two clauses stand here. What goes before and?' },
+          { at: 'smiled', to: 'smiled,', o: ['smiled.', 'smiles'], why: 'Two clauses stand. Put a comma before "and."', hint: 'Two clauses stand here. What goes before and?' },
           { at: 'and,', to: 'and', o: ['and.', 'but,'], why: 'No comma after the joining word.', hint: 'Does a comma go after a joining word?' }],
         say: 'Find the five mistakes. Fix each link and comma.',
-        how: ['Read each link: more, contrast, result, reason or despite this?', 'Then check commas: after the leaning clause, and before the joining word.'] }
+        how: ['Read each link: more, contrast, result, reason or surprise?', 'Then check commas: after the leaning clause, and before the joining word.'] }
     ],
     done: 'Two clauses stand, one leans. The joining word shows the link, with a comma before it.'
   });
@@ -176,8 +176,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     'What does a compound-complex sentence need?': 'Split the name in two: compound, then complex.\nCompound means clauses that stand. Complex means one that leans.\nPut the two together. Like this: "Since Avi was late, we waited, but Dov left."',
     '"We practiced for weeks, ___ we won the debate." Which word shows a result?': 'Ask: did the second part happen because of the first?\nA result word joins a cause to what came next.\nLike this: "It rained all day, ___ we stayed in": the rain caused it.' });
   HOW('LANG.SENT.L08.02', {
-    'Replace the weak verb: "Yoni went slowly through the dark archive."': 'Find the weak verb and the word that tells how.\nPick one verb that shows both at once.\nLike this: "said loudly" becomes shouted.',
-    'Which word is empty in "Gavriel wrote a really long article"?': 'Take out one word at a time.\nIf the meaning stays the same, that word was empty.\nLike this: "a very big box": cut very, and it still says big.',
+    'Replace the weak verb: "Yoni went slowly through the dark archive."': 'Find the weak verb and the word that tells how.\nPick one verb that shows both at once.\nLike this: "said loudly" becomes "shouted."',
+    'Which word is empty in "Gavriel wrote a really long article"?': 'Take out one word at a time.\nIf the meaning stays the same, that word was empty.\nLike this: "a very big box": cut "very," and it still says big.',
     '"There were three boys who swept the shul." Which move sharpens it?': 'Find who did the action.\nStart the sentence with the doer. Cut the words before it.\nLike this: "There was a man who sang" becomes "A man sang."' });
 
 })(window.ONE_BITE, window.TL_DO);
