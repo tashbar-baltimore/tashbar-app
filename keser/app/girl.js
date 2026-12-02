@@ -45,6 +45,19 @@
     pop.dataset.big = label ? '1' : ''; void pop.offsetWidth; pop.classList.add('on'); chime(!!label);
     clearTimeout(popT); popT = setTimeout(function () { pop.classList.remove('on'); popN = 0; pop.dataset.big = ''; }, label ? 2600 : 1600);
   }
+  /* A NEW BADGE OR LEVEL (the Crown & Trophy Room, M. Heinemann 2026-12-01): a bigger card under the gems, one after another; a tap opens her room */
+  var aq = [], acard = null, abusy = false;
+  function award(title, name, line) { aq.push([title, name, line]); if (!abusy) nextAward(); }
+  function nextAward() { var a = aq.shift(); if (!a || !document.body) { abusy = false; return; } abusy = true;
+    if (!acard) { acard = document.createElement('a'); acard.className = 'k-award'; acard.setAttribute('role', 'status'); acard.setAttribute('aria-live', 'polite');
+      acard.href = location.pathname.indexOf('/room/') >= 0 ? '#' : (/\/(rashi|gematria|kodesh)\//.test(location.pathname) ? '../room/' : 'room/');
+      var st = document.createElement('style'); st.textContent = '.k-award{position:fixed;left:50%;top:calc(max(14px,env(safe-area-inset-top)) + 58px);z-index:2147483000;transform:translate(-50%,-30px) scale(.9);display:flex;align-items:center;gap:12px;padding:12px 20px 12px 14px;border-radius:20px;background:linear-gradient(135deg,#5D2B88,#2A1650);color:#fff;text-decoration:none;font:700 16px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 14px 34px rgba(10,0,25,.5),0 0 0 2px #D4AA50,0 0 30px rgba(246,227,176,.55);opacity:0;pointer-events:none;transition:transform .4s cubic-bezier(.2,1.4,.4,1),opacity .3s;max-width:calc(100% - 24px)}'
+        + '.k-award.on{opacity:1;transform:translate(-50%,0) scale(1);pointer-events:auto}.k-award i{width:40px;height:40px;flex:none;clip-path:polygon(28% 0,72% 0,100% 38%,50% 100%,0 38%);background:linear-gradient(135deg,#fff 0 14%,#F6E3B0 30%,#D4AA50 60%,#8A6420 100%);filter:drop-shadow(0 0 8px rgba(246,227,176,.9))}'
+        + '.k-award small{display:block;color:#F6E3B0;font-size:12px;letter-spacing:.12em;text-transform:uppercase}.k-award b{display:block;font-size:20px}.k-award span{display:block;font-size:13px;font-weight:600;opacity:.85}@media (prefers-reduced-motion:reduce){.k-award{transition:opacity .2s;transform:translate(-50%,0)}}';
+      document.head.appendChild(st); document.body.appendChild(acard); }
+    acard.innerHTML = '<i></i><span><small>' + a[0] + '</small><b>' + String(a[1]).replace(/[&<>"]/g, '') + '</b><span>' + a[2] + '</span></span>';
+    void acard.offsetWidth; acard.classList.add('on'); chime(true);
+    setTimeout(function () { acard.classList.remove('on'); setTimeout(nextAward, 450); }, 3600); }
   function bonusLabel(steps, extra) { var fin = steps.some(function (x) { return x.done; }); return fin && extra >= 10 ? (extra > 10 ? 'Lesson finished, and a bonus!' : 'Lesson finished!') : 'Bonus!'; }
   function send(leaving) {
     if (!S.token || !S.q.length) return;
@@ -52,6 +65,7 @@
     if (leaving && navigator.sendBeacon) { try { navigator.sendBeacon(API, new Blob([body], { type: 'text/plain;charset=utf-8' })); } catch (e) {} return; }
     post('saveSteps', [S.token, steps]).then(function (r) { var rights = steps.filter(function (x) { return x.right && !x.done; }).length, extra = r ? (r.gems || 0) - rights : 0;
       if (extra > 0) popUp(extra, bonusLabel(steps, extra));   /* the right answers already popped up one by one */
+      if (r) { (r.badges || []).forEach(function (b) { award('New badge!', b, 'Extra gems! See it in My Room'); }); if (r.level) award('New level!', r.level, 'A new jewel in your crown!'); }
       if (r && r.gems > 0) { try { dispatchEvent(new CustomEvent('keser-gems', { detail: { gems: r.gems } })); } catch (e) {} } }).catch(function (e) { if (!/sign in again/i.test(e.message) && !/a lot of learning/i.test(e.message)) { S.q = steps.concat(S.q).slice(0, 500); later(); } });
     if (S.q.length) later();
   }
@@ -62,6 +76,11 @@
     me: function () { return S.me; },
     /* her gems, her house and the three houses' points (the server counts every gem: keser/GEMS.md) */
     gems: function () { return S.token ? post('myGems', [S.token]) : Promise.reject(new Error('Please sign in.')); },
+    /* her Crown & Trophy Room: level, days in a row, badges and trophies (the server decides all of it) */
+    room: function () { return S.token ? post('myRoom', [S.token]) : Promise.reject(new Error('Please sign in.')); },
+    /* her Gem Shop (M. Heinemann 2026-12-02): the server checks the price and her gems; this only asks */
+    buy: function (id) { return S.token ? post('buyItem', [S.token, id]) : Promise.reject(new Error('Please sign in.')); },
+    place: function (id) { return S.token ? post('placeItem', [S.token, id]) : Promise.reject(new Error('Please sign in.')); },
     signUp: function (p) { return post('signUp', [p]).then(signedIn); },
     nameSignIn: function (first, last, code) { return post('nameSignIn', [first, last, code]).then(signedIn); },
     codeSignIn: function (code) { return post('signIn', [code]).then(signedIn); },
