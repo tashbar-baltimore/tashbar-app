@@ -201,7 +201,7 @@
  function toast(m){ var t=$('tpToast'); t.textContent=m; t.style.display='block'; clearTimeout(toast.t); toast.t=setTimeout(function(){ t.style.display='none'; },4200); }
 
  /* ---------- every tool in the app, each in ONE place: [section, group, name, what it does, who, how it opens]
-    how: 'k:<StaffHome tool>' (optionally '>selector' clicked once it is open, '|hint' shown), 'page:<portal page>', 'info' (a page that explains it) ---------- */
+    how: 'k:<StaffHome tool>' (optionally '>selector' clicked once it is open, '|hint' shown), 'page:<portal page>', 'go:<query>' (its own page, e.g. so=1), 'info' (a page that explains it) ---------- */
  var TOOLS=[
  ['students','His day','My work','Today’s list, bonus round, picked lessons.','Grade 2 and up','play:place:work'],
  ['students','His day','My learning','His path, levels, Torah Tracks, Library, Workshop, Arena.','Grade 2 and up','play:place:map'],
@@ -240,13 +240,12 @@
  ['teachers','Track progress','Where boys get stuck','The questions boys miss most.','All staff','page:stuck'],
  ['teachers','Track progress','Lesson problem reports','Problems reported in lessons.','All staff','page:probrep'],
  ['teachers','Encourage','Stars and certificates','The month’s stars; print certificates.','All staff','page:stars'],
- ['teachers','Encourage','Tashbar Points','Daily sign-off: attendance, work, middos.','All staff','k:points'],
+ ['teachers','Encourage','Tashbar Points','Daily sign-off: attendance, work, middos.','All staff','go:so=1'],
  ['teachers','Messages','Messages','Notes from boys and parents. Answer a boy once.','All staff','page:messages'],
  ['parents','The school sends','Friday family message','His week, to print or email.','All staff','k:fam'],
  ['admin','Boys','Find a boy','His page: code, name and grade, levels, notes, shout-outs, his day, a pinned lesson, parents, remove.','All staff','page:boys'],
  ['admin','Boys','Add a boy','A new boy and his sign-in code.','All staff','page:addboy'],
- ['admin','Boys','Set levels','One boy or several, with Undo.','All staff','k:levels'],
- ['admin','Boys','Boys with no level','Who still needs a starting level.','All staff','k:nolevel'],
+ ['admin','Boys','Set levels','Who has no level yet; one boy or several, with Undo.','All staff','page:levels'],
  ['admin','Grades and classes','Classes','Every class with its teacher and boys; boys in no class.','All staff','page:classes'],
  ['admin','Grades and classes','Grades and class lists','Class lists, grades, move everyone up.','School admin','k:classes'],
  ['admin','Parents and families','Parents','Add a parent, link his children, new code.','School admin','k:access|Open the Parents tab.'],
@@ -261,7 +260,7 @@
  ['admin','School settings','Departments','Course map, people, to-do, lesson review.','Department heads','k:dept'],
  ['admin','Store and canteen','Store orders','Hand out, or cancel and refund.','All staff','page:store'],
  ['admin','Store and canteen','Canteen hours and crew','When the canteen runs; which boys are on the Canteen Crew.','All staff','page:canteenhours'],
- ['admin','Store and canteen','Canteen and menu','The kiosk and its menu.','All staff','k:canteen'],
+ ['admin','Store and canteen','Canteen and menu','The kiosk and its menu.','All staff','go:canteen=1'],
  ['admin','Store and canteen','Monthly prizes','Most improved and the school goal.','Head of School','page:prizes']];
  var SECT={students:['Students','Everything a boy sees and does, from signing in to free time.'],teachers:['Teachers','Plan, prepare, teach, give work, check it, and encourage.'],parents:['Parents','What parents see and do, and what the school sends them.'],admin:['Administration','Boys’ records, codes, grades, parents, schools, staff and settings.']};
  /* the curriculum menus (the pages themselves are StaffHub.html, inside the frame) */
@@ -368,6 +367,7 @@
  function openTool(i){ var t=TOOLS[i], how=t[5];
   if(how==='info'){ P.tool=i; P.toolSec=t[0]; go('tool'); return; }
   if(how.indexOf('play:')===0){ P.menu=null; nav(); play(how.slice(5)); return; }
+  if(how.indexOf('go:')===0){ var u=(me().appUrl||location.origin+'/'), x=document.createElement('a'); x.href=u+(u.indexOf('?')<0?'?':'&')+how.slice(3); document.body.appendChild(x); x.click(); x.remove(); return; }   /* its own page (Tashbar Points ?so=1, the canteen kiosk ?canteen=1), not the classic screen; FireLinks.html carries the sign-in */
   if(how.indexOf('page:')===0){ go(how.slice(5)); if(how==='page:calendar') loadCal(); if(how==='page:boys') loadBoys(); if(how==='page:addboy'){ P.add={name:'',grade:'',code:''}; render(); } if(how==='page:class') loadClass(); if(how==='page:replies') loadReplies(); if(how==='page:assign') loadAssign(); var pg=PAGES[how.slice(5)]; if(pg&&pg.load) pg.load(); return; }
   var m=/^k:([a-z]+)(?:>([^|]+))?(?:\|(.*))?$/.exec(how); if(!m) return;
   if(!window.SH||!SH.run){ toast('This tool is not ready yet. Try again in a moment.'); return; }
