@@ -57,7 +57,7 @@ function gcRight_(G, lvId, d) {   /* the one right answer, or null when d is not
   var a = null; try { a = G.answer(lvId, d); } catch (e) { a = null; }
   return a == null ? null : String(a);
 }
-function gcDone_(s) { return s === 'mastered' || s === 'placed'; }
+function gcDone_(s) { return s === 'mastered' || s === 'placed' || s === 'built'; }   /* built = one strong day: the next level opens; mastered needs a second day */
 function gcCur_(G, st) { for (var i = 0; i < G.levels.length; i++) { var x = st.lv[G.levels[i].id]; if (!x || !gcDone_(x.s)) return G.levels[i].id; } return ''; }
 function gcIdx_(G, id) { for (var i = 0; i < G.levels.length; i++) if (G.levels[i].id === id) return i; return -1; }
 function gcMasteredSkills_(G, st) {
@@ -156,7 +156,7 @@ function gcSave(token, sid, game, round) {
       var ms = Math.max(0, Math.min(600000, Math.round(Number(a.ms) || 0))), ok = String(a.g == null ? '' : a.g).trim() === right;
       var lv = G.levels[gcIdx_(G, lvId)], s = stats[lvId] = stats[lvId] || { n: 0, ok: 0, ms: [], allFast: true };
       var helped = !!a.h; s.n++; if (ok && !helped && ms >= GC.FAST_MS) s.ms.push(ms); if (ok && !helped) s.ok++;   /* after How to do it: practice, not proof (no pay, no strong-round count) */
-      if (ok && (ms > target || ms < GC.FAST_MS)) s.allFast = false;   /* taps too fast to be real (or slower than the goal) never count toward speed, a best or placement */
+      if (ok && ms <= target && ms >= GC.FAST_MS) s.good = (s.good || 0) + 1;   /* placement counts right answers at speed (not slower than the goal, not too fast to be real) */
       ev.push([new Date(), sid, String(lv.skill || '').slice(0, 40), 'game', (G.id + ' ' + lvId + ' ' + JSON.stringify(a.d)).slice(0, 120), ok ? 1 : 0, a.h ? 0 : 1, 1, a.h ? 1 : 0, Math.round(ms / 1000)]);
       /* the facts he missed come back in later rounds (kept per level, at most GC.MISS) until he gets them right */
       var xl = st.lv[lvId] = st.lv[lvId] || {}, key = JSON.stringify(a.d); xl.miss = (xl.miss || []).filter(function (m) { return JSON.stringify(m) !== key; });
@@ -178,7 +178,7 @@ function gcSave(token, sid, game, round) {
       for (var k = 0; k < G.levels.length; k++) {
         var id = G.levels[k].id, s0 = stats[id];
         if (!s0) break;
-        if (s0.ok >= 2 && s0.n - s0.ok <= 1 && s0.allFast) {   /* 2 right (at speed) out of at most 3 */ var x0 = st.lv[id] = st.lv[id] || {}; if (!gcDone_(x0.s)) { x0.s = 'placed'; out.placedNow.push(id); } }
+        if ((s0.good || 0) >= 2 && s0.n - (s0.good || 0) <= 1) {   /* 2 right at speed out of at most 3: one slow or wrong answer may pass (playtest #1252) */ var x0 = st.lv[id] = st.lv[id] || {}; if (!gcDone_(x0.s)) { x0.s = 'placed'; out.placedNow.push(id); } }
         else break;
       }
       st.placed = true;
@@ -195,17 +195,28 @@ function gcSave(token, sid, game, round) {
             out.qualified = true; x1.q = x1.q || [];
             if (x1.q.indexOf(day) < 0) x1.q.push(day);
             if (x1.q.length >= 2 && x1.s !== 'mastered') { x1.s = 'mastered'; out.mastered.push(lvId0); }
+            else if (x1.s !== 'mastered' && x1.s !== 'built') { x1.s = 'built'; out.built = lvId0; }   /* HoS: no busy work: the next bridge opens today (playtest #1252) */
           }
         }
         if (!x1.s) x1.s = 'working';
       }
-    } else if (bossOk) {
+    }
+    if (mode === 'play') {
+      Object.keys(stats).forEach(function (id) {
+        var sx = stats[id], xl = st.lv[id]; if (!xl || xl.s !== 'built' || id === String(round.lv || '')) return;
+        if (sx.n >= 4 && sx.ok === sx.n && sx.ms.length === sx.n && gcMedian_(sx.ms) <= target) {   /* review facts in a later round: a second strong day for that bridge */
+          xl.q = xl.q || []; if (xl.q.indexOf(day) < 0) xl.q.push(day);
+          if (xl.q.length >= 2) { xl.s = 'mastered'; out.mastered.push(id); }
+        }
+      });
+    }
+    if (mode === 'boss' && bossOk) {
       var n = 0, okn = 0, all = []; Object.keys(stats).forEach(function (id) { n += stats[id].n; okn += stats[id].ok; all = all.concat(stats[id].ms); });
       out.boss = { n: n, right: okn, need: GC.MIN_Q };
       if (n >= GC.MIN_Q && okn / n >= GC.ACC && all.length && gcMedian_(all) <= target) {
         st.boss[bossCh] = st.boss[bossCh] || day; out.bossWon = bossCh; st.bossTry = st.bossTry || {};
         /* the chapter test is one strong day for each placed level: a second strong day (another round or test, another day) masters it */
-        G.levels.forEach(function (l) { var x = st.lv[l.id]; if (l.ch === bossCh && x && x.s === 'placed') { x.q = x.q || []; if (x.q.indexOf(day) < 0) x.q.push(day); if (x.q.length >= 2) { x.s = 'mastered'; out.mastered.push(l.id); } } });
+        G.levels.forEach(function (l) { var x = st.lv[l.id]; if (l.ch === bossCh && x && (x.s === 'placed' || x.s === 'built')) { x.q = x.q || []; if (x.q.indexOf(day) < 0) x.q.push(day); if (x.q.length >= 2) { x.s = 'mastered'; out.mastered.push(l.id); } } });
       }
     }
     var d = st.days[day] = st.days[day] || { r: 0, ms: 0 };
