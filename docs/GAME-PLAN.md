@@ -169,7 +169,8 @@ Each engine is built once and gets its skills from the banks, so one engine cove
 - Never write the Divine Name. Use ה׳, and אלקים for Elokim. Leave out any pasuk that has a Divine Name, as the Chumash Lab already does.
 - Hebrew letters and pesukim are never shot, smashed, stepped on, thrown or dropped "in the garbage." Wrong answers fade softly.
 - Nothing silly is done to holy words. The game moves the boy, not the words.
-- A rebbe reviews each Kodesh game after it goes live, as with every Kodesh lesson.
+- **The HoS (or a Khaver he sends) reviews every Kodesh game** (HoS 2026-12-02). Put "REVIEW: Kodesh game" in the pull request, with a look link and the full list of its words and pesukim.
+- **Kodesh games pay money at the same game rates** (HoS 2026-12-02).
 
 ---
 
@@ -181,14 +182,14 @@ Builders run as now: one topic per branch and per pull request, with GitHub's te
 
 | When | Build | Hook up to | Why first |
 |---|---|---|---|
-| **Day 1 (Dec 3)** | **E1 The Sky Bridges** (math facts, 3D, with its story), the server's game pay and mastery (section 8), and the "Practice game" button at the end of a lesson | MATH.OPS Grades 2-4 | most boys with gaps; biggest jump from 20 answers to 200 |
+| **Day 1 (started 2026-12-02: "Tomorrow is now")** | **E1 The Sky Bridges** (math facts, 3D, with its story), the server's game pay and mastery (section 8), and the "Practice game" button at the end of a lesson | MATH.OPS Grades 2-4 | most boys with gaps; biggest jump from 20 answers to 200 |
 | Day 2 | E1 as a bucket line in Independent Study and in his daily work (section 0); the teacher sees answers, accuracy and speed | MATH.OPS Grades 2-8 (fact gaps in the older grades too) | puts it into what he does every day |
 | Day 3 | E3 Sort It + E1 for words | READ.VOC, LANG.GRAM, brachos (LK.HAL) | one engine, many units |
 | Day 4 | E4 Fix-It Detective | LANG.MECH, LANG.USE | quick to build |
 | Day 5 | **First measurement** (section 7) | | keep what works, fix what doesn't |
 | Week 2 | E5 Build It (3D), E6 Map and Timeline Flyer (3D) | MATH.PV, MATH.FRAC, MATH.MEAS, SS.GEO, SS.HIST, LK.NAV | spatial skills |
 | Week 2 | E2 Sound Runner for English phonics (READ.PA, READ.PHON), working with the kriyah lane so the two feel alike; E8 Duel uses every new bank | READ.*, all | |
-| Week 3 | E7 Science Sandbox (3D); Chumash and tefillah games | SCI.*, LK.CHU, LK.TEF | after a rebbe has seen the first Kodesh game |
+| Week 3 | E7 Science Sandbox (3D); Chumash and tefillah games | SCI.*, LK.CHU, LK.TEF | after the HoS has seen the first Kodesh game |
 
 The Round 2 lesson board keeps going in parallel. For GAME units, the lesson builder makes **one strong lesson per skill**, ending in the game, instead of several lessons of practice screens.
 
@@ -221,6 +222,6 @@ If a game fails, it is fixed or taken out. The lesson stays.
    - Set only on the server, in `src/Money.js` RULES. Each answer pays once. Nothing is taken away for a wrong answer, and hints are free.
 2. **Mastery:** for GAME skills only, a game counts as passing the skill when he is **90% right at the target speed on two different days**. For BOTH and LESSON skills, the lesson check decides.
 3. **First pilot:** **math facts**, Grades 2-4 first.
-4. **Kodesh games:** the kriyah lane is the HoS's team (section 6). **Still open:** which rebbe reviews Kodesh games, and whether they pay money. The Chumash Lab pays nothing today. Ask before the first Kodesh game goes live (week 3).
+4. **Kodesh games:** the HoS (or a Khaver he sends) reviews them, and they **pay money at the same game rates**. The kriyah lane is the HoS's team (section 6).
 5. **3D and a story** in every game (section 4).
 6. **Nothing in the curriculum is removed.** The switch is in Independent Study and his daily work (section 0).
