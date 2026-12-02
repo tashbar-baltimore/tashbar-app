@@ -28,6 +28,7 @@
 #tp .pg-pn .p-btn{width:100%;margin:0 0 8px;justify-content:center}
 @media (max-width:700px){ #tp .pg-wrap{max-height:none} #tp .pg-bar .p-in{max-width:none;flex:1 1 100%} }
 @media print{body.pg-printing *{visibility:hidden!important}body.pg-printing .pg-wrap,body.pg-printing .pg-wrap *{visibility:visible!important}body.pg-printing .pg-wrap{position:absolute;left:0;top:0;max-height:none;overflow:visible;border:0}}
+#tp .pg-sks{list-style:none;margin:6px 0 12px;padding:0;display:grid;gap:4px}#tp .pg-sk{text-align:left;color:var(--pri);font-weight:700}#tp .pg-lv{margin:10px 0}#tp .pg-tag{font-size:15px;font-weight:800;margin:12px 0 4px;padding:2px 10px;border-radius:999px;display:inline-block}#tp .pg-tag.st-green{background:#dcfce7;color:#166534}#tp .pg-tag.st-yellow{background:#fef3c7;color:#92400e}#tp .pg-tag.st-red{background:#fee2e2;color:#991b1b}#tp .pg-tag.st-gray{background:#f3f4f6;color:#374151}
 </style>
 <script>
 (function wait(){
@@ -106,9 +107,23 @@
   panel('<h2>'+esc(b.name)+'</h2><p class="p-lead" style="margin:0 0 10px">'+esc(s[1])+'</p><dl class="pg-facts"><dt>Level</dt><dd>'+(c.level?'Level '+c.level:'No level yet')+'</dd>'
    +(all?'<dt>This level</dt><dd>'+done+' of '+all+' mastered</dd>':'')
    +'<dt>On now</dt><dd>'+(c.now?esc(nm(c.now)):c.level?'Everything ready here is done':'—')+'</dd><dt>Next</dt><dd>'+(c.next?esc(nm(c.next)):'—')+'</dd><dt>How it is going</dt><dd>'+esc(STAT[c.status]||'')+(c.dot?' · stuck today':'')+'</dd></dl>'
+   +skillsHTML(id,k,c)
    +(c.next?'<button class="p-btn" data-pp="give" data-id="'+esc(id)+'" data-k="'+esc(k)+'" data-s="'+esc(c.next)+'">Skip ahead to '+esc(nm(c.next))+'</button>':'')
    +(c.prev?'<button class="p-btn p-light" data-pp="give" data-id="'+esc(id)+'" data-k="'+esc(k)+'" data-s="'+esc(c.prev)+'">Go back a step to '+esc(nm(c.prev))+'</button>':'')
    +'<button class="p-btn p-light" data-pp="boy" data-id="'+esc(id)+'">Open his page (levels, notes, code)</button>'); }
+ /* ONE DOOR (docs/one-door/STAFF-FEATURES.md rows 21 and 112): the skills of a level in this subject, any level (peek), with his ✓;
+    tap a skill to see each of my boys on it: mastered, working on it, needs help, not there yet */
+ function lvOf(id){ var m=/\.L(\d\d)\./.exec(String(id)); return m?Number(m[1]):0; }
+ function catOf(k){ return ((G.gs&&G.gs.cat&&G.gs.cat.list)||{})[k]||[]; }
+ function skillsHTML(id,k,c){ var L=catOf(k); if(!L.length) return ''; var lvls=[]; L.forEach(function(x){ var v=lvOf(x[0]); if(v&&lvls.indexOf(v)<0) lvls.push(v); }); lvls.sort(function(a,b){ return a-b; });
+  var v=G.peek&&G.peek.id===id&&G.peek.k===k?G.peek.lv:(c.level||lvls[0]), mine={}; (c.skills||[]).forEach(function(x){ if(x[2]) mine[x[0]]=1; });
+  var rows=L.filter(function(x){ return lvOf(x[0])===v; }).map(function(x){ var done=mine[x[0]]||(c.level&&v<c.level); return '<li><button class="pg-sk" data-pp="skill" data-k="'+esc(k)+'" data-s="'+esc(x[0])+'">'+(done?'✓ ':'')+esc(x[1])+'</button>'+(x[0]===c.now?' <small>(on it now)</small>':'')+'</li>'; }).join('');
+  return '<div class="pg-lv"><label class="p-f"><span>Skills at</span><select class="p-in" id="pgLv" data-id="'+esc(id)+'" data-k="'+esc(k)+'">'+lvls.map(function(n){ return '<option value="'+n+'"'+(n===v?' selected':'')+'>Level '+n+(n===c.level?' (his level)':'')+'</option>'; }).join('')+'</select></label><ul class="pg-sks">'+rows+'</ul></div>'; }
+ function skillPanel(k,sid){ var L=catOf(k), x=L.filter(function(y){ return y[0]===sid; })[0]||[sid,sid], v=lvOf(sid), B=(G.gs.boys||[]).filter(function(b){ return !b.test&&inGrp(b.id); }), T={done:[],now:[],help:[],not:[]};
+  B.forEach(function(b){ var c=b.cells[k]||{}, m=(c.skills||[]).some(function(y){ return y[0]===sid&&y[2]; });
+   if(m||(c.level&&v<c.level)) T.done.push(b); else if(c.now===sid) (c.status==='red'||c.dot?T.help:T.now).push(b); else T.not.push(b); });
+  var grp=function(t,cls,L2){ return '<h3 class="pg-tag '+cls+'">'+t+' ('+L2.length+')</h3>'+(L2.length?'<p>'+L2.map(function(b){ return '<button class="p-nm" data-pp="boy" data-id="'+esc(b.id)+'">'+esc(b.name)+'</button>'; }).join(', ')+'</p>':''); };
+  panel('<h2>'+esc(x[1])+'</h2><p class="p-lead" style="margin:0 0 10px">Level '+v+' · my boys</p>'+grp('Mastered','st-green',T.done)+grp('Working on it','st-yellow',T.now)+grp('Needs help','st-red',T.help)+grp('Not there yet','st-gray',T.not)); }
  function lkPanel(id,k){ var b=G.lk.boys.filter(function(x){ return x.id===id; })[0]; if(!b) return; var c=b.cells[k]||{}, t=(G.lk.tracks||[]).filter(function(x){ return x[0]===k; })[0]||[k,k], N=G.lk.names||{};
   panel('<h2>'+esc(b.name)+'</h2><p class="p-lead" style="margin:0 0 10px">'+esc(t[1])+'</p><dl class="pg-facts"><dt>Done</dt><dd>'+(c.total?c.done+' of '+c.total:'—')+'</dd><dt>Level</dt><dd>'+(c.level?'Level '+c.level+(c.lvTotal?' ('+c.lvDone+' of '+c.lvTotal+')':''):'—')+'</dd>'
    +'<dt>On now</dt><dd>'+(c.now?esc(N[c.now]||c.now):c.total?'All done':'—')+'</dd><dt>Next</dt><dd>'+(c.next?esc(N[c.next]||c.next):'—')+'</dd><dt>How it is going</dt><dd>'+esc(STAT[c.status]||'')+(c.dot?' · stuck today':'')+'</dd></dl>'
@@ -125,14 +140,15 @@
   if(d.pp==='unpass'){ b.disabled=true; call('sgKodeshMark',tok(),d.id,d.s,'',true).then(function(){ return call('sgKodeshGrid',tok()); }).then(function(r){ G.lk=r; K.toast('Undone.'); K.render(); lkPanel(d.id,d.k); }).catch(function(x){ b.disabled=false; K.toast(String(x)); }); return; }
   if(d.pp==='csv'){ csv(); return; }
   if(d.pp==='boy'){ $('tpDr').hidden=true; K.openBoy(d.id); return; }
-  if(d.pp==='gs'){ gsPanel(d.id,d.k); return; }
+  if(d.pp==='gs'){ G.peek=null; gsPanel(d.id,d.k); return; }
+  if(d.pp==='skill'){ skillPanel(d.k,d.s); return; }
   if(d.pp==='lk'){ lkPanel(d.id,d.k); return; }
   if(d.pp==='give'){ b.disabled=true; call('sgGive',tok(),d.id,d.k,d.s).then(function(r){ var L=G.gs.boys; for(var i=0;i<L.length;i++) if(L[i].id===r.id){ if(!r.pf) r.pf=L[i].pf; L[i]=r; }
     K.toast('Saved: '+r.name+' is now on '+nm(d.s)+(/[.!?]$/.test(nm(d.s))?'':'.')); K.render(); gsPanel(d.id,d.k); }).catch(function(x){ b.disabled=false; K.toast(String(x)); }); return; }
   if(d.pp==='pass'){ b.disabled=true; call('sgKodeshMark',tok(),d.id,d.s,'',false).then(function(){ return call('sgKodeshGrid',tok()); }).then(function(r){ G.lk=r; K.toast('Marked passed.'); K.render(); lkPanel(d.id,d.k); }).catch(function(x){ b.disabled=false; K.toast(String(x)); }); return; }
  }
  function input(e){ if(e.target.id!=='pgQ') return; G.q=e.target.value; clearTimeout(G.qt); G.qt=setTimeout(function(){ K.render(); var x=$('pgQ'); if(x){ x.focus(); x.setSelectionRange(x.value.length,x.value.length); } },150); }
- document.addEventListener('change',function(e){ var t=e.target; if(!t) return; if(t.id==='pgG'){ G.grp=t.value; K.render(); } if(t.id==='pgF'){ G.f=t.value; K.render(); } if(t.id==='pgS'){ G.sort=t.value; K.render(); } });
+ document.addEventListener('change',function(e){ var t=e.target; if(!t) return; if(t.id==='pgG'){ G.grp=t.value; K.render(); } if(t.id==='pgF'){ G.f=t.value; K.render(); } if(t.id==='pgS'){ G.sort=t.value; K.render(); } if(t.id==='pgLv'){ G.peek={id:t.dataset.id,k:t.dataset.k,lv:Number(t.value)}; gsPanel(t.dataset.id,t.dataset.k); } });
  TL_PORTAL.add('progress',{ load:load, html:html, click:click, input:input });
 })();
 </script>

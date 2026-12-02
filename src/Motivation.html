@@ -42,7 +42,8 @@ function p3Chip(){ try{ const st=A.st; if(!st) return ''; const q=p3Quest(st); r
 /* queue so celebration screens never cover each other */
 const P3Q=[]; let p3QT=null;
 function p3Queue(fn){ P3Q.push(fn); if(!p3QT) p3QT=setInterval(()=>{ if(!P3Q.length){ clearInterval(p3QT); p3QT=null; return; } if(A.view!=='result'&&A.view!=='hub'){ P3Q.length=0; return; } if(A.overlay) return; P3Q.shift()(); },500); }
-function p3Full(inner,cls){ A.overlay={html:`<div class="overlay p3full ${cls||''}" data-act="closeov-bg"><div class="p3fc" role="dialog" aria-modal="true">${inner}</div></div>`}; render(); setTimeout(()=>{ const b=document.querySelector('.p3fc .btn'); b&&b.focus(); },60); }
+function p3Full(inner,cls){ if(window.SHK&&SHK.on()&&!/p3print/.test(cls||'')) return;   /* ONE DOOR: no old full-screen pops over the new shell (his rank lives in the Trophy Hall) */
+ A.overlay={html:`<div class="overlay p3full ${cls||''}" data-act="closeov-bg"><div class="p3fc" role="dialog" aria-modal="true">${inner}</div></div>`}; render(); setTimeout(()=>{ const b=document.querySelector('.p3fc .btn'); b&&b.focus(); },60); }
 function p3Fanfare(){ [[523,.18],[659,.18],[784,.18],[1047,.36],[784,.16],[1047,.5]].reduce((w,[f,d])=>{ SND.t(f,d,'triangle',w,.15); SND.t(f/2,d,'sine',w,.08); return w+d*.85; },0); setTimeout(()=>SND.level(),1500); }
 function p3LevelUp(r){ const La=lvlInfo(r.after.n), Lb=lvlInfo(r.before.n), mk=p3Marker(A.st)||'📍';
  const stops=RANKS.map((rk,k)=>`<li class="${k+1<La.l?'past':k+1===La.l?'here':''}"><span>${k+1}</span></li>`).join('');
