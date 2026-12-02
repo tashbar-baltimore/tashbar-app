@@ -1,0 +1,104 @@
+<!-- PortalLessonPlan.html (HoS 2026-12-01: "brilliantly simple. One click. Everything has one home").
+     A lesson's plan, in the staff portal (StaffPortal.html), page key `lessonplan`. Its one door is the lesson itself: in the
+     curriculum (StaffHub.html), tap a skill, then "Lesson plan". It replaces the classic course map's plan view (DeptMapUI.html):
+     Teacher Time, the teach / practice / check questions with their answers, hints and ways to re-teach; Previous / Next along the
+     same ladder; Print; Try it as a boy; Assign it (opens Assign work with this lesson in "What").
+     The old "Lesson plans" box (k:cmap) is gone: every lesson's plan is with the lesson. No server call: the plan is the lesson's own
+     file on the site (/curriculum/<id>.json, the same file the classic view reads). Staff only; no money anywhere on it. -->
+<style>
+#tp .lp-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px}
+#tp .lp-bar .lp-pos{font-size:13.5px;color:var(--mut);margin-right:auto}
+#tp .lp-doc{max-width:860px}
+#tp .lp-doc h2{font-size:20px;margin:26px 0 8px;padding-top:14px;border-top:2px solid var(--line)}
+#tp .lp-doc h2 small{font-size:13.5px;color:var(--mut);font-weight:600;margin-left:6px}
+#tp .lp-q{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;break-inside:avoid;background:#fff}
+#tp .lp-n{font-weight:800;color:var(--mut);margin-right:6px}
+#tp .lp-k{display:inline-block;font-size:11px;font-weight:800;color:var(--pri);background:#eef2ff;border-radius:6px;padding:2px 7px;margin-right:6px;text-transform:uppercase}
+#tp .lp-qq{font-weight:650}
+#tp .lp-how{background:#f0f9ff;border-left:4px solid #0ea5e9;border-radius:8px;padding:8px 12px;margin:6px 0}
+#tp .lp-ch{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+#tp .lp-ch span{border:1px solid #d1d5db;border-radius:10px;padding:4px 10px}
+#tp .lp-ch span.ok{border-color:#16a34a;background:#dcfce7;font-weight:700}
+#tp .lp-ans{color:#166534;font-weight:700;margin-top:4px}
+#tp .lp-hint{color:var(--mut);font-size:14px;margin-top:3px}
+#tp .lp-tt{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:12px 16px}
+#tp .lp-tt b{display:block;margin-top:8px;font-weight:800}
+#tp .lp-tt b:first-child{margin-top:0}
+#tp .lp-pp td{border:1px solid var(--line);padding:4px 10px}
+#tp .lp-bins{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+#tp .lp-bins div{border:1px dashed #94a3b8;border-radius:10px;padding:6px 10px;min-width:140px}
+#tp .lp-he{font-family:'Frank Ruhl Libre','SBL Hebrew','Noto Serif Hebrew',serif;font-size:1.3em}
+#tp details summary{cursor:pointer;color:var(--pri);font-size:14px;display:list-item}
+html.lp-print body>*:not(#tp){display:none!important}
+html.lp-print #tp{position:static!important;display:block!important}
+html.lp-print #tp .p-hd,html.lp-print #tp .p-ft,html.lp-print #tp .lp-bar,html.lp-print #tp #tpCur,html.lp-print #tp #tpPF,html.lp-print #tp #tpPlay,html.lp-print #tp #tpDr{display:none!important}
+html.lp-print #tp .p-main{overflow:visible!important}
+html.lp-print #tp .p-band{padding-top:12px}
+@media print{html.lp-print #tp,html.lp-print #tp *{visibility:visible!important}}   /* other pages hide body * for their own printing */
+</style>
+<script>
+(function wait(){
+ if(!window.TL_PORTAL||!TL_PORTAL.add) return setTimeout(wait,60);
+ var K=TL_PORTAL.kit, P=K.P, $=K.$, esc=K.esc;
+ var G=P.LP={id:'',info:null,cache:{},err:{},from:'cur'};
+ var BASE=window.TL_CURR_BASE||((/web\.app|firebaseapp/.test(location.hostname)?location.origin:'https:'+String.fromCharCode(47,47)+'tashbar-learning-live.web.app')+'/curriculum/');
+ var KIND={mc:'Pick the answer',num:'Type a number',type:'Type it',order:'Put in order',sort:'Sort',pairs:'Match pairs',spotall:'Tap every one',write:'Write',tf:'True or false',fill:'Fill the blank',tap:'Tap',drag:'Drag',hot:'Tap the picture',build:'Build',count:'Count',seq:'Sequence',match:'Match',choose:'Choose'};
+ var HEB=/[֐-׿]/;
+
+ function T(x){ var t=String(x==null?'':x); return HEB.test(t)?'<span class="lp-he" dir="auto">'+esc(t)+'</span>':esc(t); }
+ function S(v){ return typeof v==='string'?v:JSON.stringify(v); }
+ function fetchPlan(id){ if(G.cache[id]) return; fetch(BASE+encodeURIComponent(id)+'.json').then(function(r){ if(!r.ok) throw new Error('The lesson file was not found ('+r.status+').'); return r.json(); })
+  .then(function(j){ G.cache[id]=j; if(P.view==='lessonplan'&&G.id===id) K.render(); }).catch(function(e){ G.err[id]=String(e&&e.message||e); if(P.view==='lessonplan'&&G.id===id) K.render(); }); }
+
+ function item(it,n){ var h='<div class="lp-q"><span class="lp-n">'+n+'</span><span class="lp-k">'+esc(KIND[it.t]||it.t||'')+'</span><span class="lp-qq">'+T(it.q||it.p||'')+'</span>';
+  if(it.how) h+='<div class="lp-how">'+T(it.how)+'</div>';
+  if(it.t==='mc'&&Array.isArray(it.o)) h+='<div class="lp-ch">'+it.o.map(function(o,i){ return '<span class="'+(i===0?'ok':'')+'">'+(i===0?'✓ ':'')+T(o)+'</span>'; }).join('')+'</div>';
+  else if(it.t==='order'&&Array.isArray(it.tiles)) h+='<div class="lp-ans">Right order: '+it.tiles.map(T).join(' → ')+'</div>';
+  else if(it.t==='pairs'&&Array.isArray(it.pairs)) h+='<table class="lp-pp">'+it.pairs.map(function(p){ return '<tr><td>'+T(p[0])+'</td><td>↔ '+T(p[1])+'</td></tr>'; }).join('')+'</table>';
+  else if(it.t==='sort'&&Array.isArray(it.bins)) h+='<div class="lp-bins">'+it.bins.map(function(b){ return '<div><b>'+T(b.label)+'</b><br>'+(it.items||[]).filter(function(x){ return x.bin===b.id; }).map(function(x){ return T(x.label); }).join(', ')+'</div>'; }).join('')+'</div>';
+  else if(it.t==='spotall'&&Array.isArray(it.cells)) h+='<div class="lp-ch">'+it.cells.map(function(c){ return '<span class="'+(c.ok?'ok':'')+'">'+(c.ok?'✓ ':'')+T(c.label)+'</span>'; }).join('')+'</div>';
+  else if(it.t==='write') h+='<div class="lp-hint">At least '+esc(it.min||'')+' words.'+((it.checks||[]).length?' He checks: '+it.checks.map(esc).join(' · '):'')+'</div>';
+  else if(it.a!=null) h+='<div class="lp-ans">Answer: '+T(it.a)+((it.alt||[]).length?' (also: '+it.alt.map(T).join(', ')+')':'')+(it.unit?' '+esc(it.unit):'')+'</div>';
+  if(it.h) h+='<div class="lp-hint">Hint: '+T(it.h)+'</div>'; if(it.why) h+='<div class="lp-hint">Why: '+T(it.why)+'</div>';
+  if(Array.isArray(it.re)&&it.re.length) h+='<details><summary>If he gets it wrong ('+it.re.length+' ways to re-teach)</summary>'+it.re.map(function(r){ return '<div class="lp-hint">• '+T(r)+'</div>'; }).join('')+'</details>';
+  return h+'</div>'; }
+ function tt(t){ if(!t) return ''; var h='<div class="lp-tt">'; if(t.hook) h+='<b>Hook</b>'+T(t.hook); if(t.big) h+='<b>Big idea</b>'+T(t.big);
+  if(Array.isArray(t.intro)) h+='<b>Teach</b>'+t.intro.map(function(x){ return '<div>• '+T(x)+'</div>'; }).join('');
+  if(Array.isArray(t.ex)) h+='<b>Worked examples</b>'+t.ex.map(function(x){ return '<div style="margin:4px 0"><i>'+T(x.q||'')+'</i>'+(Array.isArray(x.steps)?x.steps.map(function(s){ return '<div>→ '+T(s)+'</div>'; }).join(''):'')+(x.a!=null?'<div class="lp-ans">'+T(x.a)+'</div>':'')+'</div>'; }).join('');
+  [['idea','Key idea'],['oops','Watch out for'],['try','Your turn'],['remember','Remember'],['joke','Smile']].forEach(function(k){ var v=t[k[0]]; if(v) h+='<b>'+k[1]+'</b>'+(Array.isArray(v)?v.map(function(x){ return '<div>• '+T(S(x))+'</div>'; }).join(''):T(S(v))); });
+  return h+'</div>'; }
+ function doc(L){ var h='';
+  if(L.kl) h+='<p class="lp-how">This skill also has a full game lesson. Tap “Try it as a boy” to play it.</p>';
+  if(L.tt) h+='<h2>Teacher Time <small>the teaching moment before practice</small></h2>'+tt(L.tt);
+  if(L.gen){ h+='<h2>How to do it <small>shown to the boy step by step</small></h2>'+(L.how||[]).map(function(x,k){ return '<div class="lp-q"><span class="lp-n">'+(k+1)+'</span>'+T(x)+'</div>'; }).join('');
+   h+='<h2>Questions <small>new ones every time; samples</small></h2>'+(L.samples||[]).map(function(it,k){ return item(it,k+1); }).join(''); return h; }
+  if((L.teach||[]).length) h+='<h2>1 · Teach <small>I do, we do ('+L.teach.length+')</small></h2>'+L.teach.map(function(it,k){ return item(it,k+1); }).join('');
+  if((L.practice||[]).length) h+='<h2>2 · Practice <small>you do ('+L.practice.length+')</small></h2>'+L.practice.map(function(it,k){ return item(it,k+1); }).join('');
+  if((L.check||[]).length) h+='<h2>3 · Check <small>'+L.check.length+' questions; all right = mastered</small></h2>'+L.check.map(function(it,k){ return item(it,k+1); }).join('');
+  return h||'<div class="p-empty">This lesson has no questions to show.</div>'; }
+
+ function at(){ var I=G.info||{}, L=I.list||[]; for(var i=0;i<L.length;i++) if(L[i][0]===G.id) return i; return -1; }
+ function html(){ var I=G.info||{}, L=I.list||[], i=at(), cur=i>=0?L[i]:[G.id,I.name||G.id,I.path||''];
+  var h=K.head(cur[2]||'Lesson plan',cur[1],'Lesson plan');
+  h+='<div class="p-w p-band"><div class="lp-bar"><button class="p-btn p-light" data-pp="back">← Back</button>'
+   +'<button class="p-btn p-light" data-pp="step" data-d="-1"'+(i>0?'':' disabled')+'>◀ Previous</button><button class="p-btn p-light" data-pp="step" data-d="1"'+(i>=0&&i<L.length-1?'':' disabled')+'>Next ▶</button>'
+   +(i>=0?'<span class="lp-pos">Lesson '+(i+1)+' of '+L.length+'</span>':'<span class="lp-pos"></span>')
+   +'<button class="p-btn" data-pp="print">Print</button><button class="p-btn p-light" data-pp="kid">Try it as a boy</button><button class="p-btn p-light" data-pp="assign">Assign it</button></div>';
+  var Ld=G.cache[G.id];
+  h+='<div class="lp-doc">'+(Ld?doc(Ld):G.err[G.id]?'<div class="p-note">Could not load this lesson: '+esc(G.err[G.id])+'</div>':'<div class="p-empty">Loading the lesson…</div>')+'</div>';
+  return h+'</div>'+K.foot(); }
+ function show(id){ G.id=id; fetchPlan(id); var I=G.info, L=I&&I.list||[], i=at(); if(L[i+1]) fetchPlan(L[i+1][0]); K.render(); var m=$('tpM'); if(m) m.scrollTop=0; }
+ function click(d,b){
+  if(d.pp==='back'){ K.go(G.from||'cur'); return; }
+  if(d.pp==='step'){ var L=(G.info||{}).list||[], n=L[at()+Number(d.d)]; if(n) show(n[0]); return; }
+  if(d.pp==='print'){ var r=document.documentElement; r.classList.add('lp-print'); var off=function(){ r.classList.remove('lp-print'); window.removeEventListener('afterprint',off); }; window.addEventListener('afterprint',off); window.print(); setTimeout(off,1500); return; }
+  if(d.pp==='kid'){ TL_PORTAL.play('kid:'+G.id); return; }
+  if(d.pp==='assign'){ var I=G.info||{}, L2=I.list||[], c=L2[at()]||[G.id,I.name||G.id];
+   P.A=P.A||{sids:[],what:[],due:'',note:'',q:'',grp:''}; if(!P.A.what.some(function(l){ return l.id===G.id; })) P.A.what=[{id:G.id,name:c[1]}]; P.A.done=null;
+   var ix=K.toolIx?K.toolIx('page:assign'):-1; if(ix<0) return; var t=document.createElement('button'); t.type='button'; t.hidden=true; t.setAttribute('data-tool',String(ix)); $('tpM').appendChild(t); t.click(); t.remove(); return; }
+ }
+ /* the one door: a lesson in the curriculum (StaffHub.html panel, "Lesson plan") */
+ TL_PORTAL.lessonPlan=function(id,info){ G.info=info||null; if(P.view!=='lessonplan') G.from=P.view; K.go('lessonplan'); show(id); };
+ TL_PORTAL.add('lessonplan',{ html:html, click:click });
+})();
+</script>

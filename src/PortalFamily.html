@@ -1,0 +1,72 @@
+<!-- PortalFamily.html (ONE DOOR, HoS approval 2026-12-01, docs/ONE-DOOR.md): the classic "Families" page split into two portal pages, one door each.
+     Parents › The school sends › Friday family message (famweek): one short message per boy (what he mastered this week, his Limudei Kodesh,
+       one thing to praise, one thing to practice at home); print all, print one, or open your own email with it ready.
+     Administration › Parents and families › Family contacts (famcontacts, Head of School): each boy's parents' names, email and phone; change
+       one; paste a list from a spreadsheet.
+     docs/one-door/STAFF-FEATURES.md rows 196-199. Server calls (existing, src/StaffGrid.js area): sgFamily, sgFamilySet, sgFamilyBulk; lesson
+     names from the staff data the portal already has. No money here. No double slash in this file. -->
+<style>
+#tp .fm2-card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 16px;margin:0 0 12px}
+#tp .fm2-card h3{font-size:17px;font-weight:800;margin:0 0 2px}
+#tp .fm2-m{color:var(--mut);font-size:13.5px;margin:2px 0 8px}
+#tp .fm2-pre{white-space:pre-wrap;font:15px/1.6 Georgia,serif;background:#fbfaf6;border:1px solid #efe9da;border-radius:10px;padding:10px 12px;margin:0 0 8px}
+#tp .fm2-line{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
+#tp .fm2-line:first-of-type{border-top:0}
+#tp .fm2-line .fm2-t{flex:1 1 240px;min-width:0}
+#tp .fm2-line small{display:block;color:var(--mut);font-size:13px}
+#tp .fm2-ed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+@media (max-width:700px){ #tp .fm2-ed{grid-template-columns:1fr} }
+</style>
+<script>
+(function wait(){
+ if(!window.TL_PORTAL||!TL_PORTAL.add||!TL_PORTAL.kit) return setTimeout(wait,60);
+ var K=TL_PORTAL.kit, P=K.P, esc=K.esc, call=K.call, tok=K.tok, toast=K.toast, me=K.me;
+ var F=P.FM2={d:null,err:'',ed:'',busy:false,q:''};
+ function msg(e){ return String(e&&e.message||e).replace(/^Error:\s*/,''); }
+ function nm(id){ var D=me(), n=D.names&&D.names[id]; return n?n[0]:id; }
+ function load(){ F.d=null; F.err=''; F.ed=''; K.render(); call('sgFamily',tok()).then(function(r){ F.d=r||{boys:[]}; if(P.view==='famweek'||P.view==='famcontacts') K.render(); }).catch(function(e){ F.err=msg(e); F.d={boys:[]}; K.render(); }); }
+ /* the same Friday message the classic screen wrote (StaffScreen.html famMsg) */
+ function famMsg(b){ var first=b.name.split(' ')[0], n=b.week.length, list=b.week.map(nm), dear=b.parents?'Dear '+b.parents+',':'Dear '+b.name.split(' ').slice(-1)[0]+' family,';
+  var praise=n>=3?first+' worked hard and mastered '+n+' new skills this week!':n>=1?first+' mastered '+list.join(' and ')+' this week.':first+' kept working this week. Some skills take a little longer, and that is how learning grows.';
+  var D=me(), cells=b.cells||{}, pr=['MATH','READ','LANG'].map(function(k){ return cells[k]; }).filter(function(c){ return c&&c.now; })[0], pid=pr?pr.now:'', pdesc=pid&&D.names&&D.names[pid]&&D.names[pid][1];
+  var practice=pid?'Ask '+first+' to show you "'+nm(pid)+'"'+(pdesc?' ('+String(pdesc).replace(/\.$/,'')+')':'')+'. Let '+first+' teach you!':'Ask '+first+' what they learned this week.';
+  var lv=(D.subjects||[]).filter(function(s){ return cells[s[0]]&&cells[s[0]].level; }).map(function(s){ return s[1]+' Level '+cells[s[0]].level; }).join(', ');
+  var lines=[dear,'',praise+(n>=3&&list.length?' ('+list.slice(0,6).join(', ')+(list.length>6?' and more':'')+')':''),b.streak>=2?first+' worked '+b.streak+' school days in a row.':'',(b.kweek&&b.kweek.length)?'In Limudei Kodesh, '+first+' finished: '+b.kweek.slice(0,6).join(', ')+(b.kweek.length>6?' and more':'')+'.':'','','Something to praise '+first+' for: '+(n?'the hard work and the new skills mastered':'not giving up')+'.','Something to practice at home: '+practice,lv?'Where '+first+' is now: '+lv+'.':'','','Have a wonderful Shabbos!','Tashbar of Baltimore'];
+  return { subject:first+'’s week at Tashbar', body:lines.filter(function(x,i,a){ return x!==''||a[i-1]!==''; }).join('\n') }; }
+ function printMsgs(ids){ var B=(F.d.boys||[]).filter(function(b){ return !ids||ids.indexOf(b.id)>=0; }); var w=window.open('','_blank'); if(!w){ toast('Allow pop-ups to print.'); return; }
+  w.document.write('<!doctype html><meta charset="utf-8"><title>Friday messages</title><style>body{font-family:Georgia,serif;margin:0}section{padding:48px 56px;page-break-after:always}h1{font-size:26px;color:#14284b;border-bottom:3px solid #e3b341;padding-bottom:8px}pre{white-space:pre-wrap;font:18px/1.6 Georgia,serif}@media print{button{display:none}}</style><button onclick="print()" style="margin:12px;font-size:18px;padding:10px 20px">Print</button>'+B.map(function(b){ var m=famMsg(b); return '<section><h1>'+esc(m.subject)+'</h1><pre>'+esc(m.body)+'</pre></section>'; }).join(''));
+  w.document.close(); }
+ function weekHTML(){ var h=K.head('Parents › The school sends','Friday family message','One short message per boy: what he mastered this week, one thing to praise, one thing to practice at home. Print them, or open your own email with the message ready.')+'<div class="p-w p-band">';
+  if(F.err) h+='<div class="p-note">'+esc(F.err)+'</div>';
+  if(!F.d) return h+'<div class="p-empty">Loading…</div></div>'+K.foot();
+  var q=F.q.toLowerCase(), B=(F.d.boys||[]).filter(function(b){ return !q||b.name.toLowerCase().indexOf(q)>=0; });
+  h+='<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px"><button type="button" class="p-btn" data-pp="fmall">Print all messages</button><input class="p-in" id="fmQ" style="max-width:280px" value="'+esc(F.q)+'" placeholder="Find a boy…" autocomplete="off"></div>';
+  h+=B.length?B.map(function(b){ var m=famMsg(b), mail=b.email?'mailto:'+encodeURIComponent(b.email)+'?subject='+encodeURIComponent(m.subject)+'&body='+encodeURIComponent(m.body):'';
+   return '<div class="fm2-card"><h3>'+esc(b.name)+'</h3><p class="fm2-m">'+b.week.length+' this week'+(b.kweek&&b.kweek.length?' · '+b.kweek.length+' Limudei Kodesh':'')+' · '+(b.email||b.phone?esc([b.parents,b.email,b.phone].filter(Boolean).join(' · ')):'No contact yet')+'</p><div class="fm2-pre">'+esc(m.body)+'</div>'
+    +'<div class="p-acts">'+(mail?'<a class="p-btn p-light" href="'+esc(mail)+'" target="_blank" rel="noopener">✉️ Email</a>':'')+'<button type="button" class="p-btn p-light" data-pp="fmone" data-id="'+esc(b.id)+'">🖨 Print</button></div></div>'; }).join('')
+   :'<div class="p-empty">No boys match.</div>';
+  return h+'</div>'+K.foot(); }
+ function contactsHTML(){ var h=K.head('Administration › Parents and families','Family contacts','Each boy’s parents’ names, email and phone, for the Friday message.')+'<div class="p-w p-band">';
+  if(F.err) h+='<div class="p-note">'+esc(F.err)+'</div>';
+  if(!F.d) return h+'<div class="p-empty">Loading…</div></div>'+K.foot();
+  if(!F.d.head) return h+'<div class="p-note">Only the Head of School changes family contacts.</div></div>'+K.foot();
+  var q=F.q.toLowerCase(), B=(F.d.boys||[]).filter(function(b){ return !q||b.name.toLowerCase().indexOf(q)>=0; });
+  h+='<div class="fm2-card"><h3>Paste a list</h3><p class="fm2-m">From a spreadsheet: Boy’s name, parents, email, phone (one boy per line).</p><textarea class="p-in" id="fmBulk" rows="5" placeholder="Moshe Cohen, Mr. and Mrs. Cohen, cohen@example.com, 410-555-0100"></textarea><div class="p-acts"><button type="button" class="p-btn" data-pp="fmbulk"'+(F.busy?' disabled':'')+'>Save the contacts</button></div></div>';
+  h+='<input class="p-in" id="fmQ" style="max-width:280px;margin:0 0 10px" value="'+esc(F.q)+'" placeholder="Find a boy…" autocomplete="off">';
+  h+='<div class="fm2-card">'+B.map(function(b){ var o=F.ed===b.id;
+   return '<div class="fm2-line"><span class="fm2-t"><b>'+esc(b.name)+'</b><small>'+(b.email||b.phone||b.parents?esc([b.parents,b.email,b.phone].filter(Boolean).join(' · ')):'No contact yet')+'</small></span>'+(o?'':'<button type="button" class="p-btn p-light" data-pp="fmedit" data-id="'+esc(b.id)+'">Change</button>')
+    +(o?'<div class="fm2-ed"><label class="p-f"><span>Parents’ names</span><input class="p-in" id="feP" maxlength="120" value="'+esc(b.parents)+'"></label><label class="p-f"><span>Email (more than one: separate with a comma)</span><input class="p-in" id="feE" maxlength="200" inputmode="email" value="'+esc(b.email)+'"></label><label class="p-f"><span>Phone</span><input class="p-in" id="fePh" maxlength="60" inputmode="tel" value="'+esc(b.phone)+'"></label></div><div class="p-acts"><button type="button" class="p-btn" data-pp="fmsave" data-id="'+esc(b.id)+'"'+(F.busy?' disabled':'')+'>Save the contact</button><button type="button" class="p-btn p-light" data-pp="fmx">Cancel</button></div>':'')+'</div>'; }).join('')+'</div>';
+  return h+'</div>'+K.foot(); }
+ function click(d){ var v=function(id){ var x=document.getElementById(id); return x?x.value:''; };
+  if(d.pp==='fmall'){ printMsgs(null); return; }
+  if(d.pp==='fmone'){ printMsgs([d.id]); return; }
+  if(d.pp==='fmedit'){ F.ed=d.id; K.render(); return; }
+  if(d.pp==='fmx'){ F.ed=''; K.render(); return; }
+  if(d.pp==='fmsave'){ F.busy=true; K.render(); call('sgFamilySet',tok(),d.id,{parents:v('feP'),email:v('feE'),phone:v('fePh')}).then(function(){ F.busy=false; toast('Contact saved.'); load(); }).catch(function(e){ F.busy=false; toast(msg(e)); K.render(); }); return; }
+  if(d.pp==='fmbulk'){ var tx=v('fmBulk'); if(!tx.trim()){ toast('Paste the list first.'); return; } F.busy=true; K.render();
+   call('sgFamilyBulk',tok(),tx).then(function(r){ F.busy=false; toast('Saved '+r.saved+' contact'+(r.saved===1?'':'s')+'.'+((r.missed||[]).length?' Not found: '+r.missed.slice(0,5).join('; '):'')); load(); }).catch(function(e){ F.busy=false; toast(msg(e)); K.render(); }); return; } }
+ function input(e){ if(e.target&&e.target.id==='fmQ'){ F.q=e.target.value; clearTimeout(F.qt); F.qt=setTimeout(function(){ K.render(); var x=document.getElementById('fmQ'); if(x){ x.focus(); x.setSelectionRange(x.value.length,x.value.length); } },200); } }
+ TL_PORTAL.add('famweek',{ load:function(){ F.q=''; load(); }, html:weekHTML, click:click, input:input });
+ TL_PORTAL.add('famcontacts',{ load:function(){ F.q=''; load(); }, html:contactsHTML, click:click, input:input });
+})();
+</script>
