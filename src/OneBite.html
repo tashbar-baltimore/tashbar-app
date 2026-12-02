@@ -340,27 +340,31 @@ function perchBoxes(){ const out=[], seen=new Set(), push=el=>{ if(seen.has(el)|
     const r=el.getBoundingClientRect(); if(r.width>1&&r.height>1) out.push(r); };
   document.querySelectorAll(PERCH_NO).forEach(push);
   const tw=document.createTreeWalker(document.getElementById('app')||document.body,NodeFilter.SHOW_TEXT); let n, k=0;   /* every word on the screen */
-  while((n=tw.nextNode())&&k++<6000){ if(!/\S/.test(n.nodeValue)) continue; const el=n.parentElement; if(!el) continue; const rg=document.createRange(); rg.selectNodeContents(n); const r=rg.getBoundingClientRect(); if(r.width>1&&r.height>1) out.push(r); }
+  while((n=tw.nextNode())&&k++<6000){ if(!/\S/.test(n.nodeValue)) continue; const el=n.parentElement; if(!el||el.closest('.stperch')) continue; const rg=document.createRange(); rg.selectNodeContents(n); const r=rg.getBoundingClientRect(); if(r.width>1&&r.height>1) out.push(r); }
   return out; }
 function perchSpot(sz){ try{ const W=document.documentElement.clientWidth, H=innerHeight, pad=6, B=perchBoxes(), free=(x,y)=>!B.some(r=>x<r.right+pad&&r.left-pad<x+sz&&y<r.bottom+pad&&r.top-pad<y+sz);
     const hd=document.querySelector('#app .ob-head, #app .phero'), hb=hd?Math.min(H,hd.getBoundingClientRect().bottom):0;
-    for(let y=8;y+sz<=hb;y+=4) for(let x=W-sz-8;x>=8;x-=6) if(free(x,y)) return {x,y};   /* the top bar first, from the right; only where the whole box fits INSIDE the bar (a box that hangs below it lands on the lesson as soon as the lesson scrolls under the bar) */
+    for(let y=8;y+sz<=hb;y+=4) for(let x=W-sz-8;x>=8;x-=6) if(free(x,y)) return {x,y,bar:hd};   /* the top bar first, from the right; only where the whole box fits INSIDE the bar (a box that hangs below it lands on the lesson as soon as the lesson scrolls under the bar) */
     for(let y=hb+8;y+sz<=H-8;y+=8){ for(let x=8;x+sz<=W-8;x+=8) if(free(x,y)) return {x,y}; }   /* then the empty sides and corners */
   }catch(e){} return null; }
 function perchGuard(els){ const t0=Date.now(), pad=2; const tick=()=>{ els=els.filter(e=>e.isConnected); if(!els.length||Date.now()-t0>2500) return;   /* the screen moved under it (a scroll, the next screen): it goes at once */
     let B=null; try{ B=perchBoxes(); }catch(e){ B=[]; } if(!tlCalm()||els.some(e=>{ const r=e.getBoundingClientRect(); return B.some(b=>r.left<b.right+pad&&b.left-pad<r.right&&r.top<b.bottom+pad&&b.top-pad<r.bottom); })){ els.forEach(e=>e.remove()); return; }
     setTimeout(tick,30); }; setTimeout(tick,30); }
+/* a spot in the top bar: the piece goes INSIDE the bar and moves with it, so when the page scrolls (the bar scrolls away or sticks) it never
+   sits over the lesson for even a moment (a fixed piece stayed put while the lesson slid under it; 'Coins off the lesson' caught it) */
+function perchPut(e,at,css){ const h=at.bar&&at.bar.isConnected&&getComputedStyle(at.bar).position!=='static'?at.bar:null, b=h?h.getBoundingClientRect():null;
+  const dx=b?b.left+h.clientLeft:0, dy=b?b.top+h.clientTop:0, m=/left:([-\d.]+)px;top:([-\d.]+)px;/.exec(css);
+  e.style.cssText=(m?css.replace(m[0],'left:'+(+m[1]-dx)+'px;top:'+(+m[2]-dy)+'px;'):css)+(h?';position:absolute;z-index:6':'');
+  (h||document.body).appendChild(e); }
 function perchOk(){ try{ return tlCalm()&&!tlQuiet()&&!fxUserOff()&&!(typeof RM!=='undefined'&&RM); }catch(e){ return false; } }
 function perchPet(emoji){ if(!perchOk()) return null; const sz=innerWidth<600?44:56, at=perchSpot(sz+8); if(!at) return null;
   const e=document.createElement('i'); e.className='stpop stperch'; e.textContent=emoji; e.setAttribute('aria-hidden','true');
-  e.style.cssText='left:'+(at.x+4)+'px;top:'+(at.y+4)+'px;width:'+sz+'px;height:'+sz+'px;font-size:'+Math.round(sz*.78)+'px;line-height:'+sz+'px;text-align:center;font-style:normal';
-  document.body.appendChild(e); e.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1.12) rotate(-8deg)',opacity:1,offset:.35},{transform:'scale(1)',opacity:1,offset:.8},{transform:'scale(.9)',opacity:0}],{duration:1400,easing:'ease-out'}).onfinish=()=>e.remove();
+  perchPut(e,at,'left:'+(at.x+4)+'px;top:'+(at.y+4)+'px;width:'+sz+'px;height:'+sz+'px;font-size:'+Math.round(sz*.78)+'px;line-height:'+sz+'px;text-align:center;font-style:normal'); e.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1.12) rotate(-8deg)',opacity:1,offset:.35},{transform:'scale(1)',opacity:1,offset:.8},{transform:'scale(.9)',opacity:0}],{duration:1400,easing:'ease-out'}).onfinish=()=>e.remove();
   perchGuard([e]); return e; }
 function perchBurst(cols){ if(!perchOk()) return null; const sz=innerWidth<600?56:72, at=perchSpot(sz); if(!at) return null; cols=(cols&&cols.length)?cols:['#F43F5E','#FDE047','#38BDF8','#A3E635','#F472B6'];
   const cx=at.x+sz/2, cy=at.y+sz/2, R=sz/2-6, all=[];
   for(let k=0;k<12;k++){ const d=document.createElement('i'), a=k/12*Math.PI*2; d.className='stpop stperch'; d.setAttribute('aria-hidden','true');
-    d.style.cssText='left:'+(cx-3)+'px;top:'+(cy-3)+'px;width:6px;height:6px;border-radius:50%;font-size:0;background:#fff;box-shadow:0 0 5px 2px '+cols[k%cols.length];
-    document.body.appendChild(d); all.push(d);
+    perchPut(d,at,'left:'+(cx-3)+'px;top:'+(cy-3)+'px;width:6px;height:6px;border-radius:50%;font-size:0;background:#fff;box-shadow:0 0 5px 2px '+cols[k%cols.length]); all.push(d);
     d.animate([{transform:'translate(0,0) scale(1.2)',opacity:1},{transform:'translate('+(Math.cos(a)*R).toFixed(1)+'px,'+(Math.sin(a)*R).toFixed(1)+'px) scale(.3)',opacity:0}],{duration:700+(k%3)*120,delay:(k%3)*90,easing:'ease-out',fill:'both'}).onfinish=()=>d.remove(); }
   perchGuard(all); return all; }
 window.tlPerch={spot:perchSpot,pet:perchPet,burst:perchBurst,boxes:perchBoxes};
@@ -852,7 +856,7 @@ body.ob-on .wrap{ max-width:760px; margin:0 auto; padding:0 !important; backgrou
 .ob-K1{ --fs:26px; --tap:76px; } .ob-B23{ --fs:22px; --tap:64px; } .ob-E45{ --fs:20px; --tap:58px; } .ob-M68{ --fs:18px; --tap:54px; --acc:#3B6FD8; }
 .ob-head{ position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:8px; padding:10px 12px; background:rgba(246,243,236,.96); border-bottom:1px solid var(--line,#E4DED2); }
 .ob-x.tlk,.ob-say.tlk,.ob-aa.tlk,.ob-fx.tlk{ flex:none; } .ob-fx.tlk svg{ display:block; }
-body.ob-on > i.stpop.stperch{ display:block !important; } .ob-aa.tlk{ font-family:Verdana,Tahoma,sans-serif; font-size:17px; font-weight:800; }
+body.ob-on > i.stpop.stperch,html body.ob-on #app .ob-head > i.stpop.stperch{ display:block !important; } #app .ob-head > i.stpop.stperch{ pointer-events:none; } .ob-aa.tlk{ font-family:Verdana,Tahoma,sans-serif; font-size:17px; font-weight:800; }
 .ob-x:not(.tlk),.ob-say:not(.tlk),.ob-aa:not(.tlk){ flex:none; width:48px; height:48px; border-radius:50%; border:2px solid var(--line,#E4DED2); background:#fff; font-size:20px; color:#1F2A44; cursor:pointer; font-weight:800; }
 .ob-aa{ font-family:Verdana,Tahoma,sans-serif; font-size:17px; }
 .ob-mid{ flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; gap:4px; } .ob-stepname{ font-size:13px; font-weight:900; color:#5B6478; letter-spacing:.04em; }
