@@ -1,0 +1,245 @@
+/* GAMES (Games Sprint, HoS 2026-12-02; docs/GAME-PLAN.md, docs/games/CORE-API.md).
+   server(): on the real server code (server/runtime.js) with MADE-UP boys only, proves the game core's rules (src/GameCore.js) with the first
+             game, The Sky Bridges (src/GameSky.js):
+             - every level's every item has exactly one right answer, and the server refuses an item that is not in its level;
+             - the money is exactly the HoS's (2026-12-02): 10 cents a right answer, $1 for every 10 right in a row, $3 for a new best (once a
+               day per level), at most $25 a day; nothing for placement, a wrong answer, an answer under 0.4 s, a level far below his own, a
+               resent round, or a staff member on his page;
+             - placement marks levels placed and moves him to his gap; mastery needs 90% at speed on two different days; a skill is mastered
+               when all its levels are; every answer is an evidence row (phase game);
+             - a Kindergarten or Grade 1 boy is refused.
+   page(pg):  a made-up boy opens The Sky Bridges, sees the story, finds his bridge, plays a round with the pad (stones are laid), sees the
+             round's end with the server's money, and closes it; no page errors. Returns { fails, oks }. */
+const R = require('path').join(__dirname, '..', '..', 'server') + '/';
+const { createRuntime } = require(R + 'runtime.js'), vm = require('vm');
+
+/* the page's own help text, run in node: every "a + b = c" (and +, −, ×, half of, double) in a How to do it box or a picture of why must be
+   true for EVERY item of its level, and the steps must end on the right answer */
+function tipsTrue() {
+  const fs = require('fs'), path = require('path'), out = [];
+  const src = fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'GameSkyUI.html'), 'utf8');
+  const block = src.slice(src.indexOf('  var OPW ='), src.indexOf('  function example('));
+  const ctx = {}; vm.createContext(ctx); vm.runInContext(block + '\nthis.TIPS = TIPS; this.why = why; this.calc = calc;', ctx);
+  const store = { books: {}, props: {} }, rt = createRuntime({ store });
+  const L = JSON.parse(vm.runInContext('JSON.stringify(GC_GAMES.sky.levels.map(function (l) { return { id: l.id, op: l.op, items: l.items() }; }))', rt.ctx));
+  const re = /(\d+)\s*([+−×÷])\s*(\d+)\s*=\s*(\d+)/g, ops = { '+': (a, b) => a + b, '−': (a, b) => a - b, '×': (a, b) => a * b, '÷': (a, b) => a / b };
+  const noEnd = { A1: 1, S1: 1, M1: 1, D1: 1, D2: 1, A3: 1 };
+  L.forEach(lv => lv.items.forEach(d => {
+    const want = vm.runInContext('calc(' + JSON.stringify(lv.op) + ',' + d[0] + ',' + d[1] + ')', ctx);
+    const tip = (ctx.TIPS[lv.id] || ctx.TIPS.A6)(d[0], d[1]).join(' '), pic = ctx.why({ lv: lv.id, d: d, op: lv.op }).replace(/<[^>]+>/g, ' ');
+    [tip, pic].forEach(t => { let m; re.lastIndex = 0; while ((m = re.exec(t))) { if (ops[m[2]](+m[1], +m[3]) !== +m[4]) out.push('untrue help for ' + lv.id + ' ' + JSON.stringify(d) + ': "' + m[0] + '"'); }
+      t.replace(/[Hh]alf of (\d+) is (\d+)/g, (x, a, b) => { if (+a / 2 !== +b) out.push('untrue help for ' + lv.id + ' ' + JSON.stringify(d) + ': "' + x + '"'); });
+      t.replace(/Double (\d+): (\d+)/g, (x, a, b) => { if (+a * 2 !== +b) out.push('untrue help for ' + lv.id + ' ' + JSON.stringify(d) + ': "' + x + '"'); });
+      if (/\b1 rows\b/.test(t)) out.push('"1 rows" in the help for ' + lv.id); });
+    const nums = tip.match(/\d+/g) || []; if (!noEnd[lv.id] && +nums[nums.length - 1] !== want) out.push('the help for ' + lv.id + ' ' + JSON.stringify(d) + ' does not end on the answer ' + want + ': "' + tip + '"');
+  }));
+  return out.slice(0, 8).map(m => 'games (help text): ' + m);
+}
+
+function server() {
+  const fails = [], oks = [], f = m => fails.push('games (server): ' + m), BOOK = 'SELFTEST_GC1';
+  const store = { books: {}, props: { SCHOOL_STAGING_DATABASE_ID: BOOK } };
+  const rt = createRuntime({ store });
+  if (rt.loadErrors.length) return { fails: rt.loadErrors.map(e => 'server file failed to load: ' + e), oks: [] };
+  const ev = s => JSON.parse(vm.runInContext('JSON.stringify(' + s + ')', rt.ctx));
+  const res = (fn, ...a) => { try { return rt.call(fn, a); } catch (e) { return { error: String(e && e.message || e) }; } };
+  const TABLES = ev('TABLES'), bk = store.books[BOOK] = { tabs: {}, order: [] };
+  TABLES.forEach(n => { bk.tabs['TL ' + n] = { rows: [['Record ID', 'Record JSON', 'Updated at (UTC)', 'Updated by']] }; bk.order.push('TL ' + n); });
+  res('msBootstrap');
+  const H = (s, c) => vm.runInContext('msHash_(' + JSON.stringify(s) + ',' + JSON.stringify(c) + ')', rt.ctx);
+  const boys = [['TESTGC01', 'Made-up Boy A', '7511', 'grade 4'], ['TESTGC02', 'Made-up Boy B', '7512', 'grade 1']];
+  const roster = bk.tabs.MS_Roster.rows; boys.forEach((b, i) => { const row = roster[0].map(() => ''); row[0] = b[0]; row[1] = b[1]; row[5] = 'gcsalt' + i; row[6] = H('gcsalt' + i, b[2]); row[7] = true; row[8] = b[3]; roster.push(row); });
+  vm.runInContext("CacheService.getScriptCache().put('ms_tok_gc-staff', JSON.stringify({role:'staff',sid:null,pid:null,staff:null,who:{id:'GCT',name:'Made-up Rebbe',role:'head'}}), 600)", rt.ctx);
+  const A = res('msSignInFast', '7511'), B = res('msSignInFast', '7512');
+  if (!A || !A.token || !B || !B.token) return { fails: fails.concat('games (server): the made-up boys could not sign in'), oks };
+  const SID = 'TESTGC01', setDay = d => vm.runInContext('gcDay_ = function () { return ' + JSON.stringify(d) + '; }', rt.ctx);
+  const gcCents = () => ev("moneyRowsFor_('" + SID + "')").filter(r => /^gc:/.test(r.key)).reduce((a, r) => a + r.cents, 0);
+  setDay('2026-12-03');
+
+  /* 0. the rules are the HoS's */
+  const rules = ev('[MONEY.RULES.gameRight.cents, MONEY.RULES.gameStreak.cents, MONEY.RULES.gameBest.cents, GC.CAP_CENTS, GC.FAST_MS]');
+  if (JSON.stringify(rules) !== JSON.stringify([10, 100, 300, 2500, 400])) f('the game money must be 10c / $1 per 10 in a row / $3 best / $25 a day / 0.4 s (HoS 2026-12-02), got ' + JSON.stringify(rules));
+
+  /* 1. every item has one right answer, and only items of a level are accepted */
+  const check = ev(`(function(){ var G = GC_GAMES.sky, bad = [], n = 0;
+    G.levels.forEach(function (lv) { lv.items().forEach(function (d) { n++; var a = gcRight_(G, lv.id, d), op = lv.op, x = d[0], y = d[1];
+      var want = op === '+' ? x + y : op === '+?' ? y - x : op === '-' ? x - y : op === '×' ? x * y : x / y;
+      if (a !== String(want) || !(Number(a) >= 0) || Math.floor(Number(a)) !== Number(a)) bad.push(lv.id + ' ' + JSON.stringify(d) + ' -> ' + a); }); });
+    return { n: n, bad: bad.slice(0, 5), foreign: gcRight_(G, 'M7', [6, 8]), none: gcRight_(G, 'ZZ', [1, 1]) }; })()`);
+  if (check.bad.length) f('wrong or non-whole answers: ' + check.bad.join('; '));
+  if (check.foreign !== null || check.none !== null) f('an item not in its level (or a made-up level) must be refused');
+  if (check.n < 700) f('The Sky Bridges should have every fact family (got ' + check.n + ' items)');
+
+  /* 2. K-1 refused; a Grade 4 boy starts at the first bridge, not placed */
+  const k1 = res('gcMine', B.token, 'TESTGC02', 'sky'); if (!k1 || k1.ok !== false || k1.why !== 'k1') f('a Grade 1 boy must be refused (got ' + JSON.stringify(k1).slice(0, 120) + ')');
+  const m0 = res('gcMine', A.token, SID, 'sky');
+  if (!m0 || !m0.ok || m0.cur !== 'A1' || m0.placed || m0.levels.length !== 20 || m0.target !== 3000) f('a new Grade 4 boy: cur A1, not placed, 20 bridges, 3 s target (got ' + JSON.stringify(m0 && { cur: m0.cur, placed: m0.placed, n: m0.levels && m0.levels.length, t: m0.target, e: m0.error }) + ')');
+  const other = res('gcMine', A.token, 'TESTGC02', 'sky'); if (!other || !other.error) f('a boy may not read another boy\'s game');
+
+  /* the made-up clock: each round starts with a server round id, then 10 minutes pass before it is saved */
+  let NOW = Date.parse('2026-12-03T15:00:00Z'); vm.runInContext('gcNow_ = function () { return ' + 'globalThis.__gcNow; };', rt.ctx);
+  const tick = ms => { NOW += ms; vm.runInContext('globalThis.__gcNow = ' + NOW, rt.ctx); }; tick(0);
+  const start = (tk) => { const r = res('gcStart', tk || A.token, SID, 'sky'); tick(600000); return r && r.id; };
+  /* 3. placement: A1..A6 fast and right, S1 missed -> placed A1..A6, cur S1, no money */
+  const items = id => m0.levels.find(l => l.id === id).items, rightOf = (id, d) => ev('gcRight_(GC_GAMES.sky,' + JSON.stringify(id) + ',' + JSON.stringify(d) + ')');
+  const ans = (id, d, ms, wrong) => ({ lv: id, d, g: wrong ? '999' : rightOf(id, d), ms });
+  const place = [];
+  ['A1', 'A2', 'A3', 'A4', 'A5', 'A6'].forEach(id => { place.push(ans(id, items(id)[1], 1500), ans(id, items(id)[2], 1800)); });
+  place.push(ans('S1', items('S1')[5], 1500, true), ans('S1', items('S1')[6], 1500));
+  const p = res('gcSave', A.token, SID, 'sky', { id: start(), mode: 'place', answers: place });
+  if (!p || !p.ok || p.cur !== 'S1' || p.placedNow.length !== 6 || p.cents !== 0 || gcCents() !== 0) f('placement must place A1-A6, move him to S1 and pay nothing (got ' + JSON.stringify(p && { cur: p.cur, placed: p.placedNow, c: p.cents, e: p.error, w: p.why }) + ')');
+  if (p && (p.masteredSkills || []).length) f('placement alone must never master a lesson (got ' + JSON.stringify(p.masteredSkills) + ')');
+  const A3 = items('A3'); if (!A3.every(d => rightOf('A3', d) === String(10 - d[0]))) f('Make 10 must be a missing number (7 + ? = 10), never always 10');
+
+  /* 4. a round on S1: 20 right at 1.5 s = 20 x 10c + 2 x $1 = $4.00; qualified (day 1), not yet mastered */
+  const round = (id, n, ms, mode, rid) => { const L = items(id), a = []; for (let i = 0; i < n; i++) a.push(ans(id, L[i % L.length], typeof ms === 'function' ? ms(i) : ms)); return { id: rid || start(), mode: mode || 'play', lv: id, answers: a }; };
+  const R1 = round('S1', 20, 1500), r1 = res('gcSave', A.token, SID, 'sky', R1);
+  if (!r1 || !r1.ok || r1.cents !== 400) f('20 right answers must pay exactly $4.00 (20 x 10c + 2 x $1), got ' + JSON.stringify(r1 && (r1.cents != null ? r1.cents : r1.error || r1.why)));
+  if (!r1 || !r1.qualified || (r1.mastered || []).length || r1.cur !== 'S1') f('one good day qualifies but does not master (got ' + JSON.stringify(r1 && { q: r1.qualified, m: r1.mastered, cur: r1.cur }) + ')');
+  if (r1 && r1.newBest) f('the first good round sets his best but is not a "beat your best"');
+
+  /* 5. a resent or invented round pays nothing; answers longer than the real time are refused; wrong answers, too-fast taps, low levels and staff pay nothing */
+  const before = gcCents();
+  const again = res('gcSave', A.token, SID, 'sky', R1); if (!again || !again.again || again.cents !== 0 || gcCents() !== before) f('a resent round (same id, a lost reply) is answered as already saved and pays nothing');
+  const made = res('gcSave', A.token, SID, 'sky', Object.assign({}, R1, { id: 'madeup1234' })); if (!made || made.ok !== false || gcCents() !== before) f('a round id the server did not give must be refused');
+  const quick = res('gcSave', A.token, SID, 'sky', round('S1', 20, 40000)); if (!quick || quick.ok !== false || quick.why !== 'time') f('answer times longer than the real time must be refused (got ' + JSON.stringify(quick && (quick.why || quick.cents)) + ')');
+  const id0 = res('gcStart', A.token, SID, 'sky').id; tick(3000); const bot = res('gcSave', A.token, SID, 'sky', round('S1', 20, 450, 'play', id0)); if (!bot || bot.ok !== false || bot.why !== 'time') f('a round saved faster than a boy can answer must be refused (got ' + JSON.stringify(bot && (bot.why || bot.cents)) + ')');
+  const help = round('S1', 12, 1500); help.answers.forEach(a => { a.h = 1; }); const rh = res('gcSave', A.token, SID, 'sky', help); if (!rh || rh.cents !== 0 || rh.qualified) f('answers after How to do it pay nothing and do not count as a strong round (got ' + JSON.stringify(rh && { c: rh.cents, q: rh.qualified }) + ')');
+  const look = res('gcStart', 'gc-staff', SID, 'sky'), open0 = Object.keys(ev("gcState_('" + SID + "','sky').open || {}")); if (!look || !look.ok || open0.indexOf(look.id) >= 0) f('a staff member\'s round start saves nothing in the boy\'s state');
+  const wr = round('S1', 12, 1500); wr.answers.forEach(a => { a.g = String(Number(a.g) + 1); });
+  const r2 = res('gcSave', A.token, SID, 'sky', wr); if (!r2 || r2.cents !== 0) f('wrong answers must pay nothing (got ' + JSON.stringify(r2 && r2.cents) + ')');
+  const miss = ev("gcState_('" + SID + "','sky').lv.S1.miss"); if (!Array.isArray(miss) || !miss.length) f('the facts he missed must be kept for later rounds');
+  const r3 = res('gcSave', A.token, SID, 'sky', round('S1', 20, 200)); if (!r3 || r3.cents !== 0) f('answers under 0.4 s must pay nothing, streaks included (got ' + JSON.stringify(r3 && r3.cents) + ')');
+  const r4 = res('gcSave', A.token, SID, 'sky', round('A1', 12, 1500)); if (!r4 || r4.cents !== 0) f('a level far below his own must pay nothing (got ' + JSON.stringify(r4 && r4.cents) + ')');
+  const sid0 = start(); const r5 = res('gcSave', 'gc-staff', SID, 'sky', round('S1', 12, 1500, 'play', sid0)); if (!r5 || r5.cents !== 0 || !r5.look) f('a staff member on his page changes nothing (got ' + JSON.stringify(r5 && (r5.cents != null ? r5.cents : r5.error)) + ')');
+  const fake = res('gcSave', A.token, SID, 'sky', { id: start(), mode: 'play', lv: 'S1', answers: [{ lv: 'S1', d: [3, 9], g: '-6', ms: 1500 }, { lv: 'S1', d: [99, 1], g: '98', ms: 1500 }] });
+  if (!fake || fake.cents !== 0 || fake.bad !== 2) f('made-up items must be refused and pay nothing (got ' + JSON.stringify(fake && { c: fake.cents, bad: fake.bad }) + ')');
+
+  /* 6. day 2: a faster good round on S1 masters it and pays the best (5% faster); S1 and S2 mastered with A1-A6 only placed = no lesson mastered yet */
+  setDay('2026-12-04');
+  const r6 = res('gcSave', A.token, SID, 'sky', round('S1', 20, 1200));
+  if (!r6 || !(r6.mastered || []).includes('S1') || r6.cur !== 'S2') f('a second good day must master S1 and move him to S2 (got ' + JSON.stringify(r6 && { m: r6.mastered, cur: r6.cur, e: r6.error, w: r6.why }) + ')');
+  if (!r6 || !r6.newBest || !r6.paid.some(x => x.cents === 300)) f('a round 5% faster than his best must pay $3');
+  const r6b = res('gcSave', A.token, SID, 'sky', round('S1', 20, 900)); if (r6b && r6b.paid && r6b.paid.some(x => x.cents === 300)) f('the best pays once a day per level');
+  setDay('2026-12-05'); res('gcSave', A.token, SID, 'sky', round('S2', 20, 1500));
+  setDay('2026-12-06'); const r7 = res('gcSave', A.token, SID, 'sky', round('S2', 20, 1500));
+  if (!r7 || r7.cur !== 'M1') f('S2 mastered must move him to M1 (got ' + JSON.stringify(r7 && r7.cur) + ')');
+  if (r7 && (r7.masteredSkills || []).includes('MATH.OPS.L03.03')) f('placed bridges (A1-A6) must not master the lesson before the chapter test');
+  /* 7. chapter tests: the Meadow Valley test (two chapters behind) can be won but pays nothing; winning it masters the placed bridges and the lesson;
+        the River Gorge test (one behind) pays once a day */
+  const c1 = []; ['A1', 'A2', 'A3', 'A4', 'A5', 'A6'].forEach(id => { for (let i = 0; i < 3; i++) c1.push(ans(id, items(id)[i + 3], 1500)); });
+  const b1 = res('gcSave', A.token, SID, 'sky', { id: start(), mode: 'boss', lv: 'c1', answers: c1 });
+  if (!b1 || b1.bossWon !== 'c1' || b1.cents !== 0) f('the Meadow Valley test two chapters back can be won but pays nothing (got ' + JSON.stringify(b1 && { w: b1.bossWon, c: b1.cents, e: b1.error, why: b1.why }) + ')');
+  if (!b1 || (b1.masteredSkills || []).includes('MATH.OPS.L03.03')) f('a chapter test is ONE strong day for placed bridges: it must not master the lesson on its own (two-day rule)');
+  setDay('2026-12-08');
+  const c1b = []; ['A1', 'A2', 'A3', 'A4', 'A5', 'A6'].forEach(id => { for (let i = 0; i < 3; i++) c1b.push(ans(id, items(id)[i + 6], 1500)); });
+  const b1b = res('gcSave', A.token, SID, 'sky', { id: start(), mode: 'boss', lv: 'c1', answers: c1b });
+  if (!b1b || !(b1b.masteredSkills || []).includes('MATH.OPS.L03.03') || b1b.cents !== 0) f('a second strong day (the test again, another day) masters the placed bridges and MATH.OPS.L03.03, and a won test never pays again (got ' + JSON.stringify(b1b && { s: b1b.masteredSkills, c: b1b.cents }) + ')');
+  setDay('2026-12-06');
+  const c2 = () => { const a = []; ['S1', 'S2'].forEach(id => { for (let i = 0; i < 7; i++) a.push(ans(id, items(id)[i + 1], 1500)); }); return a; };
+  const b2 = res('gcSave', A.token, SID, 'sky', { id: start(), mode: 'boss', lv: 'c2', answers: c2() }), b3 = res('gcSave', A.token, SID, 'sky', { id: start(), mode: 'boss', lv: 'c2', answers: c2() });
+  if (!b2 || !(b2.cents > 0) || !b3 || b3.cents !== 0) f('a chapter test one chapter back pays once a day (got ' + JSON.stringify([b2 && b2.cents, b3 && b3.cents]) + ')');
+  const b4 = res('gcSave', A.token, SID, 'sky', { id: start(), mode: 'boss', lv: 'c2', answers: [ans('M1', items('M1')[3], 1500)].concat(c2()) });
+  if (!b4 || b4.bad !== 1) f('a chapter test counts only that chapter\'s facts');
+  const b5 = res('gcSave', A.token, SID, 'sky', { id: start(), mode: 'boss', lv: 'c4', answers: c2() }); if (!b5 || b5.bossWon || b5.cents) f('an unfinished chapter\'s test can be neither won nor paid');
+
+  /* 8. the $25 cap: many rounds in one day never pass it */
+  setDay('2026-12-07');
+  for (let i = 0; i < 16; i++) res('gcSave', A.token, SID, 'sky', round('M1', 40, 1500));
+  const day7 = ev("gcTodayCents_('" + SID + "','2026-12-07')"); if (day7 !== 2500) f('a day of games must stop at exactly $25.00 (got ' + day7 + ' cents)');
+
+  /* 9. evidence rows under the skill, phase game */
+  const evRows = bk.tabs.MS_Evidence ? bk.tabs.MS_Evidence.rows.filter(r => r[1] === SID && r[3] === 'game') : [];
+  if (evRows.length < 100 || !evRows.some(r => r[2] === 'MATH.OPS.L03.03')) f('every answer must be an evidence row under its skill, phase game (got ' + evRows.length + ')');
+
+  /* 10. every How to do it box and every picture of why says only true things, and the steps end on the answer */
+  tipsTrue().forEach(f);
+
+  if (!fails.length) oks.push('games (server): The Sky Bridges pays exactly the HoS rules, stops at $25, refuses resent, invented and too-long rounds, places without mastering, masters on two days or a chapter test, pays chapter tests once a day near his level; every tip and picture is true');
+  return { fails, oks };
+}
+
+
+/* the page: The Sky Bridges as a made-up boy, at Chromebook and phone size. The server is faked from the REAL server's view of a new boy. */
+function freshView() {
+  const store = { books: {}, props: {} }, rt = createRuntime({ store });
+  return JSON.parse(vm.runInContext('(function(){ var G = GC_GAMES.sky; G.id = "sky"; var v = gcView_(G, { lv: {}, days: {}, boss: {} }, "TEST-GC9", 4, "2026-12-03"); v.today = { cents: 0, cap: 2500, rounds: 0, ms: 0 }; return JSON.stringify(v); })()', rt.ctx));
+}
+async function page(pg) {
+  const fails = [], oks = [], view = freshView();
+  for (const vp of [{ width: 1366, height: 768 }, { width: 390, height: 844 }]) {
+    await pg.setViewportSize(vp); const at = 'games page ' + vp.width + 'px: ';
+    const r = await pg.evaluate(async (V0) => {
+      const out = { bad: [], saves: [] }, bad = m => out.bad.push(m), sleep = ms => new Promise(x => setTimeout(x, ms)), Q = s => document.querySelector(s);
+      if (!window.TLGAME || !TLGAME.has('sky')) { bad('GameCoreUI.html / GameSkyUI.html did not load (TLGAME or the sky game missing)'); return out; }
+      const KEEP = { st: A.st, view: A.view, res: A.res, tok: SRV.token, run: window.google.script.run };
+      const V = JSON.parse(JSON.stringify(V0)), orig = KEEP.run;
+      const setState = (id, s) => { V.levels.forEach(l => { if (l.id === id) l.state = s; }); };
+      const chain = (okf, nof) => new Proxy({}, { get(_, k) { if (k === 'withSuccessHandler') return f => chain(f, nof); if (k === 'withFailureHandler') return f => chain(okf, f); if (k === 'withUserObject') return () => chain(okf, nof);
+        return (...a) => setTimeout(() => {
+          if (k === 'gcMine') return okf && okf(JSON.parse(JSON.stringify(V)));
+          if (k === 'gcStart') return okf && okf({ ok: true, id: 'rtest' + Math.random().toString(36).slice(2, 10) });
+          if (k === 'gcSave') { const R = a[3]; out.saves.push(R);
+            if (R.mode === 'place') { setState('A1', 'placed'); V.cur = 'A2'; V.placed = true; return okf && okf({ ok: true, paid: [], cents: 0, placedNow: ['A1'], cur: 'A2', levels: V.levels, today: V.today, boss: {}, masteredSkills: [] }); }
+            const right = R.answers.filter(x => x.g === String(x.d[0] + x.d[1])).length; V.today.cents += right * 10;
+            return okf && okf({ ok: true, paid: [{ why: 'right answer', cents: right * 10 }], cents: right * 10, qualified: true, newBest: false, best: 1500, mastered: [], cur: 'A2', levels: V.levels, today: V.today, boss: {}, masteredSkills: [], balance: 20 });
+          }
+          return orig.withSuccessHandler(okf).withFailureHandler(nof)[k](...a); }, 20); } });
+      window.google.script.run = chain(null, null);
+      const tap = sel => { const b = Q('#tlg ' + sel); if (!b) return false; b.click(); return true; };
+      const typeAns = s => { for (const ch of String(s)) tap('[data-tlg="k"][data-k="' + ch + '"]'); tap('[data-tlg="k"][data-k="ok"]'); };
+      const golds = () => document.querySelectorAll('#tlg .tlk-main').length;
+      const fits = (sel, what) => { const e = Q(sel); if (!e) return bad(what + ' is missing'); const b = e.getBoundingClientRect(); if (b.left < -1 || b.right > innerWidth + 1 || b.top < -1 || b.bottom > innerHeight + 1) bad(what + ' does not fit the screen (' + Math.round(b.left) + ',' + Math.round(b.top) + ',' + Math.round(b.right) + ',' + Math.round(b.bottom) + ')'); };
+      const waitFor = async (fn, ms) => { const t = Date.now(); while (Date.now() - t < (ms || 4000)) { if (fn()) return true; await sleep(40); } return false; };
+      try {
+        SRV.token = 't'; A.st = loadStudent({ id: 'TEST-GC9', name: 'Made-up Boy' }); A.st.grade = 4; A.st.skills = {}; A.st.balance = 12; A.view = 'hub';
+        /* 1. open: the story, one gold button */
+        if (!TLGAME.open('sky', { from: 'test' })) bad('TLGAME.open must open The Sky Bridges for a Grade 4 boy');
+        if (!(await waitFor(() => Q('#tlg .tlg-panel h2') && /Sky Bridges/.test(Q('#tlg .tlg-panel').innerText) && Q('#tlg [data-tlg="go"]')))) bad('the story opening did not show');
+        if (golds() !== 1) bad('the opening has exactly one gold button (got ' + golds() + ')');
+        if (!Q('#tlg canvas')) bad('the 3D world (a canvas) is missing');
+        /* 2. placement: A1 right twice, then A2 wrong -> his trail starts at A2 */
+        tap('[data-tlg="go"]'); await waitFor(() => TLGAME.state() && TLGAME.state().round);
+        for (let i = 0; i < 4; i++) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && TLGAME.state().screen === 'play'); const R = TLGAME.state().round; if (!R) break; await sleep(480); typeAns(R.item.lv === 'A1' ? R.item.a : (Number(R.item.a) + 1)); await sleep(R.item.lv === 'A1' ? 400 : 2400); }
+        if (!(await waitFor(() => Q('#tlg [data-tlg="play"]'), 6000))) bad('after placement the trail map with its Build button must show');
+        const pl = out.saves.find(x => x.mode === 'place'); if (!pl || pl.answers.length !== 4) bad('placement must save its 4 answers (got ' + JSON.stringify(pl && pl.answers.length) + ')');
+        if (!/Doubles/.test((Q('#tlg [data-tlg="play"]') || {}).textContent || '')) bad('the map must offer the next bridge, Doubles');
+        if (golds() !== 1) bad('the trail map has exactly one gold button (got ' + golds() + ')');
+        /* 3. a round: one miss (picture of why), How to do it, then 20 stones */
+        tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+        fits('#tlg .tlg-pad', 'the number pad'); fits('#tlg .tlg-card', 'the question card');
+        if (golds() !== 1) bad('the play screen has exactly one gold button, Check (got ' + golds() + ')');
+        if (document.documentElement.scrollWidth > innerWidth + 1) bad('the game makes the page scroll sideways');
+        tap('[data-tlg="how"]'); await waitFor(() => Q('#tlg .tlg-steps'));
+        const steps = document.querySelectorAll('#tlg .tlg-steps li').length; if (steps < 2 || !Q('#tlg .tlg-ex')) bad('How to do it must give 2-3 steps and a worked example (got ' + steps + ' steps)');
+        tap('[data-tlg="unhow"]'); await waitFor(() => TLGAME.state().screen === 'play' && Q('#tlg .tlg-pad'));
+        let R = TLGAME.state().round; typeAns(Number(R.item.a) + 1);
+        if (!(await waitFor(() => Q('#tlg .tlg-why svg, #tlg .tlg-why div'), 1500))) bad('a miss must show the right answer and a picture of why');
+        else { const big = (Q('#tlg #tlg-in') || {}).textContent, typed = (Q('#tlg .tlg-typed s') || {}).textContent; if (big !== String(R.item.a) || !typed) bad('a miss shows the RIGHT answer big and his answer small and crossed out (big "' + big + '", typed "' + typed + '")'); }
+        await sleep(2400);
+        let guard = 0; while (TLGAME.state() && TLGAME.state().round && guard++ < 60) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); R = TLGAME.state().round; if (!R) break; typeAns(R.item.a); await sleep(330); }
+        if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000))) bad('the round must end with its end card after 20 stones');
+        const play = out.saves.find(x => x.mode === 'play');
+        if (!play || play.answers.filter(a => a.g === String(a.d[0] + a.d[1])).length !== 20) bad('the round must send 20 right answers to the server (got ' + JSON.stringify(play && play.answers.length) + ')');
+        if (play && !play.answers.some(a => a.h)) bad('an answer after How to do it is marked as helped');
+        const end = (Q('#tlg .tlg-panel') || {}).innerText || ''; out.end = end.replace(/\s+/g, ' ').slice(0, 200);
+        if (!/\$2\.00/.test(end) || !/★/.test(end)) bad('the end card shows the stars and the server\'s money ($2.00) (got "' + out.end + '")');
+        if (golds() !== 1) bad('the end card has exactly one gold button (got ' + golds() + ')');
+        tap('[data-tlg="close"]'); await sleep(100); if (Q('#tlg')) bad('Close must close the game');
+        /* 4. the door at the end of a math lesson, and none for a K-1 boy */
+        const app = Q('#app'); const foot = document.createElement('footer'); foot.className = 'ob-foot'; app.appendChild(foot);
+        A.res = { id: 'MATH.OPS.L03.03', outcome: 'mastered' }; A.view = 'result'; await sleep(900);
+        if (!foot.querySelector('[data-tlgdoor="sky"].tlk-quiet')) bad('a finished math facts lesson must offer the quiet "Practice game: The Sky Bridges" button');
+        foot.remove(); A.view = 'hub'; A.res = null;
+        A.st.grade = 1; if (TLGAME.open('sky')) { bad('a Grade 1 boy must not get The Sky Bridges'); TLGAME.close(); }
+      } catch (e) { bad('crashed: ' + String(e && e.stack || e).slice(0, 300)); }
+      finally { try { TLGAME.close(); } catch (e) {} A.st = KEEP.st; A.view = KEEP.view; A.res = KEEP.res; SRV.token = KEEP.tok; window.google.script.run = KEEP.run; try { render(); } catch (e) {} }
+      return out;
+    }, view);
+    r.bad.forEach(m => fails.push(at + m));
+  }
+  if (!fails.length) oks.push('games page: The Sky Bridges opens with its story, places him, plays a round (miss picture, How to do it, 20 stones), shows the server\'s money, the lesson door, no K-1 (1366 and 390 px)');
+  return { fails, oks };
+}
+
+module.exports = { server, page };
