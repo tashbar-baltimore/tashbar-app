@@ -73,9 +73,9 @@ module.exports.page = async function (pg, map) {
       await until(() => calls('arMyStats').length && calls('arCfList').length && /42 Arena points/.test(pageOf('arena').textContent));
       screen('arena', 'arena home', false); o.home = /42 Arena points/.test(pageOf('arena').textContent) && /Talmid|Chaver|Bar Plugta/.test(pageOf('arena').textContent) && calls('arMyStats')[0].length === 1;
       click('arena', '[data-cy="av"]'); await sleep(30); o.av = localStorage.getItem('arAv') === window.SHC.arena.av && window.SHC.arena.av !== (keep.av || '🦁');
-      if (window.tlChm) { click('arena', '[data-cy="syopen"]'); await sleep(30); o.siyum = /Sefer Bereishis/.test(pageOf('arena').textContent); }
+      if (window.TLPAR) { click('arena', '[data-cy="syopen"]'); await sleep(30); o.siyum = /Sefer Bereishis/.test(pageOf('arena').textContent); }
       /* a live duel */
-      click('arena', '[data-cy="new"]'); await sleep(40); screen('arena', 'arena subjects', true); o.par = !window.tlChm || !!pageOf('arena').querySelector('[data-cy="subj"][data-k="PAR"]');
+      click('arena', '[data-cy="new"]'); await sleep(40); screen('arena', 'arena subjects', true); o.par = !window.TLPAR || !!pageOf('arena').querySelector('[data-cy="subj"][data-k="PAR"]');
       click('arena', '[data-cy="subj"][data-k="READ"]'); await sleep(40); screen('arena', 'arena topics', true);
       const inp = pageOf('arena').querySelector('.cy-srch'); if (inp) { inp.value = 'zzzzqqq'; inp.dispatchEvent(new Event('input', { bubbles: true })); o.search = /No topics match/.test(pageOf('arena').textContent); inp.value = ''; inp.dispatchEvent(new Event('input', { bubbles: true })); }
       click('arena', '[data-cy="topic"]'); await until(() => window.SHC.arena.v === 'wait');
