@@ -239,9 +239,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   });
 
   /* ---------- .04 Cite it (W.7.8): write a source entry the standard way: a book (author, last name first; title; publisher, year) and a
-     web page (author; "page title" in quotation marks; site name, date); the mistakes: missing a part, out of order. Proven order: review (a
-     signal phrase gives full credit, WRIT.RES.L07.03), I do (Benny's book entry part by part; Eli's web page entry; who's right about Yoni's
-     backward name; teach it back), we do (Akiva's book entry, written with the parts showing), you do (Akiva's source list: a backward name, a
+     web page (author; "page title" in quotation marks; site name, date); the mistakes: missing a part, out of order. Proven order: review (he writes a
+     sentence with full credit, WRIT.RES.L07.03), I do (Benny's book entry part by part; Eli's web page entry; who's right about Yoni's
+     backward name; teach it back), we do (Akiva's book entry built from pieces, some with the wrong mark, the parts named), you do (Akiva's source list: a backward name, a
      missing year and a missing site name to fix: the big moment). ---------- */
   L('WRIT.RES.L08.04', {
     band: 'M68', style: 'levels', flow: 'explicit', pic: '📚',
@@ -274,29 +274,26 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           how: ['Check each part: author, title, site name, date.', 'Then say which part to add. Like this: “Add the year after Harbor Press.”'] } }
     ],
     play: [
-      { review: true, type: 'cloze',
+      { review: true, type: 'write',
         m: pic('core-t-cover-m68', 1100, 825, 'A study desk at early morning: an open book, a notebook and pen, a brass lamp and a stack of hardcover books', 'Benny’s report'),
-        q: 'Benny credits his book in the honey report. Give it full credit, not vague credit.', t: '___ explains that bees dry the nectar.',
-        o: ['In his book The Busy Hive, Samuel Hirsch', 'A book about bees', 'Someone online'], a: 'In his book The Busy Hive, Samuel Hirsch',
-        say: 'Pick the signal phrase that gives full credit.',
-        how: ['Full credit names the title or the author.', '“A book” or “someone” is vague credit.'] },
-      { type: 'write',
+        q: 'Benny used The Busy Hive, a book by Samuel Hirsch. It says bees dry the nectar. Write Benny’s sentence with full credit.',
+        what: 'sentence', plan: ['Name the book: The Busy Hive.', 'Name the author and a verb, like explains.', 'Give the fact.'],
+        keys: [{ w: ['busy hive'], neg: false, tip: 'Name the book: The Busy Hive.' },
+          { w: ['hirsch'], neg: false, tip: 'Name the author: Samuel Hirsch.' },
+          { w: ['explains', 'explained', 'says', 'said', 'writes', 'wrote', 'tells', 'told', 'reports', 'notes', 'shows', 'teaches', 'describes', 'points out', 'according to', 'states'], neg: false, tip: 'Add a verb after his name, like explains.' },
+          { w: ['dry', 'dries', 'dried', 'drying'], tip: 'Give the fact: bees dry the nectar.' }],
+        traps: [{ w: ['a book says', 'a book about bees', 'the book says', 'someone', 'people say', 'online', 'the article', 'a website', 'experts say'], tip: 'That is vague credit. Name the book and its author.' },
+          { w: ['benny used', 'it says bees', 'it says that bees'], tip: 'Those are the task’s words. Write Benny’s sentence: book, author, verb, fact.' },
+          { w: ['bees do not dry', 'bees don’t dry', 'wet the nectar', 'make it wet'], tip: 'Read the fact again: bees dry the nectar.' }],
+        caps: true, min: 8, max: 25, model: 'In his book The Busy Hive, Samuel Hirsch explains that bees dry the nectar.',
+        say: 'Write the sentence with full credit: book, author, fact.',
+        how: ['Full credit names the book and the author.', 'Like this: “In his book Shuls of Old Baltimore, Mordechai Azoulay explains that the shul is old.”'] },
+      { type: 'tiles',
         m: pic('freight-train-cars', 1100, 417, 'A long freight train: yellow engines pulling a long line of cars on the track', 'Akiva’s report: trains'),
-        q: 'Akiva used a book for his steam train report. Write its source entry.', what: 'source entry', sentence: false,
-        p: ['The book is called Rails of Baltimore.', 'Ezra Navon wrote it.', 'Patapsco Press put it out in 2016.'],
-        plan: ['Author: last name, a comma, first name.', 'Title.', 'Publisher, a comma, then the year.'],
-        keys: [{ w: ['navon'], neg: false, tip: 'Start with the author: last name, a comma, then the first name.' },
-          { w: ['ezra'], neg: false, tip: 'Add the first name after the comma: Navon, Ezra.' },
-          { w: ['rails of baltimore'], neg: false, tip: 'Next comes the title: Rails of Baltimore.' },
-          { w: ['patapsco press'], neg: false, tip: 'Add the publisher: Patapsco Press.' },
-          { w: ['2016'], neg: false, tip: 'End with the year: 2016.' }],
-        order: [0, 1, 2, 3, 4], orderTip: 'Keep the order: author, title, publisher, year.',
-        traps: [{ w: ['ezra navon'], tip: 'The last name comes first: Navon, Ezra.' },
-          { w: ['ezra rails', 'navon rails', 'baltimore patapsco', 'baltimore 2016', 'navon ezra rails'], tip: 'End each part with its mark: a period after the name and after the title.' },
-          { w: ['title', 'author', 'publisher', 'year'], soft: true, tip: 'Leave out the labels. Write only the parts.' }],
-        caps: false, min: 6, max: 14, model: 'Navon, Ezra. Rails of Baltimore. Patapsco Press, 2016.',
-        say: 'Write the entry for Akiva’s book.',
-        how: ['Author first: last name, a comma, first name.', 'Then the title. Then the publisher, a comma and the year.'] },
+        q: 'Akiva’s book: Rails of Baltimore, by Ezra Navon. Patapsco Press put it out in 2016. Build its source entry: author, title, publisher, year.',
+        w: ['Navon,', 'Ezra.', 'Rails of Baltimore.', 'Patapsco Press,', '2016.'], extra: ['Ezra,', 'Navon.', 'Ezra', '2016,', 'Patapsco Press.'],
+        say: 'Build the entry. Some pieces have the wrong mark.',
+        how: ['The author first: the last name with a comma, then the first name.', 'Then the title. Then the publisher with a comma, then the year.'] },
       { type: 'edit',
         story: 'Navon’s book came out in 2016. Kessler’s page is on the Harbor Rail Museum site. The backward name takes two taps: four fixes in all.',
         t: 'Ezra Navon. Rails of Baltimore. Patapsco Press. Kessler, Binyamin. “The Day Tom Thumb Raced.” 3 May 2022.',
