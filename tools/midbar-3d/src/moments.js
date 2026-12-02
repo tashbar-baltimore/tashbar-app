@@ -4,8 +4,8 @@
 // after he goes through), and the FINALES at the end of a world: the Great Gate opens and the freed friend runs out (W1-3), Zeidy's
 // lantern on a rock (W4), the water jars filled at the spring (W5), and the great camp cheering (W6). What an answer MEANS stays in main.js.
 import * as THREE from 'three';
-import { LANE, LANES, lerp, smooth, rnd, tex, T, scene, doorLight, spawn, goldBurst, sandPuff, groundY, faceCam, FX, dropAt, groundRefresh, theme, buildCamp } from './scene.js';
-import { P, R, WT, shake, doorCanvas, cheerSprite } from './play.js';
+import { LANE, LANES, lerp, smooth, rnd, tex, cv, T, scene, doorLight, spawn, goldBurst, sandPuff, groundY, faceCam, FX, dropAt, groundRefresh, theme, buildCamp, buildOasis } from './scene.js';
+import { P, R, WT, shake, doorCanvas, cheerSprite, fitText } from './play.js';
 import { joined } from './art.js';
 import { AU } from './audio.js';
 
@@ -119,6 +119,53 @@ function gateGroup(n, z) {
   const back = new THREE.Mesh(new THREE.PlaneGeometry(DWm + 0.4, B[3] * sc + 0.5), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 1.7, 1.0), fog: false })); back.position.set(0, (B[3] * sc) / 2, -0.6); g.add(back);
   const sb = glowSprite(new THREE.Color(2.2, 1.6, 0.8), 1); sb.position.set(0, 2.5, -1.5); g.add(sb); g.sunb = sb; return g;
 }
+/* ---------------- THE OASIS PALACE (HoS 2026-12-02: "the end of the level gets to this beautiful oasis palace ... a treasure chest in the middle of the palace at the end of all the walls") ----------------
+   Past the last wall: a gateway in the palace's outer wall, a stone courtyard with two long pools and palms, the palace with its columned porch, and in the middle the treasure chest.
+   The letters he freed on this run fly into the chest, one by one. Made in code (stone, tile and gold): no faces, no symbols. */
+function palaceGroup(z) {
+  const g = new THREE.Group(), y0 = groundY(0, z, 0) + dropAt(z); g.position.set(0, y0, z); keep(g);
+  const stone = T.palStone || (T.palStone = new THREE.MeshStandardMaterial({ color: 0xf3dcb0, roughness: 0.85 })), pale = T.palPale || (T.palPale = new THREE.MeshStandardMaterial({ color: 0xfaecd0, roughness: 0.7 })),
+    tile = T.palTile || (T.palTile = new THREE.MeshStandardMaterial({ color: 0x2f9fb0, roughness: 0.4, emissive: 0x06303a })), gold = T.goldMat;
+  const box = (w, h, d, x, y, zz, m) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m || stone); b.position.set(x, y, zz); b.castShadow = b.receiveShadow = true; g.add(b); return b; };
+  const crenel = (w, x, y, zz, d) => { const n = Math.max(2, Math.round(w / 1.2)); for (let k = 0; k < n; k++) box(0.6, 0.6, d || 0.9, x - w / 2 + (k + 0.5) * w / n, y + 0.3, zz); };
+  /* the outer wall and its open gateway (the last wall: no door to pick, it stands open) */
+  const gz = 8;
+  [-1, 1].forEach((sd) => { box(9, 4.2, 1.2, sd * 7.3, 2.1, gz); box(9, 0.35, 1.3, sd * 7.3, 3.4, gz + 0.02, tile); crenel(9, sd * 7.3, 4.2, gz);
+    box(1.5, 6.2, 1.6, sd * 3.1, 3.1, gz); const cap = new THREE.Mesh(new THREE.SphereGeometry(0.55, 14, 10), gold); cap.position.set(sd * 3.1, 6.55, gz); g.add(cap); });
+  box(7.7, 1.0, 1.5, 0, 5.7, gz); box(7.7, 0.3, 1.6, 0, 5.1, gz + 0.02, tile);
+  /* the courtyard: pale stone floor, two long pools, low side walls */
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(20, 22).rotateX(-Math.PI / 2), pale); fl.position.set(0, 0.04, -3); fl.receiveShadow = true; g.add(fl);
+  [-1, 1].forEach((sd) => { const pool = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 13).rotateX(-Math.PI / 2), T.waterMat); pool.position.set(sd * 5.4, 0.09, -2); g.add(pool);
+    box(3.0, 0.25, 13.4, sd * 5.4, 0.1, -2, tile); box(0.8, 2.6, 22, sd * 10.2, 1.3, -3); crenel(22, sd * 10.2, 2.6, -3, 0.9); });
+  /* the palace: two stories, a band of blue tile, a porch of eight columns with gold tops */
+  const pz = -13.5; box(19, 7.5, 5, 0, 3.75, pz - 1.5); box(19.4, 0.5, 5.4, 0, 7.6, pz - 1.5, tile); crenel(19, 0, 7.85, pz + 0.7, 0.8);
+  box(9, 3.2, 4, 0, 9.4, pz - 2); box(9.3, 0.4, 4.3, 0, 11.1, pz - 2, tile); crenel(9, 0, 11.3, pz - 0.2, 0.7);
+  for (let k = 0; k < 8; k++) { const x = -8.05 + k * 2.3, c = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.38, 5.4, 12), pale); c.position.set(x, 2.7, pz + 1.6); c.castShadow = true; g.add(c);
+    const t = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.4, 0.95), gold); t.position.set(x, 5.55, pz + 1.6); g.add(t); }
+  box(19, 0.9, 1.4, 0, 6.2, pz + 1.6); box(19.2, 0.25, 1.5, 0, 5.75, pz + 1.62, tile);
+  const door = box(3.2, 4.2, 0.2, 0, 2.1, pz + 1.0, T.darkWood); door.material = T.darkWood; const dg = box(3.5, 0.3, 0.3, 0, 4.3, pz + 1.05, gold);
+  /* corner towers */
+  [-1, 1].forEach((sd) => { box(3.2, 11, 3.2, sd * 11.2, 5.5, pz - 1.5); box(3.5, 0.5, 3.5, sd * 11.2, 9.2, pz - 1.5, tile); crenel(3.2, sd * 11.2, 11, pz + 0.1, 0.6); crenel(3.2, sd * 11.2, 11, pz - 3.1, 0.6);
+    [0, 1, 2].forEach((k) => box(0.7, 1.1, 0.15, sd * 11.2, 3 + k * 2.6, pz + 0.12, T.darkWood)); });
+  /* the warm light in the courtyard */
+  const sb = glowSprite(new THREE.Color(2.2, 1.6, 0.8), 6); sb.position.set(0, 3.2, -2); g.add(sb); g.sunb = sb;
+  return g;
+}
+function chestBig(x, y, z) {
+  const g = new THREE.Group(); g.position.set(x, y, z); keep(g);
+  const body = new THREE.Mesh(new THREE.BoxGeometry(2.0, 1.15, 1.35), T.woodMat); body.position.y = 0.6; body.castShadow = true; g.add(body);
+  [-0.7, 0.7].forEach((bx) => { const b = new THREE.Mesh(new THREE.BoxGeometry(0.2, 1.2, 1.42), T.goldMat); b.position.set(bx, 0.6, 0); g.add(b); });
+  const base = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.35, 2.0), T.palTile); base.position.y = -0.1; base.receiveShadow = true; g.add(base);
+  const hinge = new THREE.Group(); hinge.position.set(0, 1.18, -0.675); g.add(hinge);
+  const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.68, 2.0, 16, 1, false, 0, Math.PI).rotateZ(Math.PI / 2).rotateX(-Math.PI / 2), T.woodMat); lid.position.set(0, 0, 0.675); lid.castShadow = true; hinge.add(lid);
+  const lb = new THREE.Mesh(new THREE.BoxGeometry(2.04, 0.14, 1.4), T.goldMat); lb.position.set(0, 0.02, 0.675); hinge.add(lb);
+  const lock = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.36, 0.08), T.goldMat); lock.position.set(0, 0.95, 0.7); g.add(lock);
+  const glow = glowSprite(new THREE.Color(2.4, 1.8, 0.7), 0.1); glow.position.y = 1.5; g.add(glow);
+  g.hinge = hinge; g.glow = glow; return g;
+}
+function letterSprite(h) { const c = cv(256, 256), x = c.getContext('2d'); const gr = x.createRadialGradient(128, 128, 10, 128, 128, 128); gr.addColorStop(0, 'rgba(255,240,190,.95)'); gr.addColorStop(0.6, 'rgba(255,200,90,.55)'); gr.addColorStop(1, 'rgba(255,170,60,0)'); x.fillStyle = gr; x.fillRect(0, 0, 256, 256);
+  fitText(x, h, 128, 132, 200, 170, true, '#5a2c00'); const t = tex(c), s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, fog: false })); s.scale.set(1.3, 1.3, 1); s.tx = t; return s; }
+
 /* kind: 'gate' (W1-3: o.great, o.friend), 'lantern' (W4), 'water' (W5), 'camp' (W6: o.crowd, o.D). hooks: o.say(text key), o.join(), done() */
 export function finaleStart(kind, o, done) {
   const z = P.z - 44, F = { kind, o, done, z, t: 0, ph: 'run', stopZ: z + 6, parts: [] }; M.fin = F; R.fin = F; P.lane = 1;
@@ -134,6 +181,8 @@ export function finaleStart(kind, o, done) {
     F.jars = [0, 1, 2].map((k) => { const j = new THREE.Mesh(jg, jm), x = -1.7 - k * 0.95; j.position.set(x, groundY(x, z, 0), z - 0.4 - k * 0.5); j.castShadow = true; keep(j);
       const wv = new THREE.Mesh(new THREE.CircleGeometry(0.2, 14).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.7, 1.4, 1.9) })); wv.add(glowSprite(new THREE.Color(0.4, 0.9, 1.4), 0.9)); wv.position.set(0, 0.1, 0); wv.visible = false; j.add(wv); return { j, wv, lvl: 0 }; });
     F.spring = new THREE.Vector3(-8.0, groundY(-8, z, 0) + 2.4, z - 2.4); F.stopZ = z + 1.4; }
+  else if (kind === 'palace') { const cz = z - 3; F.g = palaceGroup(cz); buildOasis(cz, o.D); F.chest = chestBig(0, groundY(0, cz - 3, 0) + dropAt(cz - 3) + 0.2, cz - 3); F.stopZ = cz - 0.2;
+    F.lets = (o.letters || []).slice(0, 12).map((h) => { const sp = letterSprite(h); sp.visible = false; keep(sp); return sp; }); }
   else if (kind === 'camp') { buildCamp(z - 6, o.D); R.friends.forEach((f) => { f.m.visible = false; }); const crowd = []; const zs = glowSprite(new THREE.Color(1.6, 1.2, 0.7), 9); zs.position.set(0, groundY(0, z, 0) + 2, z - 2.5); keep(zs);
     const zc = joined('dash-zeidy'); if (zc) { const t = tex(zc); t.repeat.set(0.25, 1); t.offset.x = 0.75; const m = new THREE.Mesh(T.planeGeo, new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.35, side: THREE.DoubleSide })); m.scale.set(2.3, 2.3, 1); m.position.set(0, groundY(0, z - 2, 0) - 0.05, z - 2); keep(m); crowd.push({ m, ph: 0, h: 2.3 }); }
     (o.crowd || []).forEach((id, i) => { const f = cheerSprite(id, o.D); if (!f) return; keep(f); const x = (i % 2 ? 1 : -1) * (1.7 + Math.floor(i / 2) * 1.5); f.position.set(x, groundY(x, z - 1.4, 0), z - 1.4 - Math.floor(i / 2) * 0.6); crowd.push({ m: f, ph: i * 1.3 + 0.7, h: f.scale.y }); });
@@ -149,6 +198,7 @@ function finAct(F) {
   if (F.kind === 'gate') { AU.gateOpen(); R.gold = 0.6; }
   if (F.kind === 'camp') { AU.cheer(); AU.fanfare(); F.o.say('allHome'); }
   if (F.kind === 'lantern') AU.chime();
+  if (F.kind === 'palace') { AU.gateOpen(); R.gold = 0.5; F.o.say('palace'); }
 }
 function finTick(dt) {
   const F = M.fin; F.t += dt; const t = F.t;
@@ -178,6 +228,16 @@ function finTick(dt) {
     if (t > 3.9 && !F.got) { F.got = 1; R.finPose = 'cheer'; R.gold = 0.4; AU.fanfare(); F.o.say('jarsFull'); }
     if (t > 6.0 && F.ph === 'act') { F.ph = 'done'; R.finPose = ''; finish(F); }
   }
+  else if (F.kind === 'palace') {
+    const C = F.chest, open = smooth(0.5, 1.4, t); C.hinge.rotation.x = -open * 1.9; C.glow.scale.setScalar(0.1 + open * 5 + Math.sin(t * 6) * 0.3 * open);
+    const top = C.position.clone().add(new THREE.Vector3(0, 1.3, 0)), n = F.lets.length, gap = n > 8 ? 0.28 : 0.42;
+    F.lets.forEach((sp, k) => { const t0 = 1.3 + k * gap, u = (t - t0) / 1.1; if (u < 0) return; if (u >= 1) { if (sp.visible) { sp.visible = false; goldBurst(top, 0.35); AU.chime(); } return; }
+      sp.visible = true; const a = (k / Math.max(1, n - 1) - 0.5) * 2.6, from = new THREE.Vector3(a * 3.2, P.y + 4.6 + Math.abs(a) * 0.4, P.z - 1.5), e = u * u * (3 - 2 * u);
+      sp.position.lerpVectors(from, top, e); sp.position.y += Math.sin(e * Math.PI) * 1.6; sp.scale.setScalar(1.3 - e * 0.7); });
+    const end = 1.3 + n * gap + 1.2;
+    if (t > end && !F.got) { F.got = 1; R.finPose = 'cheer'; goldBurst(top, 1.4); AU.fanfare(); R.gold = 0.5; F.o.say(n ? 'chestFull' : 'palaceDone'); }
+    if (t > end + 2.4 && F.ph === 'act') { F.ph = 'done'; finish(F); }
+  }
   else if (F.kind === 'camp') {
     F.crowd.forEach((c) => { c.m.position.y = groundY(c.m.position.x, c.m.position.z, R.t) + (R.reduce ? 0 : Math.abs(Math.sin(t * 6 + c.ph)) * 0.3); faceCam(c.m); });
     if (!R.reduce && rnd() < dt * 3) goldBurst(new THREE.Vector3((rnd() - 0.5) * 6, P.y + 2.5 + rnd() * 2, F.z - 1 - rnd() * 3), 0.5);
@@ -185,12 +245,13 @@ function finTick(dt) {
     if (t > 5.0 && F.ph === 'act') { F.ph = 'done'; finish(F); }
   }
 }
-function finish(F) { const d = F.done; F.done = null; R.fin = null; if (F.kind !== 'camp') M.fin = null; if (d) d(); }
+function finish(F) { const d = F.done; F.done = null; R.fin = null; if (F.kind !== 'camp' && F.kind !== 'palace') M.fin = null; if (d) d(); }
 /* the finale's camera: true when it sets want/look (a side view of him and his friend, the lantern, the jars or the crowd) */
 export function finCam(want, look, base) {
   const F = M.fin; if (!F || F.ph === 'run') return false;
   if (F.kind === 'gate' && F.t < 2.4) { want.set(1.6, base + 2.4, P.z + 6.2); look.set(0, base + 2.6, F.z); return true; }
   if (F.kind === 'camp') { want.set(P.x + 1.6, base + 2.5, P.z + 5.2); look.set(0, base + 1.5, P.z - 4); return true; }
+  if (F.kind === 'palace') { const k = smooth(0, 2.5, F.t); want.set(lerp(2.2, 3.2, k), base + lerp(3.2, 4.6, k), P.z + lerp(5.5, 6.8, k)); look.set(0, base + 1.6, P.z - 5); return true; }
   if (F.kind === 'gate') { want.set(P.x + 0.7, base + 1.9, P.z - 7.2); look.set(P.x + 0.6, base + 1.3, P.z - 0.8); return true; }
   if (F.kind === 'water') { want.set(P.x + 3.0, base + 3.6, P.z - 4.4); look.set(P.x - 1.8, base + 0.7, P.z - 0.8); return true; }
   want.set(P.x + 3.6, base + 2.3, P.z - 4.8); look.set(P.x - 1.2, base + 1.2, P.z - 0.4); return true;

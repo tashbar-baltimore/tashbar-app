@@ -462,5 +462,12 @@ export function buildCamp(z, D) {
   const C = D.props.camp; put(C[3].pic, C[3].box, -3.6, z - 8, 1.4); put(C[0].pic, C[0].box, 4.2, z - 7, 1.8); put(C[1].pic, C[1].box, 3.8, z - 10, 1.0);
   for (let k = 0; k < 8; k++) { const zz = z + 10 - k * 4; [-4.6, 4.6].forEach((x) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: T.glow, color: new THREE.Color(2.2, 1.5, 0.7), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false })); s.position.set(x, groundY(x, zz, 0) + 1.6, zz); s.scale.set(2, 2, 1); scene.add(s); extra.push(s); }); }
 }
+/* the palace's palms and lantern lights (the Oasis Palace at the end of a run) */
+export function buildOasis(z, D) {
+  const put = (pic, box, x, zz, h, flip) => { const c = crop(pic, box); if (!c) return; const m = billboard(tex(c), h, c.width / c.height, { color: theme.prop }); m.position.set(x, H(x, zz) - 0.1, zz); if (flip) m.scale.x *= -1; m.camp = 1; extra.push(m); };
+  const O = D.props.oasis; put(O[0].pic, O[0].box, -8.2, z - 1, 7.5); put(O[0].pic, O[0].box, 8.2, z - 3, 7.0, 1); put(O[0].pic, O[0].box, -8.2, z - 9, 7.2, 1); put(O[0].pic, O[0].box, 8.2, z - 10, 7.6);
+  put(O[0].pic, O[0].box, -13.5, z + 9, 8); put(O[0].pic, O[0].box, 13.5, z + 8, 7.4, 1); put(O[2].pic, O[2].box, -12, z + 12, 3.2); put(O[2].pic, O[2].box, 12.5, z + 13, 3.0, 1);
+  for (let k = 0; k < 5; k++) { const zz = z + 22 - k * 3.5; [-3.4, 3.4].forEach((x) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: T.glow, color: new THREE.Color(2.2, 1.5, 0.7), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false })); s.position.set(x, groundY(x, zz, 0) + 1.6, zz); s.scale.set(2, 2, 1); scene.add(s); extra.push(s); }); }
+}
 export function addExtra(m) { extra.push(m); }
 export function sunScreen() { const sp = camera.position.clone().addScaledVector(T.sunDir, 520), sc = sp.project(camera); return sc; }

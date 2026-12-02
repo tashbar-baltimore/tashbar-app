@@ -82,7 +82,7 @@ async function play(browserIn) {
     if (t0.screen !== 'title' || !t0.gl || !t0.play || t0.stand) bad('the title (3D scene, a kit Play button, talking to the app) did not show: ' + JSON.stringify(t0));
     await fr.evaluate(() => { MD3.quality(0); MD3.fixed(true, 12); MD3.auto(true, 'RWRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR'); });
     await fr.click('[data-m3="play"]');
-    for (let i = 0; i < 40; i++) { const s = await fr.evaluate(() => MD3.screen()); if (s === 'run') break; if (s === 'story') await fr.click('[data-m3="story"]'); else if (s === 'meet') await fr.click('[data-m3="next"]'); await pg.waitForTimeout(250); }
+    for (let i = 0; i < 40; i++) { const s = await fr.evaluate(() => MD3.screen()); if (s === 'run') break; if (s === 'story') await fr.click('[data-m3="story"]'); else if (s === 'how') await fr.click('[data-m3="howgo"]'); else if (s === 'meet') await fr.click('[data-m3="next"]'); await pg.waitForTimeout(250); }
     if (await fr.evaluate(() => MD3.screen()) !== 'run') bad('Play, the story and the meet cards did not lead to the run');
     await fr.waitForFunction(() => MD3.screen() === 'end', null, { timeout: 420000, polling: 500 }).catch(() => bad('the level did not reach the end screen within 7 minutes'));
     await pg.waitForTimeout(600);
@@ -124,13 +124,13 @@ async function play(browserIn) {
       if (tz.tb !== 'c1' || !tz.eq || tz.eq.c !== 'c1' || lb - tz.left !== 30 || tz.camp !== tz.left || !tz.kit) bad('buying the camel glow must spend 30 light once, wear it and show the new light in his camp (' + JSON.stringify(tz) + ')');
       await fr.click('[data-m3="camelx"]');
       await fr.click('.mc-leave');
-      const s = await fr.waitForFunction(() => !MD3.CAMP && ['story', 'meet', 'run'].indexOf(MD3.screen()) >= 0 && MD3.screen(), null, { timeout: 30000, polling: 300 }).then((h) => h.jsonValue(), () => '');
+      const s = await fr.waitForFunction(() => !MD3.CAMP && ['story', 'meet', 'how', 'run'].indexOf(MD3.screen()) >= 0 && MD3.screen(), null, { timeout: 30000, polling: 300 }).then((h) => h.jsonValue(), () => '');
       const sc = await fr.evaluate(() => { MD3.scroll(); return { scr: MD3.screen(), b: MD3.badges(), n: document.querySelectorAll('.m3-scroll .tlk-pill').length }; });
       if (sc.scr !== 'scroll' || sc.b.indexOf('s1') < 0 || !sc.n) bad("Zeidy's scroll must list the sounds he read and his First sound badge (" + JSON.stringify(sc) + ')');
       if (!s) bad('Go run! in his camp must start a run'); else campOk = 'bought a camel glow (30 light, worn, saved); Zeidy\'s scroll shows ' + sc.n + ' sounds and ' + sc.b.length + ' badges; ' + 'built the campfire for ' + c.log[0].cost + ' light, saved, then Go run! went to ' + s;
     } catch (e) { bad('his camp: ' + String(e && e.message || e).slice(0, 200)); }
     /* THE BIG MOMENTS: each one starts and finishes; inside it the one wrong pick is counted once and only the right pick lets him on */
-    const toRun = async (lid) => { await fr.evaluate((l) => MD3.startLevel(l), lid); for (let i = 0; i < 80; i++) { const s = await fr.evaluate(() => MD3.screen()); if (s === 'run') return true; if (s === 'story') await fr.click('[data-m3="story"]'); else if (s === 'meet') await fr.evaluate(() => MD3.meetNext()); await pg.waitForTimeout(150); } return false; };
+    const toRun = async (lid) => { await fr.evaluate((l) => MD3.startLevel(l), lid); for (let i = 0; i < 80; i++) { const s = await fr.evaluate(() => MD3.screen()); if (s === 'run') return true; if (s === 'story') await fr.click('[data-m3="story"]'); else if (s === 'how') await fr.click('[data-m3="howgo"]'); else if (s === 'meet') await fr.evaluate(() => MD3.meetNext()); await pg.waitForTimeout(150); } return false; };
     const MOMENTS = [['W1.1', 'storm'], ['W2.1', 'chase'], ['W3.1', 'collapse'], ['W4.1', 'slide'], ['W5.1', 'leap'], ['W6.1', 'night']], seen = [];
     for (const [lid, kind] of MOMENTS) {
       await fr.evaluate((k) => { MD3.log.length = 0; MD3.moment(k); MD3.auto(false); }, kind);

@@ -33,18 +33,19 @@ export const T = {
   gateOpen: 'The Great Gate opens!', lanternGot: 'You found Zeidy’s lantern!', jarsFull: 'The water jars are full!', allHome: 'Everyone is home! Zeidy is so proud.',
   ride: 'Camel ride! Four right in a row!', rideMiss: 'The camel stops to rest. Read on!', chestRead: 'Grab the chest that says', chestRight: 'The right chest! +5 light', chestWrong: 'Empty! Look again next time.',
   quick: 'Quick read! +1', gold: 'Gold Rush!', boss: 'The Great Gate!', warm: 'Warm-up!', run: 'Here we go!',
-  missionNew: 'Free {n} new sounds and reach the next camp!', missionGo: 'Run to the next camp! Stay ahead of the storm!', missionBoss: 'The Great Gate! Free {f}!',
+  missionNew: 'Free {n} new sounds and bring them to the palace!', missionGo: 'Run to the Oasis Palace! Stay ahead of the storm!', missionBoss: 'The Great Gate! Free {f}!',
   freedFriend: 'You freed {f}! He joins your caravan.', foundThing: 'You found {t}!', worldDone: 'World complete! The Great Gate is open.',
   lantern: 'Zeidy’s lantern', water: 'water for the camp', home: 'everyone home',
   fix: 'Fix-It Tent', fixGo: 'The Fix-It Tent. We practice the tricky ones, nice and slow.', fixDone: 'You fixed', fixMore: 'Some still need practice. Come back soon!', fixAsk: 'That was a hard one. The Fix-It Tent can help!',
   daily: 'Daily Gate', dailyGo: 'The Daily Gate! Every sound you know, mixed.',
-  focusGo: 'Pick a door, then press Go.', end: 'Great run! You reached the camp.', worlds: 'Pick a world. Each one is a new place.', levels: 'Pick a level. Stars show what you know.',
+  focusGo: 'Pick a door, then press Go.', end: 'Great run! You reached the Oasis Palace.', worlds: 'Pick a world. Each one is a new place.', levels: 'Pick a level. Stars show what you know.',
   scrollBtn: '📜 Zeidy’s scroll', scroll: 'Zeidy’s scroll: every sound you have read.', scrollKey: 'Gold sounds are strong. Keep reading the others!', scrollNone: 'Read your first sound to start the scroll!',
   badges: 'Your badges', badgeNew: 'New badge: {b}!',
   camelBtn: '🐪 Camel & trail', camel: 'Dress your camel. Pick your trail of light.', trailH: 'Trail of light', glowH: 'Camel glow', blanketH: 'Saddle blanket',
   camp: 'Your camp! Spend your light to build it.', campBtn: '⛺ My camp', campCan: 'You have light to build your camp!',
   howH: 'How to play', how1: 'Move left or right to a door.', how2: 'Listen to the sound.', how3: 'Run through the door that says it!',
   speed: 'Speed', slower: 'Slower, nice and easy.', helpSlow: 'Let’s slow down a little.',
+  palace: 'The Oasis Palace! Bring your letters to the chest.', chestFull: 'Your letters are safe in the treasure chest!', palaceDone: 'You reached the Oasis Palace!', chestH: 'Your treasure chest',
   soon: 'Coming soon', locked: 'Opens at two stars', freedSound: 'You freed', record: 'New record!', notYet: 'Meet them all for your first star.',
 };
 const WORDS = K.WORDS || {};
@@ -150,7 +151,9 @@ function levels(wid) {
 }
 
 /* ---------------- the story, and meeting new sounds ---------------- */
-function storyScreen(w, go) { const zu = cropUrl('dash-zeidy', [512, 0, 512, 512]), r = rescueOf(w.id), lines = w.story.map((l) => String(l).replace('{f}', r.name || '')), op = cropUrl('dash-open-' + w.id.toLowerCase(), [0, 0, 1920, 1080]);
+/* the 3D game's own story: why there are walls in the midbar, and where they lead (HoS 2026-12-02) */
+const STORY3 = { W1: ['Long ago, the holy letters were hidden in a desert fortress.', 'Wall after wall of stone gates keeps them locked away.', 'Read each gate right, and its letter flies free!', 'Bring them all to the treasure chest in the Oasis Palace.', 'And find {f}! The storm blew him behind the Great Gate.'] };
+function storyScreen(w, go) { const zu = cropUrl('dash-zeidy', [512, 0, 512, 512]), r = rescueOf(w.id), lines = (STORY3[w.id] || w.story.concat(['Then carry every sound to the palace chest!'])).map((l) => String(l).replace('{f}', r.name || '')), op = cropUrl('dash-open-' + w.id.toLowerCase(), [0, 0, 1920, 1080]);
   screen('<div class="m3-scr m3-veil"' + (op ? ' style="background-image:linear-gradient(rgba(40,16,0,.15),rgba(40,16,0,.45)),url(' + op + ')"' : '') + '><div class="m3-card">' + (zu ? '<img class="m3-zeidy" src="' + zu + '" alt="Zeidy Shlomo waves">' : '') + K.pill('subj', w.name) +
     lines.map((l) => '<p class="m3-line">' + E(l) + '</p>').join('') + '<div class="m3-row">' + K.main('Let’s go!', 'data-m3="story"') + '</div></div>' + toolsHtml() + '</div>', 'story');
   S.storyGo = go; lines.forEach(say); }
@@ -187,7 +190,7 @@ async function runScene(o) {
   await goWorld(wid); setRunner(S.rn, D); setFriends(fr); applyLook(); const badges0 = badgesHave();
   const focus = S.focus && !o.place, stormOn = !focus && !o.place && !o.fix;
   RC = { o, src: o.place || o.run, lid, wid, n: 0, total: o.run ? o.run.plan.queue.length : 14, pts: 0, combo: 0, best: 0, phase: '', learned: [], missed: [], seals: 0, okN: 0, esc: null, escDone: false, chestDue: false, ended: false,
-    place: !!o.place, fix: !!o.fix, daily: !!o.daily, focus, stormOn, badges0, boss: !!(lv && lv.boss), seenKind: {}, cur: null, lastLane: -1, quick: 0 };
+    place: !!o.place, fix: !!o.fix, daily: !!o.daily, focus, stormOn, badges0, boss: !!(lv && lv.boss), seenKind: {}, cur: null, lastLane: -1, quick: 0, got: [] };
   begin({ focus, reduce: S.reduce, hooks: HOOKS, base: o.fix ? Math.min(6.5, spd().v) : spd().v }); R.paused = true; R.storm = stormOn ? 0.12 : 0;
   AU.play(wid, focus); AU.gold = false;
   const go0 = () => { R.paused = false; screen(hudHtml(), 'run'); hud(); const m = mission(); if (m) { banner(m); say(m); } nextGate(52); };
@@ -265,6 +268,7 @@ const HOOKS = {
 };
 /* record the answer ONCE per gate, then everything that follows from it */
 function answer(G, ok, helped, pick, w) {
+  if (ok && RC.got.indexOf(G.item) < 0) RC.got.push(G.item);
   if (ok) R.help = 1; else if (R.help === 1 && !RC.esc) { R.help = 0.6; pop('🐢 ' + T.helpSlow); }   /* a miss: slower until he gets one right (HoS 2026-12-02) */
   G.answered = true; LOG.push({ k: 'answer', item: G.item, ok, helped: !!helped, n: RC.n }); const res = RC.src.answer(G, ok, Date.now(), !!helped && !RC.place, pick);
   if (res && res.ev && !RC.place) ev(G, res.ev); else if (RC.place && !helped) ev(G, { id: G.item, ok, first: ok });
@@ -305,13 +309,17 @@ function stormHit() { if (R.ride) { R.ride = false; R.storm = 0.35; pop('🐪 Th
 const FINALE = { W1: 'gate', W2: 'gate', W3: 'gate', W4: 'lantern', W5: 'water', W6: 'camp' };
 function finishRun() { if (!RC || RC.arriving) return; RC.arriving = true; findHide(); tip('');
   const lv = D.level(RC.lid), won = lv && lv.boss && !RC.focus && RC.seals >= 1, kind = (won || TEST.finale) && !RC.place && !RC.fix && !RC.daily ? FINALE[RC.wid] : '';
-  if (!kind) return arrive(P.z - 46, D);
+  if (!kind) return RC.place ? arrive(P.z - 46, D) : palace();
   TEST.finale = false; R.walls.forEach((w) => { if (!w.cleared) { w.cleared = true; w.grp.visible = false; } });
   const r = rescueOf(RC.wid), rc = RC; LOG.push({ k: 'finale', kind, ev: 'start' }); AU.windOff(); R.storm = 0;
   finaleStart(kind, { great: +RC.wid.slice(1), friend: r.who, D, crowd: freed(), reduce: S.reduce,
     say: (k) => { const t = k === 'friend' ? T.freedFriend.replace('{f}', r.name || '') : T[k]; if (t) { banner(t, 1); say(t); } },
     join: () => { if (r.who) setFriends(freed().filter((id) => id !== r.who).concat(r.who)); } },
-  () => { LOG.push({ k: 'finale', kind, ev: 'end' }); if (RC !== rc) return; if (kind === 'camp') { R.ended = true; endRun(); } else arrive(P.z - 40, D); }); }
+  () => { LOG.push({ k: 'finale', kind, ev: 'end' }); if (RC !== rc) return; if (kind === 'camp') { R.ended = true; endRun(); } else palace(); }); }
+/* the Oasis Palace at the end of the walls: the letters he freed fly into the treasure chest, then the end screen */
+function palace() { const rc = RC; if (!rc) return; R.walls.forEach((w) => { if (!w.cleared) { w.cleared = true; w.grp.visible = false; } }); AU.windOff(); R.storm = 0; LOG.push({ k: 'palace', ev: 'start' });
+  const letters = rc.got.map((i) => D.items[i]).filter((it) => it && it.he && it.kind !== 'order').map((it) => it.he.replace('◌', ''));
+  finaleStart('palace', { D, letters, reduce: S.reduce, say: (k) => { const t = T[k]; if (t) { banner(t, 1); say(t); } } }, () => { LOG.push({ k: 'palace', ev: 'end' }); if (RC !== rc) return; R.ended = true; endRun(); }); }
 function endRun() {
   const rc = RC; if (!rc) return; R.mode = 'end'; R.on = false; R.endT = 0; R.gold = 0.9; if (!AU.lib('done')) AU.fanfare(); AU.lib('sayDone', 1.1); AU.windOff(); findHide(); tip('');
   if (rc.place) { rc.src.finish(); save(); const lid = LE.current(S.p); setTimeout(() => { screen('<div class="m3-scr"><div class="m3-card"><p class="m3-line">' + E(T.placed) + '</p><div class="m3-row">' + K.pill('subj', worldObj(worldOf(lid)).name + ' · ' + D.level(lid).title) + '</div><div class="m3-row">' + (playable(lid) ? K.main(WORDS.start || 'Start', 'data-m3="play"') : '') + K.quiet('🌍 Worlds', 'data-m3="worlds"') + '</div></div>' + toolsHtml() + '</div>', 'placed'); say(T.placed); }, 1500); RC = null; return; }
@@ -320,7 +328,7 @@ function endRun() {
   const lvB = D.level(rc.lid), wc0 = S.p.wc || '', wdone = !!(lvB && lvB.boss && (rc.focus ? fin.stars >= 2 : rc.seals >= 1)); if (wdone && wc0.indexOf(lvB.world) < 0) S.p.wc = wc0 + lvB.world;
   const newT = D.trails.filter((t) => t.at > lt0 && t.at <= S.p.lt).pop(); if (newT) S.p.tr = newT.id;
   save(); post({ t: 'done', lv: rc.lid, stars: fin.stars, w: rc.wid }); RC = null;
-  const st = fin.stars || 0, learned = rc.learned.filter((i, k, a) => a.indexOf(i) === k).slice(0, 6), r = rescueOf(lvB.world), nextW = wdone ? D.worlds[D.worlds.map((w) => w.id).indexOf(lvB.world) + 1] : null;
+  const st = fin.stars || 0, learned = rc.learned.filter((i, k, a) => a.indexOf(i) === k).slice(0, 6), chestL = rc.got.filter((i) => D.items[i] && D.items[i].he && D.items[i].kind !== 'order').slice(0, 12), r = rescueOf(lvB.world), nextW = wdone ? D.worlds[D.worlds.map((w) => w.id).indexOf(lvB.world) + 1] : null;
   if (wdone && r.who) setFriends(freed());
   const sg = cropUrl('dash-stars', [0, 0, 512, 512]), so = sg && cropUrl('dash-stars', [512, 0, 512, 512]);
   const stars = st ? '<div class="m3-stars" aria-label="' + st + ' stars">' + [0, 1, 2].map((k) => '<i class="' + (k < st ? '' : 'off') + '" style="animation-delay:' + (0.3 + k * 0.4) + 's' + (sg ? ';background-image:url(' + (k < st ? sg : so) + ')' : '') + '">' + (sg ? '' : '⭐') + '</i>').join('') + '</div>' : '';
@@ -332,7 +340,7 @@ function endRun() {
       '<div class="m3-row">' + (st ? K.pill('rank', starTxt(st)) : '') + K.pill('subj', fin.daily ? T.daily : D.level(rc.lid).title) + K.pill('rank', '✨ +' + rc.pts + ' light') + K.pill('prog', '✨ ' + S.p.lt + ' in all') + (rec ? K.pill('now', T.record) : '') + (rc.best >= 2 ? K.pill('subj', 'Best streak ' + rc.best) : '') + '</div>' +
       (wdone ? '<p class="m3-line m3-unlock">🏆 ' + E(T.worldDone) + '</p><p class="m3-line m3-unlock">' + (r.who ? '<img class="m3-friend" alt="" src="' + cheerImg(r.who) + '">' : '') + E(r.who ? T.freedFriend.replace('{f}', r.name) : T.foundThing.replace('{t}', r.thing)) + '</p>' + (nextW ? '<p class="m3-line">Next: ' + E(nextW.name) + '</p>' : '') : '') +
       (freed().length && !wdone ? '<p class="m3-line">Your caravan: ' + freed().map((id) => E(NAMES[id])).join(', ') + '</p>' : '') +
-      (learned.length ? '<p class="m3-line">Today you freed:</p><div class="m3-row">' + learned.map((i) => K.pill('now', D.items[i].kind === 'order' ? D.items[i].tiles[0] + ' …' : D.items[i].he)).join('') + '</div>' : '') +
+      (chestL.length ? '<p class="m3-line">🧰 ' + E(T.chestH) + ':</p><div class="m3-row">' + chestL.map((i) => K.pill('now', D.items[i].he.replace('◌', ''))).join('') + '</div>' : learned.length ? '<p class="m3-line">Today you freed:</p><div class="m3-row">' + learned.map((i) => K.pill('now', D.items[i].kind === 'order' ? D.items[i].tiles[0] + ' …' : D.items[i].he)).join('') + '</div>' : '') +
       (!fin.fix && rc.n >= 6 && rc.okN < 0.6 * rc.n && LE.fixInfo(S.p).n ? '<p class="m3-line">' + E(T.fixAsk) + '</p>' : '') +
       newB.map((b) => '<p class="m3-line m3-unlock">' + b.icon + ' ' + E(T.badgeNew.replace('{b}', b.name)) + '</p>').join('') +
       (campCan() ? '<p class="m3-line">⛺ ' + E(T.campCan) + '</p>' : '') +
