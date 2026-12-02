@@ -18,7 +18,14 @@ export const AU = {
   libFiles() { const a = []; Object.keys(this.LIB).forEach((k) => this.LIB[k][0].forEach((f) => { if (a.indexOf(f) < 0) a.push(f); })); return a; },
   lib(name, at) { const e = this.LIB[name]; if (!e || !this.ctx || this.muted) return false; const got = e[0].filter((f) => this.BUF[f]); if (!got.length) return false;
     try { const c = this.ctx, s = c.createBufferSource(), g = c.createGain(); s.buffer = this.BUF[got[Math.floor(Math.random() * got.length)]]; g.gain.value = e[1]; s.connect(g); g.connect(this.fx); s.start(c.currentTime + (at || 0)); return true; } catch (er) { return false; } },
-  resume() { try { if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume(); } catch (e) { /* fine */ } },
+  /* iPhone and iPad: the ringer switch on silent mutes game sound (WebAudio) unless the page plays like a video. Newer Safari: audioSession 'playback';
+     older: a silent looping <audio> started on his first tap does the same. So the rebbe's letter names are heard even on silent (HoS 2026-12-02). */
+  unlock() { if (this.unlocked) return; this.unlocked = true;
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* not there */ }
+    try { const n = 800, b = new Uint8Array(44 + n), v = new DataView(b.buffer), w = (o, t) => { for (let i = 0; i < t.length; i++) b[o + i] = t.charCodeAt(i); };
+      w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, 'data'); v.setUint32(40, n, true); b.fill(128, 44);
+      let bin = ''; b.forEach((x) => { bin += String.fromCharCode(x); }); const el = new Audio('data:audio/wav;base64,' + btoa(bin)); el.loop = true; el.volume = 0.01; el.setAttribute('playsinline', ''); const p = el.play(); if (p && p.catch) p.catch(() => {}); this.silentEl = el; } catch (e) { /* fine */ } },
+  resume() { this.unlock(); try { if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume(); } catch (e) { /* fine */ } },
   mute(m) { this.muted = m; if (this.master) this.master.gain.value = m ? 0 : 1; },
   tone(f, at, dur, vol, type, dest) { if (!this.ctx) return; const c = this.ctx, t = c.currentTime + (at || 0), o = c.createOscillator(), g = c.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f, t);
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0005, t + dur); o.connect(g); g.connect(dest || this.fx); o.start(t); o.stop(t + dur + 0.05); },
