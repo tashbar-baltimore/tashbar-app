@@ -8,7 +8,7 @@
    Every answer lights the Olam Haba cloud as Kodesh (window.tlOH). Progress is saved in the boy's own state as st.chm. v202: answers are recorded as Kodesh evidence (skill LK.QUEST.chumash); the rebbe can set the level (StaffNotes sgChmSetLevel, sgMyDesk chmLv).
    Loaded after TorahPlus, before ClassMode (Photos.js and Speed.js). No "double slash" anywhere in this file. */
 (function(){
-if(typeof render!=='function'||typeof vHub!=='function'||typeof A==='undefined') return;
+if(typeof A==='undefined') return;
 const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* button system step 7: the page's action buttons are the kit's (MAIN = the one thing to do now, QUIET = every other choice), words only */
 const KB=(main,t,a,x)=>window.TLK?(main?TLK.main(t,a,x):TLK.quiet(t,a,x)):'<button class="chm-btn'+(main?' g':'')+'" '+a+'>'+E(t)+'</button>';
@@ -101,6 +101,9 @@ function wordCard(w){ let rows='';
 function css(){ if(document.getElementById('chm-css')) return; const s=document.createElement('style'); s.id='chm-css'; s.textContent=`
 #chm-ov{position:fixed;inset:0;z-index:9000;background:#fbf6e9;overflow:auto;-webkit-overflow-scrolling:touch;font-family:system-ui,Segoe UI,Arial,sans-serif;color:#2b1d0e}
 body.oh-sky #chm-ov{right:var(--skyw,96px)}
+#chm-ov.chm-sh{position:relative;inset:auto;z-index:auto;background:transparent;overflow:visible;border-radius:18px}
+#chm-ov.chm-sh .chm-top{position:static;border-radius:16px 16px 0 0}
+#chm-ov.chm-sh .chm-body{background:#fbf6e9;border-radius:0 0 16px 16px;padding-bottom:18px;min-height:240px}
 #chm-ov .chm-top{position:sticky;top:0;z-index:2;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:linear-gradient(#6b3d12,#55300d);color:#fff4d6;box-shadow:0 2px 8px #0004}
 #chm-ov .chm-top h2{margin:0;font-size:20px;font-weight:800;flex:1;min-width:160px}
 #chm-ov .chm-top h2 .he{font-family:'Times New Roman',serif;font-size:24px;margin-left:6px}
@@ -172,13 +175,19 @@ body.oh-sky #chm-ov{right:var(--skyw,96px)}
 `; document.head.appendChild(s);
  try{ if(!document.getElementById('chm-font')){ const l=document.createElement('link'); l.id='chm-font'; l.rel='stylesheet'; l.href='https:'+'/'+'/fonts.googleapis.com/css2?family=Noto+Rashi+Hebrew:wght@400;700&display=swap'; document.head.appendChild(l); } }catch(e){} }
 
+/* ONE DOOR (HoS approval 2026-12-01, docs/ONE-DOOR.md): for a boy in the new shell the page opens as a shell page (its house and Back,
+   on top of Torah Tracks, where its one door is); the old full-screen overlay stays only where there is no shell. */
+function shell(){ return !!(window.SHK&&SHK.page&&SHK.on&&SHK.on()); }
 function open(name){ css(); const s=S(); const rl=rebbeLv(); if(rl&&rl!==s.rlv){ s.lv=rl; s.rlv=rl; C.rebbeNew=true; } if(!rl&&s.rlv){ s.rlv=0; } C.lv=Math.max(1,Math.min(8,s.lv||1)); C.name=name||weekParsha()||s.last||'Bereishis'; s.last=C.name; C.view='home'; C.q=null;
- let ov=document.getElementById('chm-ov'); if(!ov){ ov=document.createElement('div'); ov.id='chm-ov'; document.body.appendChild(ov); ov.addEventListener('click',onClick); ov.addEventListener('change',onChange); }
+ let ov=document.getElementById('chm-ov');
+ if(!ov&&shell()){ SHK.page({id:'chumash',world:'k',title:'Chumash',icon:'📜',back:true,body:'<div id="chm-ov" class="chm-sh"></div>',onClose:()=>{ C.q=null; save(); },onBack:()=>{ if(C.view!=='home'){ C.view='home'; C.q=null; draw(); } else SHK.close('chumash','back'); }});   /* the one Back: to this Parsha first, then to Torah Tracks */ ov=document.getElementById('chm-ov'); if(ov){ ov.addEventListener('click',onClick); ov.addEventListener('change',onChange); } }
+ if(!ov){ ov=document.createElement('div'); ov.id='chm-ov'; document.body.appendChild(ov); ov.addEventListener('click',onClick); ov.addEventListener('change',onChange); }
  try{ if(typeof SND!=='undefined') SND.tap(); }catch(e){}
  draw(); }
-function close(){ const ov=document.getElementById('chm-ov'); if(ov) ov.remove(); C.q=null; save(); try{ render(); }catch(e){} }
+function close(){ const ov=document.getElementById('chm-ov'); if(ov&&ov.classList.contains('chm-sh')&&window.SHK){ SHK.close('chumash'); return; } if(ov) ov.remove(); C.q=null; save(); try{ render(); }catch(e){} }
 function top(){ const opts=SEF.map(s=>'<optgroup label="'+E(s[0])+'">'+PAR.slice(s[2],s[3]).map(p=>'<option value="'+E(p[0])+'"'+(p[0]===C.name?' selected':'')+'>'+E(p[0])+' · '+E(p[1])+'</option>').join('')+'</optgroup>').join('');
- return '<div class="chm-top">'+(window.TLK&&C.view!=='home'?TLK.back('data-chm="home"','',TLK.young(window.TL_MAP&&TL_MAP.grade)):'')+(window.TLK?TLK.home('data-chm="close"','',TLK.young(window.TL_MAP&&TL_MAP.grade)):'<button class="chm-btn x" data-chm="close" aria-label="Home">🏠</button>')+'<h2>Chumash <span class="he">חוּמָשׁ</span></h2>'
+ const sh=!!document.querySelector('#chm-ov.chm-sh');   /* in the shell the page's own house and Back close it; here only Back to this Parsha */
+ return '<div class="chm-top">'+(!sh&&window.TLK&&C.view!=='home'?TLK.back('data-chm="home"','',TLK.young(window.TL_MAP&&TL_MAP.grade)):'')+(sh?'':window.TLK?TLK.home('data-chm="close"','',TLK.young(window.TL_MAP&&TL_MAP.grade)):'<button class="chm-btn x" data-chm="close" aria-label="Home">🏠</button>')+'<h2>Chumash <span class="he">חוּמָשׁ</span></h2>'
   +(C.view!=='home'?(window.TLK?'':'<button class="chm-btn" data-chm="home">⬅ '+E(C.name)+'</button>'):'<select data-chm="par" aria-label="Parsha">'+opts+'</select>')
   +KB(0,'Level '+C.lv,'data-chm="levels"','tlk-small')+'</div>'; }
 function draw(){ const ov=document.getElementById('chm-ov'); if(!ov) return;
@@ -323,8 +332,7 @@ function card(){ const s=S(), wk=weekParsha(), nm=wk||s.last||'Bereishis', m=mas
   +'<div class="t2">'+(wk?'This week\'s Parsha · ':'')+'Every pasuk, every word · Level '+(s.lv||1)+(m?' · 🏅 '+m+' of 54 parshiyos mastered':'')+'</div></div><div class="go">Learn ➡</div></div>'; }
 document.addEventListener('click',e=>{ const c=e.target.closest&&e.target.closest('[data-chmopen]'); if(c){ e.preventDefault(); open(c.dataset.chmopen); } });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.getElementById('chm-ov')) close(); });
-const _vHub=vHub;
-vHub=function(){ const h=_vHub.apply(this,arguments); try{ if(!A.st) return h; css(); const s=card(); const i=h.indexOf('</header>'); return i>=0?h.slice(0,i+9)+s+h.slice(i+9):s+h; }catch(e){ console.error('Chumash',e); return h; } };
+/* (the old hub card is gone: the page's one door is in Torah Tracks, ONE DOOR 2026-12-02) */
 /* v218: questions for the Chavrusa Arena (Parsha duels, challenges, the Class Chidon): n tap questions from one Parsha at a level */
 function quiz(name,lv,n,cb){ try{ load(name,d=>{ const keep=C.lv; C.lv=Math.max(1,Math.min(8,lv||3)); const kinds=LV[C.lv].k.filter(k=>k!=='read'&&k!=='build'); const out=[], seen=new Set();
   const strip=x=>String(x||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
@@ -335,7 +343,7 @@ function quiz(name,lv,n,cb){ try{ load(name,d=>{ const keep=C.lv; C.lv=Math.max(
    const o=q.opts.map(String); const a=o.indexOf(String(q.a)); if(a<0||new Set(o).size!==o.length||o.some(x=>x.length>=160)) continue;
    out.push({q:text.slice(0,290), o:o, pic:pic, a:a, id:'LK.QUEST.chumash'}); }
   C.lv=keep; cb(out); }); }catch(e){ console.error('Chumash quiz',e); cb([]); } }
-window.tlChm={open:open,close:close,quiz:quiz,parshiyos:PAR.map(x=>x[0]),week:weekParsha};
+window.TLPAR=window.tlChm={open:open,close:close,quiz:quiz,parshiyos:PAR.map(x=>x[0]),week:weekParsha};   /* TLPAR: the Parsha engine the shell uses (page, Arena questions, the 54 names, this week); tlChm kept for the old Arena page */
 window.tlChmQ=()=>{ const q=C.q; return q&&q.seq&&q.seq[q.got]?q.seq[q.got].txt:null; };
 window.tlChmRootCover=()=>{ const d=C.cache[C.name]; if(!d) return null; let v=0,s=0,l=0; d.p.forEach(p=>p.W.forEach(w=>{ if(w.kind==='verb'&&w.root){ v++; if(rootMarks(w,true)) s++; if(rootMarks(w,false)) l++; } })); return {verbs:v,strict:s,loose:l}; };
 })();

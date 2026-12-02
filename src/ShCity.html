@@ -130,7 +130,7 @@ function homeH(){ const s=R.stats, p=s?s.pts:0, T=title(p), tr=trophies(s), pct=
  h+=siyumH()+cfListH();
  h+=card(`<h3>How you earn Arena points</h3><p class="cy-sm">Every showdown +1 · Win +3 · Tie +1 each · Teach your chavrusa what he missed +2 · Shake hands after (both tap Yasher koach) +1 · Class Chidon +1, winning shevet +2.</p><p class="cy-sm cy-soft">Chazal: rivalry between learners increases wisdom. Win with a smile, lose with a smile, and teach each other!</p>`);
  return h; }
-function siyumH(){ const T=window.tlChm; if(!T||!T.parshiyos||!R.stats) return ''; const done=new Set(R.stats.pars||[]), Pp=T.parshiyos, n=Pp.filter(x=>done.has(x)).length;
+function siyumH(){ const T=window.TLPAR; if(!T||!T.parshiyos||!R.stats) return ''; const done=new Set(R.stats.pars||[]), Pp=T.parshiyos, n=Pp.filter(x=>done.has(x)).length;
  const SF=[['Bereishis',0,12],['Shemos',12,23],['Vayikra',23,33],['Bamidbar',33,43],['Devarim',43,54]], med=SF.filter(f=>Pp.slice(f[1],f[2]).every(x=>done.has(x)));
  let h=`<h3>📜 Parsha Siyum ${P('prog',n+' of 54 parshiyos')}${med.length?P('rank','🏅 '+med.map(f=>f[0]).join(', ')):''}${n===54?P('rank','👑 Siyum HaTorah!'):''}</h3><div class="cy-bar" aria-hidden="true"><i style="width:${Math.round(100*n/54)}%"></i></div>`;
  if(R.syOpen) h+=`<p class="cy-sm">Get 7 or more right in a Parsha duel or challenge to stamp a Parsha. Finish a sefer for a medal; all 54 is a Siyum HaTorah!</p>`+SF.map(f=>{ const Lp=Pp.slice(f[1],f[2]); return `<div class="cy-sefer"><b>${Lp.every(x=>done.has(x))?'🏅 ':''}Sefer ${f[0]}</b><div class="cy-pills">${Lp.map(x=>done.has(x)?P('rank','✓ '+x):P('lock',x)).join('')}</div></div>`; }).join('');
@@ -141,7 +141,7 @@ function cfListH(){ const Lc=R.cfl; let h='';
  return h+`<div class="cy-row">${Q('Take a challenge by code','data-cy="cfjoin"')}</div>`; }
 const SUBCOL=['#FF8A8A','#6DB8F2','#F6C35B','#6CCB8E','#B48CF0','#F28BB0','#4CC9C0','#FFA36B','#8D9BEA','#E38C7E','#5BC0A8','#C08DE0'];
 function subjH(){ const S=skillsBy(); let k=0, h='';
- if(window.tlChm&&window.tlChm.quiz) h+=tile('📜','Parsha','All 54 parshiyos',`data-cy="subj" data-k="PAR" style="--cy-c:#F6C35B"`);
+ if(window.TLPAR&&window.TLPAR.quiz) h+=tile('📜','Parsha','All 54 parshiyos',`data-cy="subj" data-k="PAR" style="--cy-c:#F6C35B"`);
  SUBJ.filter(x=>S[x[0]]&&S[x[0]].length).filter((x,i,a)=>a.findIndex(y=>y[1]===x[1])===i).forEach(x=>{ h+=tile(x[2],x[1],S[x[0]].length+' topics',`data-cy="subj" data-k="${x[0]}" style="--cy-c:${SUBCOL[(k++)%SUBCOL.length]}"`); });
  return card(`<h2>${R.mode==='pp'?'Shtender duel: pick':R.mode==='cf'?'Your challenge: pick':'Pick'} a subject</h2>`,'cy-head')+`<div class="shk-tiles cy-subj">${h}</div>`; }
 function topicIds(){ const S=skillsBy(); let Lt=(S[R.subj]||[]).slice(); if(R.subj==='SOC') Lt=Lt.concat(S.SS||[]); return Lt; }
@@ -152,7 +152,7 @@ function topicList(){ const f=String(R.filt||'').toLowerCase(), Lt=topicIds().fi
 function topicH(){ if(R.subj==='PAR') return parH(); const S=SUBJ.find(x=>x[0]===R.subj)||['','',''], mine=topicIds().filter(mastered);
  return card(`<h2>${S[2]} ${E(S[1])}: pick a topic</h2>${mine.length>=2?`<div class="cy-row">${M('Mix of everything I mastered','data-cy="mix"')}${P('prog',mine.length+' topics')}</div>`:''}${toggles()}`,'cy-head')
   +card(`<label class="cy-find"><span aria-hidden="true">🔎</span><input class="cy-srch" type="search" autocomplete="off" placeholder="Find a topic…" aria-label="Find a topic" value="${E(R.filt)}"></label><div class="cy-list cy-tlist">${topicList()}</div>`); }
-function parH(){ const T=window.tlChm, wk=T.week&&T.week(), lv=R.plv||((me().chm&&me().chm.lv)||3);
+function parH(){ const T=window.TLPAR, wk=T.week&&T.week(), lv=R.plv||((me().chm&&me().chm.lv)||3);
  return card(`<h2>📜 Parsha Chidon</h2>${toggles()}<div class="cy-tog"><b>Level</b>${[1,2,3,4,5,6,7,8].map(n=>n===lv?P('now',String(n)):Q(String(n),`data-cy="plv" data-n="${n}" aria-label="Level ${n}"`,'tlk-small')).join('')}</div><p class="cy-sm">Levels 1-3: prefixes, words, endings, shorashim, which pasuk. Level 4 and up: Rashi too.</p>${wk?`<div class="cy-row">${M('This week: Parshas '+wk,`data-cy="ptopic" data-p="${E(wk)}"`)}</div>`:''}`,'cy-head')
   +card(`<div class="cy-list">${T.parshiyos.map(n=>Q('Parshas '+n,`data-cy="ptopic" data-p="${E(n)}"`,'tlk-wide cy-left')).join('')}</div>`); }
 function codeH(c){ return `<div class="cy-code" aria-label="Code ${E(c)}">${String(c||'').split('').map(d=>`<b>${E(d)}</b>`).join('')}</div>`; }
@@ -199,7 +199,7 @@ function doneH(){ const m=R.m, r=m.res||{}, won=!r.tie&&r.winner===me().id;
 function missedSkill(ids){ return (ids||[]).filter(id=>id&&BANK()[id])[0]||''; }
 /* Class Chidon (the rebbe's screen runs it: chOpen/chStep on the staff side) */
 function chNeed(v){ if(!v||!v.need||R.qsSent) return; const t=String(v.need.topic||''); let ids=[];
- if(t.indexOf('par:')===0){ if(!(window.tlChm&&window.tlChm.quiz)) return; const pp=t.split(':'); R.qsSent=true; window.tlChm.quiz(pp[1],+pp[2]||3,10,qs=>{ if(qs.length<5){ R.qsSent=false; return; } C('chQs',v.code,qs).then(x=>{ R.g=x; aDraw(); }).catch(()=>{ R.qsSent=false; }); }); return; }
+ if(t.indexOf('par:')===0){ if(!(window.TLPAR&&window.TLPAR.quiz)) return; const pp=t.split(':'); R.qsSent=true; window.TLPAR.quiz(pp[1],+pp[2]||3,10,qs=>{ if(qs.length<5){ R.qsSent=false; return; } C('chQs',v.code,qs).then(x=>{ R.g=x; aDraw(); }).catch(()=>{ R.qsSent=false; }); }); return; }
  if(t.indexOf('mix:')===0){ const S=skillsBy(), k=t.slice(4); ids=(S[k]||[]).concat(k==='SS'?(S.SOC||[]):[]); } else ids=[t];
  const qs=build(ids,10); if(qs.length<5) return; R.qsSent=true; C('chQs',v.code,qs).then(x=>{ R.g=x; aDraw(); }).catch(()=>{ R.qsSent=false; }); }
 function chPoll(){ if(R.cpoll) clearInterval(R.cpoll); R.qsSent=false; R.cpoll=setInterval(()=>{ if(!R.g||R.v!=='class'||!document.getElementById('shk-arena')) return; C('chPoll',R.g.code).then(v=>{ const was=R.g&&R.g.state; R.g=v; chNeed(v);
@@ -274,7 +274,7 @@ function aAct(a,b){ R.err='';
  if(a==='plv'){ R.plv=+b.dataset.n; return aDraw(); }
  if(a==='ptopic'){ if(R.busy) return; R.busy=true; const nm=b.dataset.p, lv=R.plv||((me().chm&&me().chm.lv)||3); R.lastPar=[nm,lv]; R.lastIds=null; b.disabled=true;
   let done=false; const to=setTimeout(()=>{ if(done) return; done=true; R.busy=false; R.err='The Parsha could not open just now. Try again.'; aDraw(); },20000);
-  window.tlChm.quiz(nm,lv,10,qs=>{ if(done) return; done=true; clearTimeout(to); R.busy=false; R.subj='PAR'; goWith(qs,'Parshas '+nm+' (Level '+lv+')'); }); return; }
+  window.TLPAR.quiz(nm,lv,10,qs=>{ if(done) return; done=true; clearTimeout(to); R.busy=false; R.subj='PAR'; goWith(qs,'Parshas '+nm+' (Level '+lv+')'); }); return; }
  if(a==='topic'||a==='mix'){ const ids=a==='mix'?topicIds().filter(mastered):[b.dataset.id]; R.lastIds=ids; R.lastPar=null; const S=SUBJ.find(x=>x[0]===R.subj)||['','',''];
   return goWith(build(ids,10),a==='mix'?S[1]+': mix of what I mastered':skillName(ids[0])); }
  if(a==='key'){ const k=b.dataset.k, n=R.mode==='cfjoin'?5:4;
@@ -298,7 +298,7 @@ function aAct(a,b){ R.err='';
  if(a==='shake'){ if(R.busy||!R.m) return; R.busy=true; C('arShake',R.m.code).then(r=>{ R.busy=false; if(r&&r.view) R.m=Object.assign(R.m,r.view); else { R.m.shake=Object.assign({},R.m.shake,{me:true}); } FX.ding(); if(r&&r.done&&!R.shookFx){ R.shookFx=1; confetti('arena',50); FX.fan(); loadStats(); } else if(!R.poll) startPoll(); aDraw(); }).catch(err=>{ R.busy=false; R.err=msg(err); aDraw(); }); return; }
  if(a==='taught'){ if(R.busy||!R.m) return; R.busy=true; C('arTeach',R.m.code).then(()=>{ R.busy=false; R.m.taught=true; aDraw(); }).catch(err=>{ R.busy=false; R.err=msg(err); aDraw(); }); return; }
  if(a==='rematch'){ const Ls=R.last; if(!Ls||R.busy) return; stopAll(); R.m=null; R.mode='live'; R.subj=Ls.subj; R.mk=Ls.mk; R.lt=!!Ls.lt;
-  if(Ls.par&&window.tlChm&&window.tlChm.quiz){ R.busy=true; window.tlChm.quiz(Ls.par[0],Ls.par[1],10,qs=>{ R.busy=false; goWith(qs,Ls.label.replace(/ · Makshan$/,''),true); }); return; }
+  if(Ls.par&&window.TLPAR&&window.TLPAR.quiz){ R.busy=true; window.TLPAR.quiz(Ls.par[0],Ls.par[1],10,qs=>{ R.busy=false; goWith(qs,Ls.label.replace(/ · Makshan$/,''),true); }); return; }
   if(Ls.ids&&Ls.ids.length) goWith(build(Ls.ids,10),Ls.label.replace(/ · Makshan$/,''),true); return; }
  if(a==='cfans'){ const c=R.cf; if(!c) return; const i=c.i; if(c.picked[i]||R.busy) return; const k=+b.dataset.k; R.busy=true; c.picked[i]={c:k,pending:true}; b.disabled=true;
   C('arCfAns',c.code,i,k).then(r=>{ R.busy=false; c.picked[i]={c:k,ok:!!r.ok,right:r.right}; ev(c.qs[i].id,r.ok,c.qs[i].q); if(r.ok){ FX.ding(); banner('arena',pick(OK_W),'ok'); } else { FX.buzz(); banner('arena',pick(NO_W),'no'); } aDraw();
