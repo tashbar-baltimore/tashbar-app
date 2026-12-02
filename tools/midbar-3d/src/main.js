@@ -49,7 +49,8 @@ const WORDS = K.WORDS || {};
 const RUNNERS = ['yehuda', 'ari', 'mendel', 'tzvi'], NAMES = { yehuda: 'Yehuda', ari: 'Ari', mendel: 'Mendel', tzvi: 'Tzvi' };
 
 /* ---------------- talking to the app ---------------- */
-const parentOk = window.parent && window.parent !== window;
+/* the look link's pretend app (MD3_FAKE, build.js --preview) always answers, even when a viewer shows the page inside a frame (HoS 2026-12-02: no boy, no sounds there) */
+const parentOk = !window.MD3_FAKE && window.parent && window.parent !== window;
 function post(m) { m.dash = 1; try { if (parentOk) window.parent.postMessage(m, '*'); else if (window.MD3_FAKE) window.MD3_FAKE(m); } catch (e) { /* nothing */ } }
 const S = { p: LE.fresh(), test: true, sound: true, reduce: false, focus: false, staffFocus: false, mastered: [], grade: '', inited: false, stand: true, screen: 'boot', rn: 'ari', world: '' };
 window.addEventListener('message', (e) => {
