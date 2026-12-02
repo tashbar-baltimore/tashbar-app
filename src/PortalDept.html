@@ -139,7 +139,7 @@
   var fams=FAM.filter(function(f){ return all.some(function(r){ return r.t.fam===f[0]; }); });
   var h='<div class="p-pills">'+FL.map(function(f){ var n=all.filter(PASS[f[0]]).length; return (n||f[0]==='all'||D.f===f[0])?'<button class="p-pill'+(D.f===f[0]?' p-sel':'')+'" data-pp="f" data-v="'+f[0]+'">'+f[1]+' <small>'+n+'</small></button>':''; }).join('')+'</div>';
   h+='<div class="dpt-bar"><input class="p-in" id="dptQ" value="'+esc(D.q)+'" placeholder="Find a lesson…" autocomplete="off" aria-label="Find a lesson">'
-   +(fams.length>1?'<select class="p-in" id="dptFam" aria-label="Subject" style="max-width:220px"><option value="">Every subject</option>'+fams.map(function(f){ return '<option value="'+f[0]+'"'+(D.fam===f[0]?' selected':'')+'>'+esc(f[1])+'</option>'; }).join('')+'</select>':'')+'</div>';
+   +(fams.length>1?'<select class="p-in" id="dptFam" aria-label="Subject" style="max-width:220px"><option value="">Every subject</option>'+fams.map(function(f){ return '<option value="'+f[0]+'"'+(D.fam===f[0]?' selected':'')+'>'+esc(f[1])+'</option>'; }).join('')+'</select>':'')+'<button class="p-btn p-light" data-pp="csv">Download as a spreadsheet</button></div>';
   var vis=all.filter(PASS[D.f]).filter(function(r){ return (!D.fam||r.t.fam===D.fam)&&(!q||(r.s.n+' '+r.s.id+' '+(r.s.d||'')).toLowerCase().indexOf(q)>=0); });
   if(!vis.length) return h+'<div class="p-empty">No lessons match.</div>';
   var lim=120+D.more, shown=0, cur=null, curL='~';
@@ -154,6 +154,14 @@
   if(cur) h+='</div>';
   if(vis.length>lim) h+='<p style="text-align:center"><button class="p-btn p-light" data-pp="more">Show more ('+(vis.length-lim)+' left)</button></p>';
   return h; }
+
+ /* the lessons shown, as a spreadsheet (the classic course map's download) */
+ function csv(){ var M=D.map; if(!M||M.err) return; var q=D.q.trim().toLowerCase(), dn=((D.mine&&D.mine.depts)||[]).filter(function(d){ return d.id===D.id; })[0];
+  var vis=rows().filter(PASS[D.f]).filter(function(r){ return (!D.fam||r.t.fam===D.fam)&&(!q||(r.s.n+' '+r.s.id+' '+(r.s.d||'')).toLowerCase().indexOf(q)>=0); });
+  var out=[['Track','Level','Skill ID','Lesson','What it teaches','Lesson built','Boys started','Boys mastered','Review','Note']].concat(vis.map(function(r){ var b=badge(r).replace(/<[^>]+>/g,'');
+   return [r.t.name,LV(r.t,r.s.lv),r.s.id,r.s.n,r.s.d||'',r.s.built?'yes':'no',r.s.us||0,r.s.um||0,b,r.note]; }));
+  var text=out.map(function(row){ return row.map(function(c){ c=String(c==null?'':c); return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c; }).join(','); }).join('\r\n');
+  var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+text],{type:'text/csv'})); a.download='Tashbar lessons - '+((dn&&dn.name)||'department')+'.csv'; document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); },0); }
 
  /* To do (dpTodo / dpTask) */
  function todoHTML(){ var T=D.todo; if(!T) return '<p class="p-lead">Loading…</p>'; if(T.err) return '<div class="p-note">'+esc(T.err)+'</div>';
@@ -204,6 +212,7 @@
  function fail(b){ return function(e){ if(b) b.disabled=false; toast(msg(e)); }; }
  function findRow(id){ var x=null; rows().forEach(function(r){ if(r.id===id) x=r; }); return x; }
  function click(d,b){ var a=d.pp;
+  if(a==='csv'){ csv(); return; }
   if(a==='open'){ openDept(d.id); return; }
   if(a==='home'){ D.id=''; D.said=''; D.rm=false; K.render(); return; }
   if(a==='tab'){ D.tab=d.t; D.form=null; D.said=''; K.render(); if(d.t==='people'&&hos()&&!D.admin) loadAdmin(); return; }
