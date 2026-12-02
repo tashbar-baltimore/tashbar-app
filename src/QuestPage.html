@@ -1899,16 +1899,6 @@ const bc=['MATH','READ','WRIT'].find(c=>bossReady(st,c)&&!st.boss[c]); if(bc) re
 return best;
 }
 function bumpStreak(st){ const t=today(), s0=st.streak||{last:'',n:0}; if(s0.last===t) return; /* Phase 3: only missed school days (Mon–Thu, not Yom Tov or other P3_OFF days) break a streak */ let ok=!!s0.last&&s0.last<t; if(ok&&!window.p3IsSchool){ const dw=new Date().getDay(), back=dw===1?4:dw===0?3:dw===5?1:dw===6?2:1; ok=s0.last===new Date(Date.now()-back*864e5).toISOString().slice(0,10); } else if(ok){ let d=p3Prev(t), k=0; while(d>s0.last&&k<120){ if(p3IsSchool(d)){ ok=false; break; } d=p3Prev(d); k++; } } st.streak={last:t,n:ok?s0.n+1:1}; }
-function closestBadge(st){ let best=null; BADGES.forEach(b=>{ if(st.badges.includes(b[0])) return; const [n,m]=b[7](st); const left=m-n; if(n>0&&left>0&&(!best||left/m<best.f)) best={b,left,f:left/m}; }); return best; }
-function welcome(){ const st=A.st, n=(st.streak||{}).n||1, sug=suggestion(st), cb=closestBadge(st);
-const days=['Mon','Tue','Wed','Thu']; const dow=new Date().getDay()-1; /* 0=Mon..3=Thu */
-overlay(`<div class="oe">${n>=2?'🔥':'👋'}</div><h2>Welcome back, ${esc(st.name)}!</h2>
-<p class="wstreak">${n>=2?`<b>${n} school days in a row.</b> You keep showing up. That’s how skills get built.`:'A new day and a fresh start. Let’s hit the road.'}</p>
-<div class="wweek">${days.map((d,i)=>`<span class="${i===dow?'today':i<dow&&i>dow-n?'past':''}">${i===dow?'⭐':i<dow&&i>dow-n?'🔥':''}<small>${d}</small></span>`).join('')}</div>
-<div class="wlist">${sug?`<div><span>🎯</span><p><b>Up next:</b> ${esc(sug.kind==='boss'?WORLD[sug.c].boss+' (boss test)':skillName(sug.id))}</p></div>`:''}
-${cb?`<div><span>${cb.b[1]}</span><p><b>So close:</b> ${cb.b[0]==='saver'?'$'+cb.left:cb.left} more to earn <i>${esc(cb.b[2])}</i> <em>${cb.b[5]}</em></p></div>`:''}
-<div><span>💵</span><p><b>Bank:</b> ${fmt(st.balance)}</p></div></div>
-<button class="btn go big" data-act="closeov">Let’s go</button>`); }
 function award(st,key,list){ if(!st.badges.includes(key)){ st.badges.push(key); list.push(key); } }
 /* ===== Journey Map + Boss Challenge (upgrade Phase 2, v22) ===== */
 const LANDS=[{"n":"The Village","e":"🏘️","c1":"#FEF3C7","c2":"#BBF7D0"},{"n":"Green Meadows","e":"🌾","c1":"#ECFCCB","c2":"#BEF264"},{"n":"Tall Forest","e":"🌲","c1":"#DCFCE7","c2":"#86EFAC"},{"n":"River Crossing","e":"🌉","c1":"#E0F2FE","c2":"#7DD3FC"},{"n":"Rolling Hills","e":"⛰️","c1":"#F7FEE7","c2":"#A3E635"},{"n":"Red Canyon","e":"🏜️","c1":"#FFEDD5","c2":"#FDBA74"},{"n":"Cactus Desert","e":"🌵","c1":"#FEF9C3","c2":"#FDE68A"},{"n":"Snowy Pass","e":"❄️","c1":"#F0F9FF","c2":"#CBD5E1"},{"n":"The Summit","e":"🏔️","c1":"#EEF2FF","c2":"#A5B4FC"}];
@@ -1952,7 +1942,6 @@ function jRow(st,c){
  if(markAt||allDone){ const [mx,my]=markAt||[gx,gy-14]; g+=`<g class="jmark" aria-hidden="true"><path d="M${mx} ${my-19} l-10 -13 a14 14 0 1 1 20 0z" fill="#4F46E5" stroke="#fff" stroke-width="2.5"/>${window.p3Marker&&p3Marker(st)?`<text x="${mx}" y="${my-31}" text-anchor="middle" font-size="22">${p3Marker(st)}</text>`:`<text x="${mx}" y="${my-37}" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">${esc((st.name||'?')[0])}</text>`}</g>`; }
  return `<div class="jrow" style="--wc:${WCOL[c]}"><div class="jh"><span class="ji" aria-hidden="true">${WORLD[c].icon}</span><b>${CURR[c].label}</b><span class="jl">${voc?'🔨 Trades Workshop':`Level ${lv} · ${land.e} ${esc(land.n)}`}</span><span class="jc">${doneN} of ${all.length} stops${nl?` · Next: ${nl.e} ${esc(nl.n)}`:''}</span></div>${voc?'':`<div class="jlands" aria-hidden="true">${LANDS.map((L,k)=>`<span class="${k+1<lv?'past':k+1===lv?'here':''}" title="Level ${k+1}: ${L.n}">${L.e}</span>`).join('')}</div>`}<div class="jmap"><svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${CURR[c].label} road: you are at ${voc?'the workshop':'Level '+lv+', '+esc(land.n)}">${g}</svg></div></div>`;
 }
-function journeyHTML(st,d){ return `<section class="panel journey"><div class="jtop"><h3>🗺️ Your Journey Map</h3><p class="cap">Every skill you master moves you one stop down the road. Beat the Boss Challenge to open the road ahead. Each new Level is a new land.</p></div>${['MATH','READ','WRIT','VOC'].map(c=>jRow(st,c)).join('')}<div class="jstats bstats"><div class="bstat s1"><span class="bico" aria-hidden="true">📍</span><div><div class="bv">${masteredCount(st)}</div><div class="bl">Stops passed</div></div></div><div class="bstat s2"><span class="bico" aria-hidden="true">⭐</span><div><div class="bv">${Object.values(st.skills).reduce((a,x)=>a+(x&&x.stars||0),0)}</div><div class="bl">Stars earned</div></div></div><div class="bstat s3"><span class="bico" aria-hidden="true">👑</span><div><div class="bv">${['MATH','READ','WRIT'].filter(c=>st.boss[c]).length} / 3</div><div class="bl">Bosses beaten</div></div></div><div class="goal">${ringSVG(d,3)}<div><b>${d>=3?'Today’s goal done! +$10':'Today’s goal: 3 lessons · +$10'}</b><span>${d>=3?'$10 went into your bank. Anything more is a bonus.':(3-d)+' to go. Finish 3 lessons today and earn $10.'}</span></div></div></div></section>`; }
 function jReveal(st,c){ const P=tlPath(st,c), win=coreList(st,c), last=win[win.length-1]; const j=P?P.indexOf(last):-1; const nx=(P&&j>=0)?P[j+1]:null; return {c,from:skLevel(last),to:nx?skLevel(nx):null}; }
 function jRevealHTML(r){ const v=r&&r.reveal; if(!v) return ''; const A1=LANDS[v.from-1], B=v.to?LANDS[v.to-1]:null;
  if(B&&v.to>v.from) return `<div class="reveal"><span class="rl">${A1.e}</span><span class="ra">➜</span><span class="rl big">${B.e}</span><div><small>New land unlocked!</small><b>Level ${v.to} · ${esc(B.n)}</b><span>Your ${CURR[v.c].label} road goes on.</span></div></div>`;
@@ -1965,7 +1954,7 @@ const A={view:'signin',who:null,pin:'',err:'',st:null,play:null,drop:null,sessio
 function avatar(r,i){ return `<span class="av" style="background:${AVC[i%AVC.length]}">${esc(r.name[0])}</span>`; }
 function render(){
 const el=document.getElementById('app');
-el.innerHTML = A.view==='signin'?vSignin(): A.view==='hub'?(window.SHK&&SHK.on&&SHK.on()?'':vHub()): A.view==='play'?vPlay(): vResult();   /* ONE DOOR (2026-12-02): for grade 2 and up the new shell is the home; the old hub draws nothing underneath */
+el.innerHTML = A.view==='signin'?vSignin(): A.view==='hub'?'': A.view==='play'?vPlay(): vResult();   /* ONE DOOR (2026-12-02): the old hub page, the old journey map and the old Welcome back box are DELETED; the new shell (grade 2 up) and the K-1 game path are the home */
 if((A.view==='play'||A.view==='result')&&window.tlGoalBar) el.insertAdjacentHTML('afterbegin',tlGoalBar()); /* Phase 3 code lives in Motivation.html (loaded with the Quest tools) */ if(A.overlay) el.insertAdjacentHTML('beforeend',A.overlay.html);
 after();
 }
@@ -1996,34 +1985,6 @@ ${[['MATH','📐','Number Road','Math'],['READ','📖','Story Road','Reading'],[
 <div class="wrow gold"><span class="wi">🏅</span><span><b>8 badges to earn</b><small>Every badge pays into your bank</small></span></div>
 <p class="thought">💡 ${esc(th)}</p></div></div>
 </div></section>`;
-}
-function vHub(){ tlAdvance(A.st);
-const st=A.st, L=lvlInfo(masteredCount(st)), i=ROSTER.findIndex(r=>r.id===st.id), sug=suggestion(st), d=Object.values(st.skills).filter(x=>x&&x.m&&x.at&&new Date(x.at).toDateString()===new Date().toDateString()).length;
-const nextHTML = sug ? (sug.kind==='boss'
-? `<div class="nextup" style="--wg:${WG.BOSS}"><span class="ni" aria-hidden="true">${WORLD[sug.c].bf}</span><div class="t"><small>Boss Challenge · ${WORLD[sug.c].name}</small><h2>${WORLD[sug.c].bf} Beat ${WORLD[sug.c].boss}</h2></div><button class="btn big" data-act="boss" data-c="${sug.c}">Take it on</button></div>`
-: `<div class="nextup" style="--wg:${WG[sug.c]}"><span class="ni" aria-hidden="true">${WORLD[sug.c].icon}</span><div class="t"><small>Up next · ${WORLD[sug.c].name}</small><h2>${esc(skillName(sug.id))}</h2></div><button class="btn big" data-act="start" data-id="${sug.id}" data-c="${sug.c}">Play</button></div>`)
-: `<div class="nextup" style="--wg:var(--g-read)"><span class="ni" aria-hidden="true">🏆</span><div class="t"><small>All done</small><h2>Every road is clear this week!</h2></div></div>`;
-const worlds=['MATH','READ','WRIT','VOC'].map(c=>{
-const ids=worldSkills(st,c); const done=ids.filter(x=>mastered(st,x)).length;
-let nodes=''; ids.forEach((id,k)=>{ const s=mastered(st,id)?'done':nextFor(st,c)===id?'now':'locked'; const sk=st.skills[id];
-nodes+=(k?`<span class="link ${mastered(st,ids[k-1])?'done':''}"></span>`:'')+`<button class="node ${s}" data-act="${s==='locked'?'locked':'start'}" data-id="${id}" data-c="${c}" aria-label="${esc(skillName(id))}${s==='done'?', mastered':s==='now'?', play now':', locked'}">${s==='done'?'✓':s==='now'?'▶':k+1}${sk&&sk.stars?`<span class="stars">${'★'.repeat(sk.stars)}</span>`:''}</button>`; });
-if(c!=='VOC'){ const ready=bossReady(st,c), won=st.boss[c]; nodes+=`<span class="link ${ready?'done':''}"></span><button class="node boss ${won?'done':ready?'now':'locked'}" data-act="${ready?'boss':'locked'}" data-c="${c}" aria-label="Boss: ${WORLD[c].boss}">${won?'👑':WORLD[c].bf}</button>`; }
-const nid=nextFor(st,c);
-return `<section class="world" style="--wc:${WCOL[c]};--wg:${WG[c]}"><div class="wh"><span class="wi" aria-hidden="true">${WORLD[c].icon}</span><div><h3>${WORLD[c].name}</h3><span class="wm">${CURR[c].label}${c!=='VOC'?' · '+jLandLabel(st,c):''}</span></div><span class="wc">${done} / ${ids.length}</span></div>
-<div class="path">${nodes}</div><p class="node-label">${nid?`Next: <b>${esc(skillName(nid))}</b>`:c==='VOC'?'<b>All trades skills done.</b> Ask for your hands-on sign-off.':st.boss[c]?'<b>World complete!</b>':'<b>Boss Challenge ready.</b> Beat it to open the road ahead.'}</p></section>`; }).join('');
-let run=st.balance; const led=st.ledger.slice(0,5).map(x=>{ const row=`<tr><td>${fdate(x.at)}</td><td>${esc(prettyWhy(x.why))}</td><td class="amt">+${fmt(x.amt)}</td><td class="rb">${fmt(run)}</td></tr>`; run-=x.amt; return row; }).join('')||`<tr><td colspan="4" class="empty">No deposits yet. Master a skill to earn your first ${fmt(PAY.skill)}.</td></tr>`;
-return `<header class="top hero"><div class="me">${avatar(st,i)}<div><h2>${esc(st.name)}</h2><span class="rank">${(st.streak||{}).n>=2?`<span class="streak">🔥 ${st.streak.n}-day streak</span>`:''}</span></div></div>
-<div class="xpbar" title="Your level goes up as you master skills."><div class="lab"><span>Skills mastered: ${L.n}</span><span>${L.toNext>0?skillsWord(L.toNext)+' to Level '+(L.l+1)+'!':'Every milestone reached!'}</span></div><div class="track"><div class="fill" style="width:${L.pct}%"></div></div></div>
-<div class="wallet" id="wallet"><span class="wl">Tashbar Bank balance</span><b id="bal" class="money">${fmt(st.balance)}</b></div>
-<div class="tools"><button class="icon-btn" data-act="sound" aria-label="Sound ${SND.on?'on':'off'}">${SND.on?'🔊':'🔇'}</button><button class="btn signout" data-act="signout">Sign out</button></div></header>
-${tlFindLevelCard(A.st)}${nextHTML}${window.p3HubHTML?p3HubHTML(st):''}
-<div class="hub">${journeyHTML(st,d)}
-<div class="worlds">${worlds}</div></div>
-<div class="lower"><section class="panel badgepanel"><div class="bph"><h3>🏅 Badges</h3><span class="bpc">${st.badges.filter(k=>BADGES.some(b=>b[0]===k)).length} of ${BADGES.length} earned</span></div><p class="cap">Earn a badge, get paid. Every badge goes in your bank.</p><div class="badges">${BADGES.map(b=>badgeCard(st,b)).join('')}</div></section>
-<section class="panel bank"><div class="bankhead"><div><h3>Tashbar Bank</h3><span class="acct">Savings account ····${esc(st.id.slice(-3))}</span></div><div class="avail"><span>Available balance</span><b class="money">${fmt(st.balance)}</b></div></div>
-<div class="stmt"><table><thead><tr><th>Date</th><th>Description</th><th class="amt">Amount</th><th class="rb">Balance</th></tr></thead><tbody>${led}</tbody></table></div>
-<p class="bnote">The Tashbar Bank pays no interest: Jews do not lend or borrow with interest (ribbis). Saving is still smart!</p></section></div>
-<p class="foot">Saved to the school</p>`;
 }
 function prettyWhy(w){ w=String(w||'').replace(/^Correct answer · (\S+)$/,(m,id)=>'Right answer: '+skillName(id)).replace(/^Right on the first try · (\S+)$/,(m,id)=>'First try: '+skillName(id)); return w.replace(/^Mastered (.+)$/,(m,id)=>'Mastered: '+skillName(id)).replace(/^First-try bonus: (.+)$/,(m,id)=>'First-try bonus: '+skillName(id)).replace(/^Boss challenge: (.+)$/,'Boss beaten: $1'); }
 function startMission(c,id,kind){
@@ -2231,7 +2192,7 @@ if(window.TashbarSound) TashbarSound.signIn('ms',r.token);
 return run('msLoad',r.token).then(d=>{
 SRV.states=d.states||{}; const me=(d.roster||[]).find(x=>x.id===r.sid)||{id:r.sid,name:r.name};
 if(!ROSTER.some(x=>x.id===me.id)) ROSTER.push({id:me.id,name:me.name});
-A.busy=false; A.pin=''; SND.win(); A.st=loadStudent(me); if(A.st.day.d!==today()) A.st.day={d:today(),n:0}; A.session=0; bumpStreak(A.st); A.view='hub'; render(); welcome(); setTimeout(()=>window.TLT&&TLT.notes(),2500);
+A.busy=false; A.pin=''; SND.win(); A.st=loadStudent(me); if(A.st.day.d!==today()) A.st.day={d:today(),n:0}; A.session=0; bumpStreak(A.st); A.view='hub'; render(); setTimeout(()=>window.TLT&&TLT.notes(),2500);
 });
 }).catch(e=>{ A.busy=false; A.pin=''; A.err='Can’t reach the school. Check the Wi-Fi and try again.'; render(); });
 } }

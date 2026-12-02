@@ -35,6 +35,7 @@ module.exports.page = async function (pg, map) {
         /* one route to each thing (HoS 2026-12-01, docs/SHELL-ROUTES-AUDIT.md): the Trophy Hall lives in My profile, not on the home; Start opens today's lesson at once */
         o.noTrophies = !h.querySelector('[data-shgo="trophies"]');  const st = h.querySelector('.sh-day .tlk-main'); o.startNow = !st || (st.getAttribute('data-shnow') || '') === ((SHK.workNow && SHK.workNow()) || '') && !!st.getAttribute('data-shnow');
         const sig0 = h.innerHTML; SH_SYNC(); o.quiet = h.innerHTML === sig0;
+        o.deleted = typeof window.welcome !== 'function' && typeof window.vHub !== 'function' && typeof window.journeyHTML !== 'function';   /* DELETED, not hidden (HoS 2026-12-02: "I need things actually deleted, not just covered up") */
       }
       const sid = TL_MAP.sid; window.SH_LIVE = 'test'; A.st.id = 'X-01'; TL_MAP.sid = 'X-01'; o.onForReal = SHK.on(); SH_SYNC(); o.hiddenForReal = o.onForReal && !home(); A.st.id = keep.id; TL_MAP.sid = sid; window.SH_LIVE = 'on';
       TL_MAP.grade = 1; SH_SYNC(); o.hiddenK1 = !home(); TL_MAP.grade = 5;
@@ -71,6 +72,7 @@ module.exports.page = async function (pg, map) {
     chk(o.noTrophies, 'the Trophy Hall is not on the home (it lives in My profile)');
     chk(o.startNow, 'the home\'s one Start opens today\'s lesson at once (SHK.workNow)');
     chk(o.quiet, 'drawing again with nothing changed changes nothing');
+    chk(o.deleted, 'the old Welcome back box, the old hub page and the old journey map are deleted from the page (they came back once when a file that hid them was cut)');
     chk(o.hiddenForReal && o.hiddenK1 && o.hiddenLock, 'with the switch on test only TEST- boys see it; never grade 1; never during a class lock');
     chk(o.cityOpen && o.cityHouse === 1 && o.cityKit && o.cityTiles === 'canteen,games,store' && o.cityClosed, 'Free time flies him to the Golden City: the Game Pavilion, the Store and the Canteen (only there), one house that brings him home (got ' + o.cityTiles + ')');
     chk((o.bankTab === 'money' || o.bankNew) && o.bankHidesHome && o.backHome, "My money opens (today's money page, or the rebuilt Treasury), and the home comes back when he goes home");
