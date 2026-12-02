@@ -38,6 +38,12 @@ function server() {
   const A = res('msSignInFast', '7411'), B = res('msSignInFast', '7412');
   if (!A || !A.token || !B || !B.token) return { fails: fails.concat('bonus tests (server): the made-up boys could not sign in'), oks: [] };
   const rows = sid => ev("moneyRowsFor_('" + sid + "')").filter(r => /^bt:/.test(r.key));
+  /* 0. the shipped default (HoS 2026-12-01, #1164: "turn off the level check everywhere"): PF_LC.ON is false, so no Level Check is
+        offered; the unit check offer still works. The Level Check bonus is then proven with the engine switched on inside this test. */
+  const lcShipped = ev('PF_LC.ON'), m0 = res('btMine', A.token);
+  if (!lcShipped && ((m0 && m0.offers) || []).some(o => o.kind === 'LEVEL_CHECK')) f('with the level check off (PF_LC.ON false) no Level Check bonus may be offered (got ' + JSON.stringify(m0 && m0.offers) + ')');
+  if (!lcShipped && !((m0 && m0.offers) || []).some(o => o.kind === 'UNIT_CHECK')) f('with the level check off, the finished unit\'s check must still be offered (got ' + JSON.stringify(m0 && m0.offers) + ')');
+  vm.runInContext('PF_LC.ON = true', rt.ctx);
   /* 1. the offers */
   const m1 = res('btMine', A.token);
   if (!m1 || !m1.ok || m1.amounts.LEVEL_CHECK !== LC || m1.amounts.UNIT_CHECK !== UC) f('btMine must give the amounts from BONUS_TESTS in cents (got ' + JSON.stringify(m1 && m1.amounts) + ')');
