@@ -98,14 +98,14 @@ function btMine(token) {
   var has = {}; paid.forEach(function (k) { has[k] = 1; });
   var mast = btMastered_(sid), lvls = {}; Object.keys(mast).forEach(function (id) { var l = btLevelOf_(id); if (l) lvls[l] = 1; });
   /* the Level Check of the level he is in now, once he has finished a lesson there */
-  if (amounts.LEVEL_CHECK && typeof pfLcAvail_ === 'function') {
+  if (amounts.LEVEL_CHECK && typeof pfLcBank_ === 'function') {   /* the optional bonus check exists even while the gate is off (HoS 2026-12-02) */
     var pl = {}; try { pl = plPlacements_()[sid] || {}; } catch (e) {}
     var g = null; try { g = kmGradeOf_(sid); } catch (e) {}
     var appr = ''; try { appr = pfAppr_(sid); } catch (e) {}
     PF_LC.SUBJ.forEach(function (k) {
       var L = pl[k] && pl[k].level ? Number(pl[k].level) : (g != null && g >= 0 ? Math.min(9, g + 1) : 0);
       if (!L || has['LEVEL_CHECK:' + k + L] || !lvls[k + L]) return;
-      try { if (pfLcAvail_(k, L, appr) && !pfLcHas_(sid, k, L)) offers.push({ kind: 'LEVEL_CHECK', subject: k, level: L, cents: amounts.LEVEL_CHECK }); } catch (e) {}
+      try { if (pfLcBank_(k, L, appr) && !pfLcHas_(sid, k, L)) offers.push({ kind: 'LEVEL_CHECK', subject: k, level: L, cents: amounts.LEVEL_CHECK }); } catch (e) {}
     });
   }
   /* a unit check: every lesson of the unit finished, its check never taken */
