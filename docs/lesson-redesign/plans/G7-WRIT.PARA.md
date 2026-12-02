@@ -96,3 +96,10 @@ No facts beyond everyday ones; nothing depends on a contested figure. The smoke-
 
 ## Independent review, applied (2026-12-02)
 Every big-moment edit has a real picture. Edits: .03 third slip is now "Meanwhile" (clearly wrong), .06 is grounded in his notes and keeps the $900 fact, .11's right fix points back at Shalom's handshake, .12 names Benny as the story's writer, .04 and .05 lines read cleanly. .10 now has a WE DO (the findall) with an I-do one-fix edit before it. Pictures: no flag; .04 review shows lunch; .12 opening shows the rainy walk (the wallet moved to the edit). Write judges re-tested with every reviewer text (good and bad). The teach-backs stay as I-do cards: the gate's proven-order shape puts every learn card before the Try its, and Grades 6-8 need the teach-back on a learn card.
+
+## Notes for later (from the build log)
+- Kit level, not changed in this unit: the check-question picture chips are generic emoji; the edit kind spaces "me my" oddly (.11).
+- With a real picture on every big-moment edit (master prompt 5.1), at 1366x768 the paragraph starts below the fold: he sees 1-2 lines and scrolls. A smaller read panel on edit screens (a kit change) would fix it.
+- The Leib write (.08) uses quote mode: the kit then asks for a speech word outside the marks (said, called, yelled ...); "panted" or an action alone gets that tip.
+- Write judges: trap phrases may skip one word ("is good" also matches "is a good"), so traps here are narrow phrases; vague answers are refused by a required content key instead. Every write was tested with the reviewer's good and bad answers (four rounds).
+- Teach-backs stay as the last I-do card: the proven-order shape puts every learn card before the Try its, and Grades 6-8 need the teach-back on a learn card.
