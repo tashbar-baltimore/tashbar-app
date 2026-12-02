@@ -1,0 +1,171 @@
+<!-- PortalClassWork.html (HoS 2026-12-01: "brilliantly simple. One click. Everything has one home"). Two pages of the staff portal
+     (StaffPortal.html) that replace the work parts of the classic "Your classes & independent work" tool (StaffClasses.html):
+       daywork    Teachers › Give work › Teacher Time work: a class, a school day, what the boys may open in that Teacher Time (ycAssign).
+       opentimes  Teachers › Plan › Who gets what, when: opening times and take-aways (ycAccess, ycSaveRule, ycDeleteRule, ycTakeAway, ycGiveBack).
+     Also read: ycMine (classes, days, what is assigned), calSetup (lessons, own lessons, worksheets), crClasses (boys' names).
+     Teacher Time times, "right now" and the school's settings are another page. Every save gives a result line with Undo. No money here. -->
+<style>
+#tp .cw-res{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#e6f6ec;color:#17663a;border-color:#bfe5cc}
+#tp .cw-res b{flex:1 1 240px;font-weight:700}
+#tp .cw-days{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+#tp .cw-day{display:flex;gap:14px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+#tp .cw-day:first-child{border-top:0}
+#tp .cw-day h4{flex:0 0 150px;font-size:15px;font-weight:800}
+#tp .cw-day p{flex:1 1 260px;font-size:14.5px}
+#tp .cw-day p small{color:var(--mut)}
+#tp .cw-day.cw-none p{color:var(--mut)}
+#tp .cw-tdy h4{color:var(--pri)}
+#tp .cw-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:#fff}
+#tp .cw-item span{flex:1}
+#tp .cw-item button{font-weight:800;color:var(--mut);padding:0 4px}
+#tp .cw-items{display:flex;flex-direction:column;gap:6px}
+#tp .cw-h{font-size:13px;font-weight:800;color:var(--mut);margin:4px 0 0}
+#tp .cw-pn{display:flex;flex-direction:column;gap:12px}
+#tp .cw-pn .p-pills{gap:6px}
+#tp .cw-pn .p-pill{padding:6px 12px;font-size:14px}
+#tp .cw-t{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+#tp .cw-rule{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+#tp .cw-rule>div{flex:1 1 240px}
+#tp .cw-rule small{color:var(--mut);font-size:13px}
+@media (max-width:600px){ #tp .cw-day h4{flex-basis:100%} }
+</style>
+<script>
+(function wait(){
+ if(!window.TL_PORTAL||!TL_PORTAL.add) return setTimeout(wait,60);
+ var K=TL_PORTAL.kit, P=K.P, $=K.$, esc=K.esc, call=K.call, tok=K.tok;
+ var W=P.CW={d:null,setup:null,names:{},bk:null,groups:null,acc:null,err:'',res:null,sel:'',E:null,B:null,R:null};
+ var PER={T1:'Teacher Time 1',T2:'Teacher Time 2'}, DY=['','Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+ function msg(e){ return String(e&&e.message||e).replace(/^Error:\s*/,''); }
+ function h12(t){ var m=/^(\d\d?):(\d\d)$/.exec(t||''); if(!m) return ''; var h=+m[1]; return (((h+11)%12)+1)+':'+m[2]+(h<12?' am':' pm'); }
+ function utc(d){ var p=String(d).split('-').map(Number); return new Date(Date.UTC(p[0],p[1]-1,p[2],12)); }
+ function dayName(d){ try{ var x=utc(d), t=W.d&&W.d.today===d?'Today':x.toLocaleDateString('en-US',{weekday:'long',timeZone:'UTC'}); return t+', '+x.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'}); }catch(e){ return d; } }
+ function dow(d){ try{ return utc(d).getUTCDay()||7; }catch(e){ return 0; } }
+ function nm(id){ return W.names[id]||'a boy'; }
+ function done(m,undo){ W.res={msg:m,undo:undo||null}; }
+ function resHTML(){ return (W.err?'<div class="p-note">'+esc(W.err)+'</div>':'')+(W.res?'<div class="p-note cw-res"><b>✓ '+esc(W.res.msg)+'</b>'+(W.res.undo?'<button class="p-btn p-light" data-pp="undo">Undo</button>':'')+'</div>':''); }
+ function panel(h){ $('tpPn').innerHTML='<button class="p-x" data-x="1">Close ✕</button><div class="cw-pn">'+h+'</div>'; $('tpDr').hidden=false; }
+ function shut(){ $('tpDr').hidden=true; }
+ function fail(b){ return function(e){ if(b) b.disabled=false; K.toast(msg(e)); }; }
+ function pill(on,attrs,label){ return '<button class="p-pill'+(on?' p-sel':'')+'" '+attrs+'>'+(on?'✓ ':'')+label+'</button>'; }
+ function tog(a,v){ var i=a.indexOf(v); if(i<0) a.push(v); else a.splice(i,1); }
+
+ /* the things a teacher can give: every lesson (his own first) and every worksheet */
+ function setup(){ if(W.setup) return Promise.resolve(W.setup); if(P.setup){ W.setup=P.setup; return Promise.resolve(W.setup); }
+  return call('calSetup',tok()).then(function(s){ W.setup=s||{lessons:[],sheets:[]}; return W.setup; }).catch(function(){ W.setup={lessons:[],sheets:[]}; return W.setup; }); }
+ function things(){ var S=W.setup||{}; return (S.sheets||[]).map(function(s){ return ['SHEET.'+s.id,s.name,'Worksheet']; }).concat(S.lessons||[]); }
+ function lname(id){ var x=things().filter(function(t){ return t[0]===id; })[0]; return x?x[1]:id; }
+ function find(q,n){ var w=q.toLowerCase(), L=things(); if(!w) return L.filter(function(x){ return /^(SHEET|TCH)\./.test(x[0]); }).slice(0,n);
+  return L.filter(function(x){ return (x[1]+' '+x[0]+' '+(x[2]||'')).toLowerCase().indexOf(w)>=0; }).slice(0,n); }
+ function pickHTML(L,attr){ return L.length?L.map(function(x){ return '<button '+attr(x)+'>'+esc(x[1])+' <small>'+esc(x[2]||'')+(/^(SHEET|TCH)\./.test(x[0])?'':' · '+esc(x[0]))+'</small></button>'; }).join(''):'<div style="padding:8px 10px;color:var(--mut);font-size:14px">No lesson matches.</div>'; }
+ /* a button to another portal tool (the portal opens [data-tool]) */
+ function tool(how,label,cls){ var i=K.toolIx?K.toolIx(how):-1; return i<0?'':'<button class="'+cls+'" data-tool="'+i+'">'+esc(label)+'</button>'; }
+ function names(){ return call('crClasses',tok()).then(function(r){ ((r&&r.boys)||[]).forEach(function(b){ W.names[b.id]=b.name; }); }).catch(function(){}); }
+
+ /* =================== TEACHER TIME WORK (daywork) =================== */
+ function dwLoad(){ W.err=''; W.res=null; W.d=null; K.render();
+  Promise.all([call('ycMine',tok()),setup(),names()]).then(function(r){ W.d=r[0]; var C=W.d.classes||[];
+   if(!C.some(function(c){ return c.id===W.sel; })) W.sel=((C.filter(function(c){ return c.period; })[0])||C[0]||{}).id||''; if(P.view==='daywork') K.render(); })
+   .catch(function(e){ W.err=msg(e); W.d={classes:[],days:[],settings:{days:[]}}; K.render(); }); }
+ function cls(){ return ((W.d&&W.d.classes)||[]).filter(function(c){ return c.id===W.sel; })[0]; }
+ function schoolDays(){ var D=W.d; return (D.days||[]).filter(function(d){ return (D.settings.days||[]).indexOf(dow(d))>=0; }); }
+ function dwHTML(){ var h=K.head('Teachers › Give work','Teacher Time work','Pick a class and a day. In that Teacher Time the boys can open only what you pick. A day with nothing is Independent Study.');
+  h+='<div class="p-w p-band">'+resHTML(); var D=W.d;
+  if(!D) return h+'<div class="p-empty">Loading your classes…</div></div>'+K.foot();
+  if(!D.classes.length) return h+'<div class="p-empty">You have no classes yet.<div class="p-acts" style="justify-content:center;margin-top:12px">'+tool('page:class','Make a class','p-btn')+'</div></div></div>'+K.foot();
+  h+='<div class="p-pills" style="margin-bottom:16px">'+D.classes.map(function(c){ return '<button class="p-pill'+(c.id===W.sel?' p-sel':'')+'" data-pp="cls" data-id="'+esc(c.id)+'">'+esc(c.name)+' <small>'+(c.period?PER[c.period]:'no Teacher Time')+'</small></button>'; }).join('')+'</div>';
+  var c=cls(); if(!c) return h+'</div>'+K.foot();
+  h+='<p class="p-small2" style="margin:-6px 0 14px">'+c.sids.length+' boy'+(c.sids.length===1?'':'s')+' '+tool('page:class','Change who is in it','p-link')+'</p>';
+  if(!c.period) return h+'<div class="p-note">'+esc(c.name)+' has no Teacher Time yet. Set it first in Teachers › Plan › Class schedule.</div></div>'+K.foot();
+  if(D.settings.live==='off') h+='<div class="p-note">Teacher Time is switched off for the school right now, so boys use the app as usual.</div>';
+  h+='<div class="cw-days">'+schoolDays().map(function(d){ var w=c.assigned.filter(function(a){ return a.date===d; })[0];
+   return '<div class="cw-day'+(w?'':' cw-none')+(d===D.today?' cw-tdy':'')+'"><h4>'+esc(dayName(d))+'</h4><p>'+(w?w.skills.map(function(s){ return esc(w.names[s]||lname(s)); }).join(' · ')+(w.sids.length?' <small>(for '+w.sids.length+' chosen boy'+(w.sids.length===1?'':'s')+')</small>':''):'Nothing yet: Independent Study')+'</p><button class="p-btn '+(w?'p-light':'')+'" data-pp="day" data-d="'+esc(d)+'">'+(w?'Change':'Give work')+'</button></div>'; }).join('')+'</div>';
+  return h+'</div>'+K.foot(); }
+ function dwPanel(){ var E=W.E, c=cls(); if(!E||!c) return;
+  panel('<h2>'+esc(dayName(E.date))+'</h2><p class="p-small2">'+esc(c.name)+' · '+PER[c.period]+'</p>'
+   +'<div class="cw-h">What they open ('+E.skills.length+' of 12)</div><div class="p-chips">'+(E.skills.length?E.skills.map(function(s,i){ return '<span class="p-chip">'+esc(E.nm[s]||lname(s))+' <button data-pp="dwrm" data-i="'+i+'" aria-label="Remove">✕</button></span>'; }).join(''):'<span class="p-small2">Nothing yet. Find a lesson or worksheet below.</span>')+'</div>'
+   +'<input class="p-in" id="cwQ" placeholder="Find a lesson or worksheet…" autocomplete="off"><div class="p-pick" id="cwPk" hidden></div>'
+   +'<div class="cw-h">Who</div><div class="p-pills">'+pill(!E.sids.length,'data-pp="dwall"','The whole class')+c.sids.map(function(s){ return pill(E.sids.indexOf(s)>=0,'data-pp="dwboy" data-id="'+esc(s)+'"',esc(nm(s))); }).join('')+'</div>'
+   +'<button class="p-go" data-pp="dwsave"'+(E.skills.length||E.had?'':' disabled')+'>'+(E.skills.length?'Save for '+esc(dayName(E.date).split(',')[0]):'Clear this day')+'</button>');
+  dwPick(); }
+ function dwPick(){ var q=$('cwQ'), p=$('cwPk'); if(!q||!p) return; var L=find(q.value.trim(),30); if(!L.length&&!q.value.trim()){ p.hidden=true; return; }
+  p.innerHTML=pickHTML(L,function(x){ return 'data-pp="dwadd" data-id="'+esc(x[0])+'" data-n="'+esc(x[1])+'"'; }); p.hidden=false; }
+ function dwClick(d,b){
+  if(d.pp==='cls'){ W.sel=d.id; W.res=null; K.render(); return; }
+  var c=cls();
+  if(d.pp==='day'&&c){ var w=c.assigned.filter(function(a){ return a.date===d.d; })[0]; W.E={date:d.d,skills:w?w.skills.slice():[],sids:w?w.sids.slice():[],nm:w?Object.assign({},w.names):{},had:!!w}; dwPanel(); return; }
+  var E=W.E;
+  if(d.pp==='dwadd'&&E){ if(E.skills.indexOf(d.id)<0){ if(E.skills.length>=12){ K.toast('Up to 12 things a day.'); return; } E.skills.push(d.id); E.nm[d.id]=d.n; } dwPanel(); var q=$('cwQ'); if(q) q.focus(); return; }
+  if(d.pp==='dwrm'&&E){ E.skills.splice(+d.i,1); dwPanel(); return; }
+  if(d.pp==='dwall'&&E){ E.sids=[]; dwPanel(); return; }
+  if(d.pp==='dwboy'&&E){ tog(E.sids,d.id); dwPanel(); return; }
+  /* save; Undo puts back what that day had before (or clears it) */
+  if(d.pp==='dwsave'&&E&&c){ b.disabled=true; var cid=c.id, cname=c.name, old=c.assigned.filter(function(a){ return a.date===E.date; })[0], dn=dayName(E.date), n=E.skills.length;
+   call('ycAssign',tok(),cid,E.date,E.skills,E.sids).then(function(r){ W.d=r; shut(); W.E=null;
+    done(n?cname+', '+dn+': '+n+(n===1?' thing':' things')+' to open in Teacher Time.':cname+', '+dn+': cleared, so it is Independent Study.',function(){ return call('ycAssign',tok(),cid,E.date,old?old.skills:[],old?old.sids:[]).then(function(r2){ W.d=r2; }); });
+    K.render(); }).catch(fail(b)); return; }
+ }
+
+
+ /* =================== WHO GETS WHAT, WHEN (opentimes) =================== */
+ function acLoad(){ W.err=''; W.res=null; W.acc=null; K.render();
+  call('ycAccess',tok()).then(function(r){ W.acc=r; if(P.view==='opentimes') K.render(); }).catch(function(e){ W.err=msg(e); W.acc={doors:[],classes:[],boys:[],rules:[],takeaways:[]}; K.render(); }); }
+ function door(id){ var d=(W.acc.doors||[]).filter(function(x){ return x.id===id; })[0]; return d?d.icon+' '+d.name:id; }
+ function ruleWho(r){ return r.classId?(r.cls||'a class'):(r.sids.length+' chosen boy'+(r.sids.length===1?'':'s')); }
+ function acHTML(){ var h=K.head('Teachers › Plan','Who gets what, when','In the afternoon only class work and Independent Study are open. Open more at set times, or take something away from a boy for a while.');
+  h+='<div class="p-w p-band">'+resHTML(); var A=W.acc, head=(K.me()||{}).head;
+  if(!A) return h+'<div class="p-empty">Loading…</div></div>'+K.foot();
+  h+='<div class="p-cards2">'
+   +'<section class="p-stp"><h3>Opening times</h3>'+(A.rules.length?'<div class="p-list">'+A.rules.map(function(r){ var can=r.mine||head; return '<div class="p-li cw-rule"><div><b>'+esc(h12(r.from))+'–'+esc(h12(r.to))+'</b> '+esc((r.days||[]).map(function(d){ return DY[d]; }).join(' '))+' · '+esc(ruleWho(r))+(r.when==='core'?' · after their must-do':'')+'<br><small>'+r.doors.map(door).map(esc).join(' · ')+' · by '+esc(r.by)+'</small></div>'+(can?'<button class="p-btn p-light" data-pp="rule" data-id="'+esc(r.id)+'">Change</button>':'')+'</div>'; }).join('')+'</div>':'<p class="p-small2">No opening times yet. In the afternoon only class work and Independent Study are open.</p>')
+   +'<div class="p-acts"><button class="p-btn" data-pp="rule" data-id="">+ New opening time</button></div></section>'
+   +'<section class="p-stp"><h3>Taken away</h3>'+(A.takeaways.length?'<div class="p-list">'+A.takeaways.map(function(t){ var can=t.mine||head; return '<div class="p-li cw-rule"><div><b>'+esc(t.names.join(', '))+'</b> · '+t.doors.map(door).map(esc).join(' · ')+'<br><small>until '+esc(new Date(t.until).toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))+(t.why?' · '+esc(t.why):'')+' · by '+esc(t.by)+'</small></div>'+(can?'<button class="p-btn p-light" data-pp="back" data-id="'+esc(t.id)+'">Give it back now</button>':'')+'</div>'; }).join('')+'</div>':'<p class="p-small2">Nothing is taken away.</p>')
+   +'<div class="p-acts"><button class="p-btn" data-pp="nox">− Take something away</button></div></section></div>';
+  return h+'</div>'+K.foot(); }
+ function ruleKeep(){ var R=W.R, f=$('cwRf'), t=$('cwRt'), y=$('cwNy'); if(R&&R.r){ if(f) R.r.from=f.value; if(t) R.r.to=t.value; } if(R&&R.n&&y) R.n.why=y.value; }
+ function rulePanel(){ var A=W.acc, R=W.R.r;
+  panel('<h2>'+(R.id?'Change opening time':'New opening time')+'</h2>'
+   +'<div class="cw-h">What opens</div><div class="p-pills">'+A.doors.filter(function(d){ return d.rule; }).map(function(d){ return pill(R.doors.indexOf(d.id)>=0,'data-pp="rdoor" data-id="'+esc(d.id)+'"',d.icon+' '+esc(d.name)); }).join('')+'</div>'
+   +'<div class="cw-h">Days</div><div class="p-pills">'+[1,2,3,4,5,7].map(function(d){ return pill(R.days.indexOf(d)>=0,'data-pp="rday" data-d="'+d+'"',DY[d]); }).join('')+'</div>'
+   +'<div class="cw-t"><input class="p-in" type="time" id="cwRf" value="'+esc(R.from)+'"><span>to</span><input class="p-in" type="time" id="cwRt" value="'+esc(R.to)+'"></div>'
+   +'<div class="p-pills">'+pill(R.when==='core','data-pp="rwhen" data-v="core"','Only boys who finished their must-do')+pill(R.when!=='core','data-pp="rwhen" data-v="any"','Every boy')+'</div>'
+   +'<div class="cw-h">For whom</div><div class="p-pills">'+A.classes.map(function(c){ return pill(R.classId===c.id,'data-pp="rcls" data-id="'+esc(c.id)+'"',esc(c.name)); }).join('')+pill(!R.classId,'data-pp="rcls" data-id=""','Chosen boys')+'</div>'
+   +(R.classId?'':'<div class="p-boys">'+(A.boys.map(function(b){ var on=R.sids.indexOf(b.id)>=0; return '<button class="p-boy'+(on?' p-sel':'')+'" data-pp="rboy" data-id="'+esc(b.id)+'">'+(on?'✓ ':'')+esc(b.name)+'</button>'; }).join('')||'<p class="p-small2">You have no boys in your classes yet.</p>')+'</div>')
+   +'<div class="p-acts"><button class="p-btn" data-pp="rsave">Save</button>'+(R.id?'<button class="p-btn p-red" data-pp="rdel">Remove</button>':'')+'</div>'); }
+ function noxPanel(){ var A=W.acc, N=W.R.n;
+  panel('<h2>Take something away</h2><p class="p-small2">It comes back by itself at the time you pick. This holds all day, not only in the afternoon.</p>'
+   +'<div class="cw-h">Which boys</div><div class="p-boys">'+(A.boys.map(function(b){ var on=N.sids.indexOf(b.id)>=0; return '<button class="p-boy'+(on?' p-sel':'')+'" data-pp="nboy" data-id="'+esc(b.id)+'">'+(on?'✓ ':'')+esc(b.name)+'</button>'; }).join('')||'<p class="p-small2">You have no boys in your classes yet.</p>')+'</div>'
+   +'<div class="cw-h">What</div><div class="p-pills">'+A.doors.filter(function(d){ return d.id!=='all'; }).map(function(d){ return pill(N.doors.indexOf(d.id)>=0,'data-pp="ndoor" data-id="'+esc(d.id)+'"',d.icon+' '+esc(d.name)); }).join('')+'</div>'
+   +'<div class="cw-h">Until</div><div class="p-pills">'+[['Tomorrow morning',1],['In 2 days',2],['In 3 days',3],['In a week',7]].map(function(o){ return pill(N.days===o[1],'data-pp="ndays" data-v="'+o[1]+'"',o[0]); }).join('')+'</div>'
+   +'<label class="p-f"><span>Why (only staff see this; optional)</span><input class="p-in" id="cwNy" maxlength="120" value="'+esc(N.why)+'"></label>'
+   +'<button class="p-go" data-pp="nsave"'+(N.sids.length&&N.doors.length?'':' disabled')+'>Take it away</button>'); }
+ function ids(L){ return (L||[]).map(function(x){ return x.id; }); }
+ function newId(before,after){ return ids(after).filter(function(i){ return before.indexOf(i)<0; })[0]; }
+ function plain(r){ return {id:r.id,doors:r.doors.slice(),days:(r.days||[1,2,3,4]).slice(),from:r.from,to:r.to,when:r.when,classId:r.classId,sids:(r.sids||[]).slice()}; }
+ function acClick(d,b){ var A=W.acc; if(!A) return; ruleKeep();
+  if(d.pp==='rule'){ var r=A.rules.filter(function(x){ return x.id===d.id; })[0]; W.R={r:r?plain(r):{doors:[],days:[1,2,3,4],from:'15:00',to:'15:30',when:'core',classId:(A.classes[0]||{}).id||'',sids:[]}}; rulePanel(); return; }
+  if(d.pp==='nox'){ W.R={n:{sids:[],doors:[],days:1,why:''}}; noxPanel(); return; }
+  var R=W.R&&W.R.r, N=W.R&&W.R.n;
+  if(R&&/^r(door|day|when|cls|boy)$/.test(d.pp)){ if(d.pp==='rdoor') tog(R.doors,d.id); if(d.pp==='rday') tog(R.days,+d.d); if(d.pp==='rwhen') R.when=d.v; if(d.pp==='rcls') R.classId=d.id; if(d.pp==='rboy') tog(R.sids,d.id); rulePanel(); return; }
+  if(N&&/^n(boy|door|days)$/.test(d.pp)){ if(d.pp==='nboy') tog(N.sids,d.id); if(d.pp==='ndoor') tog(N.doors,d.id); if(d.pp==='ndays') N.days=+d.v; noxPanel(); return; }
+  if(d.pp==='rsave'&&R){ b.disabled=true; var old=R.id?plain(A.rules.filter(function(x){ return x.id===R.id; })[0]):null, before=ids(A.rules);
+   call('ycSaveRule',tok(),R).then(function(r){ W.acc=r; shut(); var nid=newId(before,r.rules);
+    done(old?'Opening time changed.':'Opening time saved: '+h12(R.from)+'–'+h12(R.to)+'.',function(){ return (old?call('ycSaveRule',tok(),old):call('ycDeleteRule',tok(),nid)).then(function(r2){ W.acc=r2; }); }); K.render(); }).catch(fail(b)); return; }
+  if(d.pp==='rdel'&&R){ b.disabled=true; var gone=plain(A.rules.filter(function(x){ return x.id===R.id; })[0]);
+   call('ycDeleteRule',tok(),R.id).then(function(r){ W.acc=r; shut(); done('Opening time removed.',function(){ return call('ycSaveRule',tok(),gone).then(function(r2){ W.acc=r2; }); }); K.render(); }).catch(fail(b)); return; }
+  if(d.pp==='nsave'&&N){ b.disabled=true; var dt=new Date(); dt.setDate(dt.getDate()+N.days); dt.setHours(7,0,0,0); var bf=ids(A.takeaways);
+   call('ycTakeAway',tok(),{sids:N.sids,doors:N.doors,until:dt.getTime(),why:N.why}).then(function(r){ W.acc=r; shut(); var nid=newId(bf,r.takeaways);
+    done('Taken away until '+dt.toLocaleDateString([], {weekday:'long'})+' morning.',nid?function(){ return call('ycGiveBack',tok(),nid).then(function(r2){ W.acc=r2; }); }:null); K.render(); }).catch(fail(b)); return; }
+  if(d.pp==='back'){ b.disabled=true; var t=A.takeaways.filter(function(x){ return x.id===d.id; })[0];
+   call('ycGiveBack',tok(),d.id).then(function(r){ W.acc=r; done('Given back to '+t.names.join(', ')+'.',t.until>Date.now()+120000?function(){ return call('ycTakeAway',tok(),{sids:t.sids,doors:t.doors,until:t.until,why:t.why}).then(function(r2){ W.acc=r2; }); }:null); K.render(); }).catch(fail(b)); return; }
+ }
+
+ /* =================== shared: Undo, typing =================== */
+ function withUndo(f){ return function(d,b){ if(d.pp==='undo'&&W.res&&W.res.undo){ b.disabled=true; var u=W.res.undo; W.res.undo=null;
+   Promise.resolve().then(u).then(function(){ W.res={msg:'Undone. It is back the way it was.'}; K.render(); }).catch(function(e){ b.disabled=false; K.toast(msg(e)); }); return; } W.err=''; return f(d,b); }; }
+ function input(e){ var id=e.target.id;
+  if(id==='cwQ') dwPick(); }
+
+
+ TL_PORTAL.add('daywork',{ load:dwLoad, html:dwHTML, click:withUndo(dwClick), input:input });
+ TL_PORTAL.add('opentimes',{ load:acLoad, html:acHTML, click:withUndo(acClick), input:input });
+})();
+</script>

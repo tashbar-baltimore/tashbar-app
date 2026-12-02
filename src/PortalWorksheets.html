@@ -1,0 +1,121 @@
+<!-- PortalWorksheets.html (HoS 2026-12-01: "brilliantly simple. One click"). Teachers › Prepare › Worksheets, in the staff portal.
+     Replaces the Worksheets part of the classic "Your classes" tool (StaffClasses.html): my worksheets, write one, upload a PDF or
+     photos (each page becomes a picture in the browser, as before), see who started and who handed in, see one boy's sheet with his
+     writing on it, let him fix it, remove one. Server calls (all existing, src/ClassesBucket.js): ycSheets, ycSheetNew, ycSheetPage,
+     ycSheetReady, ycSheetDelete, ycSheetWork, ycSheetAnswer, ycSheetImg, ycSheetReopen. Staff only; no money here. -->
+<style>
+#tp .ws-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line)}
+#tp .ws-row:first-child{border-top:0}
+#tp .ws-row>div{flex:1 1 220px}
+#tp .ws-row b{font-weight:700}
+#tp .ws-row small{display:block;color:var(--mut);font-size:13px}
+#tp .ws-box{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+#tp .ws-pn{display:flex;flex-direction:column;gap:12px}
+#tp .ws-pn canvas{display:block;width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}
+#tp .ws-res{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#e6f6ec;color:#17663a;border-color:#bfe5cc}
+#tp .ws-res b{flex:1 1 240px;font-weight:700}
+</style>
+<script>
+(function wait(){
+ if(!window.TL_PORTAL||!TL_PORTAL.add) return setTimeout(wait,60);
+ var K=TL_PORTAL.kit, P=K.P, $=K.$, esc=K.esc, call=K.call, tok=K.tok;
+ var S=P.WS={list:null,err:'',res:'',rm:'',F:null,V:null};
+ function msg(e){ return String(e&&e.message||e).replace(/^Error:\s*/,''); }
+ function when(t){ try{ return new Date(t).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'}); }catch(e){ return ''; } }
+ function tool(how,label){ var i=K.toolIx?K.toolIx(how):-1; return i<0?'':'<button class="p-link" data-tool="'+i+'">'+esc(label)+'</button>'; }
+ function panel(h){ $('tpPn').innerHTML='<button class="p-x" data-x="1">Close ✕</button><div class="ws-pn">'+h+'</div>'; $('tpDr').hidden=false; }
+ function shut(){ $('tpDr').hidden=true; S.F=null; S.V=null; }
+ function load(){ S.err=''; S.res=''; S.rm=''; S.list=null; K.render();
+  call('ycSheets',tok()).then(function(l){ S.list=l||[]; if(P.view==='worksheets') K.render(); }).catch(function(e){ S.err=msg(e); S.list=[]; K.render(); }); }
+ function mine(){ return (S.list||[]).filter(function(w){ return w.mine; }); }
+ function html(){ var h=K.head('Teachers › Prepare','Worksheets','Write one here or upload a PDF. Boys write, draw and type right on it, then hand it in.');
+  h+='<div class="p-w p-band">'+(S.err?'<div class="p-note">'+esc(S.err)+'</div>':'')+(S.res?'<div class="p-note ws-res"><b>✓ '+esc(S.res)+'</b></div>':'');
+  h+='<div class="p-acts" style="margin:0 0 18px"><button class="p-btn" data-pp="write">✍️ Write one</button><button class="p-btn" data-pp="upload">⬆️ Upload a PDF or photos</button></div>';
+  if(!S.list) return h+'<div class="p-empty">Loading your worksheets…</div></div>'+K.foot();
+  var L=mine();
+  if(!L.length) return h+'<div class="p-empty">No worksheets yet.</div></div>'+K.foot();
+  h+='<div class="ws-box">'+L.map(function(w){ var rm=S.rm===w.id;
+   return '<div class="ws-row"><div><b>'+esc(w.title)+'</b><small>'+w.pages+' page'+(w.pages===1?'':'s')+(w.kind==='text'?' · written here':' · uploaded')+'</small></div>'
+    +(rm?'<span class="p-small2">Remove it? Boys keep work they handed in.</span><button class="p-btn p-red" data-pp="rm2" data-id="'+esc(w.id)+'">Yes, remove</button><button class="p-btn p-light" data-pp="rm0">Keep</button>'
+       :'<button class="p-btn p-light" data-pp="work" data-id="'+esc(w.id)+'">See their work</button><button class="p-btn p-red" data-pp="rm" data-id="'+esc(w.id)+'">Remove</button>')+'</div>'; }).join('')+'</div>';
+  h+='<p class="p-small2" style="margin-top:12px">Give one to boys: '+tool('page:daywork','Teacher Time work')+tool('page:isbuckets','Independent Study lists')+'</p>';
+  return h+'</div>'+K.foot(); }
+
+ /* ---------- write one / upload one ---------- */
+ function writePanel(){ var F=S.F;
+  panel('<h2>Write a worksheet</h2><p class="p-small2">One question on each line. The app makes a clean page (8 questions a page) with room to answer.</p>'
+   +'<label class="p-f"><span>Title</span><input class="p-in" id="wsT" maxlength="80" value="'+esc(F.title)+'" placeholder="For example: Parshas Vayeitzei review"></label>'
+   +'<label class="p-f"><span>Questions (up to 40)</span><textarea class="p-in" id="wsL" rows="10" style="min-height:200px" placeholder="Who did Yaakov meet at the well?&#10;Draw the ladder in Yaakov’s dream.">'+esc(F.lines)+'</textarea></label>'
+   +'<button class="p-go" data-pp="dowrite">Make the worksheet</button>'); }
+ function upPanel(){ var F=S.F;
+  panel('<h2>Upload a worksheet</h2><p class="p-small2">A PDF (up to 20 pages), or photos of the pages (JPG or PNG, in order). Each page becomes a page they can write on.</p>'
+   +'<label class="p-f"><span>Title</span><input class="p-in" id="wsT" maxlength="80" value="'+esc(F.title)+'" placeholder="For example: Fractions practice, page 42"></label>'
+   +'<label class="p-f"><span>The file</span><input class="p-in" type="file" id="wsF" accept="application/pdf,image/jpeg,image/png" multiple></label>'
+   +'<p><b id="wsProg"></b></p><button class="p-go" id="wsGo" data-pp="doupload">Upload</button>'); }
+ function prog(t,busy){ var x=$('wsProg'), g=$('wsGo'); if(x) x.textContent=t; if(g) g.disabled=!!busy; }
+ function toJpeg(src,maxW){ return new Promise(function(ok,no){ var im=new Image(); im.onload=function(){ var sc=Math.min(1,maxW/im.width), c=document.createElement('canvas'); c.width=Math.round(im.width*sc); c.height=Math.round(im.height*sc);
+  var g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0,c.width,c.height); var q=0.85, d=c.toDataURL('image/jpeg',q); while(d.length>1.8e6&&q>0.4){ q-=0.15; d=c.toDataURL('image/jpeg',q); } ok(d); };
+  im.onerror=function(){ no(new Error('That picture could not be opened. Please use a JPG or PNG photo.')); }; im.src=src; }); }
+ function readUrl(f){ return new Promise(function(ok,no){ var r=new FileReader(); r.onload=function(){ ok(r.result); }; r.onerror=function(){ no(new Error('That file could not be read.')); }; r.readAsDataURL(f); }); }
+ function pdfLib(){ if(window.pdfjsLib) return Promise.resolve(window.pdfjsLib); return new Promise(function(ok,no){ var s=document.createElement('script'); s.src='/vendor/pdf.min.js';
+  s.onload=function(){ if(!window.pdfjsLib) return no(new Error('The PDF reader did not load.')); window.pdfjsLib.GlobalWorkerOptions.workerSrc='/vendor/pdf.worker.min.js'; ok(window.pdfjsLib); };
+  s.onerror=function(){ no(new Error('The PDF reader did not load. Try photos of the pages instead.')); }; document.head.appendChild(s); }); }
+ async function pdfPages(file){ var lib=await pdfLib(), doc=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise, out=[];
+  if(doc.numPages>20) throw new Error('That PDF has '+doc.numPages+' pages. A worksheet can have up to 20.');
+  for(var i=1;i<=doc.numPages;i++){ var pg=await doc.getPage(i), v0=pg.getViewport({scale:1}), v=pg.getViewport({scale:Math.min(2.5,1600/v0.width)}), c=document.createElement('canvas'); c.width=Math.round(v.width); c.height=Math.round(v.height);
+   var g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); await pg.render({canvasContext:g,viewport:v}).promise; out.push(await toJpeg(c.toDataURL('image/png'),1600)); }
+  return out; }
+ async function upload(files){ var F=S.F; F.title=($('wsT')||{}).value||'';
+  if(!F.title.trim()){ K.toast('Give the worksheet a title.'); return; } if(!files.length){ K.toast('Pick the file first.'); return; }
+  prog('Getting the pages ready…',true);
+  try{ var pages=[], pdf=files.filter(function(f){ return /pdf$/i.test(f.type)||/\.pdf$/i.test(f.name); })[0];
+   if(pdf) pages=await pdfPages(pdf); else { for(var i=0;i<Math.min(files.length,20);i++){ var f=files[i]; if(!/^image\/(jpeg|png)$/.test(f.type)) throw new Error(f.name+': please use a PDF, JPG or PNG.'); pages.push(await toJpeg(await readUrl(f),1600)); } }
+   var n=await call('ycSheetNew',tok(),{title:F.title,kind:'pages'});
+   for(var j=0;j<pages.length;j++){ prog('Uploading page '+(j+1)+' of '+pages.length+'…',true); await call('ycSheetPage',tok(),n.id,j,pages[j]); }
+   S.list=await call('ycSheetReady',tok(),n.id,pages.length); shut(); S.res='Uploaded: '+F.title+' ('+pages.length+' page'+(pages.length===1?'':'s')+').'; K.render();
+  }catch(e){ prog('',false); K.toast(msg(e)); } }
+
+ /* ---------- their work, and one boy's sheet ---------- */
+ var PW=1000, PH=1294, U=10000;
+ function textPage(sh,i){ var c=document.createElement('canvas'); c.width=PW; c.height=PH; var g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,PW,PH);
+  var y=70; if(i===0){ g.fillStyle='#111827'; g.font='bold 40px Barlow,Arial,sans-serif'; g.fillText(String(sh.title).slice(0,60),60,y+10); y+=50; g.strokeStyle='#CBD5E1'; g.lineWidth=2; g.beginPath(); g.moveTo(60,y); g.lineTo(PW-60,y); g.stroke(); y+=40; }
+  g.font='26px Barlow,Arial,sans-serif';
+  (sh.lines||[]).slice(i*8,i*8+8).forEach(function(t,j){ g.fillStyle='#111827'; var out=[], line=''; ((i*8+j+1)+'. '+t).split(' ').forEach(function(w){ var tr=line?line+' '+w:w; if(g.measureText(tr).width>PW-120){ out.push(line); line=w; } else line=tr; }); out.push(line);
+   out.slice(0,3).forEach(function(l){ g.fillText(l,60,y); y+=34; }); g.strokeStyle='#E2E8F0'; g.lineWidth=2; for(var k=0;k<2;k++){ y+=36; g.beginPath(); g.moveTo(80,y); g.lineTo(PW-60,y); g.stroke(); } y+=44; });
+  return c.toDataURL('image/png'); }
+ async function draw(a){ var box=$('wsView'); if(!box||!a) return; var sh=a.sheet, work=a.work||{pages:[]}; box.innerHTML='';
+  for(var i=0;i<(sh.pages||1);i++){ var src; try{ src=sh.kind==='text'?textPage(sh,i):await call('ycSheetImg',tok(),sh.id,i); }catch(e){ box.insertAdjacentHTML('beforeend','<p class="p-small2">Page '+(i+1)+' did not load.</p>'); continue; }
+   var im=await new Promise(function(ok){ var x=new Image(); x.onload=function(){ ok(x); }; x.onerror=function(){ ok(null); }; x.src=src; }); if(!im) continue;
+   var c=document.createElement('canvas'); c.width=im.width; c.height=im.height; var g=c.getContext('2d'); g.drawImage(im,0,0); var f=c.width/U, p=(work.pages||[])[i]||{s:[],t:[]};
+   g.lineCap='round'; g.lineJoin='round'; (p.s||[]).forEach(function(st){ g.strokeStyle=st.c; g.lineWidth=Math.max(1.5,st.w*f); g.beginPath(); g.moveTo(st.p[0]*f,st.p[1]*f); if(st.p.length===2) g.lineTo(st.p[0]*f+0.1,st.p[1]*f); for(var j=2;j<st.p.length;j+=2) g.lineTo(st.p[j]*f,st.p[j+1]*f); g.stroke(); });
+   g.fillStyle='#1E3A8A'; g.font='600 '+Math.round(18*c.width/900)+'px Barlow,Arial,sans-serif'; (p.t||[]).forEach(function(t){ String(t.v||'').split('\n').forEach(function(l,k){ g.fillText(l,t.x*f+6,t.y*f+Math.round(22*c.width/900)*(k+1)); }); });
+   if(!$('wsView')) return; box.appendChild(c); } }
+ function workPanel(){ var V=S.V, W=V.w;
+  if(!W) return panel('<h2>Their work</h2><p class="p-small2">Loading…</p>');
+  var hd=W.boys.filter(function(b){ return b.status==='handed'; }).length;
+  panel('<h2>'+esc(W.sheet.title)+'</h2><p class="p-small2">'+hd+' handed in · '+(W.boys.length-hd)+' still working</p>'
+   +(W.boys.length?'<div class="ws-box">'+W.boys.map(function(b){ return '<div class="ws-row"><div><b>'+esc(b.name)+'</b><small>'+(b.status==='handed'?'✅ handed in':'✏️ working')+' · '+esc(when(b.at))+'</small></div><button class="p-btn p-light" data-pp="one" data-sid="'+esc(b.sid)+'">See his sheet</button>'+(b.status==='handed'?'<button class="p-btn p-light" data-pp="reopen" data-sid="'+esc(b.sid)+'">Let him fix it</button>':'')+'</div>'; }).join('')+'</div>'
+     :'<p class="p-small2">No boy has started it yet.</p>')); }
+ function onePanel(){ var V=S.V, b=(V.w.boys.filter(function(x){ return x.sid===V.sid; })[0])||{};
+  panel('<button class="p-link" data-pp="backw" style="align-self:flex-start">‹ All boys</button><h2>'+esc(b.name||'')+'</h2><p class="p-small2">'+esc(V.w.sheet.title)+' · '+(b.status==='handed'?'handed in':'still working')+'</p>'
+   +(b.status==='handed'?'<div class="p-acts"><button class="p-btn p-light" data-pp="reopen" data-sid="'+esc(V.sid)+'">Let him fix it</button></div>':'')+'<div id="wsView"><p class="p-small2">Loading his sheet…</p></div>'); }
+
+ function click(d,b){ S.err='';
+  if(d.pp==='write'){ S.F={title:'',lines:''}; writePanel(); return; }
+  if(d.pp==='upload'){ S.F={title:''}; upPanel(); return; }
+  if(d.pp==='dowrite'){ var F=S.F; F.title=$('wsT').value; F.lines=$('wsL').value; var lines=F.lines.split('\n').map(function(x){ return x.trim(); }).filter(Boolean); b.disabled=true;
+   call('ycSheetNew',tok(),{title:F.title,kind:'text',lines:lines}).then(function(r){ S.list=r.sheets||S.list; shut(); S.res='Made: '+F.title.trim()+' ('+lines.length+' question'+(lines.length===1?'':'s')+').'; K.render(); }).catch(function(e){ b.disabled=false; K.toast(msg(e)); }); return; }
+  if(d.pp==='doupload'){ var f=$('wsF'); upload(f&&f.files?[].slice.call(f.files):[]); return; }
+  if(d.pp==='rm'){ S.rm=d.id; K.render(); return; }
+  if(d.pp==='rm0'){ S.rm=''; K.render(); return; }
+  if(d.pp==='rm2'){ b.disabled=true; var t=(S.list.filter(function(w){ return w.id===d.id; })[0]||{}).title||'';
+   call('ycSheetDelete',tok(),d.id).then(function(l){ S.list=l||[]; S.rm=''; S.res='Removed: '+t+'.'; K.render(); }).catch(function(e){ b.disabled=false; K.toast(msg(e)); }); return; }
+  if(d.pp==='work'){ S.V={id:d.id,w:null}; workPanel(); call('ycSheetWork',tok(),d.id).then(function(w){ if(!S.V||S.V.id!==d.id) return; S.V.w=w; workPanel(); }).catch(function(e){ K.toast(msg(e)); }); return; }
+  if(d.pp==='backw'&&S.V){ S.V.sid=''; workPanel(); return; }
+  if(d.pp==='one'&&S.V&&S.V.w){ var V=S.V; V.sid=d.sid; onePanel(); call('ycSheetAnswer',tok(),V.w.sheet.id,d.sid).then(function(a){ if(S.V!==V||V.sid!==d.sid) return; draw(a); }).catch(function(e){ var x=$('wsView'); if(x) x.innerHTML='<p class="p-small2">'+esc(msg(e))+'</p>'; }); return; }
+  if(d.pp==='reopen'&&S.V&&S.V.w){ b.disabled=true; var V2=S.V, nm=(V2.w.boys.filter(function(x){ return x.sid===d.sid; })[0]||{}).name||'He';
+   call('ycSheetReopen',tok(),V2.w.sheet.id,d.sid).then(function(w){ V2.w=w; V2.sid=''; workPanel(); K.toast(nm+' can fix his sheet and hand it in again.'); }).catch(function(e){ b.disabled=false; K.toast(msg(e)); }); return; }
+ }
+ TL_PORTAL.add('worksheets',{ load:load, html:html, click:click });
+})();
+</script>

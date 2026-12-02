@@ -1,0 +1,185 @@
+<!-- PortalTeacherTime.html (HoS 2026-12-01: "so simple. One click. Everything has one home, the most obvious one").
+     ONE page, Teachers › Teacher Time, in the staff portal (StaffPortal.html). It replaces the Teacher Time parts of the classic
+     "Your classes" tool (StaffClasses.html): "Right now" (Independent Study / Free Play for the class or some boys, for a set time), "Change
+     times" and which Teacher Time a class is, and, for the Head of School only, the school's afternoon times and who it is on for
+     (docs/one-door/STAFF-FEATURES.md rows 153-157, 172). "Different work now" lives in Teachers › Class now; the class's boys in My profile.
+     Server calls (all existing, ClassesBucket.js): ycMine, ycOverride, ycEndOverride, ycSetPeriod, ycSetToday, ycSaveSettings;
+     sgClasses (the Head of School's list of every class and its time); crClasses (boys' names, only for "Only some boys"). Staff only; no money anywhere on it. -->
+<style>
+#tp .tt-cls{border-top:1px solid var(--line);padding:14px 0 4px}
+#tp .tt-cls:first-of-type{border-top:0;padding-top:4px}
+#tp .tt-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;margin:0 0 8px}
+#tp .tt-top b{font-size:17px;font-weight:800}
+#tp .tt-st{font-size:14px;color:var(--mut);font-weight:600}
+#tp .tt-st.tt-on{color:#17663a}
+#tp .tt-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#tp .tt-seg button{border:1px solid var(--line);border-radius:14px;padding:12px 10px;font-weight:800;font-size:15px;text-align:center;background:#fff}
+#tp .tt-seg button small{display:block;font-weight:600;font-size:12.5px;color:var(--mut);margin-top:2px}
+#tp .tt-seg button:hover{border-color:var(--pri)}
+#tp .tt-seg button.tt-sel{background:var(--navy);border-color:var(--navy);color:#fff}
+#tp .tt-seg button.tt-sel small{color:#c9d2ea}
+#tp .tt-seg button:disabled{opacity:.6;cursor:default}
+#tp .tt-res{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#e6f6ec;color:#17663a;border:1px solid #b9e2c8;border-radius:12px;padding:10px 14px;font-weight:700;font-size:14.5px;margin:12px 0 0}
+#tp .tt-res.tt-bad{background:#fdecea;color:#b42318;border-color:#f3c2bd}
+#tp .tt-res button{text-decoration:underline;font-weight:800}
+#tp .tt-row{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:10px 16px;align-items:center;border-top:1px solid var(--line);padding:12px 0}
+#tp .tt-row:first-of-type{border-top:0}
+#tp .tt-row p{margin:2px 0 0;font-size:13.5px;color:var(--mut)}
+#tp .tt-row .p-btn{margin-top:6px}
+#tp .tt-per{display:grid;grid-template-columns:170px auto;gap:8px 12px;align-items:center;border-top:1px solid var(--line);padding:10px 0}
+#tp .tt-per:first-of-type{border-top:0}
+#tp .tt-per b{font-weight:800}
+#tp .tt-tm{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#tp .tt-tm .p-in{width:130px}
+#tp .tt-who{font-size:13.5px;color:var(--mut);grid-column:1/-1;margin:0}
+#tp .tt-more{display:inline-block;margin-top:8px;color:var(--pri);font-weight:700;font-size:14px;text-decoration:underline}
+#tp .tt-pn h2{font-size:22px;font-weight:800;margin:0 0 4px}
+#tp .tt-pn h3{font-size:16px;font-weight:800;margin:18px 0 8px}
+#tp .tt-pn .p-acts{margin-top:10px}
+#tp .tt-stack{display:flex;flex-direction:column;gap:18px}
+@media (max-width:700px){ #tp .tt-row{grid-template-columns:1fr} #tp .tt-per{grid-template-columns:1fr} #tp .tt-seg button{padding:10px 4px;font-size:14px} }
+</style>
+<script>
+(function wait(){
+ if(!window.TL_PORTAL||!TL_PORTAL.add) return setTimeout(wait,60);
+ var K=TL_PORTAL.kit, P=K.P, $=K.$, esc=K.esc, call=K.call, tok=K.tok;
+ var T=P.TT={d:null,sc:null,err:'',res:null,busy:false,live:null};
+ var PER={T1:'Teacher Time 1',T2:'Teacher Time 2',IS:'Independent Study'};
+ var LIVE=[['on','Every boy in a class'],['test','Test boys only'],['off','Off: nobody']];
+
+ function h12(t){ var m=/^(\d\d?):(\d\d)$/.exec(t||''); if(!m) return ''; return (((+m[1]+11)%12)+1)+':'+m[2]; }
+ function mins(t){ var m=/^(\d\d?):(\d\d)$/.exec(t||''); return m?+m[1]*60+ +m[2]:-1; }
+ function nowMin(){ try{ var s=new Date().toLocaleTimeString('en-GB',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',hour12:false}); return mins(s.replace(/^24/,'00')); }catch(e){ var d=new Date(); return d.getHours()*60+d.getMinutes(); } }
+ function clock(ms){ try{ return new Date(ms).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M$/,''); }catch(e){ return ''; } }
+ function isHead(){ return !!((T.d&&T.d.me&&T.d.me.head)||K.me().head); }
+ function win(c){ var S=T.d.settings, p=S.periods[c.period]; if(!p) return null; var t=c.today&&c.today.from?c.today:(c.from?c:p); return {from:t.from,to:t.to,why:c.today&&c.today.from?'changed for today':c.from?'this class':'school time'}; }
+ function dayOn(){ var S=T.d.settings; return (S.days||[]).indexOf(T.d.dow)>=0; }
+ function afternoon(){ var P2=T.d.settings.periods, lo=9999, hi=0; ['T1','T2','IS'].forEach(function(k){ lo=Math.min(lo,mins(P2[k].from)); hi=Math.max(hi,mins(P2[k].to)); }); return {lo:lo,hi:hi}; }
+ function ovOf(c){ return (T.d.overrides||[]).filter(function(o){ return o.cls===c.name||(o.sids.length&&o.sids.every(function(s){ return c.sids.indexOf(s)>=0; })); }).sort(function(a,b){ return b.until-a.until; }); }
+
+ function load(){ T.err=''; T.res=null; if(!T.d) K.render(); fetch(); clearInterval(T.iv);
+  T.iv=setInterval(function(){ if(P.view!=='teachertime'||$('tp').style.display==='none'){ clearInterval(T.iv); return; } if($('tpDr').hidden&&!T.busy&&!/^ttS/.test((document.activeElement||{}).id||'')) fetch(); },60000); }
+ function fetch(){ return call('ycMine',tok()).then(function(d){ T.d=d; if(T.live==null) T.live=d.settings.live;
+   if(d.me&&d.me.head) return call('sgClasses',tok()).then(function(s){ T.sc=s; }).catch(function(){ T.sc=null; }); })
+  .then(function(){ if(P.view==='teachertime') K.render(); }).catch(function(e){ T.err=String(e); K.render(); }); }
+
+ /* ---------- Right now ---------- */
+ function nowCard(){ var D=T.d, cls=D.classes, S=D.settings, A=afternoon(), m=nowMin(), on=dayOn()&&m>=A.lo&&m<A.hi;
+  var h='<div class="p-stp"><h3>Right now</h3>';
+  if(!cls.length) return h+'<p class="p-small2">You have no classes yet. '+(K.toolIx&&K.toolIx('page:class')>=0?'<button class="p-link" data-tool="'+K.toolIx('page:class')+'">Make a class</button> (its name and its boys), then come back here.':'Make a class first, then come back here.')+'</p></div>';
+  if(S.live==='off') h+='<div class="p-note" style="margin:0">Teacher Time is switched off for the school. Every boy uses the app as usual.</div>';
+  else if(!on) h+='<p class="p-small2" style="margin:0">These switches work '+(S.days.length===4&&S.days[0]===1?'Monday to Thursday':'on school afternoons')+', '+esc(h12(S.periods.T1.from))+' to '+esc(h12(S.periods.IS.to))+'.</p>';
+  h+=cls.map(function(c){ var o=ovOf(c)[0], w=win(c), inW=w&&dayOn()&&m>=mins(w.from)&&m<mins(w.to), cur=o?o.mode:'tt', st;
+    if(o) st=(o.mode==='free'?'Free Play':'Independent Study')+(o.sids.length<c.sids.length?' for '+o.sids.length+' boy'+(o.sids.length===1?'':'s'):'')+' until '+clock(o.until);
+    else if(!c.period) st='Not in the afternoon schedule';
+    else if(inW) st=PER[c.period]+' now, until '+h12(w.to);
+    else st=PER[c.period]+' · '+h12(w.from)+'–'+h12(w.to);
+    var b=function(k,t,sm){ return '<button data-pp="mode" data-id="'+esc(c.id)+'" data-m="'+k+'" class="'+(cur===k?'tt-sel':'')+'"'+(T.busy||!c.sids.length?' disabled':'')+' aria-pressed="'+(cur===k)+'">'+t+'<small>'+sm+'</small></button>'; };
+    return '<div class="tt-cls"><div class="tt-top"><b>'+esc(c.name)+'</b><span class="tt-st'+(o||inW?' tt-on':'')+'">'+esc(st)+'</span></div>'
+     +'<div class="tt-seg">'+b('tt','Teacher Time','as planned')+b('IS','Independent Study','his own list')+b('free','Free Play','the whole app')+'</div>'
+     +(c.sids.length?'<button class="tt-more" data-pp="more" data-id="'+esc(c.id)+'">Only some boys, or a set time</button>':'')+'</div>'; }).join('');
+  return h+res('now')+'</div>'; }
+
+ function res(where){ var R=T.res; if(!R||R.where!==where) return ''; return '<div class="tt-res'+(R.bad?' tt-bad':'')+'" role="status"><span>'+esc(R.msg)+'</span>'+(R.undo?'<button data-pp="undo">Undo</button>':'')+'</div>'; }
+ function say(where,msg,undo,bad){ T.res={where:where,msg:msg,undo:undo||null,bad:!!bad}; }
+ function run(where,fn,args,ok){ T.busy=true; K.render();
+  return call.apply(null,[fn,tok()].concat(args)).then(function(r){ T.busy=false; if(r&&r.classes) T.d=r; ok(r); K.render(); })
+   .catch(function(e){ T.busy=false; say(where,String(e).replace(/^Error:\s*/,''),null,true); K.render(); }); }
+
+ function setMode(c,mode){ var olds=ovOf(c), w=win(c), m=nowMin();
+  if(mode==='tt'){ if(!olds.length){ say('now',c.name+' is already on Teacher Time as planned.'); return K.render(); }
+   var keep=olds.map(function(o){ return {mode:o.mode,sids:o.sids,min:Math.max(5,Math.round((o.until-Date.now())/60000))}; });
+   T.busy=true; K.render();
+   olds.reduce(function(p,o){ return p.then(function(){ return call('ycEndOverride',tok(),o.id); }); },Promise.resolve())
+    .then(function(r){ T.busy=false; if(r&&r.classes) T.d=r; say('now','Back to Teacher Time as planned for '+c.name+'.',function(){ var k=keep[0]; run('now','ycOverride',[{mode:k.mode,minutes:Math.min(180,k.min),classId:c.id,sids:k.sids}],function(){ say('now','Undone: '+(k.mode==='free'?'Free Play':'Independent Study')+' again.'); }); }); K.render(); })
+    .catch(function(e){ T.busy=false; say('now',String(e).replace(/^Error:\s*/,''),null,true); fetch(); });
+   return; }
+  /* how long: to the end of this class's time if it is on now, else half an hour (5 to 180 minutes, the server's limits) */
+  start(c,mode,endMin(c),[]); }
+ function endMin(c){ var w=win(c), m=nowMin(), n=w&&dayOn()&&m>=mins(w.from)&&m<mins(w.to)?mins(w.to)-m:30; return Math.max(5,Math.min(180,n)); }
+ function start(c,mode,n,sids){
+  run('now','ycOverride',[{mode:mode,minutes:n,classId:c.id,sids:sids}],function(r){ var o=ovOf(c)[0], nm=mode==='free'?'Free Play':'Independent Study';
+   say('now',nm+' for '+(sids.length?sids.length+' boy'+(sids.length===1?'':'s')+' of ':'')+c.name+' until '+(o?clock(o.until):'')+'.',o?function(){ run('now','ycEndOverride',[o.id],function(){ say('now','Undone. '+c.name+' is back to Teacher Time as planned.'); }); }:null); }); }
+
+ /* "Only some boys, or a set time": the same switch, for chosen boys and/or a set number of minutes */
+ function morePanel(id){ var c=cOf(id); if(!c) return; var E=T.more&&T.more.id===id?T.more:(T.more={id:id,mode:'IS',sids:[],min:0});
+  if(!T.names){ T.names={}; call('crClasses',tok()).then(function(r){ ((r&&r.boys)||[]).forEach(function(b){ T.names[b.id]=b.name; }); if(!$('tpDr').hidden&&T.more) morePanel(T.more.id); }).catch(function(){}); }
+  var pill=function(on,pp,attr,t){ return '<button class="p-pill'+(on?' p-sel':'')+'" data-pp="'+pp+'" data-id="'+esc(id)+'" '+attr+'>'+t+'</button>'; };
+  $('tpPn').innerHTML='<button class="p-x" data-x="1">Close ✕</button><div class="tt-pn"><h2>'+esc(c.name)+'</h2>'
+   +'<h3>What</h3><div class="p-pills">'+pill(E.mode==='IS','mmode','data-m="IS"','Independent Study')+pill(E.mode==='free','mmode','data-m="free"','Free Play')+'</div>'
+   +'<h3>Which boys</h3><div class="p-pills">'+pill(!E.sids.length,'mall','','The whole class')+c.sids.map(function(s){ return pill(E.sids.indexOf(s)>=0,'mboy','data-s="'+esc(s)+'"',esc(T.names[s]||'…')); }).join('')+'</div>'
+   +'<h3>How long</h3><div class="p-pills">'+pill(!E.min,'mmin','data-n="0"','To the end of class ('+endMin(c)+' min)')+[10,20,30,45,60].map(function(n){ return pill(E.min===n,'mmin','data-n="'+n+'"',n+' min'); }).join('')+'</div>'
+   +'<div class="p-acts" style="margin-top:18px"><button class="p-btn" data-pp="mgo" data-id="'+esc(id)+'">Start now</button></div></div>';
+  $('tpDr').hidden=false; }
+
+ /* ---------- Your schedule ---------- */
+ function schedCard(){ var D=T.d, cls=D.classes;
+  var h='<div class="p-stp"><h3>Your schedule</h3><p class="p-small2" style="margin:0">In his Teacher Time a boy can open only the work you gave his class for that day. Nothing given: he does Independent Study.</p>';
+  if(!cls.length) return h+'</div>';
+  h+='<div>'+cls.map(function(c){ var w=win(c);
+    return '<div class="tt-row"><div><b>'+esc(c.name)+'</b><p>'+(w?esc(h12(w.from)+'–'+h12(w.to)+' ('+w.why+')'):'Not in the afternoon')+'</p>'
+     +(c.period?'<button class="p-btn p-light" data-pp="times" data-id="'+esc(c.id)+'">Change the time</button>':'')+'</div>'
+     +'<select class="p-in" data-ttper="'+esc(c.id)+'" aria-label="Which Teacher Time for '+esc(c.name)+'"'+(T.busy?' disabled':'')+'><option value="">Not in the afternoon</option>'
+     +['T1','T2'].map(function(k){ return '<option value="'+k+'"'+(c.period===k?' selected':'')+'>'+PER[k]+' · '+esc(h12(D.settings.periods[k].from))+'</option>'; }).join('')+'</select></div>'; }).join('')+'</div>';
+  return h+res('sched')+'</div>'; }
+
+ function setPer(c,v){ var old={p:c.period,f:c.from,t:c.to};
+  run('sched','ycSetPeriod',[c.id,v,'',''],function(){ say('sched',v?c.name+' is now '+PER[v]+'.':c.name+' is out of the afternoon schedule.',function(){ run('sched','ycSetPeriod',[c.id,old.p,old.f,old.t],function(){ say('sched','Undone.'); }); }); }); }
+
+ function timesPanel(id){ var c=T.d.classes.filter(function(x){ return x.id===id; })[0]; if(!c||!c.period) return; var p=T.d.settings.periods[c.period];
+  $('tpPn').innerHTML='<button class="p-x" data-x="1">Close ✕</button><div class="tt-pn"><h2>'+esc(c.name)+'</h2><p class="p-lead" style="margin:0">'+esc(PER[c.period])+'. The school’s time is '+esc(h12(p.from)+'–'+h12(p.to))+'.</p>'
+   +'<h3>Today only</h3><div class="tt-tm"><input class="p-in" type="time" id="ttTf" value="'+esc(c.today&&c.today.from||'')+'" aria-label="Today from"> to <input class="p-in" type="time" id="ttTt" value="'+esc(c.today&&c.today.to||'')+'" aria-label="Today to"></div>'
+   +'<div class="p-acts"><button class="p-btn" data-pp="today" data-id="'+esc(c.id)+'">Save for today</button>'+(c.today?'<button class="p-btn p-light" data-pp="today0" data-id="'+esc(c.id)+'">Back to the usual time</button>':'')+'</div>'
+   +'<h3>Every day</h3><div class="tt-tm"><input class="p-in" type="time" id="ttUf" value="'+esc(c.from||p.from)+'" aria-label="Every day from"> to <input class="p-in" type="time" id="ttUt" value="'+esc(c.to||p.to)+'" aria-label="Every day to"></div>'
+   +'<div class="p-acts"><button class="p-btn" data-pp="usual" data-id="'+esc(c.id)+'">Save for every day</button>'+(c.from?'<button class="p-btn p-light" data-pp="usual0" data-id="'+esc(c.id)+'">Use the school’s time</button>':'')+'</div>'
+   +'<div id="ttPr">'+res('panel')+'</div></div>';
+  $('tpDr').hidden=false; }
+ function panelRun(c,fn,args,msg){ T.busy=true; call.apply(null,[fn,tok()].concat(args)).then(function(r){ T.busy=false; T.d=r; say('sched',msg); K.render(); $('tpDr').hidden=true; })
+  .catch(function(e){ T.busy=false; T.res={where:'panel',msg:String(e).replace(/^Error:\s*/,''),bad:true}; var x=$('ttPr'); if(x) x.innerHTML=res('panel'); }); }
+
+ /* ---------- For the whole school (Head of School) ---------- */
+ function schoolCard(){ var S=T.d.settings, sc=T.sc;
+  var by={T1:[],T2:[]}, none=0; ((sc&&sc.classes)||[]).forEach(function(c){ if(by[c.period]) by[c.period].push(c); else none++; });
+  var h='<div class="p-stp"><h3>For the whole school</h3><p class="p-small2" style="margin:0">Only you see this. The school’s times, '+(S.days.length===4&&S.days[0]===1?'Monday to Thursday':'on school days')+'.</p>';
+  h+='<div><b style="font-weight:800">Who it is on for</b><div class="p-pills" style="margin-top:8px">'+LIVE.map(function(o){ return '<button class="p-pill'+(T.live===o[0]?' p-sel':'')+'" data-pp="live" data-v="'+o[0]+'">'+o[1]+'</button>'; }).join('')+'</div></div><div>';
+  h+=['T1','T2','IS'].map(function(k){ var L=by[k]||null;
+    return '<div class="tt-per"><b>'+PER[k]+'</b><div class="tt-tm"><input class="p-in" type="time" id="ttS'+k+'f" value="'+esc(S.periods[k].from)+'" aria-label="'+PER[k]+' from"> to <input class="p-in" type="time" id="ttS'+k+'t" value="'+esc(S.periods[k].to)+'" aria-label="'+PER[k]+' to"></div>'
+     +(k==='IS'?'<p class="tt-who">Every boy with his own Independent Study list.</p>':'<p class="tt-who">'+(!sc?'Loading…':L.length?L.length+' class'+(L.length===1?'':'es')+': '+L.map(function(c){ return esc(c.name)+' ('+esc(c.staff||'')+(c.from?', '+esc(h12(c.from)+'–'+h12(c.to)):'')+')'; }).join(' · '):'No class yet.')+'</p>')+'</div>'; }).join('');
+  h+='</div>'+(sc&&none?'<p class="p-small2" style="margin:0">'+none+' class'+(none===1?' is':'es are')+' not in the afternoon.</p>':'');
+  h+='<div class="p-acts"><button class="p-btn"'+(T.busy?' disabled':'')+' data-pp="saveS">Save for the whole school</button></div>';
+  return h+res('school')+'</div>'; }
+ function saveSchool(){ var S=T.d.settings, old={live:S.live,periods:JSON.parse(JSON.stringify(S.periods))}, per={};
+  ['T1','T2','IS'].forEach(function(k){ per[k]={from:($('ttS'+k+'f')||{}).value||S.periods[k].from,to:($('ttS'+k+'t')||{}).value||S.periods[k].to}; });
+  run('school','ycSaveSettings',[{live:T.live,periods:per}],function(){ say('school','Saved for the whole school.',function(){ T.live=old.live; run('school','ycSaveSettings',[old],function(){ say('school','Undone.'); fetch(); }); }); fetch(); }); }
+
+ function html(){ var h=K.head('Teachers › Teacher Time','Teacher Time','Your class in the afternoon: switch it right now, and set its time.');
+  h+='<div class="p-w p-band">'+(T.err?'<div class="p-note">'+esc(T.err)+'</div>':'');
+  if(!T.d) return h+'<div class="p-empty">Loading…</div></div>'+K.foot();
+  h+='<div class="tt-stack">'+nowCard()+schedCard()+(isHead()?schoolCard():'')+'</div>';
+  return h+'</div>'+K.foot(); }
+
+ function cOf(id){ return T.d&&T.d.classes.filter(function(x){ return x.id===id; })[0]; }
+ function v(id){ var x=$(id); return x?x.value:''; }
+ function click(d,b){ var c=cOf(d.id);
+  if(T.busy&&d.pp!=='undo') return;
+  if(d.pp==='mode'&&c) return setMode(c,d.m);
+  if(d.pp==='undo'&&T.res&&T.res.undo){ var u=T.res.undo; T.res=null; return u(); }
+  if(d.pp==='times') return timesPanel(d.id);
+  if(d.pp==='more') return morePanel(d.id);
+  var E=T.more;
+  if(E&&d.pp==='mmode'){ E.mode=d.m; return morePanel(d.id); }
+  if(E&&d.pp==='mall'){ E.sids=[]; return morePanel(d.id); }
+  if(E&&d.pp==='mboy'){ var i=E.sids.indexOf(d.s); if(i<0) E.sids.push(d.s); else E.sids.splice(i,1); if(c&&E.sids.length===c.sids.length) E.sids=[]; return morePanel(d.id); }
+  if(E&&d.pp==='mmin'){ E.min=+d.n; return morePanel(d.id); }
+  if(E&&d.pp==='mgo'&&c){ $('tpDr').hidden=true; T.more=null; return start(c,E.mode,E.min||endMin(c),E.sids.slice()); }
+  if(d.pp==='today'&&c) return panelRun(c,'ycSetToday',[c.id,T.d.today,v('ttTf'),v('ttTt')],c.name+': changed for today, '+h12(v('ttTf'))+'–'+h12(v('ttTt'))+'.');
+  if(d.pp==='today0'&&c) return panelRun(c,'ycSetToday',[c.id,T.d.today,'',''],c.name+': back to the usual time today.');
+  if(d.pp==='usual'&&c) return panelRun(c,'ycSetPeriod',[c.id,c.period,v('ttUf'),v('ttUt')],c.name+': every day '+h12(v('ttUf'))+'–'+h12(v('ttUt'))+'.');
+  if(d.pp==='usual0'&&c) return panelRun(c,'ycSetPeriod',[c.id,c.period,'',''],c.name+' uses the school’s time.');
+  if(d.pp==='live'){ T.live=d.v; return K.render(); }
+  if(d.pp==='saveS') return saveSchool();
+ }
+ function input(e){ var t=e.target; if(t&&t.dataset&&t.dataset.ttper){ var c=cOf(t.dataset.ttper); if(c&&t.value!==c.period) setPer(c,t.value); } }
+ TL_PORTAL.add('teachertime',{ load:load, html:html, click:click, input:input });
+})();
+</script>

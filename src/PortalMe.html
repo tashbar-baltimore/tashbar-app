@@ -26,7 +26,7 @@
     +'<div class="me2-boys">'+c.sids.map(function(s){ return '<button type="button" class="p-nm" data-boy="'+esc(s)+'">'+esc(boyName(s))+'</button>'; }).join('')+'</div>'
     +((c.assigned||[]).length?c.assigned.map(function(a){ return '<p class="me2-asg">📌 '+esc(day(a.date))+(a.period?' · '+esc(a.period):'')+': '+esc((a.skills||[]).map(function(id){ return (a.names&&a.names[id])||id; }).join(', '))+'</p>'; }).join(''):'<p class="p-small2">Nothing assigned this week.</p>')+'</div>'; }).join('')
    :'<p class="p-lead">You have no classes yet. Make one in Teachers › Class now.</p>');
-  var O=M.d.overrides||[]; if(O.length) h+='<h2>Running right now</h2>'+O.map(function(o){ return '<div class="me2-card"><b>'+esc(o.cls||'A class')+'</b><p class="m">'+esc(o.mode==='free'?'Free Play':o.mode==='is'?'Independent work':o.mode)+' · until '+esc(new Date(o.until).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}))+' · by '+esc(o.by)+'</p></div>'; }).join('');
+  var O=M.d.overrides||[]; if(O.length) h+='<h2>Running right now</h2>'+O.map(function(o){ return '<div class="me2-card"><b>'+esc(o.cls||'A class')+'</b><p class="m">'+esc(o.mode==='free'?'Free Play':o.mode==='IS'?'Independent work':o.mode)+' · until '+esc(new Date(o.until).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}))+' · by '+esc(o.by)+'</p></div>'; }).join('');
   return h+'</div>'+K.foot(); }
  TL_PORTAL.add('me',{ load:load, html:html });
  document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('#tp [data-pme]'); if(!b) return; e.preventDefault(); K.go('me'); load(); });
