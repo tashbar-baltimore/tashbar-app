@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Find the Mistake — Kindergarten Numbers</title>
+<!-- Kindergarten Numbers, Unit 13 "Teen numbers": FIND THE MISTAKE, at the bakery with two muffin tins.
+     Yossi builds a teen number: a full tin (ten) and some ones. Sometimes the ones are one too few or one too many,
+     and once he reads the 1 of fourteen as "one" and puts only one cupcake in. The boy fixes the ones tin
+     (tap a cup to add one, the minus button to take one back) or gives a thumbs up when Yossi is right.
+     A wrong thumbs up: "Let's look." We count the ones together, and he fixes it. -->
+<script type="importmap">{ "imports": { "three": "./lib/three.module.min.js" } }</script>
+<link rel="stylesheet" href="frame.css"><link rel="stylesheet" href="unit6.css"><link rel="stylesheet" href="unit10.css">
+<style>.goal svg{ height:86%; } #back svg{ width:52%; height:52%; }
+@media (max-width:760px), (max-aspect-ratio:4/5){ .ui{ width:min(100%,370px); } }</style>
+</head>
+<body>
+<div id="world"></div>
+<div id="game" class="locked"><div class="stage s6" id="stage">
+  <div class="ui" id="panel">
+    <div class="goal" id="goal"></div>
+    <button id="back" class="bigbtn btn3d b-white" aria-label="Take one back"><svg viewBox="0 0 48 48"><path d="M12 24h24" stroke="#2B2350" stroke-width="7" stroke-linecap="round"/></svg></button>
+    <button id="ok" class="bigbtn btn3d b-green" aria-label="Yossi is right"><svg viewBox="0 0 48 48"><path d="M14 22h-5v17h5zM14 38c6 2 14 2 20 1 3-.5 5-3 5-6l1-8c.4-3-2-5-5-5h-8l1-6c.4-3-1-6-4-6l-6 12z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></button>
+  </div>
+</div></div>
+<script src="kit.js"></script><script src="frame.js"></script><script src="unit5.js"></script>
+<script type="module">
+import { mount } from './teen13.js';
+const $ = id => document.getElementById(id);
+let K, R, done;
+const band = () => [innerWidth < 760 ? 80 : 92, $('panel').getBoundingClientRect().top - 8];
+const numBig = n => '<span style="display:flex;height:100%;gap:2px">' + U5.num(1) + U5.num(n % 10) + '</span>';
+function hooks() {
+  const k = R.n - 10, o = K.ones();
+  if (o === k) { GAME.right = () => [{ tap: '#ok' }]; GAME.wrong = null; return; }
+  GAME.right = () => [{ tap: o < k ? '.tspot[data-id="one' + o + '"]' : '#back' }]; GAME.wrong = () => [{ tap: '#ok' }];
+}
+function open() { GAME.phase = 'answer'; FR.lock(false); K.spots(true); hooks(); }
+function finish() { const d = done; done = null; d(R.misses === 0); }
+async function fixedIf(el) { const k = R.n - 10; if (K.ones() !== k) return open(); K.spots(false); await FR.yes(el, 'Fixed! ' + FR.Word(R.n) + ' is ten and ' + FR.word(k) + '.'); finish(); }
+async function tap(id, el) {
+  if (GAME.phase !== 'answer' || !id.startsWith('one')) return;
+  if (K.ones() >= R.n - 10) { GAME.phase = 'busy'; FR.oops(el); await FR.say('That is too many. Look at the number.'); return open(); }
+  GAME.phase = 'busy'; await K.addOne(); fixedIf(el);
+}
+async function back() {
+  NK.unlock(); if (GAME.phase !== 'answer') return;
+  if (K.ones() <= R.n - 10) { GAME.phase = 'busy'; FR.oops($('back')); await FR.say('Look. We need more ones, not less.'); return open(); }
+  GAME.phase = 'busy'; await K.takeOne(); fixedIf($('back'));
+}
+async function ok() {
+  NK.unlock(); if (GAME.phase !== 'answer') return; GAME.phase = 'busy'; FR.lock(true); const k = R.n - 10, o = K.ones();
+  if (o === k) { K.spots(false); await FR.yes($('ok'), 'Yes! Yossi is right. Ten and ' + FR.word(k) + '!'); return finish(); }
+  FR.oops($('ok')); R.misses++;
+  await FR.say("Let's look. " + FR.Word(R.n) + ' is ten and ' + FR.word(k) + '.'); await K.glowTen(); await FR.say('Ten.', { noRepeat: true });
+  const ones = K.oneCakes(); await K.bumpAll(ones, i => FR.say(FR.Word(i + 1) + (i === ones.length - 1 ? '.' : ','), { noRepeat: true }));
+  await FR.say(o < k ? 'Only ' + FR.word(o) + '. Put in ' + FR.word(k - o) + ' more.' : FR.Word(o) + ' is too many. Take ' + FR.word(o - k) + ' back.');
+  open();
+}
+/* [number, ones Yossi put in]: one too few, right, one too many, the "1" mistake (fourteen read as one), right, one too few */
+const PLAN = [[16, 5], [13, 3], [17, 8], [14, 1], [18, 8], [12, 1]];
+function play(F, i) {
+  return new Promise(async res => {
+    const [n, o] = PLAN[i]; R = { n, misses: 0 }; done = res; GAME.phase = 'busy'; F.lock(true); K.show(10, o); $('goal').innerHTML = numBig(n);
+    await F.say('Yossi built ' + F.word(n) + '.'); open();
+    await F.say(i === 0 ? 'Count his ones. Fix it, or thumbs up.' : 'Is Yossi right? Count the ones.', { repeat: 'Tap a cup to add one. Minus takes one back. Or thumbs up.' });
+  });
+}
+FR.game({
+  id: 'u13-mistake', title: 'Find the Mistake', rounds: 6,
+  hero: '<div class="hero6"><img src="art/yossi-happy.png" alt=""></div>',
+  init() { K = mount($('world'), { kids: ['yossi', 'mendy'], band }); K.onTap = (id, el) => tap(id, el); $('back').addEventListener('click', back); $('ok').addEventListener('click', ok); },
+  demo: async F => {
+    R = { n: 15 }; K.show(10, 4); $('goal').innerHTML = numBig(15); await F.say('Yossi built fifteen. Watch me check.');
+    await K.glowTen(); await F.say('A full tin is ten.'); const ones = K.oneCakes(); await K.bumpAll(ones, i => F.say(F.Word(i + 1) + (i === ones.length - 1 ? '.' : ','), { noRepeat: true }));
+    await F.say('Only four! Fifteen needs five.'); K.spots(true); await F.handTo(document.querySelector('.tspot[data-id="one4"]')); await F.handTap(); await K.addOne(); K.spots(false); F.handHide();
+    await F.say('Ten and five, fifteen!');
+    R = { n: 12 }; K.show(10, 3); $('goal').innerHTML = numBig(12); await F.say('Twelve? Three ones. One too many.');
+    await F.handTo($('back')); await F.handTap(); await K.takeOne(); F.handHide(); await F.say('Ten and two, twelve!');
+    R = { n: 13 }; K.show(10, 3); $('goal').innerHTML = numBig(13); await F.say('Thirteen? Ten and three. Yossi is right!');
+    await F.handTo($('ok')); await F.handTap(); F.handHide(); await F.say('Thumbs up!');
+  },
+  round: (F, i) => play(F, i),
+  endSay: s => s >= 2 ? 'Yossi says thank you! You fixed every one.' : 'Good checking! Let\'s play once more.'
+});
+</script>
+</body>
+</html>
