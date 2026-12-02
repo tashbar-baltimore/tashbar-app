@@ -79,6 +79,9 @@
   /* optional hooks a game may give (docs/games/CORE-API.md): mapTop(view) -> html or {html, say} at the top of the map screen; hud(round) ->
      html (button-kit pills) on the play screen's top bar; endLines(sum) -> plain lines on the round's end card. A hook that throws is skipped. */
   function hook(fn, a) { try { var g = GAMES[S.id]; return g && typeof g[fn] === 'function' ? g[fn](a) : null; } catch (e) { try { console.error('TLGAME hook', fn, e); } catch (x) {} return null; } }
+  /* MY KINGDOM (row G-META, src/GameKingdomUI.html): the one map of every game, opened from the core's map screen and from a round that mastered
+     something; it shows only when the Kingdom page is loaded */
+  function kingdomBtn(label) { return W.TLKINGDOM && W.TLKINGDOM.open ? K().quiet(label, 'data-tlg="kingdom"') : ''; }
   function world(fn, a) { try { var w = GAMES[S.id].world; if (w && w[fn]) w[fn](a, S.api); } catch (e) { try { console.error('TLGAME world', fn, e); } catch (x) {} } }
 
   function top(title, extra) {
@@ -113,7 +116,7 @@
     S.say = (mtSay ? mtSay + ' ' : '') + (cur ? 'Your next bridge is ' + cur.name + '.' : 'You built every bridge!');
     paint(top(g.name, moneyPill()) + '<div class="tlg-panel">' + mtHtml + (note ? '<p><b>' + esc(note) + '</b></p>' : '') +
       (cur ? '<p>Next bridge: <b>' + esc(cur.name) + '</b>' + (cur.days ? '. Strong rounds: ' + cur.days + ' of 2 days. One more day builds it for good.' : '') + '</p>' : '<h2>Every bridge is built!</h2><p>Come back to keep them strong.</p>') +
-      '<div class="tlg-acts">' + main + K().quiet(S.push ? 'Hard mode: on' : 'Hard mode: off', 'data-tlg="push"') + oldBtn + again + '</div>' +
+      '<div class="tlg-acts">' + main + K().quiet(S.push ? 'Hard mode: on' : 'Hard mode: off', 'data-tlg="push"') + oldBtn + again + kingdomBtn('My Kingdom') + '</div>' +
       '<p style="font-size:15px;color:#617088">' + (S.push ? 'Hard mode: 30 stones and a faster goal. For when you want to push yourself.' : 'Each right answer puts down a stone. 20 stones build the bridge. Goal: ' + (v.target / 1000).toFixed(0) + ' seconds a fact.') + '</p>' +
       '<div class="tlg-map">' + chs + '</div></div>');
     world('scene', { kind: 'map', level: cur });
@@ -276,7 +279,7 @@
       '<div class="tlg-stats">' + k.box('prog', 'Right', oks.length + ' of ' + R.answers.length) + (med ? k.box('rank', 'Speed', (med / 1000).toFixed(1) + ' seconds a fact') : '') + k.box('money', 'Earned', money(res.cents)) + '</div>' +
       lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') +
       '<p style="font-size:14px;color:#617088">Get a star for: 9 out of 10 right. Fast enough. No help.</p>' +
-      '<div class="tlg-acts">' + (enough ? k.main('Back to my list', 'data-tlg="close"') + (S.view.cur ? k.quiet('One more round', 'data-tlg="play"') : '') : (S.view.cur ? k.main('Next round', 'data-tlg="play"') : '') + k.quiet('My trail', 'data-tlg="map"')) + '</div></div>');
+      '<div class="tlg-acts">' + (enough ? k.main('Back to my list', 'data-tlg="close"') + (S.view.cur ? k.quiet('One more round', 'data-tlg="play"') : '') : (S.view.cur ? k.main('Next round', 'data-tlg="play"') : '') + k.quiet('My trail', 'data-tlg="map"')) + (mastered || res.bossWon ? kingdomBtn('See it in my Kingdom') : '') + '</div></div>');
   }
   function how() {
     var R = S.round; if (!R || S.screen !== 'play') return; R.helped = true;
@@ -321,6 +324,7 @@
     if (a === 'how') { sfx('tool'); return how(); }
     if (a === 'unhow') { var R = S.round; S.screen = 'play'; drawPlay(); R.t0 = now(); return; }
     if (a === 'retry') return endRound();
+    if (a === 'kingdom') { sfx('tap'); try { W.TLKINGDOM.open({ from: S.id }); } catch (x) {} return; }
   }
   W.TLGAME = {
     register: function (g) { if (g && g.id) GAMES[g.id] = g; },
