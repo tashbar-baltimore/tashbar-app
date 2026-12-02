@@ -221,9 +221,10 @@ module.exports = function () {
   call('ycSaveSettings', 'yc-head', { auto: true });
   r = mine('TEST-YC04');
   const keysOf = a => (a || []).map(x => x.k);
-  chk(r && r.yc && r.yc.k === 'IS' && r.bucket && r.bucket.auto && r.bucket.core.length >= 1 && keysOf(r.bucket.core).every(k => ['MATH', 'READ', 'LANG', 'REVIEW'].indexOf(k) >= 0)
+  chk(r && r.yc && r.yc.k === 'IS' && r.bucket && r.bucket.auto && r.bucket.core.length >= 1 && keysOf(r.bucket.core).every(k => ['MATH', 'GAME', 'READ', 'LANG', 'REVIEW'].indexOf(k) >= 0)
     && keysOf(r.bucket.addons).every(k => ['SCI', 'SOC', 'COMP'].indexOf(k) >= 0), 'autopilot: a boy with no list gets the standard list (got ' + JSON.stringify(r && r.bucket).slice(0, 300) + ')');
-  chk(r && r.bucket.core.every(x => x.t === 'subj' && x.skill && x.name), 'each standard line opens his next lesson in that subject');
+  chk(r && r.bucket.core.every(x => (x.t === 'subj' || (x.t === 'game' && /^GAME\./.test(x.skill))) && x.skill && x.name), 'each standard line opens his next lesson in that subject, or his practice game (HoS 2026-12-02)');
+  chk(r && r.bucket.core.some(x => x.t === 'game' && x.skill === 'GAME.sky' && !x.done), 'the standard list has the math facts game, The Sky Bridges, until he has built every bridge (HoS 2026-12-02)');
   chk(!keysOf(r && r.bucket.core).concat(keysOf(r && r.bucket.addons)).some(k => /^K:|ELEC|VOC/.test(k)), 'the standard list never holds Kodesh, Electives or Trades');
   chk(!keysOf(r && r.bucket.core).includes('REVIEW'), 'no review line when nothing is due');
   const day = Math.floor(Date.UTC(2026, 10, 30) / 864e5), row = bk.tabs.MS_State.rows.find(x => x[0] === 'TEST-YC04');
@@ -239,7 +240,7 @@ module.exports = function () {
   chk(/not in your school/.test(tryErr(() => call('ycStudyBoard', 'yc-t1', ['TEST-YC04', 'NOT-A-BOY']))), 'the board refuses a boy who is not in the school');
   let bd = call('ycStudyBoard', 'yc-t1', ['TEST-YC04', 'TEST-YC01']);
   const b4 = bd.boys.find(b => b.id === 'TEST-YC04');
-  chk(bd.boys.length === 2 && b4 && b4.levels.MATH && b4.levels.MATH.byGrade && b4.levels.MATH.lv === 6 && !b4.own && b4.list && b4.list.auto && bd.standard.core.length === 4,
+  chk(bd.boys.length === 2 && b4 && b4.levels.MATH && b4.levels.MATH.byGrade && b4.levels.MATH.lv === 6 && !b4.own && b4.list && b4.list.auto && bd.standard.core.length === 5,
     'the board: a grade 5 boy with no level shows his grade level (6) and the standard list (got ' + JSON.stringify(b4 && { lv: b4.levels, own: b4.own }).slice(0, 200) + ')');
   const mathNow = b4 && (b4.list.core.find(x => x.k === 'MATH') || {}).skill;
   bd = call('ycStudyLevel', 'yc-t1', ['TEST-YC04'], 'MATH', -1, 0); const b4b = bd.boys[0];

@@ -1,6 +1,6 @@
 # The game core: how a game plugs in (Games Sprint, 2026-12-02)
 
-One brain under every game (`docs/GAME-PLAN.md` section 4, `docs/games/PROMPTS.md` section 4). Built by the G-CORE row; the first game on it is E1, The Sky Bridges. **Until G-CORE is live, build against this page.** The G-CORE pull request updates this page if anything changes, and its word wins.
+One brain under every game (`docs/GAME-PLAN.md` section 4, `docs/games/PROMPTS.md` section 4). Built by the G-CORE row; the first game on it is E1, The Sky Bridges (`src/GameSky.js`, `src/GameSkyUI.html`): **copy it**. Tests: `tests/lib/games.js` (server rules and the page as a made-up boy).
 
 ## Files
 | File | What |
@@ -28,8 +28,9 @@ GC_GAMES.sky = {
 The server never trusts the page: it re-checks every answer with `answer()`, and refuses an item that is not in its level.
 
 ## Server calls (the core)
-- `gcMine(token, sid, game)` -> `{ ok, game, grade, levels:[{id, name, items, state:'new'|'working'|'placed'|'mastered', best}], cur, placed, today:{cents, cap, rounds, ms}, rates }`
-- `gcSave(token, sid, game, round)` with `round = { id, mode:'place'|'play'|'boss', lv, push, answers:[{lv, d, g, ms}] }` (at most 40 answers) -> `{ ok, paid:[{why, cents}], cents, today, best, newBest, qualified, mastered:[levels], masteredSkills:[ids], cur, balance }`
+- `gcMine(token, sid, game)` -> `{ ok, game, name, grade, target, levels:[{id, name, ch, op, skill, items, state:'new'|'working'|'placed'|'mastered', best, days}], chapters, boss, cur, placed, today:{cents, cap, rounds, ms}, rates, masteredSkills }`
+- `gcSave(token, sid, game, round)` with `round = { id, mode:'place'|'play'|'boss', lv (a level id; a chapter id for boss), push, answers:[{lv, d, g, ms, h}] }` (at most 40 answers; h = he opened How to do it) -> `{ ok, paid:[{why, cents}], cents, bad, today, best, newBest, qualified, mastered:[levels], placedNow:[levels], bossWon, masteredSkills:[ids], levels, cur, boss, balance }`
+- Independent Study: `gcBucketLine_(sid, game, day)` gives his game line (`{t:'game', skill:'GAME.<id>', done}`); a list line `{t:'game', k:'<id>'}` puts a game in a bucket; the standard list has The Sky Bridges.
 
 ## The rules the server applies (HoS 2026-12-02)
 - 10 cents per right answer; $1 for every 10 right in a row; $3 for a new best on a level (once a day per level); at most $25 a day from all games together.
@@ -43,10 +44,13 @@ The server never trusts the page: it re-checks every answer with `answer()`, and
 ```js
 TLGAME.register({
   id: 'sky',
-  input: 'pad',                    /* 'pad' (numbers), 'choices' (2-4 big tiles), or 'custom' (your world takes the answer, e.g. a drag in 3D) */
+  name: 'The Sky Bridges',
+  story: { lines: ['...'], say: '...' },        /* the opening, 10 seconds or less */
+  answer: function (lv, d) { return 0; },        /* the right answer on the page (instant feedback); the server re-checks every one */
+  /* input: the core draws a number pad today; 'choices' (2-4 big tiles) and 'custom' (your world takes the answer, e.g. a drag in 3D) are the next core pull request */
   show: function (item) { return { text: '7 × 8', say: '7 times 8' }; },
-  howTo: function (lv, item) { return { steps: ['...', '...'], example: '...' }; },   /* every item has a How to do it box */
-  why: function (lv, item) { return svgOrHtml; },   /* the picture shown for 2 s after a miss (array, number line, map) */
+  howTo: function (item) { return { steps: ['...', '...'], example: '...', pic: '' }; },   /* every item has a How to do it box */
+  why: function (item) { return svgOrHtml; },   /* the picture shown for 2 s after a miss (array, number line, map) */
   world: {
     mount: function (el, api) {},  /* build your 3D world in el; api: { flat, reduce, sfx(name), say(text) } */
     item: function (item) {},      /* a new item is up */

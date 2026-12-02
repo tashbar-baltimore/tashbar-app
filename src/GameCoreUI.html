@@ -1,0 +1,317 @@
+<script>
+/* GameCoreUI.html: THE GAME CORE, the boy's page (Games Sprint, HoS 2026-12-02; docs/games/CORE-API.md, docs/GAME-PLAN.md section 4).
+   HoS: "real games that really matter, that kids really want to play ... both rewarding educationally and they feel satisfied that they
+   accomplished something". window.TLGAME is the one brain under every practice game. A game registers its world (TLGAME.register) and
+   TLGAME.open(id) runs it: the story opening (10 seconds, skippable), "find my level" placement on his first play, the trail map, rounds
+   (about 70% his level, 20% the level before, 10% older review; a missed item comes back 3 and 8 answers later), the answer pad (button
+   kit only; one gold button per screen), instant feedback (the world reacts in the same frame; a miss shows the right answer and a picture
+   of WHY for 2 seconds), the How to do it box for every item, read-aloud, his own best (never other boys), push mode, and the round's end.
+   Money, mastery and evidence are the server's (src/GameCore.js gcMine / gcSave): this page shows what the server paid, never decides it.
+   A skill the server says is mastered is marked mastered in his saved state (A.st.skills) and saved the app's normal way (saveStudent).
+   Never for Kindergarten or Grade 1 boys (they have their own games). Reduce motion and slow Chromebooks get the flat world.
+   No double slash in this file (HtmlService rule). */
+(function () {
+  if (window.TLGAME) return;
+  var W = window, GAMES = {}, G = null;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function K() { return W.TLK; }
+  function st() { try { return (typeof A !== 'undefined' && A && A.st) || null; } catch (e) { return null; } }
+  function tok() { try { return (typeof SRV !== 'undefined' && SRV && SRV.token) || ''; } catch (e) { return ''; } }
+  function sfx(n) { try { if (K() && K().sfx) K().sfx(n); } catch (e) {} }
+  function say(t) { try { if (W.TLWorld && TLWorld.say) TLWorld.say('', t, { force: true }); else { var u = new SpeechSynthesisUtterance(t); speechSynthesis.cancel(); speechSynthesis.speak(u); } } catch (e) {} }
+  function money(c) { c = Number(c) || 0; return '$' + (c / 100).toFixed(2); }
+  function call(fn) { var a = [].slice.call(arguments, 1); return new Promise(function (ok, no) { try { google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn].apply(null, a); } catch (e) { no(e); } }); }
+  function rnd(n) { try { var u = new Uint32Array(1); crypto.getRandomValues(u); return u[0] % n; } catch (e) { return Math.floor(Math.random() * n); } }
+  function pick(a) { return a[rnd(a.length)]; }
+  function now() { return (W.performance && performance.now) ? performance.now() : Date.now(); }
+  function reduce() { try { return W.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches || document.body.classList.contains('tl-reduce'); } catch (e) { return false; } }
+  function young() { try { if (W.K1O && K1O.on && K1O.on()) return true; } catch (e) {} if (document.body.classList.contains('k1-home')) return true; var s = st(); return !!(s && s.grade != null && s.grade !== '' && Number(s.grade) <= 1); }
+  function css() {
+    if (document.getElementById('tlg-css')) return;
+    var s = document.createElement('style'); s.id = 'tlg-css'; s.textContent = [
+      '#tlg{position:fixed;inset:0;z-index:2147480000;background:#7cc4f2;font-family:var(--w-font-body,"Fredoka",system-ui,sans-serif);color:#22324a;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}',
+      'body.tlg-on #app,body.tlg-on #w3d,body.tlg-on #ycg-bg{visibility:hidden}',   
+      '#tlg .tlg-world{position:absolute;inset:0}#tlg .tlg-world canvas{display:block;width:100%;height:100%}',
+      '#tlg .tlg-ui{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;pointer-events:none}',
+      '#tlg .tlg-ui>*{pointer-events:auto}',
+      '#tlg .tlg-top{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 64px 0;box-sizing:border-box;flex-wrap:wrap;min-height:58px}',
+      '#tlg .tlg-top .tlk-x{position:absolute;top:10px;right:12px}',
+      '#tlg .tlg-say{position:absolute;top:10px;left:12px}',
+      '#tlg .tlg-card{margin-top:clamp(8px,4vh,40px);background:rgba(255,255,255,.93);border-radius:24px;box-shadow:0 12px 40px rgba(20,40,80,.25);padding:16px 28px;min-width:min(420px,88vw);max-width:92vw;text-align:center;box-sizing:border-box;transition:transform .12s ease}',
+      '#tlg .tlg-q{font-size:min(clamp(44px,8vh,76px),11vw);font-weight:700;letter-spacing:1px;line-height:1.1;white-space:nowrap}',
+      '#tlg .tlg-q .tlg-in{display:inline-block;min-width:1.6em;border-bottom:5px solid #e8b53a;color:#1d5fa8}',
+      '#tlg .tlg-sub{font-size:17px;color:#55657c;margin-top:4px;min-height:22px}',
+      '#tlg .tlg-card.ok{transform:scale(1.04)}#tlg .tlg-card.no{animation:tlgShake .35s}',
+      '@keyframes tlgShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}',
+      '#tlg .tlg-why{margin-top:8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:18px}',
+      '#tlg .tlg-why svg{max-width:100%;height:auto;max-height:24vh}',
+      '#tlg .tlg-pad{margin-top:auto;margin-bottom:clamp(10px,3vh,28px);display:grid;grid-template-columns:repeat(3,minmax(64px,92px));gap:10px;background:rgba(255,255,255,.55);padding:12px;border-radius:24px}',
+      '#tlg .tlg-pad .tlk{min-height:clamp(52px,8vh,66px);font-size:28px;font-weight:700;margin:0;width:100%}',
+      '#tlg .tlg-pad .tlg-wide{grid-column:span 3}',
+      '#tlg .tlg-help{margin-top:10px}',
+      '#tlg .tlg-panel{margin:auto;background:rgba(255,255,255,.96);border-radius:26px;box-shadow:0 16px 50px rgba(20,40,80,.3);padding:22px 26px;width:min(560px,92vw);max-height:86vh;overflow:auto;box-sizing:border-box;text-align:center}',
+      '#tlg .tlg-panel h2{margin:4px 0 8px;font-size:30px}#tlg .tlg-panel p{font-size:19px;margin:8px 0;line-height:1.4}',
+      '#tlg .tlg-acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}',
+      '#tlg .tlg-stars{font-size:46px;letter-spacing:6px;margin:6px 0;color:#f2b33a;text-shadow:0 2px 0 #c98a12}#tlg .tlg-stars .off{color:#c9d2de;text-shadow:none}',
+      '#tlg .tlg-stats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}',
+      '#tlg .tlg-map{display:flex;flex-direction:column;gap:10px;text-align:left;margin:12px 0}',
+      '#tlg .tlg-ch{background:#f3f7fc;border-radius:16px;padding:10px 12px}#tlg .tlg-ch b{font-size:17px}',
+      '#tlg .tlg-stones{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}',
+      '#tlg .tlg-st{font-size:14px;padding:5px 10px;border-radius:999px;background:#dfe6ef;color:#5a6a80}',
+      '#tlg .tlg-st.mastered,#tlg .tlg-st.placed{background:#f4cf62;color:#5b4300}#tlg .tlg-st.working{background:#1d5fa8;color:#fff;box-shadow:0 0 0 3px rgba(29,95,168,.25)}',
+      '#tlg .tlg-hud{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;pointer-events:none}',
+      '#tlg .tlg-steps{text-align:left;font-size:19px;line-height:1.45;margin:10px 0}#tlg .tlg-steps li{margin:4px 0}',
+      '#tlg .tlg-ex{background:#fff7dd;border-radius:14px;padding:10px 14px;font-size:18px;margin-top:8px}',
+      '@media (max-width:600px){#tlg .tlg-pad{grid-template-columns:repeat(3,1fr);width:92vw;box-sizing:border-box}#tlg .tlg-hud{display:none}#tlg .tlg-top{padding:10px 56px 0}#tlg .tlg-card{min-width:0;width:92vw;padding:12px 14px}}',
+      '@media (min-width:760px) and (min-aspect-ratio:6/5){#tlg .tlg-pad{position:absolute;right:3vw;top:54%;transform:translateY(-50%);margin:0}#tlg .tlg-card{margin-right:min(30vw,380px)}}',   
+      '@media (max-height:640px){#tlg .tlg-pad .tlk{min-height:46px;font-size:24px}#tlg .tlg-card{padding:10px 20px}}'
+    ].join('\n'); document.head.appendChild(s);
+  }
+
+  /* ---------- the state of one open game ---------- */
+  var S = null;
+  function el() { return document.getElementById('tlg'); }
+  function ui() { var r = el(); return r && r.querySelector('.tlg-ui'); }
+  function lvOf(id) { return S.view.levels.filter(function (l) { return l.id === id; })[0]; }
+  function idxOf(id) { for (var i = 0; i < S.view.levels.length; i++) if (S.view.levels[i].id === id) return i; return -1; }
+  function done(l) { return l && (l.state === 'mastered' || l.state === 'placed'); }
+  function rightOf(lv, d) { var g = GAMES[S.id]; return String(g.answer(lvOf(lv), d)); }
+  function world(fn, a) { try { var w = GAMES[S.id].world; if (w && w[fn]) w[fn](a, S.api); } catch (e) { try { console.error('TLGAME world', fn, e); } catch (x) {} } }
+
+  function top(title, extra) {
+    var k = K();
+    return '<div class="tlg-top">' + (k ? k.tool('🔊', k.WORDS.readToMe, 'data-tlg="say"').replace('class="tlk tlk-tool"', 'class="tlk tlk-tool tlg-say"') : '') +
+      (k ? k.pill('now', title) : '') + (extra || '') + (k ? k.x('data-tlg="close"', '', 'Close the game') : '') + '</div>';
+  }
+  function moneyPill() { var t = S.view.today || {}; return K() ? K().pill('money', 'Games today ' + money(t.cents) + ' of ' + money(t.cap)) : ''; }
+  function paint(html) { var u = ui(); if (u) u.innerHTML = html; }
+
+  /* ---------- screens ---------- */
+  function intro() {
+    var g = GAMES[S.id], st0 = g.story || {};
+    S.screen = 'intro'; S.say = st0.say || '';
+    paint(top(g.name) + '<div class="tlg-panel"><h2>' + esc(g.name) + '</h2>' + (st0.lines || []).map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') +
+      '<div class="tlg-acts">' + K().main(S.view.placed ? 'Go to my trail' : 'Find my bridge', 'data-tlg="go"') + '</div></div>');
+    world('scene', { kind: 'intro' });
+  }
+  function map(note) {
+    S.screen = 'map'; var v = S.view, g = GAMES[S.id], cur = lvOf(v.cur);
+    var chs = (v.chapters || []).map(function (c) {
+      var ls = v.levels.filter(function (l) { return l.ch === c.id; }), all = ls.length && ls.every(done), won = v.boss && v.boss[c.id];
+      return '<div class="tlg-ch"><b>' + esc(c.name) + '</b>' + (won ? ' ' + K().pill('prog', 'Chapter test won') : '') + '<div class="tlg-stones">' +
+        ls.map(function (l) { var s0 = l.id === v.cur ? 'working' : l.state; return '<span class="tlg-st ' + esc(s0) + '">' + esc(l.name) + (l.best ? ' · ' + (l.best / 1000).toFixed(1) + 's' : '') + '</span>'; }).join('') + '</div>' +
+        (all && !won ? '<div class="tlg-acts">' + K().quiet('Chapter test: ' + c.name, 'data-tlg="boss" data-ch="' + esc(c.id) + '"') + '</div>' : '') + '</div>';
+    }).join('');
+    var main = cur ? K().main('Build: ' + cur.name, 'data-tlg="play"') : '';
+    S.say = cur ? 'Your next bridge is ' + cur.name + '.' : 'You built every bridge!';
+    paint(top(g.name, moneyPill()) + '<div class="tlg-panel">' + (note ? '<p><b>' + esc(note) + '</b></p>' : '') +
+      (cur ? '<p>Next bridge: <b>' + esc(cur.name) + '</b>' + (cur.days ? ' · good days: ' + cur.days + ' of 2' : '') + '</p>' : '<h2>Every bridge is built!</h2><p>Come back to keep them strong.</p>') +
+      '<div class="tlg-acts">' + main + K().quiet(S.push ? 'Push mode: on' : 'Push mode: off', 'data-tlg="push"') + '</div>' +
+      '<p style="font-size:15px;color:#617088">' + (S.push ? 'Push mode: 30 stones and a faster goal. For when you want to push yourself.' : 'Each right answer lays a stone. 20 stones build the bridge.') + '</p>' +
+      '<div class="tlg-map">' + chs + '</div></div>');
+    world('scene', { kind: 'map', level: cur });
+  }
+
+  /* ---------- a round ---------- */
+  function startRound(mode, lvId) {
+    var v = S.view, cur = lvOf(lvId || v.cur);
+    var R = S.round = { id: 'r' + Date.now().toString(36) + rnd(1e6).toString(36), mode: mode, lv: mode === 'boss' ? lvId : (cur && cur.id), answers: [], due: [], stones: 0, streak: 0, best: 0,
+      need: mode === 'place' ? 0 : (S.push ? 30 : 20), started: Date.now(), helped: false, last: '' };
+    if (mode === 'place') { R.plan = v.levels.map(function (l) { return l.id; }); R.pi = 0; R.pn = 0; R.pfail = false; }
+    world('roundStart', { mode: mode, need: R.need, level: cur, ch: mode === 'boss' ? lvId : '' });
+    nextItem();
+  }
+  function itemFrom(lvId) { var l = lvOf(lvId), d = pick(l.items); return { lv: lvId, d: d, a: rightOf(lvId, d), op: l.op }; }
+  function chooseItem() {
+    var R = S.round, v = S.view, n = R.answers.length;
+    for (var i = 0; i < R.due.length; i++) if (R.due[i].at <= n) return R.due.splice(i, 1)[0].item;
+    if (R.mode === 'place') return itemFrom(R.plan[R.pi]);
+    if (R.mode === 'boss') { var ls = v.levels.filter(function (l) { return l.ch === R.lv; }); return itemFrom(pick(ls).id); }
+    var ci = idxOf(R.lv), prev = [], old = [];
+    v.levels.forEach(function (l, i) { if (i < ci && done(l)) { if (i >= ci - 1) prev.push(l.id); else old.push(l.id); } });
+    if (!prev.length) { for (var j = ci - 1; j >= 0; j--) if (done(v.levels[j])) { prev.push(v.levels[j].id); break; } old = old.filter(function (x) { return prev.indexOf(x) < 0; }); }
+    var r = rnd(100), id = r < 70 || (!prev.length && !old.length) ? R.lv : r < 90 && prev.length ? pick(prev) : old.length ? pick(old) : (prev.length ? pick(prev) : R.lv);
+    var it, tries = 0; do { it = itemFrom(id); tries++; } while (tries < 6 && JSON.stringify([it.lv, it.d]) === R.last);
+    return it;
+  }
+  function nextItem() {
+    var R = S.round; R.item = chooseItem(); R.last = JSON.stringify([R.item.lv, R.item.d]); R.typed = ''; R.helped = false; R.t0 = now(); R.lock = false;
+    S.screen = 'play'; drawPlay(); world('item', R.item);
+  }
+  function show(it) { var g = GAMES[S.id]; return g.show ? g.show(it) : { text: it.d.join(' ' + it.op + ' '), say: '' }; }
+  function drawPlay(extra) {
+    var R = S.round, g = GAMES[S.id], it = R.item, sh = show(it), k = K();
+    var title = R.mode === 'place' ? 'Finding your bridge' : R.mode === 'boss' ? 'Chapter test' : (lvOf(R.lv) || {}).name || g.name;
+    var prog = R.mode === 'place' ? k.pill('prog', 'Bridge ' + (R.pi + 1) + ' of ' + R.plan.length) : k.pill('prog', 'Stones ' + R.stones + ' of ' + R.need);
+    var pace = '';
+    if (R.mode !== 'place' && R.answers.length >= 5) {
+      var oks = R.answers.filter(function (a) { return a.ok; }), acc = oks.length / R.answers.length;
+      if (acc >= 0.8) { var med = median(oks.map(function (a) { return a.ms; })); pace = k.pill('rank', (med / 1000).toFixed(1) + 's each' + ((lvOf(R.lv) || {}).best ? ' · best ' + ((lvOf(R.lv).best) / 1000).toFixed(1) + 's' : '')); }
+    }
+    var keys = '';
+    ['1', '2', '3', '4', '5', '6', '7', '8', '9'].forEach(function (d) { keys += k.quiet(d, 'data-tlg="k" data-k="' + d + '"'); });
+    keys += k.quiet('⌫', 'data-tlg="k" data-k="del" aria-label="Delete"') + k.quiet('0', 'data-tlg="k" data-k="0"') + k.main(k.WORDS.check, 'data-tlg="k" data-k="ok"');
+    S.say = sh.say || '';
+    paint(top(title, prog + (R.streak >= 3 ? k.pill('now', R.streak + ' in a row') : '') + pace) +
+      '<div class="tlg-card" id="tlg-card"><div class="tlg-q">' + esc(sh.text) + ' = <span class="tlg-in" id="tlg-in">' + esc(R.typed || '') + '</span></div>' +
+      '<div class="tlg-sub" id="tlg-sub">' + (extra || '') + '</div>' + (extra ? '' : '<div class="tlg-help">' + k.quiet('How to do it', 'data-tlg="how"') + '</div>') + '</div>' +
+      '<div class="tlg-pad" role="group" aria-label="Number pad">' + keys + '</div>');
+  }
+  function median(a) { if (!a.length) return 0; var b = a.slice().sort(function (x, y) { return x - y; }); return b[Math.floor((b.length - 1) / 2)]; }
+  function type(k) {
+    var R = S.round; if (!R || R.lock || S.screen !== 'play') return;
+    if (k === 'del') R.typed = R.typed.slice(0, -1);
+    else if (k === 'ok') { if (R.typed) submit(); return; }
+    else if (R.typed.length < 4) R.typed += k;
+    var i = document.getElementById('tlg-in'); if (i) i.textContent = R.typed;
+    sfx('type');
+    if (R.typed.length >= String(R.item.a).length && R.typed.length > 0) submit();   /* answers check themselves when he has typed enough digits: more practice, less tapping */
+  }
+  function submit() {
+    var R = S.round, it = R.item; if (R.lock) return; R.lock = true;
+    var ms = Math.round(now() - R.t0), ok = R.typed === String(it.a);
+    R.answers.push({ lv: it.lv, d: it.d, g: R.typed, ms: ms, h: R.helped ? 1 : 0, ok: ok });
+    var card = document.getElementById('tlg-card');
+    if (ok) {
+      R.streak++; if (R.mode !== 'place') R.stones++;
+      if (card) card.classList.add('ok');
+      sfx(R.streak && R.streak % 10 === 0 ? 'combo' : 'right');
+      world('answer', { ok: true, item: it, ms: ms, streak: R.streak, stones: R.stones, need: R.need });
+      setTimeout(after, reduce() ? 120 : 260);
+    } else {
+      R.streak = 0; if (card) card.classList.add('no'); sfx('wrong');
+      var n = R.answers.length; if (R.mode !== 'place') R.due.push({ at: n + 3, item: it }, { at: n + 8, item: it });   /* a miss comes back 3 and 8 answers later */
+      world('answer', { ok: false, item: it, ms: ms, streak: 0, stones: R.stones, need: R.need });
+      var g = GAMES[S.id], pic = ''; try { pic = g.why ? g.why(it) : ''; } catch (e) { pic = ''; }
+      drawPlay('<div class="tlg-why"><div>' + esc(show(it).text) + ' = <b>' + esc(it.a) + '</b></div>' + pic + '</div>');
+      var inp = document.getElementById('tlg-in'); if (inp) inp.textContent = R.typed;
+      S.say = show(it).say + ' is ' + it.a + '.';
+      setTimeout(after, 2200);
+    }
+  }
+  function after() {
+    var R = S.round; if (!R) return;
+    if (R.mode === 'place') {
+      var last = R.answers[R.answers.length - 1], tgt = S.view.target;
+      if (!last.ok || last.ms > tgt) R.pfail = true;
+      R.pn++;
+      if (R.pn >= 2) { if (R.pfail || R.pi >= R.plan.length - 1) return endRound(); R.pi++; R.pn = 0; }
+      return nextItem();
+    }
+    if (R.stones >= R.need || R.answers.length >= 40) return endRound();
+    nextItem();
+  }
+  function endRound() {
+    var R = S.round; S.screen = 'saving'; R.lock = true;
+    paint(top(GAMES[S.id].name) + '<div class="tlg-panel"><h2>Saving your bridge…</h2></div>');
+    var payload = { id: R.id, mode: R.mode, lv: R.lv, push: !!S.push, answers: R.answers.map(function (a) { return { lv: a.lv, d: a.d, g: a.g, ms: a.ms, h: a.h }; }) };
+    call('gcSave', tok(), st().id, S.id, payload).then(function (res) { saved(res); }).catch(function (e) {
+      S.screen = 'error';
+      paint(top(GAMES[S.id].name) + '<div class="tlg-panel"><h2>We could not save that round</h2><p>Your answers are still here. Check the internet and try again.</p><div class="tlg-acts">' + K().main(K().WORDS.tryAgain, 'data-tlg="retry"') + '</div></div>');
+    });
+  }
+  function saved(res) {
+    var R = S.round; if (!res || !res.ok) { S.screen = 'error'; paint(top(GAMES[S.id].name) + '<div class="tlg-panel"><h2>That did not save</h2><p>' + esc(res && res.why === 'k1' ? 'This game is for older boys.' : 'Please try again.') + '</p><div class="tlg-acts">' + K().main(K().WORDS.close, 'data-tlg="close"') + '</div></div>'); return; }
+    S.view.levels = res.levels || S.view.levels; S.view.cur = res.cur; S.view.today = res.today || S.view.today; S.view.boss = res.boss || S.view.boss; if (R.mode === 'place') S.view.placed = true;
+    var s0 = st();
+    if (s0) {
+      if (res.balance != null) s0.balance = res.balance;
+      var changed = false;
+      (res.masteredSkills || []).forEach(function (id) { s0.skills = s0.skills || {}; if (!(s0.skills[id] && s0.skills[id].m)) { s0.skills[id] = { m: true, at: Date.now(), first: false, stars: 3, game: S.id }; changed = true; } });
+      if (changed && typeof saveStudent === 'function') { try { saveStudent(s0); } catch (e) {} }
+    }
+    if (res.cents) sfx('coin');
+    if (R.mode === 'place') {
+      var cur = lvOf(res.cur);
+      S.round = null;
+      return map((res.placedNow || []).length ? 'You already know ' + res.placedNow.length + (res.placedNow.length === 1 ? ' bridge' : ' bridges') + '! Your trail starts at ' + (cur ? cur.name : 'the top') + '.' : 'Your trail starts at the first bridge. Let us build it!');
+    }
+    var oks = R.answers.filter(function (a) { return a.ok; }), acc = R.answers.length ? oks.length / R.answers.length : 0, med = median(oks.map(function (a) { return a.ms; }));
+    var tgt = S.view.target * (S.push ? 0.8 : 1);
+    var stars = [acc >= 0.9, med && med <= tgt, !R.answers.some(function (a) { return a.h; })];
+    var lv = lvOf(R.lv), mastered = (res.mastered || []).length, k = K();
+    var head = res.bossWon ? 'Chapter test won!' : mastered ? 'Bridge built for good!' : R.stones >= R.need ? 'Bridge crossed!' : 'Good work!';
+    var lines = [];
+    if (mastered) lines.push('You mastered ' + (lv ? lv.name : 'this bridge') + '. The trail goes higher!');
+    else if (res.qualified) lines.push('A strong round! Good days on this bridge: ' + ((lv && lv.days) || 1) + ' of 2.');
+    else if (R.mode === 'play') lines.push(acc < 0.9 ? 'Aim for 9 out of 10 right. You are getting there.' : 'Now try to get a little faster.');
+    if (res.newBest) lines.push('New best: ' + (res.best / 1000).toFixed(1) + ' seconds each!');
+    var mins = (Date.now() - S.opened) / 60000, enough = mins >= 8;
+    if (enough) lines.push('Great practice today. Time to go back to your list.');
+    world('roundEnd', { right: oks.length, of: R.answers.length, stars: stars, medianMs: med, cents: res.cents, newBest: res.newBest, qualified: res.qualified, mastered: mastered, bossWon: res.bossWon });
+    sfx(mastered || res.bossWon ? 'mastered' : res.newBest ? 'best' : 'done');
+    S.screen = 'end'; S.round = null; S.say = head + ' ' + lines.join(' ');
+    paint(top(GAMES[S.id].name, moneyPill()) + '<div class="tlg-panel"><h2>' + esc(head) + '</h2>' +
+      '<div class="tlg-stars" aria-label="' + stars.filter(Boolean).length + ' of 3 stars">' + stars.map(function (x) { return '<span class="' + (x ? '' : 'off') + '">★</span>'; }).join('') + '</div>' +
+      '<div class="tlg-stats">' + k.box('prog', 'Right', oks.length + ' of ' + R.answers.length) + (med ? k.box('rank', 'Speed', (med / 1000).toFixed(1) + 's each') : '') + k.box('money', 'Earned', money(res.cents)) + '</div>' +
+      lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') +
+      '<p style="font-size:14px;color:#617088">Stars: 9 out of 10 right · fast enough · no help</p>' +
+      '<div class="tlg-acts">' + (enough ? k.main('Back to my list', 'data-tlg="close"') + k.quiet('One more round', 'data-tlg="play"') : (S.view.cur ? k.main('Next round', 'data-tlg="play"') : '') + k.quiet('My trail', 'data-tlg="map"')) + '</div></div>');
+  }
+  function how() {
+    var R = S.round; if (!R || S.screen !== 'play') return; R.helped = true;
+    var g = GAMES[S.id], h = g.howTo ? g.howTo(R.item) : { steps: [], example: '' }, k = K();
+    S.screen = 'how'; S.say = (h.steps || []).join(' ');
+    paint(top('How to do it') + '<div class="tlg-panel"><h2>How to do it</h2><ol class="tlg-steps">' + (h.steps || []).map(function (s0) { return '<li>' + esc(s0) + '</li>'; }).join('') + '</ol>' +
+      (h.example ? '<div class="tlg-ex"><b>Example:</b> ' + esc(h.example) + '</div>' : '') + (h.pic || '') + '<div class="tlg-acts">' + k.main('Back to my question', 'data-tlg="unhow"') + '</div></div>');
+  }
+
+  /* ---------- open and close ---------- */
+  function close() {
+    try { var w = GAMES[S.id].world; if (w && w.destroy) w.destroy(S.api); } catch (e) {}
+    document.removeEventListener('keydown', onKey, true);
+    var r = el(); if (r) r.remove(); document.body.classList.remove('tlg-on');
+    var back = S && S.onClose; S = null; sfx('close');
+    try { if (back) back(); } catch (e) {}
+  }
+  function onKey(e) {
+    if (!S) return;
+    if (e.key === 'Escape') { e.preventDefault(); return close(); }
+    if (S.screen !== 'play') return;
+    if (/^[0-9]$/.test(e.key)) { e.preventDefault(); type(e.key); }
+    else if (e.key === 'Backspace') { e.preventDefault(); type('del'); }
+    else if (e.key === 'Enter') { e.preventDefault(); type('ok'); }
+  }
+  function onClick(e) {
+    var b = e.target.closest && e.target.closest('[data-tlg]'); if (!b || !S) return;
+    var a = b.getAttribute('data-tlg');
+    if (a === 'k') return type(b.getAttribute('data-k'));
+    if (a === 'close') return close();
+    if (a === 'say') return say(S.say || '');
+    if (a === 'go') { sfx('tap'); return S.view.placed ? map() : startRound('place'); }
+    if (a === 'play') { sfx('lesson'); return startRound('play'); }
+    if (a === 'boss') { sfx('lesson'); return startRound('boss', b.getAttribute('data-ch')); }
+    if (a === 'map') { sfx('tap'); return map(); }
+    if (a === 'push') { S.push = !S.push; sfx(S.push ? 'toggleOn' : 'toggleOff'); return map(); }
+    if (a === 'how') { sfx('tool'); return how(); }
+    if (a === 'unhow') { var R = S.round; S.screen = 'play'; drawPlay(); R.t0 = now(); return; }
+    if (a === 'retry') return endRound();
+  }
+  W.TLGAME = {
+    register: function (g) { if (g && g.id) GAMES[g.id] = g; },
+    has: function (id) { return !!GAMES[id]; },
+    open: function (id, opts) {
+      opts = opts || {};
+      if (!GAMES[id] || S || young()) return false;
+      var s0 = st(); if (!s0 || !s0.id || !tok()) return false;
+      css();
+      var r = document.createElement('div'); r.id = 'tlg'; r.setAttribute('role', 'dialog'); r.setAttribute('aria-label', GAMES[id].name);
+      r.innerHTML = '<div class="tlg-world"></div><div class="tlg-ui"></div>'; document.body.appendChild(r); document.body.classList.add('tlg-on');
+      r.addEventListener('click', onClick); document.addEventListener('keydown', onKey, true);
+      S = { id: id, from: opts.from || '', onClose: opts.onClose, opened: Date.now(), push: false, screen: 'load', view: null,
+        api: { flat: reduce(), reduce: reduce(), sfx: sfx, say: say, setFlat: function (f) { if (S) S.api.flat = !!f; } } };
+      world('mount', r.querySelector('.tlg-world'));
+      paint(top(GAMES[id].name) + '<div class="tlg-panel"><h2>' + esc(GAMES[id].name) + '</h2><p>Getting your trail ready…</p></div>');
+      sfx('open');
+      call('gcMine', tok(), s0.id, id).then(function (v) {
+        if (!S) return;
+        if (!v || !v.ok) { close(); return; }
+        S.view = v; if (v.placed) map(); else intro();   /* the story opens his first visit; after that he lands on his trail */
+      }).catch(function () { if (!S) return; paint(top(GAMES[id].name) + '<div class="tlg-panel"><h2>The game could not open</h2><p>Check the internet and try again.</p><div class="tlg-acts">' + K().main(K().WORDS.close, 'data-tlg="close"') + '</div></div>'); });
+      return true;
+    },
+    close: function () { if (S) close(); },
+    state: function () { return S; }
+  };
+})();
+</script>
