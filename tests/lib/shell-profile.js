@@ -42,12 +42,12 @@ module.exports.page = async function (pg, map) {
     try {
       delete window.TL_MYSCHOOL; SRV.token = 't'; const MP = JSON.parse(JSON.stringify(M0)); MP.grade = 5; window.TL_MAP = MP; A.st = loadStudent({ id: MP.sid, name: 'Made-up Boy A' }); A.view = 'hub';
       o.subs = Object.keys(MP.subjects || {}).length + Object.keys(MP.kodesh || {}).length;
-      o.listed = ['profile', 'passport'].every(id => K.places('k').some(d => d.id === id)) && !K.places().some(d => d.id === 'trophies');   /* the Trophy Hall lives inside My profile (HoS 2026-12-01) */
+      o.listed = K.places('k').some(d => d.id === 'profile') && K.shown('passport') && !K.places().some(d => d.id === 'trophies' || d.id === 'passport') && K.inside('map').some(d => d.id === 'passport');   /* one door: Me on the home; Torah Tracks inside My learning; the Trophy Hall inside Me */   /* the Trophy Hall lives inside My profile (HoS 2026-12-01) */
       { const t = document.createElement('div'); t.innerHTML = K.tile('profile') + K.tile('trophies') + K.tile('passport'); o.doors = [...t.querySelectorAll('[data-shgo]')].map(b => b.getAttribute('data-shdoor')).join(','); o.tilesKit = [...t.querySelectorAll('button')].every(b => b.classList.contains('tlk-tile')); }
       /* ---- MY PROFILE ---- */
       keep.go('profile'); await sleep(120); const P = o.prof = look('profile'); const pe = $('#shk-profile');
       if (pe) { P.title = (pe.querySelector('.shk-plaque h1') || {}).textContent || ''; P.levels = pe.querySelectorAll('.shp-lv').length; P.badges = pe.querySelectorAll('.shp-badges .shp-b').length;
-        P.troph = !!pe.querySelector('.shp-tiles .tlk-tile[data-shp=go][data-k=trophies]'); P.week = !!pe.querySelector('.shp-tiles .tlk-tile[data-shp=week]'); P.tiles = pe.querySelectorAll('.shp-tiles .tlk-tile').length;
+        P.troph = !!pe.querySelector('.shp-tiles .tlk-tile[data-shp=go][data-k=trophies]'); P.week = !!pe.querySelector('.shp-tiles .tlk-tile[data-shp=week]'); P.tiles = pe.querySelectorAll('.shp-tiles .tlk-tile').length; P.inside = K.inside('profile').map(d => d.id).filter(id => pe.querySelector('.shp-tiles [data-shgo="' + id + '"]')).length; P.insideWant = K.inside('profile').length;
         /* one route to each thing (HoS 2026-12-01, docs/SHELL-ROUTES-AUDIT.md): no copies of what lives elsewhere */
         P.copies = pe.querySelectorAll('[data-shp=out],[data-shp=lessons],[data-shp=tree],[data-shp=tour],[data-shp=bank],[data-shp=check],[data-k=passport],.tlk-tile[data-shp=shop]').length + (/My bank|My badges/.test(pe.textContent) ? 1 : 0);
         await sleep(80); P.stInfo = calls.some(c => c[0] === 'stInfo' && c[1][0] === 't'); P.school = calls.some(c => c[0] === 'sbMySchool' && c[1][0] === 't') && /Made-up Homeschool/.test($('#shk-profile').textContent) && /My homeschool pod/.test($('#shk-profile').textContent); P.bought = /Made-up ball/.test($('#shk-profile').textContent) && /Gold trail/.test($('#shk-profile').textContent);
@@ -57,8 +57,8 @@ module.exports.page = async function (pg, map) {
         P.saved = calls.slice(n0).some(c => c[0] === 'msSave' && c[1][0] === 't' && c[1][2] && c[1][2].av === P.want); try { P.arena = localStorage.getItem('arAv'); } catch (e) {}
         { const t = document.createElement('div'); t.innerHTML = K.tile('profile'); P.onTile = (t.querySelector('.shk-ic') || {}).textContent || ''; }
         { const fx0 = A.st && A.st.fx, m0 = calls.filter(c => c[0] === 'msSave').length; await tap('#shk-profile [data-shp=fx]', 120);   /* the finger effects switch (2026-11-30) */
-          P.fxOff = !!A.st && A.st.fx === 'off' && /Finger effects\s*Off/.test($('#shk-profile').textContent) && calls.slice(m0).some(c => c[0] === 'msSave' && c[1][2] && c[1][2].fx === 'off');
-          await tap('#shk-profile [data-shp=fx]', 120); P.fxOn = !!A.st && A.st.fx !== 'off' && /Finger effects\s*On/.test($('#shk-profile').textContent); if (fx0 !== undefined) A.st.fx = fx0; }
+          P.fxOff = !!A.st && A.st.fx === 'off' && /(^|[^A-Za-z])Effects\s*Off/.test($('#shk-profile').textContent) && calls.slice(m0).some(c => c[0] === 'msSave' && c[1][2] && c[1][2].fx === 'off');
+          await tap('#shk-profile [data-shp=fx]', 120); P.fxOn = !!A.st && A.st.fx !== 'off' && /(^|[^A-Za-z])Effects\s*On/.test($('#shk-profile').textContent); if (fx0 !== undefined) A.st.fx = fx0; }
         await tap('#shk-profile [data-shp=sound]', 100); await tap('#shk-profile [data-shp=music]'); P.menu = menu.join(',');
         /* the inner pages: Back returns to the page he came from (My week from My profile; All my lessons from My map), the house goes home */
         P.inner = {};
@@ -69,7 +69,7 @@ module.exports.page = async function (pg, map) {
           if (k === 'lessons' && el) { const f = el.querySelector('[data-shp=lf][data-f=done]'); if (f) await tap(f); r.done = $$('#shk-profile-lessons .shp-node').length; const q = $('#shp-q'); if (q) { q.value = 'zzzz-nothing'; q.dispatchEvent(new Event('input', { bubbles: true })); await sleep(30); r.none = $$('#shk-profile-lessons .shp-node').length; }
             const f2 = $('#shk-profile-lessons [data-shp=lf][data-f=all]'); if (f2) await tap(f2); const q2 = $('#shp-q'); if (q2) { q2.value = ''; q2.dispatchEvent(new Event('input', { bubbles: true })); await sleep(30); } const pl = $('#shk-profile-lessons [data-shp=play][data-id]'); r.playId = pl && pl.getAttribute('data-id'); if (pl) { await tap(pl); r.played = lessons[lessons.length - 1]; } }
           if (k === 'tree' && el) { r.nodes = el.querySelectorAll('.shp-node').length; const nn = el.querySelector('.shp-node[data-st=now]'); r.nowId = nn && nn.getAttribute('data-id'); if (nn) { await tap(nn); r.sheet = look('profile-node'); await tap('#shk-profile-node [data-shp=play]'); r.played = lessons[lessons.length - 1]; } }
-          if (k === 'week' && el) { r.cheer = !!el.querySelector('.shp-cheer'); r.xp = /XP/.test(el.textContent); r.boxes = el.querySelectorAll('.tlk-box').length; }
+          if (k === 'week' && el) { r.cheer = !!el.querySelector('.shp-cheer'); r.xp = /XP|Bosses beaten|My badges/.test(el.textContent); r.boxes = el.querySelectorAll('.tlk-box').length; }
           if (!$('#shk-' + id)) { K.closeAll(); keep.go(from(k)); await sleep(150); await tap('#shk-' + from(k) + ' [data-shp=' + k + ']', 60); }
           const bk = $('#shk-' + id + ' .tlk-back'); r.hasBack = !!bk; if (bk) await tap(bk, 60); r.backTo = !$('#shk-' + id) && !!$('#shk-' + from(k));
           P.inner[k] = r; }
@@ -78,7 +78,7 @@ module.exports.page = async function (pg, map) {
       }
       /* ---- THE TROPHY HALL ---- */
       K.closeAll(); const n1 = calls.length; keep.go('trophies'); await sleep(150); const T = o.tro = look('trophies'); const te = $('#shk-trophies');
-      if (te) { T.badges = te.querySelectorAll('.shp-bd8 .shp-b').length; T.rank = /XP/.test(te.textContent) && te.querySelectorAll('.shp-ladder span').length === 6; T.call = calls.slice(n1).some(c => c[0] === 'arMyStats' && c[1][0] === 't'); T.arena = /First win/.test(te.textContent) && /Math champion/.test(te.textContent); T.backs = te.querySelectorAll('.tlk-back').length; }
+      if (te) { T.badges = te.querySelectorAll('.shp-bd8 .shp-b').length; T.rank = !/XP|Bosses beaten/.test(te.textContent) && te.querySelectorAll('.shp-ladder span').length === 6; T.call = calls.slice(n1).some(c => c[0] === 'arMyStats' && c[1][0] === 't'); T.arena = /First win/.test(te.textContent) && /Math champion/.test(te.textContent); T.backs = te.querySelectorAll('.tlk-back').length; }
       /* ---- TORAH TRACKS AND THE PASSPORT ---- */
       K.closeAll(); const n2 = calls.length; keep.go('passport'); await sleep(150); const S = o.pass = look('passport'); const se = $('#shk-passport');
       if (se) { S.lands = se.querySelectorAll('[data-shp=land]').length; S.desk = calls.slice(n2).some(c => c[0] === 'sgMyDesk' && c[1][0] === 't'); await sleep(60);
@@ -96,10 +96,10 @@ module.exports.page = async function (pg, map) {
         await tap('#shk-passport [data-shp=scroll]', 60); S.scroll = look('passport-scroll'); K.close('passport-scroll');
         await tap('#shk-passport [data-shp=play][data-id="' + lkPar + '"]'); S.parPlayed = lessons[lessons.length - 1];
         keep.go('passport'); await sleep(60); await tap('#shk-passport [data-shp=chm][data-p]'); S.chm = menu.filter(x => /^chm:/.test(x)).pop();
-        keep.go('passport'); await sleep(60); const mn = $('#shk-passport .tlk-main[data-shp=play]'); S.mainId = mn && mn.getAttribute('data-id'); if (mn) { await tap(mn); S.mainPlayed = lessons[lessons.length - 1]; }
+        keep.go('passport'); await sleep(60); const mn = $('#shk-passport .tlk-quiet[data-shp=play]'); S.noGoldStart = !$('#shk-passport .tlk-main[data-shp=play]');   /* one door: only today's lesson has a gold Start */ S.mainId = mn && mn.getAttribute('data-id'); if (mn) { await tap(mn); S.mainPlayed = lessons[lessons.length - 1]; }
       }
       /* ---- K-1: none of it ---- */
-      K.closeAll(); window.TL_MAP.grade = 1; o.k1 = { listed: K.places('k').filter(d => /^(profile|trophies|passport)$/.test(d.id)).length }; keep.go('profile'); keep.go('passport'); keep.go('trophies'); await sleep(60); o.k1.open = K.open.length;
+      K.closeAll(); window.TL_MAP.grade = 1; o.k1 = { listed: ['profile', 'trophies', 'passport'].filter(id => K.shown(id)).length }; keep.go('profile'); keep.go('passport'); keep.go('trophies'); await sleep(60); o.k1.open = K.open.length;
     } catch (e) { o.errs.push(String(e && e.stack || e).slice(0, 300)); }
     K.closeAll(); K.go = keep.go; K.openLesson = keep.ol; window.tlRP = keep.rp; window.tlChm = keep.chm; window.TLTOUR = keep.tour; if (window.TL_MENU && keep.menu) TL_MENU.actions = keep.menu;
     try { if (keep.arAv == null) localStorage.removeItem('arAv'); else localStorage.setItem('arAv', keep.arAv); } catch (e) {}
@@ -112,31 +112,31 @@ module.exports.page = async function (pg, map) {
   chk(o.kit, 'window.SHK / window.SHPR missing (src/ShProfile.html did not load)', o);
   if (!o.kit) return { fails, oks };
   chk(!o.errs.length, 'the test crashed on the page', o.errs);
-  chk(o.listed && o.doors === 'profile,profile,torah' && o.tilesKit, 'My profile and Torah Tracks are on the home, the Trophy Hall only inside My profile; all three keep kit tiles and their class-lock doors (profile, profile, torah)', { listed: o.listed, doors: o.doors });
+  chk(o.listed && o.doors === 'profile,profile,torah' && o.tilesKit, 'Me is on the home, Torah Tracks only inside My learning, the Trophy Hall only inside Me; all three keep kit tiles and their class-lock doors (profile, profile, torah)', { listed: o.listed, doors: o.doors });
   const pageOk = r => r && r.open && r.kit && r.houses === 1 && r.houseTL && r.mains <= 1, popOk = r => r && r.open && r.kit && r.xs === 1 && r.xTR && r.mains <= 1;
   const P = o.prof || {};
   chk(pageOk(P) && P.backs === 0, 'My profile is a full page with one house top left, no Back, only kit buttons, at most one main button', P);
-  chk(P.title === 'My profile', 'the page is called "My profile"', { title: P.title });
+  chk(P.title === 'Me', 'the page is called "Me" (one door, docs/ONE-DOOR.md)', { title: P.title });
   chk(P.subs !== 0 && P.levels === o.subs, 'My profile: one level row for every subject on his map (' + o.subs + ')', P.levels);
-  chk(P.troph && P.week && P.tiles === 2 && P.badges === 0 && P.copies === 0, 'My profile: the Trophy Hall and My week doors, and no copies of things that live elsewhere (badges are in the Trophy Hall; no Sign out, All my lessons, Skill tree, button tour, bank, level checks, passport or Store)', { troph: P.troph, week: P.week, tiles: P.tiles, badges: P.badges, copies: P.copies });
+  chk(P.troph && P.week && P.inside === P.insideWant && P.tiles === 2 + P.insideWant && P.badges === 0 && P.copies === 0, 'Me: the Trophy Hall and My week doors, the places that live in Me (Talk to my Rebbe, Olam Haba), and no copies of things that live elsewhere (badges are in the Trophy Hall; no Sign out, All my lessons, Skill tree, button tour, bank, level checks, passport or Store)', { troph: P.troph, week: P.week, tiles: P.tiles, badges: P.badges, copies: P.copies });
   chk(P.school, 'My profile shows his school band from sbMySchool (a family, homeschool pod, group or another school)', P.school);
   chk(P.stInfo && P.bought, 'My profile asks the store (stInfo with his token) and shows what he bought and his things', { stInfo: P.stInfo, bought: P.bought });
   chk(P.pick === 16 && popOk(P.pickLook) && P.av && P.av === P.want && P.pickGone && P.big === P.av && P.saved && P.arena === P.av && P.onTile === P.av, 'his picture: Change opens 16 pictures (a pop-up with one x); the one he taps is kept, saved (msSave), given to the Arena and shows on the page and his home tile', P);
-  chk(P.fxOff && P.fxOn, 'My settings: Finger effects turns off (saved on his record) and back on', JSON.stringify({ off: P.fxOff, on: P.fxOn }));
+  chk(P.fxOff && P.fxOn, 'My settings: Effects turns off (saved on his record) and back on', JSON.stringify({ off: P.fxOff, on: P.fxOn }));
   chk(/sound:false|sound:true/.test(P.menu || '') && /music/.test(P.menu || ''), 'My settings: Sound and Music do their jobs', P.menu);
   for (const k of ['lessons', 'week']) { const r = (P.inner || {})[k] || {}; chk(pageOk(r) && r.backs === 1 && r.hasBack && r.backTo, (k === 'lessons' ? 'All my lessons (from My map)' : 'My week (from My profile)') + ' has the round Back and the house, only kit buttons, and Back returns to where he came from', r); }
   { const L = (P.inner || {}).lessons || {}, W = (P.inner || {}).week || {};
     chk(L.done > 0 && L.none === 0 && L.playId && L.played === L.playId, 'All my lessons: the filters and the search work, and a lesson opens through SHK.openLesson', L);
-    chk(W.cheer && W.xp && W.boxes === 4, 'My week: rank, XP, this week vs last week, days in a row and bosses beaten', W); }
+    chk(W.cheer && !W.xp && W.boxes === 2, 'My week: this week vs last week and what he learned; no XP, bosses or badges (one door: the rank lives in the Trophy Hall)', W); }
   chk(P.noBack && P.homeAll, 'My profile has no Back; the house on an inner page goes all the way home', { noBack: P.noBack, home: P.homeAll });
   const T = o.tro || {};
-  chk(pageOk(T) && T.backs === 0 && T.badges === 8 && T.rank && T.call && T.arena, 'Trophy Hall: a full page (house top left, kit buttons), the 8 badges, rank, XP and ladder, and the Arena trophies from arMyStats', T);
+  chk(pageOk(T) && T.backs === 0 && T.badges === 8 && T.rank && T.call && T.arena, 'Trophy Hall: a full page (house top left, kit buttons), the 8 badges, his rank and its ladder (no XP, no bosses count), and the Arena trophies from arMyStats', T);
   const S = o.pass || {};
   chk(pageOk(S) && S.lands === 7 && S.desk && S.parsha, 'Torah Tracks: a full page with the seven lands and the Parsha his rebbe set (sgMyDesk)', S);
   chk(pageOk(S.land) && S.land.backs === 1 && S.stations > 0 && popOk(S.stPop) && S.stPlayed === S.stId, 'a land shows its stations (Back to Torah Tracks); a station opens through SHK.openLesson', S);
   chk(S.tt > 0 && S.stamps === S.tt && pageOk(S.stampLook) && S.stampBack, 'the passport has one stamp for every Torah Tracks station (' + S.tt + ') and Back returns to Torah Tracks', { stamps: S.stamps, tt: S.tt });
   chk(pageOk(S.tq) && S.worlds === 14 && S.tqId && popOk(S.tqPop) && S.tqPlayed === S.tqId, 'Taryag Quest: the 14 Worlds and the mitzvah cards; Learn it opens through SHK.openLesson', S);
-  chk(S.dav && S.davOn && S.davOff && popOk(S.scroll) && S.parPlayed && S.chm === 'chm:Vayeitzei' && S.mainPlayed && S.mainPlayed === S.mainId, 'Torah Plus: davening is kept and saved (msSave), the Torah scroll opens, the Parsha lesson opens through SHK.openLesson, and the Chumash page opens at his rebbe\'s Parsha', S);
+  chk(S.dav && S.davOn && S.davOff && popOk(S.scroll) && S.parPlayed && S.chm === 'chm:Vayeitzei' && S.mainPlayed && S.mainPlayed === S.mainId && S.noGoldStart, 'Torah Plus: davening is kept and saved (msSave), the Torah scroll opens, the Parsha lesson opens through SHK.openLesson, and the Chumash page opens at his rebbe\'s Parsha; the next stop\'s Start is quiet (only today\'s lesson is gold)', S);
   chk(o.k1 && o.k1.listed === 0 && o.k1.open === 0, 'K-1: none of these places shows or opens', o.k1);
   chk(o.left === 0, 'every page and pop-up is closed at the end', o.left);
   if (!fails.length) oks.push('new shell B: My profile (a level row per subject, the Trophy Hall and My week doors and no copies, 16 pictures kept and saved and shown on the tile, settings; All my lessons from My map and My week from My profile with Back to where he came from), the Trophy Hall (rank, badges, Arena trophies), Torah Tracks (7 lands, ' + S.stamps + ' stamps, Taryag Quest 14 Worlds, Torah Plus, Chumash page): kit buttons only, house or x in place, right server calls, lessons through SHK.openLesson, nothing for K-1');

@@ -54,6 +54,8 @@ function staticChecks() {
   try { const uf = require('./lib/unitfiles.js')(); uf.fails.forEach(fail); uf.oks.forEach(ok); } catch (e) { fail('unit files check crashed: ' + String(e).slice(0, 200)); }
   /* SPACE (HoS 2026-12-01): no screenshots stored under docs/ (tests/lib/nopics.js) */
   try { const np = require('./lib/nopics.js')(); np.fails.forEach(fail); np.oks.forEach(ok); } catch (e) { fail('no-screenshots check crashed: ' + String(e).slice(0, 200)); }
+  /* ONE DOOR (HoS approval 2026-12-01, docs/ONE-DOOR.md): doors into the old screens may only go down (tests/onedoor-baseline.json) */
+  try { const od = require('./lib/onedoor.js')(); od.fails.forEach(fail); od.oks.forEach(ok); } catch (e) { fail('one door check crashed: ' + String(e).slice(0, 200)); }
   /* ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): every src/U_*.html must be named in TL_UNIT_FILES, or it would silently not load */
   { const uj = fs.readFileSync(path.join(B.SRC, 'Units.js'), 'utf8'), named = new Set((uj.match(/'U_[A-Z0-9_]+'/g) || []).map(x => x.slice(1, -1)));
     const uf = files.filter(f => /^U_.*\.html$/.test(f)).map(f => f.replace(/\.html$/, '')), miss = uf.filter(n => !named.has(n));
@@ -199,17 +201,18 @@ async function kidTests(browser) {
   /* the boy's map home (GameMap.html), drawn from a real kmMyMap answer (tests/lib/kidmap.js, made-up boys): shows on the home with his
      goal now and the real skill, PLAY starts that lesson, a locked level says so, the doors still open, nothing shows off the home */
   try { const km = require('./lib/kidmap.js')();
-    /* the 🎫 level check card (HoS 2026-11-20): with his level's check waiting, the goal card says so honestly and PLAY still leads on */
+    /* the goal card with the level check OFF (HoS 2026-12-01): no 🎫 Level Check, PLAY leads straight into his lesson */
     const lcg = await pg.evaluate(async M => { const sleep = ms => new Promise(r => setTimeout(r, ms)), o = {};
       A.overlay = null; A.play = null; SRV.token = 't'; window.TL_MAP = M; A.st = loadStudent({ id: M.sid, name: 'Made-up Boy A' }); A.view = 'hub'; GM.world = 'MATH'; GM.sig = ''; render(); await sleep(50);
       const gm = document.getElementById('gm'); if (!gm) return o; const mt0 = gm.querySelector('.gm-hts [data-gmnav=map]'); if (mt0) { mt0.click(); await sleep(50); } o.h1 = (gm.querySelector('.gm-goal h1') || {}).textContent || ''; o.m = (gm.querySelector('.gm-goal .m') || {}).textContent || ''; o.node = (gm.querySelector('.gm-l.now') || {}).textContent || '';
       gm.querySelector('.gm-goal [data-gm=play]').click(); await sleep(400); o.play = A.view === 'play' && A.play && A.play.id; const cf = document.getElementById('pf-cf'); if (cf) cf.remove();
       A.play = null; A.view = 'hub'; window.TL_MAP = null; GM.world = ''; render(); await sleep(30); return o; }, km.map);
     const wantLc = km.map.names[km.map.subjects.MATH.now] || [];
-    if (!km.map.lc || km.map.lc.MATH[km.map.subjects.MATH.level - 1] !== 1) fail('map home: the made-up boy\'s Math level should have a level check waiting');
-    else if (!/Level Check/.test(lcg.h1) || lcg.m.indexOf('then: ' + wantLc[0]) < 0 || !/LEVEL CHECK/.test(lcg.node)) fail('map home: a level with its check waiting must show "🎫 Level Check · then: ' + wantLc[0] + '" (got "' + lcg.h1 + '" / "' + lcg.m + '" / "' + lcg.node + '")');
-    else if (lcg.play !== km.map.subjects.MATH.now) fail('map home: PLAY on the level check card must lead on (got ' + lcg.play + ')');
-    else ok('map home: a level whose check is waiting shows the 🎫 Level Check card and the lesson after it; PLAY leads into it');
+    /* HoS DECISION 2026-12-01: the level check is off everywhere, so no check waits and PLAY goes straight into his lesson */
+    if (km.map.lc && ['MATH', 'READ'].some(k => (km.map.lc[k] || []).some(v => v === 1))) fail('map home: level check off (HoS 2026-12-01), but the made-up boy\'s map still has a level check waiting');
+    else if (/Level Check/i.test(lcg.h1 + lcg.m + lcg.node)) fail('map home: level check off, but the goal card still says Level Check (got "' + lcg.h1 + '" / "' + lcg.m + '" / "' + lcg.node + '")');
+    else if (lcg.play !== km.map.subjects.MATH.now) fail('map home: PLAY must go straight into his next lesson (got ' + lcg.play + ')');
+    else ok('map home: level check off (HoS 2026-12-01): no Level Check card, PLAY goes straight into ' + (wantLc[0] || km.map.subjects.MATH.now));
     const passMap = JSON.parse(JSON.stringify(km.map)); if (passMap.lc) ['MATH', 'READ'].forEach(k => { passMap.lc[k] = passMap.lc[k].map(v => (v ? 2 : 0)); });
     const g = await pg.evaluate(async M => { const sleep = ms => new Promise(r => setTimeout(r, ms)), o = {};
       A.overlay = null; A.play = null; window.TL_MAP = M; A.st = loadStudent({ id: M.sid, name: 'Made-up Boy A' }); A.view = 'hub'; GM.sid = ''; render();  /* GM.sid = '': a fresh sign-in, which always lands on the home */ await sleep(50);
@@ -393,8 +396,11 @@ async function staffTests(browser) {
   try { const yc = require('./lib/classesbucket.js')(); yc.fails.forEach(fail); yc.oks.forEach(ok); }   /* Your Classes & Bucket (src/ClassesBucket.js) */
   catch (e) { fail('your classes & bucket test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   try { const fc = require('./lib/flagchecker.js')(); fc.fails.forEach(fail); fc.oks.forEach(ok); } catch (e) { fail('flag checker check crashed: ' + String(e).slice(0, 200)); }   /* HoS 2026-11-24: docs/FLAG-CHECKER.md */
+  try { const rc = require('./lib/reportcard.js')(); rc.fails.forEach(fail); if (!rc.fails.length) ok('report cards (src/ReportCard.js, made-up boy): the score is the average of weekly scores (strong last days do not lift it), too little data says so, only the chosen period counts, the basis is given, a boy cannot open one'); } catch (e) { fail('report card check crashed: ' + String(e).slice(0, 200)); }
   try { const l = require('./lib/levelpass.js')(); l.fails.forEach(fail); if (!l.fails.length) ok('level checks and the 🎫 Level Pass: 25% before the check, full pay after, known skills skipped and not paid, one check per level, staff placement wins, no check = never cut'); report.timings.levelCheckStartMs = l.ms.start; report.timings.levelCheckSaveMs = l.ms.save; }
   catch (e) { fail('level pass test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
+  /* BONUS TESTS (HoS 2026-12-01, src/BonusTests.js): $5 for taking a Level Check or a unit check, paid once by the server */
+  try { const bt = require('./lib/bonustests.js').server(); bt.fails.forEach(fail); bt.oks.forEach(ok); } catch (e) { fail('bonus tests (server) crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   await browser.close();
   const bp = path.join(__dirname, 'baseline.json'); const base = fs.existsSync(bp) ? JSON.parse(fs.readFileSync(bp, 'utf8')) : null;
   if (process.env.UPDATE || !base) { fs.writeFileSync(bp, JSON.stringify({ checkAnswersNeverTaught: report.counts.checkAnswersNeverTaught, lessons: report.counts.lessons }, null, 1) + '\n'); console.log('baseline written'); }

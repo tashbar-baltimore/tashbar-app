@@ -31,7 +31,7 @@ At least 2 screens where he builds, solves, places, writes or explains. Judging 
 Colorful and informative, never decoration: a model he works with, a scene, a diagram, a map, a timeline.
 - Reuse `art/` first.
 - Draw diagrams, number lines, bar models, maps and fraction bars in code, and add them to `art/` with a catalog row.
-- Order the rest in `docs/art-orders/QUEUE.md`; the art desk sends the orders.
+- Order the rest in `docs/art-orders/<row>.md` (one file per unit; QUEUE.md holds older lines).
 
 ### 5. Lesson styles (`style:` on the lesson; the gate needs it; 9 styles)
 | style | What happens |

@@ -60,7 +60,7 @@ module.exports.page = async function (pg, map) {
       SRV.token = SRV.token || 't'; SRV.pendingEv = SRV.pendingEv || [];
       /* K-1: nothing */
       boy('MADEUP-SC1', 1, 3, true); await go('arena'); await go('games'); await go('workshop');
-      o.k1 = !pageOf('arena') && !pageOf('games') && !pageOf('workshop') && !K.places('c').some(d => ['arena', 'games', 'workshop'].indexOf(d.id) >= 0);
+      o.k1 = !pageOf('arena') && !pageOf('games') && !pageOf('workshop') && !['arena', 'games', 'workshop'].some(id => K.shown(id));
       /* grade 5, work not done: locked, and the server is not asked */
       boy('MADEUP-SC5', 5, 3, false);
       const t = document.createElement('div'); t.innerHTML = K.tile('arena') + K.tile('games') + K.tile('workshop'); const tl = [...t.children];
@@ -157,7 +157,7 @@ module.exports.page = async function (pg, map) {
         tl[0].click(); await sleep(20); document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await sleep(20); o.tgEsc = !document.getElementById('tgov') && !!pageOf('games');
         tl[0].click(); await sleep(20); K.closeAll(); await sleep(20); o.tgShut = !document.getElementById('tgov'); }
       /* the Workshop and its two doors */
-      const ws = async (id, g, m) => { boy(id, g, m, true); K.closeAll(); const shown = K.places('c').some(d => d.id === 'workshop'); K.go('workshop'); await sleep(60); const p = pageOf('workshop');
+      const ws = async (id, g, m) => { boy(id, g, m, true); K.closeAll(); const shown = K.shown('workshop'); K.go('workshop'); await sleep(60); const p = pageOf('workshop');
         const r = { shown, bb: !!(p && p.querySelector('.tlk-tile[data-cy="bb"][data-shdoor="blockbuilders"]')), cl: !!(p && p.querySelector('.tlk-tile[data-cy="clab"][data-shdoor="chumashlab"]')) }; if (p) screen('workshop', 'workshop', false); return r; };
       o.w5m3 = await ws('MADEUP-W1', 5, 3); o.w5m6 = await ws('MADEUP-W2', 5, 6); o.wTest = await ws('TEST-W3', 2, 6); o.w2m6 = await ws('MADEUP-W4', 2, 6);
       await ws('MADEUP-W1', 5, 3); click('workshop', '[data-cy="bb"]'); await sleep(80); o.bbOpen = !!window.BBX && BBX.open === true && !pageOf('workshop'); try { BBX.close(); } catch (e) {}

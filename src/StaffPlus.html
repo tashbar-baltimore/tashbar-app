@@ -243,7 +243,7 @@ function lkDrawer(){ const o=SP.lkOpen, K=SP.lk; if(!o||!K) return ''; const b=K
 function lvView(){ const L=SP.lv; let h=`<div class="sp-view"><div class="sp-h2"><h2>🧭 Levels</h2><small>Where each student's Math, Reading and Social Studies path starts.</small></div>`;
  if(!L) return h+`<div class="sp-card">${SP.err?`<p class="sp-err">${E(SP.err)}</p>`:'Loading levels…'}</div></div>`;
  const B=L.boys.filter(b=>inGrp(b.id)), miss=k=>B.filter(b=>!b.place[k]).length, anyMiss=B.filter(b=>!b.place.MATH||!b.place.READ||!b.place.SOC);
- h+=`<p class="sp-note">Students can take these checks by themselves: on their home screen, <b>🧭 Find my levels</b> (it opens inside the app, no code to type). Or set a level here in one tap. A level you set is kept: a check they take later will not move it.</p>`;
+ h+=`<p class="sp-note">Students do not take a level check (Head of School, 2026-12-01). Set a level here in one tap; with none set, a boy starts at his grade.</p>`;
  h+=`<div class="sp-kpis">${['MATH','READ','SOC'].map(k=>`<div class="sp-kpi ${miss(k)?'hot':''}"><small>${LVN[k]}</small><b>${B.length-miss(k)} / ${B.length}</b><span>${miss(k)?miss(k)+' students have no level yet':'Every student has a level'}</span></div>`).join('')}</div>`;
  const c=(k,label,n)=>`<button class="${SP.lvF===k?'on':''}" data-sp="lvf" data-f="${k}">${label}${n!=null?`<span class="n">${n}</span>`:''}</button>`;
  h+=`<div class="sp-tool"><span class="sp-chips">${c('missing','Missing a level',anyMiss.length)}${c('all','Every student',B.length)}</span></div>`;

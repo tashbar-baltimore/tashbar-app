@@ -1,0 +1,55 @@
+<!-- PortalReports.html (ONE DOOR, HoS approval 2026-12-01, docs/ONE-DOOR.md): Teachers › Track progress › Steps climbed, in the staff portal.
+     The classic staff screen's Reports area had it (docs/one-door/STAFF-FEATURES.md rows 101, 102, 103); now it lives here, once:
+     steps climbed this week or this month (and the change from the time before), by subject; who is moving and who is not moving yet;
+     where boys get stuck (his goal now is red); the most-climbed steps. Every boy's name opens his page.
+     Server call (existing, src/StaffViews.js): sgMapReport(token, days). Read only; nothing pays money. -->
+<style>
+#tp .rp2-seg{display:flex;gap:8px;margin:0 0 16px}
+#tp .rp2-seg button{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700;background:#fff}
+#tp .rp2-seg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+#tp .rp2-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}
+#tp .rp2-num{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 16px}
+#tp .rp2-num b{display:block;font-size:30px;font-weight:800}#tp .rp2-num span{color:var(--mut);font-size:14px}
+#tp .rp2-num em{font-style:normal;font-size:15px;margin-left:8px}#tp .rp2-up{color:#1f6b3d}#tp .rp2-dn{color:#b42318}
+#tp .rp2-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 14px}
+#tp .rp2-card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 16px}
+#tp .rp2-card h3{font-size:17px;font-weight:800;margin:0 0 10px}
+#tp .rp2-row{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px solid var(--line)}#tp .rp2-row:first-of-type{border-top:0}
+#tp .rp2-n{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;background:#2448c9}
+#tp .rp2-row small{display:block;color:var(--mut);font-size:13.5px}
+#tp .rp2-bar{display:grid;grid-template-columns:150px 1fr 40px;gap:10px;align-items:center;padding:4px 0}
+#tp .rp2-bar i{display:block;height:12px;border-radius:6px;background:#7c5cc4}
+@media (max-width:700px){ #tp .rp2-grid,#tp .rp2-nums{grid-template-columns:1fr} #tp .rp2-bar{grid-template-columns:110px 1fr 34px} }
+</style>
+<script>
+(function wait(){
+ if(!window.TL_PORTAL||!TL_PORTAL.add) return setTimeout(wait,60);
+ var K=TL_PORTAL.kit, P=K.P, esc=K.esc, call=K.call, tok=K.tok, me=K.me;
+ var R=P.RP={days:7,data:null,err:''};
+ function load(){ R.data=null; R.err=''; K.render(); call('sgMapReport',tok(),R.days).then(function(d){ R.data=d||{boys:[]}; if(P.view==='reports') K.render(); }).catch(function(e){ R.err=String(e&&e.message||e); if(P.view==='reports') K.render(); }); }
+ function subjOf(id){ var p=String(id||'').split('.')[0]; if(p==='LK'||p==='HEB') return 'Limudei Kodesh'; var S=(me().subjects||[]).filter(function(x){ return x[0]===p; })[0]; return S?S[1]:p; }
+ function nm(id){ return (R.data&&R.data.names&&R.data.names[id])||id; }
+ function boyB(id,n){ return '<button type="button" class="p-nm" data-boy="'+esc(id)+'">'+esc(n)+'</button>'; }
+ function html(){ var lbl=R.days===7?'this week':'this month';
+  var h=K.head('Teachers › Track progress','Steps climbed','')+'<div class="p-w p-band"><div class="rp2-seg">'+[[7,'This week'],[30,'This month']].map(function(x){ return '<button type="button" data-pp="days" data-v="'+x[0]+'" class="'+(R.days===x[0]?'on':'')+'">'+x[1]+'</button>'; }).join('')+'</div>';
+  if(R.err) return h+'<div class="p-note">Could not load: '+esc(R.err)+'</div></div>'+K.foot();
+  if(!R.data) return h+'<p class="p-lead">Loading…</p></div>'+K.foot();
+  var boys=R.data.boys||[], steps=0, prev=0, moved=0, bySub={}, byStep={};
+  boys.forEach(function(b){ steps+=b.steps.length; prev+=b.prev||0; if(b.steps.length) moved++; b.steps.forEach(function(s){ var sj=subjOf(s[0]); bySub[sj]=(bySub[sj]||0)+1; byStep[s[0]]=(byStep[s[0]]||0)+1; }); });
+  var diff=steps-prev;
+  h+='<div class="rp2-nums"><div class="rp2-num"><b>'+steps+((prev||steps)?'<em class="'+(diff>=0?'rp2-up':'rp2-dn')+'">'+(diff>=0?'↑ +':'↓ ')+diff+'</em>':'')+'</b><span>steps climbed '+lbl+'</span></div><div class="rp2-num"><b>'+moved+' of '+boys.length+'</b><span>boys moved up a step</span></div><div class="rp2-num"><b>'+(boys.length-moved)+'</b><span>boys did not move</span></div></div>';
+  var subs=Object.keys(bySub).sort(function(a,b){ return bySub[b]-bySub[a]; }), mx=subs.length?bySub[subs[0]]:1;
+  h+='<div class="rp2-card" style="margin-bottom:14px"><h3>By subject</h3>'+(subs.length?subs.map(function(s){ return '<div class="rp2-bar"><b>'+esc(s)+'</b><span><i style="width:'+Math.max(4,Math.round(100*bySub[s]/mx))+'%"></i></span><span>'+bySub[s]+'</span></div>'; }).join(''):'<p class="p-small2">No steps climbed '+lbl+' yet.</p>')+'</div>';
+  var movers=boys.filter(function(b){ return b.steps.length; }).sort(function(a,b){ return b.steps.length-a.steps.length||a.name.localeCompare(b.name); }).slice(0,10);
+  var still=boys.filter(function(b){ return !b.steps.length; }).sort(function(a,b){ return a.name.localeCompare(b.name); });
+  h+='<div class="rp2-grid"><div class="rp2-card"><h3>🚀 Moving</h3>'+(movers.length?movers.map(function(b){ return '<div class="rp2-row"><span class="rp2-n">'+b.steps.length+'</span><span>'+boyB(b.id,b.name)+'<small>'+b.steps.slice(0,3).map(function(s){ return '✓ '+esc(nm(s[0])); }).join(' · ')+(b.steps.length>3?' · +'+(b.steps.length-3)+' more':'')+'</small></span></div>'; }).join(''):'<p class="p-small2">Nobody yet.</p>')+'</div>'
+   +'<div class="rp2-card"><h3>🧍 Not moving yet ('+still.length+')</h3>'+(still.length?still.slice(0,14).map(function(b){ return '<div class="rp2-row"><span class="rp2-n" style="background:#a7b0bf">0</span><span>'+boyB(b.id,b.name)+'</span></div>'; }).join('')+(still.length>14?'<p class="p-small2">and '+(still.length-14)+' more</p>':''):'<p class="p-small2">Everyone moved. 🎉</p>')+'</div></div>';
+  var hard={}; (me().boys||[]).forEach(function(b){ if(b.test) return; var C=b.cells||{}; Object.keys(C).forEach(function(k){ var c=C[k]; if(c&&c.now&&c.status==='red') hard[c.now]=(hard[c.now]||0)+1; }); });
+  var hs=Object.keys(hard).sort(function(a,b){ return hard[b]-hard[a]; }).slice(0,8), top=Object.keys(byStep).sort(function(a,b){ return byStep[b]-byStep[a]; }).slice(0,8);
+  h+='<div class="rp2-grid"><div class="rp2-card"><h3>🧱 Where boys get stuck</h3>'+(hs.length?hs.map(function(id){ return '<div class="rp2-row"><span class="rp2-n" style="background:#c8402f">'+hard[id]+'</span><span><b>'+esc(nm(id))+'</b><small>'+esc(subjOf(id))+' · '+hard[id]+' boy'+(hard[id]===1?'':'s')+' stuck on it now</small></span></div>'; }).join(''):'<p class="p-small2">Nobody is stuck right now.</p>')+'</div>'
+   +'<div class="rp2-card"><h3>⭐ Most-climbed steps</h3>'+(top.length?top.map(function(id){ return '<div class="rp2-row"><span class="rp2-n" style="background:#7c5cc4">'+byStep[id]+'</span><span><b>'+esc(nm(id))+'</b><small>'+esc(subjOf(id))+' · mastered by '+byStep[id]+' boy'+(byStep[id]===1?'':'s')+'</small></span></div>'; }).join(''):'<p class="p-small2">None yet.</p>')+'</div></div>';
+  return h+'</div>'+K.foot(); }
+ function click(d){ if(d.pp==='days'){ R.days=Number(d.v)||7; load(); } }
+ TL_PORTAL.add('reports',{ load:load, html:html, click:click });
+})();
+</script>

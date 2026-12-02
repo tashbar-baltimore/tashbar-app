@@ -66,12 +66,15 @@ function server() {
   const b = sign('7412'); const Lb = b && call('tdlToday', b.token);
   chk(Lb && Lb.items.map(x => x.k + x.n).join(',') === 'READ4,LANG1,MATH1' && Lb.total === 6, 'subjects he has nothing in give their lines to Reading (got ' + (Lb && Lb.items.map(x => x.k + x.n).join(',')) + ')');
   /* 5b. a level check covers a line only when he really knew it (80%+), at his own level, once a subject a day */
+  /* the level check is OFF for boys (HoS 2026-12-01); switched on only here, to keep proving the machinery should it come back */
+  ev('(PF_LC.ON = true)');
   { const lcRun = (tok, subj, lvl, right) => { const st = call('pfLevelCheckStart', tok, subj, lvl); if (!st || !st.items || !st.items.length) return null;
       const ans = st.items.map(it => ev('(function(){ var it=pfIx_().byId[' + JSON.stringify(it.id) + ']; return it.ans; })()'));
       return call('pfLevelCheckSave', tok, subj, lvl, st.items.map((it, j) => ({ item: it.id, value: right ? ans[j] : 'zz-not-it' }))); };
     if (b) { const sv = lcRun(b.token, 'MATH', 5, false); if (sv) chk(call('tdlToday', b.token).items.find(x => x.k === 'MATH').c === 0, 'an empty level check (0 right) must not cover a line'); }
     const f = sign('7416'); if (f) { const sv = lcRun(f.token, 'MATH', 5, true); if (sv) { const Lf = call('tdlToday', f.token); chk(Lf.items.find(x => x.k === 'MATH').c === 1, 'a level check he got right at his own level covers his Math line (he showed he knows it)'); }
       const s3 = lcRun(f.token, 'MATH', 3, true); if (s3) chk(call('tdlToday', f.token).items.find(x => x.k === 'MATH').c === 1, 'a level check below his level must not cover another line'); } }
+  ev('(PF_LC.ON = false)');
   /* 6. a staff amount for one boy is used */
   vm.runInContext("put_('Settings', { id: 'tdl:boy:TEST-DP04', value: { READ: 1, LANG: 0, MATH: 0, KODESH: 0, KNOW: 0 } }, 'test')", rt.ctx);
   const e = sign('7415'); const Le = e && call('tdlToday', e.token);

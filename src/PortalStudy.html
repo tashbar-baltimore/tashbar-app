@@ -1,0 +1,117 @@
+<!-- PortalStudy.html (staff seat, HoS 2026-12-01: "Setting independent study work is going to be amongst the most used options";
+     plan docs/staff/INDEPENDENT-STUDY-PLAN.md part 2). Teachers › Give work › Independent Study: ONE board for a teacher's boys.
+     Each boy: his Math / Reading / Writing grade level with up and down (his list follows by itself), today's list (his own, or the
+     standard list every boy gets without anyone building it), how many lessons he mastered yesterday, the lesson he is stuck on with
+     "Move back a grade", and "Ready to move up". Change one boy's list, or tick several and change theirs at once; "Back to the standard
+     list" takes a teacher's own list away. Lessons are picked from the lesson shelf (StaffPortal.html shBox), never typed by name.
+     Server (src/ClassesBucket.js): ycStudyBoard, ycStudyLevel, ycSaveBucket; Library.js libRoster for the boys and groups.
+     Replaces the classic "Independent Study buckets" drawer (docs/one-door/STAFF-FEATURES.md). No double slash in this file. -->
+<style>
+#tp .sb-row{border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px 14px;margin:0 0 10px;display:grid;grid-template-columns:auto minmax(150px,1.1fr) minmax(220px,1.4fr) minmax(220px,2fr) auto;gap:10px 14px;align-items:start}
+#tp .sb-row.sb-on{border-color:var(--navy);box-shadow:0 0 0 2px #dbe3f6}
+#tp .sb-tick{width:22px;height:22px;margin-top:3px}
+#tp .sb-nm b{display:block;font-size:16px;font-weight:800}#tp .sb-lvr b{font-weight:700}#tp .sb-list b{font-weight:700}#tp .sb-nm small{color:var(--mut)}
+#tp .sb-lv{display:flex;flex-direction:column;gap:4px}
+#tp .sb-lvr{display:flex;align-items:center;gap:6px;font-size:14px}#tp .sb-lvr b{min-width:64px}
+#tp .sb-lvr button{border:1px solid var(--line);border-radius:8px;min-width:36px;min-height:32px;font-weight:800;background:#fff}
+#tp .sb-lvr button:hover{border-color:var(--pri)}#tp .sb-lvr small{color:var(--mut)}
+#tp .sb-list{font-size:14px}#tp .sb-list p{margin:0 0 3px}#tp .sb-list .sb-tag{font-size:12.5px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
+#tp .sb-done{color:#15803d;font-weight:700}
+#tp .sb-flag{font-size:13.5px;border-radius:10px;padding:6px 8px;margin:4px 0 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#tp .sb-stuck{background:#fff4e5}#tp .sb-ready{background:#ecfdf3}
+#tp .sb-acts{display:flex;flex-direction:column;gap:6px}
+#tp .sb-bulk{position:sticky;top:0;z-index:3;background:#fff;border:1px solid var(--navy);border-radius:14px;padding:10px 14px;margin:0 0 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#tp .sb-ed{border:2px solid var(--navy);border-radius:16px;background:#fff;padding:16px;margin:0 0 16px;display:flex;flex-direction:column;gap:12px}
+#tp .sb-ed h3{margin:0;font-size:18px;font-weight:800}#tp .sb-part{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+#tp .sb-part h4{margin:0 0 6px;font-size:15px;font-weight:800}
+@media (max-width:900px){#tp .sb-row{grid-template-columns:auto 1fr}#tp .sb-row>.sb-lv,#tp .sb-row>.sb-list,#tp .sb-row>.sb-acts{grid-column:1/-1}}
+</style>
+<script>
+(function wait(){
+ if(!window.TL_PORTAL||!TL_PORTAL.add||!TL_PORTAL.kit||!TL_PORTAL.kit.shBox) return setTimeout(wait,60);
+ var K=TL_PORTAL.kit, P=K.P, esc=K.esc, call=K.call, tok=K.tok, toast=K.toast;
+ var T=P.ST={ready:false,boys:[],groups:[],sids:[],grp:'',q:'',d:null,err:'',busy:false,ticked:[],ed:null};
+ var SUBJ=[['MATH','Math'],['READ','Reading'],['LANG','Writing']];
+ var ADDS=[['MATH','Math'],['READ','Reading'],['LANG','Writing'],['SCI','Science'],['SOC','Social Studies'],['COMP','Computing']];
+ function grade(lv){ return lv<=1?'Kindergarten':'Grade '+(lv-1); }
+ function nm(id){ var b=T.boys.filter(function(x){ return x.id===id; })[0]; return b?b.name:id; }
+ P.SH=P.SH||{}; P.SH.hook=P.SH.hook||{};
+ P.SH.hook.stadd={ sids:function(){ return T.ed?T.ed.sids:[]; }, picked:function(){ return T.ed?T.ed.core.concat(T.ed.addons).filter(function(x){ return x.t==='lesson'; }).map(function(x){ return x.id; }):[]; } };
+ function load(){ T.err=''; if(T.ready){ board(); return; } K.render();
+  call('libRoster',tok()).then(function(r){ T.boys=((r&&r.boys)||[]).filter(function(b){ return !b.test; }).sort(function(a,b){ return a.name.localeCompare(b.name); }); T.groups=(r&&r.groups)||[]; T.ready=true;
+   if(!T.sids.length&&T.groups.length){ T.grp=T.groups[0].id; T.sids=T.groups[0].sids.slice(0,40); } board(); })
+   .catch(function(e){ T.err=String(e&&e.message||e); T.ready=true; K.render(); }); }
+ function board(){ if(!T.sids.length){ T.d=null; K.render(); return; } T.busy=true; K.render();
+  call('ycStudyBoard',tok(),T.sids).then(function(d){ T.d=d; T.busy=false; if(P.view==='study') K.render(); }).catch(function(e){ T.err=String(e&&e.message||e); T.busy=false; K.render(); }); }
+ function lineText(x){ var lab=x.t==='review'?'Quick review':x.t==='sheet'?'Worksheet':x.name; var what=x.t==='review'?(x.lesson||''):x.lesson||(x.t==='lesson'||x.t==='sheet'?'':''); return {lab:lab,what:what}; }
+ function listHTML(b){ var L=b.list; if(!L) return '<p class="p-small2">Nothing at his level yet in these subjects.</p>';
+  var row=function(x){ var t=lineText(x); return '<p>'+(x.done?'<span class="sb-done">✓ </span>':'· ')+'<b>'+esc(t.lab)+'</b>'+(t.what?': '+esc(t.what):'')+'</p>'; };
+  return '<div class="sb-tag">'+(b.own?'His own list':'Standard list')+' · '+L.done+' of '+L.total+' done today</div>'+L.core.map(row).join('')
+   +(L.addons.length?'<div class="sb-tag" style="margin-top:4px">If he finishes</div>'+L.addons.map(row).join(''):''); }
+ function rowHTML(b){ var on=T.ticked.indexOf(b.id)>=0, h='<div class="sb-row'+(on?' sb-on':'')+'"><input type="checkbox" class="sb-tick" data-pp="tick" data-id="'+esc(b.id)+'"'+(on?' checked':'')+' aria-label="Pick '+esc(b.name)+'">';
+  h+='<div class="sb-nm"><b>'+esc(b.name)+'</b><small>'+(b.grade!=null?esc(grade(b.grade+1)):'')+'</small><br><small>Yesterday: '+(b.yday?b.yday+(b.yday===1?' lesson':' lessons')+' mastered':'nothing mastered')+'</small></div>';
+  h+='<div class="sb-lv">'+SUBJ.map(function(s){ var v=b.levels[s[0]]; if(!v) return '<div class="sb-lvr"><b>'+s[1]+'</b><small>no level</small></div>';
+   return '<div class="sb-lvr"><b>'+s[1]+'</b><button data-pp="lv" data-id="'+esc(b.id)+'" data-k="'+s[0]+'" data-d="-1" aria-label="'+s[1]+' down a grade">▼</button><span>'+esc(grade(v.lv))+'</span><button data-pp="lv" data-id="'+esc(b.id)+'" data-k="'+s[0]+'" data-d="1" aria-label="'+s[1]+' up a grade">▲</button>'+(v.byGrade?'<small>his grade</small>':'')+'</div>'; }).join('');
+  (b.stuck||[]).forEach(function(x){ var s=SUBJ.filter(function(y){ return y[0]===x.k; })[0]; h+='<div class="sb-flag sb-stuck">Stuck on '+esc(x.name)+' ('+esc(s?s[1]:x.k)+') <button class="p-link" data-pp="lv" data-id="'+esc(b.id)+'" data-k="'+x.k+'" data-d="-1">Move back a grade</button></div>'; });
+  (b.ready||[]).forEach(function(k){ var s=SUBJ.filter(function(y){ return y[0]===k; })[0]; h+='<div class="sb-flag sb-ready">Ready to move up in '+esc(s?s[1]:k)+' <button class="p-link" data-pp="lv" data-id="'+esc(b.id)+'" data-k="'+k+'" data-d="1">Move up a grade</button></div>'; });
+  h+='</div><div class="sb-list">'+listHTML(b)+'</div><div class="sb-acts"><button class="p-btn p-light" data-pp="edit" data-id="'+esc(b.id)+'">Change his list</button>'+(b.own?'<button class="p-link" data-pp="std" data-id="'+esc(b.id)+'">Back to the standard list</button>':'')+'</div></div>';
+  return h; }
+ function chip(x,i,part){ var lab=x.t==='subj'?x.name.replace(' at his level','')+' at his level':x.t==='review'?'Quick review (when old lessons are due)':x.name;
+  return '<span class="p-chip">'+esc(lab)+' <button data-pp="edrm" data-part="'+part+'" data-i="'+i+'" aria-label="Remove">✕</button></span>'; }
+ function edHTML(){ var E=T.ed, who=E.sids.length===1?nm(E.sids[0]):E.sids.length+' boys';
+  var subs=(T.d&&T.d.subjects)||[], kod=subs.filter(function(s){ return /^K:/.test(s.k); });
+  return '<div class="sb-ed"><h3>List for '+esc(who)+'</h3><p class="p-small2" style="margin:0">He does "Must do first" in any order. "If he finishes" opens after that. Every line at his level follows his level by itself.</p>'
+   +'<div class="sb-part"><h4>Must do first</h4><div class="p-chips">'+(E.core.length?E.core.map(function(x,i){ return chip(x,i,'core'); }).join(''):'<span class="p-small2">Nothing yet.</span>')+'</div></div>'
+   +'<div class="sb-part"><h4>If he finishes</h4><div class="p-chips">'+(E.addons.length?E.addons.map(function(x,i){ return chip(x,i,'addons'); }).join(''):'<span class="p-small2">Nothing yet.</span>')+'</div></div>'
+   +'<div><b>Add to:</b> <span class="p-pills" style="display:inline-flex"><button class="p-pill'+(E.part==='core'?' p-sel':'')+'" data-pp="edpart" data-part="core">Must do first</button><button class="p-pill'+(E.part==='addons'?' p-sel':'')+'" data-pp="edpart" data-part="addons">If he finishes</button></span></div>'
+   +'<div class="p-pills">'+ADDS.map(function(s){ return '<button class="p-pill p-plus" data-pp="edsubj" data-k="'+s[0]+'" data-n="'+s[1]+'">+ '+s[1]+' at his level</button>'; }).join('')+'<button class="p-pill p-plus" data-pp="edrev">+ Quick review</button></div>'
+   +(kod.length?'<div class="p-pills"><span class="p-shlab">Kodesh</span>'+kod.map(function(s){ return '<button class="p-pill p-plus" data-pp="edsubj" data-k="'+esc(s.k)+'" data-n="'+esc(s.name)+'">+ '+esc(s.name)+'</button>'; }).join('')+'</div>':'')
+   +'<div><b>Or one exact lesson:</b>'+K.shBox('stadd',true)+'</div>'
+   +'<div class="p-acts"><button class="p-go" data-pp="edsave"'+(E.core.length?'':' disabled')+'>Save the list for '+esc(who)+'</button><button class="p-btn p-light" data-pp="edcancel">Cancel</button></div>'
+   +(E.core.length?'':'<p class="p-small2">Add at least one "Must do first" line.</p>')+'</div>'; }
+ function html(){ var h=K.head('Teachers › Give work','Independent Study','Each boy’s levels and his afternoon list. A boy with no list of his own gets the standard list.');
+  h+='<div class="p-w p-band">'+(T.err?'<div class="p-note">'+esc(T.err)+'</div>':'');
+  if(!T.ready) return h+'<div class="p-empty">Loading your boys…</div></div>'+K.foot();
+  var w=T.q.toLowerCase(), found=w?T.boys.filter(function(b){ return b.name.toLowerCase().indexOf(w)>=0; }).slice(0,30):[];
+  h+='<section class="p-stp" style="margin:0 0 14px"><h3>Whose list</h3>'
+   +(T.groups.length?'<div class="p-pills">'+T.groups.map(function(g){ return '<button class="p-pill'+(T.grp===g.id?' p-sel':'')+'" data-pp="grp" data-id="'+esc(g.id)+'">'+esc(g.name)+' <small>'+g.sids.length+'</small></button>'; }).join('')+'</div>':'')
+   +'<input class="p-in" id="sbQ" value="'+esc(T.q)+'" placeholder="Or find a boy by name…" autocomplete="off">'
+   +(found.length?'<div class="p-boys">'+found.map(function(b){ return '<button class="p-boy" data-pp="one" data-id="'+esc(b.id)+'">'+esc(b.name)+'</button>'; }).join('')+'</div>':'')+'</section>';
+  if(T.ed) h+=edHTML();
+  if(T.ticked.length&&!T.ed) h+='<div class="sb-bulk"><b>'+T.ticked.length+' picked</b><button class="p-btn" data-pp="bedit">Change their list</button><button class="p-btn p-light" data-pp="bstd">Back to the standard list</button><button class="p-link" data-pp="bclr">Clear</button></div>';
+  if(!T.sids.length) h+='<div class="p-empty">Pick a class, or find a boy.</div>';
+  else if(!T.d) h+='<div class="p-empty">Loading…</div>';
+  else { if(!T.d.auto) h+='<div class="p-note">The standard list is switched off: boys with no list of their own have the app as usual.</div>';
+   h+=(T.busy?'<p class="p-small2">Updating…</p>':'')+T.d.boys.map(rowHTML).join(''); }
+  return h+'</div>'+K.foot(); }
+ function startEdit(sids){ var one=sids.length===1&&T.d?T.d.boys.filter(function(b){ return b.id===sids[0]; })[0]:null, src=one&&one.ownList?one.ownList:(T.d?T.d.standard:{core:[],addons:[]});
+  T.ed={sids:sids.slice(),core:JSON.parse(JSON.stringify(src.core||[])),addons:JSON.parse(JSON.stringify(src.addons||[])),part:'core'}; P.SH.open='stadd'; P.SH.k=''; P.SH.chose=0; K.render(); window.scrollTo(0,0); }
+ function save(sids,core,addons,msg){ T.busy=true; K.render();
+  call('ycSaveBucket',tok(),sids,core,addons).then(function(){ T.ed=null; T.ticked=[]; toast(msg); board(); }).catch(function(e){ T.busy=false; toast(String(e&&e.message||e)); K.render(); }); }
+ function click(d,el){
+  if(d.pp==='grp'){ var g=T.groups.filter(function(x){ return x.id===d.id; })[0]; if(!g) return; T.grp=g.id; T.sids=g.sids.slice(0,40); T.ticked=[]; T.ed=null; board(); return; }
+  if(d.pp==='one'){ T.grp=''; T.sids=[d.id]; T.q=''; T.ticked=[]; T.ed=null; board(); return; }
+  if(d.pp==='tick'){ var i=T.ticked.indexOf(d.id); if(i<0) T.ticked.push(d.id); else T.ticked.splice(i,1); K.render(); return; }
+  if(d.pp==='bclr'){ T.ticked=[]; K.render(); return; }
+  if(d.pp==='lv'){ if(T.busy) return; T.busy=true; K.render();
+   call('ycStudyLevel',tok(),[d.id],d.k,Number(d.d),0).then(function(r){ var x=(r&&r.boys||[])[0]; if(x&&T.d) T.d.boys=T.d.boys.map(function(b){ return b.id===x.id?x:b; }); T.busy=false; K.render(); toast(nm(d.id)+': '+(Number(d.d)>0?'up':'down')+' a grade. His list follows.'); })
+    .catch(function(e){ T.busy=false; toast(String(e&&e.message||e)); K.render(); }); return; }
+  if(d.pp==='edit'){ startEdit([d.id]); return; }
+  if(d.pp==='bedit'){ startEdit(T.ticked); return; }
+  if(d.pp==='std'){ save([d.id],[],[],nm(d.id)+' is back on the standard list.'); return; }
+  if(d.pp==='bstd'){ save(T.ticked,[],[],T.ticked.length+' boys are back on the standard list.'); return; }
+  var E=T.ed; if(!E) return;
+  if(d.pp==='edcancel'){ T.ed=null; K.render(); return; }
+  if(d.pp==='edpart'){ E.part=d.part; K.render(); return; }
+  if(d.pp==='edrm'){ E[d.part].splice(Number(d.i),1); K.render(); return; }
+  if(d.pp==='edsubj'){ if(!E[E.part].some(function(x){ return x.t==='subj'&&x.k===d.k; })) E[E.part].push({t:'subj',k:d.k,name:d.n+' at his level'}); K.render(); return; }
+  if(d.pp==='edrev'){ if(!E[E.part].some(function(x){ return x.t==='review'; })) E[E.part].push({t:'review',name:'Review of old lessons'}); K.render(); return; }
+  if(d.pp==='edsave'){ save(E.sids,E.core,E.addons,'Saved the list for '+(E.sids.length===1?nm(E.sids[0]):E.sids.length+' boys')+'.'); return; } }
+ function input(e){ if(e.target&&e.target.id==='sbQ'){ T.q=e.target.value; clearTimeout(T.qt); T.qt=setTimeout(function(){ K.render(); var x=document.getElementById('sbQ'); if(x){ x.focus(); x.setSelectionRange(x.value.length,x.value.length); } },250); } }
+ /* a lesson picked on the shelf (its buttons carry data-stadd) goes into the part being added to */
+ document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('#tp [data-stadd]'); if(!b||!T.ed||P.view!=='study') return; e.preventDefault(); var E=T.ed;
+  if(!E.core.concat(E.addons).some(function(x){ return x.t==='lesson'&&x.id===b.dataset.stadd; })) E[E.part].push({t:'lesson',id:b.dataset.stadd,name:b.dataset.n});
+  K.render(); });
+ TL_PORTAL.add('study',{ load:load, html:html, click:click, input:input });
+})();
+</script>

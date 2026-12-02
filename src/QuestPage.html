@@ -491,6 +491,7 @@ font:600 20px 'Barlow',sans-serif;backdrop-filter:blur(6px);transition:transform
 .pip.cur{background:var(--wg);animation:pulse 1.1s ease-in-out infinite}
 .stage{max-width:1440px!important;gap:22px}
 .stage.withp{grid-template-columns:minmax(300px,1fr) minmax(380px,1.2fr)}
+@media (max-width:860px){.stage.withp{grid-template-columns:minmax(0,1fr)}.stage.withp>*{min-width:0;max-width:100%}}
 .qcard{min-height:calc(100vh - 220px);display:flex;flex-direction:column;border-radius:26px!important;border-top:0!important;padding:clamp(22px,3vw,44px)!important;box-shadow:0 2px 4px rgba(30,27,75,.06),0 24px 60px rgba(30,27,75,.16)}
 .qcard::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;border-radius:26px 26px 0 0;background:var(--wg)}
 .how{padding-block:14px!important;display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:start;border:0!important;border-radius:18px!important;padding:18px 22px!important;margin-bottom:clamp(12px,2.4vh,22px);background:linear-gradient(135deg,#EEF2FF,#FAE8FF)!important;font-size:clamp(19px,min(1.7vw,3.2vh),25px);line-height:1.45}
@@ -1770,7 +1771,7 @@ function tlAdvance(st){ if(!st||!st.place) return; let moved=false;
 Object.keys(st.place).forEach(c=>{ const P=tlPath(st,c); if(!P) return; const win=tlWindow(st,c);
 if(st.boss[c]&&win.length&&win.every(id=>mastered(st,id))){ const i=P.indexOf(win[win.length-1])+1; if(i<P.length){ st.win[c]={stamp:st.place[c].stamp,start:P[i]}; st.boss[c]=false; st.builds=(st.builds||0)+1; moved=true; } } });
 if(moved){ saveStudent(st); toast('The road ahead is open! Your next skills are ready.'); } }
-function tlFindLevelCard(st){ if(!st||(st.place&&st.place.MATH)) return '';
+function tlFindLevelCard(st){ if(!st||(st.place&&st.place.MATH)||!window.TL_LEVEL_CHECK_ON) return '';   /* HoS 2026-12-01: no level check */
 return `<div class="tlfind"><span class="tli" aria-hidden="true">\u{1F9ED}</span><div class="tlt"><b>Find your math level</b><small>A quick check of a few questions. Then your own math lineup is ready.</small></div><button class="btn big" type="button" onclick="tlFindLevel()">Start</button></div>`; }
 function tlFindLevel(){ try{ sessionStorage.setItem('tl-check',JSON.stringify({token:SRV.token,at:Date.now()})); }catch(e){}
 run('msAppUrl').then(u=>{ overlay(`<div class="oe">\u{1F9ED}</div><h2>Find your math level</h2><p>A few questions to find where your math path starts.</p><a class="btn go big" target="_top" href="${esc(u+'?pl=1&check=1')}">Open the check</a>`); })
@@ -2053,10 +2054,14 @@ return `<div class="seg ${it.phase===ph?'cur':''}"><span class="sl">${lab}</span
 let boss='';
 if(p.kind==='boss'){ const right=p.results.filter(r=>r&&r.ok).length; boss=`<div class="bossname" id="bossn"><span class="bf">${WORLD[c].bf}</span>${WORLD[c].boss}</div><div class="bosshp" aria-label="Boss strength">${p.items.map((x,k)=>`<i class="${k<right?'gone':''}"></i>`).join('')}</div>`; }
 let passage='';
+/* a picture that is really a story (several lines of words, some long, e.g. G7 READ.LIT.L08.02 "The Last Out") is shown as the
+   reading passage, title first, not squeezed into the emoji grid below (issue #670 grid made it a tiny unreadable strip) */
+const picStory=!it.p&&!it.picw&&it.pic&&String(it.pic).indexOf('\n')>0&&/[A-Za-z]{3}/.test(String(it.pic))&&String(it.pic).split('\n').some(r=>r.length>30);
+if(picStory){ const R=String(it.pic).split('\n'), T=R[0], X=R.slice(1).join('\n'); passage=`<aside class="passage"><h3>${esc(T)}<button class="say" data-act="say" data-text="${esc(X)}" aria-label="Read the passage aloud">🔊</button></h3><div class="pt">${esc(X).replace(/\n/g,'<br>')}</div></aside>`; }
 if(it.p){ const P=PASS[it.p]; const T=P?P.title:'Read', X=P?P.text:it.p; passage=`<aside class="passage"><h3>${esc(T)}<button class="say" data-act="say" data-text="${esc(X)}" aria-label="Read the passage aloud">🔊</button></h3><div class="pt">${esc(X).replace(/\n/g,'<br>')}</div></aside>`; }
 const how= it.phase==='teach'&&it.how?`<div class="how"><b>How to do it</b><p>${esc(it.how)}</p></div>`:'';
 let body='';
-if(it.tape!==undefined) body+=tapeSVG(it.tape); if(it.pic){ const rows=String(it.pic).split('\n'), cols=rows.length>1&&!it.picw?Math.max.apply(null,rows.map(r=>Array.from(r.replace(/[\uFE0F\u200D\s]/g,'')).length)):0;   /* issue #670, KIT-WISHLIST 34: an array picture keeps its rows on a phone */
+if(it.tape!==undefined) body+=tapeSVG(it.tape); if(it.pic&&!picStory){ const rows=String(it.pic).split('\n'), cols=rows.length>1&&!it.picw?Math.max.apply(null,rows.map(r=>Array.from(r.replace(/[\uFE0F\u200D\s]/g,'')).length)):0;   /* issue #670, KIT-WISHLIST 34: an array picture keeps its rows on a phone */
  body+='<div class="tlpic'+(it.picw?' tlpic-long tlpic-rows':'')+(cols?' tlpic-grid':'')+'"'+(cols?' style="--cols:'+cols+'"':'')+' aria-hidden="true">'+esc(it.pic)+'</div>'; }
 if(it.t==='mc') body+=`<div class="opts">${it.shown.map((o,k)=>{ let cls=''; if(locked&&o===it.correct) cls=p.fb.ok?'right':'reveal'; if(locked&&!p.fb.ok&&o===p.sel) cls='miss';
 return `<button class="opt ${cls}" data-act="pick" data-k="${k}" ${locked||cooling?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(o)}</span></button>`; }).join('')}</div>`;

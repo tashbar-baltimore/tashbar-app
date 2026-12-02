@@ -985,7 +985,7 @@ function room(t){ gmS('open'); const map={bank:['.bank','🏦 My bank'],badges:[
  let r=document.getElementById('gm-room'); if(!r){ r=document.createElement('div'); r.id='gm-room'; r.setAttribute('role','dialog'); document.body.appendChild(r); }
  r.innerHTML=`<div class="hd"><b>${m[1]}</b>${window.TLK?TLK.x('data-gm="roomx"',''):'<button type="button" data-gm="roomx" aria-label="Close">✕</button>'}</div><div class="bd">${html||'<p>Nothing here yet.</p>'}</div>`; }
 function noMapHTML(){ const lv=document.querySelector('#app [data-hp=levels]'), lg=document.querySelector('#app [data-hp=check]');
- return `<div class="gm-none"><div class="i">🗺️</div><h1>Your map is almost ready!</h1><p>Your rebbe or teacher sets your level. Until then, find your level or pick any lesson.</p>${lv?`<button type="button" class="gm-mini"${px(lv)}>🧭 Find my levels</button> `:''}<button type="button" class="gm-mini" data-gm="lib">📚 All my lessons</button></div>`; }
+ return `<div class="gm-none"><div class="i">🗺️</div><h1>Your map is almost ready!</h1><p>Pick any lesson and start now.</p>${lv?`<button type="button" class="gm-mini"${px(lv)}>🧭 Find my levels</button> `:''}<button type="button" class="gm-mini" data-gm="lib">📚 All my lessons</button></div>`; }
 /* ===== CELEBRATIONS: one short burst, only when he wins (never on its own). Reduced motion: no movement, same words. */
 /* THE NEW SHELL's look for his celebrations and his welcome (Esti 2026-11-29: "the Summit and gold confetti everywhere"; docs/WORLD.md):
    only for a boy the new home is live for (grade 2+, the SH_LIVE switch); everyone else keeps today's look. Same buttons, same actions. */
@@ -1514,7 +1514,7 @@ body.gm-nav #pf-cf button.go{background:linear-gradient(180deg,#FFF06A,#FFC21A 5
  }catch(e){ console.error('GameMap welcome',e); return prevW.apply(this,arguments); } };
  /* HoS 2026-11-22: "the golden cloud should never cover the clock". When the clock and the Olam Haba cloud would overlap,
    the clock moves up so it sits just above the cloud, with a gap. Checked every 1.5 seconds and on resize; no change when they are apart. */
- function clockClear(){ try{ const c=document.getElementById('tlclock'), k=document.getElementById('ohsky'); if(!c||!k) return;
+ function clockClear(){ try{ if(document.body.classList.contains('shk-on')) return; /* the new look (body.shk-on) hides #tlclock and #ohsky: nothing to place (Chromebook speed, 2026-11-30) */ const c=document.getElementById('tlclock'), k=document.getElementById('ohsky'); if(!c||!k) return;
   c.style.removeProperty('bottom'); const cb=c.getBoundingClientRect(), kb=k.getBoundingClientRect(); if(!cb.width||!kb.width) return;
   const kt=kb.height<innerHeight*.6?kb.top:innerHeight; const over=cb.right>kb.left&&cb.left<kb.right&&cb.bottom>kt-12;
   if(over) c.style.setProperty('bottom',Math.round(innerHeight-kt+16)+'px','important'); }catch(e){} }
