@@ -57,5 +57,5 @@ TODAY (the front page): my class now, boys who need me, work waiting to be check
 1. This page, the feature lists and the counting test.
 2. Staff: the Today front page; the Classic button and the words about the app removed.
 3. Boys: the home with one Start and four doors; one money history; one scoreboard.
-4. Staff sections rebuilt one by one, until 0 tools open the classic screen; then the classic staff screen is deleted.
+4. Staff sections rebuilt one by one, until 0 tools open the classic screen; then the classic staff screen is deleted. **Done 2026-12-02** (StaffScreen.html keeps only sign-in and the staff data; `tests/lib/staffportal.js` opens every portal tool).
 5. Boys: the inner doors rebuilt (level checks, Chumash page, Daily Mix, Kinder Kriyah, Block Builders, Chumash Lab, the tour), the old layers switched off, then the old files deleted.

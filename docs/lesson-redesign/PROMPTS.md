@@ -2,13 +2,16 @@
 
 **Every session, on every account, runs the master prompt below, and nothing else.** Older prompts are in `PROMPTS-HISTORY.md`, kept only as history: do not use them.
 
-## Master prompt (version 5.1, HoS 2026-12-02)
+> **GAMES SPRINT (HoS 2026-12-02): for the next one to two weeks every builder session runs `docs/games/PROMPTS.md` instead of this prompt.** A session in the middle of a lesson batch finishes that batch (reviewed, seen, pull request open) and then switches.
+
+## Master prompt (version 5.2, HoS 2026-12-02)
 
 ```
-TASHBAR LEARNING: THE MASTER PROMPT, version 5.1 (HoS 2026-12-02)
+TASHBAR LEARNING: THE MASTER PROMPT, version 5.2 (HoS 2026-12-02)
 Paste this whole prompt, unchanged, into a fresh Claude session with tashbar-baltimore/tashbar-app selected. Run 6 to 8 accounts at a time, started a little apart.
 ART: picture orders go by email to the HoS's image account: (the HoS's own copy has the address here; never write it in the repository, which is public). Finished pictures come back to the Google Drive folder "Tashbar Art Inbox" (https://drive.google.com/drive/folders/1LnxEEeQjSyH_akldye9PqOqn3DpsOq6W); no account owns it.
 NEWEST VERSION WINS: at every wake-up, read docs/lesson-redesign/PROMPTS.md on a fresh origin/main. If its master prompt is newer than this one, follow it instead (the ART line above still holds).
+GAMES SPRINT (HoS 2026-12-02: "I really want this job to be the focus now of all the builders from for the next week or two"): until this line is removed, run the Games Sprint master prompt in docs/games/PROMPTS.md instead of this one. If you are in the middle of a lesson batch, finish it first (reviewed, seen as a boy, pull request open), cancel nothing you own, then switch. The PICTURES FIRST turn (section 8) still runs for every session.
 WHY VERSION 5: the HoS (2026-12-01): "Cut this rule book to the shortest possible draft ... I really need the quality to go up in the academics ... very clear, no fluff, no wasting time. Very clear skill building, one on top of the next. What skill is being worked on right now? How does this lesson help a kid learn the skill? Not this busy work ... find lessons that are known to be the way kids learn." The old prompt (about 11,000 words, PROMPTS-HISTORY.md) is retired. The automatic check still enforces every rule a computer can count; the rules that forced variety for its own sake are gone, because they forbade the proven teaching order.
 
 1. WHO YOU ARE

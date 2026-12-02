@@ -10,14 +10,18 @@
    - Parents: link a parent who is already in the school, or remove one from him (slLinkParent, slUnlinkParent).
    - Notes: delete a note (tap twice) (sgNoteDelete). Sign-in code: type a code of your own (sgSetCode).
    - Head of School: his money and the points fixes, with Undo (sgMoney, sgUndoFix; rows 75, 77).
+   - Subjects he sees (row 219): the subjects open for him now; open one more subject for this boy only, or close it again
+     (lblPlanStaff, lblSetOpen; the classic Grades and class lists screen had this on Find a student).
    Nothing here pays money. No double slash in this file. */
 (function wait(){
 if(!window.TL_PORTAL||!TL_PORTAL.boy) return setTimeout(wait,60);
 var K=TL_PORTAL.kit, esc=K.esc, call=K.call, tok=K.tok, me=K.me, toast=K.toast, render=K.render, card=K.card, P=K.P;
-var X={sid:null,km:null,desk:null,wk:null,rep:null,del:null,money:null};
+var X={sid:null,km:null,desk:null,wk:null,rep:null,del:null,money:null,lbl:null};
+var NAMES={ KRI:'Kriyah', CHU:'Chumash', RAS:'Rashi', MSH:'Mishnayos', GEM:'Gemara', NAV:'Navi', MATH:'Math', READ:'Reading', WRIT:'Writing', SCI:'Science', SS:'Social Studies', COMP:'Computer Town', ARTS:'Thinking & Arts', NUC:'Journey Into the Atom', SPARK:'Spark Path', VOC:'Trades Co', LIFE:'Life & Money', FF:'Fact Finders', LSH:'Lashon Hakodesh', HAL:'Halacha', TEF:'Tefillah', YT:'Yomim Tovim', MID:'Middos', PAR:'Parsha', CHEM:'Chemdas', TRY:'Taryag Quest', HM:'Hashem Moments', SIM:'B\u2019Simcha' };
 var TRK=[['KRI','Kriyah'],['CHU','Chumash'],['RAS','Rashi'],['MSH','Mishnayos'],['GEM','Gemara']];
 function lname(id){ var L=(P.pc||[]).filter(function(x){ return x[0]===id; })[0]; return L?L[1]:((X.km&&X.km.names&&X.km.names[id])||id); }
-function load(sid){ X.sid=sid; X.desk=null; X.rep=null; X.del=null; X.money=null; var t=tok();
+function loadLbl(sid){ call('lblPlanStaff',tok(),sid).then(function(r){ if(X.sid!==sid) return; X.lbl=r||{}; if(P.view==='boy') render(); }).catch(function(e){ if(X.sid===sid){ X.lbl={err:String(e&&e.message||e)}; if(P.view==='boy') render(); } }); }
+function load(sid){ X.sid=sid; X.desk=null; X.rep=null; X.del=null; X.money=null; X.lbl=null; var t=tok(); loadLbl(sid);
  if(me().head) call('sgMoney',t,sid).then(function(r){ X.money=r||{}; if(P.view==='boy') render(); }).catch(function(){ X.money={err:1}; });
  if(!X.km) call('sgKodeshMap',t).then(function(r){ X.km=r||{boys:{}}; if(P.view==='boy') render(); }).catch(function(){ X.km={boys:{}}; });
  call('sgDesk',t).then(function(r){ X.desk=r||{picks:[]}; if(P.view==='boy') render(); }).catch(function(){ X.desk={picks:[]}; });
@@ -50,13 +54,24 @@ function moneyRows(){ var M=X.money; if(!M) return '<p class="p-small2">Loading 
 /* ---- notes: delete (tap twice) ---- */
 function delRow(b){ var N=((b.notes&&b.notes.notes)||[]).slice(0,12); if(!N.length) return '';
  return '<details class="p-del"><summary>Delete a note</summary><div class="p-list">'+N.map(function(n){ return '<div class="p-li"><small>'+esc(new Date(n.at).toLocaleDateString())+' · '+esc(n.by)+'</small><span>'+esc(String(n.text||'').slice(0,90))+'</span><div class="p-acts"><button class="p-btn '+(X.del===n.id?'p-red':'p-light')+'" data-pb="del" data-id="'+esc(n.id)+'">'+(X.del===n.id?'Tap again to delete':'Delete')+'</button></div></div>'; }).join('')+'</div></details>'; }
+/* ---- the subjects he sees: open one for him only, or close it (row 219) ---- */
+function subjCard(){ var L=X.lbl, h; if(!L) return card('Subjects he sees','<p class="p-small2">Loading…</p>'); if(L.err) return card('Subjects he sees','<p class="p-small2">'+esc(L.err)+'</p>');
+ var open=L.open||[], extra=L.extra||[], nm=function(k){ return NAMES[k]||k; };
+ h=(L.world?'':'<p class="p-small2">No grade on file yet. Set his grade above, so the app knows his subjects.</p>')
+  +(open.length?'<div class="p-chips">'+open.map(function(k){ return '<span class="p-chip'+(extra.indexOf(k)>=0?' p-chipx':'')+'">'+esc(nm(k))+'</span>'; }).join('')+'</div>':'')
+  +(L.today&&L.today.length?'<p class="p-small2" style="margin-top:8px">Today he starts with: '+L.today.map(function(k){ return esc(nm(k)); }).join(', ')+'</p>':'');
+ var add=Object.keys(NAMES).filter(function(k){ return open.indexOf(k)<0; });
+ if(add.length) h+='<div class="p-row2" style="grid-template-columns:1fr auto;margin-top:10px"><label class="p-f"><span>Open a subject for him</span><select class="p-in" id="tpOpenS"><option value="">Pick a subject…</option>'+add.map(function(k){ return '<option value="'+k+'">'+esc(nm(k))+'</option>'; }).join('')+'</select></label><button class="p-btn p-light" data-pb="sopen" style="align-self:end">Open it</button></div>';
+ if(extra.length) h+='<div class="p-acts">'+extra.map(function(k){ return '<button class="p-btn p-light" data-pb="sclose" data-k="'+esc(k)+'">Close '+esc(nm(k))+' for him</button>'; }).join('')+'</div>';
+ return card('Subjects he sees',h+'<p class="p-small2" style="margin-top:8px">Only this boy gets a subject you open here.</p>'); }
 /* ---- a code of your own ---- */
 function codeRow(){ return '<div class="p-row2" style="grid-template-columns:1fr auto;margin-top:10px"><label class="p-f"><span>Or type a code of your own (4 digits)</span><input class="p-in" id="tpOwnCode" inputmode="numeric" maxlength="4" placeholder="1234"></label><button class="p-btn p-light" data-pb="owncode" style="align-self:end">Save code</button></div>'; }
-var CSS='#tp .p-del summary{cursor:pointer;font-weight:700;color:var(--mut);margin-top:10px}';
+var CSS='#tp .p-del summary{cursor:pointer;font-weight:700;color:var(--mut);margin-top:10px}#tp .p-chips{display:flex;flex-wrap:wrap;gap:6px}#tp .p-chip{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600;background:#f4f6fb}#tp .p-chip.p-chipx{background:#eef2ff;border-color:#c7d2fe}';
 (function(){ var st=document.createElement('style'); st.textContent=CSS; document.head.appendChild(st); })();
 TL_PORTAL.boy({
  load:load,
  cards:function(b,C){ if(!b.info) return null; var o={map:mapCard(b),picks:picksCard(b),work:workCard(b),parents:parentsCard(b)};
+  o.levels=(C.levels||'')+subjCard();
   if(C.notes) o.notes=C.notes.replace(/<\/section>$/,delRow(b)+'</section>');
   if(C.code) o.code=C.code.replace(/<\/section>$/,codeRow()+'</section>');
   if(C.fix) o.fix=C.fix.replace(/<\/section>$/,moneyRows()+'</section>');
@@ -69,6 +84,8 @@ TL_PORTAL.boy({
   if(a==='link'){ var pid=(document.getElementById('tpLinkP')||{}).value; if(!pid){ toast('Pick a parent first.'); return true; } btn.disabled=true; call('slLinkParent',t,b.sid,pid).then(function(){ toast('Linked.'); K.openBoy(b.sid); }).catch(function(e){ toast(String(e)); btn.disabled=false; }); return true; }
   if(a==='del'){ if(X.del!==d.id){ X.del=d.id; render(); return true; } btn.disabled=true; call('sgNoteDelete',t,d.id).then(function(){ X.del=null; toast('Deleted.'); K.openBoy(b.sid); }).catch(function(e){ toast(String(e)); btn.disabled=false; }); return true; }
   if(a==='undofix'){ btn.disabled=true; call('sgUndoFix',t,b.sid,d.id).then(function(){ toast('Fix undone.'); load(b.sid); }).catch(function(e){ toast(String(e)); btn.disabled=false; }); return true; }
+  if(a==='sopen'||a==='sclose'){ var k=a==='sopen'?(document.getElementById('tpOpenS')||{}).value:d.k; if(!k){ toast('Pick a subject first.'); return true; } btn.disabled=true;
+   call('lblSetOpen',t,b.sid,k,a==='sopen').then(function(){ toast(a==='sopen'?(NAMES[k]||k)+' is open for him.':(NAMES[k]||k)+' is closed for him.'); loadLbl(b.sid); }).catch(function(e){ toast(String(e&&e.message||e)); btn.disabled=false; }); return true; }
   if(a==='owncode'){ var c=String((document.getElementById('tpOwnCode')||{}).value||'').trim(); if(!/^\d{4}$/.test(c)){ toast('A code is 4 digits.'); return true; } btn.disabled=true; call('sgSetCode',t,b.sid,c).then(function(){ b.code=c; toast('New code saved.'); render(); }).catch(function(e){ toast(String(e)); btn.disabled=false; }); return true; }
   return false; }
 });

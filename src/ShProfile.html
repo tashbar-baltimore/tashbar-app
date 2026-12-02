@@ -177,14 +177,15 @@ function profileHTML(){ const s=st()||{}, nm0=String(s.name||'').trim(), ws=worl
  /* ONE DOOR (docs/ONE-DOOR.md): Talk to my Rebbe and Olam Haba live here, in Me, and nowhere else */
  (K.inside?K.inside('profile'):[]).forEach(d=>{ doors+=K.tile(d.id,'shp-tile'); });
  const more=sec('My trophies and my week')+`<div class="shp-tiles">${doors}</div>`;
- return `<div class="shp-cols">${me}<div class="shp-main">${more}${levels}${stuff}${bought}</div></div>`; }
+ const goal=typeof K.goalHTML==='function'?K.goalHTML():'';   /* the school goal (it moved here from My work, 2026-12-02) */
+ return `<div class="shp-cols">${me}<div class="shp-main">${more}${levels}${goal}${stuff}${bought}</div></div>`; }
 /* his school band (a family, homeschool pod, group or another school sees its own name; sbMySchool, as the old home asked) */
 const SCH={sid:null};
 function schoolHTML(){ const s=st(); if(!s) return ''; if(SCH.sid!==s.id&&window.TL_MYSCHOOL===undefined){ SCH.sid=s.id; K.call('sbMySchool').then(r=>{ window.TL_MYSCHOOL=r||null; redrawProfile(); }).catch(()=>{}); }
  const m=window.TL_MYSCHOOL; if(!m||m.def) return ''; const k={family:'family',homeschool:'homeschool pod',group:'group',school:'school'}[m.kind]||'school';
  return `<p class="shp-none" style="margin:0">${esc(String(m.emoji||'🏫'))} <b>${esc(m.name||'')}</b></p>${pill('subj','My '+k)}`; }
 function redrawProfile(){ if(document.getElementById('shk-profile')) K.body('profile',profileHTML()); }
-function openProfile(){ if(!K.on()) return; css(); K.page({id:'profile',world:'k',scene:'ycw-k-room',title:'Me',icon:IC('ycw-ic-profile'),body:profileHTML()}); }
+function openProfile(){ if(!K.on()) return; css(); if(K.askGoal) K.askGoal().then(()=>{ try{ redrawProfile(); }catch(e){} }); K.page({id:'profile',world:'k',scene:'ycw-k-room',title:'Me',icon:IC('ycw-ic-profile'),body:profileHTML()}); }
 function openPick(){ const cur=av(); K.pop({id:'profile-pick',world:'k',title:'Pick your picture',icon:IC('ycw-ic-profile'),
  body:`<div class="shp-pick">${AVS.map(a=>`<button type="button" class="tlk tlk-tile shp-avb" data-shp="avk" data-k="${a}" aria-label="${a}" aria-pressed="${a===cur}">${a}</button>`).join('')}</div>`}); }
 function pickAv(k){ const s=st(); if(AVS.indexOf(k)<0||!s) return; s.av=k; try{ localStorage.setItem('arAv',k); }catch(e){} try{ saveStudent(s); }catch(e){ console.error('ShProfile save',e); }
@@ -314,7 +315,7 @@ function occHTML(){ const o=occasion(), s=st()||{}; if(!o) return ''; const firs
 const DAV=[['shacharis','Shacharis','שַׁחֲרִית'],['mincha','Mincha','מִנְחָה'],['maariv','Maariv','מַעֲרִיב']];
 function plusHTML(){ const s=st()||{}, got=(s.dav&&s.dav[ymd(today())])||[], rp=desk(), p=rp&&rp.parsha, n=torahAll().length;
  const dav=card(sec('Did you daven today?',got.length?pill('prog',got.length+' of 3 today'):pill('now','Tap each one you davened'))+`<div class="shp-dav">${DAV.map(d=>Q().quiet(d[1],`data-shp="dav" data-d="${d[0]}" aria-pressed="${got.indexOf(d[0])>=0}"`)).join('')}</div>${got.length?`<p class="shp-none" style="margin-top:8px">${got.map(x=>'✓ '+DAV.find(d=>d[0]===x)[1]).join(' · ')}: your tefillah lights up your Olam Haba.</p>`:''}`);
- const par=p&&p.name?card(sec('Parsha of the week',pill('subj','from '+(p.by||'your rebbe')))+`<p><b style="font-size:22px">Parshas ${esc(p.name)}</b></p>${p.note?`<p class="shp-none">${esc(p.note)}</p>`:''}<div class="shp-row">${p.lesson?Q().quiet(p.done?'Learn it again':'Learn it',`data-shp="play" data-id="${esc(p.lesson)}"`)+(p.done?pill('prog','✓ Done'):''):''}${window.tlChm?Q().quiet('The whole Parsha in the Chumash',`data-shp="chm" data-p="${esc(p.name)}"`):''}</div>`):'';
+ const par=p&&p.name?card(sec('Parsha of the week',pill('subj','from '+(p.by||'your rebbe')))+`<p><b style="font-size:22px">Parshas ${esc(p.name)}</b></p>${p.note?`<p class="shp-none">${esc(p.note)}</p>`:''}<div class="shp-row">${p.lesson?Q().quiet(p.done?'Learn it again':'Learn it',`data-shp="play" data-id="${esc(p.lesson)}"`)+(p.done?pill('prog','✓ Done'):''):''}${window.TLPAR?Q().quiet('The whole Parsha in the Chumash',`data-shp="chm" data-p="${esc(p.name)}"`):''}</div>`):'';
  const scr=card(sec('My Torah scroll',pill('prog',n+' Torah lesson'+(n===1?'':'s')))+`<p class="shp-none">${n?'It grows with every Torah lesson you master.':'Master a Kodesh lesson to begin your scroll.'}</p><div class="shp-row">${Q().quiet('Open my scroll','data-shp="scroll"')}</div>`);
  return dav+par+scr; }
 function passportHTML(){ const all=allStations(), sn=all.filter(id=>done(id)).length, T=TRY(), met=tqMet();
@@ -322,7 +323,7 @@ function passportHTML(){ const all=allStations(), sn=all.filter(id=>done(id)).le
  const top=card(`<div class="shp-hero"><span class="shp-medal" aria-hidden="true">🛂</span><div><h2>My Torah passport</h2></div></div>${nx?`<div class="shp-row">${Q().quiet('Start','data-shp="play" data-id="'+esc(nx)+'"')}${pill('now','Next stop: '+short(nm(nx)[0]))}</div>`:''}`);
  const lands=sec('Torah Tracks',pill('subj','Seven lands'))+`<div class="shp-tiles">${Object.keys(LANDS).map(k=>{ const R=LANDS[k], L=stations(k), d=L.filter(id=>done(id)).length, x=nextIn(k);
   return tileB(R[1],R[2],x?'Next: '+short(nm(x)[0]):'Land complete!',`data-shp="land" data-k="${k}"`,pill('prog',d+' of '+L.length)); }).join('')}</div>`;
- const more=sec('More Torah')+`<div class="shp-tiles">${tileB(IC('ycw-ic-passport'),'My stamps','Every station you master gets a stamp','data-shp="stamps"')}${T?tileB('✋','Taryag Quest','All 613 mitzvos, World by World','data-shp="taryag"',pill('prog',met+' of 613')):''}${window.tlChm?tileB(IC('ycw-ic-kodesh'),'Chumash page','Every parsha, every pasuk, every word','data-shp="chm"'):''}</div>`;
+ const more=sec('More Torah')+`<div class="shp-tiles">${tileB(IC('ycw-ic-passport'),'My stamps','Every station you master gets a stamp','data-shp="stamps"')}${T?tileB('✋','Taryag Quest','All 613 mitzvos, World by World','data-shp="taryag"',pill('prog',met+' of 613')):''}${window.TLPAR?tileB(IC('ycw-ic-kodesh'),'Chumash page','Every parsha, every pasuk, every word','data-shp="chm"'):''}</div>`;
  return occHTML()+top+lands+more+sec('Torah Plus')+plusHTML(); }
 function redrawPassport(){ if(document.getElementById('shk-passport')) K.body('passport',passportHTML()); if(document.getElementById('shk-passport-scroll')) K.body('passport-scroll',scrollHTML()); }
 function openPassport(back){ if(!K.on()) return; css(); const o={id:'passport',world:'k',scene:'ycw-k-library',title:'Torah Tracks',icon:IC('ycw-ic-passport'),body:passportHTML()};
@@ -357,7 +358,7 @@ function dav(d){ const s=st(); if(!s||!DAV.some(x=>x[0]===d)) return; const t=ym
  if(i>=0) L.splice(i,1); else { L.push(d); try{ if(window.tlOH){ tlOH.effort(true,true); tlOH.surge(true,'תְּפִלָּה','Your tefillah lights up your Olam Haba! ✨'); } }catch(e){} }
  Object.keys(s.dav).sort().slice(0,-40).forEach(k=>delete s.dav[k]);   /* keep the last 40 days, as before */
  try{ saveStudent(s); }catch(e){ console.error('ShProfile dav',e); } redrawPassport(); }
-function openChumash(name){ if(!window.tlChm) return; const p=name||(()=>{ const rp=desk(); return rp&&rp.parsha&&rp.parsha.name; })()||undefined; K.closeAll(); try{ tlChm.open(p); }catch(e){ console.error('Chumash page',e); } }
+function openChumash(name){ if(!window.TLPAR) return; const p=name||(()=>{ const rp=desk(); return rp&&rp.parsha&&rp.parsha.name; })()||undefined; try{ TLPAR.open(p); }catch(e){ console.error('Chumash page',e); } }   /* a shell page on top of Torah Tracks: Back returns here */
 /* ===================================================================== CLICKS */
 function goPlace(k,from){ if(k==='trophies') return openTrophies(true); if(k==='passport') return openPassport(true); K.go(k); }   /* one door: only the new places, never an old screen */
 function openStore(t){ try{ if(window.TLSTORE) TLSTORE.tab=t||'fun'; }catch(e){} K.go('store'); }
