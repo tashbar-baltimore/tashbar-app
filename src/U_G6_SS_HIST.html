@@ -151,10 +151,12 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         act: { type: 'map', map: 'kingdoms', text: 'S.ANCI6.02', show: ['rivers2', 'bavel', 'persia'], say: 'Add the third kingdom to Gavriel\'s map.',
           how: ['Read the line from the book. Find that way on the compass.', 'Tap the place.'],
           steps: [{ tap: 'greece', o: ['greece', 'italy', 'egypt'], line: 'After Persia came Greece.', say: 'Greece is across the sea, to the northwest. Tap it.', hint: 'Northwest is up and to the left. Find the land of many islands across the sea.' }] } },
-      { who: { q: 'Whom did the *Chashmonaim* fight?',
+      { who: { q: 'Who did the *Chashmonaim* fight?',
         o: [['Akiva', 'The Romans'], ['Benny', 'The Greeks']], a: 1,
         why: 'Chanukah is about *Greece*. *Rome* came later.' } },
-      { t: '*Teach it back*: tell Chanukah in a few sentences.',
+      { t: 'Watch me tell the story in *order*. Listen for "first," "then" and "in the end."',
+        m: { type: 'tiles', w: ['First: King Antiochus bans Shabbos and the Torah.', 'Then: Mattisyahu the Kohen and his sons fight back.', 'Then: with Hashem\'s help, the few beat the many.', 'In the end: they light the Menorah. The oil lasts eight days.'], hi: [0, 1, 2, 3] } },
+      { t: '*Teach it back*: tell the Chanukah story in order.',
         act: { type: 'write', q: 'Your chavrusa asks what Chanukah is about. Tell him the story in order.', what: 'sentence', sentence: false, start: 'First, the Greek king',
           keys: [{ w: ['antiochus', 'greek', 'greeks', 'greece', 'yevanim'], tip: 'Start with the Greek king and his order.' }, { w: ['chashmonaim', 'kohanim', 'maccabi', 'yehuda', 'fought', 'fight'], tip: 'Who fought back?' },
             { w: ['won', 'win', 'rededicated', 'menorah', 'oil', 'miracle'], tip: 'How did it end?' }],
@@ -266,5 +268,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     'Which empire destroyed the second Beis Hamikdash? Rome, Bavel, or Persia?': 'Bavel destroyed the first one.\nAsk: which kingdom sent Titus and his army?\nLike this: Nevuchadnetzar was a king of Bavel.',
     'What do we call the destruction of the Beis Hamikdash? The Churban, the Constitution, or the Renaissance?': 'Think of Tisha B\'Av, when we mourn.\nAsk: what word does your rebbe use for that destruction?\nLike this: the day we left Mitzrayim is called Yetzias Mitzrayim.',
     'Which empire was the last in the order we learned? Rome, Greece, or Persia?': 'Say the four kingdoms in order, first to last.\nThe one you say last is the answer.\nLike this: in the days of the week, Shabbos comes last.' });
+  /* Quality look 2026-12-02 (issue #1183): Show me check 3 showed an emoji; it now shows the Cyrus Cylinder from Persia, the kingdom it asks about. */
+  window.TL_PIC_MAP = window.TL_PIC_MAP || {};
+  window.TL_PIC_MAP['SS.HIST.L07.03|Which empire came right after Persia? Greece, Rome, or Bavel?'] = { id: 'cyrus-cylinder', mark: [] };
 })(window.ONE_BITE, window.TL_DO);
 </script>
