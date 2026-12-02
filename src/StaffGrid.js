@@ -90,6 +90,7 @@ function sgPage_() {
   try { add += HtmlService.createHtmlOutputFromFile('PortalStudy').getContent(); } catch (e) {}   /* Teachers › Give work › Independent Study: the board (docs/staff/INDEPENDENT-STUDY-PLAN.md part 2) */
   try { add += HtmlService.createHtmlOutputFromFile('PortalYC').getContent(); } catch (e) {}   /* one door: Your Classes split into its own pages (Class schedule, Work for a day, right now, Worksheets, Who gets what, when, Teacher Time for the school) */
   try { add += HtmlService.createHtmlOutputFromFile('PortalWalk').getContent(); } catch (e) {}   /* one door: Walk-around and Same-step groups */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalFlow').getContent(); } catch (e) {}   /* one door: Skill flow chart */
   try { add += HtmlService.createHtmlOutputFromFile('PortalLib').getContent(); } catch (e) {}   /* one door: Playlists */
   try { add += HtmlService.createHtmlOutputFromFile('PortalAdmin').getContent(); } catch (e) {}   /* one door: Music for everyone, Store orders, Staff accounts */
   try { add += HtmlService.createHtmlOutputFromFile('PortalTrack').getContent(); } catch (e) {}   /* one door: Forgot a skill, Where boys get stuck, Lesson problem reports, Stars and certificates, Monthly prizes */

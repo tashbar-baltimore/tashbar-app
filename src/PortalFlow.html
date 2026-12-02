@@ -1,0 +1,159 @@
+<!-- PortalFlow.html (ONE DOOR, HoS approval 2026-12-01, docs/ONE-DOOR.md): the classic Skill flow chart (SkillFlowUI.html) rebuilt in the
+     staff portal. Teachers › Prepare › Skill flow chart (flow): pick a subject (English, Math, Science, Limudei Kodesh) and a topic; the
+     topic's skills run from Kindergarten up, grade by grade, with arrows; each skill is coloured by how the app teaches it (full lesson,
+     short lesson, quiz only, not built yet) and a grade with no skill shows as missing. Each topic shows how many skills are weak or missing.
+     Find a skill by name. Tap a skill: what it teaches, its standard, what it builds on and what it leads to (each tappable), how it is
+     taught, how many boys started and mastered it, and this teacher's own boys on it (mastered, working, stuck; a name opens his page).
+     docs/one-door/STAFF-FEATURES.md row 106. Server call (existing): sfFlow (SkillFlow.js). Read only. Placing a boy lives on his page.
+     Nothing here pays money. No double slash in this file. -->
+<style>
+#tp .pf-top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:0 0 12px}
+#tp .pf-top .p-in{flex:1 1 260px;max-width:420px}
+#tp .pf-key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--mut);margin:0 0 14px}
+#tp .pf-key span{display:inline-flex;align-items:center;gap:6px}
+#tp .pf-key i{display:inline-block;width:16px;height:12px;border-radius:4px;border:2px solid}
+#tp .pf-tp{margin:0 0 16px}
+#tp .pf-tp .p-pill em{font-style:normal;background:#fde2df;color:#b42318;border-radius:999px;padding:0 7px;margin-left:6px;font-size:12.5px;font-weight:800}
+#tp .pf-tp .p-pill.p-sel em{background:#fff;color:#b42318}
+#tp .pf-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+#tp .pf-grid.has{grid-template-columns:minmax(0,1fr) 380px}
+#tp .pf-lane{border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px 16px;margin:0 0 12px}
+#tp .pf-lane h3{font-size:17px;font-weight:800;margin:0}
+#tp .pf-lane .m{color:var(--mut);font-size:13.5px;margin:0 0 10px}
+#tp .pf-lane .m b{color:#b42318}
+#tp .pf-g{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line)}
+#tp .pf-g:first-of-type{border-top:0}
+#tp .pf-gl{flex:none;width:104px;font-weight:800;font-size:13.5px;padding-top:7px}
+#tp .pf-gl small{display:block;color:var(--mut);font-weight:600;font-size:12px}
+#tp .pf-row{flex:1 1 auto;display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;min-width:0}
+#tp .pf-a{color:var(--mut);font-weight:800;padding:0 2px}
+#tp .pf-n{border:2px solid;border-radius:10px;padding:6px 10px;font-size:14px;font-weight:700;line-height:1.3;max-width:100%;color:var(--ink)}
+#tp .pf-n.taught{border-color:#178a5e;background:#e8f6ef}
+#tp .pf-n.guided{border-color:#b87d06;background:#fdf5e2}
+#tp .pf-n.quiz{border-color:#c8402f;background:#fce9e6}
+#tp .pf-n.planned,#tp .pf-n.gap{border-color:#8a94a4;border-style:dashed;background:#f6f7f9;color:var(--mut)}
+#tp .pf-n.gap{cursor:default;font-weight:600}
+#tp .pf-n.sel{outline:3px solid var(--pri);outline-offset:1px}
+#tp .pf-n b{display:inline-block;margin-left:6px;background:var(--pri);color:#fff;border-radius:999px;padding:0 7px;font-size:12px}
+#tp .pf-n b.st{background:#b42318}
+#tp .pf-side{border:2px solid var(--navy);border-radius:16px;background:#fff;padding:16px;position:sticky;top:12px;max-height:calc(100vh - 140px);overflow:auto}
+#tp .pf-side h3{font-size:19px;font-weight:800;margin:2px 0 4px}
+#tp .pf-side h4{font-size:14.5px;font-weight:800;margin:14px 0 6px}
+#tp .pf-side p{margin:0 0 6px;font-size:14.5px}
+#tp .pf-eye{font-size:13px;color:var(--mut);font-weight:700}
+#tp .pf-tag{display:inline-block;border:2px solid;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:800;margin:2px 0 6px}
+#tp .pf-tag.taught{border-color:#178a5e;color:#126b49}
+#tp .pf-tag.guided{border-color:#b87d06;color:#8a5d04}
+#tp .pf-tag.quiz{border-color:#c8402f;color:#a12e21}
+#tp .pf-tag.planned{border-color:#8a94a4;border-style:dashed;color:var(--mut)}
+#tp .pf-chips{display:flex;flex-wrap:wrap;gap:6px}
+#tp .pf-chips .pf-n{font-size:13.5px;padding:4px 9px}
+#tp .pf-chips .pf-n small{color:var(--mut);font-weight:600}
+#tp .pf-nums{display:flex;gap:18px;font-size:14px}
+#tp .pf-nums b{font-size:20px;font-weight:800;margin-right:4px}
+#tp ol.pf-st{margin:0;padding-left:22px;font-size:14px}
+#tp ol.pf-st li{margin:0 0 6px}
+#tp ol.pf-st li b{display:block}
+#tp ul.pf-f{margin:0;padding-left:20px;font-size:14px}
+#tp .pf-boys{display:flex;flex-direction:column;gap:6px}
+#tp .pf-boys > div{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+#tp .pf-boys > div > span{font-weight:800;font-size:13.5px;min-width:78px}
+#tp .pf-boys .st{color:#b42318}
+#tp .pf-x{float:right;margin-left:8px}
+#tp .pf-res{border:1px solid var(--line);border-radius:16px;background:#fff;padding:12px 16px;margin:0 0 12px}
+@media(max-width:1000px){#tp .pf-grid.has{grid-template-columns:minmax(0,1fr)}#tp .pf-side{order:-1;position:static;max-height:none}}
+@media(max-width:600px){#tp .pf-g{flex-direction:column;gap:4px}#tp .pf-gl{width:auto;padding-top:0}#tp .pf-gl small{display:inline;margin-left:6px}#tp .pf-lane{padding:12px}}
+</style>
+<script>
+(function wait(){
+ if(!window.TL_PORTAL||!TL_PORTAL.add||!TL_PORTAL.kit) return setTimeout(wait,60);
+ var K=TL_PORTAL.kit, P=K.P, esc=K.esc, call=K.call, tok=K.tok, toast=K.toast;
+ var F=P.FLOW={subj:'ENGLISH',R:null,by:{},topic:'',sel:'',q:'',err:'',busy:false,cache:{}};
+ var WORD={taught:'Full lesson',guided:'Short lesson',quiz:'Quiz only',planned:'Not built yet'};
+ var SAY={taught:'A full lesson teaches it before he practices.',guided:'A short lesson, then practice.',quiz:'Only a few tips, then questions. It needs a real lesson.',planned:'There is no lesson for this yet.'};
+ function msg(e){ return String(e&&e.message||e).replace(/^Error:\s*/,''); }
+ function dep(n){ return n.planned?'planned':(WORD[n.depth]?n.depth:'planned'); }
+ function GN(g){ return g==='K'?'Kindergarten':g==='HS'?'High school':'Grade '+g; }
+ function gOfL(L){ return L<=1?'K':L>=10?'HS':String(L-1); }
+ function short(g){ return g==='K'?'K':g==='HS'?'HS':'Gr '+g; }
+ function laneName(id){ var l=((F.R&&F.R.flow.lanes)||[]).filter(function(x){ return x.id===id; })[0]; return l?l.name:id; }
+ function chainOf(lane){ var a=[]; F.R.flow.nodes.forEach(function(n,i){ if(n.lane===lane) a.push([n,i]); }); a.sort(function(x,y){ return x[0].L-y[0].L||x[1]-y[1]; }); return a.map(function(x){ return x[0]; }); }
+ function laneSum(lane){ var c=chainOf(lane), o={n:c.length,quiz:0,miss:0}; c.forEach(function(n){ var d=dep(n); if(d==='quiz') o.quiz++; if(d==='planned') o.miss++; });
+  for(var i=1;i<c.length;i++){ var j=Math.min(c[i].L,10)-Math.min(c[i-1].L,10); if(j>1) o.miss+=j-1; } return o; }
+ function mineOn(id){ var M=F.R&&F.R.mine, s=M&&M.st&&M.st[id], o={m:[],w:[],s:[]}; if(!s) return o; Object.keys(s).forEach(function(sid){ var k=s[sid]; if(o[k]) o[k].push(sid); }); return o; }
+ function boyName(sid){ var M=F.R&&F.R.mine; return (M&&M.boys&&M.boys[sid])||sid; }
+
+ function load(subj){ F.err=''; if(subj) F.subj=subj; var key=F.subj;
+  if(F.cache[key]){ use(F.cache[key]); K.render(); return; }
+  F.busy=true; K.render();
+  call('sfFlow',tok(),key,true).then(function(r){ F.cache[key]=r; if(F.subj!==key) return; use(r); F.busy=false; if(P.view==='flow') K.render(); })
+   .catch(function(e){ F.busy=false; F.err=msg(e); if(P.view==='flow') K.render(); }); }
+ function use(r){ F.R=r; F.by={}; r.flow.nodes.forEach(function(n){ n.from=[]; n.to=[]; F.by[n.id]=n; });
+  r.flow.edges.forEach(function(e){ var a=F.by[e[0]], b=F.by[e[1]]; if(a&&b){ if(b.from.indexOf(e[0])<0) b.from.push(e[0]); if(a.to.indexOf(e[1])<0) a.to.push(e[1]); } });
+  if(!F.topic||!r.flow.lanes.some(function(l){ return l.id===F.topic; })) F.topic=(r.flow.lanes[0]||{}).id||'';
+  if(F.sel&&!F.by[F.sel]) F.sel=''; }
+
+ /* ---------- the page ---------- */
+ function chip(id){ var n=F.by[id]; if(!n) return ''; return '<button type="button" class="pf-n '+dep(n)+'" data-pp="fsk" data-id="'+esc(id)+'">'+esc(n.name)+' <small>· '+esc(short(n.g))+(n.lane!==(F.by[F.sel]||{}).lane?' · '+esc(laneName(n.lane)):'')+'</small></button>'; }
+ function myBadge(id){ var o=mineOn(id), n=o.w.length+o.s.length; return n?'<b class="'+(o.s.length?'st':'')+'" title="'+n+' of my boys on it'+(o.s.length?', '+o.s.length+' stuck':'')+'">👦 '+n+'</b>':''; }
+ function laneHTML(l){ var c=chainOf(l.id), o=laneSum(l.id); if(!c.length) return '';
+  var h='<section class="pf-lane"><h3>'+esc(l.name)+'</h3><p class="m">'+esc(l.about||'')+(l.about?' · ':'')+o.n+' skills'+(o.quiz?' · <b>'+o.quiz+' quiz only</b>':'')+(o.miss?' · <b>'+o.miss+' missing</b>':'')+'</p>';
+  var rows=[], cur=null, prevL=null;
+  c.forEach(function(n){ var L=Math.min(n.L,10);
+   if(prevL!==null&&L-prevL>1) for(var g=prevL+1;g<L;g++) rows.push({g:gOfL(g),gap:1});
+   if(!cur||cur.g!==n.g){ cur={g:n.g,list:[]}; rows.push(cur); } cur.list.push(n); prevL=L; });
+  var step=0;
+  rows.forEach(function(r,ri){ h+='<div class="pf-g"><div class="pf-gl">'+esc(GN(r.g))+(r.gap?'':'<small>'+r.list.length+(r.list.length===1?' skill':' skills')+'</small>')+'</div><div class="pf-row">';
+   if(r.gap) h+='<span class="pf-n gap">Missing: nothing in '+esc(GN(r.g))+'</span>';
+   else r.list.forEach(function(n,i){ step++; var last=ri===rows.length-1&&i===r.list.length-1;
+    h+='<button type="button" class="pf-n '+dep(n)+(F.sel===n.id?' sel':'')+'" data-pp="fsk" data-id="'+esc(n.id)+'" title="Step '+step+': '+esc(n.obj||n.name)+'">'+(dep(n)==='planned'?'Missing: ':'')+esc(n.name)+myBadge(n.id)+'</button>'+(last?'':'<span class="pf-a" aria-hidden="true">→</span>'); });
+   h+='</div></div>'; });
+  return h+'</section>'; }
+ function searchHTML(){ var q=F.q.trim().toLowerCase(); if(!q) return '';
+  var L=F.R.flow.nodes.filter(function(n){ return (n.name+' '+(n.obj||'')+' '+n.id+' '+(n.std||'')).toLowerCase().indexOf(q)>=0; });
+  return '<div class="pf-res"><p class="pf-eye" style="margin:0 0 8px">'+(L.length?L.length+(L.length===1?' skill':' skills')+' found'+(L.length>40?'; the first 40':''):'No skill has those words.')+'</p><div class="pf-chips">'+L.slice(0,40).map(function(n){ return chip(n.id); }).join('')+'</div></div>'; }
+ function sideHTML(){ var n=F.by[F.sel]; if(!n) return ''; var d=dep(n), lv=(F.R.live||{})[n.id], c=chainOf(n.lane), ix=c.indexOf(n);
+  var h='<aside class="pf-side" id="pfSide"><button type="button" class="p-btn p-light pf-x" data-pp="fx">Close</button><div class="pf-eye">'+esc(laneName(n.lane))+' · '+esc(GN(n.g))+' · step '+(ix+1)+' of '+c.length+'</div><h3>'+esc(n.name)+'</h3><span class="pf-tag '+d+'">'+WORD[d]+'</span><p>'+esc(SAY[d])+'</p>';
+  if(n.obj) h+='<h4>What he learns</h4><p>'+esc(n.obj)+'</p>'+(n.big?'<p class="p-small2">Big idea: '+esc(n.big)+'</p>':'');
+  if(d!=='planned') h+='<p class="p-small2">Standard: '+(n.std?'<b>'+esc(n.std)+'</b>':'not matched yet')+'</p>';
+  h+='<h4>Builds on</h4><div class="pf-chips">'+(n.from.length?n.from.map(chip).join(''):'<span class="p-small2">Nothing: this is where it starts.</span>')+'</div>';
+  h+='<h4>Leads to</h4><div class="pf-chips">'+(n.to.length?n.to.map(chip).join(''):'<span class="p-small2">Nothing yet: this is the end of the line.</span>')+'</div>';
+  if(d!=='planned'){ h+='<h4>Boys in the school</h4><div class="pf-nums"><span><b>'+(lv?lv[0]:0)+'</b>working on it</span><span><b>'+(lv?lv[1]:0)+'</b>mastered it</span></div>';
+   var M=F.R.mine, o=mineOn(n.id), nb=o.m.length+o.w.length+o.s.length;
+   h+='<h4>My boys on it</h4>';
+   if(!M||!M.boys||!Object.keys(M.boys).length) h+='<p class="p-small2">You have no class of your own yet.</p>';
+   else if(!nb) h+='<p class="p-small2">None of your boys has started it.</p>';
+   else h+='<div class="pf-boys">'+[['s','🆘 Stuck','st'],['w','✏️ Working',''],['m','✅ Mastered','']].filter(function(k){ return o[k[0]].length; }).map(function(k){ return '<div><span class="'+k[2]+'">'+k[1]+'</span>'+o[k[0]].sort(function(a,b){ return boyName(a).localeCompare(boyName(b)); }).map(function(sid){ return '<button type="button" class="p-nm" data-boy="'+esc(sid)+'">'+esc(boyName(sid))+'</button>'; }).join('')+'</div>'; }).join('')+'</div>'; }
+  var S=(n.steps&&n.steps.length)?n.steps:(n.quest||[]);
+  h+='<h4>How it is taught</h4>'+(S.length?'<ol class="pf-st">'+S.map(function(s){ return '<li><b>'+esc(s.st)+'</b>'+esc(s.t)+'</li>'; }).join('')+'</ol>':'<p class="p-small2">No lesson yet.</p>');
+  if(d!=='planned') h+='<p class="p-small2" style="margin-top:6px">He masters it when he gets all '+(n.nc||3)+' check questions right with no help.</p>';
+  if(n.flags&&n.flags.length) h+='<h4>What is thin here</h4><ul class="pf-f">'+n.flags.map(function(f){ return '<li>'+esc(f)+'</li>'; }).join('')+'</ul>';
+  if(d!=='planned') h+='<div class="p-acts" style="margin-top:12px"><button type="button" class="p-btn p-light" data-pp="fplay" data-id="'+esc(n.id)+'">▶ Try it as a boy</button></div>';
+  return h+'</aside>'; }
+ function bodyHTML(){ var R=F.R, ls=R.flow.lanes.filter(function(l){ return F.topic==='all'||F.topic===l.id; });
+  return searchHTML()+'<div class="pf-grid'+(F.sel?' has':'')+'"><div>'+ls.map(laneHTML).join('')+'</div>'+sideHTML()+'</div>'; }
+ function html(){ var h=K.head('Teachers › Prepare','Skill flow chart','Each topic, skill to skill, from Kindergarten up. Tap a skill to see what it builds on, how it is taught and which of your boys are on it.')+'<div class="p-w p-band">';
+  var subs=(F.R&&F.R.subjects)||[{key:'ENGLISH',title:'English'},{key:'MATH',title:'Math'},{key:'SCIENCE',title:'Science'},{key:'KODESH',title:'Limudei Kodesh'}];
+  h+='<div class="pf-top"><div class="p-pills">'+subs.map(function(s){ return '<button type="button" class="p-pill'+(s.key===F.subj?' p-sel':'')+'" data-pp="fsub" data-v="'+esc(s.key)+'">'+esc(s.title)+'</button>'; }).join('')+'</div>'
+   +'<input class="p-in" id="pfQ" type="search" value="'+esc(F.q)+'" placeholder="Find a skill by name…" aria-label="Find a skill" autocomplete="off"></div>';
+  if(F.err) return h+'<div class="p-note">'+esc(F.err)+'</div></div>'+K.foot();
+  if(!F.R||F.busy) return h+'<div class="p-empty">Loading the flow chart…</div></div>'+K.foot();
+  h+='<div class="pf-key">'+['taught','guided','quiz','planned'].map(function(k){ var c={taught:'#178a5e;background:#e8f6ef',guided:'#b87d06;background:#fdf5e2',quiz:'#c8402f;background:#fce9e6',planned:'#8a94a4;border-style:dashed;background:#f6f7f9'}[k]; return '<span><i style="border-color:'+c+'"></i>'+WORD[k]+'</span>'; }).join('')+'<span>👦 my boys on it (red: one is stuck)</span></div>';
+  h+='<div class="p-pills pf-tp" role="tablist" aria-label="Topic">'+F.R.flow.lanes.map(function(l){ var o=laneSum(l.id), w=o.quiz+o.miss; return '<button type="button" class="p-pill'+(F.topic===l.id?' p-sel':'')+'" data-pp="ftop" data-v="'+esc(l.id)+'"'+(w?' title="'+w+' quiz only or missing"':'')+'>'+esc(l.name)+(w?'<em>'+w+'</em>':'')+'</button>'; }).join('')+'<button type="button" class="p-pill'+(F.topic==='all'?' p-sel':'')+'" data-pp="ftop" data-v="all">All topics</button></div>';
+  h+='<div id="pfBody">'+bodyHTML()+'</div>';
+  return h+'<p class="p-small2">Built '+esc(F.R.built||'')+' from the live lessons. Red numbers: skills that are quiz only or missing.</p></div>'+K.foot(); }
+ function redraw(){ var b=document.getElementById('pfBody'); if(b) b.innerHTML=bodyHTML(); else K.render(); }
+ function showSide(){ setTimeout(function(){ var s=document.getElementById('pfSide'); if(!s) return; s.scrollTop=0; s.scrollIntoView({block:'start'}); },30); }
+
+ /* ---------- clicks and typing ---------- */
+ function click(d){
+  if(d.pp==='fsub'){ if(d.v!==F.subj){ F.sel=''; F.topic=''; load(d.v); } return; }
+  if(d.pp==='ftop'){ F.topic=d.v; F.sel=''; K.render(); return; }
+  if(d.pp==='fsk'){ var n=F.by[d.id]; if(!n) return; F.sel=d.id; if(F.topic!=='all') F.topic=n.lane; F.q=''; K.render(); showSide(); return; }
+  if(d.pp==='fx'){ F.sel=''; K.render(); return; }
+  if(d.pp==='fplay'){ if(TL_PORTAL.play) TL_PORTAL.play('kid:'+d.id); else toast('Open it from Lesson plans.'); return; } }
+ var qt=null;
+ function input(e){ if(!e.target||e.target.id!=='pfQ') return; F.q=e.target.value; clearTimeout(qt); qt=setTimeout(function(){ if(F.R) redraw(); },200); }
+ TL_PORTAL.add('flow',{ load:function(){ load(); }, html:html, click:click, input:input });
+})();
+</script>
