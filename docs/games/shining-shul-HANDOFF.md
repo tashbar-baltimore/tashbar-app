@@ -13,6 +13,9 @@ Start a new Claude Code session on this repository, branch `claude/exciting-gaus
 - Picture order SS-1 (20 pictures) emailed to the HoS's image account with the Zoomers' and Zeidy Shlomo's pictures attached: `docs/games/shining-shul-picture-orders.md`.
 - Recordings: World 1 only (six Birchos Hashachar brachos as the chazzan, file `shul-w1-rabbi`), emailed to Rabbi Khaver (subject "The Shining Shul: 6 short recordings for World 1"). Later worlds get short lists like it.
 
-## Next (round 1: slice 1)
-1. Send the nine rebbe doubts (minhagim file, end) to the HoS to pass to a rebbe, or ask whom to send them to.
-2. Build World 1 (Coming in, Birchos Hashachar: rows 1-5) end to end, as Game Builder prompt Part 3 says: the shul scene, the moment ring, the action buttons, How to do it, saving, evidence rows (`DAV.SHUL.*`), the end screen; test `tests/lib/shiningshul.js`; look at 1366x768 and 390x844; a look link. Use the closest pictures from `art/` until order SS-1 arrives.
+## Direction decided (2026-12-02)
+The HoS approved "Counted" and every default ("You got it right ... all these things"): see the box at the top of `docs/games/shining-shul-design.md`. Order SS-2 (older boy Eli, mentor Shimmy, plain window panes, 15 pictures) was emailed in the SS-1 thread; the SS-1 young-cast items still pending were stopped. Still open: which siddur the boys use (for page numbers).
+
+## Next
+1. Build World 1 end to end ("Counted", morning 1: coming in with Shimmy, the siddur, finding the page, Birchos Hashachar and Amen; practise in the empty shul, then the minyan): the "You are here" strip, Shimmy's whispers before each moment, the moment ring, the action buttons, How to do it, saving, evidence rows (`DAV.SHUL.*`), the end screen and the countdown; test `tests/lib/shiningshul.js`; look at 1366x768 and 390x844; a look link. Pictures: the SS-1 room, chazzan, shelf and door now, SS-2 as it arrives (check the SS-1 thread), each added to `art/` with catalog rows.
+2. Use Rabbi Khaver's World 1 brachos recording when it comes (thread "The Shining Shul: 6 short recordings for World 1").
