@@ -1,0 +1,296 @@
+<!-- PortalYC.html (ONE DOOR, HoS approval 2026-12-01, docs/ONE-DOOR.md): the classic "Your classes & independent work" drawer
+     (StaffClasses.html, 7 portal doors into one drawer) split into its own portal pages, one door each:
+       Teachers › Plan › Class schedule (ycsched): which Teacher Time each class is, its times (today only, or its usual time), what it has today
+         and coming up, and "Change who is in it" (the one Class now page edits a class);
+       Teachers › Give work › Work for a day (ycday): a class, a day, up to 12 lessons (the lesson shelf, his worksheets and his own lessons),
+         the whole class or chosen boys;
+       Teachers › Teach › Independent Study or Free Play now (ycnow): what is switched right now (End), and for a class: Independent Study now,
+         Free Play, or Different work now (lessons from the shelf), for some minutes;
+       Teachers › Prepare › Worksheets (ycsheets): upload a PDF or photos, write one, see their work, see one boy's sheet, let him fix it, remove;
+       Teachers › Plan › Who gets what, when (ycacc): opening times (doors, days, from-to, every boy or core done, a class or boys), take
+         something away from a boy until a day, give it back;
+       Administration › School settings › Teacher Time for the school (ycset, Head of School): who it is on for, and the three periods' times.
+     docs/one-door/STAFF-FEATURES.md rows 152-157, 159-165, 167-172. Server calls (existing, src/ClassesBucket.js, src/Classroom.js):
+     ycMine, ycSetPeriod, ycSetToday, ycAssign, ycOverride, ycEndOverride, crStartClass, crLessons, crClasses, ycSheets, ycSheetNew,
+     ycSheetPage, ycSheetReady, ycSheetDelete, ycSheetWork, ycSheetAnswer, ycSheetImg, ycSheetReopen, ycAccess, ycSaveRule, ycDeleteRule,
+     ycTakeAway, ycGiveBack, ycSaveSettings. Nothing here pays money. No double slash in this file. -->
+<style>
+#tp .yc-card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 16px;margin:0 0 12px}
+#tp .yc-card h3{font-size:17px;font-weight:800;margin:0 0 4px}
+#tp .yc-card .m{color:var(--mut);font-size:14px;margin:0 0 8px}
+#tp .yc-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 0}
+#tp .yc-work{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:#f4f6fb;font-size:14.5px}
+#tp .yc-work.none{background:#fff7e3}
+#tp .yc-line{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line)}
+#tp .yc-line:first-of-type{border-top:0}
+#tp .yc-line small{color:var(--mut)}
+#tp .yc-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 12px}
+#tp .yc-sum div{border-radius:12px;background:#f4f6fb;padding:10px 12px;font-size:14px}
+#tp .yc-sum b{display:block;font-size:15px}
+#tp .yc-ed{border:2px solid var(--navy);border-radius:16px;background:#fff;padding:16px;margin:0 0 16px;display:flex;flex-direction:column;gap:12px}
+#tp .yc-ed h3{margin:0;font-size:18px;font-weight:800}
+#tp .yc-ed h4,#tp .p-stp h4{margin:0 0 6px;font-size:15px;font-weight:800}
+#tp .yc-tm{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#tp .yc-tm input{width:auto}
+#tp .yc-view canvas{width:100%;border:1px solid var(--line);border-radius:8px;margin:6px 0;background:#fff}
+#tp .yc-err{background:#fdecea;color:#8a1c12;border:1px solid #f3c2bd;border-radius:12px;padding:10px 14px;font-size:14px;margin:0 0 12px}
+@media (max-width:700px){ #tp .yc-sum{grid-template-columns:1fr} }
+</style>
+<script>
+(function wait(){
+ if(!window.TL_PORTAL||!TL_PORTAL.add||!TL_PORTAL.kit||!TL_PORTAL.kit.shBox) return setTimeout(wait,60);
+ var K=TL_PORTAL.kit, P=K.P, esc=K.esc, call=K.call, tok=K.tok, toast=K.toast;
+ var Y=P.YC={d:null,les:[],sheets:[],boys:{},err:'',busy:false,ed:null,acc:null,cid:'',at:0};
+ var PER={T1:'Teacher Time 1',T2:'Teacher Time 2',IS:'Independent Study'};
+ var DY=['','Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+ var VIEWS=['ycsched','ycday','ycnow','ycsheets','ycacc','ycset'];
+ function msg(e){ return String(e&&e.message||e).replace(/^Error:\s*/,''); }
+ function h12(t){ var m=/^(\d\d?):(\d\d)$/.exec(t||''); if(!m) return ''; var h=+m[1]; return (((h+11)%12)+1)+':'+m[2]+(h<12?' am':' pm'); }
+ function utc(d){ var p=String(d).split('-').map(Number); return new Date(Date.UTC(p[0],p[1]-1,p[2],12)); }
+ function dayName(d){ try{ var x=utc(d); return (Y.d&&Y.d.today===d?'Today':x.toLocaleDateString('en-US',{weekday:'long',timeZone:'UTC'}))+' '+x.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'}); }catch(e){ return d; } }
+ function dow(d){ try{ return utc(d).getUTCDay()||7; }catch(e){ return 0; } }
+ function clock(t){ try{ return new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}); }catch(e){ return ''; } }
+ function boyName(id){ return Y.boys[id]||id; }
+ function cls(id){ return ((Y.d&&Y.d.classes)||[]).filter(function(c){ return c.id===id; })[0]; }
+ function on(){ return VIEWS.indexOf(P.view)>=0; }
+ function draw(){ if(on()) K.render(); }
+ function schoolDays(){ return ((Y.d&&Y.d.days)||[]).filter(function(d){ return (Y.d.settings.days||[]).indexOf(dow(d))>=0; }); }
+ function times(c){ var Pd=Y.d.settings.periods[c.period]; if(!Pd) return ''; var t=c.today&&c.today.from?c.today:(c.from?c:Pd); return h12(t.from)+'–'+h12(t.to)+(c.today&&c.today.from?' (changed for today)':c.from?' (this class)':''); }
+ function lessonName(id,names){ if(names&&names[id]) return names[id]; if(/^SHEET\./.test(id)){ var w=Y.sheets.filter(function(x){ return x.skill===id; })[0]; return w?w.title+' (worksheet)':'Worksheet'; }
+  if(/^TCH\./.test(id)){ var l=Y.les.filter(function(x){ return 'TCH.'+x.id===id; })[0]; return l?l.title+' (my lesson)':id; } return id; }
+
+ /* ---------- loading: the same calls the classic drawer made ---------- */
+ function load(){ var v=P.view; Y.err=''; if(v==='ycacc'){ loadAcc(); } if(Y.d&&Date.now()-Y.at<60000){ K.render(); return; } Y.d=null; K.render();
+  var t=tok(); Promise.all([call('ycMine',t),call('crLessons',t).catch(function(){ return []; }),call('crClasses',t).catch(function(){ return null; }),call('ycSheets',t).catch(function(){ return []; })])
+   .then(function(r){ Y.d=r[0]; Y.les=r[1]||[]; Y.sheets=r[3]||[]; Y.boys={}; ((r[2]&&r[2].boys)||[]).forEach(function(b){ Y.boys[b.id]=b.name; }); Y.at=Date.now();
+    if(!Y.cid||!cls(Y.cid)){ var c=(Y.d.classes||[]).filter(function(x){ return x.period; })[0]||(Y.d.classes||[])[0]; Y.cid=c?c.id:''; } draw(); })
+   .catch(function(e){ Y.err=msg(e); Y.d={settings:{periods:{T1:{},T2:{},IS:{}},days:[],live:'off'},me:{},classes:[],overrides:[],days:[]}; draw(); }); }
+ function loadAcc(){ Y.acc=null; call('ycAccess',tok()).then(function(r){ Y.acc=r; draw(); }).catch(function(e){ Y.err=msg(e); Y.acc={rules:[],takeaways:[],doors:[],classes:[],boys:[]}; draw(); }); }
+ function act(fn,args,done){ Y.busy=true; Y.err=''; K.render(); return call.apply(null,[fn,tok()].concat(args)).then(function(r){ Y.busy=false; done(r); Y.at=Date.now(); K.render(); }).catch(function(e){ Y.busy=false; Y.err=msg(e); K.render(); }); }
+ function shell(path,title,lead,body){ return K.head(path,title,lead)+'<div class="p-w p-band">'+(Y.err?'<div class="yc-err" role="alert">'+esc(Y.err)+'</div>':'')+body+'</div>'+K.foot(); }
+ function loading(path,title,lead){ return shell(path,title,lead,'<div class="p-empty">Loading your classes…</div>'); }
+ function noClasses(){ return '<div class="yc-card"><h3>You have no classes yet</h3><p class="m">Make a class first: its name, subject and boys.</p><div class="yc-row">'+toolBtn('page:class','Make a class')+'</div></div>'; }
+ function toolBtn(how,label){ var i=K.toolIx(how); return i<0?'':'<button type="button" class="p-btn p-light" data-tool="'+i+'">'+esc(label)+'</button>'; }
+ function pills(list,sel,key,extra){ return '<div class="p-pills">'+list.map(function(x){ return '<button type="button" class="p-pill'+(x[0]===sel?' p-sel':'')+'" data-pp="'+key+'" data-v="'+esc(x[0])+'"'+(extra||'')+'>'+esc(x[1])+'</button>'; }).join('')+'</div>'; }
+ function classPills(onlyTimed){ var L=(Y.d.classes||[]).filter(function(c){ return !onlyTimed||c.period; }); return pills(L.map(function(c){ return [c.id,c.name+(c.period?' · '+PER[c.period]:'')]; }),Y.cid,'cls'); }
+ function boysPick(c,sel,key){ return '<div class="p-boys"><button type="button" class="p-boy'+(!sel.length?' p-sel':'')+'" data-pp="'+key+'" data-id="">'+(!sel.length?'✓ ':'')+'The whole class</button>'+c.sids.map(function(id){ var o=sel.indexOf(id)>=0; return '<button type="button" class="p-boy'+(o?' p-sel':'')+'" data-pp="'+key+'" data-id="'+esc(id)+'">'+(o?'✓ ':'')+esc(boyName(id))+'</button>'; }).join('')+'</div>'; }
+ function tog(arr,v){ var i=arr.indexOf(v); if(i<0) arr.push(v); else arr.splice(i,1); }
+
+ /* ---------- lessons: the lesson shelf (data-ycadd), his own worksheets and his own lessons on top ---------- */
+ P.SH=P.SH||{}; P.SH.hook=P.SH.hook||{};
+ P.SH.hook.ycadd={ sids:function(){ var E=Y.ed, c=E&&cls(E.cid); return E?(E.sids&&E.sids.length?E.sids:(c?c.sids:[])):[]; }, picked:function(){ return Y.ed&&Y.ed.skills?Y.ed.skills:[]; } };
+ function lessonsBox(E){ var mine=Y.sheets.filter(function(w){ return w.mine; }).map(function(w){ return [w.skill,w.title,'Worksheet']; }).concat(Y.les.map(function(l){ return ['TCH.'+l.id,l.title,'My lesson']; }));
+  return '<div><h4>Lessons <small class="p-cnt">'+E.skills.length+' of 12</small></h4><div class="p-chips">'+(E.skills.length?E.skills.map(function(id,i){ return '<span class="p-chip">'+esc(lessonName(id,E.names))+' <button type="button" data-pp="skrm" data-i="'+i+'" aria-label="Remove">✕</button></span>'; }).join(''):'<span class="p-small2">No lessons picked yet.</span>')+'</div></div>'
+   +(mine.length?'<div><h4>Your worksheets and lessons</h4><div class="p-pills">'+mine.slice(0,30).map(function(x){ var o=E.skills.indexOf(x[0])>=0; return '<button type="button" class="p-pill'+(o?' p-sel':'')+'" data-pp="skmine" data-id="'+esc(x[0])+'" data-n="'+esc(x[1])+'">'+(o?'✓ ':'+ ')+esc(x[1])+' <small>'+x[2]+'</small></button>'; }).join('')+'</div></div>':'')
+   +'<div><h4>Look through the lessons</h4>'+K.shBox('ycadd',true)+'</div>'; }
+ function addSkill(id,name){ var E=Y.ed; if(!E||!E.skills) return; E.names=E.names||{}; var i=E.skills.indexOf(id); if(i>=0){ E.skills.splice(i,1); K.render(); return; } if(E.skills.length>=12){ toast('Up to 12 lessons.'); return; } E.skills.push(id); if(name) E.names[id]=name; K.render(); }
+ document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('#tp [data-ycadd]'); if(!b||!on()||!Y.ed) return; e.preventDefault(); e.stopPropagation(); addSkill(b.dataset.ycadd,b.dataset.n); },true);
+
+ /* ---------- Teachers › Plan › Class schedule ---------- */
+ function schedHTML(){ var path='Teachers › Plan', T='Class schedule', lead='Monday to Thursday afternoons. In a Teacher Time a boy opens only the work his teacher gave for that day; with nothing given, he goes to Independent Study.';
+  if(!Y.d) return loading(path,T,lead); var D=Y.d, Pd=D.settings.periods, live=D.settings.live;
+  var h='<div class="yc-sum">'+['T1','T2','IS'].map(function(k){ return '<div><b>'+PER[k]+'</b>'+esc(h12(Pd[k].from))+'–'+esc(h12(Pd[k].to))+'</div>'; }).join('')+'</div>'
+   +'<p class="p-small2" style="margin:0 0 14px">'+(live==='on'?'On for every boy who is in a class.':live==='test'?'On for test boys only. Real boys use the app as usual.':'Switched off: every boy uses the app as usual.')+(D.me.head?' '+toolBtn('page:ycset','Change the school’s times'):'')+'</p>';
+  if(!D.classes.length) return shell(path,T,lead,h+noClasses());
+  var E=Y.ed&&Y.ed.kind==='times'?Y.ed:null;
+  h+=D.classes.map(function(c){ var tw=c.assigned.filter(function(a){ return a.date===D.today; })[0], next=c.assigned.filter(function(a){ return a.date>D.today; });
+   var s='<div class="yc-card"><h3>'+esc(c.name)+'</h3><p class="m">'+esc([c.subject,c.sids.length+(c.sids.length===1?' boy':' boys'),c.period?PER[c.period]+' '+times(c):''].filter(Boolean).join(' · '))+'</p>'
+    +'<label class="p-f" style="max-width:340px"><span>Which class time</span><select class="p-in" data-ycper="'+esc(c.id)+'"><option value="">Not in the afternoon</option><option value="T1"'+(c.period==='T1'?' selected':'')+'>Teacher Time 1</option><option value="T2"'+(c.period==='T2'?' selected':'')+'>Teacher Time 2</option></select></label>';
+   if(c.period) s+='<div class="yc-work'+(tw?'':' none')+'"><b>Today:</b> '+(tw?tw.skills.map(function(k){ return esc(lessonName(k,tw.names)); }).join(' · ')+(tw.sids.length?' <small>(for '+tw.sids.length+' chosen boy'+(tw.sids.length===1?'':'s')+')</small>':''):'nothing given, so the boys get Independent Study.')+(next.length?'<br><b>Coming up:</b> '+next.map(function(a){ return esc(dayName(a.date)); }).join(', '):'')+'</div>';
+   else s+='<div class="yc-work none">Not in the afternoon schedule. Pick Teacher Time 1 or 2 to use it.</div>';
+   if(E&&E.cid===c.id){ var P2=Pd[c.period]||{};
+    s+='<div class="yc-ed" style="margin-top:12px"><h3>Change times</h3><p class="p-small2" style="margin:0">The school’s time is '+esc(h12(P2.from))+'–'+esc(h12(P2.to))+'.</p>'
+     +'<div><h4>Today only</h4><div class="yc-tm"><input class="p-in" type="time" id="ycTf" value="'+esc(c.today&&c.today.from||'')+'"> to <input class="p-in" type="time" id="ycTt" value="'+esc(c.today&&c.today.to||'')+'"><button type="button" class="p-btn" data-pp="savetoday">Save for today</button>'+(c.today?'<button type="button" class="p-btn p-light" data-pp="cleartoday">Back to the usual time</button>':'')+'</div></div>'
+     +'<div><h4>Every day (this class’s usual time)</h4><div class="yc-tm"><input class="p-in" type="time" id="ycUf" value="'+esc(c.from||'')+'"> to <input class="p-in" type="time" id="ycUt" value="'+esc(c.to||'')+'"><button type="button" class="p-btn" data-pp="saveusual">Save as usual time</button>'+(c.from?'<button type="button" class="p-btn p-light" data-pp="clearusual">Use the school’s time</button>':'')+'</div></div>'
+     +'<div class="p-acts"><button type="button" class="p-btn p-light" data-pp="edclose">Done</button></div></div>'; }
+   s+='<div class="yc-row">'+(c.period&&!(E&&E.cid===c.id)?'<button type="button" class="p-btn p-light" data-pp="times" data-id="'+esc(c.id)+'">Change times</button>':'')+'<button type="button" class="p-btn p-light" data-pp="who" data-id="'+esc(c.id)+'">Change who is in it</button>'+(c.period?'<button type="button" class="p-btn p-light" data-pp="giveday" data-id="'+esc(c.id)+'">Work for a day</button>':'')+'</div></div>';
+   return s; }).join('');
+  return shell(path,T,lead,h); }
+
+ /* ---------- Teachers › Give work › Work for a day ---------- */
+ function startDay(cid,date){ var c=cls(cid); if(!c) return; var days=schoolDays(); date=date||days[0]||Y.d.today; var w=c.assigned.filter(function(a){ return a.date===date; })[0];
+  Y.cid=cid; Y.ed={kind:'day',cid:cid,date:date,skills:w?w.skills.slice():[],names:w?Object.assign({},w.names||{}):{},sids:w?w.sids.slice():[]}; }
+ function dayHTML(){ var path='Teachers › Give work', T='Work for a day', lead='Pick the class, the day and the lessons. That day, in its Teacher Time, these boys can open only these lessons.';
+  if(!Y.d) return loading(path,T,lead); var L=Y.d.classes.filter(function(c){ return c.period; });
+  if(!Y.d.classes.length) return shell(path,T,lead,noClasses());
+  if(!L.length) return shell(path,T,lead,'<div class="yc-card"><h3>No class is in the afternoon yet</h3><p class="m">Pick Teacher Time 1 or 2 for a class first.</p><div class="yc-row">'+toolBtn('page:ycsched','Class schedule')+'</div></div>');
+  if(!Y.ed||Y.ed.kind!=='day'||!cls(Y.ed.cid)||!cls(Y.ed.cid).period) startDay((cls(Y.cid)&&cls(Y.cid).period)?Y.cid:L[0].id);
+  var E=Y.ed, c=cls(E.cid);
+  var h='<div class="p-steps">'
+   +'<section class="p-stp"><h3><em>1</em> Class</h3>'+classPills(true)+'<p class="p-small2" style="margin:0">'+esc(PER[c.period])+' · '+esc(times(c))+'</p></section>'
+   +'<section class="p-stp"><h3><em>2</em> Day</h3>'+pills(schoolDays().map(function(d){ var has=c.assigned.some(function(a){ return a.date===d; }); return [d,dayName(d)+(has?' ✓':'')]; }),E.date,'day')+'<p class="p-small2" style="margin:0">✓ = work is already given that day.</p></section>'
+   +'<section class="p-stp"><h3><em>3</em> Boys <small class="p-cnt">'+(E.sids.length?E.sids.length+' picked':'the whole class')+'</small></h3>'+boysPick(c,E.sids,'dboy')+'</section></div>'
+   +'<section class="p-stp" style="margin:0 0 16px">'+lessonsBox(E)+'</section>'
+   +'<button type="button" class="p-go" data-pp="saveday"'+(Y.busy?' disabled':'')+'>'+(E.skills.length?'Give this work for '+esc(dayName(E.date)):'Save: nothing given, so Independent Study')+'</button>';
+  return shell(path,T,lead,h); }
+
+ /* ---------- Teachers › Teach › Independent Study or Free Play now ---------- */
+ var NOWS=[['IS','Independent Study now'],['free','Free Play'],['work','Different work now']];
+ function nowHTML(){ var path='Teachers › Teach', T='Independent Study or Free Play now', lead='Switch your class right now, for a few minutes. It ends by itself.';
+  if(!Y.d) return loading(path,T,lead); var D=Y.d, h='';
+  if(D.overrides.length) h+='<div class="yc-card"><h3>Right now</h3>'+D.overrides.map(function(o){ return '<div class="yc-line"><span><b>'+(o.mode==='free'?'Free Play':'Independent Study now')+'</b>'+(o.cls?' · '+esc(o.cls):'')+' · '+o.sids.length+' boy'+(o.sids.length===1?'':'s')+' · until '+esc(clock(o.until))+'<br><small>'+esc(o.sids.map(boyName).join(', '))+'</small></span><button type="button" class="p-btn p-red" data-pp="endov" data-id="'+esc(o.id)+'">End</button></div>'; }).join('')+'</div>';
+  if(!D.classes.length) return shell(path,T,lead,h+noClasses());
+  if(!Y.ed||Y.ed.kind!=='now'||!cls(Y.ed.cid)){ var c0=cls(Y.cid)||D.classes[0]; Y.cid=c0.id; Y.ed={kind:'now',cid:c0.id,mode:'IS',sids:[],skills:[],names:{},min:20}; }
+  var E=Y.ed, c=cls(E.cid), work=E.mode==='work';
+  h+='<div class="p-steps">'
+   +'<section class="p-stp"><h3><em>1</em> Class</h3>'+classPills(false)+'</section>'
+   +'<section class="p-stp"><h3><em>2</em> What</h3>'+pills(NOWS,E.mode,'mode')+'<p class="p-small2" style="margin:0">'+(work?'Until the time is up, the class can open only the lessons you pick.':E.mode==='free'?'Free Play: the whole app, as usual, until the time is up.':'These boys go to Independent Study until the time is up.')+'</p></section>'
+   +'<section class="p-stp"><h3><em>3</em> How long</h3>'+pills([10,20,30,45,60].map(function(m){ return [String(m),m+' min']; }),String(E.min),'min')+'</section></div>'
+   +(work?'<section class="p-stp" style="margin:0 0 16px">'+lessonsBox(E)+'</section>':'<section class="p-stp" style="margin:0 0 16px"><h3>Boys <small class="p-cnt">'+(E.sids.length?E.sids.length+' picked':'the whole class')+'</small></h3>'+boysPick(c,E.sids,'nboy')+'</section>')
+   +'<button type="button" class="p-go" data-pp="savenow"'+(Y.busy||(work&&!E.skills.length)?' disabled':'')+'>Start now</button>'+(work&&!E.skills.length?'<p class="p-small2" style="text-align:center">Pick the lessons first.</p>':'');
+  return shell(path,T,lead,h); }
+
+ /* ---------- Teachers › Prepare › Worksheets ---------- */
+ function sheetsHTML(){ var path='Teachers › Prepare', T='Worksheets', lead='Upload a worksheet (a PDF or photos) or write one here. The boys write, draw and type right on it, then hand it in. Give it like a lesson.';
+  if(!Y.d) return loading(path,T,lead); var E=Y.ed&&/^(upload|write|work|one)$/.test(Y.ed.kind)?Y.ed:null, h='';
+  if(E&&E.kind==='upload') h+='<div class="yc-ed"><h3>Upload a worksheet</h3><p class="p-small2" style="margin:0">A PDF (up to 20 pages), or photos of the pages (JPG or PNG, picked in order). Each page becomes a page the boys can write on.</p>'
+   +'<label class="p-f"><span>Title</span><input class="p-in" id="ycSt" maxlength="80" value="'+esc(E.title||'')+'" placeholder="For example: Fractions practice, page 42"></label>'
+   +'<label class="p-f"><span>The file</span><input class="p-in" type="file" id="ycFile" accept="application/pdf,image/jpeg,image/png" multiple></label>'
+   +(E.prog?'<p><b>'+esc(E.prog)+'</b></p>':'')+'<div class="p-acts"><button type="button" class="p-btn" data-pp="doupload"'+(Y.busy?' disabled':'')+'>Upload</button><button type="button" class="p-btn p-light" data-pp="edclose">Cancel</button></div></div>';
+  if(E&&E.kind==='write') h+='<div class="yc-ed"><h3>Write a worksheet</h3><p class="p-small2" style="margin:0">One question on each line. The app makes a clean worksheet (8 questions a page) with room under each question.</p>'
+   +'<label class="p-f"><span>Title</span><input class="p-in" id="ycWt" maxlength="80" value="'+esc(E.title||'')+'" placeholder="For example: Parshas Vayeitzei review"></label>'
+   +'<label class="p-f"><span>Questions (one on each line, up to 40)</span><textarea class="p-in" id="ycWl" rows="10" placeholder="Who did Yaakov meet at the well?&#10;Draw the ladder in Yaakov’s dream.">'+esc(E.lines||'')+'</textarea></label>'
+   +'<div class="p-acts"><button type="button" class="p-btn" data-pp="dowrite"'+(Y.busy?' disabled':'')+'>Make the worksheet</button><button type="button" class="p-btn p-light" data-pp="edclose">Cancel</button></div></div>';
+  if(E&&E.kind==='work'){ var W=E.w; h+='<div class="yc-ed"><h3>Their work'+(W?': '+esc(W.sheet.title):'')+'</h3>'+(!W?'<p>Loading…</p>':(W.boys.length?W.boys.map(function(b){ return '<div class="yc-line"><span><b>'+esc(b.name)+'</b> <small>· '+(b.status==='handed'?'✅ handed in':'✏️ working')+' · '+esc(clock(b.at))+'</small></span><span class="p-acts" style="margin:0"><button type="button" class="p-btn p-light" data-pp="seeone" data-sid="'+esc(b.sid)+'">See his sheet</button>'+(b.status==='handed'?'<button type="button" class="p-btn p-light" data-pp="reopen" data-sid="'+esc(b.sid)+'">Let him fix it</button>':'')+'</span></div>'; }).join(''):'<p class="p-small2">No boy has started it yet.</p>'))+'<div class="p-acts"><button type="button" class="p-btn p-light" data-pp="edclose">Done</button></div></div>'; }
+  if(E&&E.kind==='one') h+='<div class="yc-ed"><h3>'+esc(E.name)+(E.a?' · '+(E.a.status==='handed'?'handed in':'still working'):'')+'</h3><div class="yc-view" id="ycView">'+(E.a?'':'<p>Loading…</p>')+'</div><div class="p-acts"><button type="button" class="p-btn p-light" data-pp="backwork">‹ Back to the list</button></div></div>';
+  var mine=Y.sheets.filter(function(w){ return w.mine; });
+  h+='<div class="p-acts" style="margin:0 0 14px"><button type="button" class="p-btn" data-pp="upload">Upload a worksheet</button><button type="button" class="p-btn p-light" data-pp="write">Write a worksheet</button>'+toolBtn('page:ycday','Give one for a day')+'</div>';
+  h+='<div class="yc-card"><h3>Your worksheets</h3>'+(mine.length?mine.slice(0,40).map(function(w){ return '<div class="yc-line"><span><b>'+esc(w.title)+'</b> <small>· '+w.pages+' page'+(w.pages===1?'':'s')+(w.kind==='text'?' · written here':'')+'</small></span><span class="p-acts" style="margin:0"><button type="button" class="p-btn p-light" data-pp="work" data-id="'+esc(w.id)+'">See their work</button><button type="button" class="p-btn p-red" data-pp="delsheet" data-id="'+esc(w.id)+'">Remove</button></span></div>'; }).join(''):'<p class="p-small2">No worksheets yet.</p>')+'</div>';
+  return shell(path,T,lead,h); }
+ var PW=1000, PH=1294, U=10000;
+ function textPage(sh,i){ var c=document.createElement('canvas'); c.width=PW; c.height=PH; var g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,PW,PH); var y=70;
+  if(i===0){ g.fillStyle='#111827'; g.font='bold 40px Barlow,Arial,sans-serif'; g.fillText(String(sh.title).slice(0,60),60,y+10); y+=50; g.strokeStyle='#CBD5E1'; g.lineWidth=2; g.beginPath(); g.moveTo(60,y); g.lineTo(PW-60,y); g.stroke(); y+=40; }
+  var L=(sh.lines||[]).slice(i*8,i*8+8); g.font='26px Barlow,Arial,sans-serif';
+  L.forEach(function(t,j){ g.fillStyle='#111827'; var out=[], line=''; ((i*8+j+1)+'. '+t).split(' ').forEach(function(w){ var tr=line?line+' '+w:w; if(g.measureText(tr).width>PW-120){ out.push(line); line=w; } else line=tr; }); out.push(line);
+   out.slice(0,3).forEach(function(l){ g.fillText(l,60,y); y+=34; }); g.strokeStyle='#E2E8F0'; g.lineWidth=2; for(var k=0;k<2;k++){ y+=36; g.beginPath(); g.moveTo(80,y); g.lineTo(PW-60,y); g.stroke(); } y+=44; });
+  return c.toDataURL('image/png'); }
+ function toJpeg(src,maxW){ return new Promise(function(ok,no){ var im=new Image(); im.onload=function(){ var sc=Math.min(1,maxW/im.width), c=document.createElement('canvas'); c.width=Math.round(im.width*sc); c.height=Math.round(im.height*sc);
+  var g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0,c.width,c.height); var q=0.85, d=c.toDataURL('image/jpeg',q); while(d.length>1.8e6&&q>0.4){ q-=0.15; d=c.toDataURL('image/jpeg',q); } ok(d); };
+  im.onerror=function(){ no(new Error('That picture could not be opened. Please use a JPG or PNG photo.')); }; im.src=src; }); }
+ function readUrl(f){ return new Promise(function(ok,no){ var r=new FileReader(); r.onload=function(){ ok(r.result); }; r.onerror=function(){ no(new Error('That file could not be read.')); }; r.readAsDataURL(f); }); }
+ function pdfLib(){ if(window.pdfjsLib) return Promise.resolve(window.pdfjsLib); return new Promise(function(ok,no){ var s=document.createElement('script'); s.src='/vendor/pdf.min.js';
+  s.onload=function(){ if(!window.pdfjsLib) return no(new Error('The PDF reader did not load.')); window.pdfjsLib.GlobalWorkerOptions.workerSrc='/vendor/pdf.worker.min.js'; ok(window.pdfjsLib); };
+  s.onerror=function(){ no(new Error('The PDF reader did not load. Try photos of the pages instead.')); }; document.head.appendChild(s); }); }
+ function pdfPages(file){ var out=[], doc; return pdfLib().then(function(lib){ return file.arrayBuffer().then(function(buf){ return lib.getDocument({data:new Uint8Array(buf)}).promise; }); }).then(function(d){ doc=d;
+  if(doc.numPages>20) throw new Error('That PDF has '+doc.numPages+' pages. A worksheet can have up to 20.');
+  var chain=Promise.resolve(); for(var i=1;i<=doc.numPages;i++) (function(i){ chain=chain.then(function(){ return doc.getPage(i).then(function(pg){ var v0=pg.getViewport({scale:1}), v=pg.getViewport({scale:Math.min(2.5,1600/v0.width)}), c=document.createElement('canvas'); c.width=Math.round(v.width); c.height=Math.round(v.height);
+   var g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); return pg.render({canvasContext:g,viewport:v}).promise.then(function(){ return toJpeg(c.toDataURL('image/png'),1600); }).then(function(j){ out.push(j); }); }); }); })(i);
+  return chain.then(function(){ return out; }); }); }
+ function doUpload(E,files){ Y.err=''; if(!String(E.title||'').trim()){ Y.err='Give the worksheet a title.'; K.render(); return; } if(!files.length){ Y.err='Pick the file first.'; K.render(); return; }
+  Y.busy=true; E.prog='Getting the pages ready…'; K.render(); var t=tok(), pdf=files.filter(function(f){ return /pdf$/i.test(f.type)||/\.pdf$/i.test(f.name); })[0];
+  var get=pdf?pdfPages(pdf):files.slice(0,20).reduce(function(ch,f){ return ch.then(function(arr){ if(!/^image\/(jpeg|png)$/.test(f.type)) throw new Error(f.name+': please use a PDF, JPG or PNG.'); return readUrl(f).then(function(u){ return toJpeg(u,1600); }).then(function(j){ arr.push(j); return arr; }); }); },Promise.resolve([]));
+  get.then(function(pages){ return call('ycSheetNew',t,{title:E.title,kind:'pages'}).then(function(n){ var ch=Promise.resolve();
+    pages.forEach(function(pg,i){ ch=ch.then(function(){ E.prog='Uploading page '+(i+1)+' of '+pages.length+'…'; K.render(); return call('ycSheetPage',t,n.id,i,pg); }); });
+    return ch.then(function(){ return call('ycSheetReady',t,n.id,pages.length); }); }); })
+   .then(function(list){ Y.sheets=list||Y.sheets; Y.busy=false; Y.ed=null; K.render(); toast('Uploaded. Give it for a day, or add it to Independent Study.'); })
+   .catch(function(e){ Y.busy=false; E.prog=''; Y.err=msg(e); K.render(); }); }
+ function showWork(a2){ var box=document.getElementById('ycView'); if(!box||!a2) return; var sh=a2.sheet, work=a2.work||{pages:[]}; box.innerHTML=''; var ch=Promise.resolve();
+  for(var i=0;i<(sh.pages||1);i++) (function(i){ ch=ch.then(function(){ return (sh.kind==='text'?Promise.resolve(textPage(sh,i)):call('ycSheetImg',tok(),sh.id,i)).then(function(src){ return new Promise(function(ok){ var x=new Image(); x.onload=function(){ ok(x); }; x.onerror=function(){ ok(null); }; x.src=src; }); }).then(function(im){ if(!im) return;
+   var c=document.createElement('canvas'); c.width=im.width; c.height=im.height; var g=c.getContext('2d'); g.drawImage(im,0,0); var f=c.width/U, p=(work.pages||[])[i]||{s:[],t:[]};
+   g.lineCap='round'; g.lineJoin='round'; (p.s||[]).forEach(function(st){ g.strokeStyle=st.c; g.lineWidth=Math.max(1.5,st.w*f); g.beginPath(); g.moveTo(st.p[0]*f,st.p[1]*f); if(st.p.length===2) g.lineTo(st.p[0]*f+0.1,st.p[1]*f); for(var j=2;j<st.p.length;j+=2) g.lineTo(st.p[j]*f,st.p[j+1]*f); g.stroke(); });
+   g.fillStyle='#1E3A8A'; g.font='600 '+Math.round(18*c.width/900)+'px Barlow,Arial,sans-serif'; (p.t||[]).forEach(function(t){ String(t.v||'').split('\n').forEach(function(l,k){ g.fillText(l,t.x*f+6,t.y*f+Math.round(22*c.width/900)*(k+1)); }); });
+   var b2=document.getElementById('ycView'); if(b2) b2.appendChild(c); }).catch(function(){ var b3=document.getElementById('ycView'); if(b3) b3.insertAdjacentHTML('beforeend','<p>Page '+(i+1)+' did not load.</p>'); }); }); })(i); }
+
+ /* ---------- Teachers › Plan › Who gets what, when ---------- */
+ function accHTML(){ var path='Teachers › Plan', T='Who gets what, when', lead='In the afternoon everything is shut except class work and Independent Study. Open parts of the app for your boys at set times, or take something away from one boy until a day you pick.';
+  var A=Y.acc; if(!A||!Y.d) return shell(path,T,lead,'<div class="p-empty">Loading…</div>');
+  var dn=function(id){ var d=A.doors.filter(function(x){ return x.id===id; })[0]; return d?d.icon+' '+d.name:id; }, head=Y.d.me&&Y.d.me.head, E=Y.ed&&/^(rule|nox)$/.test(Y.ed.kind)?Y.ed:null, h='';
+  if(E&&E.kind==='rule'){ var R=E.r;
+   h+='<div class="yc-ed"><h3>'+(R.id?'Change the opening time':'New opening time')+'</h3><p class="p-small2" style="margin:0">Outside the afternoon schedule everything is open anyway.</p>'
+    +'<div><h4>What opens</h4><div class="p-pills">'+A.doors.filter(function(d){ return d.rule; }).map(function(d){ var o=R.doors.indexOf(d.id)>=0; return '<button type="button" class="p-pill'+(o?' p-sel':'')+'" data-pp="rdoor" data-id="'+esc(d.id)+'">'+(o?'✓ ':'')+d.icon+' '+esc(d.name)+'</button>'; }).join('')+'</div></div>'
+    +'<div><h4>Days</h4><div class="p-pills">'+[1,2,3,4,5,7].map(function(d){ var o=R.days.indexOf(d)>=0; return '<button type="button" class="p-pill'+(o?' p-sel':'')+'" data-pp="rday" data-v="'+d+'">'+DY[d]+'</button>'; }).join('')+'</div></div>'
+    +'<div><h4>Time</h4><div class="yc-tm"><input class="p-in" type="time" id="ycRf" value="'+esc(R.from)+'"> to <input class="p-in" type="time" id="ycRt" value="'+esc(R.to)+'"></div></div>'
+    +'<div><h4>Which boys</h4>'+pills([['core','Only boys who finished their core'],['any','Every boy']],R.when==='core'?'core':'any','rwhen')+'</div>'
+    +'<div><h4>For whom</h4><div class="p-pills">'+A.classes.map(function(c){ return '<button type="button" class="p-pill'+(R.classId===c.id?' p-sel':'')+'" data-pp="rcls" data-id="'+esc(c.id)+'">'+esc(c.name)+'</button>'; }).join('')+'<button type="button" class="p-pill'+(!R.classId?' p-sel':'')+'" data-pp="rcls" data-id="">Chosen boys</button></div>'
+    +(R.classId?'':'<div class="p-boys" style="margin-top:8px">'+A.boys.map(function(b){ var o=R.sids.indexOf(b.id)>=0; return '<button type="button" class="p-boy'+(o?' p-sel':'')+'" data-pp="rboy" data-id="'+esc(b.id)+'">'+(o?'✓ ':'')+esc(b.name)+'</button>'; }).join('')+'</div>')+'</div>'
+    +'<div class="p-acts"><button type="button" class="p-btn" data-pp="saverule"'+(Y.busy?' disabled':'')+'>Save</button><button type="button" class="p-btn p-light" data-pp="edclose">Cancel</button></div></div>'; }
+  if(E&&E.kind==='nox'){ var N=E.n;
+   h+='<div class="yc-ed"><h3>Take something away</h3><p class="p-small2" style="margin:0">It comes back by itself at the time you pick. This holds all day, not only in the afternoon.</p>'
+    +'<div><h4>Which boys</h4><div class="p-boys">'+(A.boys.map(function(b){ var o=N.sids.indexOf(b.id)>=0; return '<button type="button" class="p-boy'+(o?' p-sel':'')+'" data-pp="nxboy" data-id="'+esc(b.id)+'">'+(o?'✓ ':'')+esc(b.name)+'</button>'; }).join('')||'<p class="p-small2">You have no boys in your classes yet.</p>')+'</div></div>'
+    +'<div><h4>What to take away</h4><div class="p-pills">'+A.doors.filter(function(d){ return d.id!=='all'; }).map(function(d){ var o=N.doors.indexOf(d.id)>=0; return '<button type="button" class="p-pill'+(o?' p-sel':'')+'" data-pp="nxdoor" data-id="'+esc(d.id)+'">'+(o?'✓ ':'')+d.icon+' '+esc(d.name)+'</button>'; }).join('')+'</div></div>'
+    +'<div><h4>Until</h4>'+pills([['1','Tomorrow morning'],['2','In 2 days'],['3','In 3 days'],['7','In a week']],String(N.days),'nxdays')+'</div>'
+    +'<label class="p-f"><span>Why (only staff see this; optional)</span><input class="p-in" id="ycNwhy" maxlength="120" value="'+esc(N.why||'')+'"></label>'
+    +'<div class="p-acts"><button type="button" class="p-btn" data-pp="savenox"'+(Y.busy||!N.sids.length||!N.doors.length?' disabled':'')+'>Take it away</button><button type="button" class="p-btn p-light" data-pp="edclose">Cancel</button></div></div>'; }
+  var who=function(r){ return r.classId?(r.cls||'a class'):(r.sids.length+' boy'+(r.sids.length===1?'':'s')); };
+  h+='<div class="yc-card"><h3>Opening times</h3>'+(A.rules.length?A.rules.map(function(r){ return '<div class="yc-line"><span><b>'+esc(h12(r.from))+'–'+esc(h12(r.to))+'</b> '+esc((r.days||[]).map(function(d){ return DY[d]; }).join(' '))+' · '+esc(who(r))+(r.when==='core'?' · <b>after their core is done</b>':'')+'<br><small>'+esc(r.doors.map(dn).join(' · '))+' · by '+esc(r.by)+'</small></span>'+(r.mine||head?'<span class="p-acts" style="margin:0"><button type="button" class="p-btn p-light" data-pp="editrule" data-id="'+esc(r.id)+'">Change</button><button type="button" class="p-btn p-red" data-pp="delrule" data-id="'+esc(r.id)+'">Remove</button></span>':'')+'</div>'; }).join(''):'<p class="p-small2">No opening times yet. In the afternoon, only class work and Independent Study are open.</p>')
+   +'<div class="yc-row"><button type="button" class="p-btn p-light" data-pp="newrule">+ New opening time</button></div></div>';
+  h+='<div class="yc-card"><h3>Taken away</h3>'+(A.takeaways.length?A.takeaways.map(function(t){ return '<div class="yc-line"><span><b>'+esc(t.names.join(', '))+'</b> · '+esc(t.doors.map(dn).join(' · '))+'<br><small>until '+esc(new Date(t.until).toLocaleString([],{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))+(t.why?' · '+esc(t.why):'')+' · by '+esc(t.by)+'</small></span>'+(t.mine||head?'<button type="button" class="p-btn p-light" data-pp="giveback" data-id="'+esc(t.id)+'">Give it back now</button>':'')+'</div>'; }).join(''):'<p class="p-small2">Nothing is taken away.</p>')
+   +'<div class="yc-row"><button type="button" class="p-btn p-light" data-pp="newnox">Take something away from a boy</button></div></div>';
+  return shell(path,T,lead,h); }
+
+ /* ---------- Administration › School settings › Teacher Time for the school (Head of School) ---------- */
+ function setHTML(){ var path='Administration › School settings', T='Teacher Time for the school', lead='The school’s afternoon times, Monday to Thursday, and who the afternoon schedule is on for.';
+  if(!Y.d) return loading(path,T,lead); if(!Y.d.me.head) return shell(path,T,lead,'<div class="p-note">Only the Head of School can change these.</div>');
+  if(!Y.ed||Y.ed.kind!=='set') Y.ed={kind:'set',s:JSON.parse(JSON.stringify(Y.d.settings))}; var st=Y.ed.s;
+  var h='<div class="yc-card"><h3>Who it is on for</h3>'+pills([['off','Off: nobody'],['test','Test boys only'],['on','Every boy in a class']],st.live,'live')+'</div>'
+   +['T1','T2','IS'].map(function(k){ return '<div class="yc-card"><h3>'+PER[k]+'</h3><div class="yc-tm"><input class="p-in" type="time" data-ycyt="'+k+'" data-e="from" value="'+esc(st.periods[k].from)+'"> to <input class="p-in" type="time" data-ycyt="'+k+'" data-e="to" value="'+esc(st.periods[k].to)+'"></div></div>'; }).join('')
+   +'<button type="button" class="p-go" data-pp="saveset"'+(Y.busy?' disabled':'')+'>Save</button>';
+  return shell(path,T,lead,h); }
+
+ /* ---------- clicks (data-pp, sent here by the portal for the open page) ---------- */
+ function click(d,b){ var E=Y.ed, c=d.id?cls(d.id):null, v=function(id){ var x=document.getElementById(id); return x?x.value:''; };
+  if(d.pp==='edclose'){ Y.ed=null; Y.err=''; K.render(); return; }
+  if(d.pp==='cls'){ Y.cid=d.v; if(P.view==='ycday') startDay(d.v); else if(E&&E.kind==='now'){ E.cid=d.v; E.sids=[]; } K.render(); return; }
+  /* Class schedule */
+  if(d.pp==='times'&&c){ Y.ed={kind:'times',cid:c.id}; K.render(); return; }
+  if(d.pp==='savetoday'&&E) return act('ycSetToday',[E.cid,Y.d.today,v('ycTf'),v('ycTt')],function(r){ Y.d=r; toast('Changed for today.'); });
+  if(d.pp==='cleartoday'&&E) return act('ycSetToday',[E.cid,Y.d.today,'',''],function(r){ Y.d=r; toast('Back to the usual time today.'); });
+  if(d.pp==='saveusual'&&E) return act('ycSetPeriod',[E.cid,cls(E.cid).period,v('ycUf'),v('ycUt')],function(r){ Y.d=r; toast('Usual time saved.'); });
+  if(d.pp==='clearusual'&&E) return act('ycSetPeriod',[E.cid,cls(E.cid).period,'',''],function(r){ Y.d=r; toast('This class uses the school’s time.'); });
+  if(d.pp==='who'&&c){ P.C=P.C||{sel:'',what:[],mins:30,note:'',form:null}; P.C.sel=c.id; var i=K.toolIx('page:class'); var t=document.createElement('button'); t.type='button'; t.hidden=true; t.setAttribute('data-tool',String(i)); document.getElementById('tp').appendChild(t); t.click(); t.remove();
+   var n=0, tm=setInterval(function(){ var x=document.querySelector('#tp [data-cedit="'+(window.CSS&&CSS.escape?CSS.escape(c.id):c.id)+'"]'); if(x){ clearInterval(tm); x.click(); } else if(++n>40) clearInterval(tm); },150); return; }
+  if(d.pp==='giveday'&&c){ startDay(c.id); var j=K.toolIx('page:ycday'); var t2=document.createElement('button'); t2.type='button'; t2.hidden=true; t2.setAttribute('data-tool',String(j)); document.getElementById('tp').appendChild(t2); t2.click(); t2.remove(); return; }
+  /* Work for a day */
+  if(d.pp==='day'&&E){ startDay(E.cid,d.v); K.render(); return; }
+  if((d.pp==='dboy'||d.pp==='nboy')&&E){ if(!d.id) E.sids=[]; else tog(E.sids,d.id); K.render(); return; }
+  if(d.pp==='skrm'&&E){ E.skills.splice(Number(d.i),1); K.render(); return; }
+  if(d.pp==='skmine'){ addSkill(d.id,d.n); return; }
+  if(d.pp==='saveday'&&E){ var sk=E.skills.slice(), dt=E.date; return act('ycAssign',[E.cid,dt,sk,E.sids],function(r){ Y.d=r; startDay(E.cid,dt); toast(sk.length?'Given for '+dayName(dt)+'.':'Nothing given for '+dayName(dt)+': Independent Study.'); }); }
+  /* right now */
+  if(d.pp==='mode'&&E){ E.mode=d.v; if(E.mode==='work'&&E.min<30) E.min=30; K.render(); return; }
+  if(d.pp==='min'&&E){ E.min=Number(d.v); K.render(); return; }
+  if(d.pp==='savenow'&&E){ if(E.mode==='work') return act('crStartClass',[E.cid,E.skills,E.min],function(){ Y.ed=null; Y.at=0; toast('Started. The boys can open only these lessons now.'); load(); });
+   return act('ycOverride',[{mode:E.mode,minutes:E.min,classId:E.cid,sids:E.sids}],function(r){ Y.d=r; Y.ed=null; toast(E.mode==='free'?'Free Play started.':'Independent Study started.'); }); }
+  if(d.pp==='endov') return act('ycEndOverride',[d.id],function(r){ Y.d=r; toast('Ended.'); });
+  /* worksheets */
+  if(d.pp==='upload'){ Y.ed={kind:'upload',title:''}; K.render(); return; }
+  if(d.pp==='write'){ Y.ed={kind:'write',title:'',lines:''}; K.render(); return; }
+  if(d.pp==='doupload'&&E){ var f=document.getElementById('ycFile'); E.title=v('ycSt'); doUpload(E,f&&f.files?[].slice.call(f.files):[]); return; }
+  if(d.pp==='dowrite'&&E){ E.title=v('ycWt'); E.lines=v('ycWl'); return act('ycSheetNew',[{title:E.title,kind:'text',lines:E.lines.split('\n').map(function(x){ return x.trim(); }).filter(Boolean)}],function(r){ Y.sheets=(r&&r.sheets)||Y.sheets; Y.ed=null; toast('Worksheet made. Give it for a day, or add it to Independent Study.'); }); }
+  if(d.pp==='delsheet'){ if(b.dataset.sure!=='1'){ b.dataset.sure='1'; b.textContent='Tap again to remove'; return; } return act('ycSheetDelete',[d.id],function(r){ Y.sheets=r||[]; toast('Removed. Boys who handed it in keep their work.'); }); }
+  if(d.pp==='work'){ Y.ed={kind:'work',w:null}; K.render(); call('ycSheetWork',tok(),d.id).then(function(w){ if(Y.ed&&Y.ed.kind==='work'){ Y.ed.w=w; K.render(); } }).catch(function(e){ Y.err=msg(e); K.render(); }); return; }
+  if(d.pp==='reopen'&&E&&E.w) return act('ycSheetReopen',[E.w.sheet.id,d.sid],function(w){ E.w=w; toast('He can fix his sheet and hand it in again.'); });
+  if(d.pp==='seeone'&&E&&E.w){ var W=E.w, nm=(W.boys.filter(function(x){ return x.sid===d.sid; })[0]||{}).name||d.sid; Y.back=E; Y.ed={kind:'one',name:nm,a:null}; K.render();
+   call('ycSheetAnswer',tok(),W.sheet.id,d.sid).then(function(a2){ if(!Y.ed||Y.ed.kind!=='one') return; Y.ed.a=a2; K.render(); showWork(a2); }).catch(function(e){ Y.err=msg(e); K.render(); }); return; }
+  if(d.pp==='backwork'&&Y.back){ Y.ed=Y.back; Y.back=null; K.render(); return; }
+  /* who gets what, when */
+  var keepR=function(){ if(E&&E.r){ var f2=document.getElementById('ycRf'), t2=document.getElementById('ycRt'); if(f2) E.r.from=f2.value; if(t2) E.r.to=t2.value; } };
+  var keepN=function(){ if(E&&E.n){ var w=document.getElementById('ycNwhy'); if(w) E.n.why=w.value; } };
+  if(d.pp==='newrule'){ Y.ed={kind:'rule',r:{doors:[],days:[1,2,3,4],from:'15:00',to:'15:30',when:'core',classId:((Y.acc.classes[0]||{}).id||''),sids:[]}}; K.render(); return; }
+  if(d.pp==='editrule'){ var r0=Y.acc.rules.filter(function(x){ return x.id===d.id; })[0]; if(r0) Y.ed={kind:'rule',r:{id:r0.id,doors:r0.doors.slice(),days:(r0.days||[1,2,3,4]).slice(),from:r0.from,to:r0.to,when:r0.when,classId:r0.classId,sids:r0.sids.slice()}}; K.render(); return; }
+  if(E&&E.kind==='rule'){ var R=E.r; keepR();
+   if(d.pp==='rdoor'){ tog(R.doors,d.id); K.render(); return; } if(d.pp==='rday'){ tog(R.days,Number(d.v)); K.render(); return; } if(d.pp==='rwhen'){ R.when=d.v; K.render(); return; }
+   if(d.pp==='rcls'){ R.classId=d.id||''; K.render(); return; } if(d.pp==='rboy'){ tog(R.sids,d.id); K.render(); return; }
+   if(d.pp==='saverule') return act('ycSaveRule',[R],function(r){ Y.acc=r; Y.ed=null; toast('Saved.'); }); }
+  if(d.pp==='delrule'){ if(b.dataset.sure!=='1'){ b.dataset.sure='1'; b.textContent='Tap again to remove'; return; } return act('ycDeleteRule',[d.id],function(r){ Y.acc=r; toast('Removed.'); }); }
+  if(d.pp==='newnox'){ Y.ed={kind:'nox',n:{sids:[],doors:[],days:1,why:''}}; K.render(); return; }
+  if(E&&E.kind==='nox'){ var N=E.n; keepN();
+   if(d.pp==='nxboy'){ tog(N.sids,d.id); K.render(); return; } if(d.pp==='nxdoor'){ tog(N.doors,d.id); K.render(); return; } if(d.pp==='nxdays'){ N.days=Number(d.v); K.render(); return; }
+   if(d.pp==='savenox'){ var u=new Date(); u.setDate(u.getDate()+N.days); u.setHours(7,0,0,0); return act('ycTakeAway',[{sids:N.sids,doors:N.doors,until:u.getTime(),why:N.why}],function(r){ Y.acc=r; Y.ed=null; toast('Taken away.'); }); } }
+  if(d.pp==='giveback') return act('ycGiveBack',[d.id],function(r){ Y.acc=r; toast('Given back.'); });
+  /* the school's times */
+  if(d.pp==='live'&&E&&E.s){ E.s.live=d.v; K.render(); return; }
+  if(d.pp==='saveset'&&E&&E.s) return act('ycSaveSettings',[{live:E.s.live,periods:E.s.periods}],function(){ Y.ed=null; Y.at=0; toast('Saved.'); load(); });
+ }
+ document.addEventListener('change',function(e){ var t=e.target; if(!t||!t.dataset||!on()) return;
+  if(t.dataset.ycper){ var p=t.value; act('ycSetPeriod',[t.dataset.ycper,p,'',''],function(r){ Y.d=r; toast(p?'Saved: '+PER[p]+'.':'Taken out of the afternoon schedule.'); }); }
+  if(t.dataset.ycyt&&Y.ed&&Y.ed.s) Y.ed.s.periods[t.dataset.ycyt][t.dataset.e]=t.value; });
+ function opener(fn){ return function(){ if(Y.ed&&!/^(day|now)$/.test(Y.ed.kind)) Y.ed=null; Y.err=''; load(); }; }
+ TL_PORTAL.add('ycsched',{ load:opener(), html:schedHTML, click:click });
+ TL_PORTAL.add('ycday',{ load:opener(), html:dayHTML, click:click });
+ TL_PORTAL.add('ycnow',{ load:opener(), html:nowHTML, click:click });
+ TL_PORTAL.add('ycsheets',{ load:opener(), html:sheetsHTML, click:click });
+ TL_PORTAL.add('ycacc',{ load:opener(), html:accHTML, click:click });
+ TL_PORTAL.add('ycset',{ load:function(){ Y.ed=null; Y.err=''; Y.at=0; load(); }, html:setHTML, click:click });
+})();
+</script>
