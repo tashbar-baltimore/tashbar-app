@@ -43,6 +43,8 @@ export const T = {
   badges: 'Your badges', badgeNew: 'New badge: {b}!',
   camelBtn: '🐪 Camel & trail', camel: 'Dress your camel. Pick your trail of light.', trailH: 'Trail of light', glowH: 'Camel glow', blanketH: 'Saddle blanket',
   camp: 'Your camp! Spend your light to build it.', campBtn: '⛺ My camp', campCan: 'You have light to build your camp!',
+  how4: 'Up arrow goes faster. Down arrow goes slower.', stormClose: 'Oh no! The storm is catching up! Pick right doors!', stormBack: 'Phew! You pushed the storm back!',
+  mastered: 'You mastered {l}!', almost: 'Almost! Play again to master {l}.', fastOn: 'Faster!', slowOn: 'Slower',
   howH: 'How to play', how1: 'Move left or right to a door.', how2: 'Listen to the sound.', how3: 'Run through the door that says it!',
   speed: 'Speed', slower: 'Slower, nice and easy.', helpSlow: 'Let’s slow down a little.',
   palace: 'The Oasis Palace! Bring your letters to the chest.', chestFull: 'Your letters are safe in the treasure chest!', palaceDone: 'You reached the Oasis Palace!', chestH: 'Your treasure chest',
@@ -319,7 +321,7 @@ function finishRun() { if (!RC || RC.arriving) return; RC.arriving = true; findH
 /* the Oasis Palace at the end of the walls: the letters he freed fly into the treasure chest, then the end screen */
 function palace() { const rc = RC; if (!rc) return; R.walls.forEach((w) => { if (!w.cleared) { w.cleared = true; w.grp.visible = false; } }); AU.windOff(); R.storm = 0; LOG.push({ k: 'palace', ev: 'start' });
   const letters = rc.got.map((i) => D.items[i]).filter((it) => it && it.he && it.kind !== 'order').map((it) => it.he.replace('◌', ''));
-  finaleStart('palace', { D, letters, reduce: S.reduce, say: (k) => { const t = T[k]; if (t) { banner(t, 1); say(t); } } }, () => { LOG.push({ k: 'palace', ev: 'end' }); if (RC !== rc) return; R.ended = true; endRun(); }); }
+  finaleStart('palace', { D, letters, ride: true, reduce: S.reduce, say: (k) => { const t = T[k]; if (t) { banner(t, 1); say(t); } } }, () => { LOG.push({ k: 'palace', ev: 'end' }); if (RC !== rc) return; R.ended = true; endRun(); }); }
 function endRun() {
   const rc = RC; if (!rc) return; R.mode = 'end'; R.on = false; R.endT = 0; R.gold = 0.9; if (!AU.lib('done')) AU.fanfare(); AU.lib('sayDone', 1.1); AU.windOff(); findHide(); tip('');
   if (rc.place) { rc.src.finish(); save(); const lid = LE.current(S.p); setTimeout(() => { screen('<div class="m3-scr"><div class="m3-card"><p class="m3-line">' + E(T.placed) + '</p><div class="m3-row">' + K.pill('subj', worldObj(worldOf(lid)).name + ' · ' + D.level(lid).title) + '</div><div class="m3-row">' + (playable(lid) ? K.main(WORDS.start || 'Start', 'data-m3="play"') : '') + K.quiet('🌍 Worlds', 'data-m3="worlds"') + '</div></div>' + toolsHtml() + '</div>', 'placed'); say(T.placed); }, 1500); RC = null; return; }
@@ -334,7 +336,7 @@ function endRun() {
   const stars = st ? '<div class="m3-stars" aria-label="' + st + ' stars">' + [0, 1, 2].map((k) => '<i class="' + (k < st ? '' : 'off') + '" style="animation-delay:' + (0.3 + k * 0.4) + 's' + (sg ? ';background-image:url(' + (k < st ? sg : so) + ')' : '') + '">' + (sg ? '' : '⭐') + '</i>').join('') + '</div>' : '';
   const its = D.level(rc.lid).items, mt = its.filter((i) => LE.met(S.p, i)).length, newB = BADGES.filter((b) => badgesHave().indexOf(b.id) >= 0 && (rc.badges0 || []).indexOf(b.id) < 0); if (newB.length) LOG.push({ k: 'badge', ids: newB.map((b) => b.id) });
   setTimeout(() => {
-    screen('<div class="m3-scr m3-end"><div class="m3-card">' + '<h2 class="m3-h">' + E(fin.daily ? T.daily + ' done!' : fin.fix ? T.fix : T.end) + '</h2>' + stars +
+    screen('<div class="m3-scr m3-end"><div class="m3-card">' + '<h2 class="m3-h">' + E(fin.daily ? T.daily + ' done!' : fin.fix ? T.fix : st >= 2 ? '🏆 ' + T.mastered.replace('{l}', D.level(rc.lid).title) : T.end) + '</h2>' + (!fin.daily && !fin.fix && st < 2 ? '<p class="m3-line">' + E(T.almost.replace('{l}', D.level(rc.lid).title)) + '</p>' : '') + stars +
       (fin.fix ? '<p class="m3-line">🛠️ ' + (fin.fixed.length ? E(T.fixDone) + ' ' + fin.fixed.map((i) => he(D.items[i].kind === 'order' ? D.items[i].tiles[0] : D.items[i].he)).join(' ') + '!' : E(T.fixMore)) + '</p>' : '') +
       (!st && !fin.fix && !fin.daily ? '<p class="m3-line">' + E(mt < its.length ? 'You met ' + mt + ' of ' + its.length + ' here! ' + T.notYet : 'All ' + its.length + ' met! Come back tomorrow to make them strong.') + '</p>' : '') +
       '<div class="m3-row">' + (st ? K.pill('rank', starTxt(st)) : '') + K.pill('subj', fin.daily ? T.daily : D.level(rc.lid).title) + K.pill('rank', '✨ +' + rc.pts + ' light') + K.pill('prog', '✨ ' + S.p.lt + ' in all') + (rec ? K.pill('now', T.record) : '') + (rc.best >= 2 ? K.pill('subj', 'Best streak ' + rc.best) : '') + '</div>' +
@@ -354,13 +356,16 @@ function endRun() {
 function hudHtml() { return '<div id="hud"></div><div id="find" hidden></div><div id="tip" hidden></div><div id="praise"></div><div id="steer">' + K.tool('⬅️', 'Move left', 'data-m3="left"') + K.tool('➡️', 'Move right', 'data-m3="right"') + '</div>' + toolsHtml(true); }
 /* How to play: the first runs, before the first door (HoS 2026-12-02: "not so obvious what should be happening") */
 function howPlay(done) { if ((S.p.hp || 0) >= 3 || RC.place && S.howSeen) return done(); S.howSeen = true; S.p.hp = (S.p.hp || 0) + 1; save(); R.paused = true; S.howGo = done;
-  screen('<div class="m3-scr m3-veil"><div class="m3-card">' + K.pill('now', T.howH) + '<p class="m3-line m3-how">⬅️ ➡️ ' + E(T.how1) + '</p><p class="m3-line m3-how">👂 ' + E(T.how2) + '</p><p class="m3-line m3-how">🚪 ' + E(T.how3) + '</p><div class="m3-row">' + K.main(WORDS.start || 'Start', 'data-m3="howgo"') + '</div></div>' + toolsHtml() + '</div>', 'how');
-  [T.how1, T.how2, T.how3].forEach(say); }
+  screen('<div class="m3-scr m3-veil"><div class="m3-card">' + K.pill('now', T.howH) + '<p class="m3-line m3-how">⬅️ ➡️ ' + E(T.how1) + '</p><p class="m3-line m3-how">👂 ' + E(T.how2) + '</p><p class="m3-line m3-how">🚪 ' + E(T.how3) + '</p><p class="m3-line m3-how">⬆️ ⬇️ ' + E(T.how4) + '</p><div class="m3-row">' + K.main(WORDS.start || 'Start', 'data-m3="howgo"') + '</div></div>' + toolsHtml() + '</div>', 'how');
+  [T.how1, T.how2, T.how3, T.how4].forEach(say); }
 function hud() { const h = document.getElementById('hud'); if (!h || !RC) return; const lv = D.level(RC.lid), sk = Math.round(R.storm * 5), cm = RC.combo % 4;
-  h.innerHTML = '<div class="m3-hl">' + K.pill('subj', RC.place ? 'Finding your spot' : RC.daily ? '🔥 ' + T.daily : RC.fix ? '🛠️ ' + T.fix : lv.title) + (RC.phase && RC.phase !== 'Run' && !RC.daily ? K.pill('now', RC.phase) : '') + (RC.phase === T.boss ? K.pill('prog', 'Seals ' + RC.seals + ' of 7') : '') +
-    (R.ride ? K.pill('now', '🐪 Riding!') : !RC.focus && !RC.fix && !RC.place ? '<span class="tlk-pill tlk-prog" aria-label="Camel: ' + cm + ' of 4">🐪 ' + '●'.repeat(cm) + '<span style="opacity:.35">' + '●'.repeat(4 - cm) + '</span></span>' : '') + '</div>' +
-    '<div class="m3-hr">' + (RC.stormOn && RC.n > 0 ? '<span class="tlk-pill tlk-prog" aria-label="The storm: ' + sk + ' of 5">🌪️ ' + '●'.repeat(sk) + '<span style="opacity:.35">' + '●'.repeat(5 - sk) + '</span></span>' : '') +
-    (RC.place ? '' : RC.n >= RC.total ? K.pill('now', 'Bonus gate ' + (RC.n - RC.total + 1)) : K.pill('prog', (RC.n + 1) + ' of ' + Math.max(1, RC.total))) + '<span id="m3-light" class="tlk-pill tlk-rank">✨ ' + RC.pts + '</span></div>'; }
+  /* every piece says what it is (HoS 2026-12-02: "what's 5 of 12? ... those things aren't clear"): the road to the palace, the storm behind him, the camel ride, his light */
+  const tot = Math.max(1, RC.total), pct = Math.min(100, Math.round(100 * Math.min(RC.n, tot) / tot));
+  const trip = RC.place ? '' : '<span class="tlk-pill tlk-prog m3-trip" aria-label="Door ' + Math.min(RC.n + 1, tot) + ' of ' + tot + ' on the way to the palace"><span class="m3-tw">🚪 ' + (RC.n >= tot ? 'Bonus door' : 'Door ' + (RC.n + 1) + ' of ' + tot) + '</span><span class="m3-road"><i style="width:' + pct + '%"></i><b style="left:' + pct + '%">' + (R.ride ? '🐪' : '🏃') + '</b></span>🏰</span>';
+  const storm = RC.stormOn && RC.n > 0 ? '<span class="tlk-pill ' + (R.storm >= 0.6 ? 'tlk-now m3-alarm' : 'tlk-prog') + '" aria-label="The storm behind you: ' + sk + ' of 5">🌪️ ' + (R.storm >= 0.6 ? 'Storm close!' : 'Storm') + ' ' + '●'.repeat(sk) + '<span style="opacity:.35">' + '●'.repeat(5 - sk) + '</span></span>' : '';
+  const camel = R.ride ? K.pill('now', '🐪 Camel ride!') : !RC.focus && !RC.fix && !RC.place ? K.pill('prog', '🐪 ' + (4 - cm) + ' more right = camel ride') : '';
+  h.innerHTML = '<div class="m3-hl">' + K.pill('subj', RC.place ? 'Finding your spot' : RC.daily ? '🔥 ' + T.daily : RC.fix ? '🛠️ ' + T.fix : lv.title) + (RC.phase && RC.phase !== 'Run' && !RC.daily ? K.pill('now', RC.phase) : '') + (RC.phase === T.boss ? K.pill('prog', 'Seals ' + RC.seals + ' of 7') : '') + camel + '</div>' +
+    '<div class="m3-hr">' + trip + storm + '<span id="m3-light" class="tlk-pill tlk-rank" aria-label="Your light: ' + RC.pts + '">✨ ' + RC.pts + ' light</span></div>'; }
 function findShow(G) { const f = document.getElementById('find'); if (!f) return; const p = promptOf(G); f.innerHTML = '<small>' + E(G.kind === 'mean' ? 'What does it mean?' : G.kind === 'rule' ? 'Which group?' : G.kind === 'name' ? 'What does it say?' : G.kind === 'build' ? 'Build it' : 'Find the door') + '</small>' + (p.he ? '<b class="he" dir="rtl">' + E(p.he) + '</b>' : p.text === '🔊' ? '' : '<b>' + E(p.text) + '</b>') + (G.prompt && G.prompt.clip && AU.BUF[G.prompt.clip] ? K.tool('🔊', 'Hear it again', 'data-m3="hearit" data-clip="' + G.prompt.clip + '"') : ''); f.hidden = false; }   /* the sound: a button he taps to hear it again (HoS 2026-12-02) */
 function findHide() { const f = document.getElementById('find'); if (f) f.hidden = true; }
 function tip(t) { const el = document.getElementById('tip'); if (!el) return; if (!t) { el.hidden = true; return; } el.textContent = t; el.hidden = false; }
@@ -419,11 +424,16 @@ document.addEventListener('keydown', (e) => { AU.init(); AU.resume(); const k = 
   if (k === 'Escape') { e.preventDefault(); if (S.screen !== 'camp') post({ t: 'close' }); return; }
   if (S.screen !== 'run' || R.paused) return;
   if (k === 'ArrowLeft' || k === 'a' || k === 'A') { e.preventDefault(); steer(-1); } else if (k === 'ArrowRight' || k === 'd' || k === 'D') { e.preventDefault(); steer(1); }
-  else if (k === 'ArrowUp' || k === 'w' || k === 'W' || k === ' ') { e.preventDefault(); steer(0); } });
+  else if (k === 'ArrowUp' || k === 'w' || k === 'W' || k === ' ') { e.preventDefault(); if (R.wait) steer(0); else if (!e.repeat) pushSet(1.7); }
+  else if (k === 'ArrowDown' || k === 's' || k === 'S') { e.preventDefault(); if (!e.repeat) pushSet(0.5); } });
+/* faster and slower (HoS 2026-12-02: "the back and forth on the keypad can make someone go faster ... not to jump. Maybe the space bar"): held keys; a swipe up or down lasts 3 seconds */
+let pushT = 0;
+function pushSet(v, ms) { clearTimeout(pushT); if (R.push === v && !ms) return; R.push = v; if (v !== 1) pop(v > 1 ? '⏩ ' + T.fastOn : '🐢 ' + T.slowOn); if (ms) pushT = setTimeout(() => { R.push = 1; }, ms); }
+document.addEventListener('keyup', (e) => { const k = e.key; if (['ArrowUp', 'w', 'W', ' ', 'ArrowDown', 's', 'S'].indexOf(k) >= 0) { clearTimeout(pushT); R.push = 1; } });
 let P0 = null;
 STAGE.addEventListener('pointerdown', (e) => { AU.init(); AU.resume(); S.touch = e.pointerType === 'touch'; P0 = { x: e.clientX, y: e.clientY, t: Date.now() }; });
 STAGE.addEventListener('pointerup', (e) => { if (!P0 || S.screen !== 'run' || R.paused) { P0 = null; return; } const dx = e.clientX - P0.x, dy = e.clientY - P0.y, dt = Date.now() - P0.t; P0 = null;
-  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) return steer(dx > 0 ? 1 : -1); if (dy < -40) return steer(0);
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) return steer(dx > 0 ? 1 : -1); if (dy < -40) return R.wait ? steer(0) : pushSet(1.7, 3000); if (dy > 40) return pushSet(0.5, 3000);
   if (dt < 500 && Math.abs(dx) < 15 && Math.abs(dy) < 15) { const third = e.clientX < innerWidth / 3 ? -1 : e.clientX > innerWidth * 2 / 3 ? 1 : 0; steer(third); } });
 
 /* ---------------- HIS CAMP (design doc section 5): between runs he spends the light he earned on his own camp ----------------
@@ -504,6 +514,7 @@ function frame(now) {
     if (!TEST.fixed) { if (V.fps < 45) { if (++lowT > 1) { lowT = 0; if (V.scale > 0.8) { V.scale = Math.max(0.75, V.scale - 0.15); resize(); } else if (V.q > 0) setQuality(V.q - 1); } } else lowT = 0;
       if (V.fps > 58 && V.q < 2) { if (++highT > 6) { highT = 0; setQuality(V.q + 1); } } else highT = 0; } }
   if (R.slowT > 0) { R.slowT -= rdt; R.timeScale = lerp(R.timeScale, 0.3, 1 - Math.exp(-rdt * 10)); } else R.timeScale = lerp(R.timeScale, 1, 1 - Math.exp(-rdt * 4));
+  if (RC && R.on && RC.stormOn && R.mode === 'run') { if (R.storm >= 0.6 && !RC.sw) { RC.sw = 1; banner('😱 ' + T.stormClose, 1); say(T.stormClose); AU.rumble(); hud(); } else if (R.storm < 0.4 && RC.sw) { RC.sw = 0; pop('😅 ' + T.stormBack); hud(); } }   /* the storm: oh no, and phew */
   const dt = rdt * R.timeScale, n = TEST.steps;
   for (let k = 0; k < n; k++) { autopilot(); update(dt); runTick(dt); }
   draw(dt * n, rdt * n); composer.render(rdt);

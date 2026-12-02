@@ -47,6 +47,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#F2B978;font-family:sy
 #hud{position:fixed;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:10px 12px;box-sizing:border-box}
 #hud .m3-hl,#hud .m3-hr{display:flex;gap:6px;flex-wrap:wrap;align-items:center}#hud .m3-hr{justify-content:flex-end}
 #hud .tlk-pill{font-size:16px}
+.m3-trip{display:inline-flex;align-items:center;gap:6px}.m3-tw{white-space:nowrap}.m3-road{position:relative;display:inline-block;width:110px;height:8px;border-radius:9px;background:rgba(0,0,0,.15);margin:0 4px}.m3-road i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:#f59e0b}.m3-road b{position:absolute;top:50%;transform:translate(-50%,-55%);font-size:18px;font-weight:400}
+.m3-alarm{animation:m3alarm .6s ease-in-out infinite alternate}@keyframes m3alarm{to{transform:scale(1.08)}}@media (max-width:600px){.m3-road{width:60px}.m3-tw{display:none}}
 #find{position:fixed;left:50%;top:54px;transform:translateX(-50%);background:rgba(255,248,230,.92);border-radius:22px;padding:6px 26px 8px;text-align:center;box-shadow:0 4px 0 rgba(160,90,20,.35);min-width:150px}
 #find small{display:block;font-weight:900;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#92400E}
 #find b{display:block;font-size:clamp(30px,4.5vw,46px);line-height:1.15;color:#3B1F0A}#find b.he{font-size:clamp(40px,6vw,62px)}

@@ -125,30 +125,42 @@ function gateGroup(n, z) {
 function palaceGroup(z) {
   const g = new THREE.Group(), y0 = groundY(0, z, 0) + dropAt(z); g.position.set(0, y0, z); keep(g);
   const stone = T.palStone || (T.palStone = new THREE.MeshStandardMaterial({ color: 0xf3dcb0, roughness: 0.85 })), pale = T.palPale || (T.palPale = new THREE.MeshStandardMaterial({ color: 0xfaecd0, roughness: 0.7 })),
-    tile = T.palTile || (T.palTile = new THREE.MeshStandardMaterial({ color: 0x2f9fb0, roughness: 0.4, emissive: 0x06303a })), gold = T.goldMat;
+    tile = T.palTile || (T.palTile = new THREE.MeshStandardMaterial({ color: 0x2f9fb0, roughness: 0.4, emissive: 0x06303a })), gold = T.goldMat,
+    inner = T.palIn || (T.palIn = new THREE.MeshStandardMaterial({ color: 0xf6d9a0, roughness: 0.8, emissive: 0x4a2a08, side: THREE.DoubleSide })), rug = T.palRug || (T.palRug = new THREE.MeshStandardMaterial({ color: 0xa8202a, roughness: 0.9, emissive: 0x2a0406 }));
   const box = (w, h, d, x, y, zz, m) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m || stone); b.position.set(x, y, zz); b.castShadow = b.receiveShadow = true; g.add(b); return b; };
   const crenel = (w, x, y, zz, d) => { const n = Math.max(2, Math.round(w / 1.2)); for (let k = 0; k < n; k++) box(0.6, 0.6, d || 0.9, x - w / 2 + (k + 0.5) * w / n, y + 0.3, zz); };
-  /* the outer wall and its open gateway (the last wall: no door to pick, it stands open) */
+  /* the outer wall and its open gateway (the last wall: it stands open for him) */
   const gz = 8;
   [-1, 1].forEach((sd) => { box(9, 4.2, 1.2, sd * 7.3, 2.1, gz); box(9, 0.35, 1.3, sd * 7.3, 3.4, gz + 0.02, tile); crenel(9, sd * 7.3, 4.2, gz);
-    box(1.5, 6.2, 1.6, sd * 3.1, 3.1, gz); const cap = new THREE.Mesh(new THREE.SphereGeometry(0.55, 14, 10), gold); cap.position.set(sd * 3.1, 6.55, gz); g.add(cap); });
-  box(7.7, 1.0, 1.5, 0, 5.7, gz); box(7.7, 0.3, 1.6, 0, 5.1, gz + 0.02, tile);
+    box(1.5, 7.2, 1.6, sd * 3.1, 3.6, gz); const cap = new THREE.Mesh(new THREE.SphereGeometry(0.55, 14, 10), gold); cap.position.set(sd * 3.1, 7.55, gz); g.add(cap); });
+  box(7.7, 1.0, 1.5, 0, 6.7, gz); box(7.7, 0.3, 1.6, 0, 6.1, gz + 0.02, tile);
   /* the courtyard: pale stone floor, two long pools, low side walls */
-  const fl = new THREE.Mesh(new THREE.PlaneGeometry(20, 22).rotateX(-Math.PI / 2), pale); fl.position.set(0, 0.04, -3); fl.receiveShadow = true; g.add(fl);
-  [-1, 1].forEach((sd) => { const pool = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 13).rotateX(-Math.PI / 2), T.waterMat); pool.position.set(sd * 5.4, 0.09, -2); g.add(pool);
-    box(3.0, 0.25, 13.4, sd * 5.4, 0.1, -2, tile); box(0.8, 2.6, 22, sd * 10.2, 1.3, -3); crenel(22, sd * 10.2, 2.6, -3, 0.9); });
-  /* the palace: two stories, a band of blue tile, a porch of eight columns with gold tops */
-  const pz = -13.5; box(19, 7.5, 5, 0, 3.75, pz - 1.5); box(19.4, 0.5, 5.4, 0, 7.6, pz - 1.5, tile); crenel(19, 0, 7.85, pz + 0.7, 0.8);
-  box(9, 3.2, 4, 0, 9.4, pz - 2); box(9.3, 0.4, 4.3, 0, 11.1, pz - 2, tile); crenel(9, 0, 11.3, pz - 0.2, 0.7);
-  for (let k = 0; k < 8; k++) { const x = -8.05 + k * 2.3, c = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.38, 5.4, 12), pale); c.position.set(x, 2.7, pz + 1.6); c.castShadow = true; g.add(c);
-    const t = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.4, 0.95), gold); t.position.set(x, 5.55, pz + 1.6); g.add(t); }
-  box(19, 0.9, 1.4, 0, 6.2, pz + 1.6); box(19.2, 0.25, 1.5, 0, 5.75, pz + 1.62, tile);
-  const door = box(3.2, 4.2, 0.2, 0, 2.1, pz + 1.0, T.darkWood); door.material = T.darkWood; const dg = box(3.5, 0.3, 0.3, 0, 4.3, pz + 1.05, gold);
-  /* corner towers */
-  [-1, 1].forEach((sd) => { box(3.2, 11, 3.2, sd * 11.2, 5.5, pz - 1.5); box(3.5, 0.5, 3.5, sd * 11.2, 9.2, pz - 1.5, tile); crenel(3.2, sd * 11.2, 11, pz + 0.1, 0.6); crenel(3.2, sd * 11.2, 11, pz - 3.1, 0.6);
-    [0, 1, 2].forEach((k) => box(0.7, 1.1, 0.15, sd * 11.2, 3 + k * 2.6, pz + 0.12, T.darkWood)); });
-  /* the warm light in the courtyard */
-  const sb = glowSprite(new THREE.Color(2.2, 1.6, 0.8), 6); sb.position.set(0, 3.2, -2); g.add(sb);
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(20, 22).rotateX(-Math.PI / 2), pale); fl.position.set(0, 0.04, -2); fl.receiveShadow = true; g.add(fl);
+  [-1, 1].forEach((sd) => { const pool = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 13).rotateX(-Math.PI / 2), T.waterMat); pool.position.set(sd * 5.4, 0.09, -1); g.add(pool);
+    box(3.0, 0.25, 13.4, sd * 5.4, 0.1, -1, tile); box(0.8, 2.6, 22, sd * 10.2, 1.3, -2); crenel(22, sd * 10.2, 2.6, -2, 0.9); });
+  /* the palace: its front with a tall open doorway, a porch of columns with gold tops, two stories, corner towers */
+  const fz = -12.5, back = -26, H1 = 8, DW = 4.6, DH = 6.2;
+  [-1, 1].forEach((sd) => { box((19 - DW) / 2, H1, 0.8, sd * (DW / 2 + (19 - DW) / 4), H1 / 2, fz); });
+  box(DW, H1 - DH, 0.8, 0, DH + (H1 - DH) / 2, fz); box(DW + 0.6, 0.35, 1.0, 0, DH + 0.15, fz + 0.05, gold);
+  box(19.4, 0.5, 1.2, 0, H1 + 0.1, fz, tile); crenel(19, 0, H1 + 0.35, fz, 0.8);
+  [-1, 1].forEach((sd) => { box(0.8, H1, fz - back, sd * 9.5, H1 / 2, (fz + back) / 2); });
+  box(19, H1, 0.8, 0, H1 / 2, back); box(19, 0.5, fz - back, 0, H1 + 0.2, (fz + back) / 2);
+  box(9, 3.2, 6, 0, H1 + 2.05, (fz + back) / 2); box(9.3, 0.4, 6.3, 0, H1 + 3.7, (fz + back) / 2, tile); crenel(9, 0, H1 + 3.9, (fz + back) / 2 + 3, 0.7);
+  [0, 1, 2, 5, 6, 7].forEach((k) => { const x = -8.05 + k * 2.3, c = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.38, 6.4, 12), pale); c.position.set(x, 3.2, fz + 2.2); c.castShadow = true; g.add(c);
+    const t = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.4, 0.95), gold); t.position.set(x, 6.55, fz + 2.2); g.add(t); });
+  [-1, 1].forEach((sd) => { box(7.4, 0.9, 1.4, sd * 5.8, 7.2, fz + 2.2); box(7.6, 0.25, 1.5, sd * 5.8, 6.75, fz + 2.22, tile); });
+  [-1, 1].forEach((sd) => { box(3.2, 12, 3.2, sd * 11.2, 6, fz - 1.5); box(3.5, 0.5, 3.5, sd * 11.2, 10.2, fz - 1.5, tile); crenel(3.2, sd * 11.2, 12, fz + 0.1, 0.6); crenel(3.2, sd * 11.2, 12, fz - 3.1, 0.6);
+    [0, 1, 2].forEach((k) => box(0.7, 1.1, 0.15, sd * 11.2, 3 + k * 2.8, fz + 0.12, T.darkWood)); });
+  /* THE TREASURE ROOM inside: warm walls, a red carpet from the door, a band of blue tile and gold, lamps along the walls, a raised step for the chest */
+  const ifl = new THREE.Mesh(new THREE.PlaneGeometry(18.2, fz - back).rotateX(-Math.PI / 2), inner); ifl.position.set(0, 0.06, (fz + back) / 2); ifl.receiveShadow = true; g.add(ifl);
+  const cr = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 26).rotateX(-Math.PI / 2), rug); cr.position.set(0, 0.08, fz + 2); g.add(cr);
+  [-1, 1].forEach((sd) => { const w = new THREE.Mesh(new THREE.PlaneGeometry(fz - back, H1), inner); w.rotation.y = -sd * Math.PI / 2; w.position.set(sd * 9.05, H1 / 2, (fz + back) / 2); g.add(w);
+    box(0.12, 0.5, fz - back, sd * 9.0, 3.2, (fz + back) / 2, tile); box(0.12, 0.18, fz - back, sd * 9.0, 3.55, (fz + back) / 2, gold);
+    for (let k = 0; k < 4; k++) { const lz = fz - 2 - k * 3.2, l = glowSprite(new THREE.Color(2.4, 1.6, 0.7), 2.2); l.position.set(sd * 8.3, 4.6, lz); g.add(l); const hold = box(0.5, 0.6, 0.5, sd * 8.75, 4.2, lz, gold); hold.castShadow = false; } });
+  const bw = new THREE.Mesh(new THREE.PlaneGeometry(18.2, H1), inner); bw.position.set(0, H1 / 2, back + 0.45); g.add(bw); box(18.2, 0.5, 0.12, 0, 3.2, back + 0.5, tile); box(18.2, 0.18, 0.12, 0, 3.55, back + 0.5, gold);
+  const ceil = new THREE.Mesh(new THREE.PlaneGeometry(18.2, fz - back).rotateX(Math.PI / 2), inner); ceil.position.set(0, H1 - 0.05, (fz + back) / 2); g.add(ceil);
+  box(5, 0.45, 3.6, 0, 0.22, back + 5.5, tile); box(5.2, 0.12, 3.8, 0, 0.5, back + 5.5, gold);
+  g.chestZ = z + back + 5.5; g.roomZ = z + fz; g.y0 = y0;
   return g;
 }
 function chestBig(x, y, z) {
@@ -181,7 +193,7 @@ export function finaleStart(kind, o, done) {
     F.jars = [0, 1, 2].map((k) => { const j = new THREE.Mesh(jg, jm), x = -1.7 - k * 0.95; j.position.set(x, groundY(x, z, 0), z - 0.4 - k * 0.5); j.castShadow = true; keep(j);
       const wv = new THREE.Mesh(new THREE.CircleGeometry(0.2, 14).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.7, 1.4, 1.9) })); wv.add(glowSprite(new THREE.Color(0.4, 0.9, 1.4), 0.9)); wv.position.set(0, 0.1, 0); wv.visible = false; j.add(wv); return { j, wv, lvl: 0 }; });
     F.spring = new THREE.Vector3(-8.0, groundY(-8, z, 0) + 2.4, z - 2.4); F.stopZ = z + 1.4; }
-  else if (kind === 'palace') { R.ride = false; const cz = z - 3; F.g = palaceGroup(cz); buildOasis(cz, o.D); F.chest = chestBig(0, groundY(0, cz - 3, 0) + dropAt(cz - 3) + 0.2, cz - 3); F.stopZ = cz - 0.2;
+  else if (kind === 'palace') { R.ride = !!o.ride; const cz = z - 3; F.g = palaceGroup(cz); buildOasis(cz, o.D); F.chest = chestBig(0, F.g.y0 + 0.56, F.g.chestZ); F.stopZ = F.g.chestZ + 3.4;
     F.lets = (o.letters || []).slice(0, 12).map((h) => { const sp = letterSprite(h); sp.visible = false; keep(sp); return sp; }); }
   else if (kind === 'camp') { buildCamp(z - 6, o.D); R.friends.forEach((f) => { f.m.visible = false; }); const crowd = []; const zs = glowSprite(new THREE.Color(1.6, 1.2, 0.7), 9); zs.position.set(0, groundY(0, z, 0) + 2, z - 2.5); keep(zs);
     const zc = joined('dash-zeidy'); if (zc) { const t = tex(zc); t.repeat.set(0.25, 1); t.offset.x = 0.75; const m = new THREE.Mesh(T.planeGeo, new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.35, side: THREE.DoubleSide })); m.scale.set(2.3, 2.3, 1); m.position.set(0, groundY(0, z - 2, 0) - 0.05, z - 2); keep(m); crowd.push({ m, ph: 0, h: 2.3 }); }
@@ -189,7 +201,7 @@ export function finaleStart(kind, o, done) {
     F.crowd = crowd; F.stopZ = z + 2.4; }
 }
 function finMove(dt) {
-  const F = M.fin; P.x = lerp(P.x, 0, 1 - Math.exp(-dt * 6)); P.lean = 0;
+  const F = M.fin; if (F.kind === 'palace' && P.z < F.g.roomZ + 4) { doorLight.position.set(0, F.g.y0 + 4.5, P.z - 4); doorLight.intensity = 30 * smooth(F.g.roomZ + 4, F.g.roomZ - 2, P.z); } P.x = lerp(P.x, 0, 1 - Math.exp(-dt * 6)); P.lean = 0;
   if (F.ph === 'run') { const left = P.z - F.stopZ; P.speed = lerp(P.speed, Math.max(2.5, Math.min(R.base, left * 1.4)), 1 - Math.exp(-dt * 3)); P.z -= P.speed * dt; P.dist += P.speed * dt; if (P.z <= F.stopZ) { P.z = F.stopZ; P.speed = 0; F.ph = 'act'; F.t = 0; finAct(F); } }
   else { P.speed = 0; }
   P.y = groundY(P.x, P.z, R.t);
@@ -229,6 +241,7 @@ function finTick(dt) {
     if (t > 6.0 && F.ph === 'act') { F.ph = 'done'; R.finPose = ''; finish(F); }
   }
   else if (F.kind === 'palace') {
+    doorLight.position.set(0, F.g.y0 + 4.5, F.g.chestZ + 3); doorLight.intensity = 30; if (R.ride) R.ride = false;
     const C = F.chest, open = smooth(0.5, 1.4, t); C.hinge.rotation.x = -open * 1.9; C.glow.scale.setScalar(0.1 + open * 5 + Math.sin(t * 6) * 0.3 * open);
     const top = C.position.clone().add(new THREE.Vector3(0, 1.3, 0)), n = F.lets.length, gap = n > 8 ? 0.28 : 0.42;
     F.lets.forEach((sp, k) => { const t0 = 1.3 + k * gap, u = (t - t0) / 1.1; if (u < 0) return; if (u >= 1) { if (sp.visible) { sp.visible = false; goldBurst(top, 0.35); AU.chime(); } return; }
@@ -248,10 +261,11 @@ function finTick(dt) {
 function finish(F) { const d = F.done; F.done = null; R.fin = null; if (F.kind !== 'camp' && F.kind !== 'palace') M.fin = null; if (d) d(); }
 /* the finale's camera: true when it sets want/look (a side view of him and his friend, the lantern, the jars or the crowd) */
 export function finCam(want, look, base) {
-  const F = M.fin; if (!F || F.ph === 'run') return false;
+  const F = M.fin; if (F && F.kind === 'palace' && F.ph === 'run') { const inR = smooth(F.g.roomZ + 6, F.g.roomZ - 1, P.z); want.set(P.x * 0.5, base + lerp(4.4, 3.4, inR), P.z + lerp(7.0, 5.0, inR)); look.set(0, base + lerp(2.2, 1.8, inR), P.z - 9); return true; }
+  if (!F || F.ph === 'run') return false;
   if (F.kind === 'gate' && F.t < 2.4) { want.set(1.6, base + 2.4, P.z + 6.2); look.set(0, base + 2.6, F.z); return true; }
   if (F.kind === 'camp') { want.set(P.x + 1.6, base + 2.5, P.z + 5.2); look.set(0, base + 1.5, P.z - 4); return true; }
-  if (F.kind === 'palace') { const k = smooth(0, 2.5, F.t); want.set(lerp(2.2, 3.2, k), base + lerp(3.2, 4.6, k), P.z + lerp(5.5, 6.8, k)); look.set(0, base + 1.6, P.z - 5); return true; }
+  if (F.kind === 'palace') { const k = smooth(0, 2.5, F.t); want.set(lerp(1.2, 2.6, k), base + lerp(3.4, 3.9, k), P.z + lerp(5.0, 5.6, k)); look.set(0, base + 1.4, P.z - 3.4); return true; }
   if (F.kind === 'gate') { want.set(P.x + 0.7, base + 1.9, P.z - 7.2); look.set(P.x + 0.6, base + 1.3, P.z - 0.8); return true; }
   if (F.kind === 'water') { want.set(P.x + 3.0, base + 3.6, P.z - 4.4); look.set(P.x - 1.8, base + 0.7, P.z - 0.8); return true; }
   want.set(P.x + 3.6, base + 2.3, P.z - 4.8); look.set(P.x - 1.2, base + 1.2, P.z - 0.4); return true;

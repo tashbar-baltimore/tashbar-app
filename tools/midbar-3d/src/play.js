@@ -190,7 +190,7 @@ function clearList(list) { list.forEach((o) => { const m = o.s || o.grp || o.g; 
 export function begin(o) {
   R.walls.forEach(dropWall); R.walls = []; clearList(R.orbs); clearList(R.rocks); clearList(R.chests); partsClear();
   Object.assign(P, { x: 0, z: 0, y: 0, vy: 0, lane: 1, speed: 0, lean: 0, fall: 0, fallWall: null, knock: 0, land: 0, takeoff: 0, air: false, lock: -1, stumble: 0, dist: 0 });
-  Object.assign(R, { on: true, storm: 0, gold: 0, shake: 0, swoop: 0, slowT: 0, timeScale: 1, ride: false, streak: 0, boost: 0, help: 1, paused: false, wait: false, go: false, camp: null, ended: false, endT: 0, t: 0, dip: 0, mode: 'run', dark: 0 }, o || {});
+  Object.assign(R, { on: true, storm: 0, gold: 0, shake: 0, swoop: 0, slowT: 0, timeScale: 1, ride: false, streak: 0, boost: 0, help: 1, push: 1, paused: false, wait: false, go: false, camp: null, ended: false, endT: 0, t: 0, dip: 0, mode: 'run', dark: 0 }, o || {});
   camPos.set(0, 3.5, 7.6); roomT = null; momentsReset();
 }
 export function titleMode() { momentsReset(); R.walls.forEach(dropWall); R.walls = []; clearList(R.orbs); clearList(R.rocks); clearList(R.chests); R.on = false; R.mode = 'title'; P.x = 0; P.z = 0; P.lane = 1; P.speed = 0; P.y = 0; R.ride = false; R.storm = 0; R.ended = false; camPos.set(1.6, 2.6, 6.5); }
@@ -210,7 +210,7 @@ export function update(dt) {
     /* Calm run: he walks, and stops before each wall until he presses Go */
     if (R.focus && w && !w.cleared && dist < 12 && dist > 4 && !R.go && !w.goDone) { if (!R.wait) { R.wait = true; if (H0.wait) H0.wait(); } } else if (R.wait && (!w || dist <= 4)) R.wait = false;
     if (w && R.go && dist <= 4) { w.goDone = 1; R.go = false; }
-    let want = (P.fall > 0 && !P.fallKind) || R.ended || R.wait ? 0 : (R.focus ? Math.min(6.2, R.base) : R.base + Math.min(3.5, R.streak * 0.45) * R.base / 13.5) * (R.ride ? 1.25 : 1) * (1 + R.boost) * (R.help || 1);
+    let want = (P.fall > 0 && !P.fallKind) || R.ended || R.wait ? 0 : (R.focus ? Math.min(6.2, R.base) : R.base + Math.min(3.5, R.streak * 0.45) * R.base / 13.5) * (R.ride ? 1.25 : 1) * (1 + R.boost) * (R.help || 1) * (R.push || 1);
     P.speed = lerp(P.speed, want, 1 - Math.exp(-dt * (P.speed < want ? 1.2 : 6)));
     if (P.knock > 0) { P.z += P.knock * dt; P.knock = Math.max(0, P.knock - dt * 14); }
     if (P.fallKind) P.speed = 0;
@@ -326,7 +326,8 @@ export function draw(dt, rdt) {
   const riding = R.ride && BT.camel && BT.ride; camel.visible = rider.visible = !!riding;
   if (riding) { const ch = BT.camelH, H2 = 2.7, cf = Math.floor(P.dist / 0.9) % 6; frameOf(BT.camel, cf); camel.scale.set(H2 * ch[1] / ch[2] * ch[0] / ch[1], H2 * ch[1] / ch[2], 1); camel.position.set(P.x, P.y + (reduce ? 0 : Math.abs(Math.sin(t * 9)) * 0.06), P.z);
     camel.rotation.set(0, Math.atan2(camera.position.x - P.x, camera.position.z - P.z) * 0.6, 0);
-    const rh = BT.rideH, H3 = 1.55; frameOf(BT.ride, R.streak % 4 === 0 && R.rideCheer > 0 ? 1 : 0); rider.scale.set(H3 * rh[0] / rh[2], H3 * rh[1] / rh[2], 1); rider.position.set(P.x, camel.position.y + H2 * 0.6, P.z + 0.05); rider.rotation.copy(camel.rotation); }
+    const rh = BT.rideH, H3 = 1.55; frameOf(BT.ride, R.streak % 4 === 0 && R.rideCheer > 0 ? 1 : 0); rider.scale.set(H3 * rh[0] / rh[2], H3 * rh[1] / rh[2], 1); rider.position.set(P.x, camel.position.y + H2 * 0.6, P.z + 0.05); rider.rotation.copy(camel.rotation);
+    const fw = curWall(), fd = fw ? P.z - (fw.z + WT / 2) : 1e9, op = 1 - 0.5 * smooth(18, 7, fd); [camel, rider].forEach((m) => { if (m.material) { m.material.transparent = true; m.material.opacity = op; } }); }
   lookTick(dt, t, riding, 2.7);
   if (R.rideCheer > 0) R.rideCheer -= dt;
   boyShadow.position.set(P.x, groundY(P.x, P.z, t) + 0.03, P.z); const ss = Math.max(0.3, 1.0 - (P.y - groundY(P.x, P.z, t)) * 0.25) * (riding ? 1.6 : 1); boyShadow.scale.set(1.1 * ss, 1, 0.6 * ss * (riding ? 1.5 : 1));
@@ -338,11 +339,11 @@ export function draw(dt, rdt) {
   R.rocks.forEach((r) => { r.grp.position.y = groundY(r.x, r.z, t); });
   /* the camera: behind and above; leans into lane changes; swoops low on a streak; ducks through a doorway */
   const swoopWant = R.on && R.streak >= 3 && !reduce ? 1 : 0; R.swoop = lerp(R.swoop, swoopWant, 1 - Math.exp(-rdt * 1.6));
-  const port = camera.aspect < 0.9; let want;
+  const port = camera.aspect < 0.9; let want; const nw = R.on ? curWall() : null, nd = nw ? P.z - (nw.z + WT / 2) : 1e9, lift = smooth(36, 10, nd) * (riding ? 1 : 0.3);   /* near the doors: the camera rises so his head (or the camel) never hides the letters (HoS 2026-12-02) */
   if (R.mode === 'end') { const k = smooth(0, 3, R.endT); want = tmp.set(P.x + lerp(0, 2.2, k), lerp(3.4, 1.9, k) + P.y, P.z + lerp(7.5, 5.4, k)); camLook.set(P.x - k * 0.4, lerp(1.3, 1.6, k) + P.y, P.z - 10); }
   else if (R.mode === 'title') { const a = reduce ? 0.4 : 0.4 + Math.sin(t * 0.15) * 0.35; want = tmp.set(P.x + Math.sin(a) * 4.6, 1.15 + (port ? 0.5 : 0), P.z + Math.cos(a) * 4.6); camLook.set(P.x - 0.3, port ? -1.3 : -0.55, P.z - 2); }
   else { const base = dropAt(P.z), ry = Math.max(-6, P.y - base), slope = onSlope() ? 1 : 0; R.leapCam = lerp(R.leapCam || 0, P.air && R.leapCam > 0.05 && !reduce ? 1 : 0, 1 - Math.exp(-rdt * (P.air ? 3 : 1.5)));
-    want = tmp.set(P.x * 0.82 + P.lean * -0.25 + R.leapCam * 4.2, lerp(3.5, 1.85, R.swoop) + (riding ? 1.3 : 0) + (P.y - groundY(P.x, P.z, t)) * 0.25 * (1 - R.leapCam) + base + ry * 0.6 + (port ? 0.9 : 0) + slope * 1.6 + R.leapCam * 0.4, P.z + lerp(7.6, 5.6, R.swoop) + (riding ? 1.5 : 0) + (port ? -2.6 : 0) + (COLLAPSE.on ? 2.4 : 0) + slope * 1.4 - R.leapCam * 3.5); if (COLLAPSE.on) want.y += 0.8;
+    want = tmp.set(P.x * 0.82 + P.lean * -0.25 + R.leapCam * 4.2, lerp(3.5, 1.85, R.swoop) + (riding ? 1.3 : 0) + (P.y - groundY(P.x, P.z, t)) * 0.25 * (1 - R.leapCam) + base + ry * 0.6 + (port ? 0.9 : 0) + slope * 1.6 + R.leapCam * 0.4, P.z + lerp(7.6, 5.6, R.swoop) + (riding ? 1.5 : 0) + (port ? -2.6 : 0) + (COLLAPSE.on ? 2.4 : 0) + slope * 1.4 - R.leapCam * 3.5); if (COLLAPSE.on) want.y += 0.8; want.y += lift * 2.4; want.z += lift * 1.2;
     camLook.set(P.x * 0.9 - R.leapCam * 0.6, lerp(1.25, 1.55, R.swoop) + base + ry * 0.8 + (riding ? 1 : 0) + (port ? -0.7 : 0) - slope * 2.2, P.z - (port ? 7 : 10));
     if (R.look > 0 && !reduce) { const k = smooth(0, 0.5, R.look); want.set(lerp(want.x, P.x + 3.4, k), lerp(want.y, base + 7.5, k), lerp(want.z, P.z + 33, k)); camLook.set(lerp(camLook.x, P.x, k), lerp(camLook.y, base + 1.2, k), lerp(camLook.z, P.z - 3, k)); }
     if (P.fallKind === 'splash') { want.set(P.x * 0.6, base + 5.2, P.z + 7.5); camLook.set(P.x, Math.max(P.y, base - 9) + 0.8, P.z - 3); }
