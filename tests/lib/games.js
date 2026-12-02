@@ -13,6 +13,29 @@
 const R = require('path').join(__dirname, '..', '..', 'server') + '/';
 const { createRuntime } = require(R + 'runtime.js'), vm = require('vm');
 
+/* the page's own help text, run in node: every "a + b = c" (and +, −, ×, half of, double) in a How to do it box or a picture of why must be
+   true for EVERY item of its level, and the steps must end on the right answer */
+function tipsTrue() {
+  const fs = require('fs'), path = require('path'), out = [];
+  const src = fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'GameSkyUI.html'), 'utf8');
+  const block = src.slice(src.indexOf('  var OPW ='), src.indexOf('  function example('));
+  const ctx = {}; vm.createContext(ctx); vm.runInContext(block + '\nthis.TIPS = TIPS; this.why = why; this.calc = calc;', ctx);
+  const store = { books: {}, props: {} }, rt = createRuntime({ store });
+  const L = JSON.parse(vm.runInContext('JSON.stringify(GC_GAMES.sky.levels.map(function (l) { return { id: l.id, op: l.op, items: l.items() }; }))', rt.ctx));
+  const re = /(\d+)\s*([+−×÷])\s*(\d+)\s*=\s*(\d+)/g, ops = { '+': (a, b) => a + b, '−': (a, b) => a - b, '×': (a, b) => a * b, '÷': (a, b) => a / b };
+  const noEnd = { A1: 1, S1: 1, M1: 1, D1: 1, D2: 1, A3: 1 };
+  L.forEach(lv => lv.items.forEach(d => {
+    const want = vm.runInContext('calc(' + JSON.stringify(lv.op) + ',' + d[0] + ',' + d[1] + ')', ctx);
+    const tip = (ctx.TIPS[lv.id] || ctx.TIPS.A6)(d[0], d[1]).join(' '), pic = ctx.why({ lv: lv.id, d: d, op: lv.op }).replace(/<[^>]+>/g, ' ');
+    [tip, pic].forEach(t => { let m; re.lastIndex = 0; while ((m = re.exec(t))) { if (ops[m[2]](+m[1], +m[3]) !== +m[4]) out.push('untrue help for ' + lv.id + ' ' + JSON.stringify(d) + ': "' + m[0] + '"'); }
+      t.replace(/[Hh]alf of (\d+) is (\d+)/g, (x, a, b) => { if (+a / 2 !== +b) out.push('untrue help for ' + lv.id + ' ' + JSON.stringify(d) + ': "' + x + '"'); });
+      t.replace(/Double (\d+): (\d+)/g, (x, a, b) => { if (+a * 2 !== +b) out.push('untrue help for ' + lv.id + ' ' + JSON.stringify(d) + ': "' + x + '"'); });
+      if (/\b1 rows\b/.test(t)) out.push('"1 rows" in the help for ' + lv.id); });
+    const nums = tip.match(/\d+/g) || []; if (!noEnd[lv.id] && +nums[nums.length - 1] !== want) out.push('the help for ' + lv.id + ' ' + JSON.stringify(d) + ' does not end on the answer ' + want + ': "' + tip + '"');
+  }));
+  return out.slice(0, 8).map(m => 'games (help text): ' + m);
+}
+
 function server() {
   const fails = [], oks = [], f = m => fails.push('games (server): ' + m), BOOK = 'SELFTEST_GC1';
   const store = { books: {}, props: { SCHOOL_STAGING_DATABASE_ID: BOOK } };
@@ -40,7 +63,7 @@ function server() {
   /* 1. every item has one right answer, and only items of a level are accepted */
   const check = ev(`(function(){ var G = GC_GAMES.sky, bad = [], n = 0;
     G.levels.forEach(function (lv) { lv.items().forEach(function (d) { n++; var a = gcRight_(G, lv.id, d), op = lv.op, x = d[0], y = d[1];
-      var want = op === '+' ? x + y : op === '-' ? x - y : op === '×' ? x * y : x / y;
+      var want = op === '+' ? x + y : op === '+?' ? y - x : op === '-' ? x - y : op === '×' ? x * y : x / y;
       if (a !== String(want) || !(Number(a) >= 0) || Math.floor(Number(a)) !== Number(a)) bad.push(lv.id + ' ' + JSON.stringify(d) + ' -> ' + a); }); });
     return { n: n, bad: bad.slice(0, 5), foreign: gcRight_(G, 'M7', [6, 8]), none: gcRight_(G, 'ZZ', [1, 1]) }; })()`);
   if (check.bad.length) f('wrong or non-whole answers: ' + check.bad.join('; '));
@@ -53,54 +76,78 @@ function server() {
   if (!m0 || !m0.ok || m0.cur !== 'A1' || m0.placed || m0.levels.length !== 20 || m0.target !== 3000) f('a new Grade 4 boy: cur A1, not placed, 20 bridges, 3 s target (got ' + JSON.stringify(m0 && { cur: m0.cur, placed: m0.placed, n: m0.levels && m0.levels.length, t: m0.target, e: m0.error }) + ')');
   const other = res('gcMine', A.token, 'TESTGC02', 'sky'); if (!other || !other.error) f('a boy may not read another boy\'s game');
 
+  /* the made-up clock: each round starts with a server round id, then 10 minutes pass before it is saved */
+  let NOW = Date.parse('2026-12-03T15:00:00Z'); vm.runInContext('gcNow_ = function () { return ' + 'globalThis.__gcNow; };', rt.ctx);
+  const tick = ms => { NOW += ms; vm.runInContext('globalThis.__gcNow = ' + NOW, rt.ctx); }; tick(0);
+  const start = (tk) => { const r = res('gcStart', tk || A.token, SID, 'sky'); tick(600000); return r && r.id; };
   /* 3. placement: A1..A6 fast and right, S1 missed -> placed A1..A6, cur S1, no money */
   const items = id => m0.levels.find(l => l.id === id).items, rightOf = (id, d) => ev('gcRight_(GC_GAMES.sky,' + JSON.stringify(id) + ',' + JSON.stringify(d) + ')');
   const ans = (id, d, ms, wrong) => ({ lv: id, d, g: wrong ? '999' : rightOf(id, d), ms });
   const place = [];
   ['A1', 'A2', 'A3', 'A4', 'A5', 'A6'].forEach(id => { place.push(ans(id, items(id)[1], 1500), ans(id, items(id)[2], 1800)); });
   place.push(ans('S1', items('S1')[5], 1500, true), ans('S1', items('S1')[6], 1500));
-  const p = res('gcSave', A.token, SID, 'sky', { id: 'place0001', mode: 'place', answers: place });
-  if (!p || !p.ok || p.cur !== 'S1' || p.placedNow.length !== 6 || p.cents !== 0 || gcCents() !== 0) f('placement must place A1-A6, move him to S1 and pay nothing (got ' + JSON.stringify(p && { cur: p.cur, placed: p.placedNow, c: p.cents, e: p.error }) + ')');
+  const p = res('gcSave', A.token, SID, 'sky', { id: start(), mode: 'place', answers: place });
+  if (!p || !p.ok || p.cur !== 'S1' || p.placedNow.length !== 6 || p.cents !== 0 || gcCents() !== 0) f('placement must place A1-A6, move him to S1 and pay nothing (got ' + JSON.stringify(p && { cur: p.cur, placed: p.placedNow, c: p.cents, e: p.error, w: p.why }) + ')');
+  if (p && (p.masteredSkills || []).length) f('placement alone must never master a lesson (got ' + JSON.stringify(p.masteredSkills) + ')');
+  const A3 = items('A3'); if (!A3.every(d => rightOf('A3', d) === String(10 - d[0]))) f('Make 10 must be a missing number (7 + ? = 10), never always 10');
 
   /* 4. a round on S1: 20 right at 1.5 s = 20 x 10c + 2 x $1 = $4.00; qualified (day 1), not yet mastered */
-  const round = (id, n, ms, rid, mode) => { const L = items(id), a = []; for (let i = 0; i < n; i++) a.push(ans(id, L[i % L.length], typeof ms === 'function' ? ms(i) : ms)); return { id: rid, mode: mode || 'play', lv: id, answers: a }; };
-  const r1 = res('gcSave', A.token, SID, 'sky', round('S1', 20, 1500, 'round0001'));
-  if (!r1 || !r1.ok || r1.cents !== 400) f('20 right answers must pay exactly $4.00 (20 x 10c + 2 x $1), got ' + JSON.stringify(r1 && (r1.cents != null ? r1.cents : r1.error)));
+  const round = (id, n, ms, mode, rid) => { const L = items(id), a = []; for (let i = 0; i < n; i++) a.push(ans(id, L[i % L.length], typeof ms === 'function' ? ms(i) : ms)); return { id: rid || start(), mode: mode || 'play', lv: id, answers: a }; };
+  const R1 = round('S1', 20, 1500), r1 = res('gcSave', A.token, SID, 'sky', R1);
+  if (!r1 || !r1.ok || r1.cents !== 400) f('20 right answers must pay exactly $4.00 (20 x 10c + 2 x $1), got ' + JSON.stringify(r1 && (r1.cents != null ? r1.cents : r1.error || r1.why)));
   if (!r1 || !r1.qualified || (r1.mastered || []).length || r1.cur !== 'S1') f('one good day qualifies but does not master (got ' + JSON.stringify(r1 && { q: r1.qualified, m: r1.mastered, cur: r1.cur }) + ')');
   if (r1 && r1.newBest) f('the first good round sets his best but is not a "beat your best"');
 
-  /* 5. a resent round pays nothing more; wrong answers pay nothing; too-fast taps pay nothing and build no streak; staff earn him nothing */
+  /* 5. a resent or invented round pays nothing; answers longer than the real time are refused; wrong answers, too-fast taps, low levels and staff pay nothing */
   const before = gcCents();
-  res('gcSave', A.token, SID, 'sky', round('S1', 20, 1500, 'round0001'));
-  if (gcCents() !== before) f('a resent round (same id) must pay nothing more');
-  const wr = round('S1', 12, 1500, 'round0002'); wr.answers.forEach(a => { a.g = String(Number(a.g) + 1); });
+  const again = res('gcSave', A.token, SID, 'sky', R1); if (!again || again.ok !== false || gcCents() !== before) f('a resent round (same id) must be refused and pay nothing');
+  const made = res('gcSave', A.token, SID, 'sky', Object.assign({}, R1, { id: 'madeup1234' })); if (!made || made.ok !== false || gcCents() !== before) f('a round id the server did not give must be refused');
+  const quick = res('gcSave', A.token, SID, 'sky', round('S1', 20, 40000)); if (!quick || quick.ok !== false || quick.why !== 'time') f('answer times longer than the real time must be refused (got ' + JSON.stringify(quick && (quick.why || quick.cents)) + ')');
+  const wr = round('S1', 12, 1500); wr.answers.forEach(a => { a.g = String(Number(a.g) + 1); });
   const r2 = res('gcSave', A.token, SID, 'sky', wr); if (!r2 || r2.cents !== 0) f('wrong answers must pay nothing (got ' + JSON.stringify(r2 && r2.cents) + ')');
-  const r3 = res('gcSave', A.token, SID, 'sky', round('S1', 20, 200, 'round0003')); if (!r3 || r3.cents !== 0) f('answers under 0.4 s must pay nothing, streaks included (got ' + JSON.stringify(r3 && r3.cents) + ')');
-  const r4 = res('gcSave', A.token, SID, 'sky', round('A1', 12, 1500, 'round0004')); if (!r4 || r4.cents !== 0) f('a level far below his own must pay nothing (got ' + JSON.stringify(r4 && r4.cents) + ')');
-  const r5 = res('gcSave', 'gc-staff', SID, 'sky', round('S1', 12, 1500, 'round0005')); if (!r5 || r5.cents !== 0) f('a staff member on his page earns him nothing (got ' + JSON.stringify(r5 && (r5.cents != null ? r5.cents : r5.error)) + ')');
-  const fake = res('gcSave', A.token, SID, 'sky', { id: 'round0006', mode: 'play', lv: 'S1', answers: [{ lv: 'S1', d: [3, 9], g: '-6', ms: 1500 }, { lv: 'S1', d: [99, 1], g: '98', ms: 1500 }] });
+  const miss = ev("gcState_('" + SID + "','sky').lv.S1.miss"); if (!Array.isArray(miss) || !miss.length) f('the facts he missed must be kept for later rounds');
+  const r3 = res('gcSave', A.token, SID, 'sky', round('S1', 20, 200)); if (!r3 || r3.cents !== 0) f('answers under 0.4 s must pay nothing, streaks included (got ' + JSON.stringify(r3 && r3.cents) + ')');
+  const r4 = res('gcSave', A.token, SID, 'sky', round('A1', 12, 1500)); if (!r4 || r4.cents !== 0) f('a level far below his own must pay nothing (got ' + JSON.stringify(r4 && r4.cents) + ')');
+  const sid0 = start(); const r5 = res('gcSave', 'gc-staff', SID, 'sky', round('S1', 12, 1500, 'play', sid0)); if (!r5 || r5.cents !== 0 || !r5.look) f('a staff member on his page changes nothing (got ' + JSON.stringify(r5 && (r5.cents != null ? r5.cents : r5.error)) + ')');
+  const fake = res('gcSave', A.token, SID, 'sky', { id: start(), mode: 'play', lv: 'S1', answers: [{ lv: 'S1', d: [3, 9], g: '-6', ms: 1500 }, { lv: 'S1', d: [99, 1], g: '98', ms: 1500 }] });
   if (!fake || fake.cents !== 0 || fake.bad !== 2) f('made-up items must be refused and pay nothing (got ' + JSON.stringify(fake && { c: fake.cents, bad: fake.bad }) + ')');
 
-  /* 6. day 2: a faster good round on S1 masters it and pays the best; S1+S2 mastered and A1-A6 placed = MATH.OPS.L03.03 mastered */
+  /* 6. day 2: a faster good round on S1 masters it and pays the best (5% faster); S1 and S2 mastered with A1-A6 only placed = no lesson mastered yet */
   setDay('2026-12-04');
-  const r6 = res('gcSave', A.token, SID, 'sky', round('S1', 20, 1200, 'round0007'));
-  if (!r6 || !(r6.mastered || []).includes('S1') || r6.cur !== 'S2') f('a second good day must master S1 and move him to S2 (got ' + JSON.stringify(r6 && { m: r6.mastered, cur: r6.cur, e: r6.error }) + ')');
-  if (!r6 || !r6.newBest || !r6.paid.some(x => x.cents === 300)) f('a faster good round must pay $3 for his new best');
-  const r6b = res('gcSave', A.token, SID, 'sky', round('S1', 20, 1000, 'round0008')); if (r6b && r6b.paid && r6b.paid.some(x => x.cents === 300)) f('the best pays once a day per level');
-  setDay('2026-12-05'); res('gcSave', A.token, SID, 'sky', round('S2', 20, 1500, 'round0009'));
-  setDay('2026-12-06'); const r7 = res('gcSave', A.token, SID, 'sky', round('S2', 20, 1500, 'round0010'));
-  if (!r7 || !(r7.masteredSkills || []).includes('MATH.OPS.L03.03') || r7.cur !== 'M1') f('all of its bridges done must master MATH.OPS.L03.03 and move him to M1 (got ' + JSON.stringify(r7 && { s: r7.masteredSkills, cur: r7.cur }) + ')');
+  const r6 = res('gcSave', A.token, SID, 'sky', round('S1', 20, 1200));
+  if (!r6 || !(r6.mastered || []).includes('S1') || r6.cur !== 'S2') f('a second good day must master S1 and move him to S2 (got ' + JSON.stringify(r6 && { m: r6.mastered, cur: r6.cur, e: r6.error, w: r6.why }) + ')');
+  if (!r6 || !r6.newBest || !r6.paid.some(x => x.cents === 300)) f('a round 5% faster than his best must pay $3');
+  const r6b = res('gcSave', A.token, SID, 'sky', round('S1', 20, 900)); if (r6b && r6b.paid && r6b.paid.some(x => x.cents === 300)) f('the best pays once a day per level');
+  setDay('2026-12-05'); res('gcSave', A.token, SID, 'sky', round('S2', 20, 1500));
+  setDay('2026-12-06'); const r7 = res('gcSave', A.token, SID, 'sky', round('S2', 20, 1500));
+  if (!r7 || r7.cur !== 'M1') f('S2 mastered must move him to M1 (got ' + JSON.stringify(r7 && r7.cur) + ')');
+  if (r7 && (r7.masteredSkills || []).includes('MATH.OPS.L03.03')) f('placed bridges (A1-A6) must not master the lesson before the chapter test');
+  /* 7. chapter tests: the Meadow Valley test (two chapters behind) can be won but pays nothing; winning it masters the placed bridges and the lesson;
+        the River Gorge test (one behind) pays once a day */
+  const c1 = []; ['A1', 'A2', 'A3', 'A4', 'A5', 'A6'].forEach(id => { for (let i = 0; i < 3; i++) c1.push(ans(id, items(id)[i + 3], 1500)); });
+  const b1 = res('gcSave', A.token, SID, 'sky', { id: start(), mode: 'boss', lv: 'c1', answers: c1 });
+  if (!b1 || b1.bossWon !== 'c1' || b1.cents !== 0) f('the Meadow Valley test two chapters back can be won but pays nothing (got ' + JSON.stringify(b1 && { w: b1.bossWon, c: b1.cents, e: b1.error, why: b1.why }) + ')');
+  if (!b1 || !(b1.masteredSkills || []).includes('MATH.OPS.L03.03')) f('winning the chapter test masters its placed bridges and MATH.OPS.L03.03');
+  const c2 = () => { const a = []; ['S1', 'S2'].forEach(id => { for (let i = 0; i < 7; i++) a.push(ans(id, items(id)[i + 1], 1500)); }); return a; };
+  const b2 = res('gcSave', A.token, SID, 'sky', { id: start(), mode: 'boss', lv: 'c2', answers: c2() }), b3 = res('gcSave', A.token, SID, 'sky', { id: start(), mode: 'boss', lv: 'c2', answers: c2() });
+  if (!b2 || !(b2.cents > 0) || !b3 || b3.cents !== 0) f('a chapter test one chapter back pays once a day (got ' + JSON.stringify([b2 && b2.cents, b3 && b3.cents]) + ')');
+  const b4 = res('gcSave', A.token, SID, 'sky', { id: start(), mode: 'boss', lv: 'c2', answers: [ans('M1', items('M1')[3], 1500)].concat(c2()) });
+  if (!b4 || b4.bad !== 1) f('a chapter test counts only that chapter\'s facts');
+  const b5 = res('gcSave', A.token, SID, 'sky', { id: start(), mode: 'boss', lv: 'c4', answers: c2() }); if (!b5 || b5.bossWon || b5.cents) f('an unfinished chapter\'s test can be neither won nor paid');
 
-  /* 7. the $25 cap: many rounds in one day never pass it */
+  /* 8. the $25 cap: many rounds in one day never pass it */
   setDay('2026-12-07');
-  for (let i = 0; i < 16; i++) res('gcSave', A.token, SID, 'sky', round('M1', 40, 1500, 'capround' + String(i).padStart(2, '0')));
+  for (let i = 0; i < 16; i++) res('gcSave', A.token, SID, 'sky', round('M1', 40, 1500));
   const day7 = ev("gcTodayCents_('" + SID + "','2026-12-07')"); if (day7 !== 2500) f('a day of games must stop at exactly $25.00 (got ' + day7 + ' cents)');
 
-  /* 8. evidence rows under the skill, phase game */
+  /* 9. evidence rows under the skill, phase game */
   const evRows = bk.tabs.MS_Evidence ? bk.tabs.MS_Evidence.rows.filter(r => r[1] === SID && r[3] === 'game') : [];
   if (evRows.length < 100 || !evRows.some(r => r[2] === 'MATH.OPS.L03.03')) f('every answer must be an evidence row under its skill, phase game (got ' + evRows.length + ')');
 
-  if (!fails.length) oks.push('games (server): The Sky Bridges pays exactly the HoS rules, stops at $25, places, masters on two days, refuses K-1, staff and made-up items');
+  /* 10. every How to do it box and every picture of why says only true things, and the steps end on the answer */
+  tipsTrue().forEach(f);
+
+  if (!fails.length) oks.push('games (server): The Sky Bridges pays exactly the HoS rules, stops at $25, refuses resent, invented and too-long rounds, places without mastering, masters on two days or a chapter test, pays chapter tests once a day near his level; every tip and picture is true');
   return { fails, oks };
 }
 
@@ -123,6 +170,7 @@ async function page(pg) {
       const chain = (okf, nof) => new Proxy({}, { get(_, k) { if (k === 'withSuccessHandler') return f => chain(f, nof); if (k === 'withFailureHandler') return f => chain(okf, f); if (k === 'withUserObject') return () => chain(okf, nof);
         return (...a) => setTimeout(() => {
           if (k === 'gcMine') return okf && okf(JSON.parse(JSON.stringify(V)));
+          if (k === 'gcStart') return okf && okf({ ok: true, id: 'rtest' + Math.random().toString(36).slice(2, 10) });
           if (k === 'gcSave') { const R = a[3]; out.saves.push(R);
             if (R.mode === 'place') { setState('A1', 'placed'); V.cur = 'A2'; V.placed = true; return okf && okf({ ok: true, paid: [], cents: 0, placedNow: ['A1'], cur: 'A2', levels: V.levels, today: V.today, boss: {}, masteredSkills: [] }); }
             const right = R.answers.filter(x => x.g === String(x.d[0] + x.d[1])).length; V.today.cents += right * 10;
@@ -131,7 +179,7 @@ async function page(pg) {
           return orig.withSuccessHandler(okf).withFailureHandler(nof)[k](...a); }, 20); } });
       window.google.script.run = chain(null, null);
       const tap = sel => { const b = Q('#tlg ' + sel); if (!b) return false; b.click(); return true; };
-      const typeAns = s => { for (const ch of String(s)) tap('[data-tlg="k"][data-k="' + ch + '"]'); };
+      const typeAns = s => { for (const ch of String(s)) tap('[data-tlg="k"][data-k="' + ch + '"]'); tap('[data-tlg="k"][data-k="ok"]'); };
       const golds = () => document.querySelectorAll('#tlg .tlk-main').length;
       const fits = (sel, what) => { const e = Q(sel); if (!e) return bad(what + ' is missing'); const b = e.getBoundingClientRect(); if (b.left < -1 || b.right > innerWidth + 1 || b.top < -1 || b.bottom > innerHeight + 1) bad(what + ' does not fit the screen (' + Math.round(b.left) + ',' + Math.round(b.top) + ',' + Math.round(b.right) + ',' + Math.round(b.bottom) + ')'); };
       const waitFor = async (fn, ms) => { const t = Date.now(); while (Date.now() - t < (ms || 4000)) { if (fn()) return true; await sleep(40); } return false; };
@@ -159,6 +207,7 @@ async function page(pg) {
         tap('[data-tlg="unhow"]'); await waitFor(() => TLGAME.state().screen === 'play' && Q('#tlg .tlg-pad'));
         let R = TLGAME.state().round; typeAns(Number(R.item.a) + 1);
         if (!(await waitFor(() => Q('#tlg .tlg-why svg, #tlg .tlg-why div'), 1500))) bad('a miss must show the right answer and a picture of why');
+        else { const big = (Q('#tlg #tlg-in') || {}).textContent, typed = (Q('#tlg .tlg-typed s') || {}).textContent; if (big !== String(R.item.a) || !typed) bad('a miss shows the RIGHT answer big and his answer small and crossed out (big "' + big + '", typed "' + typed + '")'); }
         await sleep(2400);
         let guard = 0; while (TLGAME.state() && TLGAME.state().round && guard++ < 60) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); R = TLGAME.state().round; if (!R) break; typeAns(R.item.a); await sleep(330); }
         if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000))) bad('the round must end with its end card after 20 stones');

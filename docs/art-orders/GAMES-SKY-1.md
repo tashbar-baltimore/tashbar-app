@@ -28,4 +28,4 @@ For: **The Sky Bridges**, the first game of the Games Sprint (math facts; `src/G
 | 16 | `sky-crest.png` | Winning a chapter test | 800 x 800, TRANSPARENT | A glowing gold medal shaped like a mountain crest with a shining peak in the centre, a ribbon of sky blue below, polished and precious. Blank, no letters or numbers. |
 | 17 | `sky-summit-bridge.jpg` | Mastering a bridge / reaching the summit | 3200 x 1800 | Golden hour at the top of the mountain: a long finished bridge of glowing golden stones and strong ropes sweeps across the last gorge to the summit plateau, light rays, eagles soaring, a sea of clouds below. The feeling: "I did it." |
 
-**When they arrive:** check each against its line above, add it to `art/` with a catalog row (`art/README.md`), and the game picks it up by file name (`src/GameSkyUI.html` SKY_ART).
+**When they arrive:** check each against its line above, add it to `art/` with a catalog row (`art/README.md`), and add its name to `SKY_HAVE` in `src/GameSkyUI.html` (the game then uses it; slices of a wide picture: see `SKY_ART`).

@@ -13,7 +13,8 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
   var L = [
     { id: 'A1', ch: 'c1', op: '+', skill: ADD, name: 'Add 0, 1 and 2', items: function () { var o = []; range(0, 10).forEach(function (a) { range(0, 2).forEach(function (b) { o.push([a, b]); }); }); return both(o); } },
     { id: 'A2', ch: 'c1', op: '+', skill: ADD, name: 'Doubles', items: function () { return range(0, 10).map(function (a) { return [a, a]; }); } },
-    { id: 'A3', ch: 'c1', op: '+', skill: ADD, name: 'Make 10', items: function () { return range(0, 10).map(function (a) { return [a, 10 - a]; }); } },
+    /* Make 10 is a missing-number fact (7 + ? = 10): with [a, 10 - a] the answer would always be 10 (review 2026-12-02) */
+    { id: 'A3', ch: 'c1', op: '+?', skill: ADD, name: 'Make 10', items: function () { return range(0, 10).map(function (a) { return [a, 10]; }); } },
     { id: 'A4', ch: 'c1', op: '+', skill: ADD, name: 'Near doubles', items: function () { return both(range(1, 9).map(function (a) { return [a, a + 1]; })); } },
     { id: 'A5', ch: 'c1', op: '+', skill: ADD, name: 'Add 8 and 9', items: function () { var o = []; range(2, 10).forEach(function (a) { o.push([a, 9], [a, 8]); }); return both(o); } },
     { id: 'A6', ch: 'c1', op: '+', skill: ADD, name: 'All facts to 20', items: function () { var o = []; range(0, 10).forEach(function (a) { range(0, 10).forEach(function (b) { o.push([a, b]); }); }); return o; } },
@@ -44,7 +45,7 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
     answer: function (lv, d) {
       var a = Number(d && d[0]), b = Number(d && d[1]), op = OP[lv];
       if (!(isFinite(a) && isFinite(b))) return null;
-      if (op === '+') return a + b; if (op === '-') return a - b; if (op === '×') return a * b;
+      if (op === '+') return a + b; if (op === '+?') return b - a; if (op === '-') return a - b; if (op === '×') return a * b;
       if (op === '÷') return b ? a / b : null;
       return null;
     },

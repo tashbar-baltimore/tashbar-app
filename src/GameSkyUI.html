@@ -11,29 +11,32 @@
    No double slash in this file (HtmlService rule). */
 (function () {
   if (!window.TLGAME || window.TLGAME.has('sky')) return;
-  var OPW = { '+': 'plus', '-': 'minus', '×': 'times', '÷': 'divided by' }, OPS = { '+': '+', '-': '−', '×': '×', '÷': '÷' };
-  function calc(op, a, b) { return op === '+' ? a + b : op === '-' ? a - b : op === '×' ? a * b : a / b; }
+  var OPW = { '+': 'plus', '+?': 'plus', '-': 'minus', '×': 'times', '÷': 'divided by' }, OPS = { '+': '+', '+?': '+', '-': '−', '×': '×', '÷': '÷' };
+  function calc(op, a, b) { return op === '+' ? a + b : op === '+?' ? b - a : op === '-' ? a - b : op === '×' ? a * b : a / b; }
+  function fact(op, a, b) { return op === '+?' ? a + ' + ' + (b - a) + ' = ' + b : a + ' ' + OPS[op] + ' ' + b + ' = ' + calc(op, a, b); }
 
   /* ---------- How to do it: 2-3 steps for THIS fact family, and a worked example on different numbers ---------- */
   var TIPS = {
     A1: function (a, b) { var big = Math.max(a, b), sm = Math.min(a, b); return ['Start at the bigger number: ' + big + '.', sm ? 'Count up ' + sm + (sm === 1 ? ' more.' : ' more, one at a time.') : 'Adding 0 keeps the number the same.', 'The number you land on is the answer.']; },
-    A2: function (a) { return ['A double is a number plus the same number.', 'Think of ' + a + ' on each side of a box.', 'Learn each double by heart: they help with every other fact.']; },
-    A3: function (a, b) { return ['Two numbers that make 10 are partners.', 'Hold up 10 fingers. Put down ' + a + '. How many are still up?', a + ' and ' + b + ' are partners.']; },
+    A2: function (a) { return ['A double is a number plus the same number.', a + ' + ' + a + ' is two ' + a + 's together.', 'Two ' + a + 's make ' + (a + a) + '.']; },
+    A3: function (a) { return ['Two numbers that make 10 are partners.', 'Hold up 10 fingers. Put down ' + a + '. How many are still up?', a + ' and ' + (10 - a) + ' are partners: ' + a + ' + ' + (10 - a) + ' = 10.']; },
     A4: function (a, b) { var s = Math.min(a, b); return ['Find the double of the smaller number: ' + s + ' + ' + s + ' = ' + (s + s) + '.', 'The other number is 1 more, so add 1.', s + s + ' + 1 = ' + (s + s + 1) + '.']; },
     A5: function (a, b) { var n = b === 9 || b === 8 ? b : a, o = n === b ? a : b; return ['Adding ' + n + ' is close to adding 10.', 'Add 10: ' + o + ' + 10 = ' + (o + 10) + '.', 'Then take away ' + (10 - n) + ': ' + (o + 10) + ' − ' + (10 - n) + ' = ' + (o + n) + '.']; },
-    A6: function (a, b) { return ['Pick a trick you know: a double, a make-10, or counting on.', 'Make 10 first: take from one number to fill the other up to 10.', 'Then add what is left.']; },
+    A6: function (a, b) { var big = Math.max(a, b), sm = Math.min(a, b); if (a + b <= 10) return ['Start at the bigger number: ' + big + '.', sm ? 'Count up ' + sm + ' more.' : 'Adding 0 keeps the number the same.', big + ' + ' + sm + ' = ' + (a + b) + '.'];
+      var fill = 10 - big; return ['Start with the bigger number: ' + big + '.', 'Take ' + fill + ' from the ' + sm + ' to make 10: ' + big + ' + ' + fill + ' = 10.', 'Add what is left: 10 + ' + (sm - fill) + ' = ' + (a + b) + '.']; },
     S1: function (a, b) { return ['Turn it around into adding: ' + b + ' + ? = ' + a + '.', 'Count up from ' + b + ' to ' + a + '.', 'How many you counted is the answer.']; },
     S2: function (a, b) { var t = a - 10; return ['Take away down to 10 first: ' + a + ' − ' + t + ' = 10.', 'You still need to take away ' + (b - t) + ' more.', '10 − ' + (b - t) + ' = ' + (a - b) + '.']; },
     M1: function () { return ['Any number times 0 is 0: zero groups is nothing.', 'Any number times 1 stays the same: one group of it.', 'Look for the 0 or the 1 first.']; },
     M2: function (a, b) { var n = a === 2 ? b : a; return ['Times 2 is a double.', n + ' + ' + n + ' = ' + (n * 2) + '.', 'So ' + n + ' × 2 = ' + (n * 2) + '.']; },
-    M3: function (a, b) { var n = a === 5 || a === 10 ? b : a; return ['Times 10: put a 0 at the end. ' + n + ' × 10 = ' + (n * 10) + '.', 'Times 5 is half of times 10.', 'Half of ' + (n * 10) + ' is ' + (n * 5) + '.']; },
+    M3: function (a, b) { if (a === 10 || b === 10) { var t = a === 10 ? b : a; return ['Times 10: put a 0 at the end of the other number.', t + ' with a 0 at the end is ' + (t * 10) + '.', 'So ' + a + ' × ' + b + ' = ' + (a * b) + '.']; }
+      var n = a === 5 ? b : a; return ['Times 5 is half of times 10.', n + ' × 10 = ' + (n * 10) + '.', 'Half of ' + (n * 10) + ' is ' + (n * 5) + '.']; },
     M4: function (a, b) { var n = a === 3 ? b : a; return ['Times 3 is a double plus one more group.', 'Double ' + n + ': ' + (n * 2) + '.', 'Add one more ' + n + ': ' + (n * 2) + ' + ' + n + ' = ' + (n * 3) + '.']; },
     M5: function (a, b) { var n = a === 4 ? b : a; return ['Times 4 is double, then double again.', 'Double ' + n + ': ' + (n * 2) + '.', 'Double ' + (n * 2) + ': ' + (n * 4) + '.']; },
     M6: function (a, b) { var n = a === 6 ? b : a; return ['Times 6 is times 5 plus one more group.', n + ' × 5 = ' + (n * 5) + '.', 'Add one more ' + n + ': ' + (n * 5) + ' + ' + n + ' = ' + (n * 6) + '.']; },
     M7: function (a, b) { var n = a === 7 ? b : a; return ['Times 7 is times 5 plus times 2.', n + ' × 5 = ' + (n * 5) + ' and ' + n + ' × 2 = ' + (n * 2) + '.', (n * 5) + ' + ' + (n * 2) + ' = ' + (n * 7) + '.']; },
-    M8: function (a, b) { var n = a === 8 ? b : a; return ['Times 8 is double, double, double.', n + ' → ' + (n * 2) + ' → ' + (n * 4) + '.', 'Double once more: ' + (n * 8) + '.']; },
+    M8: function (a, b) { var n = a === 8 ? b : a; return ['Times 8 is double, double, double.', 'Double ' + n + ': ' + (n * 2) + '. Double ' + (n * 2) + ': ' + (n * 4) + '.', 'Double ' + (n * 4) + ': ' + (n * 8) + '.']; },
     M9: function (a, b) { var n = a === 9 ? b : a; return ['Times 9 is times 10, then take away one group.', n + ' × 10 = ' + (n * 10) + '.', (n * 10) + ' − ' + n + ' = ' + (n * 9) + '.']; },
-    MX: function (a, b) { var s = Math.min(a, b); return ['Find the smaller number: ' + s + '.', 'Use its trick (double for 2, double-double for 4, 10-take-1 for 9 ...).', 'Or start from a fact you know and add or take away one group.']; },
+    MX: function (a, b) { var s = Math.min(a, b), o = Math.max(a, b), id = { 2: 'M2', 3: 'M4', 4: 'M5', 5: 'M3', 6: 'M6', 7: 'M7', 8: 'M8', 9: 'M9', 10: 'M3' }[s]; return TIPS[id](o, s); },
     D1: function (a, b) { return ['Dividing asks: how many groups of ' + b + ' make ' + a + '?', 'Turn it into times: ' + b + ' × ? = ' + a + '.', 'Count by ' + b + 's until you reach ' + a + '.']; },
     D2: function (a, b) { return ['Turn it into times: ' + b + ' × ? = ' + a + '.', 'Think of the times table for ' + b + '.', 'The missing number is the answer.']; }
   };
@@ -51,17 +54,19 @@
   }
   function why(it) {
     var a = it.d[0], b = it.d[1], op = it.op;
+    if (op === '+?') return dots(1, 10, function (n) { return n < a ? '#3d7fd0' : '#e8a92e'; }) + '<div>' + a + ' blue and ' + (b - a) + ' gold make 10.</div>';
     if (op === '+') { var t = a + b; if (!t) return '<div>Zero plus zero is zero.</div>'; return dots(Math.ceil(t / 10), Math.min(10, t), function (n) { return n < t ? (n < a ? '#3d7fd0' : '#e8a92e') : ''; }) + '<div>' + a + ' blue and ' + b + ' gold make ' + t + '.</div>'; }
     if (op === '-') { if (!a) return '<div>Nothing take away nothing is nothing.</div>'; return dots(Math.ceil(a / 10), Math.min(10, a), function (n) { return n < a ? '#3d7fd0' : ''; }, function (n) { return n >= a - b && n < a; }) + '<div>' + a + ' take away ' + b + ' leaves ' + (a - b) + '.</div>'; }
-    if (op === '×') { if (!a || !b) return '<div>' + (a || b) + ' groups of 0, or 0 groups: nothing at all.</div>'; return dots(a, b, function () { return '#3d7fd0'; }) + '<div>' + a + ' rows of ' + b + ' make ' + (a * b) + '.</div>'; }
-    if (op === '÷') { var q = a / b; return dots(q, b, function () { return '#3d7fd0'; }) + '<div>' + a + ' in rows of ' + b + ' makes ' + q + ' rows.</div>'; }
+    var rows = function (n) { return n === 1 ? '1 row' : n + ' rows'; };
+    if (op === '×') { if (!a || !b) return '<div>' + a + ' × ' + b + ': ' + (a ? a + ' groups of 0' : 'zero groups of ' + b) + ' is 0.</div>'; return dots(a, b, function () { return '#3d7fd0'; }) + '<div>' + rows(a) + ' of ' + b + ' make ' + (a * b) + '.</div>'; }
+    if (op === '÷') { var q = a / b; return dots(q, b, function () { return '#3d7fd0'; }) + '<div>' + a + ' dots in rows of ' + b + ' make ' + rows(q) + '.</div>'; }
     return '';
   }
   function example(it) {
     var lv = window.TLGAME.state().view.levels.filter(function (l) { return l.id === it.lv; })[0]; if (!lv) return '';
     var others = lv.items.filter(function (d) { return !(d[0] === it.d[0] && d[1] === it.d[1]) && !(d[0] === it.d[1] && d[1] === it.d[0]); });
-    var d = others[Math.floor(Math.random() * others.length)] || it.d, steps = (TIPS[it.lv] || TIPS.A6)(d[0], d[1]);
-    return d[0] + ' ' + OPS[lv.op] + ' ' + d[1] + ': ' + steps.slice(1).join(' ') + ' So ' + d[0] + ' ' + OPS[lv.op] + ' ' + d[1] + ' = ' + calc(lv.op, d[0], d[1]) + '.';
+    var d = others[Math.floor(Math.random() * others.length)] || it.d, steps = (TIPS[it.lv] || TIPS.A6)(d[0], d[1]), q = lv.op === '+?' ? d[0] + ' + ? = 10' : d[0] + ' ' + OPS[lv.op] + ' ' + d[1];
+    return q + ': ' + steps.join(' ') + (/^So /.test(steps[steps.length - 1]) ? '' : ' So ' + fact(lv.op, d[0], d[1]) + '.');
   }
 
   /* ---------- the 3D world ---------- */
@@ -86,11 +91,14 @@
   var SKY_ART = { sky: ['ycw-k-sky', 3], far: ['ycw-k-far', 3], birds: ['ycw-k-birds', 1], summit: ['ycw-k-summit', 3], trail: ['ycw-k-trail', 4],
     open: ['sky-open', 1], gorge: ['sky-gorge', 1], lantern: ['sky-lantern-lit', 1], eagleUp: ['sky-eagle-up', 1], eagleDown: ['sky-eagle-down', 1],
     summitBridge: ['sky-summit-bridge', 1], trailMap: ['sky-trail-map', 1], c1: ['sky-ch1', 1], c2: ['sky-ch2', 1], c3: ['sky-ch3', 1], c4: ['sky-ch4', 1], c5: ['sky-ch5', 1], c6: ['sky-ch6', 1] };
+  /* the ordered pictures that are in art/pics: add each name here (value 1) in the pull request that adds it to the art library */
+  var SKY_HAVE = {};
   var ART = {};
   function loadArt() {
     Object.keys(SKY_ART).forEach(function (k) {
       if (k in ART) return; ART[k] = null;
       var d = SKY_ART[k], n = d[1], imgs = [], left = n, bad = false;
+      if (/^sky-/.test(d[0]) && !SKY_HAVE[d[0]]) return;   /* ordered, not in the art library yet (docs/art-orders/GAMES-SKY-1.md): never asked for */
       for (var i = 1; i <= n; i++) { var im = new Image(); im.decoding = 'async';
         im.onload = function () { if (--left === 0 && !bad) ART[k] = imgs; }; im.onerror = function () { bad = true; };
         im.src = '/pics/' + (n > 1 ? d[0] + '-' + i : d[0]) + '.webp'; imgs.push(im); }
@@ -131,6 +139,7 @@
     var pts = [], pts2 = [];
     for (var z = Math.max(V.camZ + 1, -10); z < V.camZ + 220; z += 4) { var cx = Math.sin(z * 0.035) * 14, p1 = P(cx - 5, -46, z), p2 = P(cx + 5, -46, z); if (p1 && p2) { pts.push(p1); pts2.unshift(p2); } }
     if (pts.length > 2) { X.beginPath(); X.moveTo(pts[0][0], pts[0][1]); pts.concat(pts2).forEach(function (p) { X.lineTo(p[0], p[1]); }); X.closePath(); X.fillStyle = 'rgba(220,244,255,.55)'; X.fill(); }
+    var sg = X.createLinearGradient(0, hz - 40, 0, hz + 70); sg.addColorStop(0, 'rgba(232,244,250,0)'); sg.addColorStop(0.45, 'rgba(232,244,250,.85)'); sg.addColorStop(1, 'rgba(232,244,250,0)'); X.fillStyle = sg; X.fillRect(0, hz - 40, V.w, 110);   /* soft mist where the painted peaks meet the valley */
     var mg = X.createLinearGradient(0, hz, 0, V.h); mg.addColorStop(0, 'rgba(235,248,255,.0)'); mg.addColorStop(0.5, 'rgba(235,248,255,.35)'); mg.addColorStop(1, 'rgba(235,248,255,.0)'); X.fillStyle = mg; X.fillRect(0, hz, V.w, V.h - hz);
   }
   function pine(x, z, s) { var b = P(x, 0, z), t = P(x, 3.2 * s, z); if (!b || !t) return; var w = 1.1 * s * b[2]; X.fillStyle = '#2f7a4a'; X.beginPath(); X.moveTo(t[0], t[1]); X.lineTo(b[0] - w, b[1]); X.lineTo(b[0] + w, b[1]); X.closePath(); X.fill(); X.fillStyle = '#3e9459'; X.beginPath(); X.moveTo(t[0], t[1]); X.lineTo(b[0] - w * 0.15, b[1]); X.lineTo(b[0] + w, b[1]); X.closePath(); X.fill(); }
@@ -180,7 +189,7 @@
   function stone(i, lift, glow, ghost, warn) {
     var z = i * SP + SP / 2, y = lift, x0 = -SW / 2, x1 = SW / 2, z0 = z - SD / 2, z1 = z + SD / 2;
     var top = [P(x0, y + SH, z0), P(x1, y + SH, z0), P(x1, y + SH, z1), P(x0, y + SH, z1)], front = [P(x0, y + SH, z0), P(x1, y + SH, z0), P(x1, y, z0), P(x0, y, z0)];
-    if (ghost) { X.lineWidth = 1.5; quad(top, warn ? 'rgba(255,180,160,.35)' : 'rgba(255,255,255,.12)', warn ? 'rgba(220,90,70,.7)' : 'rgba(255,255,255,.45)'); return; }
+    if (ghost) { X.lineWidth = 1.5; quad(front, 'rgba(90,80,70,.28)'); quad(top, warn ? 'rgba(255,190,170,.55)' : 'rgba(225,215,195,.38)', warn ? 'rgba(220,90,70,.8)' : 'rgba(255,255,255,.6)'); return; }
     var shade = 0.92 + 0.16 * rnd(i + 3);
     quad(front, 'rgb(' + Math.round(150 * shade) + ',' + Math.round(126 * shade) + ',' + Math.round(96 * shade) + ')');
     quad(top, glow > 0 ? 'rgba(' + Math.round(214 + 41 * glow) + ',' + Math.round(190 + 30 * glow) + ',' + Math.round(140 - 40 * glow) + ',1)' : 'rgb(' + Math.round(208 * shade) + ',' + Math.round(186 * shade) + ',' + Math.round(150 * shade) + ')', 'rgba(90,70,40,.35)');
@@ -244,10 +253,10 @@
   window.TLGAME.register({
     id: 'sky',
     name: 'The Sky Bridges',
-    story: { lines: ['The trail up the mountain crosses deep valleys.', 'The bridges are gone!', 'Every right answer lays a stone. Build each bridge and climb to the top.'], say: 'The trail up the mountain crosses deep valleys. The bridges are gone! Every right answer lays a stone. Build each bridge and climb to the top.' },
+    story: { lines: ['The trail up the mountain crosses deep valleys.', 'The bridges are gone!', 'Every right answer puts down a stone. Build each bridge and climb to the top.'], say: 'The trail up the mountain crosses deep valleys. The bridges are gone! Every right answer puts down a stone. Build each bridge and climb to the top.' },
     answer: function (lv, d) { return calc(lv.op, d[0], d[1]); },
-    show: function (it) { return { text: it.d[0] + ' ' + OPS[it.op] + ' ' + it.d[1], say: it.d[0] + ' ' + OPW[it.op] + ' ' + it.d[1] }; },
-    howTo: function (it) { var steps = (TIPS[it.lv] || TIPS.A6)(it.d[0], it.d[1]); return { steps: steps, example: example(it), pic: '<div class="tlg-why">' + why(it).replace(/<div>[^<]*<\/div>$/, '') + '</div>' }; },
+    show: function (it) { if (it.op === '+?') return { pre: it.d[0] + ' + ', post: ' = ' + it.d[1], text: it.d[0] + ' + ? = ' + it.d[1], say: it.d[0] + ' plus what makes ' + it.d[1] + '?' }; return { text: it.d[0] + ' ' + OPS[it.op] + ' ' + it.d[1], say: it.d[0] + ' ' + OPW[it.op] + ' ' + it.d[1] }; },
+    howTo: function (it) { var steps = (TIPS[it.lv] || TIPS.A6)(it.d[0], it.d[1]); return { steps: steps.slice(0, -1).concat(['Now you try: ' + (it.op === '+?' ? it.d[0] + ' + ? = 10' : it.d[0] + ' ' + OPS[it.op] + ' ' + it.d[1]) + '.']), example: example(it) }; },
     why: why,
     world: {
       mount: function (el, api) {
