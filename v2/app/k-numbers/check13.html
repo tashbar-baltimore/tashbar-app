@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Show Me! — Kindergarten Numbers</title>
 <!-- Kindergarten Numbers, Unit 13 "Teen numbers": SHOW ME (mastery, MAP: teen numbers as ten and some more), at the bakery with two muffin tins.
-     Rounds 1-5: the number shows big; he builds it (tap the big tin for a full ten, then the ones, then check), with no first-time hint.
+     Rounds 1-5: the number shows big; he builds it (tap the shining tin for a full ten, then the ones, then check), with no first-time hint.
      Rounds 6-8: the tins show a teen number; he taps the written number that matches (three cards: it and its two neighbours).
      A slip: "Let's look." The ten glows and we count the ones together. -->
 <script type="importmap">{ "imports": { "three": "./lib/three.module.min.js" } }</script>
@@ -38,7 +38,7 @@ function hooks() {
 function open() { GAME.phase = 'answer'; FR.lock(false); if (!R.read) K.spots(true); hooks(); }
 async function tap(id) {
   if (GAME.phase !== 'answer') return;
-  if (id === 'ten') { GAME.phase = 'busy'; await K.fillTen(); await FR.say('A full tin is ten!'); open(); if (R.first) await FR.say('Now the ones. Tap the other tin.', { noRepeat: true }); return; }
+  if (id === 'ten') { GAME.phase = 'busy'; await K.fillTen(); await FR.say('A full tin is ten!'); open(); if (R.first) await FR.say('Now the ones. Tap the empty tin.', { noRepeat: true }); return; }
   if (id.startsWith('one')) { GAME.phase = 'busy'; await K.addOne(); open(); }
 }
 async function back() { NK.unlock(); if (GAME.phase !== 'answer') return; GAME.phase = 'busy'; await K.takeOne(); open(); }
@@ -46,13 +46,13 @@ async function check() {
   NK.unlock(); if (GAME.phase !== 'answer') return; GAME.phase = 'busy'; FR.lock(true); const k = R.n - 10, o = K.ones();
   if (K.tenFull() && o === k) { await FR.yes($('check'), FR.Word(R.n) + ' is ten and ' + FR.word(k) + '!'); const d = done; done = null; d(R.misses === 0); return; }
   FR.oops($('check')); R.misses++;
-  if (!K.tenFull()) await FR.say("Let's look. First a full ten. Tap the big tin.");
+  if (!K.tenFull()) await FR.say("Let's look. First a full ten. Tap the shining tin.");
   else { await FR.say("Let's look. " + FR.Word(R.n) + ' is ten and ' + FR.word(k) + '.'); await K.glowTen(); await FR.say('Ten.', { noRepeat: true });
     const ones = K.oneCakes(); await K.bumpAll(ones, i => FR.say(FR.Word(i + 1) + (i === ones.length - 1 ? '.' : ','), { noRepeat: true }));
-    await FR.say(o < k ? 'Put up ' + FR.word(k - o) + ' more.' : 'Take ' + FR.word(o - k) + ' back.'); }
+    await FR.say(o < k ? 'Put in ' + FR.word(k - o) + ' more.' : 'Take ' + FR.word(o - k) + ' back.'); }
   open();
 }
-const PLAN = [{ n: 15 }, { n: 12 }, { n: 18 }, { n: 16 }, { n: 11 }, { n: 17, read: true }, { n: 13, read: true }, { n: 19, read: true }];
+const PLAN = [{ n: 15 }, { n: 12 }, { n: 18 }, { n: 16 }, { n: 11 }, { n: 17, read: true, at: 0 }, { n: 13, read: true, at: 2 }, { n: 19, read: true, at: 1 }];
 async function pick(n, el) {
   NK.unlock(); if (GAME.phase !== 'answer' || !R.read) return; GAME.phase = 'busy'; FR.lock(true);
   if (n === R.n) { await FR.yes(el, 'Yes! Ten and ' + FR.word(R.n - 10) + ' is ' + FR.word(R.n) + '!'); const d = done; done = null; d(R.misses === 0); return; }
@@ -65,7 +65,7 @@ function play(F, i) {
     R = Object.assign({ misses: 0, first: false }, PLAN[i]); const n = R.n; done = res; GAME.phase = 'busy'; F.lock(true); K.spots(false);
     $('goal').hidden = $('back').hidden = $('check').hidden = !!R.read; $('cards').hidden = !R.read;
     if (!R.read) { K.show(0, 0); $('goal').innerHTML = numBig(n); await F.say('Build ' + F.word(n) + '.'); open(); await F.say(F.Word(n) + ' is ten and how many?', { repeat: 'A full tin, then the ones. Then check.' }); return; }
-    K.show(10, n - 10); const opts = [n - 1, n, n + 1].filter(x => x >= 11 && x <= 20); if (opts.length < 3) opts.push(n === 11 ? 13 : n - 2); opts.sort((a, b) => a - b); if (i % 2) opts.reverse();
+    K.show(10, n - 10); const at = R.at, opts = [0, 1, 2].map(j => n - at + j);   /* the answer stands left, right or in the middle (R.at), with its neighbours, always 11-20 */
     $('cards').innerHTML = opts.map(x => '<button class="numcard btn3d" data-n="' + x + '" aria-label="' + x + '">' + numBig(x) + '</button>').join('');
     $('cards').querySelectorAll('.numcard').forEach(b => b.addEventListener('click', () => pick(+b.dataset.n, b))); requestAnimationFrame(() => K.fit());
     if (i === 5) await F.say('Now look at the tins.'); open(); await F.say('What number is this? Tap it.', { repeat: 'A full tin is ten. Count the ones. Tap the number.' });
