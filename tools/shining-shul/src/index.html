@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Shining Shul</title>
+<!-- The Shining Shul, how to daven (docs/games/shining-shul-design.md). Made by tools/shining-shul/build.js: do not edit the copy in web/games/shining-shul/.
+     Runs inside the app's sealed frame (sandbox: scripts only). Loads nothing from outside: three.js (MIT) is inside game.js, Frank Ruhl Libre (OFL) is in vendor/, both with their licences.
+     learn.js is an exact copy of web/games/midbar-dash/learn.js (the same memory engine); data.js is this game's morning pack. __V__ becomes the version at site build time. -->
+<style>
+@font-face{font-family:'SSHeb';src:url(vendor/frank-ruhl-libre-hebrew-700.woff2?v=__V__) format('woff2');font-weight:700;font-display:block;unicode-range:U+0590-05FF,U+FB1D-FB4F}
+html,body{margin:0;height:100%;overflow:hidden;background:#24140a;font-family:system-ui,'Segoe UI',Roboto,Arial,sans-serif;color:#2a1a0c;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#stage{position:fixed;inset:0}#stage canvas{display:block;width:100%;height:100%}
+#ui{position:fixed;inset:0;pointer-events:none}#ui>*{pointer-events:auto}#ui>#hud,#ui>#tip,#ui>.ss-banner,#ui>#whisper{pointer-events:none}
+.he{font-family:'SSHeb','Frank Ruhl Libre','Noto Serif Hebrew',serif;font-weight:700;direction:rtl;unicode-bidi:isolate}
+.ss-scr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;box-sizing:border-box;overflow:auto;pointer-events:none}
+.ss-scr>*{pointer-events:auto}
+.ss-veil{background:rgba(30,16,6,.45)}
+.ss-title{justify-content:space-between;background:linear-gradient(rgba(30,16,6,0) 40%,rgba(30,16,6,.6))}
+.ss-end{background:rgba(30,16,6,.35)}
+.ss-card{background:rgba(255,250,240,.95);border-radius:22px;box-shadow:0 14px 40px rgba(30,16,6,.4);padding:14px 20px;box-sizing:border-box;max-width:660px;width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.ss-logo{margin:4px 0 0;font-weight:900;font-size:clamp(40px,8vw,86px);line-height:1;letter-spacing:1px;color:#FFF4D6;text-align:center;text-shadow:0 3px 0 #9a5a10,0 6px 0 #4a2a08,0 0 40px rgba(255,190,90,.75)}
+.ss-line{margin:0;font-size:clamp(17px,2.3vw,21px);font-weight:700;line-height:1.3}.ss-big{font-size:clamp(20px,2.8vw,26px);font-weight:900}
+.ss-small{font-weight:800;color:#8a5a14;font-size:14px;letter-spacing:1px;text-transform:uppercase}
+.ss-h{margin:0;font-size:clamp(26px,4vw,40px);font-weight:900;color:#7a4a12}
+.ss-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+#hud{position:fixed;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:10px 12px;box-sizing:border-box}
+#strip{display:flex;flex-wrap:wrap;gap:5px;align-items:center;background:rgba(30,16,6,.55);border-radius:16px;padding:6px 8px;max-width:76vw}
+#strip .tlk-pill{font-size:14px;padding:3px 10px}#strip .ss-later{opacity:.7}#strip .ss-cur{box-shadow:0 0 0 3px #F5B32A;font-size:16px}
+.ss-here,.ss-of{color:#FFE7A6;font-weight:900;font-size:13px;letter-spacing:.5px;text-transform:uppercase;padding:0 4px}.ss-of{display:none}
+#men{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.ss-whisper{position:fixed;left:16px;top:74px;width:auto;max-width:min(420px,60vw);align-items:flex-start;text-align:left;padding:10px 16px;border-radius:20px 20px 20px 4px;background:rgba(255,248,228,.96)}
+#ask{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(760px,94vw)}
+.ss-askrow{display:flex;align-items:center;gap:10px;justify-content:center}
+.ss-acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}.ss-acts .tlk{min-height:64px;font-size:18px;justify-content:center;white-space:normal;line-height:1.2}
+.ss-shut{opacity:.35;pointer-events:none}
+.ss-clock{--p:1;width:30px;height:30px;border-radius:50%;flex:none;background:conic-gradient(#F5B32A calc(var(--p)*360deg),rgba(245,179,42,.18) 0)}
+.ss-bracha{position:fixed;left:50%;top:70px;transform:translateX(-50%);width:min(820px,94vw);background:rgba(255,250,240,.93)}
+.ss-he{margin:0;font-size:clamp(28px,4.4vw,46px);line-height:1.45;color:#2a1a0c}
+.ss-w{opacity:.18;transition:opacity .25s,color .25s}.ss-w.on{opacity:1}.ss-w.end.on{color:#9a4a00}
+#amenwrap{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);display:grid;place-items:center;width:260px;height:120px}
+#amenwrap .tlk{font-size:28px;min-height:72px;min-width:220px;justify-content:center;position:relative;z-index:2}
+.ss-ring{position:absolute;left:50%;top:50%;width:170px;height:170px;transform:translate(-50%,-50%) scale(2.3);opacity:0;background-size:contain;background-repeat:no-repeat;background-position:center;border-radius:50%;pointer-events:none;z-index:1}
+.ss-ring:not([style]){box-shadow:0 0 0 6px #F5B32A,0 0 30px 10px rgba(255,190,80,.7)}
+.ss-glow{box-shadow:0 0 0 5px #FFE7A6,0 0 28px 8px rgba(255,200,90,.9)!important}
+#tip{position:fixed;left:50%;bottom:156px;transform:translateX(-50%);background:rgba(255,250,240,.92);border-radius:18px;padding:6px 16px;font-weight:800;font-size:clamp(14px,1.9vw,18px);max-width:min(560px,88vw);width:max-content;text-align:center;z-index:3}
+#tools{position:fixed;right:12px;bottom:12px;display:flex;gap:8px;z-index:9}
+#howto{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,92vw);z-index:8;box-shadow:0 0 0 4px #F5B32A,0 18px 50px rgba(120,70,0,.45)}
+.ss-banner{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);font-weight:900;font-size:clamp(28px,5.5vw,62px);color:#FFF6DA;text-align:center;width:92vw;text-shadow:0 4px 0 #9a5a10,0 8px 0 #4a2a08,0 0 40px rgba(255,190,90,.95);animation:ssBan 2.6s ease-out forwards;z-index:6}
+@keyframes ssBan{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}22%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%)}}
+.ss-stars{display:flex;gap:10px;justify-content:center}.ss-stars i{font-style:normal;font-size:52px;line-height:64px;animation:ssStar .5s cubic-bezier(.3,1.6,.5,1) backwards}.ss-stars i.off{filter:grayscale(1);opacity:.4}
+@keyframes ssStar{0%{transform:scale(0) rotate(-40deg);opacity:0}100%{transform:none;opacity:1}}
+#loading{position:fixed;inset:0;display:grid;place-items:center;font-weight:900;font-size:24px;color:#FFE7A6}body.ready #loading{display:none}
+@media (max-width:700px){#strip .ss-later{display:none}.ss-of{display:inline}#strip{max-width:62vw}
+  .ss-whisper{top:auto;bottom:auto;top:68px;max-width:calc(100vw - 32px)}
+  .ss-acts{grid-template-columns:1fr}.ss-acts .tlk{min-height:54px}#ask{bottom:70px}
+  .ss-bracha{top:96px}#tip{bottom:150px;font-size:14px}#amenwrap{bottom:70px}}
+@media (max-height:520px){.ss-whisper{top:58px}.ss-bracha{top:56px}.ss-acts .tlk{min-height:48px}}
+@media (prefers-reduced-motion:reduce){.ss-banner,.ss-stars i{animation:none}}
+</style>
+</head>
+<body>
+<div id="stage" aria-hidden="true"></div>
+<div id="loading">Opening the shul…</div>
+<div id="ui"></div>
+<script src="kit.js?v=__V__"></script>
+<script src="data.js?v=__V__"></script>
+<script src="learn.js?v=__V__"></script>
+<script src="game.js?v=__V__"></script>
+</body>
+</html>

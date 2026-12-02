@@ -55,6 +55,8 @@ function staticChecks() {
   try { const m3 = require('./lib/midbar3d.js').source(); m3.fails.forEach(fail); m3.oks.forEach(ok); } catch (e) { fail('Midbar Dash 3D check crashed: ' + String(e).slice(0, 200)); }
   /* MORNING EXPRESS (Siddur fluency, docs/games/morning-express-design.md): its files, the shared memory engine, the line pack, the build up to date */
   try { const mx = require('./lib/morningexpress.js').source(); mx.fails.forEach(fail); mx.oks.forEach(ok); } catch (e) { fail('Morning Express check crashed: ' + String(e).slice(0, 200)); }
+  /* THE SHINING SHUL (how to daven, docs/games/shining-shul-design.md): its files, the shared memory engine, the morning pack, the build up to date */
+  try { const ss = require('./lib/shiningshul.js').source(); ss.fails.forEach(fail); ss.oks.forEach(ok); } catch (e) { fail('The Shining Shul check crashed: ' + String(e).slice(0, 200)); }
   /* LESSON DATA FILES (B1b): a listed lesson must be in the data file it names (two PRs once shared a file name and 6 lessons vanished) */
   try { const cd = require('./lib/corefiles.js')(); cd.fails.forEach(fail); cd.oks.forEach(ok); } catch (e) { fail('lesson data files check crashed: ' + String(e).slice(0, 200)); }
   try { const uf = require('./lib/unitfiles.js')(); uf.fails.forEach(fail); uf.oks.forEach(ok); } catch (e) { fail('unit files check crashed: ' + String(e).slice(0, 200)); }
@@ -375,6 +377,7 @@ async function staffTests(browser) {
     await browser.close();
     try { const m3 = await require('./lib/midbar3d.js').play(); m3.fails.forEach(fail); m3.oks.forEach(ok); } catch (e) { fail('Midbar Dash 3D play test crashed: ' + String(e && e.stack || e).slice(0, 300)); }   /* a web/games change takes the quick lane */
     try { const mx = await require('./lib/morningexpress.js').play(); mx.fails.forEach(fail); mx.oks.forEach(ok); } catch (e) { fail('Morning Express play test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
+    try { const ss = await require('./lib/shiningshul.js').play(); ss.fails.forEach(fail); ss.oks.forEach(ok); } catch (e) { fail('The Shining Shul play test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
     console.log('\nQUICK LANE: lessons and staff pages not played (this change touches only web/, tools/, docs/ and art/)');
     console.log(fails.length ? '\n' + fails.length + ' FAILURE(S)' : '\nALL TESTS PASSED'); process.exit(fails.length ? 1 : 0);
   } else if (process.env.LANE) { console.log('FAIL  LANE must be "keser", "quick" or not set (got "' + process.env.LANE + '")'); process.exit(1); }
@@ -388,6 +391,7 @@ async function staffTests(browser) {
   catch (e) { fail('canteen test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   if (PART.k === 0) { try { const m3 = await require('./lib/midbar3d.js').play(); m3.fails.forEach(fail); m3.oks.forEach(ok); } catch (e) { fail('Midbar Dash 3D play test crashed: ' + String(e && e.stack || e).slice(0, 300)); } }   /* the 3D game played by a made-up boy (one machine only) */
   if (PART.k === 0) { try { const mx = await require('./lib/morningexpress.js').play(); mx.fails.forEach(fail); mx.oks.forEach(ok); } catch (e) { fail('Morning Express play test crashed: ' + String(e && e.stack || e).slice(0, 300)); } }   /* the Siddur train game played by a made-up boy */
+  if (PART.k === 0) { try { const ss = await require('./lib/shiningshul.js').play(); ss.fails.forEach(fail); ss.oks.forEach(ok); } catch (e) { fail('The Shining Shul play test crashed: ' + String(e && e.stack || e).slice(0, 300)); } }   /* the how-to-daven game played by a made-up boy */
   try { const sl = await require('./lib/saveload.js')(); sl.fails.forEach(fail); sl.oks.forEach(ok); }   /* a class saving lessons at once: no "busy" (MS_State/MS_Evidence row-merge) */
   catch (e) { fail('class saving test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   try { const cs = require('./lib/core.js').server(); cs.fails.forEach(fail); cs.oks.forEach(ok); } catch (e) { fail('core skills check crashed: ' + String(e).slice(0, 200)); }   /* CORE GROWTH: the one way to add a skill (src/CoreSkills.js) */

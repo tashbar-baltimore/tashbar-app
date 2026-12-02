@@ -40,6 +40,8 @@ Ordered from the HoS's image account by email (Game Builder prompt v2, Part 5). 
 
 ## Status
 - 2026-12-02: ordered by email (subject "Tashbar picture order SS-1: The Shining Shul, 20 pictures").
+- 2026-12-02: 10 arrived. **In the library and used** (checked against the order and the rules): ss-shul-dawn, ss-shul-sun (#2, #3: each window has one plain horizontal sash rail, no cross; used until SS-2 #1-2 arrive), ss-chazzan (#12), ss-shemoneh-esrei (#15, for World 4), ss-fx (#19), ss-tex-wood (#20).
+  **Not used, they break a picture rule (for the HoS to decide, never used or dropped quietly):** ss-siddur-shelf (#13: an arched doorway and an arched window with crossed panes behind the shelf) and ss-door (#14: both windows have crossbars making cross shapes). A redraw (plain rectangular doorway, single-pane windows) or a one-time exception is the HoS's call. **No longer used** (the young cast, before "Counted"): ss-title (#1), ss-zeidy-returns (#18).
 
 ## Order SS-2 (2026-12-02): the "Counted" direction (HoS: older boy, mentor, calmer style, plain windows)
 Emailed in the SS-1 thread. **Stop** the SS-1 items not yet sent that use the young Zoomers (4-11, 16-17); SS-1's title and Zeidy's return (1, 18) are no longer used. **Keep:** the room (2, 3, redrawn as below), chazzan (12), siddur shelf (13), door (14), the man in Shemoneh Esrei (15), effects (19), wood (20).
