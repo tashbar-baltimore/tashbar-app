@@ -22,10 +22,10 @@
     A3: function (a) { return ['Two numbers that make 10 are partners.', 'Hold up 10 fingers. Put down ' + a + '. How many are still up?', a + ' and ' + (10 - a) + ' are partners: ' + a + ' + ' + (10 - a) + ' = 10.']; },
     A4: function (a, b) { var s = Math.min(a, b); return ['Find the double of the smaller number: ' + s + ' + ' + s + ' = ' + (s + s) + '.', 'The other number is 1 more, so add 1.', s + s + ' + 1 = ' + (s + s + 1) + '.']; },
     A5: function (a, b) { var n = b === 9 || b === 8 ? b : a, o = n === b ? a : b; return ['Adding ' + n + ' is close to adding 10.', 'Add 10: ' + o + ' + 10 = ' + (o + 10) + '.', 'Then take away ' + (10 - n) + ': ' + (o + 10) + ' − ' + (10 - n) + ' = ' + (o + n) + '.']; },
-    A6: function (a, b) { var big = Math.max(a, b), sm = Math.min(a, b); if (a + b <= 10) return ['Start at the bigger number: ' + big + '.', sm ? 'Count up ' + sm + ' more.' : 'Adding 0 keeps the number the same.', big + ' + ' + sm + ' = ' + (a + b) + '.'];
+    A6: function (a, b) { var big = Math.max(a, b), sm = Math.min(a, b); if (big === 10 && sm) return ['10 plus a number: the number goes after the 1.', '10 + ' + sm + ' = ' + (10 + sm) + '.']; if (a + b <= 10) return ['Start at the bigger number: ' + big + '.', sm ? 'Count up ' + sm + ' more.' : 'Adding 0 keeps the number the same.', big + ' + ' + sm + ' = ' + (a + b) + '.'];
       var fill = 10 - big; return ['Start with the bigger number: ' + big + '.', 'Take ' + fill + ' from the ' + sm + ' to make 10: ' + big + ' + ' + fill + ' = 10.', 'Add what is left: 10 + ' + (sm - fill) + ' = ' + (a + b) + '.']; },
     S1: function (a, b) { return ['Turn it around into adding: ' + b + ' + ? = ' + a + '.', 'Count up from ' + b + ' to ' + a + '.', 'How many you counted is the answer.']; },
-    S2: function (a, b) { var t = a - 10; return ['Take away down to 10 first: ' + a + ' − ' + t + ' = 10.', 'You still need to take away ' + (b - t) + ' more.', '10 − ' + (b - t) + ' = ' + (a - b) + '.']; },
+    S2: function (a, b) { var t = a - 10; if (b === t) return ['Take away the ones.', a + ' − ' + b + ' = 10.']; return ['Take away down to 10 first: ' + a + ' − ' + t + ' = 10.', 'You still need to take away ' + (b - t) + ' more.', '10 − ' + (b - t) + ' = ' + (a - b) + '.']; },
     M1: function () { return ['Any number times 0 is 0: zero groups is nothing.', 'Any number times 1 stays the same: one group of it.', 'Look for the 0 or the 1 first.']; },
     M2: function (a, b) { var n = a === 2 ? b : a; return ['Times 2 is a double.', n + ' + ' + n + ' = ' + (n * 2) + '.', 'So ' + n + ' × 2 = ' + (n * 2) + '.']; },
     M3: function (a, b) { if (a === 10 || b === 10) { var t = a === 10 ? b : a; return ['Times 10: put a 0 at the end of the other number.', t + ' with a 0 at the end is ' + (t * 10) + '.', 'So ' + a + ' × ' + b + ' = ' + (a * b) + '.']; }
@@ -113,12 +113,12 @@
   }
 
   function sky() {
-    if (ART.sky) { cover(ART.sky, null, 0); return; }
+    if (ART.sky) { cover(ART.sky, null, 0, 0.14); return; }
     var g = X.createLinearGradient(0, 0, 0, V.h * 0.62); g.addColorStop(0, '#5fb1ec'); g.addColorStop(1, '#cfeaf9'); X.fillStyle = g; X.fillRect(0, 0, V.w, V.h);
     var sx = V.w * 0.84, sy = V.h * 0.12, sg = X.createRadialGradient(sx, sy, 4, sx, sy, V.h * 0.35); sg.addColorStop(0, 'rgba(255,248,214,.95)'); sg.addColorStop(0.15, 'rgba(255,236,170,.5)'); sg.addColorStop(1, 'rgba(255,236,170,0)'); X.fillStyle = sg; X.fillRect(0, 0, V.w, V.h);
   }
   function mountains() {
-    if (ART.far) { var W0 = artW(ART.far), H0 = ART.far[0].naturalHeight, w = V.w * 1.2, h = H0 * w / W0, px = -(V.camZ + 6) * 2.5; drawArt(ART.far, (V.w - w) / 2 + px - (CX() - V.w / 2) * -0.3, HZ() + 18 - h * 0.92, w, h); return; }
+    if (ART.far) { var W0 = artW(ART.far), H0 = ART.far[0].naturalHeight, w = V.w * 1.2, h = H0 * w / W0, px = -(V.camZ + 6) * 2.5; var fx = Math.max(V.w - w, Math.min(0, (V.w - w) / 2 + px - (CX() - V.w / 2) * -0.3)); drawArt(ART.far, fx, HZ() + 18 - h * 0.92, w, h); return; }   /* always covers the full width */
     var layers = [['#9cb9d6', 0.2, 0.34, 0.02], ['#7fa3c4', 0.3, 0.38, 0.05], ['#6a91b3', 0.42, 0.43, 0.09]];
     layers.forEach(function (L, li) {
       var base = V.h * L[2], amp = V.h * L[1], shift = (V.camZ + 6) * L[3] * 30;
@@ -189,7 +189,7 @@
   function stone(i, lift, glow, ghost, warn) {
     var z = i * SP + SP / 2, y = lift, x0 = -SW / 2, x1 = SW / 2, z0 = z - SD / 2, z1 = z + SD / 2;
     var top = [P(x0, y + SH, z0), P(x1, y + SH, z0), P(x1, y + SH, z1), P(x0, y + SH, z1)], front = [P(x0, y + SH, z0), P(x1, y + SH, z0), P(x1, y, z0), P(x0, y, z0)];
-    if (ghost) { X.lineWidth = 1.5; quad(front, 'rgba(90,80,70,.28)'); quad(top, warn ? 'rgba(255,190,170,.55)' : 'rgba(225,215,195,.38)', warn ? 'rgba(220,90,70,.8)' : 'rgba(255,255,255,.6)'); return; }
+    if (ghost) { X.lineWidth = 1.5; quad(front, 'rgba(90,80,70,.28)'); quad(top, warn ? 'rgba(255,190,170,.6)' : 'rgba(215,203,180,.55)', warn ? 'rgba(220,90,70,.85)' : 'rgba(255,255,255,.7)'); return; }
     var shade = 0.92 + 0.16 * rnd(i + 3);
     quad(front, 'rgb(' + Math.round(150 * shade) + ',' + Math.round(126 * shade) + ',' + Math.round(96 * shade) + ')');
     quad(top, glow > 0 ? 'rgba(' + Math.round(214 + 41 * glow) + ',' + Math.round(190 + 30 * glow) + ',' + Math.round(140 - 40 * glow) + ',1)' : 'rgb(' + Math.round(208 * shade) + ',' + Math.round(186 * shade) + ',' + Math.round(150 * shade) + ')', 'rgba(90,70,40,.35)');
@@ -256,7 +256,8 @@
     story: { lines: ['The trail up the mountain crosses deep valleys.', 'The bridges are gone!', 'Every right answer puts down a stone. Build each bridge and climb to the top.'], say: 'The trail up the mountain crosses deep valleys. The bridges are gone! Every right answer puts down a stone. Build each bridge and climb to the top.' },
     answer: function (lv, d) { return calc(lv.op, d[0], d[1]); },
     show: function (it) { if (it.op === '+?') return { pre: it.d[0] + ' + ', post: ' = ' + it.d[1], text: it.d[0] + ' + ? = ' + it.d[1], say: it.d[0] + ' plus what makes ' + it.d[1] + '?' }; return { text: it.d[0] + ' ' + OPS[it.op] + ' ' + it.d[1], say: it.d[0] + ' ' + OPW[it.op] + ' ' + it.d[1] }; },
-    howTo: function (it) { var steps = (TIPS[it.lv] || TIPS.A6)(it.d[0], it.d[1]); return { steps: steps.slice(0, -1).concat(['Now you try: ' + (it.op === '+?' ? it.d[0] + ' + ? = 10' : it.d[0] + ' ' + OPS[it.op] + ' ' + it.d[1]) + '.']), example: example(it) }; },
+    howTo: function (it) { var steps = (TIPS[it.lv] || TIPS.A6)(it.d[0], it.d[1]); var ans = String(calc(it.op, it.d[0], it.d[1])), hide = function (x) { return x.replace(new RegExp('(^|[^0-9])' + ans + '(?![0-9])', 'g'), '$1?'); };
+      return { steps: steps.slice(0, -1).map(hide).concat(['Now you try: ' + (it.op === '+?' ? it.d[0] + ' + ? = 10' : it.d[0] + ' ' + OPS[it.op] + ' ' + it.d[1]) + '.']), example: example(it) }; },
     why: why,
     world: {
       mount: function (el, api) {
@@ -278,7 +279,7 @@
       },
       roundEnd: function (s) {
         if (!V) return;
-        if (V.stones >= V.need) { V.done = 1; V.camZt = endZ() - BACK() + 1.5; }
+        if (V.stones >= V.need) { V.done = 1; V.camZt = endZ() - BACK() - 2.5; }   /* stop short of the landing so the lit lanterns show ahead */
         if (s.mastered || s.bossWon) V.summit = V.t + 1.6;   /* the summit picture rises behind the end card */
         var n = s.mastered || s.bossWon ? 46 : s.newBest ? 30 : 18; burstAt(V.w * 0.5, V.h * 0.32, n, ['#ffd65a', '#fff3c4', '#7cc4f2', '#ffffff']);
       },

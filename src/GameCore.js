@@ -16,7 +16,7 @@
        gap map.
    Calls (boys; staff may look): gcMine(token, sid, game), gcStart(token, sid, game) -> a single-use round id, gcSave(token, sid, game, round). Kindergarten and Grade 1 boys: { ok:false, why:'k1' }. */
 var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
-var GC = { TAB: 'MS_Games', H: ['sid', 'game', 'json', 'updated'], CAP_CENTS: 2500, FAST_MS: 400, MIN_Q: 12, ACC: 0.9, MAX_ANS: 40, KEEP_DAYS: 21, OPEN: 5, MISS: 8 };
+var GC = { TAB: 'MS_Games', H: ['sid', 'game', 'json', 'updated'], CAP_CENTS: 2500, FAST_MS: 400, MIN_Q: 12, ACC: 0.9, MAX_ANS: 40, KEEP_DAYS: 21, OPEN: 5, MISS: 8, MIN_GAP_MS: 650 };
 
 function gcDay_() { return moneyDay_(); }   /* tests replace this with the day of their made-up clock */
 function gcNow_() { return Date.now(); }    /* and this with their made-up clock in ms */
@@ -100,9 +100,10 @@ function gcMine(token, sid, game) {
    It is kept in his state with the time it was given; gcSave takes it once, and refuses answers whose times add up to more than the time that
    really passed. At most GC.OPEN unfinished rounds are kept. */
 function gcStart(token, sid, game) {
-  gcAuth_(token, sid); sid = String(sid);
+  var sess = gcAuth_(token, sid); sid = String(sid);
   var G = gcGame_(game); G.id = String(game);
   if (gcYoung_(sid)) return { ok: false, why: 'k1' };
+  if (sess.role !== 'kid') return { ok: true, id: 'look' + Utilities.getUuid().replace(/-/g, '').slice(0, 12) };   /* staff only look: nothing is saved */
   var lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
     var st = gcState_(sid, G.id), id = 'r' + Utilities.getUuid().replace(/-/g, '').slice(0, 20);
@@ -127,10 +128,13 @@ function gcSave(token, sid, game, round) {
     var day = gcDay_(), grade = gcGrade_(sid), target = gcTarget_(G, grade), st = gcState_(sid, G.id);
     if (!kid) { var v0 = gcView_(G, st, sid, grade, day); return { ok: true, look: true, paid: [], cents: 0, bad: 0, qualified: false, newBest: false, best: 0, mastered: [], placedNow: [], cur: v0.cur, today: v0.today, levels: v0.levels, masteredSkills: v0.masteredSkills, boss: v0.boss, balance: msBalanceDollars_(sid) }; }
     st.open = st.open || {};
-    var issued = st.open[rid]; if (!issued) return { ok: false, why: 'round' };   /* not a round the server gave, or already saved */
+    st.done = st.done || {};
+    if (st.done[rid]) { var v1 = gcView_(G, st, sid, grade, day); return { ok: true, again: true, paid: [], cents: 0, bad: 0, qualified: false, newBest: false, best: 0, mastered: [], placedNow: [], cur: v1.cur, today: v1.today, levels: v1.levels, masteredSkills: v1.masteredSkills, bossDays: v1.boss, balance: msBalanceDollars_(sid) }; }   /* the same round again (a lost reply): already saved, nothing more */
+    var issued = st.open[rid]; if (!issued) return { ok: false, why: 'round' };   /* not a round the server gave */
     delete st.open[rid];
     var used = answers.reduce(function (a, x) { return a + Math.max(0, Number(x && x.ms) || 0); }, 0);
-    if (used > gcNow_() - issued + 5000) return { ok: false, why: 'time' };
+    if (used > gcNow_() - issued + 5000 || gcNow_() - issued < answers.length * GC.MIN_GAP_MS) return { ok: false, why: 'time' };   /* longer than the real time, or faster than a boy can answer and see each stone */
+    st.done[rid] = 1; var dk = Object.keys(st.done); while (dk.length > 8) delete st.done[dk.shift()];
     var cur = gcCur_(G, st), curIdx = cur ? gcIdx_(G, cur) : G.levels.length;
     var spent = gcTodayCents_(sid, day), paid = [], cents = 0, ev = [], stats = {}, streak = 0, bad = 0;
     var chOf = function (id) { var l = G.levels[gcIdx_(G, id)]; return l ? l.ch : ''; };
@@ -140,7 +144,7 @@ function gcSave(token, sid, game, round) {
        chapter or the one just before, once a day */
     var bossOk = mode === 'boss' && chIdx(bossCh) >= 0 && G.levels.filter(function (l) { return l.ch === bossCh; }).every(function (l) { var x = st.lv[l.id]; return x && gcDone_(x.s); });
     st.bossPaid = st.bossPaid || {};
-    var bossPays = bossOk && (!cur || chIdx(bossCh) >= chIdx(chOf(cur)) - 1) && st.bossPaid[bossCh] !== day;
+    var bossPays = bossOk && !st.boss[bossCh] && (!cur || chIdx(bossCh) >= chIdx(chOf(cur)) - 1) && st.bossPaid[bossCh] !== day;
     function pay(rule, key, why) {
       var c = Math.min(moneyRule_(rule), GC.CAP_CENTS - spent); if (c <= 0) return;
       var row = moneyPost_({ sid: sid, type: 'earn', cents: c, key: 'gc:' + sid + ':' + day + ':' + G.id + ':' + key, reason: G.name + ' · ' + why, itemId: G.id });
@@ -151,15 +155,15 @@ function gcSave(token, sid, game, round) {
       if (right == null || (mode === 'boss' && chOf(lvId) !== bossCh)) { bad++; streak = 0; return; }
       var ms = Math.max(0, Math.min(600000, Math.round(Number(a.ms) || 0))), ok = String(a.g == null ? '' : a.g).trim() === right;
       var lv = G.levels[gcIdx_(G, lvId)], s = stats[lvId] = stats[lvId] || { n: 0, ok: 0, ms: [], allFast: true };
-      s.n++; if (ok && ms >= GC.FAST_MS) s.ms.push(ms); if (ok) s.ok++;
-      if (!ok || ms > target || ms < GC.FAST_MS) s.allFast = false;   /* taps too fast to be real never count toward speed, a best or placement */
+      var helped = !!a.h; s.n++; if (ok && !helped && ms >= GC.FAST_MS) s.ms.push(ms); if (ok && !helped) s.ok++;   /* after How to do it: practice, not proof (no pay, no strong-round count) */
+      if (ok && (ms > target || ms < GC.FAST_MS)) s.allFast = false;   /* taps too fast to be real (or slower than the goal) never count toward speed, a best or placement */
       ev.push([new Date(), sid, String(lv.skill || '').slice(0, 40), 'game', (G.id + ' ' + lvId + ' ' + JSON.stringify(a.d)).slice(0, 120), ok ? 1 : 0, a.h ? 0 : 1, 1, a.h ? 1 : 0, Math.round(ms / 1000)]);
       /* the facts he missed come back in later rounds (kept per level, at most GC.MISS) until he gets them right */
       var xl = st.lv[lvId] = st.lv[lvId] || {}, key = JSON.stringify(a.d); xl.miss = (xl.miss || []).filter(function (m) { return JSON.stringify(m) !== key; });
       if (!ok) { xl.miss.push(a.d); if (xl.miss.length > GC.MISS) xl.miss.shift(); }
       /* a paying answer: right, not too fast to be real, and at his level (or one below); in a chapter test, a chapter that may pay today.
          Only paying answers build the 10-in-a-row streak; a wrong answer ends it. */
-      var counts = mode !== 'place' && ok && ms >= GC.FAST_MS && (mode === 'boss' ? bossPays : gcIdx_(G, lvId) >= curIdx - 1);
+      var counts = mode !== 'place' && ok && !helped && ms >= GC.FAST_MS && (mode === 'boss' ? bossPays : gcIdx_(G, lvId) >= curIdx - 1);
       if (!ok) streak = 0;
       if (!counts) return;
       streak++;
@@ -174,7 +178,7 @@ function gcSave(token, sid, game, round) {
       for (var k = 0; k < G.levels.length; k++) {
         var id = G.levels[k].id, s0 = stats[id];
         if (!s0) break;
-        if (s0.n >= 2 && s0.allFast) { var x0 = st.lv[id] = st.lv[id] || {}; if (!gcDone_(x0.s)) { x0.s = 'placed'; out.placedNow.push(id); } }
+        if (s0.ok >= 2 && s0.n - s0.ok <= 1 && s0.allFast) {   /* 2 right (at speed) out of at most 3 */ var x0 = st.lv[id] = st.lv[id] || {}; if (!gcDone_(x0.s)) { x0.s = 'placed'; out.placedNow.push(id); } }
         else break;
       }
       st.placed = true;
@@ -198,9 +202,10 @@ function gcSave(token, sid, game, round) {
     } else if (bossOk) {
       var n = 0, okn = 0, all = []; Object.keys(stats).forEach(function (id) { n += stats[id].n; okn += stats[id].ok; all = all.concat(stats[id].ms); });
       out.boss = { n: n, right: okn, need: GC.MIN_Q };
-      if (n >= GC.MIN_Q && okn / n >= GC.ACC && gcMedian_(all) <= target) {
-        st.boss[bossCh] = st.boss[bossCh] || day; out.bossWon = bossCh;
-        G.levels.forEach(function (l) { var x = st.lv[l.id]; if (l.ch === bossCh && x && x.s === 'placed') { x.s = 'mastered'; out.mastered.push(l.id); } });   /* the chapter test proves the placed levels */
+      if (n >= GC.MIN_Q && okn / n >= GC.ACC && all.length && gcMedian_(all) <= target) {
+        st.boss[bossCh] = st.boss[bossCh] || day; out.bossWon = bossCh; st.bossTry = st.bossTry || {};
+        /* the chapter test is one strong day for each placed level: a second strong day (another round or test, another day) masters it */
+        G.levels.forEach(function (l) { var x = st.lv[l.id]; if (l.ch === bossCh && x && x.s === 'placed') { x.q = x.q || []; if (x.q.indexOf(day) < 0) x.q.push(day); if (x.q.length >= 2) { x.s = 'mastered'; out.mastered.push(l.id); } } });
       }
     }
     var d = st.days[day] = st.days[day] || { r: 0, ms: 0 };

@@ -100,13 +100,15 @@
       var ls = v.levels.filter(function (l) { return l.ch === c.id; }), all = ls.length && ls.every(done), won = v.boss && v.boss[c.id];
       return '<div class="tlg-ch"><b>' + esc(c.name) + '</b>' + (won ? ' ' + K().pill('prog', 'You passed the chapter test!') : '') + '<div class="tlg-stones">' +
         ls.map(function (l) { var s0 = l.id === v.cur ? 'working' : l.state; return '<span class="tlg-st ' + esc(s0) + '">' + esc(l.name) + (l.best ? ' · best ' + (l.best / 1000).toFixed(1) + ' seconds' : '') + '</span>'; }).join('') + '</div>' +
-        (all && !won ? '<div class="tlg-acts">' + K().quiet('Chapter test: ' + c.name, 'data-tlg="boss" data-ch="' + esc(c.id) + '"') + '</div>' : '') + '</div>';
+        (all && (!won || ls.some(function (l) { return l.state === 'placed'; })) ? '<div class="tlg-acts">' + K().quiet('Chapter test: ' + c.name, 'data-tlg="boss" data-ch="' + esc(c.id) + '"') + '</div>' : '') + '</div>';
     }).join('');
     var main = cur ? K().main('Build: ' + cur.name, 'data-tlg="play"') : '';
+    var old = v.levels.filter(function (l) { return l.state === 'placed'; })[0] || v.levels.filter(function (l) { return l.state === 'mastered'; }).sort(function (a, b) { return (b.best || 9e9) - (a.best || 9e9); })[0];   /* a placed bridge first (one more strong day masters it), else his slowest built one */
+    var oldBtn = old ? K().quiet('Practise an old bridge: ' + old.name, 'data-tlg="old" data-lv="' + esc(old.id) + '"') : '';
     S.say = cur ? 'Your next bridge is ' + cur.name + '.' : 'You built every bridge!';
     paint(top(g.name, moneyPill()) + '<div class="tlg-panel">' + (note ? '<p><b>' + esc(note) + '</b></p>' : '') +
       (cur ? '<p>Next bridge: <b>' + esc(cur.name) + '</b>' + (cur.days ? '. Strong rounds: ' + cur.days + ' of 2 days. One more day builds it for good.' : '') + '</p>' : '<h2>Every bridge is built!</h2><p>Come back to keep them strong.</p>') +
-      '<div class="tlg-acts">' + main + K().quiet(S.push ? 'Hard mode: on' : 'Hard mode: off', 'data-tlg="push"') + '</div>' +
+      '<div class="tlg-acts">' + main + K().quiet(S.push ? 'Hard mode: on' : 'Hard mode: off', 'data-tlg="push"') + oldBtn + '</div>' +
       '<p style="font-size:15px;color:#617088">' + (S.push ? 'Hard mode: 30 stones and a faster goal. For when you want to push yourself.' : 'Each right answer puts down a stone. 20 stones build the bridge. Goal: ' + (v.target / 1000).toFixed(0) + ' seconds a fact.') + '</p>' +
       '<div class="tlg-map">' + chs + '</div></div>');
     world('scene', { kind: 'map', level: cur });
@@ -129,7 +131,9 @@
   function itemFrom(lvId, fromMiss) {
     var l = lvOf(lvId), pool = l.items;
     if (S.round && S.round.mode === 'place' && l.op === '×') { var hard = pool.filter(function (d) { return d[0] > 1 && d[1] > 1; }); if (hard.length) pool = hard; }   /* placement: no 0 or 1 facts on a times bridge */
-    var d = fromMiss && l.miss && l.miss.length ? pick(l.miss) : pick(pool); return { lv: lvId, d: d, a: rightOf(lvId, d), op: l.op };
+    var R0 = S.round, ms = fromMiss && l.miss ? l.miss.filter(function (m) { var k = JSON.stringify(m); return !(R0 && ((R0.fixed || {})[k] || ((R0.served || {})[k] || 0) >= 2)); }) : [];
+    var d = ms.length ? pick(ms) : pick(pool); if (R0 && ms.length) { R0.served = R0.served || {}; var kk = JSON.stringify(d); R0.served[kk] = (R0.served[kk] || 0) + 1; }
+    return { lv: lvId, d: d, a: rightOf(lvId, d), op: l.op };
   }
   function chooseItem() {
     var R = S.round, v = S.view, n = R.answers.length;
@@ -139,6 +143,7 @@
     var ci = idxOf(R.lv), prev = [], old = [];
     v.levels.forEach(function (l, i) { if (i < ci && done(l)) { if (i >= ci - 1) prev.push(l.id); else old.push(l.id); } });
     if (!prev.length) { for (var j = ci - 1; j >= 0; j--) if (done(v.levels[j])) { prev.push(v.levels[j].id); break; } old = old.filter(function (x) { return prev.indexOf(x) < 0; }); }
+    if (R.ease > 0 && prev.length) { R.ease--; return itemFrom(pick(prev)); }   /* he is struggling: a few easier facts to get his feet back */
     var left = R.need - R.stones, needCur = 12 - R.onLv;   /* the server counts a round only with 12+ answers on his level: never let that slip out of reach */
     var r = rnd(100), id = needCur >= left || r < 70 || (!prev.length && !old.length) ? R.lv : r < 90 && prev.length ? pick(prev) : old.length ? pick(old) : (prev.length ? pick(prev) : R.lv);
     var it, tries = 0; do { it = itemFrom(id, id === R.lv && rnd(100) < 30); tries++; } while (tries < 6 && JSON.stringify([it.lv, it.d]) === R.last);
@@ -156,7 +161,7 @@
     var pace = '';
     if (R.mode !== 'place' && R.answers.length >= 5) {
       var oks = R.answers.filter(function (a) { return a.ok; }), acc = oks.length / R.answers.length;
-      if (acc >= 0.8) { var med = median(oks.map(function (a) { return a.ms; })); pace = k.pill('rank', (med / 1000).toFixed(1) + ' seconds a fact' + ((lvOf(R.lv) || {}).best ? ' · your best ' + ((lvOf(R.lv).best) / 1000).toFixed(1) : '')); }
+      if (acc >= 0.8) { var med = median(oks.map(function (a) { return a.ms; }).filter(function (x) { return x >= 400; })); pace = k.pill('rank', (med / 1000).toFixed(1) + ' seconds a fact' + ((lvOf(R.lv) || {}).best ? ' · your best ' + ((lvOf(R.lv).best) / 1000).toFixed(1) : '')); }
     }
     var keys = '';
     ['1', '2', '3', '4', '5', '6', '7', '8', '9'].forEach(function (d) { keys += k.quiet(d, 'data-tlg="k" data-k="' + d + '"'); });
@@ -183,44 +188,46 @@
     R.answers.push({ lv: it.lv, d: it.d, g: R.typed, ms: ms, h: R.helped ? 1 : 0, ok: ok });
     var card = document.getElementById('tlg-card');
     if (ok) {
-      R.streak++; if (R.mode !== 'place') R.stones++;
+      R.streak++; if (R.mode !== 'place') R.stones++; R.fixed = R.fixed || {}; R.fixed[JSON.stringify(it.d)] = 1;
       if (card) card.classList.add('ok');
       sfx(R.streak && R.streak % 10 === 0 ? 'combo' : 'right');
       world('answer', { ok: true, item: it, ms: ms, streak: R.streak, stones: R.stones, need: R.need });
-      setTimeout(after, reduce() ? 120 : 260);
+      R.timer = setTimeout(after, reduce() ? 120 : 260);
     } else {
       R.streak = 0; if (card) card.classList.add('no'); sfx('wrong');
+      R.recent = (R.recent || []).concat([R.answers.length]).filter(function (x) { return x > R.answers.length - 5; }); if (R.recent.length >= 2) { R.ease = 3; R.recent = []; }
       var n = R.answers.length; if (R.mode !== 'place') R.due.push({ at: n + 3, item: it }, { at: n + 8, item: it });   /* a miss comes back 3 and 8 answers later */
       world('answer', { ok: false, item: it, ms: ms, streak: 0, stones: R.stones, need: R.need });
       var g = GAMES[S.id], pic = ''; try { pic = g.why ? g.why(it) : ''; } catch (e) { pic = ''; }
       drawPlay('<div class="tlg-typed">You typed <s>' + esc(R.typed) + '</s></div><div class="tlg-why">' + pic + '</div>', true);
       S.say = show(it).say + ' is ' + it.a + '.';
-      setTimeout(after, 2200);
+      R.timer = setTimeout(after, 2200);
     }
   }
   function after() {
     var R = S.round; if (!R) return;
     if (R.mode === 'place') {
       var last = R.answers[R.answers.length - 1], tgt = S.view.target;
-      if (!last.ok || last.ms > tgt) R.pfail = true;
-      R.pn++;
-      if (R.pn >= 2) { if (R.pfail || R.pi >= R.plan.length - 1) return endRound(); R.pi++; R.pn = 0; }
+      R.pn++; if (last.ok && last.ms <= tgt && last.ms >= 400) R.pok = (R.pok || 0) + 1; else if (last.ok) R.pslow = true;
+      var wrong = R.pn - (R.pok || 0), pass = R.pok >= 2 && !R.pslow && wrong <= 1, fail = R.pslow || wrong >= 2;   /* 2 right out of at most 3, at speed */
+      if (pass || fail || R.pn >= 3) { if (!pass || R.pi >= R.plan.length - 1 || R.answers.length >= 38) return endRound(); R.pi++; R.pn = 0; R.pok = 0; R.pslow = false; }
       return nextItem();
     }
     if (R.stones >= R.need || R.answers.length >= 40) return endRound();
     nextItem();
   }
   function endRound() {
-    var R = S.round; S.screen = 'saving'; R.lock = true;
+    var R = S.round; S.screen = 'saving'; R.lock = true; clearTimeout(R.timer);
     paint(top(GAMES[S.id].name) + '<div class="tlg-panel"><h2>Saving your bridge…</h2></div>');
     var payload = { id: R.id, mode: R.mode, lv: R.lv, push: !!S.push, answers: R.answers.map(function (a) { return { lv: a.lv, d: a.d, g: a.g, ms: a.ms, h: a.h }; }) };
-    call('gcSave', tok(), st().id, S.id, payload).then(function (res) { saved(res); }).catch(function (e) {
+    call('gcSave', tok(), st().id, S.id, payload).then(function (res) { if (S) saved(res); }).catch(function (e) {
+      if (!S) return; if (S.closeAfter) { S.closeAfter = false; S.round = null; S.screen = 'closing'; return close(); }
       S.screen = 'error';
       paint(top(GAMES[S.id].name) + '<div class="tlg-panel"><h2>We could not save that round</h2><p>Your answers are still here. Check the internet and try again.</p><div class="tlg-acts">' + K().main(K().WORDS.tryAgain, 'data-tlg="retry"') + '</div></div>');
     });
   }
   function saved(res) {
-    if (S.closeAfter) { S.round = null; S.closeAfter = false; if (res && res.ok && res.balance != null && st()) st().balance = res.balance; return close(); }
+    if (S.closeAfter) { S.round = null; S.closeAfter = false; S.screen = 'closing'; if (res && res.ok && res.balance != null && st()) st().balance = res.balance; return close(); }
     var R = S.round; if (!res || !res.ok) { S.screen = 'error'; paint(top(GAMES[S.id].name) + '<div class="tlg-panel"><h2>That did not save</h2><p>' + esc(res && res.why === 'k1' ? 'This game is for older boys.' : res && (res.why === 'round' || res.why === 'time') ? 'That round could not count. Start a new one.' : 'Please try again.') + '</p><div class="tlg-acts">' + K().main(K().WORDS.close, 'data-tlg="close"') + '</div></div>'); return; }
     S.view.levels = res.levels || S.view.levels; S.view.cur = res.cur; S.view.today = res.today || S.view.today; S.view.boss = res.bossDays || S.view.boss; if (R.mode === 'place') S.view.placed = true;
     var s0 = st();
@@ -236,7 +243,7 @@
       S.round = null;
       return map((res.placedNow || []).length ? 'You already know ' + res.placedNow.length + (res.placedNow.length === 1 ? ' bridge' : ' bridges') + '! Your trail starts at ' + (cur ? cur.name : 'the top') + '.' : 'Your trail starts at the first bridge. Let\'s build it!');
     }
-    var oks = R.answers.filter(function (a) { return a.ok; }), acc = R.answers.length ? oks.length / R.answers.length : 0, med = median(oks.map(function (a) { return a.ms; }));
+    var oks = R.answers.filter(function (a) { return a.ok; }), acc = R.answers.length ? oks.length / R.answers.length : 0, med = median(oks.map(function (a) { return a.ms; }).filter(function (x) { return x >= 400; }));
     var tgt = S.view.target * (S.push ? 0.8 : 1);
     var stars = [acc >= 0.9, med && med <= tgt, !R.answers.some(function (a) { return a.h; })];
     var lv = lvOf(R.lv), mastered = (res.mastered || []).length, k = K();
@@ -272,6 +279,8 @@
 
   /* ---------- open and close ---------- */
   function close() {
+    if (!S) return;
+    if (S.screen === 'saving') return;   /* saving: the game closes itself when the save comes back */
     if (S && S.round && S.round.answers.length && (S.screen === 'play' || S.screen === 'how')) { S.closeAfter = true; return endRound(); }   /* never throw away answers he already gave */
     try { var w = GAMES[S.id].world; if (w && w.destroy) w.destroy(S.api); } catch (e) {}
     document.removeEventListener('keydown', onKey, true);
@@ -295,6 +304,7 @@
     if (a === 'say') return say(S.say || '');
     if (a === 'go') { sfx('tap'); return S.view.placed ? map() : startRound('place'); }
     if (a === 'play') { sfx('lesson'); return startRound('play'); }
+    if (a === 'old') { sfx('lesson'); return startRound('play', b.getAttribute('data-lv')); }
     if (a === 'boss') { sfx('lesson'); return startRound('boss', b.getAttribute('data-ch')); }
     if (a === 'map') { sfx('tap'); return map(); }
     if (a === 'push') { S.push = !S.push; sfx(S.push ? 'toggleOn' : 'toggleOff'); return map(); }

@@ -100,9 +100,12 @@ function server() {
 
   /* 5. a resent or invented round pays nothing; answers longer than the real time are refused; wrong answers, too-fast taps, low levels and staff pay nothing */
   const before = gcCents();
-  const again = res('gcSave', A.token, SID, 'sky', R1); if (!again || again.ok !== false || gcCents() !== before) f('a resent round (same id) must be refused and pay nothing');
+  const again = res('gcSave', A.token, SID, 'sky', R1); if (!again || !again.again || again.cents !== 0 || gcCents() !== before) f('a resent round (same id, a lost reply) is answered as already saved and pays nothing');
   const made = res('gcSave', A.token, SID, 'sky', Object.assign({}, R1, { id: 'madeup1234' })); if (!made || made.ok !== false || gcCents() !== before) f('a round id the server did not give must be refused');
   const quick = res('gcSave', A.token, SID, 'sky', round('S1', 20, 40000)); if (!quick || quick.ok !== false || quick.why !== 'time') f('answer times longer than the real time must be refused (got ' + JSON.stringify(quick && (quick.why || quick.cents)) + ')');
+  const id0 = res('gcStart', A.token, SID, 'sky').id; tick(3000); const bot = res('gcSave', A.token, SID, 'sky', round('S1', 20, 450, 'play', id0)); if (!bot || bot.ok !== false || bot.why !== 'time') f('a round saved faster than a boy can answer must be refused (got ' + JSON.stringify(bot && (bot.why || bot.cents)) + ')');
+  const help = round('S1', 12, 1500); help.answers.forEach(a => { a.h = 1; }); const rh = res('gcSave', A.token, SID, 'sky', help); if (!rh || rh.cents !== 0 || rh.qualified) f('answers after How to do it pay nothing and do not count as a strong round (got ' + JSON.stringify(rh && { c: rh.cents, q: rh.qualified }) + ')');
+  const look = res('gcStart', 'gc-staff', SID, 'sky'), open0 = Object.keys(ev("gcState_('" + SID + "','sky').open || {}")); if (!look || !look.ok || open0.indexOf(look.id) >= 0) f('a staff member\'s round start saves nothing in the boy\'s state');
   const wr = round('S1', 12, 1500); wr.answers.forEach(a => { a.g = String(Number(a.g) + 1); });
   const r2 = res('gcSave', A.token, SID, 'sky', wr); if (!r2 || r2.cents !== 0) f('wrong answers must pay nothing (got ' + JSON.stringify(r2 && r2.cents) + ')');
   const miss = ev("gcState_('" + SID + "','sky').lv.S1.miss"); if (!Array.isArray(miss) || !miss.length) f('the facts he missed must be kept for later rounds');
@@ -127,7 +130,12 @@ function server() {
   const c1 = []; ['A1', 'A2', 'A3', 'A4', 'A5', 'A6'].forEach(id => { for (let i = 0; i < 3; i++) c1.push(ans(id, items(id)[i + 3], 1500)); });
   const b1 = res('gcSave', A.token, SID, 'sky', { id: start(), mode: 'boss', lv: 'c1', answers: c1 });
   if (!b1 || b1.bossWon !== 'c1' || b1.cents !== 0) f('the Meadow Valley test two chapters back can be won but pays nothing (got ' + JSON.stringify(b1 && { w: b1.bossWon, c: b1.cents, e: b1.error, why: b1.why }) + ')');
-  if (!b1 || !(b1.masteredSkills || []).includes('MATH.OPS.L03.03')) f('winning the chapter test masters its placed bridges and MATH.OPS.L03.03');
+  if (!b1 || (b1.masteredSkills || []).includes('MATH.OPS.L03.03')) f('a chapter test is ONE strong day for placed bridges: it must not master the lesson on its own (two-day rule)');
+  setDay('2026-12-08');
+  const c1b = []; ['A1', 'A2', 'A3', 'A4', 'A5', 'A6'].forEach(id => { for (let i = 0; i < 3; i++) c1b.push(ans(id, items(id)[i + 6], 1500)); });
+  const b1b = res('gcSave', A.token, SID, 'sky', { id: start(), mode: 'boss', lv: 'c1', answers: c1b });
+  if (!b1b || !(b1b.masteredSkills || []).includes('MATH.OPS.L03.03') || b1b.cents !== 0) f('a second strong day (the test again, another day) masters the placed bridges and MATH.OPS.L03.03, and a won test never pays again (got ' + JSON.stringify(b1b && { s: b1b.masteredSkills, c: b1b.cents }) + ')');
+  setDay('2026-12-06');
   const c2 = () => { const a = []; ['S1', 'S2'].forEach(id => { for (let i = 0; i < 7; i++) a.push(ans(id, items(id)[i + 1], 1500)); }); return a; };
   const b2 = res('gcSave', A.token, SID, 'sky', { id: start(), mode: 'boss', lv: 'c2', answers: c2() }), b3 = res('gcSave', A.token, SID, 'sky', { id: start(), mode: 'boss', lv: 'c2', answers: c2() });
   if (!b2 || !(b2.cents > 0) || !b3 || b3.cents !== 0) f('a chapter test one chapter back pays once a day (got ' + JSON.stringify([b2 && b2.cents, b3 && b3.cents]) + ')');
@@ -192,7 +200,7 @@ async function page(pg) {
         if (!Q('#tlg canvas')) bad('the 3D world (a canvas) is missing');
         /* 2. placement: A1 right twice, then A2 wrong -> his trail starts at A2 */
         tap('[data-tlg="go"]'); await waitFor(() => TLGAME.state() && TLGAME.state().round);
-        for (let i = 0; i < 4; i++) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && TLGAME.state().screen === 'play'); const R = TLGAME.state().round; if (!R) break; typeAns(R.item.lv === 'A1' ? R.item.a : (Number(R.item.a) + 1)); await sleep(R.item.lv === 'A1' ? 400 : 2400); }
+        for (let i = 0; i < 4; i++) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && TLGAME.state().screen === 'play'); const R = TLGAME.state().round; if (!R) break; await sleep(480); typeAns(R.item.lv === 'A1' ? R.item.a : (Number(R.item.a) + 1)); await sleep(R.item.lv === 'A1' ? 400 : 2400); }
         if (!(await waitFor(() => Q('#tlg [data-tlg="play"]'), 6000))) bad('after placement the trail map with its Build button must show');
         const pl = out.saves.find(x => x.mode === 'place'); if (!pl || pl.answers.length !== 4) bad('placement must save its 4 answers (got ' + JSON.stringify(pl && pl.answers.length) + ')');
         if (!/Doubles/.test((Q('#tlg [data-tlg="play"]') || {}).textContent || '')) bad('the map must offer the next bridge, Doubles');
