@@ -1,0 +1,197 @@
+<!-- PortalSchools.html (ONE DOOR, HoS approval 2026-12-01, docs/ONE-DOOR.md): Administration › Schools › Schools, families and pods (schools).
+     The classic "Schools & Families" overlay (SchoolBuilderPage.html) rebuilt in the staff portal, one page:
+       Every school, family, homeschool pod and group as a card (kids, parents, staff).
+       Start something new (Head of School): 4 steps (what, name and look, kids, parents), then the welcome cards with each new code.
+       One school: its kids (tap to pick; move them to another school, with Undo; new codes and cards), add kids (makes codes),
+         its parents (add one for some of its kids, makes a code), name and look (emoji, colour; the Head of School also renames).
+       Welcome cards print on their own, two to a page. Codes are shown only once.
+     docs/one-door/STAFF-FEATURES.md rows 208-214. Server calls (existing, src/SchoolBuilder.js, src/Access.js): sbLoad, sbCreate, sbAddKids,
+     sbMove, sbNewCode, sbStyle, acSaveParent. Made-up names only in tests. No money here. No double slash in this file. -->
+<style>
+#tp .sbp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+#tp .sbp-card{display:flex;flex-direction:column;gap:4px;text-align:left;border:1px solid var(--line);border-top:6px solid var(--c,#6D28D9);border-radius:16px;background:#fff;padding:14px 16px}
+#tp .sbp-card:hover{border-color:var(--pri)}
+#tp .sbp-card .em{font-size:30px;line-height:1.1}
+#tp .sbp-card .k{font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+#tp .sbp-card b{font-size:17px;font-weight:800}
+#tp .sbp-card span.n{font-size:13.5px;color:var(--mut)}
+#tp .sbp-new{border:2px dashed #a5b4fc;border-top-width:2px;background:#f6f8ff;justify-content:center;align-items:flex-start}
+#tp .sbp-sec{border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px 16px;margin:0 0 14px}
+#tp .sbp-sec h3{font-size:18px;font-weight:800;margin:0 0 6px}
+#tp .sbp-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+#tp .sbp-row .p-in{width:auto;flex:1 1 200px}
+#tp .sbp-row select.p-in{flex:0 0 120px}
+#tp .sbp-steps{display:flex;gap:6px;margin:0 0 16px}#tp .sbp-steps i{flex:1;height:8px;border-radius:9px;background:#e3e7f0}#tp .sbp-steps i.on{background:var(--pri)}
+#tp .sbp-kinds{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+#tp .sbp-kind{border:2px solid var(--line);border-radius:16px;background:#fff;padding:14px;display:flex;flex-direction:column;gap:4px}
+#tp .sbp-kind.on{border-color:var(--pri);background:#eef2ff}
+#tp .sbp-kind i{font-style:normal;font-size:32px}#tp .sbp-kind b{font-size:17px;font-weight:800}#tp .sbp-kind span{font-size:14px;color:var(--mut)}
+#tp .sbp-emo{display:flex;flex-wrap:wrap;gap:6px}
+#tp .sbp-emo button{font-size:24px;width:48px;height:48px;border-radius:12px;border:2px solid var(--line);background:#fff;text-align:center}
+#tp .sbp-emo button.on{border-color:var(--pri);background:#eef2ff}
+#tp .sbp-col{display:flex;flex-wrap:wrap;gap:8px}
+#tp .sbp-col button{width:38px;height:38px;border-radius:50%;border:3px solid #fff;outline:2px solid var(--line)}
+#tp .sbp-col button.on{outline:3px solid var(--ink)}
+#tp .sbp-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#tp .sbp-chips small{color:var(--mut);margin-left:4px}
+#tp .sbp-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:2px solid var(--navy);border-radius:14px;padding:10px 12px;margin:10px 0;background:#fff}
+#tp .sbp-dest{border-radius:999px;padding:7px 13px;font-weight:800;font-size:14px;color:#fff}
+#tp .sbp-err{color:#b42318;font-weight:700;min-height:1.2em;margin:8px 0}
+#tp .sbp-done{background:#eefaf2;border:1px solid #bfe5cc;border-radius:12px;padding:10px 14px;font-size:14.5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+#tp .sbp-done span{flex:1 1 200px}
+#tp .sbp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:12px}
+#tp .sbc{border:2px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;break-inside:avoid;page-break-inside:avoid}
+#tp .sbc .top{padding:10px 14px;color:#fff;font-weight:800;font-size:16px}
+#tp .sbc .mid{padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+#tp .sbc .hi{font-weight:800;font-size:19px}
+#tp .sbc .code{font:900 38px ui-monospace,Menlo,monospace;letter-spacing:.25em}
+#tp .sbc ol{margin:4px 0 0 18px;padding:0;font-size:13px;list-style:decimal}#tp .sbc li{display:list-item}
+#tp .sbc .url{font:12px ui-monospace,monospace;color:var(--mut);word-break:break-all}
+html.sbp-print body>*:not(#tp){display:none!important}
+html.sbp-print #tp{position:static!important;display:block!important}
+html.sbp-print #tp .p-hd,html.sbp-print #tp .p-ph,html.sbp-print #tp .sbp-noprint,html.sbp-print #tp #tpCur,html.sbp-print #tp #tpPF,html.sbp-print #tp #tpPlay,html.sbp-print #tp #tpDr{display:none!important}
+html.sbp-print #tp .p-main{overflow:visible!important}
+html.sbp-print #tp .sbp-cards{grid-template-columns:repeat(2,1fr)}
+@media print{html.sbp-print #tp,html.sbp-print #tp *{visibility:visible!important}}
+@media (max-width:600px){ #tp .sbp-row select.p-in{flex:1 1 100%} }
+</style>
+<script>
+(function wait(){
+ if(!window.TL_PORTAL||!TL_PORTAL.add||!TL_PORTAL.kit) return setTimeout(wait,60);
+ var K=TL_PORTAL.kit, P=K.P, $=K.$, esc=K.esc, call=K.call, tok=K.tok, toast=K.toast;
+ var B=P.SBP={d:null,v:'home',id:'',sel:{},w:null,add:null,par:null,style:null,cards:null,res:null,err:'',busy:false,undo:null,said:''};
+ var KINDS=[['family','🏡','A family','Your own children learning at home.','The Cohen Family'],['homeschool','🌱','A homeschool pod','A few families learning together.','Sunrise Homeschool Pod'],['group','👥','A group','A club, a shiur, a class or a camp.','Thursday Night Shiur'],['school','🏫','A school','A whole school with its own staff.','Yeshiva Ketana of …']];
+ var KNAME={school:'School',family:'Family',homeschool:'Homeschool pod',group:'Group'};
+ var GR=['K','1','2','3','4','5','6','7','8'], TITLES=['Abba','Ima','Mr.','Mrs.','Rabbi','Rebbetzin','Dr.'];
+ function view(){ return P.view==='schools'; }
+ function re(){ if(view()) K.render(); }
+ function msg(e){ return String(e&&e.message||e).replace(/^Error:\s*/,''); }
+ function sch(id){ return ((B.d&&B.d.schools)||[]).filter(function(s){ return s.id===id; })[0]||{id:id,name:id,emoji:'🏫',color:'#6D28D9'}; }
+ function kidName(id){ var k=(B.d.kids||[]).filter(function(x){ return x.id===id; })[0]; return k?k.name:''; }
+ function reload(){ return call('sbLoad',tok()).then(function(d){ B.d=d; re(); }); }
+ function load(){ B.v='home'; B.err=''; B.said=''; B.undo=null; B.d=null; K.render(); reload().catch(function(e){ B.err=msg(e); re(); }); }
+
+ /* ---------- every school ---------- */
+ function home(){ var D=B.d, h='<div class="sbp-grid">';
+  if(D.head) h+='<button type="button" class="sbp-card sbp-new" data-pp="wiz"><span class="em">✨</span><b>Start something new</b><span class="n">A family, a homeschool pod, a group or a school, with its kids and parents.</span></button>';
+  D.schools.forEach(function(s){ h+='<button type="button" class="sbp-card" style="--c:'+esc(s.color)+'" data-pp="school" data-id="'+esc(s.id)+'"><span class="em">'+esc(s.emoji)+'</span><span class="k">'+esc(KNAME[s.kind]||'School')+(s.def?' · home school':'')+'</span><b>'+esc(s.name)+'</b><span class="n">'+s.kids+' kids · '+s.parents+' parents · '+s.staff+' staff</span></button>'; });
+  return h+'</div>'; }
+
+ /* ---------- start something new: 4 steps ---------- */
+ function wizStart(){ var D=B.d; B.w={step:1,kind:'',name:'',emoji:'',color:D.colors[D.schools.length%D.colors.length],kids:[{name:'',grade:''},{name:'',grade:''}],parents:[{name:'',title:'',email:''}],paste:false}; B.v='wiz'; B.err=''; K.render(); }
+ function kindOf(k){ return KINDS.filter(function(x){ return x[0]===k; })[0]||KINDS[0]; }
+ function gradeSel(attr,i,v){ return '<select class="p-in" '+attr+'="'+i+'" aria-label="Grade"><option value="">Grade</option>'+GR.map(function(g){ return '<option'+(v===g?' selected':'')+'>'+g+'</option>'; }).join('')+'</select>'; }
+ function wiz(){ var W=B.w, s=W.step, D=B.d, h='<div class="sbp-steps" aria-label="Step '+s+' of 4">'+[1,2,3,4].map(function(i){ return '<i class="'+(i<=s?'on':'')+'"></i>'; }).join('')+'</div><div class="sbp-sec">';
+  if(s===1) h+='<h3>What are you making?</h3><p class="p-small2">Pick the one that fits best.</p><div class="sbp-kinds">'+KINDS.map(function(k){ return '<button type="button" class="sbp-kind'+(W.kind===k[0]?' on':'')+'" data-pp="kind" data-k="'+k[0]+'"><i>'+k[1]+'</i><b>'+k[2]+'</b><span>'+k[3]+'</span></button>'; }).join('')+'</div>';
+  if(s===2){ var k=kindOf(W.kind);
+   h+='<h3>Give it a name and a look</h3><div class="sbp-row"><input class="p-in" id="sbpName" maxlength="80" placeholder="'+esc(k[4])+'" value="'+esc(W.name)+'" aria-label="Name"></div>'
+    +'<p class="p-small2">Pick an emoji</p><div class="sbp-emo">'+D.emojis.map(function(e){ return '<button type="button" data-pp="emo" data-e="'+esc(e)+'" class="'+((W.emoji||k[1])===e?'on':'')+'">'+esc(e)+'</button>'; }).join('')+'</div>'
+    +'<p class="p-small2" style="margin-top:10px">Pick a colour</p><div class="sbp-col">'+D.colors.map(function(c){ return '<button type="button" data-pp="col" data-c="'+esc(c)+'" class="'+(W.color===c?'on':'')+'" style="background:'+esc(c)+'" aria-label="Colour"></button>'; }).join('')+'</div>'; }
+  if(s===3) h+='<h3>Who are the kids?</h3><p class="p-small2">Each child gets a secret 4-digit code to sign in. We make the codes.</p>'+W.kids.map(function(x,i){ return '<div class="sbp-row"><input class="p-in" data-sbkn="'+i+'" maxlength="60" placeholder="Child’s name" value="'+esc(x.name)+'" aria-label="Child’s name">'+gradeSel('data-sbkg',i,x.grade)+'<button type="button" class="p-link" data-pp="kdel" data-i="'+i+'">Remove</button></div>'; }).join('')
+   +'<div class="sbp-row"><button type="button" class="p-btn p-light" data-pp="kadd">＋ Another child</button><button type="button" class="p-btn p-light" data-pp="kpaste">Paste a list</button></div>'
+   +(W.paste?'<textarea class="p-in" id="sbpPaste" rows="5" placeholder="One child per line: name, grade&#10;Moshe Cohen, 3&#10;Dovid Cohen, K" aria-label="List of children"></textarea><div class="sbp-row"><button type="button" class="p-btn p-light" data-pp="kpgo">Add these</button></div>':'');
+  if(s===4){ var kn=W.kids.filter(function(x){ return x.name; });
+   h+='<h3>Parents (you can skip this)</h3><p class="p-small2">Each parent gets a code and sees only his or her own children.</p>'+W.parents.map(function(p,i){ return '<div class="sbp-sec" style="margin:8px 0"><div class="sbp-row"><select class="p-in" data-sbpt="'+i+'" aria-label="Title"><option value="">Title</option>'+TITLES.map(function(t){ return '<option'+(p.title===t?' selected':'')+'>'+t+'</option>'; }).join('')+'</select><input class="p-in" data-sbpn="'+i+'" placeholder="Parent’s name" value="'+esc(p.name)+'" aria-label="Parent’s name"><input class="p-in" data-sbpe="'+i+'" placeholder="Email (if you like)" value="'+esc(p.email)+'" aria-label="Email"></div><div class="sbp-chips">'+kn.map(function(x,j){ var on=!p.kids||p.kids.indexOf(j)>=0; return '<button type="button" class="p-boy'+(on?' p-sel':'')+'" data-pp="pk" data-i="'+i+'" data-j="'+j+'">'+(on?'✓ ':'')+esc(x.name)+'</button>'; }).join('')+'</div></div>'; }).join('')
+    +'<button type="button" class="p-btn p-light" data-pp="padd">＋ Another parent</button>'; }
+  h+='<p class="sbp-err">'+esc(B.err)+'</p><div class="p-acts"><button type="button" class="p-btn p-light" data-pp="'+(s===1?'home':'wback')+'">'+(s===1?'Cancel':'◀ Back')+'</button><button type="button" class="p-btn" data-pp="'+(s===4?'create':'wnext')+'"'+(B.busy?' disabled':'')+'>'+(s===4?(B.busy?'Making it…':'Make it'):'Next ▶')+'</button></div>';
+  return h+'</div>'; }
+ function grab(){ var W=B.w; if(!W) return; var n=$('sbpName'); if(n) W.name=n.value.trim();
+  var q=function(a,f){ [].forEach.call(document.querySelectorAll('#tp ['+a+']'),f); };
+  q('data-sbkn',function(x){ W.kids[+x.dataset.sbkn].name=x.value.trim(); }); q('data-sbkg',function(x){ W.kids[+x.dataset.sbkg].grade=x.value; });
+  q('data-sbpn',function(x){ W.parents[+x.dataset.sbpn].name=x.value.trim(); }); q('data-sbpe',function(x){ W.parents[+x.dataset.sbpe].email=x.value.trim(); }); q('data-sbpt',function(x){ W.parents[+x.dataset.sbpt].title=x.value; }); }
+ function check(){ var W=B.w, s=W.step; if(s===1&&!W.kind) return 'Pick one to start.'; if(s===2&&W.name.length<2) return 'Type a name.';
+  if(s===3){ var k=W.kids.filter(function(x){ return x.name; }); if(!k.length) return 'Add at least one child.'; var bad=k.filter(function(x){ return !x.grade; })[0]; if(bad) return 'Pick a grade for '+bad.name+'.'; }
+  return ''; }
+
+ /* ---------- one school ---------- */
+ function school(){ var D=B.d, s=sch(B.id), kids=D.kids.filter(function(k){ return k.school===s.id; }), sel=B.sel, n=Object.keys(sel).length, pars=D.parents.filter(function(p){ return p.school===s.id; }), st=B.style;
+  var h='<div class="sbp-sec" style="border-top:6px solid '+esc(s.color)+'"><div class="sbp-row" style="margin:0"><span style="font-size:40px">'+esc(st&&st.emoji||s.emoji)+'</span><span style="flex:1 1 200px"><span class="p-small2">'+esc(KNAME[s.kind]||'School')+'</span><h3 style="margin:0">'+esc(s.name)+'</h3></span><button type="button" class="p-btn p-light" data-pp="style">'+(st?'Close':'Name and look')+'</button></div>';
+  if(st) h+=(D.head?'<div class="sbp-row"><input class="p-in" id="sbpSName" value="'+esc(st.name)+'" aria-label="Name"></div>':'')+'<div class="sbp-emo" style="margin:8px 0">'+D.emojis.map(function(e){ return '<button type="button" data-pp="semo" data-e="'+esc(e)+'" class="'+((st.emoji||s.emoji)===e?'on':'')+'">'+esc(e)+'</button>'; }).join('')+'</div><div class="sbp-col" style="margin:8px 0">'+D.colors.map(function(c){ return '<button type="button" data-pp="scol" data-c="'+esc(c)+'" class="'+((st.color||s.color)===c?'on':'')+'" style="background:'+esc(c)+'" aria-label="Colour"></button>'; }).join('')+'</div><div class="p-acts"><button type="button" class="p-btn" data-pp="ssave">Save</button></div>';
+  h+='</div>';
+  if(B.undo) h+='<div class="sbp-done"><span>'+esc(B.undo.msg)+'</span><button type="button" class="p-link" data-pp="undo">Undo</button></div>';
+  h+='<div class="sbp-sec"><h3>Kids ('+kids.length+')</h3><p class="p-small2">Tap kids to pick them'+(D.head?', then tap where they go':'')+'.</p><div class="sbp-chips">'+(kids.length?kids.map(function(k){ return '<button type="button" class="p-boy'+(sel[k.id]?' p-sel':'')+'" data-pp="pick" data-id="'+esc(k.id)+'">'+(sel[k.id]?'✓ ':'')+esc(k.name)+(k.grade?'<small>gr '+esc(k.grade)+'</small>':'')+'</button>'; }).join(''):'<span class="p-small2">No kids yet.</span>')+'</div>';
+  if(n) h+='<div class="sbp-bar"><b>'+n+' picked</b>'+(D.head?'<span>Move to:</span>'+D.schools.filter(function(x){ return x.id!==s.id; }).map(function(x){ return '<button type="button" class="sbp-dest" style="background:'+esc(x.color)+'" data-pp="move" data-to="'+esc(x.id)+'">'+esc(x.emoji)+' '+esc(x.name)+'</button>'; }).join(''):'')+'<button type="button" class="p-btn p-light" data-pp="codes">New codes and cards</button><button type="button" class="p-link" data-pp="none">Clear</button></div>';
+  if(B.add) h+=B.add.map(function(x,i){ return '<div class="sbp-row"><input class="p-in" data-sban="'+i+'" placeholder="Child’s name" value="'+esc(x.name)+'" aria-label="Child’s name">'+gradeSel('data-sbag',i,x.grade)+'</div>'; }).join('')+'<div class="p-acts"><button type="button" class="p-btn p-light" data-pp="amore">＋ Another</button><button type="button" class="p-btn" data-pp="ago"'+(B.busy?' disabled':'')+'>'+(B.busy?'Adding…':'Add and make codes')+'</button></div>';
+  else h+='<div class="p-acts"><button type="button" class="p-btn p-light" data-pp="addkids">＋ Add kids</button></div>';
+  h+='</div><div class="sbp-sec"><h3>Parents ('+pars.length+')</h3>'+(pars.length?pars.map(function(p){ var names=(p.sids||[]).map(kidName).filter(Boolean).join(', '); return '<div class="sbp-row"><b>'+esc((p.title?p.title+' ':'')+p.name)+'</b><span class="p-small2">sees only: '+esc(names||'—')+'</span></div>'; }).join(''):'<p class="p-small2">No parents yet.</p>');
+  if(B.par) h+='<div class="sbp-row"><select class="p-in" id="sbpPT" aria-label="Title"><option value="">Title</option>'+TITLES.map(function(t){ return '<option'+(B.par.t===t?' selected':'')+'>'+t+'</option>'; }).join('')+'</select><input class="p-in" id="sbpPN" placeholder="Parent’s name" value="'+esc(B.par.n||'')+'" aria-label="Parent’s name"><input class="p-in" id="sbpPE" placeholder="Email (if you like)" value="'+esc(B.par.e||'')+'" aria-label="Email"></div><p class="p-small2">Tap the children this parent may see.</p><div class="sbp-chips">'+kids.map(function(k){ var on=B.par.k[k.id]; return '<button type="button" class="p-boy'+(on?' p-sel':'')+'" data-pp="ppk" data-id="'+esc(k.id)+'">'+(on?'✓ ':'')+esc(k.name)+'</button>'; }).join('')+'</div><div class="p-acts"><button type="button" class="p-btn" data-pp="pgo"'+(B.busy?' disabled':'')+'>Add the parent and make a code</button><button type="button" class="p-link" data-pp="pcancel">Cancel</button></div>';
+  else h+='<div class="p-acts"><button type="button" class="p-btn p-light" data-pp="addpar">＋ Add a parent</button></div>';
+  return h+'<p class="sbp-err">'+esc(B.err)+'</p></div>'; }
+
+ /* ---------- welcome cards (codes are shown only now) ---------- */
+ function card(name,code,s,parent,kidsList){ var url=B.d.url||'';
+  return '<div class="sbc"><div class="top" style="background:'+esc(s.color||'#6D28D9')+'">'+esc(s.emoji||'🏫')+' '+esc(s.name||'')+'</div><div class="mid"><div class="hi">'+(parent?'Welcome, '+esc(name)+'!':'Hi '+esc(String(name).split(' ')[0])+'! 👋')+'</div><div>'+(parent?'Your parent code:':'Your secret code:')+'</div><div class="code">'+esc(code)+'</div>'+(parent?'<div>You see only: <b>'+esc(kidsList||'')+'</b></div>':'')
+   +'<ol><li>Open the learning app'+(url?' (link below)':'')+'.</li><li>Tap your 4 numbers on the code pad.</li><li>'+(parent?'See your child’s learning, notes and progress.':'Start learning! 🚀')+'</li></ol>'+(url?'<div class="url">'+esc(url)+'</div>':'')+'</div></div>'; }
+ function cardsView(){ var C=B.cards, s=C.s;
+  return '<div class="sbp-sec sbp-noprint"><h3>'+esc(C.title)+'</h3><p class="p-small2">'+esc(C.lead)+' <b>These codes are shown only now.</b> Print the cards or write the codes down.</p><div class="p-acts"><button type="button" class="p-btn" data-pp="print">Print the cards</button><button type="button" class="p-btn p-light" data-pp="school" data-id="'+esc(s.id)+'">Back to '+esc(s.name)+'</button></div></div>'
+   +'<div class="sbp-cards">'+C.list.map(function(x){ return card(x.name,x.code,s,x.parent,x.kids); }).join('')+'</div>'; }
+
+ function html(){ var D=B.d, h=K.head('Administration › Schools','Schools, families and pods','');
+  h+='<div class="p-w p-band">';
+  if(B.err&&!D) return h+'<div class="p-note">Could not load: '+esc(B.err)+'</div></div>';
+  if(!D) return h+'<div class="p-empty">Loading…</div></div>';
+  if(!D.canAdmin) return h+'<div class="p-note">Only the Head of School and school admins can manage schools.</div></div>';
+  if(B.v!=='home') h+='<div class="p-acts sbp-noprint" style="margin:0 0 14px"><button type="button" class="p-btn p-light" data-pp="home">← Every school</button></div>';
+  h+=B.v==='wiz'?wiz():B.v==='school'?school():B.v==='cards'?cardsView():home();
+  return h+'</div>'+K.foot(); }
+
+ function grabAdd(){ [].forEach.call(document.querySelectorAll('#tp [data-sban]'),function(x){ B.add[+x.dataset.sban].name=x.value.trim(); }); [].forEach.call(document.querySelectorAll('#tp [data-sbag]'),function(x){ B.add[+x.dataset.sbag].grade=x.value; }); }
+ function grabPar(){ if(!B.par) return; var t=$('sbpPT'), n=$('sbpPN'), e=$('sbpPE'); if(t) B.par.t=t.value; if(n) B.par.n=n.value; if(e) B.par.e=e.value; }
+ function openSchool(id){ B.v='school'; B.id=id; B.sel={}; B.add=null; B.par=null; B.style=null; B.err=''; K.render(); }
+ function click(d,b){ var t=tok(), W=B.w;
+  if(d.pp==='home'){ B.v='home'; B.err=''; B.undo=null; K.render(); return; }
+  if(d.pp==='wiz'){ wizStart(); return; }
+  if(d.pp==='kind'){ W.kind=d.k; W.step=2; B.err=''; K.render(); return; }
+  if(d.pp==='emo'){ grab(); W.emoji=d.e; K.render(); return; }
+  if(d.pp==='col'){ grab(); W.color=d.c; K.render(); return; }
+  if(d.pp==='wnext'){ grab(); var m=check(); if(m){ B.err=m; K.render(); return; } B.err=''; W.step++;
+   if(W.step===4) W.parents.forEach(function(p){ if(!p.kids) p.kids=W.kids.filter(function(x){ return x.name; }).map(function(x,j){ return j; }); }); K.render(); return; }
+  if(d.pp==='wback'){ grab(); W.step=Math.max(1,W.step-1); B.err=''; K.render(); return; }
+  if(d.pp==='kadd'){ grab(); W.kids.push({name:'',grade:''}); K.render(); var l=document.querySelectorAll('#tp [data-sbkn]'); if(l.length) l[l.length-1].focus(); return; }
+  if(d.pp==='kdel'){ grab(); W.kids.splice(+d.i,1); if(!W.kids.length) W.kids.push({name:'',grade:''}); K.render(); return; }
+  if(d.pp==='kpaste'){ grab(); W.paste=!W.paste; K.render(); return; }
+  if(d.pp==='kpgo'){ grab(); var lines=String(($('sbpPaste')||{}).value||'').split(/\n+/).map(function(l){ return l.trim(); }).filter(Boolean);
+   W.kids=W.kids.filter(function(x){ return x.name; }); lines.forEach(function(l){ var m2=/^(.*?)[,\t;]\s*(?:grade\s*)?(K|k|\d)\s*$/.exec(l); W.kids.push({name:m2?m2[1].trim():l,grade:m2?String(m2[2]).toUpperCase():''}); });
+   if(!W.kids.length) W.kids.push({name:'',grade:''}); W.paste=false; K.render(); return; }
+  if(d.pp==='padd'){ grab(); W.parents.push({name:'',title:'',email:'',kids:W.kids.filter(function(x){ return x.name; }).map(function(x,j){ return j; })}); K.render(); return; }
+  if(d.pp==='pk'){ grab(); var pp=W.parents[+d.i], j=+d.j, at=pp.kids.indexOf(j); if(at>=0) pp.kids.splice(at,1); else pp.kids.push(j); K.render(); return; }
+  if(d.pp==='create'){ grab(); if(B.busy) return; B.busy=true; B.err=''; K.render(); var kids=W.kids.filter(function(x){ return x.name; });
+   call('sbCreate',t,{name:W.name,kind:W.kind,emoji:W.emoji||kindOf(W.kind)[1],color:W.color,kids:kids,parents:W.parents.filter(function(p){ return p.name; })})
+    .then(function(r){ B.busy=false; var s={id:r.id,name:r.name,emoji:r.emoji,color:W.color};
+     B.cards={s:s,title:r.emoji+' '+r.name+' is ready!',lead:r.kids.length+' kid'+(r.kids.length===1?'':'s')+(r.parents.length?' and '+r.parents.length+' parent'+(r.parents.length===1?'':'s'):'')+' can sign in now.',
+      list:r.kids.map(function(k){ return {name:k.name,code:k.code}; }).concat(r.parents.map(function(p){ return {name:(p.title?p.title+' ':'')+p.name,code:p.code,parent:true,kids:(p.kids||[]).join(', ')}; }))};
+     B.v='cards'; B.w=null; return reload(); })
+    .catch(function(e){ B.busy=false; B.err=msg(e); K.render(); }); return; }
+  if(d.pp==='school'){ openSchool(d.id); return; }
+  if(d.pp==='pick'){ if(B.sel[d.id]) delete B.sel[d.id]; else B.sel[d.id]=1; grabAdd&&B.add&&grabAdd(); grabPar(); K.render(); return; }
+  if(d.pp==='none'){ B.sel={}; K.render(); return; }
+  if(d.pp==='move'){ var to=d.to, ids=Object.keys(B.sel), from=B.id, tt=sch(to); if(!ids.length) return; b.disabled=true;
+   call('sbMove',t,ids,to).then(function(r){ B.d=r.load; B.sel={}; B.undo={ids:ids,to:from,msg:'Moved '+ids.length+' kid'+(ids.length===1?'':'s')+' to '+tt.emoji+' '+tt.name+'.'}; toast(B.undo.msg); K.render(); }).catch(function(e){ b.disabled=false; B.err=msg(e); K.render(); }); return; }
+  if(d.pp==='undo'){ var u=B.undo; if(!u) return; b.disabled=true; call('sbMove',t,u.ids,u.to).then(function(r){ B.d=r.load; B.undo=null; toast('Moved back.'); K.render(); }).catch(function(e){ b.disabled=false; toast(msg(e)); }); return; }
+  if(d.pp==='codes'){ var list=Object.keys(B.sel); if(!list.length) return; if(!confirm('Make new sign-in codes for '+list.length+' kid'+(list.length===1?'':'s')+'? Their old codes will stop working.')) return; b.disabled=true;
+   var out=[], s1=sch(B.id), go=function(i){ if(i>=list.length){ B.cards={s:s1,title:'New sign-in cards',lead:'The old codes no longer work.',list:out}; B.v='cards'; B.sel={}; K.render(); return; }
+    call('sbNewCode',t,list[i]).then(function(r){ out.push({name:r.name,code:r.code}); go(i+1); }).catch(function(e){ b.disabled=false; B.err=msg(e); K.render(); }); }; go(0); return; }
+  if(d.pp==='addkids'){ grabPar(); B.add=[{name:'',grade:''},{name:'',grade:''}]; K.render(); return; }
+  if(d.pp==='amore'){ grabAdd(); B.add.push({name:'',grade:''}); K.render(); return; }
+  if(d.pp==='ago'){ grabAdd(); var ks=B.add.filter(function(x){ return x.name; }); if(!ks.length){ B.err='Type a child’s name.'; K.render(); return; } if(ks.some(function(x){ return !x.grade; })){ B.err='Pick a grade for every child.'; K.render(); return; }
+   B.busy=true; B.err=''; K.render(); var s2=sch(B.id);
+   call('sbAddKids',t,B.id,ks).then(function(r){ B.busy=false; B.add=null; B.cards={s:s2,title:'Welcome cards',lead:ks.length+' new kid'+(ks.length===1?'':'s')+' in '+s2.name+'.',list:(r.kids||[]).map(function(k){ return {name:k.name,code:k.code}; })}; B.v='cards'; return reload(); })
+    .catch(function(e){ B.busy=false; B.err=msg(e); K.render(); }); return; }
+  if(d.pp==='addpar'){ if(B.add) grabAdd(); B.par={t:'',n:'',e:'',k:{}}; K.render(); return; }
+  if(d.pp==='pcancel'){ B.par=null; B.err=''; K.render(); return; }
+  if(d.pp==='ppk'){ grabPar(); if(B.par.k[d.id]) delete B.par.k[d.id]; else B.par.k[d.id]=1; K.render(); return; }
+  if(d.pp==='pgo'){ grabPar(); var nm=String(B.par.n||'').trim(), sids=Object.keys(B.par.k); if(nm.length<2){ B.err='Type the parent’s name.'; K.render(); return; } if(!sids.length){ B.err='Tap at least one child.'; K.render(); return; }
+   B.busy=true; B.err=''; K.render(); var s3=sch(B.id), ttl=B.par.t||'';
+   call('acSaveParent',t,{name:nm,title:ttl,email:B.par.e||'',sids:sids}).then(function(r){ B.busy=false; B.par=null;
+     B.cards={s:s3,title:'A new parent',lead:(ttl?ttl+' ':'')+nm+' can sign in now.',list:[{name:(ttl?ttl+' ':'')+nm,code:r.code,parent:true,kids:sids.map(kidName).join(', ')}]}; B.v='cards'; return reload(); })
+    .catch(function(e){ B.busy=false; B.err=msg(e); K.render(); }); return; }
+  if(d.pp==='style'){ var s4=sch(B.id); B.style=B.style?null:{name:s4.name,emoji:'',color:''}; K.render(); return; }
+  if(d.pp==='semo'){ var n1=$('sbpSName'); if(n1) B.style.name=n1.value; B.style.emoji=d.e; K.render(); return; }
+  if(d.pp==='scol'){ var n2=$('sbpSName'); if(n2) B.style.name=n2.value; B.style.color=d.c; K.render(); return; }
+  if(d.pp==='ssave'){ var st={}, n3=$('sbpSName'); if(B.style.emoji) st.emoji=B.style.emoji; if(B.style.color) st.color=B.style.color; if(n3&&n3.value.trim()) st.name=n3.value.trim(); b.disabled=true;
+   call('sbStyle',t,B.id,st).then(function(d2){ B.d=d2; B.style=null; toast('Saved.'); K.render(); }).catch(function(e){ b.disabled=false; B.err=msg(e); K.render(); }); return; }
+  if(d.pp==='print'){ var r2=document.documentElement; r2.classList.add('sbp-print'); var off=function(){ r2.classList.remove('sbp-print'); window.removeEventListener('afterprint',off); }; window.addEventListener('afterprint',off); window.print(); setTimeout(off,1500); return; }
+ }
+ TL_PORTAL.add('schools',{ load:load, html:html, click:click });
+})();
+</script>
