@@ -71,7 +71,7 @@
 
   /* ---------- the 3D world ---------- */
   var C = null, X = null, V = null;
-  function W0() { return { w: 0, h: 0, dpr: 1, camZ: -6, camZt: -6, camY: 2.7, t: 0, last: 0, need: 20, stones: 0, laid: [], miss: 0, eagle: -1, burst: [], done: 0, mode: 'intro', slow: 0, frames: 0, raf: 0, flat: false, reduce: false, seed: 7, ch: '', summit: -1, cost: 0 }; }
+  function W0() { return { w: 0, h: 0, dpr: 1, camZ: -6, camZt: -6, camY: 2.7, t: 0, last: 0, need: 20, stones: 0, laid: [], miss: 0, eagle: -1, burst: [], done: 0, mode: 'intro', slow: 0, frames: 0, raf: 0, flat: false, reduce: false, seed: 7, ch: '', summit: -1, cost: 0, tw: '', tws: null }; }
   function size() { if (!C) return; var r = C.parentNode.getBoundingClientRect(); V.dpr = Math.min(window.devicePixelRatio || 1, V.flat ? 1 : 1.5); V.w = Math.max(320, r.width); V.h = Math.max(320, r.height); C.width = Math.round(V.w * V.dpr); C.height = Math.round(V.h * V.dpr); X.setTransform(V.dpr, 0, 0, V.dpr, 0, 0); }
   var SP = 1.3, SW = 3.2, SD = 1.05, SH = 0.42;
   function F() { return V.h * 0.95; }
@@ -183,18 +183,19 @@
     var E = endZ();
     [-1.9, 1.9].forEach(function (x) {
       X.beginPath(); var started = false;
-      for (var k = 0; k <= 30; k++) { var z = k / 30 * E, sag = Math.sin(k / 30 * Math.PI) * 0.45, p = P(x, 1.1 - sag, z); if (!p) { started = false; continue; } if (!started) { X.moveTo(p[0], p[1]); started = true; } else X.lineTo(p[0], p[1]); }
+      for (var k = 0; k <= 30; k++) { var z = k / 30 * E, sag = Math.sin(k / 30 * Math.PI) * 0.45, p = P(x + swayX(z), 1.1 - sag, z); if (!p) { started = false; continue; } if (!started) { X.moveTo(p[0], p[1]); started = true; } else X.lineTo(p[0], p[1]); }
       X.strokeStyle = '#7a5a36'; X.lineWidth = 2.2; X.stroke();
     });
     [0, E].forEach(function (z) { [-1.9, 1.9].forEach(function (x) { quad([P(x - 0.12, 0, z), P(x + 0.12, 0, z), P(x + 0.12, 1.3, z), P(x - 0.12, 1.3, z)], '#6b4d2c'); }); });
   }
   function stone(i, lift, glow, ghost, warn) {
-    var z = i * SP + SP / 2, y = lift, x0 = -SW / 2, x1 = SW / 2, z0 = z - SD / 2, z1 = z + SD / 2;
+    var z = i * SP + SP / 2, sx = swayX(z), y = lift + raiseOf(i), x0 = -SW / 2 + sx, x1 = SW / 2 + sx, z0 = z - SD / 2, z1 = z + SD / 2;
     var top = [P(x0, y + SH, z0), P(x1, y + SH, z0), P(x1, y + SH, z1), P(x0, y + SH, z1)], front = [P(x0, y + SH, z0), P(x1, y + SH, z0), P(x1, y, z0), P(x0, y, z0)];
     if (ghost) { X.lineWidth = 1.5; quad(front, 'rgba(90,80,70,.28)'); quad(top, warn ? 'rgba(255,190,170,.6)' : 'rgba(215,203,180,.55)', warn ? 'rgba(220,90,70,.85)' : 'rgba(255,255,255,.7)'); return; }
     var shade = 0.92 + 0.16 * rnd(i + 3);
     quad(front, 'rgb(' + Math.round(150 * shade) + ',' + Math.round(126 * shade) + ',' + Math.round(96 * shade) + ')');
     quad(top, glow > 0 ? 'rgba(' + Math.round(214 + 41 * glow) + ',' + Math.round(190 + 30 * glow) + ',' + Math.round(140 - 40 * glow) + ',1)' : 'rgb(' + Math.round(208 * shade) + ',' + Math.round(186 * shade) + ',' + Math.round(150 * shade) + ')', 'rgba(90,70,40,.35)');
+    if (wetOf(i)) { quad(top, 'rgba(40,120,170,.42)'); quad(front, 'rgba(40,110,160,.45)'); }
   }
   function bridge() {
     var n = V.need, from = Math.max(0, Math.floor((V.camZ) / SP) - 1);
@@ -220,6 +221,267 @@
   }
   function burstAt(x, y, n, colors) { if (V.reduce) return; for (var i = 0; i < n; i++) { var a = Math.random() * Math.PI * 2, s = 60 + Math.random() * 220; V.burst.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 120, r: 2 + Math.random() * 4, t: 0, life: 0.6 + Math.random() * 0.6, c: colors[i % colors.length] }); } }
 
+  /* ---------- THE SKY BRIDGES GROWS (board row G-E1G, HoS 2026-12-02: "the game builds on itself ... different levels, different stories,
+     different goals"; design docs/games/designs/G-E1G.md). Each chapter adds one new thing to DO with his answers, and the Summit Road brings
+     them back together. A twist never takes a stone away, never slows him down, and never runs a clock while he is still getting facts
+     wrong (the speed light waits until he has 8 of 10 right).
+       c2 The River Gorge: the river rises a notch every 4 answers; a run of 3 or more right in a row lifts that run's stones high and dry.
+       c3 The Pine Cliffs: fog hides the far cliff; every right fact hangs a lantern; 5 in a row blows the fog away; 2 misses close together bring it back.
+       c4 The High Falls: a gust at stone 6 and 13 sways the bridge; 5 right in a row during a gust ties the anchor ropes.
+       c5 The Eagle Peaks: a speed light runs along the rope at his own best speed; ahead of it at stone 9 and 17, the eagle lifts him.
+       c6 The Summit Road: the river, a gust at stone 10, and the speed light to stone 17. */
+  var TW = { c2: 'river', c3: 'fog', c4: 'wind', c5: 'pace', c6: 'all' };
+  function nowMs() { return window.performance && performance.now ? performance.now() : Date.now(); }
+  function setupTwist(o) {
+    V.tws = null; V.tw = o.mode === 'place' ? '' : (TW[o.ch] || '');
+    if (!V.tw) return;
+    var all = V.tw === 'all', need = V.need, T = { kind: V.tw, river: V.tw === 'river' || all, fogOn: V.tw === 'fog', wind: V.tw === 'wind' || all, pace: V.tw === 'pace' || all,
+      water: -1.2, waterT: -1.2, dry: {}, run0: 0, lifted: -9, fog: 1, fogT: 1, cleared: false, everCleared: false, misses: [], lamp: {}, gustAt: [], gust: null, anchored: [], amp: 0, ampT: 0,
+      n: 0, ok: 0, last: [], woke: false, paceOn: false, p0: 0, b0: 0, per: 3300, rides: 0, checks: [], gi: 0, gusts: 0, step: 1.45 / Math.max(1, need / 4) };
+    if (V.tw === 'wind') for (var g = 6; g <= need - 5; g += 7) T.gustAt.push(g);   /* 6 and 13 (and 20 in hard mode): always room for 5 in a row after */
+    if (all) T.gustAt = need >= 30 ? [10, 20] : [10];
+    if (V.tw === 'pace') for (var c = 9; c <= need - 3; c += 8) T.checks.push(c);   /* 9 and 17 (and 25): the ride ends before the end card */
+    if (all) T.checks = [need - 3];
+    var st0 = window.TLGAME.state(), v = st0 && st0.view, lv = o.level && v ? v.levels.filter(function (l) { return l.id === o.level.id; })[0] : null;
+    var goal = ((v && v.target) || 3000) * (st0 && st0.push ? 0.8 : 1), base = lv && lv.best ? Math.min(lv.best, goal) : goal * 0.85;
+    T.per = base + 300;   /* his best (no slower than the goal; a little faster than the goal before he has a best) per fact, plus the quarter second the core waits between facts */
+    V.tws = T;
+  }
+  function paceAt() { var T = V.tws; if (!T || !T.paceOn) return -1; return Math.min(V.need, T.b0 + (nowMs() - T.p0) / T.per); }
+  function twistAnswer(r, api) {
+    var T = V.tws; if (!T) return;
+    T.n++; if (r.ok) T.ok++; T.last.push(r.ok ? 1 : 0); if (T.last.length > 10) T.last.shift();
+    var sfx = function (n) { try { api && api.sfx && api.sfx(n); } catch (e) {} };
+    if (T.river) {
+      if (T.n % 4 === 0) T.waterT = Math.min(0.25, T.waterT + T.step);
+      if (!r.ok) T.run0 = V.stones;   /* a new run starts at the next stone */
+      else if (r.streak >= 3) { var up = 0; for (var i = Math.max(T.run0, V.stones - r.streak); i < V.stones; i++) if (T.dry[i] == null) { T.dry[i] = V.t; up++; } if (up) { T.lifted = V.t; sfx('slide'); } }
+    }
+    if (T.fogOn) {
+      if (r.ok) T.lamp[V.stones - 1] = { t: V.t, s: Math.min(1, 0.4 + r.streak * 0.12) };
+      if (!r.ok) { T.misses.push(T.n); T.misses = T.misses.filter(function (m) { return m > T.n - 5; }); }
+      if (T.cleared && T.misses.length >= 2) { T.cleared = false; T.fogT = 0.6; T.misses = []; }   /* 2 misses close together: the fog drifts back */
+      if (!T.cleared) {
+        if (r.ok && r.streak >= 5) { T.cleared = true; T.everCleared = true; T.fogT = 0; T.misses = []; sfx('star'); burstAt(V.w * 0.5, HZ(), 24, ['#ffffff', '#fff3c4', '#ffd65a']); }
+        else T.fogT = r.ok ? Math.max(0, 1 - r.streak / 5) : Math.max(T.fogT, 0.75);
+      }
+    }
+    if (T.wind) {
+      if (T.gust) {
+        T.gust.got = r.ok ? T.gust.got + 1 : 0;
+        if (T.gust.got >= 5) { T.anchored.push(V.stones - 1); T.gust = null; T.ampT = 0; sfx('snap'); var pa = P(0, SH, (V.stones - 0.5) * SP); if (pa) burstAt(pa[0], pa[1], 16, ['#ffd65a', '#f2b544', '#ffffff']); }
+      }
+      if (r.ok && T.gi < T.gustAt.length && V.stones >= T.gustAt[T.gi]) {   /* a gust still blowing then passes, and the next one is a fresh chance */ T.gi++; T.gusts++; T.gust = { got: 0, at: V.stones }; T.ampT = 1; sfx('slide'); }
+    }
+    if (T.pace) {
+      var good = T.last.length >= 5 && T.last.reduce(function (a, b) { return a + b; }, 0) / T.last.length >= 0.8; if (good) T.woke = true;   /* 8 of his last 10 */
+      if (good && !T.paceOn) { T.paceOn = true; T.p0 = nowMs(); T.b0 = V.stones; }
+      else if (!good && T.paceOn) T.paceOn = false;   /* never a clock while he is getting facts wrong */
+      if (r.ok && T.checks.indexOf(V.stones) >= 0) {
+        if (T.paceOn && V.stones >= paceAt()) { T.rides++; V.eagle = V.t; V.ride = V.t; sfx('streak'); }
+        if (T.paceOn) { T.p0 = nowMs(); T.b0 = V.stones; }
+      }
+    }
+  }
+  function twistTick(dt) {
+    var T = V.tws; if (!T) return; var k = V.reduce ? 1 : Math.min(1, dt * 3);
+    T.water += (T.waterT - T.water) * k; T.fog += (T.fogT - T.fog) * Math.min(1, dt * 2.2); T.amp += (T.ampT - T.amp) * Math.min(1, dt * 2);
+  }
+  function twistBusy() {
+    var T = V.tws; if (!T) return V.ride != null && V.t - V.ride < 1.6;
+    return T.amp > 0.01 || Math.abs(T.water - T.waterT) > 0.01 || Math.abs(T.fog - T.fogT) > 0.01 || V.t - T.lifted < 0.6 || (V.ride != null && V.t - V.ride < 1.6);
+  }
+  function dryCount() { var T = V.tws; return T ? Object.keys(T.dry).length : 0; }
+  function swayX(z) { var T = V.tws; if (!T || T.amp < 0.005 || V.reduce) return 0; return T.amp * 0.6 * Math.sin(V.t * 2.3) * Math.sin(Math.PI * Math.max(0, Math.min(1, z / endZ()))); }
+  function raiseOf(i) { var T = V.tws; if (!T || !T.river || T.dry[i] == null) return 0; var a = V.reduce ? 1 : Math.min(1, (V.t - T.dry[i]) / 0.35); return 0.7 * (1 - (1 - a) * (1 - a)); }
+  function wetOf(i) { var T = V.tws; return !!(T && T.river && V.laid[i] && T.dry[i] == null); }
+  function water() {
+    var T = V.tws; if (!T || !T.river) return; var E = endZ(), y = T.water, z0 = Math.max(V.camZ + 0.4, 0.05);
+    quad([P(-9, y, z0), P(9, y, z0), P(9, y, E - 0.1), P(-9, y, E - 0.1)], 'rgba(64,150,205,.62)');
+    X.strokeStyle = 'rgba(235,250,255,.55)'; X.lineWidth = 1.5;
+    for (var k = 0; k < 7; k++) { var z = z0 + ((k * 2.3 + V.t * 0.8) % Math.max(1, E - z0)), a = P(-7 + Math.sin(k) * 2, y, z), b = P(-4 + Math.sin(k) * 2, y, z), c = P(4 + Math.cos(k) * 2, y, z + 0.6), d = P(7 + Math.cos(k) * 2, y, z + 0.6);
+      if (a && b) { X.beginPath(); X.moveTo(a[0], a[1]); X.lineTo(b[0], b[1]); X.stroke(); } if (c && d) { X.beginPath(); X.moveTo(c[0], c[1]); X.lineTo(d[0], d[1]); X.stroke(); } }
+  }
+  var GLOW = {};
+  function glowSprite(c0, c1) {   /* one soft light drawn once and reused (a gradient per lantern per frame is slow on a Chromebook) */
+    var key = c0 + c1; if (GLOW[key]) return GLOW[key];
+    var cv = document.createElement('canvas'); cv.width = cv.height = 64; var g = cv.getContext('2d'), gr = g.createRadialGradient(32, 32, 1, 32, 32, 32);
+    gr.addColorStop(0, c0); gr.addColorStop(0.35, c1); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); GLOW[key] = cv; return cv;
+  }
+  function lanterns(glow) {
+    var T = V.tws; if (!T || !T.fogOn) return;
+    Object.keys(T.lamp).forEach(function (k) {
+      var i = Number(k), L = T.lamp[k], z = i * SP + SP / 2, x = (i % 2 ? 1.75 : -1.75) + swayX(z), base = P(x, SH, z), top0 = P(x, 1.25, z); if (!base || !top0) return;
+      var u = Math.max(2, top0[2] * 0.09);
+      if (!glow) { X.strokeStyle = '#5b4426'; X.lineWidth = Math.max(1, top0[2] * 0.04); X.beginPath(); X.moveTo(base[0], base[1]); X.lineTo(top0[0], top0[1]); X.stroke();
+        X.fillStyle = '#6d5a3c'; X.beginPath(); X.moveTo(top0[0] - u * 1.2, top0[1] - u); X.lineTo(top0[0], top0[1] - u * 2); X.lineTo(top0[0] + u * 1.2, top0[1] - u); X.closePath(); X.fill(); X.fillRect(top0[0] - u, top0[1] + u, u * 2, u * 0.35); return; }
+      var on = Math.min(1, (V.t - L.t) / 0.25), r = Math.max(3, top0[2] * (0.06 + 0.07 * L.s)) * on;
+      X.drawImage(glowSprite('rgba(255,226,130,.95)', 'rgba(255,210,100,.45)'), top0[0] - r * 3, top0[1] - r * 3, r * 6, r * 6); X.fillStyle = '#fff1b8'; X.beginPath(); X.arc(top0[0], top0[1], Math.max(2, r * 0.35), 0, Math.PI * 2); X.fill();
+    });
+  }
+  function fog() {
+    var T = V.tws; if (!T || !T.fogOn || T.fog < 0.02) return;
+    var bz = Math.max(0, V.stones) * SP, fp = P(0, SH, bz + 1.2), foot = fp ? Math.min(V.h, fp[1]) : V.h * 0.7, a = T.fog * 0.93;
+    var g = X.createLinearGradient(0, 0, 0, foot); g.addColorStop(0, 'rgba(238,243,247,' + a + ')'); g.addColorStop(Math.min(0.95, (HZ() + V.h * 0.06) / Math.max(1, foot)), 'rgba(238,243,247,' + a + ')'); g.addColorStop(1, 'rgba(238,243,247,0)');
+    X.fillStyle = g; X.fillRect(0, 0, V.w, foot);
+    X.fillStyle = 'rgba(255,255,255,' + (0.25 * T.fog) + ')';
+    for (var i = 0; i < 3; i++) { var x = ((rnd(i + 70) * V.w * 1.5 + V.t * (10 + i * 4)) % (V.w * 1.5)) - V.w * 0.25, y = HZ() + V.h * (0.02 + 0.1 * rnd(i + 80)); X.beginPath(); X.ellipse(x, y, V.w * 0.18, V.h * 0.035, 0, 0, Math.PI * 2); X.fill(); }
+  }
+  function anchors() {
+    var T = V.tws; if (!T || !T.wind) return;
+    T.anchored.forEach(function (i) { var z = i * SP + SP / 2; [-1, 1].forEach(function (s0) {
+      var a = P(s0 * SW / 2 + swayX(z), SH * 0.5, z), b = P(s0 * 7, -4, z + 0.8); if (!a || !b) return;
+      X.strokeStyle = '#e0a92c'; X.lineWidth = Math.max(2, a[2] * 0.06); X.beginPath(); X.moveTo(a[0], a[1]); X.lineTo(b[0], b[1]); X.stroke(); }); });
+    if (T.amp > 0.05 && !V.reduce) { X.strokeStyle = 'rgba(255,255,255,' + (0.55 * T.amp) + ')'; X.lineWidth = 2; X.lineCap = 'round';
+      for (var k = 0; k < 9; k++) { var y = V.h * (0.2 + 0.6 * rnd(k + 90)), x = ((V.t * 520 + rnd(k + 91) * V.w * 2) % (V.w * 1.4)) - V.w * 0.2, l = 40 + 60 * rnd(k + 92); X.beginPath(); X.moveTo(x, y); X.quadraticCurveTo(x + l * 0.6, y - 6, x + l, y); X.stroke(); }
+      X.lineCap = 'butt'; }
+  }
+  function paceLight() {
+    var p = paceAt(); if (p < 0) return; var z = p * SP, q = P(1.9 + swayX(z), 1.1 - Math.sin(Math.min(1, z / endZ()) * Math.PI) * 0.45 + 0.1, z); if (!q) return;
+    var r = Math.max(5, q[2] * 0.22); X.drawImage(glowSprite('rgba(225,245,255,.95)', 'rgba(140,205,255,.55)'), q[0] - r * 3, q[1] - r * 3, r * 6, r * 6);
+    X.fillStyle = '#ffffff'; X.strokeStyle = '#3f8fd6'; X.lineWidth = 2; X.beginPath(); X.arc(q[0], q[1], Math.max(4, r * 0.45), 0, Math.PI * 2); X.fill(); X.stroke();
+  }
+
+  /* ---------- the cast: the boy (the player) and Reb Ezra (the guide) ----------
+     HoS 2026-12-02: "assume we are going to get 3D characters eventually; for now ... create placeholders". Both are loaded ONLY by their shared
+     id (docs/games/ART-KIT.md: game-boy, game-guide) through charArt(): the day a picture is in art/pics as <id>-flat.webp, add its id to
+     CHAR_HAVE and it replaces the stand-in drawn here; the real 3D characters switch in the same one place. */
+  var CHAR_HAVE = {}, CHARS = {};
+  function charArt(id) {
+    if (!CHAR_HAVE[id]) return null;
+    if (!(id in CHARS)) { CHARS[id] = null; var im = new Image(); im.decoding = 'async'; im.onload = function () { CHARS[id] = im; }; im.src = '/pics/' + id + '-flat.webp'; }
+    return CHARS[id];
+  }
+  function charSrc(id) { return CHAR_HAVE[id] ? '/pics/' + id + '-flat.webp' : ''; }
+  function drawBoy(x, foot, h, walk) {   /* the stand-in boy, seen from behind as he walks the bridge */
+    var im = charArt('game-boy'); if (im) { var w = h * im.naturalWidth / im.naturalHeight; X.drawImage(im, x - w / 2, foot - h, w, h); return; }
+    var u = h / 10, sw0 = walk ? Math.sin(V.t * 9) : 0;
+    X.fillStyle = 'rgba(30,40,50,.22)'; X.beginPath(); X.ellipse(x, foot, u * 1.8, u * 0.45, 0, 0, Math.PI * 2); X.fill();
+    X.fillStyle = '#2b2f3a'; X.fillRect(x - u * 1.05, foot - u * 4.4 - sw0 * u * 0.3, u * 0.9, u * 4.4 + sw0 * u * 0.3); X.fillRect(x + u * 0.15, foot - u * 4.4 + sw0 * u * 0.3, u * 0.9, u * 4.4 - sw0 * u * 0.3);
+    X.fillStyle = '#15171c'; X.fillRect(x - u * 1.15, foot - u * 0.45 - sw0 * u * 0.3, u * 1.05, u * 0.45); X.fillRect(x + u * 0.1, foot - u * 0.45 + sw0 * u * 0.3, u * 1.05, u * 0.45);
+    X.fillStyle = '#f7f7f4'; X.beginPath(); X.moveTo(x - u * 1.5, foot - u * 4.2); X.lineTo(x + u * 1.5, foot - u * 4.2); X.lineTo(x + u * 1.35, foot - u * 7.4); X.lineTo(x - u * 1.35, foot - u * 7.4); X.closePath(); X.fill();
+    X.strokeStyle = 'rgba(120,130,140,.35)'; X.lineWidth = 1; X.stroke();
+    X.fillStyle = '#eef0ee'; X.fillRect(x - u * 2.05, foot - u * 7.2 + sw0 * u * 0.4, u * 0.6, u * 2.9); X.fillRect(x + u * 1.45, foot - u * 7.2 - sw0 * u * 0.4, u * 0.6, u * 2.9);
+    X.fillStyle = '#e8c39e'; X.beginPath(); X.arc(x - u * 1.75, foot - u * 4.15 + sw0 * u * 0.4, u * 0.32, 0, Math.PI * 2); X.arc(x + u * 1.75, foot - u * 4.15 - sw0 * u * 0.4, u * 0.32, 0, Math.PI * 2); X.fill();
+    X.strokeStyle = '#ffffff'; X.lineWidth = Math.max(1, u * 0.14); X.beginPath(); [-1.25, -1.05, 1.05, 1.25].forEach(function (dx) { X.moveTo(x + dx * u, foot - u * 4.3); X.lineTo(x + dx * u + (dx < 0 ? -0.1 : 0.1) * u, foot - u * 2.9); }); X.stroke();
+    X.fillStyle = '#e8c39e'; X.fillRect(x - u * 0.35, foot - u * 7.9, u * 0.7, u * 0.6);
+    X.fillStyle = '#4a3121'; X.beginPath(); X.arc(x, foot - u * 8.7, u * 1.05, 0, Math.PI * 2); X.fill();
+    X.fillStyle = '#1f3c78'; X.beginPath(); X.ellipse(x, foot - u * 9.45, u * 0.78, u * 0.38, 0, 0, Math.PI * 2); X.fill();
+  }
+  function boy() {
+    if (V.mode === 'map' || V.mode === 'intro') return;
+    var i = V.stones - 1, z = i >= 0 ? i * SP + SP / 2 : -0.7, y = i >= 0 ? SH + raiseOf(i) : 0, sx = swayX(z), ride = V.ride != null ? (V.t - V.ride) / 1.6 : 2;
+    var riding = ride >= 0 && ride < 1; if (riding) y += Math.sin(ride * Math.PI) * 0.9;
+    var f = P(sx, y, z), hd = P(sx, y + 1.4, z); if (!f || !hd) return;
+    drawBoy(f[0], f[1], f[1] - hd[1], Math.abs(V.camZt - V.camZ) > 0.08);
+    if (riding) carrier(f[0], hd[1], f[1] - hd[1]);
+  }
+  function carrier(x, y, h) {   /* the eagle holds him by the shoulders for the ride to the next peak */
+    var s = h * 0.55, fl = Math.sin(V.t * 12) * 0.5;
+    X.fillStyle = '#5b3d22'; X.beginPath(); X.moveTo(x, y - s * 0.1); X.quadraticCurveTo(x + s, y - s * (0.8 + fl), x + s * 2.3, y - s * (0.3 + 0.4 * fl)); X.quadraticCurveTo(x + s, y + s * 0.1, x, y + s * 0.2);
+    X.quadraticCurveTo(x - s, y + s * 0.1, x - s * 2.3, y - s * (0.3 + 0.4 * fl)); X.quadraticCurveTo(x - s, y - s * (0.8 + fl), x, y - s * 0.1); X.fill();
+    X.fillStyle = '#f4efe2'; X.beginPath(); X.arc(x, y - s * 0.25, s * 0.2, 0, Math.PI * 2); X.fill(); X.fillStyle = '#e8a92e'; X.beginPath(); X.moveTo(x - s * 0.06, y - s * 0.12); X.lineTo(x + s * 0.06, y - s * 0.12); X.lineTo(x, y + s * 0.02); X.closePath(); X.fill();
+  }
+  function svgBoy(s) {   /* the stand-in boy for the trail map, facing him */
+    var src = charSrc('game-boy'); if (src) return '<image href="' + src + '" x="' + (-s * 0.4) + '" y="' + (-s) + '" width="' + (s * 0.8) + '" height="' + s + '"/>';
+    var u = s / 10;
+    return '<g><rect x="' + (-u * 1.1) + '" y="' + (-u * 4.4) + '" width="' + (u * 2.2) + '" height="' + (u * 4.4) + '" rx="' + (u * 0.4) + '" fill="#2b2f3a"/>' +
+      '<rect x="' + (-u * 1.5) + '" y="' + (-u * 7.4) + '" width="' + (u * 3) + '" height="' + (u * 3.4) + '" rx="' + (u * 0.6) + '" fill="#ffffff" stroke="#c9ced6"/>' +
+      '<path d="M' + (-u * 1.2) + ' ' + (-u * 4.2) + 'v' + (u * 1.4) + 'M' + (u * 1.2) + ' ' + (-u * 4.2) + 'v' + (u * 1.4) + '" stroke="#ffffff" stroke-width="' + (u * 0.25) + '"/>' +
+      '<circle cx="0" cy="' + (-u * 8.6) + '" r="' + (u * 1.15) + '" fill="#e8c39e"/><path d="M' + (-u * 1.15) + ' ' + (-u * 8.8) + 'a' + (u * 1.15) + ' ' + (u * 1.15) + ' 0 0 1 ' + (u * 2.3) + ' 0z" fill="#4a3121"/>' +
+      '<ellipse cx="0" cy="' + (-u * 9.6) + '" rx="' + (u * 0.75) + '" ry="' + (u * 0.32) + '" fill="#1f3c78"/></g>';
+  }
+  function svgGuide() {   /* Reb Ezra, the old bridge builder (the shared guide; a stand-in until the real character arrives) */
+    var src = charSrc('game-guide'); if (src) return '<img src="' + src + '" alt="" width="72" height="96" style="object-fit:contain">';
+    return '<svg viewBox="0 0 72 96" width="72" height="96" aria-hidden="true"><rect x="14" y="56" width="44" height="40" rx="12" fill="#23262e"/><path d="M30 56l6 14 6-14z" fill="#ffffff"/>' +
+      '<circle cx="36" cy="38" r="15" fill="#e7c29c"/><path d="M22 40c0 18 8 26 14 26s14-8 14-26c-4 6-8 8-14 8s-10-2-14-8z" fill="#d9dcdf"/>' +
+      '<circle cx="31" cy="36" r="1.8" fill="#2a2a2a"/><circle cx="41" cy="36" r="1.8" fill="#2a2a2a"/><path d="M31 45q5 3 10 0" stroke="#8a6a52" stroke-width="1.6" fill="none"/>' +
+      '<ellipse cx="36" cy="25" rx="23" ry="4.5" fill="#111216"/><rect x="23" y="8" width="26" height="18" rx="6" fill="#111216"/><rect x="23" y="20" width="26" height="3" fill="#2c2f38"/></svg>';
+  }
+
+  /* ---------- the story moments and the trail map (the core's mapTop hook) ---------- */
+  var MOMENT = {
+    c1: ['Our first gorge is gentle. Good for learning.', 'Type the answer and watch your stone drop in!'],
+    c2: ['Here the water rises as we build.', 'Get 3 or more right in a row. That lifts the stones high and dry.'],
+    c3: ['Thick fog! We cannot see across.', 'Each right answer lights a lantern. 5 in a row blows the fog away.'],
+    c4: ['Strong wind blows off the falls.', 'When the wind comes, get 5 in a row. That ties the anchor ropes.'],
+    c5: ['Get 8 of 10 right, and a light runs along the rope at your best speed.', 'Beat the light, and the eagle lifts you up!'],
+    c6: ['The river, the wind and the eagle, all together.', 'Build it, and the Summit Lamp shines again.'],
+    done: ['You built every bridge! The Summit Lamp shines again.', 'Come back to keep your bridges strong.']
+  };
+  var GOAL = { c1: 'Lay all the stones.', c2: 'Keep every stone dry.', c3: 'Clear the fog: 5 in a row.', c4: 'Anchor every gust: 5 in a row.', c5: 'Ride the eagle: beat your speed light.', c6: 'Dry, anchored and ahead of the light.' };
+  function seenKey() { var s0 = null; try { s0 = (typeof A !== 'undefined' && A && A.st && A.st.id) || ''; } catch (e) {} return 'tlg-sky-seen-' + s0; }
+  function mapTop(v) {
+    var chs = v.chapters || [], cur = v.levels.filter(function (l) { return l.id === v.cur; })[0], ci = cur ? chs.map(function (c) { return c.id; }).indexOf(cur.ch) : chs.length;
+    var dn = function (l) { return l.state === 'mastered' || l.state === 'placed' || l.state === 'built'; }, built = 0;
+    var pts = [[46, 152], [132, 134], [214, 116], [292, 94], [362, 70], [424, 46]], lamp = [470, 20], allDone = !cur;
+    var trail = 'M10 166 ' + pts.map(function (p, i) { var q = i ? pts[i - 1] : [10, 166]; return 'Q' + ((q[0] + p[0]) / 2) + ' ' + (Math.max(q[1], p[1]) + 8) + ' ' + p[0] + ' ' + p[1]; }).join(' ') + ' Q450 40 ' + lamp[0] + ' ' + (lamp[1] + 10);
+    var nodes = chs.map(function (c, i) {
+      var ls = v.levels.filter(function (l) { return l.ch === c.id; }), d = ls.filter(dn).length, all = ls.length && d === ls.length, p = pts[i] || pts[pts.length - 1], here = i === ci;
+      if (all) built++;
+      var dots = ls.map(function (l, j) { return '<circle cx="' + (p[0] - (ls.length - 1) * 4 + j * 8) + '" cy="' + (p[1] + 14) + '" r="2.8" fill="' + (dn(l) ? '#e7b53a' : here && l.id === v.cur ? '#1d5fa8' : '#c4cdd8') + '"/>'; }).join('');
+      var mark = all ? '<rect x="' + (p[0] - 16) + '" y="' + (p[1] - 3) + '" width="32" height="6" rx="2" fill="#f2c94c" stroke="#b8861b"/><path d="M' + (p[0] - 16) + ' ' + (p[1] - 7) + 'q16 6 32 0" stroke="#8a6532" stroke-width="1.5" fill="none"/>'
+        : '<path d="M' + (p[0] - 16) + ' ' + p[1] + 'h9M' + (p[0] + 7) + ' ' + p[1] + 'h9" stroke="' + (here ? '#1d5fa8' : '#9aa6b5') + '" stroke-width="5" stroke-linecap="round"/>' + (here ? '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="13" fill="none" stroke="#1d5fa8" stroke-width="2.5" opacity=".55"/>' : '');
+      return mark + dots + (here ? '<g transform="translate(' + p[0] + ' ' + (p[1] - 8) + ')">' + svgBoy(30) + '</g>' : '');
+    }).join('');
+    var lampG = '<g><rect x="' + (lamp[0] - 5) + '" y="' + (lamp[1] + 2) + '" width="10" height="14" fill="#6d5a3c"/><rect x="' + (lamp[0] - 6) + '" y="' + (lamp[1] - 10) + '" width="12" height="12" rx="2" fill="' + (allDone ? '#ffd65a' : '#b9a98a') + '"/>' +
+      (allDone ? '<circle cx="' + lamp[0] + '" cy="' + (lamp[1] - 4) + '" r="16" fill="#ffd65a" opacity=".35"/>' : '') + '</g>';
+    var svg = '<svg class="sky-trail" viewBox="0 0 500 172" role="img" aria-label="Your trail: ' + built + ' of ' + chs.length + ' gorges built" style="width:100%;height:auto;display:block;border-radius:16px">' +
+      '<defs><linearGradient id="skyTg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4f2"/><stop offset="1" stop-color="#dff1fb"/></linearGradient></defs>' +
+      '<rect width="500" height="172" fill="url(#skyTg)"/><path d="M0 172L70 120L120 136L210 82L260 100L340 46L380 60L470 8L500 30V172z" fill="#9fc48a"/><path d="M340 46L380 60L470 8L500 30L500 60L460 34L384 76L344 62z" fill="#ffffff" opacity=".7"/>' +
+      '<path d="' + trail + '" fill="none" stroke="#f6e7c4" stroke-width="5" stroke-dasharray="2 7" stroke-linecap="round"/>' + nodes + lampG + '</svg>';
+    var key = cur ? cur.ch : 'done', seen = -1; try { seen = Number(localStorage.getItem(seenKey())); if (!isFinite(seen)) seen = -1; if (localStorage.getItem(seenKey()) == null) seen = -1; } catch (e) { seen = 99; }
+    var lines = '', say = '';
+    if (ci > seen && MOMENT[key]) {
+      try { localStorage.setItem(seenKey(), String(ci)); } catch (e) {}
+      var name = cur ? (chs[ci] || {}).name : 'The Summit';
+      lines = '<div class="sky-moment" style="display:flex;gap:12px;align-items:center;text-align:left;margin:10px 0 2px;background:#fff7dd;border-radius:16px;padding:8px 12px">' + svgGuide() +
+        '<div><div style="font-size:15px;color:#6b5a2a">Reb Ezra, the bridge builder</div><div style="font-size:19px;font-weight:700;margin:2px 0">' + esc(name) + '</div>' + MOMENT[key].map(function (l) { return '<div style="font-size:17px;line-height:1.35">' + esc(l) + '</div>'; }).join('') + '</div></div>';
+      say = 'Reb Ezra says: ' + MOMENT[key].join(' ');
+    }
+    var goal = cur && GOAL[cur.ch] ? '<p style="margin:8px 0 0;font-size:17px">Goal here: <b>' + esc(GOAL[cur.ch]) + '</b></p>' : '';
+    return { html: svg + lines + goal, say: say };
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function hud(R) {
+    var T = V && V.tws, k = window.TLK; if (!T || !k || !R || R.mode === 'place') return '';
+    if (T.wind && T.gust) return k.pill('now', 'Wind! Steady ' + T.gust.got + ' of 5');
+    var p = paceAt(), ahead = p >= 0 ? (V.stones >= p ? 'Ahead of the light' : 'Catch the light') : '';
+    if (T.kind === 'all') return k.pill('prog', 'Dry: ' + dryCount() + (ahead ? ' · ' + ahead : ''));
+    if (T.kind === 'river') return k.pill('prog', 'High and dry: ' + dryCount());
+    if (T.kind === 'fog') return k.pill('prog', T.cleared ? 'Fog cleared!' : 'Fog: ' + Math.min(4, R.streak || 0) + ' of 5 in a row');
+    if (T.kind === 'wind') return k.pill('prog', 'Anchored ' + T.anchored.length + ' of ' + T.gustAt.length);
+    if (T.kind === 'pace') return k.pill('prog', 'Eagle ' + T.rides + ' of ' + T.checks.length + (ahead ? ' · ' + ahead : ''));
+    return '';
+  }
+  function endLines(sum) {
+    var T = V && V.tws, out = [];
+    if (T && sum.mode !== 'place') {
+      var stones = sum.stones || 0, d = dryCount(), gusts = T.gusts;
+      if (T.river) out.push(d >= stones && stones ? 'Every stone high and dry: a perfect crossing!' : d + ' of ' + stones + ' stones high and dry. 3 in a row lifts them.');
+      if (T.fogOn) out.push(T.cleared ? 'You cleared the fog!' : T.everCleared ? 'The fog came back. 5 in a row clears it.' : 'Get 5 in a row to clear the fog.');
+      if (T.wind && gusts) out.push(T.anchored.length >= gusts ? 'Every gust anchored. The bridge holds strong!' : T.anchored.length + ' of ' + gusts + (gusts === 1 ? ' gust' : ' gusts') + ' anchored. 5 in a row ties the ropes.');
+      if (T.pace) out.push(T.rides ? 'The eagle lifted you ' + (T.rides === 1 ? 'once!' : T.rides + ' times!') : T.woke ? 'Beat your speed light to ride the eagle.' : 'Get 8 of 10 right to wake the speed light.');
+    }
+    if (sum.enough) {
+      var st0 = window.TLGAME.state(), v = st0 && st0.view, cur = v && v.levels.filter(function (l) { return l.id === sum.cur; })[0], ch = cur && (v.chapters || []).filter(function (c) { return c.id === cur.ch; })[0];
+      out.push(cur ? 'Next time: ' + cur.name + (ch ? ' at ' + ch.name : '') + '.' : 'Next time: keep your bridges strong.');
+    }
+    return out;
+  }
+  function flatTwists() {
+    var T = V.tws, y = V.h * (wide() ? 0.62 : 0.38), left = V.w * 0.06, right = V.w * (wide() ? 0.7 : 0.94), sw = (right - left) / V.need;
+    if (T && T.river) { var wl = y + 12 + 70 * (1 - Math.max(0, Math.min(1, (T.water + 3.2) / 3.45))); X.fillStyle = 'rgba(64,150,205,.6)'; X.fillRect(left, wl, right - left, V.h - wl);
+      Object.keys(T.dry).forEach(function (k) { X.fillStyle = '#e7b53a'; X.fillRect(left + Number(k) * sw + 2, y - 6, sw - 4, 4); }); }
+    if (T && T.fogOn && T.fog > 0.02) { var fx = left + V.stones * sw; X.fillStyle = 'rgba(238,243,247,' + (0.85 * T.fog) + ')'; X.fillRect(fx + sw * 2, 0, V.w - fx - sw * 2, V.h); }
+    if (T && T.wind) { T.anchored.forEach(function (i) { X.strokeStyle = '#e0a92c'; X.lineWidth = 3; X.beginPath(); X.moveTo(left + (i + 0.5) * sw, y + 12); X.lineTo(left + (i + 0.5) * sw, V.h); X.stroke(); });
+      if (T.gust) { X.fillStyle = 'rgba(255,255,255,.8)'; for (var g = 0; g < 4; g++) X.fillRect(left + (V.stones + 1 + g) * sw, y - 40 - g * 8, sw * 1.5, 3); } }
+    var p = paceAt(); if (p >= 0) { X.fillStyle = '#8ccdff'; X.beginPath(); X.arc(left + p * sw, y - 22, 7, 0, Math.PI * 2); X.fill(); }
+    if (V.mode === 'map' || V.mode === 'intro') return;
+    var bx = left + Math.max(0, V.stones - 0.5) * sw;
+    X.fillStyle = '#ffffff'; X.fillRect(bx - 5, y - 26, 10, 14); X.fillStyle = '#2b2f3a'; X.fillRect(bx - 5, y - 12, 10, 12); X.fillStyle = '#e8c39e'; X.beginPath(); X.arc(bx, y - 32, 6, 0, Math.PI * 2); X.fill(); X.fillStyle = '#1f3c78'; X.beginPath(); X.ellipse(bx, y - 37, 4, 2, 0, 0, Math.PI * 2); X.fill();
+  }
+
   function flat() {
     var g = X.createLinearGradient(0, 0, 0, V.h); g.addColorStop(0, '#6cb8ee'); g.addColorStop(1, '#d6eef9'); X.fillStyle = g; X.fillRect(0, 0, V.w, V.h);
     if (ART.sky) { sky(); mountains(); var hz = HZ() + 20, mg = X.createLinearGradient(0, hz - 30, 0, V.h); mg.addColorStop(0, 'rgba(214,236,246,0)'); mg.addColorStop(0.25, 'rgba(214,236,246,1)'); mg.addColorStop(1, '#a9cfe0'); X.fillStyle = mg; X.fillRect(0, hz - 30, V.w, V.h - hz + 30); }   /* the paintings cost little: keep them on a slow Chromebook (playtest #1252) */
@@ -233,35 +495,39 @@
   function frame(ts) {
     if (!C) return; V.raf = requestAnimationFrame(frame);
     var t = ts / 1000, dt = V.last ? Math.min(0.1, t - V.last) : 0.016;
-    var busy = V.burst.length || V.eagle >= 0 || Math.abs(V.camZt - V.camZ) > 0.01 || V.laid.some(function (l) { return V.t - l < 1.3; }) || V.t - V.miss < 1 || (V.summit >= 0 && V.t - V.summit < 1.4);
+    var busy = twistBusy() || V.burst.length || V.eagle >= 0 || Math.abs(V.camZt - V.camZ) > 0.01 || V.laid.some(function (l) { return V.t - l < 1.3; }) || V.t - V.miss < 1 || (V.summit >= 0 && V.t - V.summit < 1.4);
     if (!busy && t - V.last < 1 / 12) return;   /* resting: a few frames a second is enough */
     V.last = t; V.t += dt;
+    twistTick(dt);
     var t0 = now();
     V.camZ += (V.camZt - V.camZ) * (V.reduce ? 1 : Math.min(1, dt * 5));
-    if (V.flat) { flat(); sparks(dt); return; }
+    if (V.flat) { flat(); flatTwists(); sparks(dt); return; }
     if (V.mode === 'map' && (ART.trailMap || ART.trail)) { mapArt(); sparks(dt); return; }
     if (V.mode === 'intro' && ART.open) { cover(ART.open, null, 0, 0.02 * Math.sin(V.t * 0.2)); sparks(dt); return; }
     var CH = V.ch && ART[V.ch];
     if (CH) cover(CH, HZ(), 0.42, 0.04);   /* the chapter's own painting: sky, peaks, gorge and far cliff in one */
     else { sky(); clouds(); mountains(); if (ART.gorge) cover(ART.gorge, HZ(), 0.45, 0.04); else { valley(); } }
     if (!CH && !ART.gorge) cliffs(); else pillars();
-    ropes(); bridge(); nearCliff(); eagle(); sparks(dt);
+    water(); ropes(); bridge(); lanterns(false); fog(); lanterns(true); anchors(); paceLight(); boy(); nearCliff(); eagle(); sparks(dt);
     if (V.summit >= 0 && (ART.summitBridge || ART.summit)) { X.globalAlpha = Math.max(0, Math.min(1, (V.t - V.summit) / 1.2)); cover(ART.summitBridge || ART.summit, null, 0); X.globalAlpha = 1; }
-    /* a slow Chromebook: when drawing the world itself takes more than 28 ms a frame on average (under about 30 frames a second) after
+    /* a slow Chromebook: when drawing the world itself takes more than 22 ms a frame on average (the whole frame then runs under about 30 frames a second) after
        2 seconds of moving frames, switch to the flat side view for the rest of this visit */
-    if (busy) { var cost = now() - t0; V.frames++; V.cost = V.frames < 2 ? cost : V.cost * 0.92 + cost * 0.08; if (V.frames > 60 && V.cost > 28) { V.flat = true; size(); } }
+    if (busy) { var cost = now() - t0; V.frames++; V.cost = V.frames < 2 ? cost : V.cost * 0.92 + cost * 0.08; if (V.frames > 60 && V.cost > 22) { V.flat = true; size(); } }
   }
   function now() { return window.performance && performance.now ? performance.now() : Date.now(); }
 
   window.TLGAME.register({
     id: 'sky',
     name: 'The Sky Bridges',
-    story: { lines: ['The trail up the mountain crosses deep valleys.', 'The bridges are gone!', 'Every right answer puts down a stone. Build each bridge and climb to the top.'], say: 'The trail up the mountain crosses deep valleys. The bridges are gone! Every right answer puts down a stone. Build each bridge and climb to the top.' },
+    story: { lines: ['A winter storm took every bridge on the mountain trail.', 'Reb Ezra the bridge builder needs a sharp helper: you!', 'Every right answer puts down a stone. Build the bridges and climb to the top.'], say: 'A winter storm took every bridge on the mountain trail. Reb Ezra the bridge builder needs a sharp helper: you! Every right answer puts down a stone. Build the bridges and climb to the top.' },
     answer: function (lv, d) { return calc(lv.op, d[0], d[1]); },
     show: function (it) { if (it.op === '+?') return { pre: it.d[0] + ' + ', post: ' = ' + it.d[1], text: it.d[0] + ' + ? = ' + it.d[1], say: it.d[0] + ' plus what makes ' + it.d[1] + '?' }; return { text: it.d[0] + ' ' + OPS[it.op] + ' ' + it.d[1], say: it.d[0] + ' ' + OPW[it.op] + ' ' + it.d[1] }; },
-    howTo: function (it) { var steps = (TIPS[it.lv] || TIPS.A6)(it.d[0], it.d[1]); var ans = String(calc(it.op, it.d[0], it.d[1])), hide = function (x) { return x.replace(new RegExp('(^|[^0-9])' + ans + '(?![0-9])', 'g'), '$1?'); };
+    howTo: function (it) { var steps = (TIPS[it.lv] || TIPS.A6)(it.d[0], it.d[1]); var ans = String(calc(it.op, it.d[0], it.d[1])), keep = ans === String(it.d[0]) || ans === String(it.d[1]), hide = function (x) { return keep ? x : x.replace(new RegExp('(^|[^0-9])' + ans + '(?![0-9])', 'g'), '$1?'); };
       return { steps: steps.slice(0, -1).map(hide).concat(['Now you try: ' + (it.op === '+?' ? it.d[0] + ' + ? = 10' : it.d[0] + ' ' + OPS[it.op] + ' ' + it.d[1]) + '.']), example: example(it) }; },
     why: why,
+    mapTop: mapTop,
+    hud: hud,
+    endLines: endLines,
     world: {
       mount: function (el, api) {
         V = W0(); V.reduce = !!api.reduce; V.flat = !!api.flat;
@@ -269,9 +535,9 @@
         size(); window.addEventListener('resize', size); loadArt(); V.raf = requestAnimationFrame(frame);
       },
       scene: function (o) { if (!V) return; V.mode = o.kind; V.summit = -1; V.ch = (o.level && o.level.ch) || V.ch; if (o.kind === 'map' || o.kind === 'intro') { V.laid = []; V.stones = 0; V.done = 0; V.camZt = -BACK(); } },
-      roundStart: function (o) { if (!V) return; V.need = o.need || 20; V.laid = []; V.stones = 0; V.done = 0; V.seed = 3 + Math.floor(Math.random() * 50); V.camZt = -BACK(); V.camZ = -BACK(); V.mode = o.mode; V.summit = -1; V.ch = o.ch || (o.level && o.level.ch) || ''; },
+      roundStart: function (o) { if (!V) return; V.need = o.need || 20; V.laid = []; V.stones = 0; V.done = 0; V.seed = 3 + Math.floor(Math.random() * 50); V.camZt = -BACK(); V.camZ = -BACK(); V.mode = o.mode; V.summit = -1; V.ch = o.ch || (o.level && o.level.ch) || ''; V.ride = null; setupTwist(o); },
       item: function () {},
-      answer: function (r) {
+      answer: function (r, api) {
         if (!V) return;
         if (r.ok && V.mode !== 'place') {
           V.laid[V.stones] = V.t; V.stones++; V.camZt = V.stones * SP - BACK();
@@ -279,6 +545,7 @@
           if (r.streak && r.streak % 10 === 0) V.eagle = V.t;
         } else if (r.ok) { burstAt(V.w / 2, V.h * 0.5, 8, ['#ffd65a', '#ffffff']); }
         else V.miss = V.t;
+        if (V.mode !== 'place') twistAnswer(r, api);
       },
       roundEnd: function (s) {
         if (!V) return;
