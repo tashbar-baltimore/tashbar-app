@@ -4,6 +4,7 @@ Read from `origin/main` (2026-12-01) and the open PR #1132 branch `claude/exciti
 
 
 **Done since this list was made (newest first; a row listed here has a home in the portal now):**
+- 2026-12-02, **Your Classes split into its own pages** (`src/PortalYC.html`; the classic drawer had 7 portal doors): Teachers › Plan › Class schedule (which Teacher Time, today-only and usual times, today and coming up, Change who is in it), Give work › Work for a day (class, day, up to 12 lessons from the shelf or his worksheets and own lessons, the whole class or chosen boys), Teach › Independent Study or Free Play now (with End, and Different work now), Prepare › Worksheets (upload a PDF or photos, write one, their work, one boy’s sheet, let him fix it, remove), Plan › Who gets what, when (opening times, take away, give back), Administration › School settings › Teacher Time for the school (Head). Rows 152–165, 167–172. 29 tools still open the classic screen.
 - 2026-12-01, the last two: Progress › General Studies, tap a square: the skills of any level (peek, row 21) with his ✓; tap a skill: my boys mastered / working on it / needs help / not there yet (row 112). **The "Classic staff screen" button is gone.** Tools that still open a classic tool show the "Tashbar Learning" tile to come back (35 left, the counter in tests/onedoor-baseline.json).
 - 2026-12-01, Teachers › Give work › Independent Study (`src/PortalStudy.html`, HoS: "amongst the most used options"): one row per boy with his Math, Reading and Writing grade (up and down, the list follows), today's list (his own or the standard list), yesterday, stuck and ready to move up; change one boy's list or several at once with the lesson shelf; back to the standard list (row 166).
 - 2026-12-01, the lesson shelf (`src/StaffShelf.js`, `src/StaffPortal.html`, HoS: "there's nothing to look through"): Assign work, Work for a day, Start a class lesson and Pin a lesson can be looked through: Next for these boys, then subject (Kodesh in its own row), grade, units in teaching order, each lesson in plain words with See it. It brings the Library's shelves (row 136) into the portal's own pickers.
@@ -182,27 +183,27 @@ Read from `origin/main` (2026-12-01) and the open PR #1132 branch `claude/exciti
 | 150 | Picked lessons list (yours, done or not) | StaffDesk `.sd-desk` (A.picks) | sgDesk | All staff | Teachers › Check work › Picked lessons | k:picks → #1132: page:assign "What you gave" (sgDesk) |
 | | **Your classes and independent work (StaffClasses)** | | | | | |
 | 151 | Your Classes panel: my afternoon classes, times, assigned work | StaffClasses `[data-yc=open]` | ycMine | All staff | Teachers › Plan / Give work (7 boxes) | k:yc |
-| 152 | Work for a day: pick the day, lessons (≤12), boys or whole class, save | StaffClasses `assign`/`day`/`pick`/`boy`/`saveassign` | ycAssign, crCatalog, crLessons | All staff | Teachers › Give work › Work for a day | k:yc>[data-yc=assign] |
-| 153 | Change times: today only / back to usual | StaffClasses `times`/`savetoday`/`cleartoday` | ycSetToday | All staff | Teachers › Plan › Class schedule | k:yc>[data-yc=times] |
-| 154 | Change times: usual time / use the school's time | StaffClasses `saveusual`/`clearusual` | ycSetPeriod | All staff | Class schedule | k:yc>[data-yc=times] |
-| 155 | Pick a period for a class | StaffClasses `period` | ycSetPeriod | All staff | Class schedule | k:yc |
-| 156 | Right now: Independent Study now / Free Play / Different work now (boys, minutes) | StaffClasses `now`/`savenow` | ycOverride | All staff | Teachers › Teach › Independent Study or Free Play now | k:yc (hint) |
-| 157 | End a "right now" switch | StaffClasses `endov` | ycEndOverride | All staff | same | k:yc |
-| 158 | Pick the boys (jumps to My classes edit) | StaffClasses `pickboys` | crClasses | All staff | Teachers › Class now | k:yc (page:class covers editing) |
-| 159 | Worksheets list | StaffClasses | ycSheets | All staff | Teachers › Prepare › Worksheets | k:yc (hint) |
-| 160 | Upload a worksheet (PDF/images) | StaffClasses `upload`/`doupload` | ycSheetNew, ycSheetPage, ycSheetReady, ycSheetImg | All staff | Worksheets | k:yc |
-| 161 | Write a worksheet (title and lines) | StaffClasses `write`/`dowrite` | ycSheetNew | All staff | Worksheets | k:yc |
-| 162 | Remove a worksheet | StaffClasses `delsheet` | ycSheetDelete | All staff | Worksheets | k:yc |
-| 163 | See their work on a worksheet | StaffClasses `work` | ycSheetWork | All staff | Worksheets | k:yc |
-| 164 | See one boy's sheet | StaffClasses `seeone` | ycSheetAnswer, ycSheetImg | All staff | Worksheets | k:yc |
-| 165 | Let him fix it (reopen his sheet) | StaffClasses `reopen` | ycSheetReopen | All staff | Worksheets | k:yc |
+| 152 | Work for a day: pick the day, lessons (≤12), boys or whole class, save | StaffClasses `assign`/`day`/`pick`/`boy`/`saveassign` | ycAssign, crCatalog, crLessons | All staff | Teachers › Give work › Work for a day | page:ycday (built) |
+| 153 | Change times: today only / back to usual | StaffClasses `times`/`savetoday`/`cleartoday` | ycSetToday | All staff | Teachers › Plan › Class schedule | page:ycsched (built) |
+| 154 | Change times: usual time / use the school's time | StaffClasses `saveusual`/`clearusual` | ycSetPeriod | All staff | Class schedule | page:ycsched (built) |
+| 155 | Pick a period for a class | StaffClasses `period` | ycSetPeriod | All staff | Class schedule | page:ycsched (built) |
+| 156 | Right now: Independent Study now / Free Play / Different work now (boys, minutes) | StaffClasses `now`/`savenow` | ycOverride | All staff | Teachers › Teach › Independent Study or Free Play now | page:ycnow (built) |
+| 157 | End a "right now" switch | StaffClasses `endov` | ycEndOverride | All staff | same | page:ycnow (built) |
+| 158 | Pick the boys (jumps to My classes edit) | StaffClasses `pickboys` | crClasses | All staff | Teachers › Class now | page:ycsched › Change who is in it → page:class (built) |
+| 159 | Worksheets list | StaffClasses | ycSheets | All staff | Teachers › Prepare › Worksheets | page:ycsheets (built) |
+| 160 | Upload a worksheet (PDF/images) | StaffClasses `upload`/`doupload` | ycSheetNew, ycSheetPage, ycSheetReady, ycSheetImg | All staff | Worksheets | page:ycsheets (built) |
+| 161 | Write a worksheet (title and lines) | StaffClasses `write`/`dowrite` | ycSheetNew | All staff | Worksheets | page:ycsheets (built) |
+| 162 | Remove a worksheet | StaffClasses `delsheet` | ycSheetDelete | All staff | Worksheets | page:ycsheets (built) |
+| 163 | See their work on a worksheet | StaffClasses `work` | ycSheetWork | All staff | Worksheets | page:ycsheets (built) |
+| 164 | See one boy's sheet | StaffClasses `seeone` | ycSheetAnswer, ycSheetImg | All staff | Worksheets | page:ycsheets (built) |
+| 165 | Let him fix it (reopen his sheet) | StaffClasses `reopen` | ycSheetReopen | All staff | Worksheets | page:ycsheets (built) |
 | 166 | Independent Study buckets: boys/groups, core and add-ons (subject at his level, exact lesson, worksheet), save or take away | StaffClasses `bkt`/`bboy`/`bgrp`/`badd`/`blesson`/`bsheet`/`bdel`/`savebkt` | ycBuckets, ycSaveBucket, sgGroups | All staff | Teachers › Give work › Independent Study | page:study (src/PortalStudy.html: the board; worksheets in a list still go through Work for a day) |
-| 167 | Who gets what, when: list opening-time rules and take-aways | StaffClasses `acc` | ycAccess | All staff | Teachers › Plan › Who gets what, when | k:yc>[data-yc=acc] |
-| 168 | New / change an opening time (doors, days, from-to, every boy or core-done, class or boys) | StaffClasses `newrule`/`editrule`/`saverule` | ycSaveRule | All staff | Who gets what, when | k:yc>[data-yc=acc] |
-| 169 | Remove an opening time | StaffClasses `delrule` | ycDeleteRule | All staff | Who gets what, when | k:yc>[data-yc=acc] |
-| 170 | Take something away from a boy (doors, days, why) | StaffClasses `newnox`/`savenox` | ycTakeAway | All staff | Who gets what, when | k:yc>[data-yc=acc] |
-| 171 | Give it back now | StaffClasses `giveback` | ycGiveBack | All staff | Who gets what, when | k:yc>[data-yc=acc] |
-| 172 | School afternoon schedule: Teacher Time off/test/on, period times | StaffClasses `settings`/`live`/`savesettings` | ycSaveSettings | Head | Administration › School settings › Teacher Time for the school | k:yc>[data-yc=settings] |
+| 167 | Who gets what, when: list opening-time rules and take-aways | StaffClasses `acc` | ycAccess | All staff | Teachers › Plan › Who gets what, when | page:ycacc (built) |
+| 168 | New / change an opening time (doors, days, from-to, every boy or core-done, class or boys) | StaffClasses `newrule`/`editrule`/`saverule` | ycSaveRule | All staff | Who gets what, when | page:ycacc (built) |
+| 169 | Remove an opening time | StaffClasses `delrule` | ycDeleteRule | All staff | Who gets what, when | page:ycacc (built) |
+| 170 | Take something away from a boy (doors, days, why) | StaffClasses `newnox`/`savenox` | ycTakeAway | All staff | Who gets what, when | page:ycacc (built) |
+| 171 | Give it back now | StaffClasses `giveback` | ycGiveBack | All staff | Who gets what, when | page:ycacc (built) |
+| 172 | School afternoon schedule: Teacher Time off/test/on, period times | StaffClasses `settings`/`live`/`savesettings` | ycSaveSettings | Head | Administration › School settings › Teacher Time for the school | page:ycset (built) |
 | | **This week (StaffDesk + StaffLive)** | | | | | |
 | 173 | This week summary: shining, big jump, needs a nudge, stuck on the same lesson, lessons mastered, where they are now | StaffDesk tab `wk` | sgWeek | All staff | Teachers › Give work › This week | k:wk |
 | 174 | Week back / this week / reload | StaffDesk `wkb`/`wkre` | sgWeek | All staff | This week | k:wk |

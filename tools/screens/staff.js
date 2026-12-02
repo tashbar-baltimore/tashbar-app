@@ -73,6 +73,14 @@ function school() {
     if (steps.includes('pme')) { await click('#tp [data-pme]'); await pg.waitForTimeout(3000); await shot('pme'); }
     /* pg:<page>: open that staff portal page through its one tool, e.g. pg:reports, pg:classes */
     for (const st of steps.filter(x => /^pg:/.test(x))) { const k = st.slice(3); await pg.evaluate(k => { const b = document.createElement('button'); b.setAttribute('data-tool', String(TL_PORTAL.kit.toolIx('page:' + k))); b.hidden = true; document.getElementById('tp').appendChild(b); b.click(); b.remove(); }, k); await pg.waitForTimeout(3500); await shot('pg-' + k); }
+    /* walk a portal page step by step (pictures only): o:<page> opens it (no picture), c:<css> clicks, f:<css>=<text> types, y:<px> scrolls, s:<name> shoots, w:<ms> waits */
+    for (const st of steps.filter(x => /^[ocfysw]:/.test(x))) { const v = st.slice(2);
+      if (st[0] === 'o') { await pg.evaluate(k => { const b = document.createElement('button'); b.setAttribute('data-tool', String(TL_PORTAL.kit.toolIx('page:' + k))); b.hidden = true; document.getElementById('tp').appendChild(b); b.click(); b.remove(); }, v); await pg.waitForTimeout(3000); }
+      if (st[0] === 'c') await click(v.replace(/~/g, ','));
+      if (st[0] === 'f') { const k = v.indexOf('='); await pg.fill(v.slice(0, k), v.slice(k + 1)).catch(() => console.log('  (no field ' + v + ')')); await pg.waitForTimeout(500); }
+      if (st[0] === 'y') await pg.evaluate(y => { const m = document.getElementById('tpM'); if (m) m.scrollTop = Number(y); }, v);
+      if (st[0] === 'w') await pg.waitForTimeout(Number(v));
+      if (st[0] === 's') await shot(v); }
     /* pboy: the staff portal's page for one made-up boy (src/PortalBoy.html adds his map, picks, work, parent report, parents), shot at 3 scroll spots */
     if (steps.includes('pboy')) { await pg.evaluate(() => { const b = ((S.d && S.d.boys) || []).find(x => !x.test); if (b && window.TL_PORTAL) TL_PORTAL.kit.openBoy(b.id); }); await pg.waitForTimeout(4000);
       for (const [i, y] of [[1, 0], [2, 700], [3, 1400]]) { await pg.evaluate(y => { const m = document.getElementById('tpM') || document.getElementById('tp'); if (m) m.scrollTop = y; const t = document.getElementById('tp'); if (t) t.scrollTop = y; }, y); await shot('pboy' + i); }
