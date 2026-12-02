@@ -347,7 +347,9 @@ function perchSpot(sz){ try{ const W=document.documentElement.clientWidth, H=inn
     for(let y=8;y+sz<=hb;y+=4) for(let x=W-sz-8;x>=8;x-=6) if(free(x,y)) return {x,y};   /* the top bar first, from the right; only where the whole box fits INSIDE the bar (a box that hangs below it lands on the lesson as soon as the lesson scrolls under the bar) */
     for(let y=hb+8;y+sz<=H-8;y+=8){ for(let x=8;x+sz<=W-8;x+=8) if(free(x,y)) return {x,y}; }   /* then the empty sides and corners */
   }catch(e){} return null; }
-function perchGuard(els){ const t0=Date.now(), pad=2; const tick=()=>{ els=els.filter(e=>e.isConnected); if(!els.length||Date.now()-t0>2500) return;   /* the screen moved under it (a scroll, the next screen): it goes at once */
+function perchGuard(els){ const t0=Date.now(), pad=2;
+  const gone=()=>{ els.forEach(e=>e.remove()); removeEventListener('scroll',gone,true); removeEventListener('resize',gone); }; addEventListener('scroll',gone,{capture:true,passive:true}); addEventListener('resize',gone);   /* a scroll or a new size moves the lesson under it: it goes in that same moment, not on the next check (a slow Chromebook) */
+  const tick=()=>{ els=els.filter(e=>e.isConnected); if(!els.length||Date.now()-t0>2500){ removeEventListener('scroll',gone,true); removeEventListener('resize',gone); return; }   /* the screen moved under it (a scroll, the next screen): it goes at once */
     let B=null; try{ B=perchBoxes(); }catch(e){ B=[]; } if(!tlCalm()||els.some(e=>{ const r=e.getBoundingClientRect(); return B.some(b=>r.left<b.right+pad&&b.left-pad<r.right&&r.top<b.bottom+pad&&b.top-pad<r.bottom); })){ els.forEach(e=>e.remove()); return; }
     setTimeout(tick,30); }; setTimeout(tick,30); }
 function perchOk(){ try{ return tlCalm()&&!tlQuiet()&&!fxUserOff()&&!(typeof RM!=='undefined'&&RM); }catch(e){ return false; } }
