@@ -411,7 +411,7 @@
   function seenKey() { var s0 = null; try { s0 = (typeof A !== 'undefined' && A && A.st && A.st.id) || ''; } catch (e) {} return 'tlg-sky-seen-' + s0; }
   function mapTop(v) {
     var chs = v.chapters || [], cur = v.levels.filter(function (l) { return l.id === v.cur; })[0], ci = cur ? chs.map(function (c) { return c.id; }).indexOf(cur.ch) : chs.length;
-    var dn = function (l) { return l.state === 'mastered' || l.state === 'placed'; }, built = 0;
+    var dn = function (l) { return l.state === 'mastered' || l.state === 'placed' || l.state === 'built'; }, built = 0;
     var pts = [[46, 152], [132, 134], [214, 116], [292, 94], [362, 70], [424, 46]], lamp = [470, 20], allDone = !cur;
     var trail = 'M10 166 ' + pts.map(function (p, i) { var q = i ? pts[i - 1] : [10, 166]; return 'Q' + ((q[0] + p[0]) / 2) + ' ' + (Math.max(q[1], p[1]) + 8) + ' ' + p[0] + ' ' + p[1]; }).join(' ') + ' Q450 40 ' + lamp[0] + ' ' + (lamp[1] + 10);
     var nodes = chs.map(function (c, i) {
