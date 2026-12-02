@@ -4,9 +4,10 @@
        his page, a Torah moment (his Olam Haba cloud bursts with the rebbe's name) and a shout-out. For the boys shown: a Good Shabbos
        message to all, and the class Olam Haba sky for the projector (full screen; effort only, no scores). A class or group picks who is shown.
      Teachers › Teach › Same-step groups (groups): boys working on the same step right now, stuck boys first, to teach together; a class or
-       group picks who is counted; every name opens his page.
-     docs/one-door/STAFF-FEATURES.md rows 3, 38, 88, 92, 184, 185, 186. Server calls (existing): sgNow (Reports.js), sgToday (StaffViews.js),
-     sgNoteMany, sgClassSky (StaffNotes.js), libRoster (Library.js); the steps come from the staff data the portal already has.
+       group picks who is counted; every name opens his page. Teach it together (row 17): pick how long, and a short locked class starts for
+       those boys on that step (sgTeachTogether); it shows in Class now, where it ends.
+     docs/one-door/STAFF-FEATURES.md rows 3, 17, 38, 88, 92, 184, 185, 186. Server calls (existing): sgNow (Reports.js), sgToday (StaffViews.js),
+     sgNoteMany, sgClassSky, sgTeachTogether (StaffNotes.js), libRoster (Library.js); the steps come from the staff data the portal already has.
      Nothing here pays money. No double slash in this file. -->
 <style>
 #tp .wk-sec{border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px 16px;margin:0 0 12px}
@@ -25,6 +26,9 @@
 #tp .gr-card .m{color:var(--mut);font-size:13.5px;margin:0 0 8px}
 #tp .gr-boys{display:flex;flex-wrap:wrap;gap:6px 10px}
 #tp .gr-red{color:#b42318;font-weight:800}
+#tp .gr-go{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}
+#tp .gr-go select{width:auto;max-width:150px}
+#tp .gr-go small{flex:1 1 100%;color:var(--mut);font-size:13px}
 #pwsky{position:fixed;inset:0;z-index:2147483100;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#fff8dc 0%,#ffe7a3 18%,#8ec5ff 45%,#3b5bdb 80%,#1e2a78 100%);font-family:'Barlow',system-ui,sans-serif}
 #pwsky .cl{position:absolute;left:50%;top:5%;width:min(46vw,560px);transform:translateX(-50%);filter:drop-shadow(0 0 calc(30px + 60px*var(--g,.3)) rgba(255,214,90,.95))}
 #pwsky .cap{position:absolute;left:0;right:0;top:calc(5% + min(31vw,380px));text-align:center;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.35)}
@@ -40,7 +44,7 @@
 (function wait(){
  if(!window.TL_PORTAL||!TL_PORTAL.add||!TL_PORTAL.kit) return setTimeout(wait,60);
  var K=TL_PORTAL.kit, P=K.P, esc=K.esc, call=K.call, tok=K.tok, toast=K.toast, me=K.me;
- var W=P.WK={boys:null,groups:[],grp:'',now:null,today:null,at:0,pop:null,err:''};
+ var W=P.WALK={boys:null,groups:[],grp:'',now:null,today:null,at:0,pop:null,err:'',teach:null};
  function msg(e){ return String(e&&e.message||e).replace(/^Error:\s*/,''); }
  function ago(t){ if(!t) return ''; var m=Math.round((Date.now()-t)/60000); if(m<1) return 'just now'; if(m<60) return m+' min ago'; var h=Math.round(m/60); return h<24?h+' h ago':Math.round(h/24)+' d ago'; }
  function nameOf(id){ var b=(W.boys||[]).filter(function(x){ return x.id===id; })[0]; return b?b.name:id; }
@@ -109,7 +113,10 @@
   D.boys.filter(function(b){ return !b.test&&inGrp(b.id); }).forEach(function(b){ (D.subjects||[]).forEach(function(s){ var c=b.cells&&b.cells[s[0]]; if(!c||!c.now) return; var k=s[0]+'|'+c.now; (G[k]=G[k]||{k:s[0],id:c.now,boys:[]}).boys.push({b:b,st:c.status}); }); });
   var reds=function(g){ return g.boys.filter(function(x){ return x.st==='red'; }).length; };
   var L=Object.keys(G).map(function(k){ return G[k]; }).filter(function(g){ return g.boys.length>=2; }).sort(function(a,b){ return reds(b)-reds(a)||b.boys.length-a.boys.length; });
-  h+=L.length?L.map(function(g){ var lv=lvOf(g.id); return '<div class="gr-card"><h3>'+esc(nm(g.id))+'</h3><p class="m">'+esc(subjName(g.k))+(lv?' · '+(lv<=1?'Kindergarten':'Grade '+(lv-1)):'')+' · '+g.boys.length+' boys'+(reds(g)?' · <span class="gr-red">'+reds(g)+' stuck</span>':'')+'</p><div class="gr-boys">'+g.boys.map(function(x){ return (x.st==='red'?'<span class="gr-red" aria-label="stuck">🆘</span>':'')+'<button type="button" class="p-nm" data-boy="'+esc(x.b.id)+'">'+esc(x.b.name)+'</button>'; }).join('')+'</div></div>'; }).join('')
+  W.list=L;
+  h+=L.length?L.map(function(g,i){ var lv=lvOf(g.id), on=W.teach===g.k+'|'+g.id; return '<div class="gr-card"><h3>'+esc(nm(g.id))+'</h3><p class="m">'+esc(subjName(g.k))+(lv?' · '+(lv<=1?'Kindergarten':'Grade '+(lv-1)):'')+' · '+g.boys.length+' boys'+(reds(g)?' · <span class="gr-red">'+reds(g)+' stuck</span>':'')+'</p><div class="gr-boys">'+g.boys.map(function(x){ return (x.st==='red'?'<span class="gr-red" aria-label="stuck">🆘</span>':'')+'<button type="button" class="p-nm" data-boy="'+esc(x.b.id)+'">'+esc(x.b.name)+'</button>'; }).join('')+'</div>'
+   +'<div class="gr-go">'+(on?'<select class="p-in" id="grTm" aria-label="How long">'+[10,15,20,30].map(function(m){ return '<option value="'+m+'"'+(m===10?' selected':'')+'>'+m+' minutes</option>'; }).join('')+'</select><button type="button" class="p-btn" data-pp="grgo" data-i="'+i+'">Start the class</button><button type="button" class="p-link" data-pp="grx">Cancel</button><small>Their Chromebooks show only this step until the time is up. You can end it in Class now.</small>'
+     :'<button type="button" class="p-btn" data-pp="grteach" data-i="'+i+'">🧑‍🏫 Teach it together</button>')+'</div></div>'; }).join('')
    :'<div class="p-empty">No two boys are on the same step right now.</div>';
   return h+'</div>'+K.foot(); }
 
@@ -122,9 +129,14 @@
   if(d.pp==='tmx'){ W.pop=null; K.render(); return; }
   if(d.pp==='tmgo'&&W.pop){ var Q=W.pop, t=(document.getElementById('wkT')||{}).value||Q.text; if(!String(t).trim()) return;
    call('sgNoteMany',tok(),Q.sids,Q.kind,t,true,null).then(function(){ W.pop=null; toast(Q.kind==='shabbos'?'🕯️ Sent to '+Q.sids.length+' boys.':Q.kind==='torah'?'📜 Torah moment sent!':'🎉 Sent!'); K.render(); }).catch(function(e){ toast(msg(e)); }); return; }
-  if(d.pp==='sky'){ openSky(); return; } }
+  if(d.pp==='sky'){ openSky(); return; }
+  if(d.pp==='grteach'){ var g0=(W.list||[])[+d.i]; if(g0){ W.teach=g0.k+'|'+g0.id; K.render(); } return; }
+  if(d.pp==='grx'){ W.teach=null; K.render(); return; }
+  if(d.pp==='grgo'){ var g=(W.list||[])[+d.i]; if(!g||W.teach!==g.k+'|'+g.id) return; var mn=+((document.getElementById('grTm')||{}).value||10), sids=g.boys.map(function(x){ return x.b.id; });
+   var b=document.querySelector('#tp [data-pp=grgo]'); if(b) b.disabled=true;
+   call('sgTeachTogether',tok(),sids,g.id,mn).then(function(){ W.teach=null; toast('🧑‍🏫 Class started for '+sids.length+' boys for '+mn+' minutes. End it any time in Class now.'); K.render(); }).catch(function(e){ if(b) b.disabled=false; toast(msg(e)); }); return; } }
  function focusT(){ setTimeout(function(){ var t=document.getElementById('wkT'); if(t){ t.focus(); t.scrollIntoView({block:'center'}); } },60); }
  TL_PORTAL.add('walk',{ load:function(){ W.pop=null; loadWalk(false); }, html:walkHTML, click:click });
- TL_PORTAL.add('groups',{ load:function(){ roster().then(draw); }, html:groupsHTML, click:click });
+ TL_PORTAL.add('groups',{ load:function(){ W.teach=null; roster().then(draw); }, html:groupsHTML, click:click });
 })();
 </script>
