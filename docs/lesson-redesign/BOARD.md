@@ -177,3 +177,4 @@ Updated 2026-12-02 00:05 UTC (coordinator pass 17)
 | G2-LK.CHU | 2 | LK.CHU.L03 | 8 | 0 | WAIT (Kodesh last: take only when every general-studies row is TAKEN or DONE) | | | |
 | G2-LK.KRI | 2 | LK.KRI.L03 | 9 | 0 | WAIT (Kodesh last: take only when every general-studies row is TAKEN or DONE) | | | |
 | G3-LK.CHU | 3 | LK.CHU.L04 | 4 | 0 | WAIT (Kodesh last: take only when every general-studies row is TAKEN or DONE) | | | |
+| G3-READ.BOOKS | 3 | READ.COMP.L04.02, READ.LIT.L04.04, .09, .13 (Clock Tower chapter-book lessons, src/U_G3_READ_BOOKS.html) | 4 | 0 | BUILT, on branch claude/work-quality-lead-g3lessons | https://claude.ai/code/session_011aBuQrM6B2ZgAZp9bEKYLB | 2026-12-02 | ch. 1-3 prove it, 4-6 why characters act, 7-9 who is telling, 10-12 big lesson |
