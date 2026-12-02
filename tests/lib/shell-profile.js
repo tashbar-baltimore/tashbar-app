@@ -15,7 +15,7 @@ module.exports.page = async function (pg, map) {
   const o = await pg.evaluate(async M0 => {
     const sleep = ms => new Promise(r => setTimeout(r, ms)), o = { errs: [] }, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
     const K = window.SHK; o.kit = !!(K && window.SHPR); if (!o.kit) return o;
-    const keep = { sch: window.TL_MYSCHOOL, st: A.st, view: A.view, tok: SRV.token, map: window.TL_MAP, rp: window.tlRP, chm: window.tlChm, tour: window.TLTOUR, go: K.go, ol: K.openLesson, menu: window.TL_MENU && Object.assign({}, window.TL_MENU.actions), arAv: (() => { try { return localStorage.getItem('arAv'); } catch (e) { return null; } })() };
+    const keep = { sch: window.TL_MYSCHOOL, st: A.st, view: A.view, tok: SRV.token, map: window.TL_MAP, rp: window.tlRP, chm: window.TLPAR, tour: window.TLTOUR, go: K.go, ol: K.openLesson, menu: window.TL_MENU && Object.assign({}, window.TL_MENU.actions), arAv: (() => { try { return localStorage.getItem('arAv'); } catch (e) { return null; } })() };
     const stInfo0 = window.TLSTORE ? TLSTORE.info : undefined; if (window.TLSTORE) TLSTORE.info = null;   /* start without a store list another test left behind; put back at the end */
     const G = window.google.script.run, D0 = Object.getOwnPropertyDescriptor(window.google.script, 'run'), calls = [];
     const BANK = Object.keys(BANK_ALL), lkPar = BANK.find(id => /^LK\.PAR\./.test(id)) || BANK.find(id => /^LK\./.test(id));
@@ -31,7 +31,7 @@ module.exports.page = async function (pg, map) {
     const lessons = [], gone = [], menu = [];
     K.openLesson = id => { lessons.push(id); K.closeAll(); };
     K.go = id => { gone.push(id); return /^(profile|trophies|passport)$/.test(id) ? keep.go(id) : false; };
-    window.tlRP = () => null; window.tlChm = { open: p => menu.push('chm:' + p) }; window.TLTOUR = { open: () => menu.push('tour') };
+    window.tlRP = () => null; window.TLPAR = { open: p => menu.push('chm:' + p) }; window.TLTOUR = { open: () => menu.push('tour') };
     if (window.TL_MENU) TL_MENU.actions = Object.assign({}, TL_MENU.actions, { setSound: v => menu.push('sound:' + v), openMusicPanel: () => menu.push('music'), signOut: () => menu.push('out') });
     const onlyKit = el => [...el.querySelectorAll('button')].every(b => b.classList.contains('tlk'));
     const look = id => { const el = document.getElementById('shk-' + id); if (!el) return { open: false }; const r = { open: true, kit: onlyKit(el), mains: el.querySelectorAll('.tlk-main').length };
@@ -101,7 +101,7 @@ module.exports.page = async function (pg, map) {
       /* ---- K-1: none of it ---- */
       K.closeAll(); window.TL_MAP.grade = 1; o.k1 = { listed: ['profile', 'trophies', 'passport'].filter(id => K.shown(id)).length }; keep.go('profile'); keep.go('passport'); keep.go('trophies'); await sleep(60); o.k1.open = K.open.length;
     } catch (e) { o.errs.push(String(e && e.stack || e).slice(0, 300)); }
-    K.closeAll(); K.go = keep.go; K.openLesson = keep.ol; window.tlRP = keep.rp; window.tlChm = keep.chm; window.TLTOUR = keep.tour; if (window.TL_MENU && keep.menu) TL_MENU.actions = keep.menu;
+    K.closeAll(); K.go = keep.go; K.openLesson = keep.ol; window.tlRP = keep.rp; window.TLPAR = keep.chm; window.TLTOUR = keep.tour; if (window.TL_MENU && keep.menu) TL_MENU.actions = keep.menu;
     try { if (keep.arAv == null) localStorage.removeItem('arAv'); else localStorage.setItem('arAv', keep.arAv); } catch (e) {}
     await sleep(2300); /* the last flight home ends */ if (D0) Object.defineProperty(window.google.script, 'run', D0); else window.google.script.run = G; if (window.TLSTORE) TLSTORE.info = stInfo0;
     window.TL_MYSCHOOL = keep.sch; window.TL_MAP = keep.map; A.st = keep.st; A.view = keep.view; SRV.token = keep.tok; A.play = null; try { render(); } catch (e) {} await sleep(30); o.left = K.open.length;

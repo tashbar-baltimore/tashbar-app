@@ -1965,7 +1965,7 @@ const A={view:'signin',who:null,pin:'',err:'',st:null,play:null,drop:null,sessio
 function avatar(r,i){ return `<span class="av" style="background:${AVC[i%AVC.length]}">${esc(r.name[0])}</span>`; }
 function render(){
 const el=document.getElementById('app');
-el.innerHTML = A.view==='signin'?vSignin(): A.view==='hub'?vHub(): A.view==='play'?vPlay(): vResult();
+el.innerHTML = A.view==='signin'?vSignin(): A.view==='hub'?(window.SHK&&SHK.on&&SHK.on()?'':vHub()): A.view==='play'?vPlay(): vResult();   /* ONE DOOR (2026-12-02): for grade 2 and up the new shell is the home; the old hub draws nothing underneath */
 if((A.view==='play'||A.view==='result')&&window.tlGoalBar) el.insertAdjacentHTML('afterbegin',tlGoalBar()); /* Phase 3 code lives in Motivation.html (loaded with the Quest tools) */ if(A.overlay) el.insertAdjacentHTML('beforeend',A.overlay.html);
 after();
 }

@@ -91,7 +91,7 @@ K.redrawWork=()=>redraw();
 function redraw(){ try{ if(K.open.indexOf('work')>=0) K.body('work',workHTML()); if(K.open.indexOf('map')>=0) K.body('map',mapHTML()); }catch(e){ console.error('ShWork redraw',e); } }
 function askList(){ const s=sid(); if(!s) return Promise.resolve(); return K.call('tdlToday').then(d=>{ if(sid()===s) W.tdl[s]={d:d&&d.on?d:null,at:Date.now()}; }).catch(()=>{}); }
 function askDesk(force){ const s=st(); if(!s) return Promise.resolve(); if(!force&&W.desk&&W.desk.sid===s.id&&Date.now()-W.deskAt<180000) return Promise.resolve();
- const id=s.id; return K.call('sgMyDesk').then(r=>{ if(st()&&st().id===id&&r){ W.desk=r; W.deskAt=Date.now(); } }).catch(()=>{ W.deskAt=Date.now(); }); }
+ const id=s.id; return K.call('sgMyDesk').then(r=>{ if(st()&&st().id===id&&r){ W.desk=r; W.deskAt=Date.now(); try{ window.TL_DESK=Object.assign({},r,{sid:id}); }catch(e){} } }).catch(()=>{ W.deskAt=Date.now(); }); }
 function askGoal(){ if(W.goal&&Date.now()-W.goalAt<600000) return Promise.resolve(); W.goalAt=Date.now(); return K.call('msSchoolGoal').then(r=>{ W.goal=r||null; W.goalAt=Date.now(); }).catch(()=>{}); }
 function askPath(){ const s=sid(); if(!/^TEST-/i.test(s)||pfdData()) return Promise.resolve(); return K.call('pfdToday').then(d=>{ if(d&&sid()===s) W.pfd[s]=d; }).catch(()=>{}); }
 function refreshWork(){ Promise.all([askList(),askDesk(),askGoal(),askPath()]).then(()=>{ redraw(); bigShout(); }); }

@@ -66,8 +66,9 @@ function homeHTML(){ const Q=K(), T=today(), kp=SHK.places('k').filter(d=>d.id!=
  return `<div class="sh-top"><div class="shk-plaque"><div><h1>${helloHTML()}</h1><p>${ln?Q.pill('rank','Just finished: '+ln+' ✓')+' ':''}${T.line?Q.pill('prog',T.line):''}</p>${(g=>g?`<p class="sh-goal">${g}</p>`:'')(fnOf(SM().goalLine))}${(v=>v&&v.text?`<p class="sh-vort">✨ ${esc(v.text)}${v.src?` <small>${esc(v.src)}</small>`:''}</p>`:'')(fnOf(window.GM_VORT))}</div></div><div class="sh-me">${SHK.clock()}${SHK.cash()}${fnOf(SM().cannonHTML)}${Q.quiet('Sign out','data-gm="pfout"','tlk-small')}</div></div>
  ${led}`; }
 let sig='';
-function want(){ return live()&&!locked()&&A.view==='hub'&&!A.overlay&&window.GM&&GM.tab==='home'&&document.body.classList.contains('gm-on')&&!!K(); }
-window.SH_SYNC=function(){ let el=document.getElementById('sh-home');
+function want(){ return live()&&!locked()&&A.view==='hub'&&!A.overlay&&document.body.classList.contains('gm-on')&&!!K(); }
+window.SH_SYNC=function(){ try{ document.body.classList.toggle('shk-boy',SHK.on()); }catch(e){}   /* ONE DOOR: a boy in the new shell (grade 2 and up) */
+ let el=document.getElementById('sh-home');
  if(!want()){ if(el){ el.remove(); sig=''; SHK.mark&&SHK.mark(); } return; }
  css(); const html=homeHTML();
  if(!el){ el=document.createElement('div'); el.id='sh-home'; el.className='shk-w-k'; el.setAttribute('role','main'); el.setAttribute('aria-label','My home');
