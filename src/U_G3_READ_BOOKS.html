@@ -9,7 +9,7 @@
      READ.LIT.L04.13   chapters 10-12 The big lesson of the whole book, with proof (map: unit 3.8, RL.3.2)     builds on READ.LIT.L04.01
    The engine copy (teach, practice, check, re) is in src/CoreDataC23H1.html. A lesson may use each Try it kind once, so "read" is once in the
    Try its (the last chapter, alone); the first two chapters are opened in the learn cards, with help one tap away. The pictures are the book's
-   own (art/pics/g3-clock-*.webp). Chapter 10's picture is being redrawn, so no lesson uses it. No double slash in this file. */
+   own (art/pics/g3-clock-*.webp). Chapter 10's picture is g3-clock-c10b (the redrawn one); L04.13 uses it. No double slash in this file. */
 window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 (function (B, D) {
   function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
@@ -29,8 +29,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       pay: 'Not yet! A detective needs *proof*. The book has it.' },
     learn: [
       { t: 'The boys keep two lists. *Know* and think.',
-        m: { type: 'organizer', shape: 'compare', cols: ['What we know', 'What we think'], rows: ['The clock', 'The inside'],
-          cards: ['It stopped at a quarter past four.', 'It is just slow.', 'Zeidy found nothing wrong.', 'A giant moth eats the gears.'] } },
+        m: { type: 'organizer', shape: 'compare', cols: ['What we know', 'What we think'], rows: ['The weather', 'The bus'],
+          cards: ['It rained on Monday.', 'It will snow tomorrow.', 'The bus came at eight.', 'The driver is sleepy.'] } },
       { t: 'Claim: it was getting dark. *Proof*: "The street lamps were blinking on."',
         m: photo('c1', 'Five boys crowd at the library window and stare at the clock tower in the orange dusk', 'Chapter 1: the street lamps are on') },
       { t: 'Read *chapter* 1. Look for what the boys know.',
@@ -60,12 +60,12 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Put each fact on its day.', how: ['Find the day in the book.', 'Like this: "Challah was baked" belongs on Friday, the day before Shabbos.'] } ],
     done: 'You prove it! *Point* to the sentence. No sentence? Then you only think it.' });
   HOW('READ.COMP.L04.02', {
-    'Put the case in order.': 'Read the chapters in order. What did the boys see first? What came last?\nLike this: a boy wakes, dresses, then goes to shul.',
-    'A detective can point to a sentence that shows an idea is true. Which list does it go on?': 'Think of the two lists. One list has proof. Which one?\nLike this: a boy who sees rain puts it on the list of things he is sure of.',
-    'Dovid says, "Maybe it is a moth." What is that?': 'Look at the word maybe. Can he point to a sentence?\nLike this: "Maybe it is Dov\'s hat" is only a guess.',
-    'Put what the boys did in order.': 'Think of chapters 1, 2 and 3. What did they do first, next, last?\nLike this: a boy packs a bag, boards the bus, then arrives.',
-    'What is proof?': 'Think of what a detective can show. A feeling is not enough.\nLike this: a note you can read is proof that someone called.',
-    'Which words show a guess?': 'A guess says it might be true. Which words say might?\nLike this: "perhaps it will snow" is a guess.' });
+    'Which sentence proves the clock stops only on sunny days?': 'Look for a sentence that tells about sunny days AND the other days.\nLike this: "It was warm on Sunday and cold on Monday" proves the weather changed.',
+    'Which sentence proves nobody climbed up to stop the clock?': 'Find what Chaim says about the door and who can see the tower.\nLike this: "The shop is locked and the guard watches it" proves nobody went in.',
+    'Dovid says, "I think a giant moth is eating the gears." Is that a know or a think?': 'Look at the words I think. Can he point to a sentence?\nLike this: "I think my sister is home" is a guess until you see her.',
+    'Which sentence proves Zeidy found nothing wrong inside the clock?': 'Find what Zeidy says after he looks at every gear.\nLike this: "Your bike is fine" proves nothing is wrong with a bike.',
+    'What proves the clock stopped on Shabbos too?': 'Find who spoke about the day before and what he said.\nLike this: "It rained yesterday, too" proves it rained the day before.',
+    'Which idea is only a guess in chapter 3?': 'A guess has no sentence to point to and no one saw it.\nLike this: "Maybe a bird is in the shed" is a guess until someone sees it.' });
 
   /* ===== READ.LIT.L04.04: Why a character acts that way (chapters 4-6). Builds on READ.LIT.L04.02 Character Clues. ===== */
   L('READ.LIT.L04.04', { band: 'B23', style: 'story', flow: 'explicit', pic: '🎭',
@@ -84,8 +84,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { t: 'Read *chapter* 4. Watch Avi and Shimon.',
         act: { type: 'read', text: CH[3], say: 'Read chapter 4. Watch Avi and Shimon.', how: ['Read each page.', 'Tap a blue word to hear it.'] } },
       { t: 'Find the *reason* in the words.',
-        act: { type: 'proof', text: CH[3], q: 'Why did Shimon look down at his Chumash? Find the sentence.', proof: 'looked right at them', look: 'who looked at the boys',
-          say: 'Find the sentence that gives the reason.', how: ['Look for the page about school.', 'Find who looked at the boys.'] } },
+        act: { type: 'proof', text: CH[3], q: 'Why was Shimon sure the clock would stop that Tuesday? Find the sentence.', proof: 'sun came up bright and clear', look: 'what the day was like',
+          say: 'Find the sentence that gives the reason.', how: ['Look at the very first page.', 'Find how the morning was.'] } },
       { t: 'Read *chapter* 5. What is Dovid like?',
         act: { type: 'read', text: CH[4], say: 'Read chapter 5. Watch Dovid and Rabbi Feld.', how: ['Read each page.', 'Find what Dovid says and why.'] } } ],
     play: [
@@ -101,17 +101,17 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           { x: 12, y: 50, lx: 18, ly: 90, name: 'watches quietly', tell: 'Shimon sat very still and watched.' }],
         extra: ['laughing', 'fast asleep'],
         say: 'Label each boy with how he feels and why.', how: ['Look at his face and what he does.', 'Then pick the words the book gives him.'] },
-      { type: 'storymap', story: 'Naftali could not sleep that night. He kept thinking about Avi\'s face. In the morning he tore up the spikes and said sorry.',
-        slots: ['Who', 'He feels', 'Why', 'What he does'], cards: ['Naftali', 'bad', 'He thought about Avi\'s face', 'tears up the spikes'], extra: ['Chaim', 'proud'],
+      { type: 'storymap', story: 'Rabbi Feld looked right at the boys over his glasses. Shimon looked down at his Chumash very quickly.',
+        slots: ['Who', 'He feels', 'Why', 'What he does'], cards: ['Shimon', 'caught', 'Rabbi Feld looked at him', 'looks down fast'], extra: ['Chaim', 'proud'],
         say: 'Fill in how he feels, why, and what he does.', how: ['Read the story. Find the feeling first.', 'Then find the reason, and what he did next.'] } ],
     done: 'You tell *why*! Look at what he says and does. Then find the reason in the story.' });
   HOW('READ.LIT.L04.04', {
-    'Put what happened in chapter 6 in order.': 'Find what happened first. Each thing leads to the next.\nLike this: a boy shouts, then walks away, then feels bad.',
-    'A boy bangs the door. What does the clue show?': 'What a boy does shows something inside him. What is it?\nLike this: a boy who jumps for joy shows he is happy.',
-    'You see a feeling. Where do you look for its reason?': 'A reason comes before the feeling. Where is it in the story?\nLike this: a boy is cold because the heater broke.',
-    'Put what happened in chapter 4 in order.': 'Think of the stakeout. What happened first, next, and last?\nLike this: a boy sees a bus, runs for it, then waves.',
-    'What is a trait?': 'A trait is something about him that is almost always true.\nLike this: a boy who always shares is generous.',
-    'A boy gives back extra money. Which trait does it show?': 'Think of what the action tells about him.\nLike this: a boy who always helps is a helper.' });
+    'Why did Dovid say "And we missed it" so sadly?': 'Think about what the boys came to do. What did they not get to see?\nLike this: a boy sad he could not watch a game.',
+    'Why did Rabbi Feld say "Silly is not the same as wrong"?': 'Find what Dovid said just before. What did Rabbi Feld want him to remember?\nLike this: a teacher says "Hard is not the same as impossible" to a boy who gives up.',
+    'Why did Naftali say sorry to Avi on Friday morning?': 'Look at the page about that night. What was he thinking about?\nLike this: a boy who says something mean may lie awake and feel bad.',
+    'Why does Dovid say a bird stopping the clock is sillier than his moth?': 'Read what Dovid says right after Chaim reads about crows.\nLike this: "A dog drives a bus? That is sillier than a talking cat."',
+    'What is Shimon like?': 'Think of what he does that others do not. A trait is how he usually is.\nLike this: a boy who always spots the lost glove is *observant*.',
+    'Why did Shimon look at the top of the tower first when the truck left?': 'Read what Shimon tells the boys right after the truck leaves.\nLike this: a boy looks at the door first when he hears a knock.' });
 
   /* ===== READ.LIT.L04.09: Who is telling, and what each one knows (chapters 7-9). Builds on READ.LIT.L04.04, which it follows on the path. ===== */
   L('READ.LIT.L04.09', { band: 'B23', style: 'discover', flow: 'explicit', pic: '📓',
@@ -137,7 +137,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         act: { type: 'read', text: CH[7], say: 'Read the letter. Find who writes it.', how: ['Read each page.', 'Look at how it begins and ends.'] } } ],
     play: [
       { type: 'evidence', review: true, q: 'Why did Naftali tear up the spikes? Tap the reason.',
-        p: ['Naftali could not sleep that night.', 'He folded the big paper twice.', 'He knew spikes would be mean.', 'He tore up the spikes and said sorry.'], a: 2, look: 'the reason he changed',
+        p: ['He folded the big paper twice.', 'He knew spikes would be mean.', 'The night was quiet.', 'He went to the Benhamous\' house.'], a: 1, look: 'the reason he changed',
         say: 'Tap the sentence that gives the reason.', how: ['A reason says why.', 'Like this: "He wore boots. It was wet." The wet ground is the reason.'] },
       { type: 'read', text: CH[8], story: 'Chapter 9 is the last one for today. A narrator tells it, not Shimon.',
         say: 'Read chapter 9. Think about who is telling.', how: ['Read each page.', 'Tap Next at the end.'] },
@@ -145,22 +145,22 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Find the sentence that shows his own view.', how: ['Look for the word I in the letter.', 'Find the words about learning from watching.'] },
       { type: 'timeline', m: photo('c9', 'Naftali\'s Zeidy and the boys crouch in the clock room and watch a black crow land on the long clock hand', 'The crow lands'),
         q: 'Who tells each fact? Build it chapter by chapter.', start: 'A feather and three scratches', end: 'The crow is found',
-        cards: ['Shimon writes (ch 7)', 'Zeidy writes (ch 8)', 'A narrator tells (ch 9)'],
+        cards: ['Shimon writes his notebook', 'Shimon\'s Zeidy writes a letter', 'A narrator tells the stakeout'],
         show: [['Three scratches match a bird\'s three toes.', 0]],
         events: [['A long feather may come from a crow.', 0, 'Chapter 7: Shimon measured it with his ruler.'],
-          ['A crow came to his tower every afternoon.', 1, 'Chapter 8: the letter from Montreal.'],
-          ['A crow follows the sun, not the clock.', 1, 'Chapter 8: the letter from Montreal.'],
+          ['A crow is very smart and remembers faces.', 1, 'Chapter 8: the letter from Montreal.'],
+          ['A crow likes to sit up high.', 1, 'Chapter 8: the letter from Montreal.'],
           ['The crow lands on the long hand.', 2, 'Chapter 9: the boys watch it from the clock room.'],
           ['The old gear is worn and slips.', 2, 'Chapter 9: Zeidy explains it while the narrator tells.']],
         say: 'Put each fact with the one who tells it.', how: ['Ask: who knows this? Where is it written?', 'Like this: "I felt sleepy" belongs to a boy telling his own day.'] } ],
     done: 'You ask *who is telling*. Then you know what he can know, and what he cannot.' });
   HOW('READ.LIT.L04.09', {
-    'Put the telling in the order of the chapters.': 'Go from chapter 7 to chapter 9. Who tells each?\nLike this: a diary page, then a letter, then a news story.',
-    'Which words show a character is telling his own story?': 'A boy telling about himself uses small words about himself.\nLike this: "I walked my dog" is told by the boy who walked.',
-    'A boy writes only what he saw himself. What can he not tell you?': 'Think of where he was. What happened where he was not?\nLike this: a boy asleep upstairs cannot tell what Dad said in the kitchen.',
-    'A letter says "I read it three times." Who is "I"?': 'The word I is the person who writes.\nLike this: a note that says "I miss you" is from the one who wrote it.',
-    'Put what happened in order.': 'Think of chapters 7, 8 and 9. What came first?\nLike this: a boy writes a letter, waits, then reads the answer.',
-    'A boy writes in his diary, "I hope they make up." What does that show?': 'A diary line with I shows the writer\'s own thoughts.\nLike this: "I love Shabbos" shows what the writer feels.' });
+    'Who tells chapter 9?': 'Look at how chapter 9 talks about the boys. Is it I, or he and they?\nLike this: a news report says "he" and "they", not "I".',
+    'What could Shimon not know when he wrote in bed in chapter 7?': 'Shimon is in his own bed. Think about what was happening in another house.\nLike this: a boy asleep cannot know what his brother does downstairs.',
+    'Who writes chapter 8, and what does he know?': 'Look at how the letter ends. Who signs it? What does he say he watched?\nLike this: a letter signed "Your Bubby" tells what Bubby knows.',
+    'In chapter 7, who is "I"?': 'The notebook tells its own story. Who owns it?\nLike this: in a diary, "I" is the one who owns the diary.',
+    'Which chapter tells what all five boys do in the clock room?': 'One teller can see every boy at once. Which chapter has that teller?\nLike this: a camera in a room sees everyone in it.',
+    'Why can the narrator of chapter 6 tell that Naftali felt sorry at night, but Shimon cannot?': 'A narrator is outside the story. Can a boy in bed see inside another boy?\nLike this: a storyteller can tell what a character thinks. A friend cannot.' });
 
   /* ===== READ.LIT.L04.13: The big lesson of the whole book, with proof (chapters 10-12). Builds on READ.LIT.L04.01, which it follows on the path. ===== */
   L('READ.LIT.L04.13', { band: 'B23', style: 'build', flow: 'explicit', pic: '🕯️',
@@ -169,7 +169,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     why: 'The big lesson of a book grows from every chapter, one on top of the next.',
     hook: { kind: 'puzzle', pic: '🕯️', m: photo('c12', 'On the first night of Chanukah five boys and a row of men gather around the shul menorah as Rabbi Feld lights it', 'The first light'),
       t: 'The street waits for the clock to ring.', q: 'How did the club get here?', o: ['One lucky guess', 'Many small steps', 'Zeidy did it all'],
-      pay: '*Many small steps*! Each chapter builds on the one before.' },
+      pay: '*Many small steps*! Each chapter adds a piece.' },
     learn: [
       { t: 'Each chapter *builds* on the one before.',
         m: { type: 'organizer', shape: 'chain', join: 'so', cards: ['Dani finds a kitten.', 'He hangs up signs.', 'A neighbor calls.', 'The kitten goes home.'] } },
@@ -191,20 +191,20 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Read chapter 12. Look for the big lesson.', how: ['Read each page.', 'Tap Next at the end.'] },
       { type: 'proof', text: CH[11], q: 'What does Shimon think the crow feels? Find the sentence.', proof: 'saying thank you', look: 'how the crow feels',
         say: 'Find the sentence about the crow\'s feeling.', how: ['Look at Shimon\'s letter at the end.', 'Find what he thinks when the crow looks back.'] },
-      { type: 'storymap', m: photo('c9', 'Naftali\'s Zeidy and the boys watch a black crow land on the long clock hand from inside the clock room', 'The club and the crow'),
-        q: 'Prove the lesson with clues from three chapters.',
-        slots: ['The big lesson', 'Chapter 10 clue', 'Chapter 11 clue', 'Chapter 12 clue'],
-        cards: ['Fix a problem in a kind way.', 'They plan a perch so the crow is not hurt.', 'Reb Shloime bolts the perch to the ledge.', 'The crow sits on its branch and the clock keeps time.'],
-        extra: ['Zeidy cuts sixty teeth.', 'Avi has sugar on his nose.'],
-        say: 'Put the lesson and one clue from each chapter.', how: ['A big lesson is true for everyone, not one event.', 'Each clue shows the club doing it.'] } ],
+      { type: 'storymap', m: photo('c10b', 'In Zeidy\'s clock workshop at night the five boys draw a sunny perch for a crow while Zeidy files a brass gear in a vise', 'The plan'),
+        q: 'Find one kind clue in each chapter.',
+        slots: ['Chapter 10 clue', 'Chapter 11 clue', 'Chapter 12 clue'],
+        cards: ['They plan a perch so the crow is not hurt.', 'The crow hops onto its new branch.', 'The club names the crow Reb Kraa the Second.'],
+        extra: ['Dovid brings the snacks.', 'Avi has sugar on his nose.'],
+        say: 'Put one kind clue in each chapter.', how: ['A kind clue shows someone caring for the crow.', 'Skip details about snacks and sugar.'] } ],
     done: 'You find the big lesson! It grows from *many chapters*, and each one is proof.' });
   HOW('READ.LIT.L04.13', {
-    'Put the story in the order it builds.': 'Ask: what had to happen first? Each step makes the next possible.\nLike this: dough is mixed, then it rises, then it bakes.',
-    'What makes a lesson a BIG lesson?': 'Think of a lesson for every boy, every time.\nLike this: "Wash before you eat" helps everyone. "Dov washed up" is one event.',
-    'How do you prove a big lesson?': 'One clue is not enough. Where do more clues come from?\nLike this: a boy proves he is kind with a clue from Monday, Tuesday and Wednesday.',
-    'Put the clues in the order the club found them.': 'Think of how the mystery grew. Each clue led to the next.\nLike this: a footprint leads to a trail, and the trail leads to a den.',
-    'Each chapter does what for the one after it?': 'Think of how a story grows. Does a chapter stand alone?\nLike this: a tower block sits on the block below it.',
-    'Which one is just an event, not a lesson?': 'An event happens once. A lesson is true every time.\nLike this: "Dov wore a coat" is an event.' });
+    'Which lesson do chapters 10, 11 and 12 all show?': 'A big lesson is what the chapters show together, not one event.\nLike this: three chapters of sharing, helping and giving show the lesson "Be generous."',
+    'Why does Zeidy make a new gear in chapter 10?': 'Think of what happened in the clockworks in chapter 9.\nLike this: a bridge gets a new beam because the old one cracked.',
+    'Which chapter first says a crow never forgets a kindness?': 'Think of the letter from Montreal. Which part of a letter holds an extra note?\nLike this: a note added under the name is the last thing a letter says.',
+    'How do chapters 6 and 10 connect?': 'Find what Naftali did in chapter 6. Then see what he plans in chapter 10.\nLike this: a boy who drops a bad plan can make a kinder one next.',
+    'What did the perch have to be like, in the chapter 10 plan?': 'Look at Naftali\'s drawing and the other boys\' ideas.\nLike this: a boy plans a treehouse with a ladder and a roof.',
+    'Why does the whole street clap for the club in chapter 12?': 'Read what Reb Shloime says before they clap.\nLike this: a school claps for the team that won the game.' });
 
 })(window.ONE_BITE, window.TL_DO);
 </script>

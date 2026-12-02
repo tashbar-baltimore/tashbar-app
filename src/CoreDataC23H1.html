@@ -19,17 +19,19 @@
         {t:'spotall', q:'Tap every one the boys KNOW from chapter 2.', cells:[{label:'There was a black feather on the sill.',ok:true},{label:'The tower has sixty-two steps.',ok:true},{label:'Zeidy found nothing wrong inside.',ok:true},{label:'A giant moth lives in the tower.',ok:false},{label:'The feather came from a crow.',ok:false},{label:'A cat made the scratches.',ok:false}], h:'Can you point to a sentence in chapter 2?'},
         {t:'sort', q:'Claim, or proof?', bins:[{id:'c',label:'A claim'},{id:'p',label:'Proof'}], items:[{label:'The clock stopped again.',bin:'c'},{label:'Chaim\'s watch said four fifteen.',bin:'p'},{label:'Dovid is hungry.',bin:'c'},{label:'Dovid was eating a pretzel.',bin:'p'}], h:'A claim says it. Proof shows it.'},
         {t:'order', q:'Put the steps of proving in order.', tiles:['Read the claim.','Look back in the book.','Find the sentence that shows it.','Point to it.'], h:'You cannot point before you look.'},
-        {t:'spotall', q:'Tap every word that says "only a guess".', cells:[{label:'maybe',ok:true},{label:'perhaps',ok:true},{label:'I think',ok:true},{label:'I saw',ok:false},{label:'it says',ok:false},{label:'he said',ok:false}], h:'Which words mean no proof yet?'}
+        {t:'spotall', q:'Tap every word that says "only a guess".', cells:[{label:'maybe',ok:true},{label:'perhaps',ok:true},{label:'I think',ok:true},{label:'I saw',ok:false},{label:'it says',ok:false},{label:'he said',ok:false}], h:'Which words mean no proof yet?'},
+        {t:'pairs', q:'Match each question to its answer in the book.', pairs:[['Which sentence proves the clock stops only on sunny days?', 'It kept time on the rainy and cloudy days, and stopped on the sunny ones.'], ['Which sentence proves nobody climbed up to stop the clock?', 'The tower door is locked every night, and the whole street can see the tower.'], ['Dovid says, "I think a giant moth is eating the gears." Is that a know or a think?', 'a think']], h:'Think back to the book.'},
+        {t:'pairs', q:'Now match these questions to their answers.', pairs:[['Which sentence proves Zeidy found nothing wrong inside the clock?', 'He said, "There is nothing wrong in here."'], ['What proves the clock stopped on Shabbos too?', 'Reb Shloime said it stopped yesterday on Shabbos.'], ['Which idea is only a guess in chapter 3?', 'Somebody climbs up and stops the clock.']], h:'Think back to the book.'}
       ],
       check:[
-        {t:'order', q:'Put the case in order.', tiles:['The boys see the clock stopped.', 'Reb Shloime says it stopped yesterday too.', 'Zeidy finds nothing wrong inside.', 'Naftali starts the case notebook.'], h:'Read the chapters in order: 1, 2, 3.'},
-        {q:'A detective can point to a sentence that shows an idea is true. Which list does it go on?', o:['What we know', 'What we think', 'Neither list']},
-        {q:'Dovid says, "Maybe it is a moth." What is that?', o:['a guess', 'a proof', 'a know']}
+        {q:'Which sentence proves the clock stops only on sunny days?', o:['It kept time on the rainy and cloudy days, and stopped on the sunny ones.', 'It stopped at a quarter past four every time.', 'Zeidy found nothing wrong inside.']},
+        {q:'Which sentence proves nobody climbed up to stop the clock?', o:['The tower door is locked every night, and the whole street can see the tower.', 'Avi said somebody wanted Chanukah to start late.', 'Dovid brought rugelach.']},
+        {q:'Dovid says, "I think a giant moth is eating the gears." Is that a know or a think?', o:['a think', 'a fact', 'a proof']}
       ],
       re:[
-        {t:'order', q:'Put what the boys did in order.', tiles:['They find the clock stopped.', 'They bring Zeidy to the tower.', 'Shimon finds a feather.', 'They sit in the clubhouse and write two lists.'], h:'Think of chapters 1, 2 and 3.'},
-        {q:'What is proof?', o:['a sentence you can point to', 'a loud voice', 'a guess']},
-        {q:'Which words show a guess?', o:['maybe and perhaps', 'I saw and I know', 'it says and he said']}
+        {q:'Which sentence proves Zeidy found nothing wrong inside the clock?', o:['He said, "There is nothing wrong in here."', 'He oiled two gears.', 'He counted sixty-two steps.']},
+        {q:'What proves the clock stopped on Shabbos too?', o:['Reb Shloime said it stopped yesterday on Shabbos.', 'Chaim looked at his watch.', 'Dovid dropped a pretzel.']},
+        {q:'Which idea is only a guess in chapter 3?', o:['Somebody climbs up and stops the clock.', 'The clock stopped three days in a row.', 'It rained last Thursday.']}
       ]},
     'READ.LIT.L04.04':{name:'Why They Act: Clock Tower',
       teach:[
@@ -43,17 +45,19 @@
         {t:'sort', q:'Trait, or feeling right now?', bins:[{id:'t',label:'What he is like'},{id:'f',label:'How he feels now'}], items:[{label:'kind to animals',bin:'t'},{label:'upset about a broken kite',bin:'f'},{label:'curious about birds',bin:'t'},{label:'sorry he was loud',bin:'f'}], h:'A trait is always true. A feeling changes.'},
         {t:'order', q:'Put a boy\'s day in order.', tiles:['Moshe loses his hat.','He feels upset.','He looks all over.','He finds it and smiles.'], h:'Each thing makes the next one happen.'},
         {t:'spotall', q:'Tap every clue that shows Moshe is kind.', cells:[{label:'He shared his lunch.',ok:true},{label:'He helped a little boy tie his shoe.',ok:true},{label:'He held the door for an old man.',ok:true},{label:'He wore a blue coat.',ok:false},{label:'He ate an apple.',ok:false},{label:'He walked to shul.',ok:false}], h:'Which things were done for someone else?'},
-        {t:'spotall', q:'Tap every word that tells a reason.', cells:[{label:'because',ok:true},{label:'so that',ok:true},{label:'since',ok:true},{label:'then',ok:false},{label:'and',ok:false},{label:'but',ok:false}], h:'Which words tell why?'}
+        {t:'spotall', q:'Tap every word that tells a reason.', cells:[{label:'because',ok:true},{label:'so that',ok:true},{label:'since',ok:true},{label:'then',ok:false},{label:'and',ok:false},{label:'but',ok:false}], h:'Which words tell why?'},
+        {t:'pairs', q:'Match each question to its answer in the book.', pairs:[['Why did Dovid say "And we missed it" so sadly?', 'The truck blocked them from seeing the clock stop.'], ['Why did Rabbi Feld say "Silly is not the same as wrong"?', 'Dovid called the bird idea silly, but it might be right.'], ['Why did Naftali say sorry to Avi on Friday morning?', "He thought about Avi's face and knew spikes would be mean."]], h:'Think back to the book.'},
+        {t:'pairs', q:'Now match these questions to their answers.', pairs:[['Why does Dovid say a bird stopping the clock is sillier than his moth?', 'He cannot believe a bird could stop a clock.'], ['What is Shimon like?', 'quiet, and he notices what others miss'], ['Why did Shimon look at the top of the tower first when the truck left?', 'Something dark flew off the top of the tower.']], h:'Think back to the book.'}
       ],
       check:[
-        {t:'order', q:'Put what happened in chapter 6 in order.', tiles:['Naftali shows his spike plan.', 'Avi says spikes would hurt.', 'Avi walks out.', 'Naftali tears up the spikes.'], h:'Each thing leads to the next.'},
-        {q:'A boy bangs the door. What does the clue show?', o:['how he feels', 'what time it is', 'where he lives']},
-        {q:'You see a feeling. Where do you look for its reason?', o:['at what happened just before', 'at the title only', 'at the last page']}
+        {q:'Why did Dovid say "And we missed it" so sadly?', o:['The truck blocked them from seeing the clock stop.', 'His watch had broken.', 'He was hungry.']},
+        {q:'Why did Rabbi Feld say "Silly is not the same as wrong"?', o:['Dovid called the bird idea silly, but it might be right.', 'He wanted the boys to stop talking.', 'He thought Dovid was telling a joke.']},
+        {q:'Why did Naftali say sorry to Avi on Friday morning?', o:["He thought about Avi's face and knew spikes would be mean.", 'He wanted to borrow the binoculars.', 'He was late for school.']}
       ],
       re:[
-        {t:'order', q:'Put what happened in chapter 4 in order.', tiles:['Avi cries out.', 'The truck drives away.', 'Dovid says it sadly.', 'Shimon tells what he saw.'], h:'Think of the stakeout.'},
-        {q:'What is a trait?', o:['how a character usually is', 'how he feels right now', 'what he wears']},
-        {q:'A boy gives back extra money. Which trait does it show?', o:['honest', 'shy', 'careless']}
+        {q:'Why does Dovid say a bird stopping the clock is sillier than his moth?', o:['He cannot believe a bird could stop a clock.', 'He is afraid of birds.', 'He wants to eat a pretzel.']},
+        {q:'What is Shimon like?', o:['quiet, and he notices what others miss', 'loud, and he tells jokes', 'bossy, and he gives orders']},
+        {q:'Why did Shimon look at the top of the tower first when the truck left?', o:['Something dark flew off the top of the tower.', 'He wanted to count the bricks.', 'He heard a bell.']}
       ]},
     'READ.LIT.L04.09':{name:'Who Is Telling: Clock Tower',
       teach:[
@@ -67,17 +71,19 @@
         {t:'spotall', q:'Tap every line only the writer of a diary could write.', cells:[{label:'I am scared of the dark.',ok:true},{label:'My brother snores.',ok:true},{label:'I wish I had a dog.',ok:true},{label:'Moshe looked out the window.',ok:false},{label:'The boys ran home.',ok:false},{label:'Dov was late.',ok:false}], h:'Which lines are about his own thoughts?'},
         {t:'pairs', q:'Match each person to what he knows.', pairs:[['Shimon in chapter 7','three scratches match three toes'],['The writer in chapter 8','a crow sat on his tower'],['The narrator in chapter 9','the crow lands on the hand']], h:'Who wrote or told each one?'},
         {t:'order', q:'Put the diary page in order.', tiles:['I woke up early.','I ate my breakfast.','I walked to school.','I wrote about my day.'], h:'A diary tells the day from first to last.'},
-        {t:'spotall', q:'Tap every sentence a narrator could tell.', cells:[{label:'The boy climbed the tree.',ok:true},{label:'Dov smiled at his brother.',ok:true},{label:'They sat on the bench.',ok:true},{label:'I climbed the tree.',ok:false},{label:'My brother smiled at me.',ok:false},{label:'We sat on the bench.',ok:false}], h:'A narrator is not in the story. He says he or they.'}
+        {t:'spotall', q:'Tap every sentence a narrator could tell.', cells:[{label:'The boy climbed the tree.',ok:true},{label:'Dov smiled at his brother.',ok:true},{label:'They sat on the bench.',ok:true},{label:'I climbed the tree.',ok:false},{label:'My brother smiled at me.',ok:false},{label:'We sat on the bench.',ok:false}], h:'A narrator is not in the story. He says he or they.'},
+        {t:'pairs', q:'Match each question to its answer in the book.', pairs:[['Who tells chapter 9?', 'a narrator outside the story'], ['What could Shimon not know when he wrote in bed in chapter 7?', 'That Naftali was awake feeling sorry.'], ['Who writes chapter 8, and what does he know?', "Shimon's Zeidy, who watched a crow on his own shul"]], h:'Think back to the book.'},
+        {t:'pairs', q:'Now match these questions to their answers.', pairs:[['In chapter 7, who is "I"?', 'Shimon'], ['Which chapter tells what all five boys do in the clock room?', 'Chapter 9, told by a narrator'], ['Why can the narrator of chapter 6 tell that Naftali felt sorry at night, but Shimon cannot?', 'A narrator can see inside every character.']], h:'Think back to the book.'}
       ],
       check:[
-        {t:'order', q:'Put the telling in the order of the chapters.', tiles:['Shimon writes in his notebook.', 'A letter comes from Montreal.', 'The boys wait in the clock room.'], h:'Go from chapter 7 to chapter 9.'},
-        {q:'Which words show a character is telling his own story?', o:['I, me and my', 'he, she and they', 'the, a and an']},
-        {q:'A boy writes only what he saw himself. What can he not tell you?', o:['what happened where he was not', 'what he saw', 'what he felt']}
+        {q:'Who tells chapter 9?', o:['a narrator outside the story', 'Shimon in his notebook', "Shimon's Zeidy in his letter"]},
+        {q:'What could Shimon not know when he wrote in bed in chapter 7?', o:['That Naftali was awake feeling sorry.', 'That Avi walked out.', 'That Naftali wanted spikes.']},
+        {q:'Who writes chapter 8, and what does he know?', o:["Shimon's Zeidy, who watched a crow on his own shul", 'Shimon, who saw a crow on the clock', 'a narrator, who sees all the boys']}
       ],
       re:[
-        {q:'A letter says "I read it three times." Who is "I"?', o:['the writer', 'the reader', 'the postman']},
-        {t:'order', q:'Put what happened in order.', tiles:['Shimon notices the scratches.', 'Shimon writes in his notebook.', 'The letter comes back.', 'The boys see the crow.'], h:'Think of chapters 7, 8 and 9.'},
-        {q:'A boy writes in his diary, "I hope they make up." What does that show?', o:['what the writer feels', 'what the narrator knows', 'what the reader thinks']}
+        {q:'In chapter 7, who is "I"?', o:['Shimon', 'Naftali', 'Zeidy']},
+        {q:'Which chapter tells what all five boys do in the clock room?', o:['Chapter 9, told by a narrator', 'Chapter 7, told by Shimon', 'Chapter 8, told by a letter writer']},
+        {q:'Why can the narrator of chapter 6 tell that Naftali felt sorry at night, but Shimon cannot?', o:['A narrator can see inside every character.', 'Shimon was asleep.', 'Naftali told him.']}
       ]},
     'READ.LIT.L04.13':{name:'The Big Lesson: Clock Tower',
       teach:[
@@ -91,17 +97,19 @@
         {t:'pairs', q:'Match each chapter to its clue about honesty.', pairs:[['Chapter 1','He returns a lost wallet.'],['Chapter 2','He says no to a reward.'],['Chapter 3','He admits a broken plate.']], h:'Think of what happens in each chapter.'},
         {t:'spotall', q:'Tap every clue that Moshe is honest.', cells:[{label:'He gave back extra change.',ok:true},{label:'He told Ima about the broken cup.',ok:true},{label:'He did not copy on the test.',ok:true},{label:'He ate two rolls.',ok:false},{label:'He wore a gray hat.',ok:false},{label:'He sat by the window.',ok:false}], h:'Which things show he tells the truth?'},
         {t:'pairs', q:'Match each cause to its result.', pairs:[['The cup fell.','It broke.'],['It rained all night.','The park was wet.'],['Dani hung up signs.','A neighbor called.']], h:'One thing makes the next happen.'},
-        {t:'order', q:'Put the plan for a sukkah in order.', tiles:['Abba picks a spot.','The boys carry the boards.','They build the walls.','They hang the decorations.'], h:'What must come first?'}
+        {t:'order', q:'Put the plan for a sukkah in order.', tiles:['Abba picks a spot.','The boys carry the boards.','They build the walls.','They hang the decorations.'], h:'What must come first?'},
+        {t:'pairs', q:'Match each question to its answer in the book.', pairs:[['Which lesson do chapters 10, 11 and 12 all show?', 'Fix a problem in a kind way.'], ['Why does Zeidy make a new gear in chapter 10?', 'The old gear was worn thin and slipped when the crow sat on the hand.'], ['Which chapter first says a crow never forgets a kindness?', 'Chapter 8, in the letter from Montreal.']], h:'Think back to the book.'},
+        {t:'pairs', q:'Now match these questions to their answers.', pairs:[['How do chapters 6 and 10 connect?', 'Naftali drops the spikes in chapter 6, so in chapter 10 he plans a perch.'], ['What did the perch have to be like, in the chapter 10 plan?', 'a thick oak branch, a little higher than the hand'], ['Why does the whole street clap for the club in chapter 12?', 'The club and Zeidy fixed the clock.']], h:'Think back to the book.'}
       ],
       check:[
-        {t:'order', q:'Put the story in the order it builds.', tiles:['The old gear is worn.', 'Zeidy cuts a new gear.', 'The new gear goes in.', 'The clock rings six.'], h:'What had to happen first?'},
-        {q:'What makes a lesson a BIG lesson?', o:['it is true for everyone', 'it happened once', 'it has a long title']},
-        {q:'How do you prove a big lesson?', o:['with clues from different chapters', 'with one funny line', 'with the cover picture']}
+        {q:'Which lesson do chapters 10, 11 and 12 all show?', o:['Fix a problem in a kind way.', 'Clocks are better than watches.', 'Never trust a bird.']},
+        {q:'Why does Zeidy make a new gear in chapter 10?', o:['The old gear was worn thin and slipped when the crow sat on the hand.', 'The crow bit the old gear.', 'He wanted a bigger clock.']},
+        {q:'Which chapter first says a crow never forgets a kindness?', o:['Chapter 8, in the letter from Montreal.', 'Chapter 10, in the workshop.', 'Chapter 12, at the menorah.']}
       ],
       re:[
-        {t:'order', q:'Put the clues in the order the club found them.', tiles:['Shimon finds a feather.', 'The bird book says crow.', 'The boys see the crow.', 'They plan a perch.'], h:'Each clue leads to the next.'},
-        {q:'Each chapter does what for the one after it?', o:['builds on the one before', 'repeats it', 'ends it']},
-        {q:'Which one is just an event, not a lesson?', o:['The kitten was gray.', 'Be honest.', 'Help those who are lost.']}
+        {q:'How do chapters 6 and 10 connect?', o:['Naftali drops the spikes in chapter 6, so in chapter 10 he plans a perch.', 'Avi leaves in chapter 6 and returns in chapter 10.', 'Chaim reads a book in both.']},
+        {q:'What did the perch have to be like, in the chapter 10 plan?', o:['a thick oak branch, a little higher than the hand', 'a smooth metal pipe', 'a branch inside the clock room']},
+        {q:'Why does the whole street clap for the club in chapter 12?', o:['The club and Zeidy fixed the clock.', 'The club won a game.', 'The club sang a song.']}
       ]}
   };
   var TEACH = {}, HOWTO = {}, BITE = {};
