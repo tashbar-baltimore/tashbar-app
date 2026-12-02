@@ -28,7 +28,7 @@
  var K=TL_PORTAL.kit, P=K.P, esc=K.esc, call=K.call, tok=K.tok, toast=K.toast, me=K.me;
  var A=P.AD={music:null,store:null,cancel:null,staff:null,ed:null,busy:false,err:''};
  function msg(e){ return String(e&&e.message||e).replace(/^Error:\s*/,''); }
- function money(c){ var n=Number(c)||0; return (n<0?'−':'')+'T$'+(Math.abs(n)/100).toFixed(2).replace(/\.00$/,''); }
+ function money(c){ var n=Number(c)||0; return (n<0?'−':'')+'$'+(Math.abs(n)/100).toFixed(2).replace(/\.00$/,''); }
  function when(t){ if(!t) return ''; try{ var d=new Date(t); return d.toLocaleDateString(undefined,{month:'short',day:'numeric'})+' '+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}); }catch(e){ return ''; } }
  function wrap(path,title,lead,body){ return K.head(path,title,lead)+'<div class="p-w p-band">'+(A.err?'<div class="p-note">'+esc(A.err)+'</div>':'')+body+'</div>'+K.foot(); }
  function draw(v){ if(P.view===v) K.render(); }

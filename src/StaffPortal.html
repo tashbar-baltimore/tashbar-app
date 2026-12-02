@@ -236,10 +236,10 @@
  ['teachers','Track progress','Progress','Every boy, every subject: today, General Studies, Limudei Kodesh.','All staff','page:progress'],
  ['teachers','Track progress','Report cards','Any boy, any period: attendance, levels, scores, how he works. Print it.','All staff','page:reportcards'],
  ['teachers','Track progress','Steps climbed','This week or month: who is moving, who is not, where boys get stuck.','All staff','page:reports'],
- ['teachers','Track progress','Forgot a skill','Mastered, then missed in review.','All staff','k:slip'],
- ['teachers','Track progress','Where boys get stuck','The questions boys miss most.','All staff','k:stuck'],
- ['teachers','Track progress','Lesson problem reports','Problems reported in lessons.','All staff','k:rep'],
- ['teachers','Encourage','Stars and certificates','The month’s stars; print certificates.','All staff','k:month'],
+ ['teachers','Track progress','Forgot a skill','Mastered, then missed in review.','All staff','page:slip'],
+ ['teachers','Track progress','Where boys get stuck','The questions boys miss most.','All staff','page:stuck'],
+ ['teachers','Track progress','Lesson problem reports','Problems reported in lessons.','All staff','page:probrep'],
+ ['teachers','Encourage','Stars and certificates','The month’s stars; print certificates.','All staff','page:stars'],
  ['teachers','Encourage','Tashbar Points','Daily sign-off: attendance, work, middos.','All staff','k:points'],
  ['teachers','Messages','Messages','Notes from boys and parents. Answer a boy once.','All staff','page:messages'],
  ['parents','The school sends','Friday family message','His week, to print or email.','All staff','k:fam'],
@@ -262,7 +262,7 @@
  ['admin','Store and canteen','Store orders','Hand out, or cancel and refund.','All staff','page:store'],
  ['admin','Store and canteen','Canteen hours and crew','When the canteen runs; which boys are on the Canteen Crew.','All staff','page:canteenhours'],
  ['admin','Store and canteen','Canteen and menu','The kiosk and its menu.','All staff','k:canteen'],
- ['admin','Store and canteen','Monthly prizes','Most improved and the school goal.','Head of School','k:month|Prizes are under Stars & certificates.']];
+ ['admin','Store and canteen','Monthly prizes','Most improved and the school goal.','Head of School','page:prizes']];
  var SECT={students:['Students','Everything a boy sees and does, from signing in to free time.'],teachers:['Teachers','Plan, prepare, teach, give work, check it, and encourage.'],parents:['Parents','What parents see and do, and what the school sends them.'],admin:['Administration','Boys’ records, codes, grades, parents, schools, staff and settings.']};
  /* the curriculum menus (the pages themselves are StaffHub.html, inside the frame) */
  var KODESH=[['KRI','Kriyah','K–3'],['HEB','Lashon Hakodesh',''],['CHU','Chumash','Grade 1–8'],['RAS','Rashi','Grade 2–8'],['MSH','Mishnayos','Grade 3–8'],['GEM','Gemara','Grade 5–8'],['NAV','Navi',''],['TEF','Tefillah',''],['HAL','Halacha',''],['YT','Yomim Tovim',''],['PAR','Parsha',''],['MID','Middos',''],['CHEM','Chemdas',''],['TRY','Taryag Mitzvos','']];
@@ -312,10 +312,10 @@
   if(RL.length) r.push({ic:'🎓',t:RL.length+(RL.length===1?' boy is':' boys are')+' ready for a level bechina',s:boysB(RL),go:tGo('k:ready','Give the bechina')});
   var PK=((D.desk&&D.desk.picks)||[]).filter(function(p){ return !p.done; }); if(PK.length){ var pb={}; PK.forEach(function(p){ pb[p.sid]={sid:p.sid,name:p.name||p.sid}; });
    r.push({ic:'📌',t:PK.length+' picked lesson'+(PK.length===1?' is':'s are')+' not done yet',s:boysB(Object.keys(pb).map(function(k){ return pb[k]; })),go:tGo('page:assign','See what you gave')}); }
-  var SL=(Array.isArray(D.rv)?D.rv:[]).filter(function(x){ return x.slip>0; }); if(SL.length) r.push({ic:'📉',t:SL.length+(SL.length===1?' boy has':' boys have')+' skills slipping',s:boysB(SL),go:tGo('k:slip','See who')});
+  var SL=(Array.isArray(D.rv)?D.rv:[]).filter(function(x){ return x.slip>0; }); if(SL.length) r.push({ic:'📉',t:SL.length+(SL.length===1?' boy has':' boys have')+' skills slipping',s:boysB(SL),go:tGo('page:slip','See who')});
   var MS=(Array.isArray(D.msg)?D.msg:[]).filter(function(m){ return !m.read; }); if(MS.length) r.push({ic:'✉️',t:MS.length+' new message'+(MS.length===1?'':'s'),s:'',go:tGo('page:messages','Read')});
   var SW=(D.store&&D.store.waiting)||[]; if(SW.length) r.push({ic:'🏪',t:SW.length+' prize'+(SW.length===1?'':'s')+' to hand out',s:'',go:tGo('page:store','Hand them out')});
-  var RP=(D.rep&&D.rep.reports)||[]; if(RP.length) r.push({ic:'🚩',t:RP.length+' problem report'+(RP.length===1?'':'s')+' about a lesson',s:'',go:tGo('k:rep','See the reports')});
+  var RP=(D.rep&&D.rep.reports)||[]; if(RP.length) r.push({ic:'🚩',t:RP.length+' problem report'+(RP.length===1?'':'s')+' about a lesson',s:'',go:tGo('page:probrep','See the reports')});
   return r; }
  function home(){ var d=me(), first=String(d.staffName||'').split(' ')[0]; loadToday(false);
   var rows=todayRows(), when=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
