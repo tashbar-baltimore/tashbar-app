@@ -16,8 +16,8 @@ export const T = {
   title: 'Thirty days to your bar mitzvah. Then you count!', titleCalm: 'Calm mode is on. The shul waits for you.',
   story1: 'In thirty days you are bar mitzvah.', story2: 'Then you count for the minyan!', story3: 'Each morning, Shimmy shows you one part of davening.',
   storyGo: "Let's go", go: 'Start', calmOn: 'Calm mode', calmOff: 'Regular mode',
-  shimmy: 'Shimmy', whisper: 'Shimmy whispers', here: 'You are here', minyan: 'Minyan: {n} of 10', ten: 'Ten! We have a minyan!',
-  tenth: 'The tenth man walks in!', amen: 'Amen', amenAsk: 'Tap Amen when the bracha ends.', waiting: 'The shul is waiting for you. What do you do?',
+  shimmy: 'Shimmy', whisper: 'Shimmy whispers', here: 'You are here', minyan: 'Minyan', minyanYes: 'Minyan: here!', ten: 'We have a minyan!',
+  tenth: 'The tenth man walks in!', gabbai: 'The gabbai counts: one word for each man', amen: 'Amen', amenAsk: 'Tap Amen when the bracha ends.', waiting: 'The shul is waiting for you. What do you do?',
   how: 'How to do it', tryAgain: 'Try again', pause: 'The shul pauses for you.', chazzan: 'The chazzan says:', practice: 'Practice with Shimmy',
   doneH: 'Morning 1: done!', ribbon: 'Ribbon: Birchos Hashachar', lamps: '{n} lamps lit', days: '{n} days to your bar mitzvah',
   soon: 'Morning 2 is coming soon!', again: 'Again', close: 'Close', sound: 'Sound', noSound: 'Sound off', calmNote: 'Calm mode: the shul waits for you.',
@@ -97,7 +97,7 @@ function next() {
   if (b.kind === 'choice') { const opts = [{ k: 'r', o: b.right }].concat(b.wrong.slice(0, S.focus ? 1 : 2).map((o, j) => ({ k: 'w' + j, o })));
     P.order = shuffle(opts); P.ph = 'ask'; P.dur = S.focus ? 0 : 10; say(b.ask); draw(); return; }
   if (b.kind === 'practice' || b.kind === 'amen') { P.words = b.he.split(' '); P.w = 0; P.ph = 'reveal'; P.dur = 0; P.nOpen = D.open.split(' ').length;
-    if (b.kind === 'amen') { V.chazzan = 1; AU.clip(b.clip); } P.tip = b.kind === 'practice' ? b.ask : T.amenAsk; draw(); return; }
+    P.per = 0; if (b.kind === 'amen') { V.chazzan = 1; playClip(b); } P.tip = b.kind === 'practice' ? b.ask : T.amenAsk; draw(); return; }
   if (b.kind === 'count') { P.ph = 'count'; P.men = b.from; P.whisper = ''; place('minyan'); draw(); return; }
   if (b.kind === 'big') { P.ph = 'big'; P.whisper = b.say; place('minyan'); V.blaze = 1; V.sun = 0.85; V.lit = V.lit.map(() => 1); SX.blaze(); banner(b.say); say(b.say); draw(); return; }
 }
@@ -124,8 +124,9 @@ function draw() {
       '<div id="amenwrap"><div id="ring" class="ss-ring"' + (S.ringImg ? ' style="background-image:url(' + S.ringImg + ')"' : '') + '></div>' + K.main('אָמֵן · ' + T.amen, 'data-ss="amen"', 'ss-amen' + (P.glow ? ' ss-glow' : '')) + '</div>');
   }
   const card = P.ph === 'hold' ? '<div id="howto" class="ss-card"><small class="ss-small">' + E(T.how) + '</small><p class="ss-line ss-big">' + E(P.how) + '</p>' + (P.heart ? '<p class="ss-line">' + E(P.heart) + '</p>' : '') + K.main(T.tryAgain, 'data-ss="again"') + '</div>' : '';
-  UI.innerHTML = '<div id="hud">' + strip() + '<div id="men">' + K.pill(P.men >= 10 ? 'rank' : 'prog', '🧑‍🤝‍🧑 ' + fill(T.minyan, { n: P.men })) + (S.focus ? K.pill('now', T.calmOn) : '') + '</div></div>' +
+  UI.innerHTML = '<div id="hud">' + strip() + '<div id="men">' + K.pill(P.men >= 10 ? 'rank' : 'prog', '🧑‍🤝‍🧑 ' + (P.men >= 10 ? T.minyanYes : T.minyan)) + (S.focus ? K.pill('now', T.calmOn) : '') + '</div></div>' +
     (P.whisper && b.kind !== 'amen' && b.kind !== 'practice' ? '<div id="whisper" class="ss-card ss-whisper"><small class="ss-small">' + E(T.whisper) + '</small><p class="ss-line">' + E(P.whisper) + '</p></div>' : '') +
+    (b.kind === 'count' ? '<div id="countcard" class="ss-card"><small class="ss-small">' + E(T.gabbai) + '</small><p class="he ss-count" dir="rtl">' + D.count.split(' ').map((w, k) => '<span class="ss-w' + (k < P.men ? ' on' : '') + '">' + E(w) + '</span>').join(' ') + '</p></div>' : '') +
     mid + (P.tip && (b.kind === 'amen' || b.kind === 'practice') && P.ph !== 'hold' ? '<div id="tip">' + E(P.tip) + '</div>' : '') + card + tools();
   S.drawn = 1;
 }
@@ -148,10 +149,12 @@ function amen() {
   if (b.kind === 'amen') record(b.item, true);
   P.ph = 'yes'; P.t = 0; P.dur = pace(1.8); P.glow = false; P.tip = b.kind === 'practice' ? b.yes : T.amenYes; lightFor(b.kind === 'amen' ? b.item : 'p'); say(P.tip); draw();
 }
+/* the rebbe's bracha, when his recording is here: the words light across the whole clip, so the Amen ring opens only when he has finished */
+function playClip(b) { const buf = AU.BUF && AU.BUF[b.clip]; if (buf && AU.clip(b.clip)) P.per = buf.duration / P.words.length; }
 function tryAgain() {
   const b = beat(); V.gold = 0; P.t = 0;
   if (b.kind === 'choice') { P.ph = 'ask'; draw(); return; }
-  P.w = 0; P.ph = 'reveal'; P.glow = false; if (b.kind === 'amen') AU.clip(b.clip); draw();   /* the bracha again, from the start */
+  P.w = 0; P.ph = 'reveal'; P.glow = false; P.per = 0; if (b.kind === 'amen') playClip(b); draw();   /* the bracha again, from the start */
 }
 
 /* ---------------- each frame ---------------- */
@@ -160,7 +163,7 @@ function stepPlay(dt) {
   if (P.ph === 'whisper' || P.ph === 'yes') { if (P.t >= P.dur) next(); return; }
   if (P.ph === 'ask' && P.dur) { const left = 1 - P.t / P.dur, c = document.getElementById('clock'); if (c) c.style.setProperty('--p', Math.max(0, left));
     if (P.t >= P.dur) { P.t = 0; P.whisper = T.waiting; say(T.waiting); draw(); } return; }   /* doing nothing never passes: Shimmy asks again */
-  if (P.ph === 'reveal') { const per = P.w < P.nOpen ? 0.34 : 0.5; if (P.t >= pace(per)) { P.t = 0; P.w++; SX.word();
+  if (P.ph === 'reveal') { const per = P.per || (P.w < P.nOpen ? 0.34 : 0.5); if (P.t >= (P.per ? per : pace(per))) { P.t = 0; P.w++; SX.word();
       const el = UI.querySelectorAll('.ss-w')[P.w - 1]; if (el) el.classList.add('on');
       if (P.w >= P.words.length) { P.ph = 'ring'; P.t = 0; P.dur = b.kind === 'practice' || S.focus ? 0 : 3.2; P.glow = b.kind === 'practice'; const a = UI.querySelector('.ss-amen'); if (a && P.glow) a.classList.add('ss-glow'); } } return; }
   if (P.ph === 'ring') { const r = document.getElementById('ring');

@@ -47,6 +47,7 @@ function source() {
     if (bt.kind === 'amen' && (bt.he.indexOf(D.open) !== 0 || !/ה׳/.test(bt.he) || bt.he.split(' ').length < 8)) bad((bt.id || i) + ': a bracha must open with the bracha words (ה׳ only)');
   })));
   [D.heart, D.amen].forEach((o) => Object.values(o).forEach((x) => { if (words(x) > 12) bad('line over 12 words: ' + x); }));
+  if (!D.count || D.count.split(' ').length !== 10) bad('the gabbai counts with a pasuk of ten words (never by number)');
   if (Object.keys(D.items).length !== 11) bad('World 1 has 11 recorded moments, found ' + Object.keys(D.items).length);
   D.worlds.forEach((w) => w.levels.forEach((l) => { const P = LE.fresh(), now = Date.now(); l.items.forEach((i) => { LE.meet(P, i, now); LE.wrong(P, i, now); LE.right(P, i, now); }); P.lv[l.id] = 2;
     const s = JSON.stringify(LE.pack(P)); if (s.length > 4000) bad(l.id + ' save is ' + s.length + ' characters'); const Q = LE.load(JSON.parse(s)); if (Object.keys(Q.it).length !== l.items.length) bad(l.id + ' save lost an item'); }));
