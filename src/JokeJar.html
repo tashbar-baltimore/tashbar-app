@@ -161,46 +161,18 @@ window.TL_CHEERS = window.TL_CHEERS || [
  'Right! Keep this up and the questions will start asking YOU for help.'
 ];
 
-/* ===== JOKE JAR (DECISION 1726, v112): A Joke Jar + B My Joke Book + C cheers.
-   Limudei Chol only. Kodesh and B'Simcha lessons (LK, HEB, SIM) get plain warm cheers, never jokes.
-   Never after a wrong answer. Always skippable. No money. No server data: the Joke Book and votes live in this device's browser only.
-   SWITCH: window.TL_JOKE_LIVE = false -> TEST- boys only (pilot); true -> every boy. ===== */
+/* ===== THE JOKE BOOK + CHEERS (CUT 2026-12-02, HoS: "delete all the old cycles ... so that they don't keep on popping up").
+   B  My Joke Book: a page in the new look (Golden City → Joke Book): every joke for his grade band as a flip card (the punchline upside
+      down; tap to flip), to quiz his family. Limudei Chol only, no money, nothing saved.
+   C  Cheers: one short line after a first-try right answer (Kodesh and B'Simcha lessons get plain warm cheers, never jokes).
+   DELETED: the Joke Jar box that popped up after a lesson, its guess-the-punchline game, its ranks, votes and drumroll sounds.
+   No "double slash" anywhere in this file (HtmlService cuts it). ===== */
 (function(){
-window.TL_JOKE_LIVE = true;   /* HoS DECISION 2230: live for every boy */
 const J = window.TL_JOKES || [], CH = window.TL_CHEERS || [];
 const KCH = ['Yasher koach!', 'Beautiful learning!', 'Keep it up!', 'Wonderful!', 'Chazak!'];
-function on(){ const st = A && A.st; return !!(st && (window.TL_JOKE_LIVE || /^TEST-/.test(String(st.id || '')))); }
 function kodesh(p, it){ const id = String((it && it.skill) || (p && p.id) || ''); return (p && (p.c === 'LK' || p.c === 'SIM')) || /^(LK|HEB|SIM)\./.test(id); }
-function band(p){ const m = String((p && p.id) || '').match(/\.L(\d+)/); const L = m ? +m[1] : 4; return L <= 3 ? 'K2' : L <= 6 ? '35' : '68'; }
-const SUBJ = { MATH: 'math', READ: 'reading', LANG: 'reading', WRIT: 'reading', SCI: 'science', COMP: 'computing', SS: 'social' };
-function subj(p){ const id = String((p && p.id) || ''); const k = id.split('.')[0]; return SUBJ[k] || SUBJ[p && p.c] || ''; }
-function key(){ return 'tlJokes:' + String((A.st && A.st.id) || 'x'); }
-function book(){ try { return JSON.parse(localStorage.getItem(key()) || '{}') || {}; } catch (e) { return {}; } }
-function save(b){ try { localStorage.setItem(key(), JSON.stringify(b)); } catch (e) {} }
-function pick(p){
-  const b = book(), seen = b.seen || [], bd = band(p), s = subj(p);
-  let pool = J.filter(j => j && j.band === bd);
-  if (!pool.length) pool = J.slice();
-  let fresh = pool.filter(j => seen.indexOf(j.id) < 0);
-  if (!fresh.length) { b.seen = seen.filter(id => !pool.some(j => j.id === id)); save(b); fresh = pool; }
-  const sub = fresh.filter(j => j.subj === s);
-  const from = sub.length ? sub : fresh;
-  return from[Math.floor(Math.random() * from.length)];
-}
 function E(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
-/* ===== JOKE JAR 2 — "Guess it, then flip it!" (v163, takeover3, HoS 2026-11-13: "only the question shows; the answer is upside down; flip it to see; be ambitious").
-   1. The jar pops and a joke card flies out. The top of the card has the question. The punchline is printed UPSIDE DOWN on the bottom half.
-   2. GUESS FIRST: three punchlines to pick from (the real one + two from other jokes of the same grade band), or "I give up".
-   3. FLIP IT: tap the card, the Flip button, or drag the card round with a finger. It spins upside down with a drumroll and a ba-dum-tss,
-      and the punchline is now the right way up. Guessed right = "You cracked it!" and it counts toward a Joke Rank.
-   4. MY JOKE BOOK: every joke he has opened, as flip cards (answers upside down), to quiz his family. Shows his rank.
-   Rules kept from v112: Limudei Chol only, never after a wrong answer, always skippable, no money, saved only on this device.
-   No "double slash" anywhere in this file (HtmlService cuts it). ===== */
-const RANKS = [[0, '🙂', 'Giggler'], [3, '😄', 'Chuckler'], [8, '🕵️', 'Joke Detective'], [15, '🎓', 'Pun Professor'], [30, '👑', 'Joke Master']];
-function rank(n){ let r = RANKS[0]; RANKS.forEach(x => { if (n >= x[0]) r = x; }); const nx = RANKS.find(x => x[0] > n); return { e: r[1], t: r[2], next: nx ? (nx[0] - n) + ' more to ' + nx[2] : 'Top rank!' }; }
-function shuffle(a){ for (let i = a.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[k]; a[k] = t; } return a; }
-function still(){ try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
-let JS = null;   /* the joke on screen: {id, q, a, opts, pick, stage 1 guess | 2 flip | 3 done} */
+const LX = (n, o) => { try { return !!(window.TLK && TLK.sfx && TLK.sfx(n, o)); } catch (e) { return false; } };
 function jcss(){ if (document.getElementById('jj-css')) return; const s = document.createElement('style'); s.id = 'jj-css'; s.textContent = `
 .jj-jarw{display:inline-block;animation:jjwob .9s ease-in-out 2}
 @keyframes jjwob{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg) scale(1.1)}50%{transform:rotate(12deg)}75%{transform:rotate(-6deg)}}
@@ -239,126 +211,33 @@ function jcss(){ if (document.getElementById('jj-css')) return; const s = docume
 .jj-mini.flipped{transform:rotate(180deg)}
 @media (prefers-reduced-motion:reduce){.jj-card,.jj-jarw{animation:none!important}.jj-mini{transition:none}}
 `; document.head.appendChild(s); }
-
-/* ---------- sound: drumroll + ba-dum-tss (quiet; off when the boy turned sound off) ---------- */
-/* 2026-12-01 sound everywhere: the card spin, the jar opening, a guess and a mini-card flip try the shared library (TLK.sfx) first; the ba-dum-tss punchline stays its own */
-const LX = (n, o) => { try { return !!(window.TLK && TLK.sfx && TLK.sfx(n, o)); } catch (e) { return false; } };
-let AC = null;
-function ac(){ try { if (window.SND && SND.on === false) return null; AC = AC || (window.SND && SND.ctx) || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); return AC; } catch (e) { return null; } }
-function noise(c, t, dur, vol, hp){ const n = c.createBufferSource(), b = c.createBuffer(1, Math.ceil(c.sampleRate * dur), c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-  n.buffer = b; const f = c.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = hp || 1000; const g = c.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur); n.connect(f); f.connect(g); g.connect(c.destination); n.start(t); n.stop(t + dur + .02); }
-function tom(c, t, f0, vol){ const o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f0 * .55, t + .18); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + .22); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + .25); }
-function drumroll(sec){ if (LX('flip')) return; const c = ac(); if (!c) return; const t0 = c.currentTime; for (let x = 0; x < sec; x += .045) noise(c, t0 + x, .05, .025 + .07 * (x / sec), 1800); }
-function badumtss(){ const c = ac(); if (!c) return; const t = c.currentTime + .02; tom(c, t, 210, .32); tom(c, t + .16, 150, .34); noise(c, t + .34, .7, .22, 5000); }
-
-/* ---------- the joke card ---------- */
-function cardHTML(s, mini){
-  const flipped = s.stage === 3 || s.flipped, ans = s.stage === 1 && !mini ? '? ? ? ?' : s.a;
-  return '<div class="jj-card' + (mini ? ' jj-mini' : '') + (flipped ? ' flipped' : '') + (s.stage === 3 && !mini ? ' done' : '') + '"' + (mini ? ' data-act="jj-bflip"' : ' id="jj-card" data-act="jj-flip" role="button" tabindex="0" aria-label="Flip the card upside down to read the answer"') + '>' +
-    '<div class="jj-half jj-top"><small>' + (mini ? '🫙 Joke' : '🫙 The Joke Jar') + '</small><p class="jj-qt">' + E(s.q) + '</p></div><div class="jj-fold"></div>' +
-    '<div class="jj-half jj-bot"><p class="jj-at' + (ans === s.a ? '' : ' hid') + '">' + E(ans) + '</p><small>' + (mini ? 'flip me' : '🙃 Upside down!') + '</small></div></div>';
-}
-function ctlHTML(s){
-  const b = book(), n = (b.cracked || []).length, rk = rank(n);
-  if (s.stage === 1) return '<p class="jj-hint">Guess the punchline first!</p><div class="jj-opts">' +
-    s.opts.map((o, i) => '<button class="btn" data-act="jj-guess" data-i="' + i + '">' + E(o) + '</button>').join('') +
-    '</div><div class="jj-row"><button class="btn" data-act="jj-guess" data-i="-1">🤷 I give up</button> <button class="btn" data-act="say" data-text="' + E(s.q) + '" aria-label="Read the joke to me">🔊 Read it</button></div>';
-  const opts = '<div class="jj-opts">' + s.opts.map((o, i) => '<button class="btn' + (i === s.pick ? ' pick' : '') + (s.stage === 3 && o === s.a ? ' right' : '') + '" disabled>' + (s.stage === 3 && o === s.a ? '✅ ' : i === s.pick ? '👉 ' : '') + E(o) + '</button>').join('') + '</div>';
-  if (s.stage === 2) return '<p class="jj-hint">' + (s.pick < 0 ? 'No guess? No problem!' : 'Locked in!') + ' Now turn the card upside down 🙃</p>' +
-    '<button class="btn go big" data-act="jj-flip">🙃 Flip it!</button><p class="jj-hint" style="font-size:14px;margin-top:8px">Tip: you can also spin the card with your finger.</p>';
-  const ok = s.pick >= 0 && s.opts[s.pick] === s.a;
-  return '<p class="jj-res">' + (ok ? '🕵️ You cracked it!' : s.pick < 0 ? '😆 Ba-dum-tss!' : '😜 Gotcha!') + '</p>' + (!ok && s.pick >= 0 ? '<p class="jj-hint">You guessed: “' + E(s.opts[s.pick]) + '”. Good try!</p>' : '') +
-    '<div class="jj-rank">' + rk.e + ' ' + rk.t + ' <small>· ' + n + ' cracked · ' + rk.next + '</small></div>' +
-    '<p class="jj-hint" style="margin-top:6px">How was it?</p><div class="jj-votes">' +
-    ['groan:😩 Groan', 'good:🙂 Good one', 'lol:🤣 Hilarious'].map(v => { const k = v.split(':')[0], t = v.split(':')[1]; return '<button class="btn" data-act="jj-vote" data-v="' + k + '" data-id="' + E(s.id) + '">' + t + '</button>'; }).join('') +
-    '</div><div class="jj-row"><button class="btn" data-act="say" data-text="' + E(s.q + ' ... ' + s.a) + '">🔊 Read it</button> <button class="btn" data-act="jj-book">📖 My Joke Book</button> <button class="btn go" data-act="closeov">Back to work</button></div>';
-}
-function inner(s){ return '<div class="oband"><div class="oe"><span class="jj-jarw">🫙</span></div></div><h2>The Joke Jar opened!</h2><div class="jj-wrap">' + cardHTML(s) + '</div><div id="jj-ctl">' + ctlHTML(s) + '</div>'; }
-/* keep the saved pop-up in step, so a redraw of the page shows the same stage */
-function keep(){ if (!JS || !A.overlay || !A.overlay.jj) return; const h = A.overlay.html, i = h.indexOf('aria-modal="true"'), k = i < 0 ? -1 : h.indexOf('>', i);
-  if (k < 0) return; A.overlay.html = h.slice(0, k + 1) + inner(Object.assign({}, JS)) + '</div></div>'; }
-function paint(){ keep(); const c = document.getElementById('jj-ctl'); if (c) c.innerHTML = ctlHTML(JS); const card = document.getElementById('jj-card');
-  if (card && JS.stage === 2) { const at = card.querySelector('.jj-at'); if (at) { at.textContent = JS.a; at.classList.remove('hid'); } } }
-
-function show(p){
-  if (!J.length || typeof overlay !== 'function') return;
-  const j = pick(p); if (!j) return;
-  jcss();
-  const b = book(); b.seen = (b.seen || []).filter(x => x !== j.id).concat(j.id); b.got = b.got || []; if (b.got.indexOf(j.id) < 0) b.got.push(j.id); save(b);
-  const same = J.filter(x => x && x.id !== j.id && x.a !== j.a && x.band === j.band), other = shuffle((same.length >= 2 ? same : J.filter(x => x && x.id !== j.id && x.a !== j.a)).slice()).slice(0, 2).map(x => x.a);
-  JS = { id: j.id, q: j.q, a: j.a, opts: shuffle([j.a].concat(other)), pick: null, stage: 1 };
-  overlay(inner(JS)); if (A.overlay) A.overlay.jj = 1;
-  try { if (!LX('pop') && window.SND && SND.coin) SND.coin(1); } catch (er) {}
-}
-function guess(i){ if (!JS || JS.stage !== 1) return; JS.pick = i; JS.stage = 2; paint(); try { if (!LX('select') && window.SND && SND.tap) SND.tap(); } catch (e) {} const f = document.querySelector('#jj-ctl .btn.go'); f && f.focus(); }
-function finish(card){ if (!JS || JS.stage === 3) return; JS.stage = 3;
-  const ok = JS.pick >= 0 && JS.opts[JS.pick] === JS.a; const b = book(); b.cracked = b.cracked || []; if (ok && b.cracked.indexOf(JS.id) < 0) b.cracked.push(JS.id); save(b);
-  if (card) { card.classList.remove('spin'); card.style.transform = ''; card.style.transition = ''; card.classList.add('flipped', 'done'); }
-  badumtss(); paint(); if (ok) { try { confetti(); } catch (e) {} }
-  const v = document.querySelector('#jj-ctl .jj-votes .btn'); if (v) { try { v.focus({ preventScroll: true }); } catch (e) {} }
-  const c2 = document.getElementById('jj-card'); if (c2 && c2.scrollIntoView) { try { c2.scrollIntoView({ block: 'nearest', behavior: still() ? 'auto' : 'smooth' }); } catch (e) {} } }
-function flip(){ if (!JS) return; if (JS.stage === 1) { const h = document.querySelector('#jj-ctl .jj-hint'); if (h) { h.textContent = 'Guess first! Or tap “I give up”.'; h.animate && h.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: 400 }); } return; }
-  if (JS.stage !== 2) return; const card = document.getElementById('jj-card'); if (!card || still()) return finish(card);
-  if (JS.busy) return; JS.busy = 1; drumroll(1); card.classList.add('spin'); setTimeout(() => { JS.busy = 0; finish(card); }, 1120); }
-/* spin the card with a finger: drag sideways, let go past a quarter turn and it flips */
-let drag = null, swallow = 0;
-document.addEventListener('pointerdown', e => { const card = e.target.closest && e.target.closest('#jj-card'); if (!card || !JS || JS.stage !== 2 || JS.busy || still()) return;
-  drag = { card, x: e.clientX, a: 0, id: e.pointerId }; try { card.setPointerCapture(e.pointerId); } catch (er) {} card.style.animation = 'none'; card.style.transition = 'none'; });
-document.addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) return; drag.a = Math.max(0, Math.min(180, Math.abs(e.clientX - drag.x) * 1.1)); drag.card.style.transform = 'rotate(' + drag.a + 'deg)'; });
-function endDrag(e){ if (!drag || (e && e.pointerId !== drag.id)) return; const d = drag; drag = null; if (d.a < 8) { d.card.style.transform = ''; d.card.style.animation = ''; return; }
-  swallow = Date.now(); d.card.style.transition = 'transform .45s cubic-bezier(.3,1.4,.5,1)';
-  if (d.a >= 70) { drumroll(.4); d.card.style.transform = 'rotate(180deg)'; setTimeout(() => finish(d.card), 460); } else { d.card.style.transform = 'rotate(0deg)'; setTimeout(() => { d.card.style.transition = ''; d.card.style.animation = ''; }, 460); } }
-document.addEventListener('pointerup', endDrag); document.addEventListener('pointercancel', endDrag);
-document.addEventListener('click', e => { if (swallow && Date.now() - swallow < 400) { swallow = 0; e.stopPropagation(); e.preventDefault(); } }, true);   /* a finger spin is not a tap (and never closes the pop-up) */
-document.addEventListener('keydown', e => { const el = document.activeElement;
-  if ((e.key === ' ' || e.key === 'Enter') && el && el.id === 'jj-card') { e.preventDefault(); e.stopPropagation(); flip(); return; }
-  if (e.key === 'Enter' && A.overlay && A.overlay.jj && el && el.tagName === 'BUTTON' && el.closest && el.closest('.ocard')) e.stopPropagation();   /* Enter presses the button (the page would close the pop-up) */
-}, true);
-
+function cardHTML(j){
+  return '<div class="jj-card jj-mini" data-act="jj-bflip" role="button" tabindex="0" aria-label="Flip the joke card">' +
+    '<div class="jj-half jj-top"><small>🫙 Joke</small><p class="jj-qt">' + E(j.q) + '</p></div><div class="jj-fold"></div>' +
+    '<div class="jj-half jj-bot"><p class="jj-at">' + E(j.a) + '</p><small>flip me</small></div></div>'; }
+function bandNow(){ let g = null; try { g = window.TL_MAP && window.TL_MAP.grade; } catch (e) {} g = Number(g); return !isFinite(g) ? '35' : g <= 2 ? 'K2' : g <= 5 ? '35' : '68'; }
 function showBook(){
-  jcss(); const b = book(), got = (b.got || []).map(id => J.find(j => j.id === id)).filter(Boolean), n = (b.cracked || []).length, rk = rank(n);
-  JS = null;
-  overlay('<div class="oe">📖</div><h2>My Joke Book</h2><div class="jj-rank">' + rk.e + ' ' + rk.t + ' <small>· ' + n + ' cracked · ' + rk.next + '</small></div>' +
-    '<p>' + got.length + ' of ' + J.length + ' jokes collected. Ask someone at home, then flip the card!</p>' +
-    (got.length ? '<div class="jj-book">' + got.map(j => cardHTML({ q: j.q, a: j.a, stage: 2 }, true)).join('') + '</div>' : '<p>Get 3 right in a row on the first try to open the jar.</p>') +
-    '<div class="jj-row"><button class="btn go big" data-act="closeov">Back to work</button></div>');
+  jcss(); const bd = bandNow(), list = J.filter(j => j && j.band === bd), jokes = list.length ? list : J.slice();
+  const body = '<div class="shk-card" style="max-width:1000px;margin:0 auto"><p>' + jokes.length + ' jokes. Read the top, then tap the card to flip it. Try them on someone at home!</p>' +
+    '<div class="jj-book">' + jokes.map(cardHTML).join('') + '</div></div>';
+  if (window.SHK && SHK.page) { SHK.page({ id: 'jokes', world: 'c', scene: 'ycw-c-square', title: 'Joke Book', icon: '📖', body: body }); return; }
+  if (typeof overlay === 'function') overlay('<h2>Joke Book</h2>' + body + (window.TLK ? TLK.x('data-act="closeov"', 'tr') : ''));
 }
 document.addEventListener('click', e => {
-  const b = e.target.closest && e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act;
-  if (a === 'jj-guess') { guess(+b.dataset.i); return; }
-  if (a === 'jj-flip') { flip(); return; }
-  if (a === 'jj-bflip') { b.classList.toggle('flipped'); try { if (!LX('flip') && window.SND && SND.tap) SND.tap(); } catch (er) {} return; }
-  if (a === 'jj-vote') { const bk = book(); bk.votes = bk.votes || {}; bk.votes[b.dataset.id] = b.dataset.v; save(bk); JS = null; A.overlay = null; render(); return; }
-  if (a === 'jj-book') { showBook(); return; }
-});
+  const b = e.target.closest && e.target.closest('[data-act="jj-bflip"]'); if (!b) return;
+  b.classList.toggle('flipped'); try { if (!LX('flip') && window.SND && SND.tap) SND.tap(); } catch (er) {} });
+document.addEventListener('keydown', e => { const el = document.activeElement; if ((e.key === ' ' || e.key === 'Enter') && el && el.matches && el.matches('[data-act="jj-bflip"]')) { e.preventDefault(); el.classList.toggle('flipped'); } });
 
 /* C: cheers on a first-try right answer */
 const prev = window.p3Ans;
 window.p3Ans = function(p, it, ok){
   try { if (prev) prev.apply(this, arguments); } catch (e) { console.error('JokeJar p3Ans prev', e); }
   try {
-    if (!ok || !on() || !p || !p.fb) return;
-    const first = p.tries === 1;
-    if (first && p.combo < 3 && Math.random() < 0.25) {
-      const L = kodesh(p, it) ? KCH : (CH.length ? CH : null);
-      if (L) p.fb.cheer = L[Math.floor(Math.random() * L.length)];
-    }
-    /* HoS 2026-11-21 one path: the jar no longer opens in the middle of a lesson (it covered the questions with a dozen buttons).
-       It still opens after passing a skill's check (below), and the cheers stay. */
+    if (!ok || !p || !p.fb || p.tries !== 1 || p.combo >= 3 || Math.random() >= 0.25) return;
+    const L = kodesh(p, it) ? KCH : (CH.length ? CH : null);
+    if (L) p.fb.cheer = L[Math.floor(Math.random() * L.length)];
   } catch (e) { console.error('JokeJar', e); }
 };
-/* A: always after passing a skill's check (Limudei Chol only) */
-const prevR = window.p3RunResult;
-window.p3RunResult = function(r, t){
-  try { if (prevR) prevR.apply(this, arguments); } catch (e) { console.error('JokeJar p3RunResult prev', e); }
-  try {
-    if (!on() || !r || (r.outcome !== 'mastered' && r.outcome !== 'bosswin')) return;
-    if (r.c === 'LK' || r.c === 'SIM' || /^(LK|HEB|SIM)\./.test(String(r.id || ''))) return;
-    let n = 0; const tick = () => { if (A.view !== 'result' || A.res !== r) return; if (!A.overlay) return show({ id: r.id, c: r.c }); if (++n < 20) setTimeout(tick, 1000); };
-    setTimeout(tick, (t || 0) + 4000);
-  } catch (e) { console.error('JokeJar result', e); }
-};
-window.tlJokeJarShow = show; window.tlJokeBook = showBook;
-window.tlJokeStats = function(){ try { const b = book(), n = (b.cracked || []).length, r = rank(n); return { got: (b.got || []).length, cracked: n, total: J.length, rank: r.e + ' ' + r.t }; } catch (e) { return null; } };   /* v164: for the home tile (HomePlus) */
+window.tlJokeBook = showBook;
 })();
 </script>
