@@ -23,9 +23,11 @@
 3. **Games:** a card per game (Chavrusa Arena, Class Chidon, Mistake Detective, Kodesh Quest, Block Builders, the K–1 games) with a short clip or picture.
 4. **Methods and special ed:** a page per method (One skill per lesson, the proven order, visual support, placement and levels, read-aloud and calm mode, rewards for effort) with a real example from a lesson.
 5. **People and roles:** who leads what (2.0, Keser, each subject), named only with their permission, and "claim a topic" (today: the lesson board, `docs/lesson-redesign/BOARD.md`).
-6. **Private or public:** decide with the HoS. To keep it team-only, put it behind the staff sign-in (the server already checks staff codes). To share it, add a contact line and remove `noindex`.
+6. **Private or public:** decide with the HoS. To keep it team-only, put it behind the staff sign-in (the server already checks staff codes). To share it, remove `noindex`. No contact or "bring it to your school" line (HoS 2026-12-02).
 
-## Questions for the HoS
-- Keser Girls is led by M. Heinemann: may it be shown on this page, and in what words? (Today: one card, "being built", no link.)
-- Team-only (behind staff sign-in) or open to anyone with the link?
-- A contact address for "bring it to your school" (none is written today; this repository is public).
+## HoS decisions (2026-12-02)
+- Keser Girls is shown, just as it is: one card, "being built".
+- Nothing about "bring it to your school"; no contact line.
+
+## Still open
+- Team-only (behind staff sign-in) or open to anyone with the link? (Today: anyone with the link; not linked from the app; noindex.)
