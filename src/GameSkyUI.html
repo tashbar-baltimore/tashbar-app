@@ -118,7 +118,9 @@
     var sx = V.w * 0.84, sy = V.h * 0.12, sg = X.createRadialGradient(sx, sy, 4, sx, sy, V.h * 0.35); sg.addColorStop(0, 'rgba(255,248,214,.95)'); sg.addColorStop(0.15, 'rgba(255,236,170,.5)'); sg.addColorStop(1, 'rgba(255,236,170,0)'); X.fillStyle = sg; X.fillRect(0, 0, V.w, V.h);
   }
   function mountains() {
-    if (ART.far) { var W0 = artW(ART.far), H0 = ART.far[0].naturalHeight, w = V.w * 1.2, h = H0 * w / W0, px = -(V.camZ + 6) * 2.5; var fx = Math.max(V.w - w, Math.min(0, (V.w - w) / 2 + px - (CX() - V.w / 2) * -0.3)); drawArt(ART.far, fx, HZ() + 18 - h * 0.92, w, h); return; }   /* always covers the full width */
+    if (ART.far) { var W0 = artW(ART.far), H0 = ART.far[0].naturalHeight, L0 = 0.08, R0 = 0.92, w = V.w * 1.1 / (R0 - L0), h = H0 * w / W0, px = -(V.camZ + 6) * 2.5;
+      var fx = (V.w - w) / 2 + px, lo = V.w - R0 * w, hi = -L0 * w; fx = Math.max(lo, Math.min(hi, fx));   /* the painted peaks run from about 8% to 92% of the picture: only that part ever shows (playtest #1252) */
+      drawArt(ART.far, fx, HZ() + 18 - h * 0.92, w, h); return; }
     var layers = [['#9cb9d6', 0.2, 0.34, 0.02], ['#7fa3c4', 0.3, 0.38, 0.05], ['#6a91b3', 0.42, 0.43, 0.09]];
     layers.forEach(function (L, li) {
       var base = V.h * L[2], amp = V.h * L[1], shift = (V.camZ + 6) * L[3] * 30;
@@ -220,7 +222,8 @@
 
   function flat() {
     var g = X.createLinearGradient(0, 0, 0, V.h); g.addColorStop(0, '#6cb8ee'); g.addColorStop(1, '#d6eef9'); X.fillStyle = g; X.fillRect(0, 0, V.w, V.h);
-    X.fillStyle = '#8fb0cf'; X.beginPath(); X.moveTo(0, V.h * 0.62); for (var i = 0; i <= 8; i++) X.lineTo(i / 8 * V.w, V.h * (0.42 + 0.12 * rnd(i))); X.lineTo(V.w, V.h * 0.62); X.closePath(); X.fill();
+    if (ART.sky) { sky(); mountains(); var hz = HZ() + 20, mg = X.createLinearGradient(0, hz - 30, 0, V.h); mg.addColorStop(0, 'rgba(214,236,246,0)'); mg.addColorStop(0.25, 'rgba(214,236,246,1)'); mg.addColorStop(1, '#a9cfe0'); X.fillStyle = mg; X.fillRect(0, hz - 30, V.w, V.h - hz + 30); }   /* the paintings cost little: keep them on a slow Chromebook (playtest #1252) */
+    X.fillStyle = ART.sky ? 'rgba(0,0,0,0)' : '#8fb0cf'; X.beginPath(); X.moveTo(0, V.h * 0.62); for (var i = 0; i <= 8; i++) X.lineTo(i / 8 * V.w, V.h * (0.42 + 0.12 * rnd(i))); X.lineTo(V.w, V.h * 0.62); X.closePath(); X.fill();
     var y = V.h * (wide() ? 0.62 : 0.38), left = V.w * 0.06, right = V.w * (wide() ? 0.7 : 0.94), n = V.need, sw = (right - left) / n;
     X.fillStyle = '#7cb862'; X.fillRect(0, y, left, V.h - y); X.fillRect(right, y, V.w - right, V.h - y);
     X.strokeStyle = '#7a5a36'; X.lineWidth = 2; X.beginPath(); X.moveTo(left, y - 18); X.quadraticCurveTo(V.w / 2, y + 4, right, y - 18); X.stroke();

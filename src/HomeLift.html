@@ -10,7 +10,7 @@
       and it also grows with today's effort (the page's own --g). The column is a little wider on big screens so the cloud has room.
    Respects reduced motion. If anything fails, the page shows as before. No "double slash" in this file (HtmlService rule). */
 (function(){
-if(typeof render!=='function'||typeof A==='undefined'||typeof vHub!=='function') return;
+if(typeof render!=='function'||typeof A==='undefined') return;
 const HL=window.HL=window.HL||{};
 if(HL.on) return; HL.on=true;
 const RM=()=>{ try{ return matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } };

@@ -16,7 +16,6 @@ module.exports = async function (pg) {
     try {
       localStorage.setItem('tl-k1only', '1');
       A.overlay = null; A.st = loadStudent({ id: 'KCHECK-01', name: 'Check Boy' }); A.view = 'hub'; K1O.grade = 0; K1O.subj = 'MATH'; render();
-      try { welcome(); } catch (e) {}
       await sleep(400);
       const shelf = document.getElementById('k1o');
       if (!shelf || !document.body.classList.contains('k1-home')) bad.push('a K boy\'s home is not the game path');
