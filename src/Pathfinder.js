@@ -1,7 +1,7 @@
 /* PATHFINDER — Tashbar's full assessment and placement. Phase 1: engine + Reading and Math (2026-11-10, by CLAUDE, Claude Code builder).
    Spec: Claude Docs "Pathfinder — Tashbar's Full Assessment and Placement"; 07 PATHFINDER BUILD PROMPT v2; 08 PATHFINDER ITEM-BANK BLUEPRINT v1.
    Anyone may edit this file: log what you change in HQ.
-   - Page: app link + ?pf=1 (a boy, reached from the "Start your Pathfinder" card)  ·  staff report: app link + ?pf=1&report=<student id>
+   - Page: deleted 2026-12-02 (?pf=1 opens the boy's home). Staff report: the boy's page in the staff portal (PortalBoy.html).
    - Saves every answer the moment it is given (tabs PF_Sessions, PF_Answers, PF_Results; PF_Queue waits for writing and recordings).
    - Scoring: Rasch model (1 parameter; 4-option questions allow for a lucky guess), starts at his grade's Level, the most useful next
      question from the least-covered strand, stops when precise (SE about 0.38, 15-35 questions), then 3-5 boundary questions.
@@ -502,21 +502,8 @@ function pfPresent_(it, sec, salt) {
 }
 
 /* ================================================================== SERVER (Google services) */
-function pfDoGet_(e) {
-  /* v5: the screens for the v5 stops live in PathfinderMore.html, added before </body> */
-  var html = HtmlService.createHtmlOutputFromFile('PathfinderPage').getContent(), more = '';
-  try { more = HtmlService.createHtmlOutputFromFile('PathfinderMore').getContent(); } catch (x) {}
-  try { if (typeof pfkStart === 'function') more += HtmlService.createHtmlOutputFromFile('PathfinderKodeshUI').getContent(); } catch (x) {}   /* Kodesh Pathfinder screens (PathfinderKodesh.js; TEST boys only) */
-  try { if (typeof pftApply_ === 'function') more += HtmlService.createHtmlOutputFromFile('PathfinderTapUI').getContent(); } catch (x) {}   /* PF-TAP1: tap-question screen (TEST boys only get tap questions) */
-  try { if (typeof pfuView_ === 'function') more += HtmlService.createHtmlOutputFromFile('PathfinderUxPage').getContent(); } catch (x) {}
-  try { if (typeof PF_ART !== 'undefined') more += HtmlService.createHtmlOutputFromFile('PathfinderArtUI').getContent(); } catch (x) {}   /* the question pictures (PathfinderArt.js) */
-  try { more += HtmlService.createHtmlOutputFromFile('PathfinderQuest').getContent(); } catch (x) {}   /* PATHFINDER QUEST: explorer, trail stations, treasure chests, Coin Catch, lands, ranks (Head of School 2026-11-17; page only) */   /* v7.2 Stage 5 screens (PathfinderUx.js); they act only when the server marks a TEST boy */
-  if (more) html = html.replace('</body>', function () { return more + '</body>'; });   /* a function: "$" in the script stays as written */
-  return HtmlService.createHtmlOutput(tlTheme_(html, (e && e.parameter && (e.parameter.report || e.parameter.rebbe)) ? 'staff' : 'boy'))   /* &rebbe=: the Read to Rebbe card (staff; PathfinderKodeshRebbe.js) */
-    .setTitle('Tashbar Learning · Pathfinder')
-    .addMetaTag('viewport', 'width=device-width, initial-scale=1')
-    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.DEFAULT);
-}
+/* The Pathfinder page (?pf=1, ?pf=1&report=, ?pf=1&rebbe=) and its screens were deleted 2026-12-02 (HoS: "delete all the old layers").
+   Pathfinder is paused; a staff member sees a boy's report on his page in the staff portal (PortalBoy.html, pfReport). */
 function pfTab_(k) {
   var ss = msBook_(), name = 'PF_' + k.charAt(0).toUpperCase() + k.slice(1), sh = ss.getSheetByName(name);
   if (!sh) { sh = ss.insertSheet(name); sh.getRange(1, 1, 1, PF.TABS[k].length).setValues([PF.TABS[k]]).setFontWeight('bold'); sh.setFrozenRows(1); }

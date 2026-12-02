@@ -56,6 +56,8 @@ function staticChecks() {
   try { const np = require('./lib/nopics.js')(); np.fails.forEach(fail); np.oks.forEach(ok); } catch (e) { fail('no-screenshots check crashed: ' + String(e).slice(0, 200)); }
   /* ONE DOOR (HoS approval 2026-12-01, docs/ONE-DOOR.md): doors into the old screens may only go down (tests/onedoor-baseline.json) */
   try { const od = require('./lib/onedoor.js')(); od.fails.forEach(fail); od.oks.forEach(ok); } catch (e) { fail('one door check crashed: ' + String(e).slice(0, 200)); }
+  /* DELETED, NOT HIDDEN (HoS 2026-12-02): old files and routes the cleanup deleted may not come back (tests/lib/deleted.js) */
+  try { const dl = require('./lib/deleted.js')(); dl.fails.forEach(fail); dl.oks.forEach(ok); } catch (e) { fail('deleted-for-good check crashed: ' + String(e).slice(0, 200)); }
   /* ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): every src/U_*.html must be named in TL_UNIT_FILES, or it would silently not load */
   { const uj = fs.readFileSync(path.join(B.SRC, 'Units.js'), 'utf8'), named = new Set((uj.match(/'U_[A-Z0-9_]+'/g) || []).map(x => x.slice(1, -1)));
     const uf = files.filter(f => /^U_.*\.html$/.test(f)).map(f => f.replace(/\.html$/, '')), miss = uf.filter(n => !named.has(n));

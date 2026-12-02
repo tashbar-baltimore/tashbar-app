@@ -289,6 +289,17 @@ async function page(pg) {
             TLGAME.close(); await sleep(100);
           } else bad('grows: the map did not open for the High Falls');
         }
+        /* 3d. the My Kingdom door (row G-META, src/GameKingdomUI.html): a quiet button on the map when the Kingdom page is loaded; it opens the
+           Kingdom from this game, and the map keeps one gold button */
+        if (innerWidth > 1000) {
+          const KD = window.TLKINGDOM, opened = []; window.TLKINGDOM = { open: o => { opened.push(o); return true; } };
+          try {
+            TLGAME.open('sky', { from: 'test' });
+            if (!(await waitFor(() => Q('#tlg [data-tlg="kingdom"].tlk-quiet')))) bad('kingdom door: the map must offer the quiet My Kingdom button');
+            else { if (golds() !== 1) bad('kingdom door: the map keeps exactly one gold button (got ' + golds() + ')'); tap('[data-tlg="kingdom"]'); if (opened.length !== 1 || opened[0].from !== 'sky') bad('kingdom door: My Kingdom opens the Kingdom from this game (got ' + JSON.stringify(opened) + ')'); }
+            TLGAME.close(); await sleep(100);
+          } finally { window.TLKINGDOM = KD; }
+        }
         /* 4. the door at the end of a math lesson, and none for a K-1 boy */
         const app = Q('#app'); const foot = document.createElement('footer'); foot.className = 'ob-foot'; app.appendChild(foot);
         A.res = { id: 'MATH.OPS.L03.03', outcome: 'mastered' }; A.view = 'result'; await sleep(900);
@@ -301,7 +312,7 @@ async function page(pg) {
     }, view);
     r.bad.forEach(m => fails.push(at + m));
   }
-  if (!fails.length) oks.push('games page: The Sky Bridges opens with its story, places him, plays a round (miss picture, How to do it, 20 stones), shows the server\'s money, the lesson door, no K-1 (1366 and 390 px); the core hooks work; it grows: trail map, Reb Ezra\'s chapter moment once, the River Gorge and High Falls twists, Next time');
+  if (!fails.length) oks.push('games page: The Sky Bridges opens with its story, places him, plays a round (miss picture, How to do it, 20 stones), shows the server\'s money, the lesson door, no K-1 (1366 and 390 px); the core hooks work; the quiet My Kingdom door; it grows: trail map, Reb Ezra\'s chapter moment once, the River Gorge and High Falls twists, Next time');
   return { fails, oks };
 }
 
