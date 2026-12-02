@@ -54,10 +54,14 @@ TLGAME.register({
   world: {
     mount: function (el, api) {},  /* build your 3D world in el; api: { flat, reduce, sfx(name), say(text) } */
     item: function (item) {},      /* a new item is up */
-    answer: function (res) {},     /* res: { ok, item, ms, streak, review } - make the world react within 100 ms */
+    answer: function (res) {},     /* res: { ok, item, ms, streak, stones, need, n (answers so far) } - make the world react within 100 ms */
     roundEnd: function (sum) {},   /* sum: { right, of, stars, medianMs, best, newBest, cents, qualified, mastered } */
     destroy: function () {}
-  }
+  },
+  /* optional hooks (G-E1G, 2026-12-02): a game that grows chapter by chapter shows its own progress, goals and story with them */
+  mapTop: function (view) { return { html: '<svg>...</svg>', say: '...' }; },   /* a picture or story moment at the top of the map screen (html, or { html, say }) */
+  hud: function (round) { return TLK.pill('now', 'Goal: ...'); },             /* button-kit pills on the play screen's top bar (redrawn every item) */
+  endLines: function (sum) { return ['18 of 20 stones dry!']; }                  /* plain lines on the round's end card; sum adds { mode, lv, stones, need, enough (8 minutes played), cur } */
 });
 TLGAME.open('sky', { from: 'lesson' | 'bucket' | 'pavilion' });
 ```
