@@ -1,7 +1,7 @@
 /* Tashbar Store, Fun tab: no two items alike (HoS 2026-11-22). Fails if two Fun items share a name (or start with the same two words),
    share a picture (emoji), end up as the same tap blast or the same trail (a trail brings its matching blast and a blast its matching
    trail, so we compare what the boy really gets), or have app colors so close a boy could not tell them apart.
-   names(): from src/Store.js alone. effects(pg): on the open boy page (StoreKid.html puts its effect tables on window.TL_STORE_FX). */
+   names(): from src/Store.js alone. effects(pg): on the open boy page (ShMoney.html puts its effect tables on window.TL_STORE_FX). */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 function items() {
   const c = { MONEY: { TYPES: [] } }; vm.createContext(c);
@@ -22,7 +22,7 @@ function names() {
 async function effects(pg) {
   const fun = items();
   return pg.evaluate(fun => {
-    const F = window.TL_STORE_FX, fails = []; if (!F) return { fails: ['store: window.TL_STORE_FX is missing (StoreKid.html)'] };
+    const F = window.TL_STORE_FX, fails = []; if (!F) return { fails: ['store: window.TL_STORE_FX is missing (ShMoney.html)'] };
     /* kinds that draw a fixed picture, whatever colors or emojis they carry */
     const FIXED = { bubbles: 1, sparkle: 1, coins: 1 };
     const tapKey = t => t ? (FIXED[t.kind] ? 'kind:' + t.kind : JSON.stringify(t)) : '';
