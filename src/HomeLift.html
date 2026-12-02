@@ -83,26 +83,7 @@ try{ new MutationObserver(ms=>{ for(const m of ms) for(const n of m.addedNodes){
   else if(n.classList&&n.classList.contains('rise')&&Math.random()<.35) setTimeout(()=>watch(n,false),0); } })
  .observe(document.body,{childList:true,subtree:true}); }catch(e){}
 setInterval(()=>{ try{ if(!document.body.classList.contains('shk-on')) dress(); }catch(e){} },4000);   /* the new look hides #ohsky: no style check while it is hidden (Chromebook speed, 2026-11-30) */
-/* ---------- 5: Ori is the guide in every pop-up (v234, HoS 2026-11-15: "You don't need the Rabbi K ... the whole thing can be upgraded") ----------
-   Guides.html (Phase 4) put drawn people, "Rabbi K" and "Rabbi S" (faces, beards), into pop-ups. Under the newer no-faces art rule the guide is now
-   ORI the lantern (SimchaLife.html, window.TL_ORI, an object, not a person) in a glowing gold circle. Guides.html is NOT edited: it calls
-   guideTag() by name, so this replaces only that drawing. Rabbi K (wave) -> Ori happy; Rabbi S (cheer) -> Ori cheer with sparkles.
-   If TL_ORI is missing, the old guide shows. The pop-up band gets the warm navy-and-gold look of the welcome screen.
-   v339 (cloud builder 1, HoS 2026-11-17 "I don't like the dark backgrounds ... make things brighter"): welcome screen, chizuk band, pop-up band and Olam Haba sheet now use a bright morning-sky and gold look. Only colors changed. */
-function gcss(){ if(document.getElementById('hlg-css')) return; const s=document.createElement('style'); s.id='hlg-css'; s.textContent=`
-html body .ocard .oband{background:radial-gradient(420px 180px at 50% 120%,rgba(253,224,71,.7),rgba(253,224,71,0) 70%),linear-gradient(160deg,#BAE6FD,#E0F2FE 50%,#FEF3C7)!important}
-.hlg{display:inline-flex;flex-direction:column;align-items:center;flex:none;width:118px;animation:hlgin .6s cubic-bezier(.3,1.5,.5,1) both}
-.hlg .ring{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#FFF8E1 0,#FDE68A 58%,rgba(246,205,76,.25) 72%,rgba(246,205,76,0) 74%);box-shadow:0 0 28px rgba(246,205,76,.65)}
-.hlg .ring svg{width:76px;height:82px;display:block}
-.hlg.cheer .ring{animation:hlgpulse 2.4s ease-in-out infinite}
-.hlg small{margin-top:-4px;font:800 13px var(--display,'Barlow'),sans-serif;color:#14213D;background:linear-gradient(180deg,#FDE68A,#F6CD4C);border-radius:999px;padding:2px 12px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
-.hlg.big{width:150px}.hlg.big .ring{width:136px;height:136px}.hlg.big .ring svg{width:98px;height:106px}
-@keyframes hlgin{from{transform:translateY(20px) scale(.85);opacity:0}to{transform:none;opacity:1}}
-@keyframes hlgpulse{0%,100%{box-shadow:0 0 22px rgba(246,205,76,.55)}50%{box-shadow:0 0 44px rgba(246,205,76,1)}}
-@media (prefers-reduced-motion:reduce){.hlg,.hlg.cheer .ring{animation:none}}
-`; document.head.appendChild(s); }
-try{ if(typeof guideTag==='function'&&!HL._guide){ HL._guide=guideTag;
- guideTag=function(who,mood,big){ try{ if(typeof window.TL_ORI==='function'){ gcss(); const m=mood==='cheer'||who==='S'?'cheer':'happy'; return `<span class="gd hlg ${m}${big?' big':''}"><span class="ring">${window.TL_ORI(m)}</span><small>Ori</small></span>`; } }catch(e){} return HL._guide.apply(this,arguments); }; } }catch(e){}
+/* (5: the guide in the old pop-ups is DELETED with Guides.html, 2026-12-02) */
 /* ---------- 6: "My Olam Haba" sheet (tap the cloud) in the new look (v236, developer2@; OlamHaba.html is takeover4's and is NOT edited) ----------
    The sheet keeps all of its words, Pearls, Avos lines and button. Only its look changes (night sky, glowing white-and-gold cloud), and two sentences
    are brought in line with what the boy now sees (v208 removed the gold pillar and the gate bars): the cloud itself grows with each golden light, and the
