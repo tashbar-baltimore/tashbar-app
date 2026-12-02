@@ -1,7 +1,8 @@
 /* Kindergarten Numbers, Unit 7 "More, less, the same": a real 3D apple orchard.
-   Two friends sit on two picnic blankets with apples. Boys pair apples one to one, add one more, take one away,
-   and balance a see-saw. On a Chromebook the blankets sit side by side; on a phone one is in front of the other.
-   Every thing he taps (an apple, a blanket, the tree, a see-saw end) has a see-through tap spot laid over it.
+   Calm world (K clarity 10): plain grass and sky, no trees or props. Two friends stand by two picnic blankets with apples;
+   each boy stands on a mat the colour of his blanket's edge (Dovid orange, in front; Shmuel blue, behind), so the voice can say whose is whose. Boys pair apples one to one, add one more, take one away,
+   and balance a see-saw. The blankets sit one in front of the other, and the camera comes in until they fill the screen.
+   Every thing he taps (an apple, a blanket, a see-saw end) has a see-through tap spot laid over it. When he must tap a blanket, both blankets shine white (choose).
    ES module: import { mount } from './orchard7.js'. Needs kit.js, frame.js, unit5.js first. */
 import * as THREE from 'three';
 
@@ -18,8 +19,10 @@ export function mount(host, opt) {
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.08;
   renderer.shadowMap.enabled = !FAST; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   host.appendChild(renderer.domElement); renderer.domElement.className = 'p6canvas';
-  const scene = new THREE.Scene(); scene.background = new THREE.Color('#BDE6FF'); scene.fog = new THREE.Fog('#DDEFD6', 30, 80);
-  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 200);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color('#BDE6FF'); scene.fog = null;
+  /* K clarity 7 (comparisons obvious): a flat (orthographic) camera, so the near blanket and the far blanket, and every apple,
+     are drawn the same size on the screen; "the same" always looks the same */
+  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 300);
   scene.add(new THREE.HemisphereLight('#E8F6FF', '#9CC27A', 1.25));
   const sun = new THREE.DirectionalLight('#FFF1D6', 2.1); sun.position.set(-8, 14, 9); sun.castShadow = !FAST;
   sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 10, bottom: -10, near: 1, far: 40 }); sun.shadow.radius = 6; sun.shadow.bias = -0.0006; scene.add(sun);
@@ -28,12 +31,8 @@ export function mount(host, opt) {
   const loader = new THREE.TextureLoader();
   /* a picture from art/, trying the orchard one first and then a stand-in until the orchard pictures arrive */
   function tex(files, fn) { const list = [].concat(files); (function next(i) { if (i >= list.length) return; loader.load('art/' + list[i], t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; fn(t); }, undefined, () => next(i + 1)); })(0); }
-  const gMat = new THREE.MeshStandardMaterial({ color: '#CDEBB6', roughness: 1 });
-  tex(['orchard-ground.jpg', 'garden-ground.jpg'], t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(14, 11); gMat.map = t; gMat.needsUpdate = true; });
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(140, 110), gMat); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
-  if (!FAST) tex(['orchard-panorama.jpg', 'garden-panorama.jpg'], t => { t.wrapS = THREE.MirroredRepeatWrapping; t.repeat.x = -2; t.offset.x = 1; const R = 40, span = 2.6, H = R * span / 2 * t.image.height / t.image.width;
-    const back = new THREE.Mesh(new THREE.CylinderGeometry(R, R, H, 96, 1, true, Math.PI - span / 2, span), new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide, fog: false }));
-    back.position.set(0, H * 0.12 + 1, 6); scene.add(back); });
+  const gMat = new THREE.MeshStandardMaterial({ color: '#A6DC86', roughness: 1 });   /* plain soft grass, one calm colour */
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), gMat); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
 
   /* ---------------- apples ---------------- */
   const appleMat = new THREE.MeshPhysicalMaterial({ color: '#E8322B', roughness: 0.35, clearcoat: 0.8, clearcoatRoughness: 0.25 });
@@ -54,52 +53,54 @@ export function mount(host, opt) {
     x.fillStyle = 'rgba(80,150,230,.35)'; for (let i = 0; i < 4; i++) { x.fillRect(i * 32, 0, 16, 128); x.fillRect(0, i * 32, 128, 16); }
     const ct = new THREE.CanvasTexture(c); ct.colorSpace = THREE.SRGBColorSpace; ct.wrapS = ct.wrapT = THREE.RepeatWrapping; ct.repeat.set(3, 2); blanketMat.map = ct; }
   const sides = [];
-  const W = 4.3, D = 2.5;
+  const W = 4.3, D = 2.5, KH = 2.1, COLORS = ['#FF8A3D', '#3D8FE0'];
   function side(i, who) {
     const g = new THREE.Group(); scene.add(g);
     const bl = new THREE.Mesh(new THREE.BoxGeometry(W, 0.05, D), blanketMat); bl.position.y = 0.03; bl.receiveShadow = true; g.add(bl);
-    const edge = new THREE.Mesh(new THREE.BoxGeometry(W + 0.12, 0.04, D + 0.12), new THREE.MeshStandardMaterial({ color: i ? '#5AA8E8' : '#FF9A5A' })); edge.position.y = 0.015; g.add(edge);
+    /* a wide coloured edge: Dovid's blanket is orange, Shmuel's is blue; each boy stands on a mat of the same colour */
+    const COL = COLORS[i] || '#FF8A3D';
+    const edge = new THREE.Mesh(new THREE.BoxGeometry(W + 0.44, 0.04, D + 0.44), new THREE.MeshStandardMaterial({ color: COL, roughness: 0.8 })); edge.position.y = 0.015; g.add(edge);
+    const kh = new THREE.Group(); g.add(kh);
+    const mat = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.06, 40), new THREE.MeshStandardMaterial({ color: COL, roughness: 0.8 })); mat.position.y = 0.03; kh.add(mat);
     const kid = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.05, visible: false, toneMapped: false }));
-    kid.onBeforeRender = () => kid.quaternion.copy(camera.quaternion); g.add(kid);
-    const S = { i, who, g, kid, apples: [], glowRing: null, pose(p) { const k = p; loader.load('art/' + who + '-' + p + '.png', t => { t.colorSpace = THREE.SRGBColorSpace; kid.material.map = t; kid.material.visible = true; kid.material.needsUpdate = true; const H = 2.1; kid.scale.set(H * t.image.width / t.image.height, H, 1); kid.position.y = H / 2; }, undefined, () => { if (k !== 'idle') S.pose('idle'); }); } };
-    const ring = new THREE.Mesh(new THREE.BoxGeometry(W + 0.5, 0.03, D + 0.5), new THREE.MeshBasicMaterial({ color: '#FFD23D', transparent: true, opacity: 0.8, toneMapped: false })); ring.position.y = 0.005; ring.visible = false; g.add(ring); S.glowRing = ring;
+    kid.onBeforeRender = () => kid.quaternion.copy(camera.quaternion); kh.add(kid);
+    /* a soft cloth over the apples (Which is more?: the apples are there, but hidden until we check) */
+    const cloth = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#FFEFD2', roughness: 0.95 }));
+    cloth.scale.set(W / 2 - 0.1, 0.75, D / 2 - 0.12); cloth.position.y = 0.04; cloth.castShadow = true; cloth.visible = false; g.add(cloth);
+    /* a white shining frame: "tap a blanket" */
+    const pick = new THREE.Group(), pm = new THREE.MeshBasicMaterial({ color: '#FFFFFF', transparent: true, opacity: 0.9, toneMapped: false }); pick.visible = false; g.add(pick); pick.material = pm;
+    [[0, -(D / 2 + 0.42), W + 1.0, 0.2], [0, D / 2 + 0.42, W + 1.0, 0.2], [-(W / 2 + 0.42), 0, 0.2, D + 0.64], [W / 2 + 0.42, 0, 0.2, D + 0.64]].forEach(([x, z, w, d]) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, 0.05, d), pm); b.position.set(x, 0.03, z); pick.add(b); });
+    const S = { i, who, g, kid, kh, cloth, pick, apples: [], glowRing: null, pose(p) { const k = p; loader.load('art/' + who + '-' + p + '.png', t => { t.colorSpace = THREE.SRGBColorSpace; kid.material.map = t; kid.material.visible = true; kid.material.needsUpdate = true; const H = KH; kid.scale.set(H * t.image.width / t.image.height, H, 1); kid.position.y = H / 2 + 0.06; }, undefined, () => { if (k !== 'idle') S.pose('idle'); }); } };
+    const ring = new THREE.Mesh(new THREE.BoxGeometry(W + 0.8, 0.03, D + 0.8), new THREE.MeshBasicMaterial({ color: '#FFD23D', transparent: true, opacity: 0.8, toneMapped: false })); ring.position.y = 0.005; ring.visible = false; g.add(ring); S.glowRing = ring;
     S.pose('idle'); return S;
   }
   opt.kids.forEach((w, i) => sides.push(side(i, w)));
 
   /* where things go: side by side (wide screens) or one behind the other (phones) */
   let narrow = false; const isPhone = () => Wd < Hh * 0.95 || Wd < 700;
-  function layout() {
-    sides.forEach((s, i) => { if (narrow) s.g.position.set(0, 0, i ? -1.2 - D / 2 : 1.6 + 0.15); else s.g.position.set(i ? 2.75 : -2.75, 0, 0.3); });
-    /* one behind the other: each friend stands beside his own blanket (left front, right back), never on the apples */
-    if (narrow) { sides[0].kid.position.set(-W / 2 - 0.45, 1.05, 0.2); } else { sides[0].kid.position.set(0, 1.05, -D / 2 - 0.35); }
-    if (sides[1]) { if (narrow) sides[1].kid.position.set(W / 2 + 0.45, 1.05, 0); else sides[1].kid.position.set(0, 1.05, -D / 2 - 0.35); }
-    /* a phone: each friend is a little smaller and stands close beside his own blanket, so the camera can come near and the apples are big;
-       he never stands in front of an apple (K-CLARITY-RULES 8, 9) */
-    sides.forEach((s, i) => { const ph = isPhone() && narrow; s.kid.scale.setScalar(ph ? 0.75 : 1); if (ph) s.kid.position.set(i ? W / 2 + 0.3 : -W / 2 - 0.3, 0.85, i ? 0 : 0.2); });
-    sides.forEach(s => s.apples.forEach((a, j) => a.position.copy(s.slots[j] || a.position)));
+  function layout(moved) {
+    /* one behind the other, close together: Dovid's blanket in front, Shmuel's behind; each boy stands beside his own blanket
+       (Dovid on the left, Shmuel on the right), never in front of an apple (K-CLARITY-RULES 8, 9) */
+    sides.forEach((s, i) => { if (narrow) s.g.position.set(0, 0, i ? -(D / 2 + 0.7) : D / 2 + 0.7); else s.g.position.set(i ? 2.75 : -2.75, 0, 0.3); });
+    /* a phone (tall and narrow): both boys stand on the left, so the blankets can be as wide as the screen allows */
+    const ph = isPhone();
+    sides.forEach((s, i) => { if (narrow && ph) { s.kh.position.set(-W / 2 - 0.62, 0, i ? -0.2 : 0.2); s.kh.scale.setScalar(0.72); }
+      else if (narrow) { s.kh.position.set(i ? W / 2 + 0.75 : -W / 2 - 0.75, 0, i ? -0.3 : 0.3); s.kh.scale.setScalar(0.85); } else { s.kh.position.set(0, 0, -D / 2 - 0.55); s.kh.scale.setScalar(1); } });
+    if (moved) sides.forEach(s => s.apples.forEach((a, j) => a.position.copy(s.slots[j] || a.position)));
   }
-  /* apple places on a blanket: 'row' = neat rows of five (left to right), 'scatter' = anywhere */
+  /* apple places on a blanket: 'row' = neat rows of five (left to right), 'scatter' = mixed about, but on a loose grid of
+     two rows of five, each apple nudged a little: from the slanted camera no apple ever touches or hides another (K clarity 8) */
   function slots(n, how) {
     const out = [];
-    if (how === 'scatter') {   /* try a few fresh scatters; if the apples will not fit, fall back to neat rows (never hang) */
-      for (let tries = 0; tries < 6 && out.length < n; tries++) { out.length = 0; let t = 0;
-        while (out.length < n && t++ < 2000) { const x = (Math.random() - .5) * (W - 0.7), z = (Math.random() - .5) * (D - 0.6); if (out.every(p => Math.hypot(p.x - x, p.z - z) > 0.88 && Math.hypot(p.x - x, (p.z - z) * 0.55) > 0.66)) out.push(new THREE.Vector3(x, 0.05, z)); } }
-      if (out.length >= n) return out; out.length = 0; }
+    if (how === 'scatter' && n <= 10) {
+      const cells = []; for (let r = 0; r < 2; r++) for (let c = 0; c < 5; c++) cells.push([c, r]);
+      for (let k = cells.length - 1; k > 0; k--) { const m = Math.floor(Math.random() * (k + 1)); [cells[k], cells[m]] = [cells[m], cells[k]]; }
+      cells.slice(0, n).forEach(([c, r]) => out.push(new THREE.Vector3((c - 2) * 0.92 + (Math.random() - .5) * 0.18, 0.05, (r ? 0.72 : -0.72) + (Math.random() - .5) * 0.2)));
+      return out; }
     if (true) for (let j = 0; j < n; j++) { const r = j < 5 ? 0 : 1, c = j % 5; out.push(new THREE.Vector3((c - 2) * 0.92, 0.05, n > 5 ? (r ? 0.72 : -0.72) : 0)); }   /* rows far enough apart that, from the camera, no apple hides behind another */   /* 0.92 apart: their tap spots never overlap, even on a phone */
     return out;
   }
 
-  /* ---------------- the apple tree (tap it: an apple falls) ---------------- */
-  const tree = new THREE.Group(); scene.add(tree);
-  { const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.32, 2.2, 12), new THREE.MeshStandardMaterial({ color: '#9A6A3E' })); tr.position.y = 1.1; tr.castShadow = true; tree.add(tr);
-    const m = new THREE.MeshStandardMaterial({ color: '#5DBB5A', roughness: 0.85 });
-    [[0, 3.0, 0, 1.4], [0.9, 2.6, 0.2, 1.0], [-0.9, 2.7, 0.1, 1.05], [0, 3.6, -0.2, 0.9]].forEach(b => { const o = new THREE.Mesh(new THREE.SphereGeometry(b[3], 24, 18), m); o.position.set(b[0], b[1], b[2]); o.castShadow = true; tree.add(o); });
-    /* K clarity (rule 8): no apples hang on the trees, so the only apples he sees are the ones to count; an apple still falls out of the leaves for "one more" */ }
-  tree.visible = !!opt.tree;   /* the apple tree stands only in the games that use it (one more, one less) */
-  /* orchard trees around */
-  const rnd = (() => { let s = 11; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
-  for (let i = 0; i < (FAST ? 2 : 8); i++) { const t = tree.clone(); t.visible = true; t.scale.setScalar(0.8 + rnd() * 0.4); t.position.set(-16 + rnd() * 32, 0, -8 - rnd() * 6); if (Math.abs(t.position.x) < 3) t.position.x += 6; scene.add(t); }
 
   /* ---------------- the see-saw (built when a game asks) ---------------- */
   let saw = null;
@@ -135,34 +136,42 @@ export function mount(host, opt) {
       const out = cx < 0 || cx > Wd || cy < 0 || cy > Hh; d.el.style.display = out ? 'none' : ''; d.el.style.width = d.el.style.height = size + 'px'; d.el.style.left = (cx - size / 2) + 'px'; d.el.style.top = (cy - size / 2) + 'px'; });
   }
 
-  /* ---------------- sparkles when he is right ---------------- */
-  const bits = [], PET = ['#FF7FA8', '#FFD23D', '#FFFFFF', '#B98CFF', '#7FD67A', '#7FC8FF'];
-  function sparkle(p) { if (FAST) return; const g = new THREE.SphereGeometry(0.07, 8, 6); for (let i = 0; i < 24; i++) { const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: PET[i % 6] })); m.scale.set(1, .4, 1); m.position.copy(p).setY(1.2);
-    m.userData.v = new THREE.Vector3((Math.random() - .5) * .09, .08 + Math.random() * .06, (Math.random() - .5) * .09); m.userData.t = 0; scene.add(m); bits.push(m); } }
+  /* when he is right, that blanket shines for a moment (K clarity 10: no flying bits) */
+  function sparkle(p) { const sd = sides.find(x => x.g.position.distanceTo(p) < 0.01 && x.g.visible); if (!sd) return; sd.glowRing.visible = true; setTimeout(() => { sd.glowRing.visible = false; }, T(900)); }
 
   /* ---------------- camera ---------------- */
-  let Wd = 1, Hh = 1; const DIR = new THREE.Vector3(0, 0.46, 0.89).normalize(), V = 34;   /* low enough that the painted orchard shows behind */ let dist = 20, center = new THREE.Vector3(0, 0.6, 0);
+  let Wd = 1, Hh = 1; const DIR = new THREE.Vector3(0, 0.66, 0.75).normalize();   /* looking down enough that the back row of apples never hides behind the front row */
+  let dist = 60; const center = new THREE.Vector3(0, 0.6, 0);
   function band() { const b = typeof opt.band === 'function' ? opt.band() : opt.band; return b || [0, Hh]; }
   function fit() {
     Wd = host.clientWidth || innerWidth; Hh = host.clientHeight || innerHeight; renderer.setSize(Wd, Hh, false);
-    const wasNarrow = narrow; narrow = opt.stack || Wd < Hh * 0.95 || Wd < 700; if (wasNarrow !== narrow || !fit.done) layout(); fit.done = true;
-    const span = saw ? (isPhone() ? 4.9 : 9.4) : isPhone() && narrow ? W + 2.3 : narrow ? W + 2.9 : 2 * W + 3.4, needH = saw ? 4.2 : isPhone() && narrow ? (opt.tree ? 8.4 : 6.6) : narrow ? (opt.tree ? 7.4 : 5.6) : 5.2;   /* no tree: the camera comes closer, so the blankets and apples fill the screen */
-    const [b0, b1] = band(), bc = (b0 + b1) / 2, bh = Math.max(120, b1 - b0), fullH = Hh + 2 * Math.abs(Hh / 2 - bc);
-    const tn = Math.tan(THREE.MathUtils.degToRad(V / 2)); dist = Math.max(span * fullH / (2 * Wd * tn), needH * fullH / (2 * tn * bh));
-    camera.aspect = Wd / fullH; camera.fov = V; camera.setViewOffset(Wd, fullH, 0, fullH / 2 - bc, Wd, Hh); camera.updateProjectionMatrix();
-    scene.fog.near = dist + 8; scene.fog.far = dist + 60;
-    center.set(0, saw ? 1.0 : 0.6, saw ? 0.3 : 0); const phone = Wd < Hh * 0.95 || Wd < 700;   /* the apple tree: behind on a phone, beside the blankets on a wide screen */
-    if (!narrow) tree.position.set(0, 0, -2.6); else if (phone) tree.position.set(0.9, 0, -5.4); else tree.position.set(W / 2 + 2.3, 0, -0.9);
-    tree.scale.setScalar(narrow ? 0.8 : 1);
-    if (saw) saw.g.position.set(0, 0, narrow ? 0.3 : 0.3);
+    const wasNarrow = narrow; narrow = opt.stack || Wd < Hh * 0.95 || Wd < 700; layout(wasNarrow !== narrow || !fit.done); fit.done = true;
+    if (saw) saw.g.position.set(0, 0, 0.3);
+    const [b0, b1] = band(), P = saw ? sawPoints() : keyPoints(); if (!P.length) return;
+    /* the picnic (or the see-saw) just fits the free band, as big as it can be, in the middle of it */
+    cam(); const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; P.forEach(p => { const d = p.clone().sub(camera.position), x = d.dot(right), y = d.dot(up); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); });
+    const m = Math.max(10, Wd * 0.015) + (saw ? 16 : 0), bh = Math.max(120, b1 - b0 - 2 * m), u = Math.max((x1 - x0) / (Wd - 2 * m), (y1 - y0) / bh);
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, bc = (b0 + b1) / 2;
+    camera.left = cx - Wd / 2 * u; camera.right = cx + Wd / 2 * u; camera.top = cy + bc * u; camera.bottom = camera.top - Hh * u; camera.updateProjectionMatrix();
   }
+  /* every corner of both blankets and both boys (head to mat) */
+  function keyPoints() { const P = [], q = new THREE.Vector3();
+    sides.forEach(s => { if (!s.g.visible) return; s.g.updateMatrixWorld(true);
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => P.push(s.g.localToWorld(new THREE.Vector3(a * (W / 2 + 0.55), 0, b * (D / 2 + 0.55)))));
+      s.kh.getWorldPosition(q); const k = s.kh.scale.y; P.push(q.clone().add(new THREE.Vector3(0, (KH + 0.1) * k, 0)), q.clone().add(new THREE.Vector3(-0.65 * k, 0, 0.6 * k)), q.clone().add(new THREE.Vector3(0.65 * k, 0, 0.6 * k))); });
+    return P; }
+  /* the see-saw at either tilt, with apples piled on its trays */
+  function sawPoints() { saw.g.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(saw.g), P = [];
+    for (const x of [b.min.x, b.max.x]) for (const y of [0, b.max.y + 0.9]) for (const z of [b.min.z, b.max.z]) P.push(new THREE.Vector3(x, y, z)); return P; }
   function cam() { camera.position.copy(center).addScaledVector(DIR, dist); camera.lookAt(center); camera.updateMatrixWorld(); }
   let last = performance.now(), alive = true;
   function frame() {
     if (!alive) return; requestAnimationFrame(frame); const now = performance.now(), dt = Math.min(50, now - last); last = now; const tt = now / 1000;
     sides.forEach(s => { if (s.glowRing.visible) s.glowRing.material.opacity = 0.55 + Math.sin(tt * 6) * 0.3; });
     if (saw) { const want = Math.max(-1, Math.min(1, (saw.n[1] - saw.n[0]) / 3)) * 0.22; saw.tilt += (want - saw.tilt) * Math.min(1, dt / (FAST ? 16 : 260)); saw.beam.rotation.z = -saw.tilt; }
-    for (let i = bits.length - 1; i >= 0; i--) { const b = bits[i]; b.userData.t += dt; b.userData.v.y -= 0.0022 * dt / 16; b.position.addScaledVector(b.userData.v, dt / 16); if (b.userData.t > 1600 || b.position.y < 0.05) { scene.remove(b); bits.splice(i, 1); } }
+    sides.forEach(s => { if (s.pick.visible) s.pick.material.opacity = 0.6 + Math.sin(tt * 4) * 0.35; });
+    if (now - (frame.t || 0) > 250) { frame.t = now; const b = band(); if (!frame.b || Math.abs(b[0] - frame.b[0]) > 4 || Math.abs(b[1] - frame.b[1]) > 4) { frame.b = b; if (frame.t0) fit(); frame.t0 = 1; } }   /* the panel grew or shrank: fit again */
     cam(); renderer.render(scene, camera); place();
   }
 
@@ -171,21 +180,25 @@ export function mount(host, opt) {
     /* put n apples on a side's blanket ('row' or 'scatter'); each gets a tap spot "a<side>-<j>" */
     setApples(i, n, how) {
       const s = sides[i]; s.apples.forEach((a, j) => { s.g.remove(a); unspot('a' + i + '-' + j); }); s.apples = []; s.slots = slots(n, how || 'row');
-      for (let j = 0; j < n; j++) { const a = apple(); a.position.copy(s.slots[j]); s.g.add(a); s.apples.push(a); spot('a' + i + '-' + j, a, { cls: 'apple', r: 0.34, y: 0.3 }); }
+      for (let j = 0; j < n; j++) { const a = apple(); a.position.copy(s.slots[j]); a.visible = !s.cloth.visible; s.g.add(a); s.apples.push(a); spot('a' + i + '-' + j, a, { cls: 'apple', r: 0.34, y: 0.3 }); }
     },
     count(i) { return sides[i].apples.length; },
+    /* a cloth hides a side's apples (they are there, he cannot see how many), or comes off */
+    cover(i, on) { const s = sides[i]; s.cloth.visible = on; s.apples.forEach(a => { a.visible = !on; }); },
+    /* "tap a blanket": both blankets shine white while he chooses */
+    choose(on) { sides.forEach(s => { s.pick.visible = on; }); },
     /* the "spread out" trick: a few apples spread wide across the blanket, or many squeezed close together */
-    spread(i, wide) { const s = sides[i], n = s.apples.length, gap = wide ? Math.min(1.25, (W - 0.5) / Math.max(1, n - 1)) : 0.62;   /* close together, but every apple stands apart and can be counted (K-CLARITY-RULES 8) */
+    spread(i, wide) { const s = sides[i], n = s.apples.length, gap = wide ? Math.min(1.25, (W - 0.5) / Math.max(1, n - 1)) : 0.66;   /* close together, but every apple stands apart and can be counted (K-CLARITY-RULES 8) */
       s.slots = s.apples.map((a, j) => new THREE.Vector3(-((n - 1) * gap) / 2 + j * gap, 0.05, 0)); s.apples.forEach((a, j) => a.position.copy(s.slots[j])); },
-    /* an apple drops from the tree onto a side (one more) */
+    /* one more: an apple drops gently from above onto its place on a side's blanket */
     async drop(i) {
-      const s = sides[i], a = apple(); scene.add(a); const from = new THREE.Vector3(); tree.getWorldPosition(from); from.y = 2.8; from.z += 0.9;
+      const s = sides[i], a = apple(); scene.add(a);
       s.slots = slots(s.apples.length + 1, s.how || 'row'); s.apples.forEach((p, j) => p.position.copy(s.slots[j]));
-      const to = s.slots[s.apples.length].clone(); s.g.localToWorld(to); NK.sound.pop();
-      await tween(520, e => { a.position.lerpVectors(from, to, e); a.position.y += Math.sin(Math.PI * e) * 1.2; a.rotation.x = e * 4; });
+      const to = s.slots[s.apples.length].clone(); s.g.localToWorld(to); const from = to.clone(); from.y += 3.2; NK.sound.pop();
+      await tween(460, e => { a.position.lerpVectors(from, to, e); });
       scene.remove(a); a.position.copy(s.slots[s.apples.length]); a.rotation.x = 0; s.g.add(a); const j = s.apples.length; s.apples.push(a); spot('a' + i + '-' + j, a, { cls: 'apple', r: 0.34, y: 0.3 });
     },
-    /* the last apple rolls back to the tree's basket (one less) */
+    /* one less: the last apple lifts away */
     async take(i) {
       const s = sides[i]; if (!s.apples.length) return; const j = s.apples.length - 1, a = s.apples.pop(); unspot('a' + i + '-' + j); NK.sound.back();
       const p0 = a.position.clone(); await tween(380, e => { a.position.set(p0.x, p0.y + e * 1.6, p0.z - e * 1.5); a.scale.setScalar(1 - e); }); s.g.remove(a);
@@ -196,7 +209,10 @@ export function mount(host, opt) {
       /* the partners line up: column k, at the edges that face each other (one behind the other), so the pairs make a line */
       if (narrow) { const k = api.npairs = (api.npairs || 0) + 1, maxp = Math.min(api.count(0), api.count(1)), gap = Math.min(0.78, (W - 0.7) / Math.max(1, maxp)), x = -((maxp - 1) * gap) / 2 + (k - 1) * gap;
         const ta = new THREE.Vector3(x, 0.05, -D / 2 + 0.4), tb = new THREE.Vector3(x, 0.05, D / 2 - 0.4), fa = a.position.clone(), fb = b.position.clone();
-        [[0, ta], [1, tb]].forEach(([i, t]) => sides[i].apples.forEach(o => { if (!o.userData.paired && Math.hypot(o.position.x - t.x, o.position.z - t.z) < 0.62) o.position.z += (i ? -0.7 : 0.7); }));
+        /* the apples not paired yet wait in their own row, away from the line of partners, so a left-over apple never sits on a paired one (round 3 review) */
+        [0, 1].forEach(i => { const left = sides[i].apples.filter(o => !o.userData.paired), per = Math.max(1, Math.floor((W - 0.7) / 0.72) + 1);   /* one apple wide apart; a second row if they do not fit */
+          left.forEach((o, q) => { const r = Math.floor(q / per), c = q % per, inRow = Math.min(per, left.length - r * per);
+            o.position.set(-((inRow - 1) * 0.72) / 2 + c * 0.72, 0.05, (i ? -1 : 1) * (0.2 + r * 0.6)); }); });
         await tween(300, e => { a.position.lerpVectors(fa, ta, e); b.position.lerpVectors(fb, tb, e); }); }
       const pa = new THREE.Vector3(), pb = new THREE.Vector3(); a.getWorldPosition(pa); b.getWorldPosition(pb);
       const rib = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1, 8), new THREE.MeshBasicMaterial({ color: '#FFC93D', toneMapped: false }));
@@ -210,14 +226,13 @@ export function mount(host, opt) {
     glowSide(i, on) { if (i == null) sides.forEach(s => { s.glowRing.visible = false; }); else sides[i].glowRing.visible = on; },
     bump(obj) { const y0 = obj.position.y; return tween(300, (e, t) => { obj.position.y = y0 + Math.sin(Math.PI * t) * 0.35; }); },
     sideSpot(i) { return spot('side' + i, sides[i].g, { cls: 'side', r: W / 2 - 0.3, y: 0.2, min: 64 }); },
-    treeSpot() { return spot('tree', tree, { cls: 'tree', r: 1.1, y: 2.3, min: 90 }); },
     /* see-saw apples */
     setSaw(nl, nr) { const S = seesaw(); S.g.scale.setScalar(narrow ? 0.9 : 1); sides.forEach(s => { s.g.visible = false; }); S.n = [nl, nr];
       S.trays.forEach((tr, k) => { while (tr.children.length > 1) tr.remove(tr.children[1]); const ps = sawSlots(S.n[k]); ps.forEach(p => { const a = apple(); a.scale.setScalar(saw && saw.cols === 3 ? 0.68 : 0.75); a.position.copy(p); tr.add(a); }); }); },
     async sawAdd(k, d) { const S = seesaw(); const n = S.n[k] + d; if (n < 0 || n > 10) return false; S.n[k] = n; const tr = S.trays[k];
       while (tr.children.length > 1) tr.remove(tr.children[1]); sawSlots(n).forEach(p => { const a = apple(); a.scale.setScalar(saw && saw.cols === 3 ? 0.68 : 0.75); a.position.copy(p); tr.add(a); }); NK.sound[d > 0 ? 'pop' : 'back'](); return true; },
     sawSpot(k) { const S = seesaw(); return spot('saw' + k, S.trays[k], { cls: 'tray', r: 1.0, y: 0.3, min: 72 }); },
-    hideSaw() { if (saw) { scene.remove(saw.g); saw = null; fit(); } unspot('saw0'); unspot('saw1'); sides.forEach(s => { s.g.visible = true; }); },
+    hideSaw() { sides.forEach(s => { s.g.visible = true; }); if (saw) { scene.remove(saw.g); saw = null; fit(); } unspot('saw0'); unspot('saw1'); },
     fit, destroy() { alive = false; renderer.dispose(); }
   };
   /* for the clarity test (v2/tests/k-clarity-numbers.js): measure what a boy sees */
