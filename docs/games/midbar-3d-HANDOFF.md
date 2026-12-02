@@ -35,3 +35,10 @@ Start a new Claude Code session on this repository, branch `claude/relaxed-curie
 - One builder at a time on the game files; look at a few key screenshots, not every one.
 - No hourly check-ins; check when a builder reports.
 - Update this file at the end of every round.
+
+## HoS 2026-12-02 (evening): "too fast ... not so obvious what should be happening ... speed up or slow down"
+- Speed button (🐢 Slow 6.5 / 🚶 Medium 9.5 / 🐇 Fast 13.5, the old speed) in the tools, on every screen and during a run; saved as `sp` (learn.js load). K-3 start Slow, others Medium. Doors come a little closer at slower speeds (gap x 0.6 + 0.4 x speed/13.5), so there is no long empty run.
+- After a miss he runs at 60% until he gets one right ("Let's slow down a little").
+- The rebbe's sound plays again just before the doors (play.js `close` hook), and the Find card has a 🔊 "Hear it again" button.
+- ⬅️ ➡️ buttons on the run screen; a "How to play" card (move, listen, run through the door) before his first 3 runs (`hp`).
+- Not yet: the HoS's own retest; the glitches he saw were not named, so ask which ones if they are still there.

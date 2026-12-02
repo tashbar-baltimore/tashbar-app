@@ -43,9 +43,14 @@ export const T = {
   badges: 'Your badges', badgeNew: 'New badge: {b}!',
   camelBtn: '🐪 Camel & trail', camel: 'Dress your camel. Pick your trail of light.', trailH: 'Trail of light', glowH: 'Camel glow', blanketH: 'Saddle blanket',
   camp: 'Your camp! Spend your light to build it.', campBtn: '⛺ My camp', campCan: 'You have light to build your camp!',
+  howH: 'How to play', how1: 'Move left or right to a door.', how2: 'Listen to the sound.', how3: 'Run through the door that says it!',
+  speed: 'Speed', slower: 'Slower, nice and easy.', helpSlow: 'Let’s slow down a little.',
   soon: 'Coming soon', locked: 'Opens at two stars', freedSound: 'You freed', record: 'New record!', notYet: 'Meet them all for your first star.',
 };
 const WORDS = K.WORDS || {};
+/* his speed (HoS 2026-12-02: "too fast for a kid ... the ability for a kid to speed up or to slow down"): he picks it with the speed button; young boys start slow */
+const SPEEDS = [null, { icon: '🐢', name: 'Slow', v: 6.5 }, { icon: '🚶', name: 'Medium', v: 9.5 }, { icon: '🐇', name: 'Fast', v: 13.5 }];
+const spd = () => SPEEDS[S.p.sp] || SPEEDS[K.young && K.young(S.grade) ? 1 : 2];
 const RUNNERS = ['yehuda', 'ari', 'mendel', 'tzvi'], NAMES = { yehuda: 'Yehuda', ari: 'Ari', mendel: 'Mendel', tzvi: 'Tzvi' };
 
 /* ---------------- talking to the app ---------------- */
@@ -84,7 +89,7 @@ const starTxt = (n) => (n >= 3 ? '⭐⭐⭐' : n === 2 ? '⭐⭐' : n === 1 ? '�
 const worldOf = (lid) => { const l = D.level(lid); return l ? l.world : 'W1'; };
 const worldObj = (wid) => D.worlds.filter((w) => w.id === wid)[0];
 const playable = (lid) => S.test || !!D.clipsReady[worldOf(lid)];
-function toolsHtml(run) { return '<div id="tools">' + K.tool(S.sound ? '🔊' : '🔇', S.sound ? 'Sound off' : 'Sound on', 'data-m3="snd"') + '</div>'; }
+function toolsHtml(run) { const sp = spd(); return '<div id="tools">' + K.tool(sp.icon, T.speed + ': ' + sp.name, 'data-m3="spd"') + K.tool(S.sound ? '🔊' : '🔇', S.sound ? 'Sound off' : 'Sound on', 'data-m3="snd"') + '</div>'; }
 function toolsDraw() { const t = document.getElementById('tools'); if (t) t.outerHTML = toolsHtml(); }
 function friends() { const me = S.p.r0 || S.rn || 'ari'; return RUNNERS.filter((id) => id !== me); }
 const wDone = (wid) => (S.p.wc || '').indexOf(wid) >= 0;
@@ -183,9 +188,10 @@ async function runScene(o) {
   const focus = S.focus && !o.place, stormOn = !focus && !o.place && !o.fix;
   RC = { o, src: o.place || o.run, lid, wid, n: 0, total: o.run ? o.run.plan.queue.length : 14, pts: 0, combo: 0, best: 0, phase: '', learned: [], missed: [], seals: 0, okN: 0, esc: null, escDone: false, chestDue: false, ended: false,
     place: !!o.place, fix: !!o.fix, daily: !!o.daily, focus, stormOn, badges0, boss: !!(lv && lv.boss), seenKind: {}, cur: null, lastLane: -1, quick: 0 };
-  begin({ focus, reduce: S.reduce, hooks: HOOKS, base: o.fix ? 9 : 13.5 }); R.paused = true; R.storm = stormOn ? 0.12 : 0;
+  begin({ focus, reduce: S.reduce, hooks: HOOKS, base: o.fix ? Math.min(6.5, spd().v) : spd().v }); R.paused = true; R.storm = stormOn ? 0.12 : 0;
   AU.play(wid, focus); AU.gold = false;
-  const go = () => { R.paused = false; screen(hudHtml(), 'run'); hud(); const m = mission(); if (m) { banner(m); say(m); } nextGate(52); };
+  const go0 = () => { R.paused = false; screen(hudHtml(), 'run'); hud(); const m = mission(); if (m) { banner(m); say(m); } nextGate(52); };
+  const go = () => howPlay(go0);
   if (o.run && o.run.plan.meet.length) { RC.learned = o.fix ? [] : o.run.plan.meet.slice(); meet(o.run.plan.meet, go); } else go();
 }
 /* THE BIG MOMENT of a level: each world its own, rotating with the storm escape (design doc section 4) */
@@ -218,7 +224,7 @@ function nextGate(gap) {
   if (ph !== RC.phase) { RC.phase = ph; hud(); if (ph === T.gold || ph === T.boss) { const r = rescueOf(RC.wid); banner(ph === T.boss ? (r.who ? 'Free ' + r.name + '!' : T.boss) : ph, 1); AU.goldRush(); AU.gold = true; R.gold = 0.6; RC.pend = x; return nextGate(70); } }
   if (!RC.escDone && !RC.esc && ((RC.stormOn && ph === 'Run' && RC.total >= 8 && RC.n >= Math.floor(RC.total * 0.45) && !RC.daily) || (TEST.moment && RC.n >= 1 && !RC.place))) return momentStart(x);   /* THE BIG MOMENT */
   if (RC.n === 1 && RC.stormOn && !S.p.st1) { S.p.st1 = 1; tip(T.storm1); say(T.storm1); }
-  RC.cur = G; const parts = G.parts || [{ choices: G.choices }], z0 = P.z - (gap || (RC.esc ? GAPS[RC.esc.kind] || 34 : 62)), gold = G.phase === 'gold' || G.phase === 'boss', boss = G.phase === 'boss';
+  RC.cur = G; const parts = G.parts || [{ choices: G.choices }], z0 = P.z - (gap || (RC.esc ? GAPS[RC.esc.kind] || 34 : 62)) * (RC.esc ? 1 : 0.6 + 0.4 * Math.min(1, R.base / 13.5)),   /* slower speeds: doors a little closer, so he never runs long with nothing to do */ gold = G.phase === 'gold' || G.phase === 'boss', boss = G.phase === 'boss';
   const great = boss && +RC.wid.slice(1) <= 3 ? +RC.wid.slice(1) : 0;
   const shuffle = !RC.esc && !RC.place && !RC.focus && !RC.fix && !G.glow && G.step >= 3 && !G.parts && G.choices.length === 3 && rnd() < 0.4;
   G.walls = parts.map((pt, k) => { const w = makeWall({ z: z0 - k * (RC.esc && RC.esc.kind === 'leap' ? 34 : 26), choices: pt.choices.map((c) => ({ id: c.id, he: c.he, label: c.label, right: c.right })), prompt: k === 0 ? promptOf(G) : { text: 'Piece ' + (k + 1) }, glow: G.glow, gold, boss, great: k === 0 && !(RC.esc && STYLE[RC.esc.kind]) ? great : 0, shuffle,
@@ -237,6 +243,7 @@ function nextGate(gap) {
 const LOG = [];   /* what happened, for the tests */
 const HOOKS = {
   near(w) { if (w.part === 0) findShow(w.G); },
+  close(w) { const G = w.G; if (w.part === 0 && G && !G.answered && G.prompt && G.prompt.clip) AU.clip(G.prompt.clip); },
   wait() { const d = document.createElement('div'); d.id = 'go'; d.innerHTML = K.main('Go', 'data-m3="go"'); if (!document.getElementById('go')) UI.appendChild(d); tip(T.focusGo); },
   go() { const g = document.getElementById('go'); if (g) g.remove(); },
   right(w, d) { const G = w.G; if (!RC) return; G.built = (G.built || '') + (G.parts ? (G.built && D.items[G.item].kind === 'order' ? ' ' : '') + String(d.c.he || '').replace('◌', '') : '');
@@ -258,6 +265,7 @@ const HOOKS = {
 };
 /* record the answer ONCE per gate, then everything that follows from it */
 function answer(G, ok, helped, pick, w) {
+  if (ok) R.help = 1; else if (R.help === 1 && !RC.esc) { R.help = 0.6; pop('🐢 ' + T.helpSlow); }   /* a miss: slower until he gets one right (HoS 2026-12-02) */
   G.answered = true; LOG.push({ k: 'answer', item: G.item, ok, helped: !!helped, n: RC.n }); const res = RC.src.answer(G, ok, Date.now(), !!helped && !RC.place, pick);
   if (res && res.ev && !RC.place) ev(G, res.ev); else if (RC.place && !helped) ev(G, { id: G.item, ok, first: ok });
   RC.n++; if (ok) RC.okN++;
@@ -335,13 +343,17 @@ function endRun() {
 }
 
 /* ---------------- the run's screen: HUD, the sign's words, tips, pops, the How-to card ---------------- */
-function hudHtml() { return '<div id="hud"></div><div id="find" hidden></div><div id="tip" hidden></div><div id="praise"></div>' + toolsHtml(true); }
+function hudHtml() { return '<div id="hud"></div><div id="find" hidden></div><div id="tip" hidden></div><div id="praise"></div><div id="steer">' + K.tool('⬅️', 'Move left', 'data-m3="left"') + K.tool('➡️', 'Move right', 'data-m3="right"') + '</div>' + toolsHtml(true); }
+/* How to play: the first runs, before the first door (HoS 2026-12-02: "not so obvious what should be happening") */
+function howPlay(done) { if ((S.p.hp || 0) >= 3 || RC.place && S.howSeen) return done(); S.howSeen = true; S.p.hp = (S.p.hp || 0) + 1; save(); R.paused = true; S.howGo = done;
+  screen('<div class="m3-scr m3-veil"><div class="m3-card">' + K.pill('now', T.howH) + '<p class="m3-line m3-how">⬅️ ➡️ ' + E(T.how1) + '</p><p class="m3-line m3-how">👂 ' + E(T.how2) + '</p><p class="m3-line m3-how">🚪 ' + E(T.how3) + '</p><div class="m3-row">' + K.main(WORDS.start || 'Start', 'data-m3="howgo"') + '</div></div>' + toolsHtml() + '</div>', 'how');
+  [T.how1, T.how2, T.how3].forEach(say); }
 function hud() { const h = document.getElementById('hud'); if (!h || !RC) return; const lv = D.level(RC.lid), sk = Math.round(R.storm * 5), cm = RC.combo % 4;
   h.innerHTML = '<div class="m3-hl">' + K.pill('subj', RC.place ? 'Finding your spot' : RC.daily ? '🔥 ' + T.daily : RC.fix ? '🛠️ ' + T.fix : lv.title) + (RC.phase && RC.phase !== 'Run' && !RC.daily ? K.pill('now', RC.phase) : '') + (RC.phase === T.boss ? K.pill('prog', 'Seals ' + RC.seals + ' of 7') : '') +
     (R.ride ? K.pill('now', '🐪 Riding!') : !RC.focus && !RC.fix && !RC.place ? '<span class="tlk-pill tlk-prog" aria-label="Camel: ' + cm + ' of 4">🐪 ' + '●'.repeat(cm) + '<span style="opacity:.35">' + '●'.repeat(4 - cm) + '</span></span>' : '') + '</div>' +
     '<div class="m3-hr">' + (RC.stormOn && RC.n > 0 ? '<span class="tlk-pill tlk-prog" aria-label="The storm: ' + sk + ' of 5">🌪️ ' + '●'.repeat(sk) + '<span style="opacity:.35">' + '●'.repeat(5 - sk) + '</span></span>' : '') +
     (RC.place ? '' : RC.n >= RC.total ? K.pill('now', 'Bonus gate ' + (RC.n - RC.total + 1)) : K.pill('prog', (RC.n + 1) + ' of ' + Math.max(1, RC.total))) + '<span id="m3-light" class="tlk-pill tlk-rank">✨ ' + RC.pts + '</span></div>'; }
-function findShow(G) { const f = document.getElementById('find'); if (!f) return; const p = promptOf(G); f.innerHTML = '<small>' + E(G.kind === 'mean' ? 'What does it mean?' : G.kind === 'rule' ? 'Which group?' : G.kind === 'name' ? 'What does it say?' : G.kind === 'build' ? 'Build it' : 'Find the door') + '</small>' + (p.he ? '<b class="he" dir="rtl">' + E(p.he) + '</b>' : '<b>' + E(p.text) + '</b>'); f.hidden = false; }
+function findShow(G) { const f = document.getElementById('find'); if (!f) return; const p = promptOf(G); f.innerHTML = '<small>' + E(G.kind === 'mean' ? 'What does it mean?' : G.kind === 'rule' ? 'Which group?' : G.kind === 'name' ? 'What does it say?' : G.kind === 'build' ? 'Build it' : 'Find the door') + '</small>' + (p.he ? '<b class="he" dir="rtl">' + E(p.he) + '</b>' : p.text === '🔊' ? '' : '<b>' + E(p.text) + '</b>') + (G.prompt && G.prompt.clip && AU.BUF[G.prompt.clip] ? K.tool('🔊', 'Hear it again', 'data-m3="hearit" data-clip="' + G.prompt.clip + '"') : ''); f.hidden = false; }   /* the sound: a button he taps to hear it again (HoS 2026-12-02) */
 function findHide() { const f = document.getElementById('find'); if (f) f.hidden = true; }
 function tip(t) { const el = document.getElementById('tip'); if (!el) return; if (!t) { el.hidden = true; return; } el.textContent = t; el.hidden = false; }
 function pop(t) { const el = document.createElement('div'); el.className = 'm3-pop'; el.textContent = t; el.style.marginBottom = (UI.querySelectorAll('.m3-pop').length * 48) + 'px'; UI.appendChild(el); setTimeout(() => el.remove(), 1500); }
@@ -382,6 +394,9 @@ UI.addEventListener('click', (e) => { const b = e.target.closest && e.target.clo
   if (a === 'hearit') { AU.clip(b.getAttribute('data-clip')); return; }
   if (a === 'howto') { const d = document.getElementById('howto'); if (d) d.remove(); R.paused = false; return; }
   if (a === 'go') { steer(0); return; }
+  if (a === 'left' || a === 'right') { b.blur(); if (S.screen === 'run' && !R.paused) steer(a === 'left' ? -1 : 1); return; }
+  if (a === 'howgo') { const g = S.howGo; S.howGo = null; if (g) g(); return; }
+  if (a === 'spd') { S.p.sp = (SPEEDS.indexOf(spd()) % 3) + 1; save(); const sp = spd(); if (RC && !RC.fix) R.base = sp.v; pop(sp.icon + ' ' + sp.name); say(sp.name); toolsDraw(); return; }
   if (a === 'camp') { VQ.clear(); return openCamp(); }
   if (a === 'scroll') { VQ.clear(); return scrollScreen(); }
   if (a === 'camel') return camelCard();

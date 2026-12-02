@@ -11,7 +11,7 @@ import { AU } from './audio.js';
 export const DW = 2.15, DH = 3.2, WH = 4.7, WT = 1.5, BOY_H = 1.75;
 export const HEB = "'MD3Heb','Frank Ruhl Libre','Noto Serif Hebrew',serif", LAT = "'Trebuchet MS','Segoe UI',system-ui,Arial,sans-serif";
 export const P = { x: 0, z: 0, y: 0, vy: 0, lane: 1, speed: 0, lean: 0, fall: 0, fallWall: null, knock: 0, land: 0, takeoff: 0, air: false, lock: -1, stumble: 0, dist: 0, step: 0 };
-export const R = { on: false, walls: [], orbs: [], rocks: [], chests: [], storm: 0, gold: 0, shake: 0, swoop: 0, slowT: 0, timeScale: 1, ride: false, streak: 0, base: 13.5, boost: 0, paused: false, wait: false, go: false,
+export const R = { on: false, walls: [], orbs: [], rocks: [], chests: [], storm: 0, gold: 0, shake: 0, swoop: 0, slowT: 0, timeScale: 1, ride: false, streak: 0, base: 13.5, help: 1, boost: 0, paused: false, wait: false, go: false,
   focus: false, reduce: false, camp: null, ended: false, endT: 0, t: 0, camRoll: 0, dip: 0, mode: 'title', friends: [], hooks: {}, dark: 0, gustT: 0 };
 const input = { left: 0, right: 0, jump: 0 };
 export function steer(d) { if (d < 0) input.left = 1; else if (d > 0) input.right = 1; else input.jump = 1; }
@@ -190,7 +190,7 @@ function clearList(list) { list.forEach((o) => { const m = o.s || o.grp || o.g; 
 export function begin(o) {
   R.walls.forEach(dropWall); R.walls = []; clearList(R.orbs); clearList(R.rocks); clearList(R.chests); partsClear();
   Object.assign(P, { x: 0, z: 0, y: 0, vy: 0, lane: 1, speed: 0, lean: 0, fall: 0, fallWall: null, knock: 0, land: 0, takeoff: 0, air: false, lock: -1, stumble: 0, dist: 0 });
-  Object.assign(R, { on: true, storm: 0, gold: 0, shake: 0, swoop: 0, slowT: 0, timeScale: 1, ride: false, streak: 0, boost: 0, paused: false, wait: false, go: false, camp: null, ended: false, endT: 0, t: 0, dip: 0, mode: 'run', dark: 0 }, o || {});
+  Object.assign(R, { on: true, storm: 0, gold: 0, shake: 0, swoop: 0, slowT: 0, timeScale: 1, ride: false, streak: 0, boost: 0, help: 1, paused: false, wait: false, go: false, camp: null, ended: false, endT: 0, t: 0, dip: 0, mode: 'run', dark: 0 }, o || {});
   camPos.set(0, 3.5, 7.6); roomT = null; momentsReset();
 }
 export function titleMode() { momentsReset(); R.walls.forEach(dropWall); R.walls = []; clearList(R.orbs); clearList(R.rocks); clearList(R.chests); R.on = false; R.mode = 'title'; P.x = 0; P.z = 0; P.lane = 1; P.speed = 0; P.y = 0; R.ride = false; R.storm = 0; R.ended = false; camPos.set(1.6, 2.6, 6.5); }
@@ -210,7 +210,7 @@ export function update(dt) {
     /* Calm run: he walks, and stops before each wall until he presses Go */
     if (R.focus && w && !w.cleared && dist < 12 && dist > 4 && !R.go && !w.goDone) { if (!R.wait) { R.wait = true; if (H0.wait) H0.wait(); } } else if (R.wait && (!w || dist <= 4)) R.wait = false;
     if (w && R.go && dist <= 4) { w.goDone = 1; R.go = false; }
-    let want = (P.fall > 0 && !P.fallKind) || R.ended || R.wait ? 0 : (R.focus ? 6.2 : R.base + Math.min(3.5, R.streak * 0.45)) * (R.ride ? 1.25 : 1) * (1 + R.boost);
+    let want = (P.fall > 0 && !P.fallKind) || R.ended || R.wait ? 0 : (R.focus ? Math.min(6.2, R.base) : R.base + Math.min(3.5, R.streak * 0.45) * R.base / 13.5) * (R.ride ? 1.25 : 1) * (1 + R.boost) * (R.help || 1);
     P.speed = lerp(P.speed, want, 1 - Math.exp(-dt * (P.speed < want ? 1.2 : 6)));
     if (P.knock > 0) { P.z += P.knock * dt; P.knock = Math.max(0, P.knock - dt * 14); }
     if (P.fallKind) P.speed = 0;
@@ -234,6 +234,7 @@ export function update(dt) {
     /* the wall: he reaches it in a lane, and the door there decides */
     if (w) {
       if (!w.shown && dist < 56) { w.shown = true; if (H0.near) H0.near(w); }
+      if (!w.closeT && dist < Math.max(16, P.speed * 2.6) && dist > 6) { w.closeT = true; if (H0.close) H0.close(w); }   /* just before the doors: the sound again (HoS 2026-12-02) */
       if (w.spec.shuffle && !w.shuffled && dist < 26 && dist > 10) shuffleDoors(w);
       if (w.magnet && dist < 9 && P.fall <= 0) { const r = w.doors.find((d) => d.right); if (r && P.lane !== r.lane) { P.lane = r.lane; w.helped = true; } }
       const thr = w.style === 'ledges' ? 0.7 : Math.max(3.2, P.speed * 0.42), wy = w.grp.position.y;
