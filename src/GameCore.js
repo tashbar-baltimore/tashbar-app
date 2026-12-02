@@ -57,7 +57,9 @@ function gcRight_(G, lvId, d) {   /* the one right answer, or null when d is not
   var a = null; try { a = G.answer(lvId, d); } catch (e) { a = null; }
   return a == null ? null : String(a);
 }
-function gcDone_(s) { return s === 'mastered' || s === 'placed'; }
+/* a level is DONE (the next one opens) when it is built (one strong round), placed or mastered (Playtest Lead, issue #1252: "one bridge a day
+   at most ... he will stop playing"). MASTERED still needs strong rounds on two different days (HoS 2026-12-02). */
+function gcDone_(s) { return s === 'mastered' || s === 'placed' || s === 'built'; }
 function gcCur_(G, st) { for (var i = 0; i < G.levels.length; i++) { var x = st.lv[G.levels[i].id]; if (!x || !gcDone_(x.s)) return G.levels[i].id; } return ''; }
 function gcIdx_(G, id) { for (var i = 0; i < G.levels.length; i++) if (G.levels[i].id === id) return i; return -1; }
 function gcMasteredSkills_(G, st) {
@@ -154,9 +156,9 @@ function gcSave(token, sid, game, round) {
       a = a || {}; var lvId = String(a.lv || ''), right = gcRight_(G, lvId, a.d);
       if (right == null || (mode === 'boss' && chOf(lvId) !== bossCh)) { bad++; streak = 0; return; }
       var ms = Math.max(0, Math.min(600000, Math.round(Number(a.ms) || 0))), ok = String(a.g == null ? '' : a.g).trim() === right;
-      var lv = G.levels[gcIdx_(G, lvId)], s = stats[lvId] = stats[lvId] || { n: 0, ok: 0, ms: [], allFast: true };
+      var lv = G.levels[gcIdx_(G, lvId)], s = stats[lvId] = stats[lvId] || { n: 0, ok: 0, ms: [], fast: 0 };
       var helped = !!a.h; s.n++; if (ok && !helped && ms >= GC.FAST_MS) s.ms.push(ms); if (ok && !helped) s.ok++;   /* after How to do it: practice, not proof (no pay, no strong-round count) */
-      if (ok && (ms > target || ms < GC.FAST_MS)) s.allFast = false;   /* taps too fast to be real (or slower than the goal) never count toward speed, a best or placement */
+      if (ok && !helped && ms <= target && ms >= GC.FAST_MS) s.fast++;   /* right, at the goal speed, and not too fast to be real: counts toward placement */
       ev.push([new Date(), sid, String(lv.skill || '').slice(0, 40), 'game', (G.id + ' ' + lvId + ' ' + JSON.stringify(a.d)).slice(0, 120), ok ? 1 : 0, a.h ? 0 : 1, 1, a.h ? 1 : 0, Math.round(ms / 1000)]);
       /* the facts he missed come back in later rounds (kept per level, at most GC.MISS) until he gets them right */
       var xl = st.lv[lvId] = st.lv[lvId] || {}, key = JSON.stringify(a.d); xl.miss = (xl.miss || []).filter(function (m) { return JSON.stringify(m) !== key; });
@@ -171,14 +173,14 @@ function gcSave(token, sid, game, round) {
       if (streak % 10 === 0) pay('gameStreak', rid + ':s' + i, '10 right in a row');
     });
     if (bossPays && cents > 0) st.bossPaid[bossCh] = day;
-    var out = { ok: true, paid: paid, cents: 0, bad: bad, qualified: false, newBest: false, best: 0, mastered: [], placedNow: [], target: target };
+    var out = { ok: true, paid: paid, cents: 0, bad: bad, qualified: false, newBest: false, best: 0, mastered: [], built: [], placedNow: [], target: target };
     if (mode === 'place') {
-      /* placement: walk the levels in order; a level with 2+ answers, all right and at speed, is placed (he starts after it); stop at the first
-         that is not. Placed is NOT mastered: a placed level counts toward a lesson only after he wins that chapter's test. */
+      /* placement: walk the levels in order; a level with 2 answers right at speed, and at most one slow or wrong answer, is placed (he starts
+         after it); stop at the first that is not. Placed is NOT mastered: a placed level counts toward a lesson only after a second strong day. */
       for (var k = 0; k < G.levels.length; k++) {
         var id = G.levels[k].id, s0 = stats[id];
         if (!s0) break;
-        if (s0.ok >= 2 && s0.n - s0.ok <= 1 && s0.allFast) {   /* 2 right (at speed) out of at most 3 */ var x0 = st.lv[id] = st.lv[id] || {}; if (!gcDone_(x0.s)) { x0.s = 'placed'; out.placedNow.push(id); } }
+        if (s0.fast >= 2 && s0.n - s0.fast <= 1) {   /* 2 right at speed out of at most 3 (one slow or wrong answer may pass) */ var x0 = st.lv[id] = st.lv[id] || {}; if (!gcDone_(x0.s)) { x0.s = 'placed'; out.placedNow.push(id); } }
         else break;
       }
       st.placed = true;
@@ -195,17 +197,26 @@ function gcSave(token, sid, game, round) {
             out.qualified = true; x1.q = x1.q || [];
             if (x1.q.indexOf(day) < 0) x1.q.push(day);
             if (x1.q.length >= 2 && x1.s !== 'mastered') { x1.s = 'mastered'; out.mastered.push(lvId0); }
+            else if (!x1.s || x1.s === 'working') { x1.s = 'built'; out.built.push(lvId0); }   /* built: the next level opens today */
           }
         }
         if (!x1.s) x1.s = 'working';
       }
+      /* a built or placed level reviewed inside a round on another day (4+ of its facts, every one right at the goal speed) is a second strong
+         day for it: two different days master it (HoS 2026-12-02 rule kept) */
+      Object.keys(stats).forEach(function (id) {
+        if (id === lvId0) return; var x = st.lv[id], s2 = stats[id];
+        if (!x || (x.s !== 'built' && x.s !== 'placed') || s2.n < 4 || s2.fast < s2.n || gcMedian_(s2.ms) > target) return;
+        x.q = x.q || []; if (x.q.indexOf(day) < 0) x.q.push(day);
+        if (x.q.length >= 2) { x.s = 'mastered'; out.mastered.push(id); }
+      });
     } else if (bossOk) {
       var n = 0, okn = 0, all = []; Object.keys(stats).forEach(function (id) { n += stats[id].n; okn += stats[id].ok; all = all.concat(stats[id].ms); });
       out.boss = { n: n, right: okn, need: GC.MIN_Q };
       if (n >= GC.MIN_Q && okn / n >= GC.ACC && all.length && gcMedian_(all) <= target) {
         st.boss[bossCh] = st.boss[bossCh] || day; out.bossWon = bossCh; st.bossTry = st.bossTry || {};
-        /* the chapter test is one strong day for each placed level: a second strong day (another round or test, another day) masters it */
-        G.levels.forEach(function (l) { var x = st.lv[l.id]; if (l.ch === bossCh && x && x.s === 'placed') { x.q = x.q || []; if (x.q.indexOf(day) < 0) x.q.push(day); if (x.q.length >= 2) { x.s = 'mastered'; out.mastered.push(l.id); } } });
+        /* the chapter test is one strong day for each placed or built level: a second strong day (another round, review or test, another day) masters it */
+        G.levels.forEach(function (l) { var x = st.lv[l.id]; if (l.ch === bossCh && x && (x.s === 'placed' || x.s === 'built')) { x.q = x.q || []; if (x.q.indexOf(day) < 0) x.q.push(day); if (x.q.length >= 2) { x.s = 'mastered'; out.mastered.push(l.id); } } });
       }
     }
     var d = st.days[day] = st.days[day] || { r: 0, ms: 0 };

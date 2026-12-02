@@ -58,7 +58,7 @@
       '#tlg .tlg-ch{background:#f3f7fc;border-radius:16px;padding:10px 12px}#tlg .tlg-ch b{font-size:17px}',
       '#tlg .tlg-stones{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}',
       '#tlg .tlg-st{font-size:14px;padding:5px 10px;border-radius:999px;background:#dfe6ef;color:#5a6a80}',
-      '#tlg .tlg-st.mastered,#tlg .tlg-st.placed{background:#f4cf62;color:#5b4300}#tlg .tlg-st.working{background:#1d5fa8;color:#fff;box-shadow:0 0 0 3px rgba(29,95,168,.25)}',
+      '#tlg .tlg-st.mastered,#tlg .tlg-st.placed{background:#f4cf62;color:#5b4300}#tlg .tlg-st.built{background:#fbe7a8;color:#5b4300}#tlg .tlg-st.working{background:#1d5fa8;color:#fff;box-shadow:0 0 0 3px rgba(29,95,168,.25)}',
       '#tlg .tlg-hud{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;pointer-events:none}',
       '#tlg .tlg-steps{text-align:left;font-size:19px;line-height:1.45;margin:10px 0}#tlg .tlg-steps li{margin:4px 0}',
       '#tlg .tlg-ex{background:#fff7dd;border-radius:14px;padding:10px 14px;font-size:18px;margin-top:8px}',
@@ -74,7 +74,7 @@
   function ui() { var r = el(); return r && r.querySelector('.tlg-ui'); }
   function lvOf(id) { return S.view.levels.filter(function (l) { return l.id === id; })[0]; }
   function idxOf(id) { for (var i = 0; i < S.view.levels.length; i++) if (S.view.levels[i].id === id) return i; return -1; }
-  function done(l) { return l && (l.state === 'mastered' || l.state === 'placed'); }
+  function done(l) { return l && (l.state === 'mastered' || l.state === 'placed' || l.state === 'built'); }   /* built: one strong round opens the next level (issue #1252) */
   function rightOf(lv, d) { var g = GAMES[S.id]; return String(g.answer(lvOf(lv), d)); }
   /* optional hooks a game may give (docs/games/CORE-API.md): mapTop(view) -> html or {html, say} at the top of the map screen; hud(round) ->
      html (button-kit pills) on the play screen's top bar; endLines(sum) -> plain lines on the round's end card. A hook that throws is skipped. */
@@ -106,13 +106,14 @@
         (all && (!won || ls.some(function (l) { return l.state === 'placed'; })) ? '<div class="tlg-acts">' + K().quiet('Chapter test: ' + c.name, 'data-tlg="boss" data-ch="' + esc(c.id) + '"') + '</div>' : '') + '</div>';
     }).join('');
     var main = cur ? K().main('Build: ' + cur.name, 'data-tlg="play"') : '';
-    var old = v.levels.filter(function (l) { return l.state === 'placed'; })[0] || v.levels.filter(function (l) { return l.state === 'mastered'; }).sort(function (a, b) { return (b.best || 9e9) - (a.best || 9e9); })[0];   /* a placed bridge first (one more strong day masters it), else his slowest built one */
-    var oldBtn = old ? K().quiet('Practise an old bridge: ' + old.name, 'data-tlg="old" data-lv="' + esc(old.id) + '"') : '';
+    var old = v.levels.filter(function (l) { return l.state === 'built'; })[0] || v.levels.filter(function (l) { return l.state === 'placed'; })[0] || v.levels.filter(function (l) { return l.state === 'mastered'; }).sort(function (a, b) { return (b.best || 9e9) - (a.best || 9e9); })[0];   /* a placed bridge first (one more strong day masters it), else his slowest built one */
+    var oldBtn = old ? K().quiet((old.state === 'built' ? 'Make it solid: ' : 'Practise an old bridge: ') + old.name, 'data-tlg="old" data-lv="' + esc(old.id) + '"') : '';
+    var firstCh = v.levels[0] && v.levels[0].ch, again = v.placed && cur && cur.ch === firstCh && !v.levels.some(function (l) { return l.state === 'mastered'; }) ? K().quiet('Find my bridge again', 'data-tlg="replace"') : '';   /* placement again while he is still in the first chapter (issue #1252) */
     var mt = hook('mapTop', v), mtHtml = mt && typeof mt === 'object' ? mt.html || '' : mt || '', mtSay = mt && typeof mt === 'object' ? mt.say || '' : '';
     S.say = (mtSay ? mtSay + ' ' : '') + (cur ? 'Your next bridge is ' + cur.name + '.' : 'You built every bridge!');
     paint(top(g.name, moneyPill()) + '<div class="tlg-panel">' + mtHtml + (note ? '<p><b>' + esc(note) + '</b></p>' : '') +
-      (cur ? '<p>Next bridge: <b>' + esc(cur.name) + '</b>' + (cur.days ? '. Strong rounds: ' + cur.days + ' of 2 days. One more day builds it for good.' : '') + '</p>' : '<h2>Every bridge is built!</h2><p>Come back to keep them strong.</p>') +
-      '<div class="tlg-acts">' + main + K().quiet(S.push ? 'Hard mode: on' : 'Hard mode: off', 'data-tlg="push"') + oldBtn + '</div>' +
+      (cur ? '<p>Next bridge: <b>' + esc(cur.name) + '</b></p>' : '<h2>Every bridge is built!</h2><p>Come back to keep them strong.</p>') +
+      '<div class="tlg-acts">' + main + K().quiet(S.push ? 'Hard mode: on' : 'Hard mode: off', 'data-tlg="push"') + oldBtn + again + '</div>' +
       '<p style="font-size:15px;color:#617088">' + (S.push ? 'Hard mode: 30 stones and a faster goal. For when you want to push yourself.' : 'Each right answer puts down a stone. 20 stones build the bridge. Goal: ' + (v.target / 1000).toFixed(0) + ' seconds a fact.') + '</p>' +
       '<div class="tlg-map">' + chs + '</div></div>');
     world('scene', { kind: 'map', level: cur });
@@ -148,8 +149,9 @@
     v.levels.forEach(function (l, i) { if (i < ci && done(l)) { if (i >= ci - 1) prev.push(l.id); else old.push(l.id); } });
     if (!prev.length) { for (var j = ci - 1; j >= 0; j--) if (done(v.levels[j])) { prev.push(v.levels[j].id); break; } old = old.filter(function (x) { return prev.indexOf(x) < 0; }); }
     if (R.ease > 0 && prev.length) { R.ease--; return itemFrom(pick(prev)); }   /* he is struggling: a few easier facts to get his feet back */
+    var firm = v.levels.filter(function (l, i) { return i < ci && l.state === 'built'; }).map(function (l) { return l.id; });   /* built, not yet mastered: reviewed often, so a later day can make it solid */
     var left = R.need - R.stones, needCur = 12 - R.onLv;   /* the server counts a round only with 12+ answers on his level: never let that slip out of reach */
-    var r = rnd(100), id = needCur >= left || r < 70 || (!prev.length && !old.length) ? R.lv : r < 90 && prev.length ? pick(prev) : old.length ? pick(old) : (prev.length ? pick(prev) : R.lv);
+    var r = rnd(100), id = needCur >= left || r < 70 || (!prev.length && !old.length && !firm.length) ? R.lv : firm.length && r < 90 ? pick(firm) : r < 90 && prev.length ? pick(prev) : old.length ? pick(old) : (prev.length ? pick(prev) : R.lv);
     var it, tries = 0; do { it = itemFrom(id, id === R.lv && rnd(100) < 30); tries++; } while (tries < 6 && JSON.stringify([it.lv, it.d]) === R.last);
     return it;
   }
@@ -212,9 +214,9 @@
     var R = S.round; if (!R) return;
     if (R.mode === 'place') {
       var last = R.answers[R.answers.length - 1], tgt = S.view.target;
-      R.pn++; if (last.ok && last.ms <= tgt && last.ms >= 400) R.pok = (R.pok || 0) + 1; else if (last.ok) R.pslow = true;
-      var wrong = R.pn - (R.pok || 0), pass = R.pok >= 2 && !R.pslow && wrong <= 1, fail = R.pslow || wrong >= 2;   /* 2 right out of at most 3, at speed */
-      if (pass || fail || R.pn >= 3) { if (!pass || R.pi >= R.plan.length - 1 || R.answers.length >= 38) return endRound(); R.pi++; R.pn = 0; R.pok = 0; R.pslow = false; }
+      R.pn++; if (last.ok && last.ms <= tgt && last.ms >= 400 && !last.h) R.pok = (R.pok || 0) + 1;
+      var miss = R.pn - (R.pok || 0), pass = R.pok >= 2 && miss <= 1, fail = miss >= 2;   /* 2 right at speed out of at most 3: one slow or wrong answer may pass (issue #1252) */
+      if (pass || fail || R.pn >= 3) { if (!pass || R.pi >= R.plan.length - 1 || R.answers.length >= 38) return endRound(); R.pi++; R.pn = 0; R.pok = 0; }
       return nextItem();
     }
     if (R.stones >= R.need || R.answers.length >= 40) return endRound();
@@ -252,10 +254,11 @@
     var stars = [acc >= 0.9, med && med <= tgt, !R.answers.some(function (a) { return a.h; })];
     var lv = lvOf(R.lv), mastered = (res.mastered || []).length, k = K();
     var boss = R.mode === 'boss', nt = res.note || {}, goal = ((nt.target || S.view.target) / 1000).toFixed(1);
-    var head = boss ? (res.bossWon ? 'You passed the chapter test!' : 'Chapter test: not yet') : mastered ? 'Bridge built for good!' : R.stones >= R.need ? 'Bridge crossed!' : 'Good work!';
+    var built = (res.built || []).length, head = boss ? (res.bossWon ? 'You passed the chapter test!' : 'Chapter test: not yet') : mastered ? 'Bridge built for good!' : built ? 'Bridge built!' : R.stones >= R.need ? 'Bridge crossed!' : 'Good work!';
     var lines = [];
     if (boss) lines.push(res.bossWon ? 'Every bridge in this chapter is yours.' : 'You got ' + oks.length + ' of ' + R.answers.length + '. Pass with 9 out of 10 right, at ' + goal + ' seconds a fact.');
-    else if (mastered) lines.push('You mastered ' + (lv ? lv.name : 'this bridge') + '. The trail goes higher!');
+    else if (mastered) lines.push('You mastered ' + (res.mastered.indexOf(R.lv) >= 0 ? (lv ? lv.name : 'this bridge') : res.mastered.map(function (id) { return (lvOf(id) || {}).name || id; }).join(', ')) + '. It is solid for good!');
+    else if (built) lines.push('The next bridge is open! On another day, play this one again to make it solid.');
     else if (res.qualified) lines.push('A strong round! Strong rounds on this bridge: ' + ((lv && lv.days) || 1) + ' of 2 days.');
     else if (nt.n != null && nt.n < nt.need) lines.push('Good practice! Play another round on ' + (lv ? lv.name : 'this bridge') + ' to count it.');
     else if (nt.acc != null && nt.acc < 90) lines.push('You got ' + nt.acc + ' out of 100 right. Aim for 9 out of 10.');
@@ -309,6 +312,7 @@
     if (a === 'close') return close();
     if (a === 'say') return say(S.say || '');
     if (a === 'go') { sfx('tap'); return S.view.placed ? map() : startRound('place'); }
+    if (a === 'replace') { sfx('tap'); return startRound('place'); }
     if (a === 'play') { sfx('lesson'); return startRound('play'); }
     if (a === 'old') { sfx('lesson'); return startRound('play', b.getAttribute('data-lv')); }
     if (a === 'boss') { sfx('lesson'); return startRound('boss', b.getAttribute('data-ch')); }

@@ -84,7 +84,8 @@ function server() {
   const items = id => m0.levels.find(l => l.id === id).items, rightOf = (id, d) => ev('gcRight_(GC_GAMES.sky,' + JSON.stringify(id) + ',' + JSON.stringify(d) + ')');
   const ans = (id, d, ms, wrong) => ({ lv: id, d, g: wrong ? '999' : rightOf(id, d), ms });
   const place = [];
-  ['A1', 'A2', 'A3', 'A4', 'A5', 'A6'].forEach(id => { place.push(ans(id, items(id)[1], 1500), ans(id, items(id)[2], 1800)); });
+  ['A1', 'A2', 'A3', 'A4', 'A5'].forEach(id => { place.push(ans(id, items(id)[1], 1500), ans(id, items(id)[2], 1800)); });
+  place.push(ans('A6', items('A6')[1], 1500), ans('A6', items('A6')[2], 3600), ans('A6', items('A6')[3], 1600));   /* one right but slow answer may pass (issue #1252) */
   place.push(ans('S1', items('S1')[5], 1500, true), ans('S1', items('S1')[6], 1500));
   const p = res('gcSave', A.token, SID, 'sky', { id: start(), mode: 'place', answers: place });
   if (!p || !p.ok || p.cur !== 'S1' || p.placedNow.length !== 6 || p.cents !== 0 || gcCents() !== 0) f('placement must place A1-A6, move him to S1 and pay nothing (got ' + JSON.stringify(p && { cur: p.cur, placed: p.placedNow, c: p.cents, e: p.error, w: p.why }) + ')');
@@ -95,7 +96,7 @@ function server() {
   const round = (id, n, ms, mode, rid) => { const L = items(id), a = []; for (let i = 0; i < n; i++) a.push(ans(id, L[i % L.length], typeof ms === 'function' ? ms(i) : ms)); return { id: rid || start(), mode: mode || 'play', lv: id, answers: a }; };
   const R1 = round('S1', 20, 1500), r1 = res('gcSave', A.token, SID, 'sky', R1);
   if (!r1 || !r1.ok || r1.cents !== 400) f('20 right answers must pay exactly $4.00 (20 x 10c + 2 x $1), got ' + JSON.stringify(r1 && (r1.cents != null ? r1.cents : r1.error || r1.why)));
-  if (!r1 || !r1.qualified || (r1.mastered || []).length || r1.cur !== 'S1') f('one good day qualifies but does not master (got ' + JSON.stringify(r1 && { q: r1.qualified, m: r1.mastered, cur: r1.cur }) + ')');
+  if (!r1 || !r1.qualified || (r1.mastered || []).length || r1.cur !== 'S2' || !(r1.built || []).includes('S1')) f('one good day builds S1 and opens S2 today, but does not master it (got ' + JSON.stringify(r1 && { q: r1.qualified, m: r1.mastered, b: r1.built, cur: r1.cur }) + ')');
   if (r1 && r1.newBest) f('the first good round sets his best but is not a "beat your best"');
 
   /* 5. a resent or invented round pays nothing; answers longer than the real time are refused; wrong answers, too-fast taps, low levels and staff pay nothing */
@@ -118,7 +119,7 @@ function server() {
   /* 6. day 2: a faster good round on S1 masters it and pays the best (5% faster); S1 and S2 mastered with A1-A6 only placed = no lesson mastered yet */
   setDay('2026-12-04');
   const r6 = res('gcSave', A.token, SID, 'sky', round('S1', 20, 1200));
-  if (!r6 || !(r6.mastered || []).includes('S1') || r6.cur !== 'S2') f('a second good day must master S1 and move him to S2 (got ' + JSON.stringify(r6 && { m: r6.mastered, cur: r6.cur, e: r6.error, w: r6.why }) + ')');
+  if (!r6 || !(r6.mastered || []).includes('S1') || r6.cur !== 'S2') f('a second good day must master S1 (he stays on S2, not yet built) (got ' + JSON.stringify(r6 && { m: r6.mastered, cur: r6.cur, e: r6.error, w: r6.why }) + ')');
   if (!r6 || !r6.newBest || !r6.paid.some(x => x.cents === 300)) f('a round 5% faster than his best must pay $3');
   const r6b = res('gcSave', A.token, SID, 'sky', round('S1', 20, 900)); if (r6b && r6b.paid && r6b.paid.some(x => x.cents === 300)) f('the best pays once a day per level');
   setDay('2026-12-05'); res('gcSave', A.token, SID, 'sky', round('S2', 20, 1500));
@@ -148,6 +149,11 @@ function server() {
   for (let i = 0; i < 16; i++) res('gcSave', A.token, SID, 'sky', round('M1', 40, 1500));
   const day7 = ev("gcTodayCents_('" + SID + "','2026-12-07')"); if (day7 !== 2500) f('a day of games must stop at exactly $25.00 (got ' + day7 + ' cents)');
 
+  /* 8b. a built level reviewed on another day (4+ of its facts, all right at speed, inside a round on the next level) masters it; one slow review does not */
+  setDay('2026-12-09');
+  const mix = (slow) => { const a = []; for (let i = 0; i < 16; i++) a.push(ans('M2', items('M2')[i % items('M2').length], 1500)); for (let i = 0; i < 4; i++) a.push(ans('M1', items('M1')[i + 4], slow && i === 0 ? 3600 : 1500)); return { id: start(), mode: 'play', lv: 'M2', answers: a }; };
+  const mx0 = res('gcSave', A.token, SID, 'sky', mix(true)); if (!mx0 || (mx0.mastered || []).includes('M1')) f('a review with a slow answer must not master the built level (got ' + JSON.stringify(mx0 && mx0.mastered) + ')');
+  const mx1 = res('gcSave', A.token, SID, 'sky', mix(false)); if (!mx1 || !(mx1.mastered || []).includes('M1')) f('4 review facts of built M1, all right at speed on a second day, must master M1 (got ' + JSON.stringify(mx1 && { m: mx1.mastered, e: mx1.error, w: mx1.why }) + ')');
   /* 9. evidence rows under the skill, phase game */
   const evRows = bk.tabs.MS_Evidence ? bk.tabs.MS_Evidence.rows.filter(r => r[1] === SID && r[3] === 'game') : [];
   if (evRows.length < 100 || !evRows.some(r => r[2] === 'MATH.OPS.L03.03')) f('every answer must be an evidence row under its skill, phase game (got ' + evRows.length + ')');
@@ -155,7 +161,7 @@ function server() {
   /* 10. every How to do it box and every picture of why says only true things, and the steps end on the answer */
   tipsTrue().forEach(f);
 
-  if (!fails.length) oks.push('games (server): The Sky Bridges pays exactly the HoS rules, stops at $25, refuses resent, invented and too-long rounds, places without mastering, masters on two days or a chapter test, pays chapter tests once a day near his level; every tip and picture is true');
+  if (!fails.length) oks.push('games (server): The Sky Bridges pays exactly the HoS rules, stops at $25, refuses resent, invented and too-long rounds, places without mastering (one slow answer may pass), builds a level in one strong round, masters on two days (a round, a review or a chapter test), pays chapter tests once a day near his level; every tip and picture is true');
   return { fails, oks };
 }
 
@@ -205,6 +211,7 @@ async function page(pg) {
         const pl = out.saves.find(x => x.mode === 'place'); if (!pl || pl.answers.length !== 4) bad('placement must save its 4 answers (got ' + JSON.stringify(pl && pl.answers.length) + ')');
         if (!/Doubles/.test((Q('#tlg [data-tlg="play"]') || {}).textContent || '')) bad('the map must offer the next bridge, Doubles');
         if (golds() !== 1) bad('the trail map has exactly one gold button (got ' + golds() + ')');
+        if (!Q('#tlg [data-tlg="replace"].tlk-quiet')) bad('while he is still in the first chapter the map offers a quiet "Find my bridge again" (issue #1252)');
         /* 3. a round: one miss (picture of why), How to do it, then 20 stones */
         tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
         fits('#tlg .tlg-pad', 'the number pad'); fits('#tlg .tlg-card', 'the question card');
