@@ -1,6 +1,6 @@
 # New Lessons board, Round 2 (HoS 2026-11-29)
 
-Updated 2026-12-01 21:10 UTC (coordinator pass 16)
+Updated 2026-12-02 00:05 UTC (coordinator pass 17)
 
 > **Round 2 is on (HoS 2026-11-29).** Only sessions running the Round 2 master prompt (PROMPTS.md) claim rows. A session running the old Round 1 Builder prompt stops now: its prompt is retired.
 
@@ -115,8 +115,8 @@ Updated 2026-12-01 21:10 UTC (coordinator pass 16)
 | G7-READ.VOC | 7 | READ.VOC.L08 | 8 | 6 of 8 (UPGRADE) | OPEN (stale since 16:48) | https://claude.ai/code/session_01WBvMWzx3Td2o7pL3bLtjDf | 2026-12-01 15:32 | Last work 16:48 (claude/work-G7-READ.VOC-2): free to take over from that branch |
 | G7-LANG.GRAM | 7 | LANG.GRAM.L08 | 3 | 0 | DONE |  | 2026-12-01 19:12 | Unit (3 of 3) live (#1149) |
 | G7-LANG.MECH | 7 | LANG.MECH.L08 | 2 | 0 | DONE | https://claude.ai/code/session_0131oV4SPjr9emHwp9PWakdY | 2026-12-01 20:33 | 2 of 2 live (#1148) |
-| G7-LANG.SENT | 7 | LANG.SENT.L08 | 2 | 0 | TAKEN | https://claude.ai/code/session_0131oV4SPjr9emHwp9PWakdY | 2026-12-01 20:46 | Claimed |
-| G7-LANG.USE | 7 | LANG.USE.L08 | 1 | 0 | OPEN | | | |
+| G7-LANG.SENT | 7 | LANG.SENT.L08 | 2 | 0 | DONE | https://claude.ai/code/session_0131oV4SPjr9emHwp9PWakdY | 2026-12-01 22:34 | 2 of 2 live (#1159) |
+| G7-LANG.USE | 7 | LANG.USE.L08 | 1 | 0 | TAKEN | https://claude.ai/code/session_0131oV4SPjr9emHwp9PWakdY | 2026-12-01 23:34 | #1168 in tests |
 | G7-WRIT.ESSAY | 7 | WRIT.ESSAY.L08 | 5 | 2 of 5 (UPGRADE) | OPEN | | | |
 | G7-WRIT.PARA | 7 | WRIT.PARA.L08 | 11 | 10 of 11 (UPGRADE) | OPEN | | | |
 | G7-WRIT.RES | 7 | WRIT.RES.L08 | 4 | 0 | OPEN | | | |
