@@ -20,4 +20,4 @@ Rules: `docs/VISUAL-SUPPORT.md`. Unit plan: `docs/lesson-redesign/plans/G7-WRIT.
 Every example is everyday life; no question depends on a figure that needs a source. The check questions match what the lessons teach (see the unit plan).
 
 ## Pictures
-Every lesson has 3+ real library pictures (opening, review, we do / you do). Four openings that would fit even better are ordered: `docs/art-orders/QUEUE.md`, G7-WRIT.PARA-1 to -4.
+Every lesson has 3+ real library pictures (opening, review, we do / you do). Four openings that would fit even better are ordered: `docs/art-orders/G7-WRIT.PARA.md`.

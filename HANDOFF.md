@@ -10,8 +10,13 @@
 - Looked as a boy at 1366x768 and 390x844: all 11 reach mastered, 0 page errors. Fixed: 3-column tables (cut off on a phone) made 2 columns; write prompt lines read as separate lines; hook choices without a period (Done showed ".."); smoke-alarm edit fits; .12 combine without a picture so its answer row shows.
 - All 22 multiple-choice check answers appear in the lesson text (the "never taught" count does not go up).
 
+- Independent review applied (items 1-20 of the coordinator's message): commit after 3899ea4ff.
+
 ## Next
-- Independent review (the coordinator runs it), then the pull request.
+- The pull request.
 
 ## Problems
-- none yet
+- Kit level, not changed here: the check-question picture chips are generic emoji; the edit kind shows "me my" with odd spacing in .11.
+- The kit's quote mode only accepts speech-tag words (said, asked ...), so the Leib write does not use it; the lesson's skill is the voice, not the marks.
+- With a picture on every big-moment edit (master prompt 5.1), at 1366x768 the paragraph starts below the fold: he sees 1-2 lines and scrolls for the rest. A kit layout choice (a smaller read panel on edit screens) would fix it.
+- Teach-backs stay before WE DO: the flow:'explicit' shape (H T L+ T+ C) puts every learn card first, and the M68 teach rule needs it on a learn card.
