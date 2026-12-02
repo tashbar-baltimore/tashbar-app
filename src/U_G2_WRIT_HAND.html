@@ -12,16 +12,16 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
 
   /* plan: docs/lesson-redesign/plans/G2-WRIT.HAND.md. Yosef makes the class fish tank sign, neat this time. */
-  L('WRIT.HAND.L03.01', { band:'B23', pic:'📝', style:'workshop', today:'Write a neat paragraph: indent, spaces, lines, whole words',
+  L('WRIT.HAND.L03.01', { band:'B23', pic:'📝', style:'workshop', today:'I can write a neat paragraph with indent, spaces and whole words',
       why:'Neat writing lets your rebbe, your parents and you read every word.',
       bridge:'WRIT.HAND.L02.01', bridgeName:'Neat Lines',
       board:{ one:'Indent, letters on the line, one finger space, and whole words only.', activity:'Copy it neat: the rebbe writes a 3-sentence paragraph about the class trip. Boys copy it on lined paper, then check with a partner: indent? letters on the line? finger spaces? no split words?', mistakes:['No indent on the first line','No spaces, or spaces inside words','Splitting a word at the end of a line','Letters floating above the line'] },
-      hook:{ kind:'whatswrong', pic:'🐟', t:'Yosef made the fish tank sign, fast!',
+      hook:{ kind:'whatswrong', pic:'🐟', t:'Yosef made the fish tank sign too fast!',
         m:{type:'paper', rows:[['Pleasefeed', 'o u r', 'fi-'], ['sh', 'at', '^ten.']], alt:'Yosef\'s messy sign: no indent, Pleasefeed, o u r, fi- at the end of the first line; sh at on the next, and ten. floating above the line'},
-        q:'Why can the boys not read it?',
-        pay:'Yosef forgot four things. Indent, finger spaces, whole words, and the line!' },
+        q:'Why can\'t the boys read it?',
+        pay:'Yosef forgot four things: the indent, finger spaces, whole words, and the line!' },
       learn:[
-        { t:'A paragraph starts with a gap: the *indent*. Words get a *finger space*.',
+        { t:'A paragraph starts with a gap: the *indent*. Words get a *finger space* between them.',
           act:{type:'label', pic:'paper', spots:[
             {at:'indent', tell:'The first line starts in a bit.'},
             {at:'space', tell:'One finger fits between two words.'},
@@ -29,29 +29,29 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
             {at:'whole', tell:'It did not fit, so the whole word moved down.'}],
             say:'Label the four parts on this neat sign.', how:'Tap a label. Then tap its number. *Indent* is the empty start.'} },
         { t:'Some letters reach up tall. Some hang a *tail* down.',
-          act:{type:'trace', glyph:'dip', lines:true, name:'word dip', say:'Copy dip on the dots: tall d, small i, tail p.', how:'The d reaches the top line. The body of the i stops at the middle line. The p hangs below the red line.'} },
-        { t:'Now write dip in the air with your whole *arm*!',
-          m:{type:'move', t:'Write dip in the air, big. Reach up high for the d. Reach down low for the p.'} },
-        { who:{ q:'*Playground* will not fit at the end of a line. In our writing, what now?',
+          act:{type:'trace', glyph:'dip', lines:true, name:'word dip', say:'Copy "dip" on the dots: tall d, small i, tail p.', how:'The d reaches the top line. The body of the i stops at the middle line. The p hangs below the red line.'} },
+        { t:'Now write "dip" in the air with your whole *arm*!',
+          m:{type:'move', t:'Write "dip" in the air, big. Reach up high for the d. Reach down low for the p.'} },
+        { who:{ q:'*Playground* will not fit at the end of a line. What should we do?',
           o:[['Nissim','play- on this line, ground on the next'],['Shmuel','the whole word on the next line']], a:1,
           why:'In our writing, each word stays *whole*. Move it down.' } } ],
       play:[
         {type:'sort', bins:['Tall','Small','Tail'], cards:[['b',0],['a',1],['p',2],['k',0],['e',1],['g',2],['h',0],['y',2]],
-          say:'Put each letter on its shelf: tall, small or tail.', how:'Write it in the air. Up to the top line, middle line, or below?'},
+          say:'Put each letter on its shelf: tall, small or tail.', how:'Write it in the air. Does it reach up tall, stay small, or hang down?'},
         {type:'edit', t:'Please feedour fish at ten. Do nottap the glass.', hear:'Please feed our fish at ten. Do not tap the glass.',
           fix:[{at:'feedour', to:'feed our', o:['feed-our','fe edour'], why:'One finger space goes between two words.', hint:'Two words are stuck together here.'},
                {at:'nottap', to:'not tap', o:['not-tap','no ttap'], why:'Each word gets its own room.', hint:'Look for two words with no space.'}],
           say:'Fix Yosef\'s new sign. Find the two squished spots.', how:'Read it slowly. Where do two words run together?'},
         {type:'lines', t:'Yosef feeds our fish two small flakes.', cols:20, rows:3, q:'Yosef feeds our fish two small flakes.',
           say:'Copy Yosef\'s fish note onto the lines.', how:'If a word will not fit, tap New line first. Start with an indent. Leave one finger space between words.'},
-        {type:'write', what:'tip', pic:'🐟', q:'Yosef will make one more sign.',
+        {type:'write', what:'tip', pic:'🐟', q:'Yosef will make one more sign. What tip can help him?',
           keys:[{w:['indent','in a bit','finger space','finger spaces','one finger','space between','spaces between','space after','room between','no space inside','no spaces inside','no gaps inside','on the line','on the red line','whole word','words whole','word whole','tall letters reach','reach the top','tail letters','tails hang','hang below','dip below','tails below','tail below','split','float','gaps between','gaps in between','gap between','small letters go','small letters stop','small letters reach','in a word together'], neg:false, tip:'Look again: tell Yosef one rule, like finger spaces.'}],
           traps:[{w:['split'], tip:'Words stay whole. Look again: do not split a word.'},{w:['words together','squish','spaces inside','space inside','gaps inside','no finger','leave no space between words','no space between words','no spaces between words','float','letters in the middle','letter small','letter tall','tail go up','tails up','tail letters above','tails above','word below the line','words below the line','not indent','never indent','never leave finger','never leave space','not leave finger','no gaps between','no gap between'], tip:'Look again: would that make the card neat?'}],
           sentence:false,
           caps:true, min:4, max:15, bank:['Leave','Put','Move','one finger space','the whole word','on the line','indent'],
           model:'Leave a finger space between the words.',
           say:'Write Yosef one tip for a neat sign.', how:'Pick one rule. Start with a capital. End with a period.'} ],
-      done:'Indent, finger spaces, letters on the line, whole words. Your signs and notes can be *neat* now.' });
+      done:'Indent, finger spaces, letters on the line, whole words. Now your signs and notes can be *neat*!' });
 
   /* L('MATH.GEO.L03.01', { style: 'discover', band: 'B23', today: '...', why: '...', pic: '...', hook: {...}, learn: [...], play: [...], done: '...' }); */
   /* HOW('MATH.GEO.L03.01', { 'How many sides does a hexagon have?': 'Count each side once. Touch each side as you count.' }); */

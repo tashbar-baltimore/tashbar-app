@@ -9,21 +9,21 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
   function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
 
-  L('WRIT.RES.L03.01', { band: 'B23', style: 'story', today: 'Find the answer in a book: key word, page, check',
+  L('WRIT.RES.L03.01', { band: 'B23', style: 'story', today: 'I can find an answer in a book with a key word',
     hook: { kind: 'story', pic: '🍯', t: 'It is Rosh Hashanah at Zeidy\'s house. Zeidy smiles. The bees did a job for these apples!',
       m: { type: 'kpic', p: ['🍯', '🍎', '🌴'] },
-      q: 'What job? The book will tell us.', pay: 'Bees help the flowers turn into *apples*! You found it. No guessing!' },
+      q: 'What job? Let\'s look in the book.', pay: 'Bees help the flowers turn into *apples*! You found it. No guessing!' },
     learn: [
       { t: 'Zeidy finds answers in *four* steps.', m: { type: 'organizer', shape: 'chain', join: 'then', slots: ['My question', 'Key word', 'Page', 'Check: it answers!'],
           cards: ['Where do dates grow?', 'dates', 'The Dates page', 'Dates grow on tall palm trees.'] } },
-      { t: 'Skip the asking word. Find the *key word*.', act: { type: 'cloze', story: 'Ovadia asks: What is inside a pomegranate?', t: 'The key word is ___.', o: ['pomegranate', 'what', 'is'], a: 'pomegranate',
-          say: 'Pick the *key word* in Ovadia\'s question.', how: ['Skip the asking words, like what and is.', 'Which word names what Ovadia asks about?'] } },
+      { t: 'Skip the asking words. Find the *key word*.', act: { type: 'cloze', story: 'Ovadia asks: What is inside a pomegranate?', t: 'The key word is ___.', o: ['pomegranate', 'what', 'is'], a: 'pomegranate',
+          say: 'Pick the *key word* in Ovadia\'s question.', how: ['Skip asking words, like "what" and "is."', 'Which word names what Ovadia asks about?'] } },
       { t: 'The name on top of a page is its *heading*. Then check each sentence.', act: { type: 'evidence', q: 'The page heading says POMEGRANATES. Bubby asks: What color are the seeds?',
           p: ['A pomegranate is a red fruit.', 'It has a thick skin.', 'Inside are hundreds of seeds.', 'Each seed is juicy and red.'], a: 3, look: 'the color of the seeds',
-          say: 'Tap the sentence that tells the seeds\' color.', how: ['The heading, Pomegranates, names this page.', 'Find the key word, seed. Does that sentence tell a color?'] } },
+          say: 'Tap the sentence that tells the seeds\' color.', how: ['The heading "Pomegranates" names this page.', 'Find the key word "seed." Does that sentence tell a color?'] } },
       { t: '*Slide* your finger to the key word.', m: { type: 'move', t: 'Point at the page. Slide your finger down. Stop at the key word! Read that sentence.' } }],
     play: [
-      { type: 'organizer', shape: 'chain', join: 'then', slots: ['My question', 'Key word', 'Page', 'Check: it answers!'],
+      { type: 'organizer', q: 'How do apple flowers become apples? Find the answer in the book.', shape: 'chain', join: 'then', slots: ['My question', 'Key word', 'Page', 'Check: it answers!'],
         m: [{ type: 'scene', e: '🍯', t: 'Page heading: HONEY. Honey comes from bees. Bees make it from flower juice.' },
           { type: 'scene', e: '🍎', t: 'Page heading: APPLES. Bees fly to the flowers. Bees help the flowers turn into apples. Apples can be red, green or yellow.' }],
         cards: ['How do apple flowers become apples?', 'apples', 'The Apples page', 'Bees help the flowers turn into apples.'], show: [0],
@@ -34,21 +34,21 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Build Ovadia\'s path to the answer.', how: ['Start with the word that names what the question is about.', 'The answer must tell how.'] },
       { type: 'proof', mis: true, text: 'W13.SIMAN.01', q: 'Bubby holds up a date. What color is it? Levi tapped “Dates grow on tall palm trees.” It has the key word. Does it tell a color?', proof: 'A date is brown and very sweet', look: 'a color',
         say: 'Find the sentence Levi missed in the book.', how: 'Do not stop at the first key word. Read on until a sentence tells a color.' },
-      { type: 'write', q: 'What do bees do with the juice at home?', what: 'answer',
+      { type: 'write', q: 'What do bees do with the flower juice in the hive?', what: 'answer',
         m: [{ type: 'scene', e: '🍎', t: 'Page heading: APPLES. Bees fly to the flowers. Apples can be red, green or yellow.' },
           { type: 'scene', e: '🍯', t: 'Page heading: HONEY. A bee drinks sweet juice from flowers. Back home in the hive, bees fan the juice. They fan it with their wings. The juice gets thick.' }],
         keys: [{ w: ['fan', 'fans', 'flap', 'flaps', 'wings'], tip: 'What do the bees do with their wings?' }, { w: ['thick', 'thicker', 'honey'], tip: 'What happens to the juice?' }],
         min: 4, max: 16, model: 'They fan it with their wings until it is thick.',
-        say: 'Write what the bees do, from the right page.', how: ['Pick the page by its heading.', 'Tell what the wings do, then what the juice becomes.'] }],
-    done: '*Key word*, the right page, then *check*. Found it!' });
+        say: 'Find the right page. Write what the bees do.', how: ['Pick the page by its heading.', 'Tell what the wings do, then what the juice becomes.'] }],
+    done: 'Find the *key word*, open the right page, then *check*. You found it!' });
 
-  L('WRIT.RES.L03.02', { band: 'B23', style: 'workshop', today: 'Take fact notes in a few key words',
+  L('WRIT.RES.L03.02', { band: 'B23', style: 'workshop', today: 'I can take short fact notes in key words',
     hook: { kind: 'challenge', pic: '🗒️', t: 'After Kiddush Levana, Yosef wants a moon fact for class. His card is tiny!',
       m: { type: 'scene', e: '🌕 🗒️', t: 'The moon shines with light from the sun.' },
-      q: 'Can this fact fit?', pay: 'It fit! *moon: light from sun*' },
+      q: 'How can this fact fit?', pay: 'Keep only the key words. Now it fits! *moon: light from sun*' },
     learn: [
-      { t: 'A *note* keeps only the key words: moon, gray dust.', m: { type: 'tiles', w: ['The', 'moon', 'is', 'covered', 'with', 'gray', 'dust.'], hi: [1, 5, 6] } },
-      { t: 'Leave the small words out.', act: { type: 'match', pairs: [['The moon has no air to breathe.', 'moon: no air'], ['The moon is much smaller than the Earth.', 'moon: smaller than Earth'], ['Footprints on the moon last for years.', 'footprints: last for years']],
+      { t: 'A *note* keeps only the key words: "moon," "gray dust."', m: { type: 'tiles', w: ['The', 'moon', 'is', 'covered', 'with', 'gray', 'dust.'], hi: [1, 5, 6] } },
+      { t: 'A note leaves the *small words* out.', act: { type: 'match', pairs: [['The moon has no air to breathe.', 'moon: no air'], ['The moon is much smaller than the Earth.', 'moon: smaller than Earth'], ['Footprints on the moon last for years.', 'footprints: last for years']],
           say: 'Match each book sentence to its *note*.', how: ['Find the key words of each sentence.', 'The note keeps them and drops the small words.'] } },
       { t: 'A note still keeps the *fact*.', act: { type: 'cloze', story: 'The book: The moon has no wind or rain.', t: 'Yosef\'s note: moon: no ___, no rain', o: ['wind', 'snow', 'has'], a: 'wind',
           say: 'Finish Yosef\'s note with the *key word*.', how: ['Read the book sentence again.', 'Keep the word from the book that holds the fact.'] } },
@@ -60,13 +60,13 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         traps: [{ w: ['one trip takes about'], tip: 'That copies the book. Keep only the key words.' }, { w: ['the moon goes around'], tip: 'That copies the book. Keep only the key words.' }],
         min: 2, max: 6, model: 'moon trip: about a month',
         say: 'Write Yosef\'s note with only the key words.', how: ['Find the sentence that answers Yosef.', 'Keep the words that hold the fact. Leave out the rest.'] },
-      { type: 'storymap', q: 'The book: The moon seems to change shape. But it stays round.', slots: ['Yosef\'s note', 'His own sentence'],
+      { type: 'storymap', q: 'The book says: "The moon seems to change shape. But it stays round."', slots: ['Yosef\'s note', 'His own sentence'],
         cards: ['moon: stays round', 'The moon is a ball, even when it looks thin.'], extra: ['moon: very cold', 'The moon makes its own light.'],
         say: 'Put Yosef\'s note and his own sentence in their boxes.', how: ['The note keeps the fact in a few words.', 'My own sentence tells the same fact in new words.'] },
       { type: 'evidence', q: 'Rabbi Mizrahi hangs only notes on the moon wall. No copies!',
         p: ['moon: very cold at night', 'There is no sound on the moon.', 'moon: no sound', 'moon: The moon has big round holes.', 'moon: has the', 'moon: big round holes'],
         a: [0, 2, 5], look: 'a short note with a fact, not a copied sentence',
-        say: 'Tap every note for the moon wall.', how: ['A note is a few key words with a fact.', 'A whole book sentence is copied. Leave it off.'] }],
+        say: 'Tap every note for the moon wall.', how: ['A note is a few key words with a fact.', 'A whole book sentence is a copy. Leave it off.'] }],
     done: 'Now you can make your own moon card: a short *note* first!' });
 
   HOW('WRIT.RES.L03.01', { 'Question: What does a cardinal\u2019s beak look like? Which sentence answers it?': 'All three have the key word. Ask: does it tell what the question asks?' });
