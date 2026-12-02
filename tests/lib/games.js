@@ -241,6 +241,41 @@ async function page(pg) {
           }
           TLGAME.close(); await sleep(100);
         }
+        /* 3c. THE SKY BRIDGES GROWS (G-E1G): the trail map and Reb Ezra's chapter moment on the map; the River Gorge (3 in a row lifts the
+           stones high and dry) and the High Falls (a gust at stone 6: 5 in a row ties the anchor ropes) react to his answers and report on the
+           end card; "Next time" ends a visit */
+        if (innerWidth > 1000) {
+          const into = ch => { const ids = V.levels.map(l => l.id), first = V.levels.find(l => l.ch === ch); V.levels.forEach(l => { if (ids.indexOf(l.id) < ids.indexOf(first.id)) l.state = 'mastered'; }); V.cur = first.id; V.placed = true; return first; };
+          const round = async (wrongAt) => { let g3 = 0, k = 0, pills = []; while (TLGAME.state() && TLGAME.state().round && g3++ < 60) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && TLGAME.state().screen === 'play');
+              const R3 = TLGAME.state().round; if (!R3) break; pills.push(([...document.querySelectorAll('#tlg .tlg-top .tlk-pill')].map(e => e.textContent).join('|'))); typeAns(wrongAt.indexOf(k++) >= 0 ? Number(R3.item.a) + 1 : R3.item.a); await sleep(wrongAt.indexOf(k - 1) >= 0 ? 2400 : 300); }
+            await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000); return { pills, end: (Q('#tlg .tlg-panel') || {}).innerText || '' }; };
+          try { localStorage.removeItem('tlg-sky-seen-TEST-GC9'); } catch (e) {}
+          const lvR = into('c2'); TLGAME.open('sky', { from: 'test' });
+          if (!(await waitFor(() => Q('#tlg [data-tlg="play"]')))) bad('grows: the map did not open');
+          else {
+            if (!Q('#tlg svg.sky-trail[aria-label*="gorges built"]')) bad('grows: the trail map must show at the top of the map');
+            if (!Q('#tlg .sky-moment') || !/River Gorge/.test(Q('#tlg .sky-moment').innerText) || !/Reb Ezra says/.test(TLGAME.state().say)) bad('grows: the first visit to the River Gorge shows Reb Ezra\'s chapter moment and reads it aloud');
+            if (!/Keep every stone dry/.test(Q('#tlg .tlg-panel').innerText)) bad('grows: the map names the chapter\'s goal');
+            tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+            TLGAME.state().opened = Date.now() - 9 * 60000;
+            const r1 = await round([4]);
+            if (!r1.pills.some(p => /High and dry: 3/.test(p))) bad('grows: the River Gorge counts the stones lifted by 3 in a row (pills ' + JSON.stringify(r1.pills.slice(0, 6)) + ')');
+            if (!/stones high and dry|a perfect crossing/.test(r1.end)) bad('grows: the River Gorge end card says how many stones are high and dry (got "' + r1.end.replace(/\s+/g, ' ').slice(0, 200) + '")');
+            if (!/Next time: /.test(r1.end)) bad('grows: after 8 minutes the end card says what comes next time');
+            tap('[data-tlg="map"]'); await waitFor(() => Q('#tlg [data-tlg="play"]'));
+            if (Q('#tlg .sky-moment')) bad('grows: the chapter moment shows once, not after every round');
+            TLGAME.close(); await sleep(100);
+          }
+          into('c4'); TLGAME.open('sky', { from: 'test' });
+          if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) {
+            if (!/High Falls/.test((Q('#tlg .sky-moment') || {}).innerText || '')) bad('grows: reaching the High Falls shows its chapter moment');
+            tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+            const r2 = await round([]);
+            if (!r2.pills.some(p => /Wind! Steady 2 of 5/.test(p))) bad('grows: the High Falls gust at stone 6 counts his run to 5 (pills ' + JSON.stringify(r2.pills.slice(5, 10)) + ')');
+            if (!/Every gust anchored/.test(r2.end)) bad('grows: 20 right in a row anchors every gust (got "' + r2.end.replace(/\s+/g, ' ').slice(0, 200) + '")');
+            TLGAME.close(); await sleep(100);
+          } else bad('grows: the map did not open for the High Falls');
+        }
         /* 4. the door at the end of a math lesson, and none for a K-1 boy */
         const app = Q('#app'); const foot = document.createElement('footer'); foot.className = 'ob-foot'; app.appendChild(foot);
         A.res = { id: 'MATH.OPS.L03.03', outcome: 'mastered' }; A.view = 'result'; await sleep(900);
@@ -253,7 +288,7 @@ async function page(pg) {
     }, view);
     r.bad.forEach(m => fails.push(at + m));
   }
-  if (!fails.length) oks.push('games page: The Sky Bridges opens with its story, places him, plays a round (miss picture, How to do it, 20 stones), shows the server\'s money, the lesson door, no K-1 (1366 and 390 px)');
+  if (!fails.length) oks.push('games page: The Sky Bridges opens with its story, places him, plays a round (miss picture, How to do it, 20 stones), shows the server\'s money, the lesson door, no K-1 (1366 and 390 px); the core hooks work; it grows: trail map, Reb Ezra\'s chapter moment once, the River Gorge and High Falls twists, Next time');
   return { fails, oks };
 }
 

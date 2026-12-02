@@ -19,7 +19,7 @@ The mountain trail of the Kingdom crossed six great gorges. A winter storm took 
 | 1 The Meadow Valley | adding (A1-A6) | Learn the rules: every right fact lays a stone. | Lay all 20 stones. |
 | 2 The River Gorge | taking away (S1-S2) | **The river rises** a little every 4 answers. 3 right in a row lifts every stone since the last lift high and dry. Stones not lifted stay, just wet. | Keep every stone dry. |
 | 3 The Pine Cliffs | times 0, 1, 2, 5, 10 | **Fog** hides the far cliff. Every right fact hangs a lantern on its stone; each one in a row shines farther. 5 in a row blows the fog away. | Clear the fog (5 in a row). |
-| 4 The High Falls | times 3, 4, 6 | **Wind** from the falls: at stone 8 and stone 16 a gust starts and the bridge sways. 5 right in a row during a gust ties the anchor ropes. | Anchor both gusts. |
+| 4 The High Falls | times 3, 4, 6 | **Wind** from the falls: at stone 6 and stone 13 a gust starts (always room for 5 in a row after it) and the bridge sways. 5 right in a row during a gust ties the anchor ropes. | Anchor both gusts. |
 | 5 The Eagle Peaks | times 7, 8, 9, all | **Pace**: once he is 8 of 10 right, a soft light runs along the rope at his own best pace (or the goal pace). Ahead of it at stone 10 and stone 20, the eagle lifts him to the next peak. | Ride the eagle twice. |
 | 6 The Summit Road | dividing (D1-D2) | **Everything he learned**: the river rises, a gust at stone 10, and the pace light. | Dry, anchored and ahead. |
 

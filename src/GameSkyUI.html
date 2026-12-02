@@ -225,7 +225,7 @@
      wrong (the speed light waits until he has 8 of 10 right).
        c2 The River Gorge: the river rises a notch every 4 answers; 3 right in a row lifts every stone since the last lift high and dry.
        c3 The Pine Cliffs: fog hides the far cliff; every right fact hangs a lantern; 5 in a row blows the fog away.
-       c4 The High Falls: a gust at stone 8 and 16 sways the bridge; 5 right in a row during a gust ties the anchor ropes.
+       c4 The High Falls: a gust at stone 6 and 13 sways the bridge; 5 right in a row during a gust ties the anchor ropes.
        c5 The Eagle Peaks: a speed light runs along the rope at his own best speed; ahead of it at stone 10 and 20, the eagle lifts him.
        c6 The Summit Road: the river, a gust at stone 10, and the speed light to the end. */
   var TW = { c2: 'river', c3: 'fog', c4: 'wind', c5: 'pace', c6: 'all' };
@@ -236,7 +236,7 @@
     var all = V.tw === 'all', need = V.need, T = { kind: V.tw, river: V.tw === 'river' || all, fogOn: V.tw === 'fog', wind: V.tw === 'wind' || all, pace: V.tw === 'pace' || all,
       water: -3.2, waterT: -3.2, dry: {}, lastLift: 0, lifted: -9, fog: 1, fogT: 1, cleared: false, lamp: {}, gustAt: [], gust: null, anchored: [], amp: 0, ampT: 0,
       n: 0, ok: 0, paceOn: false, p0: 0, b0: 0, per: 3300, rides: 0, checks: [], step: 3.45 / Math.max(1, need / 4) };
-    if (V.tw === 'wind') for (var g = 8; g <= need - 2; g += 8) T.gustAt.push(g);
+    if (V.tw === 'wind') for (var g = 6; g <= need - 5; g += 7) T.gustAt.push(g);   /* 6 and 13 (and 20 in hard mode): always room for 5 in a row after */
     if (all) T.gustAt = need >= 30 ? [10, 20] : [10];
     if (V.tw === 'pace') for (var c = 10; c <= need; c += 10) T.checks.push(c);
     if (all) T.checks = [need];
@@ -301,8 +301,10 @@
     var T = V.tws; if (!T || !T.fogOn) return;
     Object.keys(T.lamp).forEach(function (k) {
       var i = Number(k), L = T.lamp[k], z = i * SP + SP / 2, x = (i % 2 ? 1.75 : -1.75) + swayX(z), base = P(x, SH, z), top0 = P(x, 1.25, z); if (!base || !top0) return;
-      if (!glow) { X.strokeStyle = '#5b4426'; X.lineWidth = Math.max(1, top0[2] * 0.05); X.beginPath(); X.moveTo(base[0], base[1]); X.lineTo(top0[0], top0[1]); X.stroke(); return; }
-      var on = Math.min(1, (V.t - L.t) / 0.25), r = Math.max(4, top0[2] * (0.25 + 0.45 * L.s)) * on;
+      var u = Math.max(2, top0[2] * 0.09);
+      if (!glow) { X.strokeStyle = '#5b4426'; X.lineWidth = Math.max(1, top0[2] * 0.04); X.beginPath(); X.moveTo(base[0], base[1]); X.lineTo(top0[0], top0[1]); X.stroke();
+        X.fillStyle = '#6d5a3c'; X.beginPath(); X.moveTo(top0[0] - u * 1.2, top0[1] - u); X.lineTo(top0[0], top0[1] - u * 2); X.lineTo(top0[0] + u * 1.2, top0[1] - u); X.closePath(); X.fill(); X.fillRect(top0[0] - u, top0[1] + u, u * 2, u * 0.35); return; }
+      var on = Math.min(1, (V.t - L.t) / 0.25), r = Math.max(3, top0[2] * (0.06 + 0.07 * L.s)) * on;
       var g = X.createRadialGradient(top0[0], top0[1], 1, top0[0], top0[1], r * 3); g.addColorStop(0, 'rgba(255,226,130,.95)'); g.addColorStop(0.35, 'rgba(255,210,100,.45)'); g.addColorStop(1, 'rgba(255,210,100,0)');
       X.fillStyle = g; X.fillRect(top0[0] - r * 3, top0[1] - r * 3, r * 6, r * 6); X.fillStyle = '#fff1b8'; X.beginPath(); X.arc(top0[0], top0[1], Math.max(2, r * 0.35), 0, Math.PI * 2); X.fill();
     });
@@ -359,9 +361,16 @@
   function boy() {
     if (V.mode === 'map' || V.mode === 'intro') return;
     var i = V.stones - 1, z = i >= 0 ? i * SP + SP / 2 : -0.7, y = i >= 0 ? SH + raiseOf(i) : 0, sx = swayX(z), ride = V.ride != null ? (V.t - V.ride) / 1.6 : 2;
-    if (ride >= 0 && ride < 1) y += Math.sin(ride * Math.PI) * 2.2;
+    var riding = ride >= 0 && ride < 1; if (riding) y += Math.sin(ride * Math.PI) * 0.9;
     var f = P(sx, y, z), hd = P(sx, y + 1.4, z); if (!f || !hd) return;
     drawBoy(f[0], f[1], f[1] - hd[1], Math.abs(V.camZt - V.camZ) > 0.08);
+    if (riding) carrier(f[0], hd[1], f[1] - hd[1]);
+  }
+  function carrier(x, y, h) {   /* the eagle holds him by the shoulders for the ride to the next peak */
+    var s = h * 0.55, fl = Math.sin(V.t * 12) * 0.5;
+    X.fillStyle = '#5b3d22'; X.beginPath(); X.moveTo(x, y - s * 0.1); X.quadraticCurveTo(x + s, y - s * (0.8 + fl), x + s * 2.3, y - s * (0.3 + 0.4 * fl)); X.quadraticCurveTo(x + s, y + s * 0.1, x, y + s * 0.2);
+    X.quadraticCurveTo(x - s, y + s * 0.1, x - s * 2.3, y - s * (0.3 + 0.4 * fl)); X.quadraticCurveTo(x - s, y - s * (0.8 + fl), x, y - s * 0.1); X.fill();
+    X.fillStyle = '#f4efe2'; X.beginPath(); X.arc(x, y - s * 0.25, s * 0.2, 0, Math.PI * 2); X.fill(); X.fillStyle = '#e8a92e'; X.beginPath(); X.moveTo(x - s * 0.06, y - s * 0.12); X.lineTo(x + s * 0.06, y - s * 0.12); X.lineTo(x, y + s * 0.02); X.closePath(); X.fill();
   }
   function svgBoy(s) {   /* the stand-in boy for the trail map, facing him */
     var src = charSrc('game-boy'); if (src) return '<image href="' + src + '" x="' + (-s * 0.4) + '" y="' + (-s) + '" width="' + (s * 0.8) + '" height="' + s + '"/>';
