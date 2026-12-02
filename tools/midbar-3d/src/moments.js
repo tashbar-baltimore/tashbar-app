@@ -148,7 +148,7 @@ function palaceGroup(z) {
   [-1, 1].forEach((sd) => { box(3.2, 11, 3.2, sd * 11.2, 5.5, pz - 1.5); box(3.5, 0.5, 3.5, sd * 11.2, 9.2, pz - 1.5, tile); crenel(3.2, sd * 11.2, 11, pz + 0.1, 0.6); crenel(3.2, sd * 11.2, 11, pz - 3.1, 0.6);
     [0, 1, 2].forEach((k) => box(0.7, 1.1, 0.15, sd * 11.2, 3 + k * 2.6, pz + 0.12, T.darkWood)); });
   /* the warm light in the courtyard */
-  const sb = glowSprite(new THREE.Color(2.2, 1.6, 0.8), 6); sb.position.set(0, 3.2, -2); g.add(sb); g.sunb = sb;
+  const sb = glowSprite(new THREE.Color(2.2, 1.6, 0.8), 6); sb.position.set(0, 3.2, -2); g.add(sb);
   return g;
 }
 function chestBig(x, y, z) {
@@ -181,7 +181,7 @@ export function finaleStart(kind, o, done) {
     F.jars = [0, 1, 2].map((k) => { const j = new THREE.Mesh(jg, jm), x = -1.7 - k * 0.95; j.position.set(x, groundY(x, z, 0), z - 0.4 - k * 0.5); j.castShadow = true; keep(j);
       const wv = new THREE.Mesh(new THREE.CircleGeometry(0.2, 14).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.7, 1.4, 1.9) })); wv.add(glowSprite(new THREE.Color(0.4, 0.9, 1.4), 0.9)); wv.position.set(0, 0.1, 0); wv.visible = false; j.add(wv); return { j, wv, lvl: 0 }; });
     F.spring = new THREE.Vector3(-8.0, groundY(-8, z, 0) + 2.4, z - 2.4); F.stopZ = z + 1.4; }
-  else if (kind === 'palace') { const cz = z - 3; F.g = palaceGroup(cz); buildOasis(cz, o.D); F.chest = chestBig(0, groundY(0, cz - 3, 0) + dropAt(cz - 3) + 0.2, cz - 3); F.stopZ = cz - 0.2;
+  else if (kind === 'palace') { R.ride = false; const cz = z - 3; F.g = palaceGroup(cz); buildOasis(cz, o.D); F.chest = chestBig(0, groundY(0, cz - 3, 0) + dropAt(cz - 3) + 0.2, cz - 3); F.stopZ = cz - 0.2;
     F.lets = (o.letters || []).slice(0, 12).map((h) => { const sp = letterSprite(h); sp.visible = false; keep(sp); return sp; }); }
   else if (kind === 'camp') { buildCamp(z - 6, o.D); R.friends.forEach((f) => { f.m.visible = false; }); const crowd = []; const zs = glowSprite(new THREE.Color(1.6, 1.2, 0.7), 9); zs.position.set(0, groundY(0, z, 0) + 2, z - 2.5); keep(zs);
     const zc = joined('dash-zeidy'); if (zc) { const t = tex(zc); t.repeat.set(0.25, 1); t.offset.x = 0.75; const m = new THREE.Mesh(T.planeGeo, new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.35, side: THREE.DoubleSide })); m.scale.set(2.3, 2.3, 1); m.position.set(0, groundY(0, z - 2, 0) - 0.05, z - 2); keep(m); crowd.push({ m, ph: 0, h: 2.3 }); }

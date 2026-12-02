@@ -307,7 +307,7 @@ function stormHit() { if (R.ride) { R.ride = false; R.storm = 0.35; pop('🐪 Th
   pop('🌪️ ' + (lose ? T.stormBlew.replace('{n}', lose) : T.stormHit)); hud(); }
 /* the end of the path: the camp; at the end of a world first THE FINALE (the Great Gate opens and the friend runs out; the lantern; the water; everyone home) */
 const FINALE = { W1: 'gate', W2: 'gate', W3: 'gate', W4: 'lantern', W5: 'water', W6: 'camp' };
-function finishRun() { if (!RC || RC.arriving) return; RC.arriving = true; findHide(); tip('');
+function finishRun() { if (!RC || RC.arriving) return; RC.arriving = true; findHide(); tip(''); const st0 = document.getElementById('steer'); if (st0) st0.remove();
   const lv = D.level(RC.lid), won = lv && lv.boss && !RC.focus && RC.seals >= 1, kind = (won || TEST.finale) && !RC.place && !RC.fix && !RC.daily ? FINALE[RC.wid] : '';
   if (!kind) return RC.place ? arrive(P.z - 46, D) : palace();
   TEST.finale = false; R.walls.forEach((w) => { if (!w.cleared) { w.cleared = true; w.grp.visible = false; } });
