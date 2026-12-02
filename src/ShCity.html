@@ -41,7 +41,7 @@ function left(){ try{ if(typeof window.tlDailyPlan==='function'){ const dp=windo
  const t=day(), sk=me().skills||{}; return {n:Math.max(1,3-Object.keys(sk).filter(id=>sk[id]&&sk[id].m&&day(sk[id].at)===t).length),list:false}; }
 function lockedH(extra){ const l=left();
  return card(`<div class="cy-lock">${K.has('ycb-ic-lock')?K.img('ycb-ic-lock','cy-lockic'):'<span class="cy-lockic" aria-hidden="true">🔒</span>'}<div><h2>Opens when your work is done</h2><p>${l.list?`Finish ${l.n} more thing${l.n===1?'':'s'} on today's list, then come back to play.`:`Clear ${l.n} more round${l.n===1?'':'s'} of your work, then come back to play.`}</p>${P('lock','Locked')}</div></div><div class="cy-row">${M('Go to my work','data-cy="towork"')}</div>`,'cy-glow')+(extra||''); }
-function toWork(id){ if(K.places().some(d=>d.id==='work')) K.go('work'); else K.close(id,'home'); }
+function toWork(id){ K.close(id,'home'); }   /* his work is on the home */
 
 /* ================= one page per place; its inner screens redraw it (the round Back appears only on an inner screen) ================= */
 const PG={};
