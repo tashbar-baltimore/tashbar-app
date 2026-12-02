@@ -54,7 +54,7 @@ export function mount(host, opt) {
 
   /* ---------------- two tins: the ten (left) and the ones (right) ---------------- */
   const tinM = new THREE.MeshStandardMaterial({ color: '#B8C0CC', roughness: 0.35, metalness: 0.6 }), holeM = new THREE.MeshStandardMaterial({ color: '#7D8796', roughness: 0.5, metalness: 0.5 });
-  const GAP = 0.82, ROW = 0.86, cupPos = i => new THREE.Vector3(((i % 5) - 2) * GAP, 0.12, (i < 5 ? -1 : 1) * ROW / 2);
+  const GAP = 0.82, ROW = 1.05, cupPos = i => new THREE.Vector3(((i % 5) - 2) * GAP, 0.12, (i < 5 ? -1 : 1) * ROW / 2);
   function makeTin() { const g = new THREE.Group(); scene.add(g); const base = new THREE.Mesh(new THREE.BoxGeometry(5 * GAP + 0.4, 0.16, 2 * ROW + 0.36), tinM); base.position.y = 0.08; base.castShadow = base.receiveShadow = true; g.add(base);
     const cups = []; for (let i = 0; i < 10; i++) { const h = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.33, 0.02, 28), holeM); h.position.copy(cupPos(i)).setY(0.17); g.add(h); const anchor = new THREE.Object3D(); anchor.position.copy(cupPos(i)); g.add(anchor); cups.push({ anchor, hole: h, cake: null }); }
     return { g, cups }; }
@@ -95,7 +95,7 @@ export function mount(host, opt) {
   }
   function fit() {
     Wd = host.clientWidth || innerWidth; Hh = host.clientHeight || innerHeight; renderer.setSize(Wd, Hh, false); narrow = Wd < Hh * 0.95 || Wd < 700; layout();
-    DIR.set(0, narrow ? 0.72 : 0.55, narrow ? 0.7 : 0.84).normalize(); center.z = narrow ? 0.1 : 0.2;
+    DIR.set(0, narrow ? 0.72 : 0.66, narrow ? 0.7 : 0.75).normalize(); center.z = narrow ? 0.1 : 0.2;
     const span = narrow ? 4.6 : 9.6, needH = narrow ? 5.4 : 4.2;
     const [b0, b1] = band(), bc = (b0 + b1) / 2, bh = Math.max(120, b1 - b0), fullH = Hh + 2 * Math.abs(Hh / 2 - bc), tn = Math.tan(THREE.MathUtils.degToRad(V / 2));
     dist = Math.max(span * fullH / (2 * Wd * tn), needH * fullH / (2 * tn * bh));

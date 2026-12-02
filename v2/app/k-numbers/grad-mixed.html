@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Graduation — Kindergarten Numbers</title>
+<!-- Kindergarten Numbers, GRADUATION: the mixed review and the certificate (MAP.md: "then mixed"; "A certificate screen with his name ... and a short spoken mazel tov. Nothing else.").
+     Six rounds from the whole year, mixed. Then the certificate: Graduate! with his first name. 2.0 has no sign-in yet, so a grown-up types the name once;
+     it is kept on this device only (localStorage) and never sent anywhere. -->
+<script type="importmap">{ "imports": { "three": "./lib/three.module.min.js" } }</script>
+<link rel="stylesheet" href="frame.css"><link rel="stylesheet" href="unit5.css"><link rel="stylesheet" href="unit6.css"><link rel="stylesheet" href="unit10.css"><link rel="stylesheet" href="hands-side.css"><link rel="stylesheet" href="grad.css">
+</head>
+<body>
+<div id="world"></div>
+<div id="cert" hidden><div class="paper">
+  <div class="small">Kindergarten Numbers</div>
+  <div class="grad">Graduate!</div>
+  <div class="who" id="certname"></div>
+  <div class="small">Counts to one hundred. Mazel tov!</div>
+  <div id="namebox"><label for="name">For a grown-up: type his first name</label><div class="row"><input id="name" maxlength="24" autocomplete="off"><button id="namesave" class="btn3d b-sun">Save</button></div><div class="note">It stays on this device only.</div></div><button id="namechange" hidden>For a grown-up: change the name</button>
+</div></div>
+<div id="game" class="locked"><div class="stage s6" id="stage">
+  <div class="ui" id="panel">
+    <div class="fact" id="fact" hidden></div>
+    <div id="cards" hidden></div>
+    <div id="hh" hidden></div>
+    <button id="check" class="bigbtn btn3d b-sun" aria-label="Check" hidden><svg viewBox="0 0 48 48"><path d="M10 25l9 9 19-20" stroke="#2B2350" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button id="go" class="bigbtn btn3d b-green" aria-label="Go on" hidden><svg viewBox="0 0 48 48"><path d="M8 24h28M26 12l12 12-12 12" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+</div></div>
+<script src="kit.js"></script><script src="frame.js"></script><script src="unit5.js"></script>
+<script type="module">
+import { start } from './grad.js';
+/* two rounds from each part of the year: Units 1-5, 6-10, 11-14 */
+const POOL = [[{ kind: 'flash', n: 4 }, { kind: 'five', b: 3 }, { kind: 'count', n: 9 }, { kind: 'find', n: 5 }],
+  [{ kind: 'more', a: 3, b: 8 }, { kind: 'onemore', n: 9 }, { kind: 'part', w: 10, a: 4 }, { kind: 'part', w: 7, a: 3 }],
+  [{ kind: 'add', a: 6, b: 2 }, { kind: 'sub', a: 7, b: 2 }, { kind: 'teen', n: 18 }, { kind: 'after', n: 59 }]];
+const draw = () => FR.shuffle(POOL.flatMap(g => FR.shuffle(g).slice(0, 2))).concat([{ kind: 'cert' }]);
+start({
+  id: 'u15-mixed', title: 'Graduation',
+  hero: '<div class="hero6"><img src="art/mendy-happy.png" alt=""><img src="art/avi-happy.png" alt=""></div>',
+  demo: async (F, { K, H }) => {
+    K.show(4, 0); await F.say('Graduation time! Watch me. Count the cupcakes.');
+    await K.bumpAll(K.tenCakes(), i => F.say(F.Word(i + 1) + (i === 3 ? '.' : ','), { noRepeat: true }));
+    document.getElementById('hh').hidden = document.getElementById('check').hidden = false;
+    await F.handTo(H.el, .3, .6); for (let k = 1; k <= 4; k++) { await F.handTap(); H.set(k); NK.sound.pop(); }
+    await F.handTo(document.getElementById('check')); await F.handTap(); F.handHide(); await F.say('Four!'); H.set(0);
+  },
+  plan: draw(), fresh: draw,
+  stars: S => NK.starsFor(S.first - 1, 6), practice: 'grad-parade1.html',   /* the certificate round is not a question: stars come from the six */
+  endSay: () => 'Mazel tov, graduate! Play again any time.'
+});
+</script>
+</body>
+</html>
