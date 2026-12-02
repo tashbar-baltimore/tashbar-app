@@ -34,7 +34,8 @@ Not carried over: interest (the school has none) and the monthly money prizes (t
 The server decides all of it (`myRoom` in `server/keser.js`); the girl's room (`app/room/`) only shows it.
 
 - **Jewel levels, by her gems:** Pearl 0 · Amethyst 100 · Sapphire 300 · Emerald 700 · Ruby 1,500 · Diamond 3,000 · Crown 6,000.
-- **Badges** (each sets a jewel in her crown and pays its gems once, the "A badge" row above):
+- **Her crown** (M. Heinemann 2026-12-02: "the crown should get jewels based on the level that she is at like an amethyst for finishing the first level"): she starts with the pearl in the band; Amethyst, Sapphire, Emerald, Ruby and Diamond each set their jewel in a point of her crown; at the Crown level it shines.
+- **Badges** (each pays its gems once, the "A badge" row above):
 
 | Badge | What she does | Gems |
 |---|---|---|

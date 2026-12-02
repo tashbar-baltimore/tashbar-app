@@ -1,7 +1,7 @@
 /* Keser Girls 3.0, HER CROWN & TROPHY ROOM (keser/app/room/; M. Heinemann 2026-12-01: "gems and badges and trophies, and ... their own place where
    they could go and look at all the things that they've earned so far"; "a combo with the crown room and the trophy room"; jewel levels).
    Played by a MADE-UP girl at Chromebook (1366x768) and phone size, against the real girls' records code (server/keser.js) on a stand-in database:
-   - her room shows her crown with one jewel for each badge she earned, her jewel level and how close the next one is, days in a row, lessons,
+   - her room shows her crown with a jewel for each jewel level she reached (shining at Crown), her jewel level and how close the next one is, days in a row, lessons,
      right answers, the twelve badges (earned and how close) and the trophies (earned and locked);
    - finishing her 10th lesson pops up "New badge! Busy Bee", a tap opens her room, and the new jewel is in her crown;
    - her world and home have a door to the room; without a sign-in the room asks her to sign in;
@@ -42,13 +42,13 @@ module.exports = async (browser) => {
         next: document.querySelectorAll('.tonext')[1].textContent, badges: document.querySelectorAll('.badge').length, on: [...document.querySelectorAll('.badge.on')].map(b => b.dataset.b).join(),
         busy: document.querySelector('.badge[data-b="lessons10"]').textContent, tro: document.querySelectorAll('.trophy').length, tOn: [...document.querySelectorAll('.trophy.on')].map(t => t.dataset.t).join(),
         stats: document.querySelector('.stats').innerText.replace(/\s+/g, ' '), count: document.querySelector('.count').textContent }));
-      if (R.sockets !== 12 || R.jewels !== 3) say('her crown should have 12 settings and 3 jewels (got ' + R.sockets + ', ' + R.jewels + ')');
+      if (R.sockets !== 5 || R.jewels !== 2) say('her crown should have 5 settings and 2 level jewels, Amethyst and Sapphire (got ' + R.sockets + ', ' + R.jewels + ')');
       if (R.lvl !== 'Sapphire' || !/280 more gems to Emerald/.test(R.next)) say('her level should be Sapphire, 280 more gems to Emerald (got ' + R.lvl + ' / ' + R.next + ')');
       if (R.badges !== 12 || R.on !== 'first,streak3,goal' || !/9 of 10/.test(R.busy)) say('the badge wall is wrong: ' + JSON.stringify([R.badges, R.on, R.busy]));
-      if (R.tro !== 7 || R.tOn !== 'level-amethyst,level-sapphire') say('the trophies are wrong: ' + JSON.stringify([R.tro, R.tOn]));
+      if (R.tro !== 7 + (await pg.evaluate(() => document.querySelectorAll('.trophy.empty').length)) || R.tOn !== 'level-amethyst,level-sapphire') say('the trophies are wrong: ' + JSON.stringify([R.tro, R.tOn]));
       if (!/57 right answers/.test(R.stats) || !/9 lessons finished/.test(R.stats) || !/2 trophies/.test(R.stats)) say('her numbers are wrong: ' + R.stats);
-      if (!/Tova, your crown has 3 of 12 jewels/.test(R.count)) say('the crown line is wrong: ' + R.count);
-      await fits('the room'); await pg.screenshot({ path: path.join(shots, 'keser-room-' + tag + '-1-room.png'), fullPage: true });
+      if (!/Tova, your crown has 2 of 5 jewels\. Reach Emerald to add the next jewel/.test(R.count)) say('the crown line is wrong: ' + R.count);
+      await fits('the room'); await pg.waitForTimeout(1600); await pg.screenshot({ path: path.join(shots, 'keser-room-' + tag + '-1-room.png'), fullPage: true });
       /* her 10th lesson: a new badge pops up, a tap opens her room, the jewel is there */
       await pg.goto(url + 'home.html'); await pg.waitForTimeout(500);
       if (await pg.isHidden('#roombtn')) say('home has no door to the Crown & Trophy Room');
@@ -58,7 +58,12 @@ module.exports = async (browser) => {
         await pg.screenshot({ path: path.join(shots, 'keser-room-' + tag + '-2-newbadge.png') });
         await pg.click('.k-award'); await pg.waitForSelector('.badge', { timeout: 8000 }).catch(() => say('tapping the pop-up did not open her room'));
         const j = await pg.evaluate(() => [document.querySelectorAll('.crown .jw.on').length, !!document.querySelector('.badge.on[data-b="lessons10"]')]);
-        if (j[0] !== 4 || !j[1]) say('Busy Bee is not a new jewel in her crown (' + j + ')'); }
+        if (j[0] !== 2 || !j[1]) say('Busy Bee is not earned on her badge wall, or her crown changed without a new level (' + j + ')'); }
+      /* a new level sets a new jewel; the Crown level makes the crown shine */
+      for (const [gems, n, shine] of [[800, 3, false], [6500, 5, true]]) { db.docs.get('girls/' + su.me.id).gems = gems; await pg.reload(); await pg.waitForSelector('.crown');
+        const c = await pg.evaluate(() => [document.querySelectorAll('.crown .jw.on').length, document.querySelector('.crown').classList.contains('shine'), document.querySelector('.count').textContent]);
+        if (c[0] !== n || c[1] !== shine) say('at ' + gems + ' gems her crown should have ' + n + ' jewels' + (shine ? ' and shine' : '') + ' (got ' + c + ')');
+        if (shine) await pg.waitForTimeout(1600), await pg.screenshot({ path: path.join(shots, 'keser-room-' + tag + '-4-crown-level.png') }); }
       /* her world has the door */
       await pg.goto(url + 'world.html'); await pg.waitForTimeout(1500);
       if (await pg.isHidden('#roombtn')) say('her world has no door to the Crown & Trophy Room');
@@ -67,6 +72,6 @@ module.exports = async (browser) => {
       await ctx.close();
     }
   } finally { srv.close(); }
-  if (!fails.length) oks.push('Keser Crown & Trophy Room: her crown with a jewel per badge, jewel level and the next one, days in a row, the badge wall and trophy shelves; a new badge pops up and opens her room; doors from her world and home; Chromebook and phone');
+  if (!fails.length) oks.push('Keser Crown & Trophy Room: her crown with a jewel per level (shining at Crown), jewel level and the next one, days in a row, the badge wall and trophy shelves; a new badge pops up and opens her room; doors from her world and home; Chromebook and phone');
   return { fails, oks };
 };

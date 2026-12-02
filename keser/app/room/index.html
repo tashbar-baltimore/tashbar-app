@@ -12,7 +12,7 @@
 /* HER CROWN & TROPHY ROOM (M. Heinemann 2026-12-01): "not just the gems ... streaks ... badges, and for leveling up ... so they could get gems and
    badges and trophies, and you can have your own like place where they could go and look at all the things that they've earned so far";
    "a combo with the crown room and the trophy room. i love the idea of the crown and adding jewels but i also like the idea of trophies and
-   badges in a room"; jewel levels. Her crown in the middle gets a jewel for each badge; her jewel level, days in a row; the badge wall; the
+   badges in a room"; jewel levels. Her crown gets a jewel for each jewel level she reaches (M. Heinemann 2026-12-02); her jewel level, days in a row; the badge wall; the
    trophy shelves. The server decides all of it (myRoom in server/keser.js); this page only shows it. Crown, jewels and trophies are drawn in code. */
 *{ box-sizing:border-box; }
 html,body{ margin:0; min-height:100%; color:#fff; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--keser); }
@@ -28,7 +28,7 @@ h2{ margin:0 0 4px; font:700 clamp(22px,2.6vw,28px)/1.15 var(--serif); }
 .hero{ display:grid; grid-template-columns:1.25fr 1fr; gap:20px; align-items:stretch; }
 .crownbox{ text-align:center; position:relative; overflow:hidden; }
 .crownbox::before{ content:""; position:absolute; inset:-30%; background:radial-gradient(circle at 50% 45%, rgba(246,227,176,.22), transparent 55%); pointer-events:none; }
-.crownbox svg.crown{ width:min(100%,460px); height:auto; display:block; margin:4px auto 0; filter:drop-shadow(0 14px 22px rgba(0,0,0,.5)); }
+.crownbox svg.crown{ width:min(100%,480px); height:auto; display:block; margin:4px auto 0; filter:drop-shadow(0 14px 22px rgba(0,0,0,.5)); }
 .crownbox .count{ position:relative; margin:6px 0 0; font-size:17px; }
 .crownbox .count b{ color:var(--gold1); font-size:22px; }
 .lvl{ display:flex; flex-direction:column; gap:14px; }
@@ -64,21 +64,44 @@ section{ margin-top:22px; }
 .badge small{ display:block; font-size:13px; line-height:1.3; color:rgba(255,255,255,.75); }
 .badge .bar{ height:8px; margin-top:6px; }
 .badge .got{ display:inline-block; margin-top:4px; font-size:12.5px; font-weight:800; color:var(--gold1); }
-/* the trophy shelves */
-.shelf{ position:relative; display:grid; grid-template-columns:repeat(auto-fill,minmax(126px,1fr)); gap:18px 10px; padding:8px 4px 0; }
-.trophy{ position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; padding-bottom:16px; }
-.trophy::after{ content:""; position:absolute; left:-6px; right:-6px; bottom:0; height:12px; border-radius:4px; background:linear-gradient(180deg,#B8873A,#7A5320); box-shadow:0 6px 12px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,240,200,.6); }
-.trophy svg{ width:96px; height:110px; filter:drop-shadow(0 8px 10px rgba(0,0,0,.45)); }
-.trophy:not(.on) svg{ opacity:.28; filter:grayscale(1); }
-.trophy.on svg{ filter:drop-shadow(0 0 14px rgba(246,227,176,.55)) drop-shadow(0 8px 10px rgba(0,0,0,.45)); }
-.trophy b{ display:block; font-size:15px; margin-top:4px; }
-.trophy small{ display:block; font-size:12.5px; line-height:1.3; color:rgba(255,255,255,.72); padding:0 4px 8px; }
-.trophy:not(.on) b{ color:rgba(255,255,255,.7); }
+/* THE TROPHY CABINET (M. Heinemann 2026-12-02: "make it look more exciting like a shelf or something for the trophies"): a carved wood case with a
+   velvet back, a light over each trophy she won, wooden shelves with a gold edge and a brass name plate under each trophy */
+.cabinet{ position:relative; margin-top:36px; padding:18px 18px 8px; border-radius:22px 22px 14px 14px;
+  background:linear-gradient(180deg,#6B3F1A,#4A2A10 40%,#3A1F0B); box-shadow:inset 0 0 0 3px #A87C2E, inset 0 0 0 7px #2A1608, 0 20px 40px rgba(0,0,0,.5); }
+.cabinet::before{ content:""; position:absolute; left:50%; top:-18px; width:140px; height:30px; transform:translateX(-50%); border-radius:70px 70px 6px 6px;
+  background:linear-gradient(180deg,#8A5A26,#4A2A10); box-shadow:inset 0 0 0 2px #D4AA50; }
+.cabinet::after{ content:""; position:absolute; left:50%; top:-30px; width:44px; height:34px; transform:translateX(-50%); background:url(/pics/keser-logo-mark.webp) center/contain no-repeat; filter:drop-shadow(0 0 8px rgba(246,227,176,.9)); }
+.shelf{ position:relative; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; border-radius:12px; overflow:hidden;
+  background:radial-gradient(ellipse at 50% 0%, #5D2B88, #2A1650 70%, #1C0A30); box-shadow:inset 0 0 30px rgba(0,0,0,.65), inset 0 0 0 2px #2A1608; }
+.trophy{ position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; padding:26px 6px 0; }
+.trophy.on::before{ content:""; position:absolute; left:50%; top:0; width:150px; height:170px; transform:translateX(-50%); pointer-events:none;
+  background:radial-gradient(ellipse at 50% 0%, rgba(255,243,200,.55), rgba(255,243,200,.12) 45%, transparent 70%); }
+.trophy svg{ position:relative; width:104px; height:120px; filter:drop-shadow(0 10px 8px rgba(0,0,0,.55)); }
+.trophy:not(.on) svg{ opacity:.22; filter:grayscale(1) brightness(.7); }
+.trophy.on svg{ filter:drop-shadow(0 0 16px rgba(246,227,176,.6)) drop-shadow(0 10px 8px rgba(0,0,0,.55)); }
+.trophy .lock{ position:absolute; top:64px; left:50%; transform:translateX(-50%); font-size:22px; opacity:.85; }
+.trophy .plank{ align-self:stretch; height:16px; margin:0 -6px; background:linear-gradient(180deg,#F6E3B0 0 2px,#9A6A30 2px,#7A4E20 60%,#4A2A10); box-shadow:0 8px 12px rgba(0,0,0,.55); }
+.trophy .plate{ margin:8px auto 14px; padding:5px 10px 6px; min-width:76%; border-radius:6px; background:linear-gradient(180deg,#F6E3B0,#D4AA50 55%,#A87C2E); color:#3A1F0B;
+  box-shadow:inset 0 0 0 1px #8A6420, 0 3px 6px rgba(0,0,0,.45); }
+.trophy .plate b{ display:block; font:700 13.5px/1.2 var(--serif); }
+.trophy .plate small{ display:block; font-size:11.5px; line-height:1.25; color:#4A2A10; }
+.trophy:not(.on) .plate{ background:linear-gradient(180deg,#8A7A6A,#5E5248); color:#E8E0D4; box-shadow:inset 0 0 0 1px #3E352E; }
+.trophy:not(.on) .plate small{ color:#E8E0D4; }
+.trophy.empty .gap{ height:120px; }
+.trophy .sparks{ position:absolute; inset:20px 10px auto; height:120px; pointer-events:none; }
+/* the crown: twinkles, and its shine at the top level */
+.crown .tw{ transform-box:fill-box; transform-origin:center; opacity:.9; }
+@media (prefers-reduced-motion: no-preference){
+  .crown .tw{ animation:tw 2.4s ease-in-out infinite; } @keyframes tw{ 0%,100%{ transform:scale(.2); opacity:0 } 50%{ transform:scale(1); opacity:1 } }
+  .crown.shine .rays{ transform-box:view-box; transform-origin:200px 140px; animation:spin 30s linear infinite; } @keyframes spin{ to{ transform:rotate(360deg) } }
+  .trophy.on svg{ animation:bob 4s ease-in-out infinite; } @keyframes bob{ 50%{ transform:translateY(-4px) } }
+}
 @media (max-width:860px){ .hero{ grid-template-columns:1fr; } }
+@media (max-width:860px){ .shelf{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media (max-width:520px){
   main{ padding-top:56px; }
   .badges{ grid-template-columns:1fr; }
-  .shelf{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .shelf{ grid-template-columns:repeat(2,minmax(0,1fr)); } .cabinet{ padding:14px 10px 6px; }
   .ladder .st{ font-size:10px; } .ladder .st svg{ width:24px; height:24px; }
 }
 @media (prefers-reduced-motion: no-preference){ .crown .jw.on{ animation:jwin .9s var(--spring) both; animation-delay:calc(var(--i) * 70ms); } @keyframes jwin{ from{ transform:scale(0); } } .crown .jw{ transform-box:fill-box; transform-origin:center; } }

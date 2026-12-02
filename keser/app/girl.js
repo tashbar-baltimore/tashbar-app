@@ -65,7 +65,7 @@
     if (leaving && navigator.sendBeacon) { try { navigator.sendBeacon(API, new Blob([body], { type: 'text/plain;charset=utf-8' })); } catch (e) {} return; }
     post('saveSteps', [S.token, steps]).then(function (r) { var rights = steps.filter(function (x) { return x.right && !x.done; }).length, extra = r ? (r.gems || 0) - rights : 0;
       if (extra > 0) popUp(extra, bonusLabel(steps, extra));   /* the right answers already popped up one by one */
-      if (r) { (r.badges || []).forEach(function (b) { award('New badge!', b, 'A new jewel in your crown'); }); if (r.level) award('New level!', r.level, 'You reached the ' + r.level + ' level'); }
+      if (r) { (r.badges || []).forEach(function (b) { award('New badge!', b, 'Extra gems! See it in your Crown & Trophy Room'); }); if (r.level) award('New level!', r.level, 'A new jewel in your crown!'); }
       if (r && r.gems > 0) { try { dispatchEvent(new CustomEvent('keser-gems', { detail: { gems: r.gems } })); } catch (e) {} } }).catch(function (e) { if (!/sign in again/i.test(e.message) && !/a lot of learning/i.test(e.message)) { S.q = steps.concat(S.q).slice(0, 500); later(); } });
     if (S.q.length) later();
   }
