@@ -222,6 +222,7 @@ function gcSave(token, sid, game, round) {
     }
     var d = st.days[day] = st.days[day] || { r: 0, ms: 0 };
     if (mode !== 'place') d.r++;
+    if (mode !== 'place' && rn >= GC.MIN_Q) d.f = (d.f || 0) + 1;   /* a FULL round (12+ answers): covers his line on today's list (DailyPlan.js) */
     d.ms += answers.reduce(function (a, x) { return a + Math.min(60000, Math.max(0, Number(x && x.ms) || 0)); }, 0);
     gcPutState_(sid, G.id, st);
     if (ev.length) { var es = msTab_('evidence'); es.getRange(es.getLastRow() + 1, 1, ev.length, ev[0].length).setValues(ev); }

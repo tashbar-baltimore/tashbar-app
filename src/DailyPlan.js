@@ -9,7 +9,12 @@
      (rule dailyGoal, same key daily3:, so the treasure chest follows by itself). Every amount stays in MONEY.RULES.
    - Switch TDL_LIVE: 'on' = every boy (HoS decision 2026-11-24: "I wanted everything to go live"; load check: no slower than "3 lessons").
      'test' = TEST- boys only, 'off' = nobody (every boy back on "3 lessons").
-   - K-1 boys (grade 0-1) keep the games-only home and the old rule for now; their list of games is the next job D step. */
+   - K-1 boys (grade 0-1) keep the games-only home and the old rule for now; their list of games is the next job D step.
+   - GAMES ARE CURRICULUM, NOT A TREAT (school 2026-12-02: "this should be the learning. This should be the independent study ... this
+     games should be curriculum ... I don't know why we're making it like a treat"; chosen: "Game is his Math"): when his next step in a
+     subject is a skill a live game teaches (a key of the game's masters, src/GameCore.js), that line IS the game: the line names it
+     (item.game) and ONE FULL ROUND of it today (GC.MIN_Q answers or more, src/GameCore.js day.f) covers the line, like a mastered lesson.
+     Still the same number of things a day; the game is the work, not an extra. Fixed for the day with the rest of his list (tdlAvail_). */
 var TDL_LIVE = 'on';
 var TDL = {
   VERSION: 'tdl-0.1.0',
@@ -56,7 +61,7 @@ function tdlAmounts_(sid) {
 }
 /* what he has at his level today, from his own map (KidMap.js), kept for the day so the list does not change under him */
 function tdlAvail_(sid, day) {
-  var ck = 'tdl_av_' + sid + '_' + day, c = null;
+  var ck = 'tdl_av2_' + sid + '_' + day, c = null;
   try { c = CacheService.getScriptCache(); var hit = c.get(ck); if (hit) return JSON.parse(hit); } catch (e) {}
   var m = null; try { m = kmMapFor_(String(sid)); } catch (e) { m = null; }
   if (!m) return {};   /* the map did not load: nothing kept, so the next ask tries again */
@@ -67,11 +72,27 @@ function tdlAvail_(sid, day) {
   else if (S.HEB && S.HEB.now) av.KODESH = 'HEB';
   var p = day.split('-'), dn = Math.floor(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 864e5), know = dn % 2 === 0 ? ['SCI', 'SOC'] : ['SOC', 'SCI'];   /* take turns by day */
   for (var i = 0; i < know.length; i++) if (S[know[i]] && S[know[i]].now) { av.KNOW = know[i]; break; }
+  ['READ', 'LANG', 'MATH'].forEach(function (k) { var g = S[k] && S[k].now ? tdlGameFor_(sid, S[k].now, day) : null; if (g) (av.game = av.game || {})[k] = g; });
   try { if (c) c.put(ck, JSON.stringify(av), TDL.CACHE_S); } catch (e) {}
   return av;
 }
+/* the live game that teaches this lesson's skill, while he still has a level open in it: { id, name } or null (K-1: none) */
+function tdlGameFor_(sid, lessonId, day) {
+  if (typeof GC_GAMES !== 'object' || !GC_GAMES || typeof gcBucketLine_ !== 'function') return null;
+  var ids = Object.keys(GC_GAMES);
+  for (var i = 0; i < ids.length; i++) {
+    var G = GC_GAMES[ids[i]]; if (!G || !G.masters || !Object.prototype.hasOwnProperty.call(G.masters, String(lessonId))) continue;
+    var L = null; try { L = gcBucketLine_(sid, ids[i], day); } catch (e) { L = null; }
+    if (L) return { id: ids[i], name: String(G.name || ids[i]) };
+  }
+  return null;
+}
+/* one full round of that game today (GC.MIN_Q answers or more, src/GameCore.js day.f) */
+function tdlGameRound_(sid, game, day) {
+  try { var st = gcState_(sid, String(game)), d = (st.days || {})[day] || {}; return (d.f || 0) >= 1; } catch (e) { return false; }
+}
 /* what he really covered today: the server's paid mastery rows and today's level check passes */
-function tdlCovered_(sid, day, lv) {
+function tdlCovered_(sid, day, lv, games) {
   var cov = {}, pre = 'ms:' + sid + ':Mastered ';
   function add(k, id) { if (!k) return; (cov[k] = cov[k] || []).push(id); }
   moneyRowsFor_(sid).slice().sort(function (a, b) { return a.at < b.at ? -1 : a.at > b.at ? 1 : 0; }).forEach(function (r) {
@@ -83,10 +104,11 @@ function tdlCovered_(sid, day, lv) {
       ['MATH', 'READ'].forEach(function (k) { var L = lv && lv[k], x = L ? (P[k] || {})[String(L)] : null;
         if (x && x.at && !x.old && x.of > 0 && x.right / x.of >= TDL.LC_PASS && moneyDay_(new Date(x.at).toISOString()) === day) add(k, 'LEVELCHECK.' + k + '.L' + L); }); }
   } catch (e) {}
+  if (games) Object.keys(games).forEach(function (k) { var g = games[k]; if (g && tdlGameRound_(sid, g.id, day)) add(k, 'GAME.' + g.id); });
   return cov;
 }
 function tdlStatus_(sid) {
-  sid = String(sid || ''); var day = moneyDay_(), amt = tdlAmounts_(sid), av = tdlAvail_(sid, day), cov = tdlCovered_(sid, day, av.lv);
+  sid = String(sid || ''); var day = moneyDay_(), amt = tdlAmounts_(sid), av = tdlAvail_(sid, day), cov = tdlCovered_(sid, day, av.lv, av.game);
   var items = [], spare = 0;
   TDL.ORDER.forEach(function (k) { var n = amt[k] || 0; if (!n) return; if (!av[k] && !(cov[k] && cov[k].length)) { spare += n; return; } items.push({ k: k, n: n }); });
   if (spare && items.length) { var t = items.filter(function (x) { return x.k === 'READ'; })[0] || items[0]; t.n += spare; }
@@ -94,6 +116,7 @@ function tdlStatus_(sid) {
   items.forEach(function (x) {
     var ids = (cov[x.k] || []).slice(0, x.n); x.c = ids.length; x.ids = ids; x.w = av[x.k] || '';
     x.name = x.k === 'KNOW' ? TDL.NAMES[av.KNOW || 'SCI'] : TDL.NAMES[x.k]; done += x.c; total += x.n;
+    var g = av.game && av.game[x.k]; if (g) x.game = { id: g.id, name: g.name, skill: 'GAME.' + g.id };   /* this line is the game */
   });
   return { v: 1, on: true, day: day, items: items, done: done, total: total, complete: total > 0 && done >= total,
     paid: moneyHasKey_('daily3:' + sid + ':' + day), bonusCents: moneyRule_('dailyGoal') };

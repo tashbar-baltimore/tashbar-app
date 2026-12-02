@@ -66,7 +66,14 @@ module.exports.page = async function (pg, map) {
       A.st.skills[rid] = { m: true, at: Date.now(), first: true, stars: 3 }; D = K.day(); o.lAfter = D.done + ' of ' + D.total + ' done'; o.lWon = D.stones.filter(x => x.st === 'done').length;
       ans.tdlToday = () => ({ v: 1, on: true, items: items.map(x => Object.assign({}, x, { c: x.n, ids: Array.from({ length: x.n }, (_, i) => x.k + '.X.L05.0' + i) })), done: 6, total: 6, complete: true, paid: true });
       await K.refreshDay(); await sleep(60); K.closeAll(); o.lDone = K.day().open; o.lOpen = K.today().open;
-      ans.tdlToday = () => null; delete A.st.skills[rid]; await K.refreshDay(); K.closeAll(); await hub();
+      /* 2b. GAMES ARE CURRICULUM (school 2026-12-02, "Game is his Math"): a Math line the server marks as a game (item.game) IS the game:
+         his now is the game by name, and Start opens the game itself (TLGAME), not a lesson */
+      delete A.st.skills[rid];
+      ans.tdlToday = () => ({ v: 1, on: true, items: items.map(x => x.k === 'MATH' ? Object.assign({}, x, { game: { id: 'sky', name: 'The Sky Bridges', skill: 'GAME.sky' } }) : Object.assign({}, x, { c: x.n, ids: Array.from({ length: x.n }, (_, i) => x.k + '.X.L05.0' + i) })), done: 5, total: 6, complete: false, paid: false });
+      await K.refreshDay(); await sleep(60); K.closeAll(); D = K.day();
+      o.gNow = D.now && [D.now.id, D.now.name, D.now.subj]; o.gStone = D.stones.filter(x => x.st === 'now').map(x => x.t + ':' + x.id).join(',');
+      if (window.TLGAME && TLGAME.has('sky')) { K.openLesson('GAME.sky'); o.gOpen = !!(TLGAME.state() && TLGAME.state().id === 'sky' && TLGAME.state().from === 'today') && !(A.play && A.play.id === 'GAME.sky'); try { TLGAME.close(); } catch (e) {} await sleep(100); } else o.gOpen = 'no game';
+      ans.tdlToday = () => null; await K.refreshDay(); K.closeAll(); await hub();
 
       /* 3. THE TRAIL: one Start into his goal (level check says what comes next), one BOSS, locked says so, Change subject, skill tree */
       p = await open('map'); o.map = !!p;
@@ -132,6 +139,8 @@ module.exports.page = async function (pg, map) {
   chk(o.lRead && o.lRead.length === 2 && o.lRead[0] !== o.lRead[1], 'two Reading stones are this step and the one after it (got ' + J(o.lRead) + ')');
   chk(!o.lTimer, 'no minutes and no timers in his day');
   chk(o.lAfter === '1 of 6 done' && o.lWon === 1, 'a lesson he masters shows as done at once (got "' + o.lAfter + '", ' + o.lWon + ')');
+  chk(J(o.gNow) === J(['GAME.sky', 'The Sky Bridges', 'Math']) && o.gStone === 'Math:GAME.sky', 'a Math line the server marks as a game IS the game: his now is The Sky Bridges on the Math stone (got ' + J([o.gNow, o.gStone]) + ')');
+  chk(o.gOpen === true, 'Start on a game line opens the game itself (TLGAME), not a lesson (got ' + J(o.gOpen) + ')');
   chk(o.lDone && o.lOpen, 'when the server says the whole list is done, his day is done and the Game Pavilion opens (got ' + J([o.lDone, o.lOpen]) + ')');
   chk(o.map && o.mHouse && o.mKit && o.mMains === 0, 'My map is a full page with one house top left, only kit buttons and no gold button (its Start is quiet; the only gold Start is today\'s lesson) (got ' + J([o.map, o.mHouse, o.mKit, o.mMains]) + ')');
   chk(o.lc ? (/Level Check/.test(o.goalH) && o.goalM.indexOf('then: ' + (map.names[map.subjects.MATH.now] || [''])[0]) >= 0) : (o.goalH === (map.names[map.subjects.MATH.now] || [''])[0] && /learn|Real skill/.test(o.learn)), 'the goal card shows his next level and the real skill (a level check says "then: <next>") (got ' + J([o.lc, o.goalH, o.goalM, o.learn]) + ')');

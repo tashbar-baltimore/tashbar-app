@@ -2,7 +2,7 @@
    Proves, for a TEST- boy: his list comes from his own map, core first (Reading, Writing, Math, Kodesh, Science or
    Social Studies); a subject he has nothing in gives its lines to Reading; a line is covered only by a lesson the SERVER paid as
    mastered today; 3 lessons no longer pay the daily bonus, the WHOLE list does, once, with the same amount and a clear reason; extra
-   lessons in one subject never fill another; a staff amount for the boy is used. A real (non-TEST) boy gets his list too (TDL_LIVE
+   lessons in one subject never fill another; a a Math line whose step a game teaches IS the game (one full round covers it), staff amount for the boy is used. A real (non-TEST) boy gets his list too (TDL_LIVE
    'on', HoS 2026-11-24); the switch on 'test' puts him back on "3 lessons". A K-1 boy keeps his games-only day (no list yet).
    Also server(): the page part, page(pg, map): "My work" shows one row per thing on the list, "0 of 6 done", the Arcade locked; all
    done opens it; a boy with no list keeps the 3 rounds. Returns { fails, oks }. */
@@ -19,7 +19,8 @@ function server() {
   call('msBootstrap');
   const H = (s, c) => vm.runInContext('msHash_(' + JSON.stringify(s) + ',' + JSON.stringify(c) + ')', rt.ctx);
   const boys = [['TEST-DP01', 'Made-up Boy A', '7411', 'grade 4'], ['TEST-DP02', 'Made-up Boy B', '7412', 'grade 4'], ['DPREAL01', 'Made-up Boy C', '7413', 'grade 4'],
-    ['TEST-DP03', 'Made-up Boy D', '7414', 'grade 1'], ['TEST-DP04', 'Made-up Boy E', '7415', 'grade 4'], ['TEST-DP05', 'Made-up Boy F', '7416', 'grade 4']];
+    ['TEST-DP03', 'Made-up Boy D', '7414', 'grade 1'], ['TEST-DP04', 'Made-up Boy E', '7415', 'grade 4'], ['TEST-DP05', 'Made-up Boy F', '7416', 'grade 4'],
+    ['TEST-DP06', 'Made-up Boy G', '7417', 'grade 4']];
   const roster = bk.tabs.MS_Roster.rows; boys.forEach((b, i) => { const row = roster[0].map(() => ''); row[0] = b[0]; row[1] = b[1]; row[5] = 'dpsalt' + i; row[6] = H('dpsalt' + i, b[2]); row[7] = true; row[8] = b[3]; roster.push(row); });
   vm.runInContext("CacheService.getScriptCache().put('ms_tok_dp-staff', JSON.stringify({role:'staff',sid:null,pid:null,staff:null,who:{id:'DPT',name:'Made-up Rebbe',role:'head'}}), 600)", rt.ctx);
   const place = (sid, key, level) => { try { call('libApply', 'dp-staff', { action: 'place', boys: [sid], key, level }); } catch (e) { fails.push('daily plan: placing ' + key + ' ' + level + ' failed: ' + e.message); } };
@@ -94,6 +95,29 @@ function server() {
     master(c.token, 'DPREAL01', r[3] || r[2]); const Bc = bonus('DPREAL01');
     chk(Bc.length === 1 && Bc[0].reason === 'Daily goal: 3 lessons today', "with the switch on 'test', a real boy is back on the bonus after 3 lessons (got " + JSON.stringify(Bc) + ')');
     vm.runInContext("TDL_LIVE = 'on'", rt.ctx); }
+  /* 7b. GAMES ARE CURRICULUM (school 2026-12-02, "Game is his Math"): a boy whose next Math step is a skill The Sky Bridges teaches has a
+     Math line that IS the game; a short try does not cover it, one FULL round (12+ answers) does; a boy whose Math step no game teaches
+     keeps his lesson line; still the same number of things a day */
+  chk(!L.items.find(x => x.k === 'MATH').game, 'a boy whose next Math step no game teaches keeps his Math lesson line (no game on it)');
+  place('TEST-DP06', 'MATH', 3);
+  const g6 = sign('7417'); if (chk(g6, 'made-up boy G could not sign in')) {
+    const M6 = g6.map || call('kmMyMap', g6.token), now6 = M6.subjects && M6.subjects.MATH && M6.subjects.MATH.now;
+    const keys = ev('Object.keys(GC_GAMES.sky.masters)');
+    if (chk(keys.indexOf(now6) >= 0, 'test set-up: a Level 3 Math boy\'s next step should be a math-facts skill (got ' + now6 + ')')) {
+      const G1 = call('tdlToday', g6.token), mL = G1.items.find(x => x.k === 'MATH');
+      chk(mL && mL.game && mL.game.id === 'sky' && mL.game.skill === 'GAME.sky' && mL.game.name === 'The Sky Bridges' && mL.n === 1 && mL.c === 0, 'his Math line is The Sky Bridges, not yet done (got ' + JSON.stringify(mL) + ')');
+      chk(!G1.items.some(x => x.k === 'GAME'), 'the game is his Math, not an extra line (same things a day)');
+      let NOW = Date.now(); vm.runInContext('gcNow_ = function () { return globalThis.__dpNow; };', rt.ctx);
+      const tick = ms => { NOW += ms; vm.runInContext('globalThis.__dpNow = ' + NOW, rt.ctx); }; tick(0);
+      const A1 = ev('GC_GAMES.sky.levels[0].items()'), right = d => ev('gcRight_(GC_GAMES.sky,"A1",' + JSON.stringify(d) + ')');
+      const play = n => { const st = call('gcStart', g6.token, 'TEST-DP06', 'sky'); tick(600000); const a = []; for (let i = 0; i < n; i++) a.push({ lv: 'A1', d: A1[i % A1.length], g: right(A1[i % A1.length]), ms: 1500 });
+        return call('gcSave', g6.token, 'TEST-DP06', 'sky', { id: st && st.id, mode: 'play', lv: 'A1', answers: a }); };
+      const s1 = play(5); chk(s1 && s1.ok, 'a short game try saves (got ' + JSON.stringify(s1).slice(0, 120) + ')');
+      chk(call('tdlToday', g6.token).items.find(x => x.k === 'MATH').c === 0, 'a short try (5 answers) does not cover his Math line');
+      const s2 = play(20); chk(s2 && s2.ok, 'a full game round saves (got ' + JSON.stringify(s2).slice(0, 120) + ')');
+      const G2 = call('tdlToday', g6.token), m2 = G2.items.find(x => x.k === 'MATH');
+      chk(m2.c === 1 && m2.ids[0] === 'GAME.sky' && G2.done === 1, 'one full round of The Sky Bridges covers his Math line (got ' + JSON.stringify(m2) + ')');
+    } }
   /* 8. a K-1 boy keeps his games-only day */
   const d = sign('7414'); chk(d && call('tdlToday', d.token) === null, 'a K-1 boy gets no list yet (his games-only home stays)');
   /* 9. only boys ask for a list */
