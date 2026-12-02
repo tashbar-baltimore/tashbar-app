@@ -95,7 +95,13 @@
   var GLOW = null;
   function glow() { if (GLOW) return GLOW; var c = document.createElement('canvas'); c.width = c.height = 64; var g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,246,200,1)'); r.addColorStop(0.35, 'rgba(255,214,110,.75)'); r.addColorStop(1, 'rgba(255,200,80,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); GLOW = c; return c; }
 
+  var SKYC = null;
   function drawSky(X, w, h, light) {
+    var key = Math.round(w) + 'x' + Math.round(h) + ':' + Math.round(light * 20) + ':' + S.dpr;
+    if (!SKYC || SKYC.key !== key) { var cv = document.createElement('canvas'); cv.width = Math.round(w * S.dpr); cv.height = Math.round(h * S.dpr); var Y = cv.getContext('2d'); Y.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); skyOnce(Y, w, h, light); SKYC = { key: key, cv: cv }; }
+    X.drawImage(SKYC.cv, 0, 0, w, h);
+  }
+  function skyOnce(X, w, h, light) {
     var g = X.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#5fb4ee'); g.addColorStop(0.6, '#a9dcf7'); g.addColorStop(1, '#e6f5fd'); X.fillStyle = g; X.fillRect(0, 0, w, h);
     var sun = X.createRadialGradient(w * 0.86, h * 0.1, 0, w * 0.86, h * 0.1, Math.max(w, h) * 0.45); sun.addColorStop(0, 'rgba(255,244,214,' + (0.55 + 0.35 * light) + ')'); sun.addColorStop(1, 'rgba(255,244,214,0)'); X.fillStyle = sun; X.fillRect(0, 0, w, h);
     X.fillStyle = 'rgba(160,190,215,.55)'; X.beginPath(); X.moveTo(0, h * 0.62);
@@ -241,7 +247,7 @@
   function loop() {
     if (!S) return; S.raf = requestAnimationFrame(loop);
     var t = now(), dt = t - (S.last || t); S.last = t;
-    if (!S.still && dt > 0 && dt < 1000) { S.ft.push(dt); if (S.ft.length > 40) S.ft.shift(); if (S.ft.length >= 30 && S.ft.reduce(function (a, b) { return a + b; }, 0) / S.ft.length > 45) { S.still = true; S.slow = true; S.dirty = true; } }
+    if (!S.still && S.view && t - (S.viewAt || t) > 1500 && dt > 0 && dt < 1000) { S.ft.push(dt); if (S.ft.length > 40) S.ft.shift(); if (S.ft.length >= 30 && S.ft.slice().sort(function (a, b) { return a - b; })[15] > 36) { S.ft = []; if (!S.low) { S.low = true; resize(); } else { S.still = true; S.slow = true; resize(); } } }   /* the middle frame of the last 30 is slower than 36 ms (under about 28 a second): first a softer, smaller picture, then the still picture */
     var V = S.cam, G = S.goal, moving = false;
     ['yaw', 'dist', 'h', 'zoom', 'cx', 'cy'].forEach(function (k) { var d = G[k] - V[k]; if (Math.abs(d) > 0.0005) { V[k] += d * (S.still ? 1 : 0.06); moving = true; } });
     for (var i = 0; i < 3; i++) { var d2 = G.target[i] - V.target[i]; if (Math.abs(d2) > 0.01) { V.target[i] += d2 * (S.still ? 1 : 0.06); moving = true; } }
@@ -251,7 +257,7 @@
   }
   function resize() {
     if (!S) return; var cv = S.cv, r = S.root.getBoundingClientRect(); S.w = r.width || innerWidth; S.h = r.height || innerHeight;
-    S.dpr = Math.min(2, W.devicePixelRatio || 1); if (S.slow) S.dpr = 1;
+    S.dpr = S.low ? 0.6 : Math.min(2, W.devicePixelRatio || 1); if (S.slow) S.dpr = 1;
     cv.width = Math.round(S.w * S.dpr); cv.height = Math.round(S.h * S.dpr);
     frame();
     S.dirty = true;
@@ -289,7 +295,7 @@
     return out.join('');
   }
   function homeScreen(note) {
-    S.screen = 'home'; home(); var v = S.view, k = K(), n = v.next, live = (S.regions || []).filter(function (R) { return R.live; });
+    S.screen = 'home'; S.anim = null; home(); var v = S.view, k = K(), n = v.next, live = (S.regions || []).filter(function (R) { return R.live; });
     var lit = v.light.lit, R0 = n ? regionOf(n.region) : live[0], nx = R0 ? nextOf(R0) : '';
     var line = lit ? 'You lit ' + lit + (lit === 1 ? ' lantern' : ' lanterns') + ' in the Kingdom. Every level you master lights one more.' : 'Master a level in a game, and its lantern lights up here.';
     S.say = (note ? note + ' ' : '') + line + (nx ? ' ' + nx : '') + (n ? ' Your next step: ' + n.text + '.' : '');
@@ -299,7 +305,7 @@
   }
   function regionScreen(id) {
     var R = regionOf(id); if (!R || !R.live) return homeScreen();
-    S.screen = 'region'; focus(R); var k = K(), g = R.games[0];
+    S.screen = 'region'; S.anim = null; focus(R); var k = K(), g = R.games[0];
     var chs = R.parts.map(function (p) {
       var tag = p.state === 'alive' ? 'Built for good' : p.state === 'waking' ? 'Waking up' : 'Asleep';
       return '<div class="kd-ch"><div><b>' + esc(p.name) + '</b><br><span class="kd-tag ' + p.state + '">' + tag + '</span></div><div class="kd-lamps" aria-label="' + p.lit + ' of ' + p.of + ' lanterns lit">' +
@@ -390,7 +396,7 @@
       if (!still) S.music = play('game-music-kingdom', 0.3); if (S.music) S.music.loop = true;
       call('gcKingdom', tok(), st().id).then(function (v) {
         if (!S) return; if (!v || !v.ok) return close(true);
-        S.view = v;
+        S.view = v; S.viewAt = now();
         S.regions = v.regions.map(function (R, i) { var o = JSON.parse(JSON.stringify(R)); o.pl = place(i, v.regions.length); o.life = R.live && R.of ? Math.min(1, R.lit / R.of + 0.2 * R.parts.filter(function (p) { return p.state !== 'asleep'; }).length / Math.max(1, R.parts.length)) : 0; return o; });
         S.dirty = true;
         if (opts.region) return regionScreen(opts.region);
