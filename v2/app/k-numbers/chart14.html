@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hundred Chart — Kindergarten Numbers</title>
+<!-- Kindergarten Numbers, Unit 14 "Counting to 100" (MAP.md "Hundred chart path": he fills missing numbers on the 100 chart and sees the patterns).
+     A row of the hundred chart hangs on the station board (twenty-one to thirty), with some numbers missing. The missing numbers wait below as cards.
+     The empty box that glows is next: he taps the card that goes there. When the row is full we read it, and the train shows it: three cars, thirty.
+     Round 4 is a COLUMN (four, fourteen, twenty-four...): "Look down. The four stays. Each one is ten more."
+     A slip: "Let's look." We count on from the box before it, and he finds the number. -->
+<script type="importmap">{ "imports": { "three": "./lib/three.module.min.js" } }</script>
+<link rel="stylesheet" href="frame.css"><link rel="stylesheet" href="unit6.css"><link rel="stylesheet" href="unit14.css">
+<style>
+#board{ position:absolute; left:50%; top:clamp(84px,13vh,104px); transform:translateX(-50%); z-index:6; background:#FFFDF6; border-radius:22px; padding:10px; box-shadow:0 6px 0 #D8C9A8, 0 12px 22px rgba(60,50,30,.18);
+  display:grid; gap:6px; pointer-events:none; }
+#board.row{ grid-template-columns:repeat(10, clamp(54px,7.4vw,96px)); }
+#board.col{ grid-template-columns:clamp(70px,10vh,96px); grid-auto-flow:row; left:clamp(12px,3vw,40px); top:clamp(84px,13vh,104px); transform:none; gap:4px; }
+#board .c{ height:clamp(48px,8.4vh,70px); border-radius:12px; background:#fff; border:3px solid #E7DCC4; display:flex; align-items:center; justify-content:center; gap:1px; padding:6px 4px; transition:transform .2s, background .2s; }
+#board.col .c{ height:clamp(36px,5.6vh,48px); padding:4px; }
+#board .c svg{ height:100%; width:auto; max-width:48%; }
+#board .c.c100 svg{ max-width:32%; }
+#board .c.blank{ border:3px dashed #B9A98A; background:#F6F1E6; }
+#board .c.next{ border:4px solid #FFC93D; background:#FFF6D6; box-shadow:0 0 0 5px rgba(255,201,61,.35); animation:pulse 1.2s infinite; }
+#board .c.lit{ background:#DFF5E6; border-color:#7BD39A; transform:translateY(-4px); }
+#board .c.ones svg:last-child{ filter:drop-shadow(0 0 4px #FFC93D); }
+#cards{ display:flex; gap:clamp(14px,2.6vw,28px); } #cards .numcard{ display:flex; gap:2px; cursor:pointer; width:auto; min-width:96px; padding:10px 14px; }
+#cards .numcard.used{ visibility:hidden; }
+@media (max-width:760px), (max-aspect-ratio:4/5){
+  #board{ top:76px; padding:8px; gap:5px; } #board.row{ grid-template-columns:repeat(5, 62px); } #board .c{ height:50px; } #board.col .c{ height:42px; } #board.col{ grid-template-columns:70px; left:10px; top:90px; }
+  #cards{ gap:12px; } #cards .numcard{ min-width:84px; padding:8px 10px; } }
+</style>
+</head>
+<body>
+<div id="world"></div>
+<div id="board" class="row"></div>
+<div id="game" class="locked"><div class="stage s6" id="stage">
+  <div class="ui" id="panel"><div id="cards"></div></div>
+</div></div>
+<script src="kit.js"></script><script src="frame.js"></script><script src="unit5.js"></script>
+<script type="module">
+import { mount, digits } from './train14.js';
+const $ = id => document.getElementById(id);
+let K, R, done;
+const band = () => [R && R.col ? (innerWidth < 760 ? 80 : 92) : $('board').getBoundingClientRect().bottom + 6, $('panel').getBoundingClientRect().top - 8];
+const cell = n => $('board').querySelector('.c[data-n="' + n + '"]');
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+/* nums: the numbers on the board in order; gaps: the missing ones (filled in order) */
+function board(nums, gaps, col) {
+  const b = $('board'); b.className = col ? 'col' : 'row';
+  b.innerHTML = nums.map(n => '<div class="c' + (n === 100 ? ' c100' : '') + (gaps.includes(n) ? ' blank' : '') + '" data-n="' + n + '">' + (gaps.includes(n) ? '' : digits(n)) + '</div>').join('');
+  $('cards').innerHTML = shuffle(gaps).map(x => '<button class="numcard btn3d" data-n="' + x + '" aria-label="' + x + '">' + digits(x) + '</button>').join('');
+  $('cards').querySelectorAll('.numcard').forEach(c => c.addEventListener('click', () => pick(+c.dataset.n, c)));
+  requestAnimationFrame(() => K.fit && K.fit());
+}
+function mark() { $('board').querySelectorAll('.c.next').forEach(c => c.classList.remove('next')); const g = R.gaps[R.k]; if (g != null) cell(g).classList.add('next'); }
+function fillCell(n) { const c = cell(n); c.classList.remove('blank', 'next'); c.innerHTML = digits(n); }
+function hooks() {
+  const g = R.gaps[R.k]; GAME.right = () => [{ tap: '#cards .numcard[data-n="' + g + '"]' }];
+  const others = R.gaps.slice(R.k + 1); GAME.wrong = others.length ? () => [{ tap: '#cards .numcard[data-n="' + others[0] + '"]' }] : null;
+}
+function open() { GAME.phase = 'answer'; FR.lock(false); mark(); hooks(); }
+async function lightRun(list, end) { for (let i = 0; i < list.length; i++) { const c = cell(list[i]); c.classList.add('lit'); await FR.say(FR.Word(list[i]) + (i === list.length - 1 ? (end || '.') : ','), { noRepeat: true }); } }
+function unlight() { $('board').querySelectorAll('.c.lit').forEach(c => c.classList.remove('lit')); }
+async function pick(n, el) {
+  NK.unlock(); if (GAME.phase !== 'answer') return; GAME.phase = 'busy'; FR.lock(true); const g = R.gaps[R.k];
+  if (n === g) { el.classList.add('used'); NK.sound.pop(); fillCell(n); R.k++;
+    if (R.k < R.gaps.length) { await FR.say(FR.Word(n) + '!', { noRepeat: true }); return open(); }
+    return finish(); }
+  FR.oops(el); R.misses++;
+  const i = R.nums.indexOf(g), from = Math.max(0, i - 2);
+  await FR.say(R.col ? "Let's look down. Each one is ten more." : "Let's look. Count on with me.");
+  await lightRun(R.nums.slice(from, i)); cell(g).classList.add('lit'); await FR.wait(500);
+  await FR.say('Next is ' + FR.word(g) + '. Find ' + FR.word(g) + '.'); unlight(); open();
+}
+async function finish() {
+  mark(); await FR.say(R.col ? 'Read it down with me.' : R.i === 0 ? 'Read the row with me.' : 'Read the end with me.', { noRepeat: true });
+  await lightRun(R.col || R.i === 0 ? R.nums : R.nums.slice(-3), '!'); unlight();
+  if (!R.col) { const t = R.nums[R.nums.length - 1] / 10; K.set(t, 0); for (let i = 0; i < t; i++) K.tag(i, (i + 1) * 10); await FR.say(FR.Word(t) + (t === 1 ? ' car is ' : ' cars is ') + FR.word(t * 10) + '!'); }
+  else await FR.say('The ' + FR.word(R.nums[0]) + ' stays. Ten more each time!');
+  const d = done; done = null; d(R.misses === 0);
+}
+/* [first number, count, missing, column?] */
+const PLAN = [[21, 10, [23, 26, 29]], [41, 10, [44, 45, 48]], [61, 10, [62, 67, 70]], [4, 10, [34, 64, 84], true], [81, 10, [83, 86, 89]], [91, 10, [93, 98, 100]]];
+function play(F, i) {
+  return new Promise(async res => {
+    const [a, c, gaps, col] = PLAN[i]; const nums = Array.from({ length: c }, (_, j) => col ? a + j * 10 : a + j);
+    R = { nums, gaps, col: !!col, k: 0, misses: 0, i }; done = res; GAME.phase = 'busy'; F.lock(true); board(nums, gaps, col);
+    K.set(col ? 0 : Math.floor((a - 1) / 10), 0); K.untagAll();
+    if (col) { await F.say('Look down this time.'); await F.say('Four, fourteen, twenty-four... ten more each time.'); }
+    else await F.say(i === 0 ? 'Some numbers fell off the board!' : 'Some numbers are missing.');
+    open(); await F.say('Tap the number for the shining box.', { repeat: 'Count on to the shining box. Tap that number.' });
+  });
+}
+FR.game({
+  id: 'u14-chart', title: 'Hundred Chart', rounds: 6,
+  hero: '<div class="hero6"><img src="art/mendy-happy.png" alt=""></div>',
+  init() { K = mount($('world'), { kids: [], band });   /* no boys here: the board would cover their heads */ },
+  demo: async F => {
+    const nums = Array.from({ length: 10 }, (_, j) => 11 + j); R = { nums, gaps: [14, 17], k: 0, misses: 0, col: false }; board(nums, [14, 17]); K.set(1, 0); mark();
+    await F.say('Watch me fill the board.'); await F.say('Eleven, twelve, thirteen... next is fourteen!');
+    await F.handTo($('cards').querySelector('[data-n="14"]')); await F.handTap(); $('cards').querySelector('[data-n="14"]').classList.add('used'); fillCell(14); R.k = 1; mark();
+    await F.say('Fifteen, sixteen... next is seventeen!'); await F.handTo($('cards').querySelector('[data-n="17"]')); await F.handTap(); $('cards').querySelector('[data-n="17"]').classList.add('used'); fillCell(17); mark(); F.handHide();
+    await F.say('All filled in!');
+  },
+  round: (F, i) => play(F, i),
+  endSay: s => s >= 2 ? 'You filled the hundred chart!' : 'Good counting! Let\'s play once more.'
+});
+</script>
+</body>
+</html>

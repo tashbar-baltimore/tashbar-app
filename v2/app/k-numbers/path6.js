@@ -187,7 +187,7 @@ export function mount(host, opt) {
     pan(d) { follow(Math.max(opt.from, Math.min(opt.to, Math.round(wantX / STEP) + opt.from + d))); },
     petals, fit, narrow,
     lift(n) { const g = stones[n - opt.from], t0 = performance.now(); (function f() { const t = Math.min(1, (performance.now() - t0) / T(500)); g.position.y = Math.sin(Math.PI * t) * 0.25; if (t < 1) requestAnimationFrame(f); })(); },
-    destroy() { alive = false; renderer.dispose(); }
+    destroy() { alive = false; removeEventListener('resize', fit); renderer.dispose(); renderer.domElement.remove(); layer.remove(); }   /* (Unit 14 makes a new path each round) */
   };
   fit(); addEventListener('resize', fit); requestAnimationFrame(frame);
   return api;

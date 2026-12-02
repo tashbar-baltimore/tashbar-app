@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Count On From Here — Kindergarten Numbers</title>
+<!-- Kindergarten Numbers, Unit 14 "Counting to 100" (MAP.md "Count on from here": "Start at 47, count 5 more." He hops along).
+     The garden path from Unit 6, now with any numbers (forty-six to fifty-five). Mendy stands on the start number; the panel shows it big,
+     and one empty dot for each hop. He taps the next stone: Mendy hops, we say the number, a dot fills. Crossing a ten: "Fifty! A new ten."
+     A slip (a stone that is not next): "Look. Mendy is on forty-nine. One hop at a time." The next stone shines. -->
+<script type="importmap">{ "imports": { "three": "./lib/three.module.min.js" } }</script>
+<link rel="stylesheet" href="frame.css"><link rel="stylesheet" href="unit5.css"><link rel="stylesheet" href="unit6.css"><link rel="stylesheet" href="unit14.css">
+<style>
+#hops{ display:flex; gap:8px; align-items:center; background:#fff; border-radius:20px; padding:10px 14px; }
+#hops .d{ width:clamp(28px,4.4vh,38px); height:clamp(28px,4.4vh,38px); border-radius:50%; border:4px dashed #B9A98A; background:#F6F1E6; transition:all .25s; }
+#hops .d.on{ border:4px solid #2E9E5B; background:#4CC27A; transform:scale(1.08); }
+#hops b{ font:900 clamp(30px,5vh,44px)/1 system-ui, sans-serif; color:#22B45E; margin-right:4px; }
+@media (max-width:760px), (max-aspect-ratio:4/5){ #hops{ gap:6px; padding:8px 10px; } #hops .d{ width:28px; height:28px; } }
+</style>
+</head>
+<body>
+<div id="world"></div>
+<div id="game" class="locked"><div class="stage s6" id="stage">
+  <div class="ui" id="panel"><div class="goal" id="goal"></div><div id="hops"></div></div>
+</div></div>
+<script src="kit.js"></script><script src="frame.js"></script><script src="unit5.js"></script>
+<script type="module">
+import { mount } from './path6.js';
+import { digits } from './train14.js';
+const $ = id => document.getElementById(id);
+let P, M, R, done;
+const band = () => [innerWidth < 760 ? 80 : 92, $('panel').getBoundingClientRect().top - 8];
+/* a new path for each start number: from one before it to two past the end */
+function path(s, k) {
+  if (P) P.destroy(); const to = Math.min(100, s + k + 2), from = Math.max(0, Math.min(s - 1, to - 9));
+  P = mount($('world'), { from, to, kids: ['mendy'], band }); M = P.kids.mendy; M.lift = 1.1; M.place(s); P.onStone = (n, el) => hopTo(n, el); P.focus(Math.min(to, s + 2), true);
+}
+function panel(s, k, did) { $('goal').innerHTML = '<span class="big">' + digits(s) + '</span>';
+  $('hops').innerHTML = '<b>+</b>' + Array.from({ length: k }, (_, j) => '<span class="d' + (j < did ? ' on' : '') + '"></span>').join(''); }
+function hooks() {
+  const nx = M.n + 1, bad = nx + 1 <= R.to ? nx + 1 : M.n;
+  GAME.right = () => { P.focus(nx, true); return [{ tap: '.stone[data-n="' + nx + '"]' }]; };
+  GAME.wrong = () => { P.focus(bad, true); return [{ tap: '.stone[data-n="' + bad + '"]' }]; };
+}
+function open() { GAME.phase = 'answer'; FR.lock(false); hooks(); }
+async function hopTo(n, el) {
+  if (GAME.phase !== 'answer') return; GAME.phase = 'busy'; FR.lock(true);
+  if (n === M.n + 1) {
+    el.classList.remove('hint'); M.pose('happy'); await M.hop(n); M.pose('idle'); R.did++; panel(R.s, R.k, R.did);
+    await FR.say(FR.Word(n) + (n % 10 === 0 ? '! A new ten.' : R.did === R.k ? '!' : ','), { noRepeat: true });
+    if (R.did < R.k) return open();
+    await FR.yes(el, FR.Word(R.s) + ' and ' + FR.word(R.k) + ' more is ' + FR.word(n) + '!'); const d = done; done = null; return d(R.misses === 0);
+  }
+  FR.oops(el); R.misses++; const nx = M.n + 1;
+  await FR.say('Look. Mendy is on ' + FR.word(M.n) + '. One hop at a time.'); P.focus(nx); P.glow(nx, true);
+  await FR.say('What comes after ' + FR.word(M.n) + '? Tap the shining stone.'); P.glow(nx, false); P.el(nx).classList.add('hint'); open();
+}
+/* [start, how many more] */
+const PLAN = [[47, 5], [23, 4], [58, 3], [36, 6], [69, 3], [85, 5]];
+function play(F, i) {
+  return new Promise(async res => {
+    const [s, k] = PLAN[i]; GAME.phase = 'busy'; F.lock(true); path(s, k); R = { s, k, to: Math.min(100, s + k + 2), did: 0, misses: 0 }; done = res; panel(s, k, 0);
+    await F.say('Mendy starts at ' + F.word(s) + '.'); await F.say('Count ' + F.word(k) + ' more. One dot is one hop.'); open();
+    await F.say(i === 0 ? 'Tap the next stone.' : 'Hop, hop! Tap the next stone.', { repeat: 'Mendy is on ' + F.word(s) + '. Tap the stone after it.' });
+  });
+}
+FR.game({
+  id: 'u14-hop', title: 'Count On From Here', rounds: 6,
+  hero: '<div class="hero6"><img src="art/mendy-happy.png" alt=""></div>',
+  init() { path(18, 3); panel(18, 3, 0); },
+  demo: async F => {
+    R = { s: 18, k: 3, to: 23, did: 0, misses: 0 }; await F.say('Start at eighteen. Count three more. Watch me.');
+    for (const n of [19, 20, 21]) { P.focus(n, true); await F.handTo(P.el(n)); await F.handTap(); M.pose('happy'); await M.hop(n); M.pose('idle'); R.did++; panel(18, 3, R.did);
+      await F.say(F.Word(n) + (n === 20 ? '! A new ten.' : n === 21 ? '!' : ','), { noRepeat: true }); }
+    F.handHide(); await F.say('Eighteen and three more is twenty-one!');
+  },
+  round: (F, i) => play(F, i),
+  endSay: s => s >= 2 ? 'Great hopping! You count on from anywhere!' : 'Good counting! Let\'s play once more.'
+});
+</script>
+</body>
+</html>
