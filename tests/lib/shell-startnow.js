@@ -21,7 +21,10 @@ module.exports.page = async function (pg, map) {
     const U = TLCORE.units, made = [];
     try {
       SRV.token = 't'; window.SH_LIVE = 'on';
-      const M = JSON.parse(JSON.stringify(map)); M.grade = 5; const remap = () => { window.TL_MAP = JSON.parse(JSON.stringify(M)); };   /* the made-up server has no check to give, so the page marks the level "no check"; each step starts from his real map */
+      const M = JSON.parse(JSON.stringify(map)); M.grade = 5;
+      /* the server's level check engine is off (HoS 2026-12-01, #1164: PF_LC.ON false), so no level waits on a real map; the page is
+         still tested with a check waiting at his Math level, as it would if the engine came back on */
+      { const L = Number((/\.L(\d\d)\./.exec(String(M.subjects && M.subjects.MATH && M.subjects.MATH.now)) || [0, 5])[1]); M.lc = M.lc || {}; ['MATH', 'READ'].forEach(k => { if (!Array.isArray(M.lc[k])) M.lc[k] = [0, 0, 0, 0, 0, 0, 0, 0, 0]; }); M.lc.MATH = M.lc.MATH.slice(); M.lc.MATH[L - 1] = 1; M.lc.min = M.lc.min || {}; M.lc.min.MATH = (M.lc.min.MATH || [3, 3, 3, 3, 3, 3, 3, 3, 3]).slice(); } const remap = () => { window.TL_MAP = JSON.parse(JSON.stringify(M)); };   /* the made-up server has no check to give, so the page marks the level "no check"; each step starts from his real map */
       remap(); A.st = loadStudent({ id: M.sid, name: 'Made-up Boy A' }); A.st.skills = {}; A.view = 'hub'; await clear();
       o.step = 'level check'; /* 1. the level check: waiting at his Math level */
       const goMath = () => { if (typeof SHK.trail === 'function') SHK.trail('MATH'); else SHK.go('map'); };   /* his Math world on My learning (an earlier test may have left another subject there) */
