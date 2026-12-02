@@ -86,3 +86,66 @@ Pictures: `v2/screens/k-clarity/numbers-d-<game>-before-chromebook.jpg` and `-af
 New tests: `v2/tests/k-clarity-numbers.js` now checks the orchard (apples never touch, even squeezed; the spread-out row is longer; no apples on the trees; see-saw apples apart) at both sizes. `KNUM_ONLY=a.html,b.html` lets a builder run only some games in `k-numbers-games.js` (unset = every game, as before).
 
 Choices made without asking (as a kindergarten teacher would): the apple tree keeps its leaves but no apples (an apple falling out of a tree is still natural); the see-saw on a phone uses rows of three instead of five, because a five-wide row would make every apple tiny; Unit 8 did not need a bigger change.
+
+## review-numbers: independent review of every Numbers game (Units 1–8)
+
+A fresh reviewer (who built none of it) looked at every game's pictures (a round, right after a wrong move, the end, a phone round) and read every game's spoken lines and wrong-move help, and scored each 1–5: "Would a 5-year-old know exactly what to do, and what is being taught, without an adult?"
+(numbers-a and numbers-d had not marked themselves done; their sections above are complete and they had been idle for hours, so the review went ahead.)
+
+**Round 1 scores**
+
+| Unit | Scores |
+|---|---|
+| 1 | Learn it 4 · Meet 1,2,3 4 · Meet 4 and 5 4 · Match it 4 · Finger flash 4 · Peek 4 · Find the mistake 4 · Show me 4 |
+| 2 | Learn it 4 · Count and jump 4 · What comes next 3 · Countdown 3 · Find the mistake 3 · Count with me 3 |
+| 3 | Learn it 4 · Touch and count 4 · Give me 4 · Mix it up 4 · Find the mistake 3 · Show me 4 · Review 4 |
+| 4 | Learn it 5 · Trace it 4 · Empty plate 3 · Fill the frame 4 · Match the number 4 · Fix the frame 3 · Show me 3 · Review time 4 |
+| 5 | Learn it 4 · Fill the frame 4 · Bead push 4 · Two hands 4 · Trace it 4 · Find the mistake 4 · Review time 3 · Show me 4 |
+| 6 | Learn it 4 · Path race 4 · Where does it go 3 · Big steps 4 · Find the mistake 3 · Review time **2** · Show me 4 |
+| 7 | Learn it 4 · Line them up 3 · Which is more 3 · One more, one less 3 · The see-saw 4 · Find the mistake 3 · Review time 4 · Show me 3 |
+| 8 | Learn it 4 · How many hiding 3 · Shake and spill 3 · Bond builder 3 · Find the mistake 3 · Review time 3 · Show me 3 |
+
+Everything scored 3 or lower is being fixed (rows below), then scored again.
+
+**Round 1 fixes (by unit):** Unit 2: the answer stones show their own dots (no more three identical speaker pictures), 6–10 as two big rows of five; skip's "said" bubbles are big and glow with their stone. Unit 3: twice's touch marks are big gold stars and the help counts them. Unit 4: zero4's hand starts as a fist; mistake4 shows the friend and never an empty frame; check4 is one job per round (build OR fingers: each number is asked one way, 12 rounds, not both ways in 18; a teacher's choice to keep the check short). Unit 5: review5 asks only what Unit 5 taught, answered on two hands or by tracing. Units 6–7: calm plain world (no painted garden, trees, flowers or petals), bigger number signs, review6's flowers one kind in a clear row in their own card, where6 on a phone brings the empty stones into view, mistake6 swaps only neighbours within 0–5 with that stretch glowing, the picnic boys stand on mats the colour of their blanket and the voice says so, apples twice as big, both blankets glow when he must tap one, the apples wait under a cloth, a big apple button instead of a half-hidden tree. Unit 8: the kitchen is just the table seen from above (things fill the screen), plates match their bond circles, the help counts the plates aloud (no finger talk with no hand), one tool per round, red and yellow hands on big cards, the total card that gave the answer away is gone. Every Numbers game test passes.
+
+**Team choices (a kindergarten teacher's, written down for Esti):** wrong-move help is least-to-most: the first miss shows the picture or groups again, the second says the exact fix ("You have four. Put one down."); a "Show me" check shows the right answer after a miss and moves on (it is a check, not a lesson).
+
+**Round 2 scores (a new reviewer):** Units 1–5 and 8 all 4 or 5 (Fill the frame 5, Ten-frame 5). Still 3: skip (Unit 2), steps6, mistake6 (Unit 6), pairs7, build7, mistake7, review7 (Unit 7). Being fixed, then scored again.
+
+
+### numbers-b, extra fixes found by the first numbers-b session (added after the takeover)
+The first numbers-b session (claim `numbers-b`) played every Unit 3 and 4 game too. These five fixes were not in the takeover's changes, so they are added here:
+| Game | What was wrong | What changed |
+|---|---|---|
+| Give me (giveme) | The plate and rolls used only the left 60% of the screen; the right 40% was empty sky with just the check button. | The kitchen scene takes most of the screen (no hands in this game), so plate and rolls are bigger. |
+| Review (review3) | "What comes next" stones were small flat blank ovals (about 30 px tall). | Big stones (up to 130 px), still lighting one by one. |
+| Empty plate (zero4) | Five cookies (bonus) were piled on top of each other. | Cookies spread across the plate and are a bit smaller at 4 or 5, so none overlap. |
+| Match the number (match4) | After a match, the small finger picture covered one of the things to count; on a phone the big numeral tag covered half the fruit. | The finger picture sits under the card (room made for it); the tag is smaller on a phone and sits on the corner. |
+| Review time (review4) | The challah rolls in the tray were small. | Bigger rolls (up to 104 px), wider tray. |
+
+**Round 3 (review-numbers-takeover-2, 2026-11-27 evening; the first takeover stopped at 17:52 when its helpers hit a usage limit).** Helper fixes wA (skip) and wC (Unit 8) were finished and merged (wA greyed the thumbs-up and never brightened it again: fixed). Three fresh reviewers in turn looked at full-look pictures of every round (Chromebook and phone, one wrong move) and read each game's lines and wrong-move help.
+
+| Game | Round 3 first score | Fixed | Final score |
+|---|---|---|---|
+| Unit 2 Find the mistake (skip) | 3 | No stone stays bright after the count; on a phone the thumbs-up is no bigger than a stone; a stone he counted right gets a green tick; the demo starts "Watch me" | **4** |
+| Unit 6 Where will Mendy land? (steps6) | 4 | — | **4** |
+| Unit 6 Find the mistake (mistake6) | 3, 3, 3 | Spinner keeps its dots and Avi's start stone stays marked; on a phone start and landing are both on screen; the help counts hops ("One hop, two hops. Avi goes on three."); on mixed-up stones "Two goes here. This says three!"; the demo is the same job he then does | **4** |
+| Unit 7 Line them up (pairs7) | 4 | Left-over apples wait in their own row in the line-up | **4** |
+| Unit 7 One more, one less (build7) | 3 | The help SHOWS how (Dovid's apples on Shmuel's blanket, one drops in or lifts away); the first line says what to tap; the check is grey until the apples change | **4** |
+| Unit 7 Find the mistake (mistake7) | 3, 3 | The pointing hand hides after each "Watch me" (it stayed on screen); squeezed apples stand apart; a wrong fix shows how; the voice says how before a fix | **4** |
+| Unit 7 Review time (review7) | 4 | — | **4** |
+| Unit 8 How many hiding (hide8) | 4 | "Watch the towel!" (no "close your eyes"); plain cloth and kugel | **4** |
+| Unit 8 Show me (check8) | 4 | Bigger number bond and cards | **4** |
+| Unit 8 Review time (review8) | 2 (4 of 6 rounds not seen before) | Ten-frame and hands rounds fill the screen (the play area had shrunk to 122 px and the frame sat off screen); finger-down button under the fist; kugel = kugel on the "same" button; plates apart, slices inside the rim; "Watch me" before frame and one-more rounds; a right one more drops into the marked spot | **4** |
+
+**Every Numbers game, Units 1–8, now scores 4 or 5** (Units 1–5 and 8 from round 2, the rest from round 3). Tests: every changed game's test and the Numbers clarity checks pass.
+**Team choices (written down for Esti):** 6–10 stay drawn as a full row of five and the rest (ten-frame structure) rather than dice patterns; mistake6 keeps both kinds of slip (hops and swapped numbers), each with its own "Watch me".
+
+### polish-numbers (small points the round 3 reviewers listed for games already at 4)
+| Game | Point | Change |
+|---|---|---|
+| How many hiding (hide8), Show me (check8) | The question never said to answer on his fingers | "How many hide? Show me on your fingers." |
+| Review time (review7) | On a phone, nobody says what the arrows do | Round 1 on a phone: "Tap the arrows to see more stones." |
+| Find the mistake (skip) | A code note still said the stones are plain | Note updated (they show their own dots faintly) |
+| Seen, not changed | steps6 Mendy stands beside stone 0 (the path's way of showing where he is, in every Unit 6 game); skip's 6–10 bubbles are small on a phone (five stones must fit a row); the finger-down button fades when the hand is empty (nothing to put down) | Left as is (team choice) |

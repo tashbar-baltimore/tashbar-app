@@ -16,7 +16,7 @@
         {q:'At the end, the hero comes home changed. How do we know he has changed?', o:['he does for someone else what was done for him','he forgets the trip','he never travels again'], how:'The return shows the change: the hero now gives what he was given.'}
       ],
       practice:[
-        {t:'order', q:'Put the stages of the journey pattern in order.', tiles:['the call','the departure','the guide','the tests','the return'], h:'Leave, learn, come back changed.'},
+        {t:'order', q:'Put Benny\'s stages in order.', tiles:['the call','the dark moment','the guide','the tests','the return'], h:'Leave, lose hope, get help, be tested, come back changed.'},
         {t:'pairs', q:'Match each part of Benny\'s story to its stage.', pairs:[['his brother\'s chasuna, far away','the call'],['Mr. Ashkenazi','the guide'],['asking strangers for a ride','the tests'],['sharing his apple with a younger boy','the return']], h:'Which stage does each moment play?'},
         {t:'sort', q:'Stage, or just a detail?', bins:[{id:'s',label:'a stage of the pattern'},{id:'d',label:'a detail'}], items:[{label:'the bus breaks down',bin:'s'},{label:'an old man offers help',bin:'s'},{label:'the bus seats are blue',bin:'d'},{label:'he packed two apples',bin:'d'}], h:'Does it move the hero along the journey?'},
         {t:'spotall', q:'Tap every sign that the hero has changed at the return.', cells:[{label:'he helps someone else the way he was helped',ok:true},{label:'he can do alone what he could not before',ok:true},{label:'he understands something new',ok:true},{label:'he gets home on time',ok:false}], h:'Change is inside the hero, not just on the map.'},
@@ -302,6 +302,108 @@
         {type:'cloze', t:'The slow middle of a story is often where the hero is ___.', o:['tested','asleep','finished'], a:'tested', say:'Challenge! Tap the word that fits.', how:'What happens to Benny on page 3?'}] }
   };
 
+  /* NEW LESSONS (HoS 2026-11-27, docs/lesson-redesign/DESIGN.md): these lessons play THINK, LEARN, TRY IT, SHOW ME, DONE.
+     Words in *stars* are key words. The check questions (Show me) are unchanged. Board row R5, batch 3. */
+  var NL = function (id, f) { var b = BITE[id]; if (!b || !b.do || !b.your) return; f(b, b.do, b.your); delete b.do; delete b.your; delete b.ready; };
+
+  NL('READ.LIT.L09.11', function (b, D, Y) {
+    b.hook = { kind: 'notice', pic: '🧭', t: 'A boy leaves home. A wise man helps him. He comes home changed.',
+      q: 'What do you notice about this plot?', o: ['Many stories go this way', 'Only one story goes this way', 'It is a brand-new idea'],
+      pay: 'Many stories walk the *same road*: call, guide, tests, *return*.' };
+    b.learn = [
+      { t: 'Read Benny\'s story. Watch for each *stage* of his road.', act: D[0] },
+      { t: 'Build Benny\'s *road*: one moment for each *stage*.', act: { type: 'storymap', slots: ['The call', 'The dark moment', 'The guide', 'The tests', 'The return'],
+        cards: ['Ezra\'s chasuna, 500 miles away', 'The bus breaks down in the rain', 'Mr. Ashkenazi: "You will ask."', 'Asking strangers, lifting a suitcase', 'Half his apple for a younger boy'], extra: ['He packed a bag of pretzels'],
+        say: 'Tap a moment, then tap its stage.', how: '*Call*: why he must go. *Dark moment*: all seems lost. *Guide*: shows how. *Tests*: hard choices. *Return*: he gives back.' } },
+      { who: { q: 'Who is the *hero*: Benny or Mr. Ashkenazi?', o: [['Shmuel', 'Mr. Ashkenazi: he finds the train'], ['Tzvi', 'Benny: he asks and he helps']], a: 1,
+        why: 'The *guide* shows the way. The *hero* walks it.' } },
+      { t: '*Teach it back*: an old book, the same road. Tell your chavrusa.', act: { type: 'match',
+        pairs: [['A boy leaves home after his father dies', 'the call'], ['A Highland fighter shows him the way', 'the guide'], ['Shipwrecked, alone on an island', 'the dark moment'], ['He returns and claims his family\'s house', 'the return']],
+        say: 'Match the old book to the stages. Then teach it.', how: 'This book is 140 years old. Same *stages*, same *road*.' } }];
+    b.play = [
+      { type: 'sort', mis: true, bins: ['A stage of the road', 'Just a detail'], cards: [['The bus breaks down in the rain.', 0], ['He packed two apples.', 1], ['An old man offers help.', 0], ['He packed a bag of pretzels.', 1], ['He shares his apple at the end.', 0]],
+        say: 'Watch the trap! A stage, or just a detail?', how: 'The apple comes twice! Ask: does it move the *hero* along his road?' },
+      Y[0],
+      { type: 'listen', hear: 'A lighthouse keeper teaches a lost boy to read the stars. Years later, that boy guides his little cousin home by the stars.',
+        o: ['the guide, then the return', 'the call, then the guide', 'the dark moment, then the call'], a: 'the guide, then the return',
+        cap: 'Which two stages are these?', say: 'A new story! Name the two stages.', how: 'Who *shows* the way? Who *gives back* what he got?' },
+      { type: 'evidence', q: 'Which moment shows Benny has changed?', p: ['He asks a younger boy, "Your first time traveling alone?"', 'He reaches Cleveland at nine o\'clock.', 'He changes into his suit in the car.'], a: 0,
+        look: 'he gives what he was given', say: 'Find the sign that he changed.', how: 'What did *Mr. Ashkenazi* do for him? Who does Benny do it for?' }];
+    Y[0].q = 'Which sentence shows Benny helping someone before he gets his ride?'; Y[0].how = 'Read page 3: the woman with the baby.';
+    b.done = 'A new story can walk an old road: *call*, *dark moment*, *guide*, *tests*, *return*.'; });
+
+  NL('READ.LIT.L09.12', function (b, D, Y) {
+    b.hook = { kind: 'predict', pic: '🎬', t: 'Gavriel will film Benny\'s story. He has only ten minutes.',
+      q: 'What will he have to do?', o: ['Cut some scenes', 'Keep every page', 'Make it two hours'],
+      pay: 'He *cuts* to fit the *time*. And he turns *thoughts* into pictures.' };
+    b.learn = [
+      { t: 'A book can tell *thoughts*. A film must *show* them.', act: Y[2] },
+      { t: 'Who does it better: the *book* or the *film*?', act: { type: 'sort', bins: ['The book', 'The film'],
+        cards: [['what Benny thinks as he asks', 0], ['rain drumming on the bus roof', 1], ['why asking was so hard for him', 0], ['the fields going by at dusk', 1]],
+        say: 'Book or film: which shows it better?', how: '*Thoughts* need words. *Sound* and motion need a film.' } },
+      { who: { q: 'The film *cut* the math test. Is the film wrong?', o: [['Dovid', 'Yes: it changed the book'], ['Mendel', 'No: the story still means the same']], a: 1,
+        why: 'Films must *cut*. Ask: does the *meaning* survive?' } },
+      { t: '*Teach it back*: three film tools. Tell your chavrusa why.', act: { type: 'match',
+        pairs: [['a voice-over of Benny', 'shows his thoughts'], ['cut the math test', 'fits the time'], ['soft, low music', 'tells us how to feel']],
+        say: 'Match each film tool to its job. Then teach it.', how: 'Ask *why* the director made each change.' } }];
+    Y[2].how = 'A film can show a *face*, or use a *voice-over*. Which moment is only in his mind?';
+    D[1].cards = D[1].cards.concat([['the husband and his brother become one driver', 0]]); D[1].how = 'Does the story still mean the same? Two people made one saves *time*.';
+    b.play = [D[1],
+      { type: 'listen', hear: 'The film cuts the suitcase. Benny just gets a ride from a family.', o: ['it breaks the meaning', 'it keeps the meaning', 'it fits the music'], a: 'it breaks the meaning',
+        cap: 'Is this a good cut?', say: 'Judge this cut. Does the meaning survive?', how: 'Why did the family give him a *ride*?' },
+      { type: 'proof', text: 'C68.JRN.01', q: 'Which sentence says, in plain words, that asking was Benny\'s hardest job?', proof: 'Asking was the hardest part', look: 'Benny\'s inner feeling', say: 'Find the proof. A film must show this.', how: 'Read the start of page 3.' },
+      { type: 'order', steps: ['Read the scene in the book.', 'Watch the same scene in the film.', 'List what the film changed.', 'Ask why, and if the meaning survives.'],
+        say: 'Put the steps for comparing in order.', how: 'Book first, then film, then *why*.' }];
+    b.done = 'A film *shows* thoughts, *cuts* to fit the time, and uses *music* for mood.'; });
+
+  NL('READ.LIT.L09.13', function (b, D, Y) {
+    b.hook = { kind: 'whatswrong', pic: '💭', t: 'Yehuda says: "To me, Benny\'s story means luck."',
+      q: 'What is wrong with his reading?', o: ['The story points the other way', 'Nothing: it is his view', 'It is too short'],
+      pay: 'Benny *earned* every step: he asked, and he helped. A reading must *fit the text*.' };
+    b.learn = [
+      { t: 'A *theme* says what it *means*. A summary says what happened.', act: D[1] },
+      { t: 'Now *prove* it. Match each reading to a moment.', act: Y[1] },
+      { who: { q: 'Chaim reads it as "*Kindness opens doors*." His proof: "I just feel it."', o: [['Pinny', 'Good: it is his own reading'], ['Leibel', 'Not yet: he needs proof from the text']], a: 1,
+        why: 'Your reading is yours. The *proof* comes from the *text*.' } },
+      { t: '*Teach it back*: say what it means to *you*. Then order the steps.', act: Y[3] }];
+    Y[3].say = 'Put the steps in order. Then teach them.'; Y[3].how = 'First the *meaning*, then the *proof*, then the *check*.';
+    b.play = [
+      { type: 'sort', mis: true, bins: ['The story supports it', 'The story does not'], cards: [['Benny was never afraid on the trip.', 1], ['Help comes when you help others.', 0], ['Strangers are never helpful.', 1], ['Doing hard things grows you up.', 0]],
+        say: 'Watch the trap! Does the story back it up?', how: 'Check the text. Did his voice come out *small*? Who helped him?' },
+      Y[0], Y[2],
+      { type: 'listen', hear: 'Yehuda says the story means asking is weak. His proof: Benny wanted to sit down and wait.',
+        o: ['the text points the other way: he asks anyway', 'supported: that sentence is in the story', 'it is a summary'], a: 'the text points the other way: he asks anyway',
+        cap: 'Is his reading proved?', say: 'Check his proof against the whole story.', how: 'What did Benny *do* next?' }];
+    Y[0].q = 'Which sentence tells, in Benny\'s own words, what he learned about asking?';
+    Y[2].how = 'Did waiting help Benny, or did *asking*?';
+    Y[2].p = Y[2].p.map(function (x) { return /luck/.test(x) ? 'Waiting quietly is always the safest choice.' : x; });
+    b.done = 'Say what a story *means to you*. Then *prove* it from the text, and *check* it.'; });
+
+  NL('READ.FLU.L09.03', function (b, D, Y) {
+    b.hook = { kind: 'compare', pic: '🎤', t: 'Two boys practice Akiva\'s last line. Gedalya rushes it. Nachum stops, then says it slowly.',
+      q: 'Whose line will people remember?', o: ['Gedalya\'s fast one', 'Nachum\'s slow one', 'Both the same'],
+      pay: 'Nachum wins. The *pause* makes room. Then the *slow* line *lands*.' };
+    b.learn = [
+      { t: 'Read Akiva\'s speech. Find his *big lines*.', act: D[0] },
+      { t: 'Plan it like a speaker. How should each line *sound*?', act: { type: 'storymap', slots: ['Keep the pace', 'A beat between each part', 'Long pause, then slowly'],
+        cards: ['To our parents: thank you.', 'Check it. Be fair. Tell the truth.', 'Good. Now do it better.'],
+        say: 'Build the speaker\'s plan for three lines.', how: 'Which line is a *list*? Which is the line to *remember*? Mark it: / short pause, // long pause.' } },
+      { t: 'Pause *after* a big sentence, before a new *idea*. Mark it //.', act: { type: 'evidence',
+        q: 'Akiva: "It is a good promise for a whole life. So to my friends..." Where is the long pause?', p: ['after "a whole life."', 'after "So to my"', 'after "friends"'], a: 0,
+        look: 'the end of a big idea', say: 'Where does one idea end?', how: 'Finish the big *sentence*. Then pause.' } },
+      { who: { q: 'How do you read "Check it. Be fair. Tell the truth."?', o: [['Yosef', 'All in one quick breath'], ['Ari', 'Each part strong, a beat between']], a: 1,
+        why: 'A list is built to be *heard*. Give each part a *beat*.' } },
+      { t: '*Teach it back*: order the practice steps. Tell your chavrusa.', act: Y[3] }];
+    Y[3].say = 'Put the steps in order. Then teach them.'; Y[3].how = 'Understand, *mark*, practice, then *look up* and deliver.';
+    Y[4] = { type: 'cloze', t: 'Put a long pause after an important sentence, before a new ___.', o: ['idea', 'word', 'breath'], a: 'idea',
+      say: 'Challenge! Tap the word that fits.', how: 'The pause lets the big *sentence* sink in.' };
+    Y[1].cards = [['A newspaper is a promise.', 0], ['It is a good promise for a whole life.', 0], ['Three years ago, five boys sat in a small room.', 1], ['Rabbi Rosen, Mr. Gross, our rebbeim, our parents.', 1]];
+    Y[2] = { type: 'evidence', q: 'Akiva\'s ending. Which marked copy is ready to read aloud?',
+      p: ['Check it. / Be fair. / Tell the truth. // Good. Now do it better.', 'Check / it. Be / fair. Tell / the truth. Good. Now do it better.', 'Check it be fair tell the truth. / Good. / Now. / Do it better.'],
+      a: 0, look: 'a beat between list parts, a long pause before the last line', say: 'Pick the copy a speaker can use.', how: 'A *beat* after each part of the list. A *long pause* before the big line.' };
+    b.play = [D[1], Y[1], Y[2], Y[4]];
+    b.done = '*Pause* before the big line, give a list its *beats*, and land the end *slowly*.'; });
+
   if (window.TLCORE) TLCORE.add('C68', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
   if (window.TLCORE && TLCORE.upgrade) TLCORE.upgrade('C68', { bite: UP });
 
@@ -312,7 +414,7 @@
       {type:'evidence', skill:'READ.LIT.L09.11', q:'A new story: Yehoshua must cross the mountains to bring his family the harvest money. Which one is the guide?', p:['A stranger on the road who offers to carry the money the rest of the way.','An old trader who shows him the safe pass, then turns back.','His mother, waiting at home for the money.'], a:1, look:'who shows the hero the way', how:'The guide shows the way but does not walk it for him.'},
       {type:'evidence', skill:'READ.LIT.L09.12', q:'In the book, Yoni\'s thoughts tell us he is scared of the dark attic. The film has no words for his thoughts. Which film choice shows his fear best?', p:['A sign on the attic door that says KEEP OUT.','A wide shot of the dark house from across the street at night.','A close-up of his hand shaking on the rail as he climbs.'], a:2, look:'a way to see a feeling', how:'Which one lets us see what HE feels, not just the place?'},
       {type:'evidence', skill:'READ.LIT.L09.13', q:'Story: Shmuel\'s chavrusa makes the same mistake every day. Shmuel does not say it in front of the class. After seder he shows him quietly, and soon his chavrusa gets it right. Which theme does the story prove (not a summary)?', p:['Helping a friend kindly and privately helps him grow.','Shmuel shows his chavrusa the mistake after seder.','You should never point out a friend\'s mistake, even quietly.'], a:0, look:'what the story means, and the text backs it up', how:'Is it what happened, or what it means? Does the story prove it?'},
-      {type:'evidence', skill:'READ.FLU.L09.03', q:'Akiva\'s speech at the Beacon\'s last edition: "We built this paper one page at a time. We argued, we fixed, we tried again. And we learned that the truth is worth the work." Where should the longest pause go?', p:['between "one page" and "at a time"','after "We argued, we fixed," so the list of three is split in two','just before "And we learned that the truth is worth the work."'], a:2, look:'the pause before the line to remember', how:'Find the line people should remember. Where does a pause let it land?'},
+      {type:'evidence', skill:'READ.FLU.L09.03', q:'Another graduation speech: "We built this paper one page at a time. We argued, we fixed, we tried again. And we learned that the truth is worth the work." Where should the longest pause go?', p:['between "one page" and "at a time"','after "We argued, we fixed," so the list of three is split in two','just before "And we learned that the truth is worth the work."'], a:2, look:'the pause before the line to remember', how:'Find the line people should remember. Where does a pause let it land?'},
       {type:'evidence', skill:'READ.LIT.L09.02', q:'A book opens with Reuven, now old, dancing at his grandson\'s chasunah. Chapter 2 jumps back sixty years, to the day he came to America alone. Why open at the end of his story?', p:['So we know it ends well and wonder how he got there.','So the ending stays a surprise right up until the very last page.','So we meet his grandson before we meet young Reuven.'], a:0, look:'what the order makes the reader feel', how:'What do we know after Chapter 1? What do we want to find out?'},
       {type:'evidence', skill:'READ.LIT.L09.11', q:'On the road to his Zeidy\'s farm, Dani is offered a ride if he skips the errand his father gave him. He says no and walks on in the rain. Which stage is this?', p:['the guide: someone shows him the way','a test: he must choose to do right','the return: he comes home changed'], a:1, look:'a hard choice on the road', how:'Is someone helping him, or is he being tried?'},
       {type:'evidence', skill:'READ.LIT.L09.12', q:'A film of a book cuts the hero\'s kindness to a stranger. At the end of the book, that same stranger saves him. Is the cut a good change?', p:['Yes: films must cut scenes so the story fits inside two hours.','No: the ending needs that kindness, so the meaning breaks.','No: a film must keep every scene of the book.'], a:1, look:'whether the meaning survives', how:'Take the scene out. Does the ending still make sense?'},

@@ -22,7 +22,19 @@ if(typeof render!=='function'||typeof A==='undefined'||typeof startMission!=='fu
 const OB=window.OB=window.OB||{}; if(OB.on) return; OB.on=true;
 if(!window.OB_LIVE) window.OB_LIVE='on';   /* HoS DECISION 2026-11-22: "the one bite should go live and be turned on for everyone" */
 window.ONE_BITE=window.ONE_BITE||{};
-const STEPS=['Today','Watch','With me','Your turn','Show me','Done'];   /* HoS 2026-11-21: boys never see the word "bite"; they see lesson and level, like the map */
+const STEPS=['Today','Watch','With me','Your turn','Show me','Done'];
+/* NEW LESSONS (HoS 2026-11-27, docs/lesson-redesign/DESIGN.md): a lesson with hook + learn + play plays five parts, every tap makes him think:
+   THINK (the hook: he guesses) - LEARN (2-4 cards he works with; one is "Who's right?") - TRY IT (3-5 deep activities) - SHOW ME - DONE (the hook pays off).
+   Words in *stars* show highlighted (TLK.keys). Lessons still in the old shape play the six steps as before. */
+const STEPS2=['Think','Learn','Try it','Show me','Done'];
+const HOOKS=OB.HOOKS={ puzzle:['🧩','Puzzle'], mystery:['🕵️','Mystery'], whatswrong:['🔍','What\'s wrong?'], guess:['🎯','Quick guess'], oddone:['👀','Odd one out'],
+  riddle:['❓','Riddle'], notice:['🔎','Look closely'], predict:['🔮','Predict'], challenge:['🏆','Challenge'], story:['📖','Story time'], wouldyou:['🤔','You pick'],
+  fact:['💥','Did you know?'], compare:['⚖️','Which is more?'], secret:['🔐','Crack the code'] };
+function isNF(b){ return !!(b&&b.hook&&typeof b.hook==='object'&&Array.isArray(b.learn)&&b.learn.length&&Array.isArray(b.play)&&b.play.length); }
+OB.isNF=isNF;
+function nfNow(){ const p=A.play; const b=(p&&p.ob&&p.ob.bite)||(A.view==='result'&&OB.res&&OB.res.bite); return !!(b&&b.nf); }
+function noStar(t){ return String(t==null?'':t).replace(/\*/g,''); }
+function K(t){ if(window.TLK&&TLK.keys) return TLK.keys(t); return E(t).replace(/\*([^*]+)\*/g,'<mark class="tlk-key">$1</mark>'); }   /* HoS 2026-11-21: boys never see the word "bite"; they see lesson and level, like the map */
 const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const strip=s=>String(s==null?'':s).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
 const LS={get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }};
@@ -37,7 +49,7 @@ OB.live=live;
 /* ---------- age bands ---------- */
 function lvl(id){ const m=String(id||'').match(/\.L(\d+)/); return m?+m[1]:3; }
 function band(id){ const b=(window.ONE_BITE[id]||{}).band; if(b) return b; const L=lvl(id); return L<=2?'K1':L<=4?'B23':L<=6?'E45':'M68'; }
-const BANDS={ K1:{name:'Little Learners',read:true,min:'3-5'}, B23:{name:'Builders',read:false,min:'5'}, E45:{name:'Explorers',read:false,min:'5-7'}, M68:{name:'Masters',read:false,min:'7-10'} };
+const BANDS={ K1:{name:'Little Learners',read:true,min:'3-5'}, B23:{name:'Builders',read:true,min:'5'}, E45:{name:'Explorers',read:false,min:'5-7'}, M68:{name:'Masters',read:false,min:'7-10'} };
 OB.band=band;
 
 /* ---------- the bite: hand-written, or built from the lesson's own teaching ---------- */
@@ -61,7 +73,7 @@ function biteFor(id,items){
   (items||[]).forEach(x=>{ const w=kindWay[x.kind||x.t]; if(w) ways[w]=1; }); auto.ways=Object.keys(ways);
   if(!W) return auto;
   const b=Object.assign({},auto,W,{auto:false}); if(W.watch&&!W.watch.steps) b.watch=auto.watch; if(!W.ways||!W.ways.length) b.ways=auto.ways;
-  if(!b.why) b.why=auto.why; return b;
+  if(!b.why) b.why=auto.why; b.nf=isNF(W); if(b.nf&&!b.today) b.today=noStar(W.hook.q||auto.today); return b;
 }
 OB.biteFor=id=>{ let items=[]; try{ items=buildMission(id); }catch(e){} return biteFor(id,items); };
 
@@ -74,25 +86,121 @@ function model(m){ if(!m||typeof m!=='object') return '';
     const step=Math.max(1,Math.ceil((b-a)/10)); for(let v=a;v<=b;v+=step){ s+='<line x1="'+sx(v)+'" y1="44" x2="'+sx(v)+'" y2="56" stroke="currentColor" stroke-width="2"/><text x="'+sx(v)+'" y="68" font-size="11" text-anchor="middle" fill="currentColor">'+v+'</text>'; }
     for(let k=0;k+1<hops.length;k++){ const x1=sx(hops[k]), x2=sx(hops[k+1]), mx=(x1+x2)/2; s+='<path d="M'+x1+' 46 Q'+mx+' '+(10)+' '+x2+' 46" fill="none" stroke="#FF7A3D" stroke-width="3"/><circle cx="'+x2+'" cy="46" r="4" fill="#FF7A3D"/>'; }
     return s+'</svg>'; }
+  if(m.type==='ruler'){   /* a ruler (inches or cm) with things lying on it: {type:'ruler', unit:'in'|'cm', to:8, objs:[[0,6,'pencil'],[2,7,'crayon']], arrow:3} (G2-MATH.MEAS) */
+    const cm=m.unit==='cm', to=Math.max(2,Math.min(cm?60:12,+m.to||(cm?20:8))), ob=(m.objs||[]).slice(0,3).map(o=>Array.isArray(o)?{a:+o[0]||0,b:+o[1]||0,n:o[2]}:{a:+o.a||0,b:+o.b||0,n:o.n}).filter(o=>o.b>o.a&&o.b<=to);
+    const W=360, pad=18, room=cm?30:52, sx=v=>pad+v*(W-2*pad-room)/to, top=8, rowH=28, ry=top+ob.length*rowH+(m.arrow!=null?22:6), H=ry+52, COL=['#F2B705','#E85D75','#4C8DF0'];
+    let s='<svg class="ob-ruler" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+E(m.label||('a ruler in '+(cm?'centimeters':'inches')+ob.map(o=>', '+(o.n||'a thing')+' from '+o.a+' to '+o.b).join('')))+'">';
+    ob.forEach((o,i)=>{ const x1=sx(o.a), x2=sx(o.b), y=top+i*rowH, c=COL[i%3];
+      s+='<line x1="'+x1+'" y1="'+(y+22)+'" x2="'+x1+'" y2="'+ry+'" stroke="#8A94A6" stroke-width="1.5" stroke-dasharray="3 3"/><line x1="'+x2+'" y1="'+(y+22)+'" x2="'+x2+'" y2="'+ry+'" stroke="#8A94A6" stroke-width="1.5" stroke-dasharray="3 3"/>';
+      s+='<rect x="'+x1+'" y="'+(y+2)+'" width="'+Math.max(4,x2-x1)+'" height="20" rx="6" fill="'+c+'" stroke="#1F2A44" stroke-width="2"/>';
+      if(o.n&&x2-x1>54) s+='<text x="'+((x1+x2)/2)+'" y="'+(y+17)+'" font-size="13" font-weight="700" text-anchor="middle" fill="#1F2A44">'+E(o.n)+'</text>'; });
+    if(m.arrow!=null&&+m.arrow>=0&&+m.arrow<=to){ const x=sx(+m.arrow); s+='<path d="M'+(x-7)+' '+(ry-16)+' L'+(x+7)+' '+(ry-16)+' L'+x+' '+(ry-3)+' Z" fill="#D62E1F"/>'; }
+    s+='<rect x="'+(pad-10)+'" y="'+ry+'" width="'+(W-2*pad+20)+'" height="44" rx="6" fill="#F7D24A" stroke="#B48A00" stroke-width="2"/>';
+    const minor=1, lab=cm?(to>30?10:to>15?5:1):1, mid=cm&&lab>5?5:0;
+    for(let v=0;v<=to+1e-9;v+=minor){ const x=sx(v), big=Math.abs(v/lab-Math.round(v/lab))<1e-9, md=!big&&mid&&v%mid===0; s+='<line x1="'+x+'" y1="'+ry+'" x2="'+x+'" y2="'+(ry+(big?18:md?13:8))+'" stroke="#3A2A00" stroke-width="'+(big?2:md?1.6:1)+'"/>';
+      if(big) s+='<text x="'+x+'" y="'+(ry+36)+'" font-size="14" font-weight="700" text-anchor="middle" fill="#3A2A00">'+v+'</text>'; }
+    s+='<text x="'+(W-pad+6)+'" y="'+(ry+36)+'" font-size="13" font-weight="700" text-anchor="end" fill="#7A5A00">'+(cm?'cm':'inches')+'</text>';
+    return s+'</svg>'; }
   if(m.type==='blocks'){ const t=Math.min(9,+m.tens||0), o=Math.min(19,+m.ones||0); let h='<div class="ob-bl" role="img" aria-label="'+t+' tens and '+o+' ones">'; for(let i=0;i<t;i++) h+='<span class="ten"></span>'; for(let i=0;i<o;i++) h+='<span class="one"></span>'; return h+'</div>'; }
   if(m.type==='fbar'){ const n=Math.max(0,+m.n||0), d=Math.max(1,Math.min(16,+m.d||1)); let h='<div class="ob-fb" role="img" aria-label="'+n+' out of '+d+'">'; for(let i=0;i<d;i++) h+='<i class="'+(i<n?'a':'')+'"></i>'; return h+'</div>'; }
   if(m.type==='tiles'){ return '<div class="ob-tiles'+(m.he?' he':'')+'">'+(m.w||[]).map((w,i)=>'<span class="'+((m.hi||[]).indexOf(i)>=0?'hi':'')+'">'+E(w)+'</span>').join('')+'</div>'; }
+  if(m.type==='emoji'&&m.rows&&+m.group>0){ const n=Math.max(0,Math.min(30,+m.n||1)), g=Math.min(10,+m.group), r=Math.ceil(n/g); let h='<div class="ob-em rows" role="img" aria-label="'+r+' rows of '+g+'">';   /* an array: one line per group (rows:true) */
+    for(let i=0;i<r;i++){ h+='<div>'; for(let k=i*g;k<Math.min(n,(i+1)*g);k++) h+='<span>'+E(m.e||'⭐')+'</span>'; h+='</div>'; } return h+'</div>'; }
   if(m.type==='emoji'){ const n=Math.max(0,Math.min(30,+m.n||1)); let h='<div class="ob-em" role="img" aria-label="'+n+'">'; for(let i=0;i<n;i++) h+='<span>'+E(m.e||'⭐')+'</span>'+((m.group&&(i+1)%m.group===0&&i<n-1)?'<b></b>':''); return h+'</div>'; }
   if(m.type==='kpic'){ if(window.OBK&&OBK.css) OBK.css(); return '<div class="ob-kpic">'+(Array.isArray(m.p)?m.p:[m.p]).map(x=>window.OBK&&OBK.pic?OBK.pic(x):E(x)).join('')+'</div>'; }
   if(m.type==='scene'){ return '<div class="ob-scene"><span class="ob-scene-e">'+E(m.e||'🏠')+'</span><p>'+E(m.t||'')+'</p></div>'; }
   if(m.type==='chant'){ return '<div class="ob-chant">'+(m.lines||[]).map(l=>'<p>🎵 '+E(l)+'</p>').join('')+'</div>'; }
   if(m.type==='move'){ return '<div class="ob-move"><span>🧍</span><p>'+E(m.t||'Stand up!')+'</p></div>'; }
+  if(m.type==='photo'&&typeof rpHTML==='function'&&window.TL_PICS){ if(!TL_PICS[m.id]&&m.file) TL_PICS[m.id]={file:m.file,w:+m.w||4,h:+m.h||3,alt:m.alt||''}; return rpHTML({id:m.id,cap:m.cap}); }   /* a picture from the shared art library (src/RealPics.html figure); a unit file may give file, w, h, alt itself */
+  if(m.type==='organizer'&&window.TLCORE&&TLCORE.orgModel) return TLCORE.orgModel(m);   /* a reading organizer drawn filled in (src/CoreKitActs.html) */
+  if(m.type==='paper'&&window.TLCORE&&TLCORE.paperModel) return TLCORE.paperModel(m);   /* a short note on writing paper (src/CoreKitActs.html) */
+  if(m.type==='graph'&&window.TLCORE&&TLCORE.graphModel) return TLCORE.graphModel(m);   /* a finished graph to read (src/CoreKitActs.html) */
+  if(m.type==='area'&&window.TLCORE&&TLCORE.areaModel) return TLCORE.areaModel(m);   /* a shape covered with unit squares (src/CoreKitActs.html) */
+  if(m.type==='tally'&&window.TLCORE&&TLCORE.tallyModel) return TLCORE.tallyModel(m);   /* tally marks to read (src/CoreKitActs.html) */
+  if(m.type==='sequence'&&window.TLCORE&&TLCORE.sequenceModel) return TLCORE.sequenceModel(m);   /* real pictures of a process, in order (src/CoreKitActs.html) */
+  if(m.type==='clock'&&window.TLCORE&&TLCORE.clockModel) return TLCORE.clockModel(m);   /* a still clock to look at (src/CoreKitActs.html) */
+  if(m.type==='numberline'&&window.TLCORE&&TLCORE.nlModel) return TLCORE.nlModel(m);   /* a number line with its points on it (src/CoreKitActs.html) */
+  if(MODELS2[m.type]) return MODELS2[m.type](m);
   }catch(e){} return ''; }
+/* MORE PICTURE MODELS for grades 4-8 (row M2, HoS 2026-11-27 "much better informative graphics"): information only, never buttons.
+   angle  {type:'angle', a:10, b:55, show:true}          a half protractor with two rays at a and b degrees; show:false hides the size
+   lplot  {type:'lplot', d:8, vals:[1,2,3], xs:[2,4,1], unit:'inch'}   a line plot: Xs stacked over each value (vals are tops over d)
+   rect   {type:'rect', w:5, h:3, unit:'ft', edge:false, hl:'?'}  a rectangle of unit squares with its sides labeled; edge:true lights the edge; hl replaces the side label
+   scatter{type:'scatter', pts:[[1,23],[2,25]], line:[2,20], odd:[9,8]}   a scatter plot, an optional trend line y = m x + b, an outlier ring
+   table  {type:'table', head:['','Chess','Ball'], rows:[['7th','13','10']], hi:[[0,1]]}   a small two-way table; hi lights cells (row, col)
+   grid   {type:'grid', n:6, pts:[[3,2,'A'],[3,-2,"A'"]], mirror:'x', arrow:true}   a coordinate grid with labeled points (mirror lights an axis)
+   tri    {type:'tri', a:'70°', b:'60°', c:'?', ext:'?'} angles at the corners  ·  {type:'tri', right:true, sides:['6','8','?']} legs and hypotenuse
+   para   {type:'para', labels:{tBR:'130°', bBR:'?'}}   two parallel lines and a transversal; t/b = top or bottom crossing, TL TR BL BR = the corner
+   solid  {type:'solid', kind:'cyl'|'cone'|'sphere', r:'3', h:'4'}   a cylinder, cone or sphere with its radius and height */
+const NS=n=>String(Math.round(n*10)/10);
+const MODELS2={
+  angle(m){ const a=+m.a||0, b=+m.b||0, cx=160, cy=150, R=124, P=(d,r)=>[cx+r*Math.cos(d*Math.PI/180), cy-r*Math.sin(d*Math.PI/180)];
+    let s='<svg class="ob-svgm" viewBox="0 0 320 172" role="img" aria-label="'+E(m.label||('an angle from '+a+' to '+b+' degrees'))+'">';
+    s+='<path d="M'+(cx-R)+' '+cy+' A'+R+' '+R+' 0 0 1 '+(cx+R)+' '+cy+' Z" fill="#F4F7FC" stroke="#9AA6BD" stroke-width="2"/>';
+    for(let d=0;d<=180;d+=10){ const o=P(d,R), i=P(d,d%30?R-8:R-14); s+='<line x1="'+NS(o[0])+'" y1="'+NS(o[1])+'" x2="'+NS(i[0])+'" y2="'+NS(i[1])+'" stroke="#9AA6BD" stroke-width="2"/>';
+      if(d%30===0){ const t=P(d,R-28); s+='<text x="'+NS(t[0])+'" y="'+NS(t[1]+4)+'" font-size="12" text-anchor="middle" fill="#6B7894">'+(180-d)+'</text>'; } }
+    const lo=Math.min(a,b), hi=Math.max(a,b), A1=P(180-lo,46), A2=P(180-hi,46), big=(hi-lo)>180?1:0;
+    s+='<path d="M'+cx+' '+cy+' L'+NS(A1[0])+' '+NS(A1[1])+' A46 46 0 '+big+' 0 '+NS(A2[0])+' '+NS(A2[1])+' Z" fill="#FFD9C2"/>';
+    [lo,hi].forEach(d=>{ const e=P(180-d,R+6); s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+NS(e[0])+'" y2="'+NS(e[1])+'" stroke="#FF7A3D" stroke-width="4" stroke-linecap="round"/>'; });
+    if(m.show!==false){ const t=P(180-(lo+hi)/2,66); s+='<text x="'+NS(t[0])+'" y="'+NS(t[1]+6)+'" font-size="18" font-weight="900" text-anchor="middle" fill="#1F2A44">'+(hi-lo)+'°</text>'; }
+    return s+'<circle cx="'+cx+'" cy="'+cy+'" r="4" fill="#1F2A44"/></svg>'; },
+  lplot(m){ const d=+m.d||8, vals=(m.vals||[]).map(Number), xs=(m.xs||[]).map(Number), lo=Math.max(0,Math.min.apply(null,vals)-1), hi=Math.max.apply(null,vals)+1, W=320, pad=22, sx=v=>pad+(v-lo)*(W-2*pad)/Math.max(1,hi-lo), top=Math.max(1,Math.max.apply(null,xs)), H=34+top*20;
+    let s='<svg class="ob-svgm" viewBox="0 0 '+W+' '+(H+38)+'" role="img" aria-label="'+E(m.label||'a line plot')+'"><line x1="'+pad+'" y1="'+H+'" x2="'+(W-pad)+'" y2="'+H+'" stroke="#1F2A44" stroke-width="3"/>';
+    for(let v=lo;v<=hi;v++){ const x=sx(v); s+='<line x1="'+NS(x)+'" y1="'+(H-7)+'" x2="'+NS(x)+'" y2="'+(H+7)+'" stroke="#1F2A44" stroke-width="2"/><text x="'+NS(x)+'" y="'+(H+24)+'" font-size="13" font-weight="700" text-anchor="middle" fill="#1F2A44">'+(v===0?'0':v===d?'1':v+'/'+d)+'</text>'; }
+    vals.forEach((v,i)=>{ for(let k=0;k<(xs[i]||0);k++) s+='<text x="'+NS(sx(v))+'" y="'+(H-12-k*20)+'" font-size="20" font-weight="900" text-anchor="middle" fill="#FF7A3D">×</text>'; });
+    return s+(m.unit?'<text x="'+(W-pad)+'" y="'+(H+36)+'" font-size="11" text-anchor="end" fill="#6B7894">'+E(m.unit)+'</text>':'')+'</svg>'; },
+  rect(m){ const w=Math.max(1,Math.min(14,+m.w||1)), h=Math.max(1,Math.min(10,+m.h||1)), c=Math.min(26,Math.floor(250/w)), X=40, Y=12, u=E(m.unit||'');
+    let s='<svg class="ob-svgm" viewBox="0 0 '+(X+w*c+20)+' '+(Y+h*c+34)+'" role="img" aria-label="'+E(m.label||('a rectangle '+w+' by '+h))+'">';
+    for(let i=0;i<w;i++) for(let j=0;j<h;j++) s+='<rect x="'+(X+i*c)+'" y="'+(Y+j*c)+'" width="'+c+'" height="'+c+'" fill="'+(m.edge?'#fff':'#CDEBC0')+'" stroke="#9AA6BD" stroke-width="1"/>';
+    s+='<rect x="'+X+'" y="'+Y+'" width="'+(w*c)+'" height="'+(h*c)+'" fill="none" stroke="'+(m.edge?'#FF7A3D':'#1F2A44')+'" stroke-width="'+(m.edge?5:2.5)+'"/>';
+    s+='<text x="'+(X+w*c/2)+'" y="'+(Y+h*c+24)+'" font-size="14" font-weight="800" text-anchor="middle" fill="#1F2A44">'+w+' '+u+'</text><text x="'+(X-8)+'" y="'+(Y+h*c/2+5)+'" font-size="14" font-weight="800" text-anchor="end" fill="#1F2A44">'+(m.hl!=null?E(m.hl):h+' '+u)+'</text>';
+    return s+'</svg>'; },
+  scatter(m){ const pts=(m.pts||[]).map(p=>[+p[0],+p[1]]), mx=Math.max(1,+m.maxX||Math.max.apply(null,pts.map(p=>p[0]))+1), my=Math.max(1,+m.maxY||Math.max.apply(null,pts.map(p=>p[1]))+5), W=300, H=170, L=34, B=24, sx=x=>L+x*(W-L-10)/mx, sy=y=>H-B-y*(H-B-10)/my;
+    let s='<svg class="ob-svgm" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+E(m.label||'a scatter plot')+'"><line x1="'+L+'" y1="'+(H-B)+'" x2="'+(W-6)+'" y2="'+(H-B)+'" stroke="#1F2A44" stroke-width="2"/><line x1="'+L+'" y1="'+(H-B)+'" x2="'+L+'" y2="6" stroke="#1F2A44" stroke-width="2"/>';
+    s+='<text x="'+(W-6)+'" y="'+(H-6)+'" font-size="11" text-anchor="end" fill="#6B7894">'+E(m.x||'x')+'</text><text x="'+(L+4)+'" y="14" font-size="11" fill="#6B7894">'+E(m.y||'y')+'</text>';
+    if(m.line){ const k=+m.line[0], c=+m.line[1]; s+='<line x1="'+NS(sx(0))+'" y1="'+NS(sy(c))+'" x2="'+NS(sx(mx))+'" y2="'+NS(sy(k*mx+c))+'" stroke="#3B6FD8" stroke-width="3" stroke-dasharray="7 5"/>'; }
+    pts.forEach(p=>{ s+='<circle cx="'+NS(sx(p[0]))+'" cy="'+NS(sy(p[1]))+'" r="6" fill="#FF7A3D"/>'; });
+    if(m.odd) s+='<circle cx="'+NS(sx(+m.odd[0]))+'" cy="'+NS(sy(+m.odd[1]))+'" r="12" fill="none" stroke="#1F2A44" stroke-width="2.5"/>';
+    return s+'</svg>'; },
+  grid(m){ const n=Math.max(2,Math.min(8,+m.n||6)), W=240, c=W/(2*n), X=v=>W/2+v*c, Y=v=>W/2-v*c;
+    let s='<svg class="ob-svgm ob-sq" viewBox="-14 -14 '+(W+28)+' '+(W+28)+'" role="img" aria-label="'+E(m.label||'a coordinate grid')+'">';
+    for(let v=-n;v<=n;v++){ s+='<line x1="'+X(v)+'" y1="0" x2="'+X(v)+'" y2="'+W+'" stroke="#E4E9F2" stroke-width="1"/><line x1="0" y1="'+Y(v)+'" x2="'+W+'" y2="'+Y(v)+'" stroke="#E4E9F2" stroke-width="1"/>'; }
+    s+='<line x1="0" y1="'+(W/2)+'" x2="'+W+'" y2="'+(W/2)+'" stroke="'+(m.mirror==='x'?'#3B6FD8':'#1F2A44')+'" stroke-width="'+(m.mirror==='x'?4:2)+'"/><line x1="'+(W/2)+'" y1="0" x2="'+(W/2)+'" y2="'+W+'" stroke="'+(m.mirror==='y'?'#3B6FD8':'#1F2A44')+'" stroke-width="'+(m.mirror==='y'?4:2)+'"/>';
+    s+='<text x="'+(W+2)+'" y="'+(W/2-5)+'" font-size="12" fill="#6B7894" text-anchor="end">x</text><text x="'+(W/2+6)+'" y="8" font-size="12" fill="#6B7894">y</text>';
+    const P=m.pts||[]; if(m.arrow&&P.length>1) s+='<line x1="'+X(+P[0][0])+'" y1="'+Y(+P[0][1])+'" x2="'+X(+P[1][0])+'" y2="'+Y(+P[1][1])+'" stroke="#FF7A3D" stroke-width="2.5" stroke-dasharray="6 5"/>';
+    P.forEach((p,i)=>{ const x=X(+p[0]), y=Y(+p[1]); s+='<circle cx="'+x+'" cy="'+y+'" r="7" fill="'+(i?'#3B6FD8':'#FF7A3D')+'"/><text x="'+(x+9)+'" y="'+(y-8)+'" font-size="13" font-weight="900" fill="#1F2A44">'+E((p[2]||'')+' ('+p[0]+', '+p[1]+')')+'</text>'; });
+    return s+'</svg>'; },
+  tri(m){ const r=!!m.right, A=[30,150], B=[r?30:270,r?30:150], C=r?[230,150]:[120,28], T=(p,t)=>t?'<text x="'+p[0]+'" y="'+p[1]+'" font-size="15" font-weight="900" text-anchor="middle" fill="#1F2A44">'+E(t)+'</text>':'';
+    let s='<svg class="ob-svgm" viewBox="0 0 320 180" role="img" aria-label="'+E(m.label||'a triangle')+'">';
+    if(m.ext&&!r) s+='<line x1="270" y1="150" x2="315" y2="150" stroke="#1F2A44" stroke-width="3" stroke-dasharray="6 4"/>'+T([300,140],m.ext);
+    s+='<path d="M'+A+' L'+B+' L'+C+' Z" fill="#FFF1E8" stroke="#1F2A44" stroke-width="3" stroke-linejoin="round"/>';
+    if(r){ s+='<path d="M30 132 L48 132 L48 150" fill="none" stroke="#1F2A44" stroke-width="2"/>'; const sd=m.sides||[]; s+=T([18,95],sd[0])+T([130,172],sd[1])+T([150,80],sd[2]); }
+    else { s+=T([58,140],m.a)+T([238,140],m.b)+T([120,60],m.c); }
+    return s+'</svg>'; },
+  para(m){ const L=m.labels||{}, P={tTL:[118,40],tTR:[162,40],tBL:[96,80],tBR:[146,80],bTL:[78,116],bTR:[124,116],bBL:[44,156],bBR:[106,156]};
+    let s='<svg class="ob-svgm" viewBox="0 0 300 180" role="img" aria-label="'+E(m.label||'two parallel lines cut by a transversal')+'"><line x1="10" y1="60" x2="290" y2="60" stroke="#1F2A44" stroke-width="3"/><line x1="10" y1="136" x2="290" y2="136" stroke="#1F2A44" stroke-width="3"/>';
+    s+='<line x1="170" y1="8" x2="50" y2="176" stroke="#FF7A3D" stroke-width="3"/><text x="284" y="54" font-size="16" fill="#6B7894" text-anchor="end">→</text><text x="284" y="130" font-size="16" fill="#6B7894" text-anchor="end">→</text>';
+    Object.keys(L).forEach(k=>{ const p=P[k]; if(p) s+='<text x="'+p[0]+'" y="'+p[1]+'" font-size="14" font-weight="900" text-anchor="middle" fill="'+(L[k]==='?'?'#FF7A3D':'#1F2A44')+'">'+E(L[k])+'</text>'; });
+    return s+'</svg>'; },
+  solid(m){ const k=m.kind, T=(x,y,t)=>t?'<text x="'+x+'" y="'+y+'" font-size="14" font-weight="900" fill="#1F2A44">'+E(t)+'</text>':''; let s='<svg class="ob-svgm" viewBox="0 0 240 180" role="img" aria-label="'+E(m.label||('a '+(k||'shape')))+'">';
+    if(k==='sphere'){ s+='<circle cx="120" cy="90" r="70" fill="#E6EEFB" stroke="#1F2A44" stroke-width="3"/><ellipse cx="120" cy="90" rx="70" ry="18" fill="none" stroke="#9AA6BD" stroke-width="2" stroke-dasharray="5 4"/><line x1="120" y1="90" x2="190" y2="90" stroke="#FF7A3D" stroke-width="3"/>'+T(146,84,m.r?'r = '+m.r:''); }
+    else if(k==='cone'){ s+='<path d="M60 150 L120 20 L180 150" fill="#E6EEFB" stroke="#1F2A44" stroke-width="3"/><ellipse cx="120" cy="150" rx="60" ry="16" fill="#E6EEFB" stroke="#1F2A44" stroke-width="3"/><line x1="120" y1="150" x2="120" y2="20" stroke="#9AA6BD" stroke-width="2" stroke-dasharray="5 4"/><line x1="120" y1="150" x2="180" y2="150" stroke="#FF7A3D" stroke-width="3"/>'+T(140,172,m.r?'r = '+m.r:'')+T(126,90,m.h?'h = '+m.h:''); }
+    else { s+='<path d="M60 36 L60 146 A60 16 0 0 0 180 146 L180 36" fill="#E6EEFB" stroke="#1F2A44" stroke-width="3"/><ellipse cx="120" cy="36" rx="60" ry="16" fill="#F4F7FC" stroke="#1F2A44" stroke-width="3"/><line x1="120" y1="36" x2="180" y2="36" stroke="#FF7A3D" stroke-width="3"/>'+T(132,30,m.r?'r = '+m.r:'')+T(188,96,m.h?'h = '+m.h:''); }
+    return s+'</svg>'; },
+  table(m){ const hi=(m.hi||[]).map(x=>x.join(',')); let h='<table class="ob-tbl"><tr>'+(m.head||[]).map(x=>'<th>'+E(x)+'</th>').join('')+'</tr>';
+    (m.rows||[]).forEach((r,i)=>{ h+='<tr>'+r.map((x,j)=>j?'<td class="'+(hi.indexOf(i+','+j)>=0?'hi':'')+'">'+E(x)+'</td>':'<th>'+E(x)+'</th>').join('')+'</tr>'; }); return h+'</table>'; } };
 OB.model=model;
 function stepParts(s){ if(s&&typeof s==='object') return {t:strip(s.t||s.say||''), m:s.m||s.model||null}; return {t:strip(s), m:null}; }
 
 /* ---------- state ---------- */
 function P(){ return A.view==='play'&&A.play&&A.play.ob?A.play:null; }
-function curDot(p){ const ob=p.ob; if(ob.stage==='today'||ob.stage==='ready'||ob.stage==='bridge') return 0; if(ob.stage==='watch') return 1;
+function curDot(p){ const ob=p.ob;
+  if(ob.bite.nf){ return ob.stage==='hook'?0:ob.stage==='learn'?1:(ob.stage==='your'||ob.stage==='wiggle')?2:3; }
+  if(ob.stage==='today'||ob.stage==='ready'||ob.stage==='bridge') return 0; if(ob.stage==='watch') return 1;
   if(ob.stage==='do') return 2; if(ob.stage==='your'||ob.stage==='wiggle') return 3;
   const it=p.items[p.i]||{}; return it.phase==='warm'?0:it.phase==='teach'?2:it.phase==='practice'?3:4; }
-function stripHTML(d,ob){ return '<ol class="ob-dots" aria-label="Step '+(d+1)+' of 6: '+STEPS[d]+'">'+STEPS.map((s,k)=>'<li class="'+(k<d?'done':k===d?'now':'')+'"><i></i></li>').join('')+'</ol><span class="ob-stepname">'+(d+1)+' of 6 · '+STEPS[d]+'</span>'; }
-function sayAttr(t){ return E(strip(t)).slice(0,600); }
+function stripHTML(d,ob){ const L=nfNow()?STEPS2:STEPS, n=L.length; return '<ol class="ob-dots" aria-label="Step '+(d+1)+' of '+n+': '+L[d]+'">'+L.map((s,k)=>'<li class="'+(k<d?'done':k===d?'now':'')+'"><i></i></li>').join('')+'</ol><span class="ob-stepname">'+(d+1)+' of '+n+' · '+L[d]+'</span>'; }
+function sayAttr(t){ return E(noStar(strip(t))).slice(0,600); }
 /* button system (HoS 2026-11-23): the lesson's round buttons and footer buttons are the kit's (X top left leaves and asks first; Read it to me and Easy-read are tools; the footer button is MAIN, words only) */
 function GOC(){ return window.TLK?'tlk tlk-main ob-go':'ob-go'; } function LKC(){ return window.TLK?'tlk tlk-quiet ob-link':'ob-link'; }
 function KC(html,cls){ return html.replace(/class="tlk (tlk-[a-z]+)/,'class="tlk $1 '+cls); }
@@ -101,8 +209,8 @@ function head(d,title,sayTxt){ const T=window.TLK; if(T) return '<div class="ob-
   return '<div class="ob-head" role="banner"><button class="ob-x" data-ob="quit" aria-label="Leave the lesson">✕</button>'+stripHTML(d)+
   '<button class="ob-say" data-ob="say" data-text="'+sayAttr(sayTxt||title)+'" aria-label="Read it to me">🔊</button><button class="ob-aa" data-ob="font" aria-label="Easy-read letters" title="Easy-read letters">Aa</button></div>'; }
 function shell(d,inner,btn,sayTxt,extra){ const p=A.play, b=p.ob.bite;
-  return '<div class="ob ob-'+b.band+'" data-dot="'+d+'">'+head(d,b.title,sayTxt)+'<main class="ob-main">'+inner+'</main>'+
-  (btn?'<footer class="ob-foot">'+(extra||'')+btn+'</footer>':'')+'</div>'; }
+  return '<div class="ob ob-'+b.band+(b.nf?' ob-nf':'')+'" data-dot="'+d+'">'+head(d,b.title,sayTxt)+'<main class="ob-main">'+inner+'</main>'+
+  (btn||extra?'<footer class="ob-foot">'+(extra||'')+(btn||'')+'</footer>':'')+'</div>'; }
 
 /* ---------- screens before the questions ---------- */
 function vToday(p){ const b=p.ob.bite;
@@ -134,6 +242,8 @@ function vDone(){ const r=A.res, ob=OB.res||{}, b=ob.bite||{}, ok=r.outcome==='m
   let earned=0; try{ earned=(r.payout||[]).reduce((a,x)=>a+(+x[1]||0),0); }catch(e){}
   let nx=null; try{ nx=suggestion(A.st); }catch(e){}
   const ret=OB.ret&&OB.ret.from===r.id?OB.ret:null;
+  /* quick write (W13, HoS 2026-11-27): a lesson that opened a text with quick-write prompts ends with "Quick write" (main) or "Not now" */
+  let qw=null; try{ const WQ=window.TLCORE&&TLCORE.write&&TLCORE.write.quick; if(ok&&!ret&&!r.qwSeen&&WQ&&window.TLK) qw=WQ.forBite(b); }catch(e){}
   let btn='', title='', line='', icon='';
   if(ok){ icon='🌟'; title='LEVEL CLEAR!'; line=b.done?E(b.done):'You learned: <b>'+E(b.today||b.title||nameOf(r.id))+'</b>';
     if(ret) btn='<button type="button" class="'+GOC()+'" data-ob="back" data-id="'+E(ret.id)+'" data-c="'+E(ret.c)+'">Back to: '+E(nameOf(ret.id))+'</button>';
@@ -144,10 +254,14 @@ function vDone(){ const r=A.res, ob=OB.res||{}, b=ob.bite||{}, ok=r.outcome==='m
   else { icon='👍'; title='Good practice'; line='Practice keeps it strong.'; btn='<button type="button" class="'+GOC()+'" data-act="tohub">Back to my map</button>'; }
   const party=ok&&b.band==='K1'?'<div class="ob-party" aria-hidden="true">'+['⭐','🎉','🌟','✨','🎈','⭐','🌟','🎉'].map((x,i)=>'<i style="--i:'+i+'">'+x+'</i>').join('')+'</div>':'';
   const stars=ok&&r.stars?'<div class="ob-stars" aria-label="'+r.stars+' stars">'+'⭐'.repeat(r.stars)+'</div>':'';
-  const inner=party+'<div class="ob-burst'+(party?' big':'')+'" aria-hidden="true">'+icon+'</div><h1 class="ob-done">'+title+'</h1>'+stars+'<p class="ob-why">'+line+'</p>'+
-    (ok&&earned>0?'<p class="ob-earn"><span class="tlk-pill tlk-money">+ $'+earned.toFixed(2)+' earned</span></p>':'')+(ok?'<p class="ob-meta">It will come back for a quick review in a few days.</p>':'');
-  return '<div class="ob ob-'+(b.band||'B23')+'" data-dot="5">'+head(5,b.title||'',strip(title+'. '+line))+'<main class="ob-main ob-center">'+inner+'</main><footer class="ob-foot">'+
-    (ok&&!ret?'<button type="button" class="'+LKC()+'" data-act="tohub">My map</button>':'')+btn+'</footer></div>'; }
+  if(ok&&b.nf&&b.done) line=K(b.done);
+  const pay=ok&&b.nf&&b.hook&&b.hook.pay?'<div class="ob-pay"><span aria-hidden="true">'+(HOOKS[b.hook.kind]||['🤔'])[0]+'</span><div><b>Remember?</b>'+(ob.guess!=null?' You guessed <i>'+E(noStar(ob.guess))+'</i>.':'')+'<p>'+K(b.hook.pay)+'</p></div></div>':'';
+  const inner=party+'<div class="ob-burst'+(party?' big':'')+'" aria-hidden="true">'+icon+'</div><h1 class="ob-done">'+title+'</h1>'+stars+pay+'<p class="ob-why">'+line+'</p>'+
+    (qw?'<p class="ob-qw">'+TLK.pill('now','✍️ Next: a quick write for your teacher')+'</p>':'')+(ok&&earned>0?'<p class="ob-earn"><span class="tlk-pill tlk-money">+ $'+earned.toFixed(2)+' earned</span></p>':'')+(ok?'<p class="ob-meta">It will come back for a quick review in a few days.</p>':'');
+  const dd=b.nf?4:5;
+  return '<div class="ob ob-'+(b.band||'B23')+(b.nf?' ob-nf':'')+'" data-dot="'+dd+'">'+head(dd,b.title||'',strip(title+'. '+(pay?noStar(b.hook.pay)+' ':'')+line))+'<main class="ob-main ob-center">'+inner+'</main><footer class="ob-foot">'+
+    (qw?'<button type="button" class="'+LKC()+'" data-ob="qwno">Not now</button><button type="button" class="'+GOC()+'" data-ob="qw" data-k="'+E(qw.text)+'">Quick write</button>':
+    (ok&&!ret?'<button type="button" class="'+LKC()+'" data-act="tohub">My map</button>':'')+btn)+'</footer></div>'; }
 
 /* ---------- take over the start ---------- */
 const _sm=startMission;
@@ -157,7 +271,7 @@ startMission=function(c,id,kind){
   try{ const p=A.play;
     if(want&&A.view==='play'&&p&&p.id===id&&!p.ob){
       const bite=biteFor(id,p.items);
-      p.ob={bite, stage:'today', ws:0, ri:0, rmiss:0, rsel:null, oopsDone:!bite.oops, pracOk:0, t0:Date.now()}; kitSetup(p);
+      p.ob={bite, stage:bite.nf?'hook':'today', ws:0, li:0, hsel:null, wsel:null, ri:0, rmiss:0, rsel:null, oopsDone:!bite.oops, pracOk:0, t0:Date.now()}; kitSetup(p);
       if(OB.pendingRet&&OB.pendingRet.bridge===id){ OB.ret={from:id,id:OB.pendingRet.id,c:OB.pendingRet.c}; OB.pendingRet=null; }
       OB.res={id, bite}; A.overlay=null; render(); scrollTo(0,0); autoSay();
     } else if(p&&kind==='retry'&&OB.res&&OB.res.id===id&&live(id,'skill')){
@@ -183,8 +297,9 @@ const _r=render;
 render=function(){
   const p=P();
   if(p&&p.ob.stage!=='q'){ css(); const el=document.getElementById('app'); bodyCls(true,p);
-    const st=p.ob.stage; el.innerHTML=st==='today'?vToday(p):st==='ready'?vReady(p):st==='bridge'?vBridge(p):st==='wiggle'?vWiggle(p):(st==='do'||st==='your')?vKit(p):vWatch(p);
-    if((st==='do'||st==='your')&&p.ob.kit&&window.OBK){ const k=p.ob.kit; OBK.mount(el,k.acts[k.i],k.s,kctx(p)); }
+    const st=p.ob.stage; if(st==='hook') document.querySelectorAll('.tlms-ban').forEach(b=>b.remove());   /* master prompt 4.3: no reward banner left over on the opening screen */
+    el.innerHTML=st==='hook'?vHook(p):st==='learn'?vLearn(p):st==='today'?vToday(p):st==='ready'?vReady(p):st==='bridge'?vBridge(p):st==='wiggle'?vWiggle(p):(st==='do'||st==='your')?vKit(p):vWatch(p);
+    if((st==='do'||st==='your'||st==='learn')&&p.ob.kit&&window.OBK){ const k=p.ob.kit; OBK.mount(el,k.acts[k.i],k.s,kctx(p)); if(kctx(p).hint) setTimeout(()=>pointHand(el),60); }
     if(A.overlay) el.insertAdjacentHTML('beforeend',A.overlay.html); return; }
   if(A.view==='result'&&A.res&&OB.res&&OB.res.id===A.res.id&&A.res.kind!=='boss'&&OB.res.live){ css(); bodyCls(true,{ob:OB.res}); A.res.shown=true; A.overlay=null;
     document.getElementById('app').innerHTML=vDone(); return; }
@@ -198,8 +313,8 @@ function dress(p){ const app=document.getElementById('app'), play=app&&app.query
   [...app.children].forEach(ch=>{ if(ch!==play&&!ch.classList.contains('overlay')&&!ch.querySelector('.overlay')) ch.remove(); });
   const d=curDot(p), it=p.items[p.i]||{};
   const old=play.querySelector('.ob-head'); if(old) old.remove();
-  const tag={0:'READY CHECK',2:'🤝 DO IT WITH ME',3:'✋ YOUR TURN',4:'⭐ SHOW ME'}[d]||'';
-  play.insertAdjacentHTML('afterbegin',head(d,p.ob.bite.title,strip(it.q))+'<div class="ob-tag ob-qtag">'+tag+(d===4?' · one try each':'')+'</div>');
+  const nf=p.ob.bite.nf, tag=(nf?{2:'🎮 TRY IT',3:'⭐ SHOW ME'}:{0:'READY CHECK',2:'🤝 DO IT WITH ME',3:'✋ YOUR TURN',4:'⭐ SHOW ME'})[d]||'', showMe=nf?d===3:d===4;
+  play.insertAdjacentHTML('afterbegin',head(d,p.ob.bite.title,strip(it.q))+'<div class="ob-tag ob-qtag">'+tag+(showMe?' · one try each':'')+'</div>');
   play.classList.add('ob-play','ob-'+p.ob.bite.band);
   if(it.phase==='practice'){ const okN=p.results.filter((r,k)=>r&&r.ok&&r.first&&p.items[k]&&p.items[k].phase==='practice').length;
     if(okN>=2){ const card=play.querySelector('.qcard'); if(card&&card.querySelector('.how')&&!card.classList.contains('ob-open')){ card.classList.add('ob-fold');
@@ -209,7 +324,7 @@ function dress(p){ const app=document.getElementById('app'), play=app&&app.query
       card.insertAdjacentHTML('beforeend','<div class="ob-rescue" role="status"><b>One small step at a time</b><ol>'+L.slice(0,k+1).map(s=>'<li>'+E(s)+'</li>').join('')+'</ol>'+(k<L.length-1?'<button type="button" class="'+LKC()+'" data-ob="rstep">Next small step</button>':'<p class="ob-meta">Now try it.</p>')+'</div>'); } } } }
 
 /* ---------- read-aloud ---------- */
-function say(t){ t=strip(t); if(!t) return; try{ speak(t); }catch(e){} readAlong(); }
+function say(t){ t=noStar(strip(t)); if(!t) return; try{ speak(t); }catch(e){} readAlong(); }
 /* read-along: the instruction's words light up one by one while it is read (Builders and up read along; Little Learners just listen) */
 let raT=null; function readAlong(){ try{ clearInterval(raT); const w=[...document.querySelectorAll('.obk-say span')]; if(!w.length) return; let k=0; w.forEach(x=>x.classList.remove('on'));
   raT=setInterval(()=>{ if(k>0&&w[k-1]) w[k-1].classList.remove('on'); if(k>=w.length||!w[k].isConnected){ clearInterval(raT); return; } w[k].classList.add('on'); k++; },380); }catch(e){} }
@@ -218,7 +333,7 @@ function autoSay(){ try{ const p=P(); if(!p) return; if(BANDS[p.ob.bite.band].re
 
 /* ---------- taps ---------- */
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-ob],[data-obk]'); if(!b) return;
-  if(b.dataset.ob==null){ e.preventDefault(); e.stopPropagation(); if(window.OBK&&OBK.suppressed()) return; try{ if(typeof SND!=='undefined') SND.tap(); }catch(x){} return kitTap(b.dataset.obk,b.dataset.k,null); }
+  if(b.dataset.ob==null){ e.preventDefault(); e.stopPropagation(); if(window.OBK&&OBK.suppressed()) return; try{ if(typeof SND!=='undefined'&&b.dataset.obk!=='vtick') SND.tap(); }catch(x){} return kitTap(b.dataset.obk,b.dataset.k,null); }   /* vtick: a kind redraws itself (voice); no click sound */
   const a=b.dataset.ob, p=P(); e.preventDefault(); e.stopPropagation();
   try{ if(typeof SND!=='undefined') SND.tap(); }catch(x){}
   if(a==='say') return say(b.dataset.text);
@@ -226,9 +341,15 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-ob],[data
   if(a==='quit'){ return _ov(`<div class="oe">🚪</div><h2>Leave this lesson?</h2><p>You can come back to it any time.</p>${window.TLK?'<div class="tlk-actions" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">'+TLK.main('Keep learning','data-act="closeov"','btn')+TLK.quiet('Leave','data-act="quit-yes"')+'</div>':'<button class="btn go big" data-act="closeov">Keep learning</button> <button class="btn big" data-act="quit-yes">Leave</button>'}`); }
   if(a==='peek'){ const c=b.closest('.qcard'); if(c){ c.classList.remove('ob-fold'); c.classList.add('ob-open'); b.remove(); } return; }
   if(a==='back'){ OB.ret=null; return startMission(b.dataset.c,b.dataset.id,'skill'); }
+  if(a==='qwno'||a==='qw'){ if(A.res) A.res.qwSeen=1; if(a==='qwno') return render();
+    return TLCORE.write.quick.pick(b.dataset.k,{exit:'x'}).then(()=>render(),()=>render()); }
   if(!p) return;
   const ob=p.ob;
-  if(a==='go'){ ob.stage=(ob.bite.ready&&ob.bite.ready.length)?'ready':ob.bite.watch?'watch':postWatch(p); }
+  if(a==='hpick'){ ob.hsel=+b.dataset.k; if(OB.res&&OB.res.id===p.id) OB.res.guess=(ob.bite.hook.o||[])[ob.hsel]; render(); return; }
+  else if(a==='hgo'){ ob.stage='learn'; ob.li=0; learnCard(p); }
+  else if(a==='wpick'){ if(ob.wsel==null){ ob.wsel=+b.dataset.k; const c=(ob.bite.learn||[])[ob.li]||{}; try{ if(typeof SND!=='undefined'&&c.who&&ob.wsel===+c.who.a) SND.right(1); }catch(x){} } render(); return; }
+  else if(a==='lnext'){ learnNext(p); }
+  else if(a==='go'){ ob.stage=(ob.bite.ready&&ob.bite.ready.length)?'ready':ob.bite.watch?'watch':postWatch(p); }
   else if(a==='rpick'){ const q=ob.bite.ready[ob.ri]; ob.rsel=+b.dataset.k; if(q.o[ob.rsel]!==q.a) ob.rmiss++; render(); return; }
   else if(a==='rnext'){ ob.rsel=null; ob.ri++; if(ob.ri>=ob.bite.ready.length){ ob.stage=(ob.rmiss>=2||(ob.rmiss>=1&&ob.bite.ready.length===1))&&ob.bite.bridge&&has(ob.bite.bridge)?'bridge':ob.bite.watch?'watch':postWatch(p); } }
   else if(a==='bridge'){ const br=ob.bite.bridge; OB.pendingRet={bridge:br,id:p.id,c:p.c}; return startMission(worldFor(br)||p.c,br,'skill'); }
@@ -239,7 +360,8 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-ob],[data
   else if(a==='wiggled'){ ob.wiggled=true; ob.stage=ob.kitOn?startYour(p):'q'; }
   else if(a==='knext'){ kitNext(p); }
   if(ob.stage==='q'){ A.overlay=null; }
-  render(); if(a==='wstep'||(a==='wnext'&&ob.stage==='watch')){ const n=document.querySelector('.ob-steps li.new'); if(n&&n.scrollIntoView) n.scrollIntoView({block:'center',behavior:'auto'}); else scrollTo({top:0,behavior:'auto'}); } else scrollTo({top:0,behavior:'auto'}); autoSay(); },true);
+  render(); if(ob.stage==='learn'&&/^(hgo|lnext|knext)$/.test(a)){ toCard(); autoSay(); return; }
+  if(a==='wstep'||(a==='wnext'&&ob.stage==='watch')){ const n=document.querySelector('.ob-steps li.new'); if(n&&n.scrollIntoView) n.scrollIntoView({block:'center',behavior:'auto'}); else scrollTo({top:0,behavior:'auto'}); } else scrollTo({top:0,behavior:'auto'}); autoSay(); },true);
 function has(id){ return !!((typeof BANK_ALL!=='undefined'&&BANK_ALL[id])||(typeof GEN!=='undefined'&&GEN[id])); }
 function worldFor(id){ const pre=String(id).split('.')[0], map=/^(LK|HEB)$/.test(pre)?'LK':/^(READ|WRIT|LANG)$/.test(pre)?'READ':/^(SS|SOC|FACT)$/.test(pre)?'SS':/^(COMP|VOC)$/.test(pre)?'COMP':pre;
   return typeof WORLD!=='undefined'?(WORLD[pre]?pre:WORLD[map]?map:''):''; }
@@ -256,7 +378,9 @@ document.addEventListener('keydown',e=>{ const p=P(); if(!p||p.ob.stage==='q') r
 /* ---------- round 2: the Activity Kit in steps 3 and 4 ---------- */
 function kitSetup(p){ try{ if(window.TLCORE&&window.TLCORE.joinActs&&!window.TLCORE.actsJoined) window.TLCORE.joinActs(); }catch(e){}   /* gap A6: never pick activities before the new kinds (CoreKitActs.html) have joined the kit */
   const ob=p.ob, b=ob.bite, K=window.OBK; ob.kitDo=[]; ob.kitYour=[]; ob.krec=[];
-  if(K&&(isA(b.do)||isA(b.your))){ const ok=d=>{ const e=K.err(d,b.band); if(e) console.warn('OneBite: skipped an activity in '+p.id+': '+e); return !e; };
+  if(K&&b.nf){ const ok=d=>{ const e=K.err(d,b.band); if(e) console.warn('OneBite: skipped an activity in '+p.id+': '+e); return !e; };
+    ob.kitYour=noTwice(b.play.filter(ok),'').slice(0,5); }
+  else if(K&&(isA(b.do)||isA(b.your))){ const ok=d=>{ const e=K.err(d,b.band); if(e) console.warn('OneBite: skipped an activity in '+p.id+': '+e); return !e; };
     ob.kitDo=(b.do||[]).filter(ok).slice(0,3); const last=ob.kitDo.length?ob.kitDo[ob.kitDo.length-1].type:'';
     ob.kitYour=noTwice((b.your||[]).filter(ok),last).slice(0,Math.max(3,8-ob.kitDo.length)); }
   ob.kitOn=!!(ob.kitDo.length||ob.kitYour.length);
@@ -264,23 +388,29 @@ function kitSetup(p){ try{ if(window.TLCORE&&window.TLCORE.joinActs&&!window.TLC
 function isA(x){ return Array.isArray(x)&&x.length>0; }
 /* the same activity never twice in a row (when the list allows it) */
 function noTwice(list,last){ const rest=list.slice(), out=[]; while(rest.length){ let k=rest.findIndex(d=>d.type!==last); if(k<0) k=0; const d=rest.splice(k,1)[0]; out.push(d); last=d.type; } return out; }
-OB.kitOrder=id=>{ const b=window.ONE_BITE[id]||{}, p={id,ob:{bite:Object.assign({band:band(id)},b)},items:[]}; kitSetup(p); return p.ob.kitDo.concat(p.ob.kitYour); };
+OB.kitOrder=id=>{ const b=window.ONE_BITE[id]||{}, p={id,ob:{bite:Object.assign({band:band(id)},b,{nf:isNF(b)})},items:[]}; kitSetup(p); return p.ob.kitDo.concat(p.ob.kitYour); };
 /* no kit: the lesson's own questions, at most 2 guided + 5 practice (warm-ups and checks unchanged) */
 function capItems(p){ let t=0, pr=0; p.items=p.items.filter(x=>x.phase==='teach'?(++t<=2):x.phase==='practice'?(++pr<=5):true); }
-function hasSong(b){ try{ return b.sing||/"type":"(chant|move)"/.test(JSON.stringify([b.watch,b.ready,b.do,b.your])); }catch(e){ return false; } }
+function hasSong(b){ try{ return b.sing||/"type":"(chant|move)"/.test(JSON.stringify([b.watch,b.ready,b.do,b.your,b.learn,b.play])); }catch(e){ return false; } }
 function needWiggle(ob){ return ob.bite.band==='K1'&&!ob.wiggled&&!hasSong(ob.bite); }
 function postWatch(p){ const ob=p.ob; if(ob.kitOn){ if(ob.kitDo.length) return startKit(p,'do'); return needWiggle(ob)?'wiggle':startYour(p); } return needWiggle(ob)?'wiggle':'q'; }
 function startKit(p,list){ const ob=p.ob, acts=list==='do'?ob.kitDo:ob.kitYour; ob.kit={list,acts,i:0,streak:0,n:0,s:null}; ob.kit.s=OBK.init(acts[0],kctx(p)); return list; }
 function startYour(p){ const ob=p.ob; if(!ob.kitYour.length){ toChecks(p); return 'q'; } return startKit(p,'your'); }
-function kctx(p){ const ob=p.ob, k=ob.kit; return {guided:!!k&&k.list==='do', band:ob.bite.band, k1:ob.bite.band==='K1', hint:!!(k&&k.s&&k.s.misses>=2)}; }
+/* hint = the right piece or place glows orange and the hand points at it (screen layout, HoS 2026-11-29). The glow shows the ANSWER, so
+   (HoS: "why can't a student just use the hand to get the right answers? ... He'll learn how to rely on the hand"):
+   learn cards always (I do / we do: he watches the move); in Try it ONLY as the old rescue after two slips. "Show me" never lights the
+   answer: it opens the next "How to do it" line (the way, not the answer). The check questions have no hand at all. */
+function kctx(p){ const ob=p.ob, k=ob.kit, s=k&&k.s; return {guided:!!k&&(k.list==='do'||k.list==='learn'), band:ob.bite.band, k1:ob.bite.band==='K1',
+  hint:!!(s&&!s.over&&(s.misses>=2||k.list==='learn'))}; }
 function toChecks(p){ const ob=p.ob; const checks=p.items.filter(x=>x.phase==='check'); p.items=ob.krec.concat(checks); p.i=ob.krec.length;
   p.fb=null; p.sel=null; p.tried=[]; p.order=[]; p.tries=0; p.cool=0; p.shownAt=Date.now(); ob.stage='q'; ob.kit=null; A.overlay=null; }
 const CHEER={K1:['Yes! You did it!','Great job!','You got it!','Wow, yes!'],B23:['Yes!','You got it!','Nice work!'],E45:['Right!','Exactly.','Solid.'],M68:['Correct.','Exactly.','Well done.']};
-function kitTap(a,k,drop){ const p=P(); if(!p||!p.ob.kit||!/^(do|your)$/.test(p.ob.stage)||!window.OBK) return; const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit.s;
+function kitTap(a,k,drop){ const p=P(); if(!p||!p.ob.kit||!/^(do|your|learn)$/.test(p.ob.stage)||!window.OBK) return; const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit.s;
   if(a==='hear') return OBK.hear(d);
-  if(a==='help'){ s.help=true; return render(); }
+  if(a==='help'){ s.help=true; s.hn=(s.hn||0)+1; return render(); }
   if(a==='why'){ if(s.phase!=='why') return; const j=+k; if(String(d.why.o[j])===String(d.why.a)){ s.phase=''; s.whyOk=true; return actDone(p,true); }
     s.whyOff=Object.assign({},s.whyOff,{[j]:1}); s.msg='Not that reason. Think about what you did.'; return render(); }
+  if(s.over&&s.phase!=='why'){ const ot=OBK.types[d.type]; if(ot&&ot.overTaps&&ot.overTaps.indexOf(a)>=0){ OBK.tap(d,s,a,k,drop,kctx(p)); render(); } return; }   /* a kind may keep a few buttons alive on its finished screen (voice: hear the reader, hear mine) */
   if(s.over||s.phase==='why') return;
   if(a==='check'){ if(!OBK.ready(d,s)) return; const r=OBK.judge(d,s)||{}; if(r.ok) return actOk(p); if(r.soft){ s.msg=r.msg||''; return render(); } return actMiss(p,r.msg,true); }
   s.msg=''; const r=OBK.tap(d,s,a,k,drop,kctx(p));
@@ -292,40 +422,130 @@ function actMiss(p,msg,checkKind){ const kit=p.ob.kit, d=kit.acts[kit.i], s=kit.
   if(checkKind&&s.misses>=2){ OBK.solve(d,s); s.msg='Here is how it looks. You will get the next one!'; return actDone(p,false); }
   render(); s.shake=false; }
 function actDone(p,ok){ const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit.s; s.over=true; s.ok=ok;
-  const it={phase:kit.list==='do'?'teach':'practice', t:'kit', kit:d.type, q:String(OBK.label(d)), how:OBK.how(d), skill:p.id}, at=ob.krec.length; ob.krec.push(it);
+  const it={phase:kit.list==='your'?'practice':'teach', t:'kit', kit:d.type, q:String(OBK.label(d)), how:OBK.how(d), skill:p.id}, at=ob.krec.length; ob.krec.push(it);
   const first=!!ok&&s.misses===0; p.results[at]={ok:!!ok, first, tries:s.misses+1, phase:it.phase, skill:p.id, q:it.q.slice(0,80)};
   kit.n++; if(kit.list==='your') kit.streak=first?kit.streak+1:0;
-  const L=CHEER[ob.bite.band]||CHEER.B23; s.cheer=ok?L[(at+kit.n)%L.length]:''; render(); if(ok&&ob.bite.band==='K1') say(s.cheer); }
+  const L=CHEER[ob.bite.band]||CHEER.B23; s.cheer=ok?L[(at+kit.n)%L.length]:''; render(); if(ok&&ob.bite.band==='K1') say(s.cheer);
+  /* a learn card: when he gets it, the next card comes by itself (he can also tap Next) */
+  if(d.win&&kit.list==='learn'){ setTimeout(()=>{ if(P()===p&&p.ob.kit===kit) say(d.win); },500); return; }   /* a learn card with a win line (the rule he just found) waits for Next and reads it to him */
+  if(ok&&kit.list==='learn') setTimeout(()=>{ if(P()===p&&p.ob.stage==='learn'&&p.ob.kit===kit&&kit.s.over){ learnNext(p); render(); toCard(); autoSay(); } },1400); }
 function kitNext(p){ const ob=p.ob, kit=ob.kit; if(!kit||!kit.s||!kit.s.over) return;
+  if(kit.list==='learn'){ learnNext(p); return; }
   if(kit.list==='do'){ if(kit.i+1<kit.acts.length){ kit.i++; kit.s=OBK.init(kit.acts[kit.i],kctx(p)); return; } ob.stage=needWiggle(ob)?'wiggle':startYour(p); return; }
-  if(kit.streak>=3||kit.i+1>=kit.acts.length){ toChecks(p); return; }
+  if((!ob.bite.nf&&kit.streak>=3)||kit.i+1>=kit.acts.length){ toChecks(p); return; }
   kit.i++; kit.s=OBK.init(kit.acts[kit.i],kctx(p)); }
 function kitSay(d){ return String(d.q?d.q+'. ':'')+OBK.say(d); }
-function vKit(p){ OBK.css(); const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit.s, c=kctx(p), guided=c.guided, dot=guided?2:3;
-  const tag=guided?'🤝 DO IT WITH ME · '+(kit.i+1)+' of '+kit.acts.length:'✋ YOUR TURN';
-  const stars=guided?'':'<span class="obk-streak" aria-label="'+kit.streak+' right in a row. 3 in a row and you are ready.">'+[0,1,2].map(k=>k<kit.streak?'⭐':'☆').join('')+'</span>';
-  const words=OBK.say(d).split(/\s+/).map(w=>'<span>'+E(w)+'</span>').join(' ');
-  const showHow=guided||s.help||s.misses>0||s.over;
-  const how=showHow?'<div class="obk-how"><b>HOW TO DO IT</b><p>'+E(OBK.how(d))+'</p></div>':'<button class="ob-peek" data-obk="help">👀 Need help?</button>';
-  let fb='';
-  if(s.phase==='why') fb='<div class="obk-why"><p class="ob-good">'+E(s.cheer||'Right!')+'</p><h3 class="ob-q">'+E(d.why.q||'Why?')+'</h3><div class="ob-opts">'+
-    d.why.o.map((o,j)=>'<button class="ob-opt'+(s.whyOff&&s.whyOff[j]?' miss':'')+'" data-obk="why" data-k="'+j+'"'+(s.whyOff&&s.whyOff[j]?' disabled':'')+'>'+E(o)+'</button>').join('')+'</div>'+(s.msg?'<p class="ob-soft">'+E(s.msg)+'</p>':'')+'</div>';
-  else if(s.over) fb=s.ok?'<p class="ob-good obk-msg" role="status">✓ '+E(s.cheer||'Yes!')+'</p>':'<p class="ob-soft obk-msg" role="status">'+E(s.msg)+'</p>';
-  else if(s.msg) fb='<p class="ob-soft obk-msg" role="status">'+E(s.msg)+'</p>';
-  const inner='<div class="obk-top"><div class="ob-tag">'+tag+'</div>'+stars+'</div>'+(d.pic&&d.type!=='count'?'<div class="ob-bigpic sm" aria-hidden="true">'+OBK.pic(d.pic)+'</div>':'')+
-    (d.q?'<div class="obk-q">'+E(d.q)+'</div>':'')+'<h2 class="ob-q obk-say">'+words+'</h2>'+how+
-    '<div class="obk obk-'+E(d.type)+(s.shake?' obk-shake':'')+(s.phase==='why'?' obk-dim':'')+'">'+OBK.view(d,s,c)+'</div>'+fb;
+/* the spoken line as words that light up while it is read; *starred* words are key words */
+function sayWords(t){ let on=false, out=''; String(t==null?'':t).split(/\s+/).filter(Boolean).forEach((w,i)=>{ let x=w, pre='', post='', tail='';
+    if(x.charAt(0)==='*'&&!on){ on=true; pre='<mark class="tlk-key">'; x=x.slice(1); }
+    const m=on&&/\*([^A-Za-z0-9]*)$/.exec(x); if(m){ tail=m[1]; x=x.slice(0,m.index); post='</mark>'; on=false; }
+    out+=(i?' ':'')+pre+'<span>'+E(x.replace(/\*/g,''))+'</span>'+post+(tail?'<span>'+E(tail)+'</span>':''); });
+  return out+(on?'</mark>':''); }
+/* ---------- the screen (HoS 2026-11-29, docs/lesson-redesign/DESIGN.md "Screen layout"):
+   READ panel (only when there is something to read): the picture, the story (d.story), the question (d.find).
+   DO panel: the orange NOW strip on top (the one thing to do now: d.say, read aloud by itself for K-3), then the work.
+   After a slip the strip turns yellow with the reason; when he is right it turns green.
+   HELP FADES (I do, we do, you do): learn cards and the first Try it show every "How to do it" line; the second shows the first line;
+   from the third, none. "Show me" in the bottom bar opens one more line each tap, and a slip opens one. ---------- */
+/* the hand: points at the first glowing piece or place on the work (never on a phone keyboard, never moving with reduce-motion) */
+function pointHand(root){ try{ const w=root.querySelector('.ob-work'), t=w&&w.querySelector('.obk-pulse'); if(!w||!t||w.querySelector('.ob-hand')) return;
+  const wr=w.getBoundingClientRect(), r=t.getBoundingClientRect(); if(!r.width) return; const z=parseFloat(getComputedStyle(w).zoom)||1;
+  const h=document.createElement('span'); h.className='ob-hand'; h.setAttribute('aria-hidden','true'); h.textContent='👆';
+  h.style.left=((r.left-wr.left)/z+Math.min(r.width/z*0.6,60))+'px'; h.style.top=Math.max(0,(r.bottom-wr.top)/z-38)+'px'; w.appendChild(h); }catch(e){} }
+function nowStrip(html,txt,cls,tag){ const T=window.TLK, sp=T?KC(T.tool('🔊','Read it to me','data-ob="say" data-text="'+sayAttr(txt)+'"'),'ob-nowsp'):'<button type="button" class="ob-nowsp" data-ob="say" data-text="'+sayAttr(txt)+'" aria-label="Read it to me">🔊</button>';
+  return '<div class="ob-now'+(cls?' '+cls:'')+'" role="status">'+sp+'<span class="ob-noww'+(cls==='slip'?' ob-soft obk-msg':cls==='ok'?' ob-good obk-msg':'')+'">'+html+'</span>'+(tag?'<span class="ob-nowtag">'+E(tag)+'</span>':'')+'</div>'; }
+function howFade(p,d,s){ const ob=p.ob, kit=ob.kit, L=howLines(OBK.how(d)); if(!L.length||s.over) return {L,n:0};
+  const guided=kctx(p).guided, nf=ob.bite.nf; let n;
+  if(guided) n=L.length; else if(nf) n=kit.i===0?L.length:kit.i===1?1:0; else n=0;
+  n=Math.max(n,(s.hn||0)+(s.help&&!s.hn?1:0),s.misses>0?Math.min(L.length,(s.misses||0)):0); return {L,n:Math.min(n,L.length)}; }
+function howBox(f,K2){ if(!f.n) return ''; return '<div class="obk-how ob-howfade"><b>HOW TO DO IT</b><ol>'+f.L.slice(0,f.n).map(x=>'<li>'+K2(x)+'</li>').join('')+'</ol></div>'; }
+/* a long top line (4+ words) is the story: it is read, so it goes in READ; a short one ("368 + 254") stays with the work */
+function qIsStory(d){ return !d.story&&!!d.q&&String(d.q).trim().split(/\s+/).length>=4; }
+function findQ(d){ return d&&d.type!=='findall'&&typeof d.find==='string'?d.find:''; }   /* the question to find; a findall's find is its answer list, never shown */
+function readPanel(d,extraTop,how){ const sv=d.story||(qIsStory(d)?d.q:''), st=sv?'<div class="ob-story'+(d.story?'':' obk-q')+'">'+K(sv)+'</div>':'', fd=findQ(d)?'<p class="ob-find">'+K(findQ(d))+'</p>':'';
+  const pic=d.pic&&d.type!=='count'&&d.type!=='label'?'<div class="ob-bigpic sm" aria-hidden="true">'+OBK.pic(d.pic)+'</div>':'';
+  const mm=d.m?[].concat(d.m).map(model).join(''):'';   /* a picture model on a Try it (G2-MATH.MEAS: the rulers he reads) */
+  if(!st&&!fd&&!extraTop&&!how&&!pic&&!mm) return ''; return '<section class="ob-read" aria-label="Read">'+(extraTop||'')+pic+st+mm+fd+(how||'')+'</section>'; }
+/* "tap the reason": the reasons in a shuffled order, the same for the whole activity, so the right one is not always first (data lists it first) */
+function whyOrder(s,n){ if(!s.whyOrd||s.whyOrd.length!==n){ const o=[]; for(let i=0;i<n;i++) o.push(i); for(let i=n-1;i>0;i--){ const r=Math.floor(Math.random()*(i+1)); const t=o[i]; o[i]=o[r]; o[r]=t; } s.whyOrd=o; } return s.whyOrd; }
+function vKit(p){ OBK.css(); const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit.s, c=kctx(p), guided=c.guided, nf=ob.bite.nf, dot=nf?2:guided?2:3;
+  const stars=guided||nf?'':'<span class="obk-streak" aria-label="'+kit.streak+' right in a row. 3 in a row and you are ready.">'+[0,1,2].map(k=>k<kit.streak?'⭐':'☆').join('')+'</span>';
+  const tag=nf?'Practice '+(kit.i+1)+' of '+kit.acts.length:guided?'With me '+(kit.i+1)+' of '+kit.acts.length:'Your turn';
+  const f=howFade(p,d,s), hasMore=!s.over&&f.L.length>f.n;
+  /* the strip: what to do now; after a slip, why; when right, the cheer */
+  let strip;
+  if(s.over&&s.ok) strip=nowStrip('✓ '+E(s.cheer||'Yes!'),s.cheer||'Yes!','ok',tag);
+  else if(s.msg&&s.phase!=='why') strip=nowStrip(E(s.msg),s.msg,'slip',tag);
+  else strip=nowStrip(sayWords(OBK.say(d,s)),OBK.say(d,s),'',tag);
+  let why='';
+  if(s.phase==='why') why='<div class="obk-why"><h3 class="ob-q">'+E(d.why.q||'Why?')+'</h3><div class="ob-opts">'+
+    whyOrder(s,d.why.o.length).map(j=>'<button class="ob-opt'+(s.whyOff&&s.whyOff[j]?' miss':'')+'" data-obk="why" data-k="'+j+'"'+(s.whyOff&&s.whyOff[j]?' disabled':'')+'>'+E(d.why.o[j])+'</button>').join('')+'</div>'+(s.msg?'<p class="ob-soft">'+E(s.msg)+'</p>':'')+'</div>';
+  /* How to do it is reading: it sits in READ, so the work keeps its room (a Chromebook screen never needs scrolling) */
+  const rd=readPanel(d,stars,howBox(f,nf?K:E));   /* a Try it's picture m (his graph, a chart) is read: readPanel puts it in READ, once (it was drawn twice since the screen layout) */
+  const work=(d.q&&!qIsStory(d)?'<div class="obk-q">'+E(d.q)+'</div>':'')+'<div class="obk obk-'+E(d.type)+(s.shake?' obk-shake':'')+(s.phase==='why'?' obk-dim':'')+'">'+OBK.view(d,s,c)+'</div>'+why;
+  const inner='<div class="ob-zones'+(rd?'':' ob-solo')+'">'+rd+'<section class="ob-do" aria-label="Do">'+strip+'<div class="ob-work">'+work+'</div></section></div>';
+  const peek=hasMore?'<button type="button" class="'+LKC()+' ob-help" data-obk="help">👀 Show me</button>':'';
   let btn='';
-  if(s.over){ const lastDo=guided&&kit.i+1>=kit.acts.length, endYour=!guided&&(kit.streak>=3||kit.i+1>=kit.acts.length);
-    btn='<button type="button" class="'+GOC()+'" data-ob="knext">'+(lastDo?'Your turn':endYour?(kit.streak>=3?'3 in a row! Show me':'Show me'):'Next')+'</button>'; }
+  if(s.over){ const lastDo=guided&&kit.i+1>=kit.acts.length, endYour=!guided&&((!nf&&kit.streak>=3)||kit.i+1>=kit.acts.length);
+    btn='<button type="button" class="'+GOC()+'" data-ob="knext">'+(lastDo?'Your turn':endYour?(!nf&&kit.streak>=3?'3 in a row! Show me':'Show me'):'Next')+'</button>'; }
   else if(OBK.isCheck(d)&&s.phase!=='why') btn='<button type="button" class="'+GOC()+'" data-obk="check"'+(OBK.ready(d,s)?'':' disabled')+'>Check ✓</button>';
-  return shell(dot,inner,btn,kitSay(d)); }
+  if(s.msg&&!s.over) slipSay(p,kit.i+':'+s.msg,s.msg);
+  return shell(dot,inner,btn,kitSay(d),peek); }
+/* K-3 (HoS 2026-11-29): screens read themselves aloud (BANDS read: K1 and B23, autoSay); after a slip the reason is read too. Grades 4-8 tap the speaker */
+let saidKey='';
+function slipSay(p,key,t){ const b=p.ob.bite.band; if(b!=='K1'&&b!=='B23') return; const k=p.id+':'+p.ob.stage+':'+key; if(k===saidKey) return; saidKey=k;
+  setTimeout(()=>{ try{ if(document.visibilityState!=='hidden') say(t); }catch(e){} },350); }
 function vWiggle(p){ const M=['Stand up! Reach up high. Touch your toes. Sit down.','Clap 5 times: 1, 2, 3, 4, 5!','Wiggle your fingers. Shake your hands. Ready!','Hop 3 times in place. Now sit and get ready.'];
   let h=0; String(p.id).split('').forEach(ch=>{ h=(h*31+ch.charCodeAt(0))%997; }); const t=M[h%M.length];
   const inner='<div class="ob-tag">🧍 WIGGLE BREAK</div><div class="ob-bigpic" aria-hidden="true">🤸</div>'+model({type:'move',t})+'<p class="ob-why">Your body is ready. Now your turn!</p>';
-  return shell(3,inner,'<button type="button" class="'+GOC()+'" data-ob="wiggled">I did it!</button>','Wiggle break! '+t); }
+  return shell(p.ob.bite.nf?2:3,inner,'<button type="button" class="'+GOC()+'" data-ob="wiggled">I did it!</button>','Wiggle break! '+t); }
 OB.kitTap=kitTap;
 if(window.OBK) OBK.onDrop((src,dst)=>kitTap(src.a,src.k,dst));
+
+/* ---------- NEW LESSONS: the hook and the learn cards ---------- */
+function hookPic(h){ const x=h.pic||(HOOKS[h.kind]||['💡'])[0]; return window.OBK&&OBK.pic?OBK.pic(x):E(x); }
+const HOOK_OK=['Good thinking! Let\'s find out.','Nice guess! Let\'s see.','Hmm, let\'s find out!','Let\'s check it together.'];
+function vHook(p){ const ob=p.ob, h=ob.bite.hook, sel=ob.hsel, hk=HOOKS[h.kind]||['🤔','Think'];
+  const opts=(h.o||[]).map((o,k)=>'<button type="button" class="ob-opt ob-hopt'+(sel===k?' picked':'')+'" data-ob="hpick" data-k="'+k+'"'+(sel!=null?' disabled':'')+'>'+K(o)+'</button>').join('');
+  let n=0; String(p.id).split('').forEach(ch=>{ n=(n*31+ch.charCodeAt(0))%997; });
+  const inner='<div class="ob-tag">'+hk[0]+' '+E(hk[1])+'</div><div class="ob-hook">'+(h.m&&h.m.type==='photo'?'':'<div class="ob-hookpic" aria-hidden="true">'+hookPic(h)+'</div>')+'<div class="ob-hooktxt">'+
+    (h.t?'<p class="ob-hookt">'+K(h.t)+'</p>':'')+model(h.m)+'<h1 class="ob-hookq">'+K(h.q)+'</h1>'+(opts?'<div class="ob-opts ob-hopts">'+opts+'</div>':'')+
+    (sel!=null?'<p class="ob-good" role="status">'+E(HOOK_OK[n%HOOK_OK.length])+'</p>':'')+'</div></div>';
+  const ready=sel!=null||!(h.o&&h.o.length);
+  return shell(0,inner,ready?'<button type="button" class="'+GOC()+'" data-ob="hgo">Let\'s find out!</button>':'',(h.t?h.t+' ':'')+h.q); }
+function cardText(c){ return c.who?noStar(c.who.q||'Who\'s right?'):(c.t||''); }
+/* the current card: an activity he does (guided), "Who's right?", or a picture model */
+function learnCard(p){ const ob=p.ob, c=(ob.bite.learn||[])[ob.li]||{}; ob.kit=null; ob.wsel=null; ob.who=c.who||null;
+  if(c.act&&window.OBK&&!OBK.err(c.act,ob.bite.band)){ ob.kit={list:'learn',acts:[c.act],i:0,streak:0,n:0,s:null}; ob.kit.s=OBK.init(c.act,kctx(p)); } }
+/* phone: the new card comes into view just under the top bar (Chromebook: the page starts at the top) */
+function toCard(){ const n=document.querySelector('.ob-cardnew'), h=document.querySelector('.ob-head'); if(n&&innerWidth<900){ const y=n.getBoundingClientRect().top+scrollY-((h&&h.offsetHeight)||80)-12; scrollTo({top:Math.max(0,y),behavior:'auto'}); } else scrollTo({top:0,behavior:'auto'}); }
+function learnNext(p){ const ob=p.ob; ob.li++; if(ob.li>=(ob.bite.learn||[]).length){ ob.kit=null; ob.who=null; ob.stage=needWiggle(ob)?'wiggle':startYour(p); return; } learnCard(p); }
+function vLearn(p){ const ob=p.ob, L=ob.bite.learn||[], i=ob.li, c=L[i]||{}, last=i>=L.length-1;
+  const goTxt=last?'Let\'s try it!':'Next';
+  const old=i?'<aside class="ob-notes"><div class="ob-notes-t">So far</div><ol class="ob-cards">'+L.slice(0,i).map((x,k)=>'<li><b>'+(k+1)+'</b><span>'+K(cardText(x))+'</span></li>').join('')+'</ol></aside>':'';
+  let body='', btn='', sayT='';
+  if(ob.kit){ OBK.css(); const kit=ob.kit, d=kit.acts[0], s=kit.s, cx=kctx(p);
+    let fb=''; if(s.over) fb=s.ok?'<p class="ob-good obk-msg" role="status">✓ '+E(s.cheer||'Yes!')+'</p>':'<p class="ob-soft obk-msg" role="status">'+E(s.msg)+'</p>'; else if(s.msg) fb='<p class="ob-soft obk-msg" role="status">'+E(s.msg)+'</p>';
+    const lstrip=s.over&&s.ok?nowStrip('✓ '+E(s.cheer||'Yes!'),s.cheer||'Yes!','ok'):s.msg?nowStrip(E(s.msg),s.msg,'slip'):nowStrip(sayWords(OBK.say(d,s)),OBK.say(d,s),'');
+    const lf=howFade(p,d,s), lread=(c.t?'<p class="ob-lt">'+K(c.t)+'</p>':'')+(c.m?model(c.m):'')+((d.story||qIsStory(d))?'<div class="ob-story'+(d.story?'':' obk-q')+'">'+K(d.story||d.q)+'</div>':'')+(findQ(d)?'<p class="ob-find">'+K(findQ(d))+'</p>':'');
+    const lhow=howBox(lf,K);
+    body='<div class="ob-cardcols ob-zones'+(lread?'':' ob-solo')+'">'+(lread?'<div class="ob-cardtxt ob-read">'+lread+lhow+'</div>':'')+'<div class="ob-cardact ob-do">'+lstrip+'<div class="ob-work">'+(d.q&&!qIsStory(d)?'<div class="obk-q">'+E(d.q)+'</div>':'')+(lread?'':lhow)+
+      '<div class="obk obk-'+E(d.type)+(s.shake?' obk-shake':'')+'">'+OBK.view(d,s,cx)+'</div></div></div></div>';
+    if(s.msg&&!s.over) slipSay(p,'L'+ob.li+':'+s.msg,s.msg);
+    if(s.over) btn='<button type="button" class="'+GOC()+'" data-ob="knext">'+goTxt+'</button>';
+    else if(OBK.isCheck(d)) btn='<button type="button" class="'+GOC()+'" data-obk="check"'+(OBK.ready(d,s)?'':' disabled')+'>Check ✓</button>';
+    sayT=(c.t?c.t+' ':'')+OBK.say(d); }
+  else if(c.who){ const w=c.who, sel=ob.wsel, a=+w.a;
+    const opts=(w.o||[]).map((o,k)=>{ let cls=''; if(sel!=null){ if(k===a) cls=' right'; else if(k===sel) cls=' miss'; }
+      return '<button type="button" class="ob-who'+cls+'" data-ob="wpick" data-k="'+k+'"'+(sel!=null?' disabled':'')+'><span class="ob-whoname">'+E(o[0])+' says</span><b>'+K(o[1])+'</b></button>'; }).join('');
+    const nm=k=>E(((w.o||[])[k]||[''])[0]);
+    body='<div class="ob-whotag">🧐 Who\'s right?</div><h2 class="ob-q">'+K(w.q||'')+'</h2><div class="ob-whos">'+opts+'</div>'+
+      (sel!=null?'<p class="'+(sel===a?'ob-good':'ob-soft')+'" role="status">'+(sel===a?'✓ Yes! '+nm(a)+' is right.':'Look again: '+nm(a)+' is right.')+'</p><p class="ob-why ob-lt">'+K(w.why||'')+'</p>':'');
+    if(sel!=null) btn='<button type="button" class="'+GOC()+'" data-ob="lnext">'+goTxt+'</button>';
+    sayT='Who is right? '+(w.q||'')+' '+(w.o||[]).map(o=>o[0]+' says '+o[1]+'.').join(' ')+(sel!=null?' '+(w.why||''):''); }
+  else { body='<p class="ob-lt">'+K(c.t||'')+'</p>'+model(c.m); btn='<button type="button" class="'+GOC()+'" data-ob="lnext">'+goTxt+'</button>'; sayT=c.t||''; }
+  const inner='<div class="ob-tag">💡 LEARN · '+(i+1)+' of '+L.length+'</div><div class="ob-lgrid'+(old?'':' solo')+'"><section class="ob-card ob-cardnew">'+body+'</section>'+old+'</div>';
+  return shell(1,inner,btn,sayT); }
 
 /* ---------- look ---------- */
 function css(){ if(document.getElementById('ob-css')) return; const s=document.createElement('style'); s.id='ob-css'; s.textContent=`
@@ -382,12 +602,20 @@ body.ob-on .wrap{ max-width:760px; margin:0 auto; padding:0 !important; backgrou
 .ob-tf{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; } .ob-tf-f{ display:grid; grid-template-columns:repeat(5,34px); gap:4px; padding:6px; background:#fff; border:3px solid #1F2A44; border-radius:8px; }
 .ob-tf i{ width:34px; height:34px; border:1px solid #D8D1C2; border-radius:4px; display:block; position:relative; } .ob-tf i.a::after,.ob-tf i.b::after{ content:''; position:absolute; inset:5px; border-radius:50%; background:#C2453D; } .ob-tf i.b::after{ background:#3B6FD8; }
 .ob-nl{ width:100%; max-width:420px; color:#1F2A44; align-self:center; }
+.ob-ruler{ width:100%; max-width:430px; align-self:center; display:block; margin:6px auto; }
+.ob-svgm{ width:100%; max-width:420px; align-self:center; display:block; margin:0 auto; }
+.ob-svgm.ob-sq{ max-width:300px; }
+.ob-tbl{ border-collapse:separate; border-spacing:4px; margin:0 auto; font-size:calc(var(--fs) * 1.05); }
+.ob-tbl th, .ob-tbl td{ padding:8px 12px; border-radius:10px; text-align:center; }
+.ob-tbl th{ color:#6B7894; font-weight:800; }
+.ob-tbl td{ background:#fff; border:2px solid #E4DED2; font-weight:900; color:#1F2A44; }
+.ob-tbl td.hi{ border-color:#FF7A3D; background:#FFF1E8; }
 .ob-bl{ display:flex; gap:6px; align-items:flex-end; justify-content:center; flex-wrap:wrap; } .ob-bl .ten{ width:14px; height:120px; background:repeating-linear-gradient(#3B6FD8 0 11px,#fff 11px 12px); border:1px solid #2A55B0; } .ob-bl .one{ width:14px; height:12px; background:#FF7A3D; border:1px solid #C85A26; }
 .ob-kpic{ display:flex; flex-wrap:wrap; gap:14px 18px; justify-content:center; align-items:center; font-size:48px; max-width:100%; } .ob-kpic .obk-bar{ margin:0; }
 .ob-fb{ display:flex; border:3px solid #1F2A44; border-radius:8px; overflow:hidden; height:46px; max-width:420px; width:100%; align-self:center; } .ob-fb i{ flex:1; border-right:2px solid #1F2A44; background:#fff; } .ob-fb i:last-child{ border-right:0; } .ob-fb i.a{ background:#FFB347; }
 .ob-tiles{ display:flex; gap:8px; justify-content:center; flex-wrap:wrap; } .ob-tiles span{ min-width:52px; padding:10px 12px; border-radius:12px; background:#fff; border:3px solid #E4DED2; font-size:calc(var(--fs) * 1.3); font-weight:900; text-align:center; } .ob-tiles span.hi{ border-color:#FF7A3D; background:#FFF1E8; }
 .ob-tiles.he{ direction:rtl; font-family:'Frank Ruhl Libre','SBL Hebrew','Noto Serif Hebrew','David',serif; }
-.ob-em{ display:flex; flex-wrap:wrap; gap:6px; justify-content:center; font-size:38px; } .ob-em b{ width:14px; }
+.ob-em{ display:flex; flex-wrap:wrap; gap:6px; justify-content:center; font-size:38px; } .ob-em b{ width:14px; } .ob-em.rows{ flex-direction:column; align-items:center; gap:4px; font-size:32px; } .ob-em.rows>div{ display:flex; gap:6px; }
 .ob-scene,.ob-move,.ob-chant{ background:#fff; border:2px dashed #D8D1C2; border-radius:18px; padding:14px; display:flex; gap:12px; align-items:center; } .ob-scene-e,.ob-move span{ font-size:44px; } .ob-scene p,.ob-move p{ margin:0; font-size:var(--fs); line-height:1.4; }
 .ob-chant{ flex-direction:column; align-items:flex-start; } .ob-chant p{ margin:0; font-weight:800; font-style:italic; }
 body.ob-on .play.ob-play{ max-width:760px; margin:0 auto; padding-bottom:40px; }
@@ -414,6 +642,71 @@ body.ob-dys .ob-today, body.ob-dys .ob-q, body.ob-dys .play.ob-play .qtext{ font
 @keyframes obUp{ 0%{ transform:translateY(0) rotate(0); opacity:0; } 15%{ opacity:1; } 100%{ transform:translateY(-105vh) rotate(40deg); opacity:0; } }
 .ob-burst.big{ font-size:140px; animation:obPop .6s ease; } @keyframes obPop{ 0%{ transform:scale(.4); } 70%{ transform:scale(1.15); } 100%{ transform:scale(1); } }
 @media (prefers-reduced-motion: reduce){ .ob-party{ display:none; } .ob-burst.big{ animation:none; } }
+.ob-nf .ob-main{ max-width:720px; gap:18px; }
+.ob-hook{ display:flex; flex-direction:column; align-items:center; gap:14px; text-align:center; }
+.ob-hookpic{ font-size:104px; line-height:1.05; animation:obPop .6s ease; } .ob-hookpic .obk-bar,.ob-hookpic svg{ max-width:260px; }
+.ob-M68 .ob-hookpic{ font-size:72px; }
+.ob-hooktxt{ display:flex; flex-direction:column; gap:14px; align-items:center; width:100%; }
+.ob-hookt{ font-size:calc(var(--fs) * 1.15); line-height:1.5; margin:0; color:#33405C; max-width:34ch; }
+.ob-hookq{ font-size:calc(var(--fs) * 1.45); line-height:1.25; margin:0; font-weight:900; max-width:24ch; }
+.ob-hopts{ grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); width:100%; max-width:620px; }
+.ob-opt.picked{ border-color:#3B6FD8; background:#EEF3FD; } .ob-opt:disabled{ cursor:default; } .ob-opt:disabled:not(.picked):not(.right):not(.miss){ opacity:.55; }
+.ob-cardcols{ display:flex; flex-direction:column; gap:12px; } .ob-cardtxt{ display:flex; flex-direction:column; gap:12px; } .ob-cardact{ min-width:0; }
+.ob-lgrid{ display:flex; flex-direction:column; gap:14px; } .ob-notes{ order:-1; display:flex; flex-direction:column; gap:6px; } .ob-notes-t{ font-size:13px; font-weight:900; letter-spacing:.1em; text-transform:uppercase; color:#5B6478; }
+@media (min-width:900px){ .ob-nf .ob-main{ max-width:1180px; padding-top:16px; gap:12px; } .ob-notes-t{ display:none; } .ob-notes .ob-cards li{ padding:4px 10px; font-size:calc(var(--fs) * .7); } .ob-nf .ob-card{ padding:16px 20px; } .ob-notes .ob-cards{ flex-direction:row; flex-wrap:wrap; } .ob-notes .ob-cards li{ flex:1 1 220px; max-width:360px; }
+  .ob-cardcols{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:26px; align-items:start; } .ob-cardtxt{ display:flex; flex-direction:column; gap:12px; } }
+.ob-cards{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px; }
+.ob-cards li{ display:flex; gap:10px; align-items:center; padding:6px 12px; background:#fff; border:2px solid #E4DED2; border-radius:14px; font-size:calc(var(--fs) * .78); line-height:1.4; opacity:.8; }
+.ob-cards li b{ flex:none; width:26px; height:26px; border-radius:50%; background:#1E9E62; color:#fff; display:grid; place-items:center; font-size:14px; }
+.ob-card{ background:#fff; border:2px solid #FF7A3D; border-radius:22px; padding:18px; display:flex; flex-direction:column; gap:14px; box-shadow:0 8px 22px rgba(255,122,61,.15); animation:obIn .35s ease; }
+.ob-lt{ font-size:calc(var(--fs) * 1.2); line-height:1.5; margin:0; font-weight:700; color:#1F2A44; }
+.ob-card .obk-how{ margin:0; }
+/* ---------- screen layout v4 (HoS 2026-11-29, DESIGN.md "Screen layout"): the same places on every screen.
+   READ panel (white): picture, story, question. DO panel (white): the orange NOW strip joined to the work. Bottom bar: Show me + the main button.
+   Orange means only "your move". Text: reading 1.2x, strip 1.2x bold, labels never under 17px. Phone: READ on top, DO under it. ---------- */
+body.ob-on{ background:linear-gradient(160deg,#FFF3E4,#EAF0FF) fixed !important; }
+.ob-zones{ display:flex; flex-direction:column; gap:14px; }
+.ob-read,.ob-do{ background:rgba(255,255,255,.95); border:1.5px solid #fff; border-radius:24px; box-shadow:0 8px 24px rgba(20,32,58,.08); min-width:0; }
+.ob-read{ padding:20px 22px; display:flex; flex-direction:column; gap:16px; justify-content:center; }
+.ob-read > .ob-bigpic{ margin:0; text-align:left; } .ob-read > .obk-streak{ align-self:flex-start; }
+.ob-story{ font-size:calc(var(--fs) * 1.2); line-height:1.55; font-weight:600; } .ob-story b{ font-weight:900; }
+.ob-find{ margin:0; padding-top:14px; border-top:2px solid #E6E9F0; font-size:calc(var(--fs) * 1.2); font-weight:900; line-height:1.3; }
+.ob-find::before{ content:'?'; display:inline-grid; place-items:center; width:34px; height:34px; border-radius:50%; background:#14203A; color:#fff; font-size:20px; margin-right:10px; vertical-align:2px; }
+.ob-do{ display:flex; flex-direction:column; overflow:hidden; }
+.ob-now{ display:flex; align-items:center; gap:12px; background:#E85A10; color:#fff; padding:12px 16px; }
+.ob-now .ob-noww{ flex:1; font-size:calc(var(--fs) * 1.2); font-weight:900; line-height:1.25; } .ob-now .ob-noww mark{ background:rgba(255,255,255,.25); color:#fff; border-radius:6px; padding:0 4px; }
+.ob-now .ob-nowsp{ flex:none; } .ob-nowtag{ flex:none; font-size:15px; font-weight:900; background:rgba(255,255,255,.22); padding:5px 11px; border-radius:999px; white-space:nowrap; }
+.ob-now.slip{ background:#FFF3D9; color:#14203A; border-bottom:2px solid #F0CD7A; } .ob-now.slip .ob-nowtag{ background:#F7E2B0; }
+.ob-now.ok{ background:#178553; } .ob-now .ob-noww.ob-soft,.ob-now .ob-noww.ob-good{ color:inherit; margin:0; }
+.ob-read .ob-story.obk-q{ font-size:calc(var(--fs) * 1.2); font-weight:600; text-align:left; letter-spacing:0; } @media (max-width:600px){ .ob-nowtag{ display:none; } .ob-now{ padding:10px 12px; } }
+.ob-work{ flex:1; display:flex; flex-direction:column; justify-content:center; gap:14px; padding:18px; min-height:160px; }
+.ob-work > .obk{ margin:0; } .ob-work > .obk-q{ margin:0; }
+.ob-work{ position:relative; }
+.ob .ob-work .obk-pulse{ outline:4px solid #E85A10 !important; outline-offset:3px; box-shadow:0 0 0 10px rgba(232,90,16,.18) !important; border-radius:14px; }
+.ob-hand{ position:absolute; z-index:3; font-size:44px; line-height:1; pointer-events:none; filter:drop-shadow(0 3px 3px rgba(0,0,0,.28)); animation:obTap 1.1s ease-in-out infinite; }
+@keyframes obTap{ 0%,100%{ transform:translate(0,0); } 50%{ transform:translate(0,-10px); } }
+@media (prefers-reduced-motion: reduce){ .ob-hand{ animation:none; } }
+.ob-howfade{ margin:0; } .ob-howfade ol{ margin:4px 0 0; padding-left:1.3em; } .ob-howfade li{ margin:0 0 4px; }
+.ob-card .ob-cardtxt.ob-read{ border:0; box-shadow:none; padding:0; background:none; }   /* a learn card is already the white READ card */
+.ob-card .ob-cardact.ob-do{ border:2px solid #E6E9F0; box-shadow:none; }
+.ob-foot{ background:rgba(255,255,255,.92) !important; border-top:1px solid #E6E9F0; }
+.ob-foot .ob-help{ flex:none; margin-right:auto; }
+.ob-zones:has(> .ob-read .ob-story) .cka-bm-storyrow{ display:none !important; }
+.ob-foot .ob-go[disabled]{ opacity:.4; }
+@media (min-width:900px){ .ob-lgrid:has(.ob-zones){ display:block !important; } .ob-lgrid:has(.ob-zones) > .ob-notes{ display:none !important; } }
+.ob-nf .ob-hook{ background:rgba(255,255,255,.95); border-radius:24px; padding:22px; box-shadow:0 8px 24px rgba(20,32,58,.08); }
+@media (min-width:900px){ .ob-zones{ display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:20px; align-items:stretch; } .ob-zones.ob-solo{ grid-template-columns:minmax(0,1fr); } .ob-card .ob-zones.ob-cardcols{ align-items:stretch; } }
+
+.ob-whotag{ align-self:flex-start; font-weight:900; font-size:15px; letter-spacing:.08em; text-transform:uppercase; color:#4C1D95; }
+.ob-whos{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+.ob-who{ display:flex; flex-direction:column; align-items:center; gap:6px; min-height:110px; padding:14px; border-radius:20px; border:3px solid #E4DED2; background:#FBFAF7; color:#1F2A44; cursor:pointer; font-family:inherit; font-size:var(--fs); }
+.ob-who b{ font-size:calc(var(--fs) * 1.35); font-weight:900; } .ob-whoname{ font-weight:800; color:#5B6478; }
+.ob-who.right{ border-color:#1E9E62; background:#E6F6EE; } .ob-who.miss{ border-color:#E8B4AE; background:#FBEDEB; } .ob-who:disabled{ cursor:default; }
+.ob-who:focus-visible{ outline:4px solid #3B6FD8; outline-offset:3px; }
+.ob-pay{ display:flex; gap:12px; align-items:center; text-align:left; background:#fff; border:2px solid #FFD8A8; border-radius:18px; padding:12px 16px; max-width:560px; }
+.ob-pay > span{ font-size:42px; } .ob-pay p{ margin:4px 0 0; font-size:var(--fs); line-height:1.45; } .ob-pay i{ font-style:normal; font-weight:800; }
+.ob-nf .ob-why,.ob-nf .obk-how p{ line-height:1.55; }
+@media (prefers-reduced-motion: reduce){ .ob-hookpic,.ob-card{ animation:none; } }
 `; document.head.appendChild(s); }
 })();
 </script>
