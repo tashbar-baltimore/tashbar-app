@@ -1,4 +1,4 @@
-<!-- PortalLib.html (ONE DOOR, HoS approval 2026-12-01, docs/ONE-DOOR.md): Teachers › Prepare › Playlists, in the staff portal (it was
+<!-- PortalLib.html (ONE DOOR, also Teachers › Prepare › Write my own lesson, below; HoS approval 2026-12-01, docs/ONE-DOOR.md): Teachers › Prepare › Playlists, in the staff portal (it was
      only inside the classic Library). A playlist is a set of lessons to give again. Every playlist with who made it and its lessons;
      Give it (opens the one Assign work page with its lessons already picked: who and when are picked there); make a new one from the lesson
      shelf; change one (name, add or take out lessons); delete (the person who made it, or the Head of School).
@@ -11,7 +11,8 @@
 #tp .pl-ls{margin:0 0 8px;padding:0 0 0 18px;font-size:14.5px}
 #tp .pl-ed{border:2px solid var(--navy);border-radius:16px;background:#fff;padding:16px;margin:0 0 16px;display:flex;flex-direction:column;gap:12px}
 #tp .pl-ed h3{margin:0;font-size:18px;font-weight:800}
-#tp .pl-ed h4{margin:0 0 6px;font-size:15px;font-weight:800}
+#tp .pl-ed h4,#tp .pl-card h4{margin:0 0 6px;font-size:15px;font-weight:800}
+@media (max-width:700px){ #tp .pl-ed .p-row2{grid-template-columns:1fr!important} }
 </style>
 <script>
 (function wait(){
@@ -59,5 +60,42 @@
  document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('#tp [data-pladd]'); if(!b||!L.ed||P.view!=='playlists') return; e.preventDefault(); e.stopPropagation(); keep();
   var id=b.dataset.pladd, i=L.ed.cards.indexOf(id); if(i>=0) L.ed.cards.splice(i,1); else { L.ed.cards.push(id); if(b.dataset.n) L.names[id]=b.dataset.n; } K.render(); },true);
  TL_PORTAL.add('playlists',{ load:load, html:html, click:click });
+ /* ---------- Teachers › Prepare › Write my own lesson (myles): a teacher's own quiz lessons (rows 191-193; it was the classic "My lessons"
+    drawer). Each question: one right answer, up to three wrong answers (the app mixes their order), and a "How to do it" line that teaches the
+    way to think. They open for boys when he starts a class or gives a day's work with them; they do not pay money.
+    Server (existing, src/Classroom.js): crLessons, crSaveLesson, crDeleteLesson. ---------- */
+ var SUBJECTS=['Limudei Kodesh','Lashon Hakodesh','Math','Reading','Writing','Science','Social Studies','Computing','Electives','Life and Money',"B'Simcha",'Other'];
+ var M=P.MYL={list:null,ed:null,busy:false,err:''};
+ function blankQ(){ return {q:'',right:'',wrong:['','',''],how:''}; }
+ function mylLoad(){ M.ed=null; M.err=''; M.list=null; K.render(); call('crLessons',tok()).then(function(l){ M.list=l||[]; if(P.view==='myles') K.render(); }).catch(function(e){ M.list=[]; M.err=msg(e); K.render(); }); }
+ function mylHTML(){ var h=K.head('Teachers › Prepare','Write my own lesson','Your own quiz for your boys. Each question has one right answer and up to three wrong ones. Add a “How to do it” line that teaches the way to think, without giving the answer.')+'<div class="p-w p-band">';
+  if(M.err) h+='<div class="p-note">'+esc(M.err)+'</div>';
+  if(!M.list) return h+'<div class="p-empty">Loading your lessons…</div></div>'+K.foot();
+  var E=M.ed;
+  if(E){ h+='<div class="pl-ed"><h3>'+(E.id?'Change the lesson':'New lesson')+'</h3><div class="p-row2" style="grid-template-columns:2fr 1fr"><label class="p-f"><span>Title</span><input class="p-in" id="mlT" maxlength="80" value="'+esc(E.title)+'" placeholder="For example: The Mishkan’s vessels"></label>'
+    +'<label class="p-f"><span>Subject</span><select class="p-in" id="mlS"><option value="">Pick</option>'+SUBJECTS.map(function(x){ return '<option'+(x===E.subject?' selected':'')+'>'+esc(x)+'</option>'; }).join('')+'</select></label></div>'
+    +E.qs.map(function(q,i){ return '<div class="pl-card" style="margin:0"><h4>Question '+(i+1)+(E.qs.length>1?' <button type="button" class="p-link" data-pp="mldelq" data-i="'+i+'">Take it out</button>':'')+'</h4>'
+     +'<label class="p-f"><span>Question</span><input class="p-in" data-mlq="'+i+'" data-k="q" maxlength="240" value="'+esc(q.q)+'"></label>'
+     +'<label class="p-f" style="margin-top:6px"><span>Right answer</span><input class="p-in" data-mlq="'+i+'" data-k="right" maxlength="120" value="'+esc(q.right)+'"></label>'
+     +'<div class="p-row2" style="margin-top:6px">'+[0,1,2].map(function(j){ return '<label class="p-f"><span>Wrong answer '+(j+1)+(j?' (optional)':'')+'</span><input class="p-in" data-mlq="'+i+'" data-k="w'+j+'" maxlength="120" value="'+esc(q.wrong[j]||'')+'"></label>'; }).join('')+'</div>'
+     +'<label class="p-f" style="margin-top:6px"><span>How to do it (optional: teach the way to think, not the answer)</span><input class="p-in" data-mlq="'+i+'" data-k="how" maxlength="300" value="'+esc(q.how)+'"></label></div>'; }).join('')
+    +'<div class="p-acts"><button type="button" class="p-btn p-light" data-pp="mladdq"'+(E.qs.length>=25?' disabled':'')+'>+ Add a question</button></div>'
+    +'<div class="p-acts"><button type="button" class="p-btn" data-pp="mlsave"'+(M.busy?' disabled':'')+'>Save the lesson</button><button type="button" class="p-btn p-light" data-pp="mlx">Cancel</button></div></div>'; }
+  else h+='<div class="p-acts" style="margin:0 0 14px"><button type="button" class="p-btn" data-pp="mlnew">+ New lesson</button></div>';
+  h+=M.list.length?M.list.map(function(l){ return '<div class="pl-card"><h3>'+esc(l.title)+'</h3><p class="m">'+esc([l.subject,l.qs.length+(l.qs.length===1?' question':' questions')].filter(Boolean).join(' · '))+'</p><div class="p-acts"><button type="button" class="p-btn p-light" data-pp="mledit" data-id="'+esc(l.id)+'">Change</button><button type="button" class="p-btn p-red" data-pp="mldel" data-id="'+esc(l.id)+'">Remove</button></div></div>'; }).join('')
+   :(E?'':'<div class="p-empty">You have no lessons yet.</div>');
+  return h+'</div>'+K.foot(); }
+ function mlKeep(){ var E=M.ed; if(!E) return; var t=document.getElementById('mlT'), s=document.getElementById('mlS'); if(t) E.title=t.value; if(s) E.subject=s.value;
+  [].forEach.call(document.querySelectorAll('#tp [data-mlq]'),function(x){ var q=E.qs[Number(x.dataset.mlq)], k=x.dataset.k; if(!q) return; if(/^w\d$/.test(k)) q.wrong[Number(k.slice(1))]=x.value; else q[k]=x.value; }); }
+ function mylClick(d,b){
+  if(d.pp==='mlnew'){ M.ed={title:'',subject:'',intro:'',qs:[blankQ()]}; K.render(); return; }
+  if(d.pp==='mledit'){ var l=M.list.filter(function(x){ return x.id===d.id; })[0]; if(l) M.ed={id:l.id,title:l.title,subject:l.subject,intro:l.intro,qs:l.qs.map(function(q){ return {q:q.q,right:q.right,wrong:[0,1,2].map(function(j){ return q.wrong[j]||''; }),how:q.how||''}; })}; K.render(); var m=document.getElementById('tpM'); if(m) m.scrollTop=0; return; }
+  if(d.pp==='mlx'){ M.ed=null; M.err=''; K.render(); return; }
+  if(d.pp==='mladdq'&&M.ed){ mlKeep(); M.ed.qs.push(blankQ()); K.render(); return; }
+  if(d.pp==='mldelq'&&M.ed){ mlKeep(); M.ed.qs.splice(Number(d.i),1); K.render(); return; }
+  if(d.pp==='mlsave'&&M.ed){ mlKeep(); var E=M.ed, out={id:E.id,title:E.title,subject:E.subject,intro:E.intro,qs:E.qs.map(function(q){ return {q:q.q,right:q.right,wrong:q.wrong.filter(function(w){ return String(w).trim(); }),how:q.how}; })};
+   M.busy=true; M.err=''; K.render(); call('crSaveLesson',tok(),out).then(function(r){ M.busy=false; M.list=r||[]; M.ed=null; toast('Lesson saved.'); K.render(); }).catch(function(e){ M.busy=false; M.err=msg(e); K.render(); }); return; }
+  if(d.pp==='mldel'){ if(b.dataset.sure!=='1'){ b.dataset.sure='1'; b.textContent='Tap again to remove'; return; } call('crDeleteLesson',tok(),d.id).then(function(r){ M.list=r||[]; toast('Removed.'); K.render(); }).catch(function(e){ toast(msg(e)); }); return; } }
+ TL_PORTAL.add('myles',{ load:mylLoad, html:mylHTML, click:mylClick });
 })();
 </script>

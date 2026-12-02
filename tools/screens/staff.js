@@ -81,7 +81,7 @@ function school() {
     for (const st of steps.filter(x => /^[ocfysw]:/.test(x))) { const v = st.slice(2);
       if (st[0] === 'o') { await pg.evaluate(k => { const b = document.createElement('button'); b.setAttribute('data-tool', String(TL_PORTAL.kit.toolIx('page:' + k))); b.hidden = true; document.getElementById('tp').appendChild(b); b.click(); b.remove(); }, v); await pg.waitForTimeout(3000); }
       if (st[0] === 'c') await click(v.replace(/~/g, ','));
-      if (st[0] === 'f') { const k = v.indexOf('='); await pg.fill(v.slice(0, k), v.slice(k + 1)).catch(() => console.log('  (no field ' + v + ')')); await pg.waitForTimeout(500); }
+      if (st[0] === 'f') { const k = v.lastIndexOf('='); await pg.fill(v.slice(0, k), v.slice(k + 1)).catch(() => console.log('  (no field ' + v + ')')); await pg.waitForTimeout(500); }
       if (st[0] === 'y') await pg.evaluate(y => { const m = document.getElementById('tpM'); if (m) m.scrollTop = Number(y); }, v);
       if (st[0] === 'w') await pg.waitForTimeout(Number(v));
       if (st[0] === 's') await shot(v); }
