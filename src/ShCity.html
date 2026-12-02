@@ -58,7 +58,7 @@ function tone(f,w,d,v,ty){ try{ if(!sndOn()) return; AX=AX||new (window.AudioCon
 /* 2026-12-01 sound everywhere: each moment tries the shared library (TLK.sfx) first; the old tones stay as the fallback */
 const LX=(n,o)=>{ try{ return !!(window.TLK&&TLK.sfx&&TLK.sfx(n,o)); }catch(e){ return false; } };
 const FX={ ding(){ if(LX('right')) return; tone(880,0,.15,.08); tone(1320,.08,.25,.07); }, buzz(){ if(LX('wrong')) return; tone(170,0,.3,.08,'sawtooth'); }, tick(){ if(LX('tick')) return; tone(660,0,.08,.05,'square'); }, go(){ if(LX('level')) return; tone(523,0,.12,.09); tone(784,.1,.3,.09); },
- them(){ if(LX('tile',{v:.6})) return; tone(392,0,.1,.04); tone(523,.07,.12,.04); }, fan(){ if(LX('done')) return; [523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.11,.3,.08)); }, drum(){ if(LX('dice')) return; for(let i=0;i<14;i++) tone(110+(i%2)*20,i*.07,.09,.1,'square'); }, stamp(){ if(LX('thunk')) return; tone(90,0,.25,.12,'square'); } };
+ them(){ if(LX('tile',{v:.6})) return; tone(392,0,.1,.04); tone(523,.07,.12,.04); }, fan(){ if(LX('fanfare')||LX('done')) return; [523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.11,.3,.08)); }, drum(){ if(LX('dice')) return; for(let i=0;i<14;i++) tone(110+(i%2)*20,i*.07,.09,.1,'square'); }, stamp(){ if(LX('thunk')) return; tone(90,0,.25,.12,'square'); } };
 /* an answer list: buttons while he can answer; after it, the same list as information (right one marked), never a button */
 function opts(q,attr,picked,hide){ const LT='ABCDEF';
  if(picked&&!picked.pending) return `<div class="cy-ops cy-done">${q.o.map((o,k)=>{ const r=k===picked.right, w=k===picked.c&&!picked.ok; return `<div class="cy-opi${r?' cy-r':''}${w?' cy-w':''}"><span class="cy-lt">${LT[k]}</span><span>${E(o)}</span>${r?P('prog','✓ Right answer'):w?P('lock','Your answer'):''}</div>`; }).join('')}</div>`;
@@ -288,12 +288,12 @@ function aAct(a,b){ R.err='';
   C('arAnswer',R.m.code,i,c).then(r=>{ R.busy=false;
    if(r.retry){ delete R.picked[i]; R.tried[i]=c; R.m=Object.assign(R.m,r.view); FX.buzz(); banner('arena','🛡️ Second chance! Try again'); aDraw(); return; }
    const dbl=r.ok&&R.m.me&&R.m.me.pu&&R.m.me.pu.x2At===i; R.picked[i]={c,ok:!!r.ok,right:r.right}; R.m=Object.assign(R.m,r.view); ev(R.m.qs[i].id,r.ok,R.m.qs[i].q); R.stk=r.ok?(R.stk||0)+1:0;
-   if(r.ok){ FX.ding(); banner('arena',dbl?'⚡ Double! +2':R.stk>=5?'🌟 Unstoppable! '+R.stk+' in a row!':R.stk>=3?'🔥 '+R.stk+' in a row!':pick(OK_W),'ok'); if(R.stk===5) confetti('arena',40); } else { FX.buzz(); banner('arena',pick(NO_W),'no'); }
+   if(r.ok){ if(!(dbl&&LX('arcadeUp'))) FX.ding(); banner('arena',dbl?'⚡ Double! +2':R.stk>=5?'🌟 Unstoppable! '+R.stk+' in a row!':R.stk>=3?'🔥 '+R.stk+' in a row!':pick(OK_W),'ok'); if(R.stk===5) confetti('arena',40); } else { FX.buzz(); banner('arena',pick(NO_W),'no'); }
    aDraw(); themEv();
    setTimeout(()=>{ if(R.v!=='play') return; if(R.i<R.m.n-1){ R.i++; if(R.i===R.m.n-1&&R.m.mode!=='lightning') setTimeout(()=>banner('arena','🎯 Final question!','pink'),200); aDraw(); } else { R.v=R.m.state==='done'?'done':'waitEnd'; R.reveal=0; if(R.v==='done'){ loadStats(); save(); } aDraw(); } },R.m.mode==='lightning'?650:1300);
   }).catch(err=>{ R.busy=false; delete R.picked[i]; R.err=msg(err); aDraw(); }); return; }
  if(a==='pw'){ const k=b.dataset.k, i=R.i; if(R.busy||!R.m||R.picked[i]) return; R.busy=true; C('arPower',R.m.code,k,i).then(r=>{ R.busy=false; if(r&&r.view) R.m=Object.assign(R.m,r.view);
-   if(r&&r.ok){ FX.go(); banner('arena',k==='split'?'✂️ Split! Wrong answers gone':k==='sh'?'🛡️ Second chance is on':'⚡ Double is on: get it right for +2!'); } aDraw(); }).catch(err=>{ R.busy=false; R.err=msg(err); aDraw(); }); return; }
+   if(r&&r.ok){ if(!LX('arcadeUp')) FX.go(); banner('arena',k==='split'?'✂️ Split! Wrong answers gone':k==='sh'?'🛡️ Second chance is on':'⚡ Double is on: get it right for +2!'); } aDraw(); }).catch(err=>{ R.busy=false; R.err=msg(err); aDraw(); }); return; }
  if(a==='cheer'){ if(!R.m) return; const k=b.dataset.k; C('arCheer',R.m.code,k).then(r=>{ if(r&&r.ok) banner('arena','Sent: '+CHEERS[k][0]+' '+CHEERS[k][1],'ok'); }).catch(()=>{}); return; }
  if(a==='shake'){ if(R.busy||!R.m) return; R.busy=true; C('arShake',R.m.code).then(r=>{ R.busy=false; if(r&&r.view) R.m=Object.assign(R.m,r.view); else { R.m.shake=Object.assign({},R.m.shake,{me:true}); } FX.ding(); if(r&&r.done&&!R.shookFx){ R.shookFx=1; confetti('arena',50); FX.fan(); loadStats(); } else if(!R.poll) startPoll(); aDraw(); }).catch(err=>{ R.busy=false; R.err=msg(err); aDraw(); }); return; }
  if(a==='taught'){ if(R.busy||!R.m) return; R.busy=true; C('arTeach',R.m.code).then(()=>{ R.busy=false; R.m.taught=true; aDraw(); }).catch(err=>{ R.busy=false; R.err=msg(err); aDraw(); }); return; }

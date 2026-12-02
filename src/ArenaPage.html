@@ -240,7 +240,7 @@ function tone(f,w,d,v,ty){ try{ if(!sndOn()) return; AX=AX||new (window.AudioCon
 const LX=(n,o)=>{ try{ return !!(window.TLK&&TLK.sfx&&TLK.sfx(n,o)); }catch(e){ return false; } };
 const FX={ ding(){ if(LX('right')) return; tone(880,0,.15,.09); tone(1320,.08,.25,.08); }, buzz(){ if(LX('wrong')) return; tone(150,0,.35,.12,'sawtooth'); tone(110,.05,.35,.1,'sawtooth'); },
  tick(){ if(LX('tick')) return; tone(660,0,.08,.06,'square'); }, go(){ if(LX('level')) return; tone(523,0,.12,.1); tone(784,.1,.3,.1); }, them(){ if(LX('tile',{v:.6})) return; tone(392,0,.1,.05); tone(523,.07,.12,.05); },
- fan(){ if(LX('done')) return; [523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.11,.3,.09)); }, drum(){ if(LX('dice')) return; for(let i=0;i<14;i++) tone(110+(i%2)*20,i*.07,.09,.12,'square'); } };
+ fan(){ if(LX('fanfare')||LX('done')) return; [523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.11,.3,.09)); }, drum(){ if(LX('dice')) return; for(let i=0;i<14;i++) tone(110+(i%2)*20,i*.07,.09,.12,'square'); } };
 function banner(txt,cls){ try{ const ov=document.getElementById('ar-ov'); if(!ov) return; const b=document.createElement('div'); b.className='arbanner '+(cls||'info'); b.textContent=txt; ov.appendChild(b); setTimeout(()=>b.remove(),1500); }catch(e){} }
 function confetti(n){ try{ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return; const ov=document.getElementById('ar-ov'); if(!ov) return; const C=['#ffd23f','#ff3fb4','#2fb8ff','#7dff7a','#fff','#ff7a3d'];
  for(let i=0;i<(n||90);i++){ const c=document.createElement('i'); c.className='arconfetti'; c.style.left=(Math.random()*100)+'vw'; c.style.background=C[i%C.length]; c.style.animationDuration=(1.8+Math.random()*1.8)+'s'; c.style.animationDelay=(Math.random()*.6)+'s'; ov.appendChild(c); setTimeout(()=>c.remove(),4200); } }catch(e){} }
@@ -386,7 +386,7 @@ function onClick(e){ const b=e.target.closest('[data-ar]'); if(!b) return; const
  if(a==='ppnew'){ R.mode='pp'; R.pp={step:'names',n:[(A.st&&String(A.st.name||'Player 1').split(' ')[0])||'Player 1','']}; R.v='pp'; return draw(); }
  if(a==='ppgo'){ const n=(document.getElementById('ar-p2')||{}).value||''; R.pp.n[1]=n.trim()||'Player 2'; R.v='subj'; return draw(); }
  if(a==='join'){ R.mode='live'; R.code=''; R.v='join'; return draw(); }
- if(a==='mk'){ R.mk=!R.mk; return draw(); }
+ if(a==='mk'){ R.mk=!R.mk; LX('blip'); return draw(); }
  if(a==='syopen'){ R.syOpen=!R.syOpen; return draw(); }
  if(a==='cfnew'){ R.mode='cf'; R.v='subj'; return draw(); }
  if(a==='cfjoin'){ R.mode='cfjoin'; R.code=''; R.v='join'; return draw(); }
@@ -422,10 +422,10 @@ function goWith(qs,label,b,again){ const a='go'; if(!again) R.last={subj:R.subj,
   if(R.busy) return; R.busy=true; if(b) b.disabled=true;
   call('arOpen',{subject:R.subj,topic:label,label:(LT?'⚡ ':'')+label,qs:qs,mode:LT?'lightning':'classic',av:R.av}).then(v=>{ R.busy=false; R.m=v; R.v='wait'; draw(); startPoll(); }).catch(err=>{ R.busy=false; R.err=msg(err); draw(); }); return; }
 function onClick2(e,b,a){
- if(a==='av'){ R.av=b.dataset.k; LX('pick'); try{ localStorage.setItem('arAv',R.av); }catch(x){} return draw(); }
- if(a==='lt'){ R.lt=!R.lt; return draw(); }
+ if(a==='av'){ R.av=b.dataset.k; LX('blip')||LX('pick'); try{ localStorage.setItem('arAv',R.av); }catch(x){} return draw(); }
+ if(a==='lt'){ R.lt=!R.lt; LX('blip'); return draw(); }
  if(a==='pw'){ const k=b.dataset.k, i=R.i; if(R.busy||!R.m||R.picked[i]) return; R.busy=true; call('arPower',R.m.code,k,i).then(r=>{ R.busy=false; if(r&&r.view) R.m=Object.assign(R.m,r.view);
-   if(r&&r.ok){ FX.go(); banner(k==='split'?'✂️ SPLIT! Wrong answers gone':(k==='sh'?'🛡️ SECOND CHANCE is ON':'⚡ DOUBLE is ON: get it right for +2!'),'info'); } draw(); }).catch(err=>{ R.busy=false; R.err=msg(err); draw(); }); return; }
+   if(r&&r.ok){ if(!LX('arcadeUp')) FX.go(); banner(k==='split'?'✂️ SPLIT! Wrong answers gone':(k==='sh'?'🛡️ SECOND CHANCE is ON':'⚡ DOUBLE is ON: get it right for +2!'),'info'); } draw(); }).catch(err=>{ R.busy=false; R.err=msg(err); draw(); }); return; }
  if(a==='cheer'){ if(!R.m) return; const k=b.dataset.k; b.classList.add('sent'); LX('pop'); call('arCheer',R.m.code,k).then(r=>{ if(r&&r.ok) banner('Sent: '+CHEERS[k][0]+' '+CHEERS[k][1],'ok'); }).catch(()=>{}); return; }
  if(a==='shake'){ if(R.busy||!R.m) return; R.busy=true; call('arShake',R.m.code).then(r=>{ R.busy=false; if(r&&r.view) R.m=Object.assign(R.m,r.view); FX.ding(); if(r&&r.done&&!R.shookFx){ R.shookFx=1; confetti(60); FX.fan(); loadStats(); } else if(!R.poll) startPoll(); draw(); }).catch(err=>{ R.busy=false; R.err=msg(err); draw(); }); return; }
  if(a==='key'){ const k=b.dataset.k; if(k==='⌫') R.code=R.code.slice(0,-1); else if(k==='✓'){ if(R.mode==='cfjoin'){ if(R.code.length!==5){ R.err='A challenge code has 5 numbers.'; return draw(); } R.busy=false; return cfTake(R.code); } if(R.code.length!==4){ R.err='The code has 4 numbers.'; return draw(); } if(R.busy) return; R.busy=true;
@@ -434,7 +434,7 @@ function onClick2(e,b,a){
  if(a==='ans'){ const i=R.i; if(R.picked[i]||R.busy) return; const c=+b.dataset.k; R.busy=true; R.picked[i]={c:c,pending:true}; b.style.outline='3px solid #f2b84b';
   call('arAnswer',R.m.code,i,c).then(r=>{ R.busy=false;
    if(r.retry){ delete R.picked[i]; R.tried[i]=c; R.m=Object.assign(R.m,r.view); FX.buzz(); banner('🛡️ SECOND CHANCE! Try again','info'); draw(); return; }
-   const dbl=r.ok&&R.m.me&&R.m.me.pu&&R.m.me.pu.x2At===i; R.picked[i]={c:c,ok:!!r.ok,right:r.right}; R.m=Object.assign(R.m,r.view); ev(R.m.qs[i].id,r.ok,R.m.qs[i].q); R.stk=r.ok?(R.stk||0)+1:0; if(r.ok){ FX.ding(); if(dbl){ FX.fan(); banner('⚡ DOUBLE! +2','ok'); } else banner(R.stk>=5?'🌟 UNSTOPPABLE! '+R.stk+' IN A ROW!':(R.stk>=3?'🔥 '+R.stk+' IN A ROW!':pickR(HYPE_OK)),'ok'); if(R.stk===5){ confetti(40); } } else { FX.buzz(); banner(pickR(HYPE_NO),'no'); } draw(); themEv();
+   const dbl=r.ok&&R.m.me&&R.m.me.pu&&R.m.me.pu.x2At===i; R.picked[i]={c:c,ok:!!r.ok,right:r.right}; R.m=Object.assign(R.m,r.view); ev(R.m.qs[i].id,r.ok,R.m.qs[i].q); R.stk=r.ok?(R.stk||0)+1:0; if(r.ok){ FX.ding(); if(dbl){ if(!LX('arcadeUp')) FX.fan(); banner('⚡ DOUBLE! +2','ok'); } else banner(R.stk>=5?'🌟 UNSTOPPABLE! '+R.stk+' IN A ROW!':(R.stk>=3?'🔥 '+R.stk+' IN A ROW!':pickR(HYPE_OK)),'ok'); if(R.stk===5){ confetti(40); } } else { FX.buzz(); banner(pickR(HYPE_NO),'no'); } draw(); themEv();
    setTimeout(()=>{ if(R.v!=='play') return; if(R.i<R.m.n-1){ R.i++; if(R.i===R.m.n-1&&R.m.mode!=='lightning') setTimeout(()=>banner('🎯 FINAL QUESTION!','pink'),200); draw(); } else { R.v=R.m.state==='done'?'done':'waitEnd'; R.reveal=0; if(R.v==='done'){ stopPoll(); loadStats(); } draw(); } },R.m.mode==='lightning'?650:1300); }).catch(err=>{ R.busy=false; delete R.picked[i]; R.err=msg(err); draw(); }); return; }
  if(a==='ppans'){ const P=R.pp; if(P.pick) return; const c=+b.dataset.k, q=P.qs[P.i], ok=c===q.a; P.pick={c:c,ok:ok,right:q.a}; P.c[P.p][P.i]=c; if(ok) P.s[P.p]++; if(P.p===0) ev(q.id,ok,q.q); if(ok){ FX.ding(); banner(pickR(HYPE_OK),'ok'); } else { FX.buzz(); banner(pickR(HYPE_NO),'no'); } draw();
   setTimeout(()=>{ P.pick=null; if(P.i<P.qs.length-1){ P.i++; } else if(P.p===0){ P.p=1; P.i=0; P.step='pass'; } else { P.step='done'; FX.fan(); confetti(90); if(P.s[0]===P.s[1]) setTimeout(()=>LX('tie'),900); try{ if(typeof saveStudent==='function') saveStudent(A.st); }catch(x){} } draw(); },1100); return; }
