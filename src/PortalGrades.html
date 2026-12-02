@@ -1,0 +1,66 @@
+<!-- PortalGrades.html (ONE DOOR, HoS approval 2026-12-01, docs/ONE-DOOR.md): Administration › Grades and classes › Grades and class lists,
+     in the staff portal (it was the classic GradeIntakeUI.html overlay). A boy's grade decides how the app looks for him; his levels decide
+     what he learns. Grades to confirm (boys with no grade on file answer once when they sign in); paste a class list (preview, then save all;
+     new sign-in codes are shown once); a new school year: show who moves up, move everyone up one grade, undo.
+     docs/one-door/STAFF-FEATURES.md rows 215-218. Server calls (existing, src/GradeIntake.js): lblGradesToConfirm, lblConfirmGrade,
+     lblClassPreview, lblClassSave, lblGradeUpPreview, lblGradeUp, lblGradeUpUndo. No money here. No double slash in this file. -->
+<style>
+#tp .gi2-card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 16px;margin:0 0 12px}
+#tp .gi2-card h3{font-size:17px;font-weight:800;margin:0 0 6px}
+#tp .gi2-m{color:var(--mut);font-size:14px;margin:4px 0}
+#tp .gi2-tab{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0}
+#tp .gi2-tab th,#tp .gi2-tab td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+#tp .gi2-tab th{color:var(--mut);font-size:13px}
+#tp .gi2-tag{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12.5px;font-weight:700;background:#eef1f6}
+#tp .gi2-tag.new{background:#e6f6ec;color:#17663a}#tp .gi2-tag.update{background:#e6efff;color:#1d4e9e}#tp .gi2-tag.unclear{background:#fdecea;color:#8a1c12}
+#tp .gi2-code{font:700 16px ui-monospace,Menlo,monospace;letter-spacing:.08em}
+#tp .gi2-ok{background:#ecfdf3;border-radius:12px;padding:10px 14px;margin:0 0 12px}
+#tp .gi2-wrap{overflow-x:auto}
+#tp .gi2-card .p-btn:disabled{opacity:.45;cursor:default}
+</style>
+<script>
+(function wait(){
+ if(!window.TL_PORTAL||!TL_PORTAL.add||!TL_PORTAL.kit) return setTimeout(wait,60);
+ var K=TL_PORTAL.kit, P=K.P, esc=K.esc, call=K.call, tok=K.tok;
+ var G=P.GI2={confirm:null,text:'',prev:null,saved:null,up:null,busy:false,msg:'',err:''};
+ function msg(e){ return String(e&&e.message||e).replace(/^Error:\s*/,''); }
+ function act(p){ G.busy=true; G.err=''; G.msg=''; K.render(); return p.then(function(r){ G.busy=false; return r; },function(e){ G.busy=false; G.err=msg(e); K.render(); throw e; }); }
+ function loadConfirm(){ call('lblGradesToConfirm',tok()).then(function(l){ G.confirm=l||[]; if(P.view==='grades') K.render(); }).catch(function(e){ G.confirm=[]; G.err=msg(e); K.render(); }); }
+ function gradeSel(id,val){ return '<select class="p-in" style="width:auto" id="'+id+'" aria-label="Grade">'+['K','1','2','3','4','5','6','7','8'].map(function(g){ return '<option'+(String(val)===g?' selected':'')+'>'+g+'</option>'; }).join('')+'</select>'; }
+ function dis(x){ return G.busy||x?' disabled':''; }
+ function html(){ var h=K.head('Administration › Grades and classes','Grades and class lists','A boy’s grade decides how the app looks for him. His levels decide what he learns.')+'<div class="p-w p-band">';
+  if(G.err) h+='<div class="p-note">'+esc(G.err)+'</div>'; if(G.msg) h+='<div class="gi2-ok">✓ '+esc(G.msg)+'</div>';
+  h+='<div class="gi2-card"><h3>Grades to confirm</h3>';
+  if(!G.confirm) h+='<p class="gi2-m">Loading…</p>';
+  else if(!G.confirm.length) h+='<p class="gi2-m">Nothing to confirm. Boys with no grade on file are asked once when they sign in; their answers show up here.</p>';
+  else h+='<div class="gi2-wrap"><table class="gi2-tab"><tr><th>Boy</th><th>He said</th><th>Grade</th><th></th></tr>'+G.confirm.map(function(c,i){ return '<tr><td>'+esc(c.name)+'</td><td>'+esc(c.said)+'</td><td>'+gradeSel('gi2C'+i,c.said)+'</td><td><button type="button" class="p-btn" data-pp="confirm" data-i="'+i+'"'+dis()+'>Confirm</button></td></tr>'; }).join('')+'</table></div><p class="gi2-m">Until you confirm, his answer only changes the look. It never opens subjects or levels.</p>';
+  h+='</div><div class="gi2-card"><h3>Paste a class list</h3><p class="gi2-m">From a spreadsheet: one boy per line, <b>First Last, Grade</b> (a class or rebbe after another comma is optional). Tabs work too.</p>'
+   +'<textarea class="p-in" id="gi2T" rows="7" placeholder="Moshe Cohen, 3&#10;Yossi Levi, K, Rabbi Gold">'+esc(G.text)+'</textarea><div class="p-acts"><button type="button" class="p-btn p-light" data-pp="preview"'+dis()+'>Preview</button></div>';
+  if(G.prev){ var c=G.prev.count;
+   h+='<p style="margin:10px 0 0"><span class="gi2-tag new">'+c.new+' new</span> <span class="gi2-tag update">'+c.update+' grade change</span> <span class="gi2-tag">'+c.same+' no change</span> <span class="gi2-tag unclear">'+c.unclear+' to fix</span></p>'
+    +'<div class="gi2-wrap"><table class="gi2-tab"><tr><th>Line</th><th>Name</th><th>Grade</th><th></th></tr>'+G.prev.rows.map(function(r){ return '<tr><td>'+r.line+'</td><td>'+esc(r.name)+'</td><td>'+esc(r.was&&r.status==='update'?r.was+' → '+r.grade:r.grade)+'</td><td><span class="gi2-tag '+esc(r.status)+'">'+({new:'new',update:'grade change',same:'no change',unclear:'fix'}[r.status]||esc(r.status))+'</span>'+(r.why?' <span class="gi2-m">'+esc(r.why)+'</span>':'')+'</td></tr>'; }).join('')+'</table></div>';
+   if(c.new&&!G.prev.canAdd) h+='<p class="gi2-m">Adding new boys is not switched on yet. Grade changes will still be saved.</p>';
+   h+='<div class="p-acts"><button type="button" class="p-btn" data-pp="save"'+dis(!(c.new||c.update))+'>Save all</button></div><p class="gi2-m">Lines marked “fix” are skipped. Fix them above and tap Preview again.</p>'; }
+  if(G.saved){ var s=G.saved; h+='<div class="gi2-ok" style="margin-top:10px">Saved: '+s.updated.length+' grade change'+(s.updated.length===1?'':'s')+', '+s.added.length+' new boy'+(s.added.length===1?'':'s')+'.</div>';
+   if(s.added.length) h+='<p><b>New sign-in codes.</b> Write them down or hand them out now. For safety they are shown only this once.</p><div class="gi2-wrap"><table class="gi2-tab">'+s.added.map(function(a){ return '<tr><td>'+esc(a.name)+'</td><td>Grade '+esc(a.grade)+'</td><td><span class="gi2-code">'+esc(a.code)+'</span></td></tr>'; }).join('')+'</table></div>';
+   if(s.waiting&&s.waiting.length) h+='<p class="gi2-m">Waiting to be added: '+esc(s.waiting.join(', '))+'</p>'; }
+  h+='</div><div class="gi2-card"><h3>New school year: move everyone up one grade</h3><p class="gi2-m">Each boy’s look moves up with his grade. His levels stay the same. You can undo.</p>';
+  if(!G.up) h+='<div class="p-acts"><button type="button" class="p-btn p-light" data-pp="uppreview"'+dis()+'>Show who moves up</button></div>';
+  else { h+='<p>'+G.up.up.length+' boys move up one grade.'+(G.up.stay.length?' '+G.up.stay.length+' finished grade 8 and stay as they are for you to decide.':'')+'</p>'
+    +'<details><summary>See the list</summary><div class="gi2-wrap"><table class="gi2-tab">'+G.up.up.map(function(u){ return '<tr><td>'+esc(u.name)+'</td><td>'+esc(u.from)+' → '+esc(u.to)+'</td></tr>'; }).join('')+G.up.stay.map(function(u){ return '<tr><td>'+esc(u.name)+'</td><td>stays 8: '+esc(u.why)+'</td></tr>'; }).join('')+'</table></div></details>'
+    +'<div class="p-acts">'+(G.sure?'<span>Move '+G.up.up.length+' boys up one grade?</span><button type="button" class="p-btn" data-pp="up"'+dis()+'>Yes, move them up</button><button type="button" class="p-btn p-light" data-pp="upx">Not now</button>'
+     :'<button type="button" class="p-btn" data-pp="upsure"'+dis(!G.up.up.length)+'>Move everyone up</button>')+(G.up.canUndo?'<button type="button" class="p-btn p-light" data-pp="undo"'+dis()+'>Undo the last move up</button>':'')+'</div>'; }
+  return h+'</div></div>'+K.foot(); }
+ function keepT(){ var t=document.getElementById('gi2T'); if(t) G.text=t.value; }
+ function click(d){ var T=tok(); keepT(); var no=function(){};
+  if(d.pp==='preview'){ G.saved=null; act(call('lblClassPreview',T,G.text)).then(function(p){ G.prev=p; K.render(); },no); return; }
+  if(d.pp==='save'){ act(call('lblClassSave',T,G.text)).then(function(s){ G.saved=s; G.prev=null; G.msg='Saved.'; K.render(); },no); return; }
+  if(d.pp==='confirm'){ var c=G.confirm[Number(d.i)], g=(document.getElementById('gi2C'+d.i)||{}).value; act(call('lblConfirmGrade',T,c.id,g)).then(function(){ G.msg=c.name+': grade '+g+' saved.'; loadConfirm(); },no); return; }
+  if(d.pp==='uppreview'){ act(call('lblGradeUpPreview',T)).then(function(p){ G.up=p; K.render(); },no); return; }
+  if(d.pp==='upsure'){ G.sure=1; K.render(); return; }
+  if(d.pp==='upx'){ G.sure=0; K.render(); return; }
+  if(d.pp==='up'){ G.sure=0; act(call('lblGradeUp',T)).then(function(r){ G.msg=r.moved+' boys moved up one grade.'; return call('lblGradeUpPreview',T); }).then(function(p){ G.up=p; K.render(); },no); return; }
+  if(d.pp==='undo'){ act(call('lblGradeUpUndo',T)).then(function(r){ G.msg=r.back+' boys put back.'+((r.keptBecauseChangedSince||[]).length?' Kept as changed since: '+r.keptBecauseChangedSince.join(', ')+'.':''); return call('lblGradeUpPreview',T); }).then(function(p){ G.up=p; K.render(); },no); return; } }
+ TL_PORTAL.add('grades',{ load:function(){ G.confirm=null; G.prev=null; G.saved=null; G.up=null; G.sure=0; G.msg=''; G.err=''; K.render(); loadConfirm(); }, html:html, click:click });
+})();
+</script>

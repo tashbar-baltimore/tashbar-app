@@ -67,6 +67,7 @@ function css(){ if(document.getElementById('shp-css')) return; const s=document.
 @keyframes shp-glow{from{box-shadow:0 0 0 6px rgba(255,255,255,.9),0 0 0 9px #E9C46A,0 16px 34px rgba(120,80,10,.22)}to{box-shadow:0 0 0 6px rgba(255,255,255,.95),0 0 0 9px #F6D77E,0 18px 44px rgba(233,196,106,.55)}}
 .shp-me h1{margin:4px 0 0;font-size:26px;font-weight:900}
 .shp-boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.shp-how{display:grid;gap:10px}.shp-how>div{display:flex;gap:12px;align-items:flex-start}.shp-how span{font-size:26px;width:36px;text-align:center}.shp-how p{margin:0;font-size:17px}
 .shp-set{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;min-width:0;box-sizing:border-box;justify-content:space-between;padding:6px 0;border-top:1px solid rgba(30,27,75,.08)}.shp-set>.tlk{margin-left:auto;max-width:100%}   /* 2026-11-30: the buttons wrap inside the card (they spilled into the next column at 1366) */
 .shp-set>span:first-child{font-weight:800}
 .shp-main{display:grid;gap:14px;min-width:0}
@@ -151,7 +152,8 @@ function profileHTML(){ const s=st()||{}, nm0=String(s.name||'').trim(), ws=worl
   <h2 class="shp-h">My settings</h2>
   <div class="shp-set"><span>Sound</span>${pill(snd?'prog':'lock',snd?'On':'Off')}${Q().quiet(snd?'Turn off':'Turn on','data-shp="sound"','tlk-small')}</div>
   <div class="shp-set"><span>Effects</span>${pill(fxOn?'prog':'lock',fxOn?'On':'Off')}${Q().quiet(fxOn?'Turn off':'Turn on','data-shp="fx"','tlk-small')}</div>
-  <div class="shp-set"><span>Music</span>${Q().quiet('Choose music','data-shp="music"','tlk-small')}</div>`,'shp-me');
+  <div class="shp-set"><span>Music</span>${Q().quiet('Choose music','data-shp="music"','tlk-small')}</div>
+  <div class="shp-set"><span>The buttons</span>${Q().quiet('How it works','data-shp="how"','tlk-small')}</div>`,'shp-me');
  /* his levels: one row per subject on his map */
  const lv=ws.map(w=>{ const b=w.skills.filter(x=>x[1]), tot=b.length||w.skills.length, dn=(b.length?b:w.skills).filter(x=>done(x[0],S)).length, pc=tot?Math.round(100*dn/tot):0;
   return `<div class="shp-lv"><div class="r">${pill('subj',w.name)}${pill('rank','Level '+w.level)}<span class="n">${dn} of ${tot} steps</span></div><span class="shp-bar" role="img" aria-label="${dn} of ${tot} steps"><i style="width:${pc}%"></i></span></div>`; }).join('')
@@ -187,6 +189,10 @@ function openPick(){ const cur=av(); K.pop({id:'profile-pick',world:'k',title:'P
  body:`<div class="shp-pick">${AVS.map(a=>`<button type="button" class="tlk tlk-tile shp-avb" data-shp="avk" data-k="${a}" aria-label="${a}" aria-pressed="${a===cur}">${a}</button>`).join('')}</div>`}); }
 function pickAv(k){ const s=st(); if(AVS.indexOf(k)<0||!s) return; s.av=k; try{ localStorage.setItem('arAv',k); }catch(e){} try{ saveStudent(s); }catch(e){ console.error('ShProfile save',e); }
  K.close('profile-pick'); redrawProfile(); }
+/* HOW IT WORKS (ONE DOOR, docs/ONE-DOOR.md): the button tour, rebuilt as one short card in Me (the old tour pointed at the old home).
+   Information only: nothing on it is a button except its x. */
+function howPop(){ css(); const L=[['⭐','The gold Start','Today\'s lesson. Only one thing is gold.'],['🏠','The house, top left','Back to your home.'],['✕','The x, top right','Closes a window.'],['‹','Back','The page before.'],['🚪','My learning · My money · Me · Free time','The four doors on your home.'],['🔒','A lock','Opens after your work.']];
+ K.pop({id:'shp-how',world:'k',title:'How it works',icon:IC('ycw-ic-profile'),body:`<div class="shp-how">${L.map(x=>`<div><span aria-hidden="true">${x[0]}</span><p><b>${esc(x[1])}</b><br>${esc(x[2])}</p></div>`).join('')}</div>`}); }
 /* INNER PAGES of My profile: the round Back returns to My profile; the house goes home */
 function inner(id,title,icon,body,scene){ css(); return K.page({id,world:'k',scene:scene||'ycw-k-room',title,icon,body,back:true,onBack:()=>K.close(id,'back'),onClose:how=>{ if(how==='home') K.closeAll(); }}); }
 /* ---- My week (the old "me" page) ---- */
@@ -353,8 +359,8 @@ function dav(d){ const s=st(); if(!s||!DAV.some(x=>x[0]===d)) return; const t=ym
  try{ saveStudent(s); }catch(e){ console.error('ShProfile dav',e); } redrawPassport(); }
 function openChumash(name){ if(!window.tlChm) return; const p=name||(()=>{ const rp=desk(); return rp&&rp.parsha&&rp.parsha.name; })()||undefined; K.closeAll(); try{ tlChm.open(p); }catch(e){ console.error('Chumash page',e); } }
 /* ===================================================================== CLICKS */
-function goPlace(k,from){ if(k==='trophies') return openTrophies(true); if(k==='passport') return openPassport(true); if(!K.go(k)&&k==='library'){ try{ const b=document.querySelector('[data-bl-open]'); if(b) b.click(); }catch(e){} } }
-function openStore(t){ try{ if(window.TLSTORE) TLSTORE.tab=t||'fun'; }catch(e){} if(K.go('store')) return; try{ K.closeAll(); if(window.tlStore) tlStore(true); }catch(e){} }
+function goPlace(k,from){ if(k==='trophies') return openTrophies(true); if(k==='passport') return openPassport(true); K.go(k); }   /* one door: only the new places, never an old screen */
+function openStore(t){ try{ if(window.TLSTORE) TLSTORE.tab=t||'fun'; }catch(e){} K.go('store'); }
 function openBank(){ if(K.go('bank')) return; openStore('week'); }
 document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.target.closest('[data-shp]'); if(!b||!b.closest('.shk-page,.shk-pop')) return; const a=b.getAttribute('data-shp'), id=b.getAttribute('data-id'); e.preventDefault();
  try{ if(typeof SND!=='undefined'&&SND.tap) SND.tap(); }catch(x){}
@@ -362,9 +368,9 @@ document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.tar
  if(a==='avk') return pickAv(b.getAttribute('data-k'));
  if(a==='sound'){ const on=soundOn(); try{ if(window.TL_MENU) TL_MENU.actions.setSound(!on); }catch(x){} setTimeout(redrawProfile,60); return; }
  if(a==='fx'){ const s=st(); if(!s) return; if(window.tlSetEffects) window.tlSetEffects(s.fx==='off'); else { if(s.fx==='off') delete s.fx; else s.fx='off'; try{ saveStudent(s); }catch(x){ console.error('ShProfile fx',x); } } redrawProfile(); return; }   /* the effects switch (HomePlus.html tlEffectsOff; also in the corner menu and the lesson's top bar): every visual extra */
- if(a==='music'){ if(K.go('music')) return; try{ if(window.TL_MENU) TL_MENU.actions.openMusicPanel(); }catch(x){} return; }
+ if(a==='music'){ K.go('music'); return; }
  if(a==='out'){ K.closeAll(); try{ if(window.TL_MENU) TL_MENU.actions.signOut(); }catch(x){} return; }
- if(a==='tour'){ K.closeAll(); try{ window.TLTOUR&&TLTOUR.open(); }catch(x){ console.error('tour',x); } return; }
+ if(a==='how'){ howPop(); return; }
  if(a==='bank') return openBank();
  if(a==='shop') return openStore(b.getAttribute('data-t'));
  if(a==='go') return goPlace(b.getAttribute('data-k'));

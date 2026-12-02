@@ -58,17 +58,17 @@ module.exports = async (browser) => {
       { const p = await pg.evaluate(() => { const e = document.querySelector('.k-gempop.on'); return e ? e.innerText.replace(/\s+/g, ' ') : ''; }); if (!/\+1 gem/.test(p)) say('a right answer does not pop up "+1 gem" at once (' + p + ')'); }
       await snap('2b-gem-pop');
       await pg.waitForTimeout(3350);
-      { const p = await pg.evaluate(() => { const e = document.querySelector('.k-gempop.on'); return e ? e.innerText.replace(/\s+/g, ' ') : ''; }); if (!/Lesson finished!.*\+10/.test(p)) say('a finished lesson does not pop up "Lesson finished! +10" (' + p + ')'); }
+      { const p = await pg.evaluate(() => { const e = document.querySelector('.k-gempop.on'); return e ? e.innerText.replace(/\s+/g, ' ') : ''; }); if (!/Lesson finished!.*\+10|Lesson finished, and a bonus!.*\+15/.test(p)) say('a finished lesson does not pop up "Lesson finished! +10" (or +15 with the First Step badge of the Crown & Trophy Room) (' + p + ')'); }
       await snap('2c-lesson-pop');
       const steps = [...db.docs.entries()].filter(([k]) => k.indexOf('steps/') === 0).map(([, v]) => v);
       if (steps.length !== 2 || !steps.some(x => x.done) || steps[0].lesson !== 'Shorashim.Group-1-practice') say('her lab work did not reach her records (' + JSON.stringify(steps) + ')');
-      if (!/^1[01]$/.test((await pg.textContent('#gemN')).trim())) say('her gem counter does not show the gems she just earned (' + (await pg.textContent('#gemN')) + ')');
+      if (!/^1[0156]$/.test((await pg.textContent('#gemN')).trim())) say('her gem counter does not show the gems she just earned (' + (await pg.textContent('#gemN')) + ')');
       await snap('3-her-world');
       /* the house points board, from its own House Points button */
       if (!(await pg.isVisible('#housebtn'))) say('her world has no House Points button');
       await pg.click('#housebtn'); await pg.waitForFunction(() => document.querySelectorAll('#bHouses .house').length === 3, null, { timeout: 8000 }).catch(() => say('the house points board does not show the three houses'));
       { const b = await pg.evaluate(() => ({ mine: (document.querySelector('#bHouses .house.mine span') || {}).textContent, me: document.getElementById('bMe').textContent, wide: document.documentElement.scrollWidth > innerWidth + 1 }));
-        if (b.mine !== 'כֶּתֶר מַלְכוּת' || !/You have 1[01] gems/.test(b.me) || !/more to win a point for כֶּתֶר מַלְכוּת/.test(b.me)) say('the board does not show her house, her gems and how close she is (' + JSON.stringify(b) + ')');
+        if (b.mine !== 'כֶּתֶר מַלְכוּת' || !/You have 1[0156] gems/.test(b.me) || !/more to win a point for כֶּתֶר מַלְכוּת/.test(b.me)) say('the board does not show her house, her gems and how close she is (' + JSON.stringify(b) + ')');
         if (b.wide) say('the house points board is wider than the screen'); }
       await pg.waitForTimeout(900); await snap('4-house-board'); { const ok = await pg.evaluate(() => { const x = document.getElementById('bClose').getBoundingClientRect(), e = document.elementFromPoint(x.left + x.width / 2, x.top + x.height / 2); return !!e && !!e.closest('#bClose'); }); if (!ok) say('something covers the X on the House Points board, so a tap does not reach it'); }
       await pg.click('#bClose', { force: true }); if (!(await pg.evaluate(() => document.getElementById('board').hidden))) say('the X does not close the House Points board');

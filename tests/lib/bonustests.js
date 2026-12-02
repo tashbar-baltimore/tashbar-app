@@ -38,11 +38,14 @@ function server() {
   const A = res('msSignInFast', '7411'), B = res('msSignInFast', '7412');
   if (!A || !A.token || !B || !B.token) return { fails: fails.concat('bonus tests (server): the made-up boys could not sign in'), oks: [] };
   const rows = sid => ev("moneyRowsFor_('" + sid + "')").filter(r => /^bt:/.test(r.key));
-  /* 0. the shipped default (HoS 2026-12-01, #1164: "turn off the level check everywhere"): PF_LC.ON is false, so no Level Check is
-        offered; the unit check offer still works. The Level Check bonus is then proven with the engine switched on inside this test. */
+  /* 0. the shipped default. HoS 2026-12-01 (#1164): the level check no longer GATES a boy (PF_LC.ON false: no "Level check first" stop,
+        full pay). HoS DECISION 2026-12-02: "there should be level check bonuses at the end of each ... unit or level for an optional
+        extra money, take it or leave it". So with the gate off, the optional Level Check bonus AND the unit check are both still offered,
+        and the check still opens. */
   const lcShipped = ev('PF_LC.ON'), m0 = res('btMine', A.token);
-  if (!lcShipped && ((m0 && m0.offers) || []).some(o => o.kind === 'LEVEL_CHECK')) f('with the level check off (PF_LC.ON false) no Level Check bonus may be offered (got ' + JSON.stringify(m0 && m0.offers) + ')');
+  if (!lcShipped && !((m0 && m0.offers) || []).some(o => o.kind === 'LEVEL_CHECK')) f('with the level check gate off, the optional Level Check bonus must still be offered (HoS 2026-12-02) (got ' + JSON.stringify(m0 && m0.offers) + ')');
   if (!lcShipped && !((m0 && m0.offers) || []).some(o => o.kind === 'UNIT_CHECK')) f('with the level check off, the finished unit\'s check must still be offered (got ' + JSON.stringify(m0 && m0.offers) + ')');
+  if (!lcShipped && ev('typeof pfLevelRate_ === "function"') && ev('pfLcAvail_("MATH", 5, "")')) f('with the level check gate off, no level may gate him (pfLcAvail_ must be false)');
   vm.runInContext('PF_LC.ON = true', rt.ctx);
   /* 1. the offers */
   const m1 = res('btMine', A.token);
