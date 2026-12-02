@@ -19,6 +19,7 @@
     'chair-bean': '/pics/keser-chair-bean.webp', 'chair-arm': '/pics/keser-chair-arm.webp',
     'desk-white': '/pics/keser-desk-white.webp', 'desk-wood': '/pics/keser-desk-wood.webp',
     'plant-pot': '/pics/keser-plant-pot.webp', 'plant-vase': '/pics/keser-plant-vase.webp', 'plant-tree': '/pics/keser-plant-tree.webp',
+    'rug-plain': '/pics/keser-rug-plain.webp', 'chair-wood': '/pics/keser-chair-wood.webp', 'plant-small': '/pics/keser-plant-small.webp', 'frame-rainbow': '/pics/keser-frame-rainbow.webp',   /* the free ones (2026-12-02) */
     'extra-bear': '/pics/keser-extra-bear.webp', 'extra-fish': '/pics/keser-extra-fish.webp', 'extra-candles': '/pics/keser-extra-candles.webp'
   };
   var ROOM = '/pics/keser-room-empty.webp', WINDOW = PIC['window-plain'];
@@ -33,6 +34,7 @@
     'chair-bean': [440, 436, 98, .841], 'chair-arm': [440, 436, 86, 1.146],
     'desk-white': [660, 434, 200, .864], 'desk-wood': [660, 434, 200, .851],
     'plant-pot': [526, 438, 52, 1.07], 'plant-vase': [526, 438, 48, 1.107], 'plant-tree': [526, 440, 66, 1.295],
+    'rug-plain': [445, 448, 220, .339], 'chair-wood': [440, 436, 62, 1.532], 'plant-small': [526, 438, 44, 1.145], 'frame-rainbow': [168, 152, 104, .866],
     'extra-bear': [655, 197, 38, 1.255], 'extra-fish': [655, 197, 44, .927], 'extra-candles': [655, 197, 34, 1.654]
   };
   function img(href, x, y, w, h, keep) { return '<image href="' + href + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '"' + (keep ? '' : ' preserveAspectRatio="none"') + '/>'; }
