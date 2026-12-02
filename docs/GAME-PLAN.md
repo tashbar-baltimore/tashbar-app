@@ -122,6 +122,14 @@ Each engine is built once and gets its skills from the banks, so one engine cove
 | E7 | **Science Sandbox** | **3D** | 30-60 | SCI.* |
 | E8 | **Chavrusa Duel** | 2D (the Arena we have, `src/Arena.js`) | 10 per duel | any bank, two boys |
 
+**The game core (one shared brain under every engine).** Every engine (E1-E8) uses the same core. A new game is a new world and story on top of it, not a new system.
+1. **Start at his gap:** a 2-minute "find my bridge" check on his first play puts him where his gap is, not at the beginning. A Grade 6 boy who is missing x7 starts at x7.
+2. **Mostly what he is learning now:** about 70% new, 20% just learned, and 10% review of what he mastered before. Every item he misses comes back 3 and then 8 questions later.
+3. **Speed against himself:** his own best, never a race against other boys, and no ticking clock for a boy who is still getting answers wrong. Speed counts only once he is accurate.
+4. **Pay only for real learning:** answers well below his level pay nothing after the first round. Answers given too fast to be real (under 0.4 seconds) pay nothing. The $25 daily cap applies.
+5. **A gap map for the teacher:** on the staff side, each boy's bridges (mastered, working, stuck) and the class's three most-missed facts, so Teacher Time can teach what the games found.
+6. **About 8 minutes per game in a sitting,** then back to his list. Short, daily practice beats one long session.
+
 **Already built that we reuse:**
 - K-1 math games (`src/KMathGamesUI.html`): the model for E1 and E5
 - the Arena: E8
