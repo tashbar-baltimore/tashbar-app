@@ -1,0 +1,241 @@
+<!-- PortalWeek.html (ONE DOOR, HoS approval 2026-12-01, docs/ONE-DOOR.md): Teachers › Give work › This week, in the staff portal.
+     The classic This week tab (StaffDesk.html) and the class tools of the Walk-around (StaffLive.html), rebuilt here, once.
+     Three tabs:
+       The week     who learned, answers, right, mastered, minutes; shining, big jump, needs a nudge, stuck on the same lesson;
+                    every boy; week back / this week; Copy, Email, Print; shout-out and Star of the week from the list (with Undo).
+       Parsha       Parsha of the week (set, lesson, a word, clear, with Undo; who finished), Chumash page levels (one boy or
+                    everyone, with Undo), Chavrusa Arena open / close and this week's duels.
+       Class goal   one goal for every boy shown (with a Kodesh track and level if you like), with Undo.
+     Teach it together: each lesson boys are stuck on has its own button to start a short class for them.
+     Not here, because each has its one home already (one door): Good Shabbos message, Torah moment and the class Olam Haba sky are on
+     Walk-around (PortalWalk.html); the weekly letter for every family is Parents › Friday family message (PortalFamily.html); the Class
+     Chidon is Teachers › Teach › Class Chidon (PortalChidon.html).
+     docs/one-door/STAFF-FEATURES.md rows 17, 87, 173-182. Server calls (all existing): sgWeek, sgNote, sgNoteMany, sgNotes,
+     sgNoteDelete, sgParshaInfo, sgSetParsha, sgPickCatalog, sgChmSetLevel, arSet, sgGroups, sgTeachTogether. Staff only; no money. -->
+<style>
+#tp .wk-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 16px}
+#tp .wk-bar .p-in{max-width:240px}
+#tp .wk-nav{display:inline-flex;gap:6px;align-items:center}
+#tp .wk-nav button{border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-weight:700;background:#fff}
+#tp .wk-nav button:disabled{opacity:.4;cursor:default}
+#tp .wk-lbl{font-weight:800;font-size:16px}
+#tp .wk-nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 16px}
+#tp .wk-num{border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px 14px}
+#tp .wk-num b{display:block;font-size:26px;font-weight:800;line-height:1.2}
+#tp .wk-num span{display:block;color:var(--mut);font-size:13.5px}
+#tp .wk-up{color:#1f6b3d;font-weight:700}#tp .wk-dn{color:#b42318;font-weight:700}
+#tp .wk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 14px}
+#tp .wk-card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 16px;min-width:0}
+#tp .wk-card h3{font-size:17px;font-weight:800;margin:0 0 8px}
+#tp .wk-card h3 small{font-size:13px;font-weight:600;color:var(--mut);margin-left:6px}
+#tp .wk-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:7px 0;border-top:1px solid var(--line)}
+#tp .wk-row:first-of-type{border-top:0}
+#tp .wk-row>span{flex:1 1 160px;min-width:0}
+#tp .wk-row small{display:block;color:var(--mut);font-size:13px}
+#tp .wk-sm{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-weight:700;font-size:13.5px;background:#fff}
+#tp .wk-sm:hover{border-color:var(--pri)}
+#tp .wk-names{display:flex;flex-wrap:wrap;gap:6px 12px}
+#tp .wk-tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+#tp .wk-t{width:100%;border-collapse:separate;border-spacing:0;font-size:14.5px}
+#tp .wk-t th,#tp .wk-t td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+#tp .wk-t thead th{background:var(--soft);font-size:12.5px;font-weight:700;color:var(--mut)}
+#tp .wk-t .wk-tn{text-align:left}
+#tp .wk-t tr:last-child td{border-bottom:0}
+#tp .wk-dots{display:inline-flex;gap:3px}
+#tp .wk-dots i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#e9ecf3}
+#tp .wk-dots i.a1{background:#b9e2c8}#tp .wk-dots i.a2{background:#5dbb83}#tp .wk-dots i.a3{background:#1f8a4c}
+#tp .wk-form{display:grid;gap:10px}
+#tp .wk-form textarea{border:1px solid #cbd5e1;border-radius:10px;padding:9px 11px;font-size:15px;width:100%;background:#fff;min-height:70px;resize:vertical}
+#tp .wk-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#tp .wk-done{background:#eefaf2;border:1px solid #bfe5cc;border-radius:12px;padding:10px 14px;font-size:14.5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#tp .wk-done span{flex:1 1 200px}
+#tp .wk-chm{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:10px}
+#tp .wk-chm>div{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+#tp .wk-chm small{color:var(--mut);font-size:13px}
+#tp .wk-teach{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 0}
+#tp .wk-teach select{max-width:160px}
+@media (max-width:900px){ #tp .wk-nums{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:700px){ #tp .wk-grid,#tp .wk-two{grid-template-columns:1fr} #tp .wk-hm{display:none} #tp .wk-bar .p-in{max-width:none;flex:1 1 100%} #tp .wk-t th,#tp .wk-t td{padding:8px 6px} }
+@media print{ body.wk-printing *{visibility:hidden!important} body.wk-printing .wk-print,body.wk-printing .wk-print *{visibility:visible!important} body.wk-printing .wk-print{position:absolute;left:0;top:0;width:100%} body.wk-printing .wk-np{display:none!important} }
+</style>
+<script>
+(function wait(){
+ if(!window.TL_PORTAL||!TL_PORTAL.add) return setTimeout(wait,60);
+ var K=TL_PORTAL.kit, P=K.P, $=K.$, esc=K.esc, call=K.call, tok=K.tok, me=K.me;
+ var W=P.WK={tab:'week',back:0,wk:{},err:'',grp:'',groups:null,sort:'az',par:null,parErr:'',cat:null,tracks:null,pick:null,done:{},busy:false,teach:null,notes:{}};
+ var TABS=[['week','The week'],['par','Parsha'],['cls','Class goal']];
+ function view(){ return P.view==='week'; }
+ function re(){ if(view()) K.render(); }
+
+ function load(){ W.err=''; K.render();
+  if(!W.groups) call('sgGroups',tok()).then(function(g){ W.groups=g||[]; re(); }).catch(function(){ W.groups=[]; });
+  loadWeek(W.back,true); loadPar(); }
+ function loadWeek(back,force){ var x=W.wk[back]; if(x&&!force&&(x.busy||x.d)) return; W.wk[back]={busy:1,d:x&&x.d};
+  call('sgWeek',tok(),back).then(function(r){ W.wk[back]={d:r}; re(); }).catch(function(e){ W.wk[back]={err:String(e)}; re(); }); }
+ function loadPar(){ call('sgParshaInfo',tok()).then(function(r){ W.par=r; re(); }).catch(function(e){ W.parErr=String(e); re(); }); }
+ function loadCat(){ if(W.cat) return; W.cat=[]; call('sgPickCatalog',tok()).then(function(r){ W.cat=(r.lessons||[]).filter(function(x){ return /^LK/.test(x[2]); }); W.tracks=r.tracks||{}; re(); }).catch(function(){ W.cat=null; }); }
+
+ /* ---------- who: all my boys, or one group ---------- */
+ function grp(){ return (W.groups||[]).filter(function(g){ return g.id===W.grp; })[0]||null; }
+ function inGrp(id){ var g=grp(); return !g||g.sids.indexOf(id)>=0; }
+ function allBoys(){ var w=W.wk[0]&&W.wk[0].d; if(w) return w.boys; return (me().boys||[]).filter(function(b){ return !b.test; }).map(function(b){ return {id:b.id,name:b.name}; }); }
+ function boys(){ return allBoys().filter(function(b){ return inGrp(b.id); }); }
+ function first(n){ return String(n||'').split(' ')[0]; }
+ function nameOf(id){ var b=allBoys().filter(function(x){ return x.id===id; })[0]; return b?b.name:id; }
+ function boyB(id,n){ return '<button type="button" class="p-nm" data-boy="'+esc(id)+'">'+esc(n)+'</button>'; }
+ function pct(a,b){ return b?Math.round(100*a/b)+'%':'—'; }
+ function ago(t){ if(!t) return ''; var m=Math.round((Date.now()-t)/60000); if(m<60) return m<2?'just now':m+' min ago'; var h=Math.round(m/60); return h<24?h+' h ago':Math.round(h/24)+' days ago'; }
+ function day(s){ var p=String(s).split('-').map(Number); return new Date(p[0],p[1]-1,p[2]); }
+
+ /* ---------- the week ---------- */
+ function stats(w){ var B=w.boys.filter(function(b){ return inGrp(b.id); }), now=new Date(), nDays=w.days.filter(function(d){ return day(d)<=now; }).length||1;
+  function sum(k){ return B.reduce(function(n,b){ return n+(b[k]||0); },0); }
+  var act=B.filter(function(b){ return b.days.some(Boolean); });
+  var shine=B.filter(function(b){ return b.mg+b.mk>0; }).sort(function(a,b){ return (b.mg+b.mk)-(a.mg+a.mk)||((b.ok+b.kok)/(b.a+b.ka||1))-((a.ok+a.kok)/(a.a+a.ka||1)); }).slice(0,5);
+  var jump=B.filter(function(b){ return b.pa>=5&&(b.a+b.ka)>=b.pa*1.5&&(b.a+b.ka)-b.pa>=20; }).sort(function(a,b){ return ((b.a+b.ka)/b.pa)-((a.a+a.ka)/a.pa); }).slice(0,4);
+  var nudge=B.filter(function(b){ return b.days.filter(Boolean).length<=Math.max(0,Math.min(1,nDays-2)); }).sort(function(a,b){ return (a.last||0)-(b.last||0); });
+  var sm={}; B.forEach(function(b){ (b.stuck||[]).forEach(function(s){ (sm[s[0]]=sm[s[0]]||[]).push(b); }); });
+  var stuck=Object.keys(sm).map(function(id){ return [id,sm[id]]; }).sort(function(a,b){ return b[1].length-a[1].length; }).slice(0,8);
+  return {B:B,act:act,nDays:nDays,sum:sum,shine:shine,jump:jump,nudge:nudge,stuck:stuck}; }
+ function label(w){ var f=function(d){ return d.toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'}); }; return f(day(w.start))+' – '+f(day(w.days[5])); }
+ function lname(w,id){ return (w.names&&w.names[id])||id; }
+ function weekText(w){ var T=stats(w), L=[], g=grp();
+  L.push('Tashbar weekly summary'+(g?' · '+g.name:'')+' · '+label(w)); L.push('');
+  L.push('Boys learning: '+T.act.length+' of '+T.B.length); L.push('Answers: '+T.sum('a')+' General Studies ('+pct(T.sum('ok'),T.sum('a'))+' right), '+T.sum('ka')+' Kodesh ('+pct(T.sum('kok'),T.sum('ka'))+' right)');
+  L.push('Lessons mastered: '+(T.sum('mg')+T.sum('mk'))+' ('+T.sum('mg')+' General Studies, '+T.sum('mk')+' Kodesh) · bechinos passed: '+T.sum('marks')+' · minutes learning: '+T.sum('min'));
+  if(T.shine.length){ L.push(''); L.push('Shining this week:'); T.shine.forEach(function(b){ L.push('  '+b.name+': '+(b.mg+b.mk)+' lessons mastered'); }); }
+  if(T.nudge.length){ L.push(''); L.push('Needs a nudge: '+T.nudge.map(function(b){ return b.name; }).join(', ')); }
+  if(T.stuck.length){ L.push(''); L.push('Stuck on:'); T.stuck.forEach(function(s){ L.push('  '+lname(w,s[0])+': '+s[1].map(function(b){ return b.name; }).join(', ')); }); }
+  L.push(''); L.push('Every boy (days, answers, right, mastered):');
+  T.B.forEach(function(b){ L.push('  '+b.name+': '+b.days.filter(Boolean).length+' days, '+(b.a+b.ka)+' answers, '+pct(b.ok+b.kok,b.a+b.ka)+', '+(b.mg+b.mk)+' mastered'+((b.stuck||[]).length?', stuck on '+b.stuck.length:'')); });
+  return L.join('\n'); }
+ function sortRows(B){ var so=W.sort; return B.slice().sort(function(a,b){ return so==='most'?(b.mg+b.mk)-(a.mg+a.mk):so==='least'?(a.a+a.ka)-(b.a+b.ka):so==='stuck'?(b.stuck||[]).length-(a.stuck||[]).length:a.name.localeCompare(b.name); }); }
+ function weekTab(){ var back=W.back, X=W.wk[back]; if(!X) loadWeek(back);
+  var h='<div class="wk-bar"><span class="wk-nav"><button type="button" data-pp="wkb" data-v="'+(back+1)+'"'+(back>=12?' disabled':'')+' aria-label="Week before">◀</button><button type="button" data-pp="wkb" data-v="0"'+(back===0?' disabled':'')+'>This week</button><button type="button" data-pp="wkb" data-v="'+(back-1)+'"'+(back===0?' disabled':'')+' aria-label="Next week">▶</button></span>'
+   +(X&&X.d?'<span class="wk-lbl">'+esc(label(X.d))+'</span>':'')+'</div>';
+  if(!X||!X.d) return h+(X&&X.err?'<div class="p-note">Could not load: '+esc(X.err)+'</div>':'<div class="p-empty">Adding up the week… (a few seconds)</div>');
+  var w=X.d, T=stats(w), sum=T.sum, prevA=T.B.reduce(function(n,b){ return n+b.pa; },0), nowA=sum('a')+sum('ka'), ch=prevA?Math.round(100*(nowA-prevA)/prevA):null;
+  h+='<div class="wk-nums"><div class="wk-num"><b>'+T.act.length+' / '+T.B.length+'</b><span>boys learning</span></div>'
+   +'<div class="wk-num"><b>'+nowA+'</b><span>answers'+(ch==null?'':ch>=0?' · <em class="wk-up">▲ '+ch+'%</em>':' · <em class="wk-dn">▼ '+(-ch)+'%</em>')+'</span></div>'
+   +'<div class="wk-num"><b>'+pct(sum('ok')+sum('kok'),nowA)+'</b><span>right</span></div>'
+   +'<div class="wk-num"><b>'+(sum('mg')+sum('mk'))+'</b><span>lessons mastered</span></div>'
+   +'<div class="wk-num"><b>'+sum('min')+'</b><span>minutes learning'+(sum('marks')?' · '+sum('marks')+' bechinos':'')+'</span></div></div>';
+  h+='<div class="p-acts" style="margin:0 0 16px"><button type="button" class="p-btn p-light" data-pp="wkcopy">Copy</button><button type="button" class="p-btn p-light" data-pp="wkmail">Email</button><button type="button" class="p-btn p-light" data-pp="wkprint">Print</button></div>';
+  var now=back===0;
+  h+='<div class="wk-grid"><div class="wk-card"><h3>🌟 Shining<small>most lessons mastered</small></h3>'+(T.shine.length?T.shine.map(function(b){ return '<div class="wk-row"><span>'+boyB(b.id,b.name)+'<small>'+(b.mg+b.mk)+' mastered · '+pct(b.ok+b.kok,b.a+b.ka)+' right</small></span>'+(now?'<button type="button" class="wk-sm" data-pp="shout" data-id="'+esc(b.id)+'" data-n="'+(b.mg+b.mk)+'">🎉 Shout-out</button><button type="button" class="wk-sm" data-pp="star" data-id="'+esc(b.id)+'" data-n="'+(b.mg+b.mk)+'">⭐ Star of the week</button>':'')+'</div>'; }).join(''):'<p class="p-small2">No lessons mastered yet this week.</p>')
+   +(T.jump.length?'<h3 style="margin-top:14px">📈 Big jump<small>much more work than last week</small></h3>'+T.jump.map(function(b){ return '<div class="wk-row"><span>'+boyB(b.id,b.name)+'<small>'+b.pa+' → '+(b.a+b.ka)+' answers</small></span>'+(now?'<button type="button" class="wk-sm" data-pp="shout" data-id="'+esc(b.id)+'" data-j="1">🎉 Shout-out</button>':'')+'</div>'; }).join(''):'')+'</div>';
+  h+='<div class="wk-card"><h3>👋 Needs a nudge<small>came '+(T.nDays>2?'one day or less':'no days')+' so far</small></h3>'+(T.nudge.length?'<div class="wk-names">'+T.nudge.map(function(b){ return '<span>'+boyB(b.id,b.name)+(b.last?' <small style="display:inline;color:var(--mut)">· '+esc(ago(b.last))+'</small>':'')+'</span>'; }).join('')+'</div>':'<p class="p-small2">Everyone is coming. 🙌</p>');
+  h+='<h3 style="margin-top:14px">🧱 Stuck on the same lesson<small>teach it together at the board</small></h3>'+(T.stuck.length?T.stuck.map(function(s){ var on=W.teach&&W.teach.l===s[0];
+    return '<div class="wk-row"><span><b>'+esc(lname(w,s[0]))+'</b><small>'+s[1].length+(s[1].length===1?' boy':' boys')+'</small><span class="wk-names">'+s[1].map(function(b){ return boyB(b.id,b.name); }).join('')+'</span>'
+     +(on?'<span class="wk-teach"><select class="p-in" id="wkTm" aria-label="How long">'+[10,15,20,30,45].map(function(m){ return '<option value="'+m+'"'+(m===15?' selected':'')+'>'+m+' minutes</option>'; }).join('')+'</select><button type="button" class="p-btn" data-pp="teachgo">Start the class</button><button type="button" class="p-link" data-pp="teachx">Cancel</button></span><small>Their screens show only this lesson until the time is up.</small>':'')+'</span>'
+     +(now&&!on?'<button type="button" class="wk-sm" data-pp="teach" data-l="'+esc(s[0])+'">🧑‍🏫 Teach it together</button>':'')+'</div>'; }).join(''):'<p class="p-small2">Nobody is stuck this week. 🎉</p>')+'</div></div>';
+  var NT=W.notes[w.start];
+  if(NT===undefined){ W.notes[w.start]=null; call('sgWeekNotes',tok(),T.B.map(function(b){ return b.id; }),w.start).then(function(r){ W.notes[w.start]=r||{}; re(); }).catch(function(){ W.notes[w.start]={}; re(); }); }
+  var NL=[]; if(NT) T.B.forEach(function(b){ (NT[b.id]||[]).forEach(function(n){ NL.push([b,n]); }); });
+  if(NL.length) h+='<div class="wk-card" style="margin:0 0 14px"><h3>💬 From their rebbe and teachers<small>this week</small></h3>'+NL.map(function(x){ var n=x[1]; return '<div class="wk-row"><span>'+boyB(x[0].id,x[0].name)+'<small>'+({praise:'🌟 ',goal:'🎯 ',star:'⭐ '}[n.kind]||'')+'“'+esc(n.text)+'” · '+esc(n.by||'')+'</small></span></div>'; }).join('')+'</div>';
+  var dl=w.days.map(function(d){ return day(d).toLocaleDateString([], {weekday:'narrow'}); });
+  h+='<div class="wk-bar" style="margin:6px 0 10px"><h3 style="font-size:17px;font-weight:800;flex:1">Every boy</h3><select class="p-in" id="wkS" aria-label="Sort" style="max-width:200px">'+[['az','A to Z'],['most','Most mastered'],['least','Least active'],['stuck','Most stuck']].map(function(o){ return '<option value="'+o[0]+'"'+(W.sort===o[0]?' selected':'')+'>'+o[1]+'</option>'; }).join('')+'</select></div>';
+  h+='<div class="wk-tw"><table class="wk-t"><thead><tr><th class="wk-tn">Boy</th><th>Days</th><th class="wk-hm">Minutes</th><th>Answers</th><th>Right</th><th>Mastered</th><th class="wk-hm wk-tn">Stuck on</th><th class="wk-hm">vs last week</th></tr></thead><tbody>'
+   +sortRows(T.B).map(function(b){ var a=b.a+b.ka, d=a-b.pa;
+    return '<tr><td class="wk-tn">'+boyB(b.id,b.name)+(b.praise?' 🌟':'')+'</td><td><span class="wk-dots" aria-label="'+b.days.filter(Boolean).length+' days">'+b.days.map(function(n,i){ return '<i class="'+(n>=30?'a3':n>=10?'a2':n?'a1':'')+'" title="'+esc(dl[i])+': '+n+' answers"></i>'; }).join('')+'</span></td><td class="wk-hm">'+(b.min||'—')+'</td><td>'+(a||'—')+'</td><td>'+pct(b.ok+b.kok,a)+'</td><td>'+(b.mg+b.mk?'<b>'+(b.mg+b.mk)+'</b>':'—')+'</td>'
+     +'<td class="wk-hm wk-tn">'+((b.stuck||[]).length?esc(lname(w,b.stuck[0][0]))+(b.stuck.length>1?' +'+(b.stuck.length-1):''):'')+'</td><td class="wk-hm">'+(b.pa||a?(d>0?'<span class="wk-up">▲ '+d+'</span>':d<0?'<span class="wk-dn">▼ '+(-d)+'</span>':'='):'—')+'</td></tr>'; }).join('')+'</tbody></table></div>';
+  return h; }
+
+ /* ---------- Parsha, Chumash page, Chavrusa Arena ---------- */
+ function parTab(){ var R=W.par; if(W.parErr) return '<div class="p-note">Could not load: '+esc(W.parErr)+'</div>'; if(!R) return '<div class="p-empty">Loading…</div>'; loadCat();
+  var p=R.parsha, B=boys(), pick=W.pick!=null?W.pick:(p&&p.name)||'', h='';
+  var key=pick.toLowerCase().split(/[\s']/)[0], L=(W.cat||[]).filter(function(x){ return !pick||/^LK:PAR/.test(x[2])||String(x[1]).toLowerCase().indexOf(key)>=0; }).slice(0,80);
+  h+='<div class="wk-card" style="margin-bottom:14px"><h3>📜 Parsha of the week'+(p?': Parshas '+esc(p.name):'')+'</h3>'+(p?'<p class="p-small2" style="margin:0 0 10px">'+(p.lessonName?'Lesson: '+esc(p.lessonName)+' · ':'')+'set by '+esc(p.by)+(p.note?' · “'+esc(p.note)+'”':'')+'</p>':'<p class="p-small2" style="margin:0 0 10px">Every boy sees it on his home screen with one Start button.</p>')
+   +'<div class="wk-form"><div class="wk-two"><select class="p-in" id="wkPn" aria-label="Parsha"><option value="">Pick the Parsha…</option>'+R.parshiyos.map(function(n){ return '<option'+(pick===n?' selected':'')+'>'+esc(n)+'</option>'; }).join('')+'</select>'
+   +'<select class="p-in" id="wkPl" aria-label="Lesson"><option value="">No lesson</option>'+L.map(function(x){ return '<option value="'+esc(x[0])+'"'+(p&&p.lesson===x[0]?' selected':'')+'>'+esc(x[1])+'</option>'; }).join('')+'</select></div>'
+   +'<input class="p-in" id="wkPt" maxlength="200" placeholder="A word to the boys (optional)" value="'+esc(p&&p.note||'')+'">'
+   +'<div class="p-acts"><button type="button" class="p-btn" data-pp="parset">Save</button>'+(p?'<button type="button" class="p-btn p-light" data-pp="parclr">Clear</button>':'')+'</div></div>';
+  if(W.done.par) h+='<div class="wk-done" style="margin-top:10px"><span>'+esc(W.done.par.msg)+'</span><button type="button" class="p-link" data-pp="parundo">Undo</button></div>';
+  if(p&&p.lesson){ var dn=B.filter(function(b){ return R.done.indexOf(b.id)>=0; }), nt=B.filter(function(b){ return R.done.indexOf(b.id)<0; });
+   h+='<p style="margin-top:12px"><b>Finished: '+dn.length+' of '+B.length+'</b></p>'+(nt.length?'<p class="p-small2" style="margin-top:4px">Not yet:</p><div class="wk-names">'+nt.map(function(b){ return boyB(b.id,b.name); }).join('')+'</div>':''); }
+  h+='</div>';
+  var C=R.chm||{}, used=B.filter(function(b){ return (C[b.id]||{}).used; }).length, med=B.reduce(function(t,b){ return t+((C[b.id]||{}).n||0); },0);
+  function lvo(v,own){ return '<option value="0">'+(own?'He chooses (now '+own+')':'He chooses')+'</option>'+[1,2,3,4,5,6,7,8].map(function(n){ return '<option value="'+n+'"'+(v===n?' selected':'')+'>Level '+n+'</option>'; }).join(''); }
+  h+='<div class="wk-card" style="margin-bottom:14px"><h3>📖 Chumash page<small>'+used+' of '+B.length+' learning · '+med+' Parsha medal'+(med===1?'':'s')+'</small></h3><p class="p-small2" style="margin:0 0 10px">Levels 1 to 8; Rashi starts at Level 4. 🏅 = Parsha mastered.</p>'
+   +'<div class="wk-bar" style="margin:0"><select class="p-in" id="wkCa" aria-label="Level for everyone"><option value="">Everyone shown to…</option>'+[1,2,3,4,5,6,7,8].map(function(n){ return '<option value="'+n+'">Level '+n+'</option>'; }).join('')+'<option value="0">Each boy chooses</option></select><button type="button" class="p-btn p-light" data-pp="chall">Set for '+B.length+' boys</button></div>'
+   +(W.done.chm?'<div class="wk-done" style="margin-top:10px"><span>'+esc(W.done.chm.msg)+'</span><button type="button" class="p-link" data-pp="chmundo">Undo</button></div>':'')
+   +'<div class="wk-chm">'+B.map(function(b){ var c=C[b.id]||{}, cur=c.cur&&c.cur.m&&c.cur.m.length?' 🏅':'';
+     return '<div><span>'+boyB(b.id,b.name)+cur+'<small> · '+(c.n?c.n+(c.n===1?' parsha':' parshiyos')+' mastered':c.used?'started':'not opened yet')+'</small></span><select class="p-in" data-wkchl="'+esc(b.id)+'" aria-label="Chumash level for '+esc(b.name)+'">'+lvo(c.set||0,c.lv)+'</select></div>'; }).join('')+'</div></div>';
+  var A=R.arena;
+  if(A){ var t=function(x){ var d=new Date(x); return d.toLocaleDateString(undefined,{weekday:'short'})+' '+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}); };
+   h+='<div class="wk-card"><h3>⚔️ Chavrusa Arena<small>'+(A.on?'open':'closed')+' · '+A.week+' duel'+(A.week===1?'':'s')+' this week · '+A.taught+' time'+(A.taught===1?'':'s')+' a boy taught his chavrusa</small></h3>'
+    +'<div class="p-acts"><button type="button" class="p-btn'+(A.on?' p-light':'')+'" data-pp="arena" data-on="'+(A.on?0:1)+'">'+(A.on?'Close the Arena':'Open the Arena')+'</button></div>'
+    +(A.recent.length?'<div style="margin-top:10px">'+A.recent.map(function(d){ return '<div class="wk-row"><span>'+esc(t(d.at))+' · <b>'+esc(d.h)+'</b> and <b>'+esc(d.g)+'</b><small>'+esc(d.subject)+': '+esc(d.topic)+' · '+d.hs+'–'+d.gs+(d.w?' · 🏆 '+esc(d.w):' · 🤝 tie')+'</small></span></div>'; }).join('')+'</div>':'')+'</div>'; }
+  return h; }
+
+ /* ---------- class goal: one goal for every boy shown ---------- */
+ var TX={goal:''};
+ function sentLine(k){ var s=W.done[k]; return s?'<div class="wk-done"><span>'+esc(s.msg)+'</span>'+(s.undo?'<button type="button" class="p-link" data-pp="nundo" data-k="'+k+'">Undo</button>':'')+'</div>':''; }
+ function clsTab(){ var B=boys(), n=B.length, T=W.tracks;
+  if(!W.tracks) loadCat();
+  return '<div class="wk-card" style="max-width:720px"><h3>🎯 One goal for every boy</h3><p class="p-small2" style="margin:0 0 10px">He sees it on his home screen'+(T?', with his own progress bar if you pick a track':'')+'.</p><div class="wk-form"><textarea id="wkTgoal" maxlength="600" placeholder="The goal, e.g. finish Chumash Level 2 by Chanukah" aria-label="Goal">'+esc(TX.goal)+'</textarea>'
+   +(T?'<div class="wk-two"><select class="p-in" id="wkGk" aria-label="Kodesh track"><option value="">No track</option>'+Object.keys(T).map(function(k){ return '<option value="'+esc(k)+'"'+(W.gk===k?' selected':'')+'>Finish '+esc(T[k])+'</option>'; }).join('')+'</select><select class="p-in" id="wkGl" aria-label="Level">'+[1,2,3,4,5,6,7,8,9,10,11,12].map(function(i){ return '<option value="'+i+'"'+(Number(W.gl||1)===i?' selected':'')+'>Level '+i+'</option>'; }).join('')+'</select></div>':'')
+   +'<div class="p-acts"><button type="button" class="p-btn" data-pp="nsend" data-k="goal"'+(n?'':' disabled')+'>Send to '+n+' boys</button></div>'+sentLine('goal')+'</div></div>'; }
+
+ function html(){ var h=K.head('Teachers › Give work','This week','');
+  h+='<div class="p-w p-band"><div class="p-pills" style="margin-bottom:14px">'+TABS.map(function(t){ return '<button class="p-pill'+(W.tab===t[0]?' p-sel':'')+'" data-pp="wktab" data-t="'+t[0]+'">'+t[1]+'</button>'; }).join('')+'</div>';
+  if(W.groups&&W.groups.length) h+='<div class="wk-bar"><select class="p-in" id="wkG" aria-label="Which boys"><option value="">All my boys</option>'+W.groups.map(function(g){ return '<option value="'+esc(g.id)+'"'+(W.grp===g.id?' selected':'')+'>'+esc(g.name)+' ('+g.sids.length+')</option>'; }).join('')+'</select></div>';
+  h+='<div class="wk-print">'+(W.tab==='week'?weekTab():W.tab==='par'?parTab():clsTab())+'</div>';
+  return h+'</div>'+K.foot(); }
+
+ /* ---------- drawer: shout-out or Star of the week for one boy ---------- */
+ function shoutPanel(o){ W.sh=o; var nm=first(nameOf(o.sid));
+  $('tpPn').innerHTML='<button class="p-x" data-x="1">Close ✕</button><h2>'+(o.star?'⭐ Star of the week':'🎉 Shout-out')+' for '+esc(nm)+'</h2><p class="p-small2">'+(o.star?'A gold Star of the week banner on his home screen for 7 days.':'He sees it the next time he opens his home screen.')+' It is saved in his notes.</p>'
+   +'<div class="wk-form"><textarea id="wkSh" maxlength="600" aria-label="Message">'+esc(o.text)+'</textarea>'+(o.done?'<div class="wk-done"><span>Sent. '+esc(nm)+' will see it.</span><button type="button" class="p-link" data-pp="shundo">Undo</button></div>':'<div class="p-acts"><button type="button" class="p-btn" data-pp="shgo">Send it</button></div>')+'</div>';
+  $('tpDr').hidden=false; }
+
+ /* Undo for notes sent to many boys: find each boy's newest matching note and delete it */
+ function undoNotes(sids,kind,text){ return Promise.all(sids.map(function(sid){ return call('sgNotes',tok(),sid).then(function(r){ var n=(r.notes||[]).filter(function(x){ return x.kind===kind&&x.text===text; })[0]; return n?call('sgNoteDelete',tok(),n.id):null; }); })); }
+
+ function val(id){ var x=$(id); return x?x.value:''; }
+ function click(d,b){ var t=tok();
+  if(d.pp==='wktab'){ W.tab=d.t; K.render(); return; }
+  if(d.pp==='wkb'){ W.back=Math.max(0,Math.min(12,Number(d.v)||0)); loadWeek(W.back); K.render(); return; }
+  if(d.pp==='wkcopy'||d.pp==='wkmail'){ var X=W.wk[W.back]; if(!X||!X.d) return; var txt=weekText(X.d);
+   if(d.pp==='wkcopy'){ try{ navigator.clipboard.writeText(txt).then(function(){ K.toast('Copied. Paste it into an email or a message.'); },function(){ K.toast('Could not copy.'); }); }catch(x){ K.toast('Could not copy.'); } return; }
+   var g=grp(); location.href='mailto:?subject='+encodeURIComponent('Tashbar weekly summary'+(g?' · '+g.name:'')+' · '+label(X.d))+'&body='+encodeURIComponent(txt.length>1800?txt.slice(0,1780)+'\n…':txt); return; }
+  if(d.pp==='wkprint'){ document.body.classList.add('wk-printing'); window.print(); setTimeout(function(){ document.body.classList.remove('wk-printing'); },500); return; }
+  if(d.pp==='shout'||d.pp==='star'){ var n=Number(d.n)||0, f=first(nameOf(d.id));
+   shoutPanel({sid:d.id,star:d.pp==='star',text:d.pp==='star'?'You are this week’s Star, '+f+'! '+n+' lesson'+(n===1?'':'s')+' mastered. We are so proud of you! ⭐':d.j?'Wow, '+f+'! You worked so much harder this week. Keep it up! 🚀':'Mazel tov, '+f+'! You mastered '+n+' lesson'+(n===1?'':'s')+' this week. Keep shining! 🌟'}); return; }
+  if(d.pp==='shgo'){ var o=W.sh; if(!o) return; o.text=val('wkSh'); if(!o.text.trim()){ K.toast('Write a few words first.'); return; } b.disabled=true;
+   call('sgNote',t,o.sid,o.star?'star':'praise',o.text,true).then(function(r){ var nt=(r.notes||[])[0]; o.done=nt?nt.id:'x'; K.toast('🎉 Sent! '+first(nameOf(o.sid))+' will see it on his home screen.'); shoutPanel(o); }).catch(function(e){ b.disabled=false; K.toast(String(e)); }); return; }
+  if(d.pp==='shundo'){ var o2=W.sh; if(!o2||!o2.done) return; b.disabled=true; call('sgNoteDelete',t,o2.done).then(function(){ o2.done=null; K.toast('Undone. He will not see it.'); shoutPanel(o2); }).catch(function(e){ b.disabled=false; K.toast(String(e)); }); return; }
+  if(d.pp==='parset'||d.pp==='parclr'){ var old=W.par&&W.par.parsha, nm=d.pp==='parclr'?'':val('wkPn'), ls=d.pp==='parclr'?'':val('wkPl'), nt2=d.pp==='parclr'?'':val('wkPt');
+   if(d.pp==='parset'&&!nm){ K.toast('Pick the Parsha first.'); return; } b.disabled=true;
+   call('sgSetParsha',t,nm,ls,nt2).then(function(r){ W.par=r; W.pick=null; W.done.par={msg:nm?'Saved: Parshas '+nm+'. Every boy sees it on his home screen.':'Cleared.',old:old}; K.toast(W.done.par.msg); K.render(); }).catch(function(e){ b.disabled=false; K.toast(String(e)); }); return; }
+  if(d.pp==='parundo'){ var u=W.done.par; if(!u) return; var o3=u.old; b.disabled=true;
+   call('sgSetParsha',t,o3?o3.name:'',o3?o3.lesson||'':'',o3?o3.note||'':'').then(function(r){ W.par=r; W.pick=null; W.done.par=null; K.toast('Undone.'); K.render(); }).catch(function(e){ b.disabled=false; K.toast(String(e)); }); return; }
+  if(d.pp==='chall'){ var v=val('wkCa'); if(v===''){ K.toast('Pick a level first.'); return; } var B=boys(), C=(W.par&&W.par.chm)||{}, prev={}; B.forEach(function(x){ prev[x.id]=(C[x.id]||{}).set||0; }); b.disabled=true;
+   call('sgChmSetLevel',t,B.map(function(x){ return x.id; }),Number(v)).then(function(r){ W.par=r; W.done.chm={prev:prev,msg:Number(v)?B.length+' boys are on Chumash Level '+v+'.':'Each boy chooses his own level now.'}; K.toast(W.done.chm.msg); K.render(); }).catch(function(e){ b.disabled=false; K.toast(String(e)); }); return; }
+  if(d.pp==='chmundo'){ var c=W.done.chm; if(!c) return; var by={}; Object.keys(c.prev).forEach(function(id){ (by[c.prev[id]]=by[c.prev[id]]||[]).push(id); }); b.disabled=true;
+   Object.keys(by).reduce(function(pr,lv){ return pr.then(function(){ return call('sgChmSetLevel',t,by[lv],Number(lv)); }); },Promise.resolve()).then(function(r){ if(r) W.par=r; W.done.chm=null; K.toast('Undone.'); K.render(); }).catch(function(e){ b.disabled=false; K.toast(String(e)); }); return; }
+  if(d.pp==='arena'){ var on=d.on==='1'; b.disabled=true; call('arSet',t,on).then(function(r){ if(W.par) W.par.arena=r; K.toast(on?'⚔️ The Arena is open.':'⚔️ The Arena is closed. Boys see “closed” until you open it.'); K.render(); }).catch(function(e){ b.disabled=false; K.toast(String(e)); }); return; }
+  if(d.pp==='nsend'){ var k='goal', txt2=val('wkTgoal'), ids=boys().map(function(x){ return x.id; });
+   if(!txt2.trim()){ K.toast('Write the goal first.'); return; } if(!ids.length) return;
+   var tg=null; W.gk=val('wkGk'); W.gl=val('wkGl')||1; if(W.gk) tg={k:W.gk,level:Number(W.gl)||1};
+   TX[k]=txt2; b.disabled=true;
+   call('sgNoteMany',t,ids,k,txt2,true,tg).then(function(){ var who=ids.length===1?first(nameOf(ids[0])):ids.length+' boys';
+     W.done[k]={msg:'🎯 Goal sent to '+who+'.',undo:{ids:ids,text:txt2}}; K.toast(W.done[k].msg); K.render(); })
+    .catch(function(e){ b.disabled=false; K.toast(String(e)); }); return; }
+  if(d.pp==='nundo'){ var s=W.done[d.k]; if(!s||!s.undo) return; b.disabled=true; undoNotes(s.undo.ids,d.k,s.undo.text).then(function(){ W.done[d.k]=null; K.toast('Undone. Nobody will see it.'); K.render(); }).catch(function(e){ b.disabled=false; K.toast(String(e)); }); return; }
+  if(d.pp==='teach'){ W.teach={l:d.l}; K.render(); return; }
+  if(d.pp==='teachx'){ W.teach=null; K.render(); return; }
+  if(d.pp==='teachgo'){ var X2=W.wk[W.back], tt=W.teach; if(!tt||!X2||!X2.d) return; var st=stats(X2.d).stuck.filter(function(z){ return z[0]===tt.l; })[0]; if(!st) return;
+   var sids=st[1].map(function(x){ return x.id; }), mn=Number(val('wkTm'))||15; b.disabled=true;
+   call('sgTeachTogether',t,sids,tt.l,mn).then(function(){ W.teach=null; K.toast('🧑‍🏫 Class started for '+sids.length+(sids.length===1?' boy':' boys')+' for '+mn+' minutes. End it any time in Class now.'); K.render(); }).catch(function(e){ b.disabled=false; K.toast(String(e&&e.message||e)); }); return; }
+ }
+ function input(e){ var id=e.target&&e.target.id; if(id==='wkTgoal') TX.goal=e.target.value; }
+ document.addEventListener('change',function(e){ var x=e.target; if(!x||!view()) return;
+  if(x.id==='wkG'){ W.grp=x.value; W.teach=null; K.render(); }
+  if(x.id==='wkS'){ W.sort=x.value; K.render(); }
+  if(x.id==='wkPn'){ W.pick=x.value; K.render(); }
+  if(x.dataset&&x.dataset.wkchl){ var v=Number(x.value), id=x.dataset.wkchl; x.disabled=true;
+   call('sgChmSetLevel',tok(),[id],v).then(function(r){ W.par=r; K.toast(v?first(nameOf(id))+' is on Chumash Level '+v+'.':first(nameOf(id))+' chooses his own level now.'); K.render(); }).catch(function(err){ x.disabled=false; K.toast(String(err)); }); } });
+ TL_PORTAL.add('week',{ load:load, html:html, click:click, input:input });
+})();
+</script>
