@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Show Me — Kindergarten Numbers</title>
+<!-- Kindergarten Numbers, Unit 14 "Counting to 100": the MASTERY CHECK (MAP), at the calm train station.
+     Rounds 1-3: the tens train, with no first-time hint: make forty, eighty, sixty (tap the car, each car is ten; minus sends one away; check).
+     Rounds 4-8: what comes next? The board shows twenty-seven, twenty-eight, twenty-nine, and an empty box. Three cards (thirty, twenty, thirty-one):
+     he taps the one that comes next. Most of them cross a ten. The right card moves (left, middle, right).
+     A slip: "Let's look." We count the cars by tens, or count the row on, then he tries again. -->
+<script type="importmap">{ "imports": { "three": "./lib/three.module.min.js" } }</script>
+<link rel="stylesheet" href="frame.css"><link rel="stylesheet" href="unit6.css"><link rel="stylesheet" href="unit14.css">
+<style>
+#back svg{ width:52%; height:52%; } #back[hidden], #check[hidden], .goal[hidden], #cards[hidden], #board[hidden]{ display:none; }
+#board{ position:absolute; left:50%; top:clamp(84px,13vh,104px); transform:translateX(-50%); z-index:6; background:#FFFDF6; border-radius:22px; padding:10px; box-shadow:0 6px 0 #D8C9A8, 0 12px 22px rgba(60,50,30,.18);
+  display:grid; grid-template-columns:repeat(4, clamp(70px,9vw,110px)); gap:8px; pointer-events:none; }
+#board .c{ height:clamp(56px,9vh,78px); border-radius:12px; background:#fff; border:3px solid #E7DCC4; display:flex; align-items:center; justify-content:center; gap:1px; padding:6px 4px; }
+#board .c svg{ height:100%; width:auto; max-width:46%; } #board .c.c100 svg{ max-width:31%; }
+#board .c.next{ border:4px solid #FFC93D; background:#FFF6D6; box-shadow:0 0 0 5px rgba(255,201,61,.35); }
+#board .c.lit{ background:#DFF5E6; border-color:#7BD39A; }
+#cards{ display:flex; gap:clamp(14px,2.6vw,28px); } #cards .numcard{ display:flex; gap:2px; cursor:pointer; width:auto; min-width:96px; padding:10px 14px; }
+@media (max-width:760px), (max-aspect-ratio:4/5){ #board{ top:84px; grid-template-columns:repeat(4, 74px); gap:6px; padding:8px; } #board .c{ height:58px; } #cards{ gap:12px; } #cards .numcard{ min-width:90px; padding:8px 10px; } }
+</style>
+</head>
+<body>
+<div id="world"></div>
+<div id="board" hidden></div>
+<div id="game" class="locked"><div class="stage s6" id="stage">
+  <div class="ui" id="panel">
+    <div class="goal" id="goal"></div>
+    <div id="cards" hidden></div>
+    <button id="back" class="bigbtn btn3d b-white" aria-label="Send one car away"><svg viewBox="0 0 48 48"><path d="M12 24h24" stroke="#2B2350" stroke-width="7" stroke-linecap="round"/></svg></button>
+    <button id="check" class="bigbtn btn3d b-sun" aria-label="Check"><svg viewBox="0 0 48 48"><path d="M10 25l9 9 19-20" stroke="#2B2350" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+</div></div>
+<script src="kit.js"></script><script src="frame.js"></script><script src="unit5.js"></script>
+<script type="module">
+import { mount, digits } from './train14.js';
+const $ = id => document.getElementById(id);
+let K, R, done;
+const band = () => [R && R.next ? $('board').getBoundingClientRect().bottom + 6 : (innerWidth < 760 ? 80 : 92), $('panel').getBoundingClientRect().top - 8];
+const fit = () => requestAnimationFrame(() => K.fit && K.fit());
+function mode(next) { K.showKids(!next); $('board').hidden = $('cards').hidden = !next; $('goal').hidden = $('back').hidden = $('check').hidden = next; fit(); }
+/* ---------- rounds 1-3: the tens train ---------- */
+function trainHooks() { const want = R.n / 10, have = K.cars();
+  GAME.right = () => have < want ? [{ tap: '.tspot[data-id="car"]' }] : have > want ? [{ tap: '#back' }] : [{ tap: '#check' }];
+  GAME.wrong = have === want ? () => [{ tap: '.tspot[data-id="car"]' }, { tap: '#check' }] : null; }
+function open() { GAME.phase = 'answer'; FR.lock(false); if (R.next) nextHooks(); else { K.wait(K.cars() < 10); trainHooks(); } }
+async function tapCar(id) { if (GAME.phase !== 'answer' || R.next || id !== 'car') return; GAME.phase = 'busy';
+  await K.rollIn(); const c = K.cars(); K.tag(c - 1, c * 10); await FR.say(FR.Word(c * 10) + '!', { noRepeat: true }); open(); }
+async function back() { NK.unlock(); if (GAME.phase !== 'answer' || R.next || !K.cars()) return; GAME.phase = 'busy'; K.wait(false); await K.dropCar(); open(); }
+async function check() {
+  NK.unlock(); if (GAME.phase !== 'answer' || R.next) return; GAME.phase = 'busy'; FR.lock(true); K.wait(false); const want = R.n / 10, have = K.cars();
+  if (have === want) { await FR.yes($('check'), FR.Word(want) + ' cars of ten is ' + FR.word(R.n) + '!'); return finish(); }
+  FR.oops($('check')); R.misses++; await FR.say("Let's look. Count the cars by tens."); K.untagAll();
+  for (let i = 0; i < have; i++) { await K.look(i); await K.bumpCar(i); K.tag(i, (i + 1) * 10); await FR.say(FR.Word((i + 1) * 10) + (i === have - 1 ? '.' : ','), { noRepeat: true }); }
+  await K.home(); await FR.say(have < want ? 'We need ' + FR.word(R.n) + '. Bring in more.' : 'Too many! Send ' + FR.word(have - want) + ' away.'); open();
+}
+/* ---------- rounds 4-8: what comes next? ---------- */
+const cellHTML = (n, blank) => '<div class="c' + (n === 100 ? ' c100' : '') + (blank ? ' next' : '') + '" data-n="' + n + '">' + (blank ? '' : digits(n)) + '</div>';
+function nextHooks() { GAME.right = () => [{ tap: '#cards .numcard[data-n="' + R.n + '"]' }]; GAME.wrong = () => [{ tap: '#cards .numcard:not([data-n="' + R.n + '"])' }]; }
+async function pick(x, el) {
+  NK.unlock(); if (GAME.phase !== 'answer' || !R.next) return; GAME.phase = 'busy'; FR.lock(true);
+  const box = $('board').querySelector('.c.next');
+  if (x === R.n) { box.innerHTML = digits(x); box.classList.remove('next'); box.classList.add('lit'); await FR.yes(el, FR.pick(['Yes! ', 'Right! ']) + FR.Word(R.n - 1) + ', ' + FR.word(R.n) + '!'); return finish(); }
+  FR.oops(el); R.misses++; await FR.say("Let's look. Count on with me.");
+  const cs = [...$('board').querySelectorAll('.c')]; for (let j = 0; j < 3; j++) { cs[j].classList.add('lit'); await FR.say(FR.Word(R.n - 3 + j) + ',', { noRepeat: true }); }
+  cs.forEach(c => c.classList.remove('lit')); await FR.say('What comes next? Find it.'); open();
+}
+function finish() { const d = done; done = null; d(R.misses === 0); }
+/* tens to make, then [the number that comes next, the right card's place] */
+const PLAN = [{ n: 40 }, { n: 80 }, { n: 60 }, { next: 1, n: 30, at: 2 }, { next: 1, n: 67, at: 0 }, { next: 1, n: 90, at: 1 }, { next: 1, n: 48, at: 2 }, { next: 1, n: 100, at: 0 }];
+function cardsFor(n, at) { const wrong = n % 10 === 0 ? [n - 10, n + 1] : [n + 1, n - 2]; const o = wrong.slice(); o.splice(at, 0, n); return o; }
+function play(F, i) {
+  return new Promise(async res => {
+    R = Object.assign({ misses: 0 }, PLAN[i]); done = res; GAME.phase = 'busy'; F.lock(true); K.wait(false);
+    if (!R.next) { mode(false); K.set(0, 0); K.untagAll(); $('goal').innerHTML = '<span class="big">' + digits(R.n) + '</span>';
+      await F.say('Make ' + F.word(R.n) + '.'); open(); await F.say('Show me with the train.', { repeat: 'Each car is ten. Tap the car.' }); return; }
+    mode(true); const t = Math.floor((R.n - 1) / 10); K.set(t, 0); for (let j = 0; j < t; j++) K.tag(j, (j + 1) * 10);
+    $('board').innerHTML = [R.n - 3, R.n - 2, R.n - 1].map(n => cellHTML(n)).join('') + cellHTML(R.n, true);
+    $('cards').innerHTML = cardsFor(R.n, R.at).map(x => '<button class="numcard btn3d" data-n="' + x + '" aria-label="' + x + '">' + digits(x) + '</button>').join('');
+    $('cards').querySelectorAll('.numcard').forEach(b => b.addEventListener('click', () => pick(+b.dataset.n, b))); fit();
+    await F.say(i === 3 ? 'Now: what comes next?' : 'What comes next?', { noRepeat: true });
+    await F.say(F.Word(R.n - 3) + ', ' + F.word(R.n - 2) + ', ' + F.word(R.n - 1) + '...'); open();
+    await F.say('Tap the next number.', { repeat: 'Count on. Tap the number that comes next.' });
+  });
+}
+FR.game({
+  id: 'u14-check', title: 'Show Me!', rounds: 8, practice: 'tens14.html',
+  hero: '<div class="hero6"><img src="art/avi-happy.png" alt=""><img src="art/mendy-happy.png" alt=""></div>',
+  init() { K = mount($('world'), { kids: ['avi', 'mendy'], band }); K.onTap = id => tapCar(id); $('back').addEventListener('click', back); $('check').addEventListener('click', check); },
+  round: (F, i) => play(F, i),
+  endSay: s => s >= 2 ? 'You can count to one hundred!' : 'Good try! Let\'s practice and come back.'
+});
+</script>
+</body>
+</html>

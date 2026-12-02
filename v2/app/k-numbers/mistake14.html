@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Find the Mistake — Kindergarten Numbers</title>
+<!-- Kindergarten Numbers, Unit 14 "Counting to 100": FIND THE MISTAKE (MAP.md: Avi counts "...28, 29, 20". He fixes it).
+     The garden path, ten stones. Avi hops along and counts aloud, and each stone shows the number he said.
+     Sometimes he slips: after twenty-nine he says "twenty"; he skips a number; he writes seventy-one as 17. Sometimes he is right.
+     The boy taps the stone with Avi's mistake (it is fixed: "After twenty-nine comes thirty!"), or gives a thumbs up.
+     A slip: "Let's look. Count with me." We count the stones together up to the mistake. -->
+<script type="importmap">{ "imports": { "three": "./lib/three.module.min.js" } }</script>
+<link rel="stylesheet" href="frame.css"><link rel="stylesheet" href="unit5.css"><link rel="stylesheet" href="unit6.css">
+<style>#ok[hidden]{ display:none; }</style>
+</head>
+<body>
+<div id="world"></div>
+<div id="game" class="locked"><div class="stage s6" id="stage">
+  <div class="ui" id="panel">
+    <button id="ok" class="bigbtn btn3d b-green" aria-label="Avi is right"><svg viewBox="0 0 48 48"><path d="M14 22h-5v17h5zM14 38c6 2 14 2 20 1 3-.5 5-3 5-6l1-8c.4-3-2-5-5-5h-8l1-6c.4-3-1-6-4-6l-6 12z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></button>
+  </div>
+</div></div>
+<script src="kit.js"></script><script src="frame.js"></script><script src="unit5.js"></script>
+<script type="module">
+import { mount } from './path6.js';
+const $ = id => document.getElementById(id);
+let P, A, R, done;
+const band = () => [innerWidth < 760 ? 80 : 92, $('panel').getBoundingClientRect().top - 8];
+function path(a) { if (P) P.destroy(); P = mount($('world'), { from: a, to: a + 9, kids: ['avi'], band }); A = P.kids.avi; A.lift = 1.1; A.place(a); P.onStone = (n, el) => stone(n, el); P.focus(a + 2, true); }
+/* Avi hops from the first stone to the last; each stone shows what he says (m: the stone he gets wrong, w: what he says there) */
+async function aviCounts(F) {
+  const { a } = R; for (let n = a; n <= a + 9; n++) P.label(n, said(n));
+  A.place(a); A.pose('happy'); await F.say(F.Word(a) + ',', { noRepeat: true });
+  await A.hop(a + 9, async n => F.say(F.Word(said(n)) + (n === a + 9 ? '.' : ','), { noRepeat: true })); A.pose('idle'); P.focus(R.m || a + 5, true);
+}
+/* what Avi says at stone n: a skip makes every stone from m on one too big */
+const said = n => !R.m || n < R.m ? n : R.skip ? n + 1 : n === R.m ? R.w : n;
+function fixAll() { for (let n = R.a; n <= R.a + 9; n++) P.label(n, n); }
+function hooks() {
+  const { a, m } = R;
+  if (m) { GAME.right = () => { P.focus(m, true); return [{ tap: '.stone[data-n="' + m + '"]' }]; }; GAME.wrong = () => [{ tap: '#ok' }]; }
+  else { GAME.right = () => [{ tap: '#ok' }]; GAME.wrong = () => { P.focus(a + 3, true); return [{ tap: '.stone[data-n="' + (a + 3) + '"]' }]; }; }
+}
+function open() { GAME.phase = 'answer'; FR.lock(false); hooks(); }
+function finish() { const d = done; done = null; d(R.misses === 0); }
+async function countWith(to) {   /* count the stones with him, from three before `to`, each one shining */
+  const from = Math.max(R.a, to - 3); for (let n = from; n <= to; n++) { P.glow(n, true); P.focus(n); await FR.say(FR.Word(n) + (n === to ? '.' : ','), { noRepeat: true }); P.glow(n, false); }
+}
+async function help() {
+  R.misses++;
+  if (R.m) { await FR.say("Let's look. Count with me."); await countWith(R.m); P.el(R.m).classList.add('hint'); await FR.say('Avi said ' + FR.word(R.w) + ' there. Find that stone.'); }
+  else { await FR.say("Let's look. Count with me."); await countWith(R.a + 9); await FR.say('Every one is right. Show Avi a thumbs up.'); }
+  open();
+}
+async function stone(n, el) {
+  if (GAME.phase !== 'answer') return; GAME.phase = 'busy'; FR.lock(true);
+  if (R.m && n === R.m) { el.classList.remove('hint'); fixAll(); P.glow(n, true); NK.sound.pop();
+    await FR.yes(el, R.why); P.glow(n, false); await FR.say('Avi says thank you!', { noRepeat: true }); return finish(); }
+  FR.oops(el); await help();
+}
+async function ok() {
+  NK.unlock(); if (GAME.phase !== 'answer') return; GAME.phase = 'busy'; FR.lock(true);
+  if (!R.m) { await FR.yes($('ok'), 'Yes! Avi counted right!'); return finish(); }
+  FR.oops($('ok')); await help();
+}
+/* [first stone, the stone he gets wrong (0: none), what he says there, the fix, a skip?] */
+const PLAN = [
+  [25, 30, 20, 'Yes! After twenty-nine comes thirty!'],
+  [56, 61, 62, 'Yes! Sixty, sixty-one. He skipped sixty-one!', true],
+  [44, 0],
+  [65, 71, 17, 'Yes! Seventy-one starts with a seven!'],
+  [83, 90, 80, 'Yes! After eighty-nine comes ninety!'],
+  [91, 0]
+];
+function play(F, i) {
+  return new Promise(async res => {
+    const [a, m, w, why, skip] = PLAN[i]; R = { a, m, w, why, skip: !!skip, misses: 0 }; done = res; GAME.phase = 'busy'; F.lock(true); path(a);
+    await F.say(i === 0 ? 'Avi will count. Listen and look.' : 'Avi counts again. Listen!'); await aviCounts(F); open();
+    await F.say(i === 0 ? 'Tap his mistake, or thumbs up.' : 'Is Avi right?', { repeat: 'Tap the wrong stone. Or thumbs up if Avi is right.' });
+  });
+}
+FR.game({
+  id: 'u14-mistake', title: 'Find the Mistake', rounds: 6,
+  hero: '<div class="hero6"><img src="art/avi-happy.png" alt=""></div>',
+  init() { path(33); $('ok').addEventListener('click', ok); },
+  demo: async F => {
+    R = { a: 33, m: 40, w: 30 }; await F.say('Listen to Avi count. Watch me check.'); await aviCounts(F);
+    await F.say('Thirty-nine, then thirty? No!'); await F.handTo(P.el(40)); await F.handTap(); P.label(40, 40); P.glow(40, true);
+    await F.say('After thirty-nine comes forty!'); P.glow(40, false); F.handHide();
+  },
+  round: (F, i) => play(F, i),
+  endSay: s => s >= 2 ? 'Great checking! Avi says thank you.' : 'Good checking! Let\'s play once more.'
+});
+</script>
+</body>
+</html>

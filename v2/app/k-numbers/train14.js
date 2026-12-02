@@ -98,11 +98,11 @@ export function mount(host, opt) {
   }
 
   /* ---------------- camera ---------------- */
-  let Wd = 1, Hh = 1, narrow = false; const DIR = new THREE.Vector3(0, 0.42, 0.9).normalize(), V = 32; let dist = 14; const center = new THREE.Vector3(0, 0.9, 0);
+  let Wd = 1, Hh = 1, narrow = false, kidsOn = true; const DIR = new THREE.Vector3(0, 0.42, 0.9).normalize(), V = 32; let dist = 14; const center = new THREE.Vector3(0, 0.9, 0);
   function band() { const b = typeof opt.band === 'function' ? opt.band() : opt.band; return b || [0, Hh]; }
   function layout() {
     anchor = narrow ? -0.6 : 0.4; placeTrain(); if (waiting) waiting.g.position.x = anchor + (narrow ? 2.4 : 3.2);
-    kids.forEach((k, i) => { k.m.position.set(narrow ? (i ? 1.7 : -1.7) : (i ? 4.6 : -4.6), 1.45, -2.6); k.m.visible = !narrow || i === 0; });
+    kids.forEach((k, i) => { k.m.position.set(narrow ? (i ? 1.7 : -1.7) : (i ? 4.6 : -4.6), 1.45, -2.6); k.m.visible = kidsOn && (!narrow || i === 0); });
     center.x = narrow ? 0.2 : 0;
   }
   function fit() {
@@ -117,6 +117,7 @@ export function mount(host, opt) {
 
   const api = {
     spot, unspot, tween, narrow: () => narrow,
+    showKids(on) { kidsOn = on; layout(); },   /* off while a board hangs over them */
     /* the train with `tens` full cars and, if ones > 0, one more car holding `ones` crates (no animation) */
     set(tens, ones) { cars.forEach(c => train.remove(c.g)); cars = []; [...tags.keys()].forEach(untag); api.wait(false);
       const n = tens + (ones ? 1 : 0); for (let i = 0; i < n; i++) { const c = makeCar(); c.g.position.x = carX(i); train.add(c.g); fill(c, i < tens ? 10 : ones); cars.push(c); } placeTrain(); },
