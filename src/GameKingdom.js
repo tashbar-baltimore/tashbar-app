@@ -37,26 +37,42 @@ function gkStreak_(days, day) {
 }
 function gkView_(sid) {
   var day = gcDay_(), regions = [], days = {}, light = { lit: 0, of: 0 }, next = null, nextAt = '', today = 0;
-  var sh = gcTab_(), n = sh.getLastRow(), rows = n >= 2 ? sh.getRange(2, 1, n - 1, 4).getValues() : [], upd = {};
-  rows.forEach(function (r) { if (String(r[0]) === sid) upd[String(r[1])] = String(r[3] || ''); });
+  var sh = gcTab_(), n = sh.getLastRow(), ids = n >= 2 ? sh.getRange(2, 1, n - 1, 2).getValues() : [], upd = {};
+  ids.forEach(function (r, i) { if (String(r[0]) === sid) upd[String(r[1])] = String(sh.getRange(i + 2, 4).getValue() || ''); });   /* only his own rows' times (review 2026-12-02: never read every boy's saved state) */
   GK_REGIONS.forEach(function (R) {
     var live = R.games.filter(function (g) { return GC_GAMES[g]; });
     if (!live.length) { regions.push({ id: R.id, live: false }); return; }
     var out = { id: R.id, name: R.name, live: true, games: [], parts: [], lit: 0, of: 0 };
     live.forEach(function (gid) {
       var G = GC_GAMES[gid]; G.id = gid;
-      var st = gcState_(sid, gid), cur = gcCur_(G, st), lv = cur ? G.levels[gcIdx_(G, cur)] : null;
+      var st = gcState_(sid, gid), cur = gcCur_(G, st), lv = cur ? G.levels[gcIdx_(G, cur)] : null, step = gkStep_(G, st, cur);
       Object.keys(st.days).forEach(function (k) { if ((st.days[k].r || 0) > 0) days[k] = 1; });
       today += (st.days[day] && st.days[day].r) || 0;
       out.games.push({ id: gid, name: G.name, cur: cur, curName: lv ? lv.name : '', placed: !!st.placed });
       gkParts_(G, st).forEach(function (p) { out.parts.push(p); out.lit += p.lit; out.of += p.of; });
       /* his next step: the game he played last that still has a level to build (or the first live game) */
-      if (cur && (!next || (upd[gid] || '') > nextAt)) { nextAt = upd[gid] || ''; next = { game: gid, region: R.id, text: G.name + (st.placed ? ': ' + lv.name : '') }; }
+      if (step && (!next || (upd[gid] || '') > nextAt)) { nextAt = upd[gid] || ''; next = { game: gid, region: R.id, name: G.name, part: step.part, hint: step.hint, text: G.name }; }
     });
     light.lit += out.lit; light.of += out.of;
     regions.push(out);
   });
+  /* the Summit Lamp shines with the WHOLE Kingdom: every region counts, a sleeping one as dark, so it never dims when a new game opens */
+  light.glow = regions.reduce(function (a, R) { return a + (R.live && R.of ? R.lit / R.of : 0); }, 0) / Math.max(1, GK_REGIONS.length);
   return { ok: true, day: day, regions: regions, light: light, streak: gkStreak_(days, day), today: { rounds: today }, next: next };
+}
+
+/* his next step in one game, in plain words: the level he builds now; or, when every level is built or placed but not all mastered (a strong
+   boy who placed out), the chapter test that lights a placed chapter, or one more strong day on a built level. null when all is mastered. */
+function gkStep_(G, st, cur) {
+  var chs = G.chapters || [], chName = function (c) { for (var i = 0; i < chs.length; i++) if (chs[i].id === c) return chs[i].name; return ''; };
+  var part = function (l) { return G.id + ':' + (l.ch || 'all'); };
+  if (cur) { var lv = G.levels[gcIdx_(G, cur)]; return { part: part(lv), level: cur, hint: st.placed ? 'Next: ' + lv.name + (chName(lv.ch) ? ' in ' + chName(lv.ch) : '') + '.' : 'Start with a quick check that finds your level.' }; }
+  for (var i = 0; i < G.levels.length; i++) {
+    var l = G.levels[i], x = st.lv[l.id] || {}; if (x.s === 'mastered') continue;
+    if (x.s === 'placed' && l.ch && !(st.boss || {})[l.ch]) return { part: part(l), level: l.id, hint: 'Win the ' + chName(l.ch) + ' test to light its lanterns.' };
+    return { part: part(l), level: l.id, hint: 'One more strong day on ' + l.name + ' lights its lantern.' };
+  }
+  return null;
 }
 
 /* what came alive since he last looked: a level newly mastered (a lantern) or a chapter newly alive (its landmark) */

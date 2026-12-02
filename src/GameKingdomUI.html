@@ -44,9 +44,9 @@
       '#tlkd .kd-card h2{margin:2px 0 6px;font-size:26px}#tlkd .kd-card p{font-size:18px;margin:6px 0;line-height:1.35}',
       '#tlkd .kd-pills{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0}',
       '#tlkd .kd-acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}',
-      '#tlkd .kd-ch{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f3f7fc;border-radius:14px;padding:8px 12px;margin:6px 0;text-align:left}',
-      '#tlkd .kd-ch b{font-size:17px}#tlkd .kd-lamps{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}',
-      '#tlkd .kd-lamp{width:14px;height:14px;border-radius:50%;background:#cfd8e3;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)}#tlkd .kd-lamp.on{background:radial-gradient(circle at 40% 35%,#fff6c8,#f2b33a 60%,#c98a12);box-shadow:0 0 8px rgba(242,179,58,.9)}#tlkd .kd-lamp.half{background:#9cc7ec}',
+      '#tlkd .kd-ch{display:flex;flex-direction:column;align-items:stretch;gap:6px;background:#f3f7fc;border-radius:14px;padding:8px 12px;margin:6px 0;text-align:left}',
+      '#tlkd .kd-ch b{font-size:17px}#tlkd .kd-lamps{display:flex;gap:5px;flex-wrap:wrap}',
+      '#tlkd .kd-lamp{font-size:14px;line-height:1.2;padding:4px 10px;border-radius:999px;background:#e3e8ef;color:#5a6a80}#tlkd .kd-lamp.on{background:#f4cf62;color:#5b4300;box-shadow:0 0 8px rgba(242,179,58,.7)}#tlkd .kd-lamp.half{background:#cfe6fb;color:#1d5fa8}',
       '#tlkd .kd-tag{font-size:13px;font-weight:700;border-radius:999px;padding:2px 9px;background:#dfe6ef;color:#5a6a80}#tlkd .kd-tag.alive{background:#f4cf62;color:#5b4300}#tlkd .kd-tag.waking{background:#cfe6fb;color:#1d5fa8}',
       '#tlkd .kd-story{display:flex;gap:14px;align-items:center;text-align:left}#tlkd .kd-story img{height:110px;width:auto;flex:none}',
       '#tlkd .kd-moment{position:absolute;left:50%;top:clamp(64px,12vh,110px);transform:translateX(-50%);width:min(520px,90vw);background:rgba(255,250,230,.96);border:3px solid #f2c04a;border-radius:22px;padding:12px 18px;text-align:center;font-size:20px;font-weight:700;box-shadow:0 12px 36px rgba(140,100,0,.3);box-sizing:border-box}',
@@ -214,13 +214,14 @@
       X.fillStyle = 'rgba(255,' + (210 + Math.round(40 * rnd(i))) + ',90,' + (1 - k) + ')'; X.beginPath(); X.arc(x, y, Math.max(1.5, u * 0.18 * (1 - k)), 0, Math.PI * 2); X.fill(); }
   }
   function eagle(X, c, t, light) {
-    if (S.still || light <= 0) return; var a = t / 5200, p = P(c, [Math.cos(a) * 20, 24 + Math.sin(a * 2) * 2, Math.sin(a) * 20]); if (!p) return; var u = c.focal / p[2], fl = Math.sin(t / 160) * 0.5;
+    if (S.still || light <= 0) return; var best = null; (S.regions || []).forEach(function (R) { if (R.live && (R.lit || 0) > 0 && (!best || R.life > best.life)) best = R; }); if (!best) return;
+    var a = t / 4200, o = best.pl, p = P(c, [o.x + Math.cos(a) * 9, o.y + 9 + Math.sin(a * 2), o.z + Math.sin(a) * 9]); if (!p) return; var u = c.focal / p[2], fl = Math.sin(t / 160) * 0.5;
     X.strokeStyle = '#3d3428'; X.lineWidth = Math.max(1.5, u * 0.25); X.lineCap = 'round'; X.beginPath(); X.moveTo(p[0] - u * 1.6, p[1] - u * (0.4 + fl)); X.quadraticCurveTo(p[0] - u * 0.6, p[1] - u * 0.6, p[0], p[1]); X.quadraticCurveTo(p[0] + u * 0.6, p[1] - u * 0.6, p[0] + u * 1.6, p[1] - u * (0.4 + fl)); X.stroke();
   }
 
   function draw() {
     if (!S || !S.X) return; var X = S.X, w = S.w, h = S.h, t = now(), v = S.view;
-    var light = v && v.light && v.light.of ? v.light.lit / v.light.of : 0;
+    var light = v && v.light ? (v.light.glow != null ? v.light.glow : v.light.of ? v.light.lit / v.light.of : 0) : 0;
     X.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
     drawSky(X, w, h, light);
     var drift = S.still ? 0 : t / 1000;
@@ -266,13 +267,14 @@
   function frame() {
     var tall = S.h > S.w * 1.15, wide = S.w >= 900, sc = S.screen;
     S.goal.zoom = tall ? 1.3 : 1.05; S.goal.cx = 0.5; S.goal.cy = tall ? 0.3 : 0.36;
-    if (wide && sc !== 'region' && sc !== 'moment') S.goal.cx = 0.6;
+    if (wide && sc !== 'region' && sc !== 'moment') { S.goal.cx = 0.6; S.goal.cy = 0.44; S.goal.zoom = 0.9; }
     if (sc === 'region') { if (wide) { S.goal.cx = 0.3; S.goal.cy = 0.5; } else { S.goal.cy = 0.22; S.goal.zoom = tall ? 0.9 : 0.8; } }
     if (sc === 'moment') { S.goal.cy = tall ? 0.42 : 0.56; if (tall) S.goal.zoom = 0.95; }
     if (S.still) ['zoom', 'cx', 'cy'].forEach(function (k) { S.cam[k] = S.goal[k]; });
     S.dirty = true;
   }
-  function home(cam0) { S.goal = Object.assign(S.goal || {}, { yaw: 0, dist: 84, h: 38, target: [0, 6, 0] }); if (cam0) Object.assign(S.cam, JSON.parse(JSON.stringify(S.goal))); resize(); }
+  function home(cam0) { var lv = (S.regions || []).filter(function (R) { return R.live; }), cx = 0, cz = 0; lv.forEach(function (R) { cx += R.pl.x / lv.length; cz += R.pl.z / lv.length; });
+    S.goal = Object.assign(S.goal || {}, { yaw: lv.length ? Math.atan2(cx, -cz) * 0.25 : 0, dist: lv.length ? 74 : 84, h: 36, target: [cx * 0.4, 5, cz * 0.4] }); if (cam0) Object.assign(S.cam, JSON.parse(JSON.stringify(S.goal))); resize(); }
   function focus(R) { var pl = R.pl; S.goal.target = [pl.x, pl.y + 1, pl.z]; S.goal.dist = 30; S.goal.h = 15; S.goal.yaw = Math.atan2(pl.x, -pl.z) * 0.35; frame(); }
 
   /* ---------- the screens ---------- */
@@ -283,24 +285,25 @@
   function paint(html) { var u = S.root.querySelector('.kd-uiin'); if (u) u.innerHTML = html; }
   function regionOf(id) { return (S.regions || []).filter(function (R) { return R.id === id; })[0]; }
   function nextOf(R) {
+    var n = S.view.next; if (n && n.region === R.id && n.hint) return n.hint;   /* the server's next step: the same one the gold button opens */
     var p = (R.parts || []).filter(function (x) { return x.state !== 'alive'; })[0]; if (!p) return '';
     var left = p.of - p.lit;
-    return R.id === 'bridges' ? 'Next bridge: ' + p.name + '. ' + left + (left === 1 ? ' more level to master.' : ' more levels to master.') : 'Next: ' + p.name + '. ' + left + (left === 1 ? ' more level to master.' : ' more levels to master.');
+    return R.id === 'bridges' && R.parts.indexOf(p) > 0 ? 'Next bridge: ' + p.name + '. ' + left + (left === 1 ? ' more level to master.' : ' more levels to master.') : 'Next: ' + p.name + '. ' + left + (left === 1 ? ' more level to master.' : ' more levels to master.');
   }
   function pills() {
     var v = S.view, k = K(), out = [];
-    out.push(k.pill('prog', 'Kingdom light: ' + v.light.lit + ' of ' + v.light.of));
+    out.push(k.pill('prog', 'Lanterns lit: ' + v.light.lit + ' of ' + v.light.of));
     if (v.streak) out.push(k.pill('rank', v.streak + (v.streak === 1 ? ' day' : ' days') + ' in a row'));
-    out.push(k.pill('now', v.today.rounds ? 'Today: done!' : 'Today: one strong round'));
+    out.push(k.pill('now', v.today.rounds ? 'Today: you played!' : 'Today: play one round'));
     return out.join('');
   }
   function homeScreen(note) {
     S.screen = 'home'; S.anim = null; home(); var v = S.view, k = K(), n = v.next, live = (S.regions || []).filter(function (R) { return R.live; });
     var lit = v.light.lit, R0 = n ? regionOf(n.region) : live[0], nx = R0 ? nextOf(R0) : '';
-    var line = lit && lit === v.light.of ? 'You lit all ' + lit + ' lanterns! Every island that is awake shines.' : lit ? 'You lit ' + lit + (lit === 1 ? ' lantern' : ' lanterns') + ' in the Kingdom. Every level you master lights one more.' : 'Master a level in a game, and its lantern lights up here.';
-    S.say = (note ? note + ' ' : '') + line + (nx ? ' ' + nx : '') + (n ? ' Your next step: ' + n.text + '.' : '');
+    var line = lit && lit === v.light.of ? 'Every island that is awake shines!' : lit ? 'Every level you master lights one more lantern.' : 'Master a level in a game, and its lantern lights up here.';
+    S.say = (note ? note + ' ' : '') + 'Lanterns lit: ' + lit + ' of ' + v.light.of + '. ' + line + (nx ? ' ' + nx : '');
     paint(top('My Kingdom') + '<div class="kd-card kd-home">' + (note ? '<p><b>' + esc(note) + '</b></p>' : '') + '<div class="kd-pills">' + pills() + '</div><p>' + esc(line) + '</p>' + (nx ? '<p class="kd-soft">' + esc(nx) + '</p>' : '') +
-      '<div class="kd-acts">' + (n ? k.main('Go: ' + n.text, 'data-kd="play" data-id="' + esc(n.game) + '"') : '<p>More islands will wake up soon. Keep your bridges strong!</p>') + '</div></div>');
+      '<div class="kd-acts">' + (n ? k.main('Go to ' + n.text, 'data-kd="play" data-id="' + esc(n.game) + '"') : '<p>More islands will wake up soon. Keep your bridges strong!</p>') + '</div></div>');
     S.dirty = true;
   }
   function regionScreen(id) {
@@ -308,21 +311,21 @@
     S.screen = 'region'; S.anim = null; focus(R); var k = K(), g = R.games[0];
     var chs = R.parts.map(function (p) {
       var tag = p.state === 'alive' ? 'Built for good' : p.state === 'waking' ? 'Waking up' : 'Asleep';
-      return '<div class="kd-ch"><div><b>' + esc(p.name) + '</b><br><span class="kd-tag ' + p.state + '">' + tag + '</span></div><div class="kd-lamps" aria-label="' + p.lit + ' of ' + p.of + ' lanterns lit">' +
-        p.levels.map(function (l) { return '<span class="kd-lamp ' + (l.s === 'mastered' ? 'on' : l.s === 'built' || l.s === 'placed' ? 'half' : '') + '" title="' + esc(l.name) + '"></span>'; }).join('') + '</div></div>';
+      return '<div class="kd-ch"><div><b>' + esc(p.name) + '</b> <span class="kd-tag ' + p.state + '">' + tag + '</span></div><div class="kd-lamps" aria-label="' + p.lit + ' of ' + p.of + ' lanterns lit">' +
+        p.levels.map(function (l) { var on = l.s === 'mastered', half = l.s === 'built' || l.s === 'placed'; return '<span class="kd-lamp ' + (on ? 'on' : half ? 'half' : '') + '">' + (on ? '★ ' : '') + esc(l.name) + '</span>'; }).join('') + '</div></div>';
     }).join('');
     var nx = nextOf(R);
     S.say = R.name + '. ' + R.lit + ' of ' + R.of + ' lanterns lit. ' + nx;
     paint(top(R.name) + '<div class="kd-card kd-side"><h2>' + esc(R.name) + '</h2><div class="kd-pills">' + k.pill('prog', R.lit + ' of ' + R.of + ' lanterns lit') + '</div>' + (nx ? '<p>' + esc(nx) + '</p>' : '<p>Every lantern here is lit!</p>') +
       '<div class="kd-acts">' + R.games.map(function (x, i) { return (i ? k.quiet : k.main)('Play ' + x.name, 'data-kd="play" data-id="' + esc(x.id) + '"'); }).join('') + k.quiet('Back to my Kingdom', 'data-kd="home"') + '</div>' +
-      '<div style="margin-top:10px">' + chs + '</div><p class="kd-soft">A gold light is a level you mastered. A blue light is built: one more strong day makes it gold.</p></div>');
+      '<div style="margin-top:10px">' + chs + '</div><p class="kd-soft">Gold: mastered on two different days, its lantern is lit. Blue: started, keep going!</p></div>');
     S.dirty = true;
   }
   function storyScreen() {
-    S.screen = 'story'; var k = K(), guide = '/pics/game-guide-flat.webp';
+    S.screen = 'story'; home(); var k = K(), guide = '/pics/game-guide-flat.webp';
     var lines = ['A storm dimmed our Mountain Kingdom. The bridges fell and the lanterns went out.', 'Every level you master wakes up a piece of it. Let’s bring it back to life!'];
     S.say = 'Reb Ezra says: ' + lines.join(' ');
-    paint(top('My Kingdom') + '<div class="kd-card"><div class="kd-story"><img alt="Reb Ezra" src="' + guide + '" onerror="this.remove()"><div><p><b>Reb Ezra says:</b></p>' + lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div></div>' +
+    paint(top('My Kingdom') + '<div class="kd-card kd-home"><div class="kd-story"><img alt="Reb Ezra" src="' + guide + '" onerror="this.remove()"><div><p><b>Reb Ezra says:</b></p>' + lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div></div>' +
       '<div class="kd-acts">' + k.main('See my Kingdom', 'data-kd="home"') + '</div></div>');
     say(S.say);
   }
@@ -332,9 +335,9 @@
     S.screen = 'moment'; focus(R);
     var part = R.parts.filter(function (p) { return p.id === f0.part; })[0], lamps = fr.filter(function (x) { return x.what === 'lantern'; }).length;
     var head = f0.what === 'landmark' ? (R.id === 'bridges' ? f0.name + ' is built for good!' : f0.name + ' is mastered!') : f0.name + ' mastered!';
-    var sub0 = f0.what === 'landmark' ? (R.id === 'bridges' ? 'Its bridge shines again on ' + R.name + '.' : 'It rises again on ' + R.name + '.') : 'A lantern is lit on ' + R.name + '.';
+    var sub0 = f0.what === 'landmark' ? (R.id === 'bridges' ? (part && R.parts.indexOf(part) === 0 ? 'Its path shines again on ' : 'Its bridge shines again on ') + R.name + '.' : 'It rises again on ' + R.name + '.') : 'A lantern is lit on ' + R.name + '.';
     var more = lamps - (f0.what === 'lantern' ? 1 : 0); if (more > 0) sub0 += f0.what === 'lantern' ? ' And ' + more + ' more ' + (more === 1 ? 'lantern' : 'lanterns') + '!' : ' And ' + lamps + ' new ' + (lamps === 1 ? 'lantern' : 'lanterns') + '!';
-    var lv = f0.what === 'lantern' && part ? part.levels.filter(function (l) { return l.name === f0.name; })[0] : null;
+    var fl = fr.filter(function (x) { return x.what === 'lantern' && x.part === f0.part; }).pop(), lv = fl && part ? part.levels.filter(function (l) { return l.name === fl.name; })[0] : null;
     S.anim = { part: f0.what === 'landmark' ? f0.part : '', lamp: lv ? lv.id : '', from: 0.45, to: 1, t0: now() + (S.still ? 0 : 900), at: [R.pl.x, R.pl.y + 2, R.pl.z] };
     S.say = head + ' ' + sub0;
     paint(top('My Kingdom') + '<div class="kd-moment" role="status">' + esc(head) + '<small>' + esc(sub0) + '</small></div><div class="kd-card"><div class="kd-acts">' + K().main('See my Kingdom', 'data-kd="home"') + '</div></div>');
@@ -367,7 +370,7 @@
     if (a === 'region') return regionScreen(b.getAttribute('data-id'));
     if (a === 'play') return openGame(b.getAttribute('data-id'));
   }
-  function onKey(e) { if (S && e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (S.screen === 'region') homeScreen(); else close(); } }
+  function onKey(e) { if (S && e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (S.screen === 'region' || S.screen === 'moment') { clearTimeout(S.momentT); homeScreen(); } else close(); } }
   function close(quiet) {
     if (!S) return; cancelAnimationFrame(S.raf); clearTimeout(S.momentT); removeEventListener('resize', resize); document.removeEventListener('keydown', onKey, true);
     try { if (S.music) S.music.pause(); } catch (e) {}
@@ -395,7 +398,7 @@
       loop(); sfx('open');
       if (!still) S.music = play('game-music-kingdom', 0.3); if (S.music) S.music.loop = true;
       call('gcKingdom', tok(), st().id).then(function (v) {
-        if (!S) return; if (!v || !v.ok) return close(true);
+        if (!S) return; if (!v || !v.ok) return paint(top('My Kingdom') + '<div class="kd-card"><h2>My Kingdom</h2><p>' + esc(v && v.why === 'k1' ? 'My Kingdom is for older boys.' : 'The Kingdom could not open. Please try again.') + '</p><div class="kd-acts">' + K().main(K().WORDS.close, 'data-kd="close"') + '</div></div>');
         S.view = v; S.viewAt = now();
         S.regions = v.regions.map(function (R, i) { var o = JSON.parse(JSON.stringify(R)); o.pl = place(i, v.regions.length); o.life = R.live && R.of ? Math.min(1, R.lit / R.of + 0.2 * R.parts.filter(function (p) { return p.state !== 'asleep'; }).length / Math.max(1, R.parts.length)) : 0; return o; });
         S.dirty = true;

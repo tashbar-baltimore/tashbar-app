@@ -55,6 +55,14 @@ function server() {
   const v2 = res('gcKingdom', A.token, SID), c2b = bridges(v2).parts[1];
   if (c2b.state !== 'alive' || !(v2.fresh || []).some(x => x.what === 'landmark' && x.name === 'The River Gorge') || v2.fresh[0].what !== 'landmark') f('a chapter with every level mastered is alive, and its landmark is fresh first (got ' + JSON.stringify({ s: c2b.state, fresh: v2.fresh }) + ')');
 
+  /* 3b. a strong boy who placed out of everything: still a next step (the chapter test), never a dead end */
+  vm.runInContext('(function(){ var st = gcState_("TESTGK01", "sky"); GC_GAMES.sky.levels.forEach(function (l) { if (!st.lv[l.id] || st.lv[l.id].s !== "mastered") st.lv[l.id] = { s: "placed" }; }); gcPutState_("TESTGK01", "sky", st); })()', rt.ctx);
+  const vp = res('gcKingdom', A.token, SID);
+  if (!vp.next || vp.next.game !== 'sky' || !/Win the The Meadow Valley test|Win the Meadow Valley test/.test(vp.next.hint || '') && !/test to light its lanterns/.test(vp.next.hint || '')) f('a boy with every level placed still gets a next step: the chapter test (got ' + JSON.stringify(vp.next) + ')');
+  if (!(vp.light.glow > 0 && vp.light.glow < 0.2)) f('the Summit Lamp counts every region of the Kingdom, the sleeping ones as dark (got ' + vp.light.glow + ')');
+  vm.runInContext('(function(){ var st = gcState_("TESTGK01", "sky"); GC_GAMES.sky.levels.forEach(function (l) { if (st.lv[l.id].s === "placed") delete st.lv[l.id]; }); gcPutState_("TESTGK01", "sky", st); })()', rt.ctx);
+  res('gcKingdom', A.token, SID);
+
   /* 4. staff looking change nothing */
   put({ M1: 'mastered' });
   const sv = res('gcKingdom', 'gk-staff', SID); if (!sv || !sv.ok || !sv.fresh.some(x => x.name === 'Times 0 and 1')) f('staff may look and see what is fresh (got ' + JSON.stringify(sv).slice(0, 160) + ')');
@@ -78,10 +86,10 @@ function realView() {
   const store = { books: {}, props: {} }, rt = createRuntime({ store });
   return JSON.parse(vm.runInContext(`(function(){
     var G = GC_GAMES.sky; G.id = 'sky'; var st = { lv: {}, days: {}, boss: {} };
-    ['A1','A2','A3','A4','A5','A6','S1','S2','M1','M2'].forEach(function (id) { st.lv[id] = { s: 'mastered' }; }); st.lv.M3 = { s: 'built' };
+    ['A1','A2','A3','A4','A5','A6','S1','S2','M1','M2'].forEach(function (id) { st.lv[id] = { s: 'mastered' }; }); st.lv.M3 = { s: 'built' }; st.placed = true;
     var parts = gkParts_(G, st), lit = parts.reduce(function (a, p) { return a + p.lit; }, 0), of = parts.reduce(function (a, p) { return a + p.of; }, 0);
     var regions = GK_REGIONS.map(function (R) { return R.id === 'bridges' ? { id: R.id, name: R.name, live: true, games: [{ id: 'sky', name: G.name, cur: 'M3', curName: 'Times 5 and 10' }], parts: parts, lit: lit, of: of } : { id: R.id, live: false }; });
-    return JSON.stringify({ ok: true, regions: regions, light: { lit: lit, of: of }, streak: 3, today: { rounds: 1 }, next: { game: 'sky', region: 'bridges', text: 'The Sky Bridges: Times 5 and 10' }, first: false,
+    return JSON.stringify({ ok: true, regions: regions, light: { lit: lit, of: of }, streak: 3, today: { rounds: 1 }, next: (function () { var x = gkStep_(G, st, 'M3'); return { game: 'sky', region: 'bridges', name: G.name, part: x.part, hint: x.hint, text: G.name }; })(), first: false,
       fresh: [{ region: 'bridges', part: 'sky:c2', what: 'landmark', name: 'The River Gorge' }, { region: 'bridges', part: 'sky:c3', what: 'lantern', name: 'Times 2' }] });
   })()`, rt.ctx));
 }
@@ -113,9 +121,9 @@ async function page(pg) {
         /* 2. home: light, streak, today, his next step as the one gold button; only live islands have names */
         Q('#tlkd [data-kd="home"]').click(); await waitFor(() => TLKINGDOM.state().screen === 'home'); await sleep(200);
         const card = (Q('#tlkd .kd-card') || {}).innerText || '';
-        if (!/Kingdom light: 10 of 20/.test(card) || !/3 days in a row/.test(card) || !/Today: done/i.test(card)) bad('home shows the Kingdom light, his streak and today (got "' + card.replace(/\s+/g, ' ').slice(0, 160) + '")');
-        if (golds() !== 1 || !/Go: The Sky Bridges: Times 5 and 10/.test(Q('#tlkd .tlk-main').textContent)) bad('home has one gold button, his next step (got ' + golds() + ')');
-        if (!/Next bridge: The Pine Cliffs\. 1 more level to master\./.test(card)) bad('home names the next landmark of his island (got "' + card.replace(/\s+/g, ' ').slice(0, 200) + '")');
+        if (!/Lanterns lit: 10 of 20/.test(card) || !/3 days in a row/.test(card) || !/Today: you played/i.test(card)) bad('home shows the Kingdom light, his streak and today (got "' + card.replace(/\s+/g, ' ').slice(0, 160) + '")');
+        if (golds() !== 1 || !/Go to The Sky Bridges/.test(Q('#tlkd .tlk-main').textContent)) bad('home has one gold button, his next step (got ' + golds() + ')');
+        if (!/Next: Times 5 and 10 in The Pine Cliffs\./.test(card)) bad('home names his next step, the same one the gold button opens (got "' + card.replace(/\s+/g, ' ').slice(0, 200) + '")');
         fits('#tlkd .kd-card', 'the home card'); if (document.documentElement.scrollWidth > innerWidth + 1) bad('My Kingdom makes the page scroll sideways');
         const labs = [...document.querySelectorAll('#tlkd .kd-lab')]; if (labs.length !== 1 || !/The Sky Bridges/.test(labs[0].textContent)) bad('only the live island has a name (got ' + labs.map(l => l.textContent).join(', ') + ')');
         else fits('#tlkd .kd-lab', 'the island name');
@@ -128,6 +136,7 @@ async function page(pg) {
         Q('#tlkd [data-kd="region"]').click(); await waitFor(() => TLKINGDOM.state().screen === 'region'); await sleep(100);
         const rows = document.querySelectorAll('#tlkd .kd-ch'), on = document.querySelectorAll('#tlkd .kd-lamp.on').length, half = document.querySelectorAll('#tlkd .kd-lamp.half').length;
         if (rows.length !== 6 || on !== 10 || half !== 1 || document.querySelectorAll('#tlkd .kd-lamp').length !== 20) bad('the island card shows 6 chapters and 20 lanterns, 10 gold and 1 built (got ' + rows.length + ' chapters, ' + on + ' gold, ' + half + ' built)');
+        if (rows.length === 6 && (!/★ Times 2/.test(rows[2].innerText) || !/Times 5 and 10/.test(rows[2].innerText))) bad('every lantern shows its level\'s name on the island card');
         if (!/Built for good/.test(rows[0] && rows[0].innerText) || !/Waking up/.test(rows[2] && rows[2].innerText) || !/Asleep/.test(rows[5] && rows[5].innerText)) bad('each chapter says built for good, waking up or asleep');
         if (golds() !== 1 || !/Play The Sky Bridges/.test(Q('#tlkd .tlk-main').textContent)) bad('the island card has one gold button: Play');
         fits('#tlkd .kd-card .tlk-main', 'the Play button');
