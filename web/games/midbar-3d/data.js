@@ -301,7 +301,7 @@
 
   /* ---- the rebbe's recordings: which worlds have every clip they need. Until a world is true, real boys see "Coming soon"
      there and TEST- boys play it silent (PART 5). Set a world to true only in the pull request that adds all its clips to art/sounds (Worlds 5 and 6 have none: reading and English meanings only). */
-  var CLIPS_READY = { W1: false, W2: false, W3: false, W4: false, W5: true, W6: true };
+  var CLIPS_READY = { W1: true, W2: false, W3: false, W4: false, W5: true, W6: true };
   /* the game's pictures in art/pics (order 1, 2026-11-30). Anything not listed, or not loaded yet, is drawn in code (PART 3.6). */
   var ART = { 'dash-title': 2, 'dash-end': 2, 'dash-map': 2, 'dash-card': 1, 'dash-gate': 1, 'dash-gate-gold': 1,
     'dash-w1-sky': 2, 'dash-w1-far': 2, 'dash-w1-mid': 2, 'dash-w1-near': 2, 'dash-w2-sky': 2, 'dash-w2-far': 2, 'dash-w2-mid': 2, 'dash-w2-near': 2,

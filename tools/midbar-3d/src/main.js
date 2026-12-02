@@ -109,7 +109,10 @@ async function boot() {
   resize(); document.body.classList.add('ready'); requestAnimationFrame(frame); title();
   post({ t: 'ready', w: wid, lv: lid, stars: LE.stars(S.p, lid), soon: !playable(lid) });
 }
-async function goWorld(wid) { if (S.world === wid) return; if (!S.stand) await whenAll(worldPics(wid), 6000); setWorld(wid, D); S.world = wid; }
+/* the rebbe's recorded clips for a world: asked from the app once each, only when that world's recordings are all in (the app fetches /sounds/<name>.mp3) */
+const ASKED = {};
+function wantClips(wid) { if (S.stand || !D.clipsReady[wid]) return; const need = D.clipsFor(wid).filter((n) => n && !AU.BUF[n] && !ASKED[n]); need.forEach((n) => { ASKED[n] = 1; }); if (need.length) post({ t: 'clips', names: need }); }
+async function goWorld(wid) { wantClips(wid); if (S.world === wid) return; if (!S.stand) await whenAll(worldPics(wid), 6000); setWorld(wid, D); S.world = wid; }
 
 /* ---------------- title, worlds, levels ---------------- */
 function title() {

@@ -17,7 +17,7 @@ if(typeof window==='undefined'||window.tlMidbarDash) return;
 var SRC3='/games/midbar-3d/index.html', SRC2='/games/midbar-dash/index.html', SRC=SRC3, OV='mdashov';
 /* which worlds have every recorded clip (the same as CLIPS_READY in web/games/midbar-dash/data.js; tests/lib/midbardash.js checks they match).
    Until a world is ready, real boys see "Coming soon" for it; TEST- boys play it silent. */
-window.TL_DASH_CLIPS={W1:false,W2:false,W3:false,W4:false,W5:true,W6:true};
+window.TL_DASH_CLIPS={W1:true,W2:false,W3:false,W4:false,W5:true,W6:true};
 var S={open:false,ready:false,frame:null,coverT:null,watch:null,saveT:null,evT:null,music:false,spoken:{},last:null};
 function st(){ return (typeof A!=='undefined'&&A&&A.st)||null; }
 function isTest(s){ return /^TEST-/.test(String(s&&s.id||'')); }

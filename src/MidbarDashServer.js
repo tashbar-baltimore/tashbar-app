@@ -35,5 +35,5 @@ function dashSetFocus(token, sid, on) {
 }
 /* a rebbe may put Midbar Dash on a boy's day only once a real boy can play it: World 1's recordings are in (the same as TL_DASH_CLIPS.W1 in
    src/MidbarDash.html; tests/lib/midbardash.js checks they match) (audit 2026-12-01) */
-var MD_DAY_READY = false;
+var MD_DAY_READY = true;
 function mdDayReady_() { return MD_DAY_READY; }

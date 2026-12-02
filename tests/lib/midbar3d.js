@@ -43,12 +43,12 @@ function source() {
 
 /* the pretend app page: the same jobs as src/MidbarDash.html (a sealed frame; init, pictures, saves, evidence, voice lines) */
 const HOST = `<!doctype html><html><body style="margin:0"><iframe id="f" title="Midbar Dash 3D" sandbox="allow-scripts" style="border:0;width:100vw;height:100vh;display:block"></iframe><script>
-  var F = document.getElementById('f'), got = window.got = { saves: [], ev: [], done: [], ready: 0, close: 0, fail: [], pics: 0 };
+  var F = document.getElementById('f'), got = window.got = { saves: [], ev: [], done: [], ready: 0, close: 0, fail: [], pics: 0, clips: [] };
   function send(m) { m.dash = 1; F.contentWindow.postMessage(m, '*', m.buf ? [m.buf] : undefined); }
   window.addEventListener('message', function (e) { if (e.source !== F.contentWindow) return; var d = e.data; if (!d || d.dash !== 1) return;
     if (d.t === 'hello') send({ t: 'init', p: window.BOY, test: true, sound: false, reduce: false, focus: false, grade: '3', mastered: [] });
     else if (d.t === 'pics') d.names.forEach(function (n) { got.pics++; fetch('/pics/' + n + '.webp').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) { send({ t: 'pic', name: n, buf: b }); }, function () { send({ t: 'pic', name: n, buf: null }); }); });
-    else if (d.t === 'clips') d.names.forEach(function (n) { send({ t: 'clip', name: n, buf: null }); });
+    else if (d.t === 'clips') d.names.forEach(function (n) { got.clips.push(n); send({ t: 'clip', name: n, buf: null }); });
     else if (d.t === 'save') got.saves.push(JSON.stringify(d.p).length);
     else if (d.t === 'ev') got.ev.push(d);
     else if (d.t === 'done') got.done.push(d);
@@ -100,6 +100,10 @@ async function play(browserIn) {
     if (!got.saves.length || got.saves.some((n) => n > 4000)) bad('progress must be saved back to the app, each save under 4,000 characters (got ' + JSON.stringify(got.saves.slice(-3)) + ')');
     if (got.done.length !== 1 || !o.next || !o.again || o.end !== 'end') bad('the end screen (kit Next and Again) and one done message must come (' + JSON.stringify({ done: got.done.length, end: o.end }) + ')');
     if (!got.pics) bad('the game must ask the app for its library pictures');
+    /* the rebbe's recorded letter names: a world whose recordings are in asks the app for every clip it needs, once each (2026-12-02: the 3D game had never asked) */
+    { const D0 = require(path.join(ROOT, 'web', 'games', 'midbar-dash', 'data.js')), need = D0.clipsReady && D0.clipsReady.W1 ? D0.clipsFor('W1') : [];
+      const miss = need.filter((n) => got.clips.indexOf(n) < 0), dup = got.clips.filter((n, i) => got.clips.indexOf(n) !== i);
+      if (miss.length || dup.length) bad('World 1 is ready, so the game must ask the app for each of its ' + need.length + ' clips once (missing ' + miss.slice(0, 5).join(' ') + (dup.length ? '; asked twice ' + dup.slice(0, 3).join(' ') : '') + ')'); }
     const realErrs = errs.filter((e) => !/GL Driver Message|GPU stall|WebGL-/.test(e)); realErrs.slice(0, 5).forEach((e) => bad('console error: ' + e.slice(0, 200)));
     /* HIS CAMP between runs (round 3): from the end screen he opens his camp, spends light he earned on the campfire (saved), and Go run! starts a run */
     let campOk = '';

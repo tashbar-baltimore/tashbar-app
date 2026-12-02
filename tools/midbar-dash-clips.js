@@ -10,6 +10,8 @@
      node tools/midbar-dash-clips.js --part 1 take1.m4a --apply                            write art/sounds/md-*.mp3 and their catalog rows
    Options: --skip <part>:<n>[,<n>]   items he did not say in that take (they stay missing; ask again for them)
             --gap <seconds>          the shortest quiet that separates two items (default: found automatically, 0.45 to 1.6)
+            --th <dB>                a fixed loudness line, e.g. -35, when breaths join two names said close together (then the gap is tried from 0.2 s)
+   ALWAYS check the cut by ear or with a speech model, clip by clip: a count of 32 can still be wrong (two names joined + a stray sound split off).
    Nothing is written to art/ unless every part given cuts into exactly the right number of pieces.
    After --apply: LISTEN to every clip (the preview page), then turn a world on in the SAME pull request: CLIPS_READY in
    web/games/midbar-dash/data.js and TL_DASH_CLIPS in src/MidbarDash.html (tests/lib/midbardash.js checks they match and every clip exists).
@@ -35,21 +37,27 @@ function frames(x) { const n = Math.round(RATE * FRAME), out = []; for (let i = 
 function pct(a, p) { const s = a.slice().sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.max(0, Math.floor(p * s.length)))]; }
 /* the pieces: frames louder than a threshold set between the room's quiet and his voice, joined across short dips (inside a word),
    split at quiets of at least `gap` seconds; a blip shorter than 0.12 s is a click, not an item */
-function cut(db, gap, frac) {
-  const floor = pct(db, 0.1), loud = pct(db, 0.97), th = floor + (loud - floor) * frac, minGap = Math.round(gap / FRAME), out = [];
+function cut(db, gap, frac, abs) {
+  const floor = pct(db, 0.1), loud = pct(db, 0.97), th = abs != null ? abs : floor + (loud - floor) * frac, minGap = Math.round(gap / FRAME), out = [];
   let s = -1, quiet = 0;
   for (let i = 0; i < db.length; i++) { if (db[i] > th) { if (s < 0) s = i; quiet = 0; } else if (s >= 0) { quiet++; if (quiet >= minGap) { out.push([s, i - quiet + 1]); s = -1; quiet = 0; } } }
   if (s >= 0) out.push([s, db.length - quiet]);
-  return out.filter(p => (p[1] - p[0]) * FRAME >= 0.12).map(p => ({ a: p[0] * FRAME, b: p[1] * FRAME }));
+  return out.filter(p => (p[1] - p[0]) * FRAME >= (abs != null ? 0.2 : 0.12)).map(p => ({ a: p[0] * FRAME, b: p[1] * FRAME }));
 }
 /* try gaps and thresholds until the count is right; prefer the setting that is right over the widest range (the most stable) */
-function split(db, want, gapOpt) {
-  const gaps = gapOpt ? [gapOpt] : [0.45, 0.55, 0.65, 0.8, 0.95, 1.1, 1.3, 1.6], fracs = [0.12, 0.16, 0.2, 0.25, 0.3, 0.36];
+function split(db, want, gapOpt, thOpt) {
+  const gaps = gapOpt ? [gapOpt] : (thOpt != null ? [0.2, 0.25, 0.3, 0.35, 0.45] : [0.45, 0.55, 0.65, 0.8, 0.95, 1.1, 1.3, 1.6]), fracs = [0.12, 0.16, 0.2, 0.25, 0.3, 0.36];
   const hits = [], seen = {};
-  gaps.forEach(g => fracs.forEach(f => { const p = cut(db, g, f); seen[p.length] = (seen[p.length] || 0) + 1; if (p.length === want) hits.push({ g, f, p }); }));
-  if (!hits.length) { const near = Object.keys(seen).map(Number).sort((a, b) => Math.abs(a - want) - Math.abs(b - want))[0]; return { ok: false, near, best: cut(db, gapOpt || 0.8, 0.2) }; }
-  hits.sort((x, y) => Math.abs(x.f - 0.2) - Math.abs(y.f - 0.2) + (Math.abs(x.g - 0.95) - Math.abs(y.g - 0.95)) * 0.5);
-  return { ok: true, g: hits[0].g, f: hits[0].f, p: hits[0].p, stable: hits.length };
+  gaps.forEach(g => (thOpt != null ? [null] : fracs).forEach(f => { const p = cut(db, g, f, thOpt); seen[p.length] = (seen[p.length] || 0) + 1; if (p.length === want) hits.push({ g, f, p }); }));
+  if (!hits.length) { const near = Object.keys(seen).map(Number).sort((a, b) => Math.abs(a - want) - Math.abs(b - want))[0]; return { ok: false, near, best: cut(db, gapOpt || (thOpt != null ? 0.3 : 0.8), 0.2, thOpt) }; }
+  hits.sort((x, y) => thOpt != null ? Math.abs(x.g - 0.3) - Math.abs(y.g - 0.3) : Math.abs(x.f - 0.2) - Math.abs(y.f - 0.2) + (Math.abs(x.g - 0.95) - Math.abs(y.g - 0.95)) * 0.5);
+  let best = hits[0].p;
+  /* with a fixed line (--th), widen each piece to where the sound really fades (15 dB below the line), never past halfway to its neighbour,
+     so soft endings (the s of Tes, the n of Sin) are kept */
+  if (thOpt != null) { const soft = thOpt - 15; best = best.map((p, i, all) => { let a = Math.round(p.a / FRAME), b = Math.round(p.b / FRAME);
+    const lo = i ? Math.round((all[i - 1].b + p.a) / 2 / FRAME) : 0, hi = i < all.length - 1 ? Math.round((p.b + all[i + 1].a) / 2 / FRAME) : db.length;
+    while (a - 1 > lo && db[a - 1] > soft) a--; while (b < hi && db[b] > soft) b++; return { a: a * FRAME, b: b * FRAME }; }); }
+  return { ok: true, g: hits[0].g, f: hits[0].f, p: best, stable: hits.length };
 }
 /* one clip: a little air before and after, low rumble removed, short fades, evened out to the same loudness (never clipped), mono MP3 */
 function clip(src, piece, x, to) {
@@ -60,11 +68,11 @@ function clip(src, piece, x, to) {
     '-ac', '1', '-ar', '44100', '-c:a', 'libmp3lame', '-b:a', '64k', to]);
   return { dur, gainDb: 20 * Math.log10(gain) };
 }
-function args(argv) { const o = { takes: [], skip: {}, gap: 0, preview: '', apply: false };
+function args(argv) { const o = { takes: [], skip: {}, gap: 0, th: null, preview: '', apply: false };
   for (let i = 0; i < argv.length; i++) { const a = argv[i];
     if (a === '--part') { o.takes.push({ part: String(argv[++i]), file: argv[++i] }); }
     else if (a === '--skip') String(argv[++i]).split(';').forEach(s => { const m = /^(\d+):([\d,]+)$/.exec(s); if (m) o.skip[m[1]] = m[2].split(',').map(Number); });
-    else if (a === '--gap') o.gap = +argv[++i]; else if (a === '--preview') o.preview = argv[++i]; else if (a === '--apply') o.apply = true;
+    else if (a === '--gap') o.gap = +argv[++i]; else if (a === '--th') o.th = +argv[++i]; else if (a === '--preview') o.preview = argv[++i]; else if (a === '--apply') o.apply = true;
     else throw new Error('unknown option ' + a); }
   return o; }
 /* the catalog rows for the clips (tools/art-catalog.js keeps what is written here) */
@@ -85,7 +93,7 @@ function main() {
   const plan = [], tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'mdclips-')); let bad = 0;
   o.takes.forEach(t => {
     const items = (P[t.part] || []).filter(it => !(o.skip[t.part] || []).includes(it.n)); if (!items.length) { console.log('part ' + t.part + ': not in the list'); bad++; return; }
-    const x = pcm(t.file), db = frames(x), r = split(db, items.length, o.gap), len = (x.length / RATE).toFixed(1);
+    const x = pcm(t.file), db = frames(x), r = split(db, items.length, o.gap, o.th), len = (x.length / RATE).toFixed(1);
     if (!r.ok) { bad++; console.log('PART ' + t.part + ' (' + t.file + ', ' + len + ' s): ' + items.length + ' items expected, the quiet gaps give ' + r.near + ' at best. Nothing written.');
       console.log('  Pieces at a 0.8 s gap: ' + r.best.map((p, i) => (i + 1) + ') ' + p.a.toFixed(1) + '-' + p.b.toFixed(1)).join('  '));
       console.log('  Listen around a piece that is too long (two items said close together) or a stray sound, then cut the take or use --skip / --gap.'); return; }
@@ -98,7 +106,7 @@ function main() {
     const warn = m.dur > 3.2 ? 'LONG (two items together?)' : m.dur < 0.35 ? 'SHORT (cut off?)' : m.gainDb > 18 ? 'QUIET (said very softly?)' : '';
     console.log('  #' + q.it.n + ' ' + q.it.file + '  ' + q.it.say + '  ' + m.dur.toFixed(2) + ' s  ' + kb.toFixed(0) + ' KB' + (warn ? '  <-- ' + warn : ''));
     return Object.assign({ part: q.part, warn }, q.it); });
-  if (o.preview || o.apply) { const pg = path.join(o.preview || outDir, 'index.html'), rel = o.preview && !o.apply ? '' : path.relative(path.dirname(pg), outDir) + '/';
+  if (o.preview) { const pg = path.join(o.preview || outDir, 'index.html'), rel = o.preview && !o.apply ? '' : path.relative(path.dirname(pg), outDir) + '/';
     if (o.preview) { fs.mkdirSync(o.preview, { recursive: true }); if (o.apply) done.forEach(d => fs.copyFileSync(path.join(outDir, d.file + '.mp3'), path.join(o.preview, d.file + '.mp3'))); }
     fs.writeFileSync(o.preview ? path.join(o.preview, 'index.html') : pg, '<!doctype html><meta charset="utf-8"><title>Midbar Dash clips</title><style>body{font:16px system-ui;margin:16px}td{padding:4px 8px}.he{font-size:28px}.w{color:#B45309;font-weight:700}</style><h1>Listen to every clip</h1><table>' +
       done.map(d => '<tr><td>' + d.n + '</td><td class="he" dir="rtl">' + d.he + '</td><td>' + d.say + '</td><td><audio controls preload="none" src="' + (o.preview ? '' : rel) + d.file + '.mp3"></audio></td><td>' + d.file + '</td><td class="w">' + d.warn + '</td></tr>').join('') + '</table>');
