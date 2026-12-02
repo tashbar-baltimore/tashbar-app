@@ -66,6 +66,7 @@ module.exports = async (browser) => {
       await pg.click('[data-use="bed-day"]'); await pg.waitForSelector('.item.up[data-item="bed-day"]', { timeout: 8000 }).catch(() => say('she cannot put her daybed back up'));
       if (await sp() !== '70') say('switching beds cost gems');
       await pg.click('[data-tab="plant"]'); if (await pg.$('[data-buy="plant-tree"]') || !/90 more gems/.test(await pg.textContent('[data-item="plant-tree"]'))) say('the lemon tree (160) should say 90 more gems, with no Buy');
+      if (await pg.$('[data-item="plant-none"]')) say('a free "No plant" card with no picture should not be in the shop');
       await pg.click('[data-buy="plant-pot"]'); await pg.click('#askNo');
       if (await pg.isVisible('#ask') || await sp() !== '70') say('"Not now" should close the Buy card and spend nothing');
       await fits('the Gem Shop');

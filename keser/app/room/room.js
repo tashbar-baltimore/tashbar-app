@@ -74,7 +74,7 @@
       '<p class="keep">Spending gems never takes away your level or your house points. Every 1,000 gems you earn is still a point for your house!</p></section>'; }
   function shop(r) { var m = r.room, own = {}; m.owned.forEach(function (id) { own[id] = 1; });
     var tabs = m.slots.map(function (sl) { return '<button class="tab" role="tab" data-tab="' + sl + '" aria-selected="' + (sl === TAB) + '">' + esc(SLOTNAME[sl] || sl) + '</button>'; }).join('');
-    var cards = m.shop.filter(function (it) { return it.slot === TAB; }).map(function (it) { var have = !!own[it.id], up = m.placed[it.slot] === it.id, short = it.price - m.spend;
+    var cards = m.shop.filter(function (it) { return it.slot === TAB && (it.price > 0 || KDECOR.has(it.id)); })   /* a free card only when it has a picture (M. Heinemann 2026-12-02: "if there is no image take out the free one") */.map(function (it) { var have = !!own[it.id], up = m.placed[it.slot] === it.id, short = it.price - m.spend;
       var act = up ? '<span class="inroom">✓ In my room</span>' : have ? '<button class="k-btn sm" data-use="' + it.id + '">' + (it.price ? 'Put it up' : 'Use this') + '</button>'
         : short > 0 ? '<span class="need">' + fmt(short) + ' more gems</span>' : '<button class="k-btn sm buy" data-buy="' + it.id + '">Buy</button>';
       return '<div class="item' + (up ? ' up' : '') + (have ? ' have' : '') + '" data-item="' + it.id + '"><div class="pic">' + KDECOR.icon(it) + '</div><b>' + esc(it.name) + '</b>' +
