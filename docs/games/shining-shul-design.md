@@ -35,10 +35,10 @@ The ladder (one new thing each step; each is met first, then done):
 **Winner: A**, with B's idea kept as the story's shape: davening is a climb, from waking up to standing before the King, and each part lifts the shul's light higher.
 
 ## c. One minute of play
-Early morning. He walks up the steps of a small wooden shul in Baltimore-style rowhouse streets; the door is warm and gold. Inside, men and boys come in. "Take a siddur!" He picks one from the shelf (a wrong grab, throwing it onto the bench, makes the gabbai smile and show how: "We hold a siddur with care."). He finds his seat beside his friend Yitzy. The chazzan begins; the window behind the Aron glows faintly. Birchos Hashachar: as each bracha ends, a golden ring closes around the chazzan's words, and he taps **Amen** just as it closes; a lamp over the Aron lights. He answers too early once: the room pauses in soft gold, "Wait for the end of the bracha, then Amen." He tries again and gets it. Then Baruch She'amar: the ring closes, but this time the choice is **Stand** or **Sit**; he stands with everyone and the light climbs a step up the wall. At the end of the part, the shul's first window blazes with morning light, and the gabbai gives him a thumbs-up: "Kol hakavod!" Yitzy whispers "Pssst!" during the chazzan's repetition; his choice: answer him, or smile and point to the siddur. He points; Yitzy grins and finds his place. Light rises.
+Early morning. He walks up the steps of a small wooden shul in Baltimore-style rowhouse streets; the door is warm and gold. Inside, men and boys come in. "Take a siddur!" He picks one from the shelf (a wrong grab, throwing it onto the bench, makes the gabbai smile and show how: "We hold a siddur with care."). He finds his seat beside his friend Ari. The chazzan begins; the window behind the Aron glows faintly. Birchos Hashachar: as each bracha ends, a golden ring closes around the chazzan's words, and he taps **Amen** just as it closes; a lamp over the Aron lights. He answers too early once: the room pauses in soft gold, "Wait for the end of the bracha, then Amen." He tries again and gets it. Then Baruch She'amar: the ring closes, but this time the choice is **Stand** or **Sit**; he stands with everyone and the light climbs a step up the wall. At the end of the part, the shul's first window blazes with morning light, and the gabbai gives him a thumbs-up: "Kol hakavod!" Ari whispers "Pssst!" during the chazzan's repetition; his choice: answer him, or smile and point to the siddur. He points; Ari grins and finds his place. Light rises.
 
 ## d. Part 1's twelve points for this game
-1. **Mission:** this morning the shul davens for real people who need it (Yitzy's Zeidy is in the hospital; the Levine family is waiting for good news); a happy, real purpose to every part, ending in a full, shining shul and good news shared after davening (section j asks the HoS how to show it).
+1. **Mission:** this morning the shul davens for real people who need it (Zeidy Shlomo, Tzvi's grandfather, is in the hospital; the shul davens for him); a happy, real purpose to every part, ending in a full, shining shul; on the last day Zeidy Shlomo walks back into shul, well (good news shared gently, never "your taps made it happen").
 2. **Challenge with stakes, never lost:** each moment arrives in time with the minyan (the golden ring closing); doing it together with everyone makes the light climb; missing a moment never takes light away, it only pauses.
 3. **A wrong answer holds him:** the room pauses in gold, How to do it, and the moment comes again; only the right action lets davening go on. Recorded once.
 4. **No standing still:** davening flows on its own; the ring always closes; a moment he did nothing at comes back (held, shown how).
@@ -54,7 +54,7 @@ Early morning. He walks up the steps of a small wooden shul in Baltimore-style r
 ## e. The special-ed rules here
 - He acts the whole time (a moment every few seconds); a world is 3 to 5 minutes (one part of davening, condensed: only the moments that need an action).
 - One thing at a time: the chazzan's words shown big under the ring, one choice of action; nothing covers it.
-- Meet before ask: each new action is shown first by a boy his age on screen ("Watch Yitzy"), then he does it.
+- Meet before ask: each new action is shown first by a boy his age on screen ("Watch Yehuda"), then he does it.
 - No losing: the room pauses in gold; never a buzzer, never "wrong".
 - Calm mode: no ring, the shul waits for him, two choices; Reduce motion: no camera swings or light waves; sound off.
 - One evidence row per action (`DAV.SHUL.<world>.<item>`); the save under 4,000 characters; touch, mouse and keys.
@@ -73,7 +73,7 @@ Early morning. He walks up the steps of a small wooden shul in Baltimore-style r
 **Reward:** the shul's light (it stays lit for him), his seat and siddur ribbons, and the news board after davening (section j).
 
 ## g. Pictures, sounds and models
-- **Pictures** (order list written when building starts, in `docs/games/shining-shul-picture-orders.md`): the shul inside at dawn and at full sun (the same room), the Aron (plain, no symbols other than our own), the cast (Yitzy, the gabbai, the chazzan, the rebbe, men of all ages) in every pose the game uses: standing, sitting, bowing, feet together, rising on the toes, covering the eyes, leaning for Tachanun, stepping back; the siddur shelf; happy faces.
+- **Pictures** (order list written when building starts, in `docs/games/shining-shul-picture-orders.md`): the shul inside at dawn and at full sun (the same room), the Aron (plain, no symbols other than our own), the cast (the Midbar Zoomers Yehuda, Ari, Mendel and Tzvi; Zeidy Shlomo; Reb Dovid the gabbai; Reb Ezra the chazzan; men of all ages) in every pose the game uses: standing, sitting, bowing, feet together, rising on the toes, covering the eyes, leaning for Tachanun, stepping back; the siddur shelf; happy faces.
 - **Sounds:** the chazzan's lines at each moment are the rebbe's recordings only (Barchu, the end of each bracha, the Kedusha lines, the Kaddish lines). This needs its own recording list for Rabbi Khaver. Room sounds (the hush, a door, rustling pages) made in code.
 - **Models (later):** the shul room, benches, bimah, Aron, people who bow and step.
 
@@ -87,7 +87,10 @@ Reused: the memory engine (`learn.js` unchanged), the art loader and sound engin
 4. **"A wrong minhag"**: every minhag is in section j for the HoS before it is built.
 5. **"Davening sounds like a robot"**: the chazzan's words are only the rebbe's recordings; never a computer voice in Hebrew.
 
-## j. Questions only the HoS (or a rebbe) can answer, asked before building
+## j. Questions for the HoS (answered 2026-12-02)
+**Answers:** the minhagim follow **the regular minhag** (list: `docs/games/shining-shul-minhagim.md`, checked by a fresh reviewer and a rebbe; contested points such as standing for Kaddish are left out of the game); pictures ordered; the chazzan's recordings asked of Rabbi Khaver, a short list at a time; happy news and Grades 2-5 as suggested ("just get this right").
+
+The questions as asked:
 1. **Minhagim:** which minhag does the game follow for: standing for Kaddish; standing for Yishtabach; where boys hold the tzitzis in Baruch She'amar and Shema; the bows (Avos and Modim, beginning and end); leaning for Tachanun (on which arm with tefillin and without)? Suggested: the school's own, written once in a list for a rebbe to check.
 2. **The people we daven for:** may the game show happy news after davening (Zeidy is feeling better)? Suggested: yes, gently, as good news shared in shul, never as "your taps made it happen".
 3. **Ages:** Grades 2-5 first? Suggested: yes; boys who daven with a minyan.
