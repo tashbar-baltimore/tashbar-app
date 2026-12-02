@@ -7,7 +7,7 @@
 <!-- Kindergarten Numbers, Unit 14 "Counting to 100": the UNIT OPENER, a short lesson at the calm 3D train station.
      A train car carries ten crates: we count them, one to ten, "one car is ten!". More cars roll in: ten, twenty, thirty (count by tens).
      By ones across a ten: twenty-seven, twenty-eight, twenty-nine... the car is full: THIRTY (not "twenty-ten", not "twenty").
-     The call-and-answer song "Ten, twenty, thirty, forty, fifty..." "sixty, seventy, eighty, ninety, one hundred!" (stand up, jump on each ten).
+     The call-and-answer song "Ten, twenty, thirty, forty, fifty..." "sixty, seventy, eighty, ninety, one hundred!" (stand up and clap); first we walk along all ten cars, counting by tens.
      His turns: make forty (tap the waiting car, each car is ten, then check), then make seventy when the train already has five cars. -->
 <script type="importmap">{ "imports": { "three": "./lib/three.module.min.js" } }</script>
 <link rel="stylesheet" href="frame.css"><link rel="stylesheet" href="unit6.css"><link rel="stylesheet" href="unit14.css">
@@ -45,7 +45,9 @@ const SLIDES = [
   async F => { K.set(2, 7); K.untagAll(); goal(27); await F.say('Twenty-seven. Now count by ones.');
     for (const n of [28, 29]) { await K.addCrate(); goal(n); await F.say(F.Word(n) + ',', { noRepeat: true }); }
     await F.say('One more. What comes next?'); await F.wait(1200); await K.addCrate(); goal(30); tags(); await F.say('Thirty! The car is full.'); await F.say('After twenty-nine comes thirty.'); },
-  async F => { K.set(10, 0); tags(); goal(100); await F.say('Ten cars is one hundred!'); await F.say('Jump on each ten!');
+  async F => { K.set(10, 0); K.untagAll(); goal(null); await F.say('A long train! Count the cars by tens.');
+    for (let i = 0; i < 10; i++) { await K.look(i); K.tag(i, (i + 1) * 10); await K.bumpCar(i); await F.say(F.Word((i + 1) * 10) + (i === 9 ? '!' : ','), { noRepeat: true }); }
+    goal(100); await F.say('Ten cars is one hundred!');
     await F.chant('Ten, twenty, thirty, forty, fifty...', true, 'sixty, seventy, eighty, ninety, one hundred!'); goal(null); },
   ask(40, 0, 'Your turn! Make forty.'),
   ask(70, 5, 'One more! Make seventy.')

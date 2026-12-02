@@ -22,10 +22,11 @@ function numeralTexture(n) {
     x.fillStyle = '#FFFFFF'; x.beginPath(); x.arc(128, 128, 118, 0, Math.PI * 2); x.fill(); x.lineWidth = 10; x.strokeStyle = '#F2C14E'; x.stroke();
     const hh = h, w = hh * img.width / img.height; x.drawImage(img, 128 - w / 2, 128 - hh / 2 + 2, w, hh); t.needsUpdate = true; };
   const svgOf = k => U5.num(k).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="' + (k === 10 ? 190 : k > 5 ? 150 : 100) + '" height="' + (k > 5 ? 220 : 140) + '" ');
-  if (n > 10) {   /* 11-20 (Unit 13): two numerals side by side, drawn one after the other */
-    const parts = [Math.floor(n / 10), n % 10], imgs = parts.map(() => new Image()); let left = 2;
+  if (n > 10) {   /* 11 and up (Units 13-14): one numeral per digit, side by side (100 is 1, 0, 0) */
+    const parts = String(n).split('').map(Number), imgs = parts.map(() => new Image()); let left = parts.length;
     const draw = () => { if (--left) return; const x = c.getContext('2d'); x.fillStyle = '#FFFFFF'; x.beginPath(); x.arc(128, 128, 118, 0, Math.PI * 2); x.fill(); x.lineWidth = 10; x.strokeStyle = '#F2C14E'; x.stroke();
-      const hh = 128, ws = imgs.map(im => hh * im.width / im.height), tot = ws[0] + ws[1] + 6; let cx = 128 - tot / 2; imgs.forEach((im, k) => { x.drawImage(im, cx, 128 - hh / 2 + 2, ws[k], hh); cx += ws[k] + 6; }); t.needsUpdate = true; };
+      let hh = 128; const ws = imgs.map(im => im.width / im.height); let tot = ws.reduce((a, b) => a + b, 0) * hh + 6 * (parts.length - 1); if (tot > 196) { hh *= (196 - 6 * (parts.length - 1)) / (tot - 6 * (parts.length - 1)); tot = 196; }
+      let cx = 128 - tot / 2; imgs.forEach((im, k) => { x.drawImage(im, cx, 128 - hh / 2 + 2, ws[k] * hh, hh); cx += ws[k] * hh + 6; }); t.needsUpdate = true; };
     imgs.forEach((im, k) => { im.onload = draw; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgOf(parts[k])); });
     return (numTex[n] = t);
   }
@@ -187,7 +188,7 @@ export function mount(host, opt) {
     pan(d) { follow(Math.max(opt.from, Math.min(opt.to, Math.round(wantX / STEP) + opt.from + d))); },
     petals, fit, narrow,
     lift(n) { const g = stones[n - opt.from], t0 = performance.now(); (function f() { const t = Math.min(1, (performance.now() - t0) / T(500)); g.position.y = Math.sin(Math.PI * t) * 0.25; if (t < 1) requestAnimationFrame(f); })(); },
-    destroy() { alive = false; removeEventListener('resize', fit); renderer.dispose(); renderer.domElement.remove(); layer.remove(); }   /* (Unit 14 makes a new path each round) */
+    destroy() { alive = false; removeEventListener('resize', fit); renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove(); layer.remove(); }   /* (Unit 14 makes a new path each round) */
   };
   fit(); addEventListener('resize', fit); requestAnimationFrame(frame);
   return api;

@@ -50,7 +50,7 @@ async function check() {
 }
 const F_line = w => FR.Word(w) + (w === 1 ? ' car of ten is ' : ' cars of ten is ') + FR.word(w * 10) + '!';
 /* [number to make, cars already there] */
-const PLAN = [[30, 0], [50, 0], [20, 0], [70, 4], [60, 3], [90, 5]];
+const PLAN = [[40, 0], [50, 0], [20, 0], [70, 4], [60, 3], [100, 6]];   /* round 1 is not the demo's thirty; the last reaches one hundred */
 function play(F, i) {
   return new Promise(async res => {
     const [n, s] = PLAN[i]; R = { n, misses: 0 }; done = res; GAME.phase = 'busy'; F.lock(true); K.set(s, 0); tags(); goal(n);

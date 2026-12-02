@@ -25,9 +25,9 @@
 #board .c.lit{ background:#DFF5E6; border-color:#7BD39A; transform:translateY(-4px); }
 #board .c.ones svg:last-child{ filter:drop-shadow(0 0 4px #FFC93D); }
 #cards{ display:flex; gap:clamp(14px,2.6vw,28px); } #cards .numcard{ display:flex; gap:2px; cursor:pointer; width:auto; min-width:96px; padding:10px 14px; }
-#cards .numcard.used{ visibility:hidden; }
+#cards .numcard.used{ display:none; }
 @media (max-width:760px), (max-aspect-ratio:4/5){
-  #board{ top:76px; padding:8px; gap:5px; } #board.row{ grid-template-columns:repeat(5, 62px); } #board .c{ height:50px; } #board.col .c{ height:42px; } #board.col{ grid-template-columns:70px; left:10px; top:90px; }
+  #board{ top:76px; padding:8px; gap:5px; } #board.row{ grid-template-columns:repeat(5, 62px); } #board .c{ height:50px; } #board.col .c{ height:42px; } #board.col{ grid-template-columns:70px; left:10px; top:100px; }
   #cards{ gap:12px; } #cards .numcard{ min-width:84px; padding:8px 10px; } }
 </style>
 </head>
@@ -86,7 +86,7 @@ function play(F, i) {
   return new Promise(async res => {
     const [a, c, gaps, col] = PLAN[i]; const nums = Array.from({ length: c }, (_, j) => col ? a + j * 10 : a + j);
     R = { nums, gaps, col: !!col, k: 0, misses: 0, i }; done = res; GAME.phase = 'busy'; F.lock(true); board(nums, gaps, col);
-    K.set(col ? 0 : Math.floor((a - 1) / 10), 0); K.untagAll();
+    K.set(col ? 0 : Math.floor((a - 1) / 10), 0); K.untagAll(); if (!col) for (let j = 0; j < K.cars(); j++) K.tag(j, (j + 1) * 10);   /* the tens so far */
     if (col) { await F.say('Look down this time.'); await F.say('Four, fourteen, twenty-four... ten more each time.'); }
     else await F.say(i === 0 ? 'Some numbers fell off the board!' : 'Some numbers are missing.');
     open(); await F.say('Tap the number for the shining box.', { repeat: 'Count on to the shining box. Tap that number.' });
