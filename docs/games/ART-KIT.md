@@ -39,5 +39,23 @@ The core's own sounds (`TLK.sfx`: right, wrong, combo, coin, done, mastered, bes
 ## Changing or adding a sound
 The sounds are made by `node tools/game-art/sounds.js` (it writes the `.ogg` and `.mp3` into `art/sounds/` with ffmpeg). Never replace or rename a library file without the HoS (`CLAUDE.md`): to change one, add a new id (for example `game-music-kingdom-2`) and a catalog row. Need a sound that is not here? Ask the ART AND SOUND seat in your pull request, or add it to the tool yourself with a catalog row.
 
+## 3D models (`art/models/*.glb`) and their flat pictures (`art/pics/<id>-flat.webp`)
+Low-poly and flat-shaded, colours in the vertices (no textures), 3-110 KB each, so they load fast on a slow Chromebook. One unit is one metre; every model stands on y = 0 and faces +z. Load them with three.js `GLTFLoader` (the shared engine, row G-3D). Light them like the Kingdom: a `HemisphereLight('#ffffff', '#cbb89a', 1.2)` and a warm sun `DirectionalLight('#fff4dd', 2.2)` from the upper right; set `renderer.outputColorSpace = SRGBColorSpace`. Each has a flat picture (transparent WebP, drawn from the model) for the flat version and "reduce motion".
+
+| Model | What | Parts a game can move |
+|---|---|---|
+| `game-stone`, `game-stone-gold` | a bridge stone (1.2 x 1 m, top at 0.35 m); the gold one just laid by a right answer | |
+| `game-plank` | a wooden bridge plank | |
+| `game-pine`, `game-rock`, `game-cloud`, `game-peak`, `game-island` | the world: a pine, a rock, a cloud, a snowy peak (8 m), a floating island (a place on the trail) | |
+| `game-eagle` | the eagle | `wingL`, `wingR` (rotate on z to flap) |
+| `game-gate` | a stone gate (a new place opened by mastery) | |
+| `game-lantern`, `game-crystal` | a lantern on a post, a blue crystal (a found piece, a key) | |
+| `game-boy` | **the player**: a boy with a kippah, a white long-sleeved shirt, tzitzis, dark trousers (1.4 m) | `body`, `head`, `armL`, `armR`, `legL`, `legR` (rotate on x to walk) |
+| `game-guide` | **the guide**: a rebbe with a black hat, a beard, a dark suit (1.8 m) | the same as the boy |
+
+The player and the guide are the same in every game (`PROMPTS.md` section 3i). Recolour the boy's shirt only for a team or a duel, never his kippah or tzitzis.
+
+Models are made by `node tools/game-art/models.js` (then the flat pictures are drawn from them). The same rule: never replace or rename a library file; a changed model gets a new id and a catalog row.
+
 ## Coming next from this seat
-3D models drawn in code (`art/models/*.glb`): the bridge stones and planks, pines, rocks, clouds, a peak, the eagle, a stone gate, and the cast characters as modest frum boys and men, the same in every game. Each with a flat picture for the flat version.
+The sound and music hooks in the game core (so every game world can play these with one line), then more of the world: water, a waterfall, a rope bridge, the Golden City pieces, and more of the cast.

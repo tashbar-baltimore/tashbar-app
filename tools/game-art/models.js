@@ -1,0 +1,165 @@
+#!/usr/bin/env node
+/* GAMES SPRINT, ART AND SOUND seat: the shared 3D models of the game worlds, drawn in code (docs/games/ART-KIT.md).
+   Run:  node tools/game-art/models.js [only-id ...]      writes art/models/<id>.glb
+   Low-poly, flat-shaded, colours in the vertices (no textures: tiny files, fast on a slow Chromebook). One unit = one metre.
+   Every model stands on y = 0, faces +z, and is made of named parts (nodes) so a game can move them (the eagle's wings, a boy's arms).
+   The Mountain Kingdom palette (docs/WORLD.md): sky blue, meadow green, warm stone, sunrise gold, waterfall white.
+   Picture rules (docs/HANDOFF-PICS.md): boys and men only, modest frum dress (kippah, long sleeves, tzitzis); no text; no other
+   religions' symbols (no crossed bars, no domes, no spires); the gate is a plain post-and-beam gate. */
+'use strict';
+const fs = require('fs'), path = require('path');
+
+/* ---------- colours (sRGB hex -> linear, as glTF wants) ---------- */
+const lin = c => { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+const col = h => [lin(parseInt(h.slice(1, 3), 16)), lin(parseInt(h.slice(3, 5), 16)), lin(parseInt(h.slice(5, 7), 16))];
+const C = {
+  stone: '#c9b49a', stoneDark: '#a8937a', stoneLight: '#ddd0bd', gold: '#f2b632', goldDeep: '#d9931e', wood: '#a06a3f', woodDark: '#7a4e2c',
+  pine: '#2f7d4f', pineLight: '#3f9a60', trunk: '#6b4a2e', rock: '#8d8f94', rockLight: '#a9abb0', snow: '#f4f7fb', meadow: '#6cbf5a',
+  cloud: '#ffffff', cloudShade: '#e3ecf7', eagle: '#6b4a2e', eagleHead: '#f4f1ea', beak: '#f2b632',
+  skin: '#e8b98f', skinDeep: '#c98f65', shirt: '#f7f7f4', pants: '#2b2f3a', shoe: '#1d1f24', kippah: '#1f3a6b', hair: '#3b2a1e',
+  suit: '#23262e', hat: '#15161a', band: '#33343c', beard: '#5a5550', tzitzis: '#ffffff', crystal: '#7fd3ff', crystalDeep: '#3fa9e0', lantern: '#ffd56a'
+};
+
+/* ---------- geometry: every builder returns { p:[x,y,z...], c:[r,g,b...] } as flat triangles (non-indexed, flat shaded) ---------- */
+let rs = 7; const rnd = () => { rs = (rs * 16807) % 2147483647; return (rs - 1) / 2147483646; };
+function G() { return { p: [], c: [] }; }
+function tri(g, a, b, c, colr) { g.p.push(...a, ...b, ...c); for (let i = 0; i < 3; i++) g.c.push(...colr); }
+function quad(g, a, b, c, d, colr) { tri(g, a, b, c, colr); tri(g, a, c, d, colr); }
+function merge(...gs) { const g = G(); for (const x of gs) { g.p.push(...x.p); g.c.push(...x.c); } return g; }
+function xf(g, f) { const o = G(); for (let i = 0; i < g.p.length; i += 3) o.p.push(...f([g.p[i], g.p[i + 1], g.p[i + 2]])); o.c = g.c.slice(); return o; }
+const move = (g, x, y, z) => xf(g, v => [v[0] + x, v[1] + y, v[2] + z]);
+const scale = (g, x, y, z) => xf(g, v => [v[0] * x, v[1] * (y == null ? x : y), v[2] * (z == null ? x : z)]);
+const rotY = (g, a) => xf(g, v => [v[0] * Math.cos(a) + v[2] * Math.sin(a), v[1], -v[0] * Math.sin(a) + v[2] * Math.cos(a)]);
+const rotX = (g, a) => xf(g, v => [v[0], v[1] * Math.cos(a) - v[2] * Math.sin(a), v[1] * Math.sin(a) + v[2] * Math.cos(a)]);
+const rotZ = (g, a) => xf(g, v => [v[0] * Math.cos(a) - v[1] * Math.sin(a), v[0] * Math.sin(a) + v[1] * Math.cos(a), v[2]]);
+const shade = (c, k) => c.map(v => Math.min(1, v * k));
+/* a box from (x0,y0,z0) to (x1,y1,z1); top a little lighter, sides a little darker (baked light from the upper right) */
+function box(x0, y0, z0, x1, y1, z1, h, o) { o = o || {}; const g = G(), c = col(h);
+  const top = shade(c, o.top || 1.08), side = shade(c, 0.92), front = c, bot = shade(c, 0.7);
+  quad(g, [x0, y1, z0], [x0, y1, z1], [x1, y1, z1], [x1, y1, z0], top);
+  quad(g, [x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], bot);
+  quad(g, [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1], front);
+  quad(g, [x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0], side);
+  quad(g, [x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1], shade(c, 1.0));
+  quad(g, [x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0], side);
+  return g; }
+/* a bevelled slab: a box with its top edges cut (a laid stone, a plank) */
+function slab(w, h, d, b, hx) { const g = G(), c = col(hx), x = w / 2, z = d / 2, t = shade(c, 1.1), s = shade(c, 0.94), s2 = shade(c, 0.86);
+  const T = [[-x + b, h, -z + b], [x - b, h, -z + b], [x - b, h, z - b], [-x + b, h, z - b]], M = [[-x, h - b, -z], [x, h - b, -z], [x, h - b, z], [-x, h - b, z]], B = [[-x, 0, -z], [x, 0, -z], [x, 0, z], [-x, 0, z]];
+  quad(g, T[0], T[3], T[2], T[1], t);
+  for (let i = 0; i < 4; i++) { const j = (i + 1) % 4, k = i % 2 ? s : s2; quad(g, M[i], T[i], T[j], M[j], shade(c, 1.02)); quad(g, B[i], M[i], M[j], B[j], k); }
+  quad(g, B[0], B[1], B[2], B[3], shade(c, 0.6)); return g; }
+/* a cylinder / cone (r0 at bottom, r1 at top), n sides */
+function cyl(r0, r1, h, n, hx, o) { o = o || {}; const g = G(), c = col(hx), y0 = o.y0 || 0;
+  for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, b = (i + 1) / n * Math.PI * 2, k = 0.86 + 0.2 * (0.5 + 0.5 * Math.cos(a - 0.8));
+    const p0 = [Math.cos(a) * r0, y0, Math.sin(a) * r0], p1 = [Math.cos(b) * r0, y0, Math.sin(b) * r0], q0 = [Math.cos(a) * r1, y0 + h, Math.sin(a) * r1], q1 = [Math.cos(b) * r1, y0 + h, Math.sin(b) * r1];
+    if (r1 > 0.0001) quad(g, p0, q0, q1, p1, shade(c, k)); else tri(g, p0, q0, p1, shade(c, k));
+    if (!o.open) { tri(g, [0, y0, 0], p0, p1, shade(c, 0.6)); if (r1 > 0.0001) tri(g, [0, y0 + h, 0], q1, q0, shade(c, 1.1)); } }
+  return g; }
+/* a low-poly sphere (an icosahedron, subdivided), with a little jitter for rocks and clouds */
+function ico(r, sub, hx, jit, sq, soft) { const t = (1 + Math.sqrt(5)) / 2; let V = [[-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0], [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t], [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1]].map(nrm);
+  let F = [[0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11], [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8], [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9], [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]];
+  for (let s = 0; s < (sub || 0); s++) { const NF = [], mid = {}; const m = (a, b) => { const k = a < b ? a + '_' + b : b + '_' + a; if (mid[k] == null) { mid[k] = V.length; V.push(nrm([(V[a][0] + V[b][0]) / 2, (V[a][1] + V[b][1]) / 2, (V[a][2] + V[b][2]) / 2])); } return mid[k]; };
+    for (const [a, b, c] of F) { const ab = m(a, b), bc = m(b, c), ca = m(c, a); NF.push([a, ab, ca], [b, bc, ab], [c, ca, bc], [ab, bc, ca]); } F = NF; }
+  V = V.map(v => { const k = 1 + (jit || 0) * (rnd() * 2 - 1); return [v[0] * r * k, v[1] * r * k * (sq || 1), v[2] * r * k]; });
+  const g = G(), c = col(hx);
+  for (const [a, b, d] of F) { const n = nrm(cross(sub3(V[b], V[a]), sub3(V[d], V[a]))), k = soft ? 0.97 + 0.08 * Math.max(0, n[0] * 0.4 + n[1] * 0.5 + n[2] * 0.75) : 0.8 + 0.3 * Math.max(0, n[0] * 0.4 + n[1] * 0.8 + n[2] * 0.45); tri(g, V[a], V[b], V[d], shade(c, k)); }
+  return g; }
+function nrm(v) { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; }
+const sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+function recolor(g, f) { const o = { p: g.p.slice(), c: g.c.slice() }; for (let i = 0; i < o.c.length; i += 9) { const y = (o.p[i + 1] + o.p[i + 4] + o.p[i + 7]) / 3, nc = f(y, [o.c[i], o.c[i + 1], o.c[i + 2]]); if (nc) for (let k = 0; k < 3; k++) o.c.splice(i + k * 3, 3, ...nc); } return o; }
+
+/* ---------- the models: { parts: [{ name, g, t:[x,y,z] (pivot), children? }] } ---------- */
+const P = (name, g, t, children) => ({ name, g, t: t || [0, 0, 0], children: children || [] });
+const MODELS = {
+  /* a bridge stone: 1.2 wide, 0.35 thick, 1.0 deep; the top is at y = 0.35 */
+  'game-stone': () => ({ parts: [P('stone', slab(1.2, 0.35, 1.0, 0.06, C.stone))] }),
+  /* a glowing gold stone (a right answer just laid it; the game can fade it to game-stone) */
+  'game-stone-gold': () => ({ parts: [P('stone', slab(1.2, 0.35, 1.0, 0.06, C.gold))] }),
+  /* a wooden plank with two cross boards (a rope bridge piece) */
+  'game-plank': () => ({ parts: [P('plank', merge(slab(1.3, 0.12, 0.34, 0.025, C.wood), move(box(-0.6, -0.08, -0.17, -0.5, 0, 0.17, C.woodDark), 0, 0, 0), move(box(0.5, -0.08, -0.17, 0.6, 0, 0.17, C.woodDark), 0, 0, 0)))] }),
+  /* a pine: a trunk and three tiers */
+  'game-pine': () => ({ parts: [P('pine', merge(cyl(0.12, 0.09, 0.6, 6, C.trunk), cyl(0.85, 0, 1.3, 7, C.pine, { y0: 0.45 }), cyl(0.68, 0, 1.1, 7, C.pineLight, { y0: 1.05 }), cyl(0.48, 0, 0.9, 7, C.pine, { y0: 1.6 })))] }),
+  /* a rock, 1 m across */
+  'game-rock': () => { rs = 19; return { parts: [P('rock', move(ico(0.55, 1, C.rock, 0.18, 0.7), 0, 0.3, 0))] }; },
+  /* a cloud: puffs */
+  'game-cloud': () => { rs = 29; return { parts: [P('cloud', merge(move(ico(0.9, 1, C.cloud, 0.06), 0, 0.8, 0), move(ico(0.7, 1, C.cloud, 0.06), 0.95, 0.6, 0.1), move(ico(0.65, 1, C.cloudShade, 0.06), -0.95, 0.55, -0.05), move(ico(0.55, 1, C.cloud, 0.06), 0.4, 1.3, -0.1)))] }; },
+  /* a mountain peak with snow (8 m wide, 7 m high) */
+  'game-peak': () => { rs = 41; const m = xf(ico(4, 1, C.rock, 0.12, 1), v => [v[0], Math.max(0, v[1] * 1.6 + 1.2), v[2]]);
+    return { parts: [P('peak', recolor(m, (y, c) => y > 5.0 ? col(C.snow) : y < 1.4 ? shade(col(C.meadow), 0.9 + rnd() * 0.15) : null))] }; },
+  /* a floating island (meadow on top, rock below): a place on the trail */
+  'game-island': () => { rs = 53; const top = xf(cyl(2.4, 2.4, 0.4, 9, C.meadow), v => [v[0] * (1 + 0.06 * rnd()), v[1], v[2]]);
+    const under = xf(cyl(2.3, 0.2, 2.2, 9, C.stoneDark), v => [v[0], -v[1], v[2]]); return { parts: [P('island', merge(move(under, 0, 0.0, 0), top))] }; },
+  /* the eagle: body, head, tail and two wings that pivot at the shoulders (wingL, wingR) */
+  'game-eagle': () => { const body = merge(scale(ico(0.28, 1, C.eagle, 0), 0.8, 0.7, 1.4), move(ico(0.16, 1, C.eagleHead, 0), 0, 0.12, 0.42), move(rotX(cyl(0.06, 0, 0.16, 5, C.beak), Math.PI / 2), 0, 0.1, 0.55),
+      move(xf(slab(0.5, 0.04, 0.4, 0.01, C.eagleHead), v => [v[0] * (0.6 + 0.8 * (v[2] + 0.2)), v[1], v[2]]), 0, 0, -0.55));
+    const wing = side => { const g = G(), c = col(C.eagle), tip = shade(c, 0.75), s = side;
+      quad(g, [0, 0, 0.18], [s * 0.7, 0.05, 0.22], [s * 0.7, 0.05, -0.18], [0, 0, -0.2], shade(c, 1.05)); quad(g, [0, -0.01, -0.2], [s * 0.7, 0.04, -0.18], [s * 0.7, 0.04, 0.22], [0, -0.01, 0.18], shade(c, 0.8));
+      quad(g, [s * 0.7, 0.05, 0.22], [s * 1.35, 0.12, 0.08], [s * 1.35, 0.12, -0.2], [s * 0.7, 0.05, -0.18], tip); quad(g, [s * 0.7, 0.04, -0.18], [s * 1.35, 0.11, -0.2], [s * 1.35, 0.11, 0.08], [s * 0.7, 0.04, 0.22], shade(tip, 0.8));
+      return g; };
+    return { parts: [P('eagle', body, [0, 0, 0], [P('wingL', wing(1), [0.12, 0.05, 0]), P('wingR', wing(-1), [-0.12, 0.05, 0])])] }; },
+  /* a stone gate: two thick pillars with gold tops and a stone lintel between them (no overhang, no arch, no cross bars: never a shrine gate) */
+  'game-gate': () => ({ parts: [P('gate', merge(box(-1.7, 0, -0.45, -1.0, 3.3, 0.45, C.stone), box(1.0, 0, -0.45, 1.7, 3.3, 0.45, C.stone), box(-1.0, 2.75, -0.35, 1.0, 3.3, 0.35, C.stoneLight),
+      box(-1.8, -0.01, -0.55, -0.9, 0.4, 0.55, C.stoneDark), box(0.9, -0.01, -0.55, 1.8, 0.4, 0.55, C.stoneDark), box(-1.78, 3.3, -0.53, -0.92, 3.48, 0.53, C.gold), box(0.92, 3.3, -0.53, 1.78, 3.48, 0.53, C.gold)))] }),
+  /* a lantern on a post (lit at the end of a bridge) */
+  'game-lantern': () => ({ parts: [P('lantern', merge(cyl(0.06, 0.05, 1.6, 6, C.woodDark), box(-0.14, 1.6, -0.14, 0.14, 1.95, 0.14, C.lantern, { top: 1.2 }), cyl(0.2, 0, 0.18, 4, C.goldDeep, { y0: 1.95 })))] }),
+  /* a crystal (a found piece, a key) */
+  'game-crystal': () => ({ parts: [P('crystal', merge(cyl(0.18, 0.26, 0.35, 6, C.crystalDeep), cyl(0.26, 0, 0.6, 6, C.crystal, { y0: 0.35 })))] }),
+  /* the boy (him, the player): 1.4 m, a kippah, a white long-sleeved shirt, tzitzis strings, dark trousers. Parts: head, armL, armR, legL, legR */
+  'game-boy': () => person({ h: 1.0, shirt: C.shirt, pants: C.pants, kippah: true }),
+  /* the guide (a rebbe): 1.8 m, a black hat, a beard, a dark suit, white shirt */
+  'game-guide': () => person({ h: 1.28, shirt: C.suit, pants: C.suit, hat: true, beard: true, collar: true })
+};
+function person(o) { const s = o.h;   /* s scales a 1.4 m boy */
+  const torso = merge(box(-0.2, 0, -0.12, 0.2, 0.46, 0.12, o.shirt), o.collar ? box(-0.07, 0.36, 0.115, 0.07, 0.47, 0.125, C.shirt) : G(),
+    /* tzitzis: four white strings at the hips */
+    ...(o.kippah ? [box(-0.222, -0.2, 0.03, -0.2, 0.02, 0.05, C.tzitzis), box(-0.222, -0.17, -0.02, -0.2, 0.02, 0.0, C.tzitzis), box(0.2, -0.2, 0.03, 0.222, 0.02, 0.05, C.tzitzis), box(0.2, -0.17, -0.02, 0.222, 0.02, 0.0, C.tzitzis)] : []),
+    box(-0.205, -0.02, -0.125, 0.205, 0.06, 0.125, o.pants));
+  const head = merge(move(ico(0.15, 2, C.skin, 0, 1.08, true), 0, 0.15, 0), box(-0.04, -0.02, -0.04, 0.04, 0.04, 0.04, C.skin),
+    /* hair: a cap over the top and back of the head, leaving the forehead and face clear */
+    !o.hat ? move(scale(ico(0.158, 1, C.hair, 0), 1.0, 0.62, 0.98), 0, 0.235, -0.035) : move(scale(ico(0.156, 1, C.hair, 0), 1, 0.7, 1), 0, 0.2, -0.05),
+    o.kippah ? move(cyl(0.095, 0.07, 0.04, 10, C.kippah), 0, 0.305, -0.04) : G(),
+    o.hat ? merge(move(cyl(0.24, 0.22, 0.022, 14, C.hat), 0, 0.26, 0), move(cyl(0.15, 0.118, 0.095, 14, C.hat), 0, 0.278, 0), move(cyl(0.152, 0.146, 0.026, 14, C.band, { open: true }), 0, 0.282, 0)) : G(),
+    o.beard ? merge(move(scale(ico(0.12, 1, C.beard, 0), 1.05, 1.0, 0.75), 0, 0.02, 0.07), move(scale(ico(0.09, 1, C.beard, 0), 1, 1.2, 0.7), 0, -0.07, 0.08)) : G(),
+    /* eyes, eyebrows and a smile line, just in front of the face */
+    box(-0.06, 0.165, 0.138, -0.03, 0.2, 0.152, C.shoe), box(0.03, 0.165, 0.138, 0.06, 0.2, 0.152, C.shoe),
+    box(-0.068, 0.215, 0.132, -0.022, 0.228, 0.148, C.hair), box(0.022, 0.215, 0.132, 0.068, 0.228, 0.148, C.hair),
+    o.beard ? G() : box(-0.03, 0.09, 0.142, 0.03, 0.098, 0.15, C.skinDeep));
+  const arm = () => merge(box(-0.055, -0.42, -0.055, 0.055, 0, 0.055, o.shirt), box(-0.045, -0.5, -0.045, 0.045, -0.42, 0.045, C.skin));
+  const leg = () => merge(box(-0.075, -0.52, -0.07, 0.075, 0, 0.07, o.pants), box(-0.08, -0.6, -0.08, 0.08, -0.52, 0.12, C.shoe));
+  const sc = g => scale(g, s);
+  return { parts: [P('body', sc(torso), [0, 0.6 * s, 0], [P('head', sc(head), [0, 0.47 * s, 0]), P('armL', sc(arm()), [0.255 * s, 0.44 * s, 0]), P('armR', sc(arm()), [-0.255 * s, 0.44 * s, 0]),
+    P('legL', sc(leg()), [0.09 * s, 0, 0]), P('legR', sc(leg()), [-0.09 * s, 0, 0])])] }; }
+
+/* ---------- GLB writer (glTF 2.0, one material with vertex colours, flat normals) ---------- */
+function glb(model) {
+  const nodes = [], meshes = [], accessors = [], views = [], chunks = []; let off = 0;
+  const pushBuf = (arr, target) => { const b = Buffer.from(arr.buffer, arr.byteOffset, arr.byteLength); const pad = (4 - (b.length % 4)) % 4; views.push({ buffer: 0, byteOffset: off, byteLength: b.length, target });
+    chunks.push(b, Buffer.alloc(pad)); off += b.length + pad; return views.length - 1; };
+  function addPart(part) {
+    const g = part.g, n = g.p.length / 3, pos = new Float32Array(g.p), nor = new Float32Array(g.p.length), colr = new Float32Array(n * 4);
+    const mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity];
+    for (let i = 0; i < n; i++) { for (let k = 0; k < 3; k++) { mn[k] = Math.min(mn[k], pos[i * 3 + k]); mx[k] = Math.max(mx[k], pos[i * 3 + k]); } colr.set([g.c[i * 3], g.c[i * 3 + 1], g.c[i * 3 + 2], 1], i * 4); }
+    for (let i = 0; i < n; i += 3) { const a = [pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]], b = [pos[i * 3 + 3], pos[i * 3 + 4], pos[i * 3 + 5]], c = [pos[i * 3 + 6], pos[i * 3 + 7], pos[i * 3 + 8]];
+      const nv = nrm(cross(sub3(b, a), sub3(c, a))); for (let k = 0; k < 3; k++) nor.set(nv, (i + k) * 3); }
+    let mesh;
+    if (n) { const pv = pushBuf(pos, 34962), nv = pushBuf(nor, 34962), cv = pushBuf(colr, 34962);
+      accessors.push({ bufferView: pv, componentType: 5126, count: n, type: 'VEC3', min: mn, max: mx }, { bufferView: nv, componentType: 5126, count: n, type: 'VEC3' }, { bufferView: cv, componentType: 5126, count: n, type: 'VEC4' });
+      const a = accessors.length; meshes.push({ name: part.name, primitives: [{ attributes: { POSITION: a - 3, NORMAL: a - 2, COLOR_0: a - 1 }, material: 0 }] }); mesh = meshes.length - 1; }
+    const node = { name: part.name, translation: part.t }; if (mesh != null) node.mesh = mesh; nodes.push(node); const idx = nodes.length - 1;
+    if (part.children.length) node.children = part.children.map(addPart);
+    return idx; }
+  const roots = model.parts.map(addPart);
+  const json = { asset: { version: '2.0', generator: 'Tashbar tools/game-art/models.js' }, scene: 0, scenes: [{ nodes: roots }], nodes, meshes, accessors, bufferViews: views,
+    materials: [{ name: 'kingdom', pbrMetallicRoughness: { baseColorFactor: [1, 1, 1, 1], metallicFactor: 0, roughnessFactor: 0.85 } }], buffers: [{ byteLength: off }] };
+  let js = Buffer.from(JSON.stringify(json)); js = Buffer.concat([js, Buffer.alloc((4 - js.length % 4) % 4, 0x20)]);
+  const bin = Buffer.concat(chunks), total = 12 + 8 + js.length + 8 + bin.length, h = Buffer.alloc(12);
+  h.writeUInt32LE(0x46546C67, 0); h.writeUInt32LE(2, 4); h.writeUInt32LE(total, 8);
+  const jh = Buffer.alloc(8); jh.writeUInt32LE(js.length, 0); jh.writeUInt32LE(0x4E4F534A, 4); const bh = Buffer.alloc(8); bh.writeUInt32LE(bin.length, 0); bh.writeUInt32LE(0x004E4942, 4);
+  return Buffer.concat([h, jh, js, bh, bin]); }
+
+if (require.main === module) {
+  const only = process.argv.slice(2), dir = path.join(__dirname, '..', '..', 'art', 'models'); fs.mkdirSync(dir, { recursive: true });
+  for (const [id, make] of Object.entries(MODELS)) { if (only.length && only.indexOf(id) < 0) continue; const b = glb(make()); fs.writeFileSync(path.join(dir, id + '.glb'), b); console.log(id, (b.length / 1024).toFixed(1) + ' KB'); }
+}
+module.exports = { MODELS, glb };
