@@ -31,11 +31,11 @@ function srvMast(){ const m=M(); if(!m) return {}; if(MC.has(m)) return MC.get(m
 function mast(id){ const s=st(), x=s&&s.skills&&s.skills[id]; return !!(x&&x.m)||!!srvMast()[id]; }
 function known(id){ const m=M(); return !!(m&&m.lc&&m.lc.known&&m.lc.known.indexOf(id)>=0)&&!mast(id); }
 function done(id){ return mast(id)||known(id); }
-function lcOf(w){ return w&&!w.isK&&w.now&&typeof window.tlLevelCheckFor==='function'?window.tlLevelCheckFor(w.now):null; }
+function lcOf(w){ return w&&!w.isK&&w.now&&!/^GAME\./.test(String(w.now))&&typeof window.tlLevelCheckFor==='function'?window.tlLevelCheckFor(w.now):null; }
 /* HoS 2026-12-01 ("take out all pathfinder tests and pre lesson checks for now"): the level check no longer comes first (PathfinderCard.html
    PF_LC_BEFORE, default 'off'). Start opens his lesson; the "Level check" stop and a quiet "Level check" button open it BY CHOICE. */
 const lcFirst=()=>window.PF_LC_BEFORE!=='off';
-function lcByChoice(id){ stopSay(); return typeof window.tlLevelCheckByChoice==='function'?window.tlLevelCheckByChoice(id,K.openLesson):K.openLesson(id); }
+function lcByChoice(id){ stopSay(); return typeof window.tlLevelCheckByChoice==='function'&&!/^GAME\./.test(String(id))?window.tlLevelCheckByChoice(id,K.openLesson):K.openLesson(id); }
 const GNAME={};   /* GAMES ARE CURRICULUM (DailyPlan.js item.game): 'GAME.<id>' -> the game's name, for the line that IS the game */
 function nm(id){ if(GNAME[id]) return [GNAME[id],'']; const m=M(), n=m&&m.names&&m.names[id]; if(n) return n; try{ if(typeof BANK_ALL!=='undefined'&&BANK_ALL[id]&&BANK_ALL[id].name) return [BANK_ALL[id].name,'']; }catch(e){} return [String(id),'']; }
 const realLevel=n=>!!(n[1]&&/ Level \d+$/.test(n[1]));

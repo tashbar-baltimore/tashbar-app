@@ -114,9 +114,16 @@ function server() {
         return call('gcSave', g6.token, 'TEST-DP06', 'sky', { id: st && st.id, mode: 'play', lv: 'A1', answers: a }); };
       const s1 = play(5); chk(s1 && s1.ok, 'a short game try saves (got ' + JSON.stringify(s1).slice(0, 120) + ')');
       chk(call('tdlToday', g6.token).items.find(x => x.k === 'MATH').c === 0, 'a short try (5 answers) does not cover his Math line');
+      const wrong = (() => { const st = call('gcStart', g6.token, 'TEST-DP06', 'sky'); tick(600000); const a = []; for (let i = 0; i < 14; i++) a.push({ lv: 'A1', d: A1[i % A1.length], g: '999', ms: 1500 });
+        return call('gcSave', g6.token, 'TEST-DP06', 'sky', { id: st && st.id, mode: 'play', lv: 'A1', answers: a }); })();
+      chk(wrong && wrong.ok && call('tdlToday', g6.token).items.find(x => x.k === 'MATH').c === 0, 'tapping 14 wrong answers does not cover his Math line (a full round needs 80%+ right)');
       const s2 = play(20); chk(s2 && s2.ok, 'a full game round saves (got ' + JSON.stringify(s2).slice(0, 120) + ')');
       const G2 = call('tdlToday', g6.token), m2 = G2.items.find(x => x.k === 'MATH');
       chk(m2.c === 1 && m2.ids[0] === 'GAME.sky' && G2.done === 1, 'one full round of The Sky Bridges covers his Math line (got ' + JSON.stringify(m2) + ')');
+      vm.runInContext("put_('Settings', { id: 'tdl:boy:TEST-DP06', value: { MATH: 2 } }, 'test')", rt.ctx);
+      chk(call('tdlToday', g6.token).items.find(x => x.k === 'MATH').c === 1, 'with 2 Math things, one round covers one');
+      play(20); const m3 = call('tdlToday', g6.token).items.find(x => x.k === 'MATH');
+      chk(m3.n === 2 && m3.c === 2, 'with 2 Math things, two full rounds cover both (got ' + JSON.stringify(m3) + ')');
     } }
   /* 8. a K-1 boy keeps his games-only day */
   const d = sign('7414'); chk(d && call('tdlToday', d.token) === null, 'a K-1 boy gets no list yet (his games-only home stays)');

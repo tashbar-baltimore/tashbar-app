@@ -13,7 +13,7 @@
    - GAMES ARE CURRICULUM, NOT A TREAT (school 2026-12-02: "this should be the learning. This should be the independent study ... this
      games should be curriculum ... I don't know why we're making it like a treat"; chosen: "Game is his Math"): when his next step in a
      subject is a skill a live game teaches (a key of the game's masters, src/GameCore.js), that line IS the game: the line names it
-     (item.game) and ONE FULL ROUND of it today (GC.MIN_Q answers or more, src/GameCore.js day.f) covers the line, like a mastered lesson.
+     (item.game) and ONE FULL ROUND of it today (GC.MIN_Q answers or more, 80%+ right, src/GameCore.js day.f) covers one thing on the line, like a mastered lesson.
      Still the same number of things a day; the game is the work, not an extra. Fixed for the day with the rest of his list (tdlAvail_). */
 var TDL_LIVE = 'on';
 var TDL = {
@@ -87,9 +87,9 @@ function tdlGameFor_(sid, lessonId, day) {
   }
   return null;
 }
-/* one full round of that game today (GC.MIN_Q answers or more, src/GameCore.js day.f) */
-function tdlGameRound_(sid, game, day) {
-  try { var st = gcState_(sid, String(game)), d = (st.days || {})[day] || {}; return (d.f || 0) >= 1; } catch (e) { return false; }
+/* how many full rounds of that game he played today (12+ answers, 80%+ right, src/GameCore.js day.f): each covers one thing on the line */
+function tdlGameRounds_(sid, game, day) {
+  try { var st = gcState_(sid, String(game)), d = (st.days || {})[day] || {}; return Math.max(0, Math.min(TDL.MAX_EACH, Number(d.f) || 0)); } catch (e) { return 0; }
 }
 /* what he really covered today: the server's paid mastery rows and today's level check passes */
 function tdlCovered_(sid, day, lv, games) {
@@ -104,7 +104,7 @@ function tdlCovered_(sid, day, lv, games) {
       ['MATH', 'READ'].forEach(function (k) { var L = lv && lv[k], x = L ? (P[k] || {})[String(L)] : null;
         if (x && x.at && !x.old && x.of > 0 && x.right / x.of >= TDL.LC_PASS && moneyDay_(new Date(x.at).toISOString()) === day) add(k, 'LEVELCHECK.' + k + '.L' + L); }); }
   } catch (e) {}
-  if (games) Object.keys(games).forEach(function (k) { var g = games[k]; if (g && tdlGameRound_(sid, g.id, day)) add(k, 'GAME.' + g.id); });
+  if (games) Object.keys(games).forEach(function (k) { var g = games[k]; if (!g) return; for (var r = tdlGameRounds_(sid, g.id, day); r > 0; r--) add(k, 'GAME.' + g.id); });
   return cov;
 }
 function tdlStatus_(sid) {
