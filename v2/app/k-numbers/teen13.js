@@ -95,7 +95,7 @@ export function mount(host, opt) {
   }
   function fit() {
     Wd = host.clientWidth || innerWidth; Hh = host.clientHeight || innerHeight; renderer.setSize(Wd, Hh, false); narrow = Wd < Hh * 0.95 || Wd < 700; layout();
-    DIR.set(0, narrow ? 0.72 : 0.55, narrow ? 0.7 : 0.84).normalize(); center.z = narrow ? 0.1 : 0.2;
+    DIR.set(0, narrow ? 0.72 : 0.66, narrow ? 0.7 : 0.75).normalize(); center.z = narrow ? 0.1 : 0.2;
     const span = narrow ? 4.6 : 9.6, needH = narrow ? 5.4 : 4.2;
     const [b0, b1] = band(), bc = (b0 + b1) / 2, bh = Math.max(120, b1 - b0), fullH = Hh + 2 * Math.abs(Hh / 2 - bc), tn = Math.tan(THREE.MathUtils.degToRad(V / 2));
     dist = Math.max(span * fullH / (2 * Wd * tn), needH * fullH / (2 * tn * bh));

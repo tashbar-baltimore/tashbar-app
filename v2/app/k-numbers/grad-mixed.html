@@ -17,7 +17,7 @@
   <div class="grad">Graduate!</div>
   <div class="who" id="certname"></div>
   <div class="small">Counts to one hundred. Mazel tov!</div>
-  <div id="namebox"><label for="name">For a grown-up: type his first name</label><div class="row"><input id="name" maxlength="24" autocomplete="off"><button id="namesave" class="btn3d b-sun">Save</button></div><div class="note">It stays on this device only.</div></div>
+  <div id="namebox"><label for="name">For a grown-up: type his first name</label><div class="row"><input id="name" maxlength="24" autocomplete="off"><button id="namesave" class="btn3d b-sun">Save</button></div><div class="note">It stays on this device only.</div></div><button id="namechange" hidden>For a grown-up: change the name</button>
 </div></div>
 <div id="game" class="locked"><div class="stage s6" id="stage">
   <div class="ui" id="panel">
@@ -31,7 +31,7 @@
 <script src="kit.js"></script><script src="frame.js"></script><script src="unit5.js"></script>
 <script type="module">
 import { start } from './grad.js';
-const POOL = [{ kind: 'count', n: 9 }, { kind: 'teen', n: 18 }, { kind: 'add', a: 6, b: 2 }, { kind: 'part', w: 10, a: 4 }, { kind: 'after', n: 59 },
+const POOL = [{ kind: 'flash', n: 4 }, { kind: 'five', b: 3 }, { kind: 'count', n: 9 }, { kind: 'teen', n: 18 }, { kind: 'add', a: 6, b: 2 }, { kind: 'part', w: 10, a: 4 }, { kind: 'after', n: 59 },
   { kind: 'more', a: 3, b: 8 }, { kind: 'sub', a: 7, b: 2 }, { kind: 'find', n: 5 }, { kind: 'onemore', n: 9 }];
 start({
   id: 'u15-mixed', title: 'Graduation',
@@ -43,8 +43,9 @@ start({
     await F.handTo(H.el, .3, .6); for (let k = 1; k <= 4; k++) { await F.handTap(); H.set(k); NK.sound.pop(); }
     await F.handTo(document.getElementById('check')); await F.handTap(); F.handHide(); await F.say('Four!'); H.set(0);
   },
-  plan: FR.shuffle(POOL).slice(0, 6).concat([{ kind: 'cert' }]),
-  endSay: s => s >= 2 ? 'Mazel tov, graduate!' : "Good work! Let's play once more."
+  plan: FR.shuffle(POOL).slice(0, 6).concat([{ kind: 'cert' }]), fresh: () => FR.shuffle(POOL).slice(0, 6).concat([{ kind: 'cert' }]),
+  stars: S => NK.starsFor(S.first - 1, 6), practice: 'grad-parade1.html',   /* the certificate round is not a question: stars come from the six */
+  endSay: () => 'Mazel tov, graduate! Play again any time.'
 });
 </script>
 </body>

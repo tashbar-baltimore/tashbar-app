@@ -12,3 +12,7 @@
 #namebox input{ font:800 22px system-ui, sans-serif; padding:10px 12px; border-radius:14px; border:3px solid #E7DCC4; width:min(60vw,260px); } #namebox button{ min-height:64px; min-width:96px; border-radius:16px; font:900 20px system-ui, sans-serif; color:#2B2350; }
 #namebox .note{ font-size:14px; color:#8A7A6A; margin-top:4px; }
 @media (max-width:760px), (max-aspect-ratio:4/5){ .ui{ flex-wrap:wrap; width:min(100%,370px); } .fact{ width:100%; justify-content:center; } #cards .numcard{ min-width:84px; } #cert{ padding:84px 12px 120px; } #cert .paper{ padding:16px; } #cert .grad{ font-size:46px; } #cert .who{ font-size:38px; } }
+/* "which has more": each card wears its tin's color (left pink, right blue) */
+#cards .numcard.tin-pink{ border:5px solid #FF7FAE; background:#FFF0F5; } #cards .numcard.tin-blue{ border:5px solid #4FA8FF; background:#EEF6FF; }
+#namechange{ margin-top:8px; background:none; border:0; color:#8A7A5A; font-size:15px; text-decoration:underline; cursor:pointer; padding:6px; }
+#namechange[hidden]{ display:none; }
