@@ -1,0 +1,76 @@
+<script>
+/* PortalBoy.html: the rest of a boy's page in the staff portal (ONE DOOR, HoS approval 2026-12-01, docs/ONE-DOOR.md).
+   The classic staff screen's boy card had these; the portal's "Find a boy" page (#1132) did not yet, so they could only be reached
+   through the "Classic staff screen" button (docs/one-door/STAFF-FEATURES.md rows 27, 58, 64, 65, 69, 71, 73, 74, 81, 85; row 89 is now Report cards).
+   Every one opens here, on his page, and nowhere else:
+   - His map: each subject and each Kodesh track, his level, his goal now, steps done in his unit (sgBoy cells, sgKodeshMap).
+   - Picked lessons: what was picked for him and whether he did it; Un-pick (sgDesk, sgPick undo).
+   - His work: his written work and his Pathfinder report (their own pages).
+   - (The printable report for his parents and for a new school lives in Teachers › Track progress › Report cards: src/PortalReportCard.html.)
+   - Parents: link a parent who is already in the school, or remove one from him (slLinkParent, slUnlinkParent).
+   - Notes: delete a note (tap twice) (sgNoteDelete). Sign-in code: type a code of your own (sgSetCode).
+   - Head of School: his money and the points fixes, with Undo (sgMoney, sgUndoFix; rows 75, 77).
+   Nothing here pays money. No double slash in this file. */
+(function wait(){
+if(!window.TL_PORTAL||!TL_PORTAL.boy) return setTimeout(wait,60);
+var K=TL_PORTAL.kit, esc=K.esc, call=K.call, tok=K.tok, me=K.me, toast=K.toast, render=K.render, card=K.card, P=K.P;
+var X={sid:null,km:null,desk:null,wk:null,rep:null,del:null,money:null};
+var TRK=[['KRI','Kriyah'],['CHU','Chumash'],['RAS','Rashi'],['MSH','Mishnayos'],['GEM','Gemara']];
+function lname(id){ var L=(P.pc||[]).filter(function(x){ return x[0]===id; })[0]; return L?L[1]:((X.km&&X.km.names&&X.km.names[id])||id); }
+function load(sid){ X.sid=sid; X.desk=null; X.rep=null; X.del=null; X.money=null; var t=tok();
+ if(me().head) call('sgMoney',t,sid).then(function(r){ X.money=r||{}; if(P.view==='boy') render(); }).catch(function(){ X.money={err:1}; });
+ if(!X.km) call('sgKodeshMap',t).then(function(r){ X.km=r||{boys:{}}; if(P.view==='boy') render(); }).catch(function(){ X.km={boys:{}}; });
+ call('sgDesk',t).then(function(r){ X.desk=r||{picks:[]}; if(P.view==='boy') render(); }).catch(function(){ X.desk={picks:[]}; });
+ K.pickCat&&K.pickCat().then(function(){ if(P.view==='boy') render(); }); }
+/* ---- his map ---- */
+function cellLine(name,c){ if(!c||!c.level) return '';
+ var sk=c.skills||[], done=sk.filter(function(x){ return x[2]; }).length;
+ return '<div class="p-li"><b>'+esc(name)+' · Level '+esc(c.level)+'</b><small>'+(c.now?'Goal now: '+esc(lname(c.now)):c.status==='green'?'This level is done ✅':'No goal yet')+(sk.length?' · '+done+' of '+sk.length+' steps in his unit':'')+'</small></div>'; }
+function mapCard(b){ var cells=(b.row&&b.row.cells)||{}, subs=(me().subjects||[]).filter(function(x){ return x[0]!=='HEB'; });
+ var kc=(X.km&&X.km.boys&&X.km.boys[b.sid])||{};
+ var rows=subs.map(function(x){ return cellLine(x[1],cells[x[0]]); }).join('')+TRK.map(function(t){ return cellLine(t[1],kc[t[0]]); }).join('');
+ return card('His map',rows?'<div class="p-list">'+rows+'</div>':'<p class="p-small2">'+(X.km?'No levels yet. Set his levels below.':'Loading…')+'</p>'); }
+/* ---- picks ---- */
+function picksCard(b){ if(!X.desk) return card('Picked lessons','<p class="p-small2">Loading…</p>');
+ var L=(X.desk.picks||[]).filter(function(p){ return p.sid===b.sid; });
+ return card('Picked lessons',L.length?'<div class="p-list">'+L.map(function(p){ return '<div class="p-li"><b>'+esc(lname(p.id))+'</b><small>'+(p.done?'Done ✅':'Not done yet')+(p.by?' · picked by '+esc(p.by):'')+'</small>'+(p.done?'':'<div class="p-acts"><button class="p-btn p-light" data-pb="unpick" data-id="'+esc(p.id)+'">Un-pick</button></div>')+'</div>'; }).join('')+'</div>'
+  :'<p class="p-small2">Nothing picked for him. Pin a lesson below.</p>'); }
+/* ---- his written work and Pathfinder report (their own pages) ---- */
+function appUrl(){ var d=me(); return d.appUrl||''; }
+function workCard(b){ var u=appUrl(); return card('His work',u?'<div class="p-acts"><button class="p-btn p-light" data-pb="written">His written work</button><button class="p-btn p-light" data-pb="pf">His Pathfinder report</button></div>':'<p class="p-small2">Opening…</p>'); }
+/* ---- parents: link and remove ---- */
+function parentsCard(b){ var i=b.info||{}, can=i.can&&i.can.parents, L=i.parents||[], O=i.otherParents||[];
+ return card('Parents',(L.length?L.map(function(p){ return '<div class="p-li"><b>'+esc(p.title||p.name)+'</b><small>'+esc([p.phone,p.email].filter(Boolean).join(' · '))+'</small>'+(can?'<div class="p-acts"><button class="p-btn p-light" data-pb="unlink" data-id="'+esc(p.id)+'">Remove from him</button></div>':'')+'</div>'; }).join(''):'<p class="p-small2">No parent linked yet.</p>')
+  +(can&&O.length?'<label class="p-f" style="margin-top:10px"><span>Link a parent who is already in the school</span><select class="p-in" id="tpLinkP"><option value="">Pick a parent…</option>'+O.map(function(p){ return '<option value="'+esc(p.id)+'">'+esc(p.name)+(p.kids?' ('+p.kids+' child'+(p.kids===1?'':'ren')+')':'')+'</option>'; }).join('')+'</select></label><div class="p-acts"><button class="p-btn" data-pb="link">Link</button></div>':'')); }
+/* ---- his money and the fixes (Head of School only; the server sets every amount and only shows it) ---- */
+function usd(c){ c=Number(c)||0; return (c<0?'−':'')+'$'+(Math.abs(c)/100).toFixed(2); }
+function moneyRows(){ var M=X.money; if(!M) return '<p class="p-small2">Loading his money…</p>'; if(M.err) return '';
+ var F=(M.fixes||[]).slice().reverse().slice(0,10);
+ return '<p style="margin-top:10px"><b>His money: '+usd(M.balanceCents)+'</b></p>'+(F.length?'<div class="p-list">'+F.map(function(f){ return '<div class="p-li"><small>'+esc(new Date(f.at).toLocaleDateString())+' · '+esc(f.by)+'</small><span>'+usd(f.cents)+' · '+esc(f.reason)+(f.undoOf?' (undo)':'')+(f.undone?' · undone':'')+'</span>'+(!f.undoOf&&!f.undone?'<div class="p-acts"><button class="p-btn p-light" data-pb="undofix" data-id="'+esc(f.txn)+'">Undo this fix</button></div>':'')+'</div>'; }).join('')+'</div>':''); }
+/* ---- notes: delete (tap twice) ---- */
+function delRow(b){ var N=((b.notes&&b.notes.notes)||[]).slice(0,12); if(!N.length) return '';
+ return '<details class="p-del"><summary>Delete a note</summary><div class="p-list">'+N.map(function(n){ return '<div class="p-li"><small>'+esc(new Date(n.at).toLocaleDateString())+' · '+esc(n.by)+'</small><span>'+esc(String(n.text||'').slice(0,90))+'</span><div class="p-acts"><button class="p-btn '+(X.del===n.id?'p-red':'p-light')+'" data-pb="del" data-id="'+esc(n.id)+'">'+(X.del===n.id?'Tap again to delete':'Delete')+'</button></div></div>'; }).join('')+'</div></details>'; }
+/* ---- a code of your own ---- */
+function codeRow(){ return '<div class="p-row2" style="grid-template-columns:1fr auto;margin-top:10px"><label class="p-f"><span>Or type a code of your own (4 digits)</span><input class="p-in" id="tpOwnCode" inputmode="numeric" maxlength="4" placeholder="1234"></label><button class="p-btn p-light" data-pb="owncode" style="align-self:end">Save code</button></div>'; }
+var CSS='#tp .p-del summary{cursor:pointer;font-weight:700;color:var(--mut);margin-top:10px}';
+(function(){ var st=document.createElement('style'); st.textContent=CSS; document.head.appendChild(st); })();
+TL_PORTAL.boy({
+ load:load,
+ cards:function(b,C){ if(!b.info) return null; var o={map:mapCard(b),picks:picksCard(b),work:workCard(b),parents:parentsCard(b)};
+  if(C.notes) o.notes=C.notes.replace(/<\/section>$/,delRow(b)+'</section>');
+  if(C.code) o.code=C.code.replace(/<\/section>$/,codeRow()+'</section>');
+  if(C.fix) o.fix=C.fix.replace(/<\/section>$/,moneyRows()+'</section>');
+  return o; },
+ click:function(btn,d){ if(!d.pb) return false; var b=P.boy, t=tok(), a=d.pb;
+  if(a==='unpick'){ btn.disabled=true; call('sgPick',t,[b.sid],d.id,'',true).then(function(){ toast('Un-picked.'); load(b.sid); }).catch(function(e){ toast(String(e)); btn.disabled=false; }); return true; }
+  if(a==='written'){ window.open(appUrl()+'?ms=1&staff=1&old=1','_blank'); return true; }
+  if(a==='pf'){ window.open(appUrl()+'?pf=1&report='+encodeURIComponent(b.sid),'_blank'); return true; }
+  if(a==='unlink'){ btn.disabled=true; call('slUnlinkParent',t,b.sid,d.id).then(function(){ toast('Removed from him.'); K.openBoy(b.sid); }).catch(function(e){ toast(String(e)); btn.disabled=false; }); return true; }
+  if(a==='link'){ var pid=(document.getElementById('tpLinkP')||{}).value; if(!pid){ toast('Pick a parent first.'); return true; } btn.disabled=true; call('slLinkParent',t,b.sid,pid).then(function(){ toast('Linked.'); K.openBoy(b.sid); }).catch(function(e){ toast(String(e)); btn.disabled=false; }); return true; }
+  if(a==='del'){ if(X.del!==d.id){ X.del=d.id; render(); return true; } btn.disabled=true; call('sgNoteDelete',t,d.id).then(function(){ X.del=null; toast('Deleted.'); K.openBoy(b.sid); }).catch(function(e){ toast(String(e)); btn.disabled=false; }); return true; }
+  if(a==='undofix'){ btn.disabled=true; call('sgUndoFix',t,b.sid,d.id).then(function(){ toast('Fix undone.'); load(b.sid); }).catch(function(e){ toast(String(e)); btn.disabled=false; }); return true; }
+  if(a==='owncode'){ var c=String((document.getElementById('tpOwnCode')||{}).value||'').trim(); if(!/^\d{4}$/.test(c)){ toast('A code is 4 digits.'); return true; } btn.disabled=true; call('sgSetCode',t,b.sid,c).then(function(){ b.code=c; toast('New code saved.'); render(); }).catch(function(e){ toast(String(e)); btn.disabled=false; }); return true; }
+  return false; }
+});
+})();
+</script>

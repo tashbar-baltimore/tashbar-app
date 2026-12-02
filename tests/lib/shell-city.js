@@ -60,7 +60,7 @@ module.exports.page = async function (pg, map) {
       SRV.token = SRV.token || 't'; SRV.pendingEv = SRV.pendingEv || [];
       /* K-1: nothing */
       boy('MADEUP-SC1', 1, 3, true); await go('arena'); await go('games'); await go('workshop');
-      o.k1 = !pageOf('arena') && !pageOf('games') && !pageOf('workshop') && !K.places('c').some(d => ['arena', 'games', 'workshop'].indexOf(d.id) >= 0);
+      o.k1 = !pageOf('arena') && !pageOf('games') && !pageOf('workshop') && !['arena', 'games', 'workshop'].some(id => K.shown(id));
       /* grade 5, work not done: locked, and the server is not asked */
       boy('MADEUP-SC5', 5, 3, false);
       const t = document.createElement('div'); t.innerHTML = K.tile('arena') + K.tile('games') + K.tile('workshop'); const tl = [...t.children];
@@ -148,8 +148,16 @@ module.exports.page = async function (pg, map) {
       if (window.TLREVIEW) { let mixed = 0; TLREVIEW.due = () => [READ[0]]; TLREVIEW.startMix = () => { mixed++; }; await go('games'); click('games', '.tlk-tile[data-cy="mix"]'); await sleep(30); o.mix = mixed === 1 && !pageOf('games'); }
       if (typeof window.tlKinderKriyah === 'function') { await go('games'); click('games', '[data-cy="kq"]'); await sleep(60); const kq = document.getElementById('kkov'); o.kq = !!kq && !pageOf('games'); if (kq) kq.remove();
         await go('games'); click('games', '[data-cy="kqk"]'); await sleep(60); const kq2 = document.getElementById('kkov'); o.kqk = !!kq2 && /"kodesh":true/.test(kq2.querySelector('iframe').srcdoc || ''); if (kq2) kq2.remove(); }
+      /* Torah Games (TorahGames.org): a list of games; each opens in a sealed frame that cannot leave for another site; Close and Escape shut it */
+      { await go('games'); o.tgTile = !!pageOf('games').querySelector('.tlk-tile[data-cy="tg"]'); click('games', '[data-cy="tg"]'); await sleep(40); screen('games', 'torah games', true);
+        const tp = pageOf('games'), tl = [...tp.querySelectorAll('.tlk-tile[data-cy="tgplay"]')]; o.tgList = tl.length >= 20 && !/Alef Beis|Gematria/.test(tp.textContent);
+        tl[1].click(); await sleep(40); const ov = document.getElementById('tgov'), fr = ov && ov.querySelector('iframe'), sb = fr ? String(fr.getAttribute('sandbox')) : '';
+        o.tgFrame = !!fr && /^https:\/\/torahgames\.org\/wp-content\/games\//.test(fr.src) && /allow-scripts/.test(sb) && !/top-navigation|allow-popups|allow-forms|allow-modals/.test(sb) && !!ov.querySelector('.tlk-x[data-tg="x"]') && !!pageOf('games');
+        ov && ov.querySelector('[data-tg="x"]').click(); await sleep(20); o.tgClose = !document.getElementById('tgov') && !!pageOf('games');
+        tl[0].click(); await sleep(20); document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await sleep(20); o.tgEsc = !document.getElementById('tgov') && !!pageOf('games');
+        tl[0].click(); await sleep(20); K.closeAll(); await sleep(20); o.tgShut = !document.getElementById('tgov'); }
       /* the Workshop and its two doors */
-      const ws = async (id, g, m) => { boy(id, g, m, true); K.closeAll(); const shown = K.places('c').some(d => d.id === 'workshop'); K.go('workshop'); await sleep(60); const p = pageOf('workshop');
+      const ws = async (id, g, m) => { boy(id, g, m, true); K.closeAll(); const shown = K.shown('workshop'); K.go('workshop'); await sleep(60); const p = pageOf('workshop');
         const r = { shown, bb: !!(p && p.querySelector('.tlk-tile[data-cy="bb"][data-shdoor="blockbuilders"]')), cl: !!(p && p.querySelector('.tlk-tile[data-cy="clab"][data-shdoor="chumashlab"]')) }; if (p) screen('workshop', 'workshop', false); return r; };
       o.w5m3 = await ws('MADEUP-W1', 5, 3); o.w5m6 = await ws('MADEUP-W2', 5, 6); o.wTest = await ws('TEST-W3', 2, 6); o.w2m6 = await ws('MADEUP-W4', 2, 6);
       await ws('MADEUP-W1', 5, 3); click('workshop', '[data-cy="bb"]'); await sleep(80); o.bbOpen = !!window.BBX && BBX.open === true && !pageOf('workshop'); try { BBX.close(); } catch (e) {}
@@ -160,7 +168,7 @@ module.exports.page = async function (pg, map) {
     try { if (keep.av == null) localStorage.removeItem('arAv'); else localStorage.setItem('arAv', keep.av); } catch (e) {}
     if (D0) Object.defineProperty(window.google.script, 'run', D0); else window.google.script.run = G;
     if (keep.ev) SRV.pendingEv = keep.ev; window.TL_MAP = keep.map; A.st = keep.st; A.view = keep.view || 'hub'; A.play = null; A.overlay = keep.ov; SRV.token = keep.tok; render();
-    await sleep(2800); document.querySelectorAll('.shk-fly,#kkov,#bbx,#clab').forEach(x => x.remove());
+    await sleep(2800); document.querySelectorAll('.shk-fly,#kkov,#tgov,#bbx,#clab').forEach(x => x.remove());
     if (A.overlay !== keep.ov) { A.overlay = keep.ov; render(); await sleep(80); }   /* the old app's morning card can pop up after render(); put the page back exactly as it was */ o.left = K.open.length;
     return o;
   }, map);
@@ -191,12 +199,14 @@ module.exports.page = async function (pg, map) {
   chk(o.mdList !== false && o.mdEnd !== false && o.mdLesson !== false, 'Mistake Detective plays 3 steps a case to a rank, keeps the best score on this Chromebook, and a missed case\'s lesson opens through SHK.openLesson');
   chk(o.mix !== false, 'the Daily Mix starts from the Pavilion');
   chk(o.kq !== false && o.kqk !== false, 'Kodesh Quest opens (all lands, and Kodesh lands only)');
+  chk(o.tgTile && o.tgList, 'the Pavilion shows Torah Games, and its list has 20 or more games (not Alef Beis Game or Gematria Grapes)');
+  chk(o.tgFrame && o.tgClose && o.tgEsc && o.tgShut, 'a Torah Game opens over the Pavilion in a sealed torahgames.org frame (no leaving the page, no pop-ups), with the kit Close; Close, Escape and leaving the Pavilion shut it');
   chk(o.w5m3 && o.w5m3.shown && o.w5m3.bb && o.w5m3.cl, 'a grade 5 boy at Math level 3 sees Block Builders (door blockbuilders) and the Chumash Lab (door chumashlab) (got ' + JSON.stringify(o.w5m3) + ')');
   chk(o.w5m6 && !o.w5m6.bb && o.w5m6.cl, 'Block Builders is not shown above Math level 4 (got ' + JSON.stringify(o.w5m6) + ')');
   chk(o.wTest && o.wTest.bb && o.wTest.cl, 'a TEST- boy sees both workbooks (got ' + JSON.stringify(o.wTest) + ')');
   chk(o.w2m6 && !o.w2m6.shown && !o.w2m6.bb && !o.w2m6.cl, 'a grade 2 boy above Math level 4 sees no Workshop (got ' + JSON.stringify(o.w2m6) + ')');
   chk(o.bbOpen && o.clOpen, 'the Block Builders and Chumash Lab tiles open their workbooks');
   chk(o.left === 0, 'no page is left open');
-  if (!fails.length) oks.push('new shell D (city games): ' + (o.screens || 0) + ' screens with only kit buttons, one house top left, Back only inside, no money; locked until his work is done; K-1 sees nothing; Arena (' + (o.calls || []).length + ' server calls: ' + (o.calls || []).join(', ') + '), lesson through SHK.openLesson; Mistake Detective to a rank; Daily Mix; Kodesh Quest; Workshop doors (Block Builders Math 2-4 or TEST-, Chumash Lab grade 3+ or TEST-)');
+  if (!fails.length) oks.push('new shell D (city games): ' + (o.screens || 0) + ' screens with only kit buttons, one house top left, Back only inside, no money; locked until his work is done; K-1 sees nothing; Arena (' + (o.calls || []).length + ' server calls: ' + (o.calls || []).join(', ') + '), lesson through SHK.openLesson; Mistake Detective to a rank; Daily Mix; Kodesh Quest; Torah Games in a sealed frame; Workshop doors (Block Builders Math 2-4 or TEST-, Chumash Lab grade 3+ or TEST-)');
   return { fails, oks };
 };

@@ -139,10 +139,10 @@ function moneyWeekStart_(day) { return moneyShift_(day, -moneyDow_(day)); }   /*
 function moneyRule_(name) { var r = MONEY.RULES[name]; if (!r) throw Error('Unknown T$ rule.'); return r.cents; }
 function moneyRowsFor_(sid) { var st = moneyStore_(); if (st.rowsFor) return st.rowsFor(sid); return st.rows().filter(function (r) { return r.sid === sid; }); }
 function moneyBalance_(sid) { return moneyRowsFor_(sid).reduce(function (a, r) { return a + r.cents; }, 0); }
-/* v231: keys that always name their own boy and are only ever paid to him (ms:<sid>:, streak3/5:<sid>:, interest:<sid>:, daily3:<sid>:, chest:<sid>:)
+/* v231: keys that always name their own boy and are only ever paid to him (ms:<sid>:, streak3/5:<sid>:, interest:<sid>:, daily3:<sid>:, chest:<sid>:, bt:<sid>: the bonus tests, BonusTests.js)
    are checked in that boy's rows. Every other key (prizes, gifts to a friend, refunds, store, Pathfinder, staff fixes) is checked in the whole ledger, as before. */
 function moneyHasKey_(key) {
-  var m = /^(ms|streak3|streak5|interest|daily3|chest):([A-Za-z0-9_.\-]+):/.exec(String(key)), st = moneyStore_();
+  var m = /^(ms|streak3|streak5|interest|daily3|chest|bt):([A-Za-z0-9_.\-]+):/.exec(String(key)), st = moneyStore_();
   if (m && st.rowsFor) return st.rowsFor(m[2]).some(function (r) { return r.key === key; });
   return st.rows().some(function (r) { return r.key === key; });
 }

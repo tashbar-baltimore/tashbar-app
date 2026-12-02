@@ -15,7 +15,7 @@ const K=()=>window.TLK;
 const st=()=>{ try{ return (typeof A!=='undefined'&&A.st)||null; }catch(e){ return null; } };
 const sid=()=>{ const s=st(); return s?String(s.id||''):''; };
 const young=()=>S.young();
-const tap=()=>{ try{ SND.tap(); }catch(e){} };
+const tap=(n)=>{ try{ if(window.TLK&&TLK.sfx&&TLK.sfx(n||'tap')) return; SND.tap(); }catch(e){} };   /* 2026-12-01 sound everywhere: the shared library sound for the moment first, the old tap as the fallback */
 const say=t=>{ try{ const u=new SpeechSynthesisUtterance(String(t).replace(/<[^>]+>/g,' ').replace(/\$(\d+)\.(\d\d)/g,(m,d,c)=>d+' dollars and '+c+' cents').replace(/(\d+)¢/g,'$1 cents')); u.rate=.95; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){} };
 const card=(h,cls)=>`<div class="shk-card shp-card${cls?' '+cls:''}">${h}</div>`;
 const isOpen=id=>S.open.indexOf(id)>=0;
@@ -27,37 +27,37 @@ function css(){ if(document.getElementById('shp-css')) return; const s=document.
 .shp-card{margin:0 0 14px}
 .shp-card h3{margin:0 0 8px;font-size:21px;font-weight:900}
 .shp-card p{margin:6px 0;font-size:17px;line-height:1.45}
-.shp-sm{font-size:15px!important;opacity:.85}
+.shp-sm{font-size:16px!important;opacity:.85}
 .shp-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .shp-c{text-align:center}.shp-c .shp-row{justify-content:center}
 .shp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
 .shp-grid .tlk-tile,.shp-tiles4 .tlk-tile,.shp-books .tlk-tile{padding:12px 14px!important;box-sizing:border-box;height:auto}.shp-grid .tlk-tile>*,.shp-tiles4 .tlk-tile>*,.shp-books .tlk-tile>*{flex:0 0 auto}
 .shp-grid .tlk-tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;min-height:96px}
-.shp-grid .tlk-tile b{font-size:18px;white-space:normal;line-height:1.2}.shp-grid .tlk-tile small{white-space:normal}.shp-grid .tlk-tile small{font-size:14px;opacity:.85}
+.shp-grid .tlk-tile b{font-size:18px;white-space:normal;line-height:1.2}.shp-grid .tlk-tile small{white-space:normal}.shp-grid .tlk-tile small{font-size:16px;opacity:.85}
 .shp-em{font-size:40px;line-height:48px;height:48px}.shp-grid .tlk-tile img.shp-em{width:48px;object-fit:contain}
-.shp-tiles4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 14px}
+.shp-tiles4{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:0 0 14px}
 .shp-tiles4 .tlk-tile{display:flex;flex-direction:column;align-items:center!important;justify-content:center;gap:4px;text-align:center;min-height:112px}
-.shp-tiles4 .tlk-tile b{font-size:18px;white-space:normal;line-height:1.15}.shp-tiles4 .tlk-tile small{font-size:13px;opacity:.85}
+.shp-tiles4 .tlk-tile b{font-size:18px;white-space:normal;line-height:1.15}.shp-tiles4 .tlk-tile small{font-size:16px;opacity:.85}
 .shp-tiles4 .tlk-tile[aria-selected="true"],.shp-grid .tlk-tile[aria-pressed="true"]{box-shadow:0 0 0 4px #F4C542,0 10px 26px rgba(244,197,66,.45)}
 .shp-tiles4 .tlk-tile .shp-ti{font-size:34px;line-height:40px}
 .shp-wallet{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
 .shp-wallet .tlk-box b{font-size:30px}
 .shp-coins{display:flex;flex-wrap:wrap;gap:5px;align-items:center;max-width:520px}
-.shp-coin{display:inline-grid;place-items:center;border-radius:50%;font-weight:900;font-size:11px;color:#5A3A00;background:radial-gradient(circle at 35% 30%,#FFF6C8,#E9B949 70%,#B8860B);box-shadow:0 2px 4px rgba(0,0,0,.18)}
+.shp-coin{display:inline-grid;place-items:center;border-radius:50%;font-weight:900;font-size:16px;color:#5A3A00;background:radial-gradient(circle at 35% 30%,#FFF6C8,#E9B949 70%,#B8860B);box-shadow:0 2px 4px rgba(0,0,0,.18)}
 .shp-coin.q{width:34px;height:34px}.shp-coin.di{width:26px;height:26px;background:radial-gradient(circle at 35% 30%,#fff,#D1D5DB 70%,#9CA3AF)}.shp-coin.n{width:30px;height:30px;background:radial-gradient(circle at 35% 30%,#fff,#CBD5E1 70%,#94A3B8)}.shp-coin.p{width:24px;height:24px;background:radial-gradient(circle at 35% 30%,#FDE68A,#C2410C 75%)}
-.shp-bill{display:inline-grid;place-items:center;width:58px;height:30px;border-radius:6px;font-weight:900;font-size:13px;color:#14532D;background:linear-gradient(135deg,#DCFCE7,#86EFAC);border:2px solid #16A34A}
+.shp-bill{display:inline-grid;place-items:center;width:58px;height:30px;border-radius:6px;font-weight:900;font-size:16px;color:#14532D;background:linear-gradient(135deg,#DCFCE7,#86EFAC);border:2px solid #16A34A}
 .shp-steps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.shp-steps .tlk-pill{opacity:.55}.shp-steps .tlk-pill.on{opacity:1}
 .shp-math{font-size:20px;font-weight:900;margin:8px 0}.shp-math i{font-style:normal;color:#BE123C}.shp-math u{text-decoration:none;color:#047857}
 .shp-list{display:grid;gap:6px;margin:8px auto;max-width:480px;text-align:left}.shp-list>div{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:17px;font-weight:700;padding:6px 0;border-bottom:1px dashed rgba(30,27,75,.15)}
 .shp-track{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.shp-track>div{border-radius:16px;padding:10px;text-align:center;font-weight:800;background:rgba(30,27,75,.06);opacity:.6}.shp-track>div.ok{background:#DCFCE7;opacity:1}.shp-track>div.on{background:#FEF3C7;opacity:1}
 .shp-track span{display:block;font-size:30px}
-.shp-coach{display:flex;gap:10px;align-items:flex-start;background:rgba(255,247,214,.9);border-radius:16px;padding:10px 12px;margin-top:12px;font-size:15px}.shp-coach b{display:block}
+.shp-coach{display:flex;gap:10px;align-items:flex-start;background:rgba(255,247,214,.9);border-radius:16px;padding:10px 12px;margin-top:12px;font-size:16px}.shp-coach b{display:block}
 .shp-msg{margin:0 0 12px}
 .shp-ways{display:grid;grid-template-columns:1fr 1fr;gap:12px}.shp-ways>div{border-radius:16px;padding:12px;background:rgba(30,27,75,.05)}.shp-ways span{font-size:32px}
 .shp-tray{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 .shp-fixed{display:flex;justify-content:center;margin-top:12px}
 /* My Library: books stand on shelves */
-.shp-shelf{margin:0 0 18px}.shp-shelf h3 small{font-weight:600;font-size:14px;opacity:.75;margin-left:6px}
+.shp-shelf{margin:0 0 18px}.shp-shelf h3 small{font-weight:600;font-size:16px;opacity:.75;margin-left:6px}
 .shp-books{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:10px 10px 18px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,0) calc(100% - 14px),#B07A45 calc(100% - 14px),#8B5E34)}
 .shp-books .tlk-tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:104px;text-align:left}
 .shp-books .tlk-tile b{font-size:16px;line-height:1.2;white-space:normal}.shp-bk{font-size:28px;line-height:30px}
@@ -74,8 +74,9 @@ function css(){ if(document.getElementById('shp-css')) return; const s=document.
 .shp-stars{position:absolute;inset:0;pointer-events:none}.shp-stars i{position:absolute;width:6px;height:6px;margin:-3px;border-radius:50%;background:radial-gradient(circle,#fff,#FFD447 60%,rgba(255,212,71,0));animation:shp-tw 3s ease-in-out infinite}
 .shp-heb{font:700 34px 'Frank Ruhl Libre','David',serif;color:#7A5200;direction:rtl;margin-top:6px}
 .shp-pearls{display:grid;gap:8px;text-align:right}.shp-pearl{border-radius:14px;padding:10px 12px;background:#FFF7D6;border:1px solid #F5D77A}
-.shp-pearl b{display:block;font:700 20px 'Frank Ruhl Libre','David',serif;color:#7A5200}.shp-pearl span{display:block;text-align:left;font-size:15px}.shp-pearl em{display:block;text-align:left;font-size:12px;font-style:normal;color:#A07A1A}
+.shp-pearl b{display:block;font:700 20px 'Frank Ruhl Libre','David',serif;color:#7A5200}.shp-pearl span{display:block;text-align:left;font-size:16px}.shp-pearl em{display:block;text-align:left;font-size:16px;font-style:normal;color:#A07A1A}
 .shp-pearl.no{background:rgba(30,27,75,.05);border-color:transparent;text-align:center}
+.shp-crew{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-top:1px solid rgba(30,27,75,.12)}.shp-crew>div{flex:1 1 200px;display:flex;flex-direction:column}.shp-crew span{font-size:16px}.shp-crew.dn{opacity:.7}
 .shp-q{display:block;font-weight:800;color:#7A5200;margin:10px 0 2px}
 @keyframes shp-float{from{transform:translateY(0)}to{transform:translateY(-8px)}}
 @keyframes shp-breathe{from{opacity:.5;transform:scale(.96)}to{opacity:1;transform:scale(1.04)}}
@@ -87,7 +88,7 @@ function css(){ if(document.getElementById('shp-css')) return; const s=document.
 /* the Message Tower */
 .shp-form label{display:block;font-weight:900;font-size:18px;margin:12px 0 6px}
 .shp-form select,.shp-form textarea{width:100%;box-sizing:border-box;border:2px solid #C7D2FE;border-radius:14px;padding:12px;font:inherit;font-size:18px;background:#fff;color:#111827}
-.shp-form textarea{min-height:150px;resize:vertical}.shp-n{font-size:14px;opacity:.7;text-align:right;margin-top:4px}
+.shp-form textarea{min-height:150px;resize:vertical}.shp-n{font-size:16px;opacity:.7;text-align:right;margin-top:4px}
 @media (max-width:600px){.shp-track{grid-template-columns:1fr}.shp-track>div{display:flex;gap:10px;align-items:center;text-align:left}.shp-track span{font-size:24px}.shp-tiles4{grid-template-columns:1fr 1fr;gap:10px}.shp-ways{grid-template-columns:1fr}.shp-grid{grid-template-columns:1fr 1fr}.shp-books{grid-template-columns:1fr 1fr}.shp-wallet .tlk-box b{font-size:24px}.shp-cloud{transform:scale(.8)}}
 @media (prefers-reduced-motion:reduce){.shp-cloud,.shp-ring,.shp-stars i,.shp-eq i{animation:none!important}}`; document.head.appendChild(s); }
 
@@ -101,16 +102,19 @@ const TIPS=[
  ['Tzedakah','Some money can help others. You can give in the Store.'],
  ['Locked','Locked food costs more than you have. Save up, and it opens by itself!']];
 /* the four doors, in this order (the order tests/run.js and tests/lib/shell-places.js check) */
-const CN_DOORS=[['buy','🍕','Buy food','Pick, pay, get it'],['cash','💳','Get canteen money','Where it comes from'],['story','📒','My story','Money in and out'],['learn','📚','Lessons','Learn to use money']];
+/* ONE ROUTE TO EACH THING (HoS 2026-12-01, docs/SHELL-ROUTES-AUDIT.md): the money lessons live in My money; the Canteen keeps only what is its
+   own: buying food, canteen money, its own story, and Canteen Crew (shown only to a boy his school put on the crew). */
+const CN_DOORS=[['buy','🍕','Buy food','Pick, pay, get it'],['cash','💳','Get canteen money','Where it comes from'],['story','📒','Canteen story','Canteen money in and out'],['learn','🧑‍🍳','Canteen Crew','Be the cashier']];
+const crewOn=()=>!!(CN.info&&CN.info.crew&&CN.info.crew.assigned);
 function inClass(){ try{ return !!(window.TM_CLASS&&TM_CLASS()); }catch(e){ return false; } }
 function cnInfo(force){ if(!S.on()||CN.infoBusy) return; if(!force&&CN.infoSid===sid()&&Date.now()-CN.infoAt<60000) return; CN.infoBusy=true; CN.infoSid=sid();
- S.call('cnKidInfo').then(r=>{ CN.infoBusy=false; CN.infoAt=Date.now(); CN.info=r&&r.ok?r:null; if(isOpen('canteen')&&CN.panel==='learn') cnDraw(); }).catch(()=>{ CN.infoBusy=false; CN.infoAt=Date.now(); }); }
+ S.call('cnKidInfo').then(r=>{ CN.infoBusy=false; CN.infoAt=Date.now(); CN.info=r&&r.ok?r:null; if(isOpen('canteen')) cnDraw(); if(CN.info&&CN.info.crew&&CN.info.crew.isCrew&&typeof S.redrawWork==='function') S.redrawWork(); }).catch(()=>{ CN.infoBusy=false; CN.infoAt=Date.now(); }); }
 function cnLoad(){ return S.call('cnOrderMenu').then(r=>{ r=r||{}; CN.menu=r.menu||[]; CN.cash=r.cash==null?null:r.cash; CN.pf=r.pf==null?1:r.pf; CN.story=r.story||[]; CN.order=(r.open||[])[0]||null; CN.recent=r.recent||[]; cnStatus(); cnDraw(); })
  .catch(e=>{ CN.msg=(e&&e.message)||'Could not load the menu.'; cnDraw(); }); }
 /* the canteen tells him when his food is ready: while he waits for an order, ask again every 15 s (only on that screen) */
 function cnWatch(){ clearTimeout(CN.poll); if(!isOpen('canteen')||!CN.order||CN.panel!=='buy') return; CN.poll=setTimeout(()=>{ if(isOpen('canteen')&&CN.order) cnLoad().then(cnWatch); },15000); }
 function cnStatus(){ const o=CN.order, s=o?(o.seen?'seen':o.status):null;
- if(s&&s!==CN.lastStatus&&CN.lastStatus){ try{ SND.right(3); }catch(e){} }
+ if(s&&s!==CN.lastStatus&&CN.lastStatus){ try{ if(!(window.TLK&&TLK.sfx&&TLK.sfx('star'))) SND.right(3); }catch(e){} }
  if(!o&&CN.lastStatus){ const r=CN.recent[0]; if(r&&r.status==='picked') CN.msg='The canteen gave you your food. Enjoy! Say a bracha!'; else if(r&&r.status==='cancelled') CN.msg='The canteen could not make it. All your money is back.'; CN.step='shop'; CN.last=null; }
  CN.lastStatus=s; }
 function coinsHTML(c){ c=Math.max(0,Math.round(c)); let h='', n=0; const max=14;
@@ -129,7 +133,7 @@ function quarter(pf){ if(!(pf<1)) return ''; const on=Math.max(1,Math.min(3,Math
 function wallet(){ const c=cents(CN.cash);
  return card(`<div class="shp-wallet">${K().box('money','My canteen money',CN.cash==null?'…':money(CN.cash))}<div><div class="shp-coins" aria-hidden="true">${CN.cash==null?'':coinsHTML(c)}</div><p class="shp-sm">${CN.cash==null?'':'That is '+E(coinWords(c))+'.'}</p></div></div>`); }
 function cnDoors(){ const crew=CN.info&&CN.info.crew&&CN.info.crew.assigned;
- return `<div class="shp-tiles4" role="tablist" aria-label="In the canteen">${CN_DOORS.map(x=>`<button type="button" role="tab" class="tlk tlk-tile shp-door" aria-selected="${CN.panel===x[0]}" data-shp="cn-door" data-p="${x[0]}"><span class="shp-ti" aria-hidden="true">${x[1]}</span><b>${x[2]}</b><small>${x[0]==='learn'&&crew?'Money and Canteen Crew':x[3]}</small></button>`).join('')}</div>`; }
+ return `<div class="shp-tiles4" role="tablist" aria-label="In the canteen">${CN_DOORS.filter(x=>x[0]!=='learn'||crewOn()).map(x=>`<button type="button" role="tab" class="tlk tlk-tile shp-door" aria-selected="${CN.panel===x[0]}" data-shp="cn-door" data-p="${x[0]}"><span class="shp-ti" aria-hidden="true">${x[1]}</span><b>${x[2]}</b><small>${x[3]}</small></button>`).join('')}</div>`; }
 function vShop(){ const have=cents(CN.cash), used=trayCents(), left=have-used, L=trayLines();
  let h=steps(0)+`<div class="shp-grid">${CN.menu.map(m=>{ const p=cents(m.price), q=CN.tray[m.id]||0, lock=!m.out&&p>left;
   return `<button type="button" class="tlk tlk-tile shp-food" data-shp="cn-add" data-id="${E(m.id)}"${m.out||lock?' aria-disabled="true"':''} aria-label="${E(m.name)}, ${amt(p)}${m.out?', sold out':lock?', locked':''}">${m.pic?`<img class="shp-em" src="${E(m.pic)}" alt="">`:`<span class="shp-em" aria-hidden="true">${E(m.emoji||'🍪')}</span>`}<b>${E(m.name)}</b><span class="shp-row">${K().pill('money',amt(p))}${q?K().pill('now','In your tray: '+q):''}${m.out?K().pill('lock','Sold out'):lock?K().pill('lock',q?'No money for one more':'Need '+amt(p-left)+' more'):''}</span></button>`; }).join('')}</div>`;
@@ -162,10 +166,9 @@ const lessonName=id=>{ const b=lessonHave(id); return (b&&b.name)||id; };
 const mastered=id=>{ const s=st(); return !!(s&&s.skills&&s.skills[id]&&s.skills[id].m); };
 function lessonRow(ids,crewDone){ let nx=false; return `<div class="shp-grid">${ids.filter(lessonHave).map(id=>{ const d=mastered(id)||(crewDone||[]).indexOf(id)>=0, n=!d&&!nx; if(n) nx=true;
  return `<button type="button" class="tlk tlk-tile" data-shp="lesson" data-id="${E(id)}"><span class="shp-em" aria-hidden="true">${d?'✅':'📘'}</span><b>${E(lessonName(id))}</b>${d?K().pill('rank','Done'):n?K().pill('now','Next'):''}</button>`; }).join('')}</div>`; }
-function vLearn(){ const fin=(typeof BANK_ALL!=='undefined'?Object.keys(BANK_ALL):[]).filter(id=>/^LIFE\.FIN\./.test(id)).sort();
- let h=card(`<h3>Money lessons</h3><p class="shp-sm">Earning, saving, spending and giving. Tap a lesson to start it.</p>${fin.length?lessonRow(fin):'<p>The money lessons are still loading. Try again in a moment.</p>'}`);
+function vLearn(){ let h='';
  const cr=CN.info&&CN.info.crew; if(cr&&cr.assigned) h+=card(`<h3>Canteen Crew</h3><p class="shp-sm">${cr.isCrew?'You are Canteen Crew! You can be cashier at the canteen.':'Finish all 6 lessons to become Canteen Crew.'}</p>${lessonRow(cr.all||[],cr.done)}`);
- return h; }
+ return h||card('<p>Your school picks the Canteen Crew.</p>'); }
 function cnBody(){
  if(CN.cls) return card(`<div class="shp-c"><div style="font-size:54px" aria-hidden="true">🔔</div><h3>The canteen opens after class.</h3><p>Come back when class is over.</p></div>`);
  let h=(CN.msg?`<div class="shp-msg">${card('<p role="alert"><b>'+E(CN.msg)+'</b></p>')}</div>`:'')+wallet()+quarter(CN.pf)+cnDoors(), b='';
@@ -183,28 +186,28 @@ function cnOpen(){ css(); CN.cls=inClass(); CN.panel='buy'; CN.step='shop'; CN.t
  if(CN.cls) return; cnLoad(); cnInfo(true); }
 function cnSay(){ if(CN.cls) return say('The canteen opens after class.'); const o=CN.panel==='buy'?CN.order:null; let t='You have '+coinWords(cents(CN.cash))+' of canteen money. ';
  if(CN.pf<1) t+='Take the quick level check to unlock full pay at your level. ';
- if(o) t+=o.status==='picked'?'You got your food.':o.seen?'The canteen saw your order. It is still being made.':'You paid. Go to the canteen and say your name.';
+ if(o) t+=o.status==='picked'?'You got your food.':o.seen?'The canteen saw your order. It is still being made.':'You paid. Go to the canteen and say your name'+(CN.info&&CN.info.hours&&!/^No canteen/.test(CN.info.hours)?', in canteen hours: '+CN.info.hours+'.':'.');
  else if(CN.panel==='cash') t+='Canteen money comes from your teachers, 20 cents for each goal, and from Canteen Cards in the Store.';
  else if(CN.panel==='story') t+='This is your money story: money in, and money out.';
- else if(CN.panel==='learn') t+='Tap a money lesson to start it.';
+ else if(CN.panel==='learn') t+='Finish the Canteen Crew lessons to be the cashier.';
  else if(CN.step==='check') t+='Do you want to pay '+coinWords(trayCents())+'? Tap Buy it. Or tap Not now.';
  else t+='Tap the food you want. Food with a lock costs more than you have.';
  say(t); }
 function cnClick(a,b){
  if(a==='cn-say') return cnSay();
- if(a==='cn-door'){ CN.panel=b.dataset.p; CN.msg=''; tap(); if(CN.panel!=='buy'&&!CN.menu) cnLoad(); if(CN.panel==='learn') cnInfo(); return cnDraw(); }
+ if(a==='cn-door'){ CN.panel=b.dataset.p; CN.msg=''; tap('enter'); if(CN.panel!=='buy'&&!CN.menu) cnLoad(); if(CN.panel==='learn') cnInfo(); return cnDraw(); }
  if(a==='cn-store'){ S.close('canteen'); if(S.places().some(d=>d.id==='store')) return S.go('store');
   const t=document.createElement('button'); t.type='button'; t.dataset.st='open'; t.dataset.t='canteen'; t.style.display='none'; document.body.appendChild(t); t.click(); t.remove(); return; }
  if(a==='cn-add'||a==='cn-sub'){ const m=(CN.menu||[]).find(x=>x.id===b.dataset.id); if(!m) return;
-  if(a==='cn-add'){ if(m.out) return; if(cents(m.price)>cents(CN.cash)-trayCents()){ CN.msg=m.name+' costs '+amt(cents(m.price))+'. You need '+amt(cents(m.price)-(cents(CN.cash)-trayCents()))+' more.'; tap(); return cnDraw(); } }
-  let q=(CN.tray[m.id]||0)+(a==='cn-add'?1:-1); q=Math.max(0,Math.min(10,q)); if(m.left!=null) q=Math.min(q,m.left); CN.tray[m.id]=q; CN.cid=null; CN.msg=''; tap(); return cnDraw(); }
+  if(a==='cn-add'){ if(m.out) return; if(cents(m.price)>cents(CN.cash)-trayCents()){ CN.msg=m.name+' costs '+amt(cents(m.price))+'. You need '+amt(cents(m.price)-(cents(CN.cash)-trayCents()))+' more.'; tap('locked'); return cnDraw(); } }
+  let q=(CN.tray[m.id]||0)+(a==='cn-add'?1:-1); q=Math.max(0,Math.min(10,q)); if(m.left!=null) q=Math.min(q,m.left); CN.tray[m.id]=q; CN.cid=null; CN.msg=''; tap(a==='cn-add'?'place':'pick'); return cnDraw(); }
  if(a==='cn-check'){ CN.step='check'; CN.msg=''; return cnDraw(); }
  if(a==='cn-back'){ CN.step='shop'; return cnDraw(); }
  if(a==='cn-buy'){ if(CN.busy) return; CN.busy=true; CN.cid=CN.cid||(Date.now().toString(36)+Math.random().toString(36).slice(2,8)); const before=CN.cash; cnDraw();
   return S.call('cnOrderPlace',trayLines().map(l=>({id:l.m.id,qty:l.q})),CN.cid).then(r=>{ CN.busy=false; r=r||{};
    if(!r.ok&&r.short){ CN.msg=`Not enough canteen money: this costs ${money(r.total)} and you have ${money(r.cash)}.`; CN.cash=r.cash; CN.step='shop'; return cnDraw(); }
    if(!r.order){ CN.msg='Could not buy. Try again.'; return cnDraw(); }
-   CN.last={before:r.before!=null?r.before:before,total:r.order.est,after:r.cash}; CN.cash=r.cash; CN.order=r.order; CN.tray={}; CN.msg=''; CN.step='paid'; cnStatus(); try{ SND.right(5); }catch(x){} cnDraw(); setTimeout(()=>{ if(isOpen('canteen')) cnLoad(); },800); })
+   CN.last={before:r.before!=null?r.before:before,total:r.order.est,after:r.cash}; CN.cash=r.cash; CN.order=r.order; CN.tray={}; CN.msg=''; CN.step='paid'; cnStatus(); try{ if(!(window.TLK&&TLK.sfx&&TLK.sfx('coin'))) SND.right(5); }catch(x){} cnDraw(); setTimeout(()=>{ if(isOpen('canteen')) cnLoad(); },800); })
    .catch(err=>{ CN.busy=false; CN.msg=String((err&&err.message)||'Could not buy. Try again.').replace(/^Error:\s*/,''); cnDraw(); }); }
  if(a==='cn-cancel'&&CN.order){ if(CN.busy) return; CN.busy=true; CN.lastStatus=null;
   return S.call('cnOrderCancel',CN.order.id).then(r=>{ CN.busy=false; CN.order=null; CN.last=null; CN.step='shop'; CN.msg=r&&r.back?'Cancelled. '+money(r.back)+' is back in your canteen money.':''; cnLoad(); })
@@ -215,6 +218,32 @@ S.place({id:'canteen',name:'Canteen',world:'c',icon:'ycb-ic-canteen',scene:'ycw-
  sub:()=>{ cnInfo(); const o=CN.info&&CN.info.order; return o?(o.status==='picked'?'You got your food':o.seen?'Your food is being made':'Get your food at the canteen'):'Buy food with canteen money'; },
  pill:()=>CN.info&&CN.info.cash!=null?K().pill('money',money(CN.info.cash)):'',
  open:()=>{ if(S.on()) cnOpen(); }});
+
+/* ================= THE CANTEEN CREW AT WORK (HoS approval 2026-12-01: "these boys ... can access the canteen orders and working there ...
+   as part of their curriculum, learning how to run the canteen ... orders can only be delivered during this time").
+   Only a boy on the Canteen Crew sees it, in My work (SHK.crewCard). The orders open only during canteen hours (the server checks):
+   he moves each one along, Ready, then Handed over. No money here: orders were paid when placed; cancelling stays with staff. */
+const CR={d:null,busy:false,msg:''};
+function crewOn2(){ const i=CN.info; return !!(i&&i.crew&&i.crew.isCrew); }
+S.crewCard=function(){ cnInfo(); if(!crewOn2()) return ''; const i=CN.info, Q=K(); if(!Q) return '';
+ return `<section class="shk-card shw-card"><h3>🧑‍🍳 Canteen Crew</h3><p>${i.openNow?'The canteen is open. The orders are waiting for you.':'Canteen hours: '+E(i.hours||'')}</p>${i.openNow?Q.quiet('Canteen orders','data-shgo="crew"'):Q.pill('lock','Opens in canteen hours')}</section>`; };
+function crewLoad(){ CR.busy=true; S.call('cnCrewOrders').then(r=>{ CR.busy=false; CR.d=r||null; CR.msg=''; crewDraw(); }).catch(e=>{ CR.busy=false; CR.msg=(e&&e.message)||'Could not open the orders.'; crewDraw(); }); }
+function crewHTML(){ const d=CR.d, Q=K();
+ if(CR.msg) return card(`<p>${E(CR.msg)}</p>`);
+ if(!d) return card('<p>Opening the orders…</p>');
+ if(!d.open) return card(`<h3>The canteen is closed now</h3><p>Canteen hours: ${E(d.text||'')}</p>`);
+ const row=o=>`<div class="shp-crew${o.status==='ready'?' rd':''}"><div><b>${E(o.name)}</b><span>${E(o.items)}</span></div>${Q.pill(o.status==='ready'?'now':'prog',o.status==='ready'?'Ready':'Making it')}${o.status==='ready'?(o.paid?Q.quiet('Handed over','data-crew="done" data-id="'+E(o.id)+'"','tlk-small'):Q.pill('lock','Staff hands this one out')):Q.quiet('Ready','data-crew="ready" data-id="'+E(o.id)+'"','tlk-small')}</div>`;
+ const L=d.orders||[];
+ return card(`<h3>Orders now ${Q.pill('prog',L.length+' open')}</h3>${L.length?L.map(row).join(''):'<p>No orders right now.</p>'}<div style="margin-top:10px">${Q.quiet('Check for new orders','data-crew="refresh"','tlk-small')}</div>`)
+  +((d.done||[]).length?card(`<h3>Handed over today</h3>${d.done.map(o=>`<div class="shp-crew dn"><div><b>${E(o.name)}</b><span>${E(o.items)}</span></div>${Q.pill('prog','Handed over')}</div>`).join('')}`):''); }
+function crewDraw(){ if(isOpen('crew')) S.body('crew',crewHTML()); if(typeof S.redrawWork==='function') S.redrawWork(); }
+document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.target.closest('[data-crew]'); if(!b) return; e.preventDefault(); const a=b.dataset.crew;
+ if(a==='refresh'){ tap(); crewLoad(); return; }
+ if(CR.busy) return; CR.busy=true; b.disabled=true; tap();
+ S.call('cnCrewOrderSet',b.dataset.id,a).then(r=>{ CR.busy=false; CR.d=r||CR.d; CR.msg=''; crewDraw(); }).catch(er=>{ CR.busy=false; CR.msg=(er&&er.message)||'That did not work.'; crewDraw(); setTimeout(()=>{ CR.msg=''; crewLoad(); },2500); }); });
+S.place({id:'crew',name:'Canteen orders',world:'k',icon:'ycb-ic-canteen',emoji:'🧑‍🍳',scene:'ycw-c-canteen',order:95,
+ show:()=>S.on()&&crewOn2(),
+ open:()=>{ if(!S.on()) return; css(); CR.d=null; S.page({id:'crew',world:'c',scene:'ycw-c-canteen',title:'Canteen orders',icon:'ycb-ic-canteen',body:crewHTML()}); crewLoad(); }});
 
 /* ======================= THE LIBRARY TOWER: My Library (kingdom; door library) ======================= */
 const LB={d:null,sid:null,busy:false,tab:0};
@@ -268,7 +297,7 @@ function ohBody(){ const o=ohData();
   +card(`<h3>How it works</h3><p>Every time you try, light goes up into your cloud. Right answer or not: <b>the effort is what counts</b>. The pillar of light under the cloud grows all day as you work.</p>
    <p>📜 <b>Limudei Kodesh</b> fills it fastest: learning Torah is the greatest of all.<br>📚 General Studies learning adds light too.<br>💪 Trying again after a mistake makes it surge.<br>🏁 Finishing a lesson makes it shine.</p>
    <p>⭐ Every lesson you finish becomes a <b>star that shines forever</b> in your sky. 🚪 The <b>gate of light</b> opens wider as you grow: this world is the hallway, Olam Haba is the palace.</p>`)
-  +card(`<h3>My Pearls of Olam Haba</h3><div class="shp-pearls">${PEARLS.map((x,i)=>o.P.indexOf(i)>=0?`<div class="shp-pearl"><b lang="he">${x[0]}</b><span>${E(x[1])}</span><em>${E(x[2])}</em></div>`:`<div class="shp-pearl no">${K().pill('lock','A pearl still waiting for you. Keep learning!')}</div>`).join('')}</div>
+  +card(`${PEARLS.some((x,i)=>o.P.indexOf(i)>=0)?`<h3>My Pearls of Olam Haba</h3><div class="shp-pearls">${PEARLS.map((x,i)=>o.P.indexOf(i)>=0?`<div class="shp-pearl"><b lang="he">${x[0]}</b><span>${E(x[1])}</span><em>${E(x[2])}</em></div>`:'').join('')}</div>`:''}
    <span class="shp-q" lang="he">לְפוּם צַעֲרָא אַגְרָא: According to the effort is the reward.</span><small>Pirkei Avos 5:23</small>
    <span class="shp-q">We do not know the reward of each mitzvah.</span><small>Pirkei Avos 2:1 · Only Hashem knows how great it is. We just keep adding light.</small>`)
   +`<div class="shp-fixed">${K().main('Keep going!','data-shp="oh-go"')}</div>`; }
@@ -276,7 +305,7 @@ S.place({id:'olamhaba',name:'Olam Haba',world:'c',icon:'ycw-ic-calm',scene:'ycw-
  show:()=>S.on(),
  sub:()=>'My cloud of light',
  pill:()=>'',
- open:()=>{ if(!S.on()) return; css(); S.page({id:'olamhaba',world:'c',scene:'ycw-c-calm',title:'Olam Haba',icon:'ycw-ic-calm',body:ohBody()}); try{ SND.right(2); }catch(e){} }});
+ open:()=>{ if(!S.on()) return; css(); S.page({id:'olamhaba',world:'c',scene:'ycw-c-calm',title:'Olam Haba',icon:'ycw-ic-calm',body:ohBody()}); try{ if(!(window.TLK&&TLK.sfx&&TLK.sfx('enter'))) SND.right(2); }catch(e){} }});
 
 /* ======================= THE MUSIC PAVILION (city; door music) =======================
    The panel only. The music player itself (sound effects, songs, fades, Next, school off switch) is the engine in src/Music.html
@@ -331,11 +360,11 @@ function trOpen(note){ if(!S.on()) return; css(); TR.step='write'; TR.msg=''; TR
  S.page({id:'talk',world:'k',scene:'ycw-k-post',title:'Talk to my Rebbe',icon:'ycw-ic-talk',body:trBody()});
  if(!TR.staff) S.call('crStaffList').then(l=>{ TR.staff=l||[]; trDraw(); }).catch(()=>{ TR.staff=[]; trDraw(); }); }
 function trClick(a){
- if(a==='tr-ask'){ trKeep(); if(!TR.to){ TR.msg='Pick who the note is for.'; return trDraw(); } if(!TR.text.trim()){ TR.msg='Write your note first.'; return trDraw(); } TR.msg=''; TR.step='ask'; tap(); return trDraw(); }
+ if(a==='tr-ask'){ trKeep(); if(!TR.to){ TR.msg='Pick who the note is for.'; return trDraw(); } if(!TR.text.trim()){ TR.msg='Write your note first.'; return trDraw(); } TR.msg=''; TR.step='ask'; tap('open'); return trDraw(); }
  if(a==='tr-no'){ TR.step='write'; return trDraw(); }
  if(a==='tr-new'){ TR.step='write'; TR.msg=''; return trDraw(); }
  if(a==='tr-send'){ if(TR.busy) return; TR.busy=true; trDraw();
-  return S.call('crSend',TR.to,TR.text).then(r=>{ TR.busy=false; TR.sent=(r&&r.to)||trName(TR.to); TR.text=''; TR.to=''; TR.step='sent'; try{ SND.right(3); }catch(e){} trDraw(); })
+  return S.call('crSend',TR.to,TR.text).then(r=>{ TR.busy=false; TR.sent=(r&&r.to)||trName(TR.to); TR.text=''; TR.to=''; TR.step='sent'; try{ if(!(window.TLK&&TLK.sfx&&TLK.sfx('pop'))) SND.right(3); }catch(e){} trDraw(); })
    .catch(err=>{ TR.busy=false; TR.step='write'; TR.msg=String((err&&err.message)||err||'Could not send. Try again.').replace(/^Error:\s*/,''); trDraw(); }); }
 }
 document.addEventListener('input',e=>{ const t=e.target; if(!t) return;
@@ -354,7 +383,7 @@ document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.tar
  if(a.indexOf('cn-')===0) return cnClick(a,b);
  if(a.indexOf('tr-')===0) return trClick(a);
  if(a==='lesson'){ const id=b.dataset.id; tap(); return S.openLesson(id); }
- if(a==='lb-tab'){ LB.tab=+b.dataset.i||0; tap(); return lbDraw(); }
+ if(a==='lb-tab'){ LB.tab=+b.dataset.i||0; tap('tab'); return lbDraw(); }
  if(a==='oh-go') return S.close('olamhaba','home');
  if(a==='mu-mood'&&mu()){ const m=muPrefs(); m.mood=b.dataset.m; try{ if(m.mood==='off') muStop(); else muPlay(false); }catch(x){} try{ if(A.st) saveStudent(A.st); }catch(x){} return muDraw(); }
  if(a==='mu-next'&&mu()){ try{ if(muPrefs().mood!=='off') muPlay(true); }catch(x){} return; }

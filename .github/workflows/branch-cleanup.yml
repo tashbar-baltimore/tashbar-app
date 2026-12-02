@@ -1,0 +1,56 @@
+# Branch clean-up (HoS 2026-12-01: "all old garbage should be deleted ... to get this much faster").
+# Runs every hour (a merge made by auto-publish does not start other workflows, so this cannot wait for one):
+# 1. The branch of every pull request that went live in the last 3 days is deleted (claude/*, esti/*, yosef/*, hos/*, hos-chat/* only),
+#    if it still points at what went live and no open pull request uses it.
+# 2. When a list in docs/cleanup/*-branches.md lands on main, every branch on it is deleted, but only if it still points at the
+#    commit written next to it (a branch someone pushed to since then is kept). The list is the record: any branch can be brought
+#    back with `git push origin <commit>:refs/heads/<branch>`.
+name: branch-cleanup
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: branch-cleanup
+jobs:
+  merged:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - env: { GH_TOKEN: '${{ github.token }}', REPO: '${{ github.repository }}' }
+        run: |
+          since=$(date -u -d '3 days ago' +%Y-%m-%dT%H:%M:%SZ); del=0
+          for page in 1 2 3; do
+            gh api "repos/$REPO/pulls?state=closed&sort=updated&direction=desc&per_page=100&page=$page" \
+              --jq ".[] | select(.merged_at != null and .merged_at > \"$since\" and .head.repo.full_name == \"$REPO\") | [.head.ref, .head.sha] | @tsv"
+          done | sort -u | while IFS=$'\t' read -r ref sha; do
+            case "$ref" in claude/*|esti/*|yosef/*|hos/*|hos-chat/*) ;; *) continue;; esac
+            now=$(gh api "repos/$REPO/git/ref/heads/$ref" --jq .object.sha 2>/dev/null || true)
+            [ "$now" = "$sha" ] || continue
+            open=$(gh api "repos/$REPO/pulls?state=open&head=${REPO%%/*}:$ref" --jq length)
+            [ "$open" = "0" ] || continue
+            gh api -X DELETE "repos/$REPO/git/refs/heads/$ref" >/dev/null && echo "deleted $ref"
+          done
+  list:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - env: { GH_TOKEN: '${{ github.token }}', REPO: '${{ github.repository }}' }
+        run: |
+          del=0; kept=0
+          for f in docs/cleanup/*-branches.md; do
+            while IFS=$'\t' read -r br sha; do
+              [ -n "$br" ] && [ -n "$sha" ] || continue
+              case "$br" in main|master) continue;; esac
+              now=$(gh api "repos/$REPO/git/ref/heads/$br" --jq .object.sha 2>/dev/null || true)
+              [ -n "$now" ] || continue
+              if [ "$now" != "$sha" ]; then echo "kept $br (moved since the list)"; kept=$((kept+1)); continue; fi
+              open=$(gh api "repos/$REPO/pulls?state=open&head=${REPO%%/*}:$br" --jq length)
+              if [ "$open" != "0" ]; then echo "kept $br (open pull request)"; kept=$((kept+1)); continue; fi
+              gh api -X DELETE "repos/$REPO/git/refs/heads/$br" >/dev/null && del=$((del+1))
+            done < <(awk '/^```/{f=!f; next} f' "$f")
+          done
+          echo "deleted $del branches, kept $kept"

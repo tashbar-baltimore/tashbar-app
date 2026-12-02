@@ -36,7 +36,7 @@ function scene(name,world,o){ const w=W(world); o=o||{};
  const place=name&&has(name)?`<div class="shk-l shk-drift">${pic(name)}</div>`:`<div class="shk-l">${pic('ycw-'+w+'-sky')}</div><div class="shk-l shk-drift">${pic('ycw-'+w+'-far')}</div><div class="shk-l shk-drift2">${pic('ycw-'+w+'-mid')}</div>`;
  const clouds=has('ycb-cloud-3')?`<div class="shk-l shk-clouds">${img('ycb-cloud-3','shk-cl shk-cl1')}${img('ycb-cloud-2','shk-cl shk-cl2')}</div>`:'';
  const light=w==='k'?(has('ycw-fx-rays')?`<div class="shk-l shk-rays">${pic('ycw-fx-rays')}</div>`:''):(has('ycb-sparkles')?`<div class="shk-l shk-glow">${img('ycb-sparkles','shk-sp')}</div>`:'');
- const drift=has('ycw-fx-'+(w==='k'?'petals':'glints'))?`<div class="shk-l shk-float">${pic('ycw-fx-'+(w==='k'?'petals':'glints'))}</div>`:'';   /* petals drift in the kingdom, gold sparkles in the city (CSS only) */
+ const drift=has('ycw-fx-'+(w==='k'?'petals':'glints'))?`<div class="shk-l shk-float">${pic('ycw-fx-'+(w==='k'?'petals':'glints'))}</div>`:'';   /* petals drift in the kingdom, gold sparkles in the city (CSS only), behind the cards */
  return `<div class="shk-bg shk-w-${w}" aria-hidden="true"><div class="shk-paint"></div>${place}${clouds}${light}${drift}<div class="shk-veil${o.veil===false?' shk-noveil':''}"></div></div>`; }
 function css(){ if(document.getElementById('shk-css')) return; const s=document.createElement('style'); s.id='shk-css'; s.textContent=`
 body:has(#sh-home) #tlmenu,body:has(.shk-page) #tlmenu{--cm-dot:#1E1B4B}
@@ -90,15 +90,15 @@ body:has(#sh-home) #tlmenu:not(.open) .cm-bub,body:has(.shk-page) #tlmenu:not(.o
 @keyframes shkglow{50%{box-shadow:0 0 0 6px rgba(255,214,90,.32),0 0 46px rgba(255,200,60,.78),0 10px 22px rgba(30,27,75,.2)}}
 .shk-lmt .shk-ic{width:68px;height:68px;flex:0 0 68px;object-fit:contain;font-size:48px;display:grid;place-items:center}
 .shk-ltx{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;text-align:left}
-.shk-ltx small{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#1D4ED8}.shk-ltx b{font-size:19px;line-height:1.2;overflow-wrap:break-word}
+.shk-ltx small{font-size:16px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#1D4ED8}.shk-ltx b{font-size:19px;line-height:1.2;overflow-wrap:break-word}
 .shk-lmain .shk-lgo{position:absolute;left:98px;bottom:14px}
 .shk-ltags{display:flex;gap:10px;flex:1;min-width:0;flex-wrap:wrap;align-items:flex-start;align-self:flex-end;justify-content:flex-start}
 :is(#sh-home,.shk-page,.shk-pop,.ycn) .tlk.tlk-tile.shk-tile.shk-tag{width:100px;min-height:0;flex:0 0 100px;flex-direction:column;align-items:center;gap:6px;padding:2px 0 0;border:0;border-image:none;background:transparent;box-shadow:none;text-align:center}
 .shk-tag .shk-stone{position:relative;width:80px;height:80px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(180deg,#FFFBF0,#F3E6C4);border:2px solid #E7D3A0;box-shadow:0 6px 0 #D9C08A,0 10px 18px rgba(30,27,75,.2);transition:transform .15s}
 .shk-tag:hover .shk-stone{transform:translateY(-3px)}.shk-tag:active .shk-stone{transform:translateY(3px);box-shadow:0 2px 0 #D9C08A,0 4px 8px rgba(30,27,75,.2)}
 .shk-tag .shk-stone .shk-ic{width:56px;height:56px;object-fit:contain;font-size:38px;display:grid;place-items:center}
-.shk-tag .shk-tlab{background:rgba(255,251,240,.97);color:#1E1B4B;border-radius:10px;padding:3px 8px;font-weight:800;font-size:14px;line-height:1.2;box-shadow:0 2px 6px rgba(30,27,75,.14);max-width:100px;box-sizing:border-box;overflow-wrap:break-word}
-.shk-tag .shk-tbadge{position:absolute;top:-9px;right:-12px;white-space:nowrap}.shk-tag .shk-tbadge .tlk-pill{font-size:11px;padding:2px 7px}
+.shk-tag .shk-tlab{background:rgba(255,251,240,.97);color:#1E1B4B;border-radius:10px;padding:3px 8px;font-weight:800;font-size:16px;line-height:1.2;box-shadow:0 2px 6px rgba(30,27,75,.14);max-width:100px;box-sizing:border-box;overflow-wrap:break-word}
+.shk-tag .shk-tbadge{position:absolute;top:-9px;right:-12px;white-space:nowrap}.shk-tag .shk-tbadge .tlk-pill{font-size:16px;padding:2px 7px}
 .shk-tag.shk-more .shk-stone{background:rgba(255,255,255,.3);border:2px dashed rgba(255,255,255,.95);box-shadow:0 10px 18px rgba(30,27,75,.15);font-size:26px;font-weight:900;color:#1E1B4B}
 :is(#sh-home,.shk-page,.shk-pop,.ycn) .shk-ledge:not(.open) .tlk.tlk-tile.shk-extra{display:none}
 :is(#sh-home,.shk-page,.shk-pop,.ycn) .shk-ledge.open .tlk.tlk-tile.shk-more{display:none}
@@ -107,7 +107,7 @@ body:has(#sh-home) #tlmenu:not(.open) .cm-bub,body:has(.shk-page) #tlmenu:not(.o
 .shk-chips{display:inline-flex;align-items:center;gap:8px;margin-left:auto}
 .shk-chip{display:inline-flex;align-items:center;gap:8px;height:48px;box-sizing:border-box;padding:0 14px 0 6px;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.10));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 0 0 1.5px rgba(255,255,255,.7),0 6px 16px rgba(30,27,75,.16)}
 .shk-chip>span{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
-.shk-chip small{font-size:10.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#1E1B4B;background:rgba(255,251,240,.92);border-radius:6px;padding:1px 5px;white-space:nowrap}
+.shk-chip small{font-size:16px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#1E1B4B;background:rgba(255,251,240,.92);border-radius:6px;padding:1px 5px;white-space:nowrap}
 .shk-chip b,.shk-chip .tlk-pill{margin-top:3px;font-size:17px;font-weight:900;line-height:1.1;padding:2px 8px;border-radius:999px;white-space:nowrap}
 .shk-chip b{background:rgba(255,251,240,.92);color:#1E1B4B}
 .shk-glyph{flex:0 0 36px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:inset 0 0 0 2px rgba(255,255,255,.85),0 2px 6px rgba(30,27,75,.2)}
@@ -123,7 +123,7 @@ body.shk-on #tlclock,body.shk-on #tlcash,body.shk-on .shm-badge,body:has(.shk-le
 @keyframes shkshard{0%{transform:none;opacity:1}15%{transform:translate(calc(var(--dx)*.15),-6px) rotate(calc(var(--r)*.1));opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
 @media (max-width:600px){.shk-ledge{width:calc(100% - 16px);padding:10px;gap:8px;bottom:max(8px,env(safe-area-inset-bottom,0px))}.shk-lrow{flex-direction:column;align-items:stretch;gap:10px}.shk-lmain{flex:none}
  .shk-ltags{flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:2px 2px 4px;scrollbar-width:none}:is(#sh-home,.shk-page,.shk-pop,.ycn) .shk-ledge .tlk.tlk-tile.shk-extra{display:flex}:is(#sh-home,.shk-page,.shk-pop,.ycn) .shk-ledge .tlk.tlk-tile.shk-more{display:none}
- :is(#sh-home,.shk-page,.shk-pop,.ycn) .tlk.tlk-tile.shk-tile.shk-tag{width:86px;flex:0 0 86px}.shk-tag .shk-stone{width:64px;height:64px;border-radius:20px}.shk-tag .shk-stone .shk-ic{width:44px;height:44px;font-size:30px}.shk-tag .shk-tlab{font-size:12.5px;max-width:86px}
+ :is(#sh-home,.shk-page,.shk-pop,.ycn) .tlk.tlk-tile.shk-tile.shk-tag{width:86px;flex:0 0 86px}.shk-tag .shk-stone{width:64px;height:64px;border-radius:20px}.shk-tag .shk-stone .shk-ic{width:44px;height:44px;font-size:30px}.shk-tag .shk-tlab{font-size:16px;max-width:86px}
  :is(#sh-home,.shk-page,.shk-pop,.ycn) .tlk.tlk-tile.shk-tile.shk-lmt{min-height:104px}.shk-lmt .shk-ic{width:54px;height:54px;flex-basis:54px}.shk-lmain .shk-lgo{left:84px}.shk-cash .tlk-pill{font-size:17px}.shk-cash>img{width:30px;height:30px}}
 @media (prefers-reduced-motion:reduce){:is(#sh-home,.shk-page,.shk-pop,.ycn) .tlk.tlk-tile.shk-tile.shk-lmt{animation:none}.shk-ledge.shk-reform{animation:none}}
 .shk-pop .shk-plaque{margin:0 52px 12px 0}
@@ -132,7 +132,7 @@ body.shk-on #tlclock,body.shk-on #tlcash,body.shk-on .shm-badge,body:has(.shk-le
 .tlk.tlk-tile.shk-tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;min-height:140px;padding:14px 16px;box-sizing:border-box}
 .shk-tile .shk-ic{width:64px;height:64px;object-fit:contain;font-size:46px;line-height:64px;filter:drop-shadow(0 4px 6px rgba(30,27,75,.18))}
 body.shk-on #tl-tourhint,body.shk-on #bbx-door,body.shk-on #clab-door,body.shk-on #pr-av,body.shk-on #ohsky{display:none!important}
-.shk-tile b{font-size:19px}.shk-tile small{font-size:14px;opacity:.85}
+.shk-tile b{font-size:19px}.shk-tile small{font-size:16px;opacity:.85}
 .shk-fly .shk-l{transform-origin:50% 55%}
 .shk-fly.go .shk-f1{animation:shk-f1 var(--d) cubic-bezier(.45,0,.25,1) both}
 .shk-fly.go .shk-f2{animation:shk-f2 var(--d) cubic-bezier(.45,0,.25,1) both}
@@ -157,7 +157,6 @@ body.shk-on #tl-tourhint,body.shk-on #bbx-door,body.shk-on #clab-door,body.shk-o
 :is(#sh-home,.shk-page,.shk-pop,.ycn) .tlk-home:not(.tlk-home-k3){background:url(/pics/ycw-btn-ic-home.webp) 50% 46%/62% no-repeat,url(/pics/ycw-btn-k-round.webp) center/100% 100% no-repeat transparent}
 :is(#sh-home,.shk-page,.shk-pop,.ycn) .tlk-back:not(.tlk-back-k3){background:url(/pics/ycw-btn-ic-back.webp) center/58% no-repeat,url(/pics/ycw-btn-k-round.webp) center/100% 100% no-repeat transparent}
 :is(#sh-home,.shk-page,.shk-pop,.ycn) :is(.tlk-home:not(.tlk-home-k3),.tlk-back:not(.tlk-back-k3)) svg{opacity:0}
-:is(#sh-home,.shk-page,.shk-pop,.ycn) [data-gm="pftour"].tlk-tool{font-size:0;background:url(/pics/ycw-btn-ic-hint.webp) center/60% no-repeat,url(/pics/ycw-btn-k-round.webp) center/100% 100% no-repeat transparent}
 :is(#sh-home,.shk-page,.shk-pop,.ycn) :is(.tlk-home-k3,.tlk-back-k3){border:solid transparent;border-width:0 22px;border-image:url(/pics/ycw-btn-k-quiet.webp) 0 100 fill / 0 22px stretch;background:transparent}
 :is(#sh-home,.shk-page,.shk-pop,.ycn).shk-w-c .tlk.tlk-main{border-image-source:url(/pics/ycw-btn-c-main.webp)}
 :is(#sh-home,.shk-page,.shk-pop,.ycn).shk-w-c .tlk.tlk-quiet,:is(#sh-home,.shk-page,.shk-pop,.ycn).shk-w-c :is(.tlk-home-k3,.tlk-back-k3){border-image-source:url(/pics/ycw-btn-c-quiet.webp)}
@@ -165,7 +164,6 @@ body.shk-on #tl-tourhint,body.shk-on #bbx-door,body.shk-on #clab-door,body.shk-o
 :is(#sh-home,.shk-page,.shk-pop,.ycn).shk-w-c :is(.tlk-x,.tlk-tool){background-image:url(/pics/ycw-btn-c-round.webp)}
 :is(#sh-home,.shk-page,.shk-pop,.ycn).shk-w-c .tlk-home:not(.tlk-home-k3){background-image:url(/pics/ycw-btn-ic-home.webp),url(/pics/ycw-btn-c-round.webp)}
 :is(#sh-home,.shk-page,.shk-pop,.ycn).shk-w-c .tlk-back:not(.tlk-back-k3){background-image:url(/pics/ycw-btn-ic-back.webp),url(/pics/ycw-btn-c-round.webp)}
-:is(#sh-home,.shk-page,.shk-pop,.ycn).shk-w-c [data-gm="pftour"].tlk-tool{background-image:url(/pics/ycw-btn-ic-hint.webp),url(/pics/ycw-btn-c-round.webp)}
 :is(#sh-home,.shk-page,.shk-pop,.ycn) .shk-plaque{border:solid transparent;border-width:12px 34px;border-image:url(/pics/ycw-ui-plaque-kingdom.webp) 50 90 fill / 12px 34px stretch;background:transparent;box-shadow:none;filter:drop-shadow(0 6px 10px rgba(40,25,0,.25));border-radius:0;padding:6px 18px}
 :is(#sh-home,.shk-page,.shk-pop,.ycn).shk-w-c .shk-plaque{border-image-source:url(/pics/ycw-ui-plaque-city.webp)}
 .shk-float{z-index:1;opacity:.9;animation:shk-float 38s ease-in-out infinite alternate}
@@ -192,7 +190,6 @@ body.shk-on #tl-tourhint,body.shk-on #bbx-door,body.shk-on #clab-door,body.shk-o
 :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) :is(.tlk-x,.tlk-home:not(.tlk-home-k3),.tlk-back:not(.tlk-back-k3),.tlk-tool){background-color:transparent!important;background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04))!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 0 0 1.5px rgba(255,255,255,.8),0 6px 18px rgba(30,27,75,.12)!important;border:0!important;color:#1E1B4B!important}
 :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk-home:not(.tlk-home-k3){background-image:url(/pics/ycw-btn-ic-home.webp),linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04))!important;background-size:62%,100% 100%!important;background-position:50% 46%,center!important;background-repeat:no-repeat!important}
 :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk-back:not(.tlk-back-k3){background-image:url(/pics/ycw-btn-ic-back.webp),linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04))!important;background-size:58%,100% 100%!important;background-position:center,center!important;background-repeat:no-repeat!important}
-:is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) [data-gm="pftour"].tlk-tool{background-image:url(/pics/ycw-btn-ic-hint.webp),linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04))!important;background-size:60%,100% 100%!important;background-position:center,center!important;background-repeat:no-repeat!important}
 :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) :is(.tlk-home-k3,.tlk-back-k3){background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04))!important;border-image:none!important;border:0!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 0 0 1.5px rgba(255,255,255,.8),0 6px 18px rgba(30,27,75,.12)!important}
 :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk.tlk-tile.shk-tile.shk-lmt{box-shadow:inset 0 0 0 2px #F5B82E,inset 0 1.5px 0 rgba(255,255,255,.95),0 0 30px rgba(255,200,60,.5),0 8px 20px rgba(30,27,75,.12)!important}
 :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk.tlk-tile.shk-tile.shk-tag{background:transparent!important;box-shadow:none!important}
@@ -210,14 +207,103 @@ body.shk-on :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw,#gm-cel,#ycworld,#hlx,.hpb
 body.shk-on :is(.shk-drift,.shk-drift2,.shk-cl,.shk-rays,.shk-sp,.shk-float,.ycl,.ycb-spark),body.shk-on .ycw-l>.ycw-pic,body.shk-on :is(#sh-home,.shk-page,.ycn) .tlk.tlk-tile,body.shk-on :is(#hlx,#tlms,#ohsky),body.shk-on :is(#hlx,#tlms,#ohsky) *{animation:none!important}
 /* READ IT CLEARLY (Esti 2026-11-30: "the text on the glass needs to be clear ... maybe make it bigger print"). The glass stays clear; the
    words sit on a soft light reading band and are bigger. */
-:is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-tlab{font-size:15px!important;max-width:110px!important;background:rgba(255,251,240,.92)!important;padding:3px 9px!important;text-shadow:none!important}
-:is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-ltx small{font-size:14px!important}
+:is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-tlab{font-size:16px!important;max-width:110px!important;background:rgba(255,251,240,.92)!important;padding:3px 9px!important;text-shadow:none!important}
+:is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-ltx small{font-size:16px!important}
 :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-ltx b{font-size:22px!important}
 :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) :is(.shk-ltx small,.shk-ltx b,.shk-card h2,.shk-card h3,.shk-card p,.shk-card small,.shk-card b,.tlk-tile b,.tlk-tile small,.tlk-tile span:not(.tlk-ic):not(:has(img)),.shk-lnote,.ycq-head,.shm-note,.shm-goalrow){background:rgba(255,251,240,.86)!important;border-radius:8px!important;padding:1px 7px!important;-webkit-box-decoration-break:clone;box-decoration-break:clone;text-shadow:none!important;color:#1E1B4B!important;-webkit-text-fill-color:#1E1B4B!important}
 :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) :is(.shk-ltx,.shk-card,.tlk-tile) :is(b,small,span,p) :is(b,small,span,em,strong){background:none!important;padding:0!important}
 :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-ltx small{color:#1D4ED8!important;-webkit-text-fill-color:#1D4ED8!important}
-:is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk.tlk-main{font-size:20px!important;background:linear-gradient(180deg,#FFE27A,#F5B82E)!important;color:#3E2C00!important;-webkit-text-fill-color:#3E2C00!important;text-shadow:none!important}`; document.head.appendChild(s); }
+:is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk.tlk-main{font-size:20px!important;background:linear-gradient(180deg,#FFE27A,#F5B82E)!important;color:#3E2C00!important;-webkit-text-fill-color:#3E2C00!important;text-shadow:none!important}
+/* EASY TO READ, EASY TO FIND (HoS 2026-11-30, through staff: "it's still hard to read things. The buttons are still hard to read ... It has to be
+   clear, cleaner ... we have the graphic background, but the kids can see what things are ... play around with the opacity so it's clearer").
+   This replaces ALL CLEAR GLASS and READ IT CLEARLY above (the newer ask wins). The world pictures stay; only what sits on them changes:
+   - every card, ledge, plaque, chip and note is near-solid white (94%) with a soft edge, so no word ever sits on the picture;
+   - every button wears the button kit's own faces again (solid white quiet buttons and tiles, the gold main button), never clear glass;
+   - words are dark ink with no glow; nothing smaller than 16 px; tile titles 20 px; the main thing to do is the biggest and brightest;
+   - the picture is dimmed where the content sits (a scrim) and shows fully at the edges, and on the home everywhere but under the ledge;
+   - CALM IDLE: after 8 quiet seconds the cards ease to 85% so the picture shows a little more; any touch, key or mouse brings them back at
+     once. Never below 85%, never blinking, off with reduce motion. No blur (Chromebooks, Esti 2026-11-30). Contrast table: docs/SHELL-READABILITY.md */
+body{--shk-a:.94}
+body.shk-calm{--shk-a:.85}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) :is(.shk-card,.shk-ledge,.shk-plaque,.shk-chip,.shk-lnote,.ycq-board,.ycq-head,.shm-goalrow,.shm-note,.tlk-box){background:rgba(255,255,255,var(--shk-a))!important;background-image:none!important;border:1.5px solid rgba(30,27,75,.14)!important;border-image:none!important;box-shadow:0 10px 30px rgba(15,12,40,.22)!important;filter:none!important;transition:background-color 1.2s ease}
+body:not(.shk-calm):not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) :is(.shk-card,.shk-ledge,.shk-plaque,.shk-chip,.shk-lnote,.ycq-board,.ycq-head,.shm-goalrow,.shm-note,.tlk-box){transition:none}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-card :is(.shk-card,.shk-lnote,.tlk-box,.shm-goalrow,.shm-note){box-shadow:none!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-plaque{border:2px solid #E9C46A!important;border-radius:20px!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-chip :is(small,b){background:none!important;box-shadow:none!important;border:0!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-chip{height:auto!important;min-height:52px;padding:4px 14px 4px 6px!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-chip small{font-size:16px!important;letter-spacing:0!important;text-transform:none!important;padding:0!important;color:#4B4870!important;-webkit-text-fill-color:#4B4870!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-chip :is(b,.tlk-pill){font-size:20px!important;padding:0!important;margin-top:0!important;background:none!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-dollar{background:radial-gradient(circle at 35% 30%,#4ADE80,#15803D 72%)!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-face{background:radial-gradient(circle,#fff 0 58%,#E8EEF9 60%)!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) :is(.shk-ltx small,.shk-ltx b,.shk-card h1,.shk-card h2,.shk-card h3,.shk-card h4,.shk-card p,.shk-card small,.shk-card b,.shk-card span,.shk-card label,.tlk-tile b,.tlk-tile small,.tlk-tile span,.shk-lnote,.shk-tlab,.ycq-head,.shm-note,.shm-goalrow,.shk-plaque h1,.shk-plaque h2,.shk-plaque p,h2.sh-h,.tlk.tlk-quiet,.tlk.tlk-quiet *,.tlk.tlk-tile){background-color:transparent;text-shadow:none!important;color:#1E1B4B!important;-webkit-text-fill-color:#1E1B4B!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) :is(.shk-ltx small,.shk-ltx b,.shk-card h1,.shk-card h2,.shk-card h3,.shk-card h4,.shk-card p,.shk-card small,.shk-card b,.shk-card label,.tlk-tile b,.tlk-tile small,.tlk-tile span:not(.tlk-ic):not(:has(img)):not(.tlk-pill),.shk-lnote,.ycq-head,.shm-note,.shm-goalrow,.shk-card>h3,.shk-card>p):not(.tlk-pill):not(.shk-card):not(.shk-lnote):not(.shm-note):not(.shm-goalrow):not(.ycq-head){background:none!important;padding-left:0!important;padding-right:0!important;box-shadow:none!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-card.shk-card:has(>.shk-tiles)>:is(p,h2,h3,h4,label){background:none!important;box-shadow:none!important;padding:0!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-ltx small{color:#1D4ED8!important;-webkit-text-fill-color:#1D4ED8!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) h2.sh-h{background:rgba(255,255,255,var(--shk-a))!important}
+/* the button kit's own faces (src/UiKit.html): solid white quiet buttons, tiles and round buttons with the kit's edge and lift; gold main */
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk.tlk-quiet{background:var(--tlk-white,#fff)!important;background-image:none!important;border:2px solid #A5B4FC!important;border-image:none!important;box-shadow:var(--tlk-lift)!important;font-weight:800!important;font-size:max(17px,1em)!important;padding-left:18px!important;padding-right:18px!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk.tlk-quiet.tlk-small{font-size:16px!important;min-height:44px}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk.tlk-tile:not(.shk-tag){background:var(--tlk-white,#fff)!important;background-image:none!important;border:2px solid #C7D2FE!important;border-image:none!important;box-shadow:var(--tlk-lift)!important;border-radius:18px!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk.tlk-tile.shk-tile:not(.shk-tag):not(.shk-lmt){padding:12px 14px!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk.tlk-tile.shk-tile.shk-lmt{padding:14px 16px!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-lmain.shk-hasgo .tlk.tlk-tile.shk-tile.shk-lmt{padding-bottom:74px!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk.tlk-tile.shk-tile.shk-lmt{background:linear-gradient(180deg,#FFF8E6,#FCEBC2)!important;border:3px solid #F5B82E!important;box-shadow:0 0 0 4px rgba(245,184,46,.35),0 10px 24px rgba(30,27,75,.22)!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk.tlk-tile.shk-tile.shk-tag{background:transparent!important;box-shadow:none!important;border:0!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-tag .shk-stone{background:linear-gradient(180deg,#FFFFFF,#F3E6C4)!important;border:2px solid #D9C08A!important;box-shadow:0 5px 0 #D9C08A,0 8px 16px rgba(30,27,75,.2)!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-tag.shk-more .shk-stone{color:#1E1B4B!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-tlab{background:none!important;box-shadow:none!important;padding:0 2px!important;font-size:17px!important;line-height:1.15!important;max-width:104px!important;font-weight:800!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk.tlk-tile.shk-tile.shk-tag{width:104px!important;flex:0 0 104px!important;overflow:visible!important}
+@media (min-width:601px){body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-ltags{gap:8px!important;flex-wrap:nowrap}body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-lmain{flex:0 0 300px}}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) :is(.tlk-x,.tlk-home,.tlk-back,.tlk-tool){background-color:#fff!important;border:2px solid #A5B4FC!important;box-shadow:var(--tlk-lift)!important;color:#1E1B4B!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) :is(.tlk-home:not(.tlk-home-k3),.tlk-back:not(.tlk-back-k3)){background-image:var(--shk-ic)!important;background-size:62%!important;background-position:50% 48%!important;background-repeat:no-repeat!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk-home:not(.tlk-home-k3){--shk-ic:url(/pics/ycw-btn-ic-home.webp)}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk-back:not(.tlk-back-k3){--shk-ic:url(/pics/ycw-btn-ic-back.webp)}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) :is(.tlk-home-k3,.tlk-back-k3){background:#fff!important;font-size:16px!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk.tlk-main{font-size:21px!important;min-height:56px;padding-left:28px!important;padding-right:28px!important;border:0!important;border-image:none!important;border-radius:14px!important;background:linear-gradient(180deg,#FFE27A,#F5B82E)!important;color:#3E2C00!important;-webkit-text-fill-color:#3E2C00!important;text-shadow:none!important;box-shadow:var(--tlk-lift-gold),inset 0 0 0 2px #D99A0B!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk.tlk-main.tlk-small{font-size:18px!important;min-height:48px}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk:is(.tlk-main,.tlk-quiet)[disabled]{background:#E5E7EB!important;color:#4B5563!important;-webkit-text-fill-color:#4B5563!important;box-shadow:none!important}
+/* information pills: the kit's own colors, solid, at least 16 px */
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk-pill{-webkit-text-fill-color:currentColor!important;font-size:16px!important;font-weight:800!important;text-shadow:none!important;padding:3px 10px!important;letter-spacing:.02em!important;box-shadow:none!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk-pill.tlk-pill.tlk-money{-webkit-text-fill-color:currentColor!important;background:var(--tlk-money-bg)!important;color:var(--tlk-money-fg)!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk-pill.tlk-pill.tlk-prog{-webkit-text-fill-color:currentColor!important;background:var(--tlk-prog-bg)!important;color:var(--tlk-prog-fg)!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk-pill.tlk-pill.tlk-now{-webkit-text-fill-color:currentColor!important;background:var(--tlk-now-bg)!important;color:var(--tlk-now-fg)!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk-pill.tlk-pill.tlk-rank{-webkit-text-fill-color:currentColor!important;background:var(--tlk-rank-bg)!important;color:var(--tlk-rank-fg)!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk-pill.tlk-pill.tlk-lock{-webkit-text-fill-color:currentColor!important;background:#E2E8F0!important;color:#334155!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk-pill.tlk-pill.tlk-subj{-webkit-text-fill-color:currentColor!important;background:var(--tlk-subj-bg)!important;color:var(--tlk-subj-fg)!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk-pill :is(*){-webkit-text-fill-color:currentColor!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-chip .tlk-pill.tlk-pill.tlk-money{background:none!important;color:#065F46!important}
+/* bigger words: nothing under 16 px; tile titles 20 px */
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) :is(.shk-card,.shk-ledge,.shk-lnote,.tlk-tile,.ycq-board) :is(small,p,span,label,em,li,td,th){font-size:max(16px,1em)}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) :is(.shk-card,.tlk-tile,.shk-ltx,.ycq-board) small{font-size:16px!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk.tlk-tile.shk-tile:not(.shk-tag) b{font-size:max(20px,1em)!important;line-height:1.2}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-ltx b{font-size:24px!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-lnote{font-size:17px!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk-box small{font-size:16px!important;opacity:1!important;text-transform:none!important;letter-spacing:0!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) :is(.shk-body>h2,.shk-body>h3,.shk-body>p,.shk-body>.shp-h,.shp-main>.shp-h,.shp-cols>.shp-h){width:fit-content;max-width:100%;box-sizing:border-box;background:rgba(255,255,255,var(--shk-a))!important;padding:6px 14px!important;border-radius:14px;text-shadow:none!important;box-shadow:0 6px 18px rgba(15,12,40,.2)}
+/* the scrim: the picture is dimmed where the content sits and shows fully at the edges; the home's picture is open except under the ledge */
+.shk-page>.shk-bg .shk-veil,.shk-page>.shk-bg .shk-veil.shk-noveil{display:block!important;background:linear-gradient(90deg,rgba(15,12,40,.04),rgba(15,12,40,.30) max(0px,calc(50% - 600px)),rgba(15,12,40,.30) min(100%,calc(50% + 600px)),rgba(15,12,40,.04))!important}
+#sh-home>.shk-bg .shk-veil{background:linear-gradient(180deg,rgba(15,12,40,.16) 0,rgba(15,12,40,0) 16%,rgba(15,12,40,0) 55%,rgba(15,12,40,.34) 100%)!important}
+.shk-pop .shk-scrim{background:rgba(15,12,40,.45)!important}
+@media (max-width:600px){
+ .shk-page>.shk-bg .shk-veil{background:rgba(15,12,40,.28)!important}
+ /* EVERY PLACE IN VIEW ON A PHONE (HoS 2026-11-30/12-01: "they shouldn't be fishing around looking for stuff"): the place row is a grid of
+    three across, never a row that scrolls sideways with places hidden off the edge. */
+ body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-ltags{align-self:stretch!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 6px!important;overflow:visible!important;padding:2px 0 0!important;justify-items:center}
+ body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) :is(.shw-row,.shw-done) .t b{font-size:16px!important}body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) :is(.shw-row,.shw-done) .t span{font-size:18px!important;-webkit-line-clamp:3!important}   /* the place row starts at its first place (My map), never cut off on the left */
+ body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk.tlk-tile.shk-tile.shk-tag{width:100%!important;max-width:120px;flex:none!important}
+ body:not(#shk-z) .shk-page .shk-ledge:has(.shk-lmain){position:relative!important;left:auto!important;bottom:auto!important;transform:none!important;width:100%!important;margin:14px 0 20px!important}   /* a full page with a big ledge (My money): the ledge follows the page instead of covering it */
+ body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-ltx .tlk-pill{white-space:normal!important;max-width:100%}
+ body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-tlab{font-size:17px!important;max-width:100%!important}
+ body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-ltx b{font-size:21px!important}
+ body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-chip small{font-size:16px!important}
+ body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-chip :is(b,.tlk-pill){font-size:18px!important}}
+@media (prefers-reduced-motion:reduce){body.shk-calm{--shk-a:.94}}`; document.head.appendChild(s); }
 css();
+/* CALM IDLE (HoS 2026-11-30): after 8 quiet seconds on a new-shell screen the cards ease to 85% (body.shk-calm, CSS above) so the picture shows a
+   little more; any touch, key, mouse move or scroll brings them back to 94% at once. Never with reduce motion. One timer, reset on activity only. */
+(function(){ if(REDUCE) return; let t=0; const b=()=>document.body;
+ const wake=()=>{ clearTimeout(t); const d=b(); if(d&&d.classList.contains('shk-calm')) d.classList.remove('shk-calm'); t=setTimeout(()=>{ const e=b(); if(e&&e.classList.contains('shk-on')) e.classList.add('shk-calm'); },8000); };
+ ['pointerdown','pointermove','keydown','touchstart','wheel','scroll'].forEach(k=>document.addEventListener(k,wake,{capture:true,passive:true})); wake(); })();
 /* Who he is: grade from his own map (the same rule ClassMode uses); the shell is for grade 2 and up, never under a K-1 game. */
 function grade(){ try{ const m=window.TL_MAP; if(m&&typeof A!=='undefined'&&A.st&&String(m.sid||'')===String(A.st.id)) return m.grade; }catch(e){} return null; }
 function on(){ const g=grade(); return g!=null&&g!==''&&Number(g)>=2&&!document.body.classList.contains('k1-home'); }
@@ -236,6 +322,7 @@ function page(o){ o=o||{}; const K=window.TLK, w=W(o.world), el=document.createE
  el.innerHTML=scene(o.scene,w,o)+top+`<div class="shk-body">${o.body||''}</div>`; return mount(el,o); }
 function pop(o){ o=o||{}; const K=window.TLK, w=W(o.world), el=document.createElement('div'); el.id='shk-'+o.id; el.className='shk-pop shk-w-'+w+(o.cls?' '+o.cls:'');
  el.innerHTML=`<div class="shk-scrim" data-shk="x"></div><div class="shk-card" role="dialog" aria-modal="true" aria-label="${esc(o.title||'')}">${K?K.x('data-shk="x"','tr'):''}<div class="shk-plaque">${o.icon?ic(o.icon):''}<h2>${esc(o.title||'')}</h2></div><div class="shk-body" style="padding:0">${o.body||''}</div></div>`;
+ try{ if(window.TLK&&TLK.sfx) TLK.sfx('open'); }catch(e){}   /* a pop-up opens: one soft library sound */
  return mount(el,o); }
 function body(id,html){ const el=document.getElementById('shk-'+id); const b=el&&el.querySelector('.shk-body'); if(b) b.innerHTML=html; return b; }
 function close(id,how){ const i=id?stack.map(s=>s.id).lastIndexOf('shk-'+id):stack.length-1; if(i<0) return; const s=stack.splice(i,1)[0], el=document.getElementById(s.id);
@@ -258,13 +345,23 @@ function fly(world,open,o){ o=o||{}; const w=W(world); if(flying){ flying.end();
  document.body.appendChild(f); void f.offsetWidth; f.classList.add('go');
  let done=false; const end=()=>{ if(done) return; done=true; flying=null; f.classList.add('out'); setTimeout(()=>f.remove(),360); };
  flying={end}; f.addEventListener('click',e=>{ e.stopPropagation(); end(); }); setTimeout(end,d);
- try{ window.SND&&SND.whoosh&&SND.whoosh(); }catch(e){} }
+ try{ if(!(window.TLK&&TLK.sfx&&(TLK.sfx('warp')||TLK.sfx('page',{i:1})))) window.SND&&SND.whoosh&&SND.whoosh(); }catch(e){} }   /* the flight: the library's warp (else its whoosh), else the made-here whoosh */
 /* THE PLACES: each shell file adds its places here. def = {id, name, world:'k'|'c', icon, scene, door, order, sub(), pill(), show(), open()} */
 const PL=[];
 function place(d){ if(!d||!d.id) return; const i=PL.findIndex(x=>x.id===d.id); if(i>=0) PL.splice(i,1); PL.push(d); PL.sort((a,b)=>(a.order||50)-(b.order||50)); }
 const val=(f,d)=>{ try{ return typeof f==='function'?f():f; }catch(e){ return d; } };
 function unplace(id){ const i=PL.findIndex(x=>x.id===id); if(i>=0) PL.splice(i,1); }
-function places(world){ return PL.filter(d=>(!world||W(d.world)===world)&&val(d.show,true)!==false); }
+/* ONE ROUTE TO EACH THING (HoS 2026-12-01, docs/SHELL-ROUTES-AUDIT.md): these places open only from inside another place, never as their own
+   tile on the home or the Golden City (Trophy Hall and Music live in My profile). SHK.go(id) still opens them.
+   ONE DOOR (HoS approval 2026-12-01, docs/ONE-DOOR.md): the home has ONE Start and four doors (My learning, My money, Me, Free time);
+   everything else lives inside one of them: Torah Tracks, My Library, the Workshop and the Arena in My learning ('map'); Talk to my Rebbe and
+   Olam Haba in Me ('profile'). Free time flies him to the Golden City, where the Game Pavilion, the Store and the Canteen live. The parent page draws them with SHK.inside(parent). */
+const INSIDE={trophies:'profile',music:'profile',passport:'map',library:'map',workshop:'map',arena:'map',talk:'profile',olamhaba:'profile',crew:'work'};
+function places(world){ return PL.filter(d=>(!world||W(d.world)===world)&&!INSIDE[d.id]&&val(d.show,true)!==false); }
+/* is this place there for this boy (wherever it lives: on the home or inside another place) */
+function shown(id){ const d=PL.find(x=>x.id===id); return !!d&&val(d.show,true)!==false; }
+/* the places that live inside this one (in their order), shown ones only; skip = ids the page already draws itself */
+function inside(parent,skip){ skip=skip||[]; return PL.filter(d=>INSIDE[d.id]===parent&&skip.indexOf(d.id)<0&&d.id!=='trophies'&&d.id!=='music'&&val(d.show,true)!==false); }
 function tile(id,extra){ const d=PL.find(x=>x.id===id); if(!d) return ''; const sub=val(d.sub,''), pl=val(d.pill,'');
  return `<button type="button" class="tlk tlk-tile shk-tile${extra?' '+extra:''}" data-shgo="${esc(d.id)}"${d.door?` data-shdoor="${esc(d.door)}"`:''}>${ic(d.icon||'⭐',d.emoji)}<b>${esc(d.name)}</b>${sub?`<small>${esc(sub)}</small>`:''}${pl||''}</button>`; }
 function go(id){ const d=PL.find(x=>x.id===id); if(!d) return false; landed=null; const from=stack.length?(document.getElementById(stack[stack.length-1].id)||{}).className||'':'';
@@ -313,17 +410,17 @@ function shatter(el){ try{ if(!el||REDUCE) return; const r=el.getBoundingClientR
   html+=`<i class="shk-shard" style="--x:${(r.left+cx*w-3).toFixed(0)}px;--y:${(r.top+cy*h-3).toFixed(0)}px;--w:${(w+6).toFixed(0)}px;--h:${(h+6).toFixed(0)}px;--c:polygon(${pts.map(p=>p[0].toFixed(0)+'% '+p[1].toFixed(0)+'%').join(',')});--dx:${((rnd()-.5)*160).toFixed(0)}px;--dy:${(120+rnd()*320).toFixed(0)}px;--r:${((rnd()-.5)*120).toFixed(0)}deg;--d:${(rnd()*.08).toFixed(2)}s"></i>`; }
  box.innerHTML=html; document.body.appendChild(box); el.classList.add('shk-shattered'); setTimeout(()=>box.remove(),1000);
  setTimeout(()=>{ if(document.contains(el)){ el.classList.remove('shk-shattered'); el.classList.add('shk-reform'); setTimeout(()=>el.classList.remove('shk-reform'),500); } },950);
- try{ if(window.SND&&SND.on!==false&&SND.t) [2093,2637,3136,2349].forEach((f,i)=>SND.t(f,.18,'sine',i*.05,.025)); }catch(e){} }catch(e){} }
+ try{ if(window.TLK&&TLK.sfx&&TLK.sfx('pop')) return; }catch(e){} try{ if(window.SND&&SND.on!==false&&SND.t) [2093,2637,3136,2349].forEach((f,i)=>SND.t(f,.18,'sine',i*.05,.025)); }catch(e){} }catch(e){} }
 document.addEventListener('click',e=>{ const t=e.target; if(!t||!t.closest) return; const mr=t.closest('[data-shk-more]'); if(mr){ const l=mr.closest('.shk-ledge'); if(l) l.classList.add('open'); return; }
  const b=t.closest('.shk-ledge button'); if(b&&!b.disabled&&!b.classList.contains('yclocked')) shatter(b.closest('.shk-ledge')); },true);
 /* SOUNDS OF THE WORLD (docs/WORLD.md): a soft whoosh on every flight and a warm chime on a check mark. Made in the browser (no files).
    Quiet when his sound is off (SND.on, the corner menu's Sound). Added only if the page does not have them yet. */
 try{ if(typeof SND!=='undefined'&&SND&&typeof SND.t==='function'){
- if(!SND.whoosh) SND.whoosh=function(){ if(!this.on) return; try{ this.ctx=this.ctx||new (window.AudioContext||window.webkitAudioContext)(); const c=this.ctx, n=Math.floor(c.sampleRate*.9), b=c.createBuffer(1,n,c.sampleRate), d=b.getChannelData(0);
+ if(!SND.whoosh) SND.whoosh=function(){ if(!this.on) return; try{ if(window.TLK&&TLK.sfx&&(TLK.sfx('warp')||TLK.sfx('page',{i:1}))) return; }catch(e){} try{ this.ctx=this.ctx||new (window.AudioContext||window.webkitAudioContext)(); const c=this.ctx, n=Math.floor(c.sampleRate*.9), b=c.createBuffer(1,n,c.sampleRate), d=b.getChannelData(0);
   for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/n); const s=c.createBufferSource(), f=c.createBiquadFilter(), g=c.createGain(), t=c.currentTime; s.buffer=b; f.type='bandpass'; f.Q.value=1.1;
   f.frequency.setValueAtTime(320,t); f.frequency.exponentialRampToValueAtTime(1600,t+.45); f.frequency.exponentialRampToValueAtTime(520,t+.9); g.gain.value=.07; s.connect(f); f.connect(g); g.connect(c.destination); s.start(t); }catch(e){} };
- if(!SND.chime) SND.chime=function(){ [784,1175,1568].forEach((f,i)=>this.t(f,.5,'sine',i*.07,.045)); };
+ if(!SND.chime) SND.chime=function(){ try{ if(window.TLK&&TLK.sfx&&TLK.sfx('star')) return; }catch(e){} [784,1175,1568].forEach((f,i)=>this.t(f,.5,'sine',i*.07,.045)); };
 } }catch(e){}
-window.SHK={ledge,placeTag,cash,clock,chips,shatter,get landed(){ return landed; },ART,has,img,pic,scene,esc,page,pop,body,close,closeAll,fly,place,unplace,places,tile,go,mark,openLesson,on,grade,young,money,call,ic,workDone,get reduce(){ return REDUCE; },get open(){ return stack.map(s=>s.id.replace(/^shk-/,'')); }};
+window.SHK={ledge,placeTag,inside,shown,cash,clock,chips,shatter,get landed(){ return landed; },ART,has,img,pic,scene,esc,page,pop,body,close,closeAll,fly,place,unplace,places,tile,go,mark,openLesson,on,grade,young,money,call,ic,workDone,get reduce(){ return REDUCE; },get open(){ return stack.map(s=>s.id.replace(/^shk-/,'')); }};
 })();
 </script>

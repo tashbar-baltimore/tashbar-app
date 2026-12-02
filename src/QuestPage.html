@@ -491,6 +491,7 @@ font:600 20px 'Barlow',sans-serif;backdrop-filter:blur(6px);transition:transform
 .pip.cur{background:var(--wg);animation:pulse 1.1s ease-in-out infinite}
 .stage{max-width:1440px!important;gap:22px}
 .stage.withp{grid-template-columns:minmax(300px,1fr) minmax(380px,1.2fr)}
+@media (max-width:860px){.stage.withp{grid-template-columns:minmax(0,1fr)}.stage.withp>*{min-width:0;max-width:100%}}
 .qcard{min-height:calc(100vh - 220px);display:flex;flex-direction:column;border-radius:26px!important;border-top:0!important;padding:clamp(22px,3vw,44px)!important;box-shadow:0 2px 4px rgba(30,27,75,.06),0 24px 60px rgba(30,27,75,.16)}
 .qcard::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;border-radius:26px 26px 0 0;background:var(--wg)}
 .how{padding-block:14px!important;display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:start;border:0!important;border-radius:18px!important;padding:18px 22px!important;margin-bottom:clamp(12px,2.4vh,22px);background:linear-gradient(135deg,#EEF2FF,#FAE8FF)!important;font-size:clamp(19px,min(1.7vw,3.2vh),25px);line-height:1.45}
@@ -1338,7 +1339,7 @@ const a=RI(305,990), b=RI(108,a-50); return N(`${a} − ${b} = ?`, a-b, 'Start w
 'MATH.MEAS.L03.04': {name:'Count money and make change',
 how:['A quarter is 25¢, a dime is 10¢, a nickel is 5¢, a penny is 1¢.','Count the biggest coins first, then add the smaller ones.','Change = what you paid − the price. $1 = 100¢.'],
 gen(){ if(Math.random()<.5){ const q=RI(0,3),d=RI(0,4),n=RI(0,3),p=RI(0,4), t=q*25+d*10+n*5+p; if(q+d+n+p===0||t>100) return this.gen(); const w=(k,c)=>k+' '+(k===1?c:c==='penny'?'pennies':c+'s'), L=[[q,'quarter'],[d,'dime'],[n,'nickel'],[p,'penny']].filter(x=>x[0]>0).map(x=>w(x[0],x[1])); return N(`How many cents? ${L.join(', ')}`, t, 'Quarters 25¢ each, dimes 10¢, nickels 5¢, pennies 1¢.', {unit:'¢'}); }
-const item=PICK(['pencil','eraser','ruler','notebook','sticker']); const pr=RI(1,19)*5; return N(`A ${item} costs ${pr}¢. You pay with $1. How much change, in cents?`, 100-pr, '$1 is 100¢. Count up from the price to 100, or subtract.', {unit:'¢'}); }},
+const item=PICK(['pencil','marker','ruler','notebook','sticker']); const pr=RI(1,19)*5; return N(`A ${item} costs ${pr}¢. You pay with $1. How much change, in cents?`, 100-pr, '$1 is 100¢. Count up from the price to 100, or subtract.', {unit:'¢'}); }},
 'MATH.OPS.L05.01': {name:'Multiply multi-digit numbers',
 how:['Break the bigger number into parts: 34 × 6 = 30 × 6 + 4 × 6 = 180 + 24 = 204.','For 2-digit × 2-digit, multiply by the ones, then by the tens, then add.','Estimate first to check: 48 × 21 is about 50 × 20 = 1,000.'],
 gen(){ if(Math.random()<.5){ const a=RI(112,899), b=RI(3,9); return N(`${a} × ${b} = ?`, a*b, 'Multiply the hundreds, tens and ones by the small number, then add the parts.'); }
@@ -1770,7 +1771,7 @@ function tlAdvance(st){ if(!st||!st.place) return; let moved=false;
 Object.keys(st.place).forEach(c=>{ const P=tlPath(st,c); if(!P) return; const win=tlWindow(st,c);
 if(st.boss[c]&&win.length&&win.every(id=>mastered(st,id))){ const i=P.indexOf(win[win.length-1])+1; if(i<P.length){ st.win[c]={stamp:st.place[c].stamp,start:P[i]}; st.boss[c]=false; st.builds=(st.builds||0)+1; moved=true; } } });
 if(moved){ saveStudent(st); toast('The road ahead is open! Your next skills are ready.'); } }
-function tlFindLevelCard(st){ if(!st||(st.place&&st.place.MATH)) return '';
+function tlFindLevelCard(st){ if(!st||(st.place&&st.place.MATH)||!window.TL_LEVEL_CHECK_ON) return '';   /* HoS 2026-12-01: no level check */
 return `<div class="tlfind"><span class="tli" aria-hidden="true">\u{1F9ED}</span><div class="tlt"><b>Find your math level</b><small>A quick check of a few questions. Then your own math lineup is ready.</small></div><button class="btn big" type="button" onclick="tlFindLevel()">Start</button></div>`; }
 function tlFindLevel(){ try{ sessionStorage.setItem('tl-check',JSON.stringify({token:SRV.token,at:Date.now()})); }catch(e){}
 run('msAppUrl').then(u=>{ overlay(`<div class="oe">\u{1F9ED}</div><h2>Find your math level</h2><p>A few questions to find where your math path starts.</p><a class="btn go big" target="_top" href="${esc(u+'?pl=1&check=1')}">Open the check</a>`); })
@@ -1865,6 +1866,8 @@ level(){ [392,523,659,784,1047,1319,1568].forEach((f,i)=>this.t(f,.22,'square',i
 thunk(){ this.t(110,.25,'sine',0,.25); this.t(1568,.3,'triangle',.12,.08); },
 boss(){ this.t(150,.18,'sawtooth',0,.08); this.t(90,.3,'sine',.05,.2); }
 };
+/* HoS 2026-11-30: a question that asks him to read a word never says that word out loud (he would hear the answer before he sounds it out) */
+function hideReadWord(t){ return String(t==null?'':t).replace(/\bRead (the word )?["“*][A-Za-z'’-]{1,20}["”*]/g,'Read this word'); }
 function speak(text){ try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.rate=.95; speechSynthesis.speak(u);}catch(e){ toast('Read-aloud isn’t available on this device.'); } }
 const FXL=()=>document.getElementById('fx');
 function burst(el,colors,n){ if(RM||!el) return; const r=el.getBoundingClientRect(); const x=r.left+r.width/2, y=r.top+r.height/2;
@@ -2051,10 +2054,15 @@ return `<div class="seg ${it.phase===ph?'cur':''}"><span class="sl">${lab}</span
 let boss='';
 if(p.kind==='boss'){ const right=p.results.filter(r=>r&&r.ok).length; boss=`<div class="bossname" id="bossn"><span class="bf">${WORLD[c].bf}</span>${WORLD[c].boss}</div><div class="bosshp" aria-label="Boss strength">${p.items.map((x,k)=>`<i class="${k<right?'gone':''}"></i>`).join('')}</div>`; }
 let passage='';
+/* a picture that is really a story (several lines of words, some long, e.g. G7 READ.LIT.L08.02 "The Last Out") is shown as the
+   reading passage, title first, not squeezed into the emoji grid below (issue #670 grid made it a tiny unreadable strip) */
+const picStory=!it.p&&!it.picw&&it.pic&&String(it.pic).indexOf('\n')>0&&/[A-Za-z]{3}/.test(String(it.pic))&&String(it.pic).split('\n').some(r=>r.length>30);
+if(picStory){ const R=String(it.pic).split('\n'), T=R[0], X=R.slice(1).join('\n'); passage=`<aside class="passage"><h3>${esc(T)}<button class="say" data-act="say" data-text="${esc(X)}" aria-label="Read the passage aloud">🔊</button></h3><div class="pt">${esc(X).replace(/\n/g,'<br>')}</div></aside>`; }
 if(it.p){ const P=PASS[it.p]; const T=P?P.title:'Read', X=P?P.text:it.p; passage=`<aside class="passage"><h3>${esc(T)}<button class="say" data-act="say" data-text="${esc(X)}" aria-label="Read the passage aloud">🔊</button></h3><div class="pt">${esc(X).replace(/\n/g,'<br>')}</div></aside>`; }
 const how= it.phase==='teach'&&it.how?`<div class="how"><b>How to do it</b><p>${esc(it.how)}</p></div>`:'';
 let body='';
-if(it.tape!==undefined) body+=tapeSVG(it.tape); if(it.pic) body+='<div class="tlpic'+(it.picw?' tlpic-long tlpic-rows':'')+'" aria-hidden="true">'+esc(it.pic)+'</div>';
+if(it.tape!==undefined) body+=tapeSVG(it.tape); if(it.pic&&!picStory){ const rows=String(it.pic).split('\n'), cols=rows.length>1&&!it.picw?Math.max.apply(null,rows.map(r=>Array.from(r.replace(/[\uFE0F\u200D\s]/g,'')).length)):0;   /* issue #670, KIT-WISHLIST 34: an array picture keeps its rows on a phone */
+ body+='<div class="tlpic'+(it.picw?' tlpic-long tlpic-rows':'')+(cols?' tlpic-grid':'')+'"'+(cols?' style="--cols:'+cols+'"':'')+' aria-hidden="true">'+esc(it.pic)+'</div>'; }
 if(it.t==='mc') body+=`<div class="opts">${it.shown.map((o,k)=>{ let cls=''; if(locked&&o===it.correct) cls=p.fb.ok?'right':'reveal'; if(locked&&!p.fb.ok&&o===p.sel) cls='miss';
 return `<button class="opt ${cls}" data-act="pick" data-k="${k}" ${locked||cooling?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(o)}</span></button>`; }).join('')}</div>`;
 if(it.t==='num') body+=`<form class="numrow" data-act="numform"><label for="numin" class="vh">Your answer</label><input id="numin" class="numin ${locked&&p.fb.ok?'ok':''}" inputmode="decimal" autocomplete="off" placeholder="${it.unit==='$'?'$':it.unit==='¢'?'¢':'Your answer'}" ${locked||cooling?'disabled':''} value="${locked?esc(p.sel||''):''}"><button class="btn go" ${locked?'disabled':''}>Check</button></form>${locked||cooling?'':tlPhotoTools()}`;
@@ -2072,7 +2080,7 @@ const next= locked?`<button class="btn go big nextbtn" data-act="next" id="nextb
 const ic=p.kind==='boss'?WORLD[c].bf:WORLD[c].icon;
 return `<div class="play" style="--wc:${WCOL[c]};--wg:${p.kind==='boss'?WG.BOSS:WG[c]}"><div class="phero" data-icon="${ic}"><button class="icon-btn" data-act="quit" aria-label="Leave the mission">✕</button><span class="pi" aria-hidden="true">${ic}</span><div class="t"><small>${WORLD[c].name}${p.kind==='retry'?' · Practice round':p.kind==='boss'?' · Boss':''}</small><b>${esc(p.title)}</b></div>
 <span class="combo ${p.bump?'bump':''}" id="combo">${p.combo>=2?'🔥 '+p.combo+' in a row':''}</span><span class="qn">${p.i+1} / ${p.items.length}</span></div>${trail}${boss}
-<div class="stage ${passage?'withp':''}">${passage}<div class="qcard">${how}<div class="qrow"><p class="qtext ${it.pre?'pre':''} ${!it.pre&&!it.how&&!it.p&&it.q.length<34?'short':''}">${esc(it.q).replace(/\n/g,'<br>')}</p><button class="say" data-act="say" data-text="${esc(it.q)}" aria-label="Read the question aloud">🔊</button></div>${body}${fb}${next}</div></div></div>`;
+<div class="stage ${passage?'withp':''}">${passage}<div class="qcard">${how}<div class="qrow"><p class="qtext ${it.pre?'pre':''} ${!it.pre&&!it.how&&!it.p&&it.q.length<34?'short':''}">${esc(it.q).replace(/\n/g,'<br>')}</p><button class="say" data-act="say" data-text="${esc(hideReadWord(it.q))}" aria-label="Read the question aloud">🔊</button></div>${body}${fb}${next}</div></div></div>`;
 }
 const CHEERS=['Yes!','Nailed it!','Right on!','That’s it!','Sharp!','Solid!','Exactly!'];
 function answer(ans,el){

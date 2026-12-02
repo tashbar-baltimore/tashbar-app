@@ -5498,11 +5498,11 @@ const SSB6={
     "h": "Carries out laws."
    },
    {
-    "q": "What is the Constitution? The plan for America's government, a ship, or a famous song?",
+    "q": "What is the Constitution? The plan for America's government, the Declaration of Independence, or the Bill of Rights?",
     "o": [
      "the plan for America's government",
-     "a ship",
-     "a famous song"
+     "the Declaration of Independence",
+     "the Bill of Rights"
     ],
     "pic": "📜",
     "h": "Read the first explanation."
@@ -13226,7 +13226,7 @@ const S=window.TL_SS||{};
 /* HOLD (CHANGE 2320 / install list 2325): the two Holocaust lessons stay in the file but are NOT shown to boys until staff approve.
    Held skills are skipped in the panel, the unlock order, coreList and any SS path, so a level finishes without them.
    To release one, delete its ID from this list (one line). Placement / StaffGrid still count them as built. */
-window.TL_SS_HOLD=['SS.JHIST.L08.04','SS.JHIST.L09.01'];
+window.TL_SS_HOLD=['SS.JHIST.L09.01'];   /* SS.JHIST.L08.04 released 2026-12-01 in quiet mode (HoS, issue #469) */
 const HOLD=id=>(window.TL_SS_HOLD||[]).indexOf(id)>=0;
 const ORDER=Object.keys(S).filter(id=>!HOLD(id));
 try{ Object.keys(S).forEach(k=>{ const sk=S[k]; if(!sk||!Array.isArray(sk.re)||!sk.re.length) return; const txt=sk.re.map(r=>typeof r==='string'?r:(r&&r.how)||'').filter(Boolean); if(!txt.length) return; ['teach','practice','check'].forEach(ph=>(sk[ph]||[]).forEach(it=>{ if(it&&typeof it==='object'&&!it.re) it.re=txt; })); }); }catch(e){ console.error('social re-teach hook',e); }

@@ -1,0 +1,34 @@
+<!-- PortalClasses.html (ONE DOOR, HoS approval 2026-12-01, docs/ONE-DOOR.md): Administration › Grades and classes › Classes, in the staff portal.
+     The classic staff screen's "Students → Classes" view (#1104; docs/one-door/STAFF-FEATURES.md rows 56, 57): every class with its teacher, its
+     time and its boys (the Head of School sees every teacher's classes; a teacher sees his own), and for the Head the boys in no class.
+     Every boy's name opens his page. Server call (existing, src/ClassesBucket.js): sgClasses(token). Read only. -->
+<style>
+#tp .cl2-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#tp .cl2-card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 16px}
+#tp .cl2-card h3{font-size:17px;font-weight:800;margin:0 0 4px}#tp .cl2-card .m{color:var(--mut);font-size:14px;margin:0 0 8px}
+#tp .cl2-boys{display:flex;flex-wrap:wrap;gap:6px 12px}
+#tp .cl2-mine{border-color:#f2b84b}
+@media (max-width:700px){ #tp .cl2-grid{grid-template-columns:1fr} }
+</style>
+<script>
+(function wait(){
+ if(!window.TL_PORTAL||!TL_PORTAL.add) return setTimeout(wait,60);
+ var K=TL_PORTAL.kit, P=K.P, esc=K.esc, call=K.call, tok=K.tok;
+ var C=P.CL2={d:null,err:''};
+ function load(){ C.d=null; C.err=''; K.render(); call('sgClasses',tok()).then(function(d){ C.d=d||{classes:[],boys:{}}; if(P.view==='classes') K.render(); }).catch(function(e){ C.err=String(e&&e.message||e); if(P.view==='classes') K.render(); }); }
+ function boyB(id,n){ return '<button type="button" class="p-nm" data-boy="'+esc(id)+'">'+esc(n)+'</button>'; }
+ function html(){ var h=K.head('Administration › Grades and classes','Classes','');
+  h+='<div class="p-w p-band">';
+  if(C.err) return h+'<div class="p-note">Could not load: '+esc(C.err)+'</div></div>'+K.foot();
+  if(!C.d) return h+'<p class="p-lead">Loading…</p></div>'+K.foot();
+  var B=C.d.boys||{}, L=C.d.classes||[], inCls={};
+  L.forEach(function(c){ c.sids.forEach(function(s){ inCls[s]=1; }); });
+  h+=L.length?'<div class="cl2-grid">'+L.map(function(c){ var when=[c.period?'Period '+c.period:'',c.from&&c.to?c.from+'–'+c.to:''].filter(Boolean).join(' · ');
+   return '<div class="cl2-card'+(c.mine?' cl2-mine':'')+'"><h3>'+esc(c.name)+'</h3><p class="m">'+esc([c.staff,c.subject,when].filter(Boolean).join(' · '))+' · '+c.sids.length+' boy'+(c.sids.length===1?'':'s')+'</p><div class="cl2-boys">'+c.sids.map(function(s){ return boyB(s,(B[s]&&B[s][0])||s); }).join('')+'</div></div>'; }).join('')+'</div>'
+   :'<p class="p-lead">No classes yet. Make one in Teachers › Class now.</p>';
+  if(C.d.head){ var none=Object.keys(B).filter(function(s){ return !inCls[s]; }).sort(function(a,b){ return String(B[a][0]).localeCompare(String(B[b][0])); });
+   if(none.length) h+='<div class="cl2-card" style="margin-top:14px"><h3>Boys in no class ('+none.length+')</h3><div class="cl2-boys">'+none.map(function(s){ return boyB(s,B[s][0]+(B[s][1]?' ('+(B[s][1]==='K'?'K':'Gr '+B[s][1])+')':'')); }).join('')+'</div></div>'; }
+  return h+'</div>'+K.foot(); }
+ TL_PORTAL.add('classes',{ load:load, html:html });
+})();
+</script>

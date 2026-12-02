@@ -22,6 +22,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #F5B301!important;outline
 .opt{min-height:68px;padding:18px 20px!important;font-size:22px!important}
 .tile{min-height:56px;padding:14px 18px!important;font-size:21px!important}
 .tlpic:not(.tlpic-long){font-size:clamp(40px,8vw,64px)!important}
+.tlpic.tlpic-grid{white-space:pre!important;letter-spacing:2px;font-size:min(clamp(40px,8vw,64px),calc((100vw - 110px) / var(--cols,4) / 1.3))!important}   /* issue #670: an array (rows of emoji) fits its longest row, never wraps */
 /* rows of squares (a bar graph lying down, MATH.STAT.L03.01 check questions): one row per line, never wrapped, so every square stays with its day */
 .tlpic.tlpic-rows{font-size:clamp(20px,5vw,32px);letter-spacing:2px;line-height:1.5;white-space:pre;text-align:left;width:max-content;max-width:100%;overflow-x:auto;margin:6px auto 14px}
 /* a long story picture (reading check questions, marked tlpic-long by the reading pack) wraps like a page and keeps its line breaks */
@@ -110,12 +111,14 @@ try{ new MutationObserver(()=>wrap()).observe(document.documentElement,{childLis
 @media print{#tlclock{display:none}}`;
  document.head.appendChild(css); document.body.appendChild(el);
  const F=[...el.querySelectorAll('.tlc-f')]; let k=0; F[0].classList.add('on');
- function tick(){ const d=new Date(), h=d.getHours(), m=d.getMinutes(), sec=d.getSeconds();
+ function tick(){ if(document.body.classList.contains('shk-on')) return;   /* Chromebook speed (2026-11-30): the new look hides this clock and shows its own */
+  const d=new Date(), h=d.getHours(), m=d.getMinutes(), sec=d.getSeconds();
   const rot=(id,deg)=>{ const n=document.getElementById(id); if(n) n.setAttribute('transform',`rotate(${deg} 50 50)`); };
   rot('tlc-h',(h%12)*30+m*0.5); rot('tlc-m',m*6+sec*0.1); rot('tlc-s',sec*6);
   const H=h%12||12, dt=`${H}:${String(m).padStart(2,'0')}`, w=words(h,m);
-  document.getElementById('tlc-dt').textContent=dt; document.getElementById('tlc-ap').textContent=h<12?'morning':h<17?'afternoon':'evening'; document.getElementById('tlc-wd').textContent=w;
-  el.setAttribute('aria-label',`The time is ${dt}, ${w}. Tap to make the clock bigger.`); }
+  const put=(id,t)=>{ const n=document.getElementById(id); if(n.textContent!==t) n.textContent=t; };   /* written only when it changes: every write wakes the page's watchers */
+  put('tlc-dt',dt); put('tlc-ap',h<12?'morning':h<17?'afternoon':'evening'); put('tlc-wd',w);
+  const al=`The time is ${dt}, ${w}. Tap to make the clock bigger.`; if(el.getAttribute('aria-label')!==al) el.setAttribute('aria-label',al); }
  tick(); setInterval(tick,1000);
  setInterval(()=>{ if(el.classList.contains('big')) return; F[k].classList.remove('on'); k=(k+1)%F.length; F[k].classList.add('on'); },6000);
  el.addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); el.classList.toggle('big'); },true);

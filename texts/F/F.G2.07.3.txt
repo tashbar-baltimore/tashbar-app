@@ -1,0 +1,23 @@
+id: F.G2.07.3
+title: Sunrise
+grade: 2
+kind: chapter
+book: The Backyard Campout
+chapter: 3
+topic: Shmuli in Grade 2
+source: original
+pic: g2-camp-cover.webp
+---
+[pic: g2-camp-c3p1.webp]
+It was still dark. Thump, thump, thump. Hop was thumping his foot on Shmuli's sleeping bag. Shmuli sat up.
+===
+[pic: g2-camp-c3p2.webp]
+"Dov! Wake up!" he said. "It is time!" The boys crept outside. The sky was pink and gold.
+===
+[pic: g2-camp-c3p3.webp]
+The sun came up over the rooftops. It was the best sunrise ever. The boys sat and did not say a thing.
+===
+[pic: g2-camp-c3p4.webp]
+Then they saw the tent shake. Zzz. Zzz. Eli was still asleep, with Hop on his chest. Shmuli smiled. "We will tell him all about it."
+--- words
+sunrise: the time in the morning when the sun comes up

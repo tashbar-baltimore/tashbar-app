@@ -1,0 +1,355 @@
+<script>
+/* U_G4_WRIT_ESSAY.html: Grade 4 writing process, WRIT.ESSAY.L05 (Round 2): POW + W-W-W (.01), POW + TREE (.02), TIDE (.03), groups (.04), headings (.05), ARMS (.06), COPS (.07).
+   Built by https://claude.ai/code/session_01Ranvkmy5psGMsrkjXpFFHv. Plan: docs/lesson-redesign/plans/G4-WRIT.ESSAY.md.
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   - L(id, lesson): this unit's new-shape lesson. It replaces any older version of the same id (this file loads after every other
+     lesson file and after Core Growth), so never edit a shared data file for a Round 2 lesson.
+   - HOW(id, {'exact check question text': 'steps'}): "How to do it" boxes for this unit's check questions.
+   Rules for the lesson itself: docs/lesson-redesign/DESIGN.md (Round 2 and 6b Screen layout). No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
+
+  /* .01 POW + W-W-W (W.4.3a, W.4.5): plan a story before writing it. Shmuel's siddur, lost on the school bus. */
+  L('WRIT.ESSAY.L05.01', {
+    band: 'E45', style: 'workshop', pic: '📝',
+    today: 'Plan a story with POW and the W-W-W questions',
+    why: 'A story you plan first is a story people want to hear.',
+    hook: { kind: 'predict', pic: '🚌', m: { type: 'photo', id: 'writ-essay-siddur-bus', file: 'writ-essay-siddur-bus.webp', w: 1100, h: 620, alt: 'A worried boy kneels in the aisle of a school bus and looks under a seat for his siddur' },
+      t: 'Shmuel lost his siddur on the bus. He wants to write about it.',
+      q: 'What should he do before he writes?',
+      pay: '*Plan* first! Writers use *POW*.' },
+    learn: [
+      { t: '*POW*: Pick my idea. Organize my notes. Write and say more.',
+        act: { type: 'match', q: 'Shmuel plans his story.',
+          pairs: [['P: Pick my idea', 'The day the siddur slid away'], ['O: Organize my notes', 'One answer for each W question'], ['W: Write and say more', 'Sentences that add details']],
+          say: 'Match each POW step to what Shmuel does.',
+          how: ['First he chooses what the story is about.', 'Then he gets ready. Last he writes.'] } },
+      { t: '*W-W-W* notes answer: Who? When? Where? What does he want? What happens? How does it end? How does he feel?',
+        act: { type: 'storymap', q: 'Shmuel\'s notes',
+          slots: ['Who, when, where', 'What happens', 'How it ends', 'How he feels'],
+          cards: ['Shmuel, bus, Monday', 'it slid under a seat', 'the driver finds it', 'worried, then glad'],
+          say: 'Put each of Shmuel\'s notes in its box.',
+          how: ['Read the box name. Find the note that answers it.', 'Feelings go in How he feels.'] } }
+    ],
+    play: [
+      { type: 'timeline', q: 'Binyamin\'s sukkah story notes got mixed up. Put each note on its part of the story.',
+        start: 'Erev Sukkos morning', end: 'Yom Tov begins', cards: ['Who, when, where', 'What he wants', 'What happens', 'How it ends'],
+        events: [['Binyamin and Abba, in the yard', 0], ['A sukkah ready before Yom Tov', 1], ['The wind knocks a wall down', 2], ['The schach falls on the grass', 2], ['The sukkah stands in time for Yom Tov', 3], ['The family eats in it that night', 3]],
+        say: 'Put each of Binyamin\'s notes on its part of the story.',
+        how: ['Who, when and where come first. How it ends comes last.', 'Like this: in Shmuel\'s story, "the driver finds it" tells how it ends.'],
+        why: { q: 'Why does "The wind knocks a wall down" go in What happens?', o: ['It is the trouble in the middle', 'It is who is there', 'It is how it ends'], a: 'It is the trouble in the middle' } },
+      { type: 'write', q: 'Now your own story. Think of a time you lost something. Write your first line.', what: 'sentence',
+        p: ['Tell what you lost or where. Then tell how you felt.', 'Shmuel wrote: "I lost my siddur on the bus."'],
+        keys: [{ w: ['lost', 'lose', 'losing', 'missing', 'left', 'dropped', 'forgot', 'find', 'looked', 'search', 'searched', 'gone', 'misplaced', 'disappeared', 'vanished', 'fell', 'blew', 'blown', 'flew', 'rolled', 'slid', 'broke', 'away', 'stolen', 'took', 'taken'], neg: false, tip: 'Tell what you lost, or where.' }, { w: ['worried', 'scared', 'sad', 'upset', 'nervous', 'afraid', 'felt', 'feel', 'feeling', 'frightened', 'unhappy', 'happy', 'glad', 'proud', 'relieved', 'cried', 'cry', 'tears', 'heart', 'panic', 'panicked', 'shocked', 'surprised', 'calm', 'excited', 'thankful', 'grateful', 'terrible', 'awful', 'lonely', 'shaking', 'gasped', 'miserable', 'hurt', 'stomach', 'worry', 'anxious', 'devastated', 'heartbroken', 'upset', 'mad', 'angry', 'embarrassed', 'confused', 'frantic', 'thrilled', 'joyful', 'disappointed'], neg: false, tip: 'Say more: how did you feel?' }],
+        caps: true, min: 6, max: 24, model: 'I lost my tefillin bag at shul, and I felt scared.',
+        say: 'Write the first line of your own lost-something story.',
+        how: ['Who, where: I lost my ... at ...', 'Add a feeling: and I felt ...'] },
+      { type: 'edit', mode: 'weak', q: 'Two feeling words in Tzvi\'s story say too little. Fix them.',
+        t: 'A gust blew Tzvi\'s kite into a tree. Tzvi felt bad. His brother poked it free. Tzvi felt good.',
+        fix: [{ at: 'bad.', to: 'worried.', ok: ['upset.'], o: ['nice.', 'fine.'], hint: 'Think: how do you feel when your kite is stuck?' },
+          { at: 'good.', to: 'relieved.', ok: ['thankful.'], o: ['bad.', 'okay.'], hint: 'Think: how do you feel when the worry is over?' }],
+        say: 'Tap each weak feeling word. Swap in one that says more.',
+        how: ['Bad and good tell little. Which feeling exactly?', 'Like this: "I felt bad" becomes "I felt embarrassed".'],
+        why: { q: 'Why is "worried" better than "bad"?', o: ['It tells exactly how Tzvi felt', 'It is longer', 'It rhymes with kite'], a: 'It tells exactly how Tzvi felt' } }
+    ],
+    done: 'Lost something? Your story starts with W-W-W notes.'
+  });
+
+  /* .02 POW + TREE (W.4.1a-d): plan an opinion piece. Our class needs a bike rack. */
+  L('WRIT.ESSAY.L05.02', {
+    band: 'E45', style: 'build', pic: '🚲',
+    today: 'Plan an opinion with POW and TREE',
+    why: 'Want something changed? Reasons and facts help people say yes.',
+    hook: { kind: 'puzzle', pic: '✉️', m: { type: 'photo', id: 'writ-essay-bike-rack', file: 'writ-essay-bike-rack.webp', w: 1100, h: 620, alt: 'Two boys look at a messy pile of bicycles on the grass beside the school; one holds a folded note' },
+      t: 'Note A: "We want a bike rack." Note B: "We need a bike rack. Two bikes broke this week."',
+      q: 'Which note will the menahel say yes to?',
+      o: ['Note A', 'Note B'],
+      pay: 'Note B! It gives a *reason* and a *fact*. TREE helps.' },
+    learn: [
+      { t: '*TREE*: Topic sentence, Reasons, Explain, Ending. Reasons tell why.',
+        act: { type: 'organizer', shape: 'web', center: 'Our class needs a bike rack.', hub: 'Topic sentence', slots: ['Reason', 'Reason', 'Reason'],
+          cards: ['Bikes get broken.', 'Bikes block the door.', 'Boys could ride more.'], extra: ['Yehuda rides a blue bike.'],
+          say: 'Put each reason around Yehuda\'s topic sentence.',
+          how: ['Ask: does it tell why the class needs a rack?', 'One card is only about Yehuda.'] } },
+      { t: '*Explain* each reason with a fact that proves it.',
+        act: { type: 'match', q: 'Yehuda\'s reasons and facts',
+          pairs: [['Bikes get broken.', 'Two were stepped on this week.'], ['Bikes block the door.', 'Rebbi tripped on Tuesday morning.'], ['Boys could ride more.', 'Six more boys asked to start.']],
+          say: 'Match each reason to the fact that explains it.',
+          how: ['A fact can be checked: a number, a day.', 'Which fact proves that reason?'] } }
+    ],
+    play: [
+      { type: 'storymap', q: 'Chaim\'s plan: the shul needs a second water fountain.',
+        slots: ['Topic sentence', 'Reason', 'Explain', 'Ending'], cards: ['The shul needs a second fountain.', 'The line is too long.', 'Twelve boys waited after Mincha.', 'So add a second fountain.'], extra: ['Water is good.'],
+        say: 'Finish Chaim\'s TREE plan.',
+        how: ['The topic sentence says what he thinks.', 'Explain is a fact. The ending says it again.'],
+        why: { q: 'Why is "Twelve boys waited after Mincha." the Explain note?', o: ['It is a fact that proves the reason', 'It says what he thinks', 'It ends the piece'], a: 'It is a fact that proves the reason' } },
+      { type: 'write', q: 'Yehuda needs an ending. Say his opinion again, a new way.', what: 'sentence',
+        p: ['Topic sentence: Our class needs a bike rack.', 'Reasons: bikes get broken. They block the door. Boys could ride more.'],
+        keys: [{ w: ['rack', 'racks', 'park', 'parking', 'stand', 'place', 'spot', 'somewhere', 'bikes'], neg: false, tip: 'Name what Yehuda wants: a bike rack.' }, { w: ['need', 'needs', 'should', 'get', 'want', 'wants', 'hope', 'help', 'helps', 'idea', 'choice', 'must', 'deserve', 'ask', 'please', 'why', 'buy', 'lets', 'let', 'better', 'make'], neg: false, tip: 'Say what the class needs or should get.' }],
+        traps: [{ w: ['not need', 'do not need', 'dont need', 'no need'], tip: 'Yehuda thinks the class DOES need one.' }, { w: ['I have', 'my bike', 'coat', 'coats', 'broken', 'stepped', 'block'], tip: 'An ending gives the opinion again, not a reason.' }],
+        caps: true, min: 5, max: 24, model: 'For all these reasons, our class needs a bike rack.',
+        say: 'Write an ending for Yehuda\'s piece.',
+        how: ['The ending says the opinion again.', 'Try For all these reasons ...'] },
+      { type: 'evidence', q: 'Yehuda\'s middle part. One line does not help his opinion.',
+        p: ['Bikes get broken on the grass.', 'Two bikes were stepped on this week.', 'My bike has a bell.', 'A rack would keep them safe.'], a: 2,
+        say: 'Tap the line that does not help Yehuda\'s opinion.',
+        how: ['Does each line help say why?', 'Which line is about something else?'],
+        why: { q: 'Why does it not help?', o: ['It gives no reason or fact for a rack', 'It is too short', 'It is a question'], a: 'It gives no reason or fact for a rack' } }
+    ],
+    done: 'Ask Rebbi for something this week: give a reason and a fact.'
+  });
+
+  /* .03 TIDE (W.4.2a-e): plan an information piece. How the eruv gets checked every week. */
+  L('WRIT.ESSAY.L05.03', {
+    band: 'E45', style: 'discover', pic: '🧵',
+    today: 'Plan an information piece with TIDE',
+    why: 'A report with a plan teaches the reader step by step.',
+    hook: { kind: 'mystery', pic: '🧵', m: { type: 'photo', id: 'writ-essay-eruv-check', file: 'writ-essay-eruv-check.webp', w: 1100, h: 620, alt: 'Two men with a clipboard walk down a street looking up at the eruv wire; a boy walks with them, pointing up' },
+      t: 'Every Friday, the shul says the eruv is up.',
+      q: 'How do they know it is not broken?',
+      pay: 'Someone checks it! Natan wrote the *facts*. *TIDE* puts them in a plan.' },
+    learn: [
+      { t: 'An *important idea* is a big part. A *detail* tells more about it.',
+        act: { type: 'sort', q: 'Natan\'s notes about the eruv', bins: ['Important idea', 'Detail'],
+          cards: [['The eruv is checked each week.', 0], ['A checker drives along the whole line.', 1], ['Breaks get fixed fast.', 0], ['A torn wire is tied the same day.', 1]],
+          say: 'Sort Natan\'s notes: important idea or detail.',
+          how: ['A big part of the job: important idea.', 'More about one part: detail.'] } },
+      { t: '*TIDE*: Topic sentence, Important ideas, Details, Ending.',
+        m: { type: 'tiles', w: ['T: topic sentence', 'I: important ideas', 'D: details', 'E: ending'], hi: [0] } }
+    ],
+    play: [
+      { type: 'write', q: 'Important idea: breaks get fixed fast. Write one detail from Natan\'s notes.', what: 'sentence',
+        p: ['Notes about fixing breaks: a torn wire gets tied; a fallen pole is put back; the rabbi is told when it is done.'],
+        keys: [{ w: ['torn', 'tied', 'tie', 'ties', 'pole', 'poles', 'fallen', 'rav', 'rabbi', 'told', 'tell', 'tells', 'call', 'calls', 'called', 'finish', 'finished', 'done', 'fix', 'fixed', 'fixes', 'repair', 'repaired', 'mend', 'mended'], neg: false, tip: 'Use a fact from the notes about fixing breaks.' }],
+        traps: [{ w: ['very important', 'is important', 'sometimes'], tip: 'That is the big idea again. Give one fact from the notes.' }, { w: ['look up', 'drives', 'drive', 'car'], tip: 'That is about the weekly check. Tell about fixing breaks.' }],
+        caps: true, min: 4, max: 24, model: 'A torn wire gets tied up again.',
+        say: 'Write one detail about fixing breaks.',
+        how: ['Pick one note.', 'Turn it into a sentence.'] },
+      { type: 'storymap', q: 'Natan builds his whole plan.',
+        slots: ['Topic sentence', 'Important idea', 'Detail', 'Ending'], cards: ['Every week, the eruv is checked.', 'The weekly check', 'A checker drives the whole line.', 'So everyone can carry things on Shabbos.'], extra: ['A torn wire is tied.'],
+        say: 'Build Natan\'s TIDE plan in order.',
+        how: ['The topic sentence tells what the piece is about.', 'The detail must fit the important idea above it.'],
+        why: { q: 'Why does "A torn wire is tied." not fit this plan?', o: ['It is a detail of a different idea', 'It is too short', 'It is the ending'], a: 'It is a detail of a different idea' } },
+      { type: 'evidence', q: 'Natan\'s paragraph about fixing breaks. One line belongs with the weekly check.',
+        p: ['Breaks in the eruv get fixed fast.', 'A torn wire is tied the same day.', 'The checker drives along every street.', 'A fallen pole is set back up.'], a: 2,
+        say: 'Tap the line that belongs in a different paragraph.',
+        how: ['Every line here should be about fixing.', 'Which line is about checking?'],
+        why: { q: 'Why does it belong somewhere else?', o: ['It is a detail of the weekly check', 'It is too long', 'It has no number'], a: 'It is a detail of the weekly check' } }
+    ],
+    done: 'Your next report: find the big ideas first, then the details.'
+  });
+
+  /* .04 Group it (W.4.2a): sort facts into named groups, one group for each paragraph. A letter's trip, Akiva's report. */
+  L('WRIT.ESSAY.L05.04', {
+    band: 'E45', style: 'case', pic: '🗂️',
+    today: 'Sort facts into groups, one group for each paragraph',
+    why: 'Groups let a reader learn one part at a time.',
+    hook: { kind: 'oddone', pic: '✉️', m: { type: 'photo', id: 'writ-essay-post-office-sort', file: 'writ-essay-post-office-sort.webp', w: 1100, h: 620, alt: 'A postal worker sorts envelopes into wooden cubbies while boys on a class visit watch with a notebook' },
+      t: 'Akiva\'s notes about a letter\'s trip got mixed up.',
+      q: 'Which note is not like the others?',
+      o: ['Workers sort letters by street.', 'Clerks stack the letter bins.', 'The carrier rings the bell.'],
+      pay: 'The bell is at the door! Facts about one part make a *group*.' },
+    learn: [
+      { t: 'A *group* holds facts about one part. One group makes one paragraph.',
+        m: { type: 'tiles', w: ['one part', 'one group', 'one paragraph'], hi: [1] } },
+      { who: { q: 'Akiva needs a name for his truck facts. Who named the group well?',
+        o: [['Hillel', 'Mail'], ['Eli', 'On the Truck']], a: 1,
+        why: 'Eli\'s name fits one part. *Mail* names the whole report: too big.' } }
+    ],
+    play: [
+      { type: 'timeline', q: 'Akiva\'s facts about a letter\'s trip are in a jumble. Put each fact on its group, in trip order.',
+        start: 'Moishy mails a letter', end: 'Zeidy opens it', cards: ['At the Post Office', 'On the Truck', 'At the Door'],
+        events: [['Machines read each address.', 0], ['Workers sort letters by street.', 0], ['The carrier loads the truck.', 1], ['The truck drives the same route.', 1], ['It stops on every block.', 1], ['The carrier fills each mailbox.', 2], ['He rings the bell for a big box.', 2], ['A machine stamps the date on each letter.', 0]],
+        say: 'Put each fact on its group, from mailing to reading.',
+        how: ['Ask: where does this fact happen?', 'Like this: "loads the truck" happens on the truck.'],
+        why: { q: 'Why does "rings the bell" go At the Door?', o: ['It happens at Zeidy\'s house', 'It is the shortest fact', 'It is about machines'], a: 'It happens at Zeidy\'s house' } },
+      { type: 'write', q: 'Akiva found one more group. Read the facts. Write a short name for the group.', what: 'group name', sentence: false,
+        p: ['Moishy writes to his Zeidy.', 'He folds the letter into an envelope.', 'He adds the address and a stamp.'],
+        keys: [{ w: ['writing', 'write', 'writes', 'ready', 'address', 'addressing', 'stamp', 'stamps', 'stamping', 'envelope', 'envelopes', 'folding', 'fold', 'before', 'home', 'preparing', 'prepare', 'packing', 'desk', 'making', 'start', 'starting', 'getting'], neg: false, tip: 'Name this part only: what happens before the post office? Mail alone is too big.' }],
+        traps: [{ w: ['trip', 'journey'], tip: 'Too big: that names the whole trip. Name only this part.' }],
+        caps: false, min: 1, max: 5, model: 'Getting It Ready',
+        say: 'Name Moishy\'s group in a few words.',
+        how: ['What are all three facts about?', 'Not too big: not the whole trip. Like this: "Baking the Challah", not "Challah".'] },
+      { type: 'storymap', q: 'Build Akiva\'s At the Door paragraph. One fact is from another group.',
+        slots: ['Sentence 1', 'Sentence 2', 'Sentence 3'], cards: ['The carrier walks up the path.', 'He slides the letters into the box.', 'Then he waves to Zeidy.'], extra: ['A clerk stacks the letter bins.'],
+        say: 'Build the paragraph with only door facts.',
+        how: ['Every fact here happens at the door.', 'Leave out the fact from another group.'],
+        why: { q: 'Why leave out the clerk fact?', o: ['It belongs to another group', 'It is too short', 'It has no number'], a: 'It belongs to another group' } }
+    ],
+    done: 'Next report: sort the facts, name each group, then write.'
+  });
+
+  /* .05 Headings help (W.4.2a): a heading over each paragraph, a picture with a caption. Akiva's report goes on the school newsletter page. */
+  L('WRIT.ESSAY.L05.05', {
+    band: 'E45', style: 'mission', pic: '📰',
+    today: 'Add headings, and a picture with a caption',
+    why: 'Headings and captions help a reader find things fast.',
+    hook: { kind: 'challenge', pic: '🕎',
+      t: 'Yaakov wrote a whole page about the shul Chanukah party.',
+      q: 'How can a reader find the latke part fast?',
+      pay: 'A *heading* on top of each part! Readers find it fast.' },
+    learn: [
+      { t: 'A *heading* names what one paragraph is about. Keep it short.',
+        act: { type: 'match', q: 'Yaakov\'s three paragraphs',
+          pairs: [['The rav says the brachos. The flames glow.', 'The Menorah'], ['Men fry potato pancakes in big pans.', 'In the Kitchen'], ['Boys spin dreidels for nuts.', 'Games']],
+          say: 'Match each paragraph to its heading.',
+          how: ['Read the paragraph. What is it all about?', 'The heading says that in a few words.'] } },
+      { t: 'A *caption* goes under a picture. It tells what the picture shows.',
+        m: { type: 'organizer', shape: 'page', img: '🕎', cards: ['The Menorah', 'The rav lights the big menorah.'] } }
+    ],
+    play: [
+      { type: 'write', q: 'Yaakov wrote one more paragraph. Read it, then write its heading.', what: 'heading', sentence: false,
+        p: ['Boys wrap gifts for children in the hospital.', 'They tie each box with a ribbon.', 'Then they write a card.'],
+        keys: [{ w: ['wrap', 'wrapping', 'wrapped', 'gift', 'gifts', 'present', 'presents', 'hospital', 'ribbon', 'ribbons', 'boxes', 'chessed', 'giving', 'give', 'kindness', 'card', 'cards', 'children', 'kids', 'sick', 'helping', 'help', 'others', 'caring'], neg: false, tip: 'Name what the paragraph is about: the gifts.' }],
+        traps: [{ w: ['wow', 'look', 'fun', 'cool'], tip: 'A heading names the part. It is not a cheer.' }, { w: ['party'], tip: 'Too big: that is the whole page. Name this part.' }],
+        caps: false, min: 1, max: 5, model: 'Wrapping Gifts',
+        say: 'Write a short heading for this paragraph.',
+        how: ['What is every line about?', 'Say it in five words or fewer. Like this: "Feeding the Ducks".'] },
+      { type: 'organizer', shape: 'page', img: '🥔', q: 'Build the kitchen part of Yaakov\'s page. The picture shows potatoes.',
+        cards: ['In the Kitchen', 'Potatoes wait to be grated.', 'The men fried 300 latkes.'], extra: ['Yum!', 'Games'],
+        tell: { 'Yum!': 'Yum tells nothing about the picture.', 'Games': 'That heading names a different part.' },
+        say: 'Put the heading, caption and fact in their boxes.',
+        how: ['The heading names the whole part.', 'The caption tells what is in the picture.'],
+        why: { q: 'Why does the heading go on top?', o: ['A reader sees what the part is about first', 'It is the longest card', 'It tells about the picture'], a: 'A reader sees what the part is about first' } },
+      { type: 'edit', q: 'Avi\'s Purim page has three mistakes. His picture shows packing.',
+        t: 'Baking: Abba bakes hamantaschen. Packing: Men drive bags to every home. Delivery: Boys fill bags with treats. Caption: Wow!',
+        fix: [{ at: 'Packing:', to: 'Delivery:', o: ['Baking:', 'Treats:'], why: 'Driving bags to homes is the delivery.' },
+          { at: 'Delivery:', to: 'Packing:', o: ['Baking:', 'Homes:'], why: 'Filling bags is the packing.' },
+          { at: 'Wow!', to: 'Boys fill bags at the table.', o: ['Fun!', 'Abba bakes hamantaschen.'], why: 'A caption tells what the picture shows.' }],
+        say: 'Tap each heading or caption that is wrong. Pick the fix.',
+        how: ['Read each heading, then its line. Do they match?', 'A caption tells what is in the picture. Like this: "Abba lights the menorah."'],
+        why: { q: 'Why is "Wow!" a mistake?', o: ['It does not tell what the picture shows', 'It is too short to read', 'It is a heading'], a: 'It does not tell what the picture shows' } }
+    ],
+    done: 'Every part gets a heading. Every picture gets a caption.'
+  });
+
+  /* .06 Revise with ARMS (W.4.5): Add, Remove, Move, Substitute, for meaning. Reuven's report: how a guide dog is trained. */
+  L('WRIT.ESSAY.L05.06', {
+    band: 'E45', style: 'story', pic: '🦮',
+    today: 'Revise for meaning with ARMS',
+    why: 'Revising makes your writing say what you mean.',
+    hook: { kind: 'whatswrong', pic: '🦮', m: { type: 'photo', id: 'writ-essay-guide-dog', file: 'writ-essay-guide-dog.webp', w: 1100, h: 620, alt: 'A guide dog in a harness stops at the curb with its owner; a boy with a notebook watches from a few steps back' },
+      t: 'Reuven says, "I revised my guide dog report! I fixed two spellings."',
+      q: 'What is wrong?',
+      o: ['Spelling is editing, not revising', 'Nothing, he is done'],
+      pay: '*Revising* makes the meaning better. Writers use *ARMS*.' },
+    learn: [
+      { t: '*ARMS*: Add, Remove, Move, Substitute. Each fixes the meaning.',
+        m: { type: 'tiles', w: ['A: Add what is missing', 'R: Remove what wanders', 'M: Move what is out of place', 'S: Substitute a weak word'], hi: [0] } },
+      { who: { q: 'Reuven wrote: "The puppy learns stuff." Who revised it?',
+        o: [['Shimon', 'The puppy learns to stop at every curb.'], ['Yaakov', 'The puppy learns stuff!']], a: 0,
+        why: 'Shimon *substituted* clear words. Yaakov only edited the mark.' } }
+    ],
+    play: [
+      { type: 'storymap', q: 'Shimon read Reuven\'s draft and found four problems. Which ARMS move fixes each?',
+        slots: ['Add', 'Remove', 'Move', 'Substitute'], cards: ['No one knows how long training takes', 'A line about his cousin\'s cat', 'The ending sits at the top', 'The word "stuff" says too little'], extra: [],
+        say: 'Put each problem under the move that fixes it.',
+        how: ['Is something missing, extra, out of place, or weak?', 'Like this: a line about lunch in a dog report is extra.'],
+        why: { q: 'Why does the cat line need Remove?', o: ['It wanders off the topic', 'It is too short', 'It is spelled wrong'], a: 'It wanders off the topic' } },
+      { type: 'edit', mode: 'weak', q: 'Reuven\'s paragraph has four weak words. Substitute clear ones.',
+        t: 'At school, the puppy learns things. It stops at the thing by the street. It trains long. Then it is good.',
+        fix: [{ at: 'things.', to: 'commands.', ok: ['signals.'], o: ['stuff.', 'toys.'], hint: 'Think: what does a puppy learn at school?' },
+          { at: 'thing', to: 'curb', ok: ['corner'], o: ['stuff', 'spot'], hint: 'Think: where does the dog stop by the street?' },
+          { at: 'long.', to: 'for two years.', o: ['forever.', 'a lot.'], hint: 'Think: how long, exactly?' },
+          { at: 'good.', to: 'ready to guide.', o: ['nice.', 'fine.'], hint: 'Think: good for what job?' }],
+        say: 'Tap each weak word. Swap in a clear one.',
+        how: ['Find a word that tells little.', 'Pick the word that shows exactly. Like this: "a lot" becomes "six".'],
+        why: { q: 'Why is "curb" better than "thing"?', o: ['It tells exactly where it stops', 'It is longer', 'It rhymes'], a: 'It tells exactly where it stops' } },
+      { type: 'write', q: 'The reader asks: how does the dog help? Add a detail from Reuven\'s notes.', what: 'sentence', start: 'The dog helps its person',
+        p: ['Reuven\'s notes: stops at curbs; walks around poles; finds the door.'],
+        keys: [{ w: ['stop', 'stops', 'stopping', 'curb', 'curbs', 'pole', 'poles', 'around', 'door', 'doors', 'find', 'finds', 'finding', 'street', 'streets', 'cross', 'crosses', 'crossing', 'step', 'steps', 'cars', 'traffic', 'corner', 'corners', 'bump', 'bumping', 'trees', 'holes', 'stairs'], neg: false, tip: 'Add how: use one of the notes.' }],
+        caps: true, min: 3, max: 24, model: 'The dog helps its person by stopping at every curb.',
+        say: 'Add a detail that tells how.',
+        how: ['Pick one note.', 'Add it after "The dog helps its person".'] },
+      { type: 'order', q: 'Reuven\'s middle part is out of order. Move the sentences so it makes sense.',
+        steps: ['A family raises the puppy at home.', 'The grown puppy goes to dog school.', 'The trained dog meets its new person.', 'The two walk together as a team.'], extra: [],
+        say: 'Put Reuven\'s sentences in an order that makes sense.',
+        how: ['What must happen before school?', 'Like this: a seed is planted before it grows.'],
+        why: { q: 'How do you know the family comes first?', o: ['A puppy must grow up before school', 'It is the shortest line', 'ABC order'], a: 'A puppy must grow up before school' } }
+    ],
+    done: 'Before you hand it in: Add, Remove, Move, Substitute.'
+  });
+
+  /* .07 Edit with COPS (W.4.5, L.4.2): Capitals, Order of words, Punctuation, Spelling, in three rising levels. Reuven edits his report. */
+  L('WRIT.ESSAY.L05.07', {
+    band: 'E45', style: 'levels', pic: '✏️',
+    today: 'Edit with COPS after you revise',
+    why: 'Clean writing lets the reader enjoy your facts.',
+    hook: { kind: 'story', pic: '🚑',
+      t: 'Yitzy revised his Hatzalah report. Tomorrow it goes in the class library.',
+      q: 'What should he check before it goes?',
+      pay: 'Edit with *COPS*: Capitals, Order of words, Punctuation, Spelling.' },
+    learn: [
+      { t: 'Revise first. Then *COPS* checks four things.',
+        m: { type: 'organizer', shape: 'chain', join: 'then', slots: ['Step 1', 'Step 2', 'Step 3'], cards: ['Revise with ARMS', 'Edit with COPS', 'Hand it in'] },
+        act: { type: 'match', q: 'One mistake in each line of Yitzy\'s draft',
+          pairs: [['the radio beeps at night.', 'Capitals'], ['The members out rush.', 'Order of words'], ['Who answers the call', 'Punctuation'], ['The ambulanse is ready.', 'Spelling']],
+          say: 'Match each line to the COPS letter that fixes it.',
+          how: ['Check the first letter. Read it aloud.', 'Look at the end. Look at each word.'] } },
+      { t: 'Read it *aloud*. Your ears catch words out of order.',
+        act: { type: 'tiles', q: 'Yitzy wrote: "The ambulance the corner turns."',
+          w: ['The ambulance', 'turns', 'the corner.'], extra: ['corner the'],
+          say: 'Build Yitzy\'s line in the right order.',
+          how: ['Who or what does it? Start with that.', 'Then what it does.'] } }
+    ],
+    play: [
+      { type: 'dictation', q: 'First check: Yitzy\'s next line. Listen: is it telling or asking?', hear: 'Who calls Hatzalah at night?',
+        w: ['Who', 'calls', 'Hatzalah', 'at', 'night?'], extra: ['night.', 'nite?'],
+        say: 'Build the line you hear. Pick the right end mark.',
+        how: ['Is it telling, or asking?', 'Which spelling looks right?'],
+        why: { q: 'Why a question mark?', o: ['The line asks something', 'The line is short', 'It names Hatzalah'], a: 'The line asks something' } },
+      { type: 'edit', q: 'Big check: Yitzy\'s paragraph has five COPS mistakes.',
+        t: 'a Hatzalah member keeps a radio close. At nite it beeps He rushes to the car. does he ever sleep',
+        fix: [{ at: 'a', n: 0, to: 'A', o: ['An'], why: 'A sentence starts with a capital.' },
+          { at: 'nite', to: 'night', o: ['nigt'], why: 'Night is spelled n-i-g-h-t.' },
+          { at: 'beeps', to: 'beeps.', o: ['beeps,'], why: 'A telling sentence ends with a period.' },
+          { at: 'does', to: 'Does', o: ['DOES'], why: 'A new sentence starts with a capital.' },
+          { at: 'sleep', to: 'sleep?', o: ['sleep.'], why: 'It asks, so it ends with a question mark.' }],
+        say: 'Tap each mistake. Pick the fix.',
+        how: ['Read it four times: C, then O aloud, then P, then S.', 'A missing period? Tap the word before it.'],
+        why: { q: 'Why does "sleep" get a question mark?', o: ['The sentence asks something', 'It is the last word', 'It is a name'], a: 'The sentence asks something' } },
+      { type: 'write', q: 'Last check: write one more line for Yitzy\'s report. Then check it with COPS.', what: 'sentence',
+        p: ['Yitzy\'s notes: radios beep; members rush out; they help day and night.'],
+        keys: [{ w: ['hatzalah', 'radio', 'radios', 'ambulance', 'call', 'calls', 'help', 'helps', 'helping', 'rush', 'rushes', 'member', 'members', 'volunteer', 'volunteers', 'night', 'day', 'people', 'patient', 'hospital', 'siren', 'car', 'drive', 'drives', 'quickly', 'fast', 'save', 'saves', 'beep', 'beeps'], neg: false, tip: 'Tell something about Hatzalah from the notes.' }],
+        traps: [{ w: ['grate', 'nite', 'beebs', 'ambulanse'], tip: 'S: check the spelling of each word.' }],
+        caps: true, min: 4, max: 16, model: 'The members help people day and night.',
+        say: 'Write one line for Yitzy. Check C, O, P and S.',
+        how: ['Pick one note and write it as a sentence.', 'Capital at the start, a mark at the end.'] }
+    ],
+    done: 'Your next piece: revise with ARMS, then edit with COPS.'
+  });
+
+  /* How to do it boxes for every check question (version 4.4: walk HIS question, with a worked example). */
+  HOW("WRIT.ESSAY.L05.01", {
+    "Avrumi has finished his notes. Now he writes: “Avrumi carried the rolled-up map into shul.” Then he adds two more details. Which POW step is he doing?": "POW has three steps: the idea, the notes, and the sentences.\nAsk: is he choosing, jotting notes, or making whole sentences with details?\nLike this: Shmuel turned his note \"bus, Monday\" into a full sentence. That is the last step.",
+    "Binyamin’s plan note says: “scared at first, then proud.” Which W-W-W question does it answer?": "Read the note. Is it a person, a place, an event, or something inside him?\nMatch it to the W-W-W question that asks about that.\nLike this: \"worried, then glad\" was in one of Shmuel's boxes. Which box?",
+    "Dovid plans a story. Put his notes in W-W-W order. Tap the tiles in order.": "The W-W-W questions go in story order: who and where, what he wants, what happens, how it ends.\nTap the note that meets the reader first. Tap the ending note last.\nLike this: in Binyamin's sukkah story, \"Binyamin and Abba, in the yard\" came first." });
+  HOW("WRIT.ESSAY.L05.02", {
+    "Binyamin plans a piece: our class should start a chess club. His first note says: “I think every class needs a chess club.” Which TREE part is it?": "Ask: does this note tell what he thinks, why, a fact, or a wrap-up?\nNotes with \"I think\" or \"needs\" say what he thinks.\nLike this: \"Our class needs a bike rack.\" was the first part of Yehuda's TREE.",
+    "Avrumi plans a piece: Glen Avenue needs a crosswalk by the shul. His reason: the street is too busy to cross safely. His next note: “cars pass the shul every minute.” Which TREE part is the next note?": "Ask: is the note a reason why, or something you can check that proves a reason?\nA number or a time you can count proves the reason.\nLike this: \"Two bikes were stepped on this week\" proved \"Bikes get broken\".",
+    "Yehuda plans a piece about a class library shelf. Put his notes in TREE order. Tap the tiles in order.": "TREE goes: what he thinks, why, a fact for the why, then say it again.\nFind the opinion note first. A note with So or For all these reasons goes last.\nLike this: Chaim's plan was fountain, long line, twelve boys, so add a fountain." });
+  HOW("WRIT.ESSAY.L05.03", {
+    "Binyamin plans a Gazette piece: how his family makes plov for Shabbos. His first note says: “My family makes plov for Shabbos in three steps.” Which TIDE part is it?": "Ask: does the note tell about the whole piece, one big part, one fact, or the wrap-up?\nA note that names the whole piece opens it.\nLike this: \"Every week, the eruv is checked.\" opened Natan's plan.",
+    "Dovid plans a piece: how the class weather station works. One important idea is “the rain gauge.” His next note: “it filled to 2 inches last week.” Which TIDE part is the next note?": "A big part is named in a few words. A fact tells more about that part.\nIs \"filled to 2 inches\" a big part, or more about the rain gauge?\nLike this: \"A torn wire is tied the same day\" told more about fixing breaks.",
+    "Yehuda plans a piece about how his shul gets ready for Pesach. Put his notes in TIDE order. Tap the tiles in order.": "TIDE goes: what it is about, a big part, a fact about that part, the wrap-up.\nFind the note about the whole piece first, the wrap-up note last.\nLike this: Natan's plan went eruv checked, the weekly check, a checker drives, so everyone can carry." });
+  HOW("WRIT.ESSAY.L05.04", {
+    "Binyamin writes how his family makes plov for Shabbos. His groups are The Rice, The Meat and Cooking. He names one more group “Plov.” What is wrong with that name?": "A group name fits ONE part of the piece.\nAsk: is the plov one part, or the whole piece?\nLike this: Hillel named a group \"Mail\" in a report all about mail. What was wrong?",
+    "Dovid writes about the class weather station. One paragraph says: “The rain gauge filled to 2 inches. The wind vane points north. It rained on Tuesday too.” What is wrong?": "Ask of each line: which tool is it about?\nCount the tools. One paragraph should hold one part.\nLike this: \"A clerk stacks the bins\" did not fit in At the Door.",
+    "Avrumi writes how his Abba, a sofer, makes a mezuzah. Put his group names in the order the work happens. Tap the tiles in order.": "Ask: what must be done before anything can be written?\nWhat can only happen after the writing is done?\nLike this: the letter went to the post office, then the truck, then the door." });
+  HOW("WRIT.ESSAY.L05.05", {
+    "Dovid writes about the class weather station. His paragraph tells how the rain gauge fills up and how to read the inches. He gives it the heading “The Wind Vane.” What is wrong with the heading?": "Read the paragraph: what tool is it about?\nRead the heading: what tool does it name? Are they the same?\nLike this: \"Packing\" over a line about driving bags to homes was a mistake.",
+    "Avrumi draws his Abba, a sofer, writing a mezuzah with a feather quill. Under it he writes: “My Abba writes a mezuzah with a feather quill.” What kind of caption is it?": "Look at the picture: what is in it?\nRead the caption: does it name those same things?\nLike this: \"Potatoes wait to be grated\" under a picture of potatoes.",
+    "Yehuda builds one part of his piece about Pesach cleaning in shul. Tap the parts in order, top to bottom.": "The part that names the whole section sits on top.\nThe picture comes next, and the line about the picture sits right under it.\nLike this: \"In the Kitchen\", then the potato picture, then its line." });
+  HOW("WRIT.ESSAY.L05.06", {
+    "Dovid’s paragraph is about how a lighthouse helps ships at night. One sentence says: “My Zeidy likes fishing.” Which ARMS move fixes it?": "Ask: is this line about the topic, a lighthouse helping ships?\nA line that wanders off does not get fixed; it comes out.\nLike this: the line about his cousin's cat left Reuven's dog report.",
+    "Binyamin writes: “The moon goes around the earth in some time.” “Some time” is weak. Which ARMS move swaps in “about 27 days”?": "Is a line missing, extra, out of place, or is one word weak?\nTrading a weak word for a clear one is one ARMS move. Which?\nLike this: Reuven traded \"thing\" for \"curb\".",
+    "Tzvi Hirsch revises his paragraph about trains. Move his sentences into the order that makes sense. Tap the tiles in order.": "Start with the sentence that tells what the paragraph is about.\nThen follow the time words: First, Next. The wrap-up goes last.\nLike this: the family raised the puppy before it went to dog school." });
+  HOW("WRIT.ESSAY.L05.07", {
+    "Dovid’s report says: “A lighthouse helps ships at night” with no mark at the end. Which COPS letter fixes it?": "Read it to the end. What is missing after \"night\"?\nAsk: is that a capital, word order, a mark, or a spelling?\nLike this: \"At nite it beeps\" needed a period after beeps.",
+    "Binyamin wrote: “the moon goes around the earth.” Which COPS letter fixes it?": "Look at the very first letter of the sentence.\nAsk: is the mistake a capital, word order, a mark, or a spelling?\nLike this: \"does he ever sleep\" needed a big D.",
+    "Tzvi Hirsch wrote: “Trains on run tracks steel.” Read it aloud and fix the Order of words. Tap the tiles in order.": "Read it aloud. It sounds wrong, so the words are mixed up.\nBuild it in this order: who or what, then what it does, then where.\nLike this: \"The ambulance the corner turns\" became \"The ambulance turns the corner.\"" });
+
+})(window.ONE_BITE, window.TL_DO);
+</script>

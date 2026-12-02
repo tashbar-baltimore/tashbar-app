@@ -7,11 +7,12 @@
    4. Class session: a staff member starts one of his classes on one or more lessons (any built lesson, or his own) for a time;
       the boys' screens lock to only those lessons (TeacherMode.js session store + ClassMode.html on the boy page).
    Sheets: MS_Messages, MS_Classes, MS_TeacherLessons (created on first use). */
-var CR = { MSG: 'MS_Messages', CLS: 'MS_Classes', LES: 'MS_TeacherLessons',
+var CR = { MSG: 'MS_Messages', CLS: 'MS_Classes', LES: 'MS_TeacherLessons', REP: 'MS_Replies',
   H: { MS_Messages: ['id', 'at', 'from_sid', 'from_name', 'to_staff', 'to_name', 'text', 'read_at'],
+       MS_Replies: ['id', 'at', 'msg_id', 'student_id', 'student_name', 'by_id', 'by_name', 'text', 'his_note'],
        MS_Classes: ['id', 'staff_id', 'staff_name', 'name', 'subject', 'sids', 'created', 'active'],
        MS_TeacherLessons: ['id', 'staff_id', 'staff_name', 'subject', 'title', 'json', 'created', 'active'] },
-  MAXMSG: 1000, PERDAY: 15, MAXQ: 25 };
+  MAXMSG: 1000, PERDAY: 15, MAXQ: 25, MAXREP: 300 };
 
 function crTab_(name) {
   var ss = msBook_(), sh = ss.getSheetByName(name);
@@ -52,12 +53,38 @@ function crSend(token, staffId, text) {
     return { ok: true, to: to.name };
   });
 }
-/* staff: ONLY my own notes */
+/* staff: ONLY my own notes (and my reply to each, if I wrote one) */
 function crInbox(token) {
-  var me = crMe_(token);
+  var me = crMe_(token), rep = crRepliesByMsg_();
   return crRows_(CR.MSG).filter(function (r) { return String(r[4]) === me.id; })
-    .map(function (r) { return { id: String(r[0]), at: String(r[1]), from: String(r[3]), sid: String(r[2]), text: String(r[6]), read: !!r[7] }; })
+    .map(function (r) { var x = rep[String(r[0])]; return { id: String(r[0]), at: String(r[1]), from: String(r[3]), sid: String(r[2]), text: String(r[6]), read: !!r[7], reply: x ? { text: x.text, at: x.at } : null }; })
     .reverse().slice(0, 200);
+}
+
+/* ---------- 1b. Answer a boy back (HoS 2026-12-01: "if you think that's a safe option, then let's do that").
+   Kept OPEN, never a private chat: one short reply per note he sent, only by the staff member he wrote to; every reply is
+   saved for good (no delete) and the Head of School can read every reply (crReplies). The boy sees it the way he sees a
+   shout-out (StaffNotes.js, kind 'reply', sent to the boy), and can tap Thank you. ---------- */
+function crRepliesByMsg_() { var o = {}; crRows_(CR.REP).forEach(function (r) { o[String(r[2])] = { id: String(r[0]), at: String(r[1]), sid: String(r[3]), boy: String(r[4]), byId: String(r[5]), by: String(r[6]), text: String(r[7]), note: String(r[8]) }; }); return o; }
+function crReply(token, msgId, text) {
+  var me = crMe_(token); msgId = String(msgId || ''); text = crClean_(text, CR.MAXREP);
+  if (!text) throw new Error('Write your reply first.');
+  var m = crRows_(CR.MSG).filter(function (r) { return String(r[0]) === msgId; })[0];
+  if (!m || String(m[4]) !== me.id) throw new Error('You can answer only a note that was sent to you.');
+  var sid = String(m[2]);
+  return sgLock_(function () {
+    if (crRepliesByMsg_()[msgId]) throw new Error('You already answered this note.');
+    var now = new Date();
+    crTab_(CR.REP).appendRow([Utilities.getUuid(), now.toISOString(), msgId, sid, String(m[3]), me.id, me.name, text, String(m[6]).slice(0, 300)]);
+    sgdTab_(SGD.NOTE, SGD.NOTE_H).appendRow([now, Utilities.getUuid(), sid, me.id, me.name, 'reply', text, true, false, '']);
+    return { ok: true, reply: { text: text, at: now.toISOString() } };
+  });
+}
+/* Head of School: every reply any staff member sent, with the boy's note it answers */
+function crReplies(token) {
+  var me = crMe_(token); if (!me.head) throw new Error('Only the Head of School can see every reply.');
+  var R = crRepliesByMsg_();
+  return Object.keys(R).map(function (k) { return R[k]; }).sort(function (a, b) { return String(b.at).localeCompare(String(a.at)); }).slice(0, 500);
 }
 function crUnread(token) { var me = crMe_(token); return crRows_(CR.MSG).filter(function (r) { return String(r[4]) === me.id && !r[7]; }).length; }
 function crMarkRead(token, id) {
@@ -155,7 +182,7 @@ function crCatalog_() {
   try { c.put('cr_cat_v1', JSON.stringify(out), 600); } catch (e) {}
   return out;
 }
-function crCatalog(token) { crMe_(token); return crCatalog_(); }
+function crCatalog(token) { crMe_(token); return crCatalog_().map(function (x) { return [x[0], plLessonLabel_(x[0], x[1])]; }); }   /* D7 item 2: the name, then the skill in plain words */
 
 /* ---------- 4. Start a class on chosen lessons ---------- */
 function crStartClass(token, classId, skills, minutes) {

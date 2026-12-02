@@ -1,8 +1,8 @@
 /* THE NEW SHELL's home (src/ShHome.html, docs/SHELL-OVERHAUL.md step 1) on the boy page, as a made-up grade 5 boy (the switch is on: every boy grade 2 and up):
    - the Great Terrace shows on the home tab: his greeting, his money pill, one Sign out and one tour tool, ONE "Do this now" tile (his work) first,
-     then a tile per kingdom place, then the way up to the Golden City; every button is the kit's; every place tile carries its class-lock door;
+     then exactly four doors (My learning, My money, Me, Free time: docs/ONE-DOOR.md); every button is the kit's; every place tile carries its class-lock door;
    - the switch: a boy who is not a TEST- boy does not see it while SH_LIVE is 'test'; grade 1 never sees it; a class lock hides it;
-   - the Golden City page has a tile per city place and one house top left; the house brings him back home;
+   - Free time flies him up to the Golden City: the Game Pavilion, the Store and the Canteen, and one house back home;
    - a stand-in place opens today's screen (My money opens the money page) and the home comes back when he goes home.
    Restores the page afterwards. */
 module.exports.page = async function (pg, map) {
@@ -28,14 +28,18 @@ module.exports.page = async function (pg, map) {
         o.money = h.querySelectorAll('.sh-top .sh-me .tlk-money').length; o.out = h.querySelectorAll('[data-gm="pfout"]').length; o.tour = h.querySelectorAll('[data-gm="pftour"]').length;
         const tiles = [...h.querySelectorAll('.shk-tile')]; o.first = tiles[0] && tiles[0].getAttribute('data-shgo'); o.nowPill = !!(tiles[0] && /Do this now|Done for today/.test(tiles[0].textContent));
         o.nows = h.querySelectorAll('.sh-now').length; o.city = h.querySelectorAll('[data-shgo="city"]').length; o.tiles = tiles.length;
-        const need = { bank: 'store', trophies: 'profile', profile: 'profile' }; o.doors = Object.keys(need).every(k => { const t = h.querySelector(`[data-shgo="${k}"]`); return t && t.getAttribute('data-shdoor') === need[k]; });
+        /* ONE DOOR (docs/ONE-DOOR.md): after his work, exactly four doors, in this order */
+        o.labels = tiles.slice(1).map(b => (b.querySelector('b,.shk-tlab') || b).textContent.trim()).join(' | ');
+        const need = { bank: 'store', profile: 'profile' }; o.doors = Object.keys(need).every(k => { const t = h.querySelector(`[data-shgo="${k}"]`); return t && t.getAttribute('data-shdoor') === need[k]; });
+        /* one route to each thing (HoS 2026-12-01, docs/SHELL-ROUTES-AUDIT.md): the Trophy Hall lives in My profile, not on the home; Start opens today's lesson at once */
+        o.noTrophies = !h.querySelector('[data-shgo="trophies"]'); const st = h.querySelector('.shk-lgo .tlk-main'); o.startNow = !st || (st.getAttribute('data-shnow') || '') === ((SHK.workNow && SHK.workNow()) || '') && !!st.getAttribute('data-shnow');
         const sig0 = h.innerHTML; SH_SYNC(); o.quiet = h.innerHTML === sig0;
       }
       const sid = TL_MAP.sid; window.SH_LIVE = 'test'; A.st.id = 'X-01'; TL_MAP.sid = 'X-01'; o.onForReal = SHK.on(); SH_SYNC(); o.hiddenForReal = o.onForReal && !home(); A.st.id = keep.id; TL_MAP.sid = sid; window.SH_LIVE = 'on';
       TL_MAP.grade = 1; SH_SYNC(); o.hiddenK1 = !home(); TL_MAP.grade = 5;
       document.body.classList.add('yc-lock'); SH_SYNC(); o.hiddenLock = !home(); document.body.classList.remove('yc-lock'); SH_SYNC();
       SHK.go('city'); await sleep(120); const c = document.getElementById('shk-city');
-      o.cityOpen = !!c; if (c) { o.cityTiles = [...c.querySelectorAll('.shk-tile')].map(b => b.getAttribute('data-shgo')); o.cityHouse = c.querySelectorAll('.tlk-home').length; o.cityKit = [...c.querySelectorAll('button')].every(b => b.classList.contains('tlk')); c.querySelector('.tlk-home').click(); await sleep(120); }
+      o.cityOpen = !!c; if (c) { o.cityTiles = [...c.querySelectorAll('[data-shgo]')].map(b => b.getAttribute('data-shgo')).sort().join(','); o.cityHouse = c.querySelectorAll('.tlk-home').length; o.cityKit = [...c.querySelectorAll('button')].every(b => b.classList.contains('tlk')); c.querySelector('.tlk-home').click(); await sleep(120); }
       o.cityClosed = !document.getElementById('shk-city');
       document.querySelectorAll('.shk-fly').forEach(f => f.click()); await sleep(400);
       const bank = home() && home().querySelector('[data-shgo="bank"]'); if (bank) { bank.click(); await sleep(150); }
@@ -59,16 +63,18 @@ module.exports.page = async function (pg, map) {
   chk(!o.missing, 'SHK or SH_SYNC is missing (src/ShellKit.html / src/ShHome.html did not load)');
   if (!o.missing) {
     chk(o.shown && o.allKit, 'the Great Terrace shows for a grade 5 TEST boy on the home tab, with only kit buttons');
-    chk(o.money === 1 && o.out === 1 && o.tour === 1, 'one money pill at the top, one Sign out, one tour tool');
-    chk(o.first === 'work' && o.nowPill && o.nows === 1 && o.city === 1 && o.tiles >= 6, 'his work first as the one big "Do this now", kingdom tiles, one way up to the Golden City');
+    chk(o.money === 1 && o.out === 1 && o.tour === 0, 'one money pill at the top, one Sign out, and no tour tool (the button tour lives in Me only)');
+    chk(o.first === 'work' && o.nowPill && o.nows === 1 && o.city === 1 && o.tiles === 5 && o.labels === 'My learning | My money | Me | Free time', 'one door (docs/ONE-DOOR.md): his work first as the one big "Do this now", then exactly four doors: My learning, My money, Me, Free time (got ' + o.labels + ')');
     chk(o.doors, 'every place tile carries its class-lock door');
+    chk(o.noTrophies, 'the Trophy Hall is not on the home (it lives in My profile)');
+    chk(o.startNow, 'the home\'s Start opens today\'s lesson at once (the same lesson as DO THIS NOW)');
     chk(o.quiet, 'drawing again with nothing changed changes nothing');
     chk(o.hiddenForReal && o.hiddenK1 && o.hiddenLock, 'with the switch on test only TEST- boys see it; never grade 1; never during a class lock');
-    chk(o.cityOpen && o.cityHouse === 1 && o.cityKit && (o.cityTiles || []).includes('store') && (o.cityTiles || []).includes('canteen') && o.cityClosed, 'the Golden City page: a tile per city place (Store, Canteen, ...), one house that brings him home');
+    chk(o.cityOpen && o.cityHouse === 1 && o.cityKit && o.cityTiles === 'canteen,games,store' && o.cityClosed, 'Free time flies him to the Golden City: the Game Pavilion, the Store and the Canteen (only there), one house that brings him home (got ' + o.cityTiles + ')');
     chk((o.bankTab === 'money' || o.bankNew) && o.bankHidesHome && o.backHome, "My money opens (today's money page, or the rebuilt Treasury), and the home comes back when he goes home");
     chk(!o.inLesson || (o.landTab === 'home' && o.landHome && o.landFly), 'leaving a lesson lands on the Great Terrace with a short flight, not the old map');
     chk(!o.leftOver, 'the page is restored afterwards');
   }
-  if (!fails.length) oks.push('new shell home: the Great Terrace for every boy grade 2 and up: one "Do this now" first, kingdom tiles with their class-lock doors, the Golden City page, kit buttons only; hidden for K-1 and during a class lock (and for non-TEST boys when the switch is on test); stand-ins open today\'s screens');
+  if (!fails.length) oks.push('new shell home: the Great Terrace for every boy grade 2 and up: one "Do this now" first, four doors (My learning, My money, Me, Free time) with their class-lock doors, Free time to the Golden City (Pavilion, Store, Canteen), kit buttons only; hidden for K-1 and during a class lock (and for non-TEST boys when the switch is on test); stand-ins open today\'s screens');
   return { fails, oks };
 };

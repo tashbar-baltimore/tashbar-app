@@ -27,7 +27,7 @@
       h:'Start with the first cause. Each next sentence is caused by the one before it.'},
     {t:'spotall', q:'Benny’s piece is about a long, dry summer. Tap every effect that comes straight from the dry weather.', cells:[{label:'The reservoir dropped.',ok:true},{label:'Lawns turned brown.',ok:true},{label:'Crops grew smaller.',ok:true},{label:'School started in September.',ok:false},{label:'The Beacon got a new editor.',ok:false}],
       h:'Ask: would this happen without the dry weather?'},
-    {t:'write', q:'Your turn to write. Topic: why a snow day happens, or why bread rises. Write three sentences in a chain, with a signal word at each link.', min:0, checks:['⛓️ Each effect causes the next one.','🔗 I used a signal word at each link.','➡️ The cause comes before the effect.'], h:'Try: "First … This led to … As a result, …". Then ask: did each step really cause the next?'}
+    {t:'write', q:'Your turn to write. Topic: why a snow day happens, or why bread rises. Write three sentences in a chain, with a signal word at each link.', min:18, checks:['⛓️ Each effect causes the next one.','🔗 I used a signal word at each link.','➡️ The cause comes before the effect.'], h:'Try: "First … This led to … As a result, …". Then ask: did each step really cause the next?'}
   ],
   check:[
     {q:'Eli’s report: “The new library opened near the yeshiva. Because of this, boys can borrow books after Maariv, the chess club has a room, and the Beacon staff has a quiet room to write.” Which is it: one cause, many effects; a chain; or flipped?', o:['one cause, many effects','a chain','flipped'], h:'Does every effect come straight from the one cause, or does each effect cause the next?'},
@@ -61,7 +61,7 @@
       h:'Topic word first. Then what it means, between commas. Then the rest.'},
     {t:'spotall', q:'Tap every PRECISE TOPIC WORD for a piece on snowstorms.', cells:[{label:'blizzard',ok:true},{label:'snowplow',ok:true},{label:'black ice',ok:true},{label:'white stuff',ok:false},{label:'cold thing',ok:false}],
       h:'Which words would a weather reporter use?'},
-    {t:'write', q:'Your turn to write. Pick a topic: Baltimore’s water, why bread rises, or how a sefer is bound. Write two sentences. Use one precise topic word, and explain it the first time.', min:0, checks:['🎯 I used the exact topic word.','💬 I explained it the first time: a comma, "called", or "which is".','🔁 The second time, I used the same word without explaining it again.'], h:'Try: "___, a ___ that ___, ___." Then use the word again plainly.'}
+    {t:'write', q:'Your turn to write. Pick a topic: Baltimore’s water, why bread rises, or how a sefer is bound. Write two sentences. Use one precise topic word, and explain it the first time.', min:12, checks:['🎯 I used the exact topic word.','💬 I explained it the first time: a comma, "called", or "which is".','🔁 The second time, I used the same word without explaining it again.'], h:'Try: "___, a ___ that ___, ___." Then use the word again plainly.'}
   ],
   check:[
     {q:'Eli’s piece on winter weather: “Sleet, which is rain that freezes into tiny ice balls as it falls, made the steps slippery.” Is it precise and explained, not explained, or vague?', o:['precise and explained','not explained','vague'], h:'Is there a topic word? Does the sentence tell the reader what it means?'},
@@ -95,7 +95,7 @@
       h:'Who does it, what they do, and which comes first. No feelings.'},
     {t:'spotall', q:'Akiva’s piece on Baltimore’s water. Tap every sentence that is OBJECTIVE.', cells:[{label:'Rain and streams fill the reservoirs.',ok:true},{label:'Pipes carry the water to the city.',ok:true},{label:'The city’s engineer said the water is “safe to drink.”',ok:true},{label:'Our water is the best in America.',ok:false},{label:'I find water pipes boring.',ok:false},{label:'Everyone says our water is the safest anywhere.',ok:false}],
       h:'Could the reader check it? A view with a name on it is a fact about what he said.'},
-    {t:'write', q:'Your turn to write. Topic: how a snowstorm closes school, or why bread rises. Write three objective sentences. Then read them again and cut any opinion clue.', min:0, checks:['📏 Every sentence is a fact a reader could check.','✂️ No "I think", no "the best", no loaded words like "finally" or "only".','🗣️ If I gave someone’s view, I named who said it.'], h:'Ask about each sentence: could the reader check it? If it tells what YOU feel, cut it or swap in a fact.'}
+    {t:'write', q:'Your turn to write. Topic: how a snowstorm closes school, or why bread rises. Write three objective sentences. Then read them again and cut any opinion clue.', min:18, checks:['📏 Every sentence is a fact a reader could check.','✂️ No "I think", no "the best", no loaded words like "finally" or "only".','🗣️ If I gave someone’s view, I named who said it.'], h:'Ask about each sentence: could the reader check it? If it tells what YOU feel, cut it or swap in a fact.'}
   ],
   check:[
     {q:'Benny’s report on the snowstorm: “The city’s plows barely touched our street.” Is it objective, an opinion, or a named view?', o:['opinion','objective','a named view'], h:'Could the reader check every word, or does one word judge quietly?'},
@@ -129,7 +129,7 @@
       h:'The takeaway first. Then "Knowing this," and how it helps. Leave out anything new.'},
     {t:'spotall', q:'Tap every sentence that says WHY IT MATTERS and stays objective.', cells:[{label:'Knowing this, drivers can watch for black ice.',ok:true},{label:'Knowing this, a baker can fix flat dough.',ok:true},{label:'Snow days are the greatest.',ok:false},{label:'Also, hail can be as big as a golf ball.',ok:false}],
       h:'Does it show how the facts help the reader? Or is it a feeling, or a new fact?'},
-    {t:'write', q:'Your turn to write. Write a two-sentence conclusion for a piece on how a snowstorm closes school. Join the key points into one takeaway, then say why it matters.', min:0, checks:['📦 I joined the key points into one takeaway, not a list.','💡 I said why it matters to the reader.','🚫 No new fact, no opinion rant, no copied opening.'], h:'Start the takeaway with "In short,". Start the second sentence with "Knowing this,".'}
+    {t:'write', q:'Your turn to write. Write a two-sentence conclusion for a piece on how a snowstorm closes school. Join the key points into one takeaway, then say why it matters.', min:14, checks:['📦 I joined the key points into one takeaway, not a list.','💡 I said why it matters to the reader.','🚫 No new fact, no opinion rant, no copied opening.'], h:'Start the takeaway with "In short,". Start the second sentence with "Knowing this,".'}
   ],
   check:[
     {q:'Eli’s piece on how a heat wave dries out a garden opened: “A heat wave can dry out a garden in many ways.” His ending: “In conclusion, a heat wave can dry out a garden in many ways.” Which is it: brings it home, copies the opening, or adds a new fact?', o:['copies the opening','brings it home','adds a new fact'], h:'Read the opening and the ending side by side. What did the ending add?'},
@@ -372,5 +372,33 @@
     b.done = 'You *bring it home*: one *takeaway*, then *why it matters*.';
     delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.PARA.L08.07']);
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
+  /* Units: W48.U72 = Grade 7, Unit 2 (docs/core-growth/HOW-TO-ADD-A-UNIT.md). */
+  /* The unit's real task (map: Gr 7 piece 3): a cause-and-effect explainer for The Beacon. It opens from "Unit cleared!"; his teacher
+     scores it in the writing inbox (docs/core-growth/HOW-TO-ADD-A-WRITING-TASK.md). */
+  var PIECE = { id: 'W48.G7.P2', title: 'The Beacon Explains Why', grade: 7, kind: 'information',
+    prompt: 'Write an explainer of four paragraphs for The Beacon about why something happens. Start with your topic sentence. Choose your topic: how a snowstorm can close the whole yeshiva, why challah dough rises, what happens in a house when the power goes out on Erev Shabbos, or another cause and effect your teacher agrees to. Plan it as a chain or as one cause with many effects, and mark each link with a signal word. Use the exact topic word and explain it the first time. Keep it objective: facts the reader can check, no “I think”. End with one takeaway and why it matters.',
+    strategy: { name: 'TIDE: Cause and Effect',
+      steps: [['T', 'Topic: what happens, and its cause'], ['I', 'Important links, each with a signal word'], ['D', 'Define the topic word'], ['E', 'End: one takeaway, why it matters']] },
+    plan: [ { k: 'topic', label: 'T · My topic sentence', hint: 'One night of heavy snow can close the whole yeshiva.' },
+            { k: 'cause', label: 'I · The cause', hint: 'Eight inches of snow fell overnight.' },
+            { k: 'e1', label: 'I · Link or effect 1', hint: 'This led to icy roads.' },
+            { k: 'e2', label: 'I · Link or effect 2', hint: 'As a result, the buses could not run.' },
+            { k: 'e3', label: 'I · Link or effect 3' },
+            { k: 'word', label: 'D · My topic word and what it means', hint: 'black ice, a thin clear layer of ice' },
+            { k: 'end', label: 'E · Takeaway and why it matters', hint: 'In short, … Knowing this, …' } ],
+    starters: ['Because of this,', 'This led to', 'As a result,', 'which is', 'In short,', 'Knowing this,'],
+    min: 160,
+    checks: [
+      { t: 'I wrote at least 9 sentences.', sentences: 9 },
+      { t: 'My topic sentence comes first.', first: 'topic' },
+      { t: 'I marked the links with signal words.', any: ['because', 'as a result', 'led to', 'leads to', 'so ', 'therefore', 'caused', 'causes', 'this means'] },
+      { t: 'I used every part of my plan.', plan: true },
+      { t: 'Every sentence starts with a capital and ends with . ! or ?', caps: true },
+      { t: 'It is objective: no "I think", no "amazing", only facts a reader could check.', self: true } ],
+    rubric: ['A clear cause-and-effect plan: a chain, or one cause with many effects', 'Signal words that mark each link, cause first', 'Precise topic words, explained the first time', 'An objective tone and an ending that brings it home', 'Capitals, end marks and spelling'],
+    pics: ['❄️', '🍞', '💡', '⛓️'] };
+  if (window.TLCORE && TLCORE.units) TLCORE.units.add({ id: 'W48.U72', pre: 'lessons', title: 'Explain It Clearly', c: 'WRIT', grade: 7,
+    skills: ['WRIT.ESSAY.L08.04', 'WRIT.PARA.L08.05', 'WRIT.PARA.L08.06', 'WRIT.PARA.L08.07'],
+    review: ['WRIT.PARA.L08.02', 'WRIT.PARA.L08.04', 'WRIT.ESSAY.L07.07'], n: 10, task: PIECE });
 })();
 </script>

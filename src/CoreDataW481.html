@@ -29,7 +29,7 @@
       h:'The topic sentence covers all the others. A detail is one part of it.'},
     {t:'spotall', q:'Details: Yehuda packs a flashlight. He packs a map. He packs snacks. Tap every GOOD topic sentence.', cells:[{label:'Yehuda packs for a hike.',ok:true},{label:'Yehuda gets his hiking bag ready.',ok:true},{label:'Yehuda packs a flashlight.',ok:false},{label:'Hiking is a sport.',ok:false},{label:'Does Yehuda like hikes?',ok:false}],
       h:'A good umbrella covers all 3 details, is not about everything, and TELLS (it is not a question).'},
-    {t:'write', q:'Your turn to write. Pick a topic you know: your Shabbos table, your room, or your favorite game. Write 3 details. Then write one umbrella sentence that covers all 3.', min:0, checks:['☂️ My topic sentence covers all 3 details.','🔍 It is not too small: it is not just one detail.','🌍 It is not too big: it names who or what.'], h:'Write the 3 details first. Ask what they share. Then write one telling sentence that covers them.'}
+    {t:'write', q:'Your turn to write. Pick a topic you know: your Shabbos table, your room, or your favorite game. Write 3 details. Then write one umbrella sentence that covers all 3.', min:15, checks:['☂️ My topic sentence covers all 3 details.','🔍 It is not too small: it is not just one detail.','🌍 It is not too big: it names who or what.'], h:'Write the 3 details first. Ask what they share. Then write one telling sentence that covers them.'}
   ],
   check:[
     {q:'Details: Tzvi Hirsch rakes the leaves. He bags them. He sweeps the walk. Topic sentence: “Fall is a busy season.” Is it just right, too small, or too big?', o:['too big','too small','just right'], h:'Hold it over the 3 details. Covers all 3 and names who? Just right. Leaves some out? Too small. About everything? Too big.'},
@@ -63,12 +63,12 @@
       h:'Being about the newsletter is not enough. Does it tell one of the three PARTS?'},
     {t:'spotall', q:'Topic: Mr. Halpern’s science fair has strict rules. Tap every detail that belongs.', cells:[{label:'Every project needs a question.',ok:true},{label:'You must test it 3 times.',ok:true},{label:'Labels must be neat.',ok:true},{label:'Mr. Halpern drives a van.',ok:false},{label:'The gym has a high ceiling.',ok:false}],
       h:'A detail belongs if it tells a RULE of the science fair.'},
-    {t:'write', q:'Your turn to write. Write a topic sentence about getting ready for school. Then write 3 details that all fit under it. Read each one again: does it belong?', min:0, checks:['✅ Every detail tells about my topic sentence.','✂️ I cut any detail that wandered off.','📖 I read it all again after cutting.'], h:'Write the topic sentence first. For each detail, ask: does it tell about THAT? If not, cut it.'}
+    {t:'write', q:'Your turn to write. Write a topic sentence about getting ready for school. Then write 3 details that all fit under it. Read each one again: does it belong?', min:18, checks:['✅ Every detail tells about my topic sentence.','✂️ I cut any detail that wandered off.','📖 I read it all again after cutting.'], h:'Write the topic sentence first. For each detail, ask: does it tell about THAT? If not, cut it.'}
   ],
   check:[
     {q:'Topic: Avrumi’s map shows three ways to get to shul. Detail: “The map is drawn in green ink.” Belongs, or wanders off?', o:['it wanders off','it belongs','it is the topic sentence'], h:'Watch for the sneaky one. It is about the map, but does it tell about the WAYS to shul?'},
     {q:'Topic: Dovid’s family moved to a new house. Detail: “The moving truck came at 8 o’clock.” Belongs, or wanders off?', o:['it belongs','it wanders off','it is the topic sentence'], h:'Test it: does it tell about the MOVE?'},
-    {t:'order', q:'Fix the paragraph: leave out the detail that wanders off. Tap the sentences that belong, in order.', tiles:['Dovid sets up his science fair table.','First, he spreads the cloth.','Next, he stands up his poster.','Last, he puts his robot in front.'], extra:['His science fair table is made of wood.'], h:'Topic sentence first. Then the order words. Watch for the sneaky one: it is about the table, but is it about SETTING IT UP?'}
+    {q:'Dovid sets up his table. First, he spreads the cloth. The table is made of wood. Next, he stands up his poster. Which sentence wanders off?', o:['The table is made of wood.','First, he spreads the cloth.','Next, he stands up his poster.'], h:'Name the topic in a few words: setting it up. Test each sentence: does it show setting it up?'}
   ],
   re:[
     {how:'A new way: the topic sentence is a target. Each detail is an arrow. An arrow that misses the target gets pulled out.', q:'Target: Yehuda gets ready for school. Which arrow misses?', o:['Yehuda’s uncle has a boat.','He packs his lunch.','He finds his shoes.']},
@@ -97,7 +97,7 @@
       h:'Tap a sentence only if it adds an example or a fact. Skip the ones that just repeat.'},
     {t:'pairs', q:'Match each detail to the fact that backs it up.', pairs:[['The Golds’ rugelach are popular.','In fact, they sell out every Friday by noon.'],['The shul is very old.','In fact, it was built 100 years ago.'],['Binyamin practices chess a lot.','In fact, he played 200 games this year.']],
       h:'A fact backs up the detail with something true you can check.'},
-    {t:'write', q:'Your turn to write. Finish this detail with one example and one fact: My family is busy before Shabbos. For example, … In fact, …', min:0, checks:['👀 My example tells one time it happened.','🔢 My fact is a number or something you could check.','🔁 I did not just say the detail again, louder.'], h:'For the example, think of one Friday you remember. For the fact, use a number: how many, how long, what time.'}
+    {t:'write', q:'Your turn to write. Finish this detail with one example and one fact: My family is busy before Shabbos. For example, … In fact, …', min:10, checks:['👀 My example tells one time it happened.','🔢 My fact is a number or something you could check.','🔁 I did not just say the detail again, louder.'], h:'For the example, think of one Friday you remember. For the fact, use a number: how many, how long, what time.'}
   ],
   check:[
     {q:'Detail: The shul library is big. Next sentence: “It has over 2,000 sefarim.” What does the next sentence add?', o:['a fact','an example','just says it again'], h:'A number or record you could check is a fact. One time it happened is an example.'},
@@ -131,7 +131,7 @@
       h:'A topic sentence opens the idea. A closing sentence wraps it up, often with closing words.'},
     {t:'pairs', q:'Match each closing mistake to how to fix it.', pairs:[['It copies the topic sentence.','Say the big idea in new words.'],['It adds a new detail.','Take out the new detail.'],['It just stops.','Add a sentence that wraps it up.']],
       h:'Read each mistake. What would make the closing tie it up?'},
-    {t:'write', q:'Your turn to write. Here is a topic sentence: My street is a great place to live. Write a closing sentence for it.', min:0, checks:['🎀 It says the big idea in NEW words.','📋 It does not copy the topic sentence.','➕ It does not add a new detail.'], h:'Start with All in all, That is why, or In the end. Then say the big idea a new way.'}
+    {t:'write', q:'Your turn to write. Here is a topic sentence: My street is a great place to live. Write a closing sentence for it.', min:5, checks:['🎀 It says the big idea in NEW words.','📋 It does not copy the topic sentence.','➕ It does not add a new detail.'], h:'Start with All in all, That is why, or In the end. Then say the big idea a new way.'}
   ],
   check:[
     {q:'Topic: Dovid’s family loves Sukkos. Closing: “All in all, Sukkos is the favorite Yom Tov in Dovid’s house.” Ties it up, copies, or new detail?', o:['ties it up','copies','new detail'], h:'Same big idea in new words? It ties it up. Same words? It copies. Something new? A new detail.'},
@@ -396,5 +396,30 @@
     b.done = 'The riddle answer: a *closing sentence*. You tie it up in *new words*, with no new details.';
     delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.PARA.L05.09']);
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
+  /* Unit 1 "Paragraph Power" (W48.U41) ends in a real piece for the teacher (gap A3b): one paragraph for the Glen Avenue Gazette. */
+  var PIECE = { id: 'W48.G4.P1', title: 'A Paragraph for the Gazette', grade: 4, kind: 'information',
+    prompt: 'The Glen Avenue Gazette needs a strong paragraph for its next page. Pick a topic you know well: your Shabbos table, your shul on Shabbos morning, a job you do at home, or a place in Baltimore you like. Write one paragraph. Start with an umbrella sentence. Give three details that belong. Say more about one detail with For example or In fact. Tie it up with a closing in new words.',
+    strategy: { name: 'POW + Paragraph Power', steps: [['P', 'Pick my idea'], ['O', 'Organize my notes'], ['W', 'Write and say more']],
+      more: [['U', 'Umbrella sentence'], ['B', 'Details that belong'], ['S', 'Say more: For example…'], ['T', 'Tie it up']] },
+    plan: [ { k: 'topic', label: 'U · My umbrella sentence', hint: 'Every Friday night, our Shabbos table is full.' },
+            { k: 'd1', label: 'B · Detail 1 (a note)', hint: 'Abba makes Kiddush' },
+            { k: 'd2', label: 'B · Detail 2 (a note)', hint: 'we sing zemiros' },
+            { k: 'd3', label: 'B · Detail 3 (a note)', hint: 'my little brother passes the challah' },
+            { k: 'more', label: 'S · Say more about one detail', hint: 'For example, we sing three zemiros after the fish.' },
+            { k: 'close', label: 'T · My closing sentence', hint: 'All in all, …' } ],
+    starters: ['Every Friday night,', 'First,', 'Also,', 'For example,', 'In fact,', 'All in all,'],
+    min: 60,
+    checks: [
+      { t: 'I wrote at least 6 sentences.', sentences: 6 },
+      { t: 'My first sentence is my umbrella sentence.', first: 'topic' },
+      { t: 'I said more with For example, For instance or In fact.', any: ['for example', 'for instance', 'in fact'] },
+      { t: 'I used every part of my plan.', plan: true },
+      { t: 'Every sentence starts with a capital and ends with . ! or ?', caps: true },
+      { t: 'My closing says the big idea in new words, with no new detail.', self: true } ],
+    rubric: ['An umbrella sentence that covers every detail', 'Details that all belong', 'One detail said more with an example or a fact', 'A closing sentence in new words', 'Capitals, end marks and spelling'],
+    pics: ['📰', '🏠', '🍞', '✏️'] };
+  if (window.TLCORE && TLCORE.units) TLCORE.units.add({ id: 'W48.U41', pre: 'lessons', title: 'Paragraph Power', c: 'WRIT', grade: 4,
+    skills: ['WRIT.PARA.L05.06', 'WRIT.PARA.L05.07', 'WRIT.PARA.L05.08', 'WRIT.PARA.L05.01', 'WRIT.PARA.L05.09'],
+    review: ['WRIT.PARA.L04.01', 'WRIT.PARA.L04.03', 'WRIT.PARA.L04.04'], n: 10, task: PIECE });
 })();
 </script>
