@@ -177,14 +177,15 @@ function profileHTML(){ const s=st()||{}, nm0=String(s.name||'').trim(), ws=worl
  /* ONE DOOR (docs/ONE-DOOR.md): Talk to my Rebbe and Olam Haba live here, in Me, and nowhere else */
  (K.inside?K.inside('profile'):[]).forEach(d=>{ doors+=K.tile(d.id,'shp-tile'); });
  const more=sec('My trophies and my week')+`<div class="shp-tiles">${doors}</div>`;
- return `<div class="shp-cols">${me}<div class="shp-main">${more}${levels}${stuff}${bought}</div></div>`; }
+ const goal=typeof K.goalHTML==='function'?K.goalHTML():'';   /* the school goal (it moved here from My work, 2026-12-02) */
+ return `<div class="shp-cols">${me}<div class="shp-main">${more}${levels}${goal}${stuff}${bought}</div></div>`; }
 /* his school band (a family, homeschool pod, group or another school sees its own name; sbMySchool, as the old home asked) */
 const SCH={sid:null};
 function schoolHTML(){ const s=st(); if(!s) return ''; if(SCH.sid!==s.id&&window.TL_MYSCHOOL===undefined){ SCH.sid=s.id; K.call('sbMySchool').then(r=>{ window.TL_MYSCHOOL=r||null; redrawProfile(); }).catch(()=>{}); }
  const m=window.TL_MYSCHOOL; if(!m||m.def) return ''; const k={family:'family',homeschool:'homeschool pod',group:'group',school:'school'}[m.kind]||'school';
  return `<p class="shp-none" style="margin:0">${esc(String(m.emoji||'🏫'))} <b>${esc(m.name||'')}</b></p>${pill('subj','My '+k)}`; }
 function redrawProfile(){ if(document.getElementById('shk-profile')) K.body('profile',profileHTML()); }
-function openProfile(){ if(!K.on()) return; css(); K.page({id:'profile',world:'k',scene:'ycw-k-room',title:'Me',icon:IC('ycw-ic-profile'),body:profileHTML()}); }
+function openProfile(){ if(!K.on()) return; css(); if(K.askGoal) K.askGoal().then(()=>{ try{ redrawProfile(); }catch(e){} }); K.page({id:'profile',world:'k',scene:'ycw-k-room',title:'Me',icon:IC('ycw-ic-profile'),body:profileHTML()}); }
 function openPick(){ const cur=av(); K.pop({id:'profile-pick',world:'k',title:'Pick your picture',icon:IC('ycw-ic-profile'),
  body:`<div class="shp-pick">${AVS.map(a=>`<button type="button" class="tlk tlk-tile shp-avb" data-shp="avk" data-k="${a}" aria-label="${a}" aria-pressed="${a===cur}">${a}</button>`).join('')}</div>`}); }
 function pickAv(k){ const s=st(); if(AVS.indexOf(k)<0||!s) return; s.av=k; try{ localStorage.setItem('arAv',k); }catch(e){} try{ saveStudent(s); }catch(e){ console.error('ShProfile save',e); }

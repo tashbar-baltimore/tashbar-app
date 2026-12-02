@@ -221,7 +221,7 @@ S.place({id:'canteen',name:'Canteen',world:'c',icon:'ycb-ic-canteen',scene:'ycw-
 
 /* ================= THE CANTEEN CREW AT WORK (HoS approval 2026-12-01: "these boys ... can access the canteen orders and working there ...
    as part of their curriculum, learning how to run the canteen ... orders can only be delivered during this time").
-   Only a boy on the Canteen Crew sees it, in My work (SHK.crewCard). The orders open only during canteen hours (the server checks):
+   Only a boy on the Canteen Crew sees it, on the home under his day (SHK.crewCard). The orders open only during canteen hours (the server checks):
    he moves each one along, Ready, then Handed over. No money here: orders were paid when placed; cancelling stays with staff. */
 const CR={d:null,busy:false,msg:''};
 function crewOn2(){ const i=CN.info; return !!(i&&i.crew&&i.crew.isCrew); }
@@ -236,7 +236,7 @@ function crewHTML(){ const d=CR.d, Q=K();
  const L=d.orders||[];
  return card(`<h3>Orders now ${Q.pill('prog',L.length+' open')}</h3>${L.length?L.map(row).join(''):'<p>No orders right now.</p>'}<div style="margin-top:10px">${Q.quiet('Check for new orders','data-crew="refresh"','tlk-small')}</div>`)
   +((d.done||[]).length?card(`<h3>Handed over today</h3>${d.done.map(o=>`<div class="shp-crew dn"><div><b>${E(o.name)}</b><span>${E(o.items)}</span></div>${Q.pill('prog','Handed over')}</div>`).join('')}`):''); }
-function crewDraw(){ if(isOpen('crew')) S.body('crew',crewHTML()); if(typeof S.redrawWork==='function') S.redrawWork(); }
+function crewDraw(){ if(isOpen('crew')) S.body('crew',crewHTML()); if(typeof window.SH_SYNC==='function') window.SH_SYNC(); }
 document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.target.closest('[data-crew]'); if(!b) return; e.preventDefault(); const a=b.dataset.crew;
  if(a==='refresh'){ tap(); crewLoad(); return; }
  if(CR.busy) return; CR.busy=true; b.disabled=true; tap();
