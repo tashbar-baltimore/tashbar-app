@@ -94,6 +94,11 @@ function sgPage_() {
   try { add += HtmlService.createHtmlOutputFromFile('PortalAccess').getContent(); } catch (e) {}   /* one door: Parents, Who sees which boys, Move boys between schools */
   try { add += HtmlService.createHtmlOutputFromFile('PortalFamily').getContent(); } catch (e) {}   /* one door: Friday family message, Family contacts */
   try { add += HtmlService.createHtmlOutputFromFile('PortalWorkbook').getContent(); } catch (e) {}   /* one door: Workbook pages (needs BlockBuildersData and BlockBuildersUI, loaded above) */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalWeek').getContent(); } catch (e) {}   /* one door: This week (summary, Parsha and Chumash, the Arena, one goal for the class) */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalChidon').getContent(); } catch (e) {}   /* one door: Class Chidon */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalDept').getContent(); } catch (e) {}   /* one door: Departments */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalSchools').getContent(); } catch (e) {}   /* one door: Schools, families and pods */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalLessonPlan').getContent(); } catch (e) {}   /* one door: a lesson's plan, opened from the lesson in the curriculum */
   var i = page.lastIndexOf('</body>'); if (add) page = i < 0 ? page + add : page.slice(0, i) + add + page.slice(i);
   if (add.indexOf('id="sh-css"') >= 0) { var hd = page.indexOf('</head>');   /* HoS 2026-11-20: no flash of the old pills, banners and header while the boys load (StaffHome.html styles html.sh-boot) */
     if (hd >= 0) page = page.slice(0, hd) + '<script>try{var t=JSON.parse(sessionStorage.getItem("tl-session")||"null");if(t&&t.role==="staff"&&t.token&&Date.now()-(t.at||0)<216e5)document.documentElement.classList.add("sh-boot");}catch(e){}</script>' + page.slice(hd); }
