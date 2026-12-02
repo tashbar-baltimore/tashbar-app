@@ -10,6 +10,13 @@
 5. **One gold button per screen.** On the boys' side, only today's lesson has a gold **Start**; every other way to practice is a quiet button.
 6. **No feature is lost.** Before an old file is deleted, every row for it in the feature lists below has a home in the new screens (or a written HoS decision to drop it).
 
+## No check before a lesson (HoS decision, 2026-12-01)
+His words: "lets take out all pathfinder tests and pre lesson checks for now. i think they are anticlimactic and drag the excitement a little down. maybe lets offer the pathfinder as a separate test and assessment ... a bonus option at the end of a lesson as a bonus round", and "Just jump right into the lesson, right into a hook, and then right into learning, and then right into earning money".
+- Start always opens the lesson. Nothing pops before it. Switches (all 'off'; 'on' brings one back): `PF_LC_BEFORE` (level check, `src/PathfinderCard.html`), `CU_PRE` (unit pre-check) and `CU_GATE` (unit check of an earlier unit he finished but did not pass), both `src/CoreUnits.html`, `AD_FAST` (Fast track, `src/Adapt.html`), `OB_READY` (One Bite ready check, `src/OneBite.html`).
+- The 25% pay cut for a level whose check is not taken is off: `PF_REWARD.ON = false` (`src/PathfinderGate.js`). Every lesson pays in full.
+- Nothing is deleted. The engines stay for a later opt-in, bonus or staff assessment (step 2: a bonus offer at the end of a lesson, unit or level). Today a boy can still take his level check by choice from My learning (the "Level check" stop, or the quiet "Level check" button).
+- Test: `tests/lib/shell-startnow.js`.
+
 ## How the tests hold it (`tests/lib/onedoor.js`)
 - They count what is left of the old screens: every use of an old screen in the boys' shell (`src/Sh*.html`, `src/ShellKit.html`), and on the staff portal (`src/StaffPortal.html`) every tool that opens the classic staff screen, two doors to the same classic tool, tools that are only a description, the "Classic staff screen" button, and words about the app.
 - Each count must be at or below its number in `tests/onedoor-baseline.json`. **The numbers may only go down.** When you remove a door, lower the number in the same pull request. Never raise a number; never add a new kind of old door.

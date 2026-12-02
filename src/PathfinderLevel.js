@@ -106,10 +106,10 @@ function pfLevelRate_(sid, lessonId) {
   if (!subj || !lvl || !pfLcAvail_(subj, lvl, pfAppr_(sid))) return 1;
   return pfLcHas_(sid, subj, lvl) ? 1 : PF_REWARD.rate;
 }
-/* for the boy's map (kmMapFor_): per subject, levels 1-9: 0 = no check there, 1 = check waiting (lessons there pay 25%), 2 = Level Pass;
+/* for the boy's map (kmMapFor_): per subject, levels 1-9: 0 = no check there, 1 = check waiting (lessons there pay 25% while PF_REWARD.ON), 2 = Level Pass;
    plus the skills he already knows (skipped). */
 function pfLcMap_(sid) {
-  var p = pfLcPasses_(sid), appr = pfAppr_(sid), out = { min: {}, known: Object.keys(p.known || {}) };
+  var p = pfLcPasses_(sid), appr = pfAppr_(sid), out = { min: {}, known: Object.keys(p.known || {}), cut: !!(typeof PF_REWARD !== 'undefined' && PF_REWARD.ON) };   /* cut: the 25% pay cut is on (off since HoS 2026-12-01); the page names pay only while it is */
   PF_LC.SUBJ.forEach(function (k) { var a = [], m = []; for (var L = 1; L <= 9; L++) { a.push(!pfLcAvail_(k, L, appr) ? 0 : p[k][String(L)] ? 2 : 1); m.push(pfLcMinutes_(k, L, appr)); } out[k] = a; out.min[k] = m; });
   return out;
 }
