@@ -308,7 +308,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           cards: [['In Natan’s article, the owl hunts at night. Yitzy writes that the raven hunts by day.', 0], ['Yitzy writes that the owl hunts at night. The raven hunts by day.', 1], ['Yitzy writes that the owl hunts at night. He says it hears mice.', 2]],
           say: 'Sort each line by its mistake.', how: ['Is the right text named?', 'Is any text named?', 'Are both texts there?'] } }],
     play: [
-      { type: 'edit', q: 'The owl is in Yitzy’s article. The raven is in Natan’s article. Shloime mixed them up.', t: 'In Natan’s article, the barn owl hunts at night. Yitzy writes that the raven hunts by day.',
+      { type: 'edit', q: 'The owl: Yitzy’s article. The raven: Natan’s article. Shloime mixed them up.', t: 'In Natan’s article, the barn owl hunts at night. Yitzy writes that the raven hunts by day.',
         fix: [{ at: 'Natan’s', to: 'Yitzy’s', o: ['Shloime’s'], why: 'The owl is in Yitzy’s article.' }, { at: 'Yitzy', to: 'Natan', o: ['Shloime'], why: 'The raven is in Natan’s article.' }],
         say: 'Fix each text name that is wrong.',
         how: ['Look back at both articles.', 'Who wrote about each bird?'],
