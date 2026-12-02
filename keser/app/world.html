@@ -30,7 +30,8 @@ body.in .hud{ opacity:0; pointer-events:none; transform:translateY(20px); }
 .housebtn{ top:max(16px,env(safe-area-inset-top)); left:calc(28px + clamp(64px,7vw,96px)); }
 @media (max-width:600px){ .housebtn{ left:12px; top:calc(max(16px,env(safe-area-inset-top)) + 58px); padding:0 12px 0 8px; font-size:13px } }
 .housebtn img{ width:22px; height:17px; object-fit:contain; }
-/* her Crown & Trophy Room (M. Heinemann 2026-12-01), under House Points */
+/* her room, crown, trophies and Gem Shop (M. Heinemann 2026-12-01, 2026-12-02), under House Points */
+.shopln{ display:block; margin-top:6px; color:var(--gold1); font-weight:800; }
 .roombtn{ top:calc(max(16px,env(safe-area-inset-top)) + 54px); left:calc(28px + clamp(64px,7vw,96px)); }
 @media (max-width:600px){ .roombtn{ left:12px; top:calc(max(16px,env(safe-area-inset-top)) + 108px); padding:0 12px 0 8px; font-size:13px } }
 .roombtn{ text-decoration:none; } .roombtn svg{ width:22px; height:18px; }
@@ -160,7 +161,7 @@ body.greeting .hud{ opacity:0; }
 
 <img class="hud brand" src="/pics/keser-logo-mark.webp" alt="Keser">
 <button class="hud k-chip housebtn" id="housebtn" hidden><img src="/pics/keser-logo-mark.webp" alt="">House Points</button>
-<a class="hud k-chip roombtn" id="roombtn" href="room/" hidden><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M2 16L4 5l5 5 3-8 3 8 5-5 2 11z" fill="#E9C46A" stroke="#9C7224" stroke-width="1.2" stroke-linejoin="round"/><circle cx="12" cy="12" r="2" fill="#C8213F"/><circle cx="7" cy="13" r="1.5" fill="#2E5BD8"/><circle cx="17" cy="13" r="1.5" fill="#1E9E6A"/></svg>Crown &amp; Trophy Room</a>
+<a class="hud k-chip roombtn" id="roombtn" href="room/" hidden><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M2 16L4 5l5 5 3-8 3 8 5-5 2 11z" fill="#E9C46A" stroke="#9C7224" stroke-width="1.2" stroke-linejoin="round"/><circle cx="12" cy="12" r="2" fill="#C8213F"/><circle cx="7" cy="13" r="1.5" fill="#2E5BD8"/><circle cx="17" cy="13" r="1.5" fill="#1E9E6A"/></svg>My Room &amp; Gem Shop</a>
 <div class="hud corner">
   <span class="hi" id="hi" hidden></span><button class="k-chip" id="gems" hidden aria-label="My gems and the house points"><i class="k-gem"></i><b id="gemN">0</b></button><button class="k-icon small" id="signout" aria-label="Sign out" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg></button>
   <button class="k-icon small" id="sound" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="16.5" cy="16" r="2.5" fill="currentColor"/></svg></button>
@@ -198,12 +199,13 @@ body.greeting .hud{ opacity:0; }
   var HOUSES = [['torah', 'כֶּתֶר תּוֹרָה', '#6E1428', 'keser-keter-torah-3d'], ['malchus', 'כֶּתֶר מַלְכוּת', '#1E3F8F', 'keser-keter-malchut-3d'], ['kehuna', 'כֶּתֶר כְּהֻנָּה', '#155E3C', 'keser-keter-kehuna-3d']];   /* Hebrew with nekudos (M. Heinemann 2026-11-30) */
   var gb = document.getElementById('gems'), board = document.getElementById('board'), last = null;
   function fmt(n) { return Number(n || 0).toLocaleString('en-US'); }
-  function load() { return K.gems().then(function (g) { last = g; document.getElementById('gemN').textContent = fmt(g.gems); gb.hidden = false; return g; }).catch(function () {}); }
+  function load() { return K.gems().then(function (g) { last = g; document.getElementById('gemN').textContent = fmt(g.spend != null ? g.spend : g.gems);   /* the gems she can spend in her Gem Shop (M. Heinemann 2026-12-02) */ gb.hidden = false; return g; }).catch(function () {}); }
   function draw(g) { var top = Math.max(g.houses.torah, g.houses.malchus, g.houses.kehuna);
     document.getElementById('bHouses').innerHTML = HOUSES.map(function (h) { var pts = g.houses[h[0]] || 0;
       return '<div class="house' + (top > 0 && pts === top ? ' lead' : '') + (g.house === h[0] ? ' mine' : '') + '" style="--c:' + h[2] + '"><img src="/pics/' + h[3] + '.webp" alt=""><b>' + fmt(pts) + '</b><span lang="he" dir="rtl">' + h[1] + '</span></div>'; }).join('');
     var hn = (HOUSES.filter(function (h) { return h[0] === g.house; })[0] || [])[1];
-    document.getElementById('bMe').innerHTML = 'You have <b>' + fmt(g.gems) + '</b> gems. ' + (hn ? fmt(g.toNext) + ' more to win a point for <b lang="he" dir="rtl">' + hn + '</b>!' : 'Ask your teacher to set your house.');
+    document.getElementById('bMe').innerHTML = 'You earned <b>' + fmt(g.gems) + '</b> gems. ' + (hn ? fmt(g.toNext) + ' more to win a point for <b lang="he" dir="rtl">' + hn + '</b>!' : 'Ask your teacher to set your house.') +
+      (g.spend != null ? ' <a class="shopln" href="room/">' + fmt(g.spend) + ' gems to spend in your Gem Shop</a>' : '');
     var bar = document.getElementById('bBar'); bar.style.width = '0'; setTimeout(function () { bar.style.width = Math.round((g.perPoint - g.toNext) / g.perPoint * 100) + '%'; }, 60); }
   document.getElementById('roombtn').hidden = false;
   var hb = document.getElementById('housebtn'); hb.hidden = false; hb.onclick = function () { gb.onclick(); };

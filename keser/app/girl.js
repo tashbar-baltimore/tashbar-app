@@ -65,7 +65,7 @@
     if (leaving && navigator.sendBeacon) { try { navigator.sendBeacon(API, new Blob([body], { type: 'text/plain;charset=utf-8' })); } catch (e) {} return; }
     post('saveSteps', [S.token, steps]).then(function (r) { var rights = steps.filter(function (x) { return x.right && !x.done; }).length, extra = r ? (r.gems || 0) - rights : 0;
       if (extra > 0) popUp(extra, bonusLabel(steps, extra));   /* the right answers already popped up one by one */
-      if (r) { (r.badges || []).forEach(function (b) { award('New badge!', b, 'Extra gems! See it in your Crown & Trophy Room'); }); if (r.level) award('New level!', r.level, 'A new jewel in your crown!'); }
+      if (r) { (r.badges || []).forEach(function (b) { award('New badge!', b, 'Extra gems! See it in My Room'); }); if (r.level) award('New level!', r.level, 'A new jewel in your crown!'); }
       if (r && r.gems > 0) { try { dispatchEvent(new CustomEvent('keser-gems', { detail: { gems: r.gems } })); } catch (e) {} } }).catch(function (e) { if (!/sign in again/i.test(e.message) && !/a lot of learning/i.test(e.message)) { S.q = steps.concat(S.q).slice(0, 500); later(); } });
     if (S.q.length) later();
   }
@@ -78,6 +78,9 @@
     gems: function () { return S.token ? post('myGems', [S.token]) : Promise.reject(new Error('Please sign in.')); },
     /* her Crown & Trophy Room: level, days in a row, badges and trophies (the server decides all of it) */
     room: function () { return S.token ? post('myRoom', [S.token]) : Promise.reject(new Error('Please sign in.')); },
+    /* her Gem Shop (M. Heinemann 2026-12-02): the server checks the price and her gems; this only asks */
+    buy: function (id) { return S.token ? post('buyItem', [S.token, id]) : Promise.reject(new Error('Please sign in.')); },
+    place: function (id) { return S.token ? post('placeItem', [S.token, id]) : Promise.reject(new Error('Please sign in.')); },
     signUp: function (p) { return post('signUp', [p]).then(signedIn); },
     nameSignIn: function (first, last, code) { return post('nameSignIn', [first, last, code]).then(signedIn); },
     codeSignIn: function (code) { return post('signIn', [code]).then(signedIn); },

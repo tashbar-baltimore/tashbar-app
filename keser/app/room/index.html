@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2A1650">
-<title>Keser · Crown &amp; Trophy Room</title>
+<title>Keser · My Room</title>
 <link rel="icon" href="/pics/keser-logo-mark.webp">
 <link rel="stylesheet" href="../kit.css">
 <link rel="stylesheet" href="../academy.css">
@@ -96,7 +96,43 @@ section{ margin-top:22px; }
   .crown.shine .rays{ transform-box:view-box; transform-origin:200px 140px; animation:spin 30s linear infinite; } @keyframes spin{ to{ transform:rotate(360deg) } }
   .trophy.on svg{ animation:bob 4s ease-in-out infinite; } @keyframes bob{ 50%{ transform:translateY(-4px) } }
 }
+/* her room and her Gem Shop (M. Heinemann 2026-12-02) */
+section.myroom{ margin-top:0; scroll-margin-top:72px; } section#shop{ scroll-margin-top:72px; }
+.myroom .scenebox{ max-width:980px; margin:0 auto; }
+.head .spend{ margin-left:auto; display:inline-flex; align-items:center; gap:6px; padding:5px 14px 5px 8px; border-radius:999px; background:rgba(246,227,176,.16); box-shadow:inset 0 0 0 1.5px rgba(246,227,176,.55); font-size:15px; }
+.head .spend b{ color:var(--gold1); font:800 20px/1 var(--serif); }
+.scenebox{ border-radius:18px; overflow:hidden; box-shadow:0 0 0 3px #C9A24A, 0 0 0 6px rgba(28,10,48,.9), 0 0 0 7.5px rgba(246,227,176,.5), 0 18px 40px rgba(0,0,0,.5); background:#2A1650; }
+.scenebox svg.scene{ display:block; width:100%; height:auto; }
+.keep{ margin:14px 0 0; font-size:14px; color:rgba(255,255,255,.8); text-align:center; }
+.myroom.wow .scenebox{ animation:wow 1.2s var(--spring); } @keyframes wow{ 30%{ transform:scale(1.02); box-shadow:0 0 0 3px #F6E3B0, 0 0 40px 10px rgba(246,227,176,.6); } }
+.tabs{ display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; }
+.tab{ appearance:none; cursor:pointer; padding:9px 16px; border-radius:999px; border:0; font:700 15px/1 system-ui,sans-serif; color:#fff; background:rgba(255,255,255,.08); box-shadow:inset 0 0 0 1px rgba(246,227,176,.35); transition:background .2s, transform .2s; }
+.tab:hover{ background:rgba(255,255,255,.16); } .tab:focus-visible{ outline:2px solid var(--gold1); outline-offset:3px; }
+.tab[aria-selected="true"]{ background:linear-gradient(180deg,#F6E3B0,#D4AA50); color:#2A1650; box-shadow:0 4px 14px rgba(212,170,80,.45); }
+.items{ display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:14px; }
+.item{ display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center; padding:10px 10px 14px; border-radius:18px; background:rgba(255,255,255,.06); box-shadow:inset 0 0 0 1px rgba(255,255,255,.16); }
+.item.up{ background:linear-gradient(160deg,rgba(246,227,176,.2),rgba(255,255,255,.05)); box-shadow:inset 0 0 0 2px var(--gold2), 0 0 18px rgba(246,227,176,.2); }
+.item .pic{ width:100%; aspect-ratio:4/3; border-radius:12px; overflow:hidden; background:#EADDF6; }
+.item .pic svg{ display:block; width:100%; height:100%; }
+.item b{ font-size:15.5px; line-height:1.2; }
+.item .price{ display:inline-flex; align-items:center; gap:4px; font-weight:800; color:var(--gold1); font-size:15px; }
+.item .price svg{ width:16px; height:16px; }
+.k-btn.sm{ padding:10px 22px; font-size:13px; letter-spacing:.14em; }
+.k-btn.buy{ --c:linear-gradient(180deg,#9B59D0,#5D2B88); }
+.item .inroom{ font-weight:800; font-size:14px; color:var(--gold1); padding:9px 0; }
+.item .need{ font-size:13.5px; color:rgba(255,255,255,.7); padding:9px 0; }
+.ask{ position:fixed; inset:0; z-index:40; display:grid; place-items:center; padding:16px; background:rgba(14,4,28,.72); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); }
+.ask[hidden]{ display:none; }
+.askcard{ width:min(560px,100%); max-height:calc(100vh - 32px); overflow:auto; text-align:center; }
+.askcard .scenebox{ margin:0 0 14px; }
+.askcard h2{ margin:0 0 6px; } .askcard p{ margin:0 0 16px; font-size:16px; } .askcard p b{ color:var(--gold1); }
+.askrow{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+.linkbtn{ appearance:none; border:0; background:none; color:#fff; font:700 15px/1 system-ui,sans-serif; padding:14px 18px; cursor:pointer; text-decoration:underline; text-underline-offset:4px; }
+.toast{ position:fixed; z-index:45; left:50%; bottom:24px; transform:translate(-50%,30px); opacity:0; pointer-events:none; padding:12px 22px; border-radius:999px; background:#2A1650; color:#fff; font-weight:700; box-shadow:0 0 0 1.5px var(--gold2), 0 10px 30px rgba(0,0,0,.5); transition:opacity .3s, transform .4s var(--spring); max-width:calc(100% - 32px); text-align:center; }
+.toast.on{ opacity:1; transform:translate(-50%,0); }
+body.busy .item button{ pointer-events:none; opacity:.6; }
 @media (max-width:860px){ .hero{ grid-template-columns:1fr; } }
+@media (max-width:520px){ .items{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } .item b{ font-size:14px; } .k-btn.sm{ padding:9px 14px; letter-spacing:.08em; } .head .spend{ margin-left:0; } .tab{ padding:8px 12px; font-size:14px; } }
 @media (max-width:860px){ .shelf{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media (max-width:520px){
   main{ padding-top:56px; }
@@ -109,11 +145,15 @@ section{ margin-top:22px; }
 </head>
 <body data-academy>
 <div class="ktop"><a class="k-icon small" id="kback" href="../world.html" aria-label="Back to my world"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
-  <h1 class="k-foil">Crown &amp; Trophy Room</h1><img src="/pics/keser-logo-mark.webp" alt=""></div>
+  <h1 class="k-foil">My Room</h1><img src="/pics/keser-logo-mark.webp" alt=""></div>
 <main id="room"><p class="msg panel" id="msg">Opening your room…</p></main>
 <script src="../academy.js"></script>
 <script src="../girl.js"></script>
+<div class="ask" id="ask" hidden role="dialog" aria-modal="true" aria-labelledby="askT"><div class="panel askcard"><div class="scenebox" id="askPic"></div><h2 class="k-foil" id="askT"></h2><p id="askS"></p>
+  <div class="askrow"><button class="k-btn" id="askYes">Yes, buy it</button><button class="linkbtn" id="askNo">Not now</button></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="../sparkle.js"></script>
+<script src="decor.js"></script>
 <script src="room.js"></script>
 </body>
 </html>
