@@ -226,6 +226,21 @@ async function page(pg) {
         if (!/\$2\.00/.test(end) || !/★/.test(end)) bad('the end card shows the stars and the server\'s money ($2.00) (got "' + out.end + '")');
         if (golds() !== 1) bad('the end card has exactly one gold button (got ' + golds() + ')');
         tap('[data-tlg="close"]'); await sleep(100); if (Q('#tlg')) bad('Close must close the game');
+        /* 3b. the optional hooks a game may give (docs/games/CORE-API.md): mapTop on the map, hud on the play bar, endLines on the end card */
+        if (innerWidth > 1000) {
+          TLGAME.register({ id: 'hooktest', name: 'Hook test', answer: (lv, d) => d[0] + d[1], show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }),
+            mapTop: v => ({ html: '<div id="hk-top">' + v.levels.length + '</div>', say: 'Hook say.' }), hud: Rr => '<span id="hk-hud">' + Rr.stones + '</span>', endLines: sm => ['Hook line ' + sm.stones + ' of ' + sm.need], world: {} });
+          TLGAME.open('hooktest', { from: 'test' });
+          if (!(await waitFor(() => Q('#tlg [data-tlg="play"]')))) bad('hooks: the map did not open');
+          else {
+            if (!Q('#tlg #hk-top') || Q('#tlg #hk-top').textContent !== '20' || !/^Hook say\./.test(TLGAME.state().say)) bad('hooks: mapTop must draw at the top of the map and add its words to read-aloud');
+            tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+            if (!Q('#tlg .tlg-top #hk-hud')) bad('hooks: hud must draw on the play screen\'s top bar');
+            let g2 = 0; while (TLGAME.state() && TLGAME.state().round && g2++ < 60) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R2 = TLGAME.state().round; if (!R2) break; typeAns(R2.item.a); await sleep(300); }
+            if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000)) || !/Hook line 20 of 20/.test((Q('#tlg .tlg-panel') || {}).innerText || '')) bad('hooks: endLines must add its lines to the end card');
+          }
+          TLGAME.close(); await sleep(100);
+        }
         /* 4. the door at the end of a math lesson, and none for a K-1 boy */
         const app = Q('#app'); const foot = document.createElement('footer'); foot.className = 'ob-foot'; app.appendChild(foot);
         A.res = { id: 'MATH.OPS.L03.03', outcome: 'mastered' }; A.view = 'result'; await sleep(900);

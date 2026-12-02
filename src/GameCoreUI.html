@@ -76,6 +76,9 @@
   function idxOf(id) { for (var i = 0; i < S.view.levels.length; i++) if (S.view.levels[i].id === id) return i; return -1; }
   function done(l) { return l && (l.state === 'mastered' || l.state === 'placed'); }
   function rightOf(lv, d) { var g = GAMES[S.id]; return String(g.answer(lvOf(lv), d)); }
+  /* optional hooks a game may give (docs/games/CORE-API.md): mapTop(view) -> html or {html, say} at the top of the map screen; hud(round) ->
+     html (button-kit pills) on the play screen's top bar; endLines(sum) -> plain lines on the round's end card. A hook that throws is skipped. */
+  function hook(fn, a) { try { var g = GAMES[S.id]; return g && typeof g[fn] === 'function' ? g[fn](a) : null; } catch (e) { try { console.error('TLGAME hook', fn, e); } catch (x) {} return null; } }
   function world(fn, a) { try { var w = GAMES[S.id].world; if (w && w[fn]) w[fn](a, S.api); } catch (e) { try { console.error('TLGAME world', fn, e); } catch (x) {} } }
 
   function top(title, extra) {
@@ -105,8 +108,9 @@
     var main = cur ? K().main('Build: ' + cur.name, 'data-tlg="play"') : '';
     var old = v.levels.filter(function (l) { return l.state === 'placed'; })[0] || v.levels.filter(function (l) { return l.state === 'mastered'; }).sort(function (a, b) { return (b.best || 9e9) - (a.best || 9e9); })[0];   /* a placed bridge first (one more strong day masters it), else his slowest built one */
     var oldBtn = old ? K().quiet('Practise an old bridge: ' + old.name, 'data-tlg="old" data-lv="' + esc(old.id) + '"') : '';
-    S.say = cur ? 'Your next bridge is ' + cur.name + '.' : 'You built every bridge!';
-    paint(top(g.name, moneyPill()) + '<div class="tlg-panel">' + (note ? '<p><b>' + esc(note) + '</b></p>' : '') +
+    var mt = hook('mapTop', v), mtHtml = mt && typeof mt === 'object' ? mt.html || '' : mt || '', mtSay = mt && typeof mt === 'object' ? mt.say || '' : '';
+    S.say = (mtSay ? mtSay + ' ' : '') + (cur ? 'Your next bridge is ' + cur.name + '.' : 'You built every bridge!');
+    paint(top(g.name, moneyPill()) + '<div class="tlg-panel">' + mtHtml + (note ? '<p><b>' + esc(note) + '</b></p>' : '') +
       (cur ? '<p>Next bridge: <b>' + esc(cur.name) + '</b>' + (cur.days ? '. Strong rounds: ' + cur.days + ' of 2 days. One more day builds it for good.' : '') + '</p>' : '<h2>Every bridge is built!</h2><p>Come back to keep them strong.</p>') +
       '<div class="tlg-acts">' + main + K().quiet(S.push ? 'Hard mode: on' : 'Hard mode: off', 'data-tlg="push"') + oldBtn + '</div>' +
       '<p style="font-size:15px;color:#617088">' + (S.push ? 'Hard mode: 30 stones and a faster goal. For when you want to push yourself.' : 'Each right answer puts down a stone. 20 stones build the bridge. Goal: ' + (v.target / 1000).toFixed(0) + ' seconds a fact.') + '</p>' +
@@ -167,7 +171,7 @@
     ['1', '2', '3', '4', '5', '6', '7', '8', '9'].forEach(function (d) { keys += k.quiet(d, 'data-tlg="k" data-k="' + d + '"'); });
     keys += k.quiet('⌫', 'data-tlg="k" data-k="del" aria-label="Delete"') + k.quiet('0', 'data-tlg="k" data-k="0"') + k.main(k.WORDS.check, 'data-tlg="k" data-k="ok"');
     S.say = sh.say || '';
-    paint(top(title, prog + (R.streak >= 3 ? k.pill('now', R.streak + ' in a row') : '') + pace) +
+    paint(top(title, prog + (R.streak >= 3 ? k.pill('now', R.streak + ' in a row') : '') + pace + (hook('hud', R) || '')) +
       '<div class="tlg-card" id="tlg-card"><div class="tlg-q">' + esc(sh.pre != null ? sh.pre : sh.text + ' = ') + '<span class="tlg-in' + (fix ? ' fix' : '') + '" id="tlg-in">' + esc(fix ? R.item.a : (R.typed || '')) + '</span>' + esc(sh.post || '') + '</div>' +
       '<div class="tlg-sub" id="tlg-sub">' + (extra || '') + '</div>' + (extra ? '' : '<div class="tlg-help">' + k.quiet('How to do it', 'data-tlg="how"') + '</div>') + '</div>' +
       '<div class="tlg-pad" role="group" aria-label="Number pad">' + keys + '</div>');
@@ -191,13 +195,13 @@
       R.streak++; if (R.mode !== 'place') R.stones++; R.fixed = R.fixed || {}; R.fixed[JSON.stringify(it.d)] = 1;
       if (card) card.classList.add('ok');
       sfx(R.streak && R.streak % 10 === 0 ? 'combo' : 'right');
-      world('answer', { ok: true, item: it, ms: ms, streak: R.streak, stones: R.stones, need: R.need });
+      world('answer', { ok: true, item: it, ms: ms, streak: R.streak, stones: R.stones, need: R.need, n: R.answers.length });
       R.timer = setTimeout(after, reduce() ? 120 : 260);
     } else {
       R.streak = 0; if (card) card.classList.add('no'); sfx('wrong');
       R.recent = (R.recent || []).concat([R.answers.length]).filter(function (x) { return x > R.answers.length - 5; }); if (R.recent.length >= 2) { R.ease = 3; R.recent = []; }
       var n = R.answers.length; if (R.mode !== 'place') R.due.push({ at: n + 3, item: it }, { at: n + 8, item: it });   /* a miss comes back 3 and 8 answers later */
-      world('answer', { ok: false, item: it, ms: ms, streak: 0, stones: R.stones, need: R.need });
+      world('answer', { ok: false, item: it, ms: ms, streak: 0, stones: R.stones, need: R.need, n: R.answers.length });
       var g = GAMES[S.id], pic = ''; try { pic = g.why ? g.why(it) : ''; } catch (e) { pic = ''; }
       drawPlay('<div class="tlg-typed">You typed <s>' + esc(R.typed) + '</s></div><div class="tlg-why">' + pic + '</div>', true);
       S.say = show(it).say + ' is ' + it.a + '.';
@@ -259,7 +263,9 @@
     if (res.newBest) lines.push('New best: ' + (res.best / 1000).toFixed(1) + ' seconds a fact!');
     var mins = (Date.now() - S.opened) / 60000, enough = mins >= 8;
     if (enough) lines.push('Great practice today. Time to go back to your list.');
-    world('roundEnd', { right: oks.length, of: R.answers.length, stars: stars, medianMs: med, cents: res.cents, newBest: res.newBest, qualified: res.qualified, mastered: mastered, bossWon: res.bossWon });
+    var sum = { right: oks.length, of: R.answers.length, stars: stars, medianMs: med, cents: res.cents, newBest: res.newBest, qualified: res.qualified, mastered: mastered, bossWon: res.bossWon, mode: R.mode, lv: R.lv, stones: R.stones, need: R.need, enough: enough, cur: S.view.cur };
+    world('roundEnd', sum);
+    var extra = hook('endLines', sum); if (extra && extra.length) lines = lines.concat(extra.filter(Boolean).map(String));
     sfx(mastered || res.bossWon ? 'mastered' : res.newBest ? 'best' : 'done');
     S.screen = 'end'; S.round = null; S.say = head + ' ' + lines.join(' ');
     paint(top(GAMES[S.id].name, moneyPill()) + '<div class="tlg-panel"><h2>' + esc(head) + '</h2>' +
