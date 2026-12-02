@@ -1,5 +1,6 @@
 /* THE NEW SHELL, workstream D (src/ShCity.html, docs/SHELL-CONTRACT.md): the Golden City games, on the boy page, with made-up server answers.
-   - K-1 (grade 1) sees none of these places; a grade 5 boy whose work is not done sees "Opens when your work is done" (Arena, Pavilion) and no server call is made.
+   - K-1 (grade 1) sees none of these places; a grade 5 boy whose work is NOT done finds the Arena and the Pavilion open (school 2026-12-02:
+     "there are no arcade games anywhere. evrything is educational": nothing is a reward locked behind his list).
    - THE ARENA: home (arMyStats, arCfList; Arena points, never money), a live duel (arOpen with his topic's questions, arPoll, 3-2-1, arPower, arCheer,
      arAnswer, the answer saved as evidence 'arena'), Lightning (mode 'lightning'), Makshan, the end (arShake, arTeach, rematch = a new arOpen, and
      "Practice what I missed" opens the lesson through SHK.openLesson), joining with a code (arJoin), the Class Chidon (chJoin, chQs, chPoll, chAnswer),
@@ -61,13 +62,13 @@ module.exports.page = async function (pg, map) {
       /* K-1: nothing */
       boy('MADEUP-SC1', 1, 3, true); await go('arena'); await go('games'); await go('workshop');
       o.k1 = !pageOf('arena') && !pageOf('games') && !pageOf('workshop') && !['arena', 'games', 'workshop'].some(id => K.shown(id));
-      /* grade 5, work not done: locked, and the server is not asked */
+      /* grade 5, work NOT done: everything is learning, so the Arena and the Pavilion are open, never "Opens when your work is done" */
       boy('MADEUP-SC5', 5, 3, false);
       const t = document.createElement('div'); t.innerHTML = K.tile('arena') + K.tile('games') + K.tile('workshop'); const tl = [...t.children];
       o.tiles = tl.length === 3 && tl[0].getAttribute('data-shdoor') === 'arena' && tl[1].getAttribute('data-shdoor') === 'games' && !tl[2].hasAttribute('data-shdoor') && tl.every(b => b.classList.contains('tlk-tile'))
-        && /Opens when your work is done/.test(tl[0].textContent) && /Opens when your work is done/.test(tl[1].textContent);
-      await go('arena'); screen('arena', 'arena locked', false); o.locked = /Opens when your work is done/.test((pageOf('arena') || {}).textContent || '') && !calls('arMyStats').length && !!(pageOf('arena') && pageOf('arena').querySelector('.tlk-main[data-cy="towork"]'));
-      await go('games'); screen('games', 'pavilion locked', false); o.gLocked = /Opens when your work is done/.test((pageOf('games') || {}).textContent || '') && !pageOf('games').querySelector('[data-cy="md"],[data-cy="kq"]');
+        && !/Opens when your work is done|Locked/.test(tl[0].textContent + tl[1].textContent);
+      await go('arena'); await until(() => calls('arMyStats').length); screen('arena', 'arena open before work', false); o.locked = !/Opens when your work is done/.test((pageOf('arena') || {}).textContent || '') && calls('arMyStats').length > 0 && !(pageOf('arena') && pageOf('arena').querySelector('[data-cy="towork"]'));
+      await go('games'); screen('games', 'pavilion open before work', false); o.gLocked = !!pageOf('games') && !/Opens when your work is done/.test(pageOf('games').textContent || '') && !!pageOf('games').querySelector('[data-cy="md"],[data-cy="kq"]');
       /* work done: the Arena */
       boy('MADEUP-SC5', 5, 3, true); await go('arena');
       await until(() => calls('arMyStats').length && calls('arCfList').length && /42 Arena points/.test(pageOf('arena').textContent));
@@ -178,8 +179,8 @@ module.exports.page = async function (pg, map) {
   if (o.err) fails.push('new shell D (city games) crashed: ' + o.err);
   o.bad.forEach(b => fails.push('new shell D (city games): ' + b));
   chk(o.k1, 'a Grade 1 boy must see none of the city games');
-  chk(o.tiles, 'the tiles are the kit\'s, the Arena and the Pavilion carry their doors (arena, games) and say "Opens when your work is done" until his work is done');
-  chk(o.locked && o.gLocked, 'before his work is done the Arena and the Pavilion show "Opens when your work is done" with "Go to my work", and the server is not asked');
+  chk(o.tiles, 'the tiles are the kit\'s, the Arena and the Pavilion carry their doors (arena, games) and are never locked (everything is learning)');
+  chk(o.locked && o.gLocked, 'before his work is done the Arena and the Pavilion are already open (no "Opens when your work is done", the Arena asks for his stats, the Pavilion shows its games) (got ' + JSON.stringify([o.locked, o.gLocked]) + ')');
   chk(o.home, 'the Arena home asks arMyStats and shows his Arena points and title (got ' + JSON.stringify(o) .slice(0, 300) + ')');
   chk(o.av, 'picking an avatar keeps it on this Chromebook');
   chk(o.siyum !== false, 'the Parsha Siyum chart opens');
@@ -207,6 +208,6 @@ module.exports.page = async function (pg, map) {
   chk(o.w2m6 && !o.w2m6.shown && !o.w2m6.bb && !o.w2m6.cl, 'a grade 2 boy above Math level 4 sees no Workshop (got ' + JSON.stringify(o.w2m6) + ')');
   chk(o.bbOpen && o.clOpen, 'the Block Builders and Chumash Lab tiles open their workbooks');
   chk(o.left === 0, 'no page is left open');
-  if (!fails.length) oks.push('new shell D (city games): ' + (o.screens || 0) + ' screens with only kit buttons, one house top left, Back only inside, no money; locked until his work is done; K-1 sees nothing; Arena (' + (o.calls || []).length + ' server calls: ' + (o.calls || []).join(', ') + '), lesson through SHK.openLesson; Mistake Detective to a rank; Daily Mix; Kodesh Quest; Torah Games in a sealed frame; Workshop doors (Block Builders Math 2-4 or TEST-, Chumash Lab grade 3+ or TEST-)');
+  if (!fails.length) oks.push('new shell D (city games): ' + (o.screens || 0) + ' screens with only kit buttons, one house top left, Back only inside, no money; open all day (everything is learning); K-1 sees nothing; Arena (' + (o.calls || []).length + ' server calls: ' + (o.calls || []).join(', ') + '), lesson through SHK.openLesson; Mistake Detective to a rank; Daily Mix; Kodesh Quest; Torah Games in a sealed frame; Workshop doors (Block Builders Math 2-4 or TEST-, Chumash Lab grade 3+ or TEST-)');
   return { fails, oks };
 };

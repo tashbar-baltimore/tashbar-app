@@ -1,8 +1,8 @@
 /* THE NEW SHELL, workstream C (src/ShWork.html, docs/SHELL-CONTRACT.md): his day (on the home) and the Trail (his map), with made-up server answers.
    Guarantees for the new places what tests/run.js (map home block) and tests/lib/dailyplan.js guarantee for the old ones:
    - His day (My work merged into the home, HoS 2026-12-02; SHK.day): no list = 3 rounds as stones, one now; Today's list = one stone per
-     thing (core first, two Reading stones are two different steps), "0 of 6 done", no minutes or timers, the Game Pavilion locked until the
-     list is done and saying why; a mastered lesson shows done at once; the whole list done (the server says so) = done and it opens;
+     thing (core first, two Reading stones are two different steps), "0 of 6 done", no minutes or timers, nothing locked behind the list
+     (everything is learning, school 2026-12-02); a mastered lesson shows done at once; the whole list done (the server says so) = done and it opens;
      his rebbe's pick in "From my rebbe" opens the lesson, a new shout-out opens big once on the home and "Thank you" sends sgShoutSeen; the school goal.
    - It asks the server itself (tdlToday, sgMyDesk, msSchoolGoal; kmMyMap after a mastered step), with his token.
    - The Trail: ONE quiet Start (no gold button: the only gold Start is today's lesson, HoS 2026-12-01) that opens his goal through SHK.openLesson (the lesson really starts), the level check says "then: <next>",
@@ -126,7 +126,7 @@ module.exports.page = async function (pg, map) {
   chk(!o.err, 'the test crashed: ' + o.err);
   chk(o.on && o.tiles === 'map' && o.noWork, 'a Grade 5 boy has the Learn door and no My work door (his work is on the home) (got ' + J([o.on, o.tiles, o.noWork]) + ')');
   chk(o.rounds === 3 && o.live === 1, 'with no list, his day has the 3 rounds as stones, one now (got ' + o.rounds + ' stones, ' + o.live + ' now)');
-  chk(/3 more rounds/.test(o.lock1 || ''), 'the Game Pavilion is locked until his work is done and says why (got "' + o.lock1 + '")');
+  chk(o.lock1 === '', 'nothing is locked behind his work (everything is learning, school 2026-12-02): SHK.today().lock is empty (got "' + o.lock1 + '")');
   chk(o.calls1, 'his day asks the server for his list (tdlToday), his rebbe\'s desk (sgMyDesk) and the school goal (msSchoolGoal), with his token');
   chk(o.pick && o.notes === 1 && o.goal, 'his rebbe\'s pick and note count are in his day, and the school goal is ready for Me (got ' + J([o.pick, o.notes, o.goal]) + ')');
   chk(o.shout && o.shoutX && o.shoutText, 'a new shout-out opens big once on the home, as a pop-up with one x top right and only kit buttons (got ' + J([o.shout, o.shoutX, o.shoutText]) + ')');
@@ -134,14 +134,14 @@ module.exports.page = async function (pg, map) {
   chk(o.rebbe && o.workPlay, '"From my rebbe" is a pop-up with only kit buttons; his rebbe\'s pick opens the lesson through SHK.openLesson (got ' + J([o.rebbe, o.workPlay]) + ')');
   chk(o.lRows === 6 && o.lLive === 1, 'with Today\'s list, one stone per thing on the list, one now (got ' + o.lRows + ' stones, ' + o.lLive + ' now)');
   chk(o.lHead === '0 of 6 done', 'his day says "0 of 6 done" (got "' + o.lHead + '")');
-  chk(o.lToday && o.lToday.line === '0 of 6 done today' && /6 more things on today's list/.test(o.lToday.lock), 'SHK.today() gives "0 of 6 done today" and the lock "6 more things on today\'s list" (got ' + J(o.lToday) + ')');
+  chk(o.lToday && o.lToday.line === '0 of 6 done today' && o.lToday.lock === '', 'SHK.today() gives "0 of 6 done today" and no lock (got ' + J(o.lToday) + ')');
   chk(o.lFirst === map.subjects.READ.now, 'the lesson he does now is his next Reading step, core first (got ' + o.lFirst + ')');
   chk(o.lRead && o.lRead.length === 2 && o.lRead[0] !== o.lRead[1], 'two Reading stones are this step and the one after it (got ' + J(o.lRead) + ')');
   chk(!o.lTimer, 'no minutes and no timers in his day');
   chk(o.lAfter === '1 of 6 done' && o.lWon === 1, 'a lesson he masters shows as done at once (got "' + o.lAfter + '", ' + o.lWon + ')');
   chk(J(o.gNow) === J(['GAME.sky', 'The Sky Bridges', 'Math']) && o.gStone === 'Math:GAME.sky', 'a Math line the server marks as a game IS the game: his now is The Sky Bridges on the Math stone (got ' + J([o.gNow, o.gStone]) + ')');
   chk(o.gOpen === true, 'Start on a game line opens the game itself (TLGAME), not a lesson (got ' + J(o.gOpen) + ')');
-  chk(o.lDone && o.lOpen, 'when the server says the whole list is done, his day is done and the Game Pavilion opens (got ' + J([o.lDone, o.lOpen]) + ')');
+  chk(o.lDone && o.lOpen, 'when the server says the whole list is done, his day is done (got ' + J([o.lDone, o.lOpen]) + ')');
   chk(o.map && o.mHouse && o.mKit && o.mMains === 0, 'My map is a full page with one house top left, only kit buttons and no gold button (its Start is quiet; the only gold Start is today\'s lesson) (got ' + J([o.map, o.mHouse, o.mKit, o.mMains]) + ')');
   chk(o.lc ? (/Level Check/.test(o.goalH) && o.goalM.indexOf('then: ' + (map.names[map.subjects.MATH.now] || [''])[0]) >= 0) : (o.goalH === (map.names[map.subjects.MATH.now] || [''])[0] && /learn|Real skill/.test(o.learn)), 'the goal card shows his next level and the real skill (a level check says "then: <next>") (got ' + J([o.lc, o.goalH, o.goalM, o.learn]) + ')');
   chk(o.stops > 0 && o.boss === 1 && o.nowStop === 1, 'the trail shows his stops with exactly one BOSS and one "you are here" (got ' + J([o.stops, o.boss, o.nowStop]) + ')');
@@ -158,6 +158,6 @@ module.exports.page = async function (pg, map) {
   chk(o.k3, 'a K-3 boy gets the bigger Home on the Trail');
   chk(o.g1 === 0, 'a Grade 1 boy gets no Learn door (K-1 keep their games)');
   chk(o.left === 0, 'every page is closed at the end (got ' + o.left + ')');
-  if (!fails.length) oks.push('new shell C: his day on the home (3 rounds or Today\'s list as stones, one now, no timers, done at once, all done opens the Game Pavilion; rebbe pick and From my rebbe, shout-out + Thank you, school goal; tdlToday/sgMyDesk/msSchoolGoal asked) and the Trail (one Start through SHK.openLesson, level check, one BOSS, locked says so, Change subject, skill tree, kmMyMap), SHK.subjects() with no Find my levels; kit buttons only; K-1 get nothing');
+  if (!fails.length) oks.push('new shell C: his day on the home (3 rounds or Today\'s list as stones, one now, no timers, done at once, nothing locked; rebbe pick and From my rebbe, shout-out + Thank you, school goal; tdlToday/sgMyDesk/msSchoolGoal asked) and the Trail (one Start through SHK.openLesson, level check, one BOSS, locked says so, Change subject, skill tree, kmMyMap), SHK.subjects() with no Find my levels; kit buttons only; K-1 get nothing');
   return { fails, oks };
 };

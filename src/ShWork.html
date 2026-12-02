@@ -87,8 +87,7 @@ function plan(ws){ let p=null; try{ p=listPlan(ws); }catch(e){ console.error('Sh
  const fresh=live.filter(w=>!doneToday(w)), order=fresh.concat(live.filter(w=>fresh.indexOf(w)<0));
  for(let i=0;i<ROUNDS;i++){ if(i<n){ out.push({won:true,id:dt[i]}); continue; } out.push({w:order[(i-n)%order.length]}); }
  return {rounds:out,done:n,total:ROUNDS,open:n>=ROUNDS,left:ROUNDS-n}; }
-function lockText(P){ return P.list?`Finish ${P.left} more thing${P.left===1?'':'s'} on today's list to open the Game Pavilion!`:`Clear ${P.left} more round${P.left===1?'':'s'} of your work to open the Game Pavilion!`; }
-K.today=function(){ const ws=worlds(), P=plan(ws); return {done:P.done,total:P.total||ROUNDS,left:P.left,open:!!P.open,list:!!P.list,line:P.rounds.length?(P.open?'All your work is done today!':P.done+' of '+(P.total||ROUNDS)+' done today'):'',lock:P.open?'':lockText(P)}; };
+K.today=function(){ const ws=worlds(), P=plan(ws); return {done:P.done,total:P.total||ROUNDS,left:P.left,open:!!P.open,list:!!P.list,line:P.rounds.length?(P.open?'All your work is done today!':P.done+' of '+(P.total||ROUNDS)+' done today'):'',lock:''};   /* EVERYTHING IS LEARNING (school 2026-12-02): nothing is locked behind his list */ };
 
 /* THE DAY ON THE HOME (HoS 2026-12-02: "insane simplicity ... one Start"): My work is merged into the home. The home shows today's stones
    (the 3 rounds or Today's list: done, now, next), the lesson he does now with the ONE gold Start, and his rebbe's picked lessons as extra stones. */
