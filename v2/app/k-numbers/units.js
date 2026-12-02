@@ -56,5 +56,7 @@ window.NK_UNITS = [
     ['u14-opener', 'opener14.html', 'book', 'Learn it'], ['u14-tens', 'tens14.html', 'hand', 'Tens train'], ['u14-chart', 'chart14.html', 'cards', 'Hundred chart'],
     ['u14-hop', 'hop14.html', 'hand', 'Count on from here'], ['u14-mistake', 'mistake14.html', 'glass', 'Find the mistake'],
     ['u14-review', 'review14.html', 'towel', 'Review time'], ['u14-check', 'check14.html', 'trophy', 'Show me'] ] },
-  { n: 15, name: 'Graduation', say: 'Graduation!', stops: [] }
+  { n: 15, name: 'Graduation', say: 'Graduation!', stops: [
+    ['u15-chant', 'grad-chant.html', 'book', 'The year\u2019s chant'], ['u15-parade1', 'grad-parade1.html', 'cards', 'Year parade 1'],
+    ['u15-parade2', 'grad-parade2.html', 'cards', 'Year parade 2'], ['u15-mixed', 'grad-mixed.html', 'trophy', 'Graduation'] ] }
 ];

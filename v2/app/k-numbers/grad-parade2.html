@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Year Parade 2 — Kindergarten Numbers</title>
+<!-- Kindergarten Numbers, GRADUATION: the year parade, part 2. Units 8-14, one round each, at the two-tin bakery:
+     parts of five (8), parts of nine (9), how many more make ten (10), adding within 5 (11), taking away within 10 (12), ten and how many (13), what comes after thirty-nine (14). -->
+<script type="importmap">{ "imports": { "three": "./lib/three.module.min.js" } }</script>
+<link rel="stylesheet" href="frame.css"><link rel="stylesheet" href="unit5.css"><link rel="stylesheet" href="unit6.css"><link rel="stylesheet" href="unit10.css"><link rel="stylesheet" href="hands-side.css"><link rel="stylesheet" href="grad.css">
+</head>
+<body>
+<div id="world"></div>
+<div id="game" class="locked"><div class="stage s6" id="stage">
+  <div class="ui" id="panel">
+    <div class="fact" id="fact" hidden></div>
+    <div id="cards" hidden></div>
+    <div id="hh" hidden></div>
+    <button id="check" class="bigbtn btn3d b-sun" aria-label="Check" hidden><svg viewBox="0 0 48 48"><path d="M10 25l9 9 19-20" stroke="#2B2350" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button id="go" class="bigbtn btn3d b-green" aria-label="Go on" hidden><svg viewBox="0 0 48 48"><path d="M8 24h28M26 12l12 12-12 12" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+</div></div>
+<script src="kit.js"></script><script src="frame.js"></script><script src="unit5.js"></script>
+<script type="module">
+import { start } from './grad.js';
+start({
+  id: 'u15-parade2', title: 'Year Parade 2', sayUnit: true,
+  hero: '<div class="hero6"><img src="art/avi-happy.png" alt=""></div>',
+  demo: async (F, { K, H }) => {
+    K.show(4, 0); await F.say('Graduation time! Watch me. Count the cupcakes.');
+    await K.bumpAll(K.tenCakes(), i => F.say(F.Word(i + 1) + (i === 3 ? '.' : ','), { noRepeat: true }));
+    document.getElementById('hh').hidden = document.getElementById('check').hidden = false;
+    await F.handTo(H.el, .3, .6); for (let k = 1; k <= 4; k++) { await F.handTap(); H.set(k); NK.sound.pop(); }
+    await F.handTo(document.getElementById('check')); await F.handTap(); F.handHide(); await F.say('Four!'); H.set(0);
+  },
+  plan: [{ unit: 8, kind: 'part', w: 5, a: 2 }, { unit: 9, kind: 'part', w: 9, a: 6 }, { unit: 10, kind: 'part', w: 10, a: 7 }, { unit: 11, kind: 'add', a: 3, b: 1 },
+    { unit: 12, kind: 'sub', a: 9, b: 4 }, { unit: 13, kind: 'teen', n: 15 }, { unit: 14, kind: 'after', n: 39 }],
+  endSay: s => s >= 2 ? 'Units eight to fourteen, done! Mazel tov!' : "Good work! Let's play once more."
+});
+</script>
+</body>
+</html>
