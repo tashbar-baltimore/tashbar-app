@@ -1,0 +1,24 @@
+id: F.G2.06.3
+title: Melon-ade
+grade: 2
+kind: chapter
+book: The Lemon Wagon
+chapter: 3
+topic: Shmuli in Grade 2
+source: original
+pic: g2-lemon-cover.webp
+---
+[pic: g2-lemon-c3p1.webp]
+Zeidy came out with a big green melon. "Try this," he said. "It is as sweet as candy." He cut it open.
+===
+[pic: g2-lemon-c3p2.webp]
+They put melon in the lemonade. They mixed and mixed. Shmuli took a sip. "Yum!" he said. "It is so sweet!"
+===
+[pic: g2-lemon-c3p3.webp]
+Soon there was a long line of visitors. One cup, two cups ... seven cups! "What is it called?" asked a man. "Melon-ade!" said Eli.
+===
+[pic: g2-lemon-c3p4.webp]
+At the end, the jug was almost empty. Pita put his nose in. Slurp! "Pita," said Shmuli, "you have to pay!"
+--- words
+lemonade: a cold drink made of lemons, water and sugar
+visitors: people who come to see a place

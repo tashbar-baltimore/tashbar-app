@@ -1,0 +1,24 @@
+id: F.G2.01.2
+title: The Boy Behind the Wall
+grade: 2
+kind: chapter
+book: Shaul Can Draw
+chapter: 2
+topic: Shmuli in Grade 2
+source: original
+pic: g2-draw-cover.webp
+---
+[pic: g2-draw-c2p1.webp]
+Shmuli found a crack in the wall. He looked in. He saw a boy with a box of chalk.
+===
+[pic: g2-draw-c2p2.webp]
+The boy was drawing a big hawk on the path. It had long wings and sharp claws. It looked so real! Hop lifted a paw and looked.
+===
+[pic: g2-draw-c2p3.webp]
+"Hello!" called Shmuli. The boy jumped. "I am Shaul," he said. "We just got here."
+===
+[pic: g2-draw-c2p4.webp]
+Shaul held up the ball. "Is this yours?" "Yes!" said Shmuli. "Thank you. You can draw so well!" Shaul's face turned pink.
+--- words
+hawk: a big bird with sharp eyes that hunts from the sky
+chalk: a soft stick you draw with on a path or a board

@@ -177,8 +177,14 @@ CORE_SKILLS.F = [
   ["READ.LIT.L02.11", "Book: Snow Day", "Read a book with -s and -ed endings by himself and solve its mystery", { std: "RF.1.3", file: "CoreDataFH5", min: 7 }],
   ["READ.LIT.L02.12", "Book: Where Is the Tooth?", "Read a book with oo, ou and ow by himself and find where the tooth was", { std: "RF.1.3", file: "CoreDataFH5", min: 7 }],
   ["READ.LIT.L02.13", "Book: Shmuli Reads to Eli", "Read the last book of the year by himself and tell how it connects to the first", { std: "RF.1.4", file: "CoreDataFH5", min: 7 }],
+  ["READ.LIT.L03.02", "Book: Shaul Can Draw", "Read a chapter book with aw, au and al by himself and prove what happened", { after: "READ.LV.L03.03", std: "RF.2.4", file: "CoreDataFH6", min: 12 }],
+  ["READ.LIT.L03.03", "Book: The Blue Clues", "Read a chapter book with ew, ue and ui by himself and put the clues in order", { after: "READ.LV.L03.04", std: "RF.2.4", file: "CoreDataFH6", min: 12 }],
+  ["READ.LIT.L03.04", "Book: The Bear on the Stairs", "Read a chapter book with air, are and ear by himself and tell who said what", { after: "READ.LV.L03.06", std: "RF.2.4", file: "CoreDataFH6", min: 12 }],
   ["READ.LIT.L03.05", "Book: The Backyard Campout", "Read a chapter book with silent e in long words by himself and tell the story in order", { after: "READ.PHON.L03.06", std: "RF.2.4", file: "CoreDataFH6", min: 12 }],
   ["READ.LIT.L03.06", "Book: The Turtle in the Puddle", "Read a chapter book with -le words by himself and tell where Pickle goes", { after: "READ.PHON.L03.07", std: "RF.2.4", file: "CoreDataFH6", min: 12 }],
   ["READ.LIT.L03.07", "Book: The Badge on the Ledge", "Read a chapter book with tch and dge by himself and tell how the boys solved the problem", { after: "READ.PHON.L03.08", std: "RF.2.4", file: "CoreDataFH6", min: 12 }],
   ["READ.LIT.L03.08", "Book: Shmuli's Story", "Read the end-of-year chapter book by himself and tell how it ties the whole year together", { after: "READ.PHON.L03.18", std: "RF.2.4", file: "CoreDataFH6", min: 12 }]
+  ["READ.LIT.L03.09", "Book: The Robot Rabbit", "Read a chapter book with open and closed syllables by himself and tell what the boys made", { after: "READ.PHON.L03.04", std: "RF.2.4", file: "CoreDataFH6", min: 12 }],
+  ["READ.LIT.L03.10", "Book: The Lemon Wagon", "Read a chapter book with two-syllable words by himself and tell how the boys fixed the problem", { after: "READ.PHON.L03.05", std: "RF.2.4", file: "CoreDataFH6", min: 12 }],
+  ["READ.LIT.L03.11", "Book: The Rainbow Sailboat", "Read a chapter book with vowel teams in long words by himself and tell how the boat came back", { after: "READ.LV.L03.05", std: "RF.2.4", file: "CoreDataFH6", min: 12 }],
 ];
