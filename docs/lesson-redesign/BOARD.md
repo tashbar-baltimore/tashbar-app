@@ -1,6 +1,6 @@
 # New Lessons board, Round 2 (HoS 2026-11-29)
 
-Updated 2026-12-01 18:15 UTC (coordinator pass 15)
+Updated 2026-12-02 00:05 UTC (coordinator pass 17)
 
 > **Round 2 is on (HoS 2026-11-29).** Only sessions running the Round 2 master prompt (PROMPTS.md) claim rows. A session running the old Round 1 Builder prompt stops now: its prompt is retired.
 
@@ -110,13 +110,13 @@ Updated 2026-12-01 18:15 UTC (coordinator pass 15)
 | G6-SS.HIST | 6 | SS.HIST.L07 | 4 | 4 of 4 (UPGRADE) | OPEN (stale since 10:41) | https://claude.ai/code/session_01Ranvkmy5psGMsrkjXpFFHv | 2026-12-01 10:41 | Claimed 10:41; no work branch since (that session now holds G7-READ.COMP): free to take over |
 | G6-SS.JHIST | 6 | SS.JHIST.L07 | 1 | 1 of 1 (UPGRADE) | DONE | https://claude.ai/code/session_01Ranvkmy5psGMsrkjXpFFHv | 2026-12-01 11:42 | 1 of 1 live (#1110) |
 | G6-SCI.LAND | 6 | SCI.LAND.L07 | 4 | 0 | DONE | https://claude.ai/code/session_0131oV4SPjr9emHwp9PWakdY | 2026-12-01 17:33 | Live (#1119) |
-| G7-READ.COMP | 7 | READ.COMP.L08 | 11 | 10 of 11 (UPGRADE) | TAKEN | https://claude.ai/code/session_01Ranvkmy5psGMsrkjXpFFHv | 2026-12-01 12:42 | Claimed |
-| G7-READ.LIT | 7 | READ.LIT.L08 | 5 | 4 of 5 (UPGRADE) | TAKEN | https://claude.ai/code/session_013qbMrdtrvzJNv18gxoJ9W3 | 2026-12-01 18:01 | Unit built (5 of 5): batch 1 #1138, batch 2 #1140 in tests |
-| G7-READ.VOC | 7 | READ.VOC.L08 | 8 | 6 of 8 (UPGRADE) | TAKEN | https://claude.ai/code/session_01WBvMWzx3Td2o7pL3bLtjDf | 2026-12-01 16:48 | Claimed 15:32; work branch moving (16:48) |
-| G7-LANG.GRAM | 7 | LANG.GRAM.L08 | 3 | 0 | OPEN | | | |
-| G7-LANG.MECH | 7 | LANG.MECH.L08 | 2 | 0 | OPEN | | | |
-| G7-LANG.SENT | 7 | LANG.SENT.L08 | 2 | 0 | OPEN | | | |
-| G7-LANG.USE | 7 | LANG.USE.L08 | 1 | 0 | OPEN | | | |
+| G7-READ.COMP | 7 | READ.COMP.L08 | 11 | 10 of 11 (UPGRADE) | OPEN (stale since 12:51) | https://claude.ai/code/session_01Ranvkmy5psGMsrkjXpFFHv | 2026-12-01 12:42 | Claimed 12:42; last work 12:51 (claude/work-G7-READ.COMP-1): free to take over from that branch |
+| G7-READ.LIT | 7 | READ.LIT.L08 | 5 | 4 of 5 (UPGRADE) | DONE | https://claude.ai/code/session_013qbMrdtrvzJNv18gxoJ9W3 | 2026-12-01 18:47 | 5 of 5 live (#1138, #1140) |
+| G7-READ.VOC | 7 | READ.VOC.L08 | 8 | 6 of 8 (UPGRADE) | OPEN (stale since 16:48) | https://claude.ai/code/session_01WBvMWzx3Td2o7pL3bLtjDf | 2026-12-01 15:32 | Last work 16:48 (claude/work-G7-READ.VOC-2): free to take over from that branch |
+| G7-LANG.GRAM | 7 | LANG.GRAM.L08 | 3 | 0 | DONE |  | 2026-12-01 19:12 | Unit (3 of 3) live (#1149) |
+| G7-LANG.MECH | 7 | LANG.MECH.L08 | 2 | 0 | DONE | https://claude.ai/code/session_0131oV4SPjr9emHwp9PWakdY | 2026-12-01 20:33 | 2 of 2 live (#1148) |
+| G7-LANG.SENT | 7 | LANG.SENT.L08 | 2 | 0 | DONE | https://claude.ai/code/session_0131oV4SPjr9emHwp9PWakdY | 2026-12-01 22:34 | 2 of 2 live (#1159) |
+| G7-LANG.USE | 7 | LANG.USE.L08 | 1 | 0 | TAKEN | https://claude.ai/code/session_0131oV4SPjr9emHwp9PWakdY | 2026-12-01 23:34 | #1168 in tests |
 | G7-WRIT.ESSAY | 7 | WRIT.ESSAY.L08 | 5 | 2 of 5 (UPGRADE) | OPEN | | | |
 | G7-WRIT.PARA | 7 | WRIT.PARA.L08 | 11 | 10 of 11 (UPGRADE) | OPEN | | | |
 | G7-WRIT.RES | 7 | WRIT.RES.L08 | 4 | 0 | OPEN | | | |

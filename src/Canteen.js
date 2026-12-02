@@ -803,8 +803,12 @@ function cnKioskOrderPickup(token, orderId, cashier) {
      Chromebook ONLY during canteen hours, and moves each one along: making it, ready, handed over.
    - The crew never touches money: an order was paid when it was placed; an older unpaid order and cancelling (money back) stay at the
      kiosk with staff. A boy never hands himself his own order. Every check is here, on the server. ===== */
+/* the school's canteen hours until the Head of School saves his own (staff, 2026-12-01): Sunday to Thursday 10:00–10:15, 11:00–11:15,
+   12:00–12:15, 1:00–1:20 and 2:20–2:40; Friday (a short day) only 10:00–10:15 and 11:00–11:15. Days: 0 = Sunday ... 5 = Friday. */
+var CN_HOURS_DEFAULT = [{ days: [0, 1, 2, 3, 4, 5], from: '10:00', to: '10:15' }, { days: [0, 1, 2, 3, 4, 5], from: '11:00', to: '11:15' },
+  { days: [0, 1, 2, 3, 4], from: '12:00', to: '12:15' }, { days: [0, 1, 2, 3, 4], from: '13:00', to: '13:20' }, { days: [0, 1, 2, 3, 4], from: '14:20', to: '14:40' }];
 function cnHoursGet_() {
-  try { var v = PropertiesService.getScriptProperties().getProperty('CN_HOURS'), h = v ? JSON.parse(v) : []; return Array.isArray(h) ? h : []; } catch (e) { return []; }
+  try { var v = PropertiesService.getScriptProperties().getProperty('CN_HOURS'); if (!v) return CN_HOURS_DEFAULT.slice(); var h = JSON.parse(v); return Array.isArray(h) ? h : CN_HOURS_DEFAULT.slice(); } catch (e) { return CN_HOURS_DEFAULT.slice(); }
 }
 function cnHM_(s) { var m = /^(\d{1,2}):(\d{2})$/.exec(String(s || '').trim()); if (!m) return null; var h = +m[1], mi = +m[2]; if (h > 23 || mi > 59) return null; return (h < 10 ? '0' : '') + h + ':' + m[2]; }
 function cnOpenNow_(H, at) {
@@ -814,7 +818,9 @@ function cnOpenNow_(H, at) {
 var CN_DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
 function cnHoursText_(H) {
   if (!H || !H.length) return 'No canteen hours yet.';
-  return H.map(function (w) { return (w.days || []).map(function (x) { return CN_DAYS[x]; }).join(', ') + ' ' + w.from + '–' + w.to; }).join(' · ');
+  var t12 = function (hm) { var h = +hm.slice(0, 2), m = hm.slice(3); return (h > 12 ? h - 12 : h === 0 ? 12 : h) + ':' + m; };
+  var dl = function (d) { var s = d.join(','); return s === '0,1,2,3,4,5' ? 'Sun–Fri' : s === '0,1,2,3,4' ? 'Sun–Thu' : d.map(function (x) { return CN_DAYS[x]; }).join(', '); };
+  return H.map(function (w) { return dl(w.days || []) + ' ' + t12(w.from) + '–' + t12(w.to); }).join(' · ');
 }
 function cnHours(token) { msSession_(token); var H = cnHoursGet_(); return { hours: H, open: cnOpenNow_(H), text: cnHoursText_(H) }; }
 function cnHoursSave(token, hours) {

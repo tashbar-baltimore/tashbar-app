@@ -11,7 +11,7 @@ The look (and, from 2026-12-01, the sound) lives in ONE file, `src/UiKit.html`, 
 | ✕ | Close a pop-up / leave a lesson | Round 44 px, icon only | `TLK.x(attrs, 'tr')` pop-up · `TLK.x(attrs, 'tl')` lesson |
 | House | Leave a full page (My map, My work, My profile) | Grade 4+: round 44 px, icon only, top left. **K–3: a bigger button with the house and the word "Home"** (an exception to "icon or words") | `TLK.home(attrs, 'tl', TLK.young(grade))` |
 | Back | Back to the menu page he came from | Grade 4+: round 44 px, the arrow only. **K–3: a bigger button with the arrow and the word "Back"** (like their Home) | `TLK.back(attrs, 'tl', TLK.young(grade))` |
-| Tool | Read it to me, music, hint | Round, one icon, one look per tool everywhere | `TLK.tool(icon, label, attrs)` |
+| Tool | Read it to me, music, hint, Effects on/off | Round, one icon, one look per tool everywhere | `TLK.tool(icon, label, attrs)` |
 | Tile | Opens a place | The whole card is the button; no "OPEN ▶" inside | class `tlk tlk-tile` |
 
 - Every button **floats** (soft lift: solid color + soft wide shadow) and **settles** onto the page when tapped. Hand pointer; yellow ring with the keyboard.
@@ -61,3 +61,6 @@ The kit now **sounds** as well as looks. Its look, shapes, words and every rule 
 ## Words (`TLK.WORDS`)
 Start · Next · ‹ Back · Check · Buy it / Not now · Send / Not now · Keep learning / Leave · Try again.
 Money is **"My money"**. The canteen's balance is always **"canteen money"** (never just "money"). **"Tashbar Bank"** stays wherever it names the bank itself (paychecks, deposit slips, the no-interest note, the $1,000 Club, money lessons).
+
+## The effects switch (HoS 2026-12-01)
+One switch turns his visual extras off and on (store pets and fireworks, finger trails and tap blasts, the olive oil and jelly trails, flying coins, sparkles, banners). It is a sparkle; a slashed sparkle means off (like the speaker for sound), and its name is "Effects on" / "Effects off". Where: the corner menu beside Sound (every screen), the lesson's top bar beside Read it to me and Aa (a kit tool), the Store pop-up beside My money (a kit tool, since the pop-up covers the corner menu), and My profile. Saved on his record. A quiet lesson has no switch (it is always quiet).
