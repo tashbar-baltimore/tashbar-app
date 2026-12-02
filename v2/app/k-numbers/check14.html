@@ -46,7 +46,7 @@ function mode(next) { K.showKids(!next); $('board').hidden = $('cards').hidden =
 /* ---------- rounds 1-3: the tens train ---------- */
 function trainHooks() { const want = R.n / 10, have = K.cars();
   GAME.right = () => have < want ? [{ tap: '.tspot[data-id="car"]' }] : have > want ? [{ tap: '#back' }] : [{ tap: '#check' }];
-  GAME.wrong = have === want ? () => [{ tap: '.tspot[data-id="car"]' }, { tap: '#check' }] : null; }
+  GAME.wrong = have === want && want < 10 ? () => [{ tap: '.tspot[data-id="car"]' }, { tap: '#check' }] : null; }   /* at one hundred no car waits */
 function open() { GAME.phase = 'answer'; FR.lock(false); if (R.next) nextHooks(); else { K.wait(K.cars() < 10); trainHooks(); } }
 async function tapCar(id) { if (GAME.phase !== 'answer' || R.next || id !== 'car') return; GAME.phase = 'busy';
   await K.rollIn(); const c = K.cars(); K.tag(c - 1, c * 10); await FR.say(FR.Word(c * 10) + '!', { noRepeat: true }); open(); }
@@ -86,7 +86,8 @@ function play(F, i) {
     const opts = R.k ? (o => { o.splice(R.at, 0, R.n); return o; })([R.n - 1, R.n + 1]) : cardsFor(R.n, R.at);
     $('cards').innerHTML = opts.map(x => '<button class="numcard btn3d" data-n="' + x + '" aria-label="' + x + '">' + digits(x) + '</button>').join('');
     $('cards').querySelectorAll('.numcard').forEach(b => b.addEventListener('click', () => pick(+b.dataset.n, b))); fit();
-    if (R.k) { await F.say('Start at ' + F.word(R.s) + '. Count ' + F.word(R.k) + ' more.'); open();
+    if (R.k) { await F.say('Start at ' + F.word(R.s) + '. Count ' + F.word(R.k) + ' more.'); if (!R.told) await F.say('Each box is one hop.');
+      open();
       await F.say('Where do you land? Tap it.', { repeat: 'Count on from ' + F.word(R.s) + '. One box is one more.' }); return; }
     await F.say(i === 3 ? 'Now: what comes next?' : 'What comes next?', { noRepeat: true });
     await F.say(F.Word(R.n - 3) + ', ' + F.word(R.n - 2) + ', ' + F.word(R.n - 1) + '...'); open();

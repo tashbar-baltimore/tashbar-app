@@ -86,7 +86,7 @@ function play(F, i) {
 FR.game({
   id: 'u14-mistake', title: 'Find the Mistake', rounds: 6,
   hero: '<div class="hero6"><img src="art/avi-happy.png" alt=""></div>',
-  init() { path(33); $('ok').addEventListener('click', ok); $('left').onclick = () => { NK.sound.pop(); P.pan(-2); }; $('right').onclick = () => { NK.sound.pop(); P.pan(2); }; },
+  init() { path(33); $('ok').addEventListener('click', ok); $('left').onclick = () => { if (GAME.phase !== 'answer') return; NK.sound.pop(); P.pan(-2); }; $('right').onclick = () => { if (GAME.phase !== 'answer') return; NK.sound.pop(); P.pan(2); };   /* not while Avi counts */ },
   demo: async F => {
     R = { a: 33, m: 40, w: 30 }; await F.say('Listen to Avi count. Watch me check.'); await aviCounts(F);
     await F.say('Thirty-nine, then thirty? No!'); await F.handTo(P.el(40)); await F.handTap(); P.label(40, 40); P.glow(40, true);
