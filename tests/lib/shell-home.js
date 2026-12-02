@@ -72,7 +72,7 @@ module.exports.page = async function (pg, map) {
     chk(o.hiddenForReal && o.hiddenK1 && o.hiddenLock, 'with the switch on test only TEST- boys see it; never grade 1; never during a class lock');
     chk(o.cityOpen && o.cityHouse === 1 && o.cityKit && o.cityTiles === 'canteen,games,store' && o.cityClosed, 'Free time flies him to the Golden City: the Game Pavilion, the Store and the Canteen (only there), one house that brings him home (got ' + o.cityTiles + ')');
     chk((o.bankTab === 'money' || o.bankNew) && o.bankHidesHome && o.backHome, "My money opens (today's money page, or the rebuilt Treasury), and the home comes back when he goes home");
-    chk(!o.inLesson || (o.landTab === 'home' && o.landHome && o.landFly), 'leaving a lesson lands on the Great Terrace with a short flight, not the old map');
+    chk(!o.inLesson || (o.landHome && o.landFly), 'leaving a lesson lands on the Great Terrace with a short flight (the old map is deleted)');
     chk(!o.leftOver, 'the page is restored afterwards');
   }
   if (!fails.length) oks.push('new shell home: the Great Terrace for every boy grade 2 and up: one "Do this now" first, four doors (My learning, My money, Me, Free time) with their class-lock doors, Free time to the Golden City (Pavilion, Store, Canteen), kit buttons only; hidden for K-1 and during a class lock (and for non-TEST boys when the switch is on test); stand-ins open today\'s screens');

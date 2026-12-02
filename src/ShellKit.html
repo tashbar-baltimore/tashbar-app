@@ -386,7 +386,7 @@ function homeLive(){ if(!on()||!window.GM) return false; const v=window.SH_LIVE,
 /* only the real ways out of a lesson: the done screen's "tohub" and Leave ("quit-yes"); the lesson's own handler runs first, then he lands home */
 document.addEventListener('click',e=>{ const t=e.target, b=t&&t.closest&&t.closest('[data-act="tohub"],[data-act="quit-yes"]'); if(!b) return;
  let id=''; try{ id=(A.play&&A.play.id)||(A.res&&(A.res.id||A.res.skill))||''; }catch(x){} const done=b.getAttribute('data-act')==='tohub';
- setTimeout(()=>{ try{ if(A.view!=='hub'||!homeLive()) return; GM.tab='home'; GM.sig=''; GM.from=null; closeAll(); landed=done&&id?{id}:null; render(); fly('k',null,{short:true}); }catch(x){ console.error('SHK land',x); } },0); },true);
+ setTimeout(()=>{ try{ if(A.view!=='hub'||!homeLive()) return; closeAll(); landed=done&&id?{id}:null; render(); fly('k',null,{short:true}); }catch(x){ console.error('SHK land',x); } },0); },true);
 /* THE GLASS LEDGE: ledge({note, main:{icon, emoji, sub, name, pill, attrs, go, goAttrs}, tags:[{icon, emoji, label, attrs, badge, cls}], max})
    main: the ONE glowing "Do this now" card (a kit tile; with go, a kit main button sits on it). tags: small stone tags (kit tiles).
    More than max tags (6): the rest wait behind a "More" tag on a Chromebook; on a phone the tags scroll sideways. */
