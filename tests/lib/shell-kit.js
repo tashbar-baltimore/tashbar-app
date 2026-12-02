@@ -1,12 +1,17 @@
 /* THE NEW SHELL's kit (src/ShellKit.html, docs/SHELL-CONTRACT.md), on the boy page:
    - every new shell file loaded (no page error), window.SHK is there;
    - a place's tile is the button kit's tile and carries its class-lock door;
-   - a full page has exactly one house (top left), only kit buttons, and the house closes it;
+   - a full page has exactly one house (top left), only kit buttons, and the house closes it; the clock and his money on every page;
    - a pop-up has exactly one round x (top right), only kit buttons; outside tap and Escape close it;
    - a flight leaves nothing behind (tap skips it), so nothing is drawn at rest.
    Restores the page afterwards. */
 module.exports.page = async function (pg) {
   const fails = [], oks = [];
+  /* every shell file's styling has its own name (2026-12-02: ShProfile and ShPlaces both used "shp-css", so whichever page opened second had no styling at all) */
+  { const fs = require('fs'), seen = {};
+    fs.readdirSync('src').filter(f => /^(Sh[A-Za-z]*|ShellKit|ChumashPage|Portal[A-Za-z]*)\.html$/.test(f)).forEach(f => { const t = fs.readFileSync('src/' + f, 'utf8'), re = /s\.id='([a-z0-9-]+-css)'/g; let m; const mine = new Set();
+      while ((m = re.exec(t))) mine.add(m[1]); mine.forEach(id => { (seen[id] = seen[id] || []).push(f); }); });
+    Object.keys(seen).filter(id => seen[id].length > 1).forEach(id => fails.push('new shell kit: two files use the same styling name "' + id + '" (' + seen[id].join(', ') + '): whichever page opens second has no styling')); }
   const o = await pg.evaluate(async () => {
     const sleep = ms => new Promise(r => setTimeout(r, ms)), o = {};
     const K = window.SHK; o.kit = !!K; if (!K) return o;
@@ -17,8 +22,10 @@ module.exports.page = async function (pg) {
     o.listed = K.places('k').some(d => d.id === 'zz-test');
     document.body.appendChild(t); b.click(); await sleep(60);
     const pgEl = document.getElementById('shk-zz-test');
-    o.pageOpen = !!pgEl; if (pgEl) { const h = pgEl.querySelectorAll('.tlk-home'); o.houses = h.length; const r = h[0] && h[0].getBoundingClientRect(); o.houseTL = !!(r && r.left < 220 && r.top < 90); o.pageKit = onlyKit(pgEl); o.mains = pgEl.querySelectorAll('.tlk-main').length; h[0] && h[0].click(); await sleep(60); }
+    o.pageOpen = !!pgEl; if (pgEl) { const h = pgEl.querySelectorAll('.tlk-home'); o.houses = h.length; const r = h[0] && h[0].getBoundingClientRect(); o.houseTL = !!(r && r.left < 220 && r.top < 90); o.pageKit = onlyKit(pgEl); o.mains = pgEl.querySelectorAll('.tlk-main').length; o.cap = pgEl.querySelectorAll('.shk-top .shk-cap .shk-clock').length === 1 && pgEl.querySelectorAll('.shk-top .shk-cap .shk-cash').length === 1; h[0] && h[0].click(); await sleep(60); }
     o.pageClosed = !document.getElementById('shk-zz-test'); t.remove();
+    /* THE CLOCK AND HIS MONEY ON EVERY PAGE (HoS 2026-12-02): also on a page that asks for no money */
+    K.page({ id: 'zz-nocash', world: 'k', title: 'Made-up page', cash: false, body: '<p>Hi</p>' }); await sleep(30); { const e = document.getElementById('shk-zz-nocash'); o.capAlways = !!e && e.querySelectorAll('.shk-cap .shk-clock').length === 1 && e.querySelectorAll('.shk-cap .shk-cash').length === 1; K.close('zz-nocash', 'x'); await sleep(20); }
     let closed = '';
     K.pop({ id: 'zz-pop', world: 'c', title: 'Made-up pop-up', icon: '⭐', body: '<p>Hi</p>' + window.TLK.quiet('Not now', 'data-zz="no"'), onClose: how => { closed = how; } });
     const pp = document.getElementById('shk-zz-pop'); o.popOpen = !!pp;
@@ -36,6 +43,7 @@ module.exports.page = async function (pg) {
     chk(o.tile && o.listed, "a place's tile is the kit's tlk-tile with its door (data-shdoor) and is listed");
     chk(o.pageOpen && o.houses === 1 && o.houseTL && o.pageKit && o.mains <= 1, 'a full page has one house top left, at most one main button, only kit buttons');
     chk(o.pageClosed, 'the house closes the page');
+    chk(o.cap && o.capAlways, 'every page has the clock and his money in one capsule at the top (HoS 2026-12-02: "the money should be on every page"), also a page that asks for no money');
     chk(o.popOpen && o.xs === 1 && o.xTR && o.popKit, 'a pop-up has one round x top right and only kit buttons');
     chk(o.escClosed && o.outClosed, 'Escape and a tap outside close a pop-up');
     chk(o.flyOpenedFirst && o.flyShown && o.flyGone, 'a flight opens the place at once, shows, and leaves nothing behind when tapped');

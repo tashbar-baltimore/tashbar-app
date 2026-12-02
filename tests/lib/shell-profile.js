@@ -47,7 +47,7 @@ module.exports.page = async function (pg, map) {
       /* ---- MY PROFILE ---- */
       keep.go('profile'); await sleep(120); const P = o.prof = look('profile'); const pe = $('#shk-profile');
       if (pe) { P.title = (pe.querySelector('.shk-plaque h1') || {}).textContent || ''; P.levels = pe.querySelectorAll('.shp-lv').length; P.badges = pe.querySelectorAll('.shp-badges .shp-b').length;
-        P.troph = !!pe.querySelector('.shp-tiles .tlk-tile[data-shp=go][data-k=trophies]'); P.week = !!pe.querySelector('.shp-tiles .tlk-tile[data-shp=week]'); P.tiles = pe.querySelectorAll('.shp-tiles .tlk-tile').length; P.inside = K.inside('profile').map(d => d.id).filter(id => pe.querySelector('.shp-tiles [data-shgo="' + id + '"]')).length; P.insideWant = K.inside('profile').length;
+        P.troph = !!pe.querySelector('.shk-ltags .tlk-tile[data-shp=go][data-k=trophies]'); P.week = !!pe.querySelector('.shk-ltags .tlk-tile[data-shp=week]'); P.tiles = pe.querySelectorAll('.shk-ltags .tlk-tile:not([data-shp=set])').length; P.set = !!pe.querySelector('.shk-ltags .tlk-tile[data-shp=set]'); P.inside = K.inside('profile').map(d => d.id).filter(id => pe.querySelector('.shk-ltags [data-shgo="' + id + '"]')).length; P.insideWant = K.inside('profile').length;
         /* one route to each thing (HoS 2026-12-01, docs/SHELL-ROUTES-AUDIT.md): no copies of what lives elsewhere */
         P.copies = pe.querySelectorAll('[data-shp=out],[data-shp=lessons],[data-shp=tree],[data-shp=tour],[data-shp=bank],[data-shp=check],[data-k=passport],.tlk-tile[data-shp=shop]').length + (/My bank|My badges/.test(pe.textContent) ? 1 : 0);
         await sleep(80); P.stInfo = calls.some(c => c[0] === 'stInfo' && c[1][0] === 't'); P.school = calls.some(c => c[0] === 'sbMySchool' && c[1][0] === 't') && /Made-up Homeschool/.test($('#shk-profile').textContent) && /My homeschool pod/.test($('#shk-profile').textContent); P.bought = /Made-up ball/.test($('#shk-profile').textContent) && /Gold trail/.test($('#shk-profile').textContent);
@@ -56,10 +56,11 @@ module.exports.page = async function (pg, map) {
         P.av = (A.st && A.st.av) || ''; P.want = pk[2] && pk[2].getAttribute('data-k'); P.pickGone = !$('#shk-profile-pick'); P.big = ($('#shk-profile .shp-bav') || {}).textContent || '';
         P.saved = calls.slice(n0).some(c => c[0] === 'msSave' && c[1][0] === 't' && c[1][2] && c[1][2].av === P.want); try { P.arena = localStorage.getItem('arAv'); } catch (e) {}
         { const t = document.createElement('div'); t.innerHTML = K.tile('profile'); P.onTile = (t.querySelector('.shk-ic') || {}).textContent || ''; }
-        { const fx0 = A.st && A.st.fx, m0 = calls.filter(c => c[0] === 'msSave').length; await tap('#shk-profile [data-shp=fx]', 120);   /* the finger effects switch (2026-11-30) */
-          P.fxOff = !!A.st && A.st.fx === 'off' && /(^|[^A-Za-z])Effects\s*Off/.test($('#shk-profile').textContent) && calls.slice(m0).some(c => c[0] === 'msSave' && c[1][2] && c[1][2].fx === 'off');
-          await tap('#shk-profile [data-shp=fx]', 120); P.fxOn = !!A.st && A.st.fx !== 'off' && /(^|[^A-Za-z])Effects\s*On/.test($('#shk-profile').textContent); if (fx0 !== undefined) A.st.fx = fx0; }
-        await tap('#shk-profile [data-shp=sound]', 100); await tap('#shk-profile [data-shp=music]'); P.menu = menu.concat(gone.filter(x => x === 'music')).join(',');   /* one door: Music opens the new Music place, never the old panel */
+        await tap('#shk-profile [data-shp=set]', 80); P.setPop = !!$('#shk-profile-set');   /* his settings are behind one Settings door (HoS 2026-12-02: clear) */
+        { const fx0 = A.st && A.st.fx, m0 = calls.filter(c => c[0] === 'msSave').length; await tap('#shk-profile-set [data-shp=fx]', 120);   /* the finger effects switch (2026-11-30) */
+          P.fxOff = !!A.st && A.st.fx === 'off' && /Effects\s*Off/.test(($('#shk-profile-set') || {}).textContent || '') && calls.slice(m0).some(c => c[0] === 'msSave' && c[1][2] && c[1][2].fx === 'off');
+          await tap('#shk-profile-set [data-shp=fx]', 120); P.fxOn = !!A.st && A.st.fx !== 'off' && /Effects\s*On/.test(($('#shk-profile-set') || {}).textContent || ''); if (fx0 !== undefined) A.st.fx = fx0; }
+        await tap('#shk-profile-set [data-shp=sound]', 100); await tap('#shk-profile-set [data-shp=music]'); P.menu = menu.concat(gone.filter(x => x === 'music')).join(',');   /* one door: Music opens the new Music place, never the old panel */
         /* the inner pages: Back returns to the page he came from (My week from My profile; All my lessons from My map), the house goes home */
         P.inner = {};
         const from = k => k === 'lessons' ? 'map' : 'profile';
@@ -118,7 +119,7 @@ module.exports.page = async function (pg, map) {
   chk(pageOk(P) && P.backs === 0, 'My profile is a full page with one house top left, no Back, only kit buttons, at most one main button', P);
   chk(P.title === 'Me', 'the page is called "Me" (one door, docs/ONE-DOOR.md)', { title: P.title });
   chk(P.subs !== 0 && P.levels === o.subs, 'My profile: one level row for every subject on his map (' + o.subs + ')', P.levels);
-  chk(P.troph && P.week && P.inside === P.insideWant && P.tiles === 2 + P.insideWant && P.badges === 0 && P.copies === 0, 'Me: the Trophy Hall and My week doors, the places that live in Me (Talk to my Rebbe, Olam Haba), and no copies of things that live elsewhere (badges are in the Trophy Hall; no Sign out, All my lessons, Skill tree, button tour, bank, level checks, passport or Store)', { troph: P.troph, week: P.week, tiles: P.tiles, badges: P.badges, copies: P.copies });
+  chk(P.troph && P.week && P.inside === P.insideWant && P.tiles === 2 + P.insideWant && P.set && P.setPop && P.badges === 0 && P.copies === 0, 'Me: the Trophy Hall and My week doors, the places that live in Me (Talk to my Rebbe, Olam Haba), and no copies of things that live elsewhere (badges are in the Trophy Hall; no Sign out, All my lessons, Skill tree, button tour, bank, level checks, passport or Store)', { troph: P.troph, week: P.week, tiles: P.tiles, badges: P.badges, copies: P.copies });
   chk(P.school, 'My profile shows his school band from sbMySchool (a family, homeschool pod, group or another school)', P.school);
   chk(P.stInfo && P.bought, 'My profile asks the store (stInfo with his token) and shows what he bought and his things', { stInfo: P.stInfo, bought: P.bought });
   chk(P.pick === 16 && popOk(P.pickLook) && P.av && P.av === P.want && P.pickGone && P.big === P.av && P.saved && P.arena === P.av && P.onTile === P.av, 'his picture: Change opens 16 pictures (a pop-up with one x); the one he taps is kept, saved (msSave), given to the Arena and shows on the page and his home tile', P);

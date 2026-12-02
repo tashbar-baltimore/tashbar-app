@@ -59,7 +59,7 @@ const pill=(k,t)=>Q().pill(k,t), box=(k,l,v)=>Q().box(k,l,String(v));
 const sec=(t,extra)=>`<h2 class="shp-h">${t}${extra?' '+extra:''}</h2>`;
 const card=(h,cls)=>`<div class="shk-card shp-card${cls?' '+cls:''}">${h}</div>`;
 const tileB=(ic,ti,sub,attrs,extra)=>`<button type="button" class="tlk tlk-tile shk-tile shp-tile" ${attrs}><span class="shp-in">${K.ic(ic)}<b>${esc(ti)}</b>${sub?`<small>${esc(sub)}</small>`:''}${extra||''}</span></button>`;
-function css(){ if(document.getElementById('shp-css')) return; const s=document.createElement('style'); s.id='shp-css'; s.textContent=`
+function css(){ if(document.getElementById('shpr-css')) return; const s=document.createElement('style'); s.id='shpr-css';   /* its own name: ShPlaces uses shp-css (the two once shared one, so whichever page opened second had no styling) */ s.textContent=`
 .shp-cols{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
 .shp-me{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:10px;text-align:center;position:sticky;top:76px}
 .shp-big{width:124px;height:124px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#FFFDF5,#FFE8A8 70%,#F4C95D);box-shadow:0 0 0 6px rgba(255,255,255,.9),0 0 0 9px #E9C46A,0 16px 34px rgba(120,80,10,.25);animation:shp-glow 5s ease-in-out infinite alternate}
@@ -70,6 +70,7 @@ function css(){ if(document.getElementById('shp-css')) return; const s=document.
 .shp-how{display:grid;gap:10px}.shp-how>div{display:flex;gap:12px;align-items:flex-start}.shp-how span{font-size:26px;width:36px;text-align:center}.shp-how p{margin:0;font-size:17px}
 .shp-set{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;min-width:0;box-sizing:border-box;justify-content:space-between;padding:6px 0;border-top:1px solid rgba(30,27,75,.08)}.shp-set>.tlk{margin-left:auto;max-width:100%}   /* 2026-11-30: the buttons wrap inside the card (they spilled into the next column at 1366) */
 .shp-set>span:first-child{font-weight:800}
+.shp-sets{min-width:min(420px,80vw)}#shk-profile .shp-cols{padding-bottom:170px}@media (max-width:600px){#shk-profile .shp-cols{padding-bottom:240px}body:not(#shk-z) #shk-profile .shk-ledge .shk-ltags{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px 0!important}body:not(#shk-z) #shk-profile .shk-ledge .tlk.tlk-tile.shk-tag{width:100%!important;max-width:none!important;flex:none!important;padding-left:0!important;padding-right:0!important}#shk-profile .shk-ledge .shk-tlab{font-size:11px!important;overflow-wrap:normal!important;word-break:normal!important}}.shp-sets .shp-set{font-size:18px;padding:12px 2px}.shp-sets .shp-set>span:first-child{flex:1 1 auto}
 .shp-main{display:grid;gap:14px;min-width:0}
 .shp-h{margin:4px 2px 0;font-size:20px;font-weight:900;display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:#1E1B4B;text-shadow:0 1px 0 rgba(255,255,255,.8)}
 .shk-body>.shp-card,.shk-body>.shp-tiles,.shk-body>.shp-nodes,.shk-body>.shp-hand,.shk-body>.shp-stamps,.shk-body>.shp-shelves{margin-bottom:14px}
@@ -148,12 +149,7 @@ const SHELF=[['trail','🌈 Trails'],['tap','💥 Tap blasts'],['color','🎨 Ap
 function profileHTML(){ const s=st()||{}, nm0=String(s.name||'').trim(), ws=worlds(), B=badges(), earned=B.filter(earnedB).length, g=M()&&M().growth, lessons=g&&g.total!=null?g.total:steps(), snd=soundOn(), fxOn=s.fx!=='off', S=srvMast();
  const me=card(`<div class="shp-big">${avHTML('shp-av shp-bav'+(av()?'':' ltr'))}</div>${Q().quiet('Change','data-shp="pick" aria-label="Change my picture"','tlk-small')}
   <h1>${esc(nm0||'Me')}</h1>${gradeWord()?pill('subj',gradeWord()):''}${schoolHTML()}
-  <div class="shp-boxes">${box('rank','My rank',rankOf(steps()).r[2])}</div>
-  <h2 class="shp-h">My settings</h2>
-  <div class="shp-set"><span>Sound</span>${pill(snd?'prog':'lock',snd?'On':'Off')}${Q().quiet(snd?'Turn off':'Turn on','data-shp="sound"','tlk-small')}</div>
-  <div class="shp-set"><span>Effects</span>${pill(fxOn?'prog':'lock',fxOn?'On':'Off')}${Q().quiet(fxOn?'Turn off':'Turn on','data-shp="fx"','tlk-small')}</div>
-  <div class="shp-set"><span>Music</span>${Q().quiet('Choose music','data-shp="music"','tlk-small')}</div>
-  <div class="shp-set"><span>The buttons</span>${Q().quiet('How it works','data-shp="how"','tlk-small')}</div>`,'shp-me');
+  <div class="shp-boxes">${box('rank','My rank',rankOf(steps()).r[2])}</div>`,'shp-me');
  /* his levels: one row per subject on his map */
  const lv=ws.map(w=>{ const b=w.skills.filter(x=>x[1]), tot=b.length||w.skills.length, dn=(b.length?b:w.skills).filter(x=>done(x[0],S)).length, pc=tot?Math.round(100*dn/tot):0;
   return `<div class="shp-lv"><div class="r">${pill('subj',w.name)}${pill('rank','Level '+w.level)}<span class="n">${dn} of ${tot} steps</span></div><span class="shp-bar" role="img" aria-label="${dn} of ${tot} steps"><i style="width:${pc}%"></i></span></div>`; }).join('')
@@ -172,19 +168,21 @@ function profileHTML(){ const s=st()||{}, nm0=String(s.name||'').trim(), ws=worl
     levels, the Trophy Hall (ranks, badges, trophies: it lives here now, not on the home), My week, and his stuff. Everything else has one
     home of its own: All my lessons, Skill tree and Find my levels on My map; Torah Tracks and the button tour on the home; the bank in
     My money; the Store in the Golden City; Sign out on the home. */
- let doors=tileB(IC('ycw-ic-trophy'),'Trophy Hall','Rank, badges and trophies','data-shp="go" data-k="trophies"');
- if(!k2) doors+=tileB(IC('ycw-ic-week'),'My week','What you learned this week','data-shp="week"');
+ /* CLEAR (HoS 2026-12-02): his doors are picture stones on the ledge at the bottom; his settings are behind one ⚙️ Settings door */
+ const tags=[{icon:IC('ycw-ic-trophy'),label:'Trophy Hall',attrs:'data-shp="go" data-k="trophies"'}];
+ if(!k2) tags.push({icon:IC('ycw-ic-week'),label:'My week',attrs:'data-shp="week"'});
  /* ONE DOOR (docs/ONE-DOOR.md): Talk to my Rebbe and Olam Haba live here, in Me, and nowhere else */
- (K.inside?K.inside('profile'):[]).forEach(d=>{ doors+=K.tile(d.id,'shp-tile'); });
- const more=sec('My trophies and my week')+`<div class="shp-tiles">${doors}</div>`;
+ (K.inside?K.inside('profile'):[]).forEach(d=>{ const t=K.placeTag(d.id); if(t) tags.push(t); });
+ tags.push({icon:'⚙️',emoji:'⚙️',label:'Settings',attrs:'data-shp="set"'});
+ const more=K.ledge({tags,max:8});
  const goal=typeof K.goalHTML==='function'?K.goalHTML():'';   /* the school goal (it moved here from My work, 2026-12-02) */
- return `<div class="shp-cols">${me}<div class="shp-main">${more}${levels}${goal}${stuff}${bought}</div></div>`; }
+ return `<div class="shp-cols">${me}<div class="shp-main">${levels}${goal}${stuff}${bought}</div></div>${more}`; }
 /* his school band (a family, homeschool pod, group or another school sees its own name; sbMySchool, as the old home asked) */
 const SCH={sid:null};
 function schoolHTML(){ const s=st(); if(!s) return ''; if(SCH.sid!==s.id&&window.TL_MYSCHOOL===undefined){ SCH.sid=s.id; K.call('sbMySchool').then(r=>{ window.TL_MYSCHOOL=r||null; redrawProfile(); }).catch(()=>{}); }
  const m=window.TL_MYSCHOOL; if(!m||m.def) return ''; const k={family:'family',homeschool:'homeschool pod',group:'group',school:'school'}[m.kind]||'school';
  return `<p class="shp-none" style="margin:0">${esc(String(m.emoji||'🏫'))} <b>${esc(m.name||'')}</b></p>${pill('subj','My '+k)}`; }
-function redrawProfile(){ if(document.getElementById('shk-profile')) K.body('profile',profileHTML()); }
+function redrawProfile(){ if(document.getElementById('shk-profile')) K.body('profile',profileHTML()); if(document.getElementById('shk-profile-set')) K.body('profile-set',setHTML()); }
 function openProfile(){ if(!K.on()) return; css(); if(K.askGoal) K.askGoal().then(()=>{ try{ redrawProfile(); }catch(e){} }); K.page({id:'profile',world:'k',scene:'ycw-k-room',title:'Me',icon:IC('ycw-ic-profile'),body:profileHTML()}); }
 function openPick(){ const cur=av(); K.pop({id:'profile-pick',world:'k',title:'Pick your picture',icon:IC('ycw-ic-profile'),
  body:`<div class="shp-pick">${AVS.map(a=>`<button type="button" class="tlk tlk-tile shp-avb" data-shp="avk" data-k="${a}" aria-label="${a}" aria-pressed="${a===cur}">${a}</button>`).join('')}</div>`}); }
@@ -192,7 +190,14 @@ function pickAv(k){ const s=st(); if(AVS.indexOf(k)<0||!s) return; s.av=k; try{ 
  K.close('profile-pick'); redrawProfile(); }
 /* HOW IT WORKS (ONE DOOR, docs/ONE-DOOR.md): the button tour, rebuilt as one short card in Me (the old tour pointed at the old home).
    Information only: nothing on it is a button except its x. */
-function howPop(){ css(); const L=[['⭐','The gold Start','Today\'s lesson. Only one thing is gold.'],['🏠','The house, top left','Back to your home.'],['✕','The x, top right','Closes a window.'],['‹','Back','The page before.'],['🚪','My learning · My money · Me · Free time','The four doors on your home.'],['🔒','A lock','Opens after your work.']];
+/* MY SETTINGS: one pop-up (Sound, Effects, Music, How it works) */
+function setHTML(){ const s=st()||{}, snd=soundOn(), fxOn=s.fx!=='off';
+ return `<div class="shp-sets"><div class="shp-set"><span>🔊 Sound</span>${pill(snd?'prog':'lock',snd?'On':'Off')}${Q().quiet(snd?'Turn off':'Turn on','data-shp="sound"','tlk-small')}</div>
+  <div class="shp-set"><span>✨ Effects</span>${pill(fxOn?'prog':'lock',fxOn?'On':'Off')}${Q().quiet(fxOn?'Turn off':'Turn on','data-shp="fx"','tlk-small')}</div>
+  <div class="shp-set"><span>🎵 Music</span>${Q().quiet('Choose music','data-shp="music"','tlk-small')}</div>
+  <div class="shp-set"><span>💡 The buttons</span>${Q().quiet('How it works','data-shp="how"','tlk-small')}</div></div>`; }
+function setPop(){ css(); K.pop({id:'profile-set',world:'k',title:'Settings',icon:'⚙️',body:setHTML()}); }
+function howPop(){ css(); const L=[['⭐','The gold Start','Today\'s lesson. Only one thing is gold.'],['🏠','The house, top left','Back to your home.'],['✕','The x, top right','Closes a window.'],['‹','Back','The page before.'],['🚪','Learn · Money · Me · Play','The four doors on your home.'],['🔒','A lock','Opens after your work.']];
  K.pop({id:'shp-how',world:'k',title:'How it works',icon:IC('ycw-ic-profile'),body:`<div class="shp-how">${L.map(x=>`<div><span aria-hidden="true">${x[0]}</span><p><b>${esc(x[1])}</b><br>${esc(x[2])}</p></div>`).join('')}</div>`}); }
 /* INNER PAGES of My profile: the round Back returns to My profile; the house goes home */
 function inner(id,title,icon,body,scene){ css(); return K.page({id,world:'k',scene:scene||'ycw-k-room',title,icon,body,back:true,onBack:()=>K.close(id,'back'),onClose:how=>{ if(how==='home') K.closeAll(); }}); }
@@ -372,6 +377,7 @@ document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.tar
  if(a==='music'){ K.go('music'); return; }
  if(a==='out'){ K.closeAll(); try{ if(window.TL_MENU) TL_MENU.actions.signOut(); }catch(x){} return; }
  if(a==='how'){ howPop(); return; }
+ if(a==='set'){ setPop(); return; }
  if(a==='bank') return openBank();
  if(a==='shop') return openStore(b.getAttribute('data-t'));
  if(a==='go') return goPlace(b.getAttribute('data-k'));
