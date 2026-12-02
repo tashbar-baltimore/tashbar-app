@@ -112,7 +112,7 @@ export function mount(host, opt) {
     /* tap spots: the ten tin (one tap fills it), and each cup of the ones tin (empty: add; full: take back) */
     spots(on) { unspot('ten'); for (let i = 0; i < 10; i++) unspot('one' + i); if (!on) return;
       if (!api.tenFull()) { spot('ten', TEN.g, { cls: 'side hint', r: narrow ? 0.85 : 1.8, y: 0.2, min: 100 }); return; }   /* first only the ten can be tapped */
-      ONES.cups.forEach((c, i) => { if (!c.cake) spot('one' + i, c.anchor, { cls: 'cupspot', r: 0.33, y: 0.3, min: 52 }); }); },   /* rings only on empty cups */
+      ONES.cups.forEach((c, i) => { if (!c.cake) spot('one' + i, c.anchor, { cls: 'cupspot', r: 0.28, y: 0.3, min: 52 }); }); },   /* rings only on empty cups */
     async fillTen() { if (api.tenFull()) return; unspot('ten'); NK.sound.pop();
       for (let i = 0; i < 10; i++) { const c = TEN.cups[i]; if (c.cake) continue; c.cake = cupcake(false); c.anchor.add(c.cake); const k = c.cake; tween(300, e => { k.position.y = (1 - e) * 1.2; }); await new Promise(r => setTimeout(r, T(60))); }
       await new Promise(r => setTimeout(r, T(300))); },
@@ -134,6 +134,7 @@ export function mount(host, opt) {
     tenCakes: () => TEN.cups.filter(c => c.cake).map(c => c.cake), oneCakes: () => ONES.cups.filter(c => c.cake).map(c => c.cake),
     async bumpAll(list, say) { for (let i = 0; i < list.length; i++) { const o = list[i], y0 = o.position.y; await tween(240, (e, t) => { o.position.y = y0 + Math.sin(Math.PI * t) * 0.35; }); o.position.y = y0; if (say) await say(i); } },
     async glowTen() { const cs = api.tenCakes(); await tween(500, (e, t) => cs.forEach(o => { o.position.y = Math.sin(Math.PI * t) * 0.3; })); },
+    showKids(on) { kids.forEach(k => { k.m.visible = on; }); },
     fit, destroy() { alive = false; renderer.dispose(); }
   };
   fit(); addEventListener('resize', fit); requestAnimationFrame(frame);

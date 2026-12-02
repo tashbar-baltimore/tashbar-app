@@ -35,7 +35,8 @@ const big = n => '<span class="n">' + (n > 9 ? U5.num(1) + U5.num(n % 10) : U5.n
 function sent(n, k) { $('sent').hidden = false; $('sent').innerHTML = big(n) + '<b>=</b>' + big(10) + '<b class="plus">+</b>' + (k == null ? '<b>?</b>' : big(k)); requestAnimationFrame(() => K.fit && K.fit()); }
 function only(n) { $('sent').hidden = false; $('sent').innerHTML = big(n); }
 async function ask(F, n, line) { H.set(0); K.show(10, n - 10); sent(n, null); await F.say(line);
-  asking = n; $('hh').hidden = $('check').hidden = false; $('go').hidden = true; requestAnimationFrame(() => K.fit && K.fit());
+  asking = n; if (K.narrow()) K.showKids(false);   /* on a phone the hands panel is tall: the boys would be cut off */
+  $('hh').hidden = $('check').hidden = false; $('go').hidden = true; requestAnimationFrame(() => K.fit && K.fit());
   await F.say('Ten and how many? Show me.', { repeat: 'Count the blue cupcakes. Show me.' }); }
 const SLIDES = [
   async F => { K.show(0, 0); await F.say('A muffin tin holds ten.'); await K.fillTen(); await F.say('A full tin is ten!');

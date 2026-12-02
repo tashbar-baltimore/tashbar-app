@@ -53,7 +53,7 @@ function play(F, i) {
     const n = PLAN[i]; R = { n, step: 'bundle', misses: 0 }; done = res; GAME.phase = 'busy'; F.lock(true); H.set(0); H.lock(true); $('hh').hidden = $('check').hidden = true; requestAnimationFrame(() => K.fit());
     K.setPencils(n); cnt(0);
     if (i >= 2) {   /* from round 3 the ten is made for him: he only finds the loose ones */
-      await F.say(F.pick(['Watch. Ten go in the cup.', 'Ten go in the cup. Watch.'])); while (K.bundledCount() < 10) await K.bundleOne(K.loose()[0].userData.id); cnt(10);
+      await F.say(F.pick(['Watch. Ten go in the cup.', 'Ten go in the cup. Watch.'])); while (K.bundledCount() < 10) { await K.bundleOne(K.loose()[0].userData.id); const b = K.bundledCount(); cnt(b); await F.say(F.Word(b) + (b === 10 ? '!' : ','), { noRepeat: true }); }
       R.step = 'show'; $('hh').hidden = $('check').hidden = false; requestAnimationFrame(() => K.fit()); open();
       await F.say('One ten! How many are loose? Show me.', { repeat: 'Count the pencils on the table. Show me.' }); return; }
     await F.say(i === 0 ? 'Pencils! Put ten in the cup.' : F.pick(['More pencils! Make a ten.', 'Put ten in the cup.'])); K.pencilSpots(true); open();
