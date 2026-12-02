@@ -47,6 +47,7 @@ Updated 2026-12-01 18:15 UTC (coordinator pass 15)
 | G3-MATH.OPS | 3 | MATH.OPS.L04 | 9 | 0 | DONE | https://claude.ai/code/session_01BjtXCTnczHguxY6C2dGRdj | 2026-11-30 14:57 | All 9 lessons live (#897, #907, #916) with fair check questions (#906) |
 | G3-MATH.PV | 3 | MATH.PV.L04 | 1 | 0 | DONE | https://claude.ai/code/session_015qUdtiwmiKCRasRRzBriUM | 2026-11-30 01:26 | 1 of 1 live (#788) |
 | G3-MATH.STAT | 3 | MATH.STAT.L04 | 1 | 0 | DONE | https://claude.ai/code/session_01L63dibSnxZk2GaHkQW2cSE | 2026-11-29 22:02 | 1 of 1 live (#796) |
+| G3-READ.BOOKS | 3 | READ.COMP.L04.02, READ.LIT.L04.04, .09, .13 (Clock Tower chapter-book lessons, src/U_G3_READ_BOOKS.html) | 4 | 0 | BUILT, on branch claude/work-quality-lead-g3lessons | https://claude.ai/code/session_011aBuQrM6B2ZgAZp9bEKYLB | 2026-12-02 | ch. 1-3 prove it, 4-6 why characters act, 7-9 who is telling, 10-12 big lesson |
 | G3-READ.COMP | 3 | READ.COMP.L04 | 1 | 0 | DONE | https://claude.ai/code/session_01884AzDCJ5B9GPii6xxVoSR | 2026-11-30 01:11 | 1 of 1 live (#814) |
 | G3-READ.FLU | 3 | READ.FLU.L04 | 2 | 0 | DONE | https://claude.ai/code/session_0131oV4SPjr9emHwp9PWakdY | 2026-11-30 06:33 | 2 of 2 live (#828) |
 | G3-READ.LIT | 3 | READ.LIT.L04 | 1 | 0 | DONE | https://claude.ai/code/session_01A28b32R7TvgSnuWDfUuEWw | 2026-11-30 02:15 | 1 of 1 live (#845) |
