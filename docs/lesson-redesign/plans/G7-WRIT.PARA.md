@@ -38,7 +38,7 @@ All 33 were read (every one is a fixed question; no generators). Each is taught 
 - Screens: Hook `wouldyou`: a 2012 park sign or this year's parks office list · REVIEW evidence: the librarian's count is credible · I do table: the three checks · I do table: the names of a failed check (and "keep checking" when two disagree) · Who's right: the candy store's poster (one-sided) · teach-back write: minyan times from a 2015 sign · WE DO tiles: According to / this year's / trail guide, ... (extra "a 2010 flyer,") · YOU DO write: which of three sources Benny should use for Chanukah vacation, and why · BIG MOMENT edit: Yoni's four labeled sources: 2012 sign credible -> out-of-date, parks office one-sided -> credible, bike club out-of-date -> one-sided; the ranger's email stays.
 
 ## WRIT.PARA.L08.03 Counter Glue (style `workshop`)
-- **SKILL:** I can bring in the other side fairly, then answer it.
+- **SKILL:** I can bring in the other side, then answer it.
 - **BUILDS ON:** WRIT.ESSAY.L08.02 (Answer a Counterclaim: "However," and a reason).
 - **READY WHEN:** he tells the strongest, fair objection from an easy or an unfair one, tells a bring-in from an answer, and builds "Although ..., ...".
 - Screens: Hook `predict` (the debate) · REVIEW cloze: chess club, However · I do table: bring-in glue and answer glue · I do table: strongest-fair / easy / unfair · combine: worry + Even so + half price · teach-back write: "Some people foolishly think homework matters." · WE DO tiles: While it is true that / the ride is long, / ... · YOU DO write: the book-fair worry, said fairly and answered (insults caught) · BIG MOMENT edit: Eli's Sunday shiur: lazy -> caring, Also -> However, Meanwhile -> Even so.
@@ -68,7 +68,7 @@ All 33 were read (every one is a fixed question; no generators). Each is taught 
 - Screens: Hook `compare` (lightning) · REVIEW cloze: "In short," bees turn nectar into honey · I do table: the two moves · I do table: three mistakes · combine: takeaway + Knowing this, · teach-back write: "Also, smoke is gray." · WE DO order: the fire extinguisher ending (extras: a new fact, a rant) · YOU DO write: the drip-line takeaway that joins three points (feelings caught, listing noted) · BIG MOMENT edit: Ari's four labeled ending lines: Rant -> Matters, Matters -> New-fact, New-fact -> Rant; Takeaway stays.
 
 ## WRIT.PARA.L08.08 Character by Dialogue (style `story`)
-- **SKILL:** I can show who a character is by how he talks.
+- **SKILL:** I can show a character by how he talks.
 - **BUILDS ON:** WRIT.PARA.L06.04 (Dialogue + Action).
 - **READY WHEN:** he tells "shows by how he speaks" from "tells the trait" and "same voice", and orders a scene where a character steps around a question.
 - Screens: Hook `notice` (Zaidy and the rope): "Are you tired?" "Hand me the rope." · REVIEW cloze: the action that shows the feeling · I do table: three dials · Who's right: tells or shows patience · I do table: tells the trait, same voice · teach-back write: Zaidy, who was proud, said ... · WE DO order: "Did I win, Coach?" "Pack up your notes." (extra "Coach was a quiet man.") · YOU DO write: Leib's clipped line at the lost-and-found (naming the rush is caught) · BIG MOMENT edit: nervously -> twisting his page, kindly -> leaning back, strictly -> tapping the desk; "Yoni gulped and started over." stays.
@@ -103,3 +103,5 @@ Every big-moment edit has a real picture. Edits: .03 third slip is now "Meanwhil
 - The Leib write (.08) uses quote mode: the kit then asks for a speech word outside the marks (said, called, yelled ...); "panted" or an action alone gets that tip.
 - Write judges: trap phrases may skip one word ("is good" also matches "is a good"), so traps here are narrow phrases; vague answers are refused by a required content key instead. Every write was tested with the reviewer's good and bad answers (four rounds).
 - Teach-backs stay as the last I-do card: the proven-order shape puts every learn card before the Try its, and Grades 6-8 need the teach-back on a learn card.
+
+- Line edit (HoS 2026-12-02, master prompt 5.1 section 5): every line a boy sees was read aloud as the weakest Grade 7 reader; about 70 lines were rewritten (plainer asks that say what he is looking for, quotes around words talked about as words, no "...", one name per idea: "worry" is named once as an "objection"). A HOW box that listed "barely" (the answer to a .06 check question) no longer does. Today lines are 10 words or fewer (tests/lib/onebite.js).
