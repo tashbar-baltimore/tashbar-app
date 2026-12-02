@@ -1,0 +1,109 @@
+<script>
+/* CoreDataFH6.html: Core Growth job F, Grade 2 CHAPTER BOOKS "Shmuli in Grade 2" (HoS 2026-12-01: "Start grade 2 books the same way.
+   Upgraded ... Very enjoyable, very age appropriate, skill appropriate, helpful."). Plan: docs/core-growth/G2-CHAPTER-BOOKS.md.
+   Each book is a lesson right after the phonics lesson whose pattern it uses: the lesson here is the engine copy (teach, practice, check);
+   the Round 2 lesson the boy plays is in src/U_G2_READ_BOOKS.html. The books are texts/F/F.G2.07.1-3, F.G2.08.1-3, F.G2.09.1-3, F.G2.10.1-3.
+   Every answer below was checked against the exact chapter text. Keep this file under 150 KB. No double slash in this file. */
+(function () {
+  var LESSONS = {
+    'READ.LIT.L03.05':{name:'Book: The Backyard Campout',
+      teach:[
+        {q:'In cupcake, what does the a say?', o:['its name, ay','ah','uh'], how:'Say cup-cake. The silent e makes the a say its name.'},
+        {q:'In sunrise, which letter do you not hear?', o:['the e at the end','the s at the start','the n in the middle'], how:'Say sun-rise. You do not hear the e at the end.'},
+        {q:'Good readers picture the page. What do you picture for chapter 1?', o:['a boy at a door with a pack and a plan','a sunny beach','a busy shul'], how:'Read a page, then close your eyes. What do you see?'}
+      ],
+      practice:[
+        {t:'sort', q:'Which silent e pattern does the word have?', bins:[{id:'ie',label:'i_e'},{id:'ae',label:'a_e'}], items:[{label:'sunrise',bin:'ie'},{label:'inside',bin:'ie'},{label:'campsite',bin:'ie'},{label:'cupcake',bin:'ae'},{label:'ate',bin:'ae'},{label:'came',bin:'ae'}], h:'Look at the vowel before the silent e.'},
+        {t:'pairs', q:'Match each word from the book to what it means.', pairs:[['campsite','the place where you set up your tent'],['homemade','made at home, not bought in a store'],['flashlight','a small lamp you hold in your hand']], h:'Think back to the book.'},
+        {t:'order', q:'Put the story in order.', tiles:['Dov asks the boys to a campout.','The tent falls down, flop!','Hop thumps to wake Shmuli.','The boys watch the sun come up.'], h:'What happened first? What happened last?'},
+        {t:'spotall', q:'Tap every word that has a silent e.', cells:[{label:'cupcake',ok:true},{label:'inside',ok:true},{label:'sunrise',ok:true},{label:'tent',ok:false},{label:'Hop',ok:false},{label:'flashlight',ok:false}], h:'Look for an e at the end that you do not say.'},
+        {t:'pairs', q:'Who said it in the book?', pairs:[['Dov','A campout in my backyard!'],['Shmuli','A real campout?'],['Eli','Can I come too?']], h:'Think about who was talking.'},
+        {t:'spotall', q:'Tap every word that is two small words in one.', cells:[{label:'campout',ok:true},{label:'sunrise',ok:true},{label:'cupcake',ok:true},{label:'flashlight',ok:true},{label:'tent',ok:false},{label:'blanket',ok:false}], h:'Cut the word in two. Are both parts real words?'}
+      ],
+      check:[
+        {q:'Who came out to help with the tent?', o:['Dov\'s Abba','Zeidy','Rabbi Gold']},
+        {q:'What went wrong with the tent?', o:['It fell down more than once.','It flew away.','It got a big hole.']},
+        {t:'sort', q:'Did it happen at night or at sunrise?', chk:true, bins:[{id:'n',label:'At night'},{id:'s',label:'At sunrise'}], items:[{label:'Dov said "No matter what!"',bin:'n'},{label:'Eli fell fast asleep',bin:'n'},{label:'Hop ate the bits that fell',bin:'n'},{label:'The sky was pink and gold',bin:'s'},{label:'They sat and did not say a thing',bin:'s'},{label:'They saw the tent shake',bin:'s'}], h:'Think of when each thing happened.'}
+      ],
+      re:[
+        {q:'Which long word has a silent e?', o:['inside','campout','sleeping']},
+        {q:'Why did the boys go outside in the dark?', o:['To see the sunrise.','To find Hop.','To eat cupcakes.']},
+        {q:'Who slept through the sunrise?', o:['Eli','Dov','Abba']}
+      ]},
+    'READ.LIT.L03.06':{name:'Book: The Turtle in the Puddle',
+      teach:[
+        {q:'In puddle, what do the letters dle say?', o:['dul','dee','dell'], how:'Say pud-dle. The end part says dul.'},
+        {q:'In little, which letters make the end part?', o:['tle','lit','ttl'], how:'Say lit-tle. The last part is tle.'},
+        {q:'Good readers picture the page. What do you picture for chapter 1?', o:['big puddles after the rain and a boy in boots','a sunny beach','a busy shul'], how:'Read a page, then close your eyes. What do you see?'}
+      ],
+      practice:[
+        {t:'sort', q:'Does the word end in consonant-le?', bins:[{id:'le',label:'ends in -le'},{id:'no',label:'does not'}], items:[{label:'puddle',bin:'le'},{label:'turtle',bin:'le'},{label:'Pickle',bin:'le'},{label:'tub',bin:'no'},{label:'pond',bin:'no'},{label:'shell',bin:'no'}], h:'Look at the very end of the word.'},
+        {t:'pairs', q:'Match each word from the book to what it means.', pairs:[['turtle','an animal with a hard shell on its back'],['pebbles','small round stones'],['gentle','soft and kind']], h:'Think back to the book.'},
+        {t:'order', q:'Put the story in order.', tiles:['Eli finds a turtle in a puddle.','The boys name the turtle Pickle.','Pickle is not in the tub!','Pickle paddles away in the pond.'], h:'What happened first? What happened last?'},
+        {t:'spotall', q:'Tap every word that ends in consonant-le.', cells:[{label:'puddle',ok:true},{label:'giggle',ok:true},{label:'wiggle',ok:true},{label:'pond',ok:false},{label:'shell',ok:false},{label:'tub',ok:false}], h:'Look for a letter, then l, then e at the end.'},
+        {t:'pairs', q:'Who said it in the book?', pairs:[['Eli','Can we keep him?'],['Abba','A turtle needs a pond.'],['Shmuli','He wants to go home.']], h:'Think about who was talking.'},
+        {t:'spotall', q:'Tap every word with a double letter before -le.', cells:[{label:'puddle',ok:true},{label:'little',ok:true},{label:'giggle',ok:true},{label:'wiggle',ok:true},{label:'Pickle',ok:false},{label:'turtle',ok:false}], h:'Look for two of the same letter right before le.'}
+      ],
+      check:[
+        {q:'Why did Eli stand still?', o:['Something in the puddle began to wiggle.','He felt a raindrop.','He heard a bus.']},
+        {q:'Why did the boys call him Pickle?', o:['He is green and bumpy, like a pickle.','He loves to eat pickles.','He was found in a pickle jar.']},
+        {t:'sort', q:'Who did this: Pickle or the boys?', chk:true, bins:[{id:'p',label:'Pickle did this'},{id:'b',label:'The boys did this'}], items:[{label:'hid in his shell',bin:'p'},{label:'took a big bite',bin:'p'},{label:'went to the back door',bin:'p'},{label:'looked in Hop\'s box',bin:'b'},{label:'looked under the table',bin:'b'},{label:'began to giggle',bin:'b'}], h:'Think of each page.'}
+      ],
+      re:[
+        {q:'Which word ends in consonant-le?', o:['wiggle','pond','boots']},
+        {q:'Where did the boys look for Pickle?', o:['in Eli\'s boots','up a tree','in the park']},
+        {q:'What did Pickle do when Hop came to sniff the tub?', o:['He hid in his shell.','He bit Hop.','He jumped out.']}
+      ]},
+    'READ.LIT.L03.07':{name:'Book: The Badge on the Ledge',
+      teach:[
+        {q:'In badge, what do the letters dge say?', o:['j','g','d'], how:'Say ba-dge. The dge at the end says j.'},
+        {q:'In catch, what do the letters tch say?', o:['ch','th','sh'], how:'Say ca-tch. The tch says ch.'},
+        {q:'Good readers picture the page. What do you picture for chapter 1?', o:['a gold badge pinned on a shirt in class','a sunny beach','a bus in the snow'], how:'Read a page, then close your eyes. What do you see?'}
+      ],
+      practice:[
+        {t:'sort', q:'Which team ends the word: tch or dge?', bins:[{id:'tch',label:'tch'},{id:'dge',label:'dge'}], items:[{label:'catch',bin:'tch'},{label:'sketch',bin:'tch'},{label:'kitchen',bin:'tch'},{label:'badge',bin:'dge'},{label:'bridge',bin:'dge'},{label:'ledge',bin:'dge'}], h:'Look for the letters in the word.'},
+        {t:'pairs', q:'Match each word from the book to what it means.', pairs:[['badge','a pin you wear when you did something great'],['ledge','a thin flat shelf on the side of a wall or rock'],['sketch','a quick drawing']], h:'Think back to the book.'},
+        {t:'order', q:'Put the story in order.', tiles:['Shmuli gets a gold star badge.','The badge slips onto a ledge.','Shaul sketches a plan.','Shmuli scoops the badge up.'], h:'What happened first? What happened last?'},
+        {t:'spotall', q:'Tap every word that has tch.', cells:[{label:'sketch',ok:true},{label:'catch',ok:true},{label:'stretched',ok:true},{label:'kitchen',ok:true},{label:'bridge',ok:false},{label:'ledge',ok:false}], h:'Look for t, c, h in a row.'},
+        {t:'pairs', q:'Who said it in the book?', pairs:[['Dov','I can\'t reach it.'],['Shmuli','My best badge.'],['Shaul','Dov has a frog hat!']], h:'Think about who was talking.'},
+        {t:'spotall', q:'Tap every word that ends in dge.', cells:[{label:'bridge',ok:true},{label:'edge',ok:true},{label:'badge',ok:true},{label:'ledge',ok:true},{label:'catch',ok:false},{label:'sketch',ok:false}], h:'Look for d, g, e at the end.'}
+      ],
+      check:[
+        {q:'Why did Rabbi Gold give Shmuli a badge?', o:['For reading so much.','For winning a race.','For drawing a hawk.']},
+        {q:'Why could Dov not reach the badge?', o:['It was too far down.','It was in his pocket.','He did not look.']},
+        {t:'sort', q:'Who did this: Dov or Shaul?', chk:true, bins:[{id:'d',label:'Dov did this'},{id:'s',label:'Shaul did this'}], items:[{label:'lay on the bridge',bin:'d'},{label:'tied the net up tight',bin:'d'},{label:'stretched his arm',bin:'d'},{label:'looked at the ledge',bin:'s'},{label:'took out a pad',bin:'s'},{label:'said "Dov has a frog hat!"',bin:'s'}], h:'Think of each page.'}
+      ],
+      re:[
+        {q:'Which word has the letters tch?', o:['sketch','badge','bridge']},
+        {q:'Who thought of the plan to get the badge?', o:['Shaul','Dov','Rabbi Gold']},
+        {q:'Who landed on Dov\'s head?', o:['a frog','the badge','Hop']}
+      ]},
+    'READ.LIT.L03.08':{name:'Book: Shmuli\'s Story',
+      teach:[
+        {q:'In Pickle, which letters make the last part?', o:['kle','ick','pic'], how:'Say pic-kle. The last part is kle.'},
+        {q:'In chalk, what do the letters al say?', o:['aw','al as in pal','ay'], how:'Say ch-alk. The al in chalk says aw.'},
+        {q:'Good readers picture the page. What do you picture for chapter 1?', o:['a class at their desks with pencils','a sunny beach','a bus in the snow'], how:'Read a page, then close your eyes. What do you see?'}
+      ],
+      practice:[
+        {t:'sort', q:'Which pattern does the word have?', bins:[{id:'aw',label:'aw or al'},{id:'air',label:'air or ear'},{id:'le',label:'ends in -le'}], items:[{label:'hawk',bin:'aw'},{label:'chalk',bin:'aw'},{label:'Bear',bin:'air'},{label:'stairs',bin:'air'},{label:'Pickle',bin:'le'},{label:'puddle',bin:'le'}], h:'Look for the team of letters in each word.'},
+        {t:'pairs', q:'Match each word from the book to what it means.', pairs:[['erased','rubbed out pencil marks'],['wrinkly','full of little folds and bumps'],['stub','the short end that is left']], h:'Think back to the book.'},
+        {t:'order', q:'Put the story in order.', tiles:['Rabbi Gold asks for a page for the class book.','Shmuli cannot pick one best thing.','Shmuli decides to write about all of it.','The class cheers for his page.'], h:'What happened first? What happened last?'},
+        {t:'spotall', q:'Tap every word that has a silent e.', cells:[{label:'wrote',ok:true},{label:'line',ok:true},{label:'erased',ok:true},{label:'page',ok:true},{label:'pencil',ok:false},{label:'stub',ok:false}], h:'Look for an e at the end that you do not say.'},
+        {t:'pairs', q:'Who said it in the book?', pairs:[['Rabbi Gold','What a wonderful year.'],['Shmuli','I know!'],['Eli','Will I have a year like that?']], h:'Think about who was talking.'},
+        {t:'spotall', q:'Tap every word that is two small words in one.', cells:[{label:'campout',ok:true},{label:'sunrise',ok:true},{label:'rainbow',ok:true},{label:'cupcake',ok:true},{label:'Pickle',ok:false},{label:'class',ok:false}], h:'Cut the word in two. Are both parts real words?'}
+      ],
+      check:[
+        {q:'Who helped Shmuli draw the pictures?', o:['Shaul','Dov','Rabbi Gold']},
+        {q:'What did Rabbi Gold do with the class book?', o:['He read it out loud.','He threw it away.','He gave it to Eli.']},
+        {t:'sort', q:'Did Shmuli think about it?', chk:true, bins:[{id:'y',label:'He thought about it'},{id:'n',label:'He did not'}], items:[{label:'the chewed clue',bin:'y'},{label:'the lemonade that was too sour',bin:'y'},{label:'Pickle',bin:'y'},{label:'a lost kite',bin:'n'},{label:'a snowman',bin:'n'},{label:'a school trip',bin:'n'}], h:'Think of the page about his year.'}
+      ],
+      re:[
+        {q:'Which word ends in consonant-le?', o:['Pickle','chalk','stub']},
+        {q:'Which word is two small words put together?', o:['campout','erased','wrinkly']},
+        {q:'What did Shmuli tell Eli at the end?', o:['Next year, you are in Grade 2.','You must write a book.','Hop will be in Grade 2.']}
+      ]}
+  };
+  var TEACH = {}, HOWTO = {}, BITE = {};
+  if (window.TLCORE) TLCORE.add('F', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
+})();
+</script>
