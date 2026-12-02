@@ -51,5 +51,6 @@ Grade 1 got little books (one line a page). Grade 2 got first chapter books (thr
 ## Status
 - Batch 1: this plan; Book C2 chapters 1-3 (`texts/C23/C23.B2.01-03`), reviewed, pictures ordered (G3-BOOKS-1..4).
 - Batch 2: chapters 4-12 written and reviewed (three fresh reviews), pictures ordered (G3-BOOKS-5..13). The whole book is written: about 7,700 words.
-- Next: the lessons that read it (Grade 3 units 3.1, 3.3, 3.7, 3.8), then the information books.
+- Batch 3: four lessons read it, in `src/U_G3_READ_BOOKS.html`: READ.COMP.L04.02 (ch. 1-3, prove it), READ.LIT.L04.04 (ch. 4-6, why a character acts), READ.LIT.L04.09 (ch. 7-9, who is telling), READ.LIT.L04.13 (ch. 10-12, the big lesson). All four use ids the C23 map planned. Chapter 10's picture is still being redrawn, so no lesson uses it.
+- Next: the information books.
 - The information books wait for headings and captions in the Reader (issue #1130).
