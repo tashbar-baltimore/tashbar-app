@@ -448,7 +448,7 @@
       var stones = sum.stones || 0, d = dryCount(), gusts = T.gustAt.filter(function (g) { return g <= stones; }).length;
       if (T.river) out.push(d >= stones && stones ? 'Every stone high and dry: a perfect crossing!' : d + ' of ' + stones + ' stones high and dry. 3 in a row lifts them.');
       if (T.fogOn) out.push(T.cleared ? 'You cleared the fog!' : 'Get 5 in a row to clear the fog.');
-      if (T.wind && gusts) out.push(T.anchored.length >= gusts ? 'Every gust anchored. The bridge holds strong!' : T.anchored.length + ' of ' + gusts + ' gusts anchored. 5 in a row ties the ropes.');
+      if (T.wind && gusts) out.push(T.anchored.length >= gusts ? 'Every gust anchored. The bridge holds strong!' : T.anchored.length + ' of ' + gusts + (gusts === 1 ? ' gust' : ' gusts') + ' anchored. 5 in a row ties the ropes.');
       if (T.pace) out.push(T.rides ? 'The eagle lifted you ' + (T.rides === 1 ? 'once!' : T.rides + ' times!') : 'Beat your speed light to ride the eagle.');
     }
     if (sum.enough) {
