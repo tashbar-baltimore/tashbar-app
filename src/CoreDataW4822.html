@@ -27,7 +27,7 @@
       h:'Go by the first word. “The First Stone.” goes under F. Leave out the entry with the first name first.'},
     {t:'pairs', q:'Match each rule of a Works Cited list to what it means.', pairs:[['ABC order','by the first word of each entry'],['no author','start with the title; skip A, An, The'],['same format','every part, mark and date written alike'],['hanging indent','the second line of an entry moves in']],
       h:'Which rule tells the order? Which tells where a no-author source goes? Which keeps the entries alike?'},
-    {t:'write', q:'Your turn to write. Write the Works Cited list for your own report, with at least three sources. Title it Works Cited. Put the entries in ABC order by their first word, and give every entry the same format.', min:0, checks:['🔤 My entries are in ABC order by their first word.','📄 An entry with no author goes by its title, skipping A, An, The.','📏 Every entry has the same format: last name first, the same marks, every date written alike.'], h:'Write each entry first. Circle its first word. Then copy the entries onto the list in ABC order. Indent each entry’s second line.'}
+    {t:'write', q:'Your turn to write. Write the Works Cited list for your own report, with at least three sources. Title it Works Cited. Put the entries in ABC order by their first word, and give every entry the same format.', min:24, checks:['🔤 My entries are in ABC order by their first word.','📄 An entry with no author goes by its title, skipping A, An, The.','📏 Every entry has the same format: last name first, the same marks, every date written alike.'], h:'Write each entry first. Circle its first word. Then copy the entries onto the list in ABC order. Indent each entry’s second line.'}
   ],
   check:[
     {q:'Yoni’s list for his piece on the first trains: “A Horse Beats an Engine.” Patapsco History Center, 12 Aug. 2020. Then: Brandt, Jonah. The Race to the West. Chesapeake Press, 2016. Then: Delgado, Simon. “Why Baltimore Built a Railroad.” Patapsco History Center, 6 May 2022. Is it a correct list, out of ABC order, or mixed formats?', o:['out of ABC order','mixed formats','correct list'], h:'Skip A. Which letter does the first entry go under? Is that before B?'},
@@ -145,5 +145,33 @@
   };
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
   if (window.TLCORE && TLCORE.upgrade) TLCORE.upgrade('W48', { bite: UPGRADE_BITE });
+  /* Units: W48.U<grade><unit>: W48.U84 = Grade 8, Unit 4 (docs/core-growth/HOW-TO-ADD-A-UNIT.md). Skills: the older lessons
+     WRIT.RES.L09.01-03 (src/QuestPage.html), as the map puts them in this unit, then the new Works Cited. */
+  /* The unit's real task (map: Gr 8 U4, Piece 7): a short research paper, 4 or 5 paragraphs, with a Works Cited list. It opens from
+     "Unit cleared!"; his teacher scores it in the writing inbox (docs/core-growth/HOW-TO-ADD-A-WRITING-TASK.md). */
+  var PIECE = { id: 'W48.G8.P4', title: 'My Research Paper', grade: 8, kind: 'research',
+    prompt: 'Write a research paper for The Beacon, 4 or 5 paragraphs, that answers one focused question. Choose: how the B&O Railroad changed Baltimore, how your shul or yeshiva began, how the Inner Harbor changed, or your own question about Baltimore. Use at least three credible sources: books, museum or official websites, or an interview. Put every fact in your own words and cite it, like (Brandt 42). End with a Works Cited list in ABC order, every entry in the same format.',
+    strategy: { name: 'Research Paper',
+      steps: [['Q', 'Ask one focused question'], ['F', 'Find and judge sources'], ['N', 'Notes in my own words'], ['C', 'Cite each fact: (Author page)'], ['W', 'Works Cited: ABC order, one format']] },
+    plan: [ { k: 'question', label: 'Q · My focused question', hint: 'How did the B&O Railroad change Baltimore?' },
+            { k: 'src', label: 'F · My three sources', hint: 'Brandt’s book, a museum website, an interview' },
+            { k: 'p1', label: 'Point 1, with a cited fact' },
+            { k: 'p2', label: 'Point 2, with a cited fact' },
+            { k: 'p3', label: 'Point 3, with a cited fact' },
+            { k: 'end', label: 'What I found out', hint: 'The answer to my question, in one or two sentences' } ],
+    starters: ['How did', 'According to', 'One source explains that', 'Another source adds', 'In short,', 'Works Cited'],
+    min: 220,
+    checks: [
+      { t: 'I wrote at least 12 sentences.', sentences: 12 },
+      { t: 'I ended with a Works Cited list.', any: ['works cited'] },
+      { t: 'I used every part of my plan.', plan: true },
+      { t: 'Every sentence starts with a capital and ends with . ! or ?', caps: true },
+      { t: 'Every fact from a source is in my own words, with a citation like (Brandt 42).', self: true },
+      { t: 'My Works Cited list is in ABC order, every entry in the same format.', self: true } ],
+    rubric: ['One focused question, answered', 'Credible sources, put in my own words', 'A citation for every fact from a source', 'A Works Cited list in ABC order, one format', 'Capitals, end marks and spelling'],
+    pics: ['🚂', '🗂️', '🔍', '📜'] };
+  if (window.TLCORE && TLCORE.units) TLCORE.units.add({ id: 'W48.U84', pre: 'lessons', title: 'Research Paper', c: 'WRIT', grade: 8,
+    skills: ['WRIT.RES.L09.01', 'WRIT.RES.L09.02', 'WRIT.RES.L09.03', 'WRIT.RES.L09.04'],
+    review: ['WRIT.RES.L08.03', 'WRIT.RES.L08.04', 'WRIT.PARA.L09.03'], n: 10, task: PIECE });
 })();
 </script>
