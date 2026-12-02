@@ -34,7 +34,7 @@ HOME:  ★ Start  (today's lesson: the ONLY gold Start)
  Me:          my picture, ONE scoreboard (money and my rank: badges live inside the rank), My week, My stuff,
               settings (sound, finger effects, music), Talk to my Rebbe, notes from home, Olam Haba (no counter)
  Free time:   flies him up to THE GOLDEN CITY (HoS approval 2026-12-01: "don't make the student experience boring"):
-              the Game Pavilion (Mistake Detective, Kodesh Quest, Joke Book; opens after his work), the Store, the Canteen
+              the Game Pavilion (every learning game on the game core, Mistake Detective, Kodesh Quest, Joke Book; open all day), the Store, the Canteen
 ```
 - Clean and easy, never boring: the pictures, the flights, the petals behind the cards and the Golden City stay; what goes is the second and third door to the same thing.
 - Scoreboards: **money and one rank**. XP, the bosses-beaten count, the stamps and mitzvos counters and the Olam Haba pearls stop being shown as scores (the learning and the progress behind them stay).

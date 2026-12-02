@@ -338,7 +338,7 @@
   W.TLGAME = {
     register: function (g) { if (g && g.id) GAMES[g.id] = g; },
     has: function (id) { return !!GAMES[id]; },
-    list: function () { return Object.keys(GAMES).map(function (k) { return { id: k, name: GAMES[k].name }; }); },
+    list: function () { return Object.keys(GAMES).map(function (k) { var g = GAMES[k]; return { id: k, name: g.name, subj: g.subj || '', blurb: g.blurb || '', icon: g.icon || '' }; }); },   /* the Game Pavilion lists every learning game from here (G-DOORS) */
     open: function (id, opts) {
       opts = opts || {};
       if (!GAMES[id] || S || young()) return false;
