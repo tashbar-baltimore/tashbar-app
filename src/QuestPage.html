@@ -1321,9 +1321,9 @@ const N=(q,a,h,extra)=>Object.assign({t:'num',q,a,h},extra||{});
 const M=(q,o,h)=>({q,o,h});
 const GEN = {
 'MATH.OPS.L03.01': {name:'Add and subtract within 100',
-how:['To add, add the tens, then the ones: 47 + 28 → 60 + 15 = 75.','To subtract, take away the tens, then the ones: 83 − 25 → 63 − 5 = 58.','Check subtraction by adding back: 58 + 25 = 83.'],
-gen(){ if(Math.random()<.5){ const a=RI(12,68), b=RI(11,99-a); return N(`${a} + ${b} = ?`, a+b, 'Add the tens first, then add the ones.'); }
-const a=RI(31,99), b=RI(11,a-6); return N(`${a} − ${b} = ?`, a-b, 'Take away the tens, then the ones. Regroup a ten if you need more ones.'); }},
+how:['To add, split the second number: tens first, then ones: 47 + 28 → 67, then 75.','To take away, take the tens, then the ones: 83 − 25 → 63, then 58.','Make ten when the ones cross a ten: 67 + 8 → 70, then 5 more.'],
+gen(){ if(Math.random()<.5){ const a=RI(12,68), b=RI(11,99-a); return N(`${a} + ${b} = ?`, a+b, 'Split the second number: add the tens first, then the ones.'); }
+const a=RI(31,99), b=RI(11,a-6); return N(`${a} − ${b} = ?`, a-b, 'Take away the tens, then the ones. Cross the ten carefully.'); }},
 'MATH.PV.L03.01': {name:'Read, write and compare numbers to 1,000',
 how:['Each digit has a place: 482 = 4 hundreds, 8 tens, 2 ones.','To compare, look at the hundreds first. If they match, look at the tens.','> means greater than. < means less than. The open side faces the bigger number.'],
 gen(){ const k=RI(0,2);
@@ -1332,13 +1332,13 @@ if(k===1){ const h=RI(1,9),t=RI(0,9),o=RI(0,9); return N(`${h} hundreds, ${t} te
 let a=RI(100,999), b=Math.random()<.15?a:RI(100,999); if(Math.random()<.4){ b=Math.floor(a/100)*100+RI(0,99); }
 const s=a>b?'>':a<b?'<':'='; return M(`Which sign goes in the box? ${a} ☐ ${b}`, [s,...['>','<','='].filter(x=>x!==s)], 'Compare the hundreds, then the tens, then the ones.'); }},
 'MATH.OPS.L03.02': {name:'Add and subtract within 1,000 with regrouping',
-how:['Line up ones under ones, tens under tens, hundreds under hundreds.','Adding: when a column makes 10 or more, carry 1 to the next column.','Subtracting: when the top digit is too small, borrow 1 from the next column.'],
-gen(){ if(Math.random()<.5){ const a=RI(118,689), b=RI(105,980-a); return N(`${a} + ${b} = ?`, a+b, 'Start with the ones. Carry when a column reaches 10.'); }
-const a=RI(305,990), b=RI(108,a-50); return N(`${a} − ${b} = ?`, a-b, 'Start with the ones. Borrow from the next column when the top digit is smaller.'); }},
+how:['Line up ones under ones, tens under tens, hundreds under hundreds.','Adding: when a place makes 10 or more, trade 10 for 1 in the next place.','Taking away: when the top digit is too small, trade 1 from the next place for 10.'],
+gen(){ if(Math.random()<.5){ const a=RI(118,689), b=RI(105,980-a); return N(`${a} + ${b} = ?`, a+b, 'Start with the ones. Trade when a place makes 10.'); }
+const a=RI(305,990), b=RI(108,a-50); return N(`${a} − ${b} = ?`, a-b, 'Start with the ones. Trade from the next place when the top digit is smaller.'); }},
 'MATH.MEAS.L03.04': {name:'Count money and make change',
 how:['A quarter is 25¢, a dime is 10¢, a nickel is 5¢, a penny is 1¢.','Count the biggest coins first, then add the smaller ones.','Change = what you paid − the price. $1 = 100¢.'],
-gen(){ if(Math.random()<.5){ const q=RI(0,3),d=RI(0,4),n=RI(0,3),p=RI(0,4); if(q+d+n+p===0) return this.gen(); return N(`How many cents? ${q} quarters, ${d} dimes, ${n} nickels, ${p} pennies`, q*25+d*10+n*5+p, 'Quarters 25¢ each, dimes 10¢, nickels 5¢, pennies 1¢.', {unit:'¢'}); }
-const item=PICK(['pencil','eraser','ruler','pack of nails','sticker']); const pr=RI(1,19)*5; return N(`A ${item} costs ${pr}¢. You pay with $1. How much change, in cents?`, 100-pr, '$1 is 100¢. Subtract the price from 100.', {unit:'¢'}); }},
+gen(){ if(Math.random()<.5){ const q=RI(0,3),d=RI(0,4),n=RI(0,3),p=RI(0,4), t=q*25+d*10+n*5+p; if(q+d+n+p===0||t>100) return this.gen(); const w=(k,c)=>k+' '+(k===1?c:c==='penny'?'pennies':c+'s'), L=[[q,'quarter'],[d,'dime'],[n,'nickel'],[p,'penny']].filter(x=>x[0]>0).map(x=>w(x[0],x[1])); return N(`How many cents? ${L.join(', ')}`, t, 'Quarters 25¢ each, dimes 10¢, nickels 5¢, pennies 1¢.', {unit:'¢'}); }
+const item=PICK(['pencil','eraser','ruler','notebook','sticker']); const pr=RI(1,19)*5; return N(`A ${item} costs ${pr}¢. You pay with $1. How much change, in cents?`, 100-pr, '$1 is 100¢. Count up from the price to 100, or subtract.', {unit:'¢'}); }},
 'MATH.OPS.L05.01': {name:'Multiply multi-digit numbers',
 how:['Break the bigger number into parts: 34 × 6 = 30 × 6 + 4 × 6 = 180 + 24 = 204.','For 2-digit × 2-digit, multiply by the ones, then by the tens, then add.','Estimate first to check: 48 × 21 is about 50 × 20 = 1,000.'],
 gen(){ if(Math.random()<.5){ const a=RI(112,899), b=RI(3,9); return N(`${a} × ${b} = ?`, a*b, 'Multiply the hundreds, tens and ones by the small number, then add the parts.'); }
@@ -1571,12 +1571,12 @@ how:['Touch each one and say one number for each: 1, 2, 3.','The last number you
 gen(){ const [e,en]=PICK(TLO), n=RI(1,10); return N(`How many ${en}?`, n, 'Touch each one once and count. The last number is the answer.', {pic:grp(e,n)}); }},
 'MATH.NUM.L01.03':{name:'Number names to 20',
 how:['Every number has a name: 7 is seven, 12 is twelve.','Teen numbers: 13 thirteen, 14 fourteen, 15 fifteen.','Twenty is 20: two tens.'],
-gen(){ const n=RI(0,20); if(Math.random()<.5) return N(`Type the number: ${TLW[n]}`, n, `Say it slowly: ${TLW[n]}. Which number has that name?`);
+gen(){ const n=RI(1,20); if(Math.random()<.5) return N(`Type the number: ${TLW[n]}`, n, `Say it slowly: ${TLW[n]}. Which number has that name?`);
 return MX(`Which word is ${n}?`, three(TLW[n],[TLW[Math.min(20,n+1)],TLW[Math.max(0,n-1)],TLW[(n+10)%21]]), 'Read each word out loud and count to it.'); }},
 'MATH.NUM.L01.04':{name:'Which is more?',
 how:['Line the two groups up. The row that sticks out has more.','When you count, the number that comes later is more: 8 is more than 5.','If the rows match exactly, they are the same.'],
 gen(){ const a=RI(1,10); let b=Math.random()<.15?a:RI(1,10); if(Math.random()<.5){ const [e]=PICK(TLO); const right=a===b?'Same':a>b?'Top row':'Bottom row'; return MX('Which row has more?', three(right,['Top row','Bottom row','Same']), 'Count each row. Which number is bigger?', {pic:e.repeat(a)+'\n'+e.repeat(b)}); }
-while(b===a) b=RI(1,10); return MX(`Which is more: ${a} or ${b}?`, [String(Math.max(a,b)),String(Math.min(a,b))], 'Count up from 1. The one you reach later is more.'); }},
+while(b===a) b=RI(1,10); let c=RI(1,10); while(c===a||c===b) c=RI(1,10); const L=[a,b,c].sort((x,y)=>y-x); return MX(`Which is the most: ${a}, ${b} or ${c}?`, L.map(String), 'Count up from 1. The one you reach last is the most.'); }},
 'MATH.NUM.L01.05':{name:'Count to 100',
 how:['Count by ones: 37, 38, 39, 40.','Count by tens: 10, 20, 30, 40, 50.','After 9 ones comes a new ten: 29, then 30.'],
 gen(){ if(Math.random()<.5){ const t=RI(1,6)*10; return N(`Count by tens: ${t}, ${t+10}, ${t+20}, ?`, t+30, 'Add one more ten. The tens digit goes up by one.'); }
@@ -1586,23 +1586,23 @@ how:['You can start counting from any number: 23, 24, 25.','Keep going one at a 
 gen(){ const n=RI(5,95); if(Math.random()<.7) return N(`Keep counting: ${n}, ${n+1}, ${n+2}, ?`, n+3, 'Say the numbers out loud and say one more.'); return N(`What number comes right before ${n}?`, n-1, 'Count back one.'); }},
 'MATH.OPS.L01.02':{name:'Put together, take away',
 how:['Put together: 2 apples and 1 more apple make 3 apples.','Take away: 4 balloons, 1 flies away, 3 are left.','Count what you have at the end.'],
-gen(){ const [e,en]=PICK(TLO); if(Math.random()<.5){ const a=RI(1,4), b=RI(1,5-a); return N(`${a} ${en} and ${b} more. How many in all?`, a+b, 'Count all of them together.', {pic:e.repeat(a)+'  ➕  '+e.repeat(b)}); }
-const a=RI(2,5), b=RI(1,a); return N(`${a} ${en}. ${b} go away. How many are left?`, a-b, `Cover ${b} with your finger and count the rest.`, {pic:e.repeat(a)}); }},
+gen(){ const [e,en]=PICK(TLO); if(Math.random()<.5){ const a=RI(2,4), b=RI(1,5-a); return N(`${a} ${en} and ${b} more. How many in all?`, a+b, 'Count all of them together.', {pic:e.repeat(a)+'  ➕  '+e.repeat(b)}); }
+let [e2,en2]=PICK(TLO); while(en2==='books') [e2,en2]=PICK(TLO); const a=RI(2,5), b=RI(1,a); return N(`${a} ${en2}. ${b} ${b===1?'goes':'go'} away. How many are left?`, a-b, `Cover ${b} with your finger and count the rest.`, {pic:e2.repeat(a)}); }},
 'MATH.OPS.L01.01':{name:'Add and subtract within 10',
 how:['3 + 4: start at 3, count on 4 more: 4, 5, 6, 7.','8 '+'−'+' 3: start at 8, count back 3: 7, 6, 5.','Use your fingers or picture the objects.'],
 gen(){ if(Math.random()<.5){ const a=RI(1,8), b=RI(1,10-a); return N(`${a} + ${b} = ?`, a+b, `Start at ${a} and count on ${b}.`); } const a=RI(3,10), b=RI(1,a); return N(`${a} ${MI} ${b} = ?`, a-b, `Start at ${a} and count back ${b}.`); }},
 'MATH.OPS.L01.03':{name:'Break it apart',
 how:['7 can be 5 and 2, or 4 and 3, or 6 and 1.','The two parts together make the whole.','Whole minus one part gives the other part.'],
-gen(){ const n=RI(3,10), a=RI(1,n-1), [e]=PICK(TLO); return N(`${n} is ${a} and how many more?`, n-a, `Count up from ${a} to ${n}.`, {pic:e.repeat(a)+'  |  '+'⚪'.repeat(n-a)}); }},
+gen(){ const n=RI(3,10), a=RI(1,n-1), [e]=PICK(TLO); return N(`${n} is ${a} and how many more?`, n-a, `Count up from ${a} to ${n}.`, {pic:e.repeat(a)+'  +  ❔'}); }},
 'MATH.OPS.L01.04':{name:'Ten friends',
 how:['Ten friends are two numbers that make 10: 6 and 4, 7 and 3.','Look at the ten frame: count the empty spaces.','1+9, 2+8, 3+7, 4+6, 5+5.'],
-gen(){ const a=RI(1,9), f=('\u{1F535}'.repeat(a)+'⚪'.repeat(10-a)); return N(`${a} and how many more make 10?`, 10-a, 'Count the empty circles in the ten frame.', {pic:f.slice(0,f.length/2)+'\n'+f.slice(f.length/2)}); }},
+gen(){ const a=RI(1,9), f=('\u{1F535}'.repeat(a)+'⚪'.repeat(10-a)); return N(`${a} and how many more make 10?`, 10-a, 'Count the empty circles in the ten frame.', {pic:Array.from(f).slice(0,5).join('')+'\n'+Array.from(f).slice(5).join('')}); }},
 'MATH.PV.L01.01':{name:'Teen numbers: ten and some ones',
 how:['13 is one ten and 3 ones.','17 is one ten and 7 ones.','Ten and 5 more is 15.'],
 gen(){ const o=RI(1,9); if(Math.random()<.5) return N(`${10+o} is ten and how many ones?`, o, `Look at the ones digit of ${10+o}.`, {pic:'\u{1F51F} '+'\u{1F7E1}'.repeat(o)}); return N(`Ten and ${o} more make what number?`, 10+o, `A 1 for the ten, then ${o} ones.`, {pic:'\u{1F51F} '+'\u{1F7E1}'.repeat(o)}); }},
 'MATH.GEO.L01.01':{name:'Shape names',
 how:['A triangle has 3 sides and 3 corners.','A square has 4 equal sides. A circle is round with no corners.','Solid shapes: a die is a cube, a ball is a sphere, a can is a cylinder.'],
-gen(){ const Q=[['\u{1F53A}','What shape is this?','Triangle',['Square','Circle']],['\u{1F7E6}','What shape is this?','Square',['Triangle','Circle']],['⚪','What shape is this?','Circle',['Square','Triangle']],['\u{1F3B2}','A die is shaped like a…','Cube',['Sphere','Cylinder']],['⚽','A ball is shaped like a…','Sphere',['Cube','Cylinder']],['\u{1F96B}','A can is shaped like a…','Cylinder',['Cube','Sphere']],['','Which shape has 3 sides?','Triangle',['Square','Circle']],['','Which shape is round and has no corners?','Circle',['Square','Triangle']]];
+gen(){ const Q=[['\u{1F53A}','What shape is this?','Triangle',['Square','Circle']],['\u{1F7E6}','What shape is this?','Square',['Triangle','Circle']],['⚪','What shape is this?','Circle',['Square','Triangle']],['\u{1F3B2}','A die is shaped like a…','Cube',['Sphere','Cylinder']],['⚽','A ball is shaped like a…','Sphere',['Cube','Cylinder']],['\u{1F96B}','A can is shaped like a…','Cylinder',['Cube','Sphere']],['','Which shape has 3 sides?','Triangle',['Square','Circle']],['','Which shape is round and has no corners?','Circle',['Square','Triangle']],['\u{1F310}','A globe is shaped like a…','Sphere',['Cube','Cylinder']],['\u{1F9CA}','An ice cube is shaped like a…','Cube',['Sphere','Cylinder']],['','Which shape has 4 equal sides and 4 corners?','Square',['Triangle','Circle']],['\u{1F7E9}','What shape is this?','Square',['Triangle','Circle']]];
 const [pic,q,r,w]=PICK(Q); return MX(q,[r].concat(w),'Count the sides and corners.',pic?{pic}:undefined); }},
 'MATH.GEO.L01.02':{name:'Where is it?',
 how:['Above means higher up. Below means lower down.','Beside means right next to it.','In front of means before it; behind means after it.'],
@@ -1619,7 +1619,7 @@ if(Math.random()<.6) return N(`How many ${b[1]}?`, nb, `Find only the ${b[1]}. T
 return MX(`Are there more ${an} or more ${b[1]}?`, three(na===nb?'Same':na>nb?an:b[1],[an,b[1],'Same']), 'Count each kind, then compare.', {pic:mixd}); }},
 'MATH.GEO.L01.03':{name:'Build shapes',
 how:['Small shapes can join to make bigger shapes.','2 squares side by side make a rectangle.','2 triangles can make a square.'],
-gen(){ const Q=[['Put 2 squares side by side. What shape do they make?','Rectangle',['Circle','Triangle']],['2 triangles can be put together to make a…','Square',['Circle','Line']],['Which shape can you NOT make from squares?','Circle',['Rectangle','Bigger square']]];
+gen(){ const Q=[['Put 2 squares side by side. What shape do they make?','Rectangle',['Circle','Triangle']],['2 triangles can be put together to make a…','Square',['Circle','Line']],['Which shape can you NOT make from squares?','Circle',['Rectangle','Bigger square']],['Put 3 squares in a row. What shape do they make?','Rectangle',['Circle','Triangle']],['Which 2 pieces can make a square?','2 triangles',['2 circles','1 circle']]];
 if(Math.random()<.35) return N('A big square is 2 small squares wide and 2 small squares tall. How many small squares?',4,'2 on top and 2 on the bottom.',{pic:'\u{1F7E6}\u{1F7E6}\n\u{1F7E6}\u{1F7E6}'});
 const [q,r,w]=PICK(Q); return MX(q,[r].concat(w),'Picture the pieces moving together.'); }},
 'MATH.NUM.L02.01':{name:'Count to 120',
@@ -1716,8 +1716,8 @@ gen(){ const h=RI(1,9), t=RI(1,9), o=RI(1,9), n=100*h+10*t+o; if(Math.random()<.
 how:['100 more than 345 is 445: only the hundreds change.','10 less than 602 is 592: borrow from the hundreds.','Find which digit moves, then change just that one.'],
 gen(){ const n=RI(120,880), s=PICK([10,100]); if(Math.random()<.5) return N(`${s} more than ${n} is ?`, n+s, `Only the ${s===100?'hundreds':'tens'} digit goes up.`); return N(`${s} less than ${n} is ?`, n-s, `Only the ${s===100?'hundreds':'tens'} digit goes down.`); }},
 'MATH.OPS.L03.05':{name:'Column climb: add up to four numbers',
-how:['Line the numbers up: tens over tens, ones over ones.','Add the ones column first, carry a ten if needed.','Then add the tens column.'],
-gen(){ const k=RI(3,4), xs=Array.from({length:k},()=>RI(11,39)); return N(`${xs.join(' + ')} = ?`, xs.reduce((a,b)=>a+b,0), 'Add the ones first, carry the tens, then add the tens.'); }},
+how:['Add all the tens first.','Then add all the ones.','Put the two totals together.'],
+gen(){ const k=RI(3,4), xs=Array.from({length:k},()=>RI(11,39)); return N(`${xs.join(' + ')} = ?`, xs.reduce((a,b)=>a+b,0), 'Add all the tens, then all the ones, then put them together.'); }},
 'MATH.OPS.L03.06':{name:'Two-step stories',
 how:['Some stories have two steps. Do them one at a time.','First find what happened first. Then use that answer for step two.','Check: does your answer make sense in the story?'],
 gen(){ const [x,y]=two(), k=RI(0,2);
@@ -1726,25 +1726,28 @@ if(k===1){ const a=RI(20,40), b=RI(10,30), c=RI(5,20); return N(`The shelf had $
 const a=RI(12,30), b=RI(5,15); return N(`${x} read ${a} pages. ${y} read ${b} more pages than ${x}. How many pages did they read together?`, a+a+b, `${y} read ${a} + ${b}. Then add both boys' pages.`); }},
 'MATH.MEAS.L03.01':{name:'Inches and centimeters',
 how:['Line the end of the object up with 0 on the ruler.','Read the number at the other end.','An inch is about 2 and a half centimeters, so 1 inch is longer than 1 cm.'],
-gen(){ const k=RI(0,2); if(k===0){ const p=RI(1,3); return N('The arrow points to how many inches?', p, 'Count the big numbered marks from 0.', {tape:p}); }
-if(k===1) return MX(PICK(['Which unit is best for measuring a pencil?','Which unit is best for measuring a paper clip?']),['Centimeters','Kilometers','Miles'],'Use small units for small things.');
+gen(){ const k=RI(0,3); if(k===0){ const p=RI(1,3); return N('The arrow points to how many inches?', p, 'Count the inch spaces from 0 to the arrow.', {tape:p}); }
+if(k===3){ const a=RI(1,4), b=a+RI(2,5); return N(`A crayon starts at ${a} and ends at ${b} on the ruler. How many inches long is it?`, b-a, `Count the spaces from ${a} to ${b}. Or take ${a} away from ${b}.`, {unit:'inches'}); }
+if(k===1) return MX(PICK(['Which unit is best for measuring a pencil?','Which unit is best for measuring a paper clip?']),['Centimeters','Miles'],'Use small units for small things.');
 return MX('Which is longer?',['1 inch','1 centimeter'],'An inch is about 2 and a half centimeters.'); }},
 'MATH.MEAS.L03.02':{name:'How much longer?',
-how:['To compare lengths, subtract: 45 cm '+'−'+' 28 cm = 17 cm.','To join lengths, add them.','Keep the same unit all the way through.'],
-gen(){ const [x]=two(), a=RI(30,90), b=RI(10,a-5); if(Math.random()<.5) return N(`One rope is ${a} cm. Another is ${b} cm. How many cm longer is the first rope?`, a-b, 'Subtract the shorter from the longer.'); return N(`${x}'s string is ${a} inches. He cuts off ${b} inches. How long is it now?`, a-b, 'Cutting off means subtract.'); }},
+how:['To compare lengths, subtract: 50 cm '+'−'+' 26 cm = 24 cm.','To join lengths, add them.','Keep the same unit all the way through.'],
+gen(){ const [x]=two(), a=RI(30,90), b=RI(12,a-5); if(Math.random()<.5) return N(`One rope is ${a} cm. Another is ${b} cm. How many cm longer is the first rope?`, a-b, 'Subtract the shorter from the longer.'); return N(`${x}'s string is ${a} inches. He cuts off ${b} inches. How long is it now?`, a-b, 'Cutting off means subtract.'); }},
 'MATH.MEAS.L03.03':{name:'Time to 5 minutes',
 how:['The long hand counts by 5s: on the 1 it is 5 minutes, on the 4 it is 20.','The short hand shows the hour it just passed.','a.m. is morning, p.m. is afternoon and evening.'],
 gen(){ const k=RI(0,2); if(k===0){ const n=RI(1,11); return N(`The long hand points to ${n}. How many minutes after the hour is it?`, n*5, `Count by 5s up to ${n}.`); }
-if(k===1){ const h=RI(1,12), n=RI(1,11), mm=String(n*5).padStart(2,'0'); return MX(`The short hand is just past ${h}. The long hand points to ${n}. What time is it?`, three(`${h}:${mm}`,[`${n}:${String(h*5%60).padStart(2,'0')}`,`${h%12+1}:${mm}`,`${h}:${String(n).padStart(2,'0')}`]), 'Hour from the short hand. Minutes: long hand number times 5.'); }
+if(k===1){ const h=RI(1,12), n=RI(1,11), mm=String(n*5).padStart(2,'0'); return MX(`The short hand is ${n<=5?'just past '+h:'between '+h+' and '+(h%12+1)}. The long hand points to ${n}. What time is it?`, three(`${h}:${mm}`,[`${n}:${String(h*5%60).padStart(2,'0')}`,`${h%12+1}:${mm}`,`${h}:${String(n).padStart(2,'0')}`]), 'Hour from the short hand. Minutes: long hand number times 5.'); }
 const E=[['Shacharis at 8:00 in the morning','a.m.'],['Supper at 6:00 in the evening','p.m.'],['Mincha at 1:30 in the afternoon','p.m.'],['Waking up at 7:00 in the morning','a.m.']], [q,r]=PICK(E); return MX(`${q} is…`,[r, r==='a.m.'?'p.m.':'a.m.'],'Morning is a.m. After 12 noon is p.m.'); }},
 'MATH.STAT.L03.01':{name:'Bar graphs',
 how:['Each square in the bar stands for one.','Read each bar by counting its squares.','Compare bars by subtracting.'],
 gen(){ const D=['Sun','Mon','Tue','Wed','Thu'], v=D.map(()=>RI(1,8)), pic=D.map((d,i)=>`${d} ${'\u{1F7E6}'.repeat(v[i])}`).join('\n'); let i=RI(0,4), j=RI(0,4); while(j===i) j=RI(0,4); if(v[i]<v[j]) [i,j]=[j,i];
-const k=RI(0,2); if(k===0) return N(`Pages learned each day. How many more pages on ${D[i]} than on ${D[j]}?`, v[i]-v[j], 'Count both bars, then subtract.', {pic}); if(k===1) return N(`Pages learned each day. How many pages on ${D[i]} and ${D[j]} together?`, v[i]+v[j], 'Count both bars, then add.', {pic});
-const mx=Math.max(...v), days=D.filter((d,x)=>v[x]===mx); if(days.length>3) return this.gen(); return MX('Pages learned each day. Which day had the most?', three(days[0], D.filter(d=>!days.includes(d))), 'Find the longest bar.', {pic}); }},
+const k=RI(0,2); if(k===0) return N(`Pages learned each day. How many more pages on ${D[i]} than on ${D[j]}?`, v[i]-v[j], 'Count both rows, then subtract.', {pic,picw:1}); if(k===1) return N(`Pages learned each day. How many pages on ${D[i]} and ${D[j]} together?`, v[i]+v[j], 'Count both rows, then add.', {pic,picw:1});
+const mx=Math.max(...v), days=D.filter((d,x)=>v[x]===mx); if(days.length>3) return this.gen(); return MX('Pages learned each day. Which day had the most?', three(days[0], D.filter(d=>!days.includes(d))), 'Find the row with the most squares.', {pic,picw:1}); }},
 'MATH.GEO.L03.01':{name:'Sides, corners, rows and columns',
-how:['Triangle 3 sides, square and rectangle 4, pentagon 5, hexagon 6.','A square has 4 equal sides and 4 square corners.','A rectangle cut into 3 rows of 4 squares has 12 squares.'],
-gen(){ const k=RI(0,2); if(k===0){ const S=[['pentagon',5],['hexagon',6],['triangle',3],['quadrilateral',4]], [s,n]=PICK(S); return N(`How many sides does a ${s} have?`, n, 'tri = 3, quad = 4, penta = 5, hexa = 6.'); }
+how:['Count the sides one by one. The number of sides gives the name.','A square has 4 equal sides and 4 square corners.','Rows and columns: count one row, then skip count once for each row.'],
+gen(){ const k=RI(0,4); if(k===0){ const S=[['pentagon',5],['hexagon',6],['triangle',3],['quadrilateral',4]], [s,n]=PICK(S); return N(`How many sides does a ${s} have?`, n, 'Triangle 3, quadrilateral 4, pentagon 5, hexagon 6.'); }
+if(k===3){ const S=[['pentagon',5],['hexagon',6],['triangle',3],['quadrilateral',4]], [s,n]=PICK(S); return N(`How many corners does a ${s} have?`, n, 'A shape has the same number of corners as sides.'); }
+if(k===4){ const S=[[4,'Quadrilateral'],[5,'Pentagon'],[6,'Hexagon']], [n,nm]=PICK(S); return MX(`A shape has ${n} sides. What is its name?`,[nm].concat(S.filter(x=>x[1]!==nm).map(x=>x[1])),'Quadrilateral 4 sides, pentagon 5, hexagon 6.'); }
 if(k===1){ const r=RI(2,4), c=RI(2,5); return N(`A rectangle is split into ${r} rows and ${c} columns of equal squares. How many squares?`, r*c, `${r} rows of ${c}: add ${c} ${r} times.`, {pic:Array(r).fill('\u{1F7E8}'.repeat(c)).join('\n')}); }
 return MX('Which shape has 4 equal sides and 4 square corners?',['Square','Long rectangle','Triangle'],'Equal sides and square corners: that is a square.'); }}
 };
@@ -2051,7 +2054,7 @@ let passage='';
 if(it.p){ const P=PASS[it.p]; const T=P?P.title:'Read', X=P?P.text:it.p; passage=`<aside class="passage"><h3>${esc(T)}<button class="say" data-act="say" data-text="${esc(X)}" aria-label="Read the passage aloud">🔊</button></h3><div class="pt">${esc(X).replace(/\n/g,'<br>')}</div></aside>`; }
 const how= it.phase==='teach'&&it.how?`<div class="how"><b>How to do it</b><p>${esc(it.how)}</p></div>`:'';
 let body='';
-if(it.tape!==undefined) body+=tapeSVG(it.tape); if(it.pic) body+='<div class="tlpic" aria-hidden="true">'+esc(it.pic)+'</div>';
+if(it.tape!==undefined) body+=tapeSVG(it.tape); if(it.pic) body+='<div class="tlpic'+(it.picw?' tlpic-long tlpic-rows':'')+'" aria-hidden="true">'+esc(it.pic)+'</div>';
 if(it.t==='mc') body+=`<div class="opts">${it.shown.map((o,k)=>{ let cls=''; if(locked&&o===it.correct) cls=p.fb.ok?'right':'reveal'; if(locked&&!p.fb.ok&&o===p.sel) cls='miss';
 return `<button class="opt ${cls}" data-act="pick" data-k="${k}" ${locked||cooling?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(o)}</span></button>`; }).join('')}</div>`;
 if(it.t==='num') body+=`<form class="numrow" data-act="numform"><label for="numin" class="vh">Your answer</label><input id="numin" class="numin ${locked&&p.fb.ok?'ok':''}" inputmode="decimal" autocomplete="off" placeholder="${it.unit==='$'?'$':it.unit==='¢'?'¢':'Your answer'}" ${locked||cooling?'disabled':''} value="${locked?esc(p.sel||''):''}"><button class="btn go" ${locked?'disabled':''}>Check</button></form>${locked||cooling?'':tlPhotoTools()}`;
