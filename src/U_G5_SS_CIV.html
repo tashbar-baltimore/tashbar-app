@@ -12,7 +12,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     add(D[id]); try { Object.defineProperty(D, id, { get: function () { return how; }, set: add, enumerable: true, configurable: true }); } catch (e) { D[id] = how; } }
 
   /* ---------- SS.CIV.L06.01 Who Holds the Power? (case: Avrumi's class and Shimmy's poster) ---------- */
-  L('SS.CIV.L06.01', { style: 'case', band: 'E45', pic: '🏛️', today: 'The Constitution and the three branches',
+  L('SS.CIV.L06.01', { style: 'case', band: 'E45', pic: '🏛️', today: 'I can name the three branches and tell what each one does',
     why: 'The Constitution splits power three ways, so no one rules alone.',
     hook: { kind: 'predict', pic: '📜',
       m: { type: 'photo', id: 'constitution-we-the-people', file: 'constitution-we-the-people.webp', w: 960, h: 185, alt: 'The top of the original United States Constitution, starting with the big words We the People', cap: 'The Constitution, 1787' },
@@ -25,7 +25,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { t: 'Mr. Halpern\'s class acts out the three *branches*.',
         act: { type: 'storymap', story: 'Dovid and his group vote on a new law. Yehuda makes sure everyone follows it. Ari decides what the law means.',
           slots: ['Legislative', 'Executive', 'Judicial'], cards: ['Dovid\'s group votes', 'Yehuda makes sure it is kept', 'Ari decides what it means'], extra: ['Shimmy wears a crown'],
-          say: 'Put each boy under the branch he plays.', how: ['Makes the law, carries it out, or explains it?', 'America has no king.'] } },
+          say: 'Put each boy under the branch he plays.', how: ['Ask: does he make the law, carry it out, or explain it?', 'America has no king.'] } },
       { t: 'Each branch can stop the others. That is *checks and balances*.',
         act: { type: 'combine', story: 'The President says no to a law. That no is a *veto*. Then Congress votes again.',
           a: 'The President vetoes the law.', b: 'Congress can still pass it with two of every three votes.', o: ['but', 'because', 'or'], j: 'but',
@@ -36,7 +36,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         t: 'The President makes the laws. Congress votes on them. The Supreme Court signs them.',
         fix: [{ at: 'makes', to: 'carries out', o: ['explains', 'judges'], why: 'Congress makes laws. The President carries them out.' },
           { at: 'signs', to: 'explains', o: ['writes', 'vetoes'], why: 'The Court decides what laws mean.' }],
-        say: 'Fix the two job-word mistakes on Shimmy\'s poster.', how: ['The names are right. Check each job word.', 'One line is already right.'],
+        say: 'Fix the two wrong job words on Shimmy\'s poster.', how: ['The names are right. Check each job word.', 'One line is already right.'],
         why: { q: 'Why can\'t the President make a law alone?', o: ['Congress makes laws, so power is split', 'He is too busy', 'The Court makes all laws'], a: 'Congress makes laws, so power is split' } },
       { type: 'sequence', story: 'Follow one new law on its trip through all three branches.',
         steps: [{ pic: 'us-capitol', cap: 'Congress passes the law', why: 'A law starts in Congress. It makes the laws.' },
@@ -59,13 +59,13 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     'What is the Constitution? The plan for America\'s government, the Declaration of Independence, or the Bill of Rights?': 'Think of what leaders wrote in 1787.\nLike this: a blueprint is the plan for a house.\nWhich one is the plan for a government?' } });
 
   /* ---------- SS.CIV.L06.02 A Letter to Newport (story: Zeidy Benaim shows Yehuda an old letter) ---------- */
-  L('SS.CIV.L06.02', { style: 'story', band: 'E45', pic: '🗽', today: 'The Bill of Rights and freedom of religion',
+  L('SS.CIV.L06.02', { style: 'story', band: 'E45', pic: '🗽', today: 'I can tell how the Bill of Rights protects freedom of religion',
     why: 'It is why we can daven, learn and keep Shabbos freely here.',
     hook: { kind: 'mystery', pic: '✉️',
       m: { type: 'photo', id: 'touro-synagogue-newport', file: 'touro-synagogue-newport.jpg', w: 932, h: 676, alt: 'The Touro Synagogue in Newport, Rhode Island, opened in 1763', cap: 'The Touro Synagogue, Newport' },
       t: 'This shul in Newport opened in 1763. Jews still daven there.',
       q: 'Why does this shul read a President\'s letter every year?',
-      pay: 'Washington promised its Jews: "to *bigotry* no sanction."' },
+      pay: 'Washington promised its Jews: "to *bigotry* no sanction." America will not back hatred.' },
     learn: [
       { t: 'People feared losing their freedoms. In *1791*, ten *amendments* were added.',
         m: { type: 'tiles', w: ['Amendment: a change to the Constitution', 'Bill of Rights: the first ten amendments'], hi: [1] } },
@@ -79,7 +79,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           r: 'Jews were glad to live in America because the law guarded their religion.',
           say: 'Join the two sentences with the word that fits.', how: ['Does one part give the reason?', 'Read your new sentence aloud.'] } }],
     play: [
-      { type: 'label', pic: 'letter', story: 'Newport\'s Jews wrote Washington. He answered with their own words. Bigotry means hating people for being different.',
+      { type: 'label', pic: 'letter', story: 'Newport\'s Jews wrote to Washington. He answered with their own words. Bigotry means hating people for being different.',
         words: { date: 'Aug. 1790', greeting: 'To Newport,', body: 'To bigotry no sanction.', name: 'Washington' },
         spots: [{ at: 'greeting', name: 'Who got the letter', tell: 'The Jews of Newport wrote to him first.' },
           { at: 'body', name: 'His promise', tell: 'America will not back hatred.' },
@@ -88,11 +88,11 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         extra: ['Why they came to Newport'],
         say: 'Label the parts of Washington\'s letter.', how: ['Read the letter top to bottom.', 'Who wrote it? Find the name at the end.'],
         why: { q: 'Why did this promise matter so much to Jews?', o: ['In many lands, Jews were chased away', 'Jews wanted a new flag', 'Newport was the capital'], a: 'In many lands, Jews were chased away' } },
-      { type: 'sort', mis: true, story: 'The First Amendment guards four freedoms: religion, speech, the press, gathering. Some cases below break it.',
+      { type: 'sort', mis: true, story: 'The First Amendment guards four freedoms: religion, speech, the press and peaceful gathering. Some of these cases break it.',
         bins: ['Allowed', 'Breaks the First Amendment'],
         cards: [['Tatty writes a letter to the newspaper', 0], ['A town says no shul may ever be built', 1], ['Boys daven together in a park', 0],
           ['The government picks one religion for all', 1], ['A newspaper says the mayor was wrong', 0], ['Police stop a quiet, peaceful meeting', 1]],
-        say: 'Sort each case. Find the government\'s mistakes.', how: ['Ask: does the government take a freedom away?', 'Name the freedom in each case.'],
+        say: 'Sort each case: allowed, or breaks the First Amendment.', how: ['Ask: does the government take a freedom away?', 'Name the freedom in each case.'],
         why: { q: 'Why may a town not stop a new shul?', o: ['Freedom of religion protects it', 'The shul is very old', 'Towns have no rules at all'], a: 'Freedom of religion protects it' } },
       { type: 'write', story: 'Little Moishy asks Zeidy: "Why is that old letter so special?"', q: 'Write Zeidy\'s answer for Moishy.', what: 'answer',
         keys: [{ w: ['hatred', 'hate', 'hating', 'bigotry', 'hurt', 'persecution', 'chased'], tip: 'Tell what America will not back.', neg: false },
@@ -104,13 +104,13 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         start: 'Colonies under a king', end: 'Our freedoms today', cards: ['1776', '1787', '1790', '1791'],
         events: [['America says it is free', 0, 'It came first, before any plan.'], ['Leaders write the Constitution', 1, 'The plan came before its changes.'],
           ['Washington writes to Newport', 2, 'Check the date on his letter.'], ['The Bill of Rights is added', 3, 'The Bill of Rights is the ten amendments.']],
-        say: 'Put each event on its year.', how: ['Put the events in the story\'s order.', 'Smaller years came first.'],
+        say: 'Put each event on its year.', how: ['Put the events in the story\'s order.', 'Earlier years have smaller numbers.'],
         why: { q: 'Why could the Bill of Rights not come before 1787?', o: ['You cannot change a plan before it exists', 'Washington was not born yet', 'Newport had no shul yet'], a: 'You cannot change a plan before it exists' } }],
     done: '*1791*: the Bill of Rights. Freedom of religion lets us live as Jews.' });
 
   KEEP('SS.CIV.L06.02', { q: {
     'In what year was the Bill of Rights added? 1791, 1776, or 1492?': 'Picture your timeline.\nFind the Bill of Rights card.\nTap its year.',
-    'Which freedom does the First Amendment protect? Religion, owning a ship, or a free house?': 'Remember the four freedoms you tapped.\nWhich one is here?\nTap it.',
+    'Which freedom does the First Amendment protect? Religion, owning a ship, or a free house?': 'Remember the four freedoms you tapped.\nWhich of them is in this list?\nTap that freedom.',
     'Who wrote \'to bigotry no sanction, to persecution no assistance\'? George Washington, Thomas Jefferson, or Haym Salomon?': 'Picture the letter to Newport.\nRead the name at the bottom.\nTap that man.' } });
 
 })(window.ONE_BITE, window.TL_DO);
