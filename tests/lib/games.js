@@ -74,6 +74,10 @@ function server() {
   const k1 = res('gcMine', B.token, 'TESTGC02', 'sky'); if (!k1 || k1.ok !== false || k1.why !== 'k1') f('a Grade 1 boy must be refused (got ' + JSON.stringify(k1).slice(0, 120) + ')');
   const m0 = res('gcMine', A.token, SID, 'sky');
   if (!m0 || !m0.ok || m0.cur !== 'A1' || m0.placed || m0.levels.length !== 20 || m0.target !== 3000) f('a new Grade 4 boy: cur A1, not placed, 20 bridges, 3 s target (got ' + JSON.stringify(m0 && { cur: m0.cur, placed: m0.placed, n: m0.levels && m0.levels.length, t: m0.target, e: m0.error }) + ')');
+  /* 2b. the staff preview (Curriculum Preview, Games): every level open, staff only, nothing saved */
+  const pv = res('gcPreview', 'gc-staff', 'sky', 7), pk = res('gcPreview', A.token, 'sky', 5);
+  if (!pv || !pv.ok || !pv.preview || !pv.placed || pv.levels.some(l => l.state !== 'open') || pv.cents || (pv.today && pv.today.cents) || pv.target !== ev('gcTarget_(GC_GAMES.sky, 7)')) f('the staff preview opens every level for the grade asked (got ' + JSON.stringify(pv && { ok: pv.ok, e: pv.error, s: (pv.levels || []).map(l => l.state).slice(0, 3), t: pv.target }) + ')');
+  if (!pk || !pk.error) f('the staff preview is for staff only: a boy is refused');
   const other = res('gcMine', A.token, 'TESTGC02', 'sky'); if (!other || !other.error) f('a boy may not read another boy\'s game');
 
   /* the made-up clock: each round starts with a server round id, then 10 minutes pass before it is saved */
@@ -197,6 +201,8 @@ async function page(pg) {
       const chain = (okf, nof) => new Proxy({}, { get(_, k) { if (k === 'withSuccessHandler') return f => chain(f, nof); if (k === 'withFailureHandler') return f => chain(okf, f); if (k === 'withUserObject') return () => chain(okf, nof);
         return (...a) => setTimeout(() => {
           if (k === 'gcMine') return okf && okf(JSON.parse(JSON.stringify(V)));
+          if (k === 'gcPreview') { out.pv = a; const P = JSON.parse(JSON.stringify(V0)); P.levels.forEach(l => { l.state = 'open'; }); P.placed = true; P.preview = true; P.cur = P.levels[0].id; P.today = { cents: 0, cap: 2500, rounds: 0, ms: 0 }; return okf && okf(P); }
+          if (k === 'gcStart') out.starts = (out.starts || 0) + 1;
           if (k === 'gcStart') return okf && okf({ ok: true, id: 'rtest' + Math.random().toString(36).slice(2, 10) });
           if (k === 'gcSave') { const R = a[3]; out.saves.push(R);
             if (R.mode === 'place') { setState('A1', 'placed'); V.cur = 'A2'; V.placed = true; return okf && okf({ ok: true, paid: [], cents: 0, placedNow: ['A1'], cur: 'A2', levels: V.levels, today: V.today, boss: {}, masteredSkills: [] }); }
@@ -305,6 +311,30 @@ async function page(pg) {
             else { if (golds() !== 1) bad('kingdom door: the map keeps exactly one gold button (got ' + golds() + ')'); tap('[data-tlg="kingdom"]'); if (opened.length !== 1 || opened[0].from !== 'sky') bad('kingdom door: My Kingdom opens the Kingdom from this game (got ' + JSON.stringify(opened) + ')'); }
             TLGAME.close(); await sleep(100);
           } finally { window.TLKINGDOM = KD; }
+        }
+        /* 3e. the staff preview (Curriculum Preview, Games, 2026-12-02 "unlock all the features ... so that I can go in there, I can play"):
+           every level and chapter test open, a round plays to the end, and nothing is sent to gcStart or gcSave */
+        if (innerWidth > 1000) {
+          const n0 = out.saves.length, s0n = out.starts || 0;
+          try {
+            TLGAME.open('sky', { from: 'preview', preview: 'staff-tok', grade: 6 });
+            if (!(await waitFor(() => Q('#tlg .tlg-prev')))) bad('preview: the map must say it is a staff preview (screen ' + (TLGAME.state() && TLGAME.state().screen) + ': ' + ((Q('#tlg') || {}).textContent || 'no game').slice(0, 120) + ')');
+            else {
+              const nl = V0.levels.length, plays = document.querySelectorAll('#tlg [data-tlg="old"]').length, tests = document.querySelectorAll('#tlg [data-tlg="boss"]').length;
+              if (plays !== nl || tests !== (V0.chapters || []).length) bad('preview: every bridge and every chapter test must be open (got ' + plays + ' of ' + nl + ' bridges, ' + tests + ' tests)');
+              if (golds() !== 1) bad('preview: the map keeps exactly one gold button (got ' + golds() + ')');
+              if (!out.pv || out.pv[0] !== 'staff-tok' || out.pv[2] !== 6) bad('preview: the game is read with the staff token and the grade asked (got ' + JSON.stringify(out.pv) + ')');
+              const last = V0.levels[V0.levels.length - 1].id; tap('[data-tlg="old"][data-lv="' + last + '"]');
+              if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'play'))) bad('preview: a bridge of the last chapter must play');
+              else {
+                let g5 = 0; while (TLGAME.state() && TLGAME.state().round && g5++ < 60) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R5 = TLGAME.state().round; if (!R5) break; typeAns(R5.item.a); await sleep(330); }
+                if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000))) bad('preview: the round must reach its end card');
+                else if (!/Staff preview: nothing was saved/.test(Q('#tlg').textContent)) bad('preview: the end card must say nothing was saved');
+              }
+              if (out.saves.length !== n0 || (out.starts || 0) !== s0n) bad('preview: nothing may be sent to gcStart or gcSave (got ' + ((out.starts || 0) - s0n) + ' starts, ' + (out.saves.length - n0) + ' saves)');
+            }
+            TLGAME.close(); await sleep(100);
+          } catch (e) { bad('preview: ' + e.message); }
         }
         /* 4. the door at the end of a math lesson, and none for a K-1 boy */
         const app = Q('#app'); const foot = document.createElement('footer'); foot.className = 'ob-foot'; app.appendChild(foot);

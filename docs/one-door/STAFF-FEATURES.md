@@ -281,6 +281,7 @@ Read from `origin/main` (2026-12-01) and the open PR #1132 branch `claude/exciti
 | 235 | Today hub: my Teacher Time slot, classes today | StaffHome `hubHTML` | ycMine, sgMapReport | All staff | Teachers › Plan › Class schedule; My profile | page:ycsched, page:me (built) |
 | 236 | Portal door on the classic screen ("Tashbar Learning" tile) | StaffHome A.hub | (none) | All staff | (is the portal) | built |
 | 237 | Curriculum pages (Kodesh ladder, GS ladders, Skills, Games, Review, find a skill) | StaffHub.html (in portal) | hubCatalog, hubData, hubSaveCatalog | All staff | Limudei Kodesh / General Studies / Skills / Games / Review menus | page (built) |
+| 238 | Games: play any practice game as a made-up boy, every level and chapter test open, nothing saved, no money (2026-12-02) | StaffHub `GAMES` → TL_CP.game → TLGAME.open(id, {preview}) | gcPreview | All staff | Curriculum › Games (the Tashbar Hub) | built |
 
 **Counts.** 237 features. Today (main): 25 built into the portal, 200 open a classic tool (k:… or depend on the classic screen), 12 missing. After PR #1132: 65 built in, 139 open a classic tool, 33 missing.
 
