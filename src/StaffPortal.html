@@ -5,7 +5,8 @@
    Top bar: Limudei Kodesh, General Studies, Skills, Games (the curriculum pages, StaffHub.html inside the Curriculum Preview,
    so lessons play for real), Students, Teachers, Parents, Administration (every tool in the app, each in ONE place), Review.
    New here: the Calendar and lesson planner (Calendar.js) and, for the Head of School, every reply staff sent to a boy (Classroom.js).
-   "Classic staff screen" (footer) shows the old screen; its "Tashbar Learning" tile comes back here.
+   No "Classic staff screen" button any more (ONE DOOR, docs/ONE-DOOR.md); a tool that still opens the classic screen shows the
+   "Tashbar Learning" tile to come back here, until it is rebuilt in the portal.
    Classes start with p- and #tp resets inherited styles, because the staff page styles many common class names. */
 #tp{--ink:#14213d;--mut:#5a6478;--line:#e3e7f0;--soft:#f4f6fb;--navy:#14213d;--gold:#f2b84b;--pri:#2448c9;
  position:fixed;inset:0;z-index:2147483000;display:none;flex-direction:column;background:#fff;color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
@@ -174,7 +175,7 @@
 #tpBack{position:fixed;left:16px;top:12px;z-index:2147483647;display:none;background:#14213d;color:#fff;border:0;border-radius:999px;padding:10px 16px;font:700 14px Figtree,system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
 #tpToast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483647;background:#14213d;color:#fff;padding:10px 16px;border-radius:12px;font:700 14px Figtree,system-ui,sans-serif;display:none;max-width:calc(100vw - 32px)}
 @media(max-width:900px){#tp .p-cards2{grid-template-columns:1fr}#tp .p-steps{grid-template-columns:1fr}#tp .p-map{grid-template-columns:repeat(2,minmax(0,1fr))}#tp .p-days{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){#tp .p-w{padding:0 16px}#tp .p-bar{flex-wrap:wrap;height:auto;padding:10px 0 8px}#tp .p-right{flex:1 1 100%}#tp .p-map{grid-template-columns:1fr}#tp .p-boxes{grid-template-columns:repeat(2,minmax(0,1fr))}#tp .p-hero h1{font-size:30px}#tp .p-days{grid-template-columns:1fr}#tp .p-row2{grid-template-columns:1fr 1fr}#tp .p-dl{grid-template-columns:1fr}}
+@media(max-width:600px){#tp .p-w{padding-left:16px;padding-right:16px}#tp .p-bar{flex-wrap:wrap;height:auto;padding:10px 0 8px}#tp .p-right{flex:1 1 100%}#tp .p-map{grid-template-columns:1fr}#tp .p-boxes{grid-template-columns:repeat(2,minmax(0,1fr))}#tp .p-hero h1{font-size:30px}#tp .p-days{grid-template-columns:1fr}#tp .p-row2{grid-template-columns:1fr 1fr}#tp .p-dl{grid-template-columns:1fr}}
 </style>
 <div id="tp" role="dialog" aria-label="Tashbar Learning">
  <header class="p-hd"><div class="p-w p-bar"><button class="p-logo" data-go="home" aria-label="Start"><i>T</i><span>Tashbar Learning<small id="tpWho">Staff</small></span></button>
@@ -229,9 +230,9 @@
  ['teachers','Give work','Work for a day','A day’s work for your class.','All staff','k:yc>[data-yc=assign]'],
  ['teachers','Give work','Independent Study','Each boy’s levels and his afternoon list, in one place.','All staff','page:study'],
  ['teachers','Give work','This week','Parsha, teach it together, the week’s summary.','All staff','k:wk'],
- ['teachers','Check work','Writing inbox','Read, score, send back, publish.','All staff','k:cw'],
+ ['teachers','Check work','Writing inbox','Read, score, send back, publish.','All staff','page:writing'],
  ['teachers','Check work','Workbook pages','Block Builders pages and pen work.','All staff','k:bb'],
- ['teachers','Check work','Bechina','Who is ready; one boy at a time.','All staff','k:ready'],
+ ['teachers','Check work','Bechina','Who is ready; one boy at a time.','All staff','page:bechina'],
  ['teachers','Track progress','Progress','Every boy, every subject: today, General Studies, Limudei Kodesh.','All staff','page:progress'],
  ['teachers','Track progress','Report cards','Any boy, any period: attendance, levels, scores, how he works. Print it.','All staff','page:reportcards'],
  ['teachers','Track progress','Steps climbed','This week or month: who is moving, who is not, where boys get stuck.','All staff','page:reports'],
@@ -323,7 +324,7 @@
    :(TD.at?'<p class="p-lead">✅ Nothing needs you right now.</p>':'<p class="p-lead">Loading…</p>');
   return '<div class="p-ph"><div class="p-w"><div class="p-path">'+esc(when)+'</div><h1>'+(first?'Today, '+esc(first):'Today')+'</h1></div></div>'
    +'<div class="p-w p-band">'+start+'<h2>Needs you</h2><div class="p-needs">'+list+'</div></div>'+foot(); }
- function foot(){ return '<footer class="p-ft"><div class="p-w">Tashbar Learning · staff <button data-classic="1">Classic staff screen</button></div></footer>'; }
+ function foot(){ return ''; }   /* ONE DOOR (docs/ONE-DOOR.md): no "Classic staff screen" button; every feature of it has a home in the portal */
  function head(path,title,lead){ return '<div class="p-ph"><div class="p-w"><div class="p-path">'+esc(path)+'</div><h1>'+esc(title)+'</h1>'+(lead?'<p class="p-lead" style="margin:0">'+esc(lead)+'</p>':'')+'</div></div>'; }
  function toolPage(i){ var t=TOOLS[i]; return head(SECT[t[0]][0]+' › '+t[1],t[2],t[3])+'<div class="p-w p-band"><dl class="p-dl"><dt>Who</dt><dd>'+esc(t[4])+'</dd></dl>'+(t[0]==='students'?'<p class="p-lead" style="margin-top:16px">This is what a boy sees on his own screen. To see it yourself, open any lesson in the curriculum and tap “Try it as a boy”.</p>':'<p class="p-lead" style="margin-top:16px">This is on the parent’s own page, which parents reach with their own code.</p>')+'</div>'+foot(); }
  function render(){ var v=P.view, h='';
@@ -596,7 +597,7 @@
  document.addEventListener('click',function(e){ var tp=$('tp'); if(!tp||tp.style.display==='none'||!tp.contains(e.target)) return;
   if(e.target.id==='tpDr'){ closeEd(); return; }
   var pb=e.target.closest('[data-pp]'); if(pb&&PAGES[P.view]&&PAGES[P.view].click){ e.preventDefault(); PAGES[P.view].click(pb.dataset,pb,e); return; }
-  var b=e.target.closest('[data-nq],[data-tdseen],[data-pb],[data-atake],[data-agrp],[data-atick],[data-aclr],[data-awrm],[data-awadd],[data-adue],[data-ago],[data-anew],[data-aundo],[data-nk],[data-boy],[data-bcode],[data-bsave],[data-bnote],[data-bday],[data-bfix],[data-brm],[data-brm2],[data-brm0],[data-bpin],[data-addgo],[data-addmore],[data-unplay],[data-m],[data-go],[data-cur],[data-tool],[data-classic],[data-out],[data-wk],[data-new],[data-blk],[data-x],[data-save],[data-del],[data-start],[data-addl],[data-rml],[data-csel],[data-cnew],[data-cedit],[data-cwrm],[data-cwadd],[data-cmin],[data-cstart],[data-ctick],[data-csave],[data-cback],[data-cdel],[data-more],[data-end]');
+  var b=e.target.closest('[data-nq],[data-tdseen],[data-pb],[data-atake],[data-agrp],[data-atick],[data-aclr],[data-awrm],[data-awadd],[data-adue],[data-ago],[data-anew],[data-aundo],[data-nk],[data-boy],[data-bcode],[data-bsave],[data-bnote],[data-bday],[data-bfix],[data-brm],[data-brm2],[data-brm0],[data-bpin],[data-addgo],[data-addmore],[data-unplay],[data-m],[data-go],[data-cur],[data-tool],[data-out],[data-wk],[data-new],[data-blk],[data-x],[data-save],[data-del],[data-start],[data-addl],[data-rml],[data-csel],[data-cnew],[data-cedit],[data-cwrm],[data-cwadd],[data-cmin],[data-cstart],[data-ctick],[data-csave],[data-cback],[data-cdel],[data-more],[data-end]');
   if(!b){ if(P.menu&&!e.target.closest('#tpMM')){ P.menu=null; nav(); } return; }
   e.preventDefault(); var d=b.dataset;
   if(d.unplay){ closePlay(); return; }
@@ -640,7 +641,6 @@
   if(d.go!=null){ go(d.go||'home'); return; }
   if(d.cur){ var sec=/^ks-/.test(d.cur)?'ks':/^gs-/.test(d.cur)?'gs':/^ls-/.test(d.cur)?'ls':/^game/.test(d.cur)?'games':''; openCur(d.cur,sec); return; }
   if(d.tool){ P.menu=null; openTool(Number(d.tool)); return; }
-  if(d.classic){ away(); $('tpBack').style.display='none'; try{ sessionStorage.setItem('tl-portal','classic'); }catch(x){} toast('The classic staff screen. Tap the “Tashbar Learning” tile to come back.'); return; }
   if(d.out){ var o=document.querySelector('#app [data-act=out]'); hide(); if(o) o.click(); return; }
   if(d.wk!=null){ P.wk=d.wk==='0'?0:P.wk+Number(d.wk); render(); return; }
   if(d.new){ editor({date:d.new,start:'13:20',end:'13:55',weekly:false,lessons:[],how:'whole'}); return; }
@@ -685,7 +685,7 @@
  window.TL_PORTAL={ add:function(k,d){ PAGES[k]=d; }, boy:function(x){ BOYX.push(x); }, kit:{ shBox:shBox, shDraw:shDraw, card:card, KINDS:KINDS, pickCat:pickCat, toolIx:toolIx, P:P, $:$, esc:esc, call:call, tok:tok, me:me, toast:toast, head:head, foot:foot, render:render, go:go, openBoy:openBoy, ymd:ymd }, play:play, closePlay:closePlay, warm:warm, unwarm:function(){}, show:function(){ try{ sessionStorage.removeItem('tl-portal'); }catch(e){} $('tpBack').style.display='none'; showPortal(); }, hide:hide };
  setInterval(function(){ var d=me(), on=false; try{ on=!!(typeof S!=='undefined'&&S.token); }catch(e){}   /* signed in (StaffScreen sets S.token at once): show at once, no flash of the classic screen */
   if(on&&P.shown&&P.view==='home'&&P.named!==(d.staffName||'')){ P.named=d.staffName||''; $('tpWho').textContent='Staff · '+P.named; render(); }
-  if(on&&!P.shown&&$('tpBack').style.display!=='block'){ var classic=false; try{ classic=sessionStorage.getItem('tl-portal')==='classic'; }catch(e){} if(!classic){ $('tpWho').textContent='Staff · '+(d.staffName||''); showPortal(); } }
+  if(on&&!P.shown&&$('tpBack').style.display!=='block'){ var classic=false; try{ sessionStorage.removeItem('tl-portal'); }catch(e){} if(!classic){ $('tpWho').textContent='Staff · '+(d.staffName||''); showPortal(); } }
   if(!on&&P.shown) hide(); },700);
 })();
 </script>

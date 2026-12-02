@@ -31,6 +31,10 @@ function mast(id){ const s=st(), x=s&&s.skills&&s.skills[id]; return !!(x&&x.m)|
 function known(id){ const m=M(); return !!(m&&m.lc&&m.lc.known&&m.lc.known.indexOf(id)>=0)&&!mast(id); }
 function done(id){ return mast(id)||known(id); }
 function lcOf(w){ return w&&!w.isK&&w.now&&typeof window.tlLevelCheckFor==='function'?window.tlLevelCheckFor(w.now):null; }
+/* HoS 2026-12-01 ("take out all pathfinder tests and pre lesson checks for now"): the level check no longer comes first (PathfinderCard.html
+   PF_LC_BEFORE, default 'off'). Start opens his lesson; the "Level check" stop and a quiet "Level check" button open it BY CHOICE. */
+const lcFirst=()=>window.PF_LC_BEFORE!=='off';
+function lcByChoice(id){ stopSay(); return typeof window.tlLevelCheckByChoice==='function'?window.tlLevelCheckByChoice(id,K.openLesson):K.openLesson(id); }
 function nm(id){ const m=M(), n=m&&m.names&&m.names[id]; if(n) return n; try{ if(typeof BANK_ALL!=='undefined'&&BANK_ALL[id]&&BANK_ALL[id].name) return [BANK_ALL[id].name,'']; }catch(e){} return [String(id),'']; }
 const realLevel=n=>!!(n[1]&&/ Level \d+$/.test(n[1]));
 function day(at){ const d=new Date(Number(at)||0); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
@@ -273,12 +277,13 @@ function curWorld(ws){ const p=pick(ws); return ws.find(w=>w.k===W.world)||p; }
    subject's next level has a quiet Start and no "Today's pick", so two screens never offer two different-looking "do this" lessons. */
 function goalHTML(w,isPick){ const lc=lcOf(w), n=w.now?nm(w.now):null;
  const say=t=>`<span class="shw-say">${L().tool('🔊','Read it to me','data-shw="say" data-text="'+E(t)+'"')}</span>`;
- if(lc){ const t=`Level check first. ${w.name} Level ${lc.L}. About ${lc.min} minutes. Questions you get right are skills you skip, and taking it unlocks full pay at this level. Tap Start!`;
+ if(lc&&lcFirst()){ const t=`Level check first. ${w.name} Level ${lc.L}. About ${lc.min} minutes. Questions you get right are skills you skip, and taking it unlocks full pay at this level. Tap Start!`;
   return `<section class="shk-card shw-card shw-goal shw-lcg"><div class="shw-k">${pill('subj','Level check · '+w.name+' Level '+lc.L)}</div><h2>🎫 Level Check</h2><div class="shw-learn">⏭ <b>Skip what you know</b> · <b>unlock full pay</b> at Level ${E(lc.L)}</div><p class="m">About ${E(lc.min)} minutes · then: ${E(n[0])}</p><div class="shw-act">${L().quiet('Start','data-shw="play" data-id="'+E(w.now)+'"')}${say(t)}</div></section>`; }
  if(!w.now) return `<section class="shk-card shw-card shw-goal"><div class="shw-k">${pill('prog','Cleared')}</div><h2>🏆 ${E(w.name)} unit cleared!</h2><p>Your rebbe or teacher opens your next unit. Pick another subject in My subjects.</p></section>`;
  const left=toBoss(w), meta=left===0?pill('now','Boss level')+pill('subj','Beat it to finish '+w.unitName):pill('subj',w.name+' · Level '+w.level)+pill('prog',left+' level'+(left===1?'':'s')+' to the boss');
  const t=`Your next level: ${n[0]}.${n[1]?(realLevel(n)?' A real '+n[1]+' skill.':' You will learn: '+n[1]+'.'):''} Tap Start!`;
- return `<section class="shk-card shw-card shw-goal"><div class="shw-k">${pill('now','Your next level')}</div><h2>${E(n[0])}</h2>${learnLine(n)}<div class="shw-k">${meta}</div><div class="shw-act">${L().quiet('Start','data-shw="play" data-id="'+E(w.now)+'"')}${say(t)}</div></section>`; }
+ const lcB=lc?L().quiet('🎫 Level check','data-shw="lc" data-id="'+E(w.now)+'"'):'', lcP=lc?`<p class="m">🎫 Level check if you want: skip what you know. About ${E(lc.min)} minutes.</p>`:'';
+ return `<section class="shk-card shw-card shw-goal"><div class="shw-k">${pill('now','Your next level')}</div><h2>${E(n[0])}</h2>${learnLine(n)}<div class="shw-k">${meta}</div>${lcP}<div class="shw-act">${L().quiet('Start','data-shw="play" data-id="'+E(w.now)+'"')}${lcB}${say(t)}</div></section>`; }
 function trailHTML(w){
  const all=w.ids, ni=w.now?all.indexOf(w.now):all.length-1, from=ni>12?ni-12:0, ids=all.slice(from), N=ids.length, gap=124, top=70, H=top+(N-1)*gap+110+(from?40:0), lc=lcOf(w);
  const X=[50,76,50,24], pos=i=>{ const j=N-1-i; return [X[j%4],top+i*gap]; };   /* the boss at the top, his first stop at the bottom: he climbs up */
@@ -309,7 +314,7 @@ function lockMsg(b,id){ const tr=b.closest('.shw-trail'); if(!tr) return; tr.que
  el.innerHTML=pill('lock','Locked · '+(w&&w.now&&b.classList.contains('s-lock')?'clear '+nm(w.now)[0]+' first':n[0])); tr.appendChild(el); clearTimeout(W.msgT); W.msgT=setTimeout(()=>{ el.remove(); },2600); }
 /* MY SUBJECTS (change subject + more to learn; no level check, HoS 2026-12-01): an inner page with the round Back */
 function subjectsHTML(){ const ws=worlds(), cur=W.world, S=subjectsList();
- const tiles=ws.map(w=>{ const lc=lcOf(w); return `<button type="button" class="tlk tlk-tile shw-tile${w.k===cur?' on':''}" data-shw="world" data-k="${E(w.k)}"><span class="ic">${badge(w.k)||E(w.icon)}</span><b>${E(w.name)}</b><small>${w.cleared?'All cleared':lc?'Level check first':'Level '+E(w.level)+(w.k===cur?' · on your map now':'')}</small>${w.cleared?pill('prog','Cleared'):pill('subj','Level '+w.level)}</button>`; }).join('');
+ const tiles=ws.map(w=>{ const lc=lcOf(w); return `<button type="button" class="tlk tlk-tile shw-tile${w.k===cur?' on':''}" data-shw="world" data-k="${E(w.k)}"><span class="ic">${badge(w.k)||E(w.icon)}</span><b>${E(w.name)}</b><small>${w.cleared?'All cleared':lc&&lcFirst()?'Level check first':'Level '+E(w.level)+(w.k===cur?' · on your map now':'')}</small>${w.cleared?pill('prog','Cleared'):pill('subj','Level '+w.level)}</button>`; }).join('');
  const more=S.filter(x=>x.kind==='panel').map(x=>`<button type="button" class="tlk tlk-tile shw-tile" data-shw="panel" data-k="${E(x.k)}"><span class="ic" aria-hidden="true">${E(x.icon)}</span><b>${E(x.name)}</b><small>${E(x.sub)}</small>${x.items.some(i=>i.state==='go')?pill('now','Open'):pill('lock','Not open yet')}</button>`).join('');
  return `<div class="shw-wrap">${ws.length?`<section class="shk-card shw-card"><h3>On my map</h3><div class="shw-tiles">${tiles}</div></section>`:''}${more?`<section class="shk-card shw-card"><h3>More to learn</h3><div class="shw-tiles">${more}</div></section>`:''}</div>`; }
 function openSubjects(){ css(); K.page({id:'shw-subjects',world:'k',scene:'ycw-k-trail',title:'My subjects',icon:'ycw-ic-trail',back:true,body:subjectsHTML(),onBack:()=>K.close('shw-subjects','back'),onClose:how=>{ if(how==='home') K.closeAll(); }}); }
@@ -379,7 +384,7 @@ if(typeof window.GM_PLAY!=='function') window.GM_PLAY=function(id){
  let c=''; try{ c=typeof WORLD!=='undefined'?(WORLD[pre]?pre:WORLD[alt]?alt:''):''; }catch(e){}
  const have=(typeof BANK_ALL!=='undefined'&&BANK_ALL[id])||(typeof GEN!=='undefined'&&GEN[id]);
  if(c&&have&&typeof startMission==='function') return startMission(c,id,'skill');
- try{ if(window.GM&&typeof GM.sync==='function'){ GM.tab='lib'; GM.sig=''; GM.sync(); } }catch(e){} };
+ try{ if(typeof toast==='function') toast('That lesson is not ready yet.'); }catch(e){} };   /* one door: never the old All my lessons page */
 
 /* ========== THE TWO PLACES ========== */
 K.place({id:'work',name:'My work',world:'k',icon:'ycw-ic-work',scene:'ycw-k-study',order:1,
@@ -400,7 +405,9 @@ document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.tar
  const a=b.getAttribute('data-shw'), id=b.getAttribute('data-id'); e.preventDefault();
  try{ if(typeof SND!=='undefined'&&SND.tap&&a!=='play') SND.tap(); }catch(x){}
  if(a==='play'){ stopSay(); return K.openLesson(id); }
- if(a==='node'){ const w=curWorld(worlds()); if(done(id)||(w&&id===w.now)){ stopSay(); return K.openLesson(id); } return lockMsg(b,id); }
+ if(a==='lc') return lcByChoice(id);
+ if(a==='node'){ const w=curWorld(worlds()); if(w&&id===w.now&&!lcFirst()&&lcOf(w)) return lcByChoice(id);   /* the "Level check" stop: his check, by choice */
+  if(done(id)||(w&&id===w.now)){ stopSay(); return K.openLesson(id); } return lockMsg(b,id); }
  if(a==='say') return say(b.getAttribute('data-text')||'');
  if(a==='subjects') return openSubjects();
  if(a==='world'){ W.world=b.getAttribute('data-k'); K.close('shw-subjects','back'); if(K.open.indexOf('map')>=0){ K.body('map',mapHTML()); scrollToNow(); } else K.go('map'); return; }
