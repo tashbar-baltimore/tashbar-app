@@ -76,7 +76,7 @@ function sgPage_() {
   try { add += HtmlService.createHtmlOutputFromFile('PortalProgress').getContent(); } catch (e) {}   /* HoS 2026-12-01: Progress (Today, General Studies, Limudei Kodesh) in the portal, one page */   /* HoS 2026-12-01: TASHBAR LEARNING, the new staff portal (front door over the classic screen; every box opens the real tool) */   /* HoS 2026-11-19: the new staff home (5 areas: Students, Today, Curriculum, Reports, School). LAST: it organizes all the others */   /* Library & One-Tap Command Center (Library.js); floating button, own overlay, LAST */
   try { add += HtmlService.createHtmlOutputFromFile('PortalMessages').getContent(); } catch (e) {}
   try { add += HtmlService.createHtmlOutputFromFile('PortalWriting').getContent(); } catch (e) {}   /* Writing inbox */
-  try { add += HtmlService.createHtmlOutputFromFile('PortalBechina').getContent(); } catch (e) {}   /* Bechina: who is ready, He passed, Undo */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalBechina').getContent(); } catch (e) {}   /* Bechina: who is ready, Passed with Undo, the sheet, Bechina day */
   try { add += HtmlService.createHtmlOutputFromFile('PortalBoy').getContent(); } catch (e) {}
   try { add += HtmlService.createHtmlOutputFromFile('PortalReports').getContent(); } catch (e) {}
   try { add += HtmlService.createHtmlOutputFromFile('PortalClasses').getContent(); } catch (e) {}
@@ -84,6 +84,16 @@ function sgPage_() {
   try { add += HtmlService.createHtmlOutputFromFile('PortalCanteen').getContent(); } catch (e) {}
   try { add += HtmlService.createHtmlOutputFromFile('PortalReportCard').getContent(); } catch (e) {}   /* Teachers › Track progress › Report cards (src/ReportCard.js) */   /* canteen hours and the Canteen Crew */   /* one door: My profile (the top bar button) */   /* one door: Administration › Grades and classes › Classes */   /* one door: Teachers › Track progress › Steps climbed (the classic Reports area) */   /* one door (docs/ONE-DOOR.md): the rest of a boy's page (his map, picks, work, parent report, parents) */   /* Messages: one inbox, answer a boy once */
   try { add += HtmlService.createHtmlOutputFromFile('PortalStudy').getContent(); } catch (e) {}   /* Teachers › Give work › Independent Study: the board (docs/staff/INDEPENDENT-STUDY-PLAN.md part 2) */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalYC').getContent(); } catch (e) {}   /* one door: Your Classes split into its own pages (Class schedule, Work for a day, right now, Worksheets, Who gets what, when, Teacher Time for the school) */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalWalk').getContent(); } catch (e) {}   /* one door: Walk-around and Same-step groups */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalLib').getContent(); } catch (e) {}   /* one door: Playlists */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalAdmin').getContent(); } catch (e) {}   /* one door: Music for everyone, Store orders, Staff accounts */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalTrack').getContent(); } catch (e) {}   /* one door: Forgot a skill, Where boys get stuck, Lesson problem reports, Stars and certificates, Monthly prizes */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalLevels').getContent(); } catch (e) {}   /* one door: Set levels (and who has no level) */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalGrades').getContent(); } catch (e) {}   /* one door: Grades and class lists */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalAccess').getContent(); } catch (e) {}   /* one door: Parents, Who sees which boys, Move boys between schools */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalFamily').getContent(); } catch (e) {}   /* one door: Friday family message, Family contacts */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalWorkbook').getContent(); } catch (e) {}   /* one door: Workbook pages (needs BlockBuildersData and BlockBuildersUI, loaded above) */
   var i = page.lastIndexOf('</body>'); if (add) page = i < 0 ? page + add : page.slice(0, i) + add + page.slice(i);
   if (add.indexOf('id="sh-css"') >= 0) { var hd = page.indexOf('</head>');   /* HoS 2026-11-20: no flash of the old pills, banners and header while the boys load (StaffHome.html styles html.sh-boot) */
     if (hd >= 0) page = page.slice(0, hd) + '<script>try{var t=JSON.parse(sessionStorage.getItem("tl-session")||"null");if(t&&t.role==="staff"&&t.token&&Date.now()-(t.at||0)<216e5)document.documentElement.classList.add("sh-boot");}catch(e){}</script>' + page.slice(hd); }
