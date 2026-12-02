@@ -46,14 +46,14 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { t: 'Now sort Yoni’s next questions with me. Find the *new word* first.',
         m: pic('wpara3-honeycomb-dipper', 660, 220, 'A wooden honey dipper on pieces of honeycomb with a drop of honey'),
         act: { type: 'sort', q: 'Yoni’s answer: “Bees seal each full cell with wax.”', bins: ['Sharper question', 'Already answered', 'Off the track'],
-          cards: [['Where does the wax come from?', 0], ['Why do bees seal the cells?', 0], ['What do bees seal the cells with?', 1], ['Do bees seal full cells?', 1], ['What color is a bee?', 2], ['Why do bees buzz?', 2]],
+          cards: [['How do bees make the wax?', 0], ['Why do bees seal the cells?', 0], ['What do bees seal the cells with?', 1], ['Do bees seal full cells?', 1], ['What color is a bee?', 2], ['Why do bees buzz?', 2]],
           say: 'Sort each question by its kind.',
           how: ['Did the answer already say it? It is *already answered*.', 'Does it leave the report question? It is *off the track*.', 'Is it new, and about the answer? It is a *sharper question*.'] } },
       { t: '*Teach it back*: help your chavrusa fix his next question.',
         act: { type: 'write', q: 'Your chavrusa read: “Bees dry the nectar in the hive.” Then he asked: “Do bees dry the nectar?” Teach him the fix.', what: 'answer', sentence: false,
-          keys: [{ w: ['already answered', 'already said', 'answer said', 'answer already', 'already told', 'already says', 'already knows', 'already know', 'just said', 'just told', 'said that already', 'said it already', 'told him that', 'yes or no', 'yes no', 'same thing', 'nothing new', 'asks it again', 'asking it again', 'asked again', 'repeats', 'repeating'], neg: false, tip: 'First: say what is wrong with his question.' },
-            { w: ['how do', 'how does', 'how they', 'how bees', 'why do', 'why does', 'why must', 'why they', 'why bees', 'ask how', 'ask why', 'how or why', 'about the new word', 'about the word dry', 'about dry', 'new word'], neg: false, tip: 'Then: say what he should ask instead.' }],
-          traps: [{ w: ['off the track', 'is fine', 'good question', 'nothing wrong', 'sting', 'stings', 'buzz', 'honey taste', 'what color', 'how many', 'how big', 'how old', 'how long do bees live', 'queen'], tip: 'Read the answer again. Did it already say that? What should he ask instead?' }],
+          keys: [{ w: ['already answered', 'already said', 'answer said', 'answer already', 'already told', 'already says', 'already knows', 'already know', 'just said', 'just told', 'said that already', 'said it already', 'answered already', 'answer told', 'was answered', 'been answered', 'told him that', 'same thing', 'nothing new', 'asks it again', 'asking it again', 'asked again', 'repeats', 'repeating'], neg: false, tip: 'First: say what is wrong. Did the answer already say it?' },
+            { w: ['how bees dry', 'how do bees dry', 'how they dry', 'how do they dry', 'how the bees dry', 'why bees dry', 'why do bees dry', 'why they dry', 'why do they dry', 'about dry', 'word dry', 'drying', 'new word'], neg: false, tip: 'Then: tell him to ask how or why about the new word, “dry.”' }],
+          traps: [{ w: ['off the track', 'is fine', 'good question', 'nothing wrong', 'sting', 'stings', 'buzz', 'honey taste', 'what color', 'how many', 'how big', 'how old', 'how long do bees live', 'queen', 'make honey', 'makes honey', 'fly', 'flies', 'stripes', 'flowers', 'not already', 'not answered', 'never answered', 'not been answered'], tip: 'Read the answer again. Did it already say that? What should he ask instead?' }],
           caps: false, min: 5, max: 35, model: 'It is already answered: the answer said that. Ask how instead: How do bees dry the nectar?',
           say: 'Write the fix for your chavrusa.',
           how: ['First: did the answer already say it?', 'Then: tell him to ask how or why about the new word. Like this: “Ask why the cells need wax.”'] } }
@@ -61,7 +61,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     play: [
       { review: true, type: 'edit',
         story: 'Yoni plans his part of the honey report. Three spots fail a test you know: too big, a yes-or-no question, or something no book could know.',
-        t: 'Topic: bees. Part: insects. Question 1: Do bees make honey? Question 2: How do bees make honey in 3000?',
+        t: 'Topic: honey for Rosh Hashanah. Part: insects. Question 1: Do bees make honey? Question 2: How do bees make honey in 3000?',
         fix: [{ at: 'insects.', to: 'honey bees.', o: ['bugs.', 'animals.'], why: 'All insects would fill a book. Zoom in.', hint: 'Could a short report cover every insect?' },
           { at: 'Do', to: 'How do', o: ['Can', 'Did'], why: 'A how question needs more than yes.', hint: 'Can one word answer this question?' },
           { at: '3000?', to: 'summer?', o: ['2500?', 'the future?'], why: 'No source knows the year 3000.', hint: 'Could any book know that year?' }],
@@ -72,16 +72,17 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         q: 'Dovid’s report asks: “Why does challah dough rise?” His answer: “Yeast makes gas bubbles in the dough.” Write his next sharper question.',
         what: 'question', sentence: false,
         plan: ['The new word: gas bubbles.', 'Ask how or why about it.', 'Stay on his question: why the dough rises.'],
-        keys: [{ w: ['how do', 'how does', 'how did', 'how are', 'how is', 'how can', 'why do', 'why does', 'why did', 'why are', 'why is', 'what makes', 'what keeps', 'what traps'], neg: false, tip: 'Start with How or Why, so one word cannot answer it.' },
+        keys: [{ w: ['how do', 'how does', 'how did', 'how are', 'how is', 'how can', 'why do', 'why does', 'why did', 'why are', 'why is', 'what keeps', 'what traps', 'where do', 'where does'], neg: false, tip: 'Start with How or Why, so one word cannot answer it.' },
           { w: ['bubble', 'bubbles', 'gas'], neg: false, tip: 'Ask about the new word: gas bubbles.' },
           { w: ['dough', 'rise', 'rises', 'rising', 'bigger', 'puff', 'puffs', 'grow', 'grows', 'trap', 'trapped', 'traps', 'stay', 'stays', 'stuck', 'inside', 'yeast', 'bread', 'challah', 'oven', 'bake', 'baking', 'lift', 'lifts', 'push', 'pushes'], neg: false, tip: 'Keep it about the dough rising, his report question.' }],
-        traps: [{ w: ['soda', 'balloon', 'balloons', 'bath', 'soap', 'fizz', 'braid', 'braided', 'sesame', 'taste', 'cost', 'sell', 'sells', 'gum'], tip: 'That leaves Dovid’s question. Stay on why the dough rises.' }],
+        traps: [{ w: ['what makes gas', 'what makes the gas', 'what makes bubbles', 'what makes the dough have', 'why are there gas', 'why is there gas', 'where does the gas come from', 'what puts gas', 'yeast make gas bubbles', 'yeast makes gas bubbles'], tip: 'The answer already said that: yeast. Ask how or why about the gas bubbles.' },
+          { w: ['soda', 'balloon', 'balloons', 'bath', 'soap', 'fizz', 'braid', 'braided', 'sesame', 'taste', 'cost', 'sell', 'sells', 'gum'], tip: 'That leaves Dovid’s question. Stay on why the dough rises.' }],
         caps: false, min: 4, max: 16, model: 'How do the gas bubbles make the dough rise?',
         say: 'Write the next sharper question for Dovid.',
         how: ['Find the new word in the answer.', 'Ask how or why about it. Like this: “Ice was packed in sawdust.” Ask: “How does sawdust keep ice cold?”'] },
       { type: 'organizer', shape: 'chain', join: 'leads to',
         q: 'Akiva’s report asks: “How did steam trains move?” Build his question chain from there.',
-        m: pic('steam-engine-wheels-close', 1100, 825, 'Close-up of the big wheels, rods and pipes of an old steam train engine', 'Akiva’s report: steam trains'),
+        m: pic('steam-engine-wheels-close', 1100, 825, 'Close-up of the big wheels, rods and pipes of an old steam train engine', 'A piston is a rod that steam pushes.'),
         cards: ['Coal fires boiled water into steam.', 'How did steam push the wheels?', 'Steam pushed a piston.', 'How did the piston turn the wheels?'],
         slots: ['Answer', 'Sharper question', 'Answer', 'Sharper question'],
         extra: ['Did coal fires boil the water?', 'Why do trains blow a whistle?'],
@@ -108,25 +109,26 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       q: 'How can he find the one page he needs?',
       pay: 'Use *search words* from your question. Then read each *result card* before you open it.' },
     learn: [
-      { t: 'Eli’s sharper question: “How do bees fan the nectar?” He crosses out the little words. He keeps the key words as his *search words*. He adds one exact word: “wings.”',
+      { t: 'Eli’s sharper question: “How do bees fan the nectar?” He crosses out the little words: how, do, the. He keeps the key words as his *search words*. He adds two clear words: “honey” and “wings.”',
         m: { type: 'table', head: ['Eli’s search words', 'Which kind, and why'],
-          rows: [['honey bees fan nectar wings', 'Sharp search words: key words, plus “wings.”'],
+          rows: [['honey bees fan nectar wings', 'Sharp search words: key words, plus “honey” and “wings.”'],
             ['insects', 'Too wide: one big word, millions of pages.'],
             ['fan nectar', 'Two meanings: “fan” is also a machine.']], hi: [[0, 1], [1, 1], [2, 1]] } },
       { who: { q: 'Eli searched “fan nectar.” He got pages about room fans. What went wrong?',
-        o: [['Shmuel', '*Two meanings*: “fan” is also a machine. Add “honey bees” to pin it.'], ['Nissim', '*Too wide*: he needs one bigger word.']], a: 0,
+        o: [['Shmuel', '*Two meanings*: “fan” is also a machine. Add “honey bees” to pin it.'], ['Nissim', '*Too wide*: two words find too many pages.']], a: 0,
         why: '“Fan” has *two meanings*. Add words that pin it.' } },
       { t: 'Next, read each *result card* before you open it. Look for “Sponsored” first. That is *an ad*. Then ask: is it about my question?',
         m: pic('desktop-computer-desk', 901, 410, 'A computer desk with a screen, a keyboard, a mouse and speakers'),
         act: { type: 'sort', q: 'Eli’s results for “honey bees fan nectar wings.”', bins: ['Open it', 'An ad', 'Off my question'],
-          cards: [['Bee Museum: How Bees Fan Nectar Dry', 0], ['Bee Lab: Why Bees Fan Their Wings', 0], ['Sponsored: Honey Jars, 20% Off', 1], ['Sponsored: Beehive Kits for Your Yard', 1], ['Honey Cake for Rosh Hashanah', 2], ['Honey Bee Crafts for Kids', 2]],
+          cards: [['Bee Museum: How Bees Fan Nectar into Honey', 0], ['Bee Lab: Why Bees Fan Their Wings', 0], ['Sponsored: Honey Jars, 20% Off', 1], ['Sponsored: Beehive Kits for Your Yard', 1], ['Honey Cake for Rosh Hashanah', 2], ['Honey Bee Crafts for Kids', 2]],
           say: 'Sort each result card: open it, an ad, or off my question.',
           how: ['First look for “Sponsored.” That card is *an ad*.', 'Then ask: is it about my question? If not, it is off my question.'] } },
       { t: '*Teach it back*: help your chavrusa fix his search.',
         act: { type: 'write', q: 'Your chavrusa’s question: “How do beavers build dams?” He searched one word: “animals.” Teach him the fix.', what: 'answer', sentence: false,
-          keys: [{ w: ['too wide', 'too big', 'too broad', 'too general', 'one big word', 'only one word', 'just one word', 'one word', 'millions', 'too many pages', 'too many results', 'not sharp'], neg: false, tip: 'First: say what is wrong with “animals.”' },
-            { w: ['beavers build dams', 'beaver build dams', 'beavers build dam', 'beaver dams', 'beaver dam', 'beavers dams', 'beaver build', 'beavers build', 'build dams', 'key words', 'words from his question', 'words from the question', 'from his question', 'from the question', 'use beaver', 'use beavers', 'add beaver', 'add beavers', 'add dams', 'add dam', 'type beavers', 'search beavers dams', 'search beaver dams'], neg: false, tip: 'Then: say which words to search instead.' }],
-          traps: [{ w: ['two meanings', 'an ad', 'sponsored', 'keep animals', 'is fine', 'mammals', 'nature', 'wildlife', 'search animal', 'more animals'], tip: 'One big word finds millions of pages. Which words from his question should he use?' }],
+          keys: [{ w: ['too wide', 'too big', 'too broad', 'too general', 'one big word', 'only one word', 'just one word', 'one word', 'millions', 'too many pages', 'too many results', 'not sharp'], tip: 'First: say what is wrong with “animals.”' },
+            { w: ['beavers build dams', 'beaver build dams', 'beavers build dam', 'beaver dams', 'beaver dam', 'beavers dams', 'beaver build', 'beavers build', 'key words', 'words from his question', 'words from the question', 'from his question', 'from the question', 'use beaver', 'use beavers', 'add beaver', 'add beavers', 'add dams', 'add dam', 'type beavers', 'search beavers dams', 'search beaver dams'], neg: false, tip: 'Then: say which words to search instead.' }],
+          traps: [{ w: ['two meanings', 'an ad', 'sponsored', 'keep animals', 'is fine', 'mammals', 'nature', 'wildlife', 'search animal', 'more animals', 'animals that'], tip: 'One big word finds millions of pages. Which words from his question should he use?' },
+            { w: ['search how', 'how do beavers'], soft: true, tip: 'Cross out the little words.' }],
           caps: false, min: 5, max: 35, model: 'It is too wide: one big word. Use key words from his question: beavers build dams.',
           say: 'Write the fix for your chavrusa.',
           how: ['First: is one big word sharp?', 'Then: which key words are in his question? Like this: “Search harbor pilots steer ships.”'] } }
@@ -134,8 +136,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     play: [
       { review: true, type: 'evidence',
         m: pic('bees-on-flower-pollen', 960, 640, 'Two honey bees on a white flower with a yellow middle', 'Eli’s next question'),
-        q: 'Eli’s answer: “House bees fan their wings over the nectar.” Tap the sharper question he will search next.',
-        p: ['Do house bees fan their wings?', 'Why do bees fan the nectar?', 'Why do bees sting people?'], a: 1, look: 'the sharper question',
+        q: 'Eli’s answer: “Bees fan their wings over the nectar.” Tap the sharper question he will search next.',
+        p: ['Do bees fan their wings?', 'Why do bees fan the nectar?', 'Why do bees sting people?'], a: 1, look: 'the sharper question',
         say: 'Tap the sharper question Eli should search.',
         how: ['Already answered? Skip it. Off the track? Skip it.', 'A sharper question asks how or why about the new word.'] },
       { type: 'write',
@@ -151,8 +153,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Write Yoni’s search words.',
         how: ['Keep the key words from his question.', 'Pin a word with two meanings. Like this: “bat” becomes “bat animal wings.”'] },
       { type: 'edit',
-        story: 'Benny’s report asks how salt melts ice on roads. Here are the notes from his search.',
-        t: 'Question: How does salt melt ice on roads? Search words: salt. I skipped the City Roads card. I opened the Sponsored card. Then I read the Salt Water Taffy card.',
+        story: 'Benny asks how salt melts ice on roads. His cards: “City Roads: How Salt Melts Ice,” “Sponsored: Snow Boots Sale,” “Salt Water Taffy Recipes.”',
+        t: 'Search words: salt. I skipped the City Roads card. I opened the Sponsored card. Then I read the Salt Water Taffy card.',
         fix: [{ at: 'salt.', to: 'salt melt ice roads.', o: ['snow.', 'winter.'], why: 'One word is too wide. Use key words from his question.', hint: 'Can one word find his answer?' },
           { at: 'skipped', to: 'opened', o: ['closed', 'missed'], why: 'The City Roads card fits his question. Open it.', hint: 'Which card is about salt on roads?' },
           { at: 'opened', to: 'skipped', o: ['shared', 'bought'], why: 'Sponsored means an ad. Skip it.', hint: 'What does “Sponsored” mean?' },
@@ -166,8 +168,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   /* ---------- .03 No copying (W.7.8): write a note in his own words from memory: read the page twice, cover it, write what he remembers,
      uncover it and check (same meaning, his own shape, no three of its words in a row); the two mistakes: word swap, same shape. Proven order:
      review (a plain fact is paraphrased, WRIT.RES.L07.02), I do (Benny's three notes from the museum page; the four steps of the fix; he sorts
-     Eli's notes with help; teach it back), we do (Akiva's ice house notes joined so they keep the page's meaning), you do (the Tom Thumb page
-     written his way, from memory: the big moment). ---------- */
+     Eli's notes with help; teach it back), we do (Akiva's Tom Thumb page read twice out loud with a model reader: step 1 of the fix), you do (the page
+     covered, on no screen: his note written from memory and checked, the big moment). ---------- */
   L('WRIT.RES.L08.03', {
     band: 'M68', style: 'case', flow: 'explicit', pic: '🙈',
     today: 'I can write notes in my own words from memory',
@@ -182,9 +184,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     learn: [
       { t: 'Benny wrote three notes from one page. Only one is in his *own words*. A note’s *shape* is the order of its parts.',
         m: { type: 'table', head: ['What Benny wrote', 'Which kind'],
-          rows: [['“Bees fan their wings, and air dries the nectar.”', 'The page'],
-            ['“Bees flap their wings, and wind dries the nectar.”', 'Word swap: two words changed'],
-            ['“Insects beat their wings, and breeze thickens syrup.”', 'Same shape: new words, same order'],
+          rows: [['“Bees fan their wings to dry the nectar.”', 'The page'],
+            ['“Bees flap their wings to dry the nectar.”', 'Word swap: one word changed'],
+            ['“Insects beat their wings to thicken the syrup.”', 'Same shape: new words, same order'],
             ['“Nectar turns to honey when bees blow air on it.”', 'Own words: new words, new order']], hi: [[1, 1], [2, 1], [3, 1]] } },
       { t: 'The fix: write from *memory*. Read the page twice. Cover it. Write what you remember. Uncover it and check. Same meaning? Your own shape? No three of its words in a row?',
         m: { type: 'organizer', shape: 'chain', title: 'Benny’s fix', join: 'then',
@@ -200,9 +202,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           how: ['Most of the page’s words, in its order? A *word swap*.', 'New words, but the page’s order? The *same shape*.', 'New words and a new order? *Own words*.'] } },
       { t: '*Teach it back*: help your chavrusa take better notes.',
         act: { type: 'write', q: 'Your chavrusa keeps the page open while he writes. He swaps a few words in each sentence. Teach him the fix.', what: 'answer', sentence: false,
-          keys: [{ w: ['cover', 'covers', 'covered', 'hide', 'hides', 'close the book', 'close it', 'close the page', 'look away', 'put it away', 'turn it over', 'flip it over', 'without looking', 'do not look', 'stop looking', 'from memory', 'what he remembers', 'what you remember'], neg: false, tip: 'Say what he does with the page before he writes.' },
-            { w: ['read it twice', 'read twice', 'reads it twice', 'read it two times', 'read it first', 'read first', 'understand', 'check', 'checks', 'compare', 'uncover', 'look back', 'after he writes', 'after you write'], neg: false, tip: 'Then: say when he reads it, or how he checks.' }],
-          traps: [{ w: ['swap more', 'change more words', 'more new words', 'thesaurus', 'synonym', 'synonyms', 'copy it', 'keep it open', 'keep looking', 'quote it all', 'quote everything'], tip: 'Swapping words is still copying. What should he do with the page?' }],
+          keys: [{ w: ['cover', 'covers', 'covered', 'hide', 'hides', 'close the book', 'close it', 'close the page', 'look away', 'put it away', 'turn it over', 'flip it over', 'without looking', 'do not look', 'stop looking', 'from memory', 'what he remembers', 'what you remember'], tip: 'Say what he does with the page before he writes.' },
+            { w: ['twice', 'two times', 'read it twice', 'read twice', 'reads it twice', 'read it two times', 'read it first', 'read first', 'understand', 'check', 'checks', 'compare', 'uncover', 'look back', 'after he writes', 'after you write'], neg: false, tip: 'Then: say when he reads it, or how he checks.' }],
+          traps: [{ w: ['swap more', 'change more words', 'more new words', 'thesaurus', 'synonym', 'synonyms', 'copy it', 'keep it open', 'keep looking', 'quote it all', 'quote everything', 'cover the words', 'words he swaps', 'words he swapped'], tip: 'Swapping words is still copying. What should he do with the page?' }],
           caps: false, min: 5, max: 35, model: 'Read it twice, then cover it. Write what you remember. Then uncover it and check.',
           say: 'Write the fix for your chavrusa.',
           how: ['First: what does he do with the page before he writes?', 'Then: when does he look again? Like this: “Close the book. Then tell it to a friend.”'] } }
@@ -210,28 +212,28 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     play: [
       { review: true, type: 'cloze',
         m: pic('writ-res-g6-engineer-interview', 1100, 620, 'Inside a city water plant, a boy with a notebook listens while an engineer in a hard hat points to big blue pipes', 'Gavriel’s interview'),
-        q: 'Gavriel interviews Mr. Haddad, the engineer. He says: “We test the water every day.”', t: 'It is a plain fact, so Gavriel should ___ it.',
+        q: 'Gavriel interviews Mr. Haddad, the engineer. He says: “The plant cleans 200 million gallons a day.”', t: 'It is a plain fact, so Gavriel should ___ it.',
         o: ['paraphrase', 'quote', 'skip'], a: 'paraphrase',
         say: 'Pick what Gavriel should do with a plain fact.',
         how: ['A plain fact: say it in your own words.', 'Quote only strong words or a definition.'] },
-      { type: 'combine',
-        q: 'The page: “Sawdust kept the ice frozen all summer.” Akiva covers it.',
-        a: 'Ice lasted into August.', b: 'Sawdust wrapped each block.', o: ['because', 'so', 'but'], j: 'because',
-        say: 'Join Akiva’s two memory notes so they keep the meaning.',
-        how: ['Which one made the other happen?', 'Pick the word that keeps that meaning. Then check it against the page.'] },
+      { type: 'voice',
+        q: 'Akiva’s page on Tom Thumb: read it twice, out loud.',
+        text: 'In eighteen thirty, the engine Tom Thumb / raced a horse and pulled ahead. / Then a belt slipped off, and the horse won.',
+        focus: 'scoops', tell: 'Now you know it. Next, the page gets covered.',
+        say: 'Read the page twice, until you know what happened.',
+        how: ['Listen to the reader first. Then read it out loud.', 'Ask yourself: who raced, what went wrong, who won?'] },
       { type: 'write',
         m: pic('core-c45-p-tomthumb', 1100, 620, 'The race between a horse and the little steam engine Tom Thumb, 1830', 'Tom Thumb races a horse'),
-        q: 'Read the museum page twice. Then look away and write it your way.', what: 'note', own: true,
-        p: ['In 1830, a little steam engine named Tom Thumb raced a horse.', 'The engine pulled ahead, but a belt slipped off.', 'The horse won the race.'],
-        plan: ['Read it twice.', 'Cover it: look away from the page.', 'Write what you remember, your way.', 'Uncover it and check.'],
-        keys: [{ w: ['race', 'raced', 'races', 'racing', 'against', 'contest', 'beat', 'beats'], neg: false, tip: 'Tell what happened: a race.' },
+        q: 'The page is covered now. Write Akiva’s note about Tom Thumb from memory, your way.', what: 'note',
+        plan: ['The page is covered.', 'Start from a different part: who won?', 'Write what you remember, your way.', 'Then check: same facts, your own shape.'],
+        keys: [{ w: ['race', 'raced', 'races', 'racing', 'against', 'contest', 'beat', 'beats', 'lost to', 'lose to', 'loses to', 'won against'], neg: false, tip: 'Tell what happened: a race.' },
           { w: ['belt'], neg: false, tip: 'Tell what went wrong with the engine.' },
-          { w: ['horse won', 'horse wins', 'horse beat', 'horse beats', 'horse came first', 'horse finished first', 'horse got there first', 'horse was faster', 'lost to the horse', 'lost to a horse', 'loses to the horse', 'horse was the winner', 'winner was the horse'], neg: false, tip: 'Tell who won.' }],
-        traps: [{ w: ['little steam engine', 'steam engine named', 'engine named tom', 'tom thumb raced', 'raced a horse', 'pulled ahead', 'belt slipped off', 'horse won the race'], tip: 'Those are the page’s words, three or more in a row. Say it your way.' },
-          { w: ['small steam engine', 'small steam train', 'tiny steam engine', 'little steam train', 'engine called tom', 'train called tom', 'raced against a horse', 'got ahead', 'moved ahead', 'strap slipped', 'belt slid off'], tip: 'That is the page’s sentence with a few words swapped. Start from another part.' }],
+          { w: ['horse won', 'horse wins', 'horse beat', 'horse beats', 'horse came first', 'horse finished first', 'horse got there first', 'horse was faster', 'lost to the horse', 'lost to a horse', 'loses to the horse', 'horse was the winner', 'winner was the horse', 'race to a horse', 'race to the horse', 'lost a race to', 'won against'], neg: false, tip: 'Tell who won.' }],
+        traps: [{ w: ['little engine tom', 'little steam engine', 'steam engine named', 'engine named tom', 'tom thumb raced', 'raced a horse', 'pulled ahead', 'belt slipped off', 'horse won the race'], tip: 'Those are the page’s words, three or more in a row. Say it your way.' },
+          { w: ['steam engine called', 'steam train called', 'steam train named', 'engine called tom', 'train called tom', 'train named tom', 'named tom thumb', 'locomotive called', 'locomotive named', 'raced against a horse', 'got ahead', 'moved ahead', 'went ahead', 'went in front', 'got in front', 'strap slipped', 'belt slid off'], tip: 'That is the page’s sentence with a few words swapped. Start from another part: who won?' }],
         caps: true, min: 8, max: 30, model: 'A horse beat the steam engine Tom Thumb in 1830. The little train was winning until its belt came loose.',
         say: 'Write the page your way, from memory.',
-        how: ['Read it twice. Then look away from the page.', 'Write it the way you would tell a friend.', 'Look back: no three words in a row from the page.'] }
+        how: ['Do not look back yet. Start with who won.', 'Write it the way you would tell a friend.', 'Then check: no three words in a row from the page.'] }
     ],
     done: 'Read it twice, *cover* it, write, then check: your *own words*.'
   });
@@ -253,10 +255,10 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       o: ['Every part, in the standard order', 'Just the title', 'Just “a book about bees”'],
       pay: 'A *source entry* is the address of a source. Every part, in order.' },
     learn: [
-      { t: 'Benny’s book entry has four parts, in this order. The author goes last name first, then a comma. Every part, in order, makes a *correct entry*.',
+      { t: 'Benny’s book entry has four parts, in this order. The author comes first. Write the last name, a comma, then the first name. Every part, in order, makes a *correct entry*.',
         m: { type: 'organizer', shape: 'chain', title: 'Benny’s book entry', join: 'then',
           cards: ['Hirsch, Samuel.', 'The Busy Hive.', 'Harbor Press,', '2021.'], slots: ['Author', 'Title', 'Publisher', 'Year'] } },
-      { t: 'Eli’s *web page* entry has four parts too. The page title goes in quotation marks. Then come the site name and the date.',
+      { t: 'Eli’s *web page* entry has four parts too. The page title goes in quotation marks. Then come the site name and the date. (Mar. is short for March.)',
         m: { type: 'organizer', shape: 'chain', title: 'Eli’s web page entry', join: 'then',
           cards: ['Ortiz, Daniel.', '“From Flower to Honey.”', 'Harborview Science Museum,', '4 Mar. 2024.'], slots: ['Author', 'Page title', 'Site name', 'Date'] } },
       { who: { q: 'Yoni’s entry: “Samuel Hirsch. The Busy Hive. Harbor Press, 2021.” What is wrong?',
@@ -265,8 +267,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { t: '*Teach it back*: help your chavrusa fix his entry.',
         act: { type: 'write', q: 'Your chavrusa’s web page entry: Ortiz, Daniel. “From Flower to Honey.” 4 Mar. 2024. Teach him the fix.', what: 'answer', sentence: false,
           keys: [{ w: ['missing a part', 'missing', 'left out', 'leaves out', 'forgot', 'forgets', 'no site', 'is not there', 'needs the site', 'needs the name of the site', 'add the site', 'add the museum', 'add harborview', 'put in the site', 'put the site', 'without the site'], neg: false, tip: 'First: say what is wrong with his entry.' },
-            { w: ['site', 'museum', 'harborview', 'website', 'publisher'], neg: false, tip: 'Then: say which part to add.' }],
-          traps: [{ w: ['out of order', 'add the author', 'author is missing', 'no author', 'missing the author', 'no title', 'add the title', 'title is missing', 'missing the title', 'no date', 'add the date', 'add the year', 'no year', 'year is missing', 'date is missing', 'price', 'is correct', 'is fine', 'nothing wrong'], tip: 'Check each part: author, title, site name, date. Which one is not there?' }],
+            { w: ['site', 'museum', 'harborview', 'website'], neg: false, tip: 'Then: say which part to add.' }],
+          traps: [{ w: ['out of order', 'add the author', 'author is missing', 'no author', 'missing the author', 'no title', 'add the title', 'title is missing', 'missing the title', 'no date', 'add the date', 'add the year', 'no year', 'year is missing', 'date is missing', 'missing the date', 'forgot the date', 'forgot the author', 'missing the year', 'forgot the year', 'forgot the title', 'price', 'is correct', 'is fine', 'nothing wrong', 'nothing is missing', 'publisher'], tip: 'Check each part: author, title, site name, date. Which one is not there?' }],
           caps: false, min: 5, max: 35, model: 'It is missing a part: the site name. Add Harborview Science Museum after the title.',
           say: 'Write the fix for your chavrusa.',
           how: ['Check each part: author, title, site name, date.', 'Then say which part to add. Like this: “Add the year after Harbor Press.”'] } }
@@ -284,17 +286,19 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         p: ['The book is called Rails of Baltimore.', 'Ezra Navon wrote it.', 'Patapsco Press put it out in 2016.'],
         plan: ['Author: last name, a comma, first name.', 'Title.', 'Publisher, a comma, then the year.'],
         keys: [{ w: ['navon'], neg: false, tip: 'Start with the author: last name, a comma, then the first name.' },
+          { w: ['ezra'], neg: false, tip: 'Add the first name after the comma: Navon, Ezra.' },
           { w: ['rails of baltimore'], neg: false, tip: 'Next comes the title: Rails of Baltimore.' },
           { w: ['patapsco press'], neg: false, tip: 'Add the publisher: Patapsco Press.' },
           { w: ['2016'], neg: false, tip: 'End with the year: 2016.' }],
-        order: [0, 1, 2, 3], orderTip: 'Keep the order: author, title, publisher, year.',
+        order: [0, 1, 2, 3, 4], orderTip: 'Keep the order: author, title, publisher, year.',
         traps: [{ w: ['ezra navon'], tip: 'The last name comes first: Navon, Ezra.' },
+          { w: ['ezra rails', 'navon rails', 'baltimore patapsco', 'baltimore 2016', 'navon ezra rails'], tip: 'End each part with its mark: a period after the name and after the title.' },
           { w: ['title', 'author', 'publisher', 'year'], soft: true, tip: 'Leave out the labels. Write only the parts.' }],
         caps: false, min: 6, max: 14, model: 'Navon, Ezra. Rails of Baltimore. Patapsco Press, 2016.',
         say: 'Write the entry for Akiva’s book.',
         how: ['Author first: last name, a comma, first name.', 'Then the title. Then the publisher, a comma and the year.'] },
       { type: 'edit',
-        story: 'Akiva’s source list. Navon’s book came out in 2016. Kessler’s page is on the Harbor Rail Museum site.',
+        story: 'Navon’s book came out in 2016. Kessler’s page is on the Harbor Rail Museum site. The backward name takes two taps: four fixes in all.',
         t: 'Ezra Navon. Rails of Baltimore. Patapsco Press. Kessler, Binyamin. “The Day Tom Thumb Raced.” 3 May 2022.',
         fix: [{ at: 'Ezra', to: 'Navon,', o: ['Ezra,', 'Mr.'], why: 'Out of order. The last name comes first.', hint: 'Which name comes first in an entry?' },
           { at: 'Navon.', to: 'Ezra.', o: ['Navon,', 'Rails.'], why: 'Then the first name, after the comma.', hint: 'After the last name comes the first name.' },
@@ -326,7 +330,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   HOW('WRIT.RES.L08.03', {
     'Gavriel’s source, a museum page: “In autumn, trees stop making the green coloring, so the yellow and orange hidden in the leaf can finally show.” His note: “In fall, trees quit making the green color, so the yellow and orange hidden in the leaf can at last appear.” Is it own words, word swap, or same shape?':
       'Put the note under the source and compare them, word by word.\nMost of the page’s words, in its order? New words, but its order? Or new words and a new order?\nLike this: Page: “Sawdust kept the ice frozen all summer.” Note: “Ice lasted until August under thick sawdust.” New words and a new order: own words.',
-    'Same source. Eli’s note: “Leaves hide their warm colors under the green. When fall comes and the green fades, those colors show through.” Is it own words, word swap, or same shape?':
+    'Same source. Eli’s note: “Orange and yellow wait inside each leaf all year. We see them only when the green fades in fall.” Is it own words, word swap, or same shape?':
       'Put the note under the source and compare them.\nAre the words new? Is the order new, or is it the page’s order, piece by piece?\nLike this: Page: “Sawdust kept the ice frozen all summer.” Note: “Wood dust held the cold blocks solid every summer.” New words, but the page’s order: same shape.',
     'Build Gavriel’s fix. Tap the steps in order.':
       'First he must understand the page.\nThen he hides it, so he cannot copy. Then he writes, and last he checks.\nLike this: Akiva reads about ice houses two times. He closes the book. He writes from memory. He opens the book and compares.'
@@ -334,11 +338,22 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   HOW('WRIT.RES.L08.04', {
     'Gavriel’s entry for a second leaf book reads: Rubin, Moshe. Colors of the Forest. Pine Hill Press, 2017. Is it a correct entry, missing a part, or out of order?':
       'Count the parts: author, title, publisher, year.\nThen check the order: the author first, last name first.\nLike this: “Samuel Hirsch. The Busy Hive. Harbor Press, 2021.” Every part is there, but the name is backward: out of order.',
-    'Yoni’s entry reads: Park, Aaron. “Why Leaves Change Color.” Green Valley University. The page is dated 9 Oct. 2019. Is it a correct entry, missing a part, or out of order?':
+    'Yoni’s web page is dated 9 Oct. 2019. His entry reads: Park, Aaron. “Why Leaves Change Color.” Green Valley University. Is it a correct entry, missing a part, or out of order?':
       'A web page entry has four parts: author, page title, site name, date.\nCheck each part. Is one of them not in the entry?\nLike this: Ortiz, Daniel. “From Flower to Honey.” Harborview Science Museum, 4 Mar. 2024. Every part, in order: a correct entry.',
     'Build the entry for Aaron Park’s web page. Tap the parts in order.':
       'Author first, last name first.\nThen the page title in quotation marks. Then the site name and a comma. The date comes last.\nLike this: Kessler, Binyamin. “The Day Tom Thumb Raced.” Harbor Rail Museum, 3 May 2022.'
   });
+
+  /* Check-question rewordings (the check lists are the same objects in BANK_ALL, src/CoreDataW4819.html, which loads before this file; the shared
+     file is unchanged). .03 check 2: Eli's note ("Leaves hide their warm colors under the green ...") keeps the page's order closely enough that
+     "same shape" could be defended; the new note has new words and a new order, and no three of the page's words in a row. .04 check 2: the
+     sentence "The page is dated 9 Oct. 2019." sat right after the entry and read like part of it; the date now comes first, apart from the entry. */
+  try {
+    var BA = typeof BANK_ALL !== 'undefined' ? BANK_ALL : null, NEWQ = {
+      'WRIT.RES.L08.03': ['Same source. Eli’s note: “Leaves hide their warm colors under the green. When fall comes and the green fades, those colors show through.” Is it own words, word swap, or same shape?', 'Same source. Eli’s note: “Orange and yellow wait inside each leaf all year. We see them only when the green fades in fall.” Is it own words, word swap, or same shape?'],
+      'WRIT.RES.L08.04': ['Yoni’s entry reads: Park, Aaron. “Why Leaves Change Color.” Green Valley University. The page is dated 9 Oct. 2019. Is it a correct entry, missing a part, or out of order?', 'Yoni’s web page is dated 9 Oct. 2019. His entry reads: Park, Aaron. “Why Leaves Change Color.” Green Valley University. Is it a correct entry, missing a part, or out of order?'] };
+    Object.keys(NEWQ).forEach(function (id) { var C = BA && BA[id] && BA[id].check; (C || []).forEach(function (c) { if (c && c.q === NEWQ[id][0]) c.q = NEWQ[id][1]; }); });
+  } catch (e) {}
 
 })(window.ONE_BITE, window.TL_DO);
 </script>

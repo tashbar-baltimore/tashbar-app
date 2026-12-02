@@ -4,6 +4,7 @@
   12 check-question HOW boxes; plan docs/lesson-redesign/plans/G7-WRIT.RES.md (bridges with reasons, screen tables, write samples, pictures to order).
   Checks: ob.js all OK; QUALITY_V5 gate: no failures for these ids; 92 write samples through the real checker all right; audit 1366x768 and
   390x844: all 4 mastered, 0 page errors.
-- Next: independent review of the batch; email the 4 picture orders listed in the plan (none ordered yet); PR "New Lessons G7-WRIT.RES batch 1".
+- Review round 1 (FIX FIRST) fixed: write checkers tightened in .01-.04, .03 page read on its own voice screen then covered, two check questions reworded (BANK_ALL), small text fixes. Reviewer's 103 + builder's 92 + 179 new very-mistake samples behave, except 4 .04 we-do punctuation/in-sentence-order cases the write checker cannot see (listed in the plan).
+- Next: send fixed screens back to the same reviewer of the batch; email the 4 picture orders listed in the plan (none ordered yet); PR "New Lessons G7-WRIT.RES batch 1".
 - Problems: none open. No check question changed (no BANK_ALL block). Big-moment edits (.02, .04) and the .03 combine carry no picture:
   with one, the work sat under the bottom bar at 1366x768.
