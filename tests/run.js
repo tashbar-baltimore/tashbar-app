@@ -388,9 +388,7 @@ async function staffTests(browser) {
   try { const si = require('./lib/sciindex.js').server(); si.fails.forEach(fail); si.oks.forEach(ok); } catch (e) { fail('science index check crashed: ' + String(e).slice(0, 200)); }   /* issue #391: index names = real Science lessons; planned topics kept */
   try { const k = require('./lib/kidmap.js')(); k.fails.forEach(fail); if (!k.fails.length) ok("boy's own map (kmMyMap): rides with sign-in, only his own data, goal now, unit, Kodesh, growth; staff and bad tokens refused"); report.timings.kidMapMs = k.ms.map; report.timings.kidSignInWithMapMs = k.ms.signIn; }
   catch (e) { fail('kid map test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
-  try { const sc = await require('./lib/staffcard.js')(browser); sc.fails.forEach(fail); sc.oks.forEach(ok); }
-  catch (e) { fail('staff card test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
-  try { const sl = await require('./lib/stafflook.js')(browser); sl.fails.forEach(fail); sl.oks.forEach(ok); } catch (e) { fail('staff look: ' + e); }   /* Moshe 2026-11-30: the staff look (docs/STAFF-LOOK-PLAN.md) stays in place */
+  try { const sp = await require('./lib/staffportal.js')(browser); sp.fails.forEach(fail); sp.oks.forEach(ok); } catch (e) { fail('staff portal test crashed: ' + String(e).slice(0, 300)); }   /* ONE DOOR: every portal tool opens its own page (the classic staff screen and its tests, staffcard.js and stafflook.js, are deleted) */
   try { const d = require('./lib/dailyplan.js').server(); d.fails.forEach(fail); d.oks.forEach(ok); }
   catch (e) { fail("today's list test crashed: " + String(e && e.stack || e).slice(0, 300)); }
   try { const yc = require('./lib/classesbucket.js')(); yc.fails.forEach(fail); yc.oks.forEach(ok); }   /* Your Classes & Bucket (src/ClassesBucket.js) */
