@@ -200,6 +200,8 @@ module.exports = async function keserServer() {
         t((await call('placeItem', [T, 'bed-simple'])).result.placed.bed === 'bed-simple' && (await call('placeItem', [T, 'bed-canopy'])).result.placed.bed === 'bed-canopy', 'shop: she can switch back and forth among what she owns, free');
         t(/Buy it/.test(err(await call('placeItem', [T, 'lamp-chandelier']))) && /not in the shop/.test(err(await call('buyItem', [T, 'gold-car']))) && /not in the shop/.test(err(await call('buyItem', [T, { id: 'x' }]))), 'shop: she cannot put up what she has not bought, or buy what is not in the shop');
         t(/girls only/.test(err(await call('buyItem', [ST, 'rug-round']))), 'shop: staff cannot buy');
+        const fr = (await call('placeItem', [T, 'chair-wood'])).result; t(fr && fr.placed.chair === 'chair-wood' && fr.owned.indexOf('frame-rainbow') >= 0 && fr.spend === 50 && (await call('myRoom', [T])).result.room.placed.rug === 'rug-none', 'shop: the free wooden chair goes up for nothing; the free rainbow picture is hers; her room still starts with a bare floor');
+        t(/already have/.test(err(await call('buyItem', [T, 'plant-small']))), 'shop: a free thing is never bought');
         sg.gems = keep2;
       }
       for (let i = 0; i < 10; i++) await call('signUp', [{ first: 'Made', last: 'Up' + 'abcdefghij'[i], grade: '2', code: '10' + (10 + i), house: 'kehuna' }], '10.41.0.1');
