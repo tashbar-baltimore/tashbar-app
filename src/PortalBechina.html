@@ -1,8 +1,8 @@
 <!-- PortalBechina.html (ONE DOOR, HoS approval 2026-12-01, docs/ONE-DOOR.md): Teachers › Check work › Bechina, in the staff portal.
-     Boys who finished every lesson of a Limudei Kodesh level in the app and are ready for a level bechina: record "Passed" (tap twice), print a
+     Boys who finished every lesson of a Limudei Kodesh level in the app and are ready for a level bechina: record "Passed" (tap twice; Undo right after), print a
      bechina sheet for that level (each lesson with ✓ ✗ and notes), or run a BECHINA DAY: one boy at a time, tick each lesson ✓ or ✗ as he
      answers, then Passed (marks the whole level), Not yet (a private note with what to review) or Skip; at the end a summary to print.
-     docs/one-door/STAFF-FEATURES.md rows 45-48. Server calls (existing): sgBechinaReady, sgLevelBechina, sgKodeshBoy (StaffViews/Kodesh),
+     docs/one-door/STAFF-FEATURES.md rows 45-48. Server calls (existing): sgBechinaReady, sgLevelBechina (and its undo), sgKodeshBoy (StaffViews/Kodesh),
      sgNote (StaffNotes.js). No money here. No double slash in this file. -->
 <style>
 #tp .bc-line{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
@@ -24,10 +24,10 @@
 (function wait(){
  if(!window.TL_PORTAL||!TL_PORTAL.add||!TL_PORTAL.kit) return setTimeout(wait,60);
  var K=TL_PORTAL.kit, P=K.P, esc=K.esc, call=K.call, tok=K.tok, toast=K.toast;
- var B=P.BC={ready:null,err:'',arm:'',busy:false,day:null};
+ var B=P.BC={ready:null,err:'',arm:'',busy:false,day:null,passed:[]};
  function msg(e){ return String(e&&e.message||e).replace(/^Error:\s*/,''); }
  function ago(t){ if(!t) return ''; var m=Math.round((Date.now()-t)/60000); if(m<60) return m+' min ago'; var h=Math.round(m/60); return h<24?h+' h ago':Math.round(h/24)+' d ago'; }
- function load(){ B.ready=null; B.err=''; B.arm=''; B.day=null; K.render(); call('sgBechinaReady',tok()).then(function(r){ B.ready=(r&&r.ready)||[]; if(P.view==='bechina') K.render(); }).catch(function(e){ B.ready=[]; B.err=msg(e); K.render(); }); }
+ function load(){ B.ready=null; B.err=''; B.arm=''; B.day=null; B.passed=[]; K.render(); call('sgBechinaReady',tok()).then(function(r){ B.ready=(r&&r.ready)||[]; if(P.view==='bechina') K.render(); }).catch(function(e){ B.ready=[]; B.err=msg(e); K.render(); }); }
  function lessonsOf(sid,k,lv){ return call('sgKodeshBoy',tok(),sid,k).then(function(r){ return ((r&&r.lessons)||[]).filter(function(l){ return l[2]===lv; }); }); }
  function printSheet(x){ var w=window.open('','_blank'); if(!w){ toast('Allow pop-ups to print.'); return; } w.document.write('<p style="font:16px system-ui;padding:20px">Loading…</p>');
   lessonsOf(x.sid,x.k,x.level).then(function(L){ w.document.open(); w.document.write('<!doctype html><meta charset="utf-8"><title>Bechina sheet</title><style>body{font:15px/1.5 Georgia,serif;margin:36px}h1{font-size:26px;margin:0}table{width:100%;border-collapse:collapse;margin-top:16px}th,td{border:1px solid #999;padding:6px 8px;text-align:left}td.bx{width:36px}td.nt{width:30%}.hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #e3b341;padding-bottom:8px}@media print{button{display:none}}</style>'
@@ -57,6 +57,7 @@
   if(B.err) h+='<div class="p-note">'+esc(B.err)+'</div>';
   if(!B.ready) return h+'<div class="p-empty">Loading…</div></div>'+K.foot();
   if(B.day) return h+dayHTML()+'</div>'+K.foot();
+  if(B.passed.length) h+='<div class="bc-card"><h3>✓ Passed just now</h3>'+B.passed.map(function(x,i){ return '<div class="bc-line"><span class="bc-t"><b>'+esc(x.name)+'</b><small>'+esc(x.track)+' Level '+x.level+' · saved with your name and today’s date</small></span><button type="button" class="p-btn p-light" data-pp="undo" data-i="'+i+'"'+(B.busy?' disabled':'')+'>Undo</button></div>'; }).join('')+'</div>';
   if(!B.ready.length) return h+'<div class="p-empty">Nobody is ready for a level bechina right now.</div></div>'+K.foot();
   var boys={}; B.ready.forEach(function(x){ boys[x.sid]=1; });
   h+='<div class="p-acts" style="margin:0 0 14px"><button type="button" class="p-btn" data-pp="dstart">🎓 Bechina day: one boy at a time</button></div>';
@@ -67,7 +68,9 @@
  function click(d){ var x=d.i!=null&&B.ready?B.ready[Number(d.i)]:null;
   if(d.pp==='sheet'&&x){ printSheet(x); return; }
   if(d.pp==='pass'&&x){ var key=x.sid+'|'+x.k+'|'+x.level; if(B.arm!==key){ B.arm=key; K.render(); return; } B.arm=''; B.busy=true; K.render();
-   call('sgLevelBechina',tok(),x.sid,x.k,x.level).then(function(r){ B.busy=false; B.ready=(r&&r.ready)||[]; toast('🎓 Level bechina saved. Mazel tov!'); K.render(); }).catch(function(e){ B.busy=false; toast(msg(e)); K.render(); }); return; }
+   call('sgLevelBechina',tok(),x.sid,x.k,x.level).then(function(r){ B.busy=false; B.ready=(r&&r.ready)||[]; B.passed.unshift(x); toast('🎓 Level bechina saved. Mazel tov!'); K.render(); }).catch(function(e){ B.busy=false; toast(msg(e)); K.render(); }); return; }
+  if(d.pp==='undo'){ var u=B.passed[Number(d.i)]; if(!u) return; B.busy=true; K.render();
+   call('sgLevelBechina',tok(),u.sid,u.k,u.level,true).then(function(r){ B.busy=false; B.passed.splice(Number(d.i),1); B.ready=(r&&r.ready)||B.ready; toast('Undone: '+u.track+' Level '+u.level+' is back on his list.'); K.render(); }).catch(function(e){ B.busy=false; toast(msg(e)); K.render(); }); return; }
   if(d.pp==='dstart'){ dayStart(); return; }
   if(d.pp==='dx'){ B.day=null; load(); return; }
   if(d.pp==='dprint'){ printSummary(); return; }

@@ -1,0 +1,253 @@
+<!-- PortalDept.html (one door, docs/ONE-DOOR.md). ONE page in the staff portal: Administration › School settings › Departments.
+     Replaces the classic "My departments" overlay (DepartmentsPage, DeptMapUI, DeptCurrUI, DeptTodoUI; STAFF-FEATURES rows 54, 123-135).
+     - My departments (the Head of School sees all). For him also: Make a department, Lessons in no department (put each in one), Remove a
+       department he made.
+     - One department, four tabs:
+       Lessons: every lesson in teaching order (track, then level), with planned lessons that are not built yet and empty levels. Filters
+         (need review, flagged, new or changed, problems, not used yet, no lesson yet), subject and search. See it (plays as a made-up boy),
+         Approve / Flag with a note / Clear (department head or Head of School), Add a task, Ask for a lesson.
+       To do: our task list (add, who, due date, Done, Reopen, Remove), problem reports (Mark fixed), known errors to fix (Done, Reopen),
+         questions boys keep missing here. Boys stuck now and skills slipping are on Today (not repeated here).
+       Boys: every boy in this department with what he started and mastered here; his name opens his page.
+       People: who is in it; the Head of School adds and removes, a department head removes.
+     - Placement and levels: the button opens the portal's levels page.
+     Server (all existing): dpMine, dpOpen, dpAdmin, dpSave, dpDeptAdd, dpDeptRetire (Departments.js, DeptCurr.js), dpCurr, dpReview,
+     dpTodo, dpTask, dmMap. Staff only; no money. -->
+<style>
+#tp .dpt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+#tp .dpt-card{display:flex;flex-direction:column;gap:4px;text-align:left;border:1px solid var(--line);border-radius:16px;background:#fff;padding:16px}
+#tp .dpt-card:hover{border-color:var(--pri);background:#f6f8ff}
+#tp .dpt-card .ic{font-size:30px;line-height:1}
+#tp .dpt-card b{font-size:17px;font-weight:800}
+#tp .dpt-card span{font-size:13.5px;color:var(--mut)}
+#tp .dpt-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}
+#tp .dpt-top .dpt-sp{flex:1 1 auto}
+#tp .dpt-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+#tp .dpt-bar .p-in{max-width:280px}
+#tp .dpt-tr{border:1px solid var(--line);border-radius:16px;background:#fff;padding:6px 16px 10px;margin:0 0 14px}
+#tp .dpt-tr h3{font-size:18px;font-weight:800;margin:10px 0 2px}
+#tp .dpt-lv{font-size:13.5px;font-weight:800;color:var(--mut);margin:12px 0 2px}
+#tp .dpt-l{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+#tp .dpt-m{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+#tp .dpt-l .dpt-n{font-weight:800;font-size:15.5px;text-align:left;color:var(--ink)}
+#tp .dpt-l button.dpt-n{color:var(--pri);text-decoration:underline;text-underline-offset:2px}
+#tp .dpt-acts{display:flex;flex-wrap:wrap;gap:6px;flex:0 1 auto}
+#tp .dpt-g2{display:flex;gap:12px;flex-wrap:wrap}
+#tp .dpt-g2 label{flex:0 0 auto}
+#tp .dpt-g2 select{width:auto;min-width:90px}
+#tp .dpt-acts .p-btn{padding:6px 12px;font-size:13.5px}
+#tp .dpt-b{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:800;margin-right:6px;background:#eef2ff;color:#3730a3}
+#tp .dpt-b.ok{background:#e6f6ec;color:#17663a}#tp .dpt-b.fl{background:#fdecea;color:#b42318}#tp .dpt-b.td{background:#fff4d6;color:#7a5600}#tp .dpt-b.pl{background:#f1f3f8;color:#5a6478}
+#tp .dpt-warn{font-size:13.5px;color:#9a3412}
+#tp .dpt-f{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 100%}
+#tp .dpt-f .p-in{flex:1 1 240px;width:auto}
+#tp .dpt-sec{border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px 16px;margin:0 0 14px}
+#tp .dpt-sec h3{font-size:18px;font-weight:800;margin:0 0 6px}
+#tp .dpt-row{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+#tp .dpt-row>.dpt-m{flex:1 1 260px;min-width:0;display:block}
+#tp .dpt-row.done{opacity:.6}
+#tp .dpt-add{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#tp .dpt-add .p-in{width:auto;flex:1 1 200px}
+#tp .dpt-add select.p-in,#tp .dpt-add input[type=date]{flex:0 1 180px}
+#tp .dpt-tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+#tp .dpt-t{width:100%;border-collapse:collapse;font-size:14.5px}
+#tp .dpt-t th,#tp .dpt-t td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+#tp .dpt-t th{background:var(--soft);font-size:12.5px;color:var(--mut)}
+#tp .dpt-frm{display:flex;flex-direction:column;gap:10px}
+#tp .dpt-frm label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+#tp .dpt-ck{display:flex;flex-wrap:wrap;gap:6px}
+#tp .dpt-ck label{flex-direction:row;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-weight:600}
+@media (max-width:600px){ #tp .dpt-bar .p-in{max-width:none;flex:1 1 100%} }
+</style>
+<script>
+(function wait(){
+ if(!window.TL_PORTAL||!TL_PORTAL.add) return setTimeout(wait,60);
+ var K=TL_PORTAL.kit, P=K.P, $=K.$, esc=K.esc, call=K.call, tok=K.tok, toast=K.toast;
+ var D=P.DPT={mine:null,id:'',open:null,curr:null,map:null,todo:null,admin:null,tab:'lessons',f:'all',fam:'',q:'',bq:'',more:0,form:null,said:'',err:'',rm:false};
+ var FAM=[['LK','Kodesh'],['MATH','Math'],['READ','Reading & Writing'],['SCI','Science'],['SOC','Social Studies'],['ELEC','Electives'],['HEART','Heart & Soul']];
+ function say(t){ D.said=t; if(t) toast(t); }
+ function msg(e){ return String(e&&e.message||e).replace(/^Error:\s*/,''); }
+ function LV(t,L){ return L==null?'No level':(t.gs?'Level '+L+' ('+(L===1?'K':'Grade '+(L-1))+')':'Level '+L); }
+ function GR(g){ return g==null||g===''?'–':Number(g)===0?'K':String(g); }
+ function ago(t){ if(!t) return 'not yet'; var d=Math.floor((Date.now()-t)/864e5); return d<=0?'today':d===1?'yesterday':d+' days ago'; }
+ function hos(){ return !!(D.mine&&D.mine.hos); }
+ function role(){ var x=((D.mine&&D.mine.depts)||[]).filter(function(d){ return d.id===D.id; })[0]; return x?x.role:''; }
+
+ /* ---------- loading ---------- */
+ function loadMine(){ call('dpMine',tok()).then(function(r){ D.mine=r; K.render(); if(r&&r.hos&&!D.admin) loadAdmin(); }).catch(function(e){ D.err=msg(e); K.render(); }); }
+ function loadAdmin(){ return call('dpAdmin',tok()).then(function(r){ D.admin=r; K.render(); }).catch(function(){}); }
+ function load(){ D.err=''; D.said=''; D.id=''; D.form=null; D.rm=false; D.mine=null; D.admin=null; K.render(); loadMine(); }
+ function openDept(id){ D.id=id; D.open=null; D.curr=null; D.map=null; D.todo=null; D.tab='lessons'; D.f='all'; D.fam=''; D.q=''; D.bq=''; D.more=0; D.form=null; D.said=''; D.rm=false; K.render();
+  var t=tok();
+  call('dpOpen',t,id).then(function(r){ if(D.id===id){ D.open=r; K.render(); } }).catch(function(e){ if(D.id===id){ D.open={err:msg(e)}; K.render(); } });
+  call('dmMap',t,id).then(function(r){ if(D.id===id){ D.map=r; K.render(); } }).catch(function(e){ if(D.id===id){ D.map={err:msg(e)}; K.render(); } });
+  call('dpCurr',t,id).then(function(r){ if(D.id===id){ D.curr=r; K.render(); } }).catch(function(){ if(D.id===id){ D.curr={}; K.render(); } });
+  loadTodo(); }
+ function loadTodo(){ var id=D.id; call('dpTodo',tok(),id).then(function(r){ if(D.id===id){ D.todo=r; K.render(); } }).catch(function(e){ if(D.id===id){ D.todo={err:msg(e)}; K.render(); } }); }
+
+ /* ---------- the list of departments ---------- */
+ function homeHTML(){ var M=D.mine, h=K.head('Administration › School settings','Departments','');
+  h+='<div class="p-w p-band">'+(D.err?'<div class="p-note">'+esc(D.err)+'</div>':'')+(D.said?'<div class="p-note">'+esc(D.said)+'</div>':'');
+  if(!M) return h+(D.err?'':'<p class="p-lead">Loading…</p>')+'</div>'+K.foot();
+  if(M.hos){ var A=D.admin, n=A?A.unsortedCount:0;
+   h+='<div class="dpt-top"><button class="p-btn" data-pp="mk">Make a department</button>'+(A&&n?'<button class="p-btn p-light" data-pp="uns">Lessons in no department ('+n+')</button>':'')+'</div>'; }
+  if(!M.depts.length) return h+'<div class="p-empty">You are not in a department yet. The Head of School adds people to departments.</div></div>'+K.foot();
+  h+='<div class="dpt-grid">'+M.depts.map(function(d){ return '<button type="button" class="dpt-card" data-pp="open" data-id="'+esc(d.id)+'"><span class="ic" aria-hidden="true">'+esc(d.icon)+'</span><b>'+esc(d.name)+'</b><span>'+esc(d.goal||'')+'</span>'
+    +'<span>'+d.lessons+' lessons · '+d.members+(d.members===1?' person':' people')+(d.role==='head'?' · you lead it':d.role==='member'?' · you are in it':'')+'</span></button>'; }).join('')+'</div>';
+  return h+'</div>'+K.foot(); }
+
+ /* ---------- one department ---------- */
+ function tabs(){ var T=D.todo&&!D.todo.err?D.todo:null, O=D.open&&!D.open.err?D.open:null;
+  var nTodo=T?((T.reports||[]).length+(T.fixes||[]).filter(function(f){ return !f.done; }).length+(T.tasks||[]).filter(function(t){ return t.status!=='done'; }).length):null;
+  var L=[['lessons','Lessons',D.map&&D.map.tracks?D.map.totals.skills:null],['todo','To do',nTodo],['boys','Boys',O?O.boys.length:null],['people','People',O?O.members.length:null]];
+  return '<div class="p-pills" role="tablist">'+L.map(function(x){ return '<button class="p-pill'+(D.tab===x[0]?' p-sel':'')+'" data-pp="tab" data-t="'+x[0]+'">'+x[1]+(x[2]!=null?' <small>'+x[2]+'</small>':'')+'</button>'; }).join('')+'</div>'; }
+ function deptHTML(){ var x=((D.mine&&D.mine.depts)||[]).filter(function(d){ return d.id===D.id; })[0]||{name:'',icon:''};
+  var h=K.head('Administration › School settings › Departments',x.name,x.goal||'');
+  var lv=K.toolIx('page:levels'); if(lv<0) lv=K.toolIx('k:levels');
+  h+='<div class="p-w p-band"><div class="dpt-top"><button class="p-btn p-light" data-pp="home">← All departments</button><span class="dpt-sp"></span>'
+   +(lv>=0?'<button type="button" class="p-btn p-light" data-tool="'+lv+'">Placement and levels</button>':'')
+   +(hos()&&/^N[0-9A-Z]{5,}$/.test(D.id)?(D.rm?'<button class="p-btn p-red" data-pp="retire">Yes, remove this department</button><button class="p-btn p-light" data-pp="rm0">Keep it</button>':'<button class="p-btn p-red" data-pp="rm1">Remove this department</button>'):'')+'</div>';
+  if(D.said) h+='<div class="p-note">'+esc(D.said)+'</div>';
+  h+=tabs()+'<div style="margin-top:16px">'+(D.tab==='todo'?todoHTML():D.tab==='boys'?boysHTML():D.tab==='people'?peopleHTML():lessonsHTML())+'</div>';
+  return h+'</div>'+K.foot(); }
+
+ /* Lessons: the course map in teaching order + the review (dmMap + dpCurr) */
+ function rows(){ var M=D.map, C=D.curr||{}, R=C.rev||{}, isN={}; ((D.open&&D.open.lessons)||[]).forEach(function(l){ if(l.isNew) isN[l.id]=1; });
+  var out=[]; (M&&M.tracks||[]).forEach(function(t){ t.skills.forEach(function(s){ var r=R[s.id]||{}, st=r.s!=null&&R[s.id]?r.s:(s.rv||'');
+   var prob=(C.reports||{})[s.id]||0, miss=(C.miss||{})[s.id]||0, fix=(C.fixes||{})[s.id]||'';
+   out.push({t:t,s:s,id:s.id,st:st,note:r.note||'',by:r.by||'',changed:!!r.changed,neu:!!(r.isNew||r.recent||isN[s.id]),prob:prob,miss:miss,fix:fix,bad:!!(prob||miss>=50||fix)}); }); }); return out; }
+ var PASS={all:function(){ return true; },todo:function(r){ return r.s.built&&(!r.st||r.changed); },flag:function(r){ return r.st==='flag'; },neu:function(r){ return r.neu||r.changed; },prob:function(r){ return r.bad; },unused:function(r){ return r.s.built&&!r.s.us; },plan:function(r){ return !r.s.built; }};
+ var FL=[['all','All'],['todo','Need review'],['flag','Flagged'],['neu','New or changed'],['prob','Problems'],['unused','Not used yet'],['plan','No lesson yet']];
+ function badge(r){ if(!r.s.built) return '<span class="dpt-b pl">No lesson yet</span>'; if(r.st==='flag') return '<span class="dpt-b fl">Flagged</span>'; if(r.changed) return '<span class="dpt-b td">Changed since review</span>';
+  if(r.st==='rebbe') return '<span class="dpt-b ok">Rebbe-checked</span>'; if(r.st==='ok') return '<span class="dpt-b ok">Approved</span>'; return '<span class="dpt-b td">Not reviewed</span>'; }
+ function formHTML(kind,id){ var F=D.form; if(!F||F.kind!==kind||F.id!==id) return '';
+  var ph=kind==='flag'?'What needs fixing?':kind==='ask'?'What should it teach? (optional)':'The task';
+  return '<div class="dpt-f"><input class="p-in" id="dptF" maxlength="280" placeholder="'+esc(ph)+'" autocomplete="off" aria-label="'+esc(ph)+'"><button class="p-btn" data-pp="fsave">'+(kind==='flag'?'Flag it':'Add to the to do list')+'</button><button class="p-btn p-light" data-pp="fx">Never mind</button></div>'; }
+ function lessonRow(r,can){ var s=r.s, t=r.t;
+  var name=s.built?'<button type="button" class="dpt-n" data-pp="see" data-id="'+esc(s.id)+'" title="See it as a boy sees it">'+esc(s.n)+'</button>':'<span class="dpt-n">'+esc(s.n)+'</span>';
+  var line=esc(s.id)+(s.built?' · '+(s.us?s.us+' started · '+s.um+' mastered':'not used yet'):'')+(r.by?' · reviewed by '+esc(r.by):'');
+  var warn=[]; if(r.prob) warn.push(r.prob+' problem report'+(r.prob>1?'s':'')); if(r.miss>=50) warn.push(r.miss+'% of first tries missed'); if(r.fix) warn.push('Known error: '+r.fix);
+  var acts=s.built?((can?'<button class="p-btn p-light" data-pp="rv" data-s="ok" data-id="'+esc(s.id)+'">Approve</button><button class="p-btn p-light" data-pp="flag" data-id="'+esc(s.id)+'">Flag</button>'+(r.st?'<button class="p-btn p-light" data-pp="rv" data-s="" data-id="'+esc(s.id)+'">Clear</button>':''):'')
+    +'<button class="p-btn p-light" data-pp="task" data-id="'+esc(s.id)+'">Add a task</button>')
+   :'<button class="p-btn p-light" data-pp="ask" data-id="'+esc(s.id)+'">Ask for it</button>';
+  var open=D.form&&D.form.id===s.id;
+  return '<div class="dpt-l"><div class="dpt-m"><span>'+badge(r)+(r.neu&&s.built?'<span class="dpt-b">New</span>':'')+'</span>'+name+'<span class="p-small2">'+line+'</span>'
+   +(s.d?'<span class="p-small2">'+esc(s.d)+'</span>':'')+(r.note?'<span class="p-small2">Note: '+esc(r.note)+'</span>':'')+(warn.length?'<span class="dpt-warn">'+esc(warn.join(' · '))+'</span>':'')+'</div>'
+   +(open?'':'<div class="dpt-acts">'+acts+'</div>')+(open?formHTML(D.form.kind,s.id):'')+'</div>'; }
+ function lessonsHTML(){ var M=D.map; if(!M) return '<p class="p-lead">Loading the lessons…</p>'; if(M.err) return '<div class="p-note">'+esc(M.err)+'</div>';
+  var all=rows(), can=!!(D.curr&&D.curr.canReview), q=D.q.trim().toLowerCase();
+  var fams=FAM.filter(function(f){ return all.some(function(r){ return r.t.fam===f[0]; }); });
+  var h='<div class="p-pills">'+FL.map(function(f){ var n=all.filter(PASS[f[0]]).length; return (n||f[0]==='all'||D.f===f[0])?'<button class="p-pill'+(D.f===f[0]?' p-sel':'')+'" data-pp="f" data-v="'+f[0]+'">'+f[1]+' <small>'+n+'</small></button>':''; }).join('')+'</div>';
+  h+='<div class="dpt-bar"><input class="p-in" id="dptQ" value="'+esc(D.q)+'" placeholder="Find a lesson…" autocomplete="off" aria-label="Find a lesson">'
+   +(fams.length>1?'<select class="p-in" id="dptFam" aria-label="Subject" style="max-width:220px"><option value="">Every subject</option>'+fams.map(function(f){ return '<option value="'+f[0]+'"'+(D.fam===f[0]?' selected':'')+'>'+esc(f[1])+'</option>'; }).join('')+'</select>':'')+'</div>';
+  var vis=all.filter(PASS[D.f]).filter(function(r){ return (!D.fam||r.t.fam===D.fam)&&(!q||(r.s.n+' '+r.s.id+' '+(r.s.d||'')).toLowerCase().indexOf(q)>=0); });
+  if(!vis.length) return h+'<div class="p-empty">No lessons match.</div>';
+  var lim=120+D.more, shown=0, cur=null, curL='~';
+  vis.forEach(function(r){ if(shown>=lim) return;
+   if(cur!==r.t){ if(cur) h+='</div>'; cur=r.t; curL='~'; var tv=vis.filter(function(x){ return x.t===r.t; });
+    var fl=tv.filter(function(x){ return x.st==='flag'; }).length, td=tv.filter(PASS.todo).length, pl=tv.filter(PASS.plan).length;
+    h+='<div class="dpt-tr"><h3>'+esc(r.t.name)+'</h3><span class="p-small2">'+tv.length+' lesson'+(tv.length===1?'':'s')+(fl?' · '+fl+' flagged':'')+(td?' · '+td+' to review':'')+(pl?' · '+pl+' not built yet':'')+'</span>';
+    if(D.f==='all'&&!q&&r.t.empty&&r.t.empty.length) h+=r.t.empty.map(function(L){ var k='E:'+r.t.key+':'+L, op=D.form&&D.form.id===k;
+     return '<div class="dpt-l"><div class="dpt-m"><span class="dpt-b pl">Empty level</span><span class="dpt-n">'+esc(LV(r.t,L))+': no lessons yet</span></div>'+(op?formHTML('ask',k):'<div class="dpt-acts"><button class="p-btn p-light" data-pp="ask" data-id="'+esc(k)+'">Ask for one</button></div>')+'</div>'; }).join(''); }
+   var L2=r.s.lv==null?'-':r.s.lv; if(L2!==curL){ curL=L2; h+='<div class="dpt-lv">'+esc(LV(r.t,r.s.lv))+'</div>'; }
+   h+=lessonRow(r,can); shown++; });
+  if(cur) h+='</div>';
+  if(vis.length>lim) h+='<p style="text-align:center"><button class="p-btn p-light" data-pp="more">Show more ('+(vis.length-lim)+' left)</button></p>';
+  return h; }
+
+ /* To do (dpTodo / dpTask) */
+ function todoHTML(){ var T=D.todo; if(!T) return '<p class="p-lead">Loading…</p>'; if(T.err) return '<div class="p-note">'+esc(T.err)+'</div>';
+  var tk=T.tasks||[], rp=T.reports||[], fx=T.fixes||[], rt=T.reteach||[], ppl=T.people||[], h='';
+  h+='<div class="dpt-top"><span class="dpt-sp"></span><button class="p-btn p-light" data-pp="reload">Refresh</button></div>';
+  h+='<section class="dpt-sec"><h3>Our task list</h3>'+(tk.length?tk.map(function(t){ var late=t.status!=='done'&&t.due&&t.due<T.today;
+    return '<div class="dpt-row'+(t.status==='done'?' done':'')+'"><div class="dpt-m"><b>'+esc(t.text)+'</b><div class="p-small2">'+(t.ownerName?'For '+esc(t.ownerName)+' · ':'')+(t.due?(late?'<b style="color:#b42318">Late: '+esc(t.due)+'</b>':'Due '+esc(t.due))+' · ':'')+'by '+esc(t.by)+(t.status==='done'?' · done by '+esc(t.doneBy)+' '+esc(t.doneAt):'')+'</div></div>'
+     +'<div class="dpt-acts"><button class="p-btn'+(t.status==='done'?' p-light':'')+'" data-pp="tk" data-w="'+(t.status==='done'?'reopen':'done')+'" data-id="'+esc(t.id)+'">'+(t.status==='done'?'Reopen':'Done')+'</button><button class="p-btn p-red" data-pp="tk" data-w="remove" data-id="'+esc(t.id)+'">Remove</button></div></div>'; }).join(''):'<p class="p-small2">No tasks yet.</p>')
+   +'<div class="dpt-add"><input class="p-in" id="dptT" maxlength="300" placeholder="A new task…" autocomplete="off" aria-label="New task"><select class="p-in" id="dptO" aria-label="For whom"><option value="">For anyone</option>'+ppl.map(function(p){ return '<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>'; }).join('')+'</select><input class="p-in" id="dptD" type="date" aria-label="Due date"><button class="p-btn" data-pp="tadd">Add</button></div></section>';
+  h+='<section class="dpt-sec"><h3>Problem reports</h3>'+(rp.length?rp.map(function(x,i){ return '<div class="dpt-row"><div class="dpt-m"><button type="button" class="p-nm" data-pp="see" data-id="'+esc(x.skill)+'">'+esc(x.skillName)+'</button> · '+x.n+' report'+(x.n>1?'s':'')+'<div class="p-small2">“'+esc(x.item)+'”'+(Object.keys(x.reasons||{}).length?' · '+esc(Object.keys(x.reasons).join(', ')):'')+(x.notes&&x.notes.length?' · '+esc(x.notes.join(' | ')):'')+'</div></div><div class="dpt-acts"><button class="p-btn p-light" data-pp="rep" data-i="'+i+'">Mark fixed</button></div></div>'; }).join(''):'<p class="p-small2">No open problem reports.</p>')+'</section>';
+  if(fx.length) h+='<section class="dpt-sec"><h3>Known errors to fix</h3>'+fx.map(function(f){ return '<div class="dpt-row'+(f.done?' done':'')+'"><div class="dpt-m">'+esc(f.text)+'<div class="p-small2">'+(f.skill?'<button type="button" class="p-nm" data-pp="see" data-id="'+esc(f.skill)+'">'+esc(f.skillName||f.skill)+'</button>':'')+(f.done?(f.skill?' · ':'')+'Fixed by '+esc(f.doneBy)+' '+esc(f.doneAt):'')+'</div></div><div class="dpt-acts"><button class="p-btn p-light" data-pp="fix" data-w="'+(f.done?'fixopen':'fixdone')+'" data-k="'+esc(f.key)+'">'+(f.done?'Reopen':'Done')+'</button></div></div>'; }).join('')+'</section>';
+  if(rt.length) h+='<section class="dpt-sec"><h3>Questions boys keep missing (last 14 days)</h3>'+rt.map(function(x){ return '<div class="dpt-row"><div class="dpt-m"><b>'+x.missPct+'% missed</b> · <button type="button" class="p-nm" data-pp="see" data-id="'+esc(x.skill)+'">'+esc(x.name)+'</button><div class="p-small2">“'+esc(x.item)+'” · '+x.boys+' boys · '+x.tries+' tries'+(x.help?' · '+x.help+' asked for help':'')+'</div></div></div>'; }).join('')+'</section>';
+  return h; }
+
+ /* Boys (dpOpen) */
+ function boysHTML(){ var O=D.open; if(!O) return '<p class="p-lead">Loading…</p>'; if(O.err) return '<div class="p-note">'+esc(O.err)+'</div>';
+  if(!O.boys.length) return '<div class="p-empty">No boys here yet. A boy shows here once his grade is set or he starts a lesson here.</div>';
+  var q=D.bq.trim().toLowerCase(), L=O.boys.filter(function(b){ return !q||b.name.toLowerCase().indexOf(q)>=0; });
+  return '<div class="dpt-bar"><input class="p-in" id="dptB" value="'+esc(D.bq)+'" placeholder="Find a boy…" autocomplete="off" aria-label="Find a boy"></div>'
+   +'<div class="dpt-tw" data-keep="1"><table class="dpt-t"><thead><tr><th>Boy</th><th>Grade</th><th>Started here</th><th>Mastered here</th><th>Last active</th></tr></thead><tbody>'
+   +L.slice(0,300).map(function(b){ return '<tr><td><button type="button" class="p-nm" data-boy="'+esc(b.id)+'">'+esc(b.name)+'</button></td><td>'+esc(GR(b.grade))+'</td><td>'+b.started+'</td><td>'+b.mastered+'</td><td>'+esc(ago(b.last))+'</td></tr>'; }).join('')+'</tbody></table></div>'; }
+
+ /* People (dpOpen members; dpAdmin staff list for the Head of School; dpSave) */
+ function peopleHTML(){ var O=D.open; if(!O) return '<p class="p-lead">Loading…</p>'; if(O.err) return '<div class="p-note">'+esc(O.err)+'</div>';
+  var r=role(), canRm=r==='hos'||r==='head', m=O.members||[];
+  var h='<section class="dpt-sec"><h3>Who is in it</h3>'+(m.length?m.map(function(p){ return '<div class="dpt-row"><div class="dpt-m"><b>'+esc(p.name)+'</b> <span class="dpt-b'+(p.role==='head'?' td':'')+'">'+(p.role==='head'?'Department head':'Member')+'</span></div>'
+    +(canRm&&(r==='hos'||p.role!=='head')?'<div class="dpt-acts"><button class="p-btn p-red" data-pp="prm" data-s="'+esc(p.id)+'">Take out</button></div>':'')+'</div>'; }).join(''):'<p class="p-small2">No one yet.</p>');
+  if(r==='hos'){ var A=D.admin; h+=A?'<div class="dpt-add"><select class="p-in" id="dptS" aria-label="Person"><option value="">Add a person…</option>'+A.staff.filter(function(s){ return !m.some(function(p){ return p.id===s.id; }); }).map(function(s){ return '<option value="'+esc(s.id)+'">'+esc(s.name)+'</option>'; }).join('')+'</select>'
+    +'<select class="p-in" id="dptR" aria-label="As"><option value="member">as a member</option><option value="head">as department head</option></select><button class="p-btn" data-pp="padd">Add</button></div>':'<p class="p-small2">Loading the staff list…</p>'; }
+  else if(r==='head') h+='<p class="p-small2">The Head of School adds new people.</p>';
+  return h+'</section>'; }
+
+ /* ---------- the drawer: make a department; lessons in no department (Head of School) ---------- */
+ function drawer(h){ $('tpPn').innerHTML='<button class="p-x" data-x="1">Close ✕</button>'+h; $('tpDr').hidden=false; }
+ function mkHTML(){ var g='<option value="">–</option>'+['K','1','2','3','4','5','6','7','8'].map(function(x,i){ return '<option value="'+i+'">'+x+'</option>'; }).join('');
+  return '<h2>Make a department</h2><div class="dpt-frm"><label>Name<input class="p-in" id="dpmN" maxlength="40" placeholder="Kindergarten Math"></label><label>Icon (one emoji)<input class="p-in" id="dpmI" maxlength="4" placeholder="⭐" style="max-width:90px"></label>'
+   +'<div><b style="font-size:14px">Subjects</b><div class="dpt-ck">'+FAM.map(function(f){ return '<label><input type="checkbox" class="dpmS" value="'+f[0]+'"> '+esc(f[1])+'</label>'; }).join('')+'</div></div>'
+   +'<div class="dpt-g2"><label>Grades from<select class="p-in" id="dpmG0">'+g+'</select></label><label>to<select class="p-in" id="dpmG1">'+g+'</select></label></div>'
+   +'<label>Lesson codes (optional)<input class="p-in" id="dpmP" placeholder="LK.TRY or MATH.FRAC"></label><label>What it is for (one line)<input class="p-in" id="dpmGo" maxlength="120"></label>'
+   +'<p class="p-small2">Everything you pick must match: Math with grades K to K is Kindergarten Math.</p><button class="p-btn" data-pp="mkgo">Make it</button></div>'; }
+ function unsHTML(){ var A=D.admin; if(!A) return '<h2>Lessons in no department</h2><p class="p-lead">Loading…</p>';
+  var opt=A.depts.map(function(d){ return '<option value="'+esc(d.id)+'">'+esc(d.icon+' '+d.name)+'</option>'; }).join('');
+  return '<h2>Lessons in no department</h2><p class="p-small2">'+A.unsortedCount+' lessons'+(A.unsortedCount>A.unsorted.length?' (the first '+A.unsorted.length+' here)':'')+'.</p>'
+   +(A.unsorted.length?A.unsorted.map(function(u){ return '<div class="dpt-row"><div class="dpt-m"><b>'+esc(u.name)+'</b><div class="p-small2">'+esc(u.id)+'</div></div><div class="dpt-acts"><select class="p-in" data-mv="'+esc(u.id)+'" aria-label="Department" style="width:auto">'+opt+'</select><button class="p-btn" data-pp="move" data-id="'+esc(u.id)+'">Put it there</button></div></div>'; }).join(''):'<p class="p-lead">✅ Every lesson is in a department.</p>'); }
+
+ /* ---------- actions ---------- */
+ function task(text,done){ return call('dpTask',tok(),D.id,'add',{text:text}).then(function(r){ D.todo=r; D.form=null; say(done||'Added to the to do list.'); K.render(); }); }
+ function fail(b){ return function(e){ if(b) b.disabled=false; toast(msg(e)); }; }
+ function findRow(id){ var x=null; rows().forEach(function(r){ if(r.id===id) x=r; }); return x; }
+ function click(d,b){ var a=d.pp;
+  if(a==='open'){ openDept(d.id); return; }
+  if(a==='home'){ D.id=''; D.said=''; D.rm=false; K.render(); return; }
+  if(a==='tab'){ D.tab=d.t; D.form=null; D.said=''; K.render(); if(d.t==='people'&&hos()&&!D.admin) loadAdmin(); return; }
+  if(a==='f'){ D.f=d.v; D.more=0; K.render(); return; }
+  if(a==='more'){ D.more+=200; K.render(); return; }
+  if(a==='see'){ if(TL_PORTAL.play) TL_PORTAL.play('kid:'+d.id); return; }
+  if(a==='flag'||a==='task'||a==='ask'){ D.form={kind:a,id:d.id}; D.said=''; K.render(); var f=$('dptF'); if(f) f.focus(); return; }
+  if(a==='fx'){ D.form=null; K.render(); return; }
+  if(a==='fsave'){ var F=D.form, v=($('dptF')||{}).value||''; v=v.trim(); if(!F) return;
+   if(F.kind==='flag'){ if(v.length<3){ toast('Write what needs fixing.'); return; } b.disabled=true; review(F.id,'flag',v,b); return; }
+   b.disabled=true;
+   if(F.kind==='task'){ if(v.length<3){ b.disabled=false; toast('Write the task first.'); return; } var r=findRow(F.id); task('['+F.id+(r?' '+r.s.n:'')+'] '+v).catch(fail(b)); return; }
+   var m=/^E:([^:]+):(\d+)$/.exec(F.id), txt;
+   if(m){ var t=((D.map&&D.map.tracks)||[]).filter(function(x){ return x.key===m[1]; })[0]; txt='Need a lesson: '+(t?t.name:m[1])+', '+(t?LV(t,Number(m[2])):'Level '+m[2]); }
+   else { var r2=findRow(F.id); txt='Need a lesson: '+(r2?r2.s.n+' ('+F.id+'), '+LV(r2.t,r2.s.lv)+' of '+r2.t.name:F.id); }
+   task((txt+'. '+v).replace(/\.\s*$/,'.').trim(),'Asked. It is on the to do list.').catch(fail(b)); return; }
+  if(a==='rv'){ b.disabled=true; review(d.id,d.s,'',b); return; }
+  if(a==='reload'){ D.todo=null; K.render(); loadTodo(); return; }
+  if(a==='tadd'){ var tx=(($('dptT')||{}).value||'').trim(); if(tx.length<3){ toast('Write the task first.'); return; } b.disabled=true;
+   call('dpTask',tok(),D.id,'add',{text:tx,owner:($('dptO')||{}).value||'',due:($('dptD')||{}).value||''}).then(function(r){ D.todo=r; say('Task added.'); K.render(); }).catch(fail(b)); return; }
+  if(a==='tk'||a==='fix'){ b.disabled=true; call('dpTask',tok(),D.id,d.w,a==='fix'?{key:d.k}:{id:d.id}).then(function(r){ D.todo=r;
+    say(d.w==='remove'?'Task removed.':d.w==='done'||d.w==='fixdone'?'Marked done.':'Opened again.'); K.render(); }).catch(fail(b)); return; }
+  if(a==='rep'){ var x=((D.todo&&D.todo.reports)||[])[Number(d.i)]; if(!x) return; b.disabled=true;
+   call('dpTask',tok(),D.id,'report',{skill:x.skill,item:x.item}).then(function(r){ D.todo=r; say('Marked fixed: '+x.skillName+'.'); K.render(); }).catch(fail(b)); return; }
+  if(a==='prm'||a==='padd'){ var sid=a==='prm'?d.s:(($('dptS')||{}).value||''), rl=a==='prm'?'':(($('dptR')||{}).value||'member'); if(!sid){ toast('Pick a person first.'); return; } b.disabled=true;
+   call('dpSave',tok(),'member',{dept:D.id,staff:sid,role:rl}).then(function(){ return call('dpOpen',tok(),D.id); }).then(function(r){ D.open=r; say(a==='prm'?'Taken out of the department.':'Added.'); K.render(); loadTodo(); }).catch(fail(b)); return; }
+  if(a==='rm1'){ D.rm=true; K.render(); return; }
+  if(a==='rm0'){ D.rm=false; K.render(); return; }
+  if(a==='retire'){ b.disabled=true; call('dpDeptRetire',tok(),D.id).then(function(r){ D.admin=r; D.id=''; D.rm=false; say('Removed. Its lessons stay where they are.'); K.render(); loadMine(); }).catch(fail(b)); return; }
+  if(a==='mk'){ drawer(mkHTML()); return; }
+  if(a==='uns'){ drawer(unsHTML()); return; }
+  if(a==='mkgo'){ var v2=function(id){ return (($(id)||{}).value||'').trim(); };
+   var o={name:v2('dpmN'),icon:v2('dpmI'),g0:v2('dpmG0'),g1:v2('dpmG1'),pre:v2('dpmP'),goal:v2('dpmGo'),subj:[].map.call(document.querySelectorAll('#tpPn .dpmS:checked'),function(x){ return x.value; })};
+   b.disabled=true; call('dpDeptAdd',tok(),o).then(function(r){ D.admin=r; $('tpDr').hidden=true; say('Made: '+o.name+'. Open it to add people.'); loadMine(); K.render(); }).catch(fail(b)); return; }
+  if(a==='move'){ var sel=document.querySelector('#tpPn [data-mv="'+d.id+'"]'), dep=sel?sel.value:''; b.disabled=true;
+   call('dpSave',tok(),'move',{skill:d.id,dept:dep}).then(function(){ return call('dpAdmin',tok()); }).then(function(r){ D.admin=r; drawer(unsHTML()); toast('Put in '+(sel?sel.options[sel.selectedIndex].text:'the department')+'.'); loadMine(); }).catch(fail(b)); return; }
+ }
+ function review(id,s,note,b){ call('dpReview',tok(),D.id,id,s,note).then(function(r){ D.curr=r; D.form=null;
+   ((D.map&&D.map.tracks)||[]).forEach(function(t){ t.skills.forEach(function(x){ if(x.id===id) x.rv=s; }); });
+   var rr=findRow(id), nm=rr?rr.s.n:id; say((s==='ok'?'Approved: ':s==='flag'?'Flagged: ':'Cleared: ')+nm+'.'); K.render(); }).catch(fail(b)); }
+ function input(e){ var id=e.target.id;
+  if(id==='dptQ'||id==='dptB'){ if(id==='dptQ'){ D.q=e.target.value; D.more=0; } else D.bq=e.target.value; clearTimeout(D.qt);
+   D.qt=setTimeout(function(){ K.render(); var x=$(id); if(x){ x.focus(); x.setSelectionRange(x.value.length,x.value.length); } },200); return; }
+  if(id==='dptFam'){ D.fam=e.target.value; D.more=0; K.render(); } }
+ TL_PORTAL.add('dept',{ load:load, html:function(){ return D.id?deptHTML():homeHTML(); }, click:click, input:input });
+})();
+</script>
