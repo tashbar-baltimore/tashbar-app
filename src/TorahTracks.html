@@ -3996,8 +3996,8 @@ function map(k){ const R=REG[k]; if(!R) return; shut(); try{ if(A.st){ A.st.ttLa
  ov.innerHTML='<div class="tt-hd"><h2>'+R[2]+' '+E(R[3])+'</h2><button data-tj="pass">🛂</button>'+(window.TLK?TLK.x('data-tj="x"',''):'<button data-tj="x" aria-label="Close">✕</button>')+'</div><div class="tt-in">'
   +'<div class="tt-guide"><div class="av">🧑‍🏫</div><div><b>Your guide</b><p>'+gd+'</p></div></div>'
   +'<div class="tt-path">'+L.map((id,i)=>{ const ok=done(id), nx=id===x; return '<button type="button" class="tt-st'+(i%2?' r':'')+(ok?' ok':'')+(nx?' nx':'')+'" data-tj="pv" data-id="'+id+'"><span class="tt-dot">'+(ok?'✓':(nx?'⭐':(i+1)))+'</span><span class="tt-lb"><b>'+E(short(TT[id].name))+'</b><small>'+GR[lvl(id)]+(ok?' · stamped ✓':'')+'</small></span></button>'; }).join('')+'</div></div>';
- document.body.appendChild(ov); try{ if(window.TLK&&TLK.sfx&&TLK.sfx('enter')){} else if(typeof SND!=='undefined') SND.tap(); }catch(e){}
- const nx=ov.querySelector('.tt-st.nx'); if(nx) setTimeout(()=>nx.scrollIntoView({block:'center'}),150); }
+ document.body.appendChild(ov); try{ if(window.TLK&&TLK.sfx&&(TLK.sfx('portal')||TLK.sfx('enter'))){} else if(typeof SND!=='undefined') SND.tap(); }catch(e){}
+ const nx=ov.querySelector('.tt-st.nx'); if(nx) setTimeout(()=>{ nx.scrollIntoView({block:'center'}); try{ if(window.TLK&&TLK.sfx) TLK.sfx('step'); }catch(e){} },150); }
 function preview(id){ const k=id.split('.')[1], R=REG[k]; document.querySelectorAll('.tt-pv').forEach(x=>x.remove()); const sk=TT[id];
  const pv=document.createElement('div'); pv.className='tt-pv'; pv.style.cssText='--c:'+R[0]+';--b:'+R[1];
  pv.innerHTML='<h3>'+R[2]+' '+E(sk.name)+'</h3><p>'+E(opener(id))+'</p>'+(sk.peg?'<p class="peg">🔑 Remember: '+E(sk.peg.show)+'</p>':'')+'<p style="font-size:13px;color:#64748b">'+GR[lvl(id)]+' · learn it, try it together, practice in 4 ways, then show what you know'+(done(id)?' · already stamped ✓':'')+'</p>'
@@ -4012,7 +4012,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closes
  if(a==='trk'){ e.preventDefault(); map(b.dataset.k); return; }
  if(a==='pv'){ try{ if(window.TLK&&TLK.sfx) TLK.sfx('pop'); }catch(x){} preview(b.dataset.id); return; }
  if(a==='pvx'){ try{ if(window.TLK&&TLK.sfx) TLK.sfx('close'); }catch(x){} document.querySelectorAll('.tt-pv').forEach(x=>x.remove()); return; }
- if(a==='pass'){ try{ if(window.TLK&&TLK.sfx) TLK.sfx('open'); }catch(x){} passport(); return; }
+ if(a==='pass'){ try{ if(window.TLK&&TLK.sfx) TLK.sfx('paper')||TLK.sfx('open'); }catch(x){} passport(); return; }
  if(a==='x'){ shut(); try{ render(); }catch(x){} return; }
  if(a==='go'){ const id=b.dataset.id; try{ if(window.TLK&&TLK.sfx) TLK.sfx('lesson'); }catch(x){} shut(); try{ A.st&&(A.st.ttLast=id.split('.')[1]); A.overlay=null; startMission('LK',id,'skill'); }catch(x){ console.error('TorahTracks start',x); } return; } });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.querySelector('.tt-ov,.tt-pv')) shut(); });
