@@ -37,8 +37,9 @@ module.exports.page = async function (pg) {
     if (pp) { const x = pp.querySelectorAll('.tlk-x'); o.xs = x.length; const r = x[0] && x[0].getBoundingClientRect(), c = pp.querySelector('.shk-card').getBoundingClientRect(); o.xTR = !!(r && r.left > c.left + c.width / 2 && r.top < c.top + 80); o.popKit = onlyKit(pp); }
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); await sleep(30); o.escClosed = !document.getElementById('shk-zz-pop') && closed === 'x';
     K.pop({ id: 'zz-pop', title: 'Again' }); const sc = document.querySelector('#shk-zz-pop .shk-scrim'); sc && sc.click(); await sleep(30); o.outClosed = !document.getElementById('shk-zz-pop');
+    document.querySelectorAll('.shk-fly').forEach(x => x.remove());   /* a landing flight left by an earlier test on the same page */
     let opened = 0; K.fly('c', () => { opened++; }, { force: true }); o.flyOpenedFirst = opened === 1; await sleep(80);
-    const f = document.querySelector('.shk-fly'); o.flyShown = !!f; f && f.click(); await sleep(500); o.flyGone = !document.querySelector('.shk-fly');
+    const f = document.querySelector('.shk-fly'); o.flyShown = !!f; f && f.click(); await sleep(500); o.flyGone = !!f && !document.body.contains(f);   /* the flight he tapped is gone */
     o.workDone = typeof K.workDone === 'function' && [true, false, null].includes(K.workDone()); K.unplace('zz-test'); o.unlisted = !K.places().some(d => d.id === 'zz-test'); o.left = K.open.length;
     return o;
   });
