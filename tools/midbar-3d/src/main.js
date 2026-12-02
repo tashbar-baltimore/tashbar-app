@@ -104,7 +104,7 @@ async function boot() {
   AU.mute(!S.sound); S.rn = S.p.rn || 'ari'; R.reduce = S.reduce;
   const lid = LE.current(S.p), wid = worldOf(lid);
   const fonts = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('700 64px MD3Heb', 'בָּ'), document.fonts.ready]).catch(() => {}) : Promise.resolve();
-  await Promise.all([fonts, S.stand ? null : whenAll(basicPics(S.rn).concat(worldPics(wid)), 6000)]);
+  await Promise.all([fonts, S.stand ? null : whenAll(basicPics(S.rn).concat(worldPics(wid)), 6000), S.stand ? null : whenAll(['dash-run-' + S.rn], 45000)]);   /* his own runner picture: wait for it (no stand-in boy) */
   await goWorld(wid); setRunner(S.rn, D); setFriends(freed());
   resize(); document.body.classList.add('ready'); requestAnimationFrame(frame); title();
   post({ t: 'ready', w: wid, lv: lid, stars: LE.stars(S.p, lid), soon: !playable(lid) });
@@ -177,7 +177,7 @@ async function runScene(o) {
   closeCamp();   /* a run never starts under his camp */
   const lid = o.lid, wid = worldOf(lid), lv = D.level(lid);
   screen('<div class="m3-scr"><div class="m3-card"><p class="m3-line">Getting the path ready…</p></div></div>', 'loading');
-  const fr = o.place ? [] : freed(); if (!S.stand) await whenAll(['dash-ride-' + S.rn].concat(fr.map((id) => 'dash-run-' + id)), 4000);
+  const fr = o.place ? [] : freed(); if (!S.stand) await Promise.all([whenAll(['dash-ride-' + S.rn].concat(fr.map((id) => 'dash-run-' + id)), 4000), whenAll(['dash-run-' + S.rn], 30000)]);
   await goWorld(wid); setRunner(S.rn, D); setFriends(fr); applyLook(); const badges0 = badgesHave();
   const focus = S.focus && !o.place, stormOn = !focus && !o.place && !o.fix;
   RC = { o, src: o.place || o.run, lid, wid, n: 0, total: o.run ? o.run.plan.queue.length : 14, pts: 0, combo: 0, best: 0, phase: '', learned: [], missed: [], seals: 0, okN: 0, esc: null, escDone: false, chestDue: false, ended: false,

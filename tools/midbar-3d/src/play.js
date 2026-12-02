@@ -43,7 +43,7 @@ function lookTick(dt, t, riding, H2) {
 }
 
 /* ---------------- the boy, his camel, his friends ---------------- */
-let boy = null, boyShadow = null, fallback = null, camel = null, rider = null, BT = {};
+let boy = null, boyShadow = null, camel = null, rider = null, BT = {};
 function sheet(base, n) { const j = joined(base); if (!j) return null; const t = tex(j); t.repeat.set(1 / n, 1); return { t, n, fw: j.width / n, fh: j.height }; }
 export function setRunner(id, D) {
   const sh = D.sheets[id] || D.sheets.ari; BT = { run: sheet('dash-run-' + id, 10), moves: sheet('dash-moves-' + id, 6), ride: sheet('dash-ride-' + id, 2), camel: sheet('dash-camel-run', 6), runH: sh.run, movesH: sh.moves, rideH: (D.ride || {})[id], camelH: (D.ride || {}).camel };
@@ -52,16 +52,7 @@ export function setRunner(id, D) {
     camel = billboard(T.glow, 1, 1, { color: 0xfff6ea }); rider = billboard(T.glow, 1, 1, { color: 0xffffff, fog: false }); camel.visible = rider.visible = false; }
   if (BT.camel) { camel.material.map = BT.camel.t; camel.customDepthMaterial.map = BT.camel.t; camel.material.needsUpdate = camel.customDepthMaterial.needsUpdate = true; }
   if (BT.ride) { rider.material.map = BT.ride.t; rider.customDepthMaterial.map = BT.ride.t; rider.material.needsUpdate = rider.customDepthMaterial.needsUpdate = true; }
-  boy.visible = !!BT.run; if (!BT.run) { if (!fallback) fallback = codeBoy(); fallback.visible = true; } else if (fallback) fallback.visible = false;
-}
-/* drawn in code when the runner's pictures are not here (a plain preview): a boy with a white shirt, dark trousers and a kippah */
-function codeBoy() {
-  const g = new THREE.Group(), skin = new THREE.MeshStandardMaterial({ color: 0xf0c49a, roughness: 0.7 }), shirt = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8 }), dark = new THREE.MeshStandardMaterial({ color: 0x2b2b3a, roughness: 0.8 });
-  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 0.5, 4, 8), shirt); torso.position.y = 1.05; const head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 14, 10), skin); head.position.y = 1.6;
-  const kip = new THREE.Mesh(new THREE.SphereGeometry(0.17, 12, 6, 0, Math.PI * 2, 0, 1.0), dark); kip.position.y = 1.7;
-  const legs = [-1, 1].map((s) => { const l = new THREE.Mesh(new THREE.CapsuleGeometry(0.1, 0.55, 3, 6).translate(0, -0.32, 0), dark); l.position.set(s * 0.13, 0.75, 0); g.add(l); return l; });
-  const arms = [-1, 1].map((s) => { const a = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.45, 3, 6).translate(0, -0.25, 0), shirt); a.position.set(s * 0.36, 1.3, 0); g.add(a); return a; });
-  g.add(torso, head, kip); g.traverse((m) => { if (m.isMesh) m.castShadow = true; }); g.legs = legs; g.arms = arms; scene.add(g); return g;
+  boy.visible = !!BT.run;   /* only the real painted boy (orders 1-2) ever runs: no stand-in drawn in code (HoS 2026-12-02: "keep the original characters"); the game waits for his picture */
 }
 export function setFriends(ids) {
   R.friends.forEach((f) => scene.remove(f.m)); R.friends = [];
@@ -329,8 +320,7 @@ export function draw(dt, rdt) {
     frameOf(s, frame); const bh = BOY_H * hh[1] / hh[2]; boy.scale.set(bh * hh[0] / hh[1] * sx, bh * sy, 1);
     boy.position.set(P.x, P.y + fallY + (R.on && !P.air && P.fall <= 0 && !reduce ? Math.abs(Math.sin(t * 15)) * 0.04 : 0), P.z);
     boy.rotation.set(0, 0, 0); boy.rotation.y = Math.atan2(camera.position.x - P.x, camera.position.z - P.z) * (R.finPose ? 1 : 0.6); boy.rotateZ(rot); boy.visible = !R.ride;
-  } else if (fallback) { fallback.position.set(P.x, P.y, P.z); fallback.rotation.y = Math.PI; const k = P.speed > 0.5 ? Math.sin(P.dist * 2.8) : 0; fallback.legs[0].rotation.x = k * 0.8; fallback.legs[1].rotation.x = -k * 0.8; fallback.arms[0].rotation.x = -k * 0.7; fallback.arms[1].rotation.x = k * 0.7;
-    fallback.rotation.z = P.fall > 0 && P.fallWall ? 1.2 * Math.sin(Math.PI * clamp((1.5 - P.fall) / 1.5, 0, 1)) : 0; fallback.visible = !R.ride; }
+  }
   /* the camel ride: the camel runs, he rides on top */
   const riding = R.ride && BT.camel && BT.ride; camel.visible = rider.visible = !!riding;
   if (riding) { const ch = BT.camelH, H2 = 2.7, cf = Math.floor(P.dist / 0.9) % 6; frameOf(BT.camel, cf); camel.scale.set(H2 * ch[1] / ch[2] * ch[0] / ch[1], H2 * ch[1] / ch[2], 1); camel.position.set(P.x, P.y + (reduce ? 0 : Math.abs(Math.sin(t * 9)) * 0.06), P.z);
