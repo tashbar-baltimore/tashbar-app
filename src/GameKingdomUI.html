@@ -297,10 +297,10 @@
   function homeScreen(note) {
     S.screen = 'home'; S.anim = null; home(); var v = S.view, k = K(), n = v.next, live = (S.regions || []).filter(function (R) { return R.live; });
     var lit = v.light.lit, R0 = n ? regionOf(n.region) : live[0], nx = R0 ? nextOf(R0) : '';
-    var line = lit ? 'You lit ' + lit + (lit === 1 ? ' lantern' : ' lanterns') + ' in the Kingdom. Every level you master lights one more.' : 'Master a level in a game, and its lantern lights up here.';
+    var line = lit && lit === v.light.of ? 'You lit all ' + lit + ' lanterns! Every island that is awake shines.' : lit ? 'You lit ' + lit + (lit === 1 ? ' lantern' : ' lanterns') + ' in the Kingdom. Every level you master lights one more.' : 'Master a level in a game, and its lantern lights up here.';
     S.say = (note ? note + ' ' : '') + line + (nx ? ' ' + nx : '') + (n ? ' Your next step: ' + n.text + '.' : '');
     paint(top('My Kingdom') + '<div class="kd-card kd-home">' + (note ? '<p><b>' + esc(note) + '</b></p>' : '') + '<div class="kd-pills">' + pills() + '</div><p>' + esc(line) + '</p>' + (nx ? '<p class="kd-soft">' + esc(nx) + '</p>' : '') +
-      '<div class="kd-acts">' + (n ? k.main('Go: ' + n.text, 'data-kd="play" data-id="' + esc(n.game) + '"') : '<p>Every level is mastered. The whole Kingdom shines!</p>') + '</div></div>');
+      '<div class="kd-acts">' + (n ? k.main('Go: ' + n.text, 'data-kd="play" data-id="' + esc(n.game) + '"') : '<p>More islands will wake up soon. Keep your bridges strong!</p>') + '</div></div>');
     S.dirty = true;
   }
   function regionScreen(id) {
