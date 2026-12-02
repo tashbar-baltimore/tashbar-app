@@ -4,7 +4,7 @@
       top bar (name, streak, level ring, bank, My Rebbe, sound) -> TODAY'S PLAN (the obligatory lessons, one big Start button)
       next to Today's Quest -> WHAT'S NEW -> PICK AN ADVENTURE (every add-on once, as a tile; a tile opens its full panel in a drawer)
       -> MY PROGRESS (tabs: Journey map, Badges, Bank, My week).
-      It does NOT rebuild any panel: it calls the page's own vHub(), then moves the same pieces (same buttons, same data-act) into place.
+      (2026-12-02: the old hub page it once rearranged is deleted.)
       If anything fails, the old home shows (try/catch). Obligatory = Math, Reading, Writing, Limudei Kodesh + Science or Social Studies (one each day) (HoS 2026-11-13).
    2. FX for every boy: a bigger cursor, a splash on every tap/click, a coin pop on each right answer, and a dramatic "cha-ching"
       (register sound, coins flying to the bank, count-up) whenever the bank balance goes up. Display only: the server sets every amount.
@@ -19,7 +19,7 @@
    like a sword trail: small splashes every ~22 px along the path, at most 60 trail pieces on screen. Off with HP_FX, and with RM (reduced motion).
    A Tashbar Store tap blast (StoreKid.html, window.tlTapStyle) changes its colors or pictures. window.tlSplash(x,y,trail,style) is used by the Store's bonuses. */
 (function(){
-if(typeof render!=='function'||typeof A==='undefined'||typeof vHub!=='function') return;
+if(typeof render!=='function'||typeof A==='undefined') return;
 window.HOME_PLUS_LIVE = true;
 window.HP_FX = true;
 /* FINGER EFFECTS SWITCH (2026-11-30; staff: "some people are saying that it's annoying ... you can turn like an off switch"):

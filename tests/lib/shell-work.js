@@ -86,7 +86,7 @@ module.exports.page = async function (pg, map) {
         o.tree = !!tp && tp.querySelectorAll('.tlk-back').length === 1 && onlyKit(tp) && tp.querySelectorAll('.shw-node').length > 0;
         const bk = tp && tp.querySelector('.tlk-back'); bk && bk.click(); await sleep(60); o.treeBack = !document.getElementById('shk-shw-tree') && !!document.getElementById('shk-map');
         /* All my lessons lives on My map (HoS 2026-12-01, docs/SHELL-ROUTES-AUDIT.md): it opens with the round Back, which returns to the map */
-        const al = p.querySelector('.tlk-quiet[data-shp="lessons"]'); al && al.click(); await sleep(80); const ap = document.getElementById('shk-profile-lessons');
+        const al = p.querySelector('.shk-ltags [data-shp="lessons"]'); al && al.click(); await sleep(80); const ap = document.getElementById('shk-profile-lessons');
         o.allLessons = !!ap && ap.querySelectorAll('.tlk-back').length === 1 && onlyKit(ap); const ab = ap && ap.querySelector('.tlk-back'); ab && ab.click(); await sleep(60);
         o.allBack = !document.getElementById('shk-profile-lessons') && !!document.getElementById('shk-map'); }
       /* a mastered step: the Trail fetches his fresh map (kmMyMap) */
