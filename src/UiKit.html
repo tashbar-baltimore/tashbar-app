@@ -161,12 +161,12 @@ var EV={
   type:{f:['sfx-type-1','sfx-type-2','sfx-type-3','sfx-type-4'],v:.22,g:'type'},
   flip:{f:['sfx-flip-1','sfx-flip-2','sfx-flip-3'],v:.5,g:'fb'}, place:{f:['sfx-place-1','sfx-place-2','sfx-card-place-1','sfx-card-place-2'],v:.5,g:'fb'},
   pick:{f:['sfx-pick'],v:.35,g:'fb'}, drop:{f:['sfx-drop-1','sfx-drop-2','sfx-drop-3'],v:.5,g:'fb'}, snap:{f:['sfx-snap'],v:.45,g:'fb'},
-  pop:{f:['sfx-pop-1','sfx-pop-2'],v:.4,g:'fb'}, thunk:{f:['sfx-thunk'],v:.45,g:'fb'}, locked:{f:['sfx-locked'],v:.4,g:'fb'},
+  pop:{f:['sfx-pop-1','sfx-pop-2','sfx-plop-1','sfx-plop-2'],v:.4,g:'fb'}, thunk:{f:['sfx-thunk'],v:.45,g:'fb'}, locked:{f:['sfx-locked'],v:.4,g:'fb'},
   right:{f:['sfx-right-1','sfx-right-2','sfx-right-3','sfx-right-4','sfx-right-5','sfx-right-6','sfx-right-7','sfx-right-8','sfx-right-9','sfx-right-10'],v:.55,g:'fb'}, combo:{f:['sfx-combo-1','sfx-combo-2','sfx-combo-3','sfx-combo-4','sfx-combo-5','sfx-combo-6'],v:.5,g:'fb'},
   wrong:{f:['sfx-wrong-1','sfx-wrong-2','sfx-wrong-3','sfx-wrong-4','sfx-wrong-5'],v:.4,g:'fb'},
   done:{f:['sfx-done-1','sfx-done-2','sfx-done-3','sfx-done-4','sfx-done-5','sfx-done-6','sfx-done-7','sfx-done-8','sfx-done-9'],v:.55,g:'fb',big:1}, mastered:{f:['sfx-mastered','sfx-mastered-2','sfx-mastered-3'],v:.5,g:'fb',big:1},
   level:{f:['sfx-level-1','sfx-level-2','sfx-level-3','sfx-level-4'],v:.5,g:'fb',big:1}, badge:{f:['sfx-badge-1','sfx-badge-2','sfx-badge-3','sfx-badge-4'],v:.5,g:'fb',big:1},
-  streak:{f:['sfx-streak-1','sfx-streak-2','sfx-streak-3','sfx-streak-4','sfx-streak-5'],v:.5,g:'fb',big:1}, coin:{f:['sfx-coin-1','sfx-coin-2','sfx-coin-3','sfx-coin-stack-1','sfx-coin-stack-2'],v:.45,g:'fb'},
+  streak:{f:['sfx-streak-1','sfx-streak-2','sfx-streak-3','sfx-streak-4','sfx-streak-5'],v:.5,g:'fb',big:1}, coin:{f:['sfx-coin-1','sfx-coin-2','sfx-coin-3','sfx-coin-stack-1','sfx-coin-stack-2','sfx-coin-4','sfx-coin-5','sfx-coin-6'],v:.45,g:'fb'},
   star:{f:['sfx-star-1','sfx-star-2','sfx-star-3'],v:.45,g:'fb'}, welcome:{f:['sfx-welcome','sfx-welcome-2','sfx-welcome-3','sfx-welcome-4'],v:.5,g:'fb',big:1},
   slide:{f:['sfx-slide-1','sfx-slide-2','sfx-slide-3'],v:.5,g:'fb'}, shuffle:{f:['sfx-shuffle','sfx-card-fan'],v:.45,g:'fb'},
   dice:{f:['sfx-dice-1','sfx-dice-2'],v:.5,g:'fb'}, warp:{f:['sfx-warp-1','sfx-warp-2','sfx-door-slide'],v:.4,g:'fb'},
@@ -175,12 +175,19 @@ var EV={
   say:{f:['sfx-say-correct','sfx-say-congratulations','sfx-say-level-up','sfx-say-power-up','sfx-say-new-highscore','sfx-say-ready','sfx-say-go','sfx-say-mission-completed','sfx-say-objective-achieved','sfx-say-you-win'],v:.6,g:'voice'},
   ready:{f:['sfx-say-ready'],v:.6,g:'voice'}, go:{f:['sfx-say-go'],v:.65,g:'voice'},
   /* round 2 (HoS 2026-12-01: "is this all the sounds that we have?"): new moments */
-  bell:{f:['sfx-bell-1','sfx-bell-2'],v:.4,g:'fb'}, step:{f:['sfx-step-1','sfx-step-2','sfx-step-3','sfx-step-4'],v:.35,g:'fb'},
-  zap:{f:['sfx-zap-1','sfx-zap-2','sfx-zap-3'],v:.4,g:'fb'}, unlock:{f:['sfx-unlock-1','sfx-unlock-2'],v:.5,g:'fb'}, chest:{f:['sfx-chest'],v:.5,g:'fb'},
-  swish:{f:['sfx-swish-1','sfx-swish-2'],v:.4,g:'fb'}, bump:{f:['sfx-bump-1','sfx-bump-2'],v:.45,g:'fb'}, scan:{f:['sfx-scan'],v:.3,g:'fb'}, launch:{f:['sfx-launch'],v:.35,g:'fb'},
+  bell:{f:['sfx-bell-1','sfx-bell-2','sfx-bell-3','sfx-bell-4'],v:.4,g:'fb'}, step:{f:['sfx-step-1','sfx-step-2','sfx-step-3','sfx-step-4'],v:.35,g:'fb'},
+  zap:{f:['sfx-zap-1','sfx-zap-2','sfx-zap-3'],v:.4,g:'fb'}, unlock:{f:['sfx-unlock-1','sfx-unlock-2','sfx-unlock-3','sfx-key'],v:.5,g:'fb'}, chest:{f:['sfx-chest','sfx-box-open'],v:.5,g:'fb'},
+  swish:{f:['sfx-swish-1','sfx-swish-2','sfx-whoosh-2'],v:.4,g:'fb'}, bump:{f:['sfx-bump-1','sfx-bump-2'],v:.45,g:'fb'}, scan:{f:['sfx-scan'],v:.3,g:'fb'}, launch:{f:['sfx-launch'],v:.35,g:'fb'},
   /* the voice for timed rounds: TLK.count(n) says 1-10; round, final round, hurry up, time over, a tie, "Set" */
   count:{f:['sfx-say-1','sfx-say-2','sfx-say-3','sfx-say-4','sfx-say-5','sfx-say-6','sfx-say-7','sfx-say-8','sfx-say-9','sfx-say-10'],v:.6,g:'voice'},
   set:{f:['sfx-say-set'],v:.6,g:'voice'}, round:{f:['sfx-say-round'],v:.6,g:'voice'}, finalRound:{f:['sfx-say-final-round'],v:.6,g:'voice'},
+  /* round 3 (HoS 2026-12-02: "find more free sounds from free sites"): OpenGameArt CC0 packs and Wikimedia Commons recordings */
+  arcadeUp:{f:['sfx-arcade-up-1','sfx-arcade-up-2','sfx-arcade-up-3','sfx-arcade-up-4'],v:.4,g:'fb'}, fanfare:{f:['sfx-fanfare-1','sfx-fanfare-2','sfx-fanfare-3'],v:.45,g:'fb',big:1},
+  blip:{f:['sfx-blip-1','sfx-blip-2','sfx-blip-3','sfx-menu-1','sfx-menu-2'],v:.35,g:'fb'}, jump:{f:['sfx-jump-1','sfx-jump-2'],v:.4,g:'fb'}, land:{f:['sfx-land'],v:.4,g:'fb'},
+  portal:{f:['sfx-portal-1','sfx-portal-2'],v:.4,g:'fb'}, boing:{f:['sfx-boing-1','sfx-boing-2','sfx-boing-3'],v:.45,g:'fb'}, paper:{f:['sfx-paper-1','sfx-paper-2'],v:.45,g:'fb'},
+  splash:{f:['sfx-splash-1','sfx-splash-2'],v:.45,g:'fb'}, bubble:{f:['sfx-bubble'],v:.45,g:'fb'}, thunder:{f:['sfx-thunder-1','sfx-rain-thunder'],v:.4,g:'fb'}, rain:{f:['sfx-rain'],v:.35,g:'fb'},
+  /* real animals for science and K-1 (TLK.animal('cat')): rooster, cat, horse, elephant, lion, wolf, goats */
+  animal:{f:['sfx-animal-rooster','sfx-animal-cat','sfx-animal-horse','sfx-animal-elephant','sfx-animal-lion','sfx-animal-wolf','sfx-animal-goats'],v:.5,g:'fb'},
   hurry:{f:['sfx-say-hurry-up'],v:.55,g:'voice'}, timeOver:{f:['sfx-say-time-over'],v:.6,g:'voice'}, tie:{f:['sfx-say-its-a-tie'],v:.6,g:'voice'}, sayLevel:{f:['sfx-say-level'],v:.6,g:'voice'}
 };
 /* which words follow which big moment (one at random); the voice waits for the tune, never talks over read-aloud, and is off in the "quiet" read-aloud mode */
@@ -216,6 +223,7 @@ function talking(){ try{ return !!(window.speechSynthesis&&speechSynthesis.speak
 function voice(list,after){ var id=list[Math.floor(Math.random()*list.length)]; load(id);
   setTimeout(function(){ var b=buf[id]; if(!b||!on('say')||vquiet()||talking()) return; try{ var s=ctx.createBufferSource(), g=ctx.createGain(); s.buffer=b; g.gain.value=EV.say.v*(reduced()?.6:1); s.connect(g); g.connect(master); s.start(); }catch(e){} },after*1000); }
 T.sfx=sfx; T.SFX=EV; T.readyGo=function(){ if(sfx('ready')) setTimeout(function(){ sfx('set'); setTimeout(function(){ sfx('go'); },750); },750); };
+T.animal=function(a){ var i=['rooster','cat','horse','elephant','lion','wolf','goats'].indexOf(String(a||'').toLowerCase()); return i<0?false:sfx('animal',{i:i}); };
 T.count=function(n){ n=Math.round(+n); if(n>=1&&n<=10) return sfx('count',{i:n-1}); return false; }; T.sfxFiles=function(){ var a=[]; for(var n in EV) EV[n].f.forEach(function(f){ if(a.indexOf(f)<0) a.push(f); }); return a; };
 T.sfxOn=on; T.sfxMute=function(m){ mem(m?'off':'on'); var S=snd(); if(S) S.on=!m; };
 
