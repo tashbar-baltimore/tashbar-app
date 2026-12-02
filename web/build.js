@@ -57,6 +57,17 @@ async function call(fn, args) {
     (html.match(/pics\/[a-z0-9-]+\.webp/g) || []).forEach(f => fs.copyFileSync(path.join(__dirname, '..', 'art', f), path.join(EX, f)));
     require('../tools/explore.js').build(path.join(EX, 'data.json')); console.log('explorer: /explore/');
   } catch (e) { console.warn('explorer skipped: ' + e.message); }
+  /* THE CODE ALEPH READER (HoS 2026-12-02: "give it open access for now, as only inside people are getting the link; before we give it out
+     we can close down access"). Its books live in the PRIVATE repository tashbar-baltimore/code-aleph; the publish step checks it out with a
+     read-only key (secret CODE_ALEPH_TOKEN) into CODE_ALEPH_DIR, and tools/aleph-reader.js turns it into pages at /explore/aleph/. None of it is
+     stored in this (public) repository. TO CLOSE ACCESS: set ALEPH_OPEN to false and publish: the pages are removed from the site (_drop.json,
+     read by web/deploy_add.py). No checkout (no key yet): nothing changes on the site. */
+  const ALEPH_OPEN = true;
+  try { const CA = process.env.CODE_ALEPH_DIR;
+    if (!ALEPH_OPEN) { fs.writeFileSync(path.join(OUT, '_drop.json'), JSON.stringify(['/explore/aleph/'])); console.log('Code Aleph reader: closed (its pages are removed)'); }
+    else if (CA && fs.existsSync(path.join(CA, 'books'))) { const r = require('../tools/aleph-reader.js').build(CA, path.join(OUT, 'explore', 'aleph')); console.log('Code Aleph reader: ' + r.pages + ' pages at /explore/aleph/'); }
+    else console.log('Code Aleph reader: no checkout of code-aleph (no key yet), skipped');
+  } catch (e) { console.warn('Code Aleph reader skipped: ' + e.message); }
   /* ALL PAGES ON FIREBASE (HoS 2026-11-19): the pages the Apps Script link still drew (canteen, sign-off, placement check, parents,
      Curriculum Preview, Spark Path, Pathfinder) are drawn once here and served as fast files at /pages/<kind>/ (apiPageHtml,
      FireBridge.js). boot.js and FireLinks.html send links there. A page that does not draw is skipped: its old link keeps working. */

@@ -48,7 +48,7 @@ h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;margin:0 0 8px;letter-spaci
 .card p{margin:0;color:var(--mut);font-size:16px}
 .card .tag{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px;background:color-mix(in srgb,var(--c,var(--green)) 14%,transparent);color:var(--c,var(--green))}
 .card ul{margin:6px 0 0;padding-left:18px;color:var(--mut);font-size:15.5px}
-.card .go{margin-top:auto;padding-top:10px;font-weight:800;text-decoration:none;color:var(--blue)}
+.card .go[hidden]{display:none}.card .go{margin-top:auto;padding-top:10px;font-weight:800;text-decoration:none;color:var(--blue)}
 .card .go::after{content:" →"}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;counter-reset:s}
 .steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 14px;position:relative}
@@ -155,6 +155,8 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:14px;border-top:1px solid 
    <ul><li>Young learners first: Kindergarten numbers, Alef-Beis, ABC</li><li>The same boys and progress as the full program</li></ul><a class="go" href="https://tashbar-learning-v2.web.app">Take a look</a></div>
   <div class="card" style="--c:var(--rose)"><span class="tag">Being built</span><h3>Keser Girls</h3><p>Its own learning app for girls, led by its own team, with girls' stories and its own look.</p>
    <ul><li>Kodesh and the Jewish timeline first</li><li>Separate from the boys' programs</li></ul><a class="go" href="https://keser-girls-3.web.app">Take a look</a></div>
+  <div class="card" style="--c:var(--plum)"><span class="tag">Being written</span><h3>Code Aleph</h3><p>An illustrated adventure series in 7 books that teaches Hebrew, one book a grade from Grade 2 to Grade 8, with a teacher guide and tests.</p>
+   <ul><li>Read every book, the word list and the teacher guide here</li><li>The team works on it on GitHub</li></ul><a class="go aleph-read" href="aleph/" hidden>Read the books</a><a class="go" href="https://github.com/tashbar-baltimore/code-aleph/blob/main/START-HERE.md" target="_blank" rel="noopener">Start here (team, on GitHub)</a></div>
   <div class="card" style="--c:var(--gold2)"><span class="tag">Live · more coming</span><h3>Games that teach</h3><p>Real games kids want to play. Each one drills the skills that need lots of practice.</p>
    <ul><li>The Sky Bridges: math facts in 3D</li><li>Chavrusa Arena: learn in pairs, head to head</li><li>Class Chidon: a team quiz on the projector</li><li>Many more being built now: words, maps, science, brachos</li></ul><a class="go" href="#explore" data-go="games">See every game</a></div>
   <div class="card" style="--c:var(--green)"><span class="tag">Live</span><h3>For teachers</h3><p>A staff portal that shows each boy and what to do next.</p>
@@ -273,9 +275,12 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:14px;border-top:1px solid 
     +order.map(function(k){ return '<div class="gr">'+esc(k)+'</div>'+g[k].map(skillRow).join(''); }).join('')+'</div></details>'; });
   return h; }
  function stChip(t){ var s=String(t||''); var c=/live|in 2\.0|done|moved/i.test(s)?'c-live':/leav|out|drop/i.test(s)?'c-none':/moving|now|build/i.test(s)?'c-guided':'c-none'; return '<span class="chip '+c+'">'+esc(s||'Not looked at yet')+'</span>'; }
+ var CA='https://github.com/tashbar-baltimore/code-aleph/', CAL=[['Start here: every part and every account','blob/main/START-HERE.md'],['Who does what (the board)','blob/main/BOARD.md'],['The story bible','blob/main/bible/STORY-BIBLE.md'],['The word list','tree/main/words'],['Book 1 (Grade 2)','tree/main/books/book-1'],['Book 2 (Grade 3)','tree/main/books/book-2'],['Book 3 (Grade 4)','tree/main/books/book-3'],['Book 4 (Grade 5)','tree/main/books/book-4'],['Book 5 (Grade 6)','tree/main/books/book-5'],['Book 6 (Grade 7)','tree/main/books/book-6'],['Book 7 (Grade 8)','tree/main/books/book-7'],['Pictures','tree/main/art'],['Teacher guide and tests','tree/main/teacher'],['Printed books','tree/main/out']];
+ var ALEPH_READ=false; fetch('aleph/index.html',{method:'HEAD'}).then(function(r){ if(r.ok){ ALEPH_READ=true; document.querySelectorAll('.aleph-read').forEach(function(x){ x.hidden=false; }); if(T==='programs') draw(); } }).catch(function(){});
+ function aleph(){ return '<details class="box"><summary><b>Code Aleph</b><small>7 books that teach Hebrew, Grades 2-8 · being written</small></summary><div class="inner">'+(ALEPH_READ?'<div class="row"><b>Read the books, the word list and the teacher guide</b><a class="pv" href="aleph/">Read it here</a></div>':'')+'<p class="ex-note" style="margin:8px 0 0">On GitHub (team members added to it):</p>'+CAL.map(function(x){ return '<div class="row"><b>'+esc(x[0])+'</b><a class="pv" href="'+CA+x[1]+'" target="_blank" rel="noopener">Open it</a></div>'; }).join('')+'</div></details>'; }
  function programs(){ var P=D.programs, L=[['v2','Tashbar Learning 2.0','https://tashbar-learning-v2.web.app',P.v2],['keser','Keser Girls','https://keser-girls-3.web.app',P.keser]];
   return '<p class="ex-note" style="margin:0 0 12px">The full boys’ program is live at <a href="/">tashbar-learning-live.web.app</a>. These two are being built, one piece at a time, each checked by its own team.</p>'
-   +L.map(function(x){ var cnt={}; x[3].forEach(function(r){ cnt[r.status]=(cnt[r.status]||0)+1; });
+   +aleph()+L.map(function(x){ var cnt={}; x[3].forEach(function(r){ cnt[r.status]=(cnt[r.status]||0)+1; });
     return '<details class="box" open><summary><b>'+esc(x[1])+'</b><small>'+x[3].length+' pieces · '+Object.keys(cnt).map(function(k){ return cnt[k]+' '+esc(k.toLowerCase()||'not looked at'); }).join(' · ')+'</small>'+(x[2]?'<a class="pv" href="'+x[2]+'" target="_blank" rel="noopener">Open it</a>':'')+'</summary><div class="inner">'
      +x[3].map(function(r){ return '<div class="row"><b>'+esc(r.name)+'</b>'+stChip(r.status)+'<span class="o">'+esc(r.note)+'</span></div>'; }).join('')+'</div></details>'; }).join(''); }
  function tools(){ var by={}, order=[]; D.tools.forEach(function(t){ if(!by[t.sec]){ by[t.sec]={}; order.push(t.sec); } (by[t.sec][t.grp]=by[t.sec][t.grp]||[]).push(t); });
