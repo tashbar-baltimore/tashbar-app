@@ -193,7 +193,7 @@ export function finaleStart(kind, o, done) {
     F.jars = [0, 1, 2].map((k) => { const j = new THREE.Mesh(jg, jm), x = -1.7 - k * 0.95; j.position.set(x, groundY(x, z, 0), z - 0.4 - k * 0.5); j.castShadow = true; keep(j);
       const wv = new THREE.Mesh(new THREE.CircleGeometry(0.2, 14).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.7, 1.4, 1.9) })); wv.add(glowSprite(new THREE.Color(0.4, 0.9, 1.4), 0.9)); wv.position.set(0, 0.1, 0); wv.visible = false; j.add(wv); return { j, wv, lvl: 0 }; });
     F.spring = new THREE.Vector3(-8.0, groundY(-8, z, 0) + 2.4, z - 2.4); F.stopZ = z + 1.4; }
-  else if (kind === 'palace') { R.ride = !!o.ride; const cz = z - 3; FX.flat = { z0: cz + 11, z1: cz - 28, w: 13.5 }; groundRefresh(cz + 16, cz - 33); F.g = palaceGroup(cz); buildOasis(cz, o.D); F.chest = chestBig(0, F.g.y0 + 0.56, F.g.chestZ); F.stopZ = F.g.chestZ + 3.4;
+  else if (kind === 'palace') { R.ride = !!o.ride; const cz = z - 3; FX.flat = { z0: cz + 11, z1: cz - 28, w: 13.5 }; groundRefresh(cz + 16, cz - 33); F.g = palaceGroup(cz); buildOasis(cz, o.D); F.chest = chestBig(0, F.g.y0 + 0.56, F.g.chestZ); F.stopZ = F.g.chestZ + 2.7;
     F.lets = (o.letters || []).slice(0, 12).map((h) => { const sp = letterSprite(h); sp.visible = false; keep(sp); return sp; }); }
   else if (kind === 'camp') { buildCamp(z - 6, o.D); R.friends.forEach((f) => { f.m.visible = false; }); const crowd = []; const zs = glowSprite(new THREE.Color(1.6, 1.2, 0.7), 9); zs.position.set(0, groundY(0, z, 0) + 2, z - 2.5); keep(zs);
     const zc = joined('dash-zeidy'); if (zc) { const t = tex(zc); t.repeat.set(0.25, 1); t.offset.x = 0.75; const m = new THREE.Mesh(T.planeGeo, new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.35, side: THREE.DoubleSide })); m.scale.set(2.3, 2.3, 1); m.position.set(0, groundY(0, z - 2, 0) - 0.05, z - 2); keep(m); crowd.push({ m, ph: 0, h: 2.3 }); }
@@ -261,11 +261,11 @@ function finTick(dt) {
 function finish(F) { const d = F.done; F.done = null; R.fin = null; if (F.kind !== 'camp' && F.kind !== 'palace') M.fin = null; if (d) d(); }
 /* the finale's camera: true when it sets want/look (a side view of him and his friend, the lantern, the jars or the crowd) */
 export function finCam(want, look, base) {
-  const F = M.fin; if (F && F.kind === 'palace' && F.ph === 'run') { const inR = smooth(F.g.roomZ + 6, F.g.roomZ - 1, P.z); want.set(P.x * 0.5, base + lerp(4.4, 3.4, inR), P.z + lerp(7.0, 5.0, inR)); look.set(0, base + lerp(2.2, 1.8, inR), P.z - 9); return true; }
+  const F = M.fin; if (F && F.kind === 'palace' && F.ph === 'run') { const inR = smooth(F.g.roomZ + 6, F.g.roomZ - 1, P.z); want.set(P.x * 0.5, base + lerp(5.4, 3.4, inR), P.z + lerp(7.0, 4.6, inR));   /* above the gateway wall's battlements, then down under the palace doorway */ look.set(0, base + lerp(2.2, 1.8, inR), P.z - 9); return true; }
   if (!F || F.ph === 'run') return false;
   if (F.kind === 'gate' && F.t < 2.4) { want.set(1.6, base + 2.4, P.z + 6.2); look.set(0, base + 2.6, F.z); return true; }
   if (F.kind === 'camp') { want.set(P.x + 1.6, base + 2.5, P.z + 5.2); look.set(0, base + 1.5, P.z - 4); return true; }
-  if (F.kind === 'palace') { const k = smooth(0, 2.5, F.t); want.set(lerp(1.2, 2.6, k), base + lerp(3.4, 3.9, k), P.z + lerp(5.0, 5.6, k)); look.set(0, base + 1.4, P.z - 3.4); return true; }
+  if (F.kind === 'palace') { const k = smooth(0, 2.5, F.t); want.set(lerp(0.6, 1.6, k), base + lerp(3.4, 3.7, k), P.z + lerp(4.6, 3.6, k)); look.set(0, base + 1.4, P.z - 2.8); return true; }
   if (F.kind === 'gate') { want.set(P.x + 0.7, base + 1.9, P.z - 7.2); look.set(P.x + 0.6, base + 1.3, P.z - 0.8); return true; }
   if (F.kind === 'water') { want.set(P.x + 3.0, base + 3.6, P.z - 4.4); look.set(P.x - 1.8, base + 0.7, P.z - 0.8); return true; }
   want.set(P.x + 3.6, base + 2.3, P.z - 4.8); look.set(P.x - 1.2, base + 1.2, P.z - 0.4); return true;

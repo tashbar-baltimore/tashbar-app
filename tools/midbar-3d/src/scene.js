@@ -311,6 +311,7 @@ function propKinds(D) {
 function pickKind() { const tot = kinds.reduce((a, k) => a + k.w, 0); let r = rnd() * tot; for (const k of kinds) { if ((r -= k.w) <= 0) return k; } return kinds[0]; }
 function placeItem(it, z) {
   if (leapAt(z, 5)) z = leapAt(z, 5).back - 6;   /* nothing stands in a waterfall's gap */
+  if (FX.flat && z < FX.flat.z0 + 2 && z > FX.flat.z1 - 2) z = FX.flat.z1 - 4 - rnd() * 6;   /* nothing of the desert stands inside the palace grounds */
   const k = pickKind(); if (!k) return; let s = rnd() < 0.5 ? -1 : 1, ax = lerp(k.side[0], k.side[1], Math.pow(rnd(), 1.4));
   if (theme.ground === 'gorge') ax = 5.6 + rnd() * 1.2;          /* on the bridge: things stand on its edge platforms only */
   if (theme.ground === 'canyon') ax = Math.min(ax, 7.4);          /* in the canyon: between the path and the rock walls */
