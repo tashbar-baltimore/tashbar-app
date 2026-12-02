@@ -194,7 +194,7 @@ function closed(lastOk){ const c=G.list[G.i]; G.solved++; SND.stamp(); const d=e
  <div class="mdtruth"><div><small>Right answer</small><b>${E(c.right)}</b></div>${c.trap?'':`<div class="mdx-wrong"><small>The mistake</small><s>${E(c.wrong)}</s></div>`}<div class="mdwhy">💡 ${E(c.why)}</div></div>
  ${GO(G.i+1<G.list.length?'Next case':'See my rank','data-md="next"')}</div>`); scrollEnd(); setTimeout(focusGo,300); }
 function rankOf(p,max){ const s=Math.round(p*18/Math.max(1,max)); for(const r of RANKS) if(s>=r[0]) return r; return RANKS[RANKS.length-1]; }
-function end(){ const max=G.list.reduce((s,c)=>s+3,0), r=rankOf(G.pts,max), best=getBest(), nb=G.pts>best; if(nb) setBest(G.pts); SND.fanfare();
+function end(){ const max=G.list.reduce((s,c)=>s+3,0), r=rankOf(G.pts,max), best=getBest(), nb=G.pts>best; if(nb) setBest(G.pts); SND.fanfare(); if(nb&&best) setTimeout(function(){ lib('best'); },900);
  el().innerHTML=`<div class="mdwrap mdend">${top()}<div class="mdhero"><div class="mdbadge${RM?'':' pop'}">${r[2]}</div><h1>${E(r[1])}!</h1>
  <p class="mdbig mdpl">${PL('rank','⭐ '+G.pts+' of '+max+' points')}${PL('prog',G.solved+' case'+(G.solved===1?'':'s')+' closed')}</p>${nb&&best?'<p class="mdbest">'+PL('rank','🎉 New best!')+'</p>':''}
  <p class="mdtip">Detectives learn the most from mistakes. Every clue you read today makes the right answer stick.</p>

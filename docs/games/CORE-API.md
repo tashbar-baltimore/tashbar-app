@@ -69,3 +69,9 @@ TLGAME.register({
 TLGAME.open('sky', { from: 'lesson' | 'bucket' | 'pavilion' });
 ```
 The core draws the answer pad or tiles (button kit only), the question card, the How to do it button, the round's end card and the chapter map; your world draws everything behind them.
+
+## My Kingdom (row G-META): every game is one island
+The map that ties every game together (`src/GameKingdom.js`, `src/GameKingdomUI.html`, design `docs/games/designs/G-META.md`). Each region of the Mountain Kingdom is a floating island; every level a boy MASTERS (the server's rule) lights a lantern on his game's island, and a chapter mastered raises its landmark. A region with no live game sleeps in mist, with no name.
+- **Your game joins its island in one line:** put its `GC_GAMES` id in its region's `games` list in `GK_REGIONS` (`src/GameKingdom.js`; each region names its board row). Your chapters become the island's landmarks and your levels its lanterns; nothing else to build. A region with a game of its own look (like the Sky Bridges' bridges) can get its own landmark drawing in `GameKingdomUI.html`; otherwise it gets the shared towers.
+- `gcKingdom(token, sid)` -> `{ ok, regions:[{ id, name, live, games:[{ id, name, cur, curName, placed }], parts:[{ id, name, state:'asleep'|'waking'|'alive', lit, of, levels:[{ id, name, s }] }], lit, of }], light:{ lit, of }, streak, today:{ rounds }, next:{ game, region, text }, fresh:[{ region, part, what:'lantern'|'landmark', name }], first }`. Never money.
+- `TLKINGDOM.open({ from, region, onClose })` opens it; the core shows its door (a quiet "My Kingdom") on the map screen and on a round that mastered something.
