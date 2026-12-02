@@ -204,12 +204,13 @@ function staff(){ try{ if(typeof A!=='undefined'&&A&&(A.who==='staff'||/^staff/i
 function on(name){ var S=snd(); if(S&&S.on===false) return false; if(mem()==='off') return false; if(staff()) return false;
   var b=document.body; if(b&&(b.classList.contains('tlk-dark')||b.classList.contains('tl-quiet'))) return name==='right'||name==='wrong'; return true; }   /* the solemn lesson keeps only right and not yet (as OneBite's quiet time does) */
 function init(){ if(ctx) return true; if(!AC) return false; try{ ctx=new AC(); master=ctx.createGain(); master.gain.value=MASTER; master.connect(ctx.destination); return true; }catch(e){ ctx=null; return false; } }
-function load(id){ if(buf[id]||loading[id]||!init()) return; loading[id]=1;
+var net={ok:0,bad:0};   /* no sounds reachable (offline, blocked): after 3 failures and no success, stop asking; the old beeps play instead */
+function load(id){ if(buf[id]||loading[id]||!init()||(net.bad>=3&&!net.ok)) return; loading[id]=1;
   try{ fetch(BASE+id+EXT).then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(function(a){ return new Promise(function(ok,no){ var p=ctx.decodeAudioData(a,ok,no); if(p&&p.then) p.then(ok,no); }); })
-    .then(function(b){ buf[id]=b; }).catch(function(){ loading[id]=2; }); }catch(e){ loading[id]=2; } }
+    .then(function(b){ buf[id]=b; net.ok++; }).catch(function(){ loading[id]=2; net.bad++; }); }catch(e){ loading[id]=2; net.bad++; } }
 function preload(){ ['tap','quiet','tool','tile','tab','open','close','back','page','type','right','wrong','drop','pick','flip','select','toggleOn','toggleOff'].forEach(function(n){ EV[n].f.slice(0,3).forEach(load); });
   var rest=[], first=['right','wrong','combo','done','mastered','level','badge','streak','coin','best','welcome','star']; first.concat(Object.keys(EV)).forEach(function(n){ EV[n].f.forEach(function(f){ if(rest.indexOf(f)<0) rest.push(f); }); });
-  var i=0; (function step(){ for(var k=0;k<10&&i<rest.length;k++) load(rest[i++]); if(i<rest.length) setTimeout(step,250); })(); }   /* the everyday sounds at once, then the celebrations, then the rest, ten at a time in the background (about 4 seconds) */
+  var i=0; (function step(){ if(net.bad>=3&&!net.ok) return; for(var k=0;k<10&&i<rest.length;k++) load(rest[i++]); if(i<rest.length) setTimeout(step,250); })(); }   /* the everyday sounds at once, then the celebrations, then the rest, ten at a time in the background (about 4 seconds) */
 function arm(){ if(armed) return; armed=true; if(!init()) return; try{ if(ctx.state==='suspended') ctx.resume(); }catch(e){} preload(); }
 /* plays one moment; returns true when a library sound played (false: muted, or not loaded yet, so the caller may use its old beep) */
 function sfx(name,o){ o=o||{}; var e=EV[name]; if(!e||!armed||!on(name)) return false;
