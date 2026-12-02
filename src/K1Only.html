@@ -143,7 +143,7 @@ function shield(ovId,id){ const ov=document.getElementById(ovId), f=ov&&ov.query
     c.querySelector('.k1-again').onclick=()=>{ try{ const x=ov.querySelector('button'); if(x) x.click(); }catch(e){} try{ ov.remove(); }catch(e){} setTimeout(()=>play(id),50); }; },25000);
   c._t=[t1,t2]; }
 function unshield(ovId){ const ov=document.getElementById(ovId), c=ov&&ov.querySelector('.k1-wait'); if(!c) return; (c._t||[]).forEach(clearTimeout);
-  setTimeout(()=>{ c.classList.add('k1-gone'); setTimeout(()=>{ try{ c.remove(); }catch(e){} },300); },600); }
+  setTimeout(()=>{ c.classList.add('k1-gone'); if(!c._b){ c._b=1; try{ if(window.TLK&&TLK.sfx) TLK.sfx('boing'); }catch(e){} } setTimeout(()=>{ try{ c.remove(); }catch(e){} },300); },600); }
 K1O.shown=ovId=>{ const ov=document.getElementById(ovId); return !!(ov&&!ov.querySelector('.k1-wait')); };
 function play(id){ const p=subjects().find(x=>x.k===K1O.subj); if(!p||!window[p.g]||typeof window[p.g].open!=='function') return;
   try{ if(window.TLK&&TLK.sfx&&TLK.sfx('enter')){} else if(typeof SND!=='undefined'&&SND.tap) SND.tap(); }catch(e){}   /* opening a game: the library's enter sound, else the old tap */

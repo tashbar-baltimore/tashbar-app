@@ -1168,7 +1168,7 @@ document.addEventListener('click',e=>{
   if(t==='store'){ const s=document.createElement('button'); s.dataset.st='open'; s.style.display='none'; document.body.appendChild(s); s.click(); s.remove(); return; }
   GM.from=t!=='home'&&GM.tab!=='home'&&GM.tab!==t?{tab:GM.tab,view:GM.view}:t==='subjects'?{tab:'map',view:'path'}:null;
   GM.tab=t; GM.sig=''; GM.rescroll=true; sync(); return; }
- if(a==='world'){ GM.world=b.dataset.k; GM.from=null; GM.tab='map'; GM.sig=''; gmS('enter'); root().scrollTop=0; GM.rescroll=true; sync(); return; }
+ if(a==='world'){ GM.world=b.dataset.k; GM.from=null; GM.tab='map'; GM.sig=''; try{ if(!(window.TLK&&TLK.sfx&&TLK.sfx('portal'))) gmS('enter'); }catch(e){} root().scrollTop=0; GM.rescroll=true; sync(); return; }
  if(a==='gmback'){ gmS('back'); const f=GM.from||{tab:'home'}; GM.from=null; GM.tab=f.tab; GM.view=f.view||'path'; GM.sig=''; root().scrollTop=0; GM.rescroll=true; sync(); return; }
  if(a==='treeview'){ gmS('page'); GM.from=GM.tab!=='map'&&GM.tab!=='home'?{tab:GM.tab,view:GM.view}:null; GM.tab='map'; GM.view='tree'; GM.sig=''; root().scrollTop=0; sync(); return; }
  if(a==='play') return play(b.dataset.id);

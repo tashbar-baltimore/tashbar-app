@@ -422,7 +422,7 @@ function goWith(qs,label,b,again){ const a='go'; if(!again) R.last={subj:R.subj,
   if(R.busy) return; R.busy=true; if(b) b.disabled=true;
   call('arOpen',{subject:R.subj,topic:label,label:(LT?'⚡ ':'')+label,qs:qs,mode:LT?'lightning':'classic',av:R.av}).then(v=>{ R.busy=false; R.m=v; R.v='wait'; draw(); startPoll(); }).catch(err=>{ R.busy=false; R.err=msg(err); draw(); }); return; }
 function onClick2(e,b,a){
- if(a==='av'){ R.av=b.dataset.k; LX('blip')||LX('pick'); try{ localStorage.setItem('arAv',R.av); }catch(x){} return draw(); }
+ if(a==='av'){ R.av=b.dataset.k; let an=false; try{ const k={'🦁':'lion','🐎':'horse','🐘':'elephant'}[R.av]; if(k&&window.TLK&&TLK.animal) an=TLK.animal(k); }catch(x){} an||LX('blip')||LX('pick'); try{ localStorage.setItem('arAv',R.av); }catch(x){} return draw(); }
  if(a==='lt'){ R.lt=!R.lt; LX('blip'); return draw(); }
  if(a==='pw'){ const k=b.dataset.k, i=R.i; if(R.busy||!R.m||R.picked[i]) return; R.busy=true; call('arPower',R.m.code,k,i).then(r=>{ R.busy=false; if(r&&r.view) R.m=Object.assign(R.m,r.view);
    if(r&&r.ok){ if(!LX('arcadeUp')) FX.go(); banner(k==='split'?'✂️ SPLIT! Wrong answers gone':(k==='sh'?'🛡️ SECOND CHANCE is ON':'⚡ DOUBLE is ON: get it right for +2!'),'info'); } draw(); }).catch(err=>{ R.busy=false; R.err=msg(err); draw(); }); return; }
