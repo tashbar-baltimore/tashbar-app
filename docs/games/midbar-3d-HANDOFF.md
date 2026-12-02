@@ -25,7 +25,8 @@ Start a new Claude Code session on this repository, branch `claude/relaxed-curie
 0b. **Speech recognition, step 1 (the check without boys)**: `docs/games/SKILLS-LIBRARY-PLAN.md` section 9. The HoS said yes to the microphone (no need to tell parents). Hugging Face is now allowed in this repository's environment for downloading a small on-device model to try.
 1. Phase 1 of the plan: the general skill engine and skill-pack format, the accommodation card, Siddur fluency pack (after the HoS picks the strand).
 2. Picture order 8 (the boys' 16 moves, Zeidy, seamless textures, ground bits, bridge break, night, waterfall, camp gate, light bursts): sent 2026-12-01 to the HoS's image account, followed up; no reply in the inbox as of the end of round 3; when it arrives, add to `art/` with catalog rows (see `docs/games/midbar-dash-picture-orders.md`) and use it.
-3. Sounds: the HoS is to download the free Kenney packs (kenney.nl blocks automated downloads) into a Google Drive folder; then build the school sound library in `art/sounds/`.
+3. **Sounds: DONE 2026-12-02.** The school sound library (91 Kenney CC0 sounds, `art/sounds/sfx-*`, PR #1128 on main) is merged in. The 3D game plays library sounds for right/wrong doors, combos, treasure (coins), level done (+ a voice cheer), stars, badges, the camel ride and buttons (`AU.LIB` / `AU.lib()` in audio.js; handed in by the app like the clips; the code-made sounds are only the fallback, and stay for footsteps, wind, camel, waterfall). The camp keeps its own small sound maker.
+- **Waiting (HoS 2026-12-02: "let's wait for the images"):** do not open the pull request until picture order 8 is in and used; then ask the HoS once more before going live. The branch is merged with main as of 2026-12-02.
 4. Parked until about 2026-12-08: real 3D models (Meshy) and the 3D rebbe guide (`docs/3d/MODEL-PROFILE.md`).
 
 ## Saving credits (HoS asked)

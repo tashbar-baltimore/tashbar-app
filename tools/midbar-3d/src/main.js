@@ -111,7 +111,7 @@ async function boot() {
 }
 /* the rebbe's recorded clips for a world: asked from the app once each, only when that world's recordings are all in (the app fetches /sounds/<name>.mp3) */
 const ASKED = {};
-function wantClips(wid) { if (S.stand || !D.clipsReady[wid]) return; const need = D.clipsFor(wid).filter((n) => n && !AU.BUF[n] && !ASKED[n]); need.forEach((n) => { ASKED[n] = 1; }); if (need.length) post({ t: 'clips', names: need }); }
+function wantClips(wid) { if (S.stand) return; const need = AU.libFiles().concat(D.clipsReady[wid] ? D.clipsFor(wid) : []).filter((n) => n && !AU.BUF[n] && !ASKED[n]); need.forEach((n) => { ASKED[n] = 1; }); if (need.length) post({ t: 'clips', names: need }); }
 async function goWorld(wid) { wantClips(wid); if (S.world === wid) return; if (!S.stand) await whenAll(worldPics(wid), 6000); setWorld(wid, D); S.world = wid; }
 
 /* ---------------- title, worlds, levels ---------------- */
@@ -266,10 +266,10 @@ function answer(G, ok, helped, pick, w) {
     if (w && w.quick && !helped && !RC.place) { RC.pts++; pop('⚡ ' + T.quick); }
     const it = D.items[G.item]; if (!RC.place && it.kind !== 'order') flyRead(it.he); if (it.clip && G.kind !== 'hear') AU.clip(it.clip);
     if (!RC.place && G.isNew) { popHe(T.freedSound, it.kind === 'order' ? '' : it.he); if (RC.learned.indexOf(G.item) < 0) RC.learned.push(G.item); }
-    if (!R.ride && !RC.focus && !RC.fix && !RC.place && RC.combo >= 4 && RC.combo % 4 === 0) { R.ride = true; R.rideCheer = 1.2; pop('🐪 ' + T.ride); AU.fanfare(); if (RC.stormOn) R.storm = Math.max(0, R.storm - 0.2); }
+    if (!R.ride && !RC.focus && !RC.fix && !RC.place && RC.combo >= 4 && RC.combo % 4 === 0) { R.ride = true; R.rideCheer = 1.2; pop('🐪 ' + T.ride); if (!AU.lib('streak')) AU.fanfare(); AU.lib('sayStreak', 0.7); if (RC.stormOn) R.storm = Math.max(0, R.storm - 0.2); }
     if (!RC.focus && !RC.fix && !RC.place && RC.combo >= 3 && !RC.esc && rnd() < 0.35) RC.chestDue = true;
     praise(RC.combo); }
-  else { R.streak = 0; RC.combo = 0; if (RC.missed.indexOf(G.item) < 0 && RC.missed.length < 4) RC.missed.push(G.item);
+  else { AU.lib('wrong'); R.streak = 0; RC.combo = 0; if (RC.missed.indexOf(G.item) < 0 && RC.missed.length < 4) RC.missed.push(G.item);
     if (res && res.card && !RC.place) setTimeout(() => { if (RC && !RC.ended) howTo(res.card, G); }, 1150); }
   save(); hud(); if (ok) { tip(''); findHide(); afterGate(ok, false); }
 }
@@ -304,7 +304,7 @@ function finishRun() { if (!RC || RC.arriving) return; RC.arriving = true; findH
     join: () => { if (r.who) setFriends(freed().filter((id) => id !== r.who).concat(r.who)); } },
   () => { LOG.push({ k: 'finale', kind, ev: 'end' }); if (RC !== rc) return; if (kind === 'camp') { R.ended = true; endRun(); } else arrive(P.z - 40, D); }); }
 function endRun() {
-  const rc = RC; if (!rc) return; R.mode = 'end'; R.on = false; R.endT = 0; R.gold = 0.9; AU.fanfare(); AU.windOff(); findHide(); tip('');
+  const rc = RC; if (!rc) return; R.mode = 'end'; R.on = false; R.endT = 0; R.gold = 0.9; if (!AU.lib('done')) AU.fanfare(); AU.lib('sayDone', 1.1); AU.windOff(); findHide(); tip('');
   if (rc.place) { rc.src.finish(); save(); const lid = LE.current(S.p); setTimeout(() => { screen('<div class="m3-scr"><div class="m3-card"><p class="m3-line">' + E(T.placed) + '</p><div class="m3-row">' + K.pill('subj', worldObj(worldOf(lid)).name + ' · ' + D.level(lid).title) + '</div><div class="m3-row">' + (playable(lid) ? K.main(WORDS.start || 'Start', 'data-m3="play"') : '') + K.quiet('🌍 Worlds', 'data-m3="worlds"') + '</div></div>' + toolsHtml() + '</div>', 'placed'); say(T.placed); }, 1500); RC = null; return; }
   const fin = rc.src.finish(Date.now()), lt0 = S.p.lt || 0; S.p.lt = Math.min(99999, lt0 + rc.pts); S.p.bs = S.p.bs || {};
   const rec = !fin.daily && !fin.fix && rc.best >= 3 && rc.best > (S.p.bs[rc.lid] | 0); if (rec) S.p.bs[rc.lid] = rc.best;
@@ -329,7 +329,7 @@ function endRun() {
       (campCan() ? '<p class="m3-line">⛺ ' + E(T.campCan) + '</p>' : '') +
       '<div class="m3-row">' + K.main(WORDS.next || 'Next', 'data-m3="play"') + K.quiet('Play again', 'data-m3="again" data-id="' + rc.lid + '"') + (!fin.fix && rc.n >= 6 && rc.okN < 0.6 * rc.n && LE.fixInfo(S.p).n ? K.quiet('🛠️ ' + T.fix, 'data-m3="fix"') : '') + K.quiet(T.campBtn, 'data-m3="camp"') + K.quiet('🌍 Worlds', 'data-m3="worlds"') + K.quiet(WORDS.close || 'Close', 'data-m3="close"') + '</div></div>' + toolsHtml() + '</div>', 'end');
     UI.querySelectorAll('.m3-row .tlk-pill').forEach((p) => { if (/[֐-׿]/.test(p.textContent)) { p.classList.add('he'); p.dir = 'rtl'; } });
-    say(T.end); for (let k = 0; k < st; k++) setTimeout(() => { if (S.screen === 'end') AU.hit(k * 3); }, 380 + k * 420);
+    say(T.end); for (let k = 0; k < st; k++) setTimeout(() => { if (S.screen === 'end' && !AU.lib('star')) AU.hit(k * 3); }, 380 + k * 420); if (newB.length) setTimeout(() => { if (S.screen === 'end') AU.lib('badge'); }, 600 + st * 420);
   }, 2300);
 }
 

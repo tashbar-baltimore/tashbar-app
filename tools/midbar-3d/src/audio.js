@@ -8,6 +8,16 @@ export const AU = {
       this.music = this.ctx.createGain(); this.music.gain.value = 0.055; this.music.connect(this.master); this.fx = this.ctx.createGain(); this.fx.gain.value = 0.55; this.fx.connect(this.master); this.mute(this.muted);
     } catch (e) { this.ctx = null; }
   },
+  /* the school's shared sound library (art/sounds/sfx-*, Kenney.nl CC0; the same sounds as the app's button system, TLK.sfx in src/UiKit.html):
+     handed in by the app like the rebbe's clips. Each moment tries the library first; the sounds made in code are only the fallback. */
+  LIB: { right: [['sfx-right-1', 'sfx-right-2', 'sfx-right-3', 'sfx-right-4'], 0.55], combo: [['sfx-combo-1', 'sfx-combo-2', 'sfx-combo-3'], 0.5],
+    wrong: [['sfx-wrong-1', 'sfx-wrong-2', 'sfx-wrong-3'], 0.4], coin: [['sfx-coin-1', 'sfx-coin-2', 'sfx-coin-3', 'sfx-coin-stack-1', 'sfx-coin-stack-2'], 0.45],
+    done: [['sfx-done-1', 'sfx-done-2', 'sfx-done-3', 'sfx-done-4'], 0.55], level: [['sfx-level-1', 'sfx-level-2'], 0.5], star: [['sfx-star-1', 'sfx-star-2', 'sfx-star-3'], 0.45],
+    badge: [['sfx-badge-1', 'sfx-badge-2'], 0.5], streak: [['sfx-streak-1', 'sfx-streak-2'], 0.5], tap: [['sfx-tap-1', 'sfx-tap-2', 'sfx-tap-3'], 0.45],
+    sayDone: [['sfx-say-congratulations', 'sfx-say-mission-completed', 'sfx-say-objective-achieved'], 0.6], sayStreak: [['sfx-say-power-up'], 0.6] },
+  libFiles() { const a = []; Object.keys(this.LIB).forEach((k) => this.LIB[k][0].forEach((f) => { if (a.indexOf(f) < 0) a.push(f); })); return a; },
+  lib(name, at) { const e = this.LIB[name]; if (!e || !this.ctx || this.muted) return false; const got = e[0].filter((f) => this.BUF[f]); if (!got.length) return false;
+    try { const c = this.ctx, s = c.createBufferSource(), g = c.createGain(); s.buffer = this.BUF[got[Math.floor(Math.random() * got.length)]]; g.gain.value = e[1]; s.connect(g); g.connect(this.fx); s.start(c.currentTime + (at || 0)); return true; } catch (er) { return false; } },
   resume() { try { if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume(); } catch (e) { /* fine */ } },
   mute(m) { this.muted = m; if (this.master) this.master.gain.value = m ? 0 : 1; },
   tone(f, at, dur, vol, type, dest) { if (!this.ctx) return; const c = this.ctx, t = c.currentTime + (at || 0), o = c.createOscillator(), g = c.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f, t);
@@ -16,8 +26,8 @@ export const AU = {
   noise(sec, type, f0, f1, vol, at, dest) { if (!this.ctx) return; const c = this.ctx, t = c.currentTime + (at || 0), s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.nz(sec); f.type = type; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + sec);
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + Math.min(0.04, sec * 0.2)); g.gain.exponentialRampToValueAtTime(0.0005, t + sec); s.connect(f); f.connect(g); g.connect(dest || this.fx); s.start(t); s.stop(t + sec + 0.05); },
   /* a right door: a bright chime on a soft low thump, higher with each one in a row */
-  hit(k) { const b = Math.pow(2, Math.min(k || 0, 8) / 24); this.tone(110, 0, 0.18, 0.22); [880, 1320, 1760, 2637].forEach((f, i) => this.tone(f * b, i * 0.05, 0.35 + i * 0.08, 0.18 - i * 0.035)); this.noise(0.5, 'highpass', 6000, 9000, 0.05, 0.04); },
-  chime() { this.tone(880, 0, 0.25, 0.2); this.tone(1320, 0.07, 0.35, 0.16); this.tone(1760, 0.14, 0.4, 0.1); },
+  hit(k) { if (this.lib('right')) { if (k >= 3 && k % 3 === 0) this.lib('combo', 0.12); return; } const b = Math.pow(2, Math.min(k || 0, 8) / 24); this.tone(110, 0, 0.18, 0.22); [880, 1320, 1760, 2637].forEach((f, i) => this.tone(f * b, i * 0.05, 0.35 + i * 0.08, 0.18 - i * 0.035)); this.noise(0.5, 'highpass', 6000, 9000, 0.05, 0.04); },
+  chime() { if (this.lib('star')) return; this.tone(880, 0, 0.25, 0.2); this.tone(1320, 0.07, 0.35, 0.16); this.tone(1760, 0.14, 0.4, 0.1); },
   orb(k) { const f = 880 * Math.pow(2, (Math.min(k, 9) * 2) / 12); this.tone(f, 0, 0.12, 0.08); this.tone(f * 1.5, 0.04, 0.16, 0.05); },
   footstep(k) { this.noise(0.06, 'bandpass', 900 + (k % 2) * 260, 480, 0.045); },
   plank(k) { this.tone(160 + (k % 2) * 25, 0, 0.08, 0.06, 'triangle'); this.noise(0.05, 'bandpass', 700, 400, 0.04); },
@@ -33,10 +43,10 @@ export const AU = {
   sand() { this.noise(0.7, 'bandpass', 2400, 500, 0.12); },
   slam() { this.noise(0.2, 'lowpass', 700, 150, 0.3); this.tone(80, 0, 0.2, 0.2); },
   rumble() { this.noise(1.1, 'lowpass', 300, 80, 0.25); },
-  chest() { this.creak(); [1047, 1568, 2093].forEach((f, i) => this.tone(f, 0.25 + i * 0.07, 0.4, 0.11)); },
-  fanfare() { [0, 4, 7, 12, 7, 12, 16, 19].forEach((s, i) => this.tone(392 * Math.pow(2, s / 12), i * 0.11, 0.7, 0.12, 'triangle')); },
+  chest() { this.creak(); if (this.lib('coin', 0.25)) return; [1047, 1568, 2093].forEach((f, i) => this.tone(f, 0.25 + i * 0.07, 0.4, 0.11)); },
+  fanfare() { if (this.lib('level')) return; [0, 4, 7, 12, 7, 12, 16, 19].forEach((s, i) => this.tone(392 * Math.pow(2, s / 12), i * 0.11, 0.7, 0.12, 'triangle')); },
   goldRush() { [523, 659, 784, 1047, 1319].forEach((f, i) => this.tone(f, i * 0.08, 0.4, 0.12, 'triangle')); this.noise(1.2, 'highpass', 4000, 12000, 0.05, 0.1); this.tone(65, 0, 0.6, 0.22); },
-  click() { this.tone(1200, 0, 0.04, 0.05, 'triangle'); },
+  click() { if (this.lib('tap')) return; this.tone(1200, 0, 0.04, 0.05, 'triangle'); },
   /* the wind is always there; louder as the storm closes in */
   wind(lvl) { if (!this.ctx) return; const c = this.ctx; if (!this.wn) { const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.nz(2); s.loop = true; f.type = 'bandpass'; f.frequency.value = 500; f.Q.value = 0.7; g.gain.value = 0; s.connect(f); f.connect(g); g.connect(this.fx); s.start(); this.wn = { f, g }; }
     const t = c.currentTime; this.wn.g.gain.setTargetAtTime(0.01 + 0.14 * lvl * lvl, t, 0.3); this.wn.f.frequency.setTargetAtTime(380 + 900 * lvl + 120 * Math.sin(t * 0.7), t, 0.3); },

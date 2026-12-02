@@ -98,7 +98,7 @@ function say(id,text){ id=+id||0; text=String(text||'').slice(0,160); var done=f
   if(/[֐-׿]/.test(text)||(typeof SND!=='undefined'&&SND&&SND.on===false)||!window.speechSynthesis||!window.SpeechSynthesisUtterance){ setTimeout(done,30); return; }
   try{ var u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=1; u.onend=done; u.onerror=done; speechSynthesis.speak(u); }catch(e){ done(); } }
 var CLIP={};
-function clip(name){ name=String(name||''); if(!/^md-[a-z0-9-]{1,40}$/.test(name)){ return; }
+function clip(name){ name=String(name||''); if(!/^(md|sfx)-[a-z0-9-]{1,40}$/.test(name)){ return; }   /* the rebbe's clips (md-*) and the shared sound library (sfx-*) */
   var get=CLIP[name]||(CLIP[name]=fetch('/sounds/'+name+'.mp3').then(function(r){ if(!r.ok) throw new Error('no clip'); return r.arrayBuffer(); }));
   get.then(function(b){ send({t:'clip',name:name,buf:b.slice(0)}); },function(){ delete CLIP[name]; send({t:'clip',name:name,buf:null}); }); }
 
