@@ -180,7 +180,7 @@ vPlay=function(){ let h=_vp.apply(this,arguments); try{
   /* 7. STUCK PATH (v170): 3rd miss on an item shows the skill's memory-peg card (peg:{kind,show,say}, Kodesh Quest v7 shape); 5th miss offers "Talk to my Rebbe". */
   if(p.fb&&!p.fb.ok&&it.phase!=='check'){ const sk=(typeof BANK_ALL!=='undefined'&&BANK_ALL[it.skill||p.id])||{};
     if(p.tries>=3&&sk.peg&&(sk.peg.show||sk.peg.say)) after+=`<div class="akpeg" role="note"><b>🧠 Remember it this way${sk.peg.kind?' · '+E(sk.peg.kind):''}</b>${sk.peg.show?`<div class="ps">${E(sk.peg.show)}</div>`:''}${sk.peg.say?`<div>${E(sk.peg.say)}</div>`:''}</div>`;
-    if(p.tries>=5&&typeof window.tlTalkRebbe==='function') after+=`<div class="akstuck"><span>Still stuck? That's OK. Your rebbe or teacher can help.</span><button type="button" class="go" data-ak="rebbe">✉️ Talk to my Rebbe</button></div>`; }
+    if(p.tries>=5&&window.SHP&&window.SHK&&SHK.on()) after+=`<div class="akstuck"><span>Still stuck? That's OK. Your rebbe or teacher can help.</span><button type="button" class="go" data-ak="rebbe">✉️ Talk to my Rebbe</button></div>`; }
   if(p.fb&&p.fb.ok&&it.why&&/^(5-6|7-8)$/.test(band(it.skill||p.id))) after+=`<div class="akwhy" role="note"><b>✅ Correct! Why?</b>${E(it.why)}${it.chav||true?`<div class="chav">🗣️ ${E(it.chav||'Explain it to your chavrusa in your own words.')}</div>`:''}</div>`;
   if(before){ const q=h.indexOf('<div class="qrow">'); h=h.slice(0,q)+before+h.slice(q); return h.slice(0,cut+before.length)+after+h.slice(cut+before.length); }
   return h.slice(0,cut)+after+h.slice(cut);
@@ -199,10 +199,7 @@ function scrubText(t){ if(!t||!/[\u{1F300}-\u{1FAFF}☀-➿]/u.test(t)) return t
 window.tlScrub=scrubText;
 function scrubDom(root){ try{ if(!root) return; const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); let n, k=0; while((n=w.nextNode())&&k<4000){ k++; const v=n.nodeValue, x=scrubText(v); if(x!==v){ n.nodeValue=x; TL_AK.scrubbed=(TL_AK.scrubbed||0)+1; } } }catch(e){} }
 function scrubPlay(){ if(A.view!=='play') return; document.querySelectorAll('.play .qcard, .play .passage, .overlay .ocard').forEach(scrubDom); }
-/* keep a note the boy is writing (Talk to my Rebbe) when the lesson screen redraws behind it */
-document.addEventListener('input',e=>{ if(e.target&&e.target.id==='tr-text') TL_AK.trText=e.target.value; });
-function keepNote(){ const ta=document.getElementById('tr-text'); if(!ta){ TL_AK.trText=''; return; } if(!ta.value&&TL_AK.trText){ ta.value=TL_AK.trText; ta.dispatchEvent(new Event('input')); } }
-const _rd=render; render=function(){ const r=_rd.apply(this,arguments); try{ scrubPlay(); keepNote(); }catch(e){} return r; };
+const _rd=render; render=function(){ const r=_rd.apply(this,arguments); try{ scrubPlay(); }catch(e){} return r; };
 try{ new MutationObserver(()=>{ if(A.view==='play'&&!TL_AK._mq){ TL_AK._mq=1; requestAnimationFrame(()=>{ TL_AK._mq=0; scrubPlay(); }); } }).observe(document.getElementById('app')||document.body,{childList:true,subtree:true,characterData:true}); }catch(e){}
 /* ---------- taps ---------- */
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-ak]'); if(!b||!A.play||A.view!=='play') return; e.preventDefault(); e.stopPropagation();
@@ -213,7 +210,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closes
   else if(a==='right'){ if(s.sel===null) return; const k=+b.dataset.k; Object.keys(s.link).forEach(l=>{ if(s.link[l]===k) delete s.link[l]; }); s.link[s.sel]=k; s.sel=null; }
   else if(a==='spot'){ const i=+b.dataset.i; if(s.on[i]) delete s.on[i]; else s.on[i]=1; }
   else if(a==='reset'){ p.ak=null; }
-  else if(a==='rebbe'){ try{ const nm=skillName(p.id); window.tlTalkRebbe(); setTimeout(()=>{ const ta=document.getElementById('tr-text'); if(ta&&!ta.value){ ta.value='I am stuck on a lesson: '+nm+'. Can you help me?'; TL_AK.trText=ta.value; ta.dispatchEvent(new Event('input')); } },80); }catch(x){} return; }
+  else if(a==='rebbe'){ try{ const nm=skillName(p.id); SHP.talk('I am stuck on a lesson: '+nm+'. Can you help me?');   /* the new Talk to my Rebbe page (the old box is deleted) */ }catch(x){} return; }
   else if(a==='check'){ let ans='';
     if(it.t==='sort') ans=it._items.slice().sort((x,y)=>x.i-y.i).map(x=>s.place[x.i]||'').join('|');
     if(it.t==='pairs') ans=it._left.slice().sort((x,y)=>x.k-y.k).map(x=>s.link[x.k]===undefined?'':s.link[x.k]).join('|');

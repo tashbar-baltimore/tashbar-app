@@ -58,6 +58,7 @@ function css(){ if(document.getElementById('sh-home-css')) return; const s=docum
 #sh-home .sh-picks{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0;padding-top:12px;border-top:2px dashed #E9D5FF}
 #sh-home .sh-picks small{font-weight:800;color:#3B2F6B;font-size:15px}
 #sh-home .sh-pick{min-height:44px;padding:8px 14px;border-radius:999px;font-weight:800;font-size:15px}
+#sh-home .sh-dline{margin:6px 0 0;font-size:17px;font-weight:700;color:#3B2F6B;line-height:1.4}
 #sh-home .sh-chest{margin:10px 0 0;font-weight:700;font-size:15px;color:#3B2F6B}
 #sh-home .sh-vort{margin:6px 0 0;font-size:15px;font-weight:700;color:#3B2F6B}#sh-home .sh-vort small{font-weight:600;opacity:.8}
 #sh-home .sh-name{white-space:nowrap}#sh-home .sh-goal{margin:6px 0 0;font-size:16px;font-weight:700}
@@ -66,7 +67,7 @@ function css(){ if(document.getElementById('sh-home-css')) return; const s=docum
 #sh-home.sh-st-theme-ocean .sh-top .shk-plaque{box-shadow:0 0 0 3px rgba(56,189,248,.85),0 10px 30px rgba(3,105,161,.3)}
 #sh-home.sh-st-theme-gold .sh-top .shk-plaque{box-shadow:0 0 0 3px rgba(233,196,106,.95),0 10px 30px rgba(176,137,104,.35)}
 body:has(.shk-page) #tl-tourhint,body:has(.shk-pop) #tl-tourhint{display:none!important}
-@media (max-width:600px){#sh-home .sh-ui{padding-bottom:150px}body:not(#shk-z) #sh-home .shk-ledge .shk-ltags{grid-template-columns:repeat(auto-fit,minmax(58px,1fr))!important;gap:6px 4px!important}#sh-home .sh-day{padding:14px 14px 16px;border-radius:22px}#sh-home .sh-daynow{flex-wrap:wrap;gap:10px}#sh-home .sh-daynow img,#sh-home .sh-daynow .shw-emo{width:52px;height:52px;flex-basis:52px;font-size:38px}#sh-home .sh-dtx{flex-basis:calc(100% - 64px)}#sh-home .sh-dtx h2{font-size:22px}#sh-home .sh-go{width:100%}#sh-home .sh-go .tlk-main{width:100%}#sh-home .sh-stone{width:60px}#sh-home .sh-stone i{width:46px;height:46px;font-size:22px}#sh-home .sh-stone.s-now i{width:52px;height:52px}#sh-home .sh-path{margin-top:21px}#sh-home .sh-me{width:100%;flex-wrap:wrap;gap:6px;justify-content:flex-start}#sh-home .sh-me .tlk-small{margin-left:auto;white-space:nowrap}#sh-home .sh-top .shk-plaque h1{font-size:20px}#sh-home .sh-top{padding-right:52px}}`;
+@media (max-width:600px){#sh-home .sh-me{flex-wrap:nowrap!important;justify-content:space-between!important}#sh-home .sh-me .shk-chips{margin-left:0!important}#sh-home .sh-ui{padding-bottom:150px}body:not(#shk-z) #sh-home .shk-ledge .shk-ltags{grid-template-columns:repeat(auto-fit,minmax(58px,1fr))!important;gap:6px 4px!important}#sh-home .sh-day{padding:14px 14px 16px;border-radius:22px}#sh-home .sh-daynow{flex-wrap:wrap;gap:10px}#sh-home .sh-daynow img,#sh-home .sh-daynow .shw-emo{width:52px;height:52px;flex-basis:52px;font-size:38px}#sh-home .sh-dtx{flex-basis:calc(100% - 64px)}#sh-home .sh-dtx h2{font-size:22px}#sh-home .sh-go{width:100%;display:flex;justify-content:center}#sh-home .sh-go .tlk-main{width:auto;min-width:200px}#sh-home .sh-stone{width:60px}#sh-home .sh-stone i{width:46px;height:46px;font-size:22px}#sh-home .sh-stone.s-now i{width:52px;height:52px}#sh-home .sh-path{margin-top:21px}#sh-home .sh-me{width:100%;flex-wrap:wrap;gap:6px;justify-content:flex-start}#sh-home .sh-me .tlk-small{margin-left:auto;white-space:nowrap}#sh-home .sh-top .shk-plaque h1{font-size:20px}#sh-home .sh-top{padding-right:52px}}`;
  document.head.appendChild(s); }
 function hello(){ const nm0=String((A.st&&A.st.name)||'').trim().split(/\s+/)[0]||'', h=new Date().getHours(); return (h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(nm0?', '+nm0:'')+'!'; }
 /* his name dressed in what he bought (crown, buddy, frame, title: SHM.nameHTML, issue #648), his savings goal, his confetti cannon, his home theme */
@@ -81,17 +82,17 @@ function stone(x){ return `<span class="sh-stone s-${x.st}" title="${esc(x.t||''
 function dayHTML(Q,T){ const D=typeof SHK.day==='function'?SHK.day():null; if(!D) return '';
  const pav=D.stones.length?`<span class="sh-stone s-${D.open?'done':'wait'} s-pav"><i aria-hidden="true">🎮</i><small>${D.open?'Play!':'Games'}</small></span>`:'';
  const stones=D.stones.length?`<div class="sh-stones" aria-label="${esc(T.line||'')}">${D.stones.map(stone).join('<b class="sh-path" aria-hidden="true"></b>')}<b class="sh-path" aria-hidden="true"></b>${pav}</div>`:'';
- const head=D.open?(D.stones.length?'All done today! 🎉':'Every subject is cleared!'):D.stones.length?`${D.done} of ${D.total} done`:'';
+ const head=!D.stones.length?(D.now&&D.open?'Every subject is cleared!':''):D.open?'All done today! 🎉':`${D.done} of ${D.total} done`;   /* no map yet: no head line */
  const now=D.now?`<div class="sh-daynow">${D.badge||''}<div class="sh-dtx"><small>${esc(D.open?'Keep climbing · '+D.now.subj:D.now.subj)}</small><h2>${esc(D.now.name)}</h2></div><span class="sh-go">${Q.main('Start','data-shnow="'+esc(D.now.id)+'"')}</span></div>`
-  :`<div class="sh-daynow"><div class="sh-dtx"><h2>${D.stones.length?'Your rebbe opens your next unit.':'Your map is almost ready!'}</h2></div></div>`;
+  :`<div class="sh-daynow"><div class="sh-dtx"><h2>${D.stones.length?'Your rebbe opens your next unit.':'Your map is almost ready!'}</h2>${D.stones.length?'':'<p class="sh-dline">Your rebbe or teacher is getting your lessons ready. Until then, tap Learn to pick a subject, or read the jokes in the Golden City.</p>'}</div></div>`;
  const picks=D.picks.length?`<div class="sh-picks"><small>📌 From ${esc(D.picks[0].by)}</small>${D.picks.map(p=>`<button type="button" class="tlk tlk-tile sh-pick" data-shnow="${esc(p.id)}">${esc(p.name)}</button>`).join('')}</div>`:'';
  const chest=D.chest?`<p class="sh-chest">🎁 Treasure chest: ${D.chest.days} of ${D.chest.need} days this week${D.chest.paid?' · Opened!':''}</p>`:'';
  const crew=(typeof SHK.crewCard==='function'&&SHK.crewCard())||'';
  return `<section class="sh-day" aria-label="My day">${head?`<p class="sh-dhead">${esc(head)}</p>`:''}${stones}${now}${picks}${chest}</section>${crew}`; }
 function homeHTML(){ const Q=K(), T=today(), D=typeof SHK.day==='function'?SHK.day():null;
  const door=id=>{ const t=SHK.placeTag(id); if(t&&DOOR[id]) t.label=DOOR[id]; return t; };
- const tags=SHK.places('k').map(d=>door(d.id)).concat([{icon:'ycw-ic-calm',emoji:'🏰',label:'Play',attrs:'data-shgo="city"',badge:T.open?Q.pill('now','Open!'):''}]);
- if(D&&D.notes) tags.push({emoji:'💌',icon:'💌',label:'From my rebbe',attrs:'data-shrebbe="1"',badge:Q.pill('now',String(D.notes))});
+ const tags=SHK.places('k').map(d=>door(d.id)).concat([{icon:'ycw-ic-calm',emoji:'🏰',label:'Play',attrs:'data-shgo="city"',badge:T.open&&D&&D.stones.length?Q.pill('now','Open!'):''}]);
+ if(D&&D.notes) tags.push({emoji:'💌',icon:SHK.has&&SHK.has('ycw-ic-talk')?'ycw-ic-talk':'💌',label:'From my rebbe',attrs:'data-shrebbe="1"',badge:Q.pill('now',String(D.notes))});
  const L=SHK.landed, ln=L&&L.id?(()=>{ try{ const S=state(); return (S&&S.name&&S.name(L.id))||(typeof BANK_ALL!=='undefined'&&BANK_ALL[L.id]&&BANK_ALL[L.id].name)||''; }catch(e){ return ''; } })():'';
  return `<div class="sh-top"><div class="shk-plaque"><div><h1>${helloHTML()}</h1>${ln?`<p>${Q.pill('rank','Just finished: '+ln+' ✓')}</p>`:''}${(g=>g?`<p class="sh-goal">${g}</p>`:'')(fnOf(SM().goalLine))}${(v=>v&&v.text?`<p class="sh-vort">✨ ${esc(v.text)}${v.src?` <small>${esc(v.src)}</small>`:''}</p>`:'')(fnOf(window.GM_VORT))}</div></div><div class="sh-me">${SHK.chips()}${fnOf(SM().cannonHTML)}${Q.quiet('Sign out','data-gm="pfout"','tlk-small')}</div></div>
  ${dayHTML(Q,T)}${SHK.ledge({tags,max:8})}`; }

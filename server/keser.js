@@ -273,18 +273,19 @@ const LABS = [{ id: 'rashi', name: 'Rashi Reader', what: 'Finish every Rashi Lab
    can buy things with the gems as she gets them but still keeps the calculation for when she hits 1000 gems she gets a house point ... still have
    some trophies in her room but have a place where she can buy things with her gems"). She spends gems on things for her room. Spending never
    lowers her house's points or her level: those count every gem she EARNED (gems); what she spent is kept apart (spent). The server sets every
-   price and checks every buy. Price 0 = what her room starts with. One thing shows in each spot of her room; she may switch among what she owns. */
+   price and checks every buy. Price 0 = free: the first one in each spot is what her room starts with; the other free ones (M. Heinemann 2026-12-02: "lets put a free one
+   for some of them not all of them") are hers to put up. One thing shows in each spot of her room; she may switch among what she owns. */
 const SHOP = [
   ['wall-lilac', 'wall', 'Lilac paint', 0], ['wall-rose', 'wall', 'Rose polka dots', 150], ['wall-mint', 'wall', 'Mint stripes', 150], ['wall-sky', 'wall', 'Starry sky', 250], ['wall-gold', 'wall', 'Royal gold', 450],
   ['window-plain', 'window', 'Plain window', 0], ['window-lace', 'window', 'Lace curtains', 120], ['window-velvet', 'window', 'Velvet curtains', 220],
   ['bed-simple', 'bed', 'Simple bed', 0], ['bed-day', 'bed', 'Daybed with pillows', 350], ['bed-canopy', 'bed', 'Canopy bed', 600],
-  ['rug-none', 'rug', 'Wood floor', 0], ['rug-round', 'rug', 'Round pink rug', 100], ['rug-fringe', 'rug', 'Purple fringe rug', 180], ['rug-heart', 'rug', 'Heart rug', 220],
+  ['rug-none', 'rug', 'Wood floor', 0], ['rug-plain', 'rug', 'Little rag rug', 0], ['rug-round', 'rug', 'Round pink rug', 100], ['rug-fringe', 'rug', 'Purple fringe rug', 180], ['rug-heart', 'rug', 'Heart rug', 220],
   ['desk-none', 'desk', 'No desk', 0], ['desk-white', 'desk', 'White desk', 200], ['desk-wood', 'desk', 'Wood desk with books', 280],
-  ['chair-none', 'chair', 'No chair', 0], ['chair-bean', 'chair', 'Beanbag', 120], ['chair-arm', 'chair', 'Reading armchair', 300],
+  ['chair-none', 'chair', 'No chair', 0], ['chair-wood', 'chair', 'Wooden chair', 0], ['chair-bean', 'chair', 'Beanbag', 120], ['chair-arm', 'chair', 'Reading armchair', 300],
   ['lamp-none', 'lamp', 'No lamp', 0], ['lamp-table', 'lamp', 'Table lamp', 80], ['lamp-fairy', 'lamp', 'Fairy lights', 160], ['lamp-chandelier', 'lamp', 'Chandelier', 420],
   ['shelf-none', 'shelf', 'No shelf', 0], ['shelf-books', 'shelf', 'Bookshelf with seforim', 260], ['shelf-plants', 'shelf', 'Plant shelf', 180],
-  ['plant-none', 'plant', 'No plant', 0], ['plant-pot', 'plant', 'Potted plant', 60], ['plant-vase', 'plant', 'Vase of flowers', 90], ['plant-tree', 'plant', 'Little lemon tree', 160],
-  ['frame-none', 'frame', 'Empty wall', 0], ['frame-hills', 'frame', 'Picture of hills', 80], ['frame-flowers', 'frame', 'Picture of flowers', 80], ['frame-sea', 'frame', 'Picture of the sea', 120],
+  ['plant-none', 'plant', 'No plant', 0], ['plant-small', 'plant', 'Little succulent', 0], ['plant-pot', 'plant', 'Potted plant', 60], ['plant-vase', 'plant', 'Vase of flowers', 90], ['plant-tree', 'plant', 'Little lemon tree', 160],
+  ['frame-none', 'frame', 'Empty wall', 0], ['frame-rainbow', 'frame', 'Rainbow picture', 0], ['frame-hills', 'frame', 'Picture of hills', 80], ['frame-flowers', 'frame', 'Picture of flowers', 80], ['frame-sea', 'frame', 'Picture of the sea', 120],
   ['extra-none', 'extra', 'Nothing yet', 0], ['extra-bear', 'extra', 'Teddy bear', 100], ['extra-fish', 'extra', 'Goldfish bowl', 150], ['extra-candles', 'extra', 'Shabbos candlesticks', 200]
 ].map(([id, slot, name, price]) => ({ id, slot, name, price }));
 const SHOP_BY = {}; SHOP.forEach(x => { SHOP_BY[x.id] = x; });

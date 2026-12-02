@@ -47,10 +47,10 @@ function server() {
   TABLES.forEach(n => { bk.tabs['TL ' + n] = { rows: [['Record ID', 'Record JSON', 'Updated at (UTC)', 'Updated by']] }; bk.order.push('TL ' + n); });
   res('msBootstrap');
   const H = (s, c) => vm.runInContext('msHash_(' + JSON.stringify(s) + ',' + JSON.stringify(c) + ')', rt.ctx);
-  const boys = [['TESTGC01', 'Made-up Boy A', '7511', 'grade 4'], ['TESTGC02', 'Made-up Boy B', '7512', 'grade 1']];
+  const boys = [['TESTGC01', 'Made-up Boy A', '7511', 'grade 4'], ['TESTGC02', 'Made-up Boy B', '7512', 'grade 1'], ['TESTGC03', 'Made-up Boy C', '7513', 'grade 5']];
   const roster = bk.tabs.MS_Roster.rows; boys.forEach((b, i) => { const row = roster[0].map(() => ''); row[0] = b[0]; row[1] = b[1]; row[5] = 'gcsalt' + i; row[6] = H('gcsalt' + i, b[2]); row[7] = true; row[8] = b[3]; roster.push(row); });
   vm.runInContext("CacheService.getScriptCache().put('ms_tok_gc-staff', JSON.stringify({role:'staff',sid:null,pid:null,staff:null,who:{id:'GCT',name:'Made-up Rebbe',role:'head'}}), 600)", rt.ctx);
-  const A = res('msSignInFast', '7511'), B = res('msSignInFast', '7512');
+  const A = res('msSignInFast', '7511'), B = res('msSignInFast', '7512'), C = res('msSignInFast', '7513');
   if (!A || !A.token || !B || !B.token) return { fails: fails.concat('games (server): the made-up boys could not sign in'), oks };
   const SID = 'TESTGC01', setDay = d => vm.runInContext('gcDay_ = function () { return ' + JSON.stringify(d) + '; }', rt.ctx);
   const gcCents = () => ev("moneyRowsFor_('" + SID + "')").filter(r => /^gc:/.test(r.key)).reduce((a, r) => a + r.cents, 0);
@@ -95,7 +95,7 @@ function server() {
   const round = (id, n, ms, mode, rid) => { const L = items(id), a = []; for (let i = 0; i < n; i++) a.push(ans(id, L[i % L.length], typeof ms === 'function' ? ms(i) : ms)); return { id: rid || start(), mode: mode || 'play', lv: id, answers: a }; };
   const R1 = round('S1', 20, 1500), r1 = res('gcSave', A.token, SID, 'sky', R1);
   if (!r1 || !r1.ok || r1.cents !== 400) f('20 right answers must pay exactly $4.00 (20 x 10c + 2 x $1), got ' + JSON.stringify(r1 && (r1.cents != null ? r1.cents : r1.error || r1.why)));
-  if (!r1 || !r1.qualified || (r1.mastered || []).length || r1.cur !== 'S1') f('one good day qualifies but does not master (got ' + JSON.stringify(r1 && { q: r1.qualified, m: r1.mastered, cur: r1.cur }) + ')');
+  if (!r1 || !r1.qualified || (r1.mastered || []).length || r1.built !== 'S1' || r1.cur !== 'S2') f('one strong round builds the bridge and opens the next one today, without mastering it (got ' + JSON.stringify(r1 && { q: r1.qualified, m: r1.mastered, b: r1.built, cur: r1.cur }) + ')');
   if (r1 && r1.newBest) f('the first good round sets his best but is not a "beat your best"');
 
   /* 5. a resent or invented round pays nothing; answers longer than the real time are refused; wrong answers, too-fast taps, low levels and staff pay nothing */
@@ -142,6 +142,19 @@ function server() {
   const b4 = res('gcSave', A.token, SID, 'sky', { id: start(), mode: 'boss', lv: 'c2', answers: [ans('M1', items('M1')[3], 1500)].concat(c2()) });
   if (!b4 || b4.bad !== 1) f('a chapter test counts only that chapter\'s facts');
   const b5 = res('gcSave', A.token, SID, 'sky', { id: start(), mode: 'boss', lv: 'c4', answers: c2() }); if (!b5 || b5.bossWon || b5.cents) f('an unfinished chapter\'s test can be neither won nor paid');
+
+  /* 7b. playtest #1252: one slow answer does not end placement; review facts on a later day confirm a built bridge */
+  const startC = () => { const r = res('gcStart', C.token, 'TESTGC03', 'sky'); tick(600000); return r && r.id; };
+  setDay('2026-12-10');
+  const pc = res('gcSave', C.token, 'TESTGC03', 'sky', { id: startC(), mode: 'place', answers: [ans('A1', items('A1')[3], 1500), ans('A1', items('A1')[4], 3300), ans('A1', items('A1')[5], 1600), ans('A2', items('A2')[3], 1500, true), ans('A2', items('A2')[4], 3400)] });
+  if (!pc || JSON.stringify(pc.placedNow) !== '["A1"]' || pc.cur !== 'A2') f('placement: 2 right at speed out of 3 places a level even with one slow answer; 2 slow or wrong stop it (got ' + JSON.stringify(pc && { p: pc.placedNow, cur: pc.cur, e: pc.error, w: pc.why }) + ')');
+  const ca = []; for (let i = 0; i < 14; i++) ca.push(ans('A2', items('A2')[i % 11], 1500));
+  const c2a = res('gcSave', C.token, 'TESTGC03', 'sky', { id: startC(), mode: 'play', lv: 'A2', answers: ca });
+  if (!c2a || c2a.built !== 'A2' || c2a.cur !== 'A3') f('a strong round on A2 builds it and opens A3 the same day (got ' + JSON.stringify(c2a && { b: c2a.built, cur: c2a.cur }) + ')');
+  setDay('2026-12-11');
+  const cb = []; for (let i = 0; i < 14; i++) cb.push(ans('A3', items('A3')[i % 11], 1500)); for (let i = 0; i < 4; i++) cb.push(ans('A2', items('A2')[i + 2], 1400));
+  const c3 = res('gcSave', C.token, 'TESTGC03', 'sky', { id: startC(), mode: 'play', lv: 'A3', answers: cb });
+  if (!c3 || !(c3.mastered || []).includes('A2')) f('4 review facts on a built bridge, all right at speed on a later day, master it (got ' + JSON.stringify(c3 && c3.mastered) + ')');
 
   /* 8. the $25 cap: many rounds in one day never pass it */
   setDay('2026-12-07');
@@ -226,6 +239,56 @@ async function page(pg) {
         if (!/\$2\.00/.test(end) || !/★/.test(end)) bad('the end card shows the stars and the server\'s money ($2.00) (got "' + out.end + '")');
         if (golds() !== 1) bad('the end card has exactly one gold button (got ' + golds() + ')');
         tap('[data-tlg="close"]'); await sleep(100); if (Q('#tlg')) bad('Close must close the game');
+        /* 3b. the optional hooks a game may give (docs/games/CORE-API.md): mapTop on the map, hud on the play bar, endLines on the end card */
+        if (innerWidth > 1000) {
+          TLGAME.register({ id: 'hooktest', name: 'Hook test', answer: (lv, d) => d[0] + d[1], show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }),
+            mapTop: v => ({ html: '<div id="hk-top">' + v.levels.length + '</div>', say: 'Hook say.' }), hud: Rr => '<span id="hk-hud">' + Rr.stones + '</span>', endLines: sm => ['Hook line ' + sm.stones + ' of ' + sm.need], world: {} });
+          TLGAME.open('hooktest', { from: 'test' });
+          if (!(await waitFor(() => Q('#tlg [data-tlg="play"]')))) bad('hooks: the map did not open');
+          else {
+            if (!Q('#tlg #hk-top') || Q('#tlg #hk-top').textContent !== '20' || !/^Hook say\./.test(TLGAME.state().say)) bad('hooks: mapTop must draw at the top of the map and add its words to read-aloud');
+            tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+            if (!Q('#tlg .tlg-top #hk-hud')) bad('hooks: hud must draw on the play screen\'s top bar');
+            let g2 = 0; while (TLGAME.state() && TLGAME.state().round && g2++ < 60) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R2 = TLGAME.state().round; if (!R2) break; typeAns(R2.item.a); await sleep(300); }
+            if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000)) || !/Hook line 20 of 20/.test((Q('#tlg .tlg-panel') || {}).innerText || '')) bad('hooks: endLines must add its lines to the end card');
+          }
+          TLGAME.close(); await sleep(100);
+        }
+        /* 3c. THE SKY BRIDGES GROWS (G-E1G): the trail map and Reb Ezra's chapter moment on the map; the River Gorge (3 in a row lifts the
+           stones high and dry) and the High Falls (a gust at stone 6: 5 in a row ties the anchor ropes) react to his answers and report on the
+           end card; "Next time" ends a visit */
+        if (innerWidth > 1000) {
+          const into = ch => { const ids = V.levels.map(l => l.id), first = V.levels.find(l => l.ch === ch); V.levels.forEach(l => { if (ids.indexOf(l.id) < ids.indexOf(first.id)) l.state = 'mastered'; }); V.cur = first.id; V.placed = true; return first; };
+          const round = async (wrongAt) => { let g3 = 0, k = 0, pills = []; while (TLGAME.state() && TLGAME.state().round && g3++ < 60) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && TLGAME.state().screen === 'play');
+              const R3 = TLGAME.state().round; if (!R3) break; pills.push(([...document.querySelectorAll('#tlg .tlg-top .tlk-pill')].map(e => e.textContent).join('|'))); typeAns(wrongAt.indexOf(k++) >= 0 ? Number(R3.item.a) + 1 : R3.item.a); await sleep(wrongAt.indexOf(k - 1) >= 0 ? 2400 : 300); }
+            await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000); return { pills, end: (Q('#tlg .tlg-panel') || {}).innerText || '' }; };
+          try { localStorage.removeItem('tlg-sky-seen-TEST-GC9'); } catch (e) {}
+          const lvR = into('c2'); TLGAME.open('sky', { from: 'test' });
+          if (!(await waitFor(() => Q('#tlg [data-tlg="play"]')))) bad('grows: the map did not open');
+          else {
+            if (!Q('#tlg svg.sky-trail[aria-label*="gorges built"]')) bad('grows: the trail map must show at the top of the map');
+            if (!Q('#tlg .sky-moment') || !/River Gorge/.test(Q('#tlg .sky-moment').innerText) || !/Reb Ezra says/.test(TLGAME.state().say)) bad('grows: the first visit to the River Gorge shows Reb Ezra\'s chapter moment and reads it aloud');
+            if (!/Keep every stone dry/.test(Q('#tlg .tlg-panel').innerText)) bad('grows: the map names the chapter\'s goal');
+            tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+            TLGAME.state().opened = Date.now() - 9 * 60000;
+            const r1 = await round([4]);
+            if (!r1.pills.some(p => /High and dry: 3/.test(p))) bad('grows: the River Gorge counts the stones lifted by 3 in a row (pills ' + JSON.stringify(r1.pills.slice(0, 6)) + ')');
+            if (!/a perfect crossing/.test(r1.end)) bad('grows: every stone of a run of 3 or more is lifted, so one early miss and then right answers end in a perfect crossing (got "' + r1.end.replace(/\s+/g, ' ').slice(0, 200) + '")');
+            if (!/Next time: /.test(r1.end)) bad('grows: after 8 minutes the end card says what comes next time');
+            tap('[data-tlg="map"]'); await waitFor(() => Q('#tlg [data-tlg="play"]'));
+            if (Q('#tlg .sky-moment')) bad('grows: the chapter moment shows once, not after every round');
+            TLGAME.close(); await sleep(100);
+          }
+          into('c4'); TLGAME.open('sky', { from: 'test' });
+          if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) {
+            if (!/High Falls/.test((Q('#tlg .sky-moment') || {}).innerText || '')) bad('grows: reaching the High Falls shows its chapter moment');
+            tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+            const r2 = await round([]);
+            if (!r2.pills.some(p => /Wind! Steady 2 of 5/.test(p))) bad('grows: the High Falls gust at stone 6 counts his run to 5 (pills ' + JSON.stringify(r2.pills.slice(5, 10)) + ')');
+            if (!/Every gust anchored/.test(r2.end)) bad('grows: 20 right in a row anchors every gust (got "' + r2.end.replace(/\s+/g, ' ').slice(0, 200) + '")');
+            TLGAME.close(); await sleep(100);
+          } else bad('grows: the map did not open for the High Falls');
+        }
         /* 4. the door at the end of a math lesson, and none for a K-1 boy */
         const app = Q('#app'); const foot = document.createElement('footer'); foot.className = 'ob-foot'; app.appendChild(foot);
         A.res = { id: 'MATH.OPS.L03.03', outcome: 'mastered' }; A.view = 'result'; await sleep(900);
@@ -238,7 +301,7 @@ async function page(pg) {
     }, view);
     r.bad.forEach(m => fails.push(at + m));
   }
-  if (!fails.length) oks.push('games page: The Sky Bridges opens with its story, places him, plays a round (miss picture, How to do it, 20 stones), shows the server\'s money, the lesson door, no K-1 (1366 and 390 px)');
+  if (!fails.length) oks.push('games page: The Sky Bridges opens with its story, places him, plays a round (miss picture, How to do it, 20 stones), shows the server\'s money, the lesson door, no K-1 (1366 and 390 px); the core hooks work; it grows: trail map, Reb Ezra\'s chapter moment once, the River Gorge and High Falls twists, Next time');
   return { fails, oks };
 }
 

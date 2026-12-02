@@ -29,7 +29,6 @@ function sgQuest_() {
   try { bar += HtmlService.createHtmlOutputFromFile('JellyTrail').getContent(); } catch (e) {}   /* 2026-11-24 HoS: the Sufganiyah jelly trail, a Chanukah store item (window.tlJellyOn) */   /* 2026-11-23 HoS: Chanukah olive oil, the default trail through 3 Tevet 5787 (window.tlOilOn) */
   try { bar += HtmlService.createHtmlOutputFromFile('PathfinderCard').getContent(); } catch (e) {}
   try { bar += HtmlService.createHtmlOutputFromFile('FireLinks').getContent(); } catch (e) {}   /* EVERYTHING ON FIREBASE: links from web.app carry the sign-in (FireBridge.js) */
-  try { bar += HtmlService.createHtmlOutputFromFile('PathfinderGo').getContent(); } catch (e) {}   /* v7.2 Stage 5: opens the first lesson after a TEST boy's Pathfinder day-1 screens (inert otherwise) */
   try { bar += HtmlService.createHtmlOutputFromFile('HomePage').getContent(); } catch (e) {}
   try { bar += HtmlService.createHtmlOutputFromFile('SignInEnergy').getContent(); } catch (e) {}   /* 2026-11-18 HoS: the first page, super-upgraded energy look (off switch TL_SIGNIN_V6=false) */
   try { bar += HtmlService.createHtmlOutputFromFile('Warp3D').getContent(); } catch (e) {}   /* 2026-11-23: the 3D journey: galaxy keypad, hyperspace sign-in, 3D welcome and map home (off switch TL_W3D=false) */

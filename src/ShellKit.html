@@ -259,6 +259,17 @@ body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) 
 body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk.tlk-tile.shk-tile.shk-tag{background:transparent!important;box-shadow:none!important;border:0!important}
 body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-tag .shk-stone{background:linear-gradient(180deg,#FFFFFF,#F3E6C4)!important;border:2px solid #D9C08A!important;box-shadow:0 5px 0 #D9C08A,0 8px 16px rgba(30,27,75,.2)!important}
 body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-tag.shk-more .shk-stone{color:#1E1B4B!important}
+/* ONE LOOK FOR WHAT IS LEFT OF THE OLD BOXES (2026-12-02, HoS: no old boxes): a lesson's own question box (Leave this lesson?, a warm-up note,
+   the boss rules) looks like the new pop-up: a clean white card on a soft dark veil, no old colored band. */
+html body.shk-boy .overlay{background:rgba(15,12,40,.45)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body.shk-boy .overlay .ocard{background:#fff!important;border:0!important;border-radius:28px!important;box-shadow:0 24px 60px rgba(15,12,40,.35)!important;color:#1E1B4B}
+html body.shk-boy .overlay .ocard .oband{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;margin:0 0 8px!important;min-height:0!important}
+html body.shk-boy .overlay .ocard h2{color:#1E1B4B!important}html body.shk-boy .overlay .ocard p{color:#3B3561!important}
+html body.shk-boy.tlplay #ohsky#ohsky#ohsky{top:auto!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;right:8px!important;transform:scale(.8);transform-origin:100% 100%}   /* in a lesson the Olam Haba cloud waits in the corner, off the Check button */
+body:not(#shk-z) .shk-tag .shk-stone span.shk-ic{width:62px;height:62px;border-radius:18px;background:radial-gradient(circle at 40% 30%,#FFFFFF,#F5E3B5);box-shadow:inset 0 -3px 0 rgba(180,140,60,.35);font-size:36px;line-height:1}   /* an emoji door looks like a picture door */
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop) .tlk-pill{white-space:normal!important;max-width:100%;box-sizing:border-box;height:auto;line-height:1.25}   /* a long label wraps inside its space, never off the screen (HoS 2026-12-02: sharp) */
+body:not(#shk-z) .shk-tag .shk-stone:has(>span.shk-ic){box-sizing:border-box;border-radius:22px!important;background:linear-gradient(180deg,#FFFBEB,#F3E1AE)!important;border:3px solid #E9C46A!important}
+@media (max-width:600px){body:not(#shk-z) .shk-ledge .shk-tlab{font-size:11.5px!important;letter-spacing:-.01em;overflow-wrap:normal!important;word-break:normal!important;hyphens:none}body:not(#shk-z) .shk-tag .shk-stone span.shk-ic{width:48px;height:48px;font-size:28px;border-radius:14px}}
 body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-tlab{background:none!important;box-shadow:none!important;padding:0 2px!important;font-size:17px!important;line-height:1.15!important;max-width:104px!important;font-weight:800!important}
 body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk.tlk-tile.shk-tile.shk-tag{width:104px!important;flex:0 0 104px!important;overflow:visible!important}
 @media (min-width:601px){body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-ltags{gap:8px!important;flex-wrap:nowrap}body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-lmain{flex:0 0 300px}}
@@ -313,8 +324,11 @@ css();
  const wake=()=>{ clearTimeout(t); const d=b(); if(d&&d.classList.contains('shk-calm')) d.classList.remove('shk-calm'); t=setTimeout(()=>{ const e=b(); if(e&&e.classList.contains('shk-on')) e.classList.add('shk-calm'); },8000); };
  ['pointerdown','pointermove','keydown','touchstart','wheel','scroll'].forEach(k=>document.addEventListener(k,wake,{capture:true,passive:true})); wake(); })();
 /* Who he is: grade from his own map (the same rule ClassMode uses); the shell is for grade 2 and up, never under a K-1 game. */
-function grade(){ try{ const m=window.TL_MAP; if(m&&typeof A!=='undefined'&&A.st&&String(m.sid||'')===String(A.st.id)) return m.grade; }catch(e){} return null; }
-function on(){ const g=grade(); return g!=null&&g!==''&&Number(g)>=2&&!document.body.classList.contains('k1-home'); }
+function grade(){ try{ const m=window.TL_MAP; if(m&&typeof A!=='undefined'&&A.st&&String(m.sid||'')===String(A.st.id)) return m.grade;
+  const k=window.K1O; if(k&&A.st&&k.sid===A.st.id&&k.grade!=null) return k.grade; }catch(e){} return null; }
+/* the new shell is his home for grade 2 and up, AND while his grade is not known yet (no map yet, a new boy): the old hub page is deleted
+   (2026-12-02), so a boy must never see an empty page. Kindergarten and Grade 1 (K1Only sets body.k1-home) keep their game path. */
+function on(){ let st=null; try{ st=typeof A!=='undefined'&&A.st; }catch(e){} if(!st||document.body.classList.contains('k1-home')) return false; const g=grade(); return g==null||g===''||!isFinite(Number(g))||Number(g)>=2; }
 const young=()=>!!(window.TLK&&TLK.young(grade()));
 function money(){ try{ return '$'+(Number(A.st&&A.st.balance)||0).toFixed(2); }catch(e){ return '$0.00'; } }
 /* Server calls go through the page's own run(): the same calls, the same token. */
