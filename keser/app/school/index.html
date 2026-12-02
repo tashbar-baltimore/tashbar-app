@@ -40,8 +40,8 @@ h1,h2,h3{ font-family:var(--serif); font-weight:700; margin:0; line-height:1.12;
 .hero h1{ font-size:clamp(40px,4.6vw,76px); }
 .hero h1 .k-foil{ display:block; font-style:italic; }
 .hero p.lead{ font-size:clamp(17px,1.4vw,20px); max-width:30em; margin:20px 0 0; color:rgba(255,255,255,.88); }
-.hero .k-portrait{ aspect-ratio:3/2; width:100%; animation:rise 1s var(--glide) both .15s; }
-.hero .k-portrait img{ object-position:50% 30%; }
+.hero .k-portrait{ aspect-ratio:5/4; width:100%; animation:rise 1s var(--glide) both .15s; }
+.hero .k-portrait img{ object-position:50% 28%; }
 .where{ margin-top:22px; font:600 12px/1 system-ui,sans-serif; letter-spacing:.28em; text-transform:uppercase; color:rgba(246,227,176,.75); }
 
 /* the three doors */
@@ -81,7 +81,7 @@ section{ padding:clamp(56px,10vh,110px) clamp(16px,6vw,96px) 0; }
 .tags li{ padding:6px 12px; border-radius:999px; font-size:14px; font-weight:600; background:rgba(255,255,255,.1); box-shadow:inset 0 0 0 1px rgba(246,227,176,.35); }
 
 /* student life: the uniform pictures in gold frames */
-.gallery{ display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(12px,2vw,22px); margin-bottom:clamp(20px,3vw,34px); }
+.gallery{ display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(12px,2vw,22px); margin-bottom:clamp(20px,3vw,34px); }
 .gallery figure{ margin:0; }
 .gallery .k-portrait{ aspect-ratio:4/5; }
 .gallery figcaption{ margin-top:10px; font-size:14px; text-align:center; color:var(--gold1); font-weight:600; }
@@ -101,7 +101,7 @@ section{ padding:clamp(56px,10vh,110px) clamp(16px,6vw,96px) 0; }
 .contact dl{ margin:0; display:grid; grid-template-columns:auto 1fr; gap:10px 22px; }
 .contact dt{ font:700 11px/2 system-ui,sans-serif; letter-spacing:.24em; text-transform:uppercase; color:var(--gold2); }
 .contact dd{ margin:0; }
-.contact .k-portrait{ aspect-ratio:4/3; }
+.contact .k-portrait{ aspect-ratio:1/1; }
 
 footer{ position:relative; z-index:1; text-align:center; padding:clamp(56px,9vh,96px) 16px 40px; color:rgba(255,255,255,.7); font-size:14px; }
 footer img{ width:120px; display:block; margin:0 auto 12px; }
@@ -123,7 +123,7 @@ footer .k-foil{ font-size:clamp(20px,2.2vw,26px); display:block; margin-bottom:8
   .doors,.g3{ grid-template-columns:1fr; }
   .head{ grid-template-columns:1fr; }
   .g2{ grid-template-columns:1fr; }
-  .gallery{ grid-template-columns:repeat(2,1fr); }
+  .gallery{ grid-template-columns:1fr; } .gallery .k-portrait{ aspect-ratio:4/3; } .gallery .k-portrait img{ object-position:50% 30%; }
 }
 @media (max-width:520px){
   .top{ gap:10px; } .brand b{ font-size:16px } .brand small{ display:none } .brand img{ width:38px }
@@ -159,7 +159,7 @@ footer .k-foil{ font-size:clamp(20px,2.2vw,26px); display:block; margin-bottom:8
       <p class="lead">High standards. Innovative teaching. A learning plan for every student. A school where girls grow in knowledge, middos, confidence and purpose.</p>
       <p class="where">Pikesville, Maryland</p>
     </div>
-    <div class="k-portrait"><img src="/pics/keser-cast-group-uniform.webp" alt="Four Keser girls in the school uniform in a school hallway"></div>
+    <div class="k-portrait"><img src="/pics/keser-web-torah-burgundy.webp" alt="Keser girls in burgundy making heart shapes beside a Torah scroll under a gold crown"></div>
   </div>
 
   <nav class="doors" aria-label="Who are you?">
@@ -226,10 +226,9 @@ footer .k-foil{ font-size:clamp(20px,2.2vw,26px); display:block; margin-bottom:8
         <p>A place to build friendships, explore interests and find her strengths.</p>
       </div>
       <div class="gallery">
-        <figure><div class="k-portrait"><img src="/pics/keser-scene-library.webp" alt="Keser girls reading together in the library" loading="lazy"></div><figcaption>In the library</figcaption></figure>
-        <figure><div class="k-portrait"><img src="/pics/keser-scene-science.webp" alt="Keser girls doing a science experiment" loading="lazy"></div><figcaption>Hands-on science</figcaption></figure>
-        <figure><div class="k-portrait"><img src="/pics/keser-scene-gym.webp" alt="Keser girls together in the gym" loading="lazy"></div><figcaption>Teamwork</figcaption></figure>
-        <figure><div class="k-portrait"><img src="/pics/keser-scene-walk.webp" alt="Keser girls walking together" loading="lazy"></div><figcaption>Friendship</figcaption></figure>
+        <figure><div class="k-portrait"><img src="/pics/keser-web-hall-green.webp" alt="Keser girls in green together by a gold-trimmed green banner" loading="lazy"></div><figcaption>Friendship</figcaption></figure>
+        <figure><div class="k-portrait"><img src="/pics/keser-web-gym-blue.webp" alt="Keser girls in royal blue relaxing together in the gym" loading="lazy"></div><figcaption>In the gym</figcaption></figure>
+        <figure><div class="k-portrait"><img src="/pics/keser-web-gym-burgundy.webp" alt="Keser girls in burgundy sitting together on a gym beam" loading="lazy"></div><figcaption>Teamwork</figcaption></figure>
       </div>
       <div class="grid g3">
         <div class="card"><h3>Community &amp; Belonging</h3><p>Small classes and warm relationships help every girl feel at home.</p></div>
@@ -307,7 +306,7 @@ footer .k-foil{ font-size:clamp(20px,2.2vw,26px); display:block; margin-bottom:8
           </dl>
           <div class="cta"><a class="k-btn" id="email" href="mailto:office@keseracademy.org?subject=A%20question%20for%20Keser" style="--c:var(--maroon)">Email the office</a></div>
         </div>
-        <div class="k-portrait"><img src="/pics/keser-girls-uniform-four.webp" alt="Four Keser girls of different ages in the school uniform" loading="lazy" style="object-position:50% 25%"></div>
+        <div class="k-portrait"><img src="/pics/keser-web-banner-blue.webp" alt="Keser girls in royal blue beside a blue and gold crown banner" loading="lazy" style="object-position:50% 30%"></div>
       </div>
     </div>
   </section>
