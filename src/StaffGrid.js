@@ -86,6 +86,7 @@ function sgPage_() {
   try { add += HtmlService.createHtmlOutputFromFile('PortalStudy').getContent(); } catch (e) {}   /* Teachers › Give work › Independent Study: the board (docs/staff/INDEPENDENT-STUDY-PLAN.md part 2) */
   try { add += HtmlService.createHtmlOutputFromFile('PortalYC').getContent(); } catch (e) {}   /* one door: Your Classes split into its own pages (Class schedule, Work for a day, right now, Worksheets, Who gets what, when, Teacher Time for the school) */
   try { add += HtmlService.createHtmlOutputFromFile('PortalWalk').getContent(); } catch (e) {}   /* one door: Walk-around and Same-step groups */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalFlow').getContent(); } catch (e) {}   /* one door: Skill flow chart */
   try { add += HtmlService.createHtmlOutputFromFile('PortalLib').getContent(); } catch (e) {}   /* one door: Playlists */
   try { add += HtmlService.createHtmlOutputFromFile('PortalAdmin').getContent(); } catch (e) {}   /* one door: Music for everyone, Store orders, Staff accounts */
   try { add += HtmlService.createHtmlOutputFromFile('PortalTrack').getContent(); } catch (e) {}   /* one door: Forgot a skill, Where boys get stuck, Lesson problem reports, Stars and certificates, Monthly prizes */
@@ -94,6 +95,11 @@ function sgPage_() {
   try { add += HtmlService.createHtmlOutputFromFile('PortalAccess').getContent(); } catch (e) {}   /* one door: Parents, Who sees which boys, Move boys between schools */
   try { add += HtmlService.createHtmlOutputFromFile('PortalFamily').getContent(); } catch (e) {}   /* one door: Friday family message, Family contacts */
   try { add += HtmlService.createHtmlOutputFromFile('PortalWorkbook').getContent(); } catch (e) {}   /* one door: Workbook pages (needs BlockBuildersData and BlockBuildersUI, loaded above) */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalWeek').getContent(); } catch (e) {}   /* one door: This week (summary, Parsha and Chumash, the Arena, one goal for the class) */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalChidon').getContent(); } catch (e) {}   /* one door: Class Chidon */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalDept').getContent(); } catch (e) {}   /* one door: Departments */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalSchools').getContent(); } catch (e) {}   /* one door: Schools, families and pods */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalLessonPlan').getContent(); } catch (e) {}   /* one door: a lesson's plan, opened from the lesson in the curriculum */
   var i = page.lastIndexOf('</body>'); if (add) page = i < 0 ? page + add : page.slice(0, i) + add + page.slice(i);
   if (add.indexOf('id="sh-css"') >= 0) { var hd = page.indexOf('</head>');   /* HoS 2026-11-20: no flash of the old pills, banners and header while the boys load (StaffHome.html styles html.sh-boot) */
     if (hd >= 0) page = page.slice(0, hd) + '<script>try{var t=JSON.parse(sessionStorage.getItem("tl-session")||"null");if(t&&t.role==="staff"&&t.token&&Date.now()-(t.at||0)<216e5)document.documentElement.classList.add("sh-boot");}catch(e){}</script>' + page.slice(hd); }

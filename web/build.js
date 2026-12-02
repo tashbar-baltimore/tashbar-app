@@ -49,6 +49,14 @@ async function call(fn, args) {
   sp = sp.slice(0, sa + 6) + '<meta name="viewport" content="width=device-width, initial-scale=1"><title>Tashbar Learning · Staff</title><script>window.TL_PAGE_KIND="staff";window.TL_PAGE_HASH="' + st.h + '";window.TL_PAGE_BUILT=' + BUILT + ';</script><script src="/boot.js"></script>' + sp.slice(sa + 6);
   if (!/^\s*<!doctype/i.test(sp)) sp = '<!doctype html>\n' + sp;
   fs.mkdirSync(path.join(OUT, 'staff'), { recursive: true }); fs.writeFileSync(path.join(OUT, 'staff', 'index.html'), sp); fs.writeFileSync(path.join(OUT, 'staff', 'page-hash.json'), JSON.stringify({ h: st.h, built: BUILT }));
+  /* THE EXPLORER (HoS 2026-12-02: "a one-stop shop ... everything should be able to be previewed and seen"): /explore/ shows every skill,
+     program, screen and tool, and the work in progress, for the team, new staff and volunteers. Not linked from the app; not indexed.
+     Its data is read from this repository at every publish (tools/explore.js); its pictures come from the shared art library. */
+  try { const EX = path.join(OUT, 'explore'), SITE = path.join(__dirname, 'site'); fs.mkdirSync(path.join(EX, 'pics'), { recursive: true });
+    const html = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8'); fs.writeFileSync(path.join(EX, 'index.html'), html);
+    (html.match(/pics\/[a-z0-9-]+\.webp/g) || []).forEach(f => fs.copyFileSync(path.join(__dirname, '..', 'art', f), path.join(EX, f)));
+    require('../tools/explore.js').build(path.join(EX, 'data.json')); console.log('explorer: /explore/');
+  } catch (e) { console.warn('explorer skipped: ' + e.message); }
   /* ALL PAGES ON FIREBASE (HoS 2026-11-19): the pages the Apps Script link still drew (canteen, sign-off, placement check, parents,
      Curriculum Preview, Spark Path, Pathfinder) are drawn once here and served as fast files at /pages/<kind>/ (apiPageHtml,
      FireBridge.js). boot.js and FireLinks.html send links there. A page that does not draw is skipped: its old link keeps working. */
