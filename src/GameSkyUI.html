@@ -269,7 +269,7 @@
         T.gust.got = r.ok ? T.gust.got + 1 : 0;
         if (T.gust.got >= 5) { T.anchored.push(V.stones - 1); T.gust = null; T.ampT = 0; sfx('snap'); var pa = P(0, SH, (V.stones - 0.5) * SP); if (pa) burstAt(pa[0], pa[1], 16, ['#ffd65a', '#f2b544', '#ffffff']); }
       }
-      if (r.ok && !T.gust && T.gi < T.gustAt.length && V.stones >= T.gustAt[T.gi]) { T.gi++; T.gusts++; T.gust = { got: 0, at: V.stones }; T.ampT = 1; sfx('slide'); }
+      if (r.ok && T.gi < T.gustAt.length && V.stones >= T.gustAt[T.gi]) {   /* a gust still blowing then passes, and the next one is a fresh chance */ T.gi++; T.gusts++; T.gust = { got: 0, at: V.stones }; T.ampT = 1; sfx('slide'); }
     }
     if (T.pace) {
       var good = T.last.length >= 5 && T.last.reduce(function (a, b) { return a + b; }, 0) / T.last.length >= 0.8; if (good) T.woke = true;   /* 8 of his last 10 */
@@ -337,6 +337,7 @@
   function paceLight() {
     var p = paceAt(); if (p < 0) return; var z = p * SP, q = P(1.9 + swayX(z), 1.1 - Math.sin(Math.min(1, z / endZ()) * Math.PI) * 0.45 + 0.1, z); if (!q) return;
     var r = Math.max(5, q[2] * 0.22); X.drawImage(glowSprite('rgba(225,245,255,.95)', 'rgba(140,205,255,.55)'), q[0] - r * 3, q[1] - r * 3, r * 6, r * 6);
+    X.fillStyle = '#ffffff'; X.strokeStyle = '#3f8fd6'; X.lineWidth = 2; X.beginPath(); X.arc(q[0], q[1], Math.max(4, r * 0.45), 0, Math.PI * 2); X.fill(); X.stroke();
   }
 
   /* ---------- the cast: the boy (the player) and Reb Ezra (the guide) ----------
