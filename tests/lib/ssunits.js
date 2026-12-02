@@ -74,12 +74,16 @@ async function page(pg) {
       }
       /* the Grade 4 pre-check: one question per lesson, all the unit's own */
       if (vp1366()) { const p = U.pre(units[0]); await sleep(60); const s = U.state(); out.pre = s ? { n: s.n, kinds: s.kinds, skills: s.skills } : null; if (Q('#cun')) Q('#cun [data-cu=exit]').click(); await p; }
-      /* the trail: Grade 4 all learned, he starts the first Grade 5 lesson, so the Grade 4 unit check comes first (the Practice chain, CoreUnits.html hook) */
+      /* the trail: Grade 4 all learned, he starts the first Grade 5 lesson. HoS 2026-12-01 ("Just jump right into the lesson"): by default
+         (CU_GATE 'off') his lesson opens and no unit check comes first; with CU_GATE 'on' (the engine, kept) the Grade 4 unit check comes first */
       window.CU_LIVE = 'test'; U.reset(); mine = { 'S.U06': { unit: 'S.U06', pre: true, shown: [], passed: false } }; A.st = loadStudent({ id: 'TEST-01', name: 'Test Kid' });
       A.st.skills = {}; units[0].skills.forEach(id => { A.st.skills[id] = { m: 1 }; }); await U.mine();
+      const keepGate = window.CU_GATE; out.gateDefault = window.CU_GATE;
+      startMission('SS', units[1].skills[0], 'skill'); await sleep(150); out.gateOff = !Q('#cun') && !!A.play && A.play.id === units[1].skills[0]; if (Q('#cun')) Q('#cun [data-cu=exit]').click();
+      A.play = null; A.view = 'hub'; U.reset(); await U.mine(); window.CU_GATE = 'on';
       startMission('SS', units[1].skills[0], 'skill'); await sleep(150); out.chain = U.state() ? [U.state().mode, U.state().unit] : null; if (Q('#cun')) Q('#cun [data-cu=exit]').click(); await sleep(80);
       out.after = A.play ? [A.play.c, A.play.id] : null;
-      window.google.script.run = orig; window.CU_LIVE = KEEP.cu; U.reset();
+      window.CU_GATE = keepGate; window.google.script.run = orig; window.CU_LIVE = KEEP.cu; U.reset();
       A.play = null; A.st = KEEP.st || loadStudent({ id: 'TEST-01', name: 'Test Kid' }); A.view = 'hub'; A.overlay = null; window.OB_LIVE = KEEP.live; try { render(); } catch (e) {}
       return out;
     }, UNITS).catch(e => ({ bad: ['crashed: ' + String(e).slice(0, 300)], looks: [], plays: [] }));
@@ -92,11 +96,12 @@ async function page(pg) {
       if (p.win !== 'Unit cleared!' || !p.r || !p.r.passed) fails.push(at + u + ': all right must clear the unit (' + p.win + ')');
       if (!p.projBtn || !p.projOpen || !/^S\.PROJ\d\.SS1$/.test(p.projOpen)) fails.push(at + u + ': "Start your project" must open his Writing Workshop piece (' + p.projOpen + ')'); });
     if (r.pre && (r.pre.n !== 6 || r.pre.kinds.some(k => k !== 'kit'))) fails.push(at + 'the Grade 4 pre-check must ask one of the unit’s own questions per lesson (' + JSON.stringify(r.pre) + ')');
-    if (!r.chain || r.chain[0] !== 'check' || r.chain[1] !== 'S.U06') fails.push(at + 'a boy who learned Grade 4 and starts the first Grade 5 lesson must get the Grade 4 unit check first (got ' + JSON.stringify(r.chain) + ')');
+    if (r.gateDefault !== 'off' || !r.gateOff) fails.push(at + 'HoS 2026-12-01: by default (CU_GATE "off") a boy who learned Grade 4 and starts the first Grade 5 lesson must go straight into it, with no unit check first (got ' + JSON.stringify([r.gateDefault, r.gateOff]) + ')');
+    if (!r.chain || r.chain[0] !== 'check' || r.chain[1] !== 'S.U06') fails.push(at + 'with CU_GATE "on", a boy who learned Grade 4 and starts the first Grade 5 lesson must get the Grade 4 unit check first (got ' + JSON.stringify(r.chain) + ')');
     if (!r.after || r.after[0] !== 'SS') fails.push(at + 'after he closes the check, his Social Studies lesson must open (' + JSON.stringify(r.after) + ')');
   }
   await pg.setViewportSize({ width: 1366, height: 768 });
-  if (!fails.length) oks.push('Social Studies unit checks (Gr 4-8, S.U06-S.U10): each holds its whole trail level, reviews the grade before, asks 8+ of its own 3-choice questions, clears at all right and opens its map or timeline project; the pre-check asks one per lesson; finishing Grade 4 and starting Grade 5 opens the Grade 4 check; button system only at 1366 and 390');
+  if (!fails.length) oks.push('Social Studies unit checks (Gr 4-8, S.U06-S.U10): each holds its whole trail level, reviews the grade before, asks 8+ of its own 3-choice questions, clears at all right and opens its map or timeline project; the pre-check asks one per lesson; finishing Grade 4 and starting Grade 5 opens the lesson (HoS 2026-12-01), and with CU_GATE on the Grade 4 check first; button system only at 1366 and 390');
   return { fails: fails.map(x => 'Social Studies units: ' + x), oks };
 }
 module.exports = { page };
