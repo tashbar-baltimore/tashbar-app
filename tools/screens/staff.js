@@ -30,6 +30,9 @@ function school() {
     bk.tabs.MS_State.rows.push([b[0], JSON.stringify({ id: b[0], skills: sk, fails }), new Date(), 1]); });   /* a few made-up steps climbed this week, so Reports has something to show */
   const tok = (t, id, name, role) => vm.runInContext("CacheService.getScriptCache().put('ms_tok_" + t + "', JSON.stringify({role:'staff',sid:null,pid:null,staff:null,who:{id:'" + id + "',name:'" + name + "',role:'" + role + "'}}), 600000)", rt.ctx);
   tok('st-head', 'STH', 'Made-up Head', 'head'); tok('st-t1', 'STT1', 'Made-up Teacher', 'teacher');
+  /* one made-up writing piece sent from the Writing Workshop, so the Writing inbox has something to score (pictures only) */
+  try { vm.runInContext("CacheService.getScriptCache().put('ms_tok_kid-w', JSON.stringify({role:'kid',sid:'" + boys[0][0] + "'}), 600000)", rt.ctx);
+    call('cwSave', 'kid-w', { task: 'ZZTEST.OPIN.01', title: 'A Fish for Our Class', text: 'I think our class should get a fish. A fish is calm to watch. We can take turns to feed it. It teaches us to care for something. That is why we need a fish.', plan: { claim: 'We should get a fish', _labels: { claim: 'My opinion' } }, status: 'sent', rubric: ['Opinion', 'Reasons', 'Order', 'Capitals'], checks: [{ t: 'At least 5 sentences', ok: true }, { t: 'A closing sentence', ok: false }] }); } catch (e) { console.log('(no writing piece: ' + e.message + ')'); }
   /* levels: Math 3/4/5 and Reading 3/4 so the level groups and "lessons at their level" have something to show */
   boys.forEach((b, i) => { try { call('sgLevel', 'st-head', b[0], 'MATH', 3 + (i % 3)); call('sgLevel', 'st-head', b[0], 'READ', 3 + (i % 2)); } catch (e) {} });
   /* Students (2026-12-01): some made-up boys take more subjects, and one has missed his Math step 5 times in a row (needs help) */

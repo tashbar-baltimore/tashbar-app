@@ -1,0 +1,62 @@
+<!-- PortalWriting.html (ONE DOOR, HoS approval 2026-12-01, docs/ONE-DOOR.md): Teachers › Check work › Writing inbox, in the staff portal
+     (it was the classic CoreWriteStaff.html overlay). Every piece a boy sent from the Writing Workshop, from the boys this staff member may
+     see, waiting ones on top. Open one: his piece, his plan, his checklist; score each rubric row 1 to 4, a short note, then "Send back to
+     fix" (he sees the note on the Fix screen) or "Publish to his book". A piece is never marked right just for being typed.
+     docs/one-door/STAFF-FEATURES.md rows 220-223. Server calls (existing, src/CoreInbox.js): cwInbox, cwScore. No money here.
+     No double slash in this file. -->
+<style>
+#tp .cw2-row{display:grid;grid-template-columns:minmax(130px,1fr) minmax(200px,2fr) 90px 130px 110px;gap:10px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 14px;margin:0 0 8px}
+#tp .cw2-row:hover{border-color:var(--pri)}
+#tp .cw2-row small{display:block;color:var(--mut);font-size:13px}
+#tp .cw2-st{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
+#tp .cw2-st.sent{background:#fff1c9;color:#7a5600}#tp .cw2-st.returned{background:#e6efff;color:#1d4e9e}#tp .cw2-st.published{background:#dcf3e5;color:#0e7a4f}
+#tp .cw2-grid{display:grid;gap:16px;grid-template-columns:minmax(0,1.4fr) minmax(280px,1fr)}
+#tp .cw2-paper{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;font:17px/1.65 Georgia,serif;white-space:pre-wrap}
+#tp .cw2-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+#tp .cw2-card h3{font-size:16px;font-weight:800;margin:0 0 8px}
+#tp .cw2-plan div{margin:4px 0}#tp .cw2-plan b{display:block;font-size:13px;color:var(--mut)}
+#tp .cw2-ck.no{color:#9a3d00}
+#tp .cw2-rub{display:flex;align-items:center;gap:6px;margin:6px 0;flex-wrap:wrap}
+#tp .cw2-rub span{flex:1;min-width:96px}
+#tp .cw2-rub button{text-align:center;justify-content:center;min-width:44px;min-height:40px;border:1px solid var(--line);border-radius:10px;background:#fff;font-weight:800}
+#tp .cw2-rub button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+@media (max-width:860px){ #tp .cw2-grid{grid-template-columns:1fr} #tp .cw2-row{grid-template-columns:1fr auto} #tp .cw2-row .cw2-hide{display:none} }
+</style>
+<script>
+(function wait(){
+ if(!window.TL_PORTAL||!TL_PORTAL.add||!TL_PORTAL.kit) return setTimeout(wait,60);
+ var K=TL_PORTAL.kit, P=K.P, esc=K.esc, call=K.call, tok=K.tok, toast=K.toast;
+ var Z=P.CW2={data:null,err:'',view:null,scores:[],note:'',busy:false};
+ var ST={sent:'Waiting',returned:'Sent back',published:'Published'};
+ function msg(e){ return String(e&&e.message||e).replace(/^Error:\s*/,''); }
+ function when(t){ if(!t) return ''; var d=new Date(t); return d.toLocaleDateString(undefined,{month:'short',day:'numeric'})+' '+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}); }
+ function load(){ Z.err=''; return call('cwInbox',tok()).then(function(r){ Z.data=r&&r.ok?r:{pieces:[],waiting:0}; if(P.view==='writing') K.render(); }).catch(function(e){ Z.err=msg(e); Z.data=Z.data||{pieces:[],waiting:0}; if(P.view==='writing') K.render(); }); }
+ function listHTML(){ var D=Z.data; if(!D) return '<div class="p-empty">Loading the writing inbox…</div>';
+  var h='<p class="p-lead" style="margin:0 0 14px">'+(D.waiting?'<b>'+D.waiting+'</b> waiting for you.':'Nothing waiting.')+'</p>';
+  if(!D.pieces.length) return h+'<div class="p-empty">No boy has sent a piece yet. Pieces come from the Writing Workshop in the writing lessons.</div>';
+  return h+D.pieces.map(function(p){ return '<button type="button" class="cw2-row" data-pp="open" data-k="'+esc(p.id)+'"><span><b>'+esc(p.name)+'</b></span><span class="cw2-hide">'+esc(p.title)+'<small>'+esc(p.task)+'</small></span><span class="cw2-hide">'+p.words+' words</span><span class="cw2-hide">'+esc(when(p.sent))+'</span><span><span class="cw2-st '+esc(p.status)+'">'+esc(ST[p.status]||p.status)+'</span></span></button>'; }).join(''); }
+ function detailHTML(){ var p=Z.view, rub=p.rubric&&p.rubric.length?p.rubric:['Ideas','Organization','Sentences','Capitals, end marks and spelling'];
+  var lab=(p.plan&&p.plan._labels)||{}, plan=Object.keys(p.plan||{}).filter(function(k){ return k!=='_labels'; }).map(function(k){ return '<div><b>'+esc(lab[k]||k)+'</b>'+esc(p.plan[k])+'</div>'; }).join('');
+  var checks=(p.checks||[]).map(function(c){ return '<div class="cw2-ck'+(c.ok?'':' no')+'">'+(c.ok?'✓ ':'○ ')+esc(c.t)+'</div>'; }).join('');
+  return '<p style="margin:0 0 12px"><button type="button" class="p-btn p-light" data-pp="back">‹ All pieces</button> <span class="cw2-st '+esc(p.status)+'">'+esc(ST[p.status]||p.status)+'</span></p>'
+   +'<div class="cw2-grid"><div><div class="cw2-paper">'+esc(p.text)+'</div></div><div>'
+   +'<div class="cw2-card"><h3>Score it (1 = not yet, 4 = strong)</h3>'+rub.map(function(r,i){ return '<div class="cw2-rub"><span>'+esc(r)+'</span>'+[1,2,3,4].map(function(v){ return '<button type="button" data-pp="sc" data-i="'+i+'" data-v="'+v+'" class="'+(Z.scores[i]===v?'on':'')+'" aria-pressed="'+(Z.scores[i]===v)+'">'+v+'</button>'; }).join('')+'</div>'; }).join('')
+   +'<label class="p-f" style="margin-top:10px"><span>Note to him</span><textarea class="p-in" id="cw2Note" maxlength="600" placeholder="One thing he did well, and one thing to fix next.">'+esc(Z.note)+'</textarea></label>'
+   +(Z.err?'<div class="p-note" style="margin:10px 0 0">'+esc(Z.err)+'</div>':'')
+   +'<div class="p-acts" style="margin-top:10px"><button type="button" class="p-btn p-light" data-pp="return"'+(Z.busy?' disabled':'')+'>Send back to fix</button><button type="button" class="p-btn" data-pp="publish"'+(Z.busy?' disabled':'')+'>Publish to his book</button></div></div>'
+   +(plan?'<div class="cw2-card cw2-plan"><h3>His plan</h3>'+plan+'</div>':'')+(checks?'<div class="cw2-card"><h3>His checklist when he sent it</h3>'+checks+'</div>':'')+'</div></div>'; }
+ function html(){ var v=Z.view; return K.head('Teachers › Check work',v?v.name+' · '+v.title:'Writing inbox',v?'':'Pieces the boys sent from the Writing Workshop. Read each one, score it, then send it back to fix or publish it to his book.')
+   +'<div class="p-w p-band">'+(Z.err&&!v?'<div class="p-note">'+esc(Z.err)+'</div>':'')+(v?detailHTML():listHTML())+'</div>'+K.foot(); }
+ function click(d){
+  if(d.pp==='back'){ Z.view=null; Z.err=''; K.render(); return; }
+  if(d.pp==='open'){ var p=((Z.data&&Z.data.pieces)||[]).filter(function(x){ return x.id===d.k; })[0]; if(!p) return; Z.view=p; Z.scores=(p.scores||[]).slice(); Z.note=p.note||''; Z.err=''; K.render(); var m=document.getElementById('tpM'); if(m) m.scrollTop=0; return; }
+  if(d.pp==='sc'){ keep(); Z.scores[Number(d.i)]=Number(d.v); Z.err=''; K.render(); return; }
+  if(d.pp==='return'||d.pp==='publish'){ if(Z.busy) return; keep(); var n=Z.view.rubric&&Z.view.rubric.length?Z.view.rubric.length:4;
+   if(d.pp==='publish'&&Z.scores.filter(function(v){ return v>=1; }).length<n){ Z.err='Score every row before you publish.'; K.render(); return; }
+   Z.busy=true; Z.err=''; K.render();
+   call('cwScore',tok(),Z.view.id,Z.scores,Z.note,d.pp).then(function(){ Z.busy=false; var nm=Z.view.name; Z.view=null; Z.note=''; Z.scores=[]; toast(d.pp==='publish'?'Published to '+nm+'’s book.':'Sent back to '+nm+' to fix.'); return load(); })
+    .catch(function(e){ Z.busy=false; Z.err=msg(e); K.render(); }); } }
+ function keep(){ var t=document.getElementById('cw2Note'); if(t) Z.note=t.value; }
+ TL_PORTAL.add('writing',{ load:function(){ Z.view=null; Z.data=null; K.render(); load(); }, html:html, click:click });
+})();
+</script>

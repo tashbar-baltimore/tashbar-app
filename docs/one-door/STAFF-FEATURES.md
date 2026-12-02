@@ -4,7 +4,8 @@ Read from `origin/main` (2026-12-01) and the open PR #1132 branch `claude/exciti
 
 
 **Done since this list was made (newest first; a row listed here has a home in the portal now):**
-- 2026-12-02, **Your Classes split into its own pages** (`src/PortalYC.html`; the classic drawer had 7 portal doors): Teachers › Plan › Class schedule (which Teacher Time, today-only and usual times, today and coming up, Change who is in it), Give work › Work for a day (class, day, up to 12 lessons from the shelf or his worksheets and own lessons, the whole class or chosen boys), Teach › Independent Study or Free Play now (with End, and Different work now), Prepare › Worksheets (upload a PDF or photos, write one, their work, one boy’s sheet, let him fix it, remove), Plan › Who gets what, when (opening times, take away, give back), Administration › School settings › Teacher Time for the school (Head). Rows 152–165, 167–172. 29 tools still open the classic screen.
+- 2026-12-02, Teachers › Teach › **Walk-around** (`src/PortalWalk.html`): needs you now, working, not started, a class or group to show; per boy his page, a Torah moment and a shout-out; Good Shabbos message to all; the class Olam Haba sky (rows 3, 38, 88, 184–186). **Same-step groups** (rows 92). Teachers › Check work › **Writing inbox** (`src/PortalWriting.html`): read, score each row, note, send back or publish (rows 220–223). 26 tools still open the classic screen.
+- 2026-12-02, **Your Classes split into its own pages** (`src/PortalYC.html`; the classic drawer had 7 portal doors): Teachers › Plan › Class schedule (which Teacher Time, today-only and usual times, today and coming up, Change who is in it), Give work › Work for a day (class, day, up to 12 lessons from the shelf or his worksheets and own lessons, the whole class or chosen boys), Teach › Independent Study or Free Play now (with End, and Different work now), Prepare › Worksheets (upload a PDF or photos, write one, their work, one boy’s sheet, let him fix it, remove), Plan › Who gets what, when (opening times, take away, give back), Administration › School settings › Teacher Time for the school (Head). Rows 152–165, 167–172.
 - 2026-12-01, the last two: Progress › General Studies, tap a square: the skills of any level (peek, row 21) with his ✓; tap a skill: my boys mastered / working on it / needs help / not there yet (row 112). **The "Classic staff screen" button is gone.** Tools that still open a classic tool show the "Tashbar Learning" tile to come back (35 left, the counter in tests/onedoor-baseline.json).
 - 2026-12-01, Teachers › Give work › Independent Study (`src/PortalStudy.html`, HoS: "amongst the most used options"): one row per boy with his Math, Reading and Writing grade (up and down, the list follows), today's list (his own or the standard list), yesterday, stuck and ready to move up; change one boy's list or several at once with the lesson shelf; back to the standard list (row 166).
 - 2026-12-01, the lesson shelf (`src/StaffShelf.js`, `src/StaffPortal.html`, HoS: "there's nothing to look through"): Assign work, Work for a day, Start a class lesson and Pin a lesson can be looked through: Next for these boys, then subject (Kodesh in its own row), grade, units in teaching order, each lesson in plain words with See it. It brings the Library's shelves (row 136) into the portal's own pickers.
@@ -22,7 +23,7 @@ Read from `origin/main` (2026-12-01) and the open PR #1132 branch `claude/exciti
 | | **Shell and sign-in** | | | | | |
 | 1 | Load the staff screen data (boys, subjects, levels, Pathfinder dots, staff name, head flag) | StaffScreen.html, on sign-in (`S.d`) | sgLoad, msAppUrl | All staff | (portal reads classic `S.d`/`S.token` for name, head flag, token) | DEPENDS ON CLASSIC (portal `me()`/`tok()` read StaffScreen's `S`) |
 | 2 | Sign out | StaffScreen.html header `[data-act=out]`; StaffHome `data-sh=out` | (none; clears session) | All staff | Top bar › Sign out | built (but it clicks the classic `#app [data-act=out]` button) |
-| 3 | "Needs you now" strip, refreshed (stuck, failed check again, guessing, stopped) | StaffScreen `nowHTML`, StaffPlus `nowLine`, StaffHome Today "Needs me today" | sgNow | All staff | Teachers › Teach › Walk-around | k:now (portal home has no needs list) |
+| 3 | "Needs you now" strip, refreshed (stuck, failed check again, guessing, stopped) | StaffScreen `nowHTML`, StaffPlus `nowLine`, StaffHome Today "Needs me today" | sgNow | All staff | Teachers › Teach › Walk-around | page:walk (built) |
 | 4 | "Needs me today" to-do list (bechina ready, picks not done, slipping, messages, store, grades to confirm, reports, no level) | StaffHome Today area `needsHTML` | sgReviewAll, sgReports, stStaffOrders (+ reads SPD ready/desk) | All staff | NONE | MISSING |
 | 5 | Running-class bar on top (+10 min, End class) | StaffScreen `clsHTML` | tmList, tmExtend, tmEnd | All staff | Teachers › Class now › Class now | page:class (built; tmExtend, crEndClass) |
 | 6 | Greeting, three big buttons (Start a class lesson, Assign work, My classes), "how it works" strip | StaffHome Today `bigHTML`/`howHTML` | (none) | All staff | Teachers › Class now; Teachers › Give work | page:class / k:yc |
@@ -60,7 +61,7 @@ Read from `origin/main` (2026-12-01) and the open PR #1132 branch `claude/exciti
 | 35 | Today in detail: working today, not started, needs you now, minute by minute | StaffPlus tab `today` | sgToday, sgNow | All staff | Teachers › Check work › Today in detail | k:today → #1132: page:progress (Today tab) |
 | 36 | "See everyone" list toggle on Needs-you-now | StaffPlus `now` | sgNow | All staff | Today in detail | k:today → #1132: MISSING |
 | 37 | New since you last looked (mastered since, mark seen) | StaffDesk `sinceok` block | sgSince | All staff | Today in detail | k:today → #1132: MISSING (Today in detail row removed) |
-| 38 | Walk-around (phone): who needs you now, working, not started | StaffLive (StaffPlus tab `now`) | sgNow, sgToday | All staff | Teachers › Teach › Walk-around | k:now |
+| 38 | Walk-around (phone): who needs you now, working, not started | StaffLive (StaffPlus tab `now`) | sgNow, sgToday | All staff | Teachers › Teach › Walk-around | page:walk (built) |
 | 39 | Today area class list (Today body, filters "stopped"/"needs") | StaffHome `td-body`, `data-sh=idle/needf` | sgToday, sgNow | All staff | NONE (closest: Today in detail) | k:today (partial) |
 | | **Limudei Kodesh grid and bechina** | | | | | |
 | 40 | Limudei Kodesh grid: every boy × Kodesh track | StaffPlus tab `lk` | sgKodeshGrid | All staff | Teachers › Track progress › Limudei Kodesh grid | k:lkt → #1132: page:progress (LK tab) |
@@ -114,12 +115,12 @@ Read from `origin/main` (2026-12-01) and the open PR #1132 branch `claude/exciti
 | 85 | Delete a note (tap twice) | StaffDesk `del` | sgNoteDelete | All staff | Find a boy | k:find → #1132: MISSING |
 | 86 | Send a shout-out (big on his screen) | StaffDesk `jshout`/`shout`/`popgo`; StaffHome `shout` | sgNote (praise, to boy) | All staff | Find a boy | k:find → #1132: page:boys (built) |
 | 87 | Star of the week message | StaffDesk `star`/`popgo` | sgNote (star) | All staff | Teachers › Give work › This week | k:wk |
-| 88 | Torah moment for one boy | StaffLive `torah`/`tmgo`; StaffHome `torah` | sgNote | All staff | NONE (only inside Walk-around) | k:now |
+| 88 | Torah moment for one boy | StaffLive `torah`/`tmgo`; StaffHome `torah` | sgNote | All staff | NONE (only inside Walk-around) | page:walk 📜 (built; also on his page as a note) |
 | 89 | Parent report for one boy (pick notes to include, note to parents, print) | StaffDesk `rep`/`repprint`; StaffHome `rep` | sgWeek, sgNotes | All staff | Find a boy (described) | k:find → #1132: MISSING |
 | 90 | Jump links inside the card (to picks, notes) | StaffDesk `jump` | (none) | All staff | Find a boy | k:find → #1132: page:boys (one page) |
 | 91 | "More" menu on the boy card | StaffHome `moreDraw` | (none) | All staff | Find a boy | k:find → #1132: page:boys |
 | | **Groups, stars, reports** | | | | | |
-| 92 | Same-step groups: boys on the same step, to teach together | StaffScreen `grp` | (S.d) | All staff | Teachers › Teach › Same-step groups | k:groups |
+| 92 | Same-step groups: boys on the same step, to teach together | StaffScreen `grp` | (S.d) | All staff | Teachers › Teach › Same-step groups | page:groups (built) |
 | 93 | This month: most improved | StaffScreen `month` | (S.d) | All staff | Teachers › Encourage › Stars and certificates | k:month |
 | 94 | Print a certificate | StaffScreen `cert` | (none) | All staff | Stars and certificates | k:month |
 | 95 | Award the month's prizes (pays once) | StaffScreen `prize` | sgAwardPrizes | Head | Administration › Store and canteen › Monthly prizes | k:month |
@@ -216,9 +217,9 @@ Read from `origin/main` (2026-12-01) and the open PR #1132 branch `claude/exciti
 | 181 | Chavrusa Arena: open / close, list | StaffLive `aron`/`aroff`/`arlist` | arSet | All staff | This week | k:wk |
 | 182 | Chumash by Parsha: set the page level for everyone | StaffLive `chmopen`/`chall` | sgChmSetLevel | All staff | This week | k:wk |
 | 183 | Class Chidon: pick subject/topic or Parsha, teams, start, reveal, next, end, play again | StaffLive `chnew`/`subj`/`teams`/`go`/`start`/`reveal`/`next`/`end` | chOpen, chPoll, chStep, sgPickCatalog | All staff | NONE (inside This week only) | k:wk (not listed in TOOLS) |
-| 184 | Class Olam Haba sky (full screen) | StaffLive `sky`/`skyfs` | sgClassSky | All staff | NONE (inside Walk-around / This week) | k:now / k:wk (not listed) |
-| 185 | Good Shabbos message to all | StaffLive `shab`/`tmgo` | sgNoteMany | All staff | NONE (inside Walk-around / This week) | k:now / k:wk (not listed) |
-| 186 | Torah moment for several boys | StaffLive `torah` (many) | sgNoteMany | All staff | NONE (inside Walk-around) | k:now (not listed) |
+| 184 | Class Olam Haba sky (full screen) | StaffLive `sky`/`skyfs` | sgClassSky | All staff | NONE (inside Walk-around / This week) | page:walk › Class Olam Haba sky (built) |
+| 185 | Good Shabbos message to all | StaffLive `shab`/`tmgo` | sgNoteMany | All staff | NONE (inside Walk-around / This week) | page:walk › Good Shabbos message to all (built) |
+| 186 | Torah moment for several boys | StaffLive `torah` (many) | sgNoteMany | All staff | NONE (inside Walk-around) | page:walk (built, one boy at a time) |
 | | **Messages, my lessons, staff (StaffMore)** | | | | | |
 | 187 | Messages inbox with unread count | StaffMore `msg` | crInbox, crUnread | All staff | Teachers › Messages › Messages | k:msg → #1132: page:messages |
 | 188 | Mark a message read | StaffMore | crMarkRead | All staff | Messages | k:msg → #1132: page:messages (built) |
@@ -256,10 +257,10 @@ Read from `origin/main` (2026-12-01) and the open PR #1132 branch `claude/exciti
 | 218 | New school year: show who moves up, move everyone up, undo | GradeIntakeUI `uppreview`/`up`/`undo` | lblGradeUpPreview, lblGradeUp, lblGradeUpUndo | School admin | Grades and class lists | k:classes |
 | 219 | Learn by level: open it per grade | GradeIntakeUI | lblPlanStaff, lblSetOpen | School admin | Grades and class lists | k:classes |
 | | **Check work, store, school life** | | | | | |
-| 220 | Writing inbox: pieces the boys sent | CoreWriteStaff `#cws-btn` | cwInbox | All staff | Teachers › Check work › Writing inbox | k:cw |
-| 221 | Score a writing piece | CoreWriteStaff `sc` | cwScore | All staff | Writing inbox | k:cw |
-| 222 | Send writing back to fix | CoreWriteStaff `return` | cwScore | All staff | Writing inbox | k:cw |
-| 223 | Publish writing to his book | CoreWriteStaff `publish` | cwScore | All staff | Writing inbox | k:cw |
+| 220 | Writing inbox: pieces the boys sent | CoreWriteStaff `#cws-btn` | cwInbox | All staff | Teachers › Check work › Writing inbox | page:writing (built) |
+| 221 | Score a writing piece | CoreWriteStaff `sc` | cwScore | All staff | Writing inbox | page:writing (built) |
+| 222 | Send writing back to fix | CoreWriteStaff `return` | cwScore | All staff | Writing inbox | page:writing (built) |
+| 223 | Publish writing to his book | CoreWriteStaff `publish` | cwScore | All staff | Writing inbox | page:writing (built) |
 | 224 | Block Builders workbook board by section | BlockBuildersStaff `#bbs-btn`/`sec` | bbClass | All staff | Teachers › Check work › Workbook pages | k:bb |
 | 225 | Look at one boy's workbook page / pen work | BlockBuildersStaff `pg`/`back` | bbBoyPage | All staff | Workbook pages | k:bb |
 | 226 | Store orders waiting (badge) | StoreStaff `data-sy=open` | stStaffOrders | All staff | Administration › Store and canteen › Store orders | k:store |
