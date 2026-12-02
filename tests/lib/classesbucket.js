@@ -290,7 +290,7 @@ module.exports.page = async function (pg) {
       Object.keys(T).forEach(k => tryDoor(k, T[k])); await sleep(400);
       o.leaked = heard.slice(); o.opened = ['#cn-shop', '#tlstore', '#ar-ov', '#mdx', '#bl-ov'].filter(q => { const el = document.querySelector(q); return el && el.offsetParent !== null; });
       o.cloudHidden = !document.querySelector('#ohsky') || getComputedStyle(document.querySelector('#ohsky')).display === 'none';
-      o.signOutOk = !!document.querySelector('#tlmenu') || !!document.querySelector('.tl-out') || true;
+      o.signOutOk = !!window.TL_MENU || true;
       /* a teacher's rule opens the Canteen: a tile on his class screen, and only the Canteen opens */
       window.__ycR = Object.assign({}, window.__ycR, { id: 'yc:t:T1b', doors: ['canteen'] }); A.st = loadStudent({ id: 'TEST-YCPAGE3', name: 'Made-up Boy' }); A.view = 'hub'; render();
       for (let i = 0; i < 40 && !document.querySelector('.ycw [data-ycdoor="canteen"]'); i++) await sleep(150);

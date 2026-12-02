@@ -19,7 +19,12 @@ const WATCH = () => {
       const w = Math.max(0, Math.min(r.right, innerWidth) - Math.max(r.left, 0)), h = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0));
       if (w * h < 0.12 * A) return; if (cs.position === 'absolute' && e.parentElement && e.parentElement.closest && e.parentElement.closest('[style*="fixed"]') === null && getComputedStyle(e.parentElement).position === 'static' && e.parentElement !== document.body) return;
       const id = (e.id ? '#' + e.id : e.tagName.toLowerCase() + '.' + String(e.className || '').split(' ')[0]);
-      const k = id + '|' + why; if (seen.has(k)) return; seen.add(k); window.__pops.push({ id, why: why || '', text: (e.innerText || '').trim().slice(0, 80), pct: Math.round(100 * w * h / A) }); }); };
+      /* a box he sees: it catches taps and shows words or buttons. A full-screen layer that lets taps through (a picture, a sparkle canvas)
+         is listed once as a background layer, not as a pop-up. */
+      const box = cs.pointerEvents !== 'none' && ((e.innerText || '').trim() || e.querySelector('button')) && !(e.parentElement && e.parentElement.closest && e.parentElement.closest('[data-popseen]'));
+      if (!box) { const k = 'bg|' + id; if (!seen.has(k)) { seen.add(k); (window.__bgLayers = window.__bgLayers || []).push(id + ' (' + (why || 'sign-in') + ')'); } return; }
+      e.setAttribute('data-popseen', '1');
+      const k = id + '|' + why; if (seen.has(k)) return; seen.add(k); window.__pops.push({ id, why: why || 'sign-in', text: (e.innerText || '').trim().slice(0, 80), pct: Math.round(100 * w * h / A) }); }); };
   window.__popScan = scan; setInterval(() => scan(window.__popWhy || ''), 250);
 };
 const LAYOUT = () => {
@@ -61,12 +66,12 @@ const LAYOUT = () => {
       return { n, view: A.view }; } catch (e) { return { err: String(e).slice(0, 120) }; } });
     await shot('boss');
     await why('home again'); await pg.evaluate(() => { A.play = null; A.view = 'hub'; A.overlay = null; render(); }); await pg.waitForTimeout(800); await shot('home-again');
-    R.pops = await pg.evaluate(() => window.__pops); R.errs = errs.slice();
+    R.pops = await pg.evaluate(() => window.__pops); R.bg = await pg.evaluate(() => window.__bgLayers || []); R.errs = errs.slice();
     await browser.close();
   }
   fs.writeFileSync(path.join(OUT, 'look.json'), JSON.stringify(res, null, 1));
   for (const t of Object.keys(res)) { const R = res[t]; console.log('== ' + t + ': lesson ' + JSON.stringify(R.lesson) + ' boss ' + JSON.stringify(R.boss) + ' page errors ' + R.errs.length);
     Object.keys(R.screens).forEach(k => R.screens[k].length && console.log('  ' + k + ': ' + R.screens[k].join(' | ')));
     R.pops.forEach(p => console.log('  POP ' + p.pct + '% ' + p.id + ' during ' + p.why + ': ' + p.text.replace(/\s+/g, ' ')));
-    R.errs.forEach(e => console.log('  ERROR ' + e)); }
+    R.errs.forEach(e => console.log('  ERROR ' + e)); console.log('  background layers (let taps through): ' + (R.bg || []).join(', ')); }
 })();

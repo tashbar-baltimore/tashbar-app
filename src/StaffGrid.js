@@ -28,17 +28,14 @@ function sgQuest_() {
   try { bar += HtmlService.createHtmlOutputFromFile('JellyTrail').getContent(); } catch (e) {}   /* 2026-11-24 HoS: the Sufganiyah jelly trail, a Chanukah store item (window.tlJellyOn) */   /* 2026-11-23 HoS: Chanukah olive oil, the default trail through 3 Tevet 5787 (window.tlOilOn) */
   try { bar += HtmlService.createHtmlOutputFromFile('PathfinderCard').getContent(); } catch (e) {}
   try { bar += HtmlService.createHtmlOutputFromFile('FireLinks').getContent(); } catch (e) {}   /* EVERYTHING ON FIREBASE: links from web.app carry the sign-in (FireBridge.js) */
-  try { bar += HtmlService.createHtmlOutputFromFile('HomePage').getContent(); } catch (e) {}
-  try { bar += HtmlService.createHtmlOutputFromFile('SignInEnergy').getContent(); } catch (e) {}   /* 2026-11-18 HoS: the first page, super-upgraded energy look (off switch TL_SIGNIN_V6=false) */
-  try { bar += HtmlService.createHtmlOutputFromFile('Warp3D').getContent(); } catch (e) {}   /* 2026-11-23: the 3D journey: galaxy keypad, hyperspace sign-in, 3D welcome and map home (off switch TL_W3D=false) */
+  try { bar += HtmlService.createHtmlOutputFromFile('SignIn').getContent(); } catch (e) {}   /* HoS 2026-12-02: THE ONE SIGN-IN SCREEN (the Gate), replacing HomePage, SignInEnergy, Warp3D and CalmScreens. It lifts the cover below */
   try { bar += HtmlService.createHtmlOutputFromFile('KidReminders').getContent(); } catch (e) {}   /* Access.js: reminders from home pop up at their time */   /* the front home page: logo, code pad, flying subjects, encouraging messages */   /* PATHFINDER: "Start your Pathfinder" card on his home screen */
-  try { bar += HtmlService.createHtmlOutputFromFile('CalmScreens').getContent(); } catch (e) {}   /* HoS 2026-11-19: no flashing opening screens, pop-ups that do not blink, a calmer home. LAST: it lifts the cover below */
   var i = page.lastIndexOf('</body>');
   if (bar) page = i < 0 ? page + bar : page.slice(0, i) + bar + page.slice(i);
-  if (bar.indexOf('__tlCalm') >= 0) { var hd = page.indexOf('</head>');   /* the cover: nothing is drawn until the last layer is ready (CalmScreens lifts it; it lifts itself after 4 s) */
+  if (bar.indexOf('__tlSignIn') >= 0) { var hd = page.indexOf('</head>');   /* the cover: nothing is drawn until the sign-in is ready (SignIn.html lifts it; it lifts itself after 4 s) */
     var cover = '<style id="tl-boot-css">html.tl-boot,html.tl-boot body{background:#0B0630!important}html.tl-boot body>*{visibility:hidden!important}html.tl-boot::after{content:"";position:fixed;inset:0;z-index:2147483647;background:#0B0630}</style><script>document.documentElement.classList.add("tl-boot");setTimeout(function(){document.documentElement.classList.remove("tl-boot");},4000);</script>';
     if (hd >= 0) page = page.slice(0, hd) + cover + page.slice(hd); }
-  return HtmlService.createHtmlOutput(tlSound_(tlTheme_(page, 'boy')))
+  return HtmlService.createHtmlOutput(tlTheme_(page, 'boy'))   /* no tlSound_ (2026-12-02): its floating 🎵 (43 guest sounds) was a second music door on the sign-in; the boy's music is in Me (Music.html), which hid it after sign-in anyway */
     .setTitle('Tashbar Learning · Middle School')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.DEFAULT);

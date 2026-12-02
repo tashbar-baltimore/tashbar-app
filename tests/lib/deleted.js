@@ -6,6 +6,11 @@ const GONE = [
   /* 1. the old Pathfinder pages (Pathfinder is paused; the staff report is on the boy's page in the staff portal, PortalBoy.html) */
   { files: ['PathfinderPage.html', 'PathfinderUxPage.html', 'PathfinderQuest.html', 'PathfinderKodeshUI.html', 'PathfinderArtUI.html', 'PathfinderMore.html', 'PathfinderTapUI.html'],
     code: [[/function pfDoGet_\(/, 'the old Pathfinder page route (pfDoGet_)'], [/'pfstaff'|\bpfstaff\s*:/, 'the old Pathfinder report page (pfstaff)'], [/'\?pf=1/, 'a link to the old Pathfinder page (?pf=1)']] }
+  /* 2. the old sign-in layers (one sign-in screen: src/SignIn.html) and the old corner menu / floating Sign out (SignOutBar.html keeps the engine) */
+  ,{ files: ['HomePage.html', 'SignInEnergy.html', 'Warp3D.html', 'CalmScreens.html'],
+    code: [[/id='w3d'|cv\.id='w3d'/, 'the 3D galaxy canvas (#w3d)'], [/id='sg6bg'|bg\.id='sg6bg'/, 'the night-sky sign-in (#sg6bg)'], [/Play HYPE music/, 'the HYPE music button on the sign-in'],
+      [/fb\.className='tl-out'/, 'the floating Sign out button (.tl-out)'], [/window\.__TLMENU/, 'the old corner menu (#tlmenu)'], [/createHtmlOutputFromFile\('(HomePage|SignInEnergy|Warp3D|CalmScreens)'\)/, 'an old sign-in layer joined to the page'],
+      [/tlSound_\(tlTheme_\(page, 'boy'\)\)\)\s*\.setTitle\('Tashbar Learning · Middle School'\)/, 'the floating 🎵 guest sound button on the boy page (tlSound_ in sgQuest_)']] }
 ];
 module.exports = function () {
   const root = path.join(__dirname, '..', '..'), fails = [], oks = [];
