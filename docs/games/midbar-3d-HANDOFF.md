@@ -42,3 +42,4 @@ Start a new Claude Code session on this repository, branch `claude/relaxed-curie
 - The rebbe's sound plays again just before the doors (play.js `close` hook), and the Find card has a 🔊 "Hear it again" button.
 - ⬅️ ➡️ buttons on the run screen; a "How to play" card (move, listen, run through the door) before his first 3 runs (`hp`).
 - Not yet: the HoS's own retest; the glitches he saw were not named, so ask which ones if they are still there.
+- HoS 2026-12-02: "take the glow away": no door glows and nothing pulls him to the right door (main.js makeWall glow: false, magnet false). The engine still plans its guided first gates and hints; in 3D he finds every door himself.

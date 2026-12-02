@@ -232,9 +232,9 @@ function nextGate(gap) {
   RC.cur = G; const parts = G.parts || [{ choices: G.choices }], z0 = P.z - (gap || (RC.esc ? GAPS[RC.esc.kind] || 34 : 62)) * (RC.esc ? 1 : 0.6 + 0.4 * Math.min(1, R.base / 13.5)),   /* slower speeds: doors a little closer, so he never runs long with nothing to do */ gold = G.phase === 'gold' || G.phase === 'boss', boss = G.phase === 'boss';
   const great = boss && +RC.wid.slice(1) <= 3 ? +RC.wid.slice(1) : 0;
   const shuffle = !RC.esc && !RC.place && !RC.focus && !RC.fix && !G.glow && G.step >= 3 && !G.parts && G.choices.length === 3 && rnd() < 0.4;
-  G.walls = parts.map((pt, k) => { const w = makeWall({ z: z0 - k * (RC.esc && RC.esc.kind === 'leap' ? 34 : 26), choices: pt.choices.map((c) => ({ id: c.id, he: c.he, label: c.label, right: c.right })), prompt: k === 0 ? promptOf(G) : { text: 'Piece ' + (k + 1) }, glow: G.glow, gold, boss, great: k === 0 && !(RC.esc && STYLE[RC.esc.kind]) ? great : 0, shuffle,
+  G.walls = parts.map((pt, k) => { const w = makeWall({ z: z0 - k * (RC.esc && RC.esc.kind === 'leap' ? 34 : 26), choices: pt.choices.map((c) => ({ id: c.id, he: c.he, label: c.label, right: c.right })), prompt: k === 0 ? promptOf(G) : { text: 'Piece ' + (k + 1) }, glow: false, gold, boss, great: k === 0 && !(RC.esc && STYLE[RC.esc.kind]) ? great : 0, shuffle,
     style: RC.esc ? STYLE[RC.esc.kind] : undefined, night: !!(RC.esc && RC.esc.kind === 'night') });
-    w.G = G; w.part = k; w.magnet = !!G.magnet; return w; });
+    w.G = G; w.part = k; w.magnet = false; return w; });   /* no glowing door and no pull to the right one (HoS 2026-12-02: "take the glow away"): he finds every door himself */
   if (G.parts) G.walls.forEach((w, k) => { if (k) w.spec.prompt = promptOf(G); });
   /* he has not moved since the last gate: a rock lands in his lane, so standing still never pays */
   if (!RC.focus && !RC.fix && !RC.place && RC.n >= 1 && P.lane === RC.lastLane && z0 + 24 < P.z - 8) rock(z0 + 24, P.lane);
