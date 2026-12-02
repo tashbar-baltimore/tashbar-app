@@ -212,12 +212,13 @@ export function partsClear() { parts.forEach((p) => { p.alive = false; p.s.visib
 
 /* ---------------- the ground of each world ---------------- */
 /* THE BIG MOMENTS' GROUND: the dune slide's long drop (World 4) and the gaps of the waterfall leap (World 5) */
-export const FX = { slide: null, leaps: [] };
+export const FX = { slide: null, leaps: [], flat: null };   /* flat: the palace grounds (z0 near, z1 far, w half width): the dunes stay outside its walls */
 const ramp = (u, b) => (u <= 0 ? 0 : u < b ? (u * u) / (2 * b) : u - b / 2);
 export function dropAt(z) { const s = FX.slide; if (!s) return 0; const u = s.zs - z; return -s.k * (ramp(u, 10) - ramp(u - (s.zs - s.ze), 10)); }
 export function leapAt(z, m = 0) { for (const L of FX.leaps) if (z < L.edge + m && z > L.back - m) return L; return null; }
 export function H(x, z) {
   let h = H0(x, z); const L = leapAt(z, 4);
+  if (FX.flat) { const F = FX.flat, k = smooth(F.w + 4, F.w, Math.abs(x)) * smooth(F.z1 - 4, F.z1, z) * smooth(F.z0 + 4, F.z0, z); if (k > 0) h = lerp(h, H0(0, z), k); }
   if (L) { const ax = Math.abs(x), mz = smooth(L.edge + 0.6, L.edge - 0.6, z) * smooth(L.back - 0.6, L.back + 0.6, z), mc = smooth(L.edge + 4, L.edge, z) * smooth(L.back - 4, L.back, z);
     const cliff = lerp(-9.6, 9 + 1.4 * Math.sin(z * 0.7 + x * 0.3) + 0.8 * Math.sin(z * 1.9 - x), smooth(9.2, 11.5, ax));
     h = ax < 9.2 ? lerp(h, cliff, mz) : lerp(h, Math.max(h, cliff), mc); }
@@ -321,7 +322,7 @@ export function propRocks() { return kinds.filter((k) => k.rock); }
 /* ---------------- each world's extras: the bridge, water, lanterns, mist, the canyon's sky glow ---------------- */
 let extra = [], planks = null, posts = null, ropes = [], water = [], lanterns = null, lglow = [], mist = [], pathMesh = null, cliffs = [];
 const NPL = 96, PLK = 0.72;
-function clearWorld() { COLLAPSE.on = false; COLLAPSE.z = 1e9; FX.slide = null; FX.leaps.length = 0; cliffs.forEach((m) => scene.remove(m)); cliffs = [];
+function clearWorld() { COLLAPSE.on = false; COLLAPSE.z = 1e9; FX.slide = null; FX.flat = null; FX.leaps.length = 0; cliffs.forEach((m) => scene.remove(m)); cliffs = [];
   [...chunks, ...layers, ...extra, ...kinds.map((k) => k.mesh), ...water, ...ropes, ...lglow, ...mist].forEach((m) => { scene.remove(m); if (m.geometry && m.geometry !== T.planeGeo) m.geometry.dispose(); });
   kinds.forEach((k) => k.tex.dispose()); chunks.length = layers.length = 0; extra = []; kinds = []; items = []; planks = posts = lanterns = null; ropes = []; water = []; lglow = []; mist = []; if (pathMesh) { scene.remove(pathMesh); pathMesh = null; }
 }

@@ -18,7 +18,7 @@ function glowSprite(col, s) { const g = new THREE.Sprite(new THREE.SpriteMateria
 /* a new run: everything from the last run's moments goes */
 export function momentsReset() {
   M.objs.forEach((m) => { scene.remove(m); m.traverse((o) => { if (o.geometry && o.geometry !== T.planeGeo) o.geometry.dispose(); }); }); M.objs = []; M.boulder = null; M.fin = null;
-  const bent = FX.slide || FX.leaps.length; FX.slide = null; FX.leaps.length = 0; if (bent) groundRefresh(1e9, -1e9);
+  const bent = FX.slide || FX.leaps.length || FX.flat; FX.slide = null; FX.leaps.length = 0; FX.flat = null; if (bent) groundRefresh(1e9, -1e9);
   Object.assign(R, { cut: null, look: 0, nightWant: 0, night: 0, carry: null, fade: 0, sliding: false, fin: null, finPose: '', friendsClose: 0, leapCam: 0 });
   AU.loop('rumble', 0); AU.loop('hiss', 0); AU.loop('roar', 0); R.friends.forEach((f) => { f.m.visible = true; });
   if (!M.lamp) { M.lamp = new THREE.Group(); const box = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.24, 0.18), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 1.6, 0.7) })); const top = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.12, 6), T.darkWood); top.position.y = 0.18; M.lamp.add(box, top, glowSprite(new THREE.Color(2.4, 1.5, 0.6), 1.6)); scene.add(M.lamp); }
@@ -193,7 +193,7 @@ export function finaleStart(kind, o, done) {
     F.jars = [0, 1, 2].map((k) => { const j = new THREE.Mesh(jg, jm), x = -1.7 - k * 0.95; j.position.set(x, groundY(x, z, 0), z - 0.4 - k * 0.5); j.castShadow = true; keep(j);
       const wv = new THREE.Mesh(new THREE.CircleGeometry(0.2, 14).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.7, 1.4, 1.9) })); wv.add(glowSprite(new THREE.Color(0.4, 0.9, 1.4), 0.9)); wv.position.set(0, 0.1, 0); wv.visible = false; j.add(wv); return { j, wv, lvl: 0 }; });
     F.spring = new THREE.Vector3(-8.0, groundY(-8, z, 0) + 2.4, z - 2.4); F.stopZ = z + 1.4; }
-  else if (kind === 'palace') { R.ride = !!o.ride; const cz = z - 3; F.g = palaceGroup(cz); buildOasis(cz, o.D); F.chest = chestBig(0, F.g.y0 + 0.56, F.g.chestZ); F.stopZ = F.g.chestZ + 3.4;
+  else if (kind === 'palace') { R.ride = !!o.ride; const cz = z - 3; FX.flat = { z0: cz + 11, z1: cz - 28, w: 13.5 }; groundRefresh(cz + 16, cz - 33); F.g = palaceGroup(cz); buildOasis(cz, o.D); F.chest = chestBig(0, F.g.y0 + 0.56, F.g.chestZ); F.stopZ = F.g.chestZ + 3.4;
     F.lets = (o.letters || []).slice(0, 12).map((h) => { const sp = letterSprite(h); sp.visible = false; keep(sp); return sp; }); }
   else if (kind === 'camp') { buildCamp(z - 6, o.D); R.friends.forEach((f) => { f.m.visible = false; }); const crowd = []; const zs = glowSprite(new THREE.Color(1.6, 1.2, 0.7), 9); zs.position.set(0, groundY(0, z, 0) + 2, z - 2.5); keep(zs);
     const zc = joined('dash-zeidy'); if (zc) { const t = tex(zc); t.repeat.set(0.25, 1); t.offset.x = 0.75; const m = new THREE.Mesh(T.planeGeo, new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.35, side: THREE.DoubleSide })); m.scale.set(2.3, 2.3, 1); m.position.set(0, groundY(0, z - 2, 0) - 0.05, z - 2); keep(m); crowd.push({ m, ph: 0, h: 2.3 }); }
@@ -241,14 +241,14 @@ function finTick(dt) {
     if (t > 6.0 && F.ph === 'act') { F.ph = 'done'; R.finPose = ''; finish(F); }
   }
   else if (F.kind === 'palace') {
-    doorLight.position.set(0, F.g.y0 + 4.5, F.g.chestZ + 3); doorLight.intensity = 30; if (R.ride) R.ride = false;
+    doorLight.position.set(0, F.g.y0 + 4.5, F.g.chestZ + 3); doorLight.intensity = 30;
     const C = F.chest, open = smooth(0.5, 1.4, t); C.hinge.rotation.x = -open * 1.9; C.glow.scale.setScalar(0.1 + open * 5 + Math.sin(t * 6) * 0.3 * open);
     const top = C.position.clone().add(new THREE.Vector3(0, 1.3, 0)), n = F.lets.length, gap = n > 8 ? 0.28 : 0.42;
     F.lets.forEach((sp, k) => { const t0 = 1.3 + k * gap, u = (t - t0) / 1.1; if (u < 0) return; if (u >= 1) { if (sp.visible) { sp.visible = false; goldBurst(top, 0.35); AU.chime(); } return; }
       sp.visible = true; const a = (k / Math.max(1, n - 1) - 0.5) * 2.6, from = new THREE.Vector3(a * 3.2, P.y + 4.6 + Math.abs(a) * 0.4, P.z - 1.5), e = u * u * (3 - 2 * u);
       sp.position.lerpVectors(from, top, e); sp.position.y += Math.sin(e * Math.PI) * 1.6; sp.scale.setScalar(1.3 - e * 0.7); });
     const end = 1.3 + n * gap + 1.2;
-    if (t > end && !F.got) { F.got = 1; R.finPose = 'cheer'; goldBurst(top, 1.4); AU.fanfare(); R.gold = 0.5; F.o.say(n ? 'chestFull' : 'palaceDone'); }
+    if (t > end && !F.got) { F.got = 1; R.ride = false; R.finPose = 'cheer'; goldBurst(top, 1.4); AU.fanfare(); R.gold = 0.5; F.o.say(n ? 'chestFull' : 'palaceDone'); }
     if (t > end + 2.4 && F.ph === 'act') { F.ph = 'done'; finish(F); }
   }
   else if (F.kind === 'camp') {

@@ -4,7 +4,7 @@
 // Every button and piece of information on a screen is the app's button kit (kit.js = src/UiKit.html, window.TLK).
 // No line written or spoken to the boy is longer than 12 words (T below; tests/lib/midbar3d.js checks it).
 import * as THREE from 'three';
-import { initScene, resize, setQuality, setWorld, V, renderer, composer, THEMES, LANE, rnd, COLLAPSE, theme } from './scene.js';
+import { initScene, resize, setQuality, setWorld, V, camera, renderer, composer, THEMES, LANE, rnd, COLLAPSE, theme } from './scene.js';
 import { P, R, steer, begin, titleMode, update, draw, makeWall, orbRibbon, rock, chests, arrive, setRunner, setFriends, curWall, shake, doorAt, WT, setLook } from './play.js';
 import { AU } from './audio.js';
 import { chaseStart, chaseGate, chaseEnd, slideStart, slideEnd, nightStart, nightEnd, finaleStart } from './moments.js';
@@ -319,7 +319,7 @@ function finishRun() { if (!RC || RC.arriving) return; RC.arriving = true; findH
     join: () => { if (r.who) setFriends(freed().filter((id) => id !== r.who).concat(r.who)); } },
   () => { LOG.push({ k: 'finale', kind, ev: 'end' }); if (RC !== rc) return; if (kind === 'camp') { R.ended = true; endRun(); } else palace(); }); }
 /* the Oasis Palace at the end of the walls: the letters he freed fly into the treasure chest, then the end screen */
-function palace() { const rc = RC; if (!rc) return; R.walls.forEach((w) => { if (!w.cleared) { w.cleared = true; w.grp.visible = false; } }); AU.windOff(); R.storm = 0; LOG.push({ k: 'palace', ev: 'start' });
+function palace() { const rc = RC; if (!rc) return; const hd = document.getElementById('hud'); if (hd) hd.innerHTML = ''; R.walls.forEach((w) => { if (!w.cleared) { w.cleared = true; w.grp.visible = false; } }); AU.windOff(); R.storm = 0; LOG.push({ k: 'palace', ev: 'start' });
   const letters = rc.got.map((i) => D.items[i]).filter((it) => it && it.he && it.kind !== 'order').map((it) => it.he.replace('◌', ''));
   finaleStart('palace', { D, letters, ride: true, reduce: S.reduce, say: (k) => { const t = T[k]; if (t) { banner(t, 1); say(t); } } }, () => { LOG.push({ k: 'palace', ev: 'end' }); if (RC !== rc) return; R.ended = true; endRun(); }); }
 function endRun() {
@@ -548,4 +548,4 @@ window.MD3 = { S, R, P, T, V, get RC() { return RC; }, D, LE, title, worlds, lev
   ride() { R.ride = true; if (RC) { RC.combo = 4; hud(); } }, storm(v) { R.storm = v; }, escape() { if (RC) { RC.n = Math.max(RC.n, Math.floor(RC.total * 0.45)); RC.total = Math.max(RC.total, 8); } },
   moment(k) { TEST.moment = k || ''; }, finale() { TEST.finale = true; if (RC && !RC.arriving) { RC.src.next = () => null; finishRun(); } },
   camp: () => openCamp(), scroll: () => scrollScreen(), camelCard: () => camelCard(), badges: () => badgesHave(), get CAMP() { return CAMP && CAMP.ok ? CAMP.c : null; }, campCode: () => S.p.cb || '', lightLeft,
-  wall: () => curWall(), log: LOG, lowres(on) { V.scale = on ? 0.3 : Math.min(window.devicePixelRatio || 1, 1.25); resize(); }, screen: () => S.screen, info: () => JSON.stringify(renderer.info.render) };
+  wall: () => curWall(), log: LOG, lowres(on) { V.scale = on ? 0.3 : Math.min(window.devicePixelRatio || 1, 1.25); resize(); }, screen: () => S.screen, cam: () => [camera.position.x, camera.position.y, camera.position.z].map((v) => +v.toFixed(1)), info: () => JSON.stringify(renderer.info.render) };
