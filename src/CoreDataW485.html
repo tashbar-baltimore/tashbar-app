@@ -27,7 +27,7 @@
       h:'First who says it. Then the other side’s weightiest point.'},
     {t:'spotall', q:'Tap every phrase that is a warning sign of a polite straw man.', cells:[{label:'A few simply prefer…',ok:true},{label:'Some feel, a little, that…',ok:true},{label:'Out of habit, some…',ok:true},{label:'Some argue that…',ok:false},{label:'A serious concern is…',ok:false}],
       h:'Shrinking words make the other side’s reason sound small, or leave it out.'},
-    {t:'write', q:'Your turn to write. Claim: our school should elect a student council. Write the STRONGEST counterclaim, stated so fairly that a person who holds it would agree with every word.', min:0, checks:['↔️ It is the other side, not my claim.','💪 It is the reason with the most weight, not a small one.','⚖️ No shrinking words: a person on that side would say, "Yes, that is my point."'], h:'List two or three reasons the other side might give. Pick the one that would hurt your claim most. Start with "Some argue that…".'}
+    {t:'write', q:'Your turn to write. Claim: our school should elect a student council. Write the STRONGEST counterclaim, stated so fairly that a person who holds it would agree with every word.', min:10, checks:['↔️ It is the other side, not my claim.','💪 It is the reason with the most weight, not a small one.','⚖️ No shrinking words: a person on that side would say, "Yes, that is my point."'], h:'List two or three reasons the other side might give. Pick the one that would hurt your claim most. Start with "Some argue that…".'}
   ],
   check:[
     {q:'Claim: the yeshiva should add a Friday afternoon learning program. One boy says: “The classroom is chilly on Friday afternoons.” Another says: “Some argue that Erev Shabbos afternoon is when many boys help their families prepare for Shabbos.” Is the Erev Shabbos one fair and strongest, fair but weak, or a straw man?', o:['fair and strongest','fair but weak','straw man'], h:'Is it the other side’s real reason? If it were true, how much would it hurt the claim?'},
@@ -61,7 +61,7 @@
       h:'Admit the problem first. Then the different good that weighs more.'},
     {t:'spotall', q:'Tap every phrase that can begin a CONCEDE AND OUTWEIGH move.', cells:[{label:'Yes, it is true that',ok:true},{label:'Granted,',ok:true},{label:'Admittedly,',ok:true},{label:'In fact, the record shows',ok:false},{label:'Only a fool thinks',ok:false}],
       h:'Concede means you admit the point first. Which words admit it?'},
-    {t:'write', q:'Your turn to write. Counterclaim: “A student election will turn friends against each other.” Write a rebuttal that uses ONE of the three moves, and name the move.', min:0, checks:['🔎 I used one move and named it.','📊 I gave evidence or a reason.','🚫 No insult, and not just my claim again.'], h:'Pick a move. Mistaken: "In fact, …". Matters less: "The problem is small: …". Concede: "Yes, …, but …".'}
+    {t:'write', q:'Your turn to write. Counterclaim: “A student election will turn friends against each other.” Write a rebuttal that uses ONE of the three moves, and name the move.', min:15, checks:['🔎 I used one move and named it.','📊 I gave evidence or a reason.','🚫 No insult, and not just my claim again.'], h:'Pick a move. Mistaken: "In fact, …". Matters less: "The problem is small: …". Concede: "Yes, …, but …".'}
   ],
   check:[
     {q:'Counterclaim: “Election posters will clutter the hallway.” Rebuttal: “The posters stay up for only three days.” Which move is it: shows it is mistaken, shows it matters less, or concede and outweigh?', o:['shows it matters less','shows it is mistaken','concede and outweigh'], h:'Matters less talks only about the problem and makes it smaller. Outweigh admits the problem and adds a different good on your side.'},
@@ -95,7 +95,7 @@
       h:'Start with how many cases. Then who checked. Then what was found.'},
     {t:'spotall', q:'Opponent: “Either we buy new chairs, or the library must close.” Tap every OTHER CHOICE he left out.', cells:[{label:'Borrow chairs from the lunchroom.',ok:true},{label:'Set study times by grade.',ok:true},{label:'Move some tables to make room.',ok:true},{label:'Close the library.',ok:false},{label:'Buy new chairs.',ok:false}],
       h:'His two choices are already on the table. Which choices did he leave out?'},
-    {t:'write', q:'Your turn to write. Your opponent says: “Either we hold the tournament this year, or our yeshiva will never debate again.” Name the weak link, then answer it in one or two sentences.', min:0, checks:['🏷️ I named the weak link.','🔀 I named at least one other choice.','🤝 I answered his idea, not him.'], h:'Find the jump first. Then show a choice he left out.'}
+    {t:'write', q:'Your turn to write. Your opponent says: “Either we hold the tournament this year, or our yeshiva will never debate again.” Name the weak link, then answer it in one or two sentences.', min:12, checks:['🏷️ I named the weak link.','🔀 I named at least one other choice.','🤝 I answered his idea, not him.'], h:'Find the jump first. Then show a choice he left out.'}
   ],
   check:[
     {q:'In the election debate, Shimon says: “Don’t vote for Naftali’s plan; he can’t even keep his locker neat.” Name the weak link: attacking the person, either-or, or sound reasoning?', o:['attacking the person','either-or','sound reasoning'], h:'Is Shimon answering the plan, or talking about Naftali?'},
@@ -129,7 +129,7 @@
       h:'One person, then one expert, then a careful count, then many careful sources that agree.'},
     {t:'spotall', q:'Tap every piece that is on the TOP rung: several careful sources that agree.', cells:[{label:'The nurse’s log and a city study both show it.',ok:true},{label:'Two careful studies and the school’s records agree.',ok:true},{label:'One careful study found it.',ok:false},{label:'Three boys each tell a story.',ok:false},{label:'A famous coach is sure of it.',ok:false}],
       h:'The top rung needs MORE than one source, and every one must be careful: many cases, chosen fairly, counted the same way.'},
-    {t:'write', q:'Your turn to write. Claim: our school should hold a debate tournament. Write two pieces of evidence: one from a low rung and one from a higher rung. Then say which is stronger and why.', min:0, checks:['📖 I wrote one piece from a low rung.','📊 I wrote one piece from a higher rung.','🪜 I said which is stronger and why.'], h:'Low: one boy’s story or one opinion. Higher: a careful count, an official record, or several sources that agree.'}
+    {t:'write', q:'Your turn to write. Claim: our school should hold a debate tournament. Write two pieces of evidence: one from a low rung and one from a higher rung. Then say which is stronger and why.', min:22, checks:['📖 I wrote one piece from a low rung.','📊 I wrote one piece from a higher rung.','🪜 I said which is stronger and why.'], h:'Low: one boy’s story or one opinion. Higher: a careful count, an official record, or several sources that agree.'}
   ],
   check:[
     {q:'Claim: the class election should be held in the morning. Evidence: “Last year Chaim voted after lunch and forgot which boy he had picked.” On the ladder, what kind of evidence is it?', o:['one story','an expert’s opinion','several careful sources that agree'], h:'How many people does it tell about?'},
@@ -371,5 +371,33 @@
     b.done = 'You *rank* evidence and lead with the *top rung*.';
     delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.PARA.L09.02']);
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
+  /* Units: W48.U<grade><unit>: W48.U81 = Grade 8, Unit 1 (docs/core-growth/HOW-TO-ADD-A-UNIT.md) */
+  /* The unit's real task (map: Gr 8 U1, Piece 1): an argument essay with a rebuttal, for The Beacon's opinion page. It opens from
+     "Unit cleared!"; his teacher scores it in the writing inbox (docs/core-growth/HOW-TO-ADD-A-WRITING-TASK.md). */
+  var PIECE = { id: 'W48.G8.P1', title: 'An Argument That Holds Up', grade: 8, kind: 'argument',
+    prompt: 'Write an argument essay for The Beacon’s opinion page. Choose a real question: should our yeshiva join a debate tournament, should the boys elect The Beacon’s editor, should the eighth grade run a weekly chesed project, or a question of your own about school, shul or home. Start with your claim. Back it with evidence from the top rungs of the ladder. Bring in the fair and strongest counterclaim, then answer it with a rebuttal. End with a final word that follows from your argument.',
+    strategy: { name: 'STOP + DARE',
+      steps: [['S', 'Suspend judgment: list both sides'], ['T', 'Take a side'], ['O', 'Organize my ideas'], ['P', 'Plan more as I write']],
+      more: [['D', 'Develop my claim'], ['A', 'Add evidence: top rungs first'], ['R', 'Rebut the strongest counterclaim'], ['E', 'End with a final word']] },
+    plan: [ { k: 'claim', label: 'D · My claim', hint: 'Our yeshiva should join the debate tournament.' },
+            { k: 'e1', label: 'A · Reason 1 and its evidence', hint: 'A careful number or an expert, not one story' },
+            { k: 'e2', label: 'A · Reason 2 and its evidence' },
+            { k: 'counter', label: 'R · The fair and strongest counterclaim', hint: 'Some argue that…' },
+            { k: 'rebut', label: 'R · My rebuttal', hint: 'In fact… / The problem is small… / Yes, …, but…' },
+            { k: 'end', label: 'E · My final word', hint: 'What follows from all of it' } ],
+    starters: ['I believe', 'The strongest evidence is', 'Some argue that', 'In fact,', 'Yes, but', 'For these reasons,'],
+    min: 200,
+    checks: [
+      { t: 'My first sentence states my claim.', first: 'claim' },
+      { t: 'I brought in the other side with a signal like “Some argue”.', any: ['some', 'others', 'other side', 'opponents', 'critics', 'people who disagree', 'however', 'on the other hand'] },
+      { t: 'I used every part of my plan.', plan: true },
+      { t: 'I wrote at least 10 sentences.', sentences: 10 },
+      { t: 'Every sentence starts with a capital and ends with . ! or ?', caps: true },
+      { t: 'My evidence comes from the top rungs, and my reasoning has no weak links.', self: true } ],
+    rubric: ['A clear claim, kept all the way through', 'Strong evidence from the top rungs of the ladder', 'The fair and strongest counterclaim, answered with a rebuttal', 'Sound reasoning and a final word that follows from it', 'Capitals, end marks and spelling'],
+    pics: ['⚖️', '📰', '🗣️', '🧠'] };
+  if (window.TLCORE && TLCORE.units) TLCORE.units.add({ id: 'W48.U81', pre: 'lessons', title: 'Argument That Holds Up', c: 'WRIT', grade: 8,
+    skills: ['WRIT.ESSAY.L09.02', 'WRIT.ESSAY.L09.03', 'WRIT.PARA.L09.01', 'WRIT.PARA.L09.02'],
+    review: ['WRIT.PARA.L08.01', 'WRIT.PARA.L08.03', 'WRIT.PARA.L08.04'], n: 10, task: PIECE });
 })();
 </script>

@@ -59,7 +59,7 @@ module.exports.page = async function (pg, map) {
         { const fx0 = A.st && A.st.fx, m0 = calls.filter(c => c[0] === 'msSave').length; await tap('#shk-profile [data-shp=fx]', 120);   /* the finger effects switch (2026-11-30) */
           P.fxOff = !!A.st && A.st.fx === 'off' && /(^|[^A-Za-z])Effects\s*Off/.test($('#shk-profile').textContent) && calls.slice(m0).some(c => c[0] === 'msSave' && c[1][2] && c[1][2].fx === 'off');
           await tap('#shk-profile [data-shp=fx]', 120); P.fxOn = !!A.st && A.st.fx !== 'off' && /(^|[^A-Za-z])Effects\s*On/.test($('#shk-profile').textContent); if (fx0 !== undefined) A.st.fx = fx0; }
-        await tap('#shk-profile [data-shp=sound]', 100); await tap('#shk-profile [data-shp=music]'); P.menu = menu.join(',');
+        await tap('#shk-profile [data-shp=sound]', 100); await tap('#shk-profile [data-shp=music]'); P.menu = menu.concat(gone.filter(x => x === 'music')).join(',');   /* one door: Music opens the new Music place, never the old panel */
         /* the inner pages: Back returns to the page he came from (My week from My profile; All my lessons from My map), the house goes home */
         P.inner = {};
         const from = k => k === 'lessons' ? 'map' : 'profile';
@@ -123,7 +123,7 @@ module.exports.page = async function (pg, map) {
   chk(P.stInfo && P.bought, 'My profile asks the store (stInfo with his token) and shows what he bought and his things', { stInfo: P.stInfo, bought: P.bought });
   chk(P.pick === 16 && popOk(P.pickLook) && P.av && P.av === P.want && P.pickGone && P.big === P.av && P.saved && P.arena === P.av && P.onTile === P.av, 'his picture: Change opens 16 pictures (a pop-up with one x); the one he taps is kept, saved (msSave), given to the Arena and shows on the page and his home tile', P);
   chk(P.fxOff && P.fxOn, 'My settings: Effects turns off (saved on his record) and back on', JSON.stringify({ off: P.fxOff, on: P.fxOn }));
-  chk(/sound:false|sound:true/.test(P.menu || '') && /music/.test(P.menu || ''), 'My settings: Sound and Music do their jobs', P.menu);
+  chk(/sound:false|sound:true/.test(P.menu || '') && /music/.test(P.menu || ''), 'My settings: Sound does its job and Music opens the Music place (never the old panel)', P.menu);
   for (const k of ['lessons', 'week']) { const r = (P.inner || {})[k] || {}; chk(pageOk(r) && r.backs === 1 && r.hasBack && r.backTo, (k === 'lessons' ? 'All my lessons (from My map)' : 'My week (from My profile)') + ' has the round Back and the house, only kit buttons, and Back returns to where he came from', r); }
   { const L = (P.inner || {}).lessons || {}, W = (P.inner || {}).week || {};
     chk(L.done > 0 && L.none === 0 && L.playId && L.played === L.playId, 'All my lessons: the filters and the search work, and a lesson opens through SHK.openLesson', L);
