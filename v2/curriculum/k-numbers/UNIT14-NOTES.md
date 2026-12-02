@@ -7,7 +7,7 @@
 ## The look: a calm train station, and the garden path
 - **The station** (`train14.js`, new): grass, a platform, a straight track and a plain green engine (no face). Each car carries ten crates in two rows of five, the same shape as a ten-frame, so **one car is ten**. A full car waits on the track; he taps it and it rolls in and couples on, and a sign over it shows the count so far (10, 20, 30...). On a phone the train slides so the newest car is always in sight.
 - **The garden path** from Unit 6 (`path6.js`), now with any numbers up to 100. Each round gets a fresh path (`destroy()` now cleans up fully).
-- Three painted pictures are on order (station panorama, platform stone, wooden crate). Until they come, plain colours and the garden pictures stand in, so nothing is missing on screen.
+- The painted pictures (order N14: station panorama, platform stone, wooden crate) arrived and are in. The panorama is shown once and set low, so its painted track sinks below the ground: the boy sees one track (ours), a green hill, soft trees and sky.
 
 ## Seven stops
 | Stop | How he plays |
