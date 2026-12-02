@@ -51,8 +51,8 @@ const C={ cache:{}, busy:null, name:null, lv:1, view:'home', pi:0, wi:-1, q:null
 function S(){ const st=A.st; if(!st) return {lv:1,p:{}}; st.chm=st.chm||{lv:1,p:{}}; st.chm.p=st.chm.p||{}; return st.chm; }
 function PS(n){ const s=S(); s.p[n]=s.p[n]||{k:{},m:[]}; return s.p[n]; }
 function save(){ try{ if(typeof saveStudent==='function') saveStudent(A.st); }catch(e){} }
-function weekParsha(){ try{ const rp=window.tlRP&&window.tlRP(), p=rp&&rp.parsha; if(p&&p.name&&PAR.some(x=>x[0]===p.name)) return p.name; }catch(e){} return null; }
-function rebbeLv(){ try{ const rp=window.tlRP&&window.tlRP(); const v=rp&&Number(rp.chmLv); return v>=1&&v<=8?v:0; }catch(e){ return 0; } }
+function weekParsha(){ try{ const rp=(window.tlRP&&window.tlRP())||window.TL_DESK, p=rp&&rp.parsha; if(p&&p.name&&PAR.some(x=>x[0]===p.name)) return p.name; }catch(e){} return null; }
+function rebbeLv(){ try{ const rp=(window.tlRP&&window.tlRP())||window.TL_DESK; const v=rp&&Number(rp.chmLv); return v>=1&&v<=8?v:0; }catch(e){ return 0; } }
 function mastered(){ const s=S(); return Object.keys(s.p).filter(k=>(s.p[k].m||[]).length).length; }
 
 /* ---------- data ---------- */
