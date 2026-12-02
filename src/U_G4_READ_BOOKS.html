@@ -55,7 +55,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     done: 'A picture or map adds what the words leave out. Ask: *what does it add?*' });
   HOW('READ.LIT.L05.40', {
     'Tzvi Hirsch did not get Dovid\'s reading, but he got Avrumi\'s drawing. What did the drawing show him?': 'Look at the end of chapter 2, where Tzvi Hirsch walks with Avrumi.\nLike this: a map of a park shows where the swings are; the words only say "a park".',
-    'Yehuda said the map was better than telling. What did the map let him do?': 'Look at chapter 3, right after Avrumi shows his finished map. Find what Yehuda says.\nLike this: a floor plan lets you see every room together.',
+    'Yehuda said the map was better than telling. What did the map let him do?': 'Look at chapter 3, right after Avrumi shows his finished map. Find what Yehuda says.\nLike this: a floor plan lets you do something a list cannot.',
     'Which words did Avrumi write beside the bridge with arches on his map?': 'Read the paragraph where Avrumi finishes his map. Find the stone bridge.\nLike this: a map writes "Park" beside the green square.',
     'Why did Avrumi draw an arrow marked N on his map?': 'Look at the last line of the map paragraph in chapter 3.\nLike this: a compass N points to the top of a map.',
     'Where did Avrumi put the little star on his map?': 'Read the first words Avrumi drew at the top of his map.\nLike this: a star on a school map can mark the door.',
@@ -110,13 +110,13 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     today: 'I can compare two tales with one lesson.',
     bridge: 'READ.LIT.L05.06', bridgeName: 'What Did He Learn?',
     why: 'Two stories can teach one lesson. Telling how they differ shows how each one works.',
-    hook: { kind: 'story', pic: '📜', m: photo('c10', 'Zeidy Yusupov points to a square on the chessboard, mint tea in glasses beside them, while Binyamin leans in smiling', 'Zeidy and Binyamin'),
-      t: 'Zeidy points at the chessboard. A story is coming.', q: 'What will Zeidy tell?', o: ['A chess rule', 'An old tale', 'The news'],
+    hook: { kind: 'story', pic: '📜', m: photo('c7b', 'Zeidy Yusupov tells a story with his hands in a warm apartment, mint tea and a chessboard on the table, while Binyamin listens', 'Chapter 7: Zeidy tells a story'),
+      t: 'Zeidy tells Binyamin an old story.', q: 'What will Zeidy tell?', o: ['A chess rule', 'An old tale', 'The news'],
       pay: 'An old tale! Another story will teach the same thing.' },
     learn: [
       { t: 'Two tales can share one *lesson*.',
         m: { type: 'organizer', shape: 'compare', cols: ['The Lion and the Mouse', 'The Dove and the Ant'], rows: ['Who helps', 'The lesson'],
-          cards: ['a small mouse', 'a small ant', 'Kindness comes back.', 'A kind act returns.'] } },
+          cards: ['a small mouse', 'a small ant', 'A spared mouse helps the lion.', 'A saved ant helps the dove.'] } },
       { t: 'Read *chapter* 7. Zeidy tells a tale.',
         m: photo('c3', 'Mr. Lerner points up at a long stone viaduct with tall arches over a river', 'A stone arch bridge'),
         act: { type: 'read', text: CH[6], say: 'Read chapter 7. Find both tales.', how: ['Read each page.', 'There are two tales in this chapter.'] } },
@@ -130,19 +130,19 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { type: 'proof', text: CH[6], q: 'Which sentence tells what the father did with the sticks?', proof: 'tied a bundle of sticks together with a cord', look: 'the father in the fable',
         say: 'Find the sentence about the bundle.', how: ['Look in the part about Aesop.', 'Find where the father hands the sticks round.'],
         why: { q: 'How did you know it was the fable?', o: ['The father and his sons are in it', 'It is about a river', 'It has a stonemason'], a: 'The father and his sons are in it' } },
-      { type: 'organizer', shape: 'compare', cols: ['The Tortoise and the Hare', 'Eli and the Coins'], rows: ['Who', 'How he wins', 'The lesson'],
-        cards: ['a tortoise', 'a boy named Eli', 'He keeps walking.', 'He saves a coin each day.', 'Steady work wins.', 'Small steps add up.'],
-        q: 'Compare two tales that teach one lesson. Same lesson, different tale.', say: 'Put each card in its tale and row.', how: ['Read down one column at a time.', 'Same row, same kind of fact.'] },
-      { type: 'combine', story: 'Two tales taught the same lesson. They had different heroes.',
-        a: 'Both tales teach that steady work wins.', b: 'One hero is an animal and one is a boy.', o: ['but', 'so', 'because'], j: 'but', r: 'Both tales teach that steady work wins, but one hero is an animal and one is a boy.',
+      { type: 'organizer', shape: 'compare', cols: ['The village tale', 'Aesop\'s fable'], rows: ['The problem', 'Alone, what happens'],
+        cards: ['The river sweeps the bridge away each spring.', 'The sons are always quarreling.', 'The families wait on their own side.', 'Each son breaks his stick easily.'],
+        q: 'Compare the two tales in chapter 7. Same lesson, different tale.', say: 'Put each card in its tale and row.', how: ['Reread chapter 7, one tale at a time.', 'Same row, same kind of fact.', 'Like this: two tales about a race both start with a problem.'] },
+      { type: 'combine', story: 'The Lion and the Mouse and The Dove and the Ant teach one lesson. Their helpers differ.',
+        a: 'Both tales teach that kindness comes back.', b: 'One helper is a mouse and one is an ant.', o: ['but', 'so', 'because'], j: 'but', r: 'Both tales teach that kindness comes back, but one helper is a mouse and one is an ant.',
         say: 'Join same and different with the right word.', how: ['Is the second part like the first, or different?', 'Like this: "Both are fruit, but one is red."'],
         why: { q: 'Why does "but" fit?', o: ['The second part is different', 'The second part is the reason', 'The second part comes first'], a: 'The second part is different' } } ],
     done: 'Same *lesson*, different tale. Compare who, how and what each one says.' });
   HOW('READ.LIT.L05.12', {
-    'What lesson do the village tale and Aesop\'s fable share?': 'Find what Zeidy\'s tale ends with and what Aesop\'s father says. Compare the two.\nLike this: two tales about sharing both end with "Share and be glad."',
-    'How are the two tales different in how people come together?': 'Read what Binyamin says in class after the fable. He tells the difference.\nLike this: in one tale a rope joins them; in the other they choose.',
-    'In the village tale the old stonemason says the lesson. Who says it in Aesop\'s fable?': 'Find the line that begins "Alone, you are like one stick."\nLike this: ask who is talking right before the lesson.',
-    'What did the shepherd say about his sheep in Zeidy\'s tale?': 'Read the part where the baker, the weaver and the shepherd each give a reason.\nLike this: each worker says "It is not my job."',
+    'What lesson do the village tale and Aesop\'s fable share?': 'Find the lesson at the end of Zeidy\'s tale and the lesson in the fable. Compare the two.\nLike this: two tales about sharing both end with "Share and be glad."',
+    'How are the two tales different in how people come together?': 'Read Binyamin\'s words in class. Which tale ties, which asks?\nLike this: in one tale a rope joins them; in the other they choose.',
+    'In the village tale the old stonemason says the lesson. Who says it in Aesop\'s fable?': 'Read the fable and ask who speaks after the sticks are tried. Then see who tells the village tale\'s lesson.\nLike this: ask who is talking right before the lesson.',
+    'What did the shepherd say about his sheep in Zeidy\'s tale?': 'Read the part where the baker, the weaver and the shepherd each speak. Find the shepherd.\nLike this: a worker answers with one short line about his own animals.',
     'Where did the village in Zeidy\'s tale stand?': 'Look at the first line of Zeidy\'s tale.\nLike this: a tale begins "Long ago, in a town by the sea".',
     'What did Tzvi Hirsch whisper about Zeidy\'s story?': 'Look at the very end of chapter 7.\nLike this: a friend whispers why he likes a story.' });
 
@@ -180,16 +180,20 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { type: 'timeline', q: 'Build how the boys settled their two answers.', start: 'Two answers', end: 'One plan', cards: ['Hear both sources', 'Make a fair test', 'Weigh the results'],
         show: [['The green book says to add more triangles.', 0]],
         events: [['Mr. Lerner says to double the bottom.', 0, 'Chapter 8: the second answer.'], ['Each piece gets exactly ten sticks.', 1, 'Chapter 8: how they kept it fair.'],
-          ['Yehuda writes the scoops in a chart.', 2, 'Chapter 8: after the tests.'], ['They plan the real bridge.', 2, 'Chapter 8: the last page.']],
+          ['Both pieces are tested twice.', 1, 'Chapter 8: how they kept the test fair.'], ['Sixteen beats eleven, so they double the bottom.', 2, 'Chapter 8: after the chart.']],
         say: 'Put each step in its place.', how: ['Reread chapter 8 from the start.', 'Hear, then test, then weigh.', 'Like this: taste two soups, cook them the same way, then pick.'],
-        why: { q: 'Why is the test the middle step?', o: ['You need evidence before you decide', 'Tests are always the last step', 'Sources should never be heard'], a: 'You need evidence before you decide' } } ],
+        why: { q: 'Why is the test the middle step?', o: ['You need evidence before you decide', 'Tests are always the last step', 'Sources should never be heard'], a: 'You need evidence before you decide' } },
+      { type: 'combine', story: 'The first bridge broke at a weak joint. The boys looked for the weak place.',
+        a: 'The first bridge broke at a weak joint.', b: 'The boys found the weak place and built again.', o: ['so', 'but', 'or'], j: 'so', r: 'The first bridge broke at a weak joint, so the boys found the weak place and built again.',
+        say: 'Join the break and the fix with the right word.', how: ['Did the break lead to the fix?', 'Like this: "The cup cracked, so we glued it."'],
+        why: { q: 'What is the book\'s big idea?', o: ['Break it, find the weak place, build again', 'Never build a bridge twice', 'Fast gluers always win'], a: 'Break it, find the weak place, build again' } } ],
     done: 'A reason explains. *Evidence* shows. Test it, then *weigh* each source.' });
   HOW('READ.COMP.L05.26', {
-    'Why did Yehuda say to test each piece twice?': 'Read chapter 8, where Tzvi Hirsch wants to test only once.\nLike this: a runner races twice because one race can be a fluke.',
-    'Why could both the green book and Mr. Lerner be right?': 'Read the part of chapter 8 where Yehuda explains the book was talking about real bridges.\nLike this: a rule for wood may not fit metal.',
+    'Why did Yehuda say to test each piece twice?': 'Find Yehuda\'s words right after Tzvi Hirsch wants one test.\nLike this: a runner races twice, to be sure.',
+    'Why could both the green book and Mr. Lerner be right?': 'Reread what Yehuda says after the chart. Ask: what was the book talking about?\nLike this: a rule for wood may not fit metal.',
     'Which fact is the best evidence that breaking the first bridge helped the boys?': 'Compare the first test in chapter 4 with the real test in chapter 9.\nLike this: a score that goes up shows practice helped.',
     'In chapter 8, which piece held the most scoops the first time?': 'Find the chart Yehuda wrote in the notebook.\nLike this: read the biggest number in a chart.',
     'In chapter 10, what did Shloimy\'s team do to every stick?': 'Look at the start of chapter 10, where Shloimy tells his plan.\nLike this: a boy tells what he did to every page of a book.',
-    'What was the new prize for in chapter 10?': 'Read the part where Mr. Halpern rings his bell one more time.\nLike this: a prize for showing how you learned.' });
+    'What was the new prize for in chapter 10?': 'Read the part where Mr. Halpern rings his bell one more time.\nLike this: a prize for the tallest tower tells what a prize is for.' });
 })(window.ONE_BITE, window.TL_DO);
 </script>
