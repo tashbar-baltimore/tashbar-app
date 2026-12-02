@@ -31,6 +31,7 @@
     var s = document.createElement('style'); s.id = 'tlg-css'; s.textContent = [
       '#tlg{position:fixed;inset:0;z-index:2147480000;background:#7cc4f2;font-family:var(--w-font-body,"Fredoka",system-ui,sans-serif);color:#22324a;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}',
       'body.tlg-on>*:not(#tlg){visibility:hidden!important}',   
+      '#tlg .tlg-prev{background:#fff4d6;border-radius:12px;padding:8px 12px;font-size:16px}',
       '#tlg .tlg-world{position:absolute;inset:0}#tlg .tlg-world canvas{display:block;width:100%;height:100%}',
       '#tlg .tlg-ui{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;pointer-events:none}',
       '#tlg .tlg-ui>*{pointer-events:auto}',
@@ -106,15 +107,16 @@
       var ls = v.levels.filter(function (l) { return l.ch === c.id; }), all = ls.length && ls.every(done), won = v.boss && v.boss[c.id];
       return '<div class="tlg-ch"><b>' + esc(c.name) + '</b>' + (won ? ' ' + K().pill('prog', 'You passed the chapter test!') : '') + '<div class="tlg-stones">' +
         ls.map(function (l) { var s0 = l.id === v.cur ? 'working' : l.state; return '<span class="tlg-st ' + esc(s0) + '">' + esc(l.name) + (l.best ? ' · best ' + (l.best / 1000).toFixed(1) + ' seconds' : '') + '</span>'; }).join('') + '</div>' +
-        (all && (!won || ls.some(function (l) { return l.state === 'placed' || l.state === 'built'; })) ? '<div class="tlg-acts">' + K().quiet('Chapter test: ' + c.name, 'data-tlg="boss" data-ch="' + esc(c.id) + '"') + '</div>' : '') + '</div>';
+        (S.preview ? '<div class="tlg-acts">' + ls.map(function (l) { return K().quiet('Play: ' + l.name, 'data-tlg="old" data-lv="' + esc(l.id) + '"'); }).join('') + K().quiet('Chapter test: ' + c.name, 'data-tlg="boss" data-ch="' + esc(c.id) + '"') + '</div>' : '') +
+        (!S.preview && all && (!won || ls.some(function (l) { return l.state === 'placed' || l.state === 'built'; })) ? '<div class="tlg-acts">' + K().quiet('Chapter test: ' + c.name, 'data-tlg="boss" data-ch="' + esc(c.id) + '"') + '</div>' : '') + '</div>';
     }).join('');
     var main = cur ? K().main('Build: ' + cur.name, 'data-tlg="play"') : '';
     var old = v.levels.filter(function (l) { return l.state === 'placed' || l.state === 'built'; })[0] || v.levels.filter(function (l) { return l.state === 'mastered'; }).sort(function (a, b) { return (b.best || 9e9) - (a.best || 9e9); })[0];   /* a placed or built bridge first (one more strong day masters it), else his slowest mastered one */
-    var again = cur && cur.ch === ((v.chapters || [])[0] || {}).id && v.placed ? K().quiet('Find my bridge again', 'data-tlg="replace"') : '';
-    var oldBtn = old ? K().quiet('Practise an old bridge: ' + old.name, 'data-tlg="old" data-lv="' + esc(old.id) + '"') : '';
+    var again = S.preview ? K().quiet('Try the placement check', 'data-tlg="replace"') : cur && cur.ch === ((v.chapters || [])[0] || {}).id && v.placed ? K().quiet('Find my bridge again', 'data-tlg="replace"') : '';
+    var oldBtn = S.preview ? '' : old ? K().quiet('Practise an old bridge: ' + old.name, 'data-tlg="old" data-lv="' + esc(old.id) + '"') : '';
     var mt = hook('mapTop', v), mtHtml = mt && typeof mt === 'object' ? mt.html || '' : mt || '', mtSay = mt && typeof mt === 'object' ? mt.say || '' : '';
     S.say = (mtSay ? mtSay + ' ' : '') + (cur ? 'Your next bridge is ' + cur.name + '.' : 'You built every bridge!');
-    paint(top(g.name, moneyPill()) + '<div class="tlg-panel">' + mtHtml + (note ? '<p><b>' + esc(note) + '</b></p>' : '') +
+    paint(top(g.name, moneyPill()) + '<div class="tlg-panel">' + (S.preview ? '<p class="tlg-prev"><b>Staff preview:</b> every bridge and chapter test is open. Nothing is saved and no money is paid.</p>' : '') + mtHtml + (note ? '<p><b>' + esc(note) + '</b></p>' : '') +
       (cur ? '<p>Next bridge: <b>' + esc(cur.name) + '</b>' + (cur.days ? '. Strong rounds: ' + cur.days + ' of 2 days. One more day builds it for good.' : '') + '</p>' : '<h2>Every bridge is built!</h2><p>Come back to keep them strong.</p>') +
       '<div class="tlg-acts">' + main + K().quiet(S.push ? 'Hard mode: on' : 'Hard mode: off', 'data-tlg="push"') + oldBtn + again + kingdomBtn('My Kingdom') + '</div>' +
       '<p style="font-size:15px;color:#617088">' + (S.push ? 'Hard mode: 30 stones and a faster goal. For when you want to push yourself.' : 'Each right answer puts down a stone. 20 stones build the bridge. Goal: ' + (v.target / 1000).toFixed(0) + ' seconds a fact.') + '</p>' +
@@ -126,7 +128,7 @@
   function startRound(mode, lvId) {
     var v = S.view, cur = lvOf(lvId || v.cur); if (mode !== 'boss' && !cur && mode !== 'place') return map();
     S.screen = 'starting';
-    call('gcStart', tok(), st().id, S.id).then(function (r0) {
+    (S.preview ? Promise.resolve({ ok: true, id: 'preview' }) : call('gcStart', tok(), st().id, S.id)).then(function (r0) {
       if (!S) return; if (!r0 || !r0.ok) return map();
       var R = S.round = { id: r0.id, mode: mode, lv: mode === 'boss' ? lvId : (cur && cur.id), answers: [], due: [], stones: 0, streak: 0, best: 0, onLv: 0,
         need: mode === 'place' ? 0 : (S.push ? 30 : 20), started: Date.now(), helped: false, last: '' };
@@ -229,11 +231,16 @@
     var R = S.round; S.screen = 'saving'; R.lock = true; clearTimeout(R.timer);
     paint(top(GAMES[S.id].name) + '<div class="tlg-panel"><h2>Saving your bridge…</h2></div>');
     var payload = { id: R.id, mode: R.mode, lv: R.lv, push: !!S.push, answers: R.answers.map(function (a) { return { lv: a.lv, d: a.d, g: a.g, ms: a.ms, h: a.h }; }) };
-    call('gcSave', tok(), st().id, S.id, payload).then(function (res) { if (S) saved(res); }).catch(function (e) {
+    (S.preview ? Promise.resolve(previewResult(R)) : call('gcSave', tok(), st().id, S.id, payload)).then(function (res) { if (S) saved(res); }).catch(function (e) {
       if (!S) return; if (S.closeAfter) { S.closeAfter = false; S.round = null; S.screen = 'closing'; return close(); }
       S.screen = 'error';
       paint(top(GAMES[S.id].name) + '<div class="tlg-panel"><h2>We could not save that round</h2><p>Your answers are still here. Check the internet and try again.</p><div class="tlg-acts">' + K().main(K().WORDS.tryAgain, 'data-tlg="retry"') + '</div></div>');
     });
+  }
+  function previewResult(R) {   /* staff preview: what a boy sees, worked out on the page; nothing is sent, saved or paid */
+    var v = S.view, ok = R.answers.filter(function (a) { return a.ok; }).length;
+    return { ok: true, preview: true, paid: [], cents: 0, bad: 0, qualified: false, newBest: false, best: 0, mastered: [], built: '', placedNow: [], cur: v.cur, levels: v.levels, today: v.today, bossDays: v.boss,
+      bossWon: R.mode === 'boss' && R.answers.length && ok / R.answers.length >= 0.9 ? R.lv : '', note: { n: R.onLv, need: 12, acc: R.answers.length ? Math.round(ok * 100 / R.answers.length) : 0, target: v.target } };
   }
   function saved(res) {
     if (S.closeAfter) { S.round = null; S.closeAfter = false; S.screen = 'closing'; if (res && res.ok && res.balance != null && st()) st().balance = res.balance; return close(); }
@@ -267,6 +274,7 @@
     else if (nt.acc != null && nt.acc < 90) lines.push('You got ' + nt.acc + ' out of 100 right. Aim for 9 out of 10.');
     else if (nt.med) lines.push('Goal: ' + goal + ' seconds a fact. You: ' + (nt.med / 1000).toFixed(1) + '. Try to get a little faster.');
     if (!boss && others.length) lines.push('Your review made ' + others.join(' and ') + ' strong for good!');
+    if (res.preview) lines.push('Staff preview: nothing was saved and no money was paid.');
     if (res.newBest) lines.push('New best: ' + (res.best / 1000).toFixed(1) + ' seconds a fact!');
     var mins = (Date.now() - S.opened) / 60000, enough = mins >= 8;
     if (enough) lines.push('Great practice today. Time to go back to your list.');
@@ -318,7 +326,7 @@
     if (a === 'go') { sfx('tap'); return S.view.placed ? map() : startRound('place'); }
     if (a === 'play') { sfx('lesson'); return startRound('play'); }
     if (a === 'replace') { sfx('tap'); return startRound('place'); }
-    if (a === 'old') { sfx('lesson'); return startRound('play', b.getAttribute('data-lv')); }
+    if (a === 'old') { sfx('lesson'); if (S.preview) S.view.cur = b.getAttribute('data-lv'); return startRound('play', b.getAttribute('data-lv')); }
     if (a === 'boss') { sfx('lesson'); return startRound('boss', b.getAttribute('data-ch')); }
     if (a === 'map') { sfx('tap'); return map(); }
     if (a === 'push') { S.push = !S.push; sfx(S.push ? 'toggleOn' : 'toggleOff'); return map(); }
@@ -330,6 +338,7 @@
   W.TLGAME = {
     register: function (g) { if (g && g.id) GAMES[g.id] = g; },
     has: function (id) { return !!GAMES[id]; },
+    list: function () { return Object.keys(GAMES).map(function (k) { return { id: k, name: GAMES[k].name }; }); },
     open: function (id, opts) {
       opts = opts || {};
       if (!GAMES[id] || S || young()) return false;
@@ -338,12 +347,12 @@
       var r = document.createElement('div'); r.id = 'tlg'; r.setAttribute('role', 'dialog'); r.setAttribute('aria-label', GAMES[id].name);
       r.innerHTML = '<div class="tlg-world"></div><div class="tlg-ui"></div>'; document.body.appendChild(r); document.body.classList.add('tlg-on');
       r.addEventListener('click', onClick); document.addEventListener('keydown', onKey, true);
-      S = { id: id, from: opts.from || '', onClose: opts.onClose, opened: Date.now(), push: false, screen: 'load', view: null,
+      S = { id: id, from: opts.from || '', onClose: opts.onClose, opened: Date.now(), push: false, screen: 'load', view: null, preview: !!opts.preview,
         api: { flat: reduce(), reduce: reduce(), sfx: sfx, say: say, setFlat: function (f) { if (S) S.api.flat = !!f; } } };
       world('mount', r.querySelector('.tlg-world'));
       paint(top(GAMES[id].name) + '<div class="tlg-panel"><h2>' + esc(GAMES[id].name) + '</h2><p>Getting your trail ready…</p></div>');
       sfx('open');
-      call('gcMine', tok(), s0.id, id).then(function (v) {
+      (opts.preview ? call('gcPreview', opts.preview, id, opts.grade || 5) : call('gcMine', tok(), s0.id, id)).then(function (v) {   /* opts.preview: a staff token from the Curriculum Preview */
         if (!S) return;
         if (!v || !v.ok) { close(); return; }
         S.view = v; if (v.placed) map(); else intro();   /* the story opens his first visit; after that he lands on his trail */

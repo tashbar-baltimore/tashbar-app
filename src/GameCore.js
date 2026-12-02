@@ -96,6 +96,19 @@ function gcMine(token, sid, game) {
   return gcView_(G, gcState_(sid, G.id), sid, gcGrade_(sid), gcDay_());
 }
 
+/* STAFF PREVIEW (2026-12-02: "unlock all the features ... so that I can go in there, I can play ... people to test them"): the Curriculum Preview
+   (?cp=1, src/CurriculumPreview.html) opens a game with EVERY level and chapter test open, for a made-up boy of the grade asked (default 5).
+   Staff session only; read-only: no state, no money, no evidence (the preview page never calls gcStart or gcSave). */
+function gcPreview(token, game, grade) {
+  sgStaff_(token);
+  var G = gcGame_(game); G.id = String(game);
+  var g = Number(grade); if (!(g >= 2 && g <= 8)) g = 5;
+  var v = gcView_(G, { lv: {}, days: {}, boss: {} }, '', g, gcDay_());
+  v.levels.forEach(function (l) { l.state = 'open'; });
+  v.cur = G.levels[0].id; v.placed = true; v.preview = true; v.today = { cents: 0, cap: GC.CAP_CENTS, rounds: 0, ms: 0 }; v.masteredSkills = [];
+  return v;
+}
+
 /* A round starts with a single-use round id from the server (review 2026-12-02: a page-made id could be resent or invented to be paid again).
    It is kept in his state with the time it was given; gcSave takes it once, and refuses answers whose times add up to more than the time that
    really passed. At most GC.OPEN unfinished rounds are kept. */
