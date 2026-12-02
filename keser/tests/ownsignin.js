@@ -1,7 +1,7 @@
 /* Keser Girls 3.0, HER OWN SIGN-IN (M. Heinemann 2026-11-30: "Can the girls create their own sign-in codes? ... first name and their last name and
    what sign-in code ... so they could each choose their own"; she chose: in at once, a teacher OKs her; 4 numbers).
    Played by MADE-UP girls at Chromebook (1366x768) and phone size, against the real girls' records code (server/keser.js) on a stand-in database:
-   - New here: names, grade, her house, 4 numbers, the same 4 again: she is in her world at once, with her name and Sign out;
+   - New here: names, grade, her house (she may skip it; M. Heinemann 2026-12-02), 4 numbers, the same 4 again: she is in her world at once, with her name and Sign out;
    - two different 4-number entries are caught; Sign out; she signs in again with her name and code; a wrong code stays put;
    - a 6-number code from her teacher opens too; her work in the labs reaches her records and earns gems; the house points board shows the houses, hers, her gems;
    - nothing off the screen; no page errors. */
@@ -36,12 +36,14 @@ module.exports = async (browser) => {
       await snap('1-sign-in');
       /* new here */
       await pg.click('#toNew'); await pg.fill('#first', 'Rivka'); await pg.fill('#last', 'Made-up'); await pg.click('#grades button >> text=4');
-      await keys('2468'); await pg.waitForTimeout(700);
-      if (!/house/i.test(await pg.textContent('#msg'))) say('Make my sign-in does not ask her to tap her house');
+      /* her house is not a must (M. Heinemann 2026-12-02); a second tap un-picks it */
+      await pg.click('#houses [data-h="torah"]'); await pg.click('#houses [data-h="torah"]');
+      if (await pg.$('#houses [aria-pressed="true"]')) say('a second tap on her house does not un-pick it');
       await pg.click('#houses [data-h="malchus"]');
       { const f = await fits(); f.bad.forEach(say); if (f.wide) say('Make my sign-in is wider than the screen'); }
       await snap('2-new-here');
       await keys('2468'); await pg.waitForTimeout(200);
+      if (/house/i.test(await pg.textContent('#msg'))) say('Make my sign-in still asks for her house');
       if (!/again/i.test(await pg.textContent('#ask'))) say('after 4 numbers it does not ask for the same 4 again');
       await keys('1111'); await pg.waitForTimeout(700);
       if (!/not the same/i.test(await pg.textContent('#msg'))) say('two different entries are not caught');
@@ -79,6 +81,21 @@ module.exports = async (browser) => {
       if (!/did not open/i.test(await pg.textContent('#msg')) || !/signin/.test(pg.url())) say('a wrong code does not say so and stay put');
       await keys('2468');
       if (!(await pg.waitForURL(/world\.html/, { timeout: 10000 }).then(() => true, () => false))) say('she cannot sign in again with her name and code');
+      /* a new girl who skips her house gets in; her board asks her teacher to set it (M. Heinemann 2026-12-02) */
+      await pg.click('#signout'); await pg.waitForURL(/signin\.html/, { timeout: 8000 }).catch(() => {}); await pg.waitForFunction(() => window.KSIGN);
+      await pg.click('#toNew'); await pg.fill('#first', 'Chana'); await pg.fill('#last', 'Made-up'); await pg.click('#grades button >> text=3');
+      await snap('5-new-here-no-house');
+      await keys('1357'); await pg.waitForTimeout(200); await keys('1357');
+      if (!(await pg.waitForURL(/world\.html/, { timeout: 10000 }).then(() => true, () => false))) say('a new girl who skips her house cannot get in (' + (await pg.textContent('#msg').catch(() => '')) + ')');
+      else {
+        const nh = [...db.docs.entries()].filter(([k]) => k.indexOf('girls/') === 0).map(([, v]) => v).find(g => g.first === 'Chana');
+        if (!nh || nh.house !== '' || nh.pending !== true) say('the girl who skipped her house was not made as a new girl with no house (' + JSON.stringify(nh) + ')');
+        await pg.waitForTimeout(800); await pg.click('#housebtn'); await pg.waitForFunction(() => document.querySelectorAll('#bHouses .house').length === 3, null, { timeout: 8000 }).catch(() => {});
+        await pg.waitForTimeout(300);
+        if (!/Ask your teacher to set your house/.test(await pg.textContent('#bMe'))) say('her board does not tell a girl with no house to ask her teacher');
+        if (await pg.$('#bHouses .house.mine')) say('the board marks a house as hers when she has none');
+        await pg.waitForTimeout(600); await snap('6-board-no-house'); await pg.click('#bClose', { force: true });
+      }
       /* a code from her teacher */
       const lead = await K.route({ api: 1, keser: 'firstLead', args: ['Mrs. Made-up'], key: KEY }, 'x', () => db, KEY);
       const st = await K.route({ api: 1, keser: 'staffSignIn', args: [lead.result.code] }, 'x', () => db, KEY);
@@ -91,6 +108,6 @@ module.exports = async (browser) => {
       await ctx.close();
     }
   } finally { srv.close(); }
-  if (!fails.length) oks.push('Keser Girls 3.0 her own sign-in: New here (name, grade, 4 numbers twice) puts her straight in with her name and Sign out; different entries are caught; she signs in again with name and code; a wrong code stays put; a teacher\'s 6-number code opens; her lab work reaches her records; at Chromebook and phone size');
+  if (!fails.length) oks.push('Keser Girls 3.0 her own sign-in: New here (name, grade, her house or none, 4 numbers twice) puts her straight in with her name and Sign out; different entries are caught; she signs in again with name and code; a wrong code stays put; a teacher\'s 6-number code opens; her lab work reaches her records; at Chromebook and phone size');
   return { fails, oks };
 };
