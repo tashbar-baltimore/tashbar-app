@@ -236,21 +236,21 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { t: 'Akiva reads Yoni\'s draft like a *new reader*. He was not there. Where would he stop?',
         m: { type: 'table', head: ['Yoni wrote', 'A new reader asks'],
           rows: [['... and he cried.', 'Who cried?'], ['... give a siman.', 'What is a siman?'],
-            ['Then owners take them.', 'How do they know?'], ['Avishai is in sixth grade.', 'How does it connect?']] } },
-      { t: 'Then fix each stop. An *unclear he or it* gets the name.',
+            ['Then owners take their things.', 'How do they know?'], ['Avishai is in sixth grade.', 'How does it connect?']] } },
+      { t: 'Fix each stop. A *jump* does not link to the lines around it.',
         m: { type: 'table', head: ['The stop', 'Yoni\'s fix'],
-          rows: [['Unclear he or it', '... and Mr. Blum cried.'], ['Undefined word', 'a siman, a sign the item is his'], ['Missing step', 'Yoni posts a list in the hall.'], ['A jump', 'Avishai, a sixth grader, found the most.']], hi: [[0, 1], [1, 1], [2, 1], [3, 1]] } },
+          rows: [['Unclear he or it', '... and Mr. Blum cried.'], ['Undefined word', 'a siman, a sign the item is his'], ['Missing step', 'Yoni posts a list in the hall.'], ['A jump', 'Most were found by Avishai, a sixth grader.']], hi: [[0, 1], [1, 1], [2, 1], [3, 1]] } },
       { t: 'Sort six lines with me. Which question would a *new reader* ask?',
-        act: { type: 'sort', q: 'Lines from Benny\'s Beacon drafts.', bins: ['Unclear he or it', 'Undefined word', 'Missing step'],
+        act: { type: 'sort', q: 'Lines from Benny\'s drafts.', bins: ['Unclear he or it', 'Undefined word', 'Missing step'],
           cards: [['Dov played Tzvika, and he won.', 0], ['The cup hit the tray, and it cracked.', 0], ['Our printer needs a new fuser.', 1],
             ['Zaidy fixed the clock\'s escapement.', 1], ['Abba mixed the dough. Then we ate the challah.', 2], ['We lost the key. Then we were inside.', 2]],
           say: 'Sort each line by the question a reader asks.',
-          how: ['Who is he? What is it? An *unclear he or it*. What does it mean? An *undefined word*.', 'What happened in between? A *missing step*.'] } },
+          how: ['Who is he? What is it? An *unclear he or it*. What does it mean? An undefined word.', 'What happened in between? A missing step.'] } },
       { t: '*Teach it back*: help your chavrusa fix his line.',
         act: { type: 'write', q: 'Your chavrusa wrote: "Moshe told Ari that he was late." Teach him the fix.', what: 'sentence', sentence: false,
-          keys: [{ w: ['unclear', 'who is he', 'who was late', 'which one', 'which boy', 'two people', 'two boys', 'could mean', 'could be', 'not clear', 'confusing', 'confuses', 'does not know who', 'cannot tell'], neg: false, tip: 'First: say what a new reader cannot tell.' },
-            { w: ['the name', 'a name', 'his name', 'name instead', 'use moshe', 'use ari', 'write moshe', 'write ari', 'say moshe', 'say ari', 'put moshe', 'put ari', 'that ari was', 'that moshe was', 'ari was late', 'moshe was late'], neg: false, tip: 'Then: say how to fix it.' }],
-          traps: [{ w: ['is fine', 'is clear', 'nothing wrong', 'add a comma', 'spelling', 'keep he', 'keep it'], tip: 'A new reader cannot tell who was late. What fixes that?' }],
+          keys: [{ w: ['unclear', 'who is he', 'who he is', 'who was late', 'which one', 'which boy', 'either boy', 'two people', 'two boys', 'moshe or ari', 'could mean', 'could be', 'not clear', 'confusing', 'confuses', 'does not know who', 'do not know who', 'nobody knows', 'cannot tell'], neg: false, tip: 'First: say what a new reader cannot tell.' },
+            { w: ['the name', 'his name', 'right name', 'boy\'s name', 'ari\'s name', 'instead of he', 'he to ari', 'he to moshe', 'with ari', 'with ari\'s', 'with moshe', 'for ari', 'for moshe', 'to ari', 'to moshe', 'use ari', 'write ari', 'say ari', 'put ari', 'that ari was', 'ari was late', 'you are late', 'you were late', 'i was late'], neg: false, tip: 'Then: say how to fix it.' }],
+          traps: [{ w: ['is fine', 'is clear', 'nothing wrong', 'add a comma', 'spelling', 'keep he', 'keep it', 'ari that he', 'told ari he', 'use he', 'like he', 'instead of a name', 'he instead', 'at the start', 'louder', 'he and she'], tip: 'A new reader cannot tell who was late. What fixes that?' }],
           caps: false, min: 5, max: 35, model: 'It is unclear: who was late? Use the name: Moshe told Ari that Ari was late.',
           say: 'Write the fix for your chavrusa.',
           how: ['First: who could he be?', 'Then: how does the reader know? Like this: "Avi met Dov, and Dov smiled."'] } }
@@ -258,18 +258,18 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     play: [
       { review: true, type: 'timeline',
         m: { type: 'photo', id: 'r1-bakery-matzah-boys', file: 'r1-bakery-matzah-boys.webp', w: 1100, h: 619, alt: 'Three boys in aprons roll round matzos at a floured table while an older man watches', cap: 'Baking matzah' },
-        q: 'Avi\'s report: how we bake matzah. His paragraphs are out of order.',
+        q: 'Avi\'s report: how we bake matzah. His steps are out of order.',
         start: 'The opener asks how', end: 'The ending wraps it up',
         cards: ['First', 'Next', 'Last'],
         events: [['Mix the flour and water.', 0, 'What must happen before anything else?'], ['Roll the dough thin.', 1, 'You roll it after it is mixed.'], ['Bake it in the hot oven.', 2, 'It goes in the oven when it is ready.']],
-        say: 'Put each paragraph in the order things happen.',
+        say: 'Put each step in the order things happen.',
         how: ['Revise the whole piece: what happens first?', 'Like this: for tea, boil the water before you pour.'] },
       { type: 'organizer', shape: 'chain', join: 'then',
         m: { type: 'photo', id: 'w48-g6u1-opener', file: 'w48-g6u1-opener.webp', w: 1100, h: 620, alt: 'Five boys around a newsroom table covered in papers and photos, talking over which story to run', cap: 'The Beacon newsroom' },
-        q: 'Eli wrote: "Benny writes a story. Then Mr. Gross prints it." A reader asks: who checks it?',
+        q: 'Eli wrote: "Benny writes a story. Then Mr. Gross prints it." A new reader is lost. Put back the missing step.',
         cards: ['Benny writes a story.', 'Akiva checks every line.', 'Mr. Gross prints the pages.', 'Boys hand out the Beacon.'],
-        slots: ['First', 'Next', 'Then', 'Last'], show: [0], extra: ['Then he smiled.'],
-        tell: { 'Then he smiled.': 'Who is he? A new reader cannot tell.' },
+        slots: ['First', 'Next', 'Then', 'Last'], show: [0], extra: ['Then he smiled.', 'Benny reads the Beacon at home.'],
+        tell: { 'Then he smiled.': 'Who is he? A new reader cannot tell.', 'Benny reads the Beacon at home.': 'That is not a step in making the Beacon.' },
         say: 'Build the chain with the missing step put back.',
         how: ['The first box is done. What must happen before printing?', 'Each step leads to the next. Leave out a line he cannot follow.'] },
       { type: 'edit',
@@ -278,8 +278,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         fix: [{ at: 'he', to: 'Tzvika', o: ['Dov', 'it'], why: 'Who scored? Use the name.' },
           { at: 'give-and-go.', to: 'give-and-go: pass, cut, catch it back.', o: ['give-and-go again.', 'give-and-go, our best play.'], why: 'A new reader needs the meaning.' },
           { at: 'Then', to: 'Tzvika hit two threes. Then', o: ['Then, luckily,', 'Then suddenly'], why: 'How did we catch up? Add the step.' }],
-        say: 'Find the three spots that stop a new reader. Fix each one.',
-        how: ['Read it as a boy who was not at the game.', 'Ask at each line: who? what does it mean? how did that happen?'] }
+        say: 'Fix three spots. For a gap, tap the word after it.',
+        how: ['Ask at each line: who? what does it mean? how did that happen?', 'For a missing step, tap the first word after the gap.'] }
     ],
     done: 'Read like a *new reader*. Stop, name the problem, and fix it.'
   });
@@ -296,27 +296,27 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     why: 'One kind of mistake per pass means far fewer mistakes slip through.',
     hook: { kind: 'whatswrong', pic: '🔍',
       m: { type: 'photo', id: 'w48-g8u1-opener', file: 'w48-g8u1-opener.webp', w: 1100, h: 620, alt: 'Two boys check a page proof with red pens beside stacks of the finished school newspaper', cap: 'Editing the Beacon' },
-      t: 'Benny read his report once, fast, to fix everything. Three mistakes slipped through.',
+      t: 'Benny looked for every kind of mistake in one read. Three slipped through.',
       q: 'What went wrong with his editing?',
       o: ['One read hunted too many things', 'He used a red pen', 'Nothing went wrong'],
       pay: 'Edit in passes, big to small: the *sentences pass* first, the *marks pass* last.' },
     learn: [
-      { t: 'Akiva edits in three passes. Big to small: *sentences pass*, *words pass*, *marks pass*.',
-        m: { type: 'table', head: ['Pass', 'It hunts, with this tool'],
+      { t: 'Three passes: *sentences pass*, words pass, *marks pass*. Fixing a sentence changes its words and marks. So go big first.',
+        m: { type: 'table', head: ['Pass', 'What it finds / Tool'],
           rows: [['1. Sentences', 'Fragments, run-ons: read it aloud.'], ['2. Words', 'Wrong words: read it backward.'], ['3. Marks', 'Capitals, end marks: a finger on each mark.']] } },
       { t: 'Benny\'s draft through the *sentences pass*, then words, then marks.',
         m: { type: 'table', head: ['Pass', 'Akiva\'s fix'],
-          rows: [['Sentences', '"Because it rained." joins the line before.'], ['Words', '"Their was $200" becomes "There was $200".'], ['Marks', '"mr. Blum" becomes "Mr. Blum".']], hi: [[0, 1], [1, 1], [2, 1]] } },
+          rows: [['Sentences', '"It rained we stayed in." becomes "It rained, so we stayed in."'], ['Words', '"Their was $200" becomes "There was $200".'], ['Marks', '"mr. Blum" becomes "Mr. Blum".']], hi: [[0, 1], [1, 1], [2, 1]] } },
       { who: { q: 'Shimon fixed every comma first. Then he split two run-ons. Who is right?',
         o: [['Yossi', '*Out of order*: the sentences pass comes first.'], ['Ari', 'Fine: commas are quick to fix.']], a: 0,
         why: 'New sentences need new marks. The *marks pass* is last.' } },
-      { t: '*Teach it back*: help your chavrusa pick the right tool.',
+      { t: '*Teach it back*: reading forward is the *wrong tool*. It misses spelling. Help your chavrusa.',
         act: { type: 'write', q: 'Your chavrusa reads his report forward, fast, to find spelling. Teach him the fix.', what: 'sentence', sentence: false,
-          keys: [{ w: ['backward', 'backwards', 'last word first', 'from the end', 'one word at a time', 'word by word', 'each word alone', 'each word by itself'], neg: false, tip: 'Say which tool the words pass needs.' }],
-          traps: [{ w: ['forward', 'faster', 'read it fast', 'skim', 'read it again', 'spell check', 'more carefully', 'read it aloud', 'out loud'], tip: 'That tool misses spelling. How does a pro read for words?' }],
+          keys: [{ w: ['backward', 'backwards', 'from the end', 'last word', 'bottom up', 'reverse', 'back to front', 'end to'], neg: false, tip: 'Say which way the words pass reads.' }],
+          traps: [{ w: ['forward', 'faster', 'fast', 'read it fast', 'skim', 'read it again', 'spell check', 'more carefully', 'aloud', 'out loud', 'from the start', 'from the beginning', 'first word', 'slowly', 'run-on', 'finger'], tip: 'That tool misses spelling. How does a pro read for words?' }],
           caps: false, min: 5, max: 35, model: 'That is the wrong tool. Read it backward, last word first, so each word stands alone.',
           say: 'Write the fix for your chavrusa.',
-          how: ['Look back at the pro tools.', 'Which tool makes each word stand alone? Like this: "Read the list from the bottom up."'] } }
+          how: ['Look back at the pro tools.', 'Which way makes each word stand alone? Like this: "Read the list from the bottom up."'] } }
     ],
     play: [
       { review: true, type: 'dictation',
@@ -334,15 +334,15 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         how: ['Name each pass: sentences, words or marks.', 'Big to small. A new fact is not editing.'] },
       { type: 'edit',
         story: 'Yoni\'s Beacon report on the chesed fair. Edit it in three passes: sentences, words, marks.',
-        t: 'Our chesed fair raised $500. The boys sold rugelach, we sold out. By noon, their were no boxes left. mr. Gross thanked us. Who will run it next year.',
-        fix: [{ at: 'rugelach,', to: 'rugelach, and', o: ['rugelach!', 'rugelach, then'], why: 'Sentences pass: join two whole thoughts with and.' },
-          { at: 'their', to: 'there', o: ['they\'re', 'thier'], why: 'Words pass: there were, not their were.' },
-          { at: 'mr.', to: 'Mr.', o: ['MR.', 'mister.'], why: 'Marks pass: a title starts with a capital.' },
-          { at: 'year.', to: 'year?', o: ['year!', 'year,'], why: 'Marks pass: it asks, so it needs a question mark.' }],
+        t: 'Our chesed fair raised $500. We sold rugelach, we sold out by noon. Then their were no boxes left. mr. Gross thanked us. Who will run it next year.',
+        fix: [{ at: 'rugelach,', to: 'rugelach, and', o: ['rugelach!', 'rugelach, then'], why: 'Sentences pass: join two whole thoughts with and.', hint: 'Sentences pass: two whole thoughts need a joining word.' },
+          { at: 'their', to: 'there', o: ['they\'re', 'thier'], why: 'Words pass: there were, not their were.', hint: 'Words pass: which word tells that something is?' },
+          { at: 'mr.', to: 'Mr.', o: ['MR.', 'mister.'], why: 'Marks pass: a title starts with a capital.', hint: 'Marks pass: a title before a name starts big.' },
+          { at: 'year.', to: 'year?', o: ['year!', 'year,'], why: 'Marks pass: it asks, so it needs a question mark.', hint: 'Marks pass: does this line tell or ask?' }],
         say: 'Edit in three passes. Fix all four mistakes.',
-        how: ['Pass 1: read it aloud. Pass 2: read it backward.', 'Pass 3: put a finger on each mark.'] }
+        how: ['Fix in this order: sentences, words, marks.', 'Read aloud, then backward, then point at each mark.'] }
     ],
-    done: 'Edit big to small: *sentences pass*, *words pass*, *marks pass*.'
+    done: 'Edit big to small: *sentences pass*, words pass, *marks pass*.'
   });
 
   HOW('WRIT.ESSAY.L08.04', {
@@ -372,7 +372,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   HOW('WRIT.ESSAY.L08.07', {
     'Gavriel’s trip report: “Mr. Gross showed Yoni the map, and he pointed to the trail.” What will confuse a reader: unclear he or it, jump, or undefined word?':
-      'Read the line as a boy who was not on the trip. Where would he stop?\nDraw an arrow from each he or it. How many people could it point to?\nLike this: "We ate kugel. Then the bus was late." He asks how the two connect: a jump.',
+      'Read the line as a boy who was not on the trip. Where would he stop?\nAsk each question: Who? What does that word mean? How does it connect?\nLike this: "We ate kugel. Then the bus was late." He asks how the two connect: a jump.',
     'Gavriel’s trip report: “The trail has three switchbacks.” A fifth grader asks, “What is a switchback?” What will confuse a reader: undefined word, missing step, or unclear he or it?':
       'Read the reader\'s question. What does he want to know?\nIs it "Who?", "What does that word mean?" or "What happened in between?"\nLike this: "We packed. Then we were home." He asks what happened in between: a missing step.',
     'Gavriel adds his missing step. Build his fixed paragraph in order.':
@@ -384,7 +384,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     'Gavriel reads his trip report backward first and fixes the spelling. Then he reads it aloud and splits two run-ons. Which mistake is it: out of order, wrong tool, or no mistake?':
       'List his passes in the order he did them.\nCompare with the pro order: sentences, words, marks. Then check each pass\'s tool.\nLike this: Dov read aloud for run-ons, then backward for spelling, then pointed at each mark. Right order, right tools.',
     'Eli’s debate report has three mistakes. Put his fixes in the order a pro makes them.':
-      'Name the pass for each fix: sentences, words or marks.\nPut them big to small. Leave out a change that adds a new idea: that is revising.\nLike this: split "We ran we won." first, fix "past" next, add the capital last.'
+      'Name the pass for each fix: sentences, words or marks.\nPut them big to small. Leave out a change that adds a new idea: that is revising.\nLike this: join the fragment "When we left." first, fix "recieve" next, change the period after "Who came" to a question mark last.'
   });
   /* .04 Show me, check 2 (shared file src/CoreDataW489.html): "The crowd cheered, which led to Benny scoring" could be defended (a cheering crowd can
      spur a player). The check list is the same object in BANK_ALL, and this file loads after it: the question now uses a link that is plainly
