@@ -13,7 +13,10 @@ function muCtx(){ if(!MU.ctx){ const AC=window.AudioContext||window.webkitAudioC
 function muLoadSfx(){ const c=muCtx(); if(!c) return; Object.keys(MU_SFX).forEach(k=>{ if(MU.sfx[k]) return; fetch(MU_SFX[k]).then(r=>r.arrayBuffer()).then(a=>c.decodeAudioData(a)).then(b=>{ MU.sfx[k]=b; }).catch(()=>{}); }); }
 function muFx(k,vol,rate){ try{ if(!SND.on) return false; const c=muCtx(), b=MU.sfx[k]; if(!c||!b) return false; const s=c.createBufferSource(), g=c.createGain(); s.buffer=b; if(rate) s.playbackRate.value=rate; g.gain.value=(vol==null?.8:vol)*muSfxVol(); s.connect(g); g.connect(c.destination); s.start(); return true; }catch(e){ return false; } }
 function muSfxVol(){ const m=muPrefs(); return .35+.65*(m.vol==null?.6:m.vol); }
-function muPrefs(){ const st=A.st; if(!st) return {mood:'off',vol:.6}; st.music=st.music||{mood:'off',vol:.6}; if(st.music.mood==='niggun') st.music.mood='off'; if(st.music.mood==='club') st.music.mood='mix'; return st.music; }
+function muPrefs(){ const st=A.st; if(!st) return {mood:'off',vol:.6}; st.music=st.music||{mood:'off',vol:.6}; if(st.music.mood==='niggun') st.music.mood='off'; if(st.music.mood==='club') st.music.mood='mix'; st.music.mood=muFour(st.music.mood); return st.music; }
+/* FOUR MOODS (HoS 2026-12-02: "insane simplicity"): Calm (focus), Happy (mix), Energy (power: the high-energy beats and the lively orchestra), Quiet (off).
+   A boy who saved one of the old 14 styles keeps the nearest of the four. */
+function muFour(m){ return m==='off'||m==='focus'||m==='mix'||m==='power'?m:['edm','trance','techno','dnb','energy'].indexOf(m)>=0?'power':m?'mix':'off'; }
 /* real sound effects in place of the synth beeps (synth stays as a fallback until the files decode).
    HoS 2026-12-01 ("use the library sounds for right and wrong ... everything means everything"): the shared sound library (TLK.sfx, src/UiKit.html) plays first;
    these five recordings play only when the library has not loaded yet. */
@@ -44,6 +47,7 @@ const MU_MOODS=[
  ['focus','🎹','Focus','Calm and steady']
 ];
 const MU_HAPPY=['happy','parade','swing','sunny','hero','arcade','game','energy'];
+const MU_CHEER=['happy','parade','swing','sunny','hero','arcade','game'];   /* Happy (four moods, 2026-12-02): the cheerful songs only; the beats and the lively orchestra are Energy */
 /* ---------- High-energy music (Head of School 2026-11-17: "much more rocking ... techno, trance, EDM ... very high energy"; v384: never call it "club", put it all in Happy Mix).
    Every high-energy track is ORIGINAL, made live in the browser by Web Audio from a fixed recipe (style + seed): no files to download, nothing copyrighted.
    A track runs about 2.5 to 3 minutes: intro, build-up (riser + snare roll), drop, break, build-up, drop, outro.
@@ -144,9 +148,9 @@ function muClubPlayer(t){ const P=muClubPlan(t), A2={_v:0,onended:null}; let c=n
   timer=setInterval(tick,200); tick(); return c.state==='running'?Promise.resolve():c.resume(); };
  A2.pause=function(){ A2._held=i; done=true; off(); };
  A2.duration=P.steps*P.spb/4; return A2; }
-MU_MOODS.splice(1,0,...MU_CLUB_MOODS); MU_HAPPY.push(...MU_CLUB_GENRES); MU_MOODS[0][3]='Everything, shuffled: happy, EDM, trance, techno';
+MU_MOODS.splice(1,0,...MU_CLUB_MOODS); MU_HAPPY.push(...MU_CLUB_GENRES); MU_MOODS[0][3]='Everything, shuffled: happy, EDM, trance, techno'; MU_MOODS.push(['power','⚡','Energy','Big beats, fast and strong']);
 function muIcon(mood){ const r=MU_MOODS.find(x=>x[0]===mood); return r?r[1]:'🎵'; }
-function muTracks(mood){ const all=((MU.info&&MU.info.tracks)||[]).concat(MU_CLUB); return mood==='mix'?all.filter(t=>MU_HAPPY.indexOf(t.mood)>=0):mood==='club'?all.filter(t=>MU_CLUB_GENRES.indexOf(t.mood)>=0):all.filter(t=>t.mood===mood); }
+function muTracks(mood){ const all=((MU.info&&MU.info.tracks)||[]).concat(MU_CLUB); return mood==='mix'?all.filter(t=>MU_CHEER.indexOf(t.mood)>=0):mood==='power'?all.filter(t=>MU_CLUB_GENRES.indexOf(t.mood)>=0||t.mood==='energy'):mood==='club'?all.filter(t=>MU_CLUB_GENRES.indexOf(t.mood)>=0):all.filter(t=>t.mood===mood); }
 function muNextTrack(mood){ const list=muTracks(mood); if(!list.length) return null; MU.q=MU.q||{};
  let q=(MU.q[mood]||[]).filter(id=>list.some(t=>t.id===id));
  if(!q.length){ q=list.map(t=>t.id); for(let i=q.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [q[i],q[j]]=[q[j],q[i]]; } if(q.length>1&&MU.track&&q[0]===MU.track.id) q.push(q.shift()); }

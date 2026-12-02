@@ -18,11 +18,18 @@ while True:
     for f in page.get('files', []): files[f['path']] = f['hash']
     tok = page.get('nextPageToken', '')
     if not tok: break
+# _drop.json in web/dist (written by web/build.js, e.g. when the Code Aleph reader is closed): path prefixes to REMOVE from the live site
+drop = []
+try: drop = json.load(open(os.path.join(ROOT, '_drop.json')))
+except Exception: drop = []
+for pre in drop:
+    for k in [k for k in files if k.startswith(pre)]: del files[k]
 kept = len(files); blobs = {}; changed = 0
 for d, _, fs in os.walk(ROOT):
     for f in fs:
         p = os.path.join(d, f); gz = gzip.compress(open(p, 'rb').read(), 9, mtime=0); h = hashlib.sha256(gz).hexdigest()
         path = '/' + os.path.relpath(p, ROOT).replace(os.sep, '/')
+        if path == '/_drop.json': continue
         if files.get(path) != h: changed += 1
         files[path] = h; blobs[h] = gz
 cfg = live.get('config', {})

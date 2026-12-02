@@ -26,7 +26,7 @@ try{ if(typeof TL_DO!=='undefined'&&TL_DO) Object.keys(TQ_DO).forEach(k=>{ const
 const ORDER=Object.keys(TQ);
 try{ const O=window.TL_LK_ORDER; if(O) O.TRY=ORDER.slice(); }catch(e){}
 window.TL_TRY={skills:ORDER.length,mitzvos:ORDER.filter(id=>CARD[id].n>0).length,cards:CARD,order:ORDER};
-if(typeof render!=='function'||typeof vHub!=='function'||typeof A==='undefined') return;
+if(typeof render!=='function'||typeof A==='undefined') return;
 const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const done=id=>{ try{ const s=A.st&&A.st.skills&&A.st.skills[id]; return !!(s&&s.m); }catch(e){ return false; } };
 const met=()=>ORDER.filter(id=>CARD[id].n>0&&done(id)).length;
@@ -83,9 +83,6 @@ body.oh-sky .tq-ov,body.oh-sky .tq-pv{right:var(--skyw,96px)}
 @media (max-width:700px){.tq-pv{padding-bottom:78px}.tq-in{padding-bottom:130px}.tq-top{grid-template-columns:1fr}.tq-room{grid-template-columns:repeat(3,1fr)}.tq-g{grid-template-columns:1fr}.tq-pv .pas{font-size:22px}}
 @media (prefers-reduced-motion:reduce){.tq-c.nx{animation:none}}
 `; document.head.appendChild(s); }
-function tile(){ const n=met(); return '<button type="button" class="hptile tq-tile" data-tq="open"><span class="hpnewtag">NEW</span><span class="tg">Limudei Kodesh</span><span class="ti" aria-hidden="true">✋</span><b>Taryag Quest</b><small>All 613 mitzvos, World by World · '+n+' of 613</small><span class="pr" title="'+n+' of 613"><i style="width:'+Math.max(2,Math.round(100*n/613))+'%"></i></span></button>'; }
-const _vh=vHub;
-vHub=function(){ const h=_vh.apply(this,arguments); try{ if(!A.st) return h; css(); const k='<div class="hptiles">', i=h.indexOf(k); if(i<0) return h; return h.slice(0,i+k.length)+tile()+h.slice(i+k.length); }catch(e){ console.error('Taryag tile',e); return h; } };
 let SEL=1;
 function station(id){ const c=CARD[id], s=TQ[id], cls=c.kind==='open'?'open':c.kind, nx=nextId()===id;
  return '<button type="button" class="tq-c '+cls+(done(id)?' ok':'')+(nx?' nx':'')+'" data-tq="pv" data-id="'+id+'"><span class="pe">'+E((s.peg.show||'').split(' ')[0])+'</span><span class="n">'+(c.kind==='open'?'Start here':(c.kind==='do'?'🟡 Do #':'🔵 Don\'t #')+c.n)+'</span><b>'+E(s.name.replace(/^[^:]*:\s*/,''))+'</b>'

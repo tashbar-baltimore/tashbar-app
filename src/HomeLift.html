@@ -10,7 +10,7 @@
       and it also grows with today's effort (the page's own --g). The column is a little wider on big screens so the cloud has room.
    Respects reduced motion. If anything fails, the page shows as before. No "double slash" in this file (HtmlService rule). */
 (function(){
-if(typeof render!=='function'||typeof A==='undefined'||typeof vHub!=='function') return;
+if(typeof render!=='function'||typeof A==='undefined') return;
 const HL=window.HL=window.HL||{};
 if(HL.on) return; HL.on=true;
 const RM=()=>{ try{ return matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } };
@@ -63,24 +63,7 @@ function css(){ if(document.getElementById('hlift-css')) return; const s=documen
 @media (prefers-reduced-motion:reduce){.hp2 .hlband .hlfl,.hp2 .hlband .hlico{animation:none}.hp2 .hlband .hlfl{display:none}.hp2 .hlmq .in{animation:none}#ohb .ohc{transition:none}.hlshine{animation:none}}
 @media (max-width:700px){.hp2 .hlband .hlt{max-width:none}.hp2 .hlband .hlfl{display:none}.hp2 .hlband{padding:18px 16px;gap:14px}.hp2 .hlband .hlico{width:48px;height:48px;font-size:22px}}
 `; document.head.appendChild(s); }
-/* ---------- 1 + 2: the home page ---------- */
-function pick(arr,n,seed){ const a=arr.slice(); let x=seed||1; for(let i=a.length-1;i>0;i--){ x=(x*9301+49297)%233280; const j=Math.floor(x/233280*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; } return a.slice(0,n); }
-function band(){ const now=Date.now()/1000, day=Math.floor(now/86400);
- const fl=pick(WORDS.filter(w=>w.length<=24),7,day).map((w,i)=>`<span class="${i%2?'w':'g'}" style="left:${[60,74,64,78,58,70,82][i]}%;animation-delay:-${((now+i*16/7)%16).toFixed(2)}s">${E(w)}</span>`).join('');
- const big=BIG[Math.floor(now/7)%BIG.length];
- const mq=pick(WORDS,14,day+7).map(w=>`<span>${E(w)}</span>`).join('');
- return `<div class="hlband" aria-label="Words of chizuk"><div class="hlfl" aria-hidden="true">${fl}</div><span class="hlico" aria-hidden="true">✨</span><div class="hlt"><small>A WORD FOR YOU</small><b class="hlbig" role="status">${E(big)}</b></div></div>
-<div class="hlmq" aria-hidden="true"><div class="in" style="animation-delay:-${(now%70).toFixed(2)}s">${mq}${mq}</div></div>`; }
-function lift(html){
- const t=document.createElement('div'); t.innerHTML=html; const hp=t.querySelector('.hp.hp2'); if(!hp) return html;
- const bar=hp.querySelector('header.hpbar'); if(bar&&!hp.querySelector('.hlband')) bar.insertAdjacentHTML('afterend',band());
- const bonus=hp.querySelector('.hpbonus'), wk=bonus&&bonus.querySelector('.p3week');
- const news=hp.querySelector('.hpnew'), nh=news&&news.previousElementSibling&&news.previousElementSibling.classList.contains('hph')?news.previousElementSibling:null;
- if(bonus&&wk&&news){ const box=document.createElement('div'); box.className='hlnewbox'; if(nh) box.appendChild(nh); box.appendChild(news); bonus.appendChild(box); bonus.classList.add('hl3'); }
- return t.innerHTML; }
-HL._vHub=HL._vHub||vHub;
-vHub=function(){ const h=HL._vHub.apply(this,arguments); try{ css(); return lift(h); }catch(e){ console.error('HomeLift',e); return h; } };
-setInterval(()=>{ try{ document.body.classList.toggle('hl-hub',A.view==='hub'); const b=document.querySelector('.hlbig'); if(!b||RM()||document.body.classList.contains('shk-on')) return;   /* the new look covers this old home: its line rests (Chromebook speed) */ const nb=BIG[Math.floor(Date.now()/7000)%BIG.length]; if(b.textContent!==nb){ b.style.opacity=0; setTimeout(()=>{ b.textContent=nb; b.style.opacity=1; },500); } }catch(e){} },1000);
+/* (2026-12-02, ONE DOOR: parts 1, 2, 4 and 8, the old home's chizuk band, the old welcome and the calm old home, are deleted; the shell is the home) */
 /* ---------- 3: Olam Haba glow ---------- */
 const KEY='hl-oh-'+new Date().toDateString();
 let hits=0; try{ hits=parseInt(localStorage.getItem(KEY)||'0',10)||0; }catch(e){}
@@ -100,66 +83,7 @@ try{ new MutationObserver(ms=>{ for(const m of ms) for(const n of m.addedNodes){
   else if(n.classList&&n.classList.contains('rise')&&Math.random()<.35) setTimeout(()=>watch(n,false),0); } })
  .observe(document.body,{childList:true,subtree:true}); }catch(e){}
 setInterval(()=>{ try{ if(!document.body.classList.contains('shk-on')) dress(); }catch(e){} },4000);   /* the new look hides #ohsky: no style check while it is hidden (Chromebook speed, 2026-11-30) */
-/* ---------- 4: a warm welcome (v209, Head of School 2026-11-15: "much more warm and welcoming, not as in your face") ----------
-   Replaces only the LOOK of welcome(): no box, a soft sunrise glow, his first name, one warm line, a calm row of three small facts,
-   and one gold "Let's begin" button (same data-act="closeov"). A glowing gold sunrise sits on top (Rabbi K is not used here, HoS 2026-11-15). Same facts as before:
-   streak, up next, the closest badge, bank. */
-const WARM1=['We are so glad you are here.','It is good to see you again.','Your seat was waiting for you.','Hashem gave you today as a gift.'];
-const WARM2=['Today is full of good things waiting for you.','Every step today makes you a little greater.','Let’s make today count, one step at a time.','Great things grow from small steps. Let’s take one.'];
-function wcss(){ if(document.getElementById('hlw-css')) return; const s=document.createElement('style'); s.id='hlw-css'; s.textContent=`
-.overlay:has(.hlw){background:radial-gradient(1100px 620px at 50% 108%,rgba(253,186,116,.6),rgba(253,186,116,0) 60%),radial-gradient(900px 500px at 50% -10%,rgba(125,211,252,.6),rgba(125,211,252,0) 60%),linear-gradient(180deg,#E0F2FE,#FFF7E6)!important;backdrop-filter:blur(6px)}
-.ocard:has(.hlw){background:transparent!important;box-shadow:none!important;border:0!important;max-width:760px!important;overflow:visible!important;padding:0!important;animation:hlwin .9s ease-out both}
-.ocard:has(.hlw)>*{margin-inline:0!important}
-@keyframes hlwin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.hlw{color:#14213D;text-align:center;padding:10px 18px 6px}
-.hlw .sun{width:150px;margin:0 auto 14px;filter:drop-shadow(0 0 22px rgba(246,205,76,.85))}.hlw .sun svg{display:block;width:100%;height:auto;overflow:visible}.hlw .sun .rays{transform-origin:80px 80px;animation:hlwray 6s ease-in-out infinite}@keyframes hlwray{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
-.hlw .hi{font:900 14px var(--body,'Barlow'),sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#B45309;margin:0}
-.hlw h2.hlwn{font:700 clamp(40px,6vw,68px)/1.05 var(--display,'Barlow'),sans-serif;color:#14213D!important;margin:10px 0 14px!important;letter-spacing:-.01em;text-shadow:0 2px 0 #fff}
-.hlw h2.hlwn span{text-shadow:none;background:linear-gradient(90deg,#F59E0B,#EA580C,#F59E0B);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hlw .warm{font:600 clamp(18px,2vw,23px)/1.45 var(--body,'Barlow'),sans-serif;color:#334155;max-width:600px;margin:0 auto 26px}
-.hlw .warm b{color:#B45309;font-weight:800}
-.hlw .facts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 auto 28px;max-width:700px}
-.hlw .facts span{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:#fff;border:2px solid #FCD34D;font:700 15px var(--body,'Barlow'),sans-serif;color:#14213D;box-shadow:0 4px 12px rgba(217,119,6,.12);max-width:100%}
-.hlw .facts span i{font-style:normal;color:#B45309;font-weight:900;white-space:nowrap}
-.hlw .facts span em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hlw .btn.go,.hlw .go{min-height:58px!important;padding:0 44px!important;border:0!important;border-radius:999px!important;background:linear-gradient(180deg,#FDE68A,#F6CD4C 55%,#E0A72B)!important;color:#2A1A00!important;font:900 21px var(--display,'Barlow'),sans-serif!important;cursor:pointer;box-shadow:0 0 0 6px rgba(246,205,76,.18),0 12px 30px rgba(224,167,43,.45)!important;transition:transform .15s;width:auto!important}
-.hlw .go:hover{transform:translateY(-2px)}.hlw .go:focus-visible{outline:3px solid #14213D;outline-offset:4px}
-.hlw .sp{position:fixed;width:6px;height:6px;border-radius:50%;background:#FFE7A0;box-shadow:0 0 10px 2px rgba(246,205,76,.8);opacity:0;animation:hlwsp 7s ease-in-out infinite;pointer-events:none}
-@keyframes hlwsp{0%{opacity:0;transform:translateY(20px)}30%{opacity:.9}100%{opacity:0;transform:translateY(-160px)}}
-@media (prefers-reduced-motion:reduce){.ocard:has(.hlw){animation:none}.hlw .sp{display:none}.hlw .sun .rays{animation:none}}
-`; document.head.appendChild(s); }
-HL._welcome=HL._welcome||(typeof welcome==='function'?welcome:null);
-if(HL._welcome){ welcome=function(){ try{
- wcss(); const st=A.st, n=(st.streak||{}).n||1, sug=typeof suggestion==='function'?suggestion(st):null, cb=typeof closestBadge==='function'?closestBadge(st):null;
- const first=String(st.name||'').trim().split(/\s+/)[0]||'friend', hr=new Date().getHours(), hi=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
- const d=Math.floor(Date.now()/864e5), w1=WARM1[d%WARM1.length], w2=WARM2[(d+n)%WARM2.length];
- const warm=n>=2?`${w1} <b>${n} school days in a row</b>: every day you come back, you grow.`:`${w1} ${w2}`;
- const up=sug?(sug.kind==='boss'?(WORLD[sug.c]&&WORLD[sug.c].boss?WORLD[sug.c].boss+' (boss test)':'Boss test'):skillName(sug.id)):'';
- const facts=[up?`<span><i>Up next</i><em>${E(up)}</em></span>`:'', cb?`<span><i>So close</i><em>${cb.b[0]==='saver'?'$'+cb.left:cb.left} more for ${E(cb.b[2])}</em></span>`:'', `<span><i>Bank</i><em>${fmt(st.balance)}</em></span>`].join('');
- const g=`<div class="sun" aria-hidden="true"><svg viewBox="0 0 160 90"><defs><radialGradient id="hlwsun" cx="50%" cy="100%" r="70%"><stop offset="0" stop-color="#FFFBE6"/><stop offset=".45" stop-color="#FDE68A"/><stop offset="1" stop-color="#F6CD4C"/></radialGradient></defs><g class="rays" stroke="#F6CD4C" stroke-width="3" stroke-linecap="round"><path d="M80 14V2M48 24 40 14M112 24 120 14M28 46 16 40M132 46 144 40M22 70 8 70M138 70 152 70"/></g><path d="M30 80a50 50 0 0 1 100 0z" fill="url(#hlwsun)"/><path d="M10 80h140" stroke="#FFE7A0" stroke-width="3" stroke-linecap="round" opacity=".8"/></svg></div>`;
- const sp=[8,18,30,44,58,71,84,93].map((x,i)=>`<i class="sp" style="left:${x}%;bottom:${10+(i*13)%30}%;animation-delay:${(i*0.9).toFixed(1)}s"></i>`).join('');
- overlay(`<div class="hlw">${sp}${g}<p class="hi">${hi}</p><h2 class="hlwn">Welcome back, <span>${E(first)}</span></h2><p class="warm">${warm}</p><div class="facts">${facts}</div><button class="btn go" data-act="closeov">Let’s begin</button></div>`);
- }catch(e){ console.error('HomeLift welcome',e); return HL._welcome.apply(this,arguments); } }; }
-/* ---------- 5: Ori is the guide in every pop-up (v234, HoS 2026-11-15: "You don't need the Rabbi K ... the whole thing can be upgraded") ----------
-   Guides.html (Phase 4) put drawn people, "Rabbi K" and "Rabbi S" (faces, beards), into pop-ups. Under the newer no-faces art rule the guide is now
-   ORI the lantern (SimchaLife.html, window.TL_ORI, an object, not a person) in a glowing gold circle. Guides.html is NOT edited: it calls
-   guideTag() by name, so this replaces only that drawing. Rabbi K (wave) -> Ori happy; Rabbi S (cheer) -> Ori cheer with sparkles.
-   If TL_ORI is missing, the old guide shows. The pop-up band gets the warm navy-and-gold look of the welcome screen.
-   v339 (cloud builder 1, HoS 2026-11-17 "I don't like the dark backgrounds ... make things brighter"): welcome screen, chizuk band, pop-up band and Olam Haba sheet now use a bright morning-sky and gold look. Only colors changed. */
-function gcss(){ if(document.getElementById('hlg-css')) return; const s=document.createElement('style'); s.id='hlg-css'; s.textContent=`
-html body .ocard .oband{background:radial-gradient(420px 180px at 50% 120%,rgba(253,224,71,.7),rgba(253,224,71,0) 70%),linear-gradient(160deg,#BAE6FD,#E0F2FE 50%,#FEF3C7)!important}
-.hlg{display:inline-flex;flex-direction:column;align-items:center;flex:none;width:118px;animation:hlgin .6s cubic-bezier(.3,1.5,.5,1) both}
-.hlg .ring{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#FFF8E1 0,#FDE68A 58%,rgba(246,205,76,.25) 72%,rgba(246,205,76,0) 74%);box-shadow:0 0 28px rgba(246,205,76,.65)}
-.hlg .ring svg{width:76px;height:82px;display:block}
-.hlg.cheer .ring{animation:hlgpulse 2.4s ease-in-out infinite}
-.hlg small{margin-top:-4px;font:800 13px var(--display,'Barlow'),sans-serif;color:#14213D;background:linear-gradient(180deg,#FDE68A,#F6CD4C);border-radius:999px;padding:2px 12px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
-.hlg.big{width:150px}.hlg.big .ring{width:136px;height:136px}.hlg.big .ring svg{width:98px;height:106px}
-@keyframes hlgin{from{transform:translateY(20px) scale(.85);opacity:0}to{transform:none;opacity:1}}
-@keyframes hlgpulse{0%,100%{box-shadow:0 0 22px rgba(246,205,76,.55)}50%{box-shadow:0 0 44px rgba(246,205,76,1)}}
-@media (prefers-reduced-motion:reduce){.hlg,.hlg.cheer .ring{animation:none}}
-`; document.head.appendChild(s); }
-try{ if(typeof guideTag==='function'&&!HL._guide){ HL._guide=guideTag;
- guideTag=function(who,mood,big){ try{ if(typeof window.TL_ORI==='function'){ gcss(); const m=mood==='cheer'||who==='S'?'cheer':'happy'; return `<span class="gd hlg ${m}${big?' big':''}"><span class="ring">${window.TL_ORI(m)}</span><small>Ori</small></span>`; } }catch(e){} return HL._guide.apply(this,arguments); }; } }catch(e){}
+/* (5: the guide in the old pop-ups is DELETED with Guides.html, 2026-12-02) */
 /* ---------- 6: "My Olam Haba" sheet (tap the cloud) in the new look (v236, developer2@; OlamHaba.html is takeover4's and is NOT edited) ----------
    The sheet keeps all of its words, Pearls, Avos lines and button. Only its look changes (night sky, glowing white-and-gold cloud), and two sentences
    are brought in line with what the boy now sees (v208 removed the gold pillar and the gate bars): the cloud itself grows with each golden light, and the
@@ -220,63 +144,6 @@ html body.ohmini .ohsay::after{top:18px!important}
 @media (prefers-reduced-motion:reduce){html body.ohmini #ohb .ohc{animation:none}}
 `; document.head.appendChild(s); }
 try{ const _rOM=render; render=function(){ const r=_rOM.apply(this,arguments); try{ const on=window.TL_OH_MINI!==false; if(on) ohMiniCss(); document.body.classList.toggle('ohmini',on); }catch(e){} return r; }; }catch(e){}
-/* ---------- 8: CALM HOME (v343, cloud builder 1; HoS 2026-11-17: "the whole home page ... is very busy. I need it to be very simple,
-   very clear ... not so busy, but very exciting"). Nothing is removed; the page is put in a clear order and the extras fold away:
-   1 greeting + wallet, 2 TODAY'S MISSION (now bright) with the big start button, 3 the Daily Mix when due, 4 ONE featured row
-   (Chavrusa Showdown, Torah Journey, Chumash, made compact), 5 davening, 6 the adventures (smaller tiles),
-   7 "More" folded shut: the store banner, quests, how far you've come, what's new, the word of chizuk, journey map, badges, bank.
-   The moving words strip is hidden. Every button keeps its own data-* action, so all of it works as before.
-   Off switch: window.TL_CALM_HOME = false. */
-let calmOpen=false;
-function calmCss(){ if(document.getElementById('calm-css')) return; const s=document.createElement('style'); s.id='calm-css'; s.textContent=`
-.hp2.calm>.hpbar{order:1}.hp2.calm>.hpmission{order:2}.hp2.calm>.calm-rv{order:3;grid-column:1/-1;margin:0}
-.hp2.calm>.calmfeat{order:4}.hp.hp2.calm>section.tp{order:5}
-.hp2.calm .ar-card{background:linear-gradient(120deg,#7C3AED,#C026D3 55%,#FF3FB4)!important;box-shadow:0 8px 22px rgba(124,58,237,.25)!important}.hp2.calm>.calm-adv{order:6}.hp2.calm>.hpgroups{order:7}.hp2.calm>.calmmore{order:8}.hp2.calm>.hpfoot{order:9}
-.hp2.calm>.hlmq{display:none!important}
-.hp2.calm>.calmfeat{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
-.hp2.calm .calmfeat>*{margin:0!important;min-width:0;box-sizing:border-box}
-.hp2.calm .calmfeat .tt-card .sub,.hp2.calm .calmfeat .tt-card .tt-g{display:none!important}
-.hp2.calm .calmfeat .tt-card .tt-top{display:flex;flex-direction:column;gap:8px}
-.hp2.calm .calmfeat .tt-card .tt-top button{width:100%}
-.hp2.calm .calmfeat .ar-card .t2{display:none}
-.hp2.calm .hptile .tg,.hp2.calm .hptile small{display:none!important}
-.hp2.calm .hptile{min-height:0!important;padding:14px 14px 12px!important;gap:6px!important}
-.hp2.calm .hptiles>.hptile{flex:1 1 150px!important}
-.hp2.calm>.calmmore{grid-column:1/-1;border-radius:22px;background:#fff;border:2px solid #E0E7FF;box-shadow:0 8px 22px rgba(30,41,59,.06)}
-.hp2.calm>.calmmore>summary{list-style:none;cursor:pointer;padding:16px 20px;font:800 18px var(--display,'Barlow'),sans-serif;color:#3730A3;display:flex;align-items:center;gap:10px}
-.hp2.calm>.calmmore>summary::-webkit-details-marker{display:none}
-.hp2.calm>.calmmore>summary::after{content:'▾';margin-left:auto;font-size:22px;transition:transform .2s}
-.hp2.calm>.calmmore[open]>summary::after{transform:rotate(180deg)}
-.hp2.calm>.calmmore>summary:focus-visible{outline:3px solid #38BDF8;outline-offset:2px;border-radius:20px}
-.hp2.calm .calmin{display:grid;gap:16px;padding:0 14px 16px}
-.hp2.calm .calmin>*{margin-left:0!important;margin-right:0!important}
-.hp2.calm .hpmission{color:#0F172A!important;background:linear-gradient(135deg,#E0F2FE 0%,#FEF9C3 55%,#FFE4E6 100%)!important;border:3px solid #FDE68A;box-shadow:0 18px 40px rgba(217,119,6,.15)!important}
-.hp2.calm .hpmission::after{display:none}
-.hp2.calm .hpmission h1{color:#0F172A!important}.hp2.calm .hpmission .mhead p{color:#334155;opacity:1}
-.hp2.calm .hpmission .mhead .mt small{color:#B45309}
-.hp2.calm .hpmission .mlevel{background:#fff;border:2px solid #FDE68A;color:#0F172A}.hp2.calm .hpmission .mlevel .xbar{background:#FEF3C7}
-.hp2.calm .hpmission .stone{background:#fff;border:2px solid #E2E8F0;color:#0F172A;box-shadow:0 6px 14px rgba(15,23,42,.06)}
-.hp2.calm .hpmission .stone small{color:#475569;opacity:1}
-.hp2.calm .hpmission .stone .num{background:#E0E7FF;color:#3730A3}
-.hp2.calm .hpmission .stone button{background:#4F46E5;color:#fff}
-.hp2.calm .hpmission .stone .dn{color:#15803D}
-.hp2.calm .hpmission .stone.done{background:#DCFCE7;border-color:#86EFAC}
-.hp2.calm .hpmission .stone.next{border-color:#F59E0B;box-shadow:0 0 0 4px rgba(245,158,11,.3),0 14px 28px rgba(217,119,6,.18)}
-.hp2.calm .hpmission .stone.next .num{background:#F59E0B;color:#fff}
-.hp2.calm .hpmission .hpgo .hpmeter small{color:#334155}.hp2.calm .hpmission .hpgo .track{background:#E2E8F0}
-@media (max-width:860px){.hp2.calm>.calmfeat{grid-template-columns:minmax(0,1fr)}}
-`; document.head.appendChild(s); }
-function calm(){ try{ if(window.TL_CALM_HOME===false||A.view!=='hub') return; const hp=document.querySelector('.hp2'); if(!hp) return; calmCss(); hp.classList.add('calm');
- const kid=s=>[...hp.children].find(e=>e.matches(s));
- const rv=hp.querySelector('.hpbonus .rvcard'); if(rv){ rv.classList.add('calm-rv'); hp.appendChild(rv); }
- let feat=kid('.calmfeat'); if(!feat){ feat=document.createElement('div'); feat.className='calmfeat'; hp.appendChild(feat); }
- ['.ar-card','.tt-card','.chm-card'].forEach(s=>{ const e=kid(s); if(e) feat.appendChild(e); }); if(!feat.children.length) feat.remove();
- const heads=[...hp.children].filter(e=>e.matches('.hph')); heads.forEach(h=>{ if(/adventure/i.test(h.textContent)) h.classList.add('calm-adv'); });
- let more=kid('details.calmmore'); if(!more){ more=document.createElement('details'); more.className='calmmore'; more.innerHTML='<summary>✨ More: quests, my progress, badges and what’s new</summary><div class="calmin"></div>'; more.open=calmOpen; more.addEventListener('toggle',()=>{ calmOpen=more.open; }); hp.appendChild(more); }
- const inn=more.querySelector('.calmin');
- [...hp.children].forEach(e=>{ if(e===more) return; if(e.matches('.stgoalbar,.hlband,.hpbonus,.hptabs,.panel.journey,.panel')||(e.matches('.hph')&&!e.classList.contains('calm-adv'))) inn.appendChild(e); });
- if(!inn.children.length) more.remove(); }catch(e){ console.error('calm home',e); } }
-try{ const _rCalm=render; render=function(){ const r=_rCalm.apply(this,arguments); try{ calm(); setTimeout(calm,0); setTimeout(calm,300); }catch(e){} return r; }; }catch(e){}
 /* ---------- 9: the Pathfinder gate in the bright look (v348, cloud builder 1; HoS 2026-11-17 "I don't like the dark backgrounds").
    PathfinderCard.html (PF builder) is NOT edited: colors only, by a stronger rule. The gate keeps its words, button and behavior. */
 function gateCss(){ if(document.getElementById('pfg-bright-css')) return; const s=document.createElement('style'); s.id='pfg-bright-css'; s.textContent=`

@@ -123,7 +123,7 @@ module.exports.page = async function (pg) {
       /* the house closes a page */
       const hs = q('talk', '.tlk-home'); hs && hs.click(); await sleep(80); flyOff(); await sleep(450); o.houseCloses = !document.getElementById('shk-talk');
       /* K-1: none of this */
-      /* THE CANTEEN CREW AT WORK (HoS approval 2026-12-01): only a crew boy sees it in My work; the orders open in canteen hours */
+      /* THE CANTEEN CREW AT WORK (HoS approval 2026-12-01): only a crew boy sees it on the home under his day; the orders open in canteen hours */
       { const card = () => { const h = K.crewCard ? K.crewCard() : ''; const d = document.createElement('div'); d.innerHTML = h; return d; };
         window.__shpCrew = 0; window.__shpOpen = 0; window.__shpCrewDone = 0; K.closeAll(); K.go('canteen'); flyOff(); await sleep(80); K.closeAll();
         o.crewNone = !card().querySelector('section') && !K.places().some(d => d.id === 'crew');
@@ -187,7 +187,7 @@ module.exports.page = async function (pg) {
   chk(o.trSend, 'Send calls crSend(token, staffId, text) and says who it went to');
   chk(o.trPrefill, 'another part of the app can open it with a note already written (SHP.talk)');
   chk(o.houseCloses, 'the house closes the page');
-  chk(o.crewNone && o.crewShut && o.crewOpen, 'Canteen Crew: a boy not on the crew sees nothing; a crew boy sees it in My work (never on the home), with the canteen hours when it is closed and a quiet Canteen orders in canteen hours', { none: o.crewNone, shut: o.crewShut, open: o.crewOpen });
+  chk(o.crewNone && o.crewShut && o.crewOpen, 'Canteen Crew: a boy not on the crew sees nothing; a crew boy sees it as a card under his day on the home (never as a door), with the canteen hours when it is closed and a quiet Canteen orders in canteen hours', { none: o.crewNone, shut: o.crewShut, open: o.crewOpen });
   chk(o.crewPage && o.crewReady && o.crewDone, 'Canteen orders: a full page (house, kit buttons) from cnCrewOrders; Ready then Handed over go to the server (cnCrewOrderSet)', { page: o.crewPage, ready: o.crewReady, done: o.crewDone });
   chk(o.k1, 'a Grade 1 boy gets none of these places');
   chk(o.left === 0, 'no page is left open');

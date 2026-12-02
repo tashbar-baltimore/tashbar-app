@@ -12,9 +12,9 @@
 if(window.SHK) return;
 /* Pictures in the art library (art/CATALOG.md): name -> number of side-by-side slices (each at most 1,100 px wide). A name not listed shows a calm painted stand-in. */
 const ART={
- 'ycw-k-sky':3,'ycw-k-far':3,'ycw-k-mid':3,'ycw-k-near':3,'ycw-k-hall':3,'ycw-k-spring':3,'ycw-k-terrace':3,'ycw-k-gate':3,'ycw-k-library':3,'ycw-k-summit':3,'ycw-k-nook':3,'ycw-k-trail':4,
+ 'ycw-k-sky':3,'ycw-k-far':3,'ycw-k-mid':3,'ycw-k-near':3,'ycw-k-hall':3,'ycw-k-spring':3,'ycw-k-terrace':3,'ycw-k-gate-hd-alt':3,'ycw-k-gate-hd-open-alt':3,'ycw-k-library':3,'ycw-k-summit':3,'ycw-k-nook':3,'ycw-k-trail':4,
  'ycw-c-sky':3,'ycw-c-far':3,'ycw-c-mid':3,'ycw-c-near':3,'ycw-c-square':3,'ycw-c-skygate':3,'ycw-c-canteen':3,'ycw-c-market':3,'ycw-c-arena':3,'ycw-c-pavilion':3,'ycw-c-workshop':3,'ycw-c-calm':3,
- 'ycw-fx-cloudwall':3,'ycw-fx-rays':3,'ycw-fx-mist':3,'ycw-k-birds':1,'ycw-k-bridge':1,'ycw-k-waterfall':1,'ycw-k-stop':1,'ycw-k-fortress':1,'ycw-k-gate-doors':1,'ycw-c-gondola':1,'ycw-fx-trail':1,
+ 'ycw-fx-cloudwall':3,'ycw-fx-rays':3,'ycw-fx-mist':3,'ycw-k-birds':1,'ycw-k-bridge':1,'ycw-k-waterfall':1,'ycw-k-stop':1,'ycw-k-fortress':1,'ycw-c-gondola':1,'ycw-fx-trail':1,
  'ycw-ui-plaque-kingdom':1,'ycw-ui-plaque-city':1,'ycw-ui-ring':1,'ycw-ui-coin':1,'ycw-ui-star':1,
  'ycb-cloud-1':1,'ycb-cloud-2':1,'ycb-cloud-3':1,'ycb-cloud-4':1,'ycb-confetti':1,'ycb-sparkles':1,
  'ycb-ic-math':1,'ycb-ic-reading':1,'ycb-ic-writing':1,'ycb-ic-chumash':1,'ycb-ic-science':1,'ycb-ic-trades':1,'ycb-ic-electives':1,'ycb-ic-canteen':1,'ycb-ic-duels':1,'ycb-ic-store':1,'ycb-ic-lock':1,'ycb-ic-worksheet':1,
@@ -39,6 +39,7 @@ function scene(name,world,o){ const w=W(world); o=o||{};
  const drift=has('ycw-fx-'+(w==='k'?'petals':'glints'))?`<div class="shk-l shk-float">${pic('ycw-fx-'+(w==='k'?'petals':'glints'))}</div>`:'';   /* petals drift in the kingdom, gold sparkles in the city (CSS only), behind the cards */
  return `<div class="shk-bg shk-w-${w}" aria-hidden="true"><div class="shk-paint"></div>${place}${clouds}${light}${drift}<div class="shk-veil${o.veil===false?' shk-noveil':''}"></div></div>`; }
 function css(){ if(document.getElementById('shk-css')) return; const s=document.createElement('style'); s.id='shk-css'; s.textContent=`
+body.shk-boy #tlmenu{display:none!important}   /* ONE DOOR (2026-12-02): the old corner menu repeated Sign out (home), Sound and Music (Me) and Talk to my Rebbe (Me); the shell has each once. Its engine (TL_MENU) and the quiet-minutes sign-out stay. */
 body:has(#sh-home) #tlmenu,body:has(.shk-page) #tlmenu{--cm-dot:#1E1B4B}
 body:has(#sh-home) #tlmenu:not(.open) .cm-bub,body:has(.shk-page) #tlmenu:not(.open) .cm-bub{box-shadow:0 0 0 3px rgba(255,253,245,.95),0 3px 10px rgba(30,27,75,.3)}
 .shk-page,.shk-pop,.shk-fly{position:fixed;inset:0;box-sizing:border-box;font-family:inherit;color:#1E1B4B}
@@ -105,6 +106,13 @@ body:has(#sh-home) #tlmenu:not(.open) .cm-bub,body:has(.shk-page) #tlmenu:not(.o
 .shk-tag.yclocked{opacity:.6;cursor:default}
 /* his money and the clock (Esti 2026-11-29): two matching clear glass chips, a dollar sign and a clock face, easy to read, not big */
 .shk-chips{display:inline-flex;align-items:center;gap:8px;margin-left:auto}
+.shk-cap{display:inline-flex;align-items:center;gap:8px;height:44px;box-sizing:border-box;padding:0 14px 0 5px;border-radius:22px;background:rgba(255,255,255,.94);box-shadow:0 4px 14px rgba(30,27,75,.18),inset 0 0 0 1.5px rgba(30,27,75,.08);white-space:nowrap}
+.shk-cap .shk-clock,.shk-cap .shk-cash{display:inline-flex;align-items:center;gap:6px}
+.shk-cap b{font:900 18px/1 system-ui,'Segoe UI',sans-serif;color:#1E1B4B;letter-spacing:.01em}
+.shk-cap .shk-cash b{color:#0F7A3B}
+.shk-cap .shk-glyph{flex:0 0 34px;width:34px;height:34px}
+.shk-capsep{width:1.5px;height:24px;border-radius:1px;background:rgba(30,27,75,.16)}
+@media (max-width:600px){.shk-cap{height:40px;padding:0 10px 0 4px;gap:6px}.shk-cap b{font-size:16px}.shk-cap .shk-glyph{flex-basis:30px;width:30px;height:30px}}
 .shk-chip{display:inline-flex;align-items:center;gap:8px;height:48px;box-sizing:border-box;padding:0 14px 0 6px;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.10));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 0 0 1.5px rgba(255,255,255,.7),0 6px 16px rgba(30,27,75,.16)}
 .shk-chip>span{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
 .shk-chip small{font-size:16px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#1E1B4B;background:rgba(255,251,240,.92);border-radius:6px;padding:1px 5px;white-space:nowrap}
@@ -112,7 +120,7 @@ body:has(#sh-home) #tlmenu:not(.open) .cm-bub,body:has(.shk-page) #tlmenu:not(.o
 .shk-chip b{background:rgba(255,251,240,.92);color:#1E1B4B}
 .shk-glyph{flex:0 0 36px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:inset 0 0 0 2px rgba(255,255,255,.85),0 2px 6px rgba(30,27,75,.2)}
 .shk-dollar{background:radial-gradient(circle at 35% 30%,#7DE3A6,#16A34A 70%);color:#fff;font:900 21px/1 system-ui,sans-serif;text-shadow:0 1px 1px rgba(0,60,20,.5)}
-.shk-face{background:radial-gradient(circle,#fff 0 58%,#E8EEF9 60%)}
+.shk-face{background:radial-gradient(circle,#1E1B4B 0 2.5px,#fff 3px 62%,#EEF2FF 64%);box-shadow:inset 0 0 0 3px #6366F1,0 2px 6px rgba(30,27,75,.2)!important}
 .shk-face::before,.shk-face::after{content:"";position:absolute;left:50%;bottom:50%;width:3px;margin-left:-1.5px;border-radius:2px;background:#1E1B4B;transform-origin:50% 100%}
 .shk-face::before{height:9px;transform:rotate(var(--h,0deg))}.shk-face::after{height:13px;width:2px;margin-left:-1px;background:#2563EB;transform:rotate(var(--m,0deg))}
 .shk-top .shk-chips{margin-left:auto}
@@ -170,7 +178,7 @@ body.shk-on #tl-tourhint,body.shk-on #bbx-door,body.shk-on #clab-door,body.shk-o
 @keyframes shk-float{from{transform:translate3d(-2%,-3%,0)}to{transform:translate3d(2%,3%,0)}}
 @media (max-width:600px){:is(#sh-home,.shk-page,.shk-pop,.ycn) .shk-plaque{border-width:8px 20px;padding:2px 4px}}
 @media (prefers-reduced-motion: reduce){.shk-drift,.shk-drift2,.shk-cl,.shk-rays,.shk-sp,.shk-float{animation:none!important}}
-@media (max-width:600px){.shk-tiles{grid-template-columns:1fr 1fr;gap:10px}.shk-tile{min-height:104px}.shk-top{padding:10px 52px 4px 12px;gap:8px}.shk-plaque{padding:8px 16px}.shk-top .shk-plaque h1{font-size:18px}.shk-top .shk-plaque img{width:30px;height:30px}}
+@media (max-width:600px){.shk-page>.shk-top{background:rgba(255,255,255,.97);border-radius:0 0 18px 18px;box-shadow:0 2px 10px rgba(20,33,61,.12)}.shk-tiles{grid-template-columns:1fr 1fr;gap:10px}.shk-tile{min-height:104px}.shk-top{padding:10px 52px 4px 12px;gap:8px}.shk-plaque{padding:8px 16px}.shk-top .shk-plaque h1{font-size:18px}.shk-top .shk-plaque img{width:30px;height:30px}}
 /* CLEARER WORDS ON GLASS (Esti 2026-11-29): every word on clear glass is bolder, with a crisp white outline and glow */
 :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) :is(.tlk.tlk-tile,.shk-card,.shk-lnote,.shk-tlab,.tlk.tlk-quiet,.tlk-pill,.shk-chip,.shk-plaque) :is(b,small,span,p,em,strong,label,div,h1,h2,h3,h4){font-weight:800!important}
 :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) :is(.tlk.tlk-tile,.shk-card,.shk-lnote) small{font-size:max(14px,1em)!important}
@@ -251,6 +259,17 @@ body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) 
 body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk.tlk-tile.shk-tile.shk-tag{background:transparent!important;box-shadow:none!important;border:0!important}
 body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-tag .shk-stone{background:linear-gradient(180deg,#FFFFFF,#F3E6C4)!important;border:2px solid #D9C08A!important;box-shadow:0 5px 0 #D9C08A,0 8px 16px rgba(30,27,75,.2)!important}
 body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-tag.shk-more .shk-stone{color:#1E1B4B!important}
+/* ONE LOOK FOR WHAT IS LEFT OF THE OLD BOXES (2026-12-02, HoS: no old boxes): a lesson's own question box (Leave this lesson?, a warm-up note,
+   the boss rules) looks like the new pop-up: a clean white card on a soft dark veil, no old colored band. */
+html body.shk-boy .overlay{background:rgba(15,12,40,.45)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body.shk-boy .overlay .ocard{background:#fff!important;border:0!important;border-radius:28px!important;box-shadow:0 24px 60px rgba(15,12,40,.35)!important;color:#1E1B4B}
+html body.shk-boy .overlay .ocard .oband{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;margin:0 0 8px!important;min-height:0!important}
+html body.shk-boy .overlay .ocard h2{color:#1E1B4B!important}html body.shk-boy .overlay .ocard p{color:#3B3561!important}
+html body.shk-boy.tlplay #ohsky#ohsky#ohsky{top:auto!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;right:8px!important;transform:scale(.8);transform-origin:100% 100%}   /* in a lesson the Olam Haba cloud waits in the corner, off the Check button */
+body:not(#shk-z) .shk-tag .shk-stone span.shk-ic{width:62px;height:62px;border-radius:18px;background:radial-gradient(circle at 40% 30%,#FFFFFF,#F5E3B5);box-shadow:inset 0 -3px 0 rgba(180,140,60,.35);font-size:36px;line-height:1}   /* an emoji door looks like a picture door */
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop) .tlk-pill{white-space:normal!important;max-width:100%;box-sizing:border-box;height:auto;line-height:1.25}   /* a long label wraps inside its space, never off the screen (HoS 2026-12-02: sharp) */
+body:not(#shk-z) .shk-tag .shk-stone:has(>span.shk-ic){box-sizing:border-box;border-radius:22px!important;background:linear-gradient(180deg,#FFFBEB,#F3E1AE)!important;border:3px solid #E9C46A!important}
+@media (max-width:600px){body:not(#shk-z) .shk-ledge .shk-tlab{font-size:11.5px!important;letter-spacing:-.01em;overflow-wrap:normal!important;word-break:normal!important;hyphens:none}body:not(#shk-z) .shk-tag .shk-stone span.shk-ic{width:48px;height:48px;font-size:28px;border-radius:14px}}
 body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-tlab{background:none!important;box-shadow:none!important;padding:0 2px!important;font-size:17px!important;line-height:1.15!important;max-width:104px!important;font-weight:800!important}
 body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk.tlk-tile.shk-tile.shk-tag{width:104px!important;flex:0 0 104px!important;overflow:visible!important}
 @media (min-width:601px){body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-ltags{gap:8px!important;flex-wrap:nowrap}body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-lmain{flex:0 0 300px}}
@@ -271,7 +290,7 @@ body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) 
 body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk-pill.tlk-pill.tlk-lock{-webkit-text-fill-color:currentColor!important;background:#E2E8F0!important;color:#334155!important}
 body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk-pill.tlk-pill.tlk-subj{-webkit-text-fill-color:currentColor!important;background:var(--tlk-subj-bg)!important;color:var(--tlk-subj-fg)!important}
 body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk-pill :is(*){-webkit-text-fill-color:currentColor!important}
-body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-chip .tlk-pill.tlk-pill.tlk-money{background:none!important;color:#065F46!important}
+body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-chip .tlk-pill.tlk-pill.tlk-money,body:not(#shk-z) .shk-cap .tlk-pill.tlk-pill.tlk-money{background:none!important;color:#047857!important;padding:0!important;box-shadow:none!important;border:0!important;font-size:19px!important;font-weight:900!important}
 /* bigger words: nothing under 16 px; tile titles 20 px */
 body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) :is(.shk-card,.shk-ledge,.shk-lnote,.tlk-tile,.ycq-board) :is(small,p,span,label,em,li,td,th){font-size:max(16px,1em)}
 body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) :is(.shk-card,.tlk-tile,.shk-ltx,.ycq-board) small{font-size:16px!important}
@@ -305,8 +324,11 @@ css();
  const wake=()=>{ clearTimeout(t); const d=b(); if(d&&d.classList.contains('shk-calm')) d.classList.remove('shk-calm'); t=setTimeout(()=>{ const e=b(); if(e&&e.classList.contains('shk-on')) e.classList.add('shk-calm'); },8000); };
  ['pointerdown','pointermove','keydown','touchstart','wheel','scroll'].forEach(k=>document.addEventListener(k,wake,{capture:true,passive:true})); wake(); })();
 /* Who he is: grade from his own map (the same rule ClassMode uses); the shell is for grade 2 and up, never under a K-1 game. */
-function grade(){ try{ const m=window.TL_MAP; if(m&&typeof A!=='undefined'&&A.st&&String(m.sid||'')===String(A.st.id)) return m.grade; }catch(e){} return null; }
-function on(){ const g=grade(); return g!=null&&g!==''&&Number(g)>=2&&!document.body.classList.contains('k1-home'); }
+function grade(){ try{ const m=window.TL_MAP; if(m&&typeof A!=='undefined'&&A.st&&String(m.sid||'')===String(A.st.id)) return m.grade;
+  const k=window.K1O; if(k&&A.st&&k.sid===A.st.id&&k.grade!=null) return k.grade; }catch(e){} return null; }
+/* the new shell is his home for grade 2 and up, AND while his grade is not known yet (no map yet, a new boy): the old hub page is deleted
+   (2026-12-02), so a boy must never see an empty page. Kindergarten and Grade 1 (K1Only sets body.k1-home) keep their game path. */
+function on(){ let st=null; try{ st=typeof A!=='undefined'&&A.st; }catch(e){} if(!st||document.body.classList.contains('k1-home')) return false; const g=grade(); return g==null||g===''||!isFinite(Number(g))||Number(g)>=2; }
 const young=()=>!!(window.TLK&&TLK.young(grade()));
 function money(){ try{ return '$'+(Number(A.st&&A.st.balance)||0).toFixed(2); }catch(e){ return '$0.00'; } }
 /* Server calls go through the page's own run(): the same calls, the same token. */
@@ -356,7 +378,7 @@ function unplace(id){ const i=PL.findIndex(x=>x.id===id); if(i>=0) PL.splice(i,1
    ONE DOOR (HoS approval 2026-12-01, docs/ONE-DOOR.md): the home has ONE Start and four doors (My learning, My money, Me, Free time);
    everything else lives inside one of them: Torah Tracks, My Library, the Workshop and the Arena in My learning ('map'); Talk to my Rebbe and
    Olam Haba in Me ('profile'). Free time flies him to the Golden City, where the Game Pavilion, the Store and the Canteen live. The parent page draws them with SHK.inside(parent). */
-const INSIDE={trophies:'profile',music:'profile',passport:'map',library:'map',workshop:'map',arena:'map',talk:'profile',olamhaba:'profile',crew:'work'};
+const INSIDE={trophies:'profile',music:'profile',passport:'map',library:'map',workshop:'map',arena:'map',talk:'profile',olamhaba:'profile',crew:'home'};   /* crew: a crew boy's card sits on the home under his day (SHK.crewCard) */
 function places(world){ return PL.filter(d=>(!world||W(d.world)===world)&&!INSIDE[d.id]&&val(d.show,true)!==false); }
 /* is this place there for this boy (wherever it lives: on the home or inside another place) */
 function shown(id){ const d=PL.find(x=>x.id===id); return !!d&&val(d.show,true)!==false; }
@@ -386,7 +408,7 @@ function homeLive(){ if(!on()||!window.GM) return false; const v=window.SH_LIVE,
 /* only the real ways out of a lesson: the done screen's "tohub" and Leave ("quit-yes"); the lesson's own handler runs first, then he lands home */
 document.addEventListener('click',e=>{ const t=e.target, b=t&&t.closest&&t.closest('[data-act="tohub"],[data-act="quit-yes"]'); if(!b) return;
  let id=''; try{ id=(A.play&&A.play.id)||(A.res&&(A.res.id||A.res.skill))||''; }catch(x){} const done=b.getAttribute('data-act')==='tohub';
- setTimeout(()=>{ try{ if(A.view!=='hub'||!homeLive()) return; GM.tab='home'; GM.sig=''; GM.from=null; closeAll(); landed=done&&id?{id}:null; render(); fly('k',null,{short:true}); }catch(x){ console.error('SHK land',x); } },0); },true);
+ setTimeout(()=>{ try{ if(A.view!=='hub'||!homeLive()) return; closeAll(); landed=done&&id?{id}:null; render(); fly('k',null,{short:true}); }catch(x){ console.error('SHK land',x); } },0); },true);
 /* THE GLASS LEDGE: ledge({note, main:{icon, emoji, sub, name, pill, attrs, go, goAttrs}, tags:[{icon, emoji, label, attrs, badge, cls}], max})
    main: the ONE glowing "Do this now" card (a kit tile; with go, a kit main button sits on it). tags: small stone tags (kit tiles).
    More than max tags (6): the rest wait behind a "More" tag on a Chromebook; on a phone the tags scroll sideways. */
@@ -396,11 +418,12 @@ function ledge(o){ o=o||{}; const K=window.TLK, m=o.main, max=o.max||6, tags=(o.
  const main=m?`<div class="shk-lmain${m.go?' shk-hasgo':''}"><button type="button" class="tlk tlk-tile shk-tile shk-lmt${m.cls?' '+m.cls:''}" ${m.attrs||''}>${ic(m.icon||m.emoji||'⭐',m.emoji)}<span class="shk-ltx">${m.sub?`<small>${esc(m.sub)}</small>`:''}<b>${esc(m.name||'')}</b>${m.pill||''}</span></button>${m.go&&K?`<span class="shk-lgo">${K.main(m.go,m.goAttrs||'')}</span>`:''}</div>`:'';
  const tg=tags.map((t,i)=>tagHTML(t,more&&i>=max)).join('')+(more?`<button type="button" class="tlk tlk-tile shk-tile shk-tag shk-more" data-shk-more="1" aria-label="${more} more"><span class="shk-stone">+${more}</span><span class="shk-tlab">More</span></button>`:'');
  return `<div class="shk-ledge">${o.note?`<div class="shk-lnote">${o.note}</div>`:''}<div class="shk-lrow">${main}${tg?`<div class="shk-ltags">${tg}</div>`:''}</div></div>`; }
-/* his money and the clock: two matching glass chips (information, never buttons; the money is the server's amount) */
-function cash(){ const K=window.TLK; return `<span class="shk-chip shk-cash" aria-label="My money ${esc(money())}"><i class="shk-glyph shk-dollar" aria-hidden="true">$</i><span><small>${esc(K&&K.WORDS&&K.WORDS.money||'My money')}</small>${K?K.pill('money',money()):`<b>${esc(money())}</b>`}</span></span>`; }
+/* THE CLOCK AND HIS MONEY (HoS 2026-12-02: "the clock is very important ... the money should be on every page ... in a clean way"):
+   one small capsule on every page, top right: the clock face and the time, then his money (the server's amount). Information, never a button. */
+function cash(){ const K=window.TLK; return `<span class="shk-cash" aria-label="My money ${esc(money())}"><i class="shk-glyph shk-dollar" aria-hidden="true">$</i>${K?K.pill('money',money()):`<b>${esc(money())}</b>`}</span>`; }   /* the kit's money pill (the Store and the Treasury update it live) */
 function clockNow(){ const d=new Date(), h=d.getHours(), m=d.getMinutes(); return {t:((h%12)||12)+':'+String(m).padStart(2,'0'), h:((h%12)+m/60)*30, m:m*6}; }
-function clock(){ const c=clockNow(); return `<span class="shk-chip shk-clock" aria-label="The time is ${c.t}"><i class="shk-glyph shk-face" aria-hidden="true" style="--h:${c.h}deg;--m:${c.m}deg"></i><span><small>Time</small><b>${c.t}</b></span></span>`; }
-function chips(right){ return `<span class="shk-chips">${clock()}${right!=null?right:cash()}</span>`; }
+function clock(){ const c=clockNow(); return `<span class="shk-clock" aria-label="The time is ${c.t}"><i class="shk-glyph shk-face" aria-hidden="true" style="--h:${c.h}deg;--m:${c.m}deg"></i><b>${c.t}</b></span>`; }
+function chips(right){ return `<span class="shk-chips"><span class="shk-cap">${clock()}<span class="shk-capsep" aria-hidden="true"></span>${cash()}</span>${right&&right.indexOf('shk-cash')<0?right:''}</span>`; }   /* the money is on every page, also where a page asks for none */
 /* the clock moves once a minute: only the clock's own words and hands change (nothing else; no body class) */
 setInterval(()=>{ const els=document.querySelectorAll('.shk-clock'); if(!els.length) return; const c=clockNow();
  els.forEach(el=>{ const b=el.querySelector('b'); if(b&&b.textContent!==c.t){ b.textContent=c.t; el.setAttribute('aria-label','The time is '+c.t); const f=el.querySelector('.shk-face'); if(f){ f.style.setProperty('--h',c.h+'deg'); f.style.setProperty('--m',c.m+'deg'); } } }); },20000);

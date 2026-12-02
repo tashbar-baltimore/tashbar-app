@@ -1,0 +1,55 @@
+<!-- PortalMore.html (ONE DOOR, HoS approval 2026-12-01, docs/ONE-DOOR.md: "make sure that every feature is accounted for and not lost in
+     the deletion process"). Three features of the deleted classic staff files that had no portal home yet:
+       His page › Learn by level (was GradeIntakeUI.html on the classic Find a student page): his look, his subjects and levels, today's
+         subjects; open one more subject for him only, or close one opened for him (STAFF-FEATURES row 219).
+       Administration › Boys › Work given log (libhist, was the Library's History): every assign, placement and pass staff made, newest first
+         (row 148).
+       Administration › School settings › Pathfinder export (pfexport, was hidden inside the Library): the day's five Pathfinder files,
+         app codes only, to download (row 146).
+     Server calls (existing): libHistory (Library.js), pfExportToday (PathfinderExport.js).
+     No money here. No double slash in this file. -->
+<style>
+#tp .pm-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+#tp .pm-chip{border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:13.5px;background:#fff}
+#tp .pm-chip.x{border-color:#a5b4fc;background:#eef2ff}
+#tp .pm-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+#tp .pm-row .p-in{width:auto;flex:1 1 220px}
+#tp .pm-log{border:1px solid var(--line);border-radius:14px;background:#fff}
+#tp .pm-log div{padding:9px 14px;border-top:1px solid var(--line);font-size:14.5px}
+#tp .pm-log div:first-child{border-top:0}
+#tp .pm-log small{display:block;color:var(--mut);font-size:13px}
+#tp .pm-file{border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px 14px;margin:0 0 10px}
+#tp .pm-file textarea{width:100%;height:110px;font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:10px;padding:8px;margin-top:8px}
+</style>
+<script>
+(function wait(){
+ if(!window.TL_PORTAL||!TL_PORTAL.add||!TL_PORTAL.kit) return setTimeout(wait,60);
+ var K=TL_PORTAL.kit, P=K.P, $=K.$, esc=K.esc, call=K.call, tok=K.tok, toast=K.toast;
+ var NAMES={ KRI:'Kriyah', CHU:'Chumash', RAS:'Rashi', MSH:'Mishnayos', GEM:'Gemara', NAV:'Navi', MATH:'Math', READ:'Reading', WRIT:'Writing', SCI:'Science', SS:'Social Studies', COMP:'Computer Town', ARTS:'Thinking & Arts', NUC:'Journey Into the Atom', SPARK:'Spark Path', VOC:'Trades Co', LIFE:'Life & Money', FF:'Fact Finders', LSH:'Lashon Hakodesh', HAL:'Halacha', TEF:'Tefillah', YT:'Yomim Tovim', MID:'Middos', PAR:'Parsha', CHEM:'Chemdas', TRY:'Taryag Quest', HM:'Hashem Moments', SIM:'B’Simcha' };
+ var M=P.PM={lbl:{},hist:null,histErr:'',pf:null,pfErr:'',pfBusy:false};
+ function msg(e){ return String(e&&e.message||e).replace(/^Error:\s*/,''); }
+ function nm(k){ return NAMES[k]||k; }
+
+ /* ---------- Administration › Boys › Work given log ---------- */
+ function histLoad(){ M.hist=null; M.histErr=''; K.render(); call('libHistory',tok()).then(function(h){ M.hist=h||[]; if(P.view==='libhist') K.render(); }).catch(function(e){ M.histErr=msg(e); if(P.view==='libhist') K.render(); }); }
+ var ACT={assign:'Gave work',place:'Placed',pass:'Marked passed',block:'Class block',unassign:'Took back',grade:'Set grade',chm:'Chumash level'};
+ function histHTML(){ var h=K.head('Administration › Boys','Work given log','Every time staff gave work, placed boys or marked a lesson passed, newest first.')+'<div class="p-w p-band" style="max-width:860px">';
+  if(M.histErr) return h+'<div class="p-note">Could not load: '+esc(M.histErr)+'</div></div>';
+  if(!M.hist) return h+'<div class="p-empty">Loading…</div></div>';
+  if(!M.hist.length) return h+'<div class="p-empty">Nothing given yet.</div></div>';
+  return h+'<div class="pm-log">'+M.hist.map(function(x){ var d=new Date(x.at), what=(x.cards&&x.cards.length?x.cards[0]+(x.cards.length>1?' and '+(x.cards.length-1)+' more':''):'')||(x.key?(nm(x.key)+(x.level?' Level '+x.level:'')):'');
+   return '<div><b>'+esc(ACT[x.action]||x.action)+'</b>'+(what?': '+esc(what):'')+' · '+x.n+(x.n===1?' boy':' boys')+'<small>'+esc(x.by)+' · '+esc(d.toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'}))+' '+esc(d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}))+'</small></div>'; }).join('')+'</div></div>'+K.foot(); }
+ TL_PORTAL.add('libhist',{ load:histLoad, html:histHTML, click:function(){} });
+
+ /* ---------- Administration › School settings › Pathfinder export ---------- */
+ function today(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+ function pfHTML(){ var h=K.head('Administration › School settings','Pathfinder export','The day’s five Pathfinder files, app codes only, for the Pathfinder study.')+'<div class="p-w p-band" style="max-width:860px">'
+  +'<div class="pm-row"><input class="p-in" id="pmDay" type="date" value="'+esc(M.day||today())+'" aria-label="Day" style="flex:0 1 200px"><button type="button" class="p-btn" data-pp="pfgo"'+(M.pfBusy?' disabled':'')+'>'+(M.pfBusy?'Making the files…':'Make the files')+'</button></div>';
+  if(M.pfErr) h+='<div class="p-note">Could not make the files: '+esc(M.pfErr)+'</div>';
+  if(M.pf) h+='<p class="p-small2">Run pf_pilot_analyze_v6.js --live on these five files, then post the one-line LOG NOTE.</p>'+Object.keys(M.pf.files||{}).map(function(n){ var csv=M.pf.files[n];
+   return '<div class="pm-file"><a class="p-btn p-light" download="'+esc(n)+'" href="data:text/csv;charset=utf-8,'+encodeURIComponent(csv)+'">Download '+esc(n)+'</a> <span class="p-small2">'+Math.max(0,csv.split('\n').length-2)+' rows</span><textarea readonly aria-label="'+esc(n)+'">'+esc(csv)+'</textarea></div>'; }).join('');
+  return h+'</div>'+K.foot(); }
+ TL_PORTAL.add('pfexport',{ load:function(){ M.pf=null; M.pfErr=''; K.render(); }, html:pfHTML, click:function(d,b){ if(d.pp!=='pfgo') return; M.day=($('pmDay')||{}).value||today(); M.pfBusy=true; M.pfErr=''; K.render();
+   call('pfExportToday',tok(),M.day).then(function(r){ M.pf=r; M.pfBusy=false; K.render(); }).catch(function(e){ M.pfBusy=false; M.pfErr=msg(e); K.render(); }); } });
+})();
+</script>
