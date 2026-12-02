@@ -1,10 +1,17 @@
-# Game Plan: strong lessons, then games (draft for the HoS, 2026-12-02; starts 2026-12-03)
+# Game Plan: strong lessons, then games (HoS approved 2026-12-02; starts 2026-12-03)
 
 **The HoS asked (2026-12-02, his words):** "identify which skills are going to be a game-based skill and which will remain learning ... if the sheets are only going to have the kid review 20 and the game will do 200, and it's the same quality or above, let's definitely invest more energy into making games for those things ... a lesson will begin and it'll be a very strong lesson ... then it'll segue into a game to review ... link the money into the game part ... identify where the games can be helpful in Kodesh."
 
 **One line to check every piece against:** a strong lesson teaches the skill, then a game gives him 5 to 10 times more practice on that same skill, and the practice is just as good or better.
 
-Status: DRAFT. Nothing here is live until the HoS answers the decisions in section 8.
+**The HoS decided (2026-12-02, his words):** "go with all your suggestions. Start with your math facts. Independently, we're going to be working on the Kriya ... I'm just saying 3D because I think that it's more interesting for the kids. I think that the game should have some sort of plot ... We shouldn't be replacing what we have in the regular curriculum ... when we talk about independent study, when we talk about what a kid needs to do every day, and this is going to be part of the plan."
+
+Status: **APPROVED by the HoS 2026-12-02.** His answers are in section 8.
+
+## 0. What changes and what stays
+- **Nothing in the regular curriculum is removed.** Every lesson, unit and bank stays in the app. Teachers can still assign it in Teacher Time, in a classroom, or as review. The Round 2 lesson board keeps going.
+- **What switches is his daily work.** In **Independent Study** (the bucket list, `docs/CLASSES-BUCKET.md`) and in what a boy must do each day, a GAME skill is done as **its strong lesson once, then its game every day until he masters it**. A BOTH skill gets its lesson, then its game as the practice part.
+- **A bucket line can be a game.** Today a line is a subject at his level, one exact lesson, or a worksheet. Add a fourth kind: "practice game: <skill>". When a teacher puts a GAME unit in a bucket, the game comes with it by itself.
 
 ---
 
@@ -38,8 +45,8 @@ review -> I do -> we do -> you do -> check   ==>   "Practice game" on the same s
 - The lesson stays exactly as Master Prompt 5 says. It is still the place for real teaching. The lesson builders keep going on the board as they are.
 - When the lesson ends, **one gold button** takes him straight into the game for that lesson's skill. It follows the one-door rule: the game also lives in the Game Pavilion, but it is the same game, not a second copy.
 - The game takes its questions from that skill's bank, so it never teaches anything new. It only drills what the lesson taught.
-- **The game keeps a record for his teacher:** how many he answered, how many were right, and how fast. Whether the game also counts toward mastery is decision 2 in section 8.
-- **Money:** the server pays per right answer, plus streak and "beat your best" bonuses. It never takes money away for a wrong answer, and hints stay free (existing money rules, `src/Money.js`). The server sets every amount. The rate and the daily cap are decision 1 in section 8, because 200 answers at today's $1.00 each would pay twice a whole day's $100.
+- **The game keeps a record for his teacher:** how many he answered, how many were right, and how fast. For GAME skills, the game also counts toward mastery (section 8).
+- **Money:** the server pays per right answer, plus streak and "beat your best" bonuses. It never takes money away for a wrong answer, and hints stay free (existing money rules, `src/Money.js`). The server sets every amount. The rate and the daily cap are in section 8 (today's $1.00 per answer would pay $200 for 200 answers, so games get their own rate).
 
 ---
 
@@ -122,7 +129,24 @@ Each engine is built once and gets its skills from the banks, so one engine cove
 - Taryag Quest
 - the question banks (Pathfinder, One Bite)
 
-**3D only where the skill is about space:** E5, E6 and E7. Fact and word games stay 2D: they get more answers per minute and run smoothly on every Chromebook. Every 3D engine has a flat version for a slow Chromebook.
+**3D and a story in every game (HoS 2026-12-02).** Every engine is a 3D world with a plot, set in the boys' world (`docs/WORLD.md`, the Mountain Kingdom).
+- **The answering stays big, clear and flat on top of the 3D,** so a boy still answers at the speed floor in section 1. The 3D is the world he moves through, not something in the way.
+- **Every 3D game has a flat version** for a slow Chromebook and for "reduce motion."
+
+**The story rules:**
+1. **The story moves only when he answers.** Each right answer is the action: it lays a stone, lights a lamp, moves the ship. No answer, no story.
+2. **The opening is 10 seconds or less, and he can skip it.** No scene longer than 3 seconds between answers.
+3. **Each level is a chapter. Mastering a skill is the big ending** (the Summit, `docs/WORLD.md`).
+4. **The same cast and the same world** in every game (cast notes: `docs/CORE-GROWTH-LANES.md`). Bright, calm and strong, never dark.
+5. **A wrong answer never hurts the story.** The stone wobbles, the fact appears with a picture for 2 seconds (an array or a number line), and that fact comes back soon.
+
+**E1's story: The Sky Bridges (math facts).**
+- The trail up the mountain crosses deep valleys, and the bridges are gone. Each fact family is one bridge (+1s, doubles, make 10, x2, x5 ...).
+- Every right answer lays a glowing stone, and he walks forward over the valley in real 3D.
+- 10 right in a row: an eagle carries him ahead (the streak bonus).
+- Beating his best: the bridge glows gold, and his best is marked on it.
+- A finished bridge (the fact family mastered) opens the next part of the trail. The trail is his map of all the facts.
+- This uses "the Trail up the mountain," which `docs/WORLD.md` still lists as unused.
 
 ---
 
@@ -153,15 +177,17 @@ Each engine is built once and gets its skills from the banks, so one engine cove
 
 Builders run as now: one topic per branch and per pull request, with GitHub's tests as the gate. Each step goes live only after it is seen as a boy at Chromebook and phone size.
 
+**Kriyah and Kodesh reading are a separate lane (HoS 2026-12-02).** The HoS's own team builds the kriyah games independently. This plan's builders do not build E2 for LK.KRI. Any game they make should follow sections 4 and 5 so the games all feel like one world.
+
 | When | Build | Hook up to | Why first |
 |---|---|---|---|
-| **Day 1 (Dec 3)** | E1 Fact Sprint + the "Practice game" button at the end of a lesson + the server's game pay (once the HoS sets the rate) | MATH.OPS Grades 2-4 | most boys with gaps; biggest jump from 20 answers to 200 |
-| Day 2 | E2 Sound Runner / Kriyah Trail | READ.PHON Grades 2-3, then LK.KRI | reading is the base of everything |
+| **Day 1 (Dec 3)** | **E1 The Sky Bridges** (math facts, 3D, with its story), the server's game pay and mastery (section 8), and the "Practice game" button at the end of a lesson | MATH.OPS Grades 2-4 | most boys with gaps; biggest jump from 20 answers to 200 |
+| Day 2 | E1 as a bucket line in Independent Study and in his daily work (section 0); the teacher sees answers, accuracy and speed | MATH.OPS Grades 2-8 (fact gaps in the older grades too) | puts it into what he does every day |
 | Day 3 | E3 Sort It + E1 for words | READ.VOC, LANG.GRAM, brachos (LK.HAL) | one engine, many units |
 | Day 4 | E4 Fix-It Detective | LANG.MECH, LANG.USE | quick to build |
 | Day 5 | **First measurement** (section 7) | | keep what works, fix what doesn't |
-| Week 2 | E5 Build It (3D), E6 Map and Timeline Flyer (3D) | MATH.PV, MATH.FRAC, SS.GEO, SS.HIST, LK.NAV | the 3D showpieces |
-| Week 2 | E8 Duel uses every new bank | all | boys challenge each other |
+| Week 2 | E5 Build It (3D), E6 Map and Timeline Flyer (3D) | MATH.PV, MATH.FRAC, MATH.MEAS, SS.GEO, SS.HIST, LK.NAV | spatial skills |
+| Week 2 | E2 Sound Runner for English phonics (READ.PA, READ.PHON), working with the kriyah lane so the two feel alike; E8 Duel uses every new bank | READ.*, all | |
 | Week 3 | E7 Science Sandbox (3D); Chumash and tefillah games | SCI.*, LK.CHU, LK.TEF | after a rebbe has seen the first Kodesh game |
 
 The Round 2 lesson board keeps going in parallel. For GAME units, the lesson builder makes **one strong lesson per skill**, ending in the game, instead of several lessons of practice screens.
@@ -189,12 +215,12 @@ If a game fails, it is fixed or taken out. The lesson stays.
 
 ---
 
-## 8. Decisions only the HoS can make
+## 8. The HoS's decisions (2026-12-02: "go with all your suggestions")
 
-1. **Game money:** how much per right answer and per streak, and the daily cap from games.
-   - Suggestion: 10¢ per right answer, $1 per streak of 10, $3 for beating his best, capped at $25 a day from games.
-2. **Mastery:** does a game count toward passing a skill?
-   - Suggestion: yes, for GAME skills only, when he is 90% right at a target speed two days in a row. For BOTH and LESSON skills, the lesson check decides.
-3. **First pilot:** math facts Grades 2-4 (suggested), or kriyah first?
-4. **Kodesh games:** which rebbe reviews them, and may Kodesh games pay money?
-   - The Chumash Lab pays nothing today.
+1. **Game money:** 10¢ per right answer, $1 for every streak of 10 right, $3 for beating his best, at most **$25 a day** from games.
+   - Set only on the server, in `src/Money.js` RULES. Each answer pays once. Nothing is taken away for a wrong answer, and hints are free.
+2. **Mastery:** for GAME skills only, a game counts as passing the skill when he is **90% right at the target speed on two different days**. For BOTH and LESSON skills, the lesson check decides.
+3. **First pilot:** **math facts**, Grades 2-4 first.
+4. **Kodesh games:** the kriyah lane is the HoS's team (section 6). **Still open:** which rebbe reviews Kodesh games, and whether they pay money. The Chumash Lab pays nothing today. Ask before the first Kodesh game goes live (week 3).
+5. **3D and a story** in every game (section 4).
+6. **Nothing in the curriculum is removed.** The switch is in Independent Study and his daily work (section 0).
