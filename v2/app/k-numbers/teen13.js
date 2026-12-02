@@ -54,7 +54,7 @@ export function mount(host, opt) {
 
   /* ---------------- two tins: the ten (left) and the ones (right) ---------------- */
   const tinM = new THREE.MeshStandardMaterial({ color: '#B8C0CC', roughness: 0.35, metalness: 0.6 }), holeM = new THREE.MeshStandardMaterial({ color: '#7D8796', roughness: 0.5, metalness: 0.5 });
-  const GAP = 0.82, ROW = 0.86, cupPos = i => new THREE.Vector3(((i % 5) - 2) * GAP, 0.12, (i < 5 ? -1 : 1) * ROW / 2);
+  const GAP = 0.82, ROW = 1.05, cupPos = i => new THREE.Vector3(((i % 5) - 2) * GAP, 0.12, (i < 5 ? -1 : 1) * ROW / 2);
   function makeTin() { const g = new THREE.Group(); scene.add(g); const base = new THREE.Mesh(new THREE.BoxGeometry(5 * GAP + 0.4, 0.16, 2 * ROW + 0.36), tinM); base.position.y = 0.08; base.castShadow = base.receiveShadow = true; g.add(base);
     const cups = []; for (let i = 0; i < 10; i++) { const h = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.33, 0.02, 28), holeM); h.position.copy(cupPos(i)).setY(0.17); g.add(h); const anchor = new THREE.Object3D(); anchor.position.copy(cupPos(i)); g.add(anchor); cups.push({ anchor, hole: h, cake: null }); }
     return { g, cups }; }
