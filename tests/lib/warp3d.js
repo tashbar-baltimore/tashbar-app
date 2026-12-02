@@ -13,6 +13,7 @@
    Made-up boys only. It puts the page back the way it found it. */
 module.exports = async function (pg) {
   const out = { fails: [], oks: [] };
+  const vp = pg.viewportSize(); try { await pg.setViewportSize({ width: 1366, height: 768 }); await new Promise(res => setTimeout(res, 300)); } catch (e) {}   /* the Gate is measured at Chromebook size, whatever size earlier checks left the page at */
   const r = await pg.evaluate(async () => {
     const sleep = ms => new Promise(res => setTimeout(res, ms)), bad = [];
     if (!window.W3D) return { bad: ['Warp3D.html did not load (window.W3D missing)'] };
@@ -72,7 +73,6 @@ module.exports = async function (pg) {
     return { bad };
   });
   /* phone size and "reduce motion" (made-up boy, the page is put back as it was) */
-  const vp = pg.viewportSize();
   try {
     await pg.setViewportSize({ width: 390, height: 844 }); await pg.emulateMedia({ reducedMotion: 'reduce' });
     const ph = await pg.evaluate(async () => { const sleep = ms => new Promise(res => setTimeout(res, ms)), bad = [], keep = { st: A.st, view: A.view, pin: A.pin, busy: A.busy, err: A.err, overlay: A.overlay };
