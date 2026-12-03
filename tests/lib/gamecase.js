@@ -12,7 +12,7 @@
    Returns { fails, oks }. */
 const R = require('path').join(__dirname, '..', '..', 'server') + '/';
 const { createRuntime } = require(R + 'runtime.js'), vm = require('vm'), fs = require('fs'), path = require('path');
-const NEAR_REAL = ['bred', 'cote', 'gait', 'gat', 'rode', 'kit', 'tale', 'sum', 'reed', 'hie', 'thro', 'nite', 'tin', 'bat', 'mat', 'tank', 'chop', 'cast', 'mane', 'plane', 'sheer', 'stair', 'rain', 'pain', 'ate'];
+const NEAR_REAL = ['bred', 'cote', 'gait', 'gat', 'rode', 'kit', 'tale', 'sum', 'reed', 'hie', 'thro', 'nite', 'tin', 'bat', 'mat', 'tank', 'chop', 'cast', 'mane', 'plane', 'sheer', 'stair', 'rain', 'pain', 'ate', 'dor', 'laik'];
 
 function words() {
   const set = new Set(), dir = path.join(__dirname, '..', '..', 'src');
@@ -51,9 +51,10 @@ function server() {
       const docs = d[0] === 'pick' ? [d[1]] : [d[1], d[2]];
       docs.forEach(t => {
         if (t.split(' ').length > 12) f(tag + ': a document has 12 words or fewer');
-        if (l.ch === 'c1') {
-          if (/[,'’"“”]/.test(t)) f(tag + ': chapter 1 uses no comma, apostrophe or quotation mark (later rungs)');
-          t.split(/[.?!]\s*/).forEach(s => { if (s.split(' ').filter(Boolean).length > 8) f(tag + ': a Grade 2 sentence has 8 words or fewer'); });
+        if (/[,"“”]/.test(t) && (l.ch === 'c1' || l.ch === 'c2')) f(tag + ': chapters 1-2 use no comma or quotation mark (later rungs)');
+        if (/['’]/.test(t) && (l.ch === 'c1' || l.id === 'S1')) f(tag + ': no apostrophe before the apostrophe rung (A1)');
+        if (l.ch === 'c1' || l.ch === 'c2') {
+          t.split(/[.?!]\s*/).forEach(s => { if (s.split(' ').filter(Boolean).length > 8) f(tag + ': a Grade 2-3 sentence has 8 words or fewer'); });
         }
       });
       if (d[0] === 'pick') {

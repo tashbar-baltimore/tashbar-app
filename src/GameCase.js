@@ -102,17 +102,98 @@ var GCF_BANK = {
     ['spot', 'Ari can spel his name.', 'Ari can spell his name.', 'Spell ends with ll: s-p-e-l-l.'],
     ['spot', 'The farm has a big barn.', 'The farm has a big barn.', 'Every word is spelled right. Clean!'],
     ['type', 'I lyke my new hat.', 'I like my new hat.', 'Like has a silent e: l-i-k-e.'],
-    ['type', 'Shut the dor.', 'Shut the door.', 'Door has oo: d-o-o-r.'],
+    ['type', 'Shut the doar.', 'Shut the door.', 'Door has oo: d-o-o-r.'],
     ['type', 'A big fishe swam by.', 'A big fish swam by.', 'Fish ends with sh. No e: f-i-s-h.'],
     ['type', 'We ride the trayn.', 'We ride the train.', 'In the middle of a word, the long a sound is ai: t-r-a-i-n.'],
     ['type', 'Look at the mune.', 'Look at the moon.', 'Moon has oo: m-o-o-n.'],
     ['type', 'My hat is blak.', 'My hat is black.', 'Black ends with ck: b-l-a-c-k.'],
     ['type', 'Dovid has a new bik.', 'Dovid has a new bike.', 'Bike has a silent e: b-i-k-e.'],
-    ['type', 'The boat is on the laik.', 'The boat is on the lake.', 'Lake has a silent e: l-a-k-e.'],
+    ['type', 'The boat is on the layk.', 'The boat is on the lake.', 'Lake has a silent e: l-a-k-e.'],
     ['type', 'Mendel ate a peech.', 'Mendel ate a peach.', 'Peach has ea: p-e-a-c-h.'],
     ['type', 'Can you cacth the ball?', 'Can you catch the ball?', 'Catch has tch: c-a-t-c-h.'],
     ['type', 'We sat on the gras.', 'We sat on the grass.', 'Grass ends with ss: g-r-a-s-s.'],
     ['type', 'I like to sleap.', 'I like to sleep.', 'Sleep has ee: s-l-e-e-p.']
+  ],
+  /* S1 Whole Thought (LANG.SENT.L03.01, BOTH: evidence only): the pigeonholes. whole = a whole thought; notyet = a part (no who or no doing);
+     runon = two whole thoughts run together with no mark between them. No apostrophes yet (the next rung). */
+  S1: [
+    ['pick', 'The baker locked his shop.', 'whole', 'notyet|runon', 'It says who (the baker) and what he did (locked his shop). A whole thought.'],
+    ['pick', 'Reb Tzvi read the letter twice.', 'whole', 'notyet|runon', 'It says who (Reb Tzvi) and what he did. A whole thought.'],
+    ['pick', 'The mail cart left at noon.', 'whole', 'notyet|runon', 'It says what (the mail cart) and what it did. A whole thought.'],
+    ['pick', 'Two boys waited by the post office.', 'whole', 'notyet|runon', 'It says who (two boys) and what they did. A whole thought.'],
+    ['pick', 'The box was not on the shelf.', 'whole', 'notyet|runon', 'It says what (the box) and tells about it. A whole thought.'],
+    ['pick', 'Ari found a key.', 'whole', 'notyet|runon', 'It says who (Ari) and what he did. A whole thought.'],
+    ['pick', 'The postman sorted every letter.', 'whole', 'notyet|runon', 'It says who (the postman) and what he did. A whole thought.'],
+    ['pick', 'Under the big table.', 'notyet', 'whole|runon', 'Who? Did what? It does not say. Not yet a whole thought.'],
+    ['pick', 'Ran down the street.', 'notyet', 'whole|runon', 'Who ran? It does not say. Not yet a whole thought.'],
+    ['pick', 'The man with the brown cart.', 'notyet', 'whole|runon', 'What did the man do? It does not say. Not yet a whole thought.'],
+    ['pick', 'Because the box was gone.', 'notyet', 'whole|runon', 'Because ... what happened? It does not finish. Not yet a whole thought.'],
+    ['pick', 'After the bell rang.', 'notyet', 'whole|runon', 'After the bell rang ... what happened? It does not finish. Not yet a whole thought.'],
+    ['pick', 'A letter for the gabbai.', 'notyet', 'whole|runon', 'What about the letter? It does not say. Not yet a whole thought.'],
+    ['pick', 'Walked to the post office.', 'notyet', 'whole|runon', 'Who walked? It does not say. Not yet a whole thought.'],
+    ['pick', 'The bell rang we ran inside.', 'runon', 'whole|notyet', 'Two thoughts: the bell rang. We ran inside. They need a mark between them.'],
+    ['pick', 'Eli saw the cart it was brown.', 'runon', 'whole|notyet', 'Two thoughts: Eli saw the cart. It was brown. They need a mark between them.'],
+    ['pick', 'The shop was shut we went home.', 'runon', 'whole|notyet', 'Two thoughts: the shop was shut. We went home. They need a mark between them.'],
+    ['pick', 'I read the note it was short.', 'runon', 'whole|notyet', 'Two thoughts: I read the note. It was short. They need a mark between them.'],
+    ['pick', 'The postman came he had a letter.', 'runon', 'whole|notyet', 'Two thoughts: the postman came. He had a letter. They need a mark between them.'],
+    ['pick', 'We looked everywhere the box was gone.', 'runon', 'whole|notyet', 'Two thoughts: we looked everywhere. The box was gone. They need a mark between them.'],
+    ['pick', 'It was cold we wore our coats.', 'runon', 'whole|notyet', 'Two thoughts: it was cold. We wore our coats. They need a mark between them.']
+  ],
+  /* A1 Apostrophe Basics, contractions (LANG.MECH.L03.01): the apostrophe takes the place of the missing letter. */
+  A1: [
+    ['fix', 'The box isnt on the shelf.', "The box isn't on the shelf.", "is'nt|isnt'", 'is not: the o goes, and the apostrophe takes its place: isn\'t.'],
+    ['fix', 'We cant find the key.', "We can't find the key.", "ca'nt|cant'", 'can not: the n and o go, and the apostrophe takes their place: can\'t.'],
+    ['fix', 'I dont see the cart.', "I don't see the cart.", "do'nt|dont'", 'do not: the o goes, and the apostrophe takes its place: don\'t.'],
+    ['fix', 'Eli didnt hear the bell.', "Eli didn't hear the bell.", "did'nt|didnt'", 'did not: the o goes, and the apostrophe takes its place: didn\'t.'],
+    ['fix', 'The shop wasnt open today.', "The shop wasn't open today.", "was'nt|wasnt'", 'was not: the o goes, and the apostrophe takes its place: wasn\'t.'],
+    ['fix', 'Thats the brown cart!', "That's the brown cart!", "Tha'ts|Thats'", 'that is: the i goes, and the apostrophe takes its place: that\'s.'],
+    ['fix', 'Im going to the post office.', "I'm going to the post office.", "Im'|I'am", 'I am: the a goes, and the apostrophe takes its place: I\'m.'],
+    ['fix', 'The postman hasnt come yet.', "The postman hasn't come yet.", "has'nt|hasnt'", 'has not: the o goes, and the apostrophe takes its place: hasn\'t.'],
+    ['fix', 'Reb Tzvi couldnt find the note.', "Reb Tzvi couldn't find the note.", "could'nt|couldnt'", 'could not: the o goes, and the apostrophe takes its place: couldn\'t.'],
+    ['fix', 'Lets go to the market.', "Let's go to the market.", "Le'ts|Lets'", 'let us: the u goes, and the apostrophe takes its place: let\'s.'],
+    ['type', 'We dont have the key.', "We don't have the key.", 'do not: the apostrophe takes the place of the o: don\'t.'],
+    ['type', 'The bell didnt ring.', "The bell didn't ring.", 'did not: the apostrophe takes the place of the o: didn\'t.'],
+    ['type', 'I cant open the door.', "I can't open the door.", 'can not: the apostrophe takes the place of n and o: can\'t.'],
+    ['type', 'The cart isnt here.', "The cart isn't here.", 'is not: the apostrophe takes the place of the o: isn\'t.'],
+    ['type', 'Hes at the bakery.', "He's at the bakery.", 'he is: the apostrophe takes the place of the i: he\'s.'],
+    ['type', 'The note wasnt signed.', "The note wasn't signed.", 'was not: the apostrophe takes the place of the o: wasn\'t.'],
+    ['type', 'They havent seen the box.', "They haven't seen the box.", 'have not: the apostrophe takes the place of the o: haven\'t.'],
+    ['type', 'Shmuel doesnt know.', "Shmuel doesn't know.", 'does not: the apostrophe takes the place of the o: doesn\'t.'],
+    ['spot', "We can't find the box.", "We can't find the box.", 'The apostrophe is in its place. Clean!'],
+    ['spot', "The postman didn't come.", "The postman didn't come.", 'The apostrophe is in its place. Clean!'],
+    ['spot', 'The shop isnt open.', "The shop isn't open.", 'is not squeezes into isn\'t. It needs the apostrophe.'],
+    ['spot', "Don't lose the letter.", "Don't lose the letter.", 'The apostrophe is in its place. Clean!'],
+    ['spot', 'The cart wasnt there.', "The cart wasn't there.", 'was not squeezes into wasn\'t. It needs the apostrophe.'],
+    ['spot', 'Eli doesnt have the key.', "Eli doesn't have the key.", 'does not squeezes into doesn\'t. It needs the apostrophe.'],
+    ['spot', 'We havent sent it.', "We haven't sent it.", 'have not squeezes into haven\'t. It needs the apostrophe.'],
+    ['spot', "I'm at the post office.", "I'm at the post office.", 'The apostrophe is in its place. Clean!']
+  ],
+  /* A2 Apostrophe Basics, whose is it? (LANG.MECH.L03.01): one owner 's; more than one owner that ends in s: s'. Every sentence says how
+     many owners (a name, or two, three, both), so only one way is right. */
+  A2: [
+    ['fix', 'Reb Kalmans cart was brown.', "Reb Kalman's cart was brown.", "Kalmans'|Kalmans", 'One owner, Reb Kalman: add \'s.'],
+    ['fix', 'Avis hat fell in the river.', "Avi's hat fell in the river.", "Avis'|Avis", 'One owner, Avi: add \'s.'],
+    ['fix', 'The postmans bag was full.', "The postman's bag was full.", "postmans'|postmans", 'One owner, the postman: add \'s.'],
+    ['fix', 'Both boys bikes were by the gate.', "Both boys' bikes were by the gate.", "boy's|boys's", 'Both boys own them: more than one, ending in s. Add only the apostrophe: boys\'.'],
+    ['fix', 'The three brothers room was clean.', "The three brothers' room was clean.", "brother's|brothers's", 'Three brothers own it: more than one, ending in s. Add only the apostrophe: brothers\'.'],
+    ['fix', 'Eli read Reb Tzvis letter.', "Eli read Reb Tzvi's letter.", "Tzvis'|Tzvis", 'One owner, Reb Tzvi: add \'s.'],
+    ['fix', 'Moshes coat is on the hook.', "Moshe's coat is on the hook.", "Moshes'|Moshes", 'One owner, Moshe: add \'s.'],
+    ['fix', 'The five birds nest was high.', "The five birds' nest was high.", "bird's|birds's", 'Five birds own it: more than one, ending in s. Add only the apostrophe: birds\'.'],
+    ['fix', 'The two teams captains met.', "The two teams' captains met.", "team's|teams's", 'Two teams: more than one, ending in s. Add only the apostrophe: teams\'.'],
+    ['pick', "The boy's coat was wet.", 'one', 'many', "boy's: the apostrophe comes before the s. One owner."],
+    ['pick', "The boys' coats were wet.", 'many', 'one', "boys': the apostrophe comes after the s. More than one owner."],
+    ['pick', "Reb Ephraim's key was lost.", 'one', 'many', "Ephraim's: the apostrophe comes before the s. One owner."],
+    ['pick', "The bakers' carts were in a row.", 'many', 'one', "bakers': the apostrophe comes after the s. More than one owner."],
+    ['pick', "The baker's cart was brown.", 'one', 'many', "baker's: the apostrophe comes before the s. One owner."],
+    ['pick', "The three brothers' room was neat.", 'many', 'one', "brothers': the apostrophe comes after the s. More than one owner."],
+    ['pick', "Avi's note was short.", 'one', 'many', "Avi's: the apostrophe comes before the s. One owner."],
+    ['pick', "The two teams' flags were blue.", 'many', 'one', "teams': the apostrophe comes after the s. More than one owner."],
+    ['type', 'Eli found Shmuels key.', "Eli found Shmuel's key.", 'One owner, Shmuel: add \'s: Shmuel\'s.'],
+    ['type', 'The gabbais note was short.', "The gabbai's note was short.", 'One owner, the gabbai: add \'s: gabbai\'s.'],
+    ['type', 'The two boys bikes were wet.', "The two boys' bikes were wet.", 'Two boys: more than one, ending in s. Add only the apostrophe: boys\'.'],
+    ['type', 'Yosefs letter came today.', "Yosef's letter came today.", 'One owner, Yosef: add \'s: Yosef\'s.'],
+    ['type', 'Reb Tzvis desk was neat.', "Reb Tzvi's desk was neat.", 'One owner, Reb Tzvi: add \'s: Tzvi\'s.'],
+    ['type', 'The four horses cart was big.', "The four horses' cart was big.", 'Four horses: more than one, ending in s. Add only the apostrophe: horses\'.']
   ]
 };
 function gcfWords_(s) { return String(s == null ? '' : s).split(' '); }
@@ -143,17 +224,20 @@ function gcfAnswer_(d) {
   var L = [
     { id: 'M1', ch: 'c1', op: 'case', skill: 'LANG.MECH.L02.01', name: 'Asking or telling: the end mark' },
     { id: 'M2', ch: 'c1', op: 'case', skill: 'LANG.MECH.L02.02', name: 'Big letters for names, days and months' },
-    { id: 'M3', ch: 'c1', op: 'case', skill: 'LANG.MECH.L02.03', name: 'Fix the spelling' }
+    { id: 'M3', ch: 'c1', op: 'case', skill: 'LANG.MECH.L02.03', name: 'Fix the spelling' },
+    { id: 'S1', ch: 'c2', op: 'case', skill: 'LANG.SENT.L03.01', name: 'Whole thought or not yet?' },
+    { id: 'A1', ch: 'c2', op: 'case', skill: 'LANG.MECH.L03.01', name: 'Squeeze it: the apostrophe' },
+    { id: 'A2', ch: 'c2', op: 'case', skill: 'LANG.MECH.L03.01', name: 'Whose is it? The apostrophe' }
   ];
   L.forEach(function (x) { x.items = bank(x.id); });
   GC_GAMES['case'] = {
     id: 'case',
     name: 'The Case Files',
     levels: L,
-    chapters: [{ id: 'c1', name: 'Market Street' }],
+    chapters: [{ id: 'c1', name: 'Market Street' }, { id: 'c2', name: 'The Post Office' }],
     answer: function (lv, d) { return GCF_BANK[lv] ? gcfAnswer_(d) : null; },
-    target: function (grade) { return grade != null && grade <= 3 ? 7000 : grade != null && grade <= 5 ? 6000 : 5000; },
+    target: function () { return 5000; },   /* 5 s a document at every grade: 12 a minute (B1) */
     show: function (lv, d) { return d && d[1] != null ? String(d[1]) : ''; },
-    masters: { 'LANG.MECH.L02.01': ['M1'], 'LANG.MECH.L02.02': ['M2'], 'LANG.MECH.L02.03': ['M3'] }
+    masters: { 'LANG.MECH.L02.01': ['M1'], 'LANG.MECH.L02.02': ['M2'], 'LANG.MECH.L02.03': ['M3'], 'LANG.MECH.L03.01': ['A1', 'A2'] }
   };
 })();
