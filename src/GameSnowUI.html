@@ -313,7 +313,7 @@
   function spray3d(x) { if (!P3 || V.reduce) return; var st = P3.st, T = st.THREE; for (var i = 0; i < 14; i++) { var s0 = st.cutout(puff(), 0.18 + Math.random() * 0.2); s0.position.set(x + (Math.random() - 0.5), 0.2, 4 + Math.random()); s0.userData.v = [(Math.random() - 0.5) * 4, 2 + Math.random() * 3, 1 + Math.random() * 2]; st.scene.add(s0); P3.spray.push({ s: s0, t: 0 }); } }
   function tick3d(dt) {
     if (!P3) return; var st = P3.st, cam = st.camera, k = V.reduce ? 0.5 : 1; P3.t += dt; frameView(cam, st.canvas);
-    var want = P3.state === 'pass' ? 26 : P3.state === 'come' ? 14 : 7;   /* while he chooses he still glides: the snow and trees keep coming */ P3.speed += (want - P3.speed) * Math.min(1, dt * 3);
+    var tk = T && T.tuck ? 1.3 : 1, want = (P3.state === 'pass' ? 26 : P3.state === 'come' ? 14 : 7) * tk;   /* in a tuck he runs faster */   /* while he chooses he still glides: the snow and trees keep coming */ P3.speed += (want - P3.speed) * Math.min(1, dt * 3);
     var dz = P3.speed * dt * k; if (P3.ground.material.map) P3.ground.material.map.offset.y += dz / 8;   /* the snow slides under him: one texture tile is 8 world units */
     P3.rows = P3.rows.filter(function (r) { r.position.z += dz; if (r.position.z > 14) { st.scene.remove(r); return false; } return true; });   /* rows past him leave; shapes and materials are shared, nothing to free */
     P3.travel += dz; while (P3.travel >= RD) { P3.travel -= RD; P3.addRow(-FAR + P3.travel); }
@@ -322,6 +322,8 @@
       P3.gates.forEach(function (q) { q.g.position.z = -70 + 64 * e; }); if (f >= 1) P3.state = 'wait'; }
     else if (P3.state === 'pass') { P3.gates.forEach(function (q) { q.g.position.z += dz; }); if (P3.gates.length && P3.gates[0].g.position.z > 14) { clearGates(); P3.state = 'idle'; } }
     else if (P3.state === 'wait' && !V.reduce) P3.gates.forEach(function (q, i) { q.g.position.y = Math.sin(P3.t * 2 + i) * 0.04; if (q.g.position.z < -3.5) q.g.position.z += dz * 0.1; });   /* the gates creep closer as he glides, never past him */
+    cam.position.y += ((T && T.tuck ? 2.6 : 3.2) - cam.position.y) * Math.min(1, dt * 2);   /* the tuck: lower to the snow */
+    if (P3.state === 'wait' && !V.reduce) { P3.ch = (P3.ch || 0) - dt; if (P3.ch <= 0) { P3.ch = 0.7 + Math.random() * 0.9; SNOW.chatter(); } }
     P3.cx += (P3.tx - P3.cx) * Math.min(1, dt * 5); cam.position.x = P3.cx * 0.85; cam.rotation.z = V.reduce ? 0 : -(P3.tx - P3.cx) * 0.04; if (P3.skis) { P3.skis.rotation.y = V.reduce ? 0 : -(P3.tx - P3.cx) * 0.25; P3.skis.position.y = -0.78 + (V.reduce ? 0 : Math.sin(P3.t * 9) * 0.004 * P3.speed / 14); }
     P3.spray = P3.spray.filter(function (p) { p.t += dt; var v = p.s.userData.v; p.s.position.x += v[0] * dt; p.s.position.y += v[1] * dt; p.s.position.z += v[2] * dt; v[1] -= 9 * dt; if (p.t > 0.9) { st.scene.remove(p.s); return false; } return true; });
     if (P3.glow) { P3.glow.material.emissiveIntensity = 0.75 + 0.5 * Math.abs(Math.sin(P3.t * 6)); }
@@ -345,7 +347,15 @@
       s0.connect(f); f.connect(g); g.connect(c.destination); s0.start(t, Math.random()); s0.stop(t + o.dur + 0.05); } catch (e) {} }
   function thump() { var c = au(); if (!c || !auOn()) return; try { var t = c.currentTime, o0 = c.createOscillator(), g = c.createGain(); o0.type = 'sine'; o0.frequency.setValueAtTime(170, t); o0.frequency.exponentialRampToValueAtTime(60, t + 0.14);
       g.gain.setValueAtTime(0.22 * (V && V.reduce ? 0.6 : 1), t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18); o0.connect(g); g.connect(c.destination); o0.start(t); o0.stop(t + 0.2); } catch (e) {} hiss({ f0: 3200, f1: 2400, q: 2, dur: 0.06, vol: 0.12 }); }
+  function bell(fs, gap, vol) {   /* small sleigh-bell tones, one after another: fs = frequencies in Hz */
+    var c = au(); if (!c || !auOn()) return; try { if (c.state === 'suspended') c.resume(); var t0 = c.currentTime, k = V && V.reduce ? 0.6 : 1;
+      fs.forEach(function (f0, i) { var t = t0 + i * (gap || 0.12); [1, 2.76].forEach(function (h, j) { var o0 = c.createOscillator(), g = c.createGain(); o0.type = 'sine'; o0.frequency.value = f0 * h;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime((vol || 0.12) * k / (j ? 3 : 1), t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + (j ? 0.35 : 0.9)); o0.connect(g); g.connect(c.destination); o0.start(t); o0.stop(t + 1); }); }); } catch (e) {} }
   var SNOW = {
+    lanterns: function () { bell([784, 988, 1175, 1568], 0.14, 0.12); },   /* five clean in a row: the trail lanterns light */
+    tuck: function () { hiss({ f0: 400, f1: 3000, q: 0.6, dur: 1.1, vol: 0.3, type: 'lowpass' }); bell([660, 880], 0.1, 0.07); },   /* he drops into a tuck: the air rushes */
+    streak: function (n) { bell(n >= 10 ? [1047, 1319, 1568] : n >= 5 ? [988, 1319] : [1175], 0.1, 0.08); },
+    chatter: function () { hiss({ f0: 2200 + Math.random() * 900, f1: 1500, q: 3, dur: 0.09, vol: 0.035 }); },   /* the ski edges on hard snow while he glides */
     carve: function () { hiss({ f0: 700, f1: 2600, q: 0.9, dur: 0.5, vol: 0.32 }); setTimeout(function () { thump(); }, 380); },   /* through the gate, then the pole goes in */
     miss: function () { hiss({ f0: 1400, f1: 260, q: 0.7, dur: 0.75, vol: 0.26, type: 'lowpass' }); },   /* a long slide past */
     wind: function (on) { var c = au(); if (AU.wind) { try { var w = AU.wind; w.g.gain.setTargetAtTime(0.0001, c.currentTime, 0.4); setTimeout(function () { try { w.s.stop(); } catch (e) {} }, 1500); } catch (e) {} AU.wind = null; }
@@ -392,8 +402,11 @@
       item: function (it, api) { sayGate(it, api); if (V && V.plan) { toPiece(V.plan[Math.floor(V.gatesSeen / 3) % V.plan.length]); V.gatesSeen++; } V.gate = { words: (((window.TLGAME.state() || {}).round || {}).choices || []).slice(), t: V.t, ok: -1 }; gates3d(it); },   /* the voice leads every gate: he hears it first (design section 7) */
       answer: function (r) {
         if (!V) return;
+        var was = T ? { lit: T.lit, tuck: T.tuck } : {};
         if (r.ok) { V.poles = r.stones || V.poles + 1; if (T) { T.best = Math.max(T.best, r.streak || 0); if (T.ch === 'c2' && r.streak >= 5) T.lit = true; if (T.ch === 'c5' && r.streak >= 5) T.tuck = true; } }
-        try { if (r.ok) SNOW.carve(); else SNOW.miss(); } catch (e) {}
+        else if (T) T.tuck = false;   /* a miss ends the tuck (the lanterns stay lit) */
+        try { if (r.ok) SNOW.carve(); else SNOW.miss();
+          if (r.ok && T) setTimeout(function () { if (!T) return; if (T.lit && !was.lit) SNOW.lanterns(); else if (T.tuck && !was.tuck) SNOW.tuck(); else if (r.streak === 3 || r.streak === 5 || r.streak === 10) SNOW.streak(r.streak); }, 650); } catch (e) {}
         if (V.gate && r.item) V.gate.ok = V.gate.words.indexOf(String(r.item.a));   /* the flat slope lights the right gate too */ answer3d(r);
       },
       roundEnd: function () { SNOW.wind(false); if (V) V.gate = null; if (P3) { P3.state = 'pass'; P3.tx = 0; } },
