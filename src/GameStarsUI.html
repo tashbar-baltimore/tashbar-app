@@ -201,6 +201,18 @@
         var ln = new T.Line(lg, new T.LineBasicMaterial({ color: '#8fa6e8', transparent: true, opacity: 0.22, fog: false })); sc.add(ln); V.fams[k].line = ln;
         var bg = new T.BufferGeometry().setFromPoints([V.sp[F.stars[0]].p, V.sp[F.stars[0]].p]), bl = new T.Line(bg, new T.LineBasicMaterial({ color: '#ffe39a', transparent: true, opacity: 0.95, fog: false })); sc.add(bl); V.fams[k].bright = bl; }
     });
+    /* the Milky Way: a soft band of light across the chart (behind every star), and a thin new moon low over the city */
+    var mw = document.createElement('canvas'); mw.width = 1024; mw.height = 256; var mx = mw.getContext('2d'), sd2 = 5; function r2() { sd2 = (sd2 * 16807) % 2147483647; return sd2 / 2147483647; }
+    for (i = 0; i < 260; i++) { var bx2 = r2() * 1024, by2 = 128 + (r2() - 0.5) * 120 * (0.4 + 0.6 * Math.sin(bx2 / 1024 * Math.PI)), rr2 = 20 + r2() * 60, gg = mx.createRadialGradient(bx2, by2, 0, bx2, by2, rr2);
+      gg.addColorStop(0, 'rgba(' + (r2() < 0.3 ? '255,226,190' : '190,205,255') + ',0.07)'); gg.addColorStop(1, 'rgba(0,0,0,0)'); mx.fillStyle = gg; mx.fillRect(bx2 - rr2, by2 - rr2, rr2 * 2, rr2 * 2); }
+    for (i = 0; i < 1400; i++) { var ax = r2() * 1024, ay = 128 + (r2() + r2() + r2() - 1.5) * 70; mx.fillStyle = 'rgba(255,250,235,' + (0.25 + r2() * 0.6).toFixed(2) + ')'; mx.fillRect(ax, ay, r2() < 0.1 ? 2 : 1, r2() < 0.1 ? 2 : 1); }
+    var ec = mx.getImageData(0, 0, 1024, 256), ed = ec.data; for (var py = 0; py < 256; py++) for (var pxx = 0; pxx < 1024; pxx++) { var fe = Math.min(1, pxx / 160, (1023 - pxx) / 160, py / 50, (255 - py) / 50), ix = (py * 1024 + pxx) * 4 + 3; ed[ix] = ed[ix] * Math.max(0, fe); } mx.putImageData(ec, 0, 0);
+    var mwt = new T.CanvasTexture(mw); mwt.colorSpace = T.SRGBColorSpace;
+    var band = new T.Mesh(new T.PlaneGeometry(520, 130), new T.MeshBasicMaterial({ map: mwt, transparent: true, depthWrite: false, fog: false, blending: T.AdditiveBlending }));
+    band.position.copy(dir(-10, 40, T).multiplyScalar(300).add(V.eye)); band.lookAt(V.eye); band.rotateZ(-0.42); band.renderOrder = -5; sc.add(band);
+    var mc = document.createElement('canvas'); mc.width = mc.height = 256; var mo = mc.getContext('2d'), mg = mo.createRadialGradient(128, 128, 30, 128, 128, 128); mg.addColorStop(0, 'rgba(255,240,200,0.35)'); mg.addColorStop(1, 'rgba(255,240,200,0)'); mo.fillStyle = mg; mo.fillRect(0, 0, 256, 256);
+    mo.fillStyle = '#fff4d0'; mo.beginPath(); mo.arc(128, 128, 40, 0, 7); mo.fill(); mo.globalCompositeOperation = 'destination-out'; mo.beginPath(); mo.arc(146, 118, 38, 0, 7); mo.fill();
+    var mt = new T.CanvasTexture(mc); mt.colorSpace = T.SRGBColorSpace; var moon = new T.Sprite(new T.SpriteMaterial({ map: mt, transparent: true, depthWrite: false, fog: false })); moon.position.copy(dir(48, 9, T).multiplyScalar(200).add(V.eye)); moon.scale.set(34, 34, 1); sc.add(moon);
     V.look = { az: 0, alt: 30, fov: 62 }; V.goal = { az: -30, alt: 34, fov: 66 }; V.T = T;
     S.onFrame(frame); S.start();
   }
