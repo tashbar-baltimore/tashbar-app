@@ -474,7 +474,7 @@ var GCF_BANK = {
     ['spot', 'We are super grateful for your help.', 'We are very grateful for your help.', 'Super is a friendly word. A formal letter says very.'],
     ['spot', 'We received your letter on Monday.', 'We received your letter on Monday.', 'Every word fits a formal letter. Clean!'],
     ['spot', 'The meeting was awesome.', 'The meeting was excellent.', 'Awesome is a friendly word. A formal letter says excellent.'],
-    ['spot', 'The kids helped carry the boxes.', 'The children helped carry the boxes.', 'Kids is a friendly word. A formal letter says children.'],
+    ['spot', 'The guys helped carry the boxes.', 'The men helped carry the boxes.', 'Guys is a friendly word. A formal letter says men.'],
     ['spot', 'Dear members of the council,', 'Dear members of the council,', 'A formal letter opens with Dear. Clean!'],
     ['spot', 'We got your letter on Monday.', 'We received your letter on Monday.', 'Got is a friendly word. A formal letter says received.'],
     ['spot', 'The box was totally safe.', 'The box was completely safe.', 'Totally is a friendly word. A formal letter says completely.'],
@@ -508,14 +508,14 @@ var GCF_BANK = {
     ['pick', 'Mendel climbed up the ladder.', 'up', 'climbed|ladder', 'Climbing a ladder is going up. Up can go.'],
     ['pick', 'The bridge is very unique.', 'very', 'bridge|unique', 'Unique means the only one. Very can go.'],
     ['pick', 'Shmuel whispered quietly.', 'quietly', 'Shmuel|whispered', 'A whisper is always quiet. Quietly can go.'],
-    ['pick', 'The final end of the case is near.', 'final', 'end|case', 'An end is always final. Final can go.'],
+    ['pick', 'Shmuel shrugged his shoulders.', 'his shoulders', 'Shmuel|shrugged', 'You can only shrug your shoulders. His shoulders can go.'],
     ['pick', 'Moshe rose up from his chair.', 'up', 'rose|chair', 'Rose already means went up. Up can go.'],
     ['pick', 'The clerk circled around the hall.', 'around', 'circled|hall', 'Circled already means went around. Around can go.'],
     ['pick', 'The free gift was a new pen.', 'free', 'gift|pen', 'A gift is always free. Free can go.'],
     ['pick', 'Dov combined the notes together.', 'together', 'combined|notes', 'Combined already means put together. Together can go.'],
     ['pick', 'The box was square in shape.', 'in shape', 'square|box', 'Square is already a shape. In shape can go.'],
     ['pick', 'We will plan ahead for Pesach.', 'ahead', 'plan|Pesach', 'Planning is always ahead. Ahead can go.'],
-    ['pick', 'The end result was good news.', 'end', 'result|news', 'A result comes at the end. End can go.']
+    ['pick', 'Avi first began the search at noon.', 'first', 'began|noon', 'Began already means did it first. First can go.']
   ],
   /* W2 Cut the Clutter, one strong word (LANG.USE.L08.01): one strong word for a weak phrase (d[5] is the phrase the page lights up). */
   W2: [
@@ -577,7 +577,7 @@ var GCF_BANK = {
     ['spot', 'Everyone thanked Reb Ephraim, and the families had food.', 'Everyone thanked Reb Ephraim, and the families had food.', 'Two sentences joined with and, with a comma. Clean!'],
     ['spot', 'The box was safe the whole time.', 'The box was safe the whole time.', 'Every word and mark is right. Clean!'],
     ['spot', 'The boys was proud of the front page.', 'The boys were proud of the front page.', 'The boys is more than one: were.'],
-    ['spot', 'After the meeting the clerk read the letter.', 'After the meeting, the clerk read the letter.', 'After the meeting is the opening. A comma goes after it.'],
+    ['spot', 'When the long meeting ended the clerk read the letter.', 'When the long meeting ended, the clerk read the letter.', 'When the long meeting ended is the opening. A comma goes after it.'],
     ['spot', '"We found it!" said the baker.', '"We found it!" said the baker.', 'Talking marks around his exact words. Clean!'],
     ["spot", "The town will never forget it's missing box.", 'The town will never forget its missing box.', 'The box belongs to the town: its. No apostrophe.'],
     ['spot', 'Who moved the box. Now we know.', 'Who moved the box? Now we know.', 'Who asks. An asking sentence ends with ?'],
