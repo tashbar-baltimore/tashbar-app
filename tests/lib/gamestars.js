@@ -148,7 +148,15 @@ function server() {
   if (at.some((x, i) => i && x < at[i - 1])) f('the levels must follow the Chumash ladder in order');
   if (Object.keys(ev('GC_GAMES.stars.masters')).length) f('LK.CHU is a BOTH unit: the lesson check decides mastery, so masters stays empty (GAME-PLAN section 8)');
   if (ev('gcRight_(GC_GAMES.stars, "A1", ' + JSON.stringify(L[1].items[0]) + ')') !== null || ev('gcRight_(GC_GAMES.stars, "A1", ["aim", "אוֹר", "darkness", "d1"])') !== null) f('an item that is not in its level must be refused');
-  if (!fails.length) oks.push('star chart (server): ' + n + ' items in ' + L.length + ' levels, each with one right answer; the sky is fixed (one family per star); no Divine Name; levels in Chumash ladder order; evidence only (BOTH)');
+  /* the page's chart (src/GameStarsUI.html FAM) holds the server's families exactly: the same stars in the same families, so a key in the sky is always the server's answer; and no Divine Name on the page either */
+  const ui = fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'GameStarsUI.html'), 'utf8'), fm = /var FAM = (\{[\s\S]*?\n  \});/.exec(ui);
+  if (!fm) f('src/GameStarsUI.html must keep its chart in "var FAM = { ... };"');
+  else { let PF = {}; try { PF = vm.runInNewContext('(' + fm[1] + ')'); } catch (e) { f('the page chart could not be read: ' + e); }
+    Object.keys(FAM).forEach(k => { const a = JSON.stringify(FAM[k].stars), b = JSON.stringify((PF[k] || {}).stars); if (a !== b) f('the page chart\'s family ' + k + ' is ' + b + ', the server\'s is ' + a + ' (keep them the same)'); });
+    Object.keys(PF).forEach(k => { if (!FAM[k]) f('the page chart has a family the server does not: ' + k); }); }
+  const uh = strip(ui).split(/\n/).map((s, i) => NAME.test(s) ? i + 1 : 0).filter(Boolean);
+  if (uh.length) f('a Divine Name form on line ' + uh.join(', ') + ' of src/GameStarsUI.html (master prompt L3)');
+  if (!fails.length) oks.push('star chart (server): ' + n + ' items in ' + L.length + ' levels, each with one right answer; the sky is fixed (one family per star); no Divine Name; the page chart matches the server; levels in Chumash ladder order; evidence only (BOTH)');
   return { fails, oks };
 }
 module.exports = { server };
