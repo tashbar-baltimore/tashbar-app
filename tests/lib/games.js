@@ -190,12 +190,13 @@ function server() {
     return { n: n, bad: bad.slice(0, 5), odd: odd.slice(0, 5), rows: G._chk, masters: G.masters, foreign: gcRight_(G, 'K1', [3, 7]) }; })()`);
   if (hb.missing) f('The Harbour Pilot (GC_GAMES.harbour) did not load');
   else {
-    const T = 1000000, sc = x => Math.round(Number(x) * T);   /* the item's numbers as whole millionths: exact for these items */
+    const T = 1000000n, sc = x => BigInt(Math.round(Number(x) * 1000000));   /* the item's numbers as whole millionths, in BigInt: exact for these items */
     const wrong = hb.rows.filter(([op, x, y, a]) => { const X = sc(x), Y = sc(y), A = sc(a);
       if (op === '+') return A !== X + Y; if (op === '-') return A !== X - Y;
       if (op === '×') return A * T !== X * Y;
-      if (op === '÷' || op === 'f.' || op === '%.') return A * Y !== X * T;
-      if (op === 'f%') return A * Y !== X * 100 * T;
+      if (op === '÷' || op === 'f.') return A * Y !== X * T;
+      if (op === 'h') return A !== X * 100n;   /* 0.3 is 30 hundredths */
+      if (op === 'm') return A !== Y;   /* $7.78: 78 hundredths */
       return true; });
     if (hb.bad.length || hb.odd.length || wrong.length) f('Harbour Pilot answers: ' + hb.bad.concat(hb.odd, wrong.slice(0, 5).map(r => r[4] + ' ' + JSON.stringify([r[1], r[2]]) + ' -> ' + r[3])).join('; '));
     if (hb.foreign !== null) f('Harbour Pilot: an item not in its level must be refused');
@@ -421,6 +422,9 @@ async function harbourPage(pg) {
     const ctx = { window: { TLGAME: { has: () => false, register: o => { reg = o; } } }, setInterval: () => 0, document: {}, Math, Number, String, JSON };
     try { vm.runInNewContext(src, ctx); } catch (e) { fails.push('harbour: GameHarbourUI.html did not run: ' + e.message); }
     if (reg) { let n = 0; const wrong = []; view.levels.forEach(l => l.items.forEach((d, i) => { n++; const a = String(reg.answer(l, d)); if (a !== view.key[l.id][i]) wrong.push(l.id + ' ' + JSON.stringify(d) + ': page ' + a + ', server ' + view.key[l.id][i]); }));
+      const give = []; view.levels.forEach(l => l.items.forEach((d, i) => { const a = view.key[l.id][i], A = Number(a) < 0 ? '−' + a.slice(1) : a, st = (reg.howTo({ lv: l.id, d: d, op: l.op, a: a }).steps || []).slice(0, -1).join(' | ');
+        if (new RegExp('(=|is) ' + A.replace(/[.]/g, '\\.') + '([^0-9]|$)').test(st)) give.push(l.id + ' ' + JSON.stringify(d) + ': ' + st); }));
+      if (give.length) fails.push('harbour: How to do it must never say the answer of his own item (' + give.length + ', e.g. ' + give.slice(0, 2).join('; ') + ')');
       if (wrong.length) fails.push('harbour: the page and the server must agree on every answer (' + wrong.length + ' of ' + n + ' differ, e.g. ' + wrong.slice(0, 3).join('; ') + ')'); } }
   for (const vp of [{ width: 1366, height: 768 }, { width: 390, height: 844 }]) {
     await pg.setViewportSize(vp); const at = 'harbour page ' + vp.width + 'px: ';

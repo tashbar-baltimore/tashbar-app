@@ -3,37 +3,44 @@
    The story: Erev Shabbos, and the shul's delivery (the challah flour, the wine, the fish) is still on the boat. He is the pilot. Every right
    number is the channel he calls: the gate's buoys light and the boat glides through. 20 gates bring the crate to the dock. A miss never breaks
    the story: the boat stops at the buoys, the picture of WHY shows for 2 seconds, and that number comes back soon. Chapters have their own
-   look and their own twist: the Inner Harbour (calm water), the Crane Docks (crates of 10, 100 and 1000 hang from the crane), the Ice Channel
-   (ice floes and the depth line below 0) and the Tide Gauge (the tide pole fills as a fraction, a decimal and a percent).
+   look, in the ladder's order: the Inner Harbour (calm water), the Tide Gauge (the tide pole fills in tenths and hundredths), the Crane Docks
+   (crates of 10, 100 and 1000 hang from the crane) and the Ice Channel (ice floes and the depth line below 0).
    Drawn in code on one canvas (a top-down harbour, nothing downloaded; it stays still for "reduce motion"). The pad and cards are the core's
    (src/GameCoreUI.html, with its minus and point keys); this file draws behind them, says each fact, and gives its How to do it box and picture.
    No people's faces, no words in the picture, nothing that looks like another religion's building. No double slash in this file. */
 (function () {
   if (!window.TLGAME || window.TLGAME.has('harbour')) return;
   function clean(x) { return Number(Number(x).toFixed(6)); }
-  function calc(op, a, b) { return op === '+' ? clean(a + b) : op === '-' ? clean(a - b) : op === '×' ? clean(a * b) : op === '÷' ? clean(a / b) : op === 'f%' ? clean(a / b * 100) : op === 'f.' || op === '%.' ? clean(a / b) : NaN; }
+  function calc(op, a, b) { return op === '+' ? clean(a + b) : op === '-' ? clean(a - b) : op === '×' ? clean(a * b) : op === '÷' ? clean(a / b) : op === 'f%' ? clean(a / b * 100) : op === 'f.' || op === '%.' ? clean(a / b) : op === 'h' ? clean(a * 100) : op === 'm' ? b : NaN; }
   function sn(n) { return n < 0 ? '−' + (-n) : String(n); }   /* a minus sign a boy reads */
   function sp(n) { return n < 0 ? '(' + sn(n) + ')' : String(n); }   /* a negative number after a sign goes in brackets */
   function say(n) { return n < 0 ? 'negative ' + (-n) : String(n); }
   var OPS = { '+': '+', '-': '−', '×': '×', '÷': '÷' }, OPW = { '+': 'plus', '-': 'minus', '×': 'times', '÷': 'divided by' };
-  function text(op, a, b) { if (op === 'f%') return a + '/' + b + ' = ? %'; if (op === 'f.') return a + '/' + b + ' as a decimal'; if (op === '%.') return a + '% as a decimal'; return sn(a) + ' ' + OPS[op] + ' ' + sp(b); }
-  function fact(op, a, b) { var r = calc(op, a, b); if (op === 'f%') return a + '/' + b + ' = ' + r + '%'; if (op === 'f.') return a + '/' + b + ' = ' + r; if (op === '%.') return a + '% = ' + r; return sn(a) + ' ' + OPS[op] + ' ' + sp(b) + ' = ' + sn(r); }
+  function money(d, c) { return '$' + d + '.' + (c < 10 ? '0' : '') + c; }
+  function text(op, a, b) { if (op === 'h') return a + ' = ? hundredths'; if (op === 'm') return money(a, b) + ': how many cents?'; if (op === 'f%') return a + '/' + b + ' = ? %'; if (op === 'f.') return a + '/' + b + ' as a decimal'; if (op === '%.') return a + '% as a decimal'; return sn(a) + ' ' + OPS[op] + ' ' + sp(b); }
+  function fact(op, a, b) { var r = calc(op, a, b); if (op === 'h') return a + ' = ' + r + ' hundredths'; if (op === 'm') return money(a, b) + ' = ' + a + ' dollars and ' + r + ' cents'; if (op === 'f%') return a + '/' + b + ' = ' + r + '%'; if (op === 'f.') return a + '/' + b + ' = ' + r; if (op === '%.') return a + '% = ' + r; return sn(a) + ' ' + OPS[op] + ' ' + sp(b) + ' = ' + sn(r); }
 
   /* ---------- How to do it: 2-3 steps for THIS kind of fact (they stop before the answer), and a worked example on other numbers ---------- */
   function steps(lv, a, b) {
-    var op = lv.op;
-    if (op === '+' && b > 0 && a > 0 && b < 10) { var up = 10 - a % 10; return ['Make the next ten first: ' + a + ' + ' + up + ' = ' + (a + up) + '.', 'You still have ' + (b - up) + ' left to add.', 'Add it to ' + (a + up) + '.']; }
-    if (op === '+' && a > 0 && b > 0) { var r10 = Math.ceil(b / 10) * 10; return ['Round ' + b + ' up to ' + r10 + '. That is ' + (r10 - b) + ' too many.', 'Add the ten: ' + a + ' + ' + r10 + ' = ' + (a + r10) + '.', 'Take away the ' + (r10 - b) + ' extra.']; }
-    if (op === '-' && a > 0 && b > 0) { var r = Math.ceil(b / 10) * 10; return ['Round ' + b + ' up to ' + r + '. That takes away ' + (r - b) + ' too many.', 'Take away the ten: ' + a + ' − ' + r + ' = ' + (a - r) + '.', 'Give back the ' + (r - b) + ' extra.']; }
+    var op = lv.op, H = String(lv.id || '').charAt(0) === 'H';
+    if (H && op === '+' && b < 10) { var up = 10 - a % 10; if (b === up) return ['Look at the ones: ' + (a % 10) + ' and ' + b + '.', 'Do they make exactly 10? Then the answer is the next ten.'];
+      return ['Make the next ten first: ' + a + ' + ' + up + ' = ' + (a + up) + '.', 'You still have ' + (b - up) + ' left to add.', 'Add it to ' + (a + up) + '.']; }
+    if (H && op === '+') { var r10 = Math.ceil(b / 10) * 10; return ['Round ' + b + ' up to ' + r10 + '. That is ' + (r10 - b) + ' too many.', 'Add ' + r10 + ': ' + a + ' + ' + r10 + ' = ' + (a + r10) + '.', 'Take away the ' + (r10 - b) + ' extra.']; }
+    if (H && op === '-') { var r = Math.ceil(b / 10) * 10; return ['Round ' + b + ' up to ' + r + '. That takes away ' + (r - b) + ' too many.', 'Take away ' + r + ': ' + a + ' − ' + r + ' = ' + sn(a - r) + '.', 'Give back the ' + (r - b) + ' extra.']; }
     if (op === '+' || op === '-') {   /* integers: think of the depth line, 0 is sea level */
       var mv = op === '+' ? b : -b;
       return ['Start at ' + sn(a) + ' on the depth line. 0 is sea level.', op === '-' && b < 0 ? 'Taking away a negative is the same as adding: move UP ' + (-b) + '.' : mv >= 0 ? 'Move UP ' + mv + '.' : 'Move DOWN ' + (-mv) + '.', 'Where you stop is the answer.'];
     }
-    if (op === '×') { var z = String(b).length - 1; return [b + ' has ' + z + (z === 1 ? ' zero' : ' zeros') + ', so every digit moves ' + z + (z === 1 ? ' place' : ' places') + ' to the LEFT.', String(a).indexOf('.') >= 0 ? 'The point jumps ' + z + ' to the right. Fill empty places with 0.' : 'Write ' + a + ' and put ' + z + (z === 1 ? ' zero' : ' zeros') + ' after it.']; }
-    if (op === '÷') { var z2 = String(b).length - 1; return [b + ' has ' + z2 + (z2 === 1 ? ' zero' : ' zeros') + ', so every digit moves ' + z2 + (z2 === 1 ? ' place' : ' places') + ' to the RIGHT.', 'The point jumps ' + z2 + ' to the left. Fill empty places with 0.']; }
-    if (op === 'f%') return ['Percent means out of 100.', 'What do you times ' + b + ' by to make 100? Times ' + (100 / b) + '.', 'Times the top by the same: ' + a + ' × ' + (100 / b) + '.'];
-    if (op === 'f.') return ['First make it out of 100: what times ' + b + ' makes 100? Times ' + (100 / b) + '.', 'Times the top by the same: ' + a + ' × ' + (100 / b) + '.', 'That many hundredths, written as a decimal.'];
-    return ['Percent means out of 100: ' + a + '% is ' + a + ' hundredths.', 'Hundredths go two places after the point.', a < 10 ? 'One digit? Put a 0 first: 0.0' + a + '.' : 'Write 0. and then the two digits.'];
+    var z = String(b).length - 1, pl = z + (z === 1 ? ' place' : ' places');
+    if (op === '×') return ['Count the zeros in ' + b + ': ' + z + '.', String(a).indexOf('.') >= 0 ? 'Move every digit ' + pl + ' to the LEFT. The point stays, so it looks like the point jumps right.' : 'Move every digit ' + pl + ' to the LEFT. Fill the empty places with 0.'];
+    if (op === '÷' && a % b === 0) return ['Count the zeros in ' + b + ': ' + z + '.', 'Cross out ' + z + (z === 1 ? ' zero' : ' zeros') + ' from the end of ' + a + '.'];
+    if (op === '÷') return ['Count the zeros in ' + b + ': ' + z + '.', 'Move every digit ' + pl + ' to the RIGHT, past the point.', 'No digit in the ones place? Write 0 there.'];
+    var ex = a === 7 ? 4 : 7;
+    if (op === 'h') { var e = [3, 4, 7].filter(function (x) { return a !== x / 10 && a !== x / 100; })[0]; return ['The first digit after the point is tenths. The second is hundredths.', 'Ten hundredths make one tenth.', 'Like this: 0.' + e + ' is ' + e + '0 hundredths, and 0.0' + e + ' is ' + e + ' hundredths.']; }
+    if (op === 'm') return ['A cent is one hundredth of a dollar.', 'The two digits after the point are the cents.'];
+    if (b === 10) return ['Tenths go 1 place after the point.', 'Like this: ' + ex + ' tenths is 0.' + ex + '.'];
+    if (b === 100) return ['Hundredths go 2 places after the point.', 'Only one digit? Put a 0 in the tenths place first.', 'Like this: ' + ex + ' hundredths is 0.0' + ex + '.'];
+    return ['What number times ' + b + ' makes 100? It is ' + (100 / b) + '.', 'Times the top number by the same number: ' + a + ' × ' + (100 / b) + '.', 'That many hundredths. Hundredths go 2 places after the point.'];
   }
   function lvOf(id) { try { return window.TLGAME.state().view.levels.filter(function (l) { return l.id === id; })[0]; } catch (e) { return null; } }
   function example(it) {
@@ -46,7 +53,7 @@
   function svg(w, h, body, label) { return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="' + Math.min(w, 320) + '" role="img" aria-label="' + label + '">' + body + '</svg>'; }
   function t(x, y, s, c, sz) { return '<text x="' + x + '" y="' + y + '" font-size="' + (sz || 15) + '" font-weight="700" text-anchor="middle" fill="' + (c || '#1d3a5c') + '">' + s + '</text>'; }
   function jumps(a, hops, label) {   /* a number line from a, with a hop for each step [size, sign] */
-    var pts = [a]; hops.forEach(function (h) { pts.push(pts[pts.length - 1] + h); });
+    hops = hops.filter(function (h) { return h !== 0; }); var pts = [a]; hops.forEach(function (h) { pts.push(pts[pts.length - 1] + h); });
     var lo = Math.min.apply(null, pts), hi = Math.max.apply(null, pts), W = 320, x = function (v) { return 20 + (hi === lo ? 140 : (v - lo) / (hi - lo) * 280); }, out = '<line x1="10" y1="70" x2="310" y2="70" stroke="#1d3a5c" stroke-width="3"/>';
     pts.forEach(function (v, i) { out += '<circle cx="' + x(v) + '" cy="70" r="5" fill="' + (i === pts.length - 1 ? '#e8a92e' : '#3d7fd0') + '"/>' + t(x(v), 95, sn(v)); });
     hops.forEach(function (h, i) { var x0 = x(pts[i]), x1 = x(pts[i + 1]), m = (x0 + x1) / 2; out += '<path d="M' + x0 + ' 64 Q' + m + ' 18 ' + x1 + ' 64" fill="none" stroke="' + (h > 0 ? '#2e8b57' : '#c0563b') + '" stroke-width="3"/>' + t(m, 26, (h > 0 ? '+' : '−') + Math.abs(h), h > 0 ? '#2e8b57' : '#c0563b'); });
@@ -61,13 +68,13 @@
     return svg(240, H, '<defs><marker id="hb-ar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1d3a5c"/></marker></defs>' + out, 'depth line');
   }
   function columns(a, b, op) {   /* place-value columns: the digits slide, the point stays */
-    var r = calc(op, a, b), names = ['1000', '100', '10', '1', '.', '1/10', '1/100'];
+    var r = calc(op, a, b), names = ['10000', '1000', '100', '10', '1', '.', '1/10', '1/100'];
     function row(n, yy, c) { var s = String(n), parts = s.split('.'), ip = parts[0], fp = parts[1] || '', o = '';
-      for (var i = 0; i < ip.length; i++) o += t(30 + (3 - (ip.length - 1 - i)) * 44, yy, ip.charAt(i), c, 22);
-      o += t(30 + 4 * 44, yy, fp ? '.' : '', c, 22); for (var j = 0; j < fp.length; j++) o += t(30 + (5 + j) * 44, yy, fp.charAt(j), c, 22); return o; }
+      for (var i = 0; i < ip.length; i++) o += t(30 + (4 - (ip.length - 1 - i)) * 44, yy, ip.charAt(i), c, 22);
+      o += t(30 + 5 * 44, yy, fp ? '.' : '', c, 22); for (var j = 0; j < fp.length; j++) o += t(30 + (6 + j) * 44, yy, fp.charAt(j), c, 22); return o; }
     var out = ''; names.forEach(function (n, i) { out += t(30 + i * 44, 20, n, '#6b7c93', 11); });
-    out += row(a, 56, '#3d7fd0') + row(r, 104, '#b7791f') + t(160, 80, (op === '×' ? '× ' : '÷ ') + b + (op === '×' ? ': digits move left' : ': digits move right'), '#1d3a5c', 13);
-    return svg(320, 118, out, 'place value columns');
+    out += row(a, 56, '#3d7fd0') + row(r, 104, '#b7791f') + t(182, 80, (op === '×' ? '× ' : '÷ ') + b + (op === '×' ? ': digits move left' : ': digits move right'), '#1d3a5c', 13);
+    return svg(364, 118, out, 'place value columns');
   }
   function grid(pct) {   /* 100 squares, the percent filled */
     var out = ''; for (var i = 0; i < 100; i++) { var r = Math.floor(i / 10), c = i % 10; out += '<rect x="' + (6 + c * 16) + '" y="' + (6 + r * 16) + '" width="14" height="14" rx="2" fill="' + (i < pct ? '#3d7fd0' : '#e6eef7') + '"/>'; }
@@ -81,13 +88,15 @@
     }
     if (op === '+' || op === '-') return depth(a, b, op) + '<div>' + fact(op, a, b) + '</div>';
     if (op === '×' || op === '÷') return columns(a, b, op) + '<div>' + fact(op, a, b) + '</div>';
+    if (op === 'h') return grid(r) + '<div>' + a + ' fills ' + r + ' of 100 squares: ' + r + ' hundredths.</div>';
+    if (op === 'm') return grid(b) + '<div>' + b + ' cents is ' + b + ' of the 100 cents in a dollar.</div>';
     var pct = op === '%.' ? a : clean(a / b * 100);
     return grid(pct) + '<div>' + (op === '%.' ? a + ' of 100 squares is ' + r + '.' : a + '/' + b + ' fills ' + pct + ' of 100 squares: ' + (op === 'f%' ? pct + '%' : r) + '.') + '</div>';
   }
 
   /* ---------- the harbour (top-down, drawn in code) ---------- */
   var C = null, X = null, V = null, GAP = 150;
-  var LOOK = { c1: { w0: '#5fb6e3', w1: '#2f86c4', land: '#e9d8a6' }, c2: { w0: '#5aa9d6', w1: '#2a77b0', land: '#d9cfb8' }, c3: { w0: '#9fd3ee', w1: '#5d9fc8', land: '#f4f8fb' }, c4: { w0: '#58b3d8', w1: '#237aa8', land: '#e3d3a2' } };
+  var LOOK = { c1: { w0: '#58b3d8', w1: '#237aa8', land: '#e3d3a2' }, c2: { w0: '#5aa9d6', w1: '#2a77b0', land: '#d9cfb8' }, c3: { w0: '#9fd3ee', w1: '#5d9fc8', land: '#f4f8fb' } };
   function W0() { return { w: 0, h: 0, dpr: 1, t: 0, last: 0, need: 20, gates: 0, boat: 0, boatT: 0, miss: -9, sail: 0, horn: -9, burst: [], mode: 'intro', ch: 'c1', raf: 0, reduce: false, flat: false, done: 0, seed: 5, cam: 0 }; }
   function size() { if (!C) return; var r = C.parentNode.getBoundingClientRect(); V.dpr = Math.min(window.devicePixelRatio || 1, 1.5); V.w = Math.max(320, r.width); V.h = Math.max(320, r.height); C.width = Math.round(V.w * V.dpr); C.height = Math.round(V.h * V.dpr); X.setTransform(V.dpr, 0, 0, V.dpr, 0, 0); }
   function wide() { return V.w >= 760 && V.w / V.h >= 1.2; }
@@ -104,7 +113,7 @@
     var L = LOOK[V.ch] || LOOK.c1, top = V.h * 0.1;
     X.fillStyle = L.land; X.fillRect(0, 0, V.w, top); X.fillStyle = 'rgba(0,0,0,.12)'; X.fillRect(0, top - 6, V.w, 6);
     for (var i = -1; i < V.w / 90 + 2; i++) { var x = ((i * 90 - V.cam * 0.9) % (V.w + 90) + V.w + 90) % (V.w + 90) - 45; X.fillStyle = '#6b5a45'; X.beginPath(); X.arc(x, top - 12, 6, 0, Math.PI * 2); X.fill(); }
-    if (V.ch === 'c2') crane(); if (V.ch === 'c3') ice(); if (V.ch === 'c4') gauge();
+    if (V.ch === 'c1') gauge(); if (V.ch === 'c2') crane(); if (V.ch === 'c3') ice();
   }
   function crane() {   /* the Crane Docks: tall cranes on the quay, a crate hanging over the lane */
     for (var i = 0; i < 3; i++) { var x = ((i * 380 + 120 - V.cam * 0.7) % (V.w + 380) + V.w + 380) % (V.w + 380) - 190;
@@ -164,22 +173,25 @@
   window.TLGAME.register({
     id: 'harbour',
     name: 'The Harbour Pilot',
-    subj: 'Math', icon: '⛵', blurb: 'Grades 5-8 number facts: every right number steers the boat through a gate',
+    subj: 'Math', icon: '⛵', blurb: 'Grades 6-7 decimals, powers of ten and integers: every right number steers the boat through a gate',
     story: { lines: ['It is Erev Shabbos, and the shul\'s delivery is still on the boat.', 'You are the pilot. Call the right number and the boat sails through that gate.', 'Bring every crate to the dock before Shabbos.'], say: 'It is Erev Shabbos, and the shul\'s delivery is still on the boat. You are the pilot. Call the right number and the boat sails through that gate. Bring every crate to the dock before Shabbos.' },
     pad: { neg: true, dot: true },
-    covers: /^(MATH\.PV\.L06\.01|MATH\.NUM\.L07\.0[13]|MATH\.FRAC\.L06\.02)$/,   /* the core's door at the end of these lessons: "Practice game: The Harbour Pilot" */
+    covers: /^(MATH\.PV\.L06\.01|MATH\.NUM\.L07\.01|MATH\.FRAC\.L06\.02)$/,   /* the core's door at the end of these lessons: "Practice game: The Harbour Pilot" */
     words: { level: 'run', Level: 'Run', levels: 'runs', unit: 'gate', units: 'gates', Units: 'Gates', item: 'number', trail: 'harbour', build: 'Sail', builds: 'sails', built: 'sailed', crossed: 'Crate delivered!', higher: 'The harbour lights up!', rule: 'Each right number takes the boat through a gate. 20 gates bring the crate to the dock.' },
     answer: function (lv, d) { var l = typeof lv === 'string' ? lvOf(lv) : lv; return calc(l && l.op, d[0], d[1]); },   /* the core passes the level (with its op) */
     show: function (it) {
       var a = it.d[0], b = it.d[1], op = it.op;
       if (op === 'f%') return { pre: a + '/' + b + ' = ', post: ' %', text: a + '/' + b + ' = ?%', say: a + ' over ' + b + ' is what percent?' };
       if (op === 'f.') return { pre: a + '/' + b + ' = ', text: a + '/' + b + ' as a decimal', say: a + ' over ' + b + ' as a decimal' };
+      if (op === 'h') return { pre: a + ' = ', post: ' hundredths', text: a + ' is how many hundredths?', say: a + ' is how many hundredths?' };
+      if (op === 'm') return { pre: money(a, b) + ' = ' + a + ' dollars and ', post: ' cents', text: money(a, b) + ' is ' + a + ' dollars and how many cents?', say: a + ' dollars ' + b + '. How many cents after the ' + a + ' dollars?', long: true };
+      if (it.lv === 'K5') return { pre: b + ' cans at $' + a + ' each = $', text: b + ' cans at $' + a + ' each. How many dollars in all?', say: b + ' cans at ' + a + ' dollars each. How many dollars in all?', long: true };
       if (op === '%.') return { pre: a + '% = ', text: a + '% as a decimal', say: a + ' percent as a decimal' };
       return { text: text(op, a, b), say: say(a) + ' ' + OPW[op] + ' ' + say(b) };
     },
-    howTo: function (it) { var lv = lvOf(it.lv) || { op: it.op }; return { steps: steps(lv, it.d[0], it.d[1]).concat(['Now you try: ' + text(lv.op, it.d[0], it.d[1]) + '.']), example: example(it) }; },
+    howTo: function (it) { var lv = lvOf(it.lv) || { op: it.op, id: it.lv }; return { steps: steps(lv, it.d[0], it.d[1]).concat(['Now you try: ' + text(lv.op, it.d[0], it.d[1]) + '.']), example: example(it) }; },
     why: why,
-    hud: function (R) { var ch = (R && R.lv && (lvOf(R.lv) || {}).ch) || ''; var goal = { c1: 'Goal: bring the challah flour to the dock', c2: 'Goal: steer past the cranes', c3: 'Goal: cross the Ice Channel', c4: 'Goal: fill the tide gauge' }[ch]; return goal && window.TLK ? TLK.pill('now', goal) : ''; },
+    hud: function (R) { var ch = (R && R.lv && (lvOf(R.lv) || {}).ch) || ''; var goal = { c1: 'Goal: fill the tide gauge', c2: 'Goal: steer past the cranes', c3: 'Goal: cross the Ice Channel' }[ch]; return goal && window.TLK ? TLK.pill('now', goal) : ''; },
     endLines: function (s) { var l = []; if (s && s.stones != null) l.push(s.stones + ' of ' + (s.need || 20) + ' gates sailed.'); if (s && s.stones >= (s.need || 20)) l.push('The crate is on the dock!'); return l; },
     world: {
       mount: function (el, api) { V = W0(); V.reduce = !!api.reduce; V.flat = !!api.flat; C = document.createElement('canvas'); C.setAttribute('aria-hidden', 'true'); el.appendChild(C); X = C.getContext('2d'); size(); window.addEventListener('resize', size); V.raf = requestAnimationFrame(frame); },
