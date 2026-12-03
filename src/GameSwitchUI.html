@@ -404,7 +404,7 @@
       'LANG.GRAM.L04.04', 'LANG.GRAM.L04.05', 'LANG.GRAM.L04.06', 'LANG.GRAM.L04.07'],   /* every rung a level drills: its lesson's Done screen opens this game */
     input: 'choices',
     words: { level: 'line', Level: 'Line', levels: 'lines', unit: 'car', units: 'cars', Units: 'Cars', item: 'car', trail: 'yard', build: 'Open', builds: 'opens', built: 'opened',
-      crossed: 'Train away on time!', higher: 'The station grows!', rule: 'Each car on the right track joins the train. 20 cars and the train leaves.', picked: 'You sent it to' },
+      crossed: 'Train away on time!', higher: 'The station grows!', rule: 'Each car on the right track joins the train. 20 cars and the train leaves.', get picked() { var R = (window.TLGAME.state() || {}).round; return R && R.item && PAIR[R.item.op] ? 'You picked' : 'You sent it to'; } },   /* a word-lever line: "You picked"; a track line: "You sent it to" */
     story: { lines: ['The Golden City station is opening new lines. The trains must run on time!', 'Word cars roll in all day. Reb Yona the stationmaster needs a sharp signalman.', 'Read each car, throw the switch, and send it down the right track.'],
       say: 'The Golden City station is opening new lines. The trains must run on time! Word cars roll in all day. Reb Yona the stationmaster needs a sharp signalman. Read each car, throw the switch, and send it down the right track.' },
     answer: function (lv, d) { var op = opOf(lv); if (PAIR[op]) return String(d[1]); var t = TR[op]; return !t || t.indexOf(d[1]) < 0 ? '' : String(d[1]); },

@@ -247,6 +247,7 @@ async function page(pg) {
             { const nl = { pos4: 4, agr: 2, form: 2, fix: 2, ppt: 3, pos3: 3, time: 3, num: 2, grp: 2, adv: 2, abs: 2 }[(TLGAME.state().view.levels.find(l => l.id === id) || {}).op]; if (document.querySelectorAll('#tlg [data-tlg="c"]').length !== nl) bad('line ' + id + ': ' + nl + ' levers'); } tilesFit();
             tap('[data-tlg="how"]'); await waitFor(() => Q('#tlg .tlg-steps')); if (!Q('#tlg .tlg-ex') || /undefined|NaN/.test(Q('#tlg .tlg-panel').innerText)) bad('line ' + id + ': How to do it is broken'); tap('[data-tlg="unhow"]'); await waitFor(() => Q('#tlg .tlg-keys'));
             pickTrack(wrongOf(R)); await waitFor(() => Q('#tlg .tlg-why div'), 1500);
+            { const pk = (Q('#tlg .tlg-typed') || {}).textContent || ''; if (!(/^(G2|A2)$/.test(id) ? /^You picked/ : /^You sent it to/).test(pk)) bad('line ' + id + ': a miss says ' + (/^(G2|A2)$/.test(id) ? '"You picked"' : '"You sent it to"') + ' (got "' + pk + '")'); }
             if (!Q('#tlg .tlg-why div') || /undefined|NaN/.test(Q('#tlg .tlg-why').innerText) || (id.charAt(0) === 'J' && !/^Here /.test(Q('#tlg .tlg-why div').innerText))) bad('line ' + id + ': the picture of why is broken');
             await sleep(2300); TLGAME.close(); await sleep(150); TLGAME.open('switch', { from: 'test', preview: 'staff' }); await waitFor(() => Q('#tlg [data-tlg="old"]'));
           }
