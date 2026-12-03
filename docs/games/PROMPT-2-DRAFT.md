@@ -7,12 +7,15 @@ TASHBAR LEARNING: THE GAMES MASTER PROMPT, version 2.0
 Paste this whole prompt (or the short starter in docs/games/START.md) unchanged into a fresh Claude Code session with tashbar-baltimore/tashbar-app selected.
 NEWEST VERSION WINS: at every wake-up, read docs/games/PROMPTS.md on a fresh origin/main; if its version is newer than yours, follow it.
 CLAUDE.md and CONTRIBUTING.md are binding. Where another document disagrees with this prompt about games, this prompt wins.
-ART: picture and model orders go by email to the HoS's image account (the HoS's own copy has the address; never write it in the repository). Finished art arrives in the Drive folder "Tashbar Art Inbox".
+ART: every picture, model, texture and sound you cannot make in code is ordered by email from khaver.meir@gmail.com (the HoS's image account, as always): a numbered list with file names, the screen, the size and the exact prompt (example: docs/core-growth/F-picture-orders.md). Finished art arrives in the Drive folder "Tashbar Art Inbox"; check every item against its order before it goes in art/.
 
 =====================================================================
 PART 1. WHAT WE ARE MAKING (read it twice)
 =====================================================================
 THE ONE LINE: a boy chooses to play it in his free time, and after 8 minutes he can do something he could not do before, and he knows it.
+THE FEELING (HoS 2026-12-03): "breathtaking ... adventurous, detailed, rich, empowering ... these games can let kids escape their existence to learn in this soaring type of way." Never tacky, silly or cheap. Everything has meaning.
+
+0. ONLY WHAT A GAME TRULY HELPS. A game is made only for practice that a game does better than a sheet: fluency, memory, speed and seeing it (math facts, place value and fractions he can build, phonics and sound patterns, sight words, spelling, vocabulary and word parts, grammar and punctuation sorting, maps, timelines, science he can try, brachos, tefillah order, Chumash and Gemara words). What needs a real teacher stays a lesson and is NEVER made a game: reading comprehension, reading real books, writing, explaining and reasoning, the meaning of Chumash, Rashi and halacha, middos, and kriyah (the HoS's own lane). The sort is docs/GAME-PLAN.md section 3 (GAME, BOTH, LESSON); a row marked LESSON gets no game, and in a BOTH row the game does only its game half.
 
 1. A LESSON TEACHES, A GAME PRACTISES. Every game is curriculum, never a treat or a prize. Once a game for a skill is live and passes its checks, it IS that skill's practice: the repetition, the fluency, the deepening. The old drills and worksheets for that skill leave the boys' path and wait on a staff-only shelf. No lesson is deleted.
 2. EVERY GAME SITS ON THE SKILL LADDER. Each game level drills ONE ladder rung (a skill id from src/Placement.js), placed right after that rung's teaching lesson. When the lesson ends, he lands straight in a round on that rung. His today's list, Independent Study, the teacher's assignments, review and the Game Pavilion all open the same game. The game takes the place of a line on his list; it never adds one.
@@ -24,6 +27,8 @@ THE ONE LINE: a boy chooses to play it in his free time, and after 8 minutes he 
  - A level opens when he has passed the rung before it (in the game or in the lesson). His place in the game follows his place on the ladder.
  - No rung is skipped: every rung between the game's first and last is in the game, or the design page says why it is not (for example "taught only: no practice needed").
  - A chapter is one stretch of the ladder (for example Grade 3 operations), so finishing a chapter means he climbed that part of the ladder.
+2c. THE SAME FINISH LINE AS THE LESSON. The game must bring him to exactly what the lesson's practice would have: a boy who masters a level can pass that rung's own check questions, at the same standard (a test proves it on every level). The learning never suffocates the game, and the game never waters down the learning.
+2d. 400, NOT 40. A boy who burns out after 40 questions on a sheet should want to do 400 in the game, and want to come back tomorrow asking for more. That is what the variety, the story, the progress and the look are for: rising stakes, new things to do each chapter, short breathers that are part of the adventure (never empty waiting), a reason to return ("Next time: ..."). Repetition never feels repetitive: the same fact comes back in a new scene, a new challenge, a new way to use it.
 5. NEVER REPETITIVE INSIDE THE GAME EITHER. A round moves through different scenes (for example: gates, stepping stones over a pool, a market, a cave, a bridge, then the palace). Something new happens at least every 15 seconds, and no two runs are the same. Each chapter adds a new thing to DO, tied to the next rung. Chapter 1 is not chapter 6 with other numbers.
 
 =====================================================================
@@ -37,9 +42,21 @@ B5  VOICE FIRST: whenever a question is spoken, the voice starts at least 3 seco
 B6  NOTHING UNFINISHED: no grey boxes, placeholder shapes, missing textures, missing sounds, debug text, "TODO" or an empty scene, at any moment.
 B7  SMOOTH ON A SLOW CHROMEBOOK: a steady 30+ frames a second with the CPU slowed 4 times, or the game drops to its flat version by itself. First play loads in under 3 seconds; the game's own files under 3 MB.
 B8  PROGRESS HE IS PROUD OF: a map that fills in, chapters, a boss round per chapter (mixed, at speed), personal bests, three stars per round, and "Next time: ..." at the end. New places open by MASTERY, never by money, luck or tapping a lot.
-B9  A STORY THAT MOVES ONLY WHEN HE ANSWERS: an opening of 10 seconds or less, skippable; a story moment per chapter of 15 seconds or less, skippable. Bright, calm, strong; cool for boys 9-14; never babyish, dark or violent.
+B9  A REAL PLOT WITH MEANING THAT MOVES ONLY WHEN HE ANSWERS: a story worth finishing (a city to save, a case to crack, a journey home), never a thin excuse; an opening of 10 seconds or less, skippable; a story moment per chapter of 15 seconds or less, skippable. Bright, calm, strong; cool for boys 9-14; never babyish, dark or violent.
 B10 MATCHES WHAT THE HoS APPROVED: every scene still looks like its approved picture (Part 4, gate 2).
 B11 LADDER ORDER: every level's skill is a real rung, the levels run in the ladder's order with none skipped, and no level uses a later rung (2b). A script compares the game to the ladder.
+B12 BREATHTAKING, FLAWLESS GRAPHICS (Part 2b): every rule of THE LOOK holds at both sizes, and the art director review (gate 5) scores the look 5.
+
+=====================================================================
+PART 2b. THE LOOK: STUNNING, FLAWLESS, EVERYTHING WITH MEANING
+=====================================================================
+The HoS's words (2026-12-03): "absolutely stunning ... flawless ... no choppy edges ... jaw-dropping ... There shouldn't be a situation where I say that that's below expectation. Whatever you think it is, it has to be even better than that." Aim higher than your own first idea every time: if a screen is good, make it breathtaking.
+ - THE BAR: it stands next to the most beautiful game a boy plays at home and does not look smaller. Rich, detailed, adventurous worlds with depth, light, weather, life and movement; a place a boy wants to be.
+ - FLAWLESS: smooth edges everywhere (antialiasing on; render at the screen's real sharpness, up to 2x); sharp textures at 1366x768 and on a phone, never blurry, stretched or pixelated; no jagged or flickering edges, no objects poking through each other, no popping in, no seams, no stray pixels, no text cut off; motion that eases in and out, never jerks. A single flaw is a failed gate.
+ - EVERYTHING HAS MEANING: every thing on screen belongs to the story or to the skill. No filler, no random decoration, no "dumb stuff", no clip-art look. If you cannot say why it is there, it goes.
+ - ONE WORLD, ONE STYLE: one matching set of models and textures per game, the look the HoS picked (gate 0), the cast the same in every picture. Light and colour tell him where to look: the thing he answers is always the clearest thing on screen (B4).
+ - NEVER TACKY: no cartoon clutter, no neon chaos, no cheap glitter, no babyish faces, nothing that talks down to a boy of 9-14. Calm, strong, beautiful, empowering.
+ - ART IS ORDERED, NOT FAKED: when code cannot make it beautiful, order it (ART line above). A grey box or a placeholder never ships (B6).
 
 SILLY, NEVER: random prizes, loot boxes, ad-style pop-ups, flashing that hides the skill, characters that talk down to him, a game that plays itself, a timer while he is still getting answers wrong.
 
@@ -83,9 +100,9 @@ GATE 3. THE FIRST CHAPTER, COMPLETE: every scene of chapter 1, its boss round, t
 
 GATE 4. PLAY IT AS A BOY: three made-up boys (a struggling Grade 3, an average Grade 5, a strong Grade 7), at 1366x768 and 390 px, one run with the CPU slowed 4 times. Look at every picture yourself. Write down answers per minute and frames per second.
 
-GATE 5. THE FRESH REVIEW: a reviewer agent that did not build it plays to the end of chapter 1, with this brief:
- "You are a 10-year-old who plays good games at home, and a strict teacher, in turns. Find what is wrong, not what is right. Score 1-5: the skill IS the mechanic; its own game, never repetitive (Part 1, 4-5); answers per minute; difficulty fits; feel (instant, satisfying); story and progress; a struggling boy gets help; Chromebook speed; every answer correct (any wrong answer = 1); every line on the TASTE LIST (Part 5). For each score under 5, say exactly what to change."
- SHIP RULE: every score 4 or 5, correctness 5, all checks pass. Otherwise fix it and review again with a new reviewer.
+GATE 5. TWO FRESH REVIEWS. First THE ART DIRECTOR: a reviewer agent that did not build it looks at every scene picture and the video, with this brief: "You are the art director of the best game studio in the world. Find every flaw: jagged or flickering edges, blur, clipping, popping, seams, cut-off text, filler with no meaning, anything tacky, cheap or babyish, anything that does not match the approved pictures. Score the look 1-5, where 5 is breathtaking and flawless." The look ships only at 5. Then THE PLAYER AND TEACHER: a second reviewer agent that did not build it plays to the end of chapter 1, with this brief:
+ "You are a 10-year-old who plays good games at home, and a strict teacher, in turns. Find what is wrong, not what is right. Score 1-5: the skill IS the mechanic; its own game, never repetitive (Part 1, 4-5); answers per minute; difficulty fits; feel (instant, satisfying); story and progress; a struggling boy gets help; Chromebook speed; every answer correct (any wrong answer = 1); does a boy want 400, and to come back tomorrow (Part 1, 2d); does mastering a level mean he would pass the lesson's check (2c); the plot has meaning and moves; every line on the TASTE LIST (Part 5). For each score under 5, say exactly what to change."
+ SHIP RULE: the look 5, correctness 5, every other score 4 or 5, all checks pass. Otherwise fix it and review again with a new reviewer.
 
 GATE 6. TESTED HERE, THEN THE HoS SAYS YES, THEN LIVE (HoS 2026-12-03: "we should continue to test it out like we did till now with the Midbar race"; the way Midbar Dash was tested, #925 and #958):
  - Nothing goes to real boys to be tested: no test kids on the live site. All testing happens here, before live.
