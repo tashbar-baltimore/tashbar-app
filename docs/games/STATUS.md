@@ -2,26 +2,35 @@
 
 One page for the whole Games Sprint. `docs/games/BOARD.md` stays the claim list; this page is the picture and the plan. The Games Lead updates it every time it wakes (a docs-only pull request).
 
-_Last updated: 2026-12-03 04:40 UTC (Games Lead, https://claude.ai/code/session_01HB2X6dju1k1d2KwyeKQtWZ): the HoS's answers of 2026-12-03 (own guide per game; English first; Kodesh after the new rules; brachos waits)._01HB2X6dju1k1d2KwyeKQtWZ)._
+_Last updated: 2026-12-03 (Games Lead, https://claude.ai/code/session_01HB2X6dju1k1d2KwyeKQtWZ): moved to master prompt 2.0._01HB2X6dju1k1d2KwyeKQtWZ): the HoS's answers of 2026-12-03 (own guide per game; English first; Kodesh after the new rules; brachos waits)._01HB2X6dju1k1d2KwyeKQtWZ)._
 
-## The plan: the next 5 games, in order
+## Games Lead handoff (master prompt 2.0, Part 6b)
+ROW: none (Games Lead: the one picture and the plan; not a game row) · WORK BRANCH: claude/fervent-archimedes-ky8yto (docs-only pull requests, each merged) · GATE REACHED: n/a
+DONE: STATUS.md (#1281, #1297, #1299); board cleanup and plan order on BOARD.md; HoS answers in HOS-QUESTIONS.md.
+NEXT: at each check-in: fetch origin/main; check every lock and work branch and every open game pull request; mark rows quiet 2+ hours with no pull request as "TAKE OVER FIRST" (Part 6b); update this page and BOARD.md in one docs pull request; report to the HoS in plain lines.
+DECIDED: plan order below (G-KIT first, then English: G-E3, G-E2, G-E4; then G-K2 Chumash words; G-K1 brachos on hold); every game has its own guide (HoS 2026-12-03); kriyah IS made, on its own track, row G-K3 (HoS 2026-12-03: "we definitely want to do Kriya ... very, very important"), with recordings, never holding up the other games.
+OPEN: the HoS's questions below.
+RUN: no code; docs only (quick lane).
 
-Live today: two learning games, **The Sky Bridges** (math facts; he builds a path of stones up a mountain) and **The Word Tower** (words; he opens locks in an old tower). Being built: **The Harbour Pilot** (Grades 5-8 math; steer a boat through a harbour) and **The Switch Yard** (plan #1, taken 03:53). Master prompt 1.5 (section 1c) adds: pick the next game from the skill ladder (the one that fills the most rungs boys are on with no game); English first (grammar, phonics, mechanics have the most rungs with no game), then Kodesh (HoS 2026-12-03, below). The next 5 are picked by (a) what boys practise most after math facts: grammar and writing, reading sounds, brachos, Kodesh words; (b) a different KIND of play, setting and story shape every time (master prompt 3b f); (c) all on the one game core (`src/GameCore.js`, `src/GameCoreUI.html`), so none of them waits for the 3D kit.
+## The plan, by master prompt 2.0 (HoS 2026-12-03: "This is final.")
 
-**The HoS, 2026-12-03:** "every game should have their own guide. I wouldn't run to the kiddish kitchen yet. Let's first focus on English, and we'll do Kriya alphabets, Shirashim, Milim, things like that. Before we go to Brachos, we could map it based on those games that we have, the Torah games that we have in the app ... we're making new rules in another chat that everyone's gonna have to follow."
+**First: G-KIT** (gate 0, replaces G-3D): the shared director, 3D world, voice and checks (`tests/lib/gamecheck.js`), and the two 30-second look samples for the HoS to pick from. No game passes gate 2 (its 30-second sample) until he has picked the look, and none passes gate 3 before the kit is live. Until then, every builder does gate 1 (the design page) and the parts that do not depend on the look (server levels in the ladder's order, answer keys, their tests).
 
-So the order is: **English first** (games 1-3 now), then **Kodesh: the alef-beis (kriyah), shorashim and milim** once the new rules from the HoS's other chat are in (and after mapping the Torah games we already have, below). **Brachos (The Kiddush Kitchen) waits.**
+**Then English first** (HoS 2026-12-03), then Chumash words; brachos waits:
 
-| # | Row | Game | Kind of play | Setting | Story shape | Skills | When |
+| # | Row | Game | Kind of play | Setting | Story shape | Skills (game half only) | Now |
 |---|---|---|---|---|---|---|---|
-| 1 | G-E3 | **The Switch Yard** | running a train yard: each word car is switched onto the right track | a busy railway station and yard in the Golden City | keep the timetable: get every train out on time; the station grows platform by platform | nouns, verbs, describing words, sentence parts, then sound patterns (LANG.GRAM, READ.PHON) | building now |
-| 2 | G-E2 | **Snowline** | skiing: he hears a sound and carves through the gate with the letters that make it | a winter ski slope | a race against his own best, run by run, for the season's cup | English phonics: sounds, blends, reading the word fast (READ.PA, READ.PHON) | start now |
-| 3 | G-E4 | **The Case Files** | a mystery: every mistake he fixes in a note, sign or letter is a clue | a town: the newspaper office, the post office, the market street | a case to solve, chapter by chapter | capitals, punctuation, usage, fragments (LANG.MECH, LANG.USE, LANG.SENT) | start now |
-| 4 | G-K2 | **The Star Chart** | aiming a telescope: the right meaning lights the star | an observatory roof under the night sky | build a full star chart, one constellation per chapter | shorashim and milim, then prefixes and suffixes (LK.CHU) | **waits for the HoS's new rules** |
-| 5 | G-K3 | **Kriyah: the alef-beis** (a new row; its kind of play is set by the new rules) | | | | the letters and nekudos | **waits for the HoS's new rules** |
-| later | G-K1 | The Kiddush Kitchen | running a kitchen | shul kitchen | get the kiddush ready | brachos, tefillos | **on hold (HoS 2026-12-03)** |
+| 0 | G-KIT | **The kit** | | | | (all games) | **OPEN: start first** |
+| 1 | G-E3 | **The Switch Yard** | running a train yard: each word car is switched onto the right track | a railway station in the Golden City | keep the timetable; the station grows | grammar sorting, sentence parts, sound patterns (LANG.GRAM, READ.PHON) | building (gate 1) |
+| 2 | G-E2 | **Snowline** | skiing: he hears a sound and carves through the gate whose letters make it | a winter ski slope | a race against his own best for the season's cup | English phonics: sounds, blends, reading the word fast (READ.PA, READ.PHON) | start |
+| 3 | G-E4 | **The Case Files** | a mystery: every mistake he fixes in a note, sign or letter is a clue | a town: newspaper office, post office, market street | a case to solve | capitals, punctuation, usage (LANG.MECH, LANG.USE); writing itself stays a lesson | start |
+| 4 | G-K2 | **The Star Chart** | aiming a telescope: the right meaning lights the star | an observatory roof at night | a full star chart, a constellation per chapter | shorashim, milim, prefixes and suffixes (LK.CHU); never the meaning of a pasuk | after English |
+| own track | G-K3 | **Kriyah** | starts from Midbar Dash (running) | | | LK.KRI, with real recordings | **open: one builder, separate from the English games** |
+| later | G-K1 | The Kiddush Kitchen | running a kitchen | a shul kitchen | get the kiddush ready | brachos, tefillah order | **on hold (HoS)** |
 
-**Start 2 builder chats now, a few minutes apart: Snowline and The Case Files** (The Switch Yard has a builder). No Kodesh game starts until the HoS's new rules are in.
+Every design must, by 2.0: take its levels from the ladder in `src/Placement.js` in order, none skipped (B11); have 8+ different scenes; make a boy want 400, not 40; pass the TASTE LIST (`docs/games/TASTE.md`); and its first pull request carries `hold` until the HoS says yes (gate 6).
+
+**Start now:** 1 chat for G-KIT, then (a few minutes apart) 2 chats for Snowline and The Case Files. Kriyah (G-K3) gets its own chat when you are ready to plan the recordings. Each pastes the starter in `docs/games/START.md` and fills in "Your row:".
 
 **Every game has its own guide** (HoS 2026-12-03): Reb Ezra in The Sky Bridges, Reb Shimon in The Word Tower; each new game names its own.
 
@@ -36,49 +45,14 @@ Before any new Kodesh game, each Kodesh skill is matched to what is already in t
 | **Midbar Dash** (#925, #958, on hold) | kriyah speed and accuracy | (not live) | will be: Game Pavilion |
 | **2.0 Kindergarten Kriyah** (v2, Units 1-10, live on the 2.0 site) | the whole alef-beis and the final letters | 2.0 | the 2.0 site |
 
-So shorashim and milim already have practice (the Chumash Lab) and the alef-beis has several (Kodesh Quest, 2.0 K Kriyah, Midbar Dash). A new Kodesh game should do what they do not: run on the game core so it counts for mastery, gives his rebbe the evidence and pays like every game. The skill-by-skill map goes into `docs/games/COVERAGE.md` once the new rules say how.
+So shorashim and milim already have practice (the Chumash Lab); The Star Chart should do what it does not: run on the game core, count for mastery, give his rebbe the evidence. Kriyah has its own track, row G-K3 (HoS 2026-12-03): it starts from Midbar Dash and needs real recordings.
 
-### Starters (paste one into a fresh Claude Code chat with tashbar-baltimore/tashbar-app selected)
-
-**1. The Switch Yard (G-E3)**
-```
-You are a game builder for the Tashbar Learning app (Games Sprint). Follow the master prompt in docs/games/PROMPTS.md on a fresh origin/main of tashbar-baltimore/tashbar-app exactly (newest version wins); CLAUDE.md and CONTRIBUTING.md are binding.
-Your row: G-E3 on docs/games/BOARD.md. Lock it first (claude/claim-game-G-E3); if it is taken, take the first OPEN row instead.
-The game: THE SWITCH YARD. Kind of play: running a train yard; each word car rolls in and he throws the switch to send it onto the right track (noun, verb, describing word; later subject and predicate, then sound patterns), so sorting IS the move. Setting: a busy railway station and yard in the Golden City. Story shape: keep the timetable: every right switch gets a train out on time, and the station grows platform by platform; each chapter adds a new track or rule. Its island in My Kingdom is "The Sorting Market" (rename it in GK_REGIONS if the design calls for it).
-Design page first (docs/games/designs/G-E3.md), then build, review and play it as a boy, one pull request.
-```
-
-**2. Snowline (G-E2)**
-```
-You are a game builder for the Tashbar Learning app (Games Sprint). Follow the master prompt in docs/games/PROMPTS.md on a fresh origin/main of tashbar-baltimore/tashbar-app exactly (newest version wins); CLAUDE.md and CONTRIBUTING.md are binding.
-Your row: G-E2 on docs/games/BOARD.md. Lock it first (claude/claim-game-G-E2); if it is taken, take the first OPEN row instead.
-The game: SNOWLINE. Kind of play: skiing down a slope; he hears a sound or a word and carves through the gate whose letters make it (single sounds, blends, digraphs, then reading whole words fast), so the answer IS the turn. Setting: a winter ski slope. Story shape: a race against his own best time, run by run, for the season's cup; each chapter opens a new run with a new twist. English phonics only (READ.PA, READ.PHON): never kriyah, which is the HoS's own lane; look at Midbar Dash (pull requests #925 and #958, on hold) so the two do not feel alike in play.
-Design page first (docs/games/designs/G-E2.md), then build, review and play it as a boy, one pull request.
-```
-
-**3. The Case Files (G-E4)**
-```
-You are a game builder for the Tashbar Learning app (Games Sprint). Follow the master prompt in docs/games/PROMPTS.md on a fresh origin/main of tashbar-baltimore/tashbar-app exactly (newest version wins); CLAUDE.md and CONTRIBUTING.md are binding.
-Your row: G-E4 on docs/games/BOARD.md. Lock it first (claude/claim-game-G-E4); if it is taken, take the first OPEN row instead.
-The game: THE CASE FILES. Kind of play: a mystery; every mistake he finds and fixes in a note, a sign or a letter (capitals, punctuation, usage, fragments; later a worked math problem) is a clue in the case. Setting: a town: the newspaper office, the post office, the market street. Story shape: a case to solve, chapter by chapter, until the answer is found (calm and friendly, never crime or fear). It grows from the old Mistake Detective but is its own game.
-Design page first (docs/games/designs/G-E4.md), then build, review and play it as a boy, one pull request.
-```
-
-**Later (on hold, HoS 2026-12-03): The Kiddush Kitchen (G-K1)**
-```
-You are a game builder for the Tashbar Learning app (Games Sprint). Follow the master prompt in docs/games/PROMPTS.md on a fresh origin/main of tashbar-baltimore/tashbar-app exactly (newest version wins); CLAUDE.md and CONTRIBUTING.md are binding.
-Your row: G-K1 on docs/games/BOARD.md. Lock it first (claude/claim-game-G-K1); if it is taken, take the first OPEN row instead.
-The game: THE KIDDUSH KITCHEN. Kind of play: running a kitchen against the clock; each food comes out and he puts it on the right bracha tray, then lines the trays up in the right order of brachos; a later chapter plans the day's tefillos in order. Setting: a shul kitchen and simcha hall. Story shape: a team to help: get the kiddush ready before davening ends. Kodesh rules (master prompt section 5): no Divine Name, kosher food only, Hebrew words never thrown or dropped (the food moves, never the words), and the pull request says "REVIEW: Kodesh game (HoS)" with every word listed.
-Design page first (docs/games/designs/G-K1.md), then build, review and play it as a boy, one pull request.
-```
-
-**4. The Star Chart (G-K2): do not start until the HoS's new rules are in**
-```
-You are a game builder for the Tashbar Learning app (Games Sprint). Follow the master prompt in docs/games/PROMPTS.md on a fresh origin/main of tashbar-baltimore/tashbar-app exactly (newest version wins); CLAUDE.md and CONTRIBUTING.md are binding.
-Your row: G-K2 on docs/games/BOARD.md. Lock it first (claude/claim-game-G-K2); if it is taken, take the first OPEN row instead.
-The game: THE STAR CHART. Kind of play: aiming a telescope; the word stays still on a calm panel and he aims at the star that holds its meaning (shorashim, milim, prefixes and suffixes from the Chumash Lab word lists; later Aramaic key words); each right answer lights a star and the stars join into a picture. Setting: an observatory roof under the night sky. Story shape: build a full star chart, one constellation per chapter. Kodesh rules (master prompt section 5): no Divine Name, leave out any pasuk with one, holy words never moved roughly, and the pull request says "REVIEW: Kodesh game (HoS)" with every word listed.
-Design page first (docs/games/designs/G-K2.md), then build, review and play it as a boy, one pull request.
-```
+### Idea lines for the starters
+Paste the starter in `docs/games/START.md` and set its last line, for example:
+- `Your row: G-KIT`
+- `Your row: G-E2. The idea: SNOWLINE, skiing down a winter slope; he hears a sound or word and carves through the gate whose letters make it; a race against his own best for the season's cup. English phonics only.`
+- `Your row: G-E4. The idea: THE CASE FILES, a calm mystery in a town; every mistake he fixes in a note, sign or letter (capitals, punctuation, usage) is a clue.`
+- `Your row: G-K2. The idea: THE STAR CHART, aiming a telescope on an observatory roof; the word stays still on a calm panel and he aims at the star that holds its meaning (shorashim, milim). Kodesh rules (L3).` (after the English games)
 
 ## Every game, one line each
 
@@ -96,9 +70,9 @@ Design page first (docs/games/designs/G-K2.md), then build, review and play it a
 | **2.0 Kindergarten game units** | the 2.0 app's K-1 games | | K Kriyah 1-10 and K Numbers 1-8 went live today (approved); about 12 more wait | the 2.0 site | Mrs. Khaver / Esti | a 2.0 approver |
 | **Chavrusa Arena, Taryag Quest, Chumash Lab games, K-1 math games** | games from before the sprint | | live | Arena, Game Pavilion; K-1 path | | nothing |
 | Snowline, The Case Files | | | not started | | | a builder chat each |
-| The Star Chart, Kriyah alef-beis | | | not started | | | the HoS's new rules |
+| The Star Chart | | | not started | | | the English games first |
 | The Kiddush Kitchen | | | on hold | | | the HoS |
-| **The shared 3D kit** (G-3D) | three.js from our own site for real 3D games | | **OPEN** | | none | a builder; needed before Build It, Map Flyer and Science Sandbox |
+| **The kit** (G-KIT, replaces G-3D) | the shared director, 3D world, voice and checks; two look samples for the HoS | | **OPEN** | | none | a builder, first |
 
 ## Stuck work, and the one thing that unsticks each
 
@@ -107,7 +81,7 @@ Design page first (docs/games/designs/G-K2.md), then build, review and play it a
 | Midbar Dash (#925, #958) | on `hold` since 2026-11-30; #925 also has `clash` | the HoS looks; then its builder merges main into it |
 | 2.0 K game units (about 12 open) | waiting for a 2.0 approver | Mrs. Khaver or Esti look at the newest look links |
 | Any pull request's test run | **flaky test:** `keser/tests/signin.js` deletes its temporary folder while a picture may still be loading (the file stream on line 16 has no error handler) | a one-line fix under `keser/`, which needs a Keser approver: HoS question 2 |
-| G-3D (the 3D kit) | no builder | the next free builder after Snowline and The Case Files |
+| G-KIT (the kit) | no builder yet; every game's gate 2 and 3 wait for it | start one builder chat on G-KIT first |
 | ART AND SOUND seat | its session stopped at its usage limit yesterday | start it again when a new game needs sounds or models |
 | No game pull request is stuck now: #1289, #1291, #1292 are in tests, none failing. | | |
 
