@@ -32,10 +32,10 @@ if(typeof _f==='function') window.finish=function(){ const r=_f.apply(this,argum
   if(R.outcome==='mastered') st.ff[c]=R.stars>=3?(st.ff[c]||0)+1:0;
   else if(R.outcome==='retry'||R.outcome==='checkin') st.ff[c]=0;
   if(R.outcome==='checkin'){ const prev=before(st,R.id);
-   if(prev&&window.TLREVIEW) setTimeout(()=>box(`<div class="ic">🧱</div><h2>Let’s build the step underneath</h2><p>This one is tricky. Warm up with <b>${esc(nameOf(prev))}</b> (2 quick questions), then try again. Your rebbe will also come help.</p><button type="button" class="go" data-tlad="warm" data-id="${esc(prev)}">🧱 Warm up now</button><button type="button" class="alt" data-tlad="close">Not now</button>`),900);
+   if(prev&&window.TL_SPACED) setTimeout(()=>box(`<div class="ic">🧱</div><h2>Let’s build the step underneath</h2><p>This one is tricky. Warm up with <b>${esc(nameOf(prev))}</b> (2 quick questions), then try again. Your rebbe will also come help.</p><button type="button" class="go" data-tlad="warm" data-id="${esc(prev)}">🧱 Warm up now</button><button type="button" class="alt" data-tlad="close">Not now</button>`),900);
   } }catch(e){ console.error('Adapt finish',e); } return r; };
 document.addEventListener('click',function(e){ const b=e.target.closest&&e.target.closest('[data-tlad]'); if(!b) return; e.preventDefault(); e.stopPropagation(); const a=b.getAttribute('data-tlad');
- if(a==='fast') return fast(); if(a==='close') return close(); if(a==='warm'){ close(); try{ A.view='hub'; A.play=null; A.overlay=null; window.TLREVIEW.start(b.getAttribute('data-id')); }catch(err){ console.error('Adapt warm',err); } } },true);
+ if(a==='fast') return fast(); if(a==='close') return close(); if(a==='warm'){ close(); try{ A.view='hub'; A.play=null; A.overlay=null; window.TL_SPACED.start(b.getAttribute('data-id')); }catch(err){ console.error('Adapt warm',err); } } },true);
 try{ if(!document.getElementById('tl-ad-css')){ const s=document.createElement('style'); s.id='tl-ad-css'; s.textContent=`
 #tlad-ov{position:fixed;inset:0;z-index:9998;background:rgba(20,18,50,.55);display:grid;place-items:center;padding:16px}
 #tlad-ov .bx{background:#fff;border-radius:28px;max-width:520px;width:100%;padding:24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.3);border:3px solid #F5B301}
