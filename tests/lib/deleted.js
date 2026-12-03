@@ -39,6 +39,9 @@ const GONE = [
   /* 10. the old Daily Mix and Keep it strong screens (both play as a round, SHK.round in ShellKit.html, and land on one shell page; the engines are TL_SPACED and tlMastery) */
   ,{ code: [[/window\.TLREVIEW\s*=|TLREVIEW\.(startMix|start|due)\(|class="rvcard"|data-rvmix|data-rvfix|class="rvbtn/, 'the old Daily Mix card, start and result-screen buttons (TLREVIEW, Review.html)'],
       [/window\.tlMasteryQuick\s*=|tlMasteryQuick\(/, 'the old Keep it strong start with its pop-ups before and after (tlMasteryQuick, MasteryReview.html)']] }
+  /* 11. the old pieces that floated over every lesson: the learning clock, the "MY MONEY" box and the cloud in the corner (the lesson's own top bar holds the clock, the money meter and the cloud: ShellKit lessonTop) */
+  ,{ code: [[/id='tlclock'|el\.id='tlclock'|#tlclock\{/, 'the old floating learning clock (#tlclock, Shine.html)'], [/p\.id='tlcash'|#tlcash\.shm-badge/, 'the old floating "MY MONEY" box (#tlcash, ShMoney.html)'],
+      [/tlplay #ohsky#ohsky#ohsky/, 'the Olam Haba cloud waiting in the lesson corner (now in the lesson top bar)']] }
 ];
 module.exports = function () {
   const root = path.join(__dirname, '..', '..'), fails = [], oks = [];

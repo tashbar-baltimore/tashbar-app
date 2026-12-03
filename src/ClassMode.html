@@ -230,7 +230,6 @@ function ycConfetti(){ if(YCW.reduce) return; const c=document.createElement('di
 /* SHELL OVERHAUL STEP 3: the afternoon on the new shell's look (kit scene, stone plaque, picture buttons, readable cards) */
 function ycnCss(){ if(document.getElementById('ycn-css')) return; const st=document.createElement('style'); st.id='ycn-css'; st.textContent=`
 body:has(.ycn) #ycworld{display:none!important}
-body:has(.ycn) #tlcash,body:has(.ycn) .shm-badge,body:has(.ycn) #tlclock{display:none!important}
 body:has(.ycn) #app .tl-logo,body:has(.ycn) .hl2-logo{display:none!important}
 .ycn .tlk.tlk-tile.ycdoor{width:auto;min-height:96px;margin:0;transform:none;animation:none;padding:12px 14px;background:transparent}
 .ycw.ycn{position:relative;min-height:100vh;display:block;padding:16px max(16px,env(safe-area-inset-right,0px)) 96px max(16px,env(safe-area-inset-left,0px));box-sizing:border-box;color:#1E1B4B}
@@ -388,7 +387,7 @@ const DOORS={
 };
 Object.keys(DOORS).forEach(k=>{ DOORS[k].sel+=',[data-shdoor="'+k+'"]'; });   /* THE NEW SHELL (docs/SHELL-CONTRACT.md): a tile or button with data-shdoor="<door>" is that door. A place with no door stays shut during class, like any other part of the app */
 window.TL_DOORS=DOORS;
-const SAFE='#tlg,#ysheet,.ycw,.tmw,[data-act="signout"],[data-gm="pfout"],.tlk-ask,#kpr,#kprb,#toast,[data-th],#tlclock';
+const SAFE='#tlg,#ysheet,.ycw,.tmw,[data-act="signout"],[data-gm="pfout"],.tlk-ask,#kpr,#kprb,#toast,[data-th],.shk-clock';
 const FLOAT='#ohsky,#pr-av,#tashbar-sound';   /* floating doors hidden while locked (unless opened) */
 function locked(){ return !!(TMC.s&&A.st&&A.view!=='signin'); }
 function doorOpen(d){ return !!(TMC.s&&(TMC.s.doors||[]).indexOf(d)>=0&&(TMC.closed||[]).indexOf(d)<0); }

@@ -12,7 +12,7 @@
    - FULL, in the Curriculum Preview page: every lesson is loaded; it saves a fresh list when the lessons changed
      (hubSaveCatalog), and runs what the portal asked for (?play=kind:id), then hands back (TL_PORTAL.closePlay).
    Classes start with h- and #hub resets every inherited style, because the student page around it styles common class names. */
-body.hb-on #pkBar,body.hb-on #tlcash{display:none!important}
+body.hb-on #pkBar{display:none!important}
 body.hb-on #cpF{z-index:2147483646!important}
 #cpBack{left:16px!important;top:12px!important;transform:none!important;z-index:2147483644!important}
 #hub{--ink:#14213d;--mut:#5a6478;--line:#e3e7f0;--soft:#f4f6fb;--navy:#14213d;--gold:#f2b84b;--pri:#2448c9;
@@ -287,7 +287,7 @@ body.hb-play #cpBack{display:none!important}
   try{ window.TL_CP.asKid(); var before=lastKids(); var ctx=name.split('.').slice(0,-1).join('.'); resolve(name).apply(ctx?resolve(ctx):window,g[5]||[]); watch(before); }
   catch(e){ alert('Could not open it here: '+e.message); try{ window.TL_CP.staff(); }catch(x){} } }
  /* a game opens as its own layer; before the next one opens, the last one's layers close; when a layer closes itself, the hub comes back */
- function layers(){ var out=[]; [].forEach.call(document.body.querySelectorAll('body > *, body > * > *'),function(e){ if(/^(hub|cp|cpBack|cpF|pkBar|tlcash|tlms-fx)$/.test(e.id)) return; try{ var cs=getComputedStyle(e); if(cs.position==='fixed'&&cs.display!=='none'&&cs.visibility!=='hidden'&&e.offsetWidth>200&&(parseInt(cs.zIndex)||0)>=100) out.push(e); }catch(x){} }); return out; }
+ function layers(){ var out=[]; [].forEach.call(document.body.querySelectorAll('body > *, body > * > *'),function(e){ if(/^(hub|cp|cpBack|cpF|pkBar|tlms-fx)$/.test(e.id)) return; try{ var cs=getComputedStyle(e); if(cs.position==='fixed'&&cs.display!=='none'&&cs.visibility!=='hidden'&&e.offsetWidth>200&&(parseInt(cs.zIndex)||0)>=100) out.push(e); }catch(x){} }); return out; }
  function lastKids(){ (H.left||[]).forEach(function(e){ try{ if(document.body.contains(e)) e.style.display='none'; }catch(x){} }); H.left=[]; return layers(); }
  function backOn(){ var k=$('cpBack'), hub=$('hub'); if(k&&hub&&hub.style.display==='none'){ k.style.display='block'; k.textContent='← Back'; } }
  function watch(before){ setTimeout(backOn,300); setTimeout(backOn,1200); setTimeout(function(){ var added=layers().filter(function(e){ return before.indexOf(e)<0; }); H.left=added; if(!added.length) return;
