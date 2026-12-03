@@ -33,8 +33,24 @@ The vault door of each room is one scene; the round moves between them as it goe
 
 This needs the kit's director and the look the HoS picks (G-KIT, gate 0). Until then the live game draws one vault door per room (issue tashbar-baltimore/tashbar-app#1313, item 5).
 
+## 2.0: the same finish line as the lesson (Part 1, item 5)
+Each rung's check questions (from the packs: `packs/ReadMore.html`, `packs/HowToDo3.html`, `packs/KindsMore.html`), and the doors that cover them:
+
+| Rung | Check-question kinds (example) | Covered by | Gap, and the fix |
+|---|---|---|---|
+| READ.PHON.L02.04 | fill the blank ("Now Ben is ___ the goat": feeding); pick the word for a picture (two goats: goats) | L1: the gap sentence with ending look-alikes, plurals included | Picture items: none; the plural sentences cover the skill. |
+| READ.FLU.L02.01 | fill the blank with the snap word; pick the right spelling of a snap word | T1, T2: the gap sentence | **Spelling:** add "pick the right spelling" locks to T1/T2 (the snap word against two misspellings). |
+| READ.PHON.L03.03 | build the word from tiles (f, a, c, e: face; kn, o, t: knot); a short reading question | L2: pick the right spelling in a sentence | Building from tiles, not covered: recognising the right spelling is the game's half. The reading question is comprehension, so it stays in the lesson. |
+| READ.VOC.L03.01 | pick the word for a meaning ("not kind": unkind); say what a word means ("retie": tie again) | P1: build the word for a meaning | **Word to meaning:** add "meaning locks" to P1 (show unkind, pick "not kind"). |
+| READ.PHON.L04.01 | say what a word with a part means ("disagree": not agree; "useless": without a use) | P2, P3 build the word | **Word to meaning:** add meaning locks to P2 and P3. |
+| READ.VOC.L04.01 | a short passage, pick the word's meaning | V1, V2 | None. |
+| READ.VOC.L05.01 | same as / opposite of; "which pair are antonyms?" | S1-S3 | **Pairs:** add "which pair" locks to S3. |
+| READ.VOC.L06.01 | the root's meaning in a word; which root in a word means X | R1, R2, R3 | None. |
+| READ.VOC.L08.02 | passage, pick the meaning; which meaning of a many-meaning word fits | V3 | **Many meanings:** add "which meaning fits" locks to V3 (draft: a draft of air or of a letter). |
+
+These additions come in this game's next pull request: each is a new kind of lock inside the same door, checked on the server, with its own How to do it.
+
 ## 2.0: what is still open
-- The check-question kinds for each rung, and how the items cover them (Part 1, item 5): see the table below.
 - Gate 2, the 30-second sample: waits for G-KIT's look.
 - B4: the lit word on a sentence card must be 48 px (#1313, item 4).
 
