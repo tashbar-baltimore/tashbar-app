@@ -519,7 +519,7 @@
   window.TLGAME.register({
     id: 'sky',
     name: 'The Sky Bridges',
-    subj: 'Math', icon: '🌉', blurb: 'Math facts: every right answer lays a stone on the bridge',
+    subj: 'Math', icon: '🌉', covers: /^MATH\.OPS\.L0[3-6]\./, blurb: 'Math facts: every right answer lays a stone on the bridge',
     story: { lines: ['A winter storm took every bridge on the mountain trail.', 'Reb Ezra the bridge builder needs a sharp helper: you!', 'Every right answer puts down a stone. Build the bridges and climb to the top.'], say: 'A winter storm took every bridge on the mountain trail. Reb Ezra the bridge builder needs a sharp helper: you! Every right answer puts down a stone. Build the bridges and climb to the top.' },
     answer: function (lv, d) { return calc(lv.op, d[0], d[1]); },
     show: function (it) { if (it.op === '+?') return { pre: it.d[0] + ' + ', post: ' = ' + it.d[1], text: it.d[0] + ' + ? = ' + it.d[1], say: it.d[0] + ' plus what makes ' + it.d[1] + '?' }; return { text: it.d[0] + ' ' + OPS[it.op] + ' ' + it.d[1], say: it.d[0] + ' ' + OPW[it.op] + ' ' + it.d[1] }; },
@@ -558,21 +558,5 @@
     }
   });
 
-  /* THE DOOR AT THE END OF A LESSON (docs/GAME-PLAN.md section 2: "a very strong lesson ... then it'll segue into a game"): on the Done screen
-     of a Grade 2-5 math operations lesson (One Bite, a good outcome), one quiet button "Practice game: The Sky Bridges" next to the lesson's
-     own gold button (one gold button per screen). Never for K-1, in a quiet lesson, or while the game is open. */
-  var OKS = { mastered: 1, replayok: 1, bosswin: 1 };
-  function lessonDoor() {
-    try {
-      if (typeof A === 'undefined' || !A || A.view !== 'result' || !A.res || !OKS[A.res.outcome] || document.getElementById('tlg')) return;
-      var id = String(A.res.id || (A.play && A.play.id) || ''); if (!/^MATH\.OPS\.L0[3-6]\./.test(id)) return;
-      var b = document.body.classList; if (b.contains('k1-home') || b.contains('tl-quiet') || b.contains('tlk-dark')) return;
-      var g = A.st && A.st.grade; if (g != null && g !== '' && Number(g) <= 1) return;
-      var foot = document.querySelector('#app .ob-foot'); if (!foot || foot.querySelector('[data-tlgdoor]') || !window.TLK) return;
-      foot.insertAdjacentHTML('afterbegin', TLK.quiet('Practice game: The Sky Bridges', 'data-tlgdoor="sky"'));
-    } catch (e) {}
-  }
-  setInterval(lessonDoor, 700);
-  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-tlgdoor]'); if (!b) return; e.preventDefault(); window.TLGAME.open(b.getAttribute('data-tlgdoor'), { from: 'lesson' }); });
 })();
 </script>

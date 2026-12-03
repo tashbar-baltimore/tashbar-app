@@ -366,6 +366,9 @@ async function page(pg) {
         const app = Q('#app'); const foot = document.createElement('footer'); foot.className = 'ob-foot'; app.appendChild(foot);
         A.res = { id: 'MATH.OPS.L03.03', outcome: 'mastered' }; A.view = 'result'; await sleep(900);
         if (!foot.querySelector('[data-tlgdoor="sky"].tlk-quiet')) bad('a finished math facts lesson must offer the quiet "Practice game: The Sky Bridges" button');
+        foot.innerHTML = ''; A.res = { id: 'READ.FLU.L05.03', outcome: 'mastered' }; await sleep(900);
+        if (foot.querySelector('[data-tlgdoor]')) bad('a lesson no game covers must not offer a practice game');
+        if (TLGAME.gameFor('MATH.OPS.L04.04') !== 'sky' || TLGAME.gameFor('READ.FLU.L05.03') !== '') bad('the core names the game that practises a lesson (TLGAME.gameFor; master prompt 1.4)');
         foot.remove(); A.view = 'hub'; A.res = null;
         A.st.grade = 1; if (TLGAME.open('sky')) { bad('a Grade 1 boy must not get The Sky Bridges'); TLGAME.close(); }
       } catch (e) { bad('crashed: ' + String(e && e.stack || e).slice(0, 300)); }
