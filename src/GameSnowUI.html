@@ -1,0 +1,212 @@
+<script>
+/* GameSnowUI.html: SNOWLINE, the boy's side of the English phonics ski game (Games Sprint row G-E2; design docs/games/designs/G-E2.md;
+   server: src/GameSnow.js, checked by tests/lib/gamesnow.js). Pinewood Hollow is snowed in a week before Chanukah. Reb Nosson, the old
+   patrol chief, calls the one skier fast enough to mark the safe line for the supply sleds. He HEARS a sound or a word and carves through
+   the ONE gate whose letters make it; each right gate plants a blue marker pole, and 20 poles mark a run.
+   Every item is an array whose first entry is its kind (read, non, spell, swap, ls, chop, adde, cloze, ed, oo, oc, split); the right gate is
+   d[AT[kind]], the same table as the server's GS_AT. A miss never breaks the story: he slides softly past, the right gate shows WHY (the
+   sounds under the letters) for 2 seconds, the voice says it, and the item comes back soon (the core).
+   THE WORLD here is a stand-in slope drawn in code until the shared game kit (row G-KIT, Look A: a real 3D painted world, the director and
+   the timed voice) is ready; it is replaced by the kit's world, not shipped as the final look. English phonics only, never kriyah.
+   No double slash in this file (HtmlService rule). */
+(function () {
+  if (!window.TLGAME || window.TLGAME.has('snow')) return;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = rnd(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var AT = { oc: 2, read: 1, non: 1, spell: 1, swap: 3, ls: 2, chop: 2, adde: 2, cloze: 2, ed: 2, oo: 2, split: 2 };   /* = GS_AT (GameSnow.js) */
+  var FIXED = { ls: ['long', 'short'], ed: ['t', 'd', 'id'], oo: ['moon', 'book'], oc: ['open', 'closed'] };            /* = GS_FIXED */
+  function kind(it) { return it && it.d ? String(it.d[0]) : ''; }
+  function right(it) { var k = AT[kind(it)]; return k == null ? '' : String(it.d[k]); }
+  function gates(d) { var k = AT[d[0]]; if (k == null) return []; if (FIXED[d[0]]) return FIXED[d[0]].slice(); return d.slice(k, k + 3).map(String); }
+  function choices(it) { var d = it.d; return FIXED[d[0]] ? FIXED[d[0]].slice() : shuffle(gates(d)); }   /* fixed pairs keep their order (long / short), so he learns where each one is */
+  function lvObj(id) { var S = window.TLGAME.state(); if (!S || !S.view) return null; return S.view.levels.filter(function (l) { return l.id === id; })[0] || null; }
+  function review(it) { var R = (window.TLGAME.state() || {}).round, l = lvObj(it.lv); return R && R.mode === 'play' && R.lv && it.lv !== R.lv && l ? 'Review gate (' + l.name + '): ' : ''; }
+
+  /* ---------- sounds under the letters (the WHY after a miss, and How to do it) ---------- */
+  var TEAMS = ['eigh', 'tch', 'dge', 'igh', 'air', 'are', 'ear', 'sh', 'ch', 'th', 'wh', 'ck', 'ng', 'ph', 'kn', 'wr', 'mb', 'qu', 'ai', 'ay', 'ee', 'ea', 'oa', 'ow', 'ou', 'oi', 'oy', 'oo', 'ue', 'ew', 'ui', 'ie', 'au', 'aw', 'ar', 'or', 'er', 'ir', 'ur', 'ff', 'll', 'ss', 'zz'];
+  function sounds(w) {   /* "ship" -> ['sh','i','p']; a quiet e at the end is marked (e) */
+    w = String(w).toLowerCase(); var out = [], i = 0, magic = /[aeiou][^aeiou]e$/.test(w) && w.length >= 3 && !/(ee|ie|ue|oe)$/.test(w);
+    while (i < w.length) {
+      if (magic && i === w.length - 1) { out.push('(e)'); break; }
+      var t = TEAMS.filter(function (x) { return w.substr(i, x.length) === x; })[0] || w.charAt(i);
+      out.push(t); i += t.length;
+    }
+    return out;
+  }
+  function soundLine(w) { return sounds(w).map(function (s) { return s === '(e)' ? '<span style="color:#8a94a6">e</span>' : '<b>' + esc(s) + '</b>'; }).join(' · '); }
+  function vowelOf(w) { var m = /[aeiouy]/.exec(String(w).toLowerCase()); return m ? m[0] : ''; }
+
+  /* ---------- the prompt on the card (and what the voice says) ---------- */
+  var HEAR = '🔊 Listen. Which gate says it?';
+  function show(it) { var o = show0(it); o.tag = review(it) + (o.tag || ''); return o; }
+  function show0(it) {
+    var d = it.d, k = kind(it);
+    if (k === 'read') return { html: HEAR + '<br>{in}', long: true, tag: 'Read it', say: d[1] + '.' };
+    if (k === 'non') return { html: '🔊 A made-up word. Which gate says it?<br>{in}', long: true, tag: 'Made-up word', say: d[1] + '. It rhymes with ' + d[4] + '.' };
+    if (k === 'spell') return { html: '🔊 Listen. Which gate is spelled right?<br>{in}', long: true, tag: 'Spell it', say: d[1] + '.' };
+    if (k === 'swap') { var p = d[2].split('>'); return { html: '<b>' + esc(d[1]) + '</b>: change <mark>' + esc(p[0]) + '</mark> to <mark>' + esc(p[1]) + '</mark>.<br>{in}', long: true, tag: 'Swap a sound', say: d[1] + '. Change ' + p[0] + ' to ' + p[1] + '.' }; }
+    if (k === 'ls') return { html: '<b>' + esc(d[1]) + '</b>: is the vowel long or short?<br>{in}', long: true, tag: 'Long or short', say: d[1] + '. Long or short?' };
+    if (k === 'chop') return { html: 'How many sounds in <b>' + esc(d[1]) + '</b>?<br>{in}', long: true, tag: 'Chop it', say: 'How many sounds in ' + d[1] + '?' };
+    if (k === 'adde') return { html: '<b>' + esc(d[1]) + '</b> + e = {in}', long: true, tag: 'Add the e', say: d[1] + '. Add an e. What is the new word?' };
+    if (k === 'cloze') { var s = d[1].split('_'); return { html: esc(s[0]) + '{in}' + esc(s[1] || ''), long: true, tag: 'Which ending fits?', say: d[1].replace('_', 'blank') }; }
+    if (k === 'ed') return { html: '<b>' + esc(d[1]) + '</b>: what does the -ed say?<br>{in}', long: true, tag: 'What does -ed say?', say: d[1] + '. Does the e d say t, d, or id?' };
+    if (k === 'oo') return { html: '<b>' + esc(d[1]) + '</b>: oo as in moon, or oo as in book?<br>{in}', long: true, tag: 'Which oo?', say: d[1] + '. Like moon, or like book?' };
+    if (k === 'oc') return { html: '<b>' + esc(d[1]) + '</b>: open or closed?<br>{in}', long: true, tag: 'Open or closed', say: d[1] + '. Open or closed?' };
+    if (k === 'split' && String(d[1]).charAt(0) === '#') { var n = d[1].slice(1); return { html: 'Which word has <b>' + esc(n) + '</b> ' + (n === '1' ? 'beat' : 'beats') + '?<br>{in}', long: true, tag: 'Count the beats', say: 'Which word has ' + n + (n === '1' ? ' beat?' : ' beats?') }; }
+    if (k === 'split') return { html: 'Where does <b>' + esc(d[1]) + '</b> split?<br>{in}', long: true, tag: 'Split it', say: 'Where does ' + d[1] + ' split?' };
+    return { text: String(d[1] || ''), say: String(d[1] || '') };
+  }
+
+  /* ---------- after a miss: the right gate, and WHY ---------- */
+  function lsWhy(w, a) { var v = vowelOf(w); return a === 'long' ? 'The <b>' + esc(v) + '</b> says its name, so it is long.' : 'The <b>' + esc(v) + '</b> does not say its name, so it is short.'; }
+  function why(it) {
+    var d = it.d, k = kind(it), a = right(it);
+    if (k === 'read' || k === 'non' || k === 'spell') return '<div>The gate was <b>' + esc(a) + '</b>.</div><div>' + soundLine(a) + '</div>';
+    if (k === 'swap') return '<div>' + esc(d[1]) + ' → <b>' + esc(a) + '</b></div><div>' + soundLine(a) + '</div>';
+    if (k === 'ls') return '<div>' + lsWhy(d[1], a) + '</div>';
+    if (k === 'chop') return '<div>' + soundLine(d[1]) + ': <b>' + esc(a) + ' sounds</b>.</div>';
+    if (k === 'adde') return '<div>' + esc(d[1]) + ' + e = <b>' + esc(a) + '</b>. Now the ' + esc(vowelOf(d[1])) + ' says its name.</div>';
+    if (k === 'cloze') return '<div>' + esc(d[1].replace('_', a)) + '</div>';
+    if (k === 'ed') return '<div><b>' + esc(d[1]) + '</b> ends with <b>' + esc(a) + '</b>.</div>';
+    if (k === 'oo') return '<div><b>' + esc(d[1]) + '</b>: oo like <b>' + esc(a) + '</b>.</div>';
+    if (k === 'oc') return '<div><b>' + esc(d[1]) + '</b> ' + (a === 'open' ? 'ends with a vowel, so it is open. The vowel says its name.' : 'ends with a consonant, so it is closed. The vowel is short.') + '</div>';
+    if (k === 'split' && String(d[1]).charAt(0) === '#') return '<div><b>' + esc(a) + '</b> has ' + esc(d[1].slice(1)) + (d[1] === '#1' ? ' beat' : ' beats') + '. Each beat has a vowel.</div>';
+    if (k === 'split') return '<div><b>' + esc(a) + '</b>: each part has one vowel.</div>';
+    return '';
+  }
+  function missSay(it) {
+    var d = it.d, k = kind(it), a = right(it);
+    if (k === 'read' || k === 'non' || k === 'spell') return a + '.';
+    if (k === 'swap') return d[1] + ' becomes ' + a + '.';
+    if (k === 'ls') return d[1] + ' is ' + a + '.';
+    if (k === 'chop') return d[1] + ' has ' + a + ' sounds.';
+    if (k === 'adde') return d[1] + ' plus e is ' + a + '.';
+    if (k === 'cloze') return d[1].replace('_', a);
+    if (k === 'ed') return d[1] + ' ends with ' + a + '.';
+    if (k === 'oo') return d[1] + ', like ' + a + '.';
+    if (k === 'oc') return d[1] + ' is ' + a + '.';
+    if (k === 'split' && String(d[1]).charAt(0) === '#') return a + ' has ' + d[1].slice(1) + (d[1] === '#1' ? ' beat.' : ' beats.');
+    if (k === 'split') return d[1] + ' splits ' + a.replace('-', ', ') + '.';
+    return a;
+  }
+
+  /* ---------- How to do it (design section 12, with his own word) ---------- */
+  function howTo(it) {
+    var d = it.d, k = kind(it), a = right(it), w = String(d[1]);
+    if (k === 'read') return { steps: ['Say the word slowly.', 'Touch each sound as you say it.', 'Find the gate with those letters.'], example: a + ': ' + sounds(a).join(', ') + '.' };
+    if (k === 'non') return { steps: ['It is a made-up word. It is not in a book.', 'Say each sound.', 'Find the letters for each sound.'], example: 'zat: z, a, t.' };
+    if (k === 'spell') return { steps: ['Say the word slowly.', 'Think of the rule for this run: ' + (lvObj(it.lv) || {}).name + '.', 'Pick the gate that follows the rule.'], example: 'duck: short u, so ck at the end.' };
+    if (k === 'swap') { var p = d[2].split('>'); return { steps: ['Say ' + w + '.', 'Take out the ' + p[0] + '.', 'Put in the ' + p[1] + '. Say the new word.'], example: 'map, p to t: mat.' }; }
+    if (k === 'ls') return { steps: ['Say ' + w + '.', 'Does the vowel say its name? Then it is long.', 'If not, it is short.'], example: 'cake: a says its name. Long.' };
+    if (k === 'chop') return { steps: ['Say ' + w + ' slowly.', 'Hold up a finger for each sound.', 'sh, ch, th and ck are one sound.'], example: 'stamp: s, t, a, m, p. 5.' };
+    if (k === 'adde') return { steps: ['Add an e at the end of ' + w + '.', 'Now the vowel says its name.', 'Say the new word.'], example: 'cap + e = cape.' };
+    if (k === 'cloze') return { steps: ['Read the sentence.', 'Is it now, before, or more than one?', 'Pick the ending that fits.'], example: 'Yesterday: -ed. Jumped.' };
+    if (k === 'ed') return { steps: ['Say ' + w + '.', 'Listen to the very end.', 'Do you hear t, d, or id?'], example: 'jumped ends with t.' };
+    if (k === 'oo') return { steps: ['Say ' + w + '.', 'Does oo sound like moon?', 'Or like book?'], example: 'food: like moon.' };
+    if (k === 'oc') return { steps: ['Look at the end of ' + w + '.', 'Ends with a vowel? It is open. The vowel says its name.', 'Ends with a consonant? It is closed.'], example: 'go: open. got: closed.' };
+    if (k === 'split') return { steps: ['Find the vowels.', 'Each beat has one vowel.', String(d[1]).charAt(0) === '#' ? 'Clap each word. Count the claps.' : 'Split between the two letters in the middle.'], example: 'rab-bit.' };
+    return { steps: [], example: '' };
+  }
+
+  /* ---------- the slopes (chapters): what is new, the goal, and Reb Nosson's line ---------- */
+  var SLOPE = {
+    c1: { goal: 'Mark the slope: 20 poles.', say: ['The road to Pinewood Hollow is buried in snow.', 'Mark the safe line, pole by pole. The sleds will follow you.'] },
+    c2: { goal: '5 clean in a row lights the trail lanterns.', say: ['Into the pines! Listen to every sound.', 'Five clean gates in a row light the lanterns.'] },
+    c3: { goal: 'A perfect ridge: every fork right.', say: ['Up on the ridge the trail splits.', 'Listen for the blend. Pick the right fork.'] },
+    c4: { goal: 'Cross the lake dry.', say: ['The lake is frozen, but not everywhere.', 'The right gate is the bridge. Add the e and cross.'] },
+    c5: { goal: 'Beat your glacier time.', say: ['The glacier is long and fast.', 'Five in a row and you tuck for speed.'] },
+    c6: { goal: 'Open every fence gate.', say: ['The snow fence holds back the drifts.', 'The right line opens the fence gate.'] },
+    c7: { goal: 'Clean moguls: no drift.', say: ['Moguls! Each bump is one beat.', 'Hop the beats. Find where the word splits.'] },
+    c8: { goal: 'Bring the sleds home.', say: ['It is getting dark. The lanterns are lit.', 'Bring the sleds home before night.'] },
+    c9: { goal: 'Cut every step.', say: ['Chanukah is here. Now the doctor needs the high pass.', 'Each right gate cuts a step down the icefall.'] },
+    c10: { goal: 'Cross without a slip.', say: ['The high traverse is narrow.', 'Cross beat by beat. Find where each word splits.'] },
+    c11: { goal: 'Keep the cornice whole.', say: ['Careful on the cornice. Some letters say two sounds.', 'The snow holds only on the right gate.'] },
+    c12: { goal: 'The season’s cup.', say: ['The long descent, all the way home.', 'Your best time on the whole mountain wins the cup.'] },
+    done: { say: ['The pass is open. The doctor can come all winter.', 'Come back to keep your line sharp.'] }
+  };
+  function curCh() { var S = window.TLGAME.state(); if (!S || !S.view) return ''; var l = lvObj(S.view.cur); return l ? l.ch : ''; }
+  function mapTop(v) {
+    var c = curCh(), s = SLOPE[c]; if (!s) return '';
+    var ch = (v.chapters || []).filter(function (x) { return x.id === c; })[0];
+    return { html: '<div class="tlg-sub"><b>' + esc(ch ? ch.name : '') + '</b>: ' + esc(s.goal) + '</div>', say: s.say.join(' ') };
+  }
+  var T = null;   /* the slope's own count, from his answers (never takes a pole away, no timer) */
+  function hud(R) {
+    if (!T || !window.TLK || R.mode === 'place') return '';
+    if (R.mode === 'boss') return TLK.pill('rank', 'Race run: 9 of 10 right');
+    if (T.ch === 'c2') return TLK.pill('rank', T.lit ? 'Lanterns lit!' : 'Lanterns: ' + Math.min(R.streak || 0, 5) + ' of 5');
+    if (T.ch === 'c5') return TLK.pill('rank', T.tuck ? 'Tuck!' : 'Tuck: ' + Math.min(R.streak || 0, 5) + ' of 5');
+    return '';
+  }
+  function endLines(sum) {
+    var out = [];
+    if (T && sum.mode === 'play') {
+      if (sum.stones >= sum.need) out.push('Run marked! The sleds start up.');
+      else out.push(sum.stones + ' of ' + sum.need + ' poles. The sleds wait for the rest.');
+      if (T.ch === 'c2') out.push(T.lit ? 'The trail lanterns are lit!' : 'Best run: ' + T.best + '. Five in a row lights the lanterns.');
+      if (T.best >= 10) out.push(T.best + ' clean gates in a row!');
+    }
+    return out;
+  }
+
+  /* ---------- the stand-in slope (replaced by the kit's 3D world, G-KIT) ---------- */
+  var C = null, X = null, V = null;
+  function size() { if (!C) return; var r = C.parentNode.getBoundingClientRect(), p = Math.min(2, window.devicePixelRatio || 1); C.width = Math.max(1, r.width * p); C.height = Math.max(1, r.height * p); X.setTransform(p, 0, 0, p, 0, 0); V.w = r.width; V.h = r.height; }
+  function frame(ts) {
+    if (!V) return; V.t = ts / 1000; var w = V.w, h = V.h, g;
+    g = X.createLinearGradient(0, 0, 0, h * 0.45); g.addColorStop(0, V.ch === 'c8' ? '#1c2740' : '#8fc3ea'); g.addColorStop(1, V.ch === 'c8' ? '#4a5a80' : '#e6f2fb'); X.fillStyle = g; X.fillRect(0, 0, w, h);
+    X.fillStyle = '#c9d8e6'; X.beginPath(); X.moveTo(0, h * 0.42); for (var i = 0; i <= 8; i++) X.lineTo(w * i / 8, h * (0.3 + 0.08 * ((i * 37) % 5) / 4)); X.lineTo(w, h * 0.45); X.closePath(); X.fill();
+    g = X.createLinearGradient(0, h * 0.4, 0, h); g.addColorStop(0, '#f4f8fc'); g.addColorStop(1, '#d6e4f0'); X.fillStyle = g; X.fillRect(0, h * 0.42, w, h);
+    var off = V.reduce ? 0 : (V.t * 60) % 80;
+    for (var k = 0; k < 10; k++) { var y = h * 0.45 + ((k * 80 + off) % (h * 0.6)), sc = (y - h * 0.4) / (h * 0.6); X.fillStyle = '#2f5d46'; [0.08, 0.92].forEach(function (fx) { var x = fx < 0.5 ? w * (0.08 - sc * 0.05) : w * (0.92 + sc * 0.05); X.beginPath(); X.moveTo(x, y - 40 * sc); X.lineTo(x - 14 * sc, y); X.lineTo(x + 14 * sc, y); X.closePath(); X.fill(); }); }
+    for (var n = 0; n < (V.poles || 0) && n < 20; n++) { var px = w * (0.3 + 0.4 * ((n % 2) ? 0.7 : 0.3)), py = h * 0.95 - n * h * 0.025; X.fillStyle = '#3a6fd8'; X.fillRect(px, py - 18, 3, 18); X.fillRect(px + 3, py - 18, 9, 6); }
+    V.raf = requestAnimationFrame(frame);
+  }
+
+  var SKILLS = [
+    'READ.PA.L02.01', 'READ.PHON.L02.22', 'READ.PA.L02.02', 'READ.PA.L02.03', 'READ.PHON.L02.01', 'READ.PHON.L02.06', 'READ.PHON.L02.07', 'READ.PHON.L02.08', 'READ.PHON.L02.09', 'READ.PHON.L02.02', 
+    'READ.PHON.L02.10', 'READ.PHON.L02.11', 'READ.PHON.L02.12', 'READ.PHON.L02.13', 'READ.PHON.L02.14', 'READ.PHON.L02.15', 'READ.PHON.L02.16', 'READ.LV.L02.01', 'READ.LV.L02.03', 'READ.LV.L02.04', 
+    'READ.LV.L02.05', 'READ.LV.L02.02', 'READ.LV.L02.20', 'READ.LV.L02.21', 'READ.LV.L02.22', 'READ.LV.L02.23', 'READ.LV.L02.24', 'READ.PHON.L02.40', 'READ.LV.L02.25', 'READ.PHON.L02.41', 
+    'READ.PHON.L02.42', 'READ.PHON.L02.43', 'READ.PHON.L02.44', 'READ.PHON.L02.03', 'READ.PA.L02.20', 'READ.PHON.L02.45', 'READ.PHON.L02.46', 'READ.PHON.L02.04', 'READ.PHON.L02.17', 'READ.PHON.L02.18', 
+    'READ.LV.L02.26', 'READ.LV.L02.27', 'READ.LV.L02.28', 'READ.PHON.L02.48', 'READ.LV.L03.01', 'READ.PHON.L03.02', 'READ.LV.L03.02', 'READ.LV.L03.03', 'READ.LV.L03.04', 'READ.PHON.L03.04', 
+    'READ.PHON.L03.01', 'READ.PHON.L03.05', 'READ.PHON.L03.06', 'READ.LV.L03.05', 'READ.LV.L03.06', 'READ.PHON.L03.07', 'READ.PHON.L03.08', 'READ.PHON.L03.09', 'READ.PHON.L03.10', 'READ.PHON.L03.11', 
+    'READ.PHON.L03.12', 'READ.PHON.L03.13', 'READ.PHON.L03.14', 'READ.PHON.L03.15', 'READ.PHON.L03.16', 'READ.PHON.L03.17', 'READ.PHON.L03.18', 'READ.PHON.L03.03'];   /* the same as GameSnow.js masters (tests/lib/gamesnow.js checks) */
+
+  window.TLGAME.register({
+    id: 'snow',
+    name: 'Snowline',
+    subj: 'Reading', icon: '⛷️', covers: SKILLS, skills: SKILLS, blurb: 'Sounds and words: hear it, carve through the right gate',
+    input: 'choices',
+    words: { level: 'run', Level: 'Run', levels: 'runs', unit: 'pole', units: 'poles', Units: 'Poles', item: 'gate', trail: 'mountain', build: 'Mark', builds: 'marks', built: 'marked',
+      crossed: 'Run marked!', higher: 'The sleds start up!', rule: 'Each right gate plants a pole. 20 poles mark the run.', picked: 'You carved' },
+    story: { lines: ['Pinewood Hollow is snowed in, a week before Chanukah.', 'Reb Nosson, the patrol chief, needs a fast skier to mark the safe line for the sleds. Listen, and carve through the right gate.'],
+      say: 'Pinewood Hollow is snowed in, a week before Chanukah. Reb Nosson, the patrol chief, needs a fast skier to mark the safe line for the sleds. Listen, and carve through the right gate.' },
+    answer: function (lv, d) { var k = d && AT[d[0]]; return k == null ? '' : String(d[k]); },
+    choices: choices,
+    show: show,
+    missSay: missSay,
+    howTo: howTo,
+    why: why,
+    mapTop: mapTop,
+    hud: hud,
+    endLines: endLines,
+    world: {
+      mount: function (el, api) {
+        V = { t: 0, w: 1, h: 1, poles: 0, ch: '', reduce: !!api.reduce };
+        C = document.createElement('canvas'); C.setAttribute('aria-hidden', 'true'); el.appendChild(C); X = C.getContext('2d');
+        size(); window.addEventListener('resize', size); V.raf = requestAnimationFrame(frame);
+      },
+      scene: function (o) { if (!V) return; V.ch = (o.level && o.level.ch) || V.ch; if (o.kind === 'map' || o.kind === 'intro') V.poles = 0; },
+      roundStart: function (o) { if (!V) return; V.poles = 0; V.ch = o.ch || (o.level && o.level.ch) || V.ch; T = { ch: V.ch, mode: o.mode, best: 0, lit: false, tuck: false }; },
+      item: function (it, api) { if (api && api.say) api.say(show0(it).say); },   /* the voice leads every gate: he hears it first (design section 7) */
+      answer: function (r) {
+        if (!V) return;
+        if (r.ok) { V.poles = r.stones || V.poles + 1; if (T) { T.best = Math.max(T.best, r.streak || 0); if (T.ch === 'c2' && r.streak >= 5) T.lit = true; if (T.ch === 'c5' && r.streak >= 5) T.tuck = true; } }
+      },
+      roundEnd: function () {},
+      destroy: function () { if (V && V.raf) cancelAnimationFrame(V.raf); window.removeEventListener('resize', size); if (C) C.remove(); C = null; X = null; V = null; T = null; }
+    }
+  });
+})();
+</script>

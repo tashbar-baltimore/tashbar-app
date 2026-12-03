@@ -19,8 +19,8 @@
      oc    [oc, syllable, open|closed]                     open or closed syllable (2 gates; open = ends in a vowel)
      split [split, word, RIGHT split, wrong, wrong] / [split, #n, RIGHT word, wrong, wrong]   where it splits / which word has n beats
    Checked by tests/lib/gamesnow.js.
-   NOT YET REGISTERED: GC_GAMES.snow is set only when the game's page (src/GameSnowUI.html, gate 3) goes in with it, because a registered game
-   becomes a boy's Reading line on today's list by itself (src/DailyPlan.js). Until then the game lives in GS_SNOW. */
+   Registered in GC_GAMES (below) together with its page, src/GameSnowUI.html: a registered game becomes a boy's Reading line on today's
+   list by itself (src/DailyPlan.js), so the two always go in together (tests/lib/gamesnow.js checks). */
 var GS_AT = { oc: 2, read: 1, non: 1, spell: 1, swap: 3, ls: 2, chop: 2, adde: 2, cloze: 2, ed: 2, oo: 2, split: 2 };
 var GS_FIXED = { ls: ['long', 'short'], ed: ['t', 'd', 'id'], oo: ['moon', 'book'], oc: ['open', 'closed'] };   /* kinds whose gates are always the same words */
 var GS_RAW = [
@@ -89,7 +89,7 @@ var GS_RAW = [
   ['J5', 'c10', 'read', 'READ.LV.L03.05', 'Teams in long words', 'rainbow,ribbon,rain;seaweed,seesaw,seated;peanut,pennant,planet;teapot,tepid,topic;mailbox,matchbox,mallet;oatmeal,omelet,outing;railroad,railing,radio;sixteen,sixty,sixth;cartoon,carton,curtain;shampoo,sharpen,shadow;cowboy,cowbell,coward;toothbrush,toothpaste,tooth;raincoat,raining,racket;daydream,daytime,daily;meatball,metal,mitten;beehive,behave,bedside;sailboat,salute,saddle;treetop,tiptoe,treat;playground,playful,plenty;mushroom,mustard,muffin;snowflake,snowman,snowing'],
   ['K1', 'c11', 'read', 'READ.LV.L03.06', 'Chair, share, bear: air, are, ear', 'chair,cheer,char;hair,her,hire;share,shore,sheer;care,core,cure;square,squirm,squash;bear,bar,bore;pear,purr,pour;stair,star,steer;dare,deer,door;fair,fur,fire;scare,score,scar;air,ear,are;spare,spear,spur;wear,were,war;glare,gear,glue;repair,repeat,report;prepare,prefer,present;hairy,hurry,hearty;rare,rear,roar;pair,pour,purr;stare,store,steer'],
   ['K2', 'c11', 'read', 'READ.PHON.L03.07', 'Table or puddle: -le', 'table,tablet,tabby;puddle,paddle,pudding;bubble,bucket,bundle;candle,candy,cancel;apple,apply,ankle;little,litter,lettuce;turtle,tunnel,turnip;purple,puzzle,pupil;bottle,button,battle;jungle,jumble,junk;simple,sample,signal;maple,marble,maybe;giggle,goggles,gravel;noodle,needle,nibble;title,tickle,tiles;ripple,riddle,rifle;cable,cabin,camel;tickle,tackle,ticket;eagle,easel,eager;buckle,bucket,bushel;wiggle,waddle,wagon'],
-  ['K3', 'c11', 'spell', 'READ.PHON.L03.08', 'Catch the bridge: tch, dge', 'catch,cach,catsh;match,matsh,matche;pitch,pich,pitsh;kitchen,kichen,kittchen;watch,wach,wotch;fetch,fech,fetsh;sketch,skech,sketsh;stitch,stitsh,stitche;patch,pach,patsh;hutch,huch,hutsh;badge,baj,bage;bridge,brij,brige;edge,edje,ege;judge,juj,juge;hedge,hedje,hege;fudge,fuj,fuge;ledge,lej,lege;dodge,doj,dodj;lodge,loj,lodj;ridge,rij,rige;wedge,wej,wege;nudge,nuj,nuge'],
+  ['K3', 'c11', 'spell', 'READ.PHON.L03.08', 'Catch the badge: tch, dge', 'catch,cach,catsh;match,matsh,matche;pitch,pich,pitsh;kitchen,kichen,kittchen;watch,wach,wotch;fetch,fech,fetsh;sketch,skech,sketsh;stitch,stitsh,stitche;patch,pach,patsh;hutch,huch,hutsh;badge,baj,bage;bridge,brij,brige;edge,edje,ege;judge,juj,juge;hedge,hedje,hege;fudge,fuj,fuge;ledge,lej,lege;dodge,doj,dodj;lodge,loj,lodj;ridge,rij,rige;wedge,wej,wege;nudge,nuj,nuge'],
   ['K4', 'c11', 'read', 'READ.PHON.L03.09', 'City cat: soft and hard c', 'city,kitty,pity;cent,cat,cane;face,fake,fact;ice,ace,ink;circle,curl,cuddle;fence,fang,fake;mice,mile,miss;rice,rise,rack;dance,dad,dank;space,speak,spade;pencil,pickle,pebble;cycle,cackle,cable;cake,cage,case;lace,lake,lack;race,rake,rack;place,plaque,plane;center,counter,carton;nice,nick,knit;cast,cent,coast;juice,jacks,just;decide,decade,deck'],
   ['K5', 'c11', 'read', 'READ.PHON.L03.10', 'Giant goat: soft and hard g', 'gem,gum,jam;giant,grant,gift;page,pack,peg;gentle,giggle,tangle;cage,cake,cog;gym,gum,game;huge,hug,hub;large,lag,lark;giraffe,graph,gruff;magic,magnet,major;stage,stag,stack;orange,organ,origin;germ,gum,game;gate,jade,date;goat,got,gate;ginger,finger,singer;engine,ending,enjoy;danger,dancer,hanger;gift,give,gist;wage,wag,wake;garden,guarded,golden'],
   ['K6', 'c11', 'read', 'READ.PHON.L03.11', 'Knock, write, lamb: kn, wr, mb', 'knot,kite,net;knee,key,new;knife,kite,knit;write,white,wait;wrap,wasp,web;lamb,lime,lab;thumb,them,tub;comb,come,camp;knock,kick,clock;know,now,knew;wrist,whisk,rust;wreck,week,rack;climb,clip,crime;crumb,crumble,cream;kneel,kennel,keel;wrong,wing,rung;numb,nap,nest;knit,kit,kin;wrench,rinse,ranch;limb,limp,lime;knob,knot,nab'],
@@ -147,3 +147,5 @@ var GS_SNOW = (function () {
     }
   };
 })();
+var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
+GC_GAMES.snow = GS_SNOW;
