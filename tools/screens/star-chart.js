@@ -32,7 +32,11 @@ const THREE = path.join(ROOT, 'web', 'vendor', 'three');
       const chain = (okf, nof) => new Proxy({}, { get(_, k) { if (k === 'withSuccessHandler') return f => chain(f, nof); if (k === 'withFailureHandler') return f => chain(okf, f); if (k === 'withUserObject') return () => chain(okf, nof);
         return (...a) => setTimeout(() => { if (k === 'gcPreview') return okf && okf(JSON.parse(JSON.stringify(V0))); return orig.withSuccessHandler(okf).withFailureHandler(nof)[k](...a); }, 20); } });
       window.google.script.run = chain(null, null); SRV.token = 't'; A.st = loadStudent({ id: 'TEST-GK1', name: 'Made-up Boy' }); A.st.grade = 5; A.st.skills = {}; }, VIEW);
-    const open = async () => { await pg.evaluate(() => { try { TLGAME.close(); } catch (e) {} TLGAME.open('stars', { from: 'test', preview: 'staff-test', grade: 5 }); }); await pg.waitForSelector('#tlg [data-tlg="old"]', { timeout: 20000 }); await pg.waitForTimeout(1500); };
+    const open = async () => {
+      for (let t = 0; t < 3; t++) { await pg.evaluate(() => { try { TLGAME.close(); } catch (e) {} }); await pg.waitForTimeout(400);
+        const ok = await pg.evaluate(() => TLGAME.open('stars', { from: 'test', preview: 'staff-test', grade: 5 }));
+        if (ok && await pg.waitForSelector('#tlg [data-tlg="old"]', { timeout: 20000 }).then(() => true, () => false)) { await pg.waitForTimeout(1500); return; } }
+      throw new Error('the map did not open'); };
     const shot = n => pg.screenshot({ path: path.join(OUT, vp.n + '-' + how + '-' + n + '.png') });
     const pick = right => pg.evaluate(right => { const R = TLGAME.state().round, i = right ? R.choices.indexOf(String(R.item.a)) : R.choices.findIndex(c => c !== String(R.item.a)); const k = document.querySelector('#tlg [data-tlg="c"][data-c="' + i + '"]'); if (k) k.click(); }, right);
     const ready = () => pg.waitForFunction(() => { const S = TLGAME.state(); return S && S.screen === 'play' && S.round && !S.round.lock; }, null, { timeout: 15000 });
