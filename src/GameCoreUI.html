@@ -382,5 +382,9 @@
   setInterval(lessonDoor, 700);
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-tlgdoor]'); if (!b) return; e.preventDefault(); W.TLGAME.open(b.getAttribute('data-tlgdoor'), { from: 'lesson' }); });
   W.TLGAME.gameFor = gameFor;   /* which game practises this lesson ('' for none) */
+  /* THE GAME IS THE PRACTICE (master prompt 1.4): a skill a game masters (its register({skills}), the same lesson ids as the server's
+     GC_GAMES masters) is kept strong inside the game (the core's item picker brings mastered levels back), so the Daily Mix and the Quick
+     review no longer serve it as plain questions (Review.html, MasteryReview.html; ClassesBucket.js ycReviewDue_ on the server). */
+  W.TLGAME.practises = function (id) { id = String(id || ''); return Object.keys(GAMES).some(function (k) { var s = GAMES[k].skills; return Array.isArray(s) && s.indexOf(id) >= 0; }); };
 })();
 </script>

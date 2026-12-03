@@ -49,6 +49,7 @@ TLGAME.register({
   id: 'sky',
   name: 'The Sky Bridges',
   subj: 'Math', icon: '🌉', blurb: 'Math facts: every right answer lays a stone on the bridge',   /* its Game Pavilion tile and its subject on a boy's list */
+  skills: ['MATH.OPS.L03.03', '...'],   /* exactly the server's masters keys (a test checks): review leaves these to the game (TLGAME.practises) */
   covers: /^MATH\.OPS\.L0[3-6]\./,   /* the lessons it practises (RegExp or list of ids): their Done screen offers "Practice game: <name>" (TLGAME.gameFor) */
   story: { lines: ['...'], say: '...' },        /* the opening, 10 seconds or less */
   answer: function (lv, d) { return 0; },        /* the right answer on the page (instant feedback); the server re-checks every one */

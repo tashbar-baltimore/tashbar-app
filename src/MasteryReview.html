@@ -26,7 +26,8 @@ function mr(){ const st=A.st; if(!st) return {}; st.mr=st.mr||{}; return st.mr; 
 /* every mastered skill gets a schedule (first review the day after it was mastered) */
 function sync(){ try{ const st=A.st, M=mr(), t=today(); Object.keys(st.skills||{}).forEach(id=>{ const s=st.skills[id]; if(!s||!s.m||skip(id)||M[id]) return;
   const at=Number(s.at)||Date.now(); M[id]=[0,Math.max(Math.floor(at/DAY)+DAYS[0],t-30),'']; }); }catch(e){ console.error('MasteryReview sync',e); } }
-const due=()=>{ const M=mr(), t=today(); return Object.keys(M).filter(id=>M[id][1]<=t&&(BANK_ALL[id]||(typeof GEN!=='undefined'&&GEN[id]))).sort((a,b)=>M[a][1]-M[b][1]); };
+const byGame=id=>{ try{ return !!(window.TLGAME&&TLGAME.practises&&TLGAME.practises(id)); }catch(e){ return false; } };   /* the game is the practice (master prompt 1.4): a skill a game keeps strong is not reviewed here */
+const due=()=>{ const M=mr(), t=today(); return Object.keys(M).filter(id=>M[id][1]<=t&&(BANK_ALL[id]||(typeof GEN!=='undefined'&&GEN[id]))&&!byGame(id)).sort((a,b)=>M[a][1]-M[b][1]); };
 const autoN=()=>{ const M=mr(); return Object.keys(M).filter(id=>M[id][0]>=AUTO).length; };
 /* one review item from a skill: not a teach item, a different kind than last time when possible */
 function pick(id){ try{ const all=buildMission(id).filter(x=>x&&x.phase!=='teach'&&x.t!=='write'); if(!all.length) return null; const last=(mr()[id]||[])[2];
