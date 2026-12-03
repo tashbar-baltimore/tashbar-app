@@ -5,7 +5,7 @@
 **The mechanic in one sentence:** he hears a sound or a word, and the gate whose letters make it is the only safe line down the mountain; carving through it IS his answer, and each right gate plants a marker pole on the trail the supply sleds will follow.
 
 ## 1. The rungs, copied from the ladder in its order
-The ladder is `READ_K8` in `src/Placement.js` **after the Core Growth rungs are merged in** (`plCore_()`, the order the boys climb; `tests/lib/gamesnow.js` reads it the same way). Version 1 of Snowline is **every Grade 2 sound rung**, from READ.PA.L02.01 to READ.PHON.L02.48, one level per rung (44 levels). The Grade 3 sound rungs (READ.LV.L03.01 to READ.PHON.L03.18 and READ.PHON.L03.03) are chapters 9-12, a later pull request, in the same order.
+The ladder is `READ_K8` in `src/Placement.js` **after the Core Growth rungs are merged in** (`plCore_()`, the order the boys climb; `tests/lib/gamesnow.js` reads it the same way). Snowline is **every Grade 2 and Grade 3 sound rung**, from READ.PA.L02.01 to READ.PHON.L03.03, one level per rung (68 levels, 12 slopes).
 
 | Chapter | Level | Rung (skill id) | Rung name | Item kind |
 |---|---|---|---|---|
@@ -53,8 +53,33 @@ The ladder is `READ_K8` in `src/Placement.js` **after the Core Growth rungs are 
 | | H2 | READ.LV.L02.27 | oi and oy | `spell` |
 | | H3 | READ.LV.L02.28 | oo, two sounds | `oo` (2 gates: as in moon / as in book) |
 | | H4 | READ.PHON.L02.48 | Try the Vowel | `read` |
+| 9 The Icefall | I1 | READ.LV.L03.01 | Vowel Teams 2 | `read` |
+|  | I2 | READ.PHON.L03.02 | Bossy R | `read` |
+|  | I3 | READ.LV.L03.02 | Vowel Teams 3 | `read` |
+|  | I4 | READ.LV.L03.03 | Saw, Haul, Ball (aw, au, al) | `spell` |
+|  | I5 | READ.LV.L03.04 | Blue Moon Team (ew, ue, ui) | `read` |
+| 10 The High Traverse | J1 | READ.PHON.L03.04 | Open Door, Closed Door | `oc` (2 gates: open / closed) |
+|  | J2 | READ.PHON.L03.01 | Syllable Splitter | `split` |
+|  | J3 | READ.PHON.L03.05 | Slide the Line | `split` |
+|  | J4 | READ.PHON.L03.06 | Silent E in Long Words | `read` |
+|  | J5 | READ.LV.L03.05 | Teams in Long Words | `read` |
+| 11 The Cornice | K1 | READ.LV.L03.06 | air, are, ear | `read` |
+|  | K2 | READ.PHON.L03.07 | Table or Puddle? (-le) | `read` |
+|  | K3 | READ.PHON.L03.08 | tch and dge | `spell` |
+|  | K4 | READ.PHON.L03.09 | City Cat (soft c) | `read` |
+|  | K5 | READ.PHON.L03.10 | Giant Goat (soft g) | `read` |
+|  | K6 | READ.PHON.L03.11 | kn, wr, mb | `read` |
+|  | K7 | READ.PHON.L03.12 | ph | `spell` |
+| 12 The Long Descent | L1 | READ.PHON.L03.13 | Drop the E | `spell` |
+|  | L2 | READ.PHON.L03.14 | Double It | `spell` |
+|  | L3 | READ.PHON.L03.15 | Y to I | `spell` |
+|  | L4 | READ.PHON.L03.16 | -ful, -less, -ly, -ness | `read` |
+|  | L5 | READ.PHON.L03.17 | Prefix Peel | `read` |
+|  | L6 | READ.PHON.L03.18 | Spell It Back | `spell` |
+|  | L7 | READ.PHON.L03.03 | Tricky Spellings | `read` |
 
 **Rungs left out, and why.**
+- After L7: READ.PHON.L04.01 word parts is practised and mastered in The Word Tower. READ.PHON.L03.16 and L03.17 here are the reading side (peel the ending or prefix and read the word).
 - READ.PHON.L02.47 "Hear It, Write It" (hear a sentence and build it with capital and end mark): writing, which stays a lesson (Part 1, item 1).
 - Level 1 rungs (READ.PA.L01.*, READ.PHON.L01.*, READ.LV.L01.*, before A1): Kindergarten and Grade 1 work; those boys get only their own K-1 games path (rule L5), and READ.LV.L01.01-18 are little books (reading books stays a lesson). A Grade 2+ boy below A1 is placed at A1 and his teacher sees it on the gap map.
 - Between A1 and H4, rungs of other strands sit on the ladder: READ.FLU (heart words, sight words, fluency: a BOTH unit; The Word Tower gives READ.FLU.L02.01 evidence only), READ.COMP, READ.LIT, READ.VOC.L02.01 (lessons). Snowline mirrors the sound strand (READ.PA, READ.PHON and the vowel rungs READ.LV) and skips none of its rungs.
@@ -94,6 +119,8 @@ A boy who masters a level (90% at target speed on two days) has answered his run
 The only game where the world never stops: he is always moving downhill, and the answer is a turn of his body.
 
 ## 4. The story (B9)
+**Chapters 9-12 (Grade 3):** after Chanukah the village needs the high pass open, so the doctor can come up from the valley all winter; the boy marks the line over the icefall, the traverse and the cornice, and the long descent home wins him the season's cup.
+
 Pinewood Hollow, a village high in the mountains of the Kingdom, is snowed in a week before Chanukah. The road is buried. The supply sleds (oil for the menorahs, flour, the doctor's bag) can come up only along a safe line marked down five slopes. **Reb Nosson, the old patrol chief** (modest dark ski coat and hat, grey beard; the game's own guide) calls the one skier fast enough to mark it: the boy. Every right gate plants a blue marker pole; a slope of 20 poles is marked and the first sled starts up it. Each chapter opens the next slope; the last one ends with the sleds in the village square and the first menorah lit in every window. Opening: 8 seconds, two lines, skippable. One story moment per chapter, 12 seconds or less, skippable, read aloud.
 
 ## 5. Chapters (slopes): each adds a new thing to DO
@@ -107,6 +134,10 @@ Pinewood Hollow, a village high in the mountains of the Kingdom, is snowed in a 
 | 6 Avalanche Fence | F1-F7 | **Fence line:** gates along the snow fence; a wrong line is a soft drift, the right line opens the fence gate. | Open every fence gate. |
 | 7 Moguls | G1-G7 | **Beats:** long words; each mogul is one beat; he hops the beats and picks the split. | Clean moguls: no drift. |
 | 8 The Night Bowl | H1-H4 | **Lantern run:** at dusk the gates light only as he comes near. | Bring the sleds home. |
+| 9 The Icefall | I1-I5 | **Ice steps:** frozen terraces; each right gate cuts the next step down the icefall. | Cut every step. |
+| 10 The High Traverse | J1-J5 | **Rope line:** long words; he crosses beat by beat along the rope, choosing where the word splits. | Cross without a slip. |
+| 11 The Cornice | K1-K7 | **Two-way letters:** gates where one letter says two sounds (soft and hard c and g, silent letters); the snow cornice holds only on the right one. | Keep the cornice whole. |
+| 12 The Long Descent | L1-L7 | **Free run:** the longest slope, words with endings and prefixes; his best time on the whole mountain. | The season's cup. |
 
 **The race run (boss)** per chapter: the core's chapter test, every passed level of the chapter mixed, at speed, against his best time on that slope (the season's cup: bronze, silver and gold from his own bests). Passing it marks the slope on the map.
 
@@ -145,7 +176,8 @@ Every item is an array whose first entry is its kind; `answer(lv, d)` returns th
 | adde | [adde, word, RIGHT, wrong, wrong] | d[2] | right = word + e |
 | cloze | [cloze, sentence with _, RIGHT, wrong, wrong] | d[2] | one _; all gates share the base word; only one fits the sentence's time or number |
 | ed | [ed, word, t or d or id] | d[2] | the word ends in -ed; id only after t or d |
-| oo | [oo, word, moon or book] | d[2] | the word has oo |
+| oo | [oo, word, moon or book] | d[2] | the word has oo; a hand-checked table |
+| oc | [oc, syllable, open or closed] | d[2] | open exactly when the syllable ends in a vowel |
 | split | [split, word, RIGHT split, wrong, wrong] or [split, #n, RIGHT word, wrong, wrong] | d[2] | the split joins back into the word; beat counts from a hand-checked table |
 Every level has 20+ items, no item twice.
 

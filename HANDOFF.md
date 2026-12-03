@@ -1,4 +1,4 @@
-ROW: G-E2 Snowline · WORK BRANCH: claude/work-game-G-E2-1 · GATE REACHED: 1 passed; server side and answer keys done (gate 2 waits for the kit, G-KIT)
+ROW: G-E2 Snowline · WORK BRANCH: claude/work-game-G-E2-1 · GATE REACHED: 1 passed; server side and answer keys done for Grade 2 AND Grade 3 (68 levels) (gate 2 waits for the kit, G-KIT)
 
 DONE
 - Claimed 2026-12-03 05:56 UTC (claude/claim-game-G-E2), session https://claude.ai/code/session_019CjfB6BY21wXNDRpbQj9qv
@@ -10,7 +10,8 @@ NEXT
 1. Order 1 (45 sounds) SENT 2026-12-03 (docs/games/orders/G-E2-sounds.md); check the Art Inbox. Sign-run pictures: order at gate 3 once the kit sets the look.
 2. (done) Answer-key review; the gate-5 player-and-teacher reviewer checks again.
 3. Gate 2 waits for G-KIT (the kit's world, Look A, claude/work-game-G-KIT-1): then the 30-second sample (scene 3, pine forest, chapter 1 items) as src/GameSnowUI.html on TLGAME (input 'choices'; choices(item) = GS_SNOW.gates(item)); register GC_GAMES.snow = GS_SNOW and GK_REGIONS 'echo' -> Snowline, games ['snow'] in the same pull request; add the page to src/Photos.js and src/Speed.js.
-4. Later pull request: Grade 3 sound rungs (READ.LV.L03.01 .. READ.PHON.L03.18, READ.PHON.L03.03) as chapters 9-12.
+4. (done) Grade 3 sound rungs as chapters 9-12 (I1-L7, 24 levels, 509 items). Needs a fresh answer-key review like the Grade 2 one.
+5. WORK CONTINUES (prompt 2.1): while the kit is not live, next safe work: the fresh answer-key review of I1-L7; the 'How to do it' box text per kind (it lives in the page file, so draft it in docs/games/designs/G-E2.md section 12 until gate 3).
 
 DECIDED
 - Name Snowline; guide Reb Nosson, the old patrol chief; story: mark the safe line so the supply sleds reach snowed-in Pinewood Hollow before Chanukah; season's cup = his own best times.

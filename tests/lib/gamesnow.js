@@ -16,7 +16,7 @@ const HOMO = [['knot', 'not'], ['knew', 'new'], ['knew', 'gnu'], ['write', 'righ
   ['tail', 'tale'], ['sail', 'sale'], ['rain', 'reign'], ['feet', 'feat'], ['son', 'sun'], ['hair', 'hare'], ['herd', 'heard'], ['fur', 'fir'], ['tea', 'tee'],
   ['sew', 'so'], ['sow', 'so'], ['sew', 'sow'], ['horse', 'hoarse'], ['ring', 'wring'], ['hole', 'whole'], ['pair', 'pear'], ['bear', 'bare'], ['plane', 'plain'],
   ['toe', 'tow'], ['read', 'reed'], ['main', 'mane'], ['pail', 'pale'], ['made', 'maid'], ['cell', 'sell'], ['sight', 'site'], ['sight', 'cite'], ['gym', 'jim'],
-  ['wait', 'weight'], ['knit', 'nit'], ['knee', 'nee'], ['nose', 'knows'], ['lamb', 'lam'], ['crew', 'crue'], ['few', 'phew'], ['buy', 'by'], ['bye', 'buy'],
+  ['wait', 'weight'], ['hair', 'hare'], ['pair', 'pear'], ['pear', 'pare'], ['stair', 'stare'], ['fair', 'fare'], ['bear', 'bare'], ['wear', 'where'], ['here', 'hear'], ['oar', 'or'], ['crews', 'cruise'], ['brews', 'bruise'], ['knob', 'nob'], ['wrest', 'rest'], ['wreck', 'rec'], ['phase', 'faze'], ['gate', 'gait'], ['gopher', 'gofer'], ['profit', 'prophet'], ['wring', 'ring'], ['rap', 'wrap'], ['cereal', 'serial'], ['knit', 'nit'], ['knee', 'nee'], ['nose', 'knows'], ['lamb', 'lam'], ['crew', 'crue'], ['few', 'phew'], ['buy', 'by'], ['bye', 'buy'],
   ['tie', 'thai'], ['wood', 'would'], ['hear', 'here'], ['flour', 'flower'], ['mail', 'male'], ['peace', 'piece'], ['week', 'weak'], ['eight', 'ate'], ['seed', 'cede']];
 const SAME = {}; HOMO.forEach(([a, b]) => { SAME[a + '|' + b] = SAME[b + '|' + a] = 1; });
 /* syllables of the words in "which word has n parts" items (counted by hand) */
@@ -32,7 +32,8 @@ const OO = { moon: 'moon', food: 'moon', spoon: 'moon', cool: 'moon', pool: 'moo
 const REAL = ['hat', 'rib', 'hot', 'cup', 'hem', 'sit', 'net', 'dog', 'map', 'fish', 'zit', 'chap', 'chug', 'shot', 'job', 'jot', 'mob', 'fat', 'fit', 'met', 'van', 'vim',
   'lop', 'lap', 'sic', 'doc', 'pic', 'roc', 'dec', 'tac', 'mise', 'pas', 'les', 'dol', 'fil', 'buss', 'fuss', 'sell', 'of', 'tale', 'male', 'rode', 'sloe', 'bole', 'cote',
   'fete', 'teem', 'sweat', 'feat', 'bern', 'tern', 'fir', 'doges', 'hates', 'belles', 'pennes', 'cone', 'pointe', 'bate', 'kik', 'dis', 'thro', 'gro', 'sho', 'cro', 'slo',
-  'sno', 'blo', 'bote', 'gote', 'sope', 'kash', 'fud', 'chock', 'mush', 'bash', 'shin', 'thin', 'tick'];
+  'sno', 'blo', 'bote', 'gote', 'sope', 'kash', 'fud', 'chock', 'mush', 'bash', 'shin', 'thin', 'tick',
+  'nite', 'lite', 'brite', 'thicc', 'foto', 'gofer', 'mach', 'stich', 'doge', 'sal', 'hal', 'bal', 'chare', 'siting', 'wining', 'bated', 'dropt', 'slipt', 'wrapt', 'clapt', 'stopt', 'flys', 'phon', 'beech', 'flour', 'grind', 'planed', 'hoping', 'hopping', 'ridding', 'tapping', 'shinning', 'bawl'];
 const VOW = /[aeiou]/;
 /* sound rungs between the first and last level that the design page leaves out, with the reason (docs/games/designs/G-E2.md section 1) */
 const LEFT = { 'READ.PHON.L02.47': 'hear a sentence and write it: writing stays a lesson' };
@@ -75,7 +76,7 @@ function server() {
       if (seen[key]) bad('the same item twice'); seen[key] = 1;
       if (!K.includes(d[0])) return bad('unknown kind');
       if (d[0] !== l.op && !(l.op === 'read' && /^(non|cloze)$/.test(d[0]))) bad('a ' + d[0] + ' item in a ' + l.op + ' level');
-      const g = ev('gsGates_(' + key + ')'), right = g[0], want = { ls: 2, oo: 2 }[d[0]] || 3;
+      const g = ev('gsGates_(' + key + ')'), right = g[0], want = { ls: 2, oo: 2, oc: 2 }[d[0]] || 3;
       if (g.length !== want || g.some(x => typeof x !== 'string' || !x.trim()) || new Set(g).size !== want) return bad('needs ' + want + ' different gates');
       if (d.some(x => typeof x !== 'string' || !x)) bad('an empty field');
       if (ev('GS_SNOW.answer(' + JSON.stringify(l.id) + ',' + key + ')') !== right) bad('the answer is not the first gate');
@@ -87,6 +88,7 @@ function server() {
       if (kind === 'spell') g.slice(1).forEach(x => { if (real.has(x)) bad('the wrong spelling ' + x + ' is a real word'); });
       if (kind === 'swap') { const [a, b] = d[2].split('>'); if (!a || !b || w.indexOf(a) < 0 || w.replace(a, b) !== right) bad(w + ' with ' + d[2] + ' does not make ' + right); }
       if (kind === 'chop') { const c = w.replace(/sh|ch|th|wh|ck|ng/g, '#').length; if (String(c) !== right) bad(w + ' has ' + c + ' sounds, not ' + right); }
+      if (kind === 'oc' && right !== (/[aeiouy]$/.test(w) ? 'open' : 'closed')) bad(w + ' is ' + (/[aeiouy]$/.test(w) ? 'open' : 'closed') + ', not ' + right);
       if (kind === 'adde' && right !== w + 'e') bad(right + ' is not ' + w + ' + e');
       if (kind === 'cloze') { if (w.split('_').length !== 2) bad('a sentence needs exactly one _'); if (g.some(x => x.slice(0, 3) !== right.slice(0, 3))) bad('all gates must be the same base word'); }
       if (kind === 'ls' && (LS[w] == null || LS[w] !== right)) bad(w + ': long or short not in the hand-checked table, or different');
