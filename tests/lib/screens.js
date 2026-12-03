@@ -16,7 +16,7 @@ const FAKE = ({ tools, parts }) => {
 };
 async function kidPage(opt) {
   opt = opt || {}; const K = B.kid(); const browser = opt.browser || await chromium.launch();
-  const ctx = await browser.newContext({ viewport: { width: opt.width || 390, height: opt.height || 844 }, deviceScaleFactor: opt.scale || 1 });
+  const ctx = await browser.newContext(Object.assign({ viewport: { width: opt.width || 390, height: opt.height || 844 }, deviceScaleFactor: opt.scale || 1 }, opt.video ? { recordVideo: { dir: opt.video, size: { width: opt.width || 390, height: opt.height || 844 } } } : {}));   /* opt.video: a folder; the page is filmed (a game's look harness) */
   await ctx.addInitScript(FAKE, K); if (opt.init) await ctx.addInitScript(opt.init); const pg = await ctx.newPage(); const errs = [];
   pg.on('pageerror', e => errs.push(String(e).slice(0, 200)));
   /* opt.pics: serve the art library at /pics/ (the boys' world pictures), as the real site does (web/build.js). Off by default (the tests never load pictures). */

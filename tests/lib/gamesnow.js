@@ -230,5 +230,5 @@ async function page(pg) {
   return { fails, oks };
 }
 
-module.exports = { server, page };
+module.exports = { server, page, __fresh: freshView };
 if (require.main === module) { const r = server(); r.oks.forEach(x => console.log('ok   ' + x)); r.fails.forEach(x => console.log('FAIL ' + x)); process.exit(r.fails.length ? 1 : 0); }

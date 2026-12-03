@@ -142,7 +142,7 @@
   function endLines(sum) {
     var out = [];
     if (T && sum.mode === 'play') {
-      if (sum.stones >= sum.need) out.push('Run marked! The sleds start up.');
+      if (sum.stones >= sum.need) out.push('The sleds start up your run.');
       else out.push(sum.stones + ' of ' + sum.need + ' poles. The sleds wait for the rest.');
       if (T.ch === 'c2') out.push(T.lit ? 'The trail lanterns are lit!' : 'Best run: ' + T.best + '. Five in a row lights the lanterns.');
       if (T.best >= 10) out.push(T.best + ' clean gates in a row!');
