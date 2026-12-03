@@ -13,7 +13,7 @@ DONE
 
 NEXT
 1. When #1311 is live: open the core 'multi' pull request from claude/work-game-core-multi-1 (merge origin/main into it first), then merge origin/main into this branch.
-2. Gate 2, the 30-second sample: needs G-KIT's world (stage.js, voice, director) on main; until then the page plays on the placeholder case board. If G-KIT is quiet 2 hours with no pull request, take it over (Part 6b).
+2. Gate 2, the 30-second sample: needs G-KIT's world (stage.js, voice, director) on main; until then the page plays on the placeholder case board. G-KIT was taken over 07:22 UTC by https://claude.ai/code/session_012aQwkz9B1hYghUaQ3RKNTm (lock claude/claim-game-G-KIT); watch its work branch claude/work-game-G-KIT-1 for stage.js.
 3. Q1 has no letter-block item (needs a 'say' kind); F1 needs the seal ('line') kind.
 4. First pull request "Games G-E4: The Case Files" with label hold, the HoS look page (gate 6), after gates 2-5.
 
