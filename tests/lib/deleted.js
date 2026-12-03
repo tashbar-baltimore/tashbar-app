@@ -25,6 +25,8 @@ const GONE = [
   ,{ code: [[/new MutationObserver\(\(\)=>add\(\)\)\.observe\(document\.documentElement/, 'the Helpers whole-page watcher'], [/new MutationObserver\(\(\)=>\{ mark\(\); \}\)\.observe\(document\.body/, 'the LessonPop whole-page watcher'],
       [/TL_WATCH\(fn\); else new MutationObserver\(fn\)|\}\); \} \}\)\.observe\(document\.getElementById\('app'\)/, 'the Activities whole-page watcher'],
       [/new MutationObserver\(soon\)\.observe\(document\.body,\{childList:true,subtree:true,characterData:true\}\); \}catch\(e\)\{ setInterval\(pass/, 'the lesson kit whole-page watcher']] }
+  /* 6. the old home's level-panel chain (every lesson pack adds its panel with TL_SUBJECT; SHK.subjects is the one list) and the old "Find your level" cards */
+  ,{ code: [[/window\.tlFindLevelCard\s*=|function tlFindLevelCard\(|_find=window\.tlFindLevelCard/, 'the old level-panel chain (tlFindLevelCard)'], [/window\.tlFindReadLevel\s*=|class="tlfind"/, 'the old "Find your level" cards and reading check']] }
 ];
 module.exports = function () {
   const root = path.join(__dirname, '..', '..'), fails = [], oks = [];

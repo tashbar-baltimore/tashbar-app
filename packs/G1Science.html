@@ -32,11 +32,10 @@ try{ if(!document.getElementById('g1s-css')){ const s=document.createElement('st
 .g1sov .g1sbar{display:flex;justify-content:flex-end;padding:6px 10px;background:#FFF6D8}
 .g1sov .g1sxx{border:0;border-radius:14px;padding:10px 18px;font:inherit;font-weight:900;font-size:18px;background:#1F2A44;color:#fff;cursor:pointer;min-height:48px}
 .g1sov iframe{flex:1;width:100%;border:0;background:#E8F6FF}`; document.head.appendChild(s); } }catch(e){}
-const _find=window.tlFindLevelCard;
-window.tlFindLevelCard=function(st){ let h=''; try{ h=_find?_find(st):''; }catch(e){}
+(window.TL_SUBJECT||Object)(function(st){ let h='';
   try{ me(); if(st&&A.view==='hub'&&on(st)){ const d=doneMap(st), n=Object.keys(d).length;
     h+='<section class="g1scard" data-g1scard="1"><span class="ki" aria-hidden="true">🔭</span><span class="kt"><b>1st Grade Science and World</b><small>30 lessons that talk to you: the moon and stars, seasons, water, animals, plants, your body, sound, light, maps and Baltimore.'+(n?' You finished '+n+' of 30.':'')+'</small></span><button type="button" data-g1s="open">Play</button></section>'; } }catch(e){}
-  return h; };
+  return h; });
 function open(id){ close(true); const st=A&&A.st; const ov=document.createElement('div'); ov.className='g1sov'; ov.id='g1sov';
   ov.innerHTML='<div class="g1sbar"><button class="g1sxx" type="button" data-g1s="close" aria-label="Close 1st Grade Science and World">✕ Done</button></div><iframe title="1st Grade Science and World" sandbox="allow-scripts" allow="autoplay"></iframe>';
   document.body.appendChild(ov);

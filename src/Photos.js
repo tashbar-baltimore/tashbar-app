@@ -205,7 +205,7 @@ function msQuestToolsBody_() {
   try { rm = tlFileText_('ReadMore').replace(/^\s*<script>/,'').replace(/<\/script>\s*$/,''); } catch (e) {} /* TL-041: Reading lessons, own eval */
   try { sm = tlFileText_('ScienceMore').replace(/^\s*<script>/,'').replace(/<\/script>\s*$/,''); } catch (e) {} try { sm += '\n' + tlFileText_('ScienceMore2').replace(/^\s*<script>/,'').replace(/<\/script>\s*$/,''); } catch (e) {} /* SCI-PAGE 2026-11-10: Science lessons, own eval, after ReadMore */
   var el = ''; try { el = tlFileText_('ElectivesMore').replace(/^\s*<script>/,'').replace(/<\/script>\s*$/,''); } catch (e) {} /* v50: Electives (Nuclear Science first), own eval, after ScienceMore */
-  var ffm = ''; try { ffm = tlFileText_('FactsMore').replace(/^\s*<script>/,'').replace(/<\/script>\s*$/,''); } catch (e) {} /* v161: Fact Finders K-12 (needs BANK_ALL, startMission, tlFindLevelCard), eval right after ElectivesMore */
+  var ffm = ''; try { ffm = tlFileText_('FactsMore').replace(/^\s*<script>/,'').replace(/<\/script>\s*$/,''); } catch (e) {} /* v161: Fact Finders K-12 (needs BANK_ALL, startMission, TL_SUBJECT), eval right after ElectivesMore */
   var agd = ''; try { agd = tlFileText_('AnswerGuard').replace(/^\s*<script>/,'').replace(/<\/script>\s*$/,''); } catch (e) {} /* v164: AnswerGuard (no box, example or hint may show THIS question's answer), eval right after FactsHowTo; also in Speed.js TL_PART_FILES */
   var ffh = ''; try { ffh = tlFileText_('FactsHowTo').replace(/^\s*<script>/,'').replace(/<\/script>\s*$/,''); } catch (e) {} /* v161: Fact Finders How to do it, eval right after HowToDo */
   try { mm = tlFileText_('MathMore').replace(/^\s*<script>/,'').replace(/<\/script>\s*$/,''); } catch (e) {}

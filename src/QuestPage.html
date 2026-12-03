@@ -1616,8 +1616,8 @@ function tlAdvance(st){ if(!st||!st.place) return; let moved=false;
 Object.keys(st.place).forEach(c=>{ const P=tlPath(st,c); if(!P) return; const win=tlWindow(st,c);
 if(st.boss[c]&&win.length&&win.every(id=>mastered(st,id))){ const i=P.indexOf(win[win.length-1])+1; if(i<P.length){ st.win[c]={stamp:st.place[c].stamp,start:P[i]}; st.boss[c]=false; st.builds=(st.builds||0)+1; moved=true; } } });
 if(moved){ saveStudent(st); toast('The road ahead is open! Your next skills are ready.'); } }
-function tlFindLevelCard(st){ return ''; }   /* the start of the level-panel chain (packs add their panels to it; SHK.subjects reads them). The old "Find your math level" card and its check are DELETED (2026-12-02). */
-document.head.insertAdjacentHTML('beforeend','<style>.tlpic{font-size:clamp(28px,6vw,44px);line-height:1.35;letter-spacing:4px;text-align:center;margin:6px 0 14px;white-space:pre-wrap}.tlfind{display:flex;align-items:center;gap:14px;background:#fff8e1;border:2px solid #e3b341;border-radius:18px;padding:14px 18px;margin:0 0 14px}.tlfind .tli{font-size:40px}.tlfind .tlt{flex:1}.tlfind b{display:block;font-size:19px}.tlfind small{color:#5d6779}</style>');
+window.TL_SUBJECTS=[]; window.TL_SUBJECT=function(f,first){ if(typeof f==='function') TL_SUBJECTS[first?'unshift':'push'](f); return f; };   /* HIS SUBJECTS (2026-12-03, one door): each lesson pack adds the panel it offers him (a function of the boy and the panels before it, giving its panel); SHK.subjects (ShWork) is the one list. Replaces the old home's tlFindLevelCard chain (deleted). */
+document.head.insertAdjacentHTML('beforeend','<style>.tlpic{font-size:clamp(28px,6vw,44px);line-height:1.35;letter-spacing:4px;text-align:center;margin:6px 0 14px;white-space:pre-wrap}</style>');
 </script>
 <script>
 let ROSTER=[]; /* filled from the school database (names only; codes are checked on the server) */

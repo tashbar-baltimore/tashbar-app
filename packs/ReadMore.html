@@ -5798,15 +5798,7 @@ try{ if(!document.getElementById('tl-rm-css')){ const s=document.createElement('
  new MutationObserver(mark).observe(document.body,{childList:true,subtree:true}); mark(); } }catch(e){}
 Object.assign(READ,R); Object.assign(BANK_ALL,R);
 window.TLR=Object.keys(R).length;
-/* Home screen: "Find your level" offers Reading too when he has no Reading level (Math card unchanged). */
-const card=(icon,title,sub,fn)=>`<div class="tlfind"><span class="tli" aria-hidden="true">${icon}</span><div class="tlt"><b>${title}</b><small>${sub}</small></div><button class="btn big" type="button" onclick="${fn}()">Start</button></div>`;
-window.tlFindLevelCard=function(st){ if(!st) return ''; const pl=st.place||{}; let h='';
-if(!pl.MATH) h+=card('\u{1F9ED}','Find your math level','A quick check of a few questions. Then your own math lineup is ready.','tlFindLevel');
-if(!pl.READ) h+=card('\u{1F4D6}','Find your reading level','A few quick reading questions. Then your own reading lineup is ready.','tlFindReadLevel');
-return h; };
-window.tlFindReadLevel=function(){ try{ sessionStorage.setItem('tl-check',JSON.stringify({token:SRV.token,at:Date.now()})); }catch(e){}
-run('msAppUrl').then(u=>{ overlay(`<div class="oe">\u{1F4D6}</div><h2>Find your reading level</h2><p>A few questions to find where your reading path starts.</p><a class="btn go big" target="_top" href="${esc(u+'?pl=1&check=1&s=READ')}">Open the check</a>`); })
-.catch(()=>toast('Could not open the check. Try again.')); };
+/* (2026-12-03) the old "Find your level" cards and the reading check page are DELETED (one door: the level check is in Me). */
 try{ if(typeof A!=='undefined'&&A.view&&A.view!=='signin'&&A.view!=='play') render(); }catch(e){}
 })();
 /* ===== TL_READ_FAIR v1 — Reading, Language and Writing hints that no longer give the answer away (checker+drafter, esti@ prompt, 2026-11-14) =====

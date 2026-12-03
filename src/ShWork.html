@@ -8,7 +8,7 @@
    - 'map'   (the Learn door) the Trail up the mountain (kingdom, no door): his map (window.TL_MAP from kmMyMap; how lessons are organized does not change):
              his goal now with ONE Start, the real skill, stops climbing to the BOSS fortress, the level check, locked stops say so,
              My subjects (change subject, more to learn, Find my levels), the skill tree, a fresh map after a mastered step (kmMyMap).
-   Also SHK.subjects(): the clean list of his subjects and level panels (replaces the tlFindLevelCard chain on the old hub), and
+   Also SHK.subjects(): the clean list of his subjects and level panels (each lesson pack adds its panel with TL_SUBJECT; the old hub's chain is deleted), and
    SHK.today(): today's progress for the home ("N of M done today") and the Game Pavilion lock.
    Lessons open only with SHK.openLesson(id). Buttons only from the button kit (window.TLK). Nothing here pays or sets money.
    Nothing is drawn by script at rest: movement is CSS only. Grade 2 and up only (SHK.on()). No double slash in this file. */
@@ -311,7 +311,7 @@ function stopSay(){ W.say=false; try{ speechSynthesis.cancel(); }catch(e){} }
 function say(t){ if(W.say){ stopSay(); return; } try{ const u=new SpeechSynthesisUtterance(t); u.rate=.95; u.onend=()=>{ W.say=false; }; speechSynthesis.cancel(); speechSynthesis.speak(u); W.say=true; }catch(e){ W.say=false; } }
 
 /* ========== SHK.subjects(): his subjects and level panels ==========
-   One clean list instead of the tlFindLevelCard chain on the old hub. The packs still describe their own panels (they are lesson files and
+   One clean list: every lesson pack adds its panel with TL_SUBJECT (QuestPage). The packs still describe their own panels (they are lesson files and
    stay as they are); this reads what each one offers him now and gives every panel the same shape:
    {k, kind:'map'|'panel'|'place', name, icon, sub, level, now, items:[{label, group, state:'go'|'lock', run()}], open()}
    - 'map'   a subject on his map (opens the Trail on that subject)
@@ -336,9 +336,9 @@ function panelOf(sec){ const cls=String(sec.className||'').split(/\s+/).filter(B
  return {k,kind:PLACE_CARDS[k]?'place':'panel',place:PLACE_CARDS[k]||'',name,icon,sub:txt(sm)||note,note,items,open(){ openPanel(k); }}; }
 function subjectsList(){ const out=[], s=st(); if(!s) return out;
  worlds().forEach(w=>out.push({k:w.k,kind:'map',name:w.name,icon:w.icon,sub:w.cleared?'All cleared':'Level '+w.level,level:w.level,now:w.now,items:[],open(){ W.world=w.k; K.closeAll(); K.go('map'); }}));
- let h=''; try{ h=typeof window.tlFindLevelCard==='function'?window.tlFindLevelCard(s)||'':''; }catch(e){ console.error('ShWork subjects',e); }
- const box=document.createElement('div'); box.innerHTML=h; let lv=false;
- [...box.children].forEach(sec=>{ if(sec.classList.contains('tlfind')){ lv=true; return; } if(sec.tagName==='STYLE'||sec.tagName==='SCRIPT') return; out.push(panelOf(sec)); });
+ let h=''; if(!(window.K1O&&typeof K1O.on==='function'&&K1O.on())) (window.TL_SUBJECTS||[]).forEach(f=>{ try{ h+=f(s,h)||''; }catch(e){ console.error('ShWork subjects',e); } });   /* a K-1 boy on his game path gets no panels */
+ const box=document.createElement('div'); box.innerHTML=h;
+ [...box.children].forEach(sec=>{ if(sec.tagName==='STYLE'||sec.tagName==='SCRIPT') return; out.push(panelOf(sec)); });
  return out; }
 K.subjects=function(){ try{ return subjectsList(); }catch(e){ console.error('ShWork subjects',e); return []; } };
 function openPanel(k){ const x=subjectsList().find(y=>y.k===k); if(!x) return; css(); W.panel=x;
