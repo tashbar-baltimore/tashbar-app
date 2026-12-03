@@ -100,6 +100,13 @@ function server() {
     'ויכלו השמים והארץ וכל צבאם', 'ואד יעלה מן הארץ והשקה את כל פני האדמה'   /* 2:1, 2:6 */
   ];
   const plain = x => strip(x).replace(/ו/g, '');
+  /* rows of single words: never two words side by side that stand side by side in a pasuk with a Name (known runs, without ו) */
+  const RUNS = ['שמים ארץ', 'ארץ שמים', 'שמים וארץ', 'ארץ ושמים', 'יום לילה', 'לילה יום', 'יהי אור', 'יאמר יהי', 'יהי יום'].map(r => r.replace(/ו/g, ''));
+  L.forEach(l => l.items.forEach(d => {
+    const ws = strip(d[1]).split(/\s*·\s*/).map(w => w.replace(/ו/g, ''));
+    if (ws.length < 2) return;
+    for (let i = 1; i < ws.length; i++) if (RUNS.indexOf(ws[i - 1] + ' ' + ws[i]) >= 0) { fails.push('star chart (server): ' + l.id + ' ' + d[1] + ': two words side by side as in a pasuk with a Name'); break; }
+  }));
   L.forEach(l => l.items.forEach(d => {
     const t = strip(d[1]);
     if (/·/.test(t) || !/ /.test(t.trim())) return;

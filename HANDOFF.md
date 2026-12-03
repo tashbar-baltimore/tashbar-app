@@ -1,4 +1,4 @@
-ROW: G-K2 · WORK BRANCH: claude/work-game-G-K2-1 · GATE REACHED: 1 (design v7 after review 6: two Kodesh rows fixed; seventh fresh review next; chapter 1 = A1-A4, 80 items, tests pass)
+ROW: G-K2 · WORK BRANCH: claude/work-game-G-K2-1 · GATE REACHED: 1 (design v8 after review 7: no word pair from a pasuk with a Name, with a test; eighth fresh review next; chapter 1 = A1-A4, 80 items)
 
 DONE
 - Claimed G-K2 (lock claude/claim-game-G-K2, session https://claude.ai/code/session_012aQwkz9B1hYghUaQ3RKNTm).
