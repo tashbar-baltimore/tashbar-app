@@ -17,7 +17,7 @@ Status words: **LIVE** (game on main, tested), **ROW** (a board row will build i
 | | MATH.OPS.L04.01 all times tables | MX | yes |
 | | MATH.OPS.L04.02 division | D1, D2 | evidence only (the lesson teaches more than the facts, `src/GameSky.js:5`) |
 
-| The Switch Yard (`switch`, `src/GameSwitch.js`, G-E3) | LANG.GRAM.L01.01, L01.02, L02.01, L02.02, L02.03, L03.01, L03.03, L03.05, L03.02, L04.04, L04.05, L04.06, L04.07 (one rung per level, ladder order) | N1; N2, N3; P1; D1, D2; T1; P2; G1; A1; T2, F1; J1, J2; B1; T3; T4, F2 | evidence only (LANG.GRAM is BOTH: the lesson check decides) |
+| The Switch Yard (`switch`, `src/GameSwitch.js`, G-E3) | LANG.GRAM.L01.01, L01.02, L02.01, L02.02, L02.03, L03.01, L03.03, L03.05, L03.02, L04.04, L04.05, L04.06, L04.07 (one rung per level, ladder order) | N1; N2, N3; P1; D1, D2; T1; P2; G1, G2; A1, A2; T2, F1; J1, J2, J3; B1; T3; T4, F2 | evidence only (LANG.GRAM is BOTH: the lesson check decides) |
 
 The Word Tower (G-E1W) is live too; no other game is registered in `GC_GAMES` yet. My Kingdom has 8 more regions waiting for games (`src/GameKingdom.js:12`).
 
@@ -100,12 +100,12 @@ The L02 rungs are Grade 1 (the K-1 games path, `tests/lib/k1home.js`); Sky Bridg
 | LANG.GRAM.L02.02 Describing Words | Adjectives | see lesson board | game: The Switch Yard D1, D2 |
 | LANG.GRAM.L02.03 Then and Now | Past, present, future verbs | see lesson board | game: The Switch Yard T1 |
 | LANG.GRAM.L03.01 Irregular Plurals | Feet, mice, children | see lesson board | game: The Switch Yard P2 |
-| LANG.GRAM.L03.03 A Flock of Words | Collective nouns | see lesson board | game: The Switch Yard G1 (gap: is/are agreement) |
+| LANG.GRAM.L03.03 A Flock of Words | Collective nouns | see lesson board | game: The Switch Yard G1, G2 (G2: is / are with group words) |
 | LANG.GRAM.L03.04 Myself, Himself | Reflexive pronouns | see lesson board | taught only in this game (a word choice, not a sort): needs a word game |
-| LANG.GRAM.L03.05 How Did He Do It? | Adjective or adverb | see lesson board | game: The Switch Yard A1 (gap: choosing the -ly form) |
+| LANG.GRAM.L03.05 How Did He Do It? | Adjective or adverb | see lesson board | game: The Switch Yard A1, A2 (A2: choose soft or softly) |
 | LANG.GRAM.L03.06 Best Describer | The strongest describing word | see lesson board | taught only (judgement, not a sort) |
 | LANG.GRAM.L03.02 Irregular Past | Went, saw, told | see lesson board | game: The Switch Yard T2, F1 |
-| LANG.GRAM.L04.04 What Job Does It Do? | The job in the sentence | see lesson board | game: The Switch Yard J1, J2 (gap: the adverb job) |
+| LANG.GRAM.L04.04 What Job Does It Do? | The job in the sentence | see lesson board | game: The Switch Yard J1, J2, J3 (J3: the adverb job) |
 | LANG.GRAM.L04.05 Kindness and Courage | Abstract nouns | see lesson board | game: The Switch Yard B1 |
 | LANG.GRAM.L04.06 Walked, Walk, Will Walk | Past, present, future tense | see lesson board | game: The Switch Yard T3 |
 | LANG.GRAM.L04.07 Sang, Brought, Thought | Irregular past | see lesson board | game: The Switch Yard T4, F2 |

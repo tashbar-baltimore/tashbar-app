@@ -17,13 +17,15 @@ The levels are the GRAM lane of the ladder (`src/SkillFlowData.js`, the English 
 | 2 The Market Line (Grade 1) | D1, D2 Describing Words 1, 2 | LANG.GRAM.L02.02 Describing Words | Noun, Verb, Describing | which word describes: sorted against nouns and verbs |
 | | T1 Then and Now | LANG.GRAM.L02.03 Then and Now | Past, Present, Future | past, present or future verb: sorted |
 | 3 The Freight Line (Grade 2) | P2 Irregular Plurals | LANG.GRAM.L03.01 Irregular Plurals | One, Many | mouse or mice, foot or feet: sorted |
-| | G1 A Flock of Words | LANG.GRAM.L03.03 A Flock of Words | One thing, Group | which word is the group word: sorted. **Gap:** its check also asks "the choir is / are" (agreement): not yet in the game |
-| | A1 How Did He Do It? | LANG.GRAM.L03.05 How Did He Do It? | What kind, How | adjective or adverb: sorted. **Gap:** "stacked the chairs neat / neatly" (choose the form) is not yet in the game |
+| | G1, G2 A Flock of Words 1, 2 | LANG.GRAM.L03.03 A Flock of Words | One thing, Group; then the car's own two words (is / are, was / were, has / have) | which word is the group word (G1); "the choir is / are": a group word takes is, was, has, a plural takes are, were, have (G2) |
+| | A1, A2 How Did He Do It? 1, 2 | LANG.GRAM.L03.05 How Did He Do It? | What kind, How; then the car's own two words (soft / softly) | adjective or adverb (A1); "stacked the chairs neat / neatly": choose the form (A2) |
 | | T2, F1 Irregular Past 1, 2 | LANG.GRAM.L03.02 Irregular Past | Past, Present, Future; then Right, Mistake | tense of went, saw, told; and the real past form (went, not goed): sorted |
-| 4 The Junction (Grade 3) | J1, J2 What Job Does It Do? 1, 2 | LANG.GRAM.L04.04 What Job Does It Do? | Noun, Verb, Describing | the job of a word in its sentence, with twin cars. **Gap:** the rung also asks for the adverb job ("works hard"): a fourth track is the next step |
+| 4 The Junction (Grade 3) | J1, J2, J3 What Job Does It Do? 1, 2, 3 | LANG.GRAM.L04.04 What Job Does It Do? | Noun, Verb, Describing; then a fourth track, Adverb (J3) | the job of a word in its sentence, with twin cars; the adverb job ("works hard", "came early", "turn left") on J3 |
 | | B1 Kindness and Courage | LANG.GRAM.L04.05 Kindness and Courage | Thing, Idea | which noun is abstract: sorted |
 | 5 The Clock Line (Grade 3) | T3 Walked, Walk, Will Walk | LANG.GRAM.L04.06 Walked, Walk, Will Walk | Past, Present, Future | which tense (no time-word clues; -ied, doubled letters) |
 | | T4, F2 Sang, Brought, Thought 1, 2 | LANG.GRAM.L04.07 Sang, Brought, Thought | Past, Present, Future; then Right, Mistake | tense of sang, brought; "which one is a mistake: swimmed" (F2) |
+
+**Every check-question kind of every rung is now covered** (2026-12-03). The two word-lever lines (G2, A2) keep the levers in place: the first lever is always the one-group verb or the describing word, the second the many verb or the -ly word. In J3 a review car from J1 or J2 keeps all four levers.
 
 **Rungs left out (taught only, not a sort):** LANG.GRAM.L03.04 Myself, Himself (filling the right pronoun into a gap is a word choice, not a sort; a word game's job) and LANG.GRAM.L03.06 Best Describer (picking the strongest word is judgement, not a sort). The test (`tests/lib/gameswitch.js`) fails on any other skipped rung, a level out of ladder order, or a level not named for its rung.
 
@@ -52,7 +54,7 @@ The Golden City station is opening its new lines, and the trains must run on tim
 |---|---|---|
 | 1 The Morning Line | The yard itself: person, place, thing; then the Noun and Verb tracks; then One and Many. | Fill the train: 20 cars and it leaves on time. |
 | 2 The Market Line | **A third track opens:** Describing; then the yard's signs change to Past, Present, Future. | Green signal: 5 right in a row. |
-| 3 The Freight Line | **New tracks on every line:** special plurals, group words, what kind or how, and the right past (went, not goed). | Heavy freight: 8 right in a row. |
+| 3 The Freight Line | **New tracks on every line:** special plurals, group words, then **word levers** (the levers are the car's own two words: is or are, soft or softly, always the one-group or describing word first), what kind or how, and the right past (went, not goed). | Heavy freight: 8 right in a row. |
 | 4 The Junction | **Same word, two jobs, and twin cars:** after a right car, about half the time its twin comes next, the same word in a new sentence on another track (the core's `follow`); then ideas you cannot touch. | Twin cars: switch 4 twins right. |
 | 5 The Clock Line | Tense with no clue words, then the hard past forms, then right or mistake (swam, not swimmed). | Empty the siding: win back every car you missed. |
 
