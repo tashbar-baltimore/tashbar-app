@@ -244,7 +244,7 @@
     st.onFrame(function (dt) { tick3d(dt); });
     st.start();
   }
-  function spacing() { var st = P3.st, cam = st.camera, wide = cam.aspect > 1.2, half = Math.tan(cam.fov * Math.PI / 360) * 15 * cam.aspect * (wide ? 0.7 : 1); return Math.max(1.8, Math.min(4.2, half * 0.6)); }
+  function spacing() { var st = P3.st, cam = st.camera, wide = cam.aspect > 1.2, half = Math.tan(cam.fov * Math.PI / 360) * 15 * cam.aspect * (wide ? 0.58 : 1); return Math.max(1.8, Math.min(4.2, half * 0.6)); }
   /* the slope's centre sits in the free part of the screen: left of the gate tiles on a wide screen, and below the question card */
   function frameView(cam, cv) { var w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; var wide = w / h > 1.2, ox = wide ? Math.round(w * 0.14) : 0, oy = -Math.round(h * (wide ? 0.1 : 0.04));
     if (!cam.view || cam.view.fullWidth !== w || cam.view.fullHeight !== h || cam.view.offsetX !== ox || cam.view.offsetY !== oy) cam.setViewOffset(w, h, ox, oy, w, h); }
