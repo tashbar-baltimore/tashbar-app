@@ -1,6 +1,7 @@
 ROW: G-E4 · WORK BRANCH: claude/work-game-G-E4-1 · GATE REACHED: 1 passed; gate 2 in progress (the kit's 3D world is merged in from #1322; the street, lanterns and bridge are built; real people pictures ordered, not yet sent).
 
 DONE
+- Kit game checks (tests/lib/gamecheck.js, from #1322) pass for The Case Files at 1366 and 390 px: 27-31 answers a minute, reacts in 5 ms, every word, tile and block 48 px, a spoken line for every item. To get there: the check now plays the core's spot, multi and blocks inputs; the core draws letter blocks at 48/40 px (#1311) and big key tiles when a game sets keys: 'big' (claude/work-game-core-multi-1); Q1's tiles say Yes and No.
 - 3D world (09:00): merged the kit (#1322, claude/work-game-G-KIT-2); Market Street etc. on TLStage: two rows of textured shops with roofs, doors and awnings, a paved road, 20 brass lanterns that light one per clue (halo + glow) while he walks on behind them, a sway and a flicker on a miss, the whole street on a won round; c7 the Lantern Bridge at night over water on stone piers. Looked at 1366 and 390 px (scratchpad shots, not stored).
 - Claimed G-E4 (lock claude/claim-game-G-E4) by https://claude.ai/code/session_01Ngf5sWsqHV7Ec58MQZg3ww
 - Design page: docs/games/designs/G-E4.md (16 rungs, 21 levels, 7 chapters; revised after gate-1 review 1 REJECT)
@@ -16,8 +17,9 @@ NEXT
 1. #1311 failed only on main's own breaks (Keser picture, fixed on main; Independent Study review test, fixed by #1305). When #1305 is merged: merge origin/main into claude/work-game-core-inputs-1 and push (tests rerun); then the core 'multi' pull request from claude/work-game-core-multi-1.
 2. Gate 2, the 30-second sample on Market Street (src/GameCaseUI.html world: TLStage street, lanterns, walk, sway, bridge at c7): still to add for "fully finished": the people as cut-outs when GAME-E4-1 arrives (docs/art-orders/GAME-ART.md; NOT SENT: the image account's address is not in this session, HOS QUESTION in the first pull request), the voice (TLVoice says each document's line; the core's read-aloud already works), a shop sign plate per scene (no words: a picture plate), then a fresh reviewer plays it as a boy with the gate 5 briefs.
 3. Gate 3: chapter 1 complete (boss round, story moment with Reb Tzvi, map, flat version), kit checks pass (tests/lib/gamecheck.js plays every game).
-4. Q1 has no letter-block item (needs a 'say' kind); F1 needs the seal ('line') kind.
-5. First pull request "Games G-E4: The Case Files" with label hold, after the kit (#1322) is on main.
+4. Speed: with the CPU slowed 4x the 3D street draws 4 frames a second (Sky Bridges 22): merge each side's shops, roofs, doors and awnings into one mesh per texture (fewer draw calls), lanterns as one InstancedMesh.
+5. Q1 has no letter-block item (needs a 'say' kind); F1 needs the seal ('line') kind.
+6. First pull request "Games G-E4: The Case Files" with label hold, after the kit (#1322) is on main.
 
 DECIDED
 - Game: The Case Files, a calm investigation in the valley town of Lanternford; guide Reb Tzvi, editor of the Lanternford Herald; the case: the missing tzedakah box two weeks before Pesach; no thief (Reb Ephraim the gabbai moved it; a missing comma misled the town).

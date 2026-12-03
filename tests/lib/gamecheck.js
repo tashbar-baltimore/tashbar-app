@@ -129,7 +129,7 @@ async function page(pg) {
               /* B4: the target's size */
               const q = Q('#tlg .tlg-q'), tiles = [...document.querySelectorAll('#tlg .tlg-keys [data-tlg="c"]')];
               const fsz = e => e ? parseFloat(getComputedStyle(e).fontSize) : 0;
-              const words = [...document.querySelectorAll('#tlg .tlg-spot .tlk')], blks = [...document.querySelectorAll('#tlg .tlg-blocks [data-tlg="b"]')];   /* spot, multi and blocks inputs (core, G-E4): the words or blocks he taps */
+              const words = [...document.querySelectorAll('#tlg .tlg-spot .tlk')], blks = [...document.querySelectorAll('#tlg .tlg-blocks [data-tlg="b"]:not([data-b="ok"]):not([data-b="del"])')];   /* spot, multi and blocks inputs (core, G-E4): the words or blocks he taps */
               const world = !!(TLGAME.isWorld && TLGAME.isWorld()), target = world ? Number(TLGAME.targetPx && TLGAME.targetPx()) || 0 : tiles.length ? Math.min(...tiles.map(fsz)) : words.length ? Math.min(...words.map(fsz)) : blks.length ? Math.min(...blks.map(fsz)) : fsz(q); m.px = Math.min(m.px, target);   /* a world-input game (input: 'world') reports the size of the star or lamp he answers */
               await sleep(wide ? 300 : 120);
               const miss = n === 1, right = String(Rr.item.a);
