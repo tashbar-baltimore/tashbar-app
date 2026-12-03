@@ -6,7 +6,7 @@ The skill IS the mechanic: every lock in the Tower opens only with the right wor
 
 ## 2.0: what a game truly helps here (Part 1, items 1 and 4; `docs/GAME-PLAN.md` section 3)
 - **Kept, because section 3 sorts them GAME:** READ.PHON (phonics and word parts) and READ.VOC (word to meaning, sorting words, roots, synonyms and antonyms, expressions and comparisons). READ.FLU (snap words) is BOTH: the game gives the quick recognition, the lesson gives the passages.
-- **Dropped in this pass: the context-clue doors V1, V2 (READ.VOC.L04.01 Clue Hunter) and V3 (READ.VOC.L08.02 Context Master).** Section 3, row READ.VOC, keeps "context clues" in the LESSON, and their check questions use whole passages and reference tools; one sentence on a lock does not reach that finish line. Their 72 locks leave the game; a boy saved on V1-V3 moves to the next door on his ladder (the server maps an old door id to the nearest kept one). HOS QUESTION in the pull request: "Context clues stay a lesson (GAME-PLAN section 3). Keep them out of the Word Tower, or make them a door?"
+- **Dropped in this pass: the context-clue doors V1, V2 (READ.VOC.L04.01 Clue Hunter) and V3 (READ.VOC.L08.02 Context Master).** Section 3, row READ.VOC, keeps "context clues" in the LESSON, and their check questions use whole passages and reference tools; one sentence on a lock does not reach that finish line. Their 72 locks leave the game; a boy saved on V1-V3 simply goes on from the first door he has not finished (the core works out his door from the doors he has finished, so an old door id needs no mapping). HOS QUESTION in the pull request: "Context clues stay a lesson (GAME-PLAN section 3). Keep them out of the Word Tower, or make them a door?"
 
 ## 2.0: the rungs in the ladder's order (`src/Placement.js`), one room each
 | # | Rung (skill id) | Lesson | Doors | Room | Masters? |
@@ -107,7 +107,7 @@ A run is one visit to a door: **36 locks (24 from the door, 12 review from the d
 - **In the whole game:** 8 shared scenes + 27 rooms' own + 9 vault doors.
 
 ## 2.0: one run, second by second (B1, B5)
-Every lock is short: a sentence on a lock is at most 10 words (the Saying and Lantern rooms included: their long text sits in the KEYS, which are short phrases he reads while the voice reads the lock), so Reb Shimon reads any lock in under 3 seconds.
+Every lock is short: a sentence on a lock is at most 10 words (the Saying and Lantern rooms included: their longer text sits in the KEYS, short sentences of at most 7 words he reads while the voice reads the lock), so Reb Shimon reads any lock in under 3 seconds.
 - **0.0 s** the first scene slides in; Reb Shimon reads lock 1 ("Yesterday he jump_ over the log."). The lock's words are on the card while he speaks.
 - **3.0 s** the keys arrive (B5: the voice has started 3 seconds before he must answer).
 - **~5 s** he taps (average boy, 2 s after the keys). Within 100 ms the key flies in and turns (0.4 s, a click, sparks). **At 5.1 s, while the key is still turning, the next lock's card slides up and its voice starts:** the feedback and the next question share the same 0.6 seconds, so there is never a gap. Its keys arrive at 8.1 s.
@@ -121,7 +121,7 @@ Every lock is short: a sentence on a lock is at most 10 words (the Saying and La
 |---|---|---|---|
 | 1 Gate Hall, 2 Snap Stair, 4 Scribe's Room | 1.5 s (one short word) | 4.5 | 13 |
 | 3 Sorting Hall, 5 Workshop, 7 Mirrors, 8 Clock Room | 2.0 s | 5.0 | 12 |
-| 6 Saying Room, 9 Lantern Room | 2.0 s (the phrases are read during the 3 s of voice; the keys are at most 5 words) | 5.0 | 12 |
+| 6 Saying Room, 9 Lantern Room | 2.0 s (the phrases are read during the 3 s of voice; the keys are at most 7 words, checked by the test) | 5.0 | 12 |
 A struggling boy (3 s of thinking and one miss in five) gets about 9 a minute; the core then gives him easier locks and shorter keys, and B1's 12 is the average boy's floor. The gate 4 playtest measures each room; a room under 12 for the average boy is fixed before it ships.
 
 **Guessing on 3 keys:** every lock has at least 3 keys (no two-key locks: the Saying Room and the Lantern Room ask "which one of three"), so a guess is right a third of the time, and the core's mastery (90% on a round of at least 12, on two days) cannot be reached by guessing.
