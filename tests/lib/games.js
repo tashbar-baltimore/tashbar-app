@@ -178,6 +178,27 @@ function server() {
   /* 10. every How to do it box and every picture of why says only true things, and the steps end on the answer */
   tipsTrue().forEach(f);
 
+  /* The Harbour Pilot (row G-E1X): every item's answer worked out again here with whole-number arithmetic (no floating point), every answer a
+     plain number the pad can type (digits, at most one minus and one point), items only from their level, and only GAME skills mastered */
+  const hb = ev(`(function(){ var G = GC_GAMES.harbour; if (!G) return { missing: true }; var bad = [], odd = [], n = 0;
+    G.levels.forEach(function (lv) { lv.items().forEach(function (d) { n++; var a = gcRight_(G, lv.id, d); if (a == null) { bad.push(lv.id + ' ' + JSON.stringify(d) + ' -> null'); return; }
+      if (!/^-?(0|[1-9][0-9]*)(\.[0-9]*[1-9])?$/.test(a)) odd.push(lv.id + ' ' + JSON.stringify(d) + ' -> ' + a);
+      bad.push.apply(bad, []); G._chk = G._chk || []; G._chk.push([lv.op, d[0], d[1], a, lv.id]); }); });
+    return { n: n, bad: bad.slice(0, 5), odd: odd.slice(0, 5), rows: G._chk, masters: G.masters, foreign: gcRight_(G, 'K1', [3, 7]) }; })()`);
+  if (hb.missing) f('The Harbour Pilot (GC_GAMES.harbour) did not load');
+  else {
+    const T = 1000000, sc = x => Math.round(Number(x) * T);   /* the item's numbers as whole millionths: exact for these items */
+    const wrong = hb.rows.filter(([op, x, y, a]) => { const X = sc(x), Y = sc(y), A = sc(a);
+      if (op === '+') return A !== X + Y; if (op === '-') return A !== X - Y;
+      if (op === '×') return A * T !== X * Y;
+      if (op === '÷' || op === 'f.' || op === '%.') return A * Y !== X * T;
+      if (op === 'f%') return A * Y !== X * 100 * T;
+      return true; });
+    if (hb.bad.length || hb.odd.length || wrong.length) f('Harbour Pilot answers: ' + hb.bad.concat(hb.odd, wrong.slice(0, 5).map(r => r[4] + ' ' + JSON.stringify([r[1], r[2]]) + ' -> ' + r[3])).join('; '));
+    if (hb.foreign !== null) f('Harbour Pilot: an item not in its level must be refused');
+    if (JSON.stringify(Object.keys(hb.masters).sort()) !== JSON.stringify(['MATH.NUM.L07.01', 'MATH.PV.L06.01'])) f('Harbour Pilot may master only its GAME skills (powers of ten, integers), got ' + Object.keys(hb.masters));
+    if (!fails.length) oks.push('games (server): The Harbour Pilot has ' + hb.n + ' items, every answer right (checked again in whole numbers) and typeable on the pad');
+  }
   if (!fails.length) oks.push('games (server): The Sky Bridges pays exactly the HoS rules, stops at $25, refuses resent, invented and too-long rounds, places without mastering, masters on two days or a chapter test, pays chapter tests once a day near his level; every tip and picture is true');
   return { fails, oks };
 }
