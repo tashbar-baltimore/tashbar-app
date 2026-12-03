@@ -339,6 +339,51 @@ async function page(pg) {
             if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000))) bad('inputs: right spots and right blocks (a curly apostrophe too) must end the round');
           }
           TLGAME.close(); await sleep(100);
+          /* 3b4. BUILD and ORDER (G-E5, docs/games/CORE-API.md): build: one row of pegs 0-9 per place (dots, never a numeral of what
+             he built), one tap sets the place, then Check; the keys 1-4 add one, Shift takes one off; a miss says "You built" with his count by place.
+             order: he taps the tiles in order (or the keys 1-4), Undo takes the last back, the last tap answers */
+          const BA = d => (d[0] % 2) ? String((d[0] % 10) * 10 + (d[1] % 10)) : 'a, b, c, d';
+          TLGAME.register({ id: 'buildtest', name: 'Build test', answer: (lv, d) => BA(d), inputFor: it => (it.d[0] % 2) ? 'build' : 'order',
+            build: () => [{ name: 'Beams', place: 'tens', value: 10 }, { name: 'Blocks', place: 'ones', value: 1 }], order: () => ['c', 'a', 'd', 'b'],
+            show: it => ({ html: 'Load {in}', say: 'build' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+          TLGAME.open('buildtest', { from: 'test' });
+          if (!(await waitFor(() => Q('#tlg [data-tlg="play"]')))) bad('build: the map did not open');
+          else {
+            tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+            let bMiss = false, bSeen = false, oSeen = false, g5 = 0;
+            const key = (k, sh) => document.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: /^\d$/.test(k) ? 'Digit' + k : '', shiftKey: !!sh, bubbles: true }));
+            while (TLGAME.state() && TLGAME.state().round && g5++ < 80) {
+              await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R5 = TLGAME.state().round; if (!R5) break;
+              if (R5.build) {
+                bSeen = true; const a = Number(R5.item.a), t = Math.floor(a / 10), o = a % 10;
+                if (document.querySelectorAll('#tlg .tlg-build [data-tlg="bd"]').length !== 21) { bad('build: two rows of 10 pegs and one Check'); break; }
+                if (/\d/.test(Q('#tlg .tlg-pegs').textContent)) bad('build: the pegs show no numerals');
+                if (!bMiss) {
+                  bMiss = true; tap('[data-bd="1"][data-bn="1"]'); key('1'); key('1'); key('1', true);
+                  if ((Q('#tlg-in').textContent || '') !== '') bad('build: the number he built must never show while he builds');
+                  if (TLGAME.state().round.typed !== '11') bad('build: + and the keys build the number (got ' + TLGAME.state().round.typed + ')');
+                  if (a === 11) { tap('[data-bd="1"][data-bn="2"]'); }
+                  tap('[data-bd="ok"]');
+                  if (!(await waitFor(() => Q('#tlg .tlg-typed'), 1500)) || !/You built/.test(Q('#tlg .tlg-typed').textContent) || !/tens/.test(Q('#tlg .tlg-typed s').textContent)) bad('build: a miss says what he built by place');
+                  await sleep(2400); continue;
+                }
+                for (let n = 0; n < t; n++) key('1'); tap('[data-bd="1"][data-bn="' + o + '"]');
+                if (!Q('#tlg [data-bd="1"][data-bn="' + o + '"][aria-pressed="true"]')) bad('build: the peg he tapped shows pressed');
+                if (TLGAME.state().round.typed !== String(a)) bad('build: built ' + TLGAME.state().round.typed + ' for ' + a);
+                if (g5 % 2) key('Enter'); else tap('[data-bd="ok"]');
+              } else if (R5.order) {
+                oSeen = true;
+                if (document.querySelectorAll('#tlg .tlg-pad [data-tlg="o"]').length !== 5) { bad('order: four tiles and Undo'); break; }
+                key('2'); tap('[data-o="2"]'); tap('[data-o="del"]');
+                if (TLGAME.state().round.typed !== 'a') bad('order: Undo takes the last tap back (got ' + TLGAME.state().round.typed + ')');
+                tap('[data-o="3"]'); key('1'); tap('[data-o="2"]');
+              } else { bad('build: inputFor must choose build or order'); break; }
+              await sleep(300);
+            }
+            if (!bSeen || !oSeen) bad('build: one round must use both build and order');
+            if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000))) bad('build: right loads and right orders must end the round');
+          }
+          TLGAME.close(); await sleep(100);
         }
         /* 3c. THE SKY BRIDGES GROWS (G-E1G): the trail map and Reb Ezra's chapter moment on the map; the River Gorge (3 in a row lifts the
            stones high and dry) and the High Falls (a gust at stone 6: 5 in a row ties the anchor ropes) react to his answers and report on the
