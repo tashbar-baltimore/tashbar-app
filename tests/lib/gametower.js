@@ -1,0 +1,216 @@
+/* THE WORD TOWER (Games Sprint row G-E1W, docs/games/designs/G-E1W.md; src/GameTower.js, src/GameTowerUI.html).
+   server(): on the real server code with MADE-UP boys only:
+             - every lock of every door has exactly one right key, the key is on the ring, no two keys are the same, the clue words are in the
+               sentence, every word part has its meaning on the page, and the server refuses a lock that is not in its door;
+             - a Grade 1 boy is refused; a Grade 5 boy starts at the first door with a 5 second goal;
+             - placement places the doors he knows and pays nothing; 20 right keys pay exactly $4.00 (20 x 10c + 2 x $1); a wrong key pays
+               nothing; two strong days on the un- and re- door master READ.VOC.L03.01; every answer is an evidence row under its skill.
+   page(pg):  a made-up Grade 5 boy opens The Word Tower at 1366 and 390 px: the story, placement, the Tower on his map, a round with the key
+             tiles (a miss shows the right key and why, How to do it), the 20 locks open the door, the end card says what is next; the
+             flat door works; the time the game takes between locks lets a boy reach 12+ answers a minute. Returns { fails, oks }. */
+const R = require('path').join(__dirname, '..', '..', 'server') + '/';
+const { createRuntime } = require(R + 'runtime.js'), vm = require('vm');
+const AT = { gap: 1, part: 2, clue: 1, twin: 2, root: 2, rootw: 1 }, CH = { gap: [1, 2, 3], part: [2, 3, 4], clue: [1, 2, 3, 4], twin: [2, 3, 4, 5], root: [2, 3, 4, 5], rootw: [1, 2, 3, 4] };
+
+function server() {
+  const fails = [], oks = [], f = m => fails.push('word tower (server): ' + m), BOOK = 'SELFTEST_GT1';
+  const store = { books: {}, props: { SCHOOL_STAGING_DATABASE_ID: BOOK } };
+  const rt = createRuntime({ store });
+  if (rt.loadErrors.length) return { fails: rt.loadErrors.map(e => 'server file failed to load: ' + e), oks: [] };
+  const ev = s => JSON.parse(vm.runInContext('JSON.stringify(' + s + ')', rt.ctx));
+  const res = (fn, ...a) => { try { return rt.call(fn, a); } catch (e) { return { error: String(e && e.message || e) }; } };
+
+  /* 1. every lock has one right key, on the ring, and the page's teaching covers it */
+  const L = ev('GC_GAMES.tower.levels.map(function (l) { return { id: l.id, op: l.op, ch: l.ch, skill: l.skill, items: l.items() }; })');
+  const fs = require('fs'), path = require('path'), ui = fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'GameTowerUI.html'), 'utf8');
+  const PM = (() => { const m = /var PM = (\{[\s\S]*?\});/.exec(ui); const c = {}; vm.createContext(c); return m ? vm.runInContext('(' + m[1] + ')', c) : {}; })();
+  let n = 0; const bad = [], ROOTS = L.filter(l => l.op === 'root').reduce((a, l) => a.concat(l.items), []);
+  L.forEach(l => {
+    const seen = {};
+    if (l.items.length < 20) bad.push(l.id + ' has only ' + l.items.length + ' locks (a round needs 20)');
+    l.items.forEach(d => {
+      n++; const key = JSON.stringify(d), right = ev('gcRight_(GC_GAMES.tower,' + JSON.stringify(l.id) + ',' + key + ')'), ring = CH[l.op].map(i => d[i]);
+      if (right !== d[AT[l.op]] || ring[0] !== right) bad.push(l.id + ' ' + key + ': the server\'s key is ' + right);
+      if (new Set(ring).size !== ring.length || ring.some(x => !x || typeof x !== 'string')) bad.push(l.id + ' ' + key + ': two keys alike or an empty key');
+      if (seen[key]) bad.push(l.id + ': the same lock twice'); seen[key] = 1;
+      if (l.op === 'gap' && d[0].split('_').length !== 2) bad.push(l.id + ' ' + key + ': a gap sentence needs exactly one _');
+      if (l.op === 'gap' && l.id.charAt(0) === 'L' && !d[4]) bad.push(l.id + ' ' + key + ': a spelling lock needs its tip');
+      if (l.op === 'clue' && (d[0].split('*').length !== 3 || d[0].indexOf(d[5]) < 0)) bad.push(l.id + ' ' + key + ': the lit word or the clue words are not in the sentence');
+      if (l.op === 'part' && (!/^(pre|suf)$/.test(d[5]) || ring.some(p => !PM[p]) || (d[5] === 'pre' ? ring.some(p => !/^[a-z]+-$/.test(p)) : ring.some(p => !/^-[a-z]+$/.test(p))))) bad.push(l.id + ' ' + key + ': every half must be a prefix (pre-) or suffix (-suf) with its meaning on the page');
+      if (l.op === 'twin' && !/^(same|opp)$/.test(d[1])) bad.push(l.id + ' ' + key + ': a twin lock says same or opp');
+      if (l.op === 'root' && d[0].toLowerCase().indexOf(d[1]) < 0) bad.push(l.id + ' ' + key + ': the root is not in the word');
+      if (l.op === 'rootw' && (d[1].toLowerCase().indexOf(d[5]) < 0 || [d[2], d[3], d[4]].some(w => ROOTS.some(r => r[2] === d[0] && w.toLowerCase().indexOf(r[1]) >= 0)))) bad.push(l.id + ' ' + key + ': the right word must hold the root, and no wrong key may hold a root with that meaning');
+    });
+  });
+  if (bad.length) f(bad.slice(0, 6).join('; '));
+  if (n < 350) f('The Word Tower should have every door full (got ' + n + ' locks)');
+  if (ev('gcRight_(GC_GAMES.tower, "T1", ["The dog _ big.", "was", "saw", "as", ""])') !== null || ev('gcRight_(GC_GAMES.tower, "T1", ' + JSON.stringify(L.find(l => l.id === 'P1').items[0]) + ')') !== null) f('a lock that is not in its door must be refused');
+  const M = ev('GC_GAMES.tower.masters'), ids = L.map(l => l.id);
+  if (Object.keys(M).some(k => !/^READ\.(VOC|PHON)\./.test(k)) || Object.values(M).some(v => v.some(x => ids.indexOf(x) < 0))) f('masters may list only READ.VOC and READ.PHON skills (GAME units) and real doors (got ' + JSON.stringify(M) + ')');
+  if (M['READ.FLU.L02.01'] || M['READ.VOC.L08.02']) f('snap words (BOTH) and the Grade 7-8 clue words are evidence only');
+  if (ev('GK_REGIONS.filter(function (r) { return r.id === "words"; })[0].games').indexOf('tower') < 0) f('The Word Tower must light its own island in My Kingdom');
+
+  /* 2. boys: K-1 refused, a Grade 5 boy starts at T1 */
+  const TABLES = ev('TABLES'), bk = store.books[BOOK] = { tabs: {}, order: [] };
+  TABLES.forEach(t => { bk.tabs['TL ' + t] = { rows: [['Record ID', 'Record JSON', 'Updated at (UTC)', 'Updated by']] }; bk.order.push('TL ' + t); });
+  res('msBootstrap');
+  const H = (s, c) => vm.runInContext('msHash_(' + JSON.stringify(s) + ',' + JSON.stringify(c) + ')', rt.ctx);
+  const boys = [['TESTGT01', 'Made-up Boy D', '7521', 'grade 5'], ['TESTGT02', 'Made-up Boy E', '7522', 'grade 1']];
+  const roster = bk.tabs.MS_Roster.rows; boys.forEach((b, i) => { const row = roster[0].map(() => ''); row[0] = b[0]; row[1] = b[1]; row[5] = 'gtsalt' + i; row[6] = H('gtsalt' + i, b[2]); row[7] = true; row[8] = b[3]; roster.push(row); });
+  const A = res('msSignInFast', '7521'), B = res('msSignInFast', '7522');
+  if (!A || !A.token || !B || !B.token) return { fails: fails.concat('word tower (server): the made-up boys could not sign in'), oks };
+  const SID = 'TESTGT01', setDay = d => vm.runInContext('gcDay_ = function () { return ' + JSON.stringify(d) + '; }', rt.ctx);
+  const gtCents = () => ev("moneyRowsFor_('" + SID + "')").filter(r => /^gc:/.test(r.key)).reduce((a, r) => a + r.cents, 0);
+  setDay('2026-12-03');
+  const k1 = res('gcMine', B.token, 'TESTGT02', 'tower'); if (!k1 || k1.ok !== false || k1.why !== 'k1') f('a Grade 1 boy must be refused');
+  const m0 = res('gcMine', A.token, SID, 'tower');
+  if (!m0 || !m0.ok || m0.cur !== 'T1' || m0.placed || m0.levels.length !== 16 || m0.target !== 5000 || (m0.chapters || []).length !== 6) f('a new Grade 5 boy: cur T1, not placed, 16 doors in 6 rooms, a 5 second goal (got ' + JSON.stringify(m0 && { cur: m0.cur, n: m0.levels && m0.levels.length, t: m0.target, e: m0.error }) + ')');
+  let NOW = Date.parse('2026-12-03T15:00:00Z'); vm.runInContext('gcNow_ = function () { return globalThis.__gcNow; };', rt.ctx);
+  const tick = ms => { NOW += ms; vm.runInContext('globalThis.__gcNow = ' + NOW, rt.ctx); }; tick(0);
+  const start = () => { const r = res('gcStart', A.token, SID, 'tower'); tick(600000); return r && r.id; };
+  const items = id => L.find(l => l.id === id).items, op = id => L.find(l => l.id === id).op;
+  const ans = (id, d, ms, wrong) => ({ lv: id, d, g: wrong ? d[CH[op(id)][1]] : d[AT[op(id)]], ms });
+  /* 3. placement: T1, T2, L1, L2 right at speed, P1 missed -> placed 4 doors, cur P1, no money */
+  const place = [];
+  ['T1', 'T2', 'L1', 'L2'].forEach(id => place.push(ans(id, items(id)[1], 2500), ans(id, items(id)[2], 3000)));
+  place.push(ans('P1', items('P1')[3], 2500, true), ans('P1', items('P1')[4], 2500, true));
+  const p = res('gcSave', A.token, SID, 'tower', { id: start(), mode: 'place', answers: place });
+  if (!p || !p.ok || p.cur !== 'P1' || (p.placedNow || []).length !== 4 || p.cents !== 0 || gtCents() !== 0) f('placement must place T1-L2, move him to P1 and pay nothing (got ' + JSON.stringify(p && { cur: p.cur, pl: p.placedNow, c: p.cents, e: p.error, w: p.why }) + ')');
+  /* 4. 20 right keys on P1: exactly $4.00, builds the door */
+  const round = (id, k, ms, wrongAt) => { const I = items(id), a = []; for (let i = 0; i < k; i++) a.push(ans(id, I[i % I.length], ms, wrongAt && wrongAt.indexOf(i) >= 0)); return { id: start(), mode: 'play', lv: id, answers: a }; };
+  const r1 = res('gcSave', A.token, SID, 'tower', round('P1', 20, 3000));
+  if (!r1 || !r1.ok || r1.cents !== 400 || r1.built !== 'P1' || r1.cur !== 'P2') f('20 right keys pay exactly $4.00 and open the next door (got ' + JSON.stringify(r1 && { c: r1.cents, b: r1.built, cur: r1.cur, e: r1.error, w: r1.why }) + ')');
+  /* 5. a wrong key pays nothing: 12 keys, 2 wrong -> 10 x 10c, no streak dollar (the run breaks) */
+  const before = gtCents(), r2 = res('gcSave', A.token, SID, 'tower', round('P2', 12, 3000, [3, 8]));
+  if (!r2 || r2.cents !== 100 || gtCents() - before !== 100) f('12 keys with 2 wrong pay exactly $1.00 (10 right x 10c, no run of 10) (got ' + JSON.stringify(r2 && (r2.cents != null ? r2.cents : r2.error || r2.why)) + ')');
+  /* 6. a second strong day on P1 masters it and READ.VOC.L03.01 (un- and re-) */
+  setDay('2026-12-04'); const r3 = res('gcSave', A.token, SID, 'tower', round('P1', 20, 3000));
+  if (!r3 || !(r3.mastered || []).includes('P1') || !(r3.masteredSkills || []).includes('READ.VOC.L03.01')) f('two strong days on un- and re- master the door and READ.VOC.L03.01 (got ' + JSON.stringify(r3 && { m: r3.mastered, s: r3.masteredSkills, e: r3.error }) + ')');
+  if (r3 && (r3.masteredSkills || []).includes('READ.PHON.L04.01')) f('READ.PHON.L04.01 needs all three part doors, not only P1');
+  /* 7. evidence rows under the skill, phase game */
+  const evRows = bk.tabs.MS_Evidence ? bk.tabs.MS_Evidence.rows.filter(r => r[1] === SID && r[3] === 'game') : [];
+  if (evRows.length < 60 || !evRows.some(r => r[2] === 'READ.VOC.L03.01') || !evRows.some(r => r[2] === 'READ.FLU.L02.01')) f('every answer is an evidence row under its door\'s skill (got ' + evRows.length + ')');
+  if (!fails.length) oks.push('word tower (server): ' + n + ' locks in 16 doors, each with one right key on its ring; placement pays nothing; 20 keys pay $4.00; wrong keys pay nothing; two strong days master un- and re- (READ.VOC.L03.01); evidence under each skill');
+  return { fails, oks };
+}
+
+/* the page: a made-up Grade 5 boy, the server faked from the REAL server's view of a new boy */
+function freshView() {
+  const store = { books: {}, props: {} }, rt = createRuntime({ store });
+  return JSON.parse(vm.runInContext('(function(){ var G = GC_GAMES.tower; G.id = "tower"; var v = gcView_(G, { lv: {}, days: {}, boss: {} }, "TEST-GT9", 5, "2026-12-03"); v.today = { cents: 0, cap: 2500, rounds: 0, ms: 0 }; return JSON.stringify(v); })()', rt.ctx));
+}
+async function page(pg) {
+  const fails = [], oks = [], view = freshView();
+  for (const vp of [{ width: 1366, height: 768 }, { width: 390, height: 844 }]) {
+    await pg.setViewportSize(vp); const at = 'word tower page ' + vp.width + 'px: ';
+    const r = await pg.evaluate(async (V0) => {
+      const out = { bad: [], saves: [], gaps: [] }, bad = m => out.bad.push(m), sleep = ms => new Promise(x => setTimeout(x, ms)), Q = s => document.querySelector(s);
+      if (!window.TLGAME || !TLGAME.has('tower')) { bad('GameTowerUI.html did not load (the tower game is missing)'); return out; }
+      const KEEP = { st: A.st, view: A.view, tok: SRV.token, run: window.google.script.run };
+      const V = JSON.parse(JSON.stringify(V0)), orig = KEEP.run, AT = { gap: 1, part: 2, clue: 1, twin: 2, root: 2, rootw: 1 };
+      const setState = (id, s) => { V.levels.forEach(l => { if (l.id === id) l.state = s; }); };
+      const chain = (okf, nof) => new Proxy({}, { get(_, k) { if (k === 'withSuccessHandler') return f => chain(f, nof); if (k === 'withFailureHandler') return f => chain(okf, f); if (k === 'withUserObject') return () => chain(okf, nof);
+        return (...a) => setTimeout(() => {
+          if (k === 'gcMine') return okf && okf(JSON.parse(JSON.stringify(V)));
+          if (k === 'gcStart') return okf && okf({ ok: true, id: 'rtest' + Math.random().toString(36).slice(2, 10) });
+          if (k === 'gcSave') { const R0 = a[3]; out.saves.push(R0);
+            if (R0.mode === 'place') { setState('T1', 'placed'); V.cur = 'T2'; V.placed = true; return okf && okf({ ok: true, paid: [], cents: 0, placedNow: ['T1'], cur: 'T2', levels: V.levels, today: V.today, boss: {}, masteredSkills: [] }); }
+            const right = R0.answers.filter(x => { const l = V.levels.find(y => y.id === x.lv); return x.g === x.d[AT[l.op]]; }).length; V.today.cents += right * 10;
+            return okf && okf({ ok: true, paid: [{ why: 'right answer', cents: right * 10 }], cents: right * 10, qualified: true, newBest: false, best: 3000, mastered: [], built: R0.lv, cur: 'L1', levels: V.levels, today: V.today, boss: {}, masteredSkills: [], balance: 20 });
+          }
+          return orig.withSuccessHandler(okf).withFailureHandler(nof)[k](...a); }, 20); } });
+      window.google.script.run = chain(null, null);
+      const tap = sel => { const b = Q('#tlg ' + sel); if (!b) return false; b.click(); return true; };
+      const pickKey = (word) => { const R = TLGAME.state().round, i = R.choices.indexOf(String(word)); return tap('[data-tlg="c"][data-c="' + i + '"]'); };
+      const wrongOf = R => R.choices.filter(c => c !== String(R.item.a))[0];
+      const golds = () => document.querySelectorAll('#tlg .tlk-main').length;
+      const fits = (sel, what) => { const e = Q(sel); if (!e) return bad(what + ' is missing'); const b = e.getBoundingClientRect(); if (b.left < -1 || b.right > innerWidth + 1 || b.top < -1 || b.bottom > innerHeight + 1) bad(what + ' does not fit the screen (' + Math.round(b.left) + ',' + Math.round(b.top) + ',' + Math.round(b.right) + ',' + Math.round(b.bottom) + ')'); };
+      const waitFor = async (fn, ms) => { const t = Date.now(); while (Date.now() - t < (ms || 4000)) { if (fn()) return true; await sleep(40); } return false; };
+      try {
+        SRV.token = 't'; A.st = loadStudent({ id: 'TEST-GT9', name: 'Made-up Boy' }); A.st.grade = 5; A.st.skills = {}; A.st.balance = 12; A.view = 'hub';
+        try { localStorage.removeItem('tlg-tower-seen-TEST-GT9'); } catch (e) {}
+        /* 1. the story, one gold button, the world */
+        if (!TLGAME.open('tower', { from: 'test' })) bad('TLGAME.open must open The Word Tower for a Grade 5 boy');
+        if (!(await waitFor(() => Q('#tlg .tlg-panel h2') && /Word Tower/.test(Q('#tlg .tlg-panel').innerText) && Q('#tlg [data-tlg="go"]')))) bad('the story opening did not show');
+        if (!/Find my door/.test(Q('#tlg [data-tlg="go"]').textContent)) bad('the opening button says "Find my door"');
+        if (golds() !== 1) bad('the opening has exactly one gold button (got ' + golds() + ')');
+        if (!Q('#tlg canvas')) bad('the world (a canvas) is missing');
+        /* 2. placement: T1 right twice, then T2 wrong twice -> his tower starts at T2 */
+        tap('[data-tlg="go"]'); await waitFor(() => TLGAME.state() && TLGAME.state().round);
+        for (let i = 0; i < 4; i++) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && TLGAME.state().screen === 'play'); const R = TLGAME.state().round; if (!R) break; await sleep(480); pickKey(R.item.lv === 'T1' ? R.item.a : wrongOf(R)); await sleep(R.item.lv === 'T1' ? 400 : 2400); }
+        if (!(await waitFor(() => Q('#tlg [data-tlg="play"]'), 6000))) bad('after placement the map with its Open button must show');
+        const pl = out.saves.find(x => x.mode === 'place'); if (!pl || pl.answers.length !== 4) bad('placement must save its 4 answers (got ' + JSON.stringify(pl && pl.answers.length) + ')');
+        /* 3. the map: the Tower, Reb Shimon's moment, the goal, the keys on his ring, one gold button, no bridge words */
+        const mapTxt = Q('#tlg .tlg-panel').innerText;
+        if (!Q('#tlg svg.tw-tower')) bad('the map must show the Tower');
+        if (!/Reb Shimon/.test(mapTxt) || !/Goal:/.test(mapTxt) || !/Keys on your ring: 0 of 16/.test(mapTxt)) bad('the map shows Reb Shimon\'s moment, the room\'s goal and the keys on his ring (got "' + mapTxt.replace(/\s+/g, ' ').slice(0, 200) + '")');
+        if (/bridge|stone/i.test(mapTxt)) bad('the map must not talk about bridges or stones');
+        if (!/^Open: Snap words 2/.test(Q('#tlg [data-tlg="play"]').textContent.trim())) bad('the map must offer the next door, Snap words 2');
+        if (golds() !== 1) bad('the map has exactly one gold button (got ' + golds() + ')');
+        /* 4. a round: key tiles, How to do it, one miss (the right key and why), then 20 locks */
+        tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+        fits('#tlg .tlg-keys', 'the key tiles'); fits('#tlg .tlg-card', 'the lock card');
+        { const kb = Q('#tlg .tlg-keys').getBoundingClientRect(), cb = Q('#tlg .tlg-card').getBoundingClientRect(); if (kb.left < cb.right - 1 && kb.top < cb.bottom - 1 && kb.bottom > cb.top + 1) bad('the key tiles cover the lock card'); }
+        if (document.querySelectorAll('#tlg [data-tlg="c"]').length !== 3 || Q('#tlg [data-tlg="k"]')) bad('a snap-word lock shows 3 key tiles and no number pad');
+        if (golds() > 1) bad('the play screen has at most one gold button');
+        if (document.documentElement.scrollWidth > innerWidth + 1) bad('the game makes the page scroll sideways');
+        tap('[data-tlg="how"]'); await waitFor(() => Q('#tlg .tlg-steps'));
+        if (document.querySelectorAll('#tlg .tlg-steps li').length < 2 || !Q('#tlg .tlg-ex') || !/The key is/.test(Q('#tlg .tlg-ex').innerText)) bad('How to do it gives steps and a worked example on another lock');
+        tap('[data-tlg="unhow"]'); await waitFor(() => TLGAME.state().screen === 'play' && Q('#tlg .tlg-keys'));
+        let R = TLGAME.state().round; const missed = R.item; pickKey(wrongOf(R));
+        if (!(await waitFor(() => Q('#tlg .tlg-why div'), 1500))) bad('a miss must show the right key and why');
+        else { const big = (Q('#tlg #tlg-in') || {}).textContent; if (big !== String(missed.a) || !Q('#tlg .tlg-c-right') || !/Look closely/.test(Q('#tlg .tlg-why').innerText)) bad('a miss puts the right key in the gap, marks its tile, and says what to look at (got "' + big + '")'); }
+        await sleep(2400);
+        let guard = 0, seenMiss = 0, last = 0;
+        while (TLGAME.state() && TLGAME.state().round && guard++ < 60) {
+          await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && TLGAME.state().screen === 'play'); R = TLGAME.state().round; if (!R) break;
+          if (last) out.gaps.push(performance.now() - last);
+          if (JSON.stringify(R.item.d) === JSON.stringify(missed.d)) seenMiss++;
+          if (R.choices.indexOf(String(R.item.a)) < 0) bad('the right key is not on the ring for ' + JSON.stringify(R.item.d));
+          pickKey(R.item.a); last = performance.now(); await sleep(60);
+        }
+        if (!seenMiss) bad('a missed lock must come back in the round');
+        if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000))) bad('the round must end with its end card after 20 locks');
+        const play = out.saves.find(x => x.mode === 'play');
+        if (!play || play.answers.length !== 21) bad('the round sends 21 answers (1 miss, 20 right) to the server (got ' + JSON.stringify(play && play.answers.length) + ')');
+        const end = (Q('#tlg .tlg-panel') || {}).innerText || ''; out.end = end.replace(/\s+/g, ' ').slice(0, 260);
+        if (!/\$2\.00/.test(end) || !/★/.test(end) || !/Next time:/.test(end) || !/Door/.test(end) || /bridge|stone/i.test(end)) bad('the end card shows the stars, the server\'s money, the door words and "Next time" (got "' + out.end + '")');
+        if (golds() !== 1) bad('the end card has exactly one gold button');
+        tap('[data-tlg="close"]'); await sleep(100); if (Q('#tlg')) bad('Close must close the game');
+        /* 5. every kind of lock draws, with its tag, and its How to do it and why work (one lock of every door) */
+        if (innerWidth > 1000) {
+          const P = JSON.parse(JSON.stringify(V0)); P.levels.forEach(l => { l.state = 'open'; }); P.placed = true; P.preview = true; P.cur = 'T1';
+          window.google.script.run = new Proxy({}, { get(_, k) { if (k === 'withSuccessHandler') return f => ({ withFailureHandler: () => ({ gcPreview: () => setTimeout(() => f(JSON.parse(JSON.stringify(P))), 20) }) }); return () => window.google.script.run; } });
+          TLGAME.open('tower', { from: 'test', preview: 'staff' }); await waitFor(() => Q('#tlg [data-tlg="old"]'));
+          for (const id of ['L2', 'P3', 'V1', 'S3', 'R2', 'R3']) {
+            tap('[data-tlg="old"][data-lv="' + id + '"]'); if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'play'))) { bad('preview: door ' + id + ' did not play'); continue; }
+            R = TLGAME.state().round; const tag = (Q('#tlg .tlg-tag') || {}).textContent || '';
+            if (!tag || !Q('#tlg #tlg-in')) bad('door ' + id + ': the lock needs its tag and its gap');
+            tap('[data-tlg="how"]'); await waitFor(() => Q('#tlg .tlg-steps')); if (!Q('#tlg .tlg-ex') || /undefined|NaN/.test(Q('#tlg .tlg-panel').innerText)) bad('door ' + id + ': How to do it is broken'); tap('[data-tlg="unhow"]'); await waitFor(() => Q('#tlg .tlg-keys'));
+            pickKey(wrongOf(R)); await waitFor(() => Q('#tlg .tlg-why div'), 1500);
+            if (!Q('#tlg .tlg-why div') || /undefined|NaN/.test(Q('#tlg .tlg-why').innerText)) bad('door ' + id + ': the picture of why is broken');
+            await sleep(2300); TLGAME.close(); await sleep(150); TLGAME.open('tower', { from: 'test', preview: 'staff' }); await waitFor(() => Q('#tlg [data-tlg="old"]'));
+          }
+          TLGAME.close(); await sleep(100); window.google.script.run = chain(null, null);
+          /* 6. the flat door (reduce motion) draws and plays */
+          document.body.classList.add('tl-reduce');
+          TLGAME.open('tower', { from: 'test' }); await waitFor(() => Q('#tlg [data-tlg="play"]'));
+          tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+          R = TLGAME.state().round; pickKey(R.item.a); await sleep(400);
+          if (!Q('#tlg canvas') || !TLGAME.state() || TLGAME.state().round.answers.length !== 1) bad('the flat door must draw and take a key');
+          TLGAME.close(); await sleep(150); document.body.classList.remove('tl-reduce');
+        }
+      } catch (e) { bad('crashed: ' + String(e && e.stack || e).slice(0, 300)); }
+      try { TLGAME.close(); } catch (e) {}
+      A.st = KEEP.st; A.view = KEEP.view; SRV.token = KEEP.tok; window.google.script.run = KEEP.run;
+      return out;
+    }, view);
+    r.bad.forEach(m => fails.push(at + m));
+    const g = r.gaps.slice().sort((a, b) => a - b), med = g.length ? g[Math.floor(g.length / 2)] : 0;
+    if (g.length && med > 1000) fails.push(at + 'the game takes ' + Math.round(med) + ' ms between locks; with 4 seconds of reading that is under 12 answers a minute');
+    if (!r.bad.length) oks.push(at + 'story, placement, the Tower map with Reb Shimon, a round of key tiles (miss and why, How to do it, the lock comes back), 20 locks open the door, Next time; every kind of lock; the flat door; ' + Math.round(med) + ' ms between locks');
+  }
+  return { fails, oks };
+}
+
+module.exports = { server, page };
