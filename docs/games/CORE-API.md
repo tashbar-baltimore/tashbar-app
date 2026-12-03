@@ -64,10 +64,10 @@ TLGAME.register({
      index as a string, or 'ok' for Clean; a miss names the word he tapped and rings the right one. words.clean names the Clean key.
      blocks: blocks(item) gives up to 18 letter or mark blocks; he builds the answer (keyboard letters work too) and presses Check; the page
      and the server count curly and straight quotes and apostrophes as the same (gcSame_)
-     build (G-E5): build(item) gives up to 4 places, biggest first: [{ name: 'Slabs', place: 'hundreds', value: 100 }, ...]; each place is a row of
-     - , pips (dots like a die, never a numeral, so the screen never shows the number he built) and +, then Check; the answer is the sum of
-     count x value; the keys 1-4 add one to that row, Shift takes one off, Backspace takes the last one off, Enter checks; a miss says
-     "You built 3 hundreds, 0 tens, 7 ones"; each change calls world.build({ i, n, item }) so the scene can move the piece.
+     build (G-E5): build(item) gives up to 4 places, biggest first: [{ name: 'Slabs', place: 'hundreds', value: 100 }, ...]; under each place is
+     a row of 10 counting pegs, 0-9, marked as tallies (never a numeral, so the screen never shows the number he built); one tap sets that
+     place, then Check; the answer is the sum of count x value; the keys 1-4 add one to that place, Shift takes one off, Backspace takes the
+     last one off, Enter checks; a miss says "You built 3 hundreds, 0 tens, 7 ones"; each change calls world.build({ i, n, item }).
      order (G-E5): order(item) gives 2-4 tiles; he taps them in order (or the keys 1-4), each tapped tile shows its turn, Undo or Backspace
      takes the last back, the last tap answers; the answer is the tiles joined with ', ' (e.g. '239, 352, 407, 861'). words.undo names Undo. */
   inputFor: function (item) { return 'spot'; }, spot: function (item) { return ['We', 'saw', 'dovid', 'today.']; }, blocks: function (item) { return ['c', 'a', 'n', "'", 't']; },
