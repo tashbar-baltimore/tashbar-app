@@ -302,5 +302,19 @@ if(typeof toStaff==='function'){ var oldToStaff=toStaff; toStaff=function(token)
  try{ sessionStorage.setItem('tl-session',JSON.stringify({role:'staff',sid:null,at:Date.now(),token:token})); }catch(e){}
  A.busy=false; A.staffUrl=u+'?sg=1'; try{ window.open(u+'?sg=1','_top'); }catch(e){} render(); return Promise.resolve(); }; }
 /* (2026-12-02: the old level-check window is DELETED; the level check is off everywhere, HoS 2026-12-01. Staff set levels.) */
+/* NEW VERSION, SAME BOY (one-door item 7, 2026-12-03): a Chromebook that stays signed in all day takes a new version at a calm moment on
+   his home (web/boot.js keeps tl-resume in this tab for 3 minutes, then reloads). Here he is signed straight back in with that token,
+   the same steps as the sign-in above, with no welcome sound: he sees his home again, never the sign-in. */
+function resume(){ var t=null; try{ t=JSON.parse(sessionStorage.getItem('tl-resume')||'null'); sessionStorage.removeItem('tl-resume'); }catch(e){ return; }
+ if(!t||!t.token||!t.sid||!(Date.now()-t.at<180000)||A.view!=='signin'||A.st) return;
+ SRV.token=t.token; A.busy=true; render();
+ var mp=run('kmMyMap',t.token).then(function(m){ if(m&&m.sid===t.sid) window.TL_MAP=m; },function(){});
+ run('msLoad',t.token).then(function(d){ return mp.then(function(){ return d; }); }).then(function(d){
+  SRV.states=d.states||{}; var me=(d.roster||[]).find(function(x){ return x.id===t.sid; })||{id:t.sid,name:t.name};
+  if(!ROSTER.some(function(x){ return x.id===me.id; })) ROSTER.push({id:me.id,name:me.name});
+  A.busy=false; A.pin=''; A.st=loadStudent(me); if(A.st.day.d!==today()) A.st.day={d:today(),n:0}; A.session=0; A.view='hub'; render(); })
+ .catch(function(){ A.busy=false; SRV.token=null; render(); }); }
+if(window.TL_SIGNIN) TL_SIGNIN.resume=resume;
+setTimeout(resume,0);
 })();
 </script>
