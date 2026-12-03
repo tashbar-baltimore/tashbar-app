@@ -19,7 +19,7 @@ DECIDED:
 - No pull request until gate 5; its first pull request carries "hold" until the HoS says yes (gate 6).
 
 OPEN:
-- Waiting for G-KIT (claimed) and the HoS's pick of the look.
+- 2026-12-03 09:58 check-in: still active, not abandoned. The HoS picked Look A (painted; G-KIT work branch). The kit is open as #1322, not live yet. Gate 2 starts when #1322 is live: the lock-steps scene in Look A on the kit.
 
 RUN:
 - node -e "const g=require('./tests/lib/games.js').server(); console.log(g.fails)"
