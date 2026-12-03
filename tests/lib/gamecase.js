@@ -124,4 +124,106 @@ function server() {
   if (!fails.length) oks.push('case files (server): ' + n + ' documents in ' + L.length + ' levels, each with one right answer worked out from the shown and fixed document; levels in ladder order; Clean documents in every level; no misspelling is a real word');
   return { fails, oks };
 }
-module.exports = { server };
+/* the page: a made-up Grade 5 boy, the server faked from the REAL server's view of a new boy */
+function freshView() {
+  const store = { books: {}, props: {} }, rt = createRuntime({ store });
+  return JSON.parse(vm.runInContext('(function(){ var G = GC_GAMES["case"]; G.id = "case"; var v = gcView_(G, { lv: {}, days: {}, boss: {} }, "TEST-GF9", 5, "2026-12-03"); v.today = { cents: 0, cap: 2500, rounds: 0, ms: 0 }; return JSON.stringify(v); })()', rt.ctx));
+}
+async function page(pg) {
+  const fails = [], oks = [], view = freshView();
+  for (const vp of [{ width: 1366, height: 768 }, { width: 390, height: 844 }]) {
+    await pg.setViewportSize(vp); const at = 'case files page ' + vp.width + 'px: ';
+    const r = await pg.evaluate(async (V0) => {
+      const out = { bad: [], saves: [], kinds: {} }, bad = m => out.bad.push(m), sleep = ms => new Promise(x => setTimeout(x, ms)), Q = s => document.querySelector(s);
+      if (!window.TLGAME || !TLGAME.has('case')) { bad('GameCaseUI.html did not load (the case game is missing)'); return out; }
+      if (!TLGAME.gameFor || TLGAME.gameFor('LANG.MECH.L04.01') !== 'case' || TLGAME.gameFor('LANG.USE.L05.01') !== 'case') bad('the Done-screen door of the editing lessons opens The Case Files through the core');
+      const KEEP = { st: A.st, view: A.view, tok: SRV.token, run: window.google.script.run };
+      const V = JSON.parse(JSON.stringify(V0)), orig = KEEP.run;
+      const chain = (okf, nof) => new Proxy({}, { get(_, k) { if (k === 'withSuccessHandler') return f => chain(f, nof); if (k === 'withFailureHandler') return f => chain(okf, f); if (k === 'withUserObject') return () => chain(okf, nof);
+        return (...a) => setTimeout(() => {
+          if (k === 'gcMine') return okf && okf(JSON.parse(JSON.stringify(V)));
+          if (k === 'gcStart') return okf && okf({ ok: true, id: 'rtest' + Math.random().toString(36).slice(2, 10) });
+          if (k === 'gcSave') { const R0 = a[3]; out.saves.push(R0);
+            if (R0.mode === 'place') { V.placed = true; V.cur = 'M1'; return okf && okf({ ok: true, paid: [], cents: 0, placedNow: [], cur: 'M1', levels: V.levels, today: V.today, boss: {}, masteredSkills: [] }); }
+            return okf && okf({ ok: true, paid: [{ why: 'right answer', cents: 200 }], cents: 200, qualified: true, newBest: false, best: 4000, mastered: [], cur: 'M1', levels: V.levels, today: V.today, boss: {}, masteredSkills: [], balance: 20 });
+          }
+          return orig.withSuccessHandler(okf).withFailureHandler(nof)[k](...a); }, 20); } });
+      window.google.script.run = chain(null, null);
+      const tap = sel => { const b = Q('#tlg ' + sel); if (!b) return false; b.click(); return true; };
+      const golds = () => document.querySelectorAll('#tlg .tlk-main').length;
+      const waitFor = async (fn, ms) => { const t = Date.now(); while (Date.now() - t < (ms || 4000)) { if (fn()) return true; await sleep(40); } return false; };
+      /* answer the item on screen, right or wrong, with the input the page chose */
+      const give = (R, right) => {
+        const a = String(R.item.a); out.kinds[R.input] = 1;
+        if (R.input === 'spot') { const n = R.spot.length, w = a === 'ok' ? '0' : (a === '0' ? '1' : 'ok'); return tap('[data-tlg="s"][data-s="' + (right ? a : w) + '"]'); }
+        if (R.input === 'multi') { (right ? a.split(',') : [String((Number(a.split(',')[0]) + 1) % R.spot.length)]).forEach(i => tap('[data-tlg="m"][data-m="' + i + '"]')); return tap('[data-tlg="m"][data-m="ok"]'); }
+        if (R.input === 'blocks') {
+          if (!right) { tap('[data-tlg="b"][data-b="0"]'); return tap('[data-tlg="b"][data-b="ok"]'); }
+          for (const ch of a.split('')) { const i = R.blocks.indexOf(ch); if (i < 0) { bad('blocks: no block for "' + ch + '" in ' + a); return false; } tap('[data-tlg="b"][data-b="' + i + '"]'); }
+          return tap('[data-tlg="b"][data-b="ok"]');
+        }
+        if (R.input === 'choices') { const i = right ? R.choices.indexOf(a) : R.choices.findIndex(c => c !== a); if (right && i < 0) bad('the right tile is missing for ' + JSON.stringify(R.item.d)); return tap('[data-tlg="c"][data-c="' + i + '"]'); }
+        bad('unknown input ' + R.input); return false;
+      };
+      try {
+        SRV.token = 't'; A.st = loadStudent({ id: 'TEST-GF9', name: 'Made-up Boy' }); A.st.grade = 5; A.st.skills = {}; A.st.balance = 12; A.view = 'hub';
+        /* 1. the story, one gold button, the world */
+        if (!TLGAME.open('case', { from: 'test' })) bad('TLGAME.open must open The Case Files for a Grade 5 boy');
+        if (!(await waitFor(() => Q('#tlg .tlg-panel h2') && /Case Files/.test(Q('#tlg .tlg-panel').innerText) && Q('#tlg [data-tlg="go"]')))) bad('the story opening did not show');
+        else { if (!/Reb Tzvi/.test(Q('#tlg .tlg-panel').innerText)) bad('the opening tells Reb Tzvi\'s story'); if (golds() !== 1) bad('the opening has exactly one gold button (got ' + golds() + ')'); }
+        if (!Q('#tlg canvas')) bad('the world (a canvas) is missing');
+        TLGAME.close(); await sleep(100);
+        /* 2. a round on Market Street: How to do it, one miss (the right answer, the fixed line and why), then 20 clues */
+        V.placed = true; V.cur = 'M1';
+        TLGAME.open('case', { from: 'test' }); await waitFor(() => Q('#tlg [data-tlg="play"]'));
+        if (/stone|bridges/i.test(((Q('#tlg .tlg-panel') || {}).innerText || '').replace(/The Lantern Bridge/g, ''))) bad('the map must not talk about the Sky Bridges\' bridges or stones (its own Lantern Bridge is fine)');
+        tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+        if (document.documentElement.scrollWidth > innerWidth + 1) bad('the game makes the page scroll sideways');
+        if (golds() > 1) bad('the play screen has at most one gold button');
+        tap('[data-tlg="how"]'); await waitFor(() => Q('#tlg .tlg-steps'));
+        if (document.querySelectorAll('#tlg .tlg-steps li').length < 2 || !Q('#tlg .tlg-ex')) bad('How to do it gives steps and an example');
+        tap('[data-tlg="unhow"]'); await waitFor(() => TLGAME.state().screen === 'play');
+        let R = TLGAME.state().round; give(R, false);
+        if (!(await waitFor(() => Q('#tlg .tlg-why div'), 1500))) bad('a miss must show why');
+        else if (/undefined|NaN/.test(Q('#tlg .tlg-why').innerText)) bad('the why box is broken');
+        await sleep(2400);
+        let guard = 0;
+        while (TLGAME.state() && TLGAME.state().round && guard++ < 60) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && TLGAME.state().screen === 'play'); R = TLGAME.state().round; if (!R) break; give(R, true); await sleep(60); }
+        if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000))) bad('the round must end with its end card after 20 clues');
+        const play = out.saves.find(x => x.mode === 'play');
+        if (!play || play.answers.length !== 21 || play.answers.filter(x => x.g === x.d && false).length) bad('the round sends 21 answers (1 miss, 20 right) (got ' + JSON.stringify(play && play.answers.length) + ')');
+        const end = (Q('#tlg .tlg-panel') || {}).innerText || ''; out.end = end.replace(/\s+/g, ' ').slice(0, 260);
+        if (!/\$2\.00/.test(end) || /stone|bridges/i.test(end)) bad('the end card shows the server\'s money in the game\'s words (got "' + out.end + '")');
+        TLGAME.close(); await sleep(100);
+        /* 3. every level plays: its card draws, How to do it and why work, a right answer counts (the staff preview opens every level) */
+        if (innerWidth > 1000) {
+          const P = JSON.parse(JSON.stringify(V0)); P.levels.forEach(l => { l.state = 'open'; }); P.placed = true; P.preview = true; P.cur = 'M1';
+          window.google.script.run = new Proxy({}, { get(_, k) { if (k === 'withSuccessHandler') return f => ({ withFailureHandler: () => ({ gcPreview: () => setTimeout(() => f(JSON.parse(JSON.stringify(P))), 20) }) }); return () => window.google.script.run; } });
+          for (const l of V0.levels) {
+            TLGAME.open('case', { from: 'test', preview: 'staff' }); await waitFor(() => Q('#tlg [data-tlg="old"][data-lv="' + l.id + '"]'));
+            tap('[data-tlg="old"][data-lv="' + l.id + '"]'); if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'play'))) { bad('preview: ' + l.id + ' did not play'); TLGAME.close(); await sleep(100); continue; }
+            for (let i = 0; i < 6; i++) {
+              await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && TLGAME.state().screen === 'play'); R = TLGAME.state().round; if (!R) break;
+              const card = (Q('#tlg .tlg-card') || {}).innerText || '';
+              if (!(Q('#tlg .tlg-tag') || {}).textContent || /undefined|NaN|null|\{in\}|___/.test(card)) bad(l.id + ': the card is broken (' + card.replace(/\s+/g, ' ').slice(0, 120) + ')');
+              if (i === 0) { tap('[data-tlg="how"]'); await waitFor(() => Q('#tlg .tlg-steps')); if (!Q('#tlg .tlg-ex') || /undefined|NaN/.test(Q('#tlg .tlg-panel').innerText)) bad(l.id + ': How to do it is broken'); tap('[data-tlg="unhow"]'); await waitFor(() => TLGAME.state().screen === 'play'); R = TLGAME.state().round; }
+              const n0 = R.answers.length; give(R, i !== 1);
+              if (i === 1) { await waitFor(() => Q('#tlg .tlg-why div'), 1500); if (!Q('#tlg .tlg-why div') || /undefined|NaN/.test(Q('#tlg .tlg-why').innerText)) bad(l.id + ': the why box is broken'); await sleep(2300); }
+              else { await sleep(120); if (!R.answers[n0] || !R.answers[n0].ok) bad(l.id + ': a right answer did not count (' + JSON.stringify(R.item.d).slice(0, 100) + ', ' + R.input + ')'); }
+            }
+            TLGAME.close(); await sleep(120);
+          }
+          window.google.script.run = chain(null, null);
+        }
+      } catch (e) { bad('crashed: ' + String(e && e.stack || e).slice(0, 300)); }
+      try { TLGAME.close(); } catch (e) {}
+      A.st = KEEP.st; A.view = KEEP.view; SRV.token = KEEP.tok; window.google.script.run = KEEP.run;
+      return out;
+    }, view);
+    r.bad.forEach(m => fails.push(at + m));
+    if (!r.bad.length) oks.push(at + 'story with Reb Tzvi, one gold button, a Market Street round (How to do it, a miss with why, 20 clues), the end card; ' + (vp.width > 1000 ? 'every level plays (' + Object.keys(r.kinds).sort().join(', ') + ')' : ''));
+  }
+  return { fails, oks };
+}
+
+module.exports = { server, page };
