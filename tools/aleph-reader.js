@@ -17,23 +17,25 @@ function inline(t, link) {
   t = t.replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/(^|[^*\w])\*([^*\n]+)\*(?!\w)/g, '$1<i>$2</i>').replace(/(^|\W)_([^_\n]+)_(?!\w)/g, '$1<i>$2</i>');
   return t;
 }
+/* direction of a line by its letters, not its first word: an English line that starts with a Hebrew name stays left to right */
+function dir(t) { const he = (String(t).match(/[\u0590-\u05FF]/g) || []).length, en = (String(t).match(/[A-Za-z]/g) || []).length; return en > he ? 'ltr' : he ? 'rtl' : 'auto'; }
 /* a small Markdown reader: headings, paragraphs, lists, tables, quotes, rules, pictures, links */
 function md2html(md, link) {
   const L = md.replace(/\r/g, '').split('\n'), out = []; let i = 0;
   const para = [];
-  const flush = () => { if (para.length) { out.push('<p dir="auto">' + inline(para.join(' '), link) + '</p>'); para.length = 0; } };
+  const flush = () => { if (para.length) { out.push('<p dir="' + dir(para.join(' ')) + '">' + inline(para.join(' '), link) + '</p>'); para.length = 0; } };
   while (i < L.length) { const l = L[i];
     if (!l.trim()) { flush(); i++; continue; }
     let m;
-    if ((m = /^(#{1,6})\s+(.*)$/.exec(l))) { flush(); const n = Math.min(6, m[1].length + 1); out.push('<h' + n + ' dir="auto">' + inline(m[2], link) + '</h' + n + '>'); i++; continue; }
+    if ((m = /^(#{1,6})\s+(.*)$/.exec(l))) { flush(); const n = Math.min(6, m[1].length + 1); out.push('<h' + n + ' dir="' + dir(m[2]) + '">' + inline(m[2], link) + '</h' + n + '>'); i++; continue; }
     if (/^(-{3,}|\*{3,})\s*$/.test(l)) { flush(); out.push('<hr>'); i++; continue; }
     if (/^\|/.test(l) && i + 1 < L.length && /^\|?\s*:?-{2,}/.test(L[i + 1])) { flush(); const row = s => s.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
       const head = row(l); i += 2; const rows = []; while (i < L.length && /^\|/.test(L[i])) rows.push(row(L[i++]));
-      out.push('<div class="tw"><table><thead><tr>' + head.map(c => '<th dir="auto">' + inline(c, link) + '</th>').join('') + '</tr></thead><tbody>' + rows.map(r => '<tr>' + r.map(c => '<td dir="auto">' + inline(c, link) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>'); continue; }
+      out.push('<div class="tw"><table><thead><tr>' + head.map(c => '<th dir="' + dir(c) + '">' + inline(c, link) + '</th>').join('') + '</tr></thead><tbody>' + rows.map(r => '<tr>' + r.map(c => '<td dir="' + dir(c) + '">' + inline(c, link) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>'); continue; }
     if (/^>\s?/.test(l)) { flush(); const q = []; while (i < L.length && /^>\s?/.test(L[i])) q.push(L[i++].replace(/^>\s?/, '')); out.push('<blockquote>' + md2html(q.join('\n'), link) + '</blockquote>'); continue; }
     if (/^\s*([-*+]|\d+[.)])\s+/.test(l)) { flush(); const ord = /^\s*\d/.test(l), items = [];
       while (i < L.length && (/^\s*([-*+]|\d+[.)])\s+/.test(L[i]) || (/^\s{2,}\S/.test(L[i]) && items.length))) { if (/^\s*([-*+]|\d+[.)])\s+/.test(L[i])) items.push(L[i].replace(/^\s*([-*+]|\d+[.)])\s+/, '')); else items[items.length - 1] += ' ' + L[i].trim(); i++; }
-      out.push('<' + (ord ? 'ol' : 'ul') + '>' + items.map(t => '<li dir="auto">' + inline(t, link) + '</li>').join('') + '</' + (ord ? 'ol' : 'ul') + '>'); continue; }
+      out.push('<' + (ord ? 'ol' : 'ul') + '>' + items.map(t => '<li dir="' + dir(t) + '">' + inline(t, link) + '</li>').join('') + '</' + (ord ? 'ol' : 'ul') + '>'); continue; }
     para.push(l.trim()); i++; }
   flush(); return out.join('\n');
 }
