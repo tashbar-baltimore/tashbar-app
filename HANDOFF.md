@@ -1,4 +1,4 @@
-ROW: G-E1X · WORK BRANCH: claude/work-game-G-E1X-1 · GATE REACHED: 1 (design page; gate-1 review round 1 REJECTED, fixed; round 2 next)
+ROW: G-E1X · WORK BRANCH: claude/work-game-G-E1X-1 · GATE REACHED: 1 (design page; gate-1 reviews 1 and 2 REJECTED and fixed; review 3 next)
 
 DONE:
 - Design page docs/games/designs/G-E1X.md in the master prompt 2.0 shape: rungs in ladder order, rungs left out and why, check-question coverage, 9 scenes, each chapter's new thing to DO, one round second by second, every item kind.

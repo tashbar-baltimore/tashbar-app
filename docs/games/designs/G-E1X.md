@@ -1,8 +1,8 @@
 # G-E1X: The Harbour Pilot (design page, Games master prompt 2.0, gate 1)
 
-**Board row:** G-E1X (Grades 5-8 number gaps). Its own game: sailing a cargo boat through a harbour, not a bridge or a mountain.
+**Board row:** G-E1X (Grades 6-7 number gaps; the board's row text is older and is the coordinator's to update). Its own game: sailing a cargo boat through a harbour, not a bridge or a mountain.
 **The story in one line:** it is Erev Shabbos, and the shul's delivery (the challah flour, the wine, the fish) is still out in the harbour; he is the pilot, and every right number sets the boat's course, so the crates reach the shul's dock before candle lighting.
-**The mechanic in one sentence:** what he does IS the skill: he sets the lock's water to a decimal mark (D1, D2), pays the stall in dollars, dimes and cents (D3), slides the crane's load of digits along the place-value arm to the column where it lands (K1-K5), and sets the boat's depth on the depth line above or below 0 (I1, I2); the boat sails only to where he put it, so a wrong setting parks it at his own mark, where he sees why.
+**The mechanic in one sentence:** what he does IS the skill: he sets the lock's water to a decimal mark (D1, D2), pays the stall in dollars, dimes and cents (D3), slides the crane's load of digits along the place-value arm to the column where it lands (K1-K5), and steps the boat from the first number by the second along the depth line, above or below 0 (I1, I2); the boat sails only to where he put it, so a wrong setting parks it at his own mark, where he sees why.
 
 ## 1. The rungs, in the ladder's order (src/Placement.js MATH_K8)
 | # | Rung (skill id) | Rung name | Lesson that teaches it | Levels | Masters here? |
@@ -51,28 +51,29 @@ Each lesson example named above is in its level's item set, and a test (tests/li
 
 ## 4. The scenes (11) and each chapter's new thing to DO
 A run of 20 gates moves through 3-4 scenes of about 30 seconds (the kit's director, gate 0); never the same order twice.
-**Chapter 1, the Tide Gauge (decimals and money).** NEW TO DO: he SETS THE WATER. The lock's gauge is marked in tenths and hundredths; his number is the level the water rises to, and the boat floats up to the next basin.
-1. **The lock steps:** a stair of locks up from the sea; each right decimal fills one lock to his mark.
+**Chapter 1, the Tide Gauge (decimals and money).** NEW TO DO: he SETS THE WATER. The lock's gauge is marked in tenths and hundredths; he drags the water up the gauge (it snaps to each hundredth; arrow keys too) to the mark the item names, and the boat floats up to the next basin.
+1. **The lock steps:** a stair of locks up from the sea; he drags each lock's water to the decimal mark (D1: 60/100 is the 0.6 mark) or to the count of hundredths (D2: the gauge counts hundredth lines; 0.3 fills 30).
 2. **The market quay:** he pays the stall keepers (D3): he counts the coins out onto the tray, and the stall loads its crate only when the amount is right.
-3. **The tide pier:** the big striped tide pole; the tide rises in hundredths as he answers.
+3. **The buoy channel:** a straight channel ruled from 0 to 1 like a number line; he places each buoy at its decimal (a drop on the ruler, snapping to hundredths), and the boat sails the row of buoys he set. A different move from the locks: placing on a line, not filling up.
 **Chapter 2, the Crane Docks (powers of ten).** NEW TO DO: he MOVES THE LOAD. The crane's arm is painted as place-value columns (thousands to thousandths); × 10 lifts the digits one column left, ÷ 10 lowers them one column right; his number is where the load lands.
 4. **The crane row:** one crane per gate; he slides the load of digits along the arm to the column it lands in.
 5. **The container stacks:** stacks of 10, 100 and 1000 crates; he slides each stack's count along the arm (K1, K2).
 6. **The warehouse:** crates of cans at a price (K5): the price tag's digits slide along the arm by the crate's size, and the crate rolls aboard at the cost he set.
-**Chapter 3, the Ice Channel (integers).** NEW TO DO: he STEERS BY DEPTH. A depth line runs along the channel, 0 at sea level; positive answers take the high channel, negative the low one under the ice shelf; his number is the mark the boat rides at.
-7. **The ice channel:** floes on both sides; a wrong sign parks the boat against the ice at the mark he typed.
+**Chapter 3, the Ice Channel (integers).** NEW TO DO: he STEERS BY DEPTH, STEP BY STEP. A depth line runs along the channel, 0 at sea level. The boat starts at the first number; he moves it by the second (adding a positive: up; adding a negative: down; taking away a negative: up), one step at a time by dragging or with the arrow keys, and taps Check. Where the boat lands is his answer.
+7. **The ice channel:** floes on both sides; a wrong step count parks the boat against the ice at the mark where he stopped.
 8. **Under the old bridge:** the channel dips below 0 under a stone bridge; subtracting a negative lifts the boat (I2).
 9. **The fish market's cold store:** the crates of fish must be kept below 0; the cold-store thermometer is the depth line on its side, and his answer sets the temperature mark the crate is stored at.
 10. **The dry dock:** the boat sits in a dock pumped below sea level; each answer sets the dock's water mark, below or above 0, and the boat floats out at 0.
-**Earlier skills stay in play (a carry-over in each chapter):** in chapter 2 every third gate is a lock again, and its water mark is a decimal (D1-D2, the rung before); in chapter 3 the crane loads the ice-breaker's fuel crates, a powers-of-ten item (K levels, the rung before). The core's picker already mixes about 10% older items; these scenes give them a place that makes sense.
+**Earlier skills stay in play (a carry-over in each chapter):** in chapter 2 every third gate is a lock again, and he fills it to a decimal mark (D1-D2, the rung before, with its own fill move); in chapter 3 the crane loads the ice-breaker's fuel crates, a powers-of-ten item (K levels, the rung before, with its own slide move). The core's picker already mixes about 10% older items; these scenes give them a place that makes sense.
 
 **Every chapter's boss (the core's chapter test):**
-11. **The Storm Crossing:** 20 mixed items of the chapter's levels, at speed, with wind and rain; winning lights the lighthouse lamp for that chapter's dock.
+11. **The Storm Crossing:** 20 mixed items of the chapter's levels, at speed, TYPED on the pad (the same form as the lesson's check questions, so passing it means he can answer them); wind and rain are around the boat, never over the item (B4); winning lights the lighthouse lamp for that chapter's dock.
 
 ### The inputs these moves need (a kit or core change, its own small pull request with tests)
 - **Slide the load (K1-K5):** the item's digits hang on the crane's hook as tiles over the place-value arm (ten-thousands to thousandths, the point fixed); he drags the whole load left or right column by column (or taps the arrow keys), then taps Check. The answer sent to the server is the number the tiles now spell. A boy who cannot drag (keyboard, switch access) uses the arrow buttons.
-- **Count out the coins (D3):** dollar notes, dimes and pennies on the counter; he taps them onto the stall's tray, and the tray shows his amount in cents; Check sends it.
-- **Set the mark (D1, D2, I1, I2):** he types the number on the pad (with the minus and point keys); the water or the boat goes straight to that mark on the gauge. Typing is the move here because the mark IS the number he names.
+- **Count out the cents (D3):** the dollars of the price are already on the stall's tray (for $7.78, seven dollar notes); he lays out only the cents, in dimes and pennies, and the tray shows the cents he laid out; Check sends that number (78), the item's one answer.
+- **Fill to the mark (D1, D2) and step the boat (I1, I2):** a drag that snaps (to hundredths on the gauge, to whole steps on the depth line), with arrow keys and buttons for a boy who cannot drag. The value where it stops is the answer sent.
+- **Typed (every chapter's Storm Crossing, and a placement check):** the core's pad with its minus and point keys, as the lesson's check questions are typed.
 These are added to the core (docs/games/CORE-API.md: a new `input` kind each), never a private copy in this game, after the kit (gate 0) lands.
 
 ## 5. One round, second by second (12-20 answers a minute)
@@ -83,8 +84,8 @@ These are added to the core (docs/games/CORE-API.md: a new `input` kind each), n
 - Every 5 right in a row: the sail goes up (faster glide). Every 10: the horn from the shore.
 - About every 30 s: the next scene (the kit's director); the next item is already on screen during the change.
 - A miss: his setting stays where he put it, the right mark lights, and the picture of why shows for 2 s with the item still on screen; then the next item. Never more than 3 s without an item on screen.
-- Gate 20: the crate is on the dock; the end card shows right, speed, money, the stars and "Next time: ...".
-- Pace: 12-20 answers a minute for most boys (one answer every 3-5 s, so a 20-gate round is 60-100 s); a strong boy faster (the typed sketch measured up to 36 a minute). Sliding the load and counting coins take a little longer per item (about 10-12 a minute); they are mixed with typed items, so a round stays at 12+.
+- Gate 20: the crate is on the dock; the end card shows right, speed, money, the stars and "Next time: ...". After the last chapter's Storm Crossing, one finale beat (15 s or less, skippable): the boat ties up at the shul's dock as the sun touches the water, and the crates are carried in for Shabbos.
+- Pace, by input: these are build-and-move items (the bar is 4+ a minute; our goal is higher). A snapping drag or a step walk takes 3-5 s: about 10-15 answers a minute. Coins: about 8-12. Typed (Storm Crossing): 12-20, as the typed sketch measured 15-36. Each figure is measured again in the gate 4 playtest. While a slide, step or coin animation plays (under 1 s), the next item is already on screen.
 
 ## 6. Every item kind, and how its answer is checked
 | Level | Items | Answer | Checked |
@@ -97,7 +98,7 @@ These are added to the core (docs/games/CORE-API.md: a new `input` kind each), n
 | K4 | 11-999 and 1001-9999 (some ending in 0) ÷ 10, 100, 1000 | quotient to thousandths | same |
 | K5 | $0.01-$0.99 × 10, 100, 1000 | dollars | same |
 | I1, I2 | a ± b, −15 to 15 | sum, difference | same |
-Every answer is a plain number the pad can type (digits, one minus, one point, at most 6 characters); the page's answer equals the server's for every one of the 4,282 items; no How to do it box states the boy's own answer (all three are tests in tests/lib/games.js).
+Every answer is a plain number the pad can type (digits, one minus, one point, at most 6 characters); the page's answer equals the server's for every one of the 4,287 items; no How to do it box states the boy's own answer (all three are tests in tests/lib/games.js).
 
 ## 7. Help, difficulty, pay
 - How to do it for every item: 2-3 steps for that kind of item and a worked example on other numbers; never the answer of his own item.
