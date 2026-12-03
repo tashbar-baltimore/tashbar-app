@@ -136,6 +136,12 @@ module.exports.page = async function (pg, map) {
       /* the Pavilion */
       await go('games'); screen('games', 'pavilion', false); const gp = pageOf('games');
       o.gTiles = !!gp.querySelector('.tlk-tile[data-cy="md"]') === !!window.TL_MD && !!gp.querySelector('.tlk-tile[data-cy="kq"]') === (typeof window.tlKinderKriyah === 'function');
+      /* every learning game on the game core has a tile here, first, with its subject; the tile opens the game itself (Games G-DOORS) */
+      { const lg = window.TLGAME ? TLGAME.list() : [], tl = [...gp.querySelectorAll('.tlk-tile[data-cy="lg"]')], og = window.TLGAME && TLGAME.open, seen = [];
+        o.lgWant = lg.map(g => g.id); o.lgGot = tl.map(t => t.dataset.id); o.lgFirst = !!tl.length && gp.querySelector('.cy-menu .tlk-tile') === tl[0];
+        o.lgSubj = tl.every(t => !!t.querySelector('.cy-pills'));
+        if (tl.length && og) { TLGAME.open = (id, op) => { seen.push([id, op && op.from]); return true; }; try { tl[0].click(); await sleep(20); } finally { TLGAME.open = og; } }
+        o.lgOpen = seen; }
       if (window.TL_MD) { click('games', '[data-cy="md"]'); await sleep(30); screen('games', 'detective intro', true);
         const list = window.SHC.md.md.list; o.mdList = !!list && list.length >= 3;
         if (list) { const bk = 'tl_md_best_MADEUP-SC5'; localStorage.removeItem(bk); click('games', '[data-cy="mdgo"]'); await sleep(20); screen('games', 'detective case', true);
@@ -197,6 +203,8 @@ module.exports.page = async function (pg, map) {
   chk(o.cfMake && o.cfAns && o.cfDone && o.cfGet && o.cfCode, 'challenges: arCfMake, arCfAns, arCfDone, arCfGet from the list and by a 5-number code');
   chk(o.pp1 && o.pp, 'the Shtender duel plays two boys on one Chromebook with no server call');
   chk(o.gTiles, 'the Pavilion shows Mistake Detective and Kodesh Quest');
+  chk(o.lgWant && o.lgWant.length > 0 && JSON.stringify(o.lgGot) === JSON.stringify(o.lgWant) && o.lgFirst && o.lgSubj, 'every learning game (TLGAME.list) is a tile at the top of the Pavilion with its subject (got ' + JSON.stringify([o.lgWant, o.lgGot, o.lgFirst, o.lgSubj]) + ')');
+  chk(o.lgOpen && o.lgOpen.length === 1 && o.lgOpen[0][0] === o.lgWant[0] && o.lgOpen[0][1] === 'pavilion', 'its tile opens the game itself (TLGAME.open, from the Pavilion) (got ' + JSON.stringify(o.lgOpen) + ')');
   chk(o.mdList !== false && o.mdEnd !== false && o.mdLesson !== false, 'Mistake Detective plays 3 steps a case to a rank, keeps the best score on this Chromebook, and a missed case\'s lesson opens through SHK.openLesson');
   chk(o.mix !== false, 'the Daily Mix starts from the Pavilion');
   chk(o.kq !== false && o.kqk !== false, 'Kodesh Quest opens (all lands, and Kodesh lands only)');
