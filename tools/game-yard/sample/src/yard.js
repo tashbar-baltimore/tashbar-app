@@ -9,6 +9,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 const Q = new URLSearchParams(location.search), AUTO = Q.has('auto'), FLAT = Q.has('flat'), CALM = Q.has('calm') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SLOW = Math.max(1, Number(Q.get('slow')) || 1);   /* ?slow=2: every move twice as long (the look harness, on a slow software GPU) */
 const U = 0.24, SLAB = 10 * U, LEAD_MS = 3000;
 const ORDERS = [352, 407, 861, 239, 574];
 const LOG = []; const log = (k, v) => LOG.push(Object.assign({ t: Math.round(performance.now()), k }, v || {}));
@@ -72,21 +73,25 @@ const sun = new THREE.DirectionalLight(0xfff1d6, 2.3); sun.position.set(26, 34, 
 sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 5, far: 90 }); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
 scene.add(sun); scene.add(sun.target); sun.target.position.set(0, 0, -3);
 
-const T = { face: tex(stoneFace(512, 1)), slab: tex(stoneFace(1024, 10)), beamTop: tex(stoneFace(1024, 10), null), wall: tex(stoneFace(512, 2), [1, 1]),
-  wood: tex(woodCanvas(256), [1, 1]), ground: tex(groundCanvas(512), [16, 16]), grass: tex(grassCanvas(512), [20, 20]), cloth: tex(canvasCloth(256), [2, 2]) };
-T.beamTop.repeat.set(1, 0.1); T.beamTop.wrapS = T.beamTop.wrapT = THREE.RepeatWrapping;
+const T = { face: tex(stoneFace(512, 1)), slab: tex(stoneFace(1024, 10)), wall: tex(stoneFace(512, 1), [1, 1]),
+  wood: tex(woodCanvas(256), [1, 1]), ground: tex(groundCanvas(1024), [6, 6]), grass: tex(grassCanvas(512), [20, 20]), cloth: tex(canvasCloth(256), [2, 2]) };
 const M = {
   block: new THREE.MeshStandardMaterial({ map: T.face, roughness: 0.92 }),
-  slab: [0, 1, 2, 3, 4, 5].map((i) => new THREE.MeshStandardMaterial({ map: i === 2 || i === 3 ? T.slab : tex(stoneFace(1024, 10), [1, 0.1]), roughness: 0.92 })),
-  beam: [0, 1, 2, 3, 4, 5].map((i) => new THREE.MeshStandardMaterial({ map: i === 0 || i === 1 ? T.face : T.beamTop, roughness: 0.92 })),
-  wall: new THREE.MeshStandardMaterial({ map: T.wall, roughness: 0.95 }),
+  slab: new THREE.MeshStandardMaterial({ map: T.slab, roughness: 0.92 }),   /* one material per piece: one draw call (ART-BIBLE rule 10) */
+  beam: new THREE.MeshStandardMaterial({ map: T.slab, roughness: 0.92 }),
+  wall: new THREE.MeshStandardMaterial({ map: T.wall, color: 0xfff1dc, roughness: 0.95 }),
   wood: new THREE.MeshStandardMaterial({ map: T.wood, roughness: 0.85 }),
   iron: new THREE.MeshStandardMaterial({ color: 0x3a3430, roughness: 0.55, metalness: 0.6, map: tex(paint(64, [70, 64, 58], [30, 30, 30], [[4, 1]])) }),
   ground: new THREE.MeshStandardMaterial({ map: T.ground, roughness: 1 }), grass: new THREE.MeshStandardMaterial({ map: T.grass, roughness: 1 }),
   cloth: new THREE.MeshStandardMaterial({ map: T.cloth, roughness: 0.9, side: THREE.DoubleSide }),
   rope: new THREE.MeshStandardMaterial({ color: 0xb08d57, roughness: 0.9, map: tex(paint(64, [176, 141, 87], [40, 30, 20], [[8, 1]])) })
 };
-const G = { block: new THREE.BoxGeometry(U, U, U), beam: new THREE.BoxGeometry(SLAB, U, U), slab: new THREE.BoxGeometry(SLAB, U, SLAB) };
+/* the carved 10 x 10 face on every side, cut to size: a slab's top is 10 x 10 blocks, its edges one row of 10; a beam's sides one row, its ends one block */
+function carved(w, h, d) { const g = new THREE.BoxGeometry(w, h, d), uv = g.attributes.uv, n = [w, h, d].map((x) => Math.round(x / U) / 10);
+  const faceUV = [[n[2], n[1]], [n[2], n[1]], [n[0], n[2]], [n[0], n[2]], [n[0], n[1]], [n[0], n[1]]];   /* +x -x +y -y +z -z: (u, v) spans in units of the 10-block face */
+  for (let f = 0; f < 6; f++) for (let v = 0; v < 4; v++) { const i = f * 4 + v; uv.setXY(i, uv.getX(i) * faceUV[f][0], uv.getY(i) * faceUV[f][1]); }
+  g.clearGroups(); return g; }
+const G = { block: new THREE.BoxGeometry(U, U, U), beam: carved(SLAB, U, U), slab: carved(SLAB, U, SLAB) };
 function mesh(geo, mat, x, y, z, cast) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = cast !== false && !FLAT; m.receiveShadow = !FLAT; scene.add(m); return m; }
 function box(w, h, d, mat, x, y, z) { return mesh(new THREE.BoxGeometry(w, h, d), mat, x, y, z); }
 /* many still pieces of one material drawn as ONE mesh (the draw-call budget, ART-BIBLE rule 10) */
@@ -104,14 +109,18 @@ function hill(x, z, r, h, mat) { const g = new THREE.SphereGeometry(r, 48, 16, 0
 const hillMat = new THREE.MeshStandardMaterial({ map: tex(grassCanvas(512), [6, 3]), roughness: 1 });
 hill(-70, -175, 80, 20, hillMat); hill(60, -190, 90, 26, hillMat); hill(0, -235, 110, 34, hillMat);
 const houseMat = new THREE.MeshStandardMaterial({ map: tex(stoneFace(256, 2), [1, 1]), color: 0xf4e6cc, roughness: 0.95 });
-const holeMat = new THREE.MeshStandardMaterial({ color: 0x4a3524, roughness: 1 });
+const holeMat = new THREE.MeshStandardMaterial({ color: 0x6e4c30, roughness: 1 });
 const goldMat = new THREE.MeshStandardMaterial({ map: tex(stoneFace(256, 4)), color: 0xe0b866, roughness: 0.8 });
 const unit = new THREE.BoxGeometry(1, 1, 1), hs = [], ws = [], ts = [];
 for (let i = 0; i < 26; i++) { const x = -50 + i * 4.0 + rnd() * 1.5, z = -40 - rnd() * 22, w = 2.6 + rnd() * 1.8; let h = 2.6 + rnd() * 3.2; if (i % 4 === 1) h *= 0.55;   /* some still half built */
   hs.push([unit, V(x, h / 2, z), null, V(w, h, 2.6)]); hs.push([unit, V(x, h + 0.12, z), null, V(w + 0.25, 0.24, 2.85)]);   /* walls and a parapet */
-  ws.push([unit, V(x - w * 0.18, h * 0.62, z + 1.31), null, V(0.42, 0.62, 0.04)]); ws.push([unit, V(x + w * 0.2, h * 0.62, z + 1.31), null, V(0.42, 0.62, 0.04)]);   /* two windows */
+  for (const wx of [-0.2, 0.2]) { ws.push([unit, V(x + w * wx, h * 0.62, z + 1.31), null, V(0.4, 0.66, 0.04)]); hs.push([unit, V(x + w * wx, h * 0.62 - 0.38, z + 1.36), null, V(0.56, 0.1, 0.14)]); }   /* two shuttered windows with stone sills */
   if (i % 3 === 0) ws.push([unit, V(x, 0.55, z + 1.31), null, V(0.6, 1.1, 0.04)]); }   /* a door */
-for (let i = 0; i < 11; i++) { const x = -60 + i * 12 + rnd() * 4, z = -200 - rnd() * 20, h = 8 + rnd() * 10; ts.push([unit, V(x, 26 + h / 2 + rnd() * 6, z), null, V(3.2 + rnd() * 2, h, 3.2)]); }
+/* the old city on the far hill: one long wall with square towers and merlons, warm gold in the haze */
+const WZ = -212, WB = 27; ts.push([unit, V(0, WB + 4, WZ), null, V(150, 8, 3)]);
+for (let x = -74; x <= 74; x += 2.4) ts.push([unit, V(x, WB + 8.6, WZ + 1.2), null, V(1.2, 1.2, 0.6)]);
+for (let i = 0; i < 9; i++) { const x = -68 + i * 17 + (rnd() - 0.5) * 4, h = 12 + rnd() * 5; ts.push([unit, V(x, WB + h / 2, WZ + 0.5), null, V(5.5, h, 5.5)]);
+  for (const mx of [-2, 0, 2]) ts.push([unit, V(x + mx, WB + h + 0.6, WZ + 3.2), null, V(1.1, 1.2, 0.6)]); }
 merged(hs, houseMat); merged(ws, holeMat); merged(ts, goldMat);
 
 /* the gate course the loads build (behind the wagon): two piers and a course that rises with each right load */
@@ -122,10 +131,20 @@ function laidRow(r) { const y = 0.3 + r * 0.6, parts = [];
   for (const side of [-1, 1]) for (let k = 0; k < 3; k++) parts.push([courseStone, V(side * (3.2 + k * 1.2 + (r % 2 ? 0.6 : 0)), 0, 0)]);
   const row = merged(parts, M.wall, gate); row.position.y = y; return [row]; }
 for (let r = 0; r < 4; r++) course.push(laidRow(r));
+/* the arch's wooden centering spans the opening: the courses he lays will close over it into the gate */
+{ const ce = [], R = 2.5, N = 12; for (let i = 0; i < N; i++) { const a0 = Math.PI * i / N, a1 = Math.PI * (i + 1) / N, am = (a0 + a1) / 2, L = 2 * R * Math.sin(Math.PI / N / 2) + 0.04;
+    for (const z of [-0.45, 0.45]) ce.push([new THREE.BoxGeometry(L, 0.16, 0.12), V(Math.cos(am) * R, 4.4 + Math.sin(am) * R, z), E(0, 0, am + Math.PI / 2)]);
+    ce.push([new THREE.BoxGeometry(0.1, 0.1, 1.0), V(Math.cos(a0) * R, 4.4 + Math.sin(a0) * R, 0)]); }
+  for (const x of [-2.4, 2.4]) ce.push([new THREE.BoxGeometry(0.16, 4.4, 0.16), V(x, 2.2, 0)]);
+  ce.push([new THREE.BoxGeometry(5.0, 0.14, 0.14), V(0, 4.4, 0)]); merged(ce, M.wood, gate); }
 /* scaffolding: plain poles and planks, lashed with rope */
 const sc = []; for (const x of [-7.6, -2.2, 2.2, 7.6]) sc.push([new THREE.BoxGeometry(0.16, 6.2, 0.16), V(x, 3.1, -8.3)]);
 for (const y of [2.6, 5.0]) sc.push([new THREE.BoxGeometry(15.6, 0.1, 0.9), V(0, y, -8.3)]);
-for (const [x, z] of [[-8.9, -3.6], [-5.1, -3.6], [-8.9, -1.6], [-5.1, -1.6]]) sc.push([new THREE.BoxGeometry(0.12, 3.0, 0.12), V(x, 1.5, z)]);   /* the awning's posts */
+for (const [x, z] of [[-9.4, -5.4], [-5.8, -5.4], [-9.4, -3.4], [-5.8, -3.4]]) sc.push([new THREE.BoxGeometry(0.12, 3.0, 0.12), V(x, 1.5, z)]);   /* the awning's posts */
+/* the dispatch table under it, where he writes the slips: a trestle table, a bench, a ledger, the slip box */
+for (const tx of [-8.6, -6.6]) sc.push([new THREE.BoxGeometry(0.1, 0.85, 1.0), V(tx, 0.42, -4.4)]);
+sc.push([new THREE.BoxGeometry(2.6, 0.08, 1.2), V(-7.6, 0.88, -4.4)], [new THREE.BoxGeometry(2.2, 0.08, 0.36), V(-7.6, 0.5, -3.5)], [new THREE.BoxGeometry(0.08, 0.5, 0.3), V(-8.5, 0.25, -3.5)], [new THREE.BoxGeometry(0.08, 0.5, 0.3), V(-6.7, 0.25, -3.5)]);
+sc.push([new THREE.BoxGeometry(0.5, 0.3, 0.4), V(-6.9, 1.07, -4.6)]);
 merged(sc, M.wood);
 /* the treadwheel hoist on the right: a great wooden wheel on a frame, a jib and a rope */
 const hoist = new THREE.Group(); scene.add(hoist); hoist.position.set(8.4, 0, -7.0); hoist.scale.setScalar(0.8);
@@ -137,23 +156,24 @@ for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; wp.push([new THRE
 merged(wp, M.wood, wheel);
 [[-1.4, 0.2], [1.4, 0.2], [-1.4, 0.7], [1.4, 0.7]].forEach(([x, z]) => { const l = new THREE.Mesh(new THREE.BoxGeometry(0.18, 2.4, 0.18), M.wood); l.position.set(x * 0.8, 1.1, z); l.rotation.z = -x * 0.18; l.castShadow = !FLAT; hoist.add(l); });
 const jib = new THREE.Mesh(new THREE.BoxGeometry(0.2, 6.4, 0.2), M.wood); jib.position.set(-1.6, 4.6, 0.45); jib.rotation.z = 0.55; jib.castShadow = !FLAT; hoist.add(jib);
-const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1, 6), M.rope); hoist.add(rope);
+const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1, 6), M.rope); hoist.add(rope);
 const hook = new THREE.Group(); hoist.add(hook);
 const hookPlank = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.1, 2.8), M.wood); hookPlank.castShadow = !FLAT; hook.add(hookPlank);
 let hookY = 6.8; const JIB_X = -3.3;
 function placeHook(y) { hookY = y; hook.position.set(JIB_X, y, 0.45); const top = 7.4; rope.position.set(JIB_X, (top + y) / 2 + 0.05, 0.45); rope.scale.y = Math.max(0.01, top - y); }
 placeHook(6.8);
 /* a canvas awning over the dispatch table on the left, moving in the breeze */
-const awnGeo = new THREE.PlaneGeometry(4.2, 2.2, 16, 8), awn = mesh(awnGeo, M.cloth, -7.0, 3.1, -2.6); awn.rotation.x = -Math.PI / 2 + 0.28;
+const awnGeo = new THREE.PlaneGeometry(4.2, 2.2, 16, 8), awn = mesh(awnGeo, M.cloth, -7.6, 3.1, -4.4);
+/* the ledger, open on the table */ const ledger = box(0.7, 0.05, 0.5, M.cloth, -7.9, 0.95, -4.3); ledger.rotation.y = 0.2; awn.rotation.x = -Math.PI / 2 + 0.28;
 const awnBase = awnGeo.attributes.position.array.slice();
 /* drifting clouds */
 const clouds = []; const cTex = tex(cloudCanvas());
 for (let i = 0; i < 7; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: cTex, transparent: true, depthWrite: false, fog: false })); s.position.set(-160 + i * 55 + rnd() * 20, 60 + rnd() * 30, -260 - rnd() * 60); s.scale.set(70 + rnd() * 30, 32 + rnd() * 10, 1); scene.add(s); clouds.push(s); }
 
 /* the three stacks of the yard: slabs (hundreds) on the left, beams (tens) behind, blocks (ones) on the right */
-const STACK = { h: new THREE.Vector3(-3.6, 0, -4.6), t: new THREE.Vector3(0.6, 0, -5.0), o: new THREE.Vector3(4.2, 0, -0.6) };
+const STACK = { h: new THREE.Vector3(-2.2, 0, -5.2), t: new THREE.Vector3(2.4, 0, -7.0), o: new THREE.Vector3(5.8, 0, 0.4) };   /* clear of the wagon's road in, to the hoist and out */
 const L1 = [], L2 = [], L3 = [];
-for (let i = 0; i < 9; i++) L1.push([STACK.h.x, U / 2 + i * U, STACK.h.z, (rnd() - 0.5) * 0.06]);
+for (let i = 0; i < 9; i++) { const s = Math.floor(i / 3); L1.push([STACK.h.x + (s - 1) * (SLAB + 0.25), U / 2 + (i % 3) * U, STACK.h.z + (s === 1 ? -0.6 : 0), (rnd() - 0.5) * 0.08]); }
 for (let i = 0; i < 18; i++) L2.push([STACK.t.x, U / 2 + Math.floor(i / 6) * (U + 0.03), STACK.t.z + (i % 6) * (U + 0.09) - 0.8, (rnd() - 0.5) * 0.03]);
 for (let i = 0; i < 40; i++) L3.push([STACK.o.x + (i % 5) * (U + 0.05) - 0.5, U / 2 + Math.floor(i / 20) * (U + 0.01), STACK.o.z + (Math.floor(i / 5) % 4) * (U + 0.05) - 0.4, (rnd() - 0.5) * 0.3]);
 instanced(G.slab, M.slab, L1); instanced(G.beam, M.beam, L2); instanced(G.block, M.block, L3);
@@ -172,10 +192,11 @@ const wheels = [];
   w.traverse((m) => { if (m.isMesh) m.castShadow = !FLAT; }); wagon.add(w); wheels.push(w); });
 const shaft = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 2.2), M.wood); shaft.position.set(0, 0.8, BED_D / 2 + 1.0); shaft.rotation.x = 0.25; wagon.add(shaft);
 const load = new THREE.Group(); wagon.add(load);
+const FACE = Math.PI / 2;   /* the wagon's shaft points along +x, the way it rolls in; the wheels turn on their axles */
 /* where each piece sits on the bed: slabs stack at the back, beams lie across the front, blocks in a tray at the front right */
 function seat(kind, i) { const top = BED_Y + 0.08;
   if (kind === 'h') return new THREE.Vector3(-0.2, top + U / 2 + i * U, -0.35);
-  if (kind === 't') return new THREE.Vector3(-0.2, top + U / 2 + Math.floor(i / 4) * U, 1.05 + (i % 4) * (U + 0.01));
+  if (kind === 't') return new THREE.Vector3(-0.2, top + U / 2 + Math.floor(i / 3) * U, 1.0 + (i % 3) * (U + 0.01));
   return new THREE.Vector3(1.32 + (i % 2) * (U + 0.01) - 0.12, top + U / 2 + Math.floor(i / 6) * U, 0.95 + (Math.floor(i / 2) % 3) * (U + 0.01)); }
 const pieces = { h: [], t: [], o: [] };
 
@@ -189,79 +210,109 @@ function say(text) { log('say', { text }); try { if (!('speechSynthesis' in wind
 /* ---------------- the controls (button kit: window.TLK) ---------------- */
 const ui = document.getElementById('ui'), slip = document.getElementById('slip'), slipN = document.getElementById('slipn'), why = document.getElementById('why');
 const ROWS = [['h', 'Slabs', 'hundreds'], ['t', 'Beams', 'tens'], ['o', 'Blocks', 'ones']];
-function dots(k) { if (!k) return '<svg viewBox="0 0 40 40" width="26" height="26" aria-hidden="true"><circle cx="20" cy="20" r="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 4"/></svg>';
-  const P = [[20, 20], [11, 11], [29, 29], [29, 11], [11, 29], [11, 20], [29, 20], [20, 11], [20, 29]], use = [[0], [1, 2], [1, 0, 2], [1, 3, 4, 2], [1, 3, 0, 4, 2], [1, 3, 5, 6, 4, 2], [1, 3, 5, 0, 6, 4, 2], [1, 3, 5, 7, 8, 6, 4, 2], [1, 3, 5, 7, 0, 8, 6, 4, 2]][k - 1];
-  return '<svg viewBox="0 0 40 40" width="26" height="26" aria-hidden="true">' + use.map((i) => '<circle cx="' + P[i][0] + '" cy="' + P[i][1] + '" r="4" fill="currentColor"/>').join('') + '</svg>'; }
-function drawUI() {   /* one stepper per place: take one off, the pile of pips (no numerals), add one; Check at the end */
-  const K = window.TLK; let h = '';
-  ROWS.forEach(([k, name, place]) => { const one = name.toLowerCase().replace(/s$/, '');
-    h += '<div class="row" data-row="' + k + '"><span class="lab">' + name + '<small>' + place + '</small></span><div class="step">'
-      + K.tool('<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>', 'Take one ' + one + ' off', 'data-k="' + k + '" data-d="-1"')
-      + '<span class="pile" data-pile="' + k + '" aria-live="polite"></span>'
-      + K.tool('<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h14M12 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>', 'Add one ' + one, 'data-k="' + k + '" data-d="1"')
-      + '</div></div>'; });
-  h += '<div class="go">' + K.main('Check', 'data-check="1"') + '</div>';
+function tally(n) {   /* a count as tally marks (a 5 and then 4, like the design's pegs); 0 is an empty dashed ring; never a numeral */
+  const S = '<svg viewBox="0 0 44 40" width="40" height="36" aria-hidden="true">';
+  if (!n) return S + '<circle cx="22" cy="20" r="11" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 4"/></svg>';
+  const L = (x) => '<path d="M' + x + ' 9V31" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>'; let h = '';
+  if (n < 5) { for (let i = 0; i < n; i++) h += L(22 - (n - 1) * 2.75 + i * 5.5); return S + h + '</svg>'; }
+  for (let i = 0; i < 4; i++) h += L(4 + i * 5.5); h += '<path d="M1.5 27L23.5 13" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>';
+  for (let i = 0; i < n - 5; i++) h += L(29 + i * 4.5); return S + h + '</svg>'; }
+function drawUI() {   /* under each place, ten pegs 0-9 marked as tallies (no numerals): one tap sets that place; Check at the end */
+  const K = window.TLK; let h = '<div class="rows">';
+  ROWS.forEach(([k, name, place]) => { const one = name.toLowerCase();
+    h += '<div class="row" data-row="' + k + '"><span class="lab">' + name + '<small>' + place + '</small></span><div class="pegs">';
+    for (let i = 0; i <= 9; i++) h += K.tool(tally(i), i + ' ' + (i === 1 ? one.replace(/s$/, '') : one), 'data-k="' + k + '" data-n="' + i + '"');
+    h += '</div></div>'; });
+  h += '</div><div class="go">' + K.main('Check', 'data-check="1"') + '</div>';
   ui.innerHTML = h; }
 drawUI();
 function setOpen(on) { ui.classList.toggle('open', on); ui.querySelectorAll('button').forEach((b) => { b.disabled = !on; }); }
-function mark() { ui.querySelectorAll('[data-pile]').forEach((el) => { const n = cur ? cur.n[el.dataset.pile] : 0; el.innerHTML = dots(n); el.setAttribute('aria-label', n + ' ' + ROWS.find((r) => r[0] === el.dataset.pile)[1].toLowerCase()); }); }
+function mark() { ui.querySelectorAll('[data-k]').forEach((b) => b.setAttribute('aria-pressed', String(!!cur && Number(b.dataset.n) === cur.n[b.dataset.k]))); }
 
 /* ---------------- one load ---------------- */
 let cur = null, busy = false; const anims = [];
-function tween(ms, fn, done) { anims.push({ t0: performance.now(), ms: CALM ? Math.min(ms, 120) : ms, fn, done }); }
+function tween(ms, fn, done) { anims.push({ t0: performance.now(), ms: (CALM ? Math.min(ms, 120) : ms) * SLOW, fn, done }); }
 const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 function setCount(k, n) {
-  if (!cur || busy) return; const list = pieces[k];
-  while (list.length > n) { const m = list.pop(); const from = m.position.clone(); tween(220, (p) => { m.position.lerpVectors(from, new THREE.Vector3(from.x, from.y + 1.2, from.z), p); m.scale.setScalar(1 - p); }, () => load.remove(m)); }
+  if (!cur || busy) return; const list = pieces[k]; if (n === list.length) return;
+  while (list.length > n) { const m = list.pop(); const from = m.position.clone(); tween(220, (p) => { m.position.lerpVectors(from, new THREE.Vector3(from.x, from.y + 1.2, from.z), p); m.scale.setScalar(Math.max(0.001, 1 - p)); }, () => load.remove(m)); }
   while (list.length < n) { const i = list.length, m = new THREE.Mesh(G[k === 'h' ? 'slab' : k === 't' ? 'beam' : 'block'], k === 'h' ? M.slab : k === 't' ? M.beam : M.block);
-    m.castShadow = m.receiveShadow = !FLAT; const to = seat(k, i), from = STACK[k].clone().sub(wagon.position).add(new THREE.Vector3(0, 1.2, 0)); m.position.copy(from); load.add(m); list.push(m);
+    m.castShadow = m.receiveShadow = !FLAT; const to = seat(k, i); wagon.updateMatrixWorld(true); const from = load.worldToLocal(STACK[k].clone().add(new THREE.Vector3(0, 1.4, 0))); m.position.copy(from); load.add(m); list.push(m);
     tween(260 + i * 25, (p) => { const e = ease(p); m.position.lerpVectors(from, to, e); m.position.y += Math.sin(p * Math.PI) * 1.4; }, () => { m.position.copy(to); }); }
-  cur.n[k] = n; sfx('game-sfx-stone-' + (1 + (n % 3)), 0.55); mark(); log('peg', { k, n });
+  cur.n[k] = n; sfx('game-sfx-stone-' + (1 + (n % 3)), 0.55); mark(); log('peg', { place: k, n });
 }
 function built() { return cur.n.h * 100 + cur.n.t * 10 + cur.n.o; }
 function next() {
-  if (!ORDERS.length) { log('end'); slip.classList.remove('on'); return; }
+  if (!ORDERS.length) return finish();
   const n = ORDERS.shift(); cur = { n: { h: 0, t: 0, o: 0 }, want: n, tries: 0 }; why.classList.remove('on');
   ['h', 't', 'o'].forEach((k) => { pieces[k].forEach((m) => load.remove(m)); pieces[k] = []; }); mark(); setOpen(false);
-  const from = new THREE.Vector3(-16, 0, -0.4), to = new THREE.Vector3(0, 0, -0.4); wagon.position.copy(from); wagon.rotation.y = 0;
-  tween(900, (p) => { wagon.position.lerpVectors(from, to, ease(p)); wheels.forEach((w) => { w.rotation.x = -p * 9; }); });
+  const from = new THREE.Vector3(-16, 0, -0.4), to = new THREE.Vector3(0, 0, -0.4); wagon.position.copy(from); wagon.rotation.y = FACE;
+  tween(900, (p) => { wagon.position.lerpVectors(from, to, ease(p)); wheels.forEach((w) => { w.rotation.x = -ease(p) * 32; }); });
   slipN.textContent = String(n); slip.classList.add('on'); log('item', { n }); say('Load ' + words(n) + '.');
   cur.shown = performance.now(); setTimeout(() => { if (cur && cur.want === n) { setOpen(true); cur.open = performance.now(); log('open', { n }); if (AUTO) autoplay(); } }, LEAD_MS);
 }
+const PLACE = { h: ['hundred', 'hundreds'], t: ['ten', 'tens'], o: ['one', 'ones'] };
+const by = (k, n) => n + ' ' + PLACE[k][n === 1 ? 0 : 1];   /* "1 hundred", "0 tens", "7 ones" */
+function digits(n) { return { h: Math.floor(n / 100), t: Math.floor(n / 10) % 10, o: n % 10 }; }
+function glow(k, on) { pieces[k].forEach((m) => { if (on && !m.userData.base) { m.userData.base = m.material; m.material = m.material.clone(); m.material.emissive = new THREE.Color(0xffa23a); m.material.emissiveIntensity = 0.6; }
+  if (!on && m.userData.base) { m.material.dispose(); m.material = m.userData.base; m.userData.base = null; } }); }
 function check() {
-  if (!cur || busy) return; const g = built(), ok = g === cur.want, ms = Math.round(performance.now() - (cur.open || cur.shown)); log('answer', { n: cur.want, g, ok, ms }); busy = true; setOpen(false);
-  if (ok) { sfx('game-sfx-sparkle', 0.6); lift(() => { busy = false; next(); }); return; }
+  if (!cur || busy) return; const g = built(), ok = g === cur.want, ms = Math.round(performance.now() - (cur.open || cur.shown)); log('answer', { n: cur.want, g, ok, ms, retry: cur.tries > 0 }); busy = true; setOpen(false);
+  if (ok) { ['h', 't', 'o'].forEach((k) => glow(k, false)); why.classList.remove('on'); sfx('game-sfx-sparkle', 0.6); lift(cur.tries === 0, () => { busy = false; next(); }); return; }
   sfx('game-sfx-soft-miss', 0.6); cur.tries++;
-  /* WHY, in a picture: the places that are off glow, the slip shows both counts by place, then the right load is made in front of him */
-  const want = { h: Math.floor(cur.want / 100), t: Math.floor(cur.want / 10) % 10, o: cur.want % 10 }, off = ['h', 't', 'o'].filter((k) => want[k] !== cur.n[k]);
-  off.forEach((k) => pieces[k].forEach((m) => { m.material = (Array.isArray(m.material) ? m.material : [m.material]).map((x) => { const c = x.clone(); c.emissive = new THREE.Color(0xffb347); c.emissiveIntensity = 0.55; return c; }); }));
-  why.innerHTML = ROWS.map(([k, name, place]) => '<span class="' + (off.indexOf(k) >= 0 ? 'off' : '') + '">' + want[k] + ' ' + place + '</span>').join(' ');
-  why.classList.add('on'); say(words(cur.want) + ' is ' + want.h + ' hundreds, ' + want.t + ' tens and ' + want.o + ' ones.');
-  setTimeout(() => { busy = false; ['h', 't', 'o'].forEach((k) => setCount(k, want[k])); busy = true; setTimeout(() => { lift(() => { busy = false; next(); }); }, 700); }, 2000);
+  /* WHY, in a picture: the order and his load, place by place; the places that are off glow on the wagon; then he fixes it himself.
+     A miss never lays a gate stone, and the same order comes back three loads later (the design: 3 and 8 items later in a round). */
+  if (cur.tries === 1) ORDERS.splice(Math.min(3, ORDERS.length), 0, cur.want);
+  const want = digits(cur.want), off = ['h', 't', 'o'].filter((k) => want[k] !== cur.n[k]);
+  ['h', 't', 'o'].forEach((k) => glow(k, off.indexOf(k) >= 0));
+  why.innerHTML = '<div><b>Order</b>' + ['h', 't', 'o'].map((k) => '<span class="' + (off.indexOf(k) >= 0 ? 'off' : '') + '">' + by(k, want[k]) + '</span>').join('') + '</div>'
+    + '<div><b>Your load</b>' + ['h', 't', 'o'].map((k) => '<span class="' + (off.indexOf(k) >= 0 ? 'off' : '') + '">' + by(k, cur.n[k]) + '</span>').join('') + '</div>';
+  why.classList.add('on');
+  say('Your load is ' + words(g || 0) + '. ' + words(cur.want) + ' is ' + by('h', want.h) + ', ' + by('t', want.t) + ' and ' + by('o', want.o) + '.');
+  setTimeout(() => { busy = false; setOpen(true); log('open', { n: cur.want, retry: true }); if (AUTO) autoplay(); }, CALM ? 600 : 2600);
 }
-function lift(done) {   /* the wagon rolls under the hoist, the treadwheel turns, the load rises and a new course stone settles on the gate */
+function finish() {   /* the five orders are out: the gate course stands a little higher, the yard rests */
+  log('end'); slip.classList.remove('on'); setOpen(false); ui.style.display = 'none'; sfx('game-jingle-start', 0.5);
+  const end = document.getElementById('end'); if (end) { end.innerHTML = '<b>' + (course.length - 4) + ' courses laid on the gate</b>' + window.TLK.main('Load again', 'data-again="1"'); end.classList.add('on'); }
+  const p0 = camera.position.clone(); tween(2400, (p) => { camera.position.lerpVectors(p0, new THREE.Vector3(p0.x, p0.y + 1.2, p0.z - 3), ease(p)); camera.lookAt(0, 2.6, -9); });
+}
+document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-again]')) location.reload(); });
+function lift(lay, done) {   /* the wagon rolls under the hoist, the treadwheel turns, the load rises and swings over to the gate, where it settles as a new course */
   const a = wagon.position.clone(), b = new THREE.Vector3(5.8, 0, -6.6);
-  tween(800, (p) => { wagon.position.lerpVectors(a, b, ease(p)); wagon.rotation.y = -0.25 * Math.sin(p * Math.PI); wheels.forEach((w) => { w.rotation.x = -9 - p * 6; }); }, () => {
-    placeHook(BED_Y + 0.5); const pile = load; const y0 = pile.position.y;
-    sfx('game-sfx-rise', 0.5);
-    tween(1100, (p) => { const e = ease(p); pile.position.y = y0 + e * 5.2; wheel.rotation.z = -e * Math.PI * 1.5; placeHook(BED_Y + 0.5 + e * 5.2 - 0.2); }, () => {
-      pile.position.y = y0; ['h', 't', 'o'].forEach((k) => { pieces[k].forEach((m) => load.remove(m)); pieces[k] = []; }); placeHook(6.8);
-      if (course.length < COURSE_ROWS) { const row = laidRow(course.length); course.push(row); row.forEach((s, i) => { const y = s.position.y; s.position.y = y + 3; tween(420 + i * 40, (p) => { s.position.y = y + 3 * (1 - ease(p)); }, () => { if (i === 0) sfx('game-sfx-stone-3', 0.6); }); }); }
-      setTimeout(done, 500); }); });
+  let top = BED_Y; load.children.forEach((m) => { top = Math.max(top, m.position.y + U / 2); });
+  tween(800, (p) => { wagon.position.lerpVectors(a, b, ease(p)); wagon.rotation.y = FACE + 0.35 * ease(p); wheels.forEach((w) => { w.rotation.x = -32 - ease(p) * 10; }); }, () => {
+    const HS = hoist.scale.y, hy = (top + 0.12) / HS;   /* the hook in the hoist's own (scaled) units, resting on top of the load */
+    tween(350, (p) => placeHook(6.8 + (hy - 6.8) * ease(p)), () => {
+      sfx('game-sfx-rise', 0.5); const y0 = load.position.y;
+      tween(1100, (p) => { const e = ease(p); load.position.y = y0 + e * 3.4; wheel.rotation.z = -e * Math.PI * 1.5; placeHook(hy + e * 3.4 / HS); }, () => {
+        /* swing: the load (and the hook) travel over the gate course and come down onto it */
+        wagon.updateMatrixWorld(true); const w0 = new THREE.Vector3(); load.getWorldPosition(w0); scene.attach(load);
+        const row = lay && course.length < COURSE_ROWS ? course.length : -1, gy = row >= 0 ? 0.3 + row * 0.6 : 2.4, g1 = new THREE.Vector3(0, gy + 0.2, -9.5);
+        tween(900, (p) => { const e = ease(p); load.position.lerpVectors(w0, g1, e); load.position.y += Math.sin(p * Math.PI) * 1.2; load.scale.setScalar(1 - 0.85 * e); }, () => {
+          ['h', 't', 'o'].forEach((k) => { pieces[k].forEach((m) => load.remove(m)); pieces[k] = []; }); wagon.add(load); load.position.set(0, 0, 0); load.scale.setScalar(1); load.rotation.set(0, 0, 0);
+          if (row >= 0) { const r = laidRow(row); course.push(r); r.forEach((st) => { const y = st.position.y; st.position.y = y + 0.8; st.scale.set(1, 0.4, 1); tween(380, (p) => { st.position.y = y + 0.8 * (1 - ease(p)); st.scale.y = 0.4 + 0.6 * ease(p); }, () => sfx('game-sfx-stone-3', 0.6)); }); }
+          tween(500, (p) => placeHook(hy + 3.4 / HS + (6.8 - hy - 3.4 / HS) * p));
+          const c = wagon.position.clone(); tween(900, (p) => { wagon.position.lerpVectors(c, new THREE.Vector3(18, 0, -2), ease(p)); wagon.rotation.y = FACE + 0.35 - 0.35 * ease(p); wheels.forEach((w) => { w.rotation.x = -42 - ease(p) * 30; }); }, () => done());
+        }); }); }); });
 }
-ui.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || b.disabled) return; if (b.dataset.check) return check(); const k = b.dataset.k; setCount(k, Math.max(0, Math.min(9, cur.n[k] + Number(b.dataset.d)))); });
-addEventListener('keydown', (e) => { if (!cur || busy || !ui.classList.contains('open')) return; const k = { 1: 'h', 2: 't', 3: 'o' }[e.key]; if (k) setCount(k, e.shiftKey ? Math.max(0, cur.n[k] - 1) : Math.min(9, cur.n[k] + 1)); if (e.key === 'Backspace') { const last = ['o', 't', 'h'].find((q) => cur.n[q] > 0); if (last) setCount(last, cur.n[last] - 1); } if (e.key === 'Enter') check(); });
+ui.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || b.disabled) return; if (b.dataset.check) return check(); setCount(b.dataset.k, Number(b.dataset.n)); });
+/* a tap on a piece on the wagon takes that piece back */
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+renderer.domElement.addEventListener('pointerdown', (e) => { if (!cur || busy || !ui.classList.contains('open')) return; ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera);
+  const hit = ray.intersectObjects(load.children, false)[0]; if (!hit) return; const k = ['h', 't', 'o'].find((q) => pieces[q].indexOf(hit.object) >= 0); if (k) setCount(k, cur.n[k] - 1); });
+addEventListener('keydown', (e) => { if (!cur || busy || !ui.classList.contains('open')) return; const k = { Digit1: 'h', Digit2: 't', Digit3: 'o', Numpad1: 'h', Numpad2: 't', Numpad3: 'o' }[e.code] || { 1: 'h', 2: 't', 3: 'o' }[e.key];   /* e.code: Shift+1 is "!" in e.key */ if (k) setCount(k, e.shiftKey ? Math.max(0, cur.n[k] - 1) : Math.min(9, cur.n[k] + 1)); if (e.key === 'Backspace') { const last = ['o', 't', 'h'].find((q) => cur.n[q] > 0); if (last) setCount(last, cur.n[last] - 1); } if (e.key === 'Enter') check(); });
 
 /* a made-up boy for the look harness: reads the order and taps the pegs, with one miss on purpose (the second load) */
 let autoN = 0;
-function autoplay() { const n = cur.want, miss = autoN++ === 1, d = [Math.floor(n / 100), Math.floor(n / 10) % 10, n % 10]; if (miss) [d[1], d[2]] = [d[2], d[1]];
-  const taps = []; [['h', d[0]], ['t', d[1]], ['o', d[2]]].forEach(([k, v]) => { for (let i = 0; i < v; i++) taps.push(k); });
-  taps.forEach((k, i) => setTimeout(() => { const b = ui.querySelector('[data-k="' + k + '"][data-d="1"]'); if (b) b.click(); }, 500 + i * 230));
-  setTimeout(() => { const b = ui.querySelector('[data-check]'); if (b) b.click(); }, 500 + taps.length * 230 + 400); }
+function autoplay() { const n = cur.want, miss = cur.tries === 0 && autoN++ === 1, d = digits(n); if (miss) [d.t, d.o] = [d.o, d.t];
+  ['h', 't', 'o'].forEach((k, i) => setTimeout(() => { const b = ui.querySelector('[data-k="' + k + '"][data-n="' + d[k] + '"]'); if (b) b.click(); }, 600 + i * 600));
+  setTimeout(() => { const b = ui.querySelector('[data-check]'); if (b) b.click(); }, 600 + 3 * 600 + 300); }
 
 /* ---------------- frame ---------------- */
-function size() { const w = innerWidth, h = innerHeight, tall = h > w; renderer.setSize(w, h); camera.aspect = w / h; camera.fov = tall ? 58 : 40;
-  camera.position.set(0, tall ? 6.4 : 4.4, tall ? 21 : 15); camera.lookAt(0, tall ? 0.6 : 2.2, tall ? -6 : -7); camera.updateProjectionMatrix(); }
+function size() { const w = innerWidth, h = innerHeight, tall = h > w; renderer.setSize(w, h); camera.aspect = w / h; camera.fov = tall ? 52 : 40;
+  /* the controls sit at the bottom: the picture's centre is lifted into the free part of the screen (a view offset, not a tilt) */
+  camera.position.set(tall ? 1.4 : 0, tall ? 6.6 : 4.4, tall ? 21 : 15); camera.lookAt(tall ? 1.4 : 0, tall ? 2.0 : 2.2, tall ? -5 : -7);
+  camera.setViewOffset(w, h, 0, Math.round(h * (tall ? 0.12 : 0.05)), w, h); camera.updateProjectionMatrix(); }
 addEventListener('resize', size); size();
 const t0 = performance.now(); let frames = 0, fpsT = t0; const fps = [];
 function frame(now) {
@@ -272,5 +323,5 @@ function frame(now) {
   renderer.render(scene, camera); frames++; if (now - fpsT > 1000) { fps.push(Math.round(frames * 1000 / (now - fpsT))); frames = 0; fpsT = now; }
   requestAnimationFrame(frame); }
 requestAnimationFrame(frame);
-window.YARD = { log: LOG, state: () => ({ order: cur && cur.want, built: cur && built(), course: course.length, fps: fps.slice(), calls: renderer.info.render.calls, tris: renderer.info.render.triangles, open: ui.classList.contains('open') }) };
+window.YARD = { log: LOG, dbg: () => { const v = new THREE.Vector3(); load.getWorldPosition(v); return { load: v.toArray().map((x) => +x.toFixed(2)), kids: load.children.length, parent: load.parent === wagon ? 'wagon' : 'scene', wagon: wagon.position.toArray().map((x) => +x.toFixed(2)), hookY }; }, state: () => ({ order: cur && cur.want, built: cur && built(), course: course.length, fps: fps.slice(), calls: renderer.info.render.calls, tris: renderer.info.render.triangles, open: ui.classList.contains('open'), orders: ORDERS.slice() }) };
 setTimeout(() => { sfx('game-jingle-start', 0.5); next(); }, 600);

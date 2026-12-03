@@ -6,7 +6,7 @@
    Pictures go to <out dir> only (never into the project). Prints any page error. */
 'use strict';
 const path = require('path'), fs = require('fs');
-const [dir, outDir, sc, extra] = process.argv.slice(2); if (!dir || !outDir) { console.log('usage: node tools/screens/yard.js <sample dir> <out dir> [scale] [query]'); process.exit(1); }
+const [dir, outDir, sc, extra] = process.argv.slice(2), SLOW = 2;   /* the page runs every move twice as long (?slow=2) so a software GPU still catches each moment */ if (!dir || !outDir) { console.log('usage: node tools/screens/yard.js <sample dir> <out dir> [scale] [query]'); process.exit(1); }
 fs.mkdirSync(outDir, { recursive: true });
 const scale = Number(sc || 1), { chromium } = require('playwright');
 (async () => {
@@ -15,9 +15,21 @@ const scale = Number(sc || 1), { chromium } = require('playwright');
   for (const [name, [w, h]] of Object.entries(shots)) {
     const pg = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: scale }), errs = [];
     pg.on('pageerror', (e) => errs.push(String(e))); pg.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
-    await pg.goto('file://' + path.resolve(dir, 'index.html') + '?auto=1' + (extra ? '&' + extra : ''));
-    const at = [[1800, 'order'], [4600, 'open'], [6800, 'loaded'], [8600, 'lift'], [12500, 'miss-why'], [16500, 'fixed'], [23000, 'next'], [34000, 'course']];
-    let t = 0; for (const [ms, tag] of at) { await pg.waitForTimeout(ms - t); t = ms; await pg.screenshot({ path: path.join(outDir, name + '-' + tag + '.png') }); }
+    await pg.goto('file://' + path.resolve(dir, 'index.html') + '?auto=1&slow=' + SLOW + (extra ? '&' + extra : ''));
+    /* each picture is taken a set time after a moment in the game's log (the same moment at any speed) */
+    const L = () => pg.evaluate(() => (window.YARD ? window.YARD.log : []));
+    const when = async (fn, after, tag) => { const t0 = Date.now(); while (Date.now() - t0 < 90000) { const l = await L(); const hit = fn(l); if (hit) {
+        await pg.waitForFunction((at) => performance.now() >= at, hit.t + after * SLOW, { polling: 50, timeout: 60000 }).catch(() => {});   /* the page's own clock: after = ms after that moment */
+        return pg.screenshot({ path: path.join(outDir, name + '-' + tag + '.png') }); } await pg.waitForTimeout(150); } errs.push('no moment for ' + tag); };
+    const nth = (l, k, i, f) => l.filter((x) => x.k === k && (!f || f(x)))[i];
+    await when((l) => nth(l, 'item', 0), 1500, 'order');
+    await when((l) => nth(l, 'answer', 0), 100, 'loaded');
+    await when((l) => nth(l, 'answer', 0), 1800, 'lift');
+    await when((l) => nth(l, 'item', 1), 2200, 'next');
+    await when((l) => nth(l, 'answer', 0, (x) => !x.ok), 900, 'miss-why');
+    await when((l) => nth(l, 'answer', 0, (x) => x.retry), 200, 'fixed');
+    await when((l) => nth(l, 'item', 4), 1500, 'later');
+    await when((l) => nth(l, 'end', 0), 2800, 'end');
     report[name] = { errors: errs, state: await pg.evaluate(() => window.YARD && window.YARD.state()), log: await pg.evaluate(() => (window.YARD ? window.YARD.log : []).filter((l) => l.k !== 'peg')) };
     await pg.close();
   }

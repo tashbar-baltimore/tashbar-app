@@ -1,4 +1,4 @@
-ROW: G-E5 · WORK BRANCH: claude/work-game-G-E5-1 · GATE REACHED: 1 (design page passed gate 1 on fresh review 9, 2026-12-03). Gate 2 IN PROGRESS: the Quarry Wagons sample is built (tools/game-yard/sample), waiting on a fresh reviewer
+ROW: G-E5 · WORK BRANCH: claude/work-game-G-E5-1 · GATE REACHED: 1 (design page passed gate 1 on fresh review 9, 2026-12-03). Gate 2 IN PROGRESS: Quarry Wagons sample, review 1 FAILED (look 2), every point fixed; review 2 next
 
 DONE
 - Claimed G-E5 (lock claude/claim-game-G-E5, 2026-12-03 06:02 UTC).
@@ -23,7 +23,10 @@ DECIDED
 - target 9000 ms to Grade 3, 7000 after.
 - He WRITES the slip (free pad) in B2, E2, E3, J1-J3; then the load is built beside it as the proof. Build with counting pegs (3 taps a load). E1 = choose a part tag per hook.
 - Every level has 6+ places (design page section 4 table). 179 + 1 = 180 and every crossing by 1 are in J3 (review 5: the lesson's own check item).
-- Gate 2 sample built standalone before G-KIT lands (full speed rule): the look and the feel can be judged now; it moves onto the kit's director and world when the kit is on main. Controls are steppers (- pips +) not 0-9 peg rows: ten pegs a place covered the wagon at both sizes.
+- Gate 2 review 1 (fail) fixes: a miss never lays a gate stone (he sees Order vs Your load by place, the wrong places glow, he fixes it himself, the order comes back 3 loads later); pegs 0-9 per place marked as tallies (one tap a place, as the design says); the wagon faces the way it rolls and rolls off after the lift; the load swings onto the gate; the arch's wooden centering shows it is a gate; the old city is one wall with towers; a dispatch table under the awning; slabs in low stacks of 3 (never a cube that reads as a thousand); one material per piece; singular "1 hundred"; Shift by key code; an end card.
+- No people in the yard yet and the voice is the browser's: men at work and the recorded voice come from the kit's cast and voice (G-KIT), never home-made stand-ins.
+- Core inputs build and order: own pull request #1323 (on top of #1311).
+- Gate 2 sample built standalone before G-KIT lands (full speed rule): the look and the feel can be judged now; it moves onto the kit's director and world when the kit is on main. Controls: pegs 0-9 per place in a compact panel at the bottom; the picture's centre is lifted above it (camera view offset).
 - B4 one right load until a several-answer tile input exists; L03.01 mastered by C1-C2; chapter 8 GEO rungs evidence only.
 
 OPEN
