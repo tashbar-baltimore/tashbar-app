@@ -48,7 +48,7 @@ Rabbi Khaver records every Hebrew sound (our havara is Litvish; no computer voic
 No Divine Name (ה׳, אֱלֹקֵֽינוּ); no pasuk with it. The letters are never shot, smashed, stepped on or dropped: a gate he misses fades gently where it stands; the boy runs, the letters stay still on their stones. "REVIEW: Kodesh game (HoS)" with every word: `docs/games/midbar-dash-proof.md`.
 
 ## Decided
-- No second kriyah game: Midbar Dash is the kriyah game, finished and brought up to 2.0 (it covers 4 of 4 ladder levels' first three stretches already; starting over would waste days and the HoS's earlier feedback).
+- No second kriyah game: Midbar Dash is the kriyah game, finished and brought up to 2.0 (it already covers ladder levels 1 to 3; starting over would waste days of work and the HoS's earlier feedback).
 - Worlds 5 and 6 (no recordings needed) can reach boys first, once the HoS says yes.
 - The HoS's earlier Midbar Dash feedback (2026-11-30 and 2026-12-01: the challenge, the mission, not the same run twice, the honey, stakes) goes on the TASTE LIST, so every game gets it.
 
