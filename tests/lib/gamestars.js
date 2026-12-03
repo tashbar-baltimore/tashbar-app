@@ -91,6 +91,20 @@ function server() {
     });
   });
   if (bad.length) f(bad.slice(0, 8).join('; '));
+  /* Kodesh: a phrase (words with no dots between) comes word for word from a pasuk with no Name in it at all; anything else is a row of
+     single words (" · "), never in a pasuk's own order */
+  const PESUKIM = [
+    'ויהי ערב ויהי בקר יום שלישי', 'ויהי ערב ויהי בקר יום רביעי', 'ויהי ערב ויהי בקר יום חמישי',   /* Bereishis 1:13, 1:19, 1:23 */
+    'והיו למאורת ברקיע השמים להאיר על הארץ ויהי כן',   /* 1:15 */
+    'ולכל חית הארץ ולכל עוף השמים ולכל רומש על הארץ',   /* 1:30 (start) */
+    'ויכלו השמים והארץ וכל צבאם', 'ואד יעלה מן הארץ והשקה את כל פני האדמה'   /* 2:1, 2:6 */
+  ];
+  const plain = x => strip(x).replace(/ו/g, '');
+  L.forEach(l => l.items.forEach(d => {
+    const t = strip(d[1]);
+    if (/·/.test(t) || !/ /.test(t.trim())) return;
+    if (!PESUKIM.some(p => (' ' + plain(p) + ' ').indexOf(' ' + plain(t) + ' ') >= 0))   /* without ו, so full and short spellings both match */ fails.push('star chart (server): ' + l.id + ' ' + d[1] + ': a phrase must come from a listed pasuk with no Name (or be a row of single words)');
+  }));
   /* Kodesh: no Divine Name in any form, anywhere in the file */
   const src = strip(fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'GameStars.js'), 'utf8'));
   const hit = src.split(/\n/).map((s, i) => NAME.test(s) ? i + 1 : 0).filter(Boolean);

@@ -46,8 +46,8 @@ var GS_BANK = {
     ['front', 'וְאוֹר', 'and light', 'ו', 'light'], ['front', 'וְיוֹם', 'and day', 'ו', 'day'], ['front', 'וְלַיְלָה', 'and night', 'ו', 'night'],
     ['front', 'וְשָׁמַיִם', 'and sky', 'ו', 'sky'], ['front', 'וְאֶרֶץ', 'and land', 'ו', 'land'], ['front', 'וְעֵץ', 'and a tree', 'ו', 'a tree'],
     ['front', 'וּמַיִם', 'and water', 'ו', 'water'],
-    ['trace', 'יוֹם וְלַיְלָה', 'day|and|night', 'english'], ['trace', 'שָׁמַיִם וָאָרֶץ', 'sky|and|land', 'english'],
-    ['trace', 'עֵץ וּמַיִם', 'a tree|and|water', 'english'],
+    ['trace', 'יוֹם · וְלַיְלָה', 'day|and|night', 'english'], ['trace', 'שָׁמַיִם · וְאֶרֶץ', 'sky|and|land', 'english'],
+    ['trace', 'עֵץ · וּמַיִם', 'a tree|and|water', 'english'],
     ['trace', 'וְעֵץ', 'look at the first letter|find the hook|say and, then the word', 'steps'],
     ['find', 'וְעֵץ · אוֹר · וּמַיִם · יוֹם · וְלַיְלָה', '1,3,5', 'every word with the hook ו (and) in front'],
     ['find', 'עֵץ · וְאוֹר · שָׁמַיִם · וְאֶרֶץ', '2,4', 'every word with the hook ו (and) in front'],
@@ -84,12 +84,12 @@ var GS_BANK = {
     ['lit', 'וּלְכָל עוֹף הַשָּׁמַיִם', 'the sky', '3'],
     ['lit', 'וְאֵד יַעֲלֶה מִן הָאָרֶץ', 'the land', '4'],
     ['aim', 'יְהִי', 'let there be', 'said'], ['aim', 'וַיְהִי', 'and there was', 'happened'], ['aim', 'וַיֹּאמֶר', 'and said', 'talk'],
-    ['trace', 'וַיֹּאמֶר · יְהִי · אוֹר', 'and said|let there be|light', 'english'],
+    ['trace', 'וַיְהִי · מַיִם', 'and there was|water', 'english'],
     ['trace', 'וַיְהִי · לַיְלָה', 'and there was|night', 'english'],
     ['trace', 'וַיְהִי · יוֹם', 'and there was|day', 'english'],
     ['find', 'וַיְהִי עֶרֶב וַיְהִי בֹקֶר יוֹם שְׁלִישִׁי', '1,3', 'every word that means "and there was"'],
     ['find', 'יְהִי · וַיְהִי · וַיֹּאמֶר · וַיְהִי', '2,4', 'every word that means "and there was"'],
-    ['find', 'וַיְהִי · אוֹר · יְהִי · לַיְלָה', '3', 'the word that means "let there be"']
+    ['find', 'אוֹר · לַיְלָה · יְהִי · וַיְהִי', '3', 'the word that means "let there be"']
   ]
 };
 (function () {
