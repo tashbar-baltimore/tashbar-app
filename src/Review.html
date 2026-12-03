@@ -25,8 +25,9 @@ function nameOf(id){ try{ return (BANK_ALL[id]&&BANK_ALL[id].name)||(typeof skil
 const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function ensure(st){ if(!st) return {}; st.rv=st.rv||{}; const sk=st.skills||{};
  Object.keys(sk).forEach(id=>{ const s=sk[id]; if(s&&s.m&&st.rv[id]===undefined) st.rv[id]=[0,dayNo(s.at||Date.now())+GAP[0],0]; }); return st.rv; }
+const byGame=id=>{ try{ return !!(window.TLGAME&&TLGAME.practises&&TLGAME.practises(id)); }catch(e){ return false; } };   /* the game is the practice (master prompt 1.4): a skill a game keeps strong is not in the Daily Mix */
 function due(st){ const rv=ensure(st), d=dayNo(Date.now());
- return Object.keys(rv).filter(id=>Array.isArray(rv[id])&&rv[id][1]<=d&&st.skills[id]&&st.skills[id].m&&typeof CURR!=='undefined'&&CURR[subjOf(id)])
+ return Object.keys(rv).filter(id=>Array.isArray(rv[id])&&rv[id][1]<=d&&st.skills[id]&&st.skills[id].m&&typeof CURR!=='undefined'&&CURR[subjOf(id)]&&!byGame(id))
   .sort((a,b)=>(rv[b][2]-rv[a][2])||(rv[a][1]-rv[b][1])).slice(0,MAXSK); }
 const shuffle=a=>{ const b=a.slice(); for(let i=b.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]]; } return b; };
 const keyQ=it=>String(it&&it.q)+'|'+String(it&&it.pic||'');

@@ -326,7 +326,8 @@ function ycMasteredToday_(sid, day) {
 function ycReviewDue_(sid, date) {
   var st = {}; try { msStateRowOf_(sid).forEach(function (r) { if (String(r[0]) === sid) st = JSON.parse(r[1]) || {}; }); } catch (e) { return 0; }
   var M = st.mr || {}, p = String(date || '').split('-').map(Number), t = p.length === 3 ? Math.floor(Date.UTC(p[0], p[1] - 1, p[2]) / 864e5) : 0;
-  return Object.keys(M).filter(function (id) { return !/^(SIM|TCH)/.test(id) && Array.isArray(M[id]) && Number(M[id][1]) <= t; }).length;
+  var G = {}; try { Object.keys(GC_GAMES).forEach(function (k) { Object.keys(GC_GAMES[k].masters || {}).forEach(function (id) { G[id] = 1; }); }); } catch (e) {}   /* a skill a game keeps strong is reviewed in the game (master prompt 1.4) */
+  return Object.keys(M).filter(function (id) { return !/^(SIM|TCH)/.test(id) && !G[id] && Array.isArray(M[id]) && Number(M[id][1]) <= t; }).length;
 }
 function ycMasteredEver_(sid) { var st = {}; try { msStateRowOf_(sid).forEach(function (r) { if (String(r[0]) === sid) st = JSON.parse(r[1]) || {}; }); } catch (e) {} try { return sgMastered_(st) || {}; } catch (e) { return {}; } }
 /* his bucket today, resolved: which lesson each line opens, what is done; null = no bucket / nothing he can do */
