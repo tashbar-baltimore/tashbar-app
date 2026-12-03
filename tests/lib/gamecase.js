@@ -14,6 +14,8 @@ const R = require('path').join(__dirname, '..', '..', 'server') + '/';
 const { createRuntime } = require(R + 'runtime.js'), vm = require('vm'), fs = require('fs'), path = require('path');
 const NEAR_REAL = ['bred', 'cote', 'gait', 'gat', 'rode', 'kit', 'tale', 'sum', 'reed', 'hie', 'thro', 'nite', 'tin', 'bat', 'mat', 'tank', 'chop', 'cast', 'mane', 'plane', 'sheer', 'stair', 'rain', 'pain', 'ate', 'dor', 'laik'];
 
+const SUFFIX_REAL = ['stoping', 'planed', 'siting', 'hoped', 'taped', 'moped', 'griped', 'filed', 'pined', 'robed', 'scraped', 'diner', 'later', 'biter', 'hater', 'pinning', 'hopping', 'tapping', 'planning', 'dinning', 'scrapped', 'staring', 'starring', 'caned', 'canned', 'wining', 'winning', 'coper', 'cuter', 'rider', 'tiling', 'toping', 'lopping', 'loping'];
+
 function words() {
   const set = new Set(), dir = path.join(__dirname, '..', '..', 'src');
   fs.readdirSync(dir).filter(f => /^(CoreData|OneBiteData|U_)/.test(f)).forEach(f => {
@@ -64,6 +66,12 @@ function server() {
         if (!d[3] || wrong.indexOf(d[2]) >= 0) f(tag + ': the right tile must not also be a wrong tile');
         return;
       }
+      if (d[0] === 'multi') {
+        const a2 = d[1].split(' '), b2 = d[2].split(' ');
+        if (a2.length !== b2.length || a2.some((w, i) => w !== b2[i] && w.toLowerCase() !== b2[i].toLowerCase())) f(tag + ': a multi document only changes capitals');
+        if (String(right) !== a2.map((w, i) => w !== b2[i] ? i : -1).filter(i => i >= 0).join(',')) f(tag + ': wrong key ' + right);
+        return;
+      }
       const a = d[1].split(' '), b = d[2].split(' ');
       if (a.length !== b.length) { f(tag + ': shown and fixed must have the same words'); return; }
       const diff = a.map((w, i) => w === b[i] ? -1 : i).filter(i => i >= 0);
@@ -71,9 +79,11 @@ function server() {
       if (d[0] === 'spot') { spots++; if (!diff.length) clean++; if (String(right) !== (diff.length ? String(diff[0]) : 'ok')) f(tag + ': wrong key ' + right); }
       else if (!diff.length) f(tag + ': a ' + d[0] + ' document must have a mistake');
       if (d[0] === 'fix') { const wrong = String(d[3] || '').split('|'); if (!d[3] || wrong.indexOf(right) >= 0) f(tag + ': the right fix must not also be a wrong tile'); }
-      if (l.id === 'M3' && diff.length) {
+      if ((l.id === 'M3' || l.id === 'X1') && diff.length) {
         const bad = a[diff[0]].toLowerCase().replace(/[^a-z]/g, '');
-        if (real.has(bad)) f(tag + ': the misspelling "' + bad + '" is a real word');
+        /* M3: never a word found anywhere in the lessons. X1: the suffix lessons show these very misspellings as wrong examples, so X1 is
+           checked against the real words a suffix slip can make instead (stoping, planed, siting, ...) */
+        if (l.id === 'M3' ? real.has(bad) : SUFFIX_REAL.indexOf(bad) >= 0) f(tag + ': the misspelling "' + bad + '" is a real word');
       }
     });
     if (spots && (clean / spots < 0.2 || clean / spots > 0.5)) f(l.id + ': ' + clean + ' of ' + spots + ' spot documents are Clean (between 1 in 5 and 1 in 2)');

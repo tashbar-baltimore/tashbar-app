@@ -7,6 +7,8 @@
      type [shown, fixed, why]                the wrong word glows and he types it right: the answer is the fixed word without its outer marks
      fix  [shown, fixed, wrong|wrong, why]   the wrong word glows and he picks the fix: the answer is the fixed word, as it stands
      pick [shown, RIGHT, wrong|wrong, why]   he stamps or picks one (an end mark, a stamp): the answer is RIGHT
+     multi [shown, fixed, why]               he taps every word that needs a capital (the headline press): the answer is the index of every word
+                                             that differs, in order, joined by commas ("0,1,4")
    The key is never typed by hand for spot, type and fix: it is worked out from the shown and the fixed document, so it cannot drift.
    tests/lib/gamecase.js checks every item (one word differs, never a misspelling that is a real word, the level uses no later rung).
    Each level uses only its own rung and the rungs before it (B11): Chapter 1 has no commas, apostrophes or quotation marks at all.
@@ -308,7 +310,7 @@ var GCF_BANK = {
     ['fix', "Is that you're letter?", 'Is that your letter?', "yours|you'r", 'The letter belongs to you: your.'],
     ['type', 'Their coming at noon.', "They're coming at noon.", "They are coming: They're."],
     ['type', 'Your right about the box.', "You're right about the box.", "You are right: You're."],
-    ['type', "The baker's cart lost it's wheel.", "The baker's cart lost its wheel.", 'The wheel belongs to the cart: its. No apostrophe.']
+    ['type', "The old cart lost it's wheel.", 'The old cart lost its wheel.', 'The wheel belongs to the cart: its. No apostrophe.']
   ],
   /* K1 Comma Rules, opening words (LANG.MECH.L05.01): a comma after the opening words, before the main part. (Yes, no and names come later.) */
   K1: [
@@ -356,6 +358,87 @@ var GCF_BANK = {
     ['fix', 'The cart was gone but the tracks were there.', 'The cart was gone, but the tracks were there.', 'gone.|gone!', 'Two sentences joined with but. A comma goes before but.'],
     ['fix', 'The note was short so Eli read it fast.', 'The note was short, so Eli read it fast.', 'short.|short!', 'Two sentences joined with so. A comma goes before so.'],
     ['fix', 'Reb Tzvi waved and the clerk waved back.', 'Reb Tzvi waved, and the clerk waved back.', 'waved.|waved!', 'Two sentences joined with and. A comma goes before and.']
+  ],
+  /* T1 Title Style, titles (LANG.MECH.L06.01): in a title, the first and last words and every important word get a capital; the small words
+     a, an, the, and, of, in, on, to, for, at stay small unless they come first. multi = tap every word that needs a capital (the answer is
+     every word that differs, in order). Only titles whose small words are on that list, so there is one right answer. */
+  T1: [
+    ['multi', 'the boy and the river', 'The Boy and the River', 'First word, and the important words Boy and River. And, the stay small.'],
+    ['multi', 'a letter to my zeidy', 'A Letter to My Zeidy', 'First word, and the important words Letter, My and Zeidy. To stays small.'],
+    ['multi', 'the secret of the old bridge', 'The Secret of the Old Bridge', 'First word, and Secret, Old and Bridge. Of, the stay small.'],
+    ['multi', 'lost in the snow', 'Lost in the Snow', 'First word, and the last word Snow. In, the stay small.'],
+    ['multi', 'the story of a brave boy', 'The Story of a Brave Boy', 'First word, and Story, Brave and Boy. Of, a stay small.'],
+    ['multi', 'a day at the market', 'A Day at the Market', 'First word, and Day and Market. At, the stay small.'],
+    ['multi', 'the key in the cart', 'The Key in the Cart', 'First word, and Key and Cart. In, the stay small.'],
+    ['multi', 'night of the long walk', 'Night of the Long Walk', 'First word, and Long and Walk. Of, the stay small.'],
+    ['multi', 'how the river was saved', 'How the River Was Saved', 'First word, and River, Was and Saved (doing words are important). The stays small.'],
+    ['multi', 'a boat for the baker', 'A Boat for the Baker', 'First word, and Boat and Baker. For, the stay small.'],
+    ['multi', 'the mystery at lanternford', 'The Mystery at Lanternford', 'First word, and Mystery and Lanternford. At stays small.'],
+    ['spot', 'Eli read the book The Lost key.', 'Eli read the book The Lost Key.', 'Key is the last word of the title. It gets a capital.'],
+    ['spot', 'Avi read The Secret of the Garden.', 'Avi read The Secret of the Garden.', 'Capitals on the important words, of and the small. Clean!'],
+    ['spot', 'Dovid read The Boy In the Boat.', 'Dovid read The Boy in the Boat.', 'In is a small word inside the title. It stays small.'],
+    ['spot', 'Moshe wrote a story called The Long night.', 'Moshe wrote a story called The Long Night.', 'Night is the last word of the title. It gets a capital.'],
+    ['spot', 'We read The House on the Hill.', 'We read The House on the Hill.', 'Capitals on the important words, on and the small. Clean!'],
+    ['spot', 'Ari read A Walk To the River.', 'Ari read A Walk to the River.', 'To is a small word inside the title. It stays small.'],
+    ['spot', 'Shmuel likes the book the Brave Builder.', 'Shmuel likes the book The Brave Builder.', 'The is the first word of the title. The first word gets a capital.'],
+    ['spot', 'Our play was called The Gift of Bread.', 'Our play was called The Gift of Bread.', 'Capitals on the important words, of small. Clean!'],
+    ['spot', 'Yosef read Tales Of the Mountain.', 'Yosef read Tales of the Mountain.', 'Of is a small word inside the title. It stays small.'],
+    ['type', 'Eli read The Old mill.', 'Eli read The Old Mill.', 'Mill is the last word of the title. It gets a capital.'],
+    ['type', 'We read Boats of the north.', 'We read Boats of the North.', 'North is the last word of the title. It gets a capital.'],
+    ['type', 'Avi wrote The Day the bell Rang.', 'Avi wrote The Day the Bell Rang.', 'Bell is an important word. It gets a capital.']
+  ],
+  /* T2 Title Style, addresses and commas with yes, no and names (LANG.MECH.L06.01): a comma after yes or no at the start, a comma to set off
+     the name of the one we talk to, and a comma between the street and the town. */
+  T2: [
+    ['spot', 'Yes the clerk saw the cart.', 'Yes, the clerk saw the cart.', 'Yes starts the sentence. A comma goes after it.'],
+    ['spot', 'No, the box was not stolen.', 'No, the box was not stolen.', 'The comma is after No. Clean!'],
+    ['spot', 'Avi please bring the ink.', 'Avi, please bring the ink.', 'We talk to Avi. A comma sets his name off.'],
+    ['spot', 'Thank you, Reb Tzvi.', 'Thank you, Reb Tzvi.', 'The comma sets off the name of the one we talk to. Clean!'],
+    ['spot', 'Come here Eli.', 'Come here, Eli.', 'We talk to Eli. A comma goes before his name.'],
+    ['spot', 'No we did not find it.', 'No, we did not find it.', 'No starts the sentence. A comma goes after it.'],
+    ['spot', 'The Herald is at 12 Mill Road, Lanternford.', 'The Herald is at 12 Mill Road, Lanternford.', 'A comma between the street and the town. Clean!'],
+    ['spot', 'Send it to 4 River Street Lanternford.', 'Send it to 4 River Street, Lanternford.', 'A comma goes between the street and the town.'],
+    ['spot', 'Yes, Moshe, the press is ready.', 'Yes, Moshe, the press is ready.', 'A comma after Yes, and commas around the name. Clean!'],
+    ['spot', 'Mendel did you see the note?', 'Mendel, did you see the note?', 'We talk to Mendel. A comma sets his name off.'],
+    ['spot', 'The shul is at 9 Bridge Road, Lanternford.', 'The shul is at 9 Bridge Road, Lanternford.', 'A comma between the street and the town. Clean!'],
+    ['fix', 'Yes we will print it tonight.', 'Yes, we will print it tonight.', 'Yes.|Yes!', 'Yes starts the sentence. A comma goes after it.'],
+    ['fix', 'Dovid come see this.', 'Dovid, come see this.', 'Dovid.|Dovid?', 'We talk to Dovid. A comma sets his name off.'],
+    ['fix', 'We live at 7 Hill Road Lanternford.', 'We live at 7 Hill Road, Lanternford.', 'Road.|Road!', 'A comma goes between the street and the town.'],
+    ['fix', 'Thank you Shmuel.', 'Thank you, Shmuel.', 'you.|you!', 'We talk to Shmuel. A comma goes before his name.'],
+    ['fix', 'No the cart is not here.', 'No, the cart is not here.', 'No.|No!', 'No starts the sentence. A comma goes after it.'],
+    ['fix', 'Ari where is the key?', 'Ari, where is the key?', 'Ari.|Ari!', 'We talk to Ari. A comma sets his name off.'],
+    ['fix', 'Good morning Reb Ephraim.', 'Good morning, Reb Ephraim.', 'morning.|morning!', 'We talk to Reb Ephraim. A comma goes before his name.'],
+    ['fix', 'Mail it to 3 Lake Road Lanternford.', 'Mail it to 3 Lake Road, Lanternford.', 'Road.|Road!', 'A comma goes between the street and the town.'],
+    ['fix', 'Yes the gabbai has the key.', 'Yes, the gabbai has the key.', 'Yes.|Yes!', 'Yes starts the sentence. A comma goes after it.']
+  ],
+  /* X1 Suffix Spelling (LANG.MECH.L06.02): drop the silent e before -ing (hope, hoping); double the last letter after one short vowel (run,
+     running); change y to i before -ed, -er, -est (cry, cried). Every misspelling is checked not to be a real word. */
+  X1: [
+    ['type', 'We were hopeing for news.', 'We were hoping for news.', 'Hope ends in a silent e. Drop the e, then add -ing: hoping.'],
+    ['type', 'The boys were runing to the bridge.', 'The boys were running to the bridge.', 'Run has one short vowel and one last letter. Double the n: running.'],
+    ['type', 'Eli cryed when he fell.', 'Eli cried when he fell.', 'Cry ends in y. Change y to i, then add -ed: cried.'],
+    ['type', 'The clerk was makeing a list.', 'The clerk was making a list.', 'Make ends in a silent e. Drop the e: making.'],
+    ['type', 'We went shoping for Pesach.', 'We went shopping for Pesach.', 'Shop has one short vowel. Double the p: shopping.'],
+    ['type', 'It was the bigest box in the hall.', 'It was the biggest box in the hall.', 'Big has one short vowel. Double the g: biggest.'],
+    ['type', 'The families were happyer after Pesach.', 'The families were happier after Pesach.', 'Happy ends in y. Change y to i: happier.'],
+    ['type', 'He tryed to lift the box.', 'He tried to lift the box.', 'Try ends in y. Change y to i: tried.'],
+    ['type', 'We were writeing the story.', 'We were writing the story.', 'Write ends in a silent e. Drop the e: writing.'],
+    ['type', 'The cart was stoped by the gate.', 'The cart was stopped by the gate.', 'Stop has one short vowel. Double the p: stopped.'],
+    ['type', 'The town was busyer than ever.', 'The town was busier than ever.', 'Busy ends in y. Change y to i: busier.'],
+    ['type', 'Reb Tzvi was smileing.', 'Reb Tzvi was smiling.', 'Smile ends in a silent e. Drop the e: smiling.'],
+    ['spot', 'The boys were hopping over the puddles.', 'The boys were hopping over the puddles.', 'Hop doubles the p: hopping. Clean!'],
+    ['spot', 'Everyone was hopeing for good news.', 'Everyone was hoping for good news.', 'Hope drops its silent e: hoping.'],
+    ['spot', 'The clerk carried the box.', 'The clerk carried the box.', 'Carry changes y to i: carried. Clean!'],
+    ['spot', 'Eli was getting the ink.', 'Eli was getting the ink.', 'Get doubles the t: getting. Clean!'],
+    ['spot', 'The cart was the heavyest in town.', 'The cart was the heaviest in town.', 'Heavy changes y to i: heaviest.'],
+    ['spot', 'The baker was baking challah.', 'The baker was baking challah.', 'Bake drops its silent e: baking. Clean!'],
+    ['spot', 'The clerk sliped on the step.', 'The clerk slipped on the step.', 'Slip has one short vowel. Double the p: slipped.'],
+    ['spot', 'Avi was writting a note.', 'Avi was writing a note.', 'Write drops its silent e and does not double: writing.'],
+    ['spot', 'The families were happiest on Pesach.', 'The families were happiest on Pesach.', 'Happy changes y to i: happiest. Clean!'],
+    ['spot', 'The men studyed late at night.', 'The men studied late at night.', 'Study changes y to i: studied.'],
+    ['fix', 'The clerk was useing a pen.', 'The clerk was using a pen.', 'ussing|usinng', 'Use drops its silent e: using.'],
+    ['fix', 'He hurryed to the bridge.', 'He hurried to the bridge.', 'hurrid|hurryd', 'Hurry changes y to i: hurried.'],
+    ['fix', 'The boy was swiming in the lake.', 'The boy was swimming in the lake.', 'swimmming|swimeing', 'Swim has one short vowel. Double the m: swimming.']
   ]
 };
 function gcfWords_(s) { return String(s == null ? '' : s).split(' '); }
@@ -371,6 +454,12 @@ function gcfAnswer_(d) {
   if (!d || !d.length) return null;
   var k = d[0], at;
   if (k === 'pick') return d[1] == null ? null : String(d[2]);
+  if (k === 'multi') {
+    var x = gcfWords_(d[1]), y = gcfWords_(d[2]), at2 = [];
+    if (x.length !== y.length) return null;
+    for (var j = 0; j < x.length; j++) if (x[j] !== y[j]) at2.push(j);
+    return at2.length ? at2.join(',') : null;
+  }
   if (k === 'spot' || k === 'type' || k === 'fix') {
     at = gcfDiff_(d[1], d[2]);
     if (at == null) return null;
@@ -395,17 +484,20 @@ function gcfAnswer_(d) {
     { id: 'U1', ch: 'c4', op: 'case', skill: 'LANG.USE.L05.01', name: 'to, too, two' },
     { id: 'U2', ch: 'c4', op: 'case', skill: 'LANG.USE.L05.01', name: "their, there, they're; your, you're; its, it's" },
     { id: 'K1', ch: 'c4', op: 'case', skill: 'LANG.MECH.L05.01', name: 'Commas after opening words' },
-    { id: 'K2', ch: 'c4', op: 'case', skill: 'LANG.MECH.L05.01', name: 'Commas in joined sentences' }
+    { id: 'K2', ch: 'c4', op: 'case', skill: 'LANG.MECH.L05.01', name: 'Commas in joined sentences' },
+    { id: 'T1', ch: 'c5', op: 'case', skill: 'LANG.MECH.L06.01', name: 'Capitals in titles' },
+    { id: 'T2', ch: 'c5', op: 'case', skill: 'LANG.MECH.L06.01', name: 'Addresses; commas with yes, no and names' },
+    { id: 'X1', ch: 'c5', op: 'case', skill: 'LANG.MECH.L06.02', name: 'Suffix spelling: drop e, double it, y to i' }
   ];
   L.forEach(function (x) { x.items = bank(x.id); });
   GC_GAMES['case'] = {
     id: 'case',
     name: 'The Case Files',
     levels: L,
-    chapters: [{ id: 'c1', name: 'Market Street' }, { id: 'c2', name: 'The Post Office' }, { id: 'c3', name: 'The Herald' }, { id: 'c4', name: 'Town Hall' }],
+    chapters: [{ id: 'c1', name: 'Market Street' }, { id: 'c2', name: 'The Post Office' }, { id: 'c3', name: 'The Herald' }, { id: 'c4', name: 'Town Hall' }, { id: 'c5', name: 'The Print Shop' }],
     answer: function (lv, d) { return GCF_BANK[lv] ? gcfAnswer_(d) : null; },
     target: function () { return 5000; },   /* 5 s a document at every grade: 12 a minute (B1) */
     show: function (lv, d) { return d && d[1] != null ? String(d[1]) : ''; },
-    masters: { 'LANG.MECH.L02.01': ['M1'], 'LANG.MECH.L02.02': ['M2'], 'LANG.MECH.L02.03': ['M3'], 'LANG.MECH.L03.01': ['A1', 'A2'], 'LANG.MECH.L04.01': ['C1'], 'LANG.MECH.L04.02': ['Q1'], 'LANG.USE.L05.01': ['U1', 'U2'], 'LANG.MECH.L05.01': ['K1', 'K2'] }
+    masters: { 'LANG.MECH.L02.01': ['M1'], 'LANG.MECH.L02.02': ['M2'], 'LANG.MECH.L02.03': ['M3'], 'LANG.MECH.L03.01': ['A1', 'A2'], 'LANG.MECH.L04.01': ['C1'], 'LANG.MECH.L04.02': ['Q1'], 'LANG.USE.L05.01': ['U1', 'U2'], 'LANG.MECH.L05.01': ['K1', 'K2'], 'LANG.MECH.L06.01': ['T1', 'T2'], 'LANG.MECH.L06.02': ['X1'] }
   };
 })();
