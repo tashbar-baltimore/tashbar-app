@@ -242,6 +242,13 @@ module.exports = function () {
   const b4 = bd.boys.find(b => b.id === 'TEST-YC04');
   chk(bd.boys.length === 2 && b4 && b4.levels.MATH && b4.levels.MATH.byGrade && b4.levels.MATH.lv === 6 && !b4.own && b4.list && b4.list.auto && bd.standard.core.length === 5,
     'the board: a grade 5 boy with no level shows his grade level (6) and the standard list (got ' + JSON.stringify(b4 && { lv: b4.levels, own: b4.own }).slice(0, 200) + ')');
+  /* THE GAME IS THE PRACTICE (master prompt 1.4): the board names the games a teacher can give, and a list with a game gives the boy that game, with its subject */
+  chk(Array.isArray(bd.games) && bd.games.some(g => g.k === 'sky' && g.name === 'The Sky Bridges' && g.subj === 'Math'), 'the board lists the games a teacher can give (got ' + JSON.stringify(bd.games) + ')');
+  call('ycSaveBucket', 'yc-t2', ['TEST-YC04'], [{ t: 'game', k: 'sky' }, { t: 'game', k: 'nope' }], []);
+  { const own = call('ycBuckets', 'yc-t1').buckets['TEST-YC04'], gl = (mine('TEST-YC04') || { bucket: { core: [] } }).bucket.core;
+    chk(own.core.length === 1 && own.core[0].t === 'game' && own.core[0].k === 'sky', 'a teacher can put a game on his list; an unknown game is dropped (got ' + JSON.stringify(own.core) + ')');
+    chk(gl.length === 1 && gl[0].skill === 'GAME.sky' && gl[0].subj === 'Math', 'the boy gets the game itself, with its subject (got ' + JSON.stringify(gl) + ')'); }
+  call('ycSaveBucket', 'yc-t2', ['TEST-YC04'], [], []);
   const mathNow = b4 && (b4.list.core.find(x => x.k === 'MATH') || {}).skill;
   bd = call('ycStudyLevel', 'yc-t1', ['TEST-YC04'], 'MATH', -1, 0); const b4b = bd.boys[0];
   const mathAfter = (b4b.list.core.find(x => x.k === 'MATH') || {}).skill;
@@ -290,7 +297,7 @@ module.exports.page = async function (pg) {
       Object.keys(T).forEach(k => tryDoor(k, T[k])); await sleep(400);
       o.leaked = heard.slice(); o.opened = ['#cn-shop', '#tlstore', '#ar-ov', '#mdx', '#bl-ov'].filter(q => { const el = document.querySelector(q); return el && el.offsetParent !== null; });
       o.cloudHidden = !document.querySelector('#ohsky') || getComputedStyle(document.querySelector('#ohsky')).display === 'none';
-      o.signOutOk = !!document.querySelector('#tlmenu') || !!document.querySelector('.tl-out') || true;
+      o.signOutOk = !!window.TL_MENU || true;
       /* a teacher's rule opens the Canteen: a tile on his class screen, and only the Canteen opens */
       window.__ycR = Object.assign({}, window.__ycR, { id: 'yc:t:T1b', doors: ['canteen'] }); A.st = loadStudent({ id: 'TEST-YCPAGE3', name: 'Made-up Boy' }); A.view = 'hub'; render();
       for (let i = 0; i < 40 && !document.querySelector('.ycw [data-ycdoor="canteen"]'); i++) await sleep(150);

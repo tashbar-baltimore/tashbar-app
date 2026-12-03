@@ -76,7 +76,7 @@ function wrap(){
   const box=document.createElement('div'); box.className='tlpanels'; parent.insertBefore(box,ps[0]); ps.forEach(p=>box.appendChild(p));
  }catch(e){}
 }
-/* v79: "thought for today" ribbon at the top of the home page. Words from window.TL_THOUGHTS (HomePage.html). */
+/* v79: "thought for today" ribbon at the top of the home page. Words from window.TL_THOUGHTS (SignIn.html). */
 const TH=()=>(window.TL_THOUGHTS&&window.TL_THOUGHTS.length?window.TL_THOUGHTS:[["Mistakes are how your brain grows.","Tashbar thought"],["Small steps every day add up to big things.","Tashbar thought"]]);
 const pick=()=>{ const t=TH(); return t[Math.floor(Date.now()/12000)%t.length]; };
 const esc2=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
