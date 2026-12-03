@@ -48,6 +48,8 @@ Every skill id your game lists as a key of `masters` joins the boy's day by itse
 TLGAME.register({
   id: 'sky',
   name: 'The Sky Bridges',
+  subj: 'Math', icon: '🌉', blurb: 'Math facts: every right answer lays a stone on the bridge',   /* its Game Pavilion tile and its subject on a boy's list */
+  covers: /^MATH\.OPS\.L0[3-6]\./,   /* the lessons it practises (RegExp or list of ids): their Done screen offers "Practice game: <name>" (TLGAME.gameFor) */
   story: { lines: ['...'], say: '...' },        /* the opening, 10 seconds or less */
   answer: function (lv, d) { return 0; },        /* the right answer on the page (instant feedback); the server re-checks every one */
   /* input: the core draws a number pad today; 'choices' (2-4 big tiles) and 'custom' (your world takes the answer, e.g. a drag in 3D) are the next core pull request */

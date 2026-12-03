@@ -362,5 +362,25 @@
     close: function () { if (S) close(); },
     state: function () { return S; }
   };
+
+  /* THE DOOR AT THE END OF A LESSON, FOR EVERY GAME (master prompt 1.4: "a lesson teaches, a game practises"; docs/GAME-PLAN.md section 2):
+     on the Done screen of a lesson a game covers (its register({covers}) : a RegExp or a list of lesson ids), after a good outcome, one quiet
+     button "Practice game: <name>" next to the lesson's own gold button (one gold button per screen). Never for K-1, in a quiet or solemn
+     lesson, or while a game is open. Moved here from GameSkyUI.html so every game gets it. */
+  var OKS = { mastered: 1, replayok: 1, bosswin: 1 };
+  function covers(g, id) { var c = g && g.covers; if (!c) return false; if (c instanceof RegExp) return c.test(id); return Array.isArray(c) && c.indexOf(id) >= 0; }
+  function gameFor(id) { var k = Object.keys(GAMES).filter(function (k) { return covers(GAMES[k], id); })[0]; return k || ''; }
+  function lessonDoor() {
+    try {
+      if (typeof A === 'undefined' || !A || A.view !== 'result' || !A.res || !OKS[A.res.outcome] || document.getElementById('tlg')) return;
+      var id = String(A.res.id || (A.play && A.play.id) || ''), k = gameFor(id); if (!k) return;
+      var b = document.body.classList; if (b.contains('tl-quiet') || b.contains('tlk-dark') || young()) return;
+      var foot = document.querySelector('#app .ob-foot'); if (!foot || foot.querySelector('[data-tlgdoor]') || !W.TLK) return;
+      foot.insertAdjacentHTML('afterbegin', TLK.quiet('Practice game: ' + GAMES[k].name, 'data-tlgdoor="' + esc(k) + '"'));
+    } catch (e) {}
+  }
+  setInterval(lessonDoor, 700);
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-tlgdoor]'); if (!b) return; e.preventDefault(); W.TLGAME.open(b.getAttribute('data-tlgdoor'), { from: 'lesson' }); });
+  W.TLGAME.gameFor = gameFor;   /* which game practises this lesson ('' for none) */
 })();
 </script>
