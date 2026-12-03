@@ -69,6 +69,7 @@ TLGAME.register({
     roundEnd: function (sum) {},   /* sum: { right, of, stars, medianMs, best, newBest, cents, qualified, mastered } */
     destroy: function () {}
   },
+  reviewOk: function (cur, other) { return other.op === cur.op; },   /* optional (G-E3, 2026-12-03): which earlier levels (level objects) may mix into a round as review and as the easier items after two misses; default: all */
   /* optional hooks (G-E1G, 2026-12-02): a game that grows chapter by chapter shows its own progress, goals and story with them */
   mapTop: function (view) { return { html: '<svg>...</svg>', say: '...' }; },   /* a picture or story moment at the top of the map screen (html, or { html, say }) */
   hud: function (round) { return TLK.pill('now', 'Goal: ...'); },             /* button-kit pills on the play screen's top bar (redrawn every item) */
@@ -87,4 +88,5 @@ The map that ties every game together (`src/GameKingdom.js`, `src/GameKingdomUI.
 ## The teacher's gap map (row G-GAPMAP)
 Staff portal, Teachers › Track progress › Games gap map (`src/PortalGapMap.html`; design `docs/games/designs/G-GAPMAP.md`). Your game shows there by itself: it reads MS_Games and the evidence rows the core already writes.
 - `gcGapMap(token, classId)` (`src/GameGapMap.js`, staff only, read only, never money) -> `{ ok, classes:[{ id, name, staff, mine, boys }], cls:{ id, name, staff, mine }, week:7, rule:{ answers, days, within }, partial?, since?, cut?:{ shown, of }, boys:[{ id, name, answers, minutes, games:[{ game, name, cur, curName, chapter, mastered, placed, built, working, stuck:[{ lv, name, answers, days, pct, why }], answers, right, minutes, started }] }], missed:[{ game, gameName, lv, lvName, text, misses, tries, boys, who }] }`
+- **Optional `skillOf(levelId, item)`** on `GC_GAMES.<id>` (G-E3, 2026-12-03): the skill id this item's answer is evidence for, when one level practises several rungs (a sorting game: a noun car is evidence for the noun lesson). Return null or nothing to use the level's own `skill`. Only evidence changes; money and mastery stay per level.
 - **Optional `show(levelId, item)`** on `GC_GAMES.<id>`: the item in a teacher's plain words for the "Most missed this week" box (e.g. `'7 × 8'`). Without it the core writes `a op b` from the level's `op` (`+`, `-`, `×`, `÷`; `+?` = `a + ? = b`), else the item's numbers.
