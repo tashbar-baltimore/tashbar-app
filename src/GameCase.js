@@ -83,7 +83,7 @@ var GCF_BANK = {
   /* M3 Pattern Speller (LANG.MECH.L02.03): short vowels, ck, sh, ch, tch, silent e, vowel teams (ai, ay, ee, ea, oa, oo), igh, ar, or.
      Every misspelling here is NOT a real word (tests/lib/gamecase.js keeps a list of real words it must never be). */
   M3: [
-    ['spot', 'The baker sold a big cak.', 'The baker sold a big cake.', 'Cake has a silent e at the end: c-a-k-e.'],
+    ['spot', 'The baker sold a big caik.', 'The baker sold a big cake.', 'Cake has a silent e at the end: c-a-k-e.'],
     ['spot', 'A fich swam in the river.', 'A fish swam in the river.', 'Fish ends with sh: f-i-s-h.'],
     ['spot', 'We saw a green boat.', 'We saw a green boat.', 'Every word is spelled right. Clean!'],
     ['spot', 'The trane was late today.', 'The train was late today.', 'Train has ai in the middle: t-r-a-i-n.'],
@@ -92,16 +92,16 @@ var GCF_BANK = {
     ['spot', 'It began to rane.', 'It began to rain.', 'Rain has ai: r-a-i-n.'],
     ['spot', 'A duk sat by the pond.', 'A duck sat by the pond.', 'Duck ends with ck: d-u-c-k.'],
     ['spot', 'Moshe has a red kite.', 'Moshe has a red kite.', 'Every word is spelled right. Clean!'],
-    ['spot', 'We will plai ball.', 'We will play ball.', 'At the end of a word, the long a sound is ay: p-l-a-y.'],
+    ['spot', 'We will pley ball.', 'We will play ball.', 'At the end of a word, the long a sound is ay: p-l-a-y.'],
     ['spot', 'The streat was wet.', 'The street was wet.', 'Street has ee: s-t-r-e-e-t.'],
     ['spot', 'A frog sat on a log.', 'A frog sat on a log.', 'Every word is spelled right. Clean!'],
-    ['spot', 'The star was brite.', 'The star was bright.', 'Bright has igh: b-r-i-g-h-t.'],
+    ['spot', 'The star was bryte.', 'The star was bright.', 'Bright has igh: b-r-i-g-h-t.'],
     ['spot', 'Can you see the ship?', 'Can you see the ship?', 'Every word is spelled right. Clean!'],
     ['spot', 'Please shut the gayt.', 'Please shut the gate.', 'Gate has a silent e: g-a-t-e.'],
     ['spot', 'The chikken ate the corn.', 'The chicken ate the corn.', 'Chicken has ck: c-h-i-c-k-e-n.'],
     ['spot', 'Ari can spel his name.', 'Ari can spell his name.', 'Spell ends with ll: s-p-e-l-l.'],
     ['spot', 'The farm has a big barn.', 'The farm has a big barn.', 'Every word is spelled right. Clean!'],
-    ['type', 'I lik my new hat.', 'I like my new hat.', 'Like has a silent e: l-i-k-e.'],
+    ['type', 'I lyke my new hat.', 'I like my new hat.', 'Like has a silent e: l-i-k-e.'],
     ['type', 'Shut the dor.', 'Shut the door.', 'Door has oo: d-o-o-r.'],
     ['type', 'A big fishe swam by.', 'A big fish swam by.', 'Fish ends with sh. No e: f-i-s-h.'],
     ['type', 'We ride the trayn.', 'We ride the train.', 'In the middle of a word, the long a sound is ai: t-r-a-i-n.'],
@@ -110,7 +110,7 @@ var GCF_BANK = {
     ['type', 'Dovid has a new bik.', 'Dovid has a new bike.', 'Bike has a silent e: b-i-k-e.'],
     ['type', 'The boat is on the laik.', 'The boat is on the lake.', 'Lake has a silent e: l-a-k-e.'],
     ['type', 'Mendel ate a peech.', 'Mendel ate a peach.', 'Peach has ea: p-e-a-c-h.'],
-    ['type', 'Can you cach the ball?', 'Can you catch the ball?', 'Catch has tch: c-a-t-c-h.'],
+    ['type', 'Can you cacth the ball?', 'Can you catch the ball?', 'Catch has tch: c-a-t-c-h.'],
     ['type', 'We sat on the gras.', 'We sat on the grass.', 'Grass ends with ss: g-r-a-s-s.'],
     ['type', 'I like to sleap.', 'I like to sleep.', 'Sleep has ee: s-l-e-e-p.']
   ]
