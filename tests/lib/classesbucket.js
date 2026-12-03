@@ -158,13 +158,14 @@ module.exports = function () {
     const sv0 = call('ycSaveBucket', 'yc-t2', ['TEST-YC04'], [{ t: 'game', id: 'DASH' }], []).buckets['TEST-YC04'];
     chk(!sv0 || !(sv0.core || []).some(x => x.t === 'game'), 'Midbar Dash cannot go on a list before World 1\'s recordings are in (got ' + JSON.stringify(sv0 && sv0.core) + ')');
     vm.runInContext('MD_DAY_READY = true;', rt.ctx); }   /* from here: as if the recordings were in */
-  { const sv = call('ycSaveBucket', 'yc-t2', ['TEST-YC04'], [{ t: 'game', id: 'DASH' }, { t: 'game', id: 'NOPE' }, { t: 'lesson', id: L[0] }], []).buckets['TEST-YC04'];
-    chk(sv && sv.core.length === 2 && sv.core[0].t === 'game' && sv.core[0].id === 'DASH', 'Midbar Dash is kept on a bucket list, a made-up game dropped (got ' + JSON.stringify(sv && sv.core) + ')');
+  { const sv = call('ycSaveBucket', 'yc-t2', ['TEST-YC04'], [{ t: 'game', k: 'dash' }, { t: 'game', k: 'NOPE' }, { t: 'lesson', id: L[0] }], []).buckets['TEST-YC04'];
+    chk(sv && sv.core.length === 2 && sv.core[0].t === 'game' && sv.core[0].k === 'dash', 'Midbar Dash (given like every game, k:dash) is kept on a bucket list, a made-up game dropped (got ' + JSON.stringify(sv && sv.core) + ')');
     at(0, 14, 40); let d = mine('TEST-YC04'), g = d && d.bucket && d.bucket.core.find(x => x.skill === 'GAME.DASH');
     chk(g && !g.done && d.skills.indexOf('GAME.DASH') >= 0, 'Midbar Dash shows on his list as GAME.DASH, not done yet (got ' + JSON.stringify(d && d.bucket).slice(0, 200) + ')');
     const row = bk.tabs.MS_State.rows.find(x => x[0] === 'TEST-YC04'), st = JSON.parse(row[1]); st.dash = { v: 1, it: {}, lv: {}, ld: at(0, 14, 40) }; row[1] = JSON.stringify(st);
     d = mine('TEST-YC04'); g = d && d.bucket && d.bucket.core.find(x => x.skill === 'GAME.DASH'); chk(g && g.done && d.bucket.done === 1, 'a run he finished today ticks Midbar Dash off his list');
     chk(vm.runInContext("ycDashToday_('TEST-YC02', '2026-11-30')", rt.ctx) === null, 'Midbar Dash is left out of a K-1 boy\'s list (the game is grade 2 and up)');
+    chk(vm.runInContext("ycGamesFor_().some(function (g) { return g.k === 'dash'; })", rt.ctx), 'a teacher can give Midbar Dash from the same game list as every game (ycGamesFor_)');
     call('ycSaveBucket', 'yc-t2', ['TEST-YC04'], [], []); }
   /* ACTIVE SHEETS: files kept in memory here (Cloud Storage on the live server) */
   vm.runInContext("var YC_FILES={}; ycFilePut_=function(k,b,t){ YC_FILES[k]={b64:b,type:t}; return {ok:true}; }; ycFileGet_=function(k){ return YC_FILES[k]||null; };", rt.ctx);
