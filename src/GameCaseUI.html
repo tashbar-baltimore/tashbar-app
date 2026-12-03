@@ -40,7 +40,7 @@
   function show0(it) {
     var d = it.d, k = d[0], lv = it.lv;
     if (k === 'spot') return { text: d[1], tag: 'Tap the mistake, or Clean', say: d[1] + '. Tap the mistake. No mistake? Tap Clean.' };
-    if (k === 'multi') return { text: d[1], tag: 'Tap every word that needs a capital, then Done', say: d[1] + '. Tap every word that needs a capital.' };
+    if (k === 'multi') return { text: d[1], tag: 'Tap every word that needs a capital, then Check', say: d[1] + '. Tap every word that needs a capital.' };
     if (k === 'type' || k === 'fix') { var at = diffAt(d[1], d[2]); return { html: marked(d[1], at) + '<br>Fix it: {in}', long: true, tag: k === 'type' ? 'Build the right word' : 'Pick the right fix', say: d[1] + '. Fix the marked word.' }; }
     /* pick */
     if (d[1].indexOf('___') >= 0) { var p = d[1].split('___'); return { html: esc(p[0]) + '{in}' + esc(p[1]), long: true, tag: lv === 'P1' ? 'Dash or dots?' : 'Which word fits?', say: d[1].replace('___', 'blank') }; }
@@ -104,8 +104,9 @@
   function frame(ts) {
     if (!V || !X) return; V.t = ts / 1000; var w = V.w, h = V.h, pal = PLACE[V.ch] || PLACE.c1;
     var g = X.createLinearGradient(0, 0, 0, h); g.addColorStop(0, pal[0]); g.addColorStop(1, pal[1]); X.fillStyle = g; X.fillRect(0, 0, w, h);
-    /* the case board: a cork panel with a row of pins along the top */
-    var bw = Math.min(w * 0.9, 1100), bx = (w - bw) / 2, by = 12, bh = 46;
+    /* the case board: a cork panel with a row of pins along the bottom (the cards and keys stay clear of it) */
+    if (w < 900) { V.raf = requestAnimationFrame(frame); return; }   /* phones: the pill on the top bar counts the clues; the board needs room */
+    var bw = Math.min(w * 0.6, 760), bx = 24, bh = 46, by = h - bh - 24;
     X.fillStyle = 'rgba(120,80,40,0.35)'; X.fillRect(bx, by, bw, bh);
     var n = V.need || 20;
     for (var i = 0; i < n; i++) {
