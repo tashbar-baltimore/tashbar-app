@@ -174,7 +174,7 @@ async function page(pg) {
         if (!TLGAME.open('case', { from: 'test' })) bad('TLGAME.open must open The Case Files for a Grade 5 boy');
         if (!(await waitFor(() => Q('#tlg .tlg-panel h2') && /Case Files/.test(Q('#tlg .tlg-panel').innerText) && Q('#tlg [data-tlg="go"]')))) bad('the story opening did not show');
         else { if (!/Reb Tzvi/.test(Q('#tlg .tlg-panel').innerText)) bad('the opening tells Reb Tzvi\'s story'); if (golds() !== 1) bad('the opening has exactly one gold button (got ' + golds() + ')'); }
-        if (!Q('#tlg canvas')) bad('the world (a canvas) is missing');
+        if (!(await waitFor(() => Q('#tlg canvas')))) bad('the world (a canvas) is missing');   /* the kit adds it once three.js has loaded */
         TLGAME.close(); await sleep(100);
         /* 2. a round on Market Street: How to do it, one miss (the right answer, the fixed line and why), then 20 clues */
         V.placed = true; V.cur = 'M1';

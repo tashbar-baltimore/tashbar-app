@@ -104,7 +104,7 @@
      round's last clue lights the whole street. No people yet (Reb Tzvi's own picture is ordered), no words in the world. Without 3D (no
      WebGL, or the kit not loaded) the kit's flat stage paints the place and the lanterns; without the kit at all, a plain painted board. */
   var PLACE = {
-    c1: { mood: 'gold', ground: 'trail', road: 'stone', walls: ['brick', 'plaster', 'wood', 'plaster'] },   /* Market Street, morning */
+    c1: { mood: 'day', ground: 'trail', road: 'stone', walls: ['brick', 'plaster', 'wood', 'plaster'] },    /* Market Street, morning */
     c2: { mood: 'day', ground: 'trail', road: 'stone', walls: ['stone', 'plaster', 'stone', 'brick'] },     /* The Post Office */
     c3: { mood: 'day', ground: 'trail', road: 'brick', walls: ['plaster', 'wood', 'plaster', 'brick'] },    /* The Herald */
     c4: { mood: 'gold', ground: 'meadow', road: 'stone', walls: ['granite', 'stone', 'granite', 'plaster'] }, /* Town Hall */
@@ -119,52 +119,82 @@
   function build(S) {
     var T = S.THREE, pl = PLACE[V.ch] || PLACE.c1, sc = S.scene, i, len = Math.max(10, Math.ceil(V.need / 2)) * 4.5 + 30;
     S.ground(pl.ground, 400, pl.ground === 'water' ? 10 : 6);
-    var road = S.mesh(new T.PlaneGeometry(7, len + 20), pl.road, pl.bridge ? 2 : 5, (len + 20) / (pl.bridge ? 3.5 : 1.4), { noShadow: true }); road.rotation.x = -Math.PI / 2; road.position.set(0, pl.bridge ? 0.6 : 0.02, -len / 2 + 10); sc.add(road);
+    var road = S.mesh(new T.PlaneGeometry(7, len + 20), pl.road, pl.bridge ? 2 : 8, (len + 20) / (pl.bridge ? 3.5 : 0.9), { noShadow: true }); road.rotation.x = -Math.PI / 2; road.position.set(0, pl.bridge ? 0.6 : 0.02, -len / 2 + 10); sc.add(road);
     if (pl.bridge) {   /* the deck stands on stone piers over the river, with wooden rails */
       for (i = 0; i * 9 < len + 10; i++) { var pier = S.box(2, 3, 2, 'stone'); pier.position.set(0, -1.05, 8 - i * 9); sc.add(pier); }
       [-3.7, 3.7].forEach(function (x) { var rail = S.mesh(new T.BoxGeometry(0.25, 0.25, len + 20), 'wood', 1, (len + 20) / 2); rail.position.set(x, 1.6, -len / 2 + 10); sc.add(rail); });
-    } else {   /* two rows of shops, a door and an awning on each, roofs on top: one instanced mesh per part and texture (few draw calls, B7) */
-      var parts = {}, dummy = new T.Object3D();
-      function put(key, tex, rx, ry, x, y, z, sx, sy, sz, ry0, rz0) { (parts[key] = parts[key] || { tex: tex, rx: rx, ry: ry, list: [] }).list.push([x, y, z, sx, sy, sz, ry0 || 0, rz0 || 0]); }
-      for (i = 0; i * 7 < len; i++) [-1, 1].forEach(function (side, k) {
-        var h = 4 + ((i + k) % 3) * 1.3, wall = pl.walls[(i * 2 + k) % pl.walls.length], z = 6 - i * 7;
+    } else {   /* two rows of shops (door, windows with shutters, a cloth awning, a roof) with planted trees between them, and the hall that
+                  closes the street: one instanced mesh per part and texture (few draw calls, B7). The cloth, shutters and leaves are tinted
+                  (cool teal, sage, slate blue) so the warm walls and road are not one brown. */
+      var parts = {}, dummy = new T.Object3D(), CLOTH = ['#3f7f86', '#6f8f55', '#4d6890'];
+      function put(key, tex, rx, ry, x, y, z, sx, sy, sz, ry0, rz0, o) { (parts[key] = parts[key] || { tex: tex, rx: rx, ry: ry, o: o, list: [] }).list.push([x, y, z, sx, sy, sz, ry0 || 0, rz0 || 0]); }
+      var rows = Math.ceil(len / 7);
+      for (i = 0; i < rows; i++) [-1, 1].forEach(function (side, k) {
+        var h = 4 + ((i + k) % 3) * 1.3, wall = pl.walls[(i * 2 + k) % pl.walls.length], z = 6 - i * 7, c = (i + k * 2) % 3;
         put('w-' + wall, wall, 3, 2.6, side * 8.2, h / 2, z, 6, h, 6);
         put('roof', 'roof', 3, 1, side * 8.2, h + 0.25, z, 6.6, 0.5, 6.6);
         put('door', 'wood', 1, 1, side * 5.15, 1.2, z, 1.4, 2.4, 0.2, Math.PI / 2);
-        put('awn', 'wood', 2, 1, side * 4.6, 3.1, z, 3.4, 0.14, 1.5, Math.PI / 2, side * 0.22);
+        put('awn' + c, 'plaster', 2, 1, side * 4.6, 3.1, z, 3.4, 0.12, 1.5, Math.PI / 2, side * 0.22, { tint: CLOTH[c] });
+        [-1.6, 1.6].forEach(function (dz) {   /* an upstairs window with two shutters */
+          put('win', 'slate', 1, 1, side * 5.14, h - 1.35, z + dz, 0.9, 1.1, 0.12, Math.PI / 2, 0, { tint: '#8fa3b8', rough: 0.25 });
+          put('shut' + c, 'plaster', 1, 1, side * 5.12, h - 1.35, z + dz - 0.68, 0.42, 1.2, 0.08, Math.PI / 2, 0, { tint: CLOTH[c] });
+          put('shut' + c, 'plaster', 1, 1, side * 5.12, h - 1.35, z + dz + 0.68, 0.42, 1.2, 0.08, Math.PI / 2, 0, { tint: CLOTH[c] });
+        });
+        if ((i + k) % 2 === 0) {   /* a young tree in a stone planter in the gap between two shops */
+          put('pot', 'stone', 1, 1, side * 5.6, 0.3, z - 3.5, 0.8, 0.6, 0.8);
+          put('trunk', 'wood', 1, 2, side * 5.6, 1.3, z - 3.5, 0.16, 1.6, 0.16);
+          put('leaf', 'meadow', 2, 2, side * 5.6, 2.6, z - 3.5, 1.5, 1.7, 1.5, 0, 0, { tint: '#8fbf6a', geo: 'ball' });
+        }
       });
+      var endZ = 6 - rows * 7 - 2;   /* the hall at the end of the street: a closed view, never a hard edge into nothing */
+      put('w-hall', 'stone', 6, 3, 0, 4.5, endZ, 24, 9, 4);
+      put('roof', 'roof', 3, 1, 0, 9.25, endZ, 25, 0.5, 4.6);
+      put('door', 'wood', 1, 1, 0, 1.8, endZ + 2.05, 2.4, 3.6, 0.2);
+      [-6, -3, 3, 6].forEach(function (x) { put('win', 'slate', 1, 1, x, 5.2, endZ + 2.05, 1.2, 2, 0.12, 0, 0, { tint: '#8fa3b8', rough: 0.25 }); });
+      var GEO = { box: new T.BoxGeometry(1, 1, 1), ball: new T.IcosahedronGeometry(0.5, 1) };
       Object.keys(parts).forEach(function (key) {
-        var P = parts[key], im = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), S.mat(P.tex, P.rx, P.ry), P.list.length);
+        var P = parts[key], o = P.o || {}, im = new T.InstancedMesh(GEO[o.geo || 'box'], S.mat(P.tex, P.rx, P.ry, o.tint ? { tint: o.tint, rough: o.rough } : null), P.list.length);
         P.list.forEach(function (a, n) { dummy.position.set(a[0], a[1], a[2]); dummy.scale.set(a[3], a[4], a[5]); dummy.rotation.set(0, a[6], a[7]); dummy.updateMatrix(); im.setMatrixAt(n, dummy.matrix); });
         im.castShadow = true; im.receiveShadow = true; im.name = 'shops-' + key; sc.add(im);
       });
     }
-    /* the lanterns: a brass post and a lamp each; the glow is a soft painted halo that comes up when the clue is found */
+    /* the lanterns: a dark iron post, a brass base and cap, and a glass lamp that glows when its clue is found; a soft halo round the
+       glass and a pool of light on the road beneath it */
     var halo = document.createElement('canvas'); halo.width = halo.height = 64; var hx = halo.getContext('2d'), g = hx.createRadialGradient(32, 32, 0, 32, 32, 32), rgb = LIT[V.ch] || '255,206,120';
     g.addColorStop(0, 'rgba(' + rgb + ',1)'); g.addColorStop(0.4, 'rgba(' + rgb + ',.5)'); g.addColorStop(1, 'rgba(' + rgb + ',0)'); hx.fillStyle = g; hx.fillRect(0, 0, 64, 64);
     var ht = new T.CanvasTexture(halo); ht.colorSpace = T.SRGBColorSpace;
-    V.lamps = []; var posts = [];
+    V.lamps = []; var posts = [], glassG = new T.BoxGeometry(0.36, 0.5, 0.36), poolG = new T.PlaneGeometry(5, 5);
     for (i = 0; i < V.need; i++) {
       var at = lampAt(i), y0 = pl.bridge ? 0.6 : 0;
-      posts.push([at.x, y0 + 0.9, at.z]);
-      var lamp = S.box(0.5, 0.6, 0.5, 'brass'); lamp.position.set(at.x, y0 + 2.1, at.z); lamp.material.emissive = new T.Color('#ff9a1e'); lamp.material.emissiveIntensity = 0; sc.add(lamp);
-      var glowS = new T.Sprite(new T.SpriteMaterial({ map: ht, transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: 0 })); glowS.scale.set(3.6, 3.6, 1); glowS.position.set(at.x, y0 + 2.1, at.z); sc.add(glowS);
-      V.lamps.push({ lamp: lamp, glow: glowS, on: V.lit[i] != null });
+      posts.push([at.x, y0, at.z]);
+      var gm = S.mat('plaster', 1, 1, { rough: 0.3, tint: '#f3e2b8' }); gm.emissive = new T.Color('#ffae3d'); gm.emissiveIntensity = 0;
+      var lamp = new T.Mesh(glassG, gm); lamp.position.set(at.x, y0 + 2.55, at.z); sc.add(lamp);
+      var glowS = new T.Sprite(new T.SpriteMaterial({ map: ht, transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: 0, fog: false })); glowS.scale.set(2.6, 2.6, 1); glowS.position.set(at.x, y0 + 2.55, at.z); sc.add(glowS);
+      var pool = new T.Mesh(poolG, new T.MeshBasicMaterial({ map: ht, transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: 0 })); pool.rotation.x = -Math.PI / 2; pool.position.set(at.x * 0.8, y0 + 0.05, at.z); sc.add(pool);
+      V.lamps.push({ lamp: lamp, glow: glowS, pool: pool, on: V.lit[i] != null });
     }
-    var pim = new T.InstancedMesh(new T.BoxGeometry(0.16, 1.8, 0.16), S.mat('brass', 1, 4), posts.length), pd = new T.Object3D();
-    posts.forEach(function (a, n) { pd.position.set(a[0], a[1], a[2]); pd.updateMatrix(); pim.setMatrixAt(n, pd.matrix); }); pim.castShadow = true; pim.name = 'lantern-posts'; sc.add(pim);
+    var LP = [['slate', [0.11, 2.3, 0.11], 1.15, { tint: '#2c2c30', rough: 0.6 }], ['brass', [0.44, 0.07, 0.44], 2.27, { metal: 0.6, rough: 0.4 }], ['brass', [0.5, 0.06, 0.5], 2.83, { metal: 0.6, rough: 0.4 }],
+      ['slate', [0.3, 0.22, 0.3], 2.96, { tint: '#2c2c30', rough: 0.6, geo: 'cap' }]], pd = new T.Object3D(), capG = new T.ConeGeometry(0.36, 0.26, 4);
+    LP.forEach(function (p, j) {   /* post, base, rim, cap: one instanced mesh each */
+      var im = new T.InstancedMesh(p[3].geo ? capG : new T.BoxGeometry(p[1][0], p[1][1], p[1][2]), S.mat(p[0], 1, j ? 1 : 4, p[3]), posts.length);
+      posts.forEach(function (a, n) { pd.position.set(a[0], a[1] + p[2], a[2]); pd.rotation.set(0, p[3].geo ? Math.PI / 4 : 0, 0); pd.updateMatrix(); im.setMatrixAt(n, pd.matrix); });
+      im.castShadow = true; im.name = 'lantern-' + j; sc.add(im);
+    });
     S.camera.position.set(0, (pl.bridge ? 0.6 : 0) + 2.2, camZ()); V.camZ = camZ();
     S.onFrame(function (dt, t) {
       if (!V) return;
       var target = camZ(); V.camZ += V.reduce ? (target - V.camZ) : (target - V.camZ) * Math.min(1, dt * 2.2);
       var sway = V.miss && !V.reduce ? Math.sin((t - V.miss) * 18) * 0.12 * Math.max(0, 1 - (t - V.miss) / 0.6) : 0;
-      S.camera.position.set(sway, (pl.bridge ? 0.6 : 0) + 2.2, V.camZ); S.camera.lookAt(0, 1.7, V.camZ - 12);
+      S.camera.position.set(sway, (pl.bridge ? 0.6 : 0) + 2.2, V.camZ); S.camera.lookAt(0, S.camera.aspect < 1 ? 4.6 : 1.7, V.camZ - 12);   /* a phone held upright: look up the street, so the lanterns and shops show between the card and the keys */
       S.follow(S.camera.position);
       V.lamps.forEach(function (L, k) {
         var want = V.lit[k] != null ? 1 : 0, flick = V.flick === k && !V.reduce ? Math.max(0, 1 - (t - V.flickT) / 0.8) * (0.5 + 0.5 * Math.sin((t - V.flickT) * 40)) * 0.6 : 0;
         var bright = V.allT != null ? 1.3 : want;
         L.glow.material.opacity += ((bright ? 1 : flick) - L.glow.material.opacity) * Math.min(1, dt * 6 + (V.reduce ? 1 : 0));
-        L.lamp.material.emissiveIntensity = (bright ? 0.9 : flick * 1.2);
+        L.pool.material.opacity = L.glow.material.opacity * (V.allT != null ? 1 : 0.8);
+        var pulse = V.allT != null && !V.reduce ? 1 + 0.18 * Math.max(0, Math.sin((t - V.allT) * 3 - k * 0.35)) : 1;   /* a won round: a warm wave runs down the street */
+        L.glow.scale.set(2.6 * pulse, 2.6 * pulse, 1);
+        L.lamp.material.emissiveIntensity = (bright ? 1.6 : flick * 1.6);
       });
     });
   }
