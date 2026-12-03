@@ -137,8 +137,8 @@ async function page(pg) {
               if (Rr.choices) { let i = Rr.choices.indexOf(right); if (miss) i = Rr.choices.findIndex(c => String(c) !== right); const k = Q('#tlg [data-tlg="c"][data-c="' + i + '"]'); if (k) k.click(); }
               else { const ans = miss ? (isNaN(Number(right)) ? right + 'x' : String(Number(right) + 1)) : right; for (const ch of ans) { const k = Q('#tlg [data-tlg="k"][data-k="' + ch + '"]'); if (k) k.click(); } const okb = Q('#tlg [data-tlg="k"][data-k="ok"]'); if (okb) okb.click(); }
               await sleep(120); mo.disconnect(); m.fb = Math.max(m.fb, mut ? mut - ta : 999);
-              const prev = JSON.stringify([Rr.item.lv, Rr.item.d]);
-              const t1 = performance.now(); await waitFor(() => { const S2 = TLGAME.state(); return !S2 || !S2.round || (S2.screen === 'play' && !S2.round.lock && JSON.stringify([S2.round.item.lv, S2.round.item.d]) !== prev) || S2.screen !== 'play'; }, 8000);
+              const prevIt = Rr.item;   /* the same item can come back (a missed one does), so wait for a NEW item object, not a different one */
+              const t1 = performance.now(); await waitFor(() => { const S2 = TLGAME.state(); return !S2 || !S2.round || (S2.screen === 'play' && !S2.round.lock && S2.round.item !== prevIt) || S2.screen !== 'play'; }, 8000);
               const dt = (performance.now() - t1 + 120) / 1000; if (miss) { m.miss++; m.missHold = Math.min(m.missHold, dt); } else m.dead = Math.max(m.dead, dt);
               n++;
             }
@@ -161,9 +161,9 @@ async function page(pg) {
         return out;
       }, [g, V[g], vp.px, vp.width > 1000]);
       if (cdp) try { await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 }); } catch (e) {}
-      errs.forEach(e => r.bad.push('B6 page error: ' + e.replace(/\d+/g, '#')));
+      errs.forEach(e => r.bad.push('B6 page error: ' + e));
       const at = vp.width + 'px', known = (base[g] || {})[at] || [];
-      r.bad.forEach(b => { const key = b.replace(/[\d.]+/g, '#'); seen[g + at + key] = 1; if (known.indexOf(key) < 0) fails.push('game checks: ' + g + ' at ' + at + ': ' + b); });
+      r.bad.forEach(b => { const key = b.replace(/\b\d[\d.]*/g, '#'); seen[g + at + key] = 1; if (known.indexOf(key) < 0) fails.push('game checks: ' + g + ' at ' + at + ': ' + b); });
       known.forEach(k => { if (!seen[g + at + k]) fails.push('game checks: ' + g + ' at ' + at + ' no longer breaks "' + k + '": take it out of tests/gamecheck-baseline.json (page)'); });
       if (vp.width > 1000) fps[g] = r.m.fps;
       oks.push('game checks (page, ' + at + '): ' + g + ' ' + JSON.stringify(r.m));
