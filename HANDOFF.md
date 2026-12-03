@@ -1,0 +1,6 @@
+ROW: G-K3 (kriyah track) · WORK BRANCH: claude/work-game-G-K3-1 · GATE REACHED: 1 (design page written; fresh reviewer not yet run)
+DONE: lock claude/claim-game-G-K3; design and plan docs/games/designs/G-K3.md (this branch): the kriyah ladder rung by rung, what Midbar Dash (#925, #958) covers, the 2.0 work list, the recordings.
+NEXT: step 1 of the work list in the design page: take over Midbar Dash (its builder, session_01DTZeS8CQTL9KpELkZy5nCn, quiet since 2026-12-01 18:04): fetch --deepen=400 origin main claude/stoic-cerf-jtr3ys claude/exciting-mayer-4sdbgr; on claude/exciting-mayer-4sdbgr merge origin/main and resolve the 11 conflicts (keep main's side; re-attach the game to main's Game Pavilion door #1274, the teacher's game line #1280; no "opens when work is done"); run node tests/run.js parts for midbardash and classesbucket only (PART= ...); push; then merge #958's branch into #925's branch the same way. Keep `hold` on both.
+DECIDED: Midbar Dash IS the kriyah game (no second one); 2.0 alignment in the order of the design page's work list; Worlds 5-6 (no recordings) may go first after the HoS's yes.
+OPEN: HoS: recordings (who and when), the look, Torah reading (L04), World 6 vs G-K2 (design page, Open 1-4).
+RUN: node tools/screens/midbar-dash.js <out dir> --tour (on the Midbar Dash branch); tests/lib/midbardash.js.
