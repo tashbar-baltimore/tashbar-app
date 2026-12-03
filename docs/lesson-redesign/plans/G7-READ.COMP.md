@@ -7,7 +7,7 @@
 ## Batch 1
 | Lesson | SKILL (today) | BUILDS ON | READY WHEN (check questions) | Big moment |
 |---|---|---|---|---|
-| .10 Set his view apart | I can tell an author's view from the views he answers | READ.COMP.L07.04 (review: tap the claim) | "Critics say" = the other view; "Still, I think" = the turn; "Granted" = he respects the other view | edit: add the three signals to Yoni's pool piece |
+| .10 Set his view apart | I can tell the writer's own view from other views | READ.COMP.L07.04 (review: tap the claim) | "Critics say" = the other view; "Still, I think" = the turn; "Granted" = he respects the other view | edit: add the three signals to Yoni's pool piece |
 | .12 Map the argument | I can map an argument, including the other side | .10 (review: the turn word) | counterclaim; his reply; evidence for the reason | edit: fix three wrong labels on Eli's letter |
 | .13 Is it sound? | I can judge whether a reason is sound | .12 (review: tap the evidence) | too few examples; a false reason; attacking the person | edit: one word in each of Mordechai's three broken reasons |
 | .14 Enough evidence? | I can judge whether evidence is relevant and enough | .12 (review: a fact you can check is evidence) | not relevant; not enough; relevant and enough | edit: three wrong judgments of evidence |
