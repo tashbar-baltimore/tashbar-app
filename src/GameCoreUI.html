@@ -208,7 +208,7 @@
       spotQ = '<div class="tlg-spot" role="group" aria-label="Tap the mistake">' + spotQ + '</div>';
       pad = '<div class="tlg-pad tlg-keys tlg-long" role="group"><div class="tlg-c' + (fix ? (String(it.a) === 'ok' ? ' tlg-c-right' : ' tlg-c-off') : '') + '">' + k.quiet(w('clean') || 'Clean: no mistake', 'data-tlg="s" data-s="ok"') + '</div></div>';
     } else if (R.build) {   /* BUILD (G-E5): one row of pegs per place, 0-9 as tally marks (never a numeral, so it never shows the number he built); one tap sets that place; then Check */
-      R.build.forEach(function (p, i) { var pg = ''; for (var n = 0; n <= 9; n++) pg += k.tool(pips(n), n + ' ' + esc(p.name.toLowerCase()), 'data-tlg="bd" data-bd="' + i + '" data-bn="' + n + '" aria-pressed="' + (p.n === n) + '"');
+      R.build.forEach(function (p, i) { var pg = ''; for (var n = 0; n <= 9; n++) pg += k.quiet('', 'data-tlg="bd" data-bd="' + i + '" data-bn="' + n + '" aria-pressed="' + (p.n === n) + '" aria-label="' + n + ' ' + esc(p.name.toLowerCase()) + '"').replace('</button>', pips(n) + '</button>');   /* a quiet key with a tally picture: no title, so no numeral shows on hover */
         keys += '<div class="tlg-brow"><span class="tlg-blab">' + esc(p.name) + (p.place ? '<small>' + esc(p.place) + '</small>' : '') + '</span><div class="tlg-pegs">' + pg + '</div></div>'; });
       keys += '<div class="tlg-bgo">' + k.main(k.WORDS.check, 'data-tlg="bd" data-bd="ok"') + '</div>';
       pad = '<div class="tlg-pad tlg-build" role="group" aria-label="Build it">' + keys + '</div>';

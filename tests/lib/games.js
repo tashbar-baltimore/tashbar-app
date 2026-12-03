@@ -357,7 +357,7 @@ async function page(pg) {
               if (R5.build) {
                 bSeen = true; const a = Number(R5.item.a), t = Math.floor(a / 10), o = a % 10;
                 if (document.querySelectorAll('#tlg .tlg-build [data-tlg="bd"]').length !== 21) { bad('build: two rows of 10 pegs and one Check'); break; }
-                if (/\d/.test(Q('#tlg .tlg-pegs').textContent)) bad('build: the pegs show no numerals');
+                if (/\d/.test(Q('#tlg .tlg-pegs').textContent)) bad('build: the pegs show no numerals'); if (document.querySelector('#tlg .tlg-pegs [title]')) bad('build: no peg has a title (it would show a numeral on hover)'); if (!document.querySelector('#tlg .tlg-pegs .tlk-quiet svg')) bad('build: the pegs are quiet keys with a tally picture');
                 if (!bMiss) {
                   bMiss = true; tap('[data-bd="1"][data-bn="1"]'); key('1'); key('1'); key('1', true);
                   if ((Q('#tlg-in').textContent || '') !== '') bad('build: the number he built must never show while he builds');
