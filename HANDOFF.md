@@ -1,26 +1,18 @@
-# HANDOFF: G-E3 The Switch Yard, claimed 2026-12-03 03:55 UTC by https://claude.ai/code/session_01L63dibSnxZk2GaHkQW2cSE
+ROW: G-E3 The Switch Yard · WORK BRANCH: claude/work-game-G-E3-1 · GATE REACHED: 1 (design page), plus the server levels, answer keys and tests (master prompt 2.0 lets these go ahead of G-KIT); the 2D page is a pre-kit version
 
-Row (docs/games/BOARD.md): The Switch Yard: running a train yard; each word car is switched onto the right track (noun, verb,
-describing word; sentence parts; sound patterns), so sorting IS the move. A railway station in the Golden City; story: keep the
-timetable, the station grows. Skills: LANG.GRAM.*, READ.PHON.*, LK.HAL (brachos). Starter: docs/games/STATUS.md.
+DONE (latest commit 9ec3c1d99):
+- Master prompt 2.0: 18 levels = the LANG.GRAM rungs in ladder order (GRAM lane of src/SkillFlowData.js, L01.01 to L04.07), one rung per level (or two levels for one rung), each named for its rung; 535 cars; masters {} (BOTH); evidence = the level's rung; taught-only rungs L03.04, L03.06 (design page)
+- Review 1 fixes kept: plaid, iron, -ed rule, twin cars (core follow), review on the same tracks only (core reviewOk), levers never move, the car hops onto the train, background drawn once
+- Core hooks in PR #1300 (branch claude/work-game-core-skillof-1): this game uses reviewOk and follow; skillOf is no longer used by this game under 2.0
+- Checks pass: tests/lib/gameswitch.js server + page (1366, 390); games, gametower, kingdom, gapmap server; games and gametower page
+- Playtest (made-up boys, scratchpad pictures only): Gr3 14.7-15.3/min, Gr5 17.6, Gr7 26.2-26.9, all 60 fps; CPU x4 Gr5 18.5/min at 59.6 fps
 
-Where I am:
-- [x] Claimed (claude/claim-game-G-E3), work branch claude/work-game-G-E3-1 (origin/main merged in, never rebased)
-- [x] Design page docs/games/designs/G-E3.md
-- [x] Server src/GameSwitch.js (game id 'switch'): 8 lines on 4 platforms, 268 word cars, masters {} (LANG.GRAM is BOTH)
-- [x] Page src/GameSwitchUI.html (2D canvas yard, flat version), registered in Photos.js + Speed.js; My Kingdom region 'market' renamed The Switch Yard
-- [x] Tests tests/lib/gameswitch.js (server + page), registered in tests/run.js; docs/games/COVERAGE.md rows
-- [x] Playtest as 3 made-up boys at 1366x768 and 390 px, one run CPU x4 (pictures in the session scratchpad only): g3 12.3-13.2/min, g5 19.0 (18.6 at CPU x4, 43 fps), g7 28-30/min, 60 fps; fixes made (upright car words, lever size on phone, station labels, canopy, siding)
-- [x] Own checks pass: tests/lib/gameswitch.js server + page (both widths); word tower, kingdom, games, gap map server checks still pass
-- [x] Review 1 (coordinator's fresh reviewer): all 268 keys right; fixes done: evidence by the car's real rung (core skillOf), Clock Line reviews only time cars (core reviewOk), levers never move, Junction twin cars (core follow), the car hops onto the train, plaid and iron, -ed rule in the test, L02.03 out of covers, bigger train and platform, heavier lever, background drawn once (CPU x4: 59 fps)
-- [x] Core change in its own branch claude/work-game-core-skillof-1 (skillOf, reviewOk, follow; games.js tests) merged into this branch; its PR goes first
-- [ ] Coordinator: core PR, then this game's PR (delete this file in the last commit)
-- Notes for the coordinator: "Line opened!" twice on the end card is the core's text (head + built line); the reviewer's 62%-boy "Line opened! $3" came from my playtest mock (the real server builds only at 90%+ at speed); no new sounds (only TLK.sfx names exist, no whistle)
+NEXT: wait for G-KIT (the look, the director, gamecheck.js); then gate 2 (a 30-second finished sample scene in the kit's look). Before that, the content gaps on the design page: a fourth track (adverb) for L04.04, is/are for L03.03, choose the -ly form for L03.05.
 
-How to run this game's checks (no full kit):
-- server: NODE_PATH=$(npm root -g) node -e "const r=require('./tests/lib/gameswitch.js').server(); console.log(r)"
+DECIDED: train-yard sort (lever = the word's job); 5 platforms = 5 stretches of the ladder (Morning K-1, Market Gr1, Freight Gr2, Junction Gr3, Clock Gr3); own guide Reb Yona the stationmaster; brachos out (G-K1 on hold); masters empty (BOTH) until the HoS answers.
+
+OPEN: HOS QUESTION (BOTH skills on today's list); core: a level should open when the boy passed the rung's LESSON, and the Done-screen door should open the rung's level (2.0 Part 1 item 3) - kit/core work, not in this game; "Line opened!" said twice on the end card (core wording).
+
+RUN:
+- NODE_PATH=$(npm root -g) node -e "console.log(require('./tests/lib/gameswitch.js').server())"
 - page: boot the kid page as tests/run.js does (openPage + FAKE) and call require('./tests/lib/gameswitch.js').page(pg)
-
-Problems / notes:
-- Today's-list door needs a game skill in `masters`; LANG.GRAM is BOTH so it stays empty (HOS QUESTION in the design page).
-- Kodesh (brachos) is left out on purpose (G-K1 plans it; would need REVIEW: Kodesh game (HoS)).
