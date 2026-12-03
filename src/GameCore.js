@@ -16,7 +16,7 @@
        gap map.
    Calls (boys; staff may look): gcMine(token, sid, game), gcStart(token, sid, game) -> a single-use round id, gcSave(token, sid, game, round). Kindergarten and Grade 1 boys: { ok:false, why:'k1' }. */
 var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
-var GC = { TAB: 'MS_Games', H: ['sid', 'game', 'json', 'updated'], CAP_CENTS: 2500, FAST_MS: 400, MIN_Q: 12, ACC: 0.9, MAX_ANS: 40, KEEP_DAYS: 21, ROUND_ACC: 0.8, OPEN: 5, MISS: 8, MIN_GAP_MS: 650 };
+var GC = { TAB: 'MS_Games', H: ['sid', 'game', 'json', 'updated'], CAP_CENTS: 2500, FAST_MS: 400, MIN_Q: 12, ACC: 0.9, MAX_ANS: 40, KEEP_DAYS: 21, ROUND_ACC: 0.8, REVIEW_GAP: 7, OPEN: 5, MISS: 8, MIN_GAP_MS: 650 };
 
 function gcDay_() { return moneyDay_(); }   /* tests replace this with the day of their made-up clock */
 function gcNow_() { return Date.now(); }    /* and this with their made-up clock in ms */
@@ -255,7 +255,12 @@ function gcBucketLine_(sid, game, day) {
   if (gcYoung_(sid)) return null;
   var st = gcState_(sid, G.id), cur = gcCur_(G, st);
   if (!cur) G.levels.some(function (l) { var x = st.lv[l.id]; if (x && x.s === 'built') { cur = l.id; return true; } return false; });   /* every bridge built, one still waits for its second day */
-  if (!cur) return null;
-  var lv = G.levels[gcIdx_(G, cur)], d = st.days[day || gcDay_()] || {};
+  day = day || gcDay_(); var d = st.days[day] || {};
+  if (!cur) {   /* THE GAME IS THE REVIEW (master prompt 1.4): every level done, so he comes back for one round when he has played none in GC.REVIEW_GAP days */
+    var from = moneyShift_(day, -GC.REVIEW_GAP), recent = Object.keys(st.days).some(function (k) { var x = st.days[k] || {}; return k < day && k > from && (x.r || 0) >= 1; });
+    if (recent || !G.levels.length) return null;
+    return { t: 'game', k: 'GAME', name: G.name, subj: G.subj || '', skill: 'GAME.' + G.id, review: true, lesson: G.name + ': a short review round', done: (d.r || 0) >= 1 };
+  }
+  var lv = G.levels[gcIdx_(G, cur)];
   return { t: 'game', k: 'GAME', name: G.name, subj: G.subj || '', skill: 'GAME.' + G.id, lesson: G.name + ': ' + (st.placed ? lv.name : 'find your bridge'), done: (d.r || 0) >= 1 };
 }
