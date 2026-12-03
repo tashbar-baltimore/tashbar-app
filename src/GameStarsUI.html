@@ -308,14 +308,31 @@
     var F0 = fitAll(pts.map(function (q) { return [q.az, q.alt, 40, 40, 0]; }).concat(boxes)), k = F0.k, cz = F0.cz, ca = F0.ca, R = freeRect();
     var fov = Math.max(10, Math.min(110, 2 * Math.atan((innerHeight / 2) / (k * 180 / Math.PI)) * 180 / Math.PI));
     V.goal = { az: cz, alt: ca, fov: fov, cx: (R.x0 + R.x1) / 2, cy: (R.y0 + R.y1) / 2 };
+    if (V.S && !V.S.flat && V.S.camera && V.T) refine(pts.map(function (q) { return [q.az, q.alt, 40, 40, 0]; }).concat(boxes), R, k);
+  }
+  /* the 3D camera has perspective: check the fit with a copy of the real camera and correct the zoom and the middle (a few steps) */
+  function refine(list, R, k) {
+    var T = V.T, cam = V.S.camera.clone(), c = V.S.canvas, cw = c.clientWidth || innerWidth, ch = c.clientHeight || innerHeight, rc = c.getBoundingClientRect(), g = V.goal;
+    for (var n = 0; n < 6; n++) {
+      cam.fov = g.fov; cam.aspect = cw / ch; cam.setViewOffset(cw, ch, cw / 2 - g.cx, ch / 2 - g.cy, cw, ch); cam.rotation.order = 'YXZ'; cam.rotation.set(D2R(g.alt), -D2R(g.az), 0); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
+      var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, bad = false;
+      list.forEach(function (q) { var v = dir(q[0], q[1], T).multiplyScalar(RS).add(V.eye).project(cam); if (v.z > 1) { bad = true; return; } var X = (v.x + 1) / 2 * rc.width + rc.left, Y = (1 - v.y) / 2 * rc.height + rc.top + q[4];
+        x0 = Math.min(x0, X - q[2] / 2); x1 = Math.max(x1, X + q[2] / 2); y0 = Math.min(y0, Y - q[3] / 2); y1 = Math.max(y1, Y + q[3] / 2); });
+      if (bad) { g.fov = Math.min(75, g.fov * 1.15); continue; }
+      var sc = Math.max((x1 - x0) / (R.w - 16), (y1 - y0) / (R.h - 16)), ppd = (ch / 2) / Math.tan(D2R(g.fov / 2)) * Math.PI / 180;
+      g.az += ((x0 + x1) / 2 - g.cx) / ppd / Math.max(0.3, Math.cos(D2R(g.alt))); g.alt -= ((y0 + y1) / 2 - g.cy) / ppd;
+      if (sc > 1 || sc < 0.9) g.fov = Math.max(10, Math.min(75, 2 * Math.atan(Math.tan(D2R(g.fov / 2)) * sc) * 180 / Math.PI));
+      else if (Math.abs((x0 + x1) / 2 - g.cx) < 4 && Math.abs((y0 + y1) / 2 - g.cy) < 4) break;
+    }
   }
   /* the most zoom (pixels a degree) at which every place and name fits the free part of the screen, and the middle of them */
   function fitAll(list) {
     var R = freeRect(), base = list[0][0]; function un(az) { var d = az - base; while (d > 180) d -= 360; while (d < -180) d += 360; return base + d; }
     var all = list.map(function (b) { return [un(b[0]), b[1], b[2], b[3], b[4]]; }), ca0 = all.reduce(function (a, q) { return a + q[1]; }, 0) / all.length, cosA = Math.cos(D2R(ca0));
     function ext(k) { var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; all.forEach(function (q) { var X = q[0] * cosA * k, Y = -q[1] * k + q[4]; x0 = Math.min(x0, X - q[2] / 2); x1 = Math.max(x1, X + q[2] / 2); y0 = Math.min(y0, Y - q[3] / 2); y1 = Math.max(y1, Y + q[3] / 2); }); return [x0, x1, y0, y1]; }
-    var lo = 1, hi = small() ? 26 : 30, fit = false; for (var it = 0; it < 22; it++) { var mid = (lo + hi) / 2, e = ext(mid); if (e[1] - e[0] <= R.w - 16 && e[3] - e[2] <= R.h - 16) { lo = mid; fit = true; } else hi = mid; }
-    var e2 = ext(lo); return { k: lo, fit: fit && lo > 2, cz: (e2[0] + e2[1]) / 2 / (cosA * lo), ca: -(e2[2] + e2[3]) / 2 / lo, cosA: cosA, un: un };
+    var kmin = (innerHeight / 2) / Math.tan(D2R(35)) * Math.PI / 180, ok = function (k) { var e = ext(k); return e[1] - e[0] <= R.w - 16 && e[3] - e[2] <= R.h - 16; };   /* never wider than 70 degrees: wider, the sky stretches at the edges */
+    var lo = kmin, hi = Math.max(kmin, small() ? 26 : 30), fit = ok(kmin); if (fit) for (var it = 0; it < 22; it++) { var mid = (lo + hi) / 2; if (ok(mid)) lo = mid; else hi = mid; }
+    var e2 = ext(lo); return { k: lo, fit: fit, cz: (e2[0] + e2[1]) / 2 / (cosA * lo), ca: -(e2[2] + e2[3]) / 2 / lo, cosA: cosA, un: un };
   }
   /* can these families be offered together: they fit the screen and no two names touch (a name may sit above its stars instead of below) */
   function famsFit(list, lv) {
