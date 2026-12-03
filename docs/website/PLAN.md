@@ -23,6 +23,20 @@
 - **To close access:** set `ALEPH_OPEN = false` in `web/build.js` and publish; `web/deploy_add.py` removes `/explore/aleph/` from the site (`_drop.json`).
 - **Until the secret is saved:** nothing changes on the site; the Explorer's "Read the books" button stays hidden.
 
+## Library (HoS 2026-12-03)
+- **Asked for:** "all the things that were created that can have a dual usage and can be identified independently, like all the books and short stories that we are creating, can be put in a library by itself, and lessons and lesson plans and artwork and all that type of ideas ... available resources that can be gleaned from all the primary work."
+- **Where:** `/explore/library/` (page `web/site/library.html`), and a "Library" row of cards on the Explorer that opens it on one kind. Built at every publish by `tools/library.js` (called from `web/build.js` inside try/catch, so a failure never stops the publish).
+- **What is in it**, with search and filters (kind, subject, grade):
+  - **Books and stories:** every text in `texts/` (the chapter books shown as one book each, with all their chapters), each with a plain reading page made at publish (`read/<ID>.html`); the Code Aleph books when the reader is on the site (read from the checkout at publish, never stored here).
+  - **Lessons:** every built lesson from the Explorer's own `data.json`, with Preview (staff sign-in). No second copy of the ladder.
+  - **Lesson plans:** the unit plans (`docs/lesson-redesign/plans/`), the Visual Support Plans (`docs/visual-plans/`) and the chapter-book plans, linked on GitHub; each lesson's own plan (Teacher Time, questions, answers) stays in the staff portal and the page says where.
+  - **Pictures:** every picture row in `art/CATALOG.md`, lazy-loaded, 48 at a time, with where it is from and its licence. Pictures 1.0 already serves are linked at `/pics/`; the few it does not serve are copied into `/explore/library/pics/`. Keser Girls pictures (rows marked "Keser Girls only" and every `keser-` picture) are never copied to this site: they appear only under the "Keser Girls" filter, shown from the Keser Girls site when it serves them.
+  - **Sounds:** every sound row in the catalog, with a player (loads only when played).
+  - **Teacher guides:** the Code Aleph teacher guide, tests, word list and printable PDFs (from the reader).
+  - **Games:** the games from the games board, each linking to the Explorer's Games tab (`/explore/?tab=games#explore`).
+- **Speed:** `library.json` (about 150 KB) loads first; `pics.json` and `data.json` load only when needed; images are lazy.
+- **Not in it yet:** 3D models (no viewer on the page); worksheets (the only ones are teachers' own uploads, which are school records, not shared resources).
+
 ## Audit (HoS 2026-12-03: "more useful, more effective ... launchable ... don't boast ... so clear, so clean")
 Done in this pass: order for a stranger (what it is, programs, how it works, at his level, who it helps, then Look inside, then sign in); about half the words; no emoji; plain tab names without counts; no words about how it was made; the Keser Girls door in Sign in.
 Done in the second pass (2026-12-03):

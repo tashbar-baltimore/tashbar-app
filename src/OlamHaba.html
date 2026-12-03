@@ -35,7 +35,6 @@ function tier(){ const o=ohb(); const L=o?o.L:0; return L>=4000?5:L>=1500?4:L>=6
 function busy(){ const now=Date.now(); OH.hits=OH.hits.filter(t=>now-t<120000); return Math.min(1,OH.hits.length/12); }
 function css(){ if(document.getElementById('oh-css')) return; const s=document.createElement('style'); s.id='oh-css'; s.textContent=`
 body.oh-sky{padding-right:var(--skyw,96px)!important}
-body.oh-sky #tlclock{margin-right:var(--skyw,96px)!important}
 body.oh-sky #kkov,body.oh-sky #sci-ov,body.oh-sky #elec-ov{right:var(--skyw,96px)!important}
 #ohsky{position:fixed;top:0;right:0;bottom:0;width:96px;z-index:10000;pointer-events:none;overflow:hidden;--g:.2;--b:0;
  background:linear-gradient(180deg,rgba(255,250,228,.98) 0%,rgba(255,240,190,calc(.55 + .35*var(--g))) 22%,rgba(238,232,255,.55) 70%,rgba(224,231,255,.35) 100%);
