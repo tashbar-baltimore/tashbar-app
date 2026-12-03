@@ -304,7 +304,7 @@ function ycISHTML(){ const s=TMC.s, y=s.yc, B=s.bucket, K=window.TLK, pill=(k,t)
  const isDone=x=>x.done||(typeof mastered==='function'&&A.st&&x.skill&&mastered(A.st,x.skill));
  const done=B.core.filter(isDone).length, complete=done>=B.core.length&&B.complete;
  const title=x=>x.t==='review'?(x.lesson||x.name):x.t==='game'?(x.lesson||x.name):x.t==='sheet'?x.name:x.t==='subj'?(x.lesson||(x.skill&&nameOf(x.skill)!==x.skill?nameOf(x.skill):'')||'Your next '+x.name+' lesson'):nameOf(x.skill);
- const sub=x=>x.t==='review'?'Quick review':x.t==='game'?'Math facts game':x.t==='sheet'?'Worksheet':(SUBJ[subjOf(x.skill)]||['',''])[1]||x.name||'';
+ const sub=x=>x.t==='review'?'Quick review':x.t==='game'?(x.subj?x.subj+' game':'Practice game'):x.t==='sheet'?'Worksheet':(SUBJ[subjOf(x.skill)]||['',''])[1]||x.name||'';
  const todo=B.core.filter(x=>!isDone(x)), finished=B.core.filter(isDone);
  if(complete&&ycCelebrated!==s.id){ ycCelebrated=s.id; setTimeout(ycConfetti,500); setTimeout(()=>tmS('done'),500); }
  const bkId=String(s.id||'').replace(/:\d+c?$/,''); if(ycDoneSeen.id===bkId&&done>ycDoneSeen.n&&!complete){ try{ if(!tmS('star')) SND.chime&&SND.chime(); }catch(e){} } ycDoneSeen={id:bkId,n:done};   /* a warm chime when a crystal lights (docs/WORLD.md) */
