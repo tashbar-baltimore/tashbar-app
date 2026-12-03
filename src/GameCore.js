@@ -63,6 +63,9 @@ function gcSame_(g, right) { g = String(g == null ? '' : g).replace(/\u2212/g, '
 function gcDone_(s) { return s === 'mastered' || s === 'placed' || s === 'built'; }   /* built = one strong day: the next level opens; mastered needs a second day */
 function gcCur_(G, st) { for (var i = 0; i < G.levels.length; i++) { var x = st.lv[G.levels[i].id]; if (!x || !gcDone_(x.s)) return G.levels[i].id; } return ''; }
 function gcIdx_(G, id) { for (var i = 0; i < G.levels.length; i++) if (G.levels[i].id === id) return i; return -1; }
+/* the skill an answer is evidence for: the game's optional skillOf(levelId, item) (a level whose items practise several rungs, e.g. a
+   sorting game), else the level's own skill. A hook that throws or gives nothing falls back to the level's skill. */
+function gcSkillOf_(G, lv, d) { var s = null; if (typeof G.skillOf === 'function') { try { s = G.skillOf(lv.id, d); } catch (e) { s = null; } } return s ? String(s) : String(lv.skill || ''); }
 function gcMasteredSkills_(G, st) {
   var M = G.masters || {};
   return Object.keys(M).filter(function (sk) { return M[sk].length && M[sk].every(function (id) { var x = st.lv[id]; return x && x.s === 'mastered'; });   /* placed alone never masters a lesson */ });
@@ -173,7 +176,7 @@ function gcSave(token, sid, game, round) {
       var lv = G.levels[gcIdx_(G, lvId)], s = stats[lvId] = stats[lvId] || { n: 0, ok: 0, ms: [], allFast: true };
       var helped = !!a.h; s.n++; if (ok && !helped && ms >= GC.FAST_MS) s.ms.push(ms); if (ok && !helped) s.ok++;   /* after How to do it: practice, not proof (no pay, no strong-round count) */
       if (ok && ms <= target && ms >= GC.FAST_MS) s.good = (s.good || 0) + 1;   /* placement counts right answers at speed (not slower than the goal, not too fast to be real) */
-      ev.push([new Date(), sid, String(lv.skill || '').slice(0, 40), 'game', (G.id + ' ' + lvId + ' ' + JSON.stringify(a.d)).slice(0, 120), ok ? 1 : 0, a.h ? 0 : 1, 1, a.h ? 1 : 0, Math.round(ms / 1000)]);
+      ev.push([new Date(), sid, String(gcSkillOf_(G, lv, a.d) || '').slice(0, 40), 'game', (G.id + ' ' + lvId + ' ' + JSON.stringify(a.d)).slice(0, 120), ok ? 1 : 0, a.h ? 0 : 1, 1, a.h ? 1 : 0, Math.round(ms / 1000)]);
       /* the facts he missed come back in later rounds (kept per level, at most GC.MISS) until he gets them right */
       var xl = st.lv[lvId] = st.lv[lvId] || {}, key = JSON.stringify(a.d); xl.miss = (xl.miss || []).filter(function (m) { return JSON.stringify(m) !== key; });
       if (!ok) { xl.miss.push(a.d); if (xl.miss.length > GC.MISS) xl.miss.shift(); }

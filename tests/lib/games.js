@@ -61,6 +61,10 @@ function server() {
   if (JSON.stringify(rules) !== JSON.stringify([10, 100, 300, 2500, 400])) f('the game money must be 10c / $1 per 10 in a row / $3 best / $25 a day / 0.4 s (HoS 2026-12-02), got ' + JSON.stringify(rules));
 
   /* 1. every item has one right answer, and only items of a level are accepted */
+  /* the page's skills (GameSkyUI.html register({skills}), used to keep these skills out of plain review) are exactly the server's masters */
+  { const ui = require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'src', 'GameSkyUI.html'), 'utf8'), m = /skills: \[([^\]]*)\]/.exec(ui), page = m ? (m[1].match(/'[^']+'/g) || []).map(x => x.slice(1, -1)).sort() : [];
+    const srv = ev('Object.keys(GC_GAMES.sky.masters)').sort();
+    if (JSON.stringify(page) !== JSON.stringify(srv)) fails.push('games: The Sky Bridges page skills ' + JSON.stringify(page) + ' must be exactly its server masters ' + JSON.stringify(srv)); }
   const check = ev(`(function(){ var G = GC_GAMES.sky, bad = [], n = 0;
     G.levels.forEach(function (lv) { lv.items().forEach(function (d) { n++; var a = gcRight_(G, lv.id, d), op = lv.op, x = d[0], y = d[1];
       var want = op === '+' ? x + y : op === '+?' ? y - x : op === '-' ? x - y : op === '×' ? x * y : x / y;
@@ -178,6 +182,14 @@ function server() {
   const evRows = bk.tabs.MS_Evidence ? bk.tabs.MS_Evidence.rows.filter(r => r[1] === SID && r[3] === 'game') : [];
   if (evRows.length < 100 || !evRows.some(r => r[2] === 'MATH.OPS.L03.03')) f('every answer must be an evidence row under its skill, phase game (got ' + evRows.length + ')');
 
+  /* 9b. skillOf (G-E3): a game's skillOf(levelId, item) decides the evidence skill; without it (The Sky Bridges above) the level's skill */
+  vm.runInContext('GC_GAMES.sotest = { name: "SkillOf test", levels: [{ id: "Q1", ch: "c1", skill: "TEST.LEVEL.L01.01", items: function () { var o = []; for (var i = 1; i <= 20; i++) o.push([i, i % 2]); return o; } }], chapters: [{ id: "c1", name: "C" }], answer: function (lv, d) { return d[1]; }, target: function () { return 3000; }, masters: {}, skillOf: function (lv, d) { return d[1] ? "TEST.ODD.L01.01" : null; } };', rt.ctx);
+  { const so = []; for (let i = 1; i <= 12; i++) so.push({ lv: 'Q1', d: [i, i % 2], g: String(i % 2), ms: 1500 });
+    const sid0 = res('gcStart', A.token, SID, 'sotest'); tick(600000); res('gcSave', A.token, SID, 'sotest', { id: sid0 && sid0.id, mode: 'play', lv: 'Q1', answers: so });
+    const sr = (bk.tabs.MS_Evidence ? bk.tabs.MS_Evidence.rows : []).filter(r => r[1] === SID && r[3] === 'game' && /^sotest /.test(r[4]));
+    if (sr.length !== 12 || sr.filter(r => r[2] === 'TEST.ODD.L01.01').length !== 6 || sr.filter(r => r[2] === 'TEST.LEVEL.L01.01').length !== 6) f('skillOf decides the evidence skill, and nothing from it falls back to the level\'s skill (got ' + JSON.stringify(sr.map(r => r[2])) + ')'); }
+  vm.runInContext('delete GC_GAMES.sotest;', rt.ctx);
+
   /* 10. every How to do it box and every picture of why says only true things, and the steps end on the answer */
   tipsTrue().forEach(f);
 
@@ -268,6 +280,17 @@ async function page(pg) {
             if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000)) || !/Hook line 20 of 20/.test((Q('#tlg .tlg-panel') || {}).innerText || '')) bad('hooks: endLines must add its lines to the end card');
           }
           TLGAME.close(); await sleep(100);
+          /* 3b1. reviewOk (G-E3): a game decides which earlier levels mix in as review and as the easier items after two misses */
+          { const keep = JSON.stringify({ lv: V.levels, cur: V.cur, placed: V.placed });
+            V.levels.forEach((l, i) => { l.state = i < 5 ? 'mastered' : 'new'; }); V.cur = 'A6'; V.placed = true;
+            TLGAME.register({ id: 'reviewtest', name: 'Review test', answer: (lv, d) => d[0] + d[1], reviewOk: (cur, o) => cur.id === 'A6' && o.id === 'A4', show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+            TLGAME.open('reviewtest', { from: 'test' }); const lvs = [];
+            if (!(await waitFor(() => Q('#tlg [data-tlg="play"]')))) bad('reviewOk: the map did not open');
+            else { tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+              let g4 = 0; while (TLGAME.state() && TLGAME.state().round && g4++ < 60) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R4 = TLGAME.state().round; if (!R4) break;
+                lvs.push(R4.item.lv); typeAns(g4 <= 2 ? '99' : R4.item.a); await sleep(g4 <= 2 ? 2300 : 300); } }
+            if (lvs.some(x => x !== 'A6' && x !== 'A4') || lvs.indexOf('A4') < 0) bad('reviewOk: only the levels it allows mix in, and the easy items after two misses come from them (got ' + lvs.join(',') + ')');
+            TLGAME.close(); await sleep(100); const k0 = JSON.parse(keep); V.levels = k0.lv; V.cur = k0.cur; V.placed = k0.placed; }
           /* 3b2. CHOICES and a game's own words (G-E1W, docs/games/CORE-API.md): big key tiles instead of the pad, a tap (or the key 1-4) is the
              answer, a miss names his pick and marks the right tile; the core's screens use the game's words (door, lock), never "bridge" */
           TLGAME.register({ id: 'choicetest', name: 'Choice test', input: 'choices', answer: (lv, d) => d[0] + d[1], choices: it => [String(it.a), String(Number(it.a) + 1), String(Number(it.a) + 2)],
@@ -372,6 +395,9 @@ async function page(pg) {
         foot.innerHTML = ''; A.res = { id: 'READ.FLU.L05.03', outcome: 'mastered' }; await sleep(900);
         if (foot.querySelector('[data-tlgdoor]')) bad('a lesson no game covers must not offer a practice game');
         if (TLGAME.gameFor('MATH.OPS.L04.04') !== 'sky' || TLGAME.gameFor('READ.FLU.L05.03') !== '') bad('the core names the game that practises a lesson (TLGAME.gameFor; master prompt 1.4)');
+        if (!TLGAME.practises('MATH.OPS.L04.04') || TLGAME.practises('MATH.OPS.L04.02') || TLGAME.practises('READ.FLU.L05.03')) bad('TLGAME.practises names exactly the skills a game masters');
+        if (window.TLREVIEW) { const d0 = Math.floor(Date.now() / 864e5) - 1, fake = { skills: { 'MATH.OPS.L04.04': { m: 1 }, 'MATH.OPS.L03.01': { m: 1 } }, rv: { 'MATH.OPS.L04.04': [1, d0, 1], 'MATH.OPS.L03.01': [1, d0, 1] } };
+          const dd = TLREVIEW.due(fake); if (dd.indexOf('MATH.OPS.L04.04') >= 0 || dd.indexOf('MATH.OPS.L03.01') < 0) bad('the Daily Mix leaves out a skill a game keeps strong and keeps the others (got ' + JSON.stringify(dd) + ')'); }
         foot.remove(); A.view = 'hub'; A.res = null;
         A.st.grade = 1; if (TLGAME.open('sky')) { bad('a Grade 1 boy must not get The Sky Bridges'); TLGAME.close(); }
       } catch (e) { bad('crashed: ' + String(e && e.stack || e).slice(0, 300)); }

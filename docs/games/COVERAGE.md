@@ -33,7 +33,7 @@ The Word Tower (G-E1W) is live too; no other game is registered in `GC_GAMES` ye
 | Lesson Done screen | LIVE for MATH.OPS L03-L06, grade 2+ | automatic | The core offers "Practice game: <name>" on the Done screen of any lesson a game `covers` (`src/GameCoreUI.html`, `TLGAME.gameFor`). |
 | Independent Study, standard list | LIVE: the autopilot list includes `sky` (`src/ClassesBucket.js:274`) | automatic | The boy's card names the game's subject ("Math game", `src/ClassMode.html:307`, #1280). |
 | Teacher assigns | LIVE (#1280): Change his list has a Games row | automatic | Every game on the core (`ycGamesFor_`, `src/ClassesBucket.js`) with its subject; the boy gets the game itself. |
-| Review (Daily Mix, Quick review) | **Gap** | — | Daily Mix (`src/Review.html`, TLREVIEW) and Quick review (`src/MasteryReview.html:52`) still serve plain questions for skills the game covers. Route a due covered skill to a short game round instead. |
+| Review (Daily Mix, Quick review) | LIVE: a skill a game masters is kept strong inside the game | automatic | The Daily Mix (`src/Review.html`), Quick review and the review inside lessons (`src/MasteryReview.html`) and the Quick review line's count (`ycReviewDue_`) leave out every skill in a game's `skills` / `masters` (`TLGAME.practises`). The game's item picker brings mastered levels back. |
 
 ## 3. Old practice for covered skills (moves to the staff shelf, never deleted)
 
@@ -41,7 +41,7 @@ The staff shelf (one staff-only place under Curriculum, by skill) does not exist
 
 | Covered skill | Old practice a boy is still offered | Where | Move when |
 |---|---|---|---|
-| MATH.OPS.L03.03, L04.01, L04.04-06 | Daily Mix and Quick review questions for these lessons | `src/Review.html`, `src/MasteryReview.html` | the review door opens the game (section 2) |
+| MATH.OPS.L03.03, L04.01, L04.04-06 | Daily Mix and Quick review questions for these lessons | `src/Review.html`, `src/MasteryReview.html` | done: no boy is offered them; the game keeps them strong |
 | same | Times Tables land in Kodesh Quest | `src/KinderKriyah.html`, `packs/KodeshQuestPage.html` | check its items first; if it is the same facts, Sky Bridges takes its place |
 
 The teaching lessons themselves (the unit opener and each lesson's I do, we do, you do, check) stay on the boys' path: only practice moves.
@@ -67,7 +67,7 @@ Torah Games (outside games, pays and saves nothing), the K-1 games path (already
 
 1. (done in #1280) Teacher's list editor offers games; the card names the game's subject.
 2. (done) The Done-screen door is in the game core for every game (`covers`).
-3. Review routes a due covered skill to a short game round.
+3. (done) Review leaves game skills to the game.
 4. The staff shelf, then the old practice for MATH.OPS facts moves there (with a test that no boy is offered it).
 
 ## 6. The ladder inventory (master prompt 1.5, section 1c)
