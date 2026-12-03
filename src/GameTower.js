@@ -8,6 +8,7 @@
      clue [sentence with *word*, RIGHT meaning, wrong x3, clue]  clue words: what the starred word means, from the clue words
      twin [word, same|opp, RIGHT, wrong x3]                       twin lock (same meaning) or mirror lock (opposite)
      root [word, root, RIGHT meaning, wrong x3]                   what the root means
+     rootw [meaning, RIGHT word, wrong x3, root]                  which word has a root with this meaning (R3, made from R1 and R2)
    Every wrong word was checked to NOT fit (a wrong key never makes a true, sensible sentence or meaning).
    masters: only the GAME skills this game really teaches (docs/GAME-PLAN.md section 3: READ.VOC and READ.PHON are GAME units). Snap words
    (READ.FLU, BOTH), spelling (choosing a spelling is not the lesson's reading skill) and the Grade 7-8 clue words are evidence only. */
@@ -66,11 +67,11 @@ var GT_BANK = {
     ['Please be _ in shul.', 'quiet', 'quite', 'quit', '']
   ],
   L1: [
-    ['Look, the frog is _!', 'hopping', 'hoping', 'hopeing', 'Hop has a short vowel, so double the p before -ing.'],
+    ['Look, the frog is _ over the log!', 'hopping', 'hoping', 'hopeing', 'Hop has a short vowel, so double the p before -ing.'],
     ['I am _ for a sunny day.', 'hoping', 'hopping', 'hopeing', 'Hope ends in e, so drop the e before -ing.'],
     ['Avi is _ a card.', 'making', 'makeing', 'makking', 'Make ends in e, so drop the e before -ing.'],
     ['The boys are _ in the race.', 'running', 'runing', 'runeing', 'Run has a short vowel, so double the n before -ing.'],
-    ['We _ the game at five.', 'stopped', 'stoped', 'stopt', 'Stop has a short vowel, so double the p before -ed.'],
+    ['We _ the game at five.', 'stopped', 'stoped', 'stopd', 'Stop has a short vowel, so double the p before -ed.'],
     ['Ima _ a cake.', 'baked', 'bakked', 'bakeed', 'Bake ends in e, so just add d.'],
     ['The baby _ all night.', 'cried', 'cryed', 'cride', 'Cry ends in a consonant and y: change y to i, then add -ed.'],
     ['There are two _ on the shelf.', 'boxes', 'boxs', 'boxxes', 'Words that end in x get -es.'],
@@ -93,7 +94,7 @@ var GT_BANK = {
   ],
   L2: [
     ['Cut the bread with a _.', 'knife', 'nife', 'knif', 'Knife has a silent k at the start and a silent e at the end.'],
-    ['Please _ your name on the page.', 'write', 'rite', 'wite', 'Write has a silent w: wr sounds like r.'],
+    ['Please _ your name on the page.', 'write', 'wrigt', 'wite', 'Write has a silent w: wr sounds like r.'],
     ['Tie a _ in the rope.', 'knot', 'not', 'nott', 'Knot has a silent k: kn sounds like n.'],
     ['Baltimore is a big _.', 'city', 'sity', 'citty', 'c before i sounds like s.'],
     ['A baby sheep is a _.', 'lamb', 'lam', 'lamm', 'Lamb has a silent b at the end.'],
@@ -130,7 +131,7 @@ var GT_BANK = {
   P2: [
     ['not agree', 'agree', 'dis-', 'mis-', 'pre-', 'pre'], ['spell wrong', 'spell', 'mis-', 'dis-', 'pre-', 'pre'], ['heat before', 'heat', 'pre-', 'dis-', 'mis-', 'pre'],
     ['not like', 'like', 'dis-', 'pre-', 'mis-', 'pre'], ['understand wrong', 'understand', 'mis-', 'dis-', 'pre-', 'pre'], ['not honest', 'honest', 'dis-', 'mis-', 'pre-', 'pre'],
-    ['the school before first grade', 'school', 'pre-', 'dis-', 'mis-', 'pre'], ['with no stops', 'stop', 'non-', 'dis-', 'mis-', 'pre'], ['a true book, not made up', 'fiction', 'non-', 'dis-', 'pre-', 'pre'],
+    ['the school for little ones, before kindergarten', 'school', 'pre-', 'dis-', 'mis-', 'pre'], ['with no stops', 'stop', 'non-', 'dis-', 'mis-', 'pre'], ['a true book, not made up', 'fiction', 'non-', 'dis-', 'pre-', 'pre'],
     ['put in the wrong place and lose', 'place', 'mis-', 'pre-', 'non-', 'pre'], ['not obey', 'obey', 'dis-', 'mis-', 'pre-', 'pre'], ['eat too much', 'eat', 'over-', 'mis-', 'pre-', 'pre'],
     ['sleep too long', 'sleep', 'over-', 'mis-', 'pre-', 'pre'], ['pay before', 'pay', 'pre-', 'mis-', 'over-', 'pre'], ['go out of sight', 'appear', 'dis-', 'mis-', 'pre-', 'pre'],
     ['behave badly', 'behave', 'mis-', 'dis-', 'pre-', 'pre'], ['take apart what was joined', 'connect', 'dis-', 'mis-', 'pre-', 'pre'], ['see before', 'view', 'pre-', 'dis-', 'mis-', 'pre'],
@@ -154,10 +155,10 @@ var GT_BANK = {
     ['The puppy was *timid* and hid behind the chair.', 'shy and scared', 'loud and wild', 'big and strong', 'fast and happy', 'hid behind the chair'],
     ['After the long hike, the boys were *exhausted* and fell asleep.', 'very tired', 'very angry', 'very wet', 'very hungry', 'fell asleep'],
     ['The elephant was *enormous*, bigger than a truck.', 'very big', 'very old', 'very gray', 'very slow', 'bigger than a truck'],
-    ['Mendy *peered* through the window to see who was there.', 'looked closely', 'knocked hard', 'shouted', 'ran fast', 'to see who was there'],
+    ['Mendy *peered* through the window to see who was there.', 'looked closely', 'knocked hard', 'yawned', 'ran fast', 'to see who was there'],
     ['The room was *spotless*. Not one crumb was on the floor.', 'very clean', 'very dark', 'very big', 'very messy', 'Not one crumb'],
     ['The old bread was *stale* and hard to chew.', 'old and dry', 'fresh and soft', 'sweet', 'warm', 'hard to chew'],
-    ['Yaakov *sprinted* to catch the bus before it left.', 'ran very fast', 'walked slowly', 'sat down', 'called out', 'to catch the bus'],
+    ['Yaakov *sprinted* to catch the bus before it left.', 'ran very fast', 'walked slowly', 'sat down', 'fell asleep', 'to catch the bus'],
     ['The lake was *calm*. Not one wave moved.', 'still and quiet', 'deep and cold', 'loud and rough', 'dirty', 'Not one wave moved'],
     ['The test was *simple*, so everyone finished fast.', 'easy', 'hard', 'long', 'boring', 'everyone finished fast'],
     ['Chaim was *eager* to open his new book. He could not wait!', 'excited and ready', 'sad and slow', 'afraid', 'bored', 'He could not wait'],
@@ -175,7 +176,7 @@ var GT_BANK = {
   ],
   V2: [
     ['The *ancient* scroll was thousands of years old.', 'very old', 'very long', 'very new', 'very rare', 'thousands of years old'],
-    ['Moshe was *reluctant* to jump into the cold water. He waited a long time.', 'not wanting to', 'very eager', 'very fast', 'very proud', 'He waited a long time'],
+    ['Moshe was *reluctant* to jump in. He waited a long time.', 'not wanting to', 'very eager', 'very fast', 'very proud', 'He waited a long time'],
     ['The map was *accurate*. Every street was in the right place.', 'correct', 'colorful', 'torn', 'large', 'in the right place'],
     ['The noise was *constant*. It never stopped all night.', 'going on all the time', 'very soft', 'sudden', 'far away', 'never stopped'],
     ['The rebbe gave a *brief* talk, just two minutes long.', 'short', 'long', 'loud', 'sad', 'just two minutes'],
@@ -185,14 +186,14 @@ var GT_BANK = {
     ['The boys were *jubilant* when their team won.', 'full of joy', 'very sad', 'very tired', 'worried', 'when their team won'],
     ['The water was *murky*. We could not see the bottom.', 'cloudy and dark', 'clear', 'very cold', 'very warm', 'could not see the bottom'],
     ['The hikers were *famished* after a day with no food.', 'very hungry', 'very full', 'very lost', 'very wet', 'no food'],
-    ['Eli made a *vow* to keep the secret, and he kept his word.', 'a promise', 'a joke', 'a mistake', 'a question', 'kept his word'],
+    ['Eli made a *pledge* to help daily, and kept his word.', 'a promise', 'a joke', 'a mistake', 'a question', 'kept his word'],
     ['The desert is *arid*. It hardly ever rains there.', 'very dry', 'very wet', 'very cold', 'very green', 'It hardly ever rains'],
     ['The two brothers *resemble* each other. People mix them up.', 'look alike', 'argue', 'help', 'live far apart', 'People mix them up'],
     ['The puzzle was so *complex* that it took us all day.', 'hard, with many parts', 'easy', 'small', 'new', 'took us all day'],
     ['Avraham *hesitated* at the door, not sure if he should knock.', 'paused, unsure', 'ran in', 'shouted', 'left fast', 'not sure if he should knock'],
     ['The fire *destroyed* the barn. Nothing was left.', 'ruined completely', 'cleaned', 'built', 'painted', 'Nothing was left'],
     ['The guide *assisted* the lost boys and showed them the way.', 'helped', 'scolded', 'followed', 'ignored', 'showed them the way'],
-    ['The baker had an *abundant* supply of flour, sacks and sacks of it.', 'more than enough', 'too little', 'old', 'costly', 'sacks and sacks'],
+    ['The baker had *abundant* flour, sacks and sacks of it.', 'more than enough', 'too little', 'old', 'costly', 'sacks and sacks'],
     ['The noise was *unbearable*. We had to cover our ears.', 'too hard to stand', 'pleasant', 'soft', 'far away', 'cover our ears'],
     ['The road was *steep*, so we climbed slowly.', 'going up sharply', 'flat', 'wide', 'smooth', 'climbed slowly'],
     ['The answer was *obvious*. Everyone saw it right away.', 'easy to see', 'hidden', 'wrong', 'long', 'Everyone saw it right away'],
@@ -203,24 +204,24 @@ var GT_BANK = {
     ['The scientist was *meticulous*, checking every number three times.', 'very careful about details', 'very fast', 'forgetful', 'famous', 'checking every number three times'],
     ['His excuse was *plausible*. It could easily be true.', 'believable', 'silly', 'long', 'rude', 'It could easily be true'],
     ['The rain was *incessant*. It did not stop for a week.', 'never stopping', 'light', 'warm', 'sudden', 'did not stop for a week'],
-    ['The new rule was *controversial*: half the class loved it and half did not.', 'causing disagreement', 'very popular', 'very old', 'easy to follow', 'half the class loved it and half did not'],
+    ['The rule was *controversial*: half loved it and half did not.', 'causing disagreement', 'very popular', 'very old', 'easy to follow', 'half loved it and half did not'],
     ['The old coin was *authentic*, not a copy.', 'real', 'fake', 'shiny', 'cheap', 'not a copy'],
     ['He gave a *candid* answer, saying exactly what he thought.', 'honest and open', 'shy', 'false', 'angry', 'exactly what he thought'],
     ['The two plans are *compatible*. We can do both at once.', 'able to work together', 'opposite', 'too costly', 'boring', 'We can do both at once'],
     ['The storm left the town *desolate*, empty and bare.', 'empty and lonely', 'crowded', 'colorful', 'noisy', 'empty and bare'],
     ['His help was *indispensable*. We could not finish without him.', 'absolutely needed', 'not needed', 'too late', 'surprising', 'could not finish without him'],
-    ['Food is *scarce* in winter, so the deer grow thin.', 'hard to find', 'plentiful', 'frozen', 'fresh', 'the deer grow thin'],
+    ['Food is *scarce* in winter, so the deer grow thin.', 'hard to find', 'plentiful', 'tasty', 'fresh', 'the deer grow thin'],
     ['The speaker was *eloquent*, and his words moved everyone.', 'speaking well and clearly', 'very quiet', 'boring', 'nervous', 'his words moved everyone'],
     ['The boy was *diligent*, studying every night until he knew it all.', 'hard-working', 'lazy', 'lucky', 'noisy', 'studying every night'],
     ['The bridge is *temporary*. A stronger one will be built next year.', 'lasting a short time', 'very strong', 'very old', 'beautiful', 'A stronger one will be built'],
     ['The two stories had a *subtle* difference that few readers noticed.', 'small and hard to notice', 'huge', 'funny', 'loud', 'few readers noticed'],
     ['The team was *resilient*, bouncing back after every loss.', 'able to recover', 'easy to beat', 'proud', 'tired', 'bouncing back'],
-    ['The judge must be *impartial* and treat both sides the same.', 'fair, not taking sides', 'strict', 'kind', 'quick', 'treat both sides the same'],
+    ['The judge must be *impartial* and treat both sides the same.', 'fair, not taking sides', 'late', 'kind', 'quick', 'treat both sides the same'],
     ['The instructions were *ambiguous*. We could read them two ways.', 'unclear, with more than one meaning', 'short', 'clear', 'wrong', 'read them two ways'],
     ['His room was in *disarray*: clothes and books everywhere.', 'a mess', 'perfect order', 'darkness', 'silence', 'clothes and books everywhere'],
     ['Yehuda was *apprehensive* about the test and could not sleep.', 'worried', 'confident', 'bored', 'lazy', 'could not sleep'],
     ['The king was *benevolent*, always helping the poor.', 'kind and generous', 'cruel', 'strict', 'old', 'always helping the poor'],
-    ['The cost of the trip was *exorbitant*, far more than we could pay.', 'much too high', 'very low', 'fair', 'free', 'far more than we could pay'],
+    ['The trip cost was *exorbitant*, far more than we could pay.', 'much too high', 'very low', 'fair', 'free', 'far more than we could pay'],
     ['He *procrastinated*, leaving his work until the last night.', 'put off doing it', 'finished early', 'asked for help', 'did it twice', 'until the last night'],
     ['The facts *corroborate* his story. They show he told the truth.', 'support', 'disprove', 'hide', 'change', 'They show he told the truth'],
     ['The hikers *persevered*, climbing on even when it was hard.', 'kept going', 'gave up', 'got lost', 'rested', 'climbing on even when it was hard']
@@ -228,11 +229,11 @@ var GT_BANK = {
   S1: [
     ['big', 'same', 'large', 'small', 'loud', 'soft'], ['happy', 'same', 'glad', 'sad', 'tall', 'quick'], ['fast', 'same', 'quick', 'slow', 'loud', 'wet'],
     ['begin', 'same', 'start', 'end', 'sleep', 'carry'], ['shut', 'same', 'close', 'open', 'push', 'hide'], ['tiny', 'same', 'small', 'huge', 'soft', 'old'],
-    ['smart', 'same', 'clever', 'silly', 'tall', 'kind'], ['angry', 'same', 'mad', 'calm', 'late', 'soft'], ['gift', 'same', 'present', 'box', 'party', 'note'],
-    ['afraid', 'same', 'scared', 'brave', 'tired', 'quiet'], ['rock', 'same', 'stone', 'sand', 'tree', 'hill'], ['jump', 'same', 'leap', 'sit', 'walk', 'swim'],
-    ['shout', 'same', 'yell', 'whisper', 'sing', 'listen'], ['quiet', 'same', 'silent', 'noisy', 'slow', 'dark'], ['road', 'same', 'street', 'car', 'house', 'map'],
+    ['smart', 'same', 'clever', 'foolish', 'tall', 'kind'], ['angry', 'same', 'mad', 'calm', 'late', 'soft'], ['tired', 'same', 'sleepy', 'awake', 'hungry', 'tall'],
+    ['afraid', 'same', 'scared', 'brave', 'tired', 'quiet'], ['mend', 'same', 'fix', 'break', 'paint', 'wash'], ['tidy', 'same', 'neat', 'messy', 'tall', 'quick'],
+    ['shout', 'same', 'yell', 'whisper', 'sing', 'listen'], ['quiet', 'same', 'silent', 'noisy', 'slow', 'dark'], ['below', 'same', 'under', 'above', 'near', 'after'],
     ['finish', 'same', 'end', 'start', 'try', 'wait'], ['correct', 'same', 'right', 'wrong', 'fast', 'neat'], ['easy', 'same', 'simple', 'hard', 'long', 'loud'],
-    ['grin', 'same', 'smile', 'frown', 'wink', 'cry'], ['rich', 'same', 'wealthy', 'poor', 'busy', 'strong'], ['choose', 'same', 'pick', 'refuse', 'give', 'throw'],
+    ['grin', 'same', 'smile', 'frown', 'wink', 'cry'], ['rich', 'same', 'wealthy', 'poor', 'busy', 'strong'], ['damp', 'same', 'wet', 'dry', 'cold', 'dark'],
     ['sick', 'same', 'ill', 'well', 'sad', 'old'], ['center', 'same', 'middle', 'edge', 'top', 'corner'], ['cold', 'same', 'chilly', 'hot', 'wet', 'dark']
   ],
   S2: [
@@ -243,7 +244,7 @@ var GT_BANK = {
     ['ask', 'opp', 'answer', 'question', 'wish', 'say'], ['wide', 'opp', 'narrow', 'broad', 'long', 'deep'], ['win', 'opp', 'lose', 'beat', 'play', 'try'],
     ['give', 'opp', 'take', 'hand', 'send', 'show'], ['noisy', 'opp', 'quiet', 'loud', 'busy', 'happy'], ['brave', 'opp', 'afraid', 'bold', 'strong', 'kind'],
     ['always', 'opp', 'never', 'forever', 'often', 'soon'], ['push', 'opp', 'pull', 'shove', 'lift', 'drop'], ['simple', 'opp', 'complicated', 'easy', 'plain', 'small'],
-    ['smooth', 'opp', 'rough', 'soft', 'flat', 'shiny'], ['sunrise', 'opp', 'sunset', 'dawn', 'noon', 'morning'], ['float', 'opp', 'sink', 'drift', 'swim', 'fly']
+    ['smooth', 'opp', 'rough', 'silky', 'flat', 'shiny'], ['sunrise', 'opp', 'sunset', 'dawn', 'noon', 'morning'], ['float', 'opp', 'sink', 'drift', 'swim', 'fly']
   ],
   S3: [
     ['generous', 'same', 'giving', 'selfish', 'careful', 'proud'], ['generous', 'opp', 'selfish', 'giving', 'honest', 'quiet'], ['ancient', 'opp', 'modern', 'old', 'famous', 'broken'],
@@ -251,9 +252,9 @@ var GT_BANK = {
     ['permanent', 'opp', 'temporary', 'lasting', 'strong', 'useful'], ['courage', 'same', 'bravery', 'fear', 'pride', 'speed'], ['expand', 'opp', 'shrink', 'grow', 'move', 'fill'],
     ['wealthy', 'opp', 'poor', 'rich', 'busy', 'famous'], ['purchase', 'same', 'buy', 'sell', 'find', 'hold'], ['accept', 'opp', 'refuse', 'take', 'enjoy', 'share'],
     ['vacant', 'same', 'empty', 'full', 'dirty', 'new'], ['visible', 'opp', 'hidden', 'seen', 'bright', 'near'], ['scarce', 'opp', 'plentiful', 'rare', 'cheap', 'fresh'],
-    ['assist', 'same', 'help', 'hinder', 'follow', 'teach'], ['timid', 'opp', 'bold', 'shy', 'calm', 'small'], ['hazard', 'same', 'danger', 'safety', 'puzzle', 'warning'],
+    ['assist', 'same', 'help', 'hinder', 'follow', 'teach'], ['timid', 'opp', 'bold', 'shy', 'calm', 'small'], ['hazard', 'same', 'danger', 'safety', 'puzzle', 'reward'],
     ['maximum', 'opp', 'minimum', 'most', 'middle', 'total'], ['conceal', 'same', 'hide', 'reveal', 'find', 'keep'], ['conceal', 'opp', 'reveal', 'hide', 'cover', 'lose'],
-    ['humble', 'opp', 'proud', 'modest', 'kind', 'quiet'], ['inquire', 'same', 'ask', 'answer', 'argue', 'shout'], ['shallow', 'opp', 'deep', 'low', 'wet', 'narrow'],
+    ['humble', 'opp', 'proud', 'modest', 'kind', 'quiet'], ['inquire', 'same', 'ask', 'answer', 'argue', 'shout'], ['shallow', 'opp', 'deep', 'not deep', 'wet', 'narrow'],
     ['rapid', 'same', 'fast', 'slow', 'sharp', 'strong']
   ],
   R1: [
@@ -277,8 +278,24 @@ var GT_BANK = {
     ['automatic', 'auto', 'self', 'water', 'pull', 'foot'], ['perimeter', 'meter', 'measure', 'say', 'send', 'hand'], ['autobiography', 'auto', 'self', 'time', 'break', 'foot']
   ]
 };
+/* R3, the reverse root lock: "Which word has a root that means far?" Made from R1 and R2: the right word is the root's own word, and the
+   three wrong keys are words from the bank with NO root of that meaning in them (checked against every root in the bank).
+   [meaning, RIGHT word, wrong x3, root] */
+GT_BANK.R3 = (function () {
+  var all = GT_BANK.R1.concat(GT_BANK.R2), roots = { scope: 'look' }, out = [], seen = {}, NEAR = { look: 'see', sound: 'hear' };   /* see and look, sound and hear: too close to be a wrong key */
+  function nm(m) { return NEAR[m] || m; }
+  all.forEach(function (d) { roots[d[1]] = d[2]; });
+  function means(w) { var m = {}; Object.keys(roots).forEach(function (r) { if (w.toLowerCase().indexOf(r) >= 0) m[nm(roots[r])] = 1; }); return m; }
+  all.forEach(function (d, i) {
+    if (seen[d[1]]) return; seen[d[1]] = 1;
+    var pool = all.filter(function (e) { return !means(e[0])[nm(d[2])]; }).map(function (e) { return e[0]; }), pick = [];
+    for (var k = 0; pick.length < 3 && k < pool.length * 3; k++) { var w = pool[(i * 7 + k * 5 + 3) % pool.length]; if (pick.indexOf(w) < 0) pick.push(w); }
+    out.push([d[2], d[0], pick[0], pick[1], pick[2], d[1]]);
+  });
+  return out;
+})();
 (function () {
-  var AT = { gap: 1, part: 2, clue: 1, twin: 2, root: 2 };
+  var AT = { gap: 1, part: 2, clue: 1, twin: 2, root: 2, rootw: 1 };
   function bank(id) { return function () { return GT_BANK[id].map(function (d) { return d.slice(); }); }; }
   var L = [
     { id: 'T1', ch: 't1', op: 'gap', skill: 'READ.FLU.L02.01', name: 'Snap words 1' },
@@ -295,7 +312,8 @@ var GT_BANK = {
     { id: 'S2', ch: 't5', op: 'twin', skill: 'READ.VOC.L05.01', name: 'Opposites' },
     { id: 'S3', ch: 't5', op: 'twin', skill: 'READ.VOC.L05.01', name: 'Same or opposite' },
     { id: 'R1', ch: 't6', op: 'root', skill: 'READ.VOC.L06.01', name: 'Roots 1' },
-    { id: 'R2', ch: 't6', op: 'root', skill: 'READ.VOC.L06.01', name: 'Roots 2' }
+    { id: 'R2', ch: 't6', op: 'root', skill: 'READ.VOC.L06.01', name: 'Roots 2' },
+    { id: 'R3', ch: 't6', op: 'rootw', skill: 'READ.VOC.L06.01', name: 'Find the root' }
   ];
   L.forEach(function (x) { x.items = bank(x.id); });
   var OP = {}; L.forEach(function (x) { OP[x.id] = x.op; });
@@ -309,6 +327,6 @@ var GT_BANK = {
     ],
     answer: function (lv, d) { var k = AT[OP[lv]]; return k == null || !d || d[k] == null ? null : String(d[k]); },
     target: function (grade) { return grade != null && grade <= 3 ? 6000 : grade != null && grade <= 5 ? 5000 : 4500; },
-    masters: { 'READ.VOC.L03.01': ['P1'], 'READ.PHON.L04.01': ['P1', 'P2', 'P3'], 'READ.VOC.L04.01': ['V1', 'V2'], 'READ.VOC.L05.01': ['S1', 'S2', 'S3'], 'READ.VOC.L06.01': ['R1', 'R2'] }
+    masters: { 'READ.VOC.L03.01': ['P1'], 'READ.PHON.L04.01': ['P1', 'P2', 'P3'], 'READ.VOC.L04.01': ['V1', 'V2'], 'READ.VOC.L05.01': ['S1', 'S2', 'S3'], 'READ.VOC.L06.01': ['R1', 'R2', 'R3'] }
   };
 })();

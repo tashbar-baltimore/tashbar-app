@@ -10,7 +10,7 @@
              flat door works; the time the game takes between locks lets a boy reach 12+ answers a minute. Returns { fails, oks }. */
 const R = require('path').join(__dirname, '..', '..', 'server') + '/';
 const { createRuntime } = require(R + 'runtime.js'), vm = require('vm');
-const AT = { gap: 1, part: 2, clue: 1, twin: 2, root: 2 }, CH = { gap: [1, 2, 3], part: [2, 3, 4], clue: [1, 2, 3, 4], twin: [2, 3, 4, 5], root: [2, 3, 4, 5] };
+const AT = { gap: 1, part: 2, clue: 1, twin: 2, root: 2, rootw: 1 }, CH = { gap: [1, 2, 3], part: [2, 3, 4], clue: [1, 2, 3, 4], twin: [2, 3, 4, 5], root: [2, 3, 4, 5], rootw: [1, 2, 3, 4] };
 
 function server() {
   const fails = [], oks = [], f = m => fails.push('word tower (server): ' + m), BOOK = 'SELFTEST_GT1';
@@ -24,7 +24,7 @@ function server() {
   const L = ev('GC_GAMES.tower.levels.map(function (l) { return { id: l.id, op: l.op, ch: l.ch, skill: l.skill, items: l.items() }; })');
   const fs = require('fs'), path = require('path'), ui = fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'GameTowerUI.html'), 'utf8');
   const PM = (() => { const m = /var PM = (\{[\s\S]*?\});/.exec(ui); const c = {}; vm.createContext(c); return m ? vm.runInContext('(' + m[1] + ')', c) : {}; })();
-  let n = 0; const bad = [];
+  let n = 0; const bad = [], ROOTS = L.filter(l => l.op === 'root').reduce((a, l) => a.concat(l.items), []);
   L.forEach(l => {
     const seen = {};
     if (l.items.length < 20) bad.push(l.id + ' has only ' + l.items.length + ' locks (a round needs 20)');
@@ -39,6 +39,7 @@ function server() {
       if (l.op === 'part' && (!/^(pre|suf)$/.test(d[5]) || ring.some(p => !PM[p]) || (d[5] === 'pre' ? ring.some(p => !/^[a-z]+-$/.test(p)) : ring.some(p => !/^-[a-z]+$/.test(p))))) bad.push(l.id + ' ' + key + ': every half must be a prefix (pre-) or suffix (-suf) with its meaning on the page');
       if (l.op === 'twin' && !/^(same|opp)$/.test(d[1])) bad.push(l.id + ' ' + key + ': a twin lock says same or opp');
       if (l.op === 'root' && d[0].toLowerCase().indexOf(d[1]) < 0) bad.push(l.id + ' ' + key + ': the root is not in the word');
+      if (l.op === 'rootw' && (d[1].toLowerCase().indexOf(d[5]) < 0 || [d[2], d[3], d[4]].some(w => ROOTS.some(r => r[2] === d[0] && w.toLowerCase().indexOf(r[1]) >= 0)))) bad.push(l.id + ' ' + key + ': the right word must hold the root, and no wrong key may hold a root with that meaning');
     });
   });
   if (bad.length) f(bad.slice(0, 6).join('; '));
@@ -63,7 +64,7 @@ function server() {
   setDay('2026-12-03');
   const k1 = res('gcMine', B.token, 'TESTGT02', 'tower'); if (!k1 || k1.ok !== false || k1.why !== 'k1') f('a Grade 1 boy must be refused');
   const m0 = res('gcMine', A.token, SID, 'tower');
-  if (!m0 || !m0.ok || m0.cur !== 'T1' || m0.placed || m0.levels.length !== 15 || m0.target !== 5000 || (m0.chapters || []).length !== 6) f('a new Grade 5 boy: cur T1, not placed, 15 doors in 6 rooms, a 5 second goal (got ' + JSON.stringify(m0 && { cur: m0.cur, n: m0.levels && m0.levels.length, t: m0.target, e: m0.error }) + ')');
+  if (!m0 || !m0.ok || m0.cur !== 'T1' || m0.placed || m0.levels.length !== 16 || m0.target !== 5000 || (m0.chapters || []).length !== 6) f('a new Grade 5 boy: cur T1, not placed, 16 doors in 6 rooms, a 5 second goal (got ' + JSON.stringify(m0 && { cur: m0.cur, n: m0.levels && m0.levels.length, t: m0.target, e: m0.error }) + ')');
   let NOW = Date.parse('2026-12-03T15:00:00Z'); vm.runInContext('gcNow_ = function () { return globalThis.__gcNow; };', rt.ctx);
   const tick = ms => { NOW += ms; vm.runInContext('globalThis.__gcNow = ' + NOW, rt.ctx); }; tick(0);
   const start = () => { const r = res('gcStart', A.token, SID, 'tower'); tick(600000); return r && r.id; };
@@ -89,7 +90,7 @@ function server() {
   /* 7. evidence rows under the skill, phase game */
   const evRows = bk.tabs.MS_Evidence ? bk.tabs.MS_Evidence.rows.filter(r => r[1] === SID && r[3] === 'game') : [];
   if (evRows.length < 60 || !evRows.some(r => r[2] === 'READ.VOC.L03.01') || !evRows.some(r => r[2] === 'READ.FLU.L02.01')) f('every answer is an evidence row under its door\'s skill (got ' + evRows.length + ')');
-  if (!fails.length) oks.push('word tower (server): ' + n + ' locks in 15 doors, each with one right key on its ring; placement pays nothing; 20 keys pay $4.00; wrong keys pay nothing; two strong days master un- and re- (READ.VOC.L03.01); evidence under each skill');
+  if (!fails.length) oks.push('word tower (server): ' + n + ' locks in 16 doors, each with one right key on its ring; placement pays nothing; 20 keys pay $4.00; wrong keys pay nothing; two strong days master un- and re- (READ.VOC.L03.01); evidence under each skill');
   return { fails, oks };
 }
 
@@ -106,7 +107,7 @@ async function page(pg) {
       const out = { bad: [], saves: [], gaps: [] }, bad = m => out.bad.push(m), sleep = ms => new Promise(x => setTimeout(x, ms)), Q = s => document.querySelector(s);
       if (!window.TLGAME || !TLGAME.has('tower')) { bad('GameTowerUI.html did not load (the tower game is missing)'); return out; }
       const KEEP = { st: A.st, view: A.view, tok: SRV.token, run: window.google.script.run };
-      const V = JSON.parse(JSON.stringify(V0)), orig = KEEP.run, AT = { gap: 1, part: 2, clue: 1, twin: 2, root: 2 };
+      const V = JSON.parse(JSON.stringify(V0)), orig = KEEP.run, AT = { gap: 1, part: 2, clue: 1, twin: 2, root: 2, rootw: 1 };
       const setState = (id, s) => { V.levels.forEach(l => { if (l.id === id) l.state = s; }); };
       const chain = (okf, nof) => new Proxy({}, { get(_, k) { if (k === 'withSuccessHandler') return f => chain(f, nof); if (k === 'withFailureHandler') return f => chain(okf, f); if (k === 'withUserObject') return () => chain(okf, nof);
         return (...a) => setTimeout(() => {
@@ -142,7 +143,7 @@ async function page(pg) {
         /* 3. the map: the Tower, Reb Shimon's moment, the goal, the keys on his ring, one gold button, no bridge words */
         const mapTxt = Q('#tlg .tlg-panel').innerText;
         if (!Q('#tlg svg.tw-tower')) bad('the map must show the Tower');
-        if (!/Reb Shimon/.test(mapTxt) || !/Goal:/.test(mapTxt) || !/Keys on your ring: 0 of 15/.test(mapTxt)) bad('the map shows Reb Shimon\'s moment, the room\'s goal and the keys on his ring (got "' + mapTxt.replace(/\s+/g, ' ').slice(0, 200) + '")');
+        if (!/Reb Shimon/.test(mapTxt) || !/Goal:/.test(mapTxt) || !/Keys on your ring: 0 of 16/.test(mapTxt)) bad('the map shows Reb Shimon\'s moment, the room\'s goal and the keys on his ring (got "' + mapTxt.replace(/\s+/g, ' ').slice(0, 200) + '")');
         if (/bridge|stone/i.test(mapTxt)) bad('the map must not talk about bridges or stones');
         if (!/^Open: Snap words 2/.test(Q('#tlg [data-tlg="play"]').textContent.trim())) bad('the map must offer the next door, Snap words 2');
         if (golds() !== 1) bad('the map has exactly one gold button (got ' + golds() + ')');
@@ -181,7 +182,7 @@ async function page(pg) {
           const P = JSON.parse(JSON.stringify(V0)); P.levels.forEach(l => { l.state = 'open'; }); P.placed = true; P.preview = true; P.cur = 'T1';
           window.google.script.run = new Proxy({}, { get(_, k) { if (k === 'withSuccessHandler') return f => ({ withFailureHandler: () => ({ gcPreview: () => setTimeout(() => f(JSON.parse(JSON.stringify(P))), 20) }) }); return () => window.google.script.run; } });
           TLGAME.open('tower', { from: 'test', preview: 'staff' }); await waitFor(() => Q('#tlg [data-tlg="old"]'));
-          for (const id of ['L2', 'P3', 'V1', 'S3', 'R2']) {
+          for (const id of ['L2', 'P3', 'V1', 'S3', 'R2', 'R3']) {
             tap('[data-tlg="old"][data-lv="' + id + '"]'); if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'play'))) { bad('preview: door ' + id + ' did not play'); continue; }
             R = TLGAME.state().round; const tag = (Q('#tlg .tlg-tag') || {}).textContent || '';
             if (!tag || !Q('#tlg #tlg-in')) bad('door ' + id + ': the lock needs its tag and its gap');

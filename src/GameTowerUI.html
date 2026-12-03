@@ -14,7 +14,7 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function rnd(n) { return Math.floor(Math.random() * n); }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = rnd(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  var AT = { gap: 1, part: 2, clue: 1, twin: 2, root: 2 }, CH = { gap: [1, 2, 3], part: [2, 3, 4], clue: [1, 2, 3, 4], twin: [2, 3, 4, 5], root: [2, 3, 4, 5] };
+  var AT = { gap: 1, part: 2, clue: 1, twin: 2, root: 2, rootw: 1 }, CH = { gap: [1, 2, 3], part: [2, 3, 4], clue: [1, 2, 3, 4], twin: [2, 3, 4, 5], root: [2, 3, 4, 5], rootw: [1, 2, 3, 4] };
   function opOf(lv) { return typeof lv === 'object' && lv ? lv.op : (lvObj(lv) || {}).op; }
   function lvObj(id) { var S = window.TLGAME.state(); if (!S || !S.view) return null; return S.view.levels.filter(function (l) { return l.id === id; })[0] || null; }
   function right(it) { return String(it.d[AT[it.op]]); }
@@ -27,17 +27,23 @@
   function starWord(s) { var m = /\*([^*]+)\*/.exec(s); return m ? m[1] : ''; }
   function plain(s) { return s.replace(/\*/g, ''); }
   function markRoot(word, root) { var i = word.toLowerCase().indexOf(root.toLowerCase()); return i < 0 ? esc(word) : esc(word.slice(0, i)) + '<mark>' + esc(word.slice(i, i + root.length)) + '</mark>' + esc(word.slice(i + root.length)); }
-  function sameRoot(it) { var l = lvObj(it.lv); return l ? l.items.filter(function (d) { return d[1] === it.d[1] && d[0] !== it.d[0]; }).map(function (d) { return d[0]; }) : []; }
+  function rootLv() { return lvObj('R1') && lvObj('R2') ? lvObj('R1').items.concat(lvObj('R2').items) : []; }
+  function sameRoot(it) { var r = it.op === 'rootw' ? it.d[5] : it.d[1], w = it.op === 'rootw' ? it.d[1] : it.d[0]; return rootLv().filter(function (d) { return d[1] === r && d[0] !== w; }).map(function (d) { return d[0]; }); }
+  function rootOf(w) { var m = rootLv().filter(function (d) { return d[0] === w; })[0]; return m ? m[1] : ''; }
+  function spell(w) { return String(w).split('').join('-'); }
+  function review(it) { var R = (window.TLGAME.state() || {}).round, l = lvObj(it.lv); return R && R.mode === 'play' && R.lv && it.lv !== R.lv && l ? 'Review lock (' + l.name + '): ' : ''; }
   function lvKind(it) { return it.lv.charAt(0); }   /* T snap words, L spelling, P parts, V clue words, S twin and mirror, R roots */
 
   /* ---------- the lock on the card ---------- */
-  function show(it) {
+  function show(it) { var o = show0(it); if (o.tag) o.tag = review(it) + o.tag; return o; }
+  function show0(it) {
     var d = it.d, k = lvKind(it);
     if (it.op === 'gap') { var p = d[0].split('_'); return { html: esc(p[0]) + '{in}' + esc(p[1]), long: true, tag: k === 'T' ? 'Plain lock' : 'Letter lock: check every letter', say: d[0].replace('_', 'blank') }; }
     if (it.op === 'part') return { html: 'Make a word that means <mark>' + esc(d[0]) + '</mark><br>' + (d[5] === 'suf' ? esc(d[1]) + ' + {in}' : '{in} + ' + esc(d[1])), long: true, tag: 'Split key: pick the missing half', say: 'Make a word that means ' + d[0] + '. ' + (d[5] === 'suf' ? d[1] + ' plus what?' : 'What plus ' + d[1] + '?') };
     if (it.op === 'clue') { var w = starWord(d[0]); return { html: esc(d[0]).replace(/\*([^*]+)\*/, '<mark>$1</mark>') + '<br><b>' + esc(w) + '</b> means {in}', long: true, tag: 'Clue lock: use the clue words', say: plain(d[0]) + ' What does ' + w + ' mean?' }; }
     if (it.op === 'twin') { var same = d[1] === 'same'; return { html: '<b>' + esc(d[0]) + '</b> ' + (same ? '=' : '⇄') + ' {in}', tag: same ? 'Twin lock: same meaning' : 'Mirror lock: the opposite', say: same ? 'Twin lock. Which word means the same as ' + d[0] + '?' : 'Mirror lock. Which word means the opposite of ' + d[0] + '?' }; }
     if (it.op === 'root') return { html: markRoot(d[0], d[1]) + '<br><b>' + esc(d[1]) + '</b> means {in}', long: true, tag: 'Root key', say: 'In the word ' + d[0] + ', what does ' + d[1] + ' mean?' };
+    if (it.op === 'rootw') return { html: 'Which word has a root that means <mark>' + esc(d[0]) + '</mark>?<br>{in}', long: true, tag: 'Clock key: find the root', say: 'Which word has a root that means ' + d[0] + '?' };
     return { text: String(d[0]), say: String(d[0]) };
   }
   function choices(it) { return shuffle(CH[it.op].map(function (i) { return String(it.d[i]); })); }
@@ -47,6 +53,7 @@
     if (op === 'clue') return starWord(d[0]) + ' means ' + d[1] + '.';
     if (op === 'twin') return d[0] + (d[1] === 'same' ? ' and ' + d[2] + ' mean the same.' : ' and ' + d[2] + ' are opposites.');
     if (op === 'root') return d[1] + ' means ' + d[2] + ', as in ' + d[0] + '.';
+    if (op === 'rootw') return d[1] + ' has the root ' + d[5] + ', which means ' + d[0] + '.';
     return '';
   }
   function missSay(it) { var d = it.d; if (it.op === 'gap') return fill(d[0], d[1]); return solved(it.op, d); }
@@ -56,13 +63,14 @@
     var d = it.d, k = lvKind(it);
     if (it.op === 'gap') {
       var look = [d[1], d[2], d[3]].map(function (w) { return w === d[1] ? '<b style="color:#1f8a4c">' + esc(w) + '</b>' : '<span style="color:#8a94a6">' + esc(w) + '</span>'; }).join(' · ');
-      return k === 'L' && d[4] ? '<div><b>Tip:</b> ' + esc(d[4]) + '</div>' : '<div>Look closely: ' + look + '</div>';
+      return k === 'L' && d[4] ? '<div><b>Tip:</b> ' + esc(d[4]) + '</div>' : '<div>Look closely: ' + look + '</div><div><b>' + esc(d[1]) + '</b> is spelled ' + esc(spell(d[1])) + '.</div>';
     }
     if (it.op === 'part') return '<div><b>' + esc(d[2]) + '</b> means ' + esc(PM[d[2]] || '') + '.</div><div>' + esc(partOf(d, d[2])) + ' = <b>' + esc(joined(d)) + '</b>: ' + esc(d[0]) + '.</div>';
     if (it.op === 'clue') return '<div><b>' + esc(starWord(d[0])) + '</b> means ' + esc(d[1]) + '.</div><div>The clue: <u>' + esc(d[5]) + '</u>.</div>';
     if (it.op === 'twin') return d[1] === 'same' ? '<div><b>' + esc(d[0]) + '</b> and <b>' + esc(d[2]) + '</b> mean the same.</div><div>Watch out: ' + esc(d[3]) + ' is the opposite. That is a mirror word.</div>'
       : '<div><b>' + esc(d[0]) + '</b> and <b>' + esc(d[2]) + '</b> are opposites.</div><div>Watch out: ' + esc(d[3]) + ' is close to ' + esc(d[0]) + '. That is a twin word.</div>';
     if (it.op === 'root') { var more = sameRoot(it).slice(0, 2); return '<div><b>' + esc(d[1]) + '</b> means ' + esc(d[2]) + '.</div><div>' + [d[0]].concat(more).map(esc).join(', ') + '</div>'; }
+    if (it.op === 'rootw') return '<div>' + markRoot(d[1], d[5]) + ': <b>' + esc(d[5]) + '</b> means ' + esc(d[0]) + '.</div><div>' + [d[2], d[3], d[4]].map(function (w) { var r = rootOf(w); return r ? markRoot(w, r) : esc(w); }).join(', ') + ': no root that means ' + esc(d[0]) + '.</div>';
     return '';
   }
 
@@ -76,6 +84,7 @@
     if (it.op === 'clue') return plain(d[0]) + ' The clue is "' + d[5] + '", so ' + starWord(d[0]) + ' means ' + d[1] + '.';
     if (it.op === 'twin') return d[1] === 'same' ? 'Twin lock: ' + d[0] + '. ' + d[2] + ' means the same, so it fits. ' + d[3] + ' is the opposite, so it does not.' : 'Mirror lock: ' + d[0] + '. ' + d[2] + ' is the opposite, so it fits. ' + d[3] + ' means almost the same, so it does not.';
     if (it.op === 'root') return 'In ' + d[0] + ', the root is ' + d[1] + '. It means ' + d[2] + '.';
+    if (it.op === 'rootw') return 'Which word has a root that means ' + d[0] + '? ' + d[1] + ': its root ' + d[5] + ' means ' + d[0] + '.';
     return '';
   }
   function howTo(it) {
@@ -85,6 +94,7 @@
     else if (it.op === 'part') steps = ['Read what the new word must mean.', CH.part.map(function (i) { return d[i] + ' means ' + (PM[d[i]] || ''); }).join('. ') + '.', 'Pick the half that gives that meaning.'];
     else if (it.op === 'clue') steps = ['Read the whole sentence, not only the lit word.', 'Find the clue words that tell you more about it.', 'Try each meaning in place of the word. Pick the one that makes sense.'];
     else if (it.op === 'twin') steps = d[1] === 'same' ? ['A twin lock wants a word that means the SAME.', 'One key is the opposite. That is a trap.', 'Ask: does this word mean about the same as ' + d[0] + '?'] : ['A mirror lock wants the OPPOSITE.', 'One key means almost the same. That is a trap.', 'Ask: is this word the opposite of ' + d[0] + '?'];
+    else if (it.op === 'rootw') steps = ['Look at each word. Find its root, the part that carries the meaning.', 'Ask: what does that root mean?', 'Pick the word whose root means ' + d[0] + '.'];
     else steps = ['Find the root. It is the lit part of the word.', 'Think of other words with it: ' + (sameRoot(it).slice(0, 2).join(', ') || d[0]) + '.', 'What do those words share? That is what the root means.'];
     return { steps: steps, example: example(it) };
   }
@@ -111,6 +121,7 @@
       if (T.dark[key] === 1) { T.dark[key] = 2; T.fixed++; }
       else if (!T.dark[key]) T.firstKey++;
       if (r.item.op === 'root') T.roots[r.item.d[1]] = 1;
+      if (r.item.op === 'rootw') T.roots[r.item.d[5]] = 1;
       if (T.ch === 't2' && r.streak >= 5 && !T.lamp) { T.lamp = true; pop('lamp'); }
       if (T.ch === 't3' && r.streak >= 8 && !T.gear) { T.gear = true; pop('gear'); }
       if (T.ch === 't5' && r.streak >= 10 && !T.shine) { T.shine = true; pop('shine'); }
@@ -287,6 +298,19 @@
     for (var t = 0; t < 3; t++) X.fillRect(len * (0.72 + t * 0.09), h * 0.25, len * 0.06, h * (0.35 + (t % 2) * 0.25));
     X.restore(); X.globalAlpha = 1;
   }
+  function keyWord(r) {   /* the word the key carries: the built word in the Workshop (un + happy = unhappy), else the key he picked */
+    var S = window.TLGAME.state(), g = S && S.round && S.round.typed, it = r.item; if (!g) return '';
+    if (it.op === 'part') { var p = String(g).replace('-', ''); return it.d[5] === 'suf' ? it.d[1] + p : p + it.d[1]; }
+    return String(g);
+  }
+  function keyTag(k, len) {   /* the word on the key's tag, so he sees what he put in the lock */
+    if (!k.word) return;
+    var fs = Math.max(15, Math.min(22, len * 0.16)); X.font = '700 ' + fs + 'px system-ui, sans-serif';
+    var tw = X.measureText(k.word).width + fs, th = fs * 1.6, tx = len * 0.5 - tw / 2, ty = -len * 0.16 * 1.3 - th;
+    X.fillStyle = k.ok ? '#fffbe8' : '#fde8e6'; X.strokeStyle = k.ok ? '#8a6414' : '#b0413e'; X.lineWidth = 2;
+    X.beginPath(); if (X.roundRect) X.roundRect(tx, ty, tw, th, 6); else X.rect(tx, ty, tw, th); X.fill(); X.stroke();
+    X.fillStyle = k.ok ? '#3a2a08' : '#8a2320'; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText(k.word, len * 0.5, ty + th / 2);
+  }
   function keyAnim(x, y, r, wob) {
     var k = V.key; if (!k) return;
     var age = V.t - k.t, fly = V.reduce ? 0.01 : 0.18, len = r * 0.9;
@@ -294,8 +318,8 @@
     var p = Math.min(1, age / fly), e = 1 - Math.pow(1 - p, 3);
     var tx = x - r * 0.05 - len, ty = y - r * 0.05, kx = sx + (tx - sx) * e, ky = sy + (ty - sy) * e;
     X.save(); X.translate(kx, ky);
-    if (k.ok) { var turn = age > fly ? Math.min(1, (age - fly) / 0.16) : 0; X.rotate(turn * 0.0001); drawKey(len, turn, age > 0.9 ? Math.max(0, 1 - (age - 0.9) * 3) : 1); }
-    else { var back = age > 0.55 ? Math.min(1, (age - 0.55) / 0.4) : 0; X.translate(back * r * 0.4, back * r * 0.6); X.rotate(wob + back * 0.6); drawKey(len, 0, 1 - back); }
+    if (k.ok) { var turn = age > fly ? Math.min(1, (age - fly) / 0.16) : 0, al = age > 0.9 ? Math.max(0, 1 - (age - 0.9) * 3) : 1; drawKey(len, turn, al); X.globalAlpha = al; keyTag(k, len); X.globalAlpha = 1; }
+    else { var back = age > 0.55 ? Math.min(1, (age - 0.55) / 0.4) : 0; X.translate(back * r * 0.4, back * r * 0.6); X.rotate(wob + back * 0.6); drawKey(len, 0, 1 - back); X.globalAlpha = 1 - back; keyTag(k, len); X.globalAlpha = 1; }
     X.restore();
     if (age > 1.4) V.key = null;
   }
@@ -355,7 +379,7 @@
       item: function () {},   /* the room stays the round's own room, even for a review lock from an earlier door */
       answer: function (r, api) {
         if (!V) return;
-        V.key = { t: V.t, ok: !!r.ok }; V.streak = r.ok ? (r.streak || 0) : 0;
+        V.key = { t: V.t, ok: !!r.ok, word: keyWord(r) }; V.streak = r.ok ? (r.streak || 0) : 0;
         if (r.ok) {
           var i = V.mode === 'place' ? Math.min(V.need - 1, V.turned) : Math.max(0, (r.stones || 1) - 1); V.turned++;
           V.lit[i] = V.t + (V.reduce ? 0 : 0.3);
