@@ -519,7 +519,9 @@
   window.TLGAME.register({
     id: 'sky',
     name: 'The Sky Bridges',
-    subj: 'Math', icon: '🌉', covers: /^MATH\.OPS\.L0[3-6]\./, blurb: 'Math facts: every right answer lays a stone on the bridge',
+    subj: 'Math', icon: '🌉', covers: /^MATH\.OPS\.L0[3-6]\./,
+    skills: ['MATH.OPS.L03.03', 'MATH.OPS.L04.01', 'MATH.OPS.L04.04', 'MATH.OPS.L04.05', 'MATH.OPS.L04.06'],   /* the same as GameSky.js masters */
+    blurb: 'Math facts: every right answer lays a stone on the bridge',
     story: { lines: ['A winter storm took every bridge on the mountain trail.', 'Reb Ezra the bridge builder needs a sharp helper: you!', 'Every right answer puts down a stone. Build the bridges and climb to the top.'], say: 'A winter storm took every bridge on the mountain trail. Reb Ezra the bridge builder needs a sharp helper: you! Every right answer puts down a stone. Build the bridges and climb to the top.' },
     answer: function (lv, d) { return calc(lv.op, d[0], d[1]); },
     show: function (it) { if (it.op === '+?') return { pre: it.d[0] + ' + ', post: ' = ' + it.d[1], text: it.d[0] + ' + ? = ' + it.d[1], say: it.d[0] + ' plus what makes ' + it.d[1] + '?' }; return { text: it.d[0] + ' ' + OPS[it.op] + ' ' + it.d[1], say: it.d[0] + ' ' + OPW[it.op] + ' ' + it.d[1] }; },
