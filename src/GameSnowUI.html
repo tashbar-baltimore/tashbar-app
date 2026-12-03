@@ -200,6 +200,10 @@
     /* far peaks: granite with snow on top, past the fog's start */
     for (var j = 0; j < 7; j++) { var hgt = 60 + rr() * 50, pr = 40 + rr() * 25, pk = st.mesh(new T.ConeGeometry(pr, hgt, 14), 'granite', 4, 4, { noShadow: true, tint: '#8e9cb4' }); pk.position.set(-180 + j * 60, hgt / 2 - 4, -330 - rr() * 40); sc.add(pk);
       var cr = pr * 0.43, top = st.mesh(new T.ConeGeometry(cr, hgt * 0.42, 14), 'snow', 2, 2, { noShadow: true }); top.position.set(pk.position.x, hgt - 4 - hgt * 0.21 + 0.6, pk.position.z); sc.add(top); }
+    /* his own skis, seen from his eyes (first person): two painted boards with turned-up tips, low in front of the camera; they lean as he carves */
+    var skis = new T.Group(); [-0.22, 0.22].forEach(function (x0) { var b = st.mesh(new T.BoxGeometry(0.11, 0.03, 1.9), 'wood', 1, 4, { tint: '#c0392b', noShadow: true }); b.position.set(x0, 0, 0); skis.add(b);
+      var tip = st.mesh(new T.BoxGeometry(0.11, 0.03, 0.28), 'wood', 1, 1, { tint: '#c0392b', noShadow: true }); tip.position.set(x0, 0.06, -1.05); tip.rotation.x = 0.5; skis.add(tip); });
+    cam.add(skis); sc.add(cam); skis.position.set(0, -0.78, -1.7); skis.rotation.x = -0.05; P3.skis = skis;
     st.onFrame(function (dt) { tick3d(dt); });
     st.start();
   }
@@ -237,13 +241,13 @@
       P3.gates.forEach(function (q) { q.g.position.z = -70 + 64 * e; }); if (f >= 1) P3.state = 'wait'; }
     else if (P3.state === 'pass') { P3.gates.forEach(function (q) { q.g.position.z += dz; }); if (P3.gates.length && P3.gates[0].g.position.z > 14) { clearGates(); P3.state = 'idle'; } }
     else if (P3.state === 'wait' && !V.reduce) P3.gates.forEach(function (q, i) { q.g.position.y = Math.sin(P3.t * 2 + i) * 0.04; });
-    P3.cx += (P3.tx - P3.cx) * Math.min(1, dt * 5); cam.position.x = P3.cx * 0.85; cam.rotation.z = V.reduce ? 0 : -(P3.tx - P3.cx) * 0.04;
+    P3.cx += (P3.tx - P3.cx) * Math.min(1, dt * 5); cam.position.x = P3.cx * 0.85; cam.rotation.z = V.reduce ? 0 : -(P3.tx - P3.cx) * 0.04; if (P3.skis) { P3.skis.rotation.y = V.reduce ? 0 : -(P3.tx - P3.cx) * 0.25; P3.skis.position.y = -0.78 + (V.reduce ? 0 : Math.sin(P3.t * 9) * 0.004 * P3.speed / 14); }
     P3.spray = P3.spray.filter(function (p) { p.t += dt; var v = p.s.userData.v; p.s.position.x += v[0] * dt; p.s.position.y += v[1] * dt; p.s.position.z += v[2] * dt; v[1] -= 9 * dt; if (p.t > 0.9) { st.scene.remove(p.s); return false; } return true; });
     if (P3.glow) { P3.glow.material.emissiveIntensity = 0.75 + 0.5 * Math.abs(Math.sin(P3.t * 6)); }
   }
   function answer3d(r) {
     if (!P3) return; var R = (window.TLGAME.state() || {}).round, picked = R ? String(R.typed) : '', a = String(r.item.a), qp = P3.gates.filter(function (q) { return q.c === picked; })[0], qa = P3.gates.filter(function (q) { return q.c === a; })[0];
-    P3.tx = qp ? qp.x : 0; P3.glow = null;
+    P3.tx = qp ? (r.ok ? qp.x : qp.x * 0.35) : 0; P3.glow = null;   /* a miss only leans toward his gate, so the glowing right gate stays in view */
     if (r.ok) { P3.state = 'pass'; spray3d(P3.tx); plant3d(P3.tx); }
     else { P3.state = 'wait'; if (qa) { qa.plate.scale.set(1.15, 1.15, 1); P3.glow = qa.plate; } P3.gates.forEach(function (q) { if (q !== qa) q.g.visible = q === qp; }); setTimeout(function () { if (P3 && P3.state === 'wait') P3.state = 'pass'; }, 1700); }
   }
