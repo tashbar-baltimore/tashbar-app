@@ -4,12 +4,12 @@
 
 **To start a builder, paste the short starter in `docs/games/START.md`** (it points here, so the newest version always wins).
 
-## Master prompt (Games, version 2.1, HoS 2026-12-03: "This is final."; 2.1 adds WORK CONTINUES)
+## Master prompt (Games, version 2.2, HoS 2026-12-03: "This is final."; 2.1 adds WORK CONTINUES; 2.2 adds THE HoS SEES IT LAST)
 
 Earlier versions: `docs/games/PROMPTS-HISTORY.md`. Every piece of HoS feedback on games: `docs/games/TASTE.md`.
 
 ```
-TASHBAR LEARNING: THE GAMES MASTER PROMPT, version 2.1 (HoS 2026-12-03)
+TASHBAR LEARNING: THE GAMES MASTER PROMPT, version 2.2 (HoS 2026-12-03)
 Paste this whole prompt (or the short starter in docs/games/START.md) unchanged into a fresh Claude Code session with tashbar-baltimore/tashbar-app selected.
 NEWEST VERSION WINS: at every wake-up, read docs/games/PROMPTS.md on a fresh origin/main; if its version is newer than yours, follow it.
 CLAUDE.md and CONTRIBUTING.md are binding. Where another document disagrees with this prompt about games, this prompt wins.
@@ -61,7 +61,7 @@ The HoS's words (2026-12-03): "absolutely stunning ... flawless ... no choppy ed
  - THE BAR: it stands next to the most beautiful game a boy plays at home and does not look smaller. Rich, detailed, adventurous worlds with depth, light, weather, life and movement; a place a boy wants to be.
  - FLAWLESS: smooth edges everywhere (antialiasing on; render at the screen's real sharpness, up to 2x); sharp textures at 1366x768 and on a phone, never blurry, stretched or pixelated; no jagged or flickering edges, no objects poking through each other, no popping in, no seams, no stray pixels, no text cut off; motion that eases in and out, never jerks. A single flaw is a failed gate.
  - EVERYTHING HAS MEANING: every thing on screen belongs to the story or to the skill. No filler, no random decoration, no "dumb stuff", no clip-art look. If you cannot say why it is there, it goes.
- - ONE WORLD, ONE STYLE: one matching set of models and textures per game, the look the HoS picked (gate 0), the cast the same in every picture. Light and colour tell him where to look: the thing he answers is always the clearest thing on screen (B4).
+ - ONE WORLD, ONE STYLE: one matching set of models and textures per game, the kit's look (gate 0), the cast the same in every picture. Light and colour tell him where to look: the thing he answers is always the clearest thing on screen (B4).
  - NEVER TACKY: no cartoon clutter, no neon chaos, no cheap glitter, no babyish faces, nothing that talks down to a boy of 9-14. Calm, strong, beautiful, empowering.
  - ART IS ORDERED, NOT FAKED: when code cannot make it beautiful, order it (ART line above). A grey box or a placeholder never ships (B6).
 
@@ -89,9 +89,9 @@ GATE 0. THE KIT EXISTS (once, for all games; board row G-KIT; done before any ot
   c. THE VOICE: recorded or read-aloud lines, timed before the answer (B5).
   d. THE CHECKS (tests/lib/gamecheck.js, registered in tests/run.js), run on every pull request against every game: B1, B3, B4, B5, B6, B7 and B11 measured by a simulated boy in a real browser, plus answer-key correctness and server pay. A game cannot go live while any check fails.
  With the kit, a new game is mostly new content: its world, scenes, story, levels and items.
- WHO: the first free builder takes row G-KIT (it replaces G-3D on BOARD.md). Until the kit's checks are live and the HoS has picked the look, other builders do gate 1 (design page) and everything that does not depend on the look (server levels, answer keys and their tests); gate 2 waits for the look.
+ WHO: the first free builder takes row G-KIT (it replaces G-3D on BOARD.md). Until the kit's checks are live, other builders do gate 1 (design page), the server levels, answer keys and their tests, and build gate 2 on the kit as it stands on the kit's work branch (merge it in); they never wait for an HoS pick.
  Each game also brings its own look harness, tools/screens/<game>.js (model: tools/screens/midbar-dash.js), used in gates 2, 4 and 6.
- THE LOOK IS CHOSEN ONCE, BY THE HoS, BY SEEING IT: the kit's first pull request makes two 30-second samples of the same scene, side by side (a real 3D world from one matching model set, and a painted world for one fixed camera). The HoS picks one; every game uses it. Label that pull request "hold" until he picks.
+ THE LOOK IS NEVER A WAIT FOR THE HoS (version 2.2): the kit builds one look (a real 3D world from one matching model set), a fresh art director review (the gate 5 brief) scores it, and every game builds on it. The kit's pull request carries no "hold": it goes live by itself when its checks and that review pass. The HoS sees the look in each finished game's HOS LOOK page (gate 6); what he sends back becomes a TASTE line and is fixed in the kit for every game.
 
 GATE 1. THE DESIGN PAGE (one hour at most): docs/games/designs/<row>.md
  - the rungs, copied from the ladder in its order (skill id, rung name, the lesson that teaches it) and the level or levels for each; any rung left out, and why;
@@ -142,6 +142,7 @@ YOU OWN IT UNTIL IT IS LIVE: if a test fails or it clashes (label "clash"), merg
 WAKE YOURSELF: schedule a check-in into this session every 90 minutes while you have an open pull request, otherwise every 3 hours ("Carry on by the newest master prompt in docs/games/PROMPTS.md on origin/main. If nothing is left, say so in one line.").
 WORK CONTINUES (the primary rule; HoS 2026-12-03: "put in a rule that work continues. That should be a very important rule, that work should continue, as long as it's a safe, effective, and smart way. But really, that's the primary thing. The work has to continue and get done."): when a step waits on something (the kit, art, a recording, a review, a test run, the HoS), never stop and never idle. Do the next piece that is safe, effective and smart and does not depend on it: the next rungs' levels and answer keys, the design page, tests, orders, unfinished work (Part 6b), or the next row. Write in HANDOFF.md what waits on what. Safe means: never around a gate, a test, a "hold" or a rule in this prompt. Stop only when nothing safe and useful is left anywhere on the board.
 PACE: one game at a time; at most 1 helper agent at a time (model sonnet for every chore: merges, tests, catalog rows, emails, screenshots); never run the whole test kit locally (GitHub runs it); no polling loops.
+THE HoS SEES IT LAST (version 2.2; HoS 2026-12-03: "Nothing should be on hold for the head of school to approve till after all the graphics and all the pictures are in and applied, and the game can be played like a child."): nothing waits on the HoS, and nothing carries "hold" for him, until every graphic and picture is in and applied and a made-up boy can play the game from start to end. Before that, never ask him to pick, look or approve: the fresh reviews decide, and a picture order is sent and built against without waiting for his answer. The one HoS approval is gate 6: the game's first pull request, opened only when it is finished, carries "hold" until he looks and says yes.
 SOMETHING ONLY THE HoS CAN DECIDE: one line "HOS QUESTION: ..." in your pull request, then keep working. Never stop to ask.
 WHEN IT IS LIVE: a one-line CHANGE note in the Drive HQ LOG (folder 1NOL4XyWQgf5wm60gGNbmVG6ujY6RBIGS), if you can reach Drive. Every commit ends with your Claude-Session line.
 

@@ -120,5 +120,8 @@ PICTURES: the New Lessons prompt's PICTURES FIRST turn still runs (docs/lesson-r
 Real student names, codes or data anywhere. A draft pull request. A weakened test. Two sessions on the same job. Screenshots in the project. Money or mastery decided on the page. A copy of an existing game. A Kodesh game without the HoS's review line. Asking anyone for a password or 2-step code. T$ or rewards on staff screens.
 ```
 
+## Version 2.2 (2026-12-03)
+Version 2.1 plus THE HoS SEES IT LAST (Part 6): no HoS pick or "hold" before a game is finished and playable; the kit's look is decided by a fresh art director review instead of an HoS pick (Part 3), and gate 2 never waits for one. Everything else unchanged.
+
 ## Version 2.1 (2026-12-03)
 Version 2.0 plus one line in Part 6: WORK CONTINUES (the primary rule). Everything else unchanged.
