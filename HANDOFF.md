@@ -1,4 +1,4 @@
-ROW: G-KIT · WORK BRANCH: claude/work-game-G-KIT-2 (taken over 2026-12-03 07:21 UTC by https://claude.ai/code/session_012aQwkz9B1hYghUaQ3RKNTm from claude/work-game-G-KIT-1, quiet since 05:20) · GATE REACHED: 0 (in progress: look picked; game checks server half done; browser half, world, voice, director not built yet)
+ROW: G-KIT · WORK BRANCH: claude/work-game-G-KIT-2 (taken over 2026-12-03 07:21 UTC by https://claude.ai/code/session_012aQwkz9B1hYghUaQ3RKNTm from claude/work-game-G-KIT-1, quiet since 05:20) · GATE REACHED: 0 (first kit pull request open with hold: https://github.com/tashbar-baltimore/tashbar-app/pull/1322; world, voice, director and checks in first versions)
 
 DONE
 - The look is chosen by the HoS from two 30-second samples of the same scene: **Look A, a real 3D world with painted surfaces** ("Yeah, definitely A.", 2026-12-03, in session https://claude.ai/code/session_01DTZeS7e71Nio4udSRQpGSU). Rules: docs/games/ART-BIBLE.md.
@@ -16,7 +16,7 @@ NEXT
 1. DONE except: B7 as a gate (needs the stage's own frame counter and flat fallback), and the voice-lead measure (B5's 3 s before the doors) for moving games through window.GAMECHECK once the kit's voice.js exists. Old text: each game exposes window.GAMECHECK = { start(level), log() } returning the same log shape as tools/midbar-3d/src/check.js ckReport(); measure B1, B3, B4, B5, B6, B7 (B11 and the answer key are done in server()). Without GAMECHECK, drive the core itself (TLGAME.open with a stubbed google.script.run as tests/lib/games.js page() does) and measure what the core shows: answers a minute, feedback time (wrap world.answer), the question card's font size (48 px / 40 px phone), a spoken line per item, no page errors or TODO text. First run it on the live Sky Bridges (G-CORE) game.
 2. The world, still to add: dunes and far layers (hills, mesas) as shapes with painted textures; one-draw batches for many small things (InstancedMesh with a texture); the director's camera moves; the dash-* pictures once they are on main.
 3. Use them: a first kit scene (tools/game-kit/demo: the oasis test scene on TLStage with TLVoice and TLDirector, three set pieces) and window.GAMECHECK for moving games (voice lead from the log, answer px over 2.5 s) so tests/lib/gamecheck.js measures B5's 3 s lead and the 60 px / 2.5 s reading rule.
-4. First kit pull request "Games G-KIT: ...", label hold.
+4. Pull request #1322 (hold): watch its test check; fix any failure on this branch (merge origin/main, never rebase). The HoS decides when hold comes off.
 
 DECIDED
 - Look A (HoS). Painted textures are made from the school's own pictures plus code; models in code are textured, never plain.
