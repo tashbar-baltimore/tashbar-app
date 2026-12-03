@@ -392,7 +392,10 @@ function go(id){ const d=PL.find(x=>x.id===id); if(!d) return false; landed=null
    The same plan the map uses (GameMap plan(ws): Today's list, or 3 rounds, or nothing left to do). null when the map is not there yet. */
 function workDone(){ try{ const S=window.GM_STATE&&GM_STATE(); if(!S||!S.P) return null; return !!S.P.open; }catch(e){ return null; } }
 /* THE SEAM: lessons open only through startMission (via the map's own Play). The shell's pages close first; the lesson draws its own frame. */
-function openLesson(id){ closeAll(); if(typeof window.GM_PLAY==='function') return window.GM_PLAY(id); }
+function openLesson(id){ closeAll();
+ /* GAMES ARE CURRICULUM (school 2026-12-02): a line of today's list that IS a game ('GAME.<id>', DailyPlan.js) opens the game itself; closing it refreshes his day */
+ const g=/^GAME\.([a-z0-9_-]+)$/.exec(String(id||'')); if(g&&window.TLGAME&&TLGAME.has(g[1])) return TLGAME.open(g[1],{from:'today',onClose:function(){ try{ if(window.SHK&&typeof SHK.refreshDay==='function') SHK.refreshDay(); }catch(e){} }});
+ if(typeof window.GM_PLAY==='function') return window.GM_PLAY(id); }
 document.addEventListener('click',e=>{ const t=e.target; if(!t||!t.closest) return;
  const g=t.closest('[data-shgo]'); if(g){ e.preventDefault(); go(g.getAttribute('data-shgo')); return; }
  const a=t.closest('[data-shk]'); if(!a) return; const box=a.closest('.shk-page,.shk-pop'); if(!box) return; const id=box.id.replace(/^shk-/,''), k=a.getAttribute('data-shk');

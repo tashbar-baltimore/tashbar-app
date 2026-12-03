@@ -27,6 +27,9 @@ GC_GAMES.sky = {
 ```
 The server never trusts the page: it re-checks every answer with `answer()`, and refuses an item that is not in its level.
 
+## A game is curriculum: today's list (school 2026-12-02)
+Every skill id your game lists as a key of `masters` joins the boy's day by itself (`src/DailyPlan.js` `tdlGameFor_`): when his next Reading, Writing or Math step is that lesson and he still has a level open in your game, his line for that subject IS your game (item `game: { id, name, skill: 'GAME.<id>' }`), the home's Start opens `TLGAME.open(id, { from: 'today' })`, and one full round (`GC.MIN_Q`+ answers, the core counts it in `st.days[day].f`) covers the line. So list in `masters` exactly the skills your game really teaches. Nothing else to wire.
+
 ## Server calls (the core)
 - `gcMine(token, sid, game)` -> `{ ok, game, name, grade, target, levels:[{id, name, ch, op, skill, items, state:'new'|'working'|'placed'|'mastered', best, days}], chapters, boss, cur, placed, today:{cents, cap, rounds, ms}, rates, masteredSkills }`
 - `gcSave(token, sid, game, round)` with `round = { id, mode:'place'|'play'|'boss', lv (a level id; a chapter id for boss), push, answers:[{lv, d, g, ms, h}] }` (at most 40 answers; h = he opened How to do it) -> `{ ok, paid:[{why, cents}], cents, bad, today, best, newBest, qualified, mastered:[levels], placedNow:[levels], bossWon, masteredSkills:[ids], levels, cur, boss, balance }`

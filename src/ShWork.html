@@ -31,12 +31,13 @@ function srvMast(){ const m=M(); if(!m) return {}; if(MC.has(m)) return MC.get(m
 function mast(id){ const s=st(), x=s&&s.skills&&s.skills[id]; return !!(x&&x.m)||!!srvMast()[id]; }
 function known(id){ const m=M(); return !!(m&&m.lc&&m.lc.known&&m.lc.known.indexOf(id)>=0)&&!mast(id); }
 function done(id){ return mast(id)||known(id); }
-function lcOf(w){ return w&&!w.isK&&w.now&&typeof window.tlLevelCheckFor==='function'?window.tlLevelCheckFor(w.now):null; }
+function lcOf(w){ return w&&!w.isK&&w.now&&!/^GAME\./.test(String(w.now))&&typeof window.tlLevelCheckFor==='function'?window.tlLevelCheckFor(w.now):null; }
 /* HoS 2026-12-01 ("take out all pathfinder tests and pre lesson checks for now"): the level check no longer comes first (PathfinderCard.html
    PF_LC_BEFORE, default 'off'). Start opens his lesson; the "Level check" stop and a quiet "Level check" button open it BY CHOICE. */
 const lcFirst=()=>window.PF_LC_BEFORE!=='off';
-function lcByChoice(id){ stopSay(); return typeof window.tlLevelCheckByChoice==='function'?window.tlLevelCheckByChoice(id,K.openLesson):K.openLesson(id); }
-function nm(id){ const m=M(), n=m&&m.names&&m.names[id]; if(n) return n; try{ if(typeof BANK_ALL!=='undefined'&&BANK_ALL[id]&&BANK_ALL[id].name) return [BANK_ALL[id].name,'']; }catch(e){} return [String(id),'']; }
+function lcByChoice(id){ stopSay(); return typeof window.tlLevelCheckByChoice==='function'&&!/^GAME\./.test(String(id))?window.tlLevelCheckByChoice(id,K.openLesson):K.openLesson(id); }
+const GNAME={};   /* GAMES ARE CURRICULUM (DailyPlan.js item.game): 'GAME.<id>' -> the game's name, for the line that IS the game */
+function nm(id){ if(GNAME[id]) return [GNAME[id],'']; const m=M(), n=m&&m.names&&m.names[id]; if(n) return n; try{ if(typeof BANK_ALL!=='undefined'&&BANK_ALL[id]&&BANK_ALL[id].name) return [BANK_ALL[id].name,'']; }catch(e){} return [String(id),'']; }
 const realLevel=n=>!!(n[1]&&/ Level \d+$/.test(n[1]));
 function day(at){ const d=new Date(Number(at)||0); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
 const today=()=>day(Date.now());
@@ -72,7 +73,10 @@ function lineWorld(it,ws){ const live=ws.filter(w=>w.now);
 function listPlan(ws){ const d=tdlData(); if(!d||!d.on||!Array.isArray(d.items)) return null;
  const loc=localToday(), rounds=[]; let dn=0, total=0;
  d.items.forEach(it=>{ const n=Math.max(0,Number(it.n)||0), ids=(it.ids||[]).slice(); (loc[it.k]||[]).forEach(id=>{ if(ids.indexOf(id)<0) ids.push(id); });
-  const got=ids.slice(0,n), w=lineWorld(it,ws);
+  const got=ids.slice(0,n), g=it.game&&it.game.id?it.game:null, w0=lineWorld(it,ws);
+  /* GAMES ARE CURRICULUM (school 2026-12-02): when the server says this line is a game, its open step opens the game (one full round covers it) */
+  if(g){ GNAME[g.skill]=String(g.name||g.id); }
+  const w=g?Object.assign({k:it.k,icon:(WORLDS[it.k]||['⭐'])[0],name:it.name},w0||{},{now:g.skill,ids:[g.skill],cleared:false}):w0;
   for(let i=0;i<n;i++){ if(i<got.length) rounds.push({won:true,id:got[i],k:it.k,name:it.name}); else rounds.push({w:stepOf(w,i-got.length),k:it.k,name:it.name}); }
   dn+=got.length; total+=n; });
  /* open (the bonus round) only when the SERVER says the whole list is done: a row can turn done here first, the bonus is the server's */
