@@ -50,7 +50,7 @@
       '#tlg .tlg-pad .tlk{min-height:clamp(52px,8vh,66px);font-size:28px;font-weight:700;margin:0;width:100%}',
       '#tlg .tlg-pad .tlg-wide{grid-column:span 3}',
       '#tlg .tlg-help{margin-top:10px}',
-      '#tlg .tlg-keys{grid-template-columns:repeat(2,minmax(130px,210px))}#tlg .tlg-keys.tlg-long{grid-template-columns:minmax(220px,380px)}',
+      '#tlg .tlg-keys{grid-template-columns:repeat(2,minmax(110px,150px))}#tlg .tlg-keys.tlg-long{grid-template-columns:minmax(200px,300px)}',
       '#tlg .tlg-keys .tlk{font-size:clamp(20px,3.2vh,28px);white-space:normal;line-height:1.15;min-height:clamp(56px,9vh,74px)}#tlg .tlg-c{display:flex}#tlg .tlg-c>.tlk{flex:1}',
       '#tlg .tlg-c-off{opacity:.4}#tlg .tlg-c-right{border-radius:18px;box-shadow:0 0 0 4px #1f8a4c}',
       '#tlg .tlg-q.long{font-size:clamp(22px,3.6vh,32px);white-space:normal;line-height:1.35;letter-spacing:0;font-weight:600;max-width:640px}#tlg .tlg-q.long .tlg-in{min-width:3em}#tlg .tlg-q mark{background:#ffe9a8;color:inherit;border-radius:6px;padding:0 4px}',
@@ -94,7 +94,7 @@
   /* MY KINGDOM (row G-META, src/GameKingdomUI.html): the one map of every game, opened from the core's map screen and from a round that mastered
      something; it shows only when the Kingdom page is loaded */
   function kingdomBtn(label) { return W.TLKINGDOM && W.TLKINGDOM.open ? K().quiet(label, 'data-tlg="kingdom"') : ''; }
-  function world(fn, a) { try { var w = GAMES[S.id].world; if (w && w[fn]) w[fn](a, S.api); } catch (e) { try { console.error('TLGAME world', fn, e); } catch (x) {} } }
+  function world(fn, a) { try { var gw = GAMES[S.id].world; if (gw && gw[fn]) gw[fn](a, S.api); } catch (e) { try { console.error('TLGAME world', fn, e); } catch (x) {} } }
 
   function top(title, extra) {
     var k = K();
@@ -172,7 +172,7 @@
   }
   function nextItem() {
     var R = S.round; R.item = chooseItem(); if (R.item.lv === R.lv) R.onLv++; R.last = JSON.stringify([R.item.lv, R.item.d]); R.typed = ''; R.helped = false; R.t0 = now(); R.lock = false;
-    R.choices = null; if (choicy()) { try { R.choices = (GAMES[S.id].choices(R.item) || []).map(String).slice(0, 4); } catch (e) { R.choices = []; } if (R.choices.indexOf(String(R.item.a)) < 0) R.choices = [String(R.item.a)].concat(R.choices.slice(0, 3)); }   /* the right key is always on the ring */
+    R.choices = null; if (choicy()) { try { R.choices = (GAMES[S.id].choices(R.item) || []).map(String).slice(0, 4); } catch (e) { R.choices = []; } if (R.choices.indexOf(String(R.item.a)) < 0) { R.choices = R.choices.slice(0, 3); R.choices.splice(rnd(R.choices.length + 1), 0, String(R.item.a)); } }   /* the right key is always on the ring */
     S.screen = 'play'; drawPlay(); world('item', R.item);
     try { requestAnimationFrame(function () { requestAnimationFrame(function () { if (S && S.round === R && !R.typed) R.t0 = now(); }); }); } catch (e) {}   /* his clock starts when the fact is really on screen (playtest #1252) */
   }
@@ -330,7 +330,7 @@
     if (!S) return;
     if (S.screen === 'saving') return;   /* saving: the game closes itself when the save comes back */
     if (S && S.round && S.round.answers.length && (S.screen === 'play' || S.screen === 'how')) { S.closeAfter = true; return endRound(); }   /* never throw away answers he already gave */
-    try { var w = GAMES[S.id].world; if (w && w.destroy) w.destroy(S.api); } catch (e) {}
+    try { var gw = GAMES[S.id].world; if (gw && gw.destroy) gw.destroy(S.api); } catch (e) {}
     document.removeEventListener('keydown', onKey, true);
     var r = el(); if (r) r.remove(); document.body.classList.remove('tlg-on');
     var back = S && S.onClose; S = null; sfx('close');
