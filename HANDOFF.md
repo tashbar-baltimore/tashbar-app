@@ -19,7 +19,7 @@ DECIDED:
 - No pull request until gate 5; its first pull request carries "hold" until the HoS says yes (gate 6).
 
 OPEN:
-- 2026-12-03 09:58 check-in: still active, not abandoned. The HoS picked Look A (painted; G-KIT work branch). The kit is open as #1322, not live yet. Gate 2 starts when #1322 is live: the lock-steps scene in Look A on the kit.
+- 2026-12-03 12:58: the kit (#1322) is open and waits for the HoS's yes; Look A (painted) is picked. After 3 quiet check-ins this session stopped scheduling them (master prompt 2.0, Part 6c). Whoever comes next (this session or a takeover): when #1322 is live, start NEXT step 1 (gate 2, the lock-steps scene in Look A on the kit).
 
 RUN:
 - node -e "const g=require('./tests/lib/games.js').server(); console.log(g.fails)"
