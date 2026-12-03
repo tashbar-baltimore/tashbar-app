@@ -31,6 +31,7 @@ DECIDED
 - Single sounds use the app's sound spellings ("mmm", "sss", "tuh") until the recorded sounds order arrives.
 
 OPEN
+- 2026-12-03 14:20 look run (grade 3, new pines and tiles): no errors; 14 answers a minute on a Chromebook, 15 on a phone. Slow Chromebook (CPU 4x) = 5 fps, and the kit's step-down waits for 90 frames (~18 s per step at 5 fps). Reported to the kit owner on #1322 (judge on time, not frame count); a kit fix, not this branch.
 - FOR G-KIT (their session could not be reached 2026-12-03 09:05): (1) the core capped choice tiles at 28 px, so no choices game passes the kit's B4 (48 px); this branch adds register({ bigKeys: true }) (see DONE), and The Word Tower could switch it on. (2) The kit has no loader for the shared characters (art/models/game-boy.glb); until it does, Snowline is first person with no skier body.
 - Recording order (44 sounds) and picture order (sign runs, ch. 3+) still to send.
 - GK_REGIONS 'echo' has games ['snow'] (name still 'The Echo Valley': fine for a listening game; rename only with the My Kingdom owner).
