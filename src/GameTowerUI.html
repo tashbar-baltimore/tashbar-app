@@ -56,7 +56,7 @@
     var d = it.d, k = lvKind(it);
     if (it.op === 'gap') {
       var look = [d[1], d[2], d[3]].map(function (w) { return w === d[1] ? '<b style="color:#1f8a4c">' + esc(w) + '</b>' : '<span style="color:#8a94a6">' + esc(w) + '</span>'; }).join(' · ');
-      return '<div>' + esc(fill(d[0], d[1])) + '</div>' + (k === 'L' && d[4] ? '<div><b>Tip:</b> ' + esc(d[4]) + '</div>' : '<div>Look closely: ' + look + '</div>');
+      return k === 'L' && d[4] ? '<div><b>Tip:</b> ' + esc(d[4]) + '</div>' : '<div>Look closely: ' + look + '</div>';
     }
     if (it.op === 'part') return '<div><b>' + esc(d[2]) + '</b> means ' + esc(PM[d[2]] || '') + '.</div><div>' + esc(partOf(d, d[2])) + ' = <b>' + esc(joined(d)) + '</b>: ' + esc(d[0]) + '.</div>';
     if (it.op === 'clue') return '<div><b>' + esc(starWord(d[0])) + '</b> means ' + esc(d[1]) + '.</div><div>The clue: <u>' + esc(d[5]) + '</u>.</div>';
@@ -159,13 +159,13 @@
       '<circle cx="15" cy="20" r="5" fill="none" stroke="#d9a63a" stroke-width="2.2"/><path d="M15 25 L15 33 M15 30 L18 30" stroke="#d9a63a" stroke-width="2.2"/></g>';
   }
   function mapTop(v) {
-    var chs = v.chapters || [], cur = lvObj(v.cur) || null, n = chs.length, W = 360, fh = 34, H = n * fh + 70;
+    var chs = v.chapters || [], cur = lvObj(v.cur) || null, n = chs.length, W = 440, fh = 24, H = n * fh + 60;
     var floors = chs.map(function (c, i) {
       var y = H - 20 - (i + 1) * fh, done = chDone(v, c), here = cur && cur.ch === c.id, won = v.boss && v.boss[c.id];
       var fillC = done ? '#f4cf62' : here ? '#cfe3f7' : '#d7dde6', stroke = here ? '#1d5fa8' : '#8a7a5a';
-      var win = [0, 1, 2].map(function (k) { return '<rect x="' + (150 + k * 22) + '" y="' + (y + 8) + '" width="12" height="16" rx="6" fill="' + (done ? '#fff3c4' : here ? '#ffe9a8' : '#a9b3c2') + '"/>'; }).join('');
+      var win = [0, 1, 2].map(function (k) { return '<rect x="' + (150 + k * 22) + '" y="' + (y + 5) + '" width="12" height="12" rx="6" fill="' + (done ? '#fff3c4' : here ? '#ffe9a8' : '#a9b3c2') + '"/>'; }).join('');
       return '<rect x="120" y="' + y + '" width="120" height="' + (fh - 2) + '" rx="4" fill="' + fillC + '" stroke="' + stroke + '" stroke-width="' + (here ? 3 : 1.5) + '"/>' + win +
-        '<text x="250" y="' + (y + 21) + '" font-size="13" fill="#33435a">' + esc(c.name) + (won ? ' ★' : '') + '</text>';
+        '<text x="250" y="' + (y + 16) + '" font-size="13" fill="#33435a">' + esc(c.name) + (won ? ' ★' : '') + '</text>';
     }).join('');
     var allWon = chs.length && chs.every(function (c) { return v.boss && v.boss[c.id]; }), ty = H - 20 - n * fh;
     var clock = '<circle cx="180" cy="' + (ty - 18) + '" r="18" fill="' + (allWon ? '#ffe08a' : '#e9edf3') + '" stroke="#8a7a5a" stroke-width="2"/><path d="M180 ' + (ty - 18) + ' L180 ' + (ty - 30) + ' M180 ' + (ty - 18) + ' L189 ' + (ty - 14) + '" stroke="#33435a" stroke-width="2.5" stroke-linecap="round"/>';
@@ -173,8 +173,8 @@
     var ring = '<g transform="translate(40 ' + (H - 40) + ')"><circle cx="0" cy="0" r="14" fill="none" stroke="#c9a24a" stroke-width="3"/>' + v.levels.map(function (l, i) {
       var a = i / v.levels.length * Math.PI * 2, x = Math.cos(a) * 14, y = Math.sin(a) * 14, on = l.state === 'mastered';
       return on ? '<path d="M' + x.toFixed(1) + ' ' + y.toFixed(1) + ' l' + (Math.cos(a) * 12).toFixed(1) + ' ' + (Math.sin(a) * 12).toFixed(1) + '" stroke="#d9a63a" stroke-width="3" stroke-linecap="round"/>' : ''; }).join('') + '</g>';
-    var svg = '<svg class="tw-tower" viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="max-width:420px;display:block;margin:0 auto" role="img" aria-label="The Word Tower: ' + chs.filter(function (c) { return chDone(v, c); }).length + ' of ' + n + ' rooms open">' +
-      '<rect x="112" y="' + (ty - 4) + '" width="136" height="' + (H - ty - 12) + '" rx="8" fill="#b9a889"/>' + floors + clock + ring + keeperSvg(78, H - 70, 1) + '</svg>';
+    var svg = '<svg class="tw-tower" viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="max-width:440px;max-height:24vh;display:block;margin:0 auto" role="img" aria-label="The Word Tower: ' + chs.filter(function (c) { return chDone(v, c); }).length + ' of ' + n + ' rooms open">' +
+      '<rect x="112" y="' + (ty - 4) + '" width="136" height="' + (H - ty - 12) + '" rx="8" fill="#b9a889"/>' + floors + clock + ring + keeperSvg(80, H - 58, 0.85) + '</svg>';
     var key = cur ? cur.ch : 'done', ci = cur ? chs.map(function (c) { return c.id; }).indexOf(cur.ch) : n, seen = -1;
     try { var raw = localStorage.getItem(seenKey()); seen = raw == null ? -1 : Number(raw); if (!isFinite(seen)) seen = -1; } catch (e) {}
     var say = '', talk = '';
@@ -352,7 +352,7 @@
       },
       scene: function (o) { if (!V) return; V.mode = o.kind; V.ch = (o.level && o.level.ch) || V.ch; if (o.kind === 'map' || o.kind === 'intro') { V.lit = []; V.turned = 0; V.open = -1; V.key = null; } },
       roundStart: function (o) { if (!V) return; V.need = o.mode === 'place' ? 12 : (o.need || 20); V.lit = []; V.turned = 0; V.open = -1; V.key = null; V.mode = o.mode; V.streak = 0; V.ch = o.ch || (o.level && o.level.ch) || V.ch; twistStart({ ch: V.ch, mode: o.mode }); },
-      item: function (it) { if (V && it && it.lv) { var l = lvObj(it.lv); if (l && V.mode !== 'boss' && V.mode !== 'place') V.ch = l.ch || V.ch; } },
+      item: function () {},   /* the room stays the round's own room, even for a review lock from an earlier door */
       answer: function (r, api) {
         if (!V) return;
         V.key = { t: V.t, ok: !!r.ok }; V.streak = r.ok ? (r.streak || 0) : 0;
