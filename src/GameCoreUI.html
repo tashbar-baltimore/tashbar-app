@@ -52,6 +52,7 @@
       '#tlg .tlg-help{margin-top:10px}',
       '#tlg .tlg-keys{grid-template-columns:repeat(2,minmax(110px,150px))}#tlg .tlg-keys.tlg-long{grid-template-columns:minmax(200px,300px)}',
       '#tlg .tlg-keys .tlk{font-size:clamp(20px,3.2vh,28px);white-space:normal;line-height:1.15;min-height:clamp(56px,9vh,74px)}#tlg .tlg-c{display:flex}#tlg .tlg-c>.tlk{flex:1}',
+      '#tlg .tlg-keys.tlg-big{grid-template-columns:repeat(2,minmax(150px,240px))}#tlg .tlg-keys.tlg-big.tlg-big1{grid-template-columns:minmax(260px,440px)}#tlg .tlg-keys.tlg-big .tlk{font-size:clamp(40px,6.4vh,54px);min-height:clamp(72px,10.5vh,92px);font-weight:800;white-space:nowrap}',   /* register({bigKeys:true}): short answers at reading size (B4: 48 px at 1366x768, 40 px on a phone) */
       '#tlg .tlg-c-off{opacity:.4}#tlg .tlg-c-right{border-radius:18px;box-shadow:0 0 0 4px #1f8a4c}',
       '#tlg .tlg-q.long{font-size:clamp(22px,3.6vh,32px);white-space:normal;line-height:1.35;letter-spacing:0;font-weight:600;max-width:640px}#tlg .tlg-q.long .tlg-in{min-width:3em}#tlg .tlg-q mark{background:#ffe9a8;color:inherit;border-radius:6px;padding:0 4px}',
       '#tlg .tlg-tag{font-size:15px;font-weight:700;letter-spacing:1px;color:#8a5a12;text-transform:uppercase;margin-bottom:2px}',
@@ -68,7 +69,7 @@
       '#tlg .tlg-hud{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;pointer-events:none}',
       '#tlg .tlg-steps{text-align:left;font-size:19px;line-height:1.45;margin:10px 0}#tlg .tlg-steps li{margin:4px 0}',
       '#tlg .tlg-ex{background:#fff7dd;border-radius:14px;padding:10px 14px;font-size:18px;margin-top:8px}',
-      '@media (max-width:600px){#tlg .tlg-keys{grid-template-columns:repeat(2,minmax(0,1fr))!important}#tlg .tlg-keys.tlg-long{grid-template-columns:minmax(0,1fr)!important}#tlg .tlg-pad{grid-template-columns:repeat(3,minmax(0,1fr));width:92vw;box-sizing:border-box}#tlg .tlg-pad .tlk{min-width:0;padding-left:4px;padding-right:4px}#tlg .tlg-hud{display:none}#tlg .tlg-top{padding:10px 56px 0}#tlg .tlg-card{min-width:0;width:92vw;padding:12px 14px}}',
+      '@media (max-width:600px){#tlg .tlg-keys{grid-template-columns:repeat(2,minmax(0,1fr))!important}#tlg .tlg-keys.tlg-big .tlk{font-size:clamp(40px,5vh,46px);min-height:64px}#tlg .tlg-keys.tlg-big5{grid-template-columns:minmax(0,1fr)!important}#tlg .tlg-keys.tlg-long{grid-template-columns:minmax(0,1fr)!important}#tlg .tlg-pad{grid-template-columns:repeat(3,minmax(0,1fr));width:92vw;box-sizing:border-box}#tlg .tlg-pad .tlk{min-width:0;padding-left:4px;padding-right:4px}#tlg .tlg-hud{display:none}#tlg .tlg-top{padding:10px 56px 0}#tlg .tlg-card{min-width:0;width:92vw;padding:12px 14px}}',
       '@media (min-width:760px) and (min-aspect-ratio:6/5){#tlg .tlg-pad{position:absolute;right:3vw;top:54%;transform:translateY(-50%);margin:0}#tlg .tlg-card{margin-right:min(30vw,380px)}}',   
       '@media (max-height:640px){#tlg .tlg-pad .tlk{min-height:46px;font-size:24px}#tlg .tlg-card{padding:10px 20px}}'
     ].join('\n'); document.head.appendChild(s);
@@ -190,7 +191,7 @@
     if (R.choices) {   /* CHOICES (G-E1W): 2-4 big tiles from the button kit; a tap (or the keys 1-4) is the answer; no Check */
       var longC = R.choices.some(function (c) { return c.length > 14; });
       R.choices.forEach(function (c, i) { var st0 = fix ? (c === String(it.a) ? ' tlg-c-right' : ' tlg-c-off') : ''; keys += '<div class="tlg-c' + st0 + '">' + k.quiet(c, 'data-tlg="c" data-c="' + i + '" aria-keyshortcuts="' + (i + 1) + '"') + '</div>'; });
-      pad = '<div class="tlg-pad tlg-keys' + (longC ? ' tlg-long' : '') + '" role="group" aria-label="Choose one">' + keys + '</div>';
+      pad = '<div class="tlg-pad tlg-keys' + (longC ? ' tlg-long' : (GAMES[S.id] && GAMES[S.id].bigKeys ? ' tlg-big' + (R.choices.some(function (c) { return c.length > 7; }) ? ' tlg-big1' : '') + (R.choices.some(function (c) { return c.length > 5; }) ? ' tlg-big5' : '') : '')) + '" role="group" aria-label="Choose one">' + keys + '</div>';
     } else {
       ['1', '2', '3', '4', '5', '6', '7', '8', '9'].forEach(function (d) { keys += k.quiet(d, 'data-tlg="k" data-k="' + d + '"'); });
       keys += k.quiet('⌫', 'data-tlg="k" data-k="del" aria-label="Delete"') + k.quiet('0', 'data-tlg="k" data-k="0"') + k.main(k.WORDS.check, 'data-tlg="k" data-k="ok"');

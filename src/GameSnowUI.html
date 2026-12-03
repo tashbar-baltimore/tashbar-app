@@ -188,6 +188,7 @@
     function rr() { rnd0 = (rnd0 * 16807) % 2147483647; return rnd0 / 2147483647; }
     P3 = { st: st, mood: mood, gates: [], poles: [], trees: [], spray: [], speed: 0, cx: 0, tx: 0, t: 0 };
     var g = st.ground('snow', 600, 8); P3.ground = g;
+    if (sc.fog && mood !== 'night') sc.fog.color.set(mood === 'day' ? '#dde7f2' : mood === 'gold' ? '#f1e4cf' : '#c9c6dc');   /* cold mountain air: far peaks read as snow, not sand */
     cam.position.set(0, 3.2, 9); cam.lookAt(0, 1.4, -12);
     /* pines: two cones of needles (painted meadow, dark), a snow cap, a wooden trunk */
     function pine(x, z, k) { var grp = new T.Group();
@@ -197,36 +198,43 @@
       grp.position.set(x, 0, z); sc.add(grp); P3.trees.push(grp); }
     for (var i = 0; i < 34; i++) { var side = i % 2 ? 1 : -1; pine(side * (8 + rr() * 10), -140 + i * 4.4 + rr() * 3, 0.8 + rr() * 0.7); }
     /* far peaks: granite with snow on top, past the fog's start */
-    for (var j = 0; j < 7; j++) { var hgt = 60 + rr() * 50, pk = st.mesh(new T.ConeGeometry(40 + rr() * 25, hgt, 7), 'granite', 4, 4, { noShadow: true }); pk.position.set(-180 + j * 60, hgt / 2 - 4, -330 - rr() * 40); sc.add(pk);
-      var top = st.mesh(new T.ConeGeometry(14, hgt * 0.32, 7), 'snow', 2, 2, { noShadow: true }); top.position.set(pk.position.x, hgt - 4 - hgt * 0.16 + 0.5, pk.position.z); sc.add(top); }
+    for (var j = 0; j < 7; j++) { var hgt = 60 + rr() * 50, pr = 40 + rr() * 25, pk = st.mesh(new T.ConeGeometry(pr, hgt, 14), 'granite', 4, 4, { noShadow: true, tint: '#8e9cb4' }); pk.position.set(-180 + j * 60, hgt / 2 - 4, -330 - rr() * 40); sc.add(pk);
+      var cr = pr * 0.43, top = st.mesh(new T.ConeGeometry(cr, hgt * 0.42, 14), 'snow', 2, 2, { noShadow: true }); top.position.set(pk.position.x, hgt - 4 - hgt * 0.21 + 0.6, pk.position.z); sc.add(top); }
     st.onFrame(function (dt) { tick3d(dt); });
     st.start();
   }
-  function spacing() { var st = P3.st, cam = st.camera, half = Math.tan(cam.fov * Math.PI / 360) * 11 * cam.aspect; return Math.max(1.8, Math.min(4.6, half * 0.62)); }
+  function spacing() { var st = P3.st, cam = st.camera, wide = cam.aspect > 1.2, half = Math.tan(cam.fov * Math.PI / 360) * 15 * cam.aspect * (wide ? 0.7 : 1); return Math.max(1.8, Math.min(4.2, half * 0.6)); }
+  /* the slope's centre sits in the free part of the screen: left of the gate tiles on a wide screen, and below the question card */
+  function frameView(cam, cv) { var w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; var wide = w / h > 1.2, ox = wide ? Math.round(w * 0.14) : 0, oy = -Math.round(h * (wide ? 0.1 : 0.04));
+    if (!cam.view || cam.view.fullWidth !== w || cam.view.fullHeight !== h || cam.view.offsetX !== ox || cam.view.offsetY !== oy) cam.setViewOffset(w, h, ox, oy, w, h); }
   function gates3d(it) {
     if (!P3) return; var st = P3.st, T = st.THREE, R = (window.TLGAME.state() || {}).round, ch = (R && R.choices) || [];
-    clearGates(); var gap = spacing(), w = Math.min(3.8, gap * 0.92), n = ch.length;
+    clearGates(); var gap = spacing(), w = Math.min(3.4, gap * 0.9), n = ch.length;
     ch.forEach(function (c, i) {
       var grp = new T.Group(), x = (i - (n - 1) / 2) * gap;
       var plate = st.plate(String(c), { w: w, h: w * 0.5, tex: 'plaster', font: "'Inter','Trebuchet MS',sans-serif" }); plate.position.y = 2.3; grp.add(plate);
       [-1, 1].forEach(function (s0) { var pole = st.mesh(new T.CylinderGeometry(0.08, 0.08, 3.4, 6), 'brass', 1, 4, { tint: i % 2 ? '#d84a3a' : '#3a6fd8' }); pole.position.set(s0 * (w / 2 + 0.1), 1.7, 0); grp.add(pole); });
       grp.position.set(x, 0, -70); st.scene.add(grp); P3.gates.push({ g: grp, plate: plate, c: String(c), x: x });
     });
-    P3.come = 0; P3.state = 'come'; P3.say = it;
+    P3.come = performance.now(); P3.state = 'come';
   }
   function clearGates() { if (!P3) return; P3.gates.forEach(function (q) { P3.st.scene.remove(q.g); q.g.traverse(function (o) { if (o.geometry) o.geometry.dispose(); }); }); P3.gates = []; }
   function plant3d(x) { if (!P3) return; var st = P3.st, T = st.THREE, grp = new T.Group();
     var pole = st.mesh(new T.CylinderGeometry(0.06, 0.06, 2.2, 6), 'brass', 1, 3, { tint: '#3a6fd8' }); pole.position.y = 1.1; grp.add(pole);
     var flag = st.mesh(new T.PlaneGeometry(0.7, 0.45), 'plaster', 1, 1, { tint: '#3a6fd8', side: T.DoubleSide }); flag.position.set(0.36, 1.95, 0); grp.add(flag);
     grp.position.set(x + 1.2, 0, 1); st.scene.add(grp); P3.poles.push(grp); if (P3.poles.length > 24) { st.scene.remove(P3.poles.shift()); } }
-  function spray3d(x) { if (!P3 || V.reduce) return; var st = P3.st, T = st.THREE; for (var i = 0; i < 14; i++) { var s0 = st.cutout(TLStage.paint('snow'), 0.18 + Math.random() * 0.2); s0.position.set(x + (Math.random() - 0.5), 0.2, 4 + Math.random()); s0.userData.v = [(Math.random() - 0.5) * 4, 2 + Math.random() * 3, 1 + Math.random() * 2]; st.scene.add(s0); P3.spray.push({ s: s0, t: 0 }); } }
+  var PUFF = null;   /* a soft round snow puff, painted once (the snow texture as a round, fading spot) */
+  function puff() { if (PUFF) return PUFF; var c = document.createElement('canvas'); c.width = c.height = 64; var x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 2, 32, 32, 30);
+    g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.55, 'rgba(240,246,255,.85)'); g.addColorStop(1, 'rgba(230,240,255,0)'); x.fillStyle = g; x.beginPath(); x.arc(32, 32, 31, 0, Math.PI * 2); x.fill(); return (PUFF = c); }
+  function spray3d(x) { if (!P3 || V.reduce) return; var st = P3.st, T = st.THREE; for (var i = 0; i < 14; i++) { var s0 = st.cutout(puff(), 0.18 + Math.random() * 0.2); s0.position.set(x + (Math.random() - 0.5), 0.2, 4 + Math.random()); s0.userData.v = [(Math.random() - 0.5) * 4, 2 + Math.random() * 3, 1 + Math.random() * 2]; st.scene.add(s0); P3.spray.push({ s: s0, t: 0 }); } }
   function tick3d(dt) {
-    if (!P3) return; var st = P3.st, cam = st.camera, k = V.reduce ? 0.5 : 1; P3.t += dt;
+    if (!P3) return; var st = P3.st, cam = st.camera, k = V.reduce ? 0.5 : 1; P3.t += dt; frameView(cam, st.canvas);
     var want = P3.state === 'pass' ? 26 : P3.state === 'come' ? 14 : 3.5; P3.speed += (want - P3.speed) * Math.min(1, dt * 3);
     var dz = P3.speed * dt * k; if (P3.ground.material.map) P3.ground.material.map.offset.y += dz / 8;   /* the snow slides under him: one texture tile is 8 world units */
     P3.trees.forEach(function (t) { t.position.z += dz; if (t.position.z > 12) t.position.z -= 152; });
     P3.poles.forEach(function (p) { p.position.z += dz; });
-    if (P3.state === 'come') { P3.gates.forEach(function (q) { q.g.position.z = Math.min(-2.5, q.g.position.z + dz * 1.6); }); if (P3.gates.length && P3.gates[0].g.position.z >= -2.5) P3.state = 'wait'; }
+    if (P3.state === 'come') { var f = V.reduce ? 1 : Math.min(1, (performance.now() - P3.come) / 2500), e = 1 - Math.pow(1 - f, 3);   /* on the clock, not the frame count: the gates are close and big within 2.5 s on any machine */
+      P3.gates.forEach(function (q) { q.g.position.z = -70 + 64 * e; }); if (f >= 1) P3.state = 'wait'; }
     else if (P3.state === 'pass') { P3.gates.forEach(function (q) { q.g.position.z += dz; }); if (P3.gates.length && P3.gates[0].g.position.z > 14) { clearGates(); P3.state = 'idle'; } }
     else if (P3.state === 'wait' && !V.reduce) P3.gates.forEach(function (q, i) { q.g.position.y = Math.sin(P3.t * 2 + i) * 0.04; });
     P3.cx += (P3.tx - P3.cx) * Math.min(1, dt * 5); cam.position.x = P3.cx * 0.85; cam.rotation.z = V.reduce ? 0 : -(P3.tx - P3.cx) * 0.04;
@@ -254,7 +262,7 @@
     id: 'snow',
     name: 'Snowline',
     subj: 'Reading', icon: '⛷️', covers: SKILLS, skills: SKILLS, blurb: 'Sounds and words: hear it, carve through the right gate',
-    input: 'choices',
+    input: 'choices', bigKeys: true,   /* the gates are one word or a number: tiles at reading size (B4) */
     words: { level: 'run', Level: 'Run', levels: 'runs', unit: 'pole', units: 'poles', Units: 'Poles', item: 'gate', trail: 'mountain', build: 'Mark', builds: 'marks', built: 'marked',
       crossed: 'Run marked!', higher: 'The sleds start up!', rule: 'Each right gate plants a pole. 20 poles mark the run.', picked: 'You carved' },
     story: { lines: ['Pinewood Hollow is snowed in, a week before Chanukah.', 'Reb Nosson, the patrol chief, needs a fast skier to mark the safe line for the sleds. Listen, and carve through the right gate.'],

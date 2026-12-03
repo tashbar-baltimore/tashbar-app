@@ -5,6 +5,7 @@
    Chromebook run (CPU 4x slower) with frames per second and the time between gates; a video of one run (OUTDIR/video-*.webm).
    Prints one line per picture and a summary (answers a minute if he takes 4 s to listen and choose; fps). */
 const S = require('../../tests/lib/screens.js'), path = require('path'), fs = require('fs'), vm = require('vm');
+/* SCALE=1 for pictures only you look at (faster: headless 3D is drawn in software) */
 const OUT = process.argv[2] || '/tmp/snowline', GRADE = Number(process.argv[3] || 3);
 fs.mkdirSync(OUT, { recursive: true });
 function view() {
@@ -30,7 +31,7 @@ function setup(o) {
 (async () => {
   const V0 = view(), lines = [];
   for (const [w, h, nm] of [[1366, 768, 'cb'], [390, 844, 'ph']]) {
-    const { browser, pg, errs } = await S.kidPage({ width: w, height: h, scale: 2, video: nm === 'cb' ? OUT : null });
+    const { browser, pg, errs } = await S.kidPage({ width: w, height: h, scale: Number(process.env.SCALE || 2), video: nm === 'cb' ? OUT : null });
     await pg.route('**/vendor/three/**', r => { const f = path.join(__dirname, '..', '..', 'web', 'vendor', 'three', path.basename(new URL(r.request().url()).pathname)); return fs.existsSync(f) ? r.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(f) }) : r.abort(); });   /* the kit's three.js, as the site serves it */
     const shot = async (n) => { await pg.waitForTimeout(450); const f = path.join(OUT, nm + '-' + n + '.png'); await pg.screenshot({ path: f }); lines.push(nm + ' ' + n); };
     const ready = () => pg.waitForFunction(() => TLGAME.state() && TLGAME.state().screen === 'play' && TLGAME.state().round && !TLGAME.state().round.lock, null, { timeout: 8000 });
@@ -45,7 +46,7 @@ function setup(o) {
     await pg.evaluate(setup, { v: V0, p: true });
     for (const id of FIRSTS) {
       await open(true); await pg.waitForSelector('#tlg [data-tlg="old"]');
-      await pg.evaluate(id => document.querySelector('#tlg [data-tlg="old"][data-lv="' + id + '"]').click(), id); await ready(); await shot('10-slope-' + id);
+      await pg.evaluate(id => document.querySelector('#tlg [data-tlg="old"][data-lv="' + id + '"]').click(), id); await ready(); await pg.waitForTimeout(2600); await shot('10-slope-' + id);
       if (id === 'A1' || id === 'J1') { await pick(false); await shot('11-miss-' + id); await pg.waitForTimeout(2300); }
       if (id === 'B1') { await pg.click('#tlg [data-tlg="how"]'); await shot('12-how-' + id); await pg.click('#tlg [data-tlg="unhow"]'); }
     }

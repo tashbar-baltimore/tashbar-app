@@ -56,6 +56,7 @@ TLGAME.register({
   /* input: the core draws a number pad; input: 'choices' draws 2-4 big key tiles instead (G-E1W, 2026-12-03): choices(item) gives the words
      (the right one is always kept on the ring), a tap or the keys 1-4 is the answer, a miss says "You picked ..." and marks the right tile */
   input: 'choices', choices: function (item) { return ['were', 'where', 'wear']; },
+  bigKeys: true,   /* optional (G-E2, 2026-12-03): short choices (a word or a number) at reading size, 40-54 px (the kit's check B4: 48 px at 1366x768, 40 px on a phone); choices longer than 14 letters keep the long layout */
   show: function (item) { return { text: '7 × 8', say: '7 times 8' }; },   /* or { html: 'We {in} late.', say, long: true (a sentence: smaller, wraps), tag: 'Twin lock' }; html is the game's own escaped markup, {in} is where the answer goes */
   missSay: function (item) { return 'We were late.'; },   /* optional: what read-aloud says after a miss (default: "<say> is <answer>.") */
   words: { level: 'door', Level: 'Door', levels: 'doors', unit: 'lock', units: 'locks', Units: 'Locks', item: 'word', trail: 'tower', build: 'Open', builds: 'opens', built: 'opened', crossed: 'Door open!', higher: 'The tower wakes up!', rule: 'Each right key turns a lock. 20 locks open the door.' },   /* optional: the game's own words on the core's screens (default: The Sky Bridges' bridge, stone, fact, trail) */
