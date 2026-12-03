@@ -47,7 +47,8 @@ The teaching lessons themselves (the unit opener and each lesson's I do, we do, 
 |---|---|---|
 | Lesson practice phases and review for reading words, phonics, sight words, vocabulary | READ.PHON, READ.VOC, READ.PA | ROW G-E1W (word game), G-E2 (Sound Runner) |
 | Grammar, sentence parts, mechanics | LANG.GRAM, LANG.MECH, LANG.USE, LANG.SENT | ROW G-E3 (Sort It), G-E4 (Fix-It Detective) |
-| Place value, fractions, area and volume | MATH.PV, MATH.FRAC, MATH.GEO | ROW G-E5 (Build It) |
+| Place value, fractions, area and volume | MATH.PV, MATH.FRAC, MATH.MEAS area and volume, MATH.GEO.L07-L08 area and volume, MATH.NUM.L05.01 | ROW G-E5 (The Builders' Yard, `docs/games/designs/G-E5.md`; chapter 1 = MATH.PV.L03.01-L03.04) |
+| Skip counting by 5s, 10s and 100s; odd and even | MATH.NUM.L03.01, MATH.NUM.L03.02 | NONE yet: a number-line game (GAME-PLAN "Number-line Flyer"); the lessons' practice stays |
 | Mental math, x10/100/1000, integers, fraction-decimal-percent facts | MATH.OPS.L05, MATH.NUM.L07-L09 | ROW G-E1X |
 | Multi-digit carry and borrow (Block Builders workbook, `src/BlockBuilders.js`) | MATH.OPS (multi-digit) | NONE yet: name a row |
 | Maps, timelines, people and events | SS.GEO, SS.HIST, SS.JHIST | ROW G-E6 |
