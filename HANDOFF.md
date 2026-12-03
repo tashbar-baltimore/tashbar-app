@@ -10,7 +10,7 @@ DONE
 NEXT
 1. Gate 1: a fresh reviewer agent checks docs/games/designs/G-E4.md against PROMPTS.md Parts 1-3 and TASTE.md; fix what it finds.
 2. Chapter 3 bank: C1 (capitals, end marks, list commas; chains of single fixes) and Q1 (talking marks: needs the 'line' kind in answer()).
-3. Core inputs 'spot' and 'blocks': built on branch claude/work-game-core-inputs-1 (src/GameCoreUI.html inputFor/spot/blocks, curly-quote same rule in GameCore.js gcSame_, test 3b3 in tests/lib/games.js page()); open its pull request once the browser test passes. Then src/GameCaseUI.html once G-KIT's world is on main.
+3. Core inputs 'spot' and 'blocks': pull request https://github.com/tashbar-baltimore/tashbar-app/pull/1311 (branch claude/work-game-core-inputs-1, in tests). When it is live, merge origin/main into this branch. Then src/GameCaseUI.html (inputFor: spot for spot, blocks for type, choices for fix and pick) once G-KIT's world is on main.
 4. Grow M1-M3 to ~40 documents each.
 
 DECIDED
@@ -23,8 +23,10 @@ DECIDED
 - src/GameCase.js ships ONLY with its page in the game's first (held) pull request: GC_GAMES.masters alone would make a boy's Writing line a game with no screen (src/DailyPlan.js tdlGameFor_).
 
 OPEN
+- #1311 (core inputs) must pass and go live; owner: this row. Check-ins every 90 min while it is open.
 - Needs G-KIT (director, world, gamecheck) before gate 3.
 - HOS QUESTION (for the pull request): none yet.
 
 RUN
+- Games page test alone (no full kit): node <scratch>/games-only.js, a copy of tests/run.js up to kidTests that opens the kid page and runs tests/lib/games.js page(pg) (about 4 min).
 - node -e "const r=require('./tests/lib/gamecase.js').server(); console.log(r.fails, r.oks)"  /  the game's look harness tools/screens/case-files.js (to make)
