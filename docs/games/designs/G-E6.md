@@ -13,9 +13,9 @@ The game runs from **SS.GEO.L02.01** (its first rung) to **SS.HIST.L09.02** (its
 
 | # | Rung (skill id) | Rung name, the lesson that teaches it | Level(s) | Item kinds | Masters? |
 |---|---|---|---|---|---|
-| 1 | SS.GEO.L02.01 | North, South, East, West | A1 Four ways, A2 Steer by the sun | heading | yes |
-| 2 | SS.GEO.L02.02 | Map Keys | A3 Read the key | key, word | yes |
-| 3 | SS.HIST.L02.01 | Calendars and Time | A4 The week and the year | slot, word | evidence |
+| 1 | SS.GEO.L02.01 | North, South, East, West | A1 Four ways, A2 Go around (turns and the sun) | heading, relate | yes |
+| 2 | SS.GEO.L02.02 | Map Keys | A3 Read the key | key, relate, word | yes |
+| 3 | SS.HIST.L02.01 | Calendars and Time | A4 The week and the year | wheel, slot | evidence |
 | 4 | SS.GEO.L03.01 | Continents and Oceans | B1 The seven continents, B2 The five oceans | place | yes |
 | 5 | SS.GEO.L03.02 | Land and Water | B3 Islands, rivers and mountains | landform | yes |
 | 6 | SS.GEO.L03.03 | Globe and Map | B4 Globe, map and equator | place, word | yes |
@@ -26,7 +26,7 @@ The game runs from **SS.GEO.L02.01** (its first rung) to **SS.HIST.L09.02** (its
 | 10 | SS.HIST.L04.01 | Baltimore's Story | C3 Baltimore's years | slot, year, deliver | evidence |
 | 11 | SS.JHIST.L04.01 | Jews in Baltimore | C4 Baltimore's shuls and yeshivos | slot, year, deliver | evidence |
 | 12 | SS.GEO.L05.01 | Regions of the United States | D1 The five regions | place | yes |
-| 13 | SS.GEO.L05.02 | Latitude and Longitude | D2 The grid lines, D3 Land on the crossing | grid, word | yes |
+| 13 | SS.GEO.L05.02 | Latitude and Longitude | D2 The grid lines, D3 Land on the crossing | grid, compare, word | yes |
 | 14 | SS.HIST.L05.01 | Explorers and 1492 | D4 The sea routes | slot, year, place, deliver | evidence |
 | 15 | SS.HIST.L05.02 | The Thirteen Colonies | D5 The colonies | place, year | evidence |
 | 16 | SS.JHIST.L05.01 | The First Jews in America | D6 Recife to New Amsterdam | slot, year, place | evidence |
@@ -36,7 +36,7 @@ The game runs from **SS.GEO.L02.01** (its first rung) to **SS.HIST.L09.02** (its
 | 20 | SS.JHIST.L06.01 | Haym Salomon and Jews of the Revolution | E3 Patriots | deliver, place | evidence |
 | 21 | SS.JHIST.L06.02 | Rebecca Gratz and Jewish Philadelphia | E4 Jewish Philadelphia | slot, year | evidence |
 | 22 | SS.HIST.L06.03 | A Growing Nation and the Civil War | E5 A growing nation | slot, year, place, deliver | evidence |
-| 23 | SS.GEO.L07.01 | The Middle East and Eretz Yisroel on the Map | F1 The neighbors, F2 The waters of Eretz Yisroel | place, heading | yes |
+| 23 | SS.GEO.L07.01 | The Middle East and Eretz Yisroel on the Map | F1 The neighbors, F2 The waters of Eretz Yisroel | place, heading, compare | yes |
 | 24 | SS.HIST.L07.01 | Ancient Mitzrayim | F3 Along the Nile | place, deliver | evidence |
 | 25 | SS.HIST.L07.02 | Bavel and Persia | F4 The empires in order | slot, place, deliver | evidence |
 | 26 | SS.HIST.L07.03 | Greece and the Chashmonaim | F5 Greece | slot, deliver | evidence |
@@ -57,28 +57,86 @@ The game runs from **SS.GEO.L02.01** (its first rung) to **SS.HIST.L09.02** (its
 - **SS.JHIST.L08.04 and SS.JHIST.L09.01, the Holocaust lessons:** they run in quiet mode, kept out of unit checks. They are never a game: no beacons, no stars and no streak sounds on them.
 - **The other strands between these rungs** (checked against `SS_K12`): SS.COMM.L02.01, SS.ECON.L02.01, SS.CIV.L02.01, SS.ECON.L03.01, SS.CIV.L03.01, SS.CIV.L04.01, SS.CIV.L06.01, SS.CIV.L06.02, SS.CIV.L09.01, SS.CIV.L09.02 and SS.ECON.L09.01.
   - CIV and ECON are LESSON in `docs/GAME-PLAN.md` section 3.
-  - COMM is not in this game's strands: it is about community life and what makes a community.
+  - The COMM rungs here (L02.01 My Neighborhood) are about community life, with no map or timeline question in their packs.
   - SS.COMM.L03.01, Jewish Communities Around the World, is the one COMM rung that IS in the game (row 6b): its pack questions ask where kehillos are (London in England, Antwerp in Europe), so the game lands them on the globe.
   - They all keep their lessons. A level may sit after one of them, and it never uses it.
 - **Before the first rung:** SS.GEO.L01.01, SS.HIST.L01.01 and the K-1 COMM and CIV rungs. These are Kindergarten rungs, and K-1 boys get only their own games path, never this game (L5). The first rung is directions because every later level steers by them.
 - **After the last rung:** the L10-L13 rungs (Grades 9-12: trade routes, printing, the Ottoman haven and more) are above the school's grades. They can become chapter 9 with no change to the mechanic.
 - **LK.NAV (Navi), named on the board row:** this is Kodesh. Kodesh games come after the English ones (the HoS's answers, #1299), and a Kodesh game needs its own "REVIEW: Kodesh game (HoS)" pull request. It will be its own later chapter, on the same River of Years.
 
-**Each level uses only its own rung and the rungs before it.** A history level's map is one a boy already knows: the continents from rung 4, the US from rung 12 and Eretz Yisroel from rung 23. Directions come from rung 1. A level's distractors are places or years from its own rung or earlier ones, never a later one.
+**Each level uses only its own rung and the rungs before it.**
+- A level may bring in the places and years its own rung teaches. Rung 6b, for example, brings in England, Belgium and Australia.
+- Everything else on its map comes from earlier rungs: the continents from rung 4, the US from rung 12, Eretz Yisroel from rung 23 and the directions from rung 1.
+- **Distractors are made by the game, not copied from the pack.** A wrong target is a place, year or event from the level's own rung or an earlier one. The pack's own wrong options are used only when every one of them passes that rule. For example, HIST.L05.03's "1620, 1492 or 1776" fails, because 1776 belongs to rung 18; the game uses 1607 (rung 15) instead.
 
-**The same finish line as the lesson (Part 1, item 5).**
-- Every rung's check questions are the 12 pack questions in `packs/SocialMore.html`: 3 teach, 6 practice and 3 check. About 11 of the 12 are fact questions with 3 or 4 choices, and about half the rungs also have one "put in order" question.
-- Each level's item bank holds **every one of its rung's pack questions, turned into a move**:
-  - "where" becomes a place or landform landing;
-  - "which way" becomes heading;
-  - "when" becomes a year landing;
-  - "put in order" becomes slot, once for every event in the list;
-  - "who" or "what happened" becomes deliver;
-  - a meaning question ("What is the equator?") becomes word.
-- On top of those come the generated items in section 6.
-- The answer key is the pack's own: `o[0]`, or the order of the `tiles`. Every one is re-solved by hand when the bank is built (section 6).
-- A boy who masters a level has landed every one of his rung's check questions several times, on two days, at speed.
-- The "why" and cause-and-effect questions in the BOTH rungs stay in the lessons. That is why those levels give evidence only.
+**The same finish line as the lesson (Part 1, item 5).** Each rung's check questions are its 15 pack questions in `packs/SocialMore.html` (teach, practice and check). They are about 570 in all for these 38 rungs, and each one is sorted into exactly one of three groups:
+1. **A landing in the game.** Where, which way, which is farther north, when, in what order, how far, who went where.
+2. **A word card.** A meaning question that has no place or year.
+3. **Lesson only.** A question about the lesson's own picture ("the soap bar in the water is like a what?", "the mitten picture") or a "why" question. Those are reasoning, so they stay a lesson (Part 1, item 1).
+
+**The rule that makes it a game, not a quiz:**
+- **On a GEO rung,** a meaning question becomes a landing whenever the thing can be found on the map: the definition is the destination.
+  - "Land with water all around it is a what?" becomes "Land on the land with water all around it". He lands on the island, and the voice says "An island!".
+  - "Which lines go north to south?" becomes "Land on a line of longitude".
+  - "What color is water on a map?" becomes "Land on what blue shows".
+  - The other direction is drilled too: "Land on the peninsula".
+- **Word cards are capped:** at most 1 item in 6 of a round, and at most 3 different cards per level.
+- **A GEO level masters its rung only if no more than 2 of its 15 pack questions are lesson-only.** By the first count below, every GEO rung passes. A GEO rung that fails when the bank is built becomes evidence-only, and the page is updated.
+- **HIST and JHIST rungs** (BOTH rows) are evidence-only. The game does its half: the order, the years, the places, and who went where. Their other fact and "why" questions stay with the lesson, which is where the rung is mastered. The table shows how much of each rung the game does.
+
+**The bank file** (`src/GameMapsBank.js`, built at gate 3) lists every one of these pack questions with its game form, or "lesson only: <reason>". A test fails if a pack question for a game rung is missing from the bank, or if a GEO level breaks the rule above.
+
+**First count, by script, of each rung's 15 pack questions.** The bank file makes it exact.
+- "Landing" counts where, which way, when, order, how far, and who went where.
+- "Word" counts the GEO meaning questions that will be turned into landings, then the true word cards that are left.
+
+| Rung | Landing | Word (GEO: becomes a landing / left as a card) | Lesson only |
+|---|---|---|---|
+| GEO.L02.01 directions | 14 (heading 9, relate 3, order 2) | 1 / 0 | 0 |
+| GEO.L02.02 map keys | 3 | 12 / 2 ("What does a label tell you?", "Why a key?") | 1 |
+| HIST.L02.01 calendar | 10 (on the year wheel) | 5 (months and days: landings on the wheel) | 0 |
+| GEO.L03.01 continents and oceans | 9 | 6 / 2 ("How many continents?", "How many oceans?") | 0 |
+| GEO.L03.02 land and water | 1 | 13 / 0 (every one is a landform landing) | 1 |
+| GEO.L03.03 globe and map | 4 | 10 / 3 (flat or round, which to carry) | 1 |
+| COMM.L03.01 kehillos | 9 | 4 | 2 |
+| HIST.L03.01 timelines | 15 | 0 | 0 |
+| GEO.L04.01 Maryland | 10 | 4 / 1 (the rockfish) | 1 |
+| GEO.L04.02 scale | 12 (scale) | 1 / 1 (the ruler) | 2 |
+| HIST.L04.01 Baltimore | 7 | 5 | 3 |
+| JHIST.L04.01 Jews in Baltimore | 9 | 5 | 1 |
+| GEO.L05.01 regions | 10 | 4 / 2 (how many states, how many regions) | 1 |
+| GEO.L05.02 latitude and longitude | 6 | 9 / 2 (hot near the equator; two lines find one place) | 0 |
+| HIST.L05.01 explorers | 9 | 6 | 0 |
+| HIST.L05.02 colonies | 7 | 7 | 1 |
+| JHIST.L05.01 first Jews | 8 | 6 | 1 |
+| HIST.L05.03 Pilgrims | 9 | 5 | 1 |
+| HIST.L06.01 road to revolution | 5 | 7 | 3 |
+| HIST.L06.02 Declaration | 6 | 9 | 0 |
+| JHIST.L06.01 Haym Salomon | 8 | 1 | 6 |
+| JHIST.L06.02 Jewish Philadelphia | 7 | 5 | 3 |
+| HIST.L06.03 growing nation | 9 | 5 | 1 |
+| GEO.L07.01 Middle East | 9 | 5 / 1 (three continents meet) | 1 |
+| HIST.L07.01 Mitzrayim | 4 | 7 | 4 |
+| HIST.L07.02 Bavel and Persia | 10 | 5 | 0 |
+| HIST.L07.03 Greece | 6 | 9 | 0 |
+| HIST.L07.04 Rome | 5 | 9 | 1 |
+| JHIST.L07.01 Mishnah and Gemara | 8 | 5 | 2 |
+| JHIST.L08.01 Geonim and Rishonim | 10 | 5 | 0 |
+| HIST.L08.01 Middle Ages | 8 | 5 | 2 |
+| JHIST.L08.02 expulsions | 7 | 6 | 2 |
+| JHIST.L08.03 Poland and Lithuania | 11 | 4 | 0 |
+| HIST.L08.02 coming to America | 4 | 9 | 2 |
+| HIST.L08.03 World War I | 7 | 8 | 0 |
+| HIST.L09.01 World War II | 7 | 7 | 1 |
+| JHIST.L09.02 State of Israel | 11 | 4 | 0 |
+| HIST.L09.02 Cold War | 5 | 9 | 1 |
+
+GEO rungs this count may move: GEO.L02.02 and GEO.L04.02 sit near the line, at 1-2 lesson-only questions each, and are checked one question at a time when the bank is built.
+
+**Rungs where the game's share is small** (4-5 landings of 15: HIST.L07.01, HIST.L08.02, HIST.L06.01, HIST.L07.04 and HIST.L09.02):
+- They stay in the game, for their order and places.
+- Their levels are short: 8-item banks that mix with the rungs before them.
+- They never ask the lesson's half as word cards.
 
 ## 2. How it differs from every live and claimed game
 
@@ -103,7 +161,7 @@ What is new here:
 
 **The Map Tower** stands on the Kingdom's western cliff. Its top floor holds the **Great Globe**, and a long gallery holds the **Chronicle of Years**. One night a storm blew through the open dome. Every place-light on the Globe went dark, and the year-lanterns of the Chronicle were scattered.
 
-**Reb Ezra, the Tower's old map-maker,** gives the boy the Tower's glider: wood, canvas and brass. "Fly out. Find every place and every year again, and set its beacon. As you go, the Globe will light up behind you."
+**Reb Gedalya, the Tower's old map-maker,** gives the boy the Tower's glider: wood, canvas and brass. "Fly out. Find every place and every year again, and set its beacon. As you go, the Globe will light up behind you."
 
 **The goal:**
 - Each round lights one map: 16 beacons.
@@ -111,10 +169,10 @@ What is new here:
 - At the end, the whole Globe turns and glows, and the Chronicle's lanterns run in one line from Mitzrayim to today.
 
 **The story moments:**
-- Reb Ezra opens each chapter in 2 lines, under 15 seconds. They are read aloud and he can skip them.
+- Reb Gedalya opens each chapter in 2 lines, under 15 seconds. They are read aloud and he can skip them.
 - The opening is 8 seconds, also skippable: the dome, the dark Globe, the glider on its rail.
 
-Reb Ezra is this game's own guide (the HoS's answer: a guide for each game). He gets a new cast sheet, to be ordered: an older man in a cardigan and cap, with round glasses and a map tube.
+Reb Gedalya is this game's own guide (the HoS's answer: a guide for each game). He is not Reb Ezra (The Sky Bridges and My Kingdom), Reb Shimon (The Word Tower) or any other game's guide. He gets a new cast sheet, to be ordered: an older man in a cardigan and cap, with round glasses and a map tube.
 
 ## 4. The chapters: one stretch of the ladder each, and a new thing to DO each
 
@@ -132,7 +190,7 @@ Reb Ezra is this game's own guide (the HoS's answer: a guide for each game). He 
 **Every chapter ends with a boss round** (the core's): the chapter's rungs mixed at speed, on the chapter's hardest scene. Passing it lights that floor of the Tower.
 
 **Twists that never take a beacon away or show a timer:**
-- a crosswind that tilts the map 20 degrees (directions still hold);
+- low cloud that hides the map until the question is spoken, so he reads before he looks (north stays up: no tilted maps);
 - night flight, where the beacons glow brighter;
 - a "two in one" item where the place and the year are both asked, as separate answers.
 
@@ -153,34 +211,51 @@ Reb Ezra is this game's own guide (the HoS's answer: a guide for each game). He 
 **Calm rules:**
 - World War I, World War II and the wars in Eretz Yisroel are shown only as places on the map and years on the river: no battle, no weapons, no fire.
 - Their beacon is a plain light, with no streak burst.
+- Their item texts are plain facts ("1939: Germany invades Poland", "Pearl Harbor, Hawaii"). War words that are not a place or a year ("trenches") stay in the lesson, as lesson-only questions.
 
 ## 6. Every item kind, and how its answer is checked
 
-The server's `answer(lv, d)` returns one string. Every item is in its level's list (`items()`), and the server refuses anything else. **Every item is solved by hand when the bank is built.** A test re-derives each generated answer from the map data and the pack, and fails if any item has two right targets or none.
+The server's `answer(lv, d)` returns one string. Every item is in its level's list (`items()`), and the server refuses anything else. **Every item is solved by hand when the bank is built.** A test re-derives each generated answer from the map data and the bank, and fails if any item has two right targets, or none, among those lit.
 
 | Kind | What he sees and hears | Answer (the string) | How it is checked |
 |---|---|---|---|
-| **heading** | "Fly east" or "The lake is west of the park. Which way?" The compass rose shows N, E, S and W, and from level A2 also NE, SE, SW and NW. | `'E'` | A fixed table from the pack facts (north up, east right; the sun rises in the east). Map-based ones are computed from the map data: the bearing between two places, rounded to the nearest of 4 or 8 directions. Only items whose bearing is at least 15 degrees from a boundary are kept, so no item is a coin toss. |
-| **key** | A key card (symbol and colour = a thing), with "Land at the park." | the spot id | The valley map's spots each carry one key symbol, and the test checks that each symbol appears exactly once. |
-| **place** | "Land on Africa." "Land on the biggest ocean." "Where do Maryland's leaders work?" | the region or place id | Region polygons are real latitude and longitude outlines: the existing `MAPS` outlines in `src/CoreKitActs.html` (usa, colonies, atlantic, eretz, waters, kingdoms), plus new ones for the continents, the oceans and Maryland. A superlative or fact item ("the biggest ocean", "Maryland's capital") uses the pack's own answer, `o[0]`. A tap counts only inside the right polygon, or within 24 px of a point place (cities). |
-| **landform** | "Land on the peninsula." | the feature id | The coast scene has exactly one of each landform, and the test checks this. Its meaning comes from the pack (an island has water on all sides; a peninsula has water on three sides). |
-| **grid** | "Land at 40° N, 80° W." | `'40N80W'` | The crossings are the grid's own lines, so the answer is the label itself. Fact items ("0° longitude is called...") use the pack's `o[0]`. |
-| **scale** | "1 inch is 10 miles. The town is 4 inches away. How many miles?" | `'40'` | Computed as inches × miles per inch, with small whole numbers from the pack's examples (1 in = 10, 50 or 1 mile; 2-9 inches). It uses the core's number pad. |
-| **slot** | One event card ("1773 Boston Tea Party") and the river with the other events of that list already hung | the gap index, e.g. `'2'` | Comes from the pack's `t:'order'` tiles, which are stored in the right order. Each event of an n-event list makes one item, so a list makes n items. The answer is that event's position. A test checks every list against its years where it has them, and that the years only go up. |
-| **year** | "When did the first Jews reach New Amsterdam?" Three or four year-lanterns are lit on the river. | `'1654'` | The pack's `o[0]`. The other lanterns are years from the same rung or earlier ones, and none is within 2 years of the answer. |
-| **deliver** | A name tag boards ("Squanto"). Three beacons show events or places ("taught the Pilgrims to grow corn", ...). | the beacon id | The pack's own question and `o[0]`, with its other options as the other beacons. |
-| **word** | "What is the equator?" Three cards, as choices. | the card | The pack's `o[0]`. It is used only for the rung's meaning questions, at most 1 item in 6 in a round. |
+| **heading** | "Fly east." "Which way is the lake from the park?" The compass rose shows N, E, S and W, and from level A2 also NE, SE, SW and NW. Level A2 also asks "You face north and turn to the right. Which way now?" (the pack's go-around order). | `'E'` | From a fixed table built on the pack facts: north up, east right, the sun rises in the east, and the turn order N, E, S, W. Valley spots are placed by hand exactly on a compass line from the start spot, so the right direction is never near a boundary. Generated map bearings are kept only within 10° of an exact direction on 8-way levels, or 25° on 4-way levels. The bank lists how many items each map gives, at least 12 per level. North is always up: there is no tilted map. |
+| **relate** | "Fly east from the school. Land on what you find." "Land on what is between the park and the lake." | the spot id | The valley map is hand-made. A test checks that exactly one spot lies in that direction (within 10°) or between the two named spots. |
+| **compare** | Two places are lit: "Land on the one farther north." "Land on the one closer to the equator." | the place id | Computed from the places' latitude and longitude. Kept only when the two differ by 3° or more. |
+| **key** | A key card (symbol or colour = a thing): "Land on the park." "Land on what blue shows." | the spot id | Each symbol and colour appears exactly once on the valley map (test). |
+| **place** | "Land on Africa." "Land on the biggest ocean." "Land on the land with water all around it." "Fly to where Maryland's leaders work." | the region or place id | Region polygons are real latitude and longitude outlines (data list below). A fact or definition item uses the pack's own right answer. A tap counts inside the right polygon, or inside a point place's ring. |
+| **landform** | the GEO.L03.02 form of place, on the coast scene: by name ("Land on the peninsula") or by definition ("Land on the low land between mountains") | the feature id | The coast scene has exactly one of each landform (test). The meanings are the pack's own. |
+| **grid** | "Land at 40° N, 80° W." "Land on a line of longitude." "Land on 0° latitude." | `'40N80W'`, `'lon'`, `'lat0'` | The crossings and lines are the grid itself, so the answer is the label. |
+| **scale** | "1 inch is 10 miles. The town is 4 inches away. How many miles?" Level C2 push mode, two steps: "1 inch is 50 miles. The trip is 2 inches. At 50 miles an hour, how many hours?" | `'40'`, `'2'` | Computed (inches × miles per inch; then ÷ speed), with whole numbers only. Uses the core's number pad. The fuel tank fills to his number. |
+| **wheel** | HIST.L02.01's year wheel (the 7 days, the Jewish months): "Hang Pesach on its month." "Today is Sunday. Land on tomorrow." | the day or month id | A fixed table from the pack (Shabbos is the 7th day; the year starts in Tishrei; Pesach is in Nissan). |
+| **slot** | One event card ("1773 Boston Tea Party") and the River of Years, with the rest of its list already hung. | the gap index, e.g. `'2'` | From the pack's `t:'order'` tiles (stored in the right order) and its order questions. Each event in an n-event list makes one item. A test checks that each list's years only go up and that no two events share a year. |
+| **year** | "When did the first Jews reach New Amsterdam?" Three or four year-lanterns are lit on the river. | `'1654'` | The pack's right answer. Wrong lanterns come from the distractor rule (section 1). Close years ("1914, 1917, 1918") are allowed: telling them apart is the skill. The river zooms in so the lanterns are at least 64 px apart. |
+| **deliver** | A traveller boards with a name tag ("Squanto"), and he flies him to WHERE or WHEN his deed happened: Plymouth on the map, or 1621 on the river. "Fly Haym Salomon to the city where he helped pay for the Revolution." | the place or year id | The pairing is the pack's own. A test checks that each traveller's target is the only lit target that fits him (no two lit cities fit one traveller). The pack's reverse questions ("Who taught the Pilgrims corn?") are counted under the same pair: these rungs are evidence-only, and the lesson keeps the "who" form. |
+| **word** | "Which one is flat?" Three cards, as choices. | the card | The pack's right answer. Only the true word cards left in section 1's count; at most 1 in 6 of a round. |
 
 **Inputs:**
-- Every kind except scale and word is answered on the world itself: he taps the place, the gap or the beacon.
-- The core today has a number pad, choices, spot (words) and blocks, but no "tap a target in the world" input. A **small core pull request of its own** adds `input: 'world'`:
+- Every kind except scale and word is answered on the world itself: he taps the place, the gap, the beacon or the arrow.
+- The core today has a number pad, choices, spot (words) and blocks. A **small core pull request of its own** adds `input: 'world'`:
   - the world draws its own targets and calls `api.answer(value)`;
   - the core still shows the question card, How to do it and read-aloud;
-  - the keys 1-9 and Tab step through the targets, so a boy can also answer from the keyboard;
-  - a target is at least 48 px at 1366×768 and 40 px on a phone (B4). A small place gets a ring of that size around it.
-- Shared, not private: the map outlines move once into a shared data file that both the lessons' `map` kind and the game read, never as a second copy.
+  - the keys 1-9 and Tab step through the lit targets, so a boy can also answer from the keyboard.
 
-**How to do it (every item):** the steps come from the rung's pack `how` and `h` text. Some examples:
+**Target size and spacing (B4):**
+- Every lit target is at least 48 px at 1366×768 and 40 px on a phone. A small place gets a ring of that size.
+- The camera frames each item so that no two lit rings overlap. Annapolis and Baltimore, or Yerushalayim and Bnei Brak, are never lit together unless the camera has zoomed in far enough.
+- A test runs every item's camera frame at both sizes and fails on any overlap or any ring under size.
+
+**Map data list (shared, one copy):**
+- The existing `MAPS` outlines in `src/CoreKitActs.html` move into one shared data file that both the lessons' `map` kind and the game read. Nothing is copied.
+- New outlines come from Natural Earth (public domain), simplified, with a catalog row for the source and licence:
+  - the 7 continents and 5 oceans;
+  - the countries the rungs name: England, Belgium, Australia, Canada, Spain, Portugal, France, Germany, Poland, Lithuania, Italy, Greece, Egypt, Lebanon, Syria, Jordan, Russia and Japan;
+  - the 50 states (from the US Census outlines, public domain; at least Maryland, Massachusetts, Pennsylvania, New York, Virginia, Florida, Arizona, Texas, California and Hawaii are used);
+  - Maryland's bay and shore.
+- City points: Baltimore, Annapolis, Philadelphia, Boston, Plymouth, Jamestown, New Amsterdam/New York, Newport, Recife, London, Antwerp, Melbourne, Toronto, Yerushalayim, Bnei Brak, Tzfas, Vilna, Krakow, Volozhin, Worms, Speyer, Sura, Pumbedisa, Yavneh, Mainz, Venice, Pearl Harbor and Washington.
+- The bank lists, per level, exactly which outlines and points it lights.
+
+**How to do it (every item):** the steps come from the rung's pack `how` and `h` text. For example:
 - "Find the key card. Match the colour. Land there."
 - "Find the years on both sides. Your year goes between them."
 
@@ -189,6 +264,8 @@ The server's `answer(lv, d)` returns one string. Every item is in its level's li
 - a gold line runs from his tap to the right place, which pulses with its name;
 - one plain line says why ("Africa is south of Europe" or "1773 comes after 1765");
 - the item comes back 3 and 8 items later.
+
+**Labels:** every name, year, letter and number in the world (year-posts, name tags, compass letters, grid labels) is drawn in code on top of the scene, never inside an ordered picture. Ordered textures and paintings have no text. Real maps may carry their own printed names (CLAUDE.md).
 
 ## 7. One round, second by second
 
@@ -250,7 +327,7 @@ Within a level, harder items use smaller places, closer years and 4 targets inst
 **To order** by email from the HoS's image account (numbered list, with file names, screen, size and exact prompt):
 - seamless painted textures: ocean, land, clouds, river water, and canvas and wood for the glider;
 - the Map Tower and its dome;
-- Reb Ezra's cast sheet;
+- Reb Gedalya's cast sheet;
 - the coast-scene landform painting;
 - the Tower's floors for the map screen.
 
