@@ -55,6 +55,7 @@ function server() {
         if (t.split(' ').length > 12) f(tag + ': a document has 12 words or fewer');
         if (/[,"“”]/.test(t) && (l.ch === 'c1' || l.ch === 'c2')) f(tag + ': chapters 1-2 use no comma or quotation mark (later rungs)');
         if (/["“”]/.test(t) && l.id === 'C1') f(tag + ': no talking marks before the talking-marks rung (Q1)');
+        if (/[—()]/.test(t) && ['c1', 'c2', 'c3', 'c4', 'c5'].indexOf(l.ch) >= 0) f(tag + ': no dashes or brackets before the extra-info rung (E1)');
         if (/, and /.test(t) && l.ch !== 'c4' && !/^[KTEFWPZ]/.test(l.id)) f(tag + ': the comma before "and" in a list is never tested (the lessons allow both ways)');
         if (/['’]/.test(t) && (l.ch === 'c1' || l.id === 'S1')) f(tag + ': no apostrophe before the apostrophe rung (A1)');
         if (l.ch === 'c1' || l.ch === 'c2') {

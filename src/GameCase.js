@@ -415,7 +415,7 @@ var GCF_BANK = {
      running); change y to i before -ed, -er, -est (cry, cried). Every misspelling is checked not to be a real word. */
   X1: [
     ['type', 'We were hopeing for news.', 'We were hoping for news.', 'Hope ends in a silent e. Drop the e, then add -ing: hoping.'],
-    ['type', 'The boys were runing to the bridge.', 'The boys were running to the bridge.', 'Run has one short vowel and one last letter. Double the n: running.'],
+    ['type', 'The boys were runing to the bridge.', 'The boys were running to the bridge.', 'Run has one short vowel and ends in one consonant. Double the n: running.'],
     ['type', 'Eli cryed when he fell.', 'Eli cried when he fell.', 'Cry ends in y. Change y to i, then add -ed: cried.'],
     ['type', 'The clerk was makeing a list.', 'The clerk was making a list.', 'Make ends in a silent e. Drop the e: making.'],
     ['type', 'We went shoping for Pesach.', 'We went shopping for Pesach.', 'Shop has one short vowel. Double the p: shopping.'],
@@ -439,6 +439,59 @@ var GCF_BANK = {
     ['fix', 'The clerk was useing a pen.', 'The clerk was using a pen.', 'ussing|usinng', 'Use drops its silent e: using.'],
     ['fix', 'He hurryed to the bridge.', 'He hurried to the bridge.', 'hurrid|hurryd', 'Hurry changes y to i: hurried.'],
     ['fix', 'The boy was swiming in the lake.', 'The boy was swimming in the lake.', 'swimmming|swimeing', 'Swim has one short vowel. Double the m: swimming.']
+  ],
+  /* E1 Extra Info (LANG.MECH.L07.01): extra information that could be taken out is set off on BOTH sides, with commas, brackets or dashes.
+     A spot document misses the closing mark; a pick asks which part is the extra one. Every extra part here names one person or thing that is
+     already named (so it is always extra, never needed to say which one). */
+  E1: [
+    ['spot', 'Reb Tzvi, the editor of the Herald wrote the story.', 'Reb Tzvi, the editor of the Herald, wrote the story.', 'The extra part, the editor of the Herald, needs a comma at its end too.'],
+    ['spot', 'Reb Ephraim, our gabbai, keeps the keys.', 'Reb Ephraim, our gabbai, keeps the keys.', 'The extra part has a comma on both sides. Clean!'],
+    ['spot', 'The box (a brown wooden box was gone.', 'The box (a brown wooden box) was gone.', 'A bracket opens the extra part, so a bracket must close it.'],
+    ['spot', 'Lanternford, a town by the river is quiet at night.', 'Lanternford, a town by the river, is quiet at night.', 'The extra part, a town by the river, needs a comma at its end too.'],
+    ['spot', 'The clerk — a tall, quiet man — read the notice.', 'The clerk — a tall, quiet man — read the notice.', 'The extra part has a dash on both sides. Clean!'],
+    ["spot", "Mendel, the baker's son carried the box.", "Mendel, the baker's son, carried the box.", "The extra part, the baker's son, needs a comma at its end too."],
+    ['spot', 'The Herald (our town paper) comes out every morning.', 'The Herald (our town paper) comes out every morning.', 'The extra part has a bracket on both sides. Clean!'],
+    ['spot', 'Reb Kalman, the baker, opened early.', 'Reb Kalman, the baker, opened early.', 'The extra part has a comma on both sides. Clean!'],
+    ['spot', 'Our shul, the oldest in town needs a new roof.', 'Our shul, the oldest in town, needs a new roof.', 'The extra part, the oldest in town, needs a comma at its end too.'],
+    ['spot', 'The river (it is very cold flows past the hall.', 'The river (it is very cold) flows past the hall.', 'A bracket opens the extra part, so a bracket must close it.'],
+    ['spot', 'Dovid, our best runner, ran to the bridge.', 'Dovid, our best runner, ran to the bridge.', 'The extra part has a comma on both sides. Clean!'],
+    ['spot', 'Rabbi Stern, our new rebbe teaches Gemara.', 'Rabbi Stern, our new rebbe, teaches Gemara.', 'The extra part, our new rebbe, needs a comma at its end too.'],
+    ['fix', 'Eli, the new clerk sorted the letters.', 'Eli, the new clerk, sorted the letters.', 'clerk.|clerk)', 'A comma opens the extra part, so a comma must close it.'],
+    ['fix', 'The cart (a gift from the town was old.', 'The cart (a gift from the town) was old.', 'town,|town.', 'A bracket opens the extra part, so a bracket must close it.'],
+    ['fix', 'Moshe, the oldest boy led the way.', 'Moshe, the oldest boy, led the way.', 'boy.|boy)', 'A comma opens the extra part, so a comma must close it.'],
+    ['fix', 'The bridge (built long ago is made of stone.', 'The bridge (built long ago) is made of stone.', 'ago,|ago.', 'A bracket opens the extra part, so a bracket must close it.'],
+    ['pick', 'Rabbi Stern, our new rebbe, teaches Gemara.', 'our new rebbe', 'Rabbi Stern|teaches Gemara', 'Take out our new rebbe and the sentence still works: it is the extra part.'],
+    ['pick', 'Reb Kalman, the baker, opened early.', 'the baker', 'Reb Kalman|opened early', 'Take out the baker and the sentence still works: it is the extra part.'],
+    ['pick', 'The Herald (our town paper) comes out every morning.', 'our town paper', 'The Herald|comes out every morning', 'Take out our town paper and the sentence still works: it is the extra part.'],
+    ['pick', 'Dovid, our best runner, ran to the bridge.', 'our best runner', 'Dovid|ran to the bridge', 'Take out our best runner and the sentence still works: it is the extra part.'],
+    ['pick', 'The clerk — a tall, quiet man — read the notice.', 'a tall, quiet man', 'The clerk|read the notice', 'Take out a tall, quiet man and the sentence still works: it is the extra part.'],
+    ['pick', 'Reb Ephraim, our gabbai, keeps the keys.', 'our gabbai', 'Reb Ephraim|keeps the keys', 'Take out our gabbai and the sentence still works: it is the extra part.']
+  ],
+  /* F1 Formal Voice (LANG.USE.L07.01): a letter to the Rav or the town council uses formal words; a note to a friend may be friendly. He swaps
+     the one friendly word that does not fit a formal letter, or stamps a line formal or friendly. He never writes a sentence of his own. */
+  F1: [
+    ['spot', 'Hey Rabbi Gold,', 'Dear Rabbi Gold,', 'A formal letter opens with Dear, not Hey.'],
+    ['spot', 'We are super grateful for your help.', 'We are very grateful for your help.', 'Super is a friendly word. A formal letter says very.'],
+    ['spot', 'We received your letter on Monday.', 'We received your letter on Monday.', 'Every word fits a formal letter. Clean!'],
+    ['spot', 'The meeting was awesome.', 'The meeting was excellent.', 'Awesome is a friendly word. A formal letter says excellent.'],
+    ['spot', 'The kids helped carry the boxes.', 'The children helped carry the boxes.', 'Kids is a friendly word. A formal letter says children.'],
+    ['spot', 'Dear members of the council,', 'Dear members of the council,', 'A formal letter opens with Dear. Clean!'],
+    ['spot', 'We got your letter on Monday.', 'We received your letter on Monday.', 'Got is a friendly word. A formal letter says received.'],
+    ['spot', 'The box was totally safe.', 'The box was completely safe.', 'Totally is a friendly word. A formal letter says completely.'],
+    ['spot', 'Yeah, the town agrees.', 'Yes, the town agrees.', 'Yeah is a friendly word. A formal letter says Yes.'],
+    ['spot', 'Sincerely, Reb Tzvi', 'Sincerely, Reb Tzvi', 'A formal letter closes with Sincerely. Clean!'],
+    ['spot', 'Bye, Reb Tzvi', 'Sincerely, Reb Tzvi', 'A formal letter closes with Sincerely, not Bye.'],
+    ['spot', 'We are grateful for your help.', 'We are grateful for your help.', 'Every word fits a formal letter. Clean!'],
+    ['fix', 'The kids carried the boxes.', 'The children carried the boxes.', 'guys|kiddos', 'Kids is friendly. A formal letter says children.'],
+    ['fix', 'We got your note on Sunday.', 'We received your note on Sunday.', 'grabbed|snagged', 'Got is friendly. A formal letter says received.'],
+    ['fix', 'The plan is awesome.', 'The plan is excellent.', 'cool.|super.', 'Awesome is friendly. A formal letter says excellent.'],
+    ['fix', 'The storeroom was super clean.', 'The storeroom was very clean.', 'mega|crazy', 'Super is friendly. A formal letter says very.'],
+    ['pick', 'Dear Rabbi Gold, we thank you for your letter.', 'formal', 'friendly', 'Dear, and polite full words: formal.'],
+    ['pick', 'Hi Avi! Guess what happened today!', 'friendly', 'formal', 'Hi and Guess what: a friendly note.'],
+    ['pick', 'The council will meet on Tuesday at noon.', 'formal', 'friendly', 'Plain, polite, exact: formal.'],
+    ['pick', "You won't believe this, but the box is back!", 'friendly', 'formal', "You won't believe this: a friendly note."],
+    ['pick', 'We respectfully ask the council for its help.', 'formal', 'friendly', 'Respectfully ask: formal.'],
+    ['pick', "Thanks so much, you're the best!", 'friendly', 'formal', "Thanks so much, you're the best: a friendly note."]
   ]
 };
 function gcfWords_(s) { return String(s == null ? '' : s).split(' '); }
@@ -487,17 +540,19 @@ function gcfAnswer_(d) {
     { id: 'K2', ch: 'c4', op: 'case', skill: 'LANG.MECH.L05.01', name: 'Commas in joined sentences' },
     { id: 'T1', ch: 'c5', op: 'case', skill: 'LANG.MECH.L06.01', name: 'Capitals in titles' },
     { id: 'T2', ch: 'c5', op: 'case', skill: 'LANG.MECH.L06.01', name: 'Addresses; commas with yes, no and names' },
-    { id: 'X1', ch: 'c5', op: 'case', skill: 'LANG.MECH.L06.02', name: 'Suffix spelling: drop e, double it, y to i' }
+    { id: 'X1', ch: 'c5', op: 'case', skill: 'LANG.MECH.L06.02', name: 'Suffix spelling: drop e, double it, y to i' },
+    { id: 'E1', ch: 'c6', op: 'case', skill: 'LANG.MECH.L07.01', name: 'Extra information: commas, brackets, dashes' },
+    { id: 'F1', ch: 'c6', op: 'case', skill: 'LANG.USE.L07.01', name: 'Formal or friendly?' }
   ];
   L.forEach(function (x) { x.items = bank(x.id); });
   GC_GAMES['case'] = {
     id: 'case',
     name: 'The Case Files',
     levels: L,
-    chapters: [{ id: 'c1', name: 'Market Street' }, { id: 'c2', name: 'The Post Office' }, { id: 'c3', name: 'The Herald' }, { id: 'c4', name: 'Town Hall' }, { id: 'c5', name: 'The Print Shop' }],
+    chapters: [{ id: 'c1', name: 'Market Street' }, { id: 'c2', name: 'The Post Office' }, { id: 'c3', name: 'The Herald' }, { id: 'c4', name: 'Town Hall' }, { id: 'c5', name: 'The Print Shop' }, { id: 'c6', name: 'The Records Room' }],
     answer: function (lv, d) { return GCF_BANK[lv] ? gcfAnswer_(d) : null; },
     target: function () { return 5000; },   /* 5 s a document at every grade: 12 a minute (B1) */
     show: function (lv, d) { return d && d[1] != null ? String(d[1]) : ''; },
-    masters: { 'LANG.MECH.L02.01': ['M1'], 'LANG.MECH.L02.02': ['M2'], 'LANG.MECH.L02.03': ['M3'], 'LANG.MECH.L03.01': ['A1', 'A2'], 'LANG.MECH.L04.01': ['C1'], 'LANG.MECH.L04.02': ['Q1'], 'LANG.USE.L05.01': ['U1', 'U2'], 'LANG.MECH.L05.01': ['K1', 'K2'], 'LANG.MECH.L06.01': ['T1', 'T2'], 'LANG.MECH.L06.02': ['X1'] }
+    masters: { 'LANG.MECH.L02.01': ['M1'], 'LANG.MECH.L02.02': ['M2'], 'LANG.MECH.L02.03': ['M3'], 'LANG.MECH.L03.01': ['A1', 'A2'], 'LANG.MECH.L04.01': ['C1'], 'LANG.MECH.L04.02': ['Q1'], 'LANG.USE.L05.01': ['U1', 'U2'], 'LANG.MECH.L05.01': ['K1', 'K2'], 'LANG.MECH.L06.01': ['T1', 'T2'], 'LANG.MECH.L06.02': ['X1'], 'LANG.MECH.L07.01': ['E1'], 'LANG.USE.L07.01': ['F1'] }
   };
 })();
