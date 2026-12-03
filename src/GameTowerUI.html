@@ -1,0 +1,392 @@
+<script>
+/* GameTowerUI.html: THE WORD TOWER, the boy's world (Games Sprint row G-E1W, 2026-12-03; design docs/games/designs/G-E1W.md; server:
+   src/GameTower.js). A lock-and-key puzzle, indoors: the great clock of the Word Tower stopped and every door locked itself. Reb Shimon the
+   Keeper has a ring of keys, but only a sharp reader can tell which key fits. Each lock shows its words on the card; the keys hang on the ring
+   (the core's choice tiles). The right key flies into the keyhole and turns, a tumbler light snaps on, and 20 tumblers swing the vault door
+   open on the room behind it. Every room has a new kind of key: plain keys (snap words), letter keys (spelling), split keys (word parts), clue
+   keys (meaning from the sentence), twin and mirror locks (same and opposite), root keys (Greek and Latin roots). A miss never breaks the
+   story: the key will not turn, slides back, the right word and WHY show for 2 seconds, and that lock comes back soon.
+   Drawn in code on one canvas (a perspective vault door with depth, nothing downloaded); the flat face-on door runs for "reduce motion" and on
+   a slow Chromebook (it switches by itself when frames get slow). No people in the world drawing, no words in the picture, nothing that looks
+   like another religion's building (round arches, plain windows, no crossed bars). No double slash in this file (HtmlService rule). */
+(function () {
+  if (!window.TLGAME || window.TLGAME.has('tower')) return;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = rnd(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var AT = { gap: 1, part: 2, clue: 1, twin: 2, root: 2 }, CH = { gap: [1, 2, 3], part: [2, 3, 4], clue: [1, 2, 3, 4], twin: [2, 3, 4, 5], root: [2, 3, 4, 5] };
+  function opOf(lv) { return typeof lv === 'object' && lv ? lv.op : (lvObj(lv) || {}).op; }
+  function lvObj(id) { var S = window.TLGAME.state(); if (!S || !S.view) return null; return S.view.levels.filter(function (l) { return l.id === id; })[0] || null; }
+  function right(it) { return String(it.d[AT[it.op]]); }
+  /* what each word part means (the core of the Workshop's teaching) */
+  var PM = { 'un-': 'not, or undo', 're-': 'again', 'dis-': 'not, or the opposite', 'mis-': 'wrong or badly', 'pre-': 'before', 'non-': 'not or without', 'over-': 'too much',
+    '-ful': 'full of', '-less': 'without', '-er': 'a person who', '-ly': 'in a ... way', '-able': 'can be', '-ness': 'being, or how it feels' };
+  function joined(d) { var p = d[2].replace('-', ''); return d[5] === 'suf' ? d[1] + p : p + d[1]; }
+  function partOf(d, p) { return d[5] === 'suf' ? d[1] + ' + ' + p : p + ' + ' + d[1]; }
+  function fill(s, w) { return s.replace('_', w); }
+  function starWord(s) { var m = /\*([^*]+)\*/.exec(s); return m ? m[1] : ''; }
+  function plain(s) { return s.replace(/\*/g, ''); }
+  function markRoot(word, root) { var i = word.toLowerCase().indexOf(root.toLowerCase()); return i < 0 ? esc(word) : esc(word.slice(0, i)) + '<mark>' + esc(word.slice(i, i + root.length)) + '</mark>' + esc(word.slice(i + root.length)); }
+  function sameRoot(it) { var l = lvObj(it.lv); return l ? l.items.filter(function (d) { return d[1] === it.d[1] && d[0] !== it.d[0]; }).map(function (d) { return d[0]; }) : []; }
+  function lvKind(it) { return it.lv.charAt(0); }   /* T snap words, L spelling, P parts, V clue words, S twin and mirror, R roots */
+
+  /* ---------- the lock on the card ---------- */
+  function show(it) {
+    var d = it.d, k = lvKind(it);
+    if (it.op === 'gap') { var p = d[0].split('_'); return { html: esc(p[0]) + '{in}' + esc(p[1]), long: true, tag: k === 'T' ? 'Plain lock' : 'Letter lock: check every letter', say: d[0].replace('_', 'blank') }; }
+    if (it.op === 'part') return { html: 'Make a word that means <mark>' + esc(d[0]) + '</mark><br>' + (d[5] === 'suf' ? esc(d[1]) + ' + {in}' : '{in} + ' + esc(d[1])), long: true, tag: 'Split key: pick the missing half', say: 'Make a word that means ' + d[0] + '. ' + (d[5] === 'suf' ? d[1] + ' plus what?' : 'What plus ' + d[1] + '?') };
+    if (it.op === 'clue') { var w = starWord(d[0]); return { html: esc(d[0]).replace(/\*([^*]+)\*/, '<mark>$1</mark>') + '<br><b>' + esc(w) + '</b> means {in}', long: true, tag: 'Clue lock: use the clue words', say: plain(d[0]) + ' What does ' + w + ' mean?' }; }
+    if (it.op === 'twin') { var same = d[1] === 'same'; return { html: '<b>' + esc(d[0]) + '</b> ' + (same ? '=' : '⇄') + ' {in}', tag: same ? 'Twin lock: same meaning' : 'Mirror lock: the opposite', say: same ? 'Twin lock. Which word means the same as ' + d[0] + '?' : 'Mirror lock. Which word means the opposite of ' + d[0] + '?' }; }
+    if (it.op === 'root') return { html: markRoot(d[0], d[1]) + '<br><b>' + esc(d[1]) + '</b> means {in}', long: true, tag: 'Root key', say: 'In the word ' + d[0] + ', what does ' + d[1] + ' mean?' };
+    return { text: String(d[0]), say: String(d[0]) };
+  }
+  function choices(it) { return shuffle(CH[it.op].map(function (i) { return String(it.d[i]); })); }
+  function solved(op, d) {   /* the lock, opened: one plain line */
+    if (op === 'gap') return fill(d[0], d[1]);
+    if (op === 'part') return partOf(d, d[2]) + ' = ' + joined(d) + ': ' + d[0] + '.';
+    if (op === 'clue') return starWord(d[0]) + ' means ' + d[1] + '.';
+    if (op === 'twin') return d[0] + (d[1] === 'same' ? ' and ' + d[2] + ' mean the same.' : ' and ' + d[2] + ' are opposites.');
+    if (op === 'root') return d[1] + ' means ' + d[2] + ', as in ' + d[0] + '.';
+    return '';
+  }
+  function missSay(it) { var d = it.d; if (it.op === 'gap') return fill(d[0], d[1]); return solved(it.op, d); }
+
+  /* ---------- the picture of WHY (2 seconds after a miss) ---------- */
+  function why(it) {
+    var d = it.d, k = lvKind(it);
+    if (it.op === 'gap') {
+      var look = [d[1], d[2], d[3]].map(function (w) { return w === d[1] ? '<b style="color:#1f8a4c">' + esc(w) + '</b>' : '<span style="color:#8a94a6">' + esc(w) + '</span>'; }).join(' · ');
+      return '<div>' + esc(fill(d[0], d[1])) + '</div>' + (k === 'L' && d[4] ? '<div><b>Tip:</b> ' + esc(d[4]) + '</div>' : '<div>Look closely: ' + look + '</div>');
+    }
+    if (it.op === 'part') return '<div><b>' + esc(d[2]) + '</b> means ' + esc(PM[d[2]] || '') + '.</div><div>' + esc(partOf(d, d[2])) + ' = <b>' + esc(joined(d)) + '</b>: ' + esc(d[0]) + '.</div>';
+    if (it.op === 'clue') return '<div><b>' + esc(starWord(d[0])) + '</b> means ' + esc(d[1]) + '.</div><div>The clue: <u>' + esc(d[5]) + '</u>.</div>';
+    if (it.op === 'twin') return d[1] === 'same' ? '<div><b>' + esc(d[0]) + '</b> and <b>' + esc(d[2]) + '</b> mean the same.</div><div>Watch out: ' + esc(d[3]) + ' is the opposite. That is a mirror word.</div>'
+      : '<div><b>' + esc(d[0]) + '</b> and <b>' + esc(d[2]) + '</b> are opposites.</div><div>Watch out: ' + esc(d[3]) + ' is close to ' + esc(d[0]) + '. That is a twin word.</div>';
+    if (it.op === 'root') { var more = sameRoot(it).slice(0, 2); return '<div><b>' + esc(d[1]) + '</b> means ' + esc(d[2]) + '.</div><div>' + [d[0]].concat(more).map(esc).join(', ') + '</div>'; }
+    return '';
+  }
+
+  /* ---------- How to do it: 2-3 steps and a worked example on a different lock of the same door ---------- */
+  function example(it) {
+    var l = lvObj(it.lv); if (!l) return '';
+    var others = l.items.filter(function (d) { return JSON.stringify(d) !== JSON.stringify(it.d) && right({ op: it.op, d: d }) !== right(it); });
+    var d = others[rnd(others.length)] || it.d;
+    if (it.op === 'gap') return d[0].replace('_', '___') + ' The key is ' + d[1] + ': ' + fill(d[0], d[1]);
+    if (it.op === 'part') return 'Make a word that means ' + d[0] + '. ' + d[2] + ' means ' + (PM[d[2]] || '') + ', so ' + partOf(d, d[2]) + ' = ' + joined(d) + '.';
+    if (it.op === 'clue') return plain(d[0]) + ' The clue is "' + d[5] + '", so ' + starWord(d[0]) + ' means ' + d[1] + '.';
+    if (it.op === 'twin') return d[1] === 'same' ? 'Twin lock: ' + d[0] + '. ' + d[2] + ' means the same, so it fits. ' + d[3] + ' is the opposite, so it does not.' : 'Mirror lock: ' + d[0] + '. ' + d[2] + ' is the opposite, so it fits. ' + d[3] + ' means almost the same, so it does not.';
+    if (it.op === 'root') return 'In ' + d[0] + ', the root is ' + d[1] + '. It means ' + d[2] + '.';
+    return '';
+  }
+  function howTo(it) {
+    var d = it.d, k = lvKind(it), steps;
+    if (it.op === 'gap' && k === 'T') steps = ['Read the sentence. Say "blank" at the gap.', 'These words look alike. Read every letter of each key.', 'Try each key in the gap. Pick the one that makes a real sentence.'];
+    else if (it.op === 'gap') steps = ['Read the sentence. Think which word fits the gap.', 'The keys differ by a letter or two. Look at each letter.', 'Remember: ' + d[4]];
+    else if (it.op === 'part') steps = ['Read what the new word must mean.', CH.part.map(function (i) { return d[i] + ' means ' + (PM[d[i]] || ''); }).join('. ') + '.', 'Pick the half that gives that meaning.'];
+    else if (it.op === 'clue') steps = ['Read the whole sentence, not only the lit word.', 'Find the clue words that tell you more about it.', 'Try each meaning in place of the word. Pick the one that makes sense.'];
+    else if (it.op === 'twin') steps = d[1] === 'same' ? ['A twin lock wants a word that means the SAME.', 'One key is the opposite. That is a trap.', 'Ask: does this word mean about the same as ' + d[0] + '?'] : ['A mirror lock wants the OPPOSITE.', 'One key means almost the same. That is a trap.', 'Ask: is this word the opposite of ' + d[0] + '?'];
+    else steps = ['Find the root. It is the lit part of the word.', 'Think of other words with it: ' + (sameRoot(it).slice(0, 2).join(', ') || d[0]) + '.', 'What do those words share? That is what the root means.'];
+    return { steps: steps, example: example(it) };
+  }
+
+  /* ---------- the rooms (chapters): what is new, the goal, and Reb Shimon's moment ---------- */
+  var ROOM = {
+    t1: { goal: 'Open the gate: turn all 20 locks.', say: ['The Tower is locked tight. Every door, every room.', 'Read each lock. Pick the key that fits. Let us begin!'], wall: ['#5d7090', '#a9b9d2'], glow: '#ffd65a', metal: ['#c9a24a', '#8a6a24'] },
+    t2: { goal: 'Steady hand: 5 right keys in a row light the lamp.', say: ['These are letter keys. One wrong letter, and the key will not turn.', 'Read every letter. Five in a row lights the scribe’s lamp.'], wall: ['#7a5a3a', '#d8bf94'], glow: '#ffcf6a', metal: ['#b98a4a', '#6e4e22'] },
+    t3: { goal: 'Build 8 keys in a row: the big gear turns.', say: ['In the workshop the keys come in two halves.', 'Pick the missing half. Eight in a row turns the big gear!'], wall: ['#6a4a34', '#c8946a'], glow: '#ffb347', metal: ['#d08a4a', '#7a4a1e'] },
+    t4: { goal: 'Light every lamp: win back every lock you missed.', say: ['The Reading Room is dark. Each word has a clue beside it.', 'Use the clue. Any lock you miss comes back. Light every lamp!'], wall: ['#2f5a46', '#8fbf9e'], glow: '#ffe08a', metal: ['#c9a24a', '#6e5420'] },
+    t5: { goal: 'Every mirror shines: 10 in a row.', say: ['Twin locks want the same meaning. Mirror locks want the opposite.', 'Read the sign every time. Ten in a row makes every mirror shine.'], wall: ['#4a6a90', '#cfe2f4'], glow: '#e8f6ff', metal: ['#b8c8da', '#5a6e88'] },
+    t6: { goal: 'Set 8 gears: get 8 different roots right.', say: ['The great clock! Every root you know sets one gear.', 'Set the gears, and the clock of the Tower ticks again.'], wall: ['#6a5020', '#e6c46a'], glow: '#fff0b0', metal: ['#e0b84a', '#8a6414'] },
+    done: { say: ['The great clock ticks again. Every room is awake!', 'Come back to keep your keys bright.'] }
+  };
+  /* the room's own twist, counted from his answers (never takes a lock away, never slows him, no timer) */
+  var T = null;
+  function twistStart(o) { T = { ch: o.ch || '', mode: o.mode, best: 0, lamp: false, gear: false, shine: false, dark: {}, fixed: 0, roots: {}, firstKey: 0 }; }
+  function twistAnswer(r) {
+    if (!T || T.mode === 'place') return;
+    T.best = Math.max(T.best, r.streak || 0);
+    var key = JSON.stringify(r.item.d);
+    if (!r.ok) { if (!T.dark[key]) T.dark[key] = 1; }
+    else {
+      if (T.dark[key] === 1) { T.dark[key] = 2; T.fixed++; }
+      else if (!T.dark[key]) T.firstKey++;
+      if (r.item.op === 'root') T.roots[r.item.d[1]] = 1;
+      if (T.ch === 't2' && r.streak >= 5 && !T.lamp) { T.lamp = true; pop('lamp'); }
+      if (T.ch === 't3' && r.streak >= 8 && !T.gear) { T.gear = true; pop('gear'); }
+      if (T.ch === 't5' && r.streak >= 10 && !T.shine) { T.shine = true; pop('shine'); }
+    }
+  }
+  function darkLeft() { return T ? Object.keys(T.dark).filter(function (k) { return T.dark[k] === 1; }).length : 0; }
+  function rootsSet() { return T ? Object.keys(T.roots).length : 0; }
+  function hud(R) {
+    if (!T || !window.TLK || R.mode === 'place') return '';
+    if (R.mode === 'boss') return TLK.pill('rank', 'Test: 9 of 10 right');
+    var c = T.ch, s = R.streak || 0;
+    if (c === 't2') return TLK.pill('rank', T.lamp ? 'Lamp lit!' : 'Lamp: ' + Math.min(s, 5) + ' of 5');
+    if (c === 't3') return TLK.pill('rank', T.gear ? 'The big gear turns!' : 'Gear: ' + Math.min(s, 8) + ' of 8');
+    if (c === 't4') return TLK.pill('rank', darkLeft() ? 'Dark lamps: ' + darkLeft() : 'Every lamp lit');
+    if (c === 't5') return TLK.pill('rank', T.shine ? 'Every mirror shines!' : 'Mirrors: ' + Math.min(s, 10) + ' of 10');
+    if (c === 't6') return TLK.pill('rank', 'Gears set: ' + Math.min(rootsSet(), 8) + ' of 8');
+    return '';
+  }
+  function nextLine(sum) {
+    var S = window.TLGAME.state(); if (!S || !S.view) return '';
+    var cur = lvObj(sum.cur || S.view.cur); if (!cur) return 'Next time: keep every key bright.';
+    var ch = (S.view.chapters || []).filter(function (c) { return c.id === cur.ch; })[0];
+    return 'Next time: ' + cur.name + (ch ? ', in ' + ch.name : '') + '.';
+  }
+  function endLines(sum) {
+    var out = [];
+    if (T && sum.mode === 'play') {
+      var c = T.ch, done = sum.stones >= sum.need;
+      if (c === 't1' && done) out.push(T.firstKey + ' of ' + sum.need + ' locks opened with the first key!');
+      if (c === 't2') out.push(T.lamp ? 'The scribe’s lamp is lit!' : 'Best run: ' + T.best + '. Five in a row lights the lamp.');
+      if (c === 't3') out.push(T.gear ? 'The big gear turns! ' + T.best + ' keys in a row.' : 'Best run: ' + T.best + '. Eight in a row turns the gear.');
+      if (c === 't4') out.push(!darkLeft() ? 'Every lamp is lit' + (T.fixed ? ': you won back ' + T.fixed + (T.fixed === 1 ? ' lock' : ' locks') + '!' : '!') : darkLeft() + (darkLeft() === 1 ? ' lamp is' : ' lamps are') + ' still dark. Win them back next round.');
+      if (c === 't5') out.push(T.shine ? 'Every mirror shines! ' + T.best + ' in a row.' : 'Best run: ' + T.best + '. Ten in a row makes every mirror shine.');
+      if (c === 't6') out.push(rootsSet() >= 8 ? 'You set ' + rootsSet() + ' gears. The clock ticks!' : 'Gears set: ' + rootsSet() + '. Eight sets the clock ticking.');
+    }
+    if (sum.mode !== 'place') { var nl = nextLine(sum); if (nl) out.push(nl); }
+    return out;
+  }
+
+  /* ---------- the Tower at the top of his map (mapTop), and Reb Shimon's moment once per room ---------- */
+  function seenKey() { var s0 = ''; try { s0 = (typeof A !== 'undefined' && A && A.st && A.st.id) || ''; } catch (e) {} return 'tlg-tower-seen-' + s0; }
+  function chDone(v, c) { var ls = v.levels.filter(function (l) { return l.ch === c.id; }); return ls.length && ls.every(function (l) { return l.state === 'mastered' || l.state === 'placed' || l.state === 'built'; }); }
+  function keeperSvg(x, y, s) {   /* Reb Shimon, the Keeper: a stand-in drawn in code (shared id game-guide), modest dark coat and hat, white beard */
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><ellipse cx="0" cy="38" rx="16" ry="4" fill="rgba(0,0,0,.18)"/><path d="M-13 38 L-11 8 Q0 2 11 8 L13 38 Z" fill="#2b2f3a"/>' +
+      '<circle cx="0" cy="-2" r="9" fill="#e8c39e"/><path d="M-8 1 Q0 18 8 1 Q0 8 -8 1 Z" fill="#f4f4f4"/><rect x="-11" y="-14" width="22" height="4" rx="1" fill="#1d1f26"/><rect x="-7" y="-22" width="14" height="9" rx="2" fill="#1d1f26"/>' +
+      '<circle cx="15" cy="20" r="5" fill="none" stroke="#d9a63a" stroke-width="2.2"/><path d="M15 25 L15 33 M15 30 L18 30" stroke="#d9a63a" stroke-width="2.2"/></g>';
+  }
+  function mapTop(v) {
+    var chs = v.chapters || [], cur = lvObj(v.cur) || null, n = chs.length, W = 360, fh = 34, H = n * fh + 70;
+    var floors = chs.map(function (c, i) {
+      var y = H - 20 - (i + 1) * fh, done = chDone(v, c), here = cur && cur.ch === c.id, won = v.boss && v.boss[c.id];
+      var fillC = done ? '#f4cf62' : here ? '#cfe3f7' : '#d7dde6', stroke = here ? '#1d5fa8' : '#8a7a5a';
+      var win = [0, 1, 2].map(function (k) { return '<rect x="' + (150 + k * 22) + '" y="' + (y + 8) + '" width="12" height="16" rx="6" fill="' + (done ? '#fff3c4' : here ? '#ffe9a8' : '#a9b3c2') + '"/>'; }).join('');
+      return '<rect x="120" y="' + y + '" width="120" height="' + (fh - 2) + '" rx="4" fill="' + fillC + '" stroke="' + stroke + '" stroke-width="' + (here ? 3 : 1.5) + '"/>' + win +
+        '<text x="250" y="' + (y + 21) + '" font-size="13" fill="#33435a">' + esc(c.name) + (won ? ' ★' : '') + '</text>';
+    }).join('');
+    var allWon = chs.length && chs.every(function (c) { return v.boss && v.boss[c.id]; }), ty = H - 20 - n * fh;
+    var clock = '<circle cx="180" cy="' + (ty - 18) + '" r="18" fill="' + (allWon ? '#ffe08a' : '#e9edf3') + '" stroke="#8a7a5a" stroke-width="2"/><path d="M180 ' + (ty - 18) + ' L180 ' + (ty - 30) + ' M180 ' + (ty - 18) + ' L189 ' + (ty - 14) + '" stroke="#33435a" stroke-width="2.5" stroke-linecap="round"/>';
+    var keys = v.levels.filter(function (l) { return l.state === 'mastered'; }).length;
+    var ring = '<g transform="translate(40 ' + (H - 40) + ')"><circle cx="0" cy="0" r="14" fill="none" stroke="#c9a24a" stroke-width="3"/>' + v.levels.map(function (l, i) {
+      var a = i / v.levels.length * Math.PI * 2, x = Math.cos(a) * 14, y = Math.sin(a) * 14, on = l.state === 'mastered';
+      return on ? '<path d="M' + x.toFixed(1) + ' ' + y.toFixed(1) + ' l' + (Math.cos(a) * 12).toFixed(1) + ' ' + (Math.sin(a) * 12).toFixed(1) + '" stroke="#d9a63a" stroke-width="3" stroke-linecap="round"/>' : ''; }).join('') + '</g>';
+    var svg = '<svg class="tw-tower" viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="max-width:420px;display:block;margin:0 auto" role="img" aria-label="The Word Tower: ' + chs.filter(function (c) { return chDone(v, c); }).length + ' of ' + n + ' rooms open">' +
+      '<rect x="112" y="' + (ty - 4) + '" width="136" height="' + (H - ty - 12) + '" rx="8" fill="#b9a889"/>' + floors + clock + ring + keeperSvg(78, H - 70, 1) + '</svg>';
+    var key = cur ? cur.ch : 'done', ci = cur ? chs.map(function (c) { return c.id; }).indexOf(cur.ch) : n, seen = -1;
+    try { var raw = localStorage.getItem(seenKey()); seen = raw == null ? -1 : Number(raw); if (!isFinite(seen)) seen = -1; } catch (e) {}
+    var say = '', talk = '';
+    if (ci > seen && ROOM[key]) {
+      try { localStorage.setItem(seenKey(), String(ci)); } catch (e) {}
+      talk = '<div class="tw-talk" style="background:#fff7dd;border-radius:14px;padding:8px 12px;margin:6px auto;max-width:460px;text-align:left;font-size:17px"><b>Reb Shimon:</b> ' + ROOM[key].say.map(esc).join(' ') + '</div>';
+      say = 'Reb Shimon says: ' + ROOM[key].say.join(' ');
+    }
+    var goal = cur && ROOM[cur.ch] && ROOM[cur.ch].goal ? '<p style="margin:4px 0"><b>Goal:</b> ' + esc(ROOM[cur.ch].goal) + '</p>' : '';
+    var kl = '<p style="margin:2px 0;font-size:15px;color:#617088">Keys on your ring: ' + keys + ' of ' + v.levels.length + '. You earn a key when a door is strong for good.</p>';
+    return { html: svg + talk + goal + kl, say: say + (cur && ROOM[cur.ch] ? ' Goal: ' + ROOM[cur.ch].goal : '') };
+  }
+
+  /* ---------- the 3D world: the room and its vault door ---------- */
+  var C = null, X = null, V = null;
+  function W0() { return { w: 0, h: 0, dpr: 1, t: 0, last: 0, need: 20, turned: 0, lit: [], ch: 't1', mode: 'intro', key: null, burst: [], open: -1, miss: -1, streak: 0, spin: 0, flat: false, reduce: false, frames: 0, cost: 0, raf: 0, pops: [] }; }
+  function size() { if (!C) return; var r = C.parentNode.getBoundingClientRect(); V.dpr = Math.min(window.devicePixelRatio || 1, V.flat ? 1 : 1.5); V.w = Math.max(320, r.width); V.h = Math.max(320, r.height); C.width = Math.round(V.w * V.dpr); C.height = Math.round(V.h * V.dpr); X.setTransform(V.dpr, 0, 0, V.dpr, 0, 0); }
+  function wide() { return V.w >= 760 && V.w / V.h >= 1.2; }
+  function DX() { return V.w * (wide() ? 0.36 : 0.5); }
+  function DY() { return V.h * (wide() ? 0.68 : 0.5); }
+  function DR() { return wide() ? Math.min(V.h * 0.2, V.w * 0.13) : Math.min(V.h * 0.15, V.w * 0.3); }
+  function room() { return ROOM[V.ch] || ROOM.t1; }
+  function pop(kind) { if (V) V.pops.push({ kind: kind, t: V.t }); }
+  function burst(x, y, n, cols) { if (V.reduce) n = Math.min(n, 6); for (var i = 0; i < n; i++) { var a = Math.random() * Math.PI * 2, s = 60 + Math.random() * 180; V.burst.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 60, life: 0.7 + Math.random() * 0.5, c: cols[i % cols.length] }); } }
+  function sparks(dt) { V.burst = V.burst.filter(function (p) { p.life -= dt; return p.life > 0; }); V.burst.forEach(function (p) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 260 * dt; X.globalAlpha = Math.min(1, p.life * 1.6); X.fillStyle = p.c; X.beginPath(); X.arc(p.x, p.y, 3, 0, Math.PI * 2); X.fill(); }); X.globalAlpha = 1; }
+
+  function wall() {
+    var r = room(), g = X.createLinearGradient(0, 0, 0, V.h); g.addColorStop(0, r.wall[0]); g.addColorStop(1, r.wall[1]); X.fillStyle = g; X.fillRect(0, 0, V.w, V.h);
+    var fy = DY() + DR() * 1.15;   /* the floor, in perspective */
+    var fg = X.createLinearGradient(0, fy, 0, V.h); fg.addColorStop(0, 'rgba(60,45,30,.35)'); fg.addColorStop(1, 'rgba(60,45,30,.7)'); X.fillStyle = fg; X.fillRect(0, fy, V.w, V.h - fy);
+    X.strokeStyle = 'rgba(255,255,255,.12)'; X.lineWidth = 1;
+    for (var i = -8; i <= 8; i++) { X.beginPath(); X.moveTo(DX() + i * DR() * 0.3, fy); X.lineTo(DX() + i * DR() * 1.6, V.h); X.stroke(); }
+    for (var j = 1; j < 5; j++) { var y = fy + (V.h - fy) * Math.pow(j / 5, 1.6); X.beginPath(); X.moveTo(0, y); X.lineTo(V.w, y); X.stroke(); }
+    var c = V.ch;   /* each room's own back wall */
+    if (c === 't1' || c === 't5') arches(c === 't5');
+    else if (c === 't2' || c === 't4') shelves(c === 't2');
+    else gears();
+    /* sun through a high window, from the upper right */
+    var lg = X.createRadialGradient(V.w * 0.92, -V.h * 0.05, 10, V.w * 0.92, -V.h * 0.05, V.h * 1.1); lg.addColorStop(0, 'rgba(255,240,200,.45)'); lg.addColorStop(1, 'rgba(255,240,200,0)'); X.fillStyle = lg; X.fillRect(0, 0, V.w, V.h);
+  }
+  function arches(mirror) {
+    var n = 5, top = V.h * 0.1, bw = V.w / n;
+    for (var i = 0; i < n; i++) {
+      var x = i * bw + bw * 0.18, w = bw * 0.64, h = V.h * 0.5;
+      X.fillStyle = mirror ? 'rgba(220,240,255,' + (0.35 + (T && T.shine ? 0.35 + 0.15 * Math.sin(V.t * 3 + i) : 0)) + ')' : 'rgba(30,40,60,.25)';
+      X.beginPath(); X.moveTo(x, top + h); X.lineTo(x, top + w / 2); X.arc(x + w / 2, top + w / 2, w / 2, Math.PI, 0); X.lineTo(x + w, top + h); X.closePath(); X.fill();
+      X.strokeStyle = 'rgba(255,255,255,.35)'; X.lineWidth = 3; X.stroke();
+    }
+  }
+  function shelves(desk) {
+    var rows = 4, top = V.h * 0.08, rh = V.h * 0.12;
+    for (var r = 0; r < rows; r++) {
+      var y = top + r * rh; X.fillStyle = 'rgba(70,45,25,.55)'; X.fillRect(0, y + rh - 6, V.w, 6);
+      for (var b = 0; b < 40; b++) { var seed = (b * 37 + r * 11) % 17, bw = 10 + seed % 7, x = b * 34 + (r % 2) * 12; if (x > V.w) break; X.fillStyle = ['#8a3a2a', '#2f5a7a', '#6a7a2a', '#7a5a2a', '#4a3a6a'][seed % 5]; X.fillRect(x, y + rh - 6 - (rh * 0.55 + seed), bw, rh * 0.55 + seed); }
+    }
+    var lit = desk ? (T && T.lamp) : (T ? !darkLeft() : true);   /* the scribe's lamp, or the Reading Room's lamps */
+    for (var k = 0; k < (desk ? 1 : 4); k++) {
+      var lx = desk ? V.w * 0.12 : V.w * (0.1 + k * 0.27), ly = V.h * 0.52, on = lit || (!desk && T && k < 4 - Math.min(4, darkLeft()));
+      X.fillStyle = '#3a2a1a'; X.fillRect(lx - 2, ly, 4, V.h * 0.12);
+      if (on) { var gl = X.createRadialGradient(lx, ly, 2, lx, ly, 70); gl.addColorStop(0, 'rgba(255,220,120,.9)'); gl.addColorStop(1, 'rgba(255,220,120,0)'); X.fillStyle = gl; X.fillRect(lx - 70, ly - 70, 140, 140); }
+      X.fillStyle = on ? '#ffe08a' : '#7a7060'; X.beginPath(); X.arc(lx, ly, 9, 0, Math.PI * 2); X.fill();
+    }
+  }
+  function gear(x, y, r, teeth, ang, col) {
+    X.fillStyle = col; X.beginPath();
+    for (var i = 0; i < teeth * 2; i++) { var a = ang + i * Math.PI / teeth, rr = i % 2 ? r : r * 1.16; X.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+    X.closePath(); X.fill(); X.fillStyle = 'rgba(0,0,0,.25)'; X.beginPath(); X.arc(x, y, r * 0.3, 0, Math.PI * 2); X.fill();
+  }
+  function gears() {
+    var a = V.spin, big = V.ch === 't6' ? 'rgba(240,200,90,.55)' : 'rgba(200,130,70,.5)';
+    gear(V.w * 0.12, V.h * 0.22, V.h * 0.13, 12, a, big); gear(V.w * 0.12 + V.h * 0.235, V.h * 0.3, V.h * 0.08, 8, -a * 1.5 + 0.2, 'rgba(255,255,255,.18)');
+    gear(V.w * (wide() ? 0.66 : 0.88), V.h * 0.16, V.h * 0.1, 10, -a * 1.2, big);
+    if (V.ch === 't6') { var cx = V.w * (wide() ? 0.56 : 0.2), cy = V.h * 0.18, cr = V.h * 0.09; X.fillStyle = 'rgba(255,245,210,.85)'; X.beginPath(); X.arc(cx, cy, cr, 0, Math.PI * 2); X.fill(); X.strokeStyle = '#8a6414'; X.lineWidth = 4; X.stroke();
+      X.lineCap = 'round'; X.beginPath(); X.moveTo(cx, cy); X.lineTo(cx + Math.cos(V.spin * 0.2 - 1.57) * cr * 0.8, cy + Math.sin(V.spin * 0.2 - 1.57) * cr * 0.8); X.moveTo(cx, cy); X.lineTo(cx + Math.cos(V.spin * 0.02) * cr * 0.5, cy + Math.sin(V.spin * 0.02) * cr * 0.5); X.stroke(); }
+  }
+  /* the vault door: a thick round door seen a little from the left, so its rim shows depth */
+  function door() {
+    var x = DX(), y = DY(), r = DR(), m = room().metal, op = V.open >= 0 ? Math.min(1, (V.t - V.open) / (V.reduce ? 0.01 : 0.9)) : 0;
+    /* the room behind it: warm light when the door opens */
+    var lg = X.createRadialGradient(x, y, r * 0.1, x, y, r * 1.05); lg.addColorStop(0, '#fff6d0'); lg.addColorStop(1, op > 0 ? '#f0b54a' : '#2a2420');
+    X.fillStyle = lg; X.beginPath(); X.ellipse(x, y, r * 1.02, r * 1.02, 0, 0, Math.PI * 2); X.fill();
+    X.save(); X.translate(x - r * op * 0.95, y); X.scale(1 - op * 0.78, 1);   /* it swings open to the left */
+    var depth = r * 0.12;
+    X.fillStyle = m[1]; X.beginPath(); X.ellipse(-depth, 0, r, r, 0, 0, Math.PI * 2); X.fill();   /* the thick rim */
+    X.fillRect(-depth, -r, depth, r * 2);
+    var fg = X.createLinearGradient(r, -r, -r, r); fg.addColorStop(0, '#fff3c4'); fg.addColorStop(0.35, m[0]); fg.addColorStop(1, m[1]);
+    X.fillStyle = fg; X.beginPath(); X.arc(0, 0, r, 0, Math.PI * 2); X.fill();
+    X.strokeStyle = 'rgba(0,0,0,.25)'; X.lineWidth = 3; X.beginPath(); X.arc(0, 0, r * 0.78, 0, Math.PI * 2); X.stroke();
+    for (var b = 0; b < 12; b++) { var ba = b / 12 * Math.PI * 2; X.fillStyle = 'rgba(255,255,255,.5)'; X.beginPath(); X.arc(Math.cos(ba) * r * 0.9, Math.sin(ba) * r * 0.9, Math.max(2, r * 0.025), 0, Math.PI * 2); X.fill(); }
+    /* the ring of tumbler lights: one per lock */
+    var n = V.need, rr = r * 0.66;
+    for (var i = 0; i < n; i++) {
+      var a = -Math.PI / 2 + i / n * Math.PI * 2, lx = Math.cos(a) * rr, ly = Math.sin(a) * rr, on = V.lit[i], fresh = on && V.t - on < 0.6;
+      if (on) { X.fillStyle = 'rgba(255,214,90,' + (fresh ? 0.6 : 0.3) + ')'; X.beginPath(); X.arc(lx, ly, r * (fresh ? 0.11 : 0.075), 0, Math.PI * 2); X.fill(); }
+      X.fillStyle = on ? '#ffd65a' : 'rgba(40,30,20,.45)'; X.beginPath(); X.arc(lx, ly, r * 0.045, 0, Math.PI * 2); X.fill();
+    }
+    /* the keyhole */
+    X.fillStyle = '#1d1a16'; X.beginPath(); X.arc(0, -r * 0.05, r * 0.08, 0, Math.PI * 2); X.fill(); X.beginPath(); X.moveTo(-r * 0.045, -r * 0.02); X.lineTo(r * 0.045, -r * 0.02); X.lineTo(r * 0.07, r * 0.16); X.lineTo(-r * 0.07, r * 0.16); X.closePath(); X.fill();
+    var wob = V.miss >= 0 && V.t - V.miss < 0.5 ? Math.sin((V.t - V.miss) * 40) * 0.12 * (1 - (V.t - V.miss) * 2) : 0;
+    X.restore();
+    keyAnim(x, y, r, wob);
+  }
+  function drawKey(len, turn, alpha) {   /* a key along +x: bow (ring) at 0, teeth at the far end; turn 0..1 rotates it in the lock (seen as a squash) */
+    X.globalAlpha = alpha; var h = len * 0.16, sy = Math.cos(turn * Math.PI / 2) * 0.85 + 0.15;
+    X.save(); X.scale(1, sy);
+    X.strokeStyle = '#8a6414'; X.fillStyle = '#f2c84a'; X.lineWidth = 2;
+    X.beginPath(); X.arc(-len * 0.12, 0, h * 1.1, 0, Math.PI * 2); X.fill(); X.stroke();
+    X.fillStyle = '#ffffff55'; X.beginPath(); X.arc(-len * 0.12, 0, h * 0.5, 0, Math.PI * 2); X.fill();
+    X.fillStyle = '#f2c84a'; X.fillRect(0, -h * 0.25, len, h * 0.5); X.strokeRect(0, -h * 0.25, len, h * 0.5);
+    for (var t = 0; t < 3; t++) X.fillRect(len * (0.72 + t * 0.09), h * 0.25, len * 0.06, h * (0.35 + (t % 2) * 0.25));
+    X.restore(); X.globalAlpha = 1;
+  }
+  function keyAnim(x, y, r, wob) {
+    var k = V.key; if (!k) return;
+    var age = V.t - k.t, fly = V.reduce ? 0.01 : 0.18, len = r * 0.9;
+    var sx = V.w * (wide() ? 0.86 : 0.5), sy = wide() ? V.h * 0.55 : V.h * 0.86;   /* from the key ring (the tiles) */
+    var p = Math.min(1, age / fly), e = 1 - Math.pow(1 - p, 3);
+    var tx = x - r * 0.05 - len, ty = y - r * 0.05, kx = sx + (tx - sx) * e, ky = sy + (ty - sy) * e;
+    X.save(); X.translate(kx, ky);
+    if (k.ok) { var turn = age > fly ? Math.min(1, (age - fly) / 0.16) : 0; X.rotate(turn * 0.0001); drawKey(len, turn, age > 0.9 ? Math.max(0, 1 - (age - 0.9) * 3) : 1); }
+    else { var back = age > 0.55 ? Math.min(1, (age - 0.55) / 0.4) : 0; X.translate(back * r * 0.4, back * r * 0.6); X.rotate(wob + back * 0.6); drawKey(len, 0, 1 - back); }
+    X.restore();
+    if (age > 1.4) V.key = null;
+  }
+  function pops() {   /* the room's twist moments: lamp, gear, mirrors */
+    V.pops = V.pops.filter(function (p) { return V.t - p.t < 1.6; });
+    V.pops.forEach(function (p) { var a = 1 - (V.t - p.t) / 1.6; X.fillStyle = 'rgba(255,240,180,' + (0.35 * a) + ')'; X.fillRect(0, 0, V.w, V.h); });
+  }
+  function flat() {
+    var r = room(); X.fillStyle = r.wall[1]; X.fillRect(0, 0, V.w, V.h);
+    var x = DX(), y = DY(), R0 = DR(), open = V.open >= 0;
+    X.fillStyle = open ? '#ffe9a8' : r.metal[0]; X.beginPath(); X.arc(x, y, R0, 0, Math.PI * 2); X.fill(); X.strokeStyle = r.metal[1]; X.lineWidth = 4; X.stroke();
+    for (var i = 0; i < V.need; i++) { var a = -Math.PI / 2 + i / V.need * Math.PI * 2; X.fillStyle = V.lit[i] ? '#ffd65a' : 'rgba(40,30,20,.45)'; X.beginPath(); X.arc(x + Math.cos(a) * R0 * 0.66, y + Math.sin(a) * R0 * 0.66, R0 * 0.05, 0, Math.PI * 2); X.fill(); }
+    X.fillStyle = '#1d1a16'; X.beginPath(); X.arc(x, y, R0 * 0.08, 0, Math.PI * 2); X.fill();
+  }
+  function now() { return window.performance && performance.now ? performance.now() : Date.now(); }
+  function frame(ts) {
+    if (!C) return; V.raf = requestAnimationFrame(frame);
+    var t = ts / 1000, dt = V.last ? Math.min(0.1, t - V.last) : 0.016;
+    var busy = !!V.key || V.burst.length || V.pops.length || (V.open >= 0 && V.t - V.open < 1.2) || V.lit.some(function (l) { return l && V.t - l < 0.7; }) || V.ch === 't3' || V.ch === 't6' || V.ch === 't5';
+    if (!busy && t - V.last < 1 / 12) return;   /* resting: a few frames a second is enough */
+    if (V.ch === 't3' || V.ch === 't6' || V.ch === 't5') { if (V.reduce && !V.key && !V.burst.length) { if (t - V.last < 1 / 4) return; } }
+    V.last = t; V.t += dt;
+    V.spin += dt * (V.reduce ? 0 : 0.25 + Math.min(V.streak, 10) * 0.12 + (T && T.gear ? 0.8 : 0));   /* a streak spins the gears faster */
+    var t0 = now();
+    if (V.flat) { flat(); sparks(dt); return; }
+    wall(); door(); pops(); sparks(dt);
+    /* a slow Chromebook: when drawing the world takes more than 22 ms a frame on average after 60 moving frames, switch to the flat door */
+    if (busy) { var cost = now() - t0; V.frames++; V.cost = V.frames < 2 ? cost : V.cost * 0.92 + cost * 0.08; if (V.frames > 60 && V.cost > 22) { V.flat = true; size(); } }
+  }
+
+  window.TLGAME.register({
+    id: 'tower',
+    name: 'The Word Tower',
+    subj: 'Reading', icon: '🗝️', blurb: 'Words: the right word is the key that opens the lock',
+    input: 'choices',
+    words: { level: 'door', Level: 'Door', levels: 'doors', unit: 'lock', units: 'locks', Units: 'Locks', item: 'word', trail: 'tower', build: 'Open', builds: 'opens', built: 'opened',
+      crossed: 'Door open!', higher: 'The Tower wakes up!', rule: 'Each right key turns a lock. 20 locks open the door.' },
+    story: { lines: ['One night the great clock of the Word Tower stopped, and every door locked itself.', 'Reb Shimon the Keeper has a ring of keys. Only a sharp reader knows which key fits.', 'Read each lock, pick the right key, and wake the Tower room by room.'],
+      say: 'One night the great clock of the Word Tower stopped, and every door locked itself. Reb Shimon the Keeper has a ring of keys. Only a sharp reader knows which key fits. Read each lock, pick the right key, and wake the Tower room by room.' },
+    answer: function (lv, d) { var op = opOf(lv), k = AT[op]; return k == null ? '' : String(d[k]); },
+    choices: choices,
+    show: show,
+    missSay: missSay,
+    howTo: howTo,
+    why: why,
+    mapTop: mapTop,
+    hud: hud,
+    endLines: endLines,
+    world: {
+      mount: function (el, api) {
+        V = W0(); V.reduce = !!api.reduce; V.flat = !!api.flat; T = null;
+        C = document.createElement('canvas'); C.setAttribute('aria-hidden', 'true'); el.appendChild(C); X = C.getContext('2d');
+        size(); window.addEventListener('resize', size); V.raf = requestAnimationFrame(frame);
+      },
+      scene: function (o) { if (!V) return; V.mode = o.kind; V.ch = (o.level && o.level.ch) || V.ch; if (o.kind === 'map' || o.kind === 'intro') { V.lit = []; V.turned = 0; V.open = -1; V.key = null; } },
+      roundStart: function (o) { if (!V) return; V.need = o.mode === 'place' ? 12 : (o.need || 20); V.lit = []; V.turned = 0; V.open = -1; V.key = null; V.mode = o.mode; V.streak = 0; V.ch = o.ch || (o.level && o.level.ch) || V.ch; twistStart({ ch: V.ch, mode: o.mode }); },
+      item: function (it) { if (V && it && it.lv) { var l = lvObj(it.lv); if (l && V.mode !== 'boss' && V.mode !== 'place') V.ch = l.ch || V.ch; } },
+      answer: function (r, api) {
+        if (!V) return;
+        V.key = { t: V.t, ok: !!r.ok }; V.streak = r.ok ? (r.streak || 0) : 0;
+        if (r.ok) {
+          var i = V.mode === 'place' ? Math.min(V.need - 1, V.turned) : Math.max(0, (r.stones || 1) - 1); V.turned++;
+          V.lit[i] = V.t + (V.reduce ? 0 : 0.3);
+          var a = -Math.PI / 2 + i / V.need * Math.PI * 2; burst(DX() + Math.cos(a) * DR() * 0.66, DY() + Math.sin(a) * DR() * 0.66, 10, ['#ffd65a', '#fff3c4', '#f2b544']);
+          if (r.streak && r.streak % 10 === 0) burst(DX(), DY() - DR(), 24, ['#ffd65a', '#ffffff', room().glow]);
+        } else V.miss = V.t;
+        twistAnswer(r);
+      },
+      roundEnd: function (s) {
+        if (!V) return;
+        if (s.stones >= s.need || s.bossWon) V.open = V.t;
+        var n = s.mastered || s.bossWon ? 46 : s.newBest ? 30 : 18; burst(DX(), DY() - DR() * 0.6, n, ['#ffd65a', '#fff3c4', '#7cc4f2', '#ffffff']);
+      },
+      destroy: function () { if (V && V.raf) cancelAnimationFrame(V.raf); window.removeEventListener('resize', size); if (C) C.remove(); C = null; X = null; V = null; T = null; }
+    }
+  });
+
+  /* THE DOOR AT THE END OF A LESSON (docs/GAME-PLAN.md section 2): on the Done screen of a Grade 2-8 word lesson (prefixes, word parts,
+     context clues, synonyms and antonyms, roots), one quiet "Practice game: The Word Tower" next to the lesson's own gold button. The click
+     is the shared [data-tlgdoor] handler (src/GameSkyUI.html). Never for K-1, in a quiet lesson, or while a game is open. */
+  var OKS = { mastered: 1, replayok: 1, bosswin: 1 }, IDS = /^(READ\.VOC\.L0[3-6]\.|READ\.PHON\.L04\.01)/;
+  function lessonDoor() {
+    try {
+      if (typeof A === 'undefined' || !A || A.view !== 'result' || !A.res || !OKS[A.res.outcome] || document.getElementById('tlg')) return;
+      var id = String(A.res.id || (A.play && A.play.id) || ''); if (!IDS.test(id)) return;
+      var b = document.body.classList; if (b.contains('k1-home') || b.contains('tl-quiet') || b.contains('tlk-dark')) return;
+      var g = A.st && A.st.grade; if (g != null && g !== '' && Number(g) <= 1) return;
+      var foot = document.querySelector('#app .ob-foot'); if (!foot || foot.querySelector('[data-tlgdoor]') || !window.TLK) return;
+      foot.insertAdjacentHTML('afterbegin', TLK.quiet('Practice game: The Word Tower', 'data-tlgdoor="tower"'));
+    } catch (e) {}
+  }
+  setInterval(lessonDoor, 700);
+})();
+</script>
