@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Builders' Yard</title>
+__UIKIT__
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#f3e6cc;font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#stage{position:fixed;inset:0}
+#slip{position:fixed;top:14px;left:50%;transform:translate(-50%,-14px) rotate(-1.5deg);opacity:0;transition:opacity .25s,transform .35s cubic-bezier(.2,.9,.3,1.2);
+  background:linear-gradient(#fffaf0,#f6ead2);border-radius:10px;padding:6px 30px 8px;text-align:center;box-shadow:0 10px 24px rgba(80,50,20,.28),inset 0 0 0 2px rgba(150,110,60,.25)}
+#slip.on{opacity:1;transform:translate(-50%,0) rotate(-1.5deg)}
+#slip small{display:block;font-size:13px;letter-spacing:.18em;color:#8a5a22;font-weight:800}
+#slipn{display:block;font-size:68px;line-height:1.05;font-weight:800;color:#2d1a08;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+#why{position:fixed;top:132px;left:50%;transform:translateX(-50%);display:flex;gap:10px;opacity:0;transition:opacity .2s;pointer-events:none}
+#why.on{opacity:1}
+#why span{background:rgba(255,250,240,.94);border-radius:8px;padding:6px 12px;font-weight:800;font-size:19px;color:#3a2410}
+#why span.off{background:#ffe2b0;box-shadow:inset 0 0 0 2px #e0902a}
+#ui{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;opacity:.45;transition:opacity .3s;
+  background:rgba(255,250,240,.88);border-radius:16px;padding:8px 14px;box-shadow:0 8px 22px rgba(60,40,20,.22)}
+#ui.open{opacity:1}
+#ui .row{display:flex;align-items:center;gap:6px}
+#ui .lab{font-weight:800;color:#3a2410;font-size:16px;line-height:1.05;text-align:right}
+#ui .lab small{display:block;font-weight:700;font-size:12px;color:#8a5a22}
+#ui .step{display:flex;align-items:center;gap:4px}
+#ui .pile{display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border-radius:12px;background:#f1e2c4;color:#4b2e12;box-shadow:inset 0 0 0 2px rgba(150,110,60,.3)}
+#ui .pile svg{width:36px;height:36px}
+@media (max-width:600px){#ui{left:8px;right:8px;transform:none;padding:8px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+ #ui .row{flex-direction:column;gap:4px}#ui .step{display:grid;grid-template-columns:auto auto;gap:4px;justify-items:center}#ui .pile{grid-column:1 / span 2;order:-1}#ui .lab{text-align:center;font-size:14px}#ui .go{grid-column:1 / span 3;justify-self:stretch;display:flex;justify-content:center}
+ #slipn{font-size:54px}#why{top:112px}#why span{font-size:15px}}
+</style></head><body>
+<div id="stage"></div>
+<div id="slip"><small>ORDER</small><span id="slipn"></span></div>
+<div id="why"></div>
+<div id="ui"></div>
+<script src="assets.js"></script>
+<script src="yard.js"></script>
+</body></html>

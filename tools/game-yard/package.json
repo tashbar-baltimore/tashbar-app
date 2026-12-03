@@ -1,0 +1,6 @@
+{
+  "name": "tashbar-game-yard",
+  "private": true,
+  "description": "The Builders' Yard (Games G-E5) gate-2 sample and look harness. Build tools only; nothing here is served.",
+  "devDependencies": { "esbuild": "0.20.2", "three": "0.160.0" }
+}

@@ -1,4 +1,4 @@
-ROW: G-E5 · WORK BRANCH: claude/work-game-G-E5-1 · GATE REACHED: 1 (design page passed gate 1 on fresh review 9, 2026-12-03; reviews 1-8 failed and every fix is in the page)
+ROW: G-E5 · WORK BRANCH: claude/work-game-G-E5-1 · GATE REACHED: 1 (design page passed gate 1 on fresh review 9, 2026-12-03). Gate 2 IN PROGRESS: the Quarry Wagons sample is built (tools/game-yard/sample), waiting on a fresh reviewer
 
 DONE
 - Claimed G-E5 (lock claude/claim-game-G-E5, 2026-12-03 06:02 UTC).
@@ -6,7 +6,10 @@ DONE
 
 - Server side for chapter 1: src/GameYard.js (13 levels B1-B4, E1-E3, C1-C2, J1-J4; 16,075 items) and tests/lib/gameyard.js (every answer worked two ways, 54 lesson examples, ladder order, refusals, masters). Passes locally. NOT yet registered in tests/run.js and NOT on main: a game with masters but no page would put a broken line on boys' lists; register both together with the page (gate 3).
 
+- Gate 2 sample (scene 1, Quarry Wagons): tools/game-yard/sample (three.js 0.160 + esbuild, code-painted seamless textures, one sun upper right, three depths: yard / new quarter / hills and the old city's towers). Five orders; three steppers (slabs/beams/blocks, pips no numerals) and Check; a miss glows the wrong places, shows 'h hundreds / t tens / o ones' pills with the wrong ones marked, says it, then builds the right load in front of him; a right load rolls under the treadwheel hoist and a course stone settles on the gate. Look harness tools/screens/yard.js: 0 errors at 1366x768 and 390x844, 86-162 draw calls, ~14k triangles.
+
 NEXT
+1. Fresh reviewer scores the sample (gate 5 art-director + player briefs); fix until every score is 4-5; record APPROVED PICTURES by commit address here.
 2. When G-KIT lands: the core inputs build (counting pegs), tag (hook tags), order (tap four in order) as one small core pull request with tests; free pad for the slip.
 2. Wait for G-KIT (the director, the world, the voice, gamecheck.js) before gate 2: the 30-second sample is the Quarry Wagons scene (design page, scene 1).
 
@@ -20,6 +23,7 @@ DECIDED
 - target 9000 ms to Grade 3, 7000 after.
 - He WRITES the slip (free pad) in B2, E2, E3, J1-J3; then the load is built beside it as the proof. Build with counting pegs (3 taps a load). E1 = choose a part tag per hook.
 - Every level has 6+ places (design page section 4 table). 179 + 1 = 180 and every crossing by 1 are in J3 (review 5: the lesson's own check item).
+- Gate 2 sample built standalone before G-KIT lands (full speed rule): the look and the feel can be judged now; it moves onto the kit's director and world when the kit is on main. Controls are steppers (- pips +) not 0-9 peg rows: ten pegs a place covered the wagon at both sizes.
 - B4 one right load until a several-answer tile input exists; L03.01 mastered by C1-C2; chapter 8 GEO rungs evidence only.
 
 OPEN
@@ -28,4 +32,6 @@ OPEN
 - G-KIT not live: gates 2-3 wait for it.
 
 RUN
+- Sample: (cd tools/game-yard && npm ci); node tools/game-yard/sample/build.js <outdir>; open <outdir>/index.html (?auto=1 made-up boy, ?flat=1 no shadows, ?calm=1 short moves).
+- Look pictures (kept OUTSIDE the project): NODE_PATH=$(npm root -g) node tools/screens/yard.js <outdir> <shotsdir> 1 [query]
 - node -e "require('./tests/lib/games.js')" is not a runner; run the games block with: node tests/run.js (GitHub runs it; locally run only the games part when it exists, see tests/run.js for a filter).
