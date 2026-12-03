@@ -312,7 +312,7 @@
   function spray3d(x) { if (!P3 || V.reduce) return; var st = P3.st, T = st.THREE; for (var i = 0; i < 14; i++) { var s0 = st.cutout(puff(), 0.18 + Math.random() * 0.2); s0.position.set(x + (Math.random() - 0.5), 0.2, 4 + Math.random()); s0.userData.v = [(Math.random() - 0.5) * 4, 2 + Math.random() * 3, 1 + Math.random() * 2]; st.scene.add(s0); P3.spray.push({ s: s0, t: 0 }); } }
   function tick3d(dt) {
     if (!P3) return; var st = P3.st, cam = st.camera, k = V.reduce ? 0.5 : 1; P3.t += dt; frameView(cam, st.canvas);
-    var want = P3.state === 'pass' ? 26 : P3.state === 'come' ? 14 : 3.5; P3.speed += (want - P3.speed) * Math.min(1, dt * 3);
+    var want = P3.state === 'pass' ? 26 : P3.state === 'come' ? 14 : 7;   /* while he chooses he still glides: the snow and trees keep coming */ P3.speed += (want - P3.speed) * Math.min(1, dt * 3);
     var dz = P3.speed * dt * k; if (P3.ground.material.map) P3.ground.material.map.offset.y += dz / 8;   /* the snow slides under him: one texture tile is 8 world units */
     P3.rows = P3.rows.filter(function (r) { r.position.z += dz; if (r.position.z > 14) { st.scene.remove(r); return false; } return true; });   /* rows past him leave; shapes and materials are shared, nothing to free */
     P3.travel += dz; while (P3.travel >= RD) { P3.travel -= RD; P3.addRow(-FAR + P3.travel); }
@@ -320,7 +320,7 @@
     if (P3.state === 'come') { var f = V.reduce ? 1 : Math.min(1, (performance.now() - P3.come) / 2500), e = 1 - Math.pow(1 - f, 3);   /* on the clock, not the frame count: the gates are close and big within 2.5 s on any machine */
       P3.gates.forEach(function (q) { q.g.position.z = -70 + 64 * e; }); if (f >= 1) P3.state = 'wait'; }
     else if (P3.state === 'pass') { P3.gates.forEach(function (q) { q.g.position.z += dz; }); if (P3.gates.length && P3.gates[0].g.position.z > 14) { clearGates(); P3.state = 'idle'; } }
-    else if (P3.state === 'wait' && !V.reduce) P3.gates.forEach(function (q, i) { q.g.position.y = Math.sin(P3.t * 2 + i) * 0.04; });
+    else if (P3.state === 'wait' && !V.reduce) P3.gates.forEach(function (q, i) { q.g.position.y = Math.sin(P3.t * 2 + i) * 0.04; if (q.g.position.z < -3.5) q.g.position.z += dz * 0.1; });   /* the gates creep closer as he glides, never past him */
     P3.cx += (P3.tx - P3.cx) * Math.min(1, dt * 5); cam.position.x = P3.cx * 0.85; cam.rotation.z = V.reduce ? 0 : -(P3.tx - P3.cx) * 0.04; if (P3.skis) { P3.skis.rotation.y = V.reduce ? 0 : -(P3.tx - P3.cx) * 0.25; P3.skis.position.y = -0.78 + (V.reduce ? 0 : Math.sin(P3.t * 9) * 0.004 * P3.speed / 14); }
     P3.spray = P3.spray.filter(function (p) { p.t += dt; var v = p.s.userData.v; p.s.position.x += v[0] * dt; p.s.position.y += v[1] * dt; p.s.position.z += v[2] * dt; v[1] -= 9 * dt; if (p.t > 0.9) { st.scene.remove(p.s); return false; } return true; });
     if (P3.glow) { P3.glow.material.emissiveIntensity = 0.75 + 0.5 * Math.abs(Math.sin(P3.t * 6)); }
