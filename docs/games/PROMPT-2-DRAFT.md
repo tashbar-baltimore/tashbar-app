@@ -157,6 +157,18 @@ The work runs on many accounts. An account often spends its credits in a day or 
 - THE BOARD SHOWS IT: the coordinator lists every quiet row at the top of BOARD.md as "TAKE OVER FIRST", with its gate reached and the NEXT line.
 
 =====================================================================
+PART 6c. SPEND CREDITS ONLY ON WHAT MOVES THE GAME FORWARD
+=====================================================================
+Credits are the school's working time; every wasted one is a game finished later (HoS 2026-12-03). The SAVE CREDITS rules in CLAUDE.md bind you. For games especially:
+- Read the prompt and reading list once per session; at a wake-up, read only what changed (git diff of the files).
+- Look at a file through the lines you need (grep, a line range), never a whole big file "to be safe"; never read the same file twice.
+- Run only the checks for what you changed (your game's checks, your look harness); GitHub runs the whole kit.
+- Pictures: take the ones a gate needs, at scale 1 for your own look, scale 2 only for what the HoS sees.
+- No helper agent for what a few commands do; at most one at a time; the cheaper model for chores. The two gate-5 reviewers are the only required extra agents.
+- Wake on events and the scheduled check-ins only; no waiting loops. After 3 check-ins with nothing new, stop scheduling them.
+- Never redo work (Part 6b). Never re-run a failed job more than once.
+
+=====================================================================
 PART 7. SEATS (one session each; lock with claude/seat-game-<seat>)
 =====================================================================
 COORDINATOR (every 3 hours, one docs pull request): unstick game pull requests (a failed test or a clash, owner quiet 90 minutes, not labelled hold); update BOARD.md from the lock branches; copy HOS QUESTION lines into docs/games/HOS-QUESTIONS.md; send the HoS 3-5 plain lines: what went live, what boys will see this week, what is stuck, what he must decide.
