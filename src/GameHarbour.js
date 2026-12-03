@@ -9,22 +9,23 @@
 var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
 (function () {
   function range(a, b, step) { var o = []; for (var i = a; i <= b; i += (step || 1)) o.push(i); return o; }
+  function plus(o, more) { var k = {}; o.forEach(function (d) { k[d.join(',')] = 1; }); more.forEach(function (d) { if (!k[d.join(',')]) o.push(d); }); return o; }   /* the lesson's own check examples, always in the set */
   function clean(x) { return Number(Number(x).toFixed(6)); }   /* 0.1 + 0.2 and 4.7 * 100: the plain decimal a boy would write */
   var POW = 'MATH.PV.L06.01', INT = 'MATH.NUM.L07.01', FDP = 'MATH.FRAC.L06.02';
   var L = [
     /* chapter 1, The Tide Gauge: decimals to hundredths, and money (MATH.FRAC.L06.02, "Decimal Dollars") */
-    { id: 'D1', ch: 'c1', op: 'f.', skill: FDP, name: 'Tenths and hundredths as decimals', items: function () { var o = []; range(1, 9).forEach(function (n) { o.push([n, 10]); }); range(1, 99).forEach(function (n) { if (n % 10) o.push([n, 100]); }); return o; } },
+    { id: 'D1', ch: 'c1', op: 'f.', skill: FDP, name: 'Tenths and hundredths as decimals', items: function () { var o = []; range(1, 9).forEach(function (n) { o.push([n, 10]); }); range(1, 99).forEach(function (n) { o.push([n, 100]); }); return o; } },
     { id: 'D2', ch: 'c1', op: 'h', skill: FDP, name: 'How many hundredths?', items: function () { var o = []; range(1, 9).forEach(function (n) { o.push([clean(n / 10), 0]); }); range(1, 99).forEach(function (n) { if (n % 10) o.push([clean(n / 100), 0]); }); return o; } },
-    { id: 'D3', ch: 'c1', op: 'm', skill: FDP, name: 'Dollars and cents', items: function () { var o = []; range(1, 9).forEach(function (d) { range(1, 99).forEach(function (c) { if (c % 7 === d % 7) o.push([d, c]); }); }); return o; } },
+    { id: 'D3', ch: 'c1', op: 'm', skill: FDP, name: 'Dollars and cents', items: function () { var o = []; range(1, 9).forEach(function (d) { range(1, 99).forEach(function (c) { if (c % 7 === d % 7) o.push([d, c]); }); }); return plus(o, [[7, 78], [5, 25], [9, 87]]); } },
     /* chapter 2, The Crane Docks: times and divide by 10, 100 and 1000 (MATH.PV.L06.01, "Power of Ten") */
     { id: 'K1', ch: 'c2', op: '×', skill: POW, name: 'Times 10, 100 and 1000', items: function () { var o = []; range(2, 99).forEach(function (n) { [10, 100, 1000].forEach(function (p) { o.push([n, p]); }); }); return o; } },
     { id: 'K2', ch: 'c2', op: '÷', skill: POW, name: 'Divide by 10, 100 and 1000', items: function () { var o = []; range(2, 99).forEach(function (n) { [10, 100, 1000].forEach(function (p) { o.push([n * p, p]); }); }); return o; } },
-    { id: 'K3', ch: 'c2', op: '×', skill: POW, name: 'Decimals times 10, 100 and 1000', items: function () { var o = []; range(1, 99).forEach(function (t) { if (t % 10) [10, 100, 1000].forEach(function (p) { o.push([clean(t / 10), p]); }); }); range(101, 999).forEach(function (h) { if (h % 10 && h % 7 === 3) [10, 100, 1000].forEach(function (p) { o.push([clean(h / 100), p]); }); }); return o; } },
-    { id: 'K4', ch: 'c2', op: '÷', skill: POW, name: 'Divide into decimals', items: function () { var o = []; range(11, 99).forEach(function (n) { if (n % 10) [10, 100].forEach(function (p) { o.push([n, p]); }); }); range(1001, 9999).forEach(function (n) { if (n % 10 && n % 53 === 7) [10, 100, 1000].forEach(function (p) { o.push([n, p]); }); }); return o; } },
-    { id: 'K5', ch: 'c2', op: '×', skill: POW, name: 'Crates of 10, 100 and 1000', items: function () { var o = []; range(1, 99).forEach(function (c) { if (c % 10 && c % 3 === 1) [10, 100, 1000].forEach(function (p) { o.push([clean(c / 100), p]); }); }); return o; } },
+    { id: 'K3', ch: 'c2', op: '×', skill: POW, name: 'Decimals times 10, 100 and 1000', items: function () { var o = []; range(1, 99).forEach(function (t) { if (t % 10) [10, 100, 1000].forEach(function (p) { o.push([clean(t / 10), p]); }); }); range(101, 999).forEach(function (h) { if (h % 10 && h % 7 === 3) [10, 100, 1000].forEach(function (p) { o.push([clean(h / 100), p]); }); }); range(100, 999).forEach(function (t) { if (t % 10 && t % 13 === 5) [10, 100, 1000].forEach(function (p) { o.push([clean(t / 10), p]); }); }); return plus(o, [[56.4, 10], [7.46, 100], [9.09, 1000], [29.5, 1000]]); } },
+    { id: 'K4', ch: 'c2', op: '÷', skill: POW, name: 'Divide into decimals', items: function () { var o = []; range(11, 99).forEach(function (n) { if (n % 10) [10, 100].forEach(function (p) { o.push([n, p]); }); }); range(101, 999).forEach(function (n) { if (n % 10 && n % 11 === 4) [10, 100, 1000].forEach(function (p) { o.push([n, p]); }); }); range(1001, 9999).forEach(function (n) { if ((n % 10 && n % 53 === 7) || (n % 10 === 0 && n % 100 && n % 170 === 60)) [10, 100, 1000].forEach(function (p) { o.push([n, p]); }); }); return plus(o, [[647, 10], [4473, 10], [8951, 10], [5396, 1000], [5787, 1000], [8560, 1000]]); } },
+    { id: 'K5', ch: 'c2', op: '×', skill: POW, name: 'Crates of 10, 100 and 1000', items: function () { var o = []; range(1, 99).forEach(function (c) { if (c % 10 && c % 3 === 1) [10, 100, 1000].forEach(function (p) { o.push([clean(c / 100), p]); }); }); return plus(o, [[0.59, 1000], [0.84, 1000]]); } },
     /* chapter 3, The Ice Channel: add and subtract integers, sea level is 0 (MATH.NUM.L07.01, "Integer Adventure") */
-    { id: 'I1', ch: 'c3', op: '+', skill: INT, name: 'Add below zero', items: function () { var o = []; range(-15, 15).forEach(function (a) { range(-15, 15).forEach(function (b) { if ((a < 0 || b < 0) && (Math.abs(a) <= 10 || Math.abs(b) <= 10)) o.push([a, b]); }); }); return o; } },
-    { id: 'I2', ch: 'c3', op: '-', skill: INT, name: 'Subtract below zero', items: function () { var o = []; range(-15, 15).forEach(function (a) { range(-15, 15).forEach(function (b) { if ((a < 0 || b < 0 || a - b < 0) && (Math.abs(a) <= 10 || Math.abs(b) <= 10)) o.push([a, b]); }); }); return o; } }
+    { id: 'I1', ch: 'c3', op: '+', skill: INT, name: 'Add below zero', items: function () { var o = []; range(-15, 15).forEach(function (a) { range(-15, 15).forEach(function (b) { if ((a < 0 || b < 0) && (Math.abs(a) <= 10 || Math.abs(b) <= 10 || (a < 0) !== (b < 0))) o.push([a, b]); }); }); return o; } },
+    { id: 'I2', ch: 'c3', op: '-', skill: INT, name: 'Subtract below zero', items: function () { var o = []; range(-15, 15).forEach(function (a) { range(-15, 15).forEach(function (b) { if ((a < 0 || b < 0 || a - b < 0) && (Math.abs(a) <= 10 || Math.abs(b) <= 10 || (a < 0) !== (b < 0))) o.push([a, b]); }); }); return o; } }
   ];
   var OP = {}; L.forEach(function (x) { OP[x.id] = x.op; });
   GC_GAMES.harbour = {
@@ -45,6 +46,6 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
       return null;
     },
     target: function (grade) { return grade != null && grade <= 5 ? 5000 : 4000; },
-    masters: { 'MATH.PV.L06.01': ['K1', 'K2', 'K3', 'K4'], 'MATH.NUM.L07.01': ['I1', 'I2'] }
+    masters: { 'MATH.PV.L06.01': ['K1', 'K2', 'K3', 'K4', 'K5'], 'MATH.NUM.L07.01': ['I1', 'I2'] }
   };
 })();

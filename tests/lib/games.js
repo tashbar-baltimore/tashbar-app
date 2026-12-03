@@ -187,7 +187,10 @@ function server() {
     G.levels.forEach(function (lv) { lv.items().forEach(function (d) { n++; var a = gcRight_(G, lv.id, d); if (a == null) { bad.push(lv.id + ' ' + JSON.stringify(d) + ' -> null'); return; }
       if (!/^-?(0|[1-9][0-9]*)(\.[0-9]*[1-9])?$/.test(a)) odd.push(lv.id + ' ' + JSON.stringify(d) + ' -> ' + a);
       bad.push.apply(bad, []); G._chk = G._chk || []; G._chk.push([lv.op, d[0], d[1], a, lv.id]); }); });
-    return { n: n, bad: bad.slice(0, 5), odd: odd.slice(0, 5), rows: G._chk, masters: G.masters, foreign: gcRight_(G, 'K1', [3, 7]) }; })()`);
+    var need = { D1: [[60, 100]], D2: [[0.3, 0]], D3: [[7, 78]], K3: [[56.4, 10], [7.46, 100], [9.09, 1000], [29.5, 1000]], K4: [[647, 10], [5396, 1000], [8560, 1000]], K5: [[0.59, 1000]], I1: [[-7, -4]], I2: [[14, -9], [-13, -8], [11, -13]] }, miss = [];
+    Object.keys(need).forEach(function (id) { var L = G.levels.filter(function (l) { return l.id === id; })[0], it = L ? L.items().map(function (d) { return d.join(','); }) : []; need[id].forEach(function (d) { if (it.indexOf(d.join(',')) < 0) miss.push(id + ' ' + d.join(',')); }); });
+    return { n: n, bad: bad.slice(0, 5), odd: odd.slice(0, 5), rows: G._chk, masters: G.masters, foreign: gcRight_(G, 'K1', [3, 7]), miss: miss }; })()`);
+  if (hb.miss && hb.miss.length) f('The Harbour Pilot must hold every kind of its lessons\' check questions (design page section 2); missing: ' + hb.miss.join('; '));
   if (hb.missing) f('The Harbour Pilot (GC_GAMES.harbour) did not load');
   else {
     const T = 1000000n, sc = x => BigInt(Math.round(Number(x) * 1000000));   /* the item's numbers as whole millionths, in BigInt: exact for these items */

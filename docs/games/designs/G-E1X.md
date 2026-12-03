@@ -2,13 +2,13 @@
 
 **Board row:** G-E1X (Grades 5-8 number gaps). Its own game: sailing a cargo boat through a harbour, not a bridge or a mountain.
 **The story in one line:** it is Erev Shabbos, and the shul's delivery (the challah flour, the wine, the fish) is still out in the harbour; he is the pilot, and every right number sets the boat's course, so the crates reach the shul's dock before candle lighting.
-**The mechanic in one sentence:** the number he types IS the boat's setting: the water level in the lock (decimals), the place the crane's load lands on the place-value arm (powers of ten), the depth line the boat rides at above or below 0 (integers); a right number sails it through the gate, a wrong one parks it at the wrong mark, where he sees why.
+**The mechanic in one sentence:** what he does IS the skill: he sets the lock's water to a decimal mark (D1, D2), pays the stall in dollars, dimes and cents (D3), slides the crane's load of digits along the place-value arm to the column where it lands (K1-K5), and sets the boat's depth on the depth line above or below 0 (I1, I2); the boat sails only to where he put it, so a wrong setting parks it at his own mark, where he sees why.
 
 ## 1. The rungs, in the ladder's order (src/Placement.js MATH_K8)
 | # | Rung (skill id) | Rung name | Lesson that teaches it | Levels | Masters here? |
 |---|---|---|---|---|---|
-| 1 | MATH.FRAC.L06.02 | Decimal Dollars: decimals to hundredths; money as decimals | MATH.FRAC.L06.02 | D1 Tenths and hundredths as decimals; D2 How many hundredths?; D3 Dollars and cents | no: FRAC is a BOTH unit (docs/GAME-PLAN.md section 3), so the game is evidence for the lesson's practice half |
-| 2 | MATH.PV.L06.01 | Power of Ten: powers of 10 and place-value patterns | MATH.PV.L06.01 | K1 Times 10, 100 and 1000; K2 Divide by 10, 100 and 1000; K3 Decimals times 10, 100 and 1000; K4 Divide into decimals; K5 Crates of 10, 100 and 1000 | yes (PV is a GAME unit) |
+| 1 | MATH.FRAC.L06.02 | Decimal Dollars: decimals to hundredths; money as decimals | MATH.FRAC.L06.02 | D1 Tenths and hundredths as decimals (60/100 included); D2 How many hundredths?; D3 Dollars and cents | no: FRAC is a BOTH unit (docs/GAME-PLAN.md section 3), so the game is evidence for the lesson's practice half |
+| 2 | MATH.PV.L06.01 | Power of Ten: powers of 10 and place-value patterns | MATH.PV.L06.01 | K1 Times 10, 100 and 1000; K2 Divide by 10, 100 and 1000; K3 Decimals times 10, 100 and 1000; K4 Divide into decimals; K5 Crates of 10, 100 and 1000 | yes (PV is a GAME unit), K1-K5 all count, K5 included, at the same target |
 | 3 | MATH.NUM.L07.01 | Integer Adventure: add and subtract negative numbers | MATH.NUM.L07.01 | I1 Add below zero; I2 Subtract below zero | yes (NUM is a GAME unit) |
 
 Chapter 1 = rung 1, chapter 2 = rung 2, chapter 3 = rung 3. Each level uses only its own rung and the rungs before it (D levels: decimals only; K levels: whole numbers and the decimals of rung 1; I levels: integers, which rest on MATH.NUM.L07.03 Below Zero, an earlier rung).
@@ -16,8 +16,8 @@ Chapter 1 = rung 1, chapter 2 = rung 2, chapter 3 = rung 3. Each level uses only
 ### Rungs between the first and the last that this game leaves out, and why
 | Rungs | Why not here |
 |---|---|
-| MATH.PV.L06.02 Decimal Duel, MATH.PV.L06.03 Decimal Rounding | place value and decimals you build and compare: row G-E5 Build It (3D), MATH.PV.* |
-| MATH.OPS.L06.01-L06.04, MATH.OPS.L07.01-L07.02 (multi-digit and decimal algorithms) | long written algorithms: a row's worth of steps per item, not a fluency fact; the lesson's own practice stays until a game is made for it |
+| MATH.PV.L06.02 Decimal Duel, MATH.PV.L06.03 Decimal Rounding | comparing and rounding decimals: row G-E5 Build It (3D), MATH.PV.*. K3 and K4 answers go to thousandths, which the PV.L06.01 lesson itself uses (5,396 ÷ 1,000); a boy reaches chapter 2 after the PV.L06.01 lesson, which comes after PV.L06.02 on the ladder, so he has met thousandths |
+| MATH.OPS.L06.01-L06.04, MATH.OPS.L07.01-L07.02 (multi-digit and decimal algorithms) | a later game (a written-algorithm game is not on the board yet); the lesson's own practice stays until then, and docs/games/COVERAGE.md lists the gap |
 | MATH.OPS.L06.05 Order Up | order of operations needs written reasoning: lesson |
 | MATH.FRAC.L06.01, L06.03-L06.07, MATH.FRAC.L07.01 | fractions you cut and stack: row G-E5 Build It (3D), MATH.FRAC.* (BOTH) |
 | MATH.MEAS.L06.01-L06.02 | volume and metric units: row G-E5 (volume by building) and a measurement game |
@@ -36,53 +36,68 @@ Every check question of these rungs is a typed number. The levels' items reach e
 | MATH.PV.L06.01 | "5,396 ÷ 1,000 = ?" (to thousandths), "647 ÷ 10", "8,560 ÷ 1,000" | K2 (whole answers), K4 (2- and 4-digit numbers ÷ 10, 100, 1000 into decimals) |
 | | "56.4 × 10", "7.46 × 100", "9.09 × 1,000", "29.5 × 1,000" | K1 (whole), K3 (one- and two-place decimals × 10, 100, 1000) |
 | | "A box holds 1,000 pencils at $0.59 each. What does the box cost?" | K5 (crates of 10, 100, 1000 at a price in cents) |
-| MATH.NUM.L07.01 | "14 − (−9)", "−13 − (−8)", "−7 + (−4)", "11 − (−13)" (numbers to ±15) | I1, I2 (numbers −15 to 15, one of them at most 10 in size) |
-The practice-only kinds (Order It, Sort It, Match It, Check It) are not check questions; the game's answers are the same skill, typed.
+| MATH.NUM.L07.01 | "14 − (−9)", "−13 − (−8)", "−7 + (−4)", "11 − (−13)" (numbers to ±15) | I1, I2 (numbers −15 to 15; both over 10 in size only when their signs differ, like 11 − (−13)) |
+Each lesson example named above is in its level's item set, and a test (tests/lib/games.js) fails if one is ever taken out. The practice-only kinds (Order It, Sort It, Match It, Check It) are not check questions; the game's answers are the same skill, typed.
 
 ## 3. How it differs from every live and claimed game
 | Game | Kind of play | Place | Story shape |
 |---|---|---|---|
 | The Sky Bridges (live) | building a bridge stone by stone | mountain peaks | a climb and a crossing |
-| The Word Tower (live) | turning keys in locks | a tower | opening doors |
+| The Sky Bridges grows (G-E1G, live): the River Gorge | keeping bridge stones dry as the river rises | a mountain gorge | the water is a danger to beat; here the water level IS his answer |
+| The Word Tower (taken) | turning keys in locks | a tower | opening doors |
+| The teacher's gap map (G-GAPMAP, taken) | (a staff screen, not a game) | | |
 | The Switch Yard (claimed) | switching trains | a rail yard | routing |
 | **The Harbour Pilot** | **piloting a boat: setting its water level, load and depth** | **a harbour town: locks, a market quay, cranes, an ice channel, a lighthouse** | **a delivery against the clock: Shabbos is coming** |
 
-## 4. The scenes (9) and each chapter's new thing to DO
+## 4. The scenes (11) and each chapter's new thing to DO
 A run of 20 gates moves through 3-4 scenes of about 30 seconds (the kit's director, gate 0); never the same order twice.
 **Chapter 1, the Tide Gauge (decimals and money).** NEW TO DO: he SETS THE WATER. The lock's gauge is marked in tenths and hundredths; his number is the level the water rises to, and the boat floats up to the next basin.
 1. **The lock steps:** a stair of locks up from the sea; each right decimal fills one lock to his mark.
-2. **The market quay:** he pays the stall keepers (dollars and cents, D3): his number is the cents he counts out, and the stall loads its crate.
+2. **The market quay:** he pays the stall keepers (D3): he counts the coins out onto the tray, and the stall loads its crate only when the amount is right.
 3. **The tide pier:** the big striped tide pole; the tide rises in hundredths as he answers.
 **Chapter 2, the Crane Docks (powers of ten).** NEW TO DO: he MOVES THE LOAD. The crane's arm is painted as place-value columns (thousands to thousandths); × 10 lifts the digits one column left, ÷ 10 lowers them one column right; his number is where the load lands.
-4. **The crane row:** one crane per gate; the load swings to his column.
-5. **The container stacks:** stacks of 10, 100 and 1000 crates; he calls the count for each stack (K1, K2).
-6. **The warehouse:** crates of cans at a price (K5): his number is the cost of the whole crate, and it rolls aboard.
+4. **The crane row:** one crane per gate; he slides the load of digits along the arm to the column it lands in.
+5. **The container stacks:** stacks of 10, 100 and 1000 crates; he slides each stack's count along the arm (K1, K2).
+6. **The warehouse:** crates of cans at a price (K5): the price tag's digits slide along the arm by the crate's size, and the crate rolls aboard at the cost he set.
 **Chapter 3, the Ice Channel (integers).** NEW TO DO: he STEERS BY DEPTH. A depth line runs along the channel, 0 at sea level; positive answers take the high channel, negative the low one under the ice shelf; his number is the mark the boat rides at.
 7. **The ice channel:** floes on both sides; a wrong sign parks the boat against the ice at the mark he typed.
 8. **Under the old bridge:** the channel dips below 0 under a stone bridge; subtracting a negative lifts the boat (I2).
-**Every chapter's boss (the core's chapter test):**
-9. **The Storm Crossing:** 20 mixed items of the chapter's levels, at speed, with wind and rain; winning lights the lighthouse lamp for that chapter's dock.
+9. **The fish market's cold store:** the crates of fish must be kept below 0; the cold-store thermometer is the depth line on its side, and his answer sets the temperature mark the crate is stored at.
+10. **The dry dock:** the boat sits in a dock pumped below sea level; each answer sets the dock's water mark, below or above 0, and the boat floats out at 0.
+**Earlier skills stay in play (a carry-over in each chapter):** in chapter 2 every third gate is a lock again, and its water mark is a decimal (D1-D2, the rung before); in chapter 3 the crane loads the ice-breaker's fuel crates, a powers-of-ten item (K levels, the rung before). The core's picker already mixes about 10% older items; these scenes give them a place that makes sense.
 
-## 5. One round, second by second (expected 12-20 answers a minute)
+**Every chapter's boss (the core's chapter test):**
+11. **The Storm Crossing:** 20 mixed items of the chapter's levels, at speed, with wind and rain; winning lights the lighthouse lamp for that chapter's dock.
+
+### The inputs these moves need (a kit or core change, its own small pull request with tests)
+- **Slide the load (K1-K5):** the item's digits hang on the crane's hook as tiles over the place-value arm (ten-thousands to thousandths, the point fixed); he drags the whole load left or right column by column (or taps the arrow keys), then taps Check. The answer sent to the server is the number the tiles now spell. A boy who cannot drag (keyboard, switch access) uses the arrow buttons.
+- **Count out the coins (D3):** dollar notes, dimes and pennies on the counter; he taps them onto the stall's tray, and the tray shows his amount in cents; Check sends it.
+- **Set the mark (D1, D2, I1, I2):** he types the number on the pad (with the minus and point keys); the water or the boat goes straight to that mark on the gauge. Typing is the move here because the mark IS the number he names.
+These are added to the core (docs/games/CORE-API.md: a new `input` kind each), never a private copy in this game, after the kit (gate 0) lands.
+
+## 5. One round, second by second (12-20 answers a minute)
+- The game's opening (first visit only, 10 s or less, skippable): the harbour at Erev Shabbos afternoon, the crates on the boat, one line: "The shul's delivery is still out on the water. Bring it in before Shabbos." The sun is low in the sky; it sinks a little with every crate delivered. It is a picture of the day, never a timer: nothing is lost if he is slow.
+- Each chapter opens with one story moment (15 s or less, skippable): the lock keeper's gate (chapter 1), the crane master's arm (chapter 2), the ice in the channel (chapter 3).
 - 0 s: the boat leaves the dock (under 1 s); the first item is on screen and read aloud.
 - Each answer: he types it (2-4 s at his level); within 100 ms the boat moves to the mark he set: through the gate if right, parked at his mark if not (then the picture of why for 2 s: the 10-by-10 grid, the place-value columns or the depth line).
 - Every 5 right in a row: the sail goes up (faster glide). Every 10: the horn from the shore.
-- About every 30 s (6-8 gates): the next scene (the kit's director); the next item is already on screen.
+- About every 30 s: the next scene (the kit's director); the next item is already on screen during the change.
+- A miss: his setting stays where he put it, the right mark lights, and the picture of why shows for 2 s with the item still on screen; then the next item. Never more than 3 s without an item on screen.
 - Gate 20: the crate is on the dock; the end card shows right, speed, money, the stars and "Next time: ...".
-- Expected pace: 15-35 answers a minute for D, K1-K4 and I (measured 15-36 in the flat playtest of the earlier build, 2026-12-03); K5 (a short story) about 8-10 a minute, mixed in so a round stays at 12+.
+- Pace: 12-20 answers a minute for most boys (one answer every 3-5 s, so a 20-gate round is 60-100 s); a strong boy faster (the typed sketch measured up to 36 a minute). Sliding the load and counting coins take a little longer per item (about 10-12 a minute); they are mixed with typed items, so a round stays at 12+.
 
 ## 6. Every item kind, and how its answer is checked
 | Level | Items | Answer | Checked |
 |---|---|---|---|
-| D1 | n/10 (n 1-9), n/100 (n 1-99, not tens) | n ÷ 10 or n ÷ 100 | server `GC_GAMES.harbour.answer`; tests re-work it in whole millionths with BigInt |
+| D1 | n/10 (n 1-9), n/100 (n 1-99) | n ÷ 10 or n ÷ 100 | server `GC_GAMES.harbour.answer`; tests re-work it in whole millionths with BigInt |
 | D2 | 0.n and 0.nn | × 100 (hundredths) | same |
 | D3 | $d.cc (d 1-9) | cc | same |
 | K1, K2 | n 2-99 × 10, 100, 1000; and back | product, quotient | same |
-| K3 | 0.1-9.9 and 1.01-9.99 × 10, 100, 1000 | product | same |
-| K4 | 11-99 ÷ 10, 100; 1001-9999 ÷ 10, 100, 1000 | quotient to thousandths | same |
+| K3 | 0.1-99.9 and 1.01-9.99 × 10, 100, 1000 | product | same |
+| K4 | 11-999 and 1001-9999 (some ending in 0) ÷ 10, 100, 1000 | quotient to thousandths | same |
 | K5 | $0.01-$0.99 × 10, 100, 1000 | dollars | same |
 | I1, I2 | a ± b, −15 to 15 | sum, difference | same |
-Every answer is a plain number the pad can type (digits, one minus, one point, at most 6 characters); the page's answer equals the server's for every one of the 3,613 items; no How to do it box states the boy's own answer (all three are tests in tests/lib/games.js).
+Every answer is a plain number the pad can type (digits, one minus, one point, at most 6 characters); the page's answer equals the server's for every one of the 4,282 items; no How to do it box states the boy's own answer (all three are tests in tests/lib/games.js).
 
 ## 7. Help, difficulty, pay
 - How to do it for every item: 2-3 steps for that kind of item and a worked example on other numbers; never the answer of his own item.
