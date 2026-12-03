@@ -355,7 +355,7 @@
   window.TLGAME.register({
     id: 'tower',
     name: 'The Word Tower',
-    subj: 'Reading', icon: '🗝️', blurb: 'Words: the right word is the key that opens the lock',
+    subj: 'Reading', icon: '🗝️', covers: /^(READ\.VOC\.L0[3-6]\.|READ\.PHON\.L04\.01)/, blurb: 'Words: the right word is the key that opens the lock',
     input: 'choices',
     words: { level: 'door', Level: 'Door', levels: 'doors', unit: 'lock', units: 'locks', Units: 'Locks', item: 'word', trail: 'tower', build: 'Open', builds: 'opens', built: 'opened',
       crossed: 'Door open!', higher: 'The Tower wakes up!', rule: 'Each right key turns a lock. 20 locks open the door.' },
@@ -399,20 +399,5 @@
     }
   });
 
-  /* THE DOOR AT THE END OF A LESSON (docs/GAME-PLAN.md section 2): on the Done screen of a Grade 2-8 word lesson (prefixes, word parts,
-     context clues, synonyms and antonyms, roots), one quiet "Practice game: The Word Tower" next to the lesson's own gold button. The click
-     is the shared [data-tlgdoor] handler (src/GameSkyUI.html). Never for K-1, in a quiet lesson, or while a game is open. */
-  var OKS = { mastered: 1, replayok: 1, bosswin: 1 }, IDS = /^(READ\.VOC\.L0[3-6]\.|READ\.PHON\.L04\.01)/;
-  function lessonDoor() {
-    try {
-      if (typeof A === 'undefined' || !A || A.view !== 'result' || !A.res || !OKS[A.res.outcome] || document.getElementById('tlg')) return;
-      var id = String(A.res.id || (A.play && A.play.id) || ''); if (!IDS.test(id)) return;
-      var b = document.body.classList; if (b.contains('k1-home') || b.contains('tl-quiet') || b.contains('tlk-dark')) return;
-      var g = A.st && A.st.grade; if (g != null && g !== '' && Number(g) <= 1) return;
-      var foot = document.querySelector('#app .ob-foot'); if (!foot || foot.querySelector('[data-tlgdoor]') || !window.TLK) return;
-      foot.insertAdjacentHTML('afterbegin', TLK.quiet('Practice game: The Word Tower', 'data-tlgdoor="tower"'));
-    } catch (e) {}
-  }
-  setInterval(lessonDoor, 700);
 })();
 </script>
