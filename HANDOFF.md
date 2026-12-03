@@ -1,4 +1,4 @@
-ROW: G-K2 · WORK BRANCH: claude/work-game-G-K2-1 · GATE REACHED: 1 (design passed; gate 2 waits for the kit's world, G-KIT)
+ROW: G-K2 · WORK BRANCH: claude/work-game-G-K2-1 · GATE REACHED: 1 (gate 2 sample built on the kit; fresh review next)
 
 DONE
 - Claimed G-K2 (lock claude/claim-game-G-K2, session https://claude.ai/code/session_012aQwkz9B1hYghUaQ3RKNTm).
@@ -12,8 +12,9 @@ DONE
 
 NEXT
 1. Banks A1-C3 (chapters 1-3, L02.02-L04.04) are done and reviewed. Later banks wait for their lessons: no lesson data yet for LK.CHU.L04.07 (C4-C5) or L05.03-L06.06 (chapter 4) in src/OneBiteDataKodesh.html; when one lands, add its TAUGHT row first, then items, stars-runs, a fresh review.
-2. Gate 2 (30-second sample of the observatory roof scene) once the kit's world exists (G-KIT NEXT 2-3: tools/game-kit/src/stage.js, director, voice, three.js in web/vendor/). Use the kit; never a private copy. Then src/GameStarsUI.html (TLGAME.register id 'stars', input from the kit), tools/screens/star-chart.js look harness.
+2. Gate 2: a fresh reviewer scores the sample with the gate 5 briefs (art director + player and teacher); fix and re-review until every score is 4 or 5; then its pictures become the APPROVED PICTURES. Then tools/screens/star-chart.js (look harness, gate 6). Known gaps: no Reb Tuvia picture yet (order from the HoS's image account); taps on a sky star pick it (its key below does the same); the swing is one move for now, the two-step swing (family, then star) is a later scene.
 3. GK_REGIONS 'study' games: add 'stars' only in the game's pull request (gate 6, label hold).
+- Gate 2 sample built (2026-12-03), on the game kit (merged from G-KIT, pull request #1322): src/GameStarsUI.html (TLGAME 'stars'): the Study Hall roof at night (slate, stone parapet, brass scope on a pier, lantern), the Golden City below with lit windows and gold domes, the Milky Way and a new moon; the FIXED chart (every family at its place, faint family lines, gold family names); each item his 4 keys glow in the sky with their English names, the scope and camera swing to frame them in the free part of the screen (not under the panel or the keys); a right answer lights the star gold, flares, and the family's bright line runs through it; a miss dims his star red and shows where the word lives; recall hides the family's names; TLVoice says the question once when it changes (English only). Flat version: the same roof and chart in 2D (reduced motion or no WebGL). Core: optional label(choice, item) and keys: 'big' (48 px keys, 40 px on a phone; CORE-API.md). The kit's page check passes for stars at both sizes (px 48/40, 33 answers a minute, feedback 9 ms, miss held 2.2 s).
 
 DECIDED
 - Game id `stars`, The Star Chart, guide Reb Tuvia, island The Study Hall (observatory on the Study Hall roof). Look A (HoS).
