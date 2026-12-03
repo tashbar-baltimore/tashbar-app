@@ -12,7 +12,10 @@
    = "right, but not fast yet".
    Call: gcGapMap(token, classId) -> see docs/games/CORE-API.md "The teacher's gap map". Shown by src/PortalGapMap.html (Teachers › Track
    progress › Games gap map). */
-var GM = { WEEK: 7, STUCK_DAYS: 14, STUCK_N: 24, STUCK_ON: 2, TOP: 3, EV_ROWS: 30000, MAX_BOYS: 60 };
+/* EVIDENCE is read from the newest row backwards, GM.CHUNK rows at a time, until a row older than the 14-day window (rows are appended in
+   time order); at most GM.EV_MAX rows in all. If that is not enough the reply says partial:true and from which day it counted (review
+   2026-12-03: a fixed cap silently cut the counts on a busy school). */
+var GM = { WEEK: 7, STUCK_DAYS: 14, STUCK_N: 24, STUCK_ON: 2, TOP: 3, CHUNK: 20000, EV_MAX: 400000, MAX_BOYS: 60 };
 
 function gmItemText_(G, lv, d) {   /* an item in the teacher's words: the game's own show(lvId, d) if it has one; else "7 × 8" from the level's op */
   try { if (typeof G.show === 'function') { var s = G.show(lv.id, d); if (s) return String(s); } } catch (e) {}
@@ -46,31 +49,36 @@ function gcGapMap(token, classId) {
   if (!pick) return out;
   var sids = pick.sids.slice(0, GM.MAX_BOYS), inCls = {}; sids.forEach(function (x) { inCls[x] = 1; });
   out.cls = { id: pick.id, name: pick.name, staff: pick.staff, mine: pick.mine };
+  if (pick.sids.length > sids.length) out.cut = { shown: sids.length, of: pick.sids.length };
 
-  /* the week (today and the 6 days before it) and the stuck window, by the game core's own clock */
-  var now = gcNow_(), today = gcDay_(), weekDays = {};
+  /* the week (today and the 6 days before it, New York calendar days, for answers, misses AND minutes) and the stuck window (today and
+     the 13 days before it), by the game core's own clock */
+  var today = gcDay_(), weekDays = {}, stuckFrom = moneyShift_(today, -(GM.STUCK_DAYS - 1));
   for (var k = 0; k < GM.WEEK; k++) weekDays[moneyShift_(today, -k)] = 1;
-  var weekFrom = now - GM.WEEK * 864e5, stuckFrom = now - GM.STUCK_DAYS * 864e5;
 
   /* evidence (phase 'game') of these boys: per boy + game this week; per level the last 14 days; per item this week */
   var per = {}, lvAns = {}, items = {};
-  var es = msTab_('evidence'), n = es.getLastRow();
-  if (n >= 2) {
-    var from = Math.max(2, n - GM.EV_ROWS + 1), rows = es.getRange(from, 1, n - from + 1, 6).getValues();
+  var es = msTab_('evidence'), end = es.getLastRow(), readN = 0, oldest = '', reached = end < 2;
+  while (!reached && end >= 2 && readN < GM.EV_MAX) {
+    var start = Math.max(2, end - Math.min(GM.CHUNK, GM.EV_MAX - readN) + 1), rows = es.getRange(start, 1, end - start + 1, 6).getValues();
+    readN += rows.length; end = start - 1;
+    var first = gmTime_(rows[0][0]); if (first) { var fd = gmDayOf_(first); if (fd < stuckFrom) reached = true; else oldest = fd; }
+    if (end < 2) reached = true;
     rows.forEach(function (r) {
       if (String(r[3]) !== 'game') return;
       var sid = String(r[1] || ''); if (!inCls[sid]) return;
-      var t = gmTime_(r[0]); if (!(t >= stuckFrom)) return;
+      var t = gmTime_(r[0]); if (!t) return; var day = gmDayOf_(t); if (day < stuckFrom) return;
       var m = /^(\S+) (\S+) (.*)$/.exec(String(r[4] || '')); if (!m || !GC_GAMES[m[1]]) return;
       var game = m[1], lvId = m[2], ok = Number(r[5]) === 1;
       var L = lvAns[sid + '|' + game + '|' + lvId] = lvAns[sid + '|' + game + '|' + lvId] || { n: 0, ok: 0, days: {} };
-      L.n++; if (ok) L.ok++; L.days[gmDayOf_(t)] = 1;
-      if (t < weekFrom) return;
+      L.n++; if (ok) L.ok++; L.days[day] = 1;
+      if (!weekDays[day]) return;
       var P = per[sid + '|' + game] = per[sid + '|' + game] || { n: 0, ok: 0 }; P.n++; if (ok) P.ok++;
       var ik = game + '|' + lvId + '|' + m[3], I = items[ik] = items[ik] || { game: game, lv: lvId, raw: m[3], n: 0, miss: 0, boys: {} };
       I.n++; if (!ok) { I.miss++; I.boys[sid] = 1; }
     });
   }
+  if (!reached) { out.partial = true; out.since = oldest; }   /* more rows than GM.EV_MAX inside the window: counted from this day only */
 
   /* each boy's game state */
   var states = {}, sh = gcTab_(), gn = sh.getLastRow();
@@ -84,7 +92,7 @@ function gcGapMap(token, classId) {
     var mine = states[sid] || {};
     var games = Object.keys(mine).sort().map(function (game) {
       var G = GC_GAMES[game], st = mine[game], cur = gcCur_(G, st), curLv = gmLevel_(G, cur);
-      var g = { game: game, name: G.name, cur: cur, curName: curLv ? curLv.name : '', chapter: gmChapter_(G, curLv), of: G.levels.length,
+      var g = { game: game, name: G.name, cur: cur, curName: curLv ? curLv.name : '', chapter: gmChapter_(G, curLv),
         mastered: 0, placed: 0, built: 0, working: 0, stuck: [], answers: 0, right: 0, minutes: 0, started: !!st.placed || Object.keys(st.lv).length > 0 };
       G.levels.forEach(function (lv) {
         var x = st.lv[lv.id] || {}, s0 = x.s || (lv.id === cur && g.started ? 'working' : '');   /* his current level counts as working, as on his own map */
@@ -107,11 +115,15 @@ function gcGapMap(token, classId) {
     });
     var a = 0, mn = 0; games.forEach(function (g) { a += g.answers; mn += g.ms; delete g.ms; });
     return { id: sid, name: C.names[sid] || sid, games: games, answers: a, minutes: Math.round(mn / 60000) };
-  }).sort(function (x, y) { return x.name.localeCompare(y.name); });
+  }).sort(function (x, y) {   /* boys who are stuck somewhere first, then by name */
+    var sx = x.games.some(function (g) { return g.stuck.length; }) ? 0 : 1, sy = y.games.some(function (g) { return g.stuck.length; }) ? 0 : 1;
+    return sx - sy || x.name.localeCompare(y.name);
+  });
 
-  /* the three items the class missed most this week (by misses, then by how many boys missed it) */
+  /* the three items the class missed most this week: by how many BOYS missed it, then by misses (the core asks a missed fact again until he
+     gets it, so one boy alone could fill every card) */
   out.missed = Object.keys(items).map(function (k) { return items[k]; }).filter(function (I) { return I.miss > 0; })
-    .sort(function (a, b) { return b.miss - a.miss || Object.keys(b.boys).length - Object.keys(a.boys).length || a.n - b.n; })
+    .sort(function (a, b) { return Object.keys(b.boys).length - Object.keys(a.boys).length || b.miss - a.miss || a.n - b.n; })
     .slice(0, GM.TOP).map(function (I) {
       var G = GC_GAMES[I.game], lv = gmLevel_(G, I.lv), d = null; try { d = JSON.parse(I.raw); } catch (e) { d = I.raw; }
       return { game: I.game, gameName: G.name, lv: I.lv, lvName: lv ? lv.name : I.lv, text: lv ? gmItemText_(G, lv, d) : String(I.raw), misses: I.miss, tries: I.n, boys: Object.keys(I.boys).length, who: Object.keys(I.boys).map(function (x) { return C.names[x] || x; }).sort() };   /* who: only boys of this class */

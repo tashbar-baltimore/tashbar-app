@@ -11,10 +11,11 @@ Staff portal, **Teachers › Track progress › Games gap map** (`page:gapmap`, 
 
 ## What the teacher sees
 1. **His classes** as pills at the top (only when he has more than one). A teacher sees his own classes (the ones he made in Teachers › Class now); the Head of School sees every class, with its teacher's name.
-2. **Most missed this week:** three cards, each with the item in big plain words ("7 × 8", "6 + 6", "1 + ? = 10"), its game and level, how often it was missed and by which boys of this class. Empty: "No games played yet this week." or "Nothing missed this week."
-3. **One line of totals:** the class, its boys, how many played this week, how many are stuck.
+2. **Most missed this week:** three cards, each with the item in big plain words ("7 × 8", "6 + 6", "1 + ? = 10"), its game and level, how often it was missed and by which boys of this class. Ranked by **how many boys** missed it, then by how many misses: the core asks a missed fact again until he gets it, so one boy alone would otherwise fill every card. Empty: "No games played yet this week." or "Nothing missed this week."
+3. **Needs you:** when anyone is stuck, one line first: "Needs you: <boy> – <level>" (each name opens his page). A note if the school wrote too many answers to read them all ("Only the last N days could be counted"), and if a class has more than 60 boys (the first 60 are shown).
+3b. **One line of totals:** the class, its boys, how many played this week, how many are stuck.
 4. **The table,** one row per boy per game he has played:
-   Boy | Game | Where he is (level and chapter) | Mastered (+ placed) | Working (+ "need a 2nd day") | Stuck (each level named, with why and % right) | Answers in the last 7 days (with % right) | Minutes in the last 7 days.
+   Stuck boys first, then by name. Boy | Game | Where he is (level and chapter) | Mastered (+ placed) | Working (+ "need a 2nd day") | Stuck (each level named, with why and % right) | Answers in the last 7 days (with % right) | Minutes in the last 7 days.
    A boy who never played: "No games played yet". At 390 px the table becomes one card per row, with the column names on the left; no sideways scroll.
 5. **One line under the table** that says what stuck means.
 
@@ -24,7 +25,11 @@ Staff portal, **Teachers › Track progress › Games gap map** (`page:gapmap`, 
 - **Classes** (`MS_Classes`, `src/Classroom.js`), **roster** (`msRoster_`, which keeps the Access.js scope).
 - Items are written in the teacher's words by the game's own `show(levelId, item)` if it has one (optional, `docs/games/CORE-API.md`), otherwise from the level's `op` ("7 × 8", "15 − 7", "3 + ? = 10").
 
-"This week" = today and the 6 days before it, by the core's clock (`gcDay_`, `gcNow_`).
+"This week" = today and the 6 days before it, as New York calendar days, by the core's clock (`gcDay_`), the same for answers, misses and minutes (minutes come from `st.days`, which is kept by day). The stuck window is today and the 13 days before it.
+
+The evidence tab holds every answer of every boy (lessons too), so it is read from the newest row backwards, 20,000 rows at a time, until a row older than the 14-day window, at most 400,000 rows. If that runs out first, the reply says `partial: true` and `since` (the first day counted), and the page says so.
+
+**Known limit (placement):** the "find my level" answers are evidence rows like any other (phase `game`), and the core writes no mode tag and no placement time, so they cannot be told apart here. They are few (2-3 per level he passes) and are counted in answers and misses. Leaving them out needs a core change (a mode tag on the evidence row): its own small pull request.
 
 ## What "stuck" means
 A level is **stuck** when all of these are true:
