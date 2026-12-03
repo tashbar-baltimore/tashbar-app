@@ -1,6 +1,6 @@
 /* GameYard.js: THE BUILDERS' YARD, the server side of the place-value building game (Games Sprint row G-E5, 2026-12-03; design
-   docs/games/designs/G-E5.md). The old quarter of the Golden City was never finished; the boy is the master builder's apprentice. He builds
-   each number itself: stone slabs (hundreds), beams (tens) and blocks (ones) on the wagon; the hoist lifts exactly the load he built.
+   docs/games/designs/G-E5.md). Families are moving into the Golden City's new quarter before Pesach; the boy runs the builders' yard's
+   dispatch: every site's order comes to him, he makes up the load (stone slabs = hundreds, beams = tens, blocks = ones) and writes the slip.
    Chapter 1, The Stone Yard, climbs the Grade 2 place-value rungs of the ladder (src/Placement.js MATH_K8) in their order:
      MATH.PV.L03.02 Hundreds Blocks  B1 build the number, B2 a zero holds the place, B3 which place is it?, B4 find the place
      MATH.PV.L03.03 Stretch It Out   E1 stretch it, E2 the missing part, E3 squeeze it back
@@ -53,7 +53,7 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
   function hasItems() {   /* tap the one load with 0 tens (305, not 350 or 530): the reverse of B3 */
     var o = [];
     NUMS.forEach(function (n) {
-      var d = dig(n); if (d[0] === d[1] || d[1] === d[2] || d[0] === d[2] || n % 3) return;
+      var d = dig(n); if (d[0] === d[1] || d[1] === d[2] || d[0] === d[2] || (n % 3 && d[1] && d[2])) return;   /* every number with a 0 place (the lesson's centre), a third of the rest */
       var ps = [[0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]].map(function (q) { return [d[q[0]], d[q[1]], d[q[2]]]; }).filter(function (x) { return x[0]; });
       range(0, 2).forEach(function (p) {
         var w = ps.filter(function (x) { return x[p] !== d[p]; }).map(function (x) { return x[0] * 100 + x[1] * 10 + x[2]; });
@@ -83,7 +83,7 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
     { id: 'B3', ch: 'c1', op: 'which', skill: BLD, name: 'Hundreds Blocks: which place is it?', items: function () { var o = []; NUMS.forEach(function (n) { var d = dig(n); if (d[0] !== d[1] && d[1] !== d[2] && d[0] !== d[2]) range(0, 2).forEach(function (p) { o.push([n, p]); }); }); return o; } },
     { id: 'B4', ch: 'c1', op: 'has', skill: BLD, name: 'Hundreds Blocks: find the place', items: hasItems },
     { id: 'E1', ch: 'c1', op: 'stretch', skill: STR, name: 'Stretch It Out: stretch it', items: function () { return NUMS.map(function (n) { return [n]; }); } },
-    { id: 'E2', ch: 'c1', op: 'part', skill: STR, name: 'Stretch It Out: the missing part', items: function () { var o = []; NUMS.forEach(function (n) { range(0, 2).forEach(function (p) { if (dig(n)[p] || n % 100) o.push([n, p]); }); }); return o; } },   /* no "300 = 300 + ?": a missing 0 only where another small part shows */
+    { id: 'E2', ch: 'c1', op: 'part', skill: STR, name: 'Stretch It Out: the missing part', items: function () { var o = []; NUMS.forEach(function (n) { range(0, 2).forEach(function (p) { if (n % 100) o.push([n, p]); }); }); return o; } },   /* no lone hundreds (300 = ?): a missing part always has another small part beside it */
     { id: 'E3', ch: 'c1', op: 'join', skill: STR, name: 'Stretch It Out: squeeze it back', items: function () { return NUMS.map(dig).filter(function (d) { return d[1] + d[2]; }); } },
     { id: 'C1', ch: 'c1', op: 'cmp', skill: CMP, name: 'Big Number Battle: compare two loads', items: cmpItems },
     { id: 'C2', ch: 'c1', op: 'order', skill: CMP, name: 'Big Number Battle: line up four loads', items: orderItems },

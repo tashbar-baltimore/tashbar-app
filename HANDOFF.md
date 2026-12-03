@@ -1,4 +1,4 @@
-ROW: G-E5 · WORK BRANCH: claude/work-game-G-E5-1 · GATE REACHED: 0 (gate 1: reviews 1 and 2 failed and were fixed; review 3 running)
+ROW: G-E5 · WORK BRANCH: claude/work-game-G-E5-1 · GATE REACHED: 0 (gate 1: reviews 1 and 2 failed and were fixed; review 3 failed (E2 input, story too close to Sky Bridges) and was fixed; review 4 running)
 
 DONE
 - Claimed G-E5 (lock claude/claim-game-G-E5, 2026-12-03 06:02 UTC).
@@ -12,7 +12,8 @@ NEXT
 3. Wait for G-KIT (the director, the world, the voice, gamecheck.js) before gate 2: the 30-second sample is the Quarry Wagons scene (design page, scene 1).
 
 DECIDED
-- Name The Builders' Yard; guide Reb Shraga, the master builder; story: finish the Golden City's old quarter, ending with the new Beis Midrash's dedication.
+- Name The Builders' Yard; NO mentor (review 3: a mentor taking on a young builder is The Sky Bridges' story). He runs the yard's dispatch office; families move into the new quarter before Pesach; ends with the Beis Midrash's dedication.
+- E2 is written on the pad like every slip (a 0 is typed); one gold button (Send) on every screen.
 - Mechanic: he builds the number (slabs = hundreds, beams = tens, blocks = ones); the hoist lifts exactly what he built.
 - Chapter 1 = the Grade 2 place-value rungs in ladder order: PV.L03.02 (B1-B3), PV.L03.03 (E1-E2), PV.L03.01 (C1-C2), PV.L03.04 (J1-J3); boss The Gate Raising (typed).
 - No dock crane (G-E1X has one): a treadwheel hoist.
