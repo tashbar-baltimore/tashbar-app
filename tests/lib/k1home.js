@@ -2,7 +2,9 @@
    sequential order of the skills"). Fails the build if a Kindergarten boy (made-up, K1Only switched on for him) does not get:
      - the full-screen game path (#k1o) right after the home is drawn and the welcome runs, with nothing else on the screen (no pop-up,
        map, tabs or store: the element in the middle and at the top corners belongs to the path);
-     - only Kindergarten (Level 1) games, in each game pack's own order, game 1 open and every later game locked;
+     - only Kindergarten (Level 1) games, in each game pack's own order from game 1: game 1 open, at most 3 locked games after it as a
+       soft peek (a tap opens nothing), then one "N more games" card with the true N (HoS 2026-12-03: no padlock wall); after 3 games
+       passed, games 1-3 done, game 4 open, then the peek;
      - PLAY opening a real game pack window (train / matching / balloon games), shown above everything, with the full-screen styles
        and the voice bridge put in front of the game page;
      - a Grade 1 boy seeing only Level 2 games.
@@ -24,8 +26,23 @@ module.exports = async function (pg) {
         const tiles = [...shelf.querySelectorAll('.k1-t')].map(t => t.dataset.id), want = (window.KL ? KL.list().map(x => x[0]) : []).filter(id => /\.L01\./.test(id));
         if (!tiles.length) bad.push('the K Numbers path has no games');
         if (tiles.some(id => !/\.L01\./.test(id))) bad.push('the K path shows a game that is not Kindergarten level: ' + tiles.find(id => !/\.L01\./.test(id)));
-        if (JSON.stringify(tiles) !== JSON.stringify(want)) bad.push('the K Numbers path is not the game pack\'s own skill order');
-        const locked = shelf.querySelectorAll('.k1-t.lock').length; if (locked !== tiles.length - 1) bad.push('a new K boy should have game 1 open and ' + (tiles.length - 1) + ' locked (got ' + locked + ' locked)');
+        /* HoS 2026-12-03 (no padlock wall): the shown games are the pack's own order from game 1, a new boy has game 1 open, then at most 3
+           locked games as a soft peek (each with its real picture, no padlock tile), then ONE "N more games" card with the true N */
+        if (JSON.stringify(tiles) !== JSON.stringify(want.slice(0, tiles.length))) bad.push('the K Numbers path is not the game pack\'s own skill order from game 1');
+        const openT = [...shelf.querySelectorAll('.k1-t:not(.lock)')].map(t => t.dataset.id), peeks = [...shelf.querySelectorAll('.k1-t.lock')];
+        if (openT.length !== 1 || openT[0] !== want[0]) bad.push('a new K boy should have exactly game 1 open (got ' + openT.length + ' open: ' + openT.join(', ') + ')');
+        if (peeks.length > 3) bad.push('a new K boy sees ' + peeks.length + ' locked games (at most 3, as a peek)');
+        if (want.length > 1 && !peeks.length) bad.push('a new K boy sees no peek of his next games');
+        if (peeks.some(t => !t.classList.contains('peek') || /🔒/.test((t.querySelector('.pic') || {}).textContent || '🔒'))) bad.push('a locked game shows a padlock in place of its picture (it should be a soft peek of the real picture)');
+        if (tiles.indexOf(want[0]) !== 0 || peeks.some((t, i) => t.dataset.id !== want[1 + i])) bad.push('the peeks are not the games right after game 1');
+        const mores = shelf.querySelectorAll('.k1-more'), N = want.length - tiles.length;
+        if (N > 0 && mores.length !== 1) bad.push('the games after the peek should be ONE "' + N + ' more games" card (got ' + mores.length + ')');
+        if (N <= 0 && mores.length) bad.push('a "more games" card shows when every game is already shown');
+        if (mores.length === 1 && (Number(mores[0].dataset.n) !== N || !new RegExp('\\b' + N + ' more games?\\b').test(mores[0].innerText))) bad.push('the "more games" card says "' + mores[0].innerText.replace(/\s+/g, ' ').trim() + '" (it should say ' + N + ' more games)');
+        if (mores.length && mores[0].querySelector('button,[data-k1]')) bad.push('the "more games" card must not open anything');
+        if (shelf.querySelectorAll('.k1-path > :not(.k1-t):not(.k1-more)').length) bad.push('something else is on the K path besides games and the "more games" card');
+        if (peeks[0]) { peeks[0].click(); await sleep(250);
+          if (['klov', 'krov', 'kkov', 'kkov2', 'g1mov', 'g1rov', 'k1cov'].some(i => document.getElementById(i))) { bad.push('tapping a locked peek opened a game'); ['klov', 'krov', 'kkov', 'kkov2', 'g1mov', 'g1rov', 'k1cov'].forEach(i => { const o = document.getElementById(i); if (o) o.remove(); }); } }
         if (/\bbites?\b/i.test(shelf.innerText)) bad.push('the word "bite" shows on the K path');
         const play = shelf.querySelector('.k1-play'); if (!play) bad.push('no PLAY on the K path'); else {
           play.click(); await sleep(300);
@@ -55,6 +72,15 @@ module.exports = async function (pg) {
         A.st[key][ids[0]] = 3; render(); await sleep(60);
         const t2 = document.querySelector('#k1o .k1-t[data-id="' + ids[1] + '"]');
         if (!t2 || t2.classList.contains('lock')) bad.push('K ' + subj + ': passing game 1 (st.' + key + ') did not open game 2');
+        /* a boy who has passed 3 games: games 1-3 (done) and 4 (open) show in order, then the peek, then the true "more" count */
+        A.st[key] = {}; ids.slice(0, 3).forEach(id => A.st[key][id] = 3); render(); await sleep(60);
+        const all = pack.list().map(x => x[0]).filter(id => /\.L01\./.test(id)), sh = [...document.querySelectorAll('#k1o .k1-t')];
+        if (all.length > 4) {
+          const op = sh.filter(t => !t.classList.contains('lock')).map(t => t.dataset.id), pk = sh.filter(t => t.classList.contains('lock')), mo = document.querySelector('#k1o .k1-more');
+          if (JSON.stringify(op) !== JSON.stringify(all.slice(0, 4)) || !sh[3] || !sh[3].classList.contains('now') || sh.slice(0, 3).some(t => !t.classList.contains('done'))) bad.push('K ' + subj + ': after 3 games he should see games 1-3 done and game 4 open, in order (got ' + op.join(', ') + ')');
+          if (pk.length > 3 || pk.some((t, i) => t.dataset.id !== all[4 + i])) bad.push('K ' + subj + ': after 3 games the peek is not the next (at most 3) games');
+          const n = all.length - sh.length; if (n > 0 ? !(mo && Number(mo.dataset.n) === n) : !!mo) bad.push('K ' + subj + ': after 3 games the "more games" card should say ' + n + ' (got ' + (mo ? mo.dataset.n : 'none') + ')');
+        }
         delete A.st[key]; }
       K1O.subj = 'MATH';
       K1O.grade = 1; render(); await sleep(100);
@@ -66,6 +92,6 @@ module.exports = async function (pg) {
     return { bad };
   });
   r.bad.forEach(b => out.fails.push('K-1 GAMES ONLY: ' + b));
-  if (!r.bad.length) out.oks.push('K-1 games only: a K boy gets the full-screen game path with nothing else on screen, Kindergarten games only in skill order (game 1 open, the rest locked), PLAY opens a real game full screen with the voice bridge, a "Here comes your game" cover until it draws and a quiet page behind it; a Grade 1 boy gets Grade 1 games only');
+  if (!r.bad.length) out.oks.push('K-1 games only: a K boy gets the full-screen game path with nothing else on screen, Kindergarten games only in skill order (game 1 open, a peek of at most 3 locked games, then one true "N more games" card), PLAY opens a real game full screen with the voice bridge, a "Here comes your game" cover until it draws and a quiet page behind it; a Grade 1 boy gets Grade 1 games only');
   return out;
 };
