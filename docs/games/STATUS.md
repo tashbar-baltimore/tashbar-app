@@ -8,7 +8,7 @@ _Last updated: 2026-12-03 (Games Lead, https://claude.ai/code/session_01HB2X6dju
 ROW: none (Games Lead: the one picture and the plan; not a game row) · WORK BRANCH: claude/fervent-archimedes-ky8yto (docs-only pull requests, each merged) · GATE REACHED: n/a
 DONE: STATUS.md (#1281, #1297, #1299); board cleanup and plan order on BOARD.md; HoS answers in HOS-QUESTIONS.md.
 NEXT: at each check-in: fetch origin/main; check every lock and work branch and every open game pull request; mark rows quiet 2+ hours with no pull request as "TAKE OVER FIRST" (Part 6b); update this page and BOARD.md in one docs pull request; report to the HoS in plain lines.
-DECIDED: plan order below (G-KIT first, then English: G-E3, G-E2, G-E4; then G-K2 Chumash words; G-K1 brachos on hold); every game has its own guide (HoS 2026-12-03); no kriyah game (master prompt 2.0 Part 1 item 1 and L3: the HoS's own lane), so row G-K3 is closed.
+DECIDED: plan order below (G-KIT first, then English: G-E3, G-E2, G-E4; then G-K2 Chumash words; G-K1 brachos on hold); every game has its own guide (HoS 2026-12-03); kriyah IS made, on its own track, row G-K3 (HoS 2026-12-03: "we definitely want to do Kriya ... very, very important"), with recordings, never holding up the other games.
 OPEN: the HoS's questions below.
 RUN: no code; docs only (quick lane).
 
@@ -25,11 +25,12 @@ RUN: no code; docs only (quick lane).
 | 2 | G-E2 | **Snowline** | skiing: he hears a sound and carves through the gate whose letters make it | a winter ski slope | a race against his own best for the season's cup | English phonics: sounds, blends, reading the word fast (READ.PA, READ.PHON) | start |
 | 3 | G-E4 | **The Case Files** | a mystery: every mistake he fixes in a note, sign or letter is a clue | a town: newspaper office, post office, market street | a case to solve | capitals, punctuation, usage (LANG.MECH, LANG.USE); writing itself stays a lesson | start |
 | 4 | G-K2 | **The Star Chart** | aiming a telescope: the right meaning lights the star | an observatory roof at night | a full star chart, a constellation per chapter | shorashim, milim, prefixes and suffixes (LK.CHU); never the meaning of a pasuk | after English |
+| own track | G-K3 | **Kriyah** | starts from Midbar Dash (running) | | | LK.KRI, with real recordings | **open: one builder, separate from the English games** |
 | later | G-K1 | The Kiddush Kitchen | running a kitchen | a shul kitchen | get the kiddush ready | brachos, tefillah order | **on hold (HoS)** |
 
 Every design must, by 2.0: take its levels from the ladder in `src/Placement.js` in order, none skipped (B11); have 8+ different scenes; make a boy want 400, not 40; pass the TASTE LIST (`docs/games/TASTE.md`); and its first pull request carries `hold` until the HoS says yes (gate 6).
 
-**Start now:** 1 chat for G-KIT, then (a few minutes apart) 2 chats for Snowline and The Case Files. Each pastes the starter in `docs/games/START.md` and fills in "Your row:".
+**Start now:** 1 chat for G-KIT, then (a few minutes apart) 2 chats for Snowline and The Case Files. Kriyah (G-K3) gets its own chat when you are ready to plan the recordings. Each pastes the starter in `docs/games/START.md` and fills in "Your row:".
 
 **Every game has its own guide** (HoS 2026-12-03): Reb Ezra in The Sky Bridges, Reb Shimon in The Word Tower; each new game names its own.
 
@@ -44,7 +45,7 @@ Before any new Kodesh game, each Kodesh skill is matched to what is already in t
 | **Midbar Dash** (#925, #958, on hold) | kriyah speed and accuracy | (not live) | will be: Game Pavilion |
 | **2.0 Kindergarten Kriyah** (v2, Units 1-10, live on the 2.0 site) | the whole alef-beis and the final letters | 2.0 | the 2.0 site |
 
-So shorashim and milim already have practice (the Chumash Lab); The Star Chart should do what it does not: run on the game core, count for mastery, give his rebbe the evidence. Kriyah (the alef-beis) stays the HoS's own lane (master prompt 2.0, L3): no new kriyah game from this sprint.
+So shorashim and milim already have practice (the Chumash Lab); The Star Chart should do what it does not: run on the game core, count for mastery, give his rebbe the evidence. Kriyah has its own track, row G-K3 (HoS 2026-12-03): it starts from Midbar Dash and needs real recordings.
 
 ### Idea lines for the starters
 Paste the starter in `docs/games/START.md` and set its last line, for example:
