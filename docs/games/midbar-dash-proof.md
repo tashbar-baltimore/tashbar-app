@@ -354,6 +354,21 @@ Also: every pair of items in the tables below with the same sound. Marked by the
 
 ## Tricky Dunes (W4)
 
+### W4.0 · The short o (`LK.KRI.L03.01.a`)
+
+| Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
+|---|---|---|---|---|---|---|
+| ⁨כׇּל⁩ | (rule) | lesson's answer: **kol** | The small Kamatz says a short o. |  | kawl · kal | packs/KodeshMore.html LK.KRI.L03.01.a (the lesson’s question and its options) |
+| ⁨בְּכׇל⁩ | (rule) | lesson's answer: **b'chol** | The small Kamatz says a short o. |  | bawchol · b'chawl | packs/KodeshMore.html LK.KRI.L03.01.a (the lesson’s question and its options) |
+| ⁨וַיָּקׇם⁩ | (rule) | lesson's answer: **vayawkom** | The small Kamatz says a short o. |  | vayawkawm · vaykom | packs/KodeshMore.html LK.KRI.L03.01.a (the lesson’s question and its options) |
+| ⁨וְכׇל⁩ | (rule) | lesson's answer: **v'chol** | The small Kamatz says a short o. |  | v'chawl · vachol | packs/KodeshMore.html LK.KRI.L03.01.a (the lesson’s question and its options) |
+| ⁨מִכׇּל⁩ | (rule) | lesson's answer: **mikol** | The small Kamatz says a short o. |  | mekol · mikawl | packs/KodeshMore.html LK.KRI.L03.01.a (the lesson’s question and its options) |
+| ⁨וַיָּמׇת⁩ | (rule) | lesson's answer: **vayawmos** | The small Kamatz says a short o. |  | vayawmaws · vayimos | packs/KodeshMore.html LK.KRI.L03.01.a (the lesson’s question and its options) |
+| ⁨וַיָּרׇץ⁩ | (rule) | lesson's answer: **vayawrotz** | The small Kamatz says a short o. |  | vayawrawtz · vayirotz | packs/KodeshMore.html LK.KRI.L03.01.a (the lesson’s question and its options) |
+| ⁨אׇהֳלוֹ⁩ | (rule) | lesson's answer: **a Kamatz Katan, short o** | The small Kamatz says a short o. |  | a Patach, ah · a regular Kometz, aw | packs/KodeshMore.html LK.KRI.L03.01.a (the lesson’s question and its options) |
+| ⁨וַיָּשׇׁב⁩ | (rule) | lesson's answer: **vayawshov** | The small Kamatz says a short o. |  | vayawshawv · vayashuv | packs/KodeshMore.html LK.KRI.L03.01.a (the lesson’s question and its options) |
+| ⁨לְכׇל⁩ | (rule) | lesson's answer: **l'chol** | The small Kamatz says a short o. |  | l'chawl · lachol | packs/KodeshMore.html LK.KRI.L03.01.a (the lesson’s question and its options) |
+
 ### W4.1 · The sneaky Patach (`LK.KRI.L03.02.a`)
 
 | Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |

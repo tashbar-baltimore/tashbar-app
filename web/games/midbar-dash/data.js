@@ -125,10 +125,18 @@
       return add({ id: id, kind: 'word', he: w[0], name: w[1], sound: w[1], snd: 'W:' + w[1], step: g[0], hook: w[3] || wordHook(g[1], w[0], w[1]), tiles: w[2] || null,
         clip: 'md-word-' + id.slice(2), say: w[1], checked: 'src/KriyahMore.html K2 ' + g[0] + (w[2] ? '; pieces: src/OneBiteDataKodesh.html / KriyahMore.html tiles' : '') }).id; }); });
 
+  /* ---- WORLD 4, Tricky Dunes, first level: KAMATZ KATAN, the short o (LK.KRI.L03.01.a; G-K3 2026-12-03, the rung the ladder has before the
+     sneaky Patach). From the live lesson's own questions (packs/KodeshMore.html, "Kriyah 3-1": teach, practice and check, each with its word): he reads
+     the word and runs through the door with its right reading; the other doors are the lesson's own wrong readings. The lesson's first option is the
+     right one; the doors are shuffled in the run. No recording needed (the readings are written, never spoken by a computer voice). */
+  var W40SRC = [["כׇּל", ["kol", "kawl", "kal"], 0], ["בְּכׇל", ["bawchol", "b'chol", "b'chawl"], 1], ["וַיָּקׇם", ["vayawkawm", "vaykom", "vayawkom"], 2], ["וְכׇל", ["v'chol", "v'chawl", "vachol"], 0], ["מִכׇּל", ["mekol", "mikol", "mikawl"], 1], ["וַיָּמׇת", ["vayawmaws", "vayimos", "vayawmos"], 2], ["וַיָּרׇץ", ["vayawrotz", "vayawrawtz", "vayirotz"], 0], ["אׇהֳלוֹ", ["a Patach, ah", "a Kamatz Katan, short o", "a regular Kometz, aw"], 1], ["וַיָּשׇׁב", ["vayawshawv", "vayashuv", "vayawshov"], 2], ["לְכׇל", ["l'chol", "l'chawl", "lachol"], 0]];
+  var W40 = W40SRC.map(function (c, n) { return add({ id: 'r.0301.' + n, kind: 'rule', he: c[0], name: c[1][c[2]], bins: c[1], bin: c[2], snd: 'R:0301' + n, step: 'LK.KRI.L03.01.a',
+    hook: 'The small Kamatz says a short o.', say: '', clip: '', checked: 'packs/KodeshMore.html LK.KRI.L03.01.a (the lesson\u2019s question and its options)' }).id; });
+
   /* ---- WORLD 4, Tricky Dunes (part 2): the app's live "tricky spots" lessons (src/OneBiteDataKodesh.html, LK.KRI.L03.02.a-L03.06.a). Generated from the
      lessons' own SORT activities (each word and the rule-bin the lesson puts it in, in the lesson's own words) and their MATCH pairs (word + its sound).
      Nothing is worked out by a rule here: a "rule" gate asks exactly the lesson's question about exactly the lesson's word. Hooks are each lesson's own
-     summary line. (Kometz Katan, LK.KRI.L03.01.a, has no activities in the app yet, so it waits.) */
+     summary line. (Kometz Katan, LK.KRI.L03.01.a, is World 4's first level, above.) */
   var W4SRC = [{"step": "LK.KRI.L03.02.a", "line": 228, "title": "Read the sneaky Patach under the last letter", "a": "At the very end: ah first, then the letter.", "sorts": [{"bins": ["Ah sneaks in first", "Read the normal way"], "cards": [["נֹחַ", 0], ["רוּחַ", 0], ["הַגָּבִיעַ", 0], ["וַיִּסַּע", 1], ["שָׁבַע", 1], ["בָרַח", 1]]}, {"bins": ["Under the very last letter", "Under an earlier letter"], "cards": [["אִשָּׁבֵֽעַ", 0], ["וְנָסוֹעַ", 0], ["שֹׁמֵעַ", 0], ["וַיִּסַּע", 1], ["מַיִם", 1], ["שָׁבַע", 1]]}, {"bins": ["Has a sneaky ah", "No sneaky ah"], "cards": [["אִשָּׁבֵֽעַ", 0], ["וַיֹּאמֶר", 1], ["אַבְרָהָם", 1], ["אָנֹכִי", 1]]}], "pairs": [["No-ach", "נֹחַ"], ["Roo-ach", "רוּחַ"], ["vaw-rach", "בָרַח"]]}, {"step": "LK.KRI.L03.03.a", "line": 255, "title": "Breathe out a last Hei with a dot inside", "a": "Dot inside: breathe out h. Empty: quiet.", "sorts": [{"bins": ["Breathe out h", "Quiet Hei"], "cards": [["לָהּ", 0], ["שְׁמָהּ", 0], ["כַּדָּהּ", 0], ["שָׂפָה", 1], ["דִּינָֽה", 1], ["אִשָּׁה", 1]]}, {"bins": ["Breathe out h", "Quiet Hei"], "cards": [["בָֽהּ", 0], ["לִקְרָאתָהּ", 0], ["וּלְרׇחְבָּהּ", 0], ["עֲקָרָה", 1], ["קְטוּרָֽה", 1], ["חָרָֽנָה", 1]]}, {"bins": ["Last Hei speaks", "No speaking Hei"], "cards": [["לָהּ", 0], ["וַתְּהִי", 1], ["שָׂרַי", 1], ["עֲקָרָה", 1], ["אֵין", 1], ["וָלָֽד", 1]]}], "pairs": [["kad-dawh", "כַּדָּהּ"], ["ish-shaw", "אִשָּׁה"], ["im-mawh", "אִמָּהּ"]]}, {"step": "LK.KRI.L03.04.a", "line": 282, "title": "Middle Sheva: read it or keep it quiet", "a": "Shut, then open. A strong dot opens it too.", "sorts": [{"bins": ["Sheva is read", "Sheva is quiet"], "cards": [["מִבְּאֵר", 0], ["הַדְּבָרִים", 0], ["הַשְּׁלִישִׁי", 0], ["לִשְׁאֹב", 1], ["יִשְׂרָאֵל", 1], ["אַבְרָהָם", 1]]}, {"bins": ["Read the Sheva", "Keep it quiet"], "cards": [["הַגְּמַלִּים", 0], ["הַשְּׁפָחוֹת", 0], ["כַּדְּבָרִים", 0], ["וַתִּשְׁאַב", 1], ["אַבְרָם", 1], ["וַיִּשְׁתַּחוּ", 1]]}], "pairs": []}, {"step": "LK.KRI.L03.05.a", "line": 309, "title": "Dot on top: check the letter before, Vav and Shin", "a": "Check the letter before!", "sorts": [{"bins": ["Vav says vo", "Vav says only oh"], "cards": [["מִצְוֺתַי", 0], ["עֲוֺן", 0], ["חֻקּוֹתַי", 1], ["וְתוֹרֹתָֽי", 1], ["הַגּוֹיִם", 1], ["יוֹם", 1]]}, {"bins": ["Says only oh", "Says vo"], "cards": [["שָׁלוֹם", 0], ["אוֹר", 0], ["לוֹ", 0], ["הַגּוֹיִם", 0], ["מִצְוֺתַי", 1], ["עֲוֺן", 1]]}, {"bins": ["Hat for the letter before", "Hat for the Shin or Sin"], "cards": [["שְׁלֹשָׁה", 0], ["יֹשֵׁב", 0], ["שֹׁמֵעַ", 1], ["כִּבְשֹׂת", 1]]}], "pairs": [["mitz-vo-sai", "מִצְוֺתַי"], ["a-von", "עֲוֺן"], ["chuk-ko-sai", "חֻקּוֹתַי"]]}, {"step": "LK.KRI.L03.06.a", "line": 653, "title": "Read a new word piece by piece, check the end", "a": "Pieces first, check the end, then fast.", "sorts": [{"bins": ["Ah first, then the letter", "Breathe out an h", "Keep the last letter quiet"], "cards": [["רוּחַ", 0], ["שֹׁמֵעַ", 0], ["כַּדָּהּ", 1], ["אִמָּהּ", 1], ["שָׁנָה", 2], ["אִשָּׁה", 2]]}, {"bins": ["A trick at the end", "No trick at the end"], "cards": [["לְאׇרְכָּהּ", 0], ["וּלְרׇחְבָּהּ", 0], ["קוּם", 1], ["בָּאָרֶץ", 1], ["אֶתְּנֶֽנָּה", 1]]}], "pairs": [["lig-ma-le-chaw", "לִגְמַלֶּיךָ"], ["mi-kad-daych", "מִכַּדֵּֽךְ"], ["va-yav-raych", "וַיַּבְרֵךְ"]]}];
   var W4 = {};
   W4SRC.forEach(function (L) { var key = L.step.slice(8, 13).replace('.', ''), ids = [];
@@ -257,9 +265,10 @@
     ,
     { id: 'W4', name: 'Tricky Dunes', look: 'dunes', story: ['Night is coming, and Zeidy\u2019s lantern is lost in the dunes.', 'Tricky spots hide here, like sneaky ah sounds.', 'Spot every trick to find the lantern!'], goal: 'Spot the tricky spots and read them right.', kinds: ['rule', 'hear', 'name'],
       levels: [
+        { id: 'W4.0', step: 'LK.KRI.L03.01.a', title: 'The short o', items: W40 },
         { id: 'W4.1', step: 'LK.KRI.L03.02.a', title: 'The sneaky Patach', items: W4['0302'] },
         { id: 'W4.2', step: 'LK.KRI.L03.03.a', title: 'A Hei with a dot', items: W4['0303'] },
-        { id: 'W4.R1', review: true, title: 'Review: sneaky ah and Hei', from: ['W4.1', 'W4.2'] },
+        { id: 'W4.R1', review: true, title: 'Review: short o, sneaky ah, Hei', from: ['W4.0', 'W4.1', 'W4.2'] },
         { id: 'W4.3', step: 'LK.KRI.L03.04.a', title: 'Sheva in the middle', items: W4['0304'] },
         { id: 'W4.4', step: 'LK.KRI.L03.05.a', title: 'Tricky dots', items: W4['0305'] },
         { id: 'W4.5', step: 'LK.KRI.L03.06.a', title: 'Check the end', items: W4['0306'] },
@@ -295,7 +304,7 @@
     'LK.KRI.L01.05.a', 'LK.KRI.L01.05.b', 'LK.KRI.L01.05.c', 'LK.KRI.L01.06.a', 'LK.KRI.L01.06.b', 'LK.KRI.L01.07.a', 'LK.KRI.L01.07.b', 'LK.KRI.L02.01.a',
     'LK.KRI.L01.08.a', 'LK.KRI.L01.07.c', 'LK.KRI.L01.08.b', 'LK.KRI.L02.04.a',
     'LK.KRI.L02.02.a', 'LK.KRI.L02.02.b', 'LK.KRI.L02.03.a', 'LK.KRI.L02.03.b', 'LK.KRI.L02.05.a', 'LK.KRI.L02.06.a',
-    'LK.KRI.L03.02.a', 'LK.KRI.L03.03.a', 'LK.KRI.L03.04.a', 'LK.KRI.L03.05.a', 'LK.KRI.L03.06.a',
+    'LK.KRI.L03.01.a', 'LK.KRI.L03.02.a', 'LK.KRI.L03.03.a', 'LK.KRI.L03.04.a', 'LK.KRI.L03.05.a', 'LK.KRI.L03.06.a',
     'LK.KRI.L03.07.a', 'LK.KRI.L03.08.a', 'LK.KRI.L03.09.a', 'LK.KRI.L03.10.a',
     'LK.CHU.L02.02', 'LK.CHU.L02.03', 'LK.CHU.L02.04', 'LK.CHU.L03.01', 'LK.CHU.L03.02', 'LK.CHU.L03.07'];
 
