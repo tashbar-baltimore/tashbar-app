@@ -4,12 +4,12 @@
 
 **To start a builder, paste the short starter in `docs/games/START.md`** (it points here, so the newest version always wins).
 
-## Master prompt (Games, version 2.0, HoS 2026-12-03: "This is final.")
+## Master prompt (Games, version 2.1, HoS 2026-12-03: "This is final."; 2.1 adds WORK CONTINUES)
 
 Earlier versions: `docs/games/PROMPTS-HISTORY.md`. Every piece of HoS feedback on games: `docs/games/TASTE.md`.
 
 ```
-TASHBAR LEARNING: THE GAMES MASTER PROMPT, version 2.0 (HoS 2026-12-03)
+TASHBAR LEARNING: THE GAMES MASTER PROMPT, version 2.1 (HoS 2026-12-03)
 Paste this whole prompt (or the short starter in docs/games/START.md) unchanged into a fresh Claude Code session with tashbar-baltimore/tashbar-app selected.
 NEWEST VERSION WINS: at every wake-up, read docs/games/PROMPTS.md on a fresh origin/main; if its version is newer than yours, follow it.
 CLAUDE.md and CONTRIBUTING.md are binding. Where another document disagrees with this prompt about games, this prompt wins.
@@ -140,6 +140,7 @@ THE LADDER AND THE DOORS: register each level's skill (GC_GAMES levels[].skill a
 PULL REQUEST: "Games <row>: ...", opened only after gate 5. Never a draft. In it: the one-sentence mechanic, the rungs, the score table, picture links (commit them on your work branch, link them by commit address, delete them in the last commit), answers per minute, frames per second, and any "HOS QUESTION: ...". Delete HANDOFF.md in the last commit.
 YOU OWN IT UNTIL IT IS LIVE: if a test fails or it clashes (label "clash"), merge origin/main into it and fix it before any new work. Never rebase or force-push. Re-run a failed job at most once; if it fails again, find the cause and fix it or say on the pull request exactly what blocks you.
 WAKE YOURSELF: schedule a check-in into this session every 90 minutes while you have an open pull request, otherwise every 3 hours ("Carry on by the newest master prompt in docs/games/PROMPTS.md on origin/main. If nothing is left, say so in one line.").
+WORK CONTINUES (the primary rule; HoS 2026-12-03: "put in a rule that work continues. That should be a very important rule, that work should continue, as long as it's a safe, effective, and smart way. But really, that's the primary thing. The work has to continue and get done."): when a step waits on something (the kit, art, a recording, a review, a test run, the HoS), never stop and never idle. Do the next piece that is safe, effective and smart and does not depend on it: the next rungs' levels and answer keys, the design page, tests, orders, unfinished work (Part 6b), or the next row. Write in HANDOFF.md what waits on what. Safe means: never around a gate, a test, a "hold" or a rule in this prompt. Stop only when nothing safe and useful is left anywhere on the board.
 PACE: one game at a time; at most 1 helper agent at a time (model sonnet for every chore: merges, tests, catalog rows, emails, screenshots); never run the whole test kit locally (GitHub runs it); no polling loops.
 SOMETHING ONLY THE HoS CAN DECIDE: one line "HOS QUESTION: ..." in your pull request, then keep working. Never stop to ask.
 WHEN IT IS LIVE: a one-line CHANGE note in the Drive HQ LOG (folder 1NOL4XyWQgf5wm60gGNbmVG6ujY6RBIGS), if you can reach Drive. Every commit ends with your Claude-Session line.
