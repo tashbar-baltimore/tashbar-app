@@ -26,8 +26,8 @@ No other game is registered in `GC_GAMES` yet. My Kingdom has 8 more regions wai
 | Today's list | LIVE (#1272) | automatic | A MATH/READ/LANG line whose next step is in a game's `masters` IS the game (`src/DailyPlan.js:79`). Other subjects (KODESH, KNOW) need the same when they get games. |
 | Game Pavilion | LIVE (#1274) | automatic | Every `TLGAME.list()` game is a tile (`src/ShCity.html`). |
 | Lesson Done screen | LIVE for MATH.OPS L03-L06, grade 2+ (`src/GameSkyUI.html:560`) | per game today | Should move into the core: the Done screen of any lesson in a game's `masters` offers that game. |
-| Independent Study, standard list | LIVE: the autopilot list includes `sky` (`src/ClassesBucket.js:274`) | per game | The boy's card says "Math facts game" for any game (`src/ClassMode.html:307`): use the game's own subject and name. |
-| Teacher assigns | server accepts `{t:'game'}` (`src/ClassesBucket.js:294`) | — | **Gap:** the teacher's list editor (`src/PortalStudy.html:46-67`) offers subject, lesson, review and sheet, but no game. Under 1.4, assigning a covered skill must give the boy the game. |
+| Independent Study, standard list | LIVE: the autopilot list includes `sky` (`src/ClassesBucket.js:274`) | automatic | The boy's card names the game's subject ("Math game", `src/ClassMode.html:307`, #1280). |
+| Teacher assigns | LIVE (#1280): Change his list has a Games row | automatic | Every game on the core (`ycGamesFor_`, `src/ClassesBucket.js`) with its subject; the boy gets the game itself. |
 | Review (Daily Mix, Quick review) | **Gap** | — | Daily Mix (`src/Review.html`, TLREVIEW) and Quick review (`src/MasteryReview.html:52`) still serve plain questions for skills the game covers. Route a due covered skill to a short game round instead. |
 
 ## 3. Old practice for covered skills (moves to the staff shelf, never deleted)
@@ -60,7 +60,7 @@ Torah Games (outside games, pays and saves nothing), the K-1 games path (already
 
 ## 5. Next pull requests (in order)
 
-1. Teacher's list editor offers games; the Independent Study card uses the game's own subject and name.
+1. (done in #1280) Teacher's list editor offers games; the card names the game's subject.
 2. The Done-screen door moves into the game core for every game.
 3. Review routes a due covered skill to a short game round.
 4. The staff shelf, then the old practice for MATH.OPS facts moves there (with a test that no boy is offered it).
