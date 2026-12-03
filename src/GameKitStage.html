@@ -51,7 +51,7 @@
           x.fillStyle = tint; x.fillRect(bx + 4, y + 4, w - 8, rh - 8); });
         at += w; } } return c; }
   var PAINT = {
-    sand: function () { return noise(512, [206, 124, 50, 56, 40, 18], [[4, 0.5], [16, 0.35], [64, 0.25], [256, 0.2]], function (x, n) { var i, s;
+    sand: function () { return noise(512, [214, 172, 112, 50, 40, 26], [[4, 0.5], [16, 0.35], [64, 0.25], [256, 0.2]], function (x, n) { var i, s;
       for (i = 0; i < 40; i++) { var y = (i / 40) * n + rnd() * 6, ph = rnd() * 6; x.strokeStyle = 'rgba(' + (rnd() < 0.5 ? '255,226,170' : '150,90,40') + ',' + (0.08 + rnd() * 0.1).toFixed(2) + ')'; x.lineWidth = 1.5 + rnd() * 2; x.beginPath();
         for (s = 0; s <= 32; s++) { var px = s / 32 * n, py = y + Math.sin(s / 32 * Math.PI * 4 + ph) * 5; if (s) x.lineTo(px, py); else x.moveTo(px, py); } x.stroke(); } }); },
     stone: function () { return blocks(512, 5, [196, 150, 98, 60, 44, 30], 'rgba(96,62,32,.85)', '255,232,190'); },
@@ -73,7 +73,7 @@
   TEX.forEach(function (id, i) { var f = PAINT[id]; PAINT[id] = function () { var keep = seed; seed = 1000 + i * 7919; try { return f(); } finally { seed = keep; } }; });   /* the same picture every time */
   /* the sky dome, painted top to horizon for the mood; night gets its stars from the stage, not the dome */
   var MOODS = { day: ['#4f8fd0', '#9cc8ec', '#f4e7c8'], gold: ['#5c7fb8', '#f0b870', '#ffe2a8'], dusk: ['#1f2d5a', '#7a5a8c', '#f0a070'], night: ['#050a1c', '#0f1d3f', '#263a62'] };
-  var SUN = { day: ['#fff4dc', 2.2, [30, 40, 20]], gold: ['#ffd49a', 2.0, [40, 18, 10]], dusk: ['#ffb08a', 1.2, [40, 10, 0]], night: ['#9fb4ff', 0.55, [-20, 30, 10]] };
+  var SUN = { day: ['#fff4dc', 2.2, [30, 40, 20]], gold: ['#ffd49a', 2.0, [40, 18, 10]], dusk: ['#ffb08a', 1.2, [40, 10, 0]], night: ['#b8c8ff', 1.0, [-20, 30, 10]] };
   function skyCanvas(mood) { var m = MOODS[mood] || MOODS.day, c = cv(8, 512), x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 512); g.addColorStop(0, m[0]); g.addColorStop(0.42, m[1]); g.addColorStop(0.5, m[2]); g.addColorStop(1, m[2]); x.fillStyle = g; x.fillRect(0, 0, 8, 512); return c; }
   function glow(n, rgb) { var c = cv(n), x = c.getContext('2d'), g = x.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2); g.addColorStop(0, 'rgba(' + rgb + ',1)'); g.addColorStop(0.35, 'rgba(' + rgb + ',.6)'); g.addColorStop(1, 'rgba(' + rgb + ',0)'); x.fillStyle = g; x.fillRect(0, 0, n, n); return c; }
   /* a cut-out's see-through pixels take the colour beside them, so it has no dark rim when small */
@@ -122,7 +122,7 @@
       var sky = new T.Mesh(new T.SphereGeometry(800, 24, 12), new T.MeshBasicMaterial({ map: skyT, side: T.BackSide, depthWrite: false, fog: false })); sky.renderOrder = -10; scene.add(sky); S.skyDome = sky;
       var sv = SUN[mood] || SUN.day, sun = new T.DirectionalLight(sv[0], sv[1]); sun.position.set(sv[2][0], sv[2][1], sv[2][2]); sun.castShadow = true;
       sun.shadow.mapSize.set(2048, 2048); var sc = sun.shadow.camera; sc.left = -40; sc.right = 40; sc.top = 40; sc.bottom = -40; sc.near = 1; sc.far = 160; sun.shadow.bias = -0.0005;
-      scene.add(sun); scene.add(sun.target); scene.add(new T.HemisphereLight(MOODS[mood][1], '#6a5030', mood === 'night' ? 0.35 : 0.9)); S.sun = sun;
+      scene.add(sun); scene.add(sun.target); scene.add(new T.HemisphereLight(mood === 'night' ? '#6f86c8' : MOODS[mood][1], mood === 'night' ? '#3a3448' : '#6a5030', mood === 'night' ? 1.3 : 0.9));   /* night: a moonlit fill, so shaded sides never go black */ S.sun = sun;
       scene.fog = new T.Fog(MOODS[mood][2], 90, 420);
       /* the sun follows a point (the boy), so shadows stay sharp where he is */
       S.follow = function (v) { sun.position.set(v.x + sv[2][0], v.y + sv[2][1], v.z + sv[2][2]); sun.target.position.copy(v); };
@@ -134,12 +134,12 @@
         bleed(c); var t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; var sp = new T.Sprite(new T.SpriteMaterial({ map: t, transparent: true, alphaTest: 0.08 }));
         sp.scale.set(h * c.width / c.height, h, 1); sp.center.set(0.5, 0); return sp; };
       /* an answer plate: the word or letter painted big on a plate of a texture; .px() is its text's height on screen now */
-      S.plate = function (text, o) { o = o || {}; var w = o.w || 2.4, h = o.h || 1.4, c = cv(512, Math.round(512 * h / w)), x = c.getContext('2d'), pat = x.createPattern(PAINT[o.tex || 'wood'](), 'repeat');
-        x.fillStyle = pat; x.fillRect(0, 0, c.width, c.height); x.strokeStyle = 'rgba(40,20,5,.6)'; x.lineWidth = 14; x.strokeRect(7, 7, c.width - 14, c.height - 14);
+      S.plate = function (text, o) { o = o || {}; var w = o.w || 2.4, h = o.h || 1.4, c = cv(512, Math.round(512 * h / w)), x = c.getContext('2d'), pat = x.createPattern(PAINT[o.tex || 'plaster'](), 'repeat');
+        x.fillStyle = pat; x.fillRect(0, 0, c.width, c.height); x.strokeStyle = 'rgba(120,80,30,.9)'; x.lineWidth = 14; x.strokeRect(7, 7, c.width - 14, c.height - 14);
         var fs = c.height * 0.62; x.font = '700 ' + fs + 'px ' + (o.font || "'Frank Ruhl Libre','Trebuchet MS',serif"); x.textAlign = 'center'; x.textBaseline = 'middle'; if (o.rtl) x.direction = 'rtl';
         var mw = x.measureText(text).width; if (mw > c.width * 0.86) { fs *= c.width * 0.86 / mw; x.font = '700 ' + fs + 'px ' + (o.font || "'Frank Ruhl Libre','Trebuchet MS',serif"); }
-        x.fillStyle = o.ink || '#fff7e0'; x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 8; x.fillText(text, c.width / 2, c.height / 2);
-        var t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; var m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshStandardMaterial({ map: t, roughness: 0.8 })); m.castShadow = true;
+        x.fillStyle = o.ink || '#2a1606'; x.fillText(text, c.width / 2, c.height / 2);   /* dark ink on a light plaque: the clearest thing on screen (Art Bible 1.6) */
+        var t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; var m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshStandardMaterial({ map: t, roughness: 0.8, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: o.glow == null ? 0.75 : o.glow }));   /* lit from within, so it reads in every mood */ m.castShadow = true;
         m.userData.plate = { text: text, textH: h * fs * 0.72 / c.height }; mats.push(m.material); return m; };
       var v3 = new T.Vector3(), v4 = new T.Vector3();
       S.px = function (obj) { var p = obj.userData.plate; if (!p) return 0; obj.getWorldPosition(v3); v4.copy(v3); v4.y += p.textH * obj.scale.y; v3.project(camera); v4.project(camera);
