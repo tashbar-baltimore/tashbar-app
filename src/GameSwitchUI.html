@@ -138,9 +138,9 @@
         '<rect x="' + (x - 2) + '" y="78" width="' + (bw + 4) + '" height="8" rx="2" fill="#cdbf9f"/>' +
         (done || here ? '<rect x="' + (x + 16) + '" y="58" width="' + (bw - 32) + '" height="14" rx="4" fill="' + (done ? '#e0662f' : '#2f6fd0') + '"/><circle cx="' + (x + 22) + '" cy="74" r="3" fill="#33435a"/><circle cx="' + (x + bw - 22) + '" cy="74" r="3" fill="#33435a"/>' : '') +
         (won ? '<circle cx="' + (x + bw / 2) + '" cy="26" r="6" fill="#ffd65a" stroke="#c98a12"/>' : '') +
-        '<text x="' + (x + bw / 2) + '" y="102" font-size="11" text-anchor="middle" fill="#33435a">' + esc(c.name.replace(/^The /, '')) + '</text>';
+        '<text x="' + (x + bw / 2) + '" y="108" font-size="12" text-anchor="middle" fill="#33435a">' + esc(c.name.replace(/^The /, '')) + '</text>';
     }).join('');
-    var rails = '<path d="M14 92 L' + (x0 + n * (bw + 8)) + ' 92 M14 96 L' + (x0 + n * (bw + 8)) + ' 96" stroke="#7a6a5a" stroke-width="1.5"/>';
+    var rails = '<path d="M14 89 L' + (x0 + n * (bw + 8)) + ' 89 M14 92 L' + (x0 + n * (bw + 8)) + ' 92" stroke="#7a6a5a" stroke-width="1.5"/>';
     var lines = v.levels.filter(function (l) { return l.state === 'mastered'; }).length;
     var svg = '<svg class="sw-station" viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="max-width:440px;max-height:22vh;display:block;margin:0 auto" role="img" aria-label="The station: ' + chs.filter(function (c) { return chDone(v, c); }).length + ' of ' + n + ' platforms open">' +
       '<rect x="8" y="18" width="' + (x0 + n * (bw + 8) - 2) + '" height="96" rx="10" fill="#fbf3dc"/>' + rails + bays + yonaSvg(372, 64, 0.95) + '</svg>';
@@ -244,7 +244,8 @@
       if (age > 2.1) car.ph = 'done';
     }
     else return;
-    X.save(); X.translate(p.x, p.y); X.rotate(p.ang || 0); carShape(car.word, car.ph === 'miss' ? false : null, alpha, false); X.restore();
+    var ra = p.ang || 0; if (ra > Math.PI / 2) ra -= Math.PI; else if (ra < -Math.PI / 2) ra += Math.PI;   /* a car is the same both ways: keep its word upright */
+    X.save(); X.translate(p.x, p.y); X.rotate(ra); carShape(car.word, car.ph === 'miss' ? false : null, alpha, false); X.restore();
   }
   function arrive(car) {
     var g = V.geo, e = g.ex[car.to] || g.ex[0]; burst(e.x, e.y, 10, [COL[V.tracks[car.to]] || '#ffd65a', '#fff3c4', '#ffd65a']);
@@ -320,7 +321,7 @@
     if (document.getElementById('sw-css')) return;
     var s = document.createElement('style'); s.id = 'sw-css'; s.textContent = [
       '#tlg.sw-on .tlg-keys{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:min(560px,94vw);box-sizing:border-box}',
-      '#tlg.sw-on .tlg-keys .tlk{font-size:clamp(16px,4.2vw,26px)}',
+      '#tlg.sw-on .tlg-keys .tlk{font-size:clamp(17px,4.9vw,26px);padding-left:4px;padding-right:4px}',
       '@media (min-width:760px) and (min-aspect-ratio:6/5){#tlg.sw-on .tlg-keys{grid-auto-flow:row;grid-template-columns:minmax(190px,240px)!important;width:auto;gap:18px}#tlg.sw-on .tlg-keys .tlk{font-size:clamp(20px,3.2vh,28px)}}'
     ].join('\n'); document.head.appendChild(s);
   }
