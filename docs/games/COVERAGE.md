@@ -17,7 +17,7 @@ Status words: **LIVE** (game on main, tested), **ROW** (a board row will build i
 | | MATH.OPS.L04.01 all times tables | MX | yes |
 | | MATH.OPS.L04.02 division | D1, D2 | evidence only (the lesson teaches more than the facts, `src/GameSky.js:5`) |
 
-| The Switch Yard (`switch`, `src/GameSwitch.js`, G-E3) | LANG.GRAM.L01.01 nouns, L01.02 verbs | N1, N2 | evidence only (LANG.GRAM is BOTH: the lesson check decides) |
+| The Switch Yard (`switch`, `src/GameSwitch.js`, G-E3) | LANG.GRAM.L01.01 nouns, L01.02 verbs | N1, N2 (and every noun or verb car on D1, D2: evidence goes to the car's rung, `skillOf`) | evidence only (LANG.GRAM is BOTH: the lesson check decides) |
 | | LANG.GRAM.L02.02 describing words | D1, D2 | evidence only |
 | | LANG.GRAM.L04.04 the job in the sentence | J1, J2 | evidence only |
 | | LANG.GRAM.L04.06 past, present, future; L04.07 irregular past | T1, T2 | evidence only |
@@ -100,7 +100,7 @@ The L02 rungs are Grade 1 (the K-1 games path, `tests/lib/k1home.js`); Sky Bridg
 | LANG.GRAM.L01.01 Naming Words | Nouns | see lesson board | game: The Switch Yard N1 (evidence only; Grade 2 and up meet it as review) |
 | LANG.GRAM.L01.02 Action Words | Verbs | see lesson board | game: The Switch Yard N2 (evidence only) |
 | LANG.GRAM.L02.02 Describing Words | Adjectives | see lesson board | game: The Switch Yard D1, D2 (evidence only) |
-| LANG.GRAM.L02.03 Then and Now | Past, present and future verbs | see lesson board | early practice for The Switch Yard T1 (records under L04.06) |
+| LANG.GRAM.L02.03 Then and Now | Past, present and future verbs | see lesson board | Grade 1 rung: met first here; The Switch Yard T1 practises it at Grade 2+ under L04.06 (not in `covers`: K-1 boys never see the games) |
 | LANG.GRAM.L03.05 How Did He Do It? | Adjective or adverb | see lesson board | row G-E3 (an adverb track, a later chapter) |
 | LANG.GRAM.L04.04 What Job Does It Do? | The job in the sentence | see lesson board | game: The Switch Yard J1, J2 (evidence only) |
 | LANG.GRAM.L04.05 Kindness and Courage | Abstract nouns | see lesson board | row G-E3 (a later chapter) |

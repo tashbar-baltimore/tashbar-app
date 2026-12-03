@@ -12,7 +12,10 @@ Where I am:
 - [x] Tests tests/lib/gameswitch.js (server + page), registered in tests/run.js; docs/games/COVERAGE.md rows
 - [x] Playtest as 3 made-up boys at 1366x768 and 390 px, one run CPU x4 (pictures in the session scratchpad only): g3 12.3-13.2/min, g5 19.0 (18.6 at CPU x4, 43 fps), g7 28-30/min, 60 fps; fixes made (upright car words, lever size on phone, station labels, canopy, siding)
 - [x] Own checks pass: tests/lib/gameswitch.js server + page (both widths); word tower, kingdom, games, gap map server checks still pass
-- [ ] Fresh reviewer agent (this session had no agent tool), then the coordinator opens the PR (delete this file in the last commit)
+- [x] Review 1 (coordinator's fresh reviewer): all 268 keys right; fixes done: evidence by the car's real rung (core skillOf), Clock Line reviews only time cars (core reviewOk), levers never move, Junction twin cars (core follow), the car hops onto the train, plaid and iron, -ed rule in the test, L02.03 out of covers, bigger train and platform, heavier lever, background drawn once (CPU x4: 59 fps)
+- [x] Core change in its own branch claude/work-game-core-skillof-1 (skillOf, reviewOk, follow; games.js tests) merged into this branch; its PR goes first
+- [ ] Coordinator: core PR, then this game's PR (delete this file in the last commit)
+- Notes for the coordinator: "Line opened!" twice on the end card is the core's text (head + built line); the reviewer's 62%-boy "Line opened! $3" came from my playtest mock (the real server builds only at 90%+ at speed); no new sounds (only TLK.sfx names exist, no whistle)
 
 How to run this game's checks (no full kit):
 - server: NODE_PATH=$(npm root -g) node -e "const r=require('./tests/lib/gameswitch.js').server(); console.log(r)"
