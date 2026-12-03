@@ -80,7 +80,8 @@ var GCF_BANK = {
     ['type', 'Simcha lives next to hillel.', 'Simcha lives next to Hillel.', 'Hillel is a name. A name starts with a big letter.'],
     ['type', 'The snow came in january.', 'The snow came in January.', 'January is a month. Months start with a big letter.']
   ],
-  /* M3 Pattern Speller (LANG.MECH.L02.03): short vowels, ck, sh, ch, tch, silent e, vowel teams (ai, ay, ee, ea, oa, oo), igh, ar, or.
+  /* M3 Pattern Speller (LANG.MECH.L02.03): only the patterns taught by then: short vowels, ck, sh, ch, ee, ea, ai, ay, oa and the silent e
+     (oo and igh are Grade 3 rungs; tch, ll and ss are not taught yet).
      Every misspelling here is NOT a real word (tests/lib/gamecase.js keeps a list of real words it must never be). */
   M3: [
     ['spot', 'The baker sold a big caik.', 'The baker sold a big cake.', 'Cake has a silent e at the end: c-a-k-e.'],
@@ -95,23 +96,23 @@ var GCF_BANK = {
     ['spot', 'We will pley ball.', 'We will play ball.', 'At the end of a word, the long a sound is ay: p-l-a-y.'],
     ['spot', 'The streat was wet.', 'The street was wet.', 'Street has ee: s-t-r-e-e-t.'],
     ['spot', 'A frog sat on a log.', 'A frog sat on a log.', 'Every word is spelled right. Clean!'],
-    ['spot', 'The star was bryte.', 'The star was bright.', 'Bright has igh: b-r-i-g-h-t.'],
+    ['spot', 'Shut the gaet.', 'Shut the gate.', 'Gate has a silent e: g-a-t-e.'],
     ['spot', 'Can you see the ship?', 'Can you see the ship?', 'Every word is spelled right. Clean!'],
     ['spot', 'Please shut the gayt.', 'Please shut the gate.', 'Gate has a silent e: g-a-t-e.'],
     ['spot', 'The chikken ate the corn.', 'The chicken ate the corn.', 'Chicken has ck: c-h-i-c-k-e-n.'],
-    ['spot', 'Ari can spel his name.', 'Ari can spell his name.', 'Spell ends with ll: s-p-e-l-l.'],
+    ['spot', 'Ari put the dich on the shelf.', 'Ari put the dish on the shelf.', 'Dish ends with sh: d-i-s-h.'],
     ['spot', 'The farm has a big barn.', 'The farm has a big barn.', 'Every word is spelled right. Clean!'],
     ['type', 'I lyke my new hat.', 'I like my new hat.', 'Like has a silent e: l-i-k-e.'],
-    ['type', 'Shut the doar.', 'Shut the door.', 'Door has oo: d-o-o-r.'],
+    ['type', 'We sail the boet.', 'We sail the boat.', 'Boat has oa: b-o-a-t.'],
     ['type', 'A big fishe swam by.', 'A big fish swam by.', 'Fish ends with sh. No e: f-i-s-h.'],
     ['type', 'We ride the trayn.', 'We ride the train.', 'In the middle of a word, the long a sound is ai: t-r-a-i-n.'],
-    ['type', 'Look at the mune.', 'Look at the moon.', 'Moon has oo: m-o-o-n.'],
+    ['type', 'The sope is on the sink.', 'The soap is on the sink.', 'Soap has oa: s-o-a-p.'],
     ['type', 'My hat is blak.', 'My hat is black.', 'Black ends with ck: b-l-a-c-k.'],
     ['type', 'Dovid has a new bik.', 'Dovid has a new bike.', 'Bike has a silent e: b-i-k-e.'],
     ['type', 'The boat is on the layk.', 'The boat is on the lake.', 'Lake has a silent e: l-a-k-e.'],
     ['type', 'Mendel ate a peech.', 'Mendel ate a peach.', 'Peach has ea: p-e-a-c-h.'],
-    ['type', 'Can you cacth the ball?', 'Can you catch the ball?', 'Catch has tch: c-a-t-c-h.'],
-    ['type', 'We sat on the gras.', 'We sat on the grass.', 'Grass ends with ss: g-r-a-s-s.'],
+    ['type', 'Dovid has a new chane.', 'Dovid has a new chain.', 'Chain has ai: c-h-a-i-n.'],
+    ['spot', 'Eli has a new coet.', 'Eli has a new coat.', 'Coat has oa: c-o-a-t.'],
     ['type', 'I like to sleap.', 'I like to sleep.', 'Sleep has ee: s-l-e-e-p.']
   ],
   /* S1 Whole Thought (LANG.SENT.L03.01, BOTH: evidence only): the pigeonholes. whole = a whole thought; notyet = a part (no who or no doing);
@@ -178,7 +179,7 @@ var GCF_BANK = {
     ['fix', 'The three brothers room was clean.', "The three brothers' room was clean.", "brother's|brothers's", 'Three brothers own it: more than one, ending in s. Add only the apostrophe: brothers\'.'],
     ['fix', 'Eli read Reb Tzvis letter.', "Eli read Reb Tzvi's letter.", "Tzvis'|Tzvis", 'One owner, Reb Tzvi: add \'s.'],
     ['fix', 'Moshes coat is on the hook.', "Moshe's coat is on the hook.", "Moshes'|Moshes", 'One owner, Moshe: add \'s.'],
-    ['fix', 'The five birds nest was high.', "The five birds' nest was high.", "bird's|birds's", 'Five birds own it: more than one, ending in s. Add only the apostrophe: birds\'.'],
+    ['fix', 'The two birds nest was high.', "The two birds' nest was high.", "bird's|birds's", 'Two birds own it: more than one, ending in s. Add only the apostrophe: birds\'.'],
     ['fix', 'The two teams captains met.', "The two teams' captains met.", "team's|teams's", 'Two teams: more than one, ending in s. Add only the apostrophe: teams\'.'],
     ['pick', "The boy's coat was wet.", 'one', 'many', "boy's: the apostrophe comes before the s. One owner."],
     ['pick', "The boys' coats were wet.", 'many', 'one', "boys': the apostrophe comes after the s. More than one owner."],
@@ -189,7 +190,7 @@ var GCF_BANK = {
     ['pick', "Avi's note was short.", 'one', 'many', "Avi's: the apostrophe comes before the s. One owner."],
     ['pick', "The two teams' flags were blue.", 'many', 'one', "teams': the apostrophe comes after the s. More than one owner."],
     ['type', 'Eli found Shmuels key.', "Eli found Shmuel's key.", 'One owner, Shmuel: add \'s: Shmuel\'s.'],
-    ['type', 'The gabbais note was short.', "The gabbai's note was short.", 'One owner, the gabbai: add \'s: gabbai\'s.'],
+    ['type', 'Reb Ephraims note was short.', "Reb Ephraim's note was short.", 'One owner, Reb Ephraim: add \'s: Ephraim\'s.'],
     ['type', 'The two boys bikes were wet.', "The two boys' bikes were wet.", 'Two boys: more than one, ending in s. Add only the apostrophe: boys\'.'],
     ['type', 'Yosefs letter came today.', "Yosef's letter came today.", 'One owner, Yosef: add \'s: Yosef\'s.'],
     ['type', 'Reb Tzvis desk was neat.', "Reb Tzvi's desk was neat.", 'One owner, Reb Tzvi: add \'s: Tzvi\'s.'],

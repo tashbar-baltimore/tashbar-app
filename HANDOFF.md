@@ -1,4 +1,4 @@
-ROW: G-E4 · WORK BRANCH: claude/work-game-G-E4-1 · GATE REACHED: 1 (review 2 fixes in; review 3 next)
+ROW: G-E4 · WORK BRANCH: claude/work-game-G-E4-1 · GATE REACHED: 1 passed (review 3: no design problems; its item fixes are in). Gate 2 waits for G-KIT's world on main.
 
 DONE
 - Claimed G-E4 (lock claude/claim-game-G-E4) by https://claude.ai/code/session_01Ngf5sWsqHV7Ec58MQZg3ww
@@ -10,7 +10,7 @@ DONE
 NEXT
 1. Gate 1: a fresh reviewer agent checks docs/games/designs/G-E4.md against PROMPTS.md Parts 1-3 and TASTE.md; fix what it finds.
 2. Chapter 3 bank: C1 (capitals, end marks, list commas; chains of single fixes) and Q1 (talking marks: needs the 'line' kind in answer()).
-3. Core inputs 'spot' and 'blocks' (own small pull request off main, with tests in tests/lib/games.js), then src/GameCaseUI.html once G-KIT's world is on main.
+3. Core inputs 'spot' and 'blocks': built on branch claude/work-game-core-inputs-1 (src/GameCoreUI.html inputFor/spot/blocks, curly-quote same rule in GameCore.js gcSame_, test 3b3 in tests/lib/games.js page()); open its pull request once the browser test passes. Then src/GameCaseUI.html once G-KIT's world is on main.
 4. Grow M1-M3 to ~40 documents each.
 
 DECIDED
