@@ -290,6 +290,27 @@
     if (r.ok) { P3.state = 'pass'; spray3d(P3.tx); plant3d(P3.tx); }
     else { P3.state = 'wait'; if (qa) { qa.plate.scale.set(1.15, 1.15, 1); P3.glow = qa.plate; } P3.gates.forEach(function (q) { if (q !== qa) q.g.visible = q === qp; }); setTimeout(function () { if (P3 && P3.state === 'wait') P3.state = 'pass'; }, 1700); }
   }
+  /* ---------- the slope's own sounds, made in code (Web Audio): wind, a carve, a pole planted, a slide past. The recorded snow sounds (order 1) replace them when they come.
+     They follow the app's Sound switch and quiet mode (TLK.sfxOn), never play on a staff screen, and are softer with reduce motion. ---------- */
+  var AU = { ctx: null, noise: null, wind: null };
+  function auOn() { try { if (window.TLK && TLK.sfxOn && !TLK.sfxOn('right')) return false; if (localStorage.getItem('tb-vmode') === 'quiet') return false; } catch (e) {} return true; }
+  function au() { if (AU.ctx) return AU.ctx; var C0 = window.AudioContext || window.webkitAudioContext; if (!C0) return null;
+    try { AU.ctx = new C0(); var n = AU.ctx.sampleRate * 2, b = AU.ctx.createBuffer(1, n, AU.ctx.sampleRate), d = b.getChannelData(0), last = 0; for (var i = 0; i < n; i++) { var w = Math.random() * 2 - 1; last = (last + 0.04 * w) / 1.04; d[i] = last * 3.5; } AU.noise = b; } catch (e) { AU.ctx = null; } return AU.ctx; }
+  function hiss(o) {   /* filtered noise with an envelope: o = { f0, f1, q, dur, vol, type } */
+    var c = au(); if (!c || !auOn()) return; try { if (c.state === 'suspended') c.resume(); var t = c.currentTime, s0 = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), k = V && V.reduce ? 0.6 : 1;
+      s0.buffer = AU.noise; s0.loop = true; f.type = o.type || 'bandpass'; f.Q.value = o.q || 1.2; f.frequency.setValueAtTime(o.f0, t); f.frequency.exponentialRampToValueAtTime(o.f1, t + o.dur);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(o.vol * k, t + Math.min(0.08, o.dur / 3)); g.gain.exponentialRampToValueAtTime(0.0001, t + o.dur);
+      s0.connect(f); f.connect(g); g.connect(c.destination); s0.start(t, Math.random()); s0.stop(t + o.dur + 0.05); } catch (e) {} }
+  function thump() { var c = au(); if (!c || !auOn()) return; try { var t = c.currentTime, o0 = c.createOscillator(), g = c.createGain(); o0.type = 'sine'; o0.frequency.setValueAtTime(170, t); o0.frequency.exponentialRampToValueAtTime(60, t + 0.14);
+      g.gain.setValueAtTime(0.22 * (V && V.reduce ? 0.6 : 1), t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18); o0.connect(g); g.connect(c.destination); o0.start(t); o0.stop(t + 0.2); } catch (e) {} hiss({ f0: 3200, f1: 2400, q: 2, dur: 0.06, vol: 0.12 }); }
+  var SNOW = {
+    carve: function () { hiss({ f0: 700, f1: 2600, q: 0.9, dur: 0.5, vol: 0.32 }); setTimeout(function () { thump(); }, 380); },   /* through the gate, then the pole goes in */
+    miss: function () { hiss({ f0: 1400, f1: 260, q: 0.7, dur: 0.75, vol: 0.26, type: 'lowpass' }); },   /* a long slide past */
+    wind: function (on) { var c = au(); if (AU.wind) { try { var w = AU.wind; w.g.gain.setTargetAtTime(0.0001, c.currentTime, 0.4); setTimeout(function () { try { w.s.stop(); } catch (e) {} }, 1500); } catch (e) {} AU.wind = null; }
+      if (!on || !c || !auOn()) return; try { if (c.state === 'suspended') c.resume(); var s0 = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s0.buffer = AU.noise; s0.loop = true; f.type = 'lowpass'; f.frequency.value = 520; g.gain.value = 0.0001;
+        g.gain.setTargetAtTime(V && V.reduce ? 0.025 : 0.045, c.currentTime, 0.8); s0.connect(f); f.connect(g); g.connect(c.destination); s0.start(); AU.wind = { s: s0, g: g }; } catch (e) {} }
+  };
+  window.__snowSound = SNOW;   /* for the look harness */
   function sayGate(it, api) { var t = show0(it).say; try { if (window.TLVoice) { TLVoice.say(t, { q: true }); return; } } catch (e) {} if (api && api.say) api.say(t); }
 
   var SKILLS = [
@@ -325,15 +346,16 @@
         if (ch !== V.ch) { V.ch = ch; if (P3 && P3.mood !== moodOf(ch)) { drop3d(); make3d(); } } },
       roundStart: function (o) { if (!V) return; V.poles = 0; var ch = o.ch || (o.level && o.level.ch) || V.ch; if (ch !== V.ch) { V.ch = ch; if (P3 && P3.mood !== moodOf(ch)) { drop3d(); make3d(); } }
         T = { ch: V.ch, mode: o.mode, best: 0, lit: false, tuck: false }; if (window.TLVoice) try { TLVoice.start(); } catch (e) {}
-        V.plan = plan(V.ch); V.gatesSeen = 0; toPiece(V.plan[0]); },
+        V.plan = plan(V.ch); V.gatesSeen = 0; toPiece(V.plan[0]); SNOW.wind(true); },
       item: function (it, api) { sayGate(it, api); if (V && V.plan) { toPiece(V.plan[Math.floor(V.gatesSeen / 3) % V.plan.length]); V.gatesSeen++; } V.gate = { words: (((window.TLGAME.state() || {}).round || {}).choices || []).slice(), t: V.t, ok: -1 }; gates3d(it); },   /* the voice leads every gate: he hears it first (design section 7) */
       answer: function (r) {
         if (!V) return;
         if (r.ok) { V.poles = r.stones || V.poles + 1; if (T) { T.best = Math.max(T.best, r.streak || 0); if (T.ch === 'c2' && r.streak >= 5) T.lit = true; if (T.ch === 'c5' && r.streak >= 5) T.tuck = true; } }
+        try { if (r.ok) SNOW.carve(); else SNOW.miss(); } catch (e) {}
         if (V.gate && r.item) V.gate.ok = V.gate.words.indexOf(String(r.item.a));   /* the flat slope lights the right gate too */ answer3d(r);
       },
-      roundEnd: function () { if (V) V.gate = null; if (P3) { P3.state = 'pass'; P3.tx = 0; } },
-      destroy: function () { if (V) V.gen = -1; try { if (window.TLVoice) TLVoice.cancel(); } catch (e) {} drop3d(); unflat(); V = null; T = null; }
+      roundEnd: function () { SNOW.wind(false); if (V) V.gate = null; if (P3) { P3.state = 'pass'; P3.tx = 0; } },
+      destroy: function () { SNOW.wind(false); if (V) V.gen = -1; try { if (window.TLVoice) TLVoice.cancel(); } catch (e) {} drop3d(); unflat(); V = null; T = null; }
     }
   });
 })();
