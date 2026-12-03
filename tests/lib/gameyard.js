@@ -30,7 +30,7 @@ function second(op, d) {
   return undefined;
 }
 const LESSON = [
-  ['B1', [627], '627'], ['B1', [305], '305'], ['B1', [550], '550'], ['B1', [865], '865'], ['B2', [4, 0, 7], '407'], ['B2', [2, 0, 9], '209'], ['B2', [3, 0, 5], '305'],
+  ['B1', [627], '627'], ['B1', [305], '305'], ['B1', [550], '550'], ['B1', [865], '865'], ['B2', [4, 0, 7, 1], '407'], ['B2', [2, 0, 9], '209'], ['B2', [3, 0, 5], '305'],
   ['B3', [384, 0], 'hundreds'], ['B3', [384, 1], 'tens'], ['B3', [384, 2], 'ones'], ['B3', [305, 1], 'tens'], ['B3', [482, 1], 'tens'],
   ['B4', [1, 0, 350, 305, 530], '305'], ['B4', [2, 2, 424, 442, 427], '442'],
   ['E1', [445], '400 + 40 + 5'], ['E1', [256], '200 + 50 + 6'], ['E1', [312], '300 + 10 + 2'], ['E1', [563], '500 + 60 + 3'], ['E1', [305], '300 + 5'],
@@ -66,6 +66,8 @@ function server() {
       if (l.op === 'order' && new Set(d).size !== 4) bad.push(l.id + ' ' + JSON.stringify(d) + ': four different loads');
       if (l.op === 'order' && d.map(T).join(', ') === b) bad.push(l.id + ' ' + JSON.stringify(d) + ': already in order');
       if (l.op === 'which' && new Set(D(d[0])).size !== 3) bad.push(l.id + ' ' + JSON.stringify(d) + ': digits must differ so the place is clear');
+      if (l.op === 'part' && d[0] % 100 === 0 && second('part', d) === '0') bad.push(l.id + ' ' + JSON.stringify(d) + ': nothing left to show around the missing 0');
+      if (l.op === 'join' && !(d[1] + d[2])) bad.push(l.id + ' ' + JSON.stringify(d) + ': nothing to squeeze');
       if (l.op === 'place' && d[1] !== 0 && d[2] !== 0) bad.push(l.id + ' ' + JSON.stringify(d) + ': a B2 item has a 0 place');
       const k = JSON.stringify(d); if (seen[k]) bad.push(l.id + ': the same item twice ' + k); seen[k] = 1;
     });
@@ -73,6 +75,9 @@ function server() {
   });
   if (bad.length) f(bad.slice(0, 6).join('; ') + (bad.length > 6 ? ' (+' + (bad.length - 6) + ' more)' : ''));
   else oks.push('builders\' yard: all ' + n + ' items have one answer, the same worked two ways');
+  const sh = (lv, d) => ev('GC_GAMES.yard.show(' + JSON.stringify(lv) + ',' + JSON.stringify(d) + ')');
+  if (sh('B2', [4, 0, 7, 1]) !== '4 hundreds and 7 ones' || sh('E2', [305, 2]) !== '305 = 300 + ?' || sh('E2', [305, 1]) !== '305 = 300 + ? + 5') f('the 0 place must go unsaid where the lesson leaves it out (got ' + [sh('B2', [4, 0, 7, 1]), sh('E2', [305, 2]), sh('E2', [305, 1])].join(' | ') + ')');
+  if (L.find(l => l.id === 'B2').items.filter(d => d[3]).length < 80) f('B2 needs many items with the 0 place left unsaid');
   const hopA = L.find(l => l.id === 'J4').items.map(d => second('hop', d));
   if (['+1', '-1', '+10', '-10', '+100', '-100'].some(k => hopA.filter(x => x === k).length < 30)) f('J4 needs every jump often');
   const cmpA = L.find(l => l.id === 'C1').items.map(d => second('cmp', d)), cnt = s => cmpA.filter(x => x === s).length;

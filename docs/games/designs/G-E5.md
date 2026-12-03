@@ -48,11 +48,11 @@ The check-question kinds of chapter 1's rungs are taken from the lessons themsel
 | Rung | Check-question kind (the lesson's own items) | Level and form |
 |---|---|---|
 | MATH.PV.L03.02 | hop the hundreds of 627; build 305 place by place; 5 hundreds and 5 tens is 550 | B1: he builds the load from the number |
-| | 4 hundreds and 7 ones: 407, not 47 or 470; listen: 2 hundreds, 0 tens, 9 ones is 209 | B2: he WRITES the slip (typed) from the place words; the 0 is his |
+| | 4 hundreds and 7 ones: 407, not 47 or 470; listen: 2 hundreds, 0 tens, 9 ones is 209 | B2: he WRITES the slip (typed, free: he can write 47) from the place words; in half the items the 0 place is not said at all ("4 hundreds and 7 ones"), as in the lesson; the 0 is his |
 | | match each digit of 384 to its place | B3: which place is the lit digit in (3 tiles) |
 | | tap every number with 0 tens (305, 503), with 2 ones | B4: which load has 0 in the tens (3 loads; exactly one) |
-| MATH.PV.L03.03 | match the parts of 256; stretch 445 (400 + 40 + 5, not 4 or 50); which stretches 312; the parts of 563 | E1: he stretches the whole number onto the three hooks of the hoist (one part per hook; a 0 part leaves its hook empty: 305 = 300 + 5) |
-| | 864 = 800 + ? + 4, 522 = 500 + ? + 2, 463 = ? + 60 + 3 | E2: he loads only the missing part |
+| MATH.PV.L03.03 | match the parts of 256; stretch 445 (400 + 40 + 5, not 4 or 50); which stretches 312 (300 + 10 + 2, not 3 + 1 + 2 or 30 + 10 + 2); the parts of 563 | E1: he hangs a written part tag on each hook of the hoist, choosing each from its digit's three worths (4, 40, 400): the 4-or-40 mistake is possible; a 0 part leaves its hook empty (305 = 300 + 5). Then the pieces load to prove it |
+| | 864 = 800 + ? + 4 (60, not 6), 522 = 500 + ? + 2, 463 = ? + 60 + 3 | E2: he WRITES the empty hook's tag (typed: 6 is possible); then the beams load to prove it |
 | | squeeze 600 + 40 + 7, 300 + 90 + 8, 100 + 60 + 5; 7 boxes of 100, 2 packs of 10 and 8 more is 728 | E3: he WRITES the joined number on the slip (typed), including 300 + 8 = 308 |
 | MATH.PV.L03.01 | the place of each digit of 482; build 865; 542, 104, 140 from places | B1-B4 (rung 1, mixed in and in the boss) |
 | | right or mistake: 199 < 201, 308 < 380; signs for 756 _ 754, 319 _ 391, 507 _ 507 | C1: he sets the sign tile (3 tiles); every pair of the same digits in a new order, near pairs across a hundred, and equal pairs |
@@ -80,8 +80,9 @@ Not a skin on The Sky Bridges: there the answer is a typed fact and a stone is a
 
 **Chapter 1, The Stone Yard. NEW TO DO: he BUILDS THE NUMBER and WRITES THE SLIP.**
 The three moves of chapter 1:
-- **Build** (B1, E1, E2): three stacks by the wagon: big square slabs (a 10 x 10 face of carved blocks: one hundred), long beams (ten blocks in a row: one ten), single blocks (one). Under each stack is a row of ten counting pegs, 0-9: one tap on the 3 peg under the slabs rolls 3 slabs on (and keys 1, 2, 3 add one at a time; tapping a piece on the wagon takes it back). So a load is 3 taps, whatever its size: he decides how many of each PLACE, not how many times to tap. The wagon never shows the numeral of what he built.
-- **Write the slip** (B2, E3, J1-J3): the foreman's delivery slip has three boxes, hundreds, tens and ones; he types the number on the kit's pad. A 0 must be typed: the slip will not leave with an empty box.
+- **Build** (B1): three stacks by the wagon: big square slabs (a 10 x 10 face of carved blocks: one hundred), long beams (ten blocks in a row: one ten), single blocks (one). Under each stack is a row of ten counting pegs, 0-9: one tap on the 3 peg under the slabs rolls 3 slabs on (and keys 1, 2, 3 add one at a time; tapping a piece on the wagon takes it back). So a load is 3 taps, whatever its size: he decides how many of each PLACE, not how many times to tap. The wagon never shows the numeral of what he built.
+- **Write the slip** (B2, E2, E3, J1-J3): the foreman's delivery slip; he types the number on the kit's pad, free, digit after digit, so a slip of 47 for "4 hundreds and 7 ones" is possible and is the mistake the item is there to catch. After every slip the load is built in front of him, the PROOF: the slip and the load side by side; the proof, not the typing, is what the wall gets.
+- **Tag the hooks** (E1): three hooks, one per place; for each he picks the part tag from its digit's three worths (for the 4 in the tens of 445: 4, 40 or 400).
 - **Choose** (B3, B4, C1, J4) and **line up** (C2): big tiles; four wagons tapped in order.
 The places (each scene hosts the moves listed; every level has 3 or more places):
 1. **The Quarry Wagons** (build; write): wagons roll in from the quarry road; he loads them to the order slip (B1), or a loaded wagon arrives and he writes its slip (B2 spoken as place words).
@@ -93,16 +94,20 @@ The places (each scene hosts the moves listed; every level has 3 or more places)
 7. **The Scaffold** (write; choose): a load is on the scaffold lift (456); the order changes: "100 more!" He writes the new slip in his head (J1, J2); then a slab is added before his eyes and the lift rises one floor, the change proving the slip. Or the lift went from 845 to 835 and he says which jump it was (J4).
 8. **The Stonecutter's Bench** (write): the jumps across a 9 or a 0 (J3). He writes the slip for 196 + 10; then the load is made in front of him: the tenth beam is added, 10 beams are strapped into a slab at the bench, and the slip is proved (206). For 602 - 10 the stonecutter splits a slab into 10 beams first. The bench is always there with its strap and its chisel, in every J scene, so its appearance never gives away that a crossing is coming.
 9. **The Market Hall Roof** (build; write; choose): the roof beams of the quarter's market hall; the same moves high on the scaffold, the city spread out below (a place for any level from B1 on).
-10. **The Gate Raising** (boss, the chapter test): the quarter's Stone Gate in scaffolding. 24 mixed items of B1-J4, weighted to B2, E2 and J3, at speed, each in its own form; each right answer swings one stone of the arch into place; the capstone drops in on a win, and the gate opens on the quarter for chapter 2.
+10. **The Well House** (build; write; tag): the quarter's old well, rebuilt course by course; the bucket wheel turns with each right load.
+11. **The Bakery Oven** (build; write; choose): the baker's new brick oven on the bread street; each load is a ring of the dome (plain brick, no symbols).
+12. **The Street of Houses** (any move): the first family houses of the quarter, front walls and doorsteps going up; children's chalk lines on the street are left out (no text in pictures).
+13. **The Gate Raising** (boss, the chapter test): the quarter's Stone Gate in scaffolding. 24 mixed items of B1-J4, weighted to B2, E2 and J3, at speed, each in its own form; each right answer swings one stone of the arch into place; the capstone drops in on a win, and the gate opens on the quarter for chapter 2.
 | Level | Its places |
 |---|---|
-| B1 | Quarry Wagons, Gate Arch, Wall Course, Market Hall Roof |
-| B2 | Quarry Wagons, Gate Arch, Market Hall Roof |
-| B3, B4 | Mason's Shelves, Gate Arch, Market Hall Roof |
-| E1, E2 | Treadwheel Hoist, Market Hall Roof, Wall Course (E2 as a missing course stone) |
-| E3 | Wall Course, Quarry Wagons, Market Hall Roof |
-| C1, C2 | Tally Board, Quarry Wagons (two or four wagons on the road), Market Hall Roof (beam loads) |
-| J1-J4 | Scaffold, Stonecutter's Bench, Market Hall Roof |
+| B1 | Quarry Wagons, Gate Arch, Wall Course, Market Hall Roof, Well House, Bakery Oven, Street of Houses |
+| B2 | Quarry Wagons, Gate Arch, Wall Course, Market Hall Roof, Well House, Street of Houses |
+| B3, B4 | Mason's Shelves, Gate Arch, Market Hall Roof, Well House, Bakery Oven, Street of Houses |
+| E1, E2 | Treadwheel Hoist, Wall Course (a missing course stone), Market Hall Roof, Well House, Bakery Oven, Street of Houses |
+| E3 | Wall Course, Quarry Wagons, Market Hall Roof, Well House, Bakery Oven, Street of Houses |
+| C1, C2 | Tally Board, Quarry Wagons (two or four wagons on the road), Market Hall Roof (beam loads), Bakery Oven (brick loads), Street of Houses (house by house), Well House |
+| J1-J4 | Scaffold, Stonecutter's Bench, Market Hall Roof, Well House, Bakery Oven, Street of Houses (the bench and the scaffold stand in each) |
+Every level has 6 or more places, so a run of 6 scenes never repeats a place; the director never repeats a place in a run.
 **Earlier skills stay in play:** in E, C and J places every fourth item is from an earlier level of the chapter, in that level's own form; the core's picker already mixes about 10% older items, and these places give them a home.
 
 **Story moments (15 s or less, skippable):** opening (10 s): Reb Shraga walks him through the unfinished quarter: "This quarter was never finished. I need an apprentice who counts stone exactly. Every load you send goes into a real wall." After the chapter: the Stone Gate opens; "Next: the survey road. The quarter needs streets." "Next time" lines name the next level by its rung ("Next time: Stretch It Out, the missing part").
@@ -124,12 +129,12 @@ All answers are worked out by `answer(lv, d)` in `src/GameYard.js` and re-checke
 | Level | Items | Item `d` | The one answer | Second way it is checked |
 |---|---|---|---|---|
 | B1 | 900 | [n] 100-999 | "n" | the number as text |
-| B2 | 171 | [h, t, o] with t = 0 or o = 0 | "h t o" as one number | the three digits side by side as text |
+| B2 | 333 | [h, t, o] with t = 0 or o = 0, said in full; [h, t, o, 1] the same with the 0 place not said | "h t o" as one number | the three digits side by side as text |
 | B3 | 1,944 | [n, p], n with three different digits | "hundreds", "tens" or "ones" | the place name from p |
 | B4 | 686 | [p, x, a, b, c] | the one of a, b, c with digit x in place p | the character at p of each number as text; exactly one must match |
-| E1 | 900 | [n] | "400 + 40 + 5" (0 parts left out: "300 + 5") | each digit followed by its zeros, as text |
-| E2 | 2,700 | [n, p] | the part at p ("0" when that digit is 0) | the digit followed by 2 - p zeros |
-| E3 | 900 | [h, t, o] | "h t o" as one number | the digits as text |
+| E1 | 900 | [n] (tags chosen per hook) | "400 + 40 + 5" (0 parts left out: "300 + 5") | each digit followed by its zeros, as text |
+| E2 | 2,682 | [n, p]; 0 parts other than the ? are not shown (305 = 300 + ?); no missing 0 with nothing around it (300) | the part at p ("0" when that digit is 0) | the digit followed by 2 - p zeros |
+| E3 | 891 | [h, t, o], never a lone hundred (300 has nothing to squeeze) | "h t o" as one number | the digits as text |
 | C1 | 2,172 | [a, b] | "<", ">" or "=" | the two 3-digit numbers compared as text |
 | C2 | 213 | [a, b, c, d], four different numbers | "a, b, c, d" smallest first | a text sort (all have 3 digits) |
 | J1 | 1,800 | [n, +/-10] no tens 9 or 0 crossed; [n, +/-1] no ones crossed | n + k | the digit at that place up or down one |
@@ -138,11 +143,17 @@ All answers are worked out by `answer(lv, d)` in `src/GameYard.js` and re-checke
 | J4 | 1,794 | [a, b] | "+1", "-1", "+10", "-10", "+100" or "-100" | the first place where the texts differ, and which is bigger |
 
 ### The inputs these moves need (a core change, its own small pull request with tests, after the kit)
-- **Build (B1, E1, E2):** three stacks with a row of counting pegs 0-9 under each (one tap sets that place), keys 1-3 to add one piece, a tap on a piece to take it back; for E1 three hooks instead of one wagon. It sends the number (B1, E2) or the parts joined by " + " (E1). It never shows the number while he builds.
-- **Write (B2, E3, J1-J3):** the core's pad, shown as the slip's three boxes.
+- **Build (B1):** three stacks with a row of counting pegs 0-9 under each (one tap sets that place), keys 1-3 to add one piece, a tap on a piece to take it back. It sends the number. It never shows the number while he builds.
+- **Tag the hooks (E1):** three hooks, a choice of three tags for each (the digit's worths); an empty hook for a 0 digit; sends the parts joined by " + ".
+- **Write (B2, E2, E3, J1-J3):** the core's pad, free (no fixed three boxes, so 47 can be written), shown as the foreman's slip; then the proof load is built beside it.
 - **Choices (B3, B4, C1, J4):** the core's existing `input: 'choices'`.
 - **Order (C2):** tap four tiles in order; sends them joined by ", ".
 These go into the core (docs/games/CORE-API.md, a new `input` kind each), never a private copy in this game. A level says its input; the boss uses each item's own level's input.
+
+### Choices left open, decided by the rules (FULL SPEED rule: written down, decided, moved on)
+- B4 has one right load per item; the lesson's "tap every number with 0 tens" (2-3 right) needs a several-answer tile input the core does not have. Decided: one right load now; when the order/tiles input lands, B4 gets "tap every" items. The skill (finding a digit by its place) is the same.
+- MATH.PV.L03.01 (read, write and compare) is mastered by C1-C2 only; its read and write half is the same work as B1-B4 (rung 1), which a boy has passed before C1 opens.
+- Chapter 8 uses only the area and volume parts of MATH.GEO.L07.02 and L08.03 (no angle pairs, no volume with fractions): those rungs are evidence only here, never mastered by this game.
 
 ## 7. Money, mastery and the doors
 - `target(grade)`: 9000 ms per answer up to Grade 3, 7000 after (build moves take more taps than a typed fact).

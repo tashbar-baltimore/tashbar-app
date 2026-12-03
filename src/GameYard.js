@@ -7,7 +7,7 @@
      MATH.PV.L03.01 Big Number Battle C1 compare two loads, C2 line up four loads
      MATH.PV.L03.04 Jump 100          J1 10 more or less, J2 100 more or less, J3 across a 9 or a 0, J4 which jump was it?
    Items (the level's op says what to do with them; answer() is the ONE right answer, re-checked on the server for every answer):
-     build [n]            B1  the number n                    place [h, t, o]   B2  100h + 10t + o (t or o is 0), written by him
+     build [n]            B1  the number n                    place [h, t, o(, 1)] B2  100h + 10t + o (t or o is 0), written by him; with 1 the 0 place is not said
      which [n, p]         B3  the place name of the digit at p (0 = left)
      has   [p, x, a, b, c] B4 the one load of a, b, c with the digit x in place p
      stretch [n]          E1  "400 + 40 + 5" (a 0 part left out: 305 is "300 + 5")
@@ -79,12 +79,12 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
   }
   var L = [
     { id: 'B1', ch: 'c1', op: 'build', skill: BLD, name: 'Hundreds Blocks: build the number', items: function () { return NUMS.map(function (n) { return [n]; }); } },
-    { id: 'B2', ch: 'c1', op: 'place', skill: BLD, name: 'Hundreds Blocks: a zero holds the place', items: function () { return NUMS.map(dig).filter(function (d) { return d[1] === 0 || d[2] === 0; }); } },
+    { id: 'B2', ch: 'c1', op: 'place', skill: BLD, name: 'Hundreds Blocks: a zero holds the place', items: function () { var o = []; NUMS.map(dig).forEach(function (d) { if (d[1] === 0 || d[2] === 0) { o.push(d); if (d[1] + d[2]) o.push(d.concat(1)); } }); return o; } },   /* [h, t, o, 1]: the 0 place is not said ("4 hundreds and 7 ones") */
     { id: 'B3', ch: 'c1', op: 'which', skill: BLD, name: 'Hundreds Blocks: which place is it?', items: function () { var o = []; NUMS.forEach(function (n) { var d = dig(n); if (d[0] !== d[1] && d[1] !== d[2] && d[0] !== d[2]) range(0, 2).forEach(function (p) { o.push([n, p]); }); }); return o; } },
     { id: 'B4', ch: 'c1', op: 'has', skill: BLD, name: 'Hundreds Blocks: find the place', items: hasItems },
     { id: 'E1', ch: 'c1', op: 'stretch', skill: STR, name: 'Stretch It Out: stretch it', items: function () { return NUMS.map(function (n) { return [n]; }); } },
-    { id: 'E2', ch: 'c1', op: 'part', skill: STR, name: 'Stretch It Out: the missing part', items: function () { var o = []; NUMS.forEach(function (n) { range(0, 2).forEach(function (p) { o.push([n, p]); }); }); return o; } },
-    { id: 'E3', ch: 'c1', op: 'join', skill: STR, name: 'Stretch It Out: squeeze it back', items: function () { return NUMS.map(dig); } },
+    { id: 'E2', ch: 'c1', op: 'part', skill: STR, name: 'Stretch It Out: the missing part', items: function () { var o = []; NUMS.forEach(function (n) { range(0, 2).forEach(function (p) { if (dig(n)[p] || n % 100) o.push([n, p]); }); }); return o; } },   /* no "300 = 300 + ?": a missing 0 only where another small part shows */
+    { id: 'E3', ch: 'c1', op: 'join', skill: STR, name: 'Stretch It Out: squeeze it back', items: function () { return NUMS.map(dig).filter(function (d) { return d[1] + d[2]; }); } },
     { id: 'C1', ch: 'c1', op: 'cmp', skill: CMP, name: 'Big Number Battle: compare two loads', items: cmpItems },
     { id: 'C2', ch: 'c1', op: 'order', skill: CMP, name: 'Big Number Battle: line up four loads', items: orderItems },
     { id: 'J1', ch: 'c1', op: 'jump', skill: JMP, name: 'Jump 100: 10 more, 10 less', items: function () { var o = []; NUMS.forEach(function (n) { var t = dig(n)[1]; if (t !== 9) o.push([n, 10]); if (t !== 0) o.push([n, -10]); if (n % 9 === 0 && n % 10 !== 9) o.push([n, 1]); if (n % 9 === 4 && n % 10 !== 0) o.push([n, -1]); }); return uniq(o); } },
@@ -119,12 +119,12 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
     show: function (lv, d) {
       var op = OP[lv]; if (!op || !d) return '';
       if (op === 'build') return 'Build ' + d[0];
-      if (op === 'place') return d[0] + ' hundreds, ' + d[1] + ' tens, ' + d[2] + ' ones';
+      if (op === 'place') return d[3] ? [[d[0], 'hundreds'], [d[1], 'tens'], [d[2], 'ones']].filter(function (x) { return x[0]; }).map(function (x) { return x[0] + ' ' + x[1]; }).join(' and ') : d[0] + ' hundreds, ' + d[1] + ' tens, ' + d[2] + ' ones';
       if (op === 'which') return 'The ' + String(d[0]).charAt(d[1]) + ' in ' + d[0] + ': which place?';
       if (op === 'has') return 'Which has ' + d[1] + ' in the ' + PLACE[d[0]] + '? ' + d.slice(2).join(', ');
       if (op === 'stretch') return 'Stretch ' + d[0];
       if (op === 'hop') return d[0] + ' to ' + d[1] + ': which jump?';
-      if (op === 'part') { var s = String(d[0]).split('').map(function (x, i) { return i === d[1] ? '?' : String(Number(x) * [100, 10, 1][i]); }); return d[0] + ' = ' + s.join(' + '); }
+      if (op === 'part') { var s = String(d[0]).split('').map(function (x, i) { return i === d[1] ? '?' : String(Number(x) * [100, 10, 1][i]); }).filter(function (x) { return x !== '0'; }); return d[0] + ' = ' + s.join(' + '); }   /* 0 parts are left out, as in the lesson (305 = 300 + 5), unless the ? is one */
       if (op === 'join') return [d[0] * 100, d[1] * 10, d[2]].filter(function (x) { return x; }).join(' + ');
       if (op === 'cmp') return d[0] + ' ☐ ' + d[1];
       if (op === 'order') return 'Smallest first: ' + d.join(', ');
