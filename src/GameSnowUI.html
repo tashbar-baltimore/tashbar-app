@@ -41,13 +41,13 @@
   function vowelOf(w) { var m = /[aeiouy]/.exec(String(w).toLowerCase()); return m ? m[0] : ''; }
 
   /* ---------- the prompt on the card (and what the voice says) ---------- */
-  var HEAR = '🔊 Listen. Which gate says it?';
+  var HEAR = '🔊 Listen. Which gate says it?', SLOT = '<span class="sn-slot"><br>{in}</span>';   /* a heard word's slot shows only once it holds the right word (after a miss): no empty gold line */
   function show(it) { var o = show0(it), r = review(it), l = r && lvObj(it.lv), t = o.tag || ''; if (r) o.tag = 'Review gate' + (l && l.name.toLowerCase() !== t.toLowerCase() ? ' (' + l.name + ')' : '') + (t ? ': ' + t : ''); return o; }   /* never 'Review gate (Swap a sound): Swap a sound' */
   function show0(it) {
     var d = it.d, k = kind(it);
-    if (k === 'read') return { html: HEAR + '<br>{in}', long: true, tag: 'Read it', say: d[1] + '.' };
-    if (k === 'non') return { html: '🔊 A made-up word. Which gate says it?<br>{in}', long: true, tag: 'Made-up word', say: d[1] + '. It rhymes with ' + d[4] + '.' };
-    if (k === 'spell') return { html: '🔊 Listen. Which gate is spelled right?<br>{in}', long: true, tag: 'Spell it', say: d[1] + '.' };
+    if (k === 'read') return { html: HEAR + SLOT, long: true, tag: 'Read it', say: d[1] + '.' };
+    if (k === 'non') return { html: '🔊 A made-up word. Which gate says it?' + SLOT, long: true, tag: 'Made-up word', say: d[1] + '. It rhymes with ' + d[4] + '.' };
+    if (k === 'spell') return { html: '🔊 Listen. Which gate is spelled right?' + SLOT, long: true, tag: 'Spell it', say: d[1] + '.' };
     if (k === 'swap') { var p = d[2].split('>'); return { html: '<b>' + esc(d[1]) + '</b>: change <mark>' + esc(p[0]) + '</mark> to <mark>' + esc(p[1]) + '</mark>.<br>{in}', long: true, tag: 'Swap a sound', say: d[1] + '. Change ' + p[0] + ' to ' + p[1] + '.' }; }
     if (k === 'ls') return { html: '<b>' + esc(d[1]) + '</b>: is the vowel long or short?<br>{in}', long: true, tag: 'Long or short', say: d[1] + '. Long or short?' };
     if (k === 'chop') return { html: 'How many sounds in <b>' + esc(d[1]) + '</b>?<br>{in}', long: true, tag: 'Chop it', say: 'How many sounds in ' + d[1] + '?' };
@@ -150,11 +150,13 @@
     return { html: '<div class="tlg-sub"><b>' + esc(ch ? ch.name : '') + '</b>: ' + esc(s.goal) + '</div>', say: s.say.join(' ') };
   }
   var T = null;   /* the slope's own count, from his answers (never takes a pole away, no timer) */
+  function css() { if (document.getElementById('sn-css')) return; var st = document.createElement('style'); st.id = 'sn-css'; st.textContent = '#tlg .sn-slot:has(.tlg-in:empty){display:none}'; document.head.appendChild(st); }
+  function narrow() { return (window.innerWidth || 1000) < 560; }
   function hud(R) {
     if (!T || !window.TLK || R.mode === 'place') return '';
-    if (R.mode === 'boss') { var ans = R.answers || [], ok = ans.filter(function (a) { return a && a.ok; }).length; return TLK.pill('rank', 'Race run: ' + ok + ' of ' + ans.length + ' right (pass: 9 of 10)'); }
-    if (T.ch === 'c2') return TLK.pill('rank', T.lit ? 'Lanterns lit!' : 'Lanterns: ' + Math.min(R.streak || 0, 5) + ' of 5');
-    if (T.ch === 'c5') return TLK.pill('rank', T.tuck ? 'Tuck!' : 'Tuck: ' + Math.min(R.streak || 0, 5) + ' of 5');
+    if (R.mode === 'boss') { var ans = R.answers || [], ok = ans.filter(function (a) { return a && a.ok; }).length; return TLK.pill('rank', narrow() ? ok + ' of ' + ans.length + ' right' : 'Race run: ' + ok + ' of ' + ans.length + ' right (pass: 9 of 10)'); }
+    if (T.ch === 'c2') return TLK.pill('rank', T.lit ? 'Lanterns lit!' : (narrow() ? '🏮 ' : 'Lanterns: ') + Math.min(R.streak || 0, 5) + ' of 5');
+    if (T.ch === 'c5') return TLK.pill('rank', T.tuck ? 'Tuck!' : (narrow() ? '⛷️ ' : 'Tuck: ') + Math.min(R.streak || 0, 5) + ' of 5');
     return '';
   }
   function endLines(sum) {
@@ -176,10 +178,11 @@
     if (!V || !X) return; V.t = ts / 1000; var w = V.w, h = V.h, g, night = V.ch === 'c8';
     g = X.createLinearGradient(0, 0, 0, h * 0.45); g.addColorStop(0, night ? '#1c2740' : '#8fc3ea'); g.addColorStop(1, night ? '#4a5a80' : '#e6f2fb'); X.fillStyle = g; X.fillRect(0, 0, w, h);
     X.fillStyle = night ? '#55627e' : '#c9d8e6'; X.beginPath(); X.moveTo(0, h * 0.42); for (var i = 0; i <= 8; i++) X.lineTo(w * i / 8, h * (0.3 + 0.08 * ((i * 37) % 5) / 4)); X.lineTo(w, h * 0.45); X.closePath(); X.fill();
-    V.pat = V.pat || snowPat(); X.fillStyle = V.pat || '#eef4fa'; X.save(); X.translate(0, V.reduce ? 0 : (V.t * 40) % 256); X.fillRect(0, h * 0.42 - 256, w, h); X.restore();
+    V.pat = V.pat || snowPat(); X.fillStyle = V.pat || '#eef4fa'; X.save(); X.beginPath(); X.rect(0, h * 0.42, w, h); X.clip(); X.translate(0, V.reduce ? 0 : (V.t * 40) % 256); X.fillRect(0, h * 0.42 - 256, w, h + 256); X.restore();   /* only the texture scrolls; the horizon stays put */
     var off = V.reduce ? 0 : (V.t * 60) % 80;
-    for (var k = 0; k < 10; k++) { var y = h * 0.45 + ((k * 80 + off) % (h * 0.6)), sc = (y - h * 0.4) / (h * 0.6); X.fillStyle = '#2f5d46'; [0.08, 0.92].forEach(function (fx) { var x = fx < 0.5 ? w * (0.08 - sc * 0.05) : w * (0.92 + sc * 0.05); X.beginPath(); X.moveTo(x, y - 40 * sc); X.lineTo(x - 14 * sc, y); X.lineTo(x + 14 * sc, y); X.closePath(); X.fill(); }); }
-    for (var n = 0; n < (V.poles || 0) && n < 20; n++) { var px = w * (0.3 + 0.4 * ((n % 2) ? 0.7 : 0.3)), py = h * 0.95 - n * h * 0.025; X.fillStyle = '#3a6fd8'; X.fillRect(px, py - 18, 3, 18); X.fillRect(px + 3, py - 18, 9, 6); }
+    for (var k = 0; k < 10; k++) { var y = h * 0.45 + ((k * 80 + off) % (h * 0.6)), sc = (y - h * 0.4) / (h * 0.6); [0.08, 0.92].forEach(function (fx) { var x = fx < 0.5 ? w * (0.08 - sc * 0.05) : w * (0.92 + sc * 0.05); pine2d(x, y, sc); }); }
+    for (var n = 0; n < (V.poles || 0) && n < 8; n++) { var q = n / 8, py = h * (0.98 - q * 0.36), k = 1 - q * 0.8, px = w * 0.5 + ((n % 2) ? 1 : -1) * w * 0.07 * k;   /* his poles behind him, smaller with distance, below the gates */
+      X.fillStyle = 'rgba(40,60,90,.25)'; X.fillRect(px - 1, py - 1, 14 * k, 3 * k); X.fillStyle = '#3a6fd8'; X.fillRect(px, py - 30 * k, 3 * k, 30 * k); X.fillStyle = '#d84a3a'; X.fillRect(px + 3 * k, py - 30 * k, 11 * k, 7 * k); }
     if (V.gate && V.gate.words.length) {   /* the gates, with their words, coming up the flat slope */
       var gw = V.gate.words, wide = w / h > 1.2, e = V.reduce ? 1 : Math.min(1, (V.t - V.gate.t) / 1.2), gy = h * (0.42 + 0.14 * e), sz = Math.round(Math.min(46, h * 0.06) * (0.5 + 0.5 * e));
       X.font = '800 ' + sz + 'px Inter, system-ui, sans-serif'; var room = w * (wide ? 0.15 : 0.3) - 12, most = Math.max.apply(null, gw.map(function (q) { return X.measureText(q).width; }));
@@ -191,6 +194,12 @@
         X.fillStyle = '#1e1b4b'; X.fillText(word, gx, gy + 1); });
     }
     V.raf = requestAnimationFrame(frame);
+  }
+  function pine2d(x, y, sc) {   /* a flat pine: trunk, three tiers that droop at the tips, snow on each tier */
+    var hgt = 70 * sc, wd = 26 * sc; X.fillStyle = '#5a3d2b'; X.fillRect(x - 3 * sc, y - hgt * 0.18, 6 * sc, hgt * 0.18);
+    for (var t = 0; t < 3; t++) { var ty = y - hgt * (0.15 + t * 0.27), tw = wd * (1 - t * 0.25), th = hgt * 0.42;
+      X.fillStyle = V.ch === 'c8' ? '#244a3e' : '#2f5d46'; X.beginPath(); X.moveTo(x, ty - th); X.quadraticCurveTo(x + tw * 0.4, ty - th * 0.35, x + tw, ty + 3 * sc); X.lineTo(x - tw, ty + 3 * sc); X.quadraticCurveTo(x - tw * 0.4, ty - th * 0.35, x, ty - th); X.fill();
+      X.fillStyle = 'rgba(255,255,255,.85)'; X.beginPath(); X.moveTo(x, ty - th); X.lineTo(x + tw * 0.28, ty - th * 0.62); X.lineTo(x - tw * 0.28, ty - th * 0.62); X.closePath(); X.fill(); }
   }
   function flat2d() { if (!V || C) return; C = document.createElement('canvas'); C.setAttribute('aria-hidden', 'true'); V.el.appendChild(C); X = C.getContext('2d'); size(); window.addEventListener('resize', size); V.raf = requestAnimationFrame(frame); }
   function unflat() { if (V && V.raf) cancelAnimationFrame(V.raf); window.removeEventListener('resize', size); if (C) C.remove(); C = null; X = null; }
@@ -273,14 +282,14 @@
     st.onFrame(function (dt) { tick3d(dt); });
     st.start();
   }
-  function spacing() { var st = P3.st, cam = st.camera, wide = cam.aspect > 1.2, half = Math.tan(cam.fov * Math.PI / 360) * 15 * cam.aspect * (wide ? 0.58 : 1); return Math.max(1.8, Math.min(4.2, half * 0.6)); }
+  function spacing() { var st = P3.st, cam = st.camera, wide = cam.aspect > 1.2, half = Math.tan(cam.fov * Math.PI / 360) * 15 * cam.aspect * (wide ? 0.58 : 0.86); return Math.max(1.8, Math.min(4.2, half * 0.6)); }
   /* the slope's centre sits in the free part of the screen: left of the gate tiles on a wide screen, and below the question card */
   function frameView(cam, cv) { var w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; var wide = w / h > 1.2, ox = wide ? Math.round(w * 0.14) : 0, oy = -Math.round(h * (wide ? 0.1 : 0.04));
     if (!cam.view || cam.view.fullWidth !== w || cam.view.fullHeight !== h || cam.view.offsetX !== ox || cam.view.offsetY !== oy) cam.setViewOffset(w, h, ox, oy, w, h); }
   function gates3d(it) {
     if (!P3) return; var st = P3.st, T = st.THREE, R = (window.TLGAME.state() || {}).round, ch = (R && R.choices) || [];
     clearGates(); P3.tx = 0;   /* he steers back to the middle as the new gates come, so none hides under the tiles */
-    var gap = spacing(), w = Math.min(3.4, gap * 0.9), n = ch.length;
+    var gap = spacing(), w = Math.min(3.4, gap * (P3.st.camera.aspect > 1.2 ? 0.9 : 0.78)), n = ch.length;   /* portrait: narrower plates, a gap between gates and to the screen edge */
     ch.forEach(function (c, i) {
       var grp = new T.Group(), x = (i - (n - 1) / 2) * gap;
       var plate = st.plate(String(c), { w: w, h: w * 0.5, tex: 'plaster', font: "'Inter','Trebuchet MS',sans-serif" }); plate.position.y = 2.3; grp.add(plate);
@@ -360,7 +369,7 @@
     subj: 'Reading', icon: '⛷️', covers: SKILLS, skills: SKILLS, blurb: 'Sounds and words: hear it, carve through the right gate',
     input: 'choices', bigKeys: true,   /* the gates are one word or a number: tiles at reading size (B4) */
     words: { level: 'run', Level: 'Run', levels: 'runs', unit: 'pole', units: 'poles', Units: 'Poles', item: 'gate', trail: 'mountain', build: 'Mark', builds: 'marks', built: 'marked',
-      crossed: 'Run marked!', higher: 'The sleds start up!', rule: 'Each right gate plants a pole. 20 poles mark the run.', picked: 'You carved' },
+      crossed: 'Run marked!', higher: 'The sleds start up!', rule: 'Each right gate plants a pole. 20 poles mark the run.', picked: 'You carved', test: 'race run', Test: 'Race run', round: 'run' },
     story: { lines: ['Pinewood Hollow is snowed in, a week before Chanukah.', 'Reb Nosson, the patrol chief, needs a fast skier to mark the safe line for the sleds. Listen, and carve through the right gate.'],
       say: 'Pinewood Hollow is snowed in, a week before Chanukah. Reb Nosson, the patrol chief, needs a fast skier to mark the safe line for the sleds. Listen, and carve through the right gate.' },
     answer: function (lv, d) { var k = d && AT[d[0]]; return k == null ? '' : String(d[k]); },
@@ -373,7 +382,7 @@
     hud: hud,
     endLines: endLines,
     world: {
-      mount: function (el, api) { V = { t: 0, w: 1, h: 1, poles: 0, ch: '', el: el, reduce: !!api.reduce, flat: !!api.flat }; make3d(); },
+      mount: function (el, api) { css(); V = { t: 0, w: 1, h: 1, poles: 0, ch: '', el: el, reduce: !!api.reduce, flat: !!api.flat }; make3d(); },
       scene: function (o) { if (!V) return; var ch = (o.level && o.level.ch) || V.ch; if (o.kind === 'map' || o.kind === 'intro') { V.poles = 0; V.gate = null; if (P3) clearGates(); }
         if (ch !== V.ch) { V.ch = ch; if (P3 && P3.mood !== moodOf(ch)) { drop3d(); make3d(); } } },
       roundStart: function (o) { if (!V) return; V.poles = 0; var ch = o.ch || (o.level && o.level.ch) || V.ch; if (ch !== V.ch) { V.ch = ch; if (P3 && P3.mood !== moodOf(ch)) { drop3d(); make3d(); } }
