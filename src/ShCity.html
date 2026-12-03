@@ -7,11 +7,12 @@
      cheers, Makshan mode, Parsha duels and the Siyum chart, the handshake, "He taught me", rematch, challenges (ghost race), Class Chidon, the one-Chromebook
      Shtender duel. Arena POINTS only: this page never shows or works out money. Every answer is saved as evidence (phase 'arena') exactly as before.
    - PAVILION (place 'games', door 'games'): Mistake Detective (cases from TL_MD.build, best score on this Chromebook only; pays and saves nothing),
-     the Daily Mix (TLREVIEW), Kodesh Quest (the sealed game frame of src/KinderKriyah.html; right answers become evidence there and the server pays),
+     the Daily Mix, Kodesh Quest (place 'kq': a shell page, SHK.host, with the sealed game of src/KinderKriyah.html inside; right answers become evidence there and the server pays),
      Torah Games (2026-11-30: the free games of TorahGames.org by Rabbi Shmuel Kaufmann, played in a sealed frame over the Pavilion; pays and saves nothing;
      the frame may not leave for another site or open a new window; TL_TORAHGAMES_OFF = true hides it).
-   - WORKSHOP (place 'workshop', no door of its own): Block Builders (door 'blockbuilders', Math level 2-4 or TEST- boys) and the Chumash & Timeline Lab
-     (door 'chumashlab', grade 3 and up or TEST- boys). Both workbooks keep their own engines (BBX, CLAB).
+   - WORKSHOP (place 'workshop', no door of its own): Block Builders (place and door 'blockbuilders', Math level 2-4 or TEST- boys) and the Chumash & Timeline Lab
+     (place and door 'chumashlab', grade 3 and up or TEST- boys). Each opens a shell page (SHK.host: the house, Back, the plaque, the clock and his money)
+     and the workbook's own engine (BBX.mount, CLAB.mount) draws only inside it (one-door cleanup, 2026-12-03: their old full-screen frames are deleted).
    - The Arena and the Pavilion are open all day: everything is learning, nothing is a reward (school 2026-12-02).
    Buttons only from the kit (window.TLK). Grade 2 and up only (SHK.on()). Timers run only while a game is being played; nothing is drawn by script at rest. */
 (function(){
@@ -304,9 +305,10 @@ function aAct(a,b){ R.err='';
 /* ================= THE GAME PAVILION: Mistake Detective, the Daily Mix, Kodesh Quest ================= */
 const G={v:'menu'};
 const GDEF={scene:'ycw-c-pavilion',title:'Game Pavilion',onBack:()=>gAct('menu'),onClose:()=>{ G.v='menu'; tgClose(); try{ speechSynthesis.cancel(); }catch(e){} }};
-function mixDue(){ try{ return (window.TLREVIEW&&A.st)?(TLREVIEW.due(A.st)||[]):[]; }catch(e){ return []; } }
+function mixDue(){ try{ return (window.TL_SPACED&&A.st)?(TL_SPACED.due(A.st)||[]):[]; }catch(e){ return []; } }   /* the Daily Mix engine (Review.html); it plays as a round (SHK.round) */
 function mdOk(){ return !window.TL_MD_OFF&&!!window.TL_MD; }
-function kqOk(){ return typeof window.tlKinderKriyah==='function'; }
+function kqOk(){ return !!(window.KQX&&KQX.ok()); }
+function kqOpen(o,force){ if(!(force?window.KQX:kqOk())) return; const h=K.host({id:'kq',world:'c',scene:'ycw-c-pavilion',title:'Kodesh Quest',icon:icon('ycw-ic-kodesh','📜')}); try{ KQX.mount(h.body,o); }catch(e){ console.error('Kodesh Quest',e); } }
 function gOpen(){ if(!K.on()) return; GDEF.icon=icon('ycw-ic-games','ycw-ic-detective'); G.v='menu'; gDraw(); }
 function gDraw(){ const back=G.v!=='menu'; view('games',GDEF,back,`<div class="cy-wrap cy-pav">${G.v==='menu'?menuH():G.v==='tg'?tgH():mdH()}</div>`,G.v==='md'&&G.keep); G.keep=false; }
 /* EVERY LEARNING GAME HAS A DOOR HERE (Games G-DOORS, school 2026-12-02: "this games should be curriculum ... this goes for all games"):
@@ -385,9 +387,9 @@ function gAct(a,b){
  if(a==='s1'||a==='s2'||a==='s3') return mdAns(a,b);
  if(a==='say'){ const c=G.md&&G.md.list&&G.md.list[G.md.i]; if(c) say(c.q+'. '+c.who+' answered: '+c.shown); return; }
  if(a==='lg'){ const id=b.dataset.id; try{ if(window.TLGAME&&TLGAME.has(id)) TLGAME.open(id,{from:'pavilion'}); }catch(e){ console.error('game',e); } return; }
- if(a==='mix'){ K.closeAll(); try{ TLREVIEW.startMix(); }catch(e){ console.error('Daily Mix',e); } return; }
+ if(a==='mix'){ const r=window.TL_SPACED&&TL_SPACED.round(); if(r) K.round(r); return; }
  if(a==='jokes'){ try{ window.tlJokeBook(); }catch(e){ console.error('Joke Book',e); } return; }   /* the Joke Book's one door (it was only on the old home) */
- if(a==='kq'||a==='kqk'){ K.closeAll(); try{ window.tlKinderKriyah(a==='kqk'?{kodesh:true}:undefined); }catch(e){ console.error('Kodesh Quest',e); } return; }
+ if(a==='kq'||a==='kqk') return kqOpen(a==='kqk'?{kodesh:true}:undefined);
  if(a==='tg'){ G.v='tg'; return gDraw(); }
  if(a==='tgplay') return tgOpen(b.dataset.n);
  if(a==='lesson') return K.openLesson(b.dataset.id);
@@ -395,19 +397,24 @@ function gAct(a,b){
 
 /* ================= THE WORKSHOP: Block Builders and the Chumash & Timeline Lab (each workbook keeps its own engine) ================= */
 function mathLevel(){ try{ const Mp=window.TL_MAP, m=Mp&&String(Mp.sid||'')===String(me().id)&&Mp.subjects&&Mp.subjects.MATH; return m?Number(m.level):NaN; }catch(e){ return NaN; } }
-function bbOk(){ if(!window.BBX||typeof BBX.openBook!=='function') return false; const live=window.BB_LIVE, id=String(me().id||''); if(live==='off'||!id) return false; if(live==='all'||/^TEST/.test(id)) return true; if(live==='test') return false; const lv=mathLevel(); return lv>=2&&lv<=4; }
-function clOk(){ if(!window.CLAB||typeof CLAB.openLab!=='function') return false; const live=window.CLAB_LIVE, id=String(me().id||''); if(live==='off'||!id) return false; if(/^TEST/.test(id)) return true; if(live==='test') return false; const g=Number(K.grade()); return !isNaN(g)&&g>=3; }
+function bbOk(){ if(!window.BBX||typeof BBX.mount!=='function') return false; const live=window.BB_LIVE, id=String(me().id||''); if(live==='off'||!id) return false; if(live==='all'||/^TEST/.test(id)) return true; if(live==='test') return false; const lv=mathLevel(); return lv>=2&&lv<=4; }
+function clOk(){ if(!window.CLAB||typeof CLAB.mount!=='function') return false; const live=window.CLAB_LIVE, id=String(me().id||''); if(live==='off'||!id) return false; if(/^TEST/.test(id)) return true; if(live==='test') return false; const g=Number(K.grade()); return !isNaN(g)&&g>=3; }
 function wOpen(){ if(!K.on()) return;
  const tags=(bbOk()?[{icon:'ycw-ic-blocks',emoji:'🧱',label:'Block Builders',attrs:'data-cy="bb" data-shdoor="blockbuilders"'}]:[]).concat(clOk()?[{icon:'ycw-ic-lab',emoji:'📜',label:'Chumash & Timeline Lab',attrs:'data-cy="clab" data-shdoor="chumashlab"'}]:[]);
  /* THE GLASS LEDGE (Esti 2026-11-29): the Workshop picture stays open; each workbook is a stone tag */
  view('workshop',{scene:'ycw-c-workshop',title:'The Workshop',icon:icon('ycw-ic-blocks','🛠️')},false,tags.length&&K.ledge?K.ledge({note:'Build it with your own hands: workbooks you write in, and labs where you take a pasuk apart.',tags}):`<div class="cy-wrap">${card('<p>Nothing here for you yet.</p>')}</div>`); }
-function wAct(a){ if(a==='bb'){ K.closeAll(); try{ BBX.openBook(); }catch(e){ console.error('Block Builders',e); } } if(a==='clab'){ K.closeAll(); try{ CLAB.openLab(); }catch(e){ console.error('Chumash Lab',e); } } }
+function bbOpen(force){ if(!(force===true?window.BBX&&BBX.mount:bbOk())) return; const h=K.host({id:'bb',world:'c',scene:'ycw-c-workshop',title:'Block Builders',icon:icon('ycw-ic-blocks','🧱'),onClose:()=>{ try{ BBX.close(); }catch(e){} }}); try{ BBX.mount(h); }catch(e){ console.error('Block Builders',e); } }
+function clOpen(force){ if(!(force===true?window.CLAB&&CLAB.mount:clOk())) return; const h=K.host({id:'clab',world:'c',scene:'ycw-c-workshop',title:'Chumash & Timeline Lab',icon:icon('ycw-ic-lab','📜'),onClose:()=>{ try{ CLAB.close(); }catch(e){} }}); try{ CLAB.mount(h); }catch(e){ console.error('Chumash Lab',e); } }
+function wAct(a){ if(a==='bb') return bbOpen(); if(a==='clab') return clOpen(); }
 
 /* ================= the places (docs/SHELL-CONTRACT.md) ================= */
 K.place({id:'arena',name:'Chavrusa Arena',world:'c',icon:icon('ycw-ic-arena','ycb-ic-duels'),scene:'ycw-c-arena',door:'arena',order:60,
  sub:()=>'Duel a chavrusa in any subject', pill:()=>R.stats?P('rank',title(R.stats.pts).t[1]+' · '+R.stats.pts+' points'):'', show:()=>K.on(), open:aOpen});
 K.place({id:'games',name:'Game Pavilion',world:'c',icon:icon('ycw-ic-games','ycw-ic-detective'),scene:'ycw-c-pavilion',door:'games',order:61,
  sub:()=>lgList().map(g=>g.name).concat(['Mistake Detective','Kodesh Quest and Torah Games']).join(', '), show:()=>K.on()&&(lgList().length>0||mdOk()||kqOk()), open:gOpen});
+K.place({id:'kq',name:'Kodesh Quest',world:'c',icon:icon('ycw-ic-kodesh','📜'),scene:'ycw-c-pavilion',door:'games',order:63,show:()=>K.on()&&kqOk(),open:()=>kqOpen(undefined,true)});   /* SHK.go opens it as asked (a teacher's open door, the staff Games list) */
+K.place({id:'blockbuilders',name:'Block Builders',world:'c',icon:icon('ycw-ic-blocks','🧱'),scene:'ycw-c-workshop',door:'blockbuilders',order:64,show:()=>K.on()&&bbOk(),open:()=>bbOpen(true)});
+K.place({id:'chumashlab',name:'Chumash & Timeline Lab',world:'c',icon:icon('ycw-ic-lab','📜'),scene:'ycw-c-workshop',door:'chumashlab',order:65,show:()=>K.on()&&clOk(),open:()=>clOpen(true)});
 K.place({id:'workshop',name:'The Workshop',world:'c',icon:icon('ycw-ic-blocks','🛠️'),scene:'ycw-c-workshop',order:62,
  sub:()=>[bbOk()?'Block Builders':'',clOk()?'Chumash Lab':''].filter(Boolean).join(' and '), show:()=>K.on()&&(bbOk()||clOk()), open:wOpen});
 
