@@ -64,6 +64,7 @@ function sgPage_() {
   try { add += HtmlService.createHtmlOutputFromFile('PortalLib').getContent(); } catch (e) {}   /* one door: Playlists */
   try { add += HtmlService.createHtmlOutputFromFile('PortalAdmin').getContent(); } catch (e) {}   /* one door: Music for everyone, Store orders, Staff accounts */
   try { add += HtmlService.createHtmlOutputFromFile('PortalTrack').getContent(); } catch (e) {}   /* one door: Forgot a skill, Where boys get stuck, Lesson problem reports, Stars and certificates, Monthly prizes */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalGapMap').getContent(); } catch (e) {}   /* Games Sprint G-GAPMAP: Teachers › Track progress › Games gap map (src/GameGapMap.js) */
   try { add += HtmlService.createHtmlOutputFromFile('PortalLevels').getContent(); } catch (e) {}   /* one door: Set levels (and who has no level) */
   try { add += HtmlService.createHtmlOutputFromFile('PortalGrades').getContent(); } catch (e) {}   /* one door: Grades and class lists */
   try { add += HtmlService.createHtmlOutputFromFile('PortalAccess').getContent(); } catch (e) {}   /* one door: Parents, Who sees which boys, Move boys between schools */
