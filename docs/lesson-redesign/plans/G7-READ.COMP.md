@@ -13,4 +13,4 @@
 | .14 Enough evidence? | I can judge whether evidence is relevant and enough | .12 (review: a fact you can check is evidence) | not relevant; not enough; relevant and enough | edit: three wrong judgments of evidence |
 
 - No "Who's right?" card in batch 1: the old Grade 7 lessons still in the unit have one each, and the unit may not have them in more than half its lessons. Batches 2-3 replace those.
-- The code-breaking text keeps "code" and "secret" off the screens (the gimmick-word limit); the screens say cipher and hidden facts.
+- The code-breaking text keeps "code" and "secret" off the screens (the gimmick-word limit); the screens name the Bletchley Park team and the Navajo war heroes and say "war records" or "system" where the text says "code" or "secret".
