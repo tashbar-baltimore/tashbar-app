@@ -32,6 +32,7 @@ Done in the second pass (2026-12-03):
 - **How it teaches:** one compact section with a real example each (an "I can" line from `src/U_G4_READ_BOOKS.html`, the proven order, The Sky Bridges, his own level, a real "How to do it" box). It replaces the old "How it works" and "At his level".
 - **Faster first load:** `data.json` and the GitHub lists load only when the visitor nears Look inside or opens the work tab.
 - The Code Aleph reader shows English lines that start with a Hebrew name left to right (`tools/aleph-reader.js`).
+- **Taught in a lesson, practiced in a game** (HoS 2026-12-03: "all things in repetition and review ... we fall on games"): a section right after See it, two side-by-side cards (a lesson in the proven order with three examples; The Sky Bridges and The Word Tower live, a sound, map and bracha game coming) and one line on why; the old "Then a game" row and the Games tab's repeat line are gone so it is said once.
 
 Still to do, in order:
 1. **Try a lesson as a boy:** a demo boy (made-up, nothing saved to records) so a visitor can play a real 1.0 lesson in each grade without signing in. Needs app code in `src/` (a guest sign-in on the server and a demo path in the boy page); its own pull request.
