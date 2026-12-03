@@ -3,13 +3,13 @@ ROW: G-E4 · WORK BRANCH: claude/work-game-G-E4-1 · GATE REACHED: 1 passed (rev
 DONE
 - Claimed G-E4 (lock claude/claim-game-G-E4) by https://claude.ai/code/session_01Ngf5sWsqHV7Ec58MQZg3ww
 - Design page: docs/games/designs/G-E4.md (16 rungs, 21 levels, 7 chapters; revised after gate-1 review 1 REJECT)
-- src/GameCase.js: GC_GAMES['case'], chapter 1 Market Street (M1, M2, M3) chapter 2 The Post Office (S1, A1, A2) and chapter 3 The Herald (C1, Q1) chapter 4 Town Hall (U1, U2, K1, K2) and chapter 5 The Print Shop (T1 titles as 'multi', T2, X1), 367 documents; chapters 1-4 checked blind by fresh reviewers (chapter 5 not yet); answers worked out from shown vs fixed document.
+- src/GameCase.js: GC_GAMES['case'], chapter 1 Market Street (M1, M2, M3) chapter 2 The Post Office (S1, A1, A2) and chapter 3 The Herald (C1, Q1) chapter 4 Town Hall (U1, U2, K1, K2) chapter 5 The Print Shop (T1 titles as 'multi', T2, X1), chapter 6 The Records Room (E1, F1), chapter 7 The Lantern Bridge (W1, W2, P1, Z1): all 21 levels, 492 documents; chapters 1-5 checked blind by fresh reviewers (6-7 not yet); answers worked out from shown vs fixed document.
 - tests/lib/gamecase.js server() (registered in tests/run.js): bank rules, ladder order, Clean ratio, no real-word misspellings, K-1 refused, $4.00 for 20 right. Passes.
 - My Kingdom region 'hall' renamed The Case Files (games list stays empty until the page exists).
 
 NEXT
-1. Gate 1: a fresh reviewer agent checks docs/games/designs/G-E4.md against PROMPTS.md Parts 1-3 and TASTE.md; fix what it finds.
-2. Blind check of chapter 5 (T1, T2, X1); then chapter 6 (E1 extra info, F1 formal voice) and chapter 7 (W1, W2 clutter, P1 dashes and ellipses, Z1 editor's eye). The core needs a 'multi' input (tap several words, then Done) for T1: its own small pull request after #1311. Q1 has no letter-block item yet (needs a 'say' kind, later).
+1. Blind check of chapters 6-7 (E1, F1, W1, W2, P1, Z1); fix what it finds.
+2. The core needs a 'multi' input (tap several words, then Done) for T1: its own small pull request after #1311. Q1 has no letter-block item yet (needs a 'say' kind, later).
 3. Core inputs 'spot' and 'blocks': pull request https://github.com/tashbar-baltimore/tashbar-app/pull/1311 (branch claude/work-game-core-inputs-1, in tests). When it is live, merge origin/main into this branch. Then src/GameCaseUI.html (inputFor: spot for spot, blocks for type, choices for fix and pick) once G-KIT's world is on main.
 4. Grow M1-M3 to ~40 documents each.
 

@@ -492,6 +492,102 @@ var GCF_BANK = {
     ['pick', "You won't believe this, but the box is back!", 'friendly', 'formal', "You won't believe this: a friendly note."],
     ['pick', 'We respectfully ask the council for its help.', 'formal', 'friendly', 'Respectfully ask: formal.'],
     ['pick', "Thanks so much, you're the best!", 'friendly', 'formal', "Thanks so much, you're the best: a friendly note."]
+  ],
+  /* W1 Cut the Clutter, the wasted word (LANG.USE.L08.01): pick the word or words that say nothing new (the rest of the sentence already says
+     it). Only sentences where exactly one part can go. */
+  W1: [
+    ['pick', 'We returned back to the hall.', 'back', 'returned|hall', 'Returned already means went back. Back can go.'],
+    ['pick', 'Reb Tzvi repeated the story again.', 'again', 'repeated|story', 'Repeated already means told again. Again can go.'],
+    ['pick', 'At 6 a.m. in the morning the bell rang.', 'in the morning', 'At 6 a.m.|the bell rang', '6 a.m. is already the morning. In the morning can go.'],
+    ['pick', 'The two twins found the key.', 'two', 'twins|key', 'Twins are always two. Two can go.'],
+    ['pick', 'We all gathered together in the hall.', 'together', 'gathered|hall', 'Gathered already means came together. Together can go.'],
+    ['pick', 'Avi nodded his head.', 'his head', 'Avi|nodded', 'You can only nod your head. His head can go.'],
+    ['pick', 'The cart was red in color.', 'in color', 'red|cart', 'Red is already a color. In color can go.'],
+    ['pick', 'Eli thought to himself about the box.', 'to himself', 'thought|box', 'Thinking is always to yourself. To himself can go.'],
+    ['pick', 'The past history of the town is long.', 'past', 'history|town', 'History is always in the past. Past can go.'],
+    ['pick', 'Mendel climbed up the ladder.', 'up', 'climbed|ladder', 'Climbing a ladder is going up. Up can go.'],
+    ['pick', 'The bridge is very unique.', 'very', 'bridge|unique', 'Unique means the only one. Very can go.'],
+    ['pick', 'Shmuel whispered quietly.', 'quietly', 'Shmuel|whispered', 'A whisper is always quiet. Quietly can go.'],
+    ['pick', 'The final end of the case is near.', 'final', 'end|case', 'An end is always final. Final can go.'],
+    ['pick', 'Moshe rose up from his chair.', 'up', 'rose|chair', 'Rose already means went up. Up can go.'],
+    ['pick', 'The clerk circled around the hall.', 'around', 'circled|hall', 'Circled already means went around. Around can go.'],
+    ['pick', 'The free gift was a new pen.', 'free', 'gift|pen', 'A gift is always free. Free can go.'],
+    ['pick', 'Dov combined the notes together.', 'together', 'combined|notes', 'Combined already means put together. Together can go.'],
+    ['pick', 'The box was square in shape.', 'in shape', 'square|box', 'Square is already a shape. In shape can go.'],
+    ['pick', 'We will plan ahead for Pesach.', 'ahead', 'plan|Pesach', 'Planning is always ahead. Ahead can go.'],
+    ['pick', 'The end result was good news.', 'end', 'result|news', 'A result comes at the end. End can go.']
+  ],
+  /* W2 Cut the Clutter, one strong word (LANG.USE.L08.01): one strong word for a weak phrase (d[5] is the phrase the page lights up). */
+  W2: [
+    ['pick', 'Avi ran very fast to the bridge.', 'sprinted', 'strolled|stopped', 'Ran very fast in one strong word: sprinted.', 'ran very fast'],
+    ['pick', 'The clerk spoke very quietly.', 'whispered', 'shouted|asked', 'Spoke very quietly in one strong word: whispered.', 'spoke very quietly'],
+    ['pick', 'The box was very big.', 'huge', 'tiny|heavy', 'Very big in one strong word: huge.', 'very big'],
+    ['pick', 'The note was very short.', 'brief', 'long|lost', 'Very short in one strong word: brief.', 'very short'],
+    ['pick', 'We were very tired.', 'exhausted', 'awake|bored', 'Very tired in one strong word: exhausted.', 'very tired'],
+    ['pick', 'The hall was very cold.', 'freezing', 'warm|empty', 'Very cold in one strong word: freezing.', 'very cold'],
+    ['pick', 'The baker was very happy.', 'delighted', 'upset|busy', 'Very happy in one strong word: delighted.', 'very happy'],
+    ['pick', 'The storm was very bad.', 'terrible', 'mild|short', 'Very bad in one strong word: terrible.', 'very bad'],
+    ['pick', 'The press was very loud.', 'deafening', 'silent|small', 'Very loud in one strong word: deafening.', 'very loud'],
+    ['pick', 'The clue was very important.', 'vital', 'useless|small', 'Very important in one strong word: vital.', 'very important'],
+    ['pick', 'The river was very wide.', 'vast', 'narrow|still', 'Very wide in one strong word: vast.', 'very wide'],
+    ['pick', 'The boys were very hungry.', 'starving', 'full|late', 'Very hungry in one strong word: starving.', 'very hungry'],
+    ['pick', 'The street was very busy.', 'crowded', 'empty|quiet', 'Very busy in one strong word: crowded.', 'very busy'],
+    ['pick', 'The room was very dirty.', 'filthy', 'spotless|small', 'Very dirty in one strong word: filthy.', 'very dirty'],
+    ['pick', 'Avi was very scared.', 'terrified', 'calm|brave', 'Very scared in one strong word: terrified.', 'very scared'],
+    ['pick', 'The clerk was very angry.', 'furious', 'pleased|calm', 'Very angry in one strong word: furious.', 'very angry'],
+    ['pick', 'The answer was very clear.', 'obvious', 'hidden|wrong', 'Very clear in one strong word: obvious.', 'very clear'],
+    ['pick', 'The lamp was very bright.', 'dazzling', 'dim|old', 'Very bright in one strong word: dazzling.', 'very bright'],
+    ['pick', 'The cart was very old.', 'ancient', 'new|shiny', 'Very old in one strong word: ancient.', 'very old'],
+    ['pick', 'Eli looked very carefully at the note.', 'studied', 'glanced at|skipped', 'Looked very carefully at in one strong word: studied.', 'looked very carefully at']
+  ],
+  /* P1 Punctuation Pro (LANG.MECH.L09.01): a dash shows a sudden break (he is cut off, a thought changes); dots (an ellipsis) show words left
+     out, or a voice that trails off or pauses. Every item says which one is happening, so only one mark fits. */
+  P1: [
+    ['pick', 'Words were left out: "We searched the hall ___ and found nothing."', '...', '—', 'Words left out: dots.'],
+    ['pick', 'Avi trailed off: "I think the box is ___"', '...', '—', 'His voice trails off: dots.'],
+    ['pick', 'Moshe was cut off: "The cart went to ___"', '—', '...', 'He is cut off: a dash.'],
+    ['pick', 'A sudden break: The box was gone ___ no, it was there!', '—', '...', 'A sudden break: a dash.'],
+    ['pick', 'Eli paused to think: "Well ___ maybe it was Reb Ephraim."', '...', '—', 'A pause to think: dots.'],
+    ['pick', 'The clerk was cut off: "Please wait ___"', '—', '...', 'He is cut off: a dash.'],
+    ['pick', 'Words were left out: "The town ___ needs your help."', '...', '—', 'Words left out: dots.'],
+    ['pick', 'Changed thought: We should look in ___ wait, the bell!', '—', '...', 'A sudden change of thought: a dash.'],
+    ['pick', 'His voice trailed off: "If only we knew ___"', '...', '—', 'His voice trails off: dots.'],
+    ['pick', 'The editor was cut off: "Stop the ___"', '—', '...', 'He is cut off: a dash.'],
+    ['spot', 'Avi trailed off: "I think it was..."', 'Avi trailed off: "I think it was..."', 'A voice that trails off ends with dots. Clean!'],
+    ['spot', 'Avi trailed off: "I think it was—"', 'Avi trailed off: "I think it was..."', 'A voice that trails off ends with dots, not a dash.'],
+    ['spot', 'Moshe was cut off: "Look at the—"', 'Moshe was cut off: "Look at the—"', 'Cut off: a dash. Clean!'],
+    ['spot', 'Moshe was cut off: "Look at the..."', 'Moshe was cut off: "Look at the—"', 'Cut off is a sudden break: a dash, not dots.'],
+    ['spot', 'Eli paused: "Well... maybe."', 'Eli paused: "Well... maybe."', 'A pause: dots. Clean!'],
+    ['spot', 'The clerk trailed off: "If only we—"', 'The clerk trailed off: "If only we..."', 'A voice that trails off ends with dots, not a dash.'],
+    ['pick', 'Dov was cut off: "Give me the ___"', '—', '...', 'He is cut off: a dash.'],
+    ['pick', 'Words were left out: "Reb Tzvi said ___ the box is safe."', '...', '—', 'Words left out: dots.'],
+    ['spot', 'The baker paused: "Hmm... let me see."', 'The baker paused: "Hmm... let me see."', 'A pause: dots. Clean!'],
+    ['spot', 'Dov was cut off: "Give me..."', 'Dov was cut off: "Give me—"', 'Cut off is a sudden break: a dash, not dots.']
+  ],
+  /* Z1 Editor's Eye (LANG.USE.L09.01): the front page, one line at a time: any mistake from every earlier rung (and the grammar rungs a boy
+     passes before this one on the ladder: tense, agreement). One mistake or none per line. */
+  Z1: [
+    ['spot', 'Yesterday Dov runs to the store and bought milk.', 'Yesterday Dov ran to the store and bought milk.', 'Yesterday and bought say the past. Runs must be ran.'],
+    ['spot', 'We recieved a letter from the council.', 'We received a letter from the council.', 'I before e, except after c: received.'],
+    ["spot", "The town's paper — the Herald — comes out daily.", "The town's paper — the Herald — comes out daily.", 'Apostrophe, dashes and spelling are right. Clean!'],
+    ['spot', 'Reb Ephraim, our gabbai moved the box.', 'Reb Ephraim, our gabbai, moved the box.', 'The extra part, our gabbai, needs a comma at its end too.'],
+    ['spot', 'Their was no thief in Lanternford.', 'There was no thief in Lanternford.', 'There was ...: There.'],
+    ['spot', 'The families were happyer than ever.', 'The families were happier than ever.', 'Happy changes y to i: happier.'],
+    ['spot', 'On tuesday the press ran all night.', 'On Tuesday the press ran all night.', 'Tuesday is a day. It starts with a capital.'],
+    ['spot', 'Everyone thanked Reb Ephraim, and the families had food.', 'Everyone thanked Reb Ephraim, and the families had food.', 'Two sentences joined with and, with a comma. Clean!'],
+    ['spot', 'The box was safe the whole time.', 'The box was safe the whole time.', 'Every word and mark is right. Clean!'],
+    ['spot', 'The boys was proud of the front page.', 'The boys were proud of the front page.', 'The boys is more than one: were.'],
+    ['spot', 'After the meeting the clerk read the letter.', 'After the meeting, the clerk read the letter.', 'After the meeting is the opening. A comma goes after it.'],
+    ['spot', '"We found it!" said the baker.', '"We found it!" said the baker.', 'Talking marks around his exact words. Clean!'],
+    ["spot", "The town will never forget it's missing box.", 'The town will never forget its missing box.', 'The box belongs to the town: its. No apostrophe.'],
+    ['spot', 'Who moved the box. Now we know.', 'Who moved the box? Now we know.', 'Who asks. An asking sentence ends with ?'],
+    ['spot', 'Reb Tzvi printed the story, and the town read it.', 'Reb Tzvi printed the story, and the town read it.', 'Two sentences joined with and, with a comma. Clean!'],
+    ['spot', 'The clerk sorted the letters, the notes and the bills.', 'The clerk sorted the letters, the notes and the bills.', 'The list has its comma. Clean!'],
+    ['type', 'The bell was ringging at dawn.', 'The bell was ringing at dawn.', 'Ring ends in two consonants. Do not double: ringing.'],
+    ["type", "We recieved the council's letter.", "We received the council's letter.", 'I before e, except after c: received.'],
+    ['type', 'The town realy needed good news.', 'The town really needed good news.', 'Real + ly keeps both l: really.'],
+    ['fix', 'The presses was ready at dawn.', 'The presses were ready at dawn.', 'is|be', 'The presses is more than one: were.'],
+    ['fix', 'Last night the clerk finds the key.', 'Last night the clerk found the key.', 'finded|finding', 'Last night is the past: found.']
   ]
 };
 function gcfWords_(s) { return String(s == null ? '' : s).split(' '); }
@@ -542,17 +638,21 @@ function gcfAnswer_(d) {
     { id: 'T2', ch: 'c5', op: 'case', skill: 'LANG.MECH.L06.01', name: 'Addresses; commas with yes, no and names' },
     { id: 'X1', ch: 'c5', op: 'case', skill: 'LANG.MECH.L06.02', name: 'Suffix spelling: drop e, double it, y to i' },
     { id: 'E1', ch: 'c6', op: 'case', skill: 'LANG.MECH.L07.01', name: 'Extra information: commas, brackets, dashes' },
-    { id: 'F1', ch: 'c6', op: 'case', skill: 'LANG.USE.L07.01', name: 'Formal or friendly?' }
+    { id: 'F1', ch: 'c6', op: 'case', skill: 'LANG.USE.L07.01', name: 'Formal or friendly?' },
+    { id: 'W1', ch: 'c7', op: 'case', skill: 'LANG.USE.L08.01', name: 'Cut the wasted words' },
+    { id: 'W2', ch: 'c7', op: 'case', skill: 'LANG.USE.L08.01', name: 'One strong word' },
+    { id: 'P1', ch: 'c7', op: 'case', skill: 'LANG.MECH.L09.01', name: 'Dashes and dots' },
+    { id: 'Z1', ch: 'c7', op: 'case', skill: 'LANG.USE.L09.01', name: "Editor's eye: the front page" }
   ];
   L.forEach(function (x) { x.items = bank(x.id); });
   GC_GAMES['case'] = {
     id: 'case',
     name: 'The Case Files',
     levels: L,
-    chapters: [{ id: 'c1', name: 'Market Street' }, { id: 'c2', name: 'The Post Office' }, { id: 'c3', name: 'The Herald' }, { id: 'c4', name: 'Town Hall' }, { id: 'c5', name: 'The Print Shop' }, { id: 'c6', name: 'The Records Room' }],
+    chapters: [{ id: 'c1', name: 'Market Street' }, { id: 'c2', name: 'The Post Office' }, { id: 'c3', name: 'The Herald' }, { id: 'c4', name: 'Town Hall' }, { id: 'c5', name: 'The Print Shop' }, { id: 'c6', name: 'The Records Room' }, { id: 'c7', name: 'The Lantern Bridge' }],
     answer: function (lv, d) { return GCF_BANK[lv] ? gcfAnswer_(d) : null; },
     target: function () { return 5000; },   /* 5 s a document at every grade: 12 a minute (B1) */
     show: function (lv, d) { return d && d[1] != null ? String(d[1]) : ''; },
-    masters: { 'LANG.MECH.L02.01': ['M1'], 'LANG.MECH.L02.02': ['M2'], 'LANG.MECH.L02.03': ['M3'], 'LANG.MECH.L03.01': ['A1', 'A2'], 'LANG.MECH.L04.01': ['C1'], 'LANG.MECH.L04.02': ['Q1'], 'LANG.USE.L05.01': ['U1', 'U2'], 'LANG.MECH.L05.01': ['K1', 'K2'], 'LANG.MECH.L06.01': ['T1', 'T2'], 'LANG.MECH.L06.02': ['X1'], 'LANG.MECH.L07.01': ['E1'], 'LANG.USE.L07.01': ['F1'] }
+    masters: { 'LANG.MECH.L02.01': ['M1'], 'LANG.MECH.L02.02': ['M2'], 'LANG.MECH.L02.03': ['M3'], 'LANG.MECH.L03.01': ['A1', 'A2'], 'LANG.MECH.L04.01': ['C1'], 'LANG.MECH.L04.02': ['Q1'], 'LANG.USE.L05.01': ['U1', 'U2'], 'LANG.MECH.L05.01': ['K1', 'K2'], 'LANG.MECH.L06.01': ['T1', 'T2'], 'LANG.MECH.L06.02': ['X1'], 'LANG.MECH.L07.01': ['E1'], 'LANG.USE.L07.01': ['F1'], 'LANG.USE.L08.01': ['W1', 'W2'], 'LANG.MECH.L09.01': ['P1'], 'LANG.USE.L09.01': ['Z1'] }
   };
 })();
