@@ -60,7 +60,33 @@ async function page(pg) {
       return out;
     });
     r.bad.forEach(f);
+    /* THE VOICE and THE DIRECTOR (src/GameKitPlay.html) */
+    const v = await pg.evaluate(async () => {
+      const bad = [], sleep = ms => new Promise(x => setTimeout(x, ms));
+      if (!window.TLVoice || !window.TLDirector) return { bad: ['TLVoice or TLDirector is missing (src/GameKitPlay.html did not load)'] };
+      TLVoice.quiet(true); TLVoice.start();
+      TLVoice.say('An extra line that is quite long and keeps going for a while', { dur: 1.2 }); await sleep(200);
+      TLVoice.say('Where does it live?', { q: true, dur: 0.6 }); TLVoice.say('Where does it live?', { q: true, dur: 0.6 });
+      TLVoice.say('Another extra line', { dur: 0.4, stale: 3 }); TLVoice.say('Another extra line', { dur: 0.4 });
+      await sleep(2600); const L = TLVoice.log();
+      for (let i = 1; i < L.length; i++) if (L[i].t < L[i - 1].t + L[i - 1].dur - 0.05) bad.push('two voices at once: "' + L[i - 1].text + '" and "' + L[i].text + '"');
+      if (!L.some(l => l.q && l.t < 0.5)) bad.push('a question line must go first, stopping an extra line (log ' + JSON.stringify(L) + ')');
+      if (L.filter(l => /Another extra/.test(l.text)).length > 1) bad.push('a line was said twice at once');
+      if (TLVoice.lead('Where does it live?') < 3) bad.push('lead() must be at least 3 s (B5)');
+      TLVoice.cancel(); TLVoice.quiet(false);
+      const P = [{ id: 'gates', hard: true }, { id: 'stones', calm: true }, { id: 'market' }, { id: 'camel', calm: true }, { id: 'cave', hard: true }, { id: 'storm', hard: true }, { id: 'bridge' }, { id: 'oasis', calm: true }];
+      const D = TLDirector.make({ pieces: P, key: 'gamekit-test', seed: 4242 }); let prev = '';
+      for (let r = 0; r < 25; r++) { const seq = D.run(), ids = seq.map(p => p.id).join(',');
+        if (seq.length < 6 || seq.length > 8) bad.push('a run must have 6-8 set pieces (got ' + seq.length + ')');
+        for (let i = 1; i < seq.length; i++) { if (seq[i].id === seq[i - 1].id) bad.push('the same set piece twice in a row: ' + ids); if (seq[i - 1].hard && !seq[i].calm) bad.push('no calm piece after a hard one: ' + ids); }
+        if (ids === prev) bad.push('two runs in a row are the same: ' + ids); prev = ids; }
+      D.run(); D.mark('gates'); await sleep(50); D.mark('owl'); const g = D.fresh(0.5); if (!(g > 0.3 && g < 0.6)) bad.push('fresh() must give the longest stretch with nothing new (got ' + g + ')');
+      try { localStorage.removeItem('tl-dir-gamekit-test'); } catch (e) {}
+      return { bad };
+    });
+    v.bad.forEach(f);
     if (!r.three) oks.push('game kit world: three.js could not start here (no WebGL): only the flat version was checked');
+    oks.push('game kit voice and director: one voice at a time, questions first, 3 s lead; runs of 6-8 pieces, none twice in a row, calm after hard, never the same order twice');
     oks.push('game kit world: ' + Object.keys(r.seams).length + ' painted textures tile with no seam; stages in every mood ' + JSON.stringify(r.moods) + ' with no plain shape, within the budget');
   } catch (e) { f('crashed: ' + String(e).slice(0, 200)); }
   await pg.unroute('**/vendor/three/**', serve);
