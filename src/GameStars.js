@@ -9,58 +9,60 @@
      front [front, word, RIGHT joined meaning, letter, base]     the front letter's star, then the word's star ("and" + "a tree")
      lit   [lit, phrase, RIGHT meaning, n]                       word n (from 1, right to left) of the phrase is lit: its meaning
      find  [find, words, RIGHT "n,m", what to find]              light every word (from 1, right to left) that fits
-     trace [trace, words, RIGHT "a|b|c"]                         light the English stars in order (English order, or the order made)
+     trace [trace, words, RIGHT "a|b|c", made|english]          light the English pieces in order: the order made, or English order
      recall [recall, word, RIGHT meaning, family]                as aim, but the family's stars show no words: he knows the place
-   Every meaning is the rung's own lesson's (src/OneBiteDataKodesh.html, LK.CHU.L02.02-L02.06). lit and trace answers are phrase lamps
+   Every meaning is the rung's own lesson's (src/OneBiteDataKodesh.html, LK.CHU.L02.02-L02.05). lit and trace answers are phrase lamps
    (a row of English lamps under the panel for that phrase only), not stars of the fixed sky. */
 var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
-/* the families of the sky, chapter 1 (the six days, the little front letters, the talk words): each meaning star lives in exactly one */
+/* the families of the sky, chapter 1 (The Beginning, the six days, the little front letters): each meaning star lives in exactly one */
 var GS_FAMILY = {
   b0: { name: 'The Beginning', stars: ['darkness', 'water'] },   /* there before the first day (Bereishis 1:2): neither made nor named on a day */
   d1: { name: 'Day 1', stars: ['light', 'evening', 'morning', 'day', 'night'] },   /* a Day family: what was made or named on that day */
   d2: { name: 'Day 2', stars: ['sky dome', 'sky'] },
-  d3: { name: 'Day 3', stars: ['land', 'sea', 'grass', 'a seed', 'a tree', 'fruit'] },
-  d4: { name: 'Day 4', stars: ['lights in the sky', 'stars'] },
+  d3: { name: 'Day 3', stars: ['land', 'grass', 'a seed', 'a tree', 'fruit'] },
+  d4: { name: 'Day 4', stars: ['lights in the sky'] },
   d5: { name: 'Day 5', stars: ['birds'] },
-  d6: { name: 'Day 6', stars: ['animals', 'a person'] },
-  fr: { name: 'Little front letters', stars: ['and', 'the', 'in', 'to', 'from'] },
-  talk: { name: 'Talk words', stars: ['and said', 'and called', 'and spoke', 'saying', 'and answered', 'and commanded', 'and asked', 'and told'] }
+  d6: { name: 'Day 6', stars: [] },   /* dim in chapter 1: its words (animals, a person) are taught on later rungs and join it then */
+  fr: { name: 'Little front letters', stars: ['and', 'the', 'in', 'to', 'from'] }
 };
 var GS_BANK = {
-  /* A1 First Chumash words: light and sky (LK.CHU.L02.02) */
+  /* A1 First Chumash words: light and sky (LK.CHU.L02.02; only words its lesson teaches: tests/lib/gamestars.js checks) */
   A1: [
-    ['aim', 'אוֹר', 'light', 'd1'], ['aim', 'חֹשֶׁךְ', 'darkness', 'b0'], ['aim', 'יוֹם', 'day', 'd1'], ['aim', 'לַיְלָה', 'night', 'd1'],
-    ['aim', 'עֶרֶב', 'evening', 'd1'], ['aim', 'בֹּקֶר', 'morning', 'd1'], ['aim', 'רָקִיעַ', 'sky dome', 'd2'],
-    ['aim', 'שָׁמַיִם', 'sky', 'd2'], ['aim', 'מְאֹרֹת', 'lights in the sky', 'd4'], ['aim', 'כּוֹכָבִים', 'stars', 'd4'],
-    ['trace', 'מְאֹרֹת · אוֹר · רָקִיעַ', 'light|sky dome|lights in the sky'],
-    ['trace', 'כּוֹכָבִים · לַיְלָה · שָׁמַיִם', 'night|sky|stars'],
-    ['find', 'אוֹר · שָׁמַיִם · לַיְלָה · מְאֹרֹת · בֹּקֶר', '1,3,5', 'every word made or named on Day 1'],
-    ['trace', 'כּוֹכָבִים · בֹּקֶר · רָקִיעַ', 'morning|sky dome|stars'],
-    ['find', 'יוֹם · רָקִיעַ · כּוֹכָבִים · עֶרֶב · שָׁמַיִם', '2,5', 'every word made or named on Day 2'],
-    ['recall', 'אוֹר', 'light', 'd1'], ['recall', 'יוֹם', 'day', 'd1'], ['recall', 'לַיְלָה', 'night', 'd1'], ['recall', 'שָׁמַיִם', 'sky', 'd2'], ['recall', 'בֹּקֶר', 'morning', 'd1']
+    ['aim', 'אוֹר', 'light', 'd1'], ['aim', 'יוֹם', 'day', 'd1'], ['aim', 'לַיְלָה', 'night', 'd1'], ['aim', 'עֶרֶב', 'evening', 'd1'],
+    ['aim', 'בֹּקֶר', 'morning', 'd1'], ['aim', 'חֹשֶׁךְ', 'darkness', 'b0'], ['aim', 'רָקִיעַ', 'sky dome', 'd2'], ['aim', 'שָׁמַיִם', 'sky', 'd2'],
+    ['recall', 'אוֹר', 'light', 'd1'], ['recall', 'יוֹם', 'day', 'd1'], ['recall', 'לַיְלָה', 'night', 'd1'], ['recall', 'עֶרֶב', 'evening', 'd1'],
+    ['recall', 'בֹּקֶר', 'morning', 'd1'], ['recall', 'חֹשֶׁךְ', 'darkness', 'b0'], ['recall', 'רָקִיעַ', 'sky dome', 'd2'], ['recall', 'שָׁמַיִם', 'sky', 'd2'],
+    ['trace', 'רָקִיעַ · אוֹר', 'light|sky dome', 'made'],
+    ['trace', 'אֶרֶץ · שָׁמַיִם · לַיְלָה', 'night|sky|land', 'made'],
+    ['trace', 'עֵץ · רָקִיעַ · בֹּקֶר', 'morning|sky dome|a tree', 'made'],
+    ['find', 'אוֹר · שָׁמַיִם · לַיְלָה · אֶרֶץ · בֹּקֶר', '1,3,5', 'every word made or named on Day 1'],
+    ['find', 'יוֹם · רָקִיעַ · חֹשֶׁךְ · עֶרֶב · שָׁמַיִם', '2,5', 'every word made or named on Day 2'],
+    ['find', 'חֹשֶׁךְ · אוֹר · מַיִם · יוֹם', '1,3', 'every word there before the first day (The Beginning)']
   ],
-  /* A2 First Chumash words: land and sea (LK.CHU.L02.02) */
+  /* A2 First Chumash words: land and water (LK.CHU.L02.02; only words its lesson teaches) */
   A2: [
-    ['aim', 'אֶרֶץ', 'land', 'd3'], ['aim', 'יָם', 'sea', 'd3'], ['aim', 'מַיִם', 'water', 'b0'],
-    ['aim', 'דֶּשֶׁא', 'grass', 'd3'], ['aim', 'זֶרַע', 'a seed', 'd3'], ['aim', 'עֵץ', 'a tree', 'd3'], ['aim', 'פְּרִי', 'fruit', 'd3'],
-    ['aim', 'עוֹף', 'birds', 'd5'], ['aim', 'בְּהֵמָה', 'animals', 'd6'], ['aim', 'אָדָם', 'a person', 'd6'],
-    ['trace', 'עֵץ · אוֹר · עוֹף', 'light|a tree|birds'],
-    ['trace', 'אָדָם · עוֹף · דֶּשֶׁא', 'grass|birds|a person'],
+    ['aim', 'אֶרֶץ', 'land', 'd3'], ['aim', 'מַיִם', 'water', 'b0'], ['aim', 'דֶּשֶׁא', 'grass', 'd3'], ['aim', 'זֶרַע', 'a seed', 'd3'],
+    ['aim', 'עֵץ', 'a tree', 'd3'], ['aim', 'פְּרִי', 'fruit', 'd3'],
+    ['recall', 'אֶרֶץ', 'land', 'd3'], ['recall', 'מַיִם', 'water', 'b0'], ['recall', 'דֶּשֶׁא', 'grass', 'd3'], ['recall', 'זֶרַע', 'a seed', 'd3'],
+    ['recall', 'עֵץ', 'a tree', 'd3'], ['recall', 'פְּרִי', 'fruit', 'd3'],
+    ['trace', 'עֵץ · אוֹר · שָׁמַיִם', 'light|sky|a tree', 'made'],
+    ['trace', 'זֶרַע · רָקִיעַ · חֹשֶׁךְ', 'darkness|sky dome|a seed', 'made'],
+    ['trace', 'פְּרִי · מַיִם · יוֹם', 'water|day|fruit', 'made'],
+    ['trace', 'דֶּשֶׁא · חֹשֶׁךְ · רָקִיעַ', 'darkness|sky dome|grass', 'made'],
     ['find', 'עֵץ · יוֹם · פְּרִי · לַיְלָה · זֶרַע', '1,3,5', 'every word made or named on Day 3'],
-    ['trace', 'עוֹף · זֶרַע · בְּהֵמָה', 'a seed|birds|animals'],
-    ['find', 'עוֹף · אֶרֶץ · בְּהֵמָה · יָם · אָדָם', '3,5', 'every word made or named on Day 6'],
-    ['find', 'דֶּשֶׁא · עוֹף · מַיִם · פְּרִי', '1,4', 'every word made or named on Day 3'],
-    ['recall', 'אֶרֶץ', 'land', 'd3'], ['recall', 'מַיִם', 'water', 'b0'], ['recall', 'עֵץ', 'a tree', 'd3'], ['recall', 'פְּרִי', 'fruit', 'd3']
+    ['find', 'דֶּשֶׁא · אוֹר · מַיִם · פְּרִי', '1,4', 'every word made or named on Day 3'],
+    ['find', 'זֶרַע · לַיְלָה · עֵץ · שָׁמַיִם', '1,3', 'every word made or named on Day 3'],
+    ['find', 'יוֹם · אֶרֶץ · מַיִם · עֵץ · חֹשֶׁךְ', '3,5', 'every word there before the first day (The Beginning)']
   ],
   /* A3 The hook vav in front: and (LK.CHU.L02.03) */
   A3: [
     ['front', 'וְעֵץ', 'and a tree', 'ו', 'a tree'], ['front', 'וְעוֹף', 'and birds', 'ו', 'birds'], ['front', 'וְחֹשֶׁךְ', 'and darkness', 'ו', 'darkness'],
     ['front', 'וְאוֹר', 'and light', 'ו', 'light'], ['front', 'וְלַיְלָה', 'and night', 'ו', 'night'], ['front', 'וּפְרִי', 'and fruit', 'ו', 'fruit'],
     ['front', 'וּבֹקֶר', 'and morning', 'ו', 'morning'], ['front', 'וְיוֹם', 'and day', 'ו', 'day'], ['front', 'וּמַיִם', 'and water', 'ו', 'water'],
-    ['front', 'וְאֶרֶץ', 'and land', 'ו', 'land'], ['front', 'וְזֶרַע', 'and a seed', 'ו', 'a seed'], ['front', 'וְיָם', 'and sea', 'ו', 'sea'],
-    ['front', 'וְעֶרֶב', 'and evening', 'ו', 'evening'], ['front', 'וְאָדָם', 'and a person', 'ו', 'a person'],
-    ['trace', 'עֵץ וּפְרִי', 'a tree|and|fruit'], ['trace', 'יוֹם וְלַיְלָה', 'day|and|night'],
-    ['trace', 'עֶרֶב וּבֹקֶר', 'evening|and|morning'], ['trace', 'אוֹר וְחֹשֶׁךְ', 'light|and|darkness'],
+    ['front', 'וְאֶרֶץ', 'and land', 'ו', 'land'], ['front', 'וְזֶרַע', 'and a seed', 'ו', 'a seed'], ['front', 'וְשָׁמַיִם', 'and sky', 'ו', 'sky'],
+    ['front', 'וְעֶרֶב', 'and evening', 'ו', 'evening'], ['front', 'וְדֶשֶׁא', 'and grass', 'ו', 'grass'],
+    ['trace', 'עֵץ וּפְרִי', 'a tree|and|fruit', 'english'], ['trace', 'יוֹם וְלַיְלָה', 'day|and|night', 'english'],
+    ['trace', 'עֶרֶב וּבֹקֶר', 'evening|and|morning', 'english'], ['trace', 'אוֹר וְחֹשֶׁךְ', 'light|and|darkness', 'english'],
     ['find', 'עֵץ · וְעוֹף · יוֹם · וּמַיִם · אוֹר', '2,4', 'every word with the hook ו (and) in front'],
     ['find', 'וְזֶרַע · אֶרֶץ · וּבֹקֶר · לַיְלָה', '1,3', 'every word with the hook ו (and) in front']
   ],
@@ -71,7 +73,7 @@ var GS_BANK = {
     ['front', 'בַּמַּיִם', 'in the water', 'ב', 'water'], ['front', 'הַשָּׁמַיִם', 'the sky', 'ה', 'sky'], ['front', 'בַּשָּׁמַיִם', 'in the sky', 'ב', 'sky'],
     ['front', 'מֵעֵץ', 'from a tree', 'מ', 'a tree'], ['front', 'הָעוֹף', 'the birds', 'ה', 'birds'], ['front', 'בַּלַּיְלָה', 'in the night', 'ב', 'night'],
     ['front', 'הָעֵץ', 'the tree', 'ה', 'a tree'], ['front', 'בָּעֵץ', 'in the tree', 'ב', 'a tree'], ['front', 'הַזֶּרַע', 'the seed', 'ה', 'a seed'],
-    ['trace', 'וְהָאָרֶץ', 'and|the|land'], ['trace', 'וְהַשָּׁמַיִם', 'and|the|sky'], ['trace', 'וְהַמַּיִם', 'and|the|water'],
+    ['trace', 'וְהָאָרֶץ', 'and|the|land', 'english'], ['trace', 'וְהַשָּׁמַיִם', 'and|the|sky', 'english'], ['trace', 'וְהַמַּיִם', 'and|the|water', 'english'],
     ['find', 'הָאָרֶץ · בַּיּוֹם · מֵעֵץ · הַמַּיִם · לָאוֹר', '1,4', 'every word with ה (the) in front'],
     ['find', 'בָּאָרֶץ · הַיּוֹם · בַּמַּיִם · מֵעֵץ', '1,3', 'every word with ב (in) in front']
   ],
@@ -90,25 +92,13 @@ var GS_BANK = {
     ['lit', 'וּלְכָל עוֹף הַשָּׁמַיִם', 'birds', '2'],
     ['lit', 'וּלְכָל חַיַּת הָאָרֶץ', 'the land', '3'],
     ['lit', 'וְאֵד יַעֲלֶה מִן הָאָרֶץ', 'from', '3'],
-    ['trace', 'וַיְכֻלּוּ הַשָּׁמַיִם וְהָאָרֶץ', 'the sky|and the land|were finished'],
-    ['trace', 'מִן הָאָרֶץ', 'from|the land'],
+    ['trace', 'וַיְכֻלּוּ הַשָּׁמַיִם וְהָאָרֶץ', 'the sky|and the land|were finished', 'english'],
+    ['trace', 'מִן הָאָרֶץ', 'from|the land', 'english'],
     ['lit', 'וַיְהִי עֶרֶב וַיְהִי בֹקֶר יוֹם חֲמִישִׁי', 'morning', '4'],
-    ['trace', 'וּלְכָל עוֹף הַשָּׁמַיִם', 'and for every|bird of|the sky'],
+    ['trace', 'וּלְכָל עוֹף הַשָּׁמַיִם', 'and for every|bird of|the sky', 'english'],
     ['find', 'וַיְכֻלּוּ הַשָּׁמַיִם וְהָאָרֶץ', '2,3', 'every word that has "the" in it'],
     ['find', 'וַיְהִי עֶרֶב וַיְהִי בֹקֶר יוֹם שְׁלִישִׁי', '1,3', 'every word that means "and there was"'],
-    ['find', 'וְהָיוּ לִמְאוֹרֹת בִּרְקִיעַ הַשָּׁמַיִם', '2,3,4', 'every word about the sky']
-  ],
-  /* A6 Talk words: the word half of Who Said to Whom (LK.CHU.L02.06); who speaks to whom stays the lesson's */
-  A6: [
-    ['aim', 'וַיֹּאמֶר', 'and said', 'talk'], ['aim', 'וַיִּקְרָא', 'and called', 'talk'], ['aim', 'וַיְדַבֵּר', 'and spoke', 'talk'],
-    ['aim', 'לֵאמֹר', 'saying', 'talk'], ['aim', 'וַיַּעַן', 'and answered', 'talk'], ['aim', 'וַיְצַו', 'and commanded', 'talk'],
-    ['aim', 'וַיִּשְׁאַל', 'and asked', 'talk'], ['aim', 'וַיַּגֵּד', 'and told', 'talk'],
-    ['recall', 'וַיֹּאמֶר', 'and said', 'talk'], ['recall', 'וַיִּקְרָא', 'and called', 'talk'], ['recall', 'וַיְדַבֵּר', 'and spoke', 'talk'],
-    ['recall', 'לֵאמֹר', 'saying', 'talk'], ['recall', 'וַיַּעַן', 'and answered', 'talk'], ['recall', 'וַיְצַו', 'and commanded', 'talk'],
-    ['find', 'וַיֹּאמֶר · עֵץ · וַיִּקְרָא · יוֹם', '1,3', 'every talk word'],
-    ['find', 'אוֹר · וַיְדַבֵּר · לֵאמֹר · מַיִם', '2,3', 'every talk word'],
-    ['find', 'וַיַּעַן · לַיְלָה · וַיְצַו · אֶרֶץ · וַיִּשְׁאַל', '1,3,5', 'every talk word'],
-    ['trace', 'וַיְדַבֵּר לֵאמֹר', 'and spoke|saying'], ['trace', 'וַיַּעַן וַיֹּאמֶר', 'and answered|and said'], ['trace', 'וַיִּשְׁאַל לֵאמֹר', 'and asked|saying']
+    ['find', 'וְהָיוּ לִמְאוֹרֹת בִּרְקִיעַ הַשָּׁמַיִם', '2,3,4', 'every word with ל, ב or ה in front']
   ]
 };
 (function () {
@@ -118,8 +108,7 @@ var GS_BANK = {
     { id: 'A2', ch: 's1', op: 'star', skill: 'LK.CHU.L02.02', name: 'First words: land and sea' },
     { id: 'A3', ch: 's1', op: 'star', skill: 'LK.CHU.L02.03', name: 'The ו in front' },
     { id: 'A4', ch: 's1', op: 'star', skill: 'LK.CHU.L02.04', name: 'Little letters in front' },
-    { id: 'A5', ch: 's1', op: 'star', skill: 'LK.CHU.L02.05', name: 'Word by word' },
-    { id: 'A6', ch: 's1', op: 'star', skill: 'LK.CHU.L02.06', name: 'Talk words' }
+    { id: 'A5', ch: 's1', op: 'star', skill: 'LK.CHU.L02.05', name: 'Word by word' }
   ];
   L.forEach(function (x) { x.items = bank(x.id); });
   GC_GAMES.stars = {

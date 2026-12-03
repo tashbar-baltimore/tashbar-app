@@ -10,7 +10,7 @@
    Returns { fails, oks }. */
 const R = require('path').join(__dirname, '..', '..', 'server') + '/';
 const { createRuntime } = require(R + 'runtime.js'), vm = require('vm'), fs = require('fs'), path = require('path');
-const KINDS = { aim: 4, recall: 4, front: 5, lit: 4, find: 4, trace: 3 };
+const KINDS = { aim: 4, recall: 4, front: 5, lit: 4, find: 4, trace: 4 };
 const FRONT = { 'ו': 'and', 'ה': 'the', 'ב': 'in', 'ל': 'to', 'מ': 'from' };
 const strip = s => String(s).replace(/[֑-ׇ]/g, '').replace(/־/g, ' ');
 /* any form of a Divine Name, with the marks taken off (the substitute forms too: none may appear in a game) */
@@ -43,15 +43,37 @@ function server() {
       }
       if (k === 'lit' && !(+d[3] >= 1 && +d[3] <= words.length)) bad.push(l.id + ' ' + key + ': the lit word is not in the phrase');
       if (k === 'find') { const p = d[2].split(',').map(Number); if (p.some(x => !(x >= 1 && x <= words.length)) || p.join(',') !== p.slice().sort((a, b) => a - b).join(',')) bad.push(l.id + ' ' + key + ': the found words are not positions of the phrase, in order'); }
-      if (k === 'trace') { const t = d[2].split('|'); if (t.length < 2 || new Set(t).size !== t.length) bad.push(l.id + ' ' + key + ': a trace needs 2+ different stars'); }
+      if (k === 'trace') { const t = d[2].split('|'); if (t.length < 2 || new Set(t).size !== t.length || !/^(made|english)$/.test(d[3])) bad.push(l.id + ' ' + key + ': a trace needs 2+ different pieces and says made or english'); }
     });
   });
   /* find and trace items checked by meaning: "made on Day N" finds light exactly the words of that day */
   const MEAN = {}; L.forEach(l => l.items.forEach(d => { if (d[0] === 'aim' || d[0] === 'recall') MEAN[strip(d[1])] = d[3]; }));
   L.forEach(l => l.items.forEach(d => {
-    const m = d[0] === 'find' && /made or named on Day (\d)/.exec(d[3]); if (!m) return;
-    const want = strip(d[1]).split(/\s*·\s*/).map((w, i) => MEAN[w] === 'd' + m[1] ? i + 1 : 0).filter(Boolean).join(',');
+    const m = d[0] === 'find' && (/made or named on Day (\d)/.exec(d[3]) || (/The Beginning/.test(d[3]) && [0, '0'])); if (!m) return;
+    const fam = m[1] === '0' ? 'b0' : 'd' + m[1], want = strip(d[1]).split(/\s*·\s*/).map((w, i) => MEAN[w] === fam ? i + 1 : 0).filter(Boolean).join(',');
     if (want !== d[2]) bad.push(l.id + ' ' + JSON.stringify(d) + ': the Day ' + m[1] + ' words are ' + want);
+  }));
+  /* a trace in the order made: each piece's day comes after the one before (The Beginning first) */
+  const DAYN = m => { const k = home[m]; return k === 'b0' ? 0 : /^d\d$/.test(k || '') ? +k.charAt(1) : -1; };
+  L.forEach(l => l.items.forEach(d => {
+    if (d[0] !== 'trace' || d[3] !== 'made') return;
+    const ns = d[2].split('|').map(DAYN);
+    if (ns.some(x => x < 0) || ns.some((x, i) => i && x <= ns[i - 1])) bad.push(l.id + ' ' + JSON.stringify(d) + ': not in the order made (days ' + ns.join(',') + ')');
+  }));
+  const c = {}; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'CurriculumIndex.js'), 'utf8'), c);
+  /* every word he is asked is taught by its rung's lesson or an earlier Chumash lesson (never a later rung's word early) */
+  const kd = fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'OneBiteDataKodesh.html'), 'utf8'), taught = {};
+  kd.split(/\n/).forEach(line => { const m = /^B\["(LK\.CHU\.L\d\d\.\d\d)"\]=/.exec(line); if (m) taught[m[1]] = strip(line); });
+  /* the lesson's own check questions and its pack (packs/KodeshMore.html) teach its words too */
+  const km = fs.readFileSync(path.join(__dirname, '..', '..', 'packs', 'KodeshMore.html'), 'utf8'), add = (id, t) => { taught[id] = (taught[id] || '') + ' ' + strip(t); };
+  Object.keys(c.CI_INDEX.sk).filter(k => /^LK\.CHU\./.test(k)).forEach(k => add(k, JSON.stringify(c.CI_INDEX.sk[k])));
+  km.replace(/"(LK\.CHU\.L\d\d\.\d\d)":/g, (m, id, at) => { const nx = km.indexOf('"LK.', at + m.length); add(id, km.slice(at, nx < 0 ? km.length : nx)); return m; });
+  L.forEach(l => l.items.forEach(d => {
+    if (['aim', 'recall', 'front'].indexOf(d[0]) < 0) return;
+    /* a front item drills the letter on a word he knows: its word (without the letter) must be taught; full and short spellings (with or without ו) both count */
+    const w0 = strip(d[1]), w = d[0] === 'front' ? w0.slice(1) : w0, forms = [w, w.replace(/ו/g, '')];
+    const seen = Object.keys(taught).filter(id => id <= l.skill).some(id => forms.some(x => taught[id].indexOf(x) >= 0 || taught[id].replace(/ו/g, '').indexOf(x) >= 0));
+    if (!seen) bad.push(l.id + ' ' + d[1] + ': not taught by ' + l.skill + ' or an earlier Chumash lesson');
   }));
   if (bad.length) f(bad.slice(0, 8).join('; '));
   /* Kodesh: no Divine Name in any form, anywhere in the file */
@@ -59,7 +81,6 @@ function server() {
   const hit = src.split(/\n/).map((s, i) => NAME.test(s) ? i + 1 : 0).filter(Boolean);
   if (hit.length) f('a Divine Name form (or a row that spells part of one) on line ' + hit.join(', ') + ' of src/GameStars.js (master prompt L3)');
   /* the ladder: LK.CHU rungs in the curriculum index's order */
-  const c = {}; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'CurriculumIndex.js'), 'utf8'), c);
   const ladder = Object.keys(c.CI_INDEX.sk).filter(k => /^LK\.CHU\.L\d\d\.\d\d$/.test(k)).sort();
   const at = L.map(l => ladder.indexOf(l.skill));
   if (at.some(i => i < 0)) f('every level must practise a real Chumash rung (got ' + L.map(l => l.skill).join(', ') + ')');
