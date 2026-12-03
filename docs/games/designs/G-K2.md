@@ -10,7 +10,7 @@
 ## The one line (the mechanic)
 **The sky is a fixed chart he learns by heart: every constellation is one family of words (the six days of Bereishis, a shoresh family, an ending family, the doers, the binyanim) and every star in it has its own place. A Chumash word rests on the telescope's brass panel; he swings the scope across the sky to the family the word belongs to, then focuses on its star. The star lights and its line joins the constellation.** So each answer is two real decisions in one move: WHERE it belongs (the sort the lessons check) and WHAT it is (the meaning, the root, the ending). The stars never move from their places, round after round, so a boy who has played a week knows that the tree sits low in the Third Day and "their" sits at the tail of the Endings: the chart in the sky becomes the map of his Chumash words. Swap in trivia and it breaks: there is no family to swing to and no place to learn.
 
-**Kodesh (L3).** The Hebrew word stays still on the panel; it never moves, falls, breaks or is shot. Every star that carries Hebrew or Aramaic (a shoresh, a letter, an Onkelos twin) has a fixed place in the sky: it fades in where it lives, never travels, and a wrong pick only dims its halo for a moment. Nothing is ever built from holy letters: when he finds a hidden root letter, the panel simply shows the whole shoresh. No pasuk containing any Divine Name, in any form (not even אלקים), is shown, even in part: phrases come only from pesukim with no Name in them. The pull request lists every word and phrase. Trop is not in this game (HoS 2026-12-03, row G-K3: Torah reading and its tune marks stay a lesson).
+**Kodesh (L3).** The Hebrew word stays still on the panel; it never moves, falls, breaks or is shot. Every star that carries Hebrew or Aramaic (a shoresh, a letter, an Onkelos twin) has a fixed place in the sky: it fades in where it lives, never travels, and a wrong pick only dims its halo for a moment. Nothing is ever built from holy letters: when he finds a hidden root letter, the panel simply shows the whole shoresh; in the front-letter items the joined answer is English only ("and a tree"), never Hebrew letters joined on screen. The Root Letters cluster (נ ה י ו) is a ring with י and ה on opposite sides, so no two of its letters side by side ever spell part of a Name (no יה, no יהו); a test checks every letter cluster and every row of stars for it. No pasuk containing any Divine Name, in any form (not even אלקים), is shown, even in part: phrases come only from pesukim with no Name in them. Chapter 1's phrases come only from Bereishis 1:13, 1:15, 1:19, 1:23, 1:30, 2:1 and 2:6 (each checked word by word: no Name in the whole pasuk); its other find and trace items use rows of single words. Later chapters list their pesukim the same way before their words are written. The pull request lists every word and phrase. Trop is not in this game (HoS 2026-12-03, row G-K3: Torah reading and its tune marks stay a lesson).
 
 ## The rungs (copied from the ladder, in its order)
 The Chumash ladder is the LK.CHU skills of the curriculum index (`src/CurriculumIndex.js`; `src/Placement.js` reads Lashon Hakodesh subjects from there, `plIdxList_`), in id order. The GAME-PLAN sort (`docs/GAME-PLAN.md` section 3): LK.CHU is **BOTH**: the word half (milim, prefixes and suffixes, shorashim) is the game; the meaning of the pasuk, Rashi and the lesson of the pasuk stay with the rebbe and the lesson. So every word rung from the game's first (LK.CHU.L02.02) to its last (LK.CHU.L08.02) is a level, in order; every rung between them that is about meaning is listed with why it is not.
@@ -57,7 +57,7 @@ The Chumash ladder is the LK.CHU skills of the curriculum index (`src/Curriculum
 | - | LK.CHU.L08.01 | Prepare a Perek Alone | - | no: preparing a perek (LESSON) |
 | 18 | LK.CHU.L08.02 | Onkelos Alongside | E2 Onkelos twins | yes |
 
-18 rungs, 25 levels. Each level uses only its own rung's words and endings plus earlier rungs' (a Words 200 level may show a ו or a ב in front, never a binyan). Rungs after L08.02 (meforshim, Ramban, Sforno, Sifsei Chachamim) are all LESSON. **Mastery:** every rung in the table is a word rung; the game `masters` it once its levels hold every check kind of the rung (table below), and then the game IS its practice. The meaning rungs never get a game and keep their practice.
+18 rungs, 25 levels. Each level uses only its own rung's words and endings plus earlier rungs' (a Words 200 level may show a ו or a ב in front, never a binyan). Rungs after L08.02 (meforshim, Ramban, Sforno, Sifsei Chachamim) are all LESSON. **Mastery:** LK.CHU is a **BOTH** unit, so (GAME-PLAN section 8, decision 2) the lesson check decides mastery: the game masters nothing (`masters` is empty, like The Word Tower's BOTH unit). It is the rung's practice (the repetition, the fluency) and every answer is evidence under the level's rung for his rebbe and the gap map; its levels hold every check kind of the rung (table below), so a boy who masters a level is ready for the rung's check. The meaning rungs never get a game and keep their practice.
 
 
 **Two things the GAME-PLAN row lists that are not levels, and why:** sorting trop is Torah reading, which the HoS kept a lesson (2026-12-03, row G-K3). Building the Hebrew pasuk in order would move holy words around the screen (L3) and most pesukim of the early rungs contain the Name; instead, every rung whose check has an **order** question gets a trace item: he lights the stars of a phrase's English meaning in order and the line runs through them (below).
@@ -65,13 +65,25 @@ The Chumash ladder is the LK.CHU skills of the curriculum index (`src/Curriculum
 ## The sky: the constellations (fixed places, one family each)
 | Chapter | Ladder stretch | Constellations in his sky (each a family) | The new thing to DO |
 |---|---|---|---|
-| 1 The Six Days | L02.02-L02.05 (A1-A5) | six constellations across the sky from east to west, in the order of the days: Day 1 (light, darkness, evening, morning, day, night), Day 2 (sky dome, water), Day 3 (land, sea, grass, seed, tree, fruit), Day 4 (the lights, stars), Day 5 (birds, fish), Day 6 (animals, a person); a small cluster of **little front letters** (ו and; ב in; ל to; מ from; ה the) near the pole | **Aim and focus:** swing to the day the word was made on, then its star. A3-A4: first swing to the front letter's star (the little cluster), and the scope runs on to the word's star: one move, two stars, read as "and / the tree". |
+| 1 The Six Days | L02.02-L02.05 (A1-A5) | six constellations across the sky from east to west, in the order of the days: Day 1 (light, darkness, evening, morning, day, night), Day 2 (sky dome, water), Day 3 (land, sea, grass, seed, tree, fruit), Day 4 (the lights, stars), Day 5 (birds, fish), Day 6 (animals, a person); a small cluster of **little front letters** (ו and; ב in; ל to; מ from; ה the) near the pole; the **talk words** (and said, and called, and spoke: the words of L02.06) beside them | **Aim and focus:** swing to the day the word was made on, then its star. A3-A4: first swing to the front letter's star (the little cluster), and the scope runs on to the word's star: one move, two stars, read as "and / the tree". |
 | 2 Root Lights | L03.01-L03.07 (B1-B5) | **root families**: each shoresh is a constellation (אמר, קרא, ברא, ברך, עשה, ראה, היה ...), its words its stars; **the Endings** (his, her, their, them); **the Two Times** (it happened, it will happen) | **Trace to the root:** swing to the word's shoresh family; the line of light runs from the panel to its root. B2: the ending's star in the Endings. B3: the scope's brass ring turns to one of the Two Times. |
-| 3 The Long Watch | L04.02-L04.07 (C1-C5) | **the Doers** (I, you, he, she, we, they: did / will), more Endings (my, our, your, your-all), the Caravan words (family, home, road, city, food) | **Doers:** swing to the doer's star, then past or future side of it. C3-C5: the stars carry no little pictures any more: he finds each by its place alone. |
+| 3 The Long Watch | L04.02-L04.07 (C1-C5) | **the Doers** (I, you, he, she, we, they), more Endings (my, our, your, your-all), the Caravan words (family, home, road, city, food) | **Who tells it:** a new first step: the word's front letters and its last letters glow on the panel as two lenses (nothing moves; only the light changes); he taps the lens that tells who is doing it (the front: it will happen; the end: it happened), then swings to the doer's star. C3-C5: the stars carry no little pictures any more; he finds each by its place alone. |
 | 4 The Mishkan Sky | L05.03-L06.06 (D1-D6) | **the Menorah** (Mishkan things, gold) and **the Altar** (korbanos, white); root families with a weak letter; a small **Root Letters** cluster (נ, ה, י, ו) | **The hidden letter:** the word's shoresh has a letter that dropped out; he aims at that letter's fixed star, and the panel shows the whole shoresh. |
 | 5 The Two Lamps | L07.03-L08.02 (E1-E2) | **the five binyan lamps** (kal, nifal, piel, hifil, hispael), each its own colour; **the Onkelos lamp**, every pasuk word paired with its Aramaic twin | **Colour of the binyan:** swing to the lamp of the word's binyan, then the meaning that binyan gives. E2: from the pasuk word to its twin in the Onkelos lamp. |
 
 No constellation is a zodiac sign or named for one; every name is from Chumash or the story.
+
+**Chapter goals and boss rounds.** Every chapter has its own round goal and its own boss round (the core's chapter test: mixes only the levels of that chapter he has passed, at speed, 20 stars, no pictures on the stars):
+
+| Chapter | Round goal | Boss round |
+|---|---|---|
+| 1 The Six Days | light 20 stars; the six days glow one by one as he lights a star in each | **The Full Week:** light all six days in one round, a star from each day in turn |
+| 2 Root Lights | 6 in a row draws a root family's full branch | **The Great Tree:** every root family of the chapter, no misses twice on one root |
+| 3 The Long Watch | no lantern left dark: every miss fixed later in the round | **The Night Watch:** 20 words, the who-lens first every time, at speed |
+| 4 The Mishkan Sky | 8 in a row lights a branch of the Menorah | **The Lit Menorah:** all seven branches, Mishkan, korbanos and hidden letters mixed |
+| 5 The Two Lamps | 10 in a row: both lamps burn full | **The Whole Chart:** every binyan and every Onkelos twin of the chapter |
+
+**Fit on a small screen.** At most 6 constellations in view at once; at most 8 stars in a family. The swing zooms the scope onto the one family, so its stars fill the view: star words at least 22 px on a 390 px phone, the Hebrew word on the panel at least 48 px (B4), 64 px at 1366x768.
 
 ## Item kinds: what he does, and how each answer is checked
 Every item has ONE right answer string (`answer(lv, d)`); the server re-checks it and refuses an item not in its level. Banks are written from the rung's own lesson (`src/OneBiteDataKodesh.html`, `packs/KodeshMore.html`: its pairs, sorts and word lists), so the game and the lesson agree word for word; each meaning is checked against the lesson and a standard Chumash translation; tests prove each item has one right star, no distractor is also right, every family holds the item, and no phrase contains any form of a Divine Name.
@@ -85,7 +97,7 @@ Every item has ONE right answer string (`answer(lv, d)`); the server re-checks i
 | **trace** (order) | a phrase on the panel; its English meanings are stars; he lights them in English order and the line draws through them | the meanings in order, joined |
 | **recall** (type) | the stars of that family show no words, only their places; he must know where the meaning lives, then the star names itself | the star's text |
 | **count** (type, a number) | "how many words here start with the flip / end with the I-did ending?" on the number pad | the number |
-| **hidden** (D4) | aim at the dropped root letter's star | the letter |
+| **hidden** (D4) | aim at the dropped root letter's star, then the place it dropped from on the brass root-ring (first, middle or last letter) | the letter and the place ("נ|first") |
 | **name the binyan** (E1) | swing to the lamp of the binyan, no meaning step | the binyan's name |
 
 ## Each rung's check-question kinds, and the level items that cover them (Part 1, item 5)
@@ -107,17 +119,19 @@ Check kinds from the curriculum index. sort = the aim's first step (the family);
 | L04.07 | sort, pairs, spotall, type, mc, order | C4, C5 | aim (family / time / number = the sort), find ("every word that means I or me"), recall, trace |
 | L05.03 | pairs, sort, type, spotall, order, mc | D1, D2 | aim (Menorah or Altar = the sort), recall, find, trace |
 | L06.01 | pairs, order, type, spotall, sort, mc | D3 | aim (root family), trace (the steps for reading a new word), recall, find |
-| L06.02 | sort, spotall, pairs, order, type, mc | D4 | hidden (= the sort "by the letter that is hiding"), find ("every word whose shoresh lost a נ or a ה"), recall, trace |
+| L06.02 | sort, spotall, pairs, order, type, mc | D4 | hidden (= the sort "by the letter that is hiding", and its second step the sort "where did a letter drop out?"), find ("every word whose shoresh lost a נ or a ה"), recall, trace |
 | L06.06 | pairs, spotall, sort, type, order, mc | D5, D6 | aim, find, recall, trace |
 | L07.03 | spotall, sort, pairs, type, mc | E1 | name the binyan (= the sort into binyanim), aim (its meaning), find, recall |
 | L08.02 | pairs, spotall, sort, type, order, mc | E2 | aim (the twin), find ("the two Onkelos words for ..."), recall, trace |
 
-Each level's items: about half aim, the rest spread over its other kinds, so a round of 20 meets every kind of its rung. The game masters a rung only when its levels hold every kind in this table (a test checks each level's kinds against the table).
+Each level's items: about half aim, the rest spread over its other kinds, so a round of 20 meets every kind of its rung (a test checks each level's kinds against this table).
+
+**The step-ring.** Order items about steps ("cover the front, cover the end, the three left", L03.01, L06.01) are not stars: they are on Reb Tuvia's brass step-ring beside the scope, a plain instrument, so the sky holds only words.
 
 ## The story (a plot that moves only when he answers)
 The great star chart above the Study Hall guided every traveller home: the families who go up to Yerushalayim for Yom Tov read their road by it. One winter its ink faded and the roads went dark. **Reb Tuvia**, the old star-keeper, still has the brass telescope; every word of Chumash a boy truly knows lights one star again. Each round lights one stretch of road for a family on the way; each chapter's sky, finished, brings one group home in time for a Yom Tov (chapter 1 for Pesach, 2 for Shavuos, 3 and 4 for Sukkos, 5 the whole chart for the coming year). Opening: 8 seconds, skippable. A story moment per chapter: 12 seconds, skippable, read aloud, on the map screen. "Next time: ..." names the next stars.
 
-Why stars: a word of Torah is a light that shows the way; a boy who knows his words finds his own way in a Chumash. Nothing on screen is decoration: the chart he fills IS his vocabulary, and the travellers' lanterns are his rounds.
+The shape is a guide's job, not a delivery: nothing is carried and no clock runs out; the chart itself is the goal, and the travellers are who it is for. Why stars: a word of Torah is a light that shows the way; a boy who knows his words finds his own way in a Chumash. Nothing on screen is decoration: the chart he fills IS his vocabulary, and the travellers' lanterns are his rounds.
 
 ## How it differs from every live and claimed game
 | Game | Kind of play | Place | Story shape |
@@ -133,14 +147,14 @@ Why stars: a word of Torah is a light that shows the way; a boy who knows his wo
 The Word Tower deals new choices every lock and never asks where a word belongs; here the choices never move (they are the same sky every night), every answer is first a sort into a family and then a pick inside it, and the memory of WHERE each word lives is part of the skill (recall items have no words on the stars at all).
 
 ## The scenes (at least 8, about 30 seconds each, the director never repeats an order)
-The scope stays on the roof. Each scene is the sky over another stretch of the road; the upper 60% of the screen is always clear sky (the field he aims at), the lower part shows where the travellers are:
+The scope stays on the roof: from the roof he watches each stretch of the road through it (it sees far), and the sky above that stretch is the chart he lights for the travellers. the upper 60% of the screen is always clear sky (the field he aims at), the lower part shows where the travellers are:
 1. **The observatory roof** above the Study Hall, the Golden City at dusk, the brass scope.
 2. **Inside the great dome**: the dome's wide slit is opened fully, framing the whole sky band; the chart table glows below.
 3. **The olive hills**: the travellers' wagons on a winding road.
 4. **The lake crossing**: a ferry; the stars he lights also shine in the still water.
 5. **The desert camp**: tents and a low fire, the sharpest sky.
 6. **The mountain pass**: snow on the peaks, the road switching back.
-7. **A sukkah roof** (chapters 3-4): the stars seen through the schach.
+7. **The roadside inn**: the wagons resting in a stone courtyard, a lamp in the window.
 8. **The vineyards**: a watchman's tower.
 9. **The city gate at first light** (the round's end): the travellers arrive; the stars he lit fade into dawn.
 Each scene changes the light (moonrise, clear desert night, mist low on the lake) and the horizon the constellations rise over. Something new at least every 15 seconds, always with meaning: a lit star draws its line into its constellation; a traveller's lantern moves one bend on; a bank of cloud clears a new patch of the chart.
@@ -153,6 +167,7 @@ Each scene changes the light (moonrise, clear desert night, mist low on the lake
 - A miss: the star he chose dims softly; the right star glows; the panel shows WHY for 2 seconds (the word with its shoresh letters or front letter marked, its family and meaning); the word comes back 3 and 8 words later.
 - About every 30 s (6-8 words) the director moves to the next scene (a 1-second pan along the road; the next word is already on the panel, B1).
 - 20 stars (push mode 30): the travellers reach the gate at dawn; end card: stars (1-3), the server's money, "Next time: the Caravan's last three stars."
+**Voice first (B5):** the word lands with the question spoken at once ("אִישׁ: where does it live?"; if the Hebrew is not recorded yet: "Where does this word live?"). There is never a timer, so he is never made to answer before the voice is done; a boy who knows it may answer while it speaks. The star words are read aloud the first night he meets a family, and on request (the speaker button).
 **Timing:** word up and spoken 0-1 s; swing 0.3 s; read and tap 1.5-2.5 s; light 0.3 s: 3-4 s a word = **15-20 answers a minute** for aim items once he knows the sky (12-15 the first night), 10-12 for trace and find items, which are a quarter of a round: **14-17 a minute** overall at Grade 4 average. Floor 12 (B1). The gate-4 boys measure it.
 
 ## Difficulty and spacing
