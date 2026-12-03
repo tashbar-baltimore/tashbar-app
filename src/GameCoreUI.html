@@ -412,6 +412,7 @@
     close: function () { if (S) close(); },
     state: function () { return S; },
     pick: function (v) { return !!S && pick(v); },   /* a world-input game's answer (tests and the world use it) */
+    isWorld: function () { return worldy(); },
     targetPx: function () { try { var gw = S && GAMES[S.id].world; return gw && gw.targetPx ? Number(gw.targetPx()) || 0 : 0; } catch (e) { return 0; } }
   };
 

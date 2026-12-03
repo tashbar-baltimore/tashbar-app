@@ -60,7 +60,7 @@ TLGAME.register({
   keys: 'big',                                    /* optional (G-K2): the choice keys at the B4 size, 48 px (40 px on a phone); the check tests/lib/gamecheck.js measures the keys of a choices game */
   /* or input: 'world' (G-K2): the world IS the answer (aim at a star and tap it); the core draws no keys. The world answers with api.pick(value)
      (the same check, pay and feedback as a key; label(value, item) names it in "You picked ..."), gets every key first (world.key(e, api)), and gives
-     world.targetPx(): the on-screen text size of what he answers now (B4; tests/lib/gamecheck.js reads it with TLGAME.targetPx() and answers with TLGAME.pick) */
+     world.targetPx(): the on-screen text size of what he answers now (B4; tests/lib/gamecheck.js asks TLGAME.isWorld(), reads the size with TLGAME.targetPx() and answers with TLGAME.pick) */
   still: true,                                    /* optional (G-K2): the panel never grows or shakes (Kodesh: the Hebrew stays still, master prompt L3) */
   show: function (item) { return { text: '7 × 8', say: '7 times 8' }; },   /* or { html: 'We {in} late.', say, long: true (a sentence: smaller, wraps), tag: 'Twin lock' }; html is the game's own escaped markup, {in} is where the answer goes */
   missSay: function (item) { return 'We were late.'; },   /* optional: what read-aloud says after a miss (default: "<say> is <answer>.") */
