@@ -52,6 +52,8 @@
       '#tlg .tlg-help{margin-top:10px}',
       '#tlg .tlg-keys{grid-template-columns:repeat(2,minmax(110px,150px))}#tlg .tlg-keys.tlg-long{grid-template-columns:minmax(200px,300px)}',
       '#tlg .tlg-keys .tlk{font-size:clamp(20px,3.2vh,28px);white-space:normal;line-height:1.15;min-height:clamp(56px,9vh,74px)}#tlg .tlg-c{display:flex}#tlg .tlg-c>.tlk{flex:1}',
+      '#tlg.tlg-big .tlg-keys{grid-template-columns:repeat(2,minmax(150px,280px));gap:12px}#tlg.tlg-big .tlg-keys.tlg-long{grid-template-columns:minmax(280px,560px)}#tlg.tlg-big .tlg-keys .tlk{font-size:48px;line-height:1.08;min-height:84px;padding:6px 14px}',
+      '@media (max-width:600px){#tlg.tlg-big .tlg-keys{grid-template-columns:repeat(2,minmax(0,1fr));width:min(370px,94vw);box-sizing:border-box;gap:8px;padding:10px}#tlg.tlg-big .tlg-keys.tlg-long{grid-template-columns:minmax(0,1fr)}#tlg.tlg-big .tlg-keys .tlk{font-size:40px;min-height:68px;padding:4px 8px}}',
       '#tlg .tlg-c-off{opacity:.4}#tlg .tlg-c-right{border-radius:18px;box-shadow:0 0 0 4px #1f8a4c}',
       '#tlg .tlg-q.long{font-size:clamp(22px,3.6vh,32px);white-space:normal;line-height:1.35;letter-spacing:0;font-weight:600;max-width:640px}#tlg .tlg-q.long .tlg-in{min-width:3em}#tlg .tlg-q mark{background:#ffe9a8;color:inherit;border-radius:6px;padding:0 4px}',
       '#tlg .tlg-tag{font-size:15px;font-weight:700;letter-spacing:1px;color:#8a5a12;text-transform:uppercase;margin-bottom:2px}',
@@ -87,6 +89,8 @@
     crossed: 'Bridge crossed!', higher: 'The trail goes higher!', rule: 'Each right answer puts down a stone. 20 stones build the bridge.', picked: '' };
   function w(k) { var g = S && GAMES[S.id], o = g && g.words; return o && o[k] != null ? String(o[k]) : WD[k]; }
   function choicy() { var g = S && GAMES[S.id]; return !!(g && g.input === 'choices' && typeof g.choices === 'function'); }
+  /* a choices game may give label(choice, item): the words on its tile, when the answer string is not what he should read (The Star Chart: "light|sky" reads "light → sky") */
+  function lab(c) { var g = S && GAMES[S.id]; if (!g || typeof g.label !== 'function') return String(c); try { var t = g.label(c, S.round && S.round.item); return t == null ? String(c) : String(t); } catch (e) { return String(c); } }
   function rightOf(lv, d) { var g = GAMES[S.id]; return String(g.answer(lvOf(lv), d)); }
   /* optional hooks a game may give (docs/games/CORE-API.md): mapTop(view) -> html or {html, say} at the top of the map screen; hud(round) ->
      html (button-kit pills) on the play screen's top bar; endLines(sum) -> plain lines on the round's end card. A hook that throws is skipped. */
@@ -188,8 +192,8 @@
     }
     var keys = '', pad;
     if (R.choices) {   /* CHOICES (G-E1W): 2-4 big tiles from the button kit; a tap (or the keys 1-4) is the answer; no Check */
-      var longC = R.choices.some(function (c) { return c.length > 14; });
-      R.choices.forEach(function (c, i) { var st0 = fix ? (c === String(it.a) ? ' tlg-c-right' : ' tlg-c-off') : ''; keys += '<div class="tlg-c' + st0 + '">' + k.quiet(c, 'data-tlg="c" data-c="' + i + '" aria-keyshortcuts="' + (i + 1) + '"') + '</div>'; });
+      var big = g.keys === 'big', longC = R.choices.some(function (c) { return lab(c).length > (big ? 9 : 14); });
+      R.choices.forEach(function (c, i) { var st0 = fix ? (c === String(it.a) ? ' tlg-c-right' : ' tlg-c-off') : ''; keys += '<div class="tlg-c' + st0 + '">' + k.quiet(lab(c), 'data-tlg="c" data-c="' + i + '" aria-keyshortcuts="' + (i + 1) + '"') + '</div>'; });
       pad = '<div class="tlg-pad tlg-keys' + (longC ? ' tlg-long' : '') + '" role="group" aria-label="Choose one">' + keys + '</div>';
     } else {
       ['1', '2', '3', '4', '5', '6', '7', '8', '9'].forEach(function (d) { keys += k.quiet(d, 'data-tlg="k" data-k="' + d + '"'); });
@@ -245,7 +249,7 @@
       var n = R.answers.length; if (R.mode !== 'place') R.due.push({ at: n + 3, item: it }, { at: n + 8, item: it });   /* a miss comes back 3 and 8 answers later */
       world('answer', { ok: false, item: it, ms: ms, streak: 0, stones: R.stones, need: R.need, n: R.answers.length });
       var g = GAMES[S.id], pic = ''; try { pic = g.why ? g.why(it) : ''; } catch (e) { pic = ''; }
-      drawPlay('<div class="tlg-typed">' + esc(w('picked') || (R.choices ? 'You picked' : 'You typed')) + ' <s>' + esc(R.typed) + '</s></div><div class="tlg-why">' + pic + '</div>', true);
+      drawPlay('<div class="tlg-typed">' + esc(w('picked') || (R.choices ? 'You picked' : 'You typed')) + ' <s>' + esc(R.choices ? lab(R.typed) : R.typed) + '</s></div><div class="tlg-why">' + pic + '</div>', true);
       var ms0 = null; try { ms0 = g.missSay ? g.missSay(it) : null; } catch (e) { ms0 = null; }
       S.say = ms0 || show(it).say + ' is ' + it.a + '.';
       R.timer = setTimeout(after, 2200);
@@ -384,7 +388,7 @@
       if (!GAMES[id] || S || young()) return false;
       var s0 = st(); if (!s0 || !s0.id || !tok()) return false;
       css();
-      var r = document.createElement('div'); r.id = 'tlg'; r.setAttribute('role', 'dialog'); r.setAttribute('aria-label', GAMES[id].name);
+      var r = document.createElement('div'); r.id = 'tlg'; r.setAttribute('role', 'dialog'); r.setAttribute('aria-label', GAMES[id].name); if (GAMES[id].keys === 'big') r.className = 'tlg-big';   /* keys: 'big': the choice keys at the B4 size (48 px, 40 px on a phone) */
       r.innerHTML = '<div class="tlg-world"></div><div class="tlg-ui"></div>'; document.body.appendChild(r); document.body.classList.add('tlg-on');
       r.addEventListener('click', onClick); document.addEventListener('keydown', onKey, true);
       S = { id: id, from: opts.from || '', onClose: opts.onClose, opened: Date.now(), push: false, screen: 'load', view: null, preview: !!opts.preview,

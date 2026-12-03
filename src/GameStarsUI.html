@@ -1,0 +1,345 @@
+<script>
+/* GameStarsUI.html: THE STAR CHART, the boy's world (Games Sprint row G-K2; design docs/games/designs/G-K2.md; server src/GameStars.js).
+   High on the roof of the Study Hall in the Golden City, Reb Tuvia keeps the great star chart. The sky is a FIXED chart: every constellation is
+   one family of Chumash words and every star has its own place, round after round, so the chart in the sky becomes the map of his words.
+   A Chumash word rests on the panel (the core's card); the scope swings across the sky; the stars he may pick glow, each with its English name;
+   he picks the star (in the sky, or on its key below). Right: the star lights within 100 ms, chimes, and its line joins the constellation.
+   A miss: the star he picked dims for a moment and the right one glows, with the WHY on the panel for 2 s.
+   Built on the game kit (G-KIT): TLStage (the night sky, painted surfaces, answer-sized labels), TLVoice (one voice; the question first).
+   KODESH (master prompt L3): the Hebrew word never moves, falls, breaks or is shot; it stays still on the panel. Stars carry English only.
+   No Divine Name anywhere; nothing is built from holy letters; read-aloud reads only the English question (HOS QUESTION: Hebrew read-aloud).
+   The flat version (no 3D): the same chart painted in 2D, the same places. */
+(function () {
+  var W = window; if (!W.TLGAME || W.__TLSTARS) return; W.__TLSTARS = 1;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  /* ---------- the chart: the same families as the server (src/GameStars.js GS_FAMILY), each with its fixed place in the sky ----------
+     az: degrees east (-) to west (+) of the scope's south; alt: degrees above the roof. join: the level its stars light up from
+     (a star joins the sky on the rung that teaches it); a star may have its own join. */
+  var LVS = ['A1', 'A2', 'A3', 'A4', 'B1', 'B2', 'B3', 'B4', 'B5', 'C1', 'C2', 'C3'];
+  var ASK = { A1: 'Where does it live?', A2: 'Where does it live?', A3: 'Where does it live?', A4: 'Where does it live?', B1: 'Swing to its root', B2: 'Swing to its tail',
+    B3: 'Turn the ring to its time', B4: 'Where does it live?', B5: 'Where does it live?', C1: 'Whose is it? Swing to its tail', C2: 'Who is doing it?', C3: 'Where does it live?' };
+  var FAM = {
+    d1: { name: 'Day 1', az: -72, alt: 24, join: 'A1', stars: ['light', 'day', 'night'] },
+    d2: { name: 'Day 2', az: -44, alt: 28, join: 'A1', stars: ['sky', 'a sky dome'], own: { 'a sky dome': 'B4' } },
+    d3: { name: 'Day 3', az: -14, alt: 24, join: 'A1', stars: ['land', 'a tree', 'fruit', 'a seed'], own: { fruit: 'B4', 'a seed': 'B4' } },
+    d4: { name: 'Day 4', az: 16, alt: 28, join: 'B4', stars: ['lights in the sky'] },
+    d5: { name: 'Day 5', az: 44, alt: 24, join: 'Z', stars: [] }, d6: { name: 'Day 6', az: 72, alt: 28, join: 'Z', stars: [] },
+    w: { name: 'The Waters', az: 0, alt: 6, join: 'A1', stars: ['water'] },
+    fr: { name: 'Little front letters', az: 0, alt: 50, join: 'A3', stars: ['and', 'the', 'in', 'to', 'from'], own: { and: 'A2' } },
+    said: { name: 'What was said', az: -30, alt: 12, join: 'A4', stars: ['let there be'] },
+    happened: { name: 'What happened', az: 30, alt: 12, join: 'A4', stars: ['and there was'] },
+    talk: { name: 'Talk words', az: -58, alt: 11, join: 'A4', stars: ['and said'] },
+    num: { name: 'Numbers', az: 58, alt: 12, join: 'B4', stars: ['one'] },
+    roots: { name: 'The Roots', az: 102, alt: 26, join: 'B1', stars: ['say', 'call', 'create'] },
+    tails: { name: 'The Tails', az: 142, alt: 28, join: 'B2', stars: ['his or its', 'them or their', 'her or its', 'my', 'your (one person)', 'our', 'your (all of you)'], own: { my: 'C1', 'your (one person)': 'C1', our: 'C1', 'your (all of you)': 'C1' } },
+    times: { name: 'The Two Times', az: -100, alt: 13, join: 'B3', stars: ['it happened', 'let it be'] },
+    doers: { name: 'The Doers', az: -134, alt: 28, join: 'C2', stars: ['I did', 'we did', 'I will', 'he or it will', 'you will', 'we will'] },
+    road: { name: 'The Road to Charan', az: -168, alt: 26, join: 'C3', stars: ['and he went out', 'and he went', 'and he stayed the night', 'and he took', 'and he put', 'and he lay down'] },
+    shabbos: { name: 'The Seventh Day', az: 180, alt: 46, join: 'C3', stars: ['and He rested', 'and He blessed', 'and He made holy'] }
+  };
+  var FRONT = { 'ו': 'and', 'ב': 'in', 'ל': 'to', 'מ': 'from', 'ה': 'the' };
+  /* every star: { t (its English), f (family), az, alt, join } at its fixed place (two rows when a family has more than four stars) */
+  var STARS = [], BY = {};
+  Object.keys(FAM).forEach(function (k) {
+    var F = FAM[k], n = F.stars.length, cols = n > 4 ? Math.ceil(n / 2) : n, SP = 11, DY = [0, 6, -5, 5, -6, 4];
+    F.stars.forEach(function (t, i) {
+      var row = n > 4 && i >= cols ? 1 : 0, c = row ? i - cols : i, nc = row ? n - cols : cols;
+      var s = { t: t, f: k, az: F.az + (c - (nc - 1) / 2) * SP / Math.max(0.5, Math.cos(F.alt * Math.PI / 180)) + (row ? SP / 2 : 0), alt: F.alt + (n > 4 ? (row ? -6 : 6) : DY[i % DY.length]), join: (F.own && F.own[t]) || F.join };
+      STARS.push(s); BY[t] = s;
+    });
+  });
+  function lvn(id) { var i = LVS.indexOf(String(id || '').slice(0, 2)); return i < 0 ? 99 : i; }
+  function up(s, lv) { return lvn(s.join) <= lvn(lv); }
+  function ang(a, b) { var d = Math.abs(a.az - b.az) % 360; if (d > 180) d = 360 - d; return Math.sqrt(d * d + (a.alt - b.alt) * (a.alt - b.alt)); }
+  function nearest(s, lv, n, not) { return STARS.filter(function (x) { return x !== s && up(x, lv) && (!not || not.indexOf(x.t) < 0); }).sort(function (a, b) { return ang(a, s) - ang(b, s); }).slice(0, n); }
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = rnd(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function words(d) { return String(d[1] || '').split(' · '); }
+  function lvOf(it) { return String(it && it.lv || ''); }
+
+  /* ---------- the keys (the core's choice tiles): the right one and three that make him think ---------- */
+  function choices(it) {
+    var d = it.d || [], k = d[0], a = String(it.a), lv = lvOf(it), out = [a];
+    function add(x) { x = String(x); if (out.indexOf(x) < 0 && out.length < 4) out.push(x); }
+    if (k === 'aim' || k === 'recall' || k === 'lit') {
+      var s = BY[a];
+      if (s) { var same = nearest(s, lv, 9).filter(function (x) { return x.f === s.f; }), other = nearest(s, lv, 9).filter(function (x) { return x.f !== s.f; });
+        if (same[0]) add(same[0].t); other.forEach(function (x) { add(x.t); }); same.forEach(function (x) { add(x.t); }); }   /* one from his own family and the nearest other families: where it lives is the real choice */
+      STARS.filter(function (x) { return up(x, lv); }).forEach(function (x) { add(x.t); });
+    } else if (k === 'front') {
+      var base = String(d[4] || ''), core = base.replace(/^a /, ''), pre = a.slice(0, a.length - (a.slice(-base.length) === base ? base.length : core.length)).trim();
+      var of = function (p, b) { return p + ' ' + (/the$/.test(p) ? b.replace(/^a /, '') : b); };
+      var bs = nearest(BY[base] || STARS[0], lv, 9).filter(function (x) { return /^d|^w$/.test(x.f); });
+      add(of(pre, (bs[0] || {}).t || 'light'));
+      var pres = lvn(lv) >= 2 ? ['the', 'in the', 'and', 'to the', 'from'] : [];
+      shuffle(pres).forEach(function (p) { if (p !== pre && out.length < 3) add(of(p, base)); });
+      bs.forEach(function (x) { add(of(pre, x.t)); });
+    } else if (k === 'trace') {
+      var p = a.split('|'), tries = 0;
+      while (out.length < Math.min(4, fact(p.length)) && tries++ < 60) add(shuffle(p.slice()).join('|'));
+    } else if (k === 'find') {
+      var n = words(d).length, r = a.split(',').map(Number), m = r.length;
+      var tries2 = 0; while (out.length < 4 && tries2++ < 80) { var set = []; while (set.length < m) { var v = 1 + rnd(n); if (set.indexOf(v) < 0) set.push(v); } add(set.sort(function (x, y) { return x - y; }).join(',')); }
+    } else if (k === 'count') {
+      var c = Number(a); [c + 1, c - 1, c + 2, c - 2].filter(function (x) { return x >= 0; }).forEach(add);
+    }
+    return shuffle(out);
+  }
+  function fact(n) { return n <= 1 ? 1 : n * fact(n - 1); }
+  /* the words on a key: an order reads with arrows, a set of words shows the words themselves */
+  function label(c, it) {
+    var d = (it && it.d) || [], k = d[0];
+    if (k === 'trace') return String(c).split('|').join(' → ');
+    if (k === 'find') { var w = words(d); return String(c).split(',').map(function (i) { return w[Number(i) - 1] || ''; }).join('  ·  '); }
+    return String(c);
+  }
+  function ask(it) {
+    var d = it.d || [], k = d[0];
+    if (k === 'trace') return d[3] === 'made' ? 'Which order were they made in?' : d[3] === 'steps' ? 'Which steps come in order?' : 'Which is the English order?';
+    if (k === 'find') return 'Find ' + d[3] + '.';
+    if (k === 'count') return String(d[3] || 'How many?');
+    if (k === 'lit') return 'What does the lit word mean?';
+    if (k === 'front') return 'What does it mean, with its front letter?';
+    if (k === 'recall') return ASK[lvOf(it).slice(0, 2)] + ' (the stars hide their names)';
+    return ASK[lvOf(it).slice(0, 2)] || 'Where does it live?';
+  }
+  function show(it) {
+    var d = it.d || [], k = d[0], w = String(d[1] || ''), html;
+    if (k === 'lit') { var ws = w.split(' '), n = Number(d[3]); html = ws.map(function (x, i) { return i + 1 === n ? '<mark>' + esc(x) + '</mark>' : esc(x); }).join(' '); }
+    else html = esc(w);
+    var long = k === 'lit' || k === 'find' || k === 'trace' || k === 'count';
+    return { html: '<span class="gs-he' + (long ? ' gs-row' : '') + '" lang="he" dir="rtl">' + html + '</span>', tag: ask(it), say: ask(it).replace(/ \(.*\)$/, '') };
+  }
+  function famOf(it) { var s = BY[String(it.a)] || BY[String((it.d || [])[4] || '')]; return s ? FAM[s.f] : null; }
+  function why(it) {
+    var d = it.d || [], k = d[0], a = String(it.a), F = famOf(it);
+    var head = '<div class="gs-why"><span class="gs-he gs-small" lang="he" dir="rtl">' + esc(k === 'lit' ? words(d).join(' ') : d[1]) + '</span>';
+    if (k === 'aim' || k === 'recall' || k === 'lit') return '<div class="gs-why">' + '<p>It means <b>' + esc(a) + '</b>.' + (F ? ' It lives in <b>' + esc(F.name) + '</b>: ' + esc(F.stars.filter(function (t) { return up(BY[t], lvOf(it)); }).join(', ')) + '.' : '') + '</p></div>';
+    if (k === 'front') return head + '<p><b>' + esc(d[3]) + '</b> in front means <b>' + esc(FRONT[d[3]] || '') + '</b>. So it means <b>' + esc(a) + '</b>.</p></div>';
+    if (k === 'trace') return head + '<p>In order: <b>' + esc(a.split('|').join(' → ')) + '</b></p></div>';
+    if (k === 'find') return head + '<p>These fit: <b>' + esc(label(a, it)) + '</b></p></div>';
+    return head + '<p>The answer is <b>' + esc(a) + '</b>.</p></div>';
+  }
+  function missSay(it) {
+    var d = it.d || [], k = d[0], a = String(it.a), F = famOf(it);
+    if (k === 'aim' || k === 'recall' || k === 'lit') return 'It means ' + a + '.' + (F ? ' It lives in ' + F.name + '.' : '');
+    if (k === 'trace') return 'The order is ' + a.split('|').join(', then ') + '.';
+    if (k === 'find') return 'Look again at each word.';
+    return 'It means ' + a + '.';
+  }
+  function howTo(it) {
+    var d = it.d || [], k = d[0];
+    if (k === 'front') return { steps: ['Look at the first letter of the word.', 'Is it a little front letter: ו and, ה the, ב in, ל to, מ from?', 'Say the front letter in English first.', 'Then say the rest of the word in English.'], example: 'וְיוֹם: ו means and, יוֹם means day: and day.' };
+    if (k === 'trace') return { steps: ['Read each word on the panel.', 'Say each one in English.', d[3] === 'made' ? 'Think: which was made first, on the earliest day?' : d[3] === 'steps' ? 'Think: what do you do first?' : 'Think: how do we say it in English?', 'Pick the key with that order.'], example: d[3] === 'made' ? 'אוֹר was made on Day 1, before the sky on Day 2.' : 'יוֹם · וְעֵץ: day, and, a tree.' };
+    if (k === 'find') return { steps: ['Read the words on the panel, one at a time.', 'Ask about each word: does it fit?', 'Pick the key with every word that fits.'], example: 'Day 1 holds light, day and night.' };
+    if (k === 'count') return { steps: ['Read the words one at a time.', 'Count each word that fits.', 'Pick that number.'], example: 'Count with your finger, word by word.' };
+    return { steps: ['Read the word on the panel.', 'Say it in English in your head.', 'Think: which family of stars holds it?', 'Pick its star.'], example: 'יוֹם means day. Day was named on Day 1, so it lives in Day 1.' };
+  }
+
+  /* ---------- the world ---------- */
+  var V = null;
+  function D2R(x) { return x * Math.PI / 180; }
+  function glowCanvas(n, rgb, core) { var c = document.createElement('canvas'); c.width = c.height = n; var x = c.getContext('2d'), g = x.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2);
+    g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(core || 0.12, 'rgba(' + rgb + ',0.95)'); g.addColorStop(0.4, 'rgba(' + rgb + ',0.28)'); g.addColorStop(1, 'rgba(' + rgb + ',0)'); x.fillStyle = g; x.fillRect(0, 0, n, n); return c; }
+  function labelCanvas(text, o) { o = o || {}; var c = document.createElement('canvas'), x = c.getContext('2d'), fs = 64, f = '700 ' + fs + "px 'Fredoka','Trebuchet MS',sans-serif"; x.font = f;
+    var w = Math.ceil(x.measureText(text).width) + 56, h = 96; c.width = w; c.height = h; x.font = f; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillStyle = o.bg || 'rgba(12,18,40,0.62)'; var r = 30; x.beginPath(); x.moveTo(r, 4); x.arcTo(w - 4, 4, w - 4, h - 4, r); x.arcTo(w - 4, h - 4, 4, h - 4, r); x.arcTo(4, h - 4, 4, 4, r); x.arcTo(4, 4, w - 4, 4, r); x.fill();
+    x.lineWidth = 10; x.strokeStyle = 'rgba(8,10,24,0.9)'; x.strokeText(text, w / 2, h / 2 + 3); x.fillStyle = o.ink || '#fff6dc'; x.fillText(text, w / 2, h / 2 + 3); return c; }
+  var RS = 120;   /* the sky's radius: every star sits on it */
+  function dir(az, alt, T) { var a = D2R(az), b = D2R(alt); return new T.Vector3(Math.cos(b) * Math.sin(a), Math.sin(b), -Math.cos(b) * Math.cos(a)); }
+
+  function build(S) {
+    var T = S.THREE, sc = S.scene, cam = S.camera; cam.rotation.order = 'YXZ'; cam.position.set(0.9, 2.3, 3.6);
+    V.eye = cam.position.clone();
+    /* the roof: slate, with a stone parapet, and the Golden City below at night */
+    S.ground('slate', 40, 3);
+    var par = [[0, -6.5, 22, 0.5], [-11, 2, 0.5, 17], [11, 2, 0.5, 17]];
+    par.forEach(function (p) { var b = S.box(p[2], 1.1, p[3], 'stone', 1.4); b.position.set(p[0], 0.55, p[1]); sc.add(b); var cap = S.box(p[2] + 0.3, 0.16, p[3] + 0.3, 'granite', 1.4); cap.position.set(p[0], 1.18, p[1]); sc.add(cap); });
+    var town = S.mesh(new T.PlaneGeometry(900, 900), 'roof', 90, 90, { noShadow: true }); town.rotation.x = -Math.PI / 2; town.position.y = -14; sc.add(town);
+    var lit = [], i, seed = 77; function r1() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    for (i = 0; i < 34; i++) {   /* houses of the Golden City, below the parapet, with warm windows */
+      var ang0 = D2R(-80 + r1() * 160), dist = 30 + r1() * 70, w = 4 + r1() * 6, h = 5 + r1() * 9, px = Math.sin(ang0) * dist, pz = -Math.cos(ang0) * dist;
+      var hb = S.box(w, h, w * (0.7 + r1() * 0.5), r1() < 0.6 ? 'plaster' : 'stone', 2.5); hb.position.set(px, -14 + h / 2, pz); hb.rotation.y = r1() * 3; hb.castShadow = false; sc.add(hb);
+      if (r1() < 0.28) { var dm = S.mesh(new T.SphereGeometry(w * 0.42, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), 'brass', 1, 1, { metal: 0.6, rough: 0.4, noShadow: true }); dm.position.set(px, -14 + h, pz); sc.add(dm); }
+      for (var k = 0; k < 3; k++) lit.push(px + (r1() - 0.5) * w * 0.8, -14 + 1.5 + r1() * (h - 2.5), pz + w * 0.5);
+    }
+    var wg = new T.BufferGeometry(); wg.setAttribute('position', new T.Float32BufferAttribute(lit, 3));
+    var wt = new T.CanvasTexture(glowCanvas(32, '255,190,110', 0.25)); wt.colorSpace = T.SRGBColorSpace;
+    sc.add(new T.Points(wg, new T.PointsMaterial({ map: wt, size: 1.6, transparent: true, depthWrite: false, blending: T.AdditiveBlending })));
+    /* the brass scope on its stone pier, and Reb Tuvia's lantern */
+    var pier = S.box(1.1, 1.3, 1.1, 'stone', 1.2); pier.position.set(-1.6, 0.65, -1.4); sc.add(pier);
+    var mount = new T.Group(); mount.position.set(-1.6, 1.55, -1.4); sc.add(mount);
+    var yoke = S.mesh(new T.CylinderGeometry(0.22, 0.3, 0.5, 18), 'brass', 1, 1, { metal: 0.7, rough: 0.35 }); yoke.position.y = -0.05; mount.add(yoke);
+    var tilt = new T.Group(); mount.add(tilt);
+    var tube = S.mesh(new T.CylinderGeometry(0.17, 0.24, 3.0, 24, 1, true), 'brass', 2, 2, { metal: 0.75, rough: 0.32, side: T.DoubleSide }); tube.rotation.x = Math.PI / 2; tube.position.z = -0.6; tilt.add(tube);
+    var ring1 = S.mesh(new T.TorusGeometry(0.26, 0.045, 10, 28), 'brass', 1, 1, { metal: 0.8, rough: 0.3 }); ring1.position.z = -2.05; tilt.add(ring1);
+    var ring2 = S.mesh(new T.TorusGeometry(0.2, 0.04, 10, 28), 'brass', 1, 1, { metal: 0.8, rough: 0.3 }); ring2.position.z = 0.5; tilt.add(ring2);
+    var eye = S.mesh(new T.CylinderGeometry(0.06, 0.08, 0.4, 14), 'wood', 1, 1); eye.rotation.x = Math.PI / 2; eye.position.z = 1.0; tilt.add(eye);
+    V.mount = mount; V.tilt = tilt;
+    var lamp = S.box(0.34, 0.5, 0.34, 'brass', 0.5); lamp.position.set(1.9, 1.45, -2.4); lamp.material.emissive = new T.Color('#ffb15a'); lamp.material.emissiveIntensity = 0.9; sc.add(lamp);
+    var post = S.mesh(new T.CylinderGeometry(0.06, 0.08, 1.2, 10), 'wood', 1, 1); post.position.set(1.9, 0.6, -2.4); sc.add(post);
+    var pl = new T.PointLight('#ffb766', 9, 14, 1.6); pl.position.set(1.9, 1.6, -2.2); sc.add(pl); V.lampLight = pl;
+    /* the chart: every star at its place, its English name, and its family's faint lines */
+    var starT = new T.CanvasTexture(glowCanvas(64, '255,236,180')); starT.colorSpace = T.SRGBColorSpace; V.starT = starT;
+    V.sp = {}; V.fams = {};
+    STARS.forEach(function (s) {
+      var p = dir(s.az, s.alt, T).multiplyScalar(RS).add(V.eye);
+      var m = new T.SpriteMaterial({ map: starT, transparent: true, depthWrite: false, fog: false, blending: T.AdditiveBlending }), g = new T.Sprite(m); g.position.copy(p); sc.add(g);
+      var lc = labelCanvas(s.t), lt = new T.CanvasTexture(lc); lt.colorSpace = T.SRGBColorSpace;
+      var lm = new T.SpriteMaterial({ map: lt, transparent: true, depthWrite: false, fog: false }), lb = new T.Sprite(lm); lb.center.set(0.5, 1.25); lb.position.copy(p); lb.userData.ar = lc.width / lc.height; sc.add(lb);
+      V.sp[s.t] = { s: s, g: g, lb: lb, p: p, lit: 0, flare: -9, dim: -9 };
+    });
+    Object.keys(FAM).forEach(function (k) {
+      var F = FAM[k]; if (!F.stars.length) { var c = dir(F.az, F.alt, T).multiplyScalar(RS).add(V.eye); V.fams[k] = { c: c }; } else {
+        var pts = F.stars.map(function (t) { return V.sp[t].p; }), c2 = pts.reduce(function (a, b) { return a.clone().add(b); }).multiplyScalar(1 / pts.length); V.fams[k] = { c: c2 }; }
+      var nc = labelCanvas(F.name, { bg: 'rgba(60,40,10,0.55)', ink: '#ffd27a' }), nt = new T.CanvasTexture(nc); nt.colorSpace = T.SRGBColorSpace;
+      var nl = new T.Sprite(new T.SpriteMaterial({ map: nt, transparent: true, depthWrite: false, fog: false })); nl.center.set(0.5, 0.5);
+      var below = dir(F.az, F.alt < 14 ? F.alt + 9 : F.alt - (F.stars.length > 4 ? 15 : 11), T).multiplyScalar(RS).add(V.eye); nl.position.copy(below); nl.userData.ar = nc.width / nc.height; sc.add(nl);
+      V.fams[k].name = nl;
+      if (F.stars.length > 1) { var lg = new T.BufferGeometry().setFromPoints(F.stars.map(function (t) { return V.sp[t].p; }));
+        var ln = new T.Line(lg, new T.LineBasicMaterial({ color: '#8fa6e8', transparent: true, opacity: 0.22, fog: false })); sc.add(ln); V.fams[k].line = ln;
+        var bg = new T.BufferGeometry().setFromPoints([V.sp[F.stars[0]].p, V.sp[F.stars[0]].p]), bl = new T.Line(bg, new T.LineBasicMaterial({ color: '#ffe39a', transparent: true, opacity: 0.95, fog: false })); sc.add(bl); V.fams[k].bright = bl; }
+    });
+    V.look = { az: 0, alt: 30, fov: 62 }; V.goal = { az: -30, alt: 34, fov: 66 }; V.T = T;
+    S.onFrame(frame); S.start();
+  }
+  /* the free part of the screen: not under the panel, the keys or the top bar (the core puts the keys below on a phone, beside on a wide screen) */
+  function freeRect() {
+    var W0 = innerWidth, H0 = innerHeight, r = { x0: 0, x1: W0, y0: 64, y1: H0 }, q = function (s0) { var e = document.querySelector(s0); return e ? e.getBoundingClientRect() : null; };
+    var card = q('#tlg #tlg-card') || q('#tlg .tlg-panel'), pad = q('#tlg .tlg-pad');
+    if (card && card.height) r.y0 = Math.max(r.y0, card.bottom + 6);
+    if (pad && pad.height) { if (pad.left > W0 * 0.5) r.x1 = pad.left - 8; else if (pad.top > H0 * 0.4) r.y1 = pad.top - 6; }
+    if (r.y1 - r.y0 < H0 * 0.25) { r.y0 = 64; if (card && card.right < W0 * 0.6 && pad && pad.left > W0 * 0.5) { r.x0 = card.right + 8; } }
+    r.w = Math.max(80, r.x1 - r.x0); r.h = Math.max(80, r.y1 - r.y0); return r;
+  }
+  function aimAt(list, tight) {
+    if (!V) return; var ss = list.map(function (t) { return BY[t]; }).filter(Boolean); if (!ss.length) return;
+    var base = ss[0].az, azs = ss.map(function (s) { var d = s.az - base; while (d > 180) d -= 360; while (d < -180) d += 360; return base + d; }), alts = ss.map(function (s) { return s.alt; });
+    var cz = (Math.min.apply(null, azs) + Math.max.apply(null, azs)) / 2, ca = (Math.min.apply(null, alts) + Math.max.apply(null, alts)) / 2;
+    var spanH = (Math.max.apply(null, azs) - Math.min.apply(null, azs)) / 2 * Math.cos(D2R(ca)) + (tight ? 13 : 15), spanV = (Math.max.apply(null, alts) - Math.min.apply(null, alts)) / 2 + 9;   /* room for the names under the stars */
+    var R = freeRect(), H0 = innerHeight, tv = Math.max(Math.tan(D2R(Math.min(80, spanV))) * H0 / R.h, Math.tan(D2R(Math.min(80, spanH))) * H0 / R.w);
+    var cy0 = (R.y0 + R.y1) / 2; if (ca <= 32) tv = Math.max(tv, Math.tan(D2R(ca + 2)) * (H0 / 2) / Math.max(60, H0 - cy0));   /* low stars: the roof's edge and the Golden City stay in view below them */
+    var fov = Math.max(tight ? 34 : 40, Math.min(100, 2 * Math.atan(tv) * 180 / Math.PI));
+    V.goal = { az: cz, alt: ca - 3, fov: fov, cx: (R.x0 + R.x1) / 2, cy: (R.y0 + R.y1) / 2 };
+  }
+  function frame(dt, t) {
+    if (!V || !V.S) return; var S = V.S, cam = S.camera, T = V.T, k = V.reduce ? 1 : Math.min(1, dt * 3.2);
+    var c = S.canvas, asp = c.clientWidth / Math.max(1, c.clientHeight); if (Math.abs(asp - (V.asp || 0)) > 0.01) { V.asp = asp; if (V.lastAim) aimAt(V.lastAim[0], V.lastAim[1]); }
+    var dz = V.goal.az - V.look.az; while (dz > 180) dz -= 360; while (dz < -180) dz += 360;
+    V.look.az += dz * k; V.look.alt += (V.goal.alt - V.look.alt) * k; V.look.fov += (V.goal.fov - V.look.fov) * k;
+    var cw = c.clientWidth || 800, ch = c.clientHeight || 600; V.look.cx = V.look.cx == null ? cw / 2 : V.look.cx + ((V.goal.cx == null ? cw / 2 : V.goal.cx) - V.look.cx) * k; V.look.cy = V.look.cy == null ? ch / 2 : V.look.cy + ((V.goal.cy == null ? ch / 2 : V.goal.cy) - V.look.cy) * k;
+    cam.fov = V.look.fov; cam.setViewOffset(cw, ch, cw / 2 - V.look.cx, ch / 2 - V.look.cy, cw, ch); cam.updateProjectionMatrix(); cam.rotation.set(D2R(V.look.alt), -D2R(V.look.az), 0);   /* the stars sit in the middle of the free part of the screen */
+    if (t - (V.reAim || 0) > 0.6 && V.lastAim) { V.reAim = t; aimAt(V.lastAim[0], V.lastAim[1]); }
+    V.mount.rotation.y = -D2R(V.look.az); V.tilt.rotation.x = D2R(Math.max(5, V.look.alt + 4));
+    var px = c.clientHeight || 600, wpp = 2 * RS * Math.tan(D2R(cam.fov / 2)) / px, small = (c.clientWidth || 800) < 600;
+    var hot = V.hot || {}, hide = V.hide || '', lv = V.lv || 'A1';
+    Object.keys(V.sp).forEach(function (key) {
+      var o = V.sp[key], on = up(o.s, lv), isHot = !!hot[key], fl = Math.max(0, 1 - (t - o.flare) / 0.9), dm = Math.max(0, 1 - (t - o.dim) / 1.6);
+      var tw = 0.85 + 0.15 * Math.sin(t * 2.1 + o.s.az);
+      var size = (on ? (o.lit ? 64 : isHot ? 50 : 26) : 10) * (1 + fl * 1.4) * tw;
+      o.g.scale.set(size * wpp, size * wpp, 1); o.g.material.opacity = on ? (dm ? 0.35 : 1) : 0.35;
+      o.g.material.color.set(dm ? '#ff9a8a' : o.lit ? '#fff2c0' : isHot ? '#ffffff' : '#c9d4ff');
+      var showL = on && hide !== o.s.f && (isHot || o.lit || !V.hotOnly), lh = (small ? 24 : 26) * (isHot || o.lit ? 1 : 0.86);
+      o.lb.visible = showL; o.lb.scale.set(lh * wpp * o.lb.userData.ar * 96 / 64, lh * wpp * 96 / 64, 1); o.lb.material.opacity = isHot || o.lit ? 1 : 0.62;
+    });
+    Object.keys(V.fams).forEach(function (fk) { var f = V.fams[fk], F = FAM[fk], on = F.stars.some(function (s0) { return up(BY[s0], lv); });
+      f.name.visible = on && (!V.hotOnly || F.stars.some(function (s0) { return hot[s0]; })); f.name.scale.set(20 * wpp * f.name.userData.ar * 1.5, 20 * wpp * 1.5, 1); if (f.line) f.line.visible = on; });
+  }
+  function joinLine(t) {   /* its line joins the constellation: the family's bright line runs through every lit star, in the chart's order */
+    var o = V.sp[t]; if (!o || !V.T) return; var f = V.fams[o.s.f]; if (!f || !f.bright) return;
+    var pts = FAM[o.s.f].stars.filter(function (s0) { return V.sp[s0].lit; }).map(function (s0) { return V.sp[s0].p; }); if (pts.length < 2) pts = [o.p, o.p];
+    f.bright.geometry.dispose(); f.bright.geometry = new V.T.BufferGeometry().setFromPoints(pts);
+  }
+  /* the stars of this item: his keys glow in the sky, the scope swings to them */
+  function itemStars(it) {
+    var d = it.d || [], k = d[0], st = (TLGAME.state() || {}).round, ch = (st && st.choices) || [];
+    if (k === 'aim' || k === 'recall' || k === 'lit') return ch.filter(function (c) { return BY[c]; });
+    if (k === 'front') return [d[4], FRONT[d[3]]].filter(function (c) { return BY[c]; });
+    if (k === 'trace') return String(it.a).split('|').filter(function (c) { return BY[c]; });
+    return [];
+  }
+  /* the flat version: the same chart in 2D, the same places */
+  function flatFrame(x, w, h) {
+    if (!V) return; var lv = V.lv || 'A1', hot = V.hot || {}, g = V.goal, sc2 = Math.min(w, h * 1.6) / Math.max(40, g.fov * 1.5), cx = w / 2, cy = h * 0.46;
+    x.save(); x.textAlign = 'center'; x.textBaseline = 'middle';
+    STARS.forEach(function (s) { if (!up(s, lv)) return; var dz = s.az - g.az; while (dz > 180) dz -= 360; while (dz < -180) dz += 360; var X = cx + dz * sc2, Y = cy - (s.alt - g.alt) * sc2; if (X < -60 || X > w + 60) return;
+      var o = V.sp2[s.t] || {}, r = (o.lit ? 9 : hot[s.t] ? 8 : 5) * Math.max(1, w / 900); var gr = x.createRadialGradient(X, Y, 0, X, Y, r * 3); gr.addColorStop(0, '#fff'); gr.addColorStop(0.3, o.lit ? 'rgba(255,230,150,.9)' : 'rgba(220,230,255,.8)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+      x.fillStyle = gr; x.beginPath(); x.arc(X, Y, r * 3, 0, 7); x.fill();
+      if (V.hide !== s.f) { x.font = '700 ' + Math.round(Math.max(22, w / 52)) + "px 'Fredoka',sans-serif"; x.lineWidth = 5; x.strokeStyle = 'rgba(8,10,24,.9)'; x.strokeText(s.t, X, Y - r * 3 - 8); x.fillStyle = hot[s.t] || o.lit ? '#fff6dc' : 'rgba(255,246,220,.6)'; x.fillText(s.t, X, Y - r * 3 - 8); } });
+    x.restore();
+  }
+  function repaintFlat() { if (V && V.S && V.S.flat) V.S.paint(); }
+
+  W.TLGAME.register({
+    id: 'stars',
+    name: 'The Star Chart',
+    subj: 'Kodesh', icon: '🔭',
+    skills: [],   /* the same as GameStars.js masters: LK.CHU is a BOTH unit, the lesson check decides mastery, so review keeps serving it */
+    covers: ['LK.CHU.L02.02', 'LK.CHU.L02.03', 'LK.CHU.L02.04', 'LK.CHU.L02.05', 'LK.CHU.L03.01', 'LK.CHU.L03.02', 'LK.CHU.L03.03', 'LK.CHU.L03.07', 'LK.CHU.L04.02', 'LK.CHU.L04.03', 'LK.CHU.L04.04'],
+    blurb: 'Chumash words: every word has its own star in the sky',
+    story: { lines: ['Reb Tuvia keeps the great star chart on the roof of the Study Hall.', 'Every Chumash word has its own star.', 'Find where each word lives, and light 20 stars!'],
+      say: 'Reb Tuvia keeps the great star chart on the roof of the Study Hall. Every Chumash word has its own star. Find where each word lives, and light 20 stars!' },
+    input: 'choices', choices: choices, label: label, keys: 'big',   /* the keys are what he answers: 48 px (40 px on a phone), B4 */
+    answer: function (lv, d) { return d && d[2] != null ? String(d[2]) : ''; },
+    show: show, why: why, missSay: missSay, howTo: howTo,
+    words: { level: 'night', Level: 'Night', levels: 'nights', unit: 'star', units: 'stars', Units: 'Stars', item: 'word', trail: 'star chart', build: 'Watch', builds: 'lights', built: 'lit',
+      crossed: 'The sky is lit!', higher: 'A new part of the sky!', rule: 'Each right answer lights a star. Light 20 stars.', picked: 'You picked' },
+    endLines: function (s) { var n = s && s.stones != null ? s.stones : 0; return [n + ' of ' + ((s && s.need) || 20) + ' stars lit tonight.']; },
+    world: {
+      mount: function (el, api) {
+        V = { el: el, api: api, reduce: !!api.reduce, hot: {}, sp2: {}, lv: 'A1' };
+        if (!document.getElementById('gs-css')) { var st = document.createElement('style'); st.id = 'gs-css';
+          st.textContent = "#tlg .gs-he{font-family:'Noto Serif Hebrew','Frank Ruhl Libre',serif;font-weight:700;font-size:min(clamp(52px,9vh,80px),12vw);line-height:1.25;direction:rtl;unicode-bidi:isolate}" +
+            "#tlg .gs-he.gs-row{font-size:min(clamp(48px,7vh,62px),10.5vw);white-space:normal}#tlg .gs-he.gs-small{font-size:40px}#tlg .gs-why p{margin:4px 0;font-size:19px}" +
+            "#tlg{background:#0b1430}#tlg .tlg-q:has(.gs-row){white-space:normal;max-width:min(900px,90vw)}";
+          document.head.appendChild(st); }
+        var me = V;
+        W.TLStage.make(el, { mood: 'night', reduce: V.reduce, flat: !!api.flat, fov: 62, onSlow: function () {} }).then(function (S) {
+          if (V !== me) { S.destroy(); return; } V.S = S;
+          if (S.flat) { S.frame = flatFrame; S.start(); return; }
+          try { build(S); } catch (e) { try { console.error('Star Chart world', e); } catch (x) {} }
+          if (V.pending) { var p = V.pending; V.pending = null; W.TLGAME_STARS_item(p); }
+        }).catch(function () {});
+        el.addEventListener('pointerup', tap);
+      },
+      scene: function (o) { if (!V) return; V.lv = (o.level && o.level.id) || V.lv; if (o.kind === 'map' || o.kind === 'intro') { V.hot = {}; V.hotOnly = false; aimAt(['sky', 'land', 'light', 'water'], false); repaintFlat(); } },
+      roundStart: function (o) { if (!V) return; V.lv = (o.level && o.level.id) || o.lv || V.lv; V.lastAsk = ''; Object.keys(V.sp || {}).forEach(function (k) { V.sp[k].lit = 0; }); Object.keys(V.fams || {}).forEach(function (k) { if (V.fams[k].bright) joinLine(FAM[k].stars[0]); }); V.sp2 = {}; },
+      item: function (it) { W.TLGAME_STARS_item(it); },
+      answer: function (r) {
+        if (!V) return; var it = r.item, d = it.d || [], k = d[0], a = String(it.a), t = V.S ? V.S.time || 0 : 0, st = TLGAME.state(), picked = st && st.round ? String(st.round.typed || '') : '';
+        var light = k === 'trace' ? a.split('|') : k === 'front' ? [d[4]] : [a];
+        if (r.ok) {
+          light.forEach(function (x) { var o = V.sp && V.sp[x]; if (o) { o.lit = 1; o.flare = t; joinLine(x); } V.sp2[x] = { lit: 1 }; });
+          var s0 = BY[light[0]]; if (s0) { V.lastAim = [FAM[s0.f].stars.filter(function (x) { return up(BY[x], V.lv); }), true]; aimAt(V.lastAim[0], true); }
+        } else {
+          var po = V.sp && V.sp[picked]; if (po) po.dim = t;
+          light.forEach(function (x) { var o = V.sp && V.sp[x]; if (o) o.flare = t; });
+          var s1 = BY[light[0]]; if (s1) aimAt([s1.t].concat(picked && BY[picked] ? [picked] : []), true);
+        }
+        V.hide = ''; repaintFlat();
+      },
+      roundEnd: function () { if (!V) return; V.hot = {}; V.hotOnly = false; var lit = Object.keys(V.sp2); if (lit.length) aimAt(lit, false); repaintFlat(); },
+      destroy: function () { if (!V) return; try { V.el.removeEventListener('pointerup', tap); } catch (e) {} if (V.S) V.S.destroy(); try { if (W.TLVoice) TLVoice.cancel(); } catch (e) {} V = null; }
+    }
+  });
+  W.TLGAME_STARS_item = function (it) {
+    if (!V) return; if (V.S && !V.S.flat && !V.sp) { V.pending = it; return; }
+    V.lv = it.lv || V.lv; var list = itemStars(it); V.hot = {}; list.forEach(function (x) { V.hot[x] = 1; }); V.hotOnly = list.length > 0;
+    V.hide = (it.d || [])[0] === 'recall' ? (BY[String(it.a)] || {}).f || '' : '';
+    V.lastAim = [list.length ? list : ['light', 'sky', 'land'], false]; aimAt(V.lastAim[0], false);
+    var q = ask(it).replace(/ \(.*\)$/, '');
+    if (W.TLVoice && q !== V.lastAsk) { V.lastAsk = q; try { TLVoice.say(q, { q: true }); } catch (e) {} }   /* the question once, when it changes: never the same line every 3 seconds */
+    repaintFlat();
+  };
+  /* a tap on a glowing star picks it, the same as its key below */
+  function tap(e) {
+    if (!V || !V.S || V.S.flat || !V.sp) return; var st = TLGAME.state(); if (!st || st.screen !== 'play' || !st.round || st.round.lock || !st.round.choices) return;
+    var r = V.S.canvas.getBoundingClientRect(), T = V.T, cam = V.S.camera, best = null, bd = 1e9;
+    Object.keys(V.hot || {}).forEach(function (t) { var o = V.sp[t]; if (!o) return; var v = o.p.clone().project(cam); if (v.z > 1) return;
+      var X = (v.x + 1) / 2 * r.width + r.left, Y = (1 - v.y) / 2 * r.height + r.top, dd = Math.hypot(X - e.clientX, Y - e.clientY); if (dd < bd) { bd = dd; best = t; } });
+    if (!best || bd > 46) return;
+    var i = st.round.choices.indexOf(best), b = i < 0 ? null : document.querySelector('#tlg [data-tlg="c"][data-c="' + i + '"]'); if (b) b.click();
+  }
+})();
+</script>
