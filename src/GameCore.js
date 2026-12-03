@@ -16,7 +16,7 @@
        gap map.
    Calls (boys; staff may look): gcMine(token, sid, game), gcStart(token, sid, game) -> a single-use round id, gcSave(token, sid, game, round). Kindergarten and Grade 1 boys: { ok:false, why:'k1' }. */
 var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
-var GC = { TAB: 'MS_Games', H: ['sid', 'game', 'json', 'updated'], CAP_CENTS: 2500, FAST_MS: 400, MIN_Q: 12, ACC: 0.9, MAX_ANS: 40, KEEP_DAYS: 21, OPEN: 5, MISS: 8, MIN_GAP_MS: 650 };
+var GC = { TAB: 'MS_Games', H: ['sid', 'game', 'json', 'updated'], CAP_CENTS: 2500, FAST_MS: 400, MIN_Q: 12, ACC: 0.9, MAX_ANS: 40, KEEP_DAYS: 21, ROUND_ACC: 0.8, OPEN: 5, MISS: 8, MIN_GAP_MS: 650 };
 
 function gcDay_() { return moneyDay_(); }   /* tests replace this with the day of their made-up clock */
 function gcNow_() { return Date.now(); }    /* and this with their made-up clock in ms */
@@ -94,6 +94,19 @@ function gcMine(token, sid, game) {
   var G = gcGame_(game); G.id = String(game);
   if (gcYoung_(sid)) return { ok: false, why: 'k1' };
   return gcView_(G, gcState_(sid, G.id), sid, gcGrade_(sid), gcDay_());
+}
+
+/* STAFF PREVIEW (2026-12-02: "unlock all the features ... so that I can go in there, I can play ... people to test them"): the Curriculum Preview
+   (?cp=1, src/CurriculumPreview.html) opens a game with EVERY level and chapter test open, for a made-up boy of the grade asked (default 5).
+   Staff session only; read-only: no state, no money, no evidence (the preview page never calls gcStart or gcSave). */
+function gcPreview(token, game, grade) {
+  sgStaff_(token);
+  var G = gcGame_(game); G.id = String(game);
+  var g = Number(grade); if (!(g >= 2 && g <= 8)) g = 5;
+  var v = gcView_(G, { lv: {}, days: {}, boss: {} }, '', g, gcDay_());
+  v.levels.forEach(function (l) { l.state = 'open'; });
+  v.cur = G.levels[0].id; v.placed = true; v.preview = true; v.today = { cents: 0, cap: GC.CAP_CENTS, rounds: 0, ms: 0 }; v.masteredSkills = [];
+  return v;
 }
 
 /* A round starts with a single-use round id from the server (review 2026-12-02: a page-made id could be resent or invented to be paid again).
@@ -222,6 +235,7 @@ function gcSave(token, sid, game, round) {
     }
     var d = st.days[day] = st.days[day] || { r: 0, ms: 0 };
     if (mode !== 'place') d.r++;
+    if (mode !== 'place' && rn >= GC.MIN_Q && rok / rn >= GC.ROUND_ACC) d.f = (d.f || 0) + 1;   /* a FULL round (12+ answers, 80%+ right): covers one thing on today's list (DailyPlan.js) */
     d.ms += answers.reduce(function (a, x) { return a + Math.min(60000, Math.max(0, Number(x && x.ms) || 0)); }, 0);
     gcPutState_(sid, G.id, st);
     if (ev.length) { var es = msTab_('evidence'); es.getRange(es.getLastRow() + 1, 1, ev.length, ev[0].length).setValues(ev); }

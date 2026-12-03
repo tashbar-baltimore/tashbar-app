@@ -12,7 +12,7 @@
      the frame may not leave for another site or open a new window; TL_TORAHGAMES_OFF = true hides it).
    - WORKSHOP (place 'workshop', no door of its own): Block Builders (door 'blockbuilders', Math level 2-4 or TEST- boys) and the Chumash & Timeline Lab
      (door 'chumashlab', grade 3 and up or TEST- boys). Both workbooks keep their own engines (BBX, CLAB).
-   - The Arena and the Pavilion open only when his work is done ("Opens when your work is done"), as the Arcade does today. The Daily Mix stays open.
+   - The Arena and the Pavilion are open all day: everything is learning, nothing is a reward (school 2026-12-02).
    Buttons only from the kit (window.TLK). Grade 2 and up only (SHK.on()). Timers run only while a game is being played; nothing is drawn by script at rest. */
 (function(){
 if(!window.SHK||window.SHC) return;
@@ -30,18 +30,8 @@ const me=()=>(typeof A!=='undefined'&&A&&A.st)||{};
 const first=()=>String(me().name||'').split(' ')[0]||'You';
 const save=()=>{ try{ if(typeof saveStudent==='function'&&A.st) saveStudent(A.st); }catch(e){} };
 
-/* ================= when the games open: his work for today is done (the same rule as the Arcade) ================= */
-function day(at){ const d=new Date(Number(at)||Date.now()); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
-function workDone(){
- try{ if(typeof K.workDone==='function') return !!K.workDone(); }catch(e){}
- try{ if(typeof window.tlDailyPlan==='function'){ const dp=window.tlDailyPlan([]); if(dp) return !!dp.open; } }catch(e){}
- if(!window.TL_MAP) return true;
- const t=day(), sk=me().skills||{}; return Object.keys(sk).filter(id=>sk[id]&&sk[id].m&&day(sk[id].at)===t).length>=3; }
-function left(){ try{ if(typeof window.tlDailyPlan==='function'){ const dp=window.tlDailyPlan([]); if(dp) return {n:dp.left,list:true}; } }catch(e){}
- const t=day(), sk=me().skills||{}; return {n:Math.max(1,3-Object.keys(sk).filter(id=>sk[id]&&sk[id].m&&day(sk[id].at)===t).length),list:false}; }
-function lockedH(extra){ const l=left();
- return card(`<div class="cy-lock">${K.has('ycb-ic-lock')?K.img('ycb-ic-lock','cy-lockic'):'<span class="cy-lockic" aria-hidden="true">🔒</span>'}<div><h2>Opens when your work is done</h2><p>${l.list?`Finish ${l.n} more thing${l.n===1?'':'s'} on today's list, then come back to play.`:`Clear ${l.n} more round${l.n===1?'':'s'} of your work, then come back to play.`}</p>${P('lock','Locked')}</div></div><div class="cy-row">${M('Go to my work','data-cy="towork"')}</div>`,'cy-glow')+(extra||''); }
-function toWork(id){ K.close(id,'home'); }   /* his work is on the home */
+/* EVERYTHING IS LEARNING (school 2026-12-02: "there are no arcade games anywhere. evrything is educational"): the Arena and the Pavilion
+   are open all day, never a reward locked behind his list. */
 
 /* ================= one page per place; its inner screens redraw it (the round Back appears only on an inner screen) ================= */
 const PG={};
@@ -58,7 +48,7 @@ function tone(f,w,d,v,ty){ try{ if(!sndOn()) return; AX=AX||new (window.AudioCon
 /* 2026-12-01 sound everywhere: each moment tries the shared library (TLK.sfx) first; the old tones stay as the fallback */
 const LX=(n,o)=>{ try{ return !!(window.TLK&&TLK.sfx&&TLK.sfx(n,o)); }catch(e){ return false; } };
 const FX={ ding(){ if(LX('right')) return; tone(880,0,.15,.08); tone(1320,.08,.25,.07); }, buzz(){ if(LX('wrong')) return; tone(170,0,.3,.08,'sawtooth'); }, tick(){ if(LX('tick')) return; tone(660,0,.08,.05,'square'); }, go(){ if(LX('level')) return; tone(523,0,.12,.09); tone(784,.1,.3,.09); },
- them(){ if(LX('tile',{v:.6})) return; tone(392,0,.1,.04); tone(523,.07,.12,.04); }, fan(){ if(LX('done')) return; [523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.11,.3,.08)); }, drum(){ if(LX('dice')) return; for(let i=0;i<14;i++) tone(110+(i%2)*20,i*.07,.09,.1,'square'); }, stamp(){ if(LX('thunk')) return; tone(90,0,.25,.12,'square'); } };
+ them(){ if(LX('tile',{v:.6})) return; tone(392,0,.1,.04); tone(523,.07,.12,.04); }, fan(){ if(LX('fanfare')||LX('done')) return; [523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.11,.3,.08)); }, drum(){ if(LX('dice')) return; for(let i=0;i<14;i++) tone(110+(i%2)*20,i*.07,.09,.1,'square'); }, stamp(){ if(LX('thunk')) return; tone(90,0,.25,.12,'square'); } };
 /* an answer list: buttons while he can answer; after it, the same list as information (right one marked), never a button */
 function opts(q,attr,picked,hide){ const LT='ABCDEF';
  if(picked&&!picked.pending) return `<div class="cy-ops cy-done">${q.o.map((o,k)=>{ const r=k===picked.right, w=k===picked.c&&!picked.ok; return `<div class="cy-opi${r?' cy-r':''}${w?' cy-w':''}"><span class="cy-lt">${LT[k]}</span><span>${E(o)}</span>${r?P('prog','✓ Right answer'):w?P('lock','Your answer'):''}</div>`; }).join('')}</div>`;
@@ -113,8 +103,8 @@ const C=(fn,...a)=>{ const g=R.gen; return K.call(fn,...a).then(v=>g===R.gen?v:n
 function loadStats(){ C('arMyStats').then(s=>{ R.stats=s; if(R.v==='home') aDraw(); }).catch(()=>{}); }
 function cfLoad(){ C('arCfList').then(x=>{ R.cfl=x; if(R.v==='home') aDraw(); }).catch(()=>{}); }
 const ADEF={scene:'ycw-c-arena',title:'Chavrusa Arena',onBack:()=>aAct('home'),onClose:()=>{ stopAll(); R.gen++; R.m=null; R.g=null; }};
-function aOpen(){ if(!K.on()) return; ADEF.icon=icon('ycw-ic-arena','ycb-ic-duels'); if(!workDone()){ R.v='locked'; view('arena',ADEF,false,lockedH()); return; } reset(); aDraw(); loadStats(); cfLoad(); try{ if(LX('enter')) return; SND.tap&&SND.tap(); }catch(e){} }
-function aDraw(){ if(R.v==='locked') return; const v=R.v, inner=['home','play','count'].indexOf(v)<0;
+function aOpen(){ if(!K.on()) return; ADEF.icon=icon('ycw-ic-arena','ycb-ic-duels'); reset(); aDraw(); loadStats(); cfLoad(); try{ if(LX('enter')) return; SND.tap&&SND.tap(); }catch(e){} }
+function aDraw(){ const v=R.v, inner=['home','play','count'].indexOf(v)<0;
  const H={home:homeH,subj:subjH,topic:topicH,wait:waitH,join:joinH,count:countH,play:playH,waitEnd:waitEndH,done:doneH,pp:ppH,class:classH,cf:cfH,cfdone:cfDoneH}[v]||homeH;
  const keep=(v==='topic'||v==='done'||v==='play')&&R.lastV===v; R.lastV=v;
  if(!document.getElementById('shk-arena')&&R.started) return; R.started=true;
@@ -162,16 +152,16 @@ function joinH(){ const n=R.mode==='cfjoin'?5:4, c=(R.code+'·····').slice(0
  return card(`<h2 class="cy-c">${R.mode==='class'?'Type the code on the board':R.mode==='cfjoin'?'Type the challenge code':"Type your chavrusa's code"}</h2>${codeH(c)}<div class="cy-keys">${[1,2,3,4,5,6,7,8,9].map(k=>Q(String(k),`data-cy="key" data-k="${k}"`,'cy-key')).join('')}${Q('Delete','data-cy="key" data-k="del"','cy-key')}${Q('0','data-cy="key" data-k="0"','cy-key')}${M('Join','data-cy="key" data-k="ok"','cy-key')}</div><p class="cy-sm cy-c">You can also type the numbers on the keyboard.</p>`); }
 function countH(){ const s=Math.max(0,Math.ceil(((R.m.start||0)-(R.m.now||Date.now()))/1000));
  if(R.cntT) clearTimeout(R.cntT);
- if(s<=0) R.cntT=setTimeout(()=>{ R.cntT=null; if(R.v!=='count') return; Object.assign(R,{v:'play',i:0,picked:{},tried:{},ltWarn:0,stk:0,lead:0,prevThem:0}); FX.go(); aDraw(); banner('arena',R.m.mode==='lightning'?'⚡ Lightning! Go go go!':'Go!'); if(R.m.mode==='lightning') ltStart(); },60);
- else { FX.tick(); R.cntT=setTimeout(()=>{ R.cntT=null; if(R.v==='count'){ R.m.now=(R.m.now||Date.now())+1000; aDraw(); } },1000); }
+ if(s<=0) R.cntT=setTimeout(()=>{ R.cntT=null; if(R.v!=='count') return; Object.assign(R,{v:'play',i:0,picked:{},tried:{},ltWarn:0,stk:0,lead:0,prevThem:0,cdSaid:null}); FX.go(); setTimeout(()=>LX('go'),500); aDraw(); banner('arena',R.m.mode==='lightning'?'⚡ Lightning! Go go go!':'Go!'); if(R.m.mode==='lightning') ltStart(); },60);
+ else { if(R.cdSaid!==s){ R.cdSaid=s; if(!(s<=10&&window.TLK&&TLK.count&&TLK.count(s))) FX.tick(); } R.cntT=setTimeout(()=>{ R.cntT=null; if(R.v==='count'){ R.m.now=(R.m.now||Date.now())+1000; aDraw(); } },1000); }
  return card(`<div class="cy-board">${pod('me',R.m.me.name,'🔵',{av:R.av})}<div class="cy-vs cy-vsbig">VS</div>${pod('them',R.m.them?R.m.them.name:'','🔴',{av:R.m.them&&R.m.them.av})}</div><div class="cy-count" aria-live="assertive"><b class="cy-pop">${s>0?s:'Go!'}</b></div><div class="cy-ks cy-c">${KS}</div>`,'cy-glow'); }
 function lights(n,done,mine){ let h=''; for(let i=0;i<n;i++){ let c=''; if(mine){ const p=R.picked[i]; if(p&&!p.pending) c=p.ok?'on':'no'; } else if(i<done) c='did'; h+=`<i class="${c}"></i>`; } return `<div class="cy-lights" aria-hidden="true">${h}</div>`; }
 function ltLeft(){ const m=R.m; if(!m||m.mode!=='lightning') return null; return Math.max(0,(m.start||0)+(m.limit||75000)-(Date.now()+(R.off||0))); }
 function fuseH(){ const t=ltLeft(); if(t==null) return ''; return `<div class="cy-fuse${t<15000?' hot':''}"><i id="cy-fuse" style="width:${Math.round(100*t/(R.m.limit||75000))}%"></i><b id="cy-fuset">⚡ ${Math.ceil(t/1000)}s</b></div>`; }
 function ltStart(){ if(R.ltTick) clearInterval(R.ltTick); R.ltTick=setInterval(()=>{ const t=ltLeft(); if(t==null||!document.getElementById('shk-arena')){ clearInterval(R.ltTick); R.ltTick=null; return; }
   const f=document.getElementById('cy-fuse'), x=document.getElementById('cy-fuset'); if(f) f.style.width=Math.round(100*t/(R.m.limit||75000))+'%'; if(x) x.textContent='⚡ '+Math.ceil(t/1000)+'s';
-  if(t<=10000&&!R.ltWarn){ R.ltWarn=1; banner('arena','⏰ 10 seconds!','pink'); FX.tick(); }
-  if(t<=0&&R.v==='play'){ R.v='waitEnd'; banner('arena','⏱️ Time!'); FX.buzz(); clearInterval(R.ltTick); R.ltTick=null; aDraw(); } },250); }
+  if(t<=10000&&!R.ltWarn){ R.ltWarn=1; banner('arena','⏰ 10 seconds!','pink'); FX.tick(); LX('hurry'); }
+  if(t<=0&&R.v==='play'){ R.v='waitEnd'; banner('arena','⏱️ Time!'); if(!LX('bell')) FX.buzz(); setTimeout(()=>LX('timeOver'),450); clearInterval(R.ltTick); R.ltTick=null; aDraw(); } },250); }
 function vsH(){ const m=R.m, mm=m.me, th=m.them||{name:'',done:0,score:0};
  return `<div class="cy-board cy-live">${pod('me',mm.name+' (you)',mm.score,{av:mm.av||R.av,lead:mm.score>th.score,id:'cy-me',under:lights(m.n,mm.done,true)+(R.stk>=3?P('rank','🔥 '+R.stk+' in a row!'):'')})}<div class="cy-vs">VS</div>${pod('them',th.name,th.score,{av:th.av,lead:th.score>mm.score,id:'cy-them',under:lights(m.n,th.done,false)+P('prog',th.done+' of '+m.n+' answered')})}</div>${fuseH()}`; }
 function pwH(){ const u=(R.m.me&&R.m.me.pu)||{}, i=R.i, done=!!R.picked[i];
@@ -183,7 +173,7 @@ function playH(){ const m=R.m, q=m.qs&&m.qs[R.i]; if(!q) return ''; const pk=R.p
 function waitEndH(){ return vsH()+card(`<h2 class="cy-c">${R.m.mode==='lightning'&&ltLeft()===0?'⏱️ Time!':'You finished! 🎤'}</h2><p class="cy-c">Waiting for ${E(R.m.them?R.m.them.name:'your chavrusa')}…</p>`)+cheerH(); }
 function rvH(x){ return `<div class="cy-rv"><div>${E(x.q)}</div>${x.pic?`<div class="cy-pic">${E(x.pic)}</div>`:''}${P('prog','✓ '+x.o[x.a])}</div>`; }
 function doneH(){ const m=R.m, r=m.res||{}, won=!r.tie&&r.winner===me().id;
- if(!R.reveal){ R.reveal=1; FX.drum(); setTimeout(()=>{ R.reveal=2; if(R.v==='done'){ aDraw(); if(won||r.tie){ FX.fan(); confetti('arena',won?120:60); } } },1700); }
+ if(!R.reveal){ R.reveal=1; FX.drum(); setTimeout(()=>{ R.reveal=2; if(R.v==='done'){ aDraw(); if(won||r.tie){ FX.fan(); confetti('arena',won?120:60); } if(r.tie) setTimeout(()=>LX('tie'),900); } },1700); }
  if(R.reveal===1) return card(`<div class="cy-drum"><h2>And the winner is…</h2><div class="cy-pop" aria-hidden="true">🥁</div></div>`,'cy-glow');
  const myS=m.host?r.hs:r.gs, thS=m.host?r.gs:r.hs, other=m.them?m.them.name:'your chavrusa', pts=1+(r.tie?1:(won?3:0)), sk=m.shake||{};
  let h=card(`<div class="cy-win"><div class="cy-trophy cy-pop" aria-hidden="true">${r.tie?'🤝':won?'🏆':'🎖️'}</div><h2>${r.tie?'A tie! Two chachamim!':won?'You win! Yasher koach!':E(other)+' wins this round!'}</h2>
@@ -256,7 +246,7 @@ function themEv(){ try{ const m=R.m; if(!m||!m.them||(R.v!=='play'&&R.v!=='waitE
  R.lead=lead; }catch(e){} }
 function cheersIn(Lc){ (Lc||[]).forEach(c=>{ if(R.seenCh[c.id]) return; R.seenCh[c.id]=1; if(Date.now()+(R.off||0)-c.t>15000) return; const X=CHEERS[c.k]; if(!X) return; banner('arena',X[0]+' '+c.from+': '+X[1],'ok'); FX.them(); }); }
 function aAct(a,b){ R.err='';
- if(a==='towork') return toWork('arena');
+
  if(a==='home'){ stopAll(); R.cf=null; R.g=null; R.m=null; R.pp=null; R.v='home'; aDraw(); loadStats(); cfLoad(); return; }
  if(a==='new'){ R.mode='live'; R.v='subj'; return aDraw(); }
  if(a==='ppnew'){ R.mode='pp'; R.pp={step:'names',n:[first()==='You'?'Player 1':first(),'']}; R.v='pp'; return aDraw(); }
@@ -288,12 +278,12 @@ function aAct(a,b){ R.err='';
   C('arAnswer',R.m.code,i,c).then(r=>{ R.busy=false;
    if(r.retry){ delete R.picked[i]; R.tried[i]=c; R.m=Object.assign(R.m,r.view); FX.buzz(); banner('arena','🛡️ Second chance! Try again'); aDraw(); return; }
    const dbl=r.ok&&R.m.me&&R.m.me.pu&&R.m.me.pu.x2At===i; R.picked[i]={c,ok:!!r.ok,right:r.right}; R.m=Object.assign(R.m,r.view); ev(R.m.qs[i].id,r.ok,R.m.qs[i].q); R.stk=r.ok?(R.stk||0)+1:0;
-   if(r.ok){ FX.ding(); banner('arena',dbl?'⚡ Double! +2':R.stk>=5?'🌟 Unstoppable! '+R.stk+' in a row!':R.stk>=3?'🔥 '+R.stk+' in a row!':pick(OK_W),'ok'); if(R.stk===5) confetti('arena',40); } else { FX.buzz(); banner('arena',pick(NO_W),'no'); }
+   if(r.ok){ if(!(dbl&&LX('arcadeUp'))) FX.ding(); banner('arena',dbl?'⚡ Double! +2':R.stk>=5?'🌟 Unstoppable! '+R.stk+' in a row!':R.stk>=3?'🔥 '+R.stk+' in a row!':pick(OK_W),'ok'); if(R.stk===5) confetti('arena',40); } else { FX.buzz(); banner('arena',pick(NO_W),'no'); }
    aDraw(); themEv();
    setTimeout(()=>{ if(R.v!=='play') return; if(R.i<R.m.n-1){ R.i++; if(R.i===R.m.n-1&&R.m.mode!=='lightning') setTimeout(()=>banner('arena','🎯 Final question!','pink'),200); aDraw(); } else { R.v=R.m.state==='done'?'done':'waitEnd'; R.reveal=0; if(R.v==='done'){ loadStats(); save(); } aDraw(); } },R.m.mode==='lightning'?650:1300);
   }).catch(err=>{ R.busy=false; delete R.picked[i]; R.err=msg(err); aDraw(); }); return; }
  if(a==='pw'){ const k=b.dataset.k, i=R.i; if(R.busy||!R.m||R.picked[i]) return; R.busy=true; C('arPower',R.m.code,k,i).then(r=>{ R.busy=false; if(r&&r.view) R.m=Object.assign(R.m,r.view);
-   if(r&&r.ok){ FX.go(); banner('arena',k==='split'?'✂️ Split! Wrong answers gone':k==='sh'?'🛡️ Second chance is on':'⚡ Double is on: get it right for +2!'); } aDraw(); }).catch(err=>{ R.busy=false; R.err=msg(err); aDraw(); }); return; }
+   if(r&&r.ok){ if(!LX('arcadeUp')) FX.go(); banner('arena',k==='split'?'✂️ Split! Wrong answers gone':k==='sh'?'🛡️ Second chance is on':'⚡ Double is on: get it right for +2!'); } aDraw(); }).catch(err=>{ R.busy=false; R.err=msg(err); aDraw(); }); return; }
  if(a==='cheer'){ if(!R.m) return; const k=b.dataset.k; C('arCheer',R.m.code,k).then(r=>{ if(r&&r.ok) banner('arena','Sent: '+CHEERS[k][0]+' '+CHEERS[k][1],'ok'); }).catch(()=>{}); return; }
  if(a==='shake'){ if(R.busy||!R.m) return; R.busy=true; C('arShake',R.m.code).then(r=>{ R.busy=false; if(r&&r.view) R.m=Object.assign(R.m,r.view); else { R.m.shake=Object.assign({},R.m.shake,{me:true}); } FX.ding(); if(r&&r.done&&!R.shookFx){ R.shookFx=1; confetti('arena',50); FX.fan(); loadStats(); } else if(!R.poll) startPoll(); aDraw(); }).catch(err=>{ R.busy=false; R.err=msg(err); aDraw(); }); return; }
  if(a==='taught'){ if(R.busy||!R.m) return; R.busy=true; C('arTeach',R.m.code).then(()=>{ R.busy=false; R.m.taught=true; aDraw(); }).catch(err=>{ R.busy=false; R.err=msg(err); aDraw(); }); return; }
@@ -302,11 +292,11 @@ function aAct(a,b){ R.err='';
   if(Ls.ids&&Ls.ids.length) goWith(build(Ls.ids,10),Ls.label.replace(/ · Makshan$/,''),true); return; }
  if(a==='cfans'){ const c=R.cf; if(!c) return; const i=c.i; if(c.picked[i]||R.busy) return; const k=+b.dataset.k; R.busy=true; c.picked[i]={c:k,pending:true}; b.disabled=true;
   C('arCfAns',c.code,i,k).then(r=>{ R.busy=false; c.picked[i]={c:k,ok:!!r.ok,right:r.right}; ev(c.qs[i].id,r.ok,c.qs[i].q); if(r.ok){ FX.ding(); banner('arena',pick(OK_W),'ok'); } else { FX.buzz(); banner('arena',pick(NO_W),'no'); } aDraw();
-   setTimeout(()=>{ if(R.v!=='cf') return; if(c.i<c.qs.length-1){ c.i++; aDraw(); } else C('arCfDone',c.code).then(x=>{ R.cfr=x; R.v='cfdone'; if(R.cfTick){ clearInterval(R.cfTick); R.cfTick=null; } loadStats(); save(); aDraw(); }).catch(err=>{ R.err=msg(err); aDraw(); }); },900);
+   setTimeout(()=>{ if(R.v!=='cf') return; if(c.i<c.qs.length-1){ c.i++; aDraw(); } else C('arCfDone',c.code).then(x=>{ R.cfr=x; R.v='cfdone'; if(x&&x.winner==='tie') LX('tie'); if(R.cfTick){ clearInterval(R.cfTick); R.cfTick=null; } loadStats(); save(); aDraw(); }).catch(err=>{ R.err=msg(err); aDraw(); }); },900);
   }).catch(err=>{ R.busy=false; delete c.picked[i]; R.err=msg(err); aDraw(); }); return; }
  if(a==='cans'){ const g=R.g; if(!g||!g.q||(g.me&&g.me.mine)||R.busy) return; R.busy=true; const c=+b.dataset.k; g.me=g.me||{}; g.me.mine={c}; aDraw(); C('chAnswer',g.code,g.i,c).then(v=>{ R.busy=false; R.g=v; aDraw(); }).catch(err=>{ R.busy=false; R.err=msg(err); aDraw(); }); return; }
  if(a==='ppans'){ const p=R.pp; if(!p||p.pick) return; const c=+b.dataset.k, q=p.qs[p.i], ok=c===q.a; p.pick={c,ok,right:q.a}; p.c[p.p][p.i]=c; if(ok) p.s[p.p]++; if(p.p===0) ev(q.id,ok,q.q); if(ok){ FX.ding(); banner('arena',pick(OK_W),'ok'); } else { FX.buzz(); banner('arena',pick(NO_W),'no'); } aDraw();
-  setTimeout(()=>{ p.pick=null; if(p.i<p.qs.length-1) p.i++; else if(p.p===0){ p.p=1; p.i=0; p.step='pass'; } else { p.step='done'; FX.fan(); confetti('arena',80); save(); } if(R.v==='pp') aDraw(); },1100); return; }
+  setTimeout(()=>{ p.pick=null; if(p.i<p.qs.length-1) p.i++; else if(p.p===0){ p.p=1; p.i=0; p.step='pass'; } else { p.step='done'; FX.fan(); confetti('arena',80); save(); if(p.s[0]===p.s[1]) setTimeout(()=>LX('tie'),900); } if(R.v==='pp') aDraw(); },1100); return; }
  if(a==='ppnext'){ R.pp.step='play'; return aDraw(); }
  if(a==='lesson') return K.openLesson(b.dataset.id);
 }
@@ -319,11 +309,15 @@ function mdOk(){ return !window.TL_MD_OFF&&!!window.TL_MD; }
 function kqOk(){ return typeof window.tlKinderKriyah==='function'; }
 function gOpen(){ if(!K.on()) return; GDEF.icon=icon('ycw-ic-games','ycw-ic-detective'); G.v='menu'; gDraw(); }
 function gDraw(){ const back=G.v!=='menu'; view('games',GDEF,back,`<div class="cy-wrap cy-pav">${G.v==='menu'?menuH():G.v==='tg'?tgH():mdH()}</div>`,G.v==='md'&&G.keep); G.keep=false; }
+/* EVERY LEARNING GAME HAS A DOOR HERE (Games G-DOORS, school 2026-12-02: "this games should be curriculum ... this goes for all games"):
+   each game on the game core (TLGAME.list) is a tile at the top of the Pavilion; it opens the game itself and counts like any of his learning. */
+function lgList(){ try{ return (window.TLGAME&&typeof TLGAME.list==='function')?TLGAME.list():[]; }catch(e){ return []; } }
+function lgTiles(){ return lgList().map(g=>tile(g.icon||'🎮',g.name,g.blurb||'','data-cy="lg" data-id="'+E(g.id)+'"',g.subj?P('subj',g.subj):'')).join(''); }
 function mixTile(){ const d=mixDue(); if(!d.length) return ''; return tile('🔀','Daily Mix',d.length+' skill'+(d.length===1?'':'s')+' you already know: keep them strong','data-cy="mix"',P('now','Today'));}
-function menuH(){ if(!workDone()){ const mx=mixTile(); return lockedH(mx?`<div class="shk-tiles cy-menu">${mx}</div>`:''); }
+function menuH(){
  const best=mdBest();
  return card(`<div class="cy-hero"><div class="cy-medal" aria-hidden="true">🎪</div><div class="cy-grow"><h2>Play and learn</h2><p>Every right answer still counts.</p></div></div>`,'cy-glow')
-  +`<div class="shk-tiles cy-menu">${mdOk()?tile(icon('ycw-ic-detective','🕵️'),'Mistake Detective','Spot it. Fix it. Prove it. 6 cases from your lessons.','data-cy="md"',best?P('rank','Your best: ⭐ '+best):''):''}${kqOk()?tile(icon('ycw-ic-kodesh','📜'),'Kodesh Quest','Games at every Kodesh level: letters, brachos, pesukim, the parsha and more','data-cy="kq"',P('subj','Kodesh')):''}${tgOk()?tile('🎮','Torah Games','Chumash, Gemara, nekudos and more from TorahGames.org','data-cy="tg"',P('subj','Kodesh')):''}${mixTile()}${typeof window.tlJokeBook==='function'?tile('😂','My Joke Book','Every joke you cracked after a lesson','data-cy="jokes"'):''}</div>`
+  +`<div class="shk-tiles cy-menu">${lgTiles()}${mdOk()?tile(icon('ycw-ic-detective','🕵️'),'Mistake Detective','Spot it. Fix it. Prove it. 6 cases from your lessons.','data-cy="md"',best?P('rank','Your best: ⭐ '+best):''):''}${kqOk()?tile(icon('ycw-ic-kodesh','📜'),'Kodesh Quest','Games at every Kodesh level: letters, brachos, pesukim, the parsha and more','data-cy="kq"',P('subj','Kodesh')):''}${tgOk()?tile('🎮','Torah Games','Chumash, Gemara, nekudos and more from TorahGames.org','data-cy="tg"',P('subj','Kodesh')):''}${mixTile()}${typeof window.tlJokeBook==='function'?tile('😂','My Joke Book','Every joke you cracked after a lesson','data-cy="jokes"'):''}</div>`
   +(kqOk()?`<div class="cy-row">${Q('Kodesh Quest: only the Kodesh lands','data-cy="kqk"')}</div>`:''); }
 /* TORAH GAMES (2026-11-30): the free games of TorahGames.org (Rabbi Shmuel Kaufmann, Montreal), linked, not copied. Each one plays in a
    sealed frame (sandbox: scripts and its own saved progress only; it can never take the Chromebook to another site or open a window, so the
@@ -384,12 +378,13 @@ function mdAns(k,b){ const D=G.md, c=D.list[D.i], A1=D.ans; if(A1[k]!=null) retu
  const last=(k==='s3'); if(!last){ if((k==='s1'&&A1.s1===c.trap)||(k==='s2'&&norm(c.fix[A1.s2])===norm(c.right))) FX.ding(); else FX.buzz(); }
  G.keep=true; gDraw(); try{ const el=document.getElementById('shk-games'); el.scrollTo({top:el.scrollHeight,behavior:RM()?'auto':'smooth'}); }catch(e){} }
 function gAct(a,b){
- if(a==='towork') return toWork('games');
+
  if(a==='menu'){ G.v='menu'; return gDraw(); }
  if(a==='md'||a==='mdgo'){ if(a==='md'||!G.md||G.md.step==='end') return mdStart(); G.md.step=1; return gDraw(); }
- if(a==='mdnext'){ const D=G.md; D.i++; D.ans={}; if(D.i>=D.list.length){ D.step='end'; const b0=mdBest(); D.newBest=D.pts>b0&&b0>0; if(D.pts>b0){ try{ localStorage.setItem(bestKey(),String(D.pts)); }catch(e){} } FX.fan(); confetti('games',50); } return gDraw(); }
+ if(a==='mdnext'){ const D=G.md; D.i++; D.ans={}; if(D.i>=D.list.length){ D.step='end'; const b0=mdBest(); D.newBest=D.pts>b0&&b0>0; if(D.pts>b0){ try{ localStorage.setItem(bestKey(),String(D.pts)); }catch(e){} } FX.fan(); confetti('games',50); if(D.newBest) setTimeout(()=>LX('best'),900); } return gDraw(); }
  if(a==='s1'||a==='s2'||a==='s3') return mdAns(a,b);
  if(a==='say'){ const c=G.md&&G.md.list&&G.md.list[G.md.i]; if(c) say(c.q+'. '+c.who+' answered: '+c.shown); return; }
+ if(a==='lg'){ const id=b.dataset.id; try{ if(window.TLGAME&&TLGAME.has(id)) TLGAME.open(id,{from:'pavilion'}); }catch(e){ console.error('game',e); } return; }
  if(a==='mix'){ K.closeAll(); try{ TLREVIEW.startMix(); }catch(e){ console.error('Daily Mix',e); } return; }
  if(a==='jokes'){ try{ window.tlJokeBook(); }catch(e){ console.error('Joke Book',e); } return; }   /* the Joke Book's one door (it was only on the old home) */
  if(a==='kq'||a==='kqk'){ K.closeAll(); try{ window.tlKinderKriyah(a==='kqk'?{kodesh:true}:undefined); }catch(e){ console.error('Kodesh Quest',e); } return; }
@@ -410,9 +405,9 @@ function wAct(a){ if(a==='bb'){ K.closeAll(); try{ BBX.openBook(); }catch(e){ co
 
 /* ================= the places (docs/SHELL-CONTRACT.md) ================= */
 K.place({id:'arena',name:'Chavrusa Arena',world:'c',icon:icon('ycw-ic-arena','ycb-ic-duels'),scene:'ycw-c-arena',door:'arena',order:60,
- sub:()=>workDone()?'Duel a chavrusa in any subject':'Opens when your work is done', pill:()=>workDone()?(R.stats?P('rank',title(R.stats.pts).t[1]+' · '+R.stats.pts+' points'):''):P('lock','Locked'), show:()=>K.on(), open:aOpen});
+ sub:()=>'Duel a chavrusa in any subject', pill:()=>R.stats?P('rank',title(R.stats.pts).t[1]+' · '+R.stats.pts+' points'):'', show:()=>K.on(), open:aOpen});
 K.place({id:'games',name:'Game Pavilion',world:'c',icon:icon('ycw-ic-games','ycw-ic-detective'),scene:'ycw-c-pavilion',door:'games',order:61,
- sub:()=>workDone()?'Mistake Detective, Kodesh Quest and Torah Games':'Opens when your work is done', pill:()=>workDone()?'':P('lock','Locked'), show:()=>K.on()&&(mdOk()||kqOk()), open:gOpen});
+ sub:()=>lgList().map(g=>g.name).concat(['Mistake Detective','Kodesh Quest and Torah Games']).join(', '), show:()=>K.on()&&(lgList().length>0||mdOk()||kqOk()), open:gOpen});
 K.place({id:'workshop',name:'The Workshop',world:'c',icon:icon('ycw-ic-blocks','🛠️'),scene:'ycw-c-workshop',order:62,
  sub:()=>[bbOk()?'Block Builders':'',clOk()?'Chumash Lab':''].filter(Boolean).join(' and '), show:()=>K.on()&&(bbOk()||clOk()), open:wOpen});
 
@@ -505,6 +500,6 @@ document.addEventListener('keydown',e=>{ const open=K.open, top=open[open.length
 @keyframes cy-fall{to{transform:translate3d(0,105vh,0) rotate(540deg)}}
 @media (max-width:600px){.cy-menu,.cy-tg{grid-template-columns:1fr 1fr}.cy-hero{gap:12px}.cy-medal{width:60px;height:60px;font-size:34px}.cy-code b{width:52px;height:66px;font-size:36px}.cy-sc{font-size:36px}.cy-board{gap:6px}.cy-pod{padding:12px 6px}.cy-vs{font-size:20px}.cy-count b{font-size:84px}.cy-pw{grid-template-columns:1fr}.cy-pwi{grid-template-columns:auto auto 1fr;justify-items:start;align-items:center;text-align:left}.cy-banner{font-size:18px;bottom:20px}}
 @media (prefers-reduced-motion:reduce){.cy-medal,.cy-crown,.cy-pop,.cy-stampgo,.cy-banner{animation:none!important}.cy-bar i,.cy-fuse i{transition:none}}`; document.head.appendChild(s); })();
-window.SHC={workDone,arena:R,md:G,bbOk,clOk,build,skillsBy};
+window.SHC={arena:R,md:G,bbOk,clOk,build,skillsBy};
 })();
 </script>

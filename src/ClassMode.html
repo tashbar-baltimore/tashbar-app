@@ -556,7 +556,7 @@ function close(){ const done=()=>{ Q.open=false; const h=document.getElementById
   if(Q.dirty&&Q.edit) save(false).then(done,done); else done(); }
 function open(id,title){ css(); Object.assign(Q,{open:true,id,title:title||'',sheet:null,work:null,page:0,tool:'pen',color:'#111827',edit:true,status:'new',dirty:false,saving:false,imgs:{},undo:[]});
   host().innerHTML=`<div class="ysbar">${K()?K().x('data-ys="close"','tl','Close'):''}<h2>${E(title||'Worksheet')}</h2></div><div class="ysload">Opening your worksheet…</div>`;
-  run('ycSheetOpen',SRV.token,id).then(r=>{ if(!Q.open||Q.id!==id) return; Q.sheet=r.sheet; Q.work=r.work&&Array.isArray(r.work.pages)?r.work:{v:1,pages:[]}; Q.edit=!!r.canEdit; Q.status=r.status; draw(); })
+  run('ycSheetOpen',SRV.token,id).then(r=>{ if(!Q.open||Q.id!==id) return; Q.sheet=r.sheet; Q.work=r.work&&Array.isArray(r.work.pages)?r.work:{v:1,pages:[]}; Q.edit=!!r.canEdit; Q.status=r.status; draw(); tmS('paper'); })
    .catch(e=>{ host().innerHTML=`<div class="ysbar">${K()?K().x('data-ys="close"','tl','Close'):''}<h2>${E(title||'Worksheet')}</h2></div><div class="ysload">${E(String(e&&e.message||e).replace(/^Error:\s*/,''))}</div>`; }); }
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('#ysheet [data-ys]'); if(!b) return; const a=b.dataset.ys; try{ SND.tap(); }catch(x){}
   if(a==='close') return close();
