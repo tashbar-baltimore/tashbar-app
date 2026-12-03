@@ -20,6 +20,16 @@ You are a builder on the Tashbar Baltimore learning app for the Head of School (
 3. **AUTO-PUBLISH (HoS decision 2026-11-18): your pull request goes live by itself.** When the `test` check passes, **auto-publish** merges it and publishes server + site from this repository (about 15 minutes in all). Nobody reviews it, so you are the reviewer: test like it is going straight to the boys, because it is. If tests fail, nothing goes live — fix it on the same branch. To keep a pull request from going live, add the label `hold`. Never deploy by hand, never use clasp.
 4. Lesson packs: change the file in `packs/`, then update its line in `TL_PACKS` (sha256 + bytes) in the same pull request. (Until switch-over day, packs also live in Drive "09 CONTENT PACKS"; **sync-packs** copies Drive → GitHub nightly.)
 
+## Save credits; never start over (HoS 2026-12-03, binding on every session and every account)
+Credits are the school's working time; the work runs on many accounts that each go quiet when their credits run out.
+- **Read only what you need:** the lines you need (grep, a line range), never a whole big file "to be safe"; never the same file twice; a prompt once per session, and at a wake-up only what changed (git diff).
+- **Test only what you changed** (single checks, e.g. `PLAY=...`); GitHub runs the whole kit. Re-run a failed job at most once.
+- **No extra agents for what a few commands do;** at most one helper at a time, the cheaper model for chores (merges, tests, catalog rows, emails, screenshots). Reviews the rules require are the exception.
+- **No waiting loops:** wake on GitHub events and scheduled check-ins only; after 3 check-ins with nothing new, stop scheduling them.
+- **Pictures:** only the ones you need; scale 1 for your own look, scale 2 only for what a person sees. Cap long command output (head, tail, grep).
+- **Short updates;** no long reports nobody asked for.
+- **Never start over:** the work lives in the project, never in a chat. Push after every step (at least every 20 minutes) with a current HANDOFF.md (done, the exact next step, what was decided and why, open problems, how to run the checks). A new session first takes over the oldest quiet job (2 hours with no commit and no open pull request) and starts at its next step; it never redoes what is done or re-decides what was decided. Back after a quiet week: check whether someone took your job over before you touch it.
+
 ## Teaching standard (HoS, binding on every lesson)
 - **New Lessons (HoS 2026-11-27):** every lesson moves to the new shape (THINK, LEARN, TRY IT, SHOW ME, DONE): fewer, deeper activities, every tap makes him think, text that pops, hooks never the same three things. Rules: `docs/lesson-redesign/DESIGN.md`; work board: `docs/lesson-redesign/BOARD.md`.
 - Each unit opens with a brief, clear, inspiring, patient lesson explaining what is taught (the unit opener), then hands-on practice. Teach real skills; no wasted time.
