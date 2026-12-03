@@ -269,6 +269,32 @@ async function page(pg) {
             if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000)) || !/Hook line 20 of 20/.test((Q('#tlg .tlg-panel') || {}).innerText || '')) bad('hooks: endLines must add its lines to the end card');
           }
           TLGAME.close(); await sleep(100);
+          /* 3b2. CHOICES and a game's own words (G-E1W, docs/games/CORE-API.md): big key tiles instead of the pad, a tap (or the key 1-4) is the
+             answer, a miss names his pick and marks the right tile; the core's screens use the game's words (door, lock), never "bridge" */
+          TLGAME.register({ id: 'choicetest', name: 'Choice test', input: 'choices', answer: (lv, d) => d[0] + d[1], choices: it => [String(it.a), String(Number(it.a) + 1), String(Number(it.a) + 2)],
+            words: { level: 'door', Level: 'Door', levels: 'doors', unit: 'lock', units: 'locks', Units: 'Locks', item: 'word', trail: 'tower', build: 'Open', builds: 'opens', built: 'opened', crossed: 'Door open!', higher: 'The tower wakes up!', rule: 'Each right key turns a lock. 20 locks open the door.' },
+            show: it => ({ html: 'Pick: <b>' + it.d[0] + '</b> and ' + it.d[1] + ' make {in}', say: 'pick', long: true, tag: 'Twin lock' }), missSay: it => 'Choice miss ' + it.a, howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+          TLGAME.open('choicetest', { from: 'test' });
+          if (!(await waitFor(() => Q('#tlg [data-tlg="play"]')))) bad('choices: the map did not open');
+          else {
+            const mapTxt = Q('#tlg .tlg-panel').innerText;
+            if (!/^Open: /.test(Q('#tlg [data-tlg="play"]').textContent.trim()) || /bridge|stone/i.test(mapTxt) || !/20 locks open the door/.test(mapTxt)) bad('choices: the map must use the game\'s own words (got "' + mapTxt.replace(/\s+/g, ' ').slice(0, 160) + '")');
+            tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+            const tiles = document.querySelectorAll('#tlg .tlg-keys [data-tlg="c"]').length;
+            if (tiles !== 3 || Q('#tlg [data-tlg="k"]')) bad('choices: the play screen shows the 3 key tiles and no number pad (got ' + tiles + ' tiles)');
+            if (!Q('#tlg .tlg-q.long b') || !Q('#tlg .tlg-tag') || !/Locks 0 of 20/.test(Q('#tlg .tlg-top').innerText)) bad('choices: the card draws the game\'s html, its tag, and "Locks 0 of 20"');
+            fits('#tlg .tlg-keys', 'the key tiles');
+            { const kb = Q('#tlg .tlg-keys').getBoundingClientRect(), cb = Q('#tlg .tlg-card').getBoundingClientRect(); if (kb.left < cb.right - 1 && kb.top < cb.bottom - 1 && kb.bottom > cb.top + 1) bad('choices: the key tiles must not cover the question card'); }
+            let Rc = TLGAME.state().round, wrongI = Rc.choices.indexOf(String(Number(Rc.item.a) + 1));
+            tap('[data-tlg="c"][data-c="' + wrongI + '"]');
+            if (!(await waitFor(() => Q('#tlg .tlg-typed'), 1500)) || !/^You picked/.test(Q('#tlg .tlg-typed').textContent) || !Q('#tlg .tlg-c-right') || TLGAME.state().say !== 'Choice miss ' + Rc.item.a) bad('choices: a miss says "You picked", marks the right tile and reads the game\'s missSay');
+            await sleep(2400);
+            let g3 = 0; while (TLGAME.state() && TLGAME.state().round && g3++ < 60) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R3 = TLGAME.state().round; if (!R3) break;
+              const i3 = R3.choices.indexOf(String(R3.item.a)); if (g3 % 2) document.dispatchEvent(new KeyboardEvent('keydown', { key: String(i3 + 1), bubbles: true })); else tap('[data-tlg="c"][data-c="' + i3 + '"]'); await sleep(300); }
+            if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000))) bad('choices: 20 right keys (taps and the keys 1-4) must end the round');
+            else { const et = Q('#tlg .tlg-panel').innerText; if (/bridge|stone/i.test(et) || !/Door open!|Door opened/.test(et)) bad('choices: the end card uses the game\'s words (got "' + et.replace(/\s+/g, ' ').slice(0, 160) + '")'); }
+          }
+          TLGAME.close(); await sleep(100);
         }
         /* 3c. THE SKY BRIDGES GROWS (G-E1G): the trail map and Reb Ezra's chapter moment on the map; the River Gorge (3 in a row lifts the
            stones high and dry) and the High Falls (a gust at stone 6: 5 in a row ties the anchor ropes) react to his answers and report on the
@@ -358,7 +384,7 @@ async function page(pg) {
     }, view);
     r.bad.forEach(m => fails.push(at + m));
   }
-  if (!fails.length) oks.push('games page: The Sky Bridges opens with its story, places him, plays a round (miss picture, How to do it, 20 stones), shows the server\'s money, the lesson door, no K-1 (1366 and 390 px); the core hooks work; the quiet My Kingdom door; it grows: trail map, Reb Ezra\'s chapter moment once, the River Gorge and High Falls twists, Next time');
+  if (!fails.length) oks.push('games page: The Sky Bridges opens with its story, places him, plays a round (miss picture, How to do it, 20 stones), shows the server\'s money, the lesson door, no K-1 (1366 and 390 px); the core hooks work; choices (key tiles, keys 1-4) and a game\'s own words work; the quiet My Kingdom door; it grows: trail map, Reb Ezra\'s chapter moment once, the River Gorge and High Falls twists, Next time');
   return { fails, oks };
 }
 

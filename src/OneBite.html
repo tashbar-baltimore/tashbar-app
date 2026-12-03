@@ -335,7 +335,7 @@ setInterval(()=>{ try{ if(A.st) calmHooks(); }catch(e){} },1500);
    lesson, and checks the box against every block of the lesson and every word, picture and button on the screen. No empty spot (a narrow
    phone, a full screen): nothing shows and the sound still plays. The pieces stay inside the box (the animation scales, it never travels).
    Not in a quiet lesson, and not with his effects off. tests/lib/effects.js and tests/lib/calmcoins.js check it at 1366 x 768 and 390 x 844. */
-const PERCH_NO='#app .ob-main > *, #app .ob-foot, #app .qcard, #app .opts, #app .play .fb, .lf-card, #app button, #app input, #app textarea, #app img, #app svg, #app canvas, #app .ob-dots, #app .ob-stepname, #tlms, #tlmenu, .tl-back, .tl-out, #ohsky, .stpop:not(.stperch)';
+const PERCH_NO='#app .ob-main > *, #app .ob-foot, #app .qcard, #app .opts, #app .play .fb, .lf-card, #app button, #app input, #app textarea, #app img, #app svg, #app canvas, #app .ob-dots, #app .ob-stepname, #tlms, .tl-back, #ohsky, .stpop:not(.stperch)';
 function perchBoxes(){ const out=[], seen=new Set(), push=el=>{ if(seen.has(el)||!el.isConnected) return; seen.add(el); const cs=getComputedStyle(el); if(cs.visibility==='hidden'||cs.display==='none'||+cs.opacity<.05) return;
     const r=el.getBoundingClientRect(); if(r.width>1&&r.height>1) out.push(r); };
   document.querySelectorAll(PERCH_NO).forEach(push);

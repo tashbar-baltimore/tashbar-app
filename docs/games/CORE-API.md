@@ -53,8 +53,12 @@ TLGAME.register({
   covers: /^MATH\.OPS\.L0[3-6]\./,   /* the lessons it practises (RegExp or list of ids): their Done screen offers "Practice game: <name>" (TLGAME.gameFor) */
   story: { lines: ['...'], say: '...' },        /* the opening, 10 seconds or less */
   answer: function (lv, d) { return 0; },        /* the right answer on the page (instant feedback); the server re-checks every one */
-  /* input: the core draws a number pad today; 'choices' (2-4 big tiles) and 'custom' (your world takes the answer, e.g. a drag in 3D) are the next core pull request */
-  show: function (item) { return { text: '7 × 8', say: '7 times 8' }; },
+  /* input: the core draws a number pad; input: 'choices' draws 2-4 big key tiles instead (G-E1W, 2026-12-03): choices(item) gives the words
+     (the right one is always kept on the ring), a tap or the keys 1-4 is the answer, a miss says "You picked ..." and marks the right tile */
+  input: 'choices', choices: function (item) { return ['were', 'where', 'wear']; },
+  show: function (item) { return { text: '7 × 8', say: '7 times 8' }; },   /* or { html: 'We {in} late.', say, long: true (a sentence: smaller, wraps), tag: 'Twin lock' }; html is the game's own escaped markup, {in} is where the answer goes */
+  missSay: function (item) { return 'We were late.'; },   /* optional: what read-aloud says after a miss (default: "<say> is <answer>.") */
+  words: { level: 'door', Level: 'Door', levels: 'doors', unit: 'lock', units: 'locks', Units: 'Locks', item: 'word', trail: 'tower', build: 'Open', builds: 'opens', built: 'opened', crossed: 'Door open!', higher: 'The tower wakes up!', rule: 'Each right key turns a lock. 20 locks open the door.' },   /* optional: the game's own words on the core's screens (default: The Sky Bridges' bridge, stone, fact, trail) */
   howTo: function (item) { return { steps: ['...', '...'], example: '...', pic: '' }; },   /* every item has a How to do it box */
   why: function (item) { return svgOrHtml; },   /* the picture shown for 2 s after a miss (array, number line, map) */
   world: {

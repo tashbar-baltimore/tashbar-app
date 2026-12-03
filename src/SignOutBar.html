@@ -5,7 +5,7 @@
    - TL_MENU.actions: the engine the shell calls (Sign out, Sound, finger effects, music); the old corner menu (three dots) is deleted;
    - the lesson's round X ("Leave this lesson?") and the lesson frame on the button kit (scripts below);
    - page basics: pop-ups that fit, a calm pop-up fade, focus rings, soft shadows (moved here from CalmScreens.html and HomePage.html, deleted).
-   The floating "Sign out" button (.tl-out) and the corner menu are deleted: Sign out is on his home and in Me. */
+   The floating "Sign out" button and the corner menu are deleted: Sign out is on his home and in Me. */
 (function(){
  var IDLE=5*60000, last=Date.now();
  ['pointerdown','keydown','touchstart','wheel'].forEach(function(ev){ document.addEventListener(ev,function(){ last=Date.now(); },{passive:true,capture:true}); });

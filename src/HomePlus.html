@@ -10,9 +10,6 @@
       (register sound, coins flying to the bank, count-up) whenever the bank balance goes up. Display only: the server sets every amount.
    SWITCH: window.HOME_PLUS_LIVE = true -> new home for every boy; false -> TEST- boys only. FX: window.HP_FX = true/false.
    No "double slash" anywhere in this file: HtmlService cuts it (ContentPacks rule 0).
-   v157 FIX (takeover3, 2026-11-13): the sign-in page (HomePage.html) already has <style id="hp-css"> and a .hp rule (white, centered,
-   100vw grid). So this file's styles never loaded (css() saw that id and stopped) and the home showed as plain boxes since v148.
-   Now: our style id is hpl-css, and .hp.hp2 undoes the sign-in .hp rule. Do not reuse ids or class names from HomePage.html.
    v198 (takeover4, HoS 2026-11-15): SKY VAULT money show on every right answer: money falls from a vault at the top into the bank, bigger with the streak.
    v158: + takeover4 money show v2 and sweep fixes (HQ HANDOFF 1535Z, sha 991396c3) with the v157 fix merged in.
    2026-11-19 SWIPE TRAIL (moshe@ session): the same tap splash now also follows the finger (or a held mouse button) as it moves,
@@ -53,12 +50,8 @@ const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','
 const HP=window.HP=window.HP||{open:null,tab:'map'};
 const SLASH2='/'+'/';
 /* (2026-12-02, ONE DOOR: the old home makeover is deleted: what's new, the adventures, the plan, the treasure-chest pop-up and the home
-   drawers. The shell is the home. Kept here: the effects switch above, the sign-in logo below and the FX further down.) */
-function css(){ if(document.getElementById('hpl-css')) return; const s=document.createElement('style'); s.id='hpl-css'; s.textContent=`
-.hpbrand{display:flex;justify-content:center;margin:4px 0 6px}.hpbrand span{display:inline-block!important;width:auto!important;background:#fff;border-radius:26px;padding:8px 20px;box-shadow:0 18px 40px rgba(10,8,40,.45),0 0 0 3px rgba(253,224,71,.55)}.hpbrand img{display:block!important;height:min(104px,13vh)!important;width:auto!important;max-width:78vw!important;object-fit:contain}
-`; document.head.appendChild(s); }
-/* v154: the sign-in screen shows the Tashbar honey logo instead of the plain "T" badge (brand() is the page's own function) */
-try{ if(typeof brand==='function'&&!HP._brand){ HP._brand=brand; brand=function(){ try{ css(); if(window.TL_LOGO) return '<div class="hpbrand"><span><img src="'+window.TL_LOGO+'" alt="Tashbar: learning that tastes sweet"></span></div>'; }catch(e){} return HP._brand.apply(this,arguments); }; if(A.view==='signin'&&!A.overlay) render(); } }catch(e){}
+   drawers. The shell is the home. Kept here: the effects switch above and the FX below. The sign-in logo, the
+   honeycomb mission card and the old top-bar rules went with the old sign-in and home.) */
 /* ---------- FX ---------- */
 function fxcss(){ if(document.getElementById('hpfx-css')) return; const s=document.createElement('style'); s.id='hpfx-css';
  const ns='http:'+SLASH2+'www.w3.org/2000/svg';
@@ -83,15 +76,9 @@ body.hp-modal #tlclock:not(.big),body.hp-modal #mupill{display:none!important}
 #hpjar{position:fixed;right:18px;top:96px;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;width:84px;height:92px;border-radius:24px;background:linear-gradient(180deg,#FFFBEB,#FEF3C7);box-shadow:0 10px 24px rgba(180,83,9,.3),inset 0 0 0 3px #FCD34D;pointer-events:none}
 #hpjar .jj{font-size:34px;line-height:1}#hpjar b{font:900 24px var(--display,system-ui);color:#92400E;line-height:1.1}#hpjar small{font-size:11px;font-weight:800;color:#B45309;letter-spacing:.06em;text-transform:uppercase}
 #hpjar .hpjart{position:absolute;top:-6px;right:-8px;font-style:normal;font-weight:900;font-size:16px;color:#EA580C;background:#fff;border-radius:999px;padding:2px 8px;box-shadow:0 4px 10px rgba(0,0,0,.2)}
-.hp2 .hpbar .wallet{flex-wrap:wrap;justify-content:flex-end;row-gap:0}.hp2 .hpbar .wallet .hptoday{flex-basis:100%;text-align:right;font-size:12px;font-weight:900;color:#78350F;margin-top:-2px}
 @media (max-width:700px){#hpjar{top:auto;bottom:110px;width:70px;height:78px}.hpbanner b{font-size:40px}.hpbanner span{font-size:34px}}
 @keyframes hpglow{0%{transform:scale(1)}15%{transform:scale(1.18) rotate(-2deg);box-shadow:0 0 0 8px rgba(253,224,71,.8),0 0 60px rgba(253,224,71,.9)}40%{transform:scale(1.08) rotate(1deg)}100%{transform:scale(1)}}`;
- s.textContent+=`
-.hpmission{background-image:${honeycomb(ns)},linear-gradient(135deg,#312E81 0%,#4F46E5 45%,#7C3AED 75%,#C026D3 100%)!important;background-size:84px 48px,auto!important}`;
  document.head.appendChild(s); }
-/* v154 brand: a faint honeycomb texture on the mission card (honey = sweet learning, used as an accent) */
-function honeycomb(ns){ const svg=`<svg xmlns='${ns}' width='84' height='48' viewBox='0 0 84 48'><path d='M14 0l14 8v16l-14 8L0 24V8zM56 0l14 8v16l-14 8-14-8V8zM35 24l14 8v16M35 24L21 32v16M77 24l7 4M77 24l-14 8v16' fill='none' stroke='%23FDE68A' stroke-opacity='.10' stroke-width='1.5'/></svg>`;
- return 'url("data:image/svg+xml;utf8,'+svg.replace(/"/g,"'").replace(/#/g,'%23').replace(/</g,'%3C').replace(/>/g,'%3E')+'")'; }
 const COLS=['#6D3CE8','#EC4899','#F59E0B','#10B981','#3B82F6','#EF4444'];
 let ci=0;
 /* trail=true: a lighter copy of the same splash (smaller ring, 3 dots) for the swipe trail; LIVE counts trail pieces on screen */
