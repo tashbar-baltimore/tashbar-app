@@ -12,3 +12,4 @@ The games coordinator copies every "HOS QUESTION:" line from game pull requests 
 | 2026-12-03 | #925, #958 (Midbar Dash, on hold) | Midbar Dash (the Kriah running game) passes its tests and waits for you to look: should it go live, or wait for your kriyah team? | |
 | 2026-12-03 | (any pull request) | A Keser test (`keser/tests/signin.js`) sometimes fails for no real reason and can stop any change from going live. May a Keser approver (M. Heinemann or you) approve a one-line fix? | |
 | 2026-12-03 | Games Lead plan (`docs/games/STATUS.md`) | The plan's first Kodesh game is The Kiddush Kitchen (which bracha, the order of brachos and tefillos). Is that the right first one, and who looks at it for you before boys see it? | |
+| 2026-12-03 | #1287 (The Word Tower, live) | The guide here is "Reb Shimon, the Keeper"; The Sky Bridges uses Reb Ezra. Should every game share one guide? | |
