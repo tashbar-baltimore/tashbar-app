@@ -5,7 +5,7 @@
    - No clear match: status "waiting". Never marked wrong automatically.
    Waiting photos are listed in "Tashbar Photos/_check/waiting_photos.json" every 15 minutes. A scheduled Claude task
    (or a person) writes "results_*.json" files into "_check"; the 15-minute trigger applies them and moves them to "_check/done".
-   Teacher check on the staff page is built in and switched OFF (PHOTO_TEACHER_REVIEW). */
+   (The old teacher check on the staff page is deleted, 2026-12-03.) */
 var PHOTO = {
   ROOT_ID: '1WlTfKyp0jgEKOS27aWse_C3XjiQ0D19f',     /* Shared Drive: Tashbar Photos */
   CHECK_ID: '1XprOUZv1Hn5OXbYCeZtemUYiOt_sxByw',    /* Tashbar Photos/_check */
@@ -14,7 +14,6 @@ var PHOTO = {
   HEAD: ['photoId', 'at', 'studentId', 'skill', 'item', 'prompt', 'expected', 'driveFileId', 'ocrText', 'status', 'checkedBy', 'note', 'paidAt'],
   MAX_BYTES: 4 * 1024 * 1024
 };
-var PHOTO_TEACHER_REVIEW = false;   /* true = staff page (?ms=1&staff=1) shows "Photos to check" with Right / Not yet */
 
 function photoTab_() {
   var ss = msBook_(), sh = ss.getSheetByName(PHOTO.TAB);
@@ -175,23 +174,7 @@ function photoInstall() {
   return photoCron();
 }
 
-/* ---------- teacher check (switched OFF unless PHOTO_TEACHER_REVIEW = true) ---------- */
-function msPhotoReviewOn() { return PHOTO_TEACHER_REVIEW === true; }
-function msPhotoList(token) {
-  var sess = msSession_(token); if (sess.role !== 'staff' || !PHOTO_TEACHER_REVIEW) return [];
-  return photoRows_().filter(function (o) { return String(o.status) === 'waiting'; }).slice(0, 20).map(function (o) {
-    var img = ''; try { var b = DriveApp.getFileById(o.driveFileId).getBlob(); img = 'data:image/jpeg;base64,' + Utilities.base64Encode(b.getBytes()); } catch (e) {}
-    return { photoId: o.photoId, studentId: String(o.studentId), skill: String(o.skill), prompt: String(o.prompt), expected: String(o.expected), ocrText: String(o.ocrText).slice(0, 500), img: img };
-  });
-}
-function msPhotoMark(token, photoId, mark) {
-  var sess = msSession_(token); if (sess.role !== 'staff' || !PHOTO_TEACHER_REVIEW) throw new Error('Staff only.');
-  var lock = LockService.getScriptLock(); lock.waitLock(20000);
-  try {
-    var o = photoRows_().filter(function (x) { return x.photoId === String(photoId); })[0];
-    return { ok: photoApply_(o, mark === 'right' ? 'right' : 'wrong', mark === 'right' ? 'Right!' : 'Not yet. Let’s look at it together.', 'teacher') };
-  } finally { lock.releaseLock(); }
-}
+/* (2026-12-03) the teacher photo check (switched off since 2026-11-08; its only screen was the old teacher page) is DELETED. */
 
 /* Quest add-on (✍️ Write it + 📷 Take a picture). Served by msQuestTools() and run by QuestPage.html after start,
    so QuestPage.html stays under the Apps Script page size limit (~256 KB; the page goes blank above it). */
@@ -205,7 +188,7 @@ function msQuestToolsBody_() {
   try { rm = tlFileText_('ReadMore').replace(/^\s*<script>/,'').replace(/<\/script>\s*$/,''); } catch (e) {} /* TL-041: Reading lessons, own eval */
   try { sm = tlFileText_('ScienceMore').replace(/^\s*<script>/,'').replace(/<\/script>\s*$/,''); } catch (e) {} try { sm += '\n' + tlFileText_('ScienceMore2').replace(/^\s*<script>/,'').replace(/<\/script>\s*$/,''); } catch (e) {} /* SCI-PAGE 2026-11-10: Science lessons, own eval, after ReadMore */
   var el = ''; try { el = tlFileText_('ElectivesMore').replace(/^\s*<script>/,'').replace(/<\/script>\s*$/,''); } catch (e) {} /* v50: Electives (Nuclear Science first), own eval, after ScienceMore */
-  var ffm = ''; try { ffm = tlFileText_('FactsMore').replace(/^\s*<script>/,'').replace(/<\/script>\s*$/,''); } catch (e) {} /* v161: Fact Finders K-12 (needs BANK_ALL, startMission, tlFindLevelCard), eval right after ElectivesMore */
+  var ffm = ''; try { ffm = tlFileText_('FactsMore').replace(/^\s*<script>/,'').replace(/<\/script>\s*$/,''); } catch (e) {} /* v161: Fact Finders K-12 (needs BANK_ALL, startMission, TL_SUBJECT), eval right after ElectivesMore */
   var agd = ''; try { agd = tlFileText_('AnswerGuard').replace(/^\s*<script>/,'').replace(/<\/script>\s*$/,''); } catch (e) {} /* v164: AnswerGuard (no box, example or hint may show THIS question's answer), eval right after FactsHowTo; also in Speed.js TL_PART_FILES */
   var ffh = ''; try { ffh = tlFileText_('FactsHowTo').replace(/^\s*<script>/,'').replace(/<\/script>\s*$/,''); } catch (e) {} /* v161: Fact Finders How to do it, eval right after HowToDo */
   try { mm = tlFileText_('MathMore').replace(/^\s*<script>/,'').replace(/<\/script>\s*$/,''); } catch (e) {}

@@ -32,11 +32,10 @@ try{ if(!document.getElementById('g4m-css')){ const s=document.createElement('st
 .g4mov .g4mbar{display:flex;justify-content:flex-end;padding:6px 10px;background:#FFF6D8}
 .g4mov .g4mx{border:0;border-radius:14px;padding:10px 18px;font:inherit;font-weight:900;font-size:18px;background:#1F2A44;color:#fff;cursor:pointer;min-height:48px}
 .g4mov iframe{flex:1;width:100%;border:0;background:#E8F6FF}`; document.head.appendChild(s); } }catch(e){}
-const _find=window.tlFindLevelCard;
-window.tlFindLevelCard=function(st){ let h=''; try{ h=_find?_find(st):''; }catch(e){}
+(window.TL_SUBJECT||Object)(function(st){ let h='';
   try{ me(); if(st&&A.view==='hub'&&on(st)){ const d=doneMap(st), n=Object.keys(d).length;
     h+='<section class="g4mcard" data-g4mcard="1"><span class="ki" aria-hidden="true">⛰️</span><span class="kt"><b>4th Grade Math</b><small>All 18 lessons: big numbers, long division, fractions, decimals, angles and more.'+(n?' You finished '+n+' of 18.':'')+'</small></span><button type="button" data-g4m="open">Play</button></section>'; } }catch(e){}
-  return h; };
+  return h; });
 function open(id){ close(true); const st=A&&A.st; const ov=document.createElement('div'); ov.className='g4mov'; ov.id='g4mov';
   ov.innerHTML='<div class="g4mbar"><button class="g4mx" type="button" data-g4m="close" aria-label="Close 4th Grade Math">✕ Done</button></div><iframe title="4th Grade Math" sandbox="allow-scripts" allow="autoplay"></iframe>';
   document.body.appendChild(ov);

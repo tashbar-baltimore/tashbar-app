@@ -24,11 +24,10 @@ function pop(grow){ const b=document.getElementById('ohb'); if(!b) return; if(gr
  if(grow){ const r=document.createElement('i'); r.className='hlring'; b.appendChild(r); setTimeout(()=>r.remove(),850); } }
 function watch(el,grow){ try{ const an=el.getAnimations&&el.getAnimations(); if(an&&an.length) an[0].finished.then(()=>pop(grow)).catch(()=>{}); }catch(e){} }
 let tries=0; const t0=setInterval(()=>{ if(dress()||++tries>120){ clearInterval(t0); } },500);
-try{ new MutationObserver(ms=>{ for(const m of ms) for(const n of m.addedNodes){ if(n.nodeType!==1) continue;
+try{ const fn=ms=>{ for(const m of ms) for(const n of m.addedNodes){ if(n.nodeType!==1) continue;
   if(n.id==='ohsky'){ setTimeout(dress,50); continue; }
   if(n.classList&&n.classList.contains('ohp')) setTimeout(()=>watch(n,true),0);
-  else if(n.classList&&n.classList.contains('rise')&&Math.random()<.35) setTimeout(()=>watch(n,false),0); } })
- .observe(document.body,{childList:true,subtree:true}); }catch(e){}
+  else if(n.classList&&n.classList.contains('rise')&&Math.random()<.35) setTimeout(()=>watch(n,false),0); } }; if(window.TL_WATCH) TL_WATCH(fn); }catch(e){}   /* the one page watcher (SignOutBar.html) */
 setInterval(()=>{ try{ if(!document.body.classList.contains('shk-on')) dress(); }catch(e){} },4000);   /* the new look hides #ohsky: no style check while it is hidden (Chromebook speed, 2026-11-30) */
 /* (5: the guide in the old pop-ups is DELETED with Guides.html, 2026-12-02) */
 /* ---------- 6: "My Olam Haba" sheet (tap the cloud) in the new look (v236, developer2@; OlamHaba.html is takeover4's and is NOT edited) ----------

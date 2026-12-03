@@ -248,7 +248,7 @@ function jar(){ let j=document.getElementById('hpjar'); const on=window.HP_FX&&A
 let lastBal=null, lastId=null;
 setInterval(()=>{ try{ if(!window.HP_FX||!A.st){ lastBal=null; return; } const id=A.st.id, bal=Number(A.st.balance)||0;
  if(id!==lastId){ lastId=id; lastBal=bal; return; }
- if(lastBal!==null&&bal>lastBal+.004&&isFinite(bal)&&!(window.tlCalm&&window.tlCalm())){ if(fxUserOff()){ try{ if(window.TLMS&&TLMS.ching) TLMS.ching(); }catch(x){} } else chaChing(lastBal,bal); } lastBal=bal;   /* effects off: the ching only, the number goes up */   /* in a lesson the money counter does it (MoneyShow) */ }catch(e){} },600);
+ if(lastBal!==null&&bal>lastBal+.004&&isFinite(bal)&&!(window.tlCalm&&window.tlCalm())){ if(fxUserOff()){ try{ if(window.TLMS&&TLMS.ching) TLMS.ching(); }catch(x){} } else if(A.view==='result') chaSound(); else chaChing(lastBal,bal); }   /* the lesson's result screen prints the paycheck itself: the ching only, no big +$ show over it (one result screen, 2026-12-02) */ lastBal=bal;   /* effects off: the ching only, the number goes up */   /* in a lesson the money counter does it (MoneyShow) */ }catch(e){} },600);
 /* every right answer: the SKY VAULT show (v198, below); the honey jar still counts the coins */
 const _p3=window.p3Ans;
 window.p3Ans=function(p,it,ok){ try{ if(window.HP_FX&&ok&&!(window.tlCalm&&window.tlCalm())&&!fxUserOff()){ jar(); skyVault(p,!!(p&&p.tries===1)); } }catch(e){}   /* COINS OFF THE LESSON (OneBite.html): no vault or jar on a lesson */

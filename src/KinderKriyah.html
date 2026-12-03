@@ -93,9 +93,8 @@ try{ if(!document.getElementById('kk-css2')){ const s=document.createElement('st
 .lkgame:focus-visible{outline:3px solid #1F2A44;outline-offset:2px}
 .lkqall{margin-top:8px;border:0;border-radius:12px;padding:10px 14px;font:inherit;font-weight:800;background:#E0F2FE;color:#0C4A6E;cursor:pointer;min-height:48px}
 .hpgame{margin-inline-start:6px;border:2px dashed #22C55E!important;background:#F0FDF4!important;color:#15803D!important}`; document.head.appendChild(s); } }catch(e){}
-const _find=window.tlFindLevelCard;
 /* v197: the separate home card shows ONLY when the Limudei Kodesh panel is missing (Kodesh Quest now lives inside the curriculum) */
-window.tlFindLevelCard=function(st){ let h=''; try{ h=_find?_find(st):''; }catch(e){} try{ if(st&&A.view==='hub'&&on(st)&&needs(st)&&!/class="lkpanel"/.test(h)) h+=`<section class="kkcard"><span class="ki" aria-hidden="true">🎮</span><span class="kt"><b>Kodesh Quest</b><small>112 games and step-by-step Island Lessons for every grade: letters, brachos, pesukim, the parsha, the calendar and more.</small></span><button type="button" data-kk="open">Play</button></section>`; }catch(e){} return h; };
+(window.TL_SUBJECT||Object)(function(st,before){ let h=''; try{ if(st&&A.view==='hub'&&on(st)&&needs(st)&&!/class="lkpanel"/.test(before||'')) h+=`<section class="kkcard"><span class="ki" aria-hidden="true">🎮</span><span class="kt"><b>Kodesh Quest</b><small>112 games and step-by-step Island Lessons for every grade: letters, brachos, pesukim, the parsha, the calendar and more.</small></span><button type="button" data-kk="open">Play</button></section>`; }catch(e){} return h; });
 function open(o){ o=o||{}; close(); const ov=document.createElement('div'); ov.className='kkov'; ov.id='kkov';
   ov.innerHTML='<div class="kkbox">'+(window.TLK?TLK.x('data-kk="close"','tr'):'<button class="kkx" data-kk="close" aria-label="Close Kodesh Quest">✕</button>')+'<iframe title="Kodesh Quest" sandbox="allow-scripts"></iframe></div>';
   document.body.appendChild(ov); ov.querySelector('iframe').srcdoc=memScript()+PAGE+INJECT+((o.land||o.kodesh)?goScript(o):''); }

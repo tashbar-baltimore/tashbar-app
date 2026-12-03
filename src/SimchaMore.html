@@ -9469,8 +9469,7 @@ function panel(st){
  return `<section class="simpanel"><div class="sh"><span class="si" aria-hidden="true">😊</span><div><b>B'Simcha</b><small>Level ${(String(at).match(/\.L(\d+)\./)||[0,1])[1]*1} · Smiles, thank-yous and trying again · ${n} / ${ids.length}</small></div></div><div class="sb"><div class="snodes">${nodes}</div></div></section>`;
 }
 window.simPanel=panel;
-const _find=window.tlFindLevelCard;
-window.tlFindLevelCard=function(st){ let h=''; try{ h=_find?_find(st):''; }catch(e){} try{ h+=panel(st); }catch(e){ console.error('SimchaMore panel',e); } return h; };
+(window.TL_SUBJECT||Object)(function(st){ let h=''; try{ h+=panel(st); }catch(e){ console.error('SimchaMore panel',e); } return h; });
 document.addEventListener('click',function(e){
  const b=e.target.closest&&e.target.closest('[data-sim]'); if(!b) return;
  e.preventDefault(); e.stopPropagation();
