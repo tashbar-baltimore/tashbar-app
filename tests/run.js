@@ -326,6 +326,7 @@ async function staffTests(browser) {
   try { const si = require('./lib/sciindex.js').server(); si.fails.forEach(fail); si.oks.forEach(ok); } catch (e) { fail('science index check crashed: ' + String(e).slice(0, 200)); }   /* issue #391: index names = real Science lessons; planned topics kept */
   try { const k = require('./lib/kidmap.js')(); k.fails.forEach(fail); if (!k.fails.length) ok("boy's own map (kmMyMap): rides with sign-in, only his own data, goal now, unit, Kodesh, growth; staff and bad tokens refused"); report.timings.kidMapMs = k.ms.map; report.timings.kidSignInWithMapMs = k.ms.signIn; }
   catch (e) { fail('kid map test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
+  try { const gp = await require('./lib/gapmap.js').page(browser); gp.fails.forEach(fail); gp.oks.forEach(ok); } catch (e) { fail('gap map page test crashed: ' + String(e).slice(0, 300)); }   /* Games G-GAPMAP: the teacher's gap map (src/PortalGapMap.html) */
   try { const sp = await require('./lib/staffportal.js')(browser); sp.fails.forEach(fail); sp.oks.forEach(ok); } catch (e) { fail('staff portal test crashed: ' + String(e).slice(0, 300)); }   /* ONE DOOR: every portal tool opens its own page (the classic staff screen and its tests, staffcard.js and stafflook.js, are deleted) */
   try { const d = require('./lib/dailyplan.js').server(); d.fails.forEach(fail); d.oks.forEach(ok); }
   catch (e) { fail("today's list test crashed: " + String(e && e.stack || e).slice(0, 300)); }
@@ -338,6 +339,7 @@ async function staffTests(browser) {
   /* BONUS TESTS (HoS 2026-12-01, src/BonusTests.js): $5 for taking a Level Check or a unit check, paid once by the server */
   try { const bt = require('./lib/bonustests.js').server(); bt.fails.forEach(fail); bt.oks.forEach(ok); } catch (e) { fail('bonus tests (server) crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   try { const gm = require('./lib/games.js').server(); gm.fails.forEach(fail); gm.oks.forEach(ok); } catch (e) { fail('games (server) crashed: ' + String(e && e.stack || e).slice(0, 300)); }
+  try { const gg = require('./lib/gapmap.js').server(); gg.fails.forEach(fail); gg.oks.forEach(ok); } catch (e) { fail('gap map (server) crashed: ' + String(e && e.stack || e).slice(0, 300)); }   /* Games G-GAPMAP (src/GameGapMap.js) */
   try { const gk = require('./lib/kingdom.js').server(); gk.fails.forEach(fail); gk.oks.forEach(ok); } catch (e) { fail('kingdom (server) crashed: ' + String(e && e.stack || e).slice(0, 300)); }   /* MY KINGDOM (Games G-META) */
   await browser.close();
   const bp = path.join(__dirname, 'baseline.json'); const base = fs.existsSync(bp) ? JSON.parse(fs.readFileSync(bp, 'utf8')) : null;

@@ -1,0 +1,82 @@
+<!-- PortalGapMap.html (Games Sprint row G-GAPMAP, HoS 2026-12-02; design docs/games/designs/G-GAPMAP.md): Teachers › Track progress ›
+     Games gap map, in the staff portal. One class at a time (his own classes; the Head of School, every class): each boy's levels in every
+     learning game (where he is, mastered, working, stuck, named), his answers and minutes in the last 7 days, and the class's three
+     most-missed items this week, so Teacher Time can teach what the games found. Read only. No money anywhere on this page.
+     Server call: gcGapMap(token, classId) (src/GameGapMap.js). No double slash in this file. -->
+<style>
+#tp .gm-miss{border:1px solid #f1dfae;background:#fff7e3;border-radius:14px;padding:14px 16px;margin:0 0 14px}
+#tp .gm-miss h3{margin:0 0 8px;font-size:17px;font-weight:800}
+#tp .gm-miss ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#tp .gm-miss li{background:#fff;border:1px solid #f1dfae;border-radius:12px;padding:10px 12px}
+#tp .gm-miss li b{display:block;font-size:24px;font-weight:800;line-height:1.2}
+#tp .gm-miss li small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+#tp .gm-sum{color:var(--mut);font-size:14px;margin:0 0 10px}
+#tp .gm-tab{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#tp .gm-tab th,#tp .gm-tab td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+#tp .gm-tab th{background:#f4f6fb;font-size:13px;color:var(--mut)}
+#tp .gm-tab td.gm-n{text-align:center;font-variant-numeric:tabular-nums}
+#tp .gm-tab th.gm-n{text-align:center}
+#tp .gm-tab td small{display:block;color:var(--mut);font-size:12.5px}
+#tp .gm-stk{display:inline-block;background:#fdecea;color:#b42318;border-radius:999px;padding:2px 10px;margin:0 4px 4px 0;font-weight:700;font-size:13.5px}
+#tp .gm-stk small{display:inline;color:#b42318;font-weight:500}
+#tp .gm-none{color:var(--mut)}
+#tp .gm-rule{color:var(--mut);font-size:13px;margin:10px 0 0}
+#tp .gm-wrap{overflow-x:auto}
+@media (max-width:760px){
+ #tp .gm-miss ol{grid-template-columns:1fr}
+ #tp .gm-tab,#tp .gm-tab tbody,#tp .gm-tab tr,#tp .gm-tab td{display:block;width:100%;box-sizing:border-box}
+ #tp .gm-tab thead{display:none}
+ #tp .gm-tab{border:0;background:none}
+ #tp .gm-tab tr{background:#fff;border:1px solid var(--line);border-radius:14px;margin:0 0 10px;padding:6px 0}
+ #tp .gm-tab td{border:0;padding:4px 14px;display:flex;gap:10px;align-items:baseline}
+ #tp .gm-tab td.gm-n{text-align:left}
+ #tp .gm-tab td[data-l]::before{content:attr(data-l);flex:0 0 118px;color:var(--mut);font-size:13px;font-weight:700}
+ #tp .gm-tab td.gm-boy{font-size:16px;padding-top:6px}
+}
+</style>
+<script>
+(function wait(){
+ if(!window.TL_PORTAL||!TL_PORTAL.add||!TL_PORTAL.kit) return setTimeout(wait,60);
+ var K=TL_PORTAL.kit, P=K.P, esc=K.esc, call=K.call, tok=K.tok;
+ var G=P.GM={d:null,err:'',cls:'',busy:false};
+ function msg(e){ return String(e&&e.message||e).replace(/^Error:\s*/,''); }
+ function load(){ G.err=''; G.busy=true; K.render();
+  call('gcGapMap',tok(),G.cls).then(function(d){ G.d=d; G.busy=false; if(d&&d.cls) G.cls=d.cls.id; if(P.view==='gapmap') K.render(); })
+   .catch(function(e){ G.err=msg(e); G.busy=false; if(P.view==='gapmap') K.render(); }); }
+ function boyB(id,n){ return '<button type="button" class="p-nm" data-boy="'+esc(id)+'">'+esc(n||id)+'</button>'; }
+ function plural(n,one,many){ return n+' '+(n===1?one:many); }
+ function missedHTML(d){ var L=d.missed||[], played=(d.boys||[]).some(function(b){ return b.answers>0; });
+  var h='<section class="gm-miss"><h3>Most missed this week</h3>';
+  if(!L.length) return h+'<p class="gm-none" style="margin:0">'+(played?'Nothing missed this week. 👍':'No games played yet this week.')+'</p></section>';
+  return h+'<ol>'+L.map(function(x,i){ return '<li><b>'+esc(x.text)+'</b><small>'+esc(x.gameName)+' · '+esc(x.lvName)+'</small><small>Missed '+plural(x.misses,'time','times')+' by '+plural(x.boys,'boy','boys')+'</small></li>'; }).join('')+'</ol></section>'; }
+ function rowHTML(b){
+  if(!b.games.length) return '<tr><td class="gm-boy" data-l="Boy">'+boyB(b.id,b.name)+'</td><td colspan="7" class="gm-none" data-l="Games">No games played yet</td></tr>';
+  return b.games.map(function(g){
+   var where=g.cur?esc(g.curName)+(g.chapter?'<small>'+esc(g.chapter)+'</small>':''):'<b>Finished every level</b>';
+   if(!g.started) where='<span class="gm-none">Not started yet</span>';
+   var stuck=g.stuck.length?g.stuck.map(function(s){ return '<span class="gm-stk">'+esc(s.name)+' <small>· '+esc(s.why)+' ('+s.pct+'% right)</small></span>'; }).join(''):'<span class="gm-none">None</span>';
+   var mast=g.mastered+(g.placed?'<small>+'+g.placed+' placed</small>':'');
+   var work=(g.working+g.built)+(g.built?'<small>'+g.built+' need a 2nd day</small>':'');
+   var ans=g.answers?(g.answers+'<small>'+Math.round(100*g.right/g.answers)+'% right</small>'):'0';
+   return '<tr><td class="gm-boy" data-l="Boy">'+boyB(b.id,b.name)+'</td><td data-l="Game">'+esc(g.name)+'</td><td data-l="Where he is">'+where+'</td>'
+    +'<td class="gm-n" data-l="Mastered">'+mast+'</td><td class="gm-n" data-l="Working">'+work+'</td><td data-l="Stuck">'+stuck+'</td>'
+    +'<td class="gm-n" data-l="Answers (7 days)">'+ans+'</td><td class="gm-n" data-l="Minutes (7 days)">'+(g.minutes||(g.answers?'under 1':'0'))+'</td></tr>'; }).join(''); }
+ function html(){ var h=K.head('Teachers › Track progress','Games gap map','Each boy’s levels in the learning games, and what your class missed most in the last 7 days.');
+  h+='<div class="p-w p-band">'+(G.err?'<div class="p-note">'+esc(G.err)+'</div>':'');
+  var d=G.d; if(!d) return h+(G.err?'':'<div class="p-empty">Loading…</div>')+'</div>'+K.foot();
+  if(!d.classes.length) return h+'<div class="p-empty">You have no classes yet. Make one in Teachers › Class now, then its boys show here.</div></div>'+K.foot();
+  if(d.classes.length>1) h+='<div class="p-pills" style="margin:0 0 12px">'+d.classes.map(function(c){ return '<button class="p-pill'+(d.cls&&d.cls.id===c.id?' p-sel':'')+'" data-pp="gmcls" data-id="'+esc(c.id)+'">'+esc(c.name)+(c.mine?'':' <small>'+esc(c.staff)+'</small>')+'</button>'; }).join('')+'</div>';
+  if(G.busy) h+='<p class="gm-sum">Loading…</p>';
+  var B=d.boys||[], played=B.filter(function(b){ return b.answers>0; }).length, stuck=B.filter(function(b){ return b.games.some(function(g){ return g.stuck.length; }); }).length;
+  h+=missedHTML(d);
+  h+='<p class="gm-sum">'+esc(d.cls?d.cls.name:'')+' · '+plural(B.length,'boy','boys')+' · '+played+' played this week · '+plural(stuck,'boy is','boys are')+' stuck somewhere</p>';
+  if(!B.length) return h+'<div class="p-empty">This class has no boys yet.</div></div>'+K.foot();
+  h+='<div class="gm-wrap"><table class="gm-tab"><thead><tr><th>Boy</th><th>Game</th><th>Where he is</th><th class="gm-n">Mastered</th><th class="gm-n">Working</th><th>Stuck</th><th class="gm-n">Answers (7 days)</th><th class="gm-n">Minutes (7 days)</th></tr></thead><tbody>'
+   +B.map(rowHTML).join('')+'</tbody></table></div>';
+  var R=d.rule||{};
+  h+='<p class="gm-rule"><b>Stuck</b> means he is still on a level after '+(R.answers||24)+'+ answers on '+(R.days||2)+'+ different days (last '+(R.within||14)+' days) without one strong round. The game alone is not moving him: a few minutes with you will. <b>Placed</b> levels were skipped by his “find my level” start.</p>';
+  return h+'</div>'+K.foot(); }
+ function click(d){ if(d.pp==='gmcls'&&d.id!==G.cls){ G.cls=d.id; load(); } }
+ TL_PORTAL.add('gapmap',{ load:load, html:html, click:click });
+})();
+</script>
