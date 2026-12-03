@@ -21,6 +21,10 @@ const GONE = [
   ,{ code: [[/class="si2"|\.si2\b|class="pad2|\.keys2\b|class="waiting"/, 'the old sign-in card (QuestPage vSignin)'], [/window\.TL_SIGNIN_SHELL/, 'the old sign-in off switch (it brought back the old card)'],
       [/function ladderHTML\(|function badgeCard\(|function ringSVG\(/, 'the old hub helpers (level ladder, badge cards, ring)'], [/function jRevealHTML\(|id=\\?"journey-css/, 'the old journey map and its new-land reveal'],
       [/class="pay slip"|class="res-xp|function badgeHTML\(/, 'the old end-of-lesson bank slip, level bar and badge cards'], [/K\.pop\(\{ id:'shm-pay'/, 'the paycheck pop-up over the result screen (My money shows the lines)']] }
+  /* 5. speed: the whole-page watchers in the lesson kit, LessonPop, Helpers, HomeLift, Activities and ScreenFit (one shared page watcher, TL_WATCH in SignOutBar; ScreenFit keeps its own only on the staff page, which has no SignOutBar) */
+  ,{ code: [[/new MutationObserver\(\(\)=>add\(\)\)\.observe\(document\.documentElement/, 'the Helpers whole-page watcher'], [/new MutationObserver\(\(\)=>\{ mark\(\); \}\)\.observe\(document\.body/, 'the LessonPop whole-page watcher'],
+      [/TL_WATCH\(fn\); else new MutationObserver\(fn\)|\}\); \} \}\)\.observe\(document\.getElementById\('app'\)/, 'the Activities whole-page watcher'],
+      [/new MutationObserver\(soon\)\.observe\(document\.body,\{childList:true,subtree:true,characterData:true\}\); \}catch\(e\)\{ setInterval\(pass/, 'the lesson kit whole-page watcher']] }
 ];
 module.exports = function () {
   const root = path.join(__dirname, '..', '..'), fails = [], oks = [];

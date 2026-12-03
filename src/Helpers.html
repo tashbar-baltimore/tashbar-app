@@ -36,7 +36,7 @@ function go(){ const o=document.getElementById('tlrep-ov'); if(!o) return; const
  try{ google.script.run.withFailureHandler(function(){}).msReport(SRV.token,p); }catch(e){} }
 document.addEventListener('click',function(e){ const b=e.target.closest&&e.target.closest('[data-tlrep]'); if(!b) return; e.preventDefault(); e.stopPropagation(); const a=b.getAttribute('data-tlrep'); if(a==='open') open(); else if(a==='close') close(); else if(a==='send') send(b.dataset.r); else if(a==='go') go(); },true);
 document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
-try{ new MutationObserver(()=>add()).observe(document.documentElement,{childList:true,subtree:true}); }catch(e){}
+if(window.TL_WATCH) TL_WATCH(add);   /* the one page watcher (SignOutBar.html) */
 /* 2. v71: keep his work safe through a Wi-Fi drop. If a save fails, put the answers and pay rows back in the queue
    and try again (15 s, 30 s, 60 s, then every 2 min, and right away when the Wi-Fi comes back). The server already
    refuses pay it has seen before, so a retry can never pay twice. */
