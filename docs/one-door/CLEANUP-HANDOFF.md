@@ -12,11 +12,11 @@ HoS 2026-12-02: "the clean, top layer without 1,000 stuff colliding and clashing
 7. A Chromebook that stays signed in picks up a new version at a calm moment on the home (boot.js calmHome + SignIn resume).
 8. Written work: a teacher reads and approves it on the boy's page in the staff portal (PortalBoy.html, msWritingList / msWritingMark). The old teacher page (MiddleSchoolPage.html), its `?ms=1` route, the `old=1` staff link and the server functions only it used are deleted.
 
-Items 4 to 8 went up together in one pull request to save test runs.
+Items 4 to 8 went up together in one pull request to save test runs (PR 1288, merged).
 9. Kodesh Quest, Block Builders and the Chumash & Timeline Lab open in shell pages (`SHK.host`, ShellKit): the shell's top (house, Back, clock, money) and the engine draws inside. Their old frames, floating doors and top bars are deleted.
 10. The Daily Mix and Keep it strong play as a round (`SHK.round`, ShellKit): the lesson frame at once with the clock and money on top, then ONE shell page with what happened, Practice for a missed skill and one gold Done. `TLREVIEW` and `tlMasteryQuick` are deleted. (The old Daily Mix also opened a whole lesson by mistake; fixed.)
 
-Items 9 and 10 went up together in one pull request.
+Items 9 and 10 went up together in one pull request (PR 1296).
 
 ## What is left
 **Nothing in the boys' app.** `tests/onedoor-baseline.json` "boy" counts are all **0**: no door in the new shell opens an old screen. The staff count is 0 too.
