@@ -204,12 +204,35 @@
       });
     });
   }
-  function flatFrame(x, w, h) {   /* the flat stage (no 3D): a row of lanterns along the bottom of the painted place */
-    if (!V || w < 900 * Math.min(window.devicePixelRatio || 1, 2) * 0.5) return;
-    var n = V.need || 20, bw = Math.min(w * 0.6, 1400), bx = w * 0.02, y = h - h * 0.08;
-    for (var i = 0; i < n; i++) { var cx = bx + (i + 0.5) * bw / n, r = Math.min(h * 0.018, bw / n / 3), lit = V.lit[i] != null;
-      x.beginPath(); x.arc(cx, y, r * (lit ? 2.2 : 1), 0, Math.PI * 2); x.fillStyle = lit ? 'rgba(255,200,110,0.45)' : 'rgba(60,40,20,0.35)'; x.fill();
-      x.beginPath(); x.arc(cx, y, r, 0, Math.PI * 2); x.fillStyle = lit ? '#ffcf6a' : 'rgba(255,255,255,0.5)'; x.fill(); }
+  function flatFrame(x, w, h) {   /* the flat stage (no 3D, or reduce motion): the street front painted on the horizon, and a row of
+                                     lanterns along the bottom that light one per clue; nothing moves */
+    if (!V || !V.S) return;
+    var S = V.S, pl = PLACE[V.ch] || PLACE.c1, hz = h * 0.6, i, CL = ['#3f7f86', '#6f8f55', '#4d6890'];
+    function pat(id) { try { return x.createPattern(S.tex(id), 'repeat'); } catch (e) { return '#c9b79a'; } }
+    if (pl.bridge) {   /* the Lantern Bridge: a stone parapet across the river */
+      x.fillStyle = pat('stone'); x.fillRect(0, hz - h * 0.05, w, h * 0.05); x.fillStyle = 'rgba(0,0,0,0.18)'; x.fillRect(0, hz - h * 0.006, w, h * 0.006);
+    } else {
+      var sw = Math.max(90, w / 9), n = Math.ceil(w / sw) + 1;
+      for (i = 0; i < n; i++) {
+        var x0 = i * sw - sw * 0.2, bh = h * (0.17 + ((i * 7) % 3) * 0.04), top = hz - bh, wall = pl.walls[i % pl.walls.length], c = i % 3;
+        x.fillStyle = pat(wall); x.fillRect(x0, top, sw - 4, bh);
+        x.fillStyle = pat('roof'); x.fillRect(x0 - 4, top - h * 0.018, sw + 4, h * 0.022);
+        x.fillStyle = 'rgba(0,0,0,0.12)'; x.fillRect(x0 + sw - 10, top, 6, bh);   /* the shadow side */
+        x.fillStyle = pat('wood'); x.fillRect(x0 + sw * 0.4, hz - bh * 0.42, sw * 0.2, bh * 0.42);   /* the door */
+        x.fillStyle = CL[c]; x.fillRect(x0 + sw * 0.22, hz - bh * 0.5, sw * 0.56, bh * 0.05);   /* the cloth awning */
+        [0.2, 0.62].forEach(function (fx) { var wx = x0 + sw * fx, wy = top + bh * 0.16, ww = sw * 0.16, wh = bh * 0.2;
+          x.fillStyle = '#8fa3b8'; x.fillRect(wx, wy, ww, wh); x.fillStyle = CL[c]; x.fillRect(wx - ww * 0.4, wy, ww * 0.36, wh); x.fillRect(wx + ww * 1.04, wy, ww * 0.36, wh); });
+      }
+      for (i = 1; i < n; i += 2) {   /* a young tree in front of every other gap between shops, drawn after the shops so its trunk shows */
+        var tx = i * sw - sw * 0.2 - 2, ty = hz - h * 0.09; x.fillStyle = '#6b4a2b'; x.fillRect(tx - 3, ty, 6, h * 0.09);
+        x.beginPath(); x.arc(tx, ty - h * 0.02, h * 0.04, 0, Math.PI * 2); x.fillStyle = '#7fae5c'; x.fill(); }
+    }
+    var cnt = V.need || 20, bw = Math.min(w * 0.94, 1500), bx = (w - bw) / 2, base = h * 0.97, ph = h * 0.12;
+    for (i = 0; i < cnt; i++) { var cx = bx + (i + 0.5) * bw / cnt, r = Math.min(h * 0.016, bw / cnt / 3.2), lit = V.lit[i] != null || V.allT != null, ly = base - ph;
+      x.fillStyle = '#2c2c30'; x.fillRect(cx - r * 0.18, ly, r * 0.36, ph);
+      if (lit) { var g = x.createRadialGradient(cx, ly, 0, cx, ly, r * 3); g.addColorStop(0, 'rgba(255,200,110,0.6)'); g.addColorStop(1, 'rgba(255,200,110,0)'); x.fillStyle = g; x.fillRect(cx - r * 3, ly - r * 3, r * 6, r * 6); }
+      x.fillStyle = lit ? '#ffd27a' : '#e9e1cf'; x.fillRect(cx - r * 0.6, ly - r * 1.5, r * 1.2, r * 1.5);
+      x.fillStyle = '#2c2c30'; x.beginPath(); x.moveTo(cx - r * 0.85, ly - r * 1.5); x.lineTo(cx, ly - r * 2.2); x.lineTo(cx + r * 0.85, ly - r * 1.5); x.fill(); }
   }
   function makeStage() {
     var my = V; if (!my || !window.TLStage) return;
