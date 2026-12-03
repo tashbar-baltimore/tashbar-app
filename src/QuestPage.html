@@ -500,6 +500,7 @@ textarea.area{font-size:clamp(20px,1.7vw,24px);min-height:300px;border-radius:18
 .si-staff h2{margin:0 0 8px}.si-staff p{margin:0 0 14px}
 .tlres-ic{font-size:64px;line-height:1;margin-bottom:6px}
 .tlres-pay,.tlres-b{margin:16px 0 0}
+.tlres-pay.tlres-glow .tlk-pill{animation:tlresGlow 1.6s cubic-bezier(.3,1.5,.5,1)}@keyframes tlresGlow{0%{transform:scale(1)}25%{transform:scale(1.45);box-shadow:0 0 0 8px rgba(134,239,172,.55),0 0 34px rgba(34,197,94,.6)}100%{transform:scale(1)}}
 .tlres .res-btns{align-items:center}
 .tlres .stamp{font-size:clamp(40px,9vw,72px)!important;max-width:calc(100% - 24px);padding:8px 24px;border-width:6px}
 </style>
@@ -1885,7 +1886,7 @@ const pay=r.payout||[], tot=pay.reduce((a,x)=>a+x[1],0);
 const pill=(k,t)=>K?K.pill(k,t):`<span>${esc(t)}</span>`;
 const stars=r.outcome==='mastered'?`<div class="bigstars" aria-label="${r.stars} of 3 stars">${[0,1,2].map(k=>`<span data-s="${k}" class="${r.shown&&k<r.stars?'lit':''}">⭐</span>`).join('')}</div>`:'';
 const badges=(r.newB||[]).map(k=>{ const b=BADGES.find(x=>x[0]===k); return b?pill('rank',b[1]+' New badge: '+b[2]):''; }).join(' ');
-return `<div class="result tlres" style="--wc:${WCOL[c]};--wg:${r.kind==='boss'?WG.BOSS:WG[c]}"><div class="rcard">
+return `<div class="result tlres" style="--wc:${WCOL[c]};--wg:${r.kind==='boss'?WG.BOSS:WG[c]}">${window.SHK&&SHK.lessonTop?`<div class="tlres-top">${SHK.lessonTop()}</div>`:''}<div class="rcard">
 <div class="tlres-ic" aria-hidden="true">${icon}</div><div class="stamp ${cls}" id="stamp">${stamp}</div>${stars}
 <p class="msg">${esc(msg)}</p>${r.pt?`<p class="acc">Practice: ${r.pf} of ${r.pt} right on the first try</p>`:''}
 ${tot>0?`<p class="tlres-pay">${pill('money','+ '+fmt(tot)+' earned')}</p>`:''}${badges?`<p class="tlres-b">${badges}</p>`:''}
