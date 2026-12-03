@@ -408,6 +408,9 @@
   }
   function repaintFlat() { if (V && V.S && V.S.flat && V.S.alive !== false) V.S.paint(); }
 
+  /* for the look harness (tools/screens/star-chart.js): what he can tap now and where it is on screen; reads only */
+  W.TLSTARS_peek = function () { if (!V || !V.it) return null; return { mode: V.mode, zoom: V.zoom, a: String(V.it.a), kind: (V.it.d || [])[0], pre: V.pre.slice(), seq: V.seq.slice(), famOf: (function () { var o = {}; STARS.forEach(function (x) { o[x.t] = x.f; }); return o; })(),
+    targets: targets().map(function (t) { var q = t.kind === 'fam' ? [t.az, t.alt] : [t.az, t.alt], p = scr(q[0], q[1]); if (t.kind === 'fam' && t.stars.length) { var s0 = BY[t.stars[0]]; p = scr(s0.az, s0.alt); } return { id: t.id, kind: t.kind, x: p ? Math.round(p[0]) : null, y: p ? Math.round(p[1]) : null, fam: t.kind === 'star' ? BY[t.id] && BY[t.id].f : null }; }) }; };
   W.TLGAME.register({
     id: 'stars',
     name: 'The Star Chart',

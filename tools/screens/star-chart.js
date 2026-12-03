@@ -38,13 +38,26 @@ const THREE = path.join(ROOT, 'web', 'vendor', 'three');
         if (ok && await pg.waitForSelector('#tlg [data-tlg="old"]', { timeout: 20000 }).then(() => true, () => false)) { await pg.waitForTimeout(1500); return; } }
       throw new Error('the map did not open'); };
     const shot = n => pg.screenshot({ path: path.join(OUT, vp.n + '-' + how + '-' + n + '.png') });
-    const pick = right => pg.evaluate(right => { const R = TLGAME.state().round, i = right ? R.choices.indexOf(String(R.item.a)) : R.choices.findIndex(c => c !== String(R.item.a)); const k = document.querySelector('#tlg [data-tlg="c"][data-c="' + i + '"]'); if (k) k.click(); }, right);
+    /* he plays with his finger: taps a family, then its star (front letters first), or lamps in order, at their places on screen (TLSTARS_peek) */
+    const PRE = { and: 1, the: 1, in: 1, to: 1, from: 1 };
+    const need = P => { const a = P.a; if (P.kind === 'trace') return a.split('|'); if (P.famOf[a]) return [a]; const w = a.split(' '), pre = []; while (w.length > 1 && PRE[w[0]]) pre.push(w.shift());
+      const r = w.join(' '), base = P.famOf[r] ? r : 'a ' + r; return pre.concat([base]); };
+    const step = async (right, onFam) => { const P = await pg.evaluate(() => { const S = TLGAME.state(); return S && S.round && !S.round.lock && window.TLSTARS_peek ? TLSTARS_peek() : null; }); if (!P || !P.targets.length) return false;
+      let id;
+      if (P.kind === 'count') id = right ? P.a : P.targets.map(t => t.id).find(x => x !== P.a);
+      else if (P.mode === 'trace' || P.mode === 'lamps') { const n = need(P), nx = n[P.seq.length]; id = right ? nx : P.targets.map(t => t.id).find(x => x !== nx); }
+      else { const n = need(P), nx = n[P.pre.length]; if (P.mode === 'fam') { const f = P.famOf[nx]; id = right ? f : (P.targets.map(t => t.id).find(x => x !== f) || f); } else id = right ? nx : (P.targets.map(t => t.id).find(x => x !== nx) || nx); }
+      const t = P.targets.find(q => q.id === id); if (!t || t.x == null) { await pg.evaluate(v => TLGAME.pick(v), right ? P.a : P.a + ' (not this one)'); return false; }
+      await pg.mouse.click(t.x, t.y); await pg.waitForTimeout(60); if (P.mode === 'fam' && onFam) { await pg.waitForTimeout(600); await onFam(); } return true; };
+    const pick = async (right, onFam) => { const sel = {}; for (let i = 0; i < 12; i++) { const P = await pg.evaluate(() => { const S = TLGAME.state(); return S && S.round && !S.round.lock && window.TLSTARS_peek ? TLSTARS_peek() : null; }); if (!P) return;
+      if (P.kind === 'find') { const ok = P.a ? P.a.split(',') : [], nx = right ? ok.find(x => !sel[x]) : null, id = nx || 'done', t = P.targets.find(q => q.id === id); if (nx) sel[nx] = 1; if (!t || t.x == null) { await pg.evaluate(v => TLGAME.pick(v), right ? P.a : 'x'); return; } await pg.mouse.click(t.x, t.y); await pg.waitForTimeout(80); if (id === 'done') return; continue; }
+      if (!await step(right, i === 0 ? onFam : null)) return; await pg.waitForTimeout(80); } };
     const ready = () => pg.waitForFunction(() => { const S = TLGAME.state(); return S && S.screen === 'play' && S.round && !S.round.lock; }, null, { timeout: 15000 });
     await open(); await shot('0map');
     let fps = [];
     for (const lv of LVS) {
       await pg.click('#tlg [data-tlg="old"][data-lv="' + lv + '"]'); await ready(); await pg.waitForTimeout(1800);
-      await shot(lv + '-1question'); await pick(true); await pg.waitForTimeout(150); await shot(lv + '-2right');
+      await shot(lv + '-1question'); await pick(true, () => shot(lv + '-1family')); await pg.waitForTimeout(150); await shot(lv + '-2right');
       await ready(); await pg.waitForTimeout(1200); await shot(lv + '-3next');
       await pick(false); await pg.waitForTimeout(900); await shot(lv + '-4miss');
       if (video && lv === LVS[0]) for (let i = 0; i < 12; i++) { await ready(); await pg.waitForTimeout(900); await pick(i % 5 !== 3); }   /* about 30 seconds of play: mostly right, a miss now and then */
