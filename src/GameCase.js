@@ -195,6 +195,67 @@ var GCF_BANK = {
     ['type', 'Yosefs letter came today.', "Yosef's letter came today.", 'One owner, Yosef: add \'s: Yosef\'s.'],
     ['type', 'Reb Tzvis desk was neat.', "Reb Tzvi's desk was neat.", 'One owner, Reb Tzvi: add \'s: Tzvi\'s.'],
     ['type', 'The four horses cart was big.', "The four horses' cart was big.", 'Four horses: more than one, ending in s. Add only the apostrophe: horses\'.']
+  ],
+  /* C1 Capital Check (LANG.MECH.L04.01): capitals, end marks and commas in a list, all together. The comma before "and" in a list is never
+     tested (the lessons allow both ways): every list here has no comma before "and", and no item hinges on it. */
+  C1: [
+    ['spot', 'We bought apples pears and plums at the market.', 'We bought apples, pears and plums at the market.', 'Apples, pears and plums is a list. A comma goes after each thing before and.'],
+    ['spot', 'The baker sells challah, rolls and cake.', 'The baker sells challah, rolls and cake.', 'The list has its comma, and every capital and mark is right. Clean!'],
+    ['spot', 'On tuesday the post office opened late.', 'On Tuesday the post office opened late.', 'Tuesday is a day. It starts with a capital.'],
+    ['spot', 'Did Reb Tzvi print the story.', 'Did Reb Tzvi print the story?', 'Did asks. An asking sentence ends with ?'],
+    ['spot', 'Pack the pens, the ink and the paper.', 'Pack the pens, the ink and the paper.', 'The list has its comma. Clean!'],
+    ['spot', 'Eli, Avi and moshe saw the cart.', 'Eli, Avi and Moshe saw the cart.', 'Moshe is a name. It starts with a capital.'],
+    ['spot', 'The cart had boxes bags and a barrel.', 'The cart had boxes, bags and a barrel.', 'Boxes, bags and a barrel is a list. A comma goes after boxes.'],
+    ['spot', 'In march the river rises.', 'In March the river rises.', 'March is a month here. It starts with a capital.'],
+    ['spot', 'Who left the note on the desk.', 'Who left the note on the desk?', 'Who asks. An asking sentence ends with ?'],
+    ['spot', 'The paper comes out on Monday, Wednesday and Friday.', 'The paper comes out on Monday, Wednesday and Friday.', 'Capitals for the days, a comma in the list. Clean!'],
+    ['spot', 'We need red, blue and green ink.', 'We need red, blue and green ink.', 'The list has its comma. Clean!'],
+    ['spot', 'Dovid packed bread cheese and milk.', 'Dovid packed bread, cheese and milk.', 'Bread, cheese and milk is a list. A comma goes after bread.'],
+    ['spot', 'Yosef was born in november.', 'Yosef was born in November.', 'November is a month. It starts with a capital.'],
+    ['spot', 'Mendel brought nails, rope and a hammer.', 'Mendel brought nails, rope and a hammer.', 'The list has its comma. Clean!'],
+    ['spot', 'Shmuel saw the cart. it was brown.', 'Shmuel saw the cart. It was brown.', 'A new sentence starts with a capital: It.'],
+    ['spot', 'The box held coins notes and a list.', 'The box held coins, notes and a list.', 'Coins, notes and a list is a list. A comma goes after coins.'],
+    ['spot', 'Is the press ready for the morning paper?', 'Is the press ready for the morning paper?', 'Capitals and the ? are right. Clean!'],
+    ['spot', 'the Herald comes out every morning.', 'The Herald comes out every morning.', 'A sentence starts with a capital: The.'],
+    ['fix', 'We sold eggs milk and butter.', 'We sold eggs, milk and butter.', 'eggs.|eggs!', 'Eggs, milk and butter is a list. A comma goes after eggs.'],
+    ['fix', 'Where did the cart go.', 'Where did the cart go?', 'go!|go,', 'Where asks. An asking sentence ends with ?'],
+    ['fix', 'The note listed ink paper and pens.', 'The note listed ink, paper and pens.', 'ink.|ink?', 'Ink, paper and pens is a list. A comma goes after ink.'],
+    ['fix', 'What a busy morning at the Herald.', 'What a busy morning at the Herald!', 'Herald?|Herald,', 'What a ... shows strong feeling. It ends with !'],
+    ['fix', 'Can you read this witness note.', 'Can you read this witness note?', 'note!|note,', 'Can you asks. An asking sentence ends with ?'],
+    ['type', 'Reb Tzvi prints the paper on thursday.', 'Reb Tzvi prints the paper on Thursday.', 'Thursday is a day. It starts with a capital.'],
+    ['type', 'The witness was avi.', 'The witness was Avi.', 'Avi is a name. It starts with a capital.'],
+    ['type', 'In october the leaves fall.', 'In October the leaves fall.', 'October is a month. It starts with a capital.'],
+    ['type', 'my brother found the note.', 'My brother found the note.', 'A sentence starts with a capital: My.']
+  ],
+  /* Q1 Talking Marks (LANG.MECH.L04.02): quotation marks go around the exact words someone says. A spot document misses ONE mark; a pick asks
+     whether a sentence needs talking marks (only exact words do; "said that ..." does not) or who is talking. */
+  Q1: [
+    ['spot', 'Avi said, "The box is gone.', 'Avi said, "The box is gone."', 'His words end after gone. The closing talking mark goes there.'],
+    ['spot', 'Eli asked, Where is the cart?"', 'Eli asked, "Where is the cart?"', 'His words start at Where. The opening talking mark goes there.'],
+    ['spot', '"We saw it at dawn," said the baker.', '"We saw it at dawn," said the baker.', 'Both talking marks are around his exact words. Clean!'],
+    ['spot', 'The postman said, "I have a letter.', 'The postman said, "I have a letter."', 'His words end after letter. The closing talking mark goes there.'],
+    ['spot', 'Reb Tzvi said, "Print it tonight."', 'Reb Tzvi said, "Print it tonight."', 'Both talking marks are around his exact words. Clean!'],
+    ['spot', '"Look at the cart, said Moshe.', '"Look at the cart," said Moshe.', 'His words end after cart. The closing talking mark goes there.'],
+    ['spot', 'Shmuel asked, "Who wrote this note?"', 'Shmuel asked, "Who wrote this note?"', 'Both talking marks are around his exact words. Clean!'],
+    ['spot', 'Ari said, Meet me at the bridge."', 'Ari said, "Meet me at the bridge."', 'His words start at Meet. The opening talking mark goes there.'],
+    ['spot', '"The box was heavy," said the baker.', '"The box was heavy," said the baker.', 'Both talking marks are around his exact words. Clean!'],
+    ['spot', 'Yosef said, "I saw Reb Ephraim.', 'Yosef said, "I saw Reb Ephraim."', 'His words end after Ephraim. The closing talking mark goes there.'],
+    ['spot', '"It is late, said Reb Tzvi.', '"It is late," said Reb Tzvi.', 'His words end after late. The closing talking mark goes there.'],
+    ['spot', 'Dovid asked, "Is the press ready?"', 'Dovid asked, "Is the press ready?"', 'Both talking marks are around his exact words. Clean!'],
+    ['spot', 'The baker said, The cart left early."', 'The baker said, "The cart left early."', 'His words start at The cart. The opening talking mark goes there.'],
+    ['spot', 'Mendel said, "We need more ink.', 'Mendel said, "We need more ink."', 'His words end after ink. The closing talking mark goes there.'],
+    ['pick', 'Avi said that the box was gone.', 'none', 'needs', 'Said that ... tells what he said, not his exact words. No talking marks.'],
+    ['pick', 'Avi said, The box is gone.', 'needs', 'none', 'The box is gone are his exact words. They need talking marks.'],
+    ['pick', 'Eli asked where the cart went.', 'none', 'needs', 'This tells what he asked, not his exact words. No talking marks.'],
+    ['pick', 'Eli asked, Where did the cart go?', 'needs', 'none', 'Where did the cart go are his exact words. They need talking marks.'],
+    ['pick', 'The baker told us he saw a cart.', 'none', 'needs', 'This tells what he said, not his exact words. No talking marks.'],
+    ['pick', 'The baker said, I saw a cart.', 'needs', 'none', 'I saw a cart are his exact words. They need talking marks.'],
+    ['pick', 'Moshe said we should look by the river.', 'none', 'needs', 'This tells what he said, not his exact words. No talking marks.'],
+    ['pick', 'Moshe said, Look by the river.', 'needs', 'none', 'Look by the river are his exact words. They need talking marks.'],
+    ['pick', '"The cart is brown," Avi told Eli.', 'Avi', 'Eli', 'Avi told Eli: Avi is the one talking.'],
+    ['pick', '"Bring the ink," Reb Tzvi told Shmuel.', 'Reb Tzvi', 'Shmuel', 'Reb Tzvi told Shmuel: Reb Tzvi is the one talking.'],
+    ['pick', 'Yosef asked Dovid, "Did you see it?"', 'Yosef', 'Dovid', 'Yosef asked Dovid: Yosef is the one talking.'],
+    ['pick', '"I found the key," Ari told the baker.', 'Ari', 'the baker', 'Ari told the baker: Ari is the one talking.']
   ]
 };
 function gcfWords_(s) { return String(s == null ? '' : s).split(' '); }
@@ -228,17 +289,19 @@ function gcfAnswer_(d) {
     { id: 'M3', ch: 'c1', op: 'case', skill: 'LANG.MECH.L02.03', name: 'Fix the spelling' },
     { id: 'S1', ch: 'c2', op: 'case', skill: 'LANG.SENT.L03.01', name: 'Whole thought or not yet?' },
     { id: 'A1', ch: 'c2', op: 'case', skill: 'LANG.MECH.L03.01', name: 'Squeeze it: the apostrophe' },
-    { id: 'A2', ch: 'c2', op: 'case', skill: 'LANG.MECH.L03.01', name: 'Whose is it? The apostrophe' }
+    { id: 'A2', ch: 'c2', op: 'case', skill: 'LANG.MECH.L03.01', name: 'Whose is it? The apostrophe' },
+    { id: 'C1', ch: 'c3', op: 'case', skill: 'LANG.MECH.L04.01', name: 'Capital check: capitals, end marks, list commas' },
+    { id: 'Q1', ch: 'c3', op: 'case', skill: 'LANG.MECH.L04.02', name: 'Talking marks: who said what?' }
   ];
   L.forEach(function (x) { x.items = bank(x.id); });
   GC_GAMES['case'] = {
     id: 'case',
     name: 'The Case Files',
     levels: L,
-    chapters: [{ id: 'c1', name: 'Market Street' }, { id: 'c2', name: 'The Post Office' }],
+    chapters: [{ id: 'c1', name: 'Market Street' }, { id: 'c2', name: 'The Post Office' }, { id: 'c3', name: 'The Herald' }],
     answer: function (lv, d) { return GCF_BANK[lv] ? gcfAnswer_(d) : null; },
     target: function () { return 5000; },   /* 5 s a document at every grade: 12 a minute (B1) */
     show: function (lv, d) { return d && d[1] != null ? String(d[1]) : ''; },
-    masters: { 'LANG.MECH.L02.01': ['M1'], 'LANG.MECH.L02.02': ['M2'], 'LANG.MECH.L02.03': ['M3'], 'LANG.MECH.L03.01': ['A1', 'A2'] }
+    masters: { 'LANG.MECH.L02.01': ['M1'], 'LANG.MECH.L02.02': ['M2'], 'LANG.MECH.L02.03': ['M3'], 'LANG.MECH.L03.01': ['A1', 'A2'], 'LANG.MECH.L04.01': ['C1'], 'LANG.MECH.L04.02': ['Q1'] }
   };
 })();

@@ -3,13 +3,13 @@ ROW: G-E4 · WORK BRANCH: claude/work-game-G-E4-1 · GATE REACHED: 1 passed (rev
 DONE
 - Claimed G-E4 (lock claude/claim-game-G-E4) by https://claude.ai/code/session_01Ngf5sWsqHV7Ec58MQZg3ww
 - Design page: docs/games/designs/G-E4.md (16 rungs, 21 levels, 7 chapters; revised after gate-1 review 1 REJECT)
-- src/GameCase.js: GC_GAMES['case'], chapter 1 Market Street (M1, M2, M3) and chapter 2 The Post Office (S1, A1, A2), 160 documents; answers worked out from shown vs fixed document.
+- src/GameCase.js: GC_GAMES['case'], chapter 1 Market Street (M1, M2, M3) chapter 2 The Post Office (S1, A1, A2) and chapter 3 The Herald (C1, Q1), 213 documents; answers worked out from shown vs fixed document.
 - tests/lib/gamecase.js server() (registered in tests/run.js): bank rules, ladder order, Clean ratio, no real-word misspellings, K-1 refused, $4.00 for 20 right. Passes.
 - My Kingdom region 'hall' renamed The Case Files (games list stays empty until the page exists).
 
 NEXT
 1. Gate 1: a fresh reviewer agent checks docs/games/designs/G-E4.md against PROMPTS.md Parts 1-3 and TASTE.md; fix what it finds.
-2. Chapter 3 bank: C1 (capitals, end marks, list commas; chains of single fixes) and Q1 (talking marks: needs the 'line' kind in answer()).
+2. Chapter 4 bank (Town Hall): U1 to/too/two, U2 their/there/they're, your/you're, its/it's (pick + fix + type), K1 commas after opening words, K2 commas in joined sentences (spot: the word before the comma). Then chapters 5-7. Q1 has no letter-block item yet (the exact words are several words: needs a 'say' kind, later).
 3. Core inputs 'spot' and 'blocks': pull request https://github.com/tashbar-baltimore/tashbar-app/pull/1311 (branch claude/work-game-core-inputs-1, in tests). When it is live, merge origin/main into this branch. Then src/GameCaseUI.html (inputFor: spot for spot, blocks for type, choices for fix and pick) once G-KIT's world is on main.
 4. Grow M1-M3 to ~40 documents each.
 
