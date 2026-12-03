@@ -2,23 +2,41 @@
 
 One page for the whole Games Sprint. `docs/games/BOARD.md` stays the claim list; this page is the picture and the plan. The Games Lead updates it every time it wakes (a docs-only pull request).
 
-_Last updated: 2026-12-03 04:15 UTC (Games Lead, https://claude.ai/code/session_01HB2X6dju1k1d2KwyeKQtWZ)._
+_Last updated: 2026-12-03 04:40 UTC (Games Lead, https://claude.ai/code/session_01HB2X6dju1k1d2KwyeKQtWZ): the HoS's answers of 2026-12-03 (own guide per game; English first; Kodesh after the new rules; brachos waits)._01HB2X6dju1k1d2KwyeKQtWZ)._
 
 ## The plan: the next 5 games, in order
 
-Live today: two learning games, **The Sky Bridges** (math facts; he builds a path of stones up a mountain) and **The Word Tower** (words; he opens locks in an old tower). Being built: **The Harbour Pilot** (Grades 5-8 math; steer a boat through a harbour) and **The Switch Yard** (plan #1, taken 03:53). Master prompt 1.5 (section 1c) adds: pick the next game from the skill ladder (the one that fills the most rungs boys are on with no game); the 5 below were chosen that way (grammar, phonics, brachos, mechanics, Chumash words have the most rungs with no game). The next 5 are picked by (a) what boys practise most after math facts: grammar and writing, reading sounds, brachos, Kodesh words; (b) a different KIND of play, setting and story shape every time (master prompt 3b f); (c) all on the one game core (`src/GameCore.js`, `src/GameCoreUI.html`), so none of them waits for the 3D kit.
+Live today: two learning games, **The Sky Bridges** (math facts; he builds a path of stones up a mountain) and **The Word Tower** (words; he opens locks in an old tower). Being built: **The Harbour Pilot** (Grades 5-8 math; steer a boat through a harbour) and **The Switch Yard** (plan #1, taken 03:53). Master prompt 1.5 (section 1c) adds: pick the next game from the skill ladder (the one that fills the most rungs boys are on with no game); English first (grammar, phonics, mechanics have the most rungs with no game), then Kodesh (HoS 2026-12-03, below). The next 5 are picked by (a) what boys practise most after math facts: grammar and writing, reading sounds, brachos, Kodesh words; (b) a different KIND of play, setting and story shape every time (master prompt 3b f); (c) all on the one game core (`src/GameCore.js`, `src/GameCoreUI.html`), so none of them waits for the 3D kit.
 
-| # | Row | Game | Kind of play | Setting | Story shape | Skills |
-|---|---|---|---|---|---|---|
-| 1 | G-E3 | **The Switch Yard** | running a train yard: each word car is switched onto the right track | a busy railway station and yard in the Golden City | keep the timetable: get every train out on time; the station grows platform by platform | nouns, verbs, describing words, sentence parts, then sound patterns (LANG.GRAM, READ.PHON) |
-| 2 | G-E2 | **Snowline** | skiing: he hears a sound and carves through the gate with the letters that make it | a winter ski slope | a race against his own best, run by run, for the season's cup | English phonics: sounds, blends, reading the word fast (READ.PA, READ.PHON; never kriyah) |
-| 3 | G-K1 | **The Kiddush Kitchen** | running a kitchen against the clock: each food goes onto the right bracha tray, then in the right order | a shul kitchen and simcha hall | a team to help: get the kiddush ready before davening ends; then plan the day's tefillos | which bracha, the order of brachos, the order of tefillos (LK.HAL, LK.TEF). REVIEW: Kodesh game (HoS) |
-| 4 | G-E4 | **The Case Files** | a mystery: every mistake he fixes in a note, sign or letter is a clue | a town: the newspaper office, the post office, the market street | a case to solve, chapter by chapter, until the culprit is found | capitals, punctuation, usage, fragments, then worked math mistakes (LANG.MECH, LANG.USE, LANG.SENT) |
-| 5 | G-K2 | **The Star Chart** | aiming a telescope: the right meaning lights the star, and stars join into a picture | an observatory roof under the night sky | build a full star chart, one constellation per chapter | shorashim, milim, prefixes and suffixes, then Aramaic key words (LK.CHU). REVIEW: Kodesh game (HoS) |
+**The HoS, 2026-12-03:** "every game should have their own guide. I wouldn't run to the kiddish kitchen yet. Let's first focus on English, and we'll do Kriya alphabets, Shirashim, Milim, things like that. Before we go to Brachos, we could map it based on those games that we have, the Torah games that we have in the app ... we're making new rules in another chat that everyone's gonna have to follow."
 
-**Row 1 is taken (03:53). Start 2 builder chats now, a few minutes apart (rows 2 and 3), and the last 2 when those have a pull request open.** Every builder runs the master prompt in `docs/games/PROMPTS.md`; the board lists these rows first, so a builder that just takes "the first OPEN row" picks them in this order.
+So the order is: **English first** (games 1-3 now), then **Kodesh: the alef-beis (kriyah), shorashim and milim** once the new rules from the HoS's other chat are in (and after mapping the Torah games we already have, below). **Brachos (The Kiddush Kitchen) waits.**
 
-Two things every one of them needs from the core: answer **tiles** ("choices") and the world **taking the answer itself** ("custom"). Tiles are live (#1284); the Switch Yard builder adds "custom" in its own small core pull request if it is not there yet.
+| # | Row | Game | Kind of play | Setting | Story shape | Skills | When |
+|---|---|---|---|---|---|---|---|
+| 1 | G-E3 | **The Switch Yard** | running a train yard: each word car is switched onto the right track | a busy railway station and yard in the Golden City | keep the timetable: get every train out on time; the station grows platform by platform | nouns, verbs, describing words, sentence parts, then sound patterns (LANG.GRAM, READ.PHON) | building now |
+| 2 | G-E2 | **Snowline** | skiing: he hears a sound and carves through the gate with the letters that make it | a winter ski slope | a race against his own best, run by run, for the season's cup | English phonics: sounds, blends, reading the word fast (READ.PA, READ.PHON) | start now |
+| 3 | G-E4 | **The Case Files** | a mystery: every mistake he fixes in a note, sign or letter is a clue | a town: the newspaper office, the post office, the market street | a case to solve, chapter by chapter | capitals, punctuation, usage, fragments (LANG.MECH, LANG.USE, LANG.SENT) | start now |
+| 4 | G-K2 | **The Star Chart** | aiming a telescope: the right meaning lights the star | an observatory roof under the night sky | build a full star chart, one constellation per chapter | shorashim and milim, then prefixes and suffixes (LK.CHU) | **waits for the HoS's new rules** |
+| 5 | G-K3 | **Kriyah: the alef-beis** (a new row; its kind of play is set by the new rules) | | | | the letters and nekudos | **waits for the HoS's new rules** |
+| later | G-K1 | The Kiddush Kitchen | running a kitchen | shul kitchen | get the kiddush ready | brachos, tefillos | **on hold (HoS 2026-12-03)** |
+
+**Start 2 builder chats now, a few minutes apart: Snowline and The Case Files** (The Switch Yard has a builder). No Kodesh game starts until the HoS's new rules are in.
+
+**Every game has its own guide** (HoS 2026-12-03): Reb Ezra in The Sky Bridges, Reb Shimon in The Word Tower; each new game names its own.
+
+### The Torah games we already have (the start of the Kodesh map)
+Before any new Kodesh game, each Kodesh skill is matched to what is already in the app:
+
+| Game already in the app | Kodesh skills it practises | Saves his progress? | Where |
+|---|---|---|---|
+| **Chumash & Timeline Lab** (`src/ChumashLab.html`) | shorashim, milim, prefixes and suffixes, trop ("Stop Signs"), the Pasuk Workshop, the Timeline | on the Chromebook only; no mastery, no evidence for his rebbe, no money | its own door, Grade 3 and up |
+| **Kodesh Quest** (`src/KinderKriyah.html`, `packs/KodeshQuestPage.html`) | 51 games, K-8: letters and kriyah, Kodesh words, and more, plus 7 Island Lessons | yes (his band, stars, lessons) | Kodesh |
+| **Taryag Quest** (`src/TaryagQuest.html`) | the 613 mitzvos and their numbers (LK.TRY) | yes | Kodesh |
+| **Midbar Dash** (#925, #958, on hold) | kriyah speed and accuracy | (not live) | will be: Game Pavilion |
+| **2.0 Kindergarten Kriyah** (v2, Units 1-10, live on the 2.0 site) | the whole alef-beis and the final letters | 2.0 | the 2.0 site |
+
+So shorashim and milim already have practice (the Chumash Lab) and the alef-beis has several (Kodesh Quest, 2.0 K Kriyah, Midbar Dash). A new Kodesh game should do what they do not: run on the game core so it counts for mastery, gives his rebbe the evidence and pays like every game. The skill-by-skill map goes into `docs/games/COVERAGE.md` once the new rules say how.
 
 ### Starters (paste one into a fresh Claude Code chat with tashbar-baltimore/tashbar-app selected)
 
@@ -38,15 +56,7 @@ The game: SNOWLINE. Kind of play: skiing down a slope; he hears a sound or a wor
 Design page first (docs/games/designs/G-E2.md), then build, review and play it as a boy, one pull request.
 ```
 
-**3. The Kiddush Kitchen (G-K1)**
-```
-You are a game builder for the Tashbar Learning app (Games Sprint). Follow the master prompt in docs/games/PROMPTS.md on a fresh origin/main of tashbar-baltimore/tashbar-app exactly (newest version wins); CLAUDE.md and CONTRIBUTING.md are binding.
-Your row: G-K1 on docs/games/BOARD.md. Lock it first (claude/claim-game-G-K1); if it is taken, take the first OPEN row instead.
-The game: THE KIDDUSH KITCHEN. Kind of play: running a kitchen against the clock; each food comes out and he puts it on the right bracha tray, then lines the trays up in the right order of brachos; a later chapter plans the day's tefillos in order. Setting: a shul kitchen and simcha hall. Story shape: a team to help: get the kiddush ready before davening ends. Kodesh rules (master prompt section 5): no Divine Name, kosher food only, Hebrew words never thrown or dropped (the food moves, never the words), and the pull request says "REVIEW: Kodesh game (HoS)" with every word listed.
-Design page first (docs/games/designs/G-K1.md), then build, review and play it as a boy, one pull request.
-```
-
-**4. The Case Files (G-E4)**
+**3. The Case Files (G-E4)**
 ```
 You are a game builder for the Tashbar Learning app (Games Sprint). Follow the master prompt in docs/games/PROMPTS.md on a fresh origin/main of tashbar-baltimore/tashbar-app exactly (newest version wins); CLAUDE.md and CONTRIBUTING.md are binding.
 Your row: G-E4 on docs/games/BOARD.md. Lock it first (claude/claim-game-G-E4); if it is taken, take the first OPEN row instead.
@@ -54,7 +64,15 @@ The game: THE CASE FILES. Kind of play: a mystery; every mistake he finds and fi
 Design page first (docs/games/designs/G-E4.md), then build, review and play it as a boy, one pull request.
 ```
 
-**5. The Star Chart (G-K2)**
+**Later (on hold, HoS 2026-12-03): The Kiddush Kitchen (G-K1)**
+```
+You are a game builder for the Tashbar Learning app (Games Sprint). Follow the master prompt in docs/games/PROMPTS.md on a fresh origin/main of tashbar-baltimore/tashbar-app exactly (newest version wins); CLAUDE.md and CONTRIBUTING.md are binding.
+Your row: G-K1 on docs/games/BOARD.md. Lock it first (claude/claim-game-G-K1); if it is taken, take the first OPEN row instead.
+The game: THE KIDDUSH KITCHEN. Kind of play: running a kitchen against the clock; each food comes out and he puts it on the right bracha tray, then lines the trays up in the right order of brachos; a later chapter plans the day's tefillos in order. Setting: a shul kitchen and simcha hall. Story shape: a team to help: get the kiddush ready before davening ends. Kodesh rules (master prompt section 5): no Divine Name, kosher food only, Hebrew words never thrown or dropped (the food moves, never the words), and the pull request says "REVIEW: Kodesh game (HoS)" with every word listed.
+Design page first (docs/games/designs/G-K1.md), then build, review and play it as a boy, one pull request.
+```
+
+**4. The Star Chart (G-K2): do not start until the HoS's new rules are in**
 ```
 You are a game builder for the Tashbar Learning app (Games Sprint). Follow the master prompt in docs/games/PROMPTS.md on a fresh origin/main of tashbar-baltimore/tashbar-app exactly (newest version wins); CLAUDE.md and CONTRIBUTING.md are binding.
 Your row: G-K2 on docs/games/BOARD.md. Lock it first (claude/claim-game-G-K2); if it is taken, take the first OPEN row instead.
@@ -77,7 +95,9 @@ Design page first (docs/games/designs/G-K2.md), then build, review and play it a
 | **Midbar Dash** (#925, #958) | Kriah running game, Worlds 1-2 and the high-end look | running | not live: tests pass, on **hold** for the HoS | will be: Game Pavilion | the HoS's kriyah lane | the HoS to look (HoS question 1) |
 | **2.0 Kindergarten game units** | the 2.0 app's K-1 games | | K Kriyah 1-10 and K Numbers 1-8 went live today (approved); about 12 more wait | the 2.0 site | Mrs. Khaver / Esti | a 2.0 approver |
 | **Chavrusa Arena, Taryag Quest, Chumash Lab games, K-1 math games** | games from before the sprint | | live | Arena, Game Pavilion; K-1 path | | nothing |
-| Plan #2-5 (Snowline, Kiddush Kitchen, Case Files, Star Chart) | | | not started | | | a builder chat each |
+| Snowline, The Case Files | | | not started | | | a builder chat each |
+| The Star Chart, Kriyah alef-beis | | | not started | | | the HoS's new rules |
+| The Kiddush Kitchen | | | on hold | | | the HoS |
 | **The shared 3D kit** (G-3D) | three.js from our own site for real 3D games | | **OPEN** | | none | a builder; needed before Build It, Map Flyer and Science Sandbox |
 
 ## Stuck work, and the one thing that unsticks each
@@ -87,7 +107,7 @@ Design page first (docs/games/designs/G-K2.md), then build, review and play it a
 | Midbar Dash (#925, #958) | on `hold` since 2026-11-30; #925 also has `clash` | the HoS looks; then its builder merges main into it |
 | 2.0 K game units (about 12 open) | waiting for a 2.0 approver | Mrs. Khaver or Esti look at the newest look links |
 | Any pull request's test run | **flaky test:** `keser/tests/signin.js` deletes its temporary folder while a picture may still be loading (the file stream on line 16 has no error handler) | a one-line fix under `keser/`, which needs a Keser approver: HoS question 2 |
-| G-3D (the 3D kit) | no builder | the next free builder after plan #2-3 |
+| G-3D (the 3D kit) | no builder | the next free builder after Snowline and The Case Files |
 | ART AND SOUND seat | its session stopped at its usage limit yesterday | start it again when a new game needs sounds or models |
 | No game pull request is stuck now: #1289, #1291, #1292 are in tests, none failing. | | |
 
@@ -95,5 +115,6 @@ Design page first (docs/games/designs/G-K2.md), then build, review and play it a
 
 1. Midbar Dash (the Kriah running game, #925 and #958) is ready and waiting for you to look: should it go live, or wait for your kriyah team?
 2. A test in the Keser app sometimes fails for no real reason and can stop any change from going live; may a Keser approver (M. Heinemann or you) approve a one-line fix to it?
-3. (Older, still open in `docs/games/HOS-QUESTIONS.md`): one guide character in every game (The Sky Bridges has Reb Ezra, The Word Tower has Reb Shimon: should every game share one?); My Kingdom as a stop under Learn; the arcade games that don't teach; "My Joke Book" in the Game Pavilion.
-4. The plan above has two Kodesh games (The Kiddush Kitchen, The Star Chart): is the Kiddush Kitchen the right first Kodesh game, and who looks at it for you before boys see it?
+3. (Older, still open in `docs/games/HOS-QUESTIONS.md`): My Kingdom as a stop under Learn; the arcade games that don't teach; "My Joke Book" in the Game Pavilion.
+
+Answered 2026-12-03: every game has its own guide; English first; the Kiddush Kitchen waits; Kodesh games (alef-beis, shorashim, milim) after the new rules.
