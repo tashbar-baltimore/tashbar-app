@@ -304,7 +304,7 @@ function ycISHTML(){ const s=TMC.s, y=s.yc, B=s.bucket, K=window.TLK, pill=(k,t)
  const isDone=x=>x.done||(typeof mastered==='function'&&A.st&&x.skill&&mastered(A.st,x.skill));
  const done=B.core.filter(isDone).length, complete=done>=B.core.length&&B.complete;
  const title=x=>x.t==='review'?(x.lesson||x.name):x.t==='game'?(x.lesson||x.name):x.t==='sheet'?x.name:x.t==='subj'?(x.lesson||(x.skill&&nameOf(x.skill)!==x.skill?nameOf(x.skill):'')||'Your next '+x.name+' lesson'):nameOf(x.skill);
- const sub=x=>x.t==='review'?'Quick review':x.t==='game'?'Math facts game':x.t==='sheet'?'Worksheet':(SUBJ[subjOf(x.skill)]||['',''])[1]||x.name||'';
+ const sub=x=>x.t==='review'?'Quick review':x.t==='game'?(x.subj?x.subj+' game':'Practice game'):x.t==='sheet'?'Worksheet':(SUBJ[subjOf(x.skill)]||['',''])[1]||x.name||'';
  const todo=B.core.filter(x=>!isDone(x)), finished=B.core.filter(isDone);
  if(complete&&ycCelebrated!==s.id){ ycCelebrated=s.id; setTimeout(ycConfetti,500); setTimeout(()=>tmS('done'),500); }
  const bkId=String(s.id||'').replace(/:\d+c?$/,''); if(ycDoneSeen.id===bkId&&done>ycDoneSeen.n&&!complete){ try{ if(!tmS('star')) SND.chime&&SND.chime(); }catch(e){} } ycDoneSeen={id:bkId,n:done};   /* a warm chime when a crystal lights (docs/WORLD.md) */
@@ -431,7 +431,7 @@ setInterval(()=>{ try{ const b=document.body, g=window.TL_MAP&&TL_MAP.grade, min
 /* THE GATE (docs/WORLD.md): right after he signs in (grade 2 and up), the Gate of the Mountain Kingdom: its doors open in golden light
    and the camera flies straight through the middle of the doorway to his home (about 3 seconds). Taps go straight through to the page;
    reduce motion skips it. The HD Gate (order GATE-1): the closed painting fades to the open one as the camera moves in. When he signed in
-   at the Gate's doors, the sign-in has already flown him through them (Warp3D.html, THE RUSH; window.TL_GATE_RUSH), so this does not play again. */
+   at the Gate's doors, the sign-in has already flown him through them (SignIn.html, THE RUSH; window.TL_GATE_RUSH), so this does not play again. */
 function ycGate(){ if(YCW.reduce||!YCW_ART['ycw-k-gate-hd-open-alt']||document.getElementById('ycgate')) return; if(Date.now()-(window.TL_GATE_RUSH||0)<20000) return; ycCss();
  const g=document.createElement('div'); g.id='ycgate'; g.setAttribute('aria-hidden','true');
  g.innerHTML=`<div class="ycg-scene">${YCP('ycw-k-gate-hd-open-alt')}${YCP('ycw-k-gate-hd-alt','ycg-shut')}</div><div class="ycg-flash"></div>`;
@@ -453,7 +453,7 @@ function doorList(){ const s=TMC.s; return (s&&s.doors||[]).filter(k=>DOORS[k]&&
 function doorTiles(side){ const s=TMC.s, ds=(s&&s.doors||[]).filter(k=>DOORS[k]&&DOORS[k].go&&doorOpen(k)); if(!ds.length) return '';
  return `<div class="ycn-doors" aria-label="Open for you now"><h3>Open for you now</h3><div class="shk-tiles ycn-tiles">${ds.map(k=>`<button type="button" class="tlk tlk-tile shk-tile ycdoor" data-ycdoor="${k}"><span class="ycn-ic" aria-hidden="true">${YCI(DOORART[k])||DOORS[k].i}</span><span class="ycn-tx"><b>${E(DOORS[k].n)}</b><small>Your teacher opened this</small></span></button>`).join('')}</div></div>`; }
 function strip(r){ TMC.closed=r&&r.closed||[]; const s=r&&r.open?null:r; setTimeout(doorCss,0); return s; }
-/* v162: the class answer arrives WITH sign-in (msSignInFast, HomePage.html sets window.TL_PRE_TM), so no extra trip and no wait */
+/* v162: the class answer arrives WITH sign-in (msSignInFast, SignIn.html sets window.TL_PRE_TM), so no extra trip and no wait */
 function use(r){ r=strip(r); if(r&&r.until&&r.now) r.until=Date.now()+(r.until-r.now); if(r) addTeacherLessons(r); TMC.s=r||null; TMC.done=0; }
 function pre(sid){ const p=window.TL_PRE_TM; if(!p||p.sid!==sid||!p.ok||Date.now()-p.at>120000) return false; window.TL_PRE_TM=null; use(p.r); TMC.checked=sid; return true; }
 function check(){

@@ -1,6 +1,6 @@
 /* Speed.js — v162 (takeover3, HoS 2026-11-13: "no 6-second waits, no 3-second button pushes").
    1. msSignInFast(code): ONE trip to the server at sign-in instead of three (code check, then msLoad, then tmMine).
-      Returns exactly what msSignInCode returns, plus .load (= msLoad) and .tm (= tmMine) for a boy. HomePage.html uses it.
+      Returns exactly what msSignInCode returns, plus .load (= msLoad) and .tm (= tmMine) for a boy. SignIn.html uses it.
    2. Add-ons cached PIECE BY PIECE on the Chromebook (IndexedDB "tashbar-parts"), instead of one 10 MB bundle with one hash.
       After a publish a Chromebook downloads only the pieces that changed. The server also no longer reads every pack
       at every page load just to answer "nothing changed": a pack piece is named by its sha256 from ContentPacks.js.
