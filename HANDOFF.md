@@ -1,4 +1,4 @@
-ROW: G-E5 · WORK BRANCH: claude/work-game-G-E5-1 · GATE REACHED: 0 (gate 1: reviews 1 and 2 failed and were fixed; review 3 failed (E2 input, story too close to Sky Bridges) and was fixed; review 4 running)
+ROW: G-E5 · WORK BRANCH: claude/work-game-G-E5-1 · GATE REACHED: 0 (gate 1: reviews 1 and 2 failed and were fixed; review 3 failed (E2 input, story too close to Sky Bridges) and was fixed; review 4 failed (places table vs move lists, picture rule, B4 wording, a false reason) and was fixed; review 5 running)
 
 DONE
 - Claimed G-E5 (lock claude/claim-game-G-E5, 2026-12-03 06:02 UTC).

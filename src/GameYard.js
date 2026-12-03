@@ -7,7 +7,7 @@
      MATH.PV.L03.01 Big Number Battle C1 compare two loads, C2 line up four loads
      MATH.PV.L03.04 Jump 100          J1 10 more or less, J2 100 more or less, J3 across a 9 or a 0, J4 which jump was it?
    Items (the level's op says what to do with them; answer() is the ONE right answer, re-checked on the server for every answer):
-     build [n]            B1  the number n                    place [h, t, o(, 1)] B2  100h + 10t + o (t or o is 0), written by him; with 1 the 0 place is not said
+     build [n(, 1)]       B1  the number n (with 1: spoken only)                    place [h, t, o(, 1)] B2  100h + 10t + o (t or o is 0), written by him; with 1 the 0 place is not said
      which [n, p]         B3  the place name of the digit at p (0 = left)
      has   [p, x, a, b, c] B4 the one load of a, b, c with the digit x in place p
      stretch [n]          E1  "400 + 40 + 5" (a 0 part left out: 305 is "300 + 5")
@@ -53,7 +53,7 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
   function hasItems() {   /* tap the one load with 0 tens (305, not 350 or 530): the reverse of B3 */
     var o = [];
     NUMS.forEach(function (n) {
-      var d = dig(n); if (d[0] === d[1] || d[1] === d[2] || d[0] === d[2] || (n % 3 && d[1] && d[2])) return;   /* every number with a 0 place (the lesson's centre), a third of the rest */
+      var d = dig(n); if (d[0] === d[1] || d[1] === d[2] || d[0] === d[2] || (n % 9 && d[1] && d[2])) return;   /* every number with a 0 place (the lesson's centre), a ninth of the rest */
       var ps = [[0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]].map(function (q) { return [d[q[0]], d[q[1]], d[q[2]]]; }).filter(function (x) { return x[0]; });
       range(0, 2).forEach(function (p) {
         var w = ps.filter(function (x) { return x[p] !== d[p]; }).map(function (x) { return x[0] * 100 + x[1] * 10 + x[2]; });
@@ -78,7 +78,7 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
     return uniq(o);
   }
   var L = [
-    { id: 'B1', ch: 'c1', op: 'build', skill: BLD, name: 'Hundreds Blocks: build the number', items: function () { return NUMS.map(function (n) { return [n]; }); } },
+    { id: 'B1', ch: 'c1', op: 'build', skill: BLD, name: 'Hundreds Blocks: build the number', items: function () { var o = []; NUMS.forEach(function (n) { o.push([n]); if (n % 2 === 0) o.push([n, 1]); }); return o; } },   /* [n, 1]: the order is only spoken, no numeral shown */
     { id: 'B2', ch: 'c1', op: 'place', skill: BLD, name: 'Hundreds Blocks: a zero holds the place', items: function () { var o = []; NUMS.map(dig).forEach(function (d) { if (d[1] === 0 || d[2] === 0) { o.push(d); if (d[1] + d[2]) o.push(d.concat(1)); } }); return o; } },   /* [h, t, o, 1]: the 0 place is not said ("4 hundreds and 7 ones") */
     { id: 'B3', ch: 'c1', op: 'which', skill: BLD, name: 'Hundreds Blocks: which place is it?', items: function () { var o = []; NUMS.forEach(function (n) { var d = dig(n); if (d[0] !== d[1] && d[1] !== d[2] && d[0] !== d[2]) range(0, 2).forEach(function (p) { o.push([n, p]); }); }); return o; } },
     { id: 'B4', ch: 'c1', op: 'has', skill: BLD, name: 'Hundreds Blocks: find the place', items: hasItems },
