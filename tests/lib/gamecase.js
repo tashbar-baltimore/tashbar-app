@@ -217,6 +217,16 @@ async function page(pg) {
             }
             TLGAME.close(); await sleep(120);
           }
+          /* 4. the story moment (gate 3): chapter 1's test, won, pins Reb Tzvi's clue on the end card */
+          TLGAME.open('case', { from: 'test', preview: 'staff' }); await waitFor(() => Q('#tlg [data-tlg="boss"][data-ch="c1"]'));
+          if (!tap('[data-tlg="boss"][data-ch="c1"]') || !(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'play'))) bad('preview: the chapter 1 test did not play');
+          else {
+            let g2 = 0;
+            while (TLGAME.state() && TLGAME.state().round && g2++ < 60) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && TLGAME.state().screen === 'play'); R = TLGAME.state().round; if (!R) break; give(R, true); await sleep(60); }
+            if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000))) bad('the chapter 1 test must end with its end card');
+            else if (!/Reb Tzvi pins a new clue: The baker saw a cart/.test((Q('#tlg .tlg-panel') || {}).innerText || '')) bad('a won chapter 1 test pins Reb Tzvi\'s clue on the end card (got "' + ((Q('#tlg .tlg-panel') || {}).innerText || '').replace(/\s+/g, ' ').slice(0, 200) + '")');
+          }
+          TLGAME.close(); await sleep(120);
           window.google.script.run = chain(null, null);
         }
       } catch (e) { bad('crashed: ' + String(e && e.stack || e).slice(0, 300)); }
@@ -225,7 +235,7 @@ async function page(pg) {
       return out;
     }, view);
     r.bad.forEach(m => fails.push(at + m));
-    if (!r.bad.length) oks.push(at + 'story with Reb Tzvi, one gold button, a Market Street round (How to do it, a miss with why, 20 clues), the end card; ' + (vp.width > 1000 ? 'every level plays (' + Object.keys(r.kinds).sort().join(', ') + ')' : ''));
+    if (!r.bad.length) oks.push(at + 'story with Reb Tzvi, one gold button, a Market Street round (How to do it, a miss with why, 20 clues), the end card; ' + (vp.width > 1000 ? 'every level plays (' + Object.keys(r.kinds).sort().join(', ') + '); chapter 1 test pins its clue' : ''));
   }
   return { fails, oks };
 }

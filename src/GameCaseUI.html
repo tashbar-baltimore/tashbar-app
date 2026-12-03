@@ -247,10 +247,30 @@
     c6: ['The Records Room', 'Old records tell who held the key, if you read them carefully.'],
     c7: ['The Lantern Bridge', 'The last clue is a missing comma. Read the front page and close the case.']
   };
+  /* the clue each chapter pins when he passes its chapter test (design, section 4): the story moment on the round's end card, and the
+     case notes on the map */
+  var CLUE = {
+    c1: 'The baker saw a cart with a brown box leave at dawn.',
+    c2: 'The cart\'s letter went to the back door of Town Hall.',
+    c3: 'Two men saw Reb Ephraim the gabbai near the cart.',
+    c4: 'The box left Town Hall on purpose, to keep it safe.',
+    c5: 'The whole town now knows: nothing was stolen.',
+    c6: 'The Rav and the council say: open the gabbai\'s storeroom.',
+    c7: 'The box is found, safe and full. Case closed!'
+  };
+  function chDone(v, ch) { var ls = (v.levels || []).filter(function (l) { return l.ch === ch; }); return ls.length > 0 && ls.every(function (l) { return l.state === 'mastered'; }); }
+  function notes(v) {
+    var got = Object.keys(CLUE).filter(function (ch) { return chDone(v, ch); });
+    return got.length ? '<p style="margin:6px 0 0;font-size:15px"><b>Case notes:</b> ' + got.map(function (ch) { return esc(CLUE[ch]); }).join(' ') + '</p>' : '';
+  }
+  function endLines(sum) {
+    var ch = sum.bossWon; if (!ch || !CLUE[ch]) return [];
+    return ['Reb Tzvi pins a new clue: ' + CLUE[ch]];
+  }
   function mapTop(v) {
     var cur = (v.levels || []).filter(function (l) { return l.id === v.cur; })[0], ch = cur ? cur.ch : 'c1', st = STORY[ch] || STORY.c1;
     var found = (v.levels || []).filter(function (l) { return l.state === 'mastered' || l.state === 'placed'; }).length;
-    return { html: '<div class="tlg-tag">Reb Tzvi: ' + esc(st[0]) + '</div><p style="margin:4px 0 6px;font-size:18px">' + esc(st[1]) + '</p><p style="margin:0;font-size:15px;color:#617088">Cases closed: ' + found + ' of ' + (v.levels || []).length + '</p>',
+    return { html: '<div class="tlg-tag">Reb Tzvi: ' + esc(st[0]) + '</div><p style="margin:4px 0 6px;font-size:18px">' + esc(st[1]) + '</p><p style="margin:0;font-size:15px;color:#617088">Cases closed: ' + found + ' of ' + (v.levels || []).length + '</p>' + notes(v),
       say: 'Reb Tzvi says: ' + st[1] };
   }
 
@@ -264,6 +284,7 @@
     input: 'choices', keys: 'big',
     words: { level: 'case', Level: 'Case', levels: 'cases', unit: 'clue', units: 'clues', Units: 'Clues', item: 'document', trail: 'case file', build: 'Find', builds: 'finds', built: 'found',
       crossed: 'Case closed!', higher: 'Reb Tzvi has a new lead!', rule: 'Every mistake you find is a clue. 20 clues close the case.', clean: 'Clean: no mistake' },
+    endLines: endLines,
     story: { lines: ['Two weeks before Pesach, the tzedakah box of Lanternford is gone.', 'Reb Tzvi, editor of the Herald, reads every note and sign in town.', 'Every mistake you find is a clue. Help him solve the case.'],
       say: 'Two weeks before Pesach, the tzedakah box of Lanternford is gone. Reb Tzvi, editor of the Herald, reads every note and sign in town. Every mistake you find is a clue. Help him solve the case.' },
     answer: answer,
