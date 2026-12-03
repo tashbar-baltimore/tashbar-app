@@ -14,25 +14,29 @@
   if (!window.TLGAME || window.TLGAME.has('switch')) return;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function rnd(n) { return Math.floor(Math.random() * n); }
-  var TR = { pos2: ['Noun', 'Verb'], pos3: ['Noun', 'Verb', 'Describing'], time: ['Past', 'Present', 'Future'] };
-  var COL = { Noun: '#2f6fd0', Verb: '#e0662f', Describing: '#2f9e57', Past: '#7a5ad0', Present: '#d9891f', Future: '#1f97a6' };
+  var TR = { ppt: ['Person', 'Place', 'Thing'], pos2: ['Noun', 'Verb'], num: ['One', 'Many'], pos3: ['Noun', 'Verb', 'Describing'], time: ['Past', 'Present', 'Future'],
+    grp: ['One thing', 'Group'], adv: ['What kind', 'How'], abs: ['Thing', 'Idea'] };
+  var COL = { Noun: '#2f6fd0', Verb: '#e0662f', Describing: '#2f9e57', Past: '#7a5ad0', Present: '#d9891f', Future: '#1f97a6', Person: '#2f6fd0', Place: '#2f9e57', Thing: '#b0702a',
+    One: '#2f6fd0', Many: '#7a5ad0', 'One thing': '#2f6fd0', Group: '#2f9e57', 'What kind': '#2f9e57', How: '#d9891f', Idea: '#7a5ad0' };
   var RULE = { Noun: 'names a person, place or thing', Verb: 'tells what someone or something does', Describing: 'tells what a person or thing is like',
-    Past: 'already happened', Present: 'happens now, or every day', Future: 'has not happened yet' };
-  var PAST = { ran: 'run', sang: 'sing', brought: 'bring', thought: 'think', grew: 'grow', wrote: 'write', rang: 'ring', ate: 'eat', bought: 'buy', caught: 'catch', found: 'find', fell: 'fall', knew: 'know', swam: 'swim' };
+    Past: 'already happened', Present: 'happens now, or every day', Future: 'has not happened yet', Person: 'names a person', Place: 'names a place', One: 'means just one',
+    Many: 'means more than one', 'One thing': 'names just one thing', Group: 'names a whole group as one word', How: 'tells how it was done', Idea: 'is an idea or a feeling. You cannot touch it' };
+  var PAST = { went: 'go', saw: 'see', told: 'tell', came: 'come', gave: 'give', sat: 'sit', made: 'make', took: 'take', said: 'say', had: 'have', flew: 'fly', ran: 'run', sang: 'sing', brought: 'bring', thought: 'think', grew: 'grow', wrote: 'write', rang: 'ring', ate: 'eat', bought: 'buy', caught: 'catch', found: 'find', fell: 'fall', knew: 'know', swam: 'swim' };
   var LINK = /^(is|are|was|were|am|felt|feels|smells|looks|tastes)$/i;
   function lvObj(id) { var S = window.TLGAME.state(); if (!S || !S.view) return null; return S.view.levels.filter(function (l) { return l.id === id; })[0] || null; }
   function opOf(lv) { return typeof lv === 'object' && lv ? lv.op : (lvObj(lv) || {}).op; }
   function lit(s) { var m = /\*([^*]+)\*/.exec(s); return m ? m[1] : ''; }
   function plain(s) { return String(s).replace(/\*/g, ''); }
   function words(s) { return plain(s).replace(/[.,!?]/g, '').split(/\s+/); }
-  function kind(it) { return it.lv.charAt(0); }   /* N naming and doing, D describing, J two jobs, T time */
+  function kind(it) { return it.lv.charAt(0) === 'J' ? 'J' : it.op; }   /* the level's tracks (op), or J for the Junction's two-job words */
   function chOf(it) { var l = lvObj(it.lv); return l ? l.ch : ''; }
   function review(it) { var R = (window.TLGAME.state() || {}).round, l = lvObj(it.lv); return R && R.mode === 'play' && R.lv && it.lv !== R.lv && l ? 'Review car (' + l.name + '): ' : ''; }
   function roundOp() { var R = (window.TLGAME.state() || {}).round, l = R && lvObj(R.lv); return l ? l.op : ''; }
   function tracksOf(it) { return it.op === 'pos2' && roundOp() === 'pos3' ? TR.pos3 : TR[it.op] || TR.pos3; }   /* a two-track review car in a three-track round keeps all three levers: they never move */
 
   /* ---------- the car on the card ---------- */
-  var TAG = { N: 'Noun or verb?', D: 'Noun, verb or describing?', J: 'Two jobs: read the whole car', T: 'When does it happen?' };
+  var TAG = { ppt: 'A person, a place or a thing?', pos2: 'Noun or verb?', num: 'One or many?', pos3: 'Noun, verb or describing?', J: 'Two jobs: read the whole car', time: 'When does it happen?',
+    grp: 'One thing, or a group?', adv: 'What kind, or how?', abs: 'A thing, or an idea?' };
   function show(it) {
     var s = it.d[0], w = lit(s), tag = it.follow ? 'Twin car: the same word, a new sentence' : review(it) + (TAG[kind(it)] || '');
     var html = esc(s).replace(/\*([^*]+)\*/, '<mark>$1</mark>') + '<br><span style="font-size:.85em;color:#55657c">Which track for <b>' + esc(w) + '</b>?</span> {in}';
@@ -59,6 +63,11 @@
     if (a === 'Past') { var k = w.toLowerCase(); return PAST[k] ? w + ' is the past of ' + PAST[k] + '. It already happened.' : /ed$/.test(k) ? w + ' ends in -ed. It already happened.' : w + ' already happened.'; }
     if (a === 'Future') return w + ' starts with will. It has not happened yet.';
     if (a === 'Present') return w + ' happens now, or every day.';
+    if (a === 'Thing') return it.op === 'abs' ? 'You can see or touch a ' + w + '. It is a thing.' : w + ' names a thing.';
+    if (a === 'What kind') { var nn = described(d[0]); return nn ? w + ' tells what kind of ' + nn + '.' : w + ' tells what kind.'; }
+    if (a === 'How') return w + ' tells how it was done.' + (/ly$/.test(w) ? ' Many how words end in -ly.' : '');
+    if (a === 'Many') return w + ' means more than one.' + (/(s)$/.test(w) ? '' : ' It is a special plural word.');
+    if (a === 'Group') return w + ' is one word for a whole group.';
     return w + ' ' + RULE[a] + '.';
   }
   function why(it) {
@@ -70,8 +79,13 @@
   /* ---------- How to do it: the steps and a worked car from the same line ---------- */
   function howTo(it) {
     var k = kind(it), steps;
-    if (k === 'N') steps = ['Read the sentence. Find the lit word.', 'Does it name a person, place or thing? Noun track.', 'Does it tell what someone or something does? Verb track.'];
-    else if (k === 'D') steps = ['Read the sentence. Find the lit word.', 'A person, place or thing? Noun. What someone does? Verb.', 'Does it tell what a thing is like (big, red, happy)? Describing.'];
+    if (k === 'ppt') steps = ['Read the sentence. Find the lit word.', 'Is it someone? Person. Somewhere you can go? Place.', 'Anything else you can see or hold? Thing.'];
+    else if (k === 'pos2') steps = ['Read the sentence. Find the lit word.', 'Does it name a person, place or thing? Noun track.', 'Does it tell what someone or something does? Verb track.'];
+    else if (k === 'num') steps = ['Read the sentence. Find the lit word.', 'Is it just one? One track.', 'More than one? Many track. Look for -s or -es, or a special word like mice or feet.'];
+    else if (k === 'grp') steps = ['Read the sentence. Find the lit word.', 'Does it name one thing, like a bird? One thing.', 'Does one word name a whole group, like a flock of birds? Group.'];
+    else if (k === 'adv') steps = ['Read the sentence. Find the lit word.', 'Does it tell what kind of thing (a quick runner)? What kind.', 'Does it tell how someone did it (ran quickly)? How. Many how words end in -ly.'];
+    else if (k === 'abs') steps = ['Read the sentence. Find the lit word.', 'Can you see it or touch it? Thing.', 'Is it a feeling or an idea, like joy or courage? Idea.'];
+    else if (k === 'pos3') steps = ['Read the sentence. Find the lit word.', 'A person, place or thing? Noun. What someone does? Verb.', 'Does it tell what a thing is like (big, red, happy)? Describing.'];
     else if (k === 'J') steps = ['Read the whole sentence. This word can have two jobs.', 'Ask what it does HERE. A thing? Noun. Something someone does? Verb. What a thing is like? Describing.', 'Clue: a, an or the right before it often means a noun.'];
     else steps = ['Look at the lit words.', 'Past: it already happened (often -ed, or a new word like ran).', 'Present: it happens now or every day. Future: will comes first.'];
     var l = lvObj(it.lv), ex = '';
@@ -82,10 +96,11 @@
 
   /* ---------- the platforms (chapters): what is new, the goal, Reb Yona's moment ---------- */
   var PLAT = {
-    p1: { goal: 'Fill the train: 20 cars, and it leaves on time.', time: '8:10', say: ['Welcome, signalman! Word cars come in all day.', 'A naming word goes on the Noun track. A doing word goes on the Verb track.'] },
+    p1: { goal: 'Fill the train: 20 cars, and it leaves on time.', time: '8:10', say: ['Welcome, signalman! Word cars come in all day.', 'Read each car. Throw the switch. Send it down the right track.'] },
     p2: { goal: 'Green signal: 5 right in a row.', time: '9:20', say: ['The Market Line is open. A third track: Describing.', 'Big, red, happy: words that tell what a thing is like.'] },
-    p3: { goal: 'Twin cars: switch 4 twins right.', time: '10:30', say: ['The Junction! Some words have two jobs.', 'Play can be a thing or something you do. Read the whole car.'] },
-    p4: { goal: 'Empty siding: win back every car you missed.', time: '11:40', say: ['The Clock Line. New tracks: Past, Present, Future.', 'Walked, walks, will walk. Keep the station on time!'] },
+    p3: { goal: 'Heavy freight: 8 right in a row.', time: '10:30', say: ['The Freight Line carries the big loads.', 'Mice and feet, a flock of birds, ran quickly. New tracks on every line!'] },
+    p4: { goal: 'Twin cars: switch 4 twins right.', time: '11:40', say: ['The Junction! Some words have two jobs.', 'Play can be a thing or something you do. Read the whole car.'] },
+    p5: { goal: 'Empty siding: win back every car you missed.', time: '12:50', say: ['The Clock Line. Past, Present, Future.', 'Walked, walks, will walk. Keep the station on time!'] },
     done: { say: ['Every line runs on time. The station is full!', 'Come back to keep your tracks sharp.'] }
   };
   var T = null;   /* the round's twist, counted from his answers (never takes a car away, never slows him, no timer) */
@@ -97,7 +112,8 @@
     if (!r.ok) { if (!T.side[key]) T.side[key] = 1; return; }
     if (T.side[key] === 1) { T.side[key] = 2; T.won++; }
     if (T.ch === 'p2' && r.streak >= 5 && !T.signal) { T.signal = true; pop(); }
-    if (r.item.follow) { T.twins++; if (T.ch === 'p3' && T.twins >= 4 && !T.clear) { T.clear = true; pop(); } }
+    if (T.ch === 'p3' && r.streak >= 8 && !T.freight) { T.freight = true; pop(); }
+    if (r.item.follow) { T.twins++; if (T.ch === 'p4' && T.twins >= 4 && !T.clear) { T.clear = true; pop(); } }
   }
   function hud(R) {
     if (!T || !window.TLK || R.mode === 'place') return '';
@@ -105,8 +121,9 @@
     var c = T.ch, s = R.streak || 0;
     if (c === 'p1') return TLK.pill('rank', 'Goal: fill the train');
     if (c === 'p2') return TLK.pill('rank', T.signal ? 'Green signal!' : 'Signal: ' + Math.min(s, 5) + ' of 5');
-    if (c === 'p3') return TLK.pill('rank', T.clear ? 'Junction clear!' : 'Twins: ' + Math.min(T.twins, 4) + ' of 4');
-    if (c === 'p4') return TLK.pill('rank', sideLeft() ? 'Siding: ' + sideLeft() + (sideLeft() === 1 ? ' car waits' : ' cars wait') : 'Siding empty');
+    if (c === 'p3') return TLK.pill('rank', T.freight ? 'Freight away!' : 'Freight: ' + Math.min(s, 8) + ' of 8');
+    if (c === 'p4') return TLK.pill('rank', T.clear ? 'Junction clear!' : 'Twins: ' + Math.min(T.twins, 4) + ' of 4');
+    if (c === 'p5') return TLK.pill('rank', sideLeft() ? 'Siding: ' + sideLeft() + (sideLeft() === 1 ? ' car waits' : ' cars wait') : 'Siding empty');
     return '';
   }
   function nextLine(sum) {
@@ -122,8 +139,9 @@
       var c = T.ch, p = PLAT[c] || {}, done = sum.stones >= sum.need;
       if (done) out.push('The ' + p.time + ' train left with all ' + sum.need + ' cars!');
       if (c === 'p2') out.push(T.signal ? 'The signal turned green!' : 'Best run: ' + T.best + '. Five in a row turns the signal green.');
-      if (c === 'p3') out.push(T.clear ? 'Junction clear! You switched ' + T.twins + ' twin cars right.' : 'Twin cars right: ' + T.twins + '. Four clears the junction.');
-      if (c === 'p4') out.push(!sideLeft() ? 'The siding is empty' + (T.won ? ': you won back ' + T.won + (T.won === 1 ? ' car' : ' cars') + '!' : '!') : sideLeft() + (sideLeft() === 1 ? ' car waits' : ' cars wait') + ' on the siding. Win them back next round.');
+      if (c === 'p3') out.push(T.freight ? 'The heavy freight is away! ' + T.best + ' in a row.' : 'Best run: ' + T.best + '. Eight in a row sends the heavy freight.');
+      if (c === 'p4') out.push(T.clear ? 'Junction clear! You switched ' + T.twins + ' twin cars right.' : 'Twin cars right: ' + T.twins + '. Four clears the junction.');
+      if (c === 'p5') out.push(!sideLeft() ? 'The siding is empty' + (T.won ? ': you won back ' + T.won + (T.won === 1 ? ' car' : ' cars') + '!' : '!') : sideLeft() + (sideLeft() === 1 ? ' car waits' : ' cars wait') + ' on the siding. Win them back next round.');
     }
     if (sum.mode !== 'place') { var nl = nextLine(sum); if (nl) out.push(nl); }
     return out;
@@ -138,7 +156,7 @@
       '<path d="M-11 -9 L11 -9 L9 -17 L-9 -17 Z" fill="#1d2a44"/><rect x="-12" y="-10" width="24" height="3" rx="1" fill="#d9a63a"/><path d="M8 -8 L15 -7" stroke="#1d2a44" stroke-width="2.4" stroke-linecap="round"/></g>';
   }
   function mapTop(v) {
-    var chs = v.chapters || [], cur = lvObj(v.cur) || null, n = chs.length, W = 400, H = 132, bw = 74, x0 = 26;
+    var chs = v.chapters || [], cur = lvObj(v.cur) || null, n = chs.length, bw = 74, x0 = 20, W = x0 + n * (bw + 8) + 36, H = 132;
     var bays = chs.map(function (c, i) {
       var x = x0 + i * (bw + 8), done = chDone(v, c), here = cur && cur.ch === c.id, won = v.boss && v.boss[c.id];
       var roof = done ? '#f4cf62' : here ? '#cfe3f7' : '#d7dde6', stroke = here ? '#1d5fa8' : '#8a7a5a';
@@ -151,8 +169,8 @@
     }).join('');
     var rails = '<path d="M14 89 L' + (x0 + n * (bw + 8)) + ' 89 M14 92 L' + (x0 + n * (bw + 8)) + ' 92" stroke="#7a6a5a" stroke-width="1.5"/>';
     var lines = v.levels.filter(function (l) { return l.state === 'mastered'; }).length;
-    var svg = '<svg class="sw-station" viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="max-width:440px;max-height:22vh;display:block;margin:0 auto" role="img" aria-label="The station: ' + chs.filter(function (c) { return chDone(v, c); }).length + ' of ' + n + ' platforms open">' +
-      '<rect x="8" y="18" width="' + (x0 + n * (bw + 8) - 2) + '" height="96" rx="10" fill="#fbf3dc"/>' + rails + bays + yonaSvg(372, 64, 0.95) + '</svg>';
+    var svg = '<svg class="sw-station" viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="max-width:480px;max-height:22vh;display:block;margin:0 auto" role="img" aria-label="The station: ' + chs.filter(function (c) { return chDone(v, c); }).length + ' of ' + n + ' platforms open">' +
+      '<rect x="8" y="18" width="' + (x0 + n * (bw + 8) - 2) + '" height="96" rx="10" fill="#fbf3dc"/>' + rails + bays + yonaSvg(x0 + n * (bw + 8) + 14, 64, 0.95) + '</svg>';
     var key = cur ? cur.ch : 'done', ci = cur ? chs.map(function (c) { return c.id; }).indexOf(cur.ch) : n, seen = -1;
     try { var raw = localStorage.getItem(seenKey()); seen = raw == null ? -1 : Number(raw); if (!isFinite(seen)) seen = -1; } catch (e) {}
     var say = '', talk = '';
@@ -292,7 +310,7 @@
     if (!V.flat) {   /* the platform and its canopy: one bay lit for every platform he has reached, the rest still being built */
       X.fillStyle = '#5d6470'; X.fillRect(0, y + h / 2 + 2, V.w, 3);   /* the train's own rail */
       if (!tr.big) { X.fillStyle = 'rgba(205,191,159,.95)'; X.fillRect(0, y + h / 2 + 5, V.w, 10); X.fillStyle = 'rgba(120,100,70,.35)'; X.fillRect(0, y + h / 2 + 15, V.w, 3); }
-      var bays = V.geo.wide ? 4 : 0, ci = Math.max(0, ['p1', 'p2', 'p3', 'p4'].indexOf(V.ch)), bwid = (tr.w + 40) / 4, ry = y - h / 2 - 50;
+      var bays = V.geo.wide ? 5 : 0, ci = Math.max(0, ['p1', 'p2', 'p3', 'p4', 'p5'].indexOf(V.ch)), bwid = (tr.w + 40) / 5, ry = y - h / 2 - 50;
       for (var b = 0; b < bays; b++) { var bx = tr.x - 10 + b * bwid, on = b <= ci;
         X.fillStyle = on ? '#8a6a3a' : 'rgba(138,106,58,.35)'; X.fillRect(bx + 8, ry + 8, 5, 40 + h / 2); X.fillRect(bx + bwid - 13, ry + 8, 5, 40 + h / 2);
         X.fillStyle = on ? '#f2c84a' : 'rgba(255,255,255,.35)'; X.strokeStyle = on ? '#8a6414' : 'rgba(120,110,90,.5)'; X.lineWidth = 2; X.setLineDash(on ? [] : [5, 4]);
@@ -315,7 +333,7 @@
     if (V.side.length > 4) { X.fillStyle = '#33435a'; X.font = '700 13px system-ui, sans-serif'; X.textAlign = 'left'; X.fillText('+' + (V.side.length - 4), sd.x + 214, sd.y + 4); }
   }
   function signal() {   /* the signal post by the switch: green on a streak goal, else yellow */
-    var g = V.geo, x = g.wide ? g.S.x - 30 : V.w - 24, y = g.wide ? g.y - 64 : g.y - 40, green = T && (T.signal || T.clear || (T.ch === 'p4' && !sideLeft() && V.streak >= 3));
+    var g = V.geo, x = g.wide ? g.S.x - 30 : V.w - 24, y = g.wide ? g.y - 64 : g.y - 40, green = T && (T.signal || T.clear || T.freight || (T.ch === 'p5' && !sideLeft() && V.streak >= 3));
     X.fillStyle = '#33435a'; X.fillRect(x - 2, y, 4, 50); X.fillRect(x - 9, y - 26, 18, 30);
     X.fillStyle = green ? '#3ad16a' : '#3a4a3a'; X.beginPath(); X.arc(x, y - 18, 5, 0, Math.PI * 2); X.fill();
     X.fillStyle = green ? '#3a4a3a' : '#f2c84a'; X.beginPath(); X.arc(x, y - 6, 5, 0, Math.PI * 2); X.fill();
@@ -369,7 +387,8 @@
     id: 'switch',
     name: 'The Switch Yard',
     subj: 'Writing', icon: '🚂', blurb: 'Grammar: throw the switch, send each word car down the right track',
-    covers: ['LANG.GRAM.L01.01', 'LANG.GRAM.L01.02', 'LANG.GRAM.L02.02', 'LANG.GRAM.L04.04', 'LANG.GRAM.L04.06', 'LANG.GRAM.L04.07'],
+    covers: ['LANG.GRAM.L01.01', 'LANG.GRAM.L01.02', 'LANG.GRAM.L02.01', 'LANG.GRAM.L02.02', 'LANG.GRAM.L02.03', 'LANG.GRAM.L03.01', 'LANG.GRAM.L03.03', 'LANG.GRAM.L03.05', 'LANG.GRAM.L03.02',
+      'LANG.GRAM.L04.04', 'LANG.GRAM.L04.05', 'LANG.GRAM.L04.06', 'LANG.GRAM.L04.07'],   /* every rung a level drills: its lesson's Done screen opens this game */
     input: 'choices',
     words: { level: 'line', Level: 'Line', levels: 'lines', unit: 'car', units: 'cars', Units: 'Cars', item: 'car', trail: 'yard', build: 'Open', builds: 'opens', built: 'opened',
       crossed: 'Train away on time!', higher: 'The station grows!', rule: 'Each car on the right track joins the train. 20 cars and the train leaves.', picked: 'You sent it to' },
@@ -378,7 +397,7 @@
     answer: function (lv, d) { var t = TR[opOf(lv)]; return !t || t.indexOf(d[1]) < 0 ? '' : String(d[1]); },
     choices: choices,
     follow: follow,
-    reviewOk: function (cur, o) { return !!cur && !!o && (cur.op === 'time') === (o.op === 'time'); },   /* the Clock Line reviews only time cars; the word lines never get time cars */
+    reviewOk: function (cur, o) { return !!cur && !!o && (o.op === cur.op || (cur.op === 'pos3' && o.op === 'pos2')); },   /* review only on the same tracks (a noun-verb car may join a three-track round): the levers never change meaning */
     show: show,
     missSay: missSay,
     howTo: howTo,

@@ -2,6 +2,9 @@
    Running a train yard in the Golden City station: a word car rolls in and he throws the switch; the lever he pulls IS the job of the word,
    and the car runs down that track to join the train. The page: src/GameSwitchUI.html (the yard) on src/GameCoreUI.html (input 'choices').
    Money, mastery and evidence: src/GameCore.js.
+   THE LADDER (master prompt 2.0, Part 1 items 3-4): the levels are the LANG.GRAM rungs in the ladder's teaching order, one rung per level (or two
+   levels for one rung), each named for its rung; a level uses only its own rung and the rungs before it; every answer is evidence under its
+   level's rung. Two rungs are taught only (no sort): L03.04 Myself, Himself and L03.06 Best Describer (docs/games/designs/G-E3.md).
    Items are [sentence with the *lit* word, RIGHT track, why] ; the level's op is its set of tracks (GSW_TRACKS); answer() is the right track.
    THE TWO-JOBS RULE: every car carries a short sentence and the job is the word's job in THAT sentence. Words that have two jobs out of a
    sentence (play, light, cold ...) are lit only in the Junction (J1, J2), where every car has its "why"; elsewhere a lit word always goes to the
@@ -9,9 +12,87 @@
    masters: none. LANG.GRAM is a BOTH unit (docs/GAME-PLAN.md section 3); for BOTH skills the lesson check decides mastery (section 8.2), so
    every answer is evidence under its line's skill and nothing here marks a lesson mastered. */
 var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
-var GSW_TRACKS = { pos2: ['Noun', 'Verb'], pos3: ['Noun', 'Verb', 'Describing'], time: ['Past', 'Present', 'Future'] };
+var GSW_TRACKS = { ppt: ['Person', 'Place', 'Thing'], pos2: ['Noun', 'Verb'], num: ['One', 'Many'], pos3: ['Noun', 'Verb', 'Describing'], time: ['Past', 'Present', 'Future'],
+  grp: ['One thing', 'Group'], adv: ['What kind', 'How'], abs: ['Thing', 'Idea'] };
 var GSW_BANK = {
   N1: [
+    ['My *teacher* is kind.', 'Person'], ['The *baker* made bread.', 'Person'], ['The *doctor* helped me.', 'Person'], ['*Zeidy* told a story.', 'Person'],
+    ['My *brother* is ten.', 'Person'], ['The *farmer* has cows.', 'Person'], ['The *pilot* waved.', 'Person'], ['Our *rebbe* smiled.', 'Person'],
+    ['Our *neighbor* is nice.', 'Person'], ['The *mailman* came early.', 'Person'],
+    ['We went to the *zoo*.', 'Place'], ['The *kitchen* is warm.', 'Place'], ['I walk to *school*.', 'Place'], ['The *shul* is near.', 'Place'],
+    ['We swim at the *beach*.', 'Place'], ['We shop at the *market*.', 'Place'], ['The *library* is quiet.', 'Place'], ['We live in a *city*.', 'Place'],
+    ['The cows are on the *farm*.', 'Place'], ['We rode to the *airport*.', 'Place'],
+    ['My *hat* is red.', 'Thing'], ['I have a *pencil*.', 'Thing'], ['The *cup* is full.', 'Thing'], ['Look at the *moon*!', 'Thing'],
+    ['I lost my *mitten*.', 'Thing'], ['The *apple* is sweet.', 'Thing'], ['We have a new *table*.', 'Thing'], ['The *bus* is late.', 'Thing'],
+    ['This *coat* is warm.', 'Thing'], ['I found a *coin*.', 'Thing']
+  ],
+  P1: [
+    ['I have a *dog*.', 'One'], ['A *box* is on the bed.', 'One'], ['The *cat* is asleep.', 'One'], ['I ate one *peach*.', 'One'], ['A *bus* went by.', 'One'],
+    ['Moshe has a *dish*.', 'One'], ['I see a *fox*.', 'One'], ['One *bird* sang.', 'One'], ['Take a *cup*.', 'One'], ['A *bench* is in the park.', 'One'],
+    ['Here is a *glass*.', 'One'], ['He has a new *hat*.', 'One'], ['I need a *brush*.', 'One'], ['Our *class* is big.', 'One'], ['One *lunch* is left.', 'One'],
+    ['I have two *dogs*.', 'Many'], ['The *boxes* are heavy.', 'Many'], ['Three *cats* are asleep.', 'Many'], ['We ate *peaches*.', 'Many'], ['Two *buses* went by.', 'Many'],
+    ['Ima washed the *dishes*.', 'Many'], ['I see four *foxes*.', 'Many'], ['The *birds* sang.', 'Many'], ['Take two *cups*.', 'Many'], ['The *benches* are wet.', 'Many'],
+    ['The *glasses* are clean.', 'Many'], ['The boys have *hats*.', 'Many'], ['We need *brushes*.', 'Many'], ['All the *classes* went.', 'Many'], ['Two *lunches* are left.', 'Many']
+  ],
+  P2: [
+    ['A *mouse* ran by.', 'One'], ['Two *mice* ran by.', 'Many'], ['My *foot* is cold.', 'One'], ['My *feet* are cold.', 'Many'], ['One *child* sang.', 'One'], ['The *children* sang.', 'Many'],
+    ['A *goose* flew over us.', 'One'], ['The *geese* flew over us.', 'Many'], ['I lost a *tooth*.', 'One'], ['Brush your *teeth*.', 'Many'], ['A *man* waved.', 'One'], ['The *men* waved.', 'Many'],
+    ['An *ox* pulled the cart.', 'One'], ['Two *oxen* pulled the cart.', 'Many'], ['A *leaf* fell.', 'One'], ['The *leaves* fell.', 'Many'], ['I cut a *loaf*.', 'One'], ['We baked two *loaves*.', 'Many'],
+    ['A *wolf* howled.', 'One'], ['The *wolves* howled.', 'Many'], ['Use a *knife*.', 'One'], ['The *knives* are sharp.', 'Many'], ['One *person* came.', 'One'], ['Many *people* came.', 'Many']
+  ],
+  G1: [
+    ['A *flock* of birds flew by.', 'Group'], ['A *bird* sat on the fence.', 'One thing'], ['Our *team* won the game.', 'Group'], ['A *herd* of cows ate.', 'Group'],
+    ['The *cow* ate grass.', 'One thing'], ['A *swarm* of bees buzzed.', 'Group'], ['A *bee* buzzed by.', 'One thing'], ['A *pack* of wolves howled.', 'Group'],
+    ['The *wolf* howled.', 'One thing'], ['We ate a *bunch* of grapes.', 'Group'], ['I ate one *grape*.', 'One thing'], ['A *school* of fish swam by.', 'Group'],
+    ['A *shark* swam by.', 'One thing'], ['My *family* came to visit.', 'Group'], ['My *cousin* came to visit.', 'One thing'], ['A *fleet* of ships sailed.', 'Group'],
+    ['A *boat* sailed away.', 'One thing'], ['The *crew* fixed the boat.', 'Group'], ['The *captain* fixed the boat.', 'One thing'], ['He carried a *bundle* of sticks.', 'Group'],
+    ['He carried a *stick*.', 'One thing'], ['The *band* played music.', 'Group'], ['The *drummer* played music.', 'One thing'], ['A *litter* of puppies slept.', 'Group'],
+    ['A *puppy* slept.', 'One thing']
+  ],
+  A1: [
+    ['The *silent* boy read.', 'What kind'], ['The boy read *silently*.', 'How'], ['Avi is a *quick* runner.', 'What kind'], ['Avi ran *quickly*.', 'How'],
+    ['The *careful* driver stopped.', 'What kind'], ['He drove *carefully*.', 'How'], ['It was a *loud* bell.', 'What kind'], ['The bell rang *loudly*.', 'How'],
+    ['The *happy* kids played.', 'What kind'], ['The kids played *happily*.', 'How'], ['A *gentle* wind blew.', 'What kind'], ['The wind blew *gently*.', 'How'],
+    ['He wrote a *neat* list.', 'What kind'], ['He wrote *neatly*.', 'How'], ['The *sleepy* cat yawned.', 'What kind'], ['The cat yawned *sleepily*.', 'How'],
+    ['The *brave* boy jumped.', 'What kind'], ['The boy jumped *bravely*.', 'How'], ['A *soft* song played.', 'What kind'], ['Tzvi sang *softly*.', 'How'],
+    ['The *polite* boy said thanks.', 'What kind'], ['He asked *politely*.', 'How'], ['The *sudden* storm came.', 'What kind'], ['The storm came *suddenly*.', 'How'],
+    ['A *proud* father smiled.', 'What kind'], ['He smiled *proudly*.', 'How'], ['The *busy* bees worked.', 'What kind'], ['The bees worked *busily*.', 'How']
+  ],
+  T2: [
+    ['Yesterday we *went* to the zoo.', 'Past'], ['We *go* to shul every day.', 'Present'], ['We *will go* to the park.', 'Future'],
+    ['I *saw* a rainbow.', 'Past'], ['I *see* my friend every day.', 'Present'], ['I *will see* Zeidy soon.', 'Future'],
+    ['Ima *told* us a story.', 'Past'], ['Ima *tells* a story each night.', 'Present'], ['Ima *will tell* us more.', 'Future'],
+    ['Dovi *came* home late.', 'Past'], ['Dovi *comes* home at five.', 'Present'], ['Dovi *will come* home soon.', 'Future'],
+    ['Tatty *gave* me a book.', 'Past'], ['Tatty *gives* tzedakah every day.', 'Present'], ['Tatty *will give* me a hug.', 'Future'],
+    ['We *sat* in the sukkah.', 'Past'], ['We *sit* at the table.', 'Present'], ['We *will sit* in the front.', 'Future'],
+    ['Avi *made* a card.', 'Past'], ['Avi *makes* his bed every day.', 'Present'], ['Avi *will make* a cake.', 'Future'],
+    ['He *took* the bus.', 'Past'], ['He *takes* the bus to school.', 'Present'], ['He *will take* the train.', 'Future'],
+    ['Moshe *said* thank you.', 'Past'], ['Moshe *says* good morning.', 'Present'], ['Moshe *will say* the bracha.', 'Future'],
+    ['I *had* a good day.', 'Past'], ['Avi *ran* home.', 'Past'], ['We *ate* lunch.', 'Past']
+  ],
+  B1: [
+    ['*Kindness* makes friends.', 'Idea'], ['He showed great *courage*.', 'Idea'], ['We felt great *joy*.', 'Idea'], ['Always tell the *truth*.', 'Idea'],
+    ['He has a lot of *patience*.', 'Idea'], ['*Honesty* is important.', 'Idea'], ['Our *friendship* is strong.', 'Idea'], ['Pesach is a time of *freedom*.', 'Idea'],
+    ['Shabbos brings *peace*.', 'Idea'], ['He showed *bravery*.', 'Idea'], ['Shlomo HaMelech had great *wisdom*.', 'Idea'], ['I felt *sadness* when he left.', 'Idea'],
+    ['He felt *pride* in his work.', 'Idea'], ['Their *happiness* filled the room.', 'Idea'],
+    ['The *table* is long.', 'Thing'], ['He lifted the *stone*.', 'Thing'], ['I ate a *sandwich*.', 'Thing'], ['The *window* is open.', 'Thing'],
+    ['My *backpack* is heavy.', 'Thing'], ['The *chair* is broken.', 'Thing'], ['I wrote with a *pencil*.', 'Thing'], ['The *lamp* is bright.', 'Thing'],
+    ['He found a *shell*.', 'Thing'], ['We built a *tower*.', 'Thing'], ['Tatty bought a *ladder*.', 'Thing'], ['The *kettle* is hot.', 'Thing'],
+    ['I wear a *sweater*.', 'Thing'], ['He opened the *gate*.', 'Thing']
+  ],
+  T3: [
+    ['The baby *cried* for Ima.', 'Past'], ['The baby *cries* for Ima.', 'Present'], ['The baby *will cry* for Ima.', 'Future'],
+    ['Shmuel *carried* the box.', 'Past'], ['Shmuel *carries* the box.', 'Present'], ['Shmuel *will carry* the box.', 'Future'],
+    ['The frog *hopped* away.', 'Past'], ['The frog *hops* away.', 'Present'], ['The frog *will hop* away.', 'Future'],
+    ['We *planned* a trip.', 'Past'], ['We *plan* a trip.', 'Present'], ['We *will plan* a trip.', 'Future'],
+    ['The kids *hurried* home.', 'Past'], ['The kids *hurry* home.', 'Present'], ['The kids *will hurry* home.', 'Future'],
+    ['Eli *tried* his best.', 'Past'], ['Eli *tries* his best.', 'Present'], ['Eli *will try* his best.', 'Future'],
+    ['The car *stopped* at the light.', 'Past'], ['The car *stops* at the light.', 'Present'], ['The car *will stop* at the light.', 'Future'],
+    ['Mendy *studied* for the test.', 'Past'], ['Mendy *studies* for the test.', 'Present'], ['Mendy *will study* for the test.', 'Future'],
+    ['Ari *dropped* his pen.', 'Past'], ['Ari *drops* his pen.', 'Present'], ['Ari *will drop* the ball.', 'Future'],
+    ['The bird *flew* south.', 'Past'], ['The bird *flies* south.', 'Present'], ['The bird *will fly* south.', 'Future']
+  ],
+  N2: [
     ['The *dog* ran home.', 'Noun'], ['The dog *barked* at me.', 'Verb'], ['Moshe *jumped* over the box.', 'Verb'], ['My *hat* is red.', 'Noun'],
     ['We *ate* our lunch.', 'Verb'], ['The *cat* sat down.', 'Noun'], ['Dovid *kicked* the ball.', 'Verb'], ['I see a big *tree*.', 'Noun'],
     ['The baby *slept* all night.', 'Verb'], ['The *cup* is on the table.', 'Noun'], ['Avi *ran* to the bus.', 'Verb'], ['The *bus* is late.', 'Noun'],
@@ -21,7 +102,7 @@ var GSW_BANK = {
     ['A *bee* is on the flower.', 'Noun'], ['Shmuel *opened* the gate.', 'Verb'], ['The *gate* is open.', 'Noun'], ['We *walked* to shul.', 'Verb'],
     ['The *shul* is near my house.', 'Noun'], ['Zeidy *told* a story.', 'Verb'], ['I have two *apples*.', 'Noun'], ['The kids *laughed* a lot.', 'Verb']
   ],
-  N2: [
+  N3: [
     ['My *teacher* is kind.', 'Noun'], ['The rain *splashed* on the roof.', 'Verb'], ['Chaim *builds* with blocks.', 'Verb'], ['We went to the *zoo*.', 'Noun'],
     ['The *river* is wide.', 'Noun'], ['Eli *carried* the heavy box.', 'Verb'], ['The *pilot* flew the plane.', 'Noun'], ['The plane *landed* safely.', 'Verb'],
     ['Baltimore is a big *city*.', 'Noun'], ['He *whispered* a secret.', 'Verb'], ['I lost my *mitten*.', 'Noun'], ['The puppy *chewed* my shoe.', 'Verb'],
@@ -105,15 +186,13 @@ var GSW_BANK = {
     ['The dogs *bark* at the mailman.', 'Present'], ['The dogs *barked* all morning.', 'Past'], ['The dogs *will bark* when he comes.', 'Future'],
     ['We *learn* Chumash every morning.', 'Present'], ['We *learned* a new pasuk today.', 'Past'], ['We *will learn* more tomorrow.', 'Future']
   ],
-  T2: [
-    ['Yesterday Avi *ran* home.', 'Past'], ['Avi *runs* home every day.', 'Present'], ['Avi *will run* home later.', 'Future'],
+  T4: [
     ['We *sang* zemiros last Shabbos.', 'Past'], ['We *sing* zemiros every Shabbos.', 'Present'], ['We *will sing* at the wedding.', 'Future'],
     ['Eli *brought* his lunch.', 'Past'], ['Eli *brings* his lunch every day.', 'Present'], ['Eli *will bring* a snack tomorrow.', 'Future'],
     ['I *thought* about the question.', 'Past'], ['I *think* about it a lot.', 'Present'], ['I *will think* it over.', 'Future'],
     ['The tree *grew* very tall.', 'Past'], ['The tree *grows* in the yard.', 'Present'], ['The tree *will grow* in spring.', 'Future'],
     ['Shmuel *wrote* a letter.', 'Past'], ['Shmuel *writes* very neatly.', 'Present'], ['Shmuel *will write* a story.', 'Future'],
     ['The bell *rang* at noon.', 'Past'], ['The bell *rings* every hour.', 'Present'], ['The bell *will ring* soon.', 'Future'],
-    ['We *ate* latkes on Chanukah.', 'Past'], ['We *eat* supper at six.', 'Present'], ['We *will eat* in the sukkah.', 'Future'],
     ['Tatty *bought* fresh bread.', 'Past'], ['Tatty *buys* challah every Friday.', 'Present'], ['Tatty *will buy* milk later.', 'Future'],
     ['The boys *caught* the ball.', 'Past'], ['The boys *catch* the ball well.', 'Present'], ['The boys *will catch* the train.', 'Future'],
     ['I *found* my lost glove.', 'Past'], ['The snow *fell* all night.', 'Past'], ['I *knew* the answer.', 'Past'],
@@ -122,15 +201,23 @@ var GSW_BANK = {
 };
 (function () {
   function bank(id) { return function () { return GSW_BANK[id].map(function (d) { return d.slice(); }); }; }
-  var L = [
-    { id: 'N1', ch: 'p1', op: 'pos2', skill: 'LANG.GRAM.L01.01', name: 'Naming or doing' },
-    { id: 'N2', ch: 'p1', op: 'pos2', skill: 'LANG.GRAM.L01.02', name: 'More naming and doing' },
-    { id: 'D1', ch: 'p2', op: 'pos3', skill: 'LANG.GRAM.L02.02', name: 'Describing words' },
-    { id: 'D2', ch: 'p2', op: 'pos3', skill: 'LANG.GRAM.L02.02', name: 'Three tracks' },
-    { id: 'J1', ch: 'p3', op: 'pos3', skill: 'LANG.GRAM.L04.04', name: 'One word, two jobs' },
-    { id: 'J2', ch: 'p3', op: 'pos3', skill: 'LANG.GRAM.L04.04', name: 'What job does it do?' },
-    { id: 'T1', ch: 'p4', op: 'time', skill: 'LANG.GRAM.L04.06', name: 'Then, now, later' },
-    { id: 'T2', ch: 'p4', op: 'time', skill: 'LANG.GRAM.L04.07', name: 'Tricky past' }
+  var L = [   /* the LANG.GRAM rungs in the ladder's teaching order (the GRAM lane of src/SkillFlowData.js); each level drills ONE rung and is named for it */
+    { id: 'N1', ch: 'p1', op: 'ppt', skill: 'LANG.GRAM.L01.01', name: 'Naming Words' },
+    { id: 'N2', ch: 'p1', op: 'pos2', skill: 'LANG.GRAM.L01.02', name: 'Action Words 1' },
+    { id: 'N3', ch: 'p1', op: 'pos2', skill: 'LANG.GRAM.L01.02', name: 'Action Words 2' },
+    { id: 'P1', ch: 'p1', op: 'num', skill: 'LANG.GRAM.L02.01', name: 'One or Many' },
+    { id: 'D1', ch: 'p2', op: 'pos3', skill: 'LANG.GRAM.L02.02', name: 'Describing Words 1' },
+    { id: 'D2', ch: 'p2', op: 'pos3', skill: 'LANG.GRAM.L02.02', name: 'Describing Words 2' },
+    { id: 'T1', ch: 'p2', op: 'time', skill: 'LANG.GRAM.L02.03', name: 'Then and Now' },
+    { id: 'P2', ch: 'p3', op: 'num', skill: 'LANG.GRAM.L03.01', name: 'Irregular Plurals' },
+    { id: 'G1', ch: 'p3', op: 'grp', skill: 'LANG.GRAM.L03.03', name: 'A Flock of Words' },
+    { id: 'A1', ch: 'p3', op: 'adv', skill: 'LANG.GRAM.L03.05', name: 'How Did He Do It?' },
+    { id: 'T2', ch: 'p3', op: 'time', skill: 'LANG.GRAM.L03.02', name: 'Irregular Past' },
+    { id: 'J1', ch: 'p4', op: 'pos3', skill: 'LANG.GRAM.L04.04', name: 'What Job Does It Do? 1' },
+    { id: 'J2', ch: 'p4', op: 'pos3', skill: 'LANG.GRAM.L04.04', name: 'What Job Does It Do? 2' },
+    { id: 'B1', ch: 'p4', op: 'abs', skill: 'LANG.GRAM.L04.05', name: 'Kindness and Courage' },
+    { id: 'T3', ch: 'p5', op: 'time', skill: 'LANG.GRAM.L04.06', name: 'Walked, Walk, Will Walk' },
+    { id: 'T4', ch: 'p5', op: 'time', skill: 'LANG.GRAM.L04.07', name: 'Sang, Brought, Thought' }
   ];
   L.forEach(function (x) { x.items = bank(x.id); });
   var OP = {}; L.forEach(function (x) { OP[x.id] = x.op; });
@@ -139,19 +226,10 @@ var GSW_BANK = {
     name: 'The Switch Yard',
     subj: 'Writing',   /* LANG is "Writing" on his list (src/DailyPlan.js TDL.NAMES) */
     levels: L,
-    chapters: [{ id: 'p1', name: 'The Morning Line' }, { id: 'p2', name: 'The Market Line' }, { id: 'p3', name: 'The Junction' }, { id: 'p4', name: 'The Clock Line' }],
+    chapters: [{ id: 'p1', name: 'The Morning Line' }, { id: 'p2', name: 'The Market Line' }, { id: 'p3', name: 'The Freight Line' }, { id: 'p4', name: 'The Junction' }, { id: 'p5', name: 'The Clock Line' }],
     answer: function (lv, d) { var t = GSW_TRACKS[OP[lv]]; return !t || !d || t.indexOf(d[1]) < 0 ? null : String(d[1]); },
     target: function (grade) { return grade != null && grade <= 3 ? 6000 : grade != null && grade <= 5 ? 5000 : 4000; },
     masters: {},   /* BOTH skills: evidence only (see the top of this file) */
-    /* the evidence rung of each car (src/GameCore.js gcSkillOf_): a noun car is evidence for the noun lesson, a verb car for the verb
-       lesson, a describing car for describing words; the Junction stays on its own rung (the job in the sentence); a past car that does not
-       end in -ed is the irregular past (L04.07), every other time car is past, present and future (L04.06) */
-    skillOf: function (lv, d) {
-      var op = OP[lv], a = d && d[1], w = String(d && d[0] || '').replace(/^[^*]*\*([^*]+)\*.*$/, '$1').toLowerCase();
-      if (op === 'time') return a === 'Past' && !/ed$/.test(w) ? 'LANG.GRAM.L04.07' : 'LANG.GRAM.L04.06';
-      if (/^J/.test(lv)) return null;
-      return { Noun: 'LANG.GRAM.L01.01', Verb: 'LANG.GRAM.L01.02', Describing: 'LANG.GRAM.L02.02' }[a] || null;
-    },
     show: function (lv, d) { return String(d && d[0] || '').replace(/\*/g, '') + ' (' + String(d && d[0] || '').replace(/^[^*]*\*([^*]+)\*.*$/, '$1') + ')'; }   /* the gap map: the sentence and its lit word */
   };
 })();
