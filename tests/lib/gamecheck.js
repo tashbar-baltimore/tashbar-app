@@ -73,4 +73,106 @@ function server() {
   return { fails, oks };
 }
 
-module.exports = { server };
+/* the browser half: a simulated boy plays every game that is on the page and has a server side, in staff preview (nothing saved or
+   paid), at Chromebook size and phone size, and the check measures (games master prompt 2.0, Part 2):
+     B1  at most 3 s with no question on screen after an answer (dead time), and the answers a minute a boy who thinks 1.5 s would reach
+         (12 for letter, word and fact games; 4 for a game that registers pace: 'build');
+     B3  every answer changes the screen within 100 ms (sound and motion at once), and a miss shows its why for 2 s (nothing new for 1.8 s);
+     B4  the thing he answers is big: the question's text (or, in a choices game, the key tiles) at least 48 px at 1366x768, 40 px on a phone;
+     B5  a spoken line for every item (read-aloud has words to say before he answers);
+     B6  nothing unfinished: no page error, no "TODO", "undefined", "NaN", "null" or "[object" text, and the world draws something (a canvas);
+     B7  frames a second while playing, with the CPU slowed 4 times (measured and reported; a gate once the kit's world is in: CI machines
+         have no graphics card, so a number there is not yet a Chromebook's).
+   Live games' known breaks are in tests/gamecheck-baseline.json under "page" (only shrinks). */
+function views() {
+  const rt = createRuntime({ store: { books: {}, props: {} } });
+  return JSON.parse(vm.runInContext(`(function () { var out = {}; Object.keys(GC_GAMES).forEach(function (g) { var G = GC_GAMES[g]; G.id = g;
+    var v = gcView_(G, { lv: {}, days: {}, boss: {} }, 'TEST-GK1', 5, '2026-12-03'); v.levels.forEach(function (l) { l.state = 'open'; }); v.placed = true; v.preview = true; v.cur = v.levels[0].id;
+    v.today = { cents: 0, cap: 2500, rounds: 0, ms: 0 }; out[g] = v; }); return JSON.stringify(out); })()`, rt.ctx));
+}
+async function page(pg) {
+  const fails = [], oks = [], V = views(), seen = {};
+  let base = {}; try { base = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'gamecheck-baseline.json'), 'utf8')).page || {}; } catch (e) { base = {}; }
+  let cdp = null; try { cdp = await pg.context().newCDPSession(pg); } catch (e) { cdp = null; }
+  const errs = []; const onErr = e => errs.push(String(e).slice(0, 200)); pg.on('pageerror', onErr);
+  const ids = await pg.evaluate(gs => gs.filter(g => window.TLGAME && TLGAME.has(g)), Object.keys(V));
+  const fps = {};
+  for (const vp of [{ width: 1366, height: 768, px: 48 }, { width: 390, height: 844, px: 40 }]) {
+    await pg.setViewportSize({ width: vp.width, height: vp.height });
+    for (const g of ids) {
+      errs.length = 0;
+      if (cdp && vp.width > 1000) try { await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 }); } catch (e) {}
+      const r = await pg.evaluate(async ([g, V0, PX, wide]) => {
+        const out = { bad: [], m: {} }, bad = m => out.bad.push(m), sleep = ms => new Promise(x => setTimeout(x, ms)), Q = s => document.querySelector(s);
+        const waitFor = async (fn, ms) => { const t = Date.now(); while (Date.now() - t < (ms || 5000)) { if (fn()) return true; await sleep(30); } return false; };
+        const orig = window.google.script.run;
+        const chain = (okf, nof) => new Proxy({}, { get(_, k) { if (k === 'withSuccessHandler') return f => chain(f, nof); if (k === 'withFailureHandler') return f => chain(okf, f); if (k === 'withUserObject') return () => chain(okf, nof);
+          return (...a) => setTimeout(() => { if (k === 'gcPreview') return okf && okf(JSON.parse(JSON.stringify(V0))); return orig.withSuccessHandler(okf).withFailureHandler(nof)[k](...a); }, 20); } });
+        window.google.script.run = chain(null, null);
+        const KEEP = { st: A.st, view: A.view, tok: SRV.token };
+        try {
+          SRV.token = 't'; A.st = loadStudent({ id: 'TEST-GK1', name: 'Made-up Boy' }); A.st.grade = 5; A.st.skills = {};
+          TLGAME.open(g, { from: 'test', preview: 'staff-test', grade: 5 });
+          if (!(await waitFor(() => Q('#tlg [data-tlg="old"]'), 8000))) { bad('B6 the map with its levels did not open'); return out; }
+          const lvs = [...document.querySelectorAll('#tlg [data-tlg="old"]')].map(b => b.getAttribute('data-lv'));
+          const pick = [lvs[0], lvs[Math.floor(lvs.length / 2)], lvs[lvs.length - 1]].filter((x, i, a) => x && a.indexOf(x) === i);
+          const m = { dead: 0, fb: 0, px: 999, say: 0, items: 0, miss: 0, missHold: 99, frames: 0, ms: 0, txt: '' };
+          for (const lv of pick) {
+            const b = Q('#tlg [data-tlg="old"][data-lv="' + lv + '"]') || [...document.querySelectorAll('#tlg [data-tlg="old"]')].find(x => x.getAttribute('data-lv') === lv);
+            if (!b) { if (!Q('#tlg [data-tlg="old"]')) { TLGAME.close(); TLGAME.open(g, { from: 'test', preview: 'staff-test', grade: 5 }); await waitFor(() => Q('#tlg [data-tlg="old"]'), 8000); } const b2 = [...document.querySelectorAll('#tlg [data-tlg="old"]')].find(x => x.getAttribute('data-lv') === lv); if (!b2) continue; b2.click(); } else b.click();
+            if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'play' && TLGAME.state().round && !TLGAME.state().round.lock, 6000))) { bad('B6 level ' + lv + ' did not start a round'); continue; }
+            if (!Q('#tlg canvas')) bad('B6 the world draws nothing (no canvas) on level ' + lv);
+            let n = 0, f0 = 0, t0 = performance.now(); const tick = () => { f0++; if (TLGAME.state() && TLGAME.state().round) requestAnimationFrame(tick); }; requestAnimationFrame(tick);
+            while (TLGAME.state() && TLGAME.state().round && n < 6) {
+              const S = TLGAME.state(), Rr = S.round; m.items++;
+              if ((S.say || '').trim()) m.say++;
+              /* B4: the target's size */
+              const q = Q('#tlg .tlg-q'), tiles = [...document.querySelectorAll('#tlg .tlg-keys [data-tlg="c"]')];
+              const fsz = e => e ? parseFloat(getComputedStyle(e).fontSize) : 0;
+              const target = tiles.length ? Math.min(...tiles.map(fsz)) : fsz(q); m.px = Math.min(m.px, target);
+              await sleep(wide ? 300 : 120);
+              const miss = n === 1, right = String(Rr.item.a);
+              let mut = 0; const mo = new MutationObserver(() => { if (!mut) mut = performance.now(); }); mo.observe(Q('#tlg'), { subtree: true, childList: true, attributes: true, characterData: true });
+              const ta = performance.now();
+              if (Rr.choices) { let i = Rr.choices.indexOf(right); if (miss) i = Rr.choices.findIndex(c => String(c) !== right); const k = Q('#tlg [data-tlg="c"][data-c="' + i + '"]'); if (k) k.click(); }
+              else { const ans = miss ? (isNaN(Number(right)) ? right + 'x' : String(Number(right) + 1)) : right; for (const ch of ans) { const k = Q('#tlg [data-tlg="k"][data-k="' + ch + '"]'); if (k) k.click(); } const okb = Q('#tlg [data-tlg="k"][data-k="ok"]'); if (okb) okb.click(); }
+              await sleep(120); mo.disconnect(); m.fb = Math.max(m.fb, mut ? mut - ta : 999);
+              const prev = JSON.stringify([Rr.item.lv, Rr.item.d]);
+              const t1 = performance.now(); await waitFor(() => { const S2 = TLGAME.state(); return !S2 || !S2.round || (S2.screen === 'play' && !S2.round.lock && JSON.stringify([S2.round.item.lv, S2.round.item.d]) !== prev) || S2.screen !== 'play'; }, 8000);
+              const dt = (performance.now() - t1 + 120) / 1000; if (miss) { m.miss++; m.missHold = Math.min(m.missHold, dt); } else m.dead = Math.max(m.dead, dt);
+              n++;
+            }
+            m.frames += f0; m.ms += performance.now() - t0;
+            m.txt += ' ' + (Q('#tlg') || {}).innerText;
+            TLGAME.close(); await sleep(150); TLGAME.open(g, { from: 'test', preview: 'staff-test', grade: 5 }); await waitFor(() => Q('#tlg [data-tlg="old"]'), 8000);
+          }
+          TLGAME.close();
+          const pace = ((window.__TLGAME_PACE || {})[g]) || 12;
+          out.m = { dead: +m.dead.toFixed(2), perMin: +(60 / (1.5 + m.dead)).toFixed(1), fbMs: Math.round(m.fb), px: m.px, say: m.say + '/' + m.items, missHold: +m.missHold.toFixed(2), fps: m.ms ? +(m.frames * 1000 / m.ms).toFixed(1) : 0 };
+          if (m.dead > 3) bad('B1 ' + m.dead.toFixed(1) + ' s with no question on screen after a right answer (at most 3 s)');
+          if (60 / (1.5 + m.dead) < pace) bad('B1 a quick boy reaches only ' + (60 / (1.5 + m.dead)).toFixed(1) + ' answers a minute (needs ' + pace + ')');
+          if (m.fb > 100) bad('B3 the screen answered ' + Math.round(m.fb) + ' ms after his answer (at most 100 ms)');
+          if (m.miss && m.missHold < 1.8) bad('B3 a miss shows its why for only ' + m.missHold.toFixed(1) + ' s (2 s)');
+          if (m.px < PX) bad('B4 the thing he answers is ' + m.px + ' px (at least ' + PX + ' px at this size)');
+          if (m.say < m.items) bad('B5 ' + (m.items - m.say) + ' of ' + m.items + ' items had nothing for read-aloud to say');
+          const junk = /\bTODO\b|\bundefined\b|\bNaN\b|\[object |\bnull\b/.exec(m.txt); if (junk) bad('B6 the screen shows "' + junk[0] + '"');
+        } catch (e) { bad('B6 the check could not play it: ' + String(e).slice(0, 160)); }
+        finally { try { TLGAME.close(); } catch (e) {} window.google.script.run = orig; A.st = KEEP.st; A.view = KEEP.view; SRV.token = KEEP.tok; }
+        return out;
+      }, [g, V[g], vp.px, vp.width > 1000]);
+      if (cdp) try { await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 }); } catch (e) {}
+      errs.forEach(e => r.bad.push('B6 page error: ' + e.replace(/\d+/g, '#')));
+      const at = vp.width + 'px', known = (base[g] || {})[at] || [];
+      r.bad.forEach(b => { const key = b.replace(/[\d.]+/g, '#'); seen[g + at + key] = 1; if (known.indexOf(key) < 0) fails.push('game checks: ' + g + ' at ' + at + ': ' + b); });
+      known.forEach(k => { if (!seen[g + at + k]) fails.push('game checks: ' + g + ' at ' + at + ' no longer breaks "' + k + '": take it out of tests/gamecheck-baseline.json (page)'); });
+      if (vp.width > 1000) fps[g] = r.m.fps;
+      oks.push('game checks (page, ' + at + '): ' + g + ' ' + JSON.stringify(r.m));
+    }
+  }
+  pg.off('pageerror', onErr);
+  if (!ids.length) fails.push('game checks (page): no game is on the page (TLGAME missing)');
+  oks.push('game checks (page): ' + ids.length + ' games played as a boy in preview at 1366 and 390 px; frames a second with the CPU slowed 4x (B7, reported): ' + JSON.stringify(fps));
+  return { fails, oks };
+}
+
+module.exports = { server, page };
