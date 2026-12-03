@@ -72,6 +72,12 @@ body:has(.shk-page) #tl-tourhint,body:has(.shk-pop) #tl-tourhint{display:none!im
 function hello(){ const nm0=String((A.st&&A.st.name)||'').trim().split(/\s+/)[0]||'', h=new Date().getHours(); return (h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(nm0?', '+nm0:'')+'!'; }
 /* his name dressed in what he bought (crown, buddy, frame, title: SHM.nameHTML, issue #648), his savings goal, his confetti cannon, his home theme */
 const SM=()=>window.SHM||{}, fnOf=f=>{ try{ return typeof f==='function'?f():''; }catch(e){ return ''; } };
+/* the thought for today: a short one shows as it is; a long one waits behind a quiet button so the greeting stays one short line (HoS 2026-12-03) and opens in place, never as a pop-up */
+let vortOpen=false;
+function vortHTML(v){ if(!v||!v.text) return ''; const t=`✨ ${esc(v.text)}${v.src?` <small>${esc(v.src)}</small>`:''}`;
+ if(vortOpen||String(v.text).split(/\s+/).length<=10) return `<p class="sh-vort">${t}</p>`;
+ return `<p class="sh-vort">${K().quiet('✨ A thought for today','data-shv="1"','tlk-small')}</p>`; }
+document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.target.closest('[data-shv]'); if(!b) return; e.preventDefault(); vortOpen=true; const p=b.closest('.sh-vort'); if(p) p.outerHTML=vortHTML(fnOf(window.GM_VORT)); });
 function helloHTML(){ const nm0=String((A.st&&A.st.name)||'').trim().split(/\s+/)[0]||'', h=new Date().getHours(), g=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
  const dressed=nm0&&typeof SM().nameHTML==='function'?fnOf(()=>SM().nameHTML(nm0)):''; return dressed?`${esc(g)}, <span class="sh-name">${dressed}</span>!`:esc(hello()); }
 /* THE HOME IS HIS WHOLE DAY (HoS 2026-12-02: "insane simplicity, insane clarity"; My work is merged in here): a row of stones for today
@@ -94,7 +100,7 @@ function homeHTML(){ const Q=K(), T=today(), D=typeof SHK.day==='function'?SHK.d
  const tags=SHK.places('k').map(d=>door(d.id)).concat([{icon:'ycw-ic-calm',emoji:'🏰',label:'Play',attrs:'data-shgo="city"',badge:T.open&&D&&D.stones.length?Q.pill('now','Open!'):''}]);
  if(D&&D.notes) tags.push({emoji:'💌',icon:SHK.has&&SHK.has('ycw-ic-talk')?'ycw-ic-talk':'💌',label:'From my rebbe',attrs:'data-shrebbe="1"',badge:Q.pill('now',String(D.notes))});
  const L=SHK.landed, ln=L&&L.id?(()=>{ try{ const S=state(); return (S&&S.name&&S.name(L.id))||(typeof BANK_ALL!=='undefined'&&BANK_ALL[L.id]&&BANK_ALL[L.id].name)||''; }catch(e){ return ''; } })():'';
- return `<div class="sh-top"><div class="shk-plaque"><div><h1>${helloHTML()}</h1>${ln?`<p>${Q.pill('rank','Just finished: '+ln+' ✓')}</p>`:''}${(g=>g?`<p class="sh-goal">${g}</p>`:'')(fnOf(SM().goalLine))}${(v=>v&&v.text?`<p class="sh-vort">✨ ${esc(v.text)}${v.src?` <small>${esc(v.src)}</small>`:''}</p>`:'')(fnOf(window.GM_VORT))}</div></div><div class="sh-me">${SHK.chips()}${fnOf(SM().cannonHTML)}${Q.quiet('Sign out','data-gm="pfout"','tlk-small')}</div></div>
+ return `<div class="sh-top"><div class="shk-plaque"><div><h1>${helloHTML()}</h1>${ln?`<p>${Q.pill('rank','Just finished: '+ln+' ✓')}</p>`:''}${(g=>g?`<p class="sh-goal">${g}</p>`:'')(fnOf(SM().goalLine))}${vortHTML(fnOf(window.GM_VORT))}</div></div><div class="sh-me">${SHK.chips()}${fnOf(SM().cannonHTML)}${Q.quiet('Sign out','data-gm="pfout"','tlk-small')}</div></div>
  ${dayHTML(Q,T)}${SHK.ledge({tags,max:8})}`; }
 let sig='';
 function want(){ return live()&&!locked()&&A.view==='hub'&&!A.overlay&&document.body.classList.contains('gm-on')&&!!K(); }
@@ -103,7 +109,7 @@ window.SH_SYNC=function(){ try{ document.body.classList.toggle('shk-boy',SHK.on(
  if(!want()){ if(el){ el.remove(); sig=''; SHK.mark&&SHK.mark(); } return; }
  css(); const html=homeHTML();
  if(!el){ el=document.createElement('div'); el.id='sh-home'; el.className='shk-w-k'; el.setAttribute('role','main'); el.setAttribute('aria-label','My home');
-  el.innerHTML=SHK.scene('ycw-k-terrace','k')+'<div class="sh-ui"></div>'; document.body.appendChild(el); sig=''; SHK.mark&&SHK.mark(); }
+  el.innerHTML=SHK.scene('ycw-k-terrace','k',{drift:true})+'<div class="sh-ui"></div>'; document.body.appendChild(el); sig=''; SHK.mark&&SHK.mark(); }
  const th=fnOf(SM().themeClass); ['st-theme-space','st-theme-ocean','st-theme-gold'].forEach(c=>el.classList.toggle('sh-'+c,th===c));
  if(html!==sig){ sig=html; el.querySelector('.sh-ui').innerHTML=html; } dayAsk(); };
 /* ONE START: the home's Start (and a picked lesson) opens that lesson at once, through the shell's one way into a lesson */
