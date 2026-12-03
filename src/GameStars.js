@@ -28,7 +28,10 @@ var GS_FAMILY = {
   talk: { name: 'Talk words', stars: ['and said'] },
   num: { name: 'Numbers', stars: ['one'] },
   roots: { name: 'The Roots', stars: ['say', 'call', 'create'] },   /* chapter 2: each root star shows its three letters and its meaning */
-  tails: { name: 'The Tails', stars: ['his or its', 'them or their', 'her or its'] },
+  tails: { name: 'The Tails', stars: ['his or its', 'them or their', 'her or its', 'my', 'your (one)', 'our', 'your (all)'] },   /* chapter 3 adds my, your, our, your-all (L04.02) */
+  doers: { name: 'The Doers', stars: ['I did', 'we did', 'I will', 'he or it will', 'you will', 'we will'] },   /* L04.03: past shows who at the end, future at the front */
+  road: { name: 'The Road to Charan', stars: ['and he went out', 'and he went', 'and he stayed the night', 'and he took', 'and he put', 'and he lay down'] },   /* L04.04: Bereishis 28:10-11 */
+  shabbos: { name: 'The Seventh Day', stars: ['He rested', 'and He blessed', 'and He made holy', 'His work'] },   /* L04.04 */
   times: { name: 'The Two Times', stars: ['it happened', 'let it be'] }   /* not in the sky: the brass time-ring beside the scope (L03.03, the flip) */
 };
 /* Every word he is asked is one its rung's lesson (or an earlier one) teaches WITH its meaning (tests/lib/gamestars.js holds the taught list). */
@@ -130,12 +133,14 @@ var GS_BANK = {
   B3: [
     ['aim', 'וַיֹּאמֶר', 'it happened', 'times'], ['aim', 'וַתּוֹצֵא', 'it happened', 'times'], ['aim', 'וַיַּרְא', 'it happened', 'times'],
     ['aim', 'וַיִּקְרָא', 'it happened', 'times'], ['aim', 'וַיְהִי', 'it happened', 'times'],
-    ['aim', 'יְהִי', 'let it be', 'times'], ['aim', 'תּוֹצֵא', 'let it be', 'times'], ['aim', 'יִהְיֶה', 'let it be', 'times'],
+    ['aim', 'יְהִי', 'let it be', 'times'], ['aim', 'תּוֹצֵא', 'let it be', 'times'],
     ['recall', 'וַיֹּאמֶר', 'it happened', 'times'], ['recall', 'וַתּוֹצֵא', 'it happened', 'times'], ['recall', 'וַיַּרְא', 'it happened', 'times'],
     ['recall', 'וַיִּקְרָא', 'it happened', 'times'], ['recall', 'וַיְהִי', 'it happened', 'times'],
-    ['recall', 'יְהִי', 'let it be', 'times'], ['recall', 'תּוֹצֵא', 'let it be', 'times'], ['recall', 'יִהְיֶה', 'let it be', 'times'],
+    ['recall', 'יְהִי', 'let it be', 'times'], ['recall', 'תּוֹצֵא', 'let it be', 'times'],
     ['count', 'וַיַּרְא · יְהִי · וַיִּקְרָא · תּוֹצֵא', '2', 'How many words have the flip (it happened)?'],
     ['find', 'יְהִי · וַיַּרְא · תּוֹצֵא · וַיֹּאמֶר', '2,4', 'every word with the flip (it happened)'],
+    ['find', 'וַיִּקְרָא · תּוֹצֵא · וַיְהִי · יְהִי', '1,3', 'every word with the flip (it happened)'],
+    ['count', 'יְהִי · וַתּוֹצֵא · וַיֹּאמֶר · תּוֹצֵא', '2', 'How many words have the flip (it happened)?'],
     ['trace', 'וַתּוֹצֵא', 'and|it brought out', 'english'], ['trace', 'וַיַּרְא', 'and|He saw', 'english']
   ],
   /* B4 Chumash words 100 (LK.CHU.L03.07): fruit, seed, one, and the sky words again */
@@ -156,14 +161,52 @@ var GS_BANK = {
     ['recall', 'אוֹר', 'light', 'd1'], ['recall', 'יוֹם', 'day', 'd1'], ['recall', 'לַיְלָה', 'night', 'd1'], ['recall', 'שָׁמַיִם', 'sky', 'd2'],
     ['recall', 'רָקִיעַ', 'a sky dome', 'd2'], ['recall', 'אֶרֶץ', 'land', 'd3'], ['recall', 'עֵץ', 'a tree', 'd3'], ['recall', 'פְּרִי', 'fruit', 'd3'],
     ['recall', 'זֶרַע', 'a seed', 'd3'], ['recall', 'מְאֹרֹת', 'lights in the sky', 'd4'], ['recall', 'מַיִם', 'water', 'w'], ['recall', 'אֶחָד', 'one', 'num'],
-    ['find', 'לַיְלָה · עֵץ · אוֹר · מַיִם · יוֹם', '1,3,5', 'every word made or named on Day 1'],
+    ['find', 'לַיְלָה · עֵץ · אוֹר · זֶרַע · יוֹם', '1,3,5', 'every word made or named on Day 1'],
     ['find', 'זֶרַע · רָקִיעַ · אֶרֶץ · מְאֹרֹת', '1,3', 'every word made or named on Day 3'],
     ['find', 'מְאֹרֹת · פְּרִי · רָקִיעַ · זֶרַע', '1', 'every word made or named on Day 4'],
-    ['find', 'אֶחָד · שָׁמַיִם · מַיִם · רָקִיעַ', '2,4', 'every word made or named on Day 2'],
+    ['find', 'אֶחָד · שָׁמַיִם · פְּרִי · רָקִיעַ', '2,4', 'every word made or named on Day 2'],
     ['trace', 'מְאֹרֹת · אוֹר · פְּרִי', 'light|fruit|lights in the sky', 'made'],
     ['trace', 'עֵץ · רָקִיעַ · יוֹם', 'day|a sky dome|a tree', 'made'],
     ['trace', 'זֶרַע · וּפְרִי', 'a seed|and|fruit', 'english'],
     ['trace', 'מַיִם · וְעֵץ', 'water|and|a tree', 'english']
+  ],
+  /* C1 All the endings (LK.CHU.L04.02): whose? my, your (one), our, your (all), their. The level asks "Whose is it? Swing to its tail". */
+  C1: [
+    ['aim', 'אָחִי', 'my', 'tails'], ['aim', 'בְּנִי', 'my', 'tails'], ['aim', 'אָבִי', 'my', 'tails'],
+    ['aim', 'אָחִיךָ', 'your (one)', 'tails'], ['aim', 'אָבִיךָ', 'your (one)', 'tails'],
+    ['aim', 'אָחִינוּ', 'our', 'tails'], ['aim', 'אָבִינוּ', 'our', 'tails'], ['aim', 'בְּשָׂרֵנוּ', 'our', 'tails'],
+    ['aim', 'אֲחִיכֶם', 'your (all)', 'tails'], ['aim', 'אֲבִיכֶם', 'your (all)', 'tails'],
+    ['aim', 'אֲבִיהֶם', 'them or their', 'tails'], ['aim', 'שְׁנֵיהֶם', 'them or their', 'tails'],
+    ['recall', 'אָבִי', 'my', 'tails'], ['recall', 'אָבִיךָ', 'your (one)', 'tails'], ['recall', 'אָבִינוּ', 'our', 'tails'],
+    ['recall', 'אֲבִיכֶם', 'your (all)', 'tails'], ['recall', 'אֲבִיהֶם', 'them or their', 'tails'],
+    ['find', 'אָחִי · אָחִינוּ · בְּנִי · אֲחִיכֶם', '1,3', 'every word with the my tail'],
+    ['find', 'אֲבִיכֶם · אָבִינוּ · אֲבִיהֶם · אָחִינוּ', '2,4', 'every word with the our tail'],
+    ['count', 'אֲחִיכֶם · אָבִיךָ · אֲבִיכֶם · אָבִי', '2', 'How many words have the your (all) tail?']
+  ],
+  /* C2 Who is doing it (LK.CHU.L04.03): past shows who at the end, future at the front. The level asks "Who is doing it?" (the who-lens first). */
+  C2: [
+    ['aim', 'שַׂמְתִּי', 'I did', 'doers'], ['aim', 'עָשִׂיתִי', 'I did', 'doers'], ['aim', 'רָאִינוּ', 'we did', 'doers'], ['aim', 'שָׁמַעְנוּ', 'we did', 'doers'],
+    ['aim', 'אֲעַשְּׂרֶנּוּ', 'I will', 'doers'], ['aim', 'אֶעֱזָבְךָ', 'I will', 'doers'], ['aim', 'יִרְאֶה', 'he or it will', 'doers'], ['aim', 'יִהְיֶה', 'he or it will', 'doers'],
+    ['aim', 'תִּתֵּן', 'you will', 'doers'], ['aim', 'תֵּלֵךְ', 'you will', 'doers'], ['aim', 'נֵלְכָה', 'we will', 'doers'],
+    ['recall', 'שַׂמְתִּי', 'I did', 'doers'], ['recall', 'רָאִינוּ', 'we did', 'doers'], ['recall', 'יִרְאֶה', 'he or it will', 'doers'],
+    ['recall', 'תִּתֵּן', 'you will', 'doers'], ['recall', 'נֵלְכָה', 'we will', 'doers'],
+    ['find', 'תֵּלֵךְ · שַׂמְתִּי · יִרְאֶה · עָשִׂיתִי', '2,4', 'every word with the I-did ending'],
+    ['find', 'שָׁמַעְנוּ · נֵלְכָה · רָאִינוּ · יִהְיֶה', '1,3', 'every word with the we-did ending'],
+    ['count', 'יִרְאֶה · תִּתֵּן · יִהְיֶה · אֲעַשְּׂרֶנּוּ', '2', 'How many words say he or it will?'],
+    ['count', 'עָשִׂיתִי · תֵּלֵךְ · אֶעֱזָבְךָ · נֵלְכָה', '1', 'How many words say I will?']
+  ],
+  /* C3 Familiar words alone (LK.CHU.L04.04): the road to Charan and the seventh day. No little pictures on the stars from here on. */
+  C3: [
+    ['aim', 'וַיֵּצֵא', 'and he went out', 'road'], ['aim', 'וַיֵּלֶךְ', 'and he went', 'road'], ['aim', 'וַיָּלֶן', 'and he stayed the night', 'road'],
+    ['aim', 'וַיִּקַּח', 'and he took', 'road'], ['aim', 'וַיָּשֶׂם', 'and he put', 'road'], ['aim', 'וַיִּשְׁכַּב', 'and he lay down', 'road'],
+    ['aim', 'וַיִּשְׁבֹּת', 'He rested', 'shabbos'], ['aim', 'וַיְבָרֶךְ', 'and He blessed', 'shabbos'], ['aim', 'וַיְקַדֵּשׁ', 'and He made holy', 'shabbos'], ['aim', 'מְלַאכְתּוֹ', 'His work', 'shabbos'],
+    ['recall', 'וַיֵּצֵא', 'and he went out', 'road'], ['recall', 'וַיֵּלֶךְ', 'and he went', 'road'], ['recall', 'וַיִּשְׁכַּב', 'and he lay down', 'road'], ['recall', 'וַיְבָרֶךְ', 'and He blessed', 'shabbos'],
+    ['lit', 'וַיֵּצֵא יַעֲקֹב מִבְּאֵר שָׁבַע וַיֵּלֶךְ חָרָנָה', 'and he went', '5'],
+    ['lit', 'וַיֵּצֵא יַעֲקֹב מִבְּאֵר שָׁבַע', 'and he went out', '1'],
+    ['lit', 'וַיִּפְגַּע בַּמָּקוֹם וַיָּלֶן שָׁם', 'and he stayed the night', '3'],
+    ['lit', 'וַיִּקַּח מֵאַבְנֵי הַמָּקוֹם וַיָּשֶׂם מְרַאֲשֹׁתָיו', 'and he put', '4'],
+    ['find', 'וַיִּקַּח · וַיְקַדֵּשׁ · וַיָּלֶן · וַיִּשְׁבֹּת', '1,3', 'every word from the road to Charan'],
+    ['find', 'וַיְבָרֶךְ · וַיֵּצֵא · מְלַאכְתּוֹ · וַיָּשֶׂם', '2,4', 'every word from the road to Charan']
   ]
 };
 (function () {
@@ -177,14 +220,17 @@ var GS_BANK = {
     { id: 'B2', ask: 'Swing to its tail', ch: 's2', op: 'star', skill: 'LK.CHU.L03.02', name: 'His, her, their' },
     { id: 'B3', ask: 'Turn the ring to its time', ch: 's2', op: 'star', skill: 'LK.CHU.L03.03', name: 'The flip' },
     { id: 'B4', ask: 'Where does it live?', ch: 's2', op: 'star', skill: 'LK.CHU.L03.07', name: 'Chumash words 100' },
-    { id: 'B5', ask: 'Where does it live?', ch: 's2', op: 'star', skill: 'LK.CHU.L03.07', name: 'Chumash words 100: the long night' }
+    { id: 'B5', ask: 'Where does it live?', ch: 's2', op: 'star', skill: 'LK.CHU.L03.07', name: 'Chumash words 100: the long night' },
+    { id: 'C1', ask: 'Whose is it? Swing to its tail', ch: 's3', op: 'star', skill: 'LK.CHU.L04.02', name: 'All the endings' },
+    { id: 'C2', ask: 'Who is doing it?', ch: 's3', op: 'star', skill: 'LK.CHU.L04.03', name: 'Who is doing it' },
+    { id: 'C3', ask: 'Where does it live?', ch: 's3', op: 'star', skill: 'LK.CHU.L04.04', name: 'Words alone' }
   ];
   L.forEach(function (x) { x.items = bank(x.id); });
   GC_GAMES.stars = {
     id: 'stars',
     name: 'The Star Chart',
     levels: L,
-    chapters: [{ id: 's1', name: 'The Six Days' }, { id: 's2', name: 'Root Lights' }],   /* each level's ask is the panel's question: one right family per word in a level */
+    chapters: [{ id: 's1', name: 'The Six Days' }, { id: 's2', name: 'Root Lights' }, { id: 's3', name: 'The Long Watch' }],   /* each level's ask is the panel's question: one right family per word in a level */
     families: GS_FAMILY,
     answer: function (lv, d) { return !d || d[2] == null ? null : String(d[2]); },
     target: function (grade) { return grade != null && grade <= 3 ? 6000 : grade != null && grade <= 5 ? 5000 : 4500; },

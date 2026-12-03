@@ -6,9 +6,11 @@ DONE
 - Chapter 1 server side: src/GameStars.js (GC_GAMES.stars, levels A1-A4 = LK.CHU.L02.02-L02.05, 80 items, masters {}), tests/lib/gamestars.js (registered in tests/run.js): one right answer per item, fixed sky, taught-words list per rung, letter and day finds, made-order traces, phrases only from the 7 listed pesukim, no word pair from any pasuk with a Name (RUNS from tools/stars-runs.js over the whole Tanach), ladder order, evidence only.
 - docs/games/COVERAGE.md row for LK.CHU.
 - Chapter 2 server side: levels B1-B5 (LK.CHU.L03.01, L03.02, L03.03, L03.07 x2), 100 items; families The Roots, The Tails, Numbers, the Two Times (time-ring); each level has an `ask` (the panel question); TAUGHT now holds L02.06-L03.07 (a word may have more than one taught meaning); new test checks: one right family per word in a level, root/tail/flip finds and counts recomputed, count items; RUNS regenerated. 180 items in 9 levels pass.
+- Chapter 2 review 1 REJECT fixed (יִהְיֶה is "it will be", in L03.03's no-flip bin: out of B3; B5 Day rows no longer hold מַיִם).
+- Chapter 3 C1-C3 (L04.02 whose-tails, L04.03 the Doers, L04.04 the road to Charan and the seventh day): families extended (Tails my/your (one)/our/your (all)), new The Doers, The Road to Charan, The Seventh Day; lit phrases from Bereishis 28:10 and 28:11 (no Name in either; added to PESUKIM). 240 items in 12 levels pass.
 
 NEXT
-1. Fresh review of chapter 2's items (B1-B5 in src/GameStars.js) against the lessons (src/OneBiteDataKodesh.html B["LK.CHU.L03.0x"]): right answers, taught words only, Kodesh. Then chapter 3 banks (C1-C5, L04.02-L04.07) the same way: TAUGHT first, items, stars-runs, review.
+1. Fresh review of the chapter 2 fixes (B3 יִהְיֶה out; B5 rows without water) and of chapter 3 C1-C3 (L04.02-L04.04) against src/OneBiteDataKodesh.html. C4-C5 (LK.CHU.L04.07, Chumash Words 200) wait: that lesson has no data yet in OneBiteDataKodesh.html, so there is no taught list to build from. Then chapter 4 (D1-D6, L05.03-L06.06) the same way.
 2. Gate 2 (30-second sample of the observatory roof scene) once the kit's world exists (G-KIT NEXT 2-3: tools/game-kit/src/stage.js, director, voice, three.js in web/vendor/). Use the kit; never a private copy. Then src/GameStarsUI.html (TLGAME.register id 'stars', input from the kit), tools/screens/star-chart.js look harness.
 3. GK_REGIONS 'study' games: add 'stars' only in the game's pull request (gate 6, label hold).
 
