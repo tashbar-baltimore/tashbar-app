@@ -23,8 +23,8 @@ Whoever next works on one of these units fixes its row in the same pull request 
 | Where | Lesson (grade) | Why it is weak | Fix |
 |---|---|---|---|
 | src/CoreDataG1.html (learn) | LANG.SENT.L03.03 (2) | "Dovid" is a free tap; placing phrases on a photo does not test when vs where | sort the phrases into Who / Did / When / Where |
-| src/CoreDataG3.html (learn) | LANG.GRAM.L03.03 (2) | two spots; the decoy "a bus" is plainly absent | cloze "a ___ of zebras" (herd / flock / team) |
-| src/CoreDataG4.html (learn) | LANG.GRAM.L03.06 (2) | trivial: "steaming" and "shiny" are placed by looks | fix a weak word in a sentence ("a hot kettle" to "a steaming kettle") |
+| src/CoreDataG3.html (learn) | LANG.GRAM.L03.03 (2) | two spots; the decoy "a bus" is plainly absent | FIXED 2026-12-03: the decoy is now "the flock" (he must know a zebra group is a herd) |
+| src/CoreDataG4.html (learn) | LANG.GRAM.L03.06 (2) | trivial: "steaming" and "shiny" are placed by looks | FIXED 2026-12-03: now fixes a weak word ("the hot kettle" to "the steaming kettle") under the picture |
 | src/U_G3_WRIT_PARA.html:80 (Try it) | WRIT.PARA.L04.03 (3) | phrases placed by looks; the same photo-detail template as L04.05 and G5 L06.07 | write one exact-detail sentence, or fix a weak sentence |
 | src/U_G3_WRIT_PARA.html:163 (Try it) | WRIT.PARA.L04.05 (3) | repeat of the template above; absent decoy | fix a weak sentence |
 | src/U_G4_LANG_USE.html:54 (learn) | LANG.USE.L05.02 (4) | esrog, lulav: known by sight | fix a general word (fruit to esrog) |
