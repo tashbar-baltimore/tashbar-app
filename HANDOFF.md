@@ -1,4 +1,4 @@
-ROW: G-E4 · WORK BRANCH: claude/work-game-G-E4-1 · GATE REACHED: 1 (design page written; fresh gate-1 review next)
+ROW: G-E4 · WORK BRANCH: claude/work-game-G-E4-1 · GATE REACHED: 1 (design page revised after review 1 REJECT; review 2 running)
 
 DONE
 - Claimed G-E4 (lock claude/claim-game-G-E4) by https://claude.ai/code/session_01Ngf5sWsqHV7Ec58MQZg3ww

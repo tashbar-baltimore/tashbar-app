@@ -38,38 +38,38 @@ A level opens when he has passed the rung before it (in the game or in the lesso
 | Math mistakes (the board row's "later worked math") | another ladder; mixing ladders breaks B11. Math has its own games (The Sky Bridges, The Harbour Pilot). |
 
 ## 2. Finish line: each level against its rung's check questions (Part 1, item 5)
-Check-question kinds per rung come from `src/CurriculumIndex.js` (CI_INDEX). The game has five moves (section 5); each check kind maps to one:
+Check-question kinds per rung come from `src/CurriculumIndex.js` (CI_INDEX). The game's moves are introduced one chapter at a time (section 5) and stay for every later chapter. Each check kind maps to a move:
 
-| Check kind | What the check asks | The game move that practises it |
+| Check kind | What the check asks | The game move that practises it (chapter that brings it) |
 |---|---|---|
-| spotall | tap every line that is right | **Clean or mistake:** about 1 in 4 documents is already right and must be stamped "Clean"; a boy who taps a spot in a clean note misses. So every level trains the same judgment. |
-| sort | sort each into bins (which mark; right or needs a capital; comma right or wrong) | **Stamp it:** the Post Office and press-room moves where the document gets one of 2-3 stamps (Send / Mend; . ? !; to / too / two) |
-| pairs (match) | match each sentence to its mark or fix | **Pick the fix:** the mistake glows and 2-4 fix tiles come up; the same pairing, one at a time, at speed |
-| type | type the fixed word or sentence part | **Set the type:** in the Print Shop and after, he types the fix on the type tray (a kit addition, section 8) |
-| order | build the sentence in order | **Set the line:** 3-5 type blocks set in order (Q1, E1, W1, Z1) |
-| mc | one choice | Pick the fix |
+| spotall | tap every line that is right | **Clean or mistake** (ch 1): about 1 in 4 documents is already right and must be stamped "Clean"; a tap on a clean note is a miss. In every level. |
+| sort | sort each into bins | **Clean or mistake** is the two-bin sort (right / needs fixing) from ch 1; **the pigeonholes** (ch 2) is the three-bin sort (whole thought / not yet / two run together; one owner / more than one; to / too / two) |
+| pairs, mc | match each to its mark or fix; one choice | **The pen** (ch 1): the mistake glows and 2-3 fix tiles come up; exactly one tile is right (the checker proves it) |
+| type | type the fixed word or part | **The letter blocks** (ch 1): he builds the fixed word or mark block by block from a tray of letters and marks (exact text; curly and straight quotes and apostrophes count the same) |
+| order | build it in order | **The letter blocks** for a word (ch 1: "Spell fish: tap the letters in order"); **the talking marks** (ch 3) and **the seal** (ch 6) for parts of a line or letter, set in order |
 | write | write his own sentence | not in the game: writing stays in the lesson |
 
-| Level | Rung's check kinds (CI_INDEX) | Moves in the level (every kind but write covered) |
+| Level | Rung's check kinds (CI_INDEX) | Moves in the level |
 |---|---|---|
-| M1 | sort, pairs, order, spotall, type, mc | Stamp it (. ? !), Clean or mistake, Set the line (words + mark), Set the type (the mark) |
-| M2 | sort, type, pairs, spotall, mc | Tap the spot (the tap gives the capital), Clean or mistake, Set the type (the day or month) |
-| M3 | order, pairs, spotall, sort, type, mc | Tap the spot, Set the type (the word, letter by letter: this is the order kind), Clean or mistake |
-| S1 | spotall, pairs, sort, mc | Stamp it (Whole thought / Not yet / Two thoughts run together), Pick the fix (the missing part) |
-| A1, A2 | type, spotall, pairs, order, sort, mc | Pick the fix (can't, cant, can't'), Set the type (the contraction), Clean or mistake, Stamp it (one or more than one owner) |
-| C1 | spotall, pairs, sort, mc | Tap the spot (several kinds of mistake in one note), Clean or mistake, Pick the fix |
-| Q1 | type, pairs, sort, spotall, mc | Set the line (where the marks go), Set the type (the exact words he said), Stamp it (said or not said) |
-| U1, U2 | sort, pairs, type, spotall, mc | Stamp it (to / too / two), Pick the fix, Set the type, Clean or mistake |
-| K1, K2 | pairs, type, sort, spotall, order, mc | Tap the spot (where the comma goes), Set the type (the word before the comma), Stamp it (comma right or wrong) |
-| T1, T2 | sort, type, pairs, spotall, mc | Tap the spot (which title words get a capital), Set the type (the line with its comma), Clean or mistake |
-| X1 | spotall, pairs, sort, type, mc | Set the type (hoping, running, cried), Pick the fix, Clean or mistake |
-| E1 | pairs, type, spotall, sort, order, mc | Tap the spot (where the extra part starts and ends), Set the type (the extra part), Set the line |
-| F1 | pairs, order, spotall, sort, mc | Tap the spot (the friendly word in a formal letter), Pick the fix, Stamp it (formal / friendly), Set the line (parts of a formal letter) |
-| W1, W2 | order, pairs, type, spotall, sort, mc | Tap the spot (the wasted words), Set the line (the short sentence), Set the type (one strong word) |
-| P1 | pairs, type, order, sort, spotall, mc | Pick the fix (— or ...), Set the type, Stamp it |
-| Z1 | type, pairs, order, spotall, sort, mc | every move: a whole front-page story, each of its mistakes found and fixed, then stamped "Clean" |
+| M1 | sort, pairs, order, spotall, type, mc | Clean or mistake (sort, spotall), the pen: . ? ! (pairs, mc), letter blocks: the words and the mark in order (order, type) |
+| M2 | sort, type, pairs, spotall, mc | Clean or mistake, the pen (two spellings of the name; only one is right), letter blocks (the day or month) |
+| M3 | order, pairs, spotall, sort, type, mc | Clean or mistake, the pen, letter blocks (the word, letter by letter in order) |
+| S1 | spotall, pairs, sort, mc | the pigeonholes (sort, pairs), Clean or mistake (a whole thought is the Clean slot), the pen: the one missing part that makes it whole (mc; only one tile can) |
+| A1, A2 | type, spotall, pairs, order, sort, mc | the pen, letter blocks (the contraction, in order), Clean or mistake, the pigeonholes (one owner / more than one) |
+| C1 | spotall, pairs, sort, mc | Clean or mistake, the pen, the pigeonholes (which kind of mistake: capital, end mark, comma) |
+| Q1 | type, pairs, sort, spotall, mc | the talking marks (where they open and close), letter blocks (the exact words he said), the pigeonholes (said / not said), the pen, Clean or mistake |
+| U1, U2 | sort, pairs, type, spotall, mc | the pigeonholes (to / too / two), the pen, letter blocks, Clean or mistake, the meaning switch |
+| K1, K2 | pairs, type, sort, spotall, order, mc | the lens on the gap (where the comma goes), letter blocks (the word before the comma), the pigeonholes (comma right / wrong), the pen, Clean or mistake, the meaning switch |
+| T1, T2 | sort, type, pairs, spotall, mc | the headline press (every title word that needs a capital), the pigeonholes (capital / small), letter blocks, the pen, Clean or mistake |
+| X1 | spotall, pairs, sort, type, mc | letter blocks (hoping, running, cried), the pigeonholes (drop e / double / y to i), the pen, Clean or mistake |
+| E1 | pairs, type, spotall, sort, order, mc | the lens (where the extra part starts and ends), letter blocks (the extra part), the pen (which marks), the pigeonholes, the seal (marks in order) |
+| F1 | pairs, order, spotall, sort, mc | the pen (the formal word for the friendly one), the seal (parts of a formal letter in order), the pigeonholes (formal / friendly), Clean or mistake |
+| W1, W2 | order, pairs, type, spotall, sort, mc | the lens (the wasted words), the pen (the short version), letter blocks (one strong word), the pigeonholes, the seal (the short sentence's given words in order) |
+| P1 | pairs, type, order, sort, spotall, mc | the pen (— or ...), letter blocks, the pigeonholes, the seal (where the dash or dots go), Clean or mistake |
+| Z1 | type, pairs, order, spotall, sort, mc | the press run: every move, one document at a time |
 
-**Mastery means mastery:** a level is mastered at 90%+ right at target speed on two different days (the core's rule), with Clean documents in every round (so tapping anything never pays) and at least a third of each level's items in the typed or built form from the level's second visit on, so he produces the fix and does not only recognise it.
+**Mastery means mastery:** a level is mastered at 90%+ right at target speed on two different days (the core's rule), with Clean documents in every round (so tapping anything never pays) and at least a third of each round in the letter-block form from the level's second visit on, so he produces the fix and does not only recognise it.
+**Editing, never writing (Part 1 items 7, 17):** in F1, W1, W2 and Z1 he only picks, orders or fixes given words and parts; he never composes a sentence of his own.
 
 ## 3. How it differs from every live and claimed game
 | Game | Kind of play | Place | Story shape |
@@ -81,43 +81,31 @@ Check-question kinds per rung come from `src/CurriculumIndex.js` (CI_INDEX). The
 | Snowline (claimed) | skiing through gates | a winter slope | a race against his own best |
 | **The Case Files** | **an investigation: examine real documents, fix them, pin the clues, follow the trail** | **a valley market town: shops, a post office, a newspaper, a town hall, a print shop, a records room, a river bridge** | **a case to crack: who moved the tzedakah box, and where is it** |
 
-Nothing here is a path, a lock, a boat, a lever or a gate. The thing in front of him is always a document, and his tools are a detective's: the lens, the pen, the stamp, the type tray.
+Nothing here is a path, a lock, a boat, a lever or a gate. The thing in front of him is always a document, and his tools are a detective's and a printer's: the lens, the pen, the letter blocks, the pigeonholes, the press.
+**Not a border-desk game:** there is no approve-or-deny gate, no officials, no papers to reject. Nothing is turned away: every mistake is fixed, and the fixed document becomes a clue that moves the case on.
 
 ## 4. The story (a real plot that moves only when he answers)
-**The case:** two weeks before Pesach, the town's **tzedakah box** (the money that buys Pesach food for families who need it) is gone from Lanternford's Town Hall. **Reb Tzvi**, the editor of the town paper, the *Lanternford Herald* (white beard, round glasses, ink on his fingers, a grey coat; drawn as the kit's shared guide model with his own colours), hands the boy the case file: *"Every note in this town holds a clue. But a note with a mistake tells you the wrong thing. Set each one right, and it will tell you the truth."*
-**Why the skill IS the story:** in Lanternford the mistakes are not decoration; they are what went wrong. Several key clues change their meaning when they are fixed (a comma, an apostrophe, their/there), and the fixed meaning is where the trail goes next. At the end he learns there was never a thief: old Reb Ephraim the gabbai moved the box to a safe place and left a hurried note with one comma missing, and the whole town read it wrong. The boy's corrected note sends everyone to the box, the families get their Pesach food, and the Herald prints his front page.
+**The case:** two weeks before Pesach, the town's **tzedakah box** (the money that buys Pesach food for families who need it) is gone from Lanternford's Town Hall. **Reb Tzvi**, the young editor of the town paper, the *Lanternford Herald* (about 30, short dark beard, black hat, sleeves rolled up under a printer's apron, ink on his fingers; his own model, ordered by the ART line, not the white-bearded guide of The Word Tower or The Switch Yard), hands the boy the case file: *"Every note in this town holds a clue. But a note with a mistake tells you the wrong thing. Set each one right, and it will tell you the truth."*
+**No clue in chapters 1-3 depends on a mark a boy has not reached yet** (no comma clue before chapter 4). **Why the skill IS the story:** in Lanternford the mistakes are not decoration; they are what went wrong. Several key clues change their meaning when they are fixed (a comma, an apostrophe, their/there), and the fixed meaning is where the trail goes next. At the end he learns there was never a thief: old Reb Ephraim the gabbai moved the box to a safe place and left a hurried note with one comma missing, and the whole town read it wrong. The boy's corrected note sends everyone to the box, the families get their Pesach food, and the Herald prints his front page.
 **Opening (8 s, skippable):** the empty shelf in the Town Hall; Reb Tzvi hands over the file; "Start at the market."
 **A story moment per chapter (12 s or less, skippable, read aloud):** two lines from Reb Tzvi on the case board, then the camera flies to the next part of town.
 **"Next time":** the round's end card names the next place the trail leads ("Next time: the Post Office. Someone mailed a letter that is not a whole thought.").
 
 ## 5. Chapters: each adds a new thing to DO (each chapter = one stretch of the ladder)
-| Chapter (place) | Ladder stretch | Levels | New thing to DO | Chapter goal (hud) |
-|---|---|---|---|---|
-| 1 Market Street | Grade 2 marks and names | M1, M2, M3 | **The lens:** look over a shop sign or a stall's chalkboard and **tap the spot**; the pen fixes it | 12 clues pinned: the baker saw someone carrying a box at dawn |
-| 2 The Post Office | Grade 3 sentences and apostrophes | S1, A1, A2 | **The stamp:** each letter gets SEND (a whole thought) or MEND (not yet); then squeeze the words | Sort the mailbag: 20 letters out on time |
-| 3 The Herald Press Room | Grade 4 capitals, commas, talking marks | C1, Q1 | **Witnesses:** a witness speaks (read aloud); he **sets the talking marks** around the exact words; one note now hides 2-3 mistakes | 3 witness statements printed right |
-| 4 Town Hall | Grade 5 mix-up words and commas | U1, U2, K1, K2 | **Meaning switch:** two readings of one notice, and the scene shows what really happened; the right comma or word picks the true one | the notice board cleared: the box left Town Hall on purpose |
-| 5 The Print Shop | Grade 6 titles and suffix spelling | T1, T2, X1 | **The type tray:** he **types the fix** himself, letter by letter, and it prints | set the type for the Herald's evening sheet |
-| 6 The Records Room | Grade 7 extra info and formal voice | E1, F1 | **The official letter:** a formal letter to the Rav and the town council; swap each friendly word for the formal one, set off the extra information | the letter sealed and sent |
-| 7 The Lantern Bridge | Grade 8 clutter, dashes, the editor's eye | W1, W2, P1, Z1 | **Tomorrow's front page:** the whole story of the case, proofread before the press runs at dawn; every rung at once | the box found; the front page printed |
+| Chapter | Ladder stretch | Levels | New thing to DO | Its places (scenes) | Chapter goal and the clue it pins |
+|---|---|---|---|---|---|
+| 1 Market Street | Grade 2 marks, names, spelling | M1, M2, M3 | **The lens, the pen and the letter blocks:** tap the spot or stamp Clean; pick the fix; build the word block by block | the baker's window, the fruit stall, the notice board on the square | 12 clues pinned: **the baker saw a cart with a brown box leave at dawn** |
+| 2 The Post Office | Grade 3 sentences, apostrophes | S1, A1, A2 | **The pigeonholes:** each letter flies into one of three slots (whole thought / not yet / two run together; one owner / more than one) | the counter under the brass grille, the sorting room, the mail cart in the yard | the mailbag sorted: **the cart's letter was addressed to the Town Hall's back door** |
+| 3 The Herald | Grade 4 capitals, commas in a list, talking marks | C1, Q1 | **Witnesses and chains:** a witness speaks (read aloud) and he sets the talking marks where the words open and close; a proof with 2-3 mistakes is a chain of single fixes, one answer each | the press room, the editor's desk, the street outside where witnesses wait | 3 witness statements printed: **two witnesses saw Reb Ephraim the gabbai near the cart** |
+| 4 Town Hall | Grade 5 mix-up words, commas | U1, U2, K1, K2 | **The meaning switch:** two readings of one notice; the scene acts out each; the right word or comma picks the one that really happened | the town hall steps, the council room, the clerk's window | the notice board cleared: **the box left Town Hall on purpose, for safekeeping** |
+| 5 The Print Shop | Grade 6 titles, suffix spelling | T1, T2, X1 | **The headline press:** tap every word of a headline or title that needs a capital, then pull the press | the type cases, the ink room, the loading dock | the evening sheet printed: **the town now knows nothing was stolen** |
+| 6 The Records Room | Grade 7 extra info, formal voice | E1, F1 | **The seal:** set the parts of a formal letter in order (greeting, body, closing), swap each friendly word for the formal one, and seal it | the high shelves, the reading table, the clerk's office | the letter to the Rav and the council sealed: **permission to open the gabbai's storeroom** |
+| 7 The Lantern Bridge | Grade 8 clutter, dashes, the editor's eye | W1, W2, P1, Z1 | **The press run:** tomorrow's front page comes off the press one block of the story at a time, and each block must be clean before the press turns | the river path, the bridge at evening, Reb Ephraim's door, the press room at dawn | **the box found; the front page printed** |
 
 **Boss round per chapter** (the core's boss mode): the chapter's **case-board round**, 20 documents mixed from the chapter's levels and older ones, at speed; win it and the clues on the board join with red thread and point to the next part of town (the chapter's story moment). Win the boss = that chapter's levels count as passed (the core's rule).
 
 ## 6. Scenes (the director chains 6-8 a round, about 30 seconds each, never the same order)
-Each scene is a real place in the town, with its own kind of document, so the same rule comes back in a new place:
-1. **The baker's window** at dawn: the price board and the order slips (signs).
-2. **The fruit stall**: chalkboard prices and labels (signs, lists).
-3. **The notice board on the square**: posters, lost-and-found notes (notices).
-4. **The post office counter**: letters and postcards slid across under the brass grille (letters).
-5. **The sorting room**: the mailbag, the pigeon-holes (the stamp move).
-6. **The Herald press room**: the editor's desk, galley proofs on the spike (articles, witness statements).
-7. **The Town Hall stairs and council room**: minutes, the town notices (formal documents).
-8. **The print shop**: the type cases, the hand press (the type tray).
-9. **The records room**: ledgers, deeds, letters on the high shelves (formal letters).
-10. **The Lantern Bridge** over the river at evening: the last notes, Reb Ephraim's house beyond.
-11. **The case board** (Reb Tzvi's office): a 2-second breather between scenes where the clue card flies in and the thread is pinned; the next document is already sliding on screen (B1: never more than 3 seconds without a question).
-
-Scenes change every 6-8 documents (about 30 seconds). A round of 20 documents passes through 3-4 places of the current chapter plus a review stop in an earlier chapter's place.
+Every chapter has at least 3 places of its own (21 in all, table above), each with its own kind of document, so the same rule comes back in a new place. A round passes through the current chapter's 3-4 places plus one review stop in an earlier chapter's place. Between places: **the case board** (Reb Tzvi's office), a 2-second breather where the clue card flies in and the thread is pinned, while the next document is already sliding on screen (B1: never more than 3 seconds without a question).
 
 ## 7. One round, second by second (a Grade 4 boy on C1, average)
 | Time | What happens |
@@ -127,30 +115,31 @@ Scenes change every 6-8 documents (about 30 seconds). A round of 20 documents pa
 | 7-11 s | the next note: "We need eggs, flour and sugar." He taps "Clean"; the stamp lands (answer 2). |
 | 11-16 s | "Who moved the box." He taps the end: the mistake is the end mark; the tiles . ? ! come up; he picks "?" (answer 3). A miss: the note shows WHY in a picture for 2 seconds (the asking word "Who" lights up and the ? hooks onto the end); the same rule comes back 3 and 8 notes later. |
 | ... | every 4-5 seconds a document; every 6-8 documents the scene moves (the camera walks out of the press room, down the stairs, to the notice board, about 2 s, while the next note is already on screen) |
-| ~95 s | 20 documents; the round's end: stars, his best, the case board with today's clues, "Next time: the witness who saw the box". |
+| ~100 s | 20 documents; the round's end: stars, his best, the case board with today's clues, "Next time: the witness who saw the box". |
 
-**Answers per minute expected:** Grades 2-3 (one-mistake notes) 14-16; Grades 4-6 12-14; Editor's Eye and the typed levels 12 (shorter typed fixes, one answer each). Floor 12 (B1), measured by the kit's checks.
+**Answers per minute expected:** 12 (B1's floor) at every grade: one answer per document, documents of 12 words or fewer (Grades 2-3: 8 or fewer per sentence). The voice reads a document on its first visit, and starts as the document slides in, so it never waits for the voice to finish (B5: the choices come 3 s after the voice starts). The letter-block levels are measured on their own; if one falls below 12 a minute, its words get shorter (a block is a common letter group, for example "ight", never a whole word). Measured by the kit's checks.
 
 ## 8. Every item kind, with how its answer is checked (L2)
-Every item is one document (a sign, a note, a letter, a line of a story) and **one** answer. Items are hand-written in a bank in `src/GameCase.js`, sentences of 12 words or fewer (Grade 2-3: 8 or fewer), modest, warm, frum town life, a wide mix of names, kosher food, no Divine Name.
+Every item is one document (a sign, a note, a letter, a line of a story) and **one** answer. A document with several mistakes (C1, Z1) is a **chain**: each mistake is its own item, shown one after another on the same paper, each checked on its own. Items are hand-written in a bank in `src/GameCase.js`, sentences of 12 words or fewer (Grade 2-3: 8 or fewer), modest, warm, frum town life, a wide mix of names, kosher food, no Divine Name.
 
 | Kind | What he does | The answer string the server checks |
 |---|---|---|
 | **spot** | taps the word or gap where the mistake is (the pen applies the fix), or "Clean" | the token index of the mistake (`"4"`), or `"ok"` |
 | **fix** | the mistake glows; picks one of 2-4 fixes | the fix text (`"Tuesday"`, `"?"`, `"there"`) |
-| **stamp** | stamps the document with one of 2-3 stamps | the stamp label (`"send"`, `"mend"`, `"too"`) |
-| **type** | types the fix on the type tray | the exact text, case and marks included (`"can't"`, `"hoping"`); the core's same-answer rule does not loosen letters |
-| **line** | sets 3-5 type blocks in order | the blocks' order as a string (`"2,0,1,3"`) |
+| **pick** | the pigeonholes, a stamp, or an end mark | the slot's label (`"whole"`, `"notyet"`, `"runon"`, `"too"`, `"?"`) |
+| **type** | builds the fix with the letter blocks | the exact text, case and marks included (`"can't"`, `"hoping"`); curly and straight quotes and apostrophes count the same; nothing else is loosened |
+| **line** | sets 3-5 given parts in order (talking marks, the seal) | the parts' order as a string (`"2,0,1,3"`) |
+| **multi** | the headline press: every word that needs a capital | the sorted word indexes (`"0,2,4"`) |
 
 **How every answer is checked:**
 1. The bank stores each item as the mistaken document and the clean one. A test checks that the two differ only at the marked spot, that the fix there turns one into the other, and that a "Clean" item has no difference at all.
-2. Rule checkers per rung re-solve each item without the key: end marks (a question word or a question shape needs ?), capitals (a list of names, days, months and title words), list commas (a list of 3+ needs commas), contractions and possessives (a table), mix-up words (a table with sentence frames), suffix rules (drop e, double, y to i, with the exceptions listed), titles (small words lower-case unless first or last). Where a checker and the key disagree, the test fails.
+2. Rule checkers per rung re-solve each item without the key: tense and agreement (for Editor's Eye: one time word per sentence, a table of verb forms), end marks (a question word or a question shape needs ?), capitals (a list of names, days, months and title words), list commas (a list of 3+ needs commas), contractions and possessives (a table), mix-up words (a table with sentence frames), suffix rules (drop e, double, y to i, with the exceptions listed), titles (small words lower-case unless first or last). Where a checker and the key disagree, the test fails.
 3. Spelling items use only words from the rung's own lesson word lists, and every misspelling is checked not to be a real word ("bred" for "bread" is not allowed, since "bred" is a word).
-4. Every two-answer trap is ruled out by hand: no document where two different taps would both make it right (for example a missing comma that could go in two places); such items are rewritten.
+4. Every two-answer trap is ruled out by hand: a pen or pigeonhole item has exactly one tile that works (a fragment's fix tiles hold only one part that makes it whole); the comma before "and" in a list is never tested and no Clean item hinges on it (the lessons allow both); no document where two different taps would both make it right (for example a missing comma that could go in two places); such items are rewritten.
 5. A fresh reviewer agent solves the whole bank blind (keys hidden) before the pull request; any disagreement is fixed or the item is dropped.
 6. Every item has a "How to do it" box (the rule in kid words, and a worked example) and read-aloud; a miss shows WHY in a picture for 2 seconds (the mark's job drawn, or the two versions side by side with the true meaning shown in the scene).
 
-**Kit and core additions this game needs (each its own small pull request, with tests):** two answer inputs beside the pad and the tiles: `input: 'spot'` (the document's words and gaps are the big tap targets, plus a Clean stamp) and `input: 'type'` (a letter tray with exact-text answers). The Word Tower and The Switch Yard can use them too.
+**Kit and core additions this game needs (each its own small pull request, with tests):** answer inputs beside the pad and the tiles: `spot` (the document's words are the big tap targets, plus a Clean stamp), `blocks` (letter blocks with exact-text answers), `line` (parts in order) and `multi` (several taps, then Done). Other games can use them too.
 
 ## 9. The look (Look A, the HoS's pick) and the bar
 - A real 3D town in the painted Look A (`docs/games/ART-BIBLE.md` on the kit's branch): cobbled streets, warm stone and timber, morning sun, the river and its bridge, life in the windows and on the street (a baker's cart, pigeons on the post office roof, smoke from a chimney, men in hats on their way to shul). Every model belongs to the story; nothing is decoration for its own sake.
@@ -161,7 +150,7 @@ Every item is one document (a sign, a note, a letter, a line of a story) and **o
 - **Never tacky:** no cartoon detective clichés, no villain, no police, no handcuffs. A calm, smart town mystery with a warm ending.
 
 ## 10. Taste list check (gate 1)
-1 real game, not silly: an investigation with a real ending. 2 and 15: 12-16 answers a minute, 400 a week is easy. 3, 4: its own kind of play, place and story (section 3). 5: the plot moves only on a fixed document. 6: 3D with a flat version. 7, 8, 9: curriculum on the ladder; covered lessons' old practice goes to the staff shelf when this passes gate 6. 10, 11: section 1, in order, none skipped without a reason. 12-14: section 9; the art director scores it. 16: section 2. 17: no reading comprehension or writing; the documents are short and the skill is the mark or the word. 18: first pull request labelled `hold` until the HoS says yes. 19: not kriyah.
+1 real game, not silly: an investigation with a real ending. 2 and 15: 12 answers a minute, so 400 a week is three or four short visits. 3, 4: its own kind of play, place and story (section 3). 5: the plot moves only on a fixed document. 6: 3D with a flat version. 7, 8, 9: curriculum on the ladder; covered lessons' old practice goes to the staff shelf when this passes gate 6. 10, 11: section 1, in order, none skipped without a reason. 12-14: section 9; the art director scores it. 16: section 2. 17: no reading comprehension or writing; the documents are short and the skill is the mark or the word. 18: first pull request labelled `hold` until the HoS says yes. 19: not kriyah.
 
 ## 11. Doors and registration
 `GC_GAMES.case` with each level's `skill` and `masters` (every MECH and USE rung; SENT evidence only). `covers` = the 16 rungs' lessons, so each lesson's Done screen offers it; today's list makes it his Writing line when his next step is one of the mastered rungs; the Game Pavilion tile; My Kingdom region `hall` renamed The Case Files. `docs/games/COVERAGE.md` rows updated in the same pull request.
