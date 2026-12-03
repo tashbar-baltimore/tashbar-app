@@ -1,60 +1,113 @@
-# G-E1W: The Word Tower (design; brought up to master prompt 2.0, gate 1, on 2026-12-03)
+# G-E1W: The Word Tower (design; master prompt 2.0, gate 1, second pass 2026-12-03)
 
-## 2.0: the rungs, in the ladder's order (`src/Placement.js`), and the doors for each
-| # | Rung (skill id) | Rung name (the lesson that teaches it) | Doors (levels) | Room |
-|---|---|---|---|---|
-| 1 | READ.PHON.L02.04 | Ending Smart | L1 Word endings | 1 The Gate Hall |
-| 2 | READ.FLU.L02.01 | Snap Words 2 | T1, T2 Snap words 1-2 | 1 The Gate Hall |
-| 3 | READ.PHON.L03.03 | Tricky Spellings | L2 Silent letters, soft c and g | 2 The Scribe's Room |
-| 4 | READ.VOC.L03.01 | Prefix Start | P1 un- and re- | 3 The Workshop |
-| 5 | READ.PHON.L04.01 | Word Parts | P2 prefixes, P3 suffixes | 3 The Workshop |
-| 6 | READ.VOC.L04.01 | Clue Hunter | V1, V2 Clue words | 4 The Reading Room |
-| 7 | READ.VOC.L05.01 | Same and Opposite | S1, S2, S3 | 5 The Hall of Mirrors |
-| 8 | READ.VOC.L06.01 | Root Power | R1, R2, R3 (find the root) | 6 The Clock Room |
-| 9 | READ.VOC.L08.02 | Context Master | V3 Hard clue words | 7 The Lantern Room |
+The skill IS the mechanic: every lock in the Tower opens only with the right word, and each room asks for the word in a new way (a new thing to DO), one room per rung of the ladder.
 
-Each door uses only its own rung and the rungs before it. A chapter test mixes only that room's doors. `tests/lib/gametower.js` checks the order against `src/Placement.js`.
+## 2.0: what a game truly helps here (Part 1, items 1 and 4; `docs/GAME-PLAN.md` section 3)
+- **Kept, because section 3 sorts them GAME:** READ.PHON (phonics and word parts) and READ.VOC (word to meaning, sorting words, roots, synonyms and antonyms, expressions and comparisons). READ.FLU (snap words) is BOTH: the game gives the quick recognition, the lesson gives the passages.
+- **Dropped in this pass: the context-clue doors V1, V2 (READ.VOC.L04.01 Clue Hunter) and V3 (READ.VOC.L08.02 Context Master).** Section 3, row READ.VOC, keeps "context clues" in the LESSON, and their check questions use whole passages and reference tools; one sentence on a lock does not reach that finish line. Their 72 locks leave the game; a boy saved on V1-V3 moves to the next door on his ladder (the server maps an old door id to the nearest kept one). HOS QUESTION in the pull request: "Context clues stay a lesson (GAME-PLAN section 3). Keep them out of the Word Tower, or make them a door?"
 
-**Rungs between the first and the last that have no door here, and why** (Part 1, items 1 and 4):
-- **Reading passages, which stay lessons** (reading real text needs a teacher): READ.FLU.L02.02 Smooth Reader, READ.FLU.L03.01 Fluent Flyer, READ.FLU.L04.01 Smooth Passage, READ.FLU.L04.02 Chapter Reader, READ.FLU.L05.01 Stamina Reader. The same goes for every READ.COMP and READ.LIT rung in between (comprehension, literature, writing).
-- **Explaining and meaning, which stay lessons:** READ.VOC.L04.02 Dictionary Detective (using a dictionary), READ.VOC.L04.03 Literal or Not, READ.VOC.L06.02 Figure It Out (figurative language), READ.VOC.L07.01 Word Choice (an author's choices), READ.VOC.L08.01 Beyond Literal (connotation).
-- **Sound and spelling-pattern rungs, left to board row G-E2 (Snowline, the sounds game):** READ.VOC.L02.01 Word Sort, READ.LV.L03.01 Vowel Teams 2, READ.PHON.L03.02 Bossy R, READ.LV.L03.02 Vowel Teams 3, READ.PHON.L03.01 Syllable Splitter. These are hearing and reading sound patterns, which a sounds game does better than a word-key puzzle. If G-E2 does not take them, they become doors here, in this order, between Snap words and Tricky Spellings.
+## 2.0: the rungs in the ladder's order (`src/Placement.js`), one room each
+| # | Rung (skill id) | Lesson | Doors | Room | Masters? |
+|---|---|---|---|---|---|
+| 1 | READ.PHON.L02.04 | Ending Smart | L1 Endings -s, -ed, -ing | 1 The Gate Hall | yes |
+| 2 | READ.FLU.L02.01 | Snap Words 2 | T1, T2 Snap words | 2 The Snap Stair | no (BOTH: evidence) |
+| 3 | READ.VOC.L02.01 | Word Sort | W1 Sort it, W2 Which does not belong | 3 The Sorting Hall | yes |
+| 4 | READ.PHON.L03.03 | Tricky Spellings | L2 Silent letters, soft c and g | 4 The Scribe's Room | yes |
+| 5 | READ.VOC.L03.01 | Prefix Start | P1 un- and re- | 5 The Workshop | yes |
+| 6 | READ.PHON.L04.01 | Word Parts | P2 prefixes, P3 suffixes | 5 The Workshop | yes |
+| 7 | READ.VOC.L04.03 | Literal or Not | N1 Real or a saying, N2 What the saying means | 6 The Saying Room | yes |
+| 8 | READ.VOC.L05.01 | Same and Opposite | S1, S2, S3 | 7 The Hall of Mirrors | yes |
+| 9 | READ.VOC.L06.01 | Root Power | R1, R2, R3 | 8 The Clock Room | yes |
+| 10 | READ.VOC.L06.02 | Figure It Out | F1 Like or is, F2 What it tells you | 9 The Lantern Room | yes |
 
-## 2.0: the scenes (a round moves through them; at least 8)
-The vault door of each room is one scene; the round moves between them as it goes. Every 5 locks the camera turns to the next part of the room (the shelves, the workbench, the lamp wall, the mirror arch, the clock face, the lantern gallery), and the opened door shows the next room behind it:
-1. the Gate Hall's iron gate;
-2. the stairs between floors, with the lamps lighting;
-3. the Scribe's desk and inkwells;
-4. the Workshop bench, where the split key snaps together;
-5. the Reading Room shelves, where dark lamps wait;
-6. the Hall of Mirrors, where twin and mirror signs flip;
-7. the Clock Room gears;
-8. the Lantern Room at the top, over the Golden City at night.
+Each door uses only its own rung and the rungs before it (no later rung, not even as a wrong key). The chapter test mixes only its room's doors. `tests/lib/gametower.js` checks the order against `src/Placement.js`.
 
-This needs the kit's director and the look the HoS picks (G-KIT, gate 0). Until then the live game draws one vault door per room (issue tashbar-baltimore/tashbar-app#1313, item 5).
+**Rungs in between with no door here, and why:**
+- **Passages and text, LESSON or BOTH-on-the-lesson-side in section 3:** every READ.COMP and READ.LIT rung; READ.FLU.L02.02, L03.01, L04.01, L04.02, L05.01 (reading whole passages aloud, at a rate, over days).
+- **Context clues and the dictionary, LESSON:** READ.VOC.L04.01 Clue Hunter, READ.VOC.L04.02 Dictionary Detective (a real dictionary or glossary), READ.VOC.L08.02 Context Master (see above).
+- **Vowel sounds:** READ.LV.L03.01, READ.LV.L03.02 are READ.LV, which section 3 sorts LESSON; no game takes them. READ.PHON.L03.02 Bossy R and READ.PHON.L03.01 Syllable Splitter are sound patterns: they belong to board row G-E2 (Snowline, plan #2, "sounds, blends, reading words fast"), whose kind of play is hearing a sound and carving through its letters. Snowline is still OPEN; its starter in `docs/games/STATUS.md` names READ.PHON. The Word Tower stays a meaning-and-spelling game.
+
+## 2.0: each room's new thing to DO (Part 1, item 9)
+| Room | The move (what his hands and head do) | Lock kind (op) |
+|---|---|---|
+| 1 The Gate Hall | **Snap on the ending.** The key's blade is a word (jump); the sentence's time or number word is lit (Yesterday, Now, two). He picks the tip: -s, -ed or -ing, and it snaps onto the blade. Only words that need no spelling change (no hop, hope, happy). | `end` |
+| 2 The Snap Stair | **Catch it in a flash.** The snap word glows in the keyhole for 1.2 seconds, then goes dark; the ring holds it and two look-alikes (was, saw, as). Every fourth lock is a spelling lock: the word is spoken and he picks the one key spelled right (said, sed, siad). | `flash`, `spell` |
+| 3 The Sorting Hall | **Send it down the right chute.** A word drops from above; the keys are the three chute signs (Foods, Animals, Clothes). Every third lock shows three words and he names their group. W2: four words on the ring, he pulls off the one that does not belong. | `sort`, `name`, `odd` |
+| 4 The Scribe's Room | **Cut the missing tile.** Reb Shimon says the word and its meaning shows under the lock (knot: a tie in a rope); the key shows _ot; the keys are tiles (kn, n, gn). | `tile` |
+| 5 The Workshop | **Join the split key** (as now: the meaning and one half, he picks the other half), and every third lock turned around: the whole word is on the lock (unkind), he picks its meaning (not kind). | `part`, `pmean` |
+| 6 The Saying Room | **Pull the lever: real or a saying?** Two big levers only. If it is a saying, the second lock asks what it really means (N2). | `lit`, `say` |
+| 7 The Hall of Mirrors | **Read the sign: twin or mirror**, as now; S3 adds pair locks: the keys are pairs (hot / cold, big / large) and he picks the pair of opposites, or of twins. | `twin`, `pair` |
+| 8 The Clock Room | **Set the gear:** the root's meaning, or the word that holds a root (as now). | `root`, `rootw` |
+| 9 The Lantern Room | **Light the lantern's two lenses:** a comparison is on the lock; he picks the two things being compared (thoughts / bees), then, on the next lock, what it tells about them; every third lock asks "like / as, or is?" (simile or metaphor). | `pairf`, `fmean`, `fkind` |
+
+## 2.0: every item kind and how its answer is checked
+Every lock is an array of strings on the server (`GT_BANK` in `src/GameTower.js`). The level's op says which place holds the right key (`AT`); the page sends the key he tapped; `answer()` on the server compares it with that place. The page never holds the right key apart from the item it is shown, and money and mastery come only from the server (`src/GameCore.js`).
+| op | Item | Right key at | Checked by the tests (`tests/lib/gametower.js`) |
+|---|---|---|---|
+| `end` | [sentence with base_, base, RIGHT ending, wrong, wrong] | 2 | the 3 endings are -s, -ed, -ing; base + ending fills the sentence; no base needs a spelling change |
+| `flash` | [word, RIGHT (= word), look-alike, look-alike] | 1 | keys differ; the right key equals the flashed word |
+| `spell` | [spoken word, RIGHT spelling, misspelling, misspelling, tip] | 1 | misspellings are not real words (a short list kept in the test) |
+| `sort` | [word, RIGHT group, group, group] | 1 | the word is in the right group's list in the bank, not in the others |
+| `name` | [w1 w2 w3, RIGHT group, group, group] | 1 | all three words are in the right group's list |
+| `odd` | [group, w1, w2, w3, RIGHT odd word] | 4 | the three are in the group, the odd one is not |
+| `tile` | [spoken word, word with _, meaning, RIGHT tile, wrong, wrong, tip] | 3 | the gap filled with the right tile is the spoken word; every wrong tile makes a different string |
+| `part` | [meaning, base, RIGHT part, wrong, wrong, side] | 2 | parts are from this door's rung and earlier (P1: only un-, re-) |
+| `pmean` | [word, RIGHT meaning, wrong, wrong] | 1 | the meaning uses the part's own meaning |
+| `lit` | [sentence, RIGHT (Real or Saying), the other] | 1 | two keys only, the pair is always the same two |
+| `say` | [sentence with *saying*, RIGHT meaning, wrong, wrong, tip] | 1 | every saying here is also a `lit` Saying |
+| `twin` | [word, same or opp, RIGHT, wrong x3] | 2 | as now |
+| `pair` | [same or opp, RIGHT pair, wrong pair, wrong pair] | 1 | the right pair is in the twin bank with that sign |
+| `root` | [word, root, RIGHT meaning, wrong x3] | 2 | as now |
+| `rootw` | [meaning, RIGHT word, wrong x3, root] | 1 | as now (built from R1 and R2, traps filtered) |
+| `pairf` | [sentence, RIGHT pair, wrong pair, wrong pair] | 1 | both words of the right pair are in the sentence |
+| `fmean` | [sentence, RIGHT meaning, wrong, wrong, tip] | 1 | hand-checked; the reviewer checks every one |
+| `fkind` | [sentence, RIGHT (Simile or Metaphor), the other] | 1 | Simile exactly when the sentence has " like " or " as ... as " |
+
+Counts (400, not 40): L1 24, T1 24, T2 24, W1 28, W2 24, L2 28 (rebuilt as tiles), P1-P3 72 (with meaning locks), N1 28, N2 24, S1-S3 76, R1-R3 76, F1 28, F2 24: **about 500 locks**, so a boy who plays every day for two weeks still meets new ones, and each fact comes back in a new room's move (a root in R1, again in R3; a saying in N1, then its meaning in N2).
 
 ## 2.0: the same finish line as the lesson (Part 1, item 5)
-Each rung's check questions (from the packs: `packs/ReadMore.html`, `packs/HowToDo3.html`, `packs/KindsMore.html`), and the doors that cover them:
-
-| Rung | Check-question kinds (example) | Covered by | Gap, and the fix |
+Each rung's check questions (from `packs/ReadMore.html`, `packs/HowToDo3.html`, `packs/KindsMore.html`) and the locks that reach them:
+| Rung | Check-question kinds (example) | Locks | What the game does not reach, honestly |
 |---|---|---|---|
-| READ.PHON.L02.04 | fill the blank ("Now Ben is ___ the goat": feeding); pick the word for a picture (two goats: goats) | L1: the gap sentence with ending look-alikes, plurals included | Picture items: none; the plural sentences cover the skill. |
-| READ.FLU.L02.01 | fill the blank with the snap word; pick the right spelling of a snap word | T1, T2: the gap sentence | **Spelling:** add "pick the right spelling" locks to T1/T2 (the snap word against two misspellings). |
-| READ.PHON.L03.03 | build the word from tiles (f, a, c, e: face; kn, o, t: knot); a short reading question | L2: pick the right spelling in a sentence | Building from tiles, not covered: recognising the right spelling is the game's half. The reading question is comprehension, so it stays in the lesson. |
-| READ.VOC.L03.01 | pick the word for a meaning ("not kind": unkind); say what a word means ("retie": tie again) | P1: build the word for a meaning | **Word to meaning:** add "meaning locks" to P1 (show unkind, pick "not kind"). |
-| READ.PHON.L04.01 | say what a word with a part means ("disagree": not agree; "useless": without a use) | P2, P3 build the word | **Word to meaning:** add meaning locks to P2 and P3. |
-| READ.VOC.L04.01 | a short passage, pick the word's meaning | V1, V2 | None. |
-| READ.VOC.L05.01 | same as / opposite of; "which pair are antonyms?" | S1-S3 | **Pairs:** add "which pair" locks to S3. |
-| READ.VOC.L06.01 | the root's meaning in a word; which root in a word means X | R1, R2, R3 | None. |
-| READ.VOC.L08.02 | passage, pick the meaning; which meaning of a many-meaning word fits | V3 | **Many meanings:** add "which meaning fits" locks to V3 (draft: a draft of air or of a letter). |
+| READ.PHON.L02.04 | fill the blank (Now Ben is ___ the goat: feeding); the word for a picture (two goats: goats) | `end` | the picture item (the sentence "two goat_" does it in words) |
+| READ.FLU.L02.01 | fill the blank with the snap word; the right spelling of a snap word | `flash`, `spell` | the blank in a sentence: the miss card shows the word in its sentence |
+| READ.VOC.L02.01 | which word goes with the group; which does not belong; name the group; sort into bins | `sort`, `name`, `odd` | none |
+| READ.PHON.L03.03 | build the word from tiles (f, a, c, e: face; kn, o, t: knot); a short reading question | `tile` | building every tile: he cuts the tricky one only. The reading question is comprehension: lesson. |
+| READ.VOC.L03.01 | the word for a meaning (not kind: unkind); what a word means (retie: tie again) | `part`, `pmean` | none |
+| READ.PHON.L04.01 | what a word with a part means (disagree, useless) | `part`, `pmean` | none |
+| READ.VOC.L04.03 | literal or an expression (sort); what the expression means; the same in a short story | `lit`, `say` | the story version: the lock has one or two sentences, not a story |
+| READ.VOC.L05.01 | same as / opposite of; which pair are antonyms | `twin`, `pair` | none |
+| READ.VOC.L06.01 | the root's meaning in a word; which root means X | `root`, `rootw` | none |
+| READ.VOC.L06.02 | which sentence is a simile; simile or metaphor; what the comparison tells you | `fkind`, `pairf`, `fmean` | "which of these sentences is a simile" (three sentences as keys is too long for a key): `fkind` asks it one sentence at a time |
 
-These additions come in this game's next pull request: each is a new kind of lock inside the same door, checked on the server, with its own How to do it.
+## 2.0: one run, and the scenes it moves through (Part 1, item 9; kit director)
+A run is one door: **36 locks, about 3 minutes, through 7 scenes of about 30 seconds (6 locks each)**. The scene changes while the next lock is spoken, so a lock is always on screen or in his ears (B1). The first six scenes come in a new order every run (the kit's director); the room's vault door is always last:
+1. **the spiral stair**: lamps on the wall light one by one with each lock;
+2. **the key forge**: each right key glows red, then cools on the anvil;
+3. **the room's own place** (the chute wall in the Sorting Hall, the lever wall in the Saying Room, the mirror arch, the gear wall, the lantern gallery, and so on);
+4. **the rope bridge between two turrets**: each lock lays a plank; the Golden City below;
+5. **the bell loft**: every third key rings a bell in a rising scale;
+6. **the map table**: the Tower's plan fills in, room by room;
+7. **the room's vault door** (the finale): the last 6 locks are its 6 bolts; at 36 the door swings open on the room waking up.
+Scenes per run: 7. At least 8 different scenes in the game: the 6 shared ones, 9 rooms' own places and 9 vault doors.
+
+## 2.0: one run, second by second (B1, B5)
+- **0.0 s** the stair scene slides in; Reb Shimon reads lock 1 ("Which ending fits? Yesterday he jump_ over the log."). The lock's words are on the card while he speaks.
+- **3.0 s** the keys arrive (B5: at least 3 seconds of voice first). A long lock (the Saying Room, the Lantern Room) shows its sentence at 0.0 s too; the keys still come at 3.0 s and the voice may finish after.
+- **~4.5 s** he taps. Within 100 ms the key flies in and turns (0.4 s, a click, sparks). **At 4.6 s, while the key is still turning, the next lock's card slides up and its voice starts:** the feedback and the next question share the same 0.6 seconds, so there is never a gap. Its keys arrive at 7.6 s.
+- **A miss:** the key jiggles and slides back; the right key turns with the WHY on the card, read aloud (about 2.5 s); then the next lock starts. That lock comes back 3 and 8 locks later (the core).
+- **Every 3 locks (about 13 s):** something new happens in the scene (a lamp row lights, a plank lands, a bell rings, a room on the map table fills in), so something new is never more than 15 seconds away.
+- **Every 6 locks (about 28 s):** the scene changes, and Reb Shimon has at most one short line (under 3 s) while the next lock is already on screen.
+- **At 36 locks:** the vault door swings open (3 s, skippable); the end card: stars, the server's money, the room's goal, "Next time: ...".
+
+**Answers per minute, recounted with the voice:** a lock takes 3.0 s of voice before the keys plus his thinking. A sure boy answers about 1.2 s after the keys: 4.2 s a lock, **14 a minute**. An average Grade 5 boy, 2 s: 5 s a lock, **12 a minute**. A struggling boy, 3 s and one miss in five (+2.5 s): about 6.5 s, **9 a minute**, and the core then gives him easier locks. The Saying and Lantern rooms run about 1 a minute slower (longer sentences to look back at).
 
 ## 2.0: what is still open
-- Gate 2, the 30-second sample: waits for G-KIT's look.
+- Gate 2, the 30-second sample: waits for G-KIT's look and director.
 - B4: the lit word on a sentence card must be 48 px (#1313, item 4).
+- Building every tile of a tricky word (not only the tricky one) would need a core input that takes several taps for one item; not asked for now.
 
-# The design as built (Games Sprint 1.3)
+# The design as built (Games Sprint 1.3; the 2.0 sections above replace its rooms, its round and its skills table)
 
 **Board row:** G-E1W (word game on the fast core: vocabulary meanings, roots and affixes, synonyms and antonyms, sight words, spelling patterns). Its island in My Kingdom is already named: **The Word Tower** (`GK_REGIONS` in `src/GameKingdom.js`).
 **One line (the mechanic):** every lock in the Word Tower opens only with the right word: he reads the lock, picks the one key that fits, and the key slides in and turns; so a door opens exactly as far as he knows his words.
