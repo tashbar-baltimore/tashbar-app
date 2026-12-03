@@ -18,6 +18,7 @@
      sys/housepoints   the points teachers added to each house (the House Points app), kept as one total per house
      pointlog/<id>     each time a teacher added points: which house, how many, which teacher, when, and whether it was undone
      pointcount/<id>   how many times a teacher added points today (a cap, so a stuck finger cannot run away)
+     tests/<girl>_<t>  a test a teacher gave one girl (TESTS below): when, by whom, and once she finished: her score and each answer
 
    THE RULES (each one tested in tests/lib/keserserver.js)
      - A girl signs in with her code and from then on the server knows who she is from her session.
@@ -55,6 +56,11 @@
              the lead anyone's. The points she adds go straight into the same house totals the girls' boards show.
              teacherPoints(token) · addPoints(token, house, n) · undoPoints(token, id). The owner set aside "no rewards on staff screens" for
              this app only (house points; a girl's own gems are still never shown to staff).
+     tests:  M. Heinemann 2026-12-03: "take that PDF file, put it onto a specific student's account, label it Chumash test, and have it be
+             something that she could work through on the actual Chromebook". A teacher gives one girl a test (giveTest) or takes it back
+             (takeBackTest); her card shows it with her score and every answer once she finished. She sees only the tests given to her
+             (myTests) and hands one in once (saveTest: one answer for every question; her score is counted here). Tests pay no gems.
+             giveTest(token, id, test) · takeBackTest(token, id, test) · girlCard(token, id).tests · myTests(token) · saveTest(token, test, answers)
      staff:  staffMe(token) · setupLead(setup word, name): the first lead, once, with a setup word Rabbi Khaver puts in the database
      first:  firstLead(name) with body.key = the server's admin key; works only while there are no staff at all. */
 const crypto = require('crypto');
@@ -323,6 +329,21 @@ async function myToday(db, s) {
     if (r.by === s.id && r.undone !== true && schoolDay(r.at) === day && HOUSES.indexOf(r.house) >= 0) { out[r.house] += r.n; out.total += r.n; } });
   return out; }
 
+/* ---------- tests a teacher gives one girl (the questions and their answers are in keser/app/test/) ---------- */
+const TESTS = { 'shelach-13-27-33': { name: 'Chumash Test · Shelach 13:27–33', n: 38 } };
+const testOf = t => { const k = typeof t === 'string' ? t : ''; if (!Object.prototype.hasOwnProperty.call(TESTS, k)) no('That test is not in the app.'); return k; };
+const testRef = (db, girl, k) => db.collection('tests').doc(girl + '_' + k);
+async function testsOut(db, girl, full) { const out = [];
+  (await db.collection('tests').where('girl', '==', girl).get()).forEach(d => { const r = d.data(), k = r.test; if (!TESTS[k]) return;
+    const o = { id: k, name: TESTS[k].name, given: r.given || 0, done: r.done || 0 };
+    if (r.done) { o.score = r.score; o.of = r.of; if (full) o.answers = r.answers || []; }
+    out.push(o); });
+  return out.sort((a, b) => b.given - a.given); }
+function answersIn(list, n) {
+  if (!Array.isArray(list) || list.length !== n) no('Answer every question, then hand it in.');
+  return list.map(a => { a = a && typeof a === 'object' ? a : {};
+    return { part: clean(a.part, 40), q: clean(a.q, 160), a: clean(a.a, 120), right: a.right === true, want: clean(a.want, 120) }; }); }
+
 /* ---------- the calls ---------- */
 const GIRL = {
   async signIn(db, ip, code) { const r = await signInWith(db, ip, code, 'girl'); return { token: r.token, me: girlOut(r.id, r.who) }; },
@@ -404,6 +425,16 @@ const GIRL = {
     const placed = Object.assign({}, gd.placed || {}, { [it.slot]: it.id }); await ref.set({ placed }, { merge: true });
     return shopOf(Object.assign({}, gd, { placed }));
   },
+  /* her tests (M. Heinemann 2026-12-03): only the ones a teacher gave her; she hands each one in once */
+  async myTests(db, ip, token) { const s = await session(db, token, 'girl'); return testsOut(db, s.id, false); },
+  async saveTest(db, ip, token, test, answers) {
+    const s = await session(db, token, 'girl'), k = testOf(test), list = answersIn(answers, TESTS[k].n), ref = testRef(db, s.id, k);
+    return db.runTransaction(async tx => { const d = await tx.get(ref), r = d.exists ? d.data() : null;
+      if (!r) no('Your teacher has not given you this test.');
+      if (r.done) no('You already handed in this test.');
+      const score = list.filter(a => a.right).length;
+      tx.set(ref, Object.assign({}, r, { done: now(), score, of: list.length, answers: list })); return { score, of: list.length }; });
+  },
   /* THE CLASSROOM BOARD (M. Heinemann 2026-11-30): the three houses' points and nothing else: no names, no gems of any girl, no sign-in */
   async houses(db) { return { houses: await housePoints(db), perPoint: GEMS_PER_POINT }; },
   async signOut(db, ip, token) { if (typeof token === 'string' && token.length >= 30 && token.length <= 100) await db.collection('sessions').doc(sha(token)).delete(); return { out: true }; }
@@ -428,7 +459,12 @@ const STAFF = {
     await endSessions(db, 'girl', ref.id).catch(() => {}); return { removed: true }; },
   async girlCard(db, ip, token, id) { await session(db, token, 'staff'); const ref = await girlRef(db, id); const g = (await ref.get()).data();
     const rows = []; (await db.collection('steps').where('girl', '==', ref.id).get()).forEach(d => rows.push(d.data()));
-    return Object.assign({ girl: girlOut(ref.id, g) }, summary(rows)); },
+    return Object.assign({ girl: girlOut(ref.id, g), tests: await testsOut(db, ref.id, true), testList: Object.keys(TESTS).map(k => ({ id: k, name: TESTS[k].name })) }, summary(rows)); },
+  /* a test for one girl (M. Heinemann 2026-12-03); giving it again starts it fresh */
+  async giveTest(db, ip, token, id, test) { const s = await session(db, token, 'staff'), ref = await girlRef(db, id), k = testOf(test);
+    await testRef(db, ref.id, k).set({ girl: ref.id, test: k, given: now(), by: s.id }); return testsOut(db, ref.id, true); },
+  async takeBackTest(db, ip, token, id, test) { await session(db, token, 'staff'); const ref = await girlRef(db, id), k = testOf(test);
+    await testRef(db, ref.id, k).delete(); return testsOut(db, ref.id, true); },
   async addStaff(db, ip, token, name) { const s = await session(db, token, 'staff'); if (s.role !== 'lead') no('Only the lead can add staff.');
     return makeStaff(db, name, 'staff'); },
   /* THE HOUSE POINTS APP (M. Heinemann 2026-12-01): every teacher; +1, +5 or +10; Undo */
@@ -516,4 +552,4 @@ async function route(body, ip, getDb, adminKey) {
   }
 }
 
-module.exports = { route, DB_NAME, GIRL_CODE_LEN, STAFF_CODE_LEN, OWN_CODE_LEN, HOUSES, GEMS, POINT_STEPS, payFor, CROWNS, GRADES, START, summary, BADGES, LEVELS, SHOP };
+module.exports = { route, DB_NAME, GIRL_CODE_LEN, STAFF_CODE_LEN, OWN_CODE_LEN, HOUSES, GEMS, POINT_STEPS, payFor, CROWNS, GRADES, START, summary, BADGES, LEVELS, SHOP, TESTS };
