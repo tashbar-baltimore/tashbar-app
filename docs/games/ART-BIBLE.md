@@ -1,6 +1,6 @@
 # The Art Bible: how every Tashbar game looks (draft 1, 2026-12-03)
 
-Part of the Game Kit plan (`docs/games/GAME-KIT-PLAN.md`, approved by the HoS 2026-12-03). Binding on every game built on the kit. The HoS picks Look A or Look B in Phase 1. Until then both samples follow the shared rules below. Picture rules (`docs/HANDOFF-PICS.md`) always apply too.
+Part of the Game Kit plan (`docs/games/GAME-KIT-PLAN.md`, approved by the HoS 2026-12-03). Binding on every game built on the kit. **The HoS picked Look A (2026-12-03): every game is a real 3D world with painted surfaces (section 2).** Look B (section 3) is kept only as a record of what was compared. Picture rules (`docs/HANDOFF-PICS.md`) always apply too.
 
 ## 1. Rules for both looks
 1. **One look per game.** Every visible thing belongs to the same style, light and colour family. Nothing is "temporary".

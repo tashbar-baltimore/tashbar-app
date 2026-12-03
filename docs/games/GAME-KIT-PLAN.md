@@ -6,7 +6,7 @@
 
 **Status: APPROVED by the HoS, 2026-12-03 ("This is very good ... Do it.").** Phase 1 is under way. The current Midbar Dash 3D stays a demo, not live, and nobody adds features to it.
 
-**Phase 1 (2026-12-03):** the look checks are built (`tools/game-check/check.js`, game side `tools/midbar-3d/src/check.js`) and the baseline on today's game is in `docs/games/look-checks/midbar3d-baseline.md`. The two World 1 samples (`tools/game-kit/sample/`, `node tools/game-kit/sample/build.js <dir>`, open `index.html?look=A` or `?look=B`) both pass the reading, finished-look and budget checks. Waiting for the HoS to pick A or B.
+**Phase 1 (2026-12-03):** the look checks are built (`tools/game-check/check.js`, game side `tools/midbar-3d/src/check.js`) and the baseline on today's game is in `docs/games/look-checks/midbar3d-baseline.md`. The two World 1 samples (`tools/game-kit/sample/`, `node tools/game-kit/sample/build.js <dir>`, open `index.html?look=A` or `?look=B`) both pass the reading, finished-look and budget checks. **The HoS picked Look A (2026-12-03: "Yeah, definitely A.").** Next: Phase 2, brief in `docs/games/GAME-KIT-PHASE2.md`.
 
 ---
 
