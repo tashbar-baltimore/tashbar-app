@@ -57,7 +57,7 @@ function ashlarCanvas(n) {   /* coursed walling: two courses of two blocks a til
 function grassCanvas(n) { const c = paint(n, [150, 168, 92], [80, 76, 44], [[3, 0.6], [12, 0.5], [64, 0.35], [256, 0.3]]), x = c.getContext('2d'); for (let i = 0; i < n * 2; i++) { x.fillStyle = rnd() < 0.5 ? 'rgba(96,112,52,.35)' : 'rgba(214,200,140,.3)'; x.fillRect(rnd() * n, rnd() * n, 2, 2 + rnd() * 3); } return c; }
 function canvasCloth(n) { const c = paint(n, [238, 224, 196], [26, 24, 20], [[4, 0.4], [128, 0.4]]), x = c.getContext('2d'); for (let i = 0; i < 8; i += 2) { x.fillStyle = 'rgba(176,112,52,.55)'; x.fillRect(i * n / 8, 0, n / 8, n); } return c; }   /* a striped canvas awning, not a white sheet */
 function skyCanvas() { const c = cv(16, 512), x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 512);
-  g.addColorStop(0, '#4f8fd6'); g.addColorStop(0.45, '#8ec3ee'); g.addColorStop(0.62, '#d8ecf6'); g.addColorStop(0.7, '#f6ead2'); g.addColorStop(1, '#f6ead2'); x.fillStyle = g; x.fillRect(0, 0, 16, 512); return c; }
+  g.addColorStop(0, '#3f7cc8'); g.addColorStop(0.4, '#82b6e6'); g.addColorStop(0.58, '#cfe2ee'); g.addColorStop(0.66, '#f2e2c4'); g.addColorStop(0.7, '#ecd9b8'); g.addColorStop(1, '#ecd9b8'); x.fillStyle = g; x.fillRect(0, 0, 16, 512); return c; }
 function cloudCanvas() { const c = cv(512, 256), x = c.getContext('2d');
   for (let i = 0; i < 26; i++) { const px = 90 + rnd() * 330, py = 120 + (rnd() - 0.5) * 70, r = 34 + rnd() * 52, g = x.createRadialGradient(px, py - r * 0.3, 2, px, py, r);
     g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(0.6, 'rgba(250,246,240,.7)'); g.addColorStop(1, 'rgba(240,236,230,0)'); x.fillStyle = g; x.beginPath(); x.arc(px, py, r, 0, Math.PI * 2); x.fill(); }
@@ -71,22 +71,22 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, FLAT ? 1 : 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
 renderer.shadowMap.enabled = !FLAT; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 stage.appendChild(renderer.domElement);
-const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0xf0e6d2, 90, 430);
+const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0xe9dcc4, 45, 330);   /* the air thickens with distance: far hills and the city go soft and warm */
 const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 600);
 
 const sky = new THREE.Mesh(new THREE.SphereGeometry(400, 32, 16), new THREE.MeshBasicMaterial({ map: tex(skyCanvas()), side: THREE.BackSide, fog: false, depthWrite: false }));
 scene.add(sky);
-scene.add(new THREE.HemisphereLight(0xdcecff, 0xb89870, 0.95));
-const sun = new THREE.DirectionalLight(0xfff1d6, 2.3); sun.position.set(26, 34, 14); sun.castShadow = !FLAT;
+scene.add(new THREE.HemisphereLight(0xd6e6fa, 0xa8835a, 0.8));
+const sun = new THREE.DirectionalLight(0xffe2b8, 2.7); sun.position.set(30, 24, 12);   /* a warm, lower sun: longer shadows */ sun.castShadow = !FLAT;
 sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 5, far: 90 }); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
 scene.add(sun); scene.add(sun.target); sun.target.position.set(0, 0, -3);
 
 const T = { face: tex(stoneFace(512, 1)), slab: tex(stoneFace(2048, 10)), wall: tex(stoneFace(1024, 1), [1, 1]), ashlar: tex(ashlarCanvas(1024), [1, 1]),
   wood: tex(woodCanvas(256), [1, 1]), ground: tex(groundCanvas(1024), [6, 6]), grass: tex(grassCanvas(512), [20, 20]), cloth: tex(canvasCloth(256), [2, 2]) };
 const M = {
-  block: new THREE.MeshStandardMaterial({ map: T.face, roughness: 0.92, color: 0xf2b8a2 }),   /* each place its own real stone: rose (ones), cream (tens), honey (hundreds) */
-  slab: new THREE.MeshStandardMaterial({ map: T.slab, roughness: 0.92, color: 0xffcf8a }),   /* one material per piece: one draw call (ART-BIBLE rule 10) */
-  beam: new THREE.MeshStandardMaterial({ map: T.slab, roughness: 0.92, color: 0xfff6ea }),
+  block: new THREE.MeshStandardMaterial({ map: T.face, roughness: 0.92 }),   /* one stone for all three: a beam IS ten blocks, a slab ten beams */
+  slab: new THREE.MeshStandardMaterial({ map: T.slab, roughness: 0.92 }),   /* one material per piece: one draw call (ART-BIBLE rule 10) */
+  beam: new THREE.MeshStandardMaterial({ map: T.slab, roughness: 0.92 }),
   wall: new THREE.MeshStandardMaterial({ map: T.wall, roughness: 0.92 }),
   wood: new THREE.MeshStandardMaterial({ map: T.wood, roughness: 0.85 }),
   iron: new THREE.MeshStandardMaterial({ color: 0x6a5e54, roughness: 0.6, metalness: 0.25, map: tex(paint(64, [70, 64, 58], [30, 30, 30], [[4, 1]])) }),
@@ -132,10 +132,16 @@ const road = mesh(new THREE.PlaneGeometry(48, 2.6), cob, -6, 0.004, -0.4, false)
 function hill(x, z, r, h, mat) { const g = new THREE.SphereGeometry(r, 48, 16, 0, Math.PI * 2, 0, Math.PI / 2); const m = mesh(g, mat, x, 0, z, false); m.scale.y = h / r; return m; }
 const hillMat = new THREE.MeshStandardMaterial({ map: tex(grassCanvas(1024), [10, 5]), roughness: 1 });
 hill(-70, -175, 80, 20, hillMat); hill(60, -190, 90, 26, hillMat); hill(0, -235, 110, 34, hillMat);
-{ const trunk = [], crown = [], ball = new THREE.IcosahedronGeometry(1, 3), cube = new THREE.BoxGeometry(1, 1, 1); for (let i = 0; i < 70; i++) { const x = -120 + rnd() * 240, z = -70 - rnd() * 120; if (Math.abs(x) < 30 && z > -110) continue;   /* olive trees on the hills */
-    const gy = Math.max(0, ...[[-70, -175, 80, 20], [60, -190, 90, 26], [0, -235, 110, 34]].map(([hx, hz, r, h]) => { const d = Math.hypot(x - hx, z - hz) / r; return d < 1 ? h * Math.sqrt(1 - d * d) : 0; })), sc = 1.4 + rnd() * 1.2;
-    trunk.push([cube, V(x, gy + sc * 0.6, z), null, V(0.35 * sc, sc * 1.4, 0.35 * sc)]); for (const [ox, oy, oz, k] of [[0, 1.7, 0, 1], [-0.7, 1.45, 0.3, 0.7], [0.75, 1.5, -0.2, 0.75]]) crown.push([ball, V(x + ox * sc, gy + sc * oy, z + oz * sc), null, V(sc * 1.1 * k, sc * 0.8 * k, sc * 1.05 * k)]); }
-  merged(trunk, new THREE.MeshStandardMaterial({ color: 0x6b5236, roughness: 1 })); merged(crown, new THREE.MeshStandardMaterial({ color: 0x7f8c55, roughness: 1 })); }
+{ const trunk = [], crown = [], ball = new THREE.IcosahedronGeometry(1, 2), cube = new THREE.BoxGeometry(1, 1, 1), cone = new THREE.ConeGeometry(1, 1, 10);
+  const OLIVE = [[0.55, 0.6, 0.38], [0.5, 0.56, 0.36], [0.6, 0.62, 0.42], [0.46, 0.52, 0.3]].map((c) => new THREE.Color(c[0], c[1], c[2])), CYP = new THREE.Color(0.24, 0.32, 0.2);
+  const hgt = (x, z) => Math.max(0, ...[[-70, -175, 80, 20], [60, -190, 90, 26], [0, -235, 110, 34]].map(([hx, hz, r, h]) => { const d = Math.hypot(x - hx, z - hz) / r; return d < 1 ? h * Math.sqrt(1 - d * d) : 0; }));
+  for (let i = 0; i < 90; i++) { const x = -130 + rnd() * 260, z = -66 - rnd() * 130; if (Math.abs(x) < 30 && z > -110) continue; const gy = hgt(x, z) - 0.2, sc = 1.0 + rnd() * 1.6;
+    if (rnd() < 0.28) { trunk.push([cube, V(x, gy + 0.4, z), null, V(0.25, 0.8, 0.25)]); crown.push([cone, V(x, gy + 0.6 + sc * 2.2, z), null, V(sc * 0.55, sc * 4.4, sc * 0.55), CYP]); continue; }   /* a cypress */
+    const lean = (rnd() - 0.5) * 0.5, col = OLIVE[Math.floor(rnd() * OLIVE.length)];   /* an olive: a crooked trunk and a broken crown of 3-6 lumps */
+    trunk.push([cube, V(x + lean * sc * 0.4, gy + sc * 0.6, z), E(0, 0, lean), V(0.3 * sc, sc * 1.3, 0.3 * sc)]);
+    const nl = 3 + Math.floor(rnd() * 4); for (let k = 0; k < nl; k++) { const a = k / nl * 6.28 + rnd(), r = (0.3 + rnd() * 0.6) * sc;
+      crown.push([ball, V(x + lean * sc + Math.cos(a) * r, gy + sc * (1.35 + rnd() * 0.5), z + Math.sin(a) * r * 0.7), null, V(sc * (0.55 + rnd() * 0.3), sc * (0.55 + rnd() * 0.3), sc * (0.55 + rnd() * 0.3)), col]); } }
+  merged(trunk, new THREE.MeshStandardMaterial({ color: 0x6b5236, roughness: 1 })); merged(crown, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, vertexColors: true })); }
 const holeMat = new THREE.MeshStandardMaterial({ map: T.wood, color: 0xc89a6a, roughness: 0.9 });   /* wooden shutters and doors */
 function farStone(n) { const c = paint(n, [232, 208, 160], [60, 50, 34], [[2, 0.5], [8, 0.5], [32, 0.35]]), x = c.getContext('2d'); for (let r = 0; r < 16; r++) { x.fillStyle = 'rgba(120,90,50,.18)'; x.fillRect(0, r * n / 16, n, 1.5); for (let k = 0; k < 8; k++) x.fillRect(k * n / 8 + (r % 2) * n / 16, r * n / 16, 1.5, n / 16); }
   for (let i = 0; i < 40; i++) { const g = x.createLinearGradient(0, 0, 0, n); const px = rnd() * n; g.addColorStop(0, 'rgba(110,80,40,0)'); g.addColorStop(1, 'rgba(110,80,40,.18)'); x.fillStyle = g; x.fillRect(px, rnd() * n * 0.5, 2 + rnd() * 6, n); } return c; }
@@ -247,7 +253,7 @@ for (let i = 0; i < 40; i++) L3.push([STACK.o.x + (i % 5) * (U + 0.04) - 0.4, U 
 instanced(G.slab, M.slab, L1); instanced(G.beam, M.beam, L2); instanced(G.block, M.block, L3);
 
 /* the wagons: a flat bed with low sides on four spoked wheels, a pallet on the bed the hoist's sling takes. Two take turns, so the next order rolls in while the hoist works */
-const BED_W = 3.2, BED_D = 6.4, BED_Y = 0.95, TOP = BED_Y + 0.14, FACE = Math.PI / 2, WZ2 = 2.45, LEAN = 0.12;   /* WZ2: the axles; LEAN: the stone stands lean back on the rack */   /* FACE: the shaft points the way it rolls (+x) */
+const BED_W = 3.2, BED_D = 7.4, BED_Y = 0.95, TOP = BED_Y + 0.14, FACE = Math.PI / 2, WZ2 = 2.85, LEAN = 0.12;   /* WZ2: the axles; LEAN: the stone stands lean back on the rack */   /* FACE: the shaft points the way it rolls (+x) */
 function makeWagon() {
   const g = new THREE.Group(), parts = [];
   parts.push([new THREE.BoxGeometry(BED_W, 0.16, BED_D), V(0, BED_Y, 0)]);
@@ -263,7 +269,7 @@ function makeWagon() {
   const load = new THREE.Group(); g.add(load);
   const pallet = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.06, BED_D - 0.2), M.wood); pallet.position.y = BED_Y + 0.11; pallet.castShadow = pallet.receiveShadow = !FLAT; load.add(pallet);
   /* the rack on the pallet the stones stand against: three posts and a top rail at the back */
-  const rk = []; for (const z of [-3.0, 0.5, 3.0]) rk.push([new THREE.BoxGeometry(0.12, 1.75, 0.12), V(0.86, TOP + 0.87, z)]); rk.push([new THREE.BoxGeometry(0.1, 0.1, 6.1), V(0.8, TOP + 1.72, 0)]);
+  const rk = []; for (const z of [-3.5, 0.6, 3.5]) rk.push([new THREE.BoxGeometry(0.12, 1.75, 0.12), V(0.86, TOP + 0.87, z)]); rk.push([new THREE.BoxGeometry(0.1, 0.1, 7.1), V(0.8, TOP + 1.72, 0.0)]);
   const rack = merged(rk, M.wood, load);
   scene.add(g); g.visible = false;
   return { g, wheels, load, pallet, rack, pieces: { h: [], t: [], o: [] }, roll: 0 };
@@ -275,7 +281,7 @@ const WAIT = V(9.8, 0, -0.4);
    beams stand as poles side by side against the rack; blocks sit in one row along the near edge. More pieces make the load wider, never taller. */
 const SH = 0.9 * Math.cos(LEAN), SX = 0.9 * Math.sin(LEAN);
 function seat(kind, i) {
-  if (kind === 'h') return V(0.53 - i * 0.2 + SX - U / 2, TOP + SH, -0.2 - i * 0.24);
+  if (kind === 'h') return V(0.53 - i * 0.2 + SX - U / 2, TOP + SH, -0.15 - i * 0.33);   /* each slab steps a third of a metre left: a wide strip of every face shows */
   if (kind === 't') return V(0.53 + SX - U / 2, TOP + SH, 0.95 + i * 0.25);
   return V(-1.3, TOP + U / 2, 0.95 + i * (U + 0.04)); }
 const UP = new THREE.Euler(0, 0, Math.PI / 2 - LEAN);   /* stood on edge, leaning back on the rack */
@@ -293,7 +299,7 @@ function words(n) { if (!n) return 'zero'; const h = Math.floor(n / 100), r = n 
 function say(text) { log('say', { text }); try { if (!('speechSynthesis' in window)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = 0.95; u.pitch = 1; speechSynthesis.speak(u); } catch (e) {} }
 
 /* ---------------- the controls (button kit: window.TLK; the pegs are the kit's quiet keys with a tally on them) ---------------- */
-const ui = document.getElementById('ui'), slip = document.getElementById('slip'), slipN = document.getElementById('slipn'), why = document.getElementById('why');
+const ui = document.getElementById('ui'), slip = document.getElementById('slip'), slipN = document.getElementById('slipn'), why = document.getElementById('why'), yours = document.getElementById('yours'), hint = document.getElementById('hint');
 const ROWS = [['h', 'Slabs', 'hundreds'], ['t', 'Beams', 'tens'], ['o', 'Blocks', 'ones']];
 function tally(n) {   /* a count as tally marks (four strokes and a bar for 5, then up to 4 more); 0 is an empty dashed ring; never a numeral */
   const S = '<svg viewBox="0 0 44 40" class="tally" aria-hidden="true">';
@@ -306,7 +312,7 @@ function peg(k, i, name) { const one = i === 1 ? name.toLowerCase().replace(/s$/
   return window.TLK.quiet('', 'data-k="' + k + '" data-n="' + i + '" aria-label="' + i + ' ' + one + '"').replace('</button>', tally(i) + '</button>'); }
 function drawUI() {
   let h = '<div class="rows">';
-  ROWS.forEach(([k, name, place]) => { h += '<div class="row" data-row="' + k + '"><span class="lab"><i class="sw sw-' + k + '"></i>' + name + '<small>' + place + '</small></span><div class="pegs">';
+  ROWS.forEach(([k, name, place]) => { h += '<div class="row" data-row="' + k + '"><span class="lab">' + name + '<small>' + place + '</small></span><div class="pegs">';
     for (let i = 0; i <= 9; i++) h += peg(k, i, name); h += '</div></div>'; });
   h += '</div><div class="go">' + window.TLK.main('Check', 'data-check="1"') + '</div>';
   ui.innerHTML = h; ui.querySelectorAll('[title]').forEach((b) => b.removeAttribute('title')); }
@@ -326,7 +332,7 @@ function setCount(k, n) {
   while (list.length < n) { const i = list.length, m = new THREE.Mesh(GEO[k], MAT[k]); pose(m, k); m.add(new THREE.LineSegments(EDGES[k], pieceEdge));
     m.castShadow = m.receiveShadow = !FLAT; const to = seat(k, i); w.g.updateMatrixWorld(true); const from = w.load.worldToLocal(STACK[k].clone().add(V(0, 1.2, 0))); m.position.copy(from); w.load.add(m); list.push(m);
     tween(240 + i * 22, (p) => { const e = ease(p); m.position.lerpVectors(from, to, e); m.position.y += Math.sin(p * Math.PI) * 1.2; }, () => { m.position.copy(to); }); }
-  cur.n[k] = n; sfx('game-sfx-stone-' + (1 + (n % 3)), 0.55); mark(); log('peg', { place: k, n });
+  if (hint) hint.classList.remove('on'); cur.n[k] = n; sfx('game-sfx-stone-' + (1 + (n % 3)), 0.55); mark(); log('peg', { place: k, n });
 }
 function built() { return cur.n.h * 100 + cur.n.t * 10 + cur.n.o; }
 const LOADING = V(0, 0, -0.4), HOOKSPOT = V(MAST.x - REACH, 0, MAST.z);
@@ -346,25 +352,28 @@ const PLACE = { h: ['hundred', 'hundreds'], t: ['ten', 'tens'], o: ['one', 'ones
 const by = (k, n) => ONES[n] + ' ' + PLACE[k][n === 1 ? 0 : 1];
 function digits(n) { return { h: Math.floor(n / 100), t: Math.floor(n / 10) % 10, o: n % 10 }; }
 const ghostMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.6, depthWrite: false }), edgeMat = new THREE.LineBasicMaterial({ color: 0x7a2600, transparent: true, opacity: 0.95 });
-const pieceEdge = new THREE.LineBasicMaterial({ color: 0x5a3a1c, transparent: true, opacity: 0.75 });   /* each piece's own outline: the count can be read from any angle */
+const goldEdge = new THREE.LineBasicMaterial({ color: 0xffc63a });
+const pieceEdge = new THREE.LineBasicMaterial({ color: 0x5a3a1c, transparent: true, opacity: 0.75 }), hotEdge = new THREE.LineBasicMaterial({ color: 0xff7a1a });   /* each piece's own outline: the count can be read from any angle */
 const EDGES = { h: new THREE.EdgesGeometry(G.slab), t: new THREE.EdgesGeometry(G.beam), o: new THREE.EdgesGeometry(G.block) };
-const glowMat = {}; ['h', 't', 'o'].forEach((k) => { glowMat[k] = MAT[k].clone(); glowMat[k].color = new THREE.Color(0xffb27a); glowMat[k].emissive = new THREE.Color(0xff5a00); glowMat[k].emissiveIntensity = 0.55; });
-function clearHelp() { const w = cur.w; (cur.ghosts || []).forEach((g) => w.load.remove(g)); cur.ghosts = []; ['h', 't', 'o'].forEach((k) => w.pieces[k].forEach((m) => { m.material = MAT[k]; }));
-  why.classList.remove('on'); slip.classList.remove('help'); cur.help = false; }
+const glowMat = {}; ['h', 't', 'o'].forEach((k) => { glowMat[k] = MAT[k].clone(); glowMat[k].color = new THREE.Color(0xffe0c0); glowMat[k].emissive = new THREE.Color(0xc04a00); glowMat[k].emissiveIntensity = 0.22; });
+function clearHelp() { const w = cur.w; (cur.ghosts || []).forEach((g) => w.load.remove(g)); cur.ghosts = []; ['h', 't', 'o'].forEach((k) => w.pieces[k].forEach((m, i) => { m.material = MAT[k]; if (m.children[0]) m.children[0].material = pieceEdge; m.position.y = seat(k, i).y; }));
+  why.classList.remove('on'); slip.classList.remove('help'); yours.classList.remove('on'); cur.help = false; }
 function check() {
   if (!cur || busy) return; const g = built(); if (!g) { sfx('game-sfx-soft-miss', 0.4); say('Tap the pegs to load the wagon.'); ui.classList.remove('nudge'); void ui.offsetWidth; ui.classList.add('nudge'); return; }   /* an empty wagon is not an answer */
   const ok = g === cur.want, ms = Math.round(performance.now() - (cur.open || cur.shown)); log('answer', { n: cur.want, g, ok, ms, retry: cur.tries > 0 }); setOpen(false);
-  if (ok) { STATS.right++; if (!cur.tries) STATS.first++; if (cur.help) clearHelp(); sfx('game-sfx-sparkle', 0.6); cur.done = true; const w = cur.w; send(w, true); return; }   /* a load he fixed is laid too; the order still comes back later */
+  if (ok) { STATS.right++; if (!cur.tries) STATS.first++; if (cur.help) clearHelp(); sfx('game-sfx-sparkle', 0.6); cur.done = true; const w = cur.w; slip.classList.add('ok');
+    ['h', 't', 'o'].forEach((k) => w.pieces[k].forEach((m) => { if (m.children[0]) m.children[0].material = goldEdge; })); puff(w.g.position.clone().add(V(0, 2.6, 0.4)), 6);
+    setTimeout(() => { slip.classList.remove('ok'); send(w, true); }, (CALM ? 300 : 1100) * SLOW); return; }   /* he sees his right load beside the order for a beat, then it goes */   /* a load he fixed is laid too; the order still comes back later */
   busy = true; sfx('game-sfx-soft-miss', 0.6); cur.tries++;
   /* WHY, as a picture on his own wagon: the pieces too many glow and the pieces missing stand as pale outlines in their places; the slip names each digit's place.
      A miss lays no stone; he fixes it himself; the same order comes back three loads later. */
   if (cur.tries === 1) ORDERS.splice(Math.min(3, ORDERS.length), 0, cur.want);
-  const want = digits(cur.want), w = cur.w; cur.ghosts = []; cur.help = true;
-  ['h', 't', 'o'].forEach((k) => { w.pieces[k].forEach((m, i) => { m.material = i >= want[k] ? glowMat[k] : MAT[k]; });
+  const want = digits(cur.want), w = cur.w; (cur.ghosts || []).forEach((g) => w.load.remove(g)); cur.ghosts = []; cur.help = true;
+  ['h', 't', 'o'].forEach((k) => { w.pieces[k].forEach((m, i) => { const extra = i >= want[k]; m.material = extra ? glowMat[k] : MAT[k]; if (m.children[0]) m.children[0].material = extra ? hotEdge : pieceEdge; const y0 = seat(k, i).y; if (extra) tween(350, (p) => { m.position.y = y0 + 0.35 * ease(p); }); });   /* too many: lifted out, warm, edged bright */
     for (let i = w.pieces[k].length; i < want[k]; i++) { const gm = new THREE.Mesh(GEO[k], ghostMat); gm.add(new THREE.LineSegments(EDGES[k], edgeMat)); gm.position.copy(seat(k, i)); pose(gm, k); w.load.add(gm); cur.ghosts.push(gm); } });   /* the missing pieces: pale, orange-edged, in their places */
   const off = ['h', 't', 'o'].filter((k) => want[k] !== cur.n[k]);
   why.innerHTML = ['h', 't', 'o'].map((k) => '<span class="' + (off.indexOf(k) >= 0 ? 'off' : '') + '">' + PLACE[k][1] + '</span>').join('');
-  why.classList.add('on'); slip.classList.add('help');
+  why.classList.add('on'); slip.classList.add('help'); yours.textContent = 'You loaded ' + built(); yours.classList.add('on');
   say('You loaded ' + words(built()) + '. ' + words(cur.want) + ' is ' + by('h', want.h) + ', ' + by('t', want.t) + ' and ' + by('o', want.o) + '. Fix the ' + (off.length > 2 ? 'hundreds, tens and ones' : off.map((k) => PLACE[k][1]).join(' and ')) + '.');
   setTimeout(() => { busy = false; setOpen(true); log('open', { n: cur.want, retry: true }); if (AUTO) autoplay(); }, (CALM ? 600 : 2400) * SLOW);
 }
@@ -378,7 +387,7 @@ function send(w, lay) {
   setTimeout(next, 900 * SLOW);
 }
 function hoist(w, lay) {   /* the hook comes down to the sling, the treadwheel turns, the load rises, the boom swings over the gate, the load comes down and is laid as the next course */
-  const ringY = TOP + 1.8 + 0.9, sling = []; for (const [x, z] of [[-1.4, -3.05], [1.4, -3.05], [-1.4, 3.05], [1.4, 3.05]]) { const a = V(x, BED_Y + 0.12, z), b = V(0, ringY, 0), r = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1, 5), M.rope);
+  const ringY = TOP + 1.8 + 0.9, sling = []; for (const [x, z] of [[-1.4, -3.55], [1.4, -3.55], [-1.4, 3.55], [1.4, 3.55]]) { const a = V(x, BED_Y + 0.12, z), b = V(0, ringY, 0), r = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1, 5), M.rope);
     r.position.copy(a).add(b).multiplyScalar(0.5); r.scale.y = a.distanceTo(b); r.quaternion.setFromUnitVectors(V(0, 1, 0), b.clone().sub(a).normalize()); w.load.add(r); sling.push(r); }
   const hy0 = hookY, hyDown = ringY - MAST.y;
   tween(450, (p) => placeHook(hy0 + (hyDown - hy0) * ease(p)), () => {
