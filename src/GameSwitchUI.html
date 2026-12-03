@@ -15,9 +15,13 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function rnd(n) { return Math.floor(Math.random() * n); }
   var TR = { ppt: ['Person', 'Place', 'Thing'], pos2: ['Noun', 'Verb'], num: ['One', 'Many'], pos3: ['Noun', 'Verb', 'Describing'], time: ['Past', 'Present', 'Future'],
-    grp: ['One thing', 'Group'], adv: ['What kind', 'How'], abs: ['Thing', 'Idea'], fix: ['Right', 'Mistake'] };
+    grp: ['One thing', 'Group'], adv: ['What kind', 'How'], abs: ['Thing', 'Idea'], fix: ['Right', 'Mistake'], pos4: ['Noun', 'Verb', 'Describing', 'Adverb'] };
+  var PAIR = { agr: 1, form: 1 }, POS = { pos2: 2, pos3: 3, pos4: 4 };
+  function pairOf(it) { var d = it.d; if (it.op === 'agr') { var o = ['is', 'was', 'has'], m = ['are', 'were', 'have'], k = o.indexOf(d[1]) >= 0 ? o.indexOf(d[1]) : m.indexOf(d[1]); return k < 0 ? [d[1], d[3]] : [o[k], m[k]]; }
+    return /ly$/.test(d[1]) ? [d[3], d[1]] : [d[1], d[3]]; }   /* one-group verb or describing word first, many verb or -ly word second */
   var COL = { Noun: '#2f6fd0', Verb: '#e0662f', Describing: '#2f9e57', Past: '#7a5ad0', Present: '#d9891f', Future: '#1f97a6', Person: '#2f6fd0', Place: '#2f9e57', Thing: '#b0702a',
-    One: '#2f6fd0', Many: '#7a5ad0', 'One thing': '#2f6fd0', Group: '#2f9e57', 'What kind': '#2f9e57', How: '#d9891f', Idea: '#7a5ad0', Right: '#2f9e57', Mistake: '#b0413e' };
+    One: '#2f6fd0', Many: '#7a5ad0', 'One thing': '#2f6fd0', Group: '#2f9e57', 'What kind': '#2f9e57', How: '#d9891f', Idea: '#7a5ad0', Right: '#2f9e57', Mistake: '#b0413e', Adverb: '#d9891f' };
+  var PCOL = ['#2f6fd0', '#7a5ad0'];
   var RULE = { Noun: 'names a person, place or thing', Verb: 'tells what someone or something does', Describing: 'tells what a person or thing is like',
     Past: 'already happened', Present: 'happens now, or every day', Future: 'has not happened yet', Person: 'names a person', Place: 'names a place', One: 'means just one',
     Many: 'means more than one', 'One thing': 'names just one thing', Group: 'names a whole group as one word', How: 'tells how it was done', Idea: 'is an idea or a feeling. You cannot touch it' };
@@ -32,13 +36,14 @@
   function chOf(it) { var l = lvObj(it.lv); return l ? l.ch : ''; }
   function review(it) { var R = (window.TLGAME.state() || {}).round, l = lvObj(it.lv); return R && R.mode === 'play' && R.lv && it.lv !== R.lv && l ? 'Review car (' + l.name + '): ' : ''; }
   function roundOp() { var R = (window.TLGAME.state() || {}).round, l = R && lvObj(R.lv); return l ? l.op : ''; }
-  function tracksOf(it) { return it.op === 'pos2' && roundOp() === 'pos3' ? TR.pos3 : TR[it.op] || TR.pos3; }   /* a two-track review car in a three-track round keeps all three levers: they never move */
+  function tracksOf(it) { if (PAIR[it.op]) return pairOf(it); var ro = roundOp(); return POS[it.op] && POS[ro] > POS[it.op] ? TR[ro] : TR[it.op] || TR.pos3; }   /* a review car from a line with fewer word tracks keeps the round's levers: they never move */
 
   /* ---------- the car on the card ---------- */
   var TAG = { ppt: 'A person, a place or a thing?', pos2: 'Noun or verb?', num: 'One or many?', pos3: 'Noun, verb or describing?', J: 'Two jobs: read the whole car', time: 'When does it happen?',
-    grp: 'One thing, or a group?', adv: 'What kind, or how?', abs: 'A thing, or an idea?', fix: 'The right past, or a mistake?' };
+    grp: 'One thing, or a group?', adv: 'What kind, or how?', abs: 'A thing, or an idea?', fix: 'The right past, or a mistake?', agr: 'One group, or many?', form: 'What kind, or how?' };
   function show(it) {
     var s = it.d[0], w = lit(s), tag = it.follow ? 'Twin car: the same word, a new sentence' : review(it) + (TAG[kind(it)] || '');
+    if (PAIR[it.op]) return { html: esc(s).replace(/\*([^*]+)\*/, '<mark>$1</mark>').replace('_', '{in}') + '<br><span style="font-size:.85em;color:#55657c">Which word fits?</span>', long: true, tag: tag, say: plain(s).replace('_', 'blank') + ' Which word fits: ' + pairOf(it).join(' or ') + '?' };
     var html = esc(s).replace(/\*([^*]+)\*/, '<mark>$1</mark>') + '<br><span style="font-size:.85em;color:#55657c">Which track for <b>' + esc(w) + '</b>?</span> {in}';
     return { html: html, long: true, tag: tag, say: plain(s) + ' Which track for ' + w + '?' };
   }
@@ -72,9 +77,10 @@
   }
   function why(it) {
     var a = String(it.d[1]);
+    if (PAIR[it.op]) return '<div>' + esc(reason(it)) + '</div><div>' + esc(plain(it.d[0]).replace('_', a)) + '</div>';
     return '<div>' + esc(reason(it)) + '</div><div>It goes on the <b style="color:' + (COL[a] || '#1d5fa8') + '">' + esc(a) + '</b> track.</div>';
   }
-  function missSay(it) { return reason(it) + ' It goes on the ' + it.d[1] + ' track.'; }
+  function missSay(it) { return PAIR[it.op] ? reason(it) : reason(it) + ' It goes on the ' + it.d[1] + ' track.'; }
 
   /* ---------- How to do it: the steps and a worked car from the same line ---------- */
   function howTo(it) {
@@ -84,6 +90,9 @@
     else if (k === 'num') steps = ['Read the sentence. Find the lit word.', 'Is it just one? One track.', 'More than one? Many track. Look for -s or -es, or a special word like mice or feet.'];
     else if (k === 'grp') steps = ['Read the sentence. Find the lit word.', 'Does it name one thing, like a bird? One thing.', 'Does one word name a whole group, like a flock of birds? Group.'];
     else if (k === 'adv') steps = ['Read the sentence. Find the lit word.', 'Does it tell what kind of thing (a quick runner)? What kind.', 'Does it tell how someone did it (ran quickly)? How. Many how words end in -ly.'];
+    else if (k === 'agr') steps = ['Find the lit word. It is who the sentence is about.', 'Is it one group, like a team or a flock? Use is, was or has.', 'Is it more than one, like players or birds? Use are, were or have.'];
+    else if (k === 'form') steps = ['Find the gap. Read the words around it.', 'Does the gap tell about a thing (a soft song)? Use the describing word.', 'Does it tell how someone did it (sang softly)? Use the -ly word.'];
+    else if (k === 'J' && it.op === 'pos4') steps = ['Read the whole sentence. Ask what the lit word does HERE.', 'A thing? Noun. Something someone does? Verb. What a thing is like? Describing.', 'Does it tell how, when or where something happens (works hard, came early)? Adverb.'];
     else if (k === 'fix') steps = ['Read the sentence. Say the lit word out loud.', 'Some verbs do not take -ed in the past: go, went. Sing, sang.', 'Is it the real past word? Right. Did someone add -ed where it does not belong? Mistake.'];
     else if (k === 'abs') steps = ['Read the sentence. Find the lit word.', 'Can you see it or touch it? Thing.', 'Is it a feeling or an idea, like joy or courage? Idea.'];
     else if (k === 'pos3') steps = ['Read the sentence. Find the lit word.', 'A person, place or thing? Noun. What someone does? Verb.', 'Does it tell what a thing is like (big, red, happy)? Describing.'];
@@ -91,7 +100,7 @@
     else steps = ['Look at the lit words.', 'Past: it already happened (often -ed, or a new word like ran).', 'Present: it happens now or every day. Future: will comes first.'];
     var l = lvObj(it.lv), ex = '';
     if (l) { var others = l.items.filter(function (d) { return d[0] !== it.d[0] || d[1] !== it.d[1]; }), d = others[rnd(others.length)];
-      if (d) ex = plain(d[0]) + ' ' + reason({ lv: it.lv, op: it.op, d: d }) + ' So ' + lit(d[0]) + ' goes on the ' + d[1] + ' track.'; }
+      if (d) ex = PAIR[it.op] ? plain(d[0]).replace('_', '___') + ' ' + reason({ lv: it.lv, op: it.op, d: d }) + ' So the word is ' + d[1] + '.' : plain(d[0]) + ' ' + reason({ lv: it.lv, op: it.op, d: d }) + ' So ' + lit(d[0]) + ' goes on the ' + d[1] + ' track.'; }
     return { steps: steps, example: ex };
   }
 
@@ -208,7 +217,9 @@
   function tiles() { if (!ROOT) return []; return [].slice.call(ROOT.querySelectorAll('[data-tlg="c"]')).map(function (b) { return b.getBoundingClientRect(); }); }
   function layout() {
     if (!V || !C) return; var cr = C.getBoundingClientRect(), n = V.tracks.length, tb = tiles(), card = ROOT && ROOT.querySelector('#tlg-card'), cb = card ? card.getBoundingClientRect() : null, ex = [], wd = wide();
-    if (tb.length === n) tb.forEach(function (b) { ex.push(wd ? { x: b.left - cr.left - 14, y: b.top - cr.top + b.height / 2 } : { x: b.left - cr.left + b.width / 2, y: b.top - cr.top - 12 }); });
+    if (tb.length === n) { var top0 = Math.min.apply(null, tb.map(function (b) { return b.top; })), midX = (Math.min.apply(null, tb.map(function (b) { return b.left; })) + Math.max.apply(null, tb.map(function (b) { return b.right; }))) / 2;
+      tb.forEach(function (b) { if (wd) ex.push({ x: b.left - cr.left - 14, y: b.top - cr.top + b.height / 2 }); else if (b.top > top0 + 4) ex.push({ x: (b.left + b.width / 2 < midX ? b.left - 8 : b.right + 8) - cr.left, y: b.top - cr.top + b.height / 2, side: true });   /* a phone with 4 levers (2 rows): the lower levers are reached from the side */
+        else ex.push({ x: b.left - cr.left + b.width / 2, y: b.top - cr.top - 12 }); }); }
     else for (var i = 0; i < n; i++) ex.push(wd ? { x: V.w * 0.8, y: V.h * (0.54 + (i - (n - 1) / 2) * 0.12) } : { x: V.w * (i + 0.5) / n, y: V.h * 0.84 });
     var g = { wide: wd, ex: ex };
     var top = cb ? cb.bottom - cr.top : V.h * 0.3;
@@ -352,10 +363,10 @@
     if (V.flat) { X.fillStyle = '#f6efe0'; X.fillRect(0, 0, V.w, V.h); } else sky();
     if (V.flat) rails(g.inRail, '#5d6470', false);
     var moving = V.gone.concat(V.car ? [V.car] : []);
-    g.paths.forEach(function (p, i) { var hot = moving.some(function (c) { return (c.ph === 'go' && c.to === i) || (c.ph === 'miss' && (c.to === i && V.t - c.t < 0.85 || c.right === i && V.t - c.t >= 0.85)); }); if (hot || V.flat) rails(p, COL[V.tracks[i]] || '#5d6470', hot, (g.S.x - g.wait.x) + 60); });   /* the still rails are in the background picture */
+    g.paths.forEach(function (p, i) { var hot = moving.some(function (c) { return (c.ph === 'go' && c.to === i) || (c.ph === 'miss' && (c.to === i && V.t - c.t < 0.85 || c.right === i && V.t - c.t >= 0.85)); }); if (hot || V.flat) rails(p, COL[V.tracks[i]] || PCOL[i] || '#5d6470', hot, (g.S.x - g.wait.x) + 60); });   /* the still rails are in the background picture */
     g.paths.forEach(function (p, i) { if (moving.some(function (c) { return c.ph === 'miss' && c.to === i && V.t - c.t < 0.85; })) buffer(at(p, 0.62)); });
     blade(); signal(); siding(); trainStrip();
-    g.ex.forEach(function (e, i) { sign(e, COL[V.tracks[i]] || '#33435a', V.tracks[i]); });
+    g.ex.forEach(function (e, i) { if (!e.side) sign(e, COL[V.tracks[i]] || PCOL[i] || '#33435a', V.tracks[i]); });
     V.gone = V.gone.filter(function (c) { return c.ph !== 'done'; }); V.gone.forEach(drawCar);
     if (V.car) drawCar(V.car);
     V.pops = V.pops.filter(function (t0) { return V.t - t0 < 1.4; }); V.pops.forEach(function (t0) { var a = 1 - (V.t - t0) / 1.4; X.fillStyle = 'rgba(200,255,210,' + (0.3 * a) + ')'; X.fillRect(0, 0, V.w, V.h); });
@@ -380,7 +391,8 @@
     var s = document.createElement('style'); s.id = 'sw-css'; s.textContent = [
       '#tlg.sw-on .tlg-keys{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:min(560px,94vw);box-sizing:border-box}',
       '#tlg.sw-on .tlg-keys .tlk{font-size:clamp(17px,4.9vw,26px);padding-left:4px;padding-right:4px}',
-      '@media (min-width:760px) and (min-aspect-ratio:6/5){#tlg.sw-on .tlg-keys{grid-auto-flow:row;grid-template-columns:minmax(190px,240px)!important;width:auto;gap:18px}#tlg.sw-on .tlg-keys .tlk{font-size:clamp(20px,3.2vh,28px)}}'
+      '#tlg.sw-on .tlg-keys:has(> :nth-child(4)){grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))!important}',
+      '@media (min-width:760px) and (min-aspect-ratio:6/5){#tlg.sw-on .tlg-keys{grid-auto-flow:row;grid-template-columns:minmax(190px,240px)!important;width:auto;gap:18px}#tlg.sw-on .tlg-keys .tlk{font-size:clamp(20px,3.2vh,28px)}#tlg.sw-on .tlg-keys:has(> :nth-child(4)){grid-template-columns:minmax(190px,240px)!important;gap:12px}}'
     ].join('\n'); document.head.appendChild(s);
   }
 
@@ -395,10 +407,10 @@
       crossed: 'Train away on time!', higher: 'The station grows!', rule: 'Each car on the right track joins the train. 20 cars and the train leaves.', picked: 'You sent it to' },
     story: { lines: ['The Golden City station is opening new lines. The trains must run on time!', 'Word cars roll in all day. Reb Yona the stationmaster needs a sharp signalman.', 'Read each car, throw the switch, and send it down the right track.'],
       say: 'The Golden City station is opening new lines. The trains must run on time! Word cars roll in all day. Reb Yona the stationmaster needs a sharp signalman. Read each car, throw the switch, and send it down the right track.' },
-    answer: function (lv, d) { var t = TR[opOf(lv)]; return !t || t.indexOf(d[1]) < 0 ? '' : String(d[1]); },
+    answer: function (lv, d) { var op = opOf(lv); if (PAIR[op]) return String(d[1]); var t = TR[op]; return !t || t.indexOf(d[1]) < 0 ? '' : String(d[1]); },
     choices: choices,
     follow: follow,
-    reviewOk: function (cur, o) { return !!cur && !!o && (o.op === cur.op || (cur.op === 'pos3' && o.op === 'pos2')); },   /* review only on the same tracks (a noun-verb car may join a three-track round): the levers never change meaning */
+    reviewOk: function (cur, o) { return !!cur && !!o && (o.op === cur.op || (POS[cur.op] > 0 && POS[o.op] > 0 && POS[o.op] < POS[cur.op])); },   /* review only on the same tracks (a word line with fewer tracks may join): the levers never change meaning */
     show: show,
     missSay: missSay,
     howTo: howTo,
@@ -417,7 +429,7 @@
       item: function (it) {
         if (!V) return; setTracks(tracksOf(it));
         var key = JSON.stringify(it.d), back = V.side.filter(function (c) { return c.key === key; })[0];
-        V.car = { word: lit(it.d[0]), key: key, t: V.t, ph: 'in' }; if (back) { V.car.fromSide = true; V.side = V.side.filter(function (c) { return c !== back; }); }
+        V.car = { word: it.op === 'form' ? pairOf(it)[0] : lit(it.d[0]), key: key, t: V.t, ph: 'in' }; if (back) { V.car.fromSide = true; V.side = V.side.filter(function (c) { return c !== back; }); }
         V.dirty = true;
       },
       answer: function (r) {

@@ -13,7 +13,10 @@
    every answer is evidence under its line's skill and nothing here marks a lesson mastered. */
 var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
 var GSW_TRACKS = { ppt: ['Person', 'Place', 'Thing'], pos2: ['Noun', 'Verb'], num: ['One', 'Many'], pos3: ['Noun', 'Verb', 'Describing'], time: ['Past', 'Present', 'Future'],
-  grp: ['One thing', 'Group'], adv: ['What kind', 'How'], abs: ['Thing', 'Idea'], fix: ['Right', 'Mistake'] };
+  grp: ['One thing', 'Group'], adv: ['What kind', 'How'], abs: ['Thing', 'Idea'], fix: ['Right', 'Mistake'], pos4: ['Noun', 'Verb', 'Describing', 'Adverb'] };
+/* PAIR lines: the two levers are the car's own two words (is or are; soft or softly), always in the same order: the one-group verb or the
+   describing word on the first lever, the many verb or the -ly word on the second. Items: [sentence with _ (and a lit noun), RIGHT word, why, other word] */
+var GSW_PAIR = { agr: 1, form: 1 };
 var GSW_BANK = {
   F1: [
     ['Yesterday we *went* to the zoo.', 'Right', 'Went is the past of go.'], ['Yesterday we *goed* to the zoo.', 'Mistake', 'Goed is a mistake. The past of go is went.'],
@@ -97,6 +100,49 @@ var GSW_BANK = {
     ['He *took* the bus.', 'Past'], ['He *takes* the bus to school.', 'Present'], ['He *will take* the train.', 'Future'],
     ['Moshe *said* thank you.', 'Past'], ['Moshe *says* good morning.', 'Present'], ['Moshe *will say* the bracha.', 'Future'],
     ['I *had* a good day.', 'Past'], ['Avi *ran* home.', 'Past'], ['We *ate* lunch.', 'Past']
+  ],
+  G2: [
+    ['Our *team* _ ready.', 'is', 'Team is one group, so: team is.', 'are'], ['The *players* _ ready.', 'are', 'Players means more than one, so: players are.', 'is'],
+    ['The *choir* _ singing.', 'is', 'Choir is one group, so: choir is.', 'are'], ['The *singers* _ singing.', 'are', 'Singers means more than one, so: singers are.', 'is'],
+    ['The *class* _ quiet.', 'is', 'Class is one group, so: class is.', 'are'], ['The *boys* _ quiet.', 'are', 'Boys means more than one, so: boys are.', 'is'],
+    ['The *family* _ at the table.', 'is', 'Family is one group, so: family is.', 'are'], ['My *cousins* _ at the table.', 'are', 'Cousins means more than one, so: cousins are.', 'is'],
+    ['The *flock* _ in the field.', 'was', 'Flock is one group, so: flock was.', 'were'], ['The *birds* _ in the field.', 'were', 'Birds means more than one, so: birds were.', 'was'],
+    ['The *crowd* _ loud.', 'was', 'Crowd is one group, so: crowd was.', 'were'], ['The *fans* _ loud.', 'were', 'Fans means more than one, so: fans were.', 'was'],
+    ['The *herd* _ hungry.', 'was', 'Herd is one group, so: herd was.', 'were'], ['The *cows* _ hungry.', 'were', 'Cows means more than one, so: cows were.', 'was'],
+    ['The *band* _ a new song.', 'has', 'Band is one group, so: band has.', 'have'], ['The *drummers* _ a new song.', 'have', 'Drummers means more than one, so: drummers have.', 'has'],
+    ['Our *class* _ a pet fish.', 'has', 'Class is one group, so: class has.', 'have'], ['The *boys* _ a pet fish.', 'have', 'Boys means more than one, so: boys have.', 'has'],
+    ['The *crew* _ a big boat.', 'has', 'Crew is one group, so: crew has.', 'have'], ['The *sailors* _ a big boat.', 'have', 'Sailors means more than one, so: sailors have.', 'has'],
+    ['The *pack* _ a leader.', 'has', 'Pack is one group, so: pack has.', 'have'], ['The *wolves* _ a leader.', 'have', 'Wolves means more than one, so: wolves have.', 'has']
+  ],
+  A2: [
+    ['Tzvi sang _.', 'softly', 'Softly tells how: Tzvi sang softly.', 'soft'], ['A _ song played.', 'soft', 'Soft tells what kind of song.', 'softly'],
+    ['Eli stacked the chairs _.', 'neatly', 'Neatly tells how: Eli stacked the chairs neatly.', 'neat'], ['He made a _ pile.', 'neat', 'Neat tells what kind of pile.', 'neatly'],
+    ['The _ dog barked.', 'noisy', 'Noisy tells what kind of dog.', 'noisily'], ['The kids played _.', 'noisily', 'Noisily tells how: The kids played noisily.', 'noisy'],
+    ['He spoke _.', 'quietly', 'Quietly tells how: He spoke quietly.', 'quiet'], ['It was a _ room.', 'quiet', 'Quiet tells what kind of room.', 'quietly'],
+    ['Avi ran _.', 'quickly', 'Quickly tells how: Avi ran quickly.', 'quick'], ['Avi is a _ runner.', 'quick', 'Quick tells what kind of runner.', 'quickly'],
+    ['Close the door _.', 'gently', 'Gently tells how: Close the door gently.', 'gentle'], ['A _ wind blew.', 'gentle', 'Gentle tells what kind of wind.', 'gently'],
+    ['The boys worked _.', 'happily', 'Happily tells how: The boys worked happily.', 'happy'], ['The _ boys worked.', 'happy', 'Happy tells what kind of boys.', 'happily'],
+    ['He drove _.', 'carefully', 'Carefully tells how: He drove carefully.', 'careful'], ['He is a _ driver.', 'careful', 'Careful tells what kind of driver.', 'carefully'],
+    ['Moshe answered _.', 'politely', 'Politely tells how: Moshe answered politely.', 'polite'], ['Moshe is a _ boy.', 'polite', 'Polite tells what kind of boy.', 'politely'],
+    ['The bell rang _.', 'loudly', 'Loudly tells how: The bell rang loudly.', 'loud'], ['It was a _ bell.', 'loud', 'Loud tells what kind of bell.', 'loudly'],
+    ['The baby slept _.', 'peacefully', 'Peacefully tells how: The baby slept peacefully.', 'peaceful'], ['It was a _ night.', 'peaceful', 'Peaceful tells what kind of night.', 'peacefully']
+  ],
+  J3: [
+    ['Chaim works *hard*.', 'Adverb', 'Here hard tells how Chaim works.'], ['The *hard* test was long.', 'Describing', 'Here hard tells what the test was like.'],
+    ['Avi runs *fast*.', 'Adverb', 'Here fast tells how Avi runs.'], ['He has a *fast* bike.', 'Describing', 'Here fast tells what the bike is like.'],
+    ['We came *early*.', 'Adverb', 'Here early tells when we came.'], ['We took the *early* bus.', 'Describing', 'Here early tells which bus.'],
+    ['The bus came *late*.', 'Adverb', 'Here late tells when the bus came.'], ['We had a *late* supper.', 'Describing', 'Here late tells which supper.'],
+    ['Please come *inside*.', 'Adverb', 'Here inside tells where to come.'], ['The *inside* of the box is red.', 'Noun', 'Here inside is a thing: the inside.'],
+    ['Turn *left* at the shul.', 'Adverb', 'Here left tells where to turn.'], ['Raise your *left* hand.', 'Describing', 'Here left tells which hand.'],
+    ['He jumped *high*.', 'Adverb', 'Here high tells how he jumped.'], ['The wall is *high*.', 'Describing', 'Here high tells what the wall is like.'],
+    ['Eli reads *well*.', 'Adverb', 'Here well tells how Eli reads.'], ['The *well* is deep.', 'Noun', 'Here well is a thing that holds water.'],
+    ['We *swim* in the lake.', 'Verb', 'Here swim is what we do.'], ['We went for a *swim*.', 'Noun', 'Here swim is a thing we went for.'],
+    ['It will *rain* soon.', 'Verb', 'Here rain is what the sky will do.'], ['The *rain* stopped.', 'Noun', 'Here rain is a thing that stopped.'],
+    ['Tatty *drives* slowly.', 'Verb', 'Here drives is what Tatty does.'], ['Tatty drives *slowly*.', 'Adverb', 'Here slowly tells how Tatty drives.'],
+    ['I *answered* quickly.', 'Verb', 'Here answered is what I did.'], ['I answered *quickly*.', 'Adverb', 'Here quickly tells how I answered.'],
+    ['The *quick* fox ran.', 'Describing', 'Here quick tells what the fox is like.'], ['Zeidy lives *nearby*.', 'Adverb', 'Here nearby tells where Zeidy lives.'],
+    ['We *fixed* the clock.', 'Verb', 'Here fixed is what we did.'], ['The *clock* ticks.', 'Noun', 'Here clock is a thing that ticks.'],
+    ['The bird sang *sweetly*.', 'Adverb', 'Here sweetly tells how the bird sang.'], ['The *tall* boy waved.', 'Describing', 'Here tall tells what the boy is like.']
   ],
   B1: [
     ['*Kindness* makes friends.', 'Idea'], ['He showed great *courage*.', 'Idea'], ['We felt great *joy*.', 'Idea'], ['Always tell the *truth*.', 'Idea'],
@@ -238,12 +284,15 @@ var GSW_BANK = {
     { id: 'D2', ch: 'p2', op: 'pos3', skill: 'LANG.GRAM.L02.02', name: 'Describing Words 2' },
     { id: 'T1', ch: 'p2', op: 'time', skill: 'LANG.GRAM.L02.03', name: 'Then and Now' },
     { id: 'P2', ch: 'p3', op: 'num', skill: 'LANG.GRAM.L03.01', name: 'Irregular Plurals' },
-    { id: 'G1', ch: 'p3', op: 'grp', skill: 'LANG.GRAM.L03.03', name: 'A Flock of Words' },
-    { id: 'A1', ch: 'p3', op: 'adv', skill: 'LANG.GRAM.L03.05', name: 'How Did He Do It?' },
+    { id: 'G1', ch: 'p3', op: 'grp', skill: 'LANG.GRAM.L03.03', name: 'A Flock of Words 1' },
+    { id: 'G2', ch: 'p3', op: 'agr', skill: 'LANG.GRAM.L03.03', name: 'A Flock of Words 2' },
+    { id: 'A1', ch: 'p3', op: 'adv', skill: 'LANG.GRAM.L03.05', name: 'How Did He Do It? 1' },
+    { id: 'A2', ch: 'p3', op: 'form', skill: 'LANG.GRAM.L03.05', name: 'How Did He Do It? 2' },
     { id: 'T2', ch: 'p3', op: 'time', skill: 'LANG.GRAM.L03.02', name: 'Irregular Past 1' },
     { id: 'F1', ch: 'p3', op: 'fix', skill: 'LANG.GRAM.L03.02', name: 'Irregular Past 2' },
     { id: 'J1', ch: 'p4', op: 'pos3', skill: 'LANG.GRAM.L04.04', name: 'What Job Does It Do? 1' },
     { id: 'J2', ch: 'p4', op: 'pos3', skill: 'LANG.GRAM.L04.04', name: 'What Job Does It Do? 2' },
+    { id: 'J3', ch: 'p4', op: 'pos4', skill: 'LANG.GRAM.L04.04', name: 'What Job Does It Do? 3' },
     { id: 'B1', ch: 'p4', op: 'abs', skill: 'LANG.GRAM.L04.05', name: 'Kindness and Courage' },
     { id: 'T3', ch: 'p5', op: 'time', skill: 'LANG.GRAM.L04.06', name: 'Walked, Walk, Will Walk' },
     { id: 'T4', ch: 'p5', op: 'time', skill: 'LANG.GRAM.L04.07', name: 'Sang, Brought, Thought 1' },
@@ -257,7 +306,7 @@ var GSW_BANK = {
     subj: 'Writing',   /* LANG is "Writing" on his list (src/DailyPlan.js TDL.NAMES) */
     levels: L,
     chapters: [{ id: 'p1', name: 'The Morning Line' }, { id: 'p2', name: 'The Market Line' }, { id: 'p3', name: 'The Freight Line' }, { id: 'p4', name: 'The Junction' }, { id: 'p5', name: 'The Clock Line' }],
-    answer: function (lv, d) { var t = GSW_TRACKS[OP[lv]]; return !t || !d || t.indexOf(d[1]) < 0 ? null : String(d[1]); },
+    answer: function (lv, d) { if (!d) return null; if (GSW_PAIR[OP[lv]]) return d[1] && d[3] && d[1] !== d[3] ? String(d[1]) : null; var t = GSW_TRACKS[OP[lv]]; return !t || t.indexOf(d[1]) < 0 ? null : String(d[1]); },
     target: function (grade) { return grade != null && grade <= 3 ? 6000 : grade != null && grade <= 5 ? 5000 : 4000; },
     masters: {},   /* BOTH skills: evidence only (see the top of this file) */
     show: function (lv, d) { return String(d && d[0] || '').replace(/\*/g, '') + ' (' + String(d && d[0] || '').replace(/^[^*]*\*([^*]+)\*.*$/, '$1') + ')'; }   /* the gap map: the sentence and its lit word */
