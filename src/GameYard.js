@@ -13,7 +13,7 @@
      stretch [n]          E1  "400 + 40 + 5" (a 0 part left out: 305 is "300 + 5")
      part [n, p]          E2  that digit's worth (0 for a 0 digit: the hook goes up empty)
      join  [h, t, o]      E3  100h + 10t + o                  cmp [a, b]        C1  '<', '>' or '='
-     order [a, b, c, d]   C2  the four, smallest first, "a, b, c, d"            jump [n, k]  J1-J3  n + k (k is 10, -10, 100 or -100; J1 also 1, -1)
+     order [a, b, c, d]   C2  the four, smallest first, "a, b, c, d"            jump [n, k]  J1-J3  n + k (k is 10, -10, 100 or -100; J1 and J3 also 1, -1)
      hop [a, b]           J4  the jump from a to b: "+1", "-1", "+10", "-10", "+100" or "-100"
    masters: PV is a GAME unit (docs/GAME-PLAN.md section 3), so each rung is mastered by its levels. */
 var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
@@ -89,7 +89,7 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
     { id: 'C2', ch: 'c1', op: 'order', skill: CMP, name: 'Big Number Battle: line up four loads', items: orderItems },
     { id: 'J1', ch: 'c1', op: 'jump', skill: JMP, name: 'Jump 100: 10 more, 10 less', items: function () { var o = []; NUMS.forEach(function (n) { var t = dig(n)[1]; if (t !== 9) o.push([n, 10]); if (t !== 0) o.push([n, -10]); if (n % 9 === 0 && n % 10 !== 9) o.push([n, 1]); if (n % 9 === 4 && n % 10 !== 0) o.push([n, -1]); }); return uniq(o); } },
     { id: 'J2', ch: 'c1', op: 'jump', skill: JMP, name: 'Jump 100: 100 more, 100 less', items: function () { var o = []; NUMS.forEach(function (n) { if (n <= 899) o.push([n, 100]); if (n >= 200) o.push([n, -100]); }); return o; } },
-    { id: 'J3', ch: 'c1', op: 'jump', skill: JMP, name: 'Jump 100: across a 9 or a 0', items: function () { var o = []; NUMS.forEach(function (n) { var d = dig(n); if (d[1] === 9 && d[0] <= 8) o.push([n, 10]); if (d[1] === 0 && d[0] >= 2) o.push([n, -10]); }); return o; } },
+    { id: 'J3', ch: 'c1', op: 'jump', skill: JMP, name: 'Jump 100: across a 9 or a 0', items: function () { var o = []; NUMS.forEach(function (n) { var d = dig(n); if (d[1] === 9 && d[0] <= 8) o.push([n, 10]); if (d[1] === 0 && d[0] >= 2) o.push([n, -10]); if (d[2] === 9 && d[1] !== 9) o.push([n, 1]); if (d[2] === 0 && d[1] !== 0) o.push([n, -1]); }); return o; } },   /* also 179 + 1 = 180, 180 - 1 = 179: the lesson's own crossing by 1 */
     { id: 'J4', ch: 'c1', op: 'hop', skill: JMP, name: 'Jump 100: which jump was it?', items: hopItems }
   ];
   var OP = {}; L.forEach(function (x) { OP[x.id] = x.op; });

@@ -1,4 +1,4 @@
-ROW: G-E5 · WORK BRANCH: claude/work-game-G-E5-1 · GATE REACHED: 0 (gate 1: reviews 1 and 2 failed and were fixed; review 3 failed (E2 input, story too close to Sky Bridges) and was fixed; review 4 failed (places table vs move lists, picture rule, B4 wording, a false reason) and was fixed; review 5 running)
+ROW: G-E5 · WORK BRANCH: claude/work-game-G-E5-1 · GATE REACHED: 0 (gate 1: reviews 1 and 2 failed and were fixed; review 3 failed (E2 input, story too close to Sky Bridges) and was fixed; review 4 failed (places table vs move lists, picture rule, B4 wording, a false reason) and was fixed; review 5 failed on one point (179 + 1 left out) and was fixed; review 6 running)
 
 DONE
 - Claimed G-E5 (lock claude/claim-game-G-E5, 2026-12-03 06:02 UTC).
@@ -20,7 +20,7 @@ DECIDED
 - New core inputs needed after the kit: build (hundreds/tens/ones stacks with trade) and order (tap four in order). Choices exists.
 - target 9000 ms to Grade 3, 7000 after.
 - He WRITES the slip (free pad) in B2, E2, E3, J1-J3; then the load is built beside it as the proof. Build with counting pegs (3 taps a load). E1 = choose a part tag per hook.
-- Every level has 6+ places (design page section 4 table). 179 + 1 left out (regrouping, a later rung).
+- Every level has 6+ places (design page section 4 table). 179 + 1 = 180 and every crossing by 1 are in J3 (review 5: the lesson's own check item).
 - B4 one right load until a several-answer tile input exists; L03.01 mastered by C1-C2; chapter 8 GEO rungs evidence only.
 
 OPEN

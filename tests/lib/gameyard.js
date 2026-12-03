@@ -40,7 +40,7 @@ const LESSON = [
   ['C2', [389, 893, 298, 398], '298, 389, 398, 893'],
   ['J1', [179, 10], '189'], ['J1', [228, -10], '218'], ['J1', [845, -10], '835'], ['J1', [569, -10], '559'], ['J1', [569, 10], '579'],
   ['J2', [456, 100], '556'], ['J2', [179, 100], '279'], ['J2', [613, -100], '513'], ['J2', [738, -100], '638'], ['J2', [579, 100], '679'],
-  ['J3', [295, 10], '305'], ['J3', [196, 10], '206'], ['J3', [602, -10], '592'],
+  ['J3', [295, 10], '305'], ['J3', [196, 10], '206'], ['J3', [602, -10], '592'], ['J3', [179, 1], '180'], ['J3', [180, -1], '179'],
   ['J4', [179, 189], '+10'], ['J4', [845, 835], '-10'], ['J4', [613, 513], '-100'], ['J4', [738, 638], '-100'], ['J4', [569, 559], '-10']
 ];
 const RUNGS = ['MATH.PV.L03.02', 'MATH.PV.L03.03', 'MATH.PV.L03.01', 'MATH.PV.L03.04'];
@@ -71,7 +71,7 @@ function server() {
       if (l.op === 'place' && d[1] !== 0 && d[2] !== 0) bad.push(l.id + ' ' + JSON.stringify(d) + ': a B2 item has a 0 place');
       const k = JSON.stringify(d); if (seen[k]) bad.push(l.id + ': the same item twice ' + k); seen[k] = 1;
     });
-    if (l.op === 'jump') { const J = { J1: x => D(x[0] + x[1])[0] === D(x[0])[0] && (Math.abs(x[1]) === 10 || D(x[0] + x[1])[1] === D(x[0])[1]), J2: x => Math.abs(x[1]) === 100, J3: x => Math.abs(x[1]) === 10 && D(x[0] + x[1])[0] !== D(x[0])[0] }[l.id]; if (J && l.items.some(x => !J(x))) bad.push(l.id + ': an item of another jump kind'); }
+    if (l.op === 'jump') { const J = { J1: x => D(x[0] + x[1])[0] === D(x[0])[0] && (Math.abs(x[1]) === 10 || D(x[0] + x[1])[1] === D(x[0])[1]), J2: x => Math.abs(x[1]) === 100, J3: x => Math.abs(x[1]) === 10 ? D(x[0] + x[1])[0] !== D(x[0])[0] : Math.abs(x[1]) === 1 && D(x[0] + x[1])[1] !== D(x[0])[1] }[l.id]; if (J && l.items.some(x => !J(x))) bad.push(l.id + ': an item of another jump kind'); }
   });
   if (bad.length) f(bad.slice(0, 6).join('; ') + (bad.length > 6 ? ' (+' + (bad.length - 6) + ' more)' : ''));
   else oks.push('builders\' yard: all ' + n + ' items have one answer, the same worked two ways');
