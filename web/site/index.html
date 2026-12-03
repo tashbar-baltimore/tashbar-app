@@ -113,6 +113,7 @@ details.box>summary small{color:var(--mut);font-size:14px;flex:1 1 220px}
 .wk .row{align-items:center}
 .wk .row b{flex:1 1 300px;font-weight:600}
 .wk .row .d{color:var(--mut);font-size:14px;white-space:nowrap}
+.pair .card{gap:8px}.pair .flow{margin:2px 0 4px}.pair ul{list-style:none;padding:0;margin:4px 0 0}.pair ul li{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line)}.pair ul li b{color:var(--ink);font-weight:700}.pair ul li .chip{font-style:normal}
 .c-area{background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue)}
 footer{padding:30px 0 50px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
 @media (max-width:980px){.g4{grid-template-columns:1fr 1fr}.doors{grid-template-columns:1fr 1fr}}
@@ -123,7 +124,7 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:14px;border-top:1px solid 
 <body>
 <header class="top"><div class="w">
  <a class="logo" href="#top"><i>T</i>Tashbar Learning</a>
- <nav class="jump" aria-label="On this page"><a href="#see">See it</a><a href="#programs">Programs</a><a href="#how">How it teaches</a><a href="#for">Who it helps</a><a href="#explore">Look inside</a><a href="#signin">Sign in</a></nav>
+ <nav class="jump" aria-label="On this page"><a href="#see">See it</a><a href="#practice">Lessons and games</a><a href="#programs">Programs</a><a href="#how">How it teaches</a><a href="#for">Who it helps</a><a href="#explore">Look inside</a><a href="#signin">Sign in</a></nav>
 </div></header>
 
 <main id="top">
@@ -149,13 +150,26 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:14px;border-top:1px solid 
  <p class="ex-note">Progress in these samples stays in this browser.</p>
 </div></section>
 
+<section id="practice"><div class="w">
+ <h2>Taught in a lesson. Practiced in a game.</h2>
+ <p class="sub">Doing the same drill over and over bores a child, and that is where many are lost. So the practice moves into games he wants to play.</p>
+ <div class="grid g2 pair">
+  <div class="card" style="--c:var(--green)"><span class="tag">Taught</span><h3>In a lesson</h3><p>A new skill, taught clearly, one step at a time.</p>
+   <ol class="flow"><li>Review</li><li>I do</li><li>We do</li><li>You do</li><li>Check</li></ol>
+   <ul><li><b>Math</b><span>What a fraction is</span></li><li><b>Reading</b><span>Finding a story's main idea</span></li><li><b>Chumash</b><span>What a pasuk means</span></li></ul></div>
+  <div class="card" style="--c:var(--gold2)"><span class="tag">Practiced</span><h3>In a game</h3><p>Repetition, review and reinforcement, a few minutes every day.</p>
+   <ul><li><b>The Sky Bridges</b><span>Math facts</span><i class="chip c-live">Live</i></li><li><b>The Word Tower</b><span>Word meanings</span><i class="chip c-live">Live</i></li><li><b>A sound game</b><span>Hear a sound, find its letters</span><i class="chip c-none">Coming</i></li><li><b>A map game</b><span>Places on a map and globe</span><i class="chip c-none">Coming</i></li><li><b>A bracha game</b><span>Which bracha on which food</span><i class="chip c-none">Coming</i></li></ul>
+   <a class="go" href="#explore" data-go="games">All games</a></div>
+ </div>
+</div></section>
+
 <section id="programs"><div class="w">
  <h2>Programs</h2>
  <h3 class="grp">Live</h3>
  <div class="grid g4">
   <div class="card pic" style="--c:var(--blue)"><img src="pics/core-c45-b4-ch2-map.webp" alt="Boys and their grandfather study an old harbor map" width="640" height="360" loading="lazy"><h3>Boys' program</h3><p>Torah and general studies, Kindergarten to Grade 8.</p>
    <ul><li>Math, Reading, Writing, Science, Social Studies</li><li>Kriyah, Chumash, Rashi, Mishnayos, Gemara</li></ul><a class="go" href="/">Open</a></div>
-  <div class="card pic" style="--c:var(--gold2)"><img src="pics/core-gm-world-math.webp" alt="An abacus with colored beads and building blocks" width="640" height="360" loading="lazy"><h3>Games</h3><p>Practice for the skills that need repetition.</p>
+  <div class="card pic" style="--c:var(--gold2)"><img src="pics/core-gm-world-math.webp" alt="An abacus with colored beads and building blocks" width="640" height="360" loading="lazy"><h3>Games</h3><p>Alone, with a partner or with the whole class.</p>
    <ul><li>The Sky Bridges: math facts in 3D</li><li>Chavrusa Arena: two players, head to head</li><li>Class Chidon: a team quiz on the projector</li></ul><a class="go" href="#explore" data-go="games">All games</a></div>
   <div class="card pic" style="--c:var(--green)"><img src="pics/writ-para3-class-prize.webp" alt="A rebbe points to drawings on the board while boys raise their hands" width="640" height="360" loading="lazy"><h3>For teachers</h3><p>Each child's level, and what to teach next.</p>
    <ul><li>Who is stuck right now</li><li>Small groups on the same step</li><li>Report cards from real work</li></ul><a class="go" href="/staff/">Staff sign-in</a></div>
@@ -177,8 +191,6 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:14px;border-top:1px solid 
    <figure class="ex"><q>I can tell what a diagram or map adds.</q><figcaption>Grade 4 Reading · builds on “Read the Map”</figcaption></figure></div>
   <div class="m"><div><b>The proven order</b><span>A clear model first, then practice with help, then on his own.</span></div>
    <figure class="ex"><ol class="flow"><li>Review</li><li>I do</li><li>We do</li><li>You do</li><li>Check</li></ol></figure></div>
-  <div class="m"><div><b>Then a game</b><span>Skills that need repetition move into a game after the lesson.</span></div>
-   <figure class="ex"><p>Math facts go to <b>The Sky Bridges</b>. Each right answer lays a stone on the bridge.</p></figure></div>
   <div class="m"><div><b>His own level in each subject</b><span>A short check sets where he starts. Reading can be at one level and Math at another.</span></div>
    <figure class="ex"><p>His teacher sees, the same day, who is stuck, who is guessing and who is ready to move up.</p></figure></div>
   <div class="m"><div><b>Help on every question</b><span>A “How to do it” box, read-aloud, larger text and a calm screen.</span></div>
@@ -291,7 +303,7 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:14px;border-top:1px solid 
   return h+'<div class="card" style="margin-top:16px"><h3>How to get involved</h3><p>Read the rules under For the team, pick one missing skill or topic, and build it. It goes live when its tests pass.</p></div>'; }
  function gameStatus(t){ var s=String(t||'').toUpperCase(); return s.indexOf('LIVE')>=0?['Live','c-live']:/CLAIM|BUILD|WIP|PR/.test(s)?['Being built','c-guided']:['Open for a builder','c-none']; }
  function gamesView(){ var G=D.games||[], live=G.filter(function(g){ return /LIVE/i.test(g.status); }), rest=G.filter(function(g){ return !/LIVE/i.test(g.status); });
-  var h='<p class="ex-note" style="margin:0 0 12px">After a lesson, the skills that need repetition are practiced in a game.</p>';
+  var h='';
   h+='<div class="grid g2" style="margin:0 0 16px">'+live.map(function(g){ return '<div class="card" style="--c:var(--green)"><span class="tag">Live</span><h3>'+esc(g.name)+'</h3><p>'+esc(g.what)+'</p>'+(g.skills?'<p style="font-size:14px">Skills: '+esc(g.skills)+'</p>':'')+'<p style="font-size:14px">Opens from the end of its lessons and from his daily list.</p></div>'; }).join('')+'</div>';
   h+='<details class="box" open><summary><b>All games</b><small>'+G.length+' games · '+live.length+' live</small></summary><div class="inner">'+rest.map(function(g){ var st=gameStatus(g.status); return '<div class="row"><b>'+esc(g.name)+'</b><span class="chip '+st[1]+'">'+st[0]+'</span><span class="o">'+esc(g.what)+'</span></div>'; }).join('')+'</div></details>';
   var by={}, order=[]; (D.sort||[]).forEach(function(u){ if(!by[u.area]){ by[u.area]=[]; order.push(u.area); } by[u.area].push(u); });
