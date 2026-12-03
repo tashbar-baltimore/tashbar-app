@@ -1,3 +1,4 @@
+import { CK } from './check.js';
 // Every sound made in code (WebAudio, one AudioContext): footsteps, doors, wind, chimes, the storm and a music loop for each world.
 // Hebrew sounds are NEVER made here: they are only the rebbe's recordings (clips), played through the same context when they exist.
 export const AU = {
@@ -88,7 +89,7 @@ export const AU = {
   clip(name, o) { const b = this.BUF[name]; if (!b || !this.ctx || this.muted) return false; const c = this.ctx, now = c.currentTime;
     if (o && o.fresh && this.lastClip === name && now - this.lastAt < o.fresh) return true;
     if (o && o.cut && this.cur) { try { this.cur.stop(); } catch (e) { /* ended */ } this.clipEnd = 0; }   /* the new gate's sound never waits: it cuts the old one short */
-    try { const s = c.createBufferSource(), at = Math.max(now, (this.clipEnd || 0) + 0.25); s.buffer = b; s.connect(this.master); s.start(at); this.cur = s; this.clipEnd = at + b.duration; this.lastClip = name; this.lastAt = at; return true; } catch (e) { return false; } },
+    try { const s = c.createBufferSource(), at = Math.max(now, (this.clipEnd || 0) + 0.25); s.buffer = b; s.connect(this.master); s.start(at); this.cur = s; this.clipEnd = at + b.duration; this.lastClip = name; this.lastAt = at; CK.add('clip', { name, at: +(CK.now() + at - now).toFixed(2), dur: +b.duration.toFixed(2), cut: !!(o && o.cut) }); return true; } catch (e) { return false; } },
   clipLeft() { return this.ctx && this.clipEnd ? Math.max(0, this.clipEnd - this.ctx.currentTime) : 0; },
   decode(name, buf) { this.init(); if (!this.ctx) return; try { const p = this.ctx.decodeAudioData(buf, (b) => { this.BUF[name] = b; }, () => {}); if (p && p.catch) p.catch(() => {}); } catch (e) { /* missing */ } },
   /* MUSIC: each world its own tune (pad, bass, soft drum, melody); the Gold Rush and the Great Gate lift the key and the beat */

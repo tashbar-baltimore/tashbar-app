@@ -4,9 +4,10 @@
 // Every button and piece of information on a screen is the app's button kit (kit.js = src/UiKit.html, window.TLK).
 // No line written or spoken to the boy is longer than 12 words (T below; tests/lib/midbar3d.js checks it).
 import * as THREE from 'three';
-import { initScene, resize, setQuality, setWorld, V, camera, renderer, composer, THEMES, LANE, rnd, COLLAPSE, theme, areaB } from './scene.js';
-import { P, R, steer, begin, titleMode, update, draw, makeWall, orbRibbon, rock, flyer, chests, arrive, setRunner, setFriends, curWall, shake, doorAt, WT, setLook } from './play.js';
+import { initScene, resize, setQuality, setWorld, V, camera, renderer, composer, THEMES, LANE, rnd, COLLAPSE, theme, areaB, scene } from './scene.js';
+import { P, R, steer, begin, titleMode, update, draw, makeWall, orbRibbon, rock, flyer, chests, arrive, setRunner, setFriends, curWall, shake, doorAt, WT, DH, setLook } from './play.js';
 import { AU } from './audio.js';
+import { CK, ckFrame, ckGate, ckReport } from './check.js';
 import { chaseStart, chaseGate, chaseEnd, slideStart, slideEnd, nightStart, nightEnd, finaleStart } from './moments.js';
 import { artInit, ask, gotPic, whenAll, pics, joined, crop, cropUrl, pic } from './art.js';
 import { mountCamp, CAMP_ART, CAMP_ITEMS, CAMP_MAX_LEVEL } from './camp.js';
@@ -83,7 +84,7 @@ const VQ = { q: [], busy: false, wait: {}, id: 0,
   go() { if (this.busy) return; const x = this.q.shift(); if (!x) return; if (typeof x === 'function') { try { x(); } catch (e) { /* keep going */ } return this.go(); }
     const left = AU.clipLeft(); if (left > 0) { this.q.unshift(x); this.busy = true; setTimeout(() => { this.busy = false; this.go(); }, left * 1000 + 150); return; }   /* never over the rebbe's voice */
     this.busy = true; const id = ++this.id; let done = false; const end = () => { if (done) return; done = true; this.busy = false; this.go(); };
-    this.wait[id] = end; setTimeout(end, Math.min(9000, 1800 + x.length * 80)); post({ t: 'say', id, text: x }); },
+    this.wait[id] = end; setTimeout(end, Math.min(9000, 1800 + x.length * 80)); post({ t: 'say', id, text: x }); CK.add('say', { text: x, dur: +(0.5 + x.split(/\s+/).length * 0.36).toFixed(2) }); },
   clear() { this.q = []; } };
 const say = (t) => VQ.add(t);
 
@@ -213,7 +214,7 @@ const GAPS = { leap: 46, slide: 40 }, BANNER = { storm: ['🌪️', 'escape', 'e
 function momentKind() { if (TEST.moment) return TEST.moment; const w = worldObj(RC.wid), i = w ? w.levels.findIndex((l) => l.id === RC.lid) : 0, sig = MOMENT[RC.wid] || 'storm';
   return sig === 'collapse' && !theme.bridge ? 'storm' : sig !== 'storm' && i % 3 === 2 ? 'storm' : sig; }
 function momentStart(x) {
-  const kind = momentKind(), b = BANNER[kind]; RC.esc = { kind, done: 0, ok: 0, need: NEED[kind] || 3, br: kind === 'collapse' }; RC.pend = x; LOG.push({ k: 'moment', kind, ev: 'start' });
+  const kind = momentKind(), b = BANNER[kind]; CK.fresh('moment ' + kind); RC.esc = { kind, done: 0, ok: 0, need: NEED[kind] || 3, br: kind === 'collapse' }; RC.pend = x; LOG.push({ k: 'moment', kind, ev: 'start' });
   if (kind === 'storm' || kind === 'collapse' || kind === 'chase') { R.boost = 0.22; shake(0.4); AU.rumble(); }
   if (kind === 'collapse') { COLLAPSE.on = true; COLLAPSE.z = P.z + 6; } else if (kind === 'storm') R.storm = Math.max(R.storm, 0.62);
   else if (kind === 'chase') chaseStart(); else if (kind === 'slide') slideStart(); else if (kind === 'night') nightStart(); else if (kind === 'leap') R.boost = 0;
@@ -241,7 +242,8 @@ function nextGate(gap) {
   const great = boss && +RC.wid.slice(1) <= 3 ? +RC.wid.slice(1) : 0;
   G.walls = parts.map((pt, k) => { const w = makeWall({ z: z0 - k * (RC.esc && RC.esc.kind === 'leap' ? 34 : 26), choices: pt.choices.map((c) => ({ id: c.id, he: c.he, label: c.label, right: c.right })), prompt: k === 0 ? promptOf(G) : { text: 'Piece ' + (k + 1) }, glow: false, gold, boss, great: k === 0 && !(RC.esc && STYLE[RC.esc.kind]) ? great : 0,   /* the doors never swap places (HoS 2026-12-03) */ look: gateLook(),
     style: RC.esc ? STYLE[RC.esc.kind] : undefined, night: !!(RC.esc && RC.esc.kind === 'night') });
-    w.G = G; w.part = k; w.magnet = false; return w; });   /* no glowing door and no pull to the right one (HoS 2026-12-02: "take the glow away"): he finds every door himself */
+    w.G = G; w.part = k; w.magnet = false; return w; });
+  ckGate(G.walls[0], RC.n, G.item, G.prompt && G.prompt.clip);   /* no glowing door and no pull to the right one (HoS 2026-12-02: "take the glow away"): he finds every door himself */
   if (G.parts) G.walls.forEach((w, k) => { if (k) w.spec.prompt = promptOf(G); });
   /* he has not moved since the last gate: a rock lands in his lane, so standing still never pays */
   if (!RC.focus && !RC.fix && !RC.place && RC.n >= 1 && P.lane === RC.lastLane && z0 + 24 < P.z - 8) rock(z0 + 24, P.lane);
@@ -256,7 +258,7 @@ function nextGate(gap) {
    then a fortress with towers; never the same look twice in a row */
 const LOOKS = [{ pic: 'dash-wall-wood' }, { pic: '' }, { pic: 'dash-wall-stone' }, { pic: 'dash-wall-wood', towers: 1 }, { pic: 'dash-wall-red' }, { pic: 'dash-wall-stone', towers: 1 }, { pic: 'dash-wall-red', towers: 1 }, { pic: '', towers: 1 }];
 function gateLook() { if (!RC || RC.esc || RC.place) return null; const f = Math.min(1, RC.n / Math.max(6, RC.total)), at = Math.min(LOOKS.length - 1, Math.floor(f * LOOKS.length + (RC.n % 2) * 0.6));
-  let k = at; if (k === RC.lookK) k = Math.min(LOOKS.length - 1, k + 1) === k ? k - 1 : k + 1; RC.lookK = k; return LOOKS[k]; }
+  let k = at; if (k === RC.lookK) k = Math.min(LOOKS.length - 1, k + 1) === k ? k - 1 : k + 1; RC.lookK = k; CK.fresh('gate look ' + k); return LOOKS[k]; }
 /* the HOOKS: what each door means (play.js calls these) */
 const LOG = [];   /* what happened, for the tests */
 const HOOKS = {
@@ -295,7 +297,7 @@ function answer(G, ok, helped, pick, w) {
     if (w && w.quick && !helped && !RC.place) { RC.pts++; pop('⚡ ' + T.quick); }
     const it = D.items[G.item]; if (!RC.place && it.kind !== 'order') flyRead(it.he); if (it.clip && G.kind !== 'hear') AU.clip(it.clip);
     if (!RC.place && G.isNew) { popHe(T.freedSound, it.kind === 'order' ? '' : it.he); if (RC.learned.indexOf(G.item) < 0) RC.learned.push(G.item); }
-    if (!R.ride && !RC.focus && !RC.fix && !RC.place && RC.combo >= 4 && RC.combo % 4 === 0) { R.ride = true; R.rideCheer = 1.2; pop('🐪 ' + T.ride); if (!AU.lib('streak')) AU.fanfare(); AU.lib('sayStreak', 0.7); if (RC.stormOn) R.storm = Math.max(0, R.storm - 0.2); }
+    if (!R.ride && !RC.focus && !RC.fix && !RC.place && RC.combo >= 4 && RC.combo % 4 === 0) { R.ride = true; R.rideCheer = 1.2; CK.fresh('camel ride'); pop('🐪 ' + T.ride); if (!AU.lib('streak')) AU.fanfare(); AU.lib('sayStreak', 0.7); if (RC.stormOn) R.storm = Math.max(0, R.storm - 0.2); }
     if (!RC.focus && !RC.fix && !RC.place && RC.combo >= 3 && !RC.esc && rnd() < 0.35) RC.chestDue = true;
     praise(RC.combo); }
   else { AU.lib('wrong'); R.streak = 0; RC.combo = 0; if (RC.missed.indexOf(G.item) < 0 && RC.missed.length < 4) RC.missed.push(G.item);
@@ -309,18 +311,18 @@ function afterGate(ok, second) {
   else if (RC.esc && second) RC.esc.done++;
   if (RC.esc && RC.esc.kind === 'chase') chaseGate(true);
   if (RC.esc && RC.esc.done >= RC.esc.need) { const es = RC.esc; RC.esc = null; RC.escDone = true; momentEnd(es); gap = es.kind === 'chase' ? 84 : 70; }
-  if (RC.chestDue && !RC.esc) { RC.chestDue = false; if (chestRead(P.z - 30)) gap = 82; }
+  if (RC.chestDue && !RC.esc) { RC.chestDue = false; if (chestRead(P.z - 30)) { gap = 82; CK.fresh("chests"); } }
   else if (!RC.focus && !RC.place && !RC.esc && rnd() < 0.7) orbRibbon(P.z - 16);
   if (!RC.focus && !RC.place && !RC.fix && !RC.esc && !S.reduce && gap < 80) dangers();
-  if (!RC.areaB && !RC.place && RC.total >= 8 && RC.n >= Math.floor(RC.total / 2) && areaB(RC.wid)) { RC.areaB = 1; const nm = AREA_B[RC.wid]; if (nm) pop('🌄 ' + nm); }
+  if (!RC.areaB && !RC.place && RC.total >= 8 && RC.n >= Math.floor(RC.total / 2) && areaB(RC.wid)) { RC.areaB = 1; CK.fresh('second area'); const nm = AREA_B[RC.wid]; if (nm) pop('🌄 ' + nm); }
   hud(); nextGate(gap);
 }
 /* dangers between the gates (HoS 2026-12-03), more and more kinds as he goes; one lane is always free */
 const DANGER = { W1: ['rock', 'critter', 'roll', 'gazelle', 'crate'], W2: ['rock', 'roll', 'critter', 'gazelle'], W3: ['crate', 'rock'], W4: ['roll', 'critter', 'gazelle', 'rock'], W5: ['rock', 'critter', 'gazelle', 'crate'], W6: ['crate', 'rock', 'critter', 'roll', 'gazelle'] };
 function dangers() { const n = RC.n, kinds = (DANGER[RC.wid] || DANGER.W1).slice(0, 2 + Math.floor(n / 3)), k = kinds[Math.floor(rnd() * kinds.length)];
-  if (n >= 1 && rnd() < (n < 4 ? 0.55 : 0.85)) { const a = Math.floor(rnd() * 3); rock(P.z - 30, a, k);
+  if (n >= 1 && rnd() < (n < 4 ? 0.55 : 0.85)) { const a = Math.floor(rnd() * 3); rock(P.z - 30, a, k); CK.fresh('danger ' + k);
     if (n >= 7 && k !== 'gazelle' && rnd() < 0.5) rock(P.z - 40, (a + 1 + Math.floor(rnd() * 2)) % 3, kinds[Math.floor(rnd() * kinds.length)] === 'gazelle' ? 'rock' : kinds[Math.floor(rnd() * kinds.length)]); }
-  if (!S.reduce && rnd() < 0.3) flyer(rnd() < 0.5 ? 'hawk' : 'birds'); }
+  if (!S.reduce && rnd() < 0.3) { const f = rnd() < 0.5 ? 'hawk' : 'birds'; flyer(f); CK.fresh('fly ' + f); } }
 function chestRead(z) { const lv = D.level(RC.lid), pool = (lv ? lv.items : []).concat(D.order).filter((i, k, a) => a.indexOf(i) === k && LE.met(S.p, i) && LE.reachable(RC.lid, i) && ['letter', 'syl', 'word'].indexOf(D.items[i].kind) >= 0);
   if (!pool.length) return false; const id = pool[Math.floor(rnd() * Math.min(pool.length, 12))], G = LE.gate(S.p, RC.lid, id, 3, { kind: 'hear' }); if (!G.choices || G.choices.length < 3 || !LE.fair(G)) return false;
   chests(z, LE.shuffle(G.choices, Math.random).map((c) => ({ he: D.items[c.id].he, right: !!c.right }))); const said = (G.prompt && G.prompt.text) || D.items[id].name; tip('🎁 ' + T.chestRead + ' ' + said + '!'); if (G.prompt && G.prompt.clip) AU.clip(G.prompt.clip); return true; }
@@ -330,7 +332,7 @@ function stormHit() { if (R.ride) { R.ride = false; R.storm = 0.35; pop('🐪 Th
   pop('🌪️ ' + (lose ? T.stormBlew.replace('{n}', lose) : T.stormHit)); hud(); }
 /* the end of the path: the camp; at the end of a world first THE FINALE (the Great Gate opens and the friend runs out; the lantern; the water; everyone home) */
 const FINALE = { W1: 'gate', W2: 'gate', W3: 'gate', W4: 'lantern', W5: 'water', W6: 'camp' };
-function finishRun() { if (!RC || RC.arriving) return; RC.arriving = true; findHide(); tip(''); const st0 = document.getElementById('steer'); if (st0) st0.remove();
+function finishRun() { if (!RC || RC.arriving) return; CK.fresh('palace'); RC.arriving = true; findHide(); tip(''); const st0 = document.getElementById('steer'); if (st0) st0.remove();
   const lv = D.level(RC.lid), won = lv && lv.boss && !RC.focus && RC.seals >= 1, kind = (won || TEST.finale) && !RC.place && !RC.fix && !RC.daily ? FINALE[RC.wid] : '';
   if (!kind) return RC.place ? arrive(P.z - 46, D) : palace();
   TEST.finale = false; R.walls.forEach((w) => { if (!w.cleared) { w.cleared = true; w.grp.visible = false; } });
@@ -540,6 +542,7 @@ function frame(now) {
   const dt = rdt * R.timeScale, n = TEST.steps;
   for (let k = 0; k < n; k++) { autopilot(); update(dt); runTick(dt); }
   draw(dt * n, rdt * n); composer.render(rdt);
+  if (CK.on) ckFrame(scene, camera, renderer, R.walls, P, DH);
 }
 const lerp = (a, b, t) => a + (b - a) * t;
 /* the run's own clock: the storm, quick reads, slow motion on a big streak */
@@ -569,6 +572,7 @@ addEventListener('resize', () => { if (renderer) resize(); });
 /* ---------------- for the tests and the preview (made-up boys only) ---------------- */
 window.MD3 = { S, R, P, T, V, get RC() { return RC; }, D, LE, title, worlds, levels, startLevel, startFix, startDaily, startPlace, meetNext: () => S.meetNext && S.meetNext(),
   auto(on, plan) { TEST.auto = on; TEST.autoPlan = plan || ''; }, fixed(on, steps) { TEST.fixed = !!on; TEST.steps = steps || 1; }, quality: (q) => setQuality(q),
+  check(on) { CK.on = !!on; CK.reset(); CK.now = () => R.t; }, ckReport,
   ride() { R.ride = true; if (RC) { RC.combo = 4; hud(); } }, storm(v) { R.storm = v; }, escape() { if (RC) { RC.n = Math.max(RC.n, Math.floor(RC.total * 0.45)); RC.total = Math.max(RC.total, 8); } },
   moment(k) { TEST.moment = k || ''; }, finale() { TEST.finale = true; if (RC && !RC.arriving) { RC.src.next = () => null; finishRun(); } },
   camp: () => openCamp(), scroll: () => scrollScreen(), camelCard: () => camelCard(), badges: () => badgesHave(), get CAMP() { return CAMP && CAMP.ok ? CAMP.c : null; }, campCode: () => S.p.cb || '', lightLeft,
