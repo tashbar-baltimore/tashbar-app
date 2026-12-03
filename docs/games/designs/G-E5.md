@@ -1,7 +1,7 @@
 # G-E5: The Builders' Yard (design page, Games master prompt 2.0, gate 1)
 
 **Board row:** G-E5 Build It (3D). Its island on My Kingdom is already named: `yard`, The Builders' Yard (`src/GameKingdom.js` GK_REGIONS). Game id `yard`.
-**The story in one line:** fathers and sons are moving their families into the Golden City's new quarter before Pesach (on screen: men and boys only), and every house, the well, the oven and the gate must be built from what the builders' yard sends; the boy runs the yard's dispatch office (no mentor hands him the job: the yard is his), every site's order comes to him, and a site gets exactly the load he makes up and the slip he writes. The story is a race to have each family's house ready and the quarter complete (the last chapter's finale: the new Beis Midrash's dedication), told by the sites themselves: a father and his sons waiting at their house, the baker at his oven, the well-digger at the well.
+**The story in one line:** fathers and sons are moving their families into the Golden City's new quarter before Pesach (on screen: men and boys only), and every house, the well, the oven and the gate must be built from what the builders' yard sends; the boy runs the yard's dispatch office (no mentor hands him the job: the yard is his), every site's order comes to him, and a site gets exactly the load he makes up and the slip he writes. The story is a place that stays: each family's house, the well, the oven and the gate stand finished on his map, and the quarter grows complete (the last chapter's finale: the new Beis Midrash's dedication), told by the sites themselves: a father and his sons waiting at their house, the baker at his oven, the well-digger at the well.
 **The mechanic in one sentence:** the yard runs on two things he makes himself, the load and the delivery slip: from a number he builds the load (stone slabs = hundreds, beams = tens, blocks = ones), and from a load, its parts or a change of order he writes the slip (the number, with its 0s); the hoist lifts exactly what he built, the foreman sends exactly what he wrote, so the wall grows from his own count, and a wrong count or slip is lifted up beside the right one, where he sees which place is off.
 
 ## 1. The rungs, in the ladder's order (src/Placement.js MATH_K8)
@@ -15,7 +15,7 @@ The whole game climbs the place-value, fraction and area-and-volume strand of th
 | 2 | MATH.PV.L03.03 | Stretch It Out: expanded form | MATH.PV.L03.03 | **E1** Stretch It Out: stretch it (445 = 400 + 40 + 5); **E2** Stretch It Out: the missing part (864 = 800 + ? + 4); **E3** Stretch It Out: squeeze it back (600 + 40 + 7) | yes |
 | 3 | MATH.PV.L03.01 | Big Number Battle: read, write and compare to 1,000 | MATH.PV.L03.01 | **C1** Big Number Battle: compare two loads (<, >, =); **C2** Big Number Battle: line up four loads, smallest first | yes |
 | 4 | MATH.PV.L03.04 | Jump 100: add or subtract 10 or 100 in your head | MATH.PV.L03.04 | **J1** Jump 100: 10 more, 10 less (and 1 more or less, as the contrast the lesson uses); **J2** Jump 100: 100 more, 100 less; **J3** Jump 100: across a 9 or a 0 (196 + 10, 602 - 10); **J4** Jump 100: which jump was it? (845 to 835) | yes |
-| boss | (rungs 1-4) | The Gate Raising | | 24 mixed items of B1-J4 at speed, picked evenly by the core's boss picker; each in its own level's form (numbers typed on the pad, place names and signs on tiles, the line-up by taps) | (the core's chapter test) |
+| boss | (rungs 1-4) | The Gate Raising | | the core's boss round (it ends at 20 right answers, or 40 answers), items of B1-J4 at random, at speed; each in its own level's form (numbers typed on the pad, place names and signs on tiles, the line-up by taps) | (the core's chapter test) |
 
 Each level uses only its own rung and the ones before it: B levels are numbers to 999 by place; E levels add the parts; C levels compare numbers he can already build; J levels move one place of a number he can already build and stretch. No later rung is used: J3's crossing (295 + 10 = 305, 196 + 10 = 206, 602 - 10 = 592) is in Jump 100's own check items, so it is this rung's work, not regrouping (MATH.OPS.L03.01-L03.02), and J1 never crosses a ten or a hundred, J3 always crosses into the next place up (by 10 into the hundreds, or by 1 into the tens, like the lesson's 179 + 1 = 180), and no J item crosses a hundred by 1 (199 + 1).
 
@@ -47,14 +47,14 @@ Each level uses only its own rung and the ones before it: B levels are numbers t
 The check-question kinds of chapter 1's rungs are taken from the lessons themselves (`src/OneBiteDataMath.html`, `K('MATH.PV.L03.0x', ...)`). Every lesson example below is an item of its level with the lesson's answer, and `tests/lib/gameyard.js` fails if one is ever taken out (56 examples).
 | Rung | Check-question kind (the lesson's own items) | Level and form |
 |---|---|---|
-| MATH.PV.L03.02 | hop the hundreds of 627; build 305 place by place; 5 hundreds and 5 tens is 550 | B1: he builds the load from the number |
+| MATH.PV.L03.02 | hop the hundreds of 627; build 305 place by place; 5 hundreds and 5 tens is 550 (B2, with the 0 place unsaid) | B1: he builds the load from the number |
 | | 4 hundreds and 7 ones: 407, not 47 or 470; listen: 2 hundreds, 0 tens, 9 ones is 209 | B2: he WRITES the slip (typed, free: he can write 47) from the place words; in half the items the 0 place is not said at all ("4 hundreds and 7 ones"), as in the lesson; the 0 is his |
 | | match each digit of 384 to its place | B3: which place is the lit digit in (3 tiles) |
 | | tap every number with 0 tens (305, 503); (L03.01) every number with 2 ones | B4: which of 3 loads has digit x in place p (exactly one); a quarter of the items ask for a 0 ("which has 0 tens?") |
 | MATH.PV.L03.03 | match the parts of 256; stretch 445 (400 + 40 + 5, not 4 or 50); which stretches 312 (300 + 10 + 2, not 3 + 1 + 2 or 30 + 10 + 2); the parts of 563 | E1: he hangs a written part tag on each hook of the hoist, choosing each from its digit's three worths (4, 40, 400): the 4-or-40 mistake is possible; a 0 part leaves its hook empty (305 = 300 + 5). Then the pieces load to prove it |
 | | 864 = 800 + ? + 4 (60, not 6), 522 = 500 + ? + 2, 463 = ? + 60 + 3 | E2: he WRITES the empty hook's tag (typed: 6 is possible); then the beams load to prove it |
 | | squeeze 600 + 40 + 7, 300 + 90 + 8, 100 + 60 + 5; 7 boxes of 100, 2 packs of 10 and 8 more is 728 | E3: he WRITES the joined number on the slip (typed), including 300 + 8 = 308 |
-| MATH.PV.L03.01 | the place of each digit of 482; build 865; 542, 104, 140 from places | B1-B4 (rung 1, mixed in and in the boss) |
+| MATH.PV.L03.01 | the place of each digit of 482; build 865; 542 (E3: 500 + 40 + 2), 104, 140 (B2) from places | B1-B4 (rung 1, mixed in and in the boss) |
 | | right or mistake: 199 < 201, 308 < 380; signs for 756 _ 754, 319 _ 391, 507 _ 507 | C1: he sets the sign tile (3 tiles); every pair of the same digits in a new order, near pairs across a hundred, and equal pairs |
 | | line up 298, 389, 398, 893 | C2: he taps four loads smallest first (213 sets) |
 | MATH.PV.L03.04 | 100 more than 456; 179 + 10, 179 + 100; 10 less than 228; 569 + 10, 579 + 100 | J1, J2: he WRITES the new slip in his head (typed), then the change is loaded and proves it |
@@ -98,7 +98,7 @@ The places. **Any place can host any move**: the moves are the kit's flat contro
 11. **The Bakery Oven**: the baker's new brick oven on the bread street; each load is a ring of the dome (plain brick, no symbols).
 12. **The Street of Houses**: the first family houses of the quarter, front walls and doorsteps going up; children's chalk lines on the street are left out (no text in pictures).
 13. **The Dispatch Office** (any move): his own office at the yard gate, the order board on the wall and the quarter through the big window; orders come in by runner and leave by barrow.
-14. **The Gate Raising** (boss, the chapter test): 24 mixed items of B1-J4 at speed, picked evenly by the core (no weighting). It is a delivery run, not one scene: the director takes him through 6 of the yard's places, 4 items each, and every right answer's proof load goes onto a barrow bound for the gate. The last place is the Stone Gate itself in its scaffolding: the barrows arrive, his loads are lifted into the arch one by one (each a different size), the capstone drops in on a win, and the gate opens on the quarter for chapter 2. No place repeats in the run.
+14. **The Gate Raising** (boss, the chapter test): the core's boss round, unchanged: items of B1-J4 at random, at speed, ending at 20 right answers (or 40 answers). It moves through 5 of the yard's places, changing place after every 4 right answers, and every right answer's proof load goes onto a barrow bound for the gate. When the round ends, the finale (a story moment, 15 s or less, skippable) is the Stone Gate itself: the barrows arrive, his 20 loads are lifted into the arch one by one, each a different size, and on a win the capstone drops in and the gate opens on the quarter for chapter 2. No place repeats in the round.
 | Level | Its places |
 |---|---|
 | B1 | Quarry Wagons, Gate Arch, Wall Course, Market Hall Roof, Well House, Bakery Oven, Street of Houses |
@@ -159,6 +159,7 @@ These go into the core (docs/games/CORE-API.md, a new `input` kind each), never 
 ### Choices left open, decided by the rules (FULL SPEED rule: written down, decided, moved on)
 - B4 has one right load per item; the lesson's "tap every number with 0 tens" (2-3 right) needs a several-answer tile input the core does not have. Decided: one right load now; when the order/tiles input lands, B4 gets "tap every" items. The skill (finding a digit by its place) is the same.
 - MATH.PV.L03.01 (read, write and compare) is mastered by C1-C2 only; its read and write half is the same work as B1-B4 (rung 1), which a boy has passed before C1 opens.
+- Spoken-only B1 items: the order card shows an ear tile, "Hear it again", in place of the numeral, so nothing he needs is ever off the screen; it replays the voice (the core's read-aloud).
 - Chapter 8 uses only the area and volume parts of MATH.GEO.L07.02 and L08.03 (no angle pairs, no volume with fractions): those rungs are evidence only here, never mastered by this game.
 
 ## 7. Money, mastery and the doors
