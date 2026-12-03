@@ -324,7 +324,7 @@
     });
     Object.keys(V.fams).forEach(function (fk) { var f = V.fams[fk], show0 = V.fl && V.fl.indexOf(fk) >= 0 && (V.mode === 'fam' || V.mode === 'trace' || fk === V.zoom), isT = V.mode === 'fam' && on[fk], foc = V.mode === 'fam' && V.tg0 && V.tg0.id === fk;
       f.name.visible = show0 && !under({ s: FAM[fk] }); var lh = isT ? (small() ? 28 : 34) : 22, ln = f.name.userData.lines;
-      f.name.scale.set(lh * wpp * f.name.userData.ar * 1.5 / ln * (ln > 1 ? 1 : 1), lh * wpp * 1.5, 1); f.name.material.opacity = foc ? 1 : isT ? 0.95 : 0.55;
+      var hk = 1 + (ln - 1) * 0.79; f.name.scale.set(lh * wpp * 1.5 * hk * f.name.userData.ar, lh * wpp * 1.5 * hk, 1); f.name.material.opacity = foc ? 1 : isT ? 0.95 : 0.55;
       f.line.visible = !!(V.fl && V.fl.indexOf(fk) >= 0); });
     (V.lamps || []).forEach(function (o) { var lit = !!(V.sel[o.L.id] || V.seq.indexOf(o.L.id) >= 0), foc = V.tg0 && V.tg0.id === o.L.id, sz = (lit ? 58 : 40) * (0.92 + 0.08 * Math.sin(t * 3 + o.L.az)) * (foc ? 1.25 : 1);
       o.g.scale.set(sz * wpp, sz * wpp, 1); o.g.material.color.set(lit ? '#ffe08a' : '#ffffff'); o.lb.center.set(0.5, 1.3); o.lb.scale.set(P * wpp * o.lb.userData.ar * 1.5, P * wpp * 1.5, 1); o.lb.material.opacity = lit ? 1 : 0.9; });
@@ -423,7 +423,7 @@
     input: 'world', still: true, label: label,
     answer: function (lv, d) { return d && d[2] != null ? String(d[2]) : ''; },
     show: show, why: why, missSay: missSay, howTo: howTo,
-    words: { level: 'night', Level: 'Night', levels: 'nights', unit: 'star', units: 'stars', Units: 'Stars', item: 'word', trail: 'star chart', build: 'Watch', builds: 'lights', built: 'lit',
+    words: { level: 'night', Level: 'Night', levels: 'nights', unit: 'star', units: 'stars', Units: 'Stars', item: 'word', trail: 'star chart', build: 'Light', builds: 'lights', built: 'lit',
       crossed: 'The travellers reached the gate!', higher: 'A new part of the sky!', rule: 'Each word you know lights a star. Light 20 stars to bring the travellers to the gate.', picked: 'You picked' },
     hud: function () { return W.TLK ? TLK.pill('now', 'Reb Tuvia\'s chart') : ''; },
     endLines: function (s) { var n = s && s.stones != null ? s.stones : 0, need = (s && s.need) || 20, lv = V && V.lv || 'A1', nx = LVS[lvn(lv) + 1], nw = nx ? STARS.filter(function (x) { return x.join === nx; }).map(function (x) { return x.t; }) : [];

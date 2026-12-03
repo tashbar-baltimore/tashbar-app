@@ -93,7 +93,7 @@
   function lab(c) { var g = S && GAMES[S.id]; if (!g || typeof g.label !== 'function') return String(c); try { var t = g.label(c, S.round && S.round.item); return t == null ? String(c) : String(t); } catch (e) { return String(c); } }
   /* input: 'world' (G-K2, 2026-12-03): the game's world IS the answer (aim at a star, tap it): the core draws no keys; the world calls api.pick(value) (the same check, pay and feedback as a key), gets the keys first (world.key(e, api)), and reports the on-screen size of what he answers (world.targetPx(), B4) */
   function worldy() { var g = S && GAMES[S.id]; return !!(g && g.input === 'world'); }
-  function pick(v) { var R = S && S.round; if (!R || R.lock || S.screen !== 'play' || v == null) return false; R.typed = String(v); submit(); return true; }
+  function pickAnswer(v) { var R = S && S.round; if (!R || R.lock || S.screen !== 'play' || v == null) return false; R.typed = String(v); submit(); return true; }
   function rightOf(lv, d) { var g = GAMES[S.id]; return String(g.answer(lvOf(lv), d)); }
   /* optional hooks a game may give (docs/games/CORE-API.md): mapTop(view) -> html or {html, say} at the top of the map screen; hud(round) ->
      html (button-kit pills) on the play screen's top bar; endLines(sum) -> plain lines on the round's end card. A hook that throws is skipped. */
@@ -398,7 +398,7 @@
       r.innerHTML = '<div class="tlg-world"></div><div class="tlg-ui"></div>'; document.body.appendChild(r); document.body.classList.add('tlg-on');
       r.addEventListener('click', onClick); document.addEventListener('keydown', onKey, true);
       S = { id: id, from: opts.from || '', onClose: opts.onClose, opened: Date.now(), push: false, screen: 'load', view: null, preview: !!opts.preview,
-        api: { flat: reduce(), reduce: reduce(), sfx: sfx, say: say, pick: pick, setFlat: function (f) { if (S) S.api.flat = !!f; } } };
+        api: { flat: reduce(), reduce: reduce(), sfx: sfx, say: say, pick: pickAnswer, setFlat: function (f) { if (S) S.api.flat = !!f; } } };
       world('mount', r.querySelector('.tlg-world'));
       paint(top(GAMES[id].name) + '<div class="tlg-panel"><h2>' + esc(GAMES[id].name) + '</h2><p>Getting your ' + w('trail') + ' ready…</p></div>');
       sfx('open');
@@ -411,7 +411,7 @@
     },
     close: function () { if (S) close(); },
     state: function () { return S; },
-    pick: function (v) { return !!S && pick(v); },   /* a world-input game's answer (tests and the world use it) */
+    pick: function (v) { return !!S && pickAnswer(v); },   /* a world-input game's answer (tests and the world use it) */
     isWorld: function () { return worldy(); },
     targetPx: function () { try { var gw = S && GAMES[S.id].world; return gw && gw.targetPx ? Number(gw.targetPx()) || 0 : 0; } catch (e) { return 0; } }
   };
