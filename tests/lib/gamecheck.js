@@ -102,7 +102,7 @@ async function page(pg) {
     for (const g of ids) {
       errs.length = 0;
       if (cdp && vp.width > 1000) try { await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 }); } catch (e) {}
-      const r = await pg.evaluate(async ([g, V0, PX, wide]) => {
+      let r; try { r = await pg.evaluate(async ([g, V0, PX, wide]) => {
         const out = { bad: [], m: {} }, bad = m => out.bad.push(m), sleep = ms => new Promise(x => setTimeout(x, ms)), Q = s => document.querySelector(s);
         const waitFor = async (fn, ms) => { const t = Date.now(); while (Date.now() - t < (ms || 5000)) { if (fn()) return true; await sleep(30); } return false; };
         const orig = window.google.script.run;
@@ -159,8 +159,8 @@ async function page(pg) {
         } catch (e) { bad('B6 the check could not play it: ' + String(e).slice(0, 160)); }
         finally { try { TLGAME.close(); } catch (e) {} window.google.script.run = orig; A.st = KEEP.st; A.view = KEEP.view; SRV.token = KEEP.tok; }
         return out;
-      }, [g, V[g], vp.px, vp.width > 1000]);
-      if (cdp) try { await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 }); } catch (e) {}
+      }, [g, V[g], vp.px, vp.width > 1000]); } catch (e) { r = { bad: ['B6 the check could not play it: ' + String(e).slice(0, 160)], m: {} }; }
+      finally { if (cdp) try { await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 }); } catch (e) {} }   /* the CPU is never left slowed */
       errs.forEach(e => r.bad.push('B6 page error: ' + e));
       const at = vp.width + 'px', known = (base[g] || {})[at] || [];
       r.bad.forEach(b => { const key = b.replace(/\b\d[\d.]*/g, '#'); seen[g + at + key] = 1; if (known.indexOf(key) < 0) fails.push('game checks: ' + g + ' at ' + at + ': ' + b); });

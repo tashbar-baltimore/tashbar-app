@@ -26,12 +26,13 @@
     line.guard = setTimeout(end, (line.dur + 1.5) * 1000);   /* the queue never sticks, even when speech gives no end */
     if (V.quiet) return setTimeout(end, line.dur * 1000);
     try {
-      if (line.clip) { var a = new Audio(line.clip); line.audio = a; a.onended = end; a.onerror = function () { line.clip = ''; speakText(line, end); }; a.play().catch(function () { line.clip = ''; speakText(line, end); }); return; }
+      if (line.clip) { var a = new Audio(line.clip), fell = false, fall = function () { if (fell) return; fell = true; line.clip = ''; try { a.pause(); } catch (e) {} speakText(line, end); };   /* once: a bad clip falls back to speech one time, never twice */
+        line.audio = a; a.onended = end; a.onerror = fall; try { var pr = a.play(); if (pr && pr.catch) pr.catch(fall); } catch (e) { fall(); } return; }
       speakText(line, end);
     } catch (e) { setTimeout(end, line.dur * 1000); }
   }
   function speakText(line, end) {
-    if (W.TLWorld && TLWorld.say) { try { TLWorld.say('', line.text, { force: true }); } catch (e) {} setTimeout(end, line.dur * 1000); return; }
+    if (W.TLWorld && TLWorld.say) { line.utt = true; try { TLWorld.say('', line.text, { force: true }); } catch (e) {} setTimeout(end, line.dur * 1000); return; }   /* utt set, so stopping it cancels the speech */
     if (!W.speechSynthesis) { setTimeout(end, line.dur * 1000); return; }
     var u = new SpeechSynthesisUtterance(line.text); u.rate = 1; u.onend = end; u.onerror = end; line.utt = u; speechSynthesis.cancel(); speechSynthesis.speak(u);
   }
@@ -46,10 +47,11 @@
   var TLVoice = {
     start: function () { V.t0 = now(); V.log = []; V.q = []; stopCur(); },
     say: function (text, o) { o = o || {}; if (!text) return 0; var line = { text: String(text), q: !!o.q, clip: o.clip || '', at: now(), stale: o.stale, dur: o.dur || est(text) };
-      if (line.q) { V.q = V.q.filter(function (l) { return l.q; }); if (V.cur && !V.cur.q) stopCur(); V.q.push(line); }   /* a question goes first: extra lines give way */
+      if (line.q) { if (V.cur && V.cur.q && V.cur.text === line.text) return V.cur.dur; V.q = []; if (V.cur) stopCur(); V.q.push(line); }   /* a question goes first: extra lines and any older question give way (never an old question over the new one) */
       else { if (V.q.some(function (l) { return l.text === line.text; }) || (V.cur && V.cur.text === line.text)) return 0; V.q.push(line); }   /* never the same line twice at once */
       pump(); return line.dur; },
     lead: function (text) { return Math.max(3, est(text)); },
+    /* call it right after say(text, { q: true }): the time the choices may arrive (the question now playing or waiting, then its lead) */
     answerAt: function (text) { var wait = V.q.filter(function (l) { return l.q; }).reduce(function (a, l) { return a + l.dur; }, 0) + (V.cur && V.cur.q ? Math.max(0, V.cur.dur - (now() - V.t0 - V.log[V.log.length - 1].t)) : 0);
       return now() + wait + TLVoice.lead(text); },
     busy: function () { return !!V.cur || V.q.length > 0; },
