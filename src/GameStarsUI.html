@@ -375,12 +375,12 @@
     var under = function (o) { if (!card) return false; var p = scr(o.s ? o.s.az : o.L.az, o.s ? o.s.alt : o.L.alt); return p && p[0] > card.left - 20 && p[0] < card.right + 20 && p[1] > card.top - 10 && p[1] < card.bottom + 70; };
     Object.keys(V.sp).forEach(function (key) {
       var o = V.sp[key], s = o.s, isUp = up(s, lv), inF = V.fl && V.fl.indexOf(s.f) >= 0, tgt = !!on[key] || (V.mode === 'fam' && on[s.f]);
-      var fl = Math.max(0, 1 - (t - o.flare) / 0.9), dm = Math.max(0, 1 - (t - o.dim) / 1.8), tw = 0.88 + 0.12 * Math.sin(t * 2.1 + s.az), focus = V.mode !== 'fam' && V.tg0 && V.tg0.id === key;
-      var size = (isUp ? (o.lit ? 46 : tgt ? (V.mode === 'fam' ? 26 : 40) : inF ? 20 : 12) : 6) * (1 + fl * 1.8) * tw;
+      var fl = Math.max(0, 1 - (t - o.flare) / 0.9), dm = Math.max(0, 1 - (t - o.dim) / 1.8), tw = 0.88 + 0.12 * Math.sin(t * 2.1 + s.az), focus = V.mode !== 'fam' && V.tg0 && V.tg0.id === key, shown0 = V.mode === 'shown' && V.light && V.light.indexOf(key) >= 0;
+      var size = (isUp ? (o.lit || shown0 ? 46 * (shown0 ? 1 + 0.15 * Math.sin(t * 7) : 1) : tgt ? (V.mode === 'fam' ? 26 : 40) : inF ? 20 : 12) : 6) * (1 + fl * 1.8) * tw;
       o.g.scale.set(size * wpp, size * wpp, 1); o.g.material.opacity = isUp ? (dm ? 0.45 : 1) : 0.3;
       o.g.material.color.set(dm ? '#ff8f80' : o.lit ? '#ffd76a' : '#e6ecff');
-      var rs = (focus ? 70 : fl ? 50 + fl * 60 : 0); o.ring.material.opacity = focus ? 0.9 : fl * 0.9; o.ring.scale.set(rs * wpp, rs * wpp, 1);
-      var shownS = V.mode === 'shown' && V.light && V.light.indexOf(key) >= 0, named = isUp && !under(o) && !(V.mode === 'star' && s.f !== V.zoom) && (shownS || (V.mode === 'star' && s.f === V.zoom && !V.hideNames) || V.mode === 'trace' && inF || (o.lit && V.mode !== 'fam') || (fl > 0 && !V.hideNames) || (dm > 0));
+      var rs = (focus || shown0 ? 70 : fl ? 50 + fl * 60 : 0); o.ring.material.opacity = focus || shown0 ? 0.9 : fl * 0.9; o.ring.scale.set(rs * wpp, rs * wpp, 1);
+      var shownS = shown0, named = isUp && !under(o) && !(V.mode === 'star' && s.f !== V.zoom) && (shownS || (V.mode === 'star' && s.f === V.zoom && !V.hideNames) || V.mode === 'trace' && inF || (o.lit && V.mode !== 'fam') || (fl > 0 && !V.hideNames) || (dm > 0));
       o.lb.visible = named; var lh = ((V.mode === 'star' || V.mode === 'trace') && tgt) || shownS ? P : 26, below = labelBelow(s);
       o.lb.center.set(0.5, below ? 1.25 : -0.25); o.lb.scale.set(lh * wpp * o.lb.userData.ar * 1.5, lh * wpp * 1.5, 1);
     });
@@ -529,7 +529,7 @@
           light.forEach(function (x) { var o = V.sp && V.sp[x]; if (o) o.flare = now + 0.3; });
           var s1 = BY[light[light.length - 1]]; V.hideNames = false;
           if (k === 'trace' && light.every(function (x) { return BY[x]; })) { V.mode = 'trace'; V.fl = light.map(function (x) { return BY[x].f; }).filter(function (f, i, a) { return a.indexOf(f) === i; }); frameView(); V.mode = 'shown'; }
-          else if (s1) { V.zoom = s1.f; V.mode = 'star'; frameView(); V.mode = 'shown'; }
+          else if (s1) { V.zoom = s1.f; V.mode = 'star'; frameView(); V.goal.fov = Math.max(V.goal.fov, 36); V.mode = 'shown'; }
         }
         V.pre = []; V.seq = []; built(); repaintFlat();
       },
