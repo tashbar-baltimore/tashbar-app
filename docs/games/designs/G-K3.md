@@ -25,7 +25,7 @@
 | LK.KRI.L03.01 | Kriyah 3-1: Kometz Katan | **not yet** (World 4 starts at L03.02): add a level | (Part 6 or a new part) |
 | LK.KRI.L03.02-.06 | Sneaky Patach, Mapik Hei, Sheva in the middle, tricky dots, cold reading | World 4, Tricky Dunes | yes (Part 6) |
 | LK.KRI.L03.07-.10 | Birchos Hashachar, Shema, Shemoneh Esrei, phrase reading | World 5, Siddur Springs (safe forms ה׳, אֱלֹקֵֽינוּ) | no |
-| LK.KRI.L04.01-.07 | Torah reading: the beat, tune marks, glued words, the tent mark, kings and servants, hear-look-fix, a new line | **not in Midbar Dash** | a later world, after the HoS decides (OPEN 3) |
+| LK.KRI.L04.01-.07 | Torah reading: the beat, tune marks, glued words, the tent mark, kings and servants, hear-look-fix, a new line | **no game: stays a lesson** (HoS 2026-12-03: "leave it off ... Leave it as a lesson") | no |
 
 World 6 (Chumash Camp, LK.CHU) is Chumash words, not kriyah: it overlaps row G-K2 (The Star Chart). Decide before G-K2 starts (OPEN 4).
 
@@ -49,11 +49,12 @@ No Divine Name (ה׳, אֱלֹקֵֽינוּ); no pasuk with it. The letters are
 
 ## Decided
 - No second kriyah game: Midbar Dash is the kriyah game, finished and brought up to 2.0 (it already covers ladder levels 1 to 3; starting over would waste days of work and the HoS's earlier feedback).
+- Torah reading (LK.KRI.L04.01-.07, the beat and the tune marks) stays a lesson; no game for now (HoS 2026-12-03). The game's last kriyah rung is LK.KRI.L03.10.
 - Worlds 5 and 6 (no recordings needed) can reach boys first, once the HoS says yes.
 - The HoS's earlier Midbar Dash feedback (2026-11-30 and 2026-12-01: the challenge, the mission, not the same run twice, the honey, stakes) goes on the TASTE LIST, so every game gets it.
 
 ## Open (for the HoS)
 1. The recordings: when can they be made (or may another rebbe with the same havara record them)?
 2. The look: Midbar Dash is painted 2D; does it keep its look whatever G-KIT's look sample decides?
-3. Torah reading (LK.KRI.L04, the beat and the tune marks): a 7th world of Midbar Dash, or a lesson only?
+3. ~~Torah reading (LK.KRI.L04)~~ Answered 2026-12-03: stays a lesson, no game for now.
 4. World 6 (Chumash words) or The Star Chart (G-K2) for shorashim and milim: which one?
