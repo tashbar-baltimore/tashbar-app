@@ -44,7 +44,7 @@ var GS_BANK = {
     ['recall', 'אֶרֶץ', 'land', 'd3'], ['recall', 'עֵץ', 'a tree', 'd3'], ['recall', 'מַיִם', 'water', 'w'],
     ['trace', 'עֵץ · שָׁמַיִם · אוֹר', 'light|sky|a tree', 'made'],
     ['trace', 'שָׁמַיִם · יוֹם · אֶרֶץ', 'day|sky|land', 'made'],
-    ['trace', 'שָׁמַיִם · לַיְלָה', 'night|sky', 'made'],
+    ['trace', 'עֵץ · לַיְלָה · שָׁמַיִם', 'night|sky|a tree', 'made'],
     ['find', 'אוֹר · עֵץ · יוֹם · אֶרֶץ · לַיְלָה', '1,3,5', 'every word made or named on Day 1'],
     ['find', 'עֵץ · יוֹם · אוֹר · אֶרֶץ', '1,4', 'every word made or named on Day 3'],
     ['find', 'יוֹם · שָׁמַיִם · לַיְלָה · אֶרֶץ', '2', 'every word made or named on Day 2']
@@ -56,7 +56,7 @@ var GS_BANK = {
     ['front', 'וּמַיִם', 'and water', 'ו', 'water'],
     ['trace', 'יוֹם · וְעֵץ', 'day|and|a tree', 'english'], ['trace', 'לַיְלָה · וְאֶרֶץ', 'night|and|land', 'english'],
     ['trace', 'עֵץ · וּמַיִם', 'a tree|and|water', 'english'],
-    ['trace', 'וְעֵץ', 'look at the first letter|find the hook|say and, then the word', 'steps'],
+    ['trace', 'וְעֵץ', 'find the hook ו in front|say and|say the word after it', 'steps'],
     ['find', 'וְלַיְלָה · אוֹר · וּמַיִם · יוֹם · וְעֵץ', '1,3,5', 'every word with the hook ו (and) in front'],
     ['find', 'עֵץ · וְאוֹר · שָׁמַיִם · יוֹם · וְאֶרֶץ', '2,5', 'every word with the hook ו (and) in front'],
     ['find', 'לַיְלָה · מַיִם · וְיוֹם · וְשָׁמַיִם', '3,4', 'every word with the hook ו (and) in front'],
@@ -92,9 +92,9 @@ var GS_BANK = {
     ['lit', 'וּלְכָל עוֹף הַשָּׁמַיִם', 'the sky', '3'],
     ['lit', 'וְאֵד יַעֲלֶה מִן הָאָרֶץ', 'the land', '4'],
     ['aim', 'יְהִי', 'let there be', 'said'], ['aim', 'וַיְהִי', 'and there was', 'happened'], ['aim', 'וַיֹּאמֶר', 'and said', 'talk'],
-    ['trace', 'וַיְהִי · אֶרֶץ', 'and there was|land', 'english'],
-    ['trace', 'וַיְהִי · לַיְלָה', 'and there was|night', 'english'],
-    ['trace', 'וַיְהִי · עֵץ', 'and there was|a tree', 'english'],
+    ['trace', 'וַיְהִי · אֶרֶץ · וְעֵץ', 'and there was|land|and|a tree', 'english'],
+    ['trace', 'וַיְהִי · לַיְלָה · וְאֶרֶץ', 'and there was|night|and|land', 'english'],
+    ['trace', 'וַיְהִי · עֵץ · וּמַיִם', 'and there was|a tree|and|water', 'english'],
     ['find', 'וַיְהִי עֶרֶב וַיְהִי בֹקֶר יוֹם שְׁלִישִׁי', '1,3', 'every word that means "and there was"'],
     ['find', 'יְהִי · וַיְהִי · עֵץ · וַיְהִי · וַיֹּאמֶר', '2,4', 'every word that means "and there was"'],
     ['find', 'וַיְהִי · עֵץ · יְהִי · לַיְלָה', '3', 'the word that means "let there be"']
@@ -153,7 +153,7 @@ var GS_BANK = {
     ['find', 'מַיִם · שָׁמַיִם · הַמַּיִם · הַשָּׁמַיִם', '1,3', 'every word that means water'],
     ['find', 'עֵץ · רָקִיעַ · פְּרִי · מְאֹרֹת', '2,4', 'every word for something up in the sky'],
     ['trace', 'פְּרִי · מְאֹרֹת · רָקִיעַ', 'a sky dome|fruit|lights in the sky', 'made'],
-    ['trace', 'זֶרַע · אוֹר', 'light|a seed', 'made'],
+    ['trace', 'זֶרַע · שָׁמַיִם · אוֹר', 'light|sky|a seed', 'made'],
     ['trace', 'פְּרִי · וְזֶרַע', 'fruit|and|a seed', 'english']
   ],
   /* B5 Chumash words 100, second night (LK.CHU.L03.07): the chapter's boss round. Recall only: every word by its place alone, the whole sky up. */
