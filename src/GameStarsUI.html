@@ -264,7 +264,9 @@
       needF = needF.filter(function (f, i) { return needF.indexOf(f) === i; });
       var cs = {}; all.concat(needF).forEach(function (f) { cs[f] = center(f, V.lv); });
       var near = all.filter(function (f) { return needF.indexOf(f) < 0; }).sort(function (p, q) { function dd(f) { return Math.min.apply(null, needF.map(function (n) { return Math.hypot((cs[f].az - cs[n].az) * Math.cos(D2R(cs[n].alt)), cs[f].alt - cs[n].alt); })); } return dd(p) - dd(q); });
-      V.fl = needF.concat(near.slice(0, Math.max(2, 4 - needF.length))); }
+      var pickF = needF.slice(); near.forEach(function (f) { if (pickF.length < 4 && famsFit(pickF.concat([f]), V.lv)) pickF.push(f); });
+      if (pickF.length === needF.length && near.length) pickF.push(near[0]);   /* always at least one other family to choose from */
+      V.fl = pickF; }
     frameView(); syncLamps(); built();
     if (V.S && V.S.flat) repaintFlat();
   }
@@ -303,14 +305,26 @@
       else if (t.kind === 'star') { var s0 = BY[t.id]; pts.push(s0); if (!V.hideNames) boxes.push([s0.az, s0.alt, boxW(s0.t, P), P * 1.5, labelBelow(s0) ? P * 1.2 : -P * 1.2]); }
       else { pts.push(t); var L = (V.lampList || []).filter(function (q) { return q.id === t.id; })[0]; if (L) boxes.push([L.az, L.alt, boxW(L.text, P, L.he), P * 1.5, P * 1.1]); } });
     if (!pts.length) return;
-    var base = pts[0].az; function un(az) { var d = az - base; while (d > 180) d -= 360; while (d < -180) d += 360; return base + d; }
-    var all = pts.map(function (q) { return [un(q.az), q.alt, 40, 40, 0]; }).concat(boxes.map(function (b) { return [un(b[0]), b[1], b[2], b[3], b[4]]; }));
-    var ca0 = all.reduce(function (a, q) { return a + q[1]; }, 0) / all.length, cosA = Math.cos(D2R(ca0)), R = freeRect();
-    function ext(k) { var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; all.forEach(function (q) { var X = q[0] * cosA * k, Y = -q[1] * k + q[4]; x0 = Math.min(x0, X - q[2] / 2); x1 = Math.max(x1, X + q[2] / 2); y0 = Math.min(y0, Y - q[3] / 2); y1 = Math.max(y1, Y + q[3] / 2); }); return [x0, x1, y0, y1]; }
-    var lo = 1, hi = small() ? 26 : 30; for (var it = 0; it < 22; it++) { var mid = (lo + hi) / 2, e = ext(mid); if (e[1] - e[0] <= R.w - 16 && e[3] - e[2] <= R.h - 16) lo = mid; else hi = mid; }   /* the most zoom (pixels a degree) that still fits */
-    var k = lo, e2 = ext(k), cxW = (e2[0] + e2[1]) / 2, cyW = (e2[2] + e2[3]) / 2, cz = cxW / (cosA * k), ca = -cyW / k;
+    var F0 = fitAll(pts.map(function (q) { return [q.az, q.alt, 40, 40, 0]; }).concat(boxes)), k = F0.k, cz = F0.cz, ca = F0.ca, R = freeRect();
     var fov = Math.max(10, Math.min(110, 2 * Math.atan((innerHeight / 2) / (k * 180 / Math.PI)) * 180 / Math.PI));
     V.goal = { az: cz, alt: ca, fov: fov, cx: (R.x0 + R.x1) / 2, cy: (R.y0 + R.y1) / 2 };
+  }
+  /* the most zoom (pixels a degree) at which every place and name fits the free part of the screen, and the middle of them */
+  function fitAll(list) {
+    var R = freeRect(), base = list[0][0]; function un(az) { var d = az - base; while (d > 180) d -= 360; while (d < -180) d += 360; return base + d; }
+    var all = list.map(function (b) { return [un(b[0]), b[1], b[2], b[3], b[4]]; }), ca0 = all.reduce(function (a, q) { return a + q[1]; }, 0) / all.length, cosA = Math.cos(D2R(ca0));
+    function ext(k) { var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; all.forEach(function (q) { var X = q[0] * cosA * k, Y = -q[1] * k + q[4]; x0 = Math.min(x0, X - q[2] / 2); x1 = Math.max(x1, X + q[2] / 2); y0 = Math.min(y0, Y - q[3] / 2); y1 = Math.max(y1, Y + q[3] / 2); }); return [x0, x1, y0, y1]; }
+    var lo = 1, hi = small() ? 26 : 30, fit = false; for (var it = 0; it < 22; it++) { var mid = (lo + hi) / 2, e = ext(mid); if (e[1] - e[0] <= R.w - 16 && e[3] - e[2] <= R.h - 16) { lo = mid; fit = true; } else hi = mid; }
+    var e2 = ext(lo); return { k: lo, fit: fit && lo > 2, cz: (e2[0] + e2[1]) / 2 / (cosA * lo), ca: -(e2[2] + e2[3]) / 2 / lo, cosA: cosA, un: un };
+  }
+  /* can these families be offered together: they fit the screen and no two names touch (a name may sit above its stars instead of below) */
+  function famsFit(list, lv) {
+    var P = px(), items = [], boxes = []; list.forEach(function (k) { var F = FAM[k]; FAM[k].stars.forEach(function (t) { if (up(BY[t], lv)) items.push([BY[t].az, BY[t].alt, 40, 40, 0]); }); items.push([F.az, nameBelow(F), boxW(skyName(k), P), P * 1.5, 0]); });
+    var f = fitAll(items); if (!f.fit) return false; var done = [];
+    return list.slice().sort(function (p, q) { return FAM[p].az - FAM[q].az; }).every(function (k) { var F = FAM[k], w = boxW(skyName(k), P), h = P * 1.5;
+      function box(top) { var X = f.un(F.az) * f.cosA * f.k, Y = -(top ? nameTop(F) : nameBelow(F)) * f.k; return [X - w / 2, X + w / 2, Y - h / 2, Y + h / 2]; }
+      function hits(b) { return done.some(function (d) { return b[0] < d[1] + 8 && b[1] > d[0] - 8 && b[2] < d[3] + 6 && b[3] > d[2] - 6; }); }
+      var b = box(false); if (hits(b)) b = box(true); if (hits(b)) return false; done.push(b); return true; });
   }
   function placeNames() {
     if (!V) return; V.nameUp = {}; if (V.mode !== 'fam' && V.mode !== 'trace') return; var P = px(), done = [];
@@ -349,8 +363,8 @@
       o.g.scale.set(size * wpp, size * wpp, 1); o.g.material.opacity = isUp ? (dm ? 0.45 : 1) : 0.3;
       o.g.material.color.set(dm ? '#ff8f80' : o.lit ? '#ffd76a' : '#e6ecff');
       var rs = (focus ? 70 : fl ? 50 + fl * 60 : 0); o.ring.material.opacity = focus ? 0.9 : fl * 0.9; o.ring.scale.set(rs * wpp, rs * wpp, 1);
-      var named = isUp && !under(o) && !(V.mode === 'star' && s.f !== V.zoom) && ((V.mode === 'star' && s.f === V.zoom && !V.hideNames) || V.mode === 'trace' && inF || (o.lit && V.mode !== 'fam') || (fl > 0 && !V.hideNames) || (dm > 0));
-      o.lb.visible = named; var lh = (V.mode === 'star' || V.mode === 'trace') && tgt ? P : 26, below = labelBelow(s);
+      var shownS = V.mode === 'shown' && V.light && V.light.indexOf(key) >= 0, named = isUp && !under(o) && !(V.mode === 'star' && s.f !== V.zoom) && (shownS || (V.mode === 'star' && s.f === V.zoom && !V.hideNames) || V.mode === 'trace' && inF || (o.lit && V.mode !== 'fam') || (fl > 0 && !V.hideNames) || (dm > 0));
+      o.lb.visible = named; var lh = ((V.mode === 'star' || V.mode === 'trace') && tgt) || shownS ? P : 26, below = labelBelow(s);
       o.lb.center.set(0.5, below ? 1.25 : -0.25); o.lb.scale.set(lh * wpp * o.lb.userData.ar * 1.5, lh * wpp * 1.5, 1);
     });
     Object.keys(V.fams).forEach(function (fk) { var f = V.fams[fk], show0 = V.fl && V.fl.indexOf(fk) >= 0 && (V.mode === 'fam' || V.mode === 'trace'), isT = V.mode === 'fam' && on[fk], foc = V.mode === 'fam' && V.tg0 && V.tg0.id === fk;
@@ -429,8 +443,8 @@
       var o = V.sp2[s.t] || {}, tgt = !!on[s.t] || (V.mode === 'fam' && on[s.f]), r = (o.lit ? 10 : tgt ? 8 : 4) * dpr, gr = x.createRadialGradient(X, Y, 0, X, Y, r * 3);
       gr.addColorStop(0, '#fff'); gr.addColorStop(0.3, o.lit ? 'rgba(255,215,106,.95)' : 'rgba(220,230,255,.85)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.beginPath(); x.arc(X, Y, r * 3, 0, 7); x.fill();
       if (V.tg0 && V.tg0.id === s.t) { x.strokeStyle = '#ffd66e'; x.lineWidth = 4 * dpr; x.beginPath(); x.arc(X, Y, r * 3.4, 0, 7); x.stroke(); }
-      var named = (V.mode === 'star' && s.f === V.zoom && !V.hideNames) || (V.mode === 'trace' && V.fl.indexOf(s.f) >= 0) || (o.lit && V.mode !== 'fam');
-      if (named) text(s.t, X, Y + (labelBelow(s) ? 1 : -1) * px() * 1.2 * dpr, (V.mode === 'star' || V.mode === 'trace') && tgt ? px() : 24, '#fff6dc'); });
+      var named = (V.mode === 'shown' && V.light && V.light.indexOf(s.t) >= 0) || (V.mode === 'star' && s.f === V.zoom && !V.hideNames) || (V.mode === 'trace' && V.fl.indexOf(s.f) >= 0) || (o.lit && V.mode !== 'fam');
+      if (named) text(s.t, X, Y + (labelBelow(s) ? 1 : -1) * px() * 1.2 * dpr, ((V.mode === 'star' || V.mode === 'trace') && tgt) || V.mode === 'shown' ? px() : 24, '#fff6dc'); });
     Object.keys(FAM).forEach(function (fk) { if (V.fl.indexOf(fk) < 0 || !(V.mode === 'fam' || V.mode === 'trace')) return; var F = FAM[fk], q = P(F.az, nameAlt(F));
       if (V.mode === 'fam' && V.tg0 && V.tg0.id === fk) { x.strokeStyle = '#ffd66e'; x.lineWidth = 4 * dpr; var bw = boxW(skyName(fk), px()) * dpr; x.strokeRect(q[0] - bw / 2, q[1] - px() * 0.75 * dpr, bw, px() * 1.5 * dpr); }
       text(skyName(fk), q[0], q[1], V.mode === 'fam' ? px() : 22, '#ffd27a'); });
@@ -488,7 +502,7 @@
       },
       answer: function (r) {
         if (!V) return; var it = r.item, d = it.d || [], k = d[0], a = String(it.a), now = V.S ? V.S.time || 0 : 0, st = TLGAME.state(), picked = st && st.round ? String(st.round.typed || '') : '';
-        var P0 = parts(a), light = k === 'trace' ? a.split('|') : P0 ? P0.pre.concat([P0.base]) : [];
+        var P0 = parts(a), light = k === 'trace' ? a.split('|') : P0 ? P0.pre.concat([P0.base]) : []; V.light = light;
         if (r.ok) {
           light.forEach(function (x) { var o = V.sp && V.sp[x]; if (o) { o.lit = 1; o.flare = now; } V.sp2[x] = { lit: 1 }; });
           V.bends = Math.min(ROAD.length, (r.stones || V.bends + 1)); lines(); V.mode = ''; V.tg0 = null;
@@ -496,7 +510,9 @@
         } else {
           var pp = parts(picked); (pp ? pp.pre.concat([pp.base]) : picked.split('|')).forEach(function (x) { var o = V.sp && V.sp[x]; if (o) o.dim = now; });
           light.forEach(function (x) { var o = V.sp && V.sp[x]; if (o) o.flare = now + 0.3; });
-          var s1 = BY[light[light.length - 1]]; if (s1) { V.zoom = s1.f; V.mode = 'star'; V.hideNames = false; frameView(); V.mode = ''; }
+          var s1 = BY[light[light.length - 1]]; V.hideNames = false;
+          if (k === 'trace' && light.every(function (x) { return BY[x]; })) { V.mode = 'trace'; V.fl = light.map(function (x) { return BY[x].f; }).filter(function (f, i, a) { return a.indexOf(f) === i; }); frameView(); V.mode = 'shown'; }
+          else if (s1) { V.zoom = s1.f; V.mode = 'star'; frameView(); V.mode = 'shown'; }
         }
         V.pre = []; V.seq = []; built(); repaintFlat();
       },
