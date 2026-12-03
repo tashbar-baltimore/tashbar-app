@@ -2,7 +2,7 @@
 
 One page for the whole Games Sprint. `docs/games/BOARD.md` stays the claim list; this page is the picture and the plan. The Games Lead updates it every time it wakes (a docs-only pull request).
 
-_Last updated: 2026-12-03 06:55 UTC (Games Lead, https://claude.ai/code/session_01HB2X6dju1k1d2KwyeKQtWZ)._01HB2X6dju1k1d2KwyeKQtWZ): moved to master prompt 2.0._01HB2X6dju1k1d2KwyeKQtWZ): the HoS's answers of 2026-12-03 (own guide per game; English first; Kodesh after the new rules; brachos waits)._01HB2X6dju1k1d2KwyeKQtWZ)._
+_Last updated: 2026-12-03 09:40 UTC (Games Lead, https://claude.ai/code/session_01HB2X6dju1k1d2KwyeKQtWZ)._01HB2X6dju1k1d2KwyeKQtWZ)._01HB2X6dju1k1d2KwyeKQtWZ): moved to master prompt 2.0._01HB2X6dju1k1d2KwyeKQtWZ): the HoS's answers of 2026-12-03 (own guide per game; English first; Kodesh after the new rules; brachos waits)._01HB2X6dju1k1d2KwyeKQtWZ)._
 
 ## Games Lead handoff (master prompt 2.0, Part 6b)
 ROW: none (Games Lead: the one picture and the plan; not a game row) · WORK BRANCH: claude/fervent-archimedes-ky8yto (docs-only pull requests, each merged) · GATE REACHED: n/a
@@ -59,13 +59,13 @@ Paste the starter in `docs/games/START.md` and set its last line, for example:
 | Game | What it is | Kind of play | Live? | Where a boy opens it | Owner | Waiting for |
 |---|---|---|---|---|---|---|
 | **The Sky Bridges** (G-CORE, G-E1G) | math facts: +, -, ×, ÷ in 6 chapters | building a path of stones up a mountain | **LIVE** | his Math line on today's list; the end of a facts lesson; Independent Study; the Game Pavilion | (done) | nothing |
-| **The Word Tower** (G-E1W) | sight words, spelling, word parts, meanings, synonyms, roots | lock-and-key escape room in an old tower | **LIVE** (#1284, #1287, #1292) | the end of a word lesson; Independent Study; the Game Pavilion | (done) | nothing |
+| **The Word Tower** (G-E1W) | sight words, spelling, word parts, meanings, synonyms, roots | lock-and-key escape room in an old tower | **LIVE** (#1284, #1287, #1292); 2.0 doors #1321 open | the end of a word lesson; Independent Study; the Game Pavilion | (done) | nothing |
 | **My Kingdom** (G-META) | every game's island, lit by mastery | a map he fills in | **LIVE** | inside the games | (done) | nothing |
 | **The teacher's gap map** (G-GAPMAP) | who is stuck where, most-missed items | staff screen | **LIVE** | staff portal | (done) | nothing |
 | **Staff: Curriculum › Games** | any game, every level open, nothing saved | | **LIVE** | staff portal | (done) | nothing |
-| **Games on the ladder** (G-SWITCH) | each level shows on its ladder rung (#1291); the game is the review (#1289, live) | | #1291 open | | session 015qUdthhPzvE42bTnPu9xcT | main's broken test (fix #1305 in tests) |
-| **The kit** (G-KIT) | the shared director, 3D world, voice, checks; two look samples for the HoS | | building | | session 01DTZeS7e71Nio4udS | its build; then the HoS picks the look |
-| **Midbar Dash** (G-K3, kriyah) | the kriyah game: letters, nekudos, blending, tricky rules, siddur | running through the midbar | not live: **hold** for the HoS (#925; part 2 merged into it) | will be: Game Pavilion, a teacher's game line, the end of a kriyah lesson | session 01HB2X6bqwLYos2DA3Q9ij6w | up to date with main, on the game core and the kriyah ladder, Kometz Katan added (today); now: its tests, then **the recordings**, then the HoS's look and yes |
+| **Games on the ladder** (G-SWITCH) | each level shows on its ladder rung (#1291); review every 7 days (#1298) | | open: #1291, #1298 | | session 015qUdthhPzvE42bTnPu9xcT | main's red test (#1305) |
+| **The kit** (G-KIT) | the shared director, 3D world, voice and checks on every game | | **open: #1322** (the HoS picked look A, the painted look) | | session 012aQwkz9B1hYghUaQ3RKNTm (took over 07:22) | main's red test (#1305), then its own tests |
+| **Midbar Dash** (G-K3, kriyah) | the kriyah game: letters, nekudos, blending, tricky rules, siddur | running through the midbar | not live: **hold** for the HoS (#925) | will be: Game Pavilion, a teacher's game line, the end of a kriyah lesson | session 01HB2X6bqwLYos2DA3Q9ij6w | its own checks pass; the full run waits for main's fix (#1305); then **the recordings**, then the HoS's look and yes |
 | **The Harbour Pilot** (G-E1X) | Grades 5-8 math gaps | steering a boat through a harbour | building | will be: Math line | session 01Ranvkmy5psGMsrkjXpFFHv | gate 2 waits for the look |
 | **The Switch Yard** (G-E3) | grammar, sentence parts, sound patterns | running a train yard | building | | session 01L63dibSnxZk2GaHkQW2cSE | the look |
 | **Snowline** (G-E2) | English phonics | skiing | building | | session 019CjfB6BY21wXNDRp | the look |
@@ -80,10 +80,10 @@ Paste the starter in `docs/games/START.md` and set its last line, for example:
 
 | What | Stuck because | The one thing |
 |---|---|---|
-| Every pull request (main is red) | a test of the Independent Study review fails on main | #1305 fixes it; it is in its tests now |
+| **8 game pull requests wait in line** (#1322 the kit, #1323 and #1311 and #1300 new answer kinds, #1319 game music, #1321 Word Tower doors, #1291 and #1298 ladder and review, plus Midbar Dash #925) | main's Independent Study review test fails, so every full test run fails | #1305 fixes it; part 1 passed, part 2 is running again (it failed once on an unrelated Sky Bridges map check that passes elsewhere). When it is live, each owner re-runs once |
 | Midbar Dash | the rebbe's recordings | Rabbi Khaver records the 272 clips (the list was emailed 2026-12-03) |
-| Every new game's gate 2 | the HoS has not picked the look yet | G-KIT's two look samples, then the HoS picks |
 | Any pull request's test run | flaky test `keser/tests/signin.js` | a one-line fix under `keser/` with a Keser approver: HoS question 2 |
+| Quiet rows to watch: The Harbour Pilot (last push 05:57), The Switch Yard (07:06) | no commit for 2+ hours | the coordinator lists them as "TAKE OVER FIRST" if they stay quiet |
 
 ## Questions only the HoS can answer
 
