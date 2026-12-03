@@ -39,7 +39,7 @@ function setup(o) {
     const pick = ok => pg.evaluate(ok => { const R = TLGAME.state().round, c = ok ? String(R.item.a) : R.choices.filter(x => x !== String(R.item.a))[0]; document.querySelector('#tlg [data-tlg="c"][data-c="' + R.choices.indexOf(c) + '"]').click(); }, ok);
     const open = async (preview) => { await pg.evaluate(() => { try { TLGAME.close(); } catch (e) {} }); await pg.waitForTimeout(150); await pg.evaluate(p => TLGAME.open('snow', p ? { from: 'look', preview: 'staff' } : { from: 'look' }), preview); };
     /* 1. the story (a boy's first visit), then his map */
-    if (!ONLY.length) {
+    if (!ONLY.length || ONLY.includes('map')) {
     await pg.evaluate(setup, { v: V0, p: false });
     await pg.evaluate(V0 => { const V = JSON.parse(JSON.stringify(V0)); V.placed = false; const run = window.google.script.run; window.google.script.run = new Proxy({}, { get(_, k) { const f = run[k]; if (k === 'withSuccessHandler') return okf => ({ withFailureHandler: () => ({ gcMine: () => setTimeout(() => okf(V), 20) }) }); return f; } }); TLGAME.open('snow', { from: 'look' }); window.google.script.run = run; }, V0);
     await pg.waitForSelector('#tlg [data-tlg="go"]'); await shot('01-story');
