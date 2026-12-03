@@ -25,12 +25,19 @@
 
 ## Audit (HoS 2026-12-03: "more useful, more effective ... launchable ... don't boast ... so clear, so clean")
 Done in this pass: order for a stranger (what it is, programs, how it works, at his level, who it helps, then Look inside, then sign in); about half the words; no emoji; plain tab names without counts; no words about how it was made; the Keser Girls door in Sign in.
+Done in the second pass (2026-12-03):
+- **See it** near the top: four real pieces that open with no sign-in (2.0 Kindergarten Numbers, 2.0 Kindergarten Kriyah, Spark Path: Electricity at `/pages/spark/`, Code Aleph Book 1 Chapter 1; the last shows only when the reader is on the site). No screenshots are stored.
+- A picture on every program card from `art/pics/` (boys and men only; Keser's card has a picture with no people); the Code Aleph Book 1 cover loads from the reader and hides if it is missing.
+- **Being worked on** shows the area and a plain summary per item (ids and numbers taken out, team-only items left out), newest first, at most 30, with the date, plus the last 10 that went live.
+- **How it teaches:** one compact section with a real example each (an "I can" line from `src/U_G4_READ_BOOKS.html`, the proven order, The Sky Bridges, his own level, a real "How to do it" box). It replaces the old "How it works" and "At his level".
+- **Faster first load:** `data.json` and the GitHub lists load only when the visitor nears Look inside or opens the work tab.
+- The Code Aleph reader shows English lines that start with a Hebrew name left to right (`tools/aleph-reader.js`).
+
 Still to do, in order:
-1. **Show the product.** A stranger never sees a lesson or a game. Add three real pictures (a lesson, The Sky Bridges, the teacher's Today page) made from a made-up school, and a "Try a lesson" demo that needs no sign-in.
-2. **One sample per program:** a short look (picture or demo link) on each program card, and the Code Aleph Book 1 cover on its card.
-3. **Look inside for strangers:** "Being worked on" shows raw work titles; show the area and a plain one-line summary instead, newest first.
-4. **A page per method** (one skill per lesson, the proven order, visual support, levels and placement, read-aloud and calm mode) with one real example each.
-5. **Speed:** the page loads 270 KB of data before the tabs draw; load each tab's part when it is opened.
+1. **Try a lesson as a boy:** a demo boy (made-up, nothing saved to records) so a visitor can play a real 1.0 lesson in each grade without signing in. Needs app code in `src/` (a guest sign-in on the server and a demo path in the boy page); its own pull request.
+2. **Three pictures of the product** (a lesson, The Sky Bridges, the teacher's Today page) can come only from that demo, live, since the project stores no screenshots.
+3. **A page per method** (visual support, placement, read-aloud and calm mode) with one real example each, if the short section is not enough.
+4. **Speed, part 2:** split `data.json` per tab; the Code Aleph cover (about 2.5 MB PNG) should get a small web copy in the reader build.
 
 ## Next layers (in order; each its own small pull request)
 1. **A real look at each program without signing in:** a demo boy (made-up, no records saved) so a visitor can play a sample lesson in each grade, and 2.0 / Keser look links on their cards. (Today Preview needs a staff sign-in.)
