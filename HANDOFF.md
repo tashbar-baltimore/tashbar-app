@@ -1,4 +1,4 @@
-ROW: G-E5 · WORK BRANCH: claude/work-game-G-E5-1 · GATE REACHED: 0 (gate 1: reviews 1 and 2 failed and were fixed; review 3 failed (E2 input, story too close to Sky Bridges) and was fixed; review 4 failed (places table vs move lists, picture rule, B4 wording, a false reason) and was fixed; review 5 failed on one point (179 + 1 left out) and was fixed; review 6 failed on 4 small points (J4 tile count, answer clock, a wording slip, a count) and was fixed; review 7 failed (boss weighting vs the core, boss in one place) and was fixed; review 8 failed (boss length vs the core's 20-right rule) and was fixed; review 9 running)
+ROW: G-E5 · WORK BRANCH: claude/work-game-G-E5-1 · GATE REACHED: 1 (design page passed gate 1 on fresh review 9, 2026-12-03; reviews 1-8 failed and every fix is in the page)
 
 DONE
 - Claimed G-E5 (lock claude/claim-game-G-E5, 2026-12-03 06:02 UTC).
@@ -7,7 +7,6 @@ DONE
 - Server side for chapter 1: src/GameYard.js (13 levels B1-B4, E1-E3, C1-C2, J1-J4; 16,075 items) and tests/lib/gameyard.js (every answer worked two ways, 54 lesson examples, ladder order, refusals, masters). Passes locally. NOT yet registered in tests/run.js and NOT on main: a game with masters but no page would put a broken line on boys' lists; register both together with the page (gate 3).
 
 NEXT
-1. Gate 1 review 3 (fresh reviewer); fix what it finds, review again with a new reviewer until PASS.
 2. When G-KIT lands: the core inputs build (counting pegs), tag (hook tags), order (tap four in order) as one small core pull request with tests; free pad for the slip.
 3. Wait for G-KIT (the director, the world, the voice, gamecheck.js) before gate 2: the 30-second sample is the Quarry Wagons scene (design page, scene 1).
 
