@@ -1,132 +1,197 @@
 <script>
-/* GameTowerUI.html: THE WORD TOWER, the boy's world (Games Sprint row G-E1W, 2026-12-03; design docs/games/designs/G-E1W.md; server:
-   src/GameTower.js). A lock-and-key puzzle, indoors: the great clock of the Word Tower stopped and every door locked itself. Reb Shimon the
-   Keeper has a ring of keys, but only a sharp reader can tell which key fits. Each lock shows its words on the card; the keys hang on the ring
-   (the core's choice tiles). The right key flies into the keyhole and turns, a tumbler light snaps on, and 20 tumblers swing the vault door
-   open on the room behind it. Every room has a new kind of key: plain keys (snap words), letter keys (spelling), split keys (word parts), clue
-   keys (meaning from the sentence), twin and mirror locks (same and opposite), root keys (Greek and Latin roots). A miss never breaks the
-   story: the key will not turn, slides back, the right word and WHY show for 2 seconds, and that lock comes back soon.
+/* GameTowerUI.html: THE WORD TOWER, the boy's world (Games Sprint row G-E1W, 2026-12-03; design docs/games/designs/G-E1W.md, master prompt 2.0;
+   server: src/GameTower.js). A lock-and-key puzzle, indoors: the great clock of the Word Tower stopped and every door locked itself. Reb Shimon
+   the Keeper has a ring of keys, but only a sharp reader can tell which key fits. Each lock shows its words on the card; the keys hang on the
+   ring (the core's choice tiles). The right key flies into the keyhole and turns, a tumbler light snaps on, and the tumblers swing the vault
+   door open. Nine rooms, one rung of the reading ladder each, and each with its own move: snap on the ending (Gate Hall), catch it in a flash
+   (Snap Stair), name the group or find the odd one (Sorting Hall), cut the missing tile (Scribe's Room), join or split the key (Workshop), find
+   the saying (Saying Room), twin and mirror (Hall of Mirrors), set the root's gear (Clock Room), light the two lenses of a comparison (Lantern
+   Room). A miss never breaks the story: the key will not turn, slides back, the right word and WHY show for 2 seconds, and that lock comes back.
    Drawn in code on one canvas (a perspective vault door with depth, nothing downloaded); the flat face-on door runs for "reduce motion" and on
    a slow Chromebook (it switches by itself when frames get slow). No people in the world drawing, no words in the picture, nothing that looks
    like another religion's building (round arches, plain windows, no crossed bars). No double slash in this file (HtmlService rule). */
 (function () {
   if (!window.TLGAME || window.TLGAME.has('tower')) return;
+  (function () {   /* the Snap Stair's flash: the word shows for 1.2 seconds, then the keyhole goes dark (the move itself, so it runs with reduce motion too) */
+    var st = document.createElement('style');
+    st.textContent = '@keyframes twfl{0%,80%{opacity:1}100%{opacity:0}}.tw-flash{display:inline-block;font-size:1.5em;font-weight:800;letter-spacing:.03em;animation:twfl 1.5s forwards}';
+    document.head.appendChild(st);
+  })();
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function rnd(n) { return Math.floor(Math.random() * n); }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = rnd(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  var AT = { gap: 1, part: 2, clue: 1, twin: 2, root: 2, rootw: 1 }, CH = { gap: [1, 2, 3], part: [2, 3, 4], clue: [1, 2, 3, 4], twin: [2, 3, 4, 5], root: [2, 3, 4, 5], rootw: [1, 2, 3, 4] };
+  var AT = { end: 2, endw: 2, flash: 1, spell: 1, name: 1, odd: 4, tile: 3, part: 2, pmean: 1, lit: 0, say: 1, twin: 2, pair: 1, root: 2, rootw: 1, pairf: 1, fkind: 1, fmean: 1 };
+  var CH = { end: [2, 3, 4], endw: [2, 3, 4], flash: [1, 2, 3], spell: [1, 2, 3], name: [1, 2, 3], odd: [4, 1, 2, 3], tile: [3, 4, 5], part: [2, 3, 4], pmean: [1, 2, 3],
+    lit: [0, 1, 2], say: [1, 2, 3], twin: [2, 3, 4, 5], pair: [1, 2, 3], root: [2, 3, 4, 5], rootw: [1, 2, 3, 4], pairf: [1, 2, 3], fkind: [1, 2, 3], fmean: [1, 2, 3] };
   function opOf(lv) { return typeof lv === 'object' && lv ? lv.op : (lvObj(lv) || {}).op; }
   function lvObj(id) { var S = window.TLGAME.state(); if (!S || !S.view) return null; return S.view.levels.filter(function (l) { return l.id === id; })[0] || null; }
-  function right(it) { return String(it.d[AT[it.op]]); }
+  /* a door with locks of several kinds (op 'mix') starts each lock with its kind: N() gives the lock's own kind and its words */
+  function N(it) { var op = it.op || opOf(it.lv), d = it.d || []; if (op === 'mix') { op = d[0]; d = d.slice(1); } return { lv: it.lv, op: op, d: d }; }
+  function right(it) { var n = N(it); return String(n.d[AT[n.op]]); }
   /* what each word part means (the core of the Workshop's teaching) */
   var PM = { 'un-': 'not, or undo', 're-': 'again', 'dis-': 'not, or the opposite', 'mis-': 'wrong or badly', 'pre-': 'before', 'non-': 'not or without', 'over-': 'too much',
-    '-ful': 'full of', '-less': 'without', '-er': 'a person who', '-ly': 'in a ... way', '-able': 'can be', '-ness': 'being, or how it feels' };
-  function joined(d) { var p = d[2].replace('-', ''); return d[5] === 'suf' ? d[1] + p : p + d[1]; }
-  function partOf(d, p) { return d[5] === 'suf' ? d[1] + ' + ' + p : p + ' + ' + d[1]; }
+    '-ful': 'full of', '-less': 'without', '-er': 'a person who', '-ly': 'in a ... way', '-able': 'can be', '-ness': 'being, or how it feels', 'no part': 'the plain word, with nothing added' };
+  var EM = { '-s': 'now, or more than one', '-ed': 'it already happened', '-ing': 'it is happening right now' };
+  function joined(d) { if (d[2] === 'no part') return d[1]; var p = d[2].replace('-', ''); return d[5] === 'suf' ? d[1] + p : p + d[1]; }
+  function partOf(d, p) { if (p === 'no part') return d[1]; return d[5] === 'suf' ? d[1] + ' + ' + p : p + ' + ' + d[1]; }
   function fill(s, w) { return s.replace('_', w); }
+  function endFill(d, e) { return fill(d[0], e.replace('-', '')); }
   function starWord(s) { var m = /\*([^*]+)\*/.exec(s); return m ? m[1] : ''; }
   function plain(s) { return s.replace(/\*/g, ''); }
+  function lit(s) { return esc(s).replace(/\*([^*]+)\*/, '<mark>$1</mark>'); }
   function markRoot(word, root) { var i = word.toLowerCase().indexOf(root.toLowerCase()); return i < 0 ? esc(word) : esc(word.slice(0, i)) + '<mark>' + esc(word.slice(i, i + root.length)) + '</mark>' + esc(word.slice(i + root.length)); }
   function rootLv() { return lvObj('R1') && lvObj('R2') ? lvObj('R1').items.concat(lvObj('R2').items) : []; }
-  function sameRoot(it) { var r = it.op === 'rootw' ? it.d[5] : it.d[1], w = it.op === 'rootw' ? it.d[1] : it.d[0]; return rootLv().filter(function (d) { return d[1] === r && d[0] !== w; }).map(function (d) { return d[0]; }); }
+  function sameRoot(n) { var r = n.op === 'rootw' ? n.d[5] : n.d[1], w = n.op === 'rootw' ? n.d[1] : n.d[0]; return rootLv().filter(function (d) { return d[1] === r && d[0] !== w; }).map(function (d) { return d[0]; }); }
   function rootOf(w) { var m = rootLv().filter(function (d) { return d[0] === w; })[0]; return m ? m[1] : ''; }
   function spell(w) { return String(w).split('').join('-'); }
+  function simile(p) { return / like /.test(' ' + p + ' ') || /\bas \w+ as\b/.test(p); }
   function reviewItem(it) { var R = (window.TLGAME.state() || {}).round; return !!(R && R.lv && it.lv !== R.lv); }
   function review(it) { var R = (window.TLGAME.state() || {}).round, l = lvObj(it.lv); return R && R.mode === 'play' && R.lv && it.lv !== R.lv && l ? 'Review lock (' + l.name + '): ' : ''; }
-  function lvKind(it) { return it.lv.charAt(0); }   /* T snap words, L spelling, P parts, V clue words, S twin and mirror, R roots */
 
   /* ---------- the lock on the card ---------- */
-  function show(it) { var o = show0(it); if (o.tag) o.tag = review(it) + o.tag; return o; }
-  function show0(it) {
-    var d = it.d, k = lvKind(it);
-    if (it.op === 'gap') { var p = d[0].split('_'); return { html: esc(p[0]) + '{in}' + esc(p[1]), long: true, tag: k === 'T' ? 'Plain lock' : 'Letter lock: check every letter', say: d[0].replace('_', 'blank') }; }
-    if (it.op === 'part') return { html: 'Make a word that means <mark>' + esc(d[0]) + '</mark><br>' + (d[5] === 'suf' ? esc(d[1]) + ' + {in}' : '{in} + ' + esc(d[1])), long: true, tag: 'Split key: pick the missing half', say: 'Make a word that means ' + d[0] + '. ' + (d[5] === 'suf' ? d[1] + ' plus what?' : 'What plus ' + d[1] + '?') };
-    if (it.op === 'clue') { var w = starWord(d[0]); return { html: esc(d[0]).replace(/\*([^*]+)\*/, '<mark>$1</mark>') + '<br><b>' + esc(w) + '</b> means {in}', long: true, tag: 'Clue lock: use the clue words', say: plain(d[0]) + ' What does ' + w + ' mean?' }; }
-    if (it.op === 'twin') { var same = d[1] === 'same'; return { html: '<b>' + esc(d[0]) + '</b> ' + (same ? '=' : '⇄') + ' {in}', tag: same ? 'Twin lock: same meaning' : 'Mirror lock: the opposite', say: same ? 'Twin lock. Which word means the same as ' + d[0] + '?' : 'Mirror lock. Which word means the opposite of ' + d[0] + '?' }; }
-    if (it.op === 'root') return { html: markRoot(d[0], d[1]) + '<br><b>' + esc(d[1]) + '</b> means {in}', long: true, tag: 'Root key', say: 'In the word ' + d[0] + ', what does ' + d[1] + ' mean?' };
-    if (it.op === 'rootw') return { html: 'Which word has a root that means <mark>' + esc(d[0]) + '</mark>?<br>{in}', long: true, tag: 'Clock key: find the root', say: 'Which word has a root that means ' + d[0] + '?' };
+  function show(it) { var o = show0(N(it)); if (o.tag) o.tag = review(it) + o.tag; return o; }
+  function show0(n) {
+    var d = n.d, op = n.op, p;
+    if (op === 'end') { p = d[0].split('_'); return { html: esc(p[0]) + '{in}' + esc(p[1]), long: true, tag: 'Snap on the ending', say: d[0].replace('_', ', blank,') }; }
+    if (op === 'endw') return { html: '<b>' + esc(d[0]) + '</b> = ' + esc(d[1]) + ' + {in}', tag: 'Word sum: pull off the ending', say: d[0] + ' is ' + d[1] + ' plus what?' };
+    if (op === 'flash') return { html: '<span class="tw-flash">' + esc(d[0]) + '</span><br>Which one did you see? {in}', tag: 'Catch it in a flash', say: 'Look fast! Which one did you see?' };
+    if (op === 'spell') { p = d[4].split('_'); return { html: esc(p[0]) + '{in}' + esc(p[1]), long: true, tag: 'Spelling lock: which key is spelled right?', say: 'Spell the word ' + d[0] + '. ' + fill(d[4], d[0]) }; }
+    if (op === 'name') return { html: '<b>' + esc(d[0].split(', ').join(' · ')) + '</b><br>They are all {in}', tag: 'Hang the label on the ring', say: d[0] + '. What group are they all in?' };
+    if (op === 'odd') return { html: 'Three keys belong together. Which one does not belong? {in}', long: true, tag: 'Find the lost key', say: 'Which word does not belong with the others?' };
+    if (op === 'tile') { p = d[1].split('_'); return { html: '<span style="font-size:1.4em;letter-spacing:.04em">' + esc(p[0]) + '{in}' + esc(p[1]) + '</span><br><small>' + esc(d[2]) + '</small>', tag: 'Cut the missing tile', say: d[0] + '. ' + d[2] + '. Which letters are missing?' }; }
+    if (op === 'part') return { html: 'Make a word that means <mark>' + esc(d[0]) + '</mark><br>' + (d[5] === 'suf' ? esc(d[1]) + ' + {in}' : '{in} + ' + esc(d[1])), long: true, tag: 'Join the split key', say: 'Make a word that means ' + d[0] + '. ' + (d[5] === 'suf' ? d[1] + ' plus what?' : 'What plus ' + d[1] + '?') };
+    if (op === 'pmean') return { html: '<b>' + esc(d[0]) + '</b> means {in}', tag: 'Split the key: what does it mean?', say: 'What does ' + d[0] + ' mean?' };
+    if (op === 'lit') return { html: 'Which one is a saying? It does not mean its own words. {in}', long: true, tag: 'Find the saying', say: 'Which one is a saying?' };
+    if (op === 'say') return { html: lit(d[0]) + '<br><b>' + esc(starWord(d[0])) + '</b> means {in}', long: true, tag: 'What the saying really means', say: plain(d[0]) + ' What does it really mean?' };
+    if (op === 'twin') { var same = d[1] === 'same'; return { html: '<b>' + esc(d[0]) + '</b> ' + (same ? '=' : '⇄') + ' {in}', tag: same ? 'Twin mirror: the same meaning' : 'Mirror: the opposite', say: same ? 'Twin mirror. Which word means the same as ' + d[0] + '?' : 'Mirror. Which word means the opposite of ' + d[0] + '?' }; }
+    if (op === 'pair') return { html: (d[0] === 'same' ? 'Which pair are <b>twins</b> (the same meaning)?' : 'Which pair are <b>mirrors</b> (opposites)?') + ' {in}', long: true, tag: d[0] === 'same' ? 'Pair lock: twins' : 'Pair lock: mirrors', say: d[0] === 'same' ? 'Which pair of words mean the same?' : 'Which pair of words are opposites?' };
+    if (op === 'root') return { html: markRoot(d[0], d[1]) + '<br><b>' + esc(d[1]) + '</b> means {in}', long: true, tag: 'Set the gear', say: 'In the word ' + d[0] + ', what does ' + d[1] + ' mean?' };
+    if (op === 'rootw') return { html: 'Which word has a root that means <mark>' + esc(d[0]) + '</mark>?<br>{in}', long: true, tag: 'Clock key: find the root', say: 'Which word has a root that means ' + d[0] + '?' };
+    if (op === 'pairf') return { html: esc(d[0]) + '<br>What two things are compared? {in}', long: true, tag: 'Light the two lenses', say: d[0] + ' What two things are compared?' };
+    if (op === 'fkind') return { html: 'Which one is a <b>' + esc(d[0]) + '</b>? {in}', tag: d[0] === 'simile' ? 'Lantern lock: find the simile' : 'Lantern lock: find the metaphor', say: 'Which one is a ' + d[0] + '?' };
+    if (op === 'fmean') return { html: esc(d[0]) + '<br>What does it tell you? {in}', long: true, tag: 'What the comparison tells', say: d[0] + ' What does it tell you?' };
     return { text: String(d[0]), say: String(d[0]) };
   }
-  function choices(it) { return shuffle(CH[it.op].map(function (i) { return String(it.d[i]); })); }
-  function solved(op, d) {   /* the lock, opened: one plain line */
-    if (op === 'gap') return fill(d[0], d[1]);
+  function choices(it) { var n = N(it); return shuffle(CH[n.op].map(function (i) { return String(n.d[i]); })); }
+  function solved(n) {   /* the lock, opened: one plain line */
+    var d = n.d, op = n.op;
+    if (op === 'end') return endFill(d, d[2]);
+    if (op === 'endw') return d[0] + ' = ' + d[1] + ' + ' + d[2] + '.';
+    if (op === 'flash') return 'The word was ' + d[0] + '.';
+    if (op === 'spell') return d[0] + ' is spelled ' + spell(d[0]) + '.';
+    if (op === 'name') return d[0] + ': all ' + d[1] + '.';
+    if (op === 'odd') return d[4] + ' does not belong. ' + d[1] + ', ' + d[2] + ' and ' + d[3] + ' are all ' + d[0] + '.';
+    if (op === 'tile') return d[0] + ': ' + d[1].replace('_', d[3]) + '.';
     if (op === 'part') return partOf(d, d[2]) + ' = ' + joined(d) + ': ' + d[0] + '.';
-    if (op === 'clue') return starWord(d[0]) + ' means ' + d[1] + '.';
+    if (op === 'pmean') return d[0] + ' means ' + d[1] + '.';
+    if (op === 'lit') return d[0] + ' That is a saying.';
+    if (op === 'say') return starWord(d[0]) + ' means ' + d[1] + '.';
     if (op === 'twin') return d[0] + (d[1] === 'same' ? ' and ' + d[2] + ' mean the same.' : ' and ' + d[2] + ' are opposites.');
+    if (op === 'pair') return d[1] + (d[0] === 'same' ? ': they mean the same.' : ': they are opposites.');
     if (op === 'root') return d[1] + ' means ' + d[2] + ', as in ' + d[0] + '.';
     if (op === 'rootw') return d[1] + ' has the root ' + d[5] + ', which means ' + d[0] + '.';
+    if (op === 'pairf') return 'It compares ' + d[1].replace(' / ', ' and ') + '.';
+    if (op === 'fkind') return d[1] + ' is a ' + d[0] + '.';
+    if (op === 'fmean') return 'It tells you ' + d[1] + '.';
     return '';
   }
-  function missSay(it) { var d = it.d; if (it.op === 'gap') return fill(d[0], d[1]); return solved(it.op, d); }
+  function missSay(it) { return solved(N(it)); }
 
   /* ---------- the picture of WHY (2 seconds after a miss) ---------- */
+  function grey(ws, ok) { return ws.map(function (w) { return w === ok ? '<b style="color:#1f8a4c">' + esc(w) + '</b>' : '<span style="color:#8a94a6">' + esc(w) + '</span>'; }).join(' · '); }
   function why(it) {
-    var d = it.d, k = lvKind(it);
-    if (it.op === 'gap') {
-      var look = [d[1], d[2], d[3]].map(function (w) { return w === d[1] ? '<b style="color:#1f8a4c">' + esc(w) + '</b>' : '<span style="color:#8a94a6">' + esc(w) + '</span>'; }).join(' · ');
-      return k === 'L' && d[4] ? '<div><b>Tip:</b> ' + esc(d[4]) + '</div>' : '<div>Only <b>' + esc(d[1]) + '</b> makes sense: ' + esc(fill(d[0], d[1])) + '</div><div>Look closely: ' + look + '. <b>' + esc(d[1]) + '</b> is spelled ' + esc(spell(d[1])) + '.</div>';
-    }
-    if (it.op === 'part') return '<div><b>' + esc(d[2]) + '</b> means ' + esc(PM[d[2]] || '') + '.</div><div>' + esc(partOf(d, d[2])) + ' = <b>' + esc(joined(d)) + '</b>: ' + esc(d[0]) + '.</div>';
-    if (it.op === 'clue') return '<div><b>' + esc(starWord(d[0])) + '</b> means ' + esc(d[1]) + '.</div><div>The clue: <u>' + esc(d[5]) + '</u>.</div>';
-    if (it.op === 'twin') return d[1] === 'same' ? '<div><b>' + esc(d[0]) + '</b> and <b>' + esc(d[2]) + '</b> mean the same.</div><div>Watch out: ' + esc(d[3]) + ' is the opposite. That is a mirror word.</div>'
+    var n = N(it), d = n.d, op = n.op;
+    if (op === 'end') return '<div><b>' + esc(d[2]) + '</b> means ' + esc(EM[d[2]]) + '.</div><div>' + esc(endFill(d, d[2])) + '</div>';
+    if (op === 'endw') return '<div>' + esc(d[0]) + ' = <b>' + esc(d[1]) + '</b> + <b>' + esc(d[2]) + '</b>.</div><div>' + esc(d[2]) + ' means ' + esc(EM[d[2]]) + '.</div>';
+    if (op === 'flash') return '<div>The word was <b>' + esc(d[0]) + '</b>, spelled ' + esc(spell(d[0])) + '.</div><div>Look closely: ' + grey([d[1], d[2], d[3]], d[1]) + '</div>';
+    if (op === 'spell') return '<div><b>' + esc(d[0]) + '</b> is spelled ' + esc(spell(d[0])) + '.</div><div>' + esc(fill(d[4], d[0])) + '</div>';
+    if (op === 'name') return '<div>' + esc(d[0]) + ': all <b>' + esc(d[1]) + '</b>.</div>';
+    if (op === 'odd') return '<div>' + esc(d[1]) + ', ' + esc(d[2]) + ', ' + esc(d[3]) + ': all <b>' + esc(d[0]) + '</b>.</div><div><b>' + esc(d[4]) + '</b> is not.</div>';
+    if (op === 'tile') return '<div><b>' + esc(d[0]) + '</b> = ' + esc(d[1].replace('_', '[' + d[3] + ']')) + '</div><div><b>Tip:</b> ' + esc(d[6]) + '</div>';
+    if (op === 'part') return '<div><b>' + esc(d[2]) + '</b> means ' + esc(PM[d[2]] || '') + '.</div><div>' + esc(partOf(d, d[2])) + ' = <b>' + esc(joined(d)) + '</b>: ' + esc(d[0]) + '.</div>';
+    if (op === 'pmean') return '<div><b>' + esc(d[0]) + '</b> means ' + esc(d[1]) + '.</div>';
+    if (op === 'lit') return '<div><b>' + esc(d[0]) + '</b> is a saying: it does not mean its real words.</div><div>The others really happen, just as the words say.</div>';
+    if (op === 'say') return '<div><b>' + esc(starWord(d[0])) + '</b> means ' + esc(d[1]) + '.</div><div>It is a saying. It does not mean its real words.</div>';
+    if (op === 'twin') return d[1] === 'same' ? '<div><b>' + esc(d[0]) + '</b> and <b>' + esc(d[2]) + '</b> mean the same.</div><div>Watch out: ' + esc(d[3]) + ' is the opposite. That is a mirror word.</div>'
       : '<div><b>' + esc(d[0]) + '</b> and <b>' + esc(d[2]) + '</b> are opposites.</div><div>Watch out: ' + esc(d[3]) + ' is close to ' + esc(d[0]) + '. That is a twin word.</div>';
-    if (it.op === 'root') { var more = sameRoot(it).slice(0, 2); return '<div><b>' + esc(d[1]) + '</b> means ' + esc(d[2]) + '.</div><div>' + [d[0]].concat(more).map(esc).join(', ') + '</div>'; }
-    if (it.op === 'rootw') return '<div>' + markRoot(d[1], d[5]) + ': <b>' + esc(d[5]) + '</b> means ' + esc(d[0]) + '.</div><div>' + [d[2], d[3], d[4]].map(function (w) { var r = rootOf(w); return r ? markRoot(w, r) : esc(w); }).join(', ') + ': no root that means ' + esc(d[0]) + '.</div>';
+    if (op === 'pair') return '<div><b>' + esc(d[1]) + '</b>: ' + (d[0] === 'same' ? 'they mean the same.' : 'they are opposites.') + '</div><div>' + esc(d[2]) + ' and ' + esc(d[3]) + ': ' + (d[0] === 'same' ? 'opposites, not twins.' : 'not opposites.') + '</div>';
+    if (op === 'root') { var more = sameRoot(n).slice(0, 2); return '<div><b>' + esc(d[1]) + '</b> means ' + esc(d[2]) + '.</div><div>' + [d[0]].concat(more).map(esc).join(', ') + '</div>'; }
+    if (op === 'rootw') return '<div>' + markRoot(d[1], d[5]) + ': <b>' + esc(d[5]) + '</b> means ' + esc(d[0]) + '.</div><div>' + [d[2], d[3], d[4]].map(function (w) { var r = rootOf(w); return r ? markRoot(w, r) : esc(w); }).join(', ') + ': no root that means ' + esc(d[0]) + '.</div>';
+    if (op === 'pairf') return '<div>It compares <b>' + esc(d[1].replace(' / ', '</b> and <b>')) + '</b>.</div>';
+    if (op === 'fkind') return '<div><b>' + esc(d[1]) + '</b> is a ' + esc(d[0]) + '.</div><div>A simile uses <b>like</b> or <b>as</b>. A metaphor says one thing <b>is</b> another.</div>';
+    if (op === 'fmean') return '<div>It tells you <b>' + esc(d[1]) + '</b>.</div>';
     return '';
   }
 
   /* ---------- How to do it: 2-3 steps and a worked example on a different lock of the same door ---------- */
   function example(it) {
-    var l = lvObj(it.lv); if (!l) return '';
-    var others = l.items.filter(function (d) { return JSON.stringify(d) !== JSON.stringify(it.d) && right({ op: it.op, d: d }) !== right(it); });
-    var d = others[rnd(others.length)] || it.d;
-    if (it.op === 'gap') return d[0].replace('_', '___') + ' The key is ' + d[1] + ': ' + fill(d[0], d[1]);
-    if (it.op === 'part') return 'Make a word that means ' + d[0] + '. ' + d[2] + ' means ' + (PM[d[2]] || '') + ', so ' + partOf(d, d[2]) + ' = ' + joined(d) + '.';
-    if (it.op === 'clue') return plain(d[0]) + ' The clue is "' + d[5] + '", so ' + starWord(d[0]) + ' means ' + d[1] + '.';
-    if (it.op === 'twin') return d[1] === 'same' ? 'Twin lock: ' + d[0] + '. ' + d[2] + ' means the same, so it fits. ' + d[3] + ' is the opposite, so it does not.' : 'Mirror lock: ' + d[0] + '. ' + d[2] + ' is the opposite, so it fits. ' + d[3] + ' means almost the same, so it does not.';
-    if (it.op === 'root') return 'In ' + d[0] + ', the root is ' + d[1] + '. It means ' + d[2] + '.';
-    if (it.op === 'rootw') return 'Which word has a root that means ' + d[0] + '? ' + d[1] + ': its root ' + d[5] + ' means ' + d[0] + '.';
-    return '';
+    var n0 = N(it), l = lvObj(it.lv); if (!l) return '';
+    var others = l.items.map(function (d) { return N({ lv: it.lv, op: l.op, d: d }); }).filter(function (m) { return m.op === n0.op && JSON.stringify(m.d) !== JSON.stringify(n0.d) && String(m.d[AT[m.op]]) !== String(n0.d[AT[n0.op]]); });
+    var n = others[rnd(others.length)] || n0, d = n.d, op = n.op;
+    if (op === 'end') return d[0] + ' The ending is ' + d[2] + ' (' + EM[d[2]] + '): ' + endFill(d, d[2]);
+    if (op === 'part') return 'Make a word that means ' + d[0] + '. ' + d[2] + ' means ' + (PM[d[2]] || '') + ', so ' + partOf(d, d[2]) + ' = ' + joined(d) + '.';
+    if (op === 'twin') return d[1] === 'same' ? 'Twin mirror: ' + d[0] + '. ' + d[2] + ' means the same, so it fits. ' + d[3] + ' is the opposite, so it does not.' : 'Mirror: ' + d[0] + '. ' + d[2] + ' is the opposite, so it fits. ' + d[3] + ' means almost the same, so it does not.';
+    if (op === 'root') return 'In ' + d[0] + ', the root is ' + d[1] + '. It means ' + d[2] + '.';
+    if (op === 'rootw') return 'Which word has a root that means ' + d[0] + '? ' + d[1] + ': its root ' + d[5] + ' means ' + d[0] + '.';
+    if (op === 'name') return d[0] + ': you can find all of them in one group, ' + d[1] + '.';
+    if (op === 'odd') return d[1] + ', ' + d[2] + ', ' + d[3] + ' are ' + d[0] + '. ' + d[4] + ' is not, so it does not belong.';
+    if (op === 'say') return plain(d[0]) + ' ' + starWord(d[0]) + ' does not mean its real words. It means ' + d[1] + '.';
+    if (op === 'fmean') return d[0] + ' It tells you ' + d[1] + '.';
+    return solved(n);
   }
   function howTo(it) {
-    var d = it.d, k = lvKind(it), steps;
-    if (it.op === 'gap' && k === 'T') steps = ['Read the sentence. Say "blank" at the gap.', 'These words look alike. Read every letter of each key.', 'Try each key in the gap. Pick the one that makes a real sentence.'];
-    else if (it.op === 'gap') steps = ['Read the sentence. Think which word fits the gap.', 'The keys differ by a letter or two. Look at each letter.', it.lv === 'L1' ? 'Check the end of the base word. Short vowel, one consonant: double it. Silent e: drop it before -ing (make, making). Consonant and y: y turns to i. Some words just change (man, men).' : 'Some letters are silent (kn, wr, mb, and a quiet l, t or h). Before e, i or y, c says s and g says j.'];
-    else if (it.op === 'part') steps = ['Read what the new word must mean.', CH.part.map(function (i) { return d[i]; }).sort().map(function (p) { return p + ' means ' + (PM[p] || ''); }).join('. ') + '.', 'Pick the half that gives that meaning. Say the whole word: it must be a real word.'];
-    else if (it.op === 'clue') steps = ['Read the whole sentence, not only the lit word.', 'Find the clue words that tell you more about it.', 'Try each meaning in place of the word. Pick the one that makes sense.'];
-    else if (it.op === 'twin') steps = d[1] === 'same' ? ['A twin lock wants a word that means the SAME.', 'One key is the opposite. That is a trap.', 'Ask: does this word mean about the same as ' + d[0] + '?'] : ['A mirror lock wants the OPPOSITE.', 'One key means almost the same. That is a trap.', 'Ask: is this word the opposite of ' + d[0] + '?'];
-    else if (it.op === 'rootw') steps = ['Look at each word. Find its root, the part that carries the meaning.', 'Ask: what does that root mean?', 'Pick the word whose root means ' + d[0] + '.'];
-    else steps = ['Find the root. It is the lit part of the word.', 'Think of other words with it: ' + (sameRoot(it).slice(0, 2).join(', ') || d[0]) + '.', 'What do those words share? That is what the root means.'];
+    var n = N(it), d = n.d, op = n.op, steps;
+    if (op === 'end') steps = ['Read the sentence. Find the word that tells WHEN, or how many.', '-ed: it already happened (yesterday). -ing: it is happening now (is jumping). -s: now, with he or she, or more than one.', 'Snap on the ending that fits. Read the whole sentence again.'];
+    else if (op === 'endw') steps = ['Cover the ending with your finger.', 'What is left is the base word.', 'The part you covered is the ending. Pick it.'];
+    else if (op === 'flash') steps = ['Look right at the keyhole. The word shows for a moment.', 'Snap it up: read it fast, in one look.', 'The keys look alike. Pick the one you saw.'];
+    else if (op === 'spell') steps = ['Read the sentence. Say the missing word.', 'Look at every letter of each key.', 'Pick the key spelled the right way.'];
+    else if (op === 'name') steps = ['Read all three words.', 'Ask: what is the same about all of them?', 'Pick the group that fits every one.'];
+    else if (op === 'odd') steps = ['Read all four words.', 'Find three that go together. Name their group.', 'The one left over does not belong. Pick it.'];
+    else if (op === 'tile') steps = ['Read the meaning. Say the word.', 'Some letters are quiet (kn, wr, mb, gn). Some say a new sound (igh, ph, gh, soft c and g).', 'Pick the tile that spells the word right.'];
+    else if (op === 'part') steps = ['Read what the new word must mean.', CH.part.map(function (i) { return d[i]; }).sort().map(function (p) { return p + ' means ' + (PM[p] || ''); }).join('. ') + '.', 'Pick the half that gives that meaning. Say the whole word.'];
+    else if (op === 'pmean') steps = ['Split the word: the part and the base word.', 'Think what the part means (un-: not, re-: again, -less: without ...).', 'Put the two meanings together. Pick that one.'];
+    else if (op === 'lit') steps = ['Read each key.', 'Ask: could this really happen, just as the words say?', 'The saying is the one that could not. Pick it.'];
+    else if (op === 'say') steps = ['The lit words are a saying. They do not mean the real words.', 'Read the rest of the sentence for a clue.', 'Pick what the saying really means.'];
+    else if (op === 'twin') steps = d[1] === 'same' ? ['A twin mirror wants a word that means the SAME.', 'One key is the opposite. That is a trap.', 'Ask: does this word mean about the same as ' + d[0] + '?'] : ['A mirror wants the OPPOSITE.', 'One key means almost the same. That is a trap.', 'Ask: is this word the opposite of ' + d[0] + '?'];
+    else if (op === 'pair') steps = d[0] === 'same' ? ['Read each pair.', 'Ask: do these two words mean the same?', 'Watch out for pairs that are opposites.'] : ['Read each pair.', 'Ask: do these two words mean the opposite?', 'Watch out for pairs that mean almost the same.'];
+    else if (op === 'rootw') steps = ['Look at each word. Find its root, the part that carries the meaning.', 'Ask: what does that root mean?', 'Pick the word whose root means ' + d[0] + '.'];
+    else if (op === 'root') steps = ['Find the root. It is the lit part of the word.', 'Think of other words with it: ' + (sameRoot(n).slice(0, 2).join(', ') || d[0]) + '.', 'What do those words share? That is what the root means.'];
+    else if (op === 'pairf') steps = ['Read the sentence.', 'Find the thing it talks about.', 'Find what it is compared to (after like, as, or is). Pick those two.'];
+    else if (op === 'fkind') steps = ['A simile compares with like or as: as cold as ice.', 'A metaphor says one thing IS another: the room was a zoo.', 'Read each key. Pick the ' + d[0] + '.'];
+    else steps = ['Picture the thing it is compared to.', 'What is special about it? (Bees buzz. Ice is cold.)', 'Now give that to the first thing. Pick that meaning.'];
     return { steps: steps, example: example(it) };
   }
 
   /* ---------- the rooms (chapters): what is new, the goal, and Reb Shimon's moment ---------- */
   var ROOM = {
-    t1: { goal: 'Open the gate: turn all 20 locks.', say: ['The Tower is locked tight. Every door, every room.', 'Read each lock. Pick the key that fits. Let us begin!'], wall: ['#5d7090', '#a9b9d2'], glow: '#ffd65a', metal: ['#c9a24a', '#8a6a24'] },
-    t2: { goal: 'Steady hand: 5 right keys in a row light the lamp.', say: ['These are letter keys. One wrong letter, and the key will not turn.', 'Read every letter. Five in a row lights the scribe’s lamp.'], wall: ['#7a5a3a', '#d8bf94'], glow: '#ffcf6a', metal: ['#b98a4a', '#6e4e22'] },
-    t3: { goal: 'Build 8 keys in a row: the big gear turns.', say: ['In the workshop the keys come in two halves.', 'Pick the missing half. Eight in a row turns the big gear!'], wall: ['#6a4a34', '#c8946a'], glow: '#ffb347', metal: ['#d08a4a', '#7a4a1e'] },
-    t4: { goal: 'Light every lamp: win back every lock you missed.', say: ['The Reading Room is dark. Each word has a clue beside it.', 'Use the clue. Any lock you miss comes back. Light every lamp!'], wall: ['#2f5a46', '#8fbf9e'], glow: '#ffe08a', metal: ['#c9a24a', '#6e5420'] },
-    t5: { goal: 'Every mirror shines: 10 in a row.', say: ['Twin locks want the same meaning. Mirror locks want the opposite.', 'Read the sign every time. Ten in a row makes every mirror shine.'], wall: ['#4a6a90', '#cfe2f4'], glow: '#e8f6ff', metal: ['#b8c8da', '#5a6e88'] },
-    t6: { goal: 'Set 8 gears: get 8 different roots right.', say: ['The great clock! Every root you know sets one gear.', 'Set the gears, and the clock of the Tower ticks again.'], wall: ['#6a5020', '#e6c46a'], glow: '#fff0b0', metal: ['#e0b84a', '#8a6414'] },
-    t7: { goal: 'Light the lantern: win back every lock you missed.', say: ['The Lantern Room, at the very top. The hardest words live here.', 'Read the clues. Win back every lock you miss, and the lantern shines over the city.'], wall: ['#3a3f6a', '#a9b0e0'], glow: '#fff3c4', metal: ['#d8c27a', '#6e5a20'] },
+    t1: { tw: 'first', back: 'arch', goal: 'Open the gate: turn all 20 locks.', say: ['The Tower is locked tight. Every door, every room.', 'Snap the right ending on each key. Let us begin!'], wall: ['#5d7090', '#a9b9d2'], glow: '#ffd65a', metal: ['#c9a24a', '#8a6a24'] },
+    t2: { tw: 'lamp', back: 'desk', goal: 'Quick eyes: 5 right keys in a row light the lamp.', say: ['On the Snap Stair, a word shows for just a moment.', 'Catch it fast. Five in a row lights the lamp!'], wall: ['#6a5a8a', '#cfc4e6'], glow: '#ffe08a', metal: ['#c0a8e0', '#5a4a7a'] },
+    t3: { tw: 'dark', back: 'shelf', goal: 'Light every lamp: win back every lock you missed.', say: ['Every word in the Sorting Hall belongs to a group.', 'Name the group, find the one that does not belong. Light every lamp!'], wall: ['#2f5a46', '#8fbf9e'], glow: '#ffe08a', metal: ['#c9a24a', '#6e5420'] },
+    t4: { tw: 'lamp', back: 'desk', goal: 'Steady hand: 5 right tiles in a row light the scribe’s lamp.', say: ['Some letters are quiet. Some make a new sound.', 'Cut the right tile. Five in a row lights the scribe’s lamp.'], wall: ['#7a5a3a', '#d8bf94'], glow: '#ffcf6a', metal: ['#b98a4a', '#6e4e22'] },
+    t5: { tw: 'gear', back: 'gear', goal: 'Build 8 keys in a row: the big gear turns.', say: ['In the workshop the keys come in two halves.', 'Join them, or split them. Eight in a row turns the big gear!'], wall: ['#6a4a34', '#c8946a'], glow: '#ffb347', metal: ['#d08a4a', '#7a4a1e'] },
+    t6: { tw: 'dark', back: 'shelf', goal: 'Light every lamp: win back every lock you missed.', say: ['In the Saying Room, words do not always mean what they say.', 'Find the saying, then what it really means.'], wall: ['#7a3a4a', '#e6b8c2'], glow: '#ffe0a8', metal: ['#d8a06a', '#7a4a2a'] },
+    t7: { tw: 'shine', back: 'mirror', goal: 'Every mirror shines: 10 in a row.', say: ['Twin mirrors show the same meaning. Mirrors show the opposite.', 'Read the sign every time. Ten in a row makes every mirror shine.'], wall: ['#4a6a90', '#cfe2f4'], glow: '#e8f6ff', metal: ['#b8c8da', '#5a6e88'] },
+    t8: { tw: 'roots', back: 'clock', goal: 'Set 8 gears: get 8 different roots right.', say: ['The great clock! Every root you know sets one gear.', 'Set the gears, and the clock of the Tower ticks again.'], wall: ['#6a5020', '#e6c46a'], glow: '#fff0b0', metal: ['#e0b84a', '#8a6414'] },
+    t9: { tw: 'dark', back: 'shelf', goal: 'Light the lantern: win back every lock you missed.', say: ['The Lantern Room, at the very top. Here, words paint pictures.', 'Find what is compared, and what it tells. Then the lantern shines over the city.'], wall: ['#3a3f6a', '#a9b0e0'], glow: '#fff3c4', metal: ['#d8c27a', '#6e5a20'] },
     done: { say: ['The lantern shines and the great clock ticks. Every room is awake!', 'Come back to keep your keys bright.'] }
   };
+  function tw(c) { return (ROOM[c] || {}).tw || ''; }
   /* the room's own twist, counted from his answers (never takes a lock away, never slows him, no timer) */
   var T = null;
-  function twistStart(o) { T = { ch: o.ch || '', mode: o.mode, best: 0, lamp: false, gear: false, shine: false, dark: {}, fixed: 0, roots: {}, firstKey: 0 }; }
+  function twistStart(o) { T = { ch: o.ch || '', tw: tw(o.ch), mode: o.mode, best: 0, lamp: false, gear: false, shine: false, dark: {}, fixed: 0, roots: {}, firstKey: 0 }; }
   function twistAnswer(r) {
     if (!T || T.mode === 'place') return;
     T.best = Math.max(T.best, r.streak || 0);
-    var key = JSON.stringify(r.item.d);
+    var key = JSON.stringify(r.item.d), n = N(r.item);
     if (!r.ok) { if (!T.dark[key]) T.dark[key] = 1; }
     else {
       if (T.dark[key] === 1) { T.dark[key] = 2; T.fixed++; }
       else if (!T.dark[key] && !reviewItem(r.item)) T.firstKey++;
-      if (r.item.op === 'root') T.roots[r.item.d[1]] = 1;
-      if (r.item.op === 'rootw') T.roots[r.item.d[5]] = 1;
-      if (T.ch === 't2' && r.streak >= 5 && !T.lamp) { T.lamp = true; pop('lamp'); }
-      if (T.ch === 't3' && r.streak >= 8 && !T.gear) { T.gear = true; pop('gear'); }
-      if (T.ch === 't5' && r.streak >= 10 && !T.shine) { T.shine = true; pop('shine'); }
+      if (n.op === 'root') T.roots[n.d[1]] = 1;
+      if (n.op === 'rootw') T.roots[n.d[5]] = 1;
+      if (T.tw === 'lamp' && r.streak >= 5 && !T.lamp) { T.lamp = true; pop('lamp'); }
+      if (T.tw === 'gear' && r.streak >= 8 && !T.gear) { T.gear = true; pop('gear'); }
+      if (T.tw === 'shine' && r.streak >= 10 && !T.shine) { T.shine = true; pop('shine'); }
     }
   }
   function darkLeft() { return T ? Object.keys(T.dark).filter(function (k) { return T.dark[k] === 1; }).length : 0; }
@@ -134,12 +199,12 @@
   function hud(R) {
     if (!T || !window.TLK || R.mode === 'place') return '';
     if (R.mode === 'boss') return TLK.pill('rank', 'Test: 9 of 10 right');
-    var c = T.ch, s = R.streak || 0;
-    if (c === 't2') return TLK.pill('rank', T.lamp ? 'Lamp lit!' : 'Lamp: ' + Math.min(s, 5) + ' of 5');
-    if (c === 't3') return TLK.pill('rank', T.gear ? 'The big gear turns!' : 'Gear: ' + Math.min(s, 8) + ' of 8');
-    if (c === 't4' || c === 't7') return TLK.pill('rank', darkLeft() ? 'Dark lamps: ' + darkLeft() : T.fixed ? 'Every lamp lit' : 'Lamps: all lit so far');
-    if (c === 't5') return TLK.pill('rank', T.shine ? 'Every mirror shines!' : 'Mirrors: ' + Math.min(s, 10) + ' of 10');
-    if (c === 't6') return TLK.pill('rank', 'Gears set: ' + Math.min(rootsSet(), 8) + ' of 8');
+    var c = T.tw, s = R.streak || 0;
+    if (c === 'lamp') return TLK.pill('rank', T.lamp ? 'Lamp lit!' : 'Lamp: ' + Math.min(s, 5) + ' of 5');
+    if (c === 'gear') return TLK.pill('rank', T.gear ? 'The big gear turns!' : 'Gear: ' + Math.min(s, 8) + ' of 8');
+    if (c === 'dark') return TLK.pill('rank', darkLeft() ? 'Dark lamps: ' + darkLeft() : T.fixed ? 'Every lamp lit' : 'Lamps: all lit so far');
+    if (c === 'shine') return TLK.pill('rank', T.shine ? 'Every mirror shines!' : 'Mirrors: ' + Math.min(s, 10) + ' of 10');
+    if (c === 'roots') return TLK.pill('rank', 'Gears set: ' + Math.min(rootsSet(), 8) + ' of 8');
     return '';
   }
   function nextLine(sum) {
@@ -152,13 +217,13 @@
   function endLines(sum) {
     var out = [];
     if (T && sum.mode === 'play') {
-      var c = T.ch, done = sum.stones >= sum.need;
-      if (c === 't1' && done) out.push(T.firstKey + ' of ' + sum.need + ' locks opened with the first key!');
-      if (c === 't2') out.push(T.lamp ? 'The scribe’s lamp is lit!' : 'Best run: ' + T.best + '. Five in a row lights the lamp.');
-      if (c === 't3') out.push(T.gear ? 'The big gear turns! ' + T.best + ' keys in a row.' : 'Best run: ' + T.best + '. Eight in a row turns the gear.');
-      if (c === 't4' || c === 't7') out.push(!darkLeft() ? 'Every lamp is lit' + (T.fixed ? ': you won back ' + T.fixed + (T.fixed === 1 ? ' lock' : ' locks') + '!' : '!') : darkLeft() + (darkLeft() === 1 ? ' lamp is' : ' lamps are') + ' still dark. Win them back next round.');
-      if (c === 't5') out.push(T.shine ? 'Every mirror shines! ' + T.best + ' in a row.' : 'Best run: ' + T.best + '. Ten in a row makes every mirror shine.');
-      if (c === 't6') out.push(rootsSet() >= 8 ? 'You set ' + rootsSet() + ' gears. The clock ticks!' : 'Gears set: ' + rootsSet() + '. Eight sets the clock ticking.');
+      var c = T.tw, done = sum.stones >= sum.need;
+      if (c === 'first' && done) out.push(T.firstKey + ' of ' + sum.need + ' locks opened with the first key!');
+      if (c === 'lamp') out.push(T.lamp ? 'The lamp is lit!' : 'Best run: ' + T.best + '. Five in a row lights the lamp.');
+      if (c === 'gear') out.push(T.gear ? 'The big gear turns! ' + T.best + ' keys in a row.' : 'Best run: ' + T.best + '. Eight in a row turns the gear.');
+      if (c === 'dark') out.push(!darkLeft() ? 'Every lamp is lit' + (T.fixed ? ': you won back ' + T.fixed + (T.fixed === 1 ? ' lock' : ' locks') + '!' : '!') : darkLeft() + (darkLeft() === 1 ? ' lamp is' : ' lamps are') + ' still dark. Win them back next round.');
+      if (c === 'shine') out.push(T.shine ? 'Every mirror shines! ' + T.best + ' in a row.' : 'Best run: ' + T.best + '. Ten in a row makes every mirror shine.');
+      if (c === 'roots') out.push(rootsSet() >= 8 ? 'You set ' + rootsSet() + ' gears. The clock ticks!' : 'Gears set: ' + rootsSet() + '. Eight sets the clock ticking.');
     }
     if (sum.mode !== 'place') { var nl = nextLine(sum); if (nl) out.push(nl); }
     return out;
@@ -211,6 +276,7 @@
   function DY() { return V.h * (wide() ? 0.68 : 0.6); }   /* on a phone the door sits below the card, above the key tiles */
   function DR() { return wide() ? Math.min(V.h * 0.2, V.w * 0.13) : Math.min(V.h * 0.13, V.w * 0.28); }
   function room() { return ROOM[V.ch] || ROOM.t1; }
+  function moving() { var b = room().back; return b === 'gear' || b === 'clock' || b === 'mirror'; }
   function pop(kind) { if (V) V.pops.push({ kind: kind, t: V.t }); }
   function burst(x, y, n, cols) { if (V.reduce) n = Math.min(n, 6); for (var i = 0; i < n; i++) { var a = Math.random() * Math.PI * 2, s = 60 + Math.random() * 180; V.burst.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 60, life: 0.7 + Math.random() * 0.5, c: cols[i % cols.length] }); } }
   function sparks(dt) { V.burst = V.burst.filter(function (p) { p.life -= dt; return p.life > 0; }); V.burst.forEach(function (p) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 260 * dt; X.globalAlpha = Math.min(1, p.life * 1.6); X.fillStyle = p.c; X.beginPath(); X.arc(p.x, p.y, 3, 0, Math.PI * 2); X.fill(); }); X.globalAlpha = 1; }
@@ -222,9 +288,9 @@
     X.strokeStyle = 'rgba(255,255,255,.12)'; X.lineWidth = 1;
     for (var i = -8; i <= 8; i++) { X.beginPath(); X.moveTo(DX() + i * DR() * 0.3, fy); X.lineTo(DX() + i * DR() * 1.6, V.h); X.stroke(); }
     for (var j = 1; j < 5; j++) { var y = fy + (V.h - fy) * Math.pow(j / 5, 1.6); X.beginPath(); X.moveTo(0, y); X.lineTo(V.w, y); X.stroke(); }
-    var c = V.ch;   /* each room's own back wall */
-    if (c === 't1' || c === 't5') arches(c === 't5');
-    else if (c === 't2' || c === 't4' || c === 't7') shelves(c === 't2');
+    var b = room().back;   /* each room's own back wall */
+    if (b === 'arch' || b === 'mirror') arches(b === 'mirror');
+    else if (b === 'shelf' || b === 'desk') shelves(b === 'desk');
     else gears();
     /* sun through a high window, from the upper right */
     var lg = X.createRadialGradient(V.w * 0.92, -V.h * 0.05, 10, V.w * 0.92, -V.h * 0.05, V.h * 1.1); lg.addColorStop(0, 'rgba(255,240,200,.45)'); lg.addColorStop(1, 'rgba(255,240,200,0)'); X.fillStyle = lg; X.fillRect(0, 0, V.w, V.h);
@@ -258,10 +324,10 @@
     X.closePath(); X.fill(); X.fillStyle = 'rgba(0,0,0,.25)'; X.beginPath(); X.arc(x, y, r * 0.3, 0, Math.PI * 2); X.fill();
   }
   function gears() {
-    var a = V.spin, big = V.ch === 't6' ? 'rgba(240,200,90,.55)' : 'rgba(200,130,70,.5)';
+    var a = V.spin, big = room().back === 'clock' ? 'rgba(240,200,90,.55)' : 'rgba(200,130,70,.5)';
     gear(V.w * 0.12, V.h * 0.22, V.h * 0.13, 12, a, big); gear(V.w * 0.12 + V.h * 0.235, V.h * 0.3, V.h * 0.08, 8, -a * 1.5 + 0.2, 'rgba(255,255,255,.18)');
     gear(V.w * (wide() ? 0.66 : 0.88), V.h * 0.16, V.h * 0.1, 10, -a * 1.2, big);
-    if (V.ch === 't6') { var cx = V.w * (wide() ? 0.56 : 0.2), cy = V.h * 0.18, cr = V.h * 0.09; X.fillStyle = 'rgba(255,245,210,.85)'; X.beginPath(); X.arc(cx, cy, cr, 0, Math.PI * 2); X.fill(); X.strokeStyle = '#8a6414'; X.lineWidth = 4; X.stroke();
+    if (room().back === 'clock') { var cx = V.w * (wide() ? 0.56 : 0.2), cy = V.h * 0.18, cr = V.h * 0.09; X.fillStyle = 'rgba(255,245,210,.85)'; X.beginPath(); X.arc(cx, cy, cr, 0, Math.PI * 2); X.fill(); X.strokeStyle = '#8a6414'; X.lineWidth = 4; X.stroke();
       X.lineCap = 'round'; X.beginPath(); X.moveTo(cx, cy); X.lineTo(cx + Math.cos(V.spin * 0.2 - 1.57) * cr * 0.8, cy + Math.sin(V.spin * 0.2 - 1.57) * cr * 0.8); X.moveTo(cx, cy); X.lineTo(cx + Math.cos(V.spin * 0.02) * cr * 0.5, cy + Math.sin(V.spin * 0.02) * cr * 0.5); X.stroke(); }
   }
   /* the vault door: a thick round door seen a little from the left, so its rim shows depth */
@@ -303,8 +369,11 @@
   }
   function keyWord(r) {   /* the word the key carries: the built word in the Workshop (un + happy = unhappy), else the key he picked */
     var S = window.TLGAME.state(), g = S && S.round && S.round.typed, it = r.item; if (!g) return '';
-    if (it.op === 'part') { var p = String(g).replace('-', ''); return it.d[5] === 'suf' ? it.d[1] + p : p + it.d[1]; }
-    return String(g);
+    var n = N(it);
+    if (n.op === 'part') return joined([n.d[0], n.d[1], String(g), '', '', n.d[5]]);
+    if (n.op === 'end') return n.d[1] + String(g).replace('-', '');
+    if (n.op === 'tile') return n.d[1].replace('_', String(g));
+    return String(g).length > 18 ? '' : String(g);
   }
   function keyTag(k, len) {   /* the word on the key's tag, so he sees what he put in the lock */
     if (!k.word) return;
@@ -341,9 +410,9 @@
   function frame(ts) {
     if (!C) return; V.raf = requestAnimationFrame(frame);
     var t = ts / 1000, dt = V.last ? Math.min(0.1, t - V.last) : 0.016;
-    var busy = !!V.key || V.burst.length || V.pops.length || (V.open >= 0 && V.t - V.open < 1.2) || V.lit.some(function (l) { return l && V.t - l < 0.7; }) || V.ch === 't3' || V.ch === 't6' || V.ch === 't5';
+    var busy = !!V.key || V.burst.length || V.pops.length || (V.open >= 0 && V.t - V.open < 1.2) || V.lit.some(function (l) { return l && V.t - l < 0.7; }) || moving();
     if (!busy && t - V.last < 1 / 12) return;   /* resting: a few frames a second is enough */
-    if (V.ch === 't3' || V.ch === 't6' || V.ch === 't5') { if (V.reduce && !V.key && !V.burst.length) { if (t - V.last < 1 / 4) return; } }
+    if (moving()) { if (V.reduce && !V.key && !V.burst.length) { if (t - V.last < 1 / 4) return; } }
     V.last = t; V.t += dt;
     V.spin += dt * (V.reduce ? 0 : 0.25 + Math.min(V.streak, 10) * 0.12 + (T && T.gear ? 0.8 : 0));   /* a streak spins the gears faster */
     var t0 = now();
@@ -356,13 +425,13 @@
   window.TLGAME.register({
     id: 'tower',
     name: 'The Word Tower',
-    subj: 'Reading', icon: '🗝️', covers: /^(READ\.VOC\.L0[3-6]\.|READ\.PHON\.L04\.01)/, blurb: 'Words: the right word is the key that opens the lock',
+    subj: 'Reading', icon: '🗝️', covers: /^(READ\.PHON\.L0(2\.04|3\.03|4\.01)|READ\.FLU\.L02\.01|READ\.VOC\.L0(2\.01|3\.01|4\.03|5\.01|6\.0[12]))$/, blurb: 'Words: the right word is the key that opens the lock',
     input: 'choices',
     words: { level: 'door', Level: 'Door', levels: 'doors', unit: 'lock', units: 'locks', Units: 'Locks', item: 'word', trail: 'tower', build: 'Open', builds: 'opens', built: 'opened',
       crossed: 'Door open!', higher: 'The Tower wakes up!', rule: 'Each right key turns a lock. 20 locks open the door.' },
     story: { lines: ['One night the great clock of the Word Tower stopped, and every door locked itself.', 'Reb Shimon the Keeper has a ring of keys. Only a sharp reader knows which key fits.', 'Read each lock, pick the right key, and wake the Tower room by room.'],
       say: 'One night the great clock of the Word Tower stopped, and every door locked itself. Reb Shimon the Keeper has a ring of keys. Only a sharp reader knows which key fits. Read each lock, pick the right key, and wake the Tower room by room.' },
-    answer: function (lv, d) { var op = opOf(lv), k = AT[op]; return k == null ? '' : String(d[k]); },
+    answer: function (lv, d) { var n = N({ lv: lv, op: opOf(lv), d: d }), k = AT[n.op]; return k == null ? '' : String(n.d[k]); },
     choices: choices,
     show: show,
     missSay: missSay,
