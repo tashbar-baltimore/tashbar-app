@@ -33,7 +33,7 @@ module.exports = function () {
   const kid = {}; boys.forEach(b => { kid[b[0]] = sign(b[2]); });
   if (!chk(Object.values(kid).every(Boolean), 'made-up boys could not sign in')) return { fails, oks };
   const mine = sid => call('tmMine', kid[sid].token);
-  const built = JSON.parse(vm.runInContext('JSON.stringify(plBuilt_().slice(0,6))', rt.ctx));
+  const built = JSON.parse(vm.runInContext('JSON.stringify((function(){ var G={}; Object.keys(GC_GAMES).forEach(function(k){ Object.keys(GC_GAMES[k].masters||{}).forEach(function(id){ G[id]=1; }); }); return plBuilt_().filter(function(id){ return !G[id]; }).slice(0,6); })())', rt.ctx));   /* lessons no game keeps strong (a game's own skills are reviewed in the game, checked below) */
   if (!chk(built.length >= 3, 'needs built lessons')) return { fails, oks };
 
   /* classes: Teacher One has class A (boys 01, 02, REAL, 04) = Teacher Time 1; Teacher Two has class B (boy 01) = Teacher Time 2 */

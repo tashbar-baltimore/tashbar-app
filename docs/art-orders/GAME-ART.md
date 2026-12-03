@@ -1,6 +1,6 @@
 # Art orders: the game worlds (Games Sprint, ART AND SOUND seat)
 
-Sent by email to the HoS's image account. Finished files arrive in the Drive folder "Tashbar Art Inbox". Until they come, the games use the stand-ins `game-boy` and `game-guide` (`docs/games/ART-KIT.md`); the real ones drop in by id.
+Sent by email to the HoS's image account. Finished files arrive in the Drive folder "Tashbar Art Inbox" (https://drive.google.com/drive/folders/1LnxEEeQjSyH_akldye9PqOqn3DpsOq6W, in the school shared drive). Searching Drive by name does not find it: open it by this address (list its files with the Drive query `parentId = '1LnxEEeQjSyH_akldye9PqOqn3DpsOq6W'`). Until they come, the games use the stand-ins `game-boy` and `game-guide` (`docs/games/ART-KIT.md`); the real ones drop in by id.
 
 ## GAME-3D-1 (sent 2026-12-02): the game characters in 3D
 Wanted: GLB (1 unit = 1 m, feet on y = 0, facing +z, parts or bones head, armL, armR, legL, legR; idle, walk, cheer and point animations if possible; under 3 MB). Fallback: a turnaround reference sheet (front, side, back, three-quarter), 1536 x 1024, white background.
