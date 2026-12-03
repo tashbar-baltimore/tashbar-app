@@ -6,7 +6,7 @@ DONE
 
 NEXT
 1. Browser check: scratch harness (loads the boy page, runs tests/lib/games.js page(), logs fetched and started sounds). Expect: world sounds fetched on open; kingdom then play music loop started; start jingle; no page errors.
-2. Add a check to tests/lib/games.js (the game opens -> game-music and game-jingle-start start; close -> stops) and open the pull request "Games core: the kit's music and sounds in every game".
+2. DONE: checks in tests/lib/games.js (map wants the Kingdom music; a round wants the play music + start jingle; close stops it; server(): every GS_IDS sound is in art/sounds with a catalog row, passes locally). Then open the pull request "Games core: the kit's music and sounds in every game".
 
 DECIDED
 - In the core, not a new file (a new file needs Photos.js + Speed.js registration). Gain 0.3, duck to 35% while speechSynthesis speaks.

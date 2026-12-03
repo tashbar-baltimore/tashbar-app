@@ -29,7 +29,7 @@
   var GS_IDS = ['game-music-kingdom', 'game-music-play', 'game-music-boss', 'game-music-city', 'game-jingle-start', 'game-jingle-chapter', 'game-jingle-summit',
     'game-sfx-stone-1', 'game-sfx-stone-2', 'game-sfx-stone-3', 'game-sfx-step', 'game-sfx-wind', 'game-sfx-water', 'game-sfx-rise', 'game-sfx-sparkle',
     'game-sfx-glide', 'game-sfx-crystal', 'game-sfx-fog', 'game-sfx-gate', 'game-sfx-soft-miss'];
-  var GS = { ctx: null, buf: {}, wait: {}, mus: null, musId: '', gain: 0.3, duckT: 0 };
+  var GS = { ctx: null, buf: {}, wait: {}, mus: null, musId: '', want: '', gain: 0.3, played: [] };   /* want: the loop this screen asks for (it starts when sound and music allow) */
   function gsOn() { try { return !K() || !K().sfxOn || K().sfxOn('done') !== false; } catch (e) { return true; } }
   function gsMusicOk() {
     if (!gsOn()) return false;
@@ -51,6 +51,7 @@
     o = o || {}; if (!gsOn() || !S) return false;
     var c = gsCtx(), b = GS.buf[id]; if (!c) return false;
     if (!b) { gsLoad(id); return false; }   /* the first call loads it; the core preloads every world sound when a game opens */
+    GS.played.push(id); if (GS.played.length > 40) GS.played.shift();
     try { var s = c.createBufferSource(), g = c.createGain(); s.buffer = b; s.playbackRate.value = o.rate || 1; g.gain.value = o.vol == null ? 0.7 : o.vol; s.connect(g); g.connect(c.destination); s.start(); return true; } catch (e) { return false; }
   }
   function gsMusicStop(ms) {
@@ -58,8 +59,8 @@
     try { var c = GS.ctx, t = c.currentTime; m.g.gain.cancelScheduledValues(t); m.g.gain.setValueAtTime(m.g.gain.value, t); m.g.gain.linearRampToValueAtTime(0, t + (ms == null ? 600 : ms) / 1000); m.s.stop(t + (ms == null ? 600 : ms) / 1000 + 0.05); } catch (e) {}
   }
   function gsMusic(id) {   /* one loop at a time; the same id again keeps it playing; '' stops it */
-    if (!id) return gsMusicStop();
-    if (GS.musId === id) return; gsMusicStop(); if (!gsMusicOk() || !S) return;
+    GS.want = id || ''; if (!id) return gsMusicStop();
+    if (GS.musId === id) return; gsMusicStop(); GS.want = id; if (!gsMusicOk() || !S) return;
     GS.musId = id;
     gsLoad(id).then(function (b) {
       if (!b || GS.musId !== id || !S || !gsMusicOk()) return;
@@ -68,10 +69,11 @@
     });
   }
   function gsPick(k) { var m = S && GAMES[S.id] && GAMES[S.id].music; return (m && m[k]) || { map: 'game-music-kingdom', play: 'game-music-play', boss: 'game-music-boss' }[k]; }   /* register({ music: { map, play, boss } }) may choose other kit loops, e.g. map: 'game-music-city' */
-  function gsJingle(id) { if (!gsOn() || !S) return; gsLoad(id).then(function (b) { if (b && S) gsSound(id, { vol: 0.6 }); }); }
+  function gsJingle(id) { GS.jingle = id; if (!gsOn() || !S) return; gsLoad(id).then(function (b) { if (b && S) gsSound(id, { vol: 0.6 }); }); }
   setInterval(function () {   /* keep the music under the voice and off when sound is turned off */
-    var m = GS.mus; if (!m) return;
-    if (!gsMusicOk()) return gsMusicStop(300);
+    var m = GS.mus;
+    if (!m) { if (GS.want && !GS.musId && S && gsMusicOk()) gsMusic(GS.want); return; }   /* sound or music turned back on: the screen's loop comes back */
+    if (!gsMusicOk()) { var w0 = GS.want; gsMusicStop(300); GS.want = w0; return; }
     var talking = false; try { talking = !!(W.speechSynthesis && speechSynthesis.speaking); } catch (e) {}
     try { var want = talking ? GS.gain * 0.35 : GS.gain, c = GS.ctx; if (Math.abs(m.g.gain.value - want) > 0.01) m.g.gain.setTargetAtTime(want, c.currentTime, 0.15); } catch (e) {}
   }, 250);
@@ -401,7 +403,7 @@
     try { var gw = GAMES[S.id].world; if (gw && gw.destroy) gw.destroy(S.api); } catch (e) {}
     document.removeEventListener('keydown', onKey, true);
     var r = el(); if (r) r.remove(); document.body.classList.remove('tlg-on');
-    gsMusicStop(400); var back = S && S.onClose; S = null; sfx('close');
+    gsMusicStop(400); GS.want = ''; var back = S && S.onClose; S = null; sfx('close');
     try { if (back) back(); } catch (e) {}
   }
   function onKey(e) {
@@ -481,6 +483,7 @@
   }
   setInterval(lessonDoor, 700);
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-tlgdoor]'); if (!b) return; e.preventDefault(); W.TLGAME.open(b.getAttribute('data-tlgdoor'), { from: 'lesson' }); });
+  W.TLGAME.sounds = function () { return { want: GS.want, music: GS.musId, jingle: GS.jingle || '', played: GS.played.slice(), loading: Object.keys(GS.wait).concat(Object.keys(GS.buf)) }; };   /* for the checks (tests/lib/games.js) */
   W.TLGAME.gameFor = gameFor;   /* which game practises this lesson ('' for none) */
   /* THE GAME IS THE PRACTICE (master prompt 1.4): a skill a game masters (its register({skills}), the same lesson ids as the server's
      GC_GAMES masters) is kept strong inside the game (the core's item picker brings mastered levels back), so the Daily Mix and the Quick
