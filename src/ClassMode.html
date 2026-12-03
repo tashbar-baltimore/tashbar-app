@@ -388,7 +388,7 @@ const DOORS={
 };
 Object.keys(DOORS).forEach(k=>{ DOORS[k].sel+=',[data-shdoor="'+k+'"]'; });   /* THE NEW SHELL (docs/SHELL-CONTRACT.md): a tile or button with data-shdoor="<door>" is that door. A place with no door stays shut during class, like any other part of the app */
 window.TL_DOORS=DOORS;
-const SAFE='#tlg,#ysheet,.ycw,.tmw,#tlmenu,[data-act="signout"],[data-gm="pfout"],.tl-out,.tlk-ask,#kpr,#kprb,#toast,[data-th],#tlclock';
+const SAFE='#tlg,#ysheet,.ycw,.tmw,[data-act="signout"],[data-gm="pfout"],.tlk-ask,#kpr,#kprb,#toast,[data-th],#tlclock';
 const FLOAT='#ohsky,#bbx-door,#clab-door,#pr-av,#tashbar-sound';   /* floating doors hidden while locked (unless opened) */
 function locked(){ return !!(TMC.s&&A.st&&A.view!=='signin'); }
 function doorOpen(d){ return !!(TMC.s&&(TMC.s.doors||[]).indexOf(d)>=0&&(TMC.closed||[]).indexOf(d)<0); }
@@ -398,7 +398,7 @@ let said=0; function no(e,why){ e.preventDefault(); e.stopImmediatePropagation()
 function guard(e){ const t=e.target; if(!(t&&t.closest)) return; if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ') return;
  const d=doorOf(t), closed=TMC.closed||[];
  if(!locked()){ if(d&&closed.indexOf(d)>=0) no(e,'Your teacher closed '+DOORS[d].n+' for now.'); return; }
- if(t.closest('[data-act="signout"],[data-gm="pfout"],[data-item="signout"],.tl-out')) return;   /* sign out always works */
+ if(t.closest('[data-act="signout"],[data-gm="pfout"],[data-item="signout"]')) return;   /* sign out always works */
  if(d){ if(doorOpen(d)) return; return no(e,closed.indexOf(d)>=0?'Your teacher closed '+DOORS[d].n+' for now.':'That opens after class time.'); }
  if(A.view==='play'||A.view==='result') return;                  /* the lesson's own buttons */
  if(t.closest(SAFE)) return;

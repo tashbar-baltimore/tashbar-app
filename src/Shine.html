@@ -1,12 +1,8 @@
 <script>
 /* ===== Shine: boy-page visual polish (v67, takeover builder, 2026-11-11). Loaded by msQuestTools after ComputingMore.
-   CSS only for looks, plus one small helper that puts the home-screen subject panels (Science, Electives, Trades, Computing)
-   side by side on wide screens. No game rules, money or lesson logic here. ===== */
+   CSS only for looks (lesson tap targets, pictures, the subject panels), the lesson flag body.tlplay, and the learning clock. No game rules, money or lesson logic here. ===== */
 (function(){
 try{ if(!document.getElementById('tl-shine')){ const s=document.createElement('style'); s.id='tl-shine'; s.textContent=`
-.tlpanels{display:grid;grid-template-columns:1fr;gap:16px;margin:14px 0}
-@media(min-width:1100px){.tlpanels{grid-template-columns:1fr 1fr}.tlpanels>*{height:100%}}
-.tlpanels>*{margin:0!important;display:flex;flex-direction:column;grid-column:auto!important;width:auto!important;max-width:none!important}
 .scipanel,.elpanel,.trpanel,.cppanel,.lfpanel,.sspanel{border-radius:22px!important;box-shadow:0 10px 28px rgba(30,27,75,.10),0 2px 6px rgba(30,27,75,.06)!important;transition:transform .18s ease,box-shadow .18s ease}
 .scipanel:hover,.elpanel:hover,.trpanel:hover,.cppanel:hover,.lfpanel:hover,.sspanel:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(30,27,75,.14),0 3px 8px rgba(30,27,75,.08)!important}
 .scipanel .sh,.elpanel .sh,.trpanel .sh,.cppanel .sh,.lfpanel .sh,.sspanel .sh{min-height:78px}
@@ -31,60 +27,18 @@ button:focus-visible,a:focus-visible{outline:3px solid #F5B301!important;outline
 .qrow .say{width:52px!important;height:52px!important;min-width:52px;padding:0!important;border-radius:50%!important;font-size:22px!important;display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--ink,#1E1B4B);box-shadow:inset 0 0 0 2px rgba(79,70,229,.25)}
 button.say{border-radius:50%!important;aspect-ratio:1/1;padding:0!important;display:inline-flex;align-items:center;justify-content:center}
 .btn.signout{font-weight:800}
-/* v79 home page order (Head of School 2026-11-12 "it seems very busy"): keep everything, but the next step comes first.
-   Order: top bar, thought for today, Up next, find-your-level, review, canteen, school goal, quest + week, journey map, more worlds, badges + bank. */
-#app:has(>header.hero){display:flex;flex-direction:column}
-#app:has(>header.hero)>*{order:4}
-#app:has(>header.hero)>header.hero{order:0}
-#app:has(>header.hero)>#tlinsp{order:1}#app:has(>header.hero)>.nextup{order:2}#app:has(>header.hero)>.tlfind{order:3}#app:has(>header.hero)>.rvcard{order:4}#app:has(>header.hero)>.cn-card{order:5}#app:has(>header.hero)>.sgoal{order:6}#app:has(>header.hero)>.p3hub{order:7}#app:has(>header.hero)>.hub{order:8}#app:has(>header.hero)>.tlpanels{order:9}#app:has(>header.hero)>.lower{order:10}#app:has(>header.hero)>.foot{order:11}
-#app>.nextup{position:relative;margin-top:10px;padding:40px 26px 22px!important;border-radius:28px!important;background:linear-gradient(120deg,#F59E0B,#FF8A3D 55%,#F472B6)!important;box-shadow:0 16px 40px rgba(245,158,11,.35),0 0 0 4px rgba(255,255,255,.7)!important}
-#app>.nextup::before{content:"⭐ Start here";position:absolute;top:10px;left:22px;z-index:1;background:#1E1B4B;color:#FDE68A;font:800 14px var(--display);letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,.2)}
-#app>.nextup h2{font-size:clamp(24px,3vw,34px)!important}
-#app>.nextup .ni{font-size:56px!important}
-#app>.nextup .btn{font-size:24px!important;padding:16px 34px!important;animation:tlgo 2.2s ease-in-out infinite}
-@keyframes tlgo{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
-#tlinsp{display:flex;align-items:center;gap:14px;margin:12px 0 4px;padding:12px 18px;border-radius:20px;background:linear-gradient(110deg,#312E81,#4338CA 55%,#7C3AED);color:#fff;box-shadow:0 10px 26px rgba(49,46,129,.25);overflow:hidden;position:relative}
-#tlinsp::after{content:"";position:absolute;inset:0;background:radial-gradient(400px 120px at 90% 0%,rgba(253,230,138,.28),transparent 70%);pointer-events:none}
-#tlinsp .ii{font-size:34px;flex:none}
-#tlinsp .it{flex:1;min-width:0;transition:opacity .6s}#tlinsp .it.out{opacity:0}
-#tlinsp b{display:block;font:700 clamp(17px,1.9vw,22px)/1.3 var(--display)}
-#tlinsp small{display:block;color:#FDE68A;font:700 12px var(--display);letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
-#tlinsp .hi{flex:none;font:800 15px var(--display);background:rgba(255,255,255,.16);border-radius:999px;padding:6px 12px;white-space:nowrap}
-@media(max-width:640px){#tlinsp .hi{display:none}}
-.tlpanels::before{content:"🧭 More worlds to explore";grid-column:1/-1;font:800 clamp(20px,2.2vw,26px) var(--display);color:var(--ink,#1E1B4B);margin:4px 2px -4px}
-@media print{#tlinsp{display:none}}
 /* v79: during a lesson the clock moves out of the way of the Check button: top-left on wide screens, bottom-left (smaller) on small ones */
 @media(min-width:1130px){body.tlplay #tlclock{top:calc(8px + env(safe-area-inset-top,0px));bottom:auto;left:calc(14px + env(safe-area-inset-left,0px));right:auto}body.tlplay #tlclock:not(.big){transform:scale(.68);transform-origin:top left}}
 @media(max-width:1129px){body.tlplay #tlclock{left:calc(10px + env(safe-area-inset-left,0px));right:auto}body.tlplay #tlclock:not(.big){transform:scale(.62);transform-origin:bottom left}}
 .tl-logo.tl-logo-sm{height:34px;padding:2px 7px;margin-right:10px}.tl-logo.tl-logo-sm img{height:28px}@media(max-width:899px){.tl-logo.tl-logo-sm{display:none}}
-@media(max-width:560px){.tlfind{flex-wrap:wrap;padding:14px!important}.tlfind .tli{font-size:32px!important}.tlfind .tlt{min-width:0;flex:1 1 200px}.tlfind .btn{flex:1 1 100%}
- #tlclock:not(.big){transform:scale(.78);transform-origin:bottom right}}
-@media(prefers-reduced-motion:reduce){#app>.nextup .btn{animation:none!important}}
+@media(max-width:560px){#tlclock:not(.big){transform:scale(.78);transform-origin:bottom right}}
 @media(prefers-reduced-motion:reduce){.scipanel,.elpanel,.trpanel,.cppanel,.lfpanel,.sspanel,.elnode,.cpnode,.lfnode,.ssnode{transition:none!important;animation:none!important}}
 `; document.head.appendChild(s); } }catch(e){}
-const SEL='.scipanel,.elpanel,.trpanel,.cppanel,.lfpanel,.sspanel';
-function wrap(){
- try{
-  try{ document.body.classList.toggle('tlplay',typeof A!=='undefined'&&A.view==='play'); }catch(e){}
-  try{ const g=document.querySelector('#app>.tlgoal'); if(g&&window.TL_LOGO&&!g.querySelector('.tl-logo')){ const l=document.createElement('span'); l.className='tl-logo tl-logo-sm'; const im=document.createElement('img'); im.alt='Tashbar of Baltimore'; im.src=window.TL_LOGO; l.appendChild(im); g.insertBefore(l,g.firstChild); } }catch(e){}   /* v79: logo on lesson screens too */
-  if(typeof A==='undefined'||A.view!=='hub') return;
-  const app=document.getElementById('app'); if(!app) return;
-  insp(app);
-  const ps=[...app.querySelectorAll(SEL)].filter(p=>!p.closest('.tlpanels'));
-  if(ps.length<2) return;
-  const parent=ps[0].parentNode; if(!ps.every(p=>p.parentNode===parent)) return;
-  const box=document.createElement('div'); box.className='tlpanels'; parent.insertBefore(box,ps[0]); ps.forEach(p=>box.appendChild(p));
- }catch(e){}
-}
-/* v79: "thought for today" ribbon at the top of the home page. Words from window.TL_THOUGHTS (SignIn.html). */
-const TH=()=>(window.TL_THOUGHTS&&window.TL_THOUGHTS.length?window.TL_THOUGHTS:[["Mistakes are how your brain grows.","Tashbar thought"],["Small steps every day add up to big things.","Tashbar thought"]]);
-const pick=()=>{ const t=TH(); return t[Math.floor(Date.now()/12000)%t.length]; };
-const esc2=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function hello(){ const h=new Date().getHours(), n=(A.st&&A.st.name||A.name||'').toString().split(' ')[0]; return (h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(n?', '+n:'')+'!'; }
-function insp(app){ try{ if(app.querySelector(':scope>#tlinsp')||!app.querySelector(':scope>header.hero')) return; const t=pick(); const d=document.createElement('section'); d.id='tlinsp'; d.setAttribute('aria-label','Thought for today');
-  d.innerHTML=`<span class="ii" aria-hidden="true">💡</span><div class="it"><b>${esc2(t[0])}</b><small>${esc2(t[1])}</small></div><span class="hi">${esc2(hello())}</span>`; app.appendChild(d); }catch(e){} }
-setInterval(()=>{ try{ const x=document.querySelector('#tlinsp .it'); if(!x) return; x.classList.add('out'); setTimeout(()=>{ const t=pick(); x.innerHTML=`<b>${esc2(t[0])}</b><small>${esc2(t[1])}</small>`; x.classList.remove('out'); },650); }catch(e){} },12000);
-try{ new MutationObserver(()=>wrap()).observe(document.documentElement,{childList:true,subtree:true}); }catch(e){}
+/* body.tlplay while a lesson is on screen (the clock moves out of the Check button's way). A render hook, not a watcher on the whole page
+   (2026-12-02, ONE DOOR: the old home's order, the "thought for today" ribbon and the "More worlds" panel row are deleted with the old home). */
+function mark(){ try{ document.body.classList.toggle('tlplay',typeof A!=='undefined'&&A.view==='play');
+  const g=document.querySelector('#app>.tlgoal'); if(g&&window.TL_LOGO&&!g.querySelector('.tl-logo')){ const l=document.createElement('span'); l.className='tl-logo tl-logo-sm'; const im=document.createElement('img'); im.alt='Tashbar of Baltimore'; im.src=window.TL_LOGO; l.appendChild(im); g.insertBefore(l,g.firstChild); } }catch(e){} }
+(function hook(){ if(typeof render!=='function') return setTimeout(hook,500); if(render.__shine) return; const _r=render; const w=function(){ const r=_r.apply(this,arguments); mark(); return r; }; w.__shine=1; render=w; window.render=w; mark(); setInterval(mark,1000); })();
 /* v78: the always-there learning clock (Head of School 2026-11-11 22:25). Bottom-right corner, live time.
    It slowly changes every 6 s between: the clock with hands -> the digital time -> the time in words, so boys learn
    to tell time just by seeing it. Tap = bigger (hands + digital together); tap again = small. Reduced motion: hands + digital, no fading. */
