@@ -2,11 +2,11 @@
 
 One page for the whole Games Sprint. `docs/games/BOARD.md` stays the claim list; this page is the picture and the plan. The Games Lead updates it every time it wakes (a docs-only pull request).
 
-_Last updated: 2026-12-03 01:45 UTC (Games Lead, https://claude.ai/code/session_01HB2X6dju1k1d2KwyeKQtWZ)._
+_Last updated: 2026-12-03 04:15 UTC (Games Lead, https://claude.ai/code/session_01HB2X6dju1k1d2KwyeKQtWZ)._
 
 ## The plan: the next 5 games, in order
 
-Live today: one learning game, **The Sky Bridges** (math facts; he builds a path of stones up a mountain). Being built: **The Word Tower** (words; open locks in an old tower) and **The Harbour Pilot** (Grades 5-8 math; steer a boat through a harbour). The next 5 are picked by (a) what boys practise most after math facts: grammar and writing, reading sounds, brachos, Kodesh words; (b) a different KIND of play, setting and story shape every time (master prompt 3b f); (c) all on the one game core (`src/GameCore.js`, `src/GameCoreUI.html`), so none of them waits for the 3D kit.
+Live today: two learning games, **The Sky Bridges** (math facts; he builds a path of stones up a mountain) and **The Word Tower** (words; he opens locks in an old tower). Being built: **The Harbour Pilot** (Grades 5-8 math; steer a boat through a harbour) and **The Switch Yard** (plan #1, taken 03:53). Master prompt 1.5 (section 1c) adds: pick the next game from the skill ladder (the one that fills the most rungs boys are on with no game); the 5 below were chosen that way (grammar, phonics, brachos, mechanics, Chumash words have the most rungs with no game). The next 5 are picked by (a) what boys practise most after math facts: grammar and writing, reading sounds, brachos, Kodesh words; (b) a different KIND of play, setting and story shape every time (master prompt 3b f); (c) all on the one game core (`src/GameCore.js`, `src/GameCoreUI.html`), so none of them waits for the 3D kit.
 
 | # | Row | Game | Kind of play | Setting | Story shape | Skills |
 |---|---|---|---|---|---|---|
@@ -16,9 +16,9 @@ Live today: one learning game, **The Sky Bridges** (math facts; he builds a path
 | 4 | G-E4 | **The Case Files** | a mystery: every mistake he fixes in a note, sign or letter is a clue | a town: the newspaper office, the post office, the market street | a case to solve, chapter by chapter, until the culprit is found | capitals, punctuation, usage, fragments, then worked math mistakes (LANG.MECH, LANG.USE, LANG.SENT) |
 | 5 | G-K2 | **The Star Chart** | aiming a telescope: the right meaning lights the star, and stars join into a picture | an observatory roof under the night sky | build a full star chart, one constellation per chapter | shorashim, milim, prefixes and suffixes, then Aramaic key words (LK.CHU). REVIEW: Kodesh game (HoS) |
 
-**Start 3 builder chats now, a few minutes apart (rows 1, 2, 3), and the last 2 when the first ones have a pull request open.** Every builder runs the master prompt in `docs/games/PROMPTS.md`; the board lists these rows first, so a builder that just takes "the first OPEN row" picks them in this order.
+**Row 1 is taken (03:53). Start 2 builder chats now, a few minutes apart (rows 2 and 3), and the last 2 when those have a pull request open.** Every builder runs the master prompt in `docs/games/PROMPTS.md`; the board lists these rows first, so a builder that just takes "the first OPEN row" picks them in this order.
 
-Two things every one of them needs from the core: answer **tiles** ("choices") and the world **taking the answer itself** ("custom"). The Word Tower builder is adding tiles to the core now (its first small pull request); the Switch Yard builder adds "custom" in its own small core pull request if it is not there yet.
+Two things every one of them needs from the core: answer **tiles** ("choices") and the world **taking the answer itself** ("custom"). Tiles are live (#1284); the Switch Yard builder adds "custom" in its own small core pull request if it is not there yet.
 
 ### Starters (paste one into a fresh Claude Code chat with tashbar-baltimore/tashbar-app selected)
 
@@ -66,32 +66,34 @@ Design page first (docs/games/designs/G-K2.md), then build, review and play it a
 
 | Game | What it is | Kind of play | Live? | Where a boy opens it | Owner | Waiting for |
 |---|---|---|---|---|---|---|
-| **The Sky Bridges** (G-CORE, G-E1G) | math facts: +, -, ×, ÷ in 6 chapters (river, fog, wind, eagle, summit) | building a path of stones up a mountain | **LIVE** | his Math line on today's list (the game IS his Math when his next step is facts); the "Practice game" button at the end of a facts lesson; Independent Study; the Game Pavilion | Games Sprint session (done) | nothing |
-| **My Kingdom** (G-META) | the map of every game: each mastered level lights a lantern on that game's island | a map he fills in | **LIVE** | a quiet "My Kingdom" on a game's map screen and after a round that mastered something | (done) | HoS question 3 below |
+| **The Sky Bridges** (G-CORE, G-E1G) | math facts: +, -, ×, ÷ in 6 chapters (river, fog, wind, eagle, summit) | building a path of stones up a mountain | **LIVE** | his Math line on today's list (the game IS his Math when his next step is facts); the end of a facts lesson; Independent Study (a teacher can put a game on his list, #1280); the Game Pavilion | (done) | nothing |
+| **The Word Tower** (G-E1W) | sight words, spelling, word parts, meanings, synonyms and opposites, roots | lock-and-key escape room in an old tower | **LIVE** (#1284, #1287) | the Game Pavilion; the end of a word lesson once #1292 is live | session 01RanvkndaMdRjvBzwJ9Yywk (now also Playtest Lead) | #1292 (its Done-screen door) in tests |
+| **My Kingdom** (G-META) | the map of every game: each mastered level lights a lantern on that game's island | a map he fills in | **LIVE** | a quiet "My Kingdom" on a game's map screen and after a round that mastered something | (done) | HoS question 3 |
+| **The teacher's gap map** (G-GAPMAP) | each boy's levels in every game, most-missed items, answers and minutes | staff screen | **LIVE** (#1277) | staff portal | (done) | nothing |
 | **Staff: Curriculum › Games** | any game as a made-up boy, every level open, nothing saved, no money | | **LIVE** | staff portal, Curriculum › Games | (done) | nothing |
-| **The teacher's gap map** (G-GAPMAP) | each boy's levels in every game, most-missed items, answers and minutes | staff screen | open, tests running | staff portal | session 01L63dibSnxZk2GaHkQW2cSE | its tests (pull request #1277) |
-| **The Word Tower** (G-E1W) | words: sight words, spelling, word parts, meanings, synonyms, roots | lock-and-key escape room | building (design done) | will be: Reading line, Pavilion | session 01RanvkndaMdRjvBzwJ9Yywk | its build; first a small core pull request (answer tiles) |
-| **The Harbour Pilot** (G-E1X) | Grades 5-8 math gaps: mental math, × ÷ by 10/100/1000, integers, fraction-decimal-percent | steering a boat through a harbour to deliver for Shabbos | building (design done) | will be: Math line, Pavilion | session 01Ranvkmy5psGMsrkjXpFFHv | its build |
+| **Games on the ladder, games as review** (G-SWITCH, master prompt 1.4-1.5) | each game level shows on the ladder rung it practises (#1291); the game is the review for the skills it masters (#1289); a short review round every 7 days for a boy who finished (branch only) | | open, in tests | | session 015qUdthhPzvE42bTnPu9xcT | #1289, #1291 tests |
+| **The Harbour Pilot** (G-E1X) | Grades 5-8: mental math, × ÷ by 10/100/1000, integers, fraction-decimal-percent | steering a boat through a harbour to deliver for Shabbos | building: server side and its tests done (12 levels), the world next | will be: Math line, Pavilion | session 01Ranvkmy5psGMsrkjXpFFHv | its build (last push 03:24) |
+| **The Switch Yard** (G-E3, plan #1) | grammar, sentence parts, sound patterns | running a train yard | building (claimed 03:53) | will be: Writing/Reading line, Pavilion | session 01L63dibSnxZk2GaHkQW2cSE | its build |
 | **Midbar Dash** (#925, #958) | Kriah running game, Worlds 1-2 and the high-end look | running | not live: tests pass, on **hold** for the HoS | will be: Game Pavilion | the HoS's kriyah lane | the HoS to look (HoS question 1) |
-| **2.0 Kindergarten game units** (about 40 pull requests: K Numbers, K ABC, K Kriyah, K Shapes, Grade 1 Math) | the 2.0 app's K-1 games | | not live | the 2.0 site | Mrs. Khaver / Esti | a 2.0 approver to look and approve |
+| **2.0 Kindergarten game units** | the 2.0 app's K-1 games | | K Kriyah 1-10 and K Numbers 1-8 went live today (approved); about 12 more wait | the 2.0 site | Mrs. Khaver / Esti | a 2.0 approver |
 | **Chavrusa Arena, Taryag Quest, Chumash Lab games, K-1 math games** | games from before the sprint | | live | Arena, Game Pavilion; K-1 path | | nothing |
-| Next 5 (plan above) | | | not started | | | a builder chat each |
-| **The shared 3D kit** (G-3D) | three.js from our own site for real 3D games | | **OPEN** again (claimed 21:44 yesterday, nothing pushed since) | | none | a builder; needed before Build It, Map Flyer and Science Sandbox |
+| Plan #2-5 (Snowline, Kiddush Kitchen, Case Files, Star Chart) | | | not started | | | a builder chat each |
+| **The shared 3D kit** (G-3D) | three.js from our own site for real 3D games | | **OPEN** | | none | a builder; needed before Build It, Map Flyer and Science Sandbox |
 
 ## Stuck work, and the one thing that unsticks each
 
 | What | Stuck because | The one thing |
 |---|---|---|
-| Midbar Dash (#925, #958) | on `hold` since 2026-11-30; #925 also has `clash` (main moved on) | the HoS looks; then its builder merges main into it |
-| 2.0 K game units (about 40 open pull requests) | waiting for a 2.0 approver | Mrs. Khaver or Esti look at the newest look links |
-| Any pull request's test run | **flaky test:** `keser/tests/signin.js` deletes its temporary folder while a picture may still be loading (the file stream on line 16 has no error handler), so a test run can fail for no real reason | a one-line fix under `keser/`, which needs a Keser approver (M. Heinemann or Rabbi Khaver): HoS question 2 |
-| G-3D (the 3D kit) | its claim went quiet for 3+ hours with nothing pushed | marked OPEN; the next free builder takes it (after the 5 above) |
-| Playtest Lead and Art and Sound seats | both sessions hit their usage limit at 20:00 UTC yesterday and stopped | marked free; start them again only when there are new games to play (the art work went live in #1251) |
-| Master prompt 1.4 steps 1-3 (the coverage map, every door for every game, old practice to the staff shelf) | nobody has claimed them yet | new board row G-SWITCH; the next builder takes it |
+| Midbar Dash (#925, #958) | on `hold` since 2026-11-30; #925 also has `clash` | the HoS looks; then its builder merges main into it |
+| 2.0 K game units (about 12 open) | waiting for a 2.0 approver | Mrs. Khaver or Esti look at the newest look links |
+| Any pull request's test run | **flaky test:** `keser/tests/signin.js` deletes its temporary folder while a picture may still be loading (the file stream on line 16 has no error handler) | a one-line fix under `keser/`, which needs a Keser approver: HoS question 2 |
+| G-3D (the 3D kit) | no builder | the next free builder after plan #2-3 |
+| ART AND SOUND seat | its session stopped at its usage limit yesterday | start it again when a new game needs sounds or models |
+| No game pull request is stuck now: #1289, #1291, #1292 are in tests, none failing. | | |
 
 ## Questions only the HoS can answer
 
 1. Midbar Dash (the Kriah running game, #925 and #958) is ready and waiting for you to look: should it go live, or wait for your kriyah team?
 2. A test in the Keser app sometimes fails for no real reason and can stop any change from going live; may a Keser approver (M. Heinemann or you) approve a one-line fix to it?
-3. (Older, still open in `docs/games/HOS-QUESTIONS.md`): one guide character in every game, and is "Reb Ezra" a good name; My Kingdom as a stop under Learn; the arcade games that don't teach; "My Joke Book" in the Game Pavilion.
+3. (Older, still open in `docs/games/HOS-QUESTIONS.md`): one guide character in every game (The Sky Bridges has Reb Ezra, The Word Tower has Reb Shimon: should every game share one?); My Kingdom as a stop under Learn; the arcade games that don't teach; "My Joke Book" in the Game Pavilion.
 4. The plan above has two Kodesh games (The Kiddush Kitchen, The Star Chart): is the Kiddush Kitchen the right first Kodesh game, and who looks at it for you before boys see it?
