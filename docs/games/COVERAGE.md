@@ -16,6 +16,7 @@ Status words: **LIVE** (game on main, tested), **ROW** (a board row will build i
 | | MATH.OPS.L04.06 | M7-M9 | yes |
 | | MATH.OPS.L04.01 all times tables | MX | yes |
 | | MATH.OPS.L04.02 division | D1, D2 | evidence only (the lesson teaches more than the facts, `src/GameSky.js:5`) |
+| Midbar Dash (`dash`, `src/GameDash.js`; NOT LIVE: tashbar-baltimore/tashbar-app#925 on hold for the HoS) | the kriyah ladder LK.KRI.L01.01.a to L03.10.a in the app's teaching order (`TL_LK_ORDER`), and LK.CHU.L02.02-L03.07 (World 6) | W1.1-W6.R2, one or more levels per rung (table: `docs/games/designs/G-K3.md`) | evidence for every rung; masters only the rungs of worlds whose recordings are in (now W5 Siddur Springs, W6 Chumash Camp). LK.KRI.L03.01 (Kometz Katan) has no level yet (next step) |
 
 No other game is registered in `GC_GAMES` yet. My Kingdom has 8 more regions waiting for games (`src/GameKingdom.js:12`).
 

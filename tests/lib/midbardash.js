@@ -128,8 +128,20 @@ module.exports = function () {
   const br = fs.readFileSync(path.join(ROOT, 'src', 'MidbarDash.html'), 'utf8');
   if (/\/\//.test(br.replace(/<\/?script>/g, ''))) bad('src/MidbarDash.html must have no double slash (add-on rule)');
   const sb = /sandbox="([^"]*)"/.exec(br); if (!sb || sb[1] !== 'allow-scripts') bad('the game frame must be sealed: sandbox="allow-scripts" only (got ' + (sb && sb[1]) + ')');
-  if (/skill\s*:\s*['"]LK\.KRI|LK\.KRI\.[A-Z0-9.]+['"]\s*,\s*phase/.test(br + g)) bad('the game must never write LK.KRI.* evidence');
-  if (!/KRI\\\.DASH\\\.W\[1-6\]/.test(br) || !/'KRI\.DASH\.'/.test(g)) bad('evidence must use KRI.DASH.<world>.<item> ids');
+  /* the game core (G-K3): every run is a round (gcStart, then gcSave with his answers); no evidence row or pay is made on the page */
+  if (/pendingEv|KRI\.DASH/.test(br + g)) bad('the game must not write its own evidence rows (the game core records every answer: src/GameDash.js)');
+  if (!/srvCall\('gcStart',tok\(\),s\.id,'dash'\)/.test(br) || !/srvCall\('gcSave'/.test(br) || !/post\(\{ t: 'run', lv: lid \}\)/.test(g) || !/t: 'ev', lv: RUN\.lid, d: e\.id, g: a\.g/.test(g)) bad('each run must be a game-core round: the frame posts run and ev (lv, d, g, ms, h); the door calls gcStart and gcSave');
+  try { const lv = require(path.join(ROOT, 'tools', 'midbar-dash-levels.js')), cur = fs.readFileSync(lv.FILE, 'utf8'); if (lv.fresh() !== cur || lv.freshDoor() !== fs.readFileSync(lv.DOOR, 'utf8')) bad('src/GameDash.js or src/MidbarDash.html levels are stale: run node tools/midbar-dash-levels.js');
+    const c = {}; vm.createContext(c); vm.runInContext(cur, c); const G = c.GC_GAMES.dash, ids = D.worlds.reduce((a, w) => a.concat(w.levels.map(l => l.id)), []);
+    if (JSON.stringify(G.levels.map(l => l.id)) !== JSON.stringify(ids)) bad('the core levels are not the game\'s levels in its order');
+    let last = -1; G.levels.forEach(l => { const k = D.steps.indexOf(l.skill); if (k < 0) bad(l.id + ' names no rung of the ladder'); if (k < last) bad(l.id + ' is out of ladder order'); last = Math.max(last, k);
+      l.items().forEach(i => { if (D.steps.indexOf(D.items[i].step) > k) bad(l.id + ' asks ' + i + ', a later rung'); }); });
+    D.worlds.forEach(w => w.levels.forEach(l => { l.items.forEach(i => { const it = D.items[i], want = it.kind === 'rule' ? 'b:' + it.bin : i; if (G.answer(l.id, i) !== want) bad('the server answer for ' + i + ' is ' + G.answer(l.id, i) + ', the game\'s is ' + want); if (G.levels.find(x => x.id === l.id).items().indexOf(i) < 0) bad(l.id + ': the server does not know item ' + i); }); }));
+    if (G.answer('W1.1', 'nope') !== null) bad('the server answered an item that is not in the game');
+    Object.keys(G.masters).forEach(sk => { if (!G.masters[sk].every(id => D.clipsReady[G.levels.find(l => l.id === id).ch])) bad('masters lists ' + sk + ' from a world that is not ready'); });
+    D.worlds.filter(w => D.clipsReady[w.id]).forEach(w => w.levels.forEach(l => { const sk = G.levels.find(x => x.id === l.id).skill; if (!(G.masters[sk] || []).includes(l.id)) bad('ready world level ' + l.id + ' is missing from masters'); }));
+    oks.push('Midbar Dash on the game core: ' + G.levels.length + ' levels, each named for its rung in ladder order, every item\'s server answer matches the game, masters only for ready worlds (' + Object.keys(G.masters).length + ' rungs)');
+  } catch (e) { bad('the game core check crashed: ' + e.message); }
   const cb = /TL_DASH_CLIPS=(\{[^}]*\})/.exec(br), clipsB = cb ? vm.runInNewContext('(' + cb[1] + ')') : null;
   if (!clipsB || JSON.stringify(clipsB) !== JSON.stringify(D.clipsReady)) bad('TL_DASH_CLIPS in src/MidbarDash.html must match CLIPS_READY in data.js');
   { const sv = fs.readFileSync(path.join(ROOT, 'src', 'MidbarDashServer.js'), 'utf8'), w1 = !!(clipsB && clipsB.W1);
@@ -190,6 +202,17 @@ module.exports = function () {
     const ui = fs.readFileSync(path.join(ROOT, 'src', 'MidbarDashStaff.html'), 'utf8') + fs.readFileSync(path.join(ROOT, 'src', 'MidbarDashServer.js'), 'utf8');
     if (/T\$|\$\d|balance|ledger/i.test(ui)) bad('the rebbe\'s view must show no money');
     if (!/MidbarDashStaff/.test(fs.readFileSync(path.join(ROOT, 'src', 'StaffGrid.js'), 'utf8')) || !/'btn:mds-btn'/.test(fs.readFileSync(path.join(ROOT, 'src', 'StaffPortal.html'), 'utf8'))) bad('the rebbe\'s view is not on the staff portal (StaffGrid.js, StaffPortal.html Teachers › Track progress)');
+    /* the game core pays and records a Midbar Dash run (src/GameDash.js on src/GameCore.js): a made-up grade 3 boy, 14 answers on W5.1 (one wrong) */
+    { vm.runInContext("globalThis.__n = Date.parse('2026-12-03T15:00:00Z'); gcNow_ = function () { return globalThis.__n; }; gcDay_ = function () { return '2026-12-03'; };", rt.ctx);
+      const r0 = call('gcStart', 'md-kid', 'MDBOY01', 'dash'); vm.runInContext('globalThis.__n += 600000', rt.ctx);
+      const its = JSON.parse(vm.runInContext("JSON.stringify(GC_GAMES.dash.levels.filter(function (l) { return l.id === 'W5.1'; })[0].items().slice(-14).map(function (d) { return [d, GC_GAMES.dash.answer('W5.1', d)]; }))", rt.ctx));
+      const answers = its.map((x, i) => ({ lv: 'W5.1', d: x[0], g: i === 3 ? 'nope' : x[1], ms: 3000, h: 0 }));
+      const sv1 = call('gcSave', 'md-kid', 'MDBOY01', 'dash', { id: r0 && r0.id, mode: 'play', lv: 'W5.1', answers });
+      const evs = (bk.tabs.MS_Evidence ? bk.tabs.MS_Evidence.rows : []).filter(r => r[1] === 'MDBOY01' && r[3] === 'game');
+      if (!sv1 || !sv1.ok || !(sv1.cents >= 130)) bad('the game core did not pay a Midbar Dash run (got ' + JSON.stringify(sv1 && { ok: sv1.ok, cents: sv1.cents, why: sv1.why }) + ')');
+      if (evs.length !== 14 || evs.some(r => r[2] !== 'LK.KRI.L03.07.a') || evs.filter(r => r[5] === 1).length !== 13) bad('a Midbar Dash run must be 14 evidence rows under its rung LK.KRI.L03.07.a, 13 right (got ' + evs.length + ')');
+      const sv2 = call('gcSave', 'md-kid', 'MDBOY01', 'dash', { id: r0 && r0.id, mode: 'play', lv: 'W5.1', answers }); if (sv2 && sv2.cents) bad('the same round paid twice');
+      oks.push('Midbar Dash on the game core: a made-up boy\'s run is checked, paid (' + (sv1 && sv1.cents) + ' cents) and recorded under its LK.KRI rung; the same round pays once'); }
     oks.push('Midbar Dash, the rebbe\'s view: staff only, his world, level and sounds, the Calm run switch saved on the server and never undone by his own save, no money');
   } catch (e) { bad('the rebbe\'s view check crashed: ' + e.message); }
   Object.keys(D.clipsReady).filter(w => D.clipsReady[w]).forEach(w => { const miss = D.clipsFor(w).filter(c => !fs.existsSync(path.join(ROOT, 'art', 'sounds', c + '.mp3'))); if (miss.length) bad(w + ' is marked ready but ' + miss.length + ' recordings are missing (e.g. ' + miss[0] + ')'); });
@@ -225,7 +248,7 @@ module.exports.page = async function (pg, map) {
     const o = await pg.evaluate(async (KM) => {
       const sleep = ms => new Promise(r => setTimeout(r, ms)), o = { bad: [] }, bad = m => o.bad.push(m), K = window.SHK;
       if (!window.tlMidbarDash || !K) { o.missing = true; return o; }
-      const keep = { st: A.st, view: A.view, map: window.TL_MAP, ev: SRV.pendingEv ? SRV.pendingEv.slice() : null, wd: K.workDone, save: window.saveStudent };
+      const keep = { st: A.st, view: A.view, map: window.TL_MAP, wd: K.workDone, save: window.saveStudent };
       let saves = 0; window.saveStudent = function () { saves++; };
       const READ = Object.keys(BANK_ALL).filter(id => /^READ\./.test(id) && BANK_ALL[id].name);
       const boy = (id, grade, done) => { const M = JSON.parse(JSON.stringify(KM)); M.sid = id; M.grade = grade; window.TL_MAP = M; A.st = loadStudent({ id, name: 'Made-up Boy' }); A.st.skills = A.st.skills || {};
@@ -239,11 +262,14 @@ module.exports.page = async function (pg, map) {
         /* K-1: no game, no tile */
         boy('TEST-MD-K1', 1, true); if (window.tlMidbarDash.ok()) bad('K-1: the game must not open for grade 1'); window.tlMidbarDash.open(); if (document.getElementById('mdashov')) bad('K-1: the game window opened');
         const p1 = await pav(); if (p1 && tile()) bad('K-1: the Midbar Dash tile shows'); K.closeAll();
-        /* grade 3, work not done: locked */
-        boy('TEST-MD-G3A', 3, false); const p2 = await pav(); if (!p2) bad('grade 3: the Pavilion did not open'); else { if (tile()) bad('work not done: the tile shows'); if (!/Opens when your work is done/.test(p2.textContent)) bad('work not done: "Opens when your work is done" is missing'); }
+        /* grade 3, nothing done yet: the Pavilion is open all day (#1273: nothing is a reward), the tile is there */
+        boy('TEST-MD-G3A', 3, false); const p2 = await pav(); if (!p2) bad('grade 3: the Pavilion did not open'); else { if (!tile()) bad('grade 3, work not done: no Midbar Dash tile (the Pavilion is open all day)'); if (/Opens when your work is done/.test(p2.textContent)) bad('"Opens when your work is done" is still shown'); }
         K.closeAll();
-        /* grade 3, work done: the tile, then the window */
-        boy('TEST-MD-G3B', 3, true); A.st.dash = null; SRV.pendingEv = []; await pav(); const t = tile(); if (!t) { bad('work done: no Midbar Dash tile in the Pavilion'); return o; }
+        /* grade 3: the tile, then the window; the game core's calls are recorded here (gcStart / gcSave) */
+        window.__gc = []; keep.google = window.google; window.google = { script: { get run() { let ok = null; const r = { withSuccessHandler(f) { ok = f; return r; }, withFailureHandler() { return r; } };
+          ['gcStart', 'gcSave'].forEach(n => { r[n] = function () { window.__gc.push([n].concat([].slice.call(arguments))); setTimeout(() => ok && ok(n === 'gcStart' ? { ok: true, id: 'rTEST' + window.__gc.length + 'abcdef' } : { ok: true, masteredSkills: [] }), 5); }; });
+          return new Proxy(r, { get: (t, k) => k in t ? t[k] : function () { return keep.google && keep.google.script && keep.google.script.run[k] ? keep.google.script.run[k].apply(null, arguments) : undefined; } }); } } };
+        boy('TEST-MD-G3B', 3, true); A.st.dash = null; await pav(); const t = tile(); if (!t) { bad('grade 3: no Midbar Dash tile in the Pavilion'); return o; }
         if (!t.classList.contains('tlk') || !t.querySelector('.tlk-pill')) bad('the tile must be a kit tile with his level as a pill');
         const t0 = performance.now(); t.click(); await sleep(30);
         const ov = document.getElementById('mdashov'), f = frame(); if (!ov || !f) { bad('tapping the tile did not open the game window'); return o; }
@@ -271,18 +297,22 @@ module.exports.page = async function (pg, map) {
         let hit = 0; tabs.forEach(a => els.forEach(b => { if (a.width && b.width && a.x < b.right && a.x + a.width > b.left && a.y < b.bottom && a.y + a.height > b.top) hit++; })); return hit; })() }));
       if (au.ac > 1 || au.au) o.bad.push('audio: ' + au.ac + ' AudioContexts and ' + au.au + ' <audio> elements (one context, no elements expected)'); if (au.cover) o.bad.push('something covers a gate choice (' + au.cover + ')');
     }
+    if (o.open1 && fr()) { const f = fr(); await pg.evaluate(() => { window.__gc.length = 0; });
+      await f.evaluate(() => { parent.postMessage({ dash: 1, t: 'run', lv: 'W1.1' }, '*'); }); await pg.waitForTimeout(80);
+      await f.evaluate(() => { [['beis', 'beis', 2100], ['gimmel', 'daled', 2600], ['hei', 'hei', 1900]].forEach(a => parent.postMessage({ dash: 1, t: 'ev', lv: 'W1.1', d: a[0], g: a[1], ms: a[2], h: false, ok: a[0] === a[1] }, '*')); }); await pg.waitForTimeout(60);
+      await pg.evaluate(() => { window.postMessage({ dash: 1, t: 'ev', lv: 'W1.1', d: 'alef', g: 'alef', ms: 900, h: false, ok: true }, '*'); }); await pg.waitForTimeout(60);
+      await f.evaluate(() => { parent.postMessage({ dash: 1, t: 'done', lv: 'W1.1', stars: 1, w: 'W1' }, '*'); }); await pg.waitForTimeout(60); }
     const o2 = await pg.evaluate(async () => {
       const sleep = ms => new Promise(r => setTimeout(r, ms)), o = { bad: [] }, bad = m => o.bad.push(m), K = window.SHK, keep = window.__mdKeep;
       const until = async (f, ms) => { for (let t = 0; t < (ms || 3000); t += 50) { if (f()) return true; await sleep(50); } return false; };
       const frame = () => document.querySelector('#mdashov iframe');
       try {
-        const ev = (SRV.pendingEv || []).filter(r => /^KRI\.DASH\./.test(r.skill)), lk = (SRV.pendingEv || []).filter(r => /^LK\.KRI\./.test(r.skill));
-        if (!ev.length) bad('answers in the game made no KRI.DASH evidence rows'); if (lk.length) bad('the game wrote LK.KRI evidence'); o.ev = ev.length;
-        if (ev.some(r => r.phase !== 'dash' || typeof r.ok !== 'boolean' || r.student !== A.st.id)) bad('evidence rows must be phase dash, ok true/false, his id');
-        /* a forged id from the frame, and a message from the page itself, are ignored */
-        const n0 = SRV.pendingEv.length; window.postMessage({ dash: 1, t: 'ev', skill: 'KRI.DASH.W1.alef', item: 'x', ok: true, first: true }, '*'); await sleep(60);
-        if (SRV.pendingEv.length !== n0) bad('a message that did not come from the game frame was accepted');
-        const W = frame().contentWindow; o.hasDash = !!A.st.dash; if (!A.st.dash) bad('his progress was not saved in his state (st.dash)');
+        /* a run is one game-core round: the frame says run, then each answer; done (or X) sends them to gcSave. A message from the page itself is ignored. */
+        await until(() => window.__gc.some(c => c[0] === 'gcSave'), 2000);   /* the frame's run, answers and done were sent from inside it (below the first step) */
+        const gs = window.__gc.find(c => c[0] === 'gcStart'), sv = window.__gc.find(c => c[0] === 'gcSave'), rd = sv && sv[4];
+        if (!gs || gs[2] !== A.st.id || gs[3] !== 'dash') bad('a run did not start a game-core round (gcStart ' + JSON.stringify(gs) + ')');
+        if (!rd || rd.mode !== 'play' || rd.lv !== 'W1.1' || !/^rTEST/.test(rd.id) || rd.answers.length !== 3 || rd.answers[1].d !== 'gimmel' || rd.answers[1].g !== 'daled' || rd.answers[0].ms !== 2100) bad('the round sent to gcSave is wrong (' + JSON.stringify(rd) + ')');
+        o.ev = rd ? rd.answers.length : 0; o.hasDash = !!A.st.dash; if (!A.st.dash) bad('his progress was not saved in his state (st.dash)');
         o.saveLen = JSON.stringify(A.st.dash || {}).length; if (o.saveLen > 4000) bad('saved progress is over 4,000 characters');
         /* X closes it completely; nothing keeps running */
         document.querySelector('#mdashov [data-mdash="x"]').click(); await sleep(60); if (document.getElementById('mdashov') || document.querySelector('iframe[sandbox="allow-scripts"][src*="midbar"]')) bad('X did not remove the game window');
@@ -293,11 +323,11 @@ module.exports.page = async function (pg, map) {
         if (await reopen()) { document.body.classList.add('yc-lock'); const gone = await until(() => !document.getElementById('mdashov'), 2000); document.body.classList.remove('yc-lock'); if (!gone) bad('class time did not remove the game window'); }
         if (!(window.TL_DOORS && TL_DOORS.games && /#mdashov/.test(TL_DOORS.games.ov) && /\[data-dash\]/.test(TL_DOORS.games.sel))) bad('the class-time games door does not cover Midbar Dash');
       } catch (e) { bad('crashed: ' + (e && e.stack || e)); }
-      finally { try { window.tlMidbarDash.close(true); } catch (e) {} K.closeAll(); window.saveStudent = keep.save; A.st = keep.st; A.view = keep.view; window.TL_MAP = keep.map; if (keep.ev) SRV.pendingEv = keep.ev; if (keep.wd) K.workDone = keep.wd; delete window.__mdKeep; }
+      finally { try { window.tlMidbarDash.close(true); } catch (e) {} K.closeAll(); window.saveStudent = keep.save; A.st = keep.st; A.view = keep.view; window.TL_MAP = keep.map; if ('google' in keep) window.google = keep.google; delete window.__gc; if (keep.wd) K.workDone = keep.wd; delete window.__mdKeep; }
       return o;
     });
     o.bad.concat(o2.bad).forEach(m => fails.push('Midbar Dash: ' + m));
-    if (!fails.length) oks.push('Midbar Dash on the boy page: no tile for K-1, locked until his work is done, kit tile for grade 3; sealed frame ready in ' + o.readyMs + ' ms (under 8 s), kit buttons only, ' + o2.ev + ' KRI.DASH evidence rows and no LK.KRI, forged messages ignored, progress saved (' + o2.saveLen + ' characters); X, Escape, leaving the Pavilion and class time each remove it');
+    if (!fails.length) oks.push('Midbar Dash on the boy page: no tile for K-1, the tile all day for grade 3 (no lock); sealed frame ready in ' + o.readyMs + ' ms (under 8 s), kit buttons only, a run is one game-core round (' + o2.ev + ' answers to gcSave), messages from outside the frame ignored, progress saved (' + o2.saveLen + ' characters); X, Escape, leaving the Pavilion and class time each remove it');
   } catch (e) { fails.push('Midbar Dash page test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   finally { try { await pg.unroute('**/games/**', route); } catch (e) {} }
   return { fails, oks };

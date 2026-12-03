@@ -78,7 +78,7 @@
   window.addEventListener('message', function (e) {
     if (parentOk && e.source !== window.parent) return; var d = e.data; if (!d || d.dash !== 1) return;
     if (d.t === 'init' && !S.inited) { S.inited = true; S.stand = false; S.p = LE.load(d.p); S.test = !!d.test; S.sound = d.sound !== false; S.reduce = !!d.reduce;
-      S.staffFocus = !!d.focus; S.focus = S.staffFocus || !!S.p.fm; S.mastered = Array.isArray(d.mastered) ? d.mastered.filter(function (x) { return /^LK\.KRI\./.test(x); }) : []; S.grade = d.grade; boot(); }
+      S.staffFocus = !!d.focus; S.focus = S.staffFocus || !!S.p.fm; S.mastered = Array.isArray(d.mastered) ? d.mastered.filter(function (x) { return /^LK\.KRI\./.test(x); }) : []; S.grade = d.grade; S.want = typeof d.lv === 'string' && D.level(d.lv) ? d.lv : ''; boot(); }   /* lv: opened from a lesson's Done screen: his Play goes to that rung's level (if it is open to him) */
     else if (d.t === 'spoke' && spokeWait[d.id]) { var f = spokeWait[d.id]; delete spokeWait[d.id]; f(); }
     else if (d.t === 'clip' && typeof d.name === 'string') { if (d.buf) decode(d.name, d.buf); else S.lost[d.name] = 1; }
     else if (d.t === 'pic' && typeof d.name === 'string') { gotPic(d.name, d.buf); }
@@ -578,7 +578,7 @@
   function freed() { return friends().filter(function (id, i) { return wDone('W' + (i + 1)); }); }
   function rescueOf(wid) { var i = +String(wid).slice(1) - 1, f = friends(); return i < 3 ? { who: f[i], name: CAST[f[i]].name } : wid === 'W4' ? { thing: T.lantern } : wid === 'W5' ? { thing: T.water } : { thing: T.home }; }
   function storyLine(l, w) { var r = rescueOf(w.id); return String(l).replace('{f}', r.name || ''); }
-  function title() { stopRun(); G.root.visible = false; titleBg(); var lid = LE.current(S.p), first = !S.p.pl;
+  function title() { stopRun(); G.root.visible = false; titleBg(); var lid = S.want && LE.open(S.p, S.want) && playable(S.want) ? S.want : LE.current(S.p), first = !S.p.pl; S.want = '';
     var lost = S.p.r0 ? friends().filter(function (id) { return freed().indexOf(id) < 0; }) : [];
     var tiles = RUNNERS.map(function (id) { var on = id === S.rn, lk = lost.indexOf(id) >= 0, wi = friends().indexOf(id); if (lk) return '<button type="button" class="tlk tlk-tile md-lost" disabled aria-disabled="true" title="' + E(CAST[id].name + ' is lost in the storm: free him at the Great Gate of ' + D.worlds[wi].name) + '"><img alt="" src="' + (pics('dash-moves-' + id) || pics('dash-' + id + '-sheet') ? cheerImg(id) : (G.img && G.img[id] || '')) + '"><b>' + CAST[id].name + '</b>' + K.pill('lock', '🔒 Lost') + '</button>';
       return '<button type="button" class="tlk tlk-tile' + (on ? ' md-pick' : '') + '" data-md="rn" data-id="' + id + '" aria-pressed="' + on + '"><img alt="" src="' + (pics('dash-moves-' + id) || pics('dash-' + id + '-sheet') ? cheerImg(id) : (G.img && G.img[id] || '')) + '"><b>' + CAST[id].name + '</b>' + (on ? K.pill('now', 'Your runner') : '') + '</button>'; }).join('');
@@ -741,6 +741,7 @@
     setLook(w.look); sceneArt(); G.root.visible = true; G.runner.texture = boyTex(S.rn || 'ari').runA;
     RUN = { o: o, lid: lid, wid: wid, z: 0, v: 0, lane: 0, target: 0, x: 0, lx0: 0, lt: 1, jy: 0, jt: -1, gates: [], orbs: [], fx: [], pts: 0, combo: 0, n: 0, total: 0, paused: false, waiting: false, slowT: 0, phase: '', seenKind: {}, learned: [], missed: [], gateT: 0.8, t: 0, ended: false, stumbleT: 0, cheerT: 0, focus: S.focus && !o.place, place: !!o.place, daily: !!o.daily, fix: !!o.fix, water: null,   /* the water skins are gone (HoS 2026-12-01: 'the whole water thing seems very cheesy ... not clear'): the storm you can SEE is the danger */ areas: areas, ai: 0, gustT: 0, storm: 0, stormOn: !(S.focus && !o.place) && !o.place && !o.fix };
     if (o.run) RUN.total = o.run.plan.queue.length;
+    if (!o.place) post({ t: 'run', lv: lid });   /* a new round for the game core (src/GameDash.js): his answers on this level are checked, paid and recorded there */
     rideArt(S.rn || 'ari');   /* ask for the camel pictures early */ var gw0 = { W1: 1, W2: 2, W3: 3 }[wid]; if (gw0 && D.level(lid) && D.level(lid).boss) sheetT('dash-great-gate-' + gw0, 1, 2048, 1024);
     if (S.camelNext && !RUN.focus && !RUN.fix && !RUN.place) { RUN.ride = 99; RUN.camelHi = 1; } S.camelNext = 0;
     if (clipsReady(wid)) want(D.clipsFor(wid));
@@ -1053,7 +1054,7 @@
     if (R.stormOn && !R.escDone && !R.esc && ph === 'Run' && R.total >= 8 && R.n >= Math.floor(R.total * 0.45) && !R.daily) {   /* THE STORM ESCAPE (a big moment in every run): it surges; three doors back to back at full speed */
       R.esc = { done: 0, ok: 0 }; R.storm = Math.max(R.storm || 0, 0.62); R.shake = 0.4; howtoGone(); celebrate('🌪️ ' + T.escape); say(T.escape, { drop: 1 }); if (AU.rumble) AU.rumble(); if (AU.goldRush) AU.goldRush(); R.pend = x; R.gateT = 1.2; hud(); return; }
     if (!R.focus && !R.fix && !R.place && R.n >= 1 && R.target === R.lastTarget) rock(null, R.target);   /* he has not moved since the last gate: a rock lands in his lane, so standing still never pays (the right door itself is a fair 1 in 3) */
-    R.lastTarget = R.target; howtoGone(); var g = spawn(G1); R.gates.push(g); gateSpeak(G1, g); if (G1.quick) { AU.whoosh(); pop('⚡ ' + T.quick); hud(); } if (G1.kind === 'build') builtShow('');
+    R.lastTarget = R.target; howtoGone(); var g = spawn(G1); g.t0 = Date.now(); R.gates.push(g); gateSpeak(G1, g); if (G1.quick) { AU.whoosh(); pop('⚡ ' + T.quick); hud(); } if (G1.kind === 'build') builtShow('');
     R.go = false; }
   function cross(g) { var R = RUN, row = g.rows[g.row], lane = R.target, pick = row.tabs.filter(function (t) { return t.lane === lane; })[0], ok = !!(pick && pick.c.right), helped = !!g.helped && ok;
     if (!pick && g.G.kind !== 'build' && row.tabs.length === 2) {   /* a 2-choice gate and he stayed in the middle: not a miss, the gate just comes again (fresh review 2026-11-30) */
@@ -1071,7 +1072,7 @@
     g.crossed = true; if (g.pt) g.pt.visible = false; if (g.pg) g.pg.visible = false; R.waiting = false; waitUi(false); tip('');   /* the gate's word goes with it (it used to hang in the sky) */
     var res = (R.o.place || R.o.run).answer(g.G, ok, Date.now(), helped && !R.place ? true : false, pick && pick.c && pick.c.id);
     if (g.G.kind === 'build' && ok) hear(D.items[g.G.item].clip);
-    if (res && res.ev && !R.place) ev(g.G, res.ev);
+    if (res && res.ev && !R.place) ev(g.G, res.ev, { g: g.G.kind === 'build' ? (ok ? g.G.item : '-') : String(pick && pick.c && pick.c.id || '-'), ms: Date.now() - (g.t0 || Date.now()), h: !!g.G.glow });
     else if (R.place && !helped) ev(g.G, { id: g.G.item, ok: ok, first: ok });
     R.n++; R.okN = (R.okN || 0) + (ok ? 1 : 0);
     if (R.esc) { R.esc.done++; if (ok) R.esc.ok++; if (R.esc.done >= 3) { var es = R.esc; R.esc = null; R.escDone = 1; R.escJust = 1; setTimeout(function () { R.escJust = 0; }, 4000); setTimeout(function () { if (RUN !== R || R.ended) return; if (es.ok >= 2) { R.storm = 0.05; R.pts += 3; celebrate('🌪️ ' + T.escaped); if (AU.fanfare) AU.fanfare(); goldBurst(V.w / 2, V.h * 0.45, 1.4, true); } else pop('💨 ' + T.escapeTry); hud(); }, 500); } }
@@ -1096,7 +1097,9 @@
      sand in his face, he falls over and is thrown back from the wall; that door swings shut and stays dim; the way on is only through the right door */
   function bang(g, pick, first) { var R = RUN; if (!R) return; if (pick) { if (!first) thud(pick); pick.shut = 1; setTimeout(function () { if (pick && !pick.destroyed) pick.opening = 0; }, 700); }
     R.fallT = 1.1; R.stumbleT = 1.1; R.v = 0; R.shake = 0.35; g.back = 3.6; R.slowT = 0; if (!first) { pop('😖 ' + T.blocked); if (R.stormOn) R.storm = Math.min(0.97, R.storm + 0.08); } tip(T.findRight); }
-  function ev(G1, e) { var it = D.items[e.id]; post({ t: 'ev', skill: 'KRI.DASH.' + G1.world + '.' + e.id, item: G1.kind + ':' + (it.he || it.name), ok: !!e.ok, first: !!e.first }); }
+  /* one answer for the game core (src/GameDash.js re-checks it on the server): the level he is running, the item, what he picked (a door's id; a rule's
+     bin 'b:<n>'; a built word: the item when every piece was right), how long from the gate's start, and h = a guided first gate (the answer was shown: practice, not proof) */
+  function ev(G1, e, a) { if (!RUN || !a) return; post({ t: 'ev', lv: RUN.lid, d: e.id, g: a.g, ms: Math.max(0, Math.round(a.ms)), h: !!a.h, ok: !!e.ok }); }
   function builtShow(t) { var b = document.getElementById('built'); if (!b) { b = document.createElement('div'); b.id = 'built'; b.className = 'he'; b.dir = 'rtl'; UI.appendChild(b); } b.textContent = t; }
   function waitUi(on) { var g = document.getElementById('go'); if (on && !g) { var d = document.createElement('div'); d.id = 'go'; d.innerHTML = K.main('Go', 'data-md="go"'); UI.appendChild(d); tip(T.focusGo); if (RUN && RUN.gates[0]) { var G1 = RUN.gates[0].G; if (G1.prompt && G1.prompt.clip) hear(G1.prompt.clip); } }
     if (!on && g) g.remove(); }

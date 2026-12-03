@@ -269,7 +269,7 @@ YC.MAXCORE = 8; YC.MAXADD = 12;
    teacher can put on a boy's list (Teachers > Give work > Change his list), from the game core (GameCore.js GC_GAMES). */
 function ycGamesFor_() {
   if (typeof GC_GAMES !== 'object' || !GC_GAMES) return [];
-  var out = Object.keys(GC_GAMES).map(function (k) { return { k: k, name: GC_GAMES[k].name, subj: GC_GAMES[k].subj || '' }; });
+  var out = Object.keys(GC_GAMES).filter(function (k) { return k !== 'dash'; }).map(function (k) { return { k: k, name: GC_GAMES[k].name, subj: GC_GAMES[k].subj || '' }; });
   if (ycDashOk_()) out.push({ k: 'dash', name: 'Midbar Dash', subj: 'Kriah' });   /* the Kriah game (row G-K3): its own engine, given the same way */
   return out;
 }

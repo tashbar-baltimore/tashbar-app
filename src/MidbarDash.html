@@ -7,14 +7,16 @@
    - removes the frame completely on X, Escape, leaving the Game Pavilion, sign-out and class time (so nothing keeps running);
    - keeps ONE voice at a time: the game's English lines are said here by the app's teacher voice (VoicePro), one after the other; the
      rebbe's recorded Hebrew clips (/sounds/) and the game's pictures (/pics/dash-*) are fetched here and handed to the game (no computer voice ever says a Hebrew sound);
-   - saves his progress in his state (st.dash, under 4,000 characters) and every answer as an evidence row with skill KRI.DASH.<world>.<item>
-     (never LK.KRI.*). The server pays right answers like any answer (MiddleSchool.js msCheckPay_); nothing here sets an amount.
+   - saves his progress in his state (st.dash, under 4,000 characters); every run is a round of the GAME CORE (src/GameDash.js, src/GameCore.js:
+     gcStart, then gcSave with his answers): the server checks each answer, pays by the core's rules, records it as evidence under its LK.KRI rung
+     and decides mastery. Nothing here sets an amount or decides a mastery.
    Grade 2 and up only (the Pavilion's own rule); K-1 never sees it. No slash-slash comments in this file. */
 (function(){
 if(typeof window==='undefined'||window.tlMidbarDash) return;
 var SRC='/games/midbar-dash/index.html', OV='mdashov';
 /* which worlds have every recorded clip (the same as CLIPS_READY in web/games/midbar-dash/data.js; tests/lib/midbardash.js checks they match).
    Until a world is ready, real boys see "Coming soon" for it; TEST- boys play it silent. */
+/* DASH LEVELS */window.TL_DASH_LV=[["W1.1","Aleph to Hei","W1","LK.KRI.L01.01.a"],["W1.2","Vav to Yud","W1","LK.KRI.L01.01.b"],["W1.3","Kaf to Mem","W1","LK.KRI.L01.02.a"],["W1.R1","Review: Aleph to Mem","W1","LK.KRI.L01.02.a"],["W1.4","Nun to Pei","W1","LK.KRI.L01.02.b"],["W1.5","Tzadi to Reish","W1","LK.KRI.L01.02.c"],["W1.6","Shin and Tav","W1","LK.KRI.L01.02.d"],["W1.R2","Review: the whole Aleph-Beis","W1","LK.KRI.L01.02.d"],["W1.7","The final letters","W1","LK.KRI.L01.03.a"],["W1.8","Look-alikes","W1","LK.KRI.L01.04.a"],["W1.9","Dot letters: Beis and Kaf","W1","LK.KRI.L01.05.a"],["W1.10","Dot letters: Pei and Tav","W1","LK.KRI.L01.05.b"],["W1.11","Shin and Sin","W1","LK.KRI.L01.05.c"],["W1.R3","Review: Aleph-Beis Oasis","W1","LK.KRI.L01.05.c"],["W2.1","Kometz","W2","LK.KRI.L01.06.a"],["W2.2","Patach","W2","LK.KRI.L01.06.b"],["W2.3","Tzeirei","W2","LK.KRI.L01.07.a"],["W2.R1","Review: Kometz, Patach, Tzeirei","W2","LK.KRI.L01.07.a"],["W2.4","Segol","W2","LK.KRI.L01.07.b"],["W2.5","Sheva","W2","LK.KRI.L02.01.a"],["W2.6","Cholam","W2","LK.KRI.L01.08.a"],["W2.R2","Review: Segol, Sheva, Cholam","W2","LK.KRI.L01.08.a"],["W2.7","Chirik","W2","LK.KRI.L01.07.c"],["W2.8","Kubutz and Shuruk","W2","LK.KRI.L01.08.b"],["W2.9","The Chatafim","W2","LK.KRI.L02.04.a"],["W2.R3","Review: Nekudos Canyon","W2","LK.KRI.L02.04.a"],["W3.1","Closed beats","W3","LK.KRI.L02.02.a"],["W3.2","Two-beat words","W3","LK.KRI.L02.02.b"],["W3.3","The Vav has three jobs","W3","LK.KRI.L02.03.a"],["W3.R1","Review: beats and the Vav","W3","LK.KRI.L02.03.a"],["W3.4","Quiet letters","W3","LK.KRI.L02.03.b"],["W3.5","The dot in the middle","W3","LK.KRI.L02.05.a"],["W3.6","First real words","W3","LK.KRI.L02.06.a"],["W3.R2","Review: Blending Bridge","W3","LK.KRI.L02.06.a"],["W4.1","The sneaky Patach","W4","LK.KRI.L03.02.a"],["W4.2","A Hei with a dot","W4","LK.KRI.L03.03.a"],["W4.R1","Review: sneaky ah and Hei","W4","LK.KRI.L03.03.a"],["W4.3","Sheva in the middle","W4","LK.KRI.L03.04.a"],["W4.4","Tricky dots","W4","LK.KRI.L03.05.a"],["W4.5","Check the end","W4","LK.KRI.L03.06.a"],["W4.R2","Review: Tricky Dunes","W4","LK.KRI.L03.06.a"],["W5.1","Birchos Hashachar","W5","LK.KRI.L03.07.a"],["W5.2","Shema","W5","LK.KRI.L03.08.a"],["W5.R1","Review: brachos and Shema","W5","LK.KRI.L03.08.a"],["W5.3","Shemoneh Esrei","W5","LK.KRI.L03.09.a"],["W5.4","Word trains","W5","LK.KRI.L03.10.a"],["W5.R2","Review: Siddur Springs","W5","LK.KRI.L03.10.a"],["W6.1","First Chumash words","W6","LK.CHU.L02.02"],["W6.2","The hook means and","W6","LK.CHU.L02.03"],["W6.3","The, in, to, from","W6","LK.CHU.L02.04"],["W6.R1","Review: words and front letters","W6","LK.CHU.L02.04"],["W6.4","The root","W6","LK.CHU.L03.01"],["W6.5","Whose is it?","W6","LK.CHU.L03.02"],["W6.6","Again and again","W6","LK.CHU.L03.07"],["W6.R2","Review: Chumash Camp","W6","LK.CHU.L03.07"]];/* DASH LEVELS END */
 window.TL_DASH_CLIPS={W1:false,W2:false,W3:false,W4:false,W5:true,W6:true};
 var S={open:false,ready:false,frame:null,coverT:null,watch:null,saveT:null,evT:null,music:false,spoken:{},last:null};
 function st(){ return (typeof A!=='undefined'&&A&&A.st)||null; }
@@ -42,7 +44,7 @@ function css(){ if(document.getElementById('mdash-css')) return; var s=document.
  '@keyframes mdash-spin{to{transform:rotate(360deg)}}'+
  '@media (prefers-reduced-motion:reduce){#'+OV+' .mdash-sand{animation:none}}';
  document.head.appendChild(s); }
-function open(){ if(!ok()) return; close(true); css(); var k=K(); S.open=true; S.ready=false; S.spoken={};
+function open(o){ S.want=o&&typeof o.lv==='string'?o.lv:''; if(!ok()) return; close(true); css(); var k=K(); S.open=true; S.ready=false; S.spoken={};
   var ov=document.createElement('div'); ov.id=OV; ov.setAttribute('role','dialog'); ov.setAttribute('aria-label','Midbar Dash');
   ov.innerHTML='<div class="mdash-bar"><b>Midbar Dash</b>'+(k?k.x('data-mdash="x"','',(k.WORDS&&k.WORDS.close)||'Close'):'<button type="button" data-mdash="x" aria-label="Close">✕</button>')+'</div>'+
    '<div class="mdash-box"><iframe title="Midbar Dash" sandbox="allow-scripts" allow="autoplay" referrerpolicy="no-referrer"></iframe>'+cover(false)+'</div>';
@@ -58,7 +60,7 @@ function showCover(retry){ var ov=document.getElementById(OV); if(!ov) return; v
 function retry(){ if(!S.frame) return; S.ready=false; showCover(false); var f=S.frame; f.src='about:blank'; setTimeout(function(){ if(S.frame===f) f.src=SRC+'?v='+encodeURIComponent(String(window.TL_PAGE_BUILT||'1'))+'&r='+Date.now(); },50);
   clearTimeout(S.coverT); S.coverT=setTimeout(function(){ if(S.open&&!S.ready) showCover(true); },10000); }
 /* close: the frame is removed completely (its timers, animation and sound end with it); his progress is saved */
-function close(quiet){ var ov=document.getElementById(OV); clearTimeout(S.coverT); clearInterval(S.watch); S.watch=null; if(S.mo){ try{ S.mo.disconnect(); }catch(e){} S.mo=null; } S.coverT=null;
+function close(quiet){ roundEnd(); var ov=document.getElementById(OV); clearTimeout(S.coverT); clearInterval(S.watch); S.watch=null; if(S.mo){ try{ S.mo.disconnect(); }catch(e){} S.mo=null; } S.coverT=null;
   var had=!!ov; if(ov){ try{ var f=ov.querySelector('iframe'); if(f){ f.src='about:blank'; } }catch(e){} ov.remove(); }
   S.frame=null; S.open=false; S.ready=false; Object.keys(S.spoken).forEach(function(k){ clearTimeout(S.spoken[k]); }); S.spoken={};
   try{ if(had&&window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
@@ -69,22 +71,34 @@ function watch(){ if(!S.open) return; var s=st(); var ok2=false; try{ ok2=typeof
   var shut=!s||(!ok2&&(document.body.classList.contains('yc-lock')||(window.TMC&&TMC.closed&&TMC.closed.indexOf('games')>=0))); if(shut) close(true); }
 function flush(){ clearTimeout(S.saveT); clearTimeout(S.evT); S.saveT=S.evT=null; try{ if(S.dirty&&typeof saveStudent==='function'&&st()) saveStudent(st()); }catch(e){} S.dirty=false; }
 function later(which,ms){ S.dirty=true; clearTimeout(S[which]); S[which]=setTimeout(function(){ S[which]=null; flush(); },ms); }
+/* ---------------- the game core: one round per run (gcStart when the run starts, gcSave at its end, on close, or every 40 answers) ---------------- */
+var RD=null;
+function srvCall(fn){ var a=[].slice.call(arguments,1); return new Promise(function(ok,no){ try{ google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn].apply(null,a); }catch(e){ no(e); } }); }
+function tok(){ try{ return (typeof SRV!=='undefined'&&SRV&&SRV.token)||''; }catch(e){ return ''; } }
+function roundStart(lv){ roundEnd(); var s=st(); if(!s) return; var R=RD={lv:String(lv||''),answers:[],id:null,ended:false,sid:s.id};
+  R.p=srvCall('gcStart',tok(),s.id,'dash').then(function(r){ R.id=r&&r.ok&&r.id||null; if(R.ended) send2(R); },function(){ R.id=null; }); }
+function roundAdd(d){ var R=RD; if(!R) return; R.answers.push({lv:R.lv,d:String(d.d||'').slice(0,40),g:String(d.g==null?'':d.g).slice(0,40),ms:Math.max(0,Math.min(600000,+d.ms||0)),h:d.h?1:0});
+  if(R.answers.length>=40){ var lv=R.lv; roundEnd(); roundStart(lv); } }
+function roundEnd(){ var R=RD; RD=null; if(!R||!R.answers.length) return; R.ended=true; if(R.id) send2(R); }
+function send2(R){ if(R.sent||!R.id) return; R.sent=true;
+  srvCall('gcSave',tok(),R.sid,'dash',{id:R.id,mode:'play',lv:R.lv,answers:R.answers}).then(function(res){ if(!res||!res.ok) return; var s0=st(); if(!s0||s0.id!==R.sid) return;
+    if(res.balance!=null) s0.balance=res.balance; var ch=false;
+    (res.masteredSkills||[]).forEach(function(id){ s0.skills=s0.skills||{}; if(!(s0.skills[id]&&s0.skills[id].m)){ s0.skills[id]={m:true,at:Date.now(),first:false,stars:3,game:'dash'}; ch=true; } });
+    if(ch&&typeof saveStudent==='function'){ try{ saveStudent(s0); }catch(e){} } },function(){}); }
 function send(m){ try{ if(S.frame&&S.frame.contentWindow) S.frame.contentWindow.postMessage(Object.assign({dash:1},m),'*',m.buf?[m.buf]:undefined); }catch(e){} }
 
 /* ---------------- messages from the game (only from OUR frame) ---------------- */
 window.addEventListener('message',function(e){ try{
   if(!S.frame||e.source!==S.frame.contentWindow) return; var d=e.data; if(!d||d.dash!==1||typeof d.t!=='string') return; var s=st(); if(!s){ close(true); return; }
   if(d.t==='hello'){ var sk=s.skills||{}; send({t:'init',p:s.dash||null,test:isTest(s),sound:!(typeof SND!=='undefined'&&SND&&SND.on===false),reduce:!!(window.SHK&&SHK.reduce)||matchMedia('(prefers-reduced-motion: reduce)').matches,
-    focus:!!s.dashFocus,grade:String(grade()),mastered:Object.keys(sk).filter(function(k){ return /^LK\.KRI\./.test(k)&&sk[k]&&sk[k].m; })}); return; }
+    focus:!!s.dashFocus,lv:S.want||'',grade:String(grade()),mastered:Object.keys(sk).filter(function(k){ return /^LK\.KRI\./.test(k)&&sk[k]&&sk[k].m; })}); return; }
   if(d.t==='ready'){ S.ready=true; clearTimeout(S.coverT); showCover(null); try{ S.frame.focus(); }catch(x){} return; }
   if(d.t==='fail'){ showCover(true); return; }
   if(d.t==='close'){ close(); return; }
-  if(d.t==='done'){ if(s.dash&&typeof s.dash==='object'){ s.dash.ld=Date.now(); later('saveT',800); } return; }   /* a finished run: his list (if his rebbe put Midbar Dash on it) ticks it off */
+  if(d.t==='done'){ roundEnd(); if(s.dash&&typeof s.dash==='object'){ s.dash.ld=Date.now(); later('saveT',800); } return; }   /* a finished run: his list (if his rebbe put Midbar Dash on it) ticks it off */
   if(d.t==='save'){ var p=d.p; if(!p||typeof p!=='object'||Array.isArray(p)) return; var j=''; try{ j=JSON.stringify(p); }catch(x){ return; } if(j.length>4000) return; var ld=s.dash&&s.dash.ld; s.dash=JSON.parse(j); if(ld) s.dash.ld=ld; later('saveT',4000); return; }
-  if(d.t==='ev'){ var skill=String(d.skill||''); if(!/^KRI\.DASH\.W[1-6]\.[a-z0-9.]{1,28}$/.test(skill)) return; if(typeof SRV==='undefined'||!SRV||!Array.isArray(SRV.pendingEv)) return;
-    var item=String(d.item||'').replace(/<[^>]*>/g,'').slice(0,80), good=d.ok===true;
-    SRV.pendingEv.push({at:Date.now(),student:s.id,skill:skill,phase:'dash',item:item,first:good&&d.first===true,tries:good?(d.first?1:2):1,hints:0,ms:0,ok:good});
-    if(SRV.pendingEv.length>50) SRV.pendingEv.splice(0,SRV.pendingEv.length-50); later('evT',2500); return; }
+  if(d.t==='run'){ if(/^W[1-6]\.(R?\d{1,2})$/.test(String(d.lv||''))) roundStart(d.lv); return; }   /* a new run: a new round on the server */
+  if(d.t==='ev'){ if(/^[a-z0-9.]{1,40}$/.test(String(d.d||''))) roundAdd(d); return; }   /* one answer; the server re-checks it */
   if(d.t==='say'){ say(d.id,d.text); return; }
   if(d.t==='clips'){ (Array.isArray(d.names)?d.names:[]).slice(0,260).forEach(clip); return; }
   if(d.t==='pics'){ (Array.isArray(d.names)?d.names:[]).slice(0,80).forEach(pic); return; }
@@ -109,6 +123,20 @@ document.addEventListener('click',function(e){ var b=e.target&&e.target.closest&
   if(a==='x'){ e.preventDefault(); close(); } else if(a==='retry'){ e.preventDefault(); retry(); } });
 document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&document.getElementById(OV)){ e.preventDefault(); e.stopImmediatePropagation(); close(); } },true);
 
+/* THE DOOR AT THE END OF A KRIYAH LESSON (master prompt 2.0 Part 1 item 3): on a good Done screen of a lesson whose rung Midbar Dash practises in a
+   world a boy can play (the server's GC_GAMES.dash masters; here TL_DASH_LV, the same levels, written by tools/midbar-dash-levels.js), one quiet "Practice game: Midbar Dash" that opens the game at that
+   rung's level. Never for K-1, in a quiet lesson, or while the game is open. One gold button per screen: this one is quiet. */
+var DOK={mastered:1,replayok:1,bosswin:1};
+function rungLevel(id){ var L=window.TL_DASH_LV||[]; for(var i=0;i<L.length;i++) if(L[i][3]===id&&window.TL_DASH_CLIPS[L[i][2]]) return L[i][0]; return ''; }
+function lessonDoor(){ try{
+  if(typeof A==='undefined'||!A||A.view!=='result'||!A.res||!DOK[A.res.outcome]||document.getElementById(OV)||!ok()) return;
+  var id=String(A.res.id||(A.play&&A.play.id)||''), lv=rungLevel(id); if(!lv) return;
+  if(document.body.classList.contains('tl-quiet')||document.body.classList.contains('tlk-dark')) return;
+  var foot=document.querySelector('#app .ob-foot'); if(!foot||foot.querySelector('[data-dashlv]')||!K()) return;
+  foot.insertAdjacentHTML('afterbegin',K().quiet('Practice game: Midbar Dash','data-dashlv="'+E(lv)+'"'));
+}catch(e){} }
+setInterval(lessonDoor,700);
+document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-dashlv]'); if(!b) return; e.preventDefault(); open({lv:b.getAttribute('data-dashlv')}); });
 window.tlMidbarDash={open:open,close:close,ok:ok,pills:pills,summary:summary,isOpen:function(){ return !!document.getElementById(OV); }};
 })();
 </script>
