@@ -17,7 +17,7 @@ DECIDED
 - Textures are AI-painted by order (Art Bible section 2), not code noise; code stand-ins live in the kit only, never in art/.
 
 OPEN
-- (none yet)
+- GAME-TEX-1 emailed 06:05 UTC (thread 1a23a78f4db0fefe). Waiting for the files.
 
 RUN
 - node tools/game-art/tile-check.js art/pics/<file>.webp [--x-only] [--out /tmp/tiled.png]
