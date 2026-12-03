@@ -119,7 +119,8 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
     show: function (lv, d) {
       var op = OP[lv]; if (!op || !d) return '';
       if (op === 'build') return 'Build ' + d[0];
-      if (op === 'place') return d[3] ? [[d[0], 'hundreds'], [d[1], 'tens'], [d[2], 'ones']].filter(function (x) { return x[0]; }).map(function (x) { return x[0] + ' ' + x[1]; }).join(' and ') : d[0] + ' hundreds, ' + d[1] + ' tens, ' + d[2] + ' ones';
+      if (op === 'place') { var w = function (n, one, many) { return n + ' ' + (n === 1 ? one : many); }, ps = [w(d[0], 'hundred', 'hundreds'), w(d[1], 'ten', 'tens'), w(d[2], 'one', 'ones')];
+        return d[3] ? ps.filter(function (x, i) { return d[i]; }).join(' and ') : ps.join(', '); }
       if (op === 'which') return 'The ' + String(d[0]).charAt(d[1]) + ' in ' + d[0] + ': which place?';
       if (op === 'has') return 'Which has ' + d[1] + ' in the ' + PLACE[d[0]] + '? ' + d.slice(2).join(', ');
       if (op === 'stretch') return 'Stretch ' + d[0];
