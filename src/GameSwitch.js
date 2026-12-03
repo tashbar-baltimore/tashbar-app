@@ -13,8 +13,36 @@
    every answer is evidence under its line's skill and nothing here marks a lesson mastered. */
 var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
 var GSW_TRACKS = { ppt: ['Person', 'Place', 'Thing'], pos2: ['Noun', 'Verb'], num: ['One', 'Many'], pos3: ['Noun', 'Verb', 'Describing'], time: ['Past', 'Present', 'Future'],
-  grp: ['One thing', 'Group'], adv: ['What kind', 'How'], abs: ['Thing', 'Idea'] };
+  grp: ['One thing', 'Group'], adv: ['What kind', 'How'], abs: ['Thing', 'Idea'], fix: ['Right', 'Mistake'] };
 var GSW_BANK = {
+  F1: [
+    ['Yesterday we *went* to the zoo.', 'Right', 'Went is the past of go.'], ['Yesterday we *goed* to the zoo.', 'Mistake', 'Goed is a mistake. The past of go is went.'],
+    ['I *saw* a rainbow.', 'Right', 'Saw is the past of see.'], ['I *seed* a rainbow.', 'Mistake', 'Seed is a mistake. The past of see is saw.'],
+    ['Ima *told* a story.', 'Right', 'Told is the past of tell.'], ['Ima *telled* a story.', 'Mistake', 'Telled is a mistake. The past of tell is told.'],
+    ['Dovi *came* home late.', 'Right', 'Came is the past of come.'], ['Dovi *comed* home late.', 'Mistake', 'Comed is a mistake. The past of come is came.'],
+    ['Tatty *gave* me a book.', 'Right', 'Gave is the past of give.'], ['Tatty *gived* me a book.', 'Mistake', 'Gived is a mistake. The past of give is gave.'],
+    ['We *sat* in the sukkah.', 'Right', 'Sat is the past of sit.'], ['We *sitted* in the sukkah.', 'Mistake', 'Sitted is a mistake. The past of sit is sat.'],
+    ['Avi *made* a card.', 'Right', 'Made is the past of make.'], ['Avi *maked* a card.', 'Mistake', 'Maked is a mistake. The past of make is made.'],
+    ['He *took* the bus.', 'Right', 'Took is the past of take.'], ['He *taked* the bus.', 'Mistake', 'Taked is a mistake. The past of take is took.'],
+    ['Moshe *said* thank you.', 'Right', 'Said is the past of say.'], ['Moshe *sayed* thank you.', 'Mistake', 'Sayed is a mistake. The past of say is said.'],
+    ['Avi *ran* home fast.', 'Right', 'Ran is the past of run.'], ['Avi *runned* home fast.', 'Mistake', 'Runned is a mistake. The past of run is ran.'],
+    ['We *ate* our lunch.', 'Right', 'Ate is the past of eat.'], ['We *eated* our lunch.', 'Mistake', 'Eated is a mistake. The past of eat is ate.'],
+    ['I *had* a good day.', 'Right', 'Had is the past of have.'], ['I *haved* a good day.', 'Mistake', 'Haved is a mistake. The past of have is had.']
+  ],
+  F2: [
+    ['We *sang* zemiros last Shabbos.', 'Right', 'Sang is the past of sing.'], ['We *singed* zemiros last Shabbos.', 'Mistake', 'Singed is a mistake. The past of sing is sang.'],
+    ['Eli *brought* his lunch.', 'Right', 'Brought is the past of bring.'], ['Eli *bringed* his lunch.', 'Mistake', 'Bringed is a mistake. The past of bring is brought.'],
+    ['I *thought* about the question.', 'Right', 'Thought is the past of think.'], ['I *thinked* about the question.', 'Mistake', 'Thinked is a mistake. The past of think is thought.'],
+    ['The tree *grew* very tall.', 'Right', 'Grew is the past of grow.'], ['The tree *growed* very tall.', 'Mistake', 'Growed is a mistake. The past of grow is grew.'],
+    ['Shmuel *wrote* a letter.', 'Right', 'Wrote is the past of write.'], ['Shmuel *writed* a letter.', 'Mistake', 'Writed is a mistake. The past of write is wrote.'],
+    ['The bell *rang* at noon.', 'Right', 'Rang is the past of ring.'], ['The bell *ringed* at noon.', 'Mistake', 'Ringed is a mistake. The past of ring is rang.'],
+    ['Tatty *bought* fresh bread.', 'Right', 'Bought is the past of buy.'], ['Tatty *buyed* fresh bread.', 'Mistake', 'Buyed is a mistake. The past of buy is bought.'],
+    ['The boys *caught* the ball.', 'Right', 'Caught is the past of catch.'], ['The boys *catched* the ball.', 'Mistake', 'Catched is a mistake. The past of catch is caught.'],
+    ['I *found* my lost glove.', 'Right', 'Found is the past of find.'], ['I *finded* my lost glove.', 'Mistake', 'Finded is a mistake. The past of find is found.'],
+    ['The snow *fell* all night.', 'Right', 'Fell is the past of fall.'], ['The snow *falled* all night.', 'Mistake', 'Falled is a mistake. The past of fall is fell.'],
+    ['I *knew* the answer.', 'Right', 'Knew is the past of know.'], ['I *knowed* the answer.', 'Mistake', 'Knowed is a mistake. The past of know is knew.'],
+    ['Mendy *swam* across the pool.', 'Right', 'Swam is the past of swim.'], ['Mendy *swimmed* across the pool.', 'Mistake', 'Swimmed is a mistake. The past of swim is swam.']
+  ],
   N1: [
     ['My *teacher* is kind.', 'Person'], ['The *baker* made bread.', 'Person'], ['The *doctor* helped me.', 'Person'], ['*Zeidy* told a story.', 'Person'],
     ['My *brother* is ten.', 'Person'], ['The *farmer* has cows.', 'Person'], ['The *pilot* waved.', 'Person'], ['Our *rebbe* smiled.', 'Person'],
@@ -212,12 +240,14 @@ var GSW_BANK = {
     { id: 'P2', ch: 'p3', op: 'num', skill: 'LANG.GRAM.L03.01', name: 'Irregular Plurals' },
     { id: 'G1', ch: 'p3', op: 'grp', skill: 'LANG.GRAM.L03.03', name: 'A Flock of Words' },
     { id: 'A1', ch: 'p3', op: 'adv', skill: 'LANG.GRAM.L03.05', name: 'How Did He Do It?' },
-    { id: 'T2', ch: 'p3', op: 'time', skill: 'LANG.GRAM.L03.02', name: 'Irregular Past' },
+    { id: 'T2', ch: 'p3', op: 'time', skill: 'LANG.GRAM.L03.02', name: 'Irregular Past 1' },
+    { id: 'F1', ch: 'p3', op: 'fix', skill: 'LANG.GRAM.L03.02', name: 'Irregular Past 2' },
     { id: 'J1', ch: 'p4', op: 'pos3', skill: 'LANG.GRAM.L04.04', name: 'What Job Does It Do? 1' },
     { id: 'J2', ch: 'p4', op: 'pos3', skill: 'LANG.GRAM.L04.04', name: 'What Job Does It Do? 2' },
     { id: 'B1', ch: 'p4', op: 'abs', skill: 'LANG.GRAM.L04.05', name: 'Kindness and Courage' },
     { id: 'T3', ch: 'p5', op: 'time', skill: 'LANG.GRAM.L04.06', name: 'Walked, Walk, Will Walk' },
-    { id: 'T4', ch: 'p5', op: 'time', skill: 'LANG.GRAM.L04.07', name: 'Sang, Brought, Thought' }
+    { id: 'T4', ch: 'p5', op: 'time', skill: 'LANG.GRAM.L04.07', name: 'Sang, Brought, Thought 1' },
+    { id: 'F2', ch: 'p5', op: 'fix', skill: 'LANG.GRAM.L04.07', name: 'Sang, Brought, Thought 2' }
   ];
   L.forEach(function (x) { x.items = bank(x.id); });
   var OP = {}; L.forEach(function (x) { OP[x.id] = x.op; });

@@ -17,10 +17,7 @@ Status words: **LIVE** (game on main, tested), **ROW** (a board row will build i
 | | MATH.OPS.L04.01 all times tables | MX | yes |
 | | MATH.OPS.L04.02 division | D1, D2 | evidence only (the lesson teaches more than the facts, `src/GameSky.js:5`) |
 
-| The Switch Yard (`switch`, `src/GameSwitch.js`, G-E3) | LANG.GRAM.L01.01 nouns, L01.02 verbs | N1, N2 (and every noun or verb car on D1, D2: evidence goes to the car's rung, `skillOf`) | evidence only (LANG.GRAM is BOTH: the lesson check decides) |
-| | LANG.GRAM.L02.02 describing words | D1, D2 | evidence only |
-| | LANG.GRAM.L04.04 the job in the sentence | J1, J2 | evidence only |
-| | LANG.GRAM.L04.06 past, present, future; L04.07 irregular past | T1, T2 | evidence only |
+| The Switch Yard (`switch`, `src/GameSwitch.js`, G-E3) | LANG.GRAM.L01.01, L01.02, L02.01, L02.02, L02.03, L03.01, L03.03, L03.05, L03.02, L04.04, L04.05, L04.06, L04.07 (one rung per level, ladder order) | N1; N2, N3; P1; D1, D2; T1; P2; G1; A1; T2, F1; J1, J2; B1; T3; T4, F2 | evidence only (LANG.GRAM is BOTH: the lesson check decides) |
 
 The Word Tower (G-E1W) is live too; no other game is registered in `GC_GAMES` yet. My Kingdom has 8 more regions waiting for games (`src/GameKingdom.js:12`).
 
@@ -93,18 +90,24 @@ Rows start with the rungs a game already covers; add every other rung, subject b
 
 The L02 rungs are Grade 1 (the K-1 games path, `tests/lib/k1home.js`); Sky Bridges is Grade 2 and up, so those rows say where the facts are first met, not a door.
 
-### Language, grammar (LANG.GRAM, Grades 2-4)
+### Language, grammar (LANG.GRAM, Grades K-3, the GRAM lane in teaching order)
 
 | Rung (teaching order) | Skill | Teach | Practise |
 |---|---|---|---|
-| LANG.GRAM.L01.01 Naming Words | Nouns | see lesson board | game: The Switch Yard N1 (evidence only; Grade 2 and up meet it as review) |
-| LANG.GRAM.L01.02 Action Words | Verbs | see lesson board | game: The Switch Yard N2 (evidence only) |
-| LANG.GRAM.L02.02 Describing Words | Adjectives | see lesson board | game: The Switch Yard D1, D2 (evidence only) |
-| LANG.GRAM.L02.03 Then and Now | Past, present and future verbs | see lesson board | Grade 1 rung: met first here; The Switch Yard T1 practises it at Grade 2+ under L04.06 (not in `covers`: K-1 boys never see the games) |
-| LANG.GRAM.L03.05 How Did He Do It? | Adjective or adverb | see lesson board | row G-E3 (an adverb track, a later chapter) |
-| LANG.GRAM.L04.04 What Job Does It Do? | The job in the sentence | see lesson board | game: The Switch Yard J1, J2 (evidence only) |
-| LANG.GRAM.L04.05 Kindness and Courage | Abstract nouns | see lesson board | row G-E3 (a later chapter) |
-| LANG.GRAM.L04.06 Walked, Walk, Will Walk | Past, present and future tense | see lesson board | game: The Switch Yard T1 (evidence only) |
-| LANG.GRAM.L04.07 Sang, Brought, Thought | Irregular past | see lesson board | game: The Switch Yard T2 (evidence only) |
+| LANG.GRAM.L01.01 Naming Words | Nouns | see lesson board | game: The Switch Yard N1 |
+| LANG.GRAM.L01.02 Action Words | Verbs | see lesson board | game: The Switch Yard N2, N3 |
+| LANG.GRAM.L02.01 One or Many | Plurals with -s and -es | see lesson board | game: The Switch Yard P1 |
+| LANG.GRAM.L02.02 Describing Words | Adjectives | see lesson board | game: The Switch Yard D1, D2 |
+| LANG.GRAM.L02.03 Then and Now | Past, present, future verbs | see lesson board | game: The Switch Yard T1 |
+| LANG.GRAM.L03.01 Irregular Plurals | Feet, mice, children | see lesson board | game: The Switch Yard P2 |
+| LANG.GRAM.L03.03 A Flock of Words | Collective nouns | see lesson board | game: The Switch Yard G1 (gap: is/are agreement) |
+| LANG.GRAM.L03.04 Myself, Himself | Reflexive pronouns | see lesson board | taught only in this game (a word choice, not a sort): needs a word game |
+| LANG.GRAM.L03.05 How Did He Do It? | Adjective or adverb | see lesson board | game: The Switch Yard A1 (gap: choosing the -ly form) |
+| LANG.GRAM.L03.06 Best Describer | The strongest describing word | see lesson board | taught only (judgement, not a sort) |
+| LANG.GRAM.L03.02 Irregular Past | Went, saw, told | see lesson board | game: The Switch Yard T2, F1 |
+| LANG.GRAM.L04.04 What Job Does It Do? | The job in the sentence | see lesson board | game: The Switch Yard J1, J2 (gap: the adverb job) |
+| LANG.GRAM.L04.05 Kindness and Courage | Abstract nouns | see lesson board | game: The Switch Yard B1 |
+| LANG.GRAM.L04.06 Walked, Walk, Will Walk | Past, present, future tense | see lesson board | game: The Switch Yard T3 |
+| LANG.GRAM.L04.07 Sang, Brought, Thought | Irregular past | see lesson board | game: The Switch Yard T4, F2 |
 
 LANG.GRAM is a BOTH unit, so The Switch Yard never masters a lesson and does not replace the lesson line on today's list (that door is keyed on `masters`); its doors are the Done screen (`covers`), the Game Pavilion, Independent Study and a teacher's list.

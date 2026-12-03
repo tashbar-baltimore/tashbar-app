@@ -15,9 +15,9 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function rnd(n) { return Math.floor(Math.random() * n); }
   var TR = { ppt: ['Person', 'Place', 'Thing'], pos2: ['Noun', 'Verb'], num: ['One', 'Many'], pos3: ['Noun', 'Verb', 'Describing'], time: ['Past', 'Present', 'Future'],
-    grp: ['One thing', 'Group'], adv: ['What kind', 'How'], abs: ['Thing', 'Idea'] };
+    grp: ['One thing', 'Group'], adv: ['What kind', 'How'], abs: ['Thing', 'Idea'], fix: ['Right', 'Mistake'] };
   var COL = { Noun: '#2f6fd0', Verb: '#e0662f', Describing: '#2f9e57', Past: '#7a5ad0', Present: '#d9891f', Future: '#1f97a6', Person: '#2f6fd0', Place: '#2f9e57', Thing: '#b0702a',
-    One: '#2f6fd0', Many: '#7a5ad0', 'One thing': '#2f6fd0', Group: '#2f9e57', 'What kind': '#2f9e57', How: '#d9891f', Idea: '#7a5ad0' };
+    One: '#2f6fd0', Many: '#7a5ad0', 'One thing': '#2f6fd0', Group: '#2f9e57', 'What kind': '#2f9e57', How: '#d9891f', Idea: '#7a5ad0', Right: '#2f9e57', Mistake: '#b0413e' };
   var RULE = { Noun: 'names a person, place or thing', Verb: 'tells what someone or something does', Describing: 'tells what a person or thing is like',
     Past: 'already happened', Present: 'happens now, or every day', Future: 'has not happened yet', Person: 'names a person', Place: 'names a place', One: 'means just one',
     Many: 'means more than one', 'One thing': 'names just one thing', Group: 'names a whole group as one word', How: 'tells how it was done', Idea: 'is an idea or a feeling. You cannot touch it' };
@@ -36,7 +36,7 @@
 
   /* ---------- the car on the card ---------- */
   var TAG = { ppt: 'A person, a place or a thing?', pos2: 'Noun or verb?', num: 'One or many?', pos3: 'Noun, verb or describing?', J: 'Two jobs: read the whole car', time: 'When does it happen?',
-    grp: 'One thing, or a group?', adv: 'What kind, or how?', abs: 'A thing, or an idea?' };
+    grp: 'One thing, or a group?', adv: 'What kind, or how?', abs: 'A thing, or an idea?', fix: 'The right past, or a mistake?' };
   function show(it) {
     var s = it.d[0], w = lit(s), tag = it.follow ? 'Twin car: the same word, a new sentence' : review(it) + (TAG[kind(it)] || '');
     var html = esc(s).replace(/\*([^*]+)\*/, '<mark>$1</mark>') + '<br><span style="font-size:.85em;color:#55657c">Which track for <b>' + esc(w) + '</b>?</span> {in}';
@@ -84,6 +84,7 @@
     else if (k === 'num') steps = ['Read the sentence. Find the lit word.', 'Is it just one? One track.', 'More than one? Many track. Look for -s or -es, or a special word like mice or feet.'];
     else if (k === 'grp') steps = ['Read the sentence. Find the lit word.', 'Does it name one thing, like a bird? One thing.', 'Does one word name a whole group, like a flock of birds? Group.'];
     else if (k === 'adv') steps = ['Read the sentence. Find the lit word.', 'Does it tell what kind of thing (a quick runner)? What kind.', 'Does it tell how someone did it (ran quickly)? How. Many how words end in -ly.'];
+    else if (k === 'fix') steps = ['Read the sentence. Say the lit word out loud.', 'Some verbs do not take -ed in the past: go, went. Sing, sang.', 'Is it the real past word? Right. Did someone add -ed where it does not belong? Mistake.'];
     else if (k === 'abs') steps = ['Read the sentence. Find the lit word.', 'Can you see it or touch it? Thing.', 'Is it a feeling or an idea, like joy or courage? Idea.'];
     else if (k === 'pos3') steps = ['Read the sentence. Find the lit word.', 'A person, place or thing? Noun. What someone does? Verb.', 'Does it tell what a thing is like (big, red, happy)? Describing.'];
     else if (k === 'J') steps = ['Read the whole sentence. This word can have two jobs.', 'Ask what it does HERE. A thing? Noun. Something someone does? Verb. What a thing is like? Describing.', 'Clue: a, an or the right before it often means a noun.'];

@@ -5,24 +5,36 @@
 
 **Asked for (the HoS's words, 2026-12-02):** "real games that really matter, that kids really want to play, that really reinforce what we want to reinforce". This one drills grammar (docs/GAME-PLAN.md section 3: LANG.GRAM is BOTH, "Sort It: noun, verb or describing word, sentence parts").
 
-## Skills (ids) on the ladder, and what the game may master
-| Chapter (platform) | Lines (levels) | Skill id (ladder rung) | Masters? |
-|---|---|---|---|
-| 1 The Morning Line | N1 Naming or doing; N2 More naming and doing | LANG.GRAM.L01.01 (nouns), LANG.GRAM.L01.02 (verbs) | no |
-| 2 The Market Line | D1 Describing words; D2 Three tracks | LANG.GRAM.L02.02 (describing words) | no |
-| 3 The Junction | J1 One word, two jobs; J2 What job does it do? | LANG.GRAM.L04.04 (the job in the sentence) | no |
-| 4 The Clock Line | T1 Then, now, later; T2 Tricky past | LANG.GRAM.L04.06 (past, present, future), LANG.GRAM.L04.07 (irregular past) | no |
+## The rungs (master prompt 2.0, Part 1 items 3-5): the LANG.GRAM ladder, rung by rung
 
-**Evidence by the car's real rung** (the core's `skillOf` hook): a noun car is evidence for LANG.GRAM.L01.01, a verb car for L01.02, a describing car for L02.02 (whatever line it is on); a Junction car for L04.04; a past car that is not -ed for L04.07, every other time car for L04.06. **Review stays on its own tracks** (the core's `reviewOk` hook): the Clock Line mixes in only time cars and the word lines never get time cars; a two-track review car in a three-track round keeps all three levers, so the levers never move.
+The levels are the GRAM lane of the ladder (`src/SkillFlowData.js`, the English ladder in teaching order; `src/Placement.js` LANG_K8 lists only some of these rungs) from its first rung to L04.07, one rung per level or two levels for one rung, each named for its rung. A level uses only its own rung and the rungs before it; every answer is evidence under its level's rung (no `skillOf`); review mixes in only lines on the same tracks (`reviewOk`). The game opens at his rung (the core's placement), and the Done screen of each rung's lesson offers this game (`covers` lists every rung).
 
-**Evidence only, never mastery:** LANG.GRAM is a BOTH unit, and the HoS decided (GAME-PLAN section 8.2) that for BOTH skills "the lesson check decides". So `masters` is empty: every answer is an evidence row under its line's skill (the teacher's gap map shows it), but the game never marks a lesson mastered, and it does not replace the lesson line on today's list (that door is keyed on `masters`). The other doors work: the Done screen of each covered lesson ("Practice game: The Switch Yard", via `covers`), the Game Pavilion tile, Independent Study and a teacher's list. HOS QUESTION in the pull request: may a BOTH skill's practice line on today's list be its game once the teaching lesson is mastered (a small core change: a `practises` list beside `masters`)?
+| Platform (chapter, a stretch of the ladder) | Level | Rung (skill id, name, the lesson that teaches it) | Tracks (the levers) | The rung's check-question kinds, and how the level covers them |
+|---|---|---|---|---|
+| 1 The Morning Line (Grades K-1) | N1 Naming Words | LANG.GRAM.L01.01 Naming Words | Person, Place, Thing | which word is a noun; person, place or thing: sorted in a sentence |
+| | N2, N3 Action Words 1, 2 | LANG.GRAM.L01.02 Action Words | Noun, Verb | which word is the action: sorted against nouns |
+| | P1 One or Many | LANG.GRAM.L02.01 One or Many | One, Many | one or more than one (-s, -es): sorted |
+| 2 The Market Line (Grade 1) | D1, D2 Describing Words 1, 2 | LANG.GRAM.L02.02 Describing Words | Noun, Verb, Describing | which word describes: sorted against nouns and verbs |
+| | T1 Then and Now | LANG.GRAM.L02.03 Then and Now | Past, Present, Future | past, present or future verb: sorted |
+| 3 The Freight Line (Grade 2) | P2 Irregular Plurals | LANG.GRAM.L03.01 Irregular Plurals | One, Many | mouse or mice, foot or feet: sorted |
+| | G1 A Flock of Words | LANG.GRAM.L03.03 A Flock of Words | One thing, Group | which word is the group word: sorted. **Gap:** its check also asks "the choir is / are" (agreement): not yet in the game |
+| | A1 How Did He Do It? | LANG.GRAM.L03.05 How Did He Do It? | What kind, How | adjective or adverb: sorted. **Gap:** "stacked the chairs neat / neatly" (choose the form) is not yet in the game |
+| | T2, F1 Irregular Past 1, 2 | LANG.GRAM.L03.02 Irregular Past | Past, Present, Future; then Right, Mistake | tense of went, saw, told; and the real past form (went, not goed): sorted |
+| 4 The Junction (Grade 3) | J1, J2 What Job Does It Do? 1, 2 | LANG.GRAM.L04.04 What Job Does It Do? | Noun, Verb, Describing | the job of a word in its sentence, with twin cars. **Gap:** the rung also asks for the adverb job ("works hard"): a fourth track is the next step |
+| | B1 Kindness and Courage | LANG.GRAM.L04.05 Kindness and Courage | Thing, Idea | which noun is abstract: sorted |
+| 5 The Clock Line (Grade 3) | T3 Walked, Walk, Will Walk | LANG.GRAM.L04.06 Walked, Walk, Will Walk | Past, Present, Future | which tense (no time-word clues; -ied, doubled letters) |
+| | T4, F2 Sang, Brought, Thought 1, 2 | LANG.GRAM.L04.07 Sang, Brought, Thought | Past, Present, Future; then Right, Mistake | tense of sang, brought; "which one is a mistake: swimmed" (F2) |
 
-**Kodesh stays out of this pull request.** A later Bracha Yard (which bracha on which food, LK.HAL) would be its own chapter with "REVIEW: Kodesh game (HoS)" and the full word list; The Kiddush Kitchen (G-K1) already plans that skill, so this game leaves it to G-K1 unless the board says otherwise.
+**Rungs left out (taught only, not a sort):** LANG.GRAM.L03.04 Myself, Himself (filling the right pronoun into a gap is a word choice, not a sort; a word game's job) and LANG.GRAM.L03.06 Best Describer (picking the strongest word is judgement, not a sort). The test (`tests/lib/gameswitch.js`) fails on any other skipped rung, a level out of ladder order, or a level not named for its rung.
+
+**Evidence only, never mastery:** LANG.GRAM is a BOTH unit, and the HoS decided (GAME-PLAN section 8.2) that for BOTH skills "the lesson check decides". So `masters` is empty: every answer is an evidence row under its level's rung (the teacher's gap map shows it), the game never marks a lesson mastered, and it does not take the lesson line on today's list. HOS QUESTION in the pull request.
+
+**Kodesh stays out:** brachos (LK.HAL) belong to The Kiddush Kitchen (G-K1), on hold.
 
 ## The item rule for words with two jobs (correctness)
 Many English words have two jobs out of a sentence (play, run, light, fish, cold, clean, watch). **Every word car carries a short sentence, and the job is the word's job in THAT sentence** ("The dog *barked*." / "We *play* ball." / "Our class put on a *play*."). That is also the real skill (L04.04, "the job in the sentence"). Rules the test enforces:
 - one lit word (or two for "will walk"); no -ed describing word outside the Junction per sentence, sentences of 8 words or fewer;
-- chapters 1 and 2 never light a word from the two-jobs list (about 100 common words that are both noun and verb, or describing word and verb); those words live only in chapter 3, where every car has a "why" line that names its job in the sentence; in chapter 4 every lit word is a verb form, and only a Future car has "will";
+- outside the Junction (and the time and right-or-mistake lines, whose lit words are verb forms) no level lights a word from the two-jobs list (about 100 common words that are both noun and verb, or describing word and verb); those words live only in the Junction (chapter 4), where every car has a "why" line that names its job in the sentence; on a time line only a Future car has "will";
 - outside chapter 3, the same lit word always goes to the same track; no lit word is a linking verb (is, was) or an -ed form used to describe;
 - every line has at least 4 cars for each of its tracks, so the right lever is never always the same one.
 
@@ -38,14 +50,11 @@ The Golden City station is opening its new lines, and the trains must run on tim
 ## Chapters: each adds something new to DO
 | Platform | What is new | Round goal (hud pill) |
 |---|---|---|
-| 1 The Morning Line | **Two tracks:** Noun and Verb. Learn the yard: the car rolls in, pull a lever, the car runs to the train. | Fill the train: 20 cars and it leaves on time. |
-| 2 The Market Line | **A third track opens:** Describing. The yard rebuilds with three levers; old cars still come through. | Green signal: 5 right in a row turns the signal green. |
-| 3 The Junction | **Same word, two jobs, and twin cars:** cars carry words like *play*, *light*, *cold*; only the sentence says the track. After a right car, about half the time its **twin** comes next: the same word in a new sentence that needs another track (the core's `follow` hook). A miss names the clue ("Here play is what we do"). | Twin cars: switch 4 twins right. |
-| 4 The Clock Line | **New tracks:** Past, Present, Future (the yard's signs change); then the tricky past (sang, brought, thought). | Empty the siding: win back every car you missed. |
-
-A missed car always goes to **the siding** (a short side track at the top of the yard) and waits there; the core brings it back 3 and 8 cars later, and when he gets it right it leaves the siding and joins the train. The chapter test (the core's boss round) mixes every line of the platform, at speed.
-
-**Later pull requests (next rungs, in ladder order):** an adverb track (L03.05 "what kind, or how"); abstract nouns (L04.05); sentence parts (subject and predicate cars); then sound-pattern yards (READ.PHON: soft and hard c and g L03.09-L03.10, open and closed syllables L03.04).
+| 1 The Morning Line | The yard itself: person, place, thing; then the Noun and Verb tracks; then One and Many. | Fill the train: 20 cars and it leaves on time. |
+| 2 The Market Line | **A third track opens:** Describing; then the yard's signs change to Past, Present, Future. | Green signal: 5 right in a row. |
+| 3 The Freight Line | **New tracks on every line:** special plurals, group words, what kind or how, and the right past (went, not goed). | Heavy freight: 8 right in a row. |
+| 4 The Junction | **Same word, two jobs, and twin cars:** after a right car, about half the time its twin comes next, the same word in a new sentence on another track (the core's `follow`); then ideas you cannot touch. | Twin cars: switch 4 twins right. |
+| 5 The Clock Line | Tense with no clue words, then the hard past forms, then right or mistake (swam, not swimmed). | Empty the siding: win back every car you missed. |
 
 ## One round, second by second
 0 s: the yard, the train at the platform with 20 empty slots, the levers (the core's choice tiles, always in the same order, at the ends of their tracks). A car rolls in (0.3 s) with its word on its side; the card on top shows the sentence with the word lit. He taps a lever (or presses 1, 2, 3). **Right:** within 100 ms the switch blade throws, the track lights, the car runs down it (0.3 s), sparks at the end, then hops up onto the train into its own slot (0.4 s; the slot fills in the track's colour with a puff); the next car is already rolling in. **Miss:** the car runs down the track he picked and stops at a buffer with a soft bump, rolls back, the switch throws to the right track and the car goes there slowly, while the card shows the right lever and WHY ("barked tells what the dog does. It is a verb."), about 2 seconds; that car comes back soon. 20 right: the train's whistle, the doors close, it pulls out; the end card says it left on time and names the next train.
