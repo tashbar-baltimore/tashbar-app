@@ -31,6 +31,7 @@ function setup(o) {
   const V0 = view(), lines = [];
   for (const [w, h, nm] of [[1366, 768, 'cb'], [390, 844, 'ph']]) {
     const { browser, pg, errs } = await S.kidPage({ width: w, height: h, scale: 2, video: nm === 'cb' ? OUT : null });
+    await pg.route('**/vendor/three/**', r => { const f = path.join(__dirname, '..', '..', 'web', 'vendor', 'three', path.basename(new URL(r.request().url()).pathname)); return fs.existsSync(f) ? r.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(f) }) : r.abort(); });   /* the kit's three.js, as the site serves it */
     const shot = async (n) => { await pg.waitForTimeout(450); const f = path.join(OUT, nm + '-' + n + '.png'); await pg.screenshot({ path: f }); lines.push(nm + ' ' + n); };
     const ready = () => pg.waitForFunction(() => TLGAME.state() && TLGAME.state().screen === 'play' && TLGAME.state().round && !TLGAME.state().round.lock, null, { timeout: 8000 });
     const pick = ok => pg.evaluate(ok => { const R = TLGAME.state().round, c = ok ? String(R.item.a) : R.choices.filter(x => x !== String(R.item.a))[0]; document.querySelector('#tlg [data-tlg="c"][data-c="' + R.choices.indexOf(c) + '"]').click(); }, ok);

@@ -6,8 +6,11 @@
    Every item is an array whose first entry is its kind (read, non, spell, swap, ls, chop, adde, cloze, ed, oo, oc, split); the right gate is
    d[AT[kind]], the same table as the server's GS_AT. A miss never breaks the story: he slides softly past, the right gate shows WHY (the
    sounds under the letters) for 2 seconds, the voice says it, and the item comes back soon (the core).
-   THE WORLD here is a stand-in slope drawn in code until the shared game kit (row G-KIT, Look A: a real 3D painted world, the director and
-   the timed voice) is ready; it is replaced by the kit's world, not shipped as the final look. English phonics only, never kriyah.
+   THE WORLD is the kit's (row G-KIT, Look A, src/GameKitStage.html): a real 3D snow slope with painted surfaces, pines, far peaks, and
+   the gates of each item as answer plates between two poles, in the same order as the core's gate tiles. The gates glide up the slope and
+   wait; a right tile carves him through its gate (snow spray, a blue marker pole planted), a miss slides him softly past while the right
+   gate glows. The voice (TLVoice, one queue) says every gate first. With no 3D (no WebGL, a slow Chromebook, the kit not there) a 2D slope
+   painted with the kit's snow texture runs instead. The skier's own picture, the director's set pieces and the slope scenes come next. English phonics only, never kriyah.
    No double slash in this file (HtmlService rule). */
 (function () {
   if (!window.TLGAME || window.TLGAME.has('snow')) return;
@@ -150,19 +153,93 @@
     return out;
   }
 
-  /* ---------- the stand-in slope (replaced by the kit's 3D world, G-KIT) ---------- */
-  var C = null, X = null, V = null;
+  /* ---------- the 2D slope: when there is no 3D (no WebGL, a slow Chromebook, reduce motion) ---------- */
+  var C = null, X = null, V = null, P3 = null;
   function size() { if (!C) return; var r = C.parentNode.getBoundingClientRect(), p = Math.min(2, window.devicePixelRatio || 1); C.width = Math.max(1, r.width * p); C.height = Math.max(1, r.height * p); X.setTransform(p, 0, 0, p, 0, 0); V.w = r.width; V.h = r.height; }
+  function snowPat() { try { return window.TLStage && TLStage.paint ? X.createPattern(TLStage.paint('snow'), 'repeat') : null; } catch (e) { return null; } }
   function frame(ts) {
-    if (!V) return; V.t = ts / 1000; var w = V.w, h = V.h, g;
-    g = X.createLinearGradient(0, 0, 0, h * 0.45); g.addColorStop(0, V.ch === 'c8' ? '#1c2740' : '#8fc3ea'); g.addColorStop(1, V.ch === 'c8' ? '#4a5a80' : '#e6f2fb'); X.fillStyle = g; X.fillRect(0, 0, w, h);
-    X.fillStyle = '#c9d8e6'; X.beginPath(); X.moveTo(0, h * 0.42); for (var i = 0; i <= 8; i++) X.lineTo(w * i / 8, h * (0.3 + 0.08 * ((i * 37) % 5) / 4)); X.lineTo(w, h * 0.45); X.closePath(); X.fill();
-    g = X.createLinearGradient(0, h * 0.4, 0, h); g.addColorStop(0, '#f4f8fc'); g.addColorStop(1, '#d6e4f0'); X.fillStyle = g; X.fillRect(0, h * 0.42, w, h);
+    if (!V || !X) return; V.t = ts / 1000; var w = V.w, h = V.h, g, night = V.ch === 'c8';
+    g = X.createLinearGradient(0, 0, 0, h * 0.45); g.addColorStop(0, night ? '#1c2740' : '#8fc3ea'); g.addColorStop(1, night ? '#4a5a80' : '#e6f2fb'); X.fillStyle = g; X.fillRect(0, 0, w, h);
+    X.fillStyle = night ? '#55627e' : '#c9d8e6'; X.beginPath(); X.moveTo(0, h * 0.42); for (var i = 0; i <= 8; i++) X.lineTo(w * i / 8, h * (0.3 + 0.08 * ((i * 37) % 5) / 4)); X.lineTo(w, h * 0.45); X.closePath(); X.fill();
+    V.pat = V.pat || snowPat(); X.fillStyle = V.pat || '#eef4fa'; X.save(); X.translate(0, V.reduce ? 0 : (V.t * 40) % 256); X.fillRect(0, h * 0.42 - 256, w, h); X.restore();
     var off = V.reduce ? 0 : (V.t * 60) % 80;
     for (var k = 0; k < 10; k++) { var y = h * 0.45 + ((k * 80 + off) % (h * 0.6)), sc = (y - h * 0.4) / (h * 0.6); X.fillStyle = '#2f5d46'; [0.08, 0.92].forEach(function (fx) { var x = fx < 0.5 ? w * (0.08 - sc * 0.05) : w * (0.92 + sc * 0.05); X.beginPath(); X.moveTo(x, y - 40 * sc); X.lineTo(x - 14 * sc, y); X.lineTo(x + 14 * sc, y); X.closePath(); X.fill(); }); }
     for (var n = 0; n < (V.poles || 0) && n < 20; n++) { var px = w * (0.3 + 0.4 * ((n % 2) ? 0.7 : 0.3)), py = h * 0.95 - n * h * 0.025; X.fillStyle = '#3a6fd8'; X.fillRect(px, py - 18, 3, 18); X.fillRect(px + 3, py - 18, 9, 6); }
     V.raf = requestAnimationFrame(frame);
   }
+  function flat2d() { if (!V || C) return; C = document.createElement('canvas'); C.setAttribute('aria-hidden', 'true'); V.el.appendChild(C); X = C.getContext('2d'); size(); window.addEventListener('resize', size); V.raf = requestAnimationFrame(frame); }
+  function unflat() { if (V && V.raf) cancelAnimationFrame(V.raf); window.removeEventListener('resize', size); if (C) C.remove(); C = null; X = null; }
+
+  /* ---------- the 3D slope on the kit's stage ---------- */
+  var MOOD = { c5: 'gold', c8: 'night', c9: 'dusk', c11: 'gold' };
+  function moodOf(ch) { return MOOD[ch] || 'day'; }
+  function make3d() {
+    if (!V || V.flat || !window.TLStage) return flat2d();
+    var my = V.gen = (V.gen || 0) + 1, mood = moodOf(V.ch);
+    TLStage.make(V.el, { mood: mood, reduce: V.reduce, onSlow: function () { V.flat = true; drop3d(); flat2d(); } }).then(function (st) {
+      if (!V || my !== V.gen) { if (st) st.destroy(); return; }
+      if (!st || st.flat) { if (st) st.destroy(); V.flat = true; return flat2d(); }
+      unflat(); build3d(st, mood);
+    }).catch(function () { if (V && my === V.gen) { V.flat = true; flat2d(); } });
+  }
+  function drop3d() { if (P3) { try { P3.st.destroy(); } catch (e) {} P3 = null; } }
+  function build3d(st, mood) {
+    var T = st.THREE, sc = st.scene, cam = st.camera, rnd0 = 7;
+    function rr() { rnd0 = (rnd0 * 16807) % 2147483647; return rnd0 / 2147483647; }
+    P3 = { st: st, mood: mood, gates: [], poles: [], trees: [], spray: [], speed: 0, cx: 0, tx: 0, t: 0 };
+    var g = st.ground('snow', 600, 8); P3.ground = g;
+    cam.position.set(0, 3.2, 9); cam.lookAt(0, 1.4, -12);
+    /* pines: two cones of needles (painted meadow, dark), a snow cap, a wooden trunk */
+    function pine(x, z, k) { var grp = new T.Group();
+      var tr = st.mesh(new T.CylinderGeometry(0.18 * k, 0.24 * k, 1.2 * k, 7), 'wood', 1, 1); tr.position.y = 0.6 * k; grp.add(tr);
+      [[1.5, 2.4, 1.9], [1.1, 1.9, 3.1], [0.7, 1.4, 4.1]].forEach(function (c) { var m = st.mesh(new T.ConeGeometry(c[0] * k, c[1] * k, 9), 'meadow', 2, 2, { tint: mood === 'night' ? '#3d6a58' : '#3f7a4e' }); m.position.y = c[2] * k * 0.8; grp.add(m); });
+      var cap = st.mesh(new T.ConeGeometry(0.45 * k, 0.6 * k, 9), 'snow', 1, 1); cap.position.y = 4.1 * k * 0.8 + 0.55 * k; grp.add(cap);
+      grp.position.set(x, 0, z); sc.add(grp); P3.trees.push(grp); }
+    for (var i = 0; i < 34; i++) { var side = i % 2 ? 1 : -1; pine(side * (8 + rr() * 10), -140 + i * 4.4 + rr() * 3, 0.8 + rr() * 0.7); }
+    /* far peaks: granite with snow on top, past the fog's start */
+    for (var j = 0; j < 7; j++) { var hgt = 60 + rr() * 50, pk = st.mesh(new T.ConeGeometry(40 + rr() * 25, hgt, 7), 'granite', 4, 4, { noShadow: true }); pk.position.set(-180 + j * 60, hgt / 2 - 4, -330 - rr() * 40); sc.add(pk);
+      var top = st.mesh(new T.ConeGeometry(14, hgt * 0.32, 7), 'snow', 2, 2, { noShadow: true }); top.position.set(pk.position.x, hgt - 4 - hgt * 0.16 + 0.5, pk.position.z); sc.add(top); }
+    st.onFrame(function (dt) { tick3d(dt); });
+    st.start();
+  }
+  function spacing() { var st = P3.st, cam = st.camera, half = Math.tan(cam.fov * Math.PI / 360) * 11 * cam.aspect; return Math.max(1.8, Math.min(4.6, half * 0.62)); }
+  function gates3d(it) {
+    if (!P3) return; var st = P3.st, T = st.THREE, R = (window.TLGAME.state() || {}).round, ch = (R && R.choices) || [];
+    clearGates(); var gap = spacing(), w = Math.min(3.8, gap * 0.92), n = ch.length;
+    ch.forEach(function (c, i) {
+      var grp = new T.Group(), x = (i - (n - 1) / 2) * gap;
+      var plate = st.plate(String(c), { w: w, h: w * 0.5, tex: 'plaster', font: "'Inter','Trebuchet MS',sans-serif" }); plate.position.y = 2.3; grp.add(plate);
+      [-1, 1].forEach(function (s0) { var pole = st.mesh(new T.CylinderGeometry(0.08, 0.08, 3.4, 6), 'brass', 1, 4, { tint: i % 2 ? '#d84a3a' : '#3a6fd8' }); pole.position.set(s0 * (w / 2 + 0.1), 1.7, 0); grp.add(pole); });
+      grp.position.set(x, 0, -70); st.scene.add(grp); P3.gates.push({ g: grp, plate: plate, c: String(c), x: x });
+    });
+    P3.come = 0; P3.state = 'come'; P3.say = it;
+  }
+  function clearGates() { if (!P3) return; P3.gates.forEach(function (q) { P3.st.scene.remove(q.g); q.g.traverse(function (o) { if (o.geometry) o.geometry.dispose(); }); }); P3.gates = []; }
+  function plant3d(x) { if (!P3) return; var st = P3.st, T = st.THREE, grp = new T.Group();
+    var pole = st.mesh(new T.CylinderGeometry(0.06, 0.06, 2.2, 6), 'brass', 1, 3, { tint: '#3a6fd8' }); pole.position.y = 1.1; grp.add(pole);
+    var flag = st.mesh(new T.PlaneGeometry(0.7, 0.45), 'plaster', 1, 1, { tint: '#3a6fd8', side: T.DoubleSide }); flag.position.set(0.36, 1.95, 0); grp.add(flag);
+    grp.position.set(x + 1.2, 0, 1); st.scene.add(grp); P3.poles.push(grp); if (P3.poles.length > 24) { st.scene.remove(P3.poles.shift()); } }
+  function spray3d(x) { if (!P3 || V.reduce) return; var st = P3.st, T = st.THREE; for (var i = 0; i < 14; i++) { var s0 = st.cutout(TLStage.paint('snow'), 0.18 + Math.random() * 0.2); s0.position.set(x + (Math.random() - 0.5), 0.2, 4 + Math.random()); s0.userData.v = [(Math.random() - 0.5) * 4, 2 + Math.random() * 3, 1 + Math.random() * 2]; st.scene.add(s0); P3.spray.push({ s: s0, t: 0 }); } }
+  function tick3d(dt) {
+    if (!P3) return; var st = P3.st, cam = st.camera, k = V.reduce ? 0.5 : 1; P3.t += dt;
+    var want = P3.state === 'pass' ? 26 : P3.state === 'come' ? 14 : 3.5; P3.speed += (want - P3.speed) * Math.min(1, dt * 3);
+    var dz = P3.speed * dt * k; if (P3.ground.material.map) P3.ground.material.map.offset.y += dz / 8;   /* the snow slides under him: one texture tile is 8 world units */
+    P3.trees.forEach(function (t) { t.position.z += dz; if (t.position.z > 12) t.position.z -= 152; });
+    P3.poles.forEach(function (p) { p.position.z += dz; });
+    if (P3.state === 'come') { P3.gates.forEach(function (q) { q.g.position.z = Math.min(-2.5, q.g.position.z + dz * 1.6); }); if (P3.gates.length && P3.gates[0].g.position.z >= -2.5) P3.state = 'wait'; }
+    else if (P3.state === 'pass') { P3.gates.forEach(function (q) { q.g.position.z += dz; }); if (P3.gates.length && P3.gates[0].g.position.z > 14) { clearGates(); P3.state = 'idle'; } }
+    else if (P3.state === 'wait' && !V.reduce) P3.gates.forEach(function (q, i) { q.g.position.y = Math.sin(P3.t * 2 + i) * 0.04; });
+    P3.cx += (P3.tx - P3.cx) * Math.min(1, dt * 5); cam.position.x = P3.cx * 0.85; cam.rotation.z = V.reduce ? 0 : -(P3.tx - P3.cx) * 0.04;
+    P3.spray = P3.spray.filter(function (p) { p.t += dt; var v = p.s.userData.v; p.s.position.x += v[0] * dt; p.s.position.y += v[1] * dt; p.s.position.z += v[2] * dt; v[1] -= 9 * dt; if (p.t > 0.9) { st.scene.remove(p.s); return false; } return true; });
+    if (P3.glow) { P3.glow.material.emissiveIntensity = 0.75 + 0.5 * Math.abs(Math.sin(P3.t * 6)); }
+  }
+  function answer3d(r) {
+    if (!P3) return; var R = (window.TLGAME.state() || {}).round, picked = R ? String(R.typed) : '', a = String(r.item.a), qp = P3.gates.filter(function (q) { return q.c === picked; })[0], qa = P3.gates.filter(function (q) { return q.c === a; })[0];
+    P3.tx = qp ? qp.x : 0; P3.glow = null;
+    if (r.ok) { P3.state = 'pass'; spray3d(P3.tx); plant3d(P3.tx); }
+    else { P3.state = 'wait'; if (qa) { qa.plate.scale.set(1.15, 1.15, 1); P3.glow = qa.plate; } P3.gates.forEach(function (q) { if (q !== qa) q.g.visible = q === qp; }); setTimeout(function () { if (P3 && P3.state === 'wait') P3.state = 'pass'; }, 1700); }
+  }
+  function sayGate(it, api) { var t = show0(it).say; try { if (window.TLVoice) { TLVoice.say(t, { q: true }); return; } } catch (e) {} if (api && api.say) api.say(t); }
 
   var SKILLS = [
     'READ.PA.L02.01', 'READ.PHON.L02.22', 'READ.PA.L02.02', 'READ.PA.L02.03', 'READ.PHON.L02.01', 'READ.PHON.L02.06', 'READ.PHON.L02.07', 'READ.PHON.L02.08', 'READ.PHON.L02.09', 'READ.PHON.L02.02', 
@@ -192,20 +269,19 @@
     hud: hud,
     endLines: endLines,
     world: {
-      mount: function (el, api) {
-        V = { t: 0, w: 1, h: 1, poles: 0, ch: '', reduce: !!api.reduce };
-        C = document.createElement('canvas'); C.setAttribute('aria-hidden', 'true'); el.appendChild(C); X = C.getContext('2d');
-        size(); window.addEventListener('resize', size); V.raf = requestAnimationFrame(frame);
-      },
-      scene: function (o) { if (!V) return; V.ch = (o.level && o.level.ch) || V.ch; if (o.kind === 'map' || o.kind === 'intro') V.poles = 0; },
-      roundStart: function (o) { if (!V) return; V.poles = 0; V.ch = o.ch || (o.level && o.level.ch) || V.ch; T = { ch: V.ch, mode: o.mode, best: 0, lit: false, tuck: false }; },
-      item: function (it, api) { if (api && api.say) api.say(show0(it).say); },   /* the voice leads every gate: he hears it first (design section 7) */
+      mount: function (el, api) { V = { t: 0, w: 1, h: 1, poles: 0, ch: '', el: el, reduce: !!api.reduce, flat: !!api.flat }; make3d(); },
+      scene: function (o) { if (!V) return; var ch = (o.level && o.level.ch) || V.ch; if (o.kind === 'map' || o.kind === 'intro') { V.poles = 0; if (P3) clearGates(); }
+        if (ch !== V.ch) { V.ch = ch; if (P3 && P3.mood !== moodOf(ch)) { drop3d(); make3d(); } } },
+      roundStart: function (o) { if (!V) return; V.poles = 0; var ch = o.ch || (o.level && o.level.ch) || V.ch; if (ch !== V.ch) { V.ch = ch; if (P3 && P3.mood !== moodOf(ch)) { drop3d(); make3d(); } }
+        T = { ch: V.ch, mode: o.mode, best: 0, lit: false, tuck: false }; if (window.TLVoice) try { TLVoice.start(); } catch (e) {} },
+      item: function (it, api) { sayGate(it, api); gates3d(it); },   /* the voice leads every gate: he hears it first (design section 7) */
       answer: function (r) {
         if (!V) return;
         if (r.ok) { V.poles = r.stones || V.poles + 1; if (T) { T.best = Math.max(T.best, r.streak || 0); if (T.ch === 'c2' && r.streak >= 5) T.lit = true; if (T.ch === 'c5' && r.streak >= 5) T.tuck = true; } }
+        answer3d(r);
       },
-      roundEnd: function () {},
-      destroy: function () { if (V && V.raf) cancelAnimationFrame(V.raf); window.removeEventListener('resize', size); if (C) C.remove(); C = null; X = null; V = null; T = null; }
+      roundEnd: function () { if (P3) { P3.state = 'pass'; P3.tx = 0; } },
+      destroy: function () { if (V) V.gen = -1; try { if (window.TLVoice) TLVoice.cancel(); } catch (e) {} drop3d(); unflat(); V = null; T = null; }
     }
   });
 })();
