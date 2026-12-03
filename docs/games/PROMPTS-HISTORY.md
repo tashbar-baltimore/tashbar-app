@@ -1,6 +1,6 @@
 # Games master prompt: earlier versions
 
-Kept so no rule is lost. The prompt in force is in `docs/games/PROMPTS.md` (version 2.0 from 2026-12-03, which carries every rule below; see its Part 8).
+Kept so no rule is lost. The prompt in force is in `docs/games/PROMPTS.md` (version 2.1 from 2026-12-03, which carries every rule below; see its Part 8). Version 2.0 is 2.1 without the FULL SPEED, NEVER WAIT line in Part 6.
 
 ## Version 1.5 (2026-12-03), replaced by 2.0 the same day
 
