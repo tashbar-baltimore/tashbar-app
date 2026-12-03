@@ -158,6 +158,7 @@
   }
   function chooseItem() {
     var R = S.round, v = S.view, n = R.answers.length;
+    if (R.follow) { var f0 = R.follow; R.follow = null; return f0; }   /* the item the game asked to come next (follow) */
     for (var i = 0; i < R.due.length; i++) if (R.due[i].at <= n) return R.due.splice(i, 1)[0].item;
     if (R.mode === 'place') return itemFrom(R.plan[R.pi]);
     if (R.mode === 'boss') { var ls = v.levels.filter(function (l) { return l.ch === R.lv; }); return itemFrom(pick(ls).id); }
@@ -240,6 +241,7 @@
       if (card) card.classList.add('ok');
       sfx(R.streak && R.streak % 10 === 0 ? 'combo' : 'right');
       world('answer', { ok: true, item: it, ms: ms, streak: R.streak, stones: R.stones, need: R.need, n: R.answers.length });
+      if (R.mode === 'play' && typeof GAMES[S.id].follow === 'function') { try { var fd = GAMES[S.id].follow(it); if (fd && rightOf(it.lv, fd) != null && JSON.stringify(fd) !== JSON.stringify(it.d) && lvOf(it.lv).items.some(function (x) { return JSON.stringify(x) === JSON.stringify(fd); })) R.follow = { lv: it.lv, d: fd, a: rightOf(it.lv, fd), op: it.op, follow: true }; } catch (e) {} }   /* optional follow(item): after a right answer, an item of the same level to come next */
       R.timer = setTimeout(after, reduce() ? 120 : 260);
     } else {
       R.streak = 0; if (card) card.classList.add('no'); sfx('wrong');

@@ -69,6 +69,7 @@ TLGAME.register({
     roundEnd: function (sum) {},   /* sum: { right, of, stars, medianMs, best, newBest, cents, qualified, mastered } */
     destroy: function () {}
   },
+  follow: function (item) { return null; },   /* optional (G-E3, 2026-12-03): after a right answer in a round, the data of another item of the SAME level to come next (e.g. the same word in a new sentence); it arrives with item.follow = true; null for none */
   reviewOk: function (cur, other) { return other.op === cur.op; },   /* optional (G-E3, 2026-12-03): which earlier levels (level objects) may mix into a round as review and as the easier items after two misses; default: all */
   /* optional hooks (G-E1G, 2026-12-02): a game that grows chapter by chapter shows its own progress, goals and story with them */
   mapTop: function (view) { return { html: '<svg>...</svg>', say: '...' }; },   /* a picture or story moment at the top of the map screen (html, or { html, say }) */
