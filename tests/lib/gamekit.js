@@ -43,7 +43,7 @@ async function page(pg) {
           const b = S.box(4, 3, 2, 'stone'); b.position.set(-4, 1.5, -6); S.scene.add(b);
           const pc = document.createElement('canvas'); pc.width = 64; pc.height = 128; const x = pc.getContext('2d'); x.fillStyle = '#6a3b1a'; x.beginPath(); x.ellipse(32, 70, 22, 54, 0, 0, 7); x.fill();
           const cut = S.cutout(pc, 1.8); cut.position.set(2, 0, -4); S.scene.add(cut);
-          const p = S.plate('Answer'); p.position.set(0, 2.2, -5); S.scene.add(p);
+          const p = S.plate('Answer'); p.position.set(0, 2.6, 5); S.scene.add(p);
           S.start(); await sleep(900);
           const st = S.stats(), px = S.px(p); out.moods[mood] = { fps: st.fps, calls: st.calls, tris: st.tris, px: Math.round(px) };
           if (st.plain.length) bad(mood + ': plain shapes with no texture: ' + st.plain.slice(0, 4).join(', '));

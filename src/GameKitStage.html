@@ -42,10 +42,13 @@
   /* a stroke drawn three times (shifted by the tile's size) so it wraps across the edges */
   function wrapped(x, n, draw) { [-n, 0, n].forEach(function (dx) { [-n, 0, n].forEach(function (dy) { x.save(); x.translate(dx, dy); draw(); x.restore(); }); }); }
   function blocks(n, rows, base, mortar, light) { var c = noise(n, base, [[4, 0.5], [32, 0.35], [128, 0.2]]), x = c.getContext('2d'), rh = n / rows, r;
-    for (r = 0; r < rows; r++) { var at = -rnd() * 120, y = r * rh; while (at < n) { var w = 90 + rnd() * 130, bx = at;
+    for (r = 0; r < rows; r++) { var y = r * rh, ws = [], tot = 0, k, at = rnd() * n;   /* a row of blocks that adds up to exactly one tile, shifted, so it wraps */
+      while (tot < n - 90) { var w0 = 90 + rnd() * 130; ws.push(w0); tot += w0; } for (k = 0; k < ws.length; k++) ws[k] *= n / tot;
+      for (k = 0; k < ws.length; k++) { var w = ws[k], bx = at % n;
+        var tint = 'rgba(' + (rnd() < 0.5 ? light : '80,50,30') + ',' + (rnd() * 0.12).toFixed(2) + ')';   /* chosen once, so every wrapped copy is the same */
         wrapped(x, n, function () { x.strokeStyle = mortar; x.lineWidth = 6; x.strokeRect(bx + 3, y + 3, w - 6, rh - 6);
           var g = x.createLinearGradient(0, y, 0, y + rh); g.addColorStop(0, 'rgba(' + light + ',.30)'); g.addColorStop(0.15, 'rgba(' + light + ',0)'); g.addColorStop(0.85, 'rgba(40,20,5,0)'); g.addColorStop(1, 'rgba(40,20,5,.30)'); x.fillStyle = g; x.fillRect(bx + 3, y + 3, w - 6, rh - 6);
-          x.fillStyle = 'rgba(' + (rnd() < 0.5 ? light : '80,50,30') + ',' + (rnd() * 0.12).toFixed(2) + ')'; x.fillRect(bx + 4, y + 4, w - 8, rh - 8); });
+          x.fillStyle = tint; x.fillRect(bx + 4, y + 4, w - 8, rh - 8); });
         at += w; } } return c; }
   var PAINT = {
     sand: function () { return noise(512, [206, 124, 50, 56, 40, 18], [[4, 0.5], [16, 0.35], [64, 0.25], [256, 0.2]], function (x, n) { var i, s;
@@ -53,13 +56,13 @@
         for (s = 0; s <= 32; s++) { var px = s / 32 * n, py = y + Math.sin(s / 32 * Math.PI * 4 + ph) * 5; if (s) x.lineTo(px, py); else x.moveTo(px, py); } x.stroke(); } }); },
     stone: function () { return blocks(512, 5, [196, 150, 98, 60, 44, 30], 'rgba(96,62,32,.85)', '255,232,190'); },
     brick: function () { return blocks(512, 8, [168, 84, 56, 50, 30, 22], 'rgba(220,205,180,.9)', '255,210,180'); },
-    wood: function () { return noise(256, [128, 80, 40, 50, 30, 16], [[2, 0.4], [32, 0.3]], function (x, n) { var i; for (i = 0; i < 4; i++) { x.fillStyle = 'rgba(40,20,5,.55)'; x.fillRect(i * n / 4, 0, 3, n); }
+    wood: function () { return noise(256, [128, 80, 40, 50, 30, 16], [[2, 0.4], [32, 0.3]], function (x, n) { var i; for (i = 0; i < 4; i++) { x.fillStyle = 'rgba(40,20,5,.55)'; x.fillRect(i * n / 4 + n / 8, 0, 3, n); }
       for (i = 0; i < 60; i++) { var px = rnd() * n; x.strokeStyle = 'rgba(60,30,10,' + (0.1 + rnd() * 0.2).toFixed(2) + ')'; x.lineWidth = 1; x.beginPath(); x.moveTo(px, 0); x.bezierCurveTo(px + 6, n / 3, px - 6, n * 2 / 3, px, n); x.stroke(); } }); },
     rock: function () { return noise(256, [176, 104, 62, 80, 60, 40], [[4, 0.5], [16, 0.4], [64, 0.3]], function (x, n) { var i; for (i = 0; i < 26; i++) { var y = rnd() * n; x.strokeStyle = 'rgba(' + (rnd() < 0.5 ? '90,50,25' : '250,210,160') + ',' + (0.15 + rnd() * 0.2).toFixed(2) + ')'; x.lineWidth = 1 + rnd() * 3; x.beginPath(); x.moveTo(0, y); x.bezierCurveTo(n / 3, y + 8, n * 2 / 3, y - 8, n, y); x.stroke(); } }); },
     granite: function () { return noise(256, [128, 128, 132, 70, 70, 74], [[8, 0.4], [64, 0.4], [256, 0.4]]); },
-    meadow: function () { return noise(512, [86, 140, 58, 50, 60, 30], [[4, 0.5], [16, 0.35], [64, 0.3], [256, 0.3]], function (x, n) { var i; for (i = 0; i < 1400; i++) { var px = rnd() * n, py = rnd() * n; x.strokeStyle = 'rgba(' + (rnd() < 0.5 ? '170,210,110' : '40,90,30') + ',.35)'; x.lineWidth = 1; x.beginPath(); x.moveTo(px, py); x.lineTo(px + (rnd() - 0.5) * 3, py - 4 - rnd() * 5); x.stroke(); } }); },
-    trail: function () { return noise(512, [170, 130, 88, 50, 40, 30], [[4, 0.5], [32, 0.35], [128, 0.3]], function (x, n) { var i; for (i = 0; i < 260; i++) { var px = rnd() * n, py = rnd() * n, r = 2 + rnd() * 5; wrapped(x, n, function () { x.fillStyle = 'rgba(' + (rnd() < 0.5 ? '120,90,60' : '230,205,170') + ',.5)'; x.beginPath(); x.ellipse(px, py, r, r * 0.7, rnd() * 3, 0, 7); x.fill(); }); } }); },
-    water: function () { return noise(256, [44, 112, 150, 40, 50, 50], [[4, 0.5], [16, 0.4], [64, 0.2]], function (x, n) { var i; for (i = 0; i < 70; i++) { var px = rnd() * n, py = rnd() * n, w = 10 + rnd() * 30; wrapped(x, n, function () { x.strokeStyle = 'rgba(220,245,255,' + (0.15 + rnd() * 0.25).toFixed(2) + ')'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(px, py); x.quadraticCurveTo(px + w / 2, py - 3, px + w, py); x.stroke(); }); } }); },
+    meadow: function () { return noise(512, [86, 140, 58, 50, 60, 30], [[4, 0.5], [16, 0.35], [64, 0.3], [256, 0.3]], function (x, n) { var i; for (i = 0; i < 1400; i++) { var px = rnd() * n, py = rnd() * n, col = 'rgba(' + (rnd() < 0.5 ? '170,210,110' : '40,90,30') + ',.35)', ex = px + (rnd() - 0.5) * 3, ey = py - 4 - rnd() * 5; wrapped(x, n, function () { x.strokeStyle = col; x.lineWidth = 1; x.beginPath(); x.moveTo(px, py); x.lineTo(ex, ey); x.stroke(); }); } }); },
+    trail: function () { return noise(512, [170, 130, 88, 50, 40, 30], [[4, 0.5], [32, 0.35], [128, 0.3]], function (x, n) { var i; for (i = 0; i < 260; i++) { var px = rnd() * n, py = rnd() * n, r = 2 + rnd() * 5, col = 'rgba(' + (rnd() < 0.5 ? '120,90,60' : '230,205,170') + ',.5)', rot = rnd() * 3; wrapped(x, n, function () { x.fillStyle = col; x.beginPath(); x.ellipse(px, py, r, r * 0.7, rot, 0, 7); x.fill(); }); } }); },
+    water: function () { return noise(256, [44, 112, 150, 40, 50, 50], [[4, 0.5], [16, 0.4], [64, 0.2]], function (x, n) { var i; for (i = 0; i < 70; i++) { var px = rnd() * n, py = rnd() * n, w = 10 + rnd() * 30, col = 'rgba(220,245,255,' + (0.15 + rnd() * 0.25).toFixed(2) + ')'; wrapped(x, n, function () { x.strokeStyle = col; x.lineWidth = 1.5; x.beginPath(); x.moveTo(px, py); x.quadraticCurveTo(px + w / 2, py - 3, px + w, py); x.stroke(); }); } }); },
     plaster: function () { return noise(256, [226, 214, 190, 30, 28, 24], [[4, 0.5], [32, 0.3], [128, 0.25]]); },
     slate: function () { return blocks(256, 8, [74, 82, 96, 40, 40, 44], 'rgba(30,34,42,.9)', '200,210,230'); },
     brass: function () { return noise(256, [184, 142, 64, 70, 54, 24], [[2, 0.5], [8, 0.3], [64, 0.2]], function (x, n) { var i; for (i = 0; i < 90; i++) { var y = rnd() * n; x.strokeStyle = 'rgba(255,236,170,' + (0.05 + rnd() * 0.1).toFixed(2) + ')'; x.lineWidth = 1; x.beginPath(); x.moveTo(0, y); x.lineTo(n, y); x.stroke(); } }); },
@@ -67,6 +70,7 @@
     roof: function () { return blocks(256, 6, [150, 64, 44, 50, 26, 20], 'rgba(70,24,16,.9)', '255,190,160'); }
   };
   var TEX = Object.keys(PAINT);
+  TEX.forEach(function (id, i) { var f = PAINT[id]; PAINT[id] = function () { var keep = seed; seed = 1000 + i * 7919; try { return f(); } finally { seed = keep; } }; });   /* the same picture every time */
   /* the sky dome, painted top to horizon for the mood; night gets its stars from the stage, not the dome */
   var MOODS = { day: ['#4f8fd0', '#9cc8ec', '#f4e7c8'], gold: ['#5c7fb8', '#f0b870', '#ffe2a8'], dusk: ['#1f2d5a', '#7a5a8c', '#f0a070'], night: ['#050a1c', '#0f1d3f', '#263a62'] };
   var SUN = { day: ['#fff4dc', 2.2, [30, 40, 20]], gold: ['#ffd49a', 2.0, [40, 18, 10]], dusk: ['#ffb08a', 1.2, [40, 10, 0]], night: ['#9fb4ff', 0.55, [-20, 30, 10]] };
