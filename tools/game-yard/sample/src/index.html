@@ -24,7 +24,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#f3e6cc;font-family:'T
 #ui .row{display:flex;align-items:center;gap:8px}
 #ui .lab{width:70px;font-weight:800;color:#3a2410;font-size:16px;line-height:1.05;text-align:right}
 #yours{display:none;font-weight:800;font-size:15px;color:#7a3c00;margin-top:4px}#yours.on{display:block}#slip.ok{box-shadow:0 0 0 4px #e8b730,0 10px 24px rgba(80,50,20,.28)}#slip.ok small::after{content:' \2713';color:#1f8a4c}
-#hint{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:186px;background:#fffaf0;color:#3a2410;font-weight:700;font-size:16px;border-radius:12px;padding:8px 14px;box-shadow:0 6px 16px rgba(60,40,20,.2);white-space:nowrap}#hint.on{display:block}
+#hint{display:none;font-weight:700;font-size:14px;color:#3a2410;margin-top:4px;line-height:1.3}#hint.on{display:block}#ui .pegs .tlk.show{box-shadow:0 0 0 3px #e0902a;animation:pulse 1s infinite alternate}@keyframes pulse{to{box-shadow:0 0 0 5px rgba(224,144,42,.45)}}
 #ui .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:1px;box-shadow:inset 0 0 0 1px rgba(60,40,20,.35)}#ui .sw-h{background:#e9b46a}#ui .sw-t{background:#efe4d2}#ui .sw-o{background:#d9967e}
 #ui .lab small{display:block;font-weight:700;font-size:12px;color:#8a5a22}
 #ui .pegs{display:grid;grid-template-columns:repeat(10,46px);gap:4px}
@@ -36,11 +36,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#f3e6cc;font-family:'T
 @media (max-width:600px){#slip{left:50%;transform:translate(-50%,-14px)}#slip.on{transform:translate(-50%,0)}#ui{left:6px;right:6px;transform:none;animation:none!important;bottom:8px;padding:8px 6px;flex-direction:column;gap:8px}
  #ui .rows{flex-direction:column;gap:0;width:100%}#ui .row{flex-direction:row;gap:6px;padding:5px 0}#ui .row+.row{border-top:2px solid rgba(150,110,60,.25)}#ui .lab{width:62px;text-align:right;font-size:14px}
  #ui .pegs{grid-template-columns:repeat(5,44px);justify-content:start;gap:4px}#ui .pegs .tlk{width:44px;height:44px;min-height:44px}#ui .tally{width:32px;height:29px}
- #slipn{font-size:54px}#slip.help #slipn span{min-width:72px}#why{grid-template-columns:repeat(3,72px)}#why span{font-size:13px}#end{white-space:nowrap;padding:16px 20px;font-size:18px}#hint{bottom:auto;top:132px;font-size:14px;white-space:normal;width:300px;text-align:center}}
+ #slipn{font-size:54px}#slip.help #slipn span{min-width:72px}#why{grid-template-columns:repeat(3,72px)}#why span{font-size:13px}#end{white-space:nowrap;padding:16px 20px;font-size:18px}}
 </style></head><body>
 <div id="stage"></div>
-<div id="slip"><small>ORDER</small><span id="slipn"></span><div id="why"></div><div id="yours"></div></div>
-<div id="ui"></div><div id="hint" class="on">Tap how many slabs, beams and blocks. Then Check.</div>
+<div id="slip"><small>ORDER</small><span id="slipn"></span><div id="why"></div><div id="yours"></div><div id="hint" class="on">Tap how many slabs, beams and blocks.<br>Then Check.</div></div>
+<div id="ui"></div>
 <div id="end"></div>
 <script src="yard.js"></script>
 </body></html>

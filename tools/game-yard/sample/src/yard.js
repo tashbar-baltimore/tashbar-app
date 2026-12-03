@@ -193,7 +193,7 @@ function voussoir(i) {   /* one wedge of the ring, its joints pointing at the ar
 function laidRow(r) {
   const y = rowY(r), parts = [], yy = y - SPRING;
   const inner = r < 7 ? AR : Math.sqrt(Math.max(0, RO * RO - Math.min(RO, yy + CH / 2) ** 2)) + 0.03;   /* the walling stops at the ring's back */
-  for (const side of [-1, 1]) { let x = PIER + (r % 2 ? -0.3 : 0); while (x - inner > 0.12) { const w = Math.min(1.18, x - inner - 0.02); parts.push([new THREE.BoxGeometry(w, CH - 0.02, DEP), V(side * (x - w / 2), y, 0)]); x -= w + 0.02; } }
+  for (const side of [-1, 1]) { let x = PIER, first = true; while (x - inner > 0.12) { const w = Math.min(first && r % 2 ? 0.58 : 1.18, x - inner - 0.02); first = false; parts.push([new THREE.BoxGeometry(w, CH - 0.02, DEP), V(side * (x - w / 2), y, 0)]); x -= w + 0.02; } }
   if (r >= 7) { const k = r - 7; parts.push([voussoir(k), V(0, 0, 0)], [voussoir(NV - 1 - k), V(0, 0, 0)]); if (r === COURSE_ROWS - 1) parts.push([voussoir(6), V(0, 0, 0)]); }
   return merged(parts, M.wall, gate); }
 for (let r = 0; r < 7; r++) course.push(laidRow(r));
@@ -317,7 +317,8 @@ function drawUI() {
   h += '</div><div class="go">' + window.TLK.main('Check', 'data-check="1"') + '</div>';
   ui.innerHTML = h; ui.querySelectorAll('[title]').forEach((b) => b.removeAttribute('title')); }
 drawUI();
-function setOpen(on) { ui.classList.toggle('open', on); ui.querySelectorAll('button').forEach((b) => { b.disabled = !on; }); }
+function setOpen(on) { ui.classList.toggle('open', on); ui.querySelectorAll('button').forEach((b) => { b.disabled = !on; }); setGo(); }
+function setGo() { const b = ui.querySelector('[data-check]'); if (b) b.disabled = !ui.classList.contains('open') || !cur || built() === 0; }
 function mark() { ui.querySelectorAll('[data-k]').forEach((b) => b.setAttribute('aria-pressed', String(!!cur && Number(b.dataset.n) === cur.n[b.dataset.k]))); }
 
 /* ---------------- one order ---------------- */
@@ -327,12 +328,12 @@ const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 const GEO = { h: G.slab, t: G.beam, o: G.block }, MAT = { h: M.slab, t: M.beam, o: M.block };
 function setCount(k, n) {
   if (!cur || busy) return; const w = cur.w, list = w.pieces[k]; n = Math.max(0, Math.min(9, n)); if (n === list.length) return;
-  if (cur.help) clearHelp();
   while (list.length > n) { const m = list.pop(); const from = m.position.clone(); tween(220, (p) => { m.position.lerpVectors(from, V(from.x, from.y + 1.0, from.z), p); m.scale.setScalar(Math.max(0.001, 1 - p)); }, () => w.load.remove(m)); }
   while (list.length < n) { const i = list.length, m = new THREE.Mesh(GEO[k], MAT[k]); pose(m, k); m.add(new THREE.LineSegments(EDGES[k], pieceEdge));
     m.castShadow = m.receiveShadow = !FLAT; const to = seat(k, i); w.g.updateMatrixWorld(true); const from = w.load.worldToLocal(STACK[k].clone().add(V(0, 1.2, 0))); m.position.copy(from); w.load.add(m); list.push(m);
     tween(240 + i * 22, (p) => { const e = ease(p); m.position.lerpVectors(from, to, e); m.position.y += Math.sin(p * Math.PI) * 1.2; }, () => { m.position.copy(to); }); }
-  if (hint) hint.classList.remove('on'); cur.n[k] = n; sfx('game-sfx-stone-' + (1 + (n % 3)), 0.55); mark(); log('peg', { place: k, n });
+  if (hint) hint.classList.remove('on'); cur.n[k] = n; sfx('game-sfx-stone-' + (1 + (n % 3)), 0.55); mark(); log('peg', { place: k, n }); setGo();
+  if (cur.help) setTimeout(() => { if (cur && cur.help && !cur.done) { if (built() === cur.want) clearHelp(); else showHelp(); } }, 300 * SLOW);   /* the help follows his fix */
 }
 function built() { return cur.n.h * 100 + cur.n.t * 10 + cur.n.o; }
 const LOADING = V(0, 0, -0.4), HOOKSPOT = V(MAST.x - REACH, 0, MAST.z);
@@ -357,23 +358,28 @@ const pieceEdge = new THREE.LineBasicMaterial({ color: 0x5a3a1c, transparent: tr
 const EDGES = { h: new THREE.EdgesGeometry(G.slab), t: new THREE.EdgesGeometry(G.beam), o: new THREE.EdgesGeometry(G.block) };
 const glowMat = {}; ['h', 't', 'o'].forEach((k) => { glowMat[k] = MAT[k].clone(); glowMat[k].color = new THREE.Color(0xffe0c0); glowMat[k].emissive = new THREE.Color(0xc04a00); glowMat[k].emissiveIntensity = 0.22; });
 function clearHelp() { const w = cur.w; (cur.ghosts || []).forEach((g) => w.load.remove(g)); cur.ghosts = []; ['h', 't', 'o'].forEach((k) => w.pieces[k].forEach((m, i) => { m.material = MAT[k]; if (m.children[0]) m.children[0].material = pieceEdge; m.position.y = seat(k, i).y; }));
-  why.classList.remove('on'); slip.classList.remove('help'); yours.classList.remove('on'); cur.help = false; }
+  why.classList.remove('on'); slip.classList.remove('help'); yours.classList.remove('on'); ui.querySelectorAll('.show').forEach((b) => b.classList.remove('show')); cur.help = false; }
+/* the WHY on his own wagon, kept up to date while he fixes it: too many lift out with a bright edge, missing ones stand as pale outlines, the card names the places that are off and what he loaded; after a second miss the right peg in each wrong row glows */
+function showHelp() {
+  const want = digits(cur.want), w = cur.w; (cur.ghosts || []).forEach((g) => w.load.remove(g)); cur.ghosts = []; cur.help = true;
+  ['h', 't', 'o'].forEach((k) => { w.pieces[k].forEach((m, i) => { const extra = i >= want[k]; m.material = extra ? glowMat[k] : MAT[k]; if (m.children[0]) m.children[0].material = extra ? hotEdge : pieceEdge; const y0 = seat(k, i).y; if (extra && m.position.y < y0 + 0.3) { const ys = m.position.y; tween(350, (p) => { m.position.y = ys + (y0 + 0.35 - ys) * ease(p); }); } else if (!extra) m.position.y = y0; });
+    for (let i = w.pieces[k].length; i < want[k]; i++) { const gm = new THREE.Mesh(GEO[k], ghostMat); gm.add(new THREE.LineSegments(EDGES[k], edgeMat)); gm.position.copy(seat(k, i)); pose(gm, k); w.load.add(gm); cur.ghosts.push(gm); } });
+  const off = ['h', 't', 'o'].filter((k) => want[k] !== cur.n[k]);
+  why.innerHTML = ['h', 't', 'o'].map((k) => '<span class="' + (off.indexOf(k) >= 0 ? 'off' : '') + '">' + PLACE[k][1] + '</span>').join('');
+  why.classList.add('on'); slip.classList.add('help'); yours.textContent = 'You loaded ' + built(); yours.classList.add('on');
+  ui.querySelectorAll('[data-k]').forEach((b) => b.classList.toggle('show', cur.tries >= 2 && off.indexOf(b.dataset.k) >= 0 && Number(b.dataset.n) === want[b.dataset.k]));
+}
 function check() {
   if (!cur || busy) return; const g = built(); if (!g) { sfx('game-sfx-soft-miss', 0.4); say('Tap the pegs to load the wagon.'); ui.classList.remove('nudge'); void ui.offsetWidth; ui.classList.add('nudge'); return; }   /* an empty wagon is not an answer */
   const ok = g === cur.want, ms = Math.round(performance.now() - (cur.open || cur.shown)); log('answer', { n: cur.want, g, ok, ms, retry: cur.tries > 0 }); setOpen(false);
   if (ok) { STATS.right++; if (!cur.tries) STATS.first++; if (cur.help) clearHelp(); sfx('game-sfx-sparkle', 0.6); cur.done = true; const w = cur.w; slip.classList.add('ok');
-    ['h', 't', 'o'].forEach((k) => w.pieces[k].forEach((m) => { if (m.children[0]) m.children[0].material = goldEdge; })); puff(w.g.position.clone().add(V(0, 2.6, 0.4)), 6);
+    ['h', 't', 'o'].forEach((k) => w.pieces[k].forEach((m) => { if (m.children[0]) m.children[0].material = goldEdge; }));
     setTimeout(() => { slip.classList.remove('ok'); send(w, true); }, (CALM ? 300 : 1100) * SLOW); return; }   /* he sees his right load beside the order for a beat, then it goes */   /* a load he fixed is laid too; the order still comes back later */
   busy = true; sfx('game-sfx-soft-miss', 0.6); cur.tries++;
   /* WHY, as a picture on his own wagon: the pieces too many glow and the pieces missing stand as pale outlines in their places; the slip names each digit's place.
      A miss lays no stone; he fixes it himself; the same order comes back three loads later. */
-  if (cur.tries === 1) ORDERS.splice(Math.min(3, ORDERS.length), 0, cur.want);
-  const want = digits(cur.want), w = cur.w; (cur.ghosts || []).forEach((g) => w.load.remove(g)); cur.ghosts = []; cur.help = true;
-  ['h', 't', 'o'].forEach((k) => { w.pieces[k].forEach((m, i) => { const extra = i >= want[k]; m.material = extra ? glowMat[k] : MAT[k]; if (m.children[0]) m.children[0].material = extra ? hotEdge : pieceEdge; const y0 = seat(k, i).y; if (extra) tween(350, (p) => { m.position.y = y0 + 0.35 * ease(p); }); });   /* too many: lifted out, warm, edged bright */
-    for (let i = w.pieces[k].length; i < want[k]; i++) { const gm = new THREE.Mesh(GEO[k], ghostMat); gm.add(new THREE.LineSegments(EDGES[k], edgeMat)); gm.position.copy(seat(k, i)); pose(gm, k); w.load.add(gm); cur.ghosts.push(gm); } });   /* the missing pieces: pale, orange-edged, in their places */
-  const off = ['h', 't', 'o'].filter((k) => want[k] !== cur.n[k]);
-  why.innerHTML = ['h', 't', 'o'].map((k) => '<span class="' + (off.indexOf(k) >= 0 ? 'off' : '') + '">' + PLACE[k][1] + '</span>').join('');
-  why.classList.add('on'); slip.classList.add('help'); yours.textContent = 'You loaded ' + built(); yours.classList.add('on');
+  if (cur.tries === 1) { ORDERS.splice(Math.min(3, ORDERS.length), 0, cur.want); ORDERS.splice(Math.min(8, ORDERS.length), 0, cur.want); }   /* B2: it comes back 3 and 8 loads later */
+  showHelp(); const want = digits(cur.want), off = ['h', 't', 'o'].filter((k) => want[k] !== cur.n[k]);
   say('You loaded ' + words(built()) + '. ' + words(cur.want) + ' is ' + by('h', want.h) + ', ' + by('t', want.t) + ' and ' + by('o', want.o) + '. Fix the ' + (off.length > 2 ? 'hundreds, tens and ones' : off.map((k) => PLACE[k][1]).join(' and ')) + '.');
   setTimeout(() => { busy = false; setOpen(true); log('open', { n: cur.want, retry: true }); if (AUTO) autoplay(); }, (CALM ? 600 : 2400) * SLOW);
 }
@@ -414,7 +420,7 @@ function finish() {   /* the orders are out: the master sets the keystone, the c
   let d = 0; while (course.length < COURSE_ROWS) { const r = laidRow(course.length); course.push(r); r.visible = false; setTimeout(() => { r.visible = true; settle(r, 500); sfx('game-sfx-stone-3', 0.6); }, d * SLOW); d += 450; }
   setTimeout(() => { puff(V(0, SPRING + RO + 0.2, -9.5), 10); sfx('game-sfx-sparkle', 0.7);
     const y0 = centering.position.y; tween(1100, (p) => { centering.position.y = y0 - 3.4 * ease(p); }, () => { centering.visible = false; puff(V(0, 0.3, -8.6), 8); sfx('game-jingle-start', 0.5);
-      const end = document.getElementById('end'); if (end) { end.innerHTML = '<b>The gate arch is closed</b><span class="sub">' + STATS.right + ' loads right, ' + STATS.first + ' the first time. It stands on its own stones.</span><span class="sub next">Next time: the towers beside the gate.</span>' + window.TLK.main('Load again', 'data-again="1"'); end.classList.add('on'); } }); }, (d + 500) * SLOW);
+      const end = document.getElementById('end'); if (end) { end.innerHTML = '<b>The gate arch is finished!</b><span class="sub">' + STATS.right + ' loads right, ' + STATS.first + ' the first time. The wooden frame is gone: the stones hold each other up.</span><span class="sub next">Next time: the towers beside the gate.</span>' + window.TLK.main('Load again', 'data-again="1"'); end.classList.add('on'); } }); }, (d + 500) * SLOW);
   CAM.end = true;
 }
 /* stone dust where a course comes down */
@@ -457,7 +463,7 @@ function frame(now) {
   { let ch = false; const ct = CAM.t; CAM.t = now; if (innerHeight > innerWidth) { camGoal = hoistBusy && !(cur && !cur.done) ? 4.2 : -0.2;   /* his own wagon first; the hoist only when nothing is being loaded */ if (Math.abs(CAM.x - camGoal) > 0.01) { CAM.x += (camGoal - CAM.x) * Math.min(1, (now - (ct || now)) / (330 * SLOW)); ch = true; } }
     const fg = CAM.end || (cur && cur.tries > 0 && !cur.done) ? 1 : 0; if (Math.abs(CAM.f - fg) > 0.002) { CAM.f += Math.sign(fg - CAM.f) * Math.min(Math.abs(fg - CAM.f), (now - (ct || now)) / (700 * SLOW)); ch = true; } if (ch) size(); }
   for (let i = dusts.length - 1; i >= 0; i--) { const d = dusts[i]; d.life += Math.min(0.1, (now - (d.t || now)) / (1100 * SLOW)); d.t = now; d.m.position.add(d.v); d.m.scale.multiplyScalar(1.01); d.m.material.opacity = 0.55 * (1 - d.life); if (d.life >= 1) { scene.remove(d.m); d.m.material.dispose(); dusts.splice(i, 1); } }
-  ghostMat.opacity = 0.6 + 0.2 * Math.sin(t * 5); edgeMat.opacity = 0.8 + 0.2 * Math.sin(t * 5);
+  ghostMat.opacity = 0.3 + 0.1 * Math.sin(t * 5);   /* pale enough to see his own pieces through */ edgeMat.opacity = 0.8 + 0.2 * Math.sin(t * 5);
   if (!CALM) { const pa = awnGeo.attributes.position; for (let i = 0; i < pa.count; i++) { const x = awnBase[i * 3], y = awnBase[i * 3 + 1]; pa.setZ(i, Math.sin(t * 1.6 + x * 1.3 + y * 0.8) * 0.06 * (1 + y)); } pa.needsUpdate = true;
     clouds.forEach((c, i) => { c.position.x += 0.012 * (1 + i % 3); if (c.position.x > 200) c.position.x = -200; }); }
   renderer.render(scene, camera); frames++; if (now - fpsT > 1000) { fps.push(Math.round(frames * 1000 / (now - fpsT))); frames = 0; fpsT = now; }
