@@ -16,12 +16,12 @@
 (function wait(){
 if(!window.TL_PORTAL||!TL_PORTAL.boy) return setTimeout(wait,60);
 var K=TL_PORTAL.kit, esc=K.esc, call=K.call, tok=K.tok, me=K.me, toast=K.toast, render=K.render, card=K.card, P=K.P;
-var X={sid:null,km:null,desk:null,wk:null,rep:null,del:null,money:null,lbl:null,pf:null};
+var X={sid:null,km:null,desk:null,wk:null,rep:null,del:null,money:null,lbl:null,pf:null,wr:null};
 var NAMES={ KRI:'Kriyah', CHU:'Chumash', RAS:'Rashi', MSH:'Mishnayos', GEM:'Gemara', NAV:'Navi', MATH:'Math', READ:'Reading', WRIT:'Writing', SCI:'Science', SS:'Social Studies', COMP:'Computer Town', ARTS:'Thinking & Arts', NUC:'Journey Into the Atom', SPARK:'Spark Path', VOC:'Trades Co', LIFE:'Life & Money', FF:'Fact Finders', LSH:'Lashon Hakodesh', HAL:'Halacha', TEF:'Tefillah', YT:'Yomim Tovim', MID:'Middos', PAR:'Parsha', CHEM:'Chemdas', TRY:'Taryag Quest', HM:'Hashem Moments', SIM:'B\u2019Simcha' };
 var TRK=[['KRI','Kriyah'],['CHU','Chumash'],['RAS','Rashi'],['MSH','Mishnayos'],['GEM','Gemara']];
 function lname(id){ var L=(P.pc||[]).filter(function(x){ return x[0]===id; })[0]; return L?L[1]:((X.km&&X.km.names&&X.km.names[id])||id); }
 function loadLbl(sid){ call('lblPlanStaff',tok(),sid).then(function(r){ if(X.sid!==sid) return; X.lbl=r||{}; if(P.view==='boy') render(); }).catch(function(e){ if(X.sid===sid){ X.lbl={err:String(e&&e.message||e)}; if(P.view==='boy') render(); } }); }
-function load(sid){ X.sid=sid; X.pf=null; X.desk=null; X.rep=null; X.del=null; X.money=null; X.lbl=null; var t=tok(); loadLbl(sid);
+function load(sid){ X.sid=sid; X.pf=null; X.wr=null; X.desk=null; X.rep=null; X.del=null; X.money=null; X.lbl=null; var t=tok(); loadLbl(sid);
  if(me().head) call('sgMoney',t,sid).then(function(r){ X.money=r||{}; if(P.view==='boy') render(); }).catch(function(){ X.money={err:1}; });
  if(!X.km) call('sgKodeshMap',t).then(function(r){ X.km=r||{boys:{}}; if(P.view==='boy') render(); }).catch(function(){ X.km={boys:{}}; });
  call('sgDesk',t).then(function(r){ X.desk=r||{picks:[]}; if(P.view==='boy') render(); }).catch(function(){ X.desk={picks:[]}; });
@@ -86,8 +86,19 @@ function pfHTML(){ var R=X.pf; if(!R) return ''; if(R.busy&&!R.sessions) return 
 function pfRun(p){ var sid=X.sid; X.pf=Object.assign({},X.pf||{},{busy:true,err:''}); render();
  p.then(function(r){ if(X.sid!==sid) return; X.pf=r||{sessions:[]}; render(); }).catch(function(e){ if(X.sid!==sid) return; X.pf=Object.assign({},X.pf,{busy:false,err:String(e&&e.message||e)}); render(); }); }
 /* ---- his written work (its own page) and his Pathfinder report (here) ---- */
-function appUrl(){ var d=me(); return d.appUrl||''; }
-function workCard(b){ var u=appUrl(); return card('His work','<div class="p-acts">'+(u?'<button class="p-btn p-light" data-pb="written">His written work</button>':'')+'<button class="p-btn p-light" data-pb="pf">'+(X.pf?'Hide his Pathfinder report':'His Pathfinder report')+'</button></div>'+pfHTML()); }
+function workCard(b){ return card('His work','<div class="p-acts"><button class="p-btn p-light" data-pb="written">'+(X.wr?'Hide his written work':'His written work')+'</button><button class="p-btn p-light" data-pb="pf">'+(X.pf?'Hide his Pathfinder report':'His Pathfinder report')+'</button></div>'+wrHTML()+pfHTML()); }
+/* ---- his written work (one-door item 8, 2026-12-03; was the old teacher page): what he wrote on a lesson's check. Approve it when you have read it. ---- */
+var WR_ST={pending:'Waiting for you',revise:'Sent back to fix',approved:'Approved'};
+function wrHTML(){ var R=X.wr; if(!R) return ''; if(R.busy&&!R.pieces) return '<p class="p-small2">Loading his written work…</p>'; if(R.err&&!R.pieces) return '<p class="p-small2">'+esc(R.err)+'</p>';
+ var L=R.pieces||[]; if(!L.length) return '<p class="p-small2">Nothing handed in yet.</p>';
+ return L.map(function(w){
+  return '<div class="p-li"><b>'+esc(w.id)+'</b> <span class="p-chip">'+esc(WR_ST[w.status]||w.status)+(w.rev?' · revised '+w.rev+'×':'')+'</span> <small>'+(w.at?esc(new Date(w.at).toLocaleDateString()):'')+'</small>'
+   +'<blockquote style="white-space:pre-wrap;margin:8px 0;padding:8px 12px;border-left:4px solid var(--line);background:#f7f8fb">'+esc(w.text)+'</blockquote>'
+   +(w.status==='revise'&&w.note?'<p class="p-small2">Note: '+esc(w.note)+'</p>':'')
+   +(w.status==='pending'?'<div class="p-acts"><button class="p-btn" data-pb="wrok" data-id="'+esc(w.id)+'">Approve</button></div>':'')
+   +'</div>'; }).join(''); }
+function wrLoad(){ var sid=X.sid; X.wr=Object.assign({},X.wr||{},{busy:true,err:''}); render();
+ call('msWritingList',tok(),sid).then(function(r){ if(X.sid!==sid) return; X.wr={pieces:(r&&r.pieces)||[]}; render(); }).catch(function(e){ if(X.sid!==sid) return; X.wr={err:String(e&&e.message||e)}; render(); }); }
 /* ---- parents: link and remove ---- */
 function parentsCard(b){ var i=b.info||{}, can=i.can&&i.can.parents, L=i.parents||[], O=i.otherParents||[];
  return card('Parents',(L.length?L.map(function(p){ return '<div class="p-li"><b>'+esc(p.title||p.name)+'</b><small>'+esc([p.phone,p.email].filter(Boolean).join(' · '))+'</small>'+(can?'<div class="p-acts"><button class="p-btn p-light" data-pb="unlink" data-id="'+esc(p.id)+'">Remove from him</button></div>':'')+'</div>'; }).join(''):'<p class="p-small2">No parent linked yet.</p>')
@@ -124,7 +135,9 @@ TL_PORTAL.boy({
   return o; },
  click:function(btn,d){ if(!d.pb) return false; var b=P.boy, t=tok(), a=d.pb;
   if(a==='unpick'){ btn.disabled=true; call('sgPick',t,[b.sid],d.id,'',true).then(function(){ toast('Un-picked.'); load(b.sid); }).catch(function(e){ toast(String(e)); btn.disabled=false; }); return true; }
-  if(a==='written'){ window.open(appUrl()+'?ms=1&staff=1&old=1','_blank'); return true; }
+  if(a==='written'){ if(X.wr){ X.wr=null; render(); return true; } wrLoad(); return true; }
+  if(a==='wrok'){ btn.disabled=true;
+   call('msWritingMark',t,b.sid,d.id,'approve').then(function(){ toast('Approved.'); wrLoad(); }).catch(function(e){ toast(String(e&&e.message||e)); btn.disabled=false; }); return true; }
   if(a==='pf'){ if(X.pf){ X.pf=null; render(); return true; } pfRun(call('pfReport',t,b.sid)); return true; }
   if(a==='pfretake'||a==='pfunrel'){ if(!confirm(a==='pfretake'?'Start a new Pathfinder for him? The old one is kept.':'Mark his last Pathfinder unreliable and start a new one? The old one is kept.')) return true;
    pfRun(call('pfRetake',t,b.sid,(document.getElementById('tpPfWhy')||{}).value||'',a==='pfunrel')); return true; }

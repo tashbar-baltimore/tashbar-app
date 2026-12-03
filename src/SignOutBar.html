@@ -103,6 +103,22 @@
 })();
 </script>
 <script>
+/* ONE PAGE WATCHER (2026-12-02, one-door cleanup item 5, Chromebook speed). Before this, six add-ons each watched the whole page for changes
+   (the lesson kit below, LessonPop, Helpers' report button, HomeLift's Olam Haba cloud, Activities' word scrub, ScreenFit), and every change
+   on the page woke all six. Now ONE watcher collects the changes and wakes each add-on once per frame with the change list. (MoneyShow keeps
+   its own: it must put the tap reporter into a game frame before the frame loads, which cannot wait for the next frame.)
+   window.TL_WATCH(fn): fn(records) runs at most once per frame after the page changed (records: the MutationRecords of that frame).
+   Watches: added and removed elements and text changes. Nothing else (no class or style changes). */
+(function(){
+ if(window.TL_WATCH) return; var subs=[], recs=[], q=false;
+ function run(){ q=false; var r=recs; recs=[]; for(var i=0;i<subs.length;i++){ try{ subs[i](r); }catch(e){} } }
+ window.TL_WATCH=function(fn){ if(typeof fn==='function') subs.push(fn); };
+ function start(){ try{ new MutationObserver(function(ms){ if(recs.length<2000) Array.prototype.push.apply(recs,ms); if(q) return; q=true; (window.requestAnimationFrame||setTimeout)(run); })
+   .observe(document.body,{childList:true,subtree:true,characterData:true}); }catch(e){ setInterval(run,500); } }
+ if(document.body) start(); else document.addEventListener('DOMContentLoaded',start);
+})();
+</script>
+<script>
 /* THE LESSON FRAME ON THE KIT (button system, HoS 2026-11-23; finished 2026-11-30 at Moshe's ask: "anything that doesn't make it over
    to the new button system should be addressed now"). The classic lesson screen, its end screen and the teacher show (Teacher Time)
    are drawn by older code (QuestPage.html is at its size limit, Activities.html), so each time they draw, this gives their buttons the
@@ -163,7 +179,7 @@
  +'@media (max-width:700px){html body #tchb .bar button.tll{min-height:44px!important;padding:0 14px!important;font-size:15px!important}}';
  document.head.appendChild(css);
  var busy=false; function soon(){ if(busy) return; busy=true; (window.requestAnimationFrame||setTimeout)(function(){ busy=false; try{ pass(); }catch(e){} }); }
- try{ new MutationObserver(soon).observe(document.body,{childList:true,subtree:true,characterData:true}); }catch(e){ setInterval(pass,500); }
+ if(window.TL_WATCH) TL_WATCH(soon); else setInterval(pass,500);   /* the one page watcher above */
  soon();
 })();
 </script>

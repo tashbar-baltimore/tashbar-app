@@ -29,7 +29,7 @@ No other game is registered in `GC_GAMES` yet. My Kingdom has 8 more regions wai
 | Lesson Done screen | LIVE for MATH.OPS L03-L06, grade 2+ | automatic | The core offers "Practice game: <name>" on the Done screen of any lesson a game `covers` (`src/GameCoreUI.html`, `TLGAME.gameFor`). |
 | Independent Study, standard list | LIVE: the autopilot list includes `sky` (`src/ClassesBucket.js:274`) | automatic | The boy's card names the game's subject ("Math game", `src/ClassMode.html:307`, #1280). |
 | Teacher assigns | LIVE (#1280): Change his list has a Games row | automatic | Every game on the core (`ycGamesFor_`, `src/ClassesBucket.js`) with its subject; the boy gets the game itself. |
-| Review (Daily Mix, Quick review) | **Gap** | — | Daily Mix (`src/Review.html`, TLREVIEW) and Quick review (`src/MasteryReview.html:52`) still serve plain questions for skills the game covers. Route a due covered skill to a short game round instead. |
+| Review (Daily Mix, Quick review) | LIVE: a skill a game masters is kept strong inside the game | automatic | The Daily Mix (`src/Review.html`), Quick review and the review inside lessons (`src/MasteryReview.html`) and the Quick review line's count (`ycReviewDue_`) leave out every skill in a game's `skills` / `masters` (`TLGAME.practises`). The game's item picker brings mastered levels back. |
 
 ## 3. Old practice for covered skills (moves to the staff shelf, never deleted)
 
@@ -37,7 +37,7 @@ The staff shelf (one staff-only place under Curriculum, by skill) does not exist
 
 | Covered skill | Old practice a boy is still offered | Where | Move when |
 |---|---|---|---|
-| MATH.OPS.L03.03, L04.01, L04.04-06 | Daily Mix and Quick review questions for these lessons | `src/Review.html`, `src/MasteryReview.html` | the review door opens the game (section 2) |
+| MATH.OPS.L03.03, L04.01, L04.04-06 | Daily Mix and Quick review questions for these lessons | `src/Review.html`, `src/MasteryReview.html` | done: no boy is offered them; the game keeps them strong |
 | same | Times Tables land in Kodesh Quest | `src/KinderKriyah.html`, `packs/KodeshQuestPage.html` | check its items first; if it is the same facts, Sky Bridges takes its place |
 
 The teaching lessons themselves (the unit opener and each lesson's I do, we do, you do, check) stay on the boys' path: only practice moves.
@@ -63,5 +63,28 @@ Torah Games (outside games, pays and saves nothing), the K-1 games path (already
 
 1. (done in #1280) Teacher's list editor offers games; the card names the game's subject.
 2. (done) The Done-screen door is in the game core for every game (`covers`).
-3. Review routes a due covered skill to a short game round.
+3. (done) Review leaves game skills to the game.
 4. The staff shelf, then the old practice for MATH.OPS facts moves there (with a test that no boy is offered it).
+
+## 6. The ladder inventory (master prompt 1.5, section 1c)
+
+Every rung of the ladder (`src/Placement.js` MATH_K8, READ_K8 and the other subject ladders, in teaching order) gets two marks, one per track:
+**Teach** (the lesson that teaches the rung: `live` Round 2 shape, `old` shape needs work, `missing`) and **Practise** (`game: <game> <levels>`, `row <board row>`, or `old` practice still waiting).
+Games sessions fill the Practise column and build games; lesson sessions fill the Teach column and strengthen lessons. Each names the gap it sees on the other track here.
+Rows start with the rungs a game already covers; add every other rung, subject by subject, rungs most boys are on first.
+
+### Math, operations (MATH.OPS, Grades 2-4)
+
+| Rung (teaching order) | Skill | Teach | Practise |
+|---|---|---|---|
+| MATH.OPS.L02.02 Block Quest | Subtract within 20 | see lesson board | early practice for Sky Bridges S1-S2 (they record under L03.03, the fluency rung) |
+| MATH.OPS.L02.04 Doubles | Doubles and near doubles | see lesson board | early practice for Sky Bridges A2, A4 (record under L03.03) |
+| MATH.OPS.L02.05 Make Ten | Make ten to add | see lesson board | early practice for Sky Bridges A3 (records under L03.03) |
+| MATH.OPS.L03.03 Fact Flash | Add and subtract within 20 from memory | see lesson board | **game: The Sky Bridges A1-A6, S1, S2** (masters it) |
+| MATH.OPS.L04.04 Easy Times | Multiply by 0, 1, 2, 5 and 10 | see lesson board | **game: The Sky Bridges M1-M3** (masters it) |
+| MATH.OPS.L04.05 Times Tower 3-4-6 | Multiply by 3, 4 and 6 | see lesson board | **game: The Sky Bridges M4-M6** (masters it) |
+| MATH.OPS.L04.06 Times Tower 7-8-9 | Multiply by 7, 8 and 9 | see lesson board | **game: The Sky Bridges M7-M9** (masters it) |
+| MATH.OPS.L04.01 Times Table Champion | Multiplication facts to 10 x 10 | see lesson board | **game: The Sky Bridges MX** (masters it) |
+| MATH.OPS.L04.02 Missing Factor | Division facts as missing factors | see lesson board | game: The Sky Bridges D1-D2 (evidence only; the lesson teaches more than the facts) |
+
+The L02 rungs are Grade 1 (the K-1 games path, `tests/lib/k1home.js`); Sky Bridges is Grade 2 and up, so those rows say where the facts are first met, not a door.

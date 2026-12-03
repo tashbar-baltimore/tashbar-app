@@ -162,8 +162,7 @@ document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.tar
    added only once per function (marked __k1). */
 function hook(){
   const r0=window.render; if(typeof r0==='function'&&!r0.__k1){ const w=function(){ const r=r0.apply(this,arguments); try{ paint(); }catch(e){} return r; }; w.__k1=1; window.render=w; try{ render=w; }catch(e){} }
-  const l0=window.tlLevelCheckFor; if(typeof l0==='function'&&!l0.__k1){ const w=function(){ if(on()) return null; return l0.apply(this,arguments); }; w.__k1=1; window.tlLevelCheckFor=w; }
-  const f0=window.tlFindLevelCard; if(typeof f0==='function'&&!f0.__k1){ const w=function(){ if(on()) return ''; return f0.apply(this,arguments); }; w.__k1=1; window.tlFindLevelCard=w; } }
+  const l0=window.tlLevelCheckFor; if(typeof l0==='function'&&!l0.__k1){ const w=function(){ if(on()) return null; return l0.apply(this,arguments); }; w.__k1=1; window.tlLevelCheckFor=w; } }   /* the subject panels: SHK.subjects gives none while he is on his game path */
 hook(); K1O.hook=hook;
 const keepTick=()=>{ try{ if(!document.body||!document.body.classList.contains('k1-mode')||typeof A==='undefined') return;
   if(A.overlay&&A.view==='hub'){ A.overlay=null; render(); return; }

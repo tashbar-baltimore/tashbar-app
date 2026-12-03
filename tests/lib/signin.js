@@ -54,6 +54,17 @@ module.exports = async function (pg) {
         if (document.getElementById('ycg-rush') || document.querySelector('.sgd,.ycg-land')) bad.push('the flight through the doors must end and leave nothing behind (within 6 s)');
         if (keepRush === undefined) delete window.TL_GATE_RUSH; else window.TL_GATE_RUSH = keepRush;
         A.st = null; A.view = 'signin'; render(); await sleep(100); }
+      /* a new version at a calm moment (web/boot.js keeps tl-resume, then reloads): he is signed straight back in, never shown the sign-in;
+         a saved sign-in older than 3 minutes is never used */
+      if (typeof window.TL_SIGNIN.resume !== 'function') bad.push('the new-version sign-back-in (TL_SIGNIN.resume) is missing');
+      else { const tok = SRV.token;
+        sessionStorage.setItem('tl-resume', JSON.stringify({ token: tok || 't', sid: 'TEST-RESUME', name: 'Made-up Boy', at: Date.now() - 400000 })); TL_SIGNIN.resume(); await sleep(300);
+        if (A.view !== 'signin' || A.st) bad.push('a saved sign-in older than 3 minutes must not sign him in');
+        sessionStorage.setItem('tl-resume', JSON.stringify({ token: tok || 't', sid: 'TEST-RESUME', name: 'Made-up Boy', at: Date.now() })); TL_SIGNIN.resume();
+        const t1 = Date.now(); while (A.view !== 'hub' && Date.now() - t1 < 3000) await sleep(50);
+        if (A.view !== 'hub' || !A.st) bad.push('after a new version he must land on his home again, signed in');
+        if (sessionStorage.getItem('tl-resume')) bad.push('the saved sign-in must be used once and then removed');
+        sessionStorage.removeItem('tl-resume'); SRV.token = tok; A.st = null; A.view = 'signin'; render(); await sleep(100); }
       A.st = loadStudent({ id: 'TEST-W3D', name: 'Made-up Boy' }); A.view = 'hub'; window.OB_LIVE = 'off'; const lid = Object.keys(BANK_ALL).filter(id => /^READ\./.test(id)).find(id => { try { const it = buildMission(id); return it && it.length; } catch (e) { return false; } }); startMission('READ', lid, 'skill'); await sleep(500);
       if (A.view !== 'play') bad.push('could not open a lesson to check');
       if (gate() || document.body.classList.contains('ycg-si')) bad.push('the Gate is still there in a lesson');

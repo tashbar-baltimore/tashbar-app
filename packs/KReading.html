@@ -32,11 +32,10 @@ try{ if(!document.getElementById('kr-css')){ const s=document.createElement('sty
 .krov .krbar{display:flex;justify-content:flex-end;padding:6px 10px;background:#FFF6D8}
 .krov .krx{border:0;border-radius:14px;padding:10px 18px;font:inherit;font-weight:900;font-size:18px;background:#1F2A44;color:#fff;cursor:pointer;min-height:48px}
 .krov iframe{flex:1;width:100%;border:0;background:#E8F6FF}`; document.head.appendChild(s); } }catch(e){}
-const _find=window.tlFindLevelCard;
-window.tlFindLevelCard=function(st){ let h=''; try{ h=_find?_find(st):''; }catch(e){}
+(window.TL_SUBJECT||Object)(function(st){ let h='';
   try{ me(); if(st&&A.view==='hub'&&on(st)){ const d=doneMap(st), n=Object.keys(d).length;
     h+='<section class="krcard" data-krcard="1"><span class="ki" aria-hidden="true">📖</span><span class="kt"><b>Kindergarten Reading</b><small>14 lessons that talk to you: letters, rhymes, sounds and first words.'+(n?' You finished '+n+' of 14.':'')+'</small></span><button type="button" data-kr="open">Play</button></section>'; } }catch(e){}
-  return h; };
+  return h; });
 function open(id){ close(true); const st=A&&A.st; const ov=document.createElement('div'); ov.className='krov'; ov.id='krov';
   ov.innerHTML='<div class="krbar"><button class="krx" type="button" data-kr="close" aria-label="Close Kindergarten Reading">✕ Done</button></div><iframe title="Kindergarten Reading" sandbox="allow-scripts" allow="autoplay"></iframe>';
   document.body.appendChild(ov);

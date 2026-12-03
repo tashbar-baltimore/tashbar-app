@@ -231,6 +231,10 @@ module.exports = function () {
   row[1] = JSON.stringify({ id: 'TEST-YC04', skills: {}, mr: { [built[0]]: [1, day - 1, ''], [built[1]]: [0, day, ''], [built[2]]: [2, day + 5, ''] } });
   r = mine('TEST-YC04'); const rv = r && r.bucket.core.find(x => x.t === 'review');
   chk(rv && rv.skill === 'MR.REVIEW' && /^2 old lessons/.test(rv.lesson) && r.skills.indexOf('MR.REVIEW') >= 0, 'two old lessons due: a Quick review line (got ' + JSON.stringify(rv) + ')');
+  /* the game is the practice (master prompt 1.4): an old lesson a game keeps strong (The Sky Bridges masters MATH.OPS.L04.04) is reviewed in the game, not counted here */
+  { const m = JSON.parse(row[1]); m.mr['MATH.OPS.L04.04'] = [1, day - 2, '']; row[1] = JSON.stringify(m);
+    const rv2 = (mine('TEST-YC04') || { bucket: { core: [] } }).bucket.core.find(x => x.t === 'review');
+    chk(rv2 && /^2 old lessons/.test(rv2.lesson), 'a due lesson The Sky Bridges keeps strong is not counted in the Quick review line (got ' + JSON.stringify(rv2) + ')'); }
   call('ycSaveBucket', 'yc-t2', ['TEST-YC04'], [{ t: 'lesson', id: built[0] }], []);
   r = mine('TEST-YC04'); chk(r && !r.bucket.auto && r.bucket.core.length === 1 && r.bucket.core[0].skill === built[0], "a teacher's own list wins over the standard list");
   call('ycSaveBucket', 'yc-t2', ['TEST-YC04'], [], []); r = mine('TEST-YC04'); chk(r && r.bucket.auto, 'taking his own list away brings back the standard list');
