@@ -53,6 +53,7 @@ The teaching lessons themselves (the unit opener and each lesson's I do, we do, 
 | Maps, timelines, people and events | SS.GEO, SS.HIST, SS.JHIST | ROW G-E6 |
 | Science | SCI.* | ROW G-E7 |
 | Brachos, tefillah; Chumash and Gemara words | LK.HAL, LK.TEF, LK.CHU | ROW G-K1, G-K2 (Kodesh Quest stays until then) |
+| Chumash words (18 word rungs LK.CHU.L02.02-L08.02; the meaning rungs stay lessons) | LK.CHU | **The Star Chart** (G-K2), building: design passed gate 1 (`docs/games/designs/G-K2.md`), chapter 1 server levels A1-A4 on claude/work-game-G-K2-1. BOTH unit: evidence only, the lesson check decides mastery. Old practice stays until it passes gate 6. |
 | Worksheets a teacher hands out (`{t:'sheet'}`) | not tied to a skill | teacher's tool: stays |
 
 Not practice, so not on this map: Chavrusa Arena (a duel; row G-E8 feeds it game items), Mistake Detective (error spotting; row G-E4 grows it),
