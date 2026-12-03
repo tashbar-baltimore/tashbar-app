@@ -51,6 +51,7 @@ TLGAME.register({
   story: { lines: ['...'], say: '...' },        /* the opening, 10 seconds or less */
   answer: function (lv, d) { return 0; },        /* the right answer on the page (instant feedback); the server re-checks every one */
   /* input: the core draws a number pad today; 'choices' (2-4 big tiles) and 'custom' (your world takes the answer, e.g. a drag in 3D) are the next core pull request */
+  pad: { neg: true, dot: true },                  /* optional (2026-12-03): a minus key (−) and a point key (.) on the pad, for integers and decimals; the page and the server both count the same number typed another way as right (".75" for 0.75, "7.0" for 7; gcSame_) */
   show: function (item) { return { text: '7 × 8', say: '7 times 8' }; },
   howTo: function (item) { return { steps: ['...', '...'], example: '...', pic: '' }; },   /* every item has a How to do it box */
   why: function (item) { return svgOrHtml; },   /* the picture shown for 2 s after a miss (array, number line, map) */
