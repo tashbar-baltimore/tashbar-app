@@ -194,6 +194,9 @@
     } else {
       ['1', '2', '3', '4', '5', '6', '7', '8', '9'].forEach(function (d) { keys += k.quiet(d, 'data-tlg="k" data-k="' + d + '"'); });
       keys += k.quiet('⌫', 'data-tlg="k" data-k="del" aria-label="Delete"') + k.quiet('0', 'data-tlg="k" data-k="0"') + k.main(k.WORDS.check, 'data-tlg="k" data-k="ok"');
+      var pd = padOf();   /* a game may ask for a minus key and a point key: TLGAME.register({ pad: { neg: true, dot: true } }) */
+      if (pd.neg) keys += k.quiet('−', 'data-tlg="k" data-k="neg" aria-label="Minus"');
+      if (pd.dot) keys += k.quiet('.', 'data-tlg="k" data-k="dot" aria-label="Point"');
       pad = '<div class="tlg-pad" role="group" aria-label="Number pad">' + keys + '</div>';
     }
     S.say = sh.say || '';
@@ -204,15 +207,21 @@
       '<div class="tlg-sub" id="tlg-sub">' + (extra || '') + '</div>' + (extra ? '' : '<div class="tlg-help">' + k.quiet('How to do it', 'data-tlg="how"') + '</div>') + '</div>' +
       pad);
   }
+  function padOf() { var g = GAMES[S && S.id] || {}; return g.pad || {}; }
+  /* the same number: "0.75" and ".75", "-3" and "−3" (the server re-checks with the same rule, gcSame_) */
+  function same(g, a) { g = String(g == null ? '' : g).replace(/\u2212/g, '-').trim(); a = String(a); if (g === a) return true;
+    if (!/^-?(\d+\.?\d*|\.\d+)$/.test(g) || !/^-?(\d+\.?\d*|\.\d+)$/.test(a)) return false; return Math.abs(Number(g) - Number(a)) < 1e-9; }
   function median(a) { if (!a.length) return 0; var b = a.slice().sort(function (x, y) { return x - y; }); return b[Math.floor((b.length - 1) / 2)]; }
   function type(k) {
     var R = S.round; if (!R || R.lock || S.screen !== 'play') return;
     if (k === 'del') R.typed = R.typed.slice(0, -1);
-    else if (k === 'ok') { if (R.typed) submit(); return; }
-    else if (R.typed.length < 4) R.typed += k;
+    else if (k === 'ok') { if (R.typed && /\d/.test(R.typed)) submit(); return; }
+    else if (k === 'neg') { if (!padOf().neg) return; R.typed = R.typed.charAt(0) === '-' ? R.typed.slice(1) : '-' + R.typed; }
+    else if (k === 'dot') { if (!padOf().dot || R.typed.indexOf('.') >= 0) return; R.typed += '.'; }
+    else if (R.typed.replace(/[-.]/g, '').length < 6) R.typed += k;
     var i = document.getElementById('tlg-in'); if (i) i.textContent = R.typed;
     sfx('type');
-    if (R.typed.length >= maxLen(R.item.lv)) submit();   /* checks itself at the level's longest answer (so it never tells him how many digits); shorter answers: Check or Enter */
+    if (k !== 'neg' && k !== 'dot' && /\d$/.test(R.typed) && R.typed.length >= maxLen(R.item.lv)) submit();   /* checks itself at the level's longest answer (so it never tells him how many digits); shorter answers: Check or Enter */
   }
   function choose(i) {
     var R = S.round; if (!R || R.lock || S.screen !== 'play' || !R.choices || R.choices[i] == null) return;
@@ -221,7 +230,7 @@
   }
   function submit() {
     var R = S.round, it = R.item; if (R.lock) return; R.lock = true;
-    var ms = Math.round(now() - R.t0), ok = R.typed === String(it.a);
+    var ms = Math.round(now() - R.t0), ok = same(R.typed, it.a);
     R.answers.push({ lv: it.lv, d: it.d, g: R.typed, ms: ms, h: R.helped ? 1 : 0, ok: ok });
     var card = document.getElementById('tlg-card');
     if (ok) {
@@ -342,6 +351,8 @@
     if (S.screen !== 'play') return;
     if (S.round && S.round.choices) { if (/^[1-4]$/.test(e.key)) { e.preventDefault(); choose(Number(e.key) - 1); } return; }
     if (/^[0-9]$/.test(e.key)) { e.preventDefault(); type(e.key); }
+    else if (e.key === '-' && padOf().neg) { e.preventDefault(); type('neg'); }
+    else if (e.key === '.' && padOf().dot) { e.preventDefault(); type('dot'); }
     else if (e.key === 'Backspace') { e.preventDefault(); type('del'); }
     else if (e.key === 'Enter') { e.preventDefault(); type('ok'); }
   }
@@ -391,5 +402,25 @@
     close: function () { if (S) close(); },
     state: function () { return S; }
   };
+
+  /* THE DOOR AT THE END OF A LESSON, FOR EVERY GAME (master prompt 1.4: "a lesson teaches, a game practises"; docs/GAME-PLAN.md section 2):
+     on the Done screen of a lesson a game covers (its register({covers}) : a RegExp or a list of lesson ids), after a good outcome, one quiet
+     button "Practice game: <name>" next to the lesson's own gold button (one gold button per screen). Never for K-1, in a quiet or solemn
+     lesson, or while a game is open. Moved here from GameSkyUI.html so every game gets it. */
+  var OKS = { mastered: 1, replayok: 1, bosswin: 1 };
+  function covers(g, id) { var c = g && g.covers; if (!c) return false; if (c instanceof RegExp) return c.test(id); return Array.isArray(c) && c.indexOf(id) >= 0; }
+  function gameFor(id) { var k = Object.keys(GAMES).filter(function (k) { return covers(GAMES[k], id); })[0]; return k || ''; }
+  function lessonDoor() {
+    try {
+      if (typeof A === 'undefined' || !A || A.view !== 'result' || !A.res || !OKS[A.res.outcome] || document.getElementById('tlg')) return;
+      var id = String(A.res.id || (A.play && A.play.id) || ''), k = gameFor(id); if (!k) return;
+      var b = document.body.classList; if (b.contains('tl-quiet') || b.contains('tlk-dark') || young()) return;
+      var foot = document.querySelector('#app .ob-foot'); if (!foot || foot.querySelector('[data-tlgdoor]') || !W.TLK) return;
+      foot.insertAdjacentHTML('afterbegin', TLK.quiet('Practice game: ' + GAMES[k].name, 'data-tlgdoor="' + esc(k) + '"'));
+    } catch (e) {}
+  }
+  setInterval(lessonDoor, 700);
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-tlgdoor]'); if (!b) return; e.preventDefault(); W.TLGAME.open(b.getAttribute('data-tlgdoor'), { from: 'lesson' }); });
+  W.TLGAME.gameFor = gameFor;   /* which game practises this lesson ('' for none) */
 })();
 </script>

@@ -11,6 +11,12 @@ const GONE = [
     code: [[/id='w3d'|cv\.id='w3d'/, 'the 3D galaxy canvas (#w3d)'], [/id='sg6bg'|bg\.id='sg6bg'/, 'the night-sky sign-in (#sg6bg)'], [/Play HYPE music/, 'the HYPE music button on the sign-in'],
       [/fb\.className='tl-out'/, 'the floating Sign out button (.tl-out)'], [/window\.__TLMENU/, 'the old corner menu (#tlmenu)'], [/createHtmlOutputFromFile\('(HomePage|SignInEnergy|Warp3D|CalmScreens)'\)/, 'an old sign-in layer joined to the page'],
       [/tlSound_\(tlTheme_\(page, 'boy'\)\)\)\s*\.setTitle\('Tashbar Learning · Middle School'\)/, 'the floating 🎵 guest sound button on the boy page (tlSound_ in sgQuest_)']] }
+  /* 3. the old home's helper code (HomePlus keeps the effects switch and FX, HomeLift the Olam Haba cloud and sheet, LblGateUI the level gate) */
+  ,{ code: [[/\.hlband|class="hlband"/, 'the old home chizuk band (HomeLift)'], [/\.hlmq\b/, 'the old home word strip (HomeLift)'], [/#pf-gate/, 'the old Pathfinder gate colors'],
+      [/HP\._brand|class="hpbrand"/, 'the old sign-in logo wrapper (HomePlus brand())'], [/id='tlinsp'|d\.id='tlinsp'|#tlinsp/, 'the old home "thought for today" ribbon (Shine)'],
+      [/className='tlpanels'|\.tlpanels\b/, 'the old home "More worlds" panel row (Shine)'], [/#app:has\(>header\.hero\)/, 'the old home order rules (Shine)'],
+      [/lg-today|function filterLib\(|function decorate\(\)\{\s*if\(!LG/, 'the old home Today box and Library filters (LblGateUI)'], [/getElementById\('hlx-lib'\)|#hlx-shelf/, 'the old Library shelf (hlx-*)'],
+      [/\.hptile\b/, 'an old home tile (hptile)'], [/#tlmenu\b/, 'the old corner menu (#tlmenu)'], [/\.tl-out\b/, 'the old floating Sign out (.tl-out)']] }
 ];
 module.exports = function () {
   const root = path.join(__dirname, '..', '..'), fails = [], oks = [];

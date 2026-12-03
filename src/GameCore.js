@@ -57,6 +57,9 @@ function gcRight_(G, lvId, d) {   /* the one right answer, or null when d is not
   var a = null; try { a = G.answer(lvId, d); } catch (e) { a = null; }
   return a == null ? null : String(a);
 }
+/* the same number: "0.75" and ".75", "-3" and "−3" (the page uses the same rule); anything else must match exactly */
+function gcSame_(g, right) { g = String(g == null ? '' : g).replace(/\u2212/g, '-').trim(); right = String(right); if (g === right) return true;
+  var num = /^-?(\d+\.?\d*|\.\d+)$/; if (!num.test(g) || !num.test(right)) return false; return Math.abs(Number(g) - Number(right)) < 1e-9; }
 function gcDone_(s) { return s === 'mastered' || s === 'placed' || s === 'built'; }   /* built = one strong day: the next level opens; mastered needs a second day */
 function gcCur_(G, st) { for (var i = 0; i < G.levels.length; i++) { var x = st.lv[G.levels[i].id]; if (!x || !gcDone_(x.s)) return G.levels[i].id; } return ''; }
 function gcIdx_(G, id) { for (var i = 0; i < G.levels.length; i++) if (G.levels[i].id === id) return i; return -1; }
@@ -166,7 +169,7 @@ function gcSave(token, sid, game, round) {
     answers.forEach(function (a, i) {
       a = a || {}; var lvId = String(a.lv || ''), right = gcRight_(G, lvId, a.d);
       if (right == null || (mode === 'boss' && chOf(lvId) !== bossCh)) { bad++; streak = 0; return; }
-      var ms = Math.max(0, Math.min(600000, Math.round(Number(a.ms) || 0))), ok = String(a.g == null ? '' : a.g).trim() === right;
+      var ms = Math.max(0, Math.min(600000, Math.round(Number(a.ms) || 0))), ok = gcSame_(a.g, right);
       var lv = G.levels[gcIdx_(G, lvId)], s = stats[lvId] = stats[lvId] || { n: 0, ok: 0, ms: [], allFast: true };
       var helped = !!a.h; s.n++; if (ok && !helped && ms >= GC.FAST_MS) s.ms.push(ms); if (ok && !helped) s.ok++;   /* after How to do it: practice, not proof (no pay, no strong-round count) */
       if (ok && ms <= target && ms >= GC.FAST_MS) s.good = (s.good || 0) + 1;   /* placement counts right answers at speed (not slower than the goal, not too fast to be real) */
