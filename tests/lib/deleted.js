@@ -42,6 +42,10 @@ const GONE = [
   /* 11. the old pieces that floated over every lesson: the learning clock, the "MY MONEY" box and the cloud in the corner (the lesson's own top bar holds the clock, the money meter and the cloud: ShellKit lessonTop) */
   ,{ code: [[/id='tlclock'|el\.id='tlclock'|#tlclock\{/, 'the old floating learning clock (#tlclock, Shine.html)'], [/p\.id='tlcash'|#tlcash\.shm-badge/, 'the old floating "MY MONEY" box (#tlcash, ShMoney.html)'],
       [/tlplay #ohsky#ohsky#ohsky/, 'the Olam Haba cloud waiting in the lesson corner (now in the lesson top bar)']] }
+  /* 12. Learn's three doors to find a lesson (HoS 2026-12-03: one door "My lessons", ShWork.html shw-lessons, with All lessons, My subjects and the skill tree)
+     and the second, doorless skill tree in Me (its subject chips moved into My lessons) */
+  ,{ code: [[/data-shw="subjects"|id:'shw-subjects'|function openSubjects\(/, 'the separate My subjects door and page on Learn'], [/data-shw="tree"|id:'shw-tree'|function openTree\(/, 'the separate Skill tree door and page on Learn'],
+      [/data-shp="lessons"|'profile-lessons'/, 'the separate All my lessons door and page'], [/'profile-tree'|data-shp="treew"/, 'the second skill tree in Me (ShProfile)']] }
 ];
 module.exports = function () {
   const root = path.join(__dirname, '..', '..'), fails = [], oks = [];
