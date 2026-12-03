@@ -120,6 +120,9 @@ function server() {
   const r3 = res('gcSave', A.token, SID, 'sky', round('S1', 20, 200)); if (!r3 || r3.cents !== 0) f('answers under 0.4 s must pay nothing, streaks included (got ' + JSON.stringify(r3 && r3.cents) + ')');
   const r4 = res('gcSave', A.token, SID, 'sky', round('A1', 12, 1500)); if (!r4 || r4.cents !== 0) f('a level far below his own must pay nothing (got ' + JSON.stringify(r4 && r4.cents) + ')');
   const sid0 = start(); const r5 = res('gcSave', 'gc-staff', SID, 'sky', round('S1', 12, 1500, 'play', sid0)); if (!r5 || r5.cents !== 0 || !r5.look) f('a staff member on his page changes nothing (got ' + JSON.stringify(r5 && (r5.cents != null ? r5.cents : r5.error)) + ')');
+  { const same = (g, r) => vm.runInContext('gcSame_(' + JSON.stringify(g) + ', ' + JSON.stringify(r) + ')', rt.ctx);   /* pad with minus and point keys (core 2026-12-03) */
+    [['.75', '0.75'], ['0.75', '0.75'], ['-3', '-3'], ['\u22123', '-3'], ['470', '470'], ['7.0', '7']].forEach(p => { if (!same(p[0], p[1])) f('the same number typed another way must count as right: ' + p[0] + ' for ' + p[1]); });
+    [['', '0'], ['-', '0'], ['.', '0'], ['3', '-3'], ['0.7', '0.75'], ['7a', '7'], ['1e1', '10']].forEach(p => { if (same(p[0], p[1])) f('a different answer must not count as right: ' + JSON.stringify(p[0]) + ' for ' + p[1]); }); }
   const fake = res('gcSave', A.token, SID, 'sky', { id: start(), mode: 'play', lv: 'S1', answers: [{ lv: 'S1', d: [3, 9], g: '-6', ms: 1500 }, { lv: 'S1', d: [99, 1], g: '98', ms: 1500 }] });
   if (!fake || fake.cents !== 0 || fake.bad !== 2) f('made-up items must be refused and pay nothing (got ' + JSON.stringify(fake && { c: fake.cents, bad: fake.bad }) + ')');
 

@@ -5444,7 +5444,7 @@ window.TLL9B51=Object.keys(LR9).length;
 /* ---------- Life and Money subject wiring (takeover builder, v76, 2026-11-11; copied from Computing v64) ----------
    Head of School: "do all work that's available" -> builder's default: a Life and Money panel on the home screen,
    next to Computer Town, for every boy. Same pattern as ComputingMore (no QuestPage edits): adds LIFE to
-   CURR/WORLD/WCOL/WG, a home panel through tlFindLevelCard, and plays with the page's own startMission('LIFE', id). */
+   CURR/WORLD/WCOL/WG, a home panel through TL_SUBJECT, and plays with the page's own startMission('LIFE', id). */
 (function(){
 const S=window.TL_LIFE||{};
 const ORDER=Object.keys(S);
@@ -5474,8 +5474,7 @@ function panel(st){
  const nodes=show.map(id=>{ const s=done(st,id)?'done':id===next?'now':'locked'; return `<button class="lfnode ${s}" type="button" ${s==='locked'?'disabled':`data-life="go" data-id="${id}"`} aria-label="${E(S[id].name)}${s==='done'?', mastered':s==='now'?', next':', locked'}">${s==='done'?'✅':s==='now'?'▶':'🔒'} ${E(S[id].name)}</button>`; }).join('');
  return `<section class="lfpanel"><div class="sh"><span class="si" aria-hidden="true">🪙</span><div><b>Main Street</b><small>Life &amp; Money: earn, save, give, plan your day</small></div></div><div class="sb"><p class="lv">Life &amp; Money Level ${lvl(at)}</p><div class="snodes">${nodes}</div><p class="mu">${next?`Next: <b>${E(S[next].name)}</b>`:'You finished every Life &amp; Money lesson so far. More are coming!'}</p></div></section>`;
 }
-const _find=window.tlFindLevelCard;
-window.tlFindLevelCard=function(st){ let h=''; try{ h=_find?_find(st):''; }catch(e){} try{ h+=panel(st); }catch(e){ console.error('LifeMore panel',e); } return h; };
+(window.TL_SUBJECT||Object)(function(st){ let h=''; try{ h+=panel(st); }catch(e){ console.error('LifeMore panel',e); } return h; });
 document.addEventListener('click',function(e){
  const b=e.target.closest&&e.target.closest('[data-life]'); if(!b) return;
  e.preventDefault(); e.stopPropagation();

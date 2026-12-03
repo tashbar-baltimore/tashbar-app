@@ -28,7 +28,8 @@ function school() {
   const T3 = [{ 'MATH.PV.L04.01': 'm', 'MATH.OPS.L04.04': 'm', 'MATH.OPS.L04.05': 'w' }, { 'MATH.PV.L04.01': 'm', 'MATH.OPS.L04.04': 'w' }, { 'MATH.PV.L04.01': 'm', 'MATH.OPS.L04.04': 's' }, { 'MATH.PV.L04.01': 'm' }, { 'MATH.OPS.L04.04': 'm', 'MATH.OPS.L04.05': 'w' }];
   boys.forEach((b, i) => { const sk = {}, fails = {}; (SK[i] || []).forEach((id, j) => sk[id] = m(j + 1));
     Object.entries(T3[i] || {}).forEach(([id, v]) => { if (v === 'm') sk[id] = m(40); else sk[id] = { m: false, at: Date.now() - 2 * day }; if (v === 's') fails[id] = 4; });
-    bk.tabs.MS_State.rows.push([b[0], JSON.stringify({ id: b[0], skills: sk, fails }), new Date(), 1]); });   /* a few made-up steps climbed this week, so Reports has something to show */
+    const writing = i === 0 ? { 'WRIT.PARA.L05.06': { text: 'Made-up paragraph: The park near my house has tall trees, a big slide and a bench where my zeidy sits. In the summer we go after Mincha.', status: 'pending', at: Date.now() - 3600e3 } } : {};   /* his written work (pictures only) */
+    bk.tabs.MS_State.rows.push([b[0], JSON.stringify({ id: b[0], skills: sk, fails, writing }), new Date(), 1]); });   /* a few made-up steps climbed this week, so Reports has something to show */
   const tok = (t, id, name, role) => vm.runInContext("CacheService.getScriptCache().put('ms_tok_" + t + "', JSON.stringify({role:'staff',sid:null,pid:null,staff:null,who:{id:'" + id + "',name:'" + name + "',role:'" + role + "'}}), 600000)", rt.ctx);
   tok('st-head', 'STH', 'Made-up Head', 'head'); tok('st-t1', 'STT1', 'Made-up Teacher', 'teacher');
   /* one made-up Block Builders workbook page, so Workbook pages has something to show (pictures only) */
@@ -89,6 +90,8 @@ function school() {
       if (st[0] === 'w') await pg.waitForTimeout(Number(v));
       if (st[0] === 's') await shot(v); }
     /* pboy: the staff portal's page for one made-up boy (src/PortalBoy.html adds his map, picks, work, parent report, parents), shot at 3 scroll spots */
+    if (steps.includes('pwrit')) { await pg.evaluate(id => window.TL_PORTAL && TL_PORTAL.kit.openBoy(id), 'MADEUP01'); await pg.waitForTimeout(4000); await click('#tp [data-pb=written]'); await pg.waitForTimeout(1500);
+      await pg.evaluate(() => { const b = document.querySelector('#tp [data-pb=written]'); if (b) b.scrollIntoView({ block: 'start' }); }); await shot('pwrit'); }   /* his written work on his page (one-door item 8) */
     if (steps.includes('pboy')) { await pg.evaluate(() => { const b = ((S.d && S.d.boys) || []).find(x => !x.test); if (b && window.TL_PORTAL) TL_PORTAL.kit.openBoy(b.id); }); await pg.waitForTimeout(4000);
       for (const [i, y] of [[1, 0], [2, 700], [3, 1400]]) { await pg.evaluate(y => { const m = document.getElementById('tpM') || document.getElementById('tp'); if (m) m.scrollTop = y; const t = document.getElementById('tp'); if (t) t.scrollTop = y; }, y); await shot('pboy' + i); }
       if (process.env.REP) { await pg.evaluate(() => { const b = document.querySelector('[data-pb=rep]'); if (b) b.click(); }); await pg.waitForTimeout(2500); await pg.evaluate(() => { const p = document.getElementById('tpPaper'); if (p) p.scrollIntoView(); }); await shot('prep'); } }
