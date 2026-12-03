@@ -87,7 +87,11 @@ GATE 5. THE FRESH REVIEW: a reviewer agent that did not build it plays to the en
  "You are a 10-year-old who plays good games at home, and a strict teacher, in turns. Find what is wrong, not what is right. Score 1-5: the skill IS the mechanic; its own game, never repetitive (Part 1, 4-5); answers per minute; difficulty fits; feel (instant, satisfying); story and progress; a struggling boy gets help; Chromebook speed; every answer correct (any wrong answer = 1); every line on the TASTE LIST (Part 5). For each score under 5, say exactly what to change."
  SHIP RULE: every score 4 or 5, correctness 5, all checks pass. Otherwise fix it and review again with a new reviewer.
 
-GATE 6. THE HoS SEES ONE PAGE, ONLY NOW: a private page (an artifact, never stored in the project) with a 30-second video, a picture of every scene, the score table and one line of what a boy can now do. The game's FIRST pull request carries the label "hold" until the HoS says yes; later pull requests for the same game go live by themselves when their checks pass.
+GATE 6. TESTED HERE, THEN THE HoS SAYS YES, THEN LIVE (HoS 2026-12-03: "we should continue to test it out like we did till now with the Midbar race"; the way Midbar Dash was tested, #925 and #958):
+ - Nothing goes to real boys to be tested: no test kids on the live site. All testing happens here, before live.
+ - A look harness (tools/screens/<game>.js, like tools/screens/midbar-dash.js) plays every screen as a made-up boy, at 1366x768 and 390 px, calm and slow-Chromebook runs too, and saves a picture of every scene and a 30-second video.
+ - The HoS gets one private page (an artifact, never stored in the project): the video, a picture of every scene, the score table, the ladder rungs it covers, and one line on what a boy can now do.
+ - The game's FIRST pull request carries the label "hold" until the HoS says yes on it. Then it goes live. Later pull requests for the same game go live by themselves when their checks and the fresh review pass.
 
 =====================================================================
 PART 5. THE TASTE LIST: THE HoS's FEEDBACK BECOMES A RULE AND A CHECK, SO IT IS NEVER NEEDED TWICE
