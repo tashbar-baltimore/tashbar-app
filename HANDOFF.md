@@ -1,6 +1,7 @@
-ROW: G-E4 · WORK BRANCH: claude/work-game-G-E4-1 · GATE REACHED: 1 passed; bank (492 documents, 21 levels) and page done and tested; gate 2 waits for G-KIT's world on main.
+ROW: G-E4 · WORK BRANCH: claude/work-game-G-E4-1 · GATE REACHED: 1 passed; gate 2 in progress (the kit's 3D world is merged in from #1322; the street, lanterns and bridge are built; real people pictures ordered, not yet sent).
 
 DONE
+- 3D world (09:00): merged the kit (#1322, claude/work-game-G-KIT-2); Market Street etc. on TLStage: two rows of textured shops with roofs, doors and awnings, a paved road, 20 brass lanterns that light one per clue (halo + glow) while he walks on behind them, a sway and a flicker on a miss, the whole street on a won round; c7 the Lantern Bridge at night over water on stone piers. Looked at 1366 and 390 px (scratchpad shots, not stored).
 - Claimed G-E4 (lock claude/claim-game-G-E4) by https://claude.ai/code/session_01Ngf5sWsqHV7Ec58MQZg3ww
 - Design page: docs/games/designs/G-E4.md (16 rungs, 21 levels, 7 chapters; revised after gate-1 review 1 REJECT)
 - src/GameCase.js: GC_GAMES['case'], (chapter 1 grown to M1 40, M2 40, M3 40) chapter 1 Market Street (M1, M2, M3) chapter 2 The Post Office (S1, A1, A2) and chapter 3 The Herald (C1, Q1) chapter 4 Town Hall (U1, U2, K1, K2) chapter 5 The Print Shop (T1 titles as 'multi', T2, X1), chapter 6 The Records Room (E1, F1), chapter 7 The Lantern Bridge (W1, W2, P1, Z1): all 21 levels, 492 documents; all 7 chapters checked blind by fresh reviewers (ch 6-7: 3 key matches confirmed, 4 arguable items replaced); answers worked out from shown vs fixed document.
@@ -12,10 +13,11 @@ DONE
 - Looked at it as a boy (1366 and 390 px, M1 M3 S1 A1 T1 W2 P1 Z1, each with a miss): words big and clear, tiles fit, one gold key; fixed: Check spilling out of its block, pins under the top bar, unclear "X asks" why lines.
 
 NEXT
-1. When #1311 is live: open the core 'multi' pull request from claude/work-game-core-multi-1 (merge origin/main into it first), then merge origin/main into this branch.
-2. Gate 2, the 30-second sample: needs G-KIT's world (stage.js, voice, director) on main; until then the page plays on the placeholder case board. G-KIT was taken over 07:22 UTC by https://claude.ai/code/session_012aQwkz9B1hYghUaQ3RKNTm (lock claude/claim-game-G-KIT); watch its work branch claude/work-game-G-KIT-1 for stage.js.
-3. Q1 has no letter-block item (needs a 'say' kind); F1 needs the seal ('line') kind.
-4. First pull request "Games G-E4: The Case Files" with label hold, the HoS look page (gate 6), after gates 2-5.
+1. #1311 failed only on main's own breaks (Keser picture, fixed on main; Independent Study review test, fixed by #1305). When #1305 is merged: merge origin/main into claude/work-game-core-inputs-1 and push (tests rerun); then the core 'multi' pull request from claude/work-game-core-multi-1.
+2. Gate 2, the 30-second sample on Market Street (src/GameCaseUI.html world: TLStage street, lanterns, walk, sway, bridge at c7): still to add for "fully finished": the people as cut-outs when GAME-E4-1 arrives (docs/art-orders/GAME-ART.md; NOT SENT: the image account's address is not in this session, HOS QUESTION in the first pull request), the voice (TLVoice says each document's line; the core's read-aloud already works), a shop sign plate per scene (no words: a picture plate), then a fresh reviewer plays it as a boy with the gate 5 briefs.
+3. Gate 3: chapter 1 complete (boss round, story moment with Reb Tzvi, map, flat version), kit checks pass (tests/lib/gamecheck.js plays every game).
+4. Q1 has no letter-block item (needs a 'say' kind); F1 needs the seal ('line') kind.
+5. First pull request "Games G-E4: The Case Files" with label hold, after the kit (#1322) is on main.
 
 DECIDED
 - Game: The Case Files, a calm investigation in the valley town of Lanternford; guide Reb Tzvi, editor of the Lanternford Herald; the case: the missing tzedakah box two weeks before Pesach; no thief (Reb Ephraim the gabbai moved it; a missing comma misled the town).
