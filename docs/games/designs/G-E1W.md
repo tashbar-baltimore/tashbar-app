@@ -1,4 +1,44 @@
-# G-E1W: The Word Tower (design, Games Sprint 1.3)
+# G-E1W: The Word Tower (design; brought up to master prompt 2.0, gate 1, on 2026-12-03)
+
+## 2.0: the rungs, in the ladder's order (`src/Placement.js`), and the doors for each
+| # | Rung (skill id) | Rung name (the lesson that teaches it) | Doors (levels) | Room |
+|---|---|---|---|---|
+| 1 | READ.PHON.L02.04 | Ending Smart | L1 Word endings | 1 The Gate Hall |
+| 2 | READ.FLU.L02.01 | Snap Words 2 | T1, T2 Snap words 1-2 | 1 The Gate Hall |
+| 3 | READ.PHON.L03.03 | Tricky Spellings | L2 Silent letters, soft c and g | 2 The Scribe's Room |
+| 4 | READ.VOC.L03.01 | Prefix Start | P1 un- and re- | 3 The Workshop |
+| 5 | READ.PHON.L04.01 | Word Parts | P2 prefixes, P3 suffixes | 3 The Workshop |
+| 6 | READ.VOC.L04.01 | Clue Hunter | V1, V2 Clue words | 4 The Reading Room |
+| 7 | READ.VOC.L05.01 | Same and Opposite | S1, S2, S3 | 5 The Hall of Mirrors |
+| 8 | READ.VOC.L06.01 | Root Power | R1, R2, R3 (find the root) | 6 The Clock Room |
+| 9 | READ.VOC.L08.02 | Context Master | V3 Hard clue words | 7 The Lantern Room |
+
+Each door uses only its own rung and the rungs before it. A chapter test mixes only that room's doors. `tests/lib/gametower.js` checks the order against `src/Placement.js`.
+
+**Rungs between the first and the last that have no door here, and why** (Part 1, items 1 and 4):
+- **Reading passages, which stay lessons** (reading real text needs a teacher): READ.FLU.L02.02 Smooth Reader, READ.FLU.L03.01 Fluent Flyer, READ.FLU.L04.01 Smooth Passage, READ.FLU.L04.02 Chapter Reader, READ.FLU.L05.01 Stamina Reader. The same goes for every READ.COMP and READ.LIT rung in between (comprehension, literature, writing).
+- **Explaining and meaning, which stay lessons:** READ.VOC.L04.02 Dictionary Detective (using a dictionary), READ.VOC.L04.03 Literal or Not, READ.VOC.L06.02 Figure It Out (figurative language), READ.VOC.L07.01 Word Choice (an author's choices), READ.VOC.L08.01 Beyond Literal (connotation).
+- **Sound and spelling-pattern rungs, left to board row G-E2 (Snowline, the sounds game):** READ.VOC.L02.01 Word Sort, READ.LV.L03.01 Vowel Teams 2, READ.PHON.L03.02 Bossy R, READ.LV.L03.02 Vowel Teams 3, READ.PHON.L03.01 Syllable Splitter. These are hearing and reading sound patterns, which a sounds game does better than a word-key puzzle. If G-E2 does not take them, they become doors here, in this order, between Snap words and Tricky Spellings.
+
+## 2.0: the scenes (a round moves through them; at least 8)
+The vault door of each room is one scene; the round moves between them as it goes. Every 5 locks the camera turns to the next part of the room (the shelves, the workbench, the lamp wall, the mirror arch, the clock face, the lantern gallery), and the opened door shows the next room behind it:
+1. the Gate Hall's iron gate;
+2. the stairs between floors, with the lamps lighting;
+3. the Scribe's desk and inkwells;
+4. the Workshop bench, where the split key snaps together;
+5. the Reading Room shelves, where dark lamps wait;
+6. the Hall of Mirrors, where twin and mirror signs flip;
+7. the Clock Room gears;
+8. the Lantern Room at the top, over the Golden City at night.
+
+This needs the kit's director and the look the HoS picks (G-KIT, gate 0). Until then the live game draws one vault door per room (issue tashbar-baltimore/tashbar-app#1313, item 5).
+
+## 2.0: what is still open
+- The check-question kinds for each rung, and how the items cover them (Part 1, item 5): see the table below.
+- Gate 2, the 30-second sample: waits for G-KIT's look.
+- B4: the lit word on a sentence card must be 48 px (#1313, item 4).
+
+# The design as built (Games Sprint 1.3)
 
 **Board row:** G-E1W (word game on the fast core: vocabulary meanings, roots and affixes, synonyms and antonyms, sight words, spelling patterns). Its island in My Kingdom is already named: **The Word Tower** (`GK_REGIONS` in `src/GameKingdom.js`).
 **One line (the mechanic):** every lock in the Word Tower opens only with the right word: he reads the lock, picks the one key that fits, and the key slides in and turns; so a door opens exactly as far as he knows his words.
