@@ -23,7 +23,10 @@ function server() {
   /* 1. the item shape, one right target, the server agrees */
   const L = ev('GC_GAMES.maps.levels.map(function (l) { return { id: l.id, op: l.op, ch: l.ch, skill: l.skill, items: l.items() }; })');
   const V = ev('GM_VALLEY'), K = ev('GM_KEYMAP'), LI = ev('GM_LISTS'), DAYS = ev('GM_DAYS'), MONTHS = ev('GM_MONTHS');
-  const OPS = ['head', 'rel', 'key', 'wheel', 'slot', 'word'], bad = [];
+  const OPS = ['head', 'rel', 'key', 'wheel', 'slot', 'word', 'place', 'landform', 'year'], bad = [];
+  const P = ev('GM_PLACES'), LF = ev('GM_LANDFORMS');
+  const contOf = id => { let x = id; for (let i = 0; i < 4 && P[x] && P[x].k !== 'continent'; i++) x = P[x].in; return x; };
+  const byName = nm => Object.keys(P).filter(k => P[k].n === nm || P[k].n === 'the ' + nm);
   let n = 0;
   L.forEach(l => {
     const seen = {}, words = {};
@@ -74,6 +77,20 @@ function server() {
         if (/(Rosh Hashanah|starts the Jewish year)/.test(p) && d[2] !== 'Tishrei') bad.push(key + ': Tishrei');
         if (/Pesach/.test(p) && d[2] !== 'Nissan') bad.push(key + ': Nissan');
         if (/day of the week/.test(p) ? T.join('|') !== DAYS.join('|') : /month/.test(p) && T.join('|') !== MONTHS.join('|')) bad.push(key + ': the wheel must light all its days or months');
+      }
+      if (d[0] === 'place') {
+        if (T.some(t => !P[t])) bad.push(key + ': a target that is not a place in GM_PLACES');
+        if ((m = /^Land on (.+)\.$/.exec(p)) && byName(m[1]).length && byName(m[1])[0] !== d[2]) bad.push(key + ': not the place with that name');
+        if ((m = /^(\w+(?: \w+)?) is (?:a big )?(?:a )?Jewish (?:community|city)\.? .*Land on its (country|continent)\.$/.exec(p)) || (m = /^(\w+(?: \w+)?) is in .*Land on its (continent)\.$/.exec(p))) {
+          const c = byName(m[1])[0], want = m[2] === 'country' ? P[c] && P[c].in : contOf(c);
+          if (!c || want !== d[2]) bad.push(key + ': not its ' + m[2]);
+        }
+        if ((m = /Land on the one that is an? (continent|ocean)\./.exec(p)) && T.filter(t => P[t].k === m[1]).join() !== d[2]) bad.push(key + ': not the one ' + m[1]);
+      }
+      if (d[0] === 'landform' && (T.some(t => LF.indexOf(t) < 0) || ((m = /^Land on the (\w+)\.$/.exec(p)) && m[1] !== d[2]))) bad.push(key + ': not that landform on the coast');
+      if (d[0] === 'year' && T.every(t => /^\d{4}$/.test(t))) {
+        const ys = T.map(Number), want = /later/.test(p) ? Math.max(...ys) : Math.min(...ys);
+        if (String(want) !== d[2]) bad.push(key + ': not the ' + (/later/.test(p) ? 'later' : 'earlier') + ' year');
       }
       if (/[ӀЀ-ӿ]/.test(p) || /\bbite\b/i.test(p)) bad.push(key + ': stray letters or a word we never use');
     });
