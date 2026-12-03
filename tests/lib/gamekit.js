@@ -1,0 +1,69 @@
+/* THE GAME KIT's WORLD (games master prompt 2.0, Part 4, gate 0 b; src/GameKitStage.html; board row G-KIT).
+   page(pg): on the real student page, with three.js served from web/vendor/three/ the way the site serves it:
+     - TLStage is there, and three.js loads from our own site (/vendor/three/three.module.min.js);
+     - every painted texture (TLStage.TEX) tiles with no seam: the colour jump across each wrap edge is under 1.5 times a normal jump
+       between neighbouring columns or rows (the same score as tools/game-art/tile-check.js);
+     - a stage with each sky mood, ground, a stone block, a cut-out and an answer plate draws with NO plain shape (every mesh wears a
+       texture; Art Bible 1.2), within the budget (at most 250 draw calls, 400,000 triangles; Art Bible 1.10), and the plate's text
+       height on screen is measured (B4);
+     - with no three.js (no WebGL, or the file cannot be reached) the stage gives the flat version, never an error;
+     - destroy() leaves nothing behind.
+   Returns { fails, oks }. */
+const fs = require('fs'), path = require('path');
+const VENDOR = path.join(__dirname, '..', '..', 'web', 'vendor', 'three');
+
+async function page(pg) {
+  const fails = [], oks = [], f = m => fails.push('game kit world: ' + m);
+  if (!fs.existsSync(path.join(VENDOR, 'three.module.min.js')) || !fs.existsSync(path.join(VENDOR, 'LICENSE'))) f('web/vendor/three/three.module.min.js and its LICENSE must be in the project');
+  const serve = r => { const u = new URL(r.request().url()), file = path.join(VENDOR, path.basename(u.pathname));
+    return fs.existsSync(file) ? r.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(file, 'utf8') }) : r.abort(); };
+  await pg.route('**/vendor/three/**', serve);
+  try {
+    const r = await pg.evaluate(async () => {
+      const out = { bad: [], seams: {}, moods: {} }, bad = m => out.bad.push(m), sleep = ms => new Promise(x => setTimeout(x, ms));
+      if (!window.TLStage) { bad('TLStage is missing (src/GameKitStage.html did not load)'); return out; }
+      /* seams */
+      for (const id of TLStage.TEX) {
+        const c = TLStage.paint(id), W = c.width, H = c.height, d = c.getContext('2d').getImageData(0, 0, W, H).data;
+        const at = (x, y, k) => d[(y * W + x) * 4 + k], diff = (a, b, c2, e) => Math.abs(at(a, b, 0) - at(c2, e, 0)) + Math.abs(at(a, b, 1) - at(c2, e, 1)) + Math.abs(at(a, b, 2) - at(c2, e, 2));
+        const col = (a, b) => { let s = 0; for (let y = 0; y < H; y++) s += diff(a, y, b, y); return s / H; }, row = (a, b) => { let s = 0; for (let x = 0; x < W; x++) s += diff(x, a, x, b); return s / W; };
+        const norm = (j, n) => { const v = []; for (let i = 0; i < n - 1; i += Math.max(1, Math.floor(n / 64))) v.push(j(i, i + 1)); v.sort((p, q) => p - q); return Math.max(v[Math.floor(v.length * 0.9)] || 0, 6); };
+        const sx = col(W - 1, 0) / norm(col, W), sy = row(H - 1, 0) / norm(row, H); out.seams[id] = [+sx.toFixed(2), +sy.toFixed(2)];
+        if (!(sx < 1.5 && sy < 1.5)) bad('the ' + id + ' texture shows a seam when it repeats (' + sx.toFixed(2) + ', ' + sy.toFixed(2) + '; under 1.5)');
+      }
+      /* a stage for every mood */
+      const T = await TLStage.ready(); out.three = !!T;
+      for (const mood of TLStage.MOODS) {
+        const el = document.createElement('div'); el.style.cssText = 'position:fixed;left:0;top:0;width:800px;height:450px;z-index:99999'; document.body.appendChild(el);
+        try {
+          const S = await TLStage.make(el, { mood });
+          if (!T) { if (!S.flat) bad('with no three.js the stage must be the flat one'); S.start(); S.destroy(); el.remove(); continue; }
+          if (S.flat) { bad('three.js loaded but the stage is flat (' + mood + ')'); S.destroy(); el.remove(); continue; }
+          const K = S.THREE; S.ground('sand', 200);
+          const b = S.box(4, 3, 2, 'stone'); b.position.set(-4, 1.5, -6); S.scene.add(b);
+          const pc = document.createElement('canvas'); pc.width = 64; pc.height = 128; const x = pc.getContext('2d'); x.fillStyle = '#6a3b1a'; x.beginPath(); x.ellipse(32, 70, 22, 54, 0, 0, 7); x.fill();
+          const cut = S.cutout(pc, 1.8); cut.position.set(2, 0, -4); S.scene.add(cut);
+          const p = S.plate('Answer'); p.position.set(0, 2.2, -5); S.scene.add(p);
+          S.start(); await sleep(900);
+          const st = S.stats(), px = S.px(p); out.moods[mood] = { fps: st.fps, calls: st.calls, tris: st.tris, px: Math.round(px) };
+          if (st.plain.length) bad(mood + ': plain shapes with no texture: ' + st.plain.slice(0, 4).join(', '));
+          if (st.calls > 250 || st.tris > 400000) bad(mood + ': over the budget (' + st.calls + ' draw calls, ' + st.tris + ' triangles)');
+          if (!(px > 20)) bad(mood + ': the answer plate\'s text height on screen could not be measured (' + px + ')');
+          S.destroy(); if (el.querySelector('canvas')) bad(mood + ': destroy() left the canvas behind');
+        } catch (e) { bad(mood + ': ' + String(e).slice(0, 160)); }
+        el.remove();
+      }
+      /* the flat version on request */
+      const el = document.createElement('div'); el.style.cssText = 'width:300px;height:200px'; document.body.appendChild(el);
+      try { const F = await TLStage.make(el, { flat: true, mood: 'night' }); F.start(); if (!F.flat || !el.querySelector('canvas')) bad('the flat version must draw on a canvas'); F.destroy(); } catch (e) { bad('flat: ' + String(e).slice(0, 120)); }
+      el.remove();
+      return out;
+    });
+    r.bad.forEach(f);
+    if (!r.three) oks.push('game kit world: three.js could not start here (no WebGL): only the flat version was checked');
+    oks.push('game kit world: ' + Object.keys(r.seams).length + ' painted textures tile with no seam; stages in every mood ' + JSON.stringify(r.moods) + ' with no plain shape, within the budget');
+  } catch (e) { f('crashed: ' + String(e).slice(0, 200)); }
+  await pg.unroute('**/vendor/three/**', serve);
+  return { fails, oks };
+}
+module.exports = { page };
