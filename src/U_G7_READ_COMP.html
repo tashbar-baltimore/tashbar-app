@@ -21,20 +21,20 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     hook: { kind: 'whatswrong', pic: '📰', m: P('10-hook', 'classic-microscope.webp', 960, 1373, 'A black and silver microscope on a wooden table'),
       t: 'Akiva writes: "Some people wanted the vaccine sooner." Moshe says: "So Akiva wanted it sooner!"',
       q: 'Is Moshe right?',
-      o: ['Yes, Akiva wrote it', 'No, that is other people'],
+      o: ['Yes, Akiva wrote it', 'No, that is what other people think'],
       pay: '*Some people* is a signal. That view is *not his*. His view comes after the *turn*.' },
     learn: [
       { t: 'Read Akiva\'s *opinion piece*. Hunt for *signal words*.',
         act: { type: 'read', text: 'C68.POL.05', say: 'Read Akiva\'s piece to the end.',
-          how: ['Watch for some people. Then watch for but.', 'Tap Next at the end.'] } },
+          how: ['Watch for the words "some people." Then watch for the word "but."', 'Tap Next when you reach the end.'] } },
       { t: 'Signal words tell you *whose view* comes next.',
-        m: { type: 'tiles', w: ['Other view: some people say, critics say', 'Fair to them: granted, it is true that', 'The turn: but, still, however', 'His view: I believe, I think'], hi: [2] } },
+        m: { type: 'tiles', w: ['Other view: "some people say," "critics say"', 'Fair to them: "granted," "it is true that"', 'The turn: "but," "still," "however"', 'His own view: "I believe," "I think"'], hi: [2] } },
       { t: '*Teach it back*: how do you find his own view?',
         act: { type: 'write', q: 'Your chavrusa asks how to find the writer\'s own view in an opinion piece. Teach him.', what: 'sentence', sentence: false,
           keys: [{ w: ['signal', 'signals', 'turn', 'but', 'still', 'however', 'believe', 'think'], tip: 'Which words show the turn?' }, { w: ['own', 'after', 'his', 'writer', 'view'], tip: 'Where does his own view come?' }],
           caps: false, min: 6, max: 40, model: 'Look for the turn word, like but or still. His own view comes after it.',
           say: 'Write how to find his own view.',
-          how: ['Use the signal card before.', 'Like this: "Find some people. Then find the turn."'] } }
+          how: ['Look back at the card with the signal words.', 'You could start like this: "First find the turn word."'] } }
     ],
     play: [
       { review: true, type: 'evidence', q: 'Review: Gavriel\'s letter to the Beacon. Tap the sentence that is his claim.',
@@ -51,14 +51,14 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         m: P('10-combine', 'w48-close-case.webp', 800, 600, 'A boy finishes a short speech to his class, one hand open, while classmates listen'),
         a: 'Granted, the waiting was hard.', b: 'It saved children from a bad batch.', o: ['but', 'so', 'because'], j: 'but', r: 'Granted, the waiting was hard, but it saved children from a bad batch.',
         say: 'Pick the word that turns to his view.',
-        how: ['Granted is fair to the other side.', 'Then a turn word brings his own view.'] },
-      { type: 'edit', q: 'Yoni\'s piece about the pool has no signal words. Add them.',
+        how: ['"Granted" is fair to the other side.', 'Next comes a word that turns to his own view.'] },
+      { type: 'edit', q: 'Yoni\'s pool piece has no signal words. Find the 3 places that need one.',
         t: 'The pool should open later. The guards work long days. Boys need a swim before school.',
-        fix: [{ at: 'The', n: 0, to: 'Some say the', o: ['I say the', 'Everyone knows the'], why: 'This is the other view: signal it.' },
-          { at: 'The', n: 1, to: 'Granted, the', o: ['So the', 'Because the'], why: 'Granted is fair to the other side.' },
-          { at: 'Boys', to: 'Still, I think boys', o: ['So boys', 'And boys'], why: 'Still, I think turns to his own view.' }],
+        fix: [{ at: 'The', n: 0, to: 'Some say the', o: ['I say the', 'Everyone knows the'], why: 'This is the other view. It needs a signal.' },
+          { at: 'The', n: 1, to: 'Granted, the', o: ['So the', 'Because the'], why: '"Granted" is fair to the other side.' },
+          { at: 'Boys', to: 'Still, I think boys', o: ['So boys', 'And boys'], why: '"Still, I think" turns to his own view.' }],
         say: 'Tap each sentence start. Pick the signal it needs.',
-        how: ['First the other view, then being fair, then the turn.', 'Like this: "Some say ... Granted, ... Still, I think ..."'] }
+        how: ['First comes the other view. Next, he is fair. Last comes the turn.', 'The signals go in this order: "some say," then "granted," then "still, I think."'] }
     ],
     done: 'Signal words show whose view it is. His own view comes after the turn.'
   });
@@ -79,20 +79,20 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         act: { type: 'read', text: 'C68.CODE.05', say: 'Read the debate page. Watch how each letter is built.',
           how: ['Ask: what does he want me to believe? Why?', 'Tap Next at the end.'] } },
       { t: 'An argument has five parts. The *claim* is on top.',
-        m: { type: 'tiles', w: ['Claim: what he wants you to believe', 'Reason: why you should', 'Evidence: a fact you can check', 'Counterclaim: what the other side says', 'Reply: his answer to them'], hi: [0] } },
+        m: { type: 'tiles', w: ['Claim: what he wants you to believe', 'Reason: why you should believe it', 'Evidence: a fact you can check', 'Counterclaim: what the other side says', 'Reply: his answer to them'], hi: [0] } },
       { t: '*Teach it back*: what are the five parts?',
         act: { type: 'write', q: 'Your chavrusa asks how a debate letter is built. Teach him the parts.', what: 'sentence', sentence: false,
           keys: [{ w: ['claim'], tip: 'What is on top?' }, { w: ['reason', 'reasons', 'evidence', 'fact', 'facts'], tip: 'What holds the claim up?' }, { w: ['counterclaim', 'other', 'reply', 'answer'], tip: 'What about the other side?' }],
           caps: false, min: 8, max: 40, model: 'The claim is on top. Reasons and evidence hold it up. Then the other side, and his reply.',
           say: 'Write the parts of an argument for your chavrusa.',
-          how: ['Use the five-part card before.', 'Like this: "First the claim, then ..."'] } }
+          how: ['Look back at the card with the five parts.', 'You could start like this: "First comes the claim."'] } }
     ],
     play: [
       { review: true, type: 'cloze', q: 'Review: a writer shows the other side. Then he turns.',
         m: P('12-review', 'classic-microscope.webp', 960, 1373, 'A black and silver microscope on a wooden table'),
         t: 'Some say the test is too long. ___, I believe it is fair.', o: ['However', 'Also', 'Because'], a: 'However',
         say: 'Pick the word that turns to his view.',
-        how: ['Some say is the other view.', 'Pick the word that turns away from it.'] },
+        how: ['"Some say" brings in the other view.', 'Pick the word that turns away from it.'] },
       { type: 'storymap', q: 'Build the map of Eli\'s letter. Put each piece in its box.',
         m: P('12-map', 'old-telegraph-key-board.webp', 1100, 654, 'An old telegraph key on a wooden board'),
         slots: ['Claim', 'Reason', 'Evidence for it', 'Counterclaim', 'His answer'], cards: ['keep war facts hidden while they protect, then tell', 'long silence hurts the people who earned credit', 'the message breakers stayed silent about thirty years', 'any hidden fact might help a future enemy', 'a replaced cipher cannot help anyone'], extra: ['ciphers have rotors'],
@@ -103,13 +103,13 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         a: 'Some say any hidden fact might help an enemy.', b: 'A replaced cipher cannot help anyone.', o: ['but', 'so', 'because'], j: 'but', r: 'Some say any hidden fact might help an enemy, but a replaced cipher cannot help anyone.',
         say: 'Pick the word that joins the other side to his reply.',
         how: ['The first part is the counterclaim.', 'His reply goes against it.'] },
-      { type: 'edit', q: 'Avi labeled Eli\'s letter. Three labels are wrong. Fix them.',
+      { type: 'edit', q: '3 of Avi\'s labels on Eli\'s letter are wrong. Fix them.',
         t: 'Claim: the message breakers stayed silent thirty years. Evidence: hidden facts should be told once they stop protecting. Reply: any hidden fact might help an enemy.',
         fix: [{ at: 'Claim:', to: 'Evidence:', o: ['Reply:', 'Reason:'], why: 'Thirty years is a fact you can check: evidence.' },
           { at: 'Evidence:', to: 'Claim:', o: ['Reply:', 'Fact:'], why: 'What he wants you to believe is the claim.' },
           { at: 'Reply:', to: 'Counterclaim:', o: ['Claim:', 'Evidence:'], why: 'That line is what the other side says.' }],
         say: 'Tap each wrong label. Pick the right one.',
-        how: ['Ask of each line: can I check it? Is it what he wants? Is it the other side?', 'Like this: "Chess is fun" could be a claim; "50 boys came" is evidence.'] }
+        how: ['For each line, ask: Can I check it? Is it what he wants me to believe? Is it what the other side says?', 'Like this: "Chess is fun" could be a claim. "50 boys came" is evidence.'] }
     ],
     done: 'Claim on top, reasons and evidence under it, then the other side and his reply.'
   });
@@ -124,11 +124,11 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       t: 'Three reasons. Two are broken. One is sound.',
       q: 'Which reason is the sound one?',
       o: ['Nobody uses ciphers anymore', 'A replaced cipher cannot help an enemy', 'Anyone who disagrees does not care'],
-      pay: 'Only the *replaced cipher* passes all *three tests*. Now you learn them.' },
+      pay: 'Only the *replaced cipher* passes all *three tests*. Now you will learn them.' },
     learn: [
       { t: '*Sound* means it holds up. Test 1: *one example* cannot prove *every*.',
         act: { type: 'proof', text: 'C68.CODE.05', q: 'Which sentence uses one example to prove something about every government?', proof: 'That proves that every government will hide everything', look: 'one example, then every',
-          say: 'Find the leap from one to every.', how: ['Find where one case turns into every.', 'Like this: "One dog barked at me, so all dogs bark."'] } },
+          say: 'Find the leap from one to every.', how: ['Find the place where one example turns into "every."', 'Like this: "One dog barked at me, so all dogs bark."'] } },
       { t: 'Test 2: is the reason *true*? Test 3: is it an *attack*?',
         m: { type: 'tiles', w: ['Test 1: one example, then every? Too few examples.', 'Test 2: is it true? Or a false reason?', 'Test 3: does it attack the person, not the idea?'], hi: [1] } },
       { t: '*Teach it back*: the three tests.',
@@ -137,7 +137,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
             { w: ['attack', 'attacks', 'person', 'insult', 'calling'], tip: 'Test 3: is it about the person?' }],
           caps: false, min: 8, max: 40, model: 'One example cannot prove every. A reason must be true. Attacking the person is not a reason.',
           say: 'Write the three tests for your chavrusa.',
-          how: ['Use the three-test card before.', 'Like this: "Test 1: ... Test 2: ... Test 3: ..."'] } }
+          how: ['Look back at the card with the three tests.', 'You could start like this: "Test 1 asks how many examples there are."'] } }
     ],
     play: [
       { review: true, type: 'evidence', q: 'Review: Eli\'s letter has a claim and evidence. Tap the evidence.',
@@ -149,19 +149,19 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         m: P('13-map', 'w48-prove-it.webp', 800, 600, 'A boy looks through a magnifying glass at a footprint in the snow while two friends lean in'),
         slots: ['Too few examples', 'A false reason', 'Attacks the person'], cards: ['Some message breakers liked puzzles, so all spies love puzzles.', 'Nobody uses ciphers anymore.', 'Eli is only a seventh grader, so his reasons do not count.'], extra: ['A replaced cipher cannot help an enemy.'],
         say: 'Put each broken reason with the test it fails.',
-        how: ['Run the three tests on each one.', 'One card passes all three tests: it has no box.'] },
+        how: ['Try the three tests on each reason.', 'One card is a sound reason. It does not go in any box.'] },
       { type: 'combine', q: 'Shimon answers an unsound reason. Join his two sentences.',
         m: P('13-combine', 'w48-qualify-claim.webp', 800, 600, 'A boy draws a long arrow and a shorter, careful arrow on a whiteboard while two friends watch'),
         a: 'One boy was late twice.', b: 'That does not prove the whole shiur is lazy.', o: ['but', 'so', 'because'], j: 'but', r: 'One boy was late twice, but that does not prove the whole shiur is lazy.',
-        say: 'Pick the word that answers the leap.',
+        say: 'Pick the word that shows one example is not enough.',
         how: ['The first part is one example.', 'The second part says it is not enough.'] },
-      { type: 'edit', q: 'Fix Mordechai\'s three broken reasons. One word in each.',
+      { type: 'edit', q: 'Each of Mordechai\'s 3 reasons has one bad word. Find it and fix it.',
         t: 'All spies love puzzles. Ciphers are never used today. Readers who disagree are foolish.',
         fix: [{ at: 'All', to: 'Some', o: ['Every', 'Most'], why: 'A few examples cannot prove all.' },
           { at: 'never', to: 'still', o: ['rarely', 'not'], why: 'Computers use ciphers every day: still is true.' },
           { at: 'foolish', to: 'mistaken', o: ['silly', 'lazy'], why: 'Answer the idea, not the person.' }],
         say: 'Tap the word that breaks each reason. Fix it.',
-        how: ['Run the three tests on each sentence.', 'Like this: "All boys hate rain" becomes "Some boys hate rain".'] }
+        how: ['Try the three tests on each sentence.', 'Like this: "All boys hate rain" becomes "Some boys hate rain."'] }
     ],
     done: 'A sound reason has enough examples, is true, and answers the idea.'
   });
@@ -185,7 +185,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           keys: [{ w: ['about', 'relevant', 'topic'], tip: 'Test 1: is it about the claim?' }, { w: ['enough', 'several', 'many', 'more', 'few'], tip: 'Test 2: is there enough?' }],
           caps: false, min: 6, max: 40, model: 'It must be about the claim, and there must be enough of it for a big claim.',
           say: 'Write the two tests for your chavrusa.',
-          how: ['Use the two-test card.', 'Like this: "Is it about it? Is there enough?"'] } }
+          how: ['Look back at the card with the two tests.', 'You could start like this: "First, ask if it is about the claim."'] } }
     ],
     play: [
       { review: true, type: 'cloze', q: 'Review: in an argument, each part has a job.',
@@ -203,13 +203,13 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         a: 'I said every boy in our class likes chess.', b: 'I asked only two boys.', o: ['but', 'so', 'because'], j: 'but', r: 'I said every boy in our class likes chess, but I asked only two boys.',
         say: 'Pick the word that shows the problem.',
         how: ['The first part is a big claim.', 'The second part shows how little he checked.'] },
-      { type: 'edit', q: 'Avi judged each piece of evidence. Three judgments are wrong. Fix them.',
+      { type: 'edit', q: '3 of Avi\'s labels are wrong. Find them and fix them.',
         t: 'Claim: our shul needs a bigger lot. The lot is paved black: relevant. One car parked on grass: enough. Sixty cars came for 40 spots: weak.',
         fix: [{ at: 'relevant.', to: 'off-topic.', o: ['enough.', 'strong.'], why: 'Black paving is not about needing more space.' },
           { at: 'enough.', to: 'too-few.', o: ['strong.', 'relevant.'], why: 'One car is too few for a big claim.' },
           { at: 'weak.', to: 'strong.', o: ['off-topic.', 'too-few.'], why: 'It is about space, and sixty cars is enough.' }],
-        say: 'Tap each wrong judgment. Pick the right one.',
-        how: ['Run both tests on each piece.', 'Like this: "It rained once: enough" is wrong: once is too few.'] }
+        say: 'Tap each wrong label. Pick the right one.',
+        how: ['Try both tests on each piece.', 'Like this: "It rained once: enough" is wrong, because once is too few.'] }
     ],
     done: 'Good evidence is about the claim, and there is enough of it.'
   });
