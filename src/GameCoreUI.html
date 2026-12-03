@@ -51,7 +51,7 @@
       '#tlg .tlg-pad .tlg-wide{grid-column:span 3}',
       '#tlg .tlg-help{margin-top:10px}',
       '#tlg .tlg-keys{grid-template-columns:repeat(2,minmax(110px,150px))}#tlg .tlg-keys.tlg-long{grid-template-columns:minmax(200px,300px)}',
-      '#tlg .tlg-keys .tlk{font-size:clamp(20px,3.2vh,28px);white-space:normal;line-height:1.15;min-height:clamp(56px,9vh,74px)}#tlg .tlg-c{display:flex}#tlg .tlg-c>.tlk{flex:1}',
+      '#tlg .tlg-keys .tlk{font-size:clamp(20px,3.2vh,28px);white-space:normal;line-height:1.15;min-height:clamp(56px,9vh,74px)}#tlg .tlg-keys.tlg-big .tlk{font-size:clamp(40px,6.4vh,48px);line-height:1.05}#tlg .tlg-keys.tlg-big.tlg-long{grid-template-columns:minmax(240px,440px)}#tlg .tlg-c{display:flex}#tlg .tlg-c>.tlk{flex:1}',
       '#tlg .tlg-c-off{opacity:.4}#tlg .tlg-c-right{border-radius:18px;box-shadow:0 0 0 4px #1f8a4c}',
       '#tlg .tlg-spot{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;max-width:900px}#tlg .tlg-spot .tlk{font-size:clamp(40px,6.4vh,52px);font-weight:700;min-height:0;padding:2px 10px;line-height:1.2;white-space:nowrap}',
       '#tlg .tlg-spot .tlk[aria-pressed="true"]{border-radius:14px;box-shadow:0 0 0 4px #2f6fb5}#tlg .tlg-spot .tlk.tlg-c-right{border-radius:14px;box-shadow:0 0 0 4px #1f8a4c}#tlg .tlg-blocks{grid-template-columns:repeat(6,minmax(52px,74px))}#tlg .tlg-blocks .tlk{font-size:clamp(26px,4vh,34px);text-transform:none}#tlg .tlg-blocks .tlk-main{grid-column:span 2;font-size:22px}',
@@ -213,7 +213,7 @@
     } else if (R.choices) {   /* CHOICES (G-E1W): 2-4 big tiles from the button kit; a tap (or the keys 1-4) is the answer; no Check */
       var longC = R.choices.some(function (c) { return c.length > 14; });
       R.choices.forEach(function (c, i) { var st0 = fix ? (c === String(it.a) ? ' tlg-c-right' : ' tlg-c-off') : ''; keys += '<div class="tlg-c' + st0 + '">' + k.quiet(c, 'data-tlg="c" data-c="' + i + '" aria-keyshortcuts="' + (i + 1) + '"') + '</div>'; });
-      pad = '<div class="tlg-pad tlg-keys' + (longC ? ' tlg-long' : '') + '" role="group" aria-label="Choose one">' + keys + '</div>';
+      pad = '<div class="tlg-pad tlg-keys' + (longC ? ' tlg-long' : '') + (g.keys === 'big' ? ' tlg-big' : '') + '" role="group" aria-label="Choose one">' + keys + '</div>';   /* keys: 'big' (G-E4): tiles at 48 px (40 on a phone), B4 */
     } else {
       ['1', '2', '3', '4', '5', '6', '7', '8', '9'].forEach(function (d) { keys += k.quiet(d, 'data-tlg="k" data-k="' + d + '"'); });
       keys += k.quiet('⌫', 'data-tlg="k" data-k="del" aria-label="Delete"') + k.quiet('0', 'data-tlg="k" data-k="0"') + k.main(k.WORDS.check, 'data-tlg="k" data-k="ok"');
