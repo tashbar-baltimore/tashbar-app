@@ -42,7 +42,7 @@
 
   /* ---------- the prompt on the card (and what the voice says) ---------- */
   var HEAR = '🔊 Listen. Which gate says it?';
-  function show(it) { var o = show0(it); o.tag = review(it) + (o.tag || ''); return o; }
+  function show(it) { var o = show0(it), r = review(it), l = r && lvObj(it.lv), t = o.tag || ''; if (r) o.tag = 'Review gate' + (l && l.name.toLowerCase() !== t.toLowerCase() ? ' (' + l.name + ')' : '') + (t ? ': ' + t : ''); return o; }   /* never 'Review gate (Swap a sound): Swap a sound' */
   function show0(it) {
     var d = it.d, k = kind(it);
     if (k === 'read') return { html: HEAR + '<br>{in}', long: true, tag: 'Read it', say: d[1] + '.' };
@@ -99,33 +99,48 @@
     var d = it.d, k = kind(it), a = right(it), w = String(d[1]);
     if (k === 'read') return { steps: ['Say the word slowly.', 'Touch each sound as you say it.', 'Find the gate with those letters.'], example: a + ': ' + sounds(a).join(', ') + '.' };
     if (k === 'non') return { steps: ['It is a made-up word. It is not in a book.', 'Say each sound.', 'Find the letters for each sound.'], example: 'zat: z, a, t.' };
-    if (k === 'spell') return { steps: ['Say the word slowly.', 'Think of the rule for this run: ' + (lvObj(it.lv) || {}).name + '.', 'Pick the gate that follows the rule.'], example: 'duck: short u, so ck at the end.' };
+    if (k === 'spell') { var ex = (SPELLEX[it.lv] || ['Say each sound. Check there are letters for every sound.']).filter(function (e) { return e.toLowerCase().indexOf(w.toLowerCase()) < 0; })[0] || 'Say each sound. Check there are letters for every sound.';   /* never the word he is spelling now */
+      return { steps: ['Say the word slowly.', 'Think of the rule for this run: ' + (lvObj(it.lv) || {}).name + '.', 'Pick the gate that follows the rule.'], example: ex }; }
     if (k === 'swap') { var p = d[2].split('>'); return { steps: ['Say ' + w + '.', 'Take out the ' + p[0] + '.', 'Put in the ' + p[1] + '. Say the new word.'], example: 'map, p to t: mat.' }; }
     if (k === 'ls') return { steps: ['Say ' + w + '.', 'Does the vowel say its name? Then it is long.', 'If not, it is short.'], example: 'cake: a says its name. Long.' };
     if (k === 'chop') return { steps: ['Say ' + w + ' slowly.', 'Hold up a finger for each sound.', 'sh, ch, th and ck are one sound.'], example: 'stamp: s, t, a, m, p. 5.' };
     if (k === 'adde') return { steps: ['Add an e at the end of ' + w + '.', 'Now the vowel says its name.', 'Say the new word.'], example: 'cap + e = cape.' };
-    if (k === 'cloze') return { steps: ['Read the sentence.', 'Is it now, before, or more than one?', 'Pick the ending that fits.'], example: 'Yesterday: -ed. Jumped.' };
+    if (k === 'cloze') return { steps: ['Read the sentence.', 'Before? -ed. Now? -ing. More than one? -s. Two things side by side? -er. The most of all? -est.', 'Pick the ending that fits.'], example: 'Yesterday: -ed. Jumped. Of the two dogs, Rex is bigger.' };
     if (k === 'ed') return { steps: ['Say ' + w + '.', 'Listen to the very end.', 'Do you hear t, d, or id?'], example: 'jumped ends with t.' };
     if (k === 'oo') return { steps: ['Say ' + w + '.', 'Does oo sound like moon?', 'Or like book?'], example: 'food: like moon.' };
     if (k === 'oc') return { steps: ['Look at the end of ' + w + '.', 'Ends with a vowel? It is open. The vowel says its name.', 'Ends with a consonant? It is closed.'], example: 'go: open. got: closed.' };
-    if (k === 'split') return { steps: ['Find the vowels.', 'Each beat has one vowel.', String(d[1]).charAt(0) === '#' ? 'Clap each word. Count the claps.' : 'Split between the two letters in the middle.'], example: 'rab-bit.' };
+    if (k === 'split') return String(d[1]).charAt(0) === '#' ? { steps: ['Find the vowels.', 'Each beat has one vowel.', 'Clap each word. Count the claps.'], example: 'ba-na-na: 3 claps.' }
+      : { steps: ['Find the vowels. Each beat has one vowel.', 'Two consonants between them? Split between the two: rab-bit.', 'Only one? Try after the vowel, so it says its name: ti-ger. Not a word? Split after the consonant: cam-el.'], example: 'rab-bit, ti-ger, cam-el.' };
     return { steps: [], example: '' };
   }
+
+  /* How to do it: a spelling example for each rule (two, so the one shown is never the word he is spelling) */
+  var SPELLEX = {
+    B4: ['duck: short u, so ck at the end.', 'sock: short o, so ck at the end.'], B5: ['ship: the first sound is sh.', 'chin: the first sound is ch.'],
+    C6: ['puff: short u at the end, so ff.', 'bell: short e at the end, so ll.'], C8: ['jump: j, u, m, p. A letter for every sound.', 'nest: n, e, s, t. A letter for every sound.'],
+    D4: ['cake: the a says its name, so add an e.', 'bike: the i says its name, so add an e.'], E2: ['rain: ai in the middle. play: ay at the end.', 'tail: ai in the middle. day: ay at the end.'],
+    E4: ['boat: oa in the middle. snow: ow at the end.', 'road: oa in the middle. grow: ow at the end.'], E5: ['sheep has ee. leaf has ea. Picture the word you know.', 'rain has ai. boat has oa. Picture the word you know.'],
+    F7: ['bird, turn, her: three spellings of one sound. Picture the word you know.', 'girl, nurse, fern: three spellings of one sound. Picture the word you know.'],
+    G7: ['box ends in x, so add -es: boxes.', 'dish ends in sh, so add -es: dishes.'], H2: ['coin: oi in the middle. boy: oy at the end.', 'oil: oi in the middle. toy: oy at the end.'],
+    I4: ['saw: aw at the end. haul: au in the middle.', 'paw: aw at the end. sauce: au in the middle.'], K3: ['catch: short a, so tch.', 'badge: short a, so dge.'],
+    K7: ['phone: ph says f.', 'graph: ph says f.'], L1: ['make + ing: drop the e. making.', 'ride + ing: drop the e. riding.'], L2: ['run + ing: short u, so double the n. running.', 'stop + ed: short o, so double the p. stopped.'],
+    L3: ['cry + es: the y turns to i. cries.', 'baby + es: the y turns to i. babies.'], L6: ['night: igh says i. Picture the word you know.', 'cloud: ou says ow. Picture the word you know.']
+  };
 
   /* ---------- the slopes (chapters): what is new, the goal, and Reb Nosson's line ---------- */
   var SLOPE = {
     c1: { goal: 'Mark the slope: 20 poles.', say: ['The road to Pinewood Hollow is buried in snow.', 'Mark the safe line, pole by pole. The sleds will follow you.'] },
     c2: { goal: '5 clean in a row lights the trail lanterns.', say: ['Into the pines! Listen to every sound.', 'Five clean gates in a row light the lanterns.'] },
-    c3: { goal: 'A perfect ridge: every fork right.', say: ['Up on the ridge the trail splits.', 'Listen for the blend. Pick the right fork.'] },
-    c4: { goal: 'Cross the lake dry.', say: ['The lake is frozen, but not everywhere.', 'The right gate is the bridge. Add the e and cross.'] },
-    c5: { goal: 'Beat your glacier time.', say: ['The glacier is long and fast.', 'Five in a row and you tuck for speed.'] },
-    c6: { goal: 'Open every fence gate.', say: ['The snow fence holds back the drifts.', 'The right line opens the fence gate.'] },
-    c7: { goal: 'Clean moguls: no drift.', say: ['Moguls! Each bump is one beat.', 'Hop the beats. Find where the word splits.'] },
+    c3: { goal: 'Pole the ridge line: every fork right.', say: ['Up on the ridge the trail splits.', 'Listen to every sound. Pick the right fork.'] },
+    c4: { goal: 'Pole a safe line across the ice.', say: ['The lake is frozen, but not everywhere.', 'The right gate is on solid ice. Pole the safe line across.'] },
+    c5: { goal: 'Five clean in a row: tuck for speed.', say: ['The glacier is long and fast.', 'Five in a row and you tuck for speed.'] },
+    c6: { goal: 'Pole the line along the fence.', say: ['The snow fence holds back the drifts.', 'Ski the right gate. The sleds follow your line.'] },
+    c7: { goal: 'Pole a line through the moguls.', say: ['Moguls! Bump after bump.', 'Read each word all the way to the end. The right gate is the smooth line.'] },
     c8: { goal: 'Bring the sleds home.', say: ['It is getting dark. The lanterns are lit.', 'Bring the sleds home before night.'] },
-    c9: { goal: 'Cut every step.', say: ['Chanukah is here. Now the doctor needs the high pass.', 'Each right gate cuts a step down the icefall.'] },
-    c10: { goal: 'Cross without a slip.', say: ['The high traverse is narrow.', 'Cross beat by beat. Find where each word splits.'] },
-    c11: { goal: 'Keep the cornice whole.', say: ['Careful on the cornice. Some letters say two sounds.', 'The snow holds only on the right gate.'] },
-    c12: { goal: 'The season’s cup.', say: ['The long descent, all the way home.', 'Your best time on the whole mountain wins the cup.'] },
+    c9: { goal: 'Pole the icefall for the doctor.', say: ['Chanukah is here, and a boy in Pinewood Hollow is sick. The doctor must come over the high pass.', 'Mark him a safe line down the icefall, gate by gate.'] },
+    c10: { goal: 'Pole the high traverse.', say: ['The high traverse is narrow.', 'Steady now. Read each word all the way through.'] },
+    c11: { goal: 'Pole the line below the cornice.', say: ['Careful under the cornice. Some letters say two sounds.', 'The snow holds on the right gate.'] },
+    c12: { goal: 'Pole the whole descent.', say: ['The long descent, all the way home.', 'Mark it once more, and the pass stays open all winter.'] },
     done: { say: ['The pass is open. The doctor can come all winter.', 'Come back to keep your line sharp.'] }
   };
   function curCh() { var S = window.TLGAME.state(); if (!S || !S.view) return ''; var l = lvObj(S.view.cur); return l ? l.ch : ''; }
@@ -137,7 +152,7 @@
   var T = null;   /* the slope's own count, from his answers (never takes a pole away, no timer) */
   function hud(R) {
     if (!T || !window.TLK || R.mode === 'place') return '';
-    if (R.mode === 'boss') return TLK.pill('rank', 'Race run: 9 of 10 right');
+    if (R.mode === 'boss') { var ans = R.answers || [], ok = ans.filter(function (a) { return a && a.ok; }).length; return TLK.pill('rank', 'Race run: ' + ok + ' of ' + ans.length + ' right (pass: 9 of 10)'); }
     if (T.ch === 'c2') return TLK.pill('rank', T.lit ? 'Lanterns lit!' : 'Lanterns: ' + Math.min(R.streak || 0, 5) + ' of 5');
     if (T.ch === 'c5') return TLK.pill('rank', T.tuck ? 'Tuck!' : 'Tuck: ' + Math.min(R.streak || 0, 5) + ' of 5');
     return '';
