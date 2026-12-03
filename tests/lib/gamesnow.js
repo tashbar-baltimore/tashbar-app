@@ -26,7 +26,7 @@ const SYL = { basketball: 3, basket: 2, ball: 1, pencil: 2, pen: 1, banana: 3, c
 /* long or short vowel, and the two oo sounds (checked by hand) */
 const LS = { cake: 'long', cap: 'short', kite: 'long', kit: 'short', hope: 'long', hop: 'short', cube: 'long', cub: 'short', bike: 'long', big: 'short', rain: 'long',
   ran: 'short', feet: 'long', fed: 'short', boat: 'long', bat: 'short', tube: 'long', tub: 'short', pine: 'long', pin: 'short', note: 'long', not: 'short' };
-const OO = { moon: 'moon', food: 'moon', spoon: 'moon', cool: 'moon', pool: 'moon', noon: 'moon', boot: 'moon', zoo: 'moon', tooth: 'moon', broom: 'moon', school: 'moon',
+const OO = { moon: 'moon', food: 'moon', spoon: 'moon', cool: 'moon', pool: 'moon', noon: 'moon', boot: 'moon', zoo: 'moon', tooth: 'moon', bloom: 'moon', school: 'moon',
   book: 'book', foot: 'book', look: 'book', wood: 'book', hook: 'book', cook: 'book', good: 'book', wool: 'book', stood: 'book', shook: 'book', hood: 'book' };
 /* real words that are not gates of a read item here, so a made-up word or a wrong spelling may never be one of them */
 const REAL = ['hat', 'rib', 'hot', 'cup', 'hem', 'sit', 'net', 'dog', 'map', 'fish', 'zit', 'chap', 'chug', 'shot', 'job', 'jot', 'mob', 'fat', 'fit', 'met', 'van', 'vim',

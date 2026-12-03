@@ -7,14 +7,15 @@ DONE
 - tests/lib/gamesnow.js (registered in tests/run.js): ladder order from the merged READ_K8, none skipped (L02.47 left out: writing), every item checked by its kind's rule. Passes.
 
 NEXT
-1. Send the two orders by email to the HoS's image account (design section 9): the 44 recorded sounds (snow-snd-<sound>.mp3) and the sign-run pictures (chapter 2 on: one picture per drawable read word; search art/CATALOG.md first).
-2. Fresh answer-key review of GS_RAW by a reviewer agent (wrong spellings that are real words, gates that sound alike, cloze sentences where two endings fit).
+1. Order 1 (45 sounds) SENT 2026-12-03 (docs/games/orders/G-E2-sounds.md); check the Art Inbox. Sign-run pictures: order at gate 3 once the kit sets the look.
+2. (done) Answer-key review; the gate-5 player-and-teacher reviewer checks again.
 3. Gate 2 waits for G-KIT (the kit's world, Look A, claude/work-game-G-KIT-1): then the 30-second sample (scene 3, pine forest, chapter 1 items) as src/GameSnowUI.html on TLGAME (input 'choices'; choices(item) = GS_SNOW.gates(item)); register GC_GAMES.snow = GS_SNOW and GK_REGIONS 'echo' -> Snowline, games ['snow'] in the same pull request; add the page to src/Photos.js and src/Speed.js.
 4. Later pull request: Grade 3 sound rungs (READ.LV.L03.01 .. READ.PHON.L03.18, READ.PHON.L03.03) as chapters 9-12.
 
 DECIDED
 - Name Snowline; guide Reb Nosson, the old patrol chief; story: mark the safe line so the supply sleds reach snowed-in Pinewood Hollow before Chanukah; season's cup = his own best times.
 - Version 1 = Grade 2 sound rungs READ.PA.L02.01 .. READ.PHON.L02.48 (one level per rung). Level 1 rungs are K-1 (their own path). READ.LV vowel rungs count as phonics. Snowline owns mastery of READ.PHON.L02.04 / L03.03 (The Word Tower is evidence only there).
+- Answer keys reviewed by a fresh agent (2026-12-03 06:15): seafood words, slang or real-word wrong spellings, near-homophones fixed (commit after 70ba3688).
 - Item kinds: read, non, spell, swap, ls, chop, adde, cloze, ed, oo, split (design section 8). Items written compactly in GS_RAW. Look A (HoS) via the kit.
 - Single sounds use the app's sound spellings ("mmm", "sss", "tuh") until the recorded sounds order arrives.
 
