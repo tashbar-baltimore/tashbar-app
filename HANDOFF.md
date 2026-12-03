@@ -1,6 +1,8 @@
 ROW: G-E2 Snowline · WORK BRANCH: claude/work-game-G-E2-1 · GATE REACHED: 1 passed; server + answer keys done (68 levels, Grades 2-3); the page on the core with its 3D slope on the kit's stage (kit #1322 merged into this branch, on hold); gate 2 next: finish the sample scene and a fresh reviewer
 
 DONE
+- 2026-12-03 13:50 UTC TAKEN OVER by https://claude.ai/code/session_01RmCu9s8wPBb18hbGJneVR4 (lock claude/claim-game-G-E2 commit 359e262; the row had no commit since 09:15 and no pull request). G-E3 was older but its NEXT is to wait for G-KIT, so this row was the oldest with real work.
+- 2026-12-03 13:55 picture order SNOW-PICS-1 sent (docs/art-orders/G-E2.md, Gmail thread 1a23c26c08b8daea): the skier from behind (straight, carve left, carve right), Reb Nosson, the supply sled; cut-outs on grey. Textures (snow, bark, granite, ice, skies, far peaks) come with GAME-TEX-1 (docs/art-orders/GAME-ART.md).
 - Claimed 2026-12-03 05:56 UTC (claude/claim-game-G-E2), session https://claude.ai/code/session_019CjfB6BY21wXNDRpbQj9qv
 - Design page: docs/games/designs/G-E2.md. Gate-1 review (fresh agent): FAIL on 4 points, all fixed (sign runs, made-up words, sentence endings, 4-sound blends, mastery owner). Then found the REAL ladder is READ_K8 after plCore_() merges the Core Growth rungs (110+ sound rungs): re-scoped to every Grade 2 sound rung, 44 levels, 8 slopes.
 - src/GameSnow.js: GS_SNOW (44 levels A1..H4, 966 items, 11 item kinds, answer(), gates(), show(), masters). NOT registered in GC_GAMES on purpose (a registered game becomes a boy's Reading line by itself; register it with the page at gate 3).
