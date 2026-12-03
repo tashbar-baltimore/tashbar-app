@@ -34,7 +34,7 @@ async function look(pg) {
   return pg.evaluate(() => {
     const fails = [], oks = [], T = window.TLK, fail2 = m => fails.push('button system: ' + m);
     if (!T) return { fails: ['button system: window.TLK is missing (src/UiKit.html not loaded by sgQuest_)'], oks };
-    const css = document.getElementById('tlk-css'), firstOther = document.getElementById('hp-css');   /* HomePage.html's style: a fixed part that loads after the kit (some parts move themselves to the top of the page later) */
+    const css = document.getElementById('tlk-css'), firstOther = document.getElementById('tl-basics-css');   /* SignOutBar.html's page basics: a fixed part that loads after the kit (some parts move themselves to the top of the page later) */
     if (!css) fails.push('button system: the kit style (#tlk-css) is not on the page');
     else if (firstOther && (css.compareDocumentPosition(firstOther) & Node.DOCUMENT_POSITION_PRECEDING)) fails.push('button system: the kit must load before the other parts of the page');
     ['main', 'quiet', 'x', 'home', 'back', 'tool', 'pill', 'box', 'ask'].forEach(k => { if (typeof T[k] !== 'function') fails.push('button system: TLK.' + k + ' is missing'); });

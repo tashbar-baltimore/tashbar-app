@@ -260,5 +260,5 @@ function gcBucketLine_(sid, game, day) {
   if (!cur) G.levels.some(function (l) { var x = st.lv[l.id]; if (x && x.s === 'built') { cur = l.id; return true; } return false; });   /* every bridge built, one still waits for its second day */
   if (!cur) return null;
   var lv = G.levels[gcIdx_(G, cur)], d = st.days[day || gcDay_()] || {};
-  return { t: 'game', k: 'GAME', name: G.name, skill: 'GAME.' + G.id, lesson: G.name + ': ' + (st.placed ? lv.name : 'find your bridge'), done: (d.r || 0) >= 1 };
+  return { t: 'game', k: 'GAME', name: G.name, subj: G.subj || '', skill: 'GAME.' + G.id, lesson: G.name + ': ' + (st.placed ? lv.name : 'find your bridge'), done: (d.r || 0) >= 1 };
 }

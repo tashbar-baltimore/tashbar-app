@@ -37,6 +37,7 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
   GC_GAMES.sky = {
     id: 'sky',
     name: 'The Sky Bridges',
+    subj: 'Math',   /* the subject a teacher and the boy see on his list (Independent Study) */
     levels: L,
     chapters: [
       { id: 'c1', name: 'The Meadow Valley' }, { id: 'c2', name: 'The River Gorge' }, { id: 'c3', name: 'The Pine Cliffs' },

@@ -50,9 +50,13 @@ TLGAME.register({
   name: 'The Sky Bridges',
   story: { lines: ['...'], say: '...' },        /* the opening, 10 seconds or less */
   answer: function (lv, d) { return 0; },        /* the right answer on the page (instant feedback); the server re-checks every one */
-  /* input: the core draws a number pad today; 'choices' (2-4 big tiles) and 'custom' (your world takes the answer, e.g. a drag in 3D) are the next core pull request */
+  /* input: the core draws a number pad; input: 'choices' draws 2-4 big key tiles instead (G-E1W, 2026-12-03): choices(item) gives the words
+     (the right one is always kept on the ring), a tap or the keys 1-4 is the answer, a miss says "You picked ..." and marks the right tile */
+  input: 'choices', choices: function (item) { return ['were', 'where', 'wear']; },
+  show: function (item) { return { text: '7 × 8', say: '7 times 8' }; },   /* or { html: 'We {in} late.', say, long: true (a sentence: smaller, wraps), tag: 'Twin lock' }; html is the game's own escaped markup, {in} is where the answer goes */
+  missSay: function (item) { return 'We were late.'; },   /* optional: what read-aloud says after a miss (default: "<say> is <answer>.") */
+  words: { level: 'door', Level: 'Door', levels: 'doors', unit: 'lock', units: 'locks', Units: 'Locks', item: 'word', trail: 'tower', build: 'Open', builds: 'opens', built: 'opened', crossed: 'Door open!', higher: 'The tower wakes up!', rule: 'Each right key turns a lock. 20 locks open the door.' },   /* optional: the game's own words on the core's screens (default: The Sky Bridges' bridge, stone, fact, trail) */
   pad: { neg: true, dot: true },                  /* optional (2026-12-03): a minus key (−) and a point key (.) on the pad, for integers and decimals; the page and the server both count the same number typed another way as right (".75" for 0.75, "7.0" for 7; gcSame_) */
-  show: function (item) { return { text: '7 × 8', say: '7 times 8' }; },
   howTo: function (item) { return { steps: ['...', '...'], example: '...', pic: '' }; },   /* every item has a How to do it box */
   why: function (item) { return svgOrHtml; },   /* the picture shown for 2 s after a miss (array, number line, map) */
   world: {
@@ -76,3 +80,8 @@ The map that ties every game together (`src/GameKingdom.js`, `src/GameKingdomUI.
 - **Your game joins its island in one line:** put its `GC_GAMES` id in its region's `games` list in `GK_REGIONS` (`src/GameKingdom.js`; each region names its board row). Your chapters become the island's landmarks and your levels its lanterns; nothing else to build. A region with a game of its own look (like the Sky Bridges' bridges) can get its own landmark drawing in `GameKingdomUI.html`; otherwise it gets the shared towers.
 - `gcKingdom(token, sid)` -> `{ ok, regions:[{ id, name, live, games:[{ id, name, cur, curName, placed }], parts:[{ id, name, state:'asleep'|'waking'|'alive', lit, of, levels:[{ id, name, s }] }], lit, of }], light:{ lit, of }, streak, today:{ rounds }, next:{ game, region, text }, fresh:[{ region, part, what:'lantern'|'landmark', name }], first }`. Never money.
 - `TLKINGDOM.open({ from, region, onClose })` opens it; the core shows its door (a quiet "My Kingdom") on the map screen and on a round that mastered something.
+
+## The teacher's gap map (row G-GAPMAP)
+Staff portal, Teachers › Track progress › Games gap map (`src/PortalGapMap.html`; design `docs/games/designs/G-GAPMAP.md`). Your game shows there by itself: it reads MS_Games and the evidence rows the core already writes.
+- `gcGapMap(token, classId)` (`src/GameGapMap.js`, staff only, read only, never money) -> `{ ok, classes:[{ id, name, staff, mine, boys }], cls:{ id, name, staff, mine }, week:7, rule:{ answers, days, within }, partial?, since?, cut?:{ shown, of }, boys:[{ id, name, answers, minutes, games:[{ game, name, cur, curName, chapter, mastered, placed, built, working, stuck:[{ lv, name, answers, days, pct, why }], answers, right, minutes, started }] }], missed:[{ game, gameName, lv, lvName, text, misses, tries, boys, who }] }`
+- **Optional `show(levelId, item)`** on `GC_GAMES.<id>`: the item in a teacher's plain words for the "Most missed this week" box (e.g. `'7 × 8'`). Without it the core writes `a op b` from the level's `op` (`+`, `-`, `×`, `÷`; `+?` = `a + ? = b`), else the item's numbers.
