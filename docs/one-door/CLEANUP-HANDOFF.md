@@ -13,16 +13,13 @@ HoS 2026-12-02: "the clean, top layer without 1,000 stuff colliding and clashing
 8. Written work: a teacher reads and approves it on the boy's page in the staff portal (PortalBoy.html, msWritingList / msWritingMark). The old teacher page (MiddleSchoolPage.html), its `?ms=1` route, the `old=1` staff link and the server functions only it used are deleted.
 
 Items 4 to 8 went up together in one pull request to save test runs.
+9. Kodesh Quest, Block Builders and the Chumash & Timeline Lab open in shell pages (`SHK.host`, ShellKit): the shell's top (house, Back, clock, money) and the engine draws inside. Their old frames, floating doors and top bars are deleted.
+10. The Daily Mix and Keep it strong play as a round (`SHK.round`, ShellKit): the lesson frame at once with the clock and money on top, then ONE shell page with what happened, Practice for a missed skill and one gold Done. `TLREVIEW` and `tlMasteryQuick` are deleted. (The old Daily Mix also opened a whole lesson by mistake; fixed.)
 
-## What is left (the next layer, in this order)
-`tests/onedoor-baseline.json` "boy" still counts **12 doors**. Each is the ONLY door to a real activity, but the activity still draws in its OLD look (old frame, old buttons). Rebuild each in the shell's look (ShellKit / TLK buttons, the clock and money on top, one gold button), then lower its number to 0 in the same pull request:
-| Count | What | Opened from | Where the old code is |
-|---|---|---|---|
-| 4 | Daily Mix (`TLREVIEW`) | Golden City (ShCity `mix`) | src/Review.html |
-| 2 | Kodesh Quest (`tlKinderKriyah`) | Golden City (ShCity `kq`/`kqk`) | src/KinderKriyah.html |
-| 2 | Block Builders (`BBX.openBook`) | Golden City (ShCity `bb`) | src/BlockBuildersUI.html |
-| 2 | Chumash Lab (`CLAB.openLab`) | Golden City (ShCity `clab`) | src/ChumashLab.html |
-| 2 | Keep it strong review (`tlMasteryQuick`) | Me (ShProfile `mr`) | src/MasteryReview.html |
+Items 9 and 10 went up together in one pull request.
+
+## What is left
+**Nothing in the boys' app.** `tests/onedoor-baseline.json` "boy" counts are all **0**: no door in the new shell opens an old screen. The staff count is 0 too.
 
 Also open (not layers, decide with the HoS):
 - **Send back written work.** The portal offers only Approve, because the boy's new home has no "fix this" screen. To bring back "Send it back with a note", build a small "Fix this" card on his home that opens the piece with the teacher's note, then add the button back in PortalBoy.html (msWritingMark accepts only 'approve' today).

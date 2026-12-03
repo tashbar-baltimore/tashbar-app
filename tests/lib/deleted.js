@@ -36,6 +36,9 @@ const GONE = [
   ,{ code: [[/ov\.className='kkov'|class="kkcard"|window\.tlKinderKriyah\s*=|window\.tlKQNodes\s*=/, 'the old Kodesh Quest pop-up, home card and land buttons (KinderKriyah.html)'],
       [/X\.openBook\s*=|d\.id='bbx-door'|class="bbx-top"|body\.bbx-open>/, 'the old Block Builders frame, its dark top bar and the floating Workbook button'],
       [/X\.openLab\s*=|d\.id='clab-door'|class="clab-top"/, 'the old Chumash Lab frame, its top bar and the floating Lab button']] }
+  /* 10. the old Daily Mix and Keep it strong screens (both play as a round, SHK.round in ShellKit.html, and land on one shell page; the engines are TL_SPACED and tlMastery) */
+  ,{ code: [[/window\.TLREVIEW\s*=|TLREVIEW\.(startMix|start|due)\(|class="rvcard"|data-rvmix|data-rvfix|class="rvbtn/, 'the old Daily Mix card, start and result-screen buttons (TLREVIEW, Review.html)'],
+      [/window\.tlMasteryQuick\s*=|tlMasteryQuick\(/, 'the old Keep it strong start with its pop-ups before and after (tlMasteryQuick, MasteryReview.html)']] }
 ];
 module.exports = function () {
   const root = path.join(__dirname, '..', '..'), fails = [], oks = [];

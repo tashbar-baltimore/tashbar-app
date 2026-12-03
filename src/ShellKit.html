@@ -107,6 +107,11 @@ function css(){ if(document.getElementById('shk-css')) return; const s=document.
 .shk-host>.shk-body{flex:1 1 auto;min-height:0;width:100%;max-width:none;padding:0;display:flex;flex-direction:column}
 .shk-host .shk-plaque h1 small{display:block;font-size:13px;font-weight:700;color:#4B4778;letter-spacing:0}
 .shk-host .shk-plaque{min-width:0}.shk-host .shk-plaque h1{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.phero .shk-chips{position:relative;z-index:1;flex:none;margin-left:0}
+@media (max-width:640px){.phero:has(.shk-chips){flex-wrap:wrap;row-gap:8px}.phero .shk-chips{order:9;flex-basis:100%;justify-content:center}}
+.shk-rnd{max-width:620px;margin:18px auto 0;text-align:center;display:grid;gap:10px;justify-items:center}
+.shk-rnd h2{margin:0;font-size:clamp(24px,3.4vw,32px);font-weight:900}.shk-rnd p{margin:0}.shk-rnd-ic{font-size:64px;line-height:1}
+.shk-rnd-n .tlk-pill{font-size:18px}.shk-rnd-h{font-weight:800;color:#3F3A6B}.shk-rnd-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.shk-rnd-go{margin-top:6px}
 .shk-chips{display:inline-flex;align-items:center;gap:8px;margin-left:auto}
 .shk-cap{display:inline-flex;align-items:center;gap:8px;height:44px;box-sizing:border-box;padding:0 14px 0 5px;border-radius:22px;background:rgba(255,255,255,.94);box-shadow:0 4px 14px rgba(30,27,75,.18),inset 0 0 0 1.5px rgba(30,27,75,.08);white-space:nowrap}
 .shk-cap .shk-clock,.shk-cap .shk-cash{display:inline-flex;align-items:center;gap:6px}
@@ -422,6 +427,34 @@ function homeLive(){ if(!on()||!window.GM) return false; const v=window.SH_LIVE,
 document.addEventListener('click',e=>{ const t=e.target, b=t&&t.closest&&t.closest('[data-act="tohub"],[data-act="quit-yes"]'); if(!b) return;
  let id=''; try{ id=(A.play&&A.play.id)||(A.res&&(A.res.id||A.res.skill))||''; }catch(x){} const done=b.getAttribute('data-act')==='tohub';
  setTimeout(()=>{ try{ if(A.view!=='hub'||!homeLive()) return; closeAll(); landed=done&&id?{id}:null; render(); fly('k',null,{short:true}); }catch(x){ console.error('SHK land',x); } },0); },true);
+/* A REVIEW ROUND (one-door cleanup, 2026-12-03): the Daily Mix (Review.html, TL_SPACED) and Keep it strong (MasteryReview.html, tlMastery) play
+   their questions in the lesson frame (the same frame as a boss round), straight away: nothing pops before. A review never pays: no flying coins
+   while he answers. The engine's finish records what happened (the same evidence as before) and calls p.onDone(out); he lands on ONE shell page
+   with what happened, a quiet "Practice" button for each skill to fix (it opens that lesson) and one gold Done (home).
+   r = {kind:'review'|'mrreview', title, icon, c, ids, items}; out = {right, total, strong:[ids], again:[ids], auto:[ids]}. */
+function round(r){ if(!r||!r.items||!r.items.length||typeof render!=='function') return false; closeAll(); landed=null;
+ const keep=window.HP_FX; window.HP_FX=false; const back=()=>{ window.HP_FX=keep; };
+ A.overlay=null; A.res=null;
+ A.play={shownAt:Date.now(),cool:0,c:r.c,id:r.items[0].skill,kind:r.kind,title:r.title,items:r.items,i:0,results:[],fb:null,tried:[],order:[],text:'',ticks:[],tries:0,combo:0,best:0,misses:0,t0:Date.now(),replay:true,mrDone:1,mix:r.ids,
+  onQuit:back,onDone:out=>{ back(); roundEnd(r,out||{}); }};
+ A.view='play'; try{ if(window.TLK&&TLK.sfx) TLK.sfx('lesson'); }catch(e){} render(); scrollTo(0,0); return true; }
+function roundEnd(r,o){ const K=window.TLK; if(typeof r.onEnd==='function'){ try{ r.onEnd(o); }catch(e){ console.error('SHK round end',e); } } A.play=null; A.res=null; A.overlay=null; A.view='hub'; try{ render(); }catch(e){ console.error('SHK round',e); }
+ if(document.body.classList.contains('tm-on')) return;   /* in a class lock his class screen comes back (ClassMode.html counts the review through r.onEnd) */
+ const nm=id=>{ try{ return String((typeof BANK_ALL!=='undefined'&&BANK_ALL[id]&&BANK_ALL[id].name)||(typeof skillName==='function'?skillName(id):id)||id); }catch(e){ return String(id); } };
+ const right=Number(o.right)||0, total=Number(o.total)||0, all=total>0&&right===total, again=o.again||[], strong=o.strong||[], auto=o.auto||[];
+ const pills=(k,ids,pre)=>ids.map(id=>K.pill(k,(pre||'')+nm(id))).join(' ');
+ const body=`<div class="shk-card shk-rnd"><div class="shk-rnd-ic" aria-hidden="true">${all?'🏆':'💪'}</div><h2>${all?'Every one strong!':'Review done!'}</h2>
+  <p class="shk-rnd-n">${K.pill('prog',right+' of '+total+' right the first time')}</p>
+  ${auto.length?`<p>${pills('rank',auto,'⚡ Now automatic: ')}</p>`:''}${strong.length?`<p class="shk-rnd-h">Still strong</p><p>${pills('prog',strong)}</p>`:''}
+  ${again.length?`<p class="shk-rnd-h">These come back tomorrow. Practice one now:</p><div class="shk-rnd-row">${again.map(id=>K.quiet('Practice: '+nm(id),`data-shk-lesson="${esc(id)}"`)).join('')}</div>`:`<p>They will come back later, to stay strong.</p>`}
+  <div class="shk-rnd-row shk-rnd-go">${K.main('Done','data-shk="home"')}</div></div>`;
+ page({id:'round',world:'k',scene:'ycw-k-library',title:r.title||'Review',icon:r.icon,body});
+ try{ if(window.SND&&SND.win) SND.win(); }catch(e){} }
+document.addEventListener('click',e=>{ const t=e.target, b=t&&t.closest&&t.closest('[data-shk-lesson]'); if(!b) return; e.preventDefault(); openLesson(b.getAttribute('data-shk-lesson')); });
+/* the clock and his money on top of a round's lesson frame (HoS 2026-12-02: "the clock and the money on every page") */
+if(typeof vPlay==='function'){ const _vp=vPlay; vPlay=function(){ const h=_vp.apply(this,arguments); try{ const p=A.play; if(p&&typeof p.onDone==='function'){ const k=h.indexOf('<span class="combo'); if(k>0) return h.slice(0,k)+chips()+h.slice(k); } }catch(e){} return h; }; window.vPlay=vPlay; }
+/* he leaves a round early ("Leave"): the money effects come back */
+document.addEventListener('click',e=>{ const t=e.target, b=t&&t.closest&&t.closest('[data-act="quit-yes"]'); if(!b) return; try{ const p=typeof A!=='undefined'&&A.play; if(p&&typeof p.onQuit==='function') p.onQuit(); }catch(x){} },true);
 /* THE GLASS LEDGE: ledge({note, main:{icon, emoji, sub, name, pill, attrs, go, goAttrs}, tags:[{icon, emoji, label, attrs, badge, cls}], max})
    main: the ONE glowing "Do this now" card (a kit tile; with go, a kit main button sits on it). tags: small stone tags (kit tiles).
    More than max tags (6): the rest wait behind a "More" tag on a Chromebook; on a phone the tags scroll sideways. */
@@ -457,6 +490,6 @@ try{ if(typeof SND!=='undefined'&&SND&&typeof SND.t==='function'){
   f.frequency.setValueAtTime(320,t); f.frequency.exponentialRampToValueAtTime(1600,t+.45); f.frequency.exponentialRampToValueAtTime(520,t+.9); g.gain.value=.07; s.connect(f); f.connect(g); g.connect(c.destination); s.start(t); }catch(e){} };
  if(!SND.chime) SND.chime=function(){ try{ if(window.TLK&&TLK.sfx&&TLK.sfx('star')) return; }catch(e){} [784,1175,1568].forEach((f,i)=>this.t(f,.5,'sine',i*.07,.045)); };
 } }catch(e){}
-window.SHK={host,ledge,placeTag,inside,shown,cash,clock,chips,shatter,get landed(){ return landed; },ART,has,img,pic,scene,esc,page,pop,body,close,closeAll,fly,place,unplace,places,tile,go,mark,openLesson,on,grade,young,money,call,ic,workDone,get reduce(){ return REDUCE; },get open(){ return stack.map(s=>s.id.replace(/^shk-/,'')); }};
+window.SHK={round,host,ledge,placeTag,inside,shown,cash,clock,chips,shatter,get landed(){ return landed; },ART,has,img,pic,scene,esc,page,pop,body,close,closeAll,fly,place,unplace,places,tile,go,mark,openLesson,on,grade,young,money,call,ic,workDone,get reduce(){ return REDUCE; },get open(){ return stack.map(s=>s.id.replace(/^shk-/,'')); }};
 })();
 </script>

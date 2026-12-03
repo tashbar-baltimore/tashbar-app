@@ -232,7 +232,7 @@ function lessonsHTML(){ const ws=worlds(), S=srvMast(), sk=(st()&&st().skills)||
  const mr=window.tlMastery&&typeof tlMastery.due==='function'?(()=>{ try{ return tlMastery.due().length; }catch(e){ return 0; } })():0;
  let h=card(`<div class="shp-find"><span aria-hidden="true">🔎</span><input id="shp-q" type="search" autocomplete="off" placeholder="Find a lesson…" value="${esc(LB.q)}" aria-label="Find a lesson"></div><div class="shp-chips" style="margin-top:10px">${LF.map(f=>Q().quiet(f[1],`data-shp="lf" data-f="${f[0]}" aria-pressed="${LB.f===f[0]}"`,'tlk-small')).join('')}</div>`);
  const top=[];
- if(mr&&typeof window.tlMasteryQuick==='function') top.push(tileB('🔁','Keep it strong',mr+' skill'+(mr===1?' is':'s are')+' ready for a quick review','data-shp="mr"',pill('now','About 5 minutes')));
+ if(mr&&typeof K.round==='function') top.push(tileB('🔁','Keep it strong',mr+' skill'+(mr===1?' is':'s are')+' ready for a quick review','data-shp="mr"',pill('now','About 5 minutes')));
  const started=Object.keys(sk).filter(id=>sk[id]&&!sk[id].m&&typeof BANK_ALL!=='undefined'&&BANK_ALL[id]).sort((a,b)=>(Number(sk[b].at)||0)-(Number(sk[a].at)||0)).slice(0,3);
  started.forEach(id=>top.push(tileB('⏯️',nm(id)[0],'Pick up where you left off',`data-shp="play" data-id="${esc(id)}"`,pill('now','Started'))));
  top.push(tileB(IC('ycw-ic-library'),'My bookshelf','Your books in the Library Tower','data-shp="go" data-k="library"'));
@@ -383,7 +383,7 @@ document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.tar
  if(a==='go') return goPlace(b.getAttribute('data-k'));
  if(a==='lessons'){ LB.f='all'; LB.q=''; return inner('profile-lessons','All my lessons',IC('ycw-ic-lessons'),lessonsHTML(),'ycw-k-library'); }
  if(a==='lf'){ LB.f=b.getAttribute('data-f')||'all'; K.body('profile-lessons',lessonsHTML()); return; }
- if(a==='mr'){ K.closeAll(); try{ window.tlMasteryQuick(); }catch(x){ console.error('review',x); } return; }
+ if(a==='mr'){ const r=window.tlMastery&&tlMastery.round(); if(r) K.round(r); else K.pop({id:'profile-fresh',world:'k',title:'All your skills are fresh!',icon:'⚡',body:'<p>Nothing needs a review right now. Learn something new, and it will come back here to stay strong.</p>'}); return; }
  if(a==='tree'){ return inner('profile-tree','Skill tree',IC('ycw-ic-skills'),treeHTML()); }
  if(a==='treew'){ TR.k=b.getAttribute('data-k')||''; K.body('profile-tree',treeHTML()); return; }
  if(a==='node') return nodeSheet(id,b.getAttribute('data-st'));

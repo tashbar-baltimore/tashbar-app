@@ -15,7 +15,7 @@ module.exports.page = async function (pg, map) {
   const o = await pg.evaluate(async (KM) => {
     const sleep = ms => new Promise(r => setTimeout(r, ms)), o = { bad: [] }, K = window.SHK;
     if (!K || !window.SHC) { o.missing = true; return o; }
-    const keep = { st: A.st, view: A.view, ov: A.overlay || null, play: A.play, tok: SRV.token, map: window.TL_MAP, av: (() => { try { return localStorage.getItem('arAv'); } catch (e) { return null; } })(), ev: SRV.pendingEv ? SRV.pendingEv.slice() : null, rvDue: window.TLREVIEW && TLREVIEW.due, rvMix: window.TLREVIEW && TLREVIEW.startMix, ol: K.openLesson, wd: K.workDone };
+    const keep = { st: A.st, view: A.view, ov: A.overlay || null, play: A.play, tok: SRV.token, map: window.TL_MAP, av: (() => { try { return localStorage.getItem('arAv'); } catch (e) { return null; } })(), ev: SRV.pendingEv ? SRV.pendingEv.slice() : null, ol: K.openLesson, wd: K.workDone };
     delete K.workDone;   /* this test checks the city's own "work done" rule with its made-up boys; the kit's shared SHK.workDone is checked in shell-kit.js and put back below */
     const bad = m => o.bad.push(m), log = [];
     const READ = Object.keys(BANK_ALL).filter(id => /^READ\./.test(id) && BANK_ALL[id].name);
@@ -152,7 +152,16 @@ module.exports.page = async function (pg, map) {
           screen('games', 'detective rank', true); o.mdEnd = /Detective|Inspector/.test(pageOf('games').textContent) && Number(localStorage.getItem(bk)) === window.SHC.md.md.pts && window.SHC.md.md.pts > 0;
           const pl = pageOf('games').querySelector('[data-cy="lesson"]'); const lid = pl && pl.getAttribute('data-id'); localStorage.removeItem(bk);
           if (pl) { pl.click(); await sleep(1200); } o.mdLesson = !pl || (lessons[lessons.length - 1] === lid && !pageOf('games') && (typeof window.GM_PLAY !== 'function' || A.view === 'play')); A.view = 'hub'; A.play = null; A.overlay = null; } }
-      if (window.TLREVIEW) { let mixed = 0; TLREVIEW.due = () => [READ[0]]; TLREVIEW.startMix = () => { mixed++; }; await go('games'); click('games', '.tlk-tile[data-cy="mix"]'); await sleep(30); o.mix = mixed === 1 && !pageOf('games'); }
+      /* the Daily Mix and Keep it strong play as a round (SHK.round): the lesson frame at once with the clock and his money on top (nothing pops before),
+         then ONE shell page with what happened, a quiet Practice for a missed skill and one gold Done */
+      const roundRun = async (start, miss) => { start(); await sleep(60); const p = A.play, out = { play: A.view === 'play' && !!p && typeof p.onDone === 'function' && !A.overlay && !!document.querySelector('#app .shk-clock') && !!document.querySelector('#app .shk-cash') };
+        if (!p) return out; p.results = p.items.map((it, k) => ({ ok: !(miss && k === 0), phase: it.phase || 'check', skill: it.skill, q: it.q, first: !(miss && k === 0), tries: 1 })); p.i = p.items.length - 1; finish(); await sleep(60);
+        const pg = pageOf('round'); out.page = !!pg && A.view === 'hub' && !A.play && /right the first time/.test(pg.textContent) && pg.querySelectorAll('.tlk-main').length === 1 && !!pg.querySelector('.shk-top .shk-clock');
+        out.fix = !!pg && !!pg.querySelector('[data-shk-lesson]') === !!miss; out.fx = window.HP_FX !== false || keep.fx === false; if (pg) { pg.querySelector('.tlk-main').click(); await sleep(1600); } out.closed = !pageOf('round'); return out; };
+      keep.fx = window.HP_FX; const old = Date.now() - 40 * 864e5, mixIds = READ.slice(0, 3); mixIds.forEach(id => { A.st.skills[id] = Object.assign({}, A.st.skills[id] || {}, { m: true, at: old }); }); A.st.rv = {};
+      await go('games'); const mt = (pageOf('games') || document).querySelector('.tlk-tile[data-cy="mix"]'); o.mixTile = !!mt;
+      o.mix = mt ? await roundRun(() => mt.click(), true) : null;
+      A.st.mr = {}; o.mr = window.tlMastery ? await roundRun(() => K.round(tlMastery.round()), false) : null; o.mrDue = window.tlMastery ? tlMastery.due().length : -1;
       /* Kodesh Quest plays in a shell page (SHK.host): the house and Back, the clock and his money on top, the sealed game inside; nothing pops over the Pavilion */
       const hostOk = id => { const p = pageOf(id); return !!p && !!p.querySelector('.shk-top .shk-clock') && !!p.querySelector('.shk-top .shk-cash') && !!p.querySelector('.shk-top [data-shk="home"]') && !!p.querySelector('.shk-top [data-shk="back"]'); };
       if (window.KQX && KQX.ok()) { await go('games'); click('games', '[data-cy="kq"]'); await sleep(60); const kq = document.getElementById('kkov'); o.kq = !!kq && hostOk('kq') && !!(pageOf('kq') || {}).contains && pageOf('kq').contains(kq) && !document.querySelector('.kkov');
@@ -176,7 +185,7 @@ module.exports.page = async function (pg, map) {
       K.close('clab', 'back'); o.clBack = !document.getElementById('clab') && !!pageOf('workshop');
       o.calls = [...new Set(log.map(x => x[0]))].sort();
     } catch (e) { o.err = String(e && e.stack || e).slice(0, 400); }
-    K.closeAll(); K.openLesson = keep.ol; if (keep.wd) K.workDone = keep.wd; if (window.TLREVIEW && keep.rvDue) { TLREVIEW.due = keep.rvDue; TLREVIEW.startMix = keep.rvMix; }
+    K.closeAll(); K.openLesson = keep.ol; if (keep.wd) K.workDone = keep.wd;
     try { if (keep.av == null) localStorage.removeItem('arAv'); else localStorage.setItem('arAv', keep.av); } catch (e) {}
     if (D0) Object.defineProperty(window.google.script, 'run', D0); else window.google.script.run = G;
     if (keep.ev) SRV.pendingEv = keep.ev; window.TL_MAP = keep.map; A.st = keep.st; A.view = keep.view || 'hub'; A.play = null; A.overlay = keep.ov; SRV.token = keep.tok; render();
@@ -211,7 +220,9 @@ module.exports.page = async function (pg, map) {
   chk(o.lgWant && o.lgWant.length > 0 && JSON.stringify(o.lgGot) === JSON.stringify(o.lgWant) && o.lgFirst && o.lgSubj, 'every learning game (TLGAME.list) is a tile at the top of the Pavilion with its subject (got ' + JSON.stringify([o.lgWant, o.lgGot, o.lgFirst, o.lgSubj]) + ')');
   chk(o.lgOpen && o.lgOpen.length === 1 && o.lgOpen[0][0] === o.lgWant[0] && o.lgOpen[0][1] === 'pavilion', 'its tile opens the game itself (TLGAME.open, from the Pavilion) (got ' + JSON.stringify(o.lgOpen) + ')');
   chk(o.mdList !== false && o.mdEnd !== false && o.mdLesson !== false, 'Mistake Detective plays 3 steps a case to a rank, keeps the best score on this Chromebook, and a missed case\'s lesson opens through SHK.openLesson');
-  chk(o.mix !== false, 'the Daily Mix starts from the Pavilion');
+  const rOk = r => r && r.play && r.page && r.fix && r.fx && r.closed;
+  chk(o.mixTile && rOk(o.mix), 'the Daily Mix starts from the Pavilion as a round: the lesson frame at once with the clock and money, then one shell page with what happened, Practice for the missed skill, one gold Done (got ' + JSON.stringify(o.mix) + ')');
+  chk(rOk(o.mr) && o.mrDue === 0, 'Keep it strong plays as a round and lands on one shell page; its skills move on to the next review day (got ' + JSON.stringify([o.mr, o.mrDue]) + ')');
   chk(o.kq !== false && o.kqk !== false && o.kqBack !== false, 'Kodesh Quest opens in a shell page (house, Back, clock and money on top; all lands, and Kodesh lands only), and Back returns to the Pavilion (got ' + JSON.stringify([o.kq, o.kqk, o.kqBack]) + ')');
   chk(o.tgTile && o.tgList, 'the Pavilion shows Torah Games, and its list has 20 or more games (not Alef Beis Game or Gematria Grapes)');
   chk(o.tgFrame && o.tgClose && o.tgEsc && o.tgShut, 'a Torah Game opens over the Pavilion in a sealed torahgames.org frame (no leaving the page, no pop-ups), with the kit Close; Close, Escape and leaving the Pavilion shut it');
@@ -221,6 +232,6 @@ module.exports.page = async function (pg, map) {
   chk(o.w2m6 && !o.w2m6.shown && !o.w2m6.bb && !o.w2m6.cl, 'a grade 2 boy above Math level 4 sees no Workshop (got ' + JSON.stringify(o.w2m6) + ')');
   chk(o.bbOpen && o.clOpen && o.bbBack && o.clBack, 'the Block Builders and Chumash Lab tiles open their workbooks in a shell page (house, Back, clock and money on top; no old top bar or floating door), and Back returns to the Workshop (got ' + JSON.stringify([o.bbOpen, o.clOpen, o.bbBack, o.clBack]) + ')');
   chk(o.left === 0, 'no page is left open');
-  if (!fails.length) oks.push('new shell D (city games): ' + (o.screens || 0) + ' screens with only kit buttons, one house top left, Back only inside, no money; open all day (everything is learning); K-1 sees nothing; Arena (' + (o.calls || []).length + ' server calls: ' + (o.calls || []).join(', ') + '), lesson through SHK.openLesson; Mistake Detective to a rank; Daily Mix; Kodesh Quest; Torah Games in a sealed frame; Workshop doors (Block Builders Math 2-4 or TEST-, Chumash Lab grade 3+ or TEST-)');
+  if (!fails.length) oks.push('new shell D (city games): ' + (o.screens || 0) + ' screens with only kit buttons, one house top left, Back only inside, no money; open all day (everything is learning); K-1 sees nothing; Arena (' + (o.calls || []).length + ' server calls: ' + (o.calls || []).join(', ') + '), lesson through SHK.openLesson; Mistake Detective to a rank; Daily Mix and Keep it strong as rounds; Kodesh Quest; Torah Games in a sealed frame; Workshop doors (Block Builders Math 2-4 or TEST-, Chumash Lab grade 3+ or TEST-)');
   return { fails, oks };
 };

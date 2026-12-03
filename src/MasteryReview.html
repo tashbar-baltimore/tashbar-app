@@ -7,7 +7,9 @@
    2. Cumulative practice inside every lesson: each normal lesson gets 2 review items from EARLIER mastered skills (due ones first),
       in a different activity kind when the skill has one. They are added as PRACTICE items, so the lesson's own mastery check
       (its 3 check items) is unchanged.
-   3. Quick review: a short session of up to 8 due items from many skills, its own finish: it never touches mastery or fails.
+   3. Keep it strong: a short round of up to 8 due items from many skills, its own finish: it never touches mastery or fails.
+      ONE DOOR (2026-12-03): Me › All my lessons (ShProfile.html) starts it with SHK.round (ShellKit.html): it plays in the lesson frame at once
+      (no pop-up before) and lands on one shell page with what happened. The old pop-ups before and after (tlMasteryQuick) are deleted.
    4. (deleted 2026-12-02 with the old Library; the review opens from Me › All my lessons.)
    Evidence: every answer is recorded exactly as today (same fields), under the item's own skill_id. No money code: the server pays
    as today. B'Simcha and teacher-made lessons are left out. State: st.mr = {skill: [level, dueDay, lastKind]} (small).
@@ -49,22 +51,17 @@ startMission=function(c,id,kind){ const r=_sm.apply(this,arguments); try{ const 
 window.startMission=startMission;
 /* rushed answers (the same 1.5 s rule as the lesson page) never count as "automatic" */
 if(typeof answer==='function'){ const _an=answer; answer=function(){ try{ const p=A.play; if(p&&p.items&&p.items[p.i]&&p.items[p.i].mr&&!p.tries){ p.mrFast=p.mrFast||{}; p.mrFast[p.i]=Date.now()-(p.shownAt||0)<1500; } }catch(e){} return _an.apply(this,arguments); }; window.answer=answer; }
-/* ---------- 3. quick review session ---------- */
-function quick(){ if(!on()) return; sync(); const ids=due(); const items=[]; for(const id of ids){ if(items.length>=8) break; const it=pick(id); if(it) items.push(it); }
+/* ---------- 3. Keep it strong: a round for SHK.round (null when nothing can be asked) ---------- */
+function round(){ if(!on()) return null; sync(); const ids=due(); const items=[]; for(const id of ids){ if(items.length>=8) break; const it=pick(id); if(it) items.push(it); }
  if(items.length<8){ for(const id of ids){ if(items.length>=8) break; const it=pick(id); if(it&&!items.some(x=>x.q===it.q)) items.push(it); } }
- if(!items.length){ try{ overlay('<div class="oe">⚡</div><h2>All your skills are fresh!</h2><p>Nothing needs a review right now. Learn something new, and it will come back here to stay strong.</p><button class="btn go big" data-act="closeov">OK</button>'); }catch(e){} return; }
- const c=WOR(items[0].skill); const st=A.st;
- A.play={shownAt:Date.now(),cool:0,c,id:items[0].skill,kind:'mrreview',title:'Quick review: keep it strong',items,i:0,results:[],fb:null,tried:[],order:[],text:'',ticks:[],tries:0,combo:0,best:0,misses:0,t0:Date.now(),replay:true,mrDone:1};
- A.view='play'; try{ if(typeof SND!=='undefined'&&SND.tap) SND.tap(); }catch(e){} render(); scrollTo(0,0);
- overlay('<div class="oe">🔁</div><h2>Quick review</h2><p>'+items.length+' questions from skills you already learned. Answer carefully: right the first time, without rushing, makes a skill <b>automatic</b>.</p><button class="btn go big" data-act="closeov">Let’s go</button>'); }
-window.tlMasteryQuick=quick;
+ if(!items.length) return null; return {kind:'mrreview',title:'Keep it strong',icon:'🔁',c:WOR(items[0].skill),items}; }
 if(typeof finish==='function'){ const _fin=finish; finish=function(){ const p=A.play, st=A.st;
   try{ if(on()&&p&&p.kind==='mrreview'){ const R=record(p);
     const rows=p.results.filter(Boolean).map(x=>({at:Date.now(),student:st.id,skill:x.skill,phase:x.phase,item:x.q,first:!!x.first&&!x.pending,tries:x.tries||1,hints:0,ms:0,ok:!!x.ok&&!x.pending}));
     SRV.pendingEv=SRV.pendingEv.concat(rows); try{ saveStudent(st,()=>{}); }catch(e){}
-    A.play=null; A.view='hub'; try{ if(typeof SND!=='undefined'&&SND.win) SND.win(); }catch(e){}
-    const au=R.auto.length?'<p class="mr-auto">⚡ Now automatic: <b>'+R.auto.map(id=>E(NM(id))).join(', ')+'</b></p>':'';
-    overlay('<div class="oe">'+(R.ok===R.n?'🏆':'💪')+'</div><h2>'+(R.ok===R.n?'Every one strong!':'Review done!')+'</h2><p><b>'+R.ok+' of '+R.n+'</b> right the first time. '+(R.ok<R.n?'The ones you missed come back tomorrow, so they get strong too.':'Those skills will come back later, to stay strong.')+'</p>'+au+'<button class="btn go big" data-act="closeov">Back home</button>');
+    const per={}; p.items.forEach((it,k)=>{ const r=p.results[k]; if(!it||!it.mr||!r) return; per[it.skill]=per[it.skill]!==false&&!!r.ok&&r.tries===1; });
+    const out={right:R.ok,total:R.n,auto:R.auto,again:Object.keys(per).filter(id=>!per[id]),strong:Object.keys(per).filter(id=>per[id]&&R.auto.indexOf(id)<0)};
+    if(typeof p.onDone==='function') p.onDone(out); else { A.play=null; A.view='hub'; render(); }
     return; } }catch(e){ console.error('MasteryReview finish',e); }
   let R=null; try{ if(on()&&p&&p.items&&p.items.some(x=>x&&x.mr)) R=record(p); }catch(e){}
   const was=!!(p&&st&&st.skills&&st.skills[p.id]&&st.skills[p.id].m);
@@ -73,10 +70,10 @@ if(typeof finish==='function'){ const _fin=finish; finish=function(){ const p=A.
   return out; }; window.finish=finish; }
 /* ---------- the lesson page: a small tag on review items ---------- */
 if(typeof vPlay==='function'){ const _vp=vPlay; vPlay=function(){ const h=_vp.apply(this,arguments); try{ const p=A.play, it=p&&p.items&&p.items[p.i]; if(on()&&it&&it.mr){ const k=h.indexOf('<div class="qcard">'); if(k>=0) return h.slice(0,k+19)+'<div class="mr-tag">🔁 Quick review: '+E(NM(it.skill))+'</div>'+h.slice(k+19); } }catch(e){} return h; }; window.vPlay=vPlay; }
-/* ---------- 4. (2026-12-02, ONE DOOR: the old Library's "Keep it strong" card is deleted with the old home. The quick review opens from
-   Me › All my lessons, ShProfile.html data-shp="mr" → tlMasteryQuick.) ---------- */
+/* ---------- 4. (2026-12-02, ONE DOOR: the old Library's "Keep it strong" card is deleted with the old home. Keep it strong opens from
+   Me › All my lessons, ShProfile.html data-shp="mr" → SHK.round(tlMastery.round()).) ---------- */
 (function(){ if(document.getElementById('mr-css')) return; const s=document.createElement('style'); s.id='mr-css';
  s.textContent='.mr-tag{display:inline-block;margin:0 0 10px;background:#ECFDF5;color:#065F46;border:2px solid #6EE7B7;border-radius:999px;padding:4px 12px;font:800 14px system-ui,sans-serif}'; document.head.appendChild(s); })();
-window.tlMastery={sync,due,autoN,record,DAYS,AUTO};
+window.tlMastery={sync,due,autoN,record,round,DAYS,AUTO};
 })();
 </script>

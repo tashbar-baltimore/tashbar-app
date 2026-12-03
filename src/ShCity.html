@@ -305,7 +305,7 @@ function aAct(a,b){ R.err='';
 /* ================= THE GAME PAVILION: Mistake Detective, the Daily Mix, Kodesh Quest ================= */
 const G={v:'menu'};
 const GDEF={scene:'ycw-c-pavilion',title:'Game Pavilion',onBack:()=>gAct('menu'),onClose:()=>{ G.v='menu'; tgClose(); try{ speechSynthesis.cancel(); }catch(e){} }};
-function mixDue(){ try{ return (window.TLREVIEW&&A.st)?(TLREVIEW.due(A.st)||[]):[]; }catch(e){ return []; } }
+function mixDue(){ try{ return (window.TL_SPACED&&A.st)?(TL_SPACED.due(A.st)||[]):[]; }catch(e){ return []; } }   /* the Daily Mix engine (Review.html); it plays as a round (SHK.round) */
 function mdOk(){ return !window.TL_MD_OFF&&!!window.TL_MD; }
 function kqOk(){ return !!(window.KQX&&KQX.ok()); }
 function kqOpen(o,force){ if(!(force?window.KQX:kqOk())) return; const h=K.host({id:'kq',world:'c',scene:'ycw-c-pavilion',title:'Kodesh Quest',icon:icon('ycw-ic-kodesh','📜')}); try{ KQX.mount(h.body,o); }catch(e){ console.error('Kodesh Quest',e); } }
@@ -387,7 +387,7 @@ function gAct(a,b){
  if(a==='s1'||a==='s2'||a==='s3') return mdAns(a,b);
  if(a==='say'){ const c=G.md&&G.md.list&&G.md.list[G.md.i]; if(c) say(c.q+'. '+c.who+' answered: '+c.shown); return; }
  if(a==='lg'){ const id=b.dataset.id; try{ if(window.TLGAME&&TLGAME.has(id)) TLGAME.open(id,{from:'pavilion'}); }catch(e){ console.error('game',e); } return; }
- if(a==='mix'){ K.closeAll(); try{ TLREVIEW.startMix(); }catch(e){ console.error('Daily Mix',e); } return; }
+ if(a==='mix'){ const r=window.TL_SPACED&&TL_SPACED.round(); if(r) K.round(r); return; }
  if(a==='jokes'){ try{ window.tlJokeBook(); }catch(e){ console.error('Joke Book',e); } return; }   /* the Joke Book's one door (it was only on the old home) */
  if(a==='kq'||a==='kqk') return kqOpen(a==='kqk'?{kodesh:true}:undefined);
  if(a==='tg'){ G.v='tg'; return gDraw(); }
