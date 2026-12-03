@@ -12,8 +12,8 @@ const Q = new URLSearchParams(location.search), AUTO = Q.has('auto'), FLAT = Q.h
 const SLOW = Math.max(1, Number(Q.get('slow')) || 1);   /* ?slow=2: every move twice as long (the look harness, on a slow software GPU) */
 const U = 0.18, SLAB = 10 * U, LEAD_MS = 1100;   /* the pegs open as the wagon stops (the voice reads the order meanwhile) */
 /* five orders a visit: three digits, one with a 0 place; the made-up boy (?auto=1) always gets the same five so his pictures compare */
-function makeOrders() { if (AUTO) return [352, 407, 861, 239, 574]; const out = [], R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
-  while (out.length < 5) { let h = R(1, 9), t = R(0, 9), o = R(0, 9); if (out.length === 1) { if (Math.random() < 0.5) t = 0; else o = 0; } if (t === o) continue; const n = h * 100 + t * 10 + o; if (out.indexOf(n) < 0) out.push(n); }
+function makeOrders() { if (AUTO) return [352, 407, 861, 239, 574, 618]; const out = [], R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  while (out.length < 6) { let h = R(1, 9), t = R(1, 9), o = R(1, 9);   /* six loads lay the arch's six courses; one order a visit has a 0 place */ if (out.length === 1) { if (Math.random() < 0.5) t = 0; else o = 0; } if (t === o) continue; const n = h * 100 + t * 10 + o; if (out.indexOf(n) < 0) out.push(n); }
   return out; }
 const ORDERS = makeOrders();
 const LOG = []; const log = (k, v) => LOG.push(Object.assign({ t: Math.round(performance.now()), k }, v || {}));
@@ -54,7 +54,7 @@ function ashlarCanvas(n) {   /* coursed walling: two courses of two blocks a til
       x.fillStyle = 'rgba(238,226,204,.95)'; x.fillRect(X, Y, n / 2, m); x.fillRect(X, Y, m, h);
       x.fillStyle = 'rgba(120,88,52,.35)'; x.fillRect(X + m, Y + h - m * 1.6, n / 2 - m, m * 0.8); } }
   return c; }
-function grassCanvas(n) { return paint(n, [150, 168, 92], [70, 70, 40], [[3, 0.6], [12, 0.45], [64, 0.3], [256, 0.3]]); }
+function grassCanvas(n) { const c = paint(n, [150, 168, 92], [80, 76, 44], [[3, 0.6], [12, 0.5], [64, 0.35], [256, 0.3]]), x = c.getContext('2d'); for (let i = 0; i < n * 2; i++) { x.fillStyle = rnd() < 0.5 ? 'rgba(96,112,52,.35)' : 'rgba(214,200,140,.3)'; x.fillRect(rnd() * n, rnd() * n, 2, 2 + rnd() * 3); } return c; }
 function canvasCloth(n) { const c = paint(n, [246, 236, 214], [26, 26, 26], [[4, 0.4], [128, 0.4]]), x = c.getContext('2d');
   for (let i = 0; i < n; i += 4) { x.fillStyle = 'rgba(160,140,110,.07)'; x.fillRect(i, 0, 1, n); x.fillRect(0, i, n, 1); } return c; }
 function skyCanvas() { const c = cv(16, 512), x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 512);
@@ -126,15 +126,21 @@ function cobbleCanvas(n) { const c = paint(n, [178, 152, 116], [34, 30, 24], [[4
     for (const ox of [0, -n, n]) { const g = x.createRadialGradient(cx + ox - rw * 0.3, cy - rh * 0.4, 1, cx + ox, cy, rw); g.addColorStop(0, 'rgba(222,202,168,.9)'); g.addColorStop(0.75, 'rgba(196,170,132,.9)'); g.addColorStop(1, 'rgba(140,114,82,.6)');
       x.fillStyle = g; x.beginPath(); x.ellipse(cx + ox, cy, rw, rh, 0, 0, Math.PI * 2); x.fill(); } }
   return c; }
-const cob = new THREE.MeshStandardMaterial({ map: tex(cobbleCanvas(512), [20, 1]), roughness: 0.95, polygonOffset: true, polygonOffsetFactor: -1 });
+const cob = new THREE.MeshStandardMaterial({ map: tex(cobbleCanvas(1024), [20, 1]), roughness: 0.95, polygonOffset: true, polygonOffsetFactor: -1 });
 const road = mesh(new THREE.PlaneGeometry(48, 2.6), cob, -6, 0.004, -0.4, false); road.rotation.x = -Math.PI / 2;
 
 /* the hills, the new quarter going up (houses with flat roofs, parapets, roof beams, a dome here and there, some half built), the old city's wall beyond */
 function hill(x, z, r, h, mat) { const g = new THREE.SphereGeometry(r, 48, 16, 0, Math.PI * 2, 0, Math.PI / 2); const m = mesh(g, mat, x, 0, z, false); m.scale.y = h / r; return m; }
-const hillMat = new THREE.MeshStandardMaterial({ map: tex(grassCanvas(512), [6, 3]), roughness: 1 });
+const hillMat = new THREE.MeshStandardMaterial({ map: tex(grassCanvas(1024), [10, 5]), roughness: 1 });
 hill(-70, -175, 80, 20, hillMat); hill(60, -190, 90, 26, hillMat); hill(0, -235, 110, 34, hillMat);
+{ const trunk = [], crown = [], ball = new THREE.IcosahedronGeometry(1, 1), cube = new THREE.BoxGeometry(1, 1, 1); for (let i = 0; i < 70; i++) { const x = -120 + rnd() * 240, z = -70 - rnd() * 120; if (Math.abs(x) < 30 && z > -110) continue;   /* olive trees on the hills */
+    const gy = Math.max(0, ...[[-70, -175, 80, 20], [60, -190, 90, 26], [0, -235, 110, 34]].map(([hx, hz, r, h]) => { const d = Math.hypot(x - hx, z - hz) / r; return d < 1 ? h * Math.sqrt(1 - d * d) : 0; })), sc = 1.4 + rnd() * 1.2;
+    trunk.push([cube, V(x, gy + sc * 0.6, z), null, V(0.35 * sc, sc * 1.4, 0.35 * sc)]); crown.push([ball, V(x, gy + sc * 1.7, z), E(rnd(), rnd(), 0), V(sc * 1.4, sc * 1.0, sc * 1.3)]); }
+  merged(trunk, new THREE.MeshStandardMaterial({ color: 0x6b5236, roughness: 1 })); merged(crown, new THREE.MeshStandardMaterial({ color: 0x7d8a52, roughness: 1, flatShading: true })); }
 const holeMat = new THREE.MeshStandardMaterial({ map: T.wood, color: 0xc89a6a, roughness: 0.9 });   /* wooden shutters and doors */
-const goldMat = new THREE.MeshStandardMaterial({ color: 0xead2a0, roughness: 0.9, vertexColors: true });   /* far stone: no brick pattern at this distance, light and shade do the work */
+function farStone(n) { const c = paint(n, [232, 208, 160], [60, 50, 34], [[2, 0.5], [8, 0.5], [32, 0.35]]), x = c.getContext('2d'); for (let r = 0; r < 16; r++) { x.fillStyle = 'rgba(120,90,50,.18)'; x.fillRect(0, r * n / 16, n, 1.5); for (let k = 0; k < 8; k++) x.fillRect(k * n / 8 + (r % 2) * n / 16, r * n / 16, 1.5, n / 16); }
+  for (let i = 0; i < 40; i++) { const g = x.createLinearGradient(0, 0, 0, n); const px = rnd() * n; g.addColorStop(0, 'rgba(110,80,40,0)'); g.addColorStop(1, 'rgba(110,80,40,.18)'); x.fillStyle = g; x.fillRect(px, rnd() * n * 0.5, 2 + rnd() * 6, n); } return c; }
+const goldMat = new THREE.MeshStandardMaterial({ map: tex(farStone(256)), color: 0xfff1d8, roughness: 0.9, vertexColors: true });   /* far stone: no brick pattern at this distance, light and shade do the work */
 const shadeMat = new THREE.MeshStandardMaterial({ color: 0x6d5236, roughness: 1 });
 const unit = new THREE.BoxGeometry(1, 1, 1), hs = [], ws = [], vs = [], ts = [];
 const dome = new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2);
@@ -155,11 +161,11 @@ for (let i = 0; i < 24; i++) { const x = -48 + i * 4.2 + rnd() * 1.4, z = -38 - 
 merged(tw, shadeMat);
 /* the old city on the far hill: a wall that steps with the ground, towers standing out from it, a great gate, and the city's roofs and domes rising behind it */
 const WZ = -212, WB = 27, gt = [], gc = (k) => new THREE.Color(1, 0.97 - k * 0.06, 0.9 - k * 0.1), shadeParts = [];
-for (let s = 0; s < 6; s++) { const x0 = -75 + s * 25, hh = 7 + (s % 2) * 1.5; gt.push([unit, V(x0 + 12.5, WB + hh / 2, WZ), null, V(25.2, hh, 3), gc(0)]); for (let x = x0 + 0.8; x < x0 + 25; x += 2.2) gt.push([unit, V(x, WB + hh + 0.55, WZ + 1.1), null, V(1.1, 1.1, 0.7), gc(0)]); }
+for (let s = 0; s < 6; s++) { const x0 = -75 + s * 25, hh = 7 + (s % 2) * 1.5; gt.push([unit, V(x0 + 12.5, WB + (hh - 8) / 2, WZ), null, V(25.2, hh + 8, 3), gc(0)]); for (let x = x0 + 0.8; x < x0 + 25; x += 2.2) gt.push([unit, V(x, WB + hh + 0.55, WZ + 1.1), null, V(1.1, 1.1, 0.7), gc(0)]); }
 for (let i = 0; i < 8; i++) { const x = -66 + i * 19 + (rnd() - 0.5) * 3, h = 11 + rnd() * 6, tw2 = 4.5 + rnd() * 2; if (Math.abs(x) < 8) continue;
-  gt.push([unit, V(x, WB + h / 2, WZ + 2.2), null, V(tw2, h, tw2), gc(1)]); for (const mx of [-1, 0, 1]) gt.push([unit, V(x + mx * tw2 * 0.36, WB + h + 0.6, WZ + 2.2 + tw2 / 2 - 0.3), null, V(tw2 * 0.22, 1.2, 0.6), gc(1)]);
+  gt.push([unit, V(x, WB + (h - 8) / 2, WZ + 2.2), null, V(tw2, h + 8, tw2), gc(1)]);   /* the tower runs down into the hill */ for (const mx of [-1, 0, 1]) gt.push([unit, V(x + mx * tw2 * 0.36, WB + h + 0.6, WZ + 2.2 + tw2 / 2 - 0.3), null, V(tw2 * 0.22, 1.2, 0.6), gc(1)]);
   shadeParts.push([unit, V(x, WB + h * 0.7, WZ + 2.2 + tw2 / 2 + 0.01), null, V(0.5, 1.4, 0.05)]); }   /* arrow slits */
-for (const sx of [-1, 1]) gt.push([unit, V(sx * 5.5, WB + 7.5, WZ + 2.6), null, V(5, 15, 6), gc(1)]);   /* the great gate's two towers */
+for (const sx of [-1, 1]) gt.push([unit, V(sx * 5.5, WB + 3.5, WZ + 2.6), null, V(5, 23, 6), gc(1)]);   /* the great gate's two towers */
 gt.push([unit, V(0, WB + 10.5, WZ + 1.2), null, V(6.2, 3, 3.4), gc(0)]); shadeParts.push([unit, V(0, WB + 3.6, WZ + 1.6), null, V(4.2, 7.2, 0.2)], [dome, V(0, WB + 7.2, WZ + 1.65), null, V(2.1, 2.1, 0.1)]);
 for (let i = 0; i < 40; i++) { const x = -60 + rnd() * 120, z = WZ - 6 - rnd() * 30, h = 6 + rnd() * 10 + (40 - Math.abs(x)) * 0.25, w = 4 + rnd() * 6, k = rnd() * 2;   /* roofs behind the wall, higher toward the middle */
   gt.push([unit, V(x, WB + h / 2, z), null, V(w, h, w * 0.8), gc(k)]); if (rnd() < 0.25) gt.push([dome, V(x, WB + h, z), null, V(w * 0.35, w * 0.32, w * 0.35), gc(k)]); }
@@ -175,7 +181,10 @@ function voussoir(i) {   /* one wedge of the ring, its joints pointing at the ar
   const g0 = 0.012, a0 = Math.PI * i / NV + g0, a1 = Math.PI * (i + 1) / NV - g0, sh = new THREE.Shape();
   sh.moveTo(Math.cos(a0) * AR, Math.sin(a0) * AR); sh.lineTo(Math.cos(a0) * RO, Math.sin(a0) * RO); sh.absarc(0, 0, RO, a0, a1, false); sh.lineTo(Math.cos(a1) * AR, Math.sin(a1) * AR); sh.absarc(0, 0, AR, a1, a0, true);
   const g = new THREE.ExtrudeGeometry(sh, { depth: DEP + (i === 6 ? 0.08 : 0), bevelEnabled: true, bevelSize: 0.025, bevelThickness: 0.025, bevelSegments: 1, curveSegments: 4 });
-  g.translate(0, SPRING, -(DEP + (i === 6 ? 0.08 : 0)) / 2); const uv = g.attributes.uv; for (let k = 0; k < uv.count; k++) uv.setXY(k, uv.getX(k) / 1.2, uv.getY(k) / 1.2); return g; }
+  g.translate(0, SPRING, -(DEP + (i === 6 ? 0.08 : 0)) / 2); const uv = g.attributes.uv; let u0 = 1e9, u1 = -1e9, v0 = 1e9, v1 = -1e9;
+  for (let k = 0; k < uv.count; k++) { u0 = Math.min(u0, uv.getX(k)); u1 = Math.max(u1, uv.getX(k)); v0 = Math.min(v0, uv.getY(k)); v1 = Math.max(v1, uv.getY(k)); }
+  for (let k = 0; k < uv.count; k++) uv.setXY(k, (uv.getX(k) - u0) / (u1 - u0 || 1), (uv.getY(k) - v0) / (v1 - v0 || 1));   /* each wedge is one dressed stone */
+  return g; }
 function laidRow(r) {
   const y = rowY(r), parts = [], yy = y - SPRING;
   const inner = r < 7 ? AR : Math.sqrt(Math.max(0, RO * RO - Math.min(RO, yy + CH / 2) ** 2)) + 0.03;   /* the walling stops at the ring's back */
@@ -216,7 +225,7 @@ const REACH = 4.3, TIP_Y = 1.6;
   merged(bp, M.wood, boom); }
 const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1, 6), M.rope); boom.add(rope);
 const hook = new THREE.Group(); boom.add(hook);
-const ring = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.04, 8, 16), M.iron); hook.add(ring);
+const ring = new THREE.Group(); hook.add(ring); { const blk = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.32, 0.16), M.wood); blk.position.y = 0.16; ring.add(blk); const hk = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.035, 8, 16, Math.PI * 1.5), new THREE.MeshStandardMaterial({ color: 0x8a8076, roughness: 0.45, metalness: 0.6 })); hk.rotation.z = Math.PI * 0.75; hk.position.y = -0.1; ring.add(hk); }
 const drumRope = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1, 6), M.rope); scene.add(drumRope);
 { const a = V(DRUM.x - 0.2, DRUM.y + 0.3, DRUM.z), b = MAST.clone(); drumRope.position.copy(a).add(b).multiplyScalar(0.5); drumRope.scale.y = a.distanceTo(b); drumRope.quaternion.setFromUnitVectors(V(0, 1, 0), b.clone().sub(a).normalize()); }
 let hookY = 0.9;   /* the hook's height in the boom's frame (the mast top is 0) */
@@ -306,7 +315,7 @@ function setOpen(on) { ui.classList.toggle('open', on); ui.querySelectorAll('but
 function mark() { ui.querySelectorAll('[data-k]').forEach((b) => b.setAttribute('aria-pressed', String(!!cur && Number(b.dataset.n) === cur.n[b.dataset.k]))); }
 
 /* ---------------- one order ---------------- */
-let cur = null, busy = false; const anims = [];
+let cur = null, busy = false; const STATS = { right: 0, first: 0 }; const anims = [];
 function tween(ms, fn, done) { anims.push({ t0: performance.now(), ms: (CALM ? Math.min(ms, 120) : ms) * SLOW, fn, done }); }
 const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 const GEO = { h: G.slab, t: G.beam, o: G.block }, MAT = { h: M.slab, t: M.beam, o: M.block };
@@ -314,7 +323,7 @@ function setCount(k, n) {
   if (!cur || busy) return; const w = cur.w, list = w.pieces[k]; n = Math.max(0, Math.min(9, n)); if (n === list.length) return;
   if (cur.help) clearHelp();
   while (list.length > n) { const m = list.pop(); const from = m.position.clone(); tween(220, (p) => { m.position.lerpVectors(from, V(from.x, from.y + 1.0, from.z), p); m.scale.setScalar(Math.max(0.001, 1 - p)); }, () => w.load.remove(m)); }
-  while (list.length < n) { const i = list.length, m = new THREE.Mesh(GEO[k], MAT[k]); pose(m, k);
+  while (list.length < n) { const i = list.length, m = new THREE.Mesh(GEO[k], MAT[k]); pose(m, k); m.add(new THREE.LineSegments(EDGES[k], pieceEdge));
     m.castShadow = m.receiveShadow = !FLAT; const to = seat(k, i); w.g.updateMatrixWorld(true); const from = w.load.worldToLocal(STACK[k].clone().add(V(0, 1.2, 0))); m.position.copy(from); w.load.add(m); list.push(m);
     tween(240 + i * 22, (p) => { const e = ease(p); m.position.lerpVectors(from, to, e); m.position.y += Math.sin(p * Math.PI) * 1.2; }, () => { m.position.copy(to); }); }
   cur.n[k] = n; sfx('game-sfx-stone-' + (1 + (n % 3)), 0.55); mark(); log('peg', { place: k, n });
@@ -335,14 +344,15 @@ const PLACE = { h: ['hundred', 'hundreds'], t: ['ten', 'tens'], o: ['one', 'ones
 const by = (k, n) => n + ' ' + PLACE[k][n === 1 ? 0 : 1];
 function digits(n) { return { h: Math.floor(n / 100), t: Math.floor(n / 10) % 10, o: n % 10 }; }
 const ghostMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.6, depthWrite: false }), edgeMat = new THREE.LineBasicMaterial({ color: 0x7a2600, transparent: true, opacity: 0.95 });
+const pieceEdge = new THREE.LineBasicMaterial({ color: 0x5a3a1c, transparent: true, opacity: 0.75 });   /* each piece's own outline: the count can be read from any angle */
 const EDGES = { h: new THREE.EdgesGeometry(G.slab), t: new THREE.EdgesGeometry(G.beam), o: new THREE.EdgesGeometry(G.block) };
 const glowMat = {}; ['h', 't', 'o'].forEach((k) => { glowMat[k] = MAT[k].clone(); glowMat[k].color = new THREE.Color(0xffb27a); glowMat[k].emissive = new THREE.Color(0xff5a00); glowMat[k].emissiveIntensity = 0.55; });
 function clearHelp() { const w = cur.w; (cur.ghosts || []).forEach((g) => w.load.remove(g)); cur.ghosts = []; ['h', 't', 'o'].forEach((k) => w.pieces[k].forEach((m) => { m.material = MAT[k]; }));
   why.classList.remove('on'); slip.classList.remove('help'); cur.help = false; }
 function check() {
-  if (!cur || busy) return; const g = built(); if (!g) return;   /* an empty wagon is not an answer */
+  if (!cur || busy) return; const g = built(); if (!g) { sfx('game-sfx-soft-miss', 0.4); say('Tap the pegs to load the wagon.'); ui.classList.remove('nudge'); void ui.offsetWidth; ui.classList.add('nudge'); return; }   /* an empty wagon is not an answer */
   const ok = g === cur.want, ms = Math.round(performance.now() - (cur.open || cur.shown)); log('answer', { n: cur.want, g, ok, ms, retry: cur.tries > 0 }); setOpen(false);
-  if (ok) { if (cur.help) clearHelp(); sfx('game-sfx-sparkle', 0.6); cur.done = true; const w = cur.w; send(w, true); return; }   /* a load he fixed is laid too; the order still comes back later */
+  if (ok) { STATS.right++; if (!cur.tries) STATS.first++; if (cur.help) clearHelp(); sfx('game-sfx-sparkle', 0.6); cur.done = true; const w = cur.w; send(w, true); return; }   /* a load he fixed is laid too; the order still comes back later */
   busy = true; sfx('game-sfx-soft-miss', 0.6); cur.tries++;
   /* WHY, as a picture on his own wagon: the pieces too many glow and the pieces missing stand as pale outlines in their places; the slip names each digit's place.
      A miss lays no stone; he fixes it himself; the same order comes back three loads later. */
@@ -353,7 +363,7 @@ function check() {
   const off = ['h', 't', 'o'].filter((k) => want[k] !== cur.n[k]);
   why.innerHTML = ['h', 't', 'o'].map((k) => '<span class="' + (off.indexOf(k) >= 0 ? 'off' : '') + '">' + PLACE[k][1] + '</span>').join('');
   why.classList.add('on'); slip.classList.add('help');
-  say(words(cur.want) + ' is ' + by('h', want.h) + ', ' + by('t', want.t) + ' and ' + by('o', want.o) + '. Fix the ' + off.map((k) => PLACE[k][1]).join(' and ') + '.');
+  say(words(cur.want) + ' is ' + by('h', want.h) + ', ' + by('t', want.t) + ' and ' + by('o', want.o) + '. Fix the ' + (off.length > 2 ? 'hundreds, tens and ones' : off.map((k) => PLACE[k][1]).join(' and ')) + '.');
   setTimeout(() => { busy = false; setOpen(true); log('open', { n: cur.want, retry: true }); if (AUTO) autoplay(); }, (CALM ? 600 : 2400) * SLOW);
 }
 /* the wagon goes to the hoist; once the sling takes its load it rolls away, and the next order's wagon is already on its way in */
@@ -391,13 +401,13 @@ function finish() {   /* the orders are out: the master sets the keystone, the c
   let d = 0; while (course.length < COURSE_ROWS) { const r = laidRow(course.length); course.push(r); r.visible = false; setTimeout(() => { r.visible = true; settle(r, 500); sfx('game-sfx-stone-3', 0.6); }, d * SLOW); d += 450; }
   setTimeout(() => { puff(V(0, SPRING + RO + 0.2, -9.5), 10); sfx('game-sfx-sparkle', 0.7);
     const y0 = centering.position.y; tween(1100, (p) => { centering.position.y = y0 - 3.4 * ease(p); }, () => { centering.visible = false; puff(V(0, 0.3, -8.6), 8); sfx('game-jingle-start', 0.5);
-      const end = document.getElementById('end'); if (end) { end.innerHTML = '<b>The gate arch is closed</b><span class="sub">It stands on its own stones.</span>' + window.TLK.main('Load again', 'data-again="1"'); end.classList.add('on'); } }); }, (d + 500) * SLOW);
+      const end = document.getElementById('end'); if (end) { end.innerHTML = '<b>The gate arch is closed</b><span class="sub">' + STATS.right + ' loads right, ' + STATS.first + ' the first time. It stands on its own stones.</span>' + window.TLK.main('Load again', 'data-again="1"'); end.classList.add('on'); } }); }, (d + 500) * SLOW);
   CAM.end = true;
 }
 /* stone dust where a course comes down */
 const dusts = [];
-function puff(at, n) { if (CALM) return; for (let i = 0; i < n; i++) { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: cTex, color: 0xf3e2c0, transparent: true, opacity: 0.8, depthWrite: false }));
-  m.position.copy(at).add(V((rnd() - 0.5) * 2.4, rnd() * 0.3, (rnd() - 0.5) * 0.8)); m.scale.set(0.9, 0.5, 1); scene.add(m); const v = V((rnd() - 0.5) * 0.02, 0.008 + rnd() * 0.01, 0); dusts.push({ m, v, life: 0 }); } }
+function puff(at, n) { if (CALM) return; for (let i = 0; i < n; i++) { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: cTex, color: 0xf3e2c0, transparent: true, opacity: 0.55, depthWrite: false }));
+  m.position.copy(at).add(V((rnd() - 0.5) * 2.4, rnd() * 0.3, (rnd() - 0.5) * 0.8)); m.scale.set(0.6, 0.32, 1); scene.add(m); const v = V((rnd() - 0.5) * 0.01, 0.003 + rnd() * 0.004, 0); dusts.push({ m, v, life: 0 }); } }
 document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-again]')) location.reload(); });
 ui.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || b.disabled) return; if (b.dataset.check) return check(); setCount(b.dataset.k, Number(b.dataset.n)); });
 /* a tap on a piece on the wagon takes that piece back */
@@ -417,8 +427,8 @@ function autoplay() { const n = cur.want, miss = cur.tries === 0 && autoN++ === 
 
 /* ---------------- frame ---------------- */
 const CAM = { x: 0, f: 0, goal: 0, end: false };   /* the phone camera follows the work; on a miss both sizes move in on his wagon (f), at the end on the arch */
-const VIEWS = { wide: { pos: V(0.8, 4.6, 14.6), look: V(1.0, 2.8, -6.5), help: [V(0, 3.4, 8.2), V(0, 1.9, -0.4)], end: [V(0.6, 3.6, 5.5), V(0, 3.6, -9.5)] },
-  tall: { help: [V(0, 4.6, 13), V(0, 1.7, -0.4)], end: [V(0, 4.4, 9.5), V(0, 3.6, -9.5)] } };
+const VIEWS = { wide: { pos: V(0.8, 4.6, 14.6), look: V(1.0, 2.8, -6.5), help: [V(0, 3.6, 9.6), V(0, 1.3, -0.4)], end: [V(0.6, 4.5, 6.8), V(0, 4.0, -9.5)] },
+  tall: { help: [V(-0.3, 5.2, 17.5), V(-0.3, 1.0, -0.4)], end: [V(0, 4.8, 10.5), V(0, 3.9, -9.5)] } };
 const _p = V(0, 0, 0), _l = V(0, 0, 0);
 function size() { const w = innerWidth, h = innerHeight, tall = h > w, vw = tall ? VIEWS.tall : VIEWS.wide; renderer.setSize(w, h); camera.aspect = w / h; camera.fov = tall ? 54 : 40;
   if (tall) { _p.set(CAM.x, 7.0, 21); _l.set(CAM.x, 2.2, -5); } else { _p.copy(vw.pos); _l.copy(vw.look); }
@@ -431,9 +441,9 @@ const t0 = performance.now(); let frames = 0, fpsT = t0; const fps = [];
 function frame(now) {
   for (let i = anims.length - 1; i >= 0; i--) { const a = anims[i], p = Math.min(1, (now - a.t0) / a.ms); a.fn(p); if (p >= 1) { anims.splice(i, 1); if (a.done) a.done(); } }
   const t = (now - t0) / 1000;
-  { let ch = false; const ct = CAM.t; CAM.t = now; if (innerHeight > innerWidth) { camGoal = hoistBusy ? 4.2 : -0.2; if (Math.abs(CAM.x - camGoal) > 0.01) { CAM.x += (camGoal - CAM.x) * Math.min(1, (now - (ct || now)) / (330 * SLOW)); ch = true; } }
+  { let ch = false; const ct = CAM.t; CAM.t = now; if (innerHeight > innerWidth) { camGoal = hoistBusy && !(cur && !cur.done) ? 4.2 : -0.2;   /* his own wagon first; the hoist only when nothing is being loaded */ if (Math.abs(CAM.x - camGoal) > 0.01) { CAM.x += (camGoal - CAM.x) * Math.min(1, (now - (ct || now)) / (330 * SLOW)); ch = true; } }
     const fg = CAM.end || (cur && cur.tries > 0 && !cur.done) ? 1 : 0; if (Math.abs(CAM.f - fg) > 0.002) { CAM.f += Math.sign(fg - CAM.f) * Math.min(Math.abs(fg - CAM.f), (now - (ct || now)) / (700 * SLOW)); ch = true; } if (ch) size(); }
-  for (let i = dusts.length - 1; i >= 0; i--) { const d = dusts[i]; d.life += 1 / (60 * SLOW); d.m.position.add(d.v); d.m.scale.multiplyScalar(1.01); d.m.material.opacity = 0.8 * (1 - d.life); if (d.life >= 1) { scene.remove(d.m); d.m.material.dispose(); dusts.splice(i, 1); } }
+  for (let i = dusts.length - 1; i >= 0; i--) { const d = dusts[i]; d.life += Math.min(0.1, (now - (d.t || now)) / (1100 * SLOW)); d.t = now; d.m.position.add(d.v); d.m.scale.multiplyScalar(1.01); d.m.material.opacity = 0.55 * (1 - d.life); if (d.life >= 1) { scene.remove(d.m); d.m.material.dispose(); dusts.splice(i, 1); } }
   ghostMat.opacity = 0.6 + 0.2 * Math.sin(t * 5); edgeMat.opacity = 0.8 + 0.2 * Math.sin(t * 5);
   if (!CALM) { const pa = awnGeo.attributes.position; for (let i = 0; i < pa.count; i++) { const x = awnBase[i * 3], y = awnBase[i * 3 + 1]; pa.setZ(i, Math.sin(t * 1.6 + x * 1.3 + y * 0.8) * 0.06 * (1 + y)); } pa.needsUpdate = true;
     clouds.forEach((c, i) => { c.position.x += 0.012 * (1 + i % 3); if (c.position.x > 200) c.position.x = -200; }); }
