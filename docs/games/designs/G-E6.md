@@ -82,7 +82,7 @@ The game runs from **SS.GEO.L02.01** (its first rung) to **SS.HIST.L09.02** (its
   - The other direction is drilled too: "Land on the peninsula".
 - **Word cards are capped:** at most 1 item in 6 of a round, and at most 3 different cards per level.
 - **A GEO level masters its rung only if no more than 2 of its 15 pack questions are lesson-only.** By the first count below, every GEO rung passes. A GEO rung that fails when the bank is built becomes evidence-only, and the page is updated.
-- **HIST and JHIST rungs** (BOTH rows) are evidence-only. The game does its half: the order, the years, the places, and who went where. Their other fact and "why" questions stay with the lesson, which is where the rung is mastered. The table shows how much of each rung the game does.
+- **HIST and JHIST rungs** (BOTH rows) are evidence-only, and they get no word cards at all: their "Word" count in the table is the part that stays with the lesson. The game does its half: the order, the years, the places, and who went where. Their other fact and "why" questions stay with the lesson, which is where the rung is mastered. The table shows how much of each rung the game does.
 
 **The bank file** (`src/GameMapsBank.js`, built at gate 3) lists every one of these pack questions with its game form, or "lesson only: <reason>". A test fails if a pack question for a game rung is missing from the bank, or if a GEO level breaks the rule above.
 
@@ -90,12 +90,12 @@ The game runs from **SS.GEO.L02.01** (its first rung) to **SS.HIST.L09.02** (its
 - "Landing" counts where, which way, when, order, how far, and who went where.
 - "Word" counts the GEO meaning questions that will be turned into landings, then the true word cards that are left.
 
-| Rung | Landing | Word (GEO: becomes a landing / left as a card) | Lesson only |
+| Rung | Landing | Word (GEO rungs: becomes a landing / left as a card. HIST and JHIST rungs: stays with the lesson, never a card in the game) | Lesson only |
 |---|---|---|---|
 | GEO.L02.01 directions | 14 (heading 9, relate 3, order 2) | 1 / 0 | 0 |
 | GEO.L02.02 map keys | 3 | 12 / 2 ("What does a label tell you?", "Why a key?") | 1 |
 | HIST.L02.01 calendar | 10 (on the year wheel) | 5 (months and days: landings on the wheel) | 0 |
-| GEO.L03.01 continents and oceans | 9 | 6 / 2 ("How many continents?", "How many oceans?") | 0 |
+| GEO.L03.01 continents and oceans | 9 | 6 / 4 (how many continents and land-or-water in B1; how many oceans and salt-or-fresh in B2: 2 per level) | 0 |
 | GEO.L03.02 land and water | 1 | 13 / 0 (every one is a landform landing) | 1 |
 | GEO.L03.03 globe and map | 4 | 10 / 3 (flat or round, which to carry) | 1 |
 | COMM.L03.01 kehillos | 9 | 4 | 2 |
@@ -126,7 +126,7 @@ The game runs from **SS.GEO.L02.01** (its first rung) to **SS.HIST.L09.02** (its
 | JHIST.L08.02 expulsions | 7 | 6 | 2 |
 | JHIST.L08.03 Poland and Lithuania | 11 | 4 | 0 |
 | HIST.L08.02 coming to America | 4 | 9 | 2 |
-| HIST.L08.03 World War I | 7 | 8 | 0 |
+| HIST.L08.03 World War I | 7 | 6 | 2 (trenches, Veterans Day) |
 | HIST.L09.01 World War II | 7 | 7 | 1 |
 | JHIST.L09.02 State of Israel | 11 | 4 | 0 |
 | HIST.L09.02 Cold War | 5 | 9 | 1 |
