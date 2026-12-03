@@ -64,7 +64,7 @@ function server() {
   }));
   /* root, tail and flip finds and counts: exactly the words whose aim in the game puts them there */
   const AIMS = {}; L.forEach(l => l.items.forEach(d => { if (d[0] === 'aim') (AIMS[strip(d[1])] = AIMS[strip(d[1])] || {})[d[3]] = d[2]; }));
-  const BYQ = [[/them tail/, 'tails', 'them or their'], [/hook tail/, 'tails', 'his or its'], [/the say root/, 'roots', 'say'], [/the call root/, 'roots', 'call'], [/the create root/, 'roots', 'create'], [/the flip/, 'times', 'it happened'], [/the my tail/, 'tails', 'my'], [/the our tail/, 'tails', 'our'], [/the your \(all\) tail/, 'tails', 'your (all)'],
+  const BYQ = [[/them tail/, 'tails', 'them or their'], [/hook tail/, 'tails', 'his or its'], [/the say root/, 'roots', 'say'], [/the call root/, 'roots', 'call'], [/the create root/, 'roots', 'create'], [/the flip/, 'times', 'it happened'], [/the my tail/, 'tails', 'my'], [/the our tail/, 'tails', 'our'], [/means "your, all of you"/, 'tails', 'your (all of you)'],
     [/I-did ending/, 'doers', 'I did'], [/we-did ending/, 'doers', 'we did'], [/say he or it will/, 'doers', 'he or it will'], [/say I will/, 'doers', 'I will'], [/road to Charan/, 'road', null]];
   L.forEach(l => l.items.forEach(d => {
     if (d[0] !== 'find' && d[0] !== 'count') return;
@@ -95,9 +95,9 @@ function server() {
     'LK.CHU.L03.02': { 'למינו': 'his or its', 'אתו': 'his or its', 'מלאכתו': 'his or its', 'אתם': ['them or their', 'them'], 'להם': ['them or their', 'to them'] },
     'LK.CHU.L03.03': { 'ויאמר': 'it happened', 'ותוצא': ['it happened', 'and it brought out'], 'וירא': ['it happened', 'and He saw'], 'ויקרא': 'it happened', 'ויהי': 'it happened', 'יהי': 'let it be', 'תוצא': 'let it be' },   /* יִהְיֶה is in its no-flip bin as "it will be", not "let it be" */
     'LK.CHU.L03.07': { 'פרי': 'fruit', 'זרע': 'a seed', 'אחד': 'one' },   /* its pairs and board; עץ, מים again */
-    'LK.CHU.L04.02': { 'אחי': 'my', 'בני': 'my', 'אבי': 'my', 'אחיך': 'your (one)', 'אביך': 'your (one)', 'אחינו': 'our', 'אבינו': 'our', 'בשרנו': 'our', 'אחיכם': 'your (all)', 'אביכם': 'your (all)', 'אביהם': 'them or their', 'שניהם': 'them or their' },   /* its whose-sorts and board (Hei-Mem = their) */
+    'LK.CHU.L04.02': { 'אחי': 'my', 'בני': 'my', 'אבי': 'my', 'אחיך': 'your (one person)', 'אביך': 'your (one person)', 'אחינו': 'our', 'אבינו': 'our', 'בשרנו': 'our', 'אחיכם': 'your (all of you)', 'אביכם': 'your (all of you)', 'אביהם': 'them or their', 'שניהם': 'them or their' },   /* its whose-sorts and board (Hei-Mem = their) */
     'LK.CHU.L04.03': { 'שמתי': 'I did', 'עשיתי': 'I did', 'ראינו': 'we did', 'שמענו': 'we did', 'אעשרנו': 'I will', 'אעזבך': 'I will', 'יראה': 'he or it will', 'יהיה': 'he or it will', 'תתן': 'you will', 'תלך': 'you will', 'נלכה': 'we will' },   /* its past/future and who sorts; תלך by its Tav front (board) */
-    'LK.CHU.L04.04': { 'ויצא': 'and he went out', 'וילך': 'and he went', 'וילן': 'and he stayed the night', 'ויקח': 'and he took', 'וישם': 'and he put', 'וישכב': 'and he lay down', 'וישבת': 'He rested', 'ויברך': 'and He blessed', 'ויקדש': 'and He made holy', 'מלאכתו': 'His work' }
+    'LK.CHU.L04.04': { 'ויצא': 'and he went out', 'וילך': 'and he went', 'וילן': 'and he stayed the night', 'ויקח': 'and he took', 'וישם': 'and he put', 'וישכב': 'and he lay down', 'וישבת': 'and He rested', 'ויברך': 'and He blessed', 'ויקדש': 'and He made holy' }
   };
   const SMALL = /^(and|the|in|to|from|a) /;
   L.forEach(l => {

@@ -28,10 +28,10 @@ var GS_FAMILY = {
   talk: { name: 'Talk words', stars: ['and said'] },
   num: { name: 'Numbers', stars: ['one'] },
   roots: { name: 'The Roots', stars: ['say', 'call', 'create'] },   /* chapter 2: each root star shows its three letters and its meaning */
-  tails: { name: 'The Tails', stars: ['his or its', 'them or their', 'her or its', 'my', 'your (one)', 'our', 'your (all)'] },   /* chapter 3 adds my, your, our, your-all (L04.02) */
+  tails: { name: 'The Tails', stars: ['his or its', 'them or their', 'her or its', 'my', 'your (one person)', 'our', 'your (all of you)'] },   /* chapter 3 adds my, your, our, your-all (L04.02) */
   doers: { name: 'The Doers', stars: ['I did', 'we did', 'I will', 'he or it will', 'you will', 'we will'] },   /* L04.03: past shows who at the end, future at the front */
   road: { name: 'The Road to Charan', stars: ['and he went out', 'and he went', 'and he stayed the night', 'and he took', 'and he put', 'and he lay down'] },   /* L04.04: Bereishis 28:10-11 */
-  shabbos: { name: 'The Seventh Day', stars: ['He rested', 'and He blessed', 'and He made holy', 'His work'] },   /* L04.04 */
+  shabbos: { name: 'The Seventh Day', stars: ['and He rested', 'and He blessed', 'and He made holy'] },   /* L04.04 */
   times: { name: 'The Two Times', stars: ['it happened', 'let it be'] }   /* not in the sky: the brass time-ring beside the scope (L03.03, the flip) */
 };
 /* Every word he is asked is one its rung's lesson (or an earlier one) teaches WITH its meaning (tests/lib/gamestars.js holds the taught list). */
@@ -173,25 +173,25 @@ var GS_BANK = {
   /* C1 All the endings (LK.CHU.L04.02): whose? my, your (one), our, your (all), their. The level asks "Whose is it? Swing to its tail". */
   C1: [
     ['aim', 'אָחִי', 'my', 'tails'], ['aim', 'בְּנִי', 'my', 'tails'], ['aim', 'אָבִי', 'my', 'tails'],
-    ['aim', 'אָחִיךָ', 'your (one)', 'tails'], ['aim', 'אָבִיךָ', 'your (one)', 'tails'],
+    ['aim', 'אָחִיךָ', 'your (one person)', 'tails'], ['aim', 'אָבִיךָ', 'your (one person)', 'tails'],
     ['aim', 'אָחִינוּ', 'our', 'tails'], ['aim', 'אָבִינוּ', 'our', 'tails'], ['aim', 'בְּשָׂרֵנוּ', 'our', 'tails'],
-    ['aim', 'אֲחִיכֶם', 'your (all)', 'tails'], ['aim', 'אֲבִיכֶם', 'your (all)', 'tails'],
+    ['aim', 'אֲחִיכֶם', 'your (all of you)', 'tails'], ['aim', 'אֲבִיכֶם', 'your (all of you)', 'tails'],
     ['aim', 'אֲבִיהֶם', 'them or their', 'tails'], ['aim', 'שְׁנֵיהֶם', 'them or their', 'tails'],
-    ['recall', 'אָבִי', 'my', 'tails'], ['recall', 'אָבִיךָ', 'your (one)', 'tails'], ['recall', 'אָבִינוּ', 'our', 'tails'],
-    ['recall', 'אֲבִיכֶם', 'your (all)', 'tails'], ['recall', 'אֲבִיהֶם', 'them or their', 'tails'],
+    ['recall', 'אָבִי', 'my', 'tails'], ['recall', 'אָבִיךָ', 'your (one person)', 'tails'], ['recall', 'אָבִינוּ', 'our', 'tails'],
+    ['recall', 'אֲבִיכֶם', 'your (all of you)', 'tails'], ['recall', 'אֲבִיהֶם', 'them or their', 'tails'],
     ['find', 'אָחִי · אָחִינוּ · בְּנִי · אֲחִיכֶם', '1,3', 'every word with the my tail'],
     ['find', 'אֲבִיכֶם · אָבִינוּ · אֲבִיהֶם · אָחִינוּ', '2,4', 'every word with the our tail'],
-    ['count', 'אֲחִיכֶם · אָבִיךָ · אֲבִיכֶם · אָבִי', '2', 'How many words have the your (all) tail?']
+    ['count', 'אֲחִיכֶם · אָבִיךָ · אֲבִיכֶם · אָבִי', '2', 'How many words have the tail that means "your, all of you"?']
   ],
   /* C2 Who is doing it (LK.CHU.L04.03): past shows who at the end, future at the front. The level asks "Who is doing it?" (the who-lens first). */
   C2: [
-    ['aim', 'שַׂמְתִּי', 'I did', 'doers'], ['aim', 'עָשִׂיתִי', 'I did', 'doers'], ['aim', 'רָאִינוּ', 'we did', 'doers'], ['aim', 'שָׁמַעְנוּ', 'we did', 'doers'],
+    ['aim', 'שַׂמְתִּי', 'I did', 'doers'], ['aim', 'עָשִׂיתִי', 'I did', 'doers'], ['aim', 'רָאִינוּ', 'we did', 'doers'], ['aim', 'שָׁמָעְנוּ', 'we did', 'doers'],
     ['aim', 'אֲעַשְּׂרֶנּוּ', 'I will', 'doers'], ['aim', 'אֶעֱזָבְךָ', 'I will', 'doers'], ['aim', 'יִרְאֶה', 'he or it will', 'doers'], ['aim', 'יִהְיֶה', 'he or it will', 'doers'],
     ['aim', 'תִּתֵּן', 'you will', 'doers'], ['aim', 'תֵּלֵךְ', 'you will', 'doers'], ['aim', 'נֵלְכָה', 'we will', 'doers'],
     ['recall', 'שַׂמְתִּי', 'I did', 'doers'], ['recall', 'רָאִינוּ', 'we did', 'doers'], ['recall', 'יִרְאֶה', 'he or it will', 'doers'],
     ['recall', 'תִּתֵּן', 'you will', 'doers'], ['recall', 'נֵלְכָה', 'we will', 'doers'],
     ['find', 'תֵּלֵךְ · שַׂמְתִּי · יִרְאֶה · עָשִׂיתִי', '2,4', 'every word with the I-did ending'],
-    ['find', 'שָׁמַעְנוּ · נֵלְכָה · רָאִינוּ · יִהְיֶה', '1,3', 'every word with the we-did ending'],
+    ['find', 'שָׁמָעְנוּ · נֵלְכָה · רָאִינוּ · יִהְיֶה', '1,3', 'every word with the we-did ending'],
     ['count', 'יִרְאֶה · תִּתֵּן · יִהְיֶה · אֲעַשְּׂרֶנּוּ', '2', 'How many words say he or it will?'],
     ['count', 'עָשִׂיתִי · תֵּלֵךְ · אֶעֱזָבְךָ · נֵלְכָה', '1', 'How many words say I will?']
   ],
@@ -199,8 +199,8 @@ var GS_BANK = {
   C3: [
     ['aim', 'וַיֵּצֵא', 'and he went out', 'road'], ['aim', 'וַיֵּלֶךְ', 'and he went', 'road'], ['aim', 'וַיָּלֶן', 'and he stayed the night', 'road'],
     ['aim', 'וַיִּקַּח', 'and he took', 'road'], ['aim', 'וַיָּשֶׂם', 'and he put', 'road'], ['aim', 'וַיִּשְׁכַּב', 'and he lay down', 'road'],
-    ['aim', 'וַיִּשְׁבֹּת', 'He rested', 'shabbos'], ['aim', 'וַיְבָרֶךְ', 'and He blessed', 'shabbos'], ['aim', 'וַיְקַדֵּשׁ', 'and He made holy', 'shabbos'], ['aim', 'מְלַאכְתּוֹ', 'His work', 'shabbos'],
-    ['recall', 'וַיֵּצֵא', 'and he went out', 'road'], ['recall', 'וַיֵּלֶךְ', 'and he went', 'road'], ['recall', 'וַיִּשְׁכַּב', 'and he lay down', 'road'], ['recall', 'וַיְבָרֶךְ', 'and He blessed', 'shabbos'],
+    ['aim', 'וַיִּשְׁבֹּת', 'and He rested', 'shabbos'], ['aim', 'וַיְבָרֶךְ', 'and He blessed', 'shabbos'], ['aim', 'וַיְקַדֵּשׁ', 'and He made holy', 'shabbos'], 
+    ['recall', 'וַיֵּצֵא', 'and he went out', 'road'], ['recall', 'וַיֵּלֶךְ', 'and he went', 'road'], ['recall', 'וַיִּשְׁכַּב', 'and he lay down', 'road'], ['recall', 'וַיְבָרֶךְ', 'and He blessed', 'shabbos'], ['recall', 'וַיִּשְׁבֹּת', 'and He rested', 'shabbos'],
     ['lit', 'וַיֵּצֵא יַעֲקֹב מִבְּאֵר שָׁבַע וַיֵּלֶךְ חָרָנָה', 'and he went', '5'],
     ['lit', 'וַיֵּצֵא יַעֲקֹב מִבְּאֵר שָׁבַע', 'and he went out', '1'],
     ['lit', 'וַיִּפְגַּע בַּמָּקוֹם וַיָּלֶן שָׁם', 'and he stayed the night', '3'],
