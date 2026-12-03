@@ -388,9 +388,10 @@ var GT_BUILD = (function () {
   function lower(w) { return String(w).toLowerCase(); }
   function snap(src) {   /* Snap Stair: flash locks for every word on the door (the snap words and their look-alikes), spelling locks for the snap words */
     var out = [], seen = {};
+    var SN = {}; GT_BANK.T1.concat(GT_BANK.T2).forEach(function (d) { SN[lower(d[1])] = 1; });   /* only real snap words flash; the other look-alikes stay wrong keys */
     src.forEach(function (d) {
       var ws = [lower(d[1]), lower(d[2]), lower(d[3])];
-      ws.forEach(function (w, i) { if (seen[w]) return; seen[w] = 1; var o = ws.filter(function (x, j) { return j !== i; }); out.push(['flash', w, w, o[0], o[1]]); });
+      ws.forEach(function (w, i) { if (seen[w] || !SN[w]) return; seen[w] = 1; var o = ws.filter(function (x, j) { return j !== i; }); out.push(['flash', w, w, o[0], o[1]]); });
     });
     src.forEach(function (d) { var w = lower(d[1]), m = GT_SPELL[w]; if (m && !seen['s:' + w]) { seen['s:' + w] = 1; var C = d[1].charAt(0) !== w.charAt(0) ? function (x) { return x.charAt(0).toUpperCase() + x.slice(1); } : function (x) { return x; }; out.push(['spell', d[1], d[1], C(m[0]), C(m[1]), d[0]]); } });
     return out;

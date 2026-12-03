@@ -14,7 +14,7 @@
   if (!window.TLGAME || window.TLGAME.has('tower')) return;
   (function () {   /* the Snap Stair's flash: the word shows for 1.2 seconds, then the keyhole goes dark (the move itself, so it runs with reduce motion too) */
     var st = document.createElement('style');
-    st.textContent = '@keyframes twfl{0%,80%{opacity:1}100%{opacity:0}}.tw-flash{display:inline-block;font-size:1.5em;font-weight:800;letter-spacing:.03em;animation:twfl 1.5s forwards}';
+    st.textContent = '@keyframes twfl{0%,80%{opacity:1}100%{opacity:0}}.tw-flash{display:inline-block;font-size:2em;font-weight:800;letter-spacing:.03em;animation:twfl 1.5s forwards}';
     document.head.appendChild(st);
   })();
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -53,14 +53,14 @@
   function show0(n) {
     var d = n.d, op = n.op, p;
     if (op === 'end') { p = d[0].split('_'); return { html: esc(p[0]) + '{in}' + esc(p[1]), long: true, tag: 'Snap on the ending', say: d[0].replace('_', ', blank,') }; }
-    if (op === 'endw') return { html: '<b>' + esc(d[0]) + '</b> = ' + esc(d[1]) + ' + {in}', tag: 'Word sum: pull off the ending', say: d[0] + ' is ' + d[1] + ' plus what?' };
-    if (op === 'flash') return { html: '<span class="tw-flash">' + esc(d[0]) + '</span><br>Which one did you see? {in}', tag: 'Catch it in a flash', say: 'Look fast! Which one did you see?' };
+    if (op === 'endw') return { html: '<b>' + esc(d[0]) + '</b> = ' + esc(d[1]) + ' + {in}', long: true, tag: 'Word sum: pull off the ending', say: d[0] + ' is ' + d[1] + ' plus what?' };
+    if (op === 'flash') return { html: '<span class="tw-flash">' + esc(d[0]) + '</span><br>Which one did you see? {in}', long: true, tag: 'Catch it in a flash', say: 'Look fast! Which one did you see?' };
     if (op === 'spell') { p = d[4].split('_'); return { html: esc(p[0]) + '{in}' + esc(p[1]), long: true, tag: 'Spelling lock: which key is spelled right?', say: 'Spell the word ' + d[0] + '. ' + fill(d[4], d[0]) }; }
-    if (op === 'name') return { html: '<b>' + esc(d[0].split(', ').join(' · ')) + '</b><br>They are all {in}', tag: 'Hang the label on the ring', say: d[0] + '. What group are they all in?' };
+    if (op === 'name') return { html: '<b>' + esc(d[0].split(', ').join(' · ')) + '</b><br>They are all {in}', long: true, tag: 'Hang the label on the ring', say: d[0] + '. What group are they all in?' };
     if (op === 'odd') return { html: 'Three keys belong together. Which one does not belong? {in}', long: true, tag: 'Find the lost key', say: 'Which word does not belong with the others?' };
     if (op === 'tile') { p = d[1].split('_'); return { html: '<span style="font-size:1.4em;letter-spacing:.04em">' + esc(p[0]) + '{in}' + esc(p[1]) + '</span><br><small>' + esc(d[2]) + '</small>', tag: 'Cut the missing tile', say: d[0] + '. ' + d[2] + '. Which letters are missing?' }; }
     if (op === 'part') return { html: 'Make a word that means <mark>' + esc(d[0]) + '</mark><br>' + (d[5] === 'suf' ? esc(d[1]) + ' + {in}' : '{in} + ' + esc(d[1])), long: true, tag: 'Join the split key', say: 'Make a word that means ' + d[0] + '. ' + (d[5] === 'suf' ? d[1] + ' plus what?' : 'What plus ' + d[1] + '?') };
-    if (op === 'pmean') return { html: '<b>' + esc(d[0]) + '</b> means {in}', tag: 'Split the key: what does it mean?', say: 'What does ' + d[0] + ' mean?' };
+    if (op === 'pmean') return { html: '<b>' + esc(d[0]) + '</b> means {in}', long: true, tag: 'Split the key: what does it mean?', say: 'What does ' + d[0] + ' mean?' };
     if (op === 'lit') return { html: 'Which one is a saying? It does not mean its own words. {in}', long: true, tag: 'Find the saying', say: 'Which one is a saying?' };
     if (op === 'say') return { html: lit(d[0]) + '<br><b>' + esc(starWord(d[0])) + '</b> means {in}', long: true, tag: 'What the saying really means', say: plain(d[0]) + ' What does it really mean?' };
     if (op === 'twin') { var same = d[1] === 'same'; return { html: '<b>' + esc(d[0]) + '</b> ' + (same ? '=' : '⇄') + ' {in}', tag: same ? 'Twin mirror: the same meaning' : 'Mirror: the opposite', say: same ? 'Twin mirror. Which word means the same as ' + d[0] + '?' : 'Mirror. Which word means the opposite of ' + d[0] + '?' }; }
@@ -68,7 +68,7 @@
     if (op === 'root') return { html: markRoot(d[0], d[1]) + '<br><b>' + esc(d[1]) + '</b> means {in}', long: true, tag: 'Set the gear', say: 'In the word ' + d[0] + ', what does ' + d[1] + ' mean?' };
     if (op === 'rootw') return { html: 'Which word has a root that means <mark>' + esc(d[0]) + '</mark>?<br>{in}', long: true, tag: 'Clock key: find the root', say: 'Which word has a root that means ' + d[0] + '?' };
     if (op === 'pairf') return { html: esc(d[0]) + '<br>What two things are compared? {in}', long: true, tag: 'Light the two lenses', say: d[0] + ' What two things are compared?' };
-    if (op === 'fkind') return { html: 'Which one is a <b>' + esc(d[0]) + '</b>? {in}', tag: d[0] === 'simile' ? 'Lantern lock: find the simile' : 'Lantern lock: find the metaphor', say: 'Which one is a ' + d[0] + '?' };
+    if (op === 'fkind') return { html: 'Which one is a <b>' + esc(d[0]) + '</b>? {in}', long: true, tag: d[0] === 'simile' ? 'Lantern lock: find the simile' : 'Lantern lock: find the metaphor', say: 'Which one is a ' + d[0] + '?' };
     if (op === 'fmean') return { html: esc(d[0]) + '<br>What does it tell you? {in}', long: true, tag: 'What the comparison tells', say: d[0] + ' What does it tell you?' };
     return { text: String(d[0]), say: String(d[0]) };
   }
@@ -117,7 +117,7 @@
     if (op === 'pair') return '<div><b>' + esc(d[1]) + '</b>: ' + (d[0] === 'same' ? 'they mean the same.' : 'they are opposites.') + '</div><div>' + esc(d[2]) + ' and ' + esc(d[3]) + ': ' + (d[0] === 'same' ? 'opposites, not twins.' : 'not opposites.') + '</div>';
     if (op === 'root') { var more = sameRoot(n).slice(0, 2); return '<div><b>' + esc(d[1]) + '</b> means ' + esc(d[2]) + '.</div><div>' + [d[0]].concat(more).map(esc).join(', ') + '</div>'; }
     if (op === 'rootw') return '<div>' + markRoot(d[1], d[5]) + ': <b>' + esc(d[5]) + '</b> means ' + esc(d[0]) + '.</div><div>' + [d[2], d[3], d[4]].map(function (w) { var r = rootOf(w); return r ? markRoot(w, r) : esc(w); }).join(', ') + ': no root that means ' + esc(d[0]) + '.</div>';
-    if (op === 'pairf') return '<div>It compares <b>' + esc(d[1].replace(' / ', '</b> and <b>')) + '</b>.</div>';
+    if (op === 'pairf') return '<div>It compares ' + d[1].split(' / ').map(function (w) { return '<b>' + esc(w) + '</b>'; }).join(' and ') + '.</div>';
     if (op === 'fkind') return '<div><b>' + esc(d[1]) + '</b> is a ' + esc(d[0]) + '.</div><div>A simile uses <b>like</b> or <b>as</b>. A metaphor says one thing <b>is</b> another.</div>';
     if (op === 'fmean') return '<div>It tells you <b>' + esc(d[1]) + '</b>.</div>';
     return '';
