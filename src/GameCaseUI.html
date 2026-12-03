@@ -97,35 +97,98 @@
     E1: 'Eli, the new clerk, sorted the mail.', F1: 'Dear Rabbi Gold,', W1: 'We returned (back) home.', W2: 'very big → huge', P1: '"Stop the—" / "If only..."', Z1: 'On Tuesday, the press ran.' };
   function howTo(it) { var l = it.lv; return { steps: HOW[l] || HOW.Z1, example: EX[l] || '' }; }
 
-  /* ---------- the world: a calm case board (placeholder until the kit's world) ---------- */
-  var PLACE = { c1: ['#f5e6c8', '#c98b4a'], c2: ['#e3ecf5', '#4a78a8'], c3: ['#efe7d8', '#7a6a52'], c4: ['#e8e2d4', '#8a6b3d'], c5: ['#ece4da', '#5a4a3a'], c6: ['#e6e1d6', '#6b5b45'], c7: ['#1f2a44', '#f2c14e'] };
-  var V = null, C = null, X = null;
-  function size() { if (!C) return; var r = C.parentNode.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1); C.width = Math.max(1, r.width * dpr); C.height = Math.max(1, r.height * dpr); C.style.width = r.width + 'px'; C.style.height = r.height + 'px'; X.setTransform(dpr, 0, 0, dpr, 0, 0); V.w = r.width; V.h = r.height; }
-  function frame(ts) {
-    if (!V || !X) return; V.t = ts / 1000; var w = V.w, h = V.h, pal = PLACE[V.ch] || PLACE.c1;
-    var g = X.createLinearGradient(0, 0, 0, h); g.addColorStop(0, pal[0]); g.addColorStop(1, pal[1]); X.fillStyle = g; X.fillRect(0, 0, w, h);
-    /* the case board: a cork panel with a row of pins along the bottom (the cards and keys stay clear of it) */
-    if (w < 900) { V.raf = requestAnimationFrame(frame); return; }   /* phones: the pill on the top bar counts the clues; the board needs room */
-    var bw = Math.min(w * 0.6, 760), bx = 24, bh = 46, by = h - bh - 24;
-    X.fillStyle = 'rgba(120,80,40,0.35)'; X.fillRect(bx, by, bw, bh);
-    var n = V.need || 20;
-    for (var i = 0; i < n; i++) {
-      var x = bx + (i + 0.5) * bw / n, y = by + bh / 2, lit = V.lit[i] != null && V.t >= V.lit[i];
-      X.beginPath(); X.arc(x, y, Math.min(10, bw / n / 3), 0, Math.PI * 2);
-      X.fillStyle = lit ? '#f2b544' : 'rgba(255,255,255,0.35)'; X.fill();
-      if (lit && !V.reduce) { X.beginPath(); X.arc(x, y, 14 + 3 * Math.sin(V.t * 3 + i), 0, Math.PI * 2); X.fillStyle = 'rgba(255,214,90,0.18)'; X.fill(); }
+  /* ---------- the world: Lanternford in real 3D (the game kit's TLStage, Look A) ----------
+     Each chapter is one place in town. He walks down its street (or, in chapter 7, over the Lantern Bridge) between two rows of lanterns;
+     every clue he finds lights the next lantern and he walks on to it. A miss: the lantern flickers and the camera sways a little; the
+     round's last clue lights the whole street. No people yet (Reb Tzvi's own picture is ordered), no words in the world. Without 3D (no
+     WebGL, or the kit not loaded) the kit's flat stage paints the place and the lanterns; without the kit at all, a plain painted board. */
+  var PLACE = {
+    c1: { mood: 'gold', ground: 'trail', road: 'stone', walls: ['brick', 'plaster', 'wood', 'plaster'] },   /* Market Street, morning */
+    c2: { mood: 'day', ground: 'trail', road: 'stone', walls: ['stone', 'plaster', 'stone', 'brick'] },     /* The Post Office */
+    c3: { mood: 'day', ground: 'trail', road: 'brick', walls: ['plaster', 'wood', 'plaster', 'brick'] },    /* The Herald */
+    c4: { mood: 'gold', ground: 'meadow', road: 'stone', walls: ['granite', 'stone', 'granite', 'plaster'] }, /* Town Hall */
+    c5: { mood: 'dusk', ground: 'trail', road: 'brick', walls: ['brick', 'wood', 'brick', 'plaster'] },     /* The Print Shop */
+    c6: { mood: 'dusk', ground: 'trail', road: 'slate', walls: ['stone', 'slate', 'stone', 'plaster'] },     /* The Records Room */
+    c7: { mood: 'night', ground: 'water', road: 'wood', walls: [], bridge: true }                           /* The Lantern Bridge */
+  };
+  var LIT = { c1: '255,200,110', c7: '255,214,140' };
+  var V = null;
+  function lampAt(i) { return { x: (i % 2 ? 1 : -1) * 3.4, z: 4 - Math.floor(i / 2) * 4.5 }; }
+  function camZ() { return V ? 12 - Math.min(V.n || 0, V.need - 1) * 1.1 : 12; }   /* he walks on behind the lit lanterns, so the lit row grows ahead of him */
+  function build(S) {
+    var T = S.THREE, pl = PLACE[V.ch] || PLACE.c1, sc = S.scene, i, len = Math.max(10, Math.ceil(V.need / 2)) * 4.5 + 30;
+    S.ground(pl.ground, 400, pl.ground === 'water' ? 10 : 6);
+    var road = S.mesh(new T.PlaneGeometry(7, len + 20), pl.road, pl.bridge ? 2 : 5, (len + 20) / (pl.bridge ? 3.5 : 1.4), { noShadow: true }); road.rotation.x = -Math.PI / 2; road.position.set(0, pl.bridge ? 0.6 : 0.02, -len / 2 + 10); sc.add(road);
+    if (pl.bridge) {   /* the deck stands on stone piers over the river, with wooden rails */
+      for (i = 0; i * 9 < len + 10; i++) { var pier = S.box(2, 3, 2, 'stone'); pier.position.set(0, -1.05, 8 - i * 9); sc.add(pier); }
+      [-3.7, 3.7].forEach(function (x) { var rail = S.mesh(new T.BoxGeometry(0.25, 0.25, len + 20), 'wood', 1, (len + 20) / 2); rail.position.set(x, 1.6, -len / 2 + 10); sc.add(rail); });
+    } else {   /* two rows of shops, a door and an awning on each, roofs on top */
+      for (i = 0; i * 7 < len; i++) [-1, 1].forEach(function (side, k) {
+        var h = 4 + ((i + k) % 3) * 1.3, wall = pl.walls[(i * 2 + k) % pl.walls.length], z = 6 - i * 7;
+        var b = S.box(6, h, 6, wall); b.position.set(side * 8.2, h / 2, z); sc.add(b);
+        var roof = S.box(6.6, 0.5, 6.6, 'roof'); roof.position.set(side * 8.2, h + 0.25, z); sc.add(roof);
+        var door = S.box(1.4, 2.4, 0.2, 'wood'); door.rotation.y = Math.PI / 2; door.position.set(side * 5.15, 1.2, z); sc.add(door);
+        var awn = S.box(3.4, 0.14, 1.5, 'wood'); awn.rotation.y = Math.PI / 2; awn.rotation.x = 0; awn.rotation.z = side * 0.22; awn.position.set(side * 4.6, 3.1, z); sc.add(awn);
+      });
     }
-    if (V.solved != null && !V.reduce) { var a = Math.max(0, 1 - (V.t - V.solved) / 2); X.fillStyle = 'rgba(255,236,170,' + (a * 0.35) + ')'; X.fillRect(0, 0, w, h); }
-    V.raf = requestAnimationFrame(frame);
+    /* the lanterns: a brass post and a lamp each; the glow is a soft painted halo that comes up when the clue is found */
+    var halo = document.createElement('canvas'); halo.width = halo.height = 64; var hx = halo.getContext('2d'), g = hx.createRadialGradient(32, 32, 0, 32, 32, 32), rgb = LIT[V.ch] || '255,206,120';
+    g.addColorStop(0, 'rgba(' + rgb + ',1)'); g.addColorStop(0.4, 'rgba(' + rgb + ',.5)'); g.addColorStop(1, 'rgba(' + rgb + ',0)'); hx.fillStyle = g; hx.fillRect(0, 0, 64, 64);
+    var ht = new T.CanvasTexture(halo); ht.colorSpace = T.SRGBColorSpace;
+    V.lamps = [];
+    for (i = 0; i < V.need; i++) {
+      var at = lampAt(i), y0 = pl.bridge ? 0.6 : 0;
+      var post = S.box(0.16, 1.8, 0.16, 'brass'); post.position.set(at.x, y0 + 0.9, at.z); sc.add(post);
+      var lamp = S.box(0.5, 0.6, 0.5, 'brass'); lamp.position.set(at.x, y0 + 2.1, at.z); lamp.material.emissive = new T.Color('#ff9a1e'); lamp.material.emissiveIntensity = 0; sc.add(lamp);
+      var glowS = new T.Sprite(new T.SpriteMaterial({ map: ht, transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: 0 })); glowS.scale.set(3.6, 3.6, 1); glowS.position.set(at.x, y0 + 2.1, at.z); sc.add(glowS);
+      V.lamps.push({ lamp: lamp, glow: glowS, on: V.lit[i] != null });
+    }
+    S.camera.position.set(0, (pl.bridge ? 0.6 : 0) + 2.2, camZ()); V.camZ = camZ();
+    S.onFrame(function (dt, t) {
+      if (!V) return;
+      var target = camZ(); V.camZ += V.reduce ? (target - V.camZ) : (target - V.camZ) * Math.min(1, dt * 2.2);
+      var sway = V.miss && !V.reduce ? Math.sin((t - V.miss) * 18) * 0.12 * Math.max(0, 1 - (t - V.miss) / 0.6) : 0;
+      S.camera.position.set(sway, (pl.bridge ? 0.6 : 0) + 2.2, V.camZ); S.camera.lookAt(0, 1.7, V.camZ - 12);
+      S.follow(S.camera.position);
+      V.lamps.forEach(function (L, k) {
+        var want = V.lit[k] != null ? 1 : 0, flick = V.flick === k && !V.reduce ? Math.max(0, 1 - (t - V.flickT) / 0.8) * (0.5 + 0.5 * Math.sin((t - V.flickT) * 40)) * 0.6 : 0;
+        var bright = V.allT != null ? 1.3 : want;
+        L.glow.material.opacity += ((bright ? 1 : flick) - L.glow.material.opacity) * Math.min(1, dt * 6 + (V.reduce ? 1 : 0));
+        L.lamp.material.emissiveIntensity = (bright ? 0.9 : flick * 1.2);
+      });
+    });
   }
+  function flatFrame(x, w, h) {   /* the flat stage (no 3D): a row of lanterns along the bottom of the painted place */
+    if (!V || w < 900 * Math.min(window.devicePixelRatio || 1, 2) * 0.5) return;
+    var n = V.need || 20, bw = Math.min(w * 0.6, 1400), bx = w * 0.02, y = h - h * 0.08;
+    for (var i = 0; i < n; i++) { var cx = bx + (i + 0.5) * bw / n, r = Math.min(h * 0.018, bw / n / 3), lit = V.lit[i] != null;
+      x.beginPath(); x.arc(cx, y, r * (lit ? 2.2 : 1), 0, Math.PI * 2); x.fillStyle = lit ? 'rgba(255,200,110,0.45)' : 'rgba(60,40,20,0.35)'; x.fill();
+      x.beginPath(); x.arc(cx, y, r, 0, Math.PI * 2); x.fillStyle = lit ? '#ffcf6a' : 'rgba(255,255,255,0.5)'; x.fill(); }
+  }
+  function makeStage() {
+    var my = V; if (!my || !window.TLStage) return;
+    my.building = true;
+    window.TLStage.make(my.el, { mood: (PLACE[my.ch] || PLACE.c1).mood, reduce: my.reduce, flat: my.flat, ground: (PLACE[my.ch] || PLACE.c1).ground }).then(function (S) {
+      if (V !== my) { S.destroy(); return; }
+      my.S = S; my.built = my.ch; my.building = false;
+      if (S.flat) { S.frame = flatFrame; S.start(); return; }
+      build(S); S.start();
+      if (my.ch !== my.built) rebuild();
+    }, function () { if (V === my) my.building = false; });
+  }
+  function rebuild() { if (!V || V.building) return; if (V.S) { V.S.destroy(); V.S = null; } makeStage(); }
+  function repaint() { if (V && V.S && V.S.flat) V.S.paint(); }
   var world = {
-    mount: function (el, api) { V = { t: 0, lit: [], need: 20, ch: 'c1', reduce: !!api.reduce, flat: !!api.flat, w: 0, h: 0 }; C = document.createElement('canvas'); C.setAttribute('aria-hidden', 'true'); el.appendChild(C); X = C.getContext('2d'); size(); window.addEventListener('resize', size); V.raf = requestAnimationFrame(frame); },
-    scene: function (o) { if (!V) return; V.ch = (o.level && o.level.ch) || V.ch; if (o.kind === 'map' || o.kind === 'intro') { V.lit = []; V.solved = null; } },
-    roundStart: function (o) { if (!V) return; V.need = o.mode === 'place' ? 12 : (o.need || 20); V.lit = []; V.solved = null; V.n = 0; V.ch = o.ch || (o.level && o.level.ch) || V.ch; },
+    mount: function (el, api) { V = { el: el, t: 0, lit: [], need: 20, n: 0, ch: 'c1', reduce: !!api.reduce, flat: !!api.flat }; makeStage(); },
+    scene: function (o) { if (!V) return; var ch = (o.level && o.level.ch) || V.ch; if (o.kind === 'map' || o.kind === 'intro') { V.lit = []; V.n = 0; V.allT = null; } if (ch !== V.ch) { V.ch = ch; rebuild(); } else repaint(); },
+    roundStart: function (o) { if (!V) return; var ch = o.ch || (o.level && o.level.ch) || V.ch, need = o.mode === 'place' ? 12 : (o.need || 20); V.lit = []; V.n = 0; V.allT = null; V.flick = -1;
+      if (ch !== V.ch || need !== V.need) { V.ch = ch; V.need = need; rebuild(); } else { V.need = need; repaint(); } },
     item: function () {},
-    answer: function (r) { if (!V) return; if (r.ok) { V.lit[Math.min(V.need - 1, V.n || 0)] = V.t; V.n = (V.n || 0) + 1; } },
-    roundEnd: function (s) { if (!V) return; if (s.stones >= s.need || s.bossWon) V.solved = V.t; },
-    destroy: function () { if (V && V.raf) cancelAnimationFrame(V.raf); window.removeEventListener('resize', size); if (C) C.remove(); C = null; X = null; V = null; }
+    answer: function (r) { if (!V) return; var t = V.S && V.S.time || 0;
+      if (r.ok) { V.lit[Math.min(V.need - 1, V.n)] = t; V.n++; } else { V.miss = t; V.flick = Math.min(V.need - 1, V.n); V.flickT = t; }
+      repaint(); },
+    roundEnd: function (s) { if (!V) return; if (s.stones >= s.need || s.bossWon) V.allT = V.S && V.S.time || 0; repaint(); },
+    destroy: function () { if (V && V.S) V.S.destroy(); V = null; }
   };
 
   window.TLGAME.register({
