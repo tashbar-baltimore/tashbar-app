@@ -673,7 +673,7 @@ if(A.view==='signin') render();
 pinGo=function(){
  if(!(A.pin.length===4&&!A.busy)) return; A.busy=true; render(); var pin=A.pin;
  run('msSignInFast',pin).then(function(r){
-  if(!r||!r.ok){ A.busy=false; SND.wrong(); A.err='That code didn\u2019t work. Try again.'; A.pin=''; return render(); }
+  if(!r||!r.ok){ A.busy=false; try{ if(!(window.TLK&&TLK.sfx&&TLK.sfx('wrong'))) SND.wrong(); }catch(x){} A.err='That code didn\u2019t work. Try again.'; A.pin=''; return render(); }
   SRV.token=r.token; if(r.url) window.TL_APP_URL=r.url;
   if(r.role==='parent'&&typeof tlToParent==='function') return tlToParent(r.token,r.url);
   if(r.role==='staff') return toStaff(r.token);
@@ -683,7 +683,7 @@ pinGo=function(){
   return (r.load?Promise.resolve(r.load):run('msLoad',r.token)).then(function(d){
    SRV.states=d.states||{}; var me=(d.roster||[]).find(function(x){ return x.id===r.sid; })||{id:r.sid,name:r.name};
    if(!ROSTER.some(function(x){ return x.id===me.id; })) ROSTER.push({id:me.id,name:me.name});
-   A.busy=false; A.pin=''; SND.win(); A.st=loadStudent(me); if(A.st.day.d!==today()) A.st.day={d:today(),n:0}; A.session=0; bumpStreak(A.st); A.view='hub'; render(); welcome(); setTimeout(function(){ window.TLT&&TLT.notes(); },2500);
+   A.busy=false; A.pin=''; try{ if(!(window.TLK&&TLK.sfx&&TLK.sfx('welcome'))) SND.win(); }catch(x){} A.st=loadStudent(me); if(A.st.day.d!==today()) A.st.day={d:today(),n:0}; A.session=0; bumpStreak(A.st); A.view='hub'; render(); setTimeout(function(){ window.TLT&&TLT.notes(); },2500);
   });
  }).catch(function(e){ A.busy=false; if(A.view!=='signin') { A.err='Can\u2019t reach the school. Check the Wi-Fi and try again.'; A.pin=''; return render(); } A.pin=pin; return oldPinGo(); });
 };
@@ -691,34 +691,5 @@ pinGo=function(){
 if(typeof toStaff==='function'){ var oldToStaff=toStaff; toStaff=function(token){ var u=window.TL_APP_URL; if(!u) return oldToStaff(token);
  try{ sessionStorage.setItem('tl-session',JSON.stringify({role:'staff',sid:null,at:Date.now(),token:token})); }catch(e){}
  A.busy=false; A.staffUrl=u+'?sg=1'; try{ window.open(u+'?sg=1','_top'); }catch(e){} render(); return Promise.resolve(); }; }
-if(typeof tlFindLevel==='function'){ var oldFind=tlFindLevel;
- /* v167: the math check opens INSIDE the app (a window on top, like Spark Path). The app hands it his sign-in, and when it is done
-    his progress is reloaded so the new math path is ready at once: no new page, no second sign-in. Old way if the address is unknown. */
- var plCss=function(){ if(document.getElementById('pl-ov-css')) return; var st=document.createElement('style'); st.id='pl-ov-css'; st.textContent=
-  '#pl-ov{position:fixed;inset:0;z-index:70;background:rgba(15,10,40,.6);display:grid;place-items:center;padding:12px;animation:fade .2s}'+
-  '#pl-ov .box{width:min(980px,100%);height:min(760px,100%);background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(0,0,0,.4)}'+
-  '#pl-ov .bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(90deg,#4338CA,#7C3AED);color:#fff;font:800 17px var(--display,system-ui)}'+
-  '#pl-ov .bar span{flex:1}#pl-ov .bar button:not(.tlk){border:0;border-radius:999px;padding:8px 14px;font:800 15px var(--body,system-ui);background:rgba(255,255,255,.2);color:#fff;cursor:pointer}'+
-  '#pl-ov iframe{flex:1;border:0;width:100%}#pl-ov .load{position:absolute;inset:auto;color:#4338CA;font-weight:800}'; document.head.appendChild(st); };
- var plFrame=function(){ var f=document.querySelector('#pl-ov iframe'); return f||null; };
- var plFrom=function(src){ var f=plFrame(); if(!f||!src) return false; var w=src; for(var i=0;i<7&&w;i++){ if(w===f.contentWindow) return true; var p=null; try{ p=w.parent; }catch(e){ return false; } if(!p||p===w) break; w=p; } return false; };
- var plDown=function(win,m,depth){ try{ win.postMessage(m,'*'); }catch(e){} if(depth<=0) return; try{ for(var i=0;i<win.frames.length;i++) plDown(win.frames[i],m,depth-1); }catch(e){} };
- var plClose=function(){ var o=document.getElementById('pl-ov'); if(o) o.remove(); };
- var PLN={MATH:['\u{1F9ED}','math'],READ:['\u{1F4D6}','reading'],SS:['\u{1F30D}','Social Studies']}, plSub='MATH';
- var plRefresh=function(){ if(!SRV.token||!A.st) return; var sid=A.st.id, nm=A.st.name, word=(PLN[plSub]||PLN.MATH)[1];
-  run('msLoad',SRV.token).then(function(d){ if(!A.st||A.st.id!==sid) return; SRV.states=d.states||{}; var me=(d.roster||[]).find(function(x){ return x.id===sid; })||{id:sid,name:nm};
-   A.st=loadStudent(me); if(A.view==='hub') render(); try{ toast('Your '+word+' path is ready! Press Play.'); }catch(e){} }).catch(function(){ try{ toast('Your level is saved. Sign out and in to see your new path.'); }catch(e){} }); };
- window.addEventListener('message',function(e){ var d=e.data; if(!d||d.tlCheck!==1||!plFrom(e.source)) return;
-  if(d.need==='token'){ var f=plFrame(); if(f&&SRV.token) plDown(f.contentWindow,{tlCheck:1,token:SRV.token},3); return; }
-  if(d.saved){ plRefresh(); return; }
-  if(d.done||d.close){ plClose(); if(d.done) { try{ SND.win(); }catch(x){} } } });
- document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-pl="close"]'); if(b) plClose(); });
- /* v172: one window for every level check: MATH, READ (Reading) and SS (Social Studies) */
- window.tlOpenCheck=function(sub){ sub=PLN[sub]?sub:'MATH'; var u=window.TL_APP_URL;
-  if(!u){ /* HoS 2026-11-23: math opens the same in-app window as every other check (the old pop-up had no way out) */ run('msAppUrl').then(function(x){ window.TL_APP_URL=x; window.tlOpenCheck(sub); }).catch(function(){ try{ toast('Could not open the check. Try again.'); }catch(e){} }); return; }
-  plSub=sub; try{ sessionStorage.setItem('tl-check',JSON.stringify({token:SRV.token,at:Date.now()})); }catch(e){}
-  try{ SND.tap(); }catch(x){} plCss(); plClose(); if(A.overlay){ A.overlay=null; render(); } var nm=PLN[sub], title='Find your '+nm[1]+' level', d=document.createElement('div'); d.id='pl-ov';
-  d.innerHTML='<div class="box" role="dialog" aria-label="'+title+'"><div class="bar"><span>'+nm[0]+' '+title+'</span>'+(window.TLK?TLK.x('data-pl="close"','',TLK.WORDS.close):'<button type="button" data-pl="close" aria-label="Close">\u2715</button>')+'</div><iframe src="'+esc(u+'?pl=1&check=1&embed=1'+(sub==='MATH'?'':'&s='+sub))+'" title="'+title+'"></iframe></div>';
-  document.body.appendChild(d); };
- tlFindLevel=function(){ return window.tlOpenCheck('MATH'); }; }
+/* (2026-12-02: the old level-check window is DELETED; the level check is off everywhere, HoS 2026-12-01. Staff set levels.) */
 })();</script>

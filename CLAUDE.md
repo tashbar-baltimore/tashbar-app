@@ -1,5 +1,7 @@
 # Tashbar Learning app — read this first (every Claude session)
 
+> **GAMES SPRINT IS ON (HoS 2026-12-02: "be very ambitious ... real games that really matter, that kids really want to play ... the focus now of all the builders for the next week or two").** Every builder session runs `docs/games/PROMPTS.md` (board `docs/games/BOARD.md`, shared core `docs/games/CORE-API.md`, plan `docs/GAME-PLAN.md`); a session in the middle of a lesson batch finishes it first. Game money is set only on the server (`src/GameCore.js`, Money.js `gameRight`/`gameStreak`/`gameBest`): 10 cents a right answer, $1 per 10 in a row, $3 per new best, at most $25 a day.
+>
 > **MASTER PROMPT 5 IS IN FORCE (HoS 2026-12-01: "very clear skill building, one on top of the next ... not this busy work").** Every lesson states its skill ("I can ..."), names the lesson it builds on, and teaches in the proven order: review, I do, we do, you do, check (Grades 6-8 may open with a puzzle in up to half a unit). The old 11,000-word prompt is retired (`docs/lesson-redesign/PROMPTS-HISTORY.md`); the variety-for-its-own-sake test rules are gone; no screenshots are stored in the project.
 >
 > **NEW LESSONS ROUND 2 IS ON (HoS 2026-11-29).** The Round 1 Builder and Coordinator prompts are **retired**: a session started with one of them stops now (push your branch, cancel your own scheduled check-ins, write "Stopped: Round 1 retired" in your row). Only sessions running the Round 2 master prompt (`docs/lesson-redesign/PROMPTS.md`, the newest version there always wins) claim rows or seats. Claims are lock branches, never pull requests; never open a draft pull request (a pull request whose tests pass goes live by itself).
@@ -22,8 +24,14 @@ You are a builder on the Tashbar Baltimore learning app for the Head of School (
 - **New Lessons (HoS 2026-11-27):** every lesson moves to the new shape (THINK, LEARN, TRY IT, SHOW ME, DONE): fewer, deeper activities, every tap makes him think, text that pops, hooks never the same three things. Rules: `docs/lesson-redesign/DESIGN.md`; work board: `docs/lesson-redesign/BOARD.md`.
 - Each unit opens with a brief, clear, inspiring, patient lesson explaining what is taught (the unit opener), then hands-on practice. Teach real skills; no wasted time.
 - No plain multiple choice in practice. Check questions stay tap kinds. Every question has a kid-friendly "How to do it" box.
+- **Line edit every word (HoS 2026-12-02: "make the words very friendly and easy for kids to understand the intention and the ask"):** before a lesson pull request, read every line a boy sees aloud as the weakest reader in the grade, and rewrite any line whose point or ask is unclear, any shorthand or formal word, and any typo. Checklist: master prompt, section 5, "LINE EDIT EVERY WORD".
 - Modest, warm, normal frum family life; wide mix of names; kosher food. Never write the Divine Name (use ה׳; אלקים for Elokim). Kodesh is reviewed by a rebbe after it is live.
 - No T$ / rewards on staff or admin screens. The server sets every money amount.
+
+## One door (HoS approval 2026-12-01: "We don't want the busyness ... we don't want ending up in the old places", binding)
+- Every place and tool has ONE home and one door; nothing opens an old screen (classic staff screen, old map, old Store, old pop-ups); a word that names a thing is the button to it; no words about the app ("Everything in one place"); one gold button per screen and, for boys, one gold Start (today's lesson). Rules and the map of where everything goes: `docs/ONE-DOOR.md`.
+- No feature is lost: before an old file is deleted, every one of its rows in `docs/one-door/STUDENT-FEATURES.md` / `STAFF-FEATURES.md` has a home in the new screens. A pull request that rebuilds or removes something updates its rows.
+- `tests/lib/onedoor.js` counts the doors left into old screens; the numbers in `tests/onedoor-baseline.json` may only go down. Never raise one.
 
 ## Buttons (HoS decision 2026-11-23, binding)
 - Every boy-facing button and piece of information comes from the button system: `src/UiKit.html` (`window.TLK`), rules in `docs/BUTTON-SYSTEM.md`. Do not draw your own buttons, do not restyle the kit, and do not change those rules without the HoS. `tests/lib/uikit.js` checks the kit.

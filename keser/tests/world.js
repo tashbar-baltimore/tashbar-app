@@ -27,18 +27,18 @@ module.exports = async (browser) => {
       { const { ctx, pg, errs } = await open(w, h, '?lite=1');
         const s = await pg.evaluate(() => ({ gl: KWORLD.state.gl, places: KWORLD.places, greet: document.getElementById('greet').classList.contains('on') }));
         if (!s.gl) fails.push('Keser world (' + tag + '): the 3D world did not start');
-        if (s.places.join() !== 'kodesh,yedios,gematria,timeline') fails.push('Keser world (' + tag + '): expected חומש, ידיעות כלליות, גימטריא and Timeline (M. Heinemann 2026-11-30), got ' + s.places);
+        if (s.places.join() !== 'kodesh,rashi,yedios,gematria,timeline') fails.push('Keser world (' + tag + '): expected חומש, רש״י, ידיעות כלליות, גימטריא and Timeline (M. Heinemann 2026-12-01), got ' + s.places);
         if (s.greet) fails.push('Keser world (' + tag + '): a greeting is in the way');
         if (!(await nameIs(pg, 'חומש'))) fails.push('Keser world (' + tag + '): she does not start at חומש');
         if ((await pg.getAttribute('#placeName', 'lang')) !== 'he') fails.push('Keser world (' + tag + '): חומש is not marked Hebrew');
-        if (w > 600) { await pg.click('#next'); if (!(await nameIs(pg, 'ידיעות כלליות'))) fails.push('Keser world (' + tag + '): the arrow does not glide to ידיעות כלליות');
+        if (w > 600) { await pg.click('#next'); if (!(await nameIs(pg, 'רש״י'))) fails.push('Keser world (' + tag + '): the arrow does not glide to רש״י'); await pg.waitForTimeout(500); await pg.click('#next'); if (!(await nameIs(pg, 'ידיעות כלליות'))) fails.push('Keser world (' + tag + '): the arrow does not glide to ידיעות כלליות');
           await pg.click('#enter'); if (!(await pg.waitForFunction(() => document.body.classList.contains('inside') && !document.getElementById('roomSoon').hidden && document.getElementById('openLab').hidden, null, { timeout: 8000 }).then(() => true, () => false))) fails.push('Keser world (' + tag + '): Enter at ידיעות כלליות does not open its coming-soon card');
-          await pg.click('#back'); await pg.waitForTimeout(400); await pg.click('#prev'); await nameIs(pg, 'חומש'); }
+          await pg.click('#back'); await pg.waitForTimeout(400); await pg.evaluate(() => KWORLD.go(0)); await nameIs(pg, 'חומש'); }
         await pg.waitForTimeout(800); await pg.screenshot({ path: path.join(shots, 'keser-world-' + tag + '.png') });
         await pg.click('#enter');
         if (!(await pg.waitForFunction(() => window.CLAB && CLAB.open && CLAB.view === 'hub', null, { timeout: 20000 }).then(() => true, () => false))) fails.push('Keser world (' + tag + '): Enter at קודש does not go straight into the Chumash Lab');
         await pg.evaluate(() => CLAB.close());
-        await pg.evaluate(() => KWORLD.go(3)); await nameIs(pg, 'Timeline'); await pg.click('#enter');
+        await pg.evaluate(() => KWORLD.go(4)); await nameIs(pg, 'Timeline'); await pg.click('#enter');
         if (!(await pg.waitForFunction(() => window.CLAB && CLAB.open && CLAB.view === 'tl', null, { timeout: 20000 }).then(() => true, () => false))) fails.push('Keser world (' + tag + '): Enter at Timeline does not go straight into the Timeline');
         errs.forEach(e => fails.push('Keser world (' + tag + '): ' + e)); await ctx.close(); }
     }

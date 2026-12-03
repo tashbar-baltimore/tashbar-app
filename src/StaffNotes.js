@@ -12,7 +12,7 @@ var SGD = {
   PICK: 'SG_Picks', PICK_H: ['at', 'student_id', 'lesson_id', 'lesson_name', 'by_id', 'by_name', 'note', 'undo'],
   NOTE: 'SG_Notes', NOTE_H: ['at', 'note_id', 'student_id', 'by_id', 'by_name', 'kind', 'text', 'to_boy', 'undo', 'target'],
   SEEN: 'SG_Seen', SEEN_H: ['at', 'student_id', 'note_id', 'thanks'],
-  KINDS: { note: '📝 Note', praise: '🌟 Praise', concern: '⚠️ Concern', parent: '📞 Parent contact', goal: '🎯 Goal', star: '⭐ Star of the week', torah: '📜 Torah moment', shabbos: '🕯️ Shabbos message' },
+  KINDS: { note: '📝 Note', praise: '🌟 Praise', concern: '⚠️ Concern', parent: '📞 Parent contact', goal: '🎯 Goal', star: '⭐ Star of the week', torah: '📜 Torah moment', shabbos: '🕯️ Shabbos message', reply: '💬 Reply to his note' },
   SHOUT_DAYS: 14
 };
 function sgdTab_(name, head) { var ss = msBook_(), sh = ss.getSheetByName(name); if (!sh) { sh = ss.insertSheet(name); sh.getRange(1, 1, 1, head.length).setValues([head]); sh.setFrozenRows(1); } return sh; }
@@ -26,6 +26,10 @@ function sgdStates_(only) { var o = {}; msRows_('state').forEach(function (r) { 
 function sgdCatalog_() {
   var out = [], seen = {};
   try { tmCatalog_().forEach(function (x) { if (seen[x.id]) return; seen[x.id] = 1; out.push([x.id, x.name, x.subj, x.level]); }); } catch (e) {}
+  /* HoS 2026-12-01 ("do whatever you think"): Social Studies and Computing are on every boy's standard Independent Study list
+     (ClassesBucket.js YC.AUTO), so a teacher can find and give them too: every BUILT lesson of the two, Kindergarten to Grade 8 (Levels 1-9), in teaching order (plList_, plBuilt_) */
+  try { var bu = {}; plBuilt_().forEach(function (id) { bu[id] = 1; });
+    [['SOC', 'SS'], ['COMP', 'COMP']].forEach(function (k) { (plList_(k[0]) || []).forEach(function (y) { var id = String(y[0] || ''); var lv = plMathLevel_(id); if (!bu[id] || seen[id] || !(lv >= 1 && lv <= 9)) return; seen[id] = 1; out.push([id, String(y[1] || id), k[1], lv]); }); }); } catch (e) {}
   try { var L = sgpKodeshLessons_(); Object.keys(L.order).forEach(function (k) { L.order[k].forEach(function (id) { if (seen[id]) return; seen[id] = 1; out.push([id, L.names[id] || id, 'LK:' + k, plMathLevel_(id)]); }); }); } catch (e) {}
   return out;
 }
@@ -88,6 +92,7 @@ function sgNoteDelete(token, noteId) {
   var s = sgStaff_(token), who = sgWho_(s); noteId = String(noteId || '');
   var n = sgdNotes_().filter(function (x) { return x.id === noteId; })[0]; if (!n) throw new Error('That note is already gone.');
   if (n.byId && n.byId !== who.id && !sgIsHead_(s)) throw new Error('Only the person who wrote it (or the Head of School) can delete it.');
+  if (n.kind === 'reply') throw new Error('A reply to a boy is kept for good, so it cannot be deleted.');
   sgLock_(function () { sgdTab_(SGD.NOTE, SGD.NOTE_H).appendRow([new Date(), noteId, n.sid, who.id || '', who.name || 'Staff', n.kind, '', false, true]); });
   return sgNotes(token, n.sid);
 }

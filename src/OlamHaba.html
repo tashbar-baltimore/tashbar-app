@@ -24,6 +24,8 @@ const isK=p=>!!p&&(p.c==='LK'||/^(LK|HEB)\./.test(String(p.id||'')));
 const inK=()=>(A.view==='play'&&isK(A.play))||Date.now()-(OH.kAt||0)<20000;
 const HEB='אבגדהוזחטיכלמנסעפצקרשת';
 const wide=()=>innerWidth>=900;
+const FXO=()=>{ try{ return !!(window.tlEffectsOff&&window.tlEffectsOff()); }catch(e){ return false; } };   /* THE EFFECTS SWITCH (HomePlus.html): effects off = the light rises in its column, nothing flies */
+const LZ=()=>{ try{ return !!(window.tlCalm&&window.tlCalm())||FXO(); }catch(e){ return false; } };   /* COINS OFF THE LESSON (OneBite.html): in a lesson the light stays in the Olam Haba column; nothing crosses the lesson */
 const QZ=()=>{ try{ return !!(window.tlQuiet&&window.tlQuiet()); }catch(e){ return false; } };   /* QUIET MODE (issue #469, OneBite.html): the effort still counts; no light show, surge or chime */
 function ohb(){ const st=A.st; if(!st) return null; const o=st.ohb=st.ohb||{d:'',t:0,k:0,L:0}; if(o.d!==today()){ o.d=today(); o.t=0; o.k=0; } return o; }
 function glow(){ const o=ohb(); if(!o) return .15; return Math.min(1,.15+Math.sqrt(o.t+o.k*5)/14); }
@@ -98,16 +100,16 @@ function paint(){ const on=shown(); if(!on){ if(OH.sky) OH.sky.style.display='no
  k.style.setProperty('--g',glow().toFixed(3)); k.style.setProperty('--b',busy().toFixed(2)); const t=tier(), d=OH.el;
  d.querySelector('.halo').style.display=t>=1?'':'none'; d.querySelectorAll('.orb').forEach((o,i)=>o.style.display=t>=2+i?'':'none'); d.classList.toggle('t2',t>=2||inK());
  const l=inK()?'<b>עוֹלָם הַבָּא</b>Olam Haba':'Olam Haba'; if(l!==OH.label){ d.querySelector('.ohl').innerHTML=l; OH.label=l; }
- k.querySelector('.tag').innerHTML=inK()?'Torah learning<br>shines brightest ✨':'Every try<br>adds light ✨'; try{ decorate(); }catch(e){} }
+ const tg=inK()?'Torah learning<br>shines brightest ✨':'Every try<br>adds light ✨'; if(tg!==OH.tag){ k.querySelector('.tag').innerHTML=tg; OH.tag=tg; }   /* only when it changes (Chromebook speed) */ try{ decorate(); }catch(e){} }
 function target(){ const c=OH.el&&OH.el.querySelector('.ohc'); if(!c) return null; const r=c.getBoundingClientRect(); return {x:r.left+r.width/2,y:r.top+r.height/2}; }
 function from(){ const el=document.querySelector('.opt.right')||document.querySelector('.opt.sel')||document.querySelector('.numin')||document.querySelector('.qcard'); if(el){ const r=el.getBoundingClientRect(); if(r.bottom>0&&r.top<innerHeight) return {x:r.left+r.width/2,y:r.top+r.height/2}; } return {x:innerWidth/2,y:innerHeight*.6}; }
-function chime(big){ try{ if(typeof SND==='undefined'||!SND.on) return; const n=big?[784,988,1175,1568]:[1175,1568]; n.forEach((f,i)=>SND.t(f,big?.5:.25,'sine',i*.07,big?.05:.025)); }catch(e){} }
+function chime(big){ try{ if(typeof SND==='undefined'||!SND.on) return; if(window.TLK&&TLK.sfx&&TLK.sfx(big?'level':'open')) return; const n=big?[784,988,1175,1568]:[1175,1568]; n.forEach((f,i)=>SND.t(f,big?.5:.25,'sine',i*.07,big?.05:.025)); }catch(e){} }
 /* v197: a Kodesh surge sings a short niggun phrase (original, in the "freygish" mode of many niggunim) instead of a chime */
 const NG=[[440,.18],[466.2,.18],[440,.18],[392,.18],[370,.28],[392,.18],[440,.42]], NG2=[[293.7,.2],[370,.2],[440,.2],[466.2,.3],[440,.2],[392,.2],[370,.2],[293.7,.5]], NG3=[[587.3,.18],[523.3,.18],[466.2,.18],[440,.3],[392,.18],[440,.18],[466.2,.18],[440,.5]];
 function niggun(){ try{ if(typeof SND==='undefined'||!SND.on) return; const P=[NG,NG2,NG3][Math.floor(Math.random()*3)]; let w=0; P.forEach(([f,d])=>{ SND.t(f,d*1.1,'triangle',w,.045); SND.t(f*2,d,'sine',w,.012); w+=d; }); }catch(e){} }
 function pulse(cls){ const d=OH.el; if(!d) return; d.classList.remove(cls); void d.offsetWidth; d.classList.add(cls); setTimeout(()=>d.classList.remove(cls),cls==='surge'?900:380); }
 /* the never-ending stream up the column */
-function rise(n,k){ const S=OH.sky; if(QZ()||!S||S.style.display==='none'||RM()||document.hidden) return; const H=S.clientHeight, W=S.clientWidth, T=OH.el.offsetTop+30;
+function rise(n,k){ const S=OH.sky; if(QZ()||!S||S.style.display==='none'||RM()||document.hidden||document.body.classList.contains('shk-on')) return;   /* the new look hides #ohsky: no sparks in a hidden sky (his light is still counted) */ const H=S.clientHeight, W=S.clientWidth, T=OH.el.offsetTop+30;
  for(let i=0;i<n;i++){ if(OH.live>60) return; const p=document.createElement('i'); const letter=k&&Math.random()<.45; p.className='rise'+(letter?' l':k?' k':''); if(letter) p.textContent=HEB[Math.floor(Math.random()*HEB.length)];
   S.appendChild(p); OH.live++; const x0=W*(.15+Math.random()*.7), x1=W/2+(Math.random()-.5)*20, y0=H+10, dur=(k?2200:3800)*(1.2-busy()*.5)+Math.random()*900, sway=(Math.random()-.5)*30;
   p.animate([{transform:`translate(${x0}px,${y0}px) scale(.7)`,opacity:0},{transform:`translate(${x0+sway}px,${y0-(y0-T)*.3}px) scale(1)`,opacity:1,offset:.2},{transform:`translate(${x1-sway}px,${T+(y0-T)*.25}px) scale(1)`,opacity:1,offset:.75},{transform:`translate(${x1}px,${T}px) scale(.4)`,opacity:0}],{duration:dur,delay:i*120,easing:'ease-in-out',fill:'both'}).onfinish=()=>{ p.remove(); OH.live--; }; } }
@@ -130,14 +132,15 @@ const SAY={retry:[['לְפוּם צַעֲרָא אַגְרָא','According to th
  steady:[[null,'Steady work. Your Olam Haba keeps growing! ☁️'],[null,'Every try adds light ✨']],
  ksteady:[['תַּלְמוּד תּוֹרָה כְּנֶגֶד כֻּלָּם','Learning Torah is the greatest of all!'],['לְפוּם צַעֲרָא אַגְרָא','According to the effort is the reward!']],
  done:[[null,'Lesson finished! Your Olam Haba is shining ✨']], kdone:[['אַשְׁרֶיךָ','Torah lesson finished! Your Olam Haba is shining ✨']]};
-function say(kind,custom){ if(QZ()) return; if(!custom&&Date.now()-OH.surgeAt<2600) return; OH.surgeAt=Date.now(); const L=SAY[kind]||SAY.steady, x=custom||L[Math.floor(Math.random()*L.length)];
+function say(kind,custom){ if(QZ()||LZ()) return; if(!custom&&Date.now()-OH.surgeAt<2600) return; OH.surgeAt=Date.now(); const L=SAY[kind]||SAY.steady, x=custom||L[Math.floor(Math.random()*L.length)];
  document.querySelectorAll('.ohsay').forEach(e=>e.remove()); const s=document.createElement('div'); s.className='ohsay'; s.setAttribute('role','status'); s.innerHTML=(x[0]?`<b>${x[0]}</b>`:'')+x[1];
  if(!wide()){ s.style.right='54px'; s.style.top='70px'; } document.body.appendChild(s);
  if(!RM()) s.animate([{opacity:0,transform:'translateX(12px) scale(.9)'},{opacity:1,transform:'none',offset:.12},{opacity:1,offset:.85},{opacity:0}],{duration:3400,fill:'both'}).onfinish=()=>s.remove(); else setTimeout(()=>s.remove(),3400); }
-function surge(kind,k){ if(QZ()) return; pulse('surge'); beam(); if(k) setTimeout(beam,250); fly(k?28:6,k,true,k?600:1000); if(k) niggun(); else chime(true); say(kind); shower(k);
+function surge(kind,k){ if(QZ()) return; if(LZ()){ pulse('surge'); return; } pulse('surge'); beam(); if(k) setTimeout(beam,250); fly(k?28:6,k,true,k?600:1000); if(k) niggun(); else chime(true); say(kind); shower(k);
  const S=OH.sky; if(S&&!RM()){ S.classList.remove('flash'); void S.offsetWidth; S.classList.add('flash'); setTimeout(()=>S.classList.remove('flash'),1000); } }
 /* one effort. Kodesh is DRAMATICALLY more: 5x the weight, ~5x the light, surges twice as often. */
 function effort(k,ok,src,counter){ const o=ohb(); if(!o) return; o.t+=1; if(k){ o.k+=1; OH.kAt=Date.now(); } o.L=(o.L||0)+(k?6:1); OH.hits.push(Date.now()); if(k) OH.hits.push(Date.now(),Date.now()); paint(); if(QZ()) return;
+ if(LZ()){ rise(k?12:2,k); if(k) pulse('surge'); if(milestone(o.t)) setTimeout(()=>{ try{ sunrise(k,'Your effort today'); }catch(e){} },1300); OH.miss=!ok; return; }
  fly(k?(ok?6:4):1,k,ok,k?650:1300,src); try{ comet(k,ok,src); }catch(e){} rise(k?12:2,k); if(k) pulse('surge');
  if(milestone(o.t)) setTimeout(()=>{ try{ sunrise(k,'Your effort today'); }catch(e){} },1300);
  const n=counter;
@@ -159,7 +162,7 @@ setInterval(watchEv,500);
 /* v197: a small door for the other boy add-ons (TorahPlus: davening; RebbePick: Torah moments) */
 window.tlOH={
  effort:(k,ok,src)=>{ try{ effort(!!k,ok!==false,src||null,++evN); }catch(e){} },
- surge:(k,heb,en)=>{ try{ if(QZ()) return; pulse('surge'); beam(); if(k) setTimeout(beam,250); fly(k?28:6,!!k,true,k?600:1000); if(k) niggun(); else chime(true); shower(!!k); if(en) say('x',[heb||null,en]); const S=OH.sky; if(S&&!RM()){ S.classList.remove('flash'); void S.offsetWidth; S.classList.add('flash'); } }catch(e){} },
+ surge:(k,heb,en)=>{ try{ if(QZ()) return; if(LZ()){ pulse('surge'); return; } pulse('surge'); beam(); if(k) setTimeout(beam,250); fly(k?28:6,!!k,true,k?600:1000); if(k) niggun(); else chime(true); shower(!!k); if(en) say('x',[heb||null,en]); const S=OH.sky; if(S&&!RM()){ S.classList.remove('flash'); void S.offsetWidth; S.classList.add('flash'); } }catch(e){} },
  torah:(by)=>{ try{ const o=ohb(); if(o){ o.L+=20; o.k+=3; OH.kAt=Date.now(); } paint(); window.tlOH.surge(true,'רֶגַע שֶׁל תּוֹרָה','A Torah moment from '+(by||'your rebbe')+'! ✨'); setTimeout(()=>{ shower(true); beam(); },900); }catch(e){} }
 };
 /* level checks run in their own embedded window: each answer there sends {tlCheck:1, effort:1, ok} (PlacementPage.html). Accept it only
@@ -247,7 +250,7 @@ function decorate(){ const k=OH.sky; if(!k) return; css2();
  if(!k.querySelector('.gate')){ const g=document.createElement('div'); g.className='gate'; g.innerHTML='<i></i><i></i>'; k.insertBefore(g,k.firstChild); const st=document.createElement('div'); st.className='stars'; k.insertBefore(st,k.firstChild); }
  const t=tier(), open=[1,.86,.7,.55,.4,.26][t]; k.querySelectorAll('.gate i').forEach(d=>d.style.transform=`scaleX(${open})`);
  const o=ohb(); const S=Math.min(90,(o&&o.S)||0), box=k.querySelector('.stars'); if(box&&box.childElementCount!==S){ let h=''; for(let i=0;i<S;i++){ const x=8+((i*37)%84), y=((i*53+i*i*7)%100); h+=`<i class="${i===S-1&&OH.newStar?'n':''}" style="left:${x}%;top:${y}%;animation-delay:-${(i*.37)%3}s"></i>`; } box.innerHTML=h; } }
-function harp(n){ try{ if(typeof SND==='undefined'||!SND.on) return; const P=[523.3,587.3,659.3,784,880,1046.5,1174.7,1318.5]; const f=P[Math.min(P.length-1,n%P.length)]; SND.t(f,.6,'sine',0,.03); SND.t(f*1.5,.5,'sine',.04,.012); }catch(e){} }
+function harp(n){ try{ if(typeof SND==='undefined'||!SND.on) return; if(window.TLK&&TLK.sfx&&TLK.sfx('star',{v:.5,rate:1+Math.min(7,n)*.06})) return; const P=[523.3,587.3,659.3,784,880,1046.5,1174.7,1318.5]; const f=P[Math.min(P.length-1,n%P.length)]; SND.t(f,.6,'sine',0,.03); SND.t(f*1.5,.5,'sine',.04,.012); }catch(e){} }
 let combo2=0, lastAt=0, lastSrc=null;
 function comet(k,ok,src){ const T=target(); if(!T||RM()||!shown()) return; const F=src||from(); css2();
  const n=k?(ok?3:2):1; const now=Date.now();
@@ -267,7 +270,7 @@ function link(a,b){ const T=target(); if(!T) return; const L=document.createElem
 let sunAt=0;
 function nextPearl(){ const o=ohb(); if(!o) return 0; o.P=Array.isArray(o.P)?o.P:[]; const i=PEARLS.findIndex((_,j)=>o.P.indexOf(j)<0); const pick=i>=0?i:(o.pn=((o.pn||0)+1)%PEARLS.length); if(i>=0) o.P.push(i); return pick; }
 function busyScreen(){ return !!(document.getElementById('tchb')||document.querySelector('.strec')||document.querySelector('.ohsheet')||document.getElementById('kkov')||(typeof A!=='undefined'&&A.overlay)); }
-function sunrise(k,why,tries,force){ tries=tries||0; if(!shown()||QZ()) return; if(busyScreen()&&tries<40){ setTimeout(()=>sunrise(k,why,tries+1,force),800); return; }
+function sunrise(k,why,tries,force){ tries=tries||0; if(!shown()||QZ()||FXO()) return; if(LZ()){ setTimeout(()=>sunrise(k,why,tries,force),1500); return; }   /* waits for the end of the lesson */ if(busyScreen()&&tries<40){ setTimeout(()=>sunrise(k,why,tries+1,force),800); return; }
  if(Date.now()-sunAt<(force?8000:20000)) return; sunAt=Date.now(); css2(); const T=target(); const pi=nextPearl(), P=PEARLS[pi]; const o=ohb(); const newOne=o&&o.P.length&&o.P[o.P.length-1]===pi;
  if(!RM()){ const sun=document.createElement('div'); sun.className='oh2sun'; document.body.appendChild(sun); sun.animate([{opacity:0,transform:'translateY(30%)'},{opacity:1,transform:'translateY(0)',offset:.3},{opacity:1,offset:.7},{opacity:0}],{duration:4200,easing:'ease-out'}).onfinish=()=>sun.remove();
   const W=innerWidth, H=innerHeight, N=k?70:46;

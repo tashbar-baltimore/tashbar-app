@@ -1,0 +1,99 @@
+<script>
+/* U_G7_LANG_USE.html: Grade 7 word use, LANG.USE.L08 (Round 2, master prompt 5): cut the clutter (.01): doubles, empty words, and word
+   groups that one word can say, without losing the meaning. Built by https://claude.ai/code/session_0131oV4SPjr9emHwp9PWakdY.
+   Plan: docs/lesson-redesign/plans/G7-LANG.USE.md.
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   - L(id, lesson): this unit's new-shape lesson. It replaces any older version of the same id.
+   - HOW(id, {'exact check question text': 'steps'}): "How to do it" boxes for this unit's check questions.
+   Rules for the lesson itself: docs/lesson-redesign/DESIGN.md (Round 2 and 6b Screen layout). No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
+
+  /* .01 Cut the clutter (L.7.3a): three kinds of clutter, one at a time: a double (one idea said twice), empty words (really, very,
+     totally), a word group that one exact word can say (and that word must keep all the meaning). Proven order: review (fix slang and
+     errors in a formal letter, LANG.USE.L07.02), I do (the three kinds, each with a worked table), we do (build Ezra's coat line with the
+     clutter tiles left out), you do (rewrite Akiva's school paper report sharp: the big moment). */
+  function CUT(x) { var o = []; ['cut', 'cut out', 'remove', 'take out', 'take away', 'take off', 'drop', 'delete', 'erase', 'cross out', 'get rid of', 'leave out', 'lose', 'skip'].forEach(function (v) { o.push(v + ' ' + x, v + ' the ' + x, v + ' the word ' + x); }); return o; }
+  var BOY = ['every boy', 'each boy', 'all the boys', 'all boys', 'all of the boys', 'everyone', 'everybody', 'all of us', 'we all', 'boys', 'all helped', 'all pitched', 'all set', 'all carried', 'all put', 'all moved'];
+  L('LANG.USE.L08.01', {
+    band: 'M68', style: 'workshop', flow: 'explicit', pic: '✂️',
+    today: 'I can cut the clutter and keep the meaning',
+    bridge: 'LANG.USE.L07.02', bridgeName: 'Standard English Fix',
+    why: 'Every word in a news story takes space. Sharp writing says more.',
+    hook: { kind: 'puzzle', pic: '✂️',
+      m: { type: 'photo', id: 'g7use-red-pen', file: 'lang-use7-red-pen-cut.webp', w: 1100, h: 620, alt: 'A boy with glasses draws red lines through extra words on a draft while his friend points, scissors and cut paper strips beside the page', cap: 'Cut what you do not need' },
+      t: 'Akiva\'s line: "In my opinion, I think it was close."',
+      q: 'Which words say the same idea twice?',
+      o: ['In my opinion', 'it was close'],
+      pay: '"In my opinion" means *I think*. That is *clutter*: words that add nothing.' },
+    learn: [
+      { t: '*Clutter* means words that add nothing. Kind 1: a *double* says one idea twice. Ask: does this word add anything new? History is always past, so "past history" is just history.',
+        m: { type: 'table', head: ['Double', 'Say it once'],
+          rows: [['past history', 'history'], ['return back', 'return'], ['each and every', 'every'], ['end result', 'result']],
+          hi: [[0, 1]] } },
+      { t: 'Kind 2: *empty words*, like "really," "very," "totally" and "super." They usually add length, not meaning. Cut them, or pick one exact word.',
+        m: { type: 'table', head: ['Cluttered', 'Sharp'],
+          rows: [['The game was really, totally exciting.', 'The game was exciting.'], ['We were, like, very hungry.', 'We were starving.']],
+          hi: [[0, 1], [1, 1]] } },
+      { t: 'Kind 3: a *word group* that one word can say. The one word must keep ALL the meaning.',
+        m: { type: 'table', head: ['Word group', 'One word'],
+          rows: [['due to the fact that', 'because'], ['at this point in time', 'now'], ['kept looking at', 'stared at'], ['ran very fast', 'sprinted']],
+          hi: [[0, 1], [3, 1]] },
+        act: { type: 'cloze', q: 'Ari looked quickly at the clock. Pick one word that says it all.', t: 'Ari ___ at the clock and ran out.', o: ['glanced', 'stared', 'looked'], a: 'glanced',
+          say: 'Pick the one word that keeps all the meaning.',
+          how: ['"Looked quickly" has two parts: looking, and fast. A glance is a quick look.', 'Find the word with both. Like this: "ran very fast" is "sprinted," not "ran."'] } },
+      { t: '*Teach it back*: show your chavrusa the double test.',
+        m: { type: 'photo', id: 'g7use-gift', file: 'ycb-ic-store.webp', w: 512, h: 512, alt: 'A colourful shopping bag with a wrapped gift', cap: 'Bubby\'s gift' },
+        act: { type: 'write', q: 'Your chavrusa wrote "Bubby gave me a free gift." Teach him what to cut, and why.', what: 'sentence', sentence: false,
+          keys: [{ w: CUT('free').concat(['take free out', 'take the word free out', 'take free away', 'take free off', 'leave free out', 'cross free out', 'free is extra', 'free is not needed', 'free is a double', 'free is clutter', 'free is the double', 'free is the clutter', 'free is the extra', 'free is useless', 'free is unnecessary', 'free isnt needed', 'free should go', 'free has to go', 'free can go', 'free should be cut', 'free should be removed', 'free should be taken out', 'free should be deleted', 'free can be cut', 'free can be removed', 'free be cut', 'free be removed', 'dont need free', 'do not need free', 'dont need the word free', 'do not need the word free', 'without free', 'no need for free', 'just gift', 'just a gift', 'only gift', 'just say gift', 'just say a gift', 'just write gift', 'gave me a gift', 'cut it', 'remove it', 'take it out', 'drop it', 'delete it', 'get rid of it', 'lose it']), neg: false, tip: 'Name the word to cut: which word does "gift" already say?' },
+            { w: ['always free', 'already free', 'free anyway', 'free already', 'free by definition', 'gift is free', 'gifts are free', 'gift means free', 'gifts mean free', 'gift already means', 'gift already says', 'gift already tells', 'gift says', 'gift tells', 'gift has free', 'same as gift', 'same as a gift', 'same thing as gift', 'same thing as a gift', 'same thing twice', 'free means the same', 'free mean the same', 'gift means the same', 'gift mean the same', 'same as free', 'same thing as free', 'twice', 'two times', 'a double', 'repeats', 'repeat gift', 'repeating', 'redundant', 'nobody pays', 'no one pays', 'never pay', 'dont pay', 'do not pay', 'never have to pay', 'dont have to pay', 'do not have to pay', 'get for free', 'get it for free', 'got it for free', 'doesnt cost', 'does not cost', 'dont cost', 'do not cost', 'costs nothing', 'cost nothing', 'costs no money', 'for nothing', 'no cost'], tip: 'Say why: what is every gift already?' }],
+          traps: [{ w: CUT('gift').concat(CUT('bubby'), CUT('me'), ['gift is extra', 'gift is the extra', 'gift is not needed', 'gift is clutter', 'just say free', 'just free', 'only free', 'gave me a free', 'keep free', 'keep the free', 'keep the word free', 'leave free in', 'leave the free', 'free is needed', 'free is fine', 'free stays', 'free can stay', 'free should stay', 'free is important', 'free already means', 'free means gift', 'free means a gift', 'dont cut', 'dont remove', 'dont take', 'dont drop', 'dont delete', 'dont erase', 'dont get rid', 'dont change', 'dont touch', 'do not cut', 'do not remove', 'do not take', 'do not drop', 'do not delete', 'never cut', 'never remove', 'never take', 'never drop', 'never delete', 'never get rid', 'wouldnt', 'would not cut', 'would not remove', 'would not take', 'would not drop', 'would not delete', 'shouldnt', 'should not cut', 'should not remove', 'should not take', 'should not drop', 'should not delete', 'should never', 'not cut free', 'not remove free', 'nothing to cut', 'no clutter', 'add free', 'add more']), tip: 'Read it again. A gift is always free. Which word says it twice?' }],
+          caps: false, min: 4, max: 35, model: 'Cut "free." Every gift is already free, so "free" says it twice.',
+          say: 'Write what to cut and why.',
+          how: ['First: which word repeats an idea?', 'Then: say what the other word already means. Like this: "past history": history is always past, so cut "past."'] } }
+    ],
+    play: [
+      { review: true, type: 'edit',
+        m: { type: 'photo', id: 'g7use-letter', file: 'w48-formal-voice.webp', w: 800, h: 600, alt: 'A boy writes a careful letter and pictures himself handing it respectfully to the menahel', cap: 'Moshe\'s letter to the menahel' },
+        story: 'Moshe thanks the menahel for the bakery tour. Three words are wrong for a letter.',
+        t: 'Dear Rabbi Adler, The bakery tour was cool. You showed Yaakov and I the ovens. We should of thanked you sooner. Sincerely, Moshe',
+        fix: [{ at: 'cool', to: 'excellent', o: ['awesome', 'chill'], why: '"Cool" is slang. "Excellent" fits a letter.' },
+          { at: 'I', to: 'me', o: ['myself', 'we'], why: 'Cover up "Yaakov and." You would say "showed me."' },
+          { at: 'of', to: 'have', o: ['off', 'to'], why: '"Should of" is wrong. Say "should have."' }],
+        say: 'Find the three errors in Moshe\'s letter. Fix each one.',
+        how: ['Look for slang, "should of," and "me" or "I" next to a name.', 'Hide the other name. Like this: "Rebbe called Dov and I" becomes "called me".'] },
+      { type: 'tiles',
+        m: { type: 'photo', id: 'g7use-coats', file: 'coats-on-hangers-rail.webp', w: 1100, h: 734, alt: 'Dark winter coats hanging on wooden hangers along a metal rail', cap: 'Coats for the winter drive' },
+        q: 'Ezra wrote, "Each and every boy truly needs warm coats." Cut the clutter.',
+        w: ['Every', 'boy', 'needs', 'warm', 'coats.'], extra: ['and', 'truly', 'Truly,'],
+        say: 'Build Ezra\'s note. Leave out the clutter tiles.',
+        how: ['"Each and every" says "every" twice: keep "Every." "Truly" is an empty word. "Warm" tells something: keep it.', 'Keep every fact. Like this: "We really, truly joined together" becomes "We joined".'] },
+      { type: 'write', what: 'sentence',
+        m: { type: 'photo', id: 'g7use-rain-hall', file: 'lang-use7-rain-hall.webp', w: 1100, h: 620, alt: 'On a rainy afternoon, boys carry folding chairs in from the door and set them in rows beside tables of sefarim, a lit menorah on a side table', cap: 'The Chanukah sale in the rain' },
+        q: 'Akiva\'s school paper report on the Chanukah sale is cluttered. Write it sharp, and keep every fact.',
+        p: ['Due to the fact that it rained, we returned back inside.', 'Every boy really helped set up the chairs.'],
+        keys: [{ w: ['rain', 'rained', 'raining', 'rainy', 'rainstorm', 'storm', 'stormy', 'pouring', 'downpour', 'wet', 'showers'], tip: 'Keep why: it rained.' },
+          { w: ['inside', 'indoors', 'in the building', 'into the building', 'in the school', 'into the school', 'in the gym', 'into the gym', 'in the hall', 'into the hall', 'in the shul', 'into the shul', 'went in', 'moved in', 'came in', 'back in', 'gym', 'hall', 'indoor', 'building', 'school', 'shul'], tip: 'Keep where you went: inside.' },
+          { w: BOY, tip: 'Keep who helped: every boy.' },
+          { w: ['chair', 'chairs', 'seats'], tip: 'Keep what they set up: the chairs.' }],
+        traps: [{ w: ['due to the fact', 'the fact that', 'fact that', 'returned back', 'return back', 'returning back', 'each and every', 'each and everyone', 'really', 'very', 'totally', 'truly', 'super', 'actually', 'basically', 'just', 'in order to', 'at this point'], tip: 'Some clutter is still there. Look for doubles, empty words and word groups.' },
+          { w: ['some boys', 'some of the boys', 'a few boys', 'few boys', 'one boy', 'no boy', 'nobody helped', 'no one helped', 'most boys', 'most of the boys', 'only akiva'], tip: 'Keep the meaning: every boy helped.' },
+          { w: ['moved outside', 'went outside', 'stayed outside', 'returned outside', 'back outside', 'sale outside', 'sale was outside', 'moved out', 'snow', 'snowed', 'snowing', 'sunny', 'tables', 'left the building', 'left the school', 'left the hall', 'went home', 'home', 'put away', 'chairs away', 'put the chairs away', 'stacked away', 'stack', 'stacked', 'fold', 'folded', 'took down', 'take down', 'packed'], tip: 'Read the report again. Keep every fact true.' },
+          { w: ['even though', 'although', 'though', 'despite'], tip: 'Keep the reason: the rain is why you went inside.' }],
+        caps: true, min: 6, max: 17, model: 'Because it rained, we returned inside. Every boy helped set up the chairs.',
+        say: 'Write Akiva\'s report sharp. Keep every fact.',
+        how: ['Find the word group, the double and the empty word. Cut or swap each one.', 'Keep why, where, who and what. Like this: "Each and every boy really cheered" becomes "Every boy cheered".'] }
+    ],
+    done: 'Cut doubles, empty words and word groups. Keep the meaning.'
+  });
+
+  /* How to do it boxes for every check question: 2-3 steps and a worked example on other words; they never name the answer (src/AnswerGuard.html). */
+  HOW('LANG.USE.L08.01', {
+    'Which phrase repeats itself? Final end, or happy end?': 'Read each phrase. Does the first word add anything new?\nIf the second word already means it, the phrase says one idea twice.\nLike this: "past history": all history is past, so "past" repeats it.',
+    'Which one strong word can replace looked at for a long time? Stared, or saw?': 'Name the parts of the word group: looking, and for a long time.\nPick the one word that keeps every part.\nLike this: "ran very fast" is sprinted: it keeps both "ran" and "fast."',
+    'Which sentence about the game is the clearest?': 'Look for empty words like very, really, super, and long groups that add nothing.\nTake them out. Does the meaning stay the same?\nLike this: "The soup was really, super hot in every way" becomes "The soup was hot."' });
+
+})(window.ONE_BITE, window.TL_DO);
+</script>

@@ -28,7 +28,7 @@
     {t:'sort', q:'Topic: the Sunday father-son learning program. Sort each sentence.', bins:[{id:'B',label:'💡 The big idea'},{id:'D',label:'🔹 One detail'},{id:'T',label:'🚫 A new topic'}],
       items:[{label:'The Sunday program is growing fast, and it needs more room.',bin:'B'},{label:'The sign-in log shows 95 father-son pairs (190 people) last Sunday.',bin:'D'},{label:'The beis medrash seats 120 people.',bin:'D'},{label:'Rabbi Rosen says some pairs now learn in the hallway.',bin:'D'},{label:'Our school should start a Shabbos choir.',bin:'T'}],
       h:'Does it cover all three sources? Only one fact? Or something the sources never talk about?'},
-    {t:'write', q:'Your turn to write. Topic: the lunch-time library (or a topic your rebbe gives). Write the big idea in one sentence. Then name two categories. Under each, list one detail from two different sources.', min:0, checks:['💡 I wrote one big idea that all the sources share.','🗂️ I named two categories, not two sources.','🔗 Each category has details from two different sources.'], h:'Start with the point all the sources share. Then ask: which details belong together?'}
+    {t:'write', q:'Your turn to write. Topic: the lunch-time library (or a topic your rebbe gives). Write the big idea in one sentence. Then name two categories. Under each, list one detail from two different sources.', min:20, checks:['💡 I wrote one big idea that all the sources share.','🗂️ I named two categories, not two sources.','🔗 Each category has details from two different sources.'], h:'Start with the point all the sources share. Then ask: which details belong together?'}
   ],
   check:[
     {q:'Gavriel has three sources on the city’s new park. The fact sheet: three ball fields and only four trees. The ranger: the park is busiest from 4 to 6. A families’ survey: shade is the top request. He writes: “The new park is busy every afternoon, but it needs more shade.” What is this sentence?', o:['the big idea','one detail','a new topic'], h:'Does it fit all three sources, only one, or none?'},
@@ -62,7 +62,7 @@
       h:'Start with the point the facts prove. Watch for a word that needs a sentence before it.'},
     {t:'spotall', q:'New point: the Chanukah toy drive grew this year. Tap every PAIR of telling facts from two different sources.', cells:[{label:'Office tally: 140 toys, up from 85. + Rabbi Rosen: 32 families got toys, up from 20.',ok:true},{label:'Rabbi Rosen: 32 families, up from 20. + Gavriel’s chart: twice as many donors as last year.',ok:true},{label:'Office tally: 140 toys, up from 85. + Office tally: 70 boxes, up from 40.',ok:false},{label:'Office tally: 140 toys, up from 85. + A parent: people were generous.',ok:false},{label:'Rabbi Rosen: 32 families, up from 20. + The boxes were wrapped in blue paper.',ok:false}],
       h:'Both facts must be telling, and they must come from two different sources.'},
-    {t:'write', q:'Your turn to write. Point: the lunch-time library needs more seats (or a point your rebbe gives). Write the paragraph with two telling facts from two different sources. Then name one true fact you left out, and say why.', min:0, checks:['🎯 I used two telling facts.','🔗 They come from two different sources.','✂️ I named a true fact I cut, and why.'], h:'Ask of each fact: does it prove THIS point, and is it clear?'}
+    {t:'write', q:'Your turn to write. Point: the lunch-time library needs more seats (or a point your rebbe gives). Write the paragraph with two telling facts from two different sources. Then name one true fact you left out, and say why.', min:35, checks:['🎯 I used two telling facts.','🔗 They come from two different sources.','✂️ I named a true fact I cut, and why.'], h:'Ask of each fact: does it prove THIS point, and is it clear?'}
   ],
   check:[
     {q:'Gavriel’s paragraph point: the new crosswalk on Cedar Avenue has made the walk to school safer. From the city fact sheet: “Near-misses at that corner fell from 12 to 2 in one year.” What is this fact for his point?', o:['a telling fact','true but weak','off the point'], h:'Does it prove this point? Is it clear, with a number or an exact example?'},
@@ -96,7 +96,7 @@
       h:'Start with the point. A transition needs the sentence it links to.'},
     {t:'pairs', q:'Fix the “also … also” draft. Match each “Also” to a precise transition.', pairs:[['Also (Rabbi Rosen says the same as the log)','Similarly,'],['Also (the fact sheet says the opposite)','In contrast,'],['Also (a new paragraph grows from the last one)','Building on this,']],
       h:'What does the second idea do: agree, differ, or build further?'},
-    {t:'write', q:'Your turn to write. Use the library sources (or three of your own). Write four sentences that join the sources. Use three different transitions, each doing its right job, and no “also”.', min:0, checks:['🤝 I used a transition for sources that agree.','↔️ I used a transition for sources that differ, or for one that adds.','🚫 I used no “also … also”, and each transition fits its job.'], h:'Before each link, ask: do the sources agree, differ, or does one add something new?'}
+    {t:'write', q:'Your turn to write. Use the library sources (or three of your own). Write four sentences that join the sources. Use three different transitions, each doing its right job, and no “also”.', min:28, checks:['🤝 I used a transition for sources that agree.','↔️ I used a transition for sources that differ, or for one that adds.','🚫 I used no “also … also”, and each transition fits its job.'], h:'Before each link, ask: do the sources agree, differ, or does one add something new?'}
   ],
   check:[
     {q:'Gavriel’s park piece. The ranger says the park is busiest from 4 to 6. The families’ survey says the same: most families come in the late afternoon. Which transition joins the two sources?', o:['Similarly,','In contrast,','However,'], h:'Do the two sources say the same thing, or pull different ways?'},
@@ -131,7 +131,7 @@
     {t:'sort', q:'Toy drive piece. Big idea: the drive grew this year. Sort each last sentence.', bins:[{id:'I',label:'💡 An implication'},{id:'S',label:'📋 A summary list'},{id:'W',label:'🎈 A wild guess'}],
       items:[{label:'This means our giving now reaches more families who need it.',bin:'I'},{label:'This matters because the drive can plan for even more families next year.',bin:'I'},{label:'The tally says 140 toys, up from 85, for 32 families.',bin:'S'},{label:'Toys went up, families went up, and the lobby was full.',bin:'S'},{label:'Next year every family in the city will get toys from us.',bin:'W'}],
       h:'Meaning close to the facts? The facts again? Or far past them?'},
-    {t:'write', q:'Your turn to write. Write the conclusion for the library piece (or your own synthesis). Use the three moves. Do not list the facts again, and do not start a new topic.', min:0, checks:['💡 I said the big idea in new words.','➡️ I wrote what it means: “This means…”.','❗ I wrote why it matters, close to my facts.'], h:'Ask the reader’s last question: so what? Then answer it.'}
+    {t:'write', q:'Your turn to write. Write the conclusion for the library piece (or your own synthesis). Use the three moves. Do not list the facts again, and do not start a new topic.', min:25, checks:['💡 I said the big idea in new words.','➡️ I wrote what it means: “This means…”.','❗ I wrote why it matters, close to my facts.'], h:'Ask the reader’s last question: so what? Then answer it.'}
   ],
   check:[
     {q:'Gavriel ends his park piece: “The park has three ball fields, 200 visitors a day, and only four trees.” What is this ending?', o:['a summary list','an implication','a new topic'], h:'Does it say what the facts mean, or say them again?'},
@@ -387,5 +387,32 @@
       say: 'Tap the sentence that says what the facts *mean*.', how: 'Look for "*This means*". Facts again are a summary.' };
     delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.PARA.L09.05']);
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
+  /* Units: W48.U<grade><unit>: W48.U82 = Grade 8, Unit 2 (docs/core-growth/HOW-TO-ADD-A-UNIT.md) */
+  /* The unit's real task (map: Gr 8 U2, Piece 3): an informative synthesis article from three sources, for The Beacon. It opens from
+     "Unit cleared!"; his teacher scores it in the writing inbox (docs/core-growth/HOW-TO-ADD-A-WRITING-TASK.md). */
+  var PIECE = { id: 'W48.G8.P2', title: 'Many Sources, One Piece', grade: 8, kind: 'information',
+    prompt: 'Write an informative article for The Beacon from at least three sources: an interview, a count or record you make, and a book, newsletter or website. Choose a topic you can find out about: the busiest hour in your shul, how your yeshiva’s lunch room runs, a chesed project in Baltimore, or your own idea. Find the big idea all your sources share, and start your article with it. Group the facts by category, not source by source. Choose telling facts, link the sources with transitions, and end with what it means and why it matters.',
+    strategy: { name: 'Big Idea, Many Parts',
+      steps: [['B', 'Big idea all my sources share'], ['C', 'Categories, not source by source'], ['T', 'Telling facts from different sources'], ['L', 'Link sources: agree, differ, add'], ['M', 'Meaning: what it means, why it matters']] },
+    plan: [ { k: 'src', label: 'My three sources', hint: 'an interview, my own count, the shul newsletter' },
+            { k: 'big', label: 'B · The big idea', hint: 'The early minyan has grown fast, and it needs more room.' },
+            { k: 'c1', label: 'C · Category 1 and its telling facts' },
+            { k: 'c2', label: 'C · Category 2 and its telling facts' },
+            { k: 'c3', label: 'C · Category 3 and its telling facts' },
+            { k: 'mean', label: 'M · What it means and why it matters', hint: 'This means… This matters because…' } ],
+    starters: ['According to', 'Similarly,', 'In contrast,', 'Building on this,', 'This means', 'This matters because'],
+    min: 200,
+    checks: [
+      { t: 'My first sentence tells the big idea.', first: 'big' },
+      { t: 'I linked my sources with transitions that show agree, differ or add.', any: ['similarly', 'in contrast', 'however', 'building on this', 'both', 'adds', 'likewise', 'on the other hand', 'also', 'but'] },
+      { t: 'My ending says what it means or why it matters.', any: ['this means', 'that means', 'which means', 'it means', 'this matters', 'matters because', 'this shows', 'that shows'] },
+      { t: 'I used every part of my plan.', plan: true },
+      { t: 'Every sentence starts with a capital and ends with . ! or ?', caps: true },
+      { t: 'Each paragraph is a category, and its facts come from more than one source.', self: true } ],
+    rubric: ['A clear big idea that all the sources share', 'Paragraphs by category, with telling facts from several sources', 'Varied transitions that show agree, differ or add', 'An ending that says what it means and why it matters', 'Capitals, end marks and spelling'],
+    pics: ['📚', '🔗', '📊', '📰'] };
+  if (window.TLCORE && TLCORE.units) TLCORE.units.add({ id: 'W48.U82', pre: 'lessons', title: 'Many Sources, One Piece', c: 'WRIT', grade: 8,
+    skills: ['WRIT.ESSAY.L09.04', 'WRIT.PARA.L09.03', 'WRIT.PARA.L09.04', 'WRIT.PARA.L09.05'],
+    review: ['WRIT.PARA.L09.02', 'WRIT.ESSAY.L09.03', 'WRIT.PARA.L08.07'], n: 10, task: PIECE });
 })();
 </script>

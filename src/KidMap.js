@@ -30,7 +30,7 @@ function kmMapFor_(sid, opt) {
   var all = plPlacements_(), place = {}, mine = {}, byGrade = {}; Object.keys(all).forEach(function (k) { place[k] = all[k]; });
   Object.keys(all[sid] || {}).forEach(function (k) { mine[k] = all[sid][k]; });
   var grade = opt.grade != null ? opt.grade : kmGradeOf_(sid);
-  if (grade != null && grade >= 0) KM_GRADE_SUBJ.forEach(function (k) { if (!(mine[k] && mine[k].level)) { mine[k] = { level: Math.min(9, grade + 1), start: '', at: 0, by: 'grade' }; byGrade[k] = 1; } });
+  if (grade != null && grade >= 0) (opt.gradeSubj || KM_GRADE_SUBJ).forEach(function (k) {   /* opt.gradeSubj: Independent Study's add-ons (ClassesBucket.js) */ if (!(mine[k] && mine[k].level)) { mine[k] = { level: Math.min(9, grade + 1), start: '', at: 0, by: 'grade' }; byGrade[k] = 1; } });
   place[sid] = mine;
   var ctx = { built: B, place: place, states: states, ev: {}, pf: {} }, mast = sgMastered_(st), sk = st.skills || {};
   /* LEVEL CHECKS (PathfinderLevel.js, HoS 2026-11-20): which Math / Reading levels have a check / a Level Pass, and the skills he

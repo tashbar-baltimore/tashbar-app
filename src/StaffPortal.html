@@ -1,0 +1,684 @@
+<style>
+/* TASHBAR LEARNING, THE STAFF PORTAL (HoS 2026-12-01: "make this the new staff portal ... everything only has one button,
+   everything only goes one place ... the natural place you would look"). The staff page itself: the classic staff screen and its
+   add-on files are deleted (2026-12-02); StaffScreen.html only signs in and loads the staff data once. Every tool is a page here.
+   Top bar: Limudei Kodesh, General Studies, Skills, Games (the curriculum pages, StaffHub.html inside the Curriculum Preview,
+   so lessons play for real), Students, Teachers, Parents, Administration (every tool in the app, each in ONE place), Review.
+   New here: the Calendar and lesson planner (Calendar.js) and, for the Head of School, every reply staff sent to a boy (Classroom.js).
+   Classes start with p- and #tp resets inherited styles, because the staff page styles many common class names. */
+#tp{--ink:#14213d;--mut:#5a6478;--line:#e3e7f0;--soft:#f4f6fb;--navy:#14213d;--gold:#f2b84b;--pri:#2448c9;
+ position:fixed;inset:0;z-index:2147483000;display:none;flex-direction:column;background:#fff;color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+#tp *,#tp *:before,#tp *:after{box-sizing:border-box;box-shadow:none;text-shadow:none;animation:none;transform:none;outline:0;border:0 solid var(--line);float:none;position:static;width:auto;height:auto;min-width:0;min-height:0;max-width:none;max-height:none;filter:none;letter-spacing:normal;text-transform:none;opacity:1;margin:0;padding:0;background:none;color:inherit;font:inherit}
+#tp :focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+#tp button{cursor:pointer;text-align:left}
+#tp [hidden]{display:none!important}
+#tp .p-w{max-width:1160px;margin:0 auto;padding:0 24px}
+#tp .p-hd{background:#fff;border-bottom:1px solid var(--line);position:relative;z-index:6;flex:0 0 auto}
+#tp .p-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:58px}
+#tp .p-logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;white-space:nowrap}
+#tp .p-logo i{width:34px;height:34px;border-radius:9px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-style:normal;font-weight:800}
+#tp .p-logo small{display:block;font-size:11.5px;font-weight:600;color:var(--mut)}
+#tp .p-right{display:flex;align-items:center;gap:10px;flex:0 1 420px;justify-content:flex-end}
+#tp .p-find{flex:1 1 220px;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:8px 14px;font-size:14px}
+#tp .p-out{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;white-space:nowrap}
+#tp .p-nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:-10px;padding-bottom:8px}
+#tp .p-nav button{padding:8px 10px;border-radius:8px;font-weight:700;font-size:15px;white-space:nowrap;flex:0 0 auto}
+#tp .p-nav button:hover{background:var(--soft)}
+#tp .p-nav button.p-open{background:var(--navy);color:#fff}
+#tp .p-nav button.p-on{color:var(--pri)}
+#tp .p-nav button.p-open.p-on{color:#fff}
+#tp .p-v{font-size:9px;opacity:.55;margin-left:5px}
+#tp .p-mm{position:absolute;left:0;right:0;top:100%;background:var(--soft);border-bottom:1px solid var(--line);box-shadow:0 24px 44px rgba(20,33,61,.16);max-height:calc(100vh - 130px);overflow:auto}
+#tp .p-mmin{padding-top:20px;padding-bottom:26px}
+#tp .p-mmh{font-size:14px;color:var(--mut);margin:0 0 16px}
+#tp .p-grp{margin:0 0 18px}
+#tp .p-grp h4{margin:0 0 8px;font-size:13px;color:var(--mut);font-weight:700}
+#tp .p-boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:8px}
+#tp .p-bx{display:flex;flex-direction:column;gap:2px;width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+#tp .p-bx:hover{border-color:var(--pri);background:#eef2ff}
+#tp .p-bx b{font-size:14.5px;font-weight:700;line-height:1.3}
+#tp .p-bx span{font-size:12.5px;color:var(--mut);line-height:1.35}
+#tp .p-bx em{font-style:normal;font-size:11.5px;font-weight:800;color:var(--pri)}
+#tp .p-main{flex:1;overflow:auto;display:block}
+#tp .p-cur{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;width:100%}
+#tp .p-pf{flex:1 1 auto;display:block;width:100%;border:0;min-height:0}
+#tp .p-playing{background:#fff7e3;border-bottom:1px solid #f1dfae;flex:0 0 auto}
+#tp .p-playing .p-w{display:flex;align-items:center;gap:14px;padding-top:8px;padding-bottom:8px;font-size:14px;color:#5c4300}
+#tp .p-playing button{background:var(--navy);color:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px}
+#tp .p-today-go{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+#tp .p-td{border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:800;font-size:15px;background:#fff;color:var(--pri);white-space:nowrap;flex:0 0 auto}
+#tp .p-td:hover{background:var(--soft)}
+#tp .p-today-go .p-td:first-child{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+#tp .p-needs{display:grid;gap:10px;margin-top:10px}
+#tp .p-nd{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:#fff}
+#tp .p-nd.hot{border-color:#f2b84b;background:#fffaf0}
+#tp .p-nd i{font-style:normal;font-size:24px;flex:0 0 auto}
+#tp .p-nd span{flex:1 1 auto;display:flex;flex-direction:column;gap:2px}#tp .p-nd small{color:var(--mut);font-size:14px}
+#tp .p-nm{color:var(--pri);font-weight:800;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:600px){#tp .p-nd{flex-wrap:wrap}#tp .p-nd .p-td{margin-left:38px}}
+#tp .p-hero{background:var(--navy);color:#fff}
+#tp .p-hero .p-w{padding-top:40px;padding-bottom:40px}
+#tp .p-hero h1{color:#fff!important;font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0 0 8px}
+#tp .p-hero p{color:#c9d2ea;font-size:17px;max-width:40em}
+#tp .p-band{padding-top:32px;padding-bottom:60px}
+#tp h2{font-size:24px;font-weight:800;letter-spacing:-.01em;margin:0 0 6px}
+#tp .p-lead{color:var(--mut);margin:0 0 18px;max-width:46em}
+#tp .p-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#tp .p-sec{border:1px solid var(--line);border-radius:16px;padding:18px}
+#tp .p-sec h3{font-size:17px;font-weight:800;margin:0 0 4px}
+#tp .p-sec p{font-size:14px;color:var(--mut);margin:0 0 8px}
+#tp .p-sec ul{padding-left:18px;color:var(--mut);font-size:14px;list-style:disc}
+#tp .p-sec li{display:list-item}
+#tp .p-ph{background:var(--soft);border-bottom:1px solid var(--line)}
+#tp .p-ph .p-w{padding-top:24px;padding-bottom:20px}
+#tp .p-path{font-size:13.5px;color:var(--mut)}
+#tp .p-ph h1{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:6px 0 4px;line-height:1.15}
+#tp .p-dl{display:grid;grid-template-columns:140px minmax(0,1fr);gap:10px 14px;font-size:15px;max-width:720px}
+#tp .p-dl dt{color:var(--mut);display:block}#tp .p-dl dd{font-weight:600;display:block}
+#tp .p-btn{display:inline-flex;align-items:center;gap:6px;background:var(--navy);color:#fff;border-radius:999px;padding:9px 18px;font-weight:700;font-size:14.5px}
+#tp .p-btn.p-light{background:#fff;color:var(--ink);border:1px solid var(--line)}
+#tp .p-btn.p-red{background:#fff;color:#b42318;border:1px solid #f3c2bd}
+#tp .p-note{background:#fff7e3;color:#5c4300;border:1px solid #f1dfae;border-radius:12px;padding:12px 16px;font-size:14px;margin:0 0 18px}
+#tp .p-empty{color:var(--mut);padding:40px 0;text-align:center}
+#tp .p-ft{border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var(--mut)}
+#tp .p-ft button{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-weight:700;color:var(--ink);margin-left:6px}
+/* the calendar */
+#tp .p-wk{display:flex;align-items:center;gap:10px;margin:0 0 14px;flex-wrap:wrap}
+#tp .p-wk b{font-size:17px;font-weight:800;flex:1}
+#tp .p-days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+#tp .p-day{border:1px solid var(--line);border-radius:14px;min-height:220px;display:flex;flex-direction:column;overflow:hidden}
+#tp .p-day h4{background:var(--soft);padding:8px 10px;font-size:13.5px;font-weight:800;border-bottom:1px solid var(--line)}
+#tp .p-day.p-today h4{background:var(--navy);color:#fff}
+#tp .p-blocks{padding:8px;display:flex;flex-direction:column;gap:6px;flex:1}
+#tp .p-blk{display:block;width:100%;border-radius:10px;padding:8px 9px;background:#eef2ff;border-left:4px solid var(--pri)}
+#tp .p-blk:hover{background:#e0e7ff}
+#tp .p-blk b{display:block;font-size:13.5px;font-weight:800}
+#tp .p-blk span{display:block;font-size:12px;color:var(--mut);line-height:1.35}
+#tp .p-add{margin-top:auto;font-size:13px;font-weight:700;color:var(--pri);padding:8px 10px;border-top:1px dashed var(--line);width:100%}
+#tp .p-add:hover{background:var(--soft)}
+#tp .p-shade{position:fixed;inset:0;background:rgba(20,33,61,.38);z-index:9}
+#tp .p-panel{position:absolute;top:0;right:0;bottom:0;width:min(520px,100%);background:#fff;padding:22px 24px 30px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+#tp .p-panel h2{margin:0}
+#tp .p-panel>*{flex:0 0 auto}
+#tp .p-x{align-self:flex-end;font-weight:700;color:var(--mut);padding:6px 10px;border-radius:8px}
+#tp .p-f{display:flex;flex-direction:column;gap:5px}
+#tp .p-f>span{font-size:13px;font-weight:700;color:var(--mut)}
+#tp .p-in{border:1px solid #cbd5e1;border-radius:10px;padding:9px 11px;font-size:15px;width:100%;background:#fff}
+#tp textarea.p-in{min-height:84px;resize:vertical}
+#tp .p-row2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+#tp .p-chk{display:flex;align-items:center;gap:8px;font-size:14.5px}
+#tp .p-chk input{width:18px;height:18px}
+#tp .p-chips{display:flex;flex-wrap:wrap;gap:6px}
+#tp .p-chip{display:inline-flex;align-items:center;gap:6px;background:#eef2ff;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600}
+#tp .p-chip button{font-weight:800;color:var(--mut)}
+#tp .p-pick{border:1px solid var(--line);border-radius:10px;max-height:190px;overflow:auto}
+#tp .p-pick button{display:block;width:100%;padding:7px 10px;font-size:14px;border-top:1px solid var(--line)}
+#tp .p-pick button:first-child{border-top:0}
+#tp .p-pick button:hover{background:var(--soft)}
+#tp .p-pick small{color:var(--mut)}
+#tp .p-shelf{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+#tp .p-shu{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+#tp .p-shu h4{margin:0 0 6px;font-size:15px}#tp .p-shu h4 small{color:var(--mut);font-weight:600;margin-left:6px}
+#tp .p-shnext{background:#f6f8ff}#tp .p-shwide{margin-top:14px}#tp .p-shlab{align-self:center;font-weight:800;font-size:13px;color:var(--mut);margin-right:4px}
+#tp .p-shl{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:4px 0}#tp .p-shu h4+.p-shl{border-top:0}
+#tp .p-shl .p-link{white-space:nowrap;flex:0 0 auto}
+#tp .p-shadd{flex:1 1 auto;text-align:left;padding:7px 8px;border-radius:8px;font-size:14.5px;min-height:40px}
+#tp .p-shadd:hover{background:var(--soft)}#tp .p-shadd.p-sel{font-weight:700;color:var(--pri)}#tp .p-shadd small{color:var(--mut)}
+#tp .p-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+#tp .p-list{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#tp .p-li{padding:12px 16px;border-top:1px solid var(--line)}
+#tp .p-li:first-child{border-top:0}
+#tp .p-li small{color:var(--mut)}
+#tp .p-li p{margin:4px 0 0}
+#tp .p-cards2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#tp .p-wide{grid-column:1/-1}
+#tp .p-big{font-size:18px;padding:13px 16px}
+#tp .p-blist{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+#tp .p-brow{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff}
+#tp .p-brow:hover{border-color:var(--pri);background:#eef2ff}
+#tp .p-brow b{font-weight:700}
+#tp .p-brow span{font-size:13px;color:var(--mut)}
+#tp .p-code{font-size:40px;font-weight:800;letter-spacing:.2em;color:var(--navy)}
+#tp .p-lv{display:flex;flex-direction:column;gap:8px}
+#tp .p-lvr{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;align-items:center;font-size:14.5px;font-weight:600}
+#tp .p-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 18px}
+#tp .p-stp{border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;background:#fff}
+#tp .p-stp h3{font-size:18px;font-weight:800;display:flex;align-items:center;gap:10px}
+#tp .p-stp h3 em{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-size:14px}
+#tp .p-pills{display:flex;flex-wrap:wrap;gap:8px}
+#tp .p-pill{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14.5px;background:#fff}
+#tp .p-pill small{color:var(--mut);font-weight:600;margin-left:4px}
+#tp .p-pill:hover{border-color:var(--pri)}
+#tp .p-pill.p-sel{background:var(--navy);border-color:var(--navy);color:#fff}
+#tp .p-pill.p-sel small{color:#c9d2ea}
+#tp .p-pill.p-plus{border-style:dashed;color:var(--pri)}
+#tp .p-small2{font-size:13.5px;color:var(--mut)}
+#tp .p-link{color:var(--pri);font-weight:700;border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-left:4px;background:#fff}
+#tp .p-go{display:block;width:100%;background:var(--gold);color:#1b1a12;border-radius:16px;padding:16px;font-size:19px;font-weight:800;text-align:center}
+#tp .p-go:disabled{background:#e9ecf3;color:#9aa3b5;cursor:default}
+#tp .p-cnt{font-size:13px;font-weight:600;color:var(--mut);margin-left:6px}
+#tp .p-boys{display:flex;flex-wrap:wrap;gap:6px;max-height:280px;overflow:auto;padding:2px}
+#tp .p-boy{border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:14px}
+#tp .p-boy.p-sel{background:#e6f6ec;border-color:#1f8a4c;color:#17663a;font-weight:700}
+#tp .p-live{border:2px solid var(--navy);border-radius:20px;padding:18px 20px;margin:0 0 20px;background:#fff}
+#tp .p-liveh{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+#tp .p-tally{display:flex;gap:18px;margin:12px 0;font-size:14px;color:var(--mut)}
+#tp .p-tally b{color:var(--ink);font-size:18px}
+#tp .p-kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+#tp .p-kid{display:grid;grid-template-columns:28px minmax(0,1fr);gap:0 8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+#tp .p-kid i{grid-row:span 2;width:28px;height:28px;border-radius:50%;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px}
+#tp .p-kid b{font-size:14px;font-weight:700}
+#tp .p-kid small{font-size:12px;color:var(--mut)}
+#tp .p-kid.p-done{background:#f1faf4}
+#tpToast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483647;background:#14213d;color:#fff;padding:10px 16px;border-radius:12px;font:700 14px Figtree,system-ui,sans-serif;display:none;max-width:calc(100vw - 32px)}
+@media(max-width:900px){#tp .p-cards2{grid-template-columns:1fr}#tp .p-steps{grid-template-columns:1fr}#tp .p-map{grid-template-columns:repeat(2,minmax(0,1fr))}#tp .p-days{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#tp .p-w{padding-left:16px;padding-right:16px}#tp .p-bar{flex-wrap:wrap;height:auto;padding:10px 0 8px}#tp .p-right{flex:1 1 100%}#tp .p-map{grid-template-columns:1fr}#tp .p-boxes{grid-template-columns:repeat(2,minmax(0,1fr))}#tp .p-hero h1{font-size:30px}#tp .p-days{grid-template-columns:1fr}#tp .p-row2{grid-template-columns:1fr 1fr}#tp .p-dl{grid-template-columns:1fr}}
+</style>
+<div id="tp" role="dialog" aria-label="Tashbar Learning">
+ <header class="p-hd"><div class="p-w p-bar"><button class="p-logo" data-go="home" aria-label="Start"><i>T</i><span>Tashbar Learning<small id="tpWho">Staff</small></span></button>
+  <div class="p-right"><input class="p-find" id="tpQ" type="search" placeholder="Find a skill…" aria-label="Find a skill"><button class="p-out" data-pme="1" aria-label="My profile">My profile</button><button class="p-out" data-out="1">Sign out</button></div></div>
+  <div class="p-w"><nav class="p-nav" id="tpNav" aria-label="Main"></nav></div><div class="p-mm" id="tpMM" hidden><div class="p-w p-mmin" id="tpMMin"></div></div></header>
+ <main class="p-main" id="tpM"></main>
+ <div class="p-playing" id="tpPlay" hidden><div class="p-w"><button data-unplay="1">← Back</button><span id="tpPlayT">Playing as a made-up boy. Nothing is saved.</span></div></div>
+ <div class="p-cur" id="tpCur" hidden></div>
+ <iframe class="p-pf" id="tpPF" title="Playing as a made-up boy" hidden></iframe>
+ <div class="p-shade" id="tpDr" hidden><div class="p-panel" id="tpPn" role="dialog" aria-modal="true" aria-label="Calendar block"></div></div>
+</div>
+
+<div id="tpToast" role="status"></div>
+<script>
+(function(){
+ if(window.TL_PORTAL) return;
+ var $=function(id){ return document.getElementById(id); };
+ function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+ function call(fn){ var a=[].slice.call(arguments,1); return new Promise(function(res,rej){ google.script.run.withSuccessHandler(res).withFailureHandler(function(e){ rej(e&&e.message?e.message:String(e)); })[fn].apply(null,a); }); }
+ function tok(){ try{ if(typeof S!=='undefined'&&S.token) return S.token; }catch(e){} try{ return (JSON.parse(sessionStorage.getItem('tl-session')||'null')||{}).token||null; }catch(e){ return null; } }
+ function me(){ try{ return (typeof S!=='undefined'&&S.d)||{}; }catch(e){ return {}; } }
+ var PAGES={};   /* pages that live in their own files (PortalProgress.html, ...): TL_PORTAL.add(key,{load,html,click,input}) */
+ function toast(m){ var t=$('tpToast'); t.textContent=m; t.style.display='block'; clearTimeout(toast.t); toast.t=setTimeout(function(){ t.style.display='none'; },4200); }
+
+ /* ---------- every tool in the app, each in ONE place: [section, group, name, what it does, who, how it opens]
+    how: 'page:<portal page>', 'go:<query>' (its own page, e.g. so=1), 'info' (a page that explains it) ---------- */
+ var TOOLS=[
+ ['students','His day','My work','Today’s list, bonus round, picked lessons.','Grade 2 and up','play:place:work'],
+ ['students','His day','My learning','His path, levels, Torah Tracks, Library, Workshop, Arena.','Grade 2 and up','play:place:map'],
+ ['students','His day','My Library','Done, now and next.','Grade 2 and up','play:place:library'],
+ ['students','Doing and making','Torah Tracks passport','Lands, stations and stamps.','Grade 2 and up','play:place:passport'],
+ ['students','Messages','Talk to my Rebbe','A note to any staff member.','Grade 2 and up','play:place:talk'],
+ ['students','Rewards','My money','Balance, payday, Spend, Save, Give.','Grade 2 and up','play:place:bank'],
+ ['students','Rewards','Store','Prizes, canteen cards, savings goal.','Grade 2 and up','play:place:store'],
+ ['students','Rewards','Canteen','Food with Canteen Cash.','Grade 2 and up','play:place:canteen'],
+ ['students','Rewards','Trophy Hall','Rank, badges, streaks.','Grade 2 and up','play:place:trophies'],
+ ['students','Rewards','Olam Haba sky','A cloud of light that grows with his learning.','Every boy','play:place:olamhaba'],
+ ['students','Free time','The Golden City','Game Pavilion (after his work), Store, Canteen.','Grade 2 and up','play:place:city'],
+ ['students','Me','Me','Picture, rank, settings, his week, Talk to my Rebbe, Olam Haba.','Grade 2 and up','play:place:profile'],
+ ['teachers','Class now','Class now','One class, one thing, everything else locked. See who is done.','All staff','page:class'],
+ ['teachers','Plan','Calendar and lesson planner','Block out time; each block is your plan.','All staff','page:calendar'],
+ ['teachers','Plan','Class schedule','Which Teacher Time each class is, and its times.','All staff','page:ycsched'],
+ ['teachers','Plan','Who gets what, when','What opens when; take something away.','All staff','page:ycacc'],
+ ['teachers','Prepare','Write my own lesson','Your own quiz for your boys.','All staff','page:myles'],
+ ['teachers','Prepare','Worksheets','Write one or upload a PDF; see their work.','All staff','page:ycsheets'],
+ ['teachers','Prepare','Playlists','A set of lessons to give again.','All staff','page:playlists'],
+ ['teachers','Prepare','Skill flow chart','Each topic, skill to skill, from Kindergarten up; what is missing.','All staff','page:flow'],
+ ['teachers','Teach','Independent Study or Free Play now','Switch your class right now.','All staff','page:ycnow'],
+ ['teachers','Teach','Walk-around','Phone view: who needs you now.','All staff','page:walk'],
+ ['teachers','Teach','Class Chidon','A quiz game on the projector, in shevatim teams.','All staff','page:chidon'],
+ ['teachers','Teach','Same-step groups','Boys on the same step, to teach together.','All staff','page:groups'],
+ ['teachers','Give work','Assign work','Any lesson to a boy, group or class, with a due date; see who finished.','All staff','page:assign'],
+ ['teachers','Give work','Work for a day','A day’s work for your class.','All staff','page:ycday'],
+ ['teachers','Give work','Independent Study','Each boy’s levels and his afternoon list, in one place.','All staff','page:study'],
+ ['teachers','Give work','This week','The week’s summary, Parsha and Chumash, the Arena, one goal for the class.','All staff','page:week'],
+ ['teachers','Check work','Writing inbox','Read, score, send back, publish.','All staff','page:writing'],
+ ['teachers','Check work','Workbook pages','Block Builders pages and pen work.','All staff','page:workbook'],
+ ['teachers','Check work','Bechina','Who is ready; one boy at a time.','All staff','page:bechina'],
+ ['teachers','Track progress','Progress','Every boy, every subject: today, General Studies, Limudei Kodesh.','All staff','page:progress'],
+ ['teachers','Track progress','Report cards','Any boy, any period: attendance, levels, scores, how he works. Print it.','All staff','page:reportcards'],
+ ['teachers','Track progress','Steps climbed','This week or month: who is moving, who is not, where boys get stuck.','All staff','page:reports'],
+ ['teachers','Track progress','Forgot a skill','Mastered, then missed in review.','All staff','page:slip'],
+ ['teachers','Track progress','Where boys get stuck','The questions boys miss most.','All staff','page:stuck'],
+ ['teachers','Track progress','Lesson problem reports','Problems reported in lessons.','All staff','page:probrep'],
+ ['teachers','Encourage','Stars and certificates','The month’s stars; print certificates.','All staff','page:stars'],
+ ['teachers','Encourage','Tashbar Points','Daily sign-off: attendance, work, middos.','All staff','go:so=1'],
+ ['teachers','Messages','Messages','Notes from boys and parents. Answer a boy once.','All staff','page:messages'],
+ ['parents','The school sends','Friday family message','His week, to print or email.','All staff','page:famweek'],
+ ['admin','Boys','Find a boy','His page: code, name and grade, levels, notes, shout-outs, his day, a pinned lesson, parents, remove.','All staff','page:boys'],
+ ['admin','Boys','Add a boy','A new boy and his sign-in code.','All staff','page:addboy'],
+ ['admin','Boys','Work given log','Every time staff gave work, placed boys or marked a lesson passed.','All staff','page:libhist'],
+ ['admin','Boys','Set levels','Who has no level yet; one boy or several, with Undo.','All staff','page:levels'],
+ ['admin','Grades and classes','Classes','Every class with its teacher and boys; boys in no class.','All staff','page:classes'],
+ ['admin','Grades and classes','Grades and class lists','Class lists, grades, move everyone up.','School admin','page:grades'],
+ ['admin','Parents and families','Parents','Add a parent, link his children, new code.','School admin','page:parents'],
+ ['admin','Parents and families','Family contacts','Phone and email.','Head of School','page:famcontacts'],
+ ['admin','Schools','Schools, families and pods','Make one; add kids and parents; print welcome cards.','Head of School','page:schools'],
+ ['admin','Schools','Move boys between schools','One boy or several; rename or add a school.','Head of School','page:movesch'],
+ ['admin','Staff','Staff accounts','Add staff; set codes.','Head of School','page:staffacc'],
+ ['admin','Staff','Who sees which boys','Each staff member’s boys.','School admin','page:scope'],
+ ['admin','Staff','Every answer to a boy','Every answer staff sent, with his note.','Head of School','page:replies'],
+ ['admin','School settings','Teacher Time for the school','Periods, and who has it.','Head of School','page:ycset'],
+ ['admin','School settings','Pathfinder export','The day’s five Pathfinder files, app codes only.','Head of School','page:pfexport'],
+ ['admin','School settings','Music for everyone','On or off for the school.','All staff','page:music'],
+ ['admin','School settings','Departments','Its lessons and their review, to do, boys, people.','Department heads','page:dept'],
+ ['admin','Store and canteen','Store orders','Hand out, or cancel and refund.','All staff','page:store'],
+ ['admin','Store and canteen','Canteen hours and crew','When the canteen runs; which boys are on the Canteen Crew.','All staff','page:canteenhours'],
+ ['admin','Store and canteen','Canteen and menu','The kiosk and its menu.','All staff','go:canteen=1'],
+ ['admin','Store and canteen','Monthly prizes','Most improved and the school goal.','Head of School','page:prizes']];
+ var SECT={students:['Students','Everything a boy sees and does, from signing in to free time.'],teachers:['Teachers','Plan, prepare, teach, give work, check it, and encourage.'],parents:['Parents','What parents see and do, and what the school sends them.'],admin:['Administration','Boys’ records, codes, grades, parents, schools, staff and settings.']};
+ /* the curriculum menus (the pages themselves are StaffHub.html, inside the frame) */
+ var KODESH=[['KRI','Kriyah','K–3'],['HEB','Lashon Hakodesh',''],['CHU','Chumash','Grade 1–8'],['RAS','Rashi','Grade 2–8'],['MSH','Mishnayos','Grade 3–8'],['GEM','Gemara','Grade 5–8'],['NAV','Navi',''],['TEF','Tefillah',''],['HAL','Halacha',''],['YT','Yomim Tovim',''],['PAR','Parsha',''],['MID','Middos',''],['CHEM','Chemdas',''],['TRY','Taryag Mitzvos','']];
+ var GSUB=[['MATH','Math'],['READ','Reading'],['LANG','Writing & Language'],['SCI','Science'],['SS','Social Studies'],['COMP','Computing & Code']];
+ var ELEC=[['ART','Art'],['BEAT','Rhythm'],['FIX','Fixing things'],['FNATURE','Fun facts: nature'],['FNUM','Fun facts: numbers'],['FPAST','Fun facts: the past'],['FTECH','Fun facts: technology'],['FUSA','Fun facts: the USA'],['FWORLD','Fun facts: the world'],['KITCH','Kitchen skills'],['KNOT','Knots'],['LOGIC','Logic puzzles'],['MUS','Music'],['NUC','Nuclear science'],['PHOTO','Photography'],['PIANO','Piano'],['SEW','Sewing'],['SPEAK','Public speaking'],['WOOD','Woodworking']];
+ var GAMES=[['Kodesh games',[[0,'Kodesh Quest'],[1,'Torah Tracks'],[2,'Taryag Quest'],[3,'Chumash & Timeline Lab'],[4,'Chumash by Parsha']]],['Play together',[[5,'Chavrusa Arena']]],['Review games',[[6,'Mistake Detective'],[7,'Daily Mix']]],['Workbooks',[[8,'Block Builders workbook']]],['Free time',[[9,'The Golden City'],[10,'Game Pavilion'],[11,'Joke Jar'],[12,'Music player']]]];
+ var MENUS=[['ks','Limudei Kodesh'],['gs','General Studies'],['ls','Skills'],['games','Games'],['students','Students'],['teachers','Teachers'],['parents','Parents'],['admin','Administration'],['review','Review']];
+
+ var P={view:'home',menu:null,cal:null,setup:null,wk:0,edit:null,shown:false};
+ function bx(title,sub,attr,num){ return '<button class="p-bx" '+attr+'>'+(num?'<em>'+esc(num)+'</em>':'')+'<b>'+esc(title)+'</b>'+(sub?'<span>'+esc(sub)+'</span>':'')+'</button>'; }
+ function grp(h,boxes){ return '<div class="p-grp">'+(h?'<h4>'+esc(h)+'</h4>':'')+'<div class="p-boxes">'+boxes.join('')+'</div></div>'; }
+ function cur(h){ return 'data-cur="'+esc(h)+'"'; }
+ function drop(m){
+  if(m==='ks') return grp('',KODESH.map(function(k,i){ return bx(k[1],k[2],cur('ks-'+k[0]),'Step '+(i+1)); }));
+  if(m==='gs') return GSUB.map(function(s){ return grp(s[1],[1,2,3,4,5,6,7,8,9].map(function(L){ return bx(L===1?'Kindergarten':'Grade '+(L-1),'',cur('gs-'+s[0]+'~'+L)); })); }).join('');
+  if(m==='ls') return grp('Life skills',[bx('Life & Money','',cur('ls-LIFE')),bx('Trades','',cur('ls-VOC')),bx("B'Simcha",'',cur('ls-SIM'))])+grp('Electives',ELEC.map(function(e){ return bx(e[1],'',cur('ls-ELEC-'+e[0])); }));
+  if(m==='games') return GAMES.map(function(g){ return grp(g[0],g[1].map(function(x){ return bx(x[1],'',cur('game-'+x[0])); })); }).join('');
+  if(SECT[m]){ var g={}; TOOLS.forEach(function(t,i){ if(t[0]!==m) return; if(t[4]==='Head of School'&&!me().head) return;   /* only what this person can open */ (g[t[1]]=g[t[1]]||[]).push(bx(t[2],t[3],'data-tool="'+i+'"')); }); return esc(SECT[m][1])+'</p>'+Object.keys(g).map(function(k){ return grp(k,g[k]); }).join(''); }
+  return ''; }
+ function nav(){ var v=P.view; $('tpNav').innerHTML=MENUS.map(function(m){ var on=v===m[0]||(m[0]==='teachers'&&(v==='calendar'||v==='class'))||(m[0]==='admin'&&(v==='replies'||v==='boys'||v==='boy'||v==='addboy'))||(P.curSec===m[0]&&v==='cur')||(P.toolSec===m[0]&&v==='tool');
+   return '<button data-m="'+m[0]+'" class="'+(on?'p-on ':'')+(P.menu===m[0]?'p-open':'')+'" aria-expanded="'+(P.menu===m[0])+'">'+esc(m[1])+(m[0]==='review'?'':'<span class="p-v">▼</span>')+'</button>'; }).join('');
+  $('tpMM').hidden=!P.menu; $('tpMMin').innerHTML=P.menu?drop(P.menu):''; }
+
+ /* ---------- pages ---------- */
+ function show(main){ $('tpCur').hidden=!!main; $('tpM').hidden=!main; }
+ /* ---------- TODAY: the front page (ONE DOOR, HoS approval 2026-12-01, docs/ONE-DOOR.md: "there shouldn't be anything on it except for
+    what's beneficial ... if you're writing something, it should be clickable"). Only what needs this person now; every line opens its
+    one page (the same tool the top bar opens, never a copy); every boy's name opens his page. Nothing about the app itself. ---------- */
+ var TD={at:0,busy:false,d:{}};
+ function loadToday(force){ var t=tok(); if(!t||TD.busy||(!force&&TD.at&&Date.now()-TD.at<120000)) return; TD.busy=true;
+  var F=[['now','sgNow'],['ready','sgBechinaReady'],['desk','sgDesk'],['rv','sgReviewAll'],['msg','crInbox'],['store','stStaffOrders'],['rep','sgReports'],['since','sgSince',sinceT()]];
+  Promise.all(F.map(function(f){ return (f.length>2?call(f[1],t,f[2]):call(f[1],t)).then(function(r){ return [f[0],r]; }).catch(function(){ return [f[0],null]; }); }))
+   .then(function(R){ R.forEach(function(x){ TD.d[x[0]]=x[1]; }); TD.at=Date.now(); TD.busy=false; if(P.view==='home') render(); }); }
+ function sinceT(){ try{ return Number(localStorage.getItem('sd-since'))||0; }catch(e){ return 0; } }   /* the same "last looked" the classic desk kept */
+ function toolIx(how){ for(var i=0;i<TOOLS.length;i++){ if(String(TOOLS[i][5]).indexOf(how)===0) return i; } return -1; }
+ function tGo(how,label){ var i=toolIx(how); return i<0?'':'<button type="button" class="p-td" data-tool="'+i+'">'+esc(label)+' →</button>'; }
+ function boyB(sid,nm){ return '<button type="button" class="p-nm" data-boy="'+esc(sid)+'">'+esc(nm||sid)+'</button>'; }
+ function boysB(L){ return L.slice(0,5).map(function(x){ return boyB(x.sid||x.id,x.name); }).join(', ')+(L.length>5?' and '+(L.length-5)+' more':''); }
+ var NOWW={stuck:['🆘','is stuck'],checkin:['🙋','keeps missing the check'],guess:['🎲','may be guessing']};
+ function todayRows(){ var D=TD.d, r=[];
+  ((D.now&&D.now.list)||[]).filter(function(x){ return NOWW[x.kind]; }).slice(0,6).forEach(function(x){ var w=NOWW[x.kind];
+   r.push({hot:1,ic:w[0],t:boyB(x.sid,x.name)+' '+esc(w[1]),s:x.kind==='stuck'?x.n+' wrong in a row':'',go:''}); });
+  var QT=((D.now&&D.now.list)||[]).filter(function(x){ return x.kind==='idle'; }); if(QT.length) r.push({ic:'💤',t:QT.length+(QT.length===1?' boy went':' boys went')+' quiet in the last half hour',s:boysB(QT),go:tGo('page:progress','See everyone')});
+  var NW=((D.since&&D.since.boys)||[]).filter(function(x){ return (x.mastered||[]).length||x.bechina; });
+  if(NW.length) r.push({ic:'🎉',t:NW.length+(NW.length===1?' boy':' boys')+' mastered something new since you last looked',s:boysB(NW),go:'<button type="button" class="p-td" data-tdseen="1">Mark as seen</button>'});
+  var by={}; ((D.ready&&D.ready.ready)||[]).forEach(function(x){ by[x.sid]=by[x.sid]||{sid:x.sid,name:x.name}; }); var RL=Object.keys(by).map(function(k){ return by[k]; });
+  if(RL.length) r.push({ic:'🎓',t:RL.length+(RL.length===1?' boy is':' boys are')+' ready for a level bechina',s:boysB(RL),go:tGo('page:bechina','Give the bechina')});
+  var PK=((D.desk&&D.desk.picks)||[]).filter(function(p){ return !p.done; }); if(PK.length){ var pb={}; PK.forEach(function(p){ pb[p.sid]={sid:p.sid,name:p.name||p.sid}; });
+   r.push({ic:'📌',t:PK.length+' picked lesson'+(PK.length===1?' is':'s are')+' not done yet',s:boysB(Object.keys(pb).map(function(k){ return pb[k]; })),go:tGo('page:assign','See what you gave')}); }
+  var SL=(Array.isArray(D.rv)?D.rv:[]).filter(function(x){ return x.slip>0; }); if(SL.length) r.push({ic:'📉',t:SL.length+(SL.length===1?' boy has':' boys have')+' skills slipping',s:boysB(SL),go:tGo('page:slip','See who')});
+  var MS=(Array.isArray(D.msg)?D.msg:[]).filter(function(m){ return !m.read; }); if(MS.length) r.push({ic:'✉️',t:MS.length+' new message'+(MS.length===1?'':'s'),s:'',go:tGo('page:messages','Read')});
+  var SW=(D.store&&D.store.waiting)||[]; if(SW.length) r.push({ic:'🏪',t:SW.length+' prize'+(SW.length===1?'':'s')+' to hand out',s:'',go:tGo('page:store','Hand them out')});
+  var RP=(D.rep&&D.rep.reports)||[]; if(RP.length) r.push({ic:'🚩',t:RP.length+' problem report'+(RP.length===1?'':'s')+' about a lesson',s:'',go:tGo('page:probrep','See the reports')});
+  return r; }
+ function home(){ var d=me(), first=String(d.staffName||'').split(' ')[0]; loadToday(false);
+  var rows=todayRows(), when=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  var start='<div class="p-today-go">'+tGo('page:class','Class now')+tGo('page:calendar','My calendar')+tGo('page:assign','Assign work')+'</div>';
+  var list=rows.length?rows.map(function(x){ return '<div class="p-nd'+(x.hot?' hot':'')+'"><i aria-hidden="true">'+x.ic+'</i><span><b>'+x.t+'</b>'+(x.s?'<small>'+x.s+'</small>':'')+'</span>'+(x.go||'')+'</div>'; }).join('')
+   :(TD.at?'<p class="p-lead">✅ Nothing needs you right now.</p>':'<p class="p-lead">Loading…</p>');
+  return '<div class="p-ph"><div class="p-w"><div class="p-path">'+esc(when)+'</div><h1>'+(first?'Today, '+esc(first):'Today')+'</h1></div></div>'
+   +'<div class="p-w p-band">'+start+'<h2>Needs you</h2><div class="p-needs">'+list+'</div></div>'+foot(); }
+ function foot(){ return ''; }   /* ONE DOOR (docs/ONE-DOOR.md): no "Classic staff screen" button; every feature of it has a home in the portal */
+ function head(path,title,lead){ return '<div class="p-ph"><div class="p-w"><div class="p-path">'+esc(path)+'</div><h1>'+esc(title)+'</h1>'+(lead?'<p class="p-lead" style="margin:0">'+esc(lead)+'</p>':'')+'</div></div>'; }
+ function toolPage(i){ var t=TOOLS[i]; return head(SECT[t[0]][0]+' › '+t[1],t[2],t[3])+'<div class="p-w p-band"><dl class="p-dl"><dt>Who</dt><dd>'+esc(t[4])+'</dd></dl>'+(t[0]==='students'?'<p class="p-lead" style="margin-top:16px">This is what a boy sees on his own screen. To see it yourself, open any lesson in the curriculum and tap “Try it as a boy”.</p>':'<p class="p-lead" style="margin-top:16px">This is on the parent’s own page, which parents reach with their own code.</p>')+'</div>'+foot(); }
+ function render(){ var v=P.view, h='';
+  if(v==='cur'){ show(false); nav(); return; }
+  $('tpPF').hidden=true; $('tpPlay').hidden=true;
+  show(true);
+  if(v==='boys') h=boysPage();
+  else if(v==='boy') h=boyPage();
+  else if(v==='addboy') h=addBoyPage();
+  else if(v==='class') h=classPage();
+  else if(v==='assign') h=assignPage();
+  else if(v==='calendar') h=calPage();
+  else if(v==='replies') h=repliesPage();
+  else if(PAGES[v]) h=PAGES[v].html();
+  else if(v==='tool') h=toolPage(P.tool);
+  else h=home();
+  var M=$('tpM'), same=P.rv===v, top=same?M.scrollTop:0, ks=same?[].map.call(M.querySelectorAll('[data-keep]'),function(x){ return [x.scrollTop,x.scrollLeft]; }):[];
+  M.innerHTML=h; M.scrollTop=top; [].forEach.call(M.querySelectorAll('[data-keep]'),function(x,i){ if(ks[i]){ x.scrollTop=ks[i][0]; x.scrollLeft=ks[i][1]; } }); P.rv=v; nav(); }
+ function go(v){ P.view=v; P.menu=null; P.rv=null; render(); }
+
+ /* ---------- the curriculum: drawn right here from the server's saved list (StaffHub.html, light mode), no lessons loaded.
+    Only to PLAY something (a lesson, its screens, a game, a boy's screen) does one full page load, in a frame, once; then it is reused. ---------- */
+ function hubIn(){ var h=$('hub'); if(h&&h.parentNode!==$('tpCur')){ $('tpCur').appendChild(h); } return h; }
+ function openCur(view,sec,find){ closePlay(); P.curSec=sec; P.view='cur'; P.menu=null; var h=hubIn();
+  if(!window.TL_HUB){ toast('The curriculum is not ready yet.'); return; }
+  TL_HUB.open(); if(find) TL_HUB.find(find); else TL_HUB.go(view); render(); }
+ function pfBase(){ return location.origin+'/?cp=1&hub=1&embed=1'; }
+ function pfWin(){ try{ return $('tpPF').contentWindow; }catch(e){ return null; } }
+ function play(spec){ var f=$('tpPF'), w=pfWin(), ready=false;
+  try{ ready=!!(f.getAttribute('src')&&w&&w.TL_HUB&&w.TL_HUB.play&&w.TL_HUB.index().all.length); }catch(e){}
+  P.playFrom=P.view; $('tpPlayT').textContent=/^place:/.test(spec)?'His screen, as a made-up boy. Nothing is saved.':'Playing as a made-up boy. Nothing is saved.';
+  $('tpCur').hidden=true; $('tpM').hidden=true; f.hidden=false; $('tpPlay').hidden=false;
+  if(ready) w.TL_HUB.play(spec); else f.setAttribute('src',pfBase()+'&play='+encodeURIComponent(spec)); }
+ function closePlay(){ var f=$('tpPF'); if(f.hidden) return; f.hidden=true; $('tpPlay').hidden=true;
+  try{ var w=pfWin(); if(w&&w.TL_CP){ var F=w.document.getElementById('cpF'); if(F) F.style.display='none'; w.TL_CP.staff(); } }catch(e){}
+  render(); }
+ /* first open after an update: the saved list is old, so the full page loads once (out of sight) and saves a fresh one */
+ function warm(){ var f=$('tpPF'); if(!f.getAttribute('src')) f.setAttribute('src',pfBase()); }
+
+ /* ---------- opening a tool ---------- */
+ function openTool(i){ var t=TOOLS[i], how=t[5];
+  if(how==='info'){ P.tool=i; P.toolSec=t[0]; go('tool'); return; }
+  if(how.indexOf('play:')===0){ P.menu=null; nav(); play(how.slice(5)); return; }
+  if(how.indexOf('go:')===0){ var u=(me().appUrl||location.origin+'/'), x=document.createElement('a'); x.href=u+(u.indexOf('?')<0?'?':'&')+how.slice(3); document.body.appendChild(x); x.click(); x.remove(); return; }   /* its own page (Tashbar Points ?so=1, the canteen kiosk ?canteen=1), not the classic screen; FireLinks.html carries the sign-in */
+  if(how.indexOf('page:')===0){ go(how.slice(5)); if(how==='page:calendar') loadCal(); if(how==='page:boys') loadBoys(); if(how==='page:addboy'){ P.add={name:'',grade:'',code:''}; render(); } if(how==='page:class') loadClass(); if(how==='page:replies') loadReplies(); if(how==='page:assign') loadAssign(); var pg=PAGES[how.slice(5)]; if(pg&&pg.load) pg.load(); return; }
+  }
+ function showPortal(){ $('tp').style.display='flex'; P.shown=true; document.documentElement.classList.add('tp-on'); render(); }
+
+ /* ---------- the calendar and lesson planner (Calendar.js) ---------- */
+ var DAYN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Shabbos'];
+ function ymd(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+ function weekStart(off){ var d=new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate()-d.getDay()+7*off); return d; }
+ function loadCal(){ var t=tok(); P.cal=null; render();
+  Promise.all([call('calList',t),P.setup?Promise.resolve(P.setup):call('calSetup',t)]).then(function(r){ P.cal=r[0]||[]; P.setup=r[1]; render(); }).catch(function(e){ P.cal=[]; P.err=String(e); render(); }); }
+ function onDay(b,day){ if(b.date===day) return true; if(!b.weekly) return false; if(day<b.date) return false; if(b.until&&day>b.until) return false; var a=new Date(b.date+'T12:00:00'), c=new Date(day+'T12:00:00'); return a.getDay()===c.getDay(); }
+ function fmt(t){ var p=String(t).split(':'), h=Number(p[0]); return (h%12||12)+':'+p[1]+(h<12?' am':' pm'); }
+ function calPage(){ var s=weekStart(P.wk), today=ymd(new Date()), days=[];
+  for(var i=0;i<6;i++){ var d=new Date(s); d.setDate(s.getDate()+i); days.push(d); }
+  var h=head('Teachers › Plan','Calendar and lesson planner','Block out time for a class. Each block is your plan: who, what, and how. At class time, open the block and tap Start.');
+  h+='<div class="p-w p-band">'+(P.err?'<div class="p-note">'+esc(P.err)+'</div>':'');
+  h+='<div class="p-wk"><button class="p-btn p-light" data-wk="-1">‹ Last week</button><b>Week of '+esc(days[0].toLocaleDateString(undefined,{month:'long',day:'numeric'}))+'</b>'+(P.wk?'<button class="p-btn p-light" data-wk="0">This week</button>':'')+'<button class="p-btn p-light" data-wk="1">Next week ›</button></div>';
+  if(!P.cal) return h+'<div class="p-empty">Loading your calendar…</div></div>';
+  h+='<div class="p-days">'+days.map(function(d){ var day=ymd(d), list=P.cal.filter(function(b){ return onDay(b,day); }).sort(function(a,b){ return a.start.localeCompare(b.start); });
+   return '<div class="p-day'+(day===today?' p-today':'')+'"><h4>'+DAYN[d.getDay()]+' '+d.getDate()+'</h4><div class="p-blocks">'+list.map(function(b){ return '<button class="p-blk" data-blk="'+esc(b.id)+'"><b>'+esc(fmt(b.start))+'–'+esc(fmt(b.end))+' · '+esc(b.title)+'</b><span>'+esc([b.subject,(b.lessons||[]).length?(b.lessons.length+' lesson'+(b.lessons.length>1?'s':'')):'no lessons yet',(P.setup&&P.setup.how&&P.setup.how[b.how])||''].filter(Boolean).join(' · '))+'</span></button>'; }).join('')+'</div><button class="p-add" data-new="'+day+'">+ Block out time</button></div>'; }).join('')+'</div></div>'+foot();
+  return h; }
+ function editor(b){ var S2=P.setup||{classes:[],lessons:[],sheets:[],playlists:[],how:{}}; P.edit=JSON.parse(JSON.stringify(b)); var e=P.edit;
+  var opt=function(list,val,none){ return '<option value="">'+esc(none)+'</option>'+list.map(function(x){ return '<option value="'+esc(x.id)+'"'+(x.id===val?' selected':'')+'>'+esc(x.name+(x.n!=null?' ('+x.n+' boys)':''))+'</option>'; }).join(''); };
+  $('tpPn').innerHTML='<button class="p-x" data-x="1">Close ✕</button><h2>'+(e.id?'Your plan':'Block out time')+'</h2>'
+   +'<label class="p-f"><span>Name</span><input class="p-in" id="tpT" maxlength="80" value="'+esc(e.title||'')+'" placeholder="For example: Math 4, fractions"></label>'
+   +'<div class="p-row2"><label class="p-f"><span>Day</span><input class="p-in" type="date" id="tpD" value="'+esc(e.date)+'"></label><label class="p-f"><span>From</span><input class="p-in" type="time" id="tpS" value="'+esc(e.start||'13:20')+'"></label><label class="p-f"><span>To</span><input class="p-in" type="time" id="tpE" value="'+esc(e.end||'13:55')+'"></label></div>'
+   +'<label class="p-chk"><input type="checkbox" id="tpWk"'+(e.weekly?' checked':'')+'> Every week on this day</label>'
+   +'<label class="p-f"><span>Class (who is in it)</span><select class="p-in" id="tpC">'+opt(S2.classes,e.classId,S2.classes.length?'Pick a class':'You have no classes yet (Teachers › Plan › My classes)')+'</select></label>'
+   +'<label class="p-f"><span>Subject</span><input class="p-in" id="tpSu" maxlength="60" value="'+esc(e.subject||'')+'" placeholder="Math, Chumash, Reading…"></label>'
+   +'<div class="p-f"><span>Lessons</span><div class="p-chips" id="tpL"></div><input class="p-in" id="tpLq" placeholder="Find a lesson to add…"><div class="p-pick" id="tpLp" hidden></div>'+shBox('addl')+'</div>'
+   +'<label class="p-f"><span>Worksheet (optional)</span><select class="p-in" id="tpW">'+opt(S2.sheets,e.sheet&&e.sheet.id,'None')+'</select></label>'
+   +'<label class="p-f"><span>Playlist (optional)</span><select class="p-in" id="tpPl">'+opt(S2.playlists,e.playlist&&e.playlist.id,'None')+'</select></label>'
+   +'<label class="p-f"><span>How you will teach it</span><select class="p-in" id="tpH">'+Object.keys(S2.how||{}).map(function(k){ return '<option value="'+k+'"'+(k===(e.how||'whole')?' selected':'')+'>'+esc(S2.how[k])+'</option>'; }).join('')+'</select></label>'
+   +'<label class="p-f"><span>Notes for yourself</span><textarea class="p-in" id="tpN" maxlength="2000" placeholder="What to review first, materials, who needs extra help…">'+esc(e.notes||'')+'</textarea></label>'
+   +'<div class="p-acts"><button class="p-btn" data-save="1">Save</button>'+(e.id?'<button class="p-btn p-light" data-start="1">▶ Start this class now</button><button class="p-btn p-red" data-del="1">Remove</button>':'')+'</div>';
+  chips(); $('tpDr').hidden=false; }
+ function chips(){ var e=P.edit; $('tpL').innerHTML=(e.lessons||[]).length?e.lessons.map(function(l,i){ return '<span class="p-chip">'+esc(l.name)+' <button data-rml="'+i+'" aria-label="Remove">✕</button></span>'; }).join(''):'<span class="p-small" style="color:var(--mut);font-size:13.5px">No lessons yet. Find one below.</span>'; }
+ function pick(q){ var p=$('tpLp'), w=q.toLowerCase(); if(!w){ p.hidden=true; return; } var L=((P.setup||{}).lessons||[]).filter(function(x){ return (x[1]+' '+x[0]+' '+x[2]).toLowerCase().indexOf(w)>=0; }).slice(0,30);
+  p.innerHTML=L.length?L.map(function(x){ return '<button data-addl="'+esc(x[0])+'" data-n="'+esc(x[1])+'">'+esc(x[1])+' <small>'+esc(x[2]||'')+' · '+esc(x[0])+'</small></button>'; }).join(''):'<div style="padding:8px 10px;color:var(--mut);font-size:14px">No lesson matches.</div>'; p.hidden=false; }
+ function collect(){ var e=P.edit, v=function(id){ return $(id).value; }, sh=$('tpW'), pl=$('tpPl');
+  e.title=v('tpT'); e.date=v('tpD'); e.start=v('tpS'); e.end=v('tpE'); e.weekly=$('tpWk').checked; e.classId=v('tpC'); e.subject=v('tpSu'); e.how=v('tpH'); e.notes=v('tpN');
+  e.sheet=sh.value?{id:sh.value,name:sh.options[sh.selectedIndex].text}:null; e.playlist=pl.value?{id:pl.value,name:pl.options[pl.selectedIndex].text}:null;
+  if(!e.subject&&e.classId){ var c=(P.setup.classes||[]).filter(function(x){ return x.id===e.classId; })[0]; if(c) e.subject=c.subject||''; } return e; }
+ function closeEd(){ $('tpDr').hidden=true; P.edit=null; }
+
+ /* ---------- CLASS NOW: who, what, how long, Start; then live: who is done (Calendar.js clsStart, clsLive) ---------- */
+ var STW={done:['✓','Done','#1f8a4c'],knew:['✓','Knew it already','#2bb3a3'],working:['…','Working','#2448c9'],waiting:['○','Not started','#9aa3b5']};
+ function loadClass(){ var t=tok(); P.C=P.C||{sel:'',what:[],mins:30,note:'',form:null}; P.C.ready=false; render();
+  Promise.all([call('crClasses',t),P.setup?Promise.resolve(P.setup):call('calSetup',t),call('clsLive',t)]).then(function(r){ P.C.classes=r[0].classes||[]; P.C.boys=r[0].boys||[]; P.setup=r[1]; P.C.live=r[2]||[]; P.C.ready=true; if(!P.C.sel&&P.C.classes.length===1) P.C.sel=P.C.classes[0].id; render(); livePoll(); })
+   .catch(function(e){ P.err=String(e); P.C.ready=true; render(); }); }
+ function livePoll(){ clearTimeout(P.lp); P.lp=setTimeout(function(){ if(P.view!=='class'||$('tp').style.display==='none') return; call('clsLive',tok()).then(function(l){ P.C.live=l||[]; if(!$('tpDr').hidden||document.activeElement&&/^(tpCq|tpCn|tpCb|tpCnm)$/.test(document.activeElement.id)) { livePoll(); return; } render(); livePoll(); }).catch(function(){ livePoll(); }); },15000); }
+ function left(r){ var ms=r.until-(r.now||Date.now()); return ms>0?Math.ceil(ms/60000)+' min left':'ending'; }
+ function liveCard(r){ var n={done:0,knew:0,working:0,waiting:0}; r.boys.forEach(function(b){ n[b.st]++; });
+  return '<div class="p-live"><div class="p-liveh"><div><div class="p-path">Running now · '+esc(left(r))+'</div><h2>'+esc(r.clsName||r.name)+'</h2><p class="p-lead" style="margin:2px 0 0">'+esc(r.skills.length===1?r.name:r.skills.length+' lessons')+(r.note?' · 📝 '+esc(r.note):'')+'</p></div><div class="p-acts"><button class="p-btn p-light" data-more="'+esc(r.id)+'">+10 minutes</button><button class="p-btn p-red" data-end="'+esc(r.id)+'">End class</button></div></div>'
+   +'<div class="p-tally">'+['done','working','waiting'].map(function(k){ return '<span><b>'+(n[k]+(k==='done'?n.knew:0))+'</b> '+STW[k][1].toLowerCase()+'</span>'; }).join('')+'</div>'
+   +'<div class="p-kids">'+r.boys.map(function(b){ var w=STW[b.st]; return '<div class="p-kid p-'+b.st+'"><i style="background:'+w[2]+'">'+w[0]+'</i><b>'+esc(b.name)+'</b><small>'+w[1]+'</small></div>'; }).join('')+'</div></div>'; }
+ function classPage(){ var C=P.C||{}, h=head('Teachers › Class now','Class now','Give your class one thing to do on their Chromebooks. Everything else is closed until class ends.');
+  h+='<div class="p-w p-band">'+(P.err?'<div class="p-note">'+esc(P.err)+'</div>':'');
+  if(!C.ready) return h+'<div class="p-empty">Loading your classes…</div></div>';
+  (C.live||[]).forEach(function(r){ h+=liveCard(r); });
+  if(C.form) return h+classForm()+'</div>'+foot();
+  var sel=(C.classes||[]).filter(function(c){ return c.id===C.sel; })[0];
+  h+='<div class="p-steps">'
+   +'<section class="p-stp"><h3><em>1</em> Who</h3><div class="p-pills">'+(C.classes||[]).map(function(c){ return '<button class="p-pill'+(c.id===C.sel?' p-sel':'')+'" data-csel="'+esc(c.id)+'">'+esc(c.name)+' <small>'+(c.sids||[]).length+'</small></button>'; }).join('')+'<button class="p-pill p-plus" data-cnew="1">+ New class</button></div>'
+   +(sel?'<p class="p-small2">'+esc((sel.sids||[]).map(function(id){ var b=(C.boys||[]).filter(function(x){ return x.id===id; })[0]; return b?b.name:''; }).filter(Boolean).join(', '))+' · <button class="p-link" data-cedit="'+esc(sel.id)+'">Change who is in it</button></p>':'<p class="p-small2">Pick a class, or make a new one.</p>')+'</section>'
+   +'<section class="p-stp"><h3><em>2</em> What they do</h3><div class="p-chips">'+(C.what.length?C.what.map(function(l,i){ return '<span class="p-chip">'+esc(l.name)+' <button data-cwrm="'+i+'" aria-label="Remove">✕</button></span>'; }).join(''):'')+'</div>'
+   +'<input class="p-in" id="tpCq" placeholder="Find a lesson, a game lesson or your own quiz…"><div class="p-pick" id="tpCp" hidden></div>'+shBox('cwadd')+'<p class="p-small2">Your own quiz: Teachers › Prepare › Write my own lesson. It then shows up in this search.</p></section>'
+   +'<section class="p-stp"><h3><em>3</em> How long, and what you expect</h3><div class="p-pills">'+[15,20,30,45,60].map(function(m){ return '<button class="p-pill'+(C.mins===m?' p-sel':'')+'" data-cmin="'+m+'">'+m+' min</button>'; }).join('')+'</div>'
+   +'<input class="p-in" id="tpCn" maxlength="140" value="'+esc(C.note||'')+'" placeholder="Optional: what you expect, e.g. “When you finish, read quietly.” They see it on their screen."></section>'
+   +'</div><button class="p-go" data-cstart="1"'+(sel&&C.what.length?'':' disabled')+'>▶ Start class'+(sel?' for '+esc(sel.name):'')+'</button>'+(sel&&C.what.length?'':'<p class="p-small2" style="text-align:center">Pick who and what first.</p>');
+  return h+'</div>'+foot(); }
+ function classForm(){ var C=P.C, f=C.form, q=(f.q||'').toLowerCase();
+  var list=(C.boys||[]).filter(function(b){ return !q||b.name.toLowerCase().indexOf(q)>=0; });
+  return '<section class="p-stp"><h3>'+(f.id?'Change the class':'A new class')+'</h3><div class="p-row2" style="grid-template-columns:2fr 1fr"><label class="p-f"><span>Name</span><input class="p-in" id="tpCnm" maxlength="60" value="'+esc(f.name)+'" placeholder="For example: Math 4"></label><label class="p-f"><span>Subject</span><input class="p-in" id="tpCsu" maxlength="40" value="'+esc(f.subject)+'" placeholder="Math"></label></div>'
+   +'<div class="p-f" style="margin-top:10px"><span>Who is in it ('+f.sids.length+' picked)</span><input class="p-in" id="tpCb" value="'+esc(f.q||'')+'" placeholder="Find a boy…"></div><div class="p-boys">'+list.map(function(b){ var on=f.sids.indexOf(b.id)>=0; return '<button class="p-boy'+(on?' p-sel':'')+'" data-ctick="'+esc(b.id)+'">'+(on?'✓ ':'')+esc(b.name)+'</button>'; }).join('')+'</div>'
+   +'<div class="p-acts"><button class="p-btn" data-csave="1">Save class</button><button class="p-btn p-light" data-cback="1">Cancel</button>'+(f.id?'<button class="p-btn p-red" data-cdel="1">Remove class</button>':'')+'</div></section>'; }
+ function cpick(q){ var p=$('tpCp'), w=q.toLowerCase(); if(!p) return; if(!w){ p.hidden=true; return; } var L=((P.setup||{}).lessons||[]).filter(function(x){ return (x[1]+' '+x[0]+' '+x[2]).toLowerCase().indexOf(w)>=0; }).slice(0,30);
+  p.innerHTML=L.length?L.map(function(x){ return '<button data-cwadd="'+esc(x[0])+'" data-n="'+esc(x[1])+'">'+esc(x[1])+' <small>'+esc(x[2]||'')+' · '+esc(x[0])+'</small></button>'; }).join(''):'<div style="padding:8px 10px;color:var(--mut);font-size:14px">No lesson matches.</div>'; p.hidden=false; }
+ function cnote(){ var n=$('tpCn'); if(n) P.C.note=n.value; }
+
+ /* ---------- THE LESSON SHELF (src/StaffShelf.js sgShelf / sgShelfNext; HoS 2026-12-01: "how do I find the lesson? There's nothing to look
+    through"; docs/staff/INDEPENDENT-STUDY-PLAN.md part 3). One shelf for every picker: Next for these boys, then subject, then grade, then
+    the units in teaching order, each lesson one plain line with See it (the curriculum preview, as on Teach). Its lesson buttons carry the
+    picker's own marker (data-awadd, data-addl, data-cwadd, data-bpin), so the picker's own code adds the lesson. Browsing redraws only the
+    shelf's box, never the page, so a half-filled form keeps what was typed. ---------- */
+ function shGrade(lv){ return lv<=1?'Kindergarten':lv<=9?'Grade '+(lv-1):'Level '+lv; }
+ function shSids(m){ var hk=P.SH&&P.SH.hook&&P.SH.hook[m]; if(hk) return hk.sids(); if(m==='awadd') return (P.A&&P.A.sids)||[]; if(m==='bpin') return P.boy&&P.boy.sid?[P.boy.sid]:[]; return []; }
+ function shPicked(m){ var hk=P.SH&&P.SH.hook&&P.SH.hook[m]; if(hk) return hk.picked(); if(m==='awadd') return ((P.A&&P.A.what)||[]).map(function(l){ return l.id; }); if(m==='addl') return ((P.edit&&P.edit.lessons)||[]).map(function(l){ return l.id; }); return []; }
+ function shLoad(m){ var H=P.SH; if(!H.data&&!H.loading){ H.loading=1; call('sgShelf',tok()).then(function(r){ H.data=(r&&r.subjects)||[]; H.loading=0; shDraw(m); }).catch(function(e){ H.loading=0; H.err=String(e); shDraw(m); }); }
+  var ids=shSids(m), key=m+':'+ids.slice().sort().join(','); if(key!==H.nkey){ H.nkey=key; H.next=null; if(ids.length) call('sgShelfNext',tok(),ids).then(function(r){ if(H.nkey!==key) return; H.next=r||null; if(!H.chose) H.k=''; shDraw(m); }).catch(function(){}); } }
+ function shBox(m,open){ P.SH=P.SH||{}; if(open&&P.SH.open==null) P.SH.open=m; var on=P.SH.open===m; if(on) setTimeout(function(){ shLoad(m); },0);
+  return '<div class="p-shelf" id="sh-'+m+'">'+(on?shInner(m):'<button class="p-btn p-light" data-shtog="'+m+'">Look through all lessons</button>')+'</div>'; }
+ function shDraw(m){ var b=$('sh-'+m); if(b&&P.SH.open===m) b.innerHTML=shInner(m); }
+ function shInner(m){ var H=P.SH, D=H.data; if(H.err) return '<div class="p-note">'+esc(H.err)+'</div>'; if(!D) return '<div class="p-empty">Loading the lessons…</div>';
+  if(!D.length) return '<div class="p-empty">No lessons yet.</div>';
+  var picked=shPicked(m), N=(H.next&&H.next.next)||{}, nk=Object.keys(N);
+  if(!H.k){ H.k=nk.length?nk[0]:'MATH'; H.lv=nk.length&&N[H.k][0]?N[H.k][0][3]:3; }   /* no boys picked yet: Grade 2 */
+  var S=D.filter(function(s){ return s.k===H.k; })[0]||D[0];
+  if(!S.levels.some(function(l){ return l.lv===H.lv; })){ var g=(N[S.k]&&N[S.k][0]&&N[S.k][0][3])||3; H.lv=S.levels.some(function(l){ return l.lv===g; })?g:(S.levels.filter(function(l){ return l.lv>=g; })[0]||S.levels[0]).lv; }
+  var row=function(id,name,extra){ var on=picked.indexOf(id)>=0; return '<div class="p-shl"><button class="p-shadd'+(on?' p-sel':'')+'" data-'+m+'="'+esc(id)+'" data-n="'+esc(name)+'">'+(on?'✓ ':'+ ')+esc(name)+(extra?' <small>'+esc(extra)+'</small>':'')+'</button><a class="p-link" href="/?cp=1&amp;skill='+encodeURIComponent(id)+'" target="_blank" rel="noopener">See it</a></div>'; };
+  var h='';
+  if(nk.length){ var nb=H.next.boys; h+='<div class="p-shu p-shnext"><h4>Next for '+(nb===1?'this boy':'these '+nb+' boys')+'</h4>'+nk.map(function(k){ var nm=(H.next.names&&H.next.names[k])||(D.filter(function(s){ return s.k===k; })[0]||{}).name||''; return N[k].slice(0,2).map(function(x){ return row(x[0],x[1],nm+(nb>1?' · '+x[2]+' of '+nb:'')); }).join(''); }).join('')+'</div>'; }
+  var pill=function(s){ return '<button class="p-pill'+(s.k===S.k?' p-sel':'')+'" data-shk="'+esc(s.k)+'" data-shm="'+m+'">'+esc(s.name)+'</button>'; };
+  h+='<div class="p-pills" role="group" aria-label="Subject">'+D.filter(function(s){ return !s.kodesh; }).map(pill).join('')+'</div>'
+   +(D.some(function(s){ return s.kodesh; })?'<div class="p-pills" role="group" aria-label="Kodesh"><span class="p-shlab">Kodesh</span>'+D.filter(function(s){ return s.kodesh; }).map(pill).join('')+'</div>':'')
+   +'<div class="p-pills" role="group" aria-label="Grade">'+S.levels.map(function(l){ return '<button class="p-pill'+(l.lv===H.lv?' p-sel':'')+'" data-shlv="'+l.lv+'" data-shm="'+m+'">'+esc(shGrade(l.lv))+'</button>'; }).join('')+'</div>';
+  var L=S.levels.filter(function(l){ return l.lv===H.lv; })[0];
+  if(L) h+=L.units.map(function(u){ return '<div class="p-shu"><h4>'+esc(u.name)+' <small>'+u.lessons.length+(u.lessons.length===1?' lesson':' lessons')+'</small></h4>'+u.lessons.map(function(x){ return row(x[0],x[1]); }).join('')+'</div>'; }).join('');
+  return h+'<p class="p-small2"><button class="p-link" data-shclose="'+m+'">Close the shelf</button></p>'; }
+ document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-shtog],[data-shk],[data-shlv],[data-shclose]'); if(!b) return; var d=b.dataset; P.SH=P.SH||{};
+  if(d.shtog){ P.SH.open=d.shtog; var x=$('sh-'+d.shtog); if(x) x.outerHTML=shBox(d.shtog); return; }
+  if(d.shclose){ P.SH.open=''; var y=$('sh-'+d.shclose); if(y) y.outerHTML=shBox(d.shclose); return; }
+  if(d.shk){ P.SH.k=d.shk; P.SH.lv=0; P.SH.chose=1; } if(d.shlv){ P.SH.lv=Number(d.shlv); P.SH.chose=1; } shDraw(d.shm); });
+ /* ---------- ASSIGN WORK (native; Library.js libRoster + libApply 'assign', the same call the classic Library makes).
+    Who (a class, a group, or boys by name), what (lessons from the list the server accepts: StaffNotes.js sgPickCatalog), when it is due. Undo right after. ---------- */
+ function pickCat(){ if(P.pc) return Promise.resolve(P.pc); return call('sgPickCatalog',tok()).then(function(r){ P.pc=(r&&r.lessons)||[]; return P.pc; }).catch(function(){ P.pc=[]; return P.pc; }); }
+ function findL(w,n){ return (P.pc||[]).filter(function(x){ return (x[1]+' '+x[0]+' '+(x[2]||'')).toLowerCase().indexOf(w)>=0; }).slice(0,n); }
+ function loadAssign(){ P.A=P.A||{sids:[],what:[],due:'',note:'',q:'',grp:''}; P.A.ready=false; P.A.done=null; render();
+  loadGiven();
+  Promise.all([call('libRoster',tok()),pickCat()]).then(function(r){ P.A.me=r[0].me||{}; P.A.boys=(r[0].boys||[]).filter(function(b){ return !b.test; }).sort(function(a,b){ return a.name.localeCompare(b.name); }); P.A.groups=r[0].groups||[]; P.A.ready=true; render(); })
+   .catch(function(e){ P.err=String(e); P.A.ready=true; render(); }); }
+ /* what you gave: one line per lesson, how many are done, who is not; Take back for those not done (was the classic "Picked lessons") */
+ function loadGiven(){ call('sgDesk',tok()).then(function(d){ P.A.given=(d&&d.picks)||[]; if(P.view==='assign') render(); }).catch(function(){ P.A.given=[]; }); }
+ function givenHTML(){ var A=P.A, my=(A.me||{}).id, L=(A.given||[]).filter(function(p){ return !my||p.byId===my; }), by={}, nm={};
+  (A.boys||[]).forEach(function(b){ nm[b.id]=b.name; });
+  L.forEach(function(p){ var g=by[p.id]=by[p.id]||{id:p.id,name:p.name,at:0,done:[],open:[]}; (p.done?g.done:g.open).push(p.sid); g.at=Math.max(g.at,p.at||0); });
+  var G=Object.keys(by).map(function(k){ return by[k]; }).sort(function(a,b){ return b.at-a.at; });
+  if(!A.given) return '';
+  return '<h2 style="margin:34px 0 4px">What you gave</h2><p class="p-small2" style="margin:0 0 10px">Newest first. Finished work stays here for two weeks.</p>'
+   +(G.length?'<div class="p-blist" style="grid-template-columns:1fr">'+G.map(function(g){ var n=g.done.length+g.open.length;
+    return '<div class="p-stp" style="padding:12px 16px"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b style="flex:1 1 220px;font-weight:700">'+esc(g.name)+'</b><span class="p-small2" style="margin:0">'+g.done.length+' of '+n+' done</span>'+(g.open.length?'<button class="p-btn p-light" data-atake="'+esc(g.id)+'">Take back from '+g.open.length+'</button>':'')+'</div>'
+     +(g.open.length?'<p class="p-small2" style="margin:6px 0 0">Not done yet: '+esc(g.open.map(function(id){ return nm[id]||'a boy'; }).join(', '))+'</p>':'')+'</div>'; }).join('')+'</div>':'<div class="p-empty">Nothing given yet.</div>'); }
+ function dueDays(){ var out=[], d=new Date(); d.setHours(12,0,0,0);
+  out.push(['Today',ymd(d)]); d.setDate(d.getDate()+1); if(d.getDay()===6) d.setDate(d.getDate()+1); out.push(['Tomorrow',ymd(d)]);
+  var f=new Date(); f.setHours(12,0,0,0); f.setDate(f.getDate()+((5-f.getDay()+7)%7||7)); out.push(['Friday',ymd(f)]);
+  var w=new Date(); w.setHours(12,0,0,0); w.setDate(w.getDate()+7); out.push(['In a week',ymd(w)]); return out; }
+ function assignPage(){ var A=P.A||{}, h=head('Teachers › Give work','Assign work','Pick who, pick the lesson, and when it is due. It shows up on his screen.');
+  h+='<div class="p-w p-band">'+(P.err?'<div class="p-note">'+esc(P.err)+'</div>':'');
+  if(!A.ready) return h+'<div class="p-empty">Loading your boys…</div></div>';
+  if(A.done) return h+'<section class="p-stp"><h3>✓ '+esc(String(A.done.msg).replace(/due (\d{4}-\d{2}-\d{2})/,function(m,x){ return 'due '+new Date(x+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}); }))+'</h3><p class="p-small2">It is on their screens now.</p><div class="p-acts"><button class="p-btn" data-anew="1">Assign something else</button>'+(A.done.undo?'<button class="p-btn p-light" data-aundo="1">Undo</button>':'')+'</div></section>'+givenHTML()+'</div>'+foot();
+  var w=(A.q||'').toLowerCase(), list=(A.boys||[]).filter(function(b){ return w?b.name.toLowerCase().indexOf(w)>=0:A.sids.indexOf(b.id)>=0; });
+  h+='<div class="p-steps">'
+   +'<section class="p-stp"><h3><em>1</em> Who <small class="p-cnt">'+A.sids.length+' picked</small></h3>'
+   +((A.groups||[]).length?'<div class="p-pills">'+A.groups.map(function(g){ return '<button class="p-pill'+(A.grp===g.id?' p-sel':'')+'" data-agrp="'+esc(g.id)+'">'+esc(g.name)+' <small>'+g.sids.length+'</small></button>'; }).join('')+'</div>':'')
+   +'<input class="p-in" id="tpAq" value="'+esc(A.q||'')+'" placeholder="'+((A.groups||[]).length?'Or find a boy by name…':'Find a boy by name…')+'" autocomplete="off">'
+   +'<div class="p-boys">'+list.slice(0,80).map(function(b){ var on=A.sids.indexOf(b.id)>=0; return '<button class="p-boy'+(on?' p-sel':'')+'" data-atick="'+esc(b.id)+'">'+(on?'✓ ':'')+esc(b.name)+'</button>'; }).join('')+'</div>'
+   +(A.sids.length?'<p class="p-small2"><button class="p-link" data-aclr="1">Clear</button></p>':'')+'</section>'
+   +'<section class="p-stp"><h3><em>2</em> What</h3><div class="p-chips">'+A.what.map(function(l,i){ return '<span class="p-chip">'+esc(l.name)+' <button data-awrm="'+i+'" aria-label="Remove">✕</button></span>'; }).join('')+'</div>'
+   +'<input class="p-in" id="tpAl" placeholder="Find a lesson by name, or look through them below…" autocomplete="off"><div class="p-pick" id="tpAp" hidden></div></section>'
+   +'<section class="p-stp"><h3><em>3</em> Due</h3><div class="p-pills"><button class="p-pill'+(!A.due?' p-sel':'')+'" data-adue="">No due date</button>'+dueDays().map(function(x){ return '<button class="p-pill'+(A.due===x[1]?' p-sel':'')+'" data-adue="'+x[1]+'">'+x[0]+'</button>'; }).join('')+'</div>'
+   +'<input class="p-in" id="tpAn2" maxlength="160" value="'+esc(A.note||'')+'" placeholder="Optional: a word to them, e.g. “Do this before Shabbos.”"></section>'
+   +'</div><section class="p-stp p-shwide"><h3>Look through the lessons</h3>'+shBox('awadd',true)+'</section><button class="p-go" data-ago="1"'+(A.sids.length&&A.what.length?'':' disabled')+'>Assign'+(A.sids.length?' to '+A.sids.length+(A.sids.length===1?' boy':' boys'):'')+'</button>'+(A.sids.length&&A.what.length?'':'<p class="p-small2" style="text-align:center">Pick who and what first.</p>');
+  return h+givenHTML()+'</div>'+foot(); }
+ function apick(q){ var p=$('tpAp'), w=q.toLowerCase(); if(!p) return; if(!w){ p.hidden=true; return; } var L=findL(w,30);
+  p.innerHTML=L.length?L.map(function(x){ return '<button data-awadd="'+esc(x[0])+'" data-n="'+esc(x[1])+'">'+esc(x[1])+' <small>'+esc(x[2]||'')+' · '+esc(x[0])+'</small></button>'; }).join(''):'<div style="padding:8px 10px;color:var(--mut);font-size:14px">No lesson matches.</div>'; p.hidden=false; }
+ function anote(){ var n=$('tpAn2'); if(n) P.A.note=n.value; }
+
+ /* ---------- A BOY (native: no classic drawer). Find him, then one page with everything about him and everything you can do for him.
+    Server: StudentLookup.js slFind/slInfo/slSave, StaffGrid.js sgBoy/sgLevel/sgFreeCode/sgSetCode/sgArchive/sgFixPoints/sgAddStudent,
+    StaffNotes.js sgNotes/sgNote/sgPick, StaffViews.js sgBoyDay. ---------- */
+ var KINDS=[['note','📝 Note'],['praise','🌟 Praise'],['concern','⚠️ Concern'],['parent','📞 Parent contact'],['goal','🎯 Goal'],['star','⭐ Star of the week'],['torah','📜 Torah moment']];
+ var TOBOY={praise:1,goal:1,star:1,torah:1};
+ var PRAISE=['Great effort today! 💪','Mazel tov on finishing a level! 🎉','Your kriyah is getting so smooth! 📜',"I'm proud of how you kept going! ⭐",'Amazing focus this week! 🔥'];   /* quick praise, as the classic desk had */
+ function loadBoys(){ P.B=P.B||{q:''}; if(P.B.list){ render(); setTimeout(function(){ var x=$('tpBq'); if(x) x.focus(); },50); return; } P.B.list=null; render();
+  call('slFind',tok()).then(function(l){ P.B.list=l||[]; render(); setTimeout(function(){ var x=$('tpBq'); if(x) x.focus(); },50); }).catch(function(e){ P.err=String(e); P.B.list=[]; render(); }); }
+ function boysPage(){ var B=P.B||{}, h=head('Administration › Boys','Find a boy','Type part of his name. Tap him to open his page.');
+  h+='<div class="p-w p-band"><input class="p-in p-big" id="tpBq" value="'+esc(B.q||'')+'" placeholder="Type a name…" autocomplete="off">';
+  if(!B.list) return h+'<div class="p-empty">Loading the boys…</div></div>';
+  var w=(B.q||'').toLowerCase(), L=B.list.filter(function(b){ return !w||b.name.toLowerCase().indexOf(w)>=0; });
+  h+='<p class="p-small2" style="margin:10px 0">'+L.length+' of '+B.list.length+' boys</p><div class="p-blist">'+L.slice(0,150).map(function(b){ return '<button class="p-brow" data-boy="'+esc(b.id)+'"><b>'+esc(b.name)+'</b><span>'+esc([b.grade?(b.grade==='K'?'Kindergarten':'Grade '+b.grade):'No grade yet',b.school].filter(Boolean).join(' · '))+'</span></button>'; }).join('')+'</div>';
+  return h+'</div>'+foot(); }
+ var BOYX=[];   /* add-ons to his page (src/PortalBoy.html): {load(sid), cards(b,C), click(btn,data)} */
+ function openBoy(sid){ P.view='boy'; P.rv=null; P.boy={sid:sid}; render(); var t=tok(); BOYX.forEach(function(x){ try{ x.load&&x.load(sid); }catch(e){} });
+  Promise.all([call('slInfo',t,sid),call('sgBoy',t,sid),call('sgNotes',t,sid)]).then(function(r){ if(!P.boy||P.boy.sid!==sid) return; P.boy.info=r[0]; P.boy.row=r[1]; P.boy.notes=r[2]; render(); })
+   .catch(function(e){ P.err=String(e); render(); }); }
+ function card(title,body,wide){ return '<section class="p-stp'+(wide?' p-wide':'')+'"><h3>'+esc(title)+'</h3>'+body+'</section>'; }
+ function boyPage(){ var b=P.boy||{}, i=b.info, d=me();
+  if(!i) return head('Administration › Boys','Loading…','')+'<div class="p-w p-band"><div class="p-empty">Opening his page…</div></div>';
+  var h=head('Administration › Boys › Find a boy',i.name,[i.grade?(i.grade==='K'?'Kindergarten':'Grade '+i.grade):'No grade yet',i.schoolName].filter(Boolean).join(' · '));
+  var C={}; h+='<div class="p-w p-band">'+(P.err?'<div class="p-note">'+esc(P.err)+'</div>':'')+'<div class="p-cards2">';
+  /* sign-in code */
+  C.code=card('Sign-in code',(b.code?'<p class="p-code">'+esc(b.code)+'</p><p class="p-small2">His new code. Write it down now: it is shown only this once.</p>':'<p class="p-small2">Codes are kept secret, so the old one cannot be shown. You can give him a new one.</p>')+'<div class="p-acts"><button class="p-btn" data-bcode="1">Give him a new code</button></div>');
+  /* name and grade */
+  C.name=card('Name and grade',i.can&&i.can.edit?'<div class="p-row2" style="grid-template-columns:2fr 1fr"><label class="p-f"><span>First and last name</span><input class="p-in" id="tpBn" maxlength="60" value="'+esc(i.name)+'"></label><label class="p-f"><span>Grade</span><select class="p-in" id="tpBg">'+['K','1','2','3','4','5','6','7','8'].map(function(g){ return '<option value="'+g+'"'+(g===i.grade?' selected':'')+'>'+(g==='K'?'K':'Grade '+g)+'</option>'; }).join('')+'</select></label></div><div class="p-acts"><button class="p-btn p-light" data-bsave="1">Save</button></div>':'<p class="p-small2">Only the Head of School or his school’s admin can change these.</p>');
+  /* levels */
+  var subs=(d.subjects||[]).filter(function(x){ return x[0]!=='HEB'; }), cells=(b.row&&b.row.cells)||{};
+  C.levels=card('Levels',subs.length?'<div class="p-lv">'+subs.map(function(x){ var c=cells[x[0]]||{}; return '<label class="p-lvr"><span>'+esc(x[1])+'</span><select class="p-in" data-blv="'+esc(x[0])+'"><option value="0">Not set</option>'+[1,2,3,4,5,6,7,8,9].map(function(L){ return '<option value="'+L+'"'+(c.level===L?' selected':'')+'>Level '+L+(L===1?' (K)':' (Grade '+(L-1)+')')+'</option>'; }).join('')+'</select></label>'; }).join('')+'</div><p class="p-small2">Changing a level saves at once.</p>':'<p class="p-small2">Loading…</p>');
+  /* pin a lesson */
+  C.pin=card('Pin a lesson on his home screen','<input class="p-in" id="tpBp" placeholder="Find a lesson…" autocomplete="off"><div class="p-pick" id="tpBpp" hidden></div>'+shBox('bpin')+'');
+  /* notes and shout-outs */
+  var N=(b.notes&&b.notes.notes)||[];
+  var nk=b.nk||'note';
+  C.notes=card('Notes and shout-outs','<div class="p-pills">'+KINDS.map(function(k){ return '<button class="p-pill'+(k[0]===nk?' p-sel':'')+'" data-nk="'+k[0]+'">'+k[1]+'</button>'; }).join('')+'</div><p class="p-small2">'+(TOBOY[nk]?'He sees this one on his screen.':'Staff only: he does not see this one.')+'</p>'+(nk==='praise'?'<div class="p-pills" style="margin:0 0 8px">'+PRAISE.map(function(t){ return '<button class="p-pill" data-nq="'+esc(t)+'">'+esc(t)+'</button>'; }).join('')+'</div>':'')+(nk==='goal'?'<div class="p-row2" style="grid-template-columns:1fr 1fr;margin:0 0 8px"><label class="p-f"><span>Tie it to a Kodesh track (optional)</span><select class="p-in" id="tpGk"><option value="">No track</option>'+[['KRI','Kriyah'],['CHU','Chumash'],['RAS','Rashi'],['MSH','Mishnayos'],['GEM','Gemara']].map(function(t){ return '<option value="'+t[0]+'">'+t[1]+'</option>'; }).join('')+'</select></label><label class="p-f"><span>Level</span><select class="p-in" id="tpGl">'+[1,2,3,4,5,6,7,8,9].map(function(L){ return '<option value="'+L+'">Level '+L+'</option>'; }).join('')+'</select></label></div>':'')+'<input class="p-in" id="tpNt" maxlength="600" placeholder="A few words…"><div class="p-acts"><button class="p-btn" data-bnote="1">Save</button></div>'
+   +(N.length?'<div class="p-list" style="margin-top:8px">'+N.slice(0,12).map(function(n){ return '<div class="p-li"><small>'+esc(new Date(n.at).toLocaleDateString())+' · '+esc(n.by)+' · '+esc((KINDS.filter(function(k){ return k[0]===n.kind; })[0]||['', n.kind==='reply'?'💬 Answer to his note':n.kind])[1])+(n.toBoy?' · shown to him'+(n.thanks?' · he said thank you ❤️':n.seen?' · he saw it':''):'')+'</small><p>'+esc(n.text)+'</p></div>'; }).join('')+'</div>':''),true);
+  /* his day */
+  C.day=card('His day',b.day?(b.day.blocks.length?'<div class="p-list">'+b.day.blocks.map(function(x){ var ok=x.marks.filter(Boolean).length; return '<div class="p-li"><small>'+esc(new Date(x.from).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}))+'–'+esc(new Date(x.to).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}))+'</small><p><b>'+esc(lessonName(x.sk))+'</b> · '+ok+' of '+x.marks.length+' right</p></div>'; }).join('')+'</div>':'<p class="p-small2">Nothing yet today.</p>'):'<div class="p-acts"><button class="p-btn p-light" data-bday="1">Show today</button></div>');
+  /* parents */
+  C.parents=card('Parents',(i.parents||[]).length?(i.parents.map(function(p){ return '<p><b>'+esc(p.title||p.name)+'</b><br><span class="p-small2">'+esc([p.phone,p.email].filter(Boolean).join(' · '))+'</span></p>'; }).join('')):'<p class="p-small2">No parent linked yet.</p>'+'<p class="p-small2">To add or change parents: Administration › Parents.</p>');
+  /* fix points (Head) */
+  if(d.head) C.fix=card('Fix points','<div class="p-row2" style="grid-template-columns:1fr 2fr"><label class="p-f"><span>Amount ($)</span><input class="p-in" id="tpFa" inputmode="decimal" placeholder="-2.50 or 5"></label><label class="p-f"><span>Reason</span><input class="p-in" id="tpFr" maxlength="160" placeholder="Why"></label></div><div class="p-acts"><button class="p-btn p-light" data-bfix="1">Fix</button></div>');
+  /* remove */
+  C.rm=card('Remove him from the list',b.rm?'<p>Remove '+esc(i.name)+'? His work is kept.</p><div class="p-acts"><button class="p-btn p-red" data-brm2="1">Yes, remove him</button><button class="p-btn p-light" data-brm0="1">Keep him</button></div>':'<p class="p-small2">He leaves the list. His work is kept.</p><div class="p-acts"><button class="p-btn p-red" data-brm="1">Remove…</button></div>');
+  /* more cards from src/PortalBoy.html (TL_PORTAL.boy): his map, picks, written work, parent report, parents ... */
+  BOYX.forEach(function(x){ try{ var o=x.cards&&x.cards(b,C); if(o) Object.keys(o).forEach(function(k){ C[k]=o[k]; }); }catch(e){ console.error('PortalBoy',e); } });
+  /* the everyday things first, the rare ones last */
+  h+=['notes','map','picks','levels','pin','day','work','code','name','parents','fix','rm'].map(function(k){ return C[k]||''; }).join('');
+  return h+'</div></div>'+foot(); }
+ function lessonName(id){ var L=((P.setup||{}).lessons||[]).filter(function(x){ return x[0]===id; })[0]; return L?L[1]:id; }
+ function addBoyPage(){ var A=P.add||{}, h=head('Administration › Boys','Add a boy','His name, his grade, and a sign-in code (or let the app make one).');
+  return h+'<div class="p-w p-band">'+(A.done?'<div class="p-stp"><h3>'+esc(A.done.name)+' is on the list</h3><p class="p-code">'+esc(A.done.code)+'</p><p class="p-small2">His sign-in code. Write it down now: it is shown only this once.</p><div class="p-acts"><button class="p-btn" data-boy="'+esc(A.done.id||'')+'">Open his page</button><button class="p-btn p-light" data-addmore="1">Add another boy</button></div></div>':
+   '<section class="p-stp" style="max-width:640px"><label class="p-f"><span>First and last name</span><input class="p-in" id="tpAn" maxlength="60" value="'+esc(A.name||'')+'"></label><label class="p-f"><span>Grade</span><select class="p-in" id="tpAg"><option value="">Pick</option>'+['K','1','2','3','4','5','6','7','8'].map(function(g){ return '<option value="'+g+'"'+(g===A.grade?' selected':'')+'>'+(g==='K'?'Kindergarten':'Grade '+g)+'</option>'; }).join('')+'</select></label><label class="p-f"><span>Sign-in code (optional: leave empty and the app makes one)</span><input class="p-in" id="tpAc" inputmode="numeric" maxlength="4" value="'+esc(A.code||'')+'"></label><div class="p-acts"><button class="p-btn" data-addgo="1">Add him</button></div></section>')+'</div>'+foot(); }
+
+ /* ---------- Head of School: every answer staff sent to a boy ---------- */
+ function loadReplies(){ P.rep=null; render(); call('crReplies',tok()).then(function(r){ P.rep=r||[]; render(); }).catch(function(e){ P.rep=[]; P.err=String(e); render(); }); }
+ function repliesPage(){ var h=head('Administration › Staff','Every answer to a boy','Staff may answer a boy’s note once, in a few words. Every answer is kept here for good.');
+  h+='<div class="p-w p-band">'; if(!P.rep) return h+'<div class="p-empty">Loading…</div></div>';
+  if(!P.rep.length) return h+'<div class="p-empty">No answers yet.</div></div>'+foot();
+  return h+'<div class="p-list">'+P.rep.map(function(r){ return '<div class="p-li"><small>'+esc(new Date(r.at).toLocaleString())+' · '+esc(r.by)+' to '+esc(r.boy)+'</small><p><b>His note:</b> '+esc(r.note)+'</p><p><b>Answer:</b> '+esc(r.text)+'</p></div>'; }).join('')+'</div></div>'+foot(); }
+
+ /* ---------- clicks ---------- */
+ document.addEventListener('click',function(e){ var tp=$('tp'); if(!tp||tp.style.display==='none'||!tp.contains(e.target)) return;
+  if(e.target.id==='tpDr'){ closeEd(); return; }
+  var pb=e.target.closest('[data-pp]'); if(pb&&PAGES[P.view]&&PAGES[P.view].click){ e.preventDefault(); PAGES[P.view].click(pb.dataset,pb,e); return; }
+  var b=e.target.closest('[data-nq],[data-tdseen],[data-pb],[data-atake],[data-agrp],[data-atick],[data-aclr],[data-awrm],[data-awadd],[data-adue],[data-ago],[data-anew],[data-aundo],[data-nk],[data-boy],[data-bcode],[data-bsave],[data-bnote],[data-bday],[data-bfix],[data-brm],[data-brm2],[data-brm0],[data-bpin],[data-addgo],[data-addmore],[data-unplay],[data-m],[data-go],[data-cur],[data-tool],[data-out],[data-wk],[data-new],[data-blk],[data-x],[data-save],[data-del],[data-start],[data-addl],[data-rml],[data-csel],[data-cnew],[data-cedit],[data-cwrm],[data-cwadd],[data-cmin],[data-cstart],[data-ctick],[data-csave],[data-cback],[data-cdel],[data-more],[data-end]');
+  if(!b){ if(P.menu&&!e.target.closest('#tpMM')){ P.menu=null; nav(); } return; }
+  e.preventDefault(); var d=b.dataset;
+  if(d.unplay){ closePlay(); return; }
+  if(d.agrp!=null||d.atick!=null||d.aclr||d.awrm!=null||d.awadd!=null||d.adue!=null){ var A=P.A; anote();
+   if(d.agrp!=null){ var g=(A.groups||[]).filter(function(x){ return x.id===d.agrp; })[0]; if(A.grp===d.agrp){ A.grp=''; A.sids=A.sids.filter(function(id){ return !g||g.sids.indexOf(id)<0; }); } else if(g){ A.grp=d.agrp; g.sids.forEach(function(id){ if(A.sids.indexOf(id)<0) A.sids.push(id); }); } }
+   if(d.atick!=null){ var k=A.sids.indexOf(d.atick); if(k>=0) A.sids.splice(k,1); else A.sids.push(d.atick); }
+   if(d.aclr){ A.sids=[]; A.grp=''; }
+   if(d.awrm!=null) A.what.splice(Number(d.awrm),1);
+   if(d.awadd!=null){ if(!A.what.some(function(l){ return l.id===d.awadd; })) A.what.push({id:d.awadd,name:d.n}); }
+   if(d.adue!=null) A.due=d.adue;
+   var keep=d.atick!=null?($('tpAq')||{}).value:null; render();
+   if(keep!=null){ var x=$('tpAq'); if(x){ x.focus(); x.setSelectionRange(x.value.length,x.value.length); } }
+   if(d.awadd!=null&&!b.closest('.p-shelf')){ var y=$('tpAl'); if(y) y.focus(); } return; }
+  if(d.ago){ anote(); var A2=P.A; b.disabled=true;
+   call('libApply',tok(),{action:'assign',boys:A2.sids,cards:A2.what.map(function(l){ return l.id; }),due:A2.due,note:A2.note}).then(function(r){ A2.done=r; render(); loadGiven(); }).catch(function(x){ b.disabled=false; toast(String(x).replace(/^Error:\s*/,'')); }); return; }
+  if(d.atake){ var g0=(P.A.given||[]).filter(function(p){ return p.id===d.atake&&!p.done&&(!P.A.me||!P.A.me.id||p.byId===P.A.me.id); }).map(function(p){ return p.sid; }); if(!g0.length) return; b.disabled=true;
+   call('libApply',tok(),{action:'unassign',boys:g0,cards:[d.atake]}).then(function(r){ toast(r.msg||'Taken back.'); loadGiven(); }).catch(function(x){ b.disabled=false; toast(String(x)); }); return; }
+  if(d.aundo){ var u=P.A.done&&P.A.done.undo; b.disabled=true; call('libApply',tok(),u).then(function(r){ toast(r.msg||'Taken back.'); P.A.done=null; render(); loadGiven(); }).catch(function(x){ b.disabled=false; toast(String(x)); }); return; }
+  if(d.anew){ P.A.done=null; P.A.what=[]; P.A.note=''; P.A.due=''; render(); return; }
+  if(d.boy!=null){ if(!d.boy){ go('boys'); return; } P.err=''; openBoy(d.boy); pickCat(); return; }
+  if(d.bcode){ var sid=P.boy.sid; b.disabled=true; call('sgFreeCode',tok()).then(function(r){ return call('sgSetCode',tok(),sid,r.code).then(function(){ return r.code; }); }).then(function(c){ P.boy.code=c; render(); toast('New code saved.'); }).catch(function(x){ b.disabled=false; toast(String(x)); }); return; }
+  if(d.bsave){ var nm=$('tpBn').value, gr=$('tpBg').value; b.disabled=true; call('slSave',tok(),P.boy.sid,{name:nm,grade:gr}).then(function(){ toast('Saved.'); P.B&&(P.B.list=null); openBoy(P.boy.sid); }).catch(function(x){ b.disabled=false; toast(String(x)); }); return; }
+  if(d.nk){ var keep=$('tpNt')?$('tpNt').value:''; P.boy.nk=d.nk; render(); if($('tpNt')){ $('tpNt').value=keep; $('tpNt').focus(); } return; }
+  if(d.bnote){ var k2=P.boy.nk||'note', tx=$('tpNt').value.trim(), tb=!!TOBOY[k2]; if(!tx){ toast('Write a few words first.'); return; } b.disabled=true;
+   var gk=k2==='goal'&&$('tpGk')?$('tpGk').value:'', tg=gk?{k:gk,level:Number($('tpGl').value)||1}:undefined;   /* a goal tied to a Kodesh track and level: he sees how close he is */
+   call('sgNote',tok(),P.boy.sid,k2,tx,!!tb,tg).then(function(r){ P.boy.notes=r; render(); toast(tb?'Saved. He will see it on his screen.':'Saved.'); }).catch(function(x){ b.disabled=false; toast(String(x)); }); return; }
+  if(d.bday){ b.disabled=true; call('sgBoyDay',tok(),P.boy.sid).then(function(r){ P.boy.day=r; render(); }).catch(function(x){ b.disabled=false; toast(String(x)); }); return; }
+  if(d.bfix){ var amt=Math.round(Number(String($('tpFa').value).replace(/[$,\s]/g,''))*100); b.disabled=true; call('sgFixPoints',tok(),P.boy.sid,amt,$('tpFr').value).then(function(){ toast('Points fixed.'); $('tpFa').value=''; $('tpFr').value=''; b.disabled=false; }).catch(function(x){ b.disabled=false; toast(String(x)); }); return; }
+  if(d.nq){ var nt=$('tpNt'); if(nt){ nt.value=d.nq; nt.focus(); } return; }
+  if(d.tdseen){ try{ localStorage.setItem('sd-since',String(Date.now())); }catch(x){} TD.d.since={boys:[]}; render(); return; }
+  if(P.view==='boy'){ for(var bx2=0;bx2<BOYX.length;bx2++){ try{ if(BOYX[bx2].click&&BOYX[bx2].click(b,d)) return; }catch(e){ toast(String(e)); return; } } }
+  if(d.brm){ P.boy.rm=true; render(); return; }
+  if(d.brm0){ P.boy.rm=false; render(); return; }
+  if(d.brm2){ b.disabled=true; call('sgArchive',tok(),P.boy.sid).then(function(){ toast('Removed. His work is kept.'); P.B&&(P.B.list=null); go('boys'); loadBoys(); }).catch(function(x){ b.disabled=false; toast(String(x)); }); return; }
+  if(d.bpin){ var sid2=P.boy.sid; call('sgPick',tok(),[sid2],d.bpin,'').then(function(){ toast('Pinned on his home screen: '+d.n); var q=$('tpBp'); if(q) q.value=''; var pp=$('tpBpp'); if(pp) pp.hidden=true; }).catch(function(x){ toast(String(x)); }); return; }
+  if(d.addmore){ P.add={name:'',grade:'',code:''}; render(); return; }
+  if(d.addgo){ var A=P.add; A.name=$('tpAn').value.trim(); A.grade=$('tpAg').value; A.code=$('tpAc').value.trim(); b.disabled=true;
+   (A.code?Promise.resolve({code:A.code}):call('sgFreeCode',tok())).then(function(r){ A.code=r.code; return call('sgAddStudent',tok(),A.name,A.grade==='K'?'K':A.grade,A.code,true); })
+    .then(function(r){ var id=(r&&(r.id||r.sid))||''; P.add={done:{name:A.name,code:A.code,id:id}}; P.B&&(P.B.list=null); render(); }).catch(function(x){ b.disabled=false; toast(String(x)); }); return; }
+  if(d.m){ if(d.m==='review'){ openCur('review','review'); return; } P.menu=P.menu===d.m?null:d.m; nav(); return; }
+  if(d.go!=null){ go(d.go||'home'); return; }
+  if(d.cur){ var sec=/^ks-/.test(d.cur)?'ks':/^gs-/.test(d.cur)?'gs':/^ls-/.test(d.cur)?'ls':/^game/.test(d.cur)?'games':''; openCur(d.cur,sec); return; }
+  if(d.tool){ P.menu=null; openTool(Number(d.tool)); return; }
+  if(d.out){ hide(); if(window.TL_STAFF) TL_STAFF.signOut(); return; }
+  if(d.wk!=null){ P.wk=d.wk==='0'?0:P.wk+Number(d.wk); render(); return; }
+  if(d.new){ editor({date:d.new,start:'13:20',end:'13:55',weekly:false,lessons:[],how:'whole'}); return; }
+  if(d.blk){ var bl=(P.cal||[]).filter(function(x){ return x.id===d.blk; })[0]; if(bl) editor(bl); return; }
+  if(d.x){ closeEd(); return; }
+  if(d.csel){ cnote(); P.C.sel=d.csel; render(); return; }
+  if(d.cnew){ cnote(); P.C.form={name:'',subject:'',sids:[],q:''}; render(); return; }
+  if(d.cedit){ cnote(); var c0=P.C.classes.filter(function(c){ return c.id===d.cedit; })[0]; if(c0) P.C.form={id:c0.id,name:c0.name,subject:c0.subject||'',sids:(c0.sids||[]).slice(),q:''}; render(); return; }
+  if(d.ctick){ var f=P.C.form, k=f.sids.indexOf(d.ctick); f.name=$('tpCnm').value; f.subject=$('tpCsu').value; if(k>=0) f.sids.splice(k,1); else f.sids.push(d.ctick); render(); var q0=$('tpCb'); return; }
+  if(d.cback){ P.C.form=null; render(); return; }
+  if(d.csave){ var f2=P.C.form; f2.name=$('tpCnm').value; f2.subject=$('tpCsu').value; b.disabled=true;
+   call('crSaveClass',tok(),{id:f2.id,name:f2.name,subject:f2.subject,sids:f2.sids}).then(function(list){ P.C.classes=list||[]; var hit=(list||[]).filter(function(c){ return c.name===f2.name; }).pop(); if(hit) P.C.sel=hit.id; P.C.form=null; toast('Class saved.'); render(); }).catch(function(x){ b.disabled=false; toast(String(x)); }); return; }
+  if(d.cdel){ b.disabled=true; call('crDeleteClass',tok(),P.C.form.id).then(function(){ P.C.form=null; P.C.sel=''; loadClass(); toast('Class removed.'); }).catch(function(x){ b.disabled=false; toast(String(x)); }); return; }
+  if(d.cwadd){ cnote(); if(!P.C.what.some(function(l){ return l.id===d.cwadd; })) P.C.what.push({id:d.cwadd,name:d.n}); render(); return; }
+  if(d.cwrm!=null){ cnote(); P.C.what.splice(Number(d.cwrm),1); render(); return; }
+  if(d.cmin){ cnote(); P.C.mins=Number(d.cmin); render(); return; }
+  if(d.cstart){ cnote(); b.disabled=true; call('clsStart',tok(),P.C.sel,P.C.what.map(function(l){ return l.id; }),P.C.mins,P.C.note).then(function(){ toast('Class started. Their screens show only this now.'); P.C.what=[]; P.C.note=''; return call('clsLive',tok()); }).then(function(l){ P.C.live=l||[]; render(); livePoll(); }).catch(function(x){ b.disabled=false; toast(String(x)); }); return; }
+  if(d.more){ call('tmExtend',tok(),d.more,10).then(function(){ return call('clsLive',tok()); }).then(function(l){ P.C.live=l||[]; render(); toast('10 more minutes.'); }).catch(function(x){ toast(String(x)); }); return; }
+  if(d.end){ call('crEndClass',tok(),d.end).then(function(){ return call('clsLive',tok()); }).then(function(l){ P.C.live=l||[]; render(); toast('Class ended. The rest of the app is open again.'); }).catch(function(x){ toast(String(x)); }); return; }
+  if(d.addl){ var e2=P.edit; if((e2.lessons||[]).some(function(l){ return l.id===d.addl; })) return; (e2.lessons=e2.lessons||[]).push({id:d.addl,name:d.n}); chips(); $('tpLq').value=''; $('tpLp').hidden=true; return; }
+  if(d.rml!=null){ P.edit.lessons.splice(Number(d.rml),1); chips(); return; }
+  if(d.save){ b.disabled=true; call('calSave',tok(),collect()).then(function(){ closeEd(); toast('Saved on your calendar.'); loadCal(); }).catch(function(x){ b.disabled=false; toast(String(x)); }); return; }
+  if(d.del){ b.disabled=true; call('calDelete',tok(),P.edit.id).then(function(){ closeEd(); toast('Removed.'); loadCal(); }).catch(function(x){ b.disabled=false; toast(String(x)); }); return; }
+  if(d.start){ b.disabled=true; var id=P.edit.id; call('calSave',tok(),collect()).then(function(){ return call('calStart',tok(),id); }).then(function(){ closeEd(); toast('Class started: their screens show only these lessons.'); loadCal(); }).catch(function(x){ b.disabled=false; toast(String(x)); }); return; }
+ });
+ document.addEventListener('change',function(e){ var t=e.target; if(!t||!t.dataset||!t.dataset.blv||!$('tp').contains(t)) return; var subj=t.dataset.blv, lv=Number(t.value);
+  call('sgLevel',tok(),P.boy.sid,subj,lv).then(function(r){ P.boy.row=r; toast('Level saved.'); }).catch(function(x){ toast(String(x)); }); });
+ document.addEventListener('input',function(e){ var id=e.target&&e.target.id;
+  if(PAGES[P.view]&&PAGES[P.view].input&&$('tp').contains(e.target)) PAGES[P.view].input(e);
+  if(id==='tpAq'){ P.A.q=e.target.value; anote(); clearTimeout(P.aqt); P.aqt=setTimeout(function(){ render(); var x=$('tpAq'); if(x){ x.focus(); x.setSelectionRange(x.value.length,x.value.length); } },150); }
+  if(id==='tpAl') apick(e.target.value.trim());
+  if(id==='tpBq'){ P.B.q=e.target.value; clearTimeout(P.bqt); P.bqt=setTimeout(function(){ render(); var x=$('tpBq'); if(x){ x.focus(); x.setSelectionRange(x.value.length,x.value.length); } },120); }
+  if(id==='tpBp'){ var w=e.target.value.trim().toLowerCase(), pp=$('tpBpp'); if(!w){ pp.hidden=true; } else { var L=findL(w,25);
+    pp.innerHTML=L.length?L.map(function(x){ return '<button data-bpin="'+esc(x[0])+'" data-n="'+esc(x[1])+'">'+esc(x[1])+' <small>'+esc(x[2]||'')+' · '+esc(x[0])+'</small></button>'; }).join(''):'<div style="padding:8px 10px;color:var(--mut);font-size:14px">No lesson matches.</div>'; pp.hidden=false; } } if(id==='tpLq') pick(e.target.value.trim()); if(id==='tpCq') cpick(e.target.value.trim());
+  if(id==='tpCb'){ var f=P.C.form; f.q=e.target.value; f.name=$('tpCnm').value; f.subject=$('tpCsu').value; clearTimeout(P.cbt); P.cbt=setTimeout(function(){ render(); var x=$('tpCb'); if(x){ x.focus(); x.setSelectionRange(x.value.length,x.value.length); } },250); } });
+ document.addEventListener('keydown',function(e){ if(e.key!=='Escape'||$('tp').style.display==='none') return; if(!$('tpDr').hidden) closeEd(); else if(P.menu){ P.menu=null; nav(); } });
+ var qt=null; $('tpQ').addEventListener('input',function(){ clearTimeout(qt); var v=this.value.trim(); qt=setTimeout(function(){ if(v) openCur('','',v); },350); });
+
+ /* ---------- start: the portal is the staff front door once a staff member is signed in ---------- */
+ function hide(){ $('tp').style.display='none'; P.shown=false; document.documentElement.classList.remove('tp-on'); }
+ window.TL_PORTAL={ add:function(k,d){ PAGES[k]=d; }, boy:function(x){ BOYX.push(x); }, kit:{ shBox:shBox, shDraw:shDraw, card:card, KINDS:KINDS, pickCat:pickCat, toolIx:toolIx, P:P, $:$, esc:esc, call:call, tok:tok, me:me, toast:toast, head:head, foot:foot, render:render, go:go, openBoy:openBoy, ymd:ymd }, play:play, closePlay:closePlay, warm:warm, unwarm:function(){}, show:function(){ showPortal(); }, hide:hide };
+ setInterval(function(){ var d=me(), on=false; try{ on=!!(typeof S!=='undefined'&&S.token); }catch(e){}   /* signed in (StaffScreen sets S.token at once): show at once, no flash of the classic screen */
+  if(on&&P.shown&&P.view==='home'&&P.named!==(d.staffName||'')){ P.named=d.staffName||''; $('tpWho').textContent='Staff · '+P.named; render(); }
+  if(on&&!P.shown){ $('tpWho').textContent='Staff · '+(d.staffName||''); showPortal(); }
+  if(!on&&P.shown) hide(); },700);
+})();
+</script>

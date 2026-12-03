@@ -130,7 +130,7 @@
   function pageHtml(sh) {
     sh = sh || (S.sheets && S.sheets[S.q]) || { p: S.p, from: 0, to: 1e9 };
     var t = S.t, pg = t.pages[sh.p] || [], n = S.first[sh.p], gl = S.ask && !S.ask.over ? null : (t.glossary || {});   /* on a question screen the sentence is the button, not the word */
-    var pp = sh.from > S.first[sh.p] ? '' : (t.pics || [])[sh.p] || '', pic = !pp ? '' : '<div class="crd-pp" aria-hidden="true">' + (/\.(webp|jpe?g|png|svg)$/i.test(pp) ? '<img alt="" src="/pics/' + esc(pp) + '" onerror="this.remove()">' : '<span>' + esc(pp) + '</span>') + '</div>';   /* the page's own picture (K-1 listen-along stories: [pic: ...] in the text file) */
+    var pp = sh.from > S.first[sh.p] ? '' : (t.pics || [])[sh.p] || '', pic = !pp ? '' : '<div class="crd-pp" aria-hidden="true">' + (/\.(webp|jpe?g|png|svg)$/i.test(pp) ? '<img alt="" ' + (sh.ph ? 'style="height:' + sh.ph + 'px" ' : '') + 'src="/pics/' + esc(pp) + '" onerror="this.remove()">' : '<span>' + esc(pp) + '</span>') + '</div>';   /* the page's own picture (K-1 listen-along stories: [pic: ...] in the text file) */
     return pic + pg.map(function (par) {
       var p0 = n, inside = [];
       par.s.forEach(function (x) { var i = n++; if (i >= sh.from && i < sh.to) inside.push('<span class="crd-s" data-crds="' + i + '"' + (S.ask ? ' role="button" tabindex="0"' : '') + '>' + wordsHtml(x, gl) + '</span>'); });
@@ -180,9 +180,13 @@
       var avail = mr.height - padT - padB - parseFloat(cs.fontSize) * zf * .7, list = [].slice.call(pe.querySelectorAll('.crd-s')), start = 0, base = pr.top + padT;
       var endP = p + 1 < S.first.length ? S.first[p + 1] : S.sents.length;
       if (!list.length || !(avail > 40) || S.ask) { sheets.push({ p: p, from: S.first[p], to: endP }); continue; }   /* a question: the whole book page, so the proof and the sentences around it are never cut */
+      /* a picture page that is a little too tall (a laptop screen): make the picture smaller rather than send the last sentence to a page of its own (issue 1174) */
+      var im = pe.querySelector('.crd-pp img'), ph = 0;
+      if (im) { var over = list[list.length - 1].getBoundingClientRect().bottom - base - avail, ih = im.getBoundingClientRect().height;
+        if (over > 0 && ih - over >= Math.min(ih, 180)) { ph = Math.floor((ih - over - 6) / zf); im.style.height = ph + 'px'; } }
       for (var i = 0; i < list.length; i++) { var r = list[i].getBoundingClientRect();
-        if (i > start && r.bottom - base > avail) { sheets.push({ p: p, from: +list[start].getAttribute('data-crds'), to: +list[i].getAttribute('data-crds') }); start = i; base = r.top; } }
-      sheets.push({ p: p, from: +list[start].getAttribute('data-crds'), to: +list[list.length - 1].getAttribute('data-crds') + 1 });
+        if (i > start && r.bottom - base > avail) { sheets.push({ p: p, from: +list[start].getAttribute('data-crds'), to: +list[i].getAttribute('data-crds'), ph: start ? 0 : ph }); start = i; base = r.top; } }
+      sheets.push({ p: p, from: +list[start].getAttribute('data-crds'), to: +list[list.length - 1].getAttribute('data-crds') + 1, ph: start ? 0 : ph });
     }
     S.sheets = sheets; S.view = view; S.size = innerWidth + 'x' + innerHeight;
     S.q = keepQ != null ? sheetOf(keepQ) : Math.max(0, sheets.findIndex(function (x) { return x.p === S.p; }));

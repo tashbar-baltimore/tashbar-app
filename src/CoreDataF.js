@@ -173,5 +173,13 @@ CORE_SKILLS.F = [
   ["READ.LIT.L02.07", "Book: Ding, Ding!", "Read a book with ng, nk and ll by himself and solve its mystery", { std: "RF.1.3", file: "CoreDataFH5", min: 7 }],
   ["READ.LIT.L02.08", "Book: The Cake Mistake", "Read a magic-e book by himself and tell how the mistake turned out", { std: "RF.1.3", file: "CoreDataFH5", min: 7 }],
   ["READ.LIT.L02.09", "Book: Rain on the Sukkah", "Read a vowel-team book by himself and tell the problem and the end", { std: "RF.1.3", file: "CoreDataFH5", min: 7 }],
-  ["READ.LIT.L02.10", "Book: The Party in the Barn", "Read a bossy-r book by himself and find the best part", { std: "RF.1.3", file: "CoreDataFH5", min: 7 }]
+  ["READ.LIT.L02.10", "Book: The Party in the Barn", "Read a bossy-r book by himself and find the best part", { std: "RF.1.3", file: "CoreDataFH5", min: 7 }],
+  ["READ.LIT.L02.11", "Book: Snow Day", "Read a book with -s and -ed endings by himself and solve its mystery", { std: "RF.1.3", file: "CoreDataFH5", min: 7 }],
+  ["READ.LIT.L02.12", "Book: Where Is the Tooth?", "Read a book with oo, ou and ow by himself and find where the tooth was", { std: "RF.1.3", file: "CoreDataFH5", min: 7 }],
+  ["READ.LIT.L02.13", "Book: Shmuli Reads to Eli", "Read the last book of the year by himself and tell how it connects to the first", { std: "RF.1.4", file: "CoreDataFH5", min: 7 }],
+  ["READ.LIT.L03.02", "Book: Shaul Can Draw", "Read a chapter book with aw, au and al by himself and prove what happened", { after: "READ.LV.L03.03", std: "RF.2.4", file: "CoreDataFH6", min: 12 }],
+  ["READ.LIT.L03.05", "Book: The Backyard Campout", "Read a chapter book with silent e in long words by himself and tell the story in order", { after: "READ.PHON.L03.06", std: "RF.2.4", file: "CoreDataFH6", min: 12 }],
+  ["READ.LIT.L03.06", "Book: The Turtle in the Puddle", "Read a chapter book with -le words by himself and tell where Pickle goes", { after: "READ.PHON.L03.07", std: "RF.2.4", file: "CoreDataFH6", min: 12 }],
+  ["READ.LIT.L03.07", "Book: The Badge on the Ledge", "Read a chapter book with tch and dge by himself and tell how the boys solved the problem", { after: "READ.PHON.L03.08", std: "RF.2.4", file: "CoreDataFH6", min: 12 }],
+  ["READ.LIT.L03.08", "Book: Shmuli's Story", "Read the end-of-year chapter book by himself and tell how it ties the whole year together", { after: "READ.PHON.L03.18", std: "RF.2.4", file: "CoreDataFH6", min: 12 }]
 ];

@@ -1,0 +1,91 @@
+id: C45.B3.06
+title: Avrumi's Poem
+grade: 4
+kind: chapter
+book: The Bridge Builders
+chapter: 6
+topic: The Glen Avenue Crew
+source: original
+pic: g4-bridge-cover.webp
+---
+[pic: g4-bridge-c6.webp]
+On Friday there was no school in the afternoon, so the boys met in the Lerners' basement right after lunch. They had only two hours before everyone had to go home to get ready for Shabbos.
+
+They worked differently now. Every corner was pressed together and checked before it got a single drop of glue. When Tzvi Hirsch finished a joint, he held it up for Binyamin to look at. When Binyamin finished one, he held it up for Tzvi Hirsch. Once, Tzvi Hirsch found a corner of Binyamin's that was not quite straight. Binyamin looked at it for a long time. Then he said, "You're right," and fixed it.
+
+Nosson said things out loud now, too. "That stick is too short," he said, in his quiet Montreal voice. "That one has a crack." He was right both times.
+
+Only Avrumi was not gluing. He sat on the bottom step of the stairs with his notebook on his knees. He was not drawing. He was writing, and crossing out, and writing again, and counting on his fingers.
+===
+"What are you doing?" asked Yehuda finally. "We need you to measure."
+
+Avrumi turned red. "Nothing," he said. "A poem."
+
+"A poem?" said Tzvi Hirsch. "About what?"
+
+"About the bridge," said Avrumi. "The one that broke."
+
+Everyone stopped working. Avrumi almost never showed anyone what he wrote, only what he drew. But Dovid put down the saw, and Binyamin put down the glue, and they all waited. So Avrumi stood up on the bottom step, cleared his throat, and read.
+===
+The Bridge That Broke
+by Avrumi Katz
+
+We built a bridge of sticks and glue,
+Of triangles, strong and bright.
+We built it fast, we built it slow,
+We worked from noon till night.
+
+We hung a bucket from its heart
+And poured the sand in, scoop by scoop.
+It bent a little, then a lot,
+And then it gave a sudden swoop.
+
+The sticks were fine, the sticks were strong,
+Not one had cracked in two.
+The place that broke was in between,
+The place that held the glue.
+
+So now we know where bridges break:
+Not in the sticks, but in the seams.
+A bridge can only be as strong
+As every joint that holds its beams.
+===
+Nobody said anything for a moment.
+
+Then Tzvi Hirsch started clapping, loudly, the way he did everything. "That's really good!" he said. "Even the part about the glue. Even though it was my glue."
+
+"It wasn't about you," said Avrumi quickly. "It's about all of us."
+
+"I know," said Tzvi Hirsch. "That's why I like it."
+
+Yehuda took the notebook and looked at the poem more closely. "It has four parts," he said. "Each part has four lines."
+
+"Those are called stanzas," said Avrumi. "Mr. Halpern taught us. Like rooms in a house."
+
+"And it rhymes," said Nosson. "Bright and night. Two and glue."
+
+"Not every line," said Avrumi. "Just the second and the fourth line of every stanza. And it has a beat, too. Listen." He tapped the step with his pencil as he read. "We BUILT a BRIDGE of STICKS and GLUE."
+
+"Like a drum," said Binyamin, and he tapped along on the workbench. Da-DUM, da-DUM, da-DUM, da-DUM.
+
+"And the rhymes go no, yes, no, yes," said Yehuda. "Line two and line four. Mr. Halpern called that the rhyme scheme."
+
+"And the beat is called the rhythm," said Avrumi.
+===
+Dovid read the last stanza again, out loud and slowly. "A bridge can only be as strong as every joint that holds its beams."
+
+He looked at the half-built bridge on the workbench, at the new corners, every one pressed tight and glued even. "That's not just a poem," he said. "That's what my Abba said. That's engineering."
+
+"Can it be both?" asked Avrumi.
+
+"I think the best ones are," said Dovid.
+
+They worked until the clock over the boiler said a quarter to three. Then they cleaned up fast, because Shabbos was coming and nobody wanted to be late. Avrumi tore the poem carefully out of his notebook and taped it to the wall, right next to the plan.
+
+On Sunday, Binyamin went to his Zeidy's house for chess, the way he did every week. He was thinking about the poem. He was also thinking that he still wanted to win the science fair, more than anything. He did not know yet that his Zeidy had a story waiting for him, a story about a bridge that was much older than any bridge in Baltimore.
+--- words
+stanzas: groups of lines in a poem, like paragraphs
+rhymes: has words that end with the same sound, like bright and night
+sudden: very quick and not expected
+boiler: the big tank that heats a building
+rhythm: the beat of a poem

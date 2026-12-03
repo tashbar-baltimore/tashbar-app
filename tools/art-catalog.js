@@ -1,7 +1,10 @@
 #!/usr/bin/env node
 /* SHARED ART LIBRARY (HoS 2026-11-24): builds art/CATALOG.md, one row per piece of art, for 1.0, 2.0 and every future app.
    Run:   node tools/art-catalog.js              rebuild art/CATALOG.md (re-run any time; it keeps hand-written rows and cells)
-          node tools/art-catalog.js --branches   also list art that sits on other branches and is not in the library yet
+          node tools/art-catalog.js --branches   also list (on the screen) art that sits on other branches and is not in the library yet
+          node tools/art-catalog.js --branches --branches-in-catalog   ... and also write that list into art/CATALOG.md (only when asked)
+   No clashes (coordinator 2026-12-01, #1129): art/CATALOG.md holds nothing that changes with every new item (no counts, no list of
+   other branches), so two picture pull requests that add different pictures touch different lines and never clash. Counts go to the screen.
           node tools/art-catalog.js --check      only check (exit 1 on a problem); node tests/run.js runs the same check
    What it does:
    - lists every file in art/pics, art/originals, art/sounds and art/models (a picture's original has the same name as its
@@ -13,14 +16,14 @@
    - KEEPS what a person wrote: a cell that already has text is never overwritten. Only the "used by" cell is refreshed
      (its "1.0 ..." and "2.0 ..." parts are re-counted; anything else a person wrote there stays).
    Checks (also in node tests/run.js, tests/lib/art.js): every file has a row; every row's file exists; every item has a source,
-   a licence and alt text; size limits (pics: WebP or JPEG, at most 1,100 px wide and 200 KB; originals: JPEG or PNG, at most
+   a licence and alt text; size limits (pics: WebP or JPEG, at most 1,100 px wide and 200 KB; originals: JPEG or PNG (a sound's original: OGG or WAV, HoS 2026-12-01), at most
    1.5 MB; sounds 2 MB; models 10 MB); short lowercase file names; no file in the library twice (same bytes). */
 'use strict';
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), vm = require('vm'), cp = require('child_process');
 const ROOT = path.join(__dirname, '..'), ART = path.join(ROOT, 'art'), CAT = path.join(ART, 'CATALOG.md');
 const KINDS = ['pics', 'originals', 'sounds', 'models'];
 const LIMIT = { pics: 200 * 1024, originals: 1.5 * 1024 * 1024, sounds: 2 * 1024 * 1024, models: 10 * 1024 * 1024 }, MAX_W = 1100;
-const EXT = { pics: /\.(webp|jpe?g)$/, originals: /\.(jpe?g|png)$/, sounds: /\.(mp3|ogg|wav|m4a)$/, models: /\.(glb|gltf|obj|usdz)$/ };
+const EXT = { pics: /\.(webp|jpe?g)$/, originals: /\.(jpe?g|png|ogg|wav)$/, sounds: /\.(mp3|ogg|wav|m4a)$/, models: /\.(glb|gltf|obj|usdz)$/ };
 const COLS = ['id', 'files', 'shows', 'cast', 'band', 'source', 'licence', 'author', 'ordered / made by', 'used by', 'date', 'alt', 'sha256'];
 const HEAD = { id: 'id', files: 'files', shows: 'what it shows', cast: 'characters', band: 'band', source: 'source', licence: 'licence', author: 'author',
   'ordered / made by': 'ordered / made by', 'used by': 'used by (app: screens)', date: 'date', alt: 'alt text', sha256: 'sha256 (first 12)' };
@@ -188,16 +191,16 @@ function build(opts) {
   return { rows, packed, branch };
 }
 
-function render({ rows, packed, branch }) {
+function render({ rows, packed, branch }, withBranches) {
   const table = list => ['| ' + COLS.map(k => HEAD[k]).join(' | ') + ' |', '|' + COLS.map(() => '---').join('|') + '|'].concat(list.map(r => '| ' + COLS.map(k => cell(r[k])).join(' | ') + ' |')).join('\n');
   return `# Art catalog: the shared art library of Tashbar Learning
 
 One row per piece of art, for 1.0, 2.0 and every future app. **Search this page first** (Ctrl+F: a thing, a character, a lesson id),
 reuse what fits, and add what you make. How: \`art/README.md\`. Made by \`node tools/art-catalog.js\` (it keeps hand-written rows and cells).
 
-- In the library: **${rows.length}** items (\`art/pics\`, \`art/originals\`, \`art/sounds\`, \`art/models\`).
-- Cataloged, not moved (packed inside code or a lesson pack): **${packed.length}** items.
-- On other branches, not in the library yet: **${branch.length}** items.
+Library: \`art/pics\`, \`art/originals\`, \`art/sounds\`, \`art/models\`. Run \`node tools/art-catalog.js\` to see the counts, and
+\`node tools/art-catalog.js --branches\` to see art on other branches that is not in the library yet. (No counts on this page, so picture
+pull requests never clash on it.)
 
 Bands: K1 = K–1, B23 = 2–3, E45 = 4–5, M68 = 6–8, staff. Characters by cast name (\`docs/CORE-GROWTH-LANES.md\`, "Casts").
 
@@ -210,13 +213,13 @@ ${table(rows)}
 These stay where they are (moving them would change a lesson pack or code that boys use). Reuse them by copying the bytes into \`art/\` as a new item.
 
 ${table(packed)}
-
+` + (withBranches ? `
 ## On other branches (not in the library yet)
 
 Art that a builder has on a branch that is not merged. Listed so nobody makes it again. Its builder adds it to \`art/\` (with a full row) when that work goes in.
 
 ${table(branch)}
-`;
+` : '');
 }
 
 /* ---------- checks ---------- */
@@ -250,7 +253,9 @@ module.exports = { build, render, check, parseCatalog, libraryFiles, ART, CAT };
 if (require.main === module) {
   const a = process.argv.slice(2);
   if (a.includes('--check')) { const p = check(); p.forEach(x => console.log('PROBLEM ' + x)); console.log('art library: ' + libraryFiles().length + ' files, ' + p.length + ' problems'); process.exit(p.length ? 1 : 0); }
-  const r = build({ branches: a.includes('--branches') }); fs.mkdirSync(ART, { recursive: true }); fs.writeFileSync(CAT, render(r));
-  console.log('art/CATALOG.md: ' + r.rows.length + ' in the library, ' + r.packed.length + ' cataloged, not moved, ' + r.branch.length + ' on other branches');
+  const r = build({ branches: a.includes('--branches') }), inCat = a.includes('--branches-in-catalog');
+  fs.mkdirSync(ART, { recursive: true }); fs.writeFileSync(CAT, render(r, inCat));
+  if (a.includes('--branches')) { console.log('On other branches, not in the library yet:'); r.branch.forEach(x => console.log('  ' + x.id + ' | ' + x.files + (x.alt ? ' | ' + x.alt : ''))); }
+  console.log('art/CATALOG.md: ' + r.rows.length + ' in the library, ' + r.packed.length + ' cataloged, not moved' + (a.includes('--branches') ? ', ' + r.branch.length + ' on other branches' + (inCat ? ' (written into the catalog)' : ' (listed above, not written into the catalog)') : ''));
   const p = check(); p.slice(0, 40).forEach(x => console.log('PROBLEM ' + x)); console.log(p.length + ' problems');
 }

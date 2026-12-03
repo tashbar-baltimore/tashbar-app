@@ -1,5 +1,6 @@
 /* THE NEW SHELL, workstream D (src/ShCity.html, docs/SHELL-CONTRACT.md): the Golden City games, on the boy page, with made-up server answers.
-   - K-1 (grade 1) sees none of these places; a grade 5 boy whose work is not done sees "Opens when your work is done" (Arena, Pavilion) and no server call is made.
+   - K-1 (grade 1) sees none of these places; a grade 5 boy whose work is NOT done finds the Arena and the Pavilion open (school 2026-12-02:
+     "there are no arcade games anywhere. evrything is educational": nothing is a reward locked behind his list).
    - THE ARENA: home (arMyStats, arCfList; Arena points, never money), a live duel (arOpen with his topic's questions, arPoll, 3-2-1, arPower, arCheer,
      arAnswer, the answer saved as evidence 'arena'), Lightning (mode 'lightning'), Makshan, the end (arShake, arTeach, rematch = a new arOpen, and
      "Practice what I missed" opens the lesson through SHK.openLesson), joining with a code (arJoin), the Class Chidon (chJoin, chQs, chPoll, chAnswer),
@@ -60,22 +61,22 @@ module.exports.page = async function (pg, map) {
       SRV.token = SRV.token || 't'; SRV.pendingEv = SRV.pendingEv || [];
       /* K-1: nothing */
       boy('MADEUP-SC1', 1, 3, true); await go('arena'); await go('games'); await go('workshop');
-      o.k1 = !pageOf('arena') && !pageOf('games') && !pageOf('workshop') && !K.places('c').some(d => ['arena', 'games', 'workshop'].indexOf(d.id) >= 0);
-      /* grade 5, work not done: locked, and the server is not asked */
+      o.k1 = !pageOf('arena') && !pageOf('games') && !pageOf('workshop') && !['arena', 'games', 'workshop'].some(id => K.shown(id));
+      /* grade 5, work NOT done: everything is learning, so the Arena and the Pavilion are open, never "Opens when your work is done" */
       boy('MADEUP-SC5', 5, 3, false);
       const t = document.createElement('div'); t.innerHTML = K.tile('arena') + K.tile('games') + K.tile('workshop'); const tl = [...t.children];
       o.tiles = tl.length === 3 && tl[0].getAttribute('data-shdoor') === 'arena' && tl[1].getAttribute('data-shdoor') === 'games' && !tl[2].hasAttribute('data-shdoor') && tl.every(b => b.classList.contains('tlk-tile'))
-        && /Opens when your work is done/.test(tl[0].textContent) && /Opens when your work is done/.test(tl[1].textContent);
-      await go('arena'); screen('arena', 'arena locked', false); o.locked = /Opens when your work is done/.test((pageOf('arena') || {}).textContent || '') && !calls('arMyStats').length && !!(pageOf('arena') && pageOf('arena').querySelector('.tlk-main[data-cy="towork"]'));
-      await go('games'); screen('games', 'pavilion locked', false); o.gLocked = /Opens when your work is done/.test((pageOf('games') || {}).textContent || '') && !pageOf('games').querySelector('[data-cy="md"],[data-cy="kq"]');
+        && !/Opens when your work is done|Locked/.test(tl[0].textContent + tl[1].textContent);
+      await go('arena'); await until(() => calls('arMyStats').length); screen('arena', 'arena open before work', false); o.locked = !/Opens when your work is done/.test((pageOf('arena') || {}).textContent || '') && calls('arMyStats').length > 0 && !(pageOf('arena') && pageOf('arena').querySelector('[data-cy="towork"]'));
+      await go('games'); screen('games', 'pavilion open before work', false); o.gLocked = !!pageOf('games') && !/Opens when your work is done/.test(pageOf('games').textContent || '') && !!pageOf('games').querySelector('[data-cy="md"],[data-cy="kq"]');
       /* work done: the Arena */
       boy('MADEUP-SC5', 5, 3, true); await go('arena');
       await until(() => calls('arMyStats').length && calls('arCfList').length && /42 Arena points/.test(pageOf('arena').textContent));
       screen('arena', 'arena home', false); o.home = /42 Arena points/.test(pageOf('arena').textContent) && /Talmid|Chaver|Bar Plugta/.test(pageOf('arena').textContent) && calls('arMyStats')[0].length === 1;
       click('arena', '[data-cy="av"]'); await sleep(30); o.av = localStorage.getItem('arAv') === window.SHC.arena.av && window.SHC.arena.av !== (keep.av || '🦁');
-      if (window.tlChm) { click('arena', '[data-cy="syopen"]'); await sleep(30); o.siyum = /Sefer Bereishis/.test(pageOf('arena').textContent); }
+      if (window.TLPAR) { click('arena', '[data-cy="syopen"]'); await sleep(30); o.siyum = /Sefer Bereishis/.test(pageOf('arena').textContent); }
       /* a live duel */
-      click('arena', '[data-cy="new"]'); await sleep(40); screen('arena', 'arena subjects', true); o.par = !window.tlChm || !!pageOf('arena').querySelector('[data-cy="subj"][data-k="PAR"]');
+      click('arena', '[data-cy="new"]'); await sleep(40); screen('arena', 'arena subjects', true); o.par = !window.TLPAR || !!pageOf('arena').querySelector('[data-cy="subj"][data-k="PAR"]');
       click('arena', '[data-cy="subj"][data-k="READ"]'); await sleep(40); screen('arena', 'arena topics', true);
       const inp = pageOf('arena').querySelector('.cy-srch'); if (inp) { inp.value = 'zzzzqqq'; inp.dispatchEvent(new Event('input', { bubbles: true })); o.search = /No topics match/.test(pageOf('arena').textContent); inp.value = ''; inp.dispatchEvent(new Event('input', { bubbles: true })); }
       click('arena', '[data-cy="topic"]'); await until(() => window.SHC.arena.v === 'wait');
@@ -135,6 +136,12 @@ module.exports.page = async function (pg, map) {
       /* the Pavilion */
       await go('games'); screen('games', 'pavilion', false); const gp = pageOf('games');
       o.gTiles = !!gp.querySelector('.tlk-tile[data-cy="md"]') === !!window.TL_MD && !!gp.querySelector('.tlk-tile[data-cy="kq"]') === (typeof window.tlKinderKriyah === 'function');
+      /* every learning game on the game core has a tile here, first, with its subject; the tile opens the game itself (Games G-DOORS) */
+      { const lg = window.TLGAME ? TLGAME.list() : [], tl = [...gp.querySelectorAll('.tlk-tile[data-cy="lg"]')], og = window.TLGAME && TLGAME.open, seen = [];
+        o.lgWant = lg.map(g => g.id); o.lgGot = tl.map(t => t.dataset.id); o.lgFirst = !!tl.length && gp.querySelector('.cy-menu .tlk-tile') === tl[0];
+        o.lgSubj = tl.every(t => !!t.querySelector('.cy-pills'));
+        if (tl.length && og) { TLGAME.open = (id, op) => { seen.push([id, op && op.from]); return true; }; try { tl[0].click(); await sleep(20); } finally { TLGAME.open = og; } }
+        o.lgOpen = seen; }
       if (window.TL_MD) { click('games', '[data-cy="md"]'); await sleep(30); screen('games', 'detective intro', true);
         const list = window.SHC.md.md.list; o.mdList = !!list && list.length >= 3;
         if (list) { const bk = 'tl_md_best_MADEUP-SC5'; localStorage.removeItem(bk); click('games', '[data-cy="mdgo"]'); await sleep(20); screen('games', 'detective case', true);
@@ -157,7 +164,7 @@ module.exports.page = async function (pg, map) {
         tl[0].click(); await sleep(20); document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await sleep(20); o.tgEsc = !document.getElementById('tgov') && !!pageOf('games');
         tl[0].click(); await sleep(20); K.closeAll(); await sleep(20); o.tgShut = !document.getElementById('tgov'); }
       /* the Workshop and its two doors */
-      const ws = async (id, g, m) => { boy(id, g, m, true); K.closeAll(); const shown = K.places('c').some(d => d.id === 'workshop'); K.go('workshop'); await sleep(60); const p = pageOf('workshop');
+      const ws = async (id, g, m) => { boy(id, g, m, true); K.closeAll(); const shown = K.shown('workshop'); K.go('workshop'); await sleep(60); const p = pageOf('workshop');
         const r = { shown, bb: !!(p && p.querySelector('.tlk-tile[data-cy="bb"][data-shdoor="blockbuilders"]')), cl: !!(p && p.querySelector('.tlk-tile[data-cy="clab"][data-shdoor="chumashlab"]')) }; if (p) screen('workshop', 'workshop', false); return r; };
       o.w5m3 = await ws('MADEUP-W1', 5, 3); o.w5m6 = await ws('MADEUP-W2', 5, 6); o.wTest = await ws('TEST-W3', 2, 6); o.w2m6 = await ws('MADEUP-W4', 2, 6);
       await ws('MADEUP-W1', 5, 3); click('workshop', '[data-cy="bb"]'); await sleep(80); o.bbOpen = !!window.BBX && BBX.open === true && !pageOf('workshop'); try { BBX.close(); } catch (e) {}
@@ -178,8 +185,8 @@ module.exports.page = async function (pg, map) {
   if (o.err) fails.push('new shell D (city games) crashed: ' + o.err);
   o.bad.forEach(b => fails.push('new shell D (city games): ' + b));
   chk(o.k1, 'a Grade 1 boy must see none of the city games');
-  chk(o.tiles, 'the tiles are the kit\'s, the Arena and the Pavilion carry their doors (arena, games) and say "Opens when your work is done" until his work is done');
-  chk(o.locked && o.gLocked, 'before his work is done the Arena and the Pavilion show "Opens when your work is done" with "Go to my work", and the server is not asked');
+  chk(o.tiles, 'the tiles are the kit\'s, the Arena and the Pavilion carry their doors (arena, games) and are never locked (everything is learning)');
+  chk(o.locked && o.gLocked, 'before his work is done the Arena and the Pavilion are already open (no "Opens when your work is done", the Arena asks for his stats, the Pavilion shows its games) (got ' + JSON.stringify([o.locked, o.gLocked]) + ')');
   chk(o.home, 'the Arena home asks arMyStats and shows his Arena points and title (got ' + JSON.stringify(o) .slice(0, 300) + ')');
   chk(o.av, 'picking an avatar keeps it on this Chromebook');
   chk(o.siyum !== false, 'the Parsha Siyum chart opens');
@@ -196,6 +203,8 @@ module.exports.page = async function (pg, map) {
   chk(o.cfMake && o.cfAns && o.cfDone && o.cfGet && o.cfCode, 'challenges: arCfMake, arCfAns, arCfDone, arCfGet from the list and by a 5-number code');
   chk(o.pp1 && o.pp, 'the Shtender duel plays two boys on one Chromebook with no server call');
   chk(o.gTiles, 'the Pavilion shows Mistake Detective and Kodesh Quest');
+  chk(o.lgWant && o.lgWant.length > 0 && JSON.stringify(o.lgGot) === JSON.stringify(o.lgWant) && o.lgFirst && o.lgSubj, 'every learning game (TLGAME.list) is a tile at the top of the Pavilion with its subject (got ' + JSON.stringify([o.lgWant, o.lgGot, o.lgFirst, o.lgSubj]) + ')');
+  chk(o.lgOpen && o.lgOpen.length === 1 && o.lgOpen[0][0] === o.lgWant[0] && o.lgOpen[0][1] === 'pavilion', 'its tile opens the game itself (TLGAME.open, from the Pavilion) (got ' + JSON.stringify(o.lgOpen) + ')');
   chk(o.mdList !== false && o.mdEnd !== false && o.mdLesson !== false, 'Mistake Detective plays 3 steps a case to a rank, keeps the best score on this Chromebook, and a missed case\'s lesson opens through SHK.openLesson');
   chk(o.mix !== false, 'the Daily Mix starts from the Pavilion');
   chk(o.kq !== false && o.kqk !== false, 'Kodesh Quest opens (all lands, and Kodesh lands only)');
@@ -207,6 +216,6 @@ module.exports.page = async function (pg, map) {
   chk(o.w2m6 && !o.w2m6.shown && !o.w2m6.bb && !o.w2m6.cl, 'a grade 2 boy above Math level 4 sees no Workshop (got ' + JSON.stringify(o.w2m6) + ')');
   chk(o.bbOpen && o.clOpen, 'the Block Builders and Chumash Lab tiles open their workbooks');
   chk(o.left === 0, 'no page is left open');
-  if (!fails.length) oks.push('new shell D (city games): ' + (o.screens || 0) + ' screens with only kit buttons, one house top left, Back only inside, no money; locked until his work is done; K-1 sees nothing; Arena (' + (o.calls || []).length + ' server calls: ' + (o.calls || []).join(', ') + '), lesson through SHK.openLesson; Mistake Detective to a rank; Daily Mix; Kodesh Quest; Torah Games in a sealed frame; Workshop doors (Block Builders Math 2-4 or TEST-, Chumash Lab grade 3+ or TEST-)');
+  if (!fails.length) oks.push('new shell D (city games): ' + (o.screens || 0) + ' screens with only kit buttons, one house top left, Back only inside, no money; open all day (everything is learning); K-1 sees nothing; Arena (' + (o.calls || []).length + ' server calls: ' + (o.calls || []).join(', ') + '), lesson through SHK.openLesson; Mistake Detective to a rank; Daily Mix; Kodesh Quest; Torah Games in a sealed frame; Workshop doors (Block Builders Math 2-4 or TEST-, Chumash Lab grade 3+ or TEST-)');
   return { fails, oks };
 };
