@@ -505,7 +505,7 @@
         var P0 = parts(a), light = k === 'trace' ? a.split('|') : P0 ? P0.pre.concat([P0.base]) : []; V.light = light;
         if (r.ok) {
           light.forEach(function (x) { var o = V.sp && V.sp[x]; if (o) { o.lit = 1; o.flare = now; } V.sp2[x] = { lit: 1 }; });
-          V.bends = Math.min(ROAD.length, (r.stones || V.bends + 1)); lines(); V.mode = ''; V.tg0 = null;
+          V.bends = Math.min(ROAD.length, (r.stones || V.bends + 1)); setTimeout(function () { if (V) lines(); }, 120); V.mode = ''; V.tg0 = null;
           var s0 = BY[light[light.length - 1]]; if (s0 && k !== 'trace') { V.zoom = s0.f; V.mode = 'star'; frameView(); V.mode = ''; }
         } else {
           var pp = parts(picked); (pp ? pp.pre.concat([pp.base]) : picked.split('|')).forEach(function (x) { var o = V.sp && V.sp[x]; if (o) o.dim = now; });
