@@ -199,7 +199,7 @@ var GCF_BANK = {
   /* C1 Capital Check (LANG.MECH.L04.01): capitals, end marks and commas in a list, all together. The comma before "and" in a list is never
      tested (the lessons allow both ways): every list here has no comma before "and", and no item hinges on it. */
   C1: [
-    ['spot', 'We bought apples pears and plums at the market.', 'We bought apples, pears and plums at the market.', 'Apples, pears and plums is a list. A comma goes after each thing before and.'],
+    ['spot', 'We bought apples pears and plums at the market.', 'We bought apples, pears and plums at the market.', 'Apples, pears and plums is a list. A comma goes after apples.'],
     ['spot', 'The baker sells challah, rolls and cake.', 'The baker sells challah, rolls and cake.', 'The list has its comma, and every capital and mark is right. Clean!'],
     ['spot', 'On tuesday the post office opened late.', 'On Tuesday the post office opened late.', 'Tuesday is a day. It starts with a capital.'],
     ['spot', 'Did Reb Tzvi print the story.', 'Did Reb Tzvi print the story?', 'Did asks. An asking sentence ends with ?'],
@@ -256,6 +256,106 @@ var GCF_BANK = {
     ['pick', '"Bring the ink," Reb Tzvi told Shmuel.', 'Reb Tzvi', 'Shmuel', 'Reb Tzvi told Shmuel: Reb Tzvi is the one talking.'],
     ['pick', 'Yosef asked Dovid, "Did you see it?"', 'Yosef', 'Dovid', 'Yosef asked Dovid: Yosef is the one talking.'],
     ['pick', '"I found the key," Ari told the baker.', 'Ari', 'the baker', 'Ari told the baker: Ari is the one talking.']
+  ],
+  /* U1 Mix-Up Words: to, too, two (LANG.USE.L05.01). to = toward; too = also or more than enough; two = 2. */
+  U1: [
+    ['pick', 'We walked ___ Town Hall.', 'to', 'too|two', 'Toward Town Hall: to.'],
+    ['pick', 'The box was ___ heavy for one man.', 'too', 'to|two', 'More than one man can lift: too heavy.'],
+    ['pick', 'The clerk had ___ keys.', 'two', 'to|too', 'The number 2: two.'],
+    ['pick', 'Eli wants to come ___.', 'too', 'to|two', 'Also: too.'],
+    ['pick', 'Give the note ___ the clerk.', 'to', 'too|two', 'Toward the clerk: to.'],
+    ['pick', '___ men carried the box.', 'Two', 'To|Too', 'The number 2: Two.'],
+    ['pick', 'The notice was ___ long to read.', 'too', 'to|two', 'More than enough: too long.'],
+    ['pick', 'We waited ___ hours.', 'two', 'to|too', 'The number 2: two.'],
+    ['pick', 'Send the letter ___ the Rav.', 'to', 'too|two', 'Toward the Rav: to.'],
+    ['pick', 'I saw the cart ___.', 'too', 'to|two', 'Also: too.'],
+    ['spot', 'The clerk went too the office.', 'The clerk went to the office.', 'Toward the office: to.'],
+    ['spot', 'We found two keys on the desk.', 'We found two keys on the desk.', 'Two keys: the number 2. Clean!'],
+    ['spot', 'The stairs were to steep.', 'The stairs were too steep.', 'More than enough: too steep.'],
+    ['spot', 'Avi came to the meeting too.', 'Avi came to the meeting too.', 'To the meeting, and too = also. Clean!'],
+    ['spot', 'There were to boxes in the hall.', 'There were two boxes in the hall.', 'The number 2: two boxes.'],
+    ['spot', 'The box is too big to carry.', 'The box is too big to carry.', 'Too big, to carry. Clean!'],
+    ['spot', 'Bring the note two the clerk.', 'Bring the note to the clerk.', 'Toward the clerk: to.'],
+    ['spot', 'It was to late to ask.', 'It was too late to ask.', 'More than enough: too late.'],
+    ['type', 'We had to many notes.', 'We had too many notes.', 'More than enough: too many.'],
+    ['type', 'The two men walked too the door.', 'The two men walked to the door.', 'Toward the door: to.'],
+    ['type', 'He bought to rolls.', 'He bought two rolls.', 'The number 2: two rolls.']
+  ],
+  /* U2 Mix-Up Words: their / there / they're, your / you're, its / it's (LANG.USE.L05.01). The apostrophe words are two words squeezed:
+     they're = they are, you're = you are, it's = it is. */
+  U2: [
+    ['pick', '___ coats are on the hooks.', 'Their', "There|They're", 'The coats belong to them: Their.'],
+    ['pick', 'Put the box over ___.', 'there', "their|they're", 'A place: there.'],
+    ['pick', '___ late for the meeting.', "They're", 'Their|There', "They are late: They're."],
+    ['pick', 'Is this ___ hat?', 'your', "you're", 'The hat belongs to you: your.'],
+    ['pick', '___ right about the cart.', "You're", 'Your', "You are right: You're."],
+    ['pick', 'The cart lost ___ wheel.', 'its', "it's", 'The wheel belongs to the cart: its. No apostrophe.'],
+    ['pick', '___ cold in the hall.', "It's", 'Its', "It is cold: It's."],
+    ['pick', 'The clerks left ___ pens on the desk.', 'their', "there|they're", 'The pens belong to them: their.'],
+    ['pick', '___ is a note on the door.', 'There', "Their|They're", 'There is ...: There.'],
+    ['spot', 'The boys left there coats in the hall.', 'The boys left their coats in the hall.', 'The coats belong to them: their.'],
+    ['spot', 'Their going to the meeting.', "They're going to the meeting.", "They are going: They're."],
+    ['spot', "You're late for the meeting.", "You're late for the meeting.", "You are late: You're. Clean!"],
+    ['spot', "Is this you're key?", 'Is this your key?', 'The key belongs to you: your.'],
+    ['spot', 'The town hall opened its doors.', 'The town hall opened its doors.', 'The doors belong to the hall: its. Clean!'],
+    ['spot', "It's time to read the notice.", "It's time to read the notice.", "It is time: It's. Clean!"],
+    ['spot', "The cart lost it's wheel.", 'The cart lost its wheel.', 'The wheel belongs to the cart: its. No apostrophe.'],
+    ['spot', 'Put the letters over their.', 'Put the letters over there.', 'A place: there.'],
+    ['spot', 'Your going to find it.', "You're going to find it.", "You are going: You're."],
+    ['spot', "They're waiting at the door.", "They're waiting at the door.", "They are waiting: They're. Clean!"],
+    ['fix', 'Its a long walk to Town Hall.', "It's a long walk to Town Hall.", "Its'|Its,", "It is a long walk: It's."],
+    ['fix', "The clerks put they're names on the list.", 'The clerks put their names on the list.', "there|they'r", 'The names belong to them: their.'],
+    ['fix', "Is that you're letter?", 'Is that your letter?', "yours|you'r", 'The letter belongs to you: your.'],
+    ['type', 'Their coming at noon.', "They're coming at noon.", "They are coming: They're."],
+    ['type', 'Your right about the box.', "You're right about the box.", "You are right: You're."],
+    ['type', "The baker's cart lost it's wheel.", "The baker's cart lost its wheel.", 'The wheel belongs to the cart: its. No apostrophe.']
+  ],
+  /* K1 Comma Rules, opening words (LANG.MECH.L05.01): a comma after the opening words, before the main part. (Yes, no and names come later.) */
+  K1: [
+    ['spot', 'After shul we went to Town Hall.', 'After shul, we went to Town Hall.', 'After shul is the opening. A comma goes after it.'],
+    ['spot', 'In the morning, the clerk opens the hall.', 'In the morning, the clerk opens the hall.', 'The comma is after the opening words. Clean!'],
+    ['spot', 'When the bell rang we ran inside.', 'When the bell rang, we ran inside.', 'When the bell rang is the opening. A comma goes after it.'],
+    ['spot', 'Before Pesach the families need food.', 'Before Pesach, the families need food.', 'Before Pesach is the opening. A comma goes after it.'],
+    ['spot', 'After the meeting, Reb Tzvi wrote the story.', 'After the meeting, Reb Tzvi wrote the story.', 'The comma is after the opening words. Clean!'],
+    ['spot', 'Last night someone moved the box.', 'Last night, someone moved the box.', 'Last night is the opening. A comma goes after it.'],
+    ['spot', 'Because the hall was locked we waited outside.', 'Because the hall was locked, we waited outside.', 'Because the hall was locked is the opening. A comma goes after it.'],
+    ['spot', 'At noon, the clerk read the notice.', 'At noon, the clerk read the notice.', 'The comma is after the opening words. Clean!'],
+    ['spot', 'If you see the cart tell the baker.', 'If you see the cart, tell the baker.', 'If you see the cart is the opening. A comma goes after it.'],
+    ['spot', 'Later that day the clerk found a note.', 'Later that day, the clerk found a note.', 'Later that day is the opening. A comma goes after it.'],
+    ['spot', 'While we waited, the clerk read the list.', 'While we waited, the clerk read the list.', 'The comma is after the opening words. Clean!'],
+    ['spot', 'After Maariv we walked home.', 'After Maariv, we walked home.', 'After Maariv is the opening. A comma goes after it.'],
+    ['spot', 'The clerk, read the notice.', 'The clerk read the notice.', 'The clerk is not an opening: it is who did it. No comma.'],
+    ['spot', 'On Sunday, the hall is shut.', 'On Sunday, the hall is shut.', 'The comma is after the opening words. Clean!'],
+    ['fix', 'After lunch we met the clerk.', 'After lunch, we met the clerk.', 'lunch.|lunch!', 'After lunch is the opening. A comma goes after it.'],
+    ['fix', 'When the doors opened we went in.', 'When the doors opened, we went in.', 'opened.|opened!', 'When the doors opened is the opening. A comma goes after it.'],
+    ['fix', 'Before the meeting Avi read the list.', 'Before the meeting, Avi read the list.', 'meeting.|meeting?', 'Before the meeting is the opening. A comma goes after it.'],
+    ['fix', 'As we walked home we saw the cart.', 'As we walked home, we saw the cart.', 'home.|home!', 'As we walked home is the opening. A comma goes after it.'],
+    ['fix', 'Early this morning the bell rang.', 'Early this morning, the bell rang.', 'morning.|morning?', 'Early this morning is the opening. A comma goes after it.'],
+    ['fix', 'Since the box was gone we asked the clerk.', 'Since the box was gone, we asked the clerk.', 'gone.|gone!', 'Since the box was gone is the opening. A comma goes after it.']
+  ],
+  /* K2 Comma Rules, joined sentences (LANG.MECH.L05.01): two whole sentences joined with and, but or so get a comma before the joining word.
+     One sentence with two doings (stood up and opened) gets no comma. */
+  K2: [
+    ['spot', 'The hall was locked so we waited.', 'The hall was locked, so we waited.', 'Two sentences joined with so. A comma goes before so.'],
+    ['spot', 'The clerk looked everywhere, but the box was gone.', 'The clerk looked everywhere, but the box was gone.', 'Two sentences joined with but, with a comma. Clean!'],
+    ['spot', 'Eli knocked on the door but nobody came.', 'Eli knocked on the door, but nobody came.', 'Two sentences joined with but. A comma goes before but.'],
+    ['spot', 'The notice was long, so Avi read it twice.', 'The notice was long, so Avi read it twice.', 'Two sentences joined with so, with a comma. Clean!'],
+    ['spot', 'The bell rang and the meeting began.', 'The bell rang, and the meeting began.', 'Two sentences joined with and. A comma goes before and.'],
+    ['spot', 'We looked in the office, and we found a note.', 'We looked in the office, and we found a note.', 'Two sentences joined with and, with a comma. Clean!'],
+    ['spot', 'The box was heavy so two men carried it.', 'The box was heavy, so two men carried it.', 'Two sentences joined with so. A comma goes before so.'],
+    ['spot', 'The clerk was busy but he helped us.', 'The clerk was busy, but he helped us.', 'Two sentences joined with but. A comma goes before but.'],
+    ['spot', 'Reb Tzvi asked a question, and the clerk answered.', 'Reb Tzvi asked a question, and the clerk answered.', 'Two sentences joined with and, with a comma. Clean!'],
+    ['spot', 'It was late so we went home.', 'It was late, so we went home.', 'Two sentences joined with so. A comma goes before so.'],
+    ['spot', 'The clerk stood up and opened the door.', 'The clerk stood up and opened the door.', 'One sentence: the clerk did two things. No comma. Clean!'],
+    ['spot', 'The clerk stood up, and opened the door.', 'The clerk stood up and opened the door.', 'One sentence: the clerk did two things. No comma before and.'],
+    ['spot', 'Avi read the list, and found the name.', 'Avi read the list and found the name.', 'One sentence: Avi did two things. No comma before and.'],
+    ['spot', 'Avi read the list and found the name.', 'Avi read the list and found the name.', 'One sentence: Avi did two things. No comma. Clean!'],
+    ['fix', 'The door was open so we went in.', 'The door was open, so we went in.', 'open.|open!', 'Two sentences joined with so. A comma goes before so.'],
+    ['fix', 'We called out but nobody answered.', 'We called out, but nobody answered.', 'out.|out?', 'Two sentences joined with but. A comma goes before but.'],
+    ['fix', 'The clerk smiled and we sat down.', 'The clerk smiled, and we sat down.', 'smiled.|smiled!', 'Two sentences joined with and. A comma goes before and.'],
+    ['fix', 'The cart was gone but the tracks were there.', 'The cart was gone, but the tracks were there.', 'gone.|gone!', 'Two sentences joined with but. A comma goes before but.'],
+    ['fix', 'The note was short so Eli read it fast.', 'The note was short, so Eli read it fast.', 'short.|short!', 'Two sentences joined with so. A comma goes before so.'],
+    ['fix', 'Reb Tzvi waved and the clerk waved back.', 'Reb Tzvi waved, and the clerk waved back.', 'waved.|waved!', 'Two sentences joined with and. A comma goes before and.']
   ]
 };
 function gcfWords_(s) { return String(s == null ? '' : s).split(' '); }
@@ -291,17 +391,21 @@ function gcfAnswer_(d) {
     { id: 'A1', ch: 'c2', op: 'case', skill: 'LANG.MECH.L03.01', name: 'Squeeze it: the apostrophe' },
     { id: 'A2', ch: 'c2', op: 'case', skill: 'LANG.MECH.L03.01', name: 'Whose is it? The apostrophe' },
     { id: 'C1', ch: 'c3', op: 'case', skill: 'LANG.MECH.L04.01', name: 'Capital check: capitals, end marks, list commas' },
-    { id: 'Q1', ch: 'c3', op: 'case', skill: 'LANG.MECH.L04.02', name: 'Talking marks: who said what?' }
+    { id: 'Q1', ch: 'c3', op: 'case', skill: 'LANG.MECH.L04.02', name: 'Talking marks: who said what?' },
+    { id: 'U1', ch: 'c4', op: 'case', skill: 'LANG.USE.L05.01', name: 'to, too, two' },
+    { id: 'U2', ch: 'c4', op: 'case', skill: 'LANG.USE.L05.01', name: "their, there, they're; your, you're; its, it's" },
+    { id: 'K1', ch: 'c4', op: 'case', skill: 'LANG.MECH.L05.01', name: 'Commas after opening words' },
+    { id: 'K2', ch: 'c4', op: 'case', skill: 'LANG.MECH.L05.01', name: 'Commas in joined sentences' }
   ];
   L.forEach(function (x) { x.items = bank(x.id); });
   GC_GAMES['case'] = {
     id: 'case',
     name: 'The Case Files',
     levels: L,
-    chapters: [{ id: 'c1', name: 'Market Street' }, { id: 'c2', name: 'The Post Office' }, { id: 'c3', name: 'The Herald' }],
+    chapters: [{ id: 'c1', name: 'Market Street' }, { id: 'c2', name: 'The Post Office' }, { id: 'c3', name: 'The Herald' }, { id: 'c4', name: 'Town Hall' }],
     answer: function (lv, d) { return GCF_BANK[lv] ? gcfAnswer_(d) : null; },
     target: function () { return 5000; },   /* 5 s a document at every grade: 12 a minute (B1) */
     show: function (lv, d) { return d && d[1] != null ? String(d[1]) : ''; },
-    masters: { 'LANG.MECH.L02.01': ['M1'], 'LANG.MECH.L02.02': ['M2'], 'LANG.MECH.L02.03': ['M3'], 'LANG.MECH.L03.01': ['A1', 'A2'], 'LANG.MECH.L04.01': ['C1'], 'LANG.MECH.L04.02': ['Q1'] }
+    masters: { 'LANG.MECH.L02.01': ['M1'], 'LANG.MECH.L02.02': ['M2'], 'LANG.MECH.L02.03': ['M3'], 'LANG.MECH.L03.01': ['A1', 'A2'], 'LANG.MECH.L04.01': ['C1'], 'LANG.MECH.L04.02': ['Q1'], 'LANG.USE.L05.01': ['U1', 'U2'], 'LANG.MECH.L05.01': ['K1', 'K2'] }
   };
 })();
