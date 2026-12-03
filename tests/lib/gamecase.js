@@ -177,6 +177,7 @@ async function page(pg) {
         V.placed = true; V.cur = 'M1';
         TLGAME.open('case', { from: 'test' }); await waitFor(() => Q('#tlg [data-tlg="play"]'));
         if (/stone|bridges/i.test(((Q('#tlg .tlg-panel') || {}).innerText || '').replace(/The Lantern Bridge/g, ''))) bad('the map must not talk about the Sky Bridges\' bridges or stones (its own Lantern Bridge is fine)');
+        if (!/Reb Tzvi: Market Street/.test((Q('#tlg .tlg-panel') || {}).innerText || '') || !/Cases closed: 0 of 21/.test(Q('#tlg .tlg-panel').innerText)) bad('the map shows Reb Tzvi\'s moment for Market Street and the cases closed');
         tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
         if (document.documentElement.scrollWidth > innerWidth + 1) bad('the game makes the page scroll sideways');
         if (golds() > 1) bad('the play screen has at most one gold button');

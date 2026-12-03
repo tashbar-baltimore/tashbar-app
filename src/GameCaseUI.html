@@ -191,6 +191,23 @@
     destroy: function () { if (V && V.S) V.S.destroy(); V = null; }
   };
 
+  /* ---------- Reb Tzvi's moment on the map: where the case stands, one place at a time ---------- */
+  var STORY = {
+    c1: ['Market Street', 'The baker says the box was on its shelf at dawn. Read every sign and note on the street.'],
+    c2: ['The Post Office', 'A letter came for the gabbai. Check every word of it, and every mark.'],
+    c3: ['The Herald', 'Reb Tzvi\'s newspaper. A quote must show the exact words, and only those.'],
+    c4: ['Town Hall', 'The council put up a notice. One comma can change what it says.'],
+    c5: ['The Print Shop', 'The press prints the town\'s posters. Every title and word must be right.'],
+    c6: ['The Records Room', 'Old records tell who held the key, if you read them carefully.'],
+    c7: ['The Lantern Bridge', 'The last clue is a missing comma. Read the front page and close the case.']
+  };
+  function mapTop(v) {
+    var cur = (v.levels || []).filter(function (l) { return l.id === v.cur; })[0], ch = cur ? cur.ch : 'c1', st = STORY[ch] || STORY.c1;
+    var found = (v.levels || []).filter(function (l) { return l.state === 'mastered' || l.state === 'placed'; }).length;
+    return { html: '<div class="tlg-tag">Reb Tzvi: ' + esc(st[0]) + '</div><p style="margin:4px 0 6px;font-size:18px">' + esc(st[1]) + '</p><p style="margin:0;font-size:15px;color:#617088">Cases closed: ' + found + ' of ' + (v.levels || []).length + '</p>',
+      say: 'Reb Tzvi says: ' + st[1] };
+  }
+
   window.TLGAME.register({
     id: 'case',
     name: 'The Case Files',
@@ -205,7 +222,7 @@
       say: 'Two weeks before Pesach, the tzedakah box of Lanternford is gone. Reb Tzvi, editor of the Herald, reads every note and sign in town. Every mistake you find is a clue. Help him solve the case.' },
     answer: answer,
     inputFor: inputFor, spot: spot, blocks: blocks, choices: choices,
-    show: show, missSay: missSay, howTo: howTo, why: why,
+    show: show, missSay: missSay, howTo: howTo, why: why, mapTop: mapTop,
     world: world
   });
 })();
