@@ -343,6 +343,7 @@ async function staffTests(browser) {
   try { const bt = require('./lib/bonustests.js').server(); bt.fails.forEach(fail); bt.oks.forEach(ok); } catch (e) { fail('bonus tests (server) crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   try { const gm = require('./lib/games.js').server(); gm.fails.forEach(fail); gm.oks.forEach(ok); } catch (e) { fail('games (server) crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   try { const gt = require('./lib/gametower.js').server(); gt.fails.forEach(fail); gt.oks.forEach(ok); } catch (e) { fail('word tower (server) crashed: ' + String(e && e.stack || e).slice(0, 300)); }
+  try { const gs = require('./lib/gamesnow.js').server(); gs.fails.forEach(fail); gs.oks.forEach(ok); } catch (e) { fail('snowline (server) crashed: ' + String(e && e.stack || e).slice(0, 300)); }   /* SNOWLINE (Games G-E2): levels on the ladder, every answer key */
   try { const gg = require('./lib/gapmap.js').server(); gg.fails.forEach(fail); gg.oks.forEach(ok); } catch (e) { fail('gap map (server) crashed: ' + String(e && e.stack || e).slice(0, 300)); }   /* Games G-GAPMAP (src/GameGapMap.js) */
   try { const gk = require('./lib/kingdom.js').server(); gk.fails.forEach(fail); gk.oks.forEach(ok); } catch (e) { fail('kingdom (server) crashed: ' + String(e && e.stack || e).slice(0, 300)); }   /* MY KINGDOM (Games G-META) */
   await browser.close();

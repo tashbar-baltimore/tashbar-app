@@ -1,18 +1,21 @@
-ROW: G-E2 Snowline · WORK BRANCH: claude/work-game-G-E2-1 · GATE REACHED: 1 (design page written, in review)
+ROW: G-E2 Snowline · WORK BRANCH: claude/work-game-G-E2-1 · GATE REACHED: 1 passed; server side and answer keys done (gate 2 waits for the kit, G-KIT)
 
 DONE
 - Claimed 2026-12-03 05:56 UTC (claude/claim-game-G-E2), session https://claude.ai/code/session_019CjfB6BY21wXNDRpbQj9qv
-- Design page: docs/games/designs/G-E2.md (17 rungs, READ.PHON.L01.02 to READ.PHON.L03.03, ladder order).
+- Design page: docs/games/designs/G-E2.md. Gate-1 review (fresh agent): FAIL on 4 points, all fixed (sign runs, made-up words, sentence endings, 4-sound blends, mastery owner). Then found the REAL ladder is READ_K8 after plCore_() merges the Core Growth rungs (110+ sound rungs): re-scoped to every Grade 2 sound rung, 44 levels, 8 slopes.
+- src/GameSnow.js: GS_SNOW (44 levels A1..H4, 966 items, 11 item kinds, answer(), gates(), show(), masters). NOT registered in GC_GAMES on purpose (a registered game becomes a boy's Reading line by itself; register it with the page at gate 3).
+- tests/lib/gamesnow.js (registered in tests/run.js): ladder order from the merged READ_K8, none skipped (L02.47 left out: writing), every item checked by its kind's rule. Passes.
 
 NEXT
-1. Gate 1 review by a fresh reviewer agent; fix what it finds.
-2. Server side (does not wait for the kit): src/GameSnow.js (GC_GAMES.snow: 17 levels F1..S5, 5 chapters, item banks, answer(), masters) and tests/lib/gamesnow.js (every item rule in design section 8), registered in tests/run.js; add to src/Photos.js / src/Speed.js only when the page file exists.
-3. Gate 2 waits for G-KIT (the kit's world, Look A): then the 30-second sample (scene 3, pine forest, chapter 1 items).
+1. Send the two orders by email to the HoS's image account (design section 9): the 44 recorded sounds (snow-snd-<sound>.mp3) and the sign-run pictures (chapter 2 on: one picture per drawable read word; search art/CATALOG.md first).
+2. Fresh answer-key review of GS_RAW by a reviewer agent (wrong spellings that are real words, gates that sound alike, cloze sentences where two endings fit).
+3. Gate 2 waits for G-KIT (the kit's world, Look A, claude/work-game-G-KIT-1): then the 30-second sample (scene 3, pine forest, chapter 1 items) as src/GameSnowUI.html on TLGAME (input 'choices'; choices(item) = GS_SNOW.gates(item)); register GC_GAMES.snow = GS_SNOW and GK_REGIONS 'echo' -> Snowline, games ['snow'] in the same pull request; add the page to src/Photos.js and src/Speed.js.
+4. Later pull request: Grade 3 sound rungs (READ.LV.L03.01 .. READ.PHON.L03.18, READ.PHON.L03.03) as chapters 9-12.
 
 DECIDED
 - Name Snowline; guide Reb Nosson, the old patrol chief; story: mark the safe line so the supply sleds reach snowed-in Pinewood Hollow before Chanukah; season's cup = his own best times.
-- First rung READ.PHON.L01.02, last READ.PHON.L03.03 (L04.01 is The Word Tower's). READ.LV vowel rungs count as phonics.
-- Item ops: snd, mid, blend, chop, read, swap, split (design section 8). Look A (HoS) via the kit.
+- Version 1 = Grade 2 sound rungs READ.PA.L02.01 .. READ.PHON.L02.48 (one level per rung). Level 1 rungs are K-1 (their own path). READ.LV vowel rungs count as phonics. Snowline owns mastery of READ.PHON.L02.04 / L03.03 (The Word Tower is evidence only there).
+- Item kinds: read, non, spell, swap, ls, chop, adde, cloze, ed, oo, split (design section 8). Items written compactly in GS_RAW. Look A (HoS) via the kit.
 - Single sounds use the app's sound spellings ("mmm", "sss", "tuh") until the recorded sounds order arrives.
 
 OPEN
@@ -20,4 +23,4 @@ OPEN
 - GK_REGIONS 'echo' to be renamed Snowline with games: ['snow'] when the game goes in.
 
 RUN
-- node tests/lib/gamesnow.js   (once written)
+- node tests/lib/gamesnow.js

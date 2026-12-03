@@ -1,206 +1,120 @@
 /* GameSnow.js: SNOWLINE, the server side of the English phonics ski game (Games Sprint row G-E2; design docs/games/designs/G-E2.md).
    He hears a sound or a word (or, in a sign run, reads it on a trail sign) and carves through the ONE gate whose letters make it; each right
    gate plants a marker pole on the safe line the supply sleds follow up to snowed-in Pinewood Hollow before Chanukah.
-   Levels are the reading ladder's sound rungs in READ_K8 order (src/Placement.js), READ.PHON.L01.02 to READ.PHON.L03.03, none skipped.
-   Every item is an array whose FIRST entry is its kind; answer() reads the right gate from the kind (GS_AT):
-     snd   [kind, sound to say, RIGHT letter, wrong, wrong, key word]     hear a consonant sound, pick its letter
-     mid   [kind, word, RIGHT vowel, wrong, wrong]                        hear a word, pick its middle (short vowel) letter
-     blend [kind, sounds a|b|c(|d), RIGHT word, wrong, wrong]             hear the sounds apart (a digraph is one sound), pick the word
-     chop  [kind, word, n|first|mid|last, RIGHT, wrong, wrong]            how many sounds, or which letter(s) make the first / middle / last sound
-     read  [kind, RIGHT word, wrong, wrong]                               hear the word, pick its spelling (no two gates sound alike)
-     non   [kind, RIGHT made-up word, wrong, wrong, a real word it rhymes with]
-     cloze [kind, sentence with _, RIGHT, wrong, wrong]                   the ending that fits the sentence (same base word on every gate)
-     swap  [kind, word, from>to, RIGHT, wrong, wrong]                     change one sound, pick the new word
-     split [kind, word or #n, RIGHT, wrong, wrong]                        where the word splits, or which word has n syllables
-   Checked by tests/lib/gamesnow.js (every rule in design section 8).
+   Levels: every Grade 2 sound rung of the reading ladder (READ_K8 with the Core Growth rungs merged, src/Placement.js), READ.PA.L02.01 to
+   READ.PHON.L02.48, one level per rung, in ladder order (READ.PHON.L02.47, writing a sentence, stays a lesson). Grade 3 rungs come next.
+   Items are written compactly in GS_RAW: items split by ';', fields by ','; an item may start with 'kind:' (else the level's kind).
+   Every item is then an array whose FIRST entry is its kind; the right gate is d[GS_AT[kind]] (design section 8):
+     read  [read, RIGHT word, wrong, wrong]               hear the word, pick its spelling (no two gates sound alike)
+     non   [non, RIGHT made-up word, wrong, wrong, rhyme]  hear a made-up word, pick its spelling
+     spell [spell, RIGHT word, wrong, wrong]               the wrong gates break the rung's spelling rule and are not words
+     swap  [swap, word, from>to, RIGHT, wrong, wrong]      change one sound, pick the new word
+     ls    [ls, word, long|short]                          long or short vowel (2 gates)
+     chop  [chop, word, RIGHT count, wrong, wrong]         how many sounds (a digraph is one)
+     adde  [adde, word, RIGHT (word + e), wrong, wrong]    add a quiet e
+     cloze [cloze, sentence with _, RIGHT, wrong, wrong]   the ending that fits the sentence
+     ed    [ed, word, t|d|id]                              what the -ed says (3 gates)
+     oo    [oo, word, moon|book]                           which oo sound (2 gates)
+     split [split, word, RIGHT split, wrong, wrong] / [split, #n, RIGHT word, wrong, wrong]   where it splits / which word has n beats
+   Checked by tests/lib/gamesnow.js.
    NOT YET REGISTERED: GC_GAMES.snow is set only when the game's page (src/GameSnowUI.html, gate 3) goes in with it, because a registered game
    becomes a boy's Reading line on today's list by itself (src/DailyPlan.js). Until then the game lives in GS_SNOW. */
-var GS_AT = { snd: 2, mid: 2, blend: 2, chop: 3, read: 1, non: 1, cloze: 2, swap: 3, split: 2 };
-var GS_BANK = {
-  F1: [
-    ['snd', 'buh', 'b', 'd', 'p', 'bat'], ['snd', 'duh', 'd', 'b', 't', 'dog'], ['snd', 'fff', 'f', 'v', 's', 'fan'], ['snd', 'guh', 'g', 'k', 'j', 'gum'],
-    ['snd', 'huh', 'h', 'w', 'y', 'hat'], ['snd', 'juh', 'j', 'z', 'y', 'jet'], ['snd', 'kuh', 'k', 'g', 't', 'kit'], ['snd', 'lll', 'l', 'r', 'n', 'lip'],
-    ['snd', 'mmm', 'm', 'n', 'w', 'map'], ['snd', 'nnn', 'n', 'm', 'h', 'net'], ['snd', 'puh', 'p', 'b', 'd', 'pig'], ['snd', 'rrr', 'r', 'l', 'w', 'rug'],
-    ['snd', 'sss', 's', 'z', 'f', 'sun'], ['snd', 'tuh', 't', 'd', 'p', 'top'], ['snd', 'vvv', 'v', 'f', 'w', 'van'], ['snd', 'wuh', 'w', 'v', 'y', 'web'],
-    ['snd', 'yuh', 'y', 'w', 'j', 'yes'], ['snd', 'zzz', 'z', 's', 'v', 'zip'], ['snd', 'ks', 'x', 'z', 's', 'box'], ['snd', 'kwuh', 'q', 'w', 'k', 'queen']
-  ],
-  F2: [
-    ['mid', 'bag', 'a', 'e', 'i'], ['mid', 'fan', 'a', 'u', 'o'], ['mid', 'cap', 'a', 'o', 'u'], ['mid', 'jam', 'a', 'e', 'i'], ['mid', 'hat', 'a', 'i', 'u'],
-    ['mid', 'bed', 'e', 'a', 'i'], ['mid', 'pen', 'e', 'i', 'a'], ['mid', 'net', 'e', 'u', 'o'], ['mid', 'web', 'e', 'a', 'o'], ['mid', 'ten', 'e', 'i', 'u'],
-    ['mid', 'lid', 'i', 'e', 'a'], ['mid', 'six', 'i', 'a', 'u'], ['mid', 'pin', 'i', 'e', 'a'], ['mid', 'zip', 'i', 'a', 'o'], ['mid', 'hop', 'o', 'a', 'u'],
-    ['mid', 'dog', 'o', 'u', 'e'], ['mid', 'pot', 'o', 'a', 'i'], ['mid', 'mop', 'o', 'a', 'u'], ['mid', 'cup', 'u', 'a', 'o'], ['mid', 'sun', 'u', 'i', 'o'],
-    ['mid', 'bus', 'u', 'a', 'i'], ['mid', 'rug', 'u', 'a', 'e']
-  ],
-  P1: [
-    ['blend', 's|i|t', 'sit', 'sat', 'set'], ['blend', 'm|a|p', 'map', 'mop', 'nap'], ['blend', 'h|o|t', 'hot', 'hat', 'pot'], ['blend', 'r|u|g', 'rug', 'rag', 'bug'],
-    ['blend', 'p|e|n', 'pen', 'pin', 'ten'], ['blend', 'd|i|g', 'dig', 'dog', 'big'], ['blend', 'f|a|n', 'fan', 'fin', 'van'], ['blend', 'b|u|s', 'bus', 'bun', 'but'],
-    ['blend', 'l|i|d', 'lid', 'lad', 'kid'], ['blend', 'c|u|p', 'cup', 'cap', 'pup'], ['blend', 'n|e|t', 'net', 'nut', 'pet'], ['blend', 't|o|p', 'top', 'tap', 'mop'],
-    ['blend', 'w|e|b', 'web', 'wet', 'wed'], ['blend', 'j|a|m', 'jam', 'jab', 'yam'], ['blend', 'z|i|p', 'zip', 'sip', 'zap'], ['blend', 'm|u|d', 'mud', 'mad', 'bud'],
-    ['blend', 'b|e|d', 'bed', 'bad', 'red'], ['blend', 'h|i|m', 'him', 'hum', 'rim'],
-    ['blend', 's|t|o|p', 'stop', 'top', 'step'], ['blend', 'f|l|a|g', 'flag', 'lag', 'flat'], ['blend', 'f|i|sh', 'fish', 'fit', 'dish'],
-    ['blend', 'sh|i|p', 'ship', 'sip', 'shop'], ['blend', 'ch|i|n', 'chin', 'shin', 'chip'], ['blend', 'h|a|n|d', 'hand', 'had', 'band']
-  ],
-  P2: [
-    ['chop', 'map', 'n', '3', '2', '4'], ['chop', 'ship', 'n', '3', '4', '2'], ['chop', 'chop', 'n', '3', '4', '2'], ['chop', 'fish', 'n', '3', '4', '2'],
-    ['chop', 'sun', 'n', '3', '2', '4'], ['chop', 'duck', 'n', '3', '4', '2'], ['chop', 'thin', 'n', '3', '4', '2'], ['chop', 'stop', 'n', '4', '3', '5'],
-    ['chop', 'hand', 'n', '4', '3', '5'], ['chop', 'up', 'n', '2', '3', '1'], ['chop', 'bath', 'n', '3', '4', '2'],
-    ['chop', 'bed', 'mid', 'e', 'b', 'd'], ['chop', 'sun', 'mid', 'u', 's', 'n'], ['chop', 'pig', 'mid', 'i', 'p', 'g'], ['chop', 'hot', 'mid', 'o', 'h', 't'],
-    ['chop', 'cap', 'mid', 'a', 'c', 'p'], ['chop', 'ship', 'first', 'sh', 's', 'h'], ['chop', 'top', 'first', 't', 'p', 'o'], ['chop', 'chin', 'first', 'ch', 'c', 'h'],
-    ['chop', 'dog', 'last', 'g', 'd', 'o'], ['chop', 'bath', 'last', 'th', 't', 'h']
-  ],
-  P3: [
-    ['read', 'hop', 'hip', 'hot'], ['read', 'sit', 'sat', 'set'], ['read', 'cat', 'cut', 'cot'], ['read', 'pen', 'pin', 'pan'], ['read', 'bug', 'big', 'bag'],
-    ['read', 'red', 'rod', 'rid'], ['read', 'mud', 'mad', 'mid'], ['read', 'ten', 'tin', 'tan'], ['read', 'fox', 'fix', 'fax'], ['read', 'jet', 'net', 'get'],
-    ['read', 'lip', 'lap', 'lid'], ['read', 'dig', 'dog', 'dug'], ['read', 'hum', 'him', 'hug'], ['read', 'wet', 'wit', 'vet'], ['read', 'rub', 'rob', 'rib'],
-    ['read', 'nap', 'nip', 'nod'], ['read', 'kit', 'kid', 'kin'], ['read', 'yes', 'yet', 'yak'], ['read', 'tub', 'tab', 'tug'], ['read', 'zip', 'zap', 'sip'],
-    ['read', 'map', 'mop', 'man'],
-    ['non', 'zat', 'zot', 'zub', 'hat'], ['non', 'mib', 'meb', 'mub', 'rib'], ['non', 'fot', 'fet', 'fut', 'hot'], ['non', 'lup', 'lep', 'lom', 'cup'],
-    ['non', 'vem', 'vam', 'vog', 'hem'], ['non', 'jit', 'jat', 'jop', 'sit']
-  ],
-  R1: [
-    ['swap', 'map', 'p>t', 'mat', 'tap', 'mop'], ['swap', 'pin', 'i>e', 'pen', 'pan', 'pit'], ['swap', 'sun', 's>b', 'bun', 'sub', 'sin'], ['swap', 'cat', 'c>h', 'hat', 'cot', 'bat'],
-    ['swap', 'hop', 'h>t', 'top', 'hot', 'hip'], ['swap', 'bed', 'b>r', 'red', 'bad', 'bet'], ['swap', 'fan', 'f>p', 'pan', 'fin', 'nap'], ['swap', 'dig', 'd>b', 'big', 'bag', 'dog'],
-    ['swap', 'net', 'n>w', 'wet', 'nut', 'web'], ['swap', 'rug', 'r>m', 'mug', 'rag', 'gum'], ['swap', 'lip', 'l>h', 'hip', 'lid', 'lap'], ['swap', 'cup', 'c>p', 'pup', 'cap', 'cut'],
-    ['swap', 'ten', 't>h', 'hen', 'tin', 'net'], ['swap', 'mad', 'a>u', 'mud', 'mid', 'dad'], ['swap', 'pot', 'o>e', 'pet', 'pit', 'top'], ['swap', 'sit', 't>p', 'sip', 'sat', 'tip'],
-    ['swap', 'bug', 'u>a', 'bag', 'big', 'bud'], ['swap', 'fox', 'f>b', 'box', 'fix', 'six'], ['swap', 'hum', 'm>g', 'hug', 'him', 'gum'], ['swap', 'jet', 'j>n', 'net', 'jot', 'ten'],
-    ['swap', 'cot', 't>p', 'cop', 'cut', 'top']
-  ],
-  R2: [
-    ['read', 'ship', 'sip', 'chip'], ['read', 'chop', 'shop', 'cop'], ['read', 'thin', 'tin', 'chin'], ['read', 'shell', 'sell', 'bell'], ['read', 'much', 'mush', 'mud'],
-    ['read', 'wish', 'with', 'wick'], ['read', 'bath', 'bash', 'bat'], ['read', 'whip', 'hip', 'ship'], ['read', 'when', 'hen', 'then'], ['read', 'duck', 'dug', 'dusk'],
-    ['read', 'sock', 'sick', 'shock'], ['read', 'chat', 'cat', 'that'], ['read', 'moth', 'mop', 'math'], ['read', 'rich', 'rid', 'rash'], ['read', 'shut', 'hut', 'cut'],
-    ['read', 'lunch', 'lump', 'punch'], ['read', 'thick', 'tick', 'chick'], ['read', 'back', 'bat', 'bath'], ['read', 'fish', 'fist', 'fig'], ['read', 'chin', 'shin', 'tin'],
-    ['read', 'path', 'pat', 'pass'],
-    ['non', 'shup', 'chup', 'thup', 'cup'], ['non', 'chet', 'shet', 'thet', 'net'], ['non', 'thog', 'shog', 'chog', 'dog'], ['non', 'whap', 'shap', 'thap', 'map'],
-    ['non', 'mish', 'mith', 'mib', 'fish']
-  ],
-  R3: [
-    ['read', 'stop', 'top', 'spot'], ['read', 'flag', 'lag', 'flap'], ['read', 'jump', 'jug', 'lump'], ['read', 'frog', 'fog', 'from'], ['read', 'clap', 'cap', 'lap'],
-    ['read', 'nest', 'net', 'next'], ['read', 'plum', 'plug', 'gum'], ['read', 'crab', 'cab', 'grab'], ['read', 'swim', 'slim', 'win'], ['read', 'drum', 'dug', 'drip'],
-    ['read', 'snack', 'sack', 'snap'], ['read', 'brick', 'bring', 'kick'], ['read', 'grass', 'gas', 'glass'], ['read', 'tent', 'ten', 'tend'], ['read', 'milk', 'mill', 'silk'],
-    ['read', 'sled', 'led', 'slid'], ['read', 'trap', 'tap', 'trip'], ['read', 'skip', 'sip', 'slip'], ['read', 'band', 'bad', 'bend'], ['read', 'gift', 'fit', 'lift'],
-    ['read', 'belt', 'bet', 'bell']
-  ],
-  G1: [
-    ['read', 'cape', 'cap', 'cake'], ['read', 'cap', 'cape', 'cup'], ['read', 'kite', 'kit', 'bite'], ['read', 'tube', 'tub', 'cube'], ['read', 'pine', 'pin', 'line'],
-    ['read', 'hope', 'hop', 'hole'], ['read', 'made', 'mad', 'fade'], ['read', 'note', 'not', 'nose'], ['read', 'cube', 'cub', 'tube'], ['read', 'bite', 'bit', 'kite'],
-    ['read', 'rope', 'rob', 'hope'], ['read', 'hat', 'hate', 'hot'], ['read', 'pin', 'pine', 'pen'], ['read', 'tap', 'tape', 'top'], ['read', 'cute', 'cut', 'cube'],
-    ['read', 'slide', 'slid', 'side'], ['read', 'plane', 'plan', 'lane'], ['read', 'fin', 'fine', 'fan'], ['read', 'home', 'hum', 'hole'], ['read', 'lake', 'lack', 'like'],
-    ['read', 'time', 'tin', 'tame']
-  ],
-  G2: [
-    ['read', 'rain', 'ran', 'rail'], ['read', 'boat', 'bat', 'beat'], ['read', 'feet', 'fit', 'feel'], ['read', 'seat', 'set', 'sat'], ['read', 'play', 'pal', 'plan'],
-    ['read', 'tray', 'tree', 'try'], ['read', 'coat', 'cot', 'cat'], ['read', 'road', 'rod', 'read'], ['read', 'green', 'grin', 'grain'], ['read', 'sheep', 'ship', 'shape'],
-    ['read', 'meat', 'met', 'mat'], ['read', 'paint', 'pant', 'point'], ['read', 'soap', 'sap', 'soup'], ['read', 'team', 'tame', 'ten'], ['read', 'wait', 'wet', 'white'],
-    ['read', 'day', 'dad', 'dry'], ['read', 'goat', 'got', 'gate'], ['read', 'seed', 'sad', 'said'], ['read', 'leaf', 'left', 'loaf'], ['read', 'queen', 'quilt', 'quiz'],
-    ['read', 'snail', 'snack', 'nail']
-  ],
-  G3: [
-    ['read', 'cupcake', 'cup', 'pancake'], ['read', 'rainbow', 'rain', 'railroad'], ['read', 'basket', 'blanket', 'bucket'], ['read', 'sunset', 'sunny', 'upset'],
-    ['read', 'snowman', 'snow', 'snowball'], ['read', 'football', 'foot', 'fishbowl'], ['read', 'bedtime', 'bed', 'bathtub'], ['read', 'mailbox', 'mail', 'matchbox'],
-    ['read', 'popcorn', 'pop', 'acorn'], ['read', 'napkin', 'nap', 'pumpkin'], ['read', 'rabbit', 'robin', 'ribbon'], ['read', 'picnic', 'pick', 'panic'],
-    ['read', 'sandbox', 'sandal', 'toolbox'], ['read', 'inside', 'in', 'invite'], ['read', 'backpack', 'backyard', 'haystack'], ['read', 'raincoat', 'raindrop', 'rainbow'],
-    ['read', 'butterfly', 'butter', 'buttercup'], ['read', 'doghouse', 'dog', 'birdhouse'], ['read', 'goldfish', 'gold', 'catfish'], ['read', 'muffin', 'mitten', 'puffin'],
-    ['read', 'kitten', 'kitchen', 'mitten'], ['read', 'seashell', 'sea', 'seesaw'], ['read', 'bathtub', 'bath', 'bathrobe']
-  ],
-  G4: [
-    ['read', 'jumped', 'jumping', 'jumps'], ['read', 'running', 'runs', 'ran'], ['read', 'hops', 'hopped', 'hoping'], ['read', 'hopping', 'hoping', 'hops'],
-    ['read', 'played', 'plays', 'playing'], ['read', 'sits', 'sitting', 'sat'], ['read', 'looking', 'looked', 'looks'], ['read', 'wished', 'wishes', 'wishing'],
-    ['read', 'dogs', 'dog', 'dug'], ['read', 'wanted', 'wants', 'wanting'], ['read', 'fixes', 'fixed', 'fix'], ['read', 'helped', 'helps', 'helping'],
-    ['read', 'baking', 'baked', 'bakes'], ['read', 'smiled', 'smiles', 'smiling'], ['read', 'swimming', 'swims', 'swam'], ['read', 'boxes', 'box', 'boxed'],
-    ['read', 'rested', 'rests', 'resting'], ['read', 'pushing', 'pushed', 'pushes'], ['read', 'hugs', 'hugged', 'hugging'], ['read', 'mixing', 'mixed', 'mixes'],
-    ['read', 'stopped', 'stops', 'stopping'],
-    ['cloze', 'Yesterday Avi _ over the log.', 'jumped', 'jumping', 'jumps'], ['cloze', 'Look! Dovi is _ to the bus.', 'running', 'ran', 'runs'],
-    ['cloze', 'Yesterday Moshe _ the plants.', 'watered', 'watering', 'waters'], ['cloze', 'Last night we _ a game.', 'played', 'plays', 'playing'],
-    ['cloze', 'Now Shmuel is _ his bike.', 'fixing', 'fixed', 'fixes'], ['cloze', 'Yesterday Mommy _ a cake.', 'baked', 'baking', 'bakes'],
-    ['cloze', 'Right now the baby is _.', 'smiling', 'smiled', 'smiles'], ['cloze', 'Last week Zevi _ his zeidy.', 'helped', 'helping', 'helps'],
-    ['cloze', 'Look! Yossi is _ his teeth.', 'brushing', 'brushed', 'brushes'], ['cloze', 'Listen! The puppy is _.', 'barking', 'barked', 'barks'],
-    ['cloze', 'Last night it _ a lot.', 'rained', 'raining', 'rains']
-  ],
-  S1: [
-    ['read', 'moon', 'man', 'moan'], ['read', 'cloud', 'clod', 'clawed'], ['read', 'coin', 'cone', 'corn'], ['read', 'boy', 'bay', 'buy'], ['read', 'saw', 'sea', 'sad'],
-    ['read', 'book', 'back', 'beak'], ['read', 'cow', 'cry', 'coy'], ['read', 'house', 'horse', 'hose'], ['read', 'soil', 'sail', 'sell'], ['read', 'toy', 'tie', 'tray'],
-    ['read', 'draw', 'dry', 'drew'], ['read', 'food', 'fold', 'feed'], ['read', 'owl', 'oil', 'all'], ['read', 'mouth', 'moth', 'math'], ['read', 'join', 'jog', 'joke'],
-    ['read', 'hawk', 'hook', 'hack'], ['read', 'foot', 'fat', 'feet'], ['read', 'round', 'rind', 'road'], ['read', 'crown', 'crow', 'clown'], ['read', 'spoon', 'spin', 'span'],
-    ['read', 'paw', 'pie', 'pan']
-  ],
-  S2: [
-    ['read', 'car', 'cat', 'cure'], ['read', 'bird', 'bid', 'bard'], ['read', 'corn', 'cone', 'cart'], ['read', 'her', 'hen', 'hire'], ['read', 'fur', 'fun', 'far'],
-    ['read', 'star', 'stir', 'stay'], ['read', 'fork', 'fox', 'firm'], ['read', 'shirt', 'shut', 'short'], ['read', 'turn', 'tune', 'torn'], ['read', 'park', 'pack', 'pork'],
-    ['read', 'girl', 'gull', 'grill'], ['read', 'horse', 'house', 'hose'], ['read', 'nurse', 'nose', 'purse'], ['read', 'farm', 'form', 'fame'], ['read', 'herd', 'had', 'hard'],
-    ['read', 'storm', 'stem', 'start'], ['read', 'burn', 'bun', 'barn'], ['read', 'card', 'cord', 'cared'], ['read', 'sharp', 'shop', 'sheep'], ['read', 'third', 'thud', 'thread'],
-    ['read', 'letter', 'lever', 'later']
-  ],
-  S3: [
-    ['read', 'night', 'nit', 'neat'], ['read', 'light', 'lit', 'late'], ['read', 'pie', 'pea', 'pay'], ['read', 'tie', 'toe', 'tea'], ['read', 'fly', 'fled', 'flap'],
-    ['read', 'happy', 'hippo', 'happen'], ['read', 'new', 'now', 'net'], ['read', 'blue', 'blow', 'blob'], ['read', 'grew', 'grow', 'gray'], ['read', 'high', 'hug', 'hay'],
-    ['read', 'sky', 'ski', 'skip'], ['read', 'funny', 'fun', 'furry'], ['read', 'chew', 'chow', 'chop'], ['read', 'glue', 'glow', 'glad'], ['read', 'right', 'rot', 'rate'],
-    ['read', 'cry', 'crew', 'crib'], ['read', 'baby', 'babe', 'buddy'], ['read', 'fight', 'fit', 'fat'], ['read', 'few', 'foe', 'fee'], ['read', 'true', 'tree', 'try'],
-    ['read', 'bright', 'brought', 'brat']
-  ],
-  S4: [
-    ['split', 'rabbit', 'rab-bit', 'ra-bbit', 'rabb-it'], ['split', 'napkin', 'nap-kin', 'na-pkin', 'napk-in'], ['split', 'basket', 'bas-ket', 'ba-sket', 'bask-et'],
-    ['split', 'picnic', 'pic-nic', 'pi-cnic', 'picn-ic'], ['split', 'muffin', 'muf-fin', 'mu-ffin', 'muff-in'], ['split', 'helmet', 'hel-met', 'he-lmet', 'helm-et'],
-    ['split', 'sunset', 'sun-set', 'su-nset', 'suns-et'], ['split', 'tiger', 'ti-ger', 'tig-er', 't-iger'], ['split', 'robot', 'ro-bot', 'rob-ot', 'r-obot'],
-    ['split', 'music', 'mu-sic', 'mus-ic', 'musi-c'], ['split', 'hotel', 'ho-tel', 'hot-el', 'hote-l'], ['split', 'kitten', 'kit-ten', 'ki-tten', 'kitt-en'],
-    ['split', 'pumpkin', 'pump-kin', 'pum-pkin', 'pu-mpkin'], ['split', 'contest', 'con-test', 'co-ntest', 'cont-est'], ['split', 'insect', 'in-sect', 'ins-ect', 'i-nsect'],
-    ['split', 'paper', 'pa-per', 'pap-er', 'p-aper'], ['split', 'silent', 'si-lent', 'sil-ent', 'sile-nt'],
-    ['split', '#3', 'basketball', 'basket', 'ball'], ['split', '#2', 'pencil', 'pen', 'banana'], ['split', '#3', 'banana', 'candy', 'cat'], ['split', '#1', 'school', 'teacher', 'computer']
-  ],
-  S5: [
-    ['read', 'city', 'kitty', 'pity'], ['read', 'gem', 'gum', 'jam'], ['read', 'knot', 'kite', 'net'], ['read', 'giant', 'grant', 'gift'], ['read', 'face', 'fake', 'fact'],
-    ['read', 'lamb', 'lamp', 'lab'], ['read', 'write', 'white', 'wait'], ['read', 'knee', 'key', 'new'], ['read', 'cent', 'cat', 'cane'], ['read', 'page', 'pack', 'peg'],
-    ['read', 'wrap', 'wasp', 'web'], ['read', 'thumb', 'tub', 'thump'], ['read', 'ice', 'ace', 'ink'], ['read', 'gentle', 'giggle', 'tangle'], ['read', 'knife', 'kite', 'knit'],
-    ['read', 'cage', 'cake', 'cog'], ['read', 'comb', 'come', 'camp'], ['read', 'circle', 'curl', 'cuddle'], ['read', 'gym', 'gum', 'game'], ['read', 'sign', 'sing', 'sight'],
-    ['read', 'fence', 'fang', 'fake'], ['read', 'ghost', 'gust', 'host']
-  ]
-};
+var GS_AT = { read: 1, non: 1, spell: 1, swap: 3, ls: 2, chop: 2, adde: 2, cloze: 2, ed: 2, oo: 2, split: 2 };
+var GS_FIXED = { ls: ['long', 'short'], ed: ['t', 'd', 'id'], oo: ['moon', 'book'] };   /* kinds whose gates are always the same words */
+var GS_RAW = [
+  /* 1 First Tracks */
+  ['A1', 'c1', 'swap', 'READ.PA.L02.01', 'Swap a sound', 'map,p>t,mat,tap,mop;pin,i>e,pen,pan,pit;sun,s>b,bun,sub,sin;cat,c>h,hat,cot,bat;hop,h>t,top,hot,hip;bed,b>r,red,bad,bet;fan,f>p,pan,fin,nap;dig,d>b,big,bag,dog;net,n>w,wet,nut,web;rug,r>m,mug,rag,gum;lip,l>h,hip,lid,lap;cup,c>p,pup,cap,cut;ten,t>h,hen,tin,net;mad,a>u,mud,mid,dad;pot,o>e,pet,pit,top;sit,t>p,sip,sat,tip;bug,u>a,bag,big,bud;fox,f>b,box,fix,six;hum,m>g,hug,him,gum;jet,j>n,net,jot,ten;cot,t>p,cop,cut,top'],
+  ['A2', 'c1', 'read', 'READ.PHON.L02.22', 'Short-vowel words, fast', 'hop,hip,hot;sit,sat,set;cat,cut,cot;pen,pin,pan;bug,big,bag;red,rod,rid;mud,mad,mid;ten,tin,tan;fox,fix,fax;jet,net,get;lip,lap,lid;dig,dog,dug;hum,him,hug;wet,wit,vet;rub,rob,rib;nap,nip,nod;kit,kid,kin;yes,yet,yak;tub,tab,tug;zip,zap,sip;map,mop,man;non:zat,zot,zub,hat;non:mib,meb,mub,rib;non:fot,fet,fut,hot;non:lup,lep,lom,cup;non:vem,vam,vog,hem;non:jit,jat,jop,sit'],
+  ['A3', 'c1', 'ls', 'READ.PA.L02.02', 'Long or short?', 'cake,long;cap,short;kite,long;kit,short;hope,long;hop,short;cube,long;cub,short;bike,long;big,short;rain,long;ran,short;feet,long;fed,short;boat,long;bat,short;tube,long;tub,short;pine,long;pin,short;note,long;not,short'],
+  ['A4', 'c1', 'chop', 'READ.PA.L02.03', 'Chop it: 4 and 5 sounds', 'stop,4,3,5;frog,4,3,5;jump,4,3,5;hand,4,3,5;nest,4,3,5;flag,4,3,5;crab,4,3,5;swim,4,3,5;milk,4,3,5;belt,4,3,5;stamp,5,4,6;split,5,4,6;crust,5,4,6;plant,5,4,6;blend,5,4,6;trunk,5,4,6;drink,5,4,6;frost,5,4,6;twist,5,4,6;clasp,5,4,6;ship,3,4,2;chest,4,5,3;shrimp,5,6,4'],
+  /* 2 Pine Run */
+  ['B1', 'c2', 'read', 'READ.PHON.L02.01', 'sh, ch, th, wh, ck', 'ship,sip,chip;chop,shop,cop;thin,tin,chin;shell,sell,bell;much,mush,mud;wish,with,wick;bath,bash,bat;whip,hip,ship;when,hen,then;duck,dug,dusk;sock,sick,shock;chat,cat,that;moth,mop,math;rich,rid,rash;shut,hut,cut;lunch,lump,punch;thick,tick,chick;back,bat,bath;fish,fist,fig;chin,shin,tin;path,pat,pass;non:shup,chup,thup,cup;non:chet,shet,thet,net;non:thog,shog,chog,dog;non:whap,shap,thap,map;non:mish,mith,mib,fish'],
+  ['B2', 'c2', 'read', 'READ.PHON.L02.06', 'Ship or chip?', 'ship,chip,sip;chop,shop,cop;chin,shin,tin;shed,fed,sled;much,mush,mud;lunch,lush,lump;rich,rid,rash;shut,hut,cut;chat,cat,hat;dish,dip,dig;bunch,bun,bump;cash,catch,cat;chick,sick,check;shop,chop,hop;chip,ship,hip;wish,witch,with;crash,crab,crush;such,suck,sun;shin,chin,sin;chest,best,check;fresh,fret,flesh;shelf,self,elf'],
+  ['B3', 'c2', 'read', 'READ.PHON.L02.07', 'Thumb and whale: th, wh', 'thin,tin,fin;this,miss,hiss;that,hat,cat;then,ten,hen;them,hem,men;thick,tick,sick;bath,bat,back;math,mat,map;moth,mop,mob;path,pat,pad;with,wit,wig;whip,hip,ship;when,hen,wet;which,rich,whim;whiz,wig,his;thud,dud,mud;thump,dump,bump;cloth,clot,clock;tenth,tent,ten;thank,tank,bank;think,sink,thin;whisk,risk,disk'],
+  ['B4', 'c2', 'spell', 'READ.PHON.L02.08', 'Duck at the back: ck', 'duck,duk,duc;back,bak,bac;sock,sok,soc;kick,kikc,kic;neck,nek,nec;luck,luk,luc;pick,pik,picc;rock,rok,rokc;lock,lok,loc;tack,tak,tacc;deck,dek,decc;sick,sik,sikc;dock,dok,dokc;quack,quak,quac;snack,snak,snac;stick,stik,stic;truck,truk,truc;black,blak,blac;clock,clok,cloc;check,chek,chec;trick,trik,tric;milk,milck,milc;bank,banck,banc;desk,desck,desc'],
+  ['B5', 'c2', 'spell', 'READ.PHON.L02.09', 'Spell it: sh, ch, th', 'shut,chut,thut;shed,ched,thed;shell,chell,thell;shelf,chelf,thelf;shock,thock,shok;chest,shest,thest;chick,shick,tchick;chimp,shimp,thimp;check,sheck,theck;much,muth,musch;rich,rish,rith;lunch,lunsh,lunth;bath,baf,batf;math,maf,mathe;moth,mof,motch;thud,tud,shud;thump,fump,shump;thick,fick,shick;fish,fis,fich;wish,wich,wisch;cash,cach,casch;brush,bruch,brusch'],
+  /* 3 The Ridge */
+  ['C1', 'c3', 'read', 'READ.PHON.L02.02', 'Blend builders', 'stop,top,spot;flag,lag,flap;jump,jug,lump;frog,fog,from;clap,cap,lap;nest,net,next;plum,plug,gum;crab,cab,grab;swim,slim,win;drum,dug,drip;snack,sack,snap;brick,bring,kick;grass,gas,glass;tent,ten,tend;milk,mill,silk;sled,led,slid;trap,tap,trip;skip,sip,slip;band,bad,bend;gift,fit,lift;belt,bet,bell'],
+  ['C2', 'c3', 'read', 'READ.PHON.L02.10', 'Flag and clap: l-blends', 'flag,lag,flap;clap,cap,lap;plum,plus,pup;black,back,lack;sled,led,slid;slip,lip,sip;glad,gad,lad;plan,pan,clan;flip,lip,flop;clip,lip,clap;blob,bob,lob;slap,lap,sap;flat,fat,flap;plot,pot,lot;glum,gum,plum;clock,lock,block;blink,link,brink;slam,sam,clam;flock,lock,flick;clam,cam,slam;plop,pop,lop'],
+  ['C3', 'c3', 'read', 'READ.PHON.L02.11', 'Drum and frog: r-blends', 'crab,cab,grab;drum,gum,drop;frog,fog,from;trip,tip,rip;grin,grip,rim;brick,kick,trick;crib,rib,crab;dress,mess,press;trap,tap,trip;grass,gas,glass;prop,pop,crop;brag,bag,rag;drip,dip,trip;crust,rust,cut;frost,lost,front;truck,tuck,trick;brush,bush,rush;grab,rob,crab;print,pit,prim;trunk,tusk,truck;fresh,fish,flesh'],
+  ['C4', 'c3', 'read', 'READ.PHON.L02.12', 'Snack and swim: s-blends', 'skip,sip,slip;snack,sack,snap;swim,win,skim;stop,top,spot;spin,pin,skin;snip,nip,ship;step,pet,stem;spot,pot,stop;skunk,sunk,junk;snap,nap,snag;swing,wing,sing;stamp,damp,stump;spill,pill,still;stick,tick,sick;smell,sell,spell;scab,cab,slab;snug,hug,smug;stem,step,them;swept,wept,slept;spun,bun,stun;skid,kid,slid'],
+  ['C5', 'c3', 'read', 'READ.PHON.L02.13', 'Hand and tent: -nd, -nt, -st, -mp', 'hand,had,hat;tent,ten,test;nest,net,neck;jump,jug,junk;band,bad,bat;lamp,lap,lab;mist,miss,mint;pond,pod,pot;rest,red,rent;camp,cap,can;sand,sad,send;went,wet,west;fast,fat,fan;bump,bun,bud;plant,plan,pan;lost,lot,log;damp,dad,dump;bend,bed,bet;dust,dug,duck;pump,pup,puff;list,lit,lid'],
+  ['C6', 'c3', 'spell', 'READ.PHON.L02.14', 'Puff, bell, kiss: ff, ll, ss, zz', 'puff,puf,puph;bell,bel,bele;kiss,kis,kiz;buzz,buz,buzs;hill,hil,hile;miss,mis,misse;cliff,clif,cliph;doll,dowl,dolle;pass,paz,pase;fuzz,fuz,fuzze;stiff,stif,stiph;fill,fyll,fille;less,lesz,lesse;jazz,jaz,jass;huff,huf,huph;spell,spel,spele;dress,dres,drese;fizz,fiz,fiss;sniff,snif,sniph;shell,shel,shele;class,clas,clase'],
+  ['C7', 'c3', 'read', 'READ.PHON.L02.15', 'Ring and bank: -ng, -nk', 'ring,rink,rig;sing,sink,sin;king,kin,kick;bank,bang,bag;sunk,sung,sun;wing,wink,win;thing,think,thin;long,log,lock;pink,ping,pin;trunk,truck,trust;hang,hat,has;drink,drip,brink;song,sock,sob;honk,hog,hunk;swing,swim,wing;blank,black,plank;lung,lunch,luck;stink,sting,stick;ink,ill,it;junk,jug,jump;fang,fan,fat'],
+  ['C8', 'c3', 'spell', 'READ.PHON.L02.16', 'Spell it: blends and endings', 'jump,jup,jupm;nest,nes,nesd;frog,forg,frogg;clap,calp,clapp;swim,siwm,swimm;stamp,stap,stamb;drink,drik,drinck;trunk,truk,trunck;milk,mik,milck;crust,crus,cruts;blend,blen,blennd;slept,slep,slepd;belt,bellt,blet;grand,grnad,grannd;thank,thak,thanck;skunk,skuk,skunck;flask,flasc,flassk;twist,twis,twisd;stuck,stuk,stuc;print,prit,prinnt;spend,spen,spennd'],
+  /* 4 Frozen Lake */
+  ['D1', 'c4', 'read', 'READ.LV.L02.01', 'Magic e', 'cape,cap,cake;cap,cape,cup;kite,kit,bite;tube,tub,cube;pine,pin,line;hope,hop,hole;made,mad,fade;note,not,nose;cube,cub,tube;bite,bit,kite;rope,rob,hope;hat,hate,hot;pin,pine,pen;tap,tape,top;cute,cut,cube;slide,slid,side;plane,plan,lane;fin,fine,fan;home,hum,hole;lake,lack,like;time,tin,tame'],
+  ['D2', 'c4', 'read', 'READ.LV.L02.03', 'Bone, cube, these', 'bone,bun,ban;cube,cub,cab;these,this,thus;home,hum,hem;rope,rob,rap;tune,ton,tan;mule,mill,mile;note,not,net;theme,them,then;hole,hull,hill;cute,cut,cat;flute,flat,flit;stone,stun,stain;nose,nod,news;huge,hug,hag;joke,jog,jack;globe,glob,glib;rule,rub,rail;smoke,smock,smack;woke,wake,wick;tube,tub,tab'],
+  ['D3', 'c4', 'adde', 'READ.LV.L02.04', 'Add the e', 'cap,cape,cap,cope;kit,kite,kit,kits;hop,hope,hop,hip;tub,tube,tub,tab;pin,pine,pin,pen;not,note,not,nut;cut,cute,cut,cat;rob,robe,rob,rib;mad,made,mad,mud;hat,hate,hat,hut;tap,tape,tap,top;rip,ripe,rip,rap;fin,fine,fin,fan;cub,cube,cub,cab;bit,bite,bit,bat;dim,dime,dim,dome;plan,plane,plan,plum;slid,slide,slid,sled;man,mane,man,mine;glob,globe,glob,glib;van,vane,van,vine'],
+  ['D4', 'c4', 'spell', 'READ.LV.L02.05', 'Spell it: silent e', 'cake,cak,caek;bike,bik,biek;hope,hoap,hoep;kite,kight,kiet;cube,cueb,kube;bone,boan,boen;lake,laek,lak;time,tiem,tym;game,gaem,gaym;ride,ried,ryde;note,noat,noet;mule,muel,myule;nine,nien,nyne;rose,roze,rosse;same,saim,saem;vote,voat,voet;smile,smiel,smyle;stone,stoan,stoen;shape,shaip,shaep;tube,toob,tueb;five,fiev,fyve'],
+  /* 5 The Glacier */
+  ['E1', 'c5', 'read', 'READ.LV.L02.02', 'Vowel teams: ai, ay, ee, ea, oa', 'rain,ran,rail;boat,bat,beat;feet,fit,feel;seat,set,sat;play,pal,plan;tray,tree,try;coat,cot,cat;road,rod,read;green,grin,grain;sheep,ship,shape;meat,met,mat;paint,pant,point;soap,sap,soup;team,tame,ten;wait,wet,white;day,dad,dry;goat,got,gate;seed,sad,said;leaf,left,loaf;queen,quilt,quiz;snail,snack,nail'],
+  ['E2', 'c5', 'spell', 'READ.LV.L02.20', 'Rain and play: ai, ay', 'rain,rayn,rane;play,plai,plae;tail,tayl,tael;day,dai,dae;mail,mayl,mael;tray,trai,trae;paint,paynt,paent;stay,stai,stae;wait,wayt,waet;clay,clai,clae;snail,snayl,snael;gray,grai,grae;train,trayn,trane;pray,prai,prae;sail,sayl,sael;spray,sprai,sprae;chain,chayn,chane;hay,hae,haiy;nail,nayl,nael;away,awai,awae;brain,brayn,brane'],
+  ['E3', 'c5', 'read', 'READ.LV.L02.21', 'Tree and seat: ee, ea', 'green,grin,groan;sheep,ship,shop;feet,fit,fat;tree,try,true;seat,set,sat;leaf,loaf,left;team,tame,ten;beak,back,bike;seed,sad,side;dream,drum,drop;teeth,tooth,tenth;peach,patch,pitch;queen,quit,quiz;clean,clan,clown;sleep,slip,slap;wheel,whale,while;leap,lap,lip;speech,speck,spot;cheese,choose,chase;jeep,jab,jump;beach,bench,batch'],
+  ['E4', 'c5', 'spell', 'READ.LV.L02.22', 'Boat and snow: oa, ow', 'boat,bowt,boet;snow,snoa,snoe;coat,cowt,coet;grow,groa,growe;road,rowd,roed;slow,sloa,slowe;soap,sowp,soep;bowl,boal,boel;goat,gowt,goet;show,shoa,showe;toast,towst,toest;blow,bloa,bloe;float,flowt,floet;throw,throa,throwe;loaf,lowf,loef;crow,croa,croe;coach,cowch,coech;yellow,yelloa,yello;foam,fowm,foem;window,windoa,windo;oak,owk,oek'],
+  ['E5', 'c5', 'spell', 'READ.LV.L02.23', 'Which team?', 'train,trane,trayn;sheep,sheap,shepe;leaf,leef,lefe;boat,boet,bowt;snow,snoa,snoe;tray,trai,traye;mail,mayl,maile;feet,feit,feete;team,teme,teim;goat,goet,gowt;stay,stai,staye;green,grean,greane;toast,toste,towst;paint,paynt,pante;dream,dreem,dreme;clean,cleen,clene;grow,groa,groe;soap,soep,sowp;sweet,sweit,swete;peach,peech,pech;chain,chayn,chaen;float,flote,flowt'],
+  /* 6 Avalanche Fence */
+  ['F1', 'c6', 'read', 'READ.LV.L02.24', 'Night flight: igh, y', 'night,nit,net;light,lit,late;high,hug,hay;sky,ski,skip;fly,fled,flay;right,rot,rate;fight,fit,fat;my,me,may;cry,crib,crew;bright,brat,brought;try,tray,tree;might,mitt,meat;sigh,sag,sew;dry,draw,drew;tight,tilt,tint;spy,spa,spot;flight,flit,float;fry,free,frog;shy,she,show;sight,sit,set;why,way,web'],
+  ['F2', 'c6', 'read', 'READ.PHON.L02.40', 'Open door words', 'go,got,goat;me,men,met;no,not,now;he,hen,hem;she,shed,shell;we,wet,web;so,sob,sock;robot,robin,rabbit;music,mist,mask;paper,pepper,puppet;tiger,trigger,tinker;baby,babble,bubble;open,oven,often;hotel,hostel,hotter;silent,silver,salad;pilot,pillow,polite;menu,men,many;zero,zipper,zest;pony,penny,puppy;lady,ladder,lad;begin,bigger,began'],
+  ['F3', 'c6', 'read', 'READ.LV.L02.25', 'Happy bunny: y says ee', 'happy,hippo,happen;funny,fun,fund;baby,babe,bubble;puppy,pup,puppet;candy,can,candle;sunny,sun,sunk;bunny,bun,bunk;penny,pen,pony;muddy,mud,middle;windy,wind,window;silly,sill,silk;party,part,parrot;story,store,stork;daddy,dad,did;lucky,luck,lock;jelly,yell,jolly;city,sit,cut;messy,mess,miss;fifty,fifth,fist;twenty,twelve,tent;hungry,hunger,hug'],
+  ['F4', 'c6', 'read', 'READ.PHON.L02.41', 'Car farm: ar', 'car,cat,cup;star,stay,stir;park,pack,perk;farm,form,fame;card,cord,cold;jar,jam,jaw;barn,born,burn;dark,dock,deck;shark,shack,shock;arm,am,aim;cart,cat,coat;harp,hop,heap;yard,yarn,yawn;smart,smack,smirk;chart,chat,chirp;march,match,much;start,stunt,stamp;sharp,shop,sheep;garden,golden,gallon;party,pity,pantry;spark,speck,spike;bark,back,bake'],
+  ['F5', 'c6', 'read', 'READ.PHON.L02.42', 'Fork and storm: or', 'corn,cone,can;fork,fox,fake;horn,hen,hone;storm,stem,stamp;north,notch,nest;sport,spot,spit;short,shot,shut;torch,touch,teach;born,bun,barn;cord,cod,card;snore,snow,snare;more,mow,mule;horse,house,hose;fort,fat,fit;porch,pouch,perch;sort,sit,soot;thorn,thin,thumb;stork,stock,stark;cork,cook,coke;order,odder,udder;corner,cover,copper;forty,frosty,fifty'],
+  ['F6', 'c6', 'read', 'READ.PHON.L02.43', 'Her, bird, fur: er, ir, ur', 'her,hen,hire;bird,bid,bud;fur,fun,far;turn,tune,torn;girl,gill,gull;shirt,shut,short;nurse,nest,north;burn,bun,barn;first,fist,fast;skirt,skip,skate;hurt,hut,heart;stir,star,step;dirt,dot,dart;curl,call,coil;perch,porch,pitch;third,thud,thread;germ,gem,gum;surf,safe,scarf;herd,had,hard;term,team,tame;purple,people,pebble;thirsty,frosty,thirty'],
+  ['F7', 'c6', 'spell', 'READ.PHON.L02.44', 'Spell bossy r', 'bird,burd,berd;turn,tirn,turne;girl,girle,gerl;shirt,shurt,shert;nurse,nirse,nerse;burn,birn,burne;first,furst,ferst;skirt,skurt,skert;hurt,hirt,hert;dirt,durt,dert;curl,cirl,kurl;perch,purch,pirch;third,thurd,therd;germ,jerm,girm;her,hur,hir;herd,hurd,hird;star,starr,stahr;farm,farme,fahrm;fork,fourk,forc;corn,korn,cornn;storm,stourm,storme;card,kard,cardd'],
+  /* 7 Moguls */
+  ['G1', 'c7', 'read', 'READ.PHON.L02.03', 'Two-part words', 'cupcake,cup,pancake;rainbow,rain,railroad;basket,blanket,bucket;sunset,sunny,upset;snowman,snow,snowball;football,foot,fishbowl;bedtime,bed,bathtub;mailbox,mail,matchbox;popcorn,pop,acorn;napkin,nap,pumpkin;rabbit,robin,ribbon;picnic,pick,panic;sandbox,sandal,toolbox;inside,in,invite;backpack,backyard,haystack;raincoat,raindrop,rainbow;butterfly,butter,buttercup;doghouse,dog,birdhouse;goldfish,gold,catfish;muffin,mitten,puffin;kitten,kitchen,mitten;seashell,sea,seesaw;bathtub,bath,bathrobe'],
+  ['G2', 'c7', 'split', 'READ.PA.L02.20', 'Every beat has a vowel', '#1,dog,rabbit,basketball;#2,rabbit,dog,banana;#3,banana,cat,pencil;#2,pencil,pen,computer;#1,school,teacher,computer;#3,computer,school,sunset;#2,sunset,sun,butterfly;#4,caterpillar,cat,pillar;#3,basketball,basket,ball;#2,basket,ball,banana;#1,ball,basket,basketball;#2,teacher,school,computer;#3,tomato,tree,table;#2,table,tree,tomato;#1,tree,table,tomato;#4,watermelon,water,melon;#2,water,watermelon,wet;#2,melon,watermelon,mug;#3,elephant,egg,elbow;#2,elbow,egg,elephant;#1,egg,elbow,elephant;#3,butterfly,butter,fly'],
+  ['G3', 'c7', 'split', 'READ.PHON.L02.45', 'Rabbit split', 'rabbit,rab-bit,ra-bbit,rabb-it;napkin,nap-kin,na-pkin,napk-in;basket,bas-ket,ba-sket,bask-et;picnic,pic-nic,pi-cnic,picn-ic;muffin,muf-fin,mu-ffin,muff-in;helmet,hel-met,he-lmet,helm-et;sunset,sun-set,su-nset,suns-et;kitten,kit-ten,ki-tten,kitt-en;pumpkin,pump-kin,pum-pkin,pu-mpkin;contest,con-test,co-ntest,cont-est;insect,in-sect,ins-ect,i-nsect;dentist,den-tist,de-ntist,dent-ist;traffic,traf-fic,tra-ffic,traff-ic;button,but-ton,bu-tton,butt-on;magnet,mag-net,ma-gnet,magn-et;puppet,pup-pet,pu-ppet,pupp-et;tennis,ten-nis,te-nnis,tenn-is;goblin,gob-lin,go-blin,gobl-in;cactus,cac-tus,ca-ctus,cact-us;trumpet,trum-pet,tru-mpet,trump-et;public,pub-lic,pu-blic,publ-ic;mitten,mit-ten,mi-tten,mitt-en'],
+  ['G4', 'c7', 'read', 'READ.PHON.L02.46', 'Fast, faster, fastest', 'faster,fastest,fast;tallest,taller,tall;bigger,biggest,big;hotter,hottest,hot;smaller,smallest,small;longest,longer,long;softer,softest,soft;darkest,darker,dark;quicker,quickest,quick;oldest,older,old;thicker,thickest,thick;cloze:Avi is _ than Dovi.,taller,tallest,tall;cloze:Moshe is the _ boy in the class.,tallest,taller,tall;cloze:A truck is _ than a car.,bigger,biggest,big;cloze:This is the _ day of the year.,longest,longer,long;cloze:A cat is _ than a snail.,faster,fastest,fast;cloze:Zeidy is the _ man in shul.,oldest,older,old;cloze:My soup is _ than yours.,hotter,hottest,hot;cloze:The mouse is the _ of the three.,smallest,smaller,small;cloze:The night is _ than the day.,darker,darkest,dark;cloze:A pillow is _ than a rock.,softer,softest,soft'],
+  ['G5', 'c7', 'read', 'READ.PHON.L02.04', 'Endings: -s, -ed, -ing', 'jumped,jumping,jumps;running,runs,ran;hops,hopped,hoping;hopping,hoping,hops;played,plays,playing;sits,sitting,sat;looking,looked,looks;wished,wishes,wishing;dogs,dog,dug;wanted,wants,wanting;fixes,fixed,fix;helped,helps,helping;baking,baked,bakes;smiled,smiles,smiling;swimming,swims,swam;boxes,box,boxed;rested,rests,resting;pushing,pushed,pushes;hugs,hugged,hugging;mixing,mixed,mixes;stopped,stops,stopping;cloze:Yesterday Avi _ over the log.,jumped,jumping,jumps;cloze:Look! Dovi is _ to the bus.,running,run,runs;cloze:Yesterday Moshe _ the plants.,watered,watering,waters;cloze:Last night we _ a game.,played,plays,playing;cloze:Now Shmuel is _ his bike.,fixing,fixed,fixes;cloze:Yesterday Mommy _ a cake.,baked,baking,bakes;cloze:Right now the baby is _.,smiling,smiled,smiles;cloze:Last week Zevi _ his zeidy.,helped,helping,helps;cloze:Look! Yossi is _ his teeth.,brushing,brushed,brushes;cloze:Listen! The puppy is _.,barking,barked,barks;cloze:Last night it _ a lot.,rained,raining,rains'],
+  ['G6', 'c7', 'ed', 'READ.PHON.L02.17', 'Jumped, hummed, landed', 'jumped,t;hummed,d;landed,id;wished,t;played,d;wanted,id;kicked,t;rained,d;painted,id;helped,t;filled,d;needed,id;fixed,t;smiled,d;rested,id;packed,t;cleaned,d;shouted,id;looked,t;hugged,d;mended,id;pushed,t'],
+  ['G7', 'c7', 'spell', 'READ.PHON.L02.18', 'Cats and boxes: -s or -es', 'boxes,boxs,boxess;dishes,dishs,dishez;foxes,foxs,foxez;glasses,glasss,glassez;wishes,wishs,wishez;benches,benchs,benchez;dresses,dresss,dressez;lunches,lunchs,lunchez;brushes,brushs,brushez;classes,classs,classez;cats,cates,catz;dogs,dogz,dogss;hats,hatz,hatts;cups,cupes,cupz;pens,penz,penss;books,bookes,bookz;trucks,truckes,truckz;peaches,peachs,peachez;mixes,mixs,mixez;beaches,beachs,beachez;bells,bellz,bellss'],
+  /* 8 The Night Bowl */
+  ['H1', 'c8', 'read', 'READ.LV.L02.26', 'Cloud and cow: ou, ow', 'cloud,clod,clawed;house,horse,hose;mouth,moth,math;round,rind,road;cow,cry,coy;owl,oil,all;crown,crow,clown;town,tan,tone;out,oat,it;shout,shut,shoot;loud,lad,load;brown,brain,bran;count,cut,coat;how,hay,hoe;ground,grand,grind;flower,flow,flyer;mouse,moose,mess;down,den,dune;found,fund,fond;frown,frog,front;south,sat,soot'],
+  ['H2', 'c8', 'spell', 'READ.LV.L02.27', 'Coin and boy: oi, oy', 'coin,coyn,coen;boy,boye,boiy;toy,toye,toiy;oil,oyl,oile;soil,soyl,soile;point,poynt,poient;joy,joye,joiy;join,joyn,joine;boil,boyl,boile;noise,noyse,nois;enjoy,enjoi,enjoye;voice,voyce,voise;spoil,spoyl,spoile;royal,roial,roiyal;coil,coyl,coile;choice,choyce,chois;foil,foyl,foile;annoy,annoi,anoy;moist,moyst,moest;loyal,loial,loyel;destroy,destroi,distroy'],
+  ['H3', 'c8', 'oo', 'READ.LV.L02.28', 'Moon and book: oo', 'moon,moon;book,book;food,moon;foot,book;spoon,moon;look,book;cool,moon;wood,book;pool,moon;hook,book;noon,moon;cook,book;boot,moon;good,book;zoo,moon;wool,book;tooth,moon;stood,book;broom,moon;shook,book;school,moon;hood,book'],
+  ['H4', 'c8', 'read', 'READ.PHON.L02.48', 'Try the vowel', 'find,fond,fiend;kind,kid,kin;mind,mid,mend;wild,will,wield;most,must,mast;cold,cod,could;both,bath,boot;post,pest,past;gold,goal,good;child,chill,chilly;old,odd,add;host,hot,hut;told,toad,tide;blind,blend,bland;pint,pant,point;colt,cot,cult;roll,rail,rule;bolt,belt,boat;grind,grand,green;scold,school,scald;sold,sod,sad']
+];
+function gsItems_(row) {
+  return row[5].split(';').map(function (t) {
+    t = t.trim(); var k = row[2], m = /^([a-z]+):/.exec(t);
+    if (m && GS_AT[m[1]] != null) { k = m[1]; t = t.slice(m[0].length); }
+    return [k].concat(t.split(',').map(function (x) { return x.trim(); }));
+  });
+}
+function gsGates_(d) {   /* the gates of an item, the right one first (the page shuffles them) */
+  var k = d && GS_AT[d[0]]; if (k == null) return [];
+  if (GS_FIXED[d[0]]) return [d[k]].concat(GS_FIXED[d[0]].filter(function (x) { return x !== d[k]; }));
+  return d.slice(k, k + 3);
+}
 var GS_SNOW = (function () {
-  function bank(id) { return function () { return GS_BANK[id].map(function (d) { return d.slice(); }); }; }
-  var L = [
-    { id: 'F1', ch: 'c1', op: 'snd', skill: 'READ.PHON.L01.02', name: 'Consonant sounds' },
-    { id: 'F2', ch: 'c1', op: 'mid', skill: 'READ.PHON.L01.03', name: 'Short vowel sounds' },
-    { id: 'P1', ch: 'c2', op: 'blend', skill: 'READ.PA.L01.05', name: 'Blend the sounds' },
-    { id: 'P2', ch: 'c2', op: 'chop', skill: 'READ.PA.L01.06', name: 'Chop the word' },
-    { id: 'P3', ch: 'c2', op: 'read', skill: 'READ.PHON.L01.04', name: 'Short-vowel words' },
-    { id: 'R1', ch: 'c3', op: 'swap', skill: 'READ.PA.L02.01', name: 'Swap a sound' },
-    { id: 'R2', ch: 'c3', op: 'read', skill: 'READ.PHON.L02.01', name: 'sh, ch, th, wh, ck' },
-    { id: 'R3', ch: 'c3', op: 'read', skill: 'READ.PHON.L02.02', name: 'Blends: st, fl, mp' },
-    { id: 'G1', ch: 'c4', op: 'read', skill: 'READ.LV.L02.01', name: 'Magic e' },
-    { id: 'G2', ch: 'c4', op: 'read', skill: 'READ.LV.L02.02', name: 'ai, ay, ee, ea, oa' },
-    { id: 'G3', ch: 'c4', op: 'read', skill: 'READ.PHON.L02.03', name: 'Two-part words' },
-    { id: 'G4', ch: 'c4', op: 'read', skill: 'READ.PHON.L02.04', name: 'Endings: -s, -ed, -ing' },
-    { id: 'S1', ch: 'c5', op: 'read', skill: 'READ.LV.L03.01', name: 'oo, ow, ou, oi, oy, aw' },
-    { id: 'S2', ch: 'c5', op: 'read', skill: 'READ.PHON.L03.02', name: 'Bossy r: ar, or, er, ir, ur' },
-    { id: 'S3', ch: 'c5', op: 'read', skill: 'READ.LV.L03.02', name: 'igh, ie, y, ew, ue' },
-    { id: 'S4', ch: 'c5', op: 'split', skill: 'READ.PHON.L03.01', name: 'Split long words' },
-    { id: 'S5', ch: 'c5', op: 'read', skill: 'READ.PHON.L03.03', name: 'Soft c and g, silent letters' }
-  ];
-  L.forEach(function (x) { x.items = bank(x.id); });
+  var L = GS_RAW.map(function (r) {
+    var items = gsItems_(r);
+    return { id: r[0], ch: r[1], op: r[2], skill: r[3], name: r[4], items: function () { return items.map(function (d) { return d.slice(); }); } };
+  });
   var M = {}; L.forEach(function (x) { M[x.skill] = (M[x.skill] || []).concat([x.id]); });
-  function right(d) { var k = d && GS_AT[d[0]]; return k == null || d[k] == null ? null : String(d[k]); }
+  var ids = {}; L.forEach(function (x) { ids[x.id] = 1; });
   return {
     id: 'snow',
     name: 'Snowline',
     subj: 'Reading',
     levels: L,
     chapters: [
-      { id: 'c1', name: 'First Tracks' }, { id: 'c2', name: 'Pine Run' }, { id: 'c3', name: 'The Ridge' },
-      { id: 'c4', name: 'The Glacier' }, { id: 'c5', name: 'The Night Bowl' }
+      { id: 'c1', name: 'First Tracks' }, { id: 'c2', name: 'Pine Run' }, { id: 'c3', name: 'The Ridge' }, { id: 'c4', name: 'Frozen Lake' },
+      { id: 'c5', name: 'The Glacier' }, { id: 'c6', name: 'Avalanche Fence' }, { id: 'c7', name: 'Moguls' }, { id: 'c8', name: 'The Night Bowl' }
     ],
-    answer: function (lv, d) { return GS_BANK[lv] ? right(d) : null; },
-    /* the gate words for the page: the right one first (the page shuffles) */
-    gates: function (d) { var k = GS_AT[d[0]]; return d.slice(k, k + 3); },
+    answer: function (lv, d) { var k = d && GS_AT[d[0]]; return !ids[lv] || k == null || d[k] == null ? null : String(d[k]); },
+    gates: gsGates_,
     target: function (grade) { return grade != null && grade <= 3 ? 6000 : grade != null && grade <= 5 ? 5000 : 4500; },
     masters: M,
     /* the item in a teacher's words, for the gap map's "most missed" box */
     show: function (lv, d) {
       if (!d) return '';
-      var g = d.slice(GS_AT[d[0]], GS_AT[d[0]] + 3).join(' / ');
-      if (d[0] === 'snd') return 'sound "' + d[1] + '": ' + g;
-      if (d[0] === 'chop') return d[1] + ' (' + ({ n: 'how many sounds', first: 'first sound', mid: 'middle sound', last: 'last sound' })[d[2]] + '): ' + g;
+      var g = gsGates_(d).join(' / ');
       if (d[0] === 'swap') return d[1] + ', change ' + d[2].replace('>', ' to ') + ': ' + g;
-      if (d[0] === 'read' || d[0] === 'non') return 'hear "' + d[1] + '": ' + g;
+      if (d[0] === 'cloze') return d[1].replace('_', '___') + ' (' + g + ')';
+      if (d[0] === 'split' && d[1].charAt(0) === '#') return 'which has ' + d[1].slice(1) + ' beats: ' + g;
+      if (d[0] === 'read' || d[0] === 'non' || d[0] === 'spell') return 'hear "' + d[1] + '": ' + g;
       return d[1] + ': ' + g;
     }
   };
