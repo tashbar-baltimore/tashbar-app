@@ -17,7 +17,7 @@ The whole game climbs the place-value, fraction and area-and-volume strand of th
 | 4 | MATH.PV.L03.04 | Jump 100: add or subtract 10 or 100 in your head | MATH.PV.L03.04 | **J1** Jump 100: 10 more, 10 less (and 1 more or less, as the contrast the lesson uses); **J2** Jump 100: 100 more, 100 less; **J3** Jump 100: across a 9 or a 0 (196 + 10, 602 - 10); **J4** Jump 100: which jump was it? (845 to 835) | yes |
 | boss | (rungs 1-4) | The Gate Raising | | 24 mixed items of B1-J4 at speed, weighted to B2, E2 and J3 (the 0 traps); each in its own level's form (numbers typed on the pad, place names and signs on tiles, the line-up by taps) | (the core's chapter test) |
 
-Each level uses only its own rung and the ones before it: B levels are numbers to 999 by place; E levels add the parts; C levels compare numbers he can already build; J levels move one place of a number he can already build and stretch. No later rung is used: J3's crossing (295 + 10 = 305, 196 + 10 = 206, 602 - 10 = 592) is in Jump 100's own check items, so it is this rung's work, not regrouping (MATH.OPS.L03.01-L03.02), and no J item crosses a ten in the ones place (J1's 1-more items never cross; J3 has the crossings by 1, like the lesson's 179 + 1 = 180, and the crossings by 10).
+Each level uses only its own rung and the ones before it: B levels are numbers to 999 by place; E levels add the parts; C levels compare numbers he can already build; J levels move one place of a number he can already build and stretch. No later rung is used: J3's crossing (295 + 10 = 305, 196 + 10 = 206, 602 - 10 = 592) is in Jump 100's own check items, so it is this rung's work, not regrouping (MATH.OPS.L03.01-L03.02), and J1 never crosses a ten or a hundred, J3 always crosses into the next place up (by 10 into the hundreds, or by 1 into the tens, like the lesson's 179 + 1 = 180), and no J item crosses a hundred by 1 (199 + 1).
 
 **Rungs inside chapter 1's stretch that are not in it, and why.** Between MATH.PV.L03.02 and MATH.PV.L03.04 the ladder also has MATH.NUM.L03.02 Skip Count (by 5s, 10s and 100s): a counting-sequence skill for a number-line game (GAME-PLAN "Number-line Flyer", no board row yet), added to docs/games/COVERAGE.md section 4 in this pull request. Its 10s and 100s are met again here in J1-J2, but its 5s are not, so the game does not claim it. Hundreds Blocks' hop items (627: hop the hundreds) are covered by B1, because the hop is only a way to show the hundreds digit.
 
@@ -44,7 +44,7 @@ Each level uses only its own rung and the ones before it: B levels are numbers t
 | MATH.STAT.*, MATH.ALG.*, MATH.FUNC.* | STAT is BOTH (its own game half); ALG and FUNC are LESSON units: no game |
 
 ## 2. The same finish line as the lesson (Part 1, item 5)
-The check-question kinds of chapter 1's rungs are taken from the lessons themselves (`src/OneBiteDataMath.html`, `K('MATH.PV.L03.0x', ...)`). Every lesson example below is an item of its level with the lesson's answer, and `tests/lib/gameyard.js` fails if one is ever taken out (54 examples).
+The check-question kinds of chapter 1's rungs are taken from the lessons themselves (`src/OneBiteDataMath.html`, `K('MATH.PV.L03.0x', ...)`). Every lesson example below is an item of its level with the lesson's answer, and `tests/lib/gameyard.js` fails if one is ever taken out (56 examples).
 | Rung | Check-question kind (the lesson's own items) | Level and form |
 |---|---|---|
 | MATH.PV.L03.02 | hop the hundreds of 627; build 305 place by place; 5 hundreds and 5 tens is 550 | B1: he builds the load from the number |
@@ -59,7 +59,7 @@ The check-question kinds of chapter 1's rungs are taken from the lessons themsel
 | | line up 298, 389, 398, 893 | C2: he taps four loads smallest first (213 sets) |
 | MATH.PV.L03.04 | 100 more than 456; 179 + 10, 179 + 100; 10 less than 228; 569 + 10, 579 + 100 | J1, J2: he WRITES the new slip in his head (typed), then the change is loaded and proves it |
 | | 295 + 10 = 305 (not 2105, not 395); 196 + 10 = 206; 602 - 10 = 592; 179 + 1 = 180 | J3: the same, across a 9 or a 0 |
-| | which jump: 179 to 189, 845 to 835, 613 to 513, 738 to 638, 569 to 559 | J4: which jump was it (6 tiles: + 1, - 1, + 10, - 10, + 100, - 100) |
+| | which jump: 179 to 189, 845 to 835, 613 to 513, 738 to 638, 569 to 559 | J4: which jump was it (4 tiles: the right jump, its opposite and the same direction in the other two places) |
 The lesson's 179 + 1 = 180 is in J3 with the other crossings (179 + 1, 180 - 1 and every crossing of a ten by 1).
 
 ## 3. How it differs from every live and claimed game
@@ -88,7 +88,6 @@ The places. **Every place hosts every move**: the moves are the kit's flat contr
 1. **The Quarry Wagons**: wagons roll in from the quarry road; he loads them to the order slip (B1), or a loaded wagon arrives and he writes its slip (B2 spoken as place words).
 2. **The Gate Arch**: the arch's sockets for hundreds, tens and ones; a 0 is a socket left open, never a missing stone (B1, B2, B3).
 3. **The Mason's Shelves**: a number carved on a foundation stone with one digit lit; he sets that digit's stone on the right shelf (B3), or picks the stone with 0 tens from three (B4).
-**One gold button on every screen:** the kit's Send, the same for every move.
 4. **The Treadwheel Hoist**: three hooks, one per place; he hangs a part tag on each (E1), or the empty hook's tag is blank and he WRITES it on the slip (E2, on the pad, like every slip). When the missing part is 0 (305 = 300 + ? + 5) he writes 0 and the hook rises empty, the socket left open: the proof.
 5. **The Wall Course**: three part-carts tip into one; he writes the joined number (E3) or builds a plain load (B1 carry-over).
 6. **The Tally Board**: the gatekeeper's board at the yard gate; two wagons arrive under canvas with their slips; he sets the sign tile between the slips (C1); then the canvas is pulled back and the two loads are shown slab by slab, beam by beam, the proof of his sign. Four wagons wait at the gate in the wrong order; he taps them smallest first (C2) and the hand carts roll through the gate on the stone road in his order (hand barrows, never rails or train cars).
@@ -98,7 +97,8 @@ The places. **Every place hosts every move**: the moves are the kit's flat contr
 10. **The Well House**: the quarter's old well, rebuilt course by course; the bucket wheel turns with each right load.
 11. **The Bakery Oven**: the baker's new brick oven on the bread street; each load is a ring of the dome (plain brick, no symbols).
 12. **The Street of Houses**: the first family houses of the quarter, front walls and doorsteps going up; children's chalk lines on the street are left out (no text in pictures).
-13. **The Gate Raising** (boss, the chapter test): the quarter's Stone Gate in scaffolding. 24 mixed items of B1-J4, a third of them build and tag moves (B1, E1) and the rest weighted to the 0 traps (B2, E2, J3), at speed, each in its own form; each right answer's proof load (built from his answer in front of him) is lifted onto the arch, so the arch is made of his own loads, each a different size; the capstone drops in on a win, and the gate opens on the quarter for chapter 2.
+13. **The Dispatch Office** (any move): his own office at the yard gate, the order board on the wall and the quarter through the big window; orders come in by runner and leave by barrow.
+14. **The Gate Raising** (boss, the chapter test): the quarter's Stone Gate in scaffolding. 24 mixed items of B1-J4, a third of them build and tag moves (B1, E1) and the rest weighted to the 0 traps (B2, E2, J3), at speed, each in its own form; each right answer's proof load (built from his answer in front of him) is lifted onto the arch, so the arch is made of his own loads, each a different size; the capstone drops in on a win, and the gate opens on the quarter for chapter 2.
 | Level | Its places |
 |---|---|
 | B1 | Quarry Wagons, Gate Arch, Wall Course, Market Hall Roof, Well House, Bakery Oven, Street of Houses |
@@ -106,9 +106,11 @@ The places. **Every place hosts every move**: the moves are the kit's flat contr
 | B3, B4 | Mason's Shelves, Gate Arch, Market Hall Roof, Well House, Bakery Oven, Street of Houses |
 | E1, E2 | Treadwheel Hoist, Wall Course (a missing course stone), Market Hall Roof, Well House, Bakery Oven, Street of Houses |
 | E3 | Wall Course, Quarry Wagons, Market Hall Roof, Well House, Bakery Oven, Street of Houses |
-| C1, C2 | Tally Board, Quarry Wagons (two or four wagons on the road), Market Hall Roof (beam loads), Bakery Oven (brick loads), Street of Houses (house by house), Well House |
-| J1-J4 | Scaffold, Stonecutter's Bench, Market Hall Roof, Well House, Bakery Oven, Street of Houses (the bench and the scaffold stand in each) |
+| C1, C2 | Tally Board, Quarry Wagons (two or four wagons on the road), Market Hall Roof (beam loads), Bakery Oven (brick loads), Street of Houses (house by house), Well House, Dispatch Office |
+| J1-J4 | Scaffold, Stonecutter's Bench, Market Hall Roof, Well House, Bakery Oven, Street of Houses, Dispatch Office (the bench and the scaffold stand in each) |
 Every level has 6 or more places, so a run of 6 scenes never repeats a place; the director never repeats a place in a run.
+**One gold button on every screen:** the kit's Send, the same for every move.
+
 **Something new every 15 seconds:** an item takes 6-9 s and each one ends in its proof (the load built, lifted, tipped or rolled), so a 30-second scene has 3-5 different builds; the place itself changes on screen as he works (a course rises, a roof closes, a cart leaves).
 
 **Earlier skills stay in play:** the core's picker mixes about 20% just-learned and 10% older items (B2); in this game those come back in their own level's form, in whatever place he is in.
@@ -125,7 +127,7 @@ Every level has 6 or more places, so a run of 6 scenes never repeats a place; th
 | 3-6 s | He taps the 9 peg under the slabs, the 8 peg under the beams, the 7 peg under the blocks (each tap: the pieces roll on with a heavy thunk in under 100 ms), then Send. |
 | 6-7 s | Right: the hoist lifts, the course grows, a warm chime. A miss: his load (978) and the right load (987) are lifted side by side for 2 s, the places that differ glowing ("8 tens, 7 ones"); the item comes back 3 and 8 items later. |
 | 7 s | The next wagon is already rolling in while the hoist lifts (the next voice starts here, so its 3 s lead overlaps the lift). |
-Times per item, worst and typical, from the start of the voice to the next voice (the 3 s voice lead included): build 6-8 s (3 peg taps + Send, the same for 987 as for 352); write the slip 6-8 s (3 digits + Send); choose 4-5 s; line up 7-9 s (4 taps); a miss adds 2 s. So: build and write levels 8-10 answers a minute, choose levels 12-15, C2 about 7; a mixed round about 9-10. The bar for build games is 4+ (B1); the slowest level (C2, all misses) still makes about 5. **A whole round:** 20-24 items in 6 places of about 30 seconds (3-5 items each), about 2.5-3 minutes, then the end card; the director moves to the next place while the voice reads the next order. The answer time the core measures (ms) starts when the controls open, after the 3 s voice lead, so C2's 4 taps (3-5 s) sit inside the 7 s target. A scene change happens while the voice reads the next order, so no gap without a question is longer than 3 s.
+Times per item, worst and typical, from the start of the voice to the next voice (the 3 s voice lead included): build 6-8 s (3 peg taps + Send, the same for 987 as for 352); write the slip 6-8 s (3 digits + Send); choose 4-5 s; line up 7-9 s (4 taps); a miss adds 2 s. So: build and write levels 8-10 answers a minute, choose levels 12-15, C2 about 7; a mixed round about 9-10. The bar for build games is 4+ (B1); the slowest level (C2, all misses) still makes about 5. **A whole round:** 20-24 items in 6 places of about 30 seconds (3-5 items each), about 2.5-3 minutes, then the end card; the director moves to the next place while the voice reads the next order. The answer time the core measures (ms) must start when the controls open, after the 3 s voice lead; today the core starts it when the item is shown, so this is a core change (section 6, inputs). With it, every level's answer fits its target: build 3 peg taps + Send 2-4 s, tags (E1) 3 picks + Send 3-5 s, slips 2-4 s, choices 1-2 s, C2 4 taps 3-5 s, all inside 7 s (Grade 4+) and 9 s (to Grade 3). A scene change happens while the voice reads the next order, so no gap without a question is longer than 3 s.
 
 ## 6. Every item kind and how its answer was checked
 All answers are worked out by `answer(lv, d)` in `src/GameYard.js` and re-checked on the server; `tests/lib/gameyard.js` works every item of every level out a second way, on the digits as text (never the same arithmetic), and checks they agree (16,606 items), checks each level's items are of its own kind (J1 never crosses, J3 always crosses into the next place, B2 always has a 0 place, B4 has exactly one right load, C2 is never already in order), that C1 has all three signs often and J4 every jump, and that every lesson example is an item with the lesson's answer.
@@ -149,7 +151,8 @@ All answers are worked out by `answer(lv, d)` in `src/GameYard.js` and re-checke
 - **Build (B1):** three stacks with a row of counting pegs 0-9 under each (one tap sets that place), keys 1-3 to add one piece, a tap on a piece to take it back. It sends the number. It never shows the number while he builds.
 - **Tag the hooks (E1):** three hooks, a choice of three tags for each (the digit's worths); an empty hook for a 0 digit; sends the parts joined by " + ".
 - **Write (B2, E2, E3, J1-J3):** the core's pad, free (no fixed three boxes, so 47 can be written), shown as the foreman's slip; then the proof load is built beside it.
-- **Choices (B3, B4, C1, J4):** the core's existing `input: 'choices'`.
+- **Choices (B3, B4, C1, J4):** the core's existing `input: 'choices'` (2-4 tiles). J4 shows 4 tiles: the right jump, its opposite, and the same direction in the other two places (for 845 to 835: -10, +10, -1, -100), so the tile set always holds the place mistake and the direction mistake.
+- **The answer clock (every level):** the core starts an answer's time when the controls open (the game tells it the voice lead), not when the item is shown, so a 3 s spoken lead never counts against the boy's target. Core change, with a test.
 - **Order (C2):** tap four tiles in order; sends them joined by ", ".
 These go into the core (docs/games/CORE-API.md, a new `input` kind each), never a private copy in this game. A level says its input; the boss uses each item's own level's input.
 
