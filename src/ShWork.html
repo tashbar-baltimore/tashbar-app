@@ -171,7 +171,7 @@ function css(){ if(document.getElementById('shw-css')) return; const s=document.
 .shw-hero h2{font-size:clamp(30px,3.4vw,44px)!important;margin:6px 0 6px!important}
 .shw-hero .shw-learn{font-size:19px;line-height:1.35}
 .shw-hero .shw-act{margin-top:16px}
-.shw-tabs{display:flex;flex-wrap:wrap;gap:8px}.shw-tabs .tlk[aria-pressed="true"]{outline:3px solid #E9C46A;outline-offset:1px}
+.shw-tabs{display:flex;flex-wrap:wrap;gap:8px}.shw-wrap>.shw-tabs{margin:0 0 12px;justify-content:flex-start}.shw-tabs .tlk{box-shadow:0 3px 12px rgba(15,12,40,.32)}.shw-tabs .tlk[aria-pressed="true"]{outline:3px solid #E9C46A;outline-offset:1px}
 .shw-side{position:sticky;top:76px;display:grid;gap:12px}
 .shw-gmeta{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;color:#5B21B6;margin:0 0 4px}.shw-gmeta .shw-mini{width:30px;height:30px;object-fit:contain}.shw-gmeta b{color:#B45309}
 #shk-map .shw-map{padding-bottom:170px}
@@ -349,10 +349,10 @@ function lpTabs(){ const T=[['all','All lessons'],['subj','My subjects']].concat
  return `<div class="shw-tabs" role="tablist" aria-label="My lessons">${T.map(x=>L().quiet(x[1],'data-shw="lt" data-t="'+x[0]+'" role="tab" aria-selected="'+(LP.t===x[0])+'" aria-pressed="'+(LP.t===x[0])+'"','tlk-small')).join('')}</div>`; }
 function lpTree(){ const ws=worlds(); if(!ws.length) return `<section class="shk-card shw-card"><p>Your map is almost ready. Your rebbe or teacher sets your levels.</p></section>`;
  const w=ws.find(x=>x.k===LP.k)||curWorld(ws); LP.k=w.k;
- const chips=ws.length>1?`<section class="shk-card shw-card"><div class="shw-tabs">${ws.map(x=>L().quiet(x.name,'data-shw="tw" data-k="'+E(x.k)+'" aria-pressed="'+(x.k===w.k)+'"','tlk-small')).join('')}</div></section>`:'';
+ const chips=ws.length>1?`<div class="shw-tabs">${ws.map(x=>L().quiet(x.name,'data-shw="tw" data-k="'+E(x.k)+'" aria-pressed="'+(x.k===w.k)+'"','tlk-small')).join('')}</div>`:'';
  return chips+treeHTML(w); }
 function lessonsPageHTML(fresh){ const t=LP.t, body=t==='subj'?subjectsHTML():t==='tree'?lpTree():`<div id="shp-lb">${window.SHPR&&typeof SHPR.lessonsHTML==='function'?SHPR.lessonsHTML(fresh):''}</div>`;
- return `<div class="shw-wrap"><section class="shk-card shw-card">${lpTabs()}</section>${body}</div>`; }
+ return `<div class="shw-wrap">${lpTabs()}${body}</div>`; }
 function openLessons(t){ css(); LP.t=t||'all'; LP.k='';
  K.page({id:'shw-lessons',world:'k',scene:'ycw-k-library',title:'My lessons',icon:K.has&&K.has('ycw-ic-lessons')?'ycw-ic-lessons':'📚',back:true,body:lessonsPageHTML(true),onBack:()=>K.close('shw-lessons','back'),onClose:how=>{ if(how==='home') K.closeAll(); }}); }
 function lpRedraw(){ if(K.open.indexOf('shw-lessons')>=0) K.body('shw-lessons',lessonsPageHTML(false)); }
