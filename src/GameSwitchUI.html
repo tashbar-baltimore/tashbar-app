@@ -28,14 +28,23 @@
   function kind(it) { return it.lv.charAt(0); }   /* N naming and doing, D describing, J two jobs, T time */
   function chOf(it) { var l = lvObj(it.lv); return l ? l.ch : ''; }
   function review(it) { var R = (window.TLGAME.state() || {}).round, l = lvObj(it.lv); return R && R.mode === 'play' && R.lv && it.lv !== R.lv && l ? 'Review car (' + l.name + '): ' : ''; }
-  function tracksOf(it) { return TR[it.op] || TR.pos3; }
+  function roundOp() { var R = (window.TLGAME.state() || {}).round, l = R && lvObj(R.lv); return l ? l.op : ''; }
+  function tracksOf(it) { return it.op === 'pos2' && roundOp() === 'pos3' ? TR.pos3 : TR[it.op] || TR.pos3; }   /* a two-track review car in a three-track round keeps all three levers: they never move */
 
   /* ---------- the car on the card ---------- */
   var TAG = { N: 'Noun or verb?', D: 'Noun, verb or describing?', J: 'Two jobs: read the whole car', T: 'When does it happen?' };
   function show(it) {
-    var s = it.d[0], w = lit(s), tag = review(it) + (TAG[kind(it)] || '');
+    var s = it.d[0], w = lit(s), tag = it.follow ? 'Twin car: the same word, a new sentence' : review(it) + (TAG[kind(it)] || '');
     var html = esc(s).replace(/\*([^*]+)\*/, '<mark>$1</mark>') + '<br><span style="font-size:.85em;color:#55657c">Which track for <b>' + esc(w) + '</b>?</span> {in}';
     return { html: html, long: true, tag: tag, say: plain(s) + ' Which track for ' + w + '?' };
+  }
+  /* THE JUNCTION'S TWIN CARS (chapter 3): after a right Junction car, about half the time its twin comes next: the same word in another
+     sentence, on another track (the core's follow hook) */
+  function follow(it) {
+    if (kind(it) !== 'J' || it.follow || Math.random() >= 0.5) return null;
+    var l = lvObj(it.lv), w = lit(it.d[0]).toLowerCase(); if (!l) return null;
+    var sib = l.items.filter(function (d) { return lit(d[0]).toLowerCase() === w && d[1] !== it.d[1]; });
+    return sib.length ? sib[rnd(sib.length)] : null;
   }
   function choices(it) { return tracksOf(it).slice(); }   /* always the same order: each lever stays at the end of its own track */
   function described(s) {   /* the noun a describing word tells about: the next word, or (after is, was, felt ...) the word before that */
@@ -75,12 +84,12 @@
   var PLAT = {
     p1: { goal: 'Fill the train: 20 cars, and it leaves on time.', time: '8:10', say: ['Welcome, signalman! Word cars come in all day.', 'A naming word goes on the Noun track. A doing word goes on the Verb track.'] },
     p2: { goal: 'Green signal: 5 right in a row.', time: '9:20', say: ['The Market Line is open. A third track: Describing.', 'Big, red, happy: words that tell what a thing is like.'] },
-    p3: { goal: 'Clear junction: 8 right in a row.', time: '10:30', say: ['The Junction! Some words have two jobs.', 'Play can be a thing or something you do. Read the whole car.'] },
+    p3: { goal: 'Twin cars: switch 4 twins right.', time: '10:30', say: ['The Junction! Some words have two jobs.', 'Play can be a thing or something you do. Read the whole car.'] },
     p4: { goal: 'Empty siding: win back every car you missed.', time: '11:40', say: ['The Clock Line. New tracks: Past, Present, Future.', 'Walked, walks, will walk. Keep the station on time!'] },
     done: { say: ['Every line runs on time. The station is full!', 'Come back to keep your tracks sharp.'] }
   };
   var T = null;   /* the round's twist, counted from his answers (never takes a car away, never slows him, no timer) */
-  function twistStart(o) { T = { ch: o.ch || '', mode: o.mode, best: 0, signal: false, clear: false, side: {}, won: 0 }; }
+  function twistStart(o) { T = { ch: o.ch || '', mode: o.mode, best: 0, signal: false, clear: false, side: {}, won: 0, twins: 0 }; }
   function sideLeft() { return T ? Object.keys(T.side).filter(function (k) { return T.side[k] === 1; }).length : 0; }
   function twistAnswer(r) {
     if (!T || T.mode === 'place') return;
@@ -88,7 +97,7 @@
     if (!r.ok) { if (!T.side[key]) T.side[key] = 1; return; }
     if (T.side[key] === 1) { T.side[key] = 2; T.won++; }
     if (T.ch === 'p2' && r.streak >= 5 && !T.signal) { T.signal = true; pop(); }
-    if (T.ch === 'p3' && r.streak >= 8 && !T.clear) { T.clear = true; pop(); }
+    if (r.item.follow) { T.twins++; if (T.ch === 'p3' && T.twins >= 4 && !T.clear) { T.clear = true; pop(); } }
   }
   function hud(R) {
     if (!T || !window.TLK || R.mode === 'place') return '';
@@ -96,7 +105,7 @@
     var c = T.ch, s = R.streak || 0;
     if (c === 'p1') return TLK.pill('rank', 'Goal: fill the train');
     if (c === 'p2') return TLK.pill('rank', T.signal ? 'Green signal!' : 'Signal: ' + Math.min(s, 5) + ' of 5');
-    if (c === 'p3') return TLK.pill('rank', T.clear ? 'Junction clear!' : 'Junction: ' + Math.min(s, 8) + ' of 8');
+    if (c === 'p3') return TLK.pill('rank', T.clear ? 'Junction clear!' : 'Twins: ' + Math.min(T.twins, 4) + ' of 4');
     if (c === 'p4') return TLK.pill('rank', sideLeft() ? 'Siding: ' + sideLeft() + (sideLeft() === 1 ? ' car waits' : ' cars wait') : 'Siding empty');
     return '';
   }
@@ -113,7 +122,7 @@
       var c = T.ch, p = PLAT[c] || {}, done = sum.stones >= sum.need;
       if (done) out.push('The ' + p.time + ' train left with all ' + sum.need + ' cars!');
       if (c === 'p2') out.push(T.signal ? 'The signal turned green!' : 'Best run: ' + T.best + '. Five in a row turns the signal green.');
-      if (c === 'p3') out.push(T.clear ? 'Junction clear! ' + T.best + ' in a row.' : 'Best run: ' + T.best + '. Eight in a row clears the junction.');
+      if (c === 'p3') out.push(T.clear ? 'Junction clear! You switched ' + T.twins + ' twin cars right.' : 'Twin cars right: ' + T.twins + '. Four clears the junction.');
       if (c === 'p4') out.push(!sideLeft() ? 'The siding is empty' + (T.won ? ': you won back ' + T.won + (T.won === 1 ? ' car' : ' cars') + '!' : '!') : sideLeft() + (sideLeft() === 1 ? ' car waits' : ' cars wait') + ' on the siding. Win them back next round.');
     }
     if (sum.mode !== 'place') { var nl = nextLine(sum); if (nl) out.push(nl); }
@@ -184,7 +193,7 @@
     else for (var i = 0; i < n; i++) ex.push(wd ? { x: V.w * 0.8, y: V.h * (0.54 + (i - (n - 1) / 2) * 0.12) } : { x: V.w * (i + 0.5) / n, y: V.h * 0.84 });
     var g = { wide: wd, ex: ex };
     var top = cb ? cb.bottom - cr.top : V.h * 0.3;
-    if (wd) { g.y = ex.reduce(function (a, p) { return a + p.y; }, 0) / n; g.S = { x: Math.min(V.w * 0.36, ex[0].x - 200), y: g.y }; g.train = { x: V.w * 0.04, y: Math.min(V.h - 40, Math.max(g.y + V.h * 0.22, V.h * 0.82)), w: Math.max(240, ex[0].x - V.w * 0.08) }; g.side = { x: V.w * 0.04, y: Math.max(top + 46, g.y - V.h * 0.17) }; }
+    if (wd) { g.y = ex.reduce(function (a, p) { return a + p.y; }, 0) / n; g.S = { x: Math.min(V.w * 0.36, ex[0].x - 200), y: g.y }; g.train = { x: V.w * 0.04, y: Math.min(V.h - 70, Math.max(g.y + V.h * 0.24, V.h * 0.84)), w: Math.max(240, ex[0].x - V.w * 0.08), big: true }; g.side = { x: V.w * 0.04, y: Math.max(top + 46, g.y - V.h * 0.17) }; }
     else { var bot = Math.min.apply(null, ex.map(function (p) { return p.y; })); g.y = top + (bot - top) * 0.42; g.S = { x: V.w * 0.34, y: g.y }; g.train = { x: 10, y: top + 22, w: V.w - 20 }; g.side = { x: 10, y: top + 22 + Math.max(26, (g.y - top) * 0.45) }; }
     g.E = { x: -80, y: g.y }; g.wait = { x: g.S.x - (wd ? 70 : 56), y: g.y };
     g.paths = ex.map(function (p) {
@@ -232,7 +241,12 @@
     var g = V.geo, age = V.t - car.t, p, alpha = 1, quick = V.reduce;
     if (car.ph === 'in') { var f = quick ? 1 : Math.min(1, age / 0.28), ip = car.fromSide ? sample([{ x: g.side.x + 40, y: g.side.y }, g.wait]) : g.inPath; p = at(ip, 1 - Math.pow(1 - f, 3)); if (f >= 1) car.ph = 'wait'; }
     else if (car.ph === 'wait') p = { x: g.wait.x, y: g.wait.y, ang: 0 };
-    else if (car.ph === 'go') { var fg = quick ? 1 : Math.min(1, age / 0.3), path = g.paths[car.to] || g.paths[0]; p = at(path, fg * fg); if (fg >= 1) { car.ph = 'done'; arrive(car); } }
+    else if (car.ph === 'go') { var fg = quick ? 1 : Math.min(1, age / 0.3), path = g.paths[car.to] || g.paths[0]; p = at(path, fg * fg); if (fg >= 1) arrive(car); }
+    else if (car.ph === 'hop') {   /* off the end of its track and up onto the train, into its own slot */
+      var fh = quick ? 1 : Math.min(1, age / 0.42), e = car.from, sl = slotOf(car.slot), ee = fh * fh * (3 - 2 * fh);
+      if (fh >= 1) { land(car); return; }
+      X.save(); X.translate(e.x + (sl.x + sl.w / 2 - e.x) * ee, e.y + (sl.y - e.y) * ee - Math.sin(fh * Math.PI) * 70); X.scale(1 - 0.55 * ee, 1 - 0.55 * ee); carShape(car.word, null, 1, false); X.restore(); return;
+    }
     else if (car.ph === 'miss') {   /* down his track to the buffer, back, then down the right track */
       var pm = g.paths[car.to] || g.paths[0], pr = g.paths[car.right] || g.paths[0];
       if (quick) p = at(pr, 0.92);
@@ -249,14 +263,27 @@
   }
   function arrive(car) {
     var g = V.geo, e = g.ex[car.to] || g.ex[0]; burst(e.x, e.y, 10, [COL[V.tracks[car.to]] || '#ffd65a', '#fff3c4', '#ffd65a']);
-    if (car.slot != null) V.filled[car.slot] = { t: V.t, col: COL[V.tracks[car.to]] || '#e0662f' };
+    car.col = COL[V.tracks[car.to]] || '#e0662f';
+    if (car.slot == null || !V.geo) { car.ph = 'done'; return; }
+    var at0 = at(g.paths[car.to] || g.paths[0], 1); car.from = { x: at0.x, y: at0.y }; car.ph = 'hop'; car.t = V.t;
+  }
+  function land(car) {   /* the car couples on: its slot fills in its track's colour, with a puff */
+    car.ph = 'done'; V.filled[car.slot] = { t: V.t, col: car.col }; var sl = slotOf(car.slot);
+    burst(sl.x + sl.w / 2, sl.y, 8, ['#ffffff', '#fff3c4', car.col]);
+  }
+  function slotOf(i) {   /* where car i of the train is: the engine at the head, then the cars */
+    var tr = V.geo.train, n = V.need, lw = tr.big ? 74 : 46, gap = 3, cw = Math.max(8, Math.min(tr.big ? 40 : 28, (tr.w - lw - n * gap) / n)), h = Math.max(12, Math.min(tr.big ? 28 : 20, cw * 0.75));
+    var off = V.leave >= 0 ? Math.pow(Math.max(0, V.t - V.leave - 0.2), 2) * (V.reduce ? 0 : 900) : 0;
+    return { x: tr.x - off + lw + gap + i * (cw + gap), y: tr.y, w: cw, h: h, lw: lw, x0: tr.x - off };
   }
   function trainStrip() {
-    var g = V.geo, tr = g.train, n = V.need, lw = 46, gap = 3, cw = Math.max(8, Math.min(28, (tr.w - lw - n * gap) / n)), h = Math.max(12, Math.min(20, cw * 0.8));
-    var off = V.leave >= 0 ? Math.pow(Math.max(0, V.t - V.leave - 0.2), 2) * (V.reduce ? 0 : 900) : 0, x = tr.x - off, y = tr.y;
+    var g = V.geo, tr = g.train, n = V.need, s0 = slotOf(0), lw = s0.lw, cw = s0.w, h = s0.h, x = s0.x0, y = tr.y;
     if (!V.flat) {   /* the platform and its canopy: one bay lit for every platform he has reached, the rest still being built */
-      X.fillStyle = 'rgba(205,191,159,.95)'; X.fillRect(0, y + h / 2 + 5, V.w, 10); X.fillStyle = 'rgba(120,100,70,.35)'; X.fillRect(0, y + h / 2 + 15, V.w, 3);
-      var bays = V.geo.wide ? 4 : 0, ci = Math.max(0, ['p1', 'p2', 'p3', 'p4'].indexOf(V.ch)), bwid = (tr.w + 40) / 4, ry = y - h / 2 - 46;
+      X.fillStyle = '#5d6470'; X.fillRect(0, y + h / 2 + 2, V.w, 3);   /* the train's own rail */
+      if (tr.big) { var pg = X.createLinearGradient(0, y + h / 2 + 8, 0, V.h); pg.addColorStop(0, '#e6d9b8'); pg.addColorStop(1, '#cdbb92'); X.fillStyle = pg; X.fillRect(0, y + h / 2 + 8, V.w, V.h - y); X.fillStyle = '#f2c84a'; X.fillRect(0, y + h / 2 + 8, V.w, 4);
+        X.strokeStyle = 'rgba(120,100,70,.25)'; X.lineWidth = 1; for (var px = 0; px < V.w; px += 46) { X.beginPath(); X.moveTo(px, y + h / 2 + 12); X.lineTo(px - 30, V.h); X.stroke(); } }
+      else { X.fillStyle = 'rgba(205,191,159,.95)'; X.fillRect(0, y + h / 2 + 5, V.w, 10); X.fillStyle = 'rgba(120,100,70,.35)'; X.fillRect(0, y + h / 2 + 15, V.w, 3); }
+      var bays = V.geo.wide ? 4 : 0, ci = Math.max(0, ['p1', 'p2', 'p3', 'p4'].indexOf(V.ch)), bwid = (tr.w + 40) / 4, ry = y - h / 2 - 50;
       for (var b = 0; b < bays; b++) { var bx = tr.x - 10 + b * bwid, on = b <= ci;
         X.fillStyle = on ? '#8a6a3a' : 'rgba(138,106,58,.35)'; X.fillRect(bx + 8, ry + 8, 5, 40 + h / 2); X.fillRect(bx + bwid - 13, ry + 8, 5, 40 + h / 2);
         X.fillStyle = on ? '#f2c84a' : 'rgba(255,255,255,.35)'; X.strokeStyle = on ? '#8a6414' : 'rgba(120,110,90,.5)'; X.lineWidth = 2; X.setLineDash(on ? [] : [5, 4]);
@@ -266,7 +293,9 @@
     X.fillStyle = '#26324a'; X.beginPath(); if (X.roundRect) X.roundRect(x, y - h / 2 - 6, lw, h + 6, 6); else X.rect(x, y - h / 2 - 6, lw, h + 6); X.fill();   /* the engine, at the head of the train */
     X.fillStyle = '#d9a63a'; X.fillRect(x + 6, y - h / 2 - 2, 12, 8); X.fillStyle = '#e0662f'; X.fillRect(x + lw - 10, y - h / 2 - 14, 8, 10);
     if (!V.flat && (V.streak >= 3 || V.leave >= 0)) { X.fillStyle = 'rgba(255,255,255,.7)'; for (var s = 0; s < 3; s++) { var a = (V.t * 1.6 + s / 3) % 1; X.beginPath(); X.arc(x + lw - 6 + a * 18, y - h / 2 - 16 - a * 22, 4 + a * 7, 0, Math.PI * 2); X.fill(); } }
-    for (var i = 0; i < n; i++) { var f = V.filled[i], cx = x + lw + gap + i * (cw + gap);
+    X.fillStyle = '#33435a'; [0.22, 0.5, 0.8].forEach(function (k) { X.beginPath(); X.arc(x + lw * k, y + h / 2 + 1, Math.max(3, h * 0.2), 0, Math.PI * 2); X.fill(); });
+    for (var i = 0; i < n; i++) { var f = V.filled[i], cx = slotOf(i).x;
+      if (f) { X.fillStyle = '#33435a'; X.beginPath(); X.arc(cx + cw * 0.25, y + h / 2 + 1, Math.max(2, h * 0.14), 0, Math.PI * 2); X.arc(cx + cw * 0.75, y + h / 2 + 1, Math.max(2, h * 0.14), 0, Math.PI * 2); X.fill(); }
       X.fillStyle = f ? f.col : 'rgba(255,255,255,.55)'; X.strokeStyle = f ? 'rgba(0,0,0,.25)' : 'rgba(60,70,90,.35)'; X.lineWidth = 1;
       var hh = f && V.t - f.t < 0.25 ? h * 1.25 : h; X.fillRect(cx, y - hh / 2, cw, hh); X.strokeRect(cx, y - hh / 2, cw, hh); }
   }
@@ -286,7 +315,8 @@
   function blade() {   /* the switch blade: it swings to the lever he pulled */
     var g = V.geo, path = g.paths[Math.round(V.sw)] || g.paths[0], p = at(path, Math.min(1, 150 / path.total));
     var s = g.S, a = Math.atan2(p.y - s.y, p.x - s.x);
-    X.save(); X.translate(s.x, s.y); X.rotate(a); X.fillStyle = '#f2c84a'; X.strokeStyle = '#8a6414'; X.lineWidth = 2; X.fillRect(0, -4, 46, 8); X.strokeRect(0, -4, 46, 8); X.restore();
+    var kick = Math.abs(V.swTo - V.sw) > 0.05 ? 1.25 : 1; X.save(); X.translate(s.x, s.y); X.rotate(a); X.fillStyle = '#f2c84a'; X.strokeStyle = '#8a6414'; X.lineWidth = 2.5; X.fillRect(0, -6, 66 * kick, 12); X.strokeRect(0, -6, 66 * kick, 12); X.restore();
+    X.fillStyle = '#8a6414'; X.fillRect(s.x - 9, s.y + 8, 18, 10);
     X.fillStyle = '#33435a'; X.beginPath(); X.arc(s.x, s.y, 7, 0, Math.PI * 2); X.fill();
   }
   function draw(dt) {
@@ -330,7 +360,7 @@
     id: 'switch',
     name: 'The Switch Yard',
     subj: 'Writing', icon: '🚂', blurb: 'Grammar: throw the switch, send each word car down the right track',
-    covers: ['LANG.GRAM.L01.01', 'LANG.GRAM.L01.02', 'LANG.GRAM.L02.02', 'LANG.GRAM.L02.03', 'LANG.GRAM.L04.04', 'LANG.GRAM.L04.06', 'LANG.GRAM.L04.07'],
+    covers: ['LANG.GRAM.L01.01', 'LANG.GRAM.L01.02', 'LANG.GRAM.L02.02', 'LANG.GRAM.L04.04', 'LANG.GRAM.L04.06', 'LANG.GRAM.L04.07'],
     input: 'choices',
     words: { level: 'line', Level: 'Line', levels: 'lines', unit: 'car', units: 'cars', Units: 'Cars', item: 'car', trail: 'yard', build: 'Open', builds: 'opens', built: 'opened',
       crossed: 'Train away on time!', higher: 'The station grows!', rule: 'Each car on the right track joins the train. 20 cars and the train leaves.', picked: 'You sent it to' },
@@ -338,6 +368,8 @@
       say: 'The Golden City station is opening new lines. The trains must run on time! Word cars roll in all day. Reb Yona the stationmaster needs a sharp signalman. Read each car, throw the switch, and send it down the right track.' },
     answer: function (lv, d) { var t = TR[opOf(lv)]; return !t || t.indexOf(d[1]) < 0 ? '' : String(d[1]); },
     choices: choices,
+    follow: follow,
+    reviewOk: function (cur, o) { return !!cur && !!o && (cur.op === 'time') === (o.op === 'time'); },   /* the Clock Line reviews only time cars; the word lines never get time cars */
     show: show,
     missSay: missSay,
     howTo: howTo,

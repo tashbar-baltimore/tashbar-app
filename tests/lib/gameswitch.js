@@ -46,6 +46,7 @@ function server() {
       if (seen[key]) bad.push(l.id + ': the same car twice'); seen[key] = 1;
       per[d[1]] = (per[d[1]] || 0) + 1;
       if (junction && !(d[2] && d[2].indexOf(m ? m[1] : '#') >= 0)) bad.push(l.id + ' ' + key + ': a Junction car needs its why, naming the word');
+      if (!junction && d[1] === 'Describing' && w.length > 4 && /ed$/.test(w)) bad.push(l.id + ' ' + key + ': an -ed describing word belongs only in the Junction');
       if (/^(is|are|was|were|am|be)$/.test(w)) bad.push(l.id + ' ' + key + ': never light a linking verb');
       if (l.op !== 'time' && !junction && TWO_JOBS.indexOf(w) >= 0) bad.push(l.id + ' ' + key + ': "' + w + '" has two jobs; it belongs only in the Junction');
       if (l.op === 'time' && d[1] === 'Future' && !/^will /.test(w)) bad.push(l.id + ' ' + key + ': a Future car lights will + verb');
@@ -58,6 +59,12 @@ function server() {
   if (n < 250) f('The Switch Yard should have every line full (got ' + n + ' cars)');
   if (ev('gcRight_(GC_GAMES["switch"], "N1", ["The *dog* ran away.", "Noun"])') !== null || ev('gcRight_(GC_GAMES["switch"], "N1", ' + JSON.stringify(L.find(l => l.id === 'D1').items[0]) + ')') !== null) f('a car that is not in its line must be refused');
   if (Object.keys(ev('GC_GAMES["switch"].masters')).length) f('masters must stay empty: LANG.GRAM is a BOTH unit, the lesson check decides mastery');
+  /* the evidence rung of each car (skillOf): its real track */
+  const SK = (lv, d) => ev('gcSkillOf_(GC_GAMES["switch"], GC_GAMES["switch"].levels.filter(function (l) { return l.id === ' + JSON.stringify(lv) + '; })[0], ' + JSON.stringify(d) + ')');
+  const skBad = [];
+  L.forEach(l => l.items.forEach(d => { const want = l.op === 'time' ? (d[1] === 'Past' && !/ed$/.test(/\*([^*]+)\*/.exec(d[0])[1]) ? 'LANG.GRAM.L04.07' : 'LANG.GRAM.L04.06') : /^J/.test(l.id) ? 'LANG.GRAM.L04.04' : { Noun: 'LANG.GRAM.L01.01', Verb: 'LANG.GRAM.L01.02', Describing: 'LANG.GRAM.L02.02' }[d[1]];
+    if (SK(l.id, d) !== want) skBad.push(l.id + ' ' + d[0] + ' -> ' + SK(l.id, d) + ' (want ' + want + ')'); }));
+  if (skBad.length) f('evidence goes to the car\'s real rung: ' + skBad.slice(0, 4).join('; '));
   if (ev('GK_REGIONS.filter(function (r) { return r.id === "market"; })[0].games').indexOf('switch') < 0) f('The Switch Yard must light its own island in My Kingdom');
 
   /* 2. boys: K-1 refused, a Grade 5 boy starts at N1 */
@@ -101,7 +108,7 @@ function server() {
   if (!r3 || !(r3.mastered || []).includes('D1') || (r3.masteredSkills || []).length) f('two strong days master the line D1 but never mark a lesson mastered (got ' + JSON.stringify(r3 && { m: r3.mastered, s: r3.masteredSkills, e: r3.error }) + ')');
   /* 8. evidence rows under the skill, phase game */
   const evRows = bk.tabs.MS_Evidence ? bk.tabs.MS_Evidence.rows.filter(r => r[1] === SID && r[3] === 'game') : [];
-  if (evRows.length < 60 || !evRows.some(r => r[2] === 'LANG.GRAM.L02.02') || !evRows.some(r => r[2] === 'LANG.GRAM.L01.01')) f('every answer is an evidence row under its line\'s skill (got ' + evRows.length + ')');
+  if (evRows.length < 60 || !evRows.some(r => r[2] === 'LANG.GRAM.L02.02') || !evRows.some(r => r[2] === 'LANG.GRAM.L01.01') || !evRows.some(r => r[2] === 'LANG.GRAM.L01.02')) f('every answer is an evidence row under its line\'s skill (got ' + evRows.length + ')');
   if (ev('GC_GAMES["switch"].show("J1", ["We *play* ball at recess.", "Verb", "x"])') !== 'We play ball at recess. (play)') f('the gap map shows the sentence and its lit word');
   if (!fails.length) oks.push('switch yard (server): ' + n + ' cars on 8 lines, each with one right track, the two-jobs rule kept; placement pays nothing; 20 cars pay $4.00; wrong tracks pay nothing; the day stops at $25; two strong days master a line, never a lesson (BOTH); evidence under each skill');
   return { fails, oks };
@@ -180,7 +187,9 @@ async function page(pg) {
           await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && TLGAME.state().screen === 'play'); R = TLGAME.state().round; if (!R) break;
           if (last) out.gaps.push(performance.now() - last);
           if (JSON.stringify(R.item.d) === JSON.stringify(missed.d)) seenMiss++;
-          const want = { pos2: 'Noun,Verb', pos3: 'Noun,Verb,Describing', time: 'Past,Present,Future' }[R.item.op];
+          const rop = (TLGAME.state().view.levels.find(l => l.id === R.lv) || {}).op, iop = R.item.op === 'pos2' && rop === 'pos3' ? 'pos3' : R.item.op;
+          if ((rop === 'time') !== (R.item.op === 'time')) bad('a time car and a word car never mix in one round (round ' + R.lv + ', car ' + R.item.lv + ')');
+          const want = { pos2: 'Noun,Verb', pos3: 'Noun,Verb,Describing', time: 'Past,Present,Future' }[iop];
           if (R.choices.join() !== want) bad('the levers must always be ' + want + ', in that order (got ' + R.choices.join() + ')');
           pickTrack(R.item.a); last = performance.now(); await sleep(60);
         }
@@ -197,6 +206,13 @@ async function page(pg) {
           const P = JSON.parse(JSON.stringify(V0)); P.levels.forEach(l => { l.state = 'open'; }); P.placed = true; P.preview = true; P.cur = 'N1';
           window.google.script.run = new Proxy({}, { get(_, k) { if (k === 'withSuccessHandler') return f => ({ withFailureHandler: () => ({ gcPreview: () => setTimeout(() => f(JSON.parse(JSON.stringify(P))), 20) }) }); return () => window.google.script.run; } });
           TLGAME.open('switch', { from: 'test', preview: 'staff' }); await waitFor(() => Q('#tlg [data-tlg="old"]'));
+          /* the Junction's twin cars: after a right car, often the same word in a new sentence on another track, tagged Twin car */
+          tap('[data-tlg="old"][data-lv="J1"]'); await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'play');
+          { let tw = 0, prev = null; for (let i = 0; i < 18; i++) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && TLGAME.state().screen === 'play'); const Rt = TLGAME.state().round; if (!Rt) break;
+              if (Rt.item.follow) { const lw = d => /\*([^*]+)\*/.exec(d[0])[1].toLowerCase(); if (!prev || lw(prev.d) !== lw(Rt.item.d) || prev.d[1] === Rt.item.d[1] || !/^Twin car/.test((Q('#tlg .tlg-tag') || {}).textContent || '')) bad('a twin car must be the same word, on another track, tagged Twin car'); else tw++; }
+              prev = Rt.item; pickTrack(Rt.item.a); await sleep(330); }
+            if (!tw) bad('the Junction must send twin cars'); }
+          TLGAME.close(); await sleep(150); TLGAME.open('switch', { from: 'test', preview: 'staff' }); await waitFor(() => Q('#tlg [data-tlg="old"]'));
           for (const id of ['D2', 'J1', 'J2', 'T2']) {
             tap('[data-tlg="old"][data-lv="' + id + '"]'); if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'play'))) { bad('preview: line ' + id + ' did not play'); continue; }
             R = TLGAME.state().round; const tag = (Q('#tlg .tlg-tag') || {}).textContent || '';
@@ -217,7 +233,7 @@ async function page(pg) {
           TLGAME.close(); await sleep(150); document.body.classList.remove('tl-reduce');
         }
         /* 7. the Done-screen door: the core offers this game after a covered lesson */
-        if (TLGAME.gameFor('LANG.GRAM.L04.04') !== 'switch' || TLGAME.gameFor('LANG.GRAM.L08.01') === 'switch') bad('the Done-screen door must offer The Switch Yard after the lessons it practises, and only those');
+        if (TLGAME.gameFor('LANG.GRAM.L04.04') !== 'switch' || TLGAME.gameFor('LANG.GRAM.L08.01') === 'switch' || TLGAME.gameFor('LANG.GRAM.L02.03') === 'switch') bad('the Done-screen door must offer The Switch Yard after the lessons it practises, and only those');
       } catch (e) { bad('crashed: ' + String(e && e.stack || e).slice(0, 300)); }
       try { TLGAME.close(); } catch (e) {}
       A.st = KEEP.st; A.view = KEEP.view; SRV.token = KEEP.tok; window.google.script.run = KEEP.run;

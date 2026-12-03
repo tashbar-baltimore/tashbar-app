@@ -42,7 +42,7 @@ var GSW_BANK = {
     ['The pizza was *yummy*.', 'Describing'], ['Moshe *painted* the fence.', 'Verb'], ['We drank *fresh* milk.', 'Describing'], ['The *fence* is white.', 'Noun']
   ],
   D2: [
-    ['The *brave* firefighter helped.', 'Describing'], ['The brave *firefighter* helped.', 'Noun'], ['The brave firefighter *helped*.', 'Verb'], ['Eli wore a *striped* shirt.', 'Describing'],
+    ['The *brave* firefighter helped.', 'Describing'], ['The brave *firefighter* helped.', 'Noun'], ['The brave firefighter *helped*.', 'Verb'], ['Eli wore a *plaid* shirt.', 'Describing'],
     ['The *gentle* horse ate hay.', 'Describing'], ['The gentle horse *ate* hay.', 'Verb'], ['The gentle horse ate *hay*.', 'Noun'], ['A *heavy* box fell.', 'Describing'],
     ['We *visited* the zoo.', 'Verb'], ['The *zoo* was noisy.', 'Noun'], ['The zoo was *noisy*.', 'Describing'], ['The *hungry* lion roared.', 'Describing'],
     ['The hungry lion *roared*.', 'Verb'], ['Mordy is a *careful* driver.', 'Describing'], ['Mordy is a careful *driver*.', 'Noun'], ['The bread smells *fresh*.', 'Describing'],
@@ -83,7 +83,7 @@ var GSW_BANK = {
     ['The *open* window lets in air.', 'Describing', 'Here open tells what the window is like.'], ['Please *open* your siddur.', 'Verb', 'Here open is what you do to your siddur.'],
     ['The *last* train leaves soon.', 'Describing', 'Here last tells which train.'], ['The snow will *last* all week.', 'Verb', 'Here last is what the snow will do: stay.'],
     ['He *dreams* about flying.', 'Verb', 'Here dreams is what he does.'], ['I had a funny *dream*.', 'Noun', 'Here dream is a thing I had. A dream.'],
-    ['The *sharp* knife cuts well.', 'Describing', 'Here sharp tells what the knife is like.'], ['We *trust* our rebbe.', 'Verb', 'Here trust is what we do.'],
+    ['Please *iron* the shirt.', 'Verb', 'Here iron is what you do to the shirt.'], ['We *trust* our rebbe.', 'Verb', 'Here trust is what we do.'],
     ['He earned our *trust*.', 'Noun', 'Here trust is a thing he earned.'], ['Help me *lift* this box.', 'Verb', 'Here lift is what you help me do.'],
     ['We rode the ski *lift*.', 'Noun', 'Here lift is a thing we rode. The ski lift.'], ['The *calm* lake shines.', 'Describing', 'Here calm tells what the lake is like.'],
     ['Try to *calm* the puppy.', 'Verb', 'Here calm is what you try to do.'], ['Let us *race* to the gate.', 'Verb', 'Here race is what we do.'],
@@ -91,7 +91,7 @@ var GSW_BANK = {
     ['Please *slow* down near school.', 'Verb', 'Here slow is what you do.'], ['I *hope* it snows.', 'Verb', 'Here hope is what I do.'],
     ['We never lose *hope*.', 'Noun', 'Here hope is a thing we never lose.'], ['The *wet* paint shines.', 'Describing', 'Here wet tells what the paint is like.'],
     ['The rain will *wet* the grass.', 'Verb', 'Here wet is what the rain will do.'], ['Ari made a *wish*.', 'Noun', 'Here wish is a thing Ari made. A wish.'],
-    ['I *wish* you a good Shabbos.', 'Verb', 'Here wish is what I do.'], ['The *fresh* bread is warm.', 'Describing', 'Here fresh tells what the bread is like.']
+    ['I *wish* you a good Shabbos.', 'Verb', 'Here wish is what I do.'], ['The *iron* is hot.', 'Noun', 'Here iron is a thing that is hot. The iron.']
   ],
   T1: [
     ['Yesterday we *walked* to the park.', 'Past'], ['Every day we *walk* to school.', 'Present'], ['Tomorrow we *will walk* to shul.', 'Future'],
@@ -143,6 +143,15 @@ var GSW_BANK = {
     answer: function (lv, d) { var t = GSW_TRACKS[OP[lv]]; return !t || !d || t.indexOf(d[1]) < 0 ? null : String(d[1]); },
     target: function (grade) { return grade != null && grade <= 3 ? 6000 : grade != null && grade <= 5 ? 5000 : 4000; },
     masters: {},   /* BOTH skills: evidence only (see the top of this file) */
+    /* the evidence rung of each car (src/GameCore.js gcSkillOf_): a noun car is evidence for the noun lesson, a verb car for the verb
+       lesson, a describing car for describing words; the Junction stays on its own rung (the job in the sentence); a past car that does not
+       end in -ed is the irregular past (L04.07), every other time car is past, present and future (L04.06) */
+    skillOf: function (lv, d) {
+      var op = OP[lv], a = d && d[1], w = String(d && d[0] || '').replace(/^[^*]*\*([^*]+)\*.*$/, '$1').toLowerCase();
+      if (op === 'time') return a === 'Past' && !/ed$/.test(w) ? 'LANG.GRAM.L04.07' : 'LANG.GRAM.L04.06';
+      if (/^J/.test(lv)) return null;
+      return { Noun: 'LANG.GRAM.L01.01', Verb: 'LANG.GRAM.L01.02', Describing: 'LANG.GRAM.L02.02' }[a] || null;
+    },
     show: function (lv, d) { return String(d && d[0] || '').replace(/\*/g, '') + ' (' + String(d && d[0] || '').replace(/^[^*]*\*([^*]+)\*.*$/, '$1') + ')'; }   /* the gap map: the sentence and its lit word */
   };
 })();
