@@ -1,5 +1,7 @@
 # G-E1W: The Word Tower (design; master prompt 2.0, gate 1, fourth pass 2026-12-03)
 
+_Gate 1: PASSED on 2026-12-03 (fresh reviewer, fourth pass, commit 6ce559fe)._
+
 The skill IS the mechanic: every lock in the Tower opens only with the right word, and each room asks for the word in a new way (a new thing to DO), one room per rung of the ladder.
 
 ## 2.0: what a game truly helps here (Part 1, items 1 and 4; `docs/GAME-PLAN.md` section 3)
