@@ -49,7 +49,15 @@ var GCF_BANK = {
     ['spot', 'Where did Reb Ephraim go? Nobody knows.', 'Where did Reb Ephraim go? Nobody knows.', 'Both marks are right. Clean!'],
     ['spot', 'Look at this note. It is from the baker?', 'Look at this note. It is from the baker.', 'It is from the baker tells. It needs a period.'],
     ['spot', 'Who has the key. Ask the gabbai.', 'Who has the key? Ask the gabbai.', 'It starts with Who. It asks, so it ends with ?'],
-    ['spot', 'The cart had a big box. It was brown.', 'The cart had a big box. It was brown.', 'Both marks are right. Clean!']
+    ['spot', 'The cart had a big box. It was brown.', 'The cart had a big box. It was brown.', 'Both marks are right. Clean!'],
+    ['pick', 'What time is it', '?', '.', 'It starts with What, so it asks. Asking ends with ?'],
+    ['pick', 'The cart is by the gate', '.', '?', 'It tells something. A telling sentence ends with a period.'],
+    ['pick', 'What a cold wind on the hill', '!', '?', 'What a ... shows strong feeling. It ends with !'],
+    ['spot', 'Who rang the bell. It was Dov.', 'Who rang the bell? It was Dov.', 'It starts with Who. It asks, so it ends with ?'],
+    ['spot', 'The shop is shut. Come back soon.', 'The shop is shut. Come back soon.', 'Both marks are right. Clean!'],
+    ['spot', 'Is Avi at home. His hat is here.', 'Is Avi at home? His hat is here.', 'It starts with Is. It asks, so it ends with ?'],
+    ['spot', 'The milk is cold? Put it away.', 'The milk is cold. Put it away.', 'The milk is cold tells. It needs a period.'],
+    ['spot', 'Where is my coat? It was here.', 'Where is my coat? It was here.', 'Both marks are right. Clean!']
   ],
   /* M2 Proper Names (LANG.MECH.L02.02): names of people, days and months start with a big letter. */
   M2: [
@@ -80,7 +88,19 @@ var GCF_BANK = {
     ['type', 'School starts in september.', 'School starts in September.', 'September is a month. Months start with a big letter.'],
     ['type', 'On friday we clean the house.', 'On Friday we clean the house.', 'Friday is a day. Days start with a big letter.'],
     ['type', 'Simcha lives next to hillel.', 'Simcha lives next to Hillel.', 'Hillel is a name. A name starts with a big letter.'],
-    ['type', 'The snow came in january.', 'The snow came in January.', 'January is a month. Months start with a big letter.']
+    ['type', 'The snow came in january.', 'The snow came in January.', 'January is a month. Months start with a big letter.'],
+    ['spot', 'Yaakov sat next to me.', 'Yaakov sat next to me.', 'Yaakov has his big letter. Clean!'],
+    ['spot', 'The rain came on sunday.', 'The rain came on Sunday.', 'Sunday is a day. Days start with a big letter.'],
+    ['spot', 'We baked with zalman.', 'We baked with Zalman.', 'Zalman is a name. A name starts with a big letter.'],
+    ['spot', 'Sukkos is in the fall.', 'Sukkos is in the fall.', 'Sukkos has its big letter. Clean!'],
+    ['spot', 'The leaves fell in october.', 'The leaves fell in October.', 'October is a month. Months start with a big letter.'],
+    ['spot', 'Pinchas and Dov ran home.', 'Pinchas and Dov ran home.', 'Both names have big letters. Clean!'],
+    ['spot', 'The note was for gedalia.', 'The note was for Gedalia.', 'Gedalia is a name. A name starts with a big letter.'],
+    ['spot', 'It was hot in august.', 'It was hot in August.', 'August is a month. Months start with a big letter.'],
+    ['type', 'Meet me on tuesday.', 'Meet me on Tuesday.', 'Tuesday is a day. Days start with a big letter.'],
+    ['type', 'I sat with naftali.', 'I sat with Naftali.', 'Naftali is a name. A name starts with a big letter.'],
+    ['type', 'The cold came in february.', 'The cold came in February.', 'February is a month. Months start with a big letter.'],
+    ['type', 'We will help yehuda.', 'We will help Yehuda.', 'Yehuda is a name. A name starts with a big letter.']
   ],
   /* M3 Pattern Speller (LANG.MECH.L02.03): only the patterns taught by then: short vowels, ck, sh, ch, ee, ea, ai, ay, oa and the silent e
      (oo and igh are Grade 3 rungs; tch, ll and ss are not taught yet).
@@ -115,7 +135,17 @@ var GCF_BANK = {
     ['type', 'Mendel ate a peech.', 'Mendel ate a peach.', 'Peach has ea: p-e-a-c-h.'],
     ['type', 'Dovid has a new chane.', 'Dovid has a new chain.', 'Chain has ai: c-h-a-i-n.'],
     ['spot', 'Eli has a new coet.', 'Eli has a new coat.', 'Coat has oa: c-o-a-t.'],
-    ['type', 'I like to sleap.', 'I like to sleep.', 'Sleep has ee: s-l-e-e-p.']
+    ['type', 'I like to sleap.', 'I like to sleep.', 'Sleep has ee: s-l-e-e-p.'],
+    ['spot', 'The soap is in the dish.', 'The soap is in the dish.', 'Every word is spelled right. Clean!'],
+    ['spot', 'We ate a good meel.', 'We ate a good meal.', 'Meal has ea: m-e-a-l.'],
+    ['spot', 'The goat ate the haye.', 'The goat ate the hay.', 'At the end of a word, the long a sound is ay: h-a-y.'],
+    ['spot', 'Dov rode his bike home.', 'Dov rode his bike home.', 'Every word is spelled right. Clean!'],
+    ['spot', 'Shmuel has a new jaket.', 'Shmuel has a new jacket.', 'Jacket has ck: j-a-c-k-e-t.'],
+    ['spot', 'Please clene the table.', 'Please clean the table.', 'Clean has ea: c-l-e-a-n.'],
+    ['type', 'The ship is at the dok.', 'The ship is at the dock.', 'Dock ends with ck: d-o-c-k.'],
+    ['type', 'Wash your fase.', 'Wash your face.', 'Face has a silent e: f-a-c-e.'],
+    ['type', 'The rowd is wet.', 'The road is wet.', 'Road has oa: r-o-a-d.'],
+    ['type', 'Sit on the bensh.', 'Sit on the bench.', 'Bench ends with ch: b-e-n-c-h.']
   ],
   /* S1 Whole Thought (LANG.SENT.L03.01, BOTH: evidence only): the pigeonholes. whole = a whole thought; notyet = a part (no who or no doing);
      runon = two whole thoughts run together with no mark between them. No apostrophes yet (the next rung). */
