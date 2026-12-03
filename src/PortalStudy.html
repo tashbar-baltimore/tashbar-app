@@ -59,12 +59,13 @@
  function chip(x,i,part){ var lab=x.t==='subj'?x.name.replace(' at his level','')+' at his level':x.t==='review'?'Quick review (when old lessons are due)':x.name;
   return '<span class="p-chip">'+esc(lab)+' <button data-pp="edrm" data-part="'+part+'" data-i="'+i+'" aria-label="Remove">✕</button></span>'; }
  function edHTML(){ var E=T.ed, who=E.sids.length===1?nm(E.sids[0]):E.sids.length+' boys';
-  var subs=(T.d&&T.d.subjects)||[], kod=subs.filter(function(s){ return /^K:/.test(s.k); });
+  var subs=(T.d&&T.d.subjects)||[], kod=subs.filter(function(s){ return /^K:/.test(s.k); }), gms=(T.d&&T.d.games)||[];
   return '<div class="sb-ed"><h3>List for '+esc(who)+'</h3><p class="p-small2" style="margin:0">He does "Must do first" in any order. "If he finishes" opens after that. Every line at his level follows his level by itself.</p>'
    +'<div class="sb-part"><h4>Must do first</h4><div class="p-chips">'+(E.core.length?E.core.map(function(x,i){ return chip(x,i,'core'); }).join(''):'<span class="p-small2">Nothing yet.</span>')+'</div></div>'
    +'<div class="sb-part"><h4>If he finishes</h4><div class="p-chips">'+(E.addons.length?E.addons.map(function(x,i){ return chip(x,i,'addons'); }).join(''):'<span class="p-small2">Nothing yet.</span>')+'</div></div>'
    +'<div><b>Add to:</b> <span class="p-pills" style="display:inline-flex"><button class="p-pill'+(E.part==='core'?' p-sel':'')+'" data-pp="edpart" data-part="core">Must do first</button><button class="p-pill'+(E.part==='addons'?' p-sel':'')+'" data-pp="edpart" data-part="addons">If he finishes</button></span></div>'
    +'<div class="p-pills">'+ADDS.map(function(s){ return '<button class="p-pill p-plus" data-pp="edsubj" data-k="'+s[0]+'" data-n="'+s[1]+'">+ '+s[1]+' at his level</button>'; }).join('')+'<button class="p-pill p-plus" data-pp="edrev">+ Quick review</button></div>'
+   +(gms.length?'<div class="p-pills"><span class="p-shlab">Games (the practice for his skills)</span>'+gms.map(function(g){ return '<button class="p-pill p-plus" data-pp="edgame" data-k="'+esc(g.k)+'" data-n="'+esc(g.name)+'">+ '+esc(g.name)+(g.subj?' ('+esc(g.subj)+')':'')+'</button>'; }).join('')+'</div>':'')
    +(kod.length?'<div class="p-pills"><span class="p-shlab">Kodesh</span>'+kod.map(function(s){ return '<button class="p-pill p-plus" data-pp="edsubj" data-k="'+esc(s.k)+'" data-n="'+esc(s.name)+'">+ '+esc(s.name)+'</button>'; }).join('')+'</div>':'')
    +'<div><b>Or one exact lesson:</b>'+K.shBox('stadd',true)+'</div>'
    +'<div class="p-acts"><button class="p-go" data-pp="edsave"'+(E.core.length?'':' disabled')+'>Save the list for '+esc(who)+'</button><button class="p-btn p-light" data-pp="edcancel">Cancel</button></div>'
@@ -105,6 +106,7 @@
   if(d.pp==='edpart'){ E.part=d.part; K.render(); return; }
   if(d.pp==='edrm'){ E[d.part].splice(Number(d.i),1); K.render(); return; }
   if(d.pp==='edsubj'){ if(!E[E.part].some(function(x){ return x.t==='subj'&&x.k===d.k; })) E[E.part].push({t:'subj',k:d.k,name:d.n+' at his level'}); K.render(); return; }
+  if(d.pp==='edgame'){ if(!E[E.part].some(function(x){ return x.t==='game'&&x.k===d.k; })) E[E.part].push({t:'game',k:d.k,name:d.n+' (game)'}); K.render(); return; }
   if(d.pp==='edrev'){ if(!E[E.part].some(function(x){ return x.t==='review'; })) E[E.part].push({t:'review',name:'Review of old lessons'}); K.render(); return; }
   if(d.pp==='edsave'){ save(E.sids,E.core,E.addons,'Saved the list for '+(E.sids.length===1?nm(E.sids[0]):E.sids.length+' boys')+'.'); return; } }
  function input(e){ if(e.target&&e.target.id==='sbQ'){ T.q=e.target.value; clearTimeout(T.qt); T.qt=setTimeout(function(){ K.render(); var x=document.getElementById('sbQ'); if(x){ x.focus(); x.setSelectionRange(x.value.length,x.value.length); } },250); } }

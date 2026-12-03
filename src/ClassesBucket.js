@@ -265,6 +265,12 @@ function ycBoyNow(token, sid) {
 YC.SUBJ = [['READ', 'Reading'], ['LANG', 'Writing'], ['MATH', 'Math'], ['K:CHU', 'Chumash'], ['K:RAS', 'Rashi'], ['K:MSH', 'Mishnah'], ['K:GEM', 'Gemara'], ['HEB', 'Lashon Hakodesh'],
   ['SCI', 'Science'], ['SOC', 'Social Studies'], ['COMP', 'Computing'], ['ELEC', 'Electives'], ['VOC', 'Trades'], ['LIFE', 'Life & Money']];
 YC.MAXCORE = 8; YC.MAXADD = 12;
+/* THE GAME IS THE PRACTICE (master prompt 1.4, school 2026-12-03: "when something's assigned, the game should be the drills"): the games a
+   teacher can put on a boy's list (Teachers > Give work > Change his list), from the game core (GameCore.js GC_GAMES). */
+function ycGamesFor_() {
+  if (typeof GC_GAMES !== 'object' || !GC_GAMES) return [];
+  return Object.keys(GC_GAMES).map(function (k) { return { k: k, name: GC_GAMES[k].name, subj: GC_GAMES[k].subj || '' }; });
+}
 /* THE STANDARD LIST (autopilot, HoS 2026-12-01: "the core subjects, then the add-ons. Kodesh should be separate."; plan:
    docs/staff/INDEPENDENT-STUDY-PLAN.md). A boy the afternoon covers who has no list of his own gets this one; a teacher's own list
    always wins. Kodesh, Electives and Trades are left out on purpose (each gets its own overhaul); a teacher may still add them by hand.
@@ -291,7 +297,7 @@ function ycCleanItems_(list, max) {
     x = x || {};
     if (x.t === 'subj' && YC.SUBJ.some(function (y) { return y[0] === x.k; })) return { t: 'subj', k: x.k, name: ycSubjName_(x.k) + ' at his level' };
     if (x.t === 'review') return { t: 'review', name: 'Review of old lessons' };
-    if (x.t === 'game' && typeof GC_GAMES === 'object' && GC_GAMES[x.k]) return { t: 'game', k: String(x.k), name: GC_GAMES[x.k].name + ' (practice game)' };
+    if (x.t === 'game' && typeof GC_GAMES === 'object' && GC_GAMES[x.k]) return { t: 'game', k: String(x.k), name: GC_GAMES[x.k].name + ' (game)' };
     var id = String(x.id || ''); if (x.t === 'lesson' && (names[id] || built[id])) return { t: 'lesson', id: id, name: names[id] || id };
     if (x.t === 'sheet') { var sh = ycSheetRow_(id); if (sh && sh.j.ready) return { t: 'sheet', id: sh.key, name: sh.j.title }; }
     return null;
@@ -599,7 +605,8 @@ function ycStudyBoard(token, sids) {
     });
     return { id: sid, name: ros[sid].name, grade: g, levels: lv, own: own, ownList: own ? { core: ownRow.j.core || [], addons: ownRow.j.addons || [] } : null, list: B ? B.view : null, yday: ycMasteredToday_(sid, yday).length, stuck: stuck, ready: ready };
   }).filter(Boolean);
-  return { auto: st0.auto, date: clk.date, boys: boys, standard: { core: ycCleanItems_(YC.AUTO.core, YC.MAXCORE), addons: ycCleanItems_(YC.AUTO.addons, YC.MAXADD) }, subjects: YC.SUBJ.map(function (y) { return { k: y[0], name: y[1] }; }) };
+  return { auto: st0.auto, date: clk.date, boys: boys, standard: { core: ycCleanItems_(YC.AUTO.core, YC.MAXCORE), addons: ycCleanItems_(YC.AUTO.addons, YC.MAXADD) }, subjects: YC.SUBJ.map(function (y) { return { k: y[0], name: y[1] }; }),
+    games: ycGamesFor_() };
 }
 /* move a level up or down (delta +1 / -1) or set it (level) for one boy or many; his list follows by itself */
 function ycStudyLevel(token, sids, k, delta, level) {
