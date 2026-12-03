@@ -78,7 +78,7 @@ var GT_BANK = {
     ['Ten _ ran in the field.', 'ponies', 'ponys', 'ponyes', 'Pony ends in a consonant and y: change y to i, then add -es.'],
     ['It is _ today than yesterday.', 'hotter', 'hoter', 'hottor', 'Hot has a short vowel, so double the t before -er.'],
     ['He smiled _.', 'happily', 'happyly', 'hapily', 'Happy ends in y: change y to i, then add -ly.'],
-    ['We are _ the car.', 'washing', 'washeing', 'wasshing', 'Wash ends in two consonants, so just add -ing.'],
+    ['We are _ the car.', 'washing', 'washeing', 'wasshing', 'Wash does not end in one vowel and one consonant, so just add -ing.'],
     ['He _ at the joke.', 'smiled', 'smilled', 'smileed', 'Smile ends in e, so just add d.'],
     ['The dog is _ its tail.', 'wagging', 'waging', 'wageing', 'Wag has a short vowel, so double the g before -ing.'],
     ['Two _ sat on the bench.', 'men', 'mans', 'mens', 'One man, two men. No s.'],
@@ -119,24 +119,24 @@ var GT_BANK = {
     ['Tell the truth. Be _.', 'honest', 'onest', 'honnest', 'Honest has a silent h.']
   ],
   P1: [
-    ['not happy', 'happy', 'un-', 're-', 'dis-', 'pre'], ['paint again', 'paint', 're-', 'un-', 'pre-', 'pre'], ['not kind', 'kind', 'un-', 're-', 'mis-', 'pre'],
-    ['tie again', 'tie', 're-', 'un-', 'pre-', 'pre'], ['open the lock', 'lock', 'un-', 're-', 'dis-', 'pre'], ['fill again', 'fill', 're-', 'un-', 'dis-', 'pre'],
-    ['not safe', 'safe', 'un-', 're-', 'dis-', 'pre'], ['read again', 'read', 're-', 'un-', 'mis-', 'pre'], ['not fair', 'fair', 'un-', 're-', 'dis-', 'pre'],
-    ['pack again', 'pack', 're-', 'un-', 'pre-', 'pre'], ['take the things out of the bag', 'pack', 'un-', 're-', 'pre-', 'pre'], ['not clear', 'clear', 'un-', 're-', 'dis-', 'pre'],
-    ['build again', 'build', 're-', 'un-', 'dis-', 'pre'], ['not lucky', 'lucky', 'un-', 're-', 'dis-', 'pre'], ['tell again', 'tell', 're-', 'un-', 'mis-', 'pre'],
-    ['take off the cover', 'cover', 'un-', 're-', 'pre-', 'pre'], ['not done', 'done', 'un-', 're-', 'dis-', 'pre'], ['heat again', 'heat', 're-', 'un-', 'pre-', 'pre'],
-    ['take the paper off', 'wrap', 'un-', 're-', 'pre-', 'pre'], ['write again', 'write', 're-', 'un-', 'mis-', 'pre'], ['not sure', 'sure', 'un-', 're-', 'dis-', 'pre'],
-    ['play again', 'play', 're-', 'un-', 'pre-', 'pre'], ['not tidy', 'tidy', 'un-', 're-', 'dis-', 'pre'], ['use again', 'use', 're-', 'un-', 'mis-', 'pre']
+    ['not happy', 'happy', 'un-', 're-', 'mis-', 'pre'], ['paint again', 'paint', 're-', 'un-', 'pre-', 'pre'], ['not kind', 'kind', 'un-', 're-', 'mis-', 'pre'],
+    ['tie again', 'tie', 're-', 'un-', 'pre-', 'pre'], ['open the lock', 'lock', 'un-', 're-', 'mis-', 'pre'], ['fill again', 'fill', 're-', 'un-', 'mis-', 'pre'],
+    ['not safe', 'safe', 'un-', 're-', 'mis-', 'pre'], ['read again', 'read', 're-', 'un-', 'mis-', 'pre'], ['not fair', 'fair', 'un-', 're-', 'mis-', 'pre'],
+    ['pack again', 'pack', 're-', 'un-', 'pre-', 'pre'], ['take the things out of the bag', 'pack', 'un-', 're-', 'pre-', 'pre'], ['not clear', 'clear', 'un-', 're-', 'mis-', 'pre'],
+    ['build again', 'build', 're-', 'un-', 'mis-', 'pre'], ['not lucky', 'lucky', 'un-', 're-', 'mis-', 'pre'], ['tell again', 'tell', 're-', 'un-', 'mis-', 'pre'],
+    ['take off the cover', 'cover', 'un-', 're-', 'pre-', 'pre'], ['not done', 'done', 'un-', 're-', 'mis-', 'pre'], ['heat again', 'heat', 're-', 'un-', 'pre-', 'pre'],
+    ['take the paper off', 'wrap', 'un-', 're-', 'pre-', 'pre'], ['write again', 'write', 're-', 'un-', 'mis-', 'pre'], ['not sure', 'sure', 'un-', 're-', 'mis-', 'pre'],
+    ['play again', 'play', 're-', 'un-', 'pre-', 'pre'], ['not tidy', 'tidy', 'un-', 're-', 'mis-', 'pre'], ['use again', 'use', 're-', 'un-', 'mis-', 'pre']
   ],
   P2: [
     ['not agree', 'agree', 'dis-', 'mis-', 'pre-', 'pre'], ['spell wrong', 'spell', 'mis-', 'dis-', 'pre-', 'pre'], ['heat before', 'heat', 'pre-', 'dis-', 'mis-', 'pre'],
     ['not like', 'like', 'dis-', 'pre-', 'mis-', 'pre'], ['understand wrong', 'understand', 'mis-', 'dis-', 'pre-', 'pre'], ['not honest', 'honest', 'dis-', 'mis-', 'pre-', 'pre'],
-    ['the school for little ones, before kindergarten', 'school', 'pre-', 'dis-', 'mis-', 'pre'], ['with no stops', 'stop', 'non-', 'dis-', 'mis-', 'pre'], ['a true book, not made up', 'fiction', 'non-', 'dis-', 'pre-', 'pre'],
+    ['the school for little ones, before kindergarten', 'school', 'pre-', 'dis-', 'mis-', 'pre'], ['with no stops', 'stop', 'non-', 'over-', 'mis-', 'pre'], ['a true book, not made up', 'fiction', 'non-', 'over-', 'pre-', 'pre'],
     ['put in the wrong place and lose', 'place', 'mis-', 'pre-', 'non-', 'pre'], ['not obey', 'obey', 'dis-', 'mis-', 'pre-', 'pre'], ['eat too much', 'eat', 'over-', 'mis-', 'pre-', 'pre'],
     ['sleep too long', 'sleep', 'over-', 'mis-', 'pre-', 'pre'], ['pay before', 'pay', 'pre-', 'mis-', 'over-', 'pre'], ['go out of sight', 'appear', 'dis-', 'mis-', 'pre-', 'pre'],
     ['behave badly', 'behave', 'mis-', 'dis-', 'pre-', 'pre'], ['take apart what was joined', 'connect', 'dis-', 'mis-', 'pre-', 'pre'], ['see before', 'view', 'pre-', 'dis-', 'mis-', 'pre'],
-    ['silly talk that makes no sense', 'sense', 'non-', 'dis-', 'pre-', 'pre'], ['cook too long', 'cook', 'over-', 'pre-', 'mis-', 'pre'], ['lead the wrong way', 'lead', 'mis-', 'dis-', 'pre-', 'pre'],
-    ['not trust', 'trust', 'dis-', 'pre-', 'over-', 'pre'], ['count wrong', 'count', 'mis-', 'pre-', 'non-', 'pre'], ['not please', 'please', 'dis-', 'mis-', 'pre-', 'pre']
+    ['silly talk that makes no sense', 'sense', 'non-', 'over-', 'pre-', 'pre'], ['cook too long', 'cook', 'over-', 'pre-', 'mis-', 'pre'], ['lead the wrong way', 'lead', 'mis-', 'dis-', 'pre-', 'pre'],
+    ['not trust', 'trust', 'dis-', 'pre-', 'over-', 'pre'], ['count wrong', 'count', 'mis-', 'pre-', 'non-', 'pre'], ['not loyal', 'loyal', 'dis-', 'mis-', 'pre-', 'pre']
   ],
   P3: [
     ['full of help', 'help', '-ful', '-less', '-er', 'suf'], ['without help', 'help', '-less', '-ful', '-er', 'suf'], ['a person who teaches', 'teach', '-er', '-ful', '-ly', 'suf'],
@@ -163,7 +163,7 @@ var GT_BANK = {
     ['The test was *simple*, so everyone finished fast.', 'easy', 'hard', 'long', 'boring', 'everyone finished fast'],
     ['Chaim was *eager* to open his new book. He could not wait!', 'excited and ready', 'sad and slow', 'afraid', 'bored', 'He could not wait'],
     ['We heard a *faint* sound, so soft we could hardly hear it.', 'very quiet', 'very loud', 'very sweet', 'very fast', 'so soft we could hardly hear it'],
-    ['The *damp* towel was still a little wet.', 'a little wet', 'very dry', 'very warm', 'brand new', 'still a little wet'],
+    ['The *damp* towel had not dried all the way.', 'a little wet', 'very dry', 'very warm', 'brand new', 'had not dried all the way'],
     ['Reuven *gripped* the rope tightly so he would not fall.', 'held hard', 'let go', 'cut', 'threw', 'tightly so he would not fall'],
     ['The baby was *drowsy* and soon closed his eyes.', 'sleepy', 'hungry', 'noisy', 'angry', 'closed his eyes'],
     ['The sky grew *gloomy*, dark and gray before the rain.', 'dark and sad-looking', 'bright and sunny', 'blue and clear', 'hot', 'dark and gray'],
@@ -253,8 +253,8 @@ var GT_BANK = {
     ['wealthy', 'opp', 'poor', 'rich', 'busy', 'famous'], ['purchase', 'same', 'buy', 'sell', 'find', 'hold'], ['accept', 'opp', 'refuse', 'take', 'enjoy', 'share'],
     ['vacant', 'same', 'empty', 'full', 'dirty', 'new'], ['visible', 'opp', 'hidden', 'seen', 'bright', 'near'], ['scarce', 'opp', 'plentiful', 'rare', 'cheap', 'fresh'],
     ['assist', 'same', 'help', 'hinder', 'follow', 'teach'], ['timid', 'opp', 'bold', 'shy', 'calm', 'small'], ['hazard', 'same', 'danger', 'safety', 'puzzle', 'reward'],
-    ['maximum', 'opp', 'minimum', 'most', 'middle', 'total'], ['conceal', 'same', 'hide', 'reveal', 'find', 'keep'], ['conceal', 'opp', 'reveal', 'hide', 'cover', 'lose'],
-    ['humble', 'opp', 'proud', 'modest', 'kind', 'quiet'], ['inquire', 'same', 'ask', 'answer', 'argue', 'shout'], ['shallow', 'opp', 'deep', 'not deep', 'wet', 'narrow'],
+    ['maximum', 'opp', 'minimum', 'most', 'middle', 'total'], ['conceal', 'same', 'hide', 'reveal', 'find', 'paint'], ['conceal', 'opp', 'reveal', 'hide', 'cover', 'lose'],
+    ['humble', 'opp', 'proud', 'modest', 'kind', 'quiet'], ['inquire', 'same', 'ask', 'answer', 'argue', 'shout'], ['narrow', 'opp', 'wide', 'thin', 'tall', 'wet'],
     ['rapid', 'same', 'fast', 'slow', 'sharp', 'strong']
   ],
   R1: [

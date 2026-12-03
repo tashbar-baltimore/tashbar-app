@@ -7,7 +7,7 @@
 | Chapter (room) | What he does | Skill id | Masters? |
 |---|---|---|---|
 | 1 The Gate Hall | snap words: pick the sight word that fits the sentence, from look-alikes (was / saw, there / three) | READ.FLU.L02.01 | no (FLU is BOTH: evidence only) |
-| 2 The Scribe's Room | spelling patterns: pick the right spelling of the missing word (silent letters, soft c and g, -tion, doubling, drop the e) | READ.PHON.L03.03 | no (reading a spelling and choosing it are not the same: evidence only) |
+| 2 The Scribe's Room | spelling patterns: pick the right spelling of the missing word (silent letters, soft c and g, doubling, drop the e) | READ.PHON.L03.03 | no (reading a spelling and choosing it are not the same: evidence only) |
 | 3 The Workshop | word parts: build the key from two halves (un-, re-, pre-, dis-, mis-, non-; -ful, -less, -er, -able, -ness, -ly) | READ.VOC.L03.01 (un-, re-), READ.PHON.L04.01 (all parts) | yes (VOC and PHON are GAME units) |
 | 4 The Reading Room | clue words: a word in a short sentence, pick what it means (Grades 3-4, 5-6, 7-8 words) | READ.VOC.L04.01 | yes |
 | 5 The Hall of Mirrors | twin locks (same meaning) and mirror locks (opposite) | READ.VOC.L05.01 | yes |
