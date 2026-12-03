@@ -411,10 +411,17 @@ async function page(pg) {
    it, 20 gates), a decimal answer typed with the point, the lesson door after a powers-of-ten lesson. Faked from the REAL server's view. */
 function harbourView() {
   const store = { books: {}, props: {} }, rt = createRuntime({ store });
-  return JSON.parse(vm.runInContext('(function(){ var G = GC_GAMES.harbour; var v = gcView_(G, { lv: {}, days: {}, boss: {} }, "TEST-GH6", 6, "2026-12-03"); v.today = { cents: 0, cap: 2500, rounds: 0, ms: 0 }; return JSON.stringify(v); })()', rt.ctx));
+  return JSON.parse(vm.runInContext('(function(){ var G = GC_GAMES.harbour; var v = gcView_(G, { lv: {}, days: {}, boss: {} }, "TEST-GH6", 6, "2026-12-03"); v.today = { cents: 0, cap: 2500, rounds: 0, ms: 0 };'
+    + ' v.key = {}; v.levels.forEach(function (l) { v.key[l.id] = l.items.map(function (d) { return String(G.answer(l.id, d)); }); }); return JSON.stringify(v); })()', rt.ctx));
 }
 async function harbourPage(pg) {
-  const fails = [], view = harbourView();
+  const fs = require('fs'), path = require('path'), fails = [], view = harbourView();
+  /* the page's own answer for EVERY item of every level is the server's (the page marks right and wrong as he plays; a wrong op would mark right answers wrong) */
+  { let reg = null; const src = fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'GameHarbourUI.html'), 'utf8').replace(/^\s*<script>/, '').replace(/<\/script>\s*$/, '');
+    const ctx = { window: { TLGAME: { has: () => false, register: o => { reg = o; } } }, setInterval: () => 0, document: {}, Math, Number, String, JSON };
+    try { vm.runInNewContext(src, ctx); } catch (e) { fails.push('harbour: GameHarbourUI.html did not run: ' + e.message); }
+    if (reg) { let n = 0; const wrong = []; view.levels.forEach(l => l.items.forEach((d, i) => { n++; const a = String(reg.answer(l, d)); if (a !== view.key[l.id][i]) wrong.push(l.id + ' ' + JSON.stringify(d) + ': page ' + a + ', server ' + view.key[l.id][i]); }));
+      if (wrong.length) fails.push('harbour: the page and the server must agree on every answer (' + wrong.length + ' of ' + n + ' differ, e.g. ' + wrong.slice(0, 3).join('; ') + ')'); } }
   for (const vp of [{ width: 1366, height: 768 }, { width: 390, height: 844 }]) {
     await pg.setViewportSize(vp); const at = 'harbour page ' + vp.width + 'px: ';
     const r = await pg.evaluate(async (V0) => {
@@ -474,6 +481,8 @@ async function harbourPage(pg) {
           const pk = out.saves.find(x => x.mode === 'play'); if (!pk || !pk.answers.some(x => /\./.test(x.g))) bad('a decimal answer must reach the server with its point');
           TLGAME.close(); await sleep(100);
         }
+        /* the page's answer to the items he met is the server's */
+        out.saves.forEach(sv => sv.answers.forEach(x => { const l = V0.levels.find(q => q.id === x.lv); const k = l ? l.items.findIndex(d => JSON.stringify(d) === JSON.stringify(x.d)) : -1; if (k >= 0 && x.g === V0.key[x.lv][k] && x.ok === false) bad('a right answer was marked wrong on the page: ' + x.lv + ' ' + JSON.stringify(x.d)); }));
         /* 3. the door after a powers-of-ten lesson; none for a Grade 1 boy */
         const app = Q('#app'); const foot = document.createElement('footer'); foot.className = 'ob-foot'; app.appendChild(foot);
         A.res = { id: 'MATH.PV.L06.01', outcome: 'mastered' }; A.view = 'result'; await sleep(900);
@@ -489,4 +498,4 @@ async function harbourPage(pg) {
   return fails;
 }
 
-module.exports = { server, page };
+module.exports = { server, page, harbourPage };

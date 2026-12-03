@@ -11,7 +11,7 @@
 (function () {
   if (!window.TLGAME || window.TLGAME.has('harbour')) return;
   function clean(x) { return Number(Number(x).toFixed(6)); }
-  function calc(op, a, b) { return op === '+' ? clean(a + b) : op === '-' ? clean(a - b) : op === '×' ? clean(a * b) : op === '÷' ? clean(a / b) : op === 'f%' ? clean(a / b * 100) : clean(a / b); }
+  function calc(op, a, b) { return op === '+' ? clean(a + b) : op === '-' ? clean(a - b) : op === '×' ? clean(a * b) : op === '÷' ? clean(a / b) : op === 'f%' ? clean(a / b * 100) : op === 'f.' || op === '%.' ? clean(a / b) : NaN; }
   function sn(n) { return n < 0 ? '−' + (-n) : String(n); }   /* a minus sign a boy reads */
   function sp(n) { return n < 0 ? '(' + sn(n) + ')' : String(n); }   /* a negative number after a sign goes in brackets */
   function say(n) { return n < 0 ? 'negative ' + (-n) : String(n); }
@@ -169,7 +169,7 @@
     pad: { neg: true, dot: true },
     covers: /^(MATH\.PV\.L06\.01|MATH\.NUM\.L07\.0[13]|MATH\.FRAC\.L06\.02)$/,   /* the core's door at the end of these lessons: "Practice game: The Harbour Pilot" */
     words: { level: 'run', Level: 'Run', levels: 'runs', unit: 'gate', units: 'gates', Units: 'Gates', item: 'number', trail: 'harbour', build: 'Sail', builds: 'sails', built: 'sailed', crossed: 'Crate delivered!', higher: 'The harbour lights up!', rule: 'Each right number takes the boat through a gate. 20 gates bring the crate to the dock.' },
-    answer: function (lv, d) { var l = lvOf(lv); return calc(l ? l.op : '+', d[0], d[1]); },
+    answer: function (lv, d) { var l = typeof lv === 'string' ? lvOf(lv) : lv; return calc(l && l.op, d[0], d[1]); },   /* the core passes the level (with its op) */
     show: function (it) {
       var a = it.d[0], b = it.d[1], op = it.op;
       if (op === 'f%') return { pre: a + '/' + b + ' = ', post: ' %', text: a + '/' + b + ' = ?%', say: a + ' over ' + b + ' is what percent?' };
@@ -179,7 +179,7 @@
     },
     howTo: function (it) { var lv = lvOf(it.lv) || { op: it.op }; return { steps: steps(lv, it.d[0], it.d[1]).concat(['Now you try: ' + text(lv.op, it.d[0], it.d[1]) + '.']), example: example(it) }; },
     why: why,
-    hud: function (R) { var ch = (R && R.lv && (lvOf(R.lv) || {}).ch) || ''; var goal = { c1: 'Goal: bring the challah flour to the dock', c2: 'Goal: load the crane crates', c3: 'Goal: cross the Ice Channel', c4: 'Goal: ride the tide to the lighthouse' }[ch]; return goal && window.TLK ? TLK.pill('now', goal) : ''; },
+    hud: function (R) { var ch = (R && R.lv && (lvOf(R.lv) || {}).ch) || ''; var goal = { c1: 'Goal: bring the challah flour to the dock', c2: 'Goal: steer past the cranes', c3: 'Goal: cross the Ice Channel', c4: 'Goal: fill the tide gauge' }[ch]; return goal && window.TLK ? TLK.pill('now', goal) : ''; },
     endLines: function (s) { var l = []; if (s && s.stones != null) l.push(s.stones + ' of ' + (s.need || 20) + ' gates sailed.'); if (s && s.stones >= (s.need || 20)) l.push('The crate is on the dock!'); return l; },
     world: {
       mount: function (el, api) { V = W0(); V.reduce = !!api.reduce; V.flat = !!api.flat; C = document.createElement('canvas'); C.setAttribute('aria-hidden', 'true'); el.appendChild(C); X = C.getContext('2d'); size(); window.addEventListener('resize', size); V.raf = requestAnimationFrame(frame); },
