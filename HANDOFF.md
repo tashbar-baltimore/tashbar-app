@@ -1,4 +1,4 @@
-ROW: G-K2 · WORK BRANCH: claude/work-game-G-K2-1 · GATE REACHED: 1 (design v3 after review 2; third fresh review next; chapter 1 server banks drafted in src/GameStars.js)
+ROW: G-K2 · WORK BRANCH: claude/work-game-G-K2-1 · GATE REACHED: 1 (design v4 after review 3; fourth fresh review next; chapter 1 server banks A1-A6, 120 items, tests pass)
 
 DONE
 - Claimed G-K2 (lock claude/claim-game-G-K2, session https://claude.ai/code/session_012aQwkz9B1hYghUaQ3RKNTm).

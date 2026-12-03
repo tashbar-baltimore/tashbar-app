@@ -21,43 +21,43 @@ The Chumash ladder is the LK.CHU skills of the curriculum index (`src/Curriculum
 | 2 | LK.CHU.L02.03 | The ו in Front | A3 The hook ו | yes |
 | 3 | LK.CHU.L02.04 | Little Letters in Front | A4 ב ל כ מ ה in front | yes |
 | 4 | LK.CHU.L02.05 | Word by Word | A5 Word by word | yes (a word lit inside a short phrase, its meaning) |
-| - | LK.CHU.L02.06 | Who Said to Whom | - | no: who speaks to whom is reading the pasuk (LESSON); its talk words (וַיֹּאמֶר, וַיִּקְרָא, וַיְדַבֵּר) are meaning items in A5 and B4 |
-| 5 | LK.CHU.L03.01 | שֹׁרֶשׁ to Meaning | B1 Root lights | yes |
-| 6 | LK.CHU.L03.02 | His, Her, Their | B2 Tails: his, her, their | yes |
-| 7 | LK.CHU.L03.03 | Future Form, Past Meaning | B3 The flip ו | yes |
+| 5 | LK.CHU.L02.06 | Who Said to Whom | A6 Talk words | its word half only: the talk words (and said, called, spoke, saying, answered, commanded, asked, told); who speaks to whom is reading the pasuk and stays the LESSON |
+| 6 | LK.CHU.L03.01 | שֹׁרֶשׁ to Meaning | B1 Root lights | yes |
+| 7 | LK.CHU.L03.02 | His, Her, Their | B2 Tails: his, her, their | yes |
+| 8 | LK.CHU.L03.03 | Future Form, Past Meaning | B3 The flip ו | yes |
 | - | LK.CHU.L03.04 | Translate a Familiar Pasuk | - | no: the meaning of a pasuk (LESSON) |
 | - | LK.CHU.L03.05 | Tell the Perek | - | no: telling the story (LESSON) |
 | - | LK.CHU.L03.06 | Events in Order | - | no: the story's order (LESSON) |
-| 8 | LK.CHU.L03.07 | Chumash Words 100 | B4 Words 100 (1), B5 Words 100 (2) | yes |
+| 9 | LK.CHU.L03.07 | Chumash Words 100 | B4 Words 100 (1), B5 Words 100 (2) | yes |
 | - | LK.CHU.L03.08 | Answer From the Pasuk | - | no: answering from the pasuk (LESSON) |
 | - | LK.CHU.L04.01 | Break a Pasuk | - | no: the parts of a pasuk and what they say (LESSON) |
-| 9 | LK.CHU.L04.02 | All the Endings | C1 All the endings | yes |
-| 10 | LK.CHU.L04.03 | Who Is Doing It | C2 Who is doing it | yes |
-| 11 | LK.CHU.L04.04 | Familiar Words Alone | C3 Words alone | yes |
+| 10 | LK.CHU.L04.02 | All the Endings | C1 All the endings | yes |
+| 11 | LK.CHU.L04.03 | Who Is Doing It | C2 Who is doing it | yes |
+| 12 | LK.CHU.L04.04 | Familiar Words Alone | C3 Words alone | yes |
 | - | LK.CHU.L04.05 | Pasuk Then Rashi | - | no: Rashi (LESSON) |
 | - | LK.CHU.L04.06 | How Pesukim Connect | - | no: meaning across pesukim (LESSON) |
-| 12 | LK.CHU.L04.07 | Chumash Words 200 | C4 Words 200 (1), C5 Words 200 (2) | yes |
+| 13 | LK.CHU.L04.07 | Chumash Words 200 | C4 Words 200 (1), C5 Words 200 (2) | yes |
 | - | LK.CHU.L05.01 | Find Any Pasuk | - | no: finding a place in a sefer (LESSON) |
 | - | LK.CHU.L05.02 | A Full Aliyah | - | no: reading a whole aliyah (LESSON) |
-| 13 | LK.CHU.L05.03 | Mishkan and Korbanos Words | D1 Mishkan words, D2 Korbanos words | yes |
+| 14 | LK.CHU.L05.03 | Mishkan and Korbanos Words | D1 Mishkan words, D2 Korbanos words | yes |
 | - | LK.CHU.L05.04 | The Mitzvah in the Pasuk | - | no: the mitzvah a pasuk teaches (LESSON) |
 | - | LK.CHU.L05.05 | Repeated Sections | - | no: comparing sections (LESSON) |
 | - | LK.CHU.L05.06 | Summarise a Section | - | no: summarising (LESSON) |
-| 14 | LK.CHU.L06.01 | New Pesukim With שָׁרָשִׁים | D3 Find the shoresh | yes |
-| 15 | LK.CHU.L06.02 | שָׁרָשִׁים Missing a Letter | D4 The hidden letter | yes |
+| 15 | LK.CHU.L06.01 | New Pesukim With שָׁרָשִׁים | D3 Find the shoresh | yes |
+| 16 | LK.CHU.L06.02 | שָׁרָשִׁים Missing a Letter | D4 The hidden letter | yes |
 | - | LK.CHU.L06.03 | Bamidbar and דְּבָרִים | - | no: what the sefer tells (LESSON) |
 | - | LK.CHU.L06.04 | Count the Mitzvos | - | no: the mitzvos in a section (LESSON) |
 | - | LK.CHU.L06.05 | Who Is Speaking | - | no: who speaks in the pasuk (LESSON) |
-| 16 | LK.CHU.L06.06 | Chumash Words 400 | D5 Words 400 (1), D6 Words 400 (2) | yes |
+| 17 | LK.CHU.L06.06 | Chumash Words 400 | D5 Words 400 (1), D6 Words 400 (2) | yes |
 | - | LK.CHU.L07.01 | Every Rashi on a Section | - | no: Rashi (LESSON) |
 | - | LK.CHU.L07.02 | A Perek in His Own Words | - | no: explaining (LESSON) |
-| 17 | LK.CHU.L07.03 | The בִּנְיָן Tells the Meaning | E1 Binyan colours | yes |
+| 18 | LK.CHU.L07.03 | The בִּנְיָן Tells the Meaning | E1 Binyan colours | yes |
 | - | LK.CHU.L07.04 | Cross-References | - | no: meaning across the Torah (LESSON) |
 | - | LK.CHU.L07.05 | Themes of a Parsha | - | no: themes (LESSON) |
 | - | LK.CHU.L08.01 | Prepare a Perek Alone | - | no: preparing a perek (LESSON) |
-| 18 | LK.CHU.L08.02 | Onkelos Alongside | E2 Onkelos twins | yes |
+| 19 | LK.CHU.L08.02 | Onkelos Alongside | E2 Onkelos twins | yes |
 
-18 rungs, 25 levels. Each level uses only its own rung's words and endings plus earlier rungs' (a Words 200 level may show a ו or a ב in front, never a binyan). Rungs after L08.02 (meforshim, Ramban, Sforno, Sifsei Chachamim) are all LESSON. **Mastery:** LK.CHU is a **BOTH** unit, so (GAME-PLAN section 8, decision 2) the lesson check decides mastery: the game masters nothing (`masters` is empty, like The Word Tower's BOTH unit). It is the rung's practice (the repetition, the fluency) and every answer is evidence under the level's rung for his rebbe and the gap map; its levels hold every check kind of the rung (table below), so a boy who masters a level is ready for the rung's check. The meaning rungs never get a game and keep their practice.
+19 rungs, 26 levels. LK.CHU.L02.01 (Find the Place: finding a place in a sefer) comes before the game's first rung and is a LESSON skill, so the game starts at L02.02. Each level uses only its own rung's words and endings plus earlier rungs' (a Words 200 level may show a ו or a ב in front, never a binyan). Rungs after L08.02 (meforshim, Ramban, Sforno, Sifsei Chachamim) are all LESSON. **Mastery:** LK.CHU is a **BOTH** unit, so (GAME-PLAN section 8, decision 2) the lesson check decides mastery: the game masters nothing (`masters` is empty, like The Word Tower's BOTH unit). It is the rung's practice (the repetition, the fluency) and every answer is evidence under the level's rung for his rebbe and the gap map; its levels hold every check kind of the rung (table below), so a boy who masters a level is ready for the rung's check. The meaning rungs never get a game and keep their practice.
 
 
 **Two things the GAME-PLAN row lists that are not levels, and why:** sorting trop is Torah reading, which the HoS kept a lesson (2026-12-03, row G-K3). Building the Hebrew pasuk in order would move holy words around the screen (L3) and most pesukim of the early rungs contain the Name; instead, every rung whose check has an **order** question gets a trace item: he lights the stars of a phrase's English meaning in order and the line runs through them (below).
@@ -65,7 +65,7 @@ The Chumash ladder is the LK.CHU skills of the curriculum index (`src/Curriculum
 ## The sky: the constellations (fixed places, one family each)
 | Chapter | Ladder stretch | Constellations in his sky (each a family) | The new thing to DO |
 |---|---|---|---|
-| 1 The Six Days | L02.02-L02.05 (A1-A5) | six constellations across the sky from east to west, in the order of the days: Day 1 (light, darkness, evening, morning, day, night), Day 2 (sky dome, water), Day 3 (land, sea, grass, seed, tree, fruit), Day 4 (the lights, stars), Day 5 (birds, fish), Day 6 (animals, a person); a small cluster of **little front letters** (ו and; ב in; ל to; מ from; ה the) near the pole; the **talk words** (and said, and called, and spoke: the words of L02.06) beside them | **Aim and focus:** swing to the day the word was made on, then its star. A3-A4: first swing to the front letter's star (the little cluster), and the scope runs on to the word's star: one move, two stars, read as "and / the tree". |
+| 1 The Six Days | L02.02-L02.06 (A1-A6) | **The Beginning** low in the east (darkness and water: there before the first day, Bereishis 1:2), then six constellations east to west in the order of the days, each holding what was **made or named** on that day: Day 1 (light, day, night, evening, morning), Day 2 (sky dome, sky), Day 3 (land, sea, grass, seed, tree, fruit), Day 4 (the lights, stars), Day 5 (birds, fish), Day 6 (animals, a person); a small cluster of **little front letters** (ו and; ב in; ל to; מ from; ה the) near the pole; the **talk words** (said, called, spoke, saying, answered, commanded, asked, told: level A6) beside them | **Aim and focus:** swing to the day the word was made on, then its star. A3-A4: first swing to the front letter's star (the little cluster), and the scope runs on to the word's star: one move, two stars, read as "and / the tree". |
 | 2 Root Lights | L03.01-L03.07 (B1-B5) | **root families**: each shoresh is a constellation (אמר, קרא, ברא, ברך, עשה, ראה, היה ...), its words its stars; **the Endings** (his, her, their, them); **the Two Times** (it happened, it will happen) | **Trace to the root:** swing to the word's shoresh family; the line of light runs from the panel to its root. B2: the ending's star in the Endings. B3: the scope's brass ring turns to one of the Two Times. |
 | 3 The Long Watch | L04.02-L04.07 (C1-C5) | **the Doers** (I, you, he, she, we, they), more Endings (my, our, your, your-all), the Caravan words (family, home, road, city, food) | **Who tells it:** a new first step: the word's front letters and its last letters glow on the panel as two lenses (nothing moves; only the light changes); he taps the lens that tells who is doing it (the front: it will happen; the end: it happened), then swings to the doer's star. C3-C5: the stars carry no little pictures any more; he finds each by its place alone. |
 | 4 The Mishkan Sky | L05.03-L06.06 (D1-D6) | **the Menorah** (Mishkan things, gold) and **the Altar** (korbanos, white); root families with a weak letter; a small **Root Letters** cluster (נ, ה, י, ו) | **The hidden letter:** the word's shoresh has a letter that dropped out; he aims at that letter's fixed star, and the panel shows the whole shoresh. |
@@ -77,7 +77,7 @@ No constellation is a zodiac sign or named for one; every name is from Chumash o
 
 | Chapter | Round goal | Boss round |
 |---|---|---|
-| 1 The Six Days | light 20 stars; the six days glow one by one as he lights a star in each | **The Full Week:** light all six days in one round, a star from each day in turn |
+| 1 The Six Days | light 20 stars (the day families are named in the voice line: "made or named on which day?"); the six days glow one by one as he lights a star in each | **The Full Week:** light all six days in one round, a star from each day in turn |
 | 2 Root Lights | 6 in a row draws a root family's full branch | **The Great Tree:** every root family of the chapter, no misses twice on one root |
 | 3 The Long Watch | no lantern left dark: every miss fixed later in the round | **The Night Watch:** 20 words, the who-lens first every time, at speed |
 | 4 The Mishkan Sky | 8 in a row lights a branch of the Menorah | **The Lit Menorah:** all seven branches, Mishkan, korbanos and hidden letters mixed |
@@ -109,6 +109,7 @@ Check kinds from the curriculum index. sort = the aim's first step (the family);
 | L02.03 | pairs, order, sort, spotall, mc | A3 | front, aim, trace ("the third word: put its meaning in order": and / the / land), find (every word with the hook ו) |
 | L02.04 | mc, pairs, order, sort, spotall | A4 | front, trace, find, aim (sort by front letter) |
 | L02.05 | mc, pairs, order, sort, spotall | A5 | lit, trace ("build the start in English"), find, aim |
+| L02.06 (word half) | mc, pairs, order, sort, spotall | A6 | aim ("match the talk words to their meanings"), recall, find (every talk word), trace ("and answered / and said") |
 | L03.01 | mc, pairs, order, type, spotall | B1 | aim (root family), find (the word with the separate root), recall, trace (the steps: cover the front, cover the end, the three left: three fixed step stars lit in order) |
 | L03.02 | mc, pairs, order, type, spotall | B2 | aim (Endings), trace (the first words in English order), recall, find |
 | L03.03 | mc, sort, type, spotall, order, pairs | B3 | aim (Two Times = the sort "flip or no flip"), count ("how many words start with the flip?"), find, trace |
@@ -126,7 +127,7 @@ Check kinds from the curriculum index. sort = the aim's first step (the family);
 
 Each level's items: about half aim, the rest spread over its other kinds, so a round of 20 meets every kind of its rung (a test checks each level's kinds against this table).
 
-**The step-ring.** Order items about steps ("cover the front, cover the end, the three left", L03.01, L06.01) are not stars: they are on Reb Tuvia's brass step-ring beside the scope, a plain instrument, so the sky holds only words.
+**Phrase lamps.** A lit or trace item's English pieces ("and the land", "were finished") are a row of small lamps under the panel for that phrase only; the fixed sky holds only the word families. **The number pad** for count items is the core's pad on the brass panel, not in the sky. **The step-ring.** Order items about steps ("cover the front, cover the end, the three left", L03.01, L06.01) are not stars: they are on Reb Tuvia's brass step-ring beside the scope, a plain instrument with English labels only, so the sky holds only words.
 
 ## The story (a plot that moves only when he answers)
 The great star chart above the Study Hall guided every traveller home: the families who go up to Yerushalayim for Yom Tov read their road by it. One winter its ink faded and the roads went dark. **Reb Tuvia**, the old star-keeper, still has the brass telescope; every word of Chumash a boy truly knows lights one star again. Each round lights one stretch of road for a family on the way; each chapter's sky, finished, brings one group home in time for a Yom Tov (chapter 1 for Pesach, 2 for Shavuos, 3 and 4 for Sukkos, 5 the whole chart for the coming year). Opening: 8 seconds, skippable. A story moment per chapter: 12 seconds, skippable, read aloud, on the map screen. "Next time: ..." names the next stars.
