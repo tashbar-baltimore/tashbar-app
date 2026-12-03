@@ -8,7 +8,7 @@ DONE
 
 NEXT
 2. When G-KIT lands: the core inputs build (counting pegs), tag (hook tags), order (tap four in order) as one small core pull request with tests; free pad for the slip.
-3. Wait for G-KIT (the director, the world, the voice, gamecheck.js) before gate 2: the 30-second sample is the Quarry Wagons scene (design page, scene 1).
+2. Wait for G-KIT (the director, the world, the voice, gamecheck.js) before gate 2: the 30-second sample is the Quarry Wagons scene (design page, scene 1).
 
 DECIDED
 - Name The Builders' Yard; NO mentor (review 3: a mentor taking on a young builder is The Sky Bridges' story). He runs the yard's dispatch office; families move into the new quarter before Pesach; ends with the Beis Midrash's dedication.
@@ -23,6 +23,8 @@ DECIDED
 - B4 one right load until a several-answer tile input exists; L03.01 mastered by C1-C2; chapter 8 GEO rungs evidence only.
 
 OPEN
+- The answer clock after the voice lead is the kit's voice job (G-KIT part c, another session, active): not built here, to avoid a clash.
+- tests/lib/gameyard.js is not yet in tests/run.js: register it in the same pull request as the page (gate 3).
 - G-KIT not live: gates 2-3 wait for it.
 
 RUN
