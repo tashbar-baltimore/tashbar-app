@@ -84,10 +84,11 @@ export const AU = {
   lantern() { [784, 988, 1175, 1568].forEach((f, i) => this.tone(f, i * 0.09, 0.8, 0.1)); this.noise(0.8, 'highpass', 5000, 10000, 0.04, 0.1); },
   cricket() { for (let i = 0; i < 3; i++) this.tone(4200 + Math.random() * 300, i * 0.06, 0.04, 0.012, 'sine'); },
   /* a recorded clip (the rebbe's voice), if it is here.
-     One voice at a time: a clip waits for the one playing to end (never two sounds on top of each other); o.fresh = skip it if this same clip began less than that many seconds ago. */
+     One voice at a time: a clip waits for the one playing to end (never two sounds on top of each other), except a new gate's sound (o.cut), which plays at once (HoS 2026-12-03: "the sound is behind the runner"); o.fresh = skip it if this same clip began less than that many seconds ago. */
   clip(name, o) { const b = this.BUF[name]; if (!b || !this.ctx || this.muted) return false; const c = this.ctx, now = c.currentTime;
     if (o && o.fresh && this.lastClip === name && now - this.lastAt < o.fresh) return true;
-    try { const s = c.createBufferSource(), at = Math.max(now, (this.clipEnd || 0) + 0.25); s.buffer = b; s.connect(this.master); s.start(at); this.clipEnd = at + b.duration; this.lastClip = name; this.lastAt = at; return true; } catch (e) { return false; } },
+    if (o && o.cut && this.cur) { try { this.cur.stop(); } catch (e) { /* ended */ } this.clipEnd = 0; }   /* the new gate's sound never waits: it cuts the old one short */
+    try { const s = c.createBufferSource(), at = Math.max(now, (this.clipEnd || 0) + 0.25); s.buffer = b; s.connect(this.master); s.start(at); this.cur = s; this.clipEnd = at + b.duration; this.lastClip = name; this.lastAt = at; return true; } catch (e) { return false; } },
   clipLeft() { return this.ctx && this.clipEnd ? Math.max(0, this.clipEnd - this.ctx.currentTime) : 0; },
   decode(name, buf) { this.init(); if (!this.ctx) return; try { const p = this.ctx.decodeAudioData(buf, (b) => { this.BUF[name] = b; }, () => {}); if (p && p.catch) p.catch(() => {}); } catch (e) { /* missing */ } },
   /* MUSIC: each world its own tune (pad, bass, soft drum, melody); the Gold Rush and the Great Gate lift the key and the beat */

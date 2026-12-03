@@ -247,9 +247,9 @@ function nextGate(gap) {
   if (!RC.focus && !RC.fix && !RC.place && RC.n >= 1 && P.lane === RC.lastLane && z0 + 24 < P.z - 8) rock(z0 + 24, P.lane);
   RC.lastLane = P.lane; G.built = '';
   const kk = D.items[G.item] && D.items[G.item].kind === 'order' ? 'order' : G.kind, first = !RC.seenKind[kk]; RC.seenKind[kk] = 1;
+  /* the gate's sound first, at once, the moment the gate appears (HoS 2026-12-03: "the sound is behind the runner"); the English help line waits until it ends (VQ never talks over a recording) */
+  if (G.prompt && G.prompt.clip) { VQ.clear(); AU.clip(G.prompt.clip, { cut: true }); }
   const line = (kk === 'hear' || kk === 'look') && needClip(G) ? T.hearW : T[kk]; tip(line); if (first || RC.focus) say(line);
-  /* one voice at a time (HoS 2026-12-03: "the voice is a little bit double"): the new sound waits for the English line and for the last sound to end */
-  if (G.prompt && G.prompt.clip) { const c = G.prompt.clip; VQ.then(() => { if (RC && RC.cur === G && !G.answered) AU.clip(c); }); }
   hud();
 }
 /* each gate a different look, stronger as he goes (HoS 2026-12-03): a wooden fence, a plain wall, a sandstone wall with battlements, red rock,
