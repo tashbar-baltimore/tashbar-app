@@ -131,7 +131,7 @@
      right one; the doors are shuffled in the run. No recording needed (the readings are written, never spoken by a computer voice). */
   var W40SRC = [["כׇּל", ["kol", "kawl", "kal"], 0], ["בְּכׇל", ["bawchol", "b'chol", "b'chawl"], 1], ["וַיָּקׇם", ["vayawkawm", "vaykom", "vayawkom"], 2], ["וְכׇל", ["v'chol", "v'chawl", "vachol"], 0], ["מִכׇּל", ["mekol", "mikol", "mikawl"], 1], ["וַיָּמׇת", ["vayawmaws", "vayimos", "vayawmos"], 2], ["וַיָּרׇץ", ["vayawrotz", "vayawrawtz", "vayirotz"], 0], ["אׇהֳלוֹ", ["a Patach, ah", "a Kamatz Katan, short o", "a regular Kometz, aw"], 1], ["וַיָּשׇׁב", ["vayawshawv", "vayashuv", "vayawshov"], 2], ["לְכׇל", ["l'chol", "l'chawl", "lachol"], 0]];
   var W40 = W40SRC.map(function (c, n) { return add({ id: 'r.0301.' + n, kind: 'rule', he: c[0], name: c[1][c[2]], bins: c[1], bin: c[2], snd: 'R:0301' + n, step: 'LK.KRI.L03.01.a',
-    hook: 'The small Kamatz says a short o.', say: '', clip: '', checked: 'packs/KodeshMore.html LK.KRI.L03.01.a (the lesson\u2019s question and its options)' }).id; });
+    hook: 'The small Kamatz says a short o.', ask: 'Read it. Run through the door that reads it right.', say: '', clip: '', checked: 'packs/KodeshMore.html LK.KRI.L03.01.a (the lesson\u2019s question and its options)' }).id; });
 
   /* ---- WORLD 4, Tricky Dunes (part 2): the app's live "tricky spots" lessons (src/OneBiteDataKodesh.html, LK.KRI.L03.02.a-L03.06.a). Generated from the
      lessons' own SORT activities (each word and the rule-bin the lesson puts it in, in the lesson's own words) and their MATCH pairs (word + its sound).

@@ -860,7 +860,7 @@
   /* he can hear the rabbi's clip: the panel shows only 🔊. He cannot (sound off, muted, or the clip missing): the sound is written out, so the gate is still real reading, never a guess (audit 2026-12-01) */
   function needClipText(G1) { if (G1.prompt && G1.prompt.clip && BUF[G1.prompt.clip] && !AU.muted) return ''; return G1.prompt && G1.prompt.text || ''; }
   function gateSpeak(G1, g) { var stale = function () { return !RUN || g.crossed; }, it = D.items[G1.item];
-    var kk = D.items[G1.item] && D.items[G1.item].kind === 'order' ? 'order' : G1.kind, first = !RUN.seenKind[kk]; RUN.seenKind[kk] = 1; var line = (kk === 'hear' || kk === 'look') && needClipText(G1) ? T.hearW : T[kk];   /* the sound is written out (no clip to hear): say so */
+    var kk = D.items[G1.item] && D.items[G1.item].kind === 'order' ? 'order' : G1.kind, first = !RUN.seenKind[kk]; RUN.seenKind[kk] = 1; var line = it && it.ask ? it.ask : (kk === 'hear' || kk === 'look') && needClipText(G1) ? T.hearW : T[kk];   /* an item may carry its own ask (Kamatz Katan: pick the right reading, not a group) */   /* the sound is written out (no clip to hear): say so */
     if (first || RUN.focus) { tip(line); say(line, { stale: stale, drop: 1 }); } else tip(line);
     if (RUN.focus && G1.kind === 'mean') (G1.choices || []).forEach(function (c) { if (c.label && !/[\u0590-\u05FF]/.test(c.label)) say(c.label, { stale: stale }); });   /* Calm run reads each English meaning aloud (plain English words, never a sound spelling) */
     if (G1.kind === 'hear' || G1.kind === 'build' || G1.kind === 'look') hear(G1.prompt.clip, { stale: stale }); }
