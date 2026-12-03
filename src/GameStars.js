@@ -35,10 +35,10 @@ var GS_BANK = {
     ['recall', 'אוֹר', 'light', 'd1'], ['recall', 'יוֹם', 'day', 'd1'], ['recall', 'לַיְלָה', 'night', 'd1'], ['recall', 'שָׁמַיִם', 'sky', 'd2'],
     ['recall', 'אֶרֶץ', 'land', 'd3'], ['recall', 'עֵץ', 'a tree', 'd3'], ['recall', 'מַיִם', 'water', 'w'],
     ['trace', 'עֵץ · שָׁמַיִם · אוֹר', 'light|sky|a tree', 'made'],
-    ['trace', 'אֶרֶץ · יוֹם · שָׁמַיִם', 'day|sky|land', 'made'],
+    ['trace', 'שָׁמַיִם · יוֹם · אֶרֶץ', 'day|sky|land', 'made'],
     ['trace', 'שָׁמַיִם · לַיְלָה', 'night|sky', 'made'],
-    ['find', 'אוֹר · אֶרֶץ · יוֹם · עֵץ · לַיְלָה', '1,3,5', 'every word made or named on Day 1'],
-    ['find', 'עֵץ · אוֹר · אֶרֶץ · יוֹם', '1,3', 'every word made or named on Day 3'],
+    ['find', 'אוֹר · עֵץ · יוֹם · אֶרֶץ · לַיְלָה', '1,3,5', 'every word made or named on Day 1'],
+    ['find', 'עֵץ · יוֹם · אוֹר · אֶרֶץ', '1,4', 'every word made or named on Day 3'],
     ['find', 'יוֹם · שָׁמַיִם · לַיְלָה · אֶרֶץ', '2', 'every word made or named on Day 2']
   ],
   /* A2 The hook vav in front: and (LK.CHU.L02.03), on the seven words */
@@ -56,7 +56,7 @@ var GS_BANK = {
     ['find', 'וְאֶרֶץ · עֵץ · וְשָׁמַיִם', '1,3', 'every word with the hook ו (and) in front'],
     ['find', 'לַיְלָה · וְאוֹר · וּמַיִם', '2,3', 'every word with the hook ו (and) in front'],
     ['find', 'וְעֵץ · יוֹם', '1', 'every word with the hook ו (and) in front'],
-    ['find', 'מַיִם · וְלַיְלָה · אֶרֶץ · וְיוֹם · שָׁמַיִם', '2,4', 'every word with the hook ו (and) in front'],
+    ['find', 'מַיִם · וְיוֹם · אֶרֶץ · וְלַיְלָה · שָׁמַיִם', '2,4', 'every word with the hook ו (and) in front'],
     ['find', 'וְאוֹר · וְלַיְלָה · עֵץ · שָׁמַיִם', '1,2', 'every word with the hook ו (and) in front']
   ],
   /* A3 Little letters in front: the, in, to, from (LK.CHU.L02.04), on the seven words */
@@ -67,7 +67,7 @@ var GS_BANK = {
     ['front', 'הַמַּיִם', 'the water', 'ה', 'water'], ['front', 'בַּמַּיִם', 'in the water', 'ב', 'water'], ['front', 'הַלַּיְלָה', 'the night', 'ה', 'night'],
     ['front', 'בַּלַּיְלָה', 'in the night', 'ב', 'night'], ['front', 'בַּשָּׁמַיִם', 'in the sky', 'ב', 'sky'], ['front', 'מֵעֵץ', 'from a tree', 'מ', 'a tree'],
     ['trace', 'וְהָאָרֶץ', 'and|the|land', 'english'], ['trace', 'וְהַשָּׁמַיִם', 'and|the|sky', 'english'], ['trace', 'וְהַמַּיִם', 'and|the|water', 'english'],
-    ['find', 'הָאָרֶץ · בַּיּוֹם · מֵעֵץ · הַמַּיִם · לָאוֹר', '1,4', 'every word whose first letter is ה (the)'],
+    ['find', 'הָאָרֶץ · מֵעֵץ · בַּיּוֹם · הַמַּיִם · לָאוֹר', '1,4', 'every word whose first letter is ה (the)'],
     ['find', 'בָּאָרֶץ · הַיּוֹם · בַּמַּיִם · מֵעֵץ', '1,3', 'every word whose first letter is ב (in)']
   ],
   /* A4 Word by word (LK.CHU.L02.05): one word of a real phrase lit (only words taught by now); let there be, and there was, and said */
@@ -84,12 +84,12 @@ var GS_BANK = {
     ['lit', 'וּלְכָל עוֹף הַשָּׁמַיִם', 'the sky', '3'],
     ['lit', 'וְאֵד יַעֲלֶה מִן הָאָרֶץ', 'the land', '4'],
     ['aim', 'יְהִי', 'let there be', 'said'], ['aim', 'וַיְהִי', 'and there was', 'happened'], ['aim', 'וַיֹּאמֶר', 'and said', 'talk'],
-    ['trace', 'וַיְהִי · מַיִם', 'and there was|water', 'english'],
+    ['trace', 'וַיְהִי · אֶרֶץ', 'and there was|land', 'english'],
     ['trace', 'וַיְהִי · לַיְלָה', 'and there was|night', 'english'],
     ['trace', 'וַיְהִי · עֵץ', 'and there was|a tree', 'english'],
     ['find', 'וַיְהִי עֶרֶב וַיְהִי בֹקֶר יוֹם שְׁלִישִׁי', '1,3', 'every word that means "and there was"'],
     ['find', 'יְהִי · וַיְהִי · עֵץ · וַיְהִי · וַיֹּאמֶר', '2,4', 'every word that means "and there was"'],
-    ['find', 'אוֹר · לַיְלָה · יְהִי · וַיְהִי', '3', 'the word that means "let there be"']
+    ['find', 'וַיְהִי · עֵץ · יְהִי · לַיְלָה', '3', 'the word that means "let there be"']
   ]
 };
 (function () {

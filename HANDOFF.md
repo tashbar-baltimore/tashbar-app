@@ -1,4 +1,4 @@
-ROW: G-K2 · WORK BRANCH: claude/work-game-G-K2-1 · GATE REACHED: 1 (design v8 after review 7: no word pair from a pasuk with a Name, with a test; eighth fresh review next; chapter 1 = A1-A4, 80 items)
+ROW: G-K2 · WORK BRANCH: claude/work-game-G-K2-1 · GATE REACHED: 1 (design v9 after review 8: word-pair denylist made from the whole Tanach by tools/stars-runs.js; ninth fresh review next)
 
 DONE
 - Claimed G-K2 (lock claude/claim-game-G-K2, session https://claude.ai/code/session_012aQwkz9B1hYghUaQ3RKNTm).
@@ -21,4 +21,6 @@ OPEN
 - Kit B11 check must read the LK ladder from the curriculum index (tell G-KIT).
 
 RUN
+- node -e 'console.log(require("./tests/lib/gamestars.js").server())'   (the game's server checks)
+- node tools/stars-runs.js <OSIS Tanach folder>   (after any bank change: copy its output into RUNS in tests/lib/gamestars.js; the Tanach text is never stored here; the Open Scriptures Hebrew Bible wlc/ folder works)
 - (no game checks yet; the kit's tests/lib/gamecheck.js is not on main)
