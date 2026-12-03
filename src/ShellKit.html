@@ -102,6 +102,11 @@ function css(){ if(document.getElementById('shk-css')) return; const s=document.
 :is(#sh-home,.shk-page,.shk-pop,.ycn) .shk-ledge.open .tlk.tlk-tile.shk-more{display:none}
 .shk-tag.yclocked{opacity:.6;cursor:default}
 /* his money and the clock (Esti 2026-11-29): two matching clear glass chips, a dollar sign and a clock face, easy to read, not big */
+.shk-page.shk-host{display:flex;flex-direction:column;overflow:hidden}
+.shk-host>.shk-top{flex:none;position:relative}
+.shk-host>.shk-body{flex:1 1 auto;min-height:0;width:100%;max-width:none;padding:0;display:flex;flex-direction:column}
+.shk-host .shk-plaque h1 small{display:block;font-size:13px;font-weight:700;color:#4B4778;letter-spacing:0}
+.shk-host .shk-plaque{min-width:0}.shk-host .shk-plaque h1{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .shk-chips{display:inline-flex;align-items:center;gap:8px;margin-left:auto}
 .shk-cap{display:inline-flex;align-items:center;gap:8px;height:44px;box-sizing:border-box;padding:0 14px 0 5px;border-radius:22px;background:rgba(255,255,255,.94);box-shadow:0 4px 14px rgba(30,27,75,.18),inset 0 0 0 1.5px rgba(30,27,75,.08);white-space:nowrap}
 .shk-cap .shk-clock,.shk-cap .shk-cash{display:inline-flex;align-items:center;gap:6px}
@@ -136,7 +141,7 @@ body.shk-on #tlclock,body.shk-on #tlcash,body.shk-on .shm-badge,body:has(.shk-le
 .shk-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
 .tlk.tlk-tile.shk-tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;min-height:140px;padding:14px 16px;box-sizing:border-box}
 .shk-tile .shk-ic{width:64px;height:64px;object-fit:contain;font-size:46px;line-height:64px;filter:drop-shadow(0 4px 6px rgba(30,27,75,.18))}
-body.shk-on #tl-tourhint,body.shk-on #bbx-door,body.shk-on #clab-door,body.shk-on #pr-av,body.shk-on #ohsky{display:none!important}
+body.shk-on #tl-tourhint,body.shk-on #pr-av,body.shk-on #ohsky{display:none!important}
 .shk-tile b{font-size:19px}.shk-tile small{font-size:16px;opacity:.85}
 .shk-fly .shk-l{transform-origin:50% 55%}
 .shk-fly.go .shk-f1{animation:shk-f1 var(--d) cubic-bezier(.45,0,.25,1) both}
@@ -347,6 +352,14 @@ function body(id,html){ const el=document.getElementById('shk-'+id); const b=el&
 function close(id,how){ const i=id?stack.map(s=>s.id).lastIndexOf('shk-'+id):stack.length-1; if(i<0) return; const s=stack.splice(i,1)[0], el=document.getElementById(s.id);
  const fin=()=>{ if(el) el.remove(); mark(); try{ s.o.onClose&&s.o.onClose(how||''); }catch(e){ console.error('SHK close',e); } };
  if(how==='home'&&el&&el.classList.contains('shk-page')) fly('k',fin); else fin(); }
+/* A HOST PAGE (one-door cleanup, 2026-12-03): a full shell page (the house and Back on the left, the plaque, the clock and his money) whose body is
+   handed to an activity that keeps its own engine (Kodesh Quest, Block Builders, the Chumash & Timeline Lab). The activity draws only inside
+   h.body (it fills the page under the top), names itself with h.title(text, small), and sets what Back does with h.back(fn) (none: Back closes
+   the page and he is where he came from). The house closes the page and flies home; o.onClose(how) lets the activity save. Nothing else on top. */
+function host(o){ o=o||{}; const P={id:o.id,world:o.world,scene:o.scene,title:o.title,icon:o.icon,back:true,cls:'shk-host'+(o.cls?' '+o.cls:''),body:'',onClose:o.onClose};
+ let backFn=null; P.onBack=()=>{ if(backFn) backFn(); else close(o.id,'back'); };
+ const el=page(P), b=el.querySelector('.shk-body'), h1=el.querySelector('.shk-plaque h1');
+ return {el,body:b,title(t,sm){ if(h1) h1.innerHTML=esc(t||'')+(sm?`<small>${esc(sm)}</small>`:''); el.setAttribute('aria-label',t||''); },back(fn){ backFn=typeof fn==='function'?fn:null; },close(how){ close(o.id,how||''); }}; }
 function closeAll(){ while(stack.length){ const s=stack.pop(), el=document.getElementById(s.id); if(el) el.remove(); try{ s.o.onClose&&s.o.onClose('all'); }catch(e){} } mark(); }
 /* an icon: the picture when it is in the library; a picture still on order shows the place's emoji (fb) instead of its name */
 const ic=(n,fb)=>has(n)?img(n,'shk-ic'):`<span class="shk-ic" aria-hidden="true">${esc(/^yc[bw]-/.test(String(n))?(fb||'⭐'):n)}</span>`;
@@ -375,7 +388,7 @@ function unplace(id){ const i=PL.findIndex(x=>x.id===id); if(i>=0) PL.splice(i,1
    ONE DOOR (HoS approval 2026-12-01, docs/ONE-DOOR.md): the home has ONE Start and four doors (My learning, My money, Me, Free time);
    everything else lives inside one of them: Torah Tracks, My Library, the Workshop and the Arena in My learning ('map'); Talk to my Rebbe and
    Olam Haba in Me ('profile'). Free time flies him to the Golden City, where the Game Pavilion, the Store and the Canteen live. The parent page draws them with SHK.inside(parent). */
-const INSIDE={trophies:'profile',music:'profile',passport:'map',library:'map',workshop:'map',arena:'map',talk:'profile',olamhaba:'profile',crew:'home'};   /* crew: a crew boy's card sits on the home under his day (SHK.crewCard) */
+const INSIDE={blockbuilders:'workshop',chumashlab:'workshop',kq:'games',trophies:'profile',music:'profile',passport:'map',library:'map',workshop:'map',arena:'map',talk:'profile',olamhaba:'profile',crew:'home'};   /* crew: a crew boy's card sits on the home under his day (SHK.crewCard) */
 function places(world){ return PL.filter(d=>(!world||W(d.world)===world)&&!INSIDE[d.id]&&val(d.show,true)!==false); }
 /* is this place there for this boy (wherever it lives: on the home or inside another place) */
 function shown(id){ const d=PL.find(x=>x.id===id); return !!d&&val(d.show,true)!==false; }
@@ -444,6 +457,6 @@ try{ if(typeof SND!=='undefined'&&SND&&typeof SND.t==='function'){
   f.frequency.setValueAtTime(320,t); f.frequency.exponentialRampToValueAtTime(1600,t+.45); f.frequency.exponentialRampToValueAtTime(520,t+.9); g.gain.value=.07; s.connect(f); f.connect(g); g.connect(c.destination); s.start(t); }catch(e){} };
  if(!SND.chime) SND.chime=function(){ try{ if(window.TLK&&TLK.sfx&&TLK.sfx('star')) return; }catch(e){} [784,1175,1568].forEach((f,i)=>this.t(f,.5,'sine',i*.07,.045)); };
 } }catch(e){}
-window.SHK={ledge,placeTag,inside,shown,cash,clock,chips,shatter,get landed(){ return landed; },ART,has,img,pic,scene,esc,page,pop,body,close,closeAll,fly,place,unplace,places,tile,go,mark,openLesson,on,grade,young,money,call,ic,workDone,get reduce(){ return REDUCE; },get open(){ return stack.map(s=>s.id.replace(/^shk-/,'')); }};
+window.SHK={host,ledge,placeTag,inside,shown,cash,clock,chips,shatter,get landed(){ return landed; },ART,has,img,pic,scene,esc,page,pop,body,close,closeAll,fly,place,unplace,places,tile,go,mark,openLesson,on,grade,young,money,call,ic,workDone,get reduce(){ return REDUCE; },get open(){ return stack.map(s=>s.id.replace(/^shk-/,'')); }};
 })();
 </script>

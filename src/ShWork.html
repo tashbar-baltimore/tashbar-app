@@ -318,7 +318,7 @@ function say(t){ if(W.say){ stopSay(); return; } try{ const u=new SpeechSynthesi
    - 'panel' a subject or track outside his map (Limudei Kodesh, Science, Electives, Fact Finders, Spark Path, Computer Town, Life & Money,
              Social Studies, B'Simcha, Hashem Moments, the Kindergarten to Grade 6 packs, Algebra Ascent, Practice Again, Daily Mix ...)
    - 'place' a card that belongs to another new-shell place (Mistake Detective and Kodesh Quest: the Game Pavilion; Talk to my Rebbe; the school goal: Me) */
-const PLACE_CARDS={mdcard:'games',kkcard:'games',trcard:'talk',sgoal:'profile'};
+const PLACE_CARDS={mdcard:'games',trcard:'talk',sgoal:'profile'};
 const txt=e=>e?(e.textContent||'').replace(/\s+/g,' ').trim():'';
 const txtSp=e=>e?[...e.childNodes].map(n=>(n.textContent||'').replace(/\s+/g,' ').trim()).filter(Boolean).join(' · '):'';
 function fire(b){ const id=b.getAttribute('data-id'), go=[...b.attributes].find(a=>/^data-/.test(a.name)&&a.name!=='data-id'&&a.value==='go');

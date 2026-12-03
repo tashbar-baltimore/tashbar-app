@@ -31,6 +31,11 @@ const GONE = [
   ,{ files: ['MiddleSchoolPage.html'],
     code: [[/function msDoGet_\(|msDoGet_\(e\)/, 'the old teacher page route (msDoGet_)'], [/p\.staff === '1' && p\.old === '1'|\?ms=1&staff=1&old=1/, 'a link to the old teacher page (?ms=1&staff=1&old=1)'],
       [/function (msSignIn|msEvidence|msReset|msSetRange|msPhotoList|msPhotoMark)\(/, 'a server call only the old teacher page used']] }
+  /* 9. the old full-screen frames of Kodesh Quest, Block Builders and the Chumash & Timeline Lab (each opens in a shell page now: SHK.host in ShCity.html)
+     and their floating doors over the old home and map */
+  ,{ code: [[/ov\.className='kkov'|class="kkcard"|window\.tlKinderKriyah\s*=|window\.tlKQNodes\s*=/, 'the old Kodesh Quest pop-up, home card and land buttons (KinderKriyah.html)'],
+      [/X\.openBook\s*=|d\.id='bbx-door'|class="bbx-top"|body\.bbx-open>/, 'the old Block Builders frame, its dark top bar and the floating Workbook button'],
+      [/X\.openLab\s*=|d\.id='clab-door'|class="clab-top"/, 'the old Chumash Lab frame, its top bar and the floating Lab button']] }
 ];
 module.exports = function () {
   const root = path.join(__dirname, '..', '..'), fails = [], oks = [];
