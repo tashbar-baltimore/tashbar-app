@@ -11,7 +11,7 @@ DONE
 - Chapter 3 review 1 REJECT fixed: 'and He rested' (not 'He rested'); מְלַאכְתּוֹ no longer a star in The Seventh Day (it is 'his or its' in B2); 'your (one person)' and 'your (all of you)', the lesson's own words; שָׁמָעְנוּ spelled as the lesson spells it. B3 and B5 fixes PASSED. Review 2 of C1-C3: content sound; spellings now as the lessons write them (תִּתֶּן, אֶעֱזׇבְךָ, בְנִי, בְשָׂרֵנוּ). Chapters 1-3 (A1-C3) reviewed.
 
 NEXT
-1. Chapters 1-3 banks are done and reviewed.02-L04.04) against src/OneBiteDataKodesh.html. C4-C5 (LK.CHU.L04.07, Chumash Words 200) wait: that lesson has no data yet in OneBiteDataKodesh.html, so there is no taught list to build from. Then chapter 4 (D1-D6, L05.03-L06.06) the same way.
+1. Banks A1-C3 (chapters 1-3, L02.02-L04.04) are done and reviewed. Later banks wait for their lessons: no lesson data yet for LK.CHU.L04.07 (C4-C5) or L05.03-L06.06 (chapter 4) in src/OneBiteDataKodesh.html; when one lands, add its TAUGHT row first, then items, stars-runs, a fresh review.
 2. Gate 2 (30-second sample of the observatory roof scene) once the kit's world exists (G-KIT NEXT 2-3: tools/game-kit/src/stage.js, director, voice, three.js in web/vendor/). Use the kit; never a private copy. Then src/GameStarsUI.html (TLGAME.register id 'stars', input from the kit), tools/screens/star-chart.js look harness.
 3. GK_REGIONS 'study' games: add 'stars' only in the game's pull request (gate 6, label hold).
 
