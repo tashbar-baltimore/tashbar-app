@@ -18,6 +18,12 @@ THE ONE LINE: a boy chooses to play it in his free time, and after 8 minutes he 
 2. EVERY GAME SITS ON THE SKILL LADDER. Each game level drills ONE ladder rung (a skill id from src/Placement.js), placed right after that rung's teaching lesson. When the lesson ends, he lands straight in a round on that rung. His today's list, Independent Study, the teacher's assignments, review and the Game Pavilion all open the same game. The game takes the place of a line on his list; it never adds one.
 3. A REAL GAME, NOT A WORKSHEET IN A COSTUME. The answer IS the move: the right fact lays the stone, the right word switches the train. If you could swap in trivia questions and the game would still work, it is the wrong design.
 4. EVERY GAME IS ITS OWN GAME. A different kind of play (driving, sailing, skiing, building, running a shop or a kitchen, solving a case, a rescue, a flight), a different place (a town, a harbour, a station, a kitchen, space, not only fields and mountains) and a different story (a race, a case, a place to build up, a delivery in time). Never a live game with a new background.
+2b. THE GAME MIRRORS THE LADDER, RUNG BY RUNG (HoS 2026-12-03: "the game should be built in a very educationally clear sequential order ... skills in the game are built one on top of the next, and it should mirror our skill ladder ... we're just really mirroring that"). We already built the ladder (src/Placement.js and the subject ladders, in teaching order); a game copies it, it never invents its own order.
+ - The game's levels are the ladder's rungs in the ladder's order: one rung per level, or a few levels for one rung, in order. Each level's name says which rung it practises.
+ - Each level uses only its own rung and the rungs before it, never a skill from a later rung. A boss round mixes only rungs he has already passed.
+ - A level opens when he has passed the rung before it (in the game or in the lesson). His place in the game follows his place on the ladder.
+ - No rung is skipped: every rung between the game's first and last is in the game, or the design page says why it is not (for example "taught only: no practice needed").
+ - A chapter is one stretch of the ladder (for example Grade 3 operations), so finishing a chapter means he climbed that part of the ladder.
 5. NEVER REPETITIVE INSIDE THE GAME EITHER. A round moves through different scenes (for example: gates, stepping stones over a pool, a market, a cave, a bridge, then the palace). Something new happens at least every 15 seconds, and no two runs are the same. Each chapter adds a new thing to DO, tied to the next rung. Chapter 1 is not chapter 6 with other numbers.
 
 =====================================================================
@@ -32,6 +38,7 @@ B6  NOTHING UNFINISHED: no grey boxes, placeholder shapes, missing textures, mis
 B7  SMOOTH ON A SLOW CHROMEBOOK: a steady 30+ frames a second with the CPU slowed 4 times, or the game drops to its flat version by itself. First play loads in under 3 seconds; the game's own files under 3 MB.
 B8  PROGRESS HE IS PROUD OF: a map that fills in, chapters, a boss round per chapter (mixed, at speed), personal bests, three stars per round, and "Next time: ..." at the end. New places open by MASTERY, never by money, luck or tapping a lot.
 B9  A STORY THAT MOVES ONLY WHEN HE ANSWERS: an opening of 10 seconds or less, skippable; a story moment per chapter of 15 seconds or less, skippable. Bright, calm, strong; cool for boys 9-14; never babyish, dark or violent.
+B11 LADDER ORDER: every level's skill is a real rung, the levels run in the ladder's order with none skipped, and no level uses a later rung (2b). A script compares the game to the ladder.
 B10 MATCHES WHAT THE HoS APPROVED: every scene still looks like its approved picture (Part 4, gate 2).
 
 SILLY, NEVER: random prizes, loot boxes, ad-style pop-ups, flashing that hides the skill, characters that talk down to him, a game that plays itself, a timer while he is still getting answers wrong.
@@ -56,18 +63,18 @@ GATE 0. THE KIT EXISTS (once, for all games; board row G-KIT; done before any ot
   a. THE DIRECTOR: chains different scenes (about 30 seconds each, 6-8 in a run), never the same order twice, a question always on screen (B1).
   b. THE WORLD: the shared 3D engine (three.js served from our own site), one matching set of models, the camera, the flat version and "reduce motion".
   c. THE VOICE: recorded or read-aloud lines, timed before the answer (B5).
-  d. THE CHECKS (tests/lib/gamecheck.js), run on every pull request against every game: B1, B3, B4, B5, B6, B7 and B10 measured by a simulated boy in a real browser, plus answer-key correctness and server pay. A game cannot go live while any check fails.
+  d. THE CHECKS (tests/lib/gamecheck.js), run on every pull request against every game: B1, B3, B4, B5, B6, B7, B10 and B11 measured by a simulated boy in a real browser, plus answer-key correctness and server pay. A game cannot go live while any check fails.
  With the kit, a new game is mostly new content: its world, scenes, story, levels and items.
  THE LOOK IS CHOSEN ONCE, BY THE HoS, BY SEEING IT: the kit's first pull request makes two 30-second samples of the same scene, side by side (a real 3D world from one matching model set, and a painted world for one fixed camera). The HoS picks one; every game uses it. Label that pull request "hold" until he picks.
 
 GATE 1. THE DESIGN PAGE (one hour at most): docs/games/designs/<row>.md
- - the rungs (skill ids, in ladder order) and the lesson each one follows;
+ - the rungs, copied from the ladder in its order (skill id, rung name, the lesson that teaches it) and the level or levels for each; any rung left out, and why;
  - the mechanic in one sentence: how the answer IS the move;
  - how it differs from every live and claimed game: kind of play, place, story shape;
  - the scenes (at least 8 different ones) and each chapter's new thing to DO;
  - one round second by second, and the answers per minute you expect;
  - every item kind, with how you checked its answer.
- A fresh reviewer agent checks the page against Parts 1-3 and the TASTE LIST (Part 5) before you build. It must reject a lookalike, a rung mix-up, or a mechanic where the skill is not the move.
+ A fresh reviewer agent checks the page against Parts 1-3 and the TASTE LIST (Part 5) before you build. It must reject a lookalike, a level out of ladder order, a skipped rung, or a mechanic where the skill is not the move.
 
 GATE 2. THE 30-SECOND SAMPLE: one scene, fully finished (real art, sound, voice, feel), playable at both sizes.
  A fresh reviewer plays it as a boy and scores it (Part 4, review brief). When every score is 4 or 5, its pictures become the game's APPROVED PICTURES (B10): the look every later scene must match. Build no more until the sample passes.
