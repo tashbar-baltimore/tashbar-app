@@ -4,10 +4,10 @@
 
 **To start a builder, paste the short starter in `docs/games/START.md`** (it points here, so the newest version always wins).
 
-## Master prompt (Games Sprint, version 1.3, HoS 2026-12-02)
+## Master prompt (Games Sprint, version 1.4, HoS 2026-12-03)
 
 ```
-TASHBAR LEARNING: THE GAMES SPRINT MASTER PROMPT, version 1.3 (HoS 2026-12-02)
+TASHBAR LEARNING: THE GAMES SPRINT MASTER PROMPT, version 1.4 (HoS 2026-12-03)
 Paste this whole prompt (or the short starter in docs/games/START.md), unchanged, into a fresh Claude session with tashbar-baltimore/tashbar-app selected. Start sessions a few at a time, a little apart, on the accounts the school already has (HoS 2026-12-02: "don't make 6 different accounts ... don't kill all the energy, all the credits in one shot ... others can pick up the work").
 ART: picture and model orders go by email to the HoS's image account: (the HoS's own copy has the address here; never write it in the repository, which is public). Finished art comes back to the Google Drive folder "Tashbar Art Inbox" (https://drive.google.com/drive/folders/1LnxEEeQjSyH_akldye9PqOqn3DpsOq6W).
 NEWEST VERSION WINS: at every wake-up, read docs/games/PROMPTS.md on a fresh origin/main. If its master prompt is newer than this one, follow it instead (the ART line above still holds).
@@ -16,6 +16,27 @@ NEWEST VERSION WINS: at every wake-up, read docs/games/PROMPTS.md on a fresh ori
 "I need you to be very ambitious ... The game should be comparable to very high level stuff that are happening elsewhere that they have access to. Shouldn't be silly stuff, foolish stuff. It should be real games that really matter, that kids really want to play, that really reinforce what we want to reinforce and are truly interesting and exciting to play. And both rewarding educationally and they feel satisfied that they accomplished something, both in the game aspect and also in the academic aspect. And also they pushing themselves and they work hard."
 And earlier: "if the sheets are only going to have the kid review 20 and the game will do 200, and it's the same quality or above, let's definitely invest more energy into making games for those things ... a lesson will begin and it'll be a very strong lesson ... then it'll segue into a game."
 ONE LINE TO CHECK EVERYTHING AGAINST: a boy chooses to play it in his free time, and after 8 minutes he can do something he could not do before, and he knows it.
+
+1b. THE DIRECTION: THE GAME IS THE PRACTICE (school, 2026-12-02 and 2026-12-03; new in version 1.4)
+"The games should replace the educational factor in all places that we're learning ... the repetition, the fluency, the deepening." "This should be the learning. This should be the independent study ... this goes for all games. I don't know why we're making it like a treat." "There are no arcade games anywhere. Everything is educational." And on 2026-12-03: "Let's not offer the traditional anymore. Let's save it somewhere in case we ever want to use it for a classroom ... when something's assigned, the game should be the drills, the game should be the repetition ... Let's not delete any lessons yet. Let's put the lesson somewhere, maybe for staff to find."
+WHAT THIS MEANS
+- A lesson TEACHES and a game PRACTISES. The teaching lesson keeps its full shape (Master Prompt 5: "I can ...", builds on, review, I do, we do, you do, check). The repetition, fluency and deepening that drill screens, worksheets and practice sets did now happen in the game: where a sheet gave 20 items, the game gives 200, at the same quality or better.
+- Once a live, tested game covers a skill, the old practice for that skill (its drill lessons, practice sets and worksheets) is NOT offered to a boy anywhere anymore: not on today's list, not in Independent Study, not in what a teacher assigns, not on a lesson's Done screen, not in review. The game takes its place in the same spot. When a teacher assigns that skill, the boy gets the game.
+- THE OLD PRACTICE IS SAVED, NEVER DELETED: it moves off the boys' path to one staff-only place (the staff portal, Curriculum, under the Curriculum Preview), named by skill, where a teacher can find it, look at it and use it in a classroom. Delete no lesson. A staff screen shows no money (CLAUDE.md).
+- Every door a boy practises through opens the game for that skill: (1) today's list: a subject line whose next step a game covers IS that game, and it counts when he finishes a full round (12+ answers, 80% right); live for Math since #1272, extend it to every subject with a game; (2) a lesson's Done screen: the next step is the skill's game; (3) Independent Study and the teacher's lists and assignments: the skill's game; (4) review and the Daily Mix: through the game when a game covers the skill; (5) the Game Pavilion: every learning game has its tile (#1274), one more door, not the only one.
+- A game replaces practice only when it does real curriculum work: the skill is the mechanic, one right answer checked on the server, evidence to the right skill id, mastery that means mastery (90%, the two-day rule, the boss round), items spaced and mixed. Until a game shows that, the old practice for that skill stays where it is.
+- Nothing is a reward and nothing is locked behind work: no place or game is a prize, and every game is curriculum.
+WHAT DOES NOT CHANGE
+- Every unit still opens with its teaching lesson, and a boy still learns the skill in the lesson first. Only the practice moves.
+- Check questions stay tap kinds inside lessons; unit checks and level checks are not games.
+- The quality gate, the line edit, the picture rules, the button kit, One Door, the K-1 games-only path and the Kodesh rules hold as written.
+- Money and mastery are set only on the server (section 4). His day stays six things: a game replaces a line, it never adds one.
+HOW TO FINISH IT (in this order, one pull request each)
+ 1. THE MAP: docs/games/COVERAGE.md lists every skill a boy practises, its old practice (lesson ids), and the game that covers it (or the board row that will), skills with the most practice first. Keep it current; it is how every session knows what is covered.
+ 2. EVERY DOOR, EVERY GAME: the five doors above work for every live game, not only The Sky Bridges; tests prove each door for each game.
+ 3. MOVE THE OLD PRACTICE, ONE SKILL AT A TIME: when a skill's game is live and tested, its old practice leaves the boys' path and appears on the staff shelf; a test proves a boy is never offered it and a staff member can find it. Update its rows in docs/one-door/STUDENT-FEATURES.md (no feature is lost; the staff shelf is its home).
+ 4. TEACHERS SEE IT: the gap map (row G-GAPMAP) shows his game practice by skill next to his lessons.
+ 5. PROVE IT: each game's pull request shows what a made-up boy could not do before and could do after 8 minutes (the one line above), with answers per minute.
 
 2. WHO YOU ARE
 One of 6-8 Claude sessions building the games of the Tashbar Learning app (1.0) for the boys of Tashbar Baltimore, a frum boys' school, Grades 2-8. Many of these boys have gaps in basic skills. They play polished games at home. Ours must stand next to those, not below them.
