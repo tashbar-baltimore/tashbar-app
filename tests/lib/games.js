@@ -298,6 +298,47 @@ async function page(pg) {
             else { const et = Q('#tlg .tlg-panel').innerText; if (/bridge|stone/i.test(et) || !/Door open!|Door opened/.test(et)) bad('choices: the end card uses the game\'s words (got "' + et.replace(/\s+/g, ' ').slice(0, 160) + '")'); }
           }
           TLGAME.close(); await sleep(100);
+          /* 3b3. SPOT and BLOCKS (G-E4, docs/games/CORE-API.md): inputFor(item) picks the input per item. spot: every word of the document is a
+             big tap target plus a Clean key, the answer is the word's index or 'ok', a miss names the word he tapped and marks the right one;
+             blocks: he builds the answer from letter blocks (or the keyboard) and presses Check; a curly apostrophe counts as a straight one */
+          const ANS = it => (it.d[0] % 2) ? "can't" : ((it.d[0] + it.d[1]) % 4 === 3 ? 'ok' : String((it.d[0] + it.d[1]) % 4));
+          TLGAME.register({ id: 'inputtest', name: 'Input test', answer: (lv, d) => ANS({ d }), inputFor: it => (it.d[0] % 2) ? 'blocks' : 'spot',
+            spot: () => ['We', 'saw', 'dovid', 'today.'], blocks: () => ['c', 'a', 'n', "'", 't', 'x'],
+            show: it => ({ html: (it.d[0] % 2) ? 'We {in} go.' : 'Find it', say: 'input', long: true }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+          TLGAME.open('inputtest', { from: 'test' });
+          if (!(await waitFor(() => Q('#tlg [data-tlg="play"]')))) bad('inputs: the map did not open');
+          else {
+            tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+            let spotMiss = false, blocksSeen = false, spotSeen = false, g4 = 0;
+            while (TLGAME.state() && TLGAME.state().round && g4++ < 80) {
+              await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R4 = TLGAME.state().round; if (!R4) break;
+              if (R4.spot) {
+                spotSeen = true;
+                const words = document.querySelectorAll('#tlg .tlg-spot [data-tlg="s"]');
+                if (words.length !== 4 || !Q('#tlg .tlg-pad [data-s="ok"]') || Q('#tlg [data-tlg="k"]')) { bad('inputs: spot shows the 4 words as tap targets, a Clean key and no number pad'); break; }
+                if (parseFloat(getComputedStyle(words[0]).fontSize) < 40) bad('inputs: spot words must be at least 40 px (B4)');
+                if (!spotMiss) {
+                  spotMiss = true; const wrong = R4.item.a === '0' ? '1' : '0';
+                  tap('[data-tlg="s"][data-s="' + wrong + '"]');
+                  if (!(await waitFor(() => Q('#tlg .tlg-typed'), 1500)) || Q('#tlg .tlg-typed s').textContent !== ['We', 'saw', 'dovid', 'today.'][Number(wrong)] || !Q('#tlg .tlg-c-right')) bad('inputs: a spot miss names the word he tapped and marks the right one');
+                  await sleep(2400); continue;
+                }
+                tap('[data-tlg="s"][data-s="' + R4.item.a + '"]');
+              } else if (R4.blocks) {
+                blocksSeen = true;
+                if (document.querySelectorAll('#tlg .tlg-blocks [data-tlg="b"]').length !== 8) { bad('inputs: blocks shows 6 blocks, delete and Check'); break; }
+                tap('[data-tlg="b"][data-b="5"]'); tap('[data-tlg="b"][data-b="del"]');
+                ['0', '1', '2'].forEach(b => tap('[data-tlg="b"][data-b="' + b + '"]'));
+                document.dispatchEvent(new KeyboardEvent('keydown', { key: '’', bubbles: true })); document.dispatchEvent(new KeyboardEvent('keydown', { key: 't', bubbles: true }));
+                if (TLGAME.state().round.typed !== 'can’t') bad('inputs: blocks and keys build the answer (got ' + TLGAME.state().round.typed + ')');
+                tap('[data-tlg="b"][data-b="ok"]');
+              } else { bad('inputs: inputFor must choose spot or blocks'); break; }
+              await sleep(300);
+            }
+            if (!spotSeen || !blocksSeen) bad('inputs: one round must use both spot and blocks');
+            if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000))) bad('inputs: right spots and right blocks (a curly apostrophe too) must end the round');
+          }
+          TLGAME.close(); await sleep(100);
         }
         /* 3c. THE SKY BRIDGES GROWS (G-E1G): the trail map and Reb Ezra's chapter moment on the map; the River Gorge (3 in a row lifts the
            stones high and dry) and the High Falls (a gust at stone 6: 5 in a row ties the anchor ropes) react to his answers and report on the

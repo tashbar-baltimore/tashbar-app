@@ -59,6 +59,12 @@ TLGAME.register({
   show: function (item) { return { text: '7 × 8', say: '7 times 8' }; },   /* or { html: 'We {in} late.', say, long: true (a sentence: smaller, wraps), tag: 'Twin lock' }; html is the game's own escaped markup, {in} is where the answer goes */
   missSay: function (item) { return 'We were late.'; },   /* optional: what read-aloud says after a miss (default: "<say> is <answer>.") */
   words: { level: 'door', Level: 'Door', levels: 'doors', unit: 'lock', units: 'locks', Units: 'Locks', item: 'word', trail: 'tower', build: 'Open', builds: 'opens', built: 'opened', crossed: 'Door open!', higher: 'The tower wakes up!', rule: 'Each right key turns a lock. 20 locks open the door.' },   /* optional: the game's own words on the core's screens (default: The Sky Bridges' bridge, stone, fact, trail) */
+  /* inputs per item (G-E4, 2026-12-03): inputFor(item) returns 'pad' | 'choices' | 'spot' | 'blocks'.
+     spot: spot(item) gives the document's words; each word is a big tap target (40 px+) and a Clean key sits below; the answer is the word's
+     index as a string, or 'ok' for Clean; a miss names the word he tapped and rings the right one. words.clean names the Clean key.
+     blocks: blocks(item) gives up to 18 letter or mark blocks; he builds the answer (keyboard letters work too) and presses Check; the page
+     and the server count curly and straight quotes and apostrophes as the same (gcSame_) */
+  inputFor: function (item) { return 'spot'; }, spot: function (item) { return ['We', 'saw', 'dovid', 'today.']; }, blocks: function (item) { return ['c', 'a', 'n', "'", 't']; },
   pad: { neg: true, dot: true },                  /* optional (2026-12-03): a minus key (−) and a point key (.) on the pad, for integers and decimals; the page and the server both count the same number typed another way as right (".75" for 0.75, "7.0" for 7; gcSame_) */
   howTo: function (item) { return { steps: ['...', '...'], example: '...', pic: '' }; },   /* every item has a How to do it box */
   why: function (item) { return svgOrHtml; },   /* the picture shown for 2 s after a miss (array, number line, map) */
