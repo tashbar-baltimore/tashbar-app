@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Builders' Yard</title>
+<script src="assets.js"></script>
 __UIKIT__
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#f3e6cc;font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -10,12 +11,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:#f3e6cc;font-family:'T
 #slip.on{opacity:1;transform:translate(-50%,0) rotate(-1.5deg)}
 #slip small{display:block;font-size:13px;letter-spacing:.18em;color:#8a5a22;font-weight:800}
 #slipn{display:block;font-size:68px;line-height:1.05;font-weight:800;color:#2d1a08;font-variant-numeric:tabular-nums;letter-spacing:.04em}
-#why{position:fixed;top:128px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;opacity:0;transition:opacity .2s;pointer-events:none;align-items:center}
-#why.on{opacity:1}
-#why div{display:flex;gap:8px;align-items:center;white-space:nowrap}
-#why b{font-size:14px;letter-spacing:.08em;color:#8a5a22;text-transform:uppercase;width:92px;text-align:right}
-#why span{background:rgba(255,250,240,.94);border-radius:8px;padding:5px 12px;font-weight:800;font-size:19px;color:#3a2410;white-space:nowrap}
-#why span.off{background:#ffe2b0;box-shadow:inset 0 0 0 2px #e0902a}
+#slipn span{display:inline-block;min-width:.6em;text-align:center;transition:min-width .25s}
+#slip.help #slipn span{min-width:92px}
+#why{display:none;grid-template-columns:repeat(3,92px);justify-content:center;margin-top:-4px}
+#slip.help #why{display:grid}
+#why span{font-weight:800;font-size:15px;color:#8a5a22;padding:2px 0 4px;border-radius:6px}
+#why span.off{background:#ffe2b0;color:#7a3c00;box-shadow:inset 0 0 0 2px #e0902a}
 #ui{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;display:flex;align-items:center;gap:14px;opacity:.45;transition:opacity .3s;
   background:rgba(255,250,240,.9);border-radius:16px;padding:8px 12px;box-shadow:0 8px 22px rgba(60,40,20,.22)}
 #ui.open{opacity:1}
@@ -23,21 +24,20 @@ html,body{margin:0;height:100%;overflow:hidden;background:#f3e6cc;font-family:'T
 #ui .row{display:flex;align-items:center;gap:8px}
 #ui .lab{width:70px;font-weight:800;color:#3a2410;font-size:16px;line-height:1.05;text-align:right}
 #ui .lab small{display:block;font-weight:700;font-size:12px;color:#8a5a22}
-#ui .pegs{display:grid;grid-template-columns:repeat(10,40px);gap:4px}
-#ui .pegs .tlk{min-width:0;min-height:40px;width:40px;height:40px;padding:0;justify-content:center}
-#ui .pegs .tlk[aria-pressed=true]{box-shadow:0 0 0 3px #2f9a58}
-#end{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);display:none;flex-direction:column;gap:14px;align-items:center;background:rgba(255,250,240,.95);border-radius:18px;padding:20px 28px;box-shadow:0 12px 30px rgba(60,40,20,.3);font-size:22px;color:#3a2410}
+#ui .pegs{display:grid;grid-template-columns:repeat(10,46px);gap:4px}
+#ui .pegs .tlk{min-width:0;min-height:46px;width:46px;height:46px;padding:0;display:flex;align-items:center;justify-content:center}
+#ui .tally{width:34px;height:31px;display:block}
+#ui .pegs .tlk[aria-pressed=true]{box-shadow:0 0 0 3px #2f9a58;background:#eaf6ee}
+#end{white-space:nowrap;position:fixed;left:50%;top:66%;transform:translate(-50%,-50%);display:none;flex-direction:column;gap:14px;align-items:center;background:rgba(255,250,240,.95);border-radius:18px;padding:20px 28px;box-shadow:0 12px 30px rgba(60,40,20,.3);font-size:22px;color:#3a2410}
 #end.on{display:flex}
 @media (max-width:600px){#ui{left:6px;right:6px;transform:none;bottom:8px;padding:8px 6px;flex-direction:column;gap:8px}
  #ui .rows{flex-direction:row;gap:6px;width:100%}#ui .row{flex-direction:column;flex:1;gap:4px}#ui .lab{width:auto;text-align:center;font-size:14px}
- #ui .pegs{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;width:100%}#ui .pegs .tlk{width:auto;height:40px;min-height:40px}#ui .pegs svg{width:34px;height:30px}
- #slipn{font-size:54px}#why{top:110px}#why b{width:auto;font-size:11px}#why span{font-size:14px;padding:4px 7px}#why div{gap:4px}}
+ #ui .pegs{grid-template-columns:repeat(2,44px);justify-content:center;gap:4px}#ui .pegs .tlk{width:44px;height:44px;min-height:44px}#ui .tally{width:32px;height:29px}
+ #slipn{font-size:54px}#slip.help #slipn span{min-width:72px}#why{grid-template-columns:repeat(3,72px)}#why span{font-size:13px}#end{white-space:nowrap;padding:16px 20px;font-size:18px}}
 </style></head><body>
 <div id="stage"></div>
-<div id="slip"><small>ORDER</small><span id="slipn"></span></div>
-<div id="why"></div>
+<div id="slip"><small>ORDER</small><span id="slipn"></span><div id="why"></div></div>
 <div id="ui"></div>
 <div id="end"></div>
-<script src="assets.js"></script>
 <script src="yard.js"></script>
 </body></html>

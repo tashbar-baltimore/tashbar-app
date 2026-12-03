@@ -14,7 +14,7 @@ const scale = Number(sc || 1), { chromium } = require('playwright');
   const shots = { wide: [1366, 768], phone: [390, 844] }, report = {};
   for (const [name, [w, h]] of Object.entries(shots)) {
     const pg = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: scale }), errs = [];
-    pg.on('pageerror', (e) => errs.push(String(e))); pg.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
+    pg.on('pageerror', (e) => errs.push(String(e))); pg.on('requestfailed', (r) => errs.push('request failed: ' + r.url().slice(0, 90))); pg.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
     await pg.goto('file://' + path.resolve(dir, 'index.html') + '?auto=1&slow=' + SLOW + (extra ? '&' + extra : ''));
     /* each picture is taken a set time after a moment in the game's log (the same moment at any speed) */
     const L = () => pg.evaluate(() => (window.YARD ? window.YARD.log : []));
