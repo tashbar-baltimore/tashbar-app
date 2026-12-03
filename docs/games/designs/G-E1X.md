@@ -74,6 +74,7 @@ A run of 20 gates moves through 3-4 scenes of about 30 seconds (the kit's direct
 - **Count out the cents (D3):** the dollars of the price are already on the stall's tray (for $7.78, seven dollar notes); he lays out only the cents, in dimes and pennies, and the tray shows the cents he laid out; Check sends that number (78), the item's one answer.
 - **Fill to the mark (D1, D2) and step the boat (I1, I2):** a drag that snaps (to hundredths on the gauge, to whole steps on the depth line), with arrow keys and buttons for a boy who cannot drag. The value where it stops is the answer sent.
 - **Typed (every chapter's Storm Crossing, and a placement check):** the core's pad with its minus and point keys, as the lesson's check questions are typed.
+Details the inputs must get right: empty columns fill with 0 tiles as the load slides (56.4 × 100 lands as 5 6 4 0), and a 0 tile appears in the ones place for an answer under 1 (0.647), so the tiles always spell the answer. The gauge in D2 labels only the tenths (he counts the hundredth lines himself), and the tray in D3 never adds the dollars and cents together for him: neither ever shows the answer.
 These are added to the core (docs/games/CORE-API.md: a new `input` kind each), never a private copy in this game, after the kit (gate 0) lands.
 
 ## 5. One round, second by second (12-20 answers a minute)
@@ -104,6 +105,10 @@ Every answer is a plain number the pad can type (digits, one minus, one point, a
 - How to do it for every item: 2-3 steps for that kind of item and a worked example on other numbers; never the answer of his own item.
 - The core's picker keeps him at 80-90% right; a miss returns 3 and 8 items later; placement opens him at his rung.
 - Pay and mastery: only the server (src/GameCore.js). Mastery for PV and NUM: 90% at the target (5 s a number in Grade 5, 4 s from Grade 6) on two days, or the chapter's Storm Crossing.
+
+## 7b. Mastery and the old practice
+- Mastery counts the chapter's typed Storm Crossing, or 90% on two days at a target set per input (typed: 5 s a number in Grade 5, 4 s from Grade 6; slide, fill and step: the target is fixed from the gate 4 playtest, never faster than a boy can drag). The core's per-level target hook carries it.
+- PV.L06.01 and NUM.L07.01 are GAME units: when this game passes gate 6, their old practice moves to the staff shelf (Part 1, item 2), and docs/games/COVERAGE.md and docs/one-door/STUDENT-FEATURES.md are updated in that pull request. FRAC.L06.02 is a BOTH unit: the lesson keeps its own practice; the game adds practice and evidence but replaces nothing.
 
 ## 8. What waits for the kit (gate 0) and the HoS's look
 The world (3D or painted, the HoS picks), the director's scene chaining, the voice and the kit's checks. Until then the flat canvas harbour on the core (src/GameHarbourUI.html) is a working sketch only, for playtests; gate 2 (the 30-second finished sample) waits for the look.

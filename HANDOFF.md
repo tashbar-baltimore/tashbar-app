@@ -1,4 +1,4 @@
-ROW: G-E1X · WORK BRANCH: claude/work-game-G-E1X-1 · GATE REACHED: 1 (design page; gate-1 reviews 1 and 2 REJECTED and fixed; review 3 next)
+ROW: G-E1X · WORK BRANCH: claude/work-game-G-E1X-1 · GATE REACHED: 1 PASSED (fresh review 3, 2026-12-03; reviews 1-2 rejected and fixed)
 
 DONE:
 - Design page docs/games/designs/G-E1X.md in the master prompt 2.0 shape: rungs in ladder order, rungs left out and why, check-question coverage, 9 scenes, each chapter's new thing to DO, one round second by second, every item kind.
@@ -8,12 +8,12 @@ DONE:
 - Playtest of the earlier sketch: 15-36 answers a minute, 60 fps (also CPU 4x slow); pictures at commit 3110a2741 (docs/games/shots-G-E1X).
 
 NEXT:
-1. Gate 1: a fresh reviewer checks the design page against Parts 1-3 and docs/games/TASTE.md; fix what it finds.
-2. Then wait for gate 0 (row G-KIT: the kit and the HoS's look). Gate 2 = one finished 30-second scene (suggest the lock steps, chapter 1) in the chosen look, on the kit.
-3. Then the chapter mechanics of the design page (water level, crane arm, depth channel), the director's scenes, voice, gate 3-6.
+1. Wait for gate 0 (row G-KIT: the kit and the HoS's look). Gate 2 = one finished 30-second scene (suggest the lock steps, chapter 1) in the chosen look, on the kit.
+2. Then the new core inputs (slide the load, fill the gauge, step the boat, count the cents) as their own core pull request; then the chapter mechanics of the design page (water level, crane arm, depth channel), the director's scenes, voice, gate 3-6.
 
 DECIDED:
 - Its own game: piloting a boat (water level, load, depth), a harbour town, an Erev Shabbos delivery.
+- Moves (gate-1 design): fill to the mark (D1, D2), place buoys on a 0-1 ruler (scene 3), cents in dimes and pennies (D3), slide the load of digits along the place-value arm (K1-K5), step the boat on the depth line (I1, I2); the Storm Crossing boss is typed, like the lesson's check.
 - Rungs: FRAC.L06.02, PV.L06.01, NUM.L07.01 in that order. Dropped 2026-12-03 (prompt 2.0): the 2-digit mental math chapter (OPS.L05.03's check is 6-digit column work; facts are The Sky Bridges') and percents (MATH.ALG is a LESSON unit).
 - FRAC is evidence only (BOTH unit); PV and NUM master.
 - No pull request until gate 5; its first pull request carries "hold" until the HoS says yes (gate 6).
