@@ -49,8 +49,8 @@ var GT_BANK = {
     ['I want to come _!', 'too', 'to', 'two', ''],
     ['We walked _ the store.', 'to', 'too', 'two', ''],
     ['_ is at the door?', 'Who', 'How', 'Why', ''],
-    ['Put on _ coat.', 'your', 'you', 'yore', ''],
-    ['I _ a new book.', 'have', 'has', 'hove', '']
+    ['Put on _ coat.', 'your', 'you', 'yours', ''],
+    ['I _ a new book.', 'have', 'has', 'hive', '']
   ],
   T2: [
     ['Thank you _ much!', 'very', 'every', 'vary', ''],
@@ -91,8 +91,8 @@ var GT_BANK = {
   P2: [
     ['not agree', 'agree', 'dis-', 'mis-', 'pre-', 'pre'], ['spell wrong', 'spell', 'mis-', 'dis-', 'pre-', 'pre'], ['heat before', 'heat', 'pre-', 'dis-', 'mis-', 'pre'],
     ['not like', 'like', 'dis-', 'pre-', 'mis-', 'pre'], ['understand wrong', 'understand', 'mis-', 'dis-', 'pre-', 'pre'], ['not honest', 'honest', 'dis-', 'mis-', 'pre-', 'pre'],
-    ['the school for little ones, before kindergarten', 'school', 'pre-', 'dis-', 'mis-', 'pre'], ['with no stops', 'stop', 'non-', 'over-', 'mis-', 'pre'], ['a true book, not made up', 'fiction', 'non-', 'over-', 'pre-', 'pre'],
-    ['put in the wrong place and lose', 'place', 'mis-', 'pre-', 'non-', 'pre'], ['not obey', 'obey', 'dis-', 'mis-', 'pre-', 'pre'], ['eat too much', 'eat', 'over-', 'mis-', 'pre-', 'pre'],
+    ['school before kindergarten', 'school', 'pre-', 'dis-', 'mis-', 'pre'], ['with no stops', 'stop', 'non-', 'over-', 'mis-', 'pre'], ['a true book, not made up', 'fiction', 'non-', 'over-', 'pre-', 'pre'],
+    ['put in the wrong place', 'place', 'mis-', 'pre-', 'non-', 'pre'], ['not obey', 'obey', 'dis-', 'mis-', 'pre-', 'pre'], ['eat too much', 'eat', 'over-', 'mis-', 'pre-', 'pre'],
     ['sleep too long', 'sleep', 'over-', 'mis-', 'pre-', 'pre'], ['pay before', 'pay', 'pre-', 'mis-', 'over-', 'pre'], ['go out of sight', 'appear', 'dis-', 'mis-', 'pre-', 'pre'],
     ['behave badly', 'behave', 'mis-', 'dis-', 'pre-', 'pre'], ['take apart what was joined', 'connect', 'dis-', 'mis-', 'pre-', 'pre'], ['see before', 'view', 'pre-', 'dis-', 'mis-', 'pre'],
     ['silly talk that makes no sense', 'sense', 'non-', 'over-', 'pre-', 'pre'], ['cook too long', 'cook', 'over-', 'pre-', 'mis-', 'pre'], ['lead the wrong way', 'lead', 'mis-', 'dis-', 'pre-', 'pre'],
@@ -121,7 +121,7 @@ var GT_BANK = {
     ['near', 'same', 'close', 'far', 'high', 'wet'], ['shy', 'same', 'timid', 'bold', 'tall', 'hungry'], ['thin', 'same', 'slim', 'thick', 'tall', 'new'],
     ['hard', 'same', 'difficult', 'easy', 'green', 'hot'], ['cheerful', 'same', 'happy', 'gloomy', 'short', 'heavy'], ['sturdy', 'same', 'strong', 'weak', 'quick', 'round'],
     ['huge', 'same', 'enormous', 'tiny', 'soft', 'loud'], ['start', 'same', 'begin', 'stop', 'wash', 'climb'], ['silent', 'same', 'quiet', 'noisy', 'dark', 'slow'],
-    ['gloomy', 'same', 'dark', 'bright', 'heavy', 'late'], ['wet', 'same', 'soaked', 'dry', 'tall', 'loud'], ['hurry', 'same', 'rush', 'wait', 'sing', 'read'],
+    ['gloomy', 'same', 'sad', 'cheerful', 'heavy', 'late'], ['wet', 'same', 'soaked', 'dry', 'tall', 'loud'], ['hurry', 'same', 'rush', 'wait', 'sing', 'read'],
     ['close', 'same', 'shut', 'open', 'push', 'fill'], ['pal', 'same', 'friend', 'enemy', 'teacher', 'cousin'], ['large', 'same', 'big', 'small', 'red', 'fast'],
     ['smile', 'same', 'grin', 'frown', 'wink', 'sneeze'], ['holler', 'same', 'shout', 'whisper', 'sit', 'eat'], ['fix', 'same', 'repair', 'break', 'paint', 'find'],
     ['dirty', 'same', 'messy', 'clean', 'round', 'late'], ['glad', 'same', 'happy', 'sad', 'tall', 'late'], ['sleepy', 'same', 'drowsy', 'awake', 'hungry', 'loud']
@@ -170,7 +170,7 @@ var GT_BANK = {
     ['symphony', 'phon', 'sound', 'earth', 'carry', 'heat'], ['phonics', 'phon', 'sound', 'build', 'see', 'small'], ['saxophone', 'phon', 'sound', 'life', 'far', 'light'],
     ['antibiotic', 'bio', 'life', 'heat', 'see', 'carry'], ['biologist', 'bio', 'life', 'sound', 'build', 'far'], ['geometry', 'geo', 'earth', 'heat', 'sound', 'life'],
     ['geographer', 'geo', 'earth', 'light', 'carry', 'small'], ['graphic', 'graph', 'write', 'heat', 'earth', 'far'], ['calligraphy', 'graph', 'write', 'life', 'carry', 'sound'],
-    ['destruction', 'struct', 'build', 'hear', 'light', 'earth'], ['microwave', 'micro', 'small', 'write', 'see', 'life'], ['microchip', 'micro', 'small', 'hear', 'carry', 'earth'],
+    ['construction', 'struct', 'build', 'hear', 'light', 'earth'], ['microwave', 'micro', 'small', 'write', 'see', 'life'], ['microchip', 'micro', 'small', 'hear', 'carry', 'earth'],
     ['photocopy', 'photo', 'light', 'sound', 'earth', 'build'], ['photosynthesis', 'photo', 'light', 'far', 'hear', 'carry'], ['thermostat', 'therm', 'heat', 'write', 'see', 'far'],
     ['thermal', 'therm', 'heat', 'carry', 'sound', 'small']
   ],
@@ -197,9 +197,9 @@ var GT_BANK = {
    three wrong keys are words from the bank with NO root of that meaning in them (checked against every root in the bank).
    [meaning, RIGHT word, wrong x3, root] */
 GT_BANK.R3 = (function () {
-  var all = GT_BANK.R1.concat(GT_BANK.R2), roots = { scope: 'look' }, out = [], NEAR = { look: 'see', sound: 'hear' };   /* see and look, sound and hear: too close to be a wrong key */
+  var both = GT_BANK.R1.concat(GT_BANK.R2), all = both.filter(function (d) { return d[0].length <= 11; }), roots = { scope: 'look' }, out = [], NEAR = { look: 'see', sound: 'hear' };   /* see and look, sound and hear: too close to be a wrong key */
   function nm(m) { return NEAR[m] || m; }
-  all.forEach(function (d) { roots[d[1]] = d[2]; });
+  both.forEach(function (d) { roots[d[1]] = d[2]; });   /* keys of 12+ letters spill out of a phone's two-across ring, so R3 uses the shorter words */
   function means(w) { var m = {}; Object.keys(roots).forEach(function (r) { if (w.toLowerCase().indexOf(r) >= 0) m[nm(roots[r])] = 1; }); return m; }
   all.forEach(function (d, i) {
     var pool = all.filter(function (e) { return !means(e[0])[nm(d[2])]; }).map(function (e) { return e[0]; }), pick = [];
@@ -239,8 +239,8 @@ var GT_TILES = [['knot', 'kn', 'n', 'gn', 'a tie in a rope'], ['knife', 'kn', 'n
   ['wrist', 'wr', 'r', 'rw', 'between your hand and arm'], ['wrong', 'wr', 'r', 'rw', 'not right'], ['lamb', 'mb', 'm', 'mm', 'a baby sheep'],
   ['thumb', 'mb', 'm', 'mm', 'the short, thick finger'], ['climb', 'mb', 'm', 'me', 'to go up a hill'], ['comb', 'mb', 'm', 'me', 'it fixes your hair'],
   ['crumb', 'mb', 'm', 'mm', 'a tiny bit of bread'], ['sign', 'gn', 'n', 'ne', 'it tells drivers to stop'], ['gnat', 'gn', 'n', 'kn', 'a tiny flying bug'],
-  ['light', 'igh', 'ite', 'i', 'it helps you see at night'], ['night', 'igh', 'ite', 'i', 'the time when it is dark'], ['right', 'igh', 'ite', 'i', 'not wrong'],
-  ['high', 'igh', 'i', 'y', 'far up'], ['bright', 'igh', 'ite', 'i', 'full of light'], ['city', 'c', 's', 'k', 'a big town'],
+  ['light', 'igh', 'ie', 'i', 'it helps you see at night'], ['night', 'igh', 'ie', 'i', 'the time when it is dark'], ['right', 'igh', 'ie', 'i', 'not wrong'],
+  ['high', 'igh', 'i', 'y', 'far up'], ['bright', 'igh', 'ie', 'i', 'full of light'], ['city', 'c', 's', 'k', 'a big town'],
   ['cent', 'c', 's', 'k', 'one penny'], ['circle', 'c', 's', 'k', 'a round shape'], ['ice', 'c', 's', 'ss', 'frozen water'],
   ['face', 'c', 's', 'ss', 'eyes, nose and mouth'], ['rice', 'c', 's', 'ss', 'small white grains we eat'], ['pencil', 'c', 's', 'ss', 'you write with it'],
   ['giant', 'g', 'j', 'dj', 'very, very big'], ['page', 'g', 'j', 'dg', 'one side of a sheet in a book'], ['cage', 'g', 'j', 'dg', 'a home of bars for a bird'],
@@ -258,7 +258,7 @@ var GT_TIP = { kn: 'kn says n: the k is silent.', wr: 'wr says r: the w is silen
   gh: 'Here gh says f.', ph: 'ph says f.' };
 /* Saying Room: [sentence with *saying*, the saying as a short sentence (a key), RIGHT meaning, wrong, wrong] */
 var GT_SAY = [['"This homework is *a piece of cake*!" said Shmuel.', 'It was a piece of cake.', 'very easy', 'very sweet', 'very hard'],
-  ['Dovi had *butterflies in his stomach* before the siyum.', 'He had butterflies in his stomach.', 'he felt nervous', 'he was hungry', 'he ate bugs'],
+  ['Dovi had *butterflies in his stomach* before the siyum.', 'He had butterflies in his stomach.', 'he felt nervous', 'he was hungry', 'he saw a butterfly'],
   ['Ima asked Avner to *keep an eye on* Eli.', 'Keep an eye on him.', 'watch him', 'poke his eye', 'close his eyes'],
   ['The rebbe smiled and said, "I am *all ears*."', 'I am all ears.', 'I am listening', 'I have big ears', 'I cannot hear'],
   ['Avraham studied hard, so the test was *a breeze*.', 'The test was a breeze.', 'easy', 'windy', 'cold'],
@@ -280,7 +280,7 @@ var GT_SAY = [['"This homework is *a piece of cake*!" said Shmuel.', 'It was a p
   ['"Let’s *call it a day*," said the rebbe.', 'Let’s call it a day.', 'stop for today', 'name the day', 'start again'],
   ['Chaim *has a sweet tooth*; he loves cookies.', 'He has a sweet tooth.', 'loves sweet food', 'has one tooth', 'brushes a lot'],
   ['Benny was *all thumbs* when he tied the knot.', 'He is all thumbs.', 'clumsy with his hands', 'has big thumbs', 'very strong'],
-  ['Shimon was *on the ball* and won the quiz.', 'He is on the ball.', 'quick and sharp', 'sitting on a ball', 'playing a game'],
+  ['Shimon was *on the ball* and won the quiz.', 'He is on the ball.', 'quick and sharp', 'sitting on a ball', 'kicking a ball'],
   ['"*Keep your chin up*," said Zeidy.', 'Keep your chin up.', 'stay hopeful', 'look up high', 'stop eating'],
   ['Yossi *turned over a new leaf* this week.', 'He turned over a new leaf.', 'started to do better', 'flipped a leaf', 'planted a tree'],
   ['Eli was *down in the dumps* all day.', 'He is down in the dumps.', 'sad', 'in the trash', 'far down'],
@@ -293,17 +293,17 @@ var GT_SAY = [['"This homework is *a piece of cake*!" said Shmuel.', 'It was a p
   ['Finishing by Friday is *a tall order*.', 'That is a tall order.', 'very hard to do', 'a big meal', 'a high shelf'],
   ['Shloime *hit the books* before the test.', 'He hit the books.', 'studied hard', 'knocked books down', 'read for fun'],
   ['Gavi *jumped the gun* and started early.', 'He jumped the gun.', 'started too soon', 'leaped over a toy', 'came late'],
-  ['We are all *in the same boat*.', 'We are in the same boat.', 'in the same trouble', 'on one ship', 'very different'],
-  ['Nosson *stole the show* with his song.', 'He stole the show.', 'was the best part', 'took the stage away', 'left early'],
+  ['We are all *in the same boat*.', 'We are in the same boat.', 'in the same spot', 'on one ship', 'very different'],
+  ['Nosson *stole the show* with his song.', 'He stole the show.', 'was the best part', 'took something not his', 'left early'],
   ['My little brother *drives me up the wall*.', 'He drives me up the wall.', 'bothers me a lot', 'lifts me up', 'drives a car'],
   ['"*Time flies*," said Zeidy, looking at the clock.', 'Time flies!', 'time goes fast', 'clocks have wings', 'time stops'],
   ['Elchonon is *the apple of his zeidy’s eye*.', 'He is the apple of his eye.', 'very loved', 'an apple', 'in Zeidy’s eye'],
   ['Pinny *went the extra mile* to help.', 'He went the extra mile.', 'did more than asked', 'walked far', 'gave up'],
-  ['"Don’t *cry over spilled milk*, Yanky."', 'Don’t cry over spilled milk.', 'don’t fret about the past', 'clean the milk', 'drink your milk'],
+  ['"Don’t *cry over spilled milk*, Yanky."', 'Don’t cry over spilled milk.', 'don’t be sad about what is over', 'clean the milk', 'drink your milk'],
   ['Baruch *got a kick out of* the puppet show.', 'He got a kick out of it.', 'enjoyed it a lot', 'was kicked', 'felt sore'],
   ['Levi was *in the dark* about the plan.', 'He was in the dark.', 'did not know', 'sat with no light', 'was asleep'],
   ['The hard math *went over my head*.', 'It went over my head.', 'was too hard to get', 'flew above me', 'was easy'],
-  ['Abba *put his foot down* about bedtime.', 'Abba put his foot down.', 'said no, firmly', 'stepped hard', 'sat down'],
+  ['Abba *put his foot down* about bedtime.', 'Abba put his foot down.', 'said no and meant it', 'stepped hard', 'sat down'],
   ['"*Hang in there*," Yitzy told his tired friend.', 'Hang in there!', 'keep going', 'hold a rope', 'hang a coat'],
   ['We eat out *once in a blue moon*.', 'Once in a blue moon.', 'very rarely', 'at night', 'every day'],
   ['Yanky *felt blue* when his friend moved.', 'He felt blue.', 'felt sad', 'turned blue', 'felt cold'],
@@ -324,7 +324,7 @@ var GT_PLAIN = ['Abba cut the cake.', 'Avner held his brother’s hand.', 'Dovi 
 /* Lantern Room: [comparison, thing 1, thing 2, another word in it, RIGHT meaning, wrong, wrong]; the first 24 are similes, the last 24 metaphors */
 var GT_FIG = [['His thoughts buzzed like bees in a jar.', 'thoughts', 'bees', 'jar', 'his mind would not stay still', 'he liked honey', 'he was sleepy'],
   ['His voice grew as strong as a drum.', 'voice', 'drum', 'grew', 'his voice got loud and steady', 'he played music', 'his voice got weak'],
-  ['The lamp glowed like a small moon.', 'lamp', 'moon', 'small', 'it gave a soft, round light', 'it was night', 'the lamp broke'],
+  ['The lamp glowed like a small moon.', 'lamp', 'moon', 'small', 'it gave a soft, round light', 'the lamp was cold', 'the lamp broke'],
   ['Chaim ran as fast as a deer.', 'Chaim', 'deer', 'ran', 'he ran very fast', 'he lives in a forest', 'he ran slowly'],
   ['Baruch’s hands were as cold as ice.', 'hands', 'ice', 'Baruch', 'his hands were very cold', 'he held ice', 'his hands were wet'],
   ['The old sefer was as light as a feather.', 'sefer', 'feather', 'old', 'it weighed very little', 'it had feathers', 'it was very bright'],
@@ -346,7 +346,7 @@ var GT_FIG = [['His thoughts buzzed like bees in a jar.', 'thoughts', 'bees', 'j
   ['The boys worked like busy bees before Pesach.', 'boys', 'bees', 'Pesach', 'they worked hard and fast', 'they made honey', 'they rested'],
   ['The pond was as flat as a pancake.', 'pond', 'pancake', 'flat', 'the water was very still', 'it was food', 'it had big waves'],
   ['His eyes shone like stars.', 'eyes', 'stars', 'shone', 'his eyes were bright and happy', 'it was night', 'his eyes were closed'],
-  ['Eliezer said, "My memory is a sieve tonight."', 'memory', 'sieve', 'Eliezer', 'he fears he will forget', 'he is cooking', 'he remembers it all'],
+  ['Eliezer said, "My memory is a basket with holes."', 'memory', 'basket', 'Eliezer', 'he thinks he will forget', 'he is cooking', 'he remembers it all'],
   ['The classroom was a zoo after the bell.', 'classroom', 'zoo', 'bell', 'it was wild and noisy', 'it had animals', 'it was quiet'],
   ['The snow was a white blanket on the field.', 'snow', 'blanket', 'field', 'snow covered the whole field', 'someone left a blanket', 'the snow was warm'],
   ['The bike was a rocket down the hill.', 'bike', 'rocket', 'hill', 'the bike went very fast', 'the bike could fly', 'the bike was slow'],
@@ -369,12 +369,12 @@ var GT_FIG = [['His thoughts buzzed like bees in a jar.', 'thoughts', 'bees', 'j
   ['Dovi was a lion on the ball field.', 'Dovi', 'lion', 'field', 'he played brave and strong', 'he roared', 'he was shy'],
   ['The rain was a curtain over the window.', 'rain', 'curtain', 'window', 'it was heavy and thick', 'it was cloth', 'it was light'],
   ['His room was a storm of toys.', 'room', 'storm', 'toys', 'it was very messy', 'it was windy', 'it was neat'],
-  ['The moon was a lamp for the road.', 'moon', 'lamp', 'road', 'it gave light to see', 'it was a real lamp', 'it was dark']];
+  ['The moon was a lamp for the road.', 'moon', 'lamp', 'road', 'it gave light to see', 'it was a real lamp', 'it was too bright']];
 /* short phrases for "Which one is a simile?" and "Which one is a metaphor?" (each key at most 5 words) */
 var GT_SIM = ['as cold as ice', 'as fast as a deer', 'as light as a feather', 'as busy as a bee', 'as brave as a lion', 'as quiet as a mouse', 'as hard as a rock',
   'as soft as a cloud', 'as wise as an owl', 'as flat as a pancake', 'as white as snow', 'as slow as a snail', 'swims like a fish', 'slept like a log',
   'eyes like stars', 'sparkled like diamonds', 'ran like the wind', 'sang like a bird', 'shone like a mirror', 'buzzed like bees'];
-var GT_MET = ['the room was a zoo', 'his memory is a sieve', 'the bike was a rocket', 'the snow was a blanket', 'the lake was a mirror', 'the hall was an icebox',
+var GT_MET = ['the room was a zoo', 'his memory is a basket with holes', 'the bike was a rocket', 'the snow was a blanket', 'the lake was a mirror', 'the hall was an icebox',
   'the shul was a beehive', 'his bed was a cloud', 'the test was a mountain', 'his heart was a drum', 'the kitchen was an oven', 'the car was a turtle',
   'Dovi was a lion', 'his room was a storm', 'the moon was a lamp', 'the clouds were cotton', 'Yossi is a dictionary', 'the waves were horses',
   'the sky was ink', 'the yard was a sea'];
