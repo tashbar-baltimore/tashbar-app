@@ -10,7 +10,7 @@
    Returns { fails, oks }. */
 const R = require('path').join(__dirname, '..', '..', 'server') + '/';
 const { createRuntime } = require(R + 'runtime.js'), vm = require('vm'), fs = require('fs'), path = require('path');
-const KINDS = { aim: 4, recall: 4, front: 5, lit: 4, find: 4, trace: 4 };
+const KINDS = { aim: 4, recall: 4, front: 5, lit: 4, find: 4, trace: 4, count: 4 };
 const FRONT = { 'ו': 'and', 'ה': 'the', 'ב': 'in', 'ל': 'to', 'מ': 'from' };
 const strip = s => String(s).replace(/[֑-ׇ]/g, '').replace(/־/g, ' ');
 /* any form of a Divine Name, with the marks taken off (the substitute forms too: none may appear in a game) */
@@ -26,13 +26,15 @@ function server() {
   Object.keys(FAM).forEach(k => FAM[k].stars.forEach(m => { if (home[m]) bad.push('"' + m + '" lives in two families'); home[m] = k; }));
   let n = 0;
   L.forEach(l => {
-    const seen = {};
+    const seen = {}, fam1 = {};
     if (l.items.length < 20) bad.push(l.id + ' has only ' + l.items.length + ' items (a round needs 20)');
     l.items.forEach(d => {
       n++; const key = JSON.stringify(d), k = d[0], right = ev('gcRight_(GC_GAMES.stars,' + JSON.stringify(l.id) + ',' + key + ')');
       if (!KINDS[k] || d.length !== KINDS[k] || d.some(x => typeof x !== 'string' || !x)) { bad.push(l.id + ' ' + key + ': unknown kind or a missing part'); return; }
       if (right !== d[2]) bad.push(l.id + ' ' + key + ': the server\'s answer is ' + right);
       if (seen[key]) bad.push(l.id + ': the same item twice'); seen[key] = 1;
+      if ((k === 'aim' || k === 'recall') && fam1[strip(d[1])] && fam1[strip(d[1])] !== d[3]) bad.push(l.id + ' ' + key + ': the same word has two right families in one level');
+      if (k === 'aim' || k === 'recall') fam1[strip(d[1])] = d[3];
       const words = strip(d[1]).split(/\s*·\s*|\s+/).filter(Boolean);
       if (k === 'aim' || k === 'recall') { if (home[d[2]] !== d[3]) bad.push(l.id + ' ' + key + ': its meaning is not a star of family ' + d[3]); }
       if (k === 'front') {
@@ -43,6 +45,7 @@ function server() {
       }
       if (k === 'lit' && !(+d[3] >= 1 && +d[3] <= words.length)) bad.push(l.id + ' ' + key + ': the lit word is not in the phrase');
       if (k === 'find') { const p = d[2].split(',').map(Number); if (p.some(x => !(x >= 1 && x <= words.length)) || p.join(',') !== p.slice().sort((a, b) => a - b).join(',')) bad.push(l.id + ' ' + key + ': the found words are not positions of the phrase, in order'); }
+      if (k === 'count' && !(+d[2] >= 0 && +d[2] <= words.length && String(+d[2]) === d[2])) bad.push(l.id + ' ' + key + ': the count is not a number of the row\'s words');
       if (k === 'trace') { const t = d[2].split('|'); if (t.length < 2 || new Set(t).size !== t.length || !/^(made|english|steps)$/.test(d[3])) bad.push(l.id + ' ' + key + ': a trace needs 2+ different pieces and says made or english'); }
     });
   });
@@ -59,6 +62,17 @@ function server() {
     const want = strip(d[1]).split(/\s*·\s*/).map((w, i) => w.charAt(0) === m[1] ? i + 1 : 0).filter(Boolean).join(',');
     if (want !== d[2]) bad.push(l.id + ' ' + JSON.stringify(d) + ': the words starting with ' + m[1] + ' are ' + want);
   }));
+  /* root, tail and flip finds and counts: exactly the words whose aim in the game puts them there */
+  const AIMS = {}; L.forEach(l => l.items.forEach(d => { if (d[0] === 'aim') (AIMS[strip(d[1])] = AIMS[strip(d[1])] || {})[d[3]] = d[2]; }));
+  const BYQ = [[/them tail/, 'tails', 'them or their'], [/hook tail/, 'tails', 'his or its'], [/the say root/, 'roots', 'say'], [/the call root/, 'roots', 'call'], [/the create root/, 'roots', 'create'], [/the flip/, 'times', 'it happened']];
+  L.forEach(l => l.items.forEach(d => {
+    if (d[0] !== 'find' && d[0] !== 'count') return;
+    const q = BYQ.filter(b => b[0].test(d[3]))[0]; if (!q) { if (d[0] === 'count') bad.push(l.id + ' ' + d[1] + ': a count the test cannot check'); return; }
+    const ws = strip(d[1]).split(/\s*·\s*/), pos = ws.map((w, i) => (AIMS[w] || {})[q[1]] === q[2] ? i + 1 : 0).filter(Boolean);
+    ws.forEach(w => { if (!AIMS[w] && !AIMS[w.slice(1)]) bad.push(l.id + ' ' + d[1] + ': the word ' + w + ' has no aim in the game, so the test cannot check it'); });   /* a word aimed only elsewhere (water, sky) is not in this family */
+    const want = d[0] === 'count' ? String(pos.length) : pos.join(',');
+    if (want !== d[2]) bad.push(l.id + ' ' + JSON.stringify(d) + ': the right answer is ' + want);
+  }));
   /* a trace in the order made: each piece's day comes after the one before (The Beginning first) */
   const DAYN = m => { const k = home[m]; return /^d\d$/.test(k || '') ? +k.charAt(1) : -1; };
   L.forEach(l => l.items.forEach(d => {
@@ -74,17 +88,22 @@ function server() {
     'LK.CHU.L02.02': { 'אור': 'light', 'יום': 'day', 'לילה': 'night', 'שמים': 'sky', 'ארץ': 'land', 'עץ': 'a tree', 'מים': 'water' },
     'LK.CHU.L02.03': { 'ו': 'and' },
     'LK.CHU.L02.04': { 'ה': 'the', 'ב': 'in', 'ל': 'to', 'מ': 'from' },
-    'LK.CHU.L02.05': { 'יהי': 'let there be', 'ויהי': 'and there was', 'ויאמר': 'and said' }
+    'LK.CHU.L02.05': { 'יהי': 'let there be', 'ויהי': 'and there was', 'ויאמר': 'and said' },
+    'LK.CHU.L02.06': { 'רקיע': 'a sky dome', 'מארת': 'lights in the sky' },   /* its pairs: יְהִי רָקִיעַ a sky dome, יְהִי מְאֹרֹת lights in the sky */
+    'LK.CHU.L03.01': { 'ויאמר': 'say', 'לאמר': 'say', 'ויקרא': ['call', 'and He called'], 'קרא': 'call', 'ויברא': ['create', 'and He created'], 'ברא': 'create' },
+    'LK.CHU.L03.02': { 'למינו': 'his or its', 'אתו': 'his or its', 'מלאכתו': 'his or its', 'אתם': ['them or their', 'them'], 'להם': ['them or their', 'to them'] },
+    'LK.CHU.L03.03': { 'ויאמר': 'it happened', 'ותוצא': ['it happened', 'and it brought out'], 'וירא': ['it happened', 'and He saw'], 'ויקרא': 'it happened', 'ויהי': 'it happened', 'יהי': 'let it be', 'תוצא': 'let it be', 'יהיה': 'let it be' },
+    'LK.CHU.L03.07': { 'פרי': 'fruit', 'זרע': 'a seed', 'אחד': 'one' }   /* its pairs and board; עץ, מים again */
   };
   const SMALL = /^(and|the|in|to|from|a) /;
   L.forEach(l => {
     const words = {}, means = {};
-    Object.keys(TAUGHT).filter(id => id <= l.skill).forEach(id => Object.keys(TAUGHT[id]).forEach(w => { words[w] = TAUGHT[id][w]; means[TAUGHT[id][w]] = 1; }));
-    const knows = m => { let x = m; while (!means[x] && SMALL.test(x)) x = x.replace(SMALL, ''); return !!means[x] || !!means['a ' + x]; };
+    Object.keys(TAUGHT).filter(id => id <= l.skill).forEach(id => Object.keys(TAUGHT[id]).forEach(w => [].concat(TAUGHT[id][w]).forEach(m => { (words[w] = words[w] || []).push(m); means[m] = 1; })));
+    const knows = m => { let x = m; while (!means[x] && SMALL.test(x)) x = x.replace(SMALL, ''); return !!means[x] || !!means['a ' + x] || !!means['and ' + x]; };
     l.items.forEach(d => {
       const k = d[0], key = l.id + ' ' + d[1] + ' ';
-      if ((k === 'aim' || k === 'recall') && words[strip(d[1])] !== d[2]) bad.push(key + ': not taught as "' + d[2] + '" by ' + l.skill + ' or an earlier lesson');
-      if (k === 'front' && (words[strip(d[1]).slice(1)] !== d[4] || !words[d[3]])) bad.push(key + ': its letter or its word is not taught by ' + l.skill + ' or earlier');
+      if ((k === 'aim' || k === 'recall') && (words[strip(d[1])] || []).indexOf(d[2]) < 0) bad.push(key + ': not taught as "' + d[2] + '" by ' + l.skill + ' or an earlier lesson');
+      if (k === 'front' && ((words[strip(d[1]).slice(1)] || []).indexOf(d[4]) < 0 || !words[d[3]])) bad.push(key + ': its letter or its word is not taught by ' + l.skill + ' or earlier');
       if (k === 'lit' && !knows(d[2])) bad.push(key + ': the lit word\'s meaning "' + d[2] + '" is not taught by ' + l.skill + ' or earlier');
       if (k === 'trace' && d[3] !== 'steps' && d[2].split('|').some(p => !knows(p))) bad.push(key + ': a piece of "' + d[2] + '" is not taught by ' + l.skill + ' or earlier');
       if (k === 'find' || k === 'trace') strip(d[1]).split(/\s*·\s*/).forEach(w => { if (/·/.test(d[1]) && !words[w] && !words[w.slice(1)]) bad.push(key + ': the word ' + w + ' in its row is not taught by ' + l.skill + ' or earlier'); });
@@ -102,7 +121,7 @@ function server() {
   const plain = x => strip(x).replace(/ו/g, '');
   /* rows of single words: never two words side by side that stand side by side in a pasuk with a Name (known runs, without ו) */
   /* made by tools/stars-runs.js from the whole Tanach (every pair of the game's words side by side in a pasuk with a Name), plus known runs */
-  const RUNS = ["אר בשמים","אר יהי","ארץ ארץ","ארץ יאמר","ארץ יהי","ארץ ים","ארץ שמים","בארץ לכל","בארץ עץ","בים אר","בים בלילה","בים מן","בלילה יאמר","בקר ים","ברקיע השמים","בשמים בארץ","הארץ בים","הארץ יאמר","הארץ יהי","הארץ מן","הארץ על","הי בארץ","הי הי","הי יהי","הי על","הים ארץ","הים בארץ","הים הים","הים יאמר","הים יהי","הים מן","הים על","הלילה הי","הלילה יאמר","המים יאמר","המים יהי","המים מן","המים על","השמים הארץ","השמים יאמר","השמים יהי","השמים להאיר","השמים על","השמים שמים","חית ארץ","חית הארץ","יאמר הארץ","יאמר הי","יאמר הים","יאמר יאמר","יאמר על","יהי אר","יהי בים","יהי בלילה","יהי בקר","יהי הים","יהי מים","יהי על","יהי ערב","ים בים","ים ים","ים לילה","יעלה יעלה","יעלה על","לאר ים","לאר לילה","להאיר על","לילה יאמר","לילה יהי","לילה ים","לילה על","לכל הארץ","לכל חית","מים יאמר","מים מן","מים על","מן האר","מן הארץ","מן הים","מן המים","מן העץ","מן השמים","מן שמים","על אד","על ארץ","על הארץ","על הים","על המים","על העץ","על השמים","על ים","על מים","על על","על עץ","על שמים","עף השמים","ערב בקר","ערב יהי","שמים ארץ","שמים יהי","שמים על"].concat(['שמים ארץ', 'ארץ שמים', 'יום לילה', 'לילה יום', 'יהי אור', 'יאמר יהי', 'יהי יום'].map(r => r.replace(/ו/g, '')));
+  const RUNS = ["אחד את","אחד בארץ","אחד הי","אחד יאמר","אחד יהיה","אחד יעלה","אחד לכל","אחד מן","אחד תצא","אר ברא","אר בשמים","אר יהי","ארץ ארץ","ארץ את","ארץ יאמר","ארץ יהי","ארץ ים","ארץ לאמר","ארץ שמים","את אחד","את ארץ","את את","את אתם","את האר","את הארץ","את הים","את הלילה","את המים","את השמים","את זרע","את חית","את יאמר","את ים","את יעלה","את לאמר","את להם","את לכל","את על","את עף","את עץ","את ערב","את פרי","אתם אחד","אתם ארץ","אתם את","אתם בארץ","אתם בים","אתם במים","אתם הי","אתם הים","אתם הלילה","אתם יאמר","אתם לאמר","אתם להם","אתם לכל","אתם על","בארץ לכל","בארץ עץ","בארץ קרא","בים אחד","בים אר","בים בלילה","בים ברא","בים מן","בלילה יאמר","בקר אחד","בקר ים","ברא את","ברא אתם","ברא השמים","ברקיע השמים","בשמים בארץ","הארץ את","הארץ אתם","הארץ בים","הארץ יאמר","הארץ יהי","הארץ יהיה","הארץ יקרא","הארץ לאמר","הארץ מן","הארץ על","הי אחד","הי את","הי בארץ","הי הי","הי יהי","הי להם","הי על","הים אחד","הים ארץ","הים את","הים בארץ","הים הים","הים יאמר","הים יהי","הים יקרא","הים מן","הים על","הלילה את","הלילה הי","הלילה יאמר","המים יאמר","המים יהי","המים מן","המים על","המים קרא","השמים את","השמים הארץ","השמים יאמר","השמים יהי","השמים להאיר","השמים על","השמים שמים","זרע את","זרע זרע","זרע מן","זרע על","זרע עץ","חית ארץ","חית הארץ","יאמר אחד","יאמר את","יאמר הארץ","יאמר הי","יאמר הים","יאמר יאמר","יאמר לאמר","יאמר להם","יאמר על","יאמר קרא","יהי אר","יהי אתם","יהי בים","יהי בלילה","יהי בקר","יהי הים","יהי יהיה","יהי להם","יהי מארת","יהי מים","יהי על","יהי ערב","יהי רקיע","יהיה אר","יהיה בארץ","יהיה להם","יהיה לכל","יהיה על","יכל את","ים אחד","ים בים","ים ים","ים לילה","ים קרא","יעלה את","יעלה יעלה","יעלה על","יקרא ארץ","יקרא את","יקרא יאמר","יקרא להם","יקרא לכל","יקרא על","ירא את","ירא אתם","לאמר את","לאמר אתם","לאמר בים","לאמר בקר","לאמר הארץ","לאמר על","לאמר קרא","לאר ים","לאר לילה","להאיר להם","להאיר על","להם ארץ","להם את","להם אתם","להם בארץ","להם בים","להם יהי","להם ירא","להם לאמר","להם מים","להם על","לילה יאמר","לילה יהי","לילה ים","לילה על","לכל הארץ","לכל חית","לכל מלאכת","למינ את","מארת ברקיע","מים אחד","מים את","מים יאמר","מים מן","מים על","מן האר","מן הארץ","מן הים","מן המים","מן העץ","מן השמים","מן שמים","על אד","על אחד","על ארץ","על הארץ","על הים","על המים","על העץ","על השמים","על זרע","על ים","על מים","על מלאכת","על על","על עץ","על פרי","על שמים","עף השמים","עץ זרע","עץ פרי","ערב את","ערב בקר","ערב יהי","ערב יהיה","פרי הארץ","פרי למינ","פרי עץ","קרא את","קרא לאמר","קרא להם","קרא לילה","קרא לכל","קרא על","רקיע השמים","שמים ארץ","שמים יהי","שמים על","תצא הארץ","תצא מן"].concat(['שמים ארץ', 'ארץ שמים', 'יום לילה', 'לילה יום', 'יהי אור', 'יאמר יהי', 'יהי יום'].map(r => r.replace(/ו/g, '')));
   L.forEach(l => l.items.forEach(d => {
     const ws = strip(d[1]).split(/\s*·\s*/).map(w => w.replace(/ו/g, ''));
     if (ws.length < 2) return;

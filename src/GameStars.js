@@ -10,6 +10,7 @@
      lit   [lit, phrase, RIGHT meaning, n]                       word n (from 1, right to left) of the phrase is lit: its meaning
      find  [find, words, RIGHT "n,m", what to find]              light every word (from 1, right to left) that fits
      trace [trace, words, RIGHT "a|b|c", made|english|steps]    light the pieces in order: the order made, English order, or the steps (step-ring)
+     count [count, words, RIGHT number, the question]               the number pad on the brass panel (a type check)
      recall [recall, word, RIGHT meaning, family]                as aim, but the family's stars show no words: he knows the place
    Every meaning is the rung's own lesson's (src/OneBiteDataKodesh.html, LK.CHU.L02.02-L02.05). lit and trace answers are phrase lamps
    (a row of English lamps under the panel for that phrase only), not stars of the fixed sky. */
@@ -17,14 +18,18 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
 /* the families of the sky, chapter 1 (The Beginning, the six days, the little front letters): each meaning star lives in exactly one */
 var GS_FAMILY = {
   d1: { name: 'Day 1', stars: ['light', 'day', 'night'] },   /* a Day family: made or named on that day (the L02.02 lesson's own day sort) */
-  d2: { name: 'Day 2', stars: ['sky'] },
-  d3: { name: 'Day 3', stars: ['land', 'a tree'] },
-  d4: { name: 'Day 4', stars: [] }, d5: { name: 'Day 5', stars: [] }, d6: { name: 'Day 6', stars: [] },   /* dim in chapter 1: their words are taught on later rungs */
+  d2: { name: 'Day 2', stars: ['sky', 'a sky dome'] },
+  d3: { name: 'Day 3', stars: ['land', 'a tree', 'fruit', 'a seed'] },
+  d4: { name: 'Day 4', stars: ['lights in the sky'] }, d5: { name: 'Day 5', stars: [] }, d6: { name: 'Day 6', stars: [] },   /* a star joins its family on the rung that teaches it */
   w: { name: 'The Waters', stars: ['water'] },   /* along the horizon, mirrored in the lake: water is in no day sort of the lesson */
   fr: { name: 'Little front letters', stars: ['and', 'the', 'in', 'to', 'from'] },
   said: { name: 'What was said', stars: ['let there be'] },   /* the L02.05 lesson's sort: what was said, or what happened */
   happened: { name: 'What happened', stars: ['and there was'] },
-  talk: { name: 'Talk words', stars: ['and said'] }
+  talk: { name: 'Talk words', stars: ['and said'] },
+  num: { name: 'Numbers', stars: ['one'] },
+  roots: { name: 'The Roots', stars: ['say', 'call', 'create'] },   /* chapter 2: each root star shows its three letters and its meaning */
+  tails: { name: 'The Tails', stars: ['his or its', 'them or their', 'her or its'] },
+  times: { name: 'The Two Times', stars: ['it happened', 'let it be'] }   /* not in the sky: the brass time-ring beside the scope (L03.03, the flip) */
 };
 /* Every word he is asked is one its rung's lesson (or an earlier one) teaches WITH its meaning (tests/lib/gamestars.js holds the taught list). */
 var GS_BANK = {
@@ -90,22 +95,96 @@ var GS_BANK = {
     ['find', 'וַיְהִי עֶרֶב וַיְהִי בֹקֶר יוֹם שְׁלִישִׁי', '1,3', 'every word that means "and there was"'],
     ['find', 'יְהִי · וַיְהִי · עֵץ · וַיְהִי · וַיֹּאמֶר', '2,4', 'every word that means "and there was"'],
     ['find', 'וַיְהִי · עֵץ · יְהִי · לַיְלָה', '3', 'the word that means "let there be"']
+  ],
+  /* B1 Root to meaning (LK.CHU.L03.01): the say, call and create roots. The level asks "Swing to its root". */
+  B1: [
+    ['aim', 'וַיֹּאמֶר', 'say', 'roots'], ['aim', 'לֵאמֹר', 'say', 'roots'], ['aim', 'וַיִּקְרָא', 'call', 'roots'],
+    ['aim', 'קָרָא', 'call', 'roots'], ['aim', 'וַיִּבְרָא', 'create', 'roots'], ['aim', 'בָּרָא', 'create', 'roots'],
+    ['recall', 'וַיֹּאמֶר', 'say', 'roots'], ['recall', 'לֵאמֹר', 'say', 'roots'], ['recall', 'וַיִּקְרָא', 'call', 'roots'],
+    ['recall', 'קָרָא', 'call', 'roots'], ['recall', 'וַיִּבְרָא', 'create', 'roots'], ['recall', 'בָּרָא', 'create', 'roots'],
+    ['find', 'וַיֹּאמֶר · וַיִּקְרָא · לֵאמֹר · וַיִּבְרָא', '1,3', 'every word with the say root'],
+    ['find', 'קָרָא · בָּרָא · וַיִּקְרָא · לֵאמֹר', '1,3', 'every word with the call root'],
+    ['find', 'וַיֹּאמֶר · בָּרָא · קָרָא · וַיִּבְרָא', '2,4', 'every word with the create root'],
+    ['find', 'לֵאמֹר · בָּרָא · וַיִּקְרָא', '1', 'every word with the say root'],
+    ['trace', 'וַיִּבְרָא', 'find the little letters in front|cover them|read the three root letters|say the meaning', 'steps'],
+    ['trace', 'וַיִּקְרָא', 'find the little letters in front|cover them|read the three root letters|say the meaning', 'steps'],
+    ['trace', 'וַיִּבְרָא', 'and|He created', 'english'], ['trace', 'וַיִּקְרָא', 'and|He called', 'english']
+  ],
+  /* B2 His, her, their: the tails (LK.CHU.L03.02). The level asks "Swing to its tail". */
+  B2: [
+    ['aim', 'לְמִינוֹ', 'his or its', 'tails'], ['aim', 'אֹתוֹ', 'his or its', 'tails'], ['aim', 'מְלַאכְתּוֹ', 'his or its', 'tails'],
+    ['aim', 'אֹתָם', 'them or their', 'tails'], ['aim', 'לָהֶם', 'them or their', 'tails'],
+    ['recall', 'לְמִינוֹ', 'his or its', 'tails'], ['recall', 'אֹתוֹ', 'his or its', 'tails'], ['recall', 'מְלַאכְתּוֹ', 'his or its', 'tails'],
+    ['recall', 'אֹתָם', 'them or their', 'tails'], ['recall', 'לָהֶם', 'them or their', 'tails'],
+    ['find', 'אֹתָם · הַמַּיִם · לָהֶם · שָׁמַיִם', '1,3', 'every word with a them tail (not just many)'],
+    ['find', 'מְלַאכְתּוֹ · הַמַּיִם · אֹתָם · שָׁמַיִם', '3', 'every word with a them tail (not just many)'],
+    ['find', 'שָׁמַיִם · לָהֶם · לְמִינוֹ · מַיִם', '2', 'every word with a them tail (not just many)'],
+    ['find', 'לְמִינוֹ · אֹתָם · מְלַאכְתּוֹ · שָׁמַיִם', '1,3', 'every word with a hook tail (his or its)'],
+    ['find', 'לָהֶם · מְלַאכְתּוֹ · אֹתוֹ · מַיִם', '2,3', 'every word with a hook tail (his or its)'],
+    ['find', 'אֹתוֹ · לְמִינוֹ · אֹתָם', '1,2', 'every word with a hook tail (his or its)'],
+    ['count', 'אֹתָם · שָׁמַיִם · לָהֶם · הַמַּיִם', '2', 'How many words have a them tail?'],
+    ['count', 'לְמִינוֹ · אֹתָם · מְלַאכְתּוֹ · אֹתוֹ', '3', 'How many words have a hook tail?'],
+    ['trace', 'לָהֶם', 'to|them', 'english'], ['trace', 'וְלָהֶם', 'and|to them', 'english']
+  ],
+  /* B3 Future form, past meaning: the flip (LK.CHU.L03.03). The level asks "Turn the ring to its time" (the brass time-ring). */
+  B3: [
+    ['aim', 'וַיֹּאמֶר', 'it happened', 'times'], ['aim', 'וַתּוֹצֵא', 'it happened', 'times'], ['aim', 'וַיַּרְא', 'it happened', 'times'],
+    ['aim', 'וַיִּקְרָא', 'it happened', 'times'], ['aim', 'וַיְהִי', 'it happened', 'times'],
+    ['aim', 'יְהִי', 'let it be', 'times'], ['aim', 'תּוֹצֵא', 'let it be', 'times'], ['aim', 'יִהְיֶה', 'let it be', 'times'],
+    ['recall', 'וַיֹּאמֶר', 'it happened', 'times'], ['recall', 'וַתּוֹצֵא', 'it happened', 'times'], ['recall', 'וַיַּרְא', 'it happened', 'times'],
+    ['recall', 'וַיִּקְרָא', 'it happened', 'times'], ['recall', 'וַיְהִי', 'it happened', 'times'],
+    ['recall', 'יְהִי', 'let it be', 'times'], ['recall', 'תּוֹצֵא', 'let it be', 'times'], ['recall', 'יִהְיֶה', 'let it be', 'times'],
+    ['count', 'וַיַּרְא · יְהִי · וַיִּקְרָא · תּוֹצֵא', '2', 'How many words have the flip (it happened)?'],
+    ['find', 'יְהִי · וַיַּרְא · תּוֹצֵא · וַיֹּאמֶר', '2,4', 'every word with the flip (it happened)'],
+    ['trace', 'וַתּוֹצֵא', 'and|it brought out', 'english'], ['trace', 'וַיַּרְא', 'and|He saw', 'english']
+  ],
+  /* B4 Chumash words 100 (LK.CHU.L03.07): fruit, seed, one, and the sky words again */
+  B4: [
+    ['aim', 'פְּרִי', 'fruit', 'd3'], ['aim', 'זֶרַע', 'a seed', 'd3'], ['aim', 'אֶחָד', 'one', 'num'], ['aim', 'עֵץ', 'a tree', 'd3'],
+    ['aim', 'מַיִם', 'water', 'w'], ['aim', 'רָקִיעַ', 'a sky dome', 'd2'], ['aim', 'מְאֹרֹת', 'lights in the sky', 'd4'],
+    ['recall', 'פְּרִי', 'fruit', 'd3'], ['recall', 'זֶרַע', 'a seed', 'd3'], ['recall', 'אֶחָד', 'one', 'num'], ['recall', 'עֵץ', 'a tree', 'd3'],
+    ['recall', 'מַיִם', 'water', 'w'], ['recall', 'רָקִיעַ', 'a sky dome', 'd2'], ['recall', 'מְאֹרֹת', 'lights in the sky', 'd4'],
+    ['find', 'פְּרִי · אוֹר · זֶרַע · רָקִיעַ · עֵץ', '1,3,5', 'every word made or named on Day 3'],
+    ['find', 'מַיִם · שָׁמַיִם · הַמַּיִם · הַשָּׁמַיִם', '1,3', 'every word that means water'],
+    ['find', 'עֵץ · רָקִיעַ · פְּרִי · מְאֹרֹת', '2,4', 'every word for something up in the sky'],
+    ['trace', 'פְּרִי · מְאֹרֹת · רָקִיעַ', 'a sky dome|fruit|lights in the sky', 'made'],
+    ['trace', 'זֶרַע · אוֹר', 'light|a seed', 'made'],
+    ['trace', 'פְּרִי · וְזֶרַע', 'fruit|and|a seed', 'english']
+  ],
+  /* B5 Chumash words 100, second night (LK.CHU.L03.07): the chapter's boss round. Recall only: every word by its place alone, the whole sky up. */
+  B5: [
+    ['recall', 'אוֹר', 'light', 'd1'], ['recall', 'יוֹם', 'day', 'd1'], ['recall', 'לַיְלָה', 'night', 'd1'], ['recall', 'שָׁמַיִם', 'sky', 'd2'],
+    ['recall', 'רָקִיעַ', 'a sky dome', 'd2'], ['recall', 'אֶרֶץ', 'land', 'd3'], ['recall', 'עֵץ', 'a tree', 'd3'], ['recall', 'פְּרִי', 'fruit', 'd3'],
+    ['recall', 'זֶרַע', 'a seed', 'd3'], ['recall', 'מְאֹרֹת', 'lights in the sky', 'd4'], ['recall', 'מַיִם', 'water', 'w'], ['recall', 'אֶחָד', 'one', 'num'],
+    ['find', 'לַיְלָה · עֵץ · אוֹר · מַיִם · יוֹם', '1,3,5', 'every word made or named on Day 1'],
+    ['find', 'זֶרַע · רָקִיעַ · אֶרֶץ · מְאֹרֹת', '1,3', 'every word made or named on Day 3'],
+    ['find', 'מְאֹרֹת · פְּרִי · רָקִיעַ · זֶרַע', '1', 'every word made or named on Day 4'],
+    ['find', 'אֶחָד · שָׁמַיִם · מַיִם · רָקִיעַ', '2,4', 'every word made or named on Day 2'],
+    ['trace', 'מְאֹרֹת · אוֹר · פְּרִי', 'light|fruit|lights in the sky', 'made'],
+    ['trace', 'עֵץ · רָקִיעַ · יוֹם', 'day|a sky dome|a tree', 'made'],
+    ['trace', 'זֶרַע · וּפְרִי', 'a seed|and|fruit', 'english'],
+    ['trace', 'מַיִם · וְעֵץ', 'water|and|a tree', 'english']
   ]
 };
 (function () {
   function bank(id) { return function () { return GS_BANK[id].map(function (d) { return d.slice(); }); }; }
   var L = [
-    { id: 'A1', ch: 's1', op: 'star', skill: 'LK.CHU.L02.02', name: 'First words' },
-    { id: 'A2', ch: 's1', op: 'star', skill: 'LK.CHU.L02.03', name: 'The ו in front' },
-    { id: 'A3', ch: 's1', op: 'star', skill: 'LK.CHU.L02.04', name: 'Little letters in front' },
-    { id: 'A4', ch: 's1', op: 'star', skill: 'LK.CHU.L02.05', name: 'Word by word' }
+    { id: 'A1', ask: 'Where does it live?', ch: 's1', op: 'star', skill: 'LK.CHU.L02.02', name: 'First words' },
+    { id: 'A2', ask: 'Where does it live?', ch: 's1', op: 'star', skill: 'LK.CHU.L02.03', name: 'The ו in front' },
+    { id: 'A3', ask: 'Where does it live?', ch: 's1', op: 'star', skill: 'LK.CHU.L02.04', name: 'Little letters in front' },
+    { id: 'A4', ask: 'Where does it live?', ch: 's1', op: 'star', skill: 'LK.CHU.L02.05', name: 'Word by word' },
+    { id: 'B1', ask: 'Swing to its root', ch: 's2', op: 'star', skill: 'LK.CHU.L03.01', name: 'Root to meaning' },
+    { id: 'B2', ask: 'Swing to its tail', ch: 's2', op: 'star', skill: 'LK.CHU.L03.02', name: 'His, her, their' },
+    { id: 'B3', ask: 'Turn the ring to its time', ch: 's2', op: 'star', skill: 'LK.CHU.L03.03', name: 'The flip' },
+    { id: 'B4', ask: 'Where does it live?', ch: 's2', op: 'star', skill: 'LK.CHU.L03.07', name: 'Chumash words 100' },
+    { id: 'B5', ask: 'Where does it live?', ch: 's2', op: 'star', skill: 'LK.CHU.L03.07', name: 'Chumash words 100: the long night' }
   ];
   L.forEach(function (x) { x.items = bank(x.id); });
   GC_GAMES.stars = {
     id: 'stars',
     name: 'The Star Chart',
     levels: L,
-    chapters: [{ id: 's1', name: 'The Six Days' }],
+    chapters: [{ id: 's1', name: 'The Six Days' }, { id: 's2', name: 'Root Lights' }],   /* each level's ask is the panel's question: one right family per word in a level */
     families: GS_FAMILY,
     answer: function (lv, d) { return !d || d[2] == null ? null : String(d[2]); },
     target: function (grade) { return grade != null && grade <= 3 ? 6000 : grade != null && grade <= 5 ? 5000 : 4500; },
