@@ -145,7 +145,7 @@
   function labelCanvas(text, o) { o = o || {}; var c = document.createElement('canvas'), x = c.getContext('2d'), fs = 64, f = '700 ' + fs + "px 'Fredoka','Trebuchet MS',sans-serif"; x.font = f;
     var w = Math.ceil(x.measureText(text).width) + 56, h = 96; c.width = w; c.height = h; x.font = f; x.textAlign = 'center'; x.textBaseline = 'middle';
     x.fillStyle = o.bg || 'rgba(12,18,40,0.62)'; var r = 30; x.beginPath(); x.moveTo(r, 4); x.arcTo(w - 4, 4, w - 4, h - 4, r); x.arcTo(w - 4, h - 4, 4, h - 4, r); x.arcTo(4, h - 4, 4, 4, r); x.arcTo(4, 4, w - 4, 4, r); x.fill();
-    x.lineWidth = 10; x.strokeStyle = 'rgba(8,10,24,0.9)'; x.strokeText(text, w / 2, h / 2 + 3); x.fillStyle = o.ink || '#fff6dc'; x.fillText(text, w / 2, h / 2 + 3); return c; }
+    x.lineWidth = 10; x.lineJoin = 'round'; x.strokeStyle = 'rgba(8,10,24,0.9)'; x.strokeText(text, w / 2, h / 2 + 3); x.fillStyle = o.ink || '#fff6dc'; x.fillText(text, w / 2, h / 2 + 3); return c; }
   var RS = 120;   /* the sky's radius: every star sits on it */
   function dir(az, alt, T) { var a = D2R(az), b = D2R(alt); return new T.Vector3(Math.cos(b) * Math.sin(a), Math.sin(b), -Math.cos(b) * Math.cos(a)); }
 
@@ -261,12 +261,25 @@
   }
   /* the flat version: the same chart in 2D, the same places */
   function flatFrame(x, w, h) {
-    if (!V) return; var lv = V.lv || 'A1', hot = V.hot || {}, g = V.goal, sc2 = Math.min(w, h * 1.6) / Math.max(40, g.fov * 1.5), cx = w / 2, cy = h * 0.46;
-    x.save(); x.textAlign = 'center'; x.textBaseline = 'middle';
-    STARS.forEach(function (s) { if (!up(s, lv)) return; var dz = s.az - g.az; while (dz > 180) dz -= 360; while (dz < -180) dz += 360; var X = cx + dz * sc2, Y = cy - (s.alt - g.alt) * sc2; if (X < -60 || X > w + 60) return;
-      var o = V.sp2[s.t] || {}, r = (o.lit ? 9 : hot[s.t] ? 8 : 5) * Math.max(1, w / 900); var gr = x.createRadialGradient(X, Y, 0, X, Y, r * 3); gr.addColorStop(0, '#fff'); gr.addColorStop(0.3, o.lit ? 'rgba(255,230,150,.9)' : 'rgba(220,230,255,.8)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
-      x.fillStyle = gr; x.beginPath(); x.arc(X, Y, r * 3, 0, 7); x.fill();
-      if (V.hide !== s.f) { x.font = '700 ' + Math.round(Math.max(22, w / 52)) + "px 'Fredoka',sans-serif"; x.lineWidth = 5; x.strokeStyle = 'rgba(8,10,24,.9)'; x.strokeText(s.t, X, Y - r * 3 - 8); x.fillStyle = hot[s.t] || o.lit ? '#fff6dc' : 'rgba(255,246,220,.6)'; x.fillText(s.t, X, Y - r * 3 - 8); } });
+    if (!V) return; var lv = V.lv || 'A1', hot = V.hot || {}, g = V.goal || {}, dpr = w / Math.max(1, innerWidth), fov = g.fov || 60, cx = (g.cx == null ? innerWidth / 2 : g.cx) * dpr, cy = (g.cy == null ? innerHeight / 2 : g.cy) * dpr;
+    var ppd = (h / 2) / Math.tan(D2R(fov / 2)) * Math.PI / 180, P = function (az, alt) { var dz = az - (g.az || 0); while (dz > 180) dz -= 360; while (dz < -180) dz += 360; return [cx + dz * ppd * Math.cos(D2R(alt)), cy - (alt - (g.alt || 20)) * ppd]; };
+    var hz = P(g.az || 0, 0)[1], sk = x.createLinearGradient(0, 0, 0, Math.max(10, hz)); sk.addColorStop(0, '#040818'); sk.addColorStop(0.7, '#0d1a44'); sk.addColorStop(1, '#2a3f7a'); x.fillStyle = sk; x.fillRect(0, 0, w, h);
+    var sd = 11; function r1() { sd = (sd * 16807) % 2147483647; return sd / 2147483647; }
+    x.fillStyle = 'rgba(255,250,230,0.75)'; for (var i = 0; i < 260; i++) { var q = P(-180 + r1() * 360, r1() * 80); if (q[0] > -4 && q[0] < w + 4 && q[1] < hz) x.fillRect(q[0], q[1], (r1() < 0.15 ? 2.4 : 1.4) * dpr, (r1() < 0.15 ? 2.4 : 1.4) * dpr); }
+    if (hz < h) {   /* the Golden City below, its windows lit, then the roof's stone parapet */
+      x.fillStyle = '#141a33'; for (var b = 0; b < 40; b++) { var bw = (30 + r1() * 60) * dpr, bh = (14 + r1() * 40) * dpr, bx = r1() * w; x.fillRect(bx, hz - bh, bw, bh + 4); if (r1() < 0.3) { x.beginPath(); x.arc(bx + bw / 2, hz - bh, bw * 0.3, Math.PI, 0); x.fillStyle = '#6b5524'; x.fill(); x.fillStyle = '#141a33'; }
+        for (var wn = 0; wn < 3; wn++) { x.fillStyle = 'rgba(255,190,110,0.85)'; x.fillRect(bx + r1() * bw * 0.8, hz - bh + r1() * bh * 0.8, 3 * dpr, 4 * dpr); x.fillStyle = '#141a33'; } }
+      var pat = x.createPattern(V.S.tex('stone'), 'repeat'); x.fillStyle = pat; x.fillRect(0, hz + 6 * dpr, w, h - hz); x.fillStyle = 'rgba(10,14,34,0.55)'; x.fillRect(0, hz + 6 * dpr, w, h - hz);
+      x.fillStyle = 'rgba(255,255,255,0.18)'; x.fillRect(0, hz + 6 * dpr, w, 3 * dpr); }
+    x.save(); x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.lineWidth = 1.5 * dpr;
+    Object.keys(FAM).forEach(function (fk) { var F = FAM[fk], on = F.stars.filter(function (t) { return up(BY[t], lv); }); if (on.length < 2) return; x.strokeStyle = 'rgba(143,166,232,0.35)'; x.beginPath(); on.forEach(function (t, k) { var q = P(BY[t].az, BY[t].alt); if (k) x.lineTo(q[0], q[1]); else x.moveTo(q[0], q[1]); }); x.stroke(); });
+    var fs = Math.round(Math.max(22, Math.min(30, innerWidth / 40)) * dpr);
+    STARS.forEach(function (s) { if (!up(s, lv)) return; var q = P(s.az, s.alt), X = q[0], Y = q[1]; if (X < -80 || X > w + 80 || Y > hz) return;
+      var o = V.sp2[s.t] || {}, isHot = !!hot[s.t], r = (o.lit ? 10 : isHot ? 8 : 4) * dpr, gr = x.createRadialGradient(X, Y, 0, X, Y, r * 3);
+      gr.addColorStop(0, '#fff'); gr.addColorStop(0.3, o.lit ? 'rgba(255,230,150,.95)' : 'rgba(220,230,255,.85)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.beginPath(); x.arc(X, Y, r * 3, 0, 7); x.fill();
+      if (V.hide !== s.f && (isHot || o.lit || !V.hotOnly)) { x.font = '700 ' + fs + "px 'Fredoka',sans-serif"; x.lineWidth = 6 * dpr; x.strokeStyle = 'rgba(8,10,24,.92)'; x.strokeText(s.t, X, Y + r * 3 + fs * 0.6); x.fillStyle = '#fff6dc'; x.fillText(s.t, X, Y + r * 3 + fs * 0.6); } });
+    Object.keys(FAM).forEach(function (fk) { var F = FAM[fk]; if (!F.stars.some(function (t) { return up(BY[t], lv) && (!V.hotOnly || hot[t]); })) return; var q = P(F.az, F.alt < 14 ? F.alt + 9 : F.alt - (F.stars.length > 4 ? 15 : 11)); if (q[1] > hz) return;
+      x.font = '700 ' + Math.round(fs * 0.8) + "px 'Fredoka',sans-serif"; x.lineWidth = 5 * dpr; x.strokeStyle = 'rgba(40,26,6,.9)'; x.strokeText(F.name, q[0], q[1]); x.fillStyle = '#ffd27a'; x.fillText(F.name, q[0], q[1]); });
     x.restore();
   }
   function repaintFlat() { if (V && V.S && V.S.flat) V.S.paint(); }
@@ -295,7 +308,7 @@
             "#tlg{background:#0b1430}#tlg .tlg-q:has(.gs-row){white-space:normal;max-width:min(900px,90vw)}";
           document.head.appendChild(st); }
         var me = V;
-        W.TLStage.make(el, { mood: 'night', reduce: V.reduce, flat: !!api.flat, fov: 62, onSlow: function () {} }).then(function (S) {
+        W.TLStage.make(el, { mood: 'night', ground: 'slate', reduce: V.reduce, flat: !!api.flat, fov: 62, onSlow: function () {} }).then(function (S) {
           if (V !== me) { S.destroy(); return; } V.S = S;
           if (S.flat) { S.frame = flatFrame; S.start(); return; }
           try { build(S); } catch (e) { try { console.error('Star Chart world', e); } catch (x) {} }
