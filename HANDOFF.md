@@ -17,7 +17,7 @@ DECIDED
 - Look A (HoS, G-KIT): a real 3D world with painted surfaces (docs/games/ART-BIBLE.md on claude/work-game-G-KIT-1).
 
 - Item shape for every kind: [op, prompt, RIGHT, targets ('|'), extra]; answer() is d[2] when it is a lit target. Valley, key map, lists, days and months live once in src/GameMaps.js (the page reads the same ids).
-- A2 'Go around' stays on 4 directions (N, E, S, W): the rung (Grade 1) teaches only four, so the design's 'NE, SE, SW, NW from A2' is dropped (fix the design page line in section 6 when next touching it).
+- A2 'Go around' stays on 4 directions (N, E, S, W): the rung (Grade 1) teaches only four, so the design's 'NE, SE, SW, NW from A2' is dropped (design page section 6 updated).
 
 OPEN
 - NEVER merge src/GameMaps.js before its page (src/GameMapsUI.html): src/DailyPlan.js puts a game that masters a boy's next lesson on his list by itself, so a server-only game would send boys to a game with no page. It goes live only in the game's own pull request (gate 5).
