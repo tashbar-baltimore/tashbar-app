@@ -11,7 +11,7 @@ var GK_REGIONS = [
   { id: 'words', name: 'The Word Tower', games: ['tower'], row: 'G-E1W' },
   { id: 'yard', name: 'The Builders’ Yard', games: [], row: 'G-E5' },
   { id: 'maps', name: 'The Map Tower', games: [], row: 'G-E6' },
-  { id: 'market', name: 'The Sorting Market', games: [], row: 'G-E3' },
+  { id: 'market', name: 'The Switch Yard', games: ['switch'], row: 'G-E3' },
   { id: 'hall', name: 'The Fix-It Hall', games: [], row: 'G-E4' },
   { id: 'garden', name: 'The Sky Garden', games: [], row: 'G-E7' },
   { id: 'study', name: 'The Study Hall', games: [], row: 'G-K1, G-K2' },

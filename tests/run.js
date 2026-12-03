@@ -251,6 +251,7 @@ async function kidTests(browser) {
   try { const w = await require('./lib/signin.js')(pg); w.fails.forEach(fail); w.oks.forEach(ok); } catch (e) { fail('sign-in check crashed: ' + String(e).slice(0, 200)); }
   try { const gm = await require('./lib/games.js').page(pg); gm.fails.forEach(fail); gm.oks.forEach(ok); } catch (e) { fail('games page check crashed: ' + String(e).slice(0, 200)); }
   try { const gt = await require('./lib/gametower.js').page(pg); gt.fails.forEach(fail); gt.oks.forEach(ok); } catch (e) { fail('word tower page check crashed: ' + String(e).slice(0, 200)); }   /* THE WORD TOWER (Games G-E1W) */
+  try { const gs = await require('./lib/gameswitch.js').page(pg); gs.fails.forEach(fail); gs.oks.forEach(ok); } catch (e) { fail('switch yard page check crashed: ' + String(e).slice(0, 200)); }   /* THE SWITCH YARD (Games G-E3) */
   try { const gk = await require('./lib/kingdom.js').page(pg); gk.fails.forEach(fail); gk.oks.forEach(ok); } catch (e) { fail('kingdom page check crashed: ' + String(e).slice(0, 200)); }   /* MY KINGDOM (Games G-META) */
   /* BLOCK BUILDERS workbook (tests/lib/blockbuilders.js, HoS 2026-11-22) */
   try { const bb = await require('./lib/blockbuilders.js')(pg); bb.fails.forEach(fail); bb.oks.forEach(ok); Object.assign(report.counts, bb.counts); }
@@ -343,6 +344,7 @@ async function staffTests(browser) {
   try { const bt = require('./lib/bonustests.js').server(); bt.fails.forEach(fail); bt.oks.forEach(ok); } catch (e) { fail('bonus tests (server) crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   try { const gm = require('./lib/games.js').server(); gm.fails.forEach(fail); gm.oks.forEach(ok); } catch (e) { fail('games (server) crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   try { const gt = require('./lib/gametower.js').server(); gt.fails.forEach(fail); gt.oks.forEach(ok); } catch (e) { fail('word tower (server) crashed: ' + String(e && e.stack || e).slice(0, 300)); }
+  try { const gs = require('./lib/gameswitch.js').server(); gs.fails.forEach(fail); gs.oks.forEach(ok); } catch (e) { fail('switch yard (server) crashed: ' + String(e && e.stack || e).slice(0, 300)); }   /* THE SWITCH YARD (Games G-E3) */
   try { const gg = require('./lib/gapmap.js').server(); gg.fails.forEach(fail); gg.oks.forEach(ok); } catch (e) { fail('gap map (server) crashed: ' + String(e && e.stack || e).slice(0, 300)); }   /* Games G-GAPMAP (src/GameGapMap.js) */
   try { const gk = require('./lib/kingdom.js').server(); gk.fails.forEach(fail); gk.oks.forEach(ok); } catch (e) { fail('kingdom (server) crashed: ' + String(e && e.stack || e).slice(0, 300)); }   /* MY KINGDOM (Games G-META) */
   await browser.close();

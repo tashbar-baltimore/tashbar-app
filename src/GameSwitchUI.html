@@ -1,0 +1,374 @@
+<script>
+/* GameSwitchUI.html: THE SWITCH YARD, the boy's world (Games Sprint row G-E3, 2026-12-03; design docs/games/designs/G-E3.md; server:
+   src/GameSwitch.js). Running a train yard in the Golden City station: Reb Yona the stationmaster has word cars arriving all day, and the
+   boy is his signalman. A car rolls in with its word; the card shows the word's sentence; he throws a lever (the core's choice tiles, always
+   in the same order, each at the end of its own track; keys 1-3) and the car runs down that track to join the train. 20 cars and the train
+   leaves on time. Every platform (chapter) adds something new: two tracks (noun, verb), a third (describing), words with two jobs (the
+   sentence decides), then new tracks (past, present, future). A miss never breaks the story: the car stops at the buffer, rolls back, goes
+   down the right track while the card shows WHY for 2 seconds, and waits on the siding until it comes back.
+   Drawn in code on one canvas (no download; the shared 3D kit G-3D is not live yet): a yard with depth (rails and sleepers, a platform
+   canopy, the Golden City behind, light from the upper right); the flat yard runs for "reduce motion" and on a slow Chromebook (it switches
+   by itself when frames get slow). No people in the world drawing; no domes, spires, crosses or crossed bars. No double slash in this file
+   (HtmlService rule). */
+(function () {
+  if (!window.TLGAME || window.TLGAME.has('switch')) return;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  var TR = { pos2: ['Noun', 'Verb'], pos3: ['Noun', 'Verb', 'Describing'], time: ['Past', 'Present', 'Future'] };
+  var COL = { Noun: '#2f6fd0', Verb: '#e0662f', Describing: '#2f9e57', Past: '#7a5ad0', Present: '#d9891f', Future: '#1f97a6' };
+  var RULE = { Noun: 'names a person, place or thing', Verb: 'tells what someone or something does', Describing: 'tells what a person or thing is like',
+    Past: 'already happened', Present: 'happens now, or every day', Future: 'has not happened yet' };
+  var PAST = { ran: 'run', sang: 'sing', brought: 'bring', thought: 'think', grew: 'grow', wrote: 'write', rang: 'ring', ate: 'eat', bought: 'buy', caught: 'catch', found: 'find', fell: 'fall', knew: 'know', swam: 'swim' };
+  var LINK = /^(is|are|was|were|am|felt|feels|smells|looks|tastes)$/i;
+  function lvObj(id) { var S = window.TLGAME.state(); if (!S || !S.view) return null; return S.view.levels.filter(function (l) { return l.id === id; })[0] || null; }
+  function opOf(lv) { return typeof lv === 'object' && lv ? lv.op : (lvObj(lv) || {}).op; }
+  function lit(s) { var m = /\*([^*]+)\*/.exec(s); return m ? m[1] : ''; }
+  function plain(s) { return String(s).replace(/\*/g, ''); }
+  function words(s) { return plain(s).replace(/[.,!?]/g, '').split(/\s+/); }
+  function kind(it) { return it.lv.charAt(0); }   /* N naming and doing, D describing, J two jobs, T time */
+  function chOf(it) { var l = lvObj(it.lv); return l ? l.ch : ''; }
+  function review(it) { var R = (window.TLGAME.state() || {}).round, l = lvObj(it.lv); return R && R.mode === 'play' && R.lv && it.lv !== R.lv && l ? 'Review car (' + l.name + '): ' : ''; }
+  function tracksOf(it) { return TR[it.op] || TR.pos3; }
+
+  /* ---------- the car on the card ---------- */
+  var TAG = { N: 'Noun or verb?', D: 'Noun, verb or describing?', J: 'Two jobs: read the whole car', T: 'When does it happen?' };
+  function show(it) {
+    var s = it.d[0], w = lit(s), tag = review(it) + (TAG[kind(it)] || '');
+    var html = esc(s).replace(/\*([^*]+)\*/, '<mark>$1</mark>') + '<br><span style="font-size:.85em;color:#55657c">Which track for <b>' + esc(w) + '</b>?</span> {in}';
+    return { html: html, long: true, tag: tag, say: plain(s) + ' Which track for ' + w + '?' };
+  }
+  function choices(it) { return tracksOf(it).slice(); }   /* always the same order: each lever stays at the end of its own track */
+  function described(s) {   /* the noun a describing word tells about: the next word, or (after is, was, felt ...) the word before that */
+    var ws = words(s), w = lit(s).toLowerCase(), i = ws.map(function (x) { return x.toLowerCase(); }).indexOf(w);
+    if (i < 0) return ''; if (i < ws.length - 1) return ws[i + 1];
+    return i >= 2 && LINK.test(ws[i - 1]) ? ws[i - 2] : '';
+  }
+  function reason(it) {   /* one plain line: why this car goes on its track */
+    var d = it.d, w = lit(d[0]), a = String(d[1]);
+    if (d[2]) return d[2];
+    if (a === 'Describing') { var n = described(d[0]); return n ? w + ' tells more about ' + n + '.' : w + ' ' + RULE[a] + '.'; }
+    if (a === 'Past') { var k = w.toLowerCase(); return PAST[k] ? w + ' is the past of ' + PAST[k] + '. It already happened.' : /ed$/.test(k) ? w + ' ends in -ed. It already happened.' : w + ' already happened.'; }
+    if (a === 'Future') return w + ' starts with will. It has not happened yet.';
+    if (a === 'Present') return w + ' happens now, or every day.';
+    return w + ' ' + RULE[a] + '.';
+  }
+  function why(it) {
+    var a = String(it.d[1]);
+    return '<div>' + esc(reason(it)) + '</div><div>It goes on the <b style="color:' + (COL[a] || '#1d5fa8') + '">' + esc(a) + '</b> track.</div>';
+  }
+  function missSay(it) { return reason(it) + ' It goes on the ' + it.d[1] + ' track.'; }
+
+  /* ---------- How to do it: the steps and a worked car from the same line ---------- */
+  function howTo(it) {
+    var k = kind(it), steps;
+    if (k === 'N') steps = ['Read the sentence. Find the lit word.', 'Does it name a person, place or thing? Noun track.', 'Does it tell what someone or something does? Verb track.'];
+    else if (k === 'D') steps = ['Read the sentence. Find the lit word.', 'A person, place or thing? Noun. What someone does? Verb.', 'Does it tell what a thing is like (big, red, happy)? Describing.'];
+    else if (k === 'J') steps = ['Read the whole sentence. This word can have two jobs.', 'Ask what it does HERE. A thing? Noun. Something someone does? Verb. What a thing is like? Describing.', 'Clue: a, an or the right before it often means a noun.'];
+    else steps = ['Look at the lit words.', 'Past: it already happened (often -ed, or a new word like ran).', 'Present: it happens now or every day. Future: will comes first.'];
+    var l = lvObj(it.lv), ex = '';
+    if (l) { var others = l.items.filter(function (d) { return d[0] !== it.d[0] || d[1] !== it.d[1]; }), d = others[rnd(others.length)];
+      if (d) ex = plain(d[0]) + ' ' + reason({ lv: it.lv, op: it.op, d: d }) + ' So ' + lit(d[0]) + ' goes on the ' + d[1] + ' track.'; }
+    return { steps: steps, example: ex };
+  }
+
+  /* ---------- the platforms (chapters): what is new, the goal, Reb Yona's moment ---------- */
+  var PLAT = {
+    p1: { goal: 'Fill the train: 20 cars, and it leaves on time.', time: '8:10', say: ['Welcome, signalman! Word cars come in all day.', 'A naming word goes on the Noun track. A doing word goes on the Verb track.'] },
+    p2: { goal: 'Green signal: 5 right in a row.', time: '9:20', say: ['The Market Line is open. A third track: Describing.', 'Big, red, happy: words that tell what a thing is like.'] },
+    p3: { goal: 'Clear junction: 8 right in a row.', time: '10:30', say: ['The Junction! Some words have two jobs.', 'Play can be a thing or something you do. Read the whole car.'] },
+    p4: { goal: 'Empty siding: win back every car you missed.', time: '11:40', say: ['The Clock Line. New tracks: Past, Present, Future.', 'Walked, walks, will walk. Keep the station on time!'] },
+    done: { say: ['Every line runs on time. The station is full!', 'Come back to keep your tracks sharp.'] }
+  };
+  var T = null;   /* the round's twist, counted from his answers (never takes a car away, never slows him, no timer) */
+  function twistStart(o) { T = { ch: o.ch || '', mode: o.mode, best: 0, signal: false, clear: false, side: {}, won: 0 }; }
+  function sideLeft() { return T ? Object.keys(T.side).filter(function (k) { return T.side[k] === 1; }).length : 0; }
+  function twistAnswer(r) {
+    if (!T || T.mode === 'place') return;
+    T.best = Math.max(T.best, r.streak || 0); var key = JSON.stringify(r.item.d);
+    if (!r.ok) { if (!T.side[key]) T.side[key] = 1; return; }
+    if (T.side[key] === 1) { T.side[key] = 2; T.won++; }
+    if (T.ch === 'p2' && r.streak >= 5 && !T.signal) { T.signal = true; pop(); }
+    if (T.ch === 'p3' && r.streak >= 8 && !T.clear) { T.clear = true; pop(); }
+  }
+  function hud(R) {
+    if (!T || !window.TLK || R.mode === 'place') return '';
+    if (R.mode === 'boss') return TLK.pill('rank', 'Test: 9 of 10 right');
+    var c = T.ch, s = R.streak || 0;
+    if (c === 'p1') return TLK.pill('rank', 'Goal: fill the train');
+    if (c === 'p2') return TLK.pill('rank', T.signal ? 'Green signal!' : 'Signal: ' + Math.min(s, 5) + ' of 5');
+    if (c === 'p3') return TLK.pill('rank', T.clear ? 'Junction clear!' : 'Junction: ' + Math.min(s, 8) + ' of 8');
+    if (c === 'p4') return TLK.pill('rank', sideLeft() ? 'Siding: ' + sideLeft() + (sideLeft() === 1 ? ' car waits' : ' cars wait') : 'Siding empty');
+    return '';
+  }
+  function nextLine(sum) {
+    var S = window.TLGAME.state(); if (!S || !S.view) return '';
+    var cur = lvObj(sum.cur || S.view.cur); if (!cur) return 'Next time: keep every line on time.';
+    var ch = (S.view.chapters || []).filter(function (c) { return c.id === cur.ch; })[0], p = PLAT[cur.ch] || {};
+    if (cur.id === sum.lv) return 'Next time: ' + cur.name + ' again, to make this line strong.';
+    return 'Next time: the ' + (p.time || '') + ' train, ' + cur.name + (ch ? ', on ' + ch.name : '') + '.';
+  }
+  function endLines(sum) {
+    var out = [];
+    if (T && sum.mode === 'play') {
+      var c = T.ch, p = PLAT[c] || {}, done = sum.stones >= sum.need;
+      if (done) out.push('The ' + p.time + ' train left with all ' + sum.need + ' cars!');
+      if (c === 'p2') out.push(T.signal ? 'The signal turned green!' : 'Best run: ' + T.best + '. Five in a row turns the signal green.');
+      if (c === 'p3') out.push(T.clear ? 'Junction clear! ' + T.best + ' in a row.' : 'Best run: ' + T.best + '. Eight in a row clears the junction.');
+      if (c === 'p4') out.push(!sideLeft() ? 'The siding is empty' + (T.won ? ': you won back ' + T.won + (T.won === 1 ? ' car' : ' cars') + '!' : '!') : sideLeft() + (sideLeft() === 1 ? ' car waits' : ' cars wait') + ' on the siding. Win them back next round.');
+    }
+    if (sum.mode !== 'place') { var nl = nextLine(sum); if (nl) out.push(nl); }
+    return out;
+  }
+
+  /* ---------- the station at the top of his map (mapTop), and Reb Yona's moment once per platform ---------- */
+  function seenKey() { var s0 = ''; try { s0 = (typeof A !== 'undefined' && A && A.st && A.st.id) || ''; } catch (e) {} return 'tlg-switch-seen-' + s0; }
+  function chDone(v, c) { var ls = v.levels.filter(function (l) { return l.ch === c.id; }); return ls.length && ls.every(function (l) { return l.state === 'mastered' || l.state === 'placed' || l.state === 'built'; }); }
+  function yonaSvg(x, y, s) {   /* Reb Yona, the stationmaster: a stand-in drawn in code (shared id game-guide), modest dark coat, stationmaster's cap, white beard */
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><ellipse cx="0" cy="38" rx="16" ry="4" fill="rgba(0,0,0,.18)"/><path d="M-13 38 L-11 8 Q0 2 11 8 L13 38 Z" fill="#26324a"/>' +
+      '<path d="M-2 8 L0 30 L2 8 Z" fill="#d9a63a"/><circle cx="0" cy="-2" r="9" fill="#e8c39e"/><path d="M-8 1 Q0 18 8 1 Q0 8 -8 1 Z" fill="#f4f4f4"/>' +
+      '<path d="M-11 -9 L11 -9 L9 -17 L-9 -17 Z" fill="#1d2a44"/><rect x="-12" y="-10" width="24" height="3" rx="1" fill="#d9a63a"/><path d="M8 -8 L15 -7" stroke="#1d2a44" stroke-width="2.4" stroke-linecap="round"/></g>';
+  }
+  function mapTop(v) {
+    var chs = v.chapters || [], cur = lvObj(v.cur) || null, n = chs.length, W = 400, H = 132, bw = 74, x0 = 26;
+    var bays = chs.map(function (c, i) {
+      var x = x0 + i * (bw + 8), done = chDone(v, c), here = cur && cur.ch === c.id, won = v.boss && v.boss[c.id];
+      var roof = done ? '#f4cf62' : here ? '#cfe3f7' : '#d7dde6', stroke = here ? '#1d5fa8' : '#8a7a5a';
+      return '<rect x="' + x + '" y="34" width="' + bw + '" height="10" rx="3" fill="' + roof + '" stroke="' + stroke + '" stroke-width="' + (here ? 3 : 1.5) + '"/>' +
+        '<rect x="' + (x + 6) + '" y="44" width="5" height="34" fill="#8a7a5a"/><rect x="' + (x + bw - 11) + '" y="44" width="5" height="34" fill="#8a7a5a"/>' +
+        '<rect x="' + (x - 2) + '" y="78" width="' + (bw + 4) + '" height="8" rx="2" fill="#cdbf9f"/>' +
+        (done || here ? '<rect x="' + (x + 16) + '" y="58" width="' + (bw - 32) + '" height="14" rx="4" fill="' + (done ? '#e0662f' : '#2f6fd0') + '"/><circle cx="' + (x + 22) + '" cy="74" r="3" fill="#33435a"/><circle cx="' + (x + bw - 22) + '" cy="74" r="3" fill="#33435a"/>' : '') +
+        (won ? '<circle cx="' + (x + bw / 2) + '" cy="26" r="6" fill="#ffd65a" stroke="#c98a12"/>' : '') +
+        '<text x="' + (x + bw / 2) + '" y="102" font-size="11" text-anchor="middle" fill="#33435a">' + esc(c.name.replace(/^The /, '')) + '</text>';
+    }).join('');
+    var rails = '<path d="M14 92 L' + (x0 + n * (bw + 8)) + ' 92 M14 96 L' + (x0 + n * (bw + 8)) + ' 96" stroke="#7a6a5a" stroke-width="1.5"/>';
+    var lines = v.levels.filter(function (l) { return l.state === 'mastered'; }).length;
+    var svg = '<svg class="sw-station" viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="max-width:440px;max-height:22vh;display:block;margin:0 auto" role="img" aria-label="The station: ' + chs.filter(function (c) { return chDone(v, c); }).length + ' of ' + n + ' platforms open">' +
+      '<rect x="8" y="18" width="' + (x0 + n * (bw + 8) - 2) + '" height="96" rx="10" fill="#fbf3dc"/>' + rails + bays + yonaSvg(372, 64, 0.95) + '</svg>';
+    var key = cur ? cur.ch : 'done', ci = cur ? chs.map(function (c) { return c.id; }).indexOf(cur.ch) : n, seen = -1;
+    try { var raw = localStorage.getItem(seenKey()); seen = raw == null ? -1 : Number(raw); if (!isFinite(seen)) seen = -1; } catch (e) {}
+    var say = '', talk = '';
+    if (ci > seen && PLAT[key]) {
+      try { localStorage.setItem(seenKey(), String(ci)); } catch (e) {}
+      talk = '<div class="sw-talk" style="background:#fff7dd;border-radius:14px;padding:8px 12px;margin:6px auto;max-width:460px;text-align:left;font-size:17px"><b>Reb Yona:</b> ' + PLAT[key].say.map(esc).join(' ') + '</div>';
+      say = 'Reb Yona says: ' + PLAT[key].say.join(' ');
+    }
+    var goal = cur && PLAT[cur.ch] ? '<p style="margin:4px 0"><b>Goal:</b> ' + esc(PLAT[cur.ch].goal) + '</p>' : '';
+    var kl = '<p style="margin:2px 0;font-size:15px;color:#617088">Lines running for good: ' + lines + ' of ' + v.levels.length + '. Two strong days make a line run for good.</p>';
+    return { html: svg + talk + goal + kl, say: say + (cur && PLAT[cur.ch] ? ' Goal: ' + PLAT[cur.ch].goal : '') };
+  }
+
+  /* ---------- the yard (the world): tracks from the switch to each lever, the car, the train, the siding ---------- */
+  var C = null, X = null, V = null, ROOT = null;
+  function W0() { return { w: 0, h: 0, dpr: 1, t: 0, last: 0, need: 20, filled: [], ch: 'p1', mode: 'intro', tracks: TR.pos2, geo: null, sw: 0, swTo: 0, car: null, gone: [], side: [], burst: [], streak: 0, leave: -1, pops: [], flat: false, reduce: false, frames: 0, cost: 0, raf: 0, dirty: true }; }
+  function size() { if (!C) return; var r = C.parentNode.getBoundingClientRect(); V.dpr = Math.min(window.devicePixelRatio || 1, V.flat ? 1 : 1.5); V.w = Math.max(320, r.width); V.h = Math.max(320, r.height); C.width = Math.round(V.w * V.dpr); C.height = Math.round(V.h * V.dpr); X.setTransform(V.dpr, 0, 0, V.dpr, 0, 0); layout(); }
+  function wide() { return V.w >= 760 && V.w / V.h >= 1.2; }
+  function pop() { if (V) V.pops.push(V.t); }
+  function burst(x, y, n, cols) { if (V.reduce) n = Math.min(n, 6); for (var i = 0; i < n; i++) { var a = Math.random() * Math.PI * 2, s = 60 + Math.random() * 170; V.burst.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 60, life: 0.6 + Math.random() * 0.5, c: cols[i % cols.length] }); } }
+  function sparks(dt) { V.burst = V.burst.filter(function (p) { p.life -= dt; return p.life > 0; }); V.burst.forEach(function (p) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 260 * dt; X.globalAlpha = Math.min(1, p.life * 1.6); X.fillStyle = p.c; X.beginPath(); X.arc(p.x, p.y, 3, 0, Math.PI * 2); X.fill(); }); X.globalAlpha = 1; }
+  function bez(p0, p1, p2, p3, u) { var a = 1 - u; return { x: a * a * a * p0.x + 3 * a * a * u * p1.x + 3 * a * u * u * p2.x + u * u * u * p3.x, y: a * a * a * p0.y + 3 * a * a * u * p1.y + 3 * a * u * u * p2.y + u * u * u * p3.y }; }
+  function sample(pts) {   /* a path as evenly spaced points (by length), for cars and sleepers */
+    var out = [pts[0]], len = [0];
+    for (var i = 1; i < pts.length; i++) { len.push(len[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y)); out.push(pts[i]); }
+    return { pts: out, len: len, total: len[len.length - 1] || 1 };
+  }
+  function at(path, f) {   /* the point and the angle at fraction f of a path's length */
+    f = Math.max(0, Math.min(1, f)); var L = f * path.total, i = 1; while (i < path.len.length - 1 && path.len[i] < L) i++;
+    var a = path.pts[i - 1], b = path.pts[i], seg = (path.len[i] - path.len[i - 1]) || 1, u = (L - path.len[i - 1]) / seg;
+    return { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u, ang: Math.atan2(b.y - a.y, b.x - a.x) };
+  }
+  /* where the levers are: the core's choice tiles; each track ends at its own lever */
+  function tiles() { if (!ROOT) return []; return [].slice.call(ROOT.querySelectorAll('[data-tlg="c"]')).map(function (b) { return b.getBoundingClientRect(); }); }
+  function layout() {
+    if (!V || !C) return; var cr = C.getBoundingClientRect(), n = V.tracks.length, tb = tiles(), card = ROOT && ROOT.querySelector('#tlg-card'), cb = card ? card.getBoundingClientRect() : null, ex = [], wd = wide();
+    if (tb.length === n) tb.forEach(function (b) { ex.push(wd ? { x: b.left - cr.left - 14, y: b.top - cr.top + b.height / 2 } : { x: b.left - cr.left + b.width / 2, y: b.top - cr.top - 12 }); });
+    else for (var i = 0; i < n; i++) ex.push(wd ? { x: V.w * 0.8, y: V.h * (0.54 + (i - (n - 1) / 2) * 0.12) } : { x: V.w * (i + 0.5) / n, y: V.h * 0.84 });
+    var g = { wide: wd, ex: ex };
+    var top = cb ? cb.bottom - cr.top : V.h * 0.3;
+    if (wd) { g.y = ex.reduce(function (a, p) { return a + p.y; }, 0) / n; g.S = { x: Math.min(V.w * 0.36, ex[0].x - 200), y: g.y }; g.train = { x: V.w * 0.04, y: Math.min(V.h - 40, Math.max(g.y + V.h * 0.22, V.h * 0.82)), w: Math.max(240, ex[0].x - V.w * 0.08) }; g.side = { x: V.w * 0.04, y: Math.max(top + 46, g.y - V.h * 0.17) }; }
+    else { var bot = Math.min.apply(null, ex.map(function (p) { return p.y; })); g.y = top + (bot - top) * 0.42; g.S = { x: V.w * 0.34, y: g.y }; g.train = { x: 10, y: top + 22, w: V.w - 20 }; g.side = { x: 10, y: top + 22 + Math.max(26, (g.y - top) * 0.45) }; }
+    g.E = { x: -80, y: g.y }; g.wait = { x: g.S.x - (wd ? 70 : 56), y: g.y };
+    g.paths = ex.map(function (p) {
+      var c1 = wd ? { x: g.S.x + (p.x - g.S.x) * 0.45, y: g.S.y } : { x: g.S.x + Math.max(40, (p.x - g.S.x) * 0.5), y: g.S.y };
+      var c2 = wd ? { x: g.S.x + (p.x - g.S.x) * 0.55, y: p.y } : { x: p.x, y: g.S.y + (p.y - g.S.y) * 0.5 };
+      var pts = [g.wait]; for (var k = 0; k <= 32; k++) pts.push(bez(g.S, c1, c2, p, k / 32)); return sample(pts);
+    });
+    g.inPath = sample([g.E, g.wait]);
+    V.geo = g; V.dirty = true;
+  }
+
+  function sky() {
+    var g = X.createLinearGradient(0, 0, 0, V.h); g.addColorStop(0, '#a9d8fb'); g.addColorStop(0.45, '#fff1cc'); g.addColorStop(0.46, '#d9c9a4'); g.addColorStop(1, '#bfae8a'); X.fillStyle = g; X.fillRect(0, 0, V.w, V.h);
+    var hy = V.h * 0.455;   /* the Golden City on the horizon: flat roofs, plain windows */
+    for (var i = 0; i < 26; i++) { var s = (i * 53) % 37, bw = 30 + s, bh = 26 + (i * 71) % 70, x = i * 64 - 20 + (s % 9); if (x > V.w) break;
+      X.fillStyle = ['#f3d68a', '#efe3c2', '#e8c46a', '#f6e7b8'][i % 4]; X.fillRect(x, hy - bh, bw, bh);
+      X.fillStyle = 'rgba(255,255,255,.55)'; for (var r = 0; r < Math.floor(bh / 14); r++) for (var c = 0; c < Math.floor(bw / 12); c++) X.fillRect(x + 4 + c * 12, hy - bh + 5 + r * 14, 5, 6); }
+    X.fillStyle = 'rgba(255,255,255,.8)'; [[0.16, 0.12, 60], [0.5, 0.07, 80], [0.82, 0.15, 54]].forEach(function (c) { var cx = (c[0] * V.w + V.t * 6) % (V.w + 200) - 100; X.beginPath(); X.ellipse(cx, c[1] * V.h, c[2], c[2] * 0.36, 0, 0, Math.PI * 2); X.ellipse(cx + c[2] * 0.5, c[1] * V.h - 10, c[2] * 0.6, c[2] * 0.3, 0, 0, Math.PI * 2); X.fill(); });
+    var lg = X.createRadialGradient(V.w * 0.92, -V.h * 0.05, 10, V.w * 0.92, -V.h * 0.05, V.h * 1.1); lg.addColorStop(0, 'rgba(255,240,200,.5)'); lg.addColorStop(1, 'rgba(255,240,200,0)'); X.fillStyle = lg; X.fillRect(0, 0, V.w, V.h);
+  }
+  function rails(path, col, lit) {   /* sleepers, then two rails along the path */
+    var n = Math.floor(path.total / 16);
+    if (!V.flat) { X.fillStyle = '#7a5a3a'; for (var i = 0; i <= n; i++) { var p = at(path, i / Math.max(1, n)); X.save(); X.translate(p.x, p.y); X.rotate(p.ang); X.fillRect(-3, -12, 6, 24); X.restore(); } }
+    [-7, 7].forEach(function (o) {
+      X.beginPath(); for (var k = 0; k < path.pts.length; k++) { var a = path.pts[Math.max(0, k - 1)], b = path.pts[Math.min(path.pts.length - 1, k + 1)], ang = Math.atan2(b.y - a.y, b.x - a.x), q = path.pts[k]; var x = q.x - Math.sin(ang) * o, y = q.y + Math.cos(ang) * o; if (k) X.lineTo(x, y); else X.moveTo(x, y); }
+      X.strokeStyle = lit ? col : '#5d6470'; X.lineWidth = lit ? 4 : 3; X.stroke();
+    });
+  }
+  function sign(p, col, label) {   /* the track's sign at its lever: its colour and its name */
+    X.font = '700 13px system-ui, sans-serif'; var tw = X.measureText(label).width + 14, x = V.geo.wide ? p.x - tw - 6 : p.x - tw / 2, y = V.geo.wide ? p.y - 30 : p.y - 26;
+    X.fillStyle = col; X.beginPath(); if (X.roundRect) X.roundRect(x, y, tw, 20, 6); else X.rect(x, y, tw, 20); X.fill();
+    X.fillStyle = '#fff'; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText(label, x + tw / 2, y + 10);
+  }
+  function buffer(p) { X.fillStyle = '#b0413e'; X.fillRect(p.x - 5, p.y - 12, 10, 24); X.fillStyle = '#fff'; X.fillRect(p.x - 5, p.y - 2, 10, 4); }
+  function carShape(word, ok, alpha, small) {
+    X.globalAlpha = alpha; X.font = '700 ' + (small ? 12 : 17) + 'px system-ui, sans-serif';
+    var w = Math.max(small ? 34 : 70, X.measureText(word).width + (small ? 10 : 24)), h = small ? 18 : 32;
+    X.fillStyle = '#33435a'; X.beginPath(); X.arc(-w * 0.3, h / 2, small ? 3 : 5, 0, Math.PI * 2); X.arc(w * 0.3, h / 2, small ? 3 : 5, 0, Math.PI * 2); X.fill();
+    X.fillStyle = ok === false ? '#fde8e6' : '#fbe7a6'; X.strokeStyle = ok === false ? '#b0413e' : '#8a6414'; X.lineWidth = 2;
+    X.beginPath(); if (X.roundRect) X.roundRect(-w / 2, -h / 2, w, h, 7); else X.rect(-w / 2, -h / 2, w, h); X.fill(); X.stroke();
+    if (!small && !V.flat) { X.fillStyle = 'rgba(255,255,255,.45)'; X.fillRect(-w / 2 + 4, -h / 2 + 3, w - 8, 5); }
+    X.fillStyle = '#2a2208'; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText(word, 0, 1); X.globalAlpha = 1;
+  }
+  function drawCar(car) {
+    var g = V.geo, age = V.t - car.t, p, alpha = 1, quick = V.reduce;
+    if (car.ph === 'in') { var f = quick ? 1 : Math.min(1, age / 0.28), ip = car.fromSide ? sample([{ x: g.side.x + 40, y: g.side.y }, g.wait]) : g.inPath; p = at(ip, 1 - Math.pow(1 - f, 3)); if (f >= 1) car.ph = 'wait'; }
+    else if (car.ph === 'wait') p = { x: g.wait.x, y: g.wait.y, ang: 0 };
+    else if (car.ph === 'go') { var fg = quick ? 1 : Math.min(1, age / 0.3), path = g.paths[car.to] || g.paths[0]; p = at(path, fg * fg); if (fg >= 1) { car.ph = 'done'; arrive(car); } }
+    else if (car.ph === 'miss') {   /* down his track to the buffer, back, then down the right track */
+      var pm = g.paths[car.to] || g.paths[0], pr = g.paths[car.right] || g.paths[0];
+      if (quick) p = at(pr, 0.92);
+      else if (age < 0.35) p = at(pm, 0.55 * Math.sin(age / 0.35 * Math.PI / 2));
+      else if (age < 0.5) { p = at(pm, 0.55); p.y += Math.sin((age - 0.35) * 60) * 2; }
+      else if (age < 0.85) p = at(pm, 0.55 * (1 - (age - 0.5) / 0.35));
+      else if (age < 1.7) p = at(pr, Math.min(1, (age - 0.85) / 0.85) * 0.92);
+      else { p = at(pr, 0.92); alpha = Math.max(0, 1 - (age - 1.7) * 3); }
+      if (age > 2.1) car.ph = 'done';
+    }
+    else return;
+    X.save(); X.translate(p.x, p.y); X.rotate(p.ang || 0); carShape(car.word, car.ph === 'miss' ? false : null, alpha, false); X.restore();
+  }
+  function arrive(car) {
+    var g = V.geo, e = g.ex[car.to] || g.ex[0]; burst(e.x, e.y, 10, [COL[V.tracks[car.to]] || '#ffd65a', '#fff3c4', '#ffd65a']);
+    if (car.slot != null) V.filled[car.slot] = { t: V.t, col: COL[V.tracks[car.to]] || '#e0662f' };
+  }
+  function trainStrip() {
+    var g = V.geo, tr = g.train, n = V.need, lw = 46, gap = 3, cw = Math.max(8, Math.min(28, (tr.w - lw - n * gap) / n)), h = Math.max(12, Math.min(20, cw * 0.8));
+    var off = V.leave >= 0 ? Math.pow(Math.max(0, V.t - V.leave - 0.2), 2) * (V.reduce ? 0 : 900) : 0, x = tr.x - off, y = tr.y;
+    if (!V.flat) { X.fillStyle = 'rgba(205,191,159,.95)'; X.fillRect(0, y + h / 2 + 5, V.w, 10); X.fillStyle = 'rgba(120,100,70,.35)'; X.fillRect(0, y + h / 2 + 15, V.w, 3); }
+    X.fillStyle = '#26324a'; X.beginPath(); if (X.roundRect) X.roundRect(x, y - h / 2 - 6, lw, h + 6, 6); else X.rect(x, y - h / 2 - 6, lw, h + 6); X.fill();   /* the engine, at the head of the train */
+    X.fillStyle = '#d9a63a'; X.fillRect(x + 6, y - h / 2 - 2, 12, 8); X.fillStyle = '#e0662f'; X.fillRect(x + lw - 10, y - h / 2 - 14, 8, 10);
+    if (!V.flat && (V.streak >= 3 || V.leave >= 0)) { X.fillStyle = 'rgba(255,255,255,.7)'; for (var s = 0; s < 3; s++) { var a = (V.t * 1.6 + s / 3) % 1; X.beginPath(); X.arc(x + lw - 6 + a * 18, y - h / 2 - 16 - a * 22, 4 + a * 7, 0, Math.PI * 2); X.fill(); } }
+    for (var i = 0; i < n; i++) { var f = V.filled[i], cx = x + lw + gap + i * (cw + gap);
+      X.fillStyle = f ? f.col : 'rgba(255,255,255,.55)'; X.strokeStyle = f ? 'rgba(0,0,0,.25)' : 'rgba(60,70,90,.35)'; X.lineWidth = 1;
+      var hh = f && V.t - f.t < 0.25 ? h * 1.25 : h; X.fillRect(cx, y - hh / 2, cw, hh); X.strokeRect(cx, y - hh / 2, cw, hh); }
+  }
+  function siding() {
+    var g = V.geo, sd = g.side; if (!V.side.length && V.flat) return;
+    X.strokeStyle = '#5d6470'; X.lineWidth = 3; X.beginPath(); X.moveTo(sd.x, sd.y - 7); X.lineTo(sd.x + 200, sd.y - 7); X.moveTo(sd.x, sd.y + 7); X.lineTo(sd.x + 200, sd.y + 7); X.stroke();
+    buffer({ x: sd.x + 4, y: sd.y });
+    V.side.slice(-4).forEach(function (c, i) { X.save(); X.translate(sd.x + 40 + i * 44, sd.y); carShape(c.word, false, 1, true); X.restore(); });
+    if (V.side.length > 4) { X.fillStyle = '#33435a'; X.font = '700 13px system-ui, sans-serif'; X.textAlign = 'left'; X.fillText('+' + (V.side.length - 4), sd.x + 214, sd.y + 4); }
+  }
+  function signal() {   /* the signal post by the switch: green on a streak goal, else yellow */
+    var g = V.geo, x = g.wide ? g.S.x - 30 : V.w - 24, y = g.wide ? g.y - 64 : g.y - 40, green = T && (T.signal || T.clear || (T.ch === 'p4' && !sideLeft() && V.streak >= 3));
+    X.fillStyle = '#33435a'; X.fillRect(x - 2, y, 4, 50); X.fillRect(x - 9, y - 26, 18, 30);
+    X.fillStyle = green ? '#3ad16a' : '#3a4a3a'; X.beginPath(); X.arc(x, y - 18, 5, 0, Math.PI * 2); X.fill();
+    X.fillStyle = green ? '#3a4a3a' : '#f2c84a'; X.beginPath(); X.arc(x, y - 6, 5, 0, Math.PI * 2); X.fill();
+    if (green && !V.flat) { var gl = X.createRadialGradient(x, y - 18, 2, x, y - 18, 26); gl.addColorStop(0, 'rgba(80,255,140,.6)'); gl.addColorStop(1, 'rgba(80,255,140,0)'); X.fillStyle = gl; X.fillRect(x - 26, y - 44, 52, 52); }
+  }
+  function blade() {   /* the switch blade: it swings to the lever he pulled */
+    var g = V.geo, path = g.paths[Math.round(V.sw)] || g.paths[0], p = at(path, Math.min(1, 150 / path.total));
+    var s = g.S, a = Math.atan2(p.y - s.y, p.x - s.x);
+    X.save(); X.translate(s.x, s.y); X.rotate(a); X.fillStyle = '#f2c84a'; X.strokeStyle = '#8a6414'; X.lineWidth = 2; X.fillRect(0, -4, 46, 8); X.strokeRect(0, -4, 46, 8); X.restore();
+    X.fillStyle = '#33435a'; X.beginPath(); X.arc(s.x, s.y, 7, 0, Math.PI * 2); X.fill();
+  }
+  function draw(dt) {
+    var g = V.geo; if (!g) return;
+    if (V.flat) { X.fillStyle = '#f6efe0'; X.fillRect(0, 0, V.w, V.h); } else sky();
+    rails(g.inPath, '#5d6470', false);
+    var moving = V.gone.concat(V.car ? [V.car] : []);
+    g.paths.forEach(function (p, i) { var hot = moving.some(function (c) { return (c.ph === 'go' && c.to === i) || (c.ph === 'miss' && (c.to === i && V.t - c.t < 0.85 || c.right === i && V.t - c.t >= 0.85)); }); rails(p, COL[V.tracks[i]] || '#5d6470', hot); });
+    g.paths.forEach(function (p, i) { if (moving.some(function (c) { return c.ph === 'miss' && c.to === i && V.t - c.t < 0.85; })) buffer(at(p, 0.62)); });
+    blade(); signal(); siding(); trainStrip();
+    g.ex.forEach(function (e, i) { sign(e, COL[V.tracks[i]] || '#33435a', V.tracks[i]); });
+    V.gone = V.gone.filter(function (c) { return c.ph !== 'done'; }); V.gone.forEach(drawCar);
+    if (V.car) drawCar(V.car);
+    V.pops = V.pops.filter(function (t0) { return V.t - t0 < 1.4; }); V.pops.forEach(function (t0) { var a = 1 - (V.t - t0) / 1.4; X.fillStyle = 'rgba(200,255,210,' + (0.3 * a) + ')'; X.fillRect(0, 0, V.w, V.h); });
+    sparks(dt);
+  }
+  function now() { return window.performance && performance.now ? performance.now() : Date.now(); }
+  function busy() { return V.dirty || !!(V.car && V.car.ph !== 'wait') || V.gone.length || V.burst.length || V.pops.length || V.leave >= 0 || Math.abs(V.sw - V.swTo) > 0.01 || V.filled.some(function (f) { return f && V.t - f.t < 0.3; }); }
+  function frame(ts) {
+    if (!C) return; V.raf = requestAnimationFrame(frame);
+    var t = ts / 1000, dt = V.last ? Math.min(0.1, t - V.last) : 0.016, b = busy();
+    if (!b && t - V.last < 1 / 6) return;   /* resting: a few frames a second is enough (clouds drift) */
+    if (!b && (V.flat || V.reduce)) return;
+    V.last = t; V.t += dt; V.dirty = false;
+    V.sw += (V.swTo - V.sw) * (V.reduce ? 1 : Math.min(1, dt * 22));
+    var t0 = now(); draw(dt);
+    /* a slow Chromebook: when drawing the yard takes more than 22 ms a frame on average after 60 moving frames, switch to the flat yard */
+    if (b && !V.flat) { var cost = now() - t0; V.frames++; V.cost = V.frames < 2 ? cost : V.cost * 0.92 + cost * 0.08; if (V.frames > 60 && V.cost > 22) { V.flat = true; size(); } }
+  }
+  function setTracks(list) { if (V.tracks.join() !== list.join()) { V.tracks = list.slice(); V.sw = V.swTo = 0; } layout(); }
+  function css() {
+    if (document.getElementById('sw-css')) return;
+    var s = document.createElement('style'); s.id = 'sw-css'; s.textContent = [
+      '#tlg.sw-on .tlg-keys{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:min(560px,94vw);box-sizing:border-box}',
+      '#tlg.sw-on .tlg-keys .tlk{font-size:clamp(16px,4.2vw,26px)}',
+      '@media (min-width:760px) and (min-aspect-ratio:6/5){#tlg.sw-on .tlg-keys{grid-auto-flow:row;grid-template-columns:minmax(190px,240px)!important;width:auto;gap:18px}#tlg.sw-on .tlg-keys .tlk{font-size:clamp(20px,3.2vh,28px)}}'
+    ].join('\n'); document.head.appendChild(s);
+  }
+
+  window.TLGAME.register({
+    id: 'switch',
+    name: 'The Switch Yard',
+    subj: 'Writing', icon: '🚂', blurb: 'Grammar: throw the switch, send each word car down the right track',
+    covers: ['LANG.GRAM.L01.01', 'LANG.GRAM.L01.02', 'LANG.GRAM.L02.02', 'LANG.GRAM.L02.03', 'LANG.GRAM.L04.04', 'LANG.GRAM.L04.06', 'LANG.GRAM.L04.07'],
+    input: 'choices',
+    words: { level: 'line', Level: 'Line', levels: 'lines', unit: 'car', units: 'cars', Units: 'Cars', item: 'car', trail: 'yard', build: 'Open', builds: 'opens', built: 'opened',
+      crossed: 'Train away on time!', higher: 'The station grows!', rule: 'Each car on the right track joins the train. 20 cars and the train leaves.', picked: 'You sent it to' },
+    story: { lines: ['The Golden City station is opening new lines. The trains must run on time!', 'Word cars roll in all day. Reb Yona the stationmaster needs a sharp signalman.', 'Read each car, throw the switch, and send it down the right track.'],
+      say: 'The Golden City station is opening new lines. The trains must run on time! Word cars roll in all day. Reb Yona the stationmaster needs a sharp signalman. Read each car, throw the switch, and send it down the right track.' },
+    answer: function (lv, d) { var t = TR[opOf(lv)]; return !t || t.indexOf(d[1]) < 0 ? '' : String(d[1]); },
+    choices: choices,
+    show: show,
+    missSay: missSay,
+    howTo: howTo,
+    why: why,
+    mapTop: mapTop,
+    hud: hud,
+    endLines: endLines,
+    world: {
+      mount: function (el, api) {
+        css(); V = W0(); V.reduce = !!api.reduce; V.flat = !!api.flat; T = null; ROOT = el.parentNode; if (ROOT) ROOT.classList.add('sw-on');
+        C = document.createElement('canvas'); C.setAttribute('aria-hidden', 'true'); el.appendChild(C); X = C.getContext('2d');
+        size(); window.addEventListener('resize', size); V.raf = requestAnimationFrame(frame);
+      },
+      scene: function (o) { if (!V) return; V.mode = o.kind; V.ch = (o.level && o.level.ch) || V.ch; if (o.kind === 'map' || o.kind === 'intro') { V.filled = []; V.car = null; V.gone = []; V.side = []; V.leave = -1; setTracks(o.level ? TR[o.level.op] || TR.pos2 : TR.pos2); } },
+      roundStart: function (o) { if (!V) return; V.need = o.mode === 'place' ? 12 : (o.need || 20); V.filled = []; V.car = null; V.gone = []; V.side = []; V.leave = -1; V.mode = o.mode; V.streak = 0; V.slot = 0; V.ch = o.ch || (o.level && o.level.ch) || V.ch; twistStart({ ch: V.ch, mode: o.mode }); },
+      item: function (it) {
+        if (!V) return; setTracks(tracksOf(it));
+        var key = JSON.stringify(it.d), back = V.side.filter(function (c) { return c.key === key; })[0];
+        V.car = { word: lit(it.d[0]), key: key, t: V.t, ph: 'in' }; if (back) { V.car.fromSide = true; V.side = V.side.filter(function (c) { return c !== back; }); }
+        V.dirty = true;
+      },
+      answer: function (r) {
+        if (!V || !V.car) return;
+        var S = window.TLGAME.state(), R = S && S.round, pick = R && R.choices ? R.choices.indexOf(R.typed) : 0, right = R && R.choices ? R.choices.indexOf(String(r.item.a)) : 0, car = V.car;
+        V.streak = r.ok ? (r.streak || 0) : 0; car.t = V.t; car.to = pick < 0 ? 0 : pick; car.right = right < 0 ? 0 : right; V.swTo = car.to;
+        if (r.ok) {
+          car.ph = 'go'; car.slot = V.mode === 'place' ? Math.min(V.need - 1, V.slot) : Math.max(0, (r.stones || 1) - 1); V.slot = (V.slot || 0) + 1;
+          V.side = V.side.filter(function (c) { return c.key !== car.key; });
+          if (r.streak && r.streak % 10 === 0) burst(V.geo.train.x + 30, V.geo.train.y, 24, ['#ffd65a', '#ffffff', '#e0662f']);
+        } else {
+          car.ph = 'miss'; if (!V.side.some(function (c) { return c.key === car.key; })) V.side.push({ key: car.key, word: car.word });
+          setTimeout(function () { if (V && car.ph === 'miss' && !V.car) V.swTo = car.right; }, V.reduce ? 0 : 850);
+        }
+        V.gone.push(car); V.car = null; V.dirty = true;
+        twistAnswer(r);
+      },
+      roundEnd: function (s) { if (!V) return; if (s.stones >= s.need || s.bossWon) V.leave = V.t; var g = V.geo; if (g) burst(g.train.x + 40, g.train.y, s.mastered || s.bossWon ? 46 : s.newBest ? 30 : 18, ['#ffd65a', '#fff3c4', '#7cc4f2', '#ffffff']); V.dirty = true; },
+      destroy: function () { if (V && V.raf) cancelAnimationFrame(V.raf); window.removeEventListener('resize', size); if (C) C.remove(); C = null; X = null; V = null; T = null; ROOT = null; }
+    }
+  });
+})();
+</script>
