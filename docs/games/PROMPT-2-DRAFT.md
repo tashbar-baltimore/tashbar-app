@@ -38,8 +38,8 @@ B6  NOTHING UNFINISHED: no grey boxes, placeholder shapes, missing textures, mis
 B7  SMOOTH ON A SLOW CHROMEBOOK: a steady 30+ frames a second with the CPU slowed 4 times, or the game drops to its flat version by itself. First play loads in under 3 seconds; the game's own files under 3 MB.
 B8  PROGRESS HE IS PROUD OF: a map that fills in, chapters, a boss round per chapter (mixed, at speed), personal bests, three stars per round, and "Next time: ..." at the end. New places open by MASTERY, never by money, luck or tapping a lot.
 B9  A STORY THAT MOVES ONLY WHEN HE ANSWERS: an opening of 10 seconds or less, skippable; a story moment per chapter of 15 seconds or less, skippable. Bright, calm, strong; cool for boys 9-14; never babyish, dark or violent.
-B11 LADDER ORDER: every level's skill is a real rung, the levels run in the ladder's order with none skipped, and no level uses a later rung (2b). A script compares the game to the ladder.
 B10 MATCHES WHAT THE HoS APPROVED: every scene still looks like its approved picture (Part 4, gate 2).
+B11 LADDER ORDER: every level's skill is a real rung, the levels run in the ladder's order with none skipped, and no level uses a later rung (2b). A script compares the game to the ladder.
 
 SILLY, NEVER: random prizes, loot boxes, ad-style pop-ups, flashing that hides the skill, characters that talk down to him, a game that plays itself, a timer while he is still getting answers wrong.
 
