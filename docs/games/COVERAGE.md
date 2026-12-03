@@ -17,7 +17,12 @@ Status words: **LIVE** (game on main, tested), **ROW** (a board row will build i
 | | MATH.OPS.L04.01 all times tables | MX | yes |
 | | MATH.OPS.L04.02 division | D1, D2 | evidence only (the lesson teaches more than the facts, `src/GameSky.js:5`) |
 
-No other game is registered in `GC_GAMES` yet. My Kingdom has 8 more regions waiting for games (`src/GameKingdom.js:12`).
+| The Switch Yard (`switch`, `src/GameSwitch.js`, G-E3) | LANG.GRAM.L01.01 nouns, L01.02 verbs | N1, N2 | evidence only (LANG.GRAM is BOTH: the lesson check decides) |
+| | LANG.GRAM.L02.02 describing words | D1, D2 | evidence only |
+| | LANG.GRAM.L04.04 the job in the sentence | J1, J2 | evidence only |
+| | LANG.GRAM.L04.06 past, present, future; L04.07 irregular past | T1, T2 | evidence only |
+
+The Word Tower (G-E1W) is live too; no other game is registered in `GC_GAMES` yet. My Kingdom has 8 more regions waiting for games (`src/GameKingdom.js:12`).
 
 ## 2. The doors (version 1.4: every door a boy practises through opens the skill's game)
 
@@ -46,7 +51,7 @@ The teaching lessons themselves (the unit opener and each lesson's I do, we do, 
 | Practice a boy does now | Skills | Game |
 |---|---|---|
 | Lesson practice phases and review for reading words, phonics, sight words, vocabulary | READ.PHON, READ.VOC, READ.PA | ROW G-E1W (word game), G-E2 (Sound Runner) |
-| Grammar, sentence parts, mechanics | LANG.GRAM, LANG.MECH, LANG.USE, LANG.SENT | ROW G-E3 (Sort It), G-E4 (Fix-It Detective) |
+| Grammar beyond the Switch Yard's lines (adverbs, abstract nouns, sentence parts), mechanics, usage, sentences | LANG.GRAM, LANG.MECH, LANG.USE, LANG.SENT | ROW G-E3 later chapters (The Switch Yard), G-E4 (Fix-It Detective) |
 | Place value, fractions, area and volume | MATH.PV, MATH.FRAC, MATH.GEO | ROW G-E5 (Build It) |
 | Mental math, x10/100/1000, integers, fraction-decimal-percent facts | MATH.OPS.L05, MATH.NUM.L07-L09 | ROW G-E1X |
 | Multi-digit carry and borrow (Block Builders workbook, `src/BlockBuilders.js`) | MATH.OPS (multi-digit) | NONE yet: name a row |
@@ -87,3 +92,19 @@ Rows start with the rungs a game already covers; add every other rung, subject b
 | MATH.OPS.L04.02 Missing Factor | Division facts as missing factors | see lesson board | game: The Sky Bridges D1-D2 (evidence only; the lesson teaches more than the facts) |
 
 The L02 rungs are Grade 1 (the K-1 games path, `tests/lib/k1home.js`); Sky Bridges is Grade 2 and up, so those rows say where the facts are first met, not a door.
+
+### Language, grammar (LANG.GRAM, Grades 2-4)
+
+| Rung (teaching order) | Skill | Teach | Practise |
+|---|---|---|---|
+| LANG.GRAM.L01.01 Naming Words | Nouns | see lesson board | game: The Switch Yard N1 (evidence only; Grade 2 and up meet it as review) |
+| LANG.GRAM.L01.02 Action Words | Verbs | see lesson board | game: The Switch Yard N2 (evidence only) |
+| LANG.GRAM.L02.02 Describing Words | Adjectives | see lesson board | game: The Switch Yard D1, D2 (evidence only) |
+| LANG.GRAM.L02.03 Then and Now | Past, present and future verbs | see lesson board | early practice for The Switch Yard T1 (records under L04.06) |
+| LANG.GRAM.L03.05 How Did He Do It? | Adjective or adverb | see lesson board | row G-E3 (an adverb track, a later chapter) |
+| LANG.GRAM.L04.04 What Job Does It Do? | The job in the sentence | see lesson board | game: The Switch Yard J1, J2 (evidence only) |
+| LANG.GRAM.L04.05 Kindness and Courage | Abstract nouns | see lesson board | row G-E3 (a later chapter) |
+| LANG.GRAM.L04.06 Walked, Walk, Will Walk | Past, present and future tense | see lesson board | game: The Switch Yard T1 (evidence only) |
+| LANG.GRAM.L04.07 Sang, Brought, Thought | Irregular past | see lesson board | game: The Switch Yard T2 (evidence only) |
+
+LANG.GRAM is a BOTH unit, so The Switch Yard never masters a lesson and does not replace the lesson line on today's list (that door is keyed on `masters`); its doors are the Done screen (`covers`), the Game Pavilion, Independent Study and a teacher's list.

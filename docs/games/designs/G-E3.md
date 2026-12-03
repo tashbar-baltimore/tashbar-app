@@ -20,7 +20,7 @@
 ## The item rule for words with two jobs (correctness)
 Many English words have two jobs out of a sentence (play, run, light, fish, cold, clean, watch). **Every word car carries a short sentence, and the job is the word's job in THAT sentence** ("The dog *barked*." / "We *play* ball." / "Our class put on a *play*."). That is also the real skill (L04.04, "the job in the sentence"). Rules the test enforces:
 - one lit word (or two for "will walk") per sentence, sentences of 8 words or fewer;
-- chapters 1, 2 and 4 never light a word from the two-jobs list (a list of about 90 common words that are both noun and verb or adjective and verb); those words live only in chapter 3, where every car has a "why" line that names the clue in the sentence;
+- chapters 1 and 2 never light a word from the two-jobs list (about 100 common words that are both noun and verb, or describing word and verb); those words live only in chapter 3, where every car has a "why" line that names its job in the sentence; in chapter 4 every lit word is a verb form, and only a Future car has "will";
 - outside chapter 3, the same lit word always goes to the same track; no lit word is a linking verb (is, was) or an -ed form used to describe;
 - every line has at least 4 cars for each of its tracks, so the right lever is never always the same one.
 

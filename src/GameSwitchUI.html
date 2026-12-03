@@ -192,7 +192,7 @@
       var c2 = wd ? { x: g.S.x + (p.x - g.S.x) * 0.55, y: p.y } : { x: p.x, y: g.S.y + (p.y - g.S.y) * 0.5 };
       var pts = [g.wait]; for (var k = 0; k <= 32; k++) pts.push(bez(g.S, c1, c2, p, k / 32)); return sample(pts);
     });
-    g.inPath = sample([g.E, g.wait]);
+    g.inPath = sample([g.E, g.wait]); g.inRail = sample([g.E, g.S]); g.sideRail = sample([{ x: g.side.x, y: g.side.y }, { x: g.side.x + 210, y: g.side.y }]);
     V.geo = g; V.dirty = true;
   }
 
@@ -205,9 +205,9 @@
     X.fillStyle = 'rgba(255,255,255,.8)'; [[0.16, 0.12, 60], [0.5, 0.07, 80], [0.82, 0.15, 54]].forEach(function (c) { var cx = (c[0] * V.w + V.t * 6) % (V.w + 200) - 100; X.beginPath(); X.ellipse(cx, c[1] * V.h, c[2], c[2] * 0.36, 0, 0, Math.PI * 2); X.ellipse(cx + c[2] * 0.5, c[1] * V.h - 10, c[2] * 0.6, c[2] * 0.3, 0, 0, Math.PI * 2); X.fill(); });
     var lg = X.createRadialGradient(V.w * 0.92, -V.h * 0.05, 10, V.w * 0.92, -V.h * 0.05, V.h * 1.1); lg.addColorStop(0, 'rgba(255,240,200,.5)'); lg.addColorStop(1, 'rgba(255,240,200,0)'); X.fillStyle = lg; X.fillRect(0, 0, V.w, V.h);
   }
-  function rails(path, col, lit) {   /* sleepers, then two rails along the path */
+  function rails(path, col, lit, from) {   /* sleepers (from a length on: the branches share the switch's own), then two rails along the path */
     var n = Math.floor(path.total / 16);
-    if (!V.flat) { X.fillStyle = '#7a5a3a'; for (var i = 0; i <= n; i++) { var p = at(path, i / Math.max(1, n)); X.save(); X.translate(p.x, p.y); X.rotate(p.ang); X.fillRect(-3, -12, 6, 24); X.restore(); } }
+    if (!V.flat) { X.fillStyle = '#7a5a3a'; for (var i = 0; i <= n; i++) { if (from && i * 16 < from) continue; var p = at(path, i / Math.max(1, n)); X.save(); X.translate(p.x, p.y); X.rotate(p.ang); X.fillRect(-3, -12, 6, 24); X.restore(); } }
     [-7, 7].forEach(function (o) {
       X.beginPath(); for (var k = 0; k < path.pts.length; k++) { var a = path.pts[Math.max(0, k - 1)], b = path.pts[Math.min(path.pts.length - 1, k + 1)], ang = Math.atan2(b.y - a.y, b.x - a.x), q = path.pts[k]; var x = q.x - Math.sin(ang) * o, y = q.y + Math.cos(ang) * o; if (k) X.lineTo(x, y); else X.moveTo(x, y); }
       X.strokeStyle = lit ? col : '#5d6470'; X.lineWidth = lit ? 4 : 3; X.stroke();
@@ -253,7 +253,15 @@
   function trainStrip() {
     var g = V.geo, tr = g.train, n = V.need, lw = 46, gap = 3, cw = Math.max(8, Math.min(28, (tr.w - lw - n * gap) / n)), h = Math.max(12, Math.min(20, cw * 0.8));
     var off = V.leave >= 0 ? Math.pow(Math.max(0, V.t - V.leave - 0.2), 2) * (V.reduce ? 0 : 900) : 0, x = tr.x - off, y = tr.y;
-    if (!V.flat) { X.fillStyle = 'rgba(205,191,159,.95)'; X.fillRect(0, y + h / 2 + 5, V.w, 10); X.fillStyle = 'rgba(120,100,70,.35)'; X.fillRect(0, y + h / 2 + 15, V.w, 3); }
+    if (!V.flat) {   /* the platform and its canopy: one bay lit for every platform he has reached, the rest still being built */
+      X.fillStyle = 'rgba(205,191,159,.95)'; X.fillRect(0, y + h / 2 + 5, V.w, 10); X.fillStyle = 'rgba(120,100,70,.35)'; X.fillRect(0, y + h / 2 + 15, V.w, 3);
+      var bays = V.geo.wide ? 4 : 0, ci = Math.max(0, ['p1', 'p2', 'p3', 'p4'].indexOf(V.ch)), bwid = (tr.w + 40) / 4, ry = y - h / 2 - 46;
+      for (var b = 0; b < bays; b++) { var bx = tr.x - 10 + b * bwid, on = b <= ci;
+        X.fillStyle = on ? '#8a6a3a' : 'rgba(138,106,58,.35)'; X.fillRect(bx + 8, ry + 8, 5, 40 + h / 2); X.fillRect(bx + bwid - 13, ry + 8, 5, 40 + h / 2);
+        X.fillStyle = on ? '#f2c84a' : 'rgba(255,255,255,.35)'; X.strokeStyle = on ? '#8a6414' : 'rgba(120,110,90,.5)'; X.lineWidth = 2; X.setLineDash(on ? [] : [5, 4]);
+        X.beginPath(); X.moveTo(bx, ry + 10); X.lineTo(bx + bwid, ry + 10); X.lineTo(bx + bwid - 8, ry); X.lineTo(bx + 8, ry); X.closePath(); X.fill(); X.stroke(); X.setLineDash([]);
+        if (on) { X.fillStyle = 'rgba(255,240,190,.9)'; X.beginPath(); X.arc(bx + bwid / 2, ry + 16, 4, 0, Math.PI * 2); X.fill(); } }
+    }
     X.fillStyle = '#26324a'; X.beginPath(); if (X.roundRect) X.roundRect(x, y - h / 2 - 6, lw, h + 6, 6); else X.rect(x, y - h / 2 - 6, lw, h + 6); X.fill();   /* the engine, at the head of the train */
     X.fillStyle = '#d9a63a'; X.fillRect(x + 6, y - h / 2 - 2, 12, 8); X.fillStyle = '#e0662f'; X.fillRect(x + lw - 10, y - h / 2 - 14, 8, 10);
     if (!V.flat && (V.streak >= 3 || V.leave >= 0)) { X.fillStyle = 'rgba(255,255,255,.7)'; for (var s = 0; s < 3; s++) { var a = (V.t * 1.6 + s / 3) % 1; X.beginPath(); X.arc(x + lw - 6 + a * 18, y - h / 2 - 16 - a * 22, 4 + a * 7, 0, Math.PI * 2); X.fill(); } }
@@ -263,8 +271,7 @@
   }
   function siding() {
     var g = V.geo, sd = g.side; if (!V.side.length && V.flat) return;
-    X.strokeStyle = '#5d6470'; X.lineWidth = 3; X.beginPath(); X.moveTo(sd.x, sd.y - 7); X.lineTo(sd.x + 200, sd.y - 7); X.moveTo(sd.x, sd.y + 7); X.lineTo(sd.x + 200, sd.y + 7); X.stroke();
-    buffer({ x: sd.x + 4, y: sd.y });
+    rails(g.sideRail, '#5d6470', false); buffer({ x: sd.x + 4, y: sd.y });
     V.side.slice(-4).forEach(function (c, i) { X.save(); X.translate(sd.x + 40 + i * 44, sd.y); carShape(c.word, false, 1, true); X.restore(); });
     if (V.side.length > 4) { X.fillStyle = '#33435a'; X.font = '700 13px system-ui, sans-serif'; X.textAlign = 'left'; X.fillText('+' + (V.side.length - 4), sd.x + 214, sd.y + 4); }
   }
@@ -284,9 +291,9 @@
   function draw(dt) {
     var g = V.geo; if (!g) return;
     if (V.flat) { X.fillStyle = '#f6efe0'; X.fillRect(0, 0, V.w, V.h); } else sky();
-    rails(g.inPath, '#5d6470', false);
+    rails(g.inRail, '#5d6470', false);
     var moving = V.gone.concat(V.car ? [V.car] : []);
-    g.paths.forEach(function (p, i) { var hot = moving.some(function (c) { return (c.ph === 'go' && c.to === i) || (c.ph === 'miss' && (c.to === i && V.t - c.t < 0.85 || c.right === i && V.t - c.t >= 0.85)); }); rails(p, COL[V.tracks[i]] || '#5d6470', hot); });
+    g.paths.forEach(function (p, i) { var hot = moving.some(function (c) { return (c.ph === 'go' && c.to === i) || (c.ph === 'miss' && (c.to === i && V.t - c.t < 0.85 || c.right === i && V.t - c.t >= 0.85)); }); rails(p, COL[V.tracks[i]] || '#5d6470', hot, (g.S.x - g.wait.x) + 60); });
     g.paths.forEach(function (p, i) { if (moving.some(function (c) { return c.ph === 'miss' && c.to === i && V.t - c.t < 0.85; })) buffer(at(p, 0.62)); });
     blade(); signal(); siding(); trainStrip();
     g.ex.forEach(function (e, i) { sign(e, COL[V.tracks[i]] || '#33435a', V.tracks[i]); });
