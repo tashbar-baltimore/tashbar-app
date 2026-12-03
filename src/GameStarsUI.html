@@ -226,7 +226,7 @@
   }
   /* the family lines run only through stars that are up on this level; the bright line through the stars he has lit */
   function lines() {
-    if (!V || !V.T || !V.fams) return; var T = V.T, lv = V.lv;
+    if (!V || !V.T || !V.fams || !V.sp || !V.S || V.S.flat) return; var T = V.T, lv = V.lv;
     Object.keys(FAM).forEach(function (k) { var f = V.fams[k], on = FAM[k].stars.filter(function (t) { return up(BY[t], lv); }), litS = on.filter(function (t) { return V.sp[t].lit; });
       f.line.geometry.dispose(); f.line.geometry = new T.BufferGeometry().setFromPoints(on.length > 1 ? on.map(function (t) { return V.sp[t].p; }) : []);
       f.bright.geometry.dispose(); f.bright.geometry = new T.BufferGeometry().setFromPoints(litS.length > 1 ? litS.map(function (t) { return V.sp[t].p; }) : []); });
