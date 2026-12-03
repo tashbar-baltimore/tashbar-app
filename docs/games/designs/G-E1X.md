@@ -1,57 +1,93 @@
-# G-E1X: The Harbour Pilot (design, Games Sprint 1.3)
+# G-E1X: The Harbour Pilot (design page, Games master prompt 2.0, gate 1)
 
-**Board row:** G-E1X ("The Sky Bridges, regions 2-3": Grades 5-8 fact gaps). Built as its own game, not a second skin on the Sky Bridges (master prompt 3b).
-**One line:** he pilots a small cargo boat through a busy harbour to make the Erev Shabbos delivery; every right number is a channel he calls, and the boat surges through that gate.
+**Board row:** G-E1X (Grades 5-8 number gaps). Its own game: sailing a cargo boat through a harbour, not a bridge or a mountain.
+**The story in one line:** it is Erev Shabbos, and the shul's delivery (the challah flour, the wine, the fish) is still out in the harbour; he is the pilot, and every right number sets the boat's course, so the crates reach the shul's dock before candle lighting.
+**The mechanic in one sentence:** the number he types IS the boat's setting: the water level in the lock (decimals), the place the crane's load lands on the place-value arm (powers of ten), the depth line the boat rides at above or below 0 (integers); a right number sails it through the gate, a wrong one parks it at the wrong mark, where he sees why.
 
-## Skills (ids) and what the game may master
-| Chapter (place) | Facts | Skill id | Masters? |
+## 1. The rungs, in the ladder's order (src/Placement.js MATH_K8)
+| # | Rung (skill id) | Rung name | Lesson that teaches it | Levels | Masters here? |
+|---|---|---|---|---|---|
+| 1 | MATH.FRAC.L06.02 | Decimal Dollars: decimals to hundredths; money as decimals | MATH.FRAC.L06.02 | D1 Tenths and hundredths as decimals; D2 How many hundredths?; D3 Dollars and cents | no: FRAC is a BOTH unit (docs/GAME-PLAN.md section 3), so the game is evidence for the lesson's practice half |
+| 2 | MATH.PV.L06.01 | Power of Ten: powers of 10 and place-value patterns | MATH.PV.L06.01 | K1 Times 10, 100 and 1000; K2 Divide by 10, 100 and 1000; K3 Decimals times 10, 100 and 1000; K4 Divide into decimals; K5 Crates of 10, 100 and 1000 | yes (PV is a GAME unit) |
+| 3 | MATH.NUM.L07.01 | Integer Adventure: add and subtract negative numbers | MATH.NUM.L07.01 | I1 Add below zero; I2 Subtract below zero | yes (NUM is a GAME unit) |
+
+Chapter 1 = rung 1, chapter 2 = rung 2, chapter 3 = rung 3. Each level uses only its own rung and the rungs before it (D levels: decimals only; K levels: whole numbers and the decimals of rung 1; I levels: integers, which rest on MATH.NUM.L07.03 Below Zero, an earlier rung).
+
+### Rungs between the first and the last that this game leaves out, and why
+| Rungs | Why not here |
+|---|---|
+| MATH.PV.L06.02 Decimal Duel, MATH.PV.L06.03 Decimal Rounding | place value and decimals you build and compare: row G-E5 Build It (3D), MATH.PV.* |
+| MATH.OPS.L06.01-L06.04, MATH.OPS.L07.01-L07.02 (multi-digit and decimal algorithms) | long written algorithms: a row's worth of steps per item, not a fluency fact; the lesson's own practice stays until a game is made for it |
+| MATH.OPS.L06.05 Order Up | order of operations needs written reasoning: lesson |
+| MATH.FRAC.L06.01, L06.03-L06.07, MATH.FRAC.L07.01 | fractions you cut and stack: row G-E5 Build It (3D), MATH.FRAC.* (BOTH) |
+| MATH.MEAS.L06.01-L06.02 | volume and metric units: row G-E5 (volume by building) and a measurement game |
+| MATH.STAT.L06.01, MATH.STAT (BOTH) | reading graphs: its own BOTH game half, not a harbour fact |
+| MATH.ALG.L06.01-L06.02, MATH.ALG.L07.01-L07.06 | MATH.ALG is a LESSON unit: no game (docs/GAME-PLAN.md section 3) |
+| MATH.GEO.L06.01-L06.02 | coordinate grid and shapes: a GEO game (BOTH) |
+| MATH.NUM.L07.02 GCF and LCM, L07.03 Below Zero, L07.04 Line Them Up, L07.05 Four Quadrants | a number-line game (GAME-PLAN "Number-line Flyer", not yet a board row); the Ice Channel uses L07.03 only as the rung before it |
+
+## 2. The same finish line as the lesson (Part 1, item 5)
+Every check question of these rungs is a typed number. The levels' items reach every kind:
+| Rung | Check-question kinds (from the lessons' own check items) | Covered by |
+|---|---|---|
+| MATH.FRAC.L06.02 | "Write 60/100 as a decimal" | D1 (n/10 and n/100 to a decimal) |
+| | "0.3 is how many hundredths?" | D2 (tenths and hundredths to a count of hundredths) |
+| | "$7.78 is 7 dollars and how many hundredths of a dollar?" | D3 (dollars and cents) |
+| MATH.PV.L06.01 | "5,396 ÷ 1,000 = ?" (to thousandths), "647 ÷ 10", "8,560 ÷ 1,000" | K2 (whole answers), K4 (2- and 4-digit numbers ÷ 10, 100, 1000 into decimals) |
+| | "56.4 × 10", "7.46 × 100", "9.09 × 1,000", "29.5 × 1,000" | K1 (whole), K3 (one- and two-place decimals × 10, 100, 1000) |
+| | "A box holds 1,000 pencils at $0.59 each. What does the box cost?" | K5 (crates of 10, 100, 1000 at a price in cents) |
+| MATH.NUM.L07.01 | "14 − (−9)", "−13 − (−8)", "−7 + (−4)", "11 − (−13)" (numbers to ±15) | I1, I2 (numbers −15 to 15, one of them at most 10 in size) |
+The practice-only kinds (Order It, Sort It, Match It, Check It) are not check questions; the game's answers are the same skill, typed.
+
+## 3. How it differs from every live and claimed game
+| Game | Kind of play | Place | Story shape |
 |---|---|---|---|
-| 1 The Inner Harbour | 2-digit mental add and subtract (63 + 29, 81 - 47) | evidence under MATH.OPS.L05.03 | no (the lesson owns it) |
-| 2 The Crane Docks | × and ÷ by 10, 100, 1000 (whole numbers, then decimals: 4.7 × 100) | MATH.PV.L06.01 | yes (PV is a GAME unit) |
-| 3 The Ice Channel | integer add and subtract (-7 + 3, 4 - 9), sea level is 0 | MATH.NUM.L07.01 | yes (NUM is a GAME unit) |
-| 4 The Tide Gauge | fraction, decimal, percent facts (3/4 = 0.75 = 75%) | evidence under MATH.FRAC.L05.04 and MATH.FRAC.L06.02 | no (FRAC is BOTH) |
-| Boss: The Storm Crossing | all four, mixed, at speed | (chapter boss) | |
+| The Sky Bridges (live) | building a bridge stone by stone | mountain peaks | a climb and a crossing |
+| The Word Tower (live) | turning keys in locks | a tower | opening doors |
+| The Switch Yard (claimed) | switching trains | a rail yard | routing |
+| **The Harbour Pilot** | **piloting a boat: setting its water level, load and depth** | **a harbour town: locks, a market quay, cranes, an ice channel, a lighthouse** | **a delivery against the clock: Shabbos is coming** |
 
-## The mechanic: the answer IS the move
-- The boat sits at a gate of floating buoys. The fact is painted on the harbour master's board; he types the number on the core's pad.
-- A right number is the channel he calls: the buoy with that number lights, and the boat surges through it to the next gate (instant wake, spray, a horn tone).
-- A wrong number: the boat noses up to that buoy and stops gently. Then the miss picture shows for 2 seconds: a number line for integers, place-value columns for ×10, a 10-by-10 grid for percent. The item comes back 3 and 8 items later. No damage, no money lost, never the word "wrong".
-- Streaks: 5 right in a row raises the sail (more speed); 10 in a row earns a horn salute from the shore.
+## 4. The scenes (9) and each chapter's new thing to DO
+A run of 20 gates moves through 3-4 scenes of about 30 seconds (the kit's director, gate 0); never the same order twice.
+**Chapter 1, the Tide Gauge (decimals and money).** NEW TO DO: he SETS THE WATER. The lock's gauge is marked in tenths and hundredths; his number is the level the water rises to, and the boat floats up to the next basin.
+1. **The lock steps:** a stair of locks up from the sea; each right decimal fills one lock to his mark.
+2. **The market quay:** he pays the stall keepers (dollars and cents, D3): his number is the cents he counts out, and the stall loads its crate.
+3. **The tide pier:** the big striped tide pole; the tide rises in hundredths as he answers.
+**Chapter 2, the Crane Docks (powers of ten).** NEW TO DO: he MOVES THE LOAD. The crane's arm is painted as place-value columns (thousands to thousandths); × 10 lifts the digits one column left, ÷ 10 lowers them one column right; his number is where the load lands.
+4. **The crane row:** one crane per gate; the load swings to his column.
+5. **The container stacks:** stacks of 10, 100 and 1000 crates; he calls the count for each stack (K1, K2).
+6. **The warehouse:** crates of cans at a price (K5): his number is the cost of the whole crate, and it rolls aboard.
+**Chapter 3, the Ice Channel (integers).** NEW TO DO: he STEERS BY DEPTH. A depth line runs along the channel, 0 at sea level; positive answers take the high channel, negative the low one under the ice shelf; his number is the mark the boat rides at.
+7. **The ice channel:** floes on both sides; a wrong sign parks the boat against the ice at the mark he typed.
+8. **Under the old bridge:** the channel dips below 0 under a stone bridge; subtracting a negative lifts the boat (I2).
+**Every chapter's boss (the core's chapter test):**
+9. **The Storm Crossing:** 20 mixed items of the chapter's levels, at speed, with wind and rain; winning lights the lighthouse lamp for that chapter's dock.
 
-## How it differs from every live game
-- **Kind of play:** steering a boat through gates, not building or crossing a bridge.
-- **Setting:** a harbour town with docks, cranes, ice floes and a lighthouse, not a mountain trail.
-- **Story shape:** a delivery to make in time (the challah flour, the wine and the fish must reach the shul before candle lighting), not a climb to the top.
-- **Goal:** each run delivers one crate. Each chapter opens a new dock. The whole game: every dock in the harbour is stocked for Shabbos.
+## 5. One round, second by second (expected 12-20 answers a minute)
+- 0 s: the boat leaves the dock (under 1 s); the first item is on screen and read aloud.
+- Each answer: he types it (2-4 s at his level); within 100 ms the boat moves to the mark he set: through the gate if right, parked at his mark if not (then the picture of why for 2 s: the 10-by-10 grid, the place-value columns or the depth line).
+- Every 5 right in a row: the sail goes up (faster glide). Every 10: the horn from the shore.
+- About every 30 s (6-8 gates): the next scene (the kit's director); the next item is already on screen.
+- Gate 20: the crate is on the dock; the end card shows right, speed, money, the stars and "Next time: ...".
+- Expected pace: 15-35 answers a minute for D, K1-K4 and I (measured 15-36 in the flat playtest of the earlier build, 2026-12-03); K5 (a short story) about 8-10 a minute, mixed in so a round stays at 12+.
 
-## Chapters and their new twist (it grows)
-1. **Inner Harbour (learn the rules):** calm water, wide gates, the harbour master calls each fact.
-2. **Crane Docks:** the crane loads crates in tens, hundreds and thousands. The new twist: the crate size (×10, ×100) is shown on the hook, so he must read the place before he answers.
-3. **Ice Channel:** the depth gauge goes below 0. The new twist: ice floes block the left or right half of the gate, so the sign matters (a positive answer goes to the right half, a negative one to the left).
-4. **Tide Gauge:** the tide rises and falls as a fraction, a decimal and a percent. The new twist: two buoys show the same value in different forms, and either one is right. The core still takes one typed number; the item asks for the form the gauge shows.
-5. **Boss, the Storm Crossing:** 20 mixed facts at speed, with wind, at the round's target. Winning lights the lighthouse.
+## 6. Every item kind, and how its answer is checked
+| Level | Items | Answer | Checked |
+|---|---|---|---|
+| D1 | n/10 (n 1-9), n/100 (n 1-99, not tens) | n ÷ 10 or n ÷ 100 | server `GC_GAMES.harbour.answer`; tests re-work it in whole millionths with BigInt |
+| D2 | 0.n and 0.nn | × 100 (hundredths) | same |
+| D3 | $d.cc (d 1-9) | cc | same |
+| K1, K2 | n 2-99 × 10, 100, 1000; and back | product, quotient | same |
+| K3 | 0.1-9.9 and 1.01-9.99 × 10, 100, 1000 | product | same |
+| K4 | 11-99 ÷ 10, 100; 1001-9999 ÷ 10, 100, 1000 | quotient to thousandths | same |
+| K5 | $0.01-$0.99 × 10, 100, 1000 | dollars | same |
+| I1, I2 | a ± b, −15 to 15 | sum, difference | same |
+Every answer is a plain number the pad can type (digits, one minus, one point, at most 6 characters); the page's answer equals the server's for every one of the 3,613 items; no How to do it box states the boy's own answer (all three are tests in tests/lib/games.js).
 
-## One round, second by second
-1. A 1-second rise as the boat leaves the dock.
-2. The fact appears (with read-aloud). He types it.
-3. Within 100 ms the boat surges or stops.
-4. Repeat 20 to 30 times.
-5. The end card shows crates delivered, three stars (right, fast, no help) and his best.
+## 7. Help, difficulty, pay
+- How to do it for every item: 2-3 steps for that kind of item and a worked example on other numbers; never the answer of his own item.
+- The core's picker keeps him at 80-90% right; a miss returns 3 and 8 items later; placement opens him at his rung.
+- Pay and mastery: only the server (src/GameCore.js). Mastery for PV and NUM: 90% at the target (5 s a number in Grade 5, 4 s from Grade 6) on two days, or the chapter's Storm Crossing.
 
-Expected pace: 12+ answers a minute in chapters 1-3, and 8-10 in chapter 4.
-
-## Difficulty, help and pay
-- **Difficulty:** the core's picker. About 85% right; harder items as his streak holds, easier ones after two misses.
-- **Push mode:** a faster target and more gates per run.
-- **Help:** every item has a "How to do it" box with 2-3 steps and an example on other numbers.
-- **Pay and mastery:** only the server's rules (CORE-API).
-
-## Flat version and speed
-- **Flat version:** the same harbour as a 2D side view; the boat slides gate to gate. Reduce-motion has no spray or camera moves.
-- **3D:** the shared kit (G-3D) once it is live. Until then the flat harbour is the game, and the 3D world plugs in later.
-
-## Build order
-1. Server levels and answer check, with tests for every item kind (`src/GameHarbour.js`, `tests/lib/games.js`).
-2. The flat harbour world on the core (`src/GameHarbourUI.html`). First playable.
-3. Chapter twists 2-4, the boss, the story moments.
-4. 3D on the G-3D kit.
+## 8. What waits for the kit (gate 0) and the HoS's look
+The world (3D or painted, the HoS picks), the director's scene chaining, the voice and the kit's checks. Until then the flat canvas harbour on the core (src/GameHarbourUI.html) is a working sketch only, for playtests; gate 2 (the 30-second finished sample) waits for the look.
