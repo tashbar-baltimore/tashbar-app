@@ -1,0 +1,148 @@
+<script>
+/* GameCaseUI.html: THE CASE FILES, the boy's page (Games Sprint row G-E4, 2026-12-03; design docs/games/designs/G-E4.md; server:
+   src/GameCase.js). Two weeks before Pesach the tzedakah box of Lanternford is gone. Reb Tzvi, the young editor of the Lanternford Herald,
+   reads every note, sign and letter in town, and every mistake a boy finds in one is a clue. Seven chapters, seven places: Market Street, the
+   Post Office, the Herald, Town Hall, the Print Shop, the Records Room, the Lantern Bridge. He edits, never writes: tap the mistake or Clean
+   (spot), build the fixed word from blocks (type), pick the right fix or the right word (fix, pick), tap every word that needs a capital (multi).
+   A miss never breaks the story: the right word rings, the fixed line and WHY show for 2 seconds, and that document comes back soon.
+   THE WORLD here is a calm placeholder drawn in code (the case board: one pin lights for every clue) until the game kit's 3D world (row G-KIT,
+   Look A) is on main; nothing downloaded, no people, no words in the picture. No double slash in this file (HtmlService rule). */
+(function () {
+  if (!window.TLGAME || window.TLGAME.has('case')) return;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = rnd(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  /* ---------- the answer (the same rule as the server, gcfAnswer_ in src/GameCase.js) ---------- */
+  function words(s) { return String(s == null ? '' : s).split(' '); }
+  function diffAt(a, b) { var x = words(a), y = words(b); if (x.length !== y.length) return null; var at = -1; for (var i = 0; i < x.length; i++) if (x[i] !== y[i]) { if (at >= 0) return null; at = i; } return at; }
+  function diffs(a, b) { var x = words(a), y = words(b), o = []; for (var i = 0; i < x.length; i++) if (x[i] !== y[i]) o.push(i); return o; }
+  function core(w) { return String(w).replace(/^["“(]+/, '').replace(/[.,!?;:"”)]+$/, ''); }
+  function answer(lv, d) {
+    var k = d[0], at;
+    if (k === 'pick') return String(d[2]);
+    if (k === 'multi') return diffs(d[1], d[2]).join(',');
+    at = diffAt(d[1], d[2]); if (at == null) return '';
+    if (k === 'spot') return at < 0 ? 'ok' : String(at);
+    if (k === 'type') return core(words(d[2])[at]);
+    if (k === 'fix') return words(d[2])[at];
+    return '';
+  }
+  function whyOf(d) { return String(d[0] === 'fix' || d[0] === 'pick' ? d[4] : d[3]); }
+
+  /* ---------- the document on the card ---------- */
+  function marked(s, at, cls) { return words(s).map(function (w, i) { return i === at ? '<mark' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(w) + '</mark>' : esc(w); }).join(' '); }
+  function lvOf(id) { var S = window.TLGAME.state(); return S && S.view ? S.view.levels.filter(function (l) { return l.id === id; })[0] || null : null; }
+  function review(it) { var R = (window.TLGAME.state() || {}).round, l = lvOf(it.lv); return R && R.mode === 'play' && R.lv && it.lv !== R.lv && l ? 'Old case (' + l.name + '): ' : ''; }
+  var ASK = { M1: 'Which mark ends it?', S1: 'Whole thought, not whole yet, or run-on?', A2: 'One owner or many owners?', Q1: 'Does it need talking marks?',
+    E1: 'Which part is the extra part?', F1: 'Formal or friendly?', W1: 'Which words can go?', W2: 'One strong word for the marked words' };
+  function show(it) { var o = show0(it); o.tag = review(it) + o.tag; return o; }
+  function show0(it) {
+    var d = it.d, k = d[0], lv = it.lv;
+    if (k === 'spot') return { text: d[1], tag: 'Tap the mistake, or Clean', say: d[1] + '. Tap the mistake. No mistake? Tap Clean.' };
+    if (k === 'multi') return { text: d[1], tag: 'Tap every word that needs a capital, then Done', say: d[1] + '. Tap every word that needs a capital.' };
+    if (k === 'type' || k === 'fix') { var at = diffAt(d[1], d[2]); return { html: marked(d[1], at) + '<br>Fix it: {in}', long: true, tag: k === 'type' ? 'Build the right word' : 'Pick the right fix', say: d[1] + '. Fix the marked word.' }; }
+    /* pick */
+    if (d[1].indexOf('___') >= 0) { var p = d[1].split('___'); return { html: esc(p[0]) + '{in}' + esc(p[1]), long: true, tag: lv === 'P1' ? 'Dash or dots?' : 'Which word fits?', say: d[1].replace('___', 'blank') }; }
+    if (lv === 'W2' && d[5]) { var i = d[1].indexOf(d[5]); return { html: esc(d[1].slice(0, i)) + '<mark>' + esc(d[5]) + '</mark>' + esc(d[1].slice(i + d[5].length)) + '<br>{in}', long: true, tag: ASK.W2, say: d[1] + ' One strong word for ' + d[5] + '?' }; }
+    if (lv === 'M1') return { html: esc(d[1]) + '{in}', long: true, tag: ASK.M1, say: d[1] + '. Which mark ends it?' };
+    var ask = ASK[lv] || 'Pick one';
+    return { html: esc(d[1]) + '<br>{in}', long: true, tag: ask, say: d[1] + ' ' + ask };
+  }
+  function inputFor(it) { var k = it.d[0]; return k === 'spot' ? 'spot' : k === 'multi' ? 'multi' : k === 'type' ? 'blocks' : 'choices'; }
+  function spot(it) { return words(it.d[1]); }
+  function choices(it) { var d = it.d; return shuffle(d[0] === 'fix' ? [answer(it.lv, d)].concat(d[3].split('|')) : [String(d[2])].concat(String(d[3]).split('|'))); }
+  var FILL = 'abcdeghilmnorstuy';
+  function blocks(it) {
+    var a = answer(it.lv, it.d), u = [];
+    a.split('').forEach(function (c) { if (u.indexOf(c) < 0) u.push(c); });
+    var extra = shuffle(FILL.split('').filter(function (c) { return u.indexOf(c) < 0 && u.indexOf(c.toUpperCase()) < 0; })).slice(0, Math.max(2, Math.min(4, 12 - u.length)));
+    return shuffle(u.concat(extra)).slice(0, 18);
+  }
+  function missSay(it) { return it.d[2] && it.d[0] !== 'pick' ? String(it.d[2]) + ' ' + whyOf(it.d) : whyOf(it.d); }
+  function why(it) {
+    var d = it.d, k = d[0], fixed = '';
+    if (k === 'multi') { var at2 = diffs(d[1], d[2]); fixed = words(d[2]).map(function (w, i) { return at2.indexOf(i) >= 0 ? '<mark>' + esc(w) + '</mark>' : esc(w); }).join(' '); }
+    else if (k !== 'pick') { var at = diffAt(d[1], d[2]); fixed = at >= 0 ? marked(d[2], at) : esc(d[2]); }
+    return (fixed ? '<div class="tlg-fixed">' + fixed + '</div>' : '') + '<div>' + esc(whyOf(d)) + '</div>';
+  }
+
+  /* ---------- How to do it (one box per rung) ---------- */
+  var HOW = {
+    M1: ['Read it to the end.', 'Does it tell, ask or shout?', 'Tell: a dot. Ask: ?. Shout: !'],
+    M2: ['Look at the first word of each sentence.', 'Look for names, days and months.', 'Those start with a big letter.'],
+    M3: ['Say each word slowly.', 'Does every word look right?', 'Silent e, ai, oa and sh are good clues.'],
+    S1: ['Who is it about?', 'What did he do?', 'Both: a whole thought. One missing: not whole yet. Two thoughts with no mark: run-on.'],
+    A1: ['Find two words pushed together, like do not.', 'The apostrophe goes where letters are left out.', 'do not = don\'t.'],
+    A2: ['Who owns it?', 'One owner: add \'s.', 'Many owners that end in s: add only \'.'],
+    C1: ['Is there a list of 3 or more?', 'A comma goes after each thing in the list,', 'but not before and.'],
+    Q1: ['Are these his exact words?', 'Exact words go inside talking marks.', '"Said that" tells about it: no talking marks.'],
+    U1: ['to: toward a place.', 'too: also, or more than enough.', 'two: the number 2.'],
+    U2: ['their: belongs to them.', 'there: a place, or there is.', 'they\'re: they are. its = belongs to it; it\'s = it is.'],
+    K1: ['Find the opening part before the main sentence.', 'After the opening part, put a comma.', 'After shul, we went home.'],
+    K2: ['Find two whole sentences.', 'Are they joined with and, but or so?', 'Put a comma before the joining word.'],
+    T1: ['A title gets a capital on its first word,', 'its last word, and every important word.', 'Small words like and, the, of stay small.'],
+    T2: ['Yes, No and Well at the start get a comma after them.', 'So does a name you talk to: Eli, come here.'],
+    X1: ['Does the word end in a silent e? Drop it: hope, hoping.', 'Short vowel and one last consonant? Double it: hop, hopping.', 'A y after a consonant turns into i: happy, happier.'],
+    E1: ['Find the extra part.', 'Take it out: does the sentence still work?', 'Put a comma before AND after the extra part.'],
+    F1: ['A letter to a rabbi or a council is formal.', 'Formal: Dear, full words, polite.', 'Friendly: Hey, kids, guys, super.'],
+    W1: ['Read the sentence.', 'Which words say something it already says?', 'Those words can go.'],
+    W2: ['Read the marked words.', 'Find ONE strong word that means all of them.'],
+    P1: ['Cut off, or a sudden change: a dash —', 'Words left out, a pause, or a voice that trails off: dots ...'],
+    Z1: ['Read it like an editor: capitals, marks, spelling, word.', 'One mistake or none.', 'No mistake? Tap Clean.']
+  };
+  var EX = { M1: 'Where is the box? (it asks)', M2: 'We saw Dovid on Monday.', M3: 'cake, rain, boat, ship', S1: 'The baker locked his shop. (whole)', A1: 'can not = can\'t',
+    A2: 'Eli\'s hat, the boys\' coats', C1: 'eggs, milk and bread', Q1: 'Avi said, "The box is gone."', U1: 'We went to town too.', U2: 'They\'re in their seats over there.',
+    K1: 'After lunch, we read.', K2: 'It rained, so we stayed in.', T1: 'The Boy and the River', T2: 'Yes, we will.', X1: 'hope → hoping, hop → hopping',
+    E1: 'Eli, the new clerk, sorted the mail.', F1: 'Dear Rabbi Gold,', W1: 'We returned (back) home.', W2: 'very big → huge', P1: '"Stop the—" / "If only..."', Z1: 'On Tuesday, the press ran.' };
+  function howTo(it) { var l = it.lv; return { steps: HOW[l] || HOW.Z1, example: EX[l] || '' }; }
+
+  /* ---------- the world: a calm case board (placeholder until the kit's world) ---------- */
+  var PLACE = { c1: ['#f5e6c8', '#c98b4a'], c2: ['#e3ecf5', '#4a78a8'], c3: ['#efe7d8', '#7a6a52'], c4: ['#e8e2d4', '#8a6b3d'], c5: ['#ece4da', '#5a4a3a'], c6: ['#e6e1d6', '#6b5b45'], c7: ['#1f2a44', '#f2c14e'] };
+  var V = null, C = null, X = null;
+  function size() { if (!C) return; var r = C.parentNode.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1); C.width = Math.max(1, r.width * dpr); C.height = Math.max(1, r.height * dpr); C.style.width = r.width + 'px'; C.style.height = r.height + 'px'; X.setTransform(dpr, 0, 0, dpr, 0, 0); V.w = r.width; V.h = r.height; }
+  function frame(ts) {
+    if (!V || !X) return; V.t = ts / 1000; var w = V.w, h = V.h, pal = PLACE[V.ch] || PLACE.c1;
+    var g = X.createLinearGradient(0, 0, 0, h); g.addColorStop(0, pal[0]); g.addColorStop(1, pal[1]); X.fillStyle = g; X.fillRect(0, 0, w, h);
+    /* the case board: a cork panel with a row of pins along the top */
+    var bw = Math.min(w * 0.9, 1100), bx = (w - bw) / 2, by = 12, bh = 46;
+    X.fillStyle = 'rgba(120,80,40,0.35)'; X.fillRect(bx, by, bw, bh);
+    var n = V.need || 20;
+    for (var i = 0; i < n; i++) {
+      var x = bx + (i + 0.5) * bw / n, y = by + bh / 2, lit = V.lit[i] != null && V.t >= V.lit[i];
+      X.beginPath(); X.arc(x, y, Math.min(10, bw / n / 3), 0, Math.PI * 2);
+      X.fillStyle = lit ? '#f2b544' : 'rgba(255,255,255,0.35)'; X.fill();
+      if (lit && !V.reduce) { X.beginPath(); X.arc(x, y, 14 + 3 * Math.sin(V.t * 3 + i), 0, Math.PI * 2); X.fillStyle = 'rgba(255,214,90,0.18)'; X.fill(); }
+    }
+    if (V.solved != null && !V.reduce) { var a = Math.max(0, 1 - (V.t - V.solved) / 2); X.fillStyle = 'rgba(255,236,170,' + (a * 0.35) + ')'; X.fillRect(0, 0, w, h); }
+    V.raf = requestAnimationFrame(frame);
+  }
+  var world = {
+    mount: function (el, api) { V = { t: 0, lit: [], need: 20, ch: 'c1', reduce: !!api.reduce, flat: !!api.flat, w: 0, h: 0 }; C = document.createElement('canvas'); C.setAttribute('aria-hidden', 'true'); el.appendChild(C); X = C.getContext('2d'); size(); window.addEventListener('resize', size); V.raf = requestAnimationFrame(frame); },
+    scene: function (o) { if (!V) return; V.ch = (o.level && o.level.ch) || V.ch; if (o.kind === 'map' || o.kind === 'intro') { V.lit = []; V.solved = null; } },
+    roundStart: function (o) { if (!V) return; V.need = o.mode === 'place' ? 12 : (o.need || 20); V.lit = []; V.solved = null; V.n = 0; V.ch = o.ch || (o.level && o.level.ch) || V.ch; },
+    item: function () {},
+    answer: function (r) { if (!V) return; if (r.ok) { V.lit[Math.min(V.need - 1, V.n || 0)] = V.t; V.n = (V.n || 0) + 1; } },
+    roundEnd: function (s) { if (!V) return; if (s.stones >= s.need || s.bossWon) V.solved = V.t; },
+    destroy: function () { if (V && V.raf) cancelAnimationFrame(V.raf); window.removeEventListener('resize', size); if (C) C.remove(); C = null; X = null; V = null; }
+  };
+
+  window.TLGAME.register({
+    id: 'case',
+    name: 'The Case Files',
+    subj: 'Writing', icon: '🔎', blurb: 'Editing: every mistake you find is a clue',
+    skills: ['LANG.MECH.L02.01', 'LANG.MECH.L02.02', 'LANG.MECH.L02.03', 'LANG.MECH.L03.01', 'LANG.MECH.L04.01', 'LANG.MECH.L04.02', 'LANG.USE.L05.01', 'LANG.MECH.L05.01',
+      'LANG.MECH.L06.01', 'LANG.MECH.L06.02', 'LANG.MECH.L07.01', 'LANG.USE.L07.01', 'LANG.USE.L08.01', 'LANG.MECH.L09.01', 'LANG.USE.L09.01'],
+    covers: /^LANG\.(MECH\.L0[2-9]\.|USE\.L0[5-9]\.)/,
+    input: 'choices',
+    words: { level: 'case', Level: 'Case', levels: 'cases', unit: 'clue', units: 'clues', Units: 'Clues', item: 'document', trail: 'case file', build: 'Find', builds: 'finds', built: 'found',
+      crossed: 'Case closed!', higher: 'Reb Tzvi has a new lead!', rule: 'Every mistake you find is a clue. 20 clues close the case.', clean: 'Clean: no mistake' },
+    story: { lines: ['Two weeks before Pesach, the tzedakah box of Lanternford is gone.', 'Reb Tzvi, editor of the Herald, reads every note and sign in town.', 'Every mistake you find is a clue. Help him solve the case.'],
+      say: 'Two weeks before Pesach, the tzedakah box of Lanternford is gone. Reb Tzvi, editor of the Herald, reads every note and sign in town. Every mistake you find is a clue. Help him solve the case.' },
+    answer: answer,
+    inputFor: inputFor, spot: spot, blocks: blocks, choices: choices,
+    show: show, missSay: missSay, howTo: howTo, why: why,
+    world: world
+  });
+})();
+</script>
