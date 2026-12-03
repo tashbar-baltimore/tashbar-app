@@ -15,7 +15,8 @@ var GK_REGIONS = [
   { id: 'hall', name: 'The Fix-It Hall', games: [], row: 'G-E4' },
   { id: 'garden', name: 'The Sky Garden', games: [], row: 'G-E7' },
   { id: 'study', name: 'The Study Hall', games: [], row: 'G-K1, G-K2' },
-  { id: 'echo', name: 'The Echo Valley', games: [], row: 'G-E2' }
+  { id: 'echo', name: 'The Echo Valley', games: [], row: 'G-E2' },
+  { id: 'harbour', name: 'The Harbour', games: ['harbour'], row: 'G-E1X' }
 ];
 var GK = { KEY: '_kingdom', FRESH: 6 };
 

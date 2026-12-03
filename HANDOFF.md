@@ -7,3 +7,7 @@
   (src/GameKingdom.js); doors (G-DOORS rules); page test in tests/lib/games.js; playtest as 3 boys; reviewer; PR "Games G-E1X: ...".
 - How to run the checks: node -e 'require("./tests/lib/games.js").server()' (server) and the page check (needs the kid page; see scratch gp.js pattern: build kid page with tests/lib/build.js, then games.page(pg)).
 - Problems: none. 3D waits for G-3D.
+
+## 2026-12-03 (later)
+- Done: src/GameHarbourUI.html (flat canvas harbour: buoys, gates, boat, dock; chapter looks: cranes, ice floes, tide gauge; How to do it per kind; why pictures: jumps, depth line, place-value columns, 100-grid); loaded in Photos.js and Speed.js; 'harbour' region in GK_REGIONS; lesson door via the core's register({covers}); page test harbourPage() in tests/lib/games.js (passes locally, with the Sky test).
+- Next: playtest as 3 boys (G3 struggling, G5, G7) at 1366 and 390, CPU 4x slow; pictures; reviewer; PR "Games G-E1X: The Harbour Pilot".

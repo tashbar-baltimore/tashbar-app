@@ -1,0 +1,202 @@
+<script>
+/* GameHarbourUI.html: THE HARBOUR PILOT, the boy's world (Games Sprint row G-E1X; design docs/games/designs/G-E1X.md; server src/GameHarbour.js).
+   The story: Erev Shabbos, and the shul's delivery (the challah flour, the wine, the fish) is still on the boat. He is the pilot. Every right
+   number is the channel he calls: the gate's buoys light and the boat glides through. 20 gates bring the crate to the dock. A miss never breaks
+   the story: the boat stops at the buoys, the picture of WHY shows for 2 seconds, and that number comes back soon. Chapters have their own
+   look and their own twist: the Inner Harbour (calm water), the Crane Docks (crates of 10, 100 and 1000 hang from the crane), the Ice Channel
+   (ice floes and the depth line below 0) and the Tide Gauge (the tide pole fills as a fraction, a decimal and a percent).
+   Drawn in code on one canvas (a top-down harbour, nothing downloaded; it stays still for "reduce motion"). The pad and cards are the core's
+   (src/GameCoreUI.html, with its minus and point keys); this file draws behind them, says each fact, and gives its How to do it box and picture.
+   No people's faces, no words in the picture, nothing that looks like another religion's building. No double slash in this file. */
+(function () {
+  if (!window.TLGAME || window.TLGAME.has('harbour')) return;
+  function clean(x) { return Number(Number(x).toFixed(6)); }
+  function calc(op, a, b) { return op === '+' ? clean(a + b) : op === '-' ? clean(a - b) : op === '×' ? clean(a * b) : op === '÷' ? clean(a / b) : op === 'f%' ? clean(a / b * 100) : clean(a / b); }
+  function sn(n) { return n < 0 ? '−' + (-n) : String(n); }   /* a minus sign a boy reads */
+  function sp(n) { return n < 0 ? '(' + sn(n) + ')' : String(n); }   /* a negative number after a sign goes in brackets */
+  function say(n) { return n < 0 ? 'negative ' + (-n) : String(n); }
+  var OPS = { '+': '+', '-': '−', '×': '×', '÷': '÷' }, OPW = { '+': 'plus', '-': 'minus', '×': 'times', '÷': 'divided by' };
+  function text(op, a, b) { if (op === 'f%') return a + '/' + b + ' = ? %'; if (op === 'f.') return a + '/' + b + ' as a decimal'; if (op === '%.') return a + '% as a decimal'; return sn(a) + ' ' + OPS[op] + ' ' + sp(b); }
+  function fact(op, a, b) { var r = calc(op, a, b); if (op === 'f%') return a + '/' + b + ' = ' + r + '%'; if (op === 'f.') return a + '/' + b + ' = ' + r; if (op === '%.') return a + '% = ' + r; return sn(a) + ' ' + OPS[op] + ' ' + sp(b) + ' = ' + sn(r); }
+
+  /* ---------- How to do it: 2-3 steps for THIS kind of fact (they stop before the answer), and a worked example on other numbers ---------- */
+  function steps(lv, a, b) {
+    var op = lv.op;
+    if (op === '+' && b > 0 && a > 0 && b < 10) { var up = 10 - a % 10; return ['Make the next ten first: ' + a + ' + ' + up + ' = ' + (a + up) + '.', 'You still have ' + (b - up) + ' left to add.', 'Add it to ' + (a + up) + '.']; }
+    if (op === '+' && a > 0 && b > 0) { var r10 = Math.ceil(b / 10) * 10; return ['Round ' + b + ' up to ' + r10 + '. That is ' + (r10 - b) + ' too many.', 'Add the ten: ' + a + ' + ' + r10 + ' = ' + (a + r10) + '.', 'Take away the ' + (r10 - b) + ' extra.']; }
+    if (op === '-' && a > 0 && b > 0) { var r = Math.ceil(b / 10) * 10; return ['Round ' + b + ' up to ' + r + '. That takes away ' + (r - b) + ' too many.', 'Take away the ten: ' + a + ' − ' + r + ' = ' + (a - r) + '.', 'Give back the ' + (r - b) + ' extra.']; }
+    if (op === '+' || op === '-') {   /* integers: think of the depth line, 0 is sea level */
+      var mv = op === '+' ? b : -b;
+      return ['Start at ' + sn(a) + ' on the depth line. 0 is sea level.', op === '-' && b < 0 ? 'Taking away a negative is the same as adding: move UP ' + (-b) + '.' : mv >= 0 ? 'Move UP ' + mv + '.' : 'Move DOWN ' + (-mv) + '.', 'Where you stop is the answer.'];
+    }
+    if (op === '×') { var z = String(b).length - 1; return [b + ' has ' + z + (z === 1 ? ' zero' : ' zeros') + ', so every digit moves ' + z + (z === 1 ? ' place' : ' places') + ' to the LEFT.', String(a).indexOf('.') >= 0 ? 'The point jumps ' + z + ' to the right. Fill empty places with 0.' : 'Write ' + a + ' and put ' + z + (z === 1 ? ' zero' : ' zeros') + ' after it.']; }
+    if (op === '÷') { var z2 = String(b).length - 1; return [b + ' has ' + z2 + (z2 === 1 ? ' zero' : ' zeros') + ', so every digit moves ' + z2 + (z2 === 1 ? ' place' : ' places') + ' to the RIGHT.', 'The point jumps ' + z2 + ' to the left. Fill empty places with 0.']; }
+    if (op === 'f%') return ['Percent means out of 100.', 'What do you times ' + b + ' by to make 100? Times ' + (100 / b) + '.', 'Times the top by the same: ' + a + ' × ' + (100 / b) + '.'];
+    if (op === 'f.') return ['First make it out of 100: what times ' + b + ' makes 100? Times ' + (100 / b) + '.', 'Times the top by the same: ' + a + ' × ' + (100 / b) + '.', 'That many hundredths, written as a decimal.'];
+    return ['Percent means out of 100: ' + a + '% is ' + a + ' hundredths.', 'Hundredths go two places after the point.', a < 10 ? 'One digit? Put a 0 first: 0.0' + a + '.' : 'Write 0. and then the two digits.'];
+  }
+  function lvOf(id) { try { return window.TLGAME.state().view.levels.filter(function (l) { return l.id === id; })[0]; } catch (e) { return null; } }
+  function example(it) {
+    var lv = lvOf(it.lv); if (!lv) return '';
+    var others = lv.items.filter(function (d) { return JSON.stringify(d) !== JSON.stringify(it.d); }), d = others[Math.floor(Math.random() * others.length)] || it.d;
+    return text(lv.op, d[0], d[1]) + ': ' + steps(lv, d[0], d[1]).join(' ') + ' So ' + fact(lv.op, d[0], d[1]) + '.';
+  }
+
+  /* ---------- the picture of WHY (SVG): a number line with jumps, the depth line, place-value columns, a 10 by 10 grid ---------- */
+  function svg(w, h, body, label) { return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="' + Math.min(w, 320) + '" role="img" aria-label="' + label + '">' + body + '</svg>'; }
+  function t(x, y, s, c, sz) { return '<text x="' + x + '" y="' + y + '" font-size="' + (sz || 15) + '" font-weight="700" text-anchor="middle" fill="' + (c || '#1d3a5c') + '">' + s + '</text>'; }
+  function jumps(a, hops, label) {   /* a number line from a, with a hop for each step [size, sign] */
+    var pts = [a]; hops.forEach(function (h) { pts.push(pts[pts.length - 1] + h); });
+    var lo = Math.min.apply(null, pts), hi = Math.max.apply(null, pts), W = 320, x = function (v) { return 20 + (hi === lo ? 140 : (v - lo) / (hi - lo) * 280); }, out = '<line x1="10" y1="70" x2="310" y2="70" stroke="#1d3a5c" stroke-width="3"/>';
+    pts.forEach(function (v, i) { out += '<circle cx="' + x(v) + '" cy="70" r="5" fill="' + (i === pts.length - 1 ? '#e8a92e' : '#3d7fd0') + '"/>' + t(x(v), 95, sn(v)); });
+    hops.forEach(function (h, i) { var x0 = x(pts[i]), x1 = x(pts[i + 1]), m = (x0 + x1) / 2; out += '<path d="M' + x0 + ' 64 Q' + m + ' 18 ' + x1 + ' 64" fill="none" stroke="' + (h > 0 ? '#2e8b57' : '#c0563b') + '" stroke-width="3"/>' + t(m, 26, (h > 0 ? '+' : '−') + Math.abs(h), h > 0 ? '#2e8b57' : '#c0563b'); });
+    return svg(W, 104, out, label);
+  }
+  function depth(a, b, op) {   /* the depth line, standing up: sea level 0 in the middle */
+    var r = calc(op, a, b), lo = Math.min(-10, a, r) - 1, hi = Math.max(10, a, r) + 1, H = 220, y = function (v) { return 10 + (hi - v) / (hi - lo) * (H - 20); }, out = '';
+    out += '<rect x="60" y="' + y(0) + '" width="120" height="' + (H - y(0)) + '" fill="#cfe8f7"/><line x1="60" y1="' + y(0) + '" x2="180" y2="' + y(0) + '" stroke="#3d7fd0" stroke-width="3"/>' + t(200, y(0) + 5, '0', '#3d7fd0');
+    out += '<line x1="120" y1="10" x2="120" y2="' + (H - 10) + '" stroke="#1d3a5c" stroke-width="2"/>';
+    out += '<circle cx="120" cy="' + y(a) + '" r="7" fill="#3d7fd0"/>' + t(40, y(a) + 5, sn(a)) + '<path d="M135 ' + y(a) + ' L135 ' + y(r) + '" stroke="' + (r > a ? '#2e8b57' : '#c0563b') + '" stroke-width="4" marker-end="url(#hb-ar)"/>';
+    out += '<circle cx="120" cy="' + y(r) + '" r="8" fill="#e8a92e"/>' + t(40, y(r) + 5, sn(r), '#b7791f');
+    return svg(240, H, '<defs><marker id="hb-ar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1d3a5c"/></marker></defs>' + out, 'depth line');
+  }
+  function columns(a, b, op) {   /* place-value columns: the digits slide, the point stays */
+    var r = calc(op, a, b), names = ['1000', '100', '10', '1', '.', '1/10', '1/100'];
+    function row(n, yy, c) { var s = String(n), parts = s.split('.'), ip = parts[0], fp = parts[1] || '', o = '';
+      for (var i = 0; i < ip.length; i++) o += t(30 + (3 - (ip.length - 1 - i)) * 44, yy, ip.charAt(i), c, 22);
+      o += t(30 + 4 * 44, yy, fp ? '.' : '', c, 22); for (var j = 0; j < fp.length; j++) o += t(30 + (5 + j) * 44, yy, fp.charAt(j), c, 22); return o; }
+    var out = ''; names.forEach(function (n, i) { out += t(30 + i * 44, 20, n, '#6b7c93', 11); });
+    out += row(a, 56, '#3d7fd0') + row(r, 104, '#b7791f') + t(160, 80, (op === '×' ? '× ' : '÷ ') + b + (op === '×' ? ': digits move left' : ': digits move right'), '#1d3a5c', 13);
+    return svg(320, 118, out, 'place value columns');
+  }
+  function grid(pct) {   /* 100 squares, the percent filled */
+    var out = ''; for (var i = 0; i < 100; i++) { var r = Math.floor(i / 10), c = i % 10; out += '<rect x="' + (6 + c * 16) + '" y="' + (6 + r * 16) + '" width="14" height="14" rx="2" fill="' + (i < pct ? '#3d7fd0' : '#e6eef7') + '"/>'; }
+    return svg(170, 170, out, pct + ' of 100 squares');
+  }
+  function why(it) {
+    var a = it.d[0], b = it.d[1], op = it.op, r = calc(op, a, b);
+    if ((op === '+' || op === '-') && a > 0 && b > 0 && it.lv.charAt(0) === 'H') {
+      if (op === '+' && b < 10) { var up = 10 - a % 10; return jumps(a, [up, b - up], 'jumps') + '<div>' + a + ' + ' + up + ' = ' + (a + up) + ', then + ' + (b - up) + ' = ' + r + '.</div>'; }
+      var r10 = Math.ceil(b / 10) * 10; return jumps(a, op === '+' ? [r10, -(r10 - b)] : [-r10, r10 - b], 'jumps') + '<div>' + (op === '+' ? '+ ' + r10 + ', then − ' + (r10 - b) : '− ' + r10 + ', then + ' + (r10 - b)) + ' lands on ' + r + '.</div>';
+    }
+    if (op === '+' || op === '-') return depth(a, b, op) + '<div>' + fact(op, a, b) + '</div>';
+    if (op === '×' || op === '÷') return columns(a, b, op) + '<div>' + fact(op, a, b) + '</div>';
+    var pct = op === '%.' ? a : clean(a / b * 100);
+    return grid(pct) + '<div>' + (op === '%.' ? a + ' of 100 squares is ' + r + '.' : a + '/' + b + ' fills ' + pct + ' of 100 squares: ' + (op === 'f%' ? pct + '%' : r) + '.') + '</div>';
+  }
+
+  /* ---------- the harbour (top-down, drawn in code) ---------- */
+  var C = null, X = null, V = null, GAP = 150;
+  var LOOK = { c1: { w0: '#5fb6e3', w1: '#2f86c4', land: '#e9d8a6' }, c2: { w0: '#5aa9d6', w1: '#2a77b0', land: '#d9cfb8' }, c3: { w0: '#9fd3ee', w1: '#5d9fc8', land: '#f4f8fb' }, c4: { w0: '#58b3d8', w1: '#237aa8', land: '#e3d3a2' } };
+  function W0() { return { w: 0, h: 0, dpr: 1, t: 0, last: 0, need: 20, gates: 0, boat: 0, boatT: 0, miss: -9, sail: 0, horn: -9, burst: [], mode: 'intro', ch: 'c1', raf: 0, reduce: false, flat: false, done: 0, seed: 5, cam: 0 }; }
+  function size() { if (!C) return; var r = C.parentNode.getBoundingClientRect(); V.dpr = Math.min(window.devicePixelRatio || 1, 1.5); V.w = Math.max(320, r.width); V.h = Math.max(320, r.height); C.width = Math.round(V.w * V.dpr); C.height = Math.round(V.h * V.dpr); X.setTransform(V.dpr, 0, 0, V.dpr, 0, 0); }
+  function wide() { return V.w >= 760 && V.w / V.h >= 1.2; }
+  function laneY() { return V.h * (wide() ? 0.62 : 0.36); }
+  function sx(wx) { return wx - V.cam + (wide() ? V.w * 0.22 : V.w * 0.18); }
+  function rnd(i) { var x = Math.sin(i * 127.1 + V.seed * 311.7) * 43758.5453; return x - Math.floor(x); }
+  function water() {
+    var L = LOOK[V.ch] || LOOK.c1, g = X.createLinearGradient(0, 0, 0, V.h); g.addColorStop(0, L.w0); g.addColorStop(1, L.w1); X.fillStyle = g; X.fillRect(0, 0, V.w, V.h);
+    X.strokeStyle = 'rgba(255,255,255,.25)'; X.lineWidth = 2;
+    for (var i = 0; i < 26; i++) { var x = ((rnd(i) * V.w * 1.6 - V.cam * 0.5) % (V.w + 80) + V.w + 80) % (V.w + 80) - 40, y = rnd(i + 50) * V.h, s = V.reduce ? 0 : Math.sin(V.t * 1.4 + i) * 4;
+      X.beginPath(); X.moveTo(x, y + s); X.quadraticCurveTo(x + 14, y - 5 + s, x + 28, y + s); X.stroke(); }
+  }
+  function shore() {   /* the near quay along the top, the far quay along the bottom (or top on a phone), with bollards */
+    var L = LOOK[V.ch] || LOOK.c1, top = V.h * 0.1;
+    X.fillStyle = L.land; X.fillRect(0, 0, V.w, top); X.fillStyle = 'rgba(0,0,0,.12)'; X.fillRect(0, top - 6, V.w, 6);
+    for (var i = -1; i < V.w / 90 + 2; i++) { var x = ((i * 90 - V.cam * 0.9) % (V.w + 90) + V.w + 90) % (V.w + 90) - 45; X.fillStyle = '#6b5a45'; X.beginPath(); X.arc(x, top - 12, 6, 0, Math.PI * 2); X.fill(); }
+    if (V.ch === 'c2') crane(); if (V.ch === 'c3') ice(); if (V.ch === 'c4') gauge();
+  }
+  function crane() {   /* the Crane Docks: tall cranes on the quay, a crate hanging over the lane */
+    for (var i = 0; i < 3; i++) { var x = ((i * 380 + 120 - V.cam * 0.7) % (V.w + 380) + V.w + 380) % (V.w + 380) - 190;
+      X.strokeStyle = '#d9822b'; X.lineWidth = 8; X.beginPath(); X.moveTo(x, V.h * 0.1); X.lineTo(x, V.h * 0.02); X.lineTo(x + 110, V.h * 0.02); X.stroke();
+      X.lineWidth = 2; X.strokeStyle = '#333'; X.beginPath(); X.moveTo(x + 100, V.h * 0.02); X.lineTo(x + 100, V.h * 0.16); X.stroke();
+      X.fillStyle = '#a0522d'; X.fillRect(x + 86, V.h * 0.16, 28, 22); X.strokeStyle = '#6d3a1d'; X.strokeRect(x + 86, V.h * 0.16, 28, 22); }
+  }
+  function ice() {   /* the Ice Channel: white floes drift on both sides of the lane */
+    for (var i = 0; i < 14; i++) { var wx = i * 230 + rnd(i) * 120, x = sx(wx) - V.cam * 0.0, y = laneY() + (rnd(i + 9) > 0.5 ? 1 : -1) * (70 + rnd(i + 3) * 60), r = 18 + rnd(i + 7) * 26;
+      if (x < -60 || x > V.w + 60) continue; X.fillStyle = 'rgba(255,255,255,.92)'; X.beginPath(); X.ellipse(x, y, r * 1.4, r, rnd(i) * 3, 0, Math.PI * 2); X.fill(); X.strokeStyle = 'rgba(120,170,200,.6)'; X.lineWidth = 2; X.stroke(); }
+  }
+  function gauge() {   /* the Tide Gauge: a striped pole at the right; its water fills as the gates go by */
+    var x = V.w - (wide() ? V.w * 0.42 : 40), y0 = V.h * 0.14, h = V.h * 0.3, f = V.need ? Math.min(1, V.gates / V.need) : 0;
+    X.fillStyle = '#ffffff'; X.fillRect(x - 10, y0, 20, h); for (var i = 0; i < 10; i++) { X.fillStyle = i % 2 ? '#c0392b' : '#ffffff'; X.fillRect(x - 10, y0 + i * h / 10, 20, h / 10); }
+    X.fillStyle = 'rgba(61,127,208,.75)'; X.fillRect(x - 10, y0 + h * (1 - f), 20, h * f); X.strokeStyle = '#1d3a5c'; X.lineWidth = 2; X.strokeRect(x - 10, y0, 20, h);
+  }
+  function buoy(x, y, c, lit) {
+    X.fillStyle = 'rgba(0,0,0,.18)'; X.beginPath(); X.ellipse(x + 3, y + 5, 13, 6, 0, 0, Math.PI * 2); X.fill();
+    X.fillStyle = c; X.beginPath(); X.arc(x, y, 12, 0, Math.PI * 2); X.fill(); X.fillStyle = 'rgba(255,255,255,.5)'; X.beginPath(); X.arc(x - 4, y - 4, 4, 0, Math.PI * 2); X.fill();
+    if (lit) { X.fillStyle = 'rgba(255,214,90,.55)'; X.beginPath(); X.arc(x, y, 20 + (V.reduce ? 0 : Math.sin(V.t * 6) * 2), 0, Math.PI * 2); X.fill(); X.fillStyle = '#ffd65a'; X.beginPath(); X.arc(x, y - 1, 5, 0, Math.PI * 2); X.fill(); }
+  }
+  function gates() {
+    var y = laneY();
+    for (var i = 0; i <= V.need; i++) { var x = sx((i + 1) * GAP); if (x < -40 || x > V.w + 40) continue;
+      var passed = i < V.gates, next = i === V.gates, shake = next && V.t - V.miss < 0.5 && !V.reduce ? Math.sin((V.t - V.miss) * 60) * 4 : 0;
+      if (i === V.need) { dock(x, y); continue; }
+      buoy(x + shake, y - 46, '#c0392b', passed); buoy(x + shake, y + 46, '#2e8b57', passed);
+      if (next && V.mode !== 'map') { X.strokeStyle = 'rgba(255,255,255,.7)'; X.setLineDash([6, 8]); X.lineWidth = 2; X.beginPath(); X.moveTo(x, y - 32); X.lineTo(x, y + 32); X.stroke(); X.setLineDash([]); } }
+  }
+  function dock(x, y) {   /* the shul's dock: a wooden pier with a lantern; the crate lands here */
+    X.fillStyle = '#9c6b3c'; X.fillRect(x - 10, y - 90, 70, 180); X.strokeStyle = '#6d4a28'; X.lineWidth = 2; for (var k = 0; k < 9; k++) { X.beginPath(); X.moveTo(x - 10, y - 90 + k * 20); X.lineTo(x + 60, y - 90 + k * 20); X.stroke(); }
+    X.fillStyle = V.done ? '#ffd65a' : '#f3e2b4'; X.beginPath(); X.arc(x + 25, y - 100, V.done ? 12 : 8, 0, Math.PI * 2); X.fill();
+  }
+  function boat() {
+    var y = laneY(), wx = V.boat * GAP + (V.reduce ? 0 : 0), x = sx(wx), bob = V.reduce ? 0 : Math.sin(V.t * 2.2) * 2, back = V.t - V.miss < 0.4 && !V.reduce ? -6 : 0;
+    x += back;
+    if (!V.reduce && V.boatT > 0) { X.strokeStyle = 'rgba(255,255,255,.7)'; X.lineWidth = 3; for (var k = 1; k < 4; k++) { X.beginPath(); X.moveTo(x - 40 - k * 16, y - 10 - k * 6 + bob); X.lineTo(x - 30 - k * 10, y + bob); X.lineTo(x - 40 - k * 16, y + 10 + k * 6 + bob); X.stroke(); } }
+    X.fillStyle = 'rgba(0,0,0,.2)'; X.beginPath(); X.ellipse(x + 3, y + 6 + bob, 46, 17, 0, 0, Math.PI * 2); X.fill();
+    X.fillStyle = '#f7f3e8'; X.beginPath(); X.moveTo(x - 42, y - 15 + bob); X.lineTo(x + 28, y - 15 + bob); X.quadraticCurveTo(x + 52, y + bob, x + 28, y + 15 + bob); X.lineTo(x - 42, y + 15 + bob); X.closePath(); X.fill();
+    X.strokeStyle = '#1d3a5c'; X.lineWidth = 3; X.stroke();
+    X.fillStyle = '#a0522d'; X.fillRect(x - 30, y - 9 + bob, 22, 18); X.fillStyle = '#c98b4f'; X.fillRect(x - 4, y - 9 + bob, 18, 18);   /* the crates */
+    X.fillStyle = '#1d3a5c'; X.fillRect(x + 14, y - 7 + bob, 10, 14);   /* the wheelhouse */
+    if (V.sail > 0) { var s = Math.min(1, (V.t - V.sail) / 0.4); X.fillStyle = 'rgba(255,255,255,.95)'; X.beginPath(); X.moveTo(x - 6, y + bob); X.lineTo(x - 6 - 34 * s, y - 40 * s + bob); X.lineTo(x + 10, y - 34 * s + bob); X.closePath(); X.fill(); X.strokeStyle = '#3d7fd0'; X.lineWidth = 2; X.stroke(); }
+    if (V.t - V.horn < 1.2 && !V.reduce) { X.strokeStyle = 'rgba(255,214,90,' + (1 - (V.t - V.horn) / 1.2) + ')'; X.lineWidth = 3; for (var j = 1; j < 4; j++) { X.beginPath(); X.arc(x + 20, y + bob, 20 + j * 14 * (V.t - V.horn), -0.6, 0.6); X.stroke(); } }
+  }
+  function sparks(dt) { V.burst = V.burst.filter(function (p) { p.t += dt; return p.t < p.life; }); V.burst.forEach(function (p) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 300 * dt; X.globalAlpha = Math.max(0, 1 - p.t / p.life); X.fillStyle = p.c; X.beginPath(); X.arc(p.x, p.y, p.r, 0, Math.PI * 2); X.fill(); }); X.globalAlpha = 1; }
+  function burstAt(x, y, n, cs) { if (V.reduce) return; for (var i = 0; i < n; i++) { var a = Math.random() * Math.PI * 2, s = 60 + Math.random() * 200; V.burst.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 100, r: 2 + Math.random() * 3, t: 0, life: 0.5 + Math.random() * 0.5, c: cs[i % cs.length] }); } }
+  function frame(ts) {
+    if (!V) return; var dt = Math.min(0.05, ((ts || 0) - (V.last || ts || 0)) / 1000); V.last = ts || 0; V.t += dt;
+    var target = V.gates;   /* the boat glides to the gate it earned */
+    if (V.reduce) V.boat = target; else { var d = target - V.boat; V.boat += d * Math.min(1, dt * (V.sail > 0 ? 7 : 5)); V.boatT = Math.abs(d) > 0.02 ? 1 : 0; }
+    var want = V.boat * GAP - (wide() ? 0 : 0); V.cam += (want - V.cam) * (V.reduce ? 1 : Math.min(1, dt * 4));
+    water(); shore(); gates(); boat(); sparks(dt);
+    V.raf = requestAnimationFrame(frame);
+  }
+
+  window.TLGAME.register({
+    id: 'harbour',
+    name: 'The Harbour Pilot',
+    subj: 'Math', icon: '⛵', blurb: 'Grades 5-8 number facts: every right number steers the boat through a gate',
+    story: { lines: ['It is Erev Shabbos, and the shul\'s delivery is still on the boat.', 'You are the pilot. Call the right number and the boat sails through that gate.', 'Bring every crate to the dock before Shabbos.'], say: 'It is Erev Shabbos, and the shul\'s delivery is still on the boat. You are the pilot. Call the right number and the boat sails through that gate. Bring every crate to the dock before Shabbos.' },
+    pad: { neg: true, dot: true },
+    covers: /^(MATH\.PV\.L06\.01|MATH\.NUM\.L07\.0[13]|MATH\.FRAC\.L06\.02)$/,   /* the core's door at the end of these lessons: "Practice game: The Harbour Pilot" */
+    words: { level: 'run', Level: 'Run', levels: 'runs', unit: 'gate', units: 'gates', Units: 'Gates', item: 'number', trail: 'harbour', build: 'Sail', builds: 'sails', built: 'sailed', crossed: 'Crate delivered!', higher: 'The harbour lights up!', rule: 'Each right number takes the boat through a gate. 20 gates bring the crate to the dock.' },
+    answer: function (lv, d) { var l = lvOf(lv); return calc(l ? l.op : '+', d[0], d[1]); },
+    show: function (it) {
+      var a = it.d[0], b = it.d[1], op = it.op;
+      if (op === 'f%') return { pre: a + '/' + b + ' = ', post: ' %', text: a + '/' + b + ' = ?%', say: a + ' over ' + b + ' is what percent?' };
+      if (op === 'f.') return { pre: a + '/' + b + ' = ', text: a + '/' + b + ' as a decimal', say: a + ' over ' + b + ' as a decimal' };
+      if (op === '%.') return { pre: a + '% = ', text: a + '% as a decimal', say: a + ' percent as a decimal' };
+      return { text: text(op, a, b), say: say(a) + ' ' + OPW[op] + ' ' + say(b) };
+    },
+    howTo: function (it) { var lv = lvOf(it.lv) || { op: it.op }; return { steps: steps(lv, it.d[0], it.d[1]).concat(['Now you try: ' + text(lv.op, it.d[0], it.d[1]) + '.']), example: example(it) }; },
+    why: why,
+    hud: function (R) { var ch = (R && R.lv && (lvOf(R.lv) || {}).ch) || ''; var goal = { c1: 'Goal: bring the challah flour to the dock', c2: 'Goal: load the crane crates', c3: 'Goal: cross the Ice Channel', c4: 'Goal: ride the tide to the lighthouse' }[ch]; return goal && window.TLK ? TLK.pill('now', goal) : ''; },
+    endLines: function (s) { var l = []; if (s && s.stones != null) l.push(s.stones + ' of ' + (s.need || 20) + ' gates sailed.'); if (s && s.stones >= (s.need || 20)) l.push('The crate is on the dock!'); return l; },
+    world: {
+      mount: function (el, api) { V = W0(); V.reduce = !!api.reduce; V.flat = !!api.flat; C = document.createElement('canvas'); C.setAttribute('aria-hidden', 'true'); el.appendChild(C); X = C.getContext('2d'); size(); window.addEventListener('resize', size); V.raf = requestAnimationFrame(frame); },
+      scene: function (o) { if (!V) return; V.mode = o.kind; V.ch = (o.level && o.level.ch) || V.ch; if (o.kind === 'map' || o.kind === 'intro') { V.gates = 0; V.boat = 0; V.done = 0; } },
+      roundStart: function (o) { if (!V) return; V.need = o.need || 20; V.gates = 0; V.boat = 0; V.cam = 0; V.done = 0; V.sail = 0; V.mode = o.mode; V.ch = o.ch || (o.level && o.level.ch) || V.ch; V.seed = 3 + Math.floor(Math.random() * 40); },
+      item: function () {},
+      answer: function (r, api) {
+        if (!V) return;
+        if (r.ok && V.mode !== 'place') { V.gates = Math.min(V.need, V.gates + 1); var x = sx(V.gates * GAP); burstAt(x, laneY(), 12, ['#ffd65a', '#ffffff', '#7cc4f2']);
+          if (r.streak && r.streak % 5 === 0 && !V.sail) V.sail = V.t; if (r.streak && r.streak % 10 === 0) V.horn = V.t; }
+        else if (r.ok) burstAt(V.w / 2, V.h * 0.5, 8, ['#ffd65a', '#ffffff']);
+        else { V.miss = V.t; V.sail = 0; }
+      },
+      roundEnd: function (s) { if (!V) return; if (V.gates >= V.need) V.done = 1; burstAt(V.w * 0.5, V.h * 0.3, s && (s.mastered || s.bossWon) ? 40 : 18, ['#ffd65a', '#fff3c4', '#7cc4f2', '#ffffff']); },
+      destroy: function () { if (V && V.raf) cancelAnimationFrame(V.raf); window.removeEventListener('resize', size); if (C) C.remove(); C = null; X = null; V = null; }
+    }
+  });
+
+})();
+</script>

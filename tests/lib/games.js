@@ -401,8 +401,92 @@ async function page(pg) {
     }, view);
     r.bad.forEach(m => fails.push(at + m));
   }
+  try { (await harbourPage(pg)).forEach(m => fails.push(m)); } catch (e) { fails.push('harbour page check crashed: ' + String(e).slice(0, 200)); }
+  if (!fails.length) oks.push('games page: The Harbour Pilot plays as a Grade 6 boy (minus and point keys, an integer round with its depth-line picture, decimals, the lesson door, no Grade 1)');
   if (!fails.length) oks.push('games page: The Sky Bridges opens with its story, places him, plays a round (miss picture, How to do it, 20 stones), shows the server\'s money, the lesson door, no K-1 (1366 and 390 px); the core hooks work; choices (key tiles, keys 1-4) and a game\'s own words work; the quiet My Kingdom door; it grows: trail map, Reb Ezra\'s chapter moment once, the River Gorge and High Falls twists, Next time');
   return { fails, oks };
+}
+
+/* the page: THE HARBOUR PILOT (G-E1X) as a made-up Grade 6 boy: the pad has its minus and point keys, an integer round (miss picture, How to do
+   it, 20 gates), a decimal answer typed with the point, the lesson door after a powers-of-ten lesson. Faked from the REAL server's view. */
+function harbourView() {
+  const store = { books: {}, props: {} }, rt = createRuntime({ store });
+  return JSON.parse(vm.runInContext('(function(){ var G = GC_GAMES.harbour; var v = gcView_(G, { lv: {}, days: {}, boss: {} }, "TEST-GH6", 6, "2026-12-03"); v.today = { cents: 0, cap: 2500, rounds: 0, ms: 0 }; return JSON.stringify(v); })()', rt.ctx));
+}
+async function harbourPage(pg) {
+  const fails = [], view = harbourView();
+  for (const vp of [{ width: 1366, height: 768 }, { width: 390, height: 844 }]) {
+    await pg.setViewportSize(vp); const at = 'harbour page ' + vp.width + 'px: ';
+    const r = await pg.evaluate(async (V0) => {
+      const out = { bad: [], saves: [] }, bad = m => out.bad.push(m), sleep = ms => new Promise(x => setTimeout(x, ms)), Q = s => document.querySelector(s);
+      if (!window.TLGAME || !TLGAME.has('harbour')) { bad('GameHarbourUI.html did not load (the harbour game is missing)'); return out; }
+      const KEEP = { st: A.st, view: A.view, res: A.res, tok: SRV.token, run: window.google.script.run };
+      const V = JSON.parse(JSON.stringify(V0)), orig = KEEP.run, ids = V.levels.map(l => l.id);
+      const at = id => { V.levels.forEach(l => { l.state = ids.indexOf(l.id) < ids.indexOf(id) ? 'mastered' : l.state; }); V.cur = id; V.placed = true; };
+      const chain = (okf, nof) => new Proxy({}, { get(_, k) { if (k === 'withSuccessHandler') return f => chain(f, nof); if (k === 'withFailureHandler') return f => chain(okf, f); if (k === 'withUserObject') return () => chain(okf, nof);
+        return (...a) => setTimeout(() => {
+          if (k === 'gcMine') return okf && okf(JSON.parse(JSON.stringify(V)));
+          if (k === 'gcStart') return okf && okf({ ok: true, id: 'rtest' + Math.random().toString(36).slice(2, 10) });
+          if (k === 'gcSave') { const R = a[3]; out.saves.push(R); const right = R.answers.filter(x => x.ok !== false).length;
+            return okf && okf({ ok: true, paid: [{ why: 'right answer', cents: 200 }], cents: 200, qualified: true, newBest: false, best: 1500, mastered: [], cur: V.cur, levels: V.levels, today: V.today, boss: {}, masteredSkills: [], balance: 20, n: right }); }
+          return orig.withSuccessHandler(okf).withFailureHandler(nof)[k](...a); }, 20); } });
+      window.google.script.run = chain(null, null);
+      const tap = sel => { const b = Q('#tlg ' + sel); if (!b) return false; b.click(); return true; };
+      const key = ch => ch === '-' ? 'neg' : ch === '.' ? 'dot' : ch;
+      const typeAns = s => { for (const ch of String(s)) if (!tap('[data-tlg="k"][data-k="' + key(ch) + '"]')) bad('the pad has no key for "' + ch + '"'); tap('[data-tlg="k"][data-k="ok"]'); };
+      const golds = () => document.querySelectorAll('#tlg .tlk-main').length;
+      const waitFor = async (fn, ms) => { const t = Date.now(); while (Date.now() - t < (ms || 4000)) { if (fn()) return true; await sleep(40); } return false; };
+      const fits = (sel, what) => { const e = Q(sel); if (!e) return bad(what + ' is missing'); const b = e.getBoundingClientRect(); if (b.left < -1 || b.right > innerWidth + 1 || b.top < -1 || b.bottom > innerHeight + 1) bad(what + ' does not fit the screen'); };
+      const playRound = async (wrongFirst) => { let g = 0, k = 0; while (TLGAME.state() && TLGAME.state().round && g++ < 60) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && TLGAME.state().screen === 'play');
+          const R = TLGAME.state().round; if (!R) break; const miss = wrongFirst && k++ === 0; typeAns(miss ? Number(R.item.a) + 1 : R.item.a); await sleep(miss ? 2400 : 330); }
+        return waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000); };
+      try {
+        SRV.token = 't'; A.st = loadStudent({ id: 'TEST-GH6', name: 'Made-up Boy' }); A.st.grade = 6; A.st.skills = {}; A.st.balance = 12; A.view = 'hub';
+        /* 1. the Ice Channel: integers, with the minus key */
+        at('I1');
+        try { localStorage.removeItem('tlg-harbour-seen-TEST-GH6'); } catch (e) {}
+        if (!TLGAME.open('harbour', { from: 'test' })) bad('TLGAME.open must open The Harbour Pilot for a Grade 6 boy');
+        if (!(await waitFor(() => Q('#tlg [data-tlg="play"]') || Q('#tlg [data-tlg="go"]')))) bad('the harbour did not open');
+        if (Q('#tlg [data-tlg="go"]')) { tap('[data-tlg="go"]'); await waitFor(() => Q('#tlg [data-tlg="play"]')); }
+        if (!Q('#tlg canvas')) bad('the harbour world (a canvas) is missing');
+        if (golds() !== 1) bad('the map has exactly one gold button (got ' + golds() + ')');
+        tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play' && Q('#tlg .tlg-pad'));
+        if (!Q('#tlg [data-k="neg"]') || !Q('#tlg [data-k="dot"]')) bad('the harbour pad must have the minus and point keys');
+        fits('#tlg .tlg-pad', 'the number pad'); fits('#tlg .tlg-card', 'the question card');
+        if (document.documentElement.scrollWidth > innerWidth + 1) bad('the game makes the page scroll sideways');
+        let R = TLGAME.state().round; if (!R || R.lv !== 'I1') bad('the round must be the Ice Channel level I1 (got ' + (R && R.lv) + ')');
+        tap('[data-tlg="how"]'); await waitFor(() => Q('#tlg .tlg-steps'));
+        const stp = [...document.querySelectorAll('#tlg .tlg-steps li')].map(e => e.textContent); if (stp.length < 2 || !Q('#tlg .tlg-ex') || (/^I/.test(R.item.lv) && !/depth line/.test(stp.join(' ')))) bad('How to do it for integers: steps on the depth line and a worked example (got ' + JSON.stringify(stp) + ')');
+        tap('[data-tlg="unhow"]'); await waitFor(() => TLGAME.state().screen === 'play' && Q('#tlg .tlg-pad'));
+        R = TLGAME.state().round; typeAns(Number(R.item.a) + 1);
+        if (!(await waitFor(() => Q('#tlg .tlg-why svg'), 1500))) bad('a miss must show the picture of why (the depth line)');
+        await sleep(2400);
+        if (!(await playRound(false))) bad('20 right integers (some typed with the minus key) must end the round');
+        const ps = out.saves.find(x => x.mode === 'play'); if (!ps || !ps.answers.some(x => /^-/.test(x.g))) bad('a negative answer must reach the server with its minus sign');
+        if (golds() !== 1) bad('the end card has exactly one gold button (got ' + golds() + ')');
+        TLGAME.close(); await sleep(100);
+        /* 2. the Crane Docks, decimals: answers typed with the point key */
+        if (innerWidth > 1000) {
+          at('K4'); out.saves.length = 0; TLGAME.open('harbour', { from: 'test' }); await waitFor(() => Q('#tlg [data-tlg="play"]'));
+          tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+          R = TLGAME.state().round; if (R && /^K/.test(R.item.lv)) { typeAns(Number(R.item.a) + 1); if (!(await waitFor(() => Q('#tlg .tlg-why svg'), 1500))) bad('a decimal miss must show the place-value picture'); await sleep(2400); }
+          if (!(await playRound(false))) bad('20 decimals typed with the point key must end the round');
+          const pk = out.saves.find(x => x.mode === 'play'); if (!pk || !pk.answers.some(x => /\./.test(x.g))) bad('a decimal answer must reach the server with its point');
+          TLGAME.close(); await sleep(100);
+        }
+        /* 3. the door after a powers-of-ten lesson; none for a Grade 1 boy */
+        const app = Q('#app'); const foot = document.createElement('footer'); foot.className = 'ob-foot'; app.appendChild(foot);
+        A.res = { id: 'MATH.PV.L06.01', outcome: 'mastered' }; A.view = 'result'; await sleep(900);
+        if (!foot.querySelector('[data-tlgdoor="harbour"].tlk-quiet')) bad('a finished powers-of-ten lesson must offer the quiet "Practice game: The Harbour Pilot" button');
+        foot.remove(); A.view = 'hub'; A.res = null;
+        A.st.grade = 1; if (TLGAME.open('harbour')) { bad('a Grade 1 boy must not get The Harbour Pilot'); TLGAME.close(); }
+      } catch (e) { bad('crashed: ' + String(e && e.stack || e).slice(0, 300)); }
+      finally { try { TLGAME.close(); } catch (e) {} A.st = KEEP.st; A.view = KEEP.view; A.res = KEEP.res; SRV.token = KEEP.tok; window.google.script.run = KEEP.run; try { render(); } catch (e) {} }
+      return out;
+    }, view);
+    r.bad.forEach(m => fails.push(at + m));
+  }
+  return fails;
 }
 
 module.exports = { server, page };
