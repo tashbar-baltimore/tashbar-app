@@ -27,6 +27,10 @@ const GONE = [
       [/new MutationObserver\(soon\)\.observe\(document\.body,\{childList:true,subtree:true,characterData:true\}\); \}catch\(e\)\{ setInterval\(pass/, 'the lesson kit whole-page watcher']] }
   /* 6. the old home's level-panel chain (every lesson pack adds its panel with TL_SUBJECT; SHK.subjects is the one list) and the old "Find your level" cards */
   ,{ code: [[/window\.tlFindLevelCard\s*=|function tlFindLevelCard\(|_find=window\.tlFindLevelCard/, 'the old level-panel chain (tlFindLevelCard)'], [/window\.tlFindReadLevel\s*=|class="tlfind"/, 'the old "Find your level" cards and reading check']] }
+  /* 8. the old teacher page (written work is checked on his page in the staff portal: PortalBoy, msWritingList / msWritingMark) and its route */
+  ,{ files: ['MiddleSchoolPage.html'],
+    code: [[/function msDoGet_\(|msDoGet_\(e\)/, 'the old teacher page route (msDoGet_)'], [/p\.staff === '1' && p\.old === '1'|\?ms=1&staff=1&old=1/, 'a link to the old teacher page (?ms=1&staff=1&old=1)'],
+      [/function (msSignIn|msEvidence|msReset|msSetRange|msPhotoList|msPhotoMark)\(/, 'a server call only the old teacher page used']] }
 ];
 module.exports = function () {
   const root = path.join(__dirname, '..', '..'), fails = [], oks = [];
