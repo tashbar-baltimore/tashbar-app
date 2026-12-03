@@ -43,3 +43,12 @@ Start a new Claude Code session on this repository, branch `claude/relaxed-curie
 - ⬅️ ➡️ buttons on the run screen; a "How to play" card (move, listen, run through the door) before his first 3 runs (`hp`).
 - Not yet: the HoS's own retest; the glitches he saw were not named, so ask which ones if they are still there.
 - HoS 2026-12-02: "take the glow away": no door glows and nothing pulls him to the right door (main.js makeWall glow: false, magnet false). The engine still plans its guided first gates and hints; in 3D he finds every door himself.
+## HoS 2026-12-03: "doors switch ... voice a little bit double ... water and road look weird ... gates repetitive ... dangers in the road ... different palaces"
+- Doors never swap places any more (the shuffle is gone from main.js and play.js).
+- One voice at a time: a recorded sound waits for the one playing to end (audio.js `clip`), the gate's sound waits for the English line (`VQ.then`), English never starts over a recording, and the near-the-doors repeat is skipped if he heard it in the last 4 seconds.
+- Road: the painted path without its painted rocks and grass (`cleanPath` in scene.js). Water: soft wavy lines, the same size on every water sheet (`waterGeo`); the old ripples were stretched ten times along the path.
+- Gates: each gate a different look, stronger as he goes (main.js `LOOKS`/`gateLook`): wooden fence, plain wall, sandstone battlements, fence with towers, red rock, sandstone fortress, red rock fortress, towers; gold walls stay for the Gold Rush. The painted walls are order 7 (`dash-wall-*`), on the wall face (play.js `wallFace`).
+- Dangers (main.js `DANGER`, play.js `rock`): rocks, tumbleweeds, desert animals resting on the road (they hop aside, never hurt), a gazelle bounding across, crates and jars; more kinds as he goes, two at once later, one lane always free, a trail of light in a free lane. A bump slows him and lets the storm closer. Hawks and flocks fly past (`flyer`).
+- Halfway through a run the land changes to the world's second area (order 5, `areaB`), with its name ("The date grove!").
+- Palace (moments.js `palaceGroup`): the order 9 pictures; each world's palace in its own jewel colour (`PAL_HUE`).
+

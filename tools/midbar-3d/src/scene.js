@@ -133,9 +133,23 @@ function stoneCanvas(bump) {
 function woodCanvas() { const c = cv(256, 64), x = c.getContext('2d'); x.fillStyle = '#8a5a2c'; x.fillRect(0, 0, 256, 64);
   for (let i = 0; i < 40; i++) { x.strokeStyle = `rgba(${rnd() < 0.5 ? '60,30,10' : '190,130,70'},.35)`; x.lineWidth = 1 + rnd() * 2; x.beginPath(); const y = rnd() * 64; x.moveTo(0, y); x.bezierCurveTo(80, y + (rnd() - 0.5) * 10, 170, y + (rnd() - 0.5) * 10, 256, y); x.stroke(); }
   x.fillStyle = 'rgba(40,20,5,.5)'; [30, 226].forEach((nx) => { x.beginPath(); x.arc(nx, 32, 4, 0, 7); x.fill(); }); return c; }
-function rippleCanvas() { const c = cv(256, 256), x = c.getContext('2d'); x.fillStyle = '#4fb4d8'; x.fillRect(0, 0, 256, 256);
-  for (let i = 0; i < 90; i++) { x.strokeStyle = `rgba(255,255,255,${0.12 + rnd() * 0.3})`; x.lineWidth = 1 + rnd() * 2; x.beginPath(); const cx = rnd() * 256, cy = rnd() * 256; x.ellipse(cx, cy, 8 + rnd() * 26, 2 + rnd() * 4, 0, 0, Math.PI); x.stroke(); }
+/* water: soft wavy light lines that tile seamlessly (it drifts slowly; HoS 2026-12-03: the old water "looks weird") */
+function rippleCanvas() { const c = cv(256, 256), x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, '#3a9cc4'); g.addColorStop(0.5, '#47aed2'); g.addColorStop(1, '#3a9cc4'); x.fillStyle = g; x.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 46; i++) { const y0 = rnd() * 256, a = 1.5 + rnd() * 3, per = [1, 2, 4][Math.floor(rnd() * 3)], ph = rnd() * 6.28, al = 0.05 + rnd() * 0.16; x.lineWidth = 1 + rnd() * 2.5; x.strokeStyle = `rgba(230,250,255,${al})`;
+    [-256, 0, 256].forEach((dy) => { x.beginPath(); for (let px = 0; px <= 256; px += 4) { const py = y0 + dy + a * Math.sin(ph + (px / 256) * per * Math.PI * 2); if (px) x.lineTo(px, py); else x.moveTo(px, py); } x.stroke(); }); }
+  for (let i = 0; i < 30; i++) { x.fillStyle = `rgba(255,255,255,${0.15 + rnd() * 0.25})`; const px = rnd() * 256, py = rnd() * 256; x.fillRect(px, py, 2 + rnd() * 5, 1); }
   return c; }
+/* halfway through a run the land changes (HoS 2026-12-03: "not feel repetitive"): the far and middle layers become the world's second area
+   (order 5: the date grove, the canyon narrows, the waterfall gorge, the twilight ridge, the palm stream, the road of tents) */
+export function areaB(wid) { const n = 'dash-' + wid.toLowerCase() + 'b-', set = (m, b) => { const j = m && joined(n + b); if (!j) return false; const t = tex(j); t.wrapS = THREE.RepeatWrapping;
+    const u = m.material.uniforms; if (u) { u.map.value.dispose(); u.map.value = t; } else { m.material.map.dispose(); m.material.map = t; } m.material.needsUpdate = true; return true; };
+  const a = set(T.layerFar, 'far'), b = set(T.layerMid, 'mid'); return a || b; }
+/* a flat water sheet whose ripples repeat every 7 units, whatever its size (the old sheet stretched them ten times along the path) */
+export function waterGeo(geo, w, h, tile = 7) { const uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w / tile, uv.getY(i) * h / tile); return geo; }
+/* the path: the painted sand of order 1 with its two lines of pebbles, without the painted rocks and grass at its sides (flat on the ground they looked like stickers) */
+function cleanPath(img) { const k = img.width / 1024, c = cv(768, 1024), x = c.getContext('2d'), H = img.height;
+  const put = (sx, sw, dx, dw) => x.drawImage(img, sx * k, 0, sw * k, H, dx, 0, dw, 1024);
+  put(395, 230, 0, 204); put(282, 108, 200, 108); put(400, 210, 304, 160); put(626, 108, 460, 108); put(420, 230, 564, 204); return c; }
 /* falling water: streaks of white over clear blue (it scrolls down) */
 function fallCanvas() { const c = cv(128, 512), x = c.getContext('2d'); x.fillStyle = 'rgba(170,220,245,.55)'; x.fillRect(0, 0, 128, 512);
   for (let i = 0; i < 140; i++) { const sx = rnd() * 128, w = 1 + rnd() * 4, y = rnd() * 512, l = 40 + rnd() * 200, g = x.createLinearGradient(0, y, 0, y + l); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, `rgba(255,255,255,${0.35 + rnd() * 0.6})`); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(sx, y, w, l); x.fillRect(sx, y - 512, w, l); }
@@ -162,8 +176,8 @@ function makeTextures() {
   T.woodMat = new THREE.MeshStandardMaterial({ map: wd, color: 0xc08a5a, roughness: 0.8 });
   T.darkWood = new THREE.MeshStandardMaterial({ color: 0x5a3416, roughness: 0.85 });
   T.goldMat = new THREE.MeshStandardMaterial({ color: 0xffc040, roughness: 0.3, metalness: 0.8, emissive: 0x402800 });
-  const rp = tex(rippleCanvas()); rp.wrapS = rp.wrapT = THREE.RepeatWrapping; rp.repeat.set(6, 6); T.ripple = rp;
-  T.waterMat = new THREE.MeshPhongMaterial({ map: rp, color: 0x9fe4ff, specular: 0xffffff, shininess: 90, transparent: true, opacity: 0.88, emissive: 0x0a3a50 });
+  const rp = tex(rippleCanvas()); rp.wrapS = rp.wrapT = THREE.RepeatWrapping; T.ripple = rp;   /* repeat 1: each water mesh's own UVs set its size (waterGeo), so ripples are the same size everywhere */
+  T.waterMat = new THREE.MeshPhongMaterial({ map: rp, color: 0xbfeeff, specular: 0xbfe8ff, shininess: 70, transparent: true, opacity: 0.86, emissive: 0x06283a });
   T.rope = new THREE.MeshStandardMaterial({ color: 0xb08850, roughness: 1 });
   const ft = tex(fallCanvas()); ft.wrapS = ft.wrapT = THREE.RepeatWrapping; T.fallTex = ft;
   T.fallMat = new THREE.MeshBasicMaterial({ map: ft, transparent: true, depthWrite: false, color: new THREE.Color(1.2, 1.3, 1.4), side: THREE.DoubleSide });
@@ -341,16 +355,16 @@ export function setWorld(w, D) {
   const pic = (b) => { const j = b && joined(b); return j ? tex(j) : null; };
   const az = Math.atan2(T.sunDir.x, -T.sunDir.z), L = 2.9;
   band(pic(theme.sky) || tex(skyCanvas()), 560, az - 0.47 * L, az + 0.53 * L, -36, 560 * L / 2, 1, { plain: true, order: -20 });
-  const far = pic(theme.far); if (far) band(far, 470, -1.9, 1.9, theme.ground === 'gorge' ? -40 : -24, 150, 2, { haze: 0.42, bottom: 0.45, tint: 0xffe0d0, order: -19 });
+  T.layerFar = T.layerMid = null; const far = pic(theme.far); if (far) T.layerFar = band(far, 470, -1.9, 1.9, theme.ground === 'gorge' ? -40 : -24, 150, 2, { haze: 0.42, bottom: 0.45, tint: 0xffe0d0, order: -19 });
   const dn = pic(theme.dunes); if (dn) band(dn, 380, -1.9, 1.9, -22, 95, 3, { haze: 0.18, bottom: 0.3, order: -18 });
-  const mid = theme.ground === 'gorge' ? null : pic(theme.mid); if (mid) { const a = theme.midArc || [-1.9, 1.9]; band(mid, 300, a[0], a[1], theme.ground === 'gorge' ? -44 : theme.ground === 'canyon' ? -6 : -12, 60, theme.midArc ? 1 : 2, { haze: 0.28, bottom: 0.32, order: -17 }); }
+  const mid = theme.ground === 'gorge' ? null : pic(theme.mid); if (mid) { const a = theme.midArc || [-1.9, 1.9]; T.layerMid = band(mid, 300, a[0], a[1], theme.ground === 'gorge' ? -44 : theme.ground === 'canyon' ? -6 : -12, 60, theme.midArc ? 1 : 2, { haze: 0.28, bottom: 0.32, order: -17 }); }
   /* the sun: a flare that the bloom turns into real glare */
   const sunGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: T.glow, color: new THREE.Color(2.6, 1.9, 1.1).multiplyScalar(w === 'W6' ? 0.6 : 1), blending: THREE.AdditiveBlending, depthWrite: false, fog: false, transparent: true }));
   sunGlow.renderOrder = -15; scene.add(sunGlow); extra.push(sunGlow); T.sunGlow = sunGlow;
   /* the path */
   const pathI = joined(theme.path);
   if (theme.ground !== 'gorge') {
-    let pt; if (pathI) { pt = tex(pathI); } else { const c = cv(256, 256), x = c.getContext('2d'); x.fillStyle = '#e9a85e'; x.fillRect(0, 0, 256, 256); x.fillStyle = 'rgba(140,80,30,.35)'; for (let i = 0; i < 60; i++) { x.beginPath(); x.ellipse(i % 2 ? 85 : 171, i * 4.3, 5, 3, 0, 0, 7); x.fill(); } pt = tex(c); }
+    let pt; if (pathI) { pt = tex(theme.path === 'dash-path' ? cleanPath(pathI) : pathI); } else { const c = cv(256, 256), x = c.getContext('2d'); x.fillStyle = '#e9a85e'; x.fillRect(0, 0, 256, 256); x.fillStyle = 'rgba(140,80,30,.35)'; for (let i = 0; i < 60; i++) { x.beginPath(); x.ellipse(i % 2 ? 85 : 171, i * 4.3, 5, 3, 0, 0, 7); x.fill(); } pt = tex(c); }
     pt.wrapT = THREE.RepeatWrapping;
     const am = cv(256, 4), ax = am.getContext('2d'), ag = ax.createLinearGradient(0, 0, 256, 0); ag.addColorStop(0, '#000'); ag.addColorStop(0.08, '#fff'); ag.addColorStop(0.92, '#fff'); ag.addColorStop(1, '#000'); ax.fillStyle = ag; ax.fillRect(0, 0, 256, 4);
     const PW = (LANE * 2) / 0.67, PL = 320; pathMesh = new THREE.Mesh(new THREE.PlaneGeometry(PW, PL, 1, 320).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial({ map: pt, alphaMap: tex(am, false), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, color: w === 'W6' ? 0xd8b8b8 : 0xfff0e0 }));
@@ -363,12 +377,12 @@ export function setWorld(w, D) {
     planks = new THREE.InstancedMesh(new THREE.BoxGeometry(10.4, 0.16, PLK * 0.86), T.woodMat, NPL); planks.castShadow = planks.receiveShadow = true; planks.frustumCulled = false; scene.add(planks); extra.push(planks);
     posts = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.13, 0.16, 1.7, 7).translate(0, 0.6, 0), T.darkWood, 48); posts.castShadow = true; posts.frustumCulled = false; scene.add(posts); extra.push(posts);
     [-1, 1].forEach((s) => [1.15, 0.55].forEach((y) => { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 260, 5).rotateX(Math.PI / 2), T.rope); r.s = s; r.y0 = y; scene.add(r); ropes.push(r); }));
-    const river = new THREE.Mesh(new THREE.PlaneGeometry(90, 600).rotateX(-Math.PI / 2), T.waterMat.clone()); river.material.color.set(0x7fd6ff); river.material.opacity = 1; river.position.y = -32.5; river.follow = 1; scene.add(river); water.push(river);
+    const river = new THREE.Mesh(waterGeo(new THREE.PlaneGeometry(90, 600), 90, 600, 14).rotateX(-Math.PI / 2), T.waterMat.clone()); river.material.color.set(0x7fd6ff); river.material.opacity = 1; river.position.y = -32.5; river.follow = 1; scene.add(river); water.push(river);
     for (let i = 0; i < 14; i++) { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: T.mist, transparent: true, depthWrite: false, opacity: 0.55, fog: false })); m.scale.set(30, 12, 1); m.ox = (rnd() - 0.5) * 22; m.oz = -rnd() * 160; m.oy = -14 - rnd() * 16; scene.add(m); mist.push(m); }
     gorgeWalls();
   }
   /* World 1's pool and World 5's springs: one water sheet that shows wherever the ground dips under it */
-  if (theme.water) { [-1, 1].forEach((s) => { if (theme.water === 'pool' && s > 0) return; const wm = new THREE.Mesh(new THREE.PlaneGeometry(40, 400).rotateX(-Math.PI / 2), T.waterMat); wm.springs = theme.water === 'springs'; wm.position.set(s * 25.4, theme.water === 'pool' ? -0.25 : -0.05, 0); wm.follow = 1; wm.receiveShadow = true; scene.add(wm); water.push(wm); }); }
+  if (theme.water) { [-1, 1].forEach((s) => { if (theme.water === 'pool' && s > 0) return; const wm = new THREE.Mesh(waterGeo(new THREE.PlaneGeometry(40, 400), 40, 400).rotateX(-Math.PI / 2), T.waterMat); wm.springs = theme.water === 'springs'; wm.position.set(s * 25.4, theme.water === 'pool' ? -0.25 : -0.05, 0); wm.follow = 1; wm.receiveShadow = true; scene.add(wm); water.push(wm); }); }
   /* World 6: lanterns along the path in the dusk */
   if (theme.lanterns) {
     lanterns = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.045, 0.06, 2.0, 6).translate(0, 1.0, 0), T.woodMat, 24); lanterns.castShadow = true; lanterns.frustumCulled = false; scene.add(lanterns); extra.push(lanterns);

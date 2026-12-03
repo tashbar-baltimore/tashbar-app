@@ -28,7 +28,7 @@ if (pi > 0) {
   const dir = path.resolve(process.argv[pi + 1] || path.join(HERE, 'preview')); fs.mkdirSync(path.join(dir, 'vendor'), { recursive: true });
   const kit = require(path.join(ROOT, 'web', 'games', 'build-games.js')).kitJs(), D = require(path.join(OUT, 'data.js'));
   /* every library picture the 3D game can ask for */
-  const want = Object.keys(D.art).filter((b) => /^dash-(run|moves|ride|camel|plaques|door-rooms|zeidy|stars|w\d|path|bridge-path|props|great-gate|open-w|fx|treasure)/.test(b) && !/^dash-w\db-|-near$|-sky-noon/.test(b)), art = {};
+  const want = Object.keys(D.art).filter((b) => /^dash-(run|moves|ride|camel|plaques|door-rooms|zeidy|stars|w\d|path|bridge-path|props|great-gate|open-w|fx|treasure|palace|chest-sheet|fortress-story|wall-(stone|red|wood)|gazelle|critters|birds|hawk)/.test(b) && !/^dash-w\db-(near|sky)|-near$|-sky-noon/.test(b)), art = {};
   want.forEach((b) => { const n = D.art[b] === 1 ? [b] : Array.from({ length: D.art[b] }, (_, i) => b + '-' + (i + 1)); n.forEach((x) => { const f = path.join(ROOT, 'art', 'pics', x + '.webp'); if (fs.existsSync(f)) art[x] = fs.readFileSync(f).toString('base64'); }); });
   /* the sounds a boy hears: the rebbe's recorded clips for every world that is ready, and the shared sound library the game uses (art/sounds) */
   const snd = {}, names = [].concat.apply([], D.worlds.filter((w) => D.clipsReady[w.id]).map((w) => D.clipsFor(w.id)));

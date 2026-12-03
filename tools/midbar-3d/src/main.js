@@ -4,8 +4,8 @@
 // Every button and piece of information on a screen is the app's button kit (kit.js = src/UiKit.html, window.TLK).
 // No line written or spoken to the boy is longer than 12 words (T below; tests/lib/midbar3d.js checks it).
 import * as THREE from 'three';
-import { initScene, resize, setQuality, setWorld, V, camera, renderer, composer, THEMES, LANE, rnd, COLLAPSE, theme } from './scene.js';
-import { P, R, steer, begin, titleMode, update, draw, makeWall, orbRibbon, rock, chests, arrive, setRunner, setFriends, curWall, shake, doorAt, WT, setLook } from './play.js';
+import { initScene, resize, setQuality, setWorld, V, camera, renderer, composer, THEMES, LANE, rnd, COLLAPSE, theme, areaB } from './scene.js';
+import { P, R, steer, begin, titleMode, update, draw, makeWall, orbRibbon, rock, flyer, chests, arrive, setRunner, setFriends, curWall, shake, doorAt, WT, setLook } from './play.js';
 import { AU } from './audio.js';
 import { chaseStart, chaseGate, chaseEnd, slideStart, slideEnd, nightStart, nightEnd, finaleStart } from './moments.js';
 import { artInit, ask, gotPic, whenAll, pics, joined, crop, cropUrl, pic } from './art.js';
@@ -23,7 +23,8 @@ export const T = {
   hear: 'Listen. Run through the door you hear.', hearW: 'Read the sign. Run through the door that says it.', look: 'Careful! Look-alikes. Find the one on the sign.',
   name: 'Read the sign. Run to its name or sound.', build: 'Build it piece by piece. One door at a time.', rule: 'Read the sign. Run to the group it belongs in.',
   mean: 'Read the sign. Run to what it means.', order: 'Run through the pieces in siddur order.',
-  blocked: 'Bonk! Not this door.', pickOne: 'Pick a door! Run left or right.', findRight: 'Find the right door to get through!', gotThrough: 'That’s it! Now you know it.',
+  ouch: { rock: 'Ouch! Steer around the rocks.', roll: 'Watch out for the tumbleweed!', critter: 'Oops! Go around the animals.', gazelle: 'Whoa! Wait for the gazelle!', crate: 'Bump! Go around the crates.' },
+    blocked: 'Bonk! Not this door.', pickOne: 'Pick a door! Run left or right.', findRight: 'Find the right door to get through!', gotThrough: 'That’s it! Now you know it.',
   storm1: 'A sandstorm is behind you! Right doors push it back!', stormHit: 'The storm caught you! Shake it off!', stormBlew: 'The storm blew away {n} light!',
   escape: 'The storm is surging! Read fast and RUN!', collapse: 'The bridge is falling! Read fast and RUN!', saved: 'You crossed! The bridge held!', escaped: 'You outran the storm! +3 light', escapeTry: 'Phew! Keep running!',
   chase: 'A boulder! Read fast and reach the cave!', chaseDone: 'Into the cave! The boulder crashed past!',
@@ -77,8 +78,11 @@ function save() { if (S.stand) return; const p = LE.pack(S.p); if (JSON.stringif
 function ev(G, e) { const it = D.items[e.id]; post({ t: 'ev', skill: 'KRI.DASH.' + G.world + '.' + e.id, item: G.kind + ':' + (it.he || it.name), ok: !!e.ok, first: !!e.first }); }
 /* English only, through the app's voice, one line at a time (never a Hebrew sound: those are only the rebbe's recordings) */
 const VQ = { q: [], busy: false, wait: {}, id: 0,
-  add(text) { if (!S.sound || S.stand) return; if (this.q.length > 2) this.q.shift(); this.q.push(text); this.go(); },
-  go() { if (this.busy) return; const x = this.q.shift(); if (!x) return; this.busy = true; const id = ++this.id; let done = false; const end = () => { if (done) return; done = true; this.busy = false; this.go(); };
+  add(text) { if (!S.sound || S.stand) return; const n = this.q.filter((x) => typeof x === 'string'); if (n.length > 2) this.q.splice(this.q.indexOf(n[0]), 1); this.q.push(text); this.go(); },
+  then(f) { if (!this.busy && !this.q.length) f(); else this.q.push(f); },   /* after the lines already waiting */
+  go() { if (this.busy) return; const x = this.q.shift(); if (!x) return; if (typeof x === 'function') { try { x(); } catch (e) { /* keep going */ } return this.go(); }
+    const left = AU.clipLeft(); if (left > 0) { this.q.unshift(x); this.busy = true; setTimeout(() => { this.busy = false; this.go(); }, left * 1000 + 150); return; }   /* never over the rebbe's voice */
+    this.busy = true; const id = ++this.id; let done = false; const end = () => { if (done) return; done = true; this.busy = false; this.go(); };
     this.wait[id] = end; setTimeout(end, Math.min(9000, 1800 + x.length * 80)); post({ t: 'say', id, text: x }); },
   clear() { this.q = []; } };
 const say = (t) => VQ.add(t);
@@ -104,6 +108,9 @@ const lightLeft = () => Math.max(0, (S.p.lt || 0) - (S.p.ls || 0));
 
 /* ---------------- boot ---------------- */
 function basicPics(rn) { return ['dash-plaques', 'dash-door-rooms', 'dash-camel-run', 'dash-ride-' + rn, 'dash-zeidy', 'dash-stars'].concat(RUNNERS.map((id) => 'dash-run-' + id), RUNNERS.map((id) => 'dash-moves-' + id)); }
+const AREA_B = { W1: 'The date grove!', W2: 'The canyon narrows!', W3: 'The waterfall gorge!', W4: 'The twilight ridge!', W5: 'The palm stream!', W6: 'The road of tents!' };
+const GATE_PICS = ['dash-wall-stone', 'dash-wall-red', 'dash-wall-wood', 'dash-critters', 'dash-gazelle-run', 'dash-hawk-fly', 'dash-birds'];   /* order 7: the walls (each gate a different look), the animals and birds */
+const PALACE_PICS = ['dash-palace-gateway', 'dash-palace-front', 'dash-treasure-room', 'dash-chest-sheet'];   /* order 9: the palace at the end of every run */
 function worldPics(wid) { const th = THEMES[wid], keys = { dunes: ['oasis'], springs: ['bridge', 'oasis'], camp: ['camp', 'oasis'] }[th.props] || [th.props], out = [th.sky, th.far, th.mid, th.dunes, th.path, 'dash-open-' + wid.toLowerCase()];
   keys.forEach((k) => (D.props[k] || []).forEach((p) => out.push(p.pic))); D.props.oasis.slice(0, 3).forEach((p) => out.push(p.pic)); D.props.camp.slice(0, 2).forEach((p) => out.push(p.pic)); if (+wid.slice(1) <= 3) out.push('dash-great-gate-' + wid.slice(1));
   return out.filter((x, i, a) => x && a.indexOf(x) === i && D.art[x]); }
@@ -140,7 +147,7 @@ function title() {
   say(S.focus ? T.titleCalm : T.title);
 }
 function worlds(again) {
-  if (!again && !S.stand) { const ops = D.worlds.map((w) => 'dash-open-' + w.id.toLowerCase()).filter((b) => D.art[b]); if (!ops.every((b) => pics(b))) whenAll(ops, 8000).then(() => { if (S.screen === 'worlds') worlds(true); }); }
+  if (!again && !S.stand) { const ops = D.worlds.map((w) => 'dash-open-' + w.id.toLowerCase()).concat(['dash-fortress-story']).filter((b) => D.art[b]); if (!ops.every((b) => pics(b))) whenAll(ops, 8000).then(() => { if (S.screen === 'worlds') worlds(true); }); }
   const tiles = D.worlds.map((w) => { const L = w.levels, done = L.filter((l) => LE.done(S.p, l.id)).length, open = LE.open(S.p, L[0].id), ok = playable(L[0].id), u = cropUrl('dash-open-' + w.id.toLowerCase(), [0, 0, 1920, 1080]);
     return '<button type="button" class="tlk tlk-tile m3-wt"' + (open && ok ? ' data-m3="world" data-id="' + w.id + '"' : ' disabled aria-disabled="true"') + '>' + (u ? '<i class="m3-wpic" style="background-image:url(' + u + ')"></i>' : '') + '<b>' + E(w.name) + '</b><span class="m3-row">' +
       (!ok ? K.pill('lock', T.soon) : !open ? K.pill('lock', '🔒 Locked') : wDone(w.id) ? K.pill('rank', '🏆 Complete') : K.pill('prog', done + ' of ' + L.length + ' done')) + '</span></button>'; }).join('');
@@ -155,7 +162,7 @@ function levels(wid) {
 /* ---------------- the story, and meeting new sounds ---------------- */
 /* the 3D game's own story: why there are walls in the midbar, and where they lead (HoS 2026-12-02) */
 const STORY3 = { W1: ['Long ago, the holy letters were hidden in a desert fortress.', 'Wall after wall of stone gates keeps them locked away.', 'Read each gate right, and its letter flies free!', 'Bring them all to the treasure chest in the Oasis Palace.', 'And find {f}! The storm blew him behind the Great Gate.'] };
-function storyScreen(w, go) { const zu = cropUrl('dash-zeidy', [512, 0, 512, 512]), r = rescueOf(w.id), lines = (STORY3[w.id] || w.story.concat(['Then carry every sound to the palace chest!'])).map((l) => String(l).replace('{f}', r.name || '')), op = cropUrl('dash-open-' + w.id.toLowerCase(), [0, 0, 1920, 1080]);
+function storyScreen(w, go) { const zu = cropUrl('dash-zeidy', [512, 0, 512, 512]), r = rescueOf(w.id), lines = (STORY3[w.id] || w.story.concat(['Then carry every sound to the palace chest!'])).map((l) => String(l).replace('{f}', r.name || '')), op = (w.id === 'W1' && cropUrl('dash-fortress-story')) || cropUrl('dash-open-' + w.id.toLowerCase(), [0, 0, 1920, 1080]);   /* World 1 tells the fortress story (order 9) */
   screen('<div class="m3-scr m3-veil"' + (op ? ' style="background-image:linear-gradient(rgba(40,16,0,.15),rgba(40,16,0,.45)),url(' + op + ')"' : '') + '><div class="m3-card">' + (zu ? '<img class="m3-zeidy" src="' + zu + '" alt="Zeidy Shlomo waves">' : '') + K.pill('subj', w.name) +
     lines.map((l) => '<p class="m3-line">' + E(l) + '</p>').join('') + '<div class="m3-row">' + K.main('Let’s go!', 'data-m3="story"') + '</div></div>' + toolsHtml() + '</div>', 'story');
   S.storyGo = go; lines.forEach(say); }
@@ -188,6 +195,7 @@ async function runScene(o) {
   closeCamp();   /* a run never starts under his camp */
   const lid = o.lid, wid = worldOf(lid), lv = D.level(lid);
   screen('<div class="m3-scr"><div class="m3-card"><p class="m3-line">Getting the path ready…</p></div></div>', 'loading');
+  if (!S.stand) ask(PALACE_PICS.concat(GATE_PICS, ['far', 'mid'].map((b) => 'dash-' + wid.toLowerCase() + 'b-' + b)));   /* the palace and the gate walls come while he runs */
   const fr = o.place ? [] : freed(); if (!S.stand) await Promise.all([whenAll(['dash-ride-' + S.rn].concat(fr.map((id) => 'dash-run-' + id)), 4000), whenAll(['dash-run-' + S.rn], 30000)]);
   await goWorld(wid); setRunner(S.rn, D); setFriends(fr); applyLook(); const badges0 = badgesHave();
   const focus = S.focus && !o.place, stormOn = !focus && !o.place && !o.fix;
@@ -231,8 +239,7 @@ function nextGate(gap) {
   if (RC.n === 1 && RC.stormOn && !S.p.st1) { S.p.st1 = 1; tip(T.storm1); say(T.storm1); }
   RC.cur = G; const parts = G.parts || [{ choices: G.choices }], z0 = P.z - (gap || (RC.esc ? GAPS[RC.esc.kind] || 34 : 62)) * (RC.esc ? 1 : 0.6 + 0.4 * Math.min(1, R.base / 13.5)),   /* slower speeds: doors a little closer, so he never runs long with nothing to do */ gold = G.phase === 'gold' || G.phase === 'boss', boss = G.phase === 'boss';
   const great = boss && +RC.wid.slice(1) <= 3 ? +RC.wid.slice(1) : 0;
-  const shuffle = !RC.esc && !RC.place && !RC.focus && !RC.fix && !G.glow && G.step >= 3 && !G.parts && G.choices.length === 3 && rnd() < 0.4;
-  G.walls = parts.map((pt, k) => { const w = makeWall({ z: z0 - k * (RC.esc && RC.esc.kind === 'leap' ? 34 : 26), choices: pt.choices.map((c) => ({ id: c.id, he: c.he, label: c.label, right: c.right })), prompt: k === 0 ? promptOf(G) : { text: 'Piece ' + (k + 1) }, glow: false, gold, boss, great: k === 0 && !(RC.esc && STYLE[RC.esc.kind]) ? great : 0, shuffle,
+  G.walls = parts.map((pt, k) => { const w = makeWall({ z: z0 - k * (RC.esc && RC.esc.kind === 'leap' ? 34 : 26), choices: pt.choices.map((c) => ({ id: c.id, he: c.he, label: c.label, right: c.right })), prompt: k === 0 ? promptOf(G) : { text: 'Piece ' + (k + 1) }, glow: false, gold, boss, great: k === 0 && !(RC.esc && STYLE[RC.esc.kind]) ? great : 0,   /* the doors never swap places (HoS 2026-12-03) */ look: gateLook(),
     style: RC.esc ? STYLE[RC.esc.kind] : undefined, night: !!(RC.esc && RC.esc.kind === 'night') });
     w.G = G; w.part = k; w.magnet = false; return w; });   /* no glowing door and no pull to the right one (HoS 2026-12-02: "take the glow away"): he finds every door himself */
   if (G.parts) G.walls.forEach((w, k) => { if (k) w.spec.prompt = promptOf(G); });
@@ -241,14 +248,20 @@ function nextGate(gap) {
   RC.lastLane = P.lane; G.built = '';
   const kk = D.items[G.item] && D.items[G.item].kind === 'order' ? 'order' : G.kind, first = !RC.seenKind[kk]; RC.seenKind[kk] = 1;
   const line = (kk === 'hear' || kk === 'look') && needClip(G) ? T.hearW : T[kk]; tip(line); if (first || RC.focus) say(line);
-  if (G.prompt && G.prompt.clip) AU.clip(G.prompt.clip);
+  /* one voice at a time (HoS 2026-12-03: "the voice is a little bit double"): the new sound waits for the English line and for the last sound to end */
+  if (G.prompt && G.prompt.clip) { const c = G.prompt.clip; VQ.then(() => { if (RC && RC.cur === G && !G.answered) AU.clip(c); }); }
   hud();
 }
+/* each gate a different look, stronger as he goes (HoS 2026-12-03): a wooden fence, a plain wall, a sandstone wall with battlements, red rock,
+   then a fortress with towers; never the same look twice in a row */
+const LOOKS = [{ pic: 'dash-wall-wood' }, { pic: '' }, { pic: 'dash-wall-stone' }, { pic: 'dash-wall-wood', towers: 1 }, { pic: 'dash-wall-red' }, { pic: 'dash-wall-stone', towers: 1 }, { pic: 'dash-wall-red', towers: 1 }, { pic: '', towers: 1 }];
+function gateLook() { if (!RC || RC.esc || RC.place) return null; const f = Math.min(1, RC.n / Math.max(6, RC.total)), at = Math.min(LOOKS.length - 1, Math.floor(f * LOOKS.length + (RC.n % 2) * 0.6));
+  let k = at; if (k === RC.lookK) k = Math.min(LOOKS.length - 1, k + 1) === k ? k - 1 : k + 1; RC.lookK = k; return LOOKS[k]; }
 /* the HOOKS: what each door means (play.js calls these) */
 const LOG = [];   /* what happened, for the tests */
 const HOOKS = {
   near(w) { if (w.part === 0) findShow(w.G); },
-  close(w) { const G = w.G; if (w.part === 0 && G && !G.answered && G.prompt && G.prompt.clip) AU.clip(G.prompt.clip); },
+  close(w) { const G = w.G; if (w.part === 0 && G && !G.answered && G.prompt && G.prompt.clip && !VQ.busy) AU.clip(G.prompt.clip, { fresh: 4 }); },   /* once more near the doors, unless he just heard it */
   wait() { const d = document.createElement('div'); d.id = 'go'; d.innerHTML = K.main('Go', 'data-m3="go"'); if (!document.getElementById('go')) UI.appendChild(d); tip(T.focusGo); },
   go() { const g = document.getElementById('go'); if (g) g.remove(); },
   right(w, d) { const G = w.G; if (!RC) return; G.built = (G.built || '') + (G.parts ? (G.built && D.items[G.item].kind === 'order' ? ' ' : '') + String(d.c.he || '').replace('◌', '') : '');
@@ -264,7 +277,8 @@ const HOOKS = {
   bump(w, d) { if (w.style === 'ledges') { pop('💦 ' + T.splash); return; } if (!d) { tip(T.pickOne); pop(T.pickOne); say(T.pickOne); } else pop('😖 ' + T.blocked); },
   up(w) { if (w && w.tried) LOG.push({ k: 'shut', item: w.G && w.G.item, shut: !!w.tried.shut, cleared: w.cleared }); },
   orb() { if (!RC) return; RC.pts++; hud(); },
-  rock(k) { if (!RC) return; if (k === 'jump' || k === 'smash') { RC.pts += k === 'smash' ? 1 : 2; hud(); } else if (RC.stormOn) R.storm = Math.min(0.97, R.storm + 0.1); },
+  rock(k, kind) { if (!RC) return; if (k === 'jump' || k === 'smash') { RC.pts += k === 'smash' ? 1 : 2; hud(); return; } if (RC.stormOn) R.storm = Math.min(0.97, R.storm + 0.1);
+    const t = T.ouch[kind] || T.ouch.rock; pop('😖 ' + t); if (!RC.ouch) { RC.ouch = 1; say(t); } },
   chest(c) { if (!RC) return; if (c.right) { RC.pts += 5; pop('🎁 ' + T.chestRight); } else pop('🎁 ' + T.chestWrong); tip(''); hud(); },
   camp() { if (RC && !RC.ended && R.camp && !R.ended) { R.ended = true; endRun(); } },
 };
@@ -297,9 +311,16 @@ function afterGate(ok, second) {
   if (RC.esc && RC.esc.done >= RC.esc.need) { const es = RC.esc; RC.esc = null; RC.escDone = true; momentEnd(es); gap = es.kind === 'chase' ? 84 : 70; }
   if (RC.chestDue && !RC.esc) { RC.chestDue = false; if (chestRead(P.z - 30)) gap = 82; }
   else if (!RC.focus && !RC.place && !RC.esc && rnd() < 0.7) orbRibbon(P.z - 16);
-  if (!RC.focus && !RC.place && !RC.fix && !RC.esc && !S.reduce && rnd() < 0.55 && gap < 80) rock(P.z - 36, Math.floor(rnd() * 3));
+  if (!RC.focus && !RC.place && !RC.fix && !RC.esc && !S.reduce && gap < 80) dangers();
+  if (!RC.areaB && !RC.place && RC.total >= 8 && RC.n >= Math.floor(RC.total / 2) && areaB(RC.wid)) { RC.areaB = 1; const nm = AREA_B[RC.wid]; if (nm) pop('🌄 ' + nm); }
   hud(); nextGate(gap);
 }
+/* dangers between the gates (HoS 2026-12-03), more and more kinds as he goes; one lane is always free */
+const DANGER = { W1: ['rock', 'critter', 'roll', 'gazelle', 'crate'], W2: ['rock', 'roll', 'critter', 'gazelle'], W3: ['crate', 'rock'], W4: ['roll', 'critter', 'gazelle', 'rock'], W5: ['rock', 'critter', 'gazelle', 'crate'], W6: ['crate', 'rock', 'critter', 'roll', 'gazelle'] };
+function dangers() { const n = RC.n, kinds = (DANGER[RC.wid] || DANGER.W1).slice(0, 2 + Math.floor(n / 3)), k = kinds[Math.floor(rnd() * kinds.length)];
+  if (n >= 1 && rnd() < (n < 4 ? 0.55 : 0.85)) { const a = Math.floor(rnd() * 3); rock(P.z - 30, a, k);
+    if (n >= 7 && k !== 'gazelle' && rnd() < 0.5) rock(P.z - 40, (a + 1 + Math.floor(rnd() * 2)) % 3, kinds[Math.floor(rnd() * kinds.length)] === 'gazelle' ? 'rock' : kinds[Math.floor(rnd() * kinds.length)]); }
+  if (!S.reduce && rnd() < 0.3) flyer(rnd() < 0.5 ? 'hawk' : 'birds'); }
 function chestRead(z) { const lv = D.level(RC.lid), pool = (lv ? lv.items : []).concat(D.order).filter((i, k, a) => a.indexOf(i) === k && LE.met(S.p, i) && LE.reachable(RC.lid, i) && ['letter', 'syl', 'word'].indexOf(D.items[i].kind) >= 0);
   if (!pool.length) return false; const id = pool[Math.floor(rnd() * Math.min(pool.length, 12))], G = LE.gate(S.p, RC.lid, id, 3, { kind: 'hear' }); if (!G.choices || G.choices.length < 3 || !LE.fair(G)) return false;
   chests(z, LE.shuffle(G.choices, Math.random).map((c) => ({ he: D.items[c.id].he, right: !!c.right }))); const said = (G.prompt && G.prompt.text) || D.items[id].name; tip('🎁 ' + T.chestRead + ' ' + said + '!'); if (G.prompt && G.prompt.clip) AU.clip(G.prompt.clip); return true; }
@@ -321,7 +342,8 @@ function finishRun() { if (!RC || RC.arriving) return; RC.arriving = true; findH
 /* the Oasis Palace at the end of the walls: the letters he freed fly into the treasure chest, then the end screen */
 function palace() { const rc = RC; if (!rc) return; const hd = document.getElementById('hud'); if (hd) hd.innerHTML = ''; R.walls.forEach((w) => { if (!w.cleared) { w.cleared = true; w.grp.visible = false; } }); AU.windOff(); R.storm = 0; LOG.push({ k: 'palace', ev: 'start' });
   const letters = rc.got.map((i) => D.items[i]).filter((it) => it && it.he && it.kind !== 'order').map((it) => it.he.replace('◌', ''));
-  finaleStart('palace', { D, letters, ride: true, reduce: S.reduce, say: (k) => { const t = T[k]; if (t) { banner(t, 1); say(t); } } }, () => { LOG.push({ k: 'palace', ev: 'end' }); if (RC !== rc) return; R.ended = true; endRun(); }); }
+  whenAll(S.stand ? [] : PALACE_PICS, 2500).then(() => { if (RC !== rc) return;
+  finaleStart('palace', { D, letters, wid: rc.wid, ride: true, reduce: S.reduce, say: (k) => { const t = T[k]; if (t) { banner(t, 1); say(t); } } }, () => { LOG.push({ k: 'palace', ev: 'end' }); if (RC !== rc) return; R.ended = true; endRun(); }); }); }
 function endRun() {
   const rc = RC; if (!rc) return; R.mode = 'end'; R.on = false; R.endT = 0; R.gold = 0.9; if (!AU.lib('done')) AU.fanfare(); AU.lib('sayDone', 1.1); AU.windOff(); findHide(); tip('');
   if (rc.place) { rc.src.finish(); save(); const lid = LE.current(S.p); setTimeout(() => { screen('<div class="m3-scr"><div class="m3-card"><p class="m3-line">' + E(T.placed) + '</p><div class="m3-row">' + K.pill('subj', worldObj(worldOf(lid)).name + ' · ' + D.level(lid).title) + '</div><div class="m3-row">' + (playable(lid) ? K.main(WORDS.start || 'Start', 'data-m3="play"') : '') + K.quiet('🌍 Worlds', 'data-m3="worlds"') + '</div></div>' + toolsHtml() + '</div>', 'placed'); say(T.placed); }, 1500); RC = null; return; }
@@ -527,7 +549,7 @@ function runTick(dt) {
   if (RC.stormOn && RC.n > 0 && RC.phase !== T.gold && RC.phase !== T.boss && !R.ended && !RC.arriving && !(RC.esc && RC.esc.kind !== 'storm')) { R.storm = Math.min(1, R.storm + dt * (RC.esc ? 0.05 : 0.035)); if (R.storm >= 1) stormHit(); const sk = Math.round(R.storm * 5); if (sk !== RC.sk) { RC.sk = sk; hud(); } }
   AU.wind(RC.stormOn ? R.storm : 0.1);
   if (COLLAPSE.on) { const want = P.z + (P.fall > 0 ? 6 : 2.6); COLLAPSE.z = want > COLLAPSE.z ? want : Math.max(want, COLLAPSE.z - dt * 18); if (Math.random() < dt * 2.5) { AU.creak(); if (Math.random() < 0.4) AU.thud(); } if (!S.reduce && Math.random() < dt * 3) shake(0.12); }
-  const w = curWall(); if (w && w.G && !w.quick && !RC.focus) { const dist = P.z - (w.z + WT / 2), r = w.doors.find((d) => d.right); if (dist > 28 && dist < 34 && r && P.lane === r.lane && w.part === 0 && !w.spec.shuffle) w.quick = 1; }
+  const w = curWall(); if (w && w.G && !w.quick && !RC.focus) { const dist = P.z - (w.z + WT / 2), r = w.doors.find((d) => d.right); if (dist > 28 && dist < 34 && r && P.lane === r.lane && w.part === 0) w.quick = 1; }
   if (RC.combo && RC.combo % 5 === 0 && RC.slowAt !== RC.combo && !S.reduce && !RC.focus) { RC.slowAt = RC.combo; R.slowT = 0.9; }
 }
 /* the self-playing boy (tests and the preview only): R = right door, W = a wrong door first */
@@ -537,9 +559,11 @@ function autopilot() {
   if (w && w.z > P.z - 40) { const G = w.G, idx = G ? RC && RC.n : 0, plan = TEST.autoPlan[idx] || 'R', r = w.doors.find((d) => d.right);
     if (plan === 'W' && !G.answered) { const o = w.doors.find((d) => !d.right); want = o ? o.lane : r.lane; } else want = r ? r.lane : 1; if (R.wait) steer(0); }
   else { const c = R.chests.find((q) => !q.done && q.z < P.z && q.z > P.z - 30 && q.c.right); if (c) want = c.lane; else { const o = R.orbs.find((q) => !q.got && q.z < P.z - 3 && q.z > P.z - 26); if (o) want = o.x < -LANE / 2 ? 0 : o.x > LANE / 2 ? 2 : 1; } }
-  const rk = R.rocks.find((q) => !q.hit && q.z < P.z - 1 && q.z > P.z - 6 && Math.abs(q.x - P.x) < 1.2); if (rk && !P.air && rk.z > P.z - 4.4) steer(0);
+  const near = (l) => R.rocks.some((q) => !q.hit && !q.cross && q.z < P.z - 1 && q.z > P.z - 12 && laneOf3(q.x) === l);   /* the test boy steers around the dangers too */
+  if (near(want == null ? P.lane : want)) { const f = [1, 0, 2].find((l) => !near(l)); if (f != null) want = f; }
   if (want != null && P.lock < 0) { if (want < P.lane) steer(-1); else if (want > P.lane) steer(1); }
 }
+const laneOf3 = (x) => (x < -1.3 ? 0 : x > 1.3 ? 2 : 1);
 addEventListener('resize', () => { if (renderer) resize(); });
 
 /* ---------------- for the tests and the preview (made-up boys only) ---------------- */
