@@ -108,7 +108,8 @@
     t4: { goal: 'Light every lamp: win back every lock you missed.', say: ['The Reading Room is dark. Each word has a clue beside it.', 'Use the clue. Any lock you miss comes back. Light every lamp!'], wall: ['#2f5a46', '#8fbf9e'], glow: '#ffe08a', metal: ['#c9a24a', '#6e5420'] },
     t5: { goal: 'Every mirror shines: 10 in a row.', say: ['Twin locks want the same meaning. Mirror locks want the opposite.', 'Read the sign every time. Ten in a row makes every mirror shine.'], wall: ['#4a6a90', '#cfe2f4'], glow: '#e8f6ff', metal: ['#b8c8da', '#5a6e88'] },
     t6: { goal: 'Set 8 gears: get 8 different roots right.', say: ['The great clock! Every root you know sets one gear.', 'Set the gears, and the clock of the Tower ticks again.'], wall: ['#6a5020', '#e6c46a'], glow: '#fff0b0', metal: ['#e0b84a', '#8a6414'] },
-    done: { say: ['The great clock ticks again. Every room is awake!', 'Come back to keep your keys bright.'] }
+    t7: { goal: 'Light the lantern: win back every lock you missed.', say: ['The Lantern Room, at the very top. The hardest words live here.', 'Read the clues. Win back every lock you miss, and the lantern shines over the city.'], wall: ['#3a3f6a', '#a9b0e0'], glow: '#fff3c4', metal: ['#d8c27a', '#6e5a20'] },
+    done: { say: ['The lantern shines and the great clock ticks. Every room is awake!', 'Come back to keep your keys bright.'] }
   };
   /* the room's own twist, counted from his answers (never takes a lock away, never slows him, no timer) */
   var T = null;
@@ -136,7 +137,7 @@
     var c = T.ch, s = R.streak || 0;
     if (c === 't2') return TLK.pill('rank', T.lamp ? 'Lamp lit!' : 'Lamp: ' + Math.min(s, 5) + ' of 5');
     if (c === 't3') return TLK.pill('rank', T.gear ? 'The big gear turns!' : 'Gear: ' + Math.min(s, 8) + ' of 8');
-    if (c === 't4') return TLK.pill('rank', darkLeft() ? 'Dark lamps: ' + darkLeft() : T.fixed ? 'Every lamp lit' : 'Lamps: all lit so far');
+    if (c === 't4' || c === 't7') return TLK.pill('rank', darkLeft() ? 'Dark lamps: ' + darkLeft() : T.fixed ? 'Every lamp lit' : 'Lamps: all lit so far');
     if (c === 't5') return TLK.pill('rank', T.shine ? 'Every mirror shines!' : 'Mirrors: ' + Math.min(s, 10) + ' of 10');
     if (c === 't6') return TLK.pill('rank', 'Gears set: ' + Math.min(rootsSet(), 8) + ' of 8');
     return '';
@@ -155,7 +156,7 @@
       if (c === 't1' && done) out.push(T.firstKey + ' of ' + sum.need + ' locks opened with the first key!');
       if (c === 't2') out.push(T.lamp ? 'The scribe’s lamp is lit!' : 'Best run: ' + T.best + '. Five in a row lights the lamp.');
       if (c === 't3') out.push(T.gear ? 'The big gear turns! ' + T.best + ' keys in a row.' : 'Best run: ' + T.best + '. Eight in a row turns the gear.');
-      if (c === 't4') out.push(!darkLeft() ? 'Every lamp is lit' + (T.fixed ? ': you won back ' + T.fixed + (T.fixed === 1 ? ' lock' : ' locks') + '!' : '!') : darkLeft() + (darkLeft() === 1 ? ' lamp is' : ' lamps are') + ' still dark. Win them back next round.');
+      if (c === 't4' || c === 't7') out.push(!darkLeft() ? 'Every lamp is lit' + (T.fixed ? ': you won back ' + T.fixed + (T.fixed === 1 ? ' lock' : ' locks') + '!' : '!') : darkLeft() + (darkLeft() === 1 ? ' lamp is' : ' lamps are') + ' still dark. Win them back next round.');
       if (c === 't5') out.push(T.shine ? 'Every mirror shines! ' + T.best + ' in a row.' : 'Best run: ' + T.best + '. Ten in a row makes every mirror shine.');
       if (c === 't6') out.push(rootsSet() >= 8 ? 'You set ' + rootsSet() + ' gears. The clock ticks!' : 'Gears set: ' + rootsSet() + '. Eight sets the clock ticking.');
     }
@@ -223,7 +224,7 @@
     for (var j = 1; j < 5; j++) { var y = fy + (V.h - fy) * Math.pow(j / 5, 1.6); X.beginPath(); X.moveTo(0, y); X.lineTo(V.w, y); X.stroke(); }
     var c = V.ch;   /* each room's own back wall */
     if (c === 't1' || c === 't5') arches(c === 't5');
-    else if (c === 't2' || c === 't4') shelves(c === 't2');
+    else if (c === 't2' || c === 't4' || c === 't7') shelves(c === 't2');
     else gears();
     /* sun through a high window, from the upper right */
     var lg = X.createRadialGradient(V.w * 0.92, -V.h * 0.05, 10, V.w * 0.92, -V.h * 0.05, V.h * 1.1); lg.addColorStop(0, 'rgba(255,240,200,.45)'); lg.addColorStop(1, 'rgba(255,240,200,0)'); X.fillStyle = lg; X.fillRect(0, 0, V.w, V.h);

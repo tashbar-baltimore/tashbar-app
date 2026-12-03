@@ -43,6 +43,11 @@ function server() {
     });
   });
   if (bad.length) f(bad.slice(0, 6).join('; '));
+  /* B11: the doors follow the ladder (src/Placement.js), never a later rung before an earlier one */
+  const LAD = (fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'Placement.js'), 'utf8').match(/"READ\.[A-Z]+\.L\d\d\.\d\d"/g) || []).map(x => x.slice(1, -1));
+  const pos = L.map(l => LAD.indexOf(l.skill));
+  if (pos.some(i => i < 0)) f('every door names a real ladder rung (missing: ' + L.filter((l, i) => pos[i] < 0).map(l => l.id + ' ' + l.skill).join(', ') + ')');
+  else if (pos.some((p, i) => i && p < pos[i - 1])) f('the doors must follow the ladder order of src/Placement.js (out of order: ' + L.filter((l, i) => i && pos[i] < pos[i - 1]).map(l => l.id + ' ' + l.skill).join(', ') + ')');
   if (n < 350) f('The Word Tower should have every door full (got ' + n + ' locks)');
   if (ev('gcRight_(GC_GAMES.tower, "T1", ["The dog _ big.", "was", "saw", "as", ""])') !== null || ev('gcRight_(GC_GAMES.tower, "T1", ' + JSON.stringify(L.find(l => l.id === 'P1').items[0]) + ')') !== null) f('a lock that is not in its door must be refused');
   const M = ev('GC_GAMES.tower.masters'), ids = L.map(l => l.id);
@@ -64,7 +69,7 @@ function server() {
   setDay('2026-12-03');
   const k1 = res('gcMine', B.token, 'TESTGT02', 'tower'); if (!k1 || k1.ok !== false || k1.why !== 'k1') f('a Grade 1 boy must be refused');
   const m0 = res('gcMine', A.token, SID, 'tower');
-  if (!m0 || !m0.ok || m0.cur !== 'T1' || m0.placed || m0.levels.length !== 16 || m0.target !== 5000 || (m0.chapters || []).length !== 6) f('a new Grade 5 boy: cur T1, not placed, 16 doors in 6 rooms, a 5 second goal (got ' + JSON.stringify(m0 && { cur: m0.cur, n: m0.levels && m0.levels.length, t: m0.target, e: m0.error }) + ')');
+  if (!m0 || !m0.ok || m0.cur !== 'L1' || m0.placed || m0.levels.length !== 16 || m0.target !== 5000 || (m0.chapters || []).length !== 7) f('a new Grade 5 boy: cur L1, not placed, 16 doors in 7 rooms, a 5 second goal (got ' + JSON.stringify(m0 && { cur: m0.cur, n: m0.levels && m0.levels.length, t: m0.target, e: m0.error }) + ')');
   let NOW = Date.parse('2026-12-03T15:00:00Z'); vm.runInContext('gcNow_ = function () { return globalThis.__gcNow; };', rt.ctx);
   const tick = ms => { NOW += ms; vm.runInContext('globalThis.__gcNow = ' + NOW, rt.ctx); }; tick(0);
   const start = () => { const r = res('gcStart', A.token, SID, 'tower'); tick(600000); return r && r.id; };
@@ -90,7 +95,7 @@ function server() {
   /* 7. evidence rows under the skill, phase game */
   const evRows = bk.tabs.MS_Evidence ? bk.tabs.MS_Evidence.rows.filter(r => r[1] === SID && r[3] === 'game') : [];
   if (evRows.length < 60 || !evRows.some(r => r[2] === 'READ.VOC.L03.01') || !evRows.some(r => r[2] === 'READ.FLU.L02.01')) f('every answer is an evidence row under its door\'s skill (got ' + evRows.length + ')');
-  if (!fails.length) oks.push('word tower (server): ' + n + ' locks in 16 doors, each with one right key on its ring; placement pays nothing; 20 keys pay $4.00; wrong keys pay nothing; two strong days master un- and re- (READ.VOC.L03.01); evidence under each skill');
+  if (!fails.length) oks.push('word tower (server): ' + n + ' locks in 16 doors, each with one right key on its ring; placement pays nothing; 20 keys pay $4.00; wrong keys pay nothing; two strong days master un- and re- (READ.VOC.L03.01); evidence under each skill; the doors follow the ladder order');
   return { fails, oks };
 }
 
@@ -115,7 +120,7 @@ async function page(pg) {
           if (k === 'gcMine') return okf && okf(JSON.parse(JSON.stringify(V)));
           if (k === 'gcStart') return okf && okf({ ok: true, id: 'rtest' + Math.random().toString(36).slice(2, 10) });
           if (k === 'gcSave') { const R0 = a[3]; out.saves.push(R0);
-            if (R0.mode === 'place') { setState('T1', 'placed'); V.cur = 'T2'; V.placed = true; return okf && okf({ ok: true, paid: [], cents: 0, placedNow: ['T1'], cur: 'T2', levels: V.levels, today: V.today, boss: {}, masteredSkills: [] }); }
+            if (R0.mode === 'place') { setState('L1', 'placed'); V.cur = 'T1'; V.placed = true; return okf && okf({ ok: true, paid: [], cents: 0, placedNow: ['L1'], cur: 'T1', levels: V.levels, today: V.today, boss: {}, masteredSkills: [] }); }
             const right = R0.answers.filter(x => { const l = V.levels.find(y => y.id === x.lv); return x.g === x.d[AT[l.op]]; }).length; V.today.cents += right * 10;
             return okf && okf({ ok: true, paid: [{ why: 'right answer', cents: right * 10 }], cents: right * 10, qualified: true, newBest: false, best: 3000, mastered: [], built: R0.lv, cur: 'L1', levels: V.levels, today: V.today, boss: {}, masteredSkills: [], balance: 20 });
           }
@@ -136,9 +141,9 @@ async function page(pg) {
         if (!/Find my door/.test(Q('#tlg [data-tlg="go"]').textContent)) bad('the opening button says "Find my door"');
         if (golds() !== 1) bad('the opening has exactly one gold button (got ' + golds() + ')');
         if (!Q('#tlg canvas')) bad('the world (a canvas) is missing');
-        /* 2. placement: T1 right twice, then T2 wrong twice -> his tower starts at T2 */
+        /* 2. placement: L1 right twice, then T1 wrong twice -> his tower starts at T1 */
         tap('[data-tlg="go"]'); await waitFor(() => TLGAME.state() && TLGAME.state().round);
-        for (let i = 0; i < 4; i++) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && TLGAME.state().screen === 'play'); const R = TLGAME.state().round; if (!R) break; await sleep(480); pickKey(R.item.lv === 'T1' ? R.item.a : wrongOf(R)); await sleep(R.item.lv === 'T1' ? 400 : 2400); }
+        for (let i = 0; i < 4; i++) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && TLGAME.state().screen === 'play'); const R = TLGAME.state().round; if (!R) break; await sleep(480); pickKey(R.item.lv === 'L1' ? R.item.a : wrongOf(R)); await sleep(R.item.lv === 'L1' ? 400 : 2400); }
         if (!(await waitFor(() => Q('#tlg [data-tlg="play"]'), 6000))) bad('after placement the map with its Open button must show');
         const pl = out.saves.find(x => x.mode === 'place'); if (!pl || pl.answers.length !== 4) bad('placement must save its 4 answers (got ' + JSON.stringify(pl && pl.answers.length) + ')');
         /* 3. the map: the Tower, Reb Shimon's moment, the goal, the keys on his ring, one gold button, no bridge words */
@@ -146,7 +151,7 @@ async function page(pg) {
         if (!Q('#tlg svg.tw-tower')) bad('the map must show the Tower');
         if (!/Reb Shimon/.test(mapTxt) || !/Goal:/.test(mapTxt) || !/Keys on your ring: 0 of 16/.test(mapTxt)) bad('the map shows Reb Shimon\'s moment, the room\'s goal and the keys on his ring (got "' + mapTxt.replace(/\s+/g, ' ').slice(0, 200) + '")');
         if (/bridge|stone/i.test(mapTxt)) bad('the map must not talk about bridges or stones');
-        if (!/^Open: Snap words 2/.test(Q('#tlg [data-tlg="play"]').textContent.trim())) bad('the map must offer the next door, Snap words 2');
+        if (!/^Open: Snap words 1/.test(Q('#tlg [data-tlg="play"]').textContent.trim())) bad('the map must offer the next door, Snap words 1');
         if (golds() !== 1) bad('the map has exactly one gold button (got ' + golds() + ')');
         /* 4. a round: key tiles, How to do it, one miss (the right key and why), then 20 locks */
         tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');

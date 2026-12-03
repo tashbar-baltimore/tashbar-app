@@ -298,22 +298,22 @@ GT_BANK.R3 = (function () {
   var AT = { gap: 1, part: 2, clue: 1, twin: 2, root: 2, rootw: 1 };
   function bank(id) { return function () { return GT_BANK[id].map(function (d) { return d.slice(); }); }; }
   var L = [
+    { id: 'L1', ch: 't1', op: 'gap', skill: 'READ.PHON.L02.04', name: 'Word endings' },
     { id: 'T1', ch: 't1', op: 'gap', skill: 'READ.FLU.L02.01', name: 'Snap words 1' },
     { id: 'T2', ch: 't1', op: 'gap', skill: 'READ.FLU.L02.01', name: 'Snap words 2' },
-    { id: 'L1', ch: 't2', op: 'gap', skill: 'READ.PHON.L02.04', name: 'Word endings' },
     { id: 'L2', ch: 't2', op: 'gap', skill: 'READ.PHON.L03.03', name: 'Silent letters, soft c and g' },
     { id: 'P1', ch: 't3', op: 'part', skill: 'READ.VOC.L03.01', name: 'un- and re-' },
     { id: 'P2', ch: 't3', op: 'part', skill: 'READ.PHON.L04.01', name: 'dis-, mis-, pre-, non-, over-' },
     { id: 'P3', ch: 't3', op: 'part', skill: 'READ.PHON.L04.01', name: '-ful, -less, -er, -ly, -able, -ness' },
     { id: 'V1', ch: 't4', op: 'clue', skill: 'READ.VOC.L04.01', name: 'Clue words 1' },
     { id: 'V2', ch: 't4', op: 'clue', skill: 'READ.VOC.L04.01', name: 'Clue words 2' },
-    { id: 'V3', ch: 't4', op: 'clue', skill: 'READ.VOC.L08.02', name: 'Clue words 3' },
     { id: 'S1', ch: 't5', op: 'twin', skill: 'READ.VOC.L05.01', name: 'Same meaning' },
     { id: 'S2', ch: 't5', op: 'twin', skill: 'READ.VOC.L05.01', name: 'Opposites' },
     { id: 'S3', ch: 't5', op: 'twin', skill: 'READ.VOC.L05.01', name: 'Same or opposite' },
     { id: 'R1', ch: 't6', op: 'root', skill: 'READ.VOC.L06.01', name: 'Roots 1' },
     { id: 'R2', ch: 't6', op: 'root', skill: 'READ.VOC.L06.01', name: 'Roots 2' },
-    { id: 'R3', ch: 't6', op: 'rootw', skill: 'READ.VOC.L06.01', name: 'Find the root' }
+    { id: 'R3', ch: 't6', op: 'rootw', skill: 'READ.VOC.L06.01', name: 'Find the root' },
+    { id: 'V3', ch: 't7', op: 'clue', skill: 'READ.VOC.L08.02', name: 'Hard clue words' }   /* the ladder's last rung here (Context Master, Grades 7-8): after the roots (B11) */
   ];
   L.forEach(function (x) { x.items = bank(x.id); });
   var OP = {}; L.forEach(function (x) { OP[x.id] = x.op; });
@@ -323,7 +323,7 @@ GT_BANK.R3 = (function () {
     levels: L,
     chapters: [
       { id: 't1', name: 'The Gate Hall' }, { id: 't2', name: 'The Scribe’s Room' }, { id: 't3', name: 'The Workshop' },
-      { id: 't4', name: 'The Reading Room' }, { id: 't5', name: 'The Hall of Mirrors' }, { id: 't6', name: 'The Clock Room' }
+      { id: 't4', name: 'The Reading Room' }, { id: 't5', name: 'The Hall of Mirrors' }, { id: 't6', name: 'The Clock Room' }, { id: 't7', name: 'The Lantern Room' }
     ],
     answer: function (lv, d) { var k = AT[OP[lv]]; return k == null || !d || d[k] == null ? null : String(d[k]); },
     target: function (grade) { return grade != null && grade <= 3 ? 6000 : grade != null && grade <= 5 ? 5000 : 4500; },
