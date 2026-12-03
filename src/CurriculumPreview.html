@@ -77,7 +77,7 @@
 #cp .cp-fb{background:#0EA5E9;color:#fff;padding:5px 10px;font-size:13px}
 @media(max-width:560px){#cpF .farr{width:38px;height:38px}#cpF .fphone{width:calc(100vw - 96px);border-radius:24px;padding:8px}}
 </style>
-<div id="cp"><header><button class="cp-hb cp-navt" id="cpNav">☰ Subjects</button><h1>📚 Curriculum Preview <small id="cpWho"></small></h1><button class="cp-hb" id="cpStaff">← Staff screen</button></header>
+<div id="cp"><header><button class="cp-hb cp-navt" id="cpNav">☰ Subjects</button><h1>📚 Curriculum Preview <small id="cpWho"></small></h1><button class="cp-hb" id="cpHub" onclick="if(window.TL_HUB)TL_HUB.open()">🧭 Tashbar Learning</button><button class="cp-hb" id="cpStaff">← Staff screen</button></header>
 <div class="cp-wrap"><nav id="cpN"></nav><main id="cpM"><div class="cp-empty">Loading every lesson... this takes a few seconds the first time.</div></main></div></div>
 <button id="cpBack">← Back to staff view</button>
 <div id="cpF" role="dialog" aria-modal="true" aria-label="Full lesson preview"><div class="fh"><b id="cpFt"></b><button class="fx" id="cpFk">▶ Try it as a kid</button><button class="fx" id="cpFx">✕ Close</button></div><div class="fst"><button class="farr" id="cpFp" aria-label="Previous">◀</button><div class="fphone"><div class="fscr" id="cpFs"></div></div><button class="farr" id="cpFn" aria-label="Next">▶</button></div><div class="fn" id="cpFb"></div></div>
@@ -239,14 +239,20 @@
  document.getElementById('cpFk').onclick=function(){ document.getElementById('cpF').style.display='none'; if(F.id) kid(F.id); };
  document.addEventListener('keydown',function(e){ if(document.getElementById('cpF').style.display!=='flex') return; if(e.key==='ArrowRight'){ go(1); e.preventDefault(); } else if(e.key==='ArrowLeft'){ go(-1); e.preventDefault(); } else if(e.key==='Escape'){ document.getElementById('cpF').style.display='none'; } },true);
  (function(){ var x0=null; var el=document.getElementById('cpFs'); el.addEventListener('touchstart',function(e){ x0=e.touches[0].clientX; },{passive:true}); el.addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>50) go(dx<0?1:-1); x0=null; },{passive:true}); })();
+ function hubAway(){ var hb=document.getElementById('hub'); if(hb&&hb.style.display!=='none'){ hb.style.display='none'; C.fromHub=true; } }   /* the Tashbar Hub (StaffHub.html) steps aside while a lesson plays, and comes back on Back */
+ function asKid(){ if(!C.kid){ SRV.token='preview'; A.st=loadStudent({id:'PREVIEW',name:'Preview Student'}); try{ SND.on=true; }catch(e){} C.kid=true; }
+  hubAway(); document.getElementById('cp').style.display='none'; document.getElementById('cpBack').style.display='block'; }
  function kid(id){
-  try{ if(!C.kid){ SRV.token='preview'; A.st=loadStudent({id:'PREVIEW',name:'Preview Student'}); try{ SND.on=true; }catch(e){} C.kid=true; }
-   document.getElementById('cp').style.display='none'; document.getElementById('cpBack').style.display='block';
+  try{ asKid();
    A.overlay=null; startMission(worldOf(id),id); render(); }catch(e){ alert('Could not open that lesson: '+e.message); staff(); }
  }
  function staff(){ try{ if(window.TL_TB&&TL_TB.el){ var x=[].filter.call(document.querySelectorAll('#tchb button'),function(b){ return /Start the questions/.test(b.textContent); })[0]; if(x) x.click(); } }catch(e){}
   try{ A.overlay=null; A.play=null; A.view='hub'; render(); }catch(e){}
-  document.getElementById('cpBack').style.display='none'; document.getElementById('cp').style.display='flex'; }
+  document.getElementById('cpBack').style.display='none'; document.getElementById('cp').style.display='flex';
+  if(C.fromHub){ C.fromHub=false; var hb=document.getElementById('hub'); if(hb) hb.style.display='flex'; } }
+ function game(id){   /* a practice game (TLGAME, src/GameCoreUI.html) as a made-up boy: every level and chapter test open, nothing saved, no money (2026-12-02: "unlock all the features ... so that I can go in there, I can play") */
+  try{ asKid(); if(!(window.TLGAME&&TLGAME.open(id,{from:'preview',preview:C.token,grade:5,onClose:function(){ staff(); }}))){ alert('Could not open that game.'); staff(); } }catch(e){ alert('Could not open that game: '+e.message); staff(); } }
+ window.TL_CP={ kid:kid, game:game, flip:function(id){ flip(id); }, asKid:asKid, staff:staff, list:function(){ var hb=document.getElementById('hub'); if(hb) hb.style.display='none'; } };   /* used by the Tashbar Hub (StaffHub.html) */
  document.getElementById('cpBack').onclick=staff;
  document.getElementById('cpNav').onclick=function(){ document.getElementById('cpN').classList.toggle('open'); };
  document.getElementById('cpStaff').onclick=function(){ var go=function(u){ window.open(u+'?sg=1','_top'); }; if(C.url) go(C.url); else call('msAppUrl').then(go); };

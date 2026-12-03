@@ -1,0 +1,86 @@
+<!-- PortalWriting.html (HoS 2026-12-01: "so simple. One click. Everything should have a home").
+     ONE page, Teachers › Check work › Writing inbox, in the staff portal (StaffPortal.html). It replaces the classic writing inbox
+     (CoreWriteStaff.html). The pieces the boys sent, waiting ones first, newest first. Tap one: read it in the side drawer, score
+     each row 1 to 4, write a short note, then "Publish to his book" or "Send back to fix".
+     Server calls (both existing, CoreInbox.js): cwInbox, cwScore. Staff only; no money anywhere on it. -->
+<style>
+#tp .wi-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;width:100%;padding:12px 16px;border-top:1px solid var(--line);background:#fff}
+#tp .wi-row:first-child{border-top:0}
+#tp .wi-row:hover{background:#eef2ff}
+#tp .wi-row b{font-weight:700;display:block}
+#tp .wi-row span{display:block;font-size:13.5px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tp .wi-row em{font-style:normal;font-size:13px;color:var(--mut);text-align:right;white-space:nowrap}
+#tp .wi-st{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:700;margin-top:3px}
+#tp .wi-st.sent{background:#fff1c9;color:#7a5600}#tp .wi-st.returned{background:#e6efff;color:#1d4e9e}#tp .wi-st.published{background:#dcf3e5;color:#0e7a4f}
+#tp .wi-paper{background:#fbfaf6;border:1px solid var(--line);border-radius:12px;padding:16px 18px;font:17px/1.65 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}
+#tp .wi-h{font-size:13px;font-weight:700;color:var(--mut);margin:4px 0 4px}
+#tp .wi-plan div{font-size:14px;margin:2px 0}
+#tp .wi-plan b{display:block;font-size:12.5px;color:var(--mut)}
+#tp .wi-ck{font-size:14px}#tp .wi-ck.wi-no{color:#9a3d00}
+#tp .wi-rub{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#tp .wi-rub span{flex:1 1 150px;font-size:14.5px;font-weight:600}
+#tp .wi-rub button{width:42px;height:38px;border:1px solid var(--line);border-radius:10px;text-align:center;font-weight:800;background:#fff}
+#tp .wi-rub button.wi-on{background:var(--navy);border-color:var(--navy);color:#fff}
+#tp .wi-done{background:#e6f6ec;border:1px solid #b5e2c5;color:#17663a;border-radius:12px;padding:12px 14px;font-weight:700}
+#tp .wi-err{color:#b42318;font-weight:700;font-size:14px}
+#tp .wi-pn .p-btn{justify-content:center}
+@media (max-width:600px){ #tp .wi-row{grid-template-columns:minmax(0,1fr)} #tp .wi-row em{text-align:left} }
+</style>
+<script>
+(function wait(){
+ if(!window.TL_PORTAL||!TL_PORTAL.add) return setTimeout(wait,60);
+ var K=TL_PORTAL.kit, P=K.P, $=K.$, esc=K.esc, call=K.call, tok=K.tok;
+ var W=P.W={data:null,err:'',tab:'sent',view:null,scores:[],note:'',busy:false,msg:'',done:null};
+ var TABS=[['sent','Waiting'],['returned','Sent back'],['published','Published']];
+ var ST={sent:'Waiting',returned:'Sent back',published:'Published'};
+ var RUB=['Ideas','Organization','Sentences','Capitals, end marks and spelling'];
+
+ function load(){ W.err=''; K.render(); call('cwInbox',tok()).then(function(r){ W.data=r&&r.ok?r:{pieces:[],waiting:0}; if(P.view==='writing') K.render(); }).catch(function(e){ W.err=String(e); W.data=W.data||{pieces:[],waiting:0}; if(P.view==='writing') K.render(); }); }
+ function when(t){ if(!t) return ''; var d=new Date(t); return d.toLocaleDateString(undefined,{month:'short',day:'numeric'})+', '+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}); }
+ function count(s){ return ((W.data&&W.data.pieces)||[]).filter(function(p){ return p.status===s; }).length; }
+
+ function html(){ var h=K.head('Teachers › Check work','Writing inbox','Pieces the boys sent you. Tap one to read it, score it, and publish it or send it back.');
+  h+='<div class="p-w p-band">'+(W.err?'<div class="p-note">'+esc(W.err)+'</div>':'');
+  if(!W.data) return h+'<div class="p-empty">Loading…</div></div>'+K.foot();
+  h+='<div class="p-pills" style="margin-bottom:16px">'+TABS.map(function(t){ var n=count(t[0]); return '<button class="p-pill'+(W.tab===t[0]?' p-sel':'')+'" data-pp="tab" data-t="'+t[0]+'">'+t[1]+'<small>'+n+'</small></button>'; }).join('')+'</div>';
+  var L=W.data.pieces.filter(function(p){ return p.status===W.tab; }).sort(function(a,b){ return (b.sent||0)-(a.sent||0); });
+  if(!L.length) return h+'<div class="p-empty">'+(W.tab==='sent'?'Nothing waiting. When a boy sends a piece from the Writing Workshop, it comes here.':'None yet.')+'</div></div>'+K.foot();
+  h+='<div class="p-list">'+L.map(function(p){ return '<button class="wi-row" data-pp="open" data-id="'+esc(p.id)+'"><div><b>'+esc(p.name)+'</b><span>'+esc(p.title||'Untitled')+' · '+p.words+' words</span></div><em>'+esc(when(p.sent))+'<br><i class="wi-st '+esc(p.status)+'">'+esc(ST[p.status]||p.status)+'</i></em></button>'; }).join('')+'</div>';
+  h+='<p class="p-small2" style="margin-top:12px">A piece is never marked right just for being typed: you score it here.</p>';
+  return h+'</div>'+K.foot(); }
+
+ function rubric(p){ return p.rubric&&p.rubric.length?p.rubric:RUB; }
+ function panel(){ var p=W.view; if(!p) return; var h='<button class="p-x" data-x="1">Close ✕</button><div class="wi-pn" style="display:flex;flex-direction:column;gap:12px">';
+  h+='<div><h2>'+esc(p.name)+'</h2><p class="p-small2">'+esc(p.title||'Untitled')+' · '+p.words+' words · sent '+esc(when(p.sent))+' · <i class="wi-st '+esc(p.status)+'">'+esc(ST[p.status]||p.status)+'</i></p></div>';
+  if(W.done){ h+='<div class="wi-done">'+esc(W.done)+'</div><div class="p-acts"><button class="p-btn" data-pp="next">'+(nextOf(p.id)?'Next piece':'Back to the list')+'</button></div></div>'; $('tpPn').innerHTML=h; return; }
+  h+='<div class="wi-paper">'+esc(p.text||'')+'</div>';
+  var lab=(p.plan&&p.plan._labels)||{}, plan=Object.keys(p.plan||{}).filter(function(k){ return k!=='_labels'&&p.plan[k]; }).map(function(k){ return '<div><b>'+esc(lab[k]||k)+'</b>'+esc(p.plan[k])+'</div>'; }).join('');
+  if(plan) h+='<div><p class="wi-h">His plan</p><div class="wi-plan">'+plan+'</div></div>';
+  var ck=(p.checks||[]).map(function(c){ return '<div class="wi-ck'+(c.ok?'':' wi-no')+'">'+(c.ok?'✓ ':'○ ')+esc(c.t)+'</div>'; }).join('');
+  if(ck) h+='<div><p class="wi-h">His checklist when he sent it</p>'+ck+'</div>';
+  h+='<div style="display:flex;flex-direction:column;gap:8px"><p class="wi-h">Score it (1 = not yet, 4 = strong)</p>'+rubric(p).map(function(r,i){ return '<div class="wi-rub"><span>'+esc(r)+'</span>'+[1,2,3,4].map(function(v){ return '<button data-pp="sc" data-i="'+i+'" data-v="'+v+'" class="'+(W.scores[i]===v?'wi-on':'')+'" aria-pressed="'+(W.scores[i]===v)+'">'+v+'</button>'; }).join('')+'</div>'; }).join('')+'</div>';
+  h+='<label class="p-f"><span>Note to him</span><textarea class="p-in" id="wiN" maxlength="600" placeholder="One thing he did well, and one thing to fix next.">'+esc(W.note)+'</textarea></label>';
+  if(W.msg) h+='<p class="wi-err">'+esc(W.msg)+'</p>';
+  h+='<button class="p-go" data-pp="act" data-a="publish"'+(W.busy?' disabled':'')+'>Publish to his book</button><button class="p-btn p-light" data-pp="act" data-a="return"'+(W.busy?' disabled':'')+'>Send back to fix (with your note)</button>';
+  $('tpPn').innerHTML=h+'</div>'; }
+ function open(id){ var p=(W.data.pieces||[]).filter(function(x){ return x.id===id; })[0]; if(!p) return; W.view=p; W.scores=(p.scores||[]).map(Number); W.note=p.note||''; W.msg=''; W.done=null; panel(); $('tpDr').hidden=false; $('tpPn').scrollTop=0; }
+ function nextOf(id){ return W.data.pieces.filter(function(x){ return x.status==='sent'&&x.id!==id; }).sort(function(a,b){ return (b.sent||0)-(a.sent||0); })[0]; }
+
+ function click(d,b){
+  if(d.pp==='tab'){ W.tab=d.t; K.render(); return; }
+  if(d.pp==='open'){ open(d.id); return; }
+  if(d.pp==='sc'){ W.scores[Number(d.i)]=Number(d.v); W.msg=''; var y=$('tpPn').scrollTop; panel(); $('tpPn').scrollTop=y; return; }
+  if(d.pp==='next'){ var n=nextOf(W.view&&W.view.id); if(n) open(n.id); else $('tpDr').hidden=true; return; }
+  if(d.pp==='act'){ if(W.busy) return; var p=W.view, a=d.a, n=rubric(p).length;
+   if(a==='publish'&&W.scores.slice(0,n).filter(function(v){ return v>=1; }).length<n){ W.msg='Score every row before you publish.'; panel(); return; }
+   if(a==='return'&&!W.note.trim()){ W.msg='Write a short note so he knows what to fix.'; panel(); var t=$('wiN'); if(t) t.focus(); return; }
+   W.busy=true; W.msg=''; panel();
+   call('cwScore',tok(),p.id,W.scores,W.note,a).then(function(r){ W.busy=false; p.status=r&&r.status||(a==='publish'?'published':'returned'); p.scores=W.scores.slice(); p.note=W.note;
+     W.done=a==='publish'?'Published. '+p.name+' sees it in “My book”.':'Sent back. '+p.name+' sees your note and fixes it.';
+     K.toast(W.done); panel(); K.render(); call('cwInbox',tok()).then(function(x){ if(x&&x.ok){ W.data=x; if(P.view==='writing') K.render(); } }).catch(function(){}); })
+    .catch(function(e){ W.busy=false; W.msg=String(e).replace(/^Error:\s*/,''); panel(); }); return; }
+ }
+ function input(e){ if(e.target.id==='wiN') W.note=e.target.value; }
+ TL_PORTAL.add('writing',{ load:load, html:html, click:click, input:input });
+})();
+</script>

@@ -27,7 +27,7 @@
       h:'A topic line must answer the question. A reason or explain line must be in the article.'},
     {t:'spotall', q:'Yehuda’s reason: “Our yeshiva is ready to start a garden.” Tap every detail from the text that explains it.', cells:[{label:'The lot gets about 7 hours of sun a day.',ok:true},{label:'Dovid’s Abba offered to build six raised beds.',ok:true},{label:'Mr. Halpern said, “A garden is a science lab that grows.”',ok:false},{label:'Seeds are cheap at every store.',ok:false}],
       h:'Two tests: is it in the article, AND does it show the yeshiva is ready?'},
-    {t:'write', q:'Your turn to plan. Question: “Should our yeshiva start a vegetable garden?” Use Yehuda’s article. Write your TREE plan: a topic sentence, two reasons from the text, a detail that explains each reason, and an ending.', min:0, checks:['🌳 My topic sentence answers the question.','📄 Both reasons come from the text.','🔎 Each reason has a detail from the article.'], h:'Turn the question into your answer. Then reread the article and find the sentences that give you reasons.'}
+    {t:'write', q:'Your turn to plan. Question: “Should our yeshiva start a vegetable garden?” Use Yehuda’s article. Write your TREE plan: a topic sentence, two reasons from the text, a detail that explains each reason, and an ending.', min:20, checks:['🌳 My topic sentence answers the question.','📄 Both reasons come from the text.','🔎 Each reason has a detail from the article.'], h:'Turn the question into your answer. Then reread the article and find the sentences that give you reasons.'}
   ],
   check:[
     {q:'New article: “Our yeshiva library is open only at lunch. Forty boys signed a list asking for more time to read. Mr. Halpern said, ‘Reading every day makes you a stronger thinker.’” Question: should the library stay open after school? A boy plans: “Reason: The library has comfy chairs.” What is wrong with it?', o:['not in the text','does not answer the question','nothing, it is a strong TREE line'], h:'Look back at the article. Can you find that sentence?'},
@@ -60,12 +60,12 @@
       h:'Start with the reason that does the most good. The words “Most important,” “Next,” and “Last,” help too.'},
     {t:'pairs', q:'Match each order to what it does for the reader.', pairs:[['Build up: strongest last','so the reader remembers it'],['Best first: strongest first','so the reader is on your side from the start'],['Buried: strongest in the middle','a mistake: the reader skims past it']],
       h:'Where is the strongest reason? What does that spot do for the reader?'},
-    {t:'write', q:'Your turn. Write your three garden reasons from the article in the order you choose: build up or best first. Then write one sentence that says why you chose that order.', min:0, checks:['🥇 I know which reason is strongest.','📈 My strongest reason is first or last, not buried.','💬 I wrote why I chose my order.'], h:'Ask about each reason: how much good does it do? Then decide: first or last?'}
+    {t:'write', q:'Your turn. Write your three garden reasons from the article in the order you choose: build up or best first. Then write one sentence that says why you chose that order.', min:20, checks:['🥇 I know which reason is strongest.','📈 My strongest reason is first or last, not buried.','💬 I wrote why I chose my order.'], h:'Ask about each reason: how much good does it do? Then decide: first or last?'}
   ],
   check:[
     {q:'Binyamin thinks our yeshiva should start a chess club. His reasons, weakest to strongest: chess sets are cheap; boys could play at recess; chess teaches boys to think before they move. He writes them in this order: recess, think before they move, cheap sets. What is wrong with his order?', o:['the strongest is buried','nothing, it builds up','nothing, it is best first'], h:'Find his strongest reason. Is it first, last, or in the middle?'},
     {q:'Dovid writes his strongest reason first. Which WHY fits his order?', o:['so the reader is on your side from the start','so the reader remembers it','because it is the shortest'], h:'What does putting the strongest reason FIRST do for the reader?'},
-    {t:'order', q:'Put Binyamin’s chess club reasons in build-up order: weakest first, strongest last. Tap the sentences in order.', tiles:['First, chess sets are cheap.','Also, boys could play at recess.','Most important, chess teaches boys to think before they move.'], extra:['Chess has 32 pieces.'], h:'Weakest first. Strongest last.'}
+    {t:'order', q:'Put Binyamin’s chess club reasons in build-up order: weakest first, strongest last. Tap the sentences in order.', tiles:['Chess sets are cheap.','Boys could play chess at recess.','Chess teaches boys to think before they move.'], extra:['Chess has 32 pieces.'], h:'Weakest first. Strongest last.'}
   ],
   re:[
     {how:'A new way: at a Shabbos meal, a host may bring out his best dish first to wow the guests, or save it for the end as the big finish. Either way, he knows why.', q:'Saving your strongest reason for last is…', o:['build up','best first','buried']},
@@ -94,7 +94,7 @@
       h:'The reason comes first. The tag comes right before the quote. The explain comes last.'},
     {t:'spotall', q:'Reason: a garden teaches patience. Tap every piece of proof from the text that supports it.', cells:[{label:'Rabbi Feldman said, “When a boy plants a seed, he learns patience.”',ok:true},{label:'According to the article, lettuce can be picked about 6 weeks after it is planted.',ok:true},{label:'Rabbi Feldman said, “Patience is the best middah.”',ok:false},{label:'Waiting is hard for everyone.',ok:false},{label:'According to the article, the lot is sunny for about 7 hours each day.',ok:false}],
       h:'Two tests: are these the article’s real words or facts, AND do they show patience?'},
-    {t:'write', q:'Your turn. Pick one garden reason. Write the reason, then proof from Yehuda’s article with a source tag (a fact or a quote), then one sentence that explains it.', min:0, checks:['📄 My proof is really in the article.','🏷️ I said where it comes from.','💬 A quote has the exact words in quotation marks.'], h:'Find the sentence in the article first. Then start with “According to the article,” or the name of the person who said it.'}
+    {t:'write', q:'Your turn. Pick one garden reason. Write the reason, then proof from Yehuda’s article with a source tag (a fact or a quote), then one sentence that explains it.', min:18, checks:['📄 My proof is really in the article.','🏷️ I said where it comes from.','💬 A quote has the exact words in quotation marks.'], h:'Find the sentence in the article first. Then start with “According to the article,” or the name of the person who said it.'}
   ],
   check:[
     {q:'New article: “Our yeshiva library is open only at lunch. Forty boys signed a list asking for more time to read.” A boy writes: “Forty boys signed their names to ask for more reading time.” He writes nothing before it. Which mistake is it?', o:['no source tag','made-up proof','nothing, it is proof from the text, tagged'], h:'Is it in the article? Does the reader know where it came from?'},
@@ -128,7 +128,7 @@
       h:'Check the arrow: reason → result. After “Specifically,” look for an exact detail.'},
     {t:'order', q:'Build a linked paragraph: opinion with a reason, zoom in, result. Tap the sentences in order.', tiles:['Our yeshiva should start a vegetable garden because it would teach us science.','Specifically, we could watch lettuce grow from seed in about 6 weeks.','As a result, by the end of those 6 weeks, we would know how a plant grows.'], extra:['Therefore, the lot is sunny.'],
       h:'Opinion and reason first. “Specifically” zooms in on that reason. The result needs “those 6 weeks” to make sense.'},
-    {t:'write', q:'Your turn. Write three sentences about the garden: your opinion with a because clause, a sentence that starts with “Specifically,”, and a sentence that starts with a result link (As a result, Consequently or Therefore).', min:0, checks:['🔙 My because clause gives a real reason.','🔍 After “Specifically,” I give an exact detail.','➡️ My result link points forward: reason, then result.'], h:'Pick one reason from the article. Say it with because. Zoom in on one fact. Then say what follows from it.'}
+    {t:'write', q:'Your turn. Write three sentences about the garden: your opinion with a because clause, a sentence that starts with “Specifically,”, and a sentence that starts with a result link (As a result, Consequently or Therefore).', min:18, checks:['🔙 My because clause gives a real reason.','🔍 After “Specifically,” I give an exact detail.','➡️ My result link points forward: reason, then result.'], h:'Pick one reason from the article. Say it with because. Zoom in on one fact. Then say what follows from it.'}
   ],
   check:[
     {q:'“Our yeshiva library is open only at lunch. ___, many boys never get time to read.” Which kind of link fits the blank?', o:['shows the result','gives the reason','zooms in'], h:'Is “many boys never get time to read” a cause, a result, or a closer look?'},
@@ -162,12 +162,12 @@
       h:'A push must be about the same opinion. Look for the same topic.'},
     {t:'spotall', q:'Tap every call to think.', cells:[{label:'What if every class had its own garden bed?',ok:true},{label:'Imagine boys learning patience one seed at a time.',ok:true},{label:'Please vote yes for the garden.',ok:false},{label:'Sign up your class today.',ok:false},{label:'The end.',ok:false}],
       h:'A call to think gives a picture or a question. A call to act tells him what to do.'},
-    {t:'write', q:'Your turn. Your garden piece is for your classmates. Write its ending: one sentence that says your opinion again, one sentence that sums up your reasons, and ONE push: a call to act or a call to think that a classmate can really use.', min:0, checks:['🔁 I said my opinion again and summed up my reasons.','📣 I wrote ONE push: act or think.','🎯 My push fits the garden AND my classmates can do it.'], h:'Start with “For all these reasons,”. Then name your reasons in one sentence. Then: what can a classmate really do, or picture?'}
+    {t:'write', q:'Your turn. Your garden piece is for your classmates. Write its ending: one sentence that says your opinion again, one sentence that sums up your reasons, and ONE push: a call to act or a call to think that a classmate can really use.', min:18, checks:['🔁 I said my opinion again and summed up my reasons.','📣 I wrote ONE push: act or think.','🎯 My push fits the garden AND my classmates can do it.'], h:'Start with “For all these reasons,”. Then name your reasons in one sentence. Then: what can a classmate really do, or picture?'}
   ],
   check:[
     {q:'Binyamin’s piece: our class should collect coats for families in need. His ending: “Our class should collect coats this winter. Bring one coat you have outgrown to school on Monday.” What kind of push is it?', o:['a call to act','a call to think','an off-topic push'], h:'Does it tell the reader to do something, or give him something to think about?'},
     {q:'Dovid’s science-fair piece is for his classmates. His last sentence: “Please pay for the science fair hall.” What is the mistake?', o:['the wrong reader','an off-topic push','no push'], h:'Is it about the science fair? Can a boy in his class really do it?'},
-    {t:'order', q:'Build Dovid’s ending: opinion again, sum up, then the push. Tap the sentences in order.', tiles:['For all these reasons, our yeshiva should hold a science fair every year.','It would teach us to test ideas and show what we built.','Imagine a hall full of boys showing projects they built themselves.'], extra:['That is all.'], h:'Opinion again first. Then the sum up. The push comes last.'}
+    {t:'order', q:'Build Dovid’s ending: opinion again, sum up, then the push. Tap the sentences in order.', tiles:['Our yeshiva should hold a science fair every year.','It would teach us to test ideas and show what we built.','Imagine a hall full of boys showing projects they built themselves.'], extra:['That is all.'], h:'Opinion again first. Then the sum up. The push comes last.'}
   ],
   re:[
     {how:'A new way: a coach’s last words before the game are a push. “Go out and play hard!” is a call to act. “Think how proud you will feel” is a call to think.', q:'“Go out and play hard!” is…', o:['a call to act','a call to think','no push']},
@@ -385,5 +385,32 @@
         say:'Build a call to think.', how:'Start with the picture word. Then what to picture.'}] },
   };
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
+  /* Units: W48.U<grade><unit>: W48.U53 = Grade 5, Unit 3 (docs/core-growth/HOW-TO-ADD-A-UNIT.md). Skills: this file's lessons, with the
+     older Letter Writer lesson where the map puts it (docs/core-growth/W48-map.md, Grade 5 Unit 3). */
+  /* The unit's real task (map: Gr 5 piece 6, an opinion essay on a text question): a Writing Workshop piece. The text is Yehuda's Gazette
+     article from TREE, Level 2. It opens from "Unit cleared!"; his teacher scores it in the writing inbox. */
+  var PIECE = { id: 'W48.G5.P3', title: 'Should Our Yeshiva Grow a Garden?', grade: 5, kind: 'opinion',
+    prompt: 'Read Yehuda’s Gazette article: “The empty lot behind our yeshiva gets about 7 hours of sun a day. Mr. Halpern said, ‘A garden is a science lab that grows.’ Lettuce is ready to pick about 6 weeks after planting. The Tomchei Shabbos pantry nearby needs fresh vegetables every week. Rabbi Feldman said, ‘When a boy plants a seed, he learns patience.’ Dovid’s Abba offered to build six raised beds, one for each class.” Should our yeshiva start a vegetable garden? Write an opinion essay for the Gazette. Give three reasons from the article, in an order you can explain. Back each one with proof from the text and a source tag. End with a push that fits your reader.',
+    strategy: { name: 'POW + TREE, Level 2', steps: [['P', 'Pick my idea'], ['O', 'Organize my notes'], ['W', 'Write and say more']],
+      more: [['T', 'Topic sentence that answers the question'], ['R', 'Reasons from the text: 3, in the best order'], ['E', 'Explain with proof and a source tag'], ['E', 'Ending that pushes']] },
+    plan: [ { k: 'topic', label: 'T · My opinion', hint: 'Our yeshiva should start a vegetable garden.' },
+            { k: 'r1', label: 'R · Reason 1 (from the text)', hint: 'Boys learn science outside.' },
+            { k: 'r2', label: 'R · Reason 2 (from the text)', hint: 'Boys learn patience.' },
+            { k: 'r3', label: 'R · Reason 3 (from the text)', hint: 'The pantry needs fresh vegetables.' },
+            { k: 'end', label: 'E · My ending and push', hint: 'Imagine… or one thing the reader can do' } ],
+    starters: ['Our yeshiva should', 'According to the article,', 'Mr. Halpern said,', 'Because of this,', 'Specifically,', 'Imagine'],
+    min: 120,
+    checks: [
+      { t: 'I wrote at least 9 sentences.', sentences: 9 },
+      { t: 'My first sentence answers the question.', first: 'topic' },
+      { t: 'I said where my proof comes from.', any: ['according to', 'article', 'said', 'says', 'writes'] },
+      { t: 'I linked my reasons and results.', any: ['because', 'since', 'therefore', 'as a result', 'consequently', 'specifically'] },
+      { t: 'I used every part of my plan.', plan: true },
+      { t: 'Every sentence starts with a capital and ends with . ! or ?', caps: true } ],
+    rubric: ['A topic sentence that answers the question', 'Three reasons from the text, in an order I can explain', 'Proof from the text with a source tag', 'Linking words, and an ending that pushes this reader', 'Capitals, quotation marks and spelling'],
+    pics: ['🥬', '🍅', '🌱', '📰'] };
+  if (window.TLCORE && TLCORE.units) TLCORE.units.add({ id: 'W48.U53', pre: 'lessons', title: 'Opinion, Level 2', c: 'WRIT', grade: 5,
+    skills: ['WRIT.ESSAY.L06.06', 'WRIT.PARA.L06.09', 'WRIT.PARA.L06.10', 'WRIT.PARA.L06.11', 'WRIT.PARA.L06.02', 'WRIT.PARA.L06.12'],
+    review: ['WRIT.ESSAY.L06.03', 'WRIT.ESSAY.L06.04', 'WRIT.PARA.L06.06'], n: 10, task: PIECE });
 })();
 </script>

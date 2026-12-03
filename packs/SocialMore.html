@@ -5498,11 +5498,11 @@ const SSB6={
     "h": "Carries out laws."
    },
    {
-    "q": "What is the Constitution? The plan for America's government, a ship, or a famous song?",
+    "q": "What is the Constitution? The plan for America's government, the Declaration of Independence, or the Bill of Rights?",
     "o": [
      "the plan for America's government",
-     "a ship",
-     "a famous song"
+     "the Declaration of Independence",
+     "the Bill of Rights"
     ],
     "pic": "📜",
     "h": "Read the first explanation."
@@ -8299,18 +8299,18 @@ const SSB9={
     "pic": "🕯️"
    },
    {
-    "q": "Who wrote travel papers that helped the Mir Yeshiva escape? Chiune Sugihara, Adolf Hitler, or Titus?",
+    "q": "Who wrote travel papers that helped the Mir Yeshiva escape? Chiune Sugihara, Rav Aharon Kotler, or the Ponevezher Rav?",
     "how": "In 1940, Chiune Sugihara, a Japanese diplomat in Lithuania, wrote travel papers for thousands of Jews. Many students of the Mir Yeshiva escaped this way, reaching Shanghai, China.",
     "o": [
      "Chiune Sugihara",
-     "Adolf Hitler",
-     "Titus"
+     "Rav Aharon Kotler",
+     "the Ponevezher Rav"
     ],
     "pic": "📄"
    },
    {
     "q": "Who founded the yeshiva in Lakewood? Rav Aharon Kotler, the Vilna Gaon, or Rashi?",
-    "how": "After the war, survivors rebuilt Torah. Rav Aharon Kotler founded the yeshiva in Lakewood in 1943. The Ponevezher Rav rebuilt Ponevezh Yeshiva in Bnei Brak. Today there is more Torah learning than before the war.",
+    "how": "Rebuilding began even during the war. Rav Aharon Kotler founded his yeshiva in 1943; a year later it moved to Lakewood. The Ponevezher Rav rebuilt Ponevezh Yeshiva in Bnei Brak in 1944. After the war, survivors rebuilt Torah and families. Today there is more Torah learning than before the war.",
     "o": [
      "Rav Aharon Kotler",
      "the Vilna Gaon",
@@ -8331,7 +8331,7 @@ const SSB9={
     "h": "Read the second explanation."
    },
    {
-    "q": "In what year was the Lakewood yeshiva founded? 1943, 1845, or 1776?",
+    "q": "In what year did Rav Aharon Kotler found his yeshiva? 1943, 1845, or 1776?",
     "o": [
      "1943",
      "1845",
@@ -8391,19 +8391,20 @@ const SSB9={
     "h": "Read the second explanation."
    },
    {
-    "q": "What did survivors do after the war? Rebuilt Torah and communities, gave up on Torah, or joined the Axis?",
+    "q": "What did many survivors do after the war? Built new families, shuls and yeshivos, fought in World War I, or stayed in the ghettos for good?",
     "o": [
-     "rebuilt Torah and communities",
-     "gave up on Torah",
-     "joined the Axis"
+     "built new families, shuls and yeshivos",
+     "fought in World War I",
+     "stayed in the ghettos for good"
     ],
     "pic": "🌱",
     "h": "Read the third explanation."
    },
    {
-    "q": "Davening and learning in secret in the ghetto is an example of what? Spiritual resistance, or supply and demand?",
+    "q": "Davening and learning in secret in the ghetto is an example of what? Spiritual resistance, fighting with weapons, or supply and demand?",
     "o": [
      "spiritual resistance",
+     "fighting with weapons",
      "supply and demand"
     ],
     "pic": "📖",
@@ -8431,7 +8432,7 @@ const SSB9={
    },
    {
     "q": "About how many Jews were murdered in the Holocaust? About six million, or about six thousand?",
-    "how": "Skill underneath: The Holocaust: What Happened (Level 8). About six million kedoshim were murdered.",
+    "how": "Skill underneath: The Holocaust: What Happened (the Grade 7 Holocaust lesson). About six million kedoshim were murdered.",
     "o": [
      "about six million",
      "about six thousand"
@@ -13208,7 +13209,7 @@ window.TLSS13=6;
 })();
 /* ---------- Social Studies subject wiring (builder, 2026-11-12; copied from Life and Money v76 / Computing v64) ----------
    Subject code SS (the team's skill IDs are SS.<STRAND>.Lnn.nn). World "Explorer Trail" 🗺️ (no world name in the LOG; builder's pick).
-   Same pattern as LifeMore (no QuestPage edits): adds SS to CURR/WORLD/WCOL/WG, a home panel (.sspanel) through tlFindLevelCard,
+   Same pattern as LifeMore (no QuestPage edits): adds SS to CURR/WORLD/WCOL/WG, a home panel (.sspanel) through TL_SUBJECT,
    next lesson open and the rest locked in order, re-teach wiring, and plays with the page's own startMission('SS', id).
    CHANGE 2235 asks: the 🔊 button must also read the teach/re explanation ("how") and the How to do it box on Levels 1-2.
    Done here for SS only: the teach box keeps the explanation on screen and gets a 🔊 that reads explanation + steps;
@@ -13226,7 +13227,7 @@ const S=window.TL_SS||{};
 /* HOLD (CHANGE 2320 / install list 2325): the two Holocaust lessons stay in the file but are NOT shown to boys until staff approve.
    Held skills are skipped in the panel, the unlock order, coreList and any SS path, so a level finishes without them.
    To release one, delete its ID from this list (one line). Placement / StaffGrid still count them as built. */
-window.TL_SS_HOLD=['SS.JHIST.L08.04','SS.JHIST.L09.01'];
+window.TL_SS_HOLD=[];   /* SS.JHIST.L08.04 released 2026-12-01 in quiet mode (HoS, issue #469); SS.JHIST.L09.01 released 2026-12-01, quiet and solemn (HoS) */
 const HOLD=id=>(window.TL_SS_HOLD||[]).indexOf(id)>=0;
 const ORDER=Object.keys(S).filter(id=>!HOLD(id));
 try{ Object.keys(S).forEach(k=>{ const sk=S[k]; if(!sk||!Array.isArray(sk.re)||!sk.re.length) return; const txt=sk.re.map(r=>typeof r==='string'?r:(r&&r.how)||'').filter(Boolean); if(!txt.length) return; ['teach','practice','check'].forEach(ph=>(sk[ph]||[]).forEach(it=>{ if(it&&typeof it==='object'&&!it.re) it.re=txt; })); }); }catch(e){ console.error('social re-teach hook',e); }
@@ -13261,8 +13262,7 @@ function panel(st){
  const nodes=show.map(id=>{ const s=done(st,id)?'done':id===next?'now':ORDER.indexOf(id)<f?'open':'locked'; return `<button class="ssnode ${s}" type="button" ${s==='locked'?'disabled':`data-ss="go" data-id="${id}"`} aria-label="${E(S[id].name)}${s==='done'?', mastered':s==='now'?', next':s==='open'?', open':', locked'}">${s==='done'?'✅':s==='now'?'▶':s==='open'?'📖':'🔒'} ${E(S[id].name)}</button>`; }).join('');
  return `<section class="sspanel"><div class="sh"><span class="si" aria-hidden="true">🗺️</span><div><b>Explorer Trail</b><small>Social Studies: maps, communities, history and government</small></div></div><div class="sb"><p class="lv">Social Studies Level ${lvl(at)}</p><div class="snodes">${nodes}</div><p class="mu">${next?`Next: <b>${E(S[next].name)}</b>`:'You finished every Social Studies lesson so far. More are coming!'}</p></div></section>`;
 }
-const _find=window.tlFindLevelCard;
-window.tlFindLevelCard=function(st){ let h=''; try{ h=_find?_find(st):''; }catch(e){} try{ h+=panel(st); }catch(e){ console.error('SocialMore panel',e); } return h; };
+(window.TL_SUBJECT||Object)(function(st){ let h=''; try{ h+=panel(st); }catch(e){ console.error('SocialMore panel',e); } return h; });
 document.addEventListener('click',function(e){
  const b=e.target.closest&&e.target.closest('[data-ss]'); if(!b) return;
  e.preventDefault(); e.stopPropagation();

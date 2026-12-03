@@ -95,7 +95,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   L('READ.COMP.L06.08', { style: 'levels', band: 'E45', pic: '📦', today: 'Pick the proof that shows the claim best',
     why: 'Many quotes fit a claim. The strongest one leaves no doubt.',
     hook: { kind: 'challenge', pic: '📦', t: 'Before Sukkos, Rabbi Azulay\'s class ran a food drive. Claim: it was a big *success*.',
-      m: { type: 'scene', e: '🥫', t: 'One proof only: the cans the boys brought, or the forty families who got a box?' },
+      m: { type: 'photo', id: 'read-comp-food-drive', file: 'read-comp-food-drive.webp', w: 1100, h: 825, alt: 'Boys in a classroom pack cans of food and boxes of pasta into cardboard boxes while their rebbe tapes a box shut' },
       q: 'Which proof would you pick?', pay: 'The families show how it *turned out*. Cans only show the *work*.' },
     learn: [
       { t: 'Claim: Moshe was happy. *Strong* proof *shows* the *claim*.',
@@ -231,18 +231,23 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           find: ['The wind blew hard. Trees fell down.', 'The sea was warm. The storm grew.'], findSay: 'pair where one made the other happen',
           say: 'Tap every pair where one made the other happen.', how: ['Read the pair. Did the first make the second happen?', 'Coming next is not the same as causing.'] } }],
     play: [
-      { type: 'timeline', story: 'First, the plane flies into the storm. Next, it drops tubes on parachutes. The tubes measure the wind. Finally, it flies home.',
+      { type: 'timeline', story: 'Before flying home, the plane drops tubes on parachutes. At the very start, it flies into the storm. The falling tubes measure the wind. Last of all, it flies home.',
         start: 'Takeoff', end: 'Home again', cards: ['First', 'Next', 'Finally'],
-        events: [['The plane flies into the storm.', 0, 'Which signal word starts the trip?'], ['It drops tubes on parachutes.', 1, 'What comes after the plane is inside?'], ['The tubes measure the wind.', 1, 'This happens right after the drop.'], ['The plane flies home.', 2, 'Which signal word ends the trip?']],
-        say: 'Put each step of the trip on its time.', how: ['Find the signal words first, next and finally.', 'Each step goes with the signal word before it.'],
+        events: [['The plane flies into the storm.', 0, 'Find "At the very start".'], ['It drops tubes on parachutes.', 1, 'It happens before flying home, after flying in.'], ['The tubes measure the wind.', 1, 'They measure while they fall, right after the drop.'], ['The plane flies home.', 2, 'Find "Last of all".']],
+        say: 'Put each step of the trip on its time.', how: ['The sentences are not in time order.', 'Use the signal words: at the very start, before, last of all.'],
         why: { q: 'Why is this link a sequence?', o: ['The steps tell what came next, in time', 'Flying in makes the plane fly home', 'It puts two planes side by side'], a: 'The steps tell what came next, in time' } },
-      { type: 'edit', story: 'A thunderstorm lasts an hour or two. A hurricane can last for days. Both bring wind and rain.',
+      { type: 'edit', story: 'A thunderstorm lasts an hour or two. A hurricane can last for days. Each one brings wind and rain.',
         t: 'A thunderstorm lasts an hour, so a hurricane lasts days. First, storms bring wind and rain.',
         fix: [{ at: 'so', to: 'while', o: ['because', 'then'], why: 'The two storms are side by side. One does not cause the other.' },
           { at: 'First,', to: 'Both', o: ['Then', 'Next'], why: 'This tells what the two storms share, not when.' }],
         say: 'Fix the two signal words in Yoni\'s caption.', how: ['Read the article. How are the two storms shown?', 'Read each fix out loud. Does it fit?'],
         why: { q: 'Why does "so" not fit the caption?', o: ['A thunderstorm does not make a hurricane last', 'So only goes with time order', 'The sentence needs a comma'], a: 'A thunderstorm does not make a hurricane last' } },
-      { type: 'organizer', shape: 'chain', join: 'so', title: 'Before the hurricane: why chairs come inside', story: 'In Tishrei, the ocean is still warm. The hurricane grows stronger. Its winds can throw chairs. Yoni\'s family brings the sukkah chairs inside.',
+      { type: 'combine', story: 'A new paragraph, with no signal word: The sea near the coast was very warm. The hurricane grew stronger.',
+        a: 'The sea near the coast was very warm.', b: 'the hurricane grew stronger.', o: ['so', 'but', 'or'], j: 'so',
+        r: 'The sea near the coast was very warm, so the hurricane grew stronger.',
+        say: 'Join them with the word that names the link.', how: ['Ask: did the first make the second happen?', 'Pick the signal word for that link.'],
+        why: { q: 'What link did you name?', o: ['Cause and effect', 'Sequence', 'Comparison'], a: 'Cause and effect' } },
+      { type: 'organizer', shape: 'chain', join: 'so', title: 'Before the hurricane: why chairs come inside', story: 'Yoni\'s family brought the sukkah chairs inside. Why? The hurricane\'s winds can throw chairs. The hurricane grew stronger. That happened because the ocean is still warm in Tishrei.',
         cards: ['The ocean is very warm.', 'The hurricane grows stronger.', 'Its winds can throw chairs.', 'Yoni\'s family brings the chairs inside.'],
         extra: ['The plane flies home.', 'A thunderstorm lasts an hour.'],
         tell: { 'The plane flies home.': 'That only comes later. It does not make anything happen here.', 'A thunderstorm lasts an hour.': 'That compares storms. It is not a cause in this chain.' },
@@ -251,9 +256,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     done: 'Ask how two ideas *link*. Then map them in the shape that fits.' });
 
   HOW('READ.COMP.L06.11', {
-    'Everest is about 29,000 feet tall; the trench is almost 36,000. The link?': 'Read both parts. Ask: did one make the other happen, come after it, or stand beside it?',
-    'They sank for almost five hours, stayed about twenty minutes, then rose. The link?': 'Find the signal words. What kind of link do they show?',
-    'Sunlight cannot reach the bottom. It is completely dark there. The link?': 'No signal word here. Try each link question on the two sentences.' });
+    'Everest is about 29,000 feet tall; the trench is almost 36,000. The link?': 'Ask: does one make the other happen, come after it, or stand beside it?\nLike this: "A cat weighs 10 pounds; a dog weighs 60." Two things side by side: comparison.\nAsk the same about Everest and the trench.',
+    'They sank for almost five hours, stayed about twenty minutes, then rose. The link?': 'Look for time words: first, then, after, finally.\nLike this: "We ate, then we bentshed." Then puts them in time order: sequence.\nFind the time word here.',
+    'Sunlight cannot reach the bottom. It is completely dark there. The link?': 'No signal word? Ask: did the first make the second happen?\nLike this: "The sea was warm. The storm grew." The warm sea made it grow: cause and effect.\nAsk it about sunlight and the dark.' });
 
   /* ---------- READ.COMP.L06.12 Explain It with the Text: the old water tower (story) ---------- */
   var SIGN = 'The sign: Pumps fill the tank at night. Few people use water then. Water flows downhill. From up high, it rushes to every sink.';

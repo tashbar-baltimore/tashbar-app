@@ -25,8 +25,9 @@ function nameOf(id){ try{ return (BANK_ALL[id]&&BANK_ALL[id].name)||(typeof skil
 const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function ensure(st){ if(!st) return {}; st.rv=st.rv||{}; const sk=st.skills||{};
  Object.keys(sk).forEach(id=>{ const s=sk[id]; if(s&&s.m&&st.rv[id]===undefined) st.rv[id]=[0,dayNo(s.at||Date.now())+GAP[0],0]; }); return st.rv; }
+const byGame=id=>{ try{ return !!(window.TLGAME&&TLGAME.practises&&TLGAME.practises(id)); }catch(e){ return false; } };   /* the game is the practice (master prompt 1.4): a skill a game keeps strong is not in the Daily Mix */
 function due(st){ const rv=ensure(st), d=dayNo(Date.now());
- return Object.keys(rv).filter(id=>Array.isArray(rv[id])&&rv[id][1]<=d&&st.skills[id]&&st.skills[id].m&&typeof CURR!=='undefined'&&CURR[subjOf(id)])
+ return Object.keys(rv).filter(id=>Array.isArray(rv[id])&&rv[id][1]<=d&&st.skills[id]&&st.skills[id].m&&typeof CURR!=='undefined'&&CURR[subjOf(id)]&&!byGame(id))
   .sort((a,b)=>(rv[b][2]-rv[a][2])||(rv[a][1]-rv[b][1])).slice(0,MAXSK); }
 const shuffle=a=>{ const b=a.slice(); for(let i=b.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]]; } return b; };
 const keyQ=it=>String(it&&it.q)+'|'+String(it&&it.pic||'');
@@ -76,9 +77,8 @@ if(typeof _vr==='function') window.vResult=function(){ let h=_vr.apply(this,argu
   const fix=bad.length?`<div class="rvfix">${bad.map(id=>`<button type="button" class="rvbtn again" data-rvfix="${E(id)}">🛠 Fix it now: ${E(nameOf(id))}</button>`).join('')}</div>`:'';
   h=h.replace(/(<div class="stamp[^"]*" id="stamp">)[^<]*(<\/div>)/,(m,a,b)=>a+stamp+b).replace(/<p class="msg">[^<]*<\/p>/,()=>'<p class="msg">'+msg+'</p>'+fix);
  }catch(e){ console.error('Daily Mix result',e); } return h; };
-const _find=window.tlFindLevelCard;
-window.tlFindLevelCard=function(st){ let h=''; try{ if(!(A.view==='play'&&A.play&&A.play.kind==='review')) fxBack(); }catch(e){} try{ h=card(st); }catch(e){ console.error('Review card',e); } try{ h+=_find?_find(st):''; }catch(e){} return h; };
-document.addEventListener('click',function(e){ const m=e.target.closest&&e.target.closest('[data-rvmix]'); if(m){ e.preventDefault(); e.stopPropagation(); return startMix(); }
+(window.TL_SUBJECT||Object)(function(st){ let h=''; try{ if(!(A.view==='play'&&A.play&&A.play.kind==='review')) fxBack(); }catch(e){} try{ h=card(st); }catch(e){ console.error('Review card',e); } return h; }, true);
+document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('[data-rvmix],[data-rvfix],[data-rv]')) try{ if(window.TLK&&TLK.sfx) TLK.sfx('lesson'); }catch(x){} const m=e.target.closest&&e.target.closest('[data-rvmix]'); if(m){ e.preventDefault(); e.stopPropagation(); return startMix(); }
  const fx=e.target.closest&&e.target.closest('[data-rvfix]'); if(fx){ e.preventDefault(); e.stopPropagation(); return fixNow(fx.getAttribute('data-rvfix')); }
  const b=e.target.closest&&e.target.closest('[data-rv]'); if(!b) return; e.preventDefault(); e.stopPropagation(); start(b.getAttribute('data-rv')); },true);
 try{ if(!document.getElementById('tl-rv-css')){ const s=document.createElement('style'); s.id='tl-rv-css'; s.textContent=`
@@ -101,7 +101,7 @@ window.TLREVIEW={due,ensure,after,start,startMix,plan,fixNow,v:2.1};
    Then a big SOLVED stamp and the full answer with its why. Ranks at the end: Rookie, Detective, Inspector, Chief Inspector.
    Pays nothing, saves nothing on the server, never touches mastery, money or st. Best score per device in localStorage only.
    v339: bright look (HoS 2026-11-17: no dark backgrounds).
-   Home card through tlFindLevelCard; on the HomePlus home it is the Play & learn tile 'Mistake Detective' (one tap opens the game). Off switch: window.TL_MD_OFF=1. No slash-slash (HtmlService). ===== */
+   Home card through TL_SUBJECT; on the HomePlus home it is the Play & learn tile 'Mistake Detective' (one tap opens the game). Off switch: window.TL_MD_OFF=1. No slash-slash (HtmlService). ===== */
 (function(){
 if(window.TL_MD) return;
 const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -138,8 +138,10 @@ function build(){ const p=pool(); if(p.length<3) return null; const seen=new Set
  return list; }
 /* ---------- sound (tiny WebAudio, no files) ---------- */
 let AC=null; function tone(f,d,type,vol,when){ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const t=AC.currentTime+(when||0); const o=AC.createOscillator(), g=AC.createGain(); o.type=type||'sine'; o.frequency.setValueAtTime(f,t); g.gain.setValueAtTime(vol||.12,t); g.gain.exponentialRampToValueAtTime(.0001,t+d); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+d); }catch(e){} }
-const SND={ ok:()=>{ tone(660,.12,'triangle'); tone(990,.18,'triangle',.12,.1); }, no:()=>{ tone(196,.25,'sawtooth',.06); }, stamp:()=>{ tone(90,.25,'square',.15); tone(60,.3,'sine',.2,.02); }, tick:()=>tone(1200,.04,'square',.04),
- fanfare:()=>{ [523,659,784,1047].forEach((f,i)=>tone(f,.25,'triangle',.12,i*.12)); } };
+/* the shared sound library first (TLK.sfx); the tones are the fallback while it loads */
+function lib(n){ try{ return !!(window.TLK&&TLK.sfx&&TLK.sfx(n)); }catch(e){ return false; } }
+const SND={ ok:()=>{ if(lib('right')) return; tone(660,.12,'triangle'); tone(990,.18,'triangle',.12,.1); }, no:()=>{ if(lib('wrong')) return; tone(196,.25,'sawtooth',.06); }, stamp:()=>{ if(lib('thunk')) return; tone(90,.25,'square',.15); tone(60,.3,'sine',.2,.02); }, tick:()=>{ if(lib('tick')) return; tone(1200,.04,'square',.04); },
+ fanfare:()=>{ if(lib('done')) return; [523,659,784,1047].forEach((f,i)=>tone(f,.25,'triangle',.12,i*.12)); } };
 function say(t){ try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(String(t).replace(/[^\w\s.,!?'$%:;\-()]/g,' ')); u.rate=.95; speechSynthesis.speak(u); }catch(e){} }
 const RM=(()=>{ try{ return matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } })();
 /* ---------- best score, this device only ---------- */
@@ -192,7 +194,7 @@ function closed(lastOk){ const c=G.list[G.i]; G.solved++; SND.stamp(); const d=e
  <div class="mdtruth"><div><small>Right answer</small><b>${E(c.right)}</b></div>${c.trap?'':`<div class="mdx-wrong"><small>The mistake</small><s>${E(c.wrong)}</s></div>`}<div class="mdwhy">💡 ${E(c.why)}</div></div>
  ${GO(G.i+1<G.list.length?'Next case':'See my rank','data-md="next"')}</div>`); scrollEnd(); setTimeout(focusGo,300); }
 function rankOf(p,max){ const s=Math.round(p*18/Math.max(1,max)); for(const r of RANKS) if(s>=r[0]) return r; return RANKS[RANKS.length-1]; }
-function end(){ const max=G.list.reduce((s,c)=>s+3,0), r=rankOf(G.pts,max), best=getBest(), nb=G.pts>best; if(nb) setBest(G.pts); SND.fanfare();
+function end(){ const max=G.list.reduce((s,c)=>s+3,0), r=rankOf(G.pts,max), best=getBest(), nb=G.pts>best; if(nb) setBest(G.pts); SND.fanfare(); if(nb&&best) setTimeout(function(){ lib('best'); },900);
  el().innerHTML=`<div class="mdwrap mdend">${top()}<div class="mdhero"><div class="mdbadge${RM?'':' pop'}">${r[2]}</div><h1>${E(r[1])}!</h1>
  <p class="mdbig mdpl">${PL('rank','⭐ '+G.pts+' of '+max+' points')}${PL('prog',G.solved+' case'+(G.solved===1?'':'s')+' closed')}</p>${nb&&best?'<p class="mdbest">'+PL('rank','🎉 New best!')+'</p>':''}
  <p class="mdtip">Detectives learn the most from mistakes. Every clue you read today makes the right answer stick.</p>
@@ -213,8 +215,7 @@ document.addEventListener('keydown',function(e){ const d=document.getElementById
  else if(e.key==='Enter'){ const g=d.querySelector('.mdgo,#mdx .tlk-main'); if(g&&document.activeElement!==g){ e.preventDefault(); g.click(); } } },true);
 function card(st){ if(window.TL_MD_OFF) return ''; let n=0; try{ n=pool().length; }catch(e){ return ''; } if(n<3) return ''; const best=getBest();
  return `<section class="mdcard"><div class="mdch"><span class="mdci" aria-hidden="true">🕵️</span><div><b>Mistake Detective</b><small>Spot it. Fix it. Prove it. ${ROUND} cases from your lessons.</small></div></div><div class="mdcb">${window.TLK?TLK.quiet('Start a case','data-mdopen="1"'):'<button type="button" class="mdcbtn" data-mdopen="1">Start a case</button>'}${best?PL('rank','Best: ⭐ '+best):''}</div></section>`; }
-const _find=window.tlFindLevelCard;
-window.tlFindLevelCard=function(st){ let h=''; try{ h=_find?_find(st):''; }catch(e){} try{ h+=card(st); }catch(e){ console.error('Mistake Detective card',e); } return h; };
+(window.TL_SUBJECT||Object)(function(st){ let h=''; try{ h+=card(st); }catch(e){ console.error('Mistake Detective card',e); } return h; });
 try{ if(!document.getElementById('tl-md-css')){ const s=document.createElement('style'); s.id='tl-md-css'; s.textContent=`
 .mdcard{margin:14px 0;border-radius:22px;background:#fff;border:2px solid #0F766E;box-shadow:0 10px 28px rgba(15,118,110,.16);overflow:hidden}
 .mdch{display:flex;align-items:center;gap:12px;padding:12px 16px;background:linear-gradient(135deg,#14B8A6,#0EA5E9);color:#fff}.mdch b{font-size:20px}.mdch small{display:block;opacity:.92}

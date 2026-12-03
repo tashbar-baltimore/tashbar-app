@@ -1,0 +1,160 @@
+<script>
+/* U_G5_WRIT_RES.html: Grade 5 research writing, WRIT.RES.L06.01-.03 (Round 2): check a fact in more than one source; note cards; the source list.
+   Built by https://claude.ai/code/session_01BjtXCTnczHguxY6C2dGRdj. Plan: docs/lesson-redesign/plans/G5-WRIT.RES.md.
+   Visual plan: docs/visual-plans/G5-WRIT.RES.md.
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   - L(id, lesson): this unit's new-shape lessons; they replace the older versions in src/CoreDataW4821.html (this file loads after it).
+   - KEEP(id, {...}): "How to do it" boxes for this unit's check questions (the check lists in CoreDataW4821.html), keyed by their fixed text.
+     packs (HowToDo) load after this file and assign whole TL_DO entries, so each entry is a property whose setter keeps these steps
+     (as in U_G4_SS_HIST.html).
+   The Glen Avenue Crew (Yehuda, Avrumi, Binyamin, Dovid, Tzvi Hirsch) research "How did people keep food cold before fridges?" for the
+   Gazette, with three practice sources made up for these lessons: Cold Without a Plug, by Aaron Kessler; Kitchens Long Ago, by Natan Dahan;
+   and the article "Ice by Wagon," by Daniel Mendez, in Science Corner Magazine. No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function KEEP(id, how) { var add = function (v) { if (!v || typeof v !== 'object') return; if (v.q) for (var k in v.q) if (!(k in how.q)) how.q[k] = v.q[k]; if (!how.f && typeof v.f === 'function') how.f = v.f; };
+    add(D[id]); try { Object.defineProperty(D, id, { get: function () { return how; }, set: add, enumerable: true, configurable: true }); } catch (e) { D[id] = how; } }
+  var P = window.TL_PICS = window.TL_PICS || {};   /* this unit's drawn pictures (art/pics, catalog rows), so the label screens can use them */
+  P['g5-writ-res-icebox-wide'] = P['g5-writ-res-icebox-wide'] || { file: 'g5-writ-res-icebox-wide.webp', w: 1100, h: 300, alt: 'A drawing of an old wooden icebox with both doors open: a block of ice in the top part, food on shelves below, and a pan underneath' };
+  P['g5-writ-res-sources-wide'] = P['g5-writ-res-sources-wide'] || { file: 'g5-writ-res-sources-wide.webp', w: 1100, h: 300, alt: 'A drawing of a book cover and an open magazine on a desk, with the words drawn as plain bars' };
+
+  /* ---------- .01 Check It in Two (story: a weeknight after Maariv in the shul library; Tzvi Hirsch leads) ---------- */
+  L('WRIT.RES.L06.01', { style: 'story', band: 'E45', pic: '🔎', today: 'Check a fact in more than one source',
+    why: 'A fact that two sources agree on is a fact you can trust.',
+    hook: { kind: 'puzzle', pic: '📚', m: { type: 'photo', id: 'writ-res-library-two-books', file: 'writ-res-library-two-books.webp', w: 1100, h: 620, alt: 'Three boys in a shul library: one points from one open book to the other with a puzzled frown while a friend reaches for a third book', cap: 'After Maariv in the shul library' },
+      t: 'The Crew asks: when did most homes get a fridge? Mendez says the 1930s. Dahan says the 1940s.', q: 'Who is right? How can they find out?',
+      pay: 'They checked a *third source*. Kessler says the 1940s. Now two *agree*!' },
+    learn: [
+      { t: 'Kessler and Dahan both say ice was kept in *sawdust*. They *agree*.',
+        m: { type: 'photo', id: 'g5-writ-res-icehouse', file: 'g5-writ-res-icehouse.webp', w: 1100, h: 620, alt: 'A drawing of an icehouse cut open: rows of ice blocks with sawdust all around them, and a frozen lake outside', cap: 'Ice packed in sawdust' } },
+      { t: 'Make a *check chart*. Kessler: “Ice from frozen lakes lasted till summer in sawdust.” Dahan: “In sawdust, lake ice kept until the hot months.”',
+        act: { type: 'organizer', shape: 'compare', q: 'Tzvi Hirsch reads both sources, line by line.',
+          cols: ['Kessler says', 'Dahan says'], rows: ['Where ice came from', 'How long it lasted'],
+          cards: ['from frozen lakes', 'lake ice', 'till summer', 'until the hot months'],
+          say: 'Fill in the check chart: what each source says.', how: ['Read Kessler’s words. Put them in his column.', 'Then Dahan’s. Same meaning, in other words?'] } },
+      { who: { q: 'Mendez says the *1930s*. Dahan says the *1940s*. What now?', o: [['Binyamin', 'Use Mendez. The 1930s sounds right.'], ['Tzvi Hirsch', 'Check a third source first.']], a: 1,
+        why: 'Binyamin is *picking a side*. A third source breaks the tie.' } },
+      { t: 'Two mistakes: *one source only*, and *picking a side*.',
+        m: { type: 'organizer', shape: 'compare', title: 'The mistake, and the fix', cols: ['The mistake', 'The fix'], rows: ['1', '2'],
+          cards: ['One source only: he stops after one book.', 'Find the fact in a second source.', 'Picking a side: he takes the answer he likes.', 'Check a third source.'] } }],
+    play: [
+      { type: 'findall', q: 'Tzvi Hirsch’s chart shows each fact and who says it.',
+        grid: ['Ice cut from lakes: Kessler and Dahan', 'Ice kept in sawdust: Kessler and Dahan', 'Iceman with a wagon: Mendez and Dahan', 'Melted ice in a pan: Mendez only', 'Fridge year: Mendez 1930s, Dahan 1940s', 'Springhouse kept milk cool: Dahan only'],
+        find: ['Ice cut from lakes: Kessler and Dahan', 'Ice kept in sawdust: Kessler and Dahan', 'Iceman with a wagon: Mendez and Dahan'], findSay: 'fact that is ready for the report',
+        say: 'Tap every fact that is ready for the report.', how: ['Count the sources after each fact.', 'Do they say the same thing?'],
+        why: { q: 'Why is “Melted ice in a pan” not ready yet?', o: ['Only one source says it so far', 'The two sources disagree', 'It is not about ice'], a: 'Only one source says it so far' } },
+      { type: 'write', q: 'Avrumi read in Kessler: root cellars kept carrots cool. He looked nowhere else.', what: 'next step',
+        keys: [{ w: ['second', 'another', 'other', 'more', 'one more', 'new', 'two', 'different', 'else', 'Dahan', 'Mendez'], tip: 'How many sources has he read? Tell him to find one more.' },
+          { w: ['source', 'sources', 'book', 'books', 'article', 'articles', 'Dahan', 'Mendez', 'library', 'magazine', 'check', 'find', 'look'], tip: 'Tell him where to look: in another source.' }],
+        traps: [{ w: ['one source is enough', 'one is enough', 'good enough', 'just use it', 'just write it', 'it is checked', 'it is fine'], tip: 'One source can be wrong. What should he do first?' }],
+        min: 4, max: 20, caps: true, model: 'He should look for the fact in a second source.',
+        say: 'Write Avrumi’s next step.', how: ['How many sources did he check?', 'What should he find before he uses the fact?'],
+        why: { q: 'Why not use the fact right away?', o: ['One source can be wrong', 'The report is too short', 'Kessler wrote a long book'], a: 'One source can be wrong' } },
+      { type: 'timeline', m: { type: 'photo', id: 'writ-res-iceman-wagon', file: 'writ-res-iceman-wagon.webp', w: 1100, h: 400, alt: 'An iceman in a leather shoulder pad carries a big block of ice from a horse-drawn wagon while a boy watches from the steps', cap: 'An iceman delivers ice, about 1920' }, story: 'Kessler, the third source: “Most homes got a fridge in the 1940s.”',
+        start: 'Ice from frozen lakes', end: 'Today', cards: ['1930s', '1940s'],
+        events: [['Mendez says', 0, 'Remember the opening: what did Mendez say?'], ['Dahan says', 1, 'Remember the opening: what did Dahan say?'],
+          ['Kessler says', 1, 'Read Kessler’s line again.'], ['Tzvi Hirsch’s report says', 1, 'Use the answer two sources agree on.']],
+        say: 'Place each source’s answer. Then place the report.', how: ['Mendez and Dahan: think back to the opening.', 'Then look: where do two sources meet?'],
+        why: { q: 'Why does Tzvi Hirsch’s report say the 1940s?', o: ['Two of three sources agree on it', 'Dahan’s book came first', 'The 1940s sounds better'], a: 'Two of three sources agree on it' } }],
+    done: 'Two sources *agree*? Use it. They disagree? Check a *third*. Tzvi Hirsch’s fridge fact is ready.' });
+
+  /* ---------- .02 One Fact, One Card (build: a snow day at the kitchen table) ---------- */
+  L('WRIT.RES.L06.02', { style: 'build', band: 'E45', pic: '🗂️', today: 'Make note cards: one fact, your words, the source',
+    why: 'One fact per card lets you sort your facts later. The source tells you where each came from.',
+    hook: { kind: 'challenge', pic: '🗂️', m: { type: 'photo', id: 'writ-res-snowday-note-cards', file: 'writ-res-snowday-note-cards.webp', w: 1100, h: 620, alt: 'An older boy sorts a fan of blank note cards at a kitchen table while his little brother holds one up, with snow falling outside', cap: 'Snow day: a stack of note cards at the kitchen table' },
+      t: 'Snow day! Yehuda opens a pack of small cards. His report needs 12 facts.', q: 'How can cards this small hold a whole report?',
+      pay: 'One fact per *note card*. Then he can sort them into paragraphs. Each card names its *source*.' },
+    learn: [
+      { t: 'A *note card* holds one fact, in your own words. The *source* goes at the bottom.',
+        m: { type: 'photo', id: 'g5-writ-res-note-card', file: 'g5-writ-res-note-card.webp', w: 1100, h: 620, alt: 'A drawing of a note card: two lines of writing at the top, one line marked in yellow at the bottom, and an arrow from a book to that line', cap: 'One fact on top. The source at the bottom.' } },
+      { t: 'Last time, the Crew *checked* facts. Now *split* a two-fact card.',
+        act: { type: 'storymap', q: 'Binyamin’s card: “Ice was packed in sawdust, and the iceman sold it. Source: Kessler”',
+          slots: ['Card about sawdust', 'Card about the iceman'], cards: ['Ice was packed in sawdust. Source: Kessler', 'The iceman sold the ice. Source: Kessler'],
+          extra: ['Ice was packed in sawdust, and the iceman sold it.', 'The iceman sold the ice.'],
+          say: 'Split Binyamin’s card into two good cards.', how: ['Each new card holds one fact.', 'Each new card still needs its source.', 'Like this: “Dogs bark and dig” becomes two cards.'] } }],
+    play: [
+      { type: 'write', q: 'Yehuda reads “Ice by Wagon,” by Mendez. His paragraph tells how an icebox worked.', what: 'note cards', sentence: false, own: true,
+        p: ['Ice came by wagon.', 'The iceman carried it in.', 'The block sat at the top.', 'Cold air sank, and drips fell into a pan.', 'Someone had to empty it.'],
+        plan: ['A fact + its source', 'A new fact + its source', 'One more fact + its source'],
+        keys: [{ w: ['top', 'upper', 'up high', 'highest', 'above'], tip: 'One card: where did the ice block sit in the icebox?' },
+          { w: ['air sank', 'air sinks', 'air went down', 'air moved down', 'air goes down', 'air dropped', 'air fell', 'air flowed down', 'air went lower', 'cold sank', 'cold went down', 'cold fell'], tip: 'One card: what did the cold air do?' },
+          { w: ['pan', 'tray', 'dish', 'bowl', 'bucket', 'tub'], tip: 'One card: where did the drips go?' },
+          { w: ['Mendez', 'Source Mendez', 'card Mendez'], tip: 'Put “Source: Mendez” under each card.' }],
+        traps: [{ w: ['sat at the top', 'drips fell into a pan', 'drips fell into'], tip: 'Those are Mendez’s exact words. Cover them. Say it your way.' },
+          { w: ['air went up', 'air rose', 'air moved up', 'air goes up', 'hot air', 'warm air'], tip: 'Read Mendez again: which way did the cold air go?' },
+          { w: ['ice was at the bottom', 'ice sat at the bottom', 'ice sank', 'ice went down', 'food went down', 'food was on top', 'food on top', 'food in a pan', 'food sat in'], tip: 'Read Mendez again: where was the ice? What went in the pan?' }],
+        min: 12, max: 40, model: 'The ice block went up top. Source: Mendez. Cold air went down. Source: Mendez. A pan caught the melted water. Source: Mendez.',
+        say: 'Write three cards. Each: one fact, then Source: Mendez.', how: ['One fact per card. Like this: “Bees make honey and wax” makes two cards.', 'Cover the sentence. Write each fact your way.', 'Add the author under each card, like “Source: Levi.”'],
+        why: { q: 'Mendez’s fourth sentence became two cards. Why?', o: ['It holds two facts', 'It is the longest one', 'It names the source'], a: 'It holds two facts' } },
+      { type: 'sort', q: 'Yehuda spreads out his cards. He has two paragraphs: getting the ice, and the icebox.', bins: ['Getting the ice home', 'Inside the icebox'],
+        cards: [['Workers cut ice from frozen lakes.', 0], ['A pan caught the melted water.', 1], ['The iceman brought ice by wagon.', 0], ['Cold air went down.', 1], ['The ice block went up top.', 1]],
+        say: 'Sort each card into its paragraph.', how: ['Read the one fact on the card.', 'Like this: “Bees make wax” goes in the “What bees make” pile.', 'Ask: is it about the trip, or the icebox?'],
+        why: { q: 'Why is one fact per card easy to sort?', o: ['Each card goes in one pile', 'Each card is short', 'Each card has a picture'], a: 'Each card goes in one pile' } },
+      { type: 'edit', story: 'Yehuda’s little brother Shimmy made cards too. Kessler: lakes, root cellars. Dahan: springhouses.',
+        t: '1. Men cut lake ice. Source: library. 2. Springhouses kept milk cool. Source: Kessler. 3. Root cellars kept carrots cool.',
+        fix: [{ at: 'library.', to: 'Kessler.', o: ['Shimmy.', 'Tuesday.'], why: 'A source names the book, not the place.', hint: 'Which book told him about the lakes?' },
+          { at: 'Kessler.', to: 'Dahan.', o: ['Mendez.', 'Shimmy.'], why: 'The springhouse fact came from Dahan’s book.', hint: 'Where did he read about springhouses?' },
+          { at: 'cool.', n: 1, to: 'cool. Source: Kessler.', o: ['cool. Source: me.', 'cool and dark.'], why: 'Every card needs its source at the bottom.', hint: 'Look at the end of card 3. What is missing?' }],
+        say: 'Fix the three sources on Shimmy’s cards.', how: ['Like this: a fact from Busy Bees ends “Source: Busy Bees.”', 'Read each fact. Which book was it in?', 'Tap a wrong or missing source. Pick the fix.'],
+        why: { q: 'Why does every card need the right source?', o: ['So he knows where each fact came from', 'So the card looks full', 'So he can copy the book'], a: 'So he knows where each fact came from' } }],
+    done: 'The snow melts. Every *card* is ready.' });
+
+  /* ---------- .03 The Source List (mission: Friday, before the Gazette prints) ---------- */
+  L('WRIT.RES.L06.03', { style: 'mission', band: 'E45', pic: '📋', today: 'Write a source list for your report',
+    why: 'A source list shows a reader where every fact came from, so he can check it too.',
+    hook: { kind: 'predict', pic: '📋', m: { type: 'photo', id: 'core-t-cover-e45', file: 'core-t-cover-e45.webp', w: 1100, h: 825, alt: 'A boy on a rolling library ladder reaches for a glowing book on a high shelf', cap: 'A reader goes looking for the book' },
+      t: 'Netanel reads Yehuda’s report in the Gazette. He wants to learn more about the iceman.', q: 'Where will Netanel look first?', o: ['the source list', 'the first page', 'the pictures'],
+      pay: 'The *source list*! It names “Ice by Wagon” and the magazine it was in.' },
+    learn: [
+      { t: 'An *article* sits inside a magazine. Find its three parts.',
+        act: { type: 'label', photo: 'g5-writ-res-sources-wide', q: 'Mendez’s article lies open on Yehuda’s desk, beside Kessler’s book.',
+          spots: [{ x: 65, y: 14, lx: 44, ly: 18, name: 'the magazine’s name' },
+            { x: 65.7, y: 32, lx: 42, ly: 44, name: 'the article’s title' },
+            { x: 61.3, y: 43.8, lx: 42, ly: 70, name: 'the article’s author' }],
+          extra: ['the book’s title'],
+          say: 'Label the three parts of Mendez’s article.', how: ['The magazine’s name runs across the top of the page.', 'The article’s title is the big headline.', 'The author’s name is small, just under the headline.'] } },
+      { t: 'A book line you know: Title, by Author. An *article* line adds *where it appeared*.',
+        m: { type: 'organizer', shape: 'compare', title: 'Two kinds of source lines', cols: ['A book', 'An article'], rows: ['Title', 'Author', 'Where it appeared'],
+          cards: ['Cold Without a Plug,', '“Ice by Wagon,”', 'by Aaron Kessler', 'by Daniel Mendez,', 'not needed', 'in Science Corner Magazine'] } },
+      { t: 'No magazine? That is *a part left out*. The reader cannot find it.',
+        act: { type: 'cloze', story: 'Avrumi’s article line is missing where it appeared.', t: '“Ice on the River,” by Moshe Halabi, ___', o: ['in Kids’ History Magazine', 'in the winter', 'in my notes'], a: 'in Kids’ History Magazine',
+          say: 'Finish Avrumi’s line with where it appeared.', how: ['An article line ends with where it appeared.', 'Which one names a magazine?'] } }],
+    play: [
+      { type: 'sort', q: 'Yehuda reads the bottom of each card. Source: Cold Without a Plug, Kessler. Source: “Ice by Wagon,” Mendez. Source: Kitchens Long Ago, Dahan.', bins: ['Goes on the list', 'Leave it off'],
+        cards: [['Kitchens Long Ago', 0], ['Trains of the West', 1], ['“Ice by Wagon”', 0], ['Rockets Today', 1], ['Cold Without a Plug', 0]],
+        say: 'Sort each source: on the list, or left off.', how: ['Look for the title on his cards.', 'Not on any card? He did not use it.'],
+        why: { q: 'What if Yehuda leaves Kitchens Long Ago off?', o: ['That is a source left out', 'That is a part left out', 'The list is still complete'], a: 'That is a source left out' } },
+      { type: 'write', q: 'Dovid used an article: “The Last Iceman,” by Rafael Toledano. It was in Young Explorer Magazine.', what: 'source line', sentence: false,
+        start: '“The Last Iceman,” by',
+        keys: [{ w: ['Last Iceman'], tip: 'Start with the article’s title.' }, { w: ['by Rafael Toledano', 'by Toledano'], tip: 'After by comes the author’s name.' },
+          { w: ['in Young Explorer Magazine', 'in Young Explorer'], tip: 'Add where it appeared: in, then the magazine.' }],
+        traps: [{ w: ['by in', 'by Young', 'magazine by', 'Toledano The Last'], tip: 'Look again: after by comes the author. The magazine comes last.' }],
+        order: [0, 1, 2], orderTip: 'Look again: the title, then the author, then the magazine.',
+        min: 2, max: 12, model: '“The Last Iceman,” by Rafael Toledano, in Young Explorer Magazine',
+        say: 'Finish Dovid’s line: the author, then where it appeared.', how: ['The title and by are written for you.', 'Write the author’s name. Then in and the magazine.'],
+        why: { q: 'Why does an article line name the magazine?', o: ['So a reader can find the article', 'So the line looks longer', 'Because books need it too'], a: 'So a reader can find the article' } },
+      { type: 'edit', story: 'Friday morning, Mr. Feld checks the list before the Gazette prints. Yehuda’s cards use Kessler, Dahan and Mendez.',
+        t: '1. Cold Without a Plug, by Aaron Kessler. 2. “Ice by Wagon,” by Daniel Mendez. 3. Kitchens Long Ago.',
+        fix: [{ at: 'Mendez.', to: 'Mendez, in Science Corner Magazine.', o: ['Mendez, in the 1940s.', 'Mendez, on my desk.'], why: 'An article line also says where it appeared.', hint: 'What does an article line need at its end?' },
+          { at: 'Ago.', to: 'Ago, by Natan Dahan.', o: ['Ago, by Yehuda.', 'Ago, a good book.'], why: 'A book line needs its author too.', hint: 'Who wrote that book?' }],
+        say: 'Fix the two lines that have a part left out.', how: ['Book: title and author. Article: add the magazine.', 'Tap the last word of a short line. Pick the fix.'],
+        why: { q: 'Why fix the list before the Gazette prints?', o: ['Readers use it to find each source', 'It makes the paper longer', 'Mr. Feld likes long lists'], a: 'Readers use it to find each source' } }],
+    done: 'The Gazette prints, and every source is there, with *every part*.' });
+  ['WRIT.RES.L06.01', 'WRIT.RES.L06.02', 'WRIT.RES.L06.03'].forEach(function (id) { var b = B[id]; if (b && b.hook) { delete b.watch; delete b.oops; } });
+
+  /* ---------- "How to do it" for the check questions (2-3 steps, a worked example on other words, never the answer) ---------- */
+  KEEP('WRIT.RES.L06.01', { unit: 'U_G5_WRIT_RES', s: 'Read what each source says.\nSame answer? They agree. Different answers? Check a third.\nUse the answer two sources agree on.', q: {
+    'Tzvi Hirsch reads two library books about root cellars. Both say a root cellar stays cool because it is under the ground. What do the two books do?': 'Read what each book says, one at a time.\nLike this: Kessler and Dahan both say ice was kept in sawdust. Same answer.\nAre these two answers the same or different? Pick the word for that.',
+    'Binyamin reads one article that says the iceman came every day, and another that says twice a week. He uses “every day” because it sounds better. Which mistake is it?': 'First: do the two articles say the same thing?\nLike this: Mendez said the 1930s and Dahan the 1940s, so Yehuda checked Kessler.\nWhat did Binyamin do instead? Name that mistake.',
+    'Put Binyamin’s fix in order. Tap the sentences in order.': 'Find the sentence that names the problem. It goes first.\nLike this, at home: the milk smelled sour, so Ima checked the date, then poured it out.\nFollow so, then and now. One sentence does not belong.' } });
+  KEEP('WRIT.RES.L06.02', { unit: 'U_G5_WRIT_RES', s: 'Check the card for three parts.\nOne fact, your own words, and the source at the bottom.', q: {
+    'Binyamin’s card: “Ice was cut from lakes in winter, and the iceman brought it in a wagon. Source: Kitchens Long Ago, Dahan.” Which mistake is it?': 'Count the facts on the card.\nLike this: “Milk was cool. Source: Dahan” holds one fact.\nThen check the bottom for a source. Which part is wrong?',
+    'Tzvi Hirsch’s card: “A springhouse sat over a cold stream.” Nothing else is on the card. Which mistake is it?': 'Check the card for three parts: one fact, own words, the source.\nLike this: “Sawdust kept ice cold. Source: Kessler” has all three.\nWhich of the three is missing here?',
+    'Put Tzvi Hirsch’s fix in order. Tap the sentences in order.': 'First say what is wrong with his card.\nLike this, at home: the jar had no label, so Ima tasted it, then wrote Jam.\nThe last sentence says the card is complete. One does not belong.' } });
+  KEEP('WRIT.RES.L06.03', { unit: 'U_G5_WRIT_RES', s: 'Book: Title, by Author.\nArticle: “Title,” by Author, in the magazine.\nEvery source on your cards gets one line.', q: {
+    'Dovid used the book Machines at Home, by Avi Levitan. His list says only: “Machines at Home.” Which mistake is it?': 'A book line needs two parts: the title and the author.\nLike this: “Kitchens Long Ago, by Natan Dahan” has both.\nCheck Dovid’s line. Are both parts there?',
+    'Tzvi Hirsch’s note cards come from three sources. His source list has two lines. Which mistake is it?': 'Count the sources on his note cards.\nThen count the lines on his list.\nLike this: cards from 4 sources need 4 lines. Do his numbers match?',
+    'Binyamin used the article “Old Ways to Keep Milk Cold,” by Shmuel Navon, in Science Corner Magazine. Build his line. Tap the parts in order.': 'An article line goes: title, then author, then where it appeared.\nLike this: “The Last Iceman,” by Rafael Toledano, in Young Explorer Magazine.\nOne tile does not belong.' } });
+})(window.ONE_BITE, window.TL_DO);
+</script>

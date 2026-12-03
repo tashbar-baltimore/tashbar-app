@@ -1,0 +1,91 @@
+<script>
+/* U_G6_SS_GEO.html: Grade 6 geography, SS.GEO.L07.01 (Round 2, master prompt 5: the proven order, flow 'explicit').
+   Eretz Yisroel's neighbors and waters on a map. Built by https://claude.ai/code/session_0131oV4SPjr9emHwp9PWakdY.
+   Plan: docs/lesson-redesign/plans/G6-SS.GEO.md.
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   Order: hook, Try it 1 = review of latitude (SS.GEO.L05.02, review:true), the learn cards (I do), the labeled painted map (we do),
+   then the trip map with every place unnamed (you do, the big moment), then Show me.
+   The check questions have fixed text, so their "How to do it" steps are keyed by it. packs (HowToDo) load after this file and assign
+   whole TL_DO entries, so the entry here is a property whose setter keeps these steps (as in U_G4_SS_GEO.html).
+   No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function KEEP(id, how) { var add = function (v) { if (!v || typeof v !== 'object') return; if (v.q) for (var k in v.q) if (!(k in how.q)) how.q[k] = v.q[k]; if (!how.f && typeof v.f === 'function') how.f = v.f; };
+    add(D[id]); try { Object.defineProperty(D, id, { get: function () { return how; }, set: add, enumerable: true, configurable: true }); } catch (e) { D[id] = how; } }
+  function P(id, file, w, h, alt) { return { type: 'photo', id: id, file: file, w: w, h: h, alt: alt }; }
+
+  /* SKILL: I can find Eretz Yisroel's neighbors and waters on a map. BUILDS ON: SS.GEO.L05.02 (latitude: how far north). */
+  L('SS.GEO.L07.01', {
+    band: 'M68', style: 'build', flow: 'explicit', pic: '🗺️',
+    today: 'I can find Eretz Yisroel’s neighbors and waters',
+    bridge: 'SS.GEO.L05.02',
+    why: 'Every story in this unit happens on this map.',
+    hook: { kind: 'mystery', pic: '🗺️',
+      m: P('core-map-eretz-yisroel', 'core-map-eretz-yisroel.webp', 1100, 620, 'A painted map of Eretz Yisroel from above, with the sea on the left, a small lake in the north, a river running south into a long lake, and desert hills'),
+      t: 'One river joins two waters. One is fresh. One is so salty you float.',
+      q: 'Which water is which?',
+      pay: 'The fresh *Kinneret* is in the north. The salty *Dead Sea* is in the south.' },
+    learn: [
+      /* I do 1: the directions, worked one by one on the real map (the line says the name and the way; he taps it) */
+      { t: 'Use the *compass rose*. *Northeast* is up and to the right.',
+        act: { type: 'map', map: 'eretz', extra: ['arabia'],
+          steps: [
+            { tap: 'med', line: 'West is left on the compass rose. The big sea on the west is the Mediterranean Sea.', say: 'Tap the Mediterranean Sea, on the west.', hint: 'W is on the left of the compass. Find the big blue sea on the left.' },
+            { tap: 'lebanon', line: 'North is up. Lebanon is north of Eretz Yisroel.', say: 'Tap Lebanon, just above the star.', hint: 'N is at the top of the compass. Go straight up from the star.' },
+            { tap: 'syria', line: 'Northeast is between north and east: up, then right. Syria is northeast.', say: 'Tap Syria: up, then right of the star.', hint: 'Go up from the star, then right. Not straight up: that is Lebanon.' },
+            { tap: 'jordan', line: 'East is right. The country of Jordan is east of Eretz Yisroel.', say: 'Tap Jordan, the country to the east.', hint: 'E is on the right of the compass. Go right from the star.' },
+            { tap: 'egypt', line: 'Southwest is between south and west: down, then left. Egypt is southwest.', say: 'Tap Egypt: down, then left of the star.', hint: 'Go down from the star, then left.' }],
+          say: 'Tap each neighbor as you read its way.',
+          how: ['Find the star: Eretz Yisroel. Then find the compass rose.', 'North is up, east is right.', '*Northeast* is between them: up, then right.'] } },
+      /* I do 2: the river, with its real picture */
+      { t: 'The *Jordan River* flows out of the *Kinneret*. It flows south.',
+        m: P('yarden-river', 'yarden-river.jpg', 983, 696, 'The Yarden (Jordan River), with trees on its banks') },
+      /* I do 3: where it ends, and why that sea is salty */
+      { t: 'It ends in the *Dead Sea*. That sea is so salty, people float.',
+        m: P('dead-sea-salt-shore', 'dead-sea-salt-shore.webp', 1100, 620, 'The Dead Sea: still turquoise water with thick white salt crusted on the rocks along the shore, and tan desert cliffs behind') },
+      /* I do 4: the mistake at the heart of the skill (north is up the page, not uphill), as a chavrusa teaching back */
+      { who: { q: 'Eli and Ovadia teach it back to each other, chavrusa style. Which way does the *Jordan River* flow?',
+        o: [['Eli', 'North, because north is up the map'], ['Ovadia', 'South, downhill from the Kinneret']], a: 1,
+        why: 'Water flows *downhill*. The *Dead Sea* is far lower.' } }
+    ],
+    play: [
+      /* review of SS.GEO.L05.02: latitude tells how far north, used on today's places: the Kinneret is north of the Dead Sea */
+      { review: true, type: 'order', q: 'Review: a bigger latitude is farther north. Stack these places in Eretz Yisroel, farthest north on top.',
+        m: P('world-map-equator', 'world-map-equator.webp', 960, 514, 'World map with the equator and other lines of latitude drawn across it'),
+        steps: ['the Kinneret, 32.8° N', 'Yerushalayim, 31.8° N', 'the Dead Sea, 31.5° N', 'Eilat, 29.5° N'],
+        say: 'Put the places in order, farthest north first.',
+        how: ['A bigger latitude number is farther north.', 'Like this: 47° N is north of 26° N.', 'The smallest number is farthest south: it goes at the bottom.'] },
+      /* we do: the waters on the real painted map, with the help showing */
+      { type: 'label', photo: 'core-map-eretz-yisroel', q: 'North is the top of this painted map. Label the four waters of Eretz Yisroel.',
+        spots: [
+          { x: 22, y: 38, lx: 22, ly: 30, name: 'Mediterranean Sea', hint: 'The Mediterranean is the big sea on the west, the left.', tell: 'The big sea on the west.' },
+          { x: 55.3, y: 16.5, lx: 78, ly: 10, name: 'Kinneret', hint: 'The Kinneret is the small fresh lake at the top, in the north.', tell: 'A fresh lake in the north.' },
+          { x: 54.3, y: 36, lx: 78, ly: 34, name: 'Jordan River', hint: 'The river is the thin line between the two lakes.', tell: 'It flows south, downhill, out of the Kinneret.' },
+          { x: 52.6, y: 62, lx: 78, ly: 62, name: 'Dead Sea', hint: 'Follow the river down, south, to where it stops.', tell: 'Where the river ends. So salty, people float!' }],
+        extra: ['Red Sea'],
+        say: 'Put each label on its water.',
+        how: ['Start with the big sea on the left: that is west.', 'The small lake at the top is the Kinneret.', 'Follow the river down, south, to where it ends.'] },
+      /* you do, the BIG MOMENT: a whole trip on the compass map; every place unnamed until he finds it; help only when he asks */
+      { type: 'map', map: 'waters', extra: ['lebanon', 'egypt', 'med'],
+        story: 'Akiva’s family tours Eretz Yisroel for Sukkos. Find each stop on Tatty’s map.',
+        steps: [
+          { tap: 'kinneret', line: 'Day 1: we sail on the fresh lake in the north.', say: 'Tap the fresh lake in the north.', hint: 'North is up. Find the small lake near the top.' },
+          { tap: 'river', line: 'Day 2: we follow the river out of the lake’s south end.', say: 'Tap the river we follow.', hint: 'Look just below the lake, at its south end.' },
+          { tap: 'deadsea', line: 'Day 3: the river ends in a sea so salty, we float!', say: 'Tap the sea where the river ends.', hint: 'Follow the river south, down the map, to where it stops.' },
+          { tap: 'yerushalayim', line: 'Shabbos: Yerushalayim, in the hills just west of the Dead Sea.', say: 'Tap Yerushalayim.', hint: 'Start at the Dead Sea. West is left. Go a little left.' },
+          { tap: 'syria', line: 'Tatty points to the country northeast of Eretz Yisroel.', say: 'Tap the country to the northeast.', hint: 'Northeast is up, then right. Straight up is Lebanon.' },
+          { tap: 'jordan', line: 'East, across the Jordan River, is a country with the same name.', say: 'Tap the country to the east.', hint: 'East is right. Cross the river, to the right side.' }],
+        say: 'Read each stop. Tap the place on the map.',
+        how: ['Read the stop. Find its direction word.', 'Use the compass rose: north is up, east is right.', 'Like this: "west of the river" means to its left.'] }
+    ],
+    done: '*Syria* is northeast. The *Jordan River* flows south into the salty *Dead Sea*.'
+  });
+
+  /* "How to do it" for the three Show me questions: 2-3 steps for that question, and a worked example on different places */
+  KEEP('SS.GEO.L07.01', { unit: 'U_G6_SS_GEO', s: 'Picture the map you built.\nNorth is up, east is right.\nTap your answer.', q: {
+    'The Jordan River ends in which sea? The Dead Sea, the Mediterranean Sea, or the Red Sea?': 'The Jordan flows out of the Kinneret, in the north.\nFollow it south, downhill, to where it stops.\nLike this: the Potomac River flows to the Chesapeake Bay, so it ends in the bay.\nTap the sea at the river’s south end.',
+    'Which country is northeast of Eretz Yisroel? Syria, Egypt, or Jordan?': 'Northeast is between north and east: up, then right.\nPicture your map. From the star, go up, then right.\nLike this: from Baltimore, New York is northeast: up and to the right.\nTap the country you find there.',
+    'Which body of water is so salty that people float in it? The Dead Sea, the Kinneret, or the Jordan River?': 'The Kinneret and the Jordan River are fresh water.\nThe river ends in a low sea. The water dries up, and the salt stays.\nLike this: the ocean is salty, but rain water is fresh.\nTap the very salty sea.' } });
+})(window.ONE_BITE, window.TL_DO);
+</script>

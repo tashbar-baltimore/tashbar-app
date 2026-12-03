@@ -132,9 +132,9 @@ module.exports = function () {
   if (!/KRI\\\.DASH\\\.W\[1-6\]/.test(br) || !/'KRI\.DASH\.'/.test(g)) bad('evidence must use KRI.DASH.<world>.<item> ids');
   const cb = /TL_DASH_CLIPS=(\{[^}]*\})/.exec(br), clipsB = cb ? vm.runInNewContext('(' + cb[1] + ')') : null;
   if (!clipsB || JSON.stringify(clipsB) !== JSON.stringify(D.clipsReady)) bad('TL_DASH_CLIPS in src/MidbarDash.html must match CLIPS_READY in data.js');
-  { const sv = fs.readFileSync(path.join(ROOT, 'src', 'MidbarDashServer.js'), 'utf8'), sc = fs.readFileSync(path.join(ROOT, 'src', 'StaffClasses.html'), 'utf8'), w1 = !!(clipsB && clipsB.W1);
-    const a = /var MD_DAY_READY = (true|false);/.exec(sv), b = /const DASH_DAY_READY=(true|false);/.exec(sc);
-    if (!a || !b || (a[1] === 'true') !== w1 || (b[1] === 'true') !== w1) bad('MD_DAY_READY (MidbarDashServer.js) and DASH_DAY_READY (StaffClasses.html) must both equal TL_DASH_CLIPS.W1: a rebbe can put Midbar Dash on a boy\'s day only when a real boy can play it');
+  { const sv = fs.readFileSync(path.join(ROOT, 'src', 'MidbarDashServer.js'), 'utf8'), w1 = !!(clipsB && clipsB.W1);
+    const a = /var MD_DAY_READY = (true|false);/.exec(sv);
+    if (!a || (a[1] === 'true') !== w1) bad('MD_DAY_READY (MidbarDashServer.js; ClassesBucket.js ycDashOk_ reads it) must equal TL_DASH_CLIPS.W1: a rebbe can put Midbar Dash on a boy\'s day only when a real boy can play it');
     else oks.push('Midbar Dash: a rebbe can add it to a boy\'s day only once World 1\'s recordings are in (now: ' + (w1 ? 'yes' : 'not yet') + ')');
     const g = fs.readFileSync(path.join(ROOT, 'web', 'games', 'midbar-dash', 'game.js'), 'utf8'), ht = /function howTo\([\s\S]*?(?=\n  (?:function |\/\*))/.exec(g);
     if (!ht || /say\(\s*c\.line/.test(ht[0])) bad('the How-to card must never speak its lesson line with the computer voice (it spells Hebrew sounds)');
@@ -189,7 +189,7 @@ module.exports = function () {
     if (JSON.parse(bk.tabs.MS_State.rows.find(r => r[0] === 'MDBOY01')[1]).dashFocus !== false) bad('turning Calm run off did not reach the boy');
     const ui = fs.readFileSync(path.join(ROOT, 'src', 'MidbarDashStaff.html'), 'utf8') + fs.readFileSync(path.join(ROOT, 'src', 'MidbarDashServer.js'), 'utf8');
     if (/T\$|\$\d|balance|ledger/i.test(ui)) bad('the rebbe\'s view must show no money');
-    if (!/MidbarDashStaff/.test(fs.readFileSync(path.join(ROOT, 'src', 'StaffGrid.js'), 'utf8')) || !/#mds-btn/.test(fs.readFileSync(path.join(ROOT, 'src', 'StaffHome.html'), 'utf8'))) bad('the rebbe\'s view is not on the staff page (StaffGrid.js, StaffHome.html Reports)');
+    if (!/MidbarDashStaff/.test(fs.readFileSync(path.join(ROOT, 'src', 'StaffGrid.js'), 'utf8')) || !/'btn:mds-btn'/.test(fs.readFileSync(path.join(ROOT, 'src', 'StaffPortal.html'), 'utf8'))) bad('the rebbe\'s view is not on the staff portal (StaffGrid.js, StaffPortal.html Teachers › Track progress)');
     oks.push('Midbar Dash, the rebbe\'s view: staff only, his world, level and sounds, the Calm run switch saved on the server and never undone by his own save, no money');
   } catch (e) { bad('the rebbe\'s view check crashed: ' + e.message); }
   Object.keys(D.clipsReady).filter(w => D.clipsReady[w]).forEach(w => { const miss = D.clipsFor(w).filter(c => !fs.existsSync(path.join(ROOT, 'art', 'sounds', c + '.mp3'))); if (miss.length) bad(w + ' is marked ready but ' + miss.length + ' recordings are missing (e.g. ' + miss[0] + ')'); });

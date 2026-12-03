@@ -2,8 +2,8 @@
    the Music Pavilion and Talk to my Rebbe, on the boy page, as a made-up boy with made-up server answers.
    For each place: SHK.go(id) opens a full page with exactly one house top left (no x), only button-kit buttons, at most one main;
    every function is used and the right server call is made with the right arguments; lessons open only through SHK.openLesson.
-   The Canteen's four doors keep their order (Buy food, Get canteen money, My story, Lessons), the same order tests/run.js checks
-   on the old canteen; it says "canteen money"; it stays shut during class (TM_CLASS) and makes no server call then.
+   The Canteen's doors keep their order (Buy food, Get canteen money, Canteen story, and Canteen Crew only for a boy on the crew); the money
+   lessons live in My money (one route to each thing, HoS 2026-12-01, docs/SHELL-ROUTES-AUDIT.md); it says "canteen money"; it stays shut during class (TM_CLASS) and makes no server call then.
    Restores the page afterwards (boy, map, server, lesson opener, music). */
 module.exports.page = async function (pg) {
   const fails = [], oks = [];
@@ -16,7 +16,9 @@ module.exports.page = async function (pg) {
     const G = window.google.script.run, D0 = Object.getOwnPropertyDescriptor(window.google.script, 'run');
     const calls = [], lessons = [];
     const R = {
-      cnKidInfo: () => ({ ok: true, cash: 2.5, pf: 1, order: null, menuN: 3, crew: { assigned: false, isCrew: false, done: [], all: [] } }),
+      cnKidInfo: () => ({ ok: true, cash: 2.5, pf: 1, order: null, menuN: 3, hours: 'Mon, Tue 12:00–12:45', openNow: !!window.__shpOpen, crew: { assigned: !!window.__shpCrew, isCrew: !!window.__shpCrew, done: [], all: [] } }),
+      cnCrewOrders: () => ({ ok: true, open: true, text: 'Mon, Tue 12:00–12:45', orders: window.__shpCrewDone ? [] : [{ id: 'Oc1', name: 'Made-up Avi', items: 'Pretzels', status: 'pending', paid: true }], done: window.__shpCrewDone ? [{ id: 'Oc1', name: 'Made-up Avi', items: 'Pretzels', status: 'picked', paid: true }] : [] }),
+      cnCrewOrderSet: (t, id, st) => { if (st === 'ready') return { ok: true, open: true, orders: [{ id: 'Oc1', name: 'Made-up Avi', items: 'Pretzels', status: 'ready', paid: true }], done: [] }; window.__shpCrewDone = 1; return { ok: true, open: true, orders: [], done: [{ id: 'Oc1', name: 'Made-up Avi', items: 'Pretzels', status: 'picked', paid: true }] }; },
       cnOrderMenu: () => ({ ok: true, cash: 2.5, pf: 0.5, story: [{ note: 'Sign-off: on time', cents: 20 }, { note: 'Bought pretzels', cents: -75 }],
         menu: [{ id: 'm1', name: 'Pretzels', price: 0.75, emoji: '🥨', out: false, left: null }, { id: 'm2', name: 'Water', price: 0.5, emoji: '💧', out: false, left: 4 }, { id: 'm3', name: 'Pizza', price: 3, emoji: '🍕', out: false, left: null }, { id: 'm4', name: 'Apple juice', price: 1, emoji: '🧃', out: true, left: 0 }],
         open: window.__shpOrder ? [window.__shpOrder] : [], recent: [] }),
@@ -50,7 +52,7 @@ module.exports.page = async function (pg) {
       /* the five tiles: kit tiles with their class-lock doors */
       const want = { canteen: 'canteen', library: 'library', olamhaba: 'olamhaba', music: 'music', talk: 'talk' };
       o.tiles = Object.keys(want).map(id => { const t = document.createElement('div'); t.innerHTML = K.tile(id); const b = t.firstElementChild; return !!(b && b.classList.contains('tlk-tile') && b.getAttribute('data-shdoor') === want[id] && b.getAttribute('data-shgo') === id); });
-      o.listed = Object.keys(want).every(id => K.places().some(d => d.id === id));
+      o.listed = Object.keys(want).every(id => K.shown(id)) && K.places('c').some(d => d.id === 'canteen') && !K.places().some(d => d.id !== 'canteen' && Object.keys(want).indexOf(d.id) >= 0);   /* one door (docs/ONE-DOOR.md): the Canteen in the Golden City; Library in My learning; Talk, Olam Haba, Music in Me */   /* Music is a setting in My profile, not a Golden City tile (HoS 2026-12-01) */
       await sleep(300); calls.length = 0;
 
       /* ---------- THE CANTEEN ---------- */
@@ -73,8 +75,7 @@ module.exports.page = async function (pg) {
       const cc = called('cnOrderCancel')[0]; o.cnCancel = !!(cc && cc[1] === 'tok-shp' && /^O/.test(cc[2])) && /\$1\.25 is back in your canteen money/.test(document.getElementById('shk-canteen').textContent);
       q('canteen', '[data-p="cash"]').click(); await sleep(30); o.cnCash = /Where canteen money comes from/.test(document.getElementById('shk-canteen').textContent) && !!q('canteen', '.tlk-quiet[data-shp="cn-store"]'); o.cnCashShape = shape('canteen');
       q('canteen', '[data-p="story"]').click(); await sleep(30); o.cnStory = /Sign-off: on time/.test(document.getElementById('shk-canteen').textContent) && qa('canteen', '.shp-list .tlk-money').length === 2;
-      q('canteen', '[data-p="learn"]').click(); await sleep(30); const ls = qa('canteen', '[data-shp="lesson"]'); o.cnLessons = ls.length; o.cnLearnShape = shape('canteen');
-      if (ls[0]) { const id = ls[0].dataset.id; ls[0].click(); await sleep(60); o.cnLesson = lessons[lessons.length - 1] === id && /^LIFE\.FIN\./.test(id) && !document.getElementById('shk-canteen'); }
+      o.cnNoLearn = !q('canteen', '[data-p="learn"]');   /* not on the crew: no Canteen Crew door */
       /* during class (no teacher opened the canteen): shut, and no server call */
       window.TM_CLASS = () => ({ k: 'T1' }); calls.length = 0; K.go('canteen'); flyOff(); await sleep(200);
       o.cnClass = /The canteen opens after class/.test((document.getElementById('shk-canteen') || {}).textContent || '') && !called('cnOrderMenu').length && !q('canteen', '[data-shp="cn-door"]');
@@ -92,7 +93,7 @@ module.exports.page = async function (pg) {
       /* ---------- THE OLAM HABA SKY ---------- */
       const d = new Date(); A.st.ohb = { d: d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(), t: 12, k: 3, L: 250, S: 7, P: [0, 3] };
       K.go('olamhaba'); flyOff(); await sleep(60); o.oh = shape('olamhaba');
-      o.ohPearls = qa('olamhaba', '.shp-pearl:not(.no)').length === 2 && qa('olamhaba', '.shp-pearl.no').length === 6; o.ohStars = qa('olamhaba', '.shp-stars i').length === 7;
+      o.ohPearls = qa('olamhaba', '.shp-pearl:not(.no)').length === 2 && qa('olamhaba', '.shp-pearl.no').length === 0 && !/still waiting/.test((document.getElementById('shk-olamhaba') || {}).textContent || ''); o.ohStars = qa('olamhaba', '.shp-stars i').length === 7;
       o.ohWords = /My Olam Haba/.test(o.oh.text || '') && /the effort is what counts/.test(o.oh.text || '') && /Pirkei Avos 5:23/.test(o.oh.text || '');
       const kg = q('olamhaba', '.tlk-main'); o.ohGo = !!kg && kg.textContent === 'Keep going!'; kg && kg.click(); await sleep(60); flyOff(); await sleep(450); o.ohClosed = !document.getElementById('shk-olamhaba');
 
@@ -122,7 +123,19 @@ module.exports.page = async function (pg) {
       /* the house closes a page */
       const hs = q('talk', '.tlk-home'); hs && hs.click(); await sleep(80); flyOff(); await sleep(450); o.houseCloses = !document.getElementById('shk-talk');
       /* K-1: none of this */
-      window.TL_MAP = Object.assign({}, window.TL_MAP, { grade: 1 }); K.go('talk'); flyOff(); await sleep(60); o.k1 = !document.getElementById('shk-talk') && !K.places().some(d => Object.keys(want).indexOf(d.id) >= 0);
+      /* THE CANTEEN CREW AT WORK (HoS approval 2026-12-01): only a crew boy sees it on the home under his day; the orders open in canteen hours */
+      { const card = () => { const h = K.crewCard ? K.crewCard() : ''; const d = document.createElement('div'); d.innerHTML = h; return d; };
+        window.__shpCrew = 0; window.__shpOpen = 0; window.__shpCrewDone = 0; K.closeAll(); K.go('canteen'); flyOff(); await sleep(80); K.closeAll();
+        o.crewNone = !card().querySelector('section') && !K.places().some(d => d.id === 'crew');
+        window.__shpCrew = 1; K.go('canteen'); flyOff(); await sleep(80); K.closeAll();
+        const shut = card(); o.crewShut = /Canteen hours: Mon, Tue 12:00–12:45/.test(shut.textContent) && !shut.querySelector('[data-shgo="crew"]');
+        window.__shpOpen = 1; K.go('canteen'); flyOff(); await sleep(80); K.closeAll();
+        const opn = card(); o.crewOpen = !!opn.querySelector('.tlk-quiet[data-shgo="crew"]') && !opn.querySelector('.tlk-main') && !K.places().some(d => d.id === 'crew');
+        K.go('crew'); flyOff(); await sleep(120); const cs = shape('crew'); o.crewPage = cs.open && cs.houses === 1 && cs.kit && /Made-up Avi/.test(cs.text) && called('cnCrewOrders').length > 0;
+        const rd = q('crew', '[data-crew="ready"]'); if (rd) { rd.click(); await sleep(80); } o.crewReady = called('cnCrewOrderSet', c => c[2] === 'Oc1' && c[3] === 'ready').length === 1 && !!q('crew', '[data-crew="done"]');
+        const dn = q('crew', '[data-crew="done"]'); if (dn) { dn.click(); await sleep(80); } o.crewDone = called('cnCrewOrderSet', c => c[3] === 'done').length === 1 && /Handed over today/.test((document.getElementById('shk-crew') || {}).textContent || '');
+        K.closeAll(); window.__shpCrew = 0; window.__shpOpen = 0; }
+      window.TL_MAP = Object.assign({}, window.TL_MAP, { grade: 1 }); K.go('talk'); flyOff(); await sleep(60); o.k1 = !document.getElementById('shk-talk') && !Object.keys(want).some(id => K.shown(id));
     } catch (e) { o.err = String(e && e.stack || e).slice(0, 400); }
     try { K.closeAll(); } catch (e) {} flyOff();
     if (D0) Object.defineProperty(window.google.script, 'run', D0); else window.google.script.run = G;
@@ -139,10 +152,10 @@ module.exports.page = async function (pg) {
   const page = (s, n) => chk(s && s.open && s.houses === 1 && s.tl && s.xs === 0 && s.kit && s.mains <= 1, n + ' is a full page with one house top left, no x, only kit buttons, at most one main (got ' + JSON.stringify(Object.assign({}, s, { text: undefined })) + ')');
   chk(o.on, 'a grade 5 made-up boy has the new shell');
   chk(o.tiles && o.tiles.every(Boolean) && o.listed, 'the five tiles are kit tiles with their class-lock doors (got ' + JSON.stringify(o.tiles) + ')');
-  page(o.cn, 'the Canteen'); page(o.cnShop, 'the Canteen (tray)'); page(o.cnCheck, 'the Canteen (Buy it?)'); page(o.cnCashShape, 'the Canteen (Get canteen money)'); page(o.cnLearnShape, 'the Canteen (Lessons)');
+  page(o.cn, 'the Canteen'); page(o.cnShop, 'the Canteen (tray)'); page(o.cnCheck, 'the Canteen (Buy it?)'); page(o.cnCashShape, 'the Canteen (Get canteen money)');
   chk(o.cnMenuCall, 'the Canteen asks cnOrderMenu and cnKidInfo with his token');
-  chk(JSON.stringify(o.cnDoors) === '["buy","cash","story","learn"]', 'the Canteen doors are in order buy, cash, story, learn (got ' + JSON.stringify(o.cnDoors) + ')');
-  chk(JSON.stringify(o.cnDoorWords) === '["Buy food","Get canteen money","My story","Lessons"]', 'the Canteen doors say Buy food, Get canteen money, My story, Lessons (got ' + JSON.stringify(o.cnDoorWords) + ')');
+  chk(JSON.stringify(o.cnDoors) === '["buy","cash","story"]' && o.cnNoLearn, 'the Canteen doors are in order buy, cash, story (no Canteen Crew door for a boy not on the crew; money lessons live in My money) (got ' + JSON.stringify(o.cnDoors) + ')');
+  chk(JSON.stringify(o.cnDoorWords) === '["Buy food","Get canteen money","Canteen story"]', 'the Canteen doors say Buy food, Get canteen money, Canteen story (got ' + JSON.stringify(o.cnDoorWords) + ')');
   chk(o.cnWord && o.cnMoneyPill, 'the Canteen says "canteen money" and shows it as a money box');
   chk(o.cnQuarter, 'the Level Pass note shows when the server says pf < 1');
   chk(o.cnLocked, 'food he cannot pay for is locked, sold-out food says so');
@@ -153,8 +166,6 @@ module.exports.page = async function (pg) {
   chk(o.cnCancel, 'Cancel calls cnOrderCancel(token, orderId) and shows the money the server gave back');
   chk(o.cnCash, 'Get canteen money says where it comes from, with a quiet "Get a Canteen Card"');
   chk(o.cnStory, 'My story shows money in and out from the server');
-  chk(o.cnLessons >= 5, 'Lessons lists at least 5 money lessons (got ' + o.cnLessons + ')');
-  chk(o.cnLesson, 'a money lesson opens through SHK.openLesson and closes the canteen');
   chk(o.cnClass, 'during class the Canteen says it opens after class and asks the server nothing');
   page(o.lb, 'My Library'); page(o.lbShelfShape, 'My Library (a shelf)');
   chk(o.lbCall && o.lbTitle, 'My Library asks libMyLibrary with his token and is named "<first name>’s Library"');
@@ -163,7 +174,7 @@ module.exports.page = async function (pg) {
   chk(o.lbShelf, 'a shelf shows its books on Earlier / Now / Next, never a level number');
   chk(o.lbLesson, 'a book opens its lesson through SHK.openLesson');
   page(o.oh, 'the Olam Haba sky');
-  chk(o.ohWords && o.ohPearls && o.ohStars, 'the Olam Haba sky shows My Olam Haba, how it works, his pearls (2 found, 6 waiting) and his stars');
+  chk(o.ohWords && o.ohPearls && o.ohStars, 'the Olam Haba sky shows My Olam Haba, how it works, his pearls (the 2 he found; no "still waiting" score) and his stars');
   chk(o.ohGo && o.ohClosed, '"Keep going!" is the kit main button and takes him home');
   page(o.mu, 'Music');
   chk(o.muInfo && o.muOff && o.muVol, 'Music asks msMusicInfo with his token, has "No music" and a volume');
@@ -176,8 +187,10 @@ module.exports.page = async function (pg) {
   chk(o.trSend, 'Send calls crSend(token, staffId, text) and says who it went to');
   chk(o.trPrefill, 'another part of the app can open it with a note already written (SHP.talk)');
   chk(o.houseCloses, 'the house closes the page');
+  chk(o.crewNone && o.crewShut && o.crewOpen, 'Canteen Crew: a boy not on the crew sees nothing; a crew boy sees it as a card under his day on the home (never as a door), with the canteen hours when it is closed and a quiet Canteen orders in canteen hours', { none: o.crewNone, shut: o.crewShut, open: o.crewOpen });
+  chk(o.crewPage && o.crewReady && o.crewDone, 'Canteen orders: a full page (house, kit buttons) from cnCrewOrders; Ready then Handed over go to the server (cnCrewOrderSet)', { page: o.crewPage, ready: o.crewReady, done: o.crewDone });
   chk(o.k1, 'a Grade 1 boy gets none of these places');
   chk(o.left === 0, 'no page is left open');
-  if (!fails.length) oks.push('new shell E: Canteen (4 doors in order: Buy food, Get canteen money, My story, Lessons; buy, cancel, story, money lessons, shut in class), My Library (picks, shelves, books open lessons), Olam Haba sky (pearls, stars, Keep going!), Music (moods, No music, volume, songs from the server), Talk to my Rebbe (staff list, Send? asked first, crSend): full pages, one house top left, kit buttons only, right server calls, lessons through SHK.openLesson');
+  if (!fails.length) oks.push('new shell E: Canteen (doors in order: Buy food, Get canteen money, Canteen story; buy, cancel, story, shut in class), My Library (picks, shelves, books open lessons), Olam Haba sky (pearls, stars, Keep going!), Music (moods, No music, volume, songs from the server), Talk to my Rebbe (staff list, Send? asked first, crSend): full pages, one house top left, kit buttons only, right server calls, lessons through SHK.openLesson');
   return { fails, oks };
 };

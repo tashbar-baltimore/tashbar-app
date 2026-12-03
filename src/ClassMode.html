@@ -6,6 +6,8 @@
 (function(){
 if(typeof render!=='function'||typeof startMission!=='function'||typeof A==='undefined') return;
 const TMC={s:null,checked:null,timer:null,done:0,ending:false};
+/* sounds (HoS 2026-12-01): the shared library first (TLK.sfx); true when it played, so the old SND sound stays the fallback */
+const tmS=(n,o)=>{ try{ return !!(window.TLK&&TLK.sfx&&TLK.sfx(n,o)); }catch(e){ return false; } };
 window.TM_CLASS=()=>TMC.s&&!doorOpen('canteen')?TMC.s:null;   /* the Canteen asks this; a teacher's rule can open the Canteen during the afternoon */
 const SUBJ={SHEET:['📝','Worksheet'],MATH:['📐','Math'],READ:['📖','Reading'],WRIT:['✍️','Writing'],LANG:['✍️','Writing'],SCI:['🔬','Science'],ELEC:['⚛️','Electives'],LK:['📜','Limudei Kodesh'],HEB:['📜','Limudei Kodesh · Lashon Hakodesh'],SIM:['😊',"B'Simcha"],SS:['🌎','Social Studies'],COMP:['💻','Computing'],LIFE:['💵','Life and Money'],TCH:['🧑‍🏫','Class lesson']};
 /* v128 (DECISION 2230): a class can have several lessons, and teacher-made lessons (TCH.*) arrive with their questions */
@@ -45,7 +47,7 @@ function css(){ if(document.getElementById('tm-css')) return; const s=document.c
 const YCW_ART={   /* name: slices. Filled in as the pictures arrive and pass their check (art/CATALOG.md) */
  'ycb-paper':1,'ycb-paper-done':1,'ycb-done-tray':1,'ycb-confetti':1,'ycb-ic-lock':1,'ycb-ic-worksheet':1,'ycb-ic-science':1,'ycb-ic-electives':1,
  'ycb-ic-trades':1,'ycb-ic-canteen':1,'ycb-ic-duels':1,'ycb-ic-store':1,'ycw-ic-detective':1,'ycw-ic-blocks':1,'ycw-ic-lab':1,'ycw-ic-library':1,'ycw-ic-calm':1,
- 'ycw-k-sky':3,'ycw-k-far':3,'ycw-k-mid':3,'ycw-k-near':3,'ycw-k-hall':3,'ycw-k-spring':3,'ycw-k-terrace':3,'ycw-k-gate':3,'ycw-k-library':3,'ycw-k-summit':3,'ycw-k-nook':3,'ycw-k-trail':4,
+ 'ycw-k-sky':3,'ycw-k-far':3,'ycw-k-mid':3,'ycw-k-near':3,'ycw-k-hall':3,'ycw-k-spring':3,'ycw-k-terrace':3,'ycw-k-gate-hd-alt':3,'ycw-k-gate-hd-open-alt':3,'ycw-k-library':3,'ycw-k-summit':3,'ycw-k-nook':3,'ycw-k-trail':4,
  'ycw-c-sky':3,'ycw-c-far':3,'ycw-c-mid':3,'ycw-c-near':3,'ycw-c-square':3,'ycw-c-skygate':3,'ycw-c-canteen':3,'ycw-c-market':3,'ycw-c-arena':3,'ycw-c-pavilion':3,'ycw-c-workshop':3,'ycw-c-calm':3,
  'ycw-fx-cloudwall':3,'ycw-fx-rays':3,'ycw-fx-mist':3,'ycw-k-birds':1,'ycw-k-bridge':1,'ycw-c-gondola':1,'ycw-fx-trail':1,'ycw-ui-plaque-kingdom':1,'ycw-ui-plaque-city':1,'ycw-ui-ring':1,
  'ycb-bucket-back':1,'ycb-bucket-glow':1,'ycb-sparkles':1,'ycb-ic-math':1,'ycb-ic-reading':1,'ycb-ic-writing':1,'ycb-ic-chumash':1,
@@ -53,7 +55,7 @@ const YCW_ART={   /* name: slices. Filled in as the pictures arrive and pass the
  'ycw-ic-work':1,'ycw-ic-trail':1,'ycw-ic-profile':1,'ycw-ic-music':1,'ycw-ic-talk':1,'ycw-ic-tracks':1,'ycw-ic-games':1,'ycw-ui-coin':1,'ycw-ui-star':1 };
 const YCI=n=>YCW_ART[n]?`<img src="/pics/${n}.webp" alt="" draggable="false">`:'';
 const YCP=(n,cls)=>{ const k=YCW_ART[n]; if(!k) return ''; const one=i=>`<img src="/pics/${n}${k>1?'-'+(i+1):''}.webp" alt="" draggable="false" decoding="async">`; return `<div class="ycw-pic ${cls||''}">${Array.from({length:k},(_,i)=>one(i)).join('')}</div>`; };
-const YCW_SCENES={ gate:{part:'k',x:-1,y:0,place:'ycw-k-gate'}, terrace:{part:'k',x:0,y:0,place:'ycw-k-terrace'}, hall:{part:'k',x:1,y:0,place:'ycw-k-hall'},
+const YCW_SCENES={ gate:{part:'k',x:-1,y:0,place:'ycw-k-gate-hd-open-alt'}, terrace:{part:'k',x:0,y:0,place:'ycw-k-terrace'}, hall:{part:'k',x:1,y:0,place:'ycw-k-hall'},
   spring:{part:'k',x:2,y:0,place:'ycw-k-spring'}, trail:{part:'k',x:3,y:0,place:'ycw-k-trail'}, city:{part:'c',x:2,y:1,place:'ycw-c-square'} };
 const YCW={el:null,scene:'',cam:{x:0,y:0},fly:null,raf:0,reduce:false};
 try{ YCW.reduce=matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
@@ -97,18 +99,18 @@ function ycwGo(name,done){ const w=ycwBuild(), S=YCW_SCENES[name]||YCW_SCENES.ha
  place.classList.remove('ycw-in'); place.classList.add('ycw-out');
  YCW.fly={fx:from.x,fy:from.y,tx:S.x,ty:S.y,t0:performance.now(),dur:S.y!==from.y?2800:2200,up:S.y>from.y,done:()=>{ place.classList.remove('ycw-out'); showPlace(); if(done) done(); }};
  w.dataset.scene=name; const fx=w.querySelector(S.y>from.y?'.ycw-gondola':'.ycw-birds'); if(fx){ fx.classList.remove('go'); void fx.offsetWidth; fx.classList.add('go'); }
- try{ SND.whoosh&&SND.whoosh(); }catch(e){} }
+ try{ if(!(tmS('warp')||tmS('page',{i:1}))) SND.whoosh&&SND.whoosh(); }catch(e){} }
 function ycCss(){ if(document.getElementById('yc-css')) return; const s=document.createElement('style'); s.id='yc-css'; s.textContent=`
 #ycworld{position:fixed;inset:0;z-index:1;overflow:hidden;pointer-events:none;display:none;background:#CFEAFF;--k:1;--c:0}
 body.yc-world #tl-tourhint{display:none!important}
 body.yc-home.gm-home #ycworld{display:block;z-index:29}
 #ycgate{position:fixed;inset:0;z-index:2147483600;pointer-events:none;overflow:hidden;background:transparent;opacity:0}#ycgate.ycg-go{opacity:1;background:#FFF6DA;animation:ycgOut 3.4s ease-in forwards}#ycgate:not(.ycg-go) *{animation-play-state:paused!important}
-#ycgate .ycg-scene{position:absolute;inset:0;container-type:size;animation:ycgFly 3.2s cubic-bezier(.55,0,.6,1) forwards;transform-origin:62% 46%}
+#ycgate .ycg-scene{position:absolute;inset:0;container-type:size;animation:ycgFly 3.2s cubic-bezier(.55,0,.6,1) forwards;transform-origin:50% 43%}
 #ycgate .ycw-pic{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100cqw,177.78cqh);height:max(100cqh,56.25cqw);display:flex}#ycgate .ycw-pic img{flex:1 1 0;min-width:0;height:100%;object-fit:fill}
-#ycgate .ycg-doors{position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);transform:translate(-50%,-50%);animation:ycgDoors 1.3s .35s ease-in forwards}
-#ycgate .ycg-flash{position:absolute;inset:0;background:radial-gradient(circle at 62% 46%,rgba(255,244,200,1),rgba(255,230,150,.6) 30%,rgba(255,230,150,0) 60%);opacity:0;animation:ycgFlash 3.2s ease-in forwards}
+#ycgate .ycg-shut{animation:ycgDoors 1.1s .35s ease-in forwards}
+#ycgate .ycg-flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 43%,rgba(255,244,200,1),rgba(255,230,150,.6) 30%,rgba(255,230,150,0) 60%);opacity:0;animation:ycgFlash 3.2s ease-in forwards}
 @keyframes ycgFly{0%{transform:scale(1)}35%{transform:scale(1.08)}100%{transform:scale(3.2)}}
-@keyframes ycgDoors{to{opacity:0;transform:translate(-50%,-50%) scale(1.25)}}
+@keyframes ycgDoors{to{opacity:0}}
 @keyframes ycgFlash{0%,45%{opacity:0}85%{opacity:1}100%{opacity:1}}
 @keyframes ycgOut{0%,88%{opacity:1}100%{opacity:0}}
 body.yc-home.gm-home #gm{background:transparent!important}
@@ -301,11 +303,11 @@ function ycCrystal(lit,i){ const n=lit?'ycw-k-crystal-lit':'ycw-k-crystal', has=
 function ycISHTML(){ const s=TMC.s, y=s.yc, B=s.bucket, K=window.TLK, pill=(k,t)=>K?K.pill(k,t):`<span>${E(t)}</span>`;
  const isDone=x=>x.done||(typeof mastered==='function'&&A.st&&x.skill&&mastered(A.st,x.skill));
  const done=B.core.filter(isDone).length, complete=done>=B.core.length&&B.complete;
- const title=x=>x.t==='sheet'||x.t==='game'?x.name:x.t==='subj'?(x.lesson||(x.skill&&nameOf(x.skill)!==x.skill?nameOf(x.skill):'')||'Your next '+x.name+' lesson'):nameOf(x.skill);
- const sub=x=>x.t==='sheet'?'Worksheet':x.t==='game'?'Kriah game':(SUBJ[subjOf(x.skill)]||['',''])[1]||x.name||'';
+ const title=x=>x.t==='review'?(x.lesson||x.name):x.t==='game'?(x.lesson||x.name):x.t==='sheet'?x.name:x.t==='subj'?(x.lesson||(x.skill&&nameOf(x.skill)!==x.skill?nameOf(x.skill):'')||'Your next '+x.name+' lesson'):nameOf(x.skill);
+ const sub=x=>x.t==='review'?'Quick review':x.t==='game'?(x.subj?x.subj+' game':'Practice game'):x.t==='sheet'?'Worksheet':(SUBJ[subjOf(x.skill)]||['',''])[1]||x.name||'';
  const todo=B.core.filter(x=>!isDone(x)), finished=B.core.filter(isDone);
- if(complete&&ycCelebrated!==s.id){ ycCelebrated=s.id; setTimeout(ycConfetti,500); }
- const bkId=String(s.id||'').replace(/:\d+c?$/,''); if(ycDoneSeen.id===bkId&&done>ycDoneSeen.n&&!complete){ try{ SND.chime&&SND.chime(); }catch(e){} } ycDoneSeen={id:bkId,n:done};   /* a warm chime when a crystal lights (docs/WORLD.md) */
+ if(complete&&ycCelebrated!==s.id){ ycCelebrated=s.id; setTimeout(ycConfetti,500); setTimeout(()=>tmS('done'),500); }
+ const bkId=String(s.id||'').replace(/:\d+c?$/,''); if(ycDoneSeen.id===bkId&&done>ycDoneSeen.n&&!complete){ try{ if(!tmS('star')) SND.chime&&SND.chime(); }catch(e){} } ycDoneSeen={id:bkId,n:done};   /* a warm chime when a crystal lights (docs/WORLD.md) */
  const why=y.why==='empty'?'No class work right now, so it is time for your bucket list.':y.why==='now'?'Your teacher sent you to your bucket list.':complete?'Your core is done. Your add-ons are open!':'Do your core tasks in any order. Each one you finish lights a crystal.';
  const crystals=`<div class="ycq-crystals" aria-label="${done} of ${B.core.length} crystals lit">${B.core.map((x,i)=>ycCrystal(i<done,i)).join('')}</div>`;
  const board=`<div class="ycq-board${complete?' ycq-glow':''}${window.SHK&&SHK.has('ycw-k-board')?' ycq-pic':''}">
@@ -329,7 +331,7 @@ function ycHTML(){ if(TMC.s.bucket) return ycISHTML(); const s=TMC.s, y=s.yc, sk
  return `<section class="ycw ycn shk-w-k">${ycScene('ycw-k-hall')}${ycTop(s,y.label,y.cls||s.clsName||s.name)}${ycBar(s)}${window.SHK&&SHK.ledge?SHK.ledge({note,main,tags}):''}</section>`; }
 function lockHTML(){ const s=TMC.s, sk=SKILLS(); if(s.yc) return ycHTML(); if(sk.length>1) return lockManyHTML(); const sj=SUBJ[subjOf(s.skill)]||['📘',s.subj], did=TMC.done>0||(typeof mastered==='function'&&A.st&&mastered(A.st,s.skill));
  return `<section class="tmw"><div class="tmc"><div class="top"><small>🧑‍🏫 Class lesson</small><h2>${E(s.name)}</h2><p>${E(sj[1])} · with ${E(s.by)}</p></div>
- <div class="ic" aria-hidden="true">${sj[0]}</div><p class="sub">Your class is learning this lesson together. Look at the board and follow your teacher.</p>
+ <div class="ic" aria-hidden="true">${sj[0]}</div><p class="sub">${s.note?'📝 '+E(s.note):'Your class is learning this lesson together. Look at the board and follow your teacher.'}</p>
  ${did?`<div class="done">⭐ Great job! You can do it again for practice, or wait for your teacher.</div>`:''}
  <button class="go" data-tm="go">${did?'Practice again':'Start the lesson'} 🚀</button>
  <p class="foot">The rest of the app opens again when class ends${s.until?` (at ${E(tm(s.until))})`:''}.</p></div></section>`; }
@@ -337,10 +339,12 @@ function nameOf(id){ try{ if(TMC.s&&TMC.s.names&&TMC.s.names[id]) return TMC.s.n
 function lockManyHTML(){ const s=TMC.s, sk=SKILLS();
  const rows=sk.map(id=>{ const sj=SUBJ[subjOf(id)]||['📘',''], did=typeof mastered==='function'&&A.st&&mastered(A.st,id); return `<button class="tml" data-tm="go" data-id="${E(id)}"><span class="ic2">${sj[0]}</span><span class="tx"><b>${E(nameOf(id))}</b><small>${E(sj[1])}${did?' · ⭐ done':''}</small></span><span class="ar">▶</span></button>`; }).join('');
  return `<section class="tmw"><div class="tmc"><div class="top"><small>🧑‍🏫 Class lessons</small><h2>${E(s.clsName||s.name)}</h2><p>with ${E(s.by)}</p></div>
- <p class="sub" style="margin-top:18px">Your teacher picked these lessons for now. Tap one to start.</p><div class="tmlist">${rows}</div>
+ <p class="sub" style="margin-top:18px">${s.note?'📝 '+E(s.note):'Your teacher picked these lessons for now. Tap one to start.'}</p><div class="tmlist">${rows}</div>
  <p class="foot">The rest of the app opens again when class ends${s.until?` (at ${E(tm(s.until))})`:''}.</p></div></section>`; }
 function startClass(pick){ const s=TMC.s; if(!s) return; const sk=SKILLS(); const id=pick&&sk.indexOf(pick)>=0?pick:sk[0]; const subj=subjOf(id);
  if(id==='GAME.DASH'){ if(window.tlMidbarDash) window.tlMidbarDash.open(); return; }   /* Midbar Dash on his list: the game itself */
+ if(id==='MR.REVIEW'){ A.overlay=null; if(typeof window.tlMasteryQuick==='function') window.tlMasteryQuick(); else { try{ toast('The review is still loading. Try again in a moment.'); }catch(e){} } return; }   /* the review line of his Independent Study list (src/ClassesBucket.js YC.REVIEW) */
+ if(/^GAME\./.test(id)){ A.overlay=null; if(!(window.TLGAME&&TLGAME.open(id.slice(5),{from:'bucket',onClose:function(){ try{ check(); }catch(e){} }}))){ try{ toast('The game is still loading. Try again in a moment.'); }catch(e){} } return; }   /* a practice game line (GameCore.js gcBucketLine_, HoS 2026-12-02) */
  if(/^SHEET\./.test(id)){ const ln=s.bucket&&s.bucket.core.concat(s.bucket.addons).find(x=>x.skill===id); if(window.TL_SHEET) window.TL_SHEET.open(id.slice(6),ln?ln.name:nameOf(id)); return; }   /* an active sheet: the worksheet screen */
  if(subj==='SCI'||subj==='ELEC'){ const b=document.createElement('button'); if(subj==='SCI'){ b.dataset.sci='open'; } else { b.dataset.elec='open'; } b.dataset.id=id; b.style.display='none'; document.body.appendChild(b); b.click(); b.remove();
    if(document.getElementById(subj==='SCI'?'sci-ov':'elec-ov')) return; }
@@ -352,17 +356,17 @@ function startClassOld(){ const s=TMC.s; if(!s) return;
  A.overlay=null; _start(s.subj,s.skill,'skill'); }
 /* only the class lesson may start while a class is running */
 const _start=startMission;
-startMission=function(c,id,kind){ const s=TMC.s; if(s&&(SKILLS().indexOf(id)<0||kind==='boss')){ try{ SND.wrong(); }catch(e){} A.view='hub'; A.play=null; return render(); } return _start.apply(this,arguments); };
+startMission=function(c,id,kind){ const s=TMC.s; if(s&&(SKILLS().indexOf(id)<0||kind==='boss')){ try{ if(!tmS('locked')) SND.wrong(); }catch(e){} A.view='hub'; A.play=null; return render(); } return _start.apply(this,arguments); };
 const _render=render;
 render=function(){
  const sid=A.st&&A.st.id; if(sid&&TMC.checked!==sid) pre(sid); const s=TMC.s;
- if(A.view==='result'&&s&&A.play&&SKILLS().indexOf(A.play.id)>=0&&A.res&&!A.res.tmCounted){ A.res.tmCounted=1; TMC.done++; if(s.bucket) setTimeout(check,4000); }
- if(s&&A.view==='play'&&A.play&&SKILLS().indexOf(A.play.id)<0){ A.view='hub'; A.play=null; }
+ if(A.view==='result'&&s&&A.play&&(SKILLS().indexOf(A.play.id)>=0||(A.play.kind==='mrreview'&&SKILLS().indexOf('MR.REVIEW')>=0))&&A.res&&!A.res.tmCounted){ A.res.tmCounted=1; TMC.done++; if(s.bucket) setTimeout(check,4000); }
+ if(s&&A.view==='play'&&A.play&&SKILLS().indexOf(A.play.id)<0&&!(A.play.kind==='mrreview'&&SKILLS().indexOf('MR.REVIEW')>=0)){ A.view='hub'; A.play=null; }
  if(A.view==='hub'&&sid&&s){   /* v162: no "Getting your day ready…" wait any more: until the class answer comes the home shows as usual; a running class takes over the moment it is known */
    css(); if(s.yc){ ycCss(); document.body.classList.add('yc-world'); ycwGo(s.yc.k==='IS'?'spring':'hall'); } else document.body.classList.remove('yc-world'); A.overlay=null; const el=document.getElementById('app'); if(!el) return _render.apply(this,arguments);
    el.innerHTML=lockHTML(); document.body.classList.add('tm-on'); document.body.classList.remove('hp-on'); return; }
  document.body.classList.remove('tm-on'); document.body.classList.remove('yc-world'); return _render.apply(this,arguments); };
-document.addEventListener('click',e=>{ const b=e.target.closest('[data-tm]'); if(!b) return; if(b.dataset.tm==='go'){ try{ SND.tap(); }catch(x){} if(b.classList.contains('ycpaper')&&!YCW.reduce){ b.classList.add('ycfly'); setTimeout(()=>startClass(b.dataset.id),260); } else startClass(b.dataset.id); } },true);   /* a paper lifts out first */
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-tm]'); if(!b) return; if(b.dataset.tm==='go'){ try{ if(!tmS('lesson')) SND.tap(); }catch(x){} if(b.classList.contains('ycpaper')&&!YCW.reduce){ b.classList.add('ycfly'); setTimeout(()=>startClass(b.dataset.id),260); } else startClass(b.dataset.id); } },true);   /* a paper lifts out first */
 /* ===== DOORS (Your Classes & Bucket, "who gets what, when"; ClassesBucket.js YC.DOORS has the same ids) =====
    While his screen is locked (a Teacher Time, Independent Study, or a teacher's live class) ONLY his class work or bucket opens:
    every other tap on the page is stopped before any part of the app sees it (a capture listener on window), the floating doors
@@ -372,11 +376,11 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-tm]'); if
 const DOORS={
  canteen:{n:'Canteen',i:'🥪',sel:'[data-cno]',ov:'#cn-shop',go:()=>hidden({'data-cno':'open'})},
  store:{n:'Store',i:'🛍️',sel:'[data-st],[data-gmnav="money"],[data-gmnav="store"],[data-gm="pfshop"],[data-gm="mstory"],.mm-c',ov:'#tlstore',go:()=>{ if(typeof window.tlStore==='function') window.tlStore(); else hidden({'data-st':'open','data-t':'fun'}); }},
- arena:{n:'Chavrusa duels',i:'⚔️',sel:'[data-aropen],[data-ar]',ov:'#ar-ov',go:()=>hidden({'data-aropen':'1'})},
+ arena:{n:'Chavrusa duels',i:'⚔️',sel:'[data-aropen],[data-ar]',ov:'#ar-ov,#shk-arena',go:()=>{ if(window.SHK) SHK.go('arena'); }},
  games:{n:'Mistake Detective',i:'🕵️',sel:'[data-mdopen],[data-md],[data-kk],[data-dash],[data-hp="jokes"],[data-gmnav="games"]',ov:'#mdx,#kkov,#tgov,#mdashov',go:()=>hidden({'data-mdopen':'1'})},
  blockbuilders:{n:'Block Builders',i:'🧱',sel:'#bbx-door',hide:'#bbx-door',ov:'#bbx',go:()=>{ if(window.BBX&&BBX.openBook) BBX.openBook(); }},
  chumashlab:{n:'Chumash Lab',i:'🧪',sel:'#clab-door',hide:'#clab-door',ov:'#clab',go:()=>{ if(window.CLAB&&CLAB.openLab) CLAB.openLab(); }},
- library:{n:'My Library',i:'📚',sel:'[data-bl-open]',ov:'#bl-ov',go:()=>hidden({'data-bl-open':'1'})},
+ library:{n:'My Library',i:'📚',sel:'[data-bl-open]',ov:'#bl-ov,#shk-library',go:()=>{ if(window.SHK) SHK.go('library'); }},
  olamhaba:{n:'Olam Haba',i:'☁️',sel:'#ohsky,#ohb',hide:'#ohsky',ov:'.ohsheet'},
  torah:{n:'Torah Tracks',i:'📜',sel:'[data-tj],[data-tq],[data-chmopen],[data-csg]',ov:'.tt-ov,.tt-pv,#csg,.tq-ov,.tq-pv,#chm-ov'},
  music:{n:'Music',i:'🎵',sel:'[data-act="mubtn"],[data-act="munext"],[data-action="musicPanel"],[data-action="playPause"],[data-action="next"]'},
@@ -385,7 +389,7 @@ const DOORS={
 };
 Object.keys(DOORS).forEach(k=>{ DOORS[k].sel+=',[data-shdoor="'+k+'"]'; });   /* THE NEW SHELL (docs/SHELL-CONTRACT.md): a tile or button with data-shdoor="<door>" is that door. A place with no door stays shut during class, like any other part of the app */
 window.TL_DOORS=DOORS;
-const SAFE='#ysheet,.ycw,.tmw,#tlmenu,[data-act="signout"],[data-gm="pfout"],.tl-out,.tlk-ask,#kpr,#kprb,#toast,[data-th],#tlclock';
+const SAFE='#tlg,#ysheet,.ycw,.tmw,[data-act="signout"],[data-gm="pfout"],.tlk-ask,#kpr,#kprb,#toast,[data-th],#tlclock';
 const FLOAT='#ohsky,#bbx-door,#clab-door,#pr-av,#tashbar-sound';   /* floating doors hidden while locked (unless opened) */
 function locked(){ return !!(TMC.s&&A.st&&A.view!=='signin'); }
 function doorOpen(d){ return !!(TMC.s&&(TMC.s.doors||[]).indexOf(d)>=0&&(TMC.closed||[]).indexOf(d)<0); }
@@ -395,7 +399,7 @@ let said=0; function no(e,why){ e.preventDefault(); e.stopImmediatePropagation()
 function guard(e){ const t=e.target; if(!(t&&t.closest)) return; if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ') return;
  const d=doorOf(t), closed=TMC.closed||[];
  if(!locked()){ if(d&&closed.indexOf(d)>=0) no(e,'Your teacher closed '+DOORS[d].n+' for now.'); return; }
- if(t.closest('[data-act="signout"],[data-gm="pfout"],[data-item="signout"],.tl-out')) return;   /* sign out always works */
+ if(t.closest('[data-act="signout"],[data-gm="pfout"],[data-item="signout"]')) return;   /* sign out always works */
  if(d){ if(doorOpen(d)) return; return no(e,closed.indexOf(d)>=0?'Your teacher closed '+DOORS[d].n+' for now.':'That opens after class time.'); }
  if(A.view==='play'||A.view==='result') return;                  /* the lesson's own buttons */
  if(t.closest(SAFE)) return;
@@ -430,12 +434,14 @@ function ycCityCss(){ if(document.getElementById('yc-city')) return; const st=do
 setInterval(()=>{ try{ const b=document.body, g=window.TL_MAP&&TL_MAP.grade, mine=window.TL_MAP&&A.st&&String(TL_MAP.sid||'')===String(A.st.id);
   const on=!!(mine&&g!=null&&g>=2&&!b.classList.contains('k1-home')); if(on){ ycCityCss(); if(!b.classList.contains('yc-city')) b.classList.add('yc-city'); } else if(b.classList.contains('yc-city')) b.classList.remove('yc-city'); }catch(e){} },700);
 /* THE GATE (docs/WORLD.md): right after he signs in (grade 2 and up), the Gate of the Mountain Kingdom: its doors open in golden light
-   and the camera flies through to his home (about 3 seconds). Taps go straight through to the page; reduce motion skips it. */
-function ycGate(){ if(YCW.reduce||!YCW_ART['ycw-k-gate']||document.getElementById('ycgate')) return; ycCss();
+   and the camera flies straight through the middle of the doorway to his home (about 3 seconds). Taps go straight through to the page;
+   reduce motion skips it. The HD Gate (order GATE-1): the closed painting fades to the open one as the camera moves in. When he signed in
+   at the Gate's doors, the sign-in has already flown him through them (SignIn.html, THE RUSH; window.TL_GATE_RUSH), so this does not play again. */
+function ycGate(){ if(YCW.reduce||!YCW_ART['ycw-k-gate-hd-open-alt']||document.getElementById('ycgate')) return; if(Date.now()-(window.TL_GATE_RUSH||0)<20000) return; ycCss();
  const g=document.createElement('div'); g.id='ycgate'; g.setAttribute('aria-hidden','true');
- g.innerHTML=`<div class="ycg-scene">${YCP('ycw-k-gate')}</div>${YCW_ART['ycw-k-gate-doors']?'<img class="ycg-doors" src="/pics/ycw-k-gate-doors.webp" alt="">':''}<div class="ycg-flash"></div>`;
+ g.innerHTML=`<div class="ycg-scene">${YCP('ycw-k-gate-hd-open-alt')}${YCP('ycw-k-gate-hd-alt','ycg-shut')}</div><div class="ycg-flash"></div>`;
  document.body.appendChild(g); const imgs=[...g.querySelectorAll('.ycg-scene img')]; let started=false;
- const go=()=>{ if(started) return; started=true; g.classList.add('ycg-go'); try{ SND.whoosh&&SND.whoosh(); }catch(e){} setTimeout(()=>g.remove(),3600); };
+ const go=()=>{ if(started) return; started=true; g.classList.add('ycg-go'); try{ if(!tmS('page',{i:1})) SND.whoosh&&SND.whoosh(); }catch(e){} setTimeout(()=>g.remove(),3600); };
  const check=()=>{ if(imgs.every(i=>i.complete&&i.naturalWidth)) go(); }; imgs.forEach(i=>i.addEventListener('load',check)); check();
  setTimeout(()=>{ if(!started){ if(imgs.some(i=>i.naturalWidth)) go(); else g.remove(); } },1500); }   /* start when the Gate is ready; give up quietly if it cannot load */
 /* THE BOYS' WORLD on his HOME (docs/WORLD.md): when he is not in class time and is on the home tab, the Great Terrace is behind his tiles.
@@ -446,13 +452,13 @@ setInterval(()=>{ try{ const g=window.TL_MAP&&TL_MAP.grade, b=document.body;
   if(home&&!b.classList.contains('yc-home')){ ycCss(); b.classList.add('yc-home'); ycwGo('terrace'); }
   else if(!home&&b.classList.contains('yc-home')) b.classList.remove('yc-home');
  }catch(e){} },600);
-document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-ycdoor]'); if(!b) return; const D=DOORS[b.dataset.ycdoor]; if(D&&D.go&&doorOpen(b.dataset.ycdoor)){ try{ SND.tap(); }catch(x){} doorCss(); if(typeof ycwGo==='function'&&document.body.classList.contains('yc-world')&&!YCW.reduce){ ycwGo('city',()=>D.go()); } else D.go(); } },true);   /* the flight up to the Golden City, then the door */
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-ycdoor]'); if(!b) return; const D=DOORS[b.dataset.ycdoor]; if(D&&D.go&&doorOpen(b.dataset.ycdoor)){ try{ if(!tmS('enter')) SND.tap(); }catch(x){} doorCss(); if(typeof ycwGo==='function'&&document.body.classList.contains('yc-world')&&!YCW.reduce){ ycwGo('city',()=>D.go()); } else D.go(); } },true);   /* the flight up to the Golden City, then the door */
 /* the doors a teacher opened, as tiles on his class screen */
 function doorList(){ const s=TMC.s; return (s&&s.doors||[]).filter(k=>DOORS[k]&&DOORS[k].go&&doorOpen(k)); }
 function doorTiles(side){ const s=TMC.s, ds=(s&&s.doors||[]).filter(k=>DOORS[k]&&DOORS[k].go&&doorOpen(k)); if(!ds.length) return '';
  return `<div class="ycn-doors" aria-label="Open for you now"><h3>Open for you now</h3><div class="shk-tiles ycn-tiles">${ds.map(k=>`<button type="button" class="tlk tlk-tile shk-tile ycdoor" data-ycdoor="${k}"><span class="ycn-ic" aria-hidden="true">${YCI(DOORART[k])||DOORS[k].i}</span><span class="ycn-tx"><b>${E(DOORS[k].n)}</b><small>Your teacher opened this</small></span></button>`).join('')}</div></div>`; }
 function strip(r){ TMC.closed=r&&r.closed||[]; const s=r&&r.open?null:r; setTimeout(doorCss,0); return s; }
-/* v162: the class answer arrives WITH sign-in (msSignInFast, HomePage.html sets window.TL_PRE_TM), so no extra trip and no wait */
+/* v162: the class answer arrives WITH sign-in (msSignInFast, SignIn.html sets window.TL_PRE_TM), so no extra trip and no wait */
 function use(r){ r=strip(r); if(r&&r.until&&r.now) r.until=Date.now()+(r.until-r.now); if(r) addTeacherLessons(r); TMC.s=r||null; TMC.done=0; }
 function pre(sid){ const p=window.TL_PRE_TM; if(!p||p.sid!==sid||!p.ok||Date.now()-p.at>120000) return false; window.TL_PRE_TM=null; use(p.r); TMC.checked=sid; return true; }
 function check(){
@@ -555,7 +561,7 @@ function close(){ const done=()=>{ Q.open=false; const h=document.getElementById
   if(Q.dirty&&Q.edit) save(false).then(done,done); else done(); }
 function open(id,title){ css(); Object.assign(Q,{open:true,id,title:title||'',sheet:null,work:null,page:0,tool:'pen',color:'#111827',edit:true,status:'new',dirty:false,saving:false,imgs:{},undo:[]});
   host().innerHTML=`<div class="ysbar">${K()?K().x('data-ys="close"','tl','Close'):''}<h2>${E(title||'Worksheet')}</h2></div><div class="ysload">Opening your worksheet…</div>`;
-  run('ycSheetOpen',SRV.token,id).then(r=>{ if(!Q.open||Q.id!==id) return; Q.sheet=r.sheet; Q.work=r.work&&Array.isArray(r.work.pages)?r.work:{v:1,pages:[]}; Q.edit=!!r.canEdit; Q.status=r.status; draw(); })
+  run('ycSheetOpen',SRV.token,id).then(r=>{ if(!Q.open||Q.id!==id) return; Q.sheet=r.sheet; Q.work=r.work&&Array.isArray(r.work.pages)?r.work:{v:1,pages:[]}; Q.edit=!!r.canEdit; Q.status=r.status; draw(); tmS('paper'); })
    .catch(e=>{ host().innerHTML=`<div class="ysbar">${K()?K().x('data-ys="close"','tl','Close'):''}<h2>${E(title||'Worksheet')}</h2></div><div class="ysload">${E(String(e&&e.message||e).replace(/^Error:\s*/,''))}</div>`; }); }
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('#ysheet [data-ys]'); if(!b) return; const a=b.dataset.ys; try{ SND.tap(); }catch(x){}
   if(a==='close') return close();

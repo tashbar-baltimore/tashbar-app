@@ -52,6 +52,7 @@ function nameOf(p,id){ try{ const l=window[p.g].list().find(x=>x[0]===id); const
 function shelf(){ const S=subjects(); if(!S.find(s=>s.k===K1O.subj)) K1O.subj=S.length?S[0].k:'MATH';
   const p=S.find(s=>s.k===K1O.subj), ids=p?list(p):[];
   let nx=ids.findIndex(id=>!passed(p,id)); if(nx<0) nx=ids.length?0:-1;
+  try{ const sn=K1O.nxSeen||(K1O.nxSeen={}), was=sn[K1O.subj]; sn[K1O.subj]=nx; if(was!=null&&nx>was&&window.TLK&&TLK.sfx) setTimeout(()=>{ try{ TLK.sfx('unlock'); }catch(e){} },400); }catch(e){}   /* a new game just opened on his path */
   const name=E((st()||{}).name||''), first=name.split(' ')[0];
   let h='<div class="k1-top"><button class="k1-say" data-k1="say" aria-label="Hear it">🔊</button><div class="k1-hi">'+(first?'Hi, '+first+'!':'Let\'s play!')+'</div>'+
     '<button class="k1-out" data-act="signout" aria-label="Sign out">👋 Bye</button></div>';
@@ -142,17 +143,17 @@ function shield(ovId,id){ const ov=document.getElementById(ovId), f=ov&&ov.query
     c.querySelector('.k1-again').onclick=()=>{ try{ const x=ov.querySelector('button'); if(x) x.click(); }catch(e){} try{ ov.remove(); }catch(e){} setTimeout(()=>play(id),50); }; },25000);
   c._t=[t1,t2]; }
 function unshield(ovId){ const ov=document.getElementById(ovId), c=ov&&ov.querySelector('.k1-wait'); if(!c) return; (c._t||[]).forEach(clearTimeout);
-  setTimeout(()=>{ c.classList.add('k1-gone'); setTimeout(()=>{ try{ c.remove(); }catch(e){} },300); },600); }
+  setTimeout(()=>{ c.classList.add('k1-gone'); if(!c._b){ c._b=1; try{ if(window.TLK&&TLK.sfx) TLK.sfx('boing'); }catch(e){} } setTimeout(()=>{ try{ c.remove(); }catch(e){} },300); },600); }
 K1O.shown=ovId=>{ const ov=document.getElementById(ovId); return !!(ov&&!ov.querySelector('.k1-wait')); };
 function play(id){ const p=subjects().find(x=>x.k===K1O.subj); if(!p||!window[p.g]||typeof window[p.g].open!=='function') return;
-  try{ if(typeof SND!=='undefined'&&SND.tap) SND.tap(); }catch(e){}
+  try{ if(window.TLK&&TLK.sfx&&TLK.sfx('enter')){} else if(typeof SND!=='undefined'&&SND.tap) SND.tap(); }catch(e){}   /* opening a game: the library's enter sound, else the old tap */
   A.overlay=null; window[p.g].open(id); OVS.forEach(dress); OVS.forEach(ov=>shield(ov,id)); }
 
 document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.target.closest('#k1o [data-k1]'); if(!b) return; e.preventDefault(); e.stopPropagation();
   const a=b.dataset.k1;
   if(a==='play') return play(b.dataset.id);
-  if(a==='subj'){ K1O.subj=b.dataset.s; try{ if(typeof SND!=='undefined'&&SND.tap) SND.tap(); }catch(x){} paint(); return; }
-  if(a==='locked'){ b.classList.remove('k1-no'); void b.offsetWidth; b.classList.add('k1-no'); try{ if(typeof speak==='function') speak('Play the game before it first!'); }catch(x){} return; }
+  if(a==='subj'){ K1O.subj=b.dataset.s; try{ if(window.TLK&&TLK.sfx&&TLK.sfx('tab')){} else if(typeof SND!=='undefined'&&SND.tap) SND.tap(); }catch(x){} paint(); return; }
+  if(a==='locked'){ b.classList.remove('k1-no'); void b.offsetWidth; b.classList.add('k1-no'); try{ if(window.TLK&&TLK.sfx) TLK.sfx('locked'); }catch(x){} try{ if(typeof speak==='function') speak('Play the game before it first!'); }catch(x){} return; }
   if(a==='say') sayHi(); },true);
 
 /* ---------- hooks: every home redraw shows the shelf; no pop-ups; no level checks ---------- */
@@ -161,9 +162,7 @@ document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.tar
    added only once per function (marked __k1). */
 function hook(){
   const r0=window.render; if(typeof r0==='function'&&!r0.__k1){ const w=function(){ const r=r0.apply(this,arguments); try{ paint(); }catch(e){} return r; }; w.__k1=1; window.render=w; try{ render=w; }catch(e){} }
-  const w0=window.welcome; if(typeof w0==='function'&&!w0.__k1){ const w=function(){ if(on()) return; return w0.apply(this,arguments); }; w.__k1=1; window.welcome=w; try{ welcome=w; }catch(e){} }
-  const l0=window.tlLevelCheckFor; if(typeof l0==='function'&&!l0.__k1){ const w=function(){ if(on()) return null; return l0.apply(this,arguments); }; w.__k1=1; window.tlLevelCheckFor=w; }
-  const f0=window.tlFindLevelCard; if(typeof f0==='function'&&!f0.__k1){ const w=function(){ if(on()) return ''; return f0.apply(this,arguments); }; w.__k1=1; window.tlFindLevelCard=w; } }
+  const l0=window.tlLevelCheckFor; if(typeof l0==='function'&&!l0.__k1){ const w=function(){ if(on()) return null; return l0.apply(this,arguments); }; w.__k1=1; window.tlLevelCheckFor=w; } }   /* the subject panels: SHK.subjects gives none while he is on his game path */
 hook(); K1O.hook=hook;
 const keepTick=()=>{ try{ if(!document.body||!document.body.classList.contains('k1-mode')||typeof A==='undefined') return;
   if(A.overlay&&A.view==='hub'){ A.overlay=null; render(); return; }
