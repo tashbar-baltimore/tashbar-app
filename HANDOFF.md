@@ -10,7 +10,9 @@ Where I am:
 - [x] Server src/GameSwitch.js (game id 'switch'): 8 lines on 4 platforms, 268 word cars, masters {} (LANG.GRAM is BOTH)
 - [x] Page src/GameSwitchUI.html (2D canvas yard, flat version), registered in Photos.js + Speed.js; My Kingdom region 'market' renamed The Switch Yard
 - [x] Tests tests/lib/gameswitch.js (server + page), registered in tests/run.js; docs/games/COVERAGE.md rows
-- [ ] Playtest as 3 boys (pictures in the session scratchpad, never in the repo), fix what looks weak, reviewer agent, then the coordinator opens the PR
+- [x] Playtest as 3 made-up boys at 1366x768 and 390 px, one run CPU x4 (pictures in the session scratchpad only): g3 12.3-13.2/min, g5 19.0 (18.6 at CPU x4, 43 fps), g7 28-30/min, 60 fps; fixes made (upright car words, lever size on phone, station labels, canopy, siding)
+- [x] Own checks pass: tests/lib/gameswitch.js server + page (both widths); word tower, kingdom, games, gap map server checks still pass
+- [ ] Fresh reviewer agent (this session had no agent tool), then the coordinator opens the PR (delete this file in the last commit)
 
 How to run this game's checks (no full kit):
 - server: NODE_PATH=$(npm root -g) node -e "const r=require('./tests/lib/gameswitch.js').server(); console.log(r)"
