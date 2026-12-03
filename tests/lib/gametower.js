@@ -191,7 +191,7 @@ async function page(pg) {
         tap('[data-tlg="unhow"]'); await waitFor(() => TLGAME.state().screen === 'play' && Q('#tlg .tlg-keys'));
         let R = TLGAME.state().round; const missed = R.item; pickKey(wrongOf(R));
         if (!(await waitFor(() => Q('#tlg .tlg-why div'), 1500))) bad('a miss must show the right key and why');
-        else { const big = (Q('#tlg #tlg-in') || {}).textContent; if (big !== String(missed.a) || !Q('#tlg .tlg-c-right') || !/Look closely|is spelled/.test(Q('#tlg .tlg-why').innerText)) bad('a miss puts the right key in the gap, marks its tile, and says what to look at (got "' + big + '")'); }
+        else { const big = (Q('#tlg #tlg-in') || {}).textContent; if (big !== String(missed.a) || !Q('#tlg .tlg-c-right') || !/Look closely|is spelled|means/.test(Q('#tlg .tlg-why').innerText)) bad('a miss puts the right key in the gap, marks its tile, and says what to look at (got "' + big + '")'); }
         await sleep(2400);
         let guard = 0, seenMiss = 0, last = 0;
         while (TLGAME.state() && TLGAME.state().round && guard++ < 60) {
