@@ -211,7 +211,7 @@
     if (sc.fog && mood !== 'night') sc.fog.color.set(mood === 'day' ? '#dde7f2' : mood === 'gold' ? '#f1e4cf' : '#c9c6dc');   /* cold mountain air: far peaks read as snow, not sand */
     cam.position.set(0, 3.2, 9); cam.lookAt(0, 1.4, -12);
     /* the scenery: shared shapes and painted materials, made once; every scene streams rows of them up the slope */
-    var tiers = [[0, 1.0], [1.5, 0.95], [0.05, 1.6], [1.1, 2.7], [0.05, 2.8], [0.7, 3.7], [0, 4.6]].map(function (q) { return new T.Vector2(q[0], q[1]); });   /* one pine = 3 shapes (trunk, needles in three tiers, snow cap): few draws for a slow Chromebook */
+    var tiers = [[0, 0.9], [1.6, 0.8], [0.35, 2.0], [1.25, 1.8], [0.25, 3.0], [0.85, 2.8], [0, 4.4]].map(function (q) { return new T.Vector2(q[0], q[1]); });   /* one pine = 3 shapes (trunk, needles in three drooping tiers, snow cap): few draws for a slow Chromebook */
     var G = { trunk: new T.CylinderGeometry(0.18, 0.24, 1.2, 7), needles: new T.LatheGeometry(tiers, 9), cap: new T.ConeGeometry(0.42, 0.55, 9),
       bump: new T.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), rock: new T.DodecahedronGeometry(1, 0), post: new T.BoxGeometry(0.16, 1.6, 0.16), rail: new T.BoxGeometry(RD, 0.14, 0.06),
       ice: new T.PlaneGeometry(40, 4.6), lamp: new T.BoxGeometry(0.34, 0.42, 0.34), lpost: new T.CylinderGeometry(0.05, 0.06, 2.2, 6) };

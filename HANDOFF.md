@@ -37,3 +37,4 @@ RUN
 - node tests/lib/gamesnow.js   (server)
 - node tools/screens/snowline.js OUTDIR [grade]   (the look harness: pictures of every screen, a video, answers a minute, fps)
 - page: the scratch driver in the session (loads tests/lib/build.js kid(), opens the page with the FAKE server like tests/run.js, then require('tests/lib/gamesnow.js').page(pg)); or the full node tests/run.js
+- DONE 2026-12-03 gate 2 polish: wrong-answer screen kept the world showing through the faded gate tiles (core .tlg-c-off made the whole tile 40% see-through); now the tile stays solid and only its word greys out. Pines reshaped: three drooping tiers instead of stacked diamonds.
