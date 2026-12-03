@@ -10,7 +10,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 
 const Q = new URLSearchParams(location.search), AUTO = Q.has('auto'), FLAT = Q.has('flat'), CALM = Q.has('calm') || matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SLOW = Math.max(1, Number(Q.get('slow')) || 1);   /* ?slow=2: every move twice as long (the look harness, on a slow software GPU) */
-const U = 0.18, SLAB = 10 * U, LEAD_MS = 1100;   /* the pegs open as the wagon stops (the voice reads the order meanwhile) */
+const U = 0.18, SLAB = 10 * U, LEAD_MS = 3000;   /* B5: the voice reads the order first; the pegs open 3 s after it starts */
 /* five orders a visit: three digits, one with a 0 place; the made-up boy (?auto=1) always gets the same five so his pictures compare */
 function makeOrders() { if (AUTO) return [352, 407, 861, 239, 574, 618]; const out = [], R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
   while (out.length < 6) { let h = R(1, 9), t = R(1, 9), o = R(1, 9);   /* six loads lay the arch's six courses; one order a visit has a 0 place */ if (out.length === 1) { if (Math.random() < 0.5) t = 0; else o = 0; } if (t === o) continue; const n = h * 100 + t * 10 + o; if (out.indexOf(n) < 0) out.push(n); }
@@ -55,8 +55,7 @@ function ashlarCanvas(n) {   /* coursed walling: two courses of two blocks a til
       x.fillStyle = 'rgba(120,88,52,.35)'; x.fillRect(X + m, Y + h - m * 1.6, n / 2 - m, m * 0.8); } }
   return c; }
 function grassCanvas(n) { const c = paint(n, [150, 168, 92], [80, 76, 44], [[3, 0.6], [12, 0.5], [64, 0.35], [256, 0.3]]), x = c.getContext('2d'); for (let i = 0; i < n * 2; i++) { x.fillStyle = rnd() < 0.5 ? 'rgba(96,112,52,.35)' : 'rgba(214,200,140,.3)'; x.fillRect(rnd() * n, rnd() * n, 2, 2 + rnd() * 3); } return c; }
-function canvasCloth(n) { const c = paint(n, [246, 236, 214], [26, 26, 26], [[4, 0.4], [128, 0.4]]), x = c.getContext('2d');
-  for (let i = 0; i < n; i += 4) { x.fillStyle = 'rgba(160,140,110,.07)'; x.fillRect(i, 0, 1, n); x.fillRect(0, i, n, 1); } return c; }
+function canvasCloth(n) { const c = paint(n, [238, 224, 196], [26, 24, 20], [[4, 0.4], [128, 0.4]]), x = c.getContext('2d'); for (let i = 0; i < 8; i += 2) { x.fillStyle = 'rgba(176,112,52,.55)'; x.fillRect(i * n / 8, 0, n / 8, n); } return c; }   /* a striped canvas awning, not a white sheet */
 function skyCanvas() { const c = cv(16, 512), x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 512);
   g.addColorStop(0, '#4f8fd6'); g.addColorStop(0.45, '#8ec3ee'); g.addColorStop(0.62, '#d8ecf6'); g.addColorStop(0.7, '#f6ead2'); g.addColorStop(1, '#f6ead2'); x.fillStyle = g; x.fillRect(0, 0, 16, 512); return c; }
 function cloudCanvas() { const c = cv(512, 256), x = c.getContext('2d');
@@ -133,10 +132,10 @@ const road = mesh(new THREE.PlaneGeometry(48, 2.6), cob, -6, 0.004, -0.4, false)
 function hill(x, z, r, h, mat) { const g = new THREE.SphereGeometry(r, 48, 16, 0, Math.PI * 2, 0, Math.PI / 2); const m = mesh(g, mat, x, 0, z, false); m.scale.y = h / r; return m; }
 const hillMat = new THREE.MeshStandardMaterial({ map: tex(grassCanvas(1024), [10, 5]), roughness: 1 });
 hill(-70, -175, 80, 20, hillMat); hill(60, -190, 90, 26, hillMat); hill(0, -235, 110, 34, hillMat);
-{ const trunk = [], crown = [], ball = new THREE.IcosahedronGeometry(1, 1), cube = new THREE.BoxGeometry(1, 1, 1); for (let i = 0; i < 70; i++) { const x = -120 + rnd() * 240, z = -70 - rnd() * 120; if (Math.abs(x) < 30 && z > -110) continue;   /* olive trees on the hills */
+{ const trunk = [], crown = [], ball = new THREE.IcosahedronGeometry(1, 3), cube = new THREE.BoxGeometry(1, 1, 1); for (let i = 0; i < 70; i++) { const x = -120 + rnd() * 240, z = -70 - rnd() * 120; if (Math.abs(x) < 30 && z > -110) continue;   /* olive trees on the hills */
     const gy = Math.max(0, ...[[-70, -175, 80, 20], [60, -190, 90, 26], [0, -235, 110, 34]].map(([hx, hz, r, h]) => { const d = Math.hypot(x - hx, z - hz) / r; return d < 1 ? h * Math.sqrt(1 - d * d) : 0; })), sc = 1.4 + rnd() * 1.2;
-    trunk.push([cube, V(x, gy + sc * 0.6, z), null, V(0.35 * sc, sc * 1.4, 0.35 * sc)]); crown.push([ball, V(x, gy + sc * 1.7, z), E(rnd(), rnd(), 0), V(sc * 1.4, sc * 1.0, sc * 1.3)]); }
-  merged(trunk, new THREE.MeshStandardMaterial({ color: 0x6b5236, roughness: 1 })); merged(crown, new THREE.MeshStandardMaterial({ color: 0x7d8a52, roughness: 1, flatShading: true })); }
+    trunk.push([cube, V(x, gy + sc * 0.6, z), null, V(0.35 * sc, sc * 1.4, 0.35 * sc)]); for (const [ox, oy, oz, k] of [[0, 1.7, 0, 1], [-0.7, 1.45, 0.3, 0.7], [0.75, 1.5, -0.2, 0.75]]) crown.push([ball, V(x + ox * sc, gy + sc * oy, z + oz * sc), null, V(sc * 1.1 * k, sc * 0.8 * k, sc * 1.05 * k)]); }
+  merged(trunk, new THREE.MeshStandardMaterial({ color: 0x6b5236, roughness: 1 })); merged(crown, new THREE.MeshStandardMaterial({ color: 0x7f8c55, roughness: 1 })); }
 const holeMat = new THREE.MeshStandardMaterial({ map: T.wood, color: 0xc89a6a, roughness: 0.9 });   /* wooden shutters and doors */
 function farStone(n) { const c = paint(n, [232, 208, 160], [60, 50, 34], [[2, 0.5], [8, 0.5], [32, 0.35]]), x = c.getContext('2d'); for (let r = 0; r < 16; r++) { x.fillStyle = 'rgba(120,90,50,.18)'; x.fillRect(0, r * n / 16, n, 1.5); for (let k = 0; k < 8; k++) x.fillRect(k * n / 8 + (r % 2) * n / 16, r * n / 16, 1.5, n / 16); }
   for (let i = 0; i < 40; i++) { const g = x.createLinearGradient(0, 0, 0, n); const px = rnd() * n; g.addColorStop(0, 'rgba(110,80,40,0)'); g.addColorStop(1, 'rgba(110,80,40,.18)'); x.fillStyle = g; x.fillRect(px, rnd() * n * 0.5, 2 + rnd() * 6, n); } return c; }
@@ -192,7 +191,7 @@ function laidRow(r) {
   if (r >= 7) { const k = r - 7; parts.push([voussoir(k), V(0, 0, 0)], [voussoir(NV - 1 - k), V(0, 0, 0)]); if (r === COURSE_ROWS - 1) parts.push([voussoir(6), V(0, 0, 0)]); }
   return merged(parts, M.wall, gate); }
 for (let r = 0; r < 7; r++) course.push(laidRow(r));
-function settle(row, ms) { row.position.y = 0.7; tween(ms, (p) => { row.position.y = 0.7 * (1 - ease(p)); }, () => { const y = rowY(course.indexOf(row)); puff(V(0, y, -8.7), 5); }); }   /* a course comes down onto the wall */
+function settle(row, ms) { row.position.y = 0.22; tween(ms, (p) => { row.position.y = 0.22 * (1 - ease(p)); }, () => { const y = rowY(course.indexOf(row)); puff(V(0, y, -8.7), 5); }); }   /* a course comes down onto the wall */
 let centering; { const ce = [], N = 14; for (let i = 0; i < N; i++) { const a0 = Math.PI * i / N, am = Math.PI * (i + 0.5) / N, L = 2 * AR * Math.sin(Math.PI / N / 2) + 0.04;
     for (const z of [-0.45, 0.45]) ce.push([new THREE.BoxGeometry(L, 0.16, 0.12), V(Math.cos(am) * (AR - 0.1), SPRING + Math.sin(am) * (AR - 0.1), z), E(0, 0, am + Math.PI / 2)]);
     ce.push([new THREE.BoxGeometry(0.1, 0.1, 1.0), V(Math.cos(a0) * (AR - 0.1), SPRING + Math.sin(a0) * (AR - 0.1), 0)]); }
@@ -234,7 +233,7 @@ placeHook(0.9);
 const SLEW = -0.8;   /* the boom's swing from the loading place over the right pier of the gate */
 /* the canvas awning over the table, moving in the breeze, and the ledger on it */
 const awnGeo = new THREE.PlaneGeometry(4.2, 2.2, 16, 8), awn = mesh(awnGeo, M.cloth, -7.6, 3.1, -4.4); awn.rotation.x = -Math.PI / 2 + 0.28;
-const ledger = box(0.7, 0.05, 0.5, M.cloth, -7.9, 0.95, -4.3); ledger.rotation.y = 0.2;
+const ledger = box(0.7, 0.05, 0.5, new THREE.MeshStandardMaterial({ color: 0xf4ead4, roughness: 0.9 }), -7.9, 0.95, -4.3); ledger.rotation.y = 0.2;
 const awnBase = awnGeo.attributes.position.array.slice();
 const clouds = []; const cTex = tex(cloudCanvas());
 for (let i = 0; i < 7; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: cTex, transparent: true, depthWrite: false, fog: false })); s.position.set(-160 + i * 55 + rnd() * 20, 60 + rnd() * 30, -260 - rnd() * 60); s.scale.set(70 + rnd() * 30, 32 + rnd() * 10, 1); scene.add(s); clouds.push(s); }
@@ -269,7 +268,8 @@ function makeWagon() {
   scene.add(g); g.visible = false;
   return { g, wheels, load, pallet, rack, pieces: { h: [], t: [], o: [] }, roll: 0 };
 }
-const WAGONS = [makeWagon(), makeWagon()]; let wagonN = 0;
+const WAGONS = [makeWagon(), makeWagon(), makeWagon()]; WAGONS.forEach((w) => { w.state = 'free'; });   /* free, loading, waiting (on the road past the hoist), held (still at the loading place), hoist */
+const WAIT = V(9.8, 0, -0.4);
 /* where each place sits on the pallet, every piece in view from the boy's side (local -x; local z runs left to right on screen):
    slabs stand on edge against the rack with their 10 x 10 face to him, each one in front of and to the left of the last, so every slab shows (a fanned deck, never a cube);
    beams stand as poles side by side against the rack; blocks sit in one row along the near edge. More pieces make the load wider, never taller. */
@@ -333,7 +333,9 @@ const LOADING = V(0, 0, -0.4), HOOKSPOT = V(MAST.x - REACH, 0, MAST.z);
 let hoistBusy = false; const hoistQueue = [];
 function next() {
   if (!ORDERS.length) { if (!hoistBusy) finish(); else hoistQueue.push(() => finish()); return; }
-  const n = ORDERS.shift(), w = WAGONS[wagonN++ % 2];
+  /* a new wagon comes only to an empty loading place: never two wagons on one spot */
+  if (WAGONS.some((x) => x.state === 'held' || x.state === 'loading') || !WAGONS.some((x) => x.state === 'free')) { setTimeout(next, 250); return; }
+  const n = ORDERS.shift(), w = WAGONS.find((x) => x.state === 'free'); w.state = 'loading';
   ['h', 't', 'o'].forEach((k) => { w.pieces[k].forEach((m) => w.load.remove(m)); w.pieces[k] = []; });
   cur = { n: { h: 0, t: 0, o: 0 }, want: n, tries: 0, w }; why.classList.remove('on'); slip.classList.remove('help'); mark(); setOpen(false);
   w.g.visible = true; w.g.position.set(-16, 0, LOADING.z); w.g.rotation.y = FACE; rollTo(w, LOADING, FACE, 1000);
@@ -341,7 +343,7 @@ function next() {
   cur.shown = performance.now(); setTimeout(() => { if (cur && cur.want === n && !cur.done) { setOpen(true); cur.open = performance.now(); log('open', { n }); if (AUTO) autoplay(); } }, LEAD_MS * Math.min(SLOW, 1.5));
 }
 const PLACE = { h: ['hundred', 'hundreds'], t: ['ten', 'tens'], o: ['one', 'ones'] };
-const by = (k, n) => n + ' ' + PLACE[k][n === 1 ? 0 : 1];
+const by = (k, n) => ONES[n] + ' ' + PLACE[k][n === 1 ? 0 : 1];
 function digits(n) { return { h: Math.floor(n / 100), t: Math.floor(n / 10) % 10, o: n % 10 }; }
 const ghostMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.6, depthWrite: false }), edgeMat = new THREE.LineBasicMaterial({ color: 0x7a2600, transparent: true, opacity: 0.95 });
 const pieceEdge = new THREE.LineBasicMaterial({ color: 0x5a3a1c, transparent: true, opacity: 0.75 });   /* each piece's own outline: the count can be read from any angle */
@@ -363,15 +365,17 @@ function check() {
   const off = ['h', 't', 'o'].filter((k) => want[k] !== cur.n[k]);
   why.innerHTML = ['h', 't', 'o'].map((k) => '<span class="' + (off.indexOf(k) >= 0 ? 'off' : '') + '">' + PLACE[k][1] + '</span>').join('');
   why.classList.add('on'); slip.classList.add('help');
-  say(words(cur.want) + ' is ' + by('h', want.h) + ', ' + by('t', want.t) + ' and ' + by('o', want.o) + '. Fix the ' + (off.length > 2 ? 'hundreds, tens and ones' : off.map((k) => PLACE[k][1]).join(' and ')) + '.');
+  say('You loaded ' + words(built()) + '. ' + words(cur.want) + ' is ' + by('h', want.h) + ', ' + by('t', want.t) + ' and ' + by('o', want.o) + '. Fix the ' + (off.length > 2 ? 'hundreds, tens and ones' : off.map((k) => PLACE[k][1]).join(' and ')) + '.');
   setTimeout(() => { busy = false; setOpen(true); log('open', { n: cur.want, retry: true }); if (AUTO) autoplay(); }, (CALM ? 600 : 2400) * SLOW);
 }
 /* the wagon goes to the hoist; once the sling takes its load it rolls away, and the next order's wagon is already on its way in */
 function send(w, lay) {
-  const go = () => { hoistBusy = true; const head = Math.atan2(HOOKSPOT.x - w.g.position.x, HOOKSPOT.z - w.g.position.z);
-    rollTo(w, HOOKSPOT, head, 900, () => hoist(w, lay)); };
-  setTimeout(() => next(), 900 * SLOW);
-  if (hoistBusy) hoistQueue.push(go); else go();
+  const toHook = () => { hoistBusy = true; w.state = 'hoist'; const head = Math.atan2(HOOKSPOT.x - w.g.position.x, HOOKSPOT.z - w.g.position.z); rollTo(w, HOOKSPOT, head, 900, () => hoist(w, lay)); };
+  slip.classList.remove('on'); ui.querySelectorAll('[data-k]').forEach((b) => b.setAttribute('aria-pressed', 'false'));   /* this order is done: the card and the pegs clear at once */
+  if (!hoistBusy) toHook();
+  else if (!WAGONS.some((x) => x.state === 'waiting')) { w.state = 'waiting'; rollTo(w, WAIT, FACE, 900); hoistQueue.push(toHook); }   /* it waits its turn on the road past the hoist */
+  else { w.state = 'held'; hoistQueue.push(toHook); }
+  setTimeout(next, 900 * SLOW);
 }
 function hoist(w, lay) {   /* the hook comes down to the sling, the treadwheel turns, the load rises, the boom swings over the gate, the load comes down and is laid as the next course */
   const ringY = TOP + 1.8 + 0.9, sling = []; for (const [x, z] of [[-1.4, -3.05], [1.4, -3.05], [-1.4, 3.05], [1.4, 3.05]]) { const a = V(x, BED_Y + 0.12, z), b = V(0, ringY, 0), r = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1, 5), M.rope);
@@ -379,7 +383,7 @@ function hoist(w, lay) {   /* the hook comes down to the sling, the treadwheel t
   const hy0 = hookY, hyDown = ringY - MAST.y;
   tween(450, (p) => placeHook(hy0 + (hyDown - hy0) * ease(p)), () => {
     hook.attach(w.load); sfx('game-sfx-rise', 0.5);
-    const c = w.g.position.clone(); rollTo(w, V(18, 0, 2.5), Math.atan2(18 - c.x, 2.5 - c.z), 1300, () => { w.g.visible = false; });
+    const c = w.g.position.clone(); rollTo(w, V(18, 0, 2.5), Math.atan2(18 - c.x, 2.5 - c.z), 1300, () => { w.g.visible = false; w.state = 'free'; });
     const row = lay && course.length < COURSE_ROWS ? course.length : -1, under = rowY(row >= 0 ? row : course.length) - CH / 2;   /* the pier's top as it stands */
     const hySet = under - (BED_Y + 0.08) + ringY - MAST.y + (row >= 0 ? 0 : 0.6);   /* the pallet's underside on the pier's top (a load that lays no stone stops just above it) */
     const hyUp = Math.min(TIP_Y - 0.25, Math.max(hyDown + 1.6, hySet + 0.5));
@@ -401,7 +405,7 @@ function finish() {   /* the orders are out: the master sets the keystone, the c
   let d = 0; while (course.length < COURSE_ROWS) { const r = laidRow(course.length); course.push(r); r.visible = false; setTimeout(() => { r.visible = true; settle(r, 500); sfx('game-sfx-stone-3', 0.6); }, d * SLOW); d += 450; }
   setTimeout(() => { puff(V(0, SPRING + RO + 0.2, -9.5), 10); sfx('game-sfx-sparkle', 0.7);
     const y0 = centering.position.y; tween(1100, (p) => { centering.position.y = y0 - 3.4 * ease(p); }, () => { centering.visible = false; puff(V(0, 0.3, -8.6), 8); sfx('game-jingle-start', 0.5);
-      const end = document.getElementById('end'); if (end) { end.innerHTML = '<b>The gate arch is closed</b><span class="sub">' + STATS.right + ' loads right, ' + STATS.first + ' the first time. It stands on its own stones.</span>' + window.TLK.main('Load again', 'data-again="1"'); end.classList.add('on'); } }); }, (d + 500) * SLOW);
+      const end = document.getElementById('end'); if (end) { end.innerHTML = '<b>The gate arch is closed</b><span class="sub">' + STATS.right + ' loads right, ' + STATS.first + ' the first time. It stands on its own stones.</span><span class="sub next">Next time: the towers beside the gate.</span>' + window.TLK.main('Load again', 'data-again="1"'); end.classList.add('on'); } }); }, (d + 500) * SLOW);
   CAM.end = true;
 }
 /* stone dust where a course comes down */
@@ -427,7 +431,7 @@ function autoplay() { const n = cur.want, miss = cur.tries === 0 && autoN++ === 
 
 /* ---------------- frame ---------------- */
 const CAM = { x: 0, f: 0, goal: 0, end: false };   /* the phone camera follows the work; on a miss both sizes move in on his wagon (f), at the end on the arch */
-const VIEWS = { wide: { pos: V(0.8, 4.6, 14.6), look: V(1.0, 2.8, -6.5), help: [V(0, 3.6, 9.6), V(0, 1.3, -0.4)], end: [V(0.6, 4.5, 6.8), V(0, 4.0, -9.5)] },
+const VIEWS = { wide: { pos: V(0.8, 4.6, 14.6), look: V(1.0, 2.8, -6.5), help: [V(0, 3.6, 9.6), V(0, 1.3, -0.4)], end: [V(0.6, 6.2, 8.5), V(0, 3.6, -9.5)] },
   tall: { help: [V(-0.3, 5.2, 17.5), V(-0.3, 1.0, -0.4)], end: [V(0, 4.8, 10.5), V(0, 3.9, -9.5)] } };
 const _p = V(0, 0, 0), _l = V(0, 0, 0);
 function size() { const w = innerWidth, h = innerHeight, tall = h > w, vw = tall ? VIEWS.tall : VIEWS.wide; renderer.setSize(w, h); camera.aspect = w / h; camera.fov = tall ? 54 : 40;
