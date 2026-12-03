@@ -251,6 +251,7 @@ async function kidTests(browser) {
   try { const w = await require('./lib/signin.js')(pg); w.fails.forEach(fail); w.oks.forEach(ok); } catch (e) { fail('sign-in check crashed: ' + String(e).slice(0, 200)); }
   try { const gm = await require('./lib/games.js').page(pg); gm.fails.forEach(fail); gm.oks.forEach(ok); } catch (e) { fail('games page check crashed: ' + String(e).slice(0, 200)); }
   try { const gt = await require('./lib/gametower.js').page(pg); gt.fails.forEach(fail); gt.oks.forEach(ok); } catch (e) { fail('word tower page check crashed: ' + String(e).slice(0, 200)); }   /* THE WORD TOWER (Games G-E1W) */
+  try { const gc = await require('./lib/gamecheck.js').page(pg); gc.fails.forEach(fail); gc.oks.forEach(ok); } catch (e) { fail('game checks page crashed: ' + String(e).slice(0, 200)); }   /* THE GAME CHECKS for every game (Games G-KIT, gate 0 d) */
   try { const gk = await require('./lib/kingdom.js').page(pg); gk.fails.forEach(fail); gk.oks.forEach(ok); } catch (e) { fail('kingdom page check crashed: ' + String(e).slice(0, 200)); }   /* MY KINGDOM (Games G-META) */
   /* BLOCK BUILDERS workbook (tests/lib/blockbuilders.js, HoS 2026-11-22) */
   try { const bb = await require('./lib/blockbuilders.js')(pg); bb.fails.forEach(fail); bb.oks.forEach(ok); Object.assign(report.counts, bb.counts); }

@@ -10,5 +10,15 @@
    "B11 R2 (READ.VOC.L06.01) comes after V3 (READ.VOC.L08.02), a later rung",
    "B11 R3 (READ.VOC.L06.01) comes after V3 (READ.VOC.L08.02), a later rung"
   ]
+ },
+ "page": {
+  "tower": {
+   "1366px": [
+    "B4 the thing he answers is # px (at least # px at this size)"
+   ],
+   "390px": [
+    "B4 the thing he answers is # px (at least # px at this size)"
+   ]
+  }
  }
 }
