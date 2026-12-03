@@ -69,7 +69,10 @@ function server() {
       }
       if (d[0] === 'multi') {
         const a2 = d[1].split(' '), b2 = d[2].split(' ');
-        if (a2.length !== b2.length || a2.some((w, i) => w !== b2[i] && w.toLowerCase() !== b2[i].toLowerCase())) f(tag + ': a multi document only changes capitals');
+        if (l.id === 'Q1') {
+          const at = a2.map((w, i) => w !== b2[i] ? i : -1).filter(i => i >= 0);
+          if (a2.length !== b2.length || /"/.test(d[1]) || at.length !== 2 || at[1] <= at[0] || b2[at[0]] !== '"' + a2[at[0]] || !/"$/.test(b2[at[1]]) || b2[at[1]].replace(/"$/, '').replace(/,$/, '') !== a2[at[1]].replace(/,$/, '')) f(tag + ': a talking-marks document only adds the opening and closing marks');
+        } else if (a2.length !== b2.length || a2.some((w, i) => w !== b2[i] && w.toLowerCase() !== b2[i].toLowerCase())) f(tag + ': a multi document only changes capitals');
         if (String(right) !== a2.map((w, i) => w !== b2[i] ? i : -1).filter(i => i >= 0).join(',')) f(tag + ': wrong key ' + right);
         return;
       }

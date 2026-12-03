@@ -3,7 +3,7 @@
    src/GameCase.js). Two weeks before Pesach the tzedakah box of Lanternford is gone. Reb Tzvi, the young editor of the Lanternford Herald,
    reads every note, sign and letter in town, and every mistake a boy finds in one is a clue. Seven chapters, seven places: Market Street, the
    Post Office, the Herald, Town Hall, the Print Shop, the Records Room, the Lantern Bridge. He edits, never writes: tap the mistake or Clean
-   (spot), build the fixed word from blocks (type), pick the right fix or the right word (fix, pick), tap every word that needs a capital (multi).
+   (spot), build the fixed word from blocks (type), pick the right fix or the right word (fix, pick), tap every word that needs a capital or, in Q1, the first and last word he says (multi).
    A miss never breaks the story: the right word rings, the fixed line and WHY show for 2 seconds, and that document comes back soon.
    THE WORLD here is a calm placeholder drawn in code (the case board: one pin lights for every clue) until the game kit's 3D world (row G-KIT,
    Look A) is on main; nothing downloaded, no people, no words in the picture. No double slash in this file (HtmlService rule). */
@@ -40,13 +40,14 @@
   function show0(it) {
     var d = it.d, k = d[0], lv = it.lv;
     if (k === 'spot') return { text: d[1], tag: 'Tap the mistake, or Clean', say: d[1] + '. Tap the mistake. No mistake? Tap Clean.' };
+    if (k === 'multi' && lv === 'Q1') return { text: d[1], tag: 'Tap his first word and his last word, then Check', say: d[1] + '. Where do his words start and end? Tap both.' };
     if (k === 'multi') return { text: d[1], tag: 'Tap every word that needs a capital, then Check', say: d[1] + '. Tap every word that needs a capital.' };
     if (k === 'type' || k === 'fix') { var at = diffAt(d[1], d[2]); return { html: marked(d[1], at) + '<br>Fix it: {in}', long: true, tag: k === 'type' ? 'Build the right word' : 'Pick the right fix', say: d[1] + '. Fix the marked word.' }; }
     /* pick */
     if (d[1].indexOf('___') >= 0) { var p = d[1].split('___'); return { html: esc(p[0]) + '{in}' + esc(p[1]), long: true, tag: lv === 'P1' ? 'Dash or dots?' : 'Which word fits?', say: d[1].replace('___', 'blank') }; }
     if (lv === 'W2' && d[5]) { var i = d[1].indexOf(d[5]); return { html: esc(d[1].slice(0, i)) + '<mark>' + esc(d[5]) + '</mark>' + esc(d[1].slice(i + d[5].length)) + '<br>{in}', long: true, tag: ASK.W2, say: d[1] + ' One strong word for ' + d[5] + '?' }; }
     if (lv === 'M1') return { html: esc(d[1]) + '{in}', long: true, tag: ASK.M1, say: d[1] + '. Which mark ends it?' };
-    var ask = ASK[lv] || 'Pick one';
+    var ask = lv === 'Q1' && d[2] !== 'Yes' && d[2] !== 'No' ? 'Who is talking?' : ASK[lv] || 'Pick one';
     return { html: esc(d[1]) + '<br>{in}', long: true, tag: ask, say: d[1] + ' ' + ask };
   }
   function inputFor(it) { var k = it.d[0]; return k === 'spot' ? 'spot' : k === 'multi' ? 'multi' : k === 'type' ? 'blocks' : 'choices'; }
@@ -76,7 +77,7 @@
     A1: ['Find two words pushed together, like do not.', 'The apostrophe goes where letters are left out.', 'do not = don\'t.'],
     A2: ['Who owns it?', 'One owner: add \'s.', 'Many owners that end in s: add only \'.'],
     C1: ['Is there a list of 3 or more?', 'A comma goes after each thing in the list,', 'but not before and.'],
-    Q1: ['Are these his exact words?', 'Exact words go inside talking marks.', '"Said that" tells about it: no talking marks.'],
+    Q1: ['Are these his exact words?', 'Exact words go inside talking marks: one before his first word, one after his last.', '"Said that" tells about it: no talking marks.'],
     U1: ['to: toward a place.', 'too: also, or more than enough.', 'two: the number 2.'],
     U2: ['their: belongs to them.', 'there: a place, or there is.', 'they\'re: they are. its = belongs to it; it\'s = it is.'],
     K1: ['Find the opening part before the main sentence.', 'After the opening part, put a comma.', 'After shul, we went home.'],
