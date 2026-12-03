@@ -1,11 +1,11 @@
-ROW: G-K2 · WORK BRANCH: claude/work-game-G-K2-1 · GATE REACHED: 1 (design page written; fresh gate-1 review next)
+ROW: G-K2 · WORK BRANCH: claude/work-game-G-K2-1 · GATE REACHED: 1 (design page v2 after the first gate-1 review rejected v1; second fresh review next)
 
 DONE
 - Claimed G-K2 (lock claude/claim-game-G-K2, session https://claude.ai/code/session_012aQwkz9B1hYghUaQ3RKNTm).
 - Design page docs/games/designs/G-K2.md: The Star Chart (aim a telescope at the star that holds the word's meaning), 18 Chumash word rungs LK.CHU.L02.02-L08.02, 25 levels, 5 chapters, 9 scenes, every meaning rung listed with why it is not a game.
 
 NEXT
-1. Fresh reviewer agent checks the design page against Parts 1-3 of docs/games/PROMPTS.md and docs/games/TASTE.md; fix what it finds.
+1. A NEW fresh reviewer checks design v2 (v1 rejected: too like The Word Tower, Hebrew stars moving, check kinds not covered, pace). v2: a fixed sky of word families (sort, then meaning), Hebrew stars fixed in place, item kinds aim/front/lit/find/trace/recall/count/hidden/binyan, a per-rung coverage table.
 2. Server side (does not need the kit): src/GameStars.js with GC_GAMES.stars (levels A1-E2, skill per level, masters), the word banks taken from each rung's lesson (src/OneBiteDataKodesh.html lines 1041-1056 for L02-L04.03; packs/KodeshMore.html for later rungs), answer(); tests in tests/lib/games.js style: every answer, no Divine Name in any phrase, no two right stars.
 3. Gate 2 (30-second sample) once the kit's world (G-KIT, claude/work-game-G-KIT-1) is usable.
 
