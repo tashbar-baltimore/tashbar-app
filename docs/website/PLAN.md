@@ -23,6 +23,15 @@
 - **To close access:** set `ALEPH_OPEN = false` in `web/build.js` and publish; `web/deploy_add.py` removes `/explore/aleph/` from the site (`_drop.json`).
 - **Until the secret is saved:** nothing changes on the site; the Explorer's "Read the books" button stays hidden.
 
+## Audit (HoS 2026-12-03: "more useful, more effective ... launchable ... don't boast ... so clear, so clean")
+Done in this pass: order for a stranger (what it is, programs, how it works, at his level, who it helps, then Look inside, then sign in); about half the words; no emoji; plain tab names without counts; no words about how it was made; the Keser Girls door in Sign in.
+Still to do, in order:
+1. **Show the product.** A stranger never sees a lesson or a game. Add three real pictures (a lesson, The Sky Bridges, the teacher's Today page) made from a made-up school, and a "Try a lesson" demo that needs no sign-in.
+2. **One sample per program:** a short look (picture or demo link) on each program card, and the Code Aleph Book 1 cover on its card.
+3. **Look inside for strangers:** "Being worked on" shows raw work titles; show the area and a plain one-line summary instead, newest first.
+4. **A page per method** (one skill per lesson, the proven order, visual support, levels and placement, read-aloud and calm mode) with one real example each.
+5. **Speed:** the page loads 270 KB of data before the tabs draw; load each tab's part when it is opened.
+
 ## Next layers (in order; each its own small pull request)
 1. **A real look at each program without signing in:** a demo boy (made-up, no records saved) so a visitor can play a sample lesson in each grade, and 2.0 / Keser look links on their cards. (Today Preview needs a staff sign-in.)
 2. **Every unit and book:** the Round 2 units (`src/Units.js`) and the chapter books, each with its opening picture, its "I can" lines and a Preview button.
