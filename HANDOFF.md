@@ -2,9 +2,10 @@ ROW: G-E6 · WORK BRANCH: claude/work-game-G-E6-1 · GATE REACHED: 1 (in progres
 
 DONE
 - Row claimed (lock claude/claim-game-G-E6, session https://claude.ai/code/session_015qUdtiwmiKCRasRRzBriUM).
+- Design page docs/games/designs/G-E6.md (draft 1).
 
 NEXT
-- Finish docs/games/designs/G-E6.md (gate 1: rungs from src/Placement.js SS_K12 in ladder order, mechanic, scenes, one round, item kinds and answer checks), then a fresh reviewer checks it against Parts 1-3 and docs/games/TASTE.md.
+- docs/games/designs/G-E6.md is written; a fresh reviewer checks it against Parts 1-3 and docs/games/TASTE.md. Fix what it finds, then gate 1 is passed.
 
 DECIDED
 - Island: The Map Tower (GK_REGIONS id 'maps' in src/GameKingdom.js).
