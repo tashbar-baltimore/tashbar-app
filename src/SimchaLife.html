@@ -396,8 +396,7 @@ try{ if(!document.getElementById('hm-css')){ const s=document.createElement('sty
 .gz-ask{background:#FEF9C3;border-radius:12px;padding:10px 12px}.gz-next{margin-top:12px;background:#16A34A;color:#fff;border-color:#16A34A;text-align:center;width:100%}
 .gz-end{text-align:center}.gz-big{font-size:1.6em;font-weight:800;margin:10px 0}`; document.head.appendChild(s); } }catch(e){}
 function cardHTML(){ const s=story(); return `<section class="hmcard"><div class="hh"><span class="hi" aria-hidden="true">🌈</span><span><b>Hashem Moments</b><small>${s?'This week: '+E(s.title):'Stories about seeing Hashem in your day'}</small></span></div><div class="hb"><button type="button" data-hm="story">📖 Read this week's story</button><button type="button" class="alt" data-hm="game">🎲 Play Gam Zu L'Tovah</button></div></section>`; }
-const _find=window.tlFindLevelCard;
-window.tlFindLevelCard=function(st){ let h=''; try{ h=_find?_find(st):''; }catch(e){} try{ if(st&&A.view==='hub'&&window.SIM_LIVE!==false) h+=cardHTML(); }catch(e){} return h; };
+(window.TL_SUBJECT||Object)(function(st){ let h=''; try{ if(st&&A.view==='hub'&&window.SIM_LIVE!==false) h+=cardHTML(); }catch(e){} return h; });
 function openStory(){ const s=story(); if(!s) return;
   overlay(`<div class="oe">📖</div><h2>${E(s.title)}</h2><div class="hm-story">${E(s.text||((s.first||'')+' '+(s.then||'')))}</div><div class="hm-ask">🕯️ For the Shabbos table: ${E(s.ask||'')}</div>${window.TLK?TLK.x('data-act="closeov"','tr'):'<button type="button" class="btn" data-act="closeov" aria-label="Close">✕</button>'}`);
   try{ if(typeof speak==='function') speak(s.text||''); }catch(e){} }
