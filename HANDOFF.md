@@ -17,7 +17,7 @@ NEXT
 1. #1311 failed only on main's own breaks (Keser picture, fixed on main; Independent Study review test, fixed by #1305). When #1305 is merged: merge origin/main into claude/work-game-core-inputs-1 and push (tests rerun); then the core 'multi' pull request from claude/work-game-core-multi-1.
 2. Gate 2, the 30-second sample on Market Street (src/GameCaseUI.html world: TLStage street, lanterns, walk, sway, bridge at c7): still to add for "fully finished": the people as cut-outs when GAME-E4-1 arrives (docs/art-orders/GAME-ART.md; NOT SENT: the image account's address is not in this session, HOS QUESTION in the first pull request), the voice (TLVoice says each document's line; the core's read-aloud already works), a shop sign plate per scene (no words: a picture plate), then a fresh reviewer plays it as a boy with the gate 5 briefs.
 3. Gate 3: chapter 1 complete (boss round, story moment with Reb Tzvi, map, flat version), kit checks pass (tests/lib/gamecheck.js plays every game).
-4. Speed: with the CPU slowed 4x the 3D street draws 4 frames a second (Sky Bridges 22): merge each side's shops, roofs, doors and awnings into one mesh per texture (fewer draw calls), lanterns as one InstancedMesh.
+4. Speed: shops and lantern posts are now instanced (few draw calls), but with the CPU slowed 4x on this machine's software graphics the street still draws ~4 frames a second (Sky Bridges 22; B7 is reported, not a gate yet). Next to try: shadow map 1024 and PCF (not soft) for this game, fewer shop rows beyond the fog, halos as one Points cloud. Measure on a real Chromebook if one is reachable.
 5. Q1 has no letter-block item (needs a 'say' kind); F1 needs the seal ('line') kind.
 6. First pull request "Games G-E4: The Case Files" with label hold, after the kit (#1322) is on main.
 
@@ -31,6 +31,7 @@ DECIDED
 - src/GameCase.js ships ONLY with its page in the game's first (held) pull request: GC_GAMES.masters alone would make a boy's Writing line a game with no screen (src/DailyPlan.js tdlGameFor_).
 
 OPEN
+- tests/lib/gamecheck.js (kit, #1322) changed on this branch so it plays the core's spot, multi and blocks inputs; the kit session (https://claude.ai/code/session_012aQwkz9B1hYghUaQ3RKNTm) could not be messaged; the change merges in with this game's pull request.
 - #1311 (core inputs) must pass and go live; owner: this row. Check-ins every 90 min while it is open.
 - Needs G-KIT (director, world, gamecheck) before gate 3.
 - HOS QUESTION (for the pull request): none yet.
