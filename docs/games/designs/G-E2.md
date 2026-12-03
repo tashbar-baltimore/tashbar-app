@@ -191,3 +191,20 @@ Placement ("find my run"), the 70/20/10 picker, misses back at 3 and 8, gentler 
 
 ## 11. Taste list check (gate 1)
 1-2 real game, 13+ answers a minute · 3-4 own kind of play (skiing), place (winter mountain), story (a rescue) · 5 a plot that moves only on right gates (poles, sleds) · 6 3D with a flat version (kit) · 7-8 curriculum, every level a rung · 9-11 replaces drills, ladder order, none skipped (section 1) · 12-14 Look A, everything on the slope belongs to the run (gates, poles, sleds, lanterns), nothing tacky · 15 400 not 40: always moving, new scene every 30 s, a new thing to do per slope, best times · 16 section 2 · 17 phonics is game work; reading books stays a lesson · 18 first pull request `hold` · 19 English only, never kriyah.
+
+## 12. "How to do it" boxes (draft, line edited; the page shows them from gate 3)
+One box per item kind, with the item's own word filled in where it says <word>. Short lines a weak Grade 2 reader can follow.
+| Kind | Steps | Example |
+|---|---|---|
+| read | Say the word slowly. Touch each sound as you say it. Find the gate with those letters. | ship: sh, i, p. Gate: ship. |
+| non | It is a made-up word. Say each sound. Find the letters for each sound. | zat: z, a, t. Gate: zat. |
+| spell | Say the word slowly. Think of the rule for this run. Pick the gate that follows the rule. | duck: short u, so ck at the end. |
+| swap | Say the first word. Take out the old sound. Put in the new sound. Say the new word. | map, p to t: mat. |
+| ls | Does the vowel say its name? Then it is long. If not, it is short. | cake: a says its name. Long. |
+| chop | Say the word slowly. Hold up a finger for each sound. sh, ch, th and ck are one sound. | stamp: s, t, a, m, p. 5. |
+| adde | Add an e at the end. Now the vowel says its name. | cap + e = cape. |
+| cloze | Read the sentence. Is it now, before, or more than one? Pick the ending that fits. | Yesterday: -ed. Jumped. |
+| ed | Say the word. Listen to the very end. Do you hear t, d, or id? | jumped ends with t. |
+| oo | Say the word. Does oo sound like moon or like book? | food: like moon. |
+| oc | Does the part end with a vowel? Then it is open, and the vowel says its name. | go: open. got: closed. |
+| split | Find the vowels. Split between the two letters in the middle. Each part has one vowel. | rab-bit. |
