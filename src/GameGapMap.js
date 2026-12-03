@@ -114,7 +114,7 @@ function gcGapMap(token, classId) {
     .sort(function (a, b) { return b.miss - a.miss || Object.keys(b.boys).length - Object.keys(a.boys).length || a.n - b.n; })
     .slice(0, GM.TOP).map(function (I) {
       var G = GC_GAMES[I.game], lv = gmLevel_(G, I.lv), d = null; try { d = JSON.parse(I.raw); } catch (e) { d = I.raw; }
-      return { game: I.game, gameName: G.name, lv: I.lv, lvName: lv ? lv.name : I.lv, text: lv ? gmItemText_(G, lv, d) : String(I.raw), misses: I.miss, tries: I.n, boys: Object.keys(I.boys).length };
+      return { game: I.game, gameName: G.name, lv: I.lv, lvName: lv ? lv.name : I.lv, text: lv ? gmItemText_(G, lv, d) : String(I.raw), misses: I.miss, tries: I.n, boys: Object.keys(I.boys).length, who: Object.keys(I.boys).map(function (x) { return C.names[x] || x; }).sort() };   /* who: only boys of this class */
     });
   return out;
 }

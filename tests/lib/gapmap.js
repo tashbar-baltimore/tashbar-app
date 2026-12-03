@@ -95,6 +95,8 @@ function server() {
   const wantM = '1 × 7|5|1|Times 0 and 1; 6 + 6|4|1|Doubles; 7 + 7|2|2|Doubles';
   if (got !== wantM) f('the three most-missed items should be "' + wantM + '", got "' + got + '"');
   if ((t.missed || []).some(m => m.gameName !== 'The Sky Bridges')) f('each most-missed item names its game');
+  const who = (t.missed || []).map(m => (m.who || []).join('+')).join('; ');
+  if (who !== 'Made-up Avi; Made-up Dovid; Made-up Avi+Made-up Dovid') f('each most-missed item names the boys of this class who missed it (got "' + who + '")');
 
   /* no money */
   [t, h].forEach(x => { const bad = moneyWords(x); if (bad.length) f('money in the reply (no money on staff screens): ' + bad.slice(0, 4).join(', ')); });
