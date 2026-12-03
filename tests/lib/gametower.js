@@ -106,6 +106,7 @@ async function page(pg) {
     const r = await pg.evaluate(async (V0) => {
       const out = { bad: [], saves: [], gaps: [] }, bad = m => out.bad.push(m), sleep = ms => new Promise(x => setTimeout(x, ms)), Q = s => document.querySelector(s);
       if (!window.TLGAME || !TLGAME.has('tower')) { bad('GameTowerUI.html did not load (the tower game is missing)'); return out; }
+      if (!TLGAME.gameFor || TLGAME.gameFor('READ.VOC.L04.01') !== 'tower' || TLGAME.gameFor('READ.PHON.L04.01') !== 'tower' || TLGAME.gameFor('READ.FLU.L02.01') === 'tower') bad('the Done-screen door of the word lessons (READ.VOC.L03-L06, READ.PHON.L04.01) opens The Word Tower through the core, and only those');
       const KEEP = { st: A.st, view: A.view, tok: SRV.token, run: window.google.script.run };
       const V = JSON.parse(JSON.stringify(V0)), orig = KEEP.run, AT = { gap: 1, part: 2, clue: 1, twin: 2, root: 2, rootw: 1 };
       const setState = (id, s) => { V.levels.forEach(l => { if (l.id === id) l.state = s; }); };
