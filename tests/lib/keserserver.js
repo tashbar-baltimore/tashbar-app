@@ -68,6 +68,29 @@ module.exports = async function keserServer() {
     for (const [fn, args] of [['girls', [A]], ['girlCard', [A, b.result.girl.id]], ['girlCard', [A, a.result.girl.id]], ['addGirl', [A, { first: 'X', grade: '1' }]], ['editGirl', [A, b.result.girl.id, { grade: '8' }]], ['newCode', [A, b.result.girl.id]], ['addStaff', [A, 'X']]])
       t(/staff only/.test(err(await call(fn, args))), 'a girl\'s session is refused on ' + fn);
     for (const [fn, args] of [['me', [ST]], ['saveSteps', [ST, [{ lesson: 'L1', sid: '1', right: true }]]]]) t(/girls only/.test(err(await call(fn, args))), 'a staff session is refused on the girls\' ' + fn);
+
+    /* A TEST FOR ONE GIRL (M. Heinemann 2026-12-03: "put it onto a specific student's account, label it Chumash test") */
+    { const TK = 'shelach-13-27-33', N = K.TESTS[TK].n, ans = r => Array.from({ length: N }, (_, i) => ({ part: 'Part 1', q: 'Q' + i, a: 'x', want: 'x', right: i < r }));
+      t(JSON.stringify(await call('myTests', [A])) === JSON.stringify({ ok: true, result: [] }), 'tests: a girl has no test until a teacher gives her one');
+      t(/not given you/.test(err(await call('saveTest', [A, TK, ans(5)]))), 'tests: she cannot hand in a test she was not given');
+      t(/staff only/.test(err(await call('giveTest', [A, a.result.girl.id, TK]))) && /staff only/.test(err(await call('takeBackTest', [A, a.result.girl.id, TK]))), 'tests: a girl cannot give or take back a test');
+      t(/girls only/.test(err(await call('myTests', [ST]))) && /girls only/.test(err(await call('saveTest', [ST, TK, ans(5)]))), 'tests: a staff session cannot take a test');
+      t(/not in the app/.test(err(await call('giveTest', [T2, a.result.girl.id, 'no-such-test']))) && /Pick a girl/.test(err(await call('giveTest', [T2, 'gNOSUCHGIRL', TK]))), 'tests: a made-up test or girl is refused');
+      const gv = await call('giveTest', [T2, a.result.girl.id, TK]);
+      t(gv.ok && gv.result.length === 1 && gv.result[0].name === 'Chumash Test · Shelach 13:27–33' && !gv.result[0].done, 'tests: a teacher gives one girl the Chumash test');
+      const mt = await call('myTests', [A]); t(mt.ok && mt.result.length === 1 && mt.result[0].id === TK, 'tests: she sees it');
+      t(JSON.stringify((await call('myTests', [Bt])).result) === '[]', 'tests: the other girl does not get it');
+      t(/every question/.test(err(await call('saveTest', [A, TK, ans(5).slice(1)]))), 'tests: she must answer every question');
+      const sv = await call('saveTest', [A, TK, ans(30)]); t(sv.ok && sv.result.score === 30 && sv.result.of === N, 'tests: she hands it in and gets her score (' + JSON.stringify(sv.result) + ')');
+      t(/already handed in/.test(err(await call('saveTest', [A, TK, ans(N)]))), 'tests: she hands it in once');
+      const my2 = (await call('myTests', [A])).result[0]; t(my2.done && my2.score === 30 && !my2.answers, 'tests: she sees her score (her answers stay with her teacher)');
+      const cd = (await call('girlCard', [ST, a.result.girl.id])).result; t(cd.tests[0].score === 30 && cd.tests[0].answers.length === N && cd.tests[0].answers[0].q === 'Q0' && cd.testList.some(x => x.id === TK), 'tests: her card shows her score and every answer, and the tests a teacher can give');
+      t(!(await call('girlCard', [ST, b.result.girl.id])).result.tests.length, 'tests: the other girl\'s card has none');
+      t((await call('girls', [ST])).result.every(g => Object.keys(g).sort().join() === 'cls,crown,first,grade,house,id,isNew,last,place'), 'tests: the list of girls is unchanged');
+      const g2 = await call('giveTest', [ST, a.result.girl.id, TK]); t(g2.ok && !g2.result[0].done && g2.result[0].score === undefined, 'tests: giving it again starts it fresh');
+      t((await call('saveTest', [A, TK, ans(N)])).result.score === N, 'tests: she can take it again once it is given again');
+      const tb = await call('takeBackTest', [T2, a.result.girl.id, TK]); t(tb.ok && !tb.result.length && !(await call('myTests', [A])).result.length, 'tests: a teacher takes it back');
+      const gm = (await call('myGems', [A])).result; t(gm && !gm.gems, 'tests: a test pays no gems'); }
     t(/sign in again/.test(err(await call('me', ['x'.repeat(43)]))), 'a made-up token is refused');
 
     /* what she did */
