@@ -102,6 +102,9 @@ module.exports.page = async function (pg) {
       K.go('music'); flyOff(); await until(() => q('music', '[data-m="focus"]:not([disabled])'));
       o.mu = shape('music'); o.muInfo = called('msMusicInfo', c => c[1] === 'tok-shp').length >= 1; o.muOff = !!q('music', '.tlk-tile[data-m="off"]') && /No music/.test(o.mu.text || '');
       o.muVol = !!q('music', 'input[type="range"][data-shp="mu-vol"]');
+      o.muJewish = q('music', '[data-m="jewish"]:not([disabled]) b')?.textContent === 'Jewish Music'
+        && muFour('jewish') === 'jewish' && muTracks('jewish').length === 2
+        && muTracks('jewish').every(t => t.file.startsWith('/sounds/')) && !muTracks('mix').some(t => t.mood === 'jewish');
       q('music', '[data-m="focus"]').click(); await until(() => called('msMusicPart').length, 2000);
       o.muPick = A.st.music.mood === 'focus' && !!q('music', '[data-m="focus"][aria-pressed="true"]'); o.muPart = called('msMusicPart', c => c[1] === 'tok-shp' && c[2] === 'tz1' && c[3] === 0).length >= 1;
       q('music', '[data-m="off"]').click(); await sleep(60); o.muStop = A.st.music.mood === 'off'; try { muStop(); } catch (e) {}
@@ -179,6 +182,7 @@ module.exports.page = async function (pg) {
   page(o.mu, 'Music');
   chk(o.muInfo && o.muOff && o.muVol, 'Music asks msMusicInfo with his token, has "No music" and a volume');
   chk(o.muPick && o.muPart, 'picking a kind of music saves it and the song is fetched with msMusicPart(token, id, part)');
+  chk(o.muJewish, 'Jewish Music is a saved mood with two locally hosted tracks, separate from Happy');
   chk(o.muStop, '"No music" turns the music off');
   page(o.tr, 'Talk to my Rebbe'); page(o.trAskShape, 'Talk to my Rebbe (Send this?)');
   chk(o.trList && o.trPrivate, 'Talk to my Rebbe lists the staff from crStaffList and says only that person will see it');

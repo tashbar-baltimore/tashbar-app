@@ -311,13 +311,13 @@ S.place({id:'olamhaba',name:'Olam Haba',world:'c',icon:'ycw-ic-calm',scene:'ycw-
 /* ======================= THE MUSIC PAVILION (city; door music) =======================
    The panel only. The music player itself (sound effects, songs, fades, Next, school off switch) is the engine in src/Music.html
    (window.TashbarMusic, muPlay, muPrefs, muTracks); this page uses it and asks the server for the song list (msMusicInfo). Songs come in
-   parts from msMusicPart (the engine asks while a song loads). Music can always be turned off ("No music"). */
+   parts from msMusicPart or from local audio files (the engine asks while a song loads). Music can always be turned off ("No music"). */
 const MU_=()=>(window.TashbarMusic&&TashbarMusic.state)||null;
 const mu=()=>typeof muPlay==='function'&&typeof muPrefs==='function'&&!!MU_();
 function muInfo(){ const M=MU_(); if(!mu()||M.info) return Promise.resolve(); return S.call('msMusicInfo').then(i=>{ M.info=i||{tracks:[]}; }).catch(()=>{}); }
 /* the kinds of music the engine plays (the same keys as MU_MOODS in src/Music.html, which is private to that file) */
-/* FOUR MOODS (HoS 2026-12-02: "insane simplicity"): Calm, Happy, Energy, and Quiet (the off tile). Keys are the engine's (src/Music.html muFour). */
-const MOODS=[['focus','🌙','Calm','Soft and steady, for thinking'],['mix','😄','Happy','Bouncy and cheerful'],['power','⚡','Energy','Big beats, fast and strong']];
+/* These are the student-facing choices; Quiet is the off tile. Keys match src/Music.html. */
+const MOODS=[['focus','🌙','Calm','Soft and steady, for thinking'],['mix','😄','Happy','Bouncy and cheerful'],['power','⚡','Energy','Big beats, fast and strong'],['jewish','🎻','Jewish Music','Jewish tunes without words']];
 function muMoods(){ return MOODS; }
 function muCount(k){ try{ return muTracks(k).length; }catch(e){ return 0; } }
 function muNow(){ if(!mu()) return ''; const MU=MU_(); if(MU.loading) return card(`<div class="shp-row"><span class="shp-eq" aria-hidden="true"><i></i><i></i><i></i></span><b>Getting the music ready…</b></div>`);
