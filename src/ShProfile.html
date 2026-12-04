@@ -358,7 +358,7 @@ document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.tar
  if(a==='avk') return pickAv(b.getAttribute('data-k'));
  if(a==='sound'){ const on=soundOn(); try{ if(window.TL_MENU) TL_MENU.actions.setSound(!on); }catch(x){} setTimeout(redrawProfile,60); return; }
  if(a==='fx'){ const s=st(); if(!s) return; if(window.tlSetEffects) window.tlSetEffects(s.fx==='off'); else { if(s.fx==='off') delete s.fx; else s.fx='off'; try{ saveStudent(s); }catch(x){ console.error('ShProfile fx',x); } } redrawProfile(); return; }   /* the effects switch (HomePlus.html tlEffectsOff; also in the corner menu and the lesson's top bar): every visual extra */
- if(a==='music'){ K.go('music'); return; }
+ if(a==='music'){ K.close('profile-set'); K.go('music'); return; }
  if(a==='out'){ K.closeAll(); try{ if(window.TL_MENU) TL_MENU.actions.signOut(); }catch(x){} return; }
  if(a==='how'){ howPop(); return; }
  if(a==='set'){ setPop(); return; }
