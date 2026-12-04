@@ -16,7 +16,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     'At Bubby\'s door, he opened it.', 'The candles were missing!', 'Refael checked under the car seats.', 'Nothing.',
     'Then little Yaakov pulled a bag from his coat.', '"I kept them safe," he said.', 'They lit the menorah just after dark.'];
   L('READ.LIT.L05.03', { style: 'story', band: 'E45', pic: '🕎',
-    today: 'Map who, where, when, the problem and the fix',
+    today: 'I can map who, where, when, the problem and the fix',
     hook: { kind: 'puzzle', pic: '🕎', t: 'A story starts: "Chanukah, the third night, at Bubby\'s..."',
       q: 'Which part of a story is that?', o: ['The setting', 'The problem', 'The solution'],
       pay: 'The *setting*: where and when. Now map the rest!' },
@@ -30,7 +30,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { who: { q: 'Shmuel flies his kite. The wind blows it into a tall tree. He asks Abba for a ladder. What is the *problem*?', o: [['Nissim', 'He asks Abba for a ladder.'], ['Tuvia', 'The kite is stuck up high.']], a: 1,
         why: 'Asking Abba is an *event*. The stuck kite went wrong.' } } ],
     play: [
-      { type: 'evidence', q: 'The Third Night', p: CANDLES.slice(0, 7), a: 3, look: 'what goes wrong',
+      { type: 'evidence', q: 'Read “The Third Night.” Where does the problem start?', p: CANDLES.slice(0, 7), a: 3, look: 'what goes wrong',
         say: 'Tap the sentence where the problem starts.', how: ['The problem is what goes wrong.', 'Find the first bad surprise.'],
         why: { q: 'Why is that sentence the problem?', o: ['It tells where the family is going', 'It tells what goes wrong', 'It tells how the trouble is fixed'], a: 'It tells what goes wrong' } },
       { type: 'storymap', story: CANDLES.join(' '), slots: ['Characters', 'Setting', 'Problem', 'Solution'],
@@ -50,7 +50,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     'Hillel still looked lost.', 'So Yehoshua drew a picture and explained it again, slowly.', 'Zalman tapped his foot.', '"We are losing time!" he whispered.',
     'Yehoshua said, "Give him a minute."', 'Hillel\'s face lit up.', 'Zalman just looked at his watch.'];
   L('READ.LIT.L05.04', { style: 'case', band: 'E45', pic: '📖',
-    today: 'Find a trait from what he does and says',
+    today: 'I can find a character’s trait from what he does and says',
     hook: { kind: 'notice', pic: '🪑', t: 'Every morning, Gavriel saves a seat for the new boy.',
       q: 'What kind of boy does that?', pay: 'A *kind* boy! You knew it from what he *does*.' },
     learn: [
@@ -66,11 +66,11 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         cards: ['Draws a picture for Hillel', 'Taps his foot', '"Give him a minute."', '"We are losing time!"'],
         say: 'Fill in the clue chart for both boys.', how: ['Find each boy in the story.', 'Check: did he do it, or say it?'],
         why: { q: 'Why are these good clues to a trait?', o: ['They tell how Hillel feels', 'They tell how hard the Mishnah is', 'They show what each boy does and says'], a: 'They show what each boy does and says' } },
-      { type: 'edit', story: SEDER.join(' '), q: 'Reading log: Zalman', t: 'Zalman is cheerful. Proof: he taps his foot and looks at his watch.',
+      { type: 'edit', story: SEDER.join(' '), q: 'Here is a reading log about Zalman.', t: 'Zalman is cheerful. Proof: he taps his foot and looks at his watch.',
         fix: [{ at: 'cheerful', to: 'impatient', o: ['honest', 'sleepy'], why: 'Foot tapping shows he does not like waiting.', hint: 'Read the proof again. Does Zalman like to wait?' }],
         say: 'Fix the trait word so it fits the proof.', how: ['Read the proof. What does Zalman do?', 'Ask: what kind of boy does that?'],
-        why: { q: 'Why does impatient fit Zalman?', o: ['He does not want to wait', 'He is hungry for supper', 'He helps Hillel learn'], a: 'He does not want to wait' } },
-      { type: 'write', story: SEDER.join(' '), q: 'Yehoshua\'s trait, with proof', start: 'Yehoshua is',
+        why: { q: 'Why does “impatient” fit Zalman?', o: ['He does not want to wait', 'He is hungry for supper', 'He helps Hillel learn'], a: 'He does not want to wait' } },
+      { type: 'write', story: SEDER.join(' '), q: 'What is Yehoshua\'s trait? Prove it from the story.', start: 'Yehoshua is',
         keys: [{ w: ['patient', 'kind', 'caring', 'helpful', 'calm', 'nice', 'friendly', 'gentle', 'understanding', 'thoughtful', 'teacher'], tip: 'Name a trait: what is Yehoshua like?', neg: false },
           { w: ['picture', 'drew', 'draw', 'draws', 'drawing', 'again', 'slowly', 'minute', 'kept', 'wait', 'waited', 'waits', 'give up', 'taught', 'listened', 'helped Hillel', 'help Hillel', 'helps Hillel', 'helped him', 'not rush', 'never rush', 'not hurry', 'never hurry', 'no hurry', 'not in hurry', 'not upset', 'never upset', 'not mind', 'his time', 'took time', 'takes time', 'took his time'], tip: 'Add proof about Yehoshua: what did he do or say?', neg: false }],
         traps: [{ w: ['impatient', 'tapped', 'taps', 'tap', 'foot', 'watch', 'losing time', 'Zalman wanted', 'Zalman wants'], tip: 'That was Zalman. What did Yehoshua do?' },
@@ -87,7 +87,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   var VISIT = ['On Sunday, Asher carried a pot of soup next door.', 'Old Mr. Gutman had broken his leg.', 'He could not stand at the stove.',
     'Asher filled a cup of water for him.', '"Now you won\'t need to walk to the sink," he said.', 'At home he told his Ima, "I want him to eat a hot supper."'];
   L('READ.LIT.L05.05', { style: 'workshop', band: 'E45', pic: '🍲',
-    today: 'Find why he acts, and prove it',
+    today: 'I can find why a character acts, and prove it',
     hook: { kind: 'mystery', pic: '🍎', t: 'Every day, Dani packs an extra apple in his bag.',
       q: 'Why does he do it?', o: ['To share it with someone', 'He gets very hungry', 'We need a clue first'],
       pay: 'We need a *clue*! Without one, any reason is a guess.' },
@@ -105,13 +105,13 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         extra: ['Mr. Gutman likes soup.'],
         say: 'Build the reason card for the cup of water.', how: ['Action: what Asher does.', 'Clue: a fact about Mr. Gutman. Motive: what Asher wants.'],
         why: { q: 'Why is "Mr. Gutman likes soup" left over?', o: ['The story never says it', 'It is the setting', 'It is what Asher does'], a: 'The story never says it' } },
-      { type: 'write', story: VISIT.join(' '), q: 'Why Asher brings the soup', start: 'Asher brings soup because', sentence: false,
+      { type: 'write', story: VISIT.join(' '), q: 'Why does Asher bring the soup?', start: 'Asher brings soup because', sentence: false,
         keys: [{ w: ['leg', 'broke', 'broken', 'stand', 'stove', 'cook', 'cannot', 'hurt', 'old', 'supper', 'him eat', 'Gutman eat', 'Gutman hungry', 'him food', 'Gutman food', 'make food'], tip: 'Use a clue from the story: what happened to Mr. Gutman?', neg: false }],
         traps: [{ w: ['prize', 'reward', 'bored', 'money', 'likes soup', 'loves soup', 'fun', 'Ima told', 'told him', 'soup is hot', 'eat soup', 'too much', 'he is hungry', 'is a kind', 'is kind', 'is nice', 'mitzvah', 'Sunday'], tip: 'The story never says that. Find a clue about Mr. Gutman.' }],
         min: 3, max: 16, model: 'Asher brings soup because Mr. Gutman cannot stand at the stove.',
         say: 'Write why Asher brings soup. Use a clue.', how: ['Find what happened to Mr. Gutman.', 'Finish the sentence with that clue.'],
         why: { q: 'Why is your reason proven?', o: ['It is the nicest reason', 'The story says it', 'It is what Asher does'], a: 'The story says it' } },
-      { type: 'findall', story: VISIT.join(' '), q: 'Why Asher brings soup',
+      { type: 'findall', story: VISIT.join(' '), q: 'Which reasons does the story prove?',
         grid: ['Mr. Gutman broke his leg.', 'Asher wants a prize.', 'Mr. Gutman cannot stand at the stove.', 'Asher carries the pot.', 'Asher wants him to eat a hot supper.', 'Asher is bored at home.'],
         find: ['Mr. Gutman broke his leg.', 'Mr. Gutman cannot stand at the stove.', 'Asher wants him to eat a hot supper.'], findSay: 'reason the story proves',
         say: 'Tap every reason the story proves. Skip the guesses.', how: ['Look for the same idea in the story.', 'A guess has no words in the story.'],
@@ -123,7 +123,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     '"I will never get it!"', 'Rabbi Abittan said, "Just two lines tonight."', 'Week by week, the lines grew.',
     'On his bar mitzvah Shabbos, Netanel leined every word.', 'Then he asked, "Can we start my haftarah?"'];
   L('READ.LIT.L05.06', { style: 'teachback', band: 'E45', pic: '📜',
-    today: 'Find the theme: the lesson for everyone',
+    today: 'I can find the theme: the lesson for everyone',
     hook: { kind: 'predict', pic: '📜', t: 'Netanel shuts the chumash. "I will never get it!"',
       q: 'What do you think he will learn by the end?', pay: 'Did your guess fit? A *theme* is a lesson for anyone.' },
     learn: [
@@ -133,7 +133,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           say: 'Sort each card: theme, event or topic.', how: ['A topic is one or two words.', 'An event tells what one person did.', 'A theme is a lesson for anyone.'] } },
       { t: 'Watch how the character *changes*, start to end.',
         m: { type: 'scene', e: '⚽', t: 'Start: Yoel plays alone. End: Yoel plays with friends.' },
-        act: { type: 'evidence', q: 'Yoel and the Ball', p: ['At recess, Yoel kept the new ball to himself.', 'Nobody wanted to play with him.', 'He stood alone by the fence.', 'The next day, Yoel tossed the ball to the new boy.'], a: 3, look: 'how Yoel changes',
+        act: { type: 'evidence', q: 'Read “Yoel and the Ball.”', p: ['At recess, Yoel kept the new ball to himself.', 'Nobody wanted to play with him.', 'He stood alone by the fence.', 'The next day, Yoel tossed the ball to the new boy.'], a: 3, look: 'how Yoel changes',
           say: 'Tap the line that shows how Yoel changes.', how: ['Read how Yoel acts at the start.', 'Find where he acts in a new way.'] } },
       { t: 'Then turn his lesson into a *theme* for everyone.',
         act: { type: 'cloze', q: 'Yoel tossed the ball. Now boys play with him.', t: 'Theme: When we ___, we make friends.', o: ['share', 'win', 'run'], a: 'share',
@@ -145,7 +145,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           ['He leins every word.', 2, 'Reread: this is his bar mitzvah Shabbos.'], ['He asks to start his haftarah.', 2, 'Reread: he asks this after he leins.']],
         say: 'Put each line on its part of Netanel\'s story.', how: ['Find each line in the story.', 'Ask: before the help, with the help, or after?'],
         why: { q: 'Why do the last two lines show a change?', o: ['They tell where the shul is', 'They happen before he gets help', 'He wanted to quit, and now he wants more'], a: 'He wanted to quit, and now he wants more' } },
-      { type: 'write', story: LEINING.join(' '), q: 'The theme of Netanel\'s story', what: 'theme', sentence: false,
+      { type: 'write', story: LEINING.join(' '), q: 'What is the theme of Netanel\'s story?', what: 'theme', sentence: false,
         keys: [{ w: ['step', 'steps', 'little', 'bit', 'bits', 'small', 'part', 'parts', 'piece', 'pieces', 'split', 'break', 'big job', 'practice', 'practicing', 'practise', 'better', 'slow', 'slowly', 'steady', 'keep trying', 'keep going', 'keep at it', 'give up', 'quit', 'quitting', 'patience', 'patient', 'pays off', 'at a time', 'improve', 'try again', 'easier', 'hard work', 'never stop', 'with help', 'for help', 'ask help', 'listen to your teacher', 'listen to your rebbi'], tip: 'Tell the lesson he learned, so it fits anyone.', neg: false }],
         traps: [{ w: ['Netanel', 'Abittan'], tip: 'A theme has no names. Make it fit anyone.' }, { w: ['bar mitzvah', 'leining', 'lein', 'leins', 'leined'], tip: 'That sounds like the topic or an event. Write a lesson for anyone.' },
           { w: ['two lines', 'lines'], tip: 'That is what Netanel did, an event. Write the lesson for anyone.' },
@@ -166,7 +166,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   var BAKE = ['On Friday, Elchanan wanted to braid the challah.', 'Soup bubbled.', 'His brother sang.', 'But the dough was too sticky.',
     'Ima gave him flour.', 'Then he braided a tall challah.'];
   L('READ.LIT.L05.01', { style: 'build', band: 'E45', pic: '🍞',
-    today: 'Sum up a story in a few words, in order',
+    today: 'I can sum up a story in a few words, in order',
     hook: { kind: 'guess', pic: '🍞', t: 'Abba asks, "How was baking?" Elchanan talks for ten minutes!',
       q: 'How many sentences does a good summary need?', o: ['Just a few', 'About ten', 'About fifty'],
       pay: 'Just a few! A *summary* keeps only the big parts.' },
@@ -179,14 +179,14 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { who: { q: 'Story: Kobi lost his siddur in shul. He looked under every bench. The gabbai found it. Which is the better *summary*?', o: [['Ruvi', 'Kobi looked under every bench.'], ['Simcha', 'Kobi lost his siddur, searched, and the gabbai found it.']], a: 1,
         why: 'A *summary* needs the problem and the end. Ruvi gives one step.' } } ],
     play: [
-      { type: 'findall', story: BAKE.join(' '), q: 'Elchanan\'s Challah',
+      { type: 'findall', story: BAKE.join(' '), q: 'Read “Elchanan\'s Challah.”',
         grid: ['Elchanan wanted to braid the challah.', 'It was Friday.', 'The dough was too sticky.', 'Soup bubbled.', 'He used flour and braided it.', 'His brother sang.'],
         find: ['It was Friday.', 'Soup bubbled.', 'His brother sang.'], findSay: 'small detail',
         say: 'Tap every small detail a summary can skip.', how: ['Cover a card with your hand. Does the story still work?', 'Keep the goal, the trouble, the fix and the end.'],
         why: { q: 'Why can a summary skip "Soup bubbled"?', o: ['It is the problem in the story', 'The story ends the same without it', 'It tells how the dough got fixed'], a: 'The story ends the same without it' } },
       { type: 'combine', q: 'Join the two lines to start the summary.', a: 'Elchanan wanted to braid the challah.', b: 'The dough was too sticky.', o: ['but', 'so', 'because'], j: 'but',
         say: 'Join what he wanted to what got in the way.', how: ['Read both parts out loud.', 'Say the sentence with each word. Which one makes sense?'],
-        why: { q: 'Why does but fit here?', o: ['His plan runs into a problem', 'It gives the reason he wanted it', 'It tells how the story ended'], a: 'His plan runs into a problem' } },
+        why: { q: 'Why does “but” fit here?', o: ['His plan runs into a problem', 'It gives the reason he wanted it', 'It tells how the story ended'], a: 'His plan runs into a problem' } },
       { type: 'write', story: BAKE.join(' '), q: 'Elchanan wanted to braid the challah. But the dough was too sticky. Finish the summary.', start: 'So',
         keys: [{ w: ['flour', 'floured', 'flower', 'flowers', 'dusted'], tip: 'Tell what fixed the sticky dough.' },
           { w: ['braided', 'braid', 'braids', 'braiding', 'challah came out', 'tall challah', 'made the challah', 'made a challah', 'made it', 'baked', 'Hamotzi', 'for Shabbos', 'on Shabbos', 'finished'], tip: 'Tell how it ended. What did he make?' }],
@@ -194,7 +194,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           { w: ['Abba', 'his father', 'his dad', 'brother gave', 'brother handed'], tip: 'Look again: who gave him the flour?' },
           { w: ['soup', 'bubbled', 'brother', 'sang', 'Friday'], tip: 'That is a small detail. Keep only the big parts.', soft: true }],
         min: 5, max: 22, model: 'So Ima gave him flour. Then he braided a tall challah.',
-        say: 'Write the So and the Then.', how: ['Find what fixed the sticky dough.', 'Then tell what he made in the end.'],
+        say: 'Write the “So” and the “Then” parts.', how: ['Find what fixed the sticky dough.', 'Then tell what he made in the end.'],
         why: { q: 'Why is yours a good summary?', o: ['It tells every step he took', 'It tells the fix and the end, nothing more', 'It starts with the bubbling soup'], a: 'It tells the fix and the end, nothing more' } } ],
     done: 'A *summary* tells who wanted what, and what went wrong. Then it tells the fix and the end.' });
 
@@ -202,7 +202,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   var RACE = ['Yonatan ran last in the relay.', 'Dovid held out the stick.', 'Yonatan dropped it!', 'He grabbed it and ran.',
     'His legs burned.', 'He crossed the line first!', 'Dovid hugged him.'];
   L('READ.LIT.L05.02', { style: 'discover', band: 'E45', pic: '🏃',
-    today: 'Tell who is telling: first person or third person',
+    today: 'I can tell who is telling: first person or third person',
     hook: { kind: 'story', pic: '🏃', t: 'Two boys tell the same race. "I crossed the line first!" "Yonatan crossed the line first!"',
       q: 'Who is telling each one?', pay: 'Yonatan tells the first one himself. A boy watching tells the second.' },
     learn: [
@@ -214,7 +214,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         act: { type: 'findall', grid: ['she', 'I', 'her', 'my', 'they', 'me'], find: ['she', 'her', 'they'], findSay: 'third-person word',
           say: 'Tap every third-person word.', how: ['Picture someone outside, watching. Which words would he use?', 'Leave the words a teller says about himself.'] } } ],
     play: [
-      { type: 'edit', story: RACE.join(' '), q: 'Yonatan tells it himself', t: 'He grabbed the stick. His legs burned. He crossed the line first!',
+      { type: 'edit', story: RACE.join(' '), q: 'Now Yonatan tells it himself.', t: 'He grabbed the stick. His legs burned. He crossed the line first!',
         fix: [{ at: 'He', n: 0, to: 'I', o: ['They', 'You'], hint: 'Yonatan is talking about himself.' },
           { at: 'His', to: 'My', o: ['Their', 'Your'], hint: 'Whose legs are they? He is the teller.' },
           { at: 'He', n: 1, to: 'I', o: ['We', 'She'], hint: 'Who crossed first? He is telling it.' }],
@@ -226,9 +226,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           { w: ['watched', 'watching', 'saw him', 'cheered for him', 'clapped for him', 'looked at him'], tip: 'You ran the race. Tell what you did, not what you watched.' },
           { w: ['never finished', 'never crossed', 'never won', 'did not finish', 'did not win', 'lost', 'came last', 'last place', 'came in second', 'came second', 'second place', 'third', 'held out', 'handed', 'gave the stick', 'passed the stick', 'ran first', 'went first', 'tripped', 'fell', 'gave up', 'quit'], tip: 'Look again: is that what happened in the race?' }],
         min: 4, max: 16, model: 'I grabbed the stick and crossed the line first.',
-        say: 'Write the race as Yonatan. Start with I.', how: ['Pretend you are Yonatan. What did you do?', 'Tell it with I, me or my, never he.'],
+        say: 'Write the race as Yonatan. Start with “I.”', how: ['Pretend you are Yonatan. What did you do?', 'Tell it with I, me or my, never he.'],
         why: { q: 'Why is yours first person?', o: ['It has a name in it', 'It tells the race from inside it', 'It tells about a race'], a: 'It tells the race from inside it' } },
-      { type: 'organizer', shape: 'compare', story: RACE.join(' '), q: 'Two ways to tell the race', cols: ['Yonatan tells it', 'A boy watching tells it'], rows: ['The drop', 'The hug'],
+      { type: 'organizer', shape: 'compare', story: RACE.join(' '), q: 'Here are two ways to tell the race.', cols: ['Yonatan tells it', 'A boy watching tells it'], rows: ['The drop', 'The hug'],
         cards: ['I dropped the stick!', 'Yonatan dropped the stick!', 'Dovid hugged me.', 'Dovid hugged him.'],
         say: 'Build the chart. Put each line under its teller.', how: ['A name can show up in either teller\'s words.', 'Look at the word for Yonatan: me, or him?'],
         why: { q: 'Why is "Dovid hugged me" first person?', o: ['It has the name Dovid', 'The word me is the teller himself', 'It tells about a hug'], a: 'The word me is the teller himself' } } ],
@@ -238,7 +238,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   var FAIR = ['My volcano sat on the fair table.', 'My hands shook.', 'Boaz frowned by his solar oven.',
     'Rabbi Fried tasted a cookie and said, "Wonderful!"', 'I poured in the vinegar.'];
   L('READ.LIT.L05.07', { style: 'levels', band: 'E45', pic: '🌋',
-    today: 'Tell what an "I" teller can and cannot know',
+    today: 'I can tell what an "I" teller can and cannot know',
     hook: { kind: 'riddle', pic: '👀', t: 'I am telling you a story. I can see your face.',
       q: 'What can I NOT know about you?', o: ['What you are thinking', 'What your face looks like', 'What you just said'],
       pay: 'What you think! An "I" teller cannot see *inside* you.' },
@@ -251,17 +251,17 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { who: { q: 'Elisha writes, "Boaz secretly wished he had won." Can Elisha know that?', o: [['Kalman', 'Yes, Elisha stood right next to him.'], ['Mendy', 'No, that wish is in Boaz\'s head.']], a: 1,
         why: 'Elisha cannot see *inside* another boy.' } } ],
     play: [
-      { type: 'sort', story: FAIR.join(' '), q: 'Lines Elisha might write', bins: ['Inside Elisha', 'He saw or heard it', 'Inside someone else'],
+      { type: 'sort', story: FAIR.join(' '), q: 'Which lines can Elisha really write?', bins: ['Inside Elisha', 'He saw or heard it', 'Inside someone else'],
         cards: [['I was scared the foam would not come.', 0], ['My mouth went dry.', 0], ['Rabbi Fried picked up a cookie.', 1], ['Foam spilled on the table.', 1], ['Boaz was sure he would win.', 2], ['The judge liked my volcano best, deep down.', 2]],
         say: 'Sort each line Elisha might write.', how: ['Find whose head or heart the line is about.', 'Outside things go in the middle, if Elisha could notice them.'],
         why: { q: 'Why can\'t Elisha write "Boaz was sure he would win"?', o: ['Boaz did not win the fair', 'Elisha was busy with his volcano', 'Nobody can see a thought in Boaz'], a: 'Nobody can see a thought in Boaz' } },
-      { type: 'organizer', shape: 'chain', join: 'so', story: FAIR.join(' '), q: 'From seeing to writing',
+      { type: 'organizer', shape: 'chain', join: 'so', story: FAIR.join(' '), q: 'How does Elisha go from seeing to writing?',
         slots: ['Outside', 'Inside his head', 'On paper'], cards: ['Boaz frowns by his oven.', 'Elisha guesses Boaz is upset.', '"I think Boaz was upset."'], show: [0],
         extra: ['"Boaz was secretly jealous."'],
         tell: { '"Boaz was secretly jealous."': 'Elisha cannot see that inside Boaz. He can only guess.' },
         say: 'Build the chain from what he sees to what he writes.', how: ['Start with what Elisha can see.', 'Next comes what goes on in his own head.'],
         why: { q: 'Why may Elisha write "I think Boaz was upset"?', o: ['Boaz told him so', 'It is his own guess, from what he saw', 'He can see inside Boaz'], a: 'It is his own guess, from what he saw' } },
-      { type: 'edit', story: FAIR.join(' '), q: 'Elisha\'s next line', t: 'Rabbi Fried thought the cookie was wonderful.',
+      { type: 'edit', story: FAIR.join(' '), q: 'Here is Elisha\'s next line.', t: 'Rabbi Fried thought the cookie was wonderful.',
         fix: [{ at: 'thought', to: 'said', o: ['knew', 'felt'], why: 'Elisha heard Rabbi Fried say it out loud.', hint: 'Which word is something Elisha could hear?' }],
         say: 'Fix one word so Elisha can know it.', how: ['Picture Elisha at his table. What reaches his ears?', 'Find what Rabbi Fried did out loud in the story.'],
         why: { q: 'Why does "said" work?', o: ['Rabbi Fried keeps his thoughts quiet', 'Elisha heard those words himself', 'It shows how Rabbi Fried feels'], a: 'Elisha heard those words himself' } } ],
@@ -271,7 +271,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   var FARM = ['A little lamb ran up to the fence.', 'Pinchas reached out his hand.', 'The lamb sniffed it and said, "Baa!"',
     'Pinchas laughed.', 'Mr. Levin whispered, "She is two days old."'];
   L('READ.LIT.L05.08', { style: 'mission', band: 'E45', pic: '🐑',
-    today: 'Compare a story you read with one you hear',
+    today: 'I can compare a story I read with one I hear',
     hook: { kind: 'challenge', pic: '🐓', t: 'The page says, "The rooster crowed." Zaidy reads, "The rooster crowed, cock-a-doodle-doo!"',
       q: 'What did Zaidy add?', pay: 'A rooster sound! A reader can *add* what the page does not say.' },
     learn: [
@@ -311,7 +311,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
      (three wrong joining words and one right one he must leave), then writes why the bunk turned back with because.
      Slot screens: 2 (evidence, organizer). Book: src/CoreDataC45H34.html c45h3_b2c1. */
   L('READ.LIT.L05.30', { style: 'story', band: 'E45', pic: '⛈️',
-    today: 'Follow the chain from a cause to its effect',
+    today: 'I can follow the chain from a cause to its effect',
     hook: { kind: 'fact', pic: '⛈️', m: CH(1, 'Boys on a trail look up at a storm cloud'),
       t: 'A flat-topped cloud can warn of a storm.', q: 'What will Reb Akiva do now?', o: ['Keep hiking up the trail', 'Turn the bunk back', 'Stop for a long lunch'],
       pay: 'Back to camp! Avrumi\'s cloud was a warning sign.' },
@@ -337,7 +337,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         traps: [{ w: ['ran ahead', 'ran far', 'counted', 'counting', 'marks', 'blue mark', 'rule number'], tip: 'That came first, but did it make him turn back?' },
           { w: ['lunch', 'hungry', 'tired', 'late', 'bored', 'eat', 'sunny', 'clear sky', 'nice day', 'hot day'], tip: 'Look again: what does the story say about the sky?' }],
         min: 3, max: 18, model: 'Reb Akiva turned back because a storm was coming.',
-        say: 'Write the real cause, after because.', how: ['Find the line that starts with So.', 'The lines just before it tell why.'],
+        say: 'Write the real cause, after “because.”', how: ['Find the line that starts with So.', 'The lines just before it tell why.'],
         why: { q: 'Why is yours a real cause?', o: ['It made him turn back', 'It happened first that day', 'It is about Tzvi Hirsch'], a: 'It made him turn back' } },
       { type: 'edit', story: 'Tzvi Hirsch counted blue marks. A cloud grew tall, flat on top. Avrumi knew: a storm. So Reb Akiva turned back.',
         t: 'Tzvi Hirsch counted, so a cloud grew. Its top spread flat, then rain came. Avrumi saw it, but he feared a storm. Reb Akiva turned back, later he saw it.',
@@ -355,7 +355,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
      still happen if Tzvi Hirsch had stayed. Slot screens: 2 (evidence, sort). */
   var CH2 = ['Thunder rumbled over the ridge.', 'A gust took Tzvi Hirsch\'s red cap.', 'He ran down the slope after it.', 'Avrumi went down after his friend.', 'Then rain soaked Avrumi\'s map.', 'At last, they found no trail.'];
   L('READ.LIT.L05.31', { style: 'levels', band: 'E45', pic: '🧢',
-    today: 'Keep events in order, and see what one choice starts',
+    today: 'I can keep events in order, and see what one choice starts',
     hook: { kind: 'wouldyou', pic: '🧢', m: CH(2, 'A boy skids down a slope after his red cap'),
       t: 'A gust grabs your cap. It rolls down a steep slope.', q: 'What would you do?',
       pay: 'Tzvi Hirsch ran. One fast choice, and the day changed.' },
@@ -388,13 +388,13 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
      picture, then matches each problem to its fix, then turns Yehuda's flash-to-thunder seconds into miles and graphs them (15, 10, 5
      seconds = 3, 2, 1 miles: the storm is coming closer). Slot screens: 2 (evidence, match). */
   L('READ.LIT.L05.32', { style: 'teachback', band: 'E45', pic: '⚡',
-    today: 'Explain each safety step and why it helps',
+    today: 'I can explain each safety step and why it helps',
     hook: { kind: 'compare', pic: '⚡', m: CH(3, 'Two boys crouch low as lightning flashes'),
       t: 'Flash! 3 seconds to thunder. Next flash: 12 seconds.', q: 'Which flash was closer to you?', o: ['The 3-second flash', 'The 12-second flash'],
       pay: 'The 3-second one. Each 5 seconds is about a mile.' },
     learn: [
       { t: 'A *process* is steps in order. Each step has a *reason*.', m: { type: 'scene', e: '🚒', t: 'A fire drill: every step keeps you safe.' },
-        act: { type: 'evidence', q: 'Rebbi\'s fire drill', p: ['Step 1: Stop your work.', 'Step 2: Walk, because running can trip you.', 'Step 3: Line up outside.'], a: 1, look: 'a step with its reason',
+        act: { type: 'evidence', q: 'Here are the steps of Rebbi\'s fire drill.', p: ['Step 1: Stop your work.', 'Step 2: Walk, because running can trip you.', 'Step 3: Line up outside.'], a: 1, look: 'a step with its reason',
           say: 'Tap the step that tells its reason.', how: ['A reason tells why a step helps.', 'Look for because.'] } },
       { who: { q: 'Lightning! The boys are wet. Where should they wait?', o: [['Yitzchak', 'Under the tallest tree, to stay dry.'], ['Ezra', 'Low down, among small trees.']], a: 1,
         why: 'Lightning hits tall things. Staying dry is not the *problem*.' } } ],
@@ -408,7 +408,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         how: ['Find what each boy is doing.', 'Ask which reason explains that step.'],
         why: { q: 'Why count from flash to thunder?', o: ['To tell how far away the storm is', 'To make the storm pass', 'To pass the time'], a: 'To tell how far away the storm is' } },
       { type: 'match', story: 'The boys were on high ground in lightning. They went down to a hollow. They counted seconds. They were lost, so they stayed put.',
-        q: 'Each problem and its fix', pairs: [['On high ground in lightning', 'Go down into a low hollow'], ['Is the storm coming or going?', 'Count from flash to thunder'], ['Lost in the woods', 'Stay where people will look']],
+        q: 'Match each problem to its fix.', pairs: [['On high ground in lightning', 'Go down into a low hollow'], ['Is the storm coming or going?', 'Count from flash to thunder'], ['Lost in the woods', 'Stay where people will look']],
         say: 'Match each problem to the boys\' solution.',
         how: ['A solution fixes a problem.', 'Find each problem in the story. Then find what they did.'],
         why: { q: 'Why stay put when you are lost?', o: ['People will look for you there', 'Walking is not allowed', 'Camp is right next door'], a: 'People will look for you there' } },
@@ -426,7 +426,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   var CH4 = ['The boys laid out water, trail mix and a flashlight.', 'They hung the orange poncho high.', 'The sun sank behind the ridge.', 'The flashlight flickered and went out.'];
   var CH5R = ['The flashlight was dead.', 'The forest was darker than ever.', 'The boys stayed under the rock ledge.', 'Together, they said Shema.'];
   L('READ.LIT.L05.33', { style: 'workshop', band: 'E45', pic: '🔦',
-    today: 'Predict from a clue, then read on and check',
+    today: 'I can predict from a clue, then read on and check',
     hook: { kind: 'whatswrong', pic: '🍕', m: CH(4, 'Two boys lay out what they have'),
       t: 'Tzvi Hirsch: "I\'m hungry, so pizza will come!"', q: 'What is wrong with that guess?',
       pay: 'Only a *wish*! No clue points to pizza.' },
@@ -439,7 +439,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         act: { type: 'cloze', story: 'Shimmy saw Abba\'s keys. "Abba is home!" he said. Then he read a note: "Walked to shul."', t: 'Shimmy should ___ his prediction.', o: ['change', 'keep', 'hide'], a: 'change',
           say: 'Fill in what Shimmy should do now.', how: ['The note is a new clue.', 'Does it still fit "Abba is home"?'] } } ],
     play: [
-      { type: 'storymap', story: CH4.join(' '), q: 'The poncho clue', slots: ['Clue', 'What I know', 'My prediction'],
+      { type: 'storymap', story: CH4.join(' '), q: 'Use the poncho clue to make a prediction.', slots: ['Clue', 'What I know', 'My prediction'],
         cards: ['They hang the orange poncho high.', 'Orange is easy to see from far.', 'Searchers may spot them.'],
         say: 'Build a prediction from the poncho clue.',
         how: ['The clue is in the story.', 'What you know comes from your own life.'],
@@ -454,7 +454,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         how: ['Pick a clue: the light, the sun or the poncho.', 'Tell what it means for tonight. Add because.', 'For example: I predict rain, because the sky is gray.'],
         why: { q: 'Why is yours a prediction, not a wish?', o: ['It rests on a clue from the story', 'It is what I want to happen', 'It already happened'], a: 'It rests on a clue from the story' } },
       { type: 'edit', story: 'Chapter 5: ' + CH5R.join(' '),
-        q: 'Tzvi Hirsch\'s guesses from Chapter 4', t: 'Tonight will be bright. We will sleep in our bunk. We will stay together.',
+        q: 'Here are Tzvi Hirsch\'s guesses from Chapter 4.', t: 'Tonight will be bright. We will sleep in our bunk. We will stay together.',
         fix: [{ at: 'bright', to: 'dark', o: ['warm', 'short'], why: 'Chapter 5 says the forest was darker than ever.', hint: 'Read Chapter 5. How light was the night?' },
           { at: 'bunk', to: 'ledge', o: ['tent', 'house'], why: 'They stayed under the rock ledge.', hint: 'Where did they spend the night?' }],
         say: 'Read Chapter 5. Fix each guess that turned out wrong.',
@@ -468,11 +468,11 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
      parts that one thick question needs. Slot screens: 2 (evidence, organizer). */
   var CH5 = ['Start: The flashlight was dead. The forest was black.', 'Middle: Tzvi Hirsch said, "I am scared. It is my fault."', 'Avrumi told how Abba fixes mistakes.', 'He fixes one letter at a time.', 'End: They said Shema. A light blinked three times.'];
   L('READ.LIT.L05.34', { style: 'discover', band: 'E45', pic: '🌌',
-    today: 'Ask thin and thick questions as you read',
+    today: 'I can ask thin and thick questions as I read',
     hook: { kind: 'oddone', pic: '❓', m: CH(5, 'Two boys under a ledge at night'),
-      t: 'Three questions about the long night.', q: 'Which one is the odd one out?',
+      t: 'Here are three questions about the long night.', q: 'Which one is the odd one out?',
       o: ['What did they say together?', 'What blinked far below?', 'Why did Tzvi Hirsch feel better?'],
-      pay: 'The why one. You must think, not just point.' },
+      pay: 'The “why” one! You must think, not just point.' },
     learn: [
       { t: 'A *thin question*: its answer is right there.', m: { type: 'scene', e: '👉', t: 'Put one finger on the answer. Then it is thin.' },
         act: { type: 'evidence', q: 'What did Chaim pack?', p: ['Chaim got ready for the trip.', 'He packed a sleeping bag and a flashlight.', 'His brother Yossi forgot his pillow.'], a: 1, look: 'what Chaim packed',
@@ -575,7 +575,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   /* .35 Get unstuck on a hard word. THE BIG MOMENT: he labels the Chapter 6 picture with its hard words (slab, poncho, fog, arrow),
      finding each one by rereading or reading on. Slot screens: 2 (parts, cloze). */
-  L('READ.LIT.L05.35', { style: 'case', flow: 'case', band: 'E45', pic: '🌫️', today: 'Get unstuck on a hard word with three tools',
+  L('READ.LIT.L05.35', { style: 'case', flow: 'case', band: 'E45', pic: '🌫️', today: 'I can get unstuck on a hard word with three tools',
     why: 'Every reader meets hard words. Fix-ups get you moving again.',
     hook: { kind: 'puzzle', pic: '🌫️', m: CH(6, 'Two boys build a giant arrow of white rocks on a bare stone slab at dawn'),
       t: 'In the morning, Avrumi sees "a soft, white blank."', q: 'What could a white blank be?',
@@ -604,7 +604,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         why: { q: 'Why reread here, not read on?', o: ['The answer was in a part I read', 'The clue comes after the word', 'Rereading is always the fastest'], a: 'The answer was in a part I read' } } ],
     done: 'Stuck? *Read on*, *reread*, or split it into *word parts*.' });
 
-  L('READ.LIT.L05.36', { style: 'build', flow: 'build', band: 'E45', pic: '🚁', today: 'Sum up a chapter: big events, not every detail',
+  L('READ.LIT.L05.36', { style: 'build', flow: 'build', band: 'E45', pic: '🚁', today: 'I can sum up a chapter: big events, not every detail',
     why: 'A good summary tells the big events, short and in order.',
     hook: { kind: 'challenge', pic: '🚁', m: CH(7, 'A small gray drone hovers over two waving boys'),
       t: 'Your friend asks, "What happened in Chapter 7?"', q: 'Can you tell it in one breath?',
@@ -627,17 +627,17 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         w: ['In Chapter 7,', 'a drone saw them,', 'they stayed put,', 'and a dog found them.'], extra: ['the rock got warm,', 'a light blinked,'],
         say: 'Build the summary: big events only, in order.', how: ['Use your timeline: first, then, at last.', 'Two tiles are small details. Leave them in the pile.', 'Like this: "Dov lost his hat, looked everywhere, and found it."'],
         why: { q: 'Why leave out "the rock got warm"?', o: ['It is a small detail, not a big event', 'It did not happen in Chapter 7', 'It is too long for a summary tile'], a: 'It is a small detail, not a big event' } } ],
-    done: 'A summary: the *big events*, in order, short.' });
+    done: 'A summary tells the *big events*, in order, and stays short.' });
 
   /* .37 First-person teller. He labels what Tzvi Hirsch saw, heard and felt (learn), builds a draft line in first person, taps what he
      can know himself, and THE BIG MOMENT: reads the notebook line aloud, "I heard" strong and "I think" soft. */
-  L('READ.LIT.L05.37', { style: 'teachback', flow: 'levels', band: 'E45', pic: '📓', today: 'Tell what a first-person teller can and cannot know',
+  L('READ.LIT.L05.37', { style: 'teachback', flow: 'levels', band: 'E45', pic: '📓', today: 'I can tell what a first-person teller can and cannot know',
     why: 'An "I" teller knows only what he saw, heard and felt.',
     hook: { kind: 'mystery', pic: '📓', m: CH(8, 'A ranger with a radio arrives as a search dog licks a laughing boy'),
       t: 'Tzvi Hirsch ends his notebook with a question.', q: 'What could he not know?',
       pay: '*How the rangers knew where to look.* He was not at camp.' },
     learn: [
-      { t: '*First person*: the teller says I. He knows what he saw, heard and felt.',
+      { t: '*First person* means the teller says “I.” He knows what he saw, heard and felt.',
         act: { type: 'label', photo: 'core-c45-b2-ch8-wide',
           spots: [{ x: 35, y: 40, lx: 16, ly: 14, name: 'He saw it', hint: 'Eyes: "A man came out of the trees."' },
             { x: 45, y: 22, lx: 62, ly: 12, name: 'He heard it', hint: 'Ears: "Found. Both boys. Both okay."' },
@@ -648,10 +648,10 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { type: 'dictation', story: 'His first draft: "He is writing it down. His hand is still a little shaky." A notebook is in first person.',
         hear: 'So I am writing it down. My hand is still a little shaky.', w: ['So I am', 'writing it down.', 'My hand', 'is still a little shaky.'], extra: ['So he is', 'His hand'],
         say: 'Listen. Build his line in first person.', how: ['Tzvi Hirsch is the one writing.', 'Pick the I and my tiles, not he and his.', 'Like this: "She ate lunch" in my diary becomes "I ate lunch."'],
-        why: { q: 'Why does his notebook say I and my?', o: ['He tells his own story', 'I is a shorter word than he', 'Every notebook is about camp'], a: 'He tells his own story' } },
+        why: { q: 'Why does his notebook say “I” and “my”?', o: ['He tells his own story', 'I is a shorter word than he', 'Every notebook is about camp'], a: 'He tells his own story' } },
       { type: 'evidence', story: CH8.join(' '), q: 'Which of these can Tzvi Hirsch know himself?',
         p: ['The ranger said, "Found. Both boys. Both okay."', 'Reb Akiva hugged him at the bottom.', 'What the ranger was thinking.', 'What Rabbi Weiss told the camp that night.'], a: [0, 1], look: 'what he saw or heard himself',
-        say: 'Tap every thing he can know himself.', how: ['Was he there? Did he see or hear it himself?', 'Yes: he can know. No: he cannot.', 'Like this: you know your own lunch, not your friend\'s.'],
+        say: 'Tap everything he can know himself.', how: ['Was he there? Did he see or hear it himself?', 'Yes: he can know. No: he cannot.', 'Like this: you know your own lunch, not your friend\'s.'],
         why: { q: 'Why can\'t he know what Rabbi Weiss told the camp?', o: ['He was not at camp to hear it', 'He was asleep when it was said', 'The ranger would not tell him'], a: 'He was not at camp to hear it' } },
       { type: 'voice', q: 'Tzvi Hirsch reads his notebook to the bunk. Read it the way he means it.',
         text: 'I heard the voices / with my own ears. / I think one was Reb Akiva. / But I did not see him.', focus: 'scoops',
@@ -661,13 +661,13 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   /* .38 Firsthand and secondhand. THE BIG MOMENT: he labels the trail, the steep slope, what Nosson saw and what nobody saw, so the
      place behind the search is a picture he built (docs/VISUAL-SUPPORT.md: places and directions). */
-  L('READ.LIT.L05.38', { style: 'immersive', flow: 'immersive', band: 'E45', pic: '📰', today: 'Tell a firsthand account from a secondhand one',
+  L('READ.LIT.L05.38', { style: 'immersive', flow: 'immersive', band: 'E45', pic: '📰', today: 'I can tell a firsthand account from a secondhand one',
     why: 'Was the teller there? It changes what you can trust.',
     hook: { kind: 'notice', pic: '📰', m: CH(9, 'A boy and a counselor watch a drone screen that shows a stone arrow'),
       t: 'Nosson says, "I saw Tzvi Hirsch\'s red cap fly off."', q: 'What did Nosson see? What didn\'t he?',
       pay: 'He saw the *cap*, not the boys. A *firsthand* account tells what you saw.' },
     learn: [
-      { t: '*Firsthand*: the teller was there. *Secondhand*: he heard about it. Secondhand words: people say, I heard.', m: { type: 'scene', e: '👀 👂', t: 'Nosson: "I saw the cap."  ·  Shmuly heard the story at breakfast.' } },
+      { t: '*Firsthand* means the teller was there. *Secondhand* means he heard about it. Look for “people say” or “I heard.”', m: { type: 'scene', e: '👀 👂', t: 'Nosson: "I saw the cap."  ·  Shmuly heard the story at breakfast.' } },
       { t: 'A firsthand teller also says what he did *not* see.',
         act: { type: 'dictation', hear: 'I did not see the boys go after it.', w: ['I did not see', 'the boys', 'go after it.'], extra: ['I saw', 'the cap'],
           say: 'Listen. Build what Nosson says next.', how: ['Listen to the whole line.', 'Build it in scoops.', 'Pick exactly what Nosson said.'] } } ],
@@ -675,7 +675,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { type: 'findall', story: 'Chapter 9: "It was written by a boy in Bunk Beis who slept through the whole night and heard the story the next morning at breakfast."',
         grid: ['It was written', 'by a boy in Bunk Beis', 'who slept through the whole night', 'and heard the story the next morning at breakfast.'], find: ['who slept through the whole night', 'and heard the story the next morning at breakfast.'], findSay: 'part that shows he was not there',
         say: 'Tap every part that shows Shmuly was not there.', how: ['A secondhand teller was not there.', 'Look for words like slept, or heard the story.', 'Like this: "I heard from a friend that the lake froze."'],
-        why: { q: 'So Shmuly\'s article is...', o: ['secondhand: he heard it from others', 'firsthand: he saw it all himself', 'made up: none of it really happened'], a: 'secondhand: he heard it from others' } },
+        why: { q: 'So what kind of account is Shmuly\'s article?', o: ['secondhand: he heard it from others', 'firsthand: he saw it all himself', 'made up: none of it really happened'], a: 'secondhand: he heard it from others' } },
       { type: 'match', story: 'Three tellers in Chapter 9. How did each one know?', pairs: [['Nosson', 'saw the cap fly off'], ['Carl', 'heard the whistle himself'], ['Shmuly', 'heard it at breakfast']],
         say: 'Match each teller to how he knows.', how: ['Was each teller there?', 'There: firsthand. Heard it from others: secondhand.', 'Like this: "I saw the ball" was there; "Dov told me" was not.'],
         why: { q: 'Which teller is secondhand?', o: ['Shmuly: he heard it at breakfast', 'Carl: he heard a whistle at night', 'Nosson: he stood at the back of the line'], a: 'Shmuly: he heard it at breakfast' } },
@@ -688,9 +688,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Label the places and what Nosson saw.',
         how: ['Read Nosson\'s words in the story.', 'Find the trail, then the steep part below it.', 'Like this: "I saw the ball roll off the porch." Point to the ball.'],
         why: { q: 'Why did Nosson\'s account help?', o: ['He saw it himself, so they knew where to look', 'It was printed in the camp newspaper', 'He guessed which way the two boys went'], a: 'He saw it himself, so they knew where to look' } } ],
-    done: '*Firsthand*: he was there. *Secondhand*: he heard it, and it can get *mixed up*.' });
+    done: '*Firsthand* means he was there. *Secondhand* means he heard it, and it can get *mixed up*.' });
 
-  L('READ.LIT.L05.39', { style: 'story', flow: 'story', band: 'E45', pic: '🔥', today: 'Compare two accounts of one event',
+  L('READ.LIT.L05.39', { style: 'story', flow: 'story', band: 'E45', pic: '🔥', today: 'I can compare two accounts of one event',
     why: 'Two accounts side by side make the truth clearer.',
     hook: { kind: 'predict', pic: '🔥', m: CH(10, 'A boy tells the story at a night campfire while a ranger holds up a red cap'),
       t: 'The newspaper says the boys wandered for miles. Tzvi Hirsch says they stayed in one spot.', q: 'Who would know better?',

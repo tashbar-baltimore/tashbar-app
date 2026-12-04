@@ -11,7 +11,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   var SOFER = ['A sofer writes a Sefer Torah by hand.', 'He writes on klaf, a special kind of parchment.', 'Klaf is made from the skin of a kosher animal.',
     'His pen is a feather called a quill.', 'Before writing, he scratches light lines on the klaf.', 'They keep every row of letters straight.',
     'A Sefer Torah has over 300,000 letters.', 'Writing all of them takes about a year.'];
-  L('READ.COMP.L05.05', { style:'build', band:'E45', pic:'✒️', today:'Find where an answer lives: one sentence or two places',
+  L('READ.COMP.L05.05', { style:'build', band:'E45', pic:'✒️', today:'I can find where an answer lives: one sentence or two places',
     why:'Answering questions about a text? First find where the answer lives.',
     hook:{ kind:'notice', pic:'📜', m:{type:'scene', e:'✒️📜🪶', t:'What is his pen? Why are the rows so straight?'},
       t:'Yaakov visits a sofer. He has two questions.', q:'Where will he find the answers?',
@@ -19,7 +19,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     learn:[
       { t:'A *right there* answer lives in one sentence.',
         act:{type:'evidence', p:SOFER, a:3, q:'What does the sofer write with?', look:'what the sofer writes with',
-          say:'Tap the one sentence that holds the answer.', how:['Look for a word like pen.','That one sentence holds the whole answer.']} },
+          say:'Tap the one sentence that holds the answer.', how:['Look for a word like “pen.”','That one sentence holds the whole answer.']} },
       { t:'*Think and search*: the pieces sit in two places. Join them.',
         act:{type:'combine', q:'Why are the rows of letters straight?', a:'He scratches light lines on the klaf.', b:'The rows of letters stay straight.',
           o:['so','but','or'], j:'so', r:'He scratches light lines, so the rows stay straight.',
@@ -29,7 +29,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     play:[
       {type:'sort', story:SOFER.join(' '), q:'Where does each answer live?', bins:['Right there','Think and search','Not in the text'],
         cards:[['How many letters are in a Sefer Torah?',0],['What is the sofer\'s pen called?',0],['Why does the sofer scratch lines?',1],['What is klaf, and where is it from?',1],['How old is the sofer?',2],['What color is his desk?',2]],
-        say:'Put each question where its answer lives.', how:['Hunt for the answer in the text.','One sentence? Right there.','Two places? Think and search.','Nowhere? Not in the text.'],
+        say:'Put each question where its answer lives.', how:['Hunt for the answer in the text.','In one sentence? It is right there.','In two places? It is think and search.','Nowhere? It is not in the text.'],
         why:{q:'Why is "Why does the sofer scratch lines?" think and search?', o:['Its pieces are in two sentences','It is a long question','The answer is not there'], a:'Its pieces are in two sentences'}},
       {type:'storymap', story:SOFER.join(' '), q:'What does the sofer write with, and what does he write on?', slots:['He writes with','He writes on'], cards:['a quill','klaf'], extra:['a crayon','a window'],
         say:'Fill both pieces of the answer from the page.', how:['Find the pen in one sentence.','Find what he writes on in another.'],
@@ -44,7 +44,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   var CAMEL = ['A camel can walk for days without drinking.', 'Its hump does not hold water.', 'The hump stores fat, which gives the camel energy.',
     'When a camel finds water, it drinks very fast.', 'It can drink about 30 gallons in ten minutes.', 'Long eyelashes keep flying sand out of its eyes.',
     'It can close its nose to keep sand out.', 'Wide, flat feet keep it from sinking in sand.'];
-  L('READ.COMP.L05.06', { style:'case', band:'E45', pic:'🐪', today:'Prove a claim with a sentence from the text',
+  L('READ.COMP.L05.06', { style:'case', band:'E45', pic:'🐪', today:'I can prove a claim with a sentence from the text',
     why:'Saying something is true? Show the sentence that proves it.',
     hook:{ kind:'story', pic:'🐪', m:{type:'scene', e:'🕯️🍷🐪', t:'Parshas Chayei Sarah: Eliezer\'s ten camels'},
       t:'At the Shabbos table, Meir says camels store water in their humps.', q:'Is Meir right?', o:['Yes','No','Not sure'],
@@ -59,7 +59,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     play:[
       {type:'organizer', shape:'compare', story:CAMEL.join(' '), cols:['Claim','Proof from the page'], rows:['Water','Sand'],
         cards:['Camels drink fast.','It can drink about 30 gallons in ten minutes.','Camels keep sand out of their eyes.','Long eyelashes keep flying sand out of its eyes.'], extra:['A camel can walk for days without drinking.'],
-        say:'Fill the case file: each claim with its proof.', how:['A claim says what is true.','Proof is the page\'s sentence that shows it.','A true sentence about something else is not proof.'],
+        say:'Put each claim next to its proof.', how:['A claim says what is true.','Proof is the page\'s sentence that shows it.','A true sentence about something else is not proof.'],
         why:{q:'What makes a sentence proof?', o:['It shows the claim is true','It is the longest sentence','It is the first sentence'], a:'It shows the claim is true'}},
       {type:'write', q:'Meir says the hump holds water. What does it really store? Prove it.', p:CAMEL,
         keys:[{w:['fat','energy'], tip:'What does the hump really store? Read about the hump.'}],
@@ -72,13 +72,13 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   /* ---------- L05.07 Quote It or Say It (workshop; cards for the class nature wall) ---------- */
   var HUM = ['Its wings can beat fifty times a second, or more.', 'That is why it hums.', 'It can fly up, down and even backward.', 'It must eat many times every day.'];
-  L('READ.COMP.L05.07', { style:'workshop', band:'E45', pic:'🐦', today:'Quote exact words, or say it in your true words',
+  L('READ.COMP.L05.07', { style:'workshop', band:'E45', pic:'🐦', today:'I can quote exact words, or say it in my own words',
     why:'Writing about what you read? Copy exactly, or say it your way and keep it true.',
     hook:{ kind:'riddle', pic:'🌺', m:{type:'scene', e:'🌺🐦', t:'Pinchas\'s card for the nature wall'},
       t:'I hum, but not with my voice. I fly backward.', q:'What am I?',
       pay:'A *hummingbird*! Its wings make the hum.' },
     learn:[
-      { t:'A *quote* copies the words exactly, inside quote marks.',
+      { t:'A *quote* copies the words exactly, inside quotation marks.',
         act:{type:'dictation', story:'From the page: "It can fly up, down and even backward."', hear:'It can fly up, down and even backward.', w:['It','can','fly','up,','down','and','even','backward.'], extra:['backwards.','quickly'],
           say:'Build the exact quote, word for word.', how:['Read the page\'s sentence.','Use the exact words. No extra letters.']} },
       { t:'One small change, and it is *not* a quote.',
@@ -91,7 +91,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         cards:[['"It can fly up, down and even backward."',0],['"It can fly up, down and backwards."',1],['"That is why it hums."',0],['"That is how it hums."',1],['"It must eat many times every day."',0],['"It must eat many times a day."',1]],
         say:'Sort each quote: copied exactly, or changed.', how:['Line the quote up with the page.','One changed word means it is not exact.'],
         why:{q:'Why is "It must eat many times a day" not exact?', o:['The page says every day','It is too short','It has no capital'], a:'The page says every day'}},
-      {type:'storymap', story:HUM.join(' '), q:'Card for the nature wall: the hum', slots:['Exact quote','In my own words'],
+      {type:'storymap', story:HUM.join(' '), q:'Pinchas makes a nature wall card about the hum.', slots:['Exact quote','In my own words'],
         cards:['"That is why it hums."','Its fast wings make the humming sound.'], extra:['"That is why it sings."','It hums with its voice.'],
         say:'Put the exact quote and the true own words in place.', how:['The quote matches the page word for word.','Own words say the same thing a new way.','A changed word or meaning fits nowhere.'],
         why:{q:'Why does "That is why it sings" fit nowhere?', o:['It changes a word and the meaning','It is too short','It has no capital'], a:'It changes a word and the meaning'}},
@@ -104,23 +104,23 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   /* ---------- L05.08 Inference Ladder (discover; clues in the kitchen) ---------- */
   var KITCHEN = ['Shimon came home from cheder at four.', 'The kitchen smelled like cinnamon and warm dough.', 'Flour dusted the counter and the floor.',
     'Two braided loaves sat under a towel.', 'Ima was asleep on the couch, still in her apron.', 'A note on the oven said, "Do not open!"'];
-  L('READ.COMP.L05.08', { style:'discover', band:'E45', pic:'🍞', today:'A clue plus what I know makes an inference',
+  L('READ.COMP.L05.08', { style:'discover', band:'E45', pic:'🍞', today:'I can use a clue plus what I know to make an inference',
     why:'Writers do not tell everything. Clues and what you know fill the gaps.',
     hook:{ kind:'predict', pic:'🚪', m:{type:'scene', e:'🚪👃', t:'A warm, sweet smell fills the hall.'},
       t:'Shimon opens the door. Something smells warm and sweet.', q:'What happened in the kitchen?', o:['Someone baked','The oven broke','A guest came'],
       pay:'*Someone baked!* A clue plus what you know told you.' },
     learn:[
-      { t:'*Clue* plus what I *know* makes an *inference*.',
+      { t:'A *clue* plus what you *know* makes an *inference*.',
         m:{type:'organizer', shape:'chain', slots:['Clue','What I know','Inference'], cards:['Two braided loaves sat under a towel.','Challah is braided bread.','Ima baked challah today.']} },
       { t:'A *clue* comes from the story itself.',
-        act:{type:'findall', story:KITCHEN.join(' '), q:'Story sentences and other ideas', grid:KITCHEN.slice(1, 4).concat(['Challah is fun to eat.','Kitchens are often busy.','Bread is made from flour.']),
+        act:{type:'findall', story:KITCHEN.join(' '), q:'Which lines are clues from the story?', grid:KITCHEN.slice(1, 4).concat(['Challah is fun to eat.','Kitchens are often busy.','Bread is made from flour.']),
           find:KITCHEN.slice(1, 4), findSay:'clue from the story',
           say:'Tap every clue from the story that shows baking.', how:['A clue is a sentence in the story.','Things you just know are not clues.']} },
       { who:{ q:'Shimon\'s kitchen: which one is an *inference* with a clue?',
           o:[['Tuvia','Ima is tired. She fell asleep in her apron.'],['Hillel','Ima went to a wedding last night.']], a:0,
           why:'No clue holds up Hillel\'s idea. It is a *guess*.' } } ],
     play:[
-      {type:'storymap', story:KITCHEN.join(' '), q:'The inference ladder', slots:['Clue','What I know','Inference'],
+      {type:'storymap', story:KITCHEN.join(' '), q:'Build an inference ladder about the kitchen.', slots:['Clue','What I know','Inference'],
         cards:['A note on the oven said, "Do not open!"','Ovens stay closed while food bakes.','Something is still baking.'], extra:['Ima likes to write notes.'],
         say:'Build the ladder: clue, what you know, inference.', how:['Start with the clue from the story.','Add what you know, then the inference.'],
         why:{q:'Why is "something is still baking" an inference, not a guess?', o:['A clue and what I know hold it up','The story says it word for word','It is a fun idea'], a:'A clue and what I know hold it up'}},
@@ -138,7 +138,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   var SIYUM = ['Yechiel stood up to read the last line.', 'His hands shook, and the page rattled.', 'He swallowed hard and began.',
     'He read every word without a mistake.', 'The room burst into singing.', 'Yechiel grinned so wide his cheeks hurt.',
     'His little brother Moshe jumped up and down.', 'In the corner, Rabbi Toledano wiped his eyes.'];
-  L('READ.COMP.L05.09', { style:'story', band:'E45', pic:'📖', today:'Name a feeling from clues, even with no feeling word',
+  L('READ.COMP.L05.09', { style:'story', band:'E45', pic:'📖', today:'I can name a feeling from clues, even with no feeling word',
     why:'Writers show feelings with faces and bodies. You name them.',
     hook:{ kind:'notice', pic:'✋', m:{type:'scene', e:'✋📄', t:'"His hands shook, and the page rattled."'},
       t:'Read one line from a story. No feeling word!', q:'How does the boy feel?',
@@ -170,7 +170,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   /* ---------- L05.10 Topic or Main Idea? (levels; olive trees of Eretz Yisroel) ---------- */
   var OLIVE = ['The olive tree is one of the most useful trees in Eretz Yisroel.', 'Its olives are good to eat.', 'The olives are pressed to make oil.',
     'Long ago, that oil lit the Menorah.', 'Its hard wood makes bowls and spoons.'];
-  L('READ.COMP.L05.10', { style:'levels', band:'E45', pic:'🫒', today:'Tell the topic, the main idea and a detail apart',
+  L('READ.COMP.L05.10', { style:'levels', band:'E45', pic:'🫒', today:'I can tell the topic, the main idea and a detail apart',
     why:'Every page has a topic, one main idea, and details that hold it up.',
     hook:{ kind:'compare', pic:'🫙', m:{type:'scene', e:'🫙🫒', t:'Two labels for one jar of olives'},
       t:'One label says "Olives." The other says "Olives give us food and light."', q:'Which label tells more?', o:['"Olives."','"Olives give us food and light."'],
@@ -182,7 +182,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           o:[['Dov','Grapes.'],['Yonah','Grapes give us juice, raisins and shade.']], a:1,
           why:'Dov gave the *topic*. The main idea tells about the whole page.' } } ],
     play:[
-      {type:'storymap', story:OLIVE.join(' '), q:'The olive page: one of each.', slots:['Topic','Main idea','Detail'],
+      {type:'storymap', story:OLIVE.join(' '), q:'Find one topic, one main idea and one detail.', slots:['Topic','Main idea','Detail'],
         cards:['Olive trees','The olive tree is one of the most useful trees in Eretz Yisroel.','The olives are pressed to make oil.'], extra:['Date palms grow in the desert.'],
         say:'Put the topic, the main idea and a detail in place.', how:['A topic is one or two words.','The main idea tells about the whole page.','A detail tells one small part.']},
       {type:'organizer', shape:'web', story:OLIVE.join(' '),
@@ -190,16 +190,16 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say:'Put the main idea in the middle, details around it.', how:['Which card is about the whole page? It goes in the middle.','Each box around it gets a detail.','A card about another tree stays out.'],
         why:{q:'Why does "Date palms grow in Eretz Yisroel too" stay out?', o:['It is not about olive trees','It is too short','It is the main idea'], a:'It is not about olive trees'}},
       {type:'sort', story:'Straps hold a bike helmet snug. Most helmets have air holes. Soft foam sits inside. A helmet keeps your head safe when you ride.',
-        q:'A new page about bike helmets.', bins:['Topic','Main idea','Detail'],
+        q:'Here is a new page about bike helmets.', bins:['Topic','Main idea','Detail'],
         cards:[['Bike helmets',0],['A helmet keeps your head safe when you ride.',1],['Most helmets have air holes.',2],['Straps hold a bike helmet snug.',2]],
-        say:'Sort each one: topic, main idea or detail.', how:['A word or two? Topic.','About the whole page? Main idea.','One small part? Detail.'],
+        say:'Sort each one: topic, main idea or detail.', how:['A word or two is the topic.','A sentence about the whole page is the main idea.','One small part is a detail.'],
         why:{q:'Why is "Most helmets have air holes" a detail?', o:['It tells one small part','It is the first sentence','It has two words'], a:'It tells one small part'}} ],
-    done:'*Topic*: a word or two. *Main idea*: about the whole page. *Details*: the small parts.' });
+    done:'The *topic* is a word or two. The *main idea* is about the whole page. *Details* are the small parts.' });
 
   /* ---------- L05.11 The Main Idea Nobody Says (case; erev Pesach) ---------- */
   var PESACH = ['Abba checked every coat pocket for crumbs.', 'Ima covered the counters with foil.', 'Yosef vacuumed the car seats.',
     'Bubby scrubbed the big pots.', 'The little ones swept under the beds.', 'By night, the house shone.'];
-  L('READ.COMP.L05.11', { style:'case', band:'E45', pic:'🧹', today:'Find a main idea the text never says out loud',
+  L('READ.COMP.L05.11', { style:'case', band:'E45', pic:'🧹', today:'I can find a main idea the text never says out loud',
     why:'Some writers never say the main idea. The details point to it.',
     hook:{ kind:'mystery', pic:'🔎', m:{type:'scene', e:'🧥🧻🚗🍲', t:'Abba checks pockets. Ima covers counters. Yosef vacuums the car. Bubby scrubs pots.'},
       t:'Read these four sentences. None says the big idea!', q:'Can you still find it?',
@@ -230,14 +230,14 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   /* ---------- L05.12 Which Detail Doesn't Belong? (mission; the shul newsletter) ---------- */
   var LIB = ['The shul opened a new library for boys.', 'It has more than 500 seforim.', 'Soft chairs sit by the big window.',
     'Boys can borrow two books each week.', 'The parking lot was paved last year.', 'The gabbai\'s son loves baseball.', 'It is open every night after Maariv.'];
-  L('READ.COMP.L05.12', { style:'mission', band:'E45', pic:'📚', today:'Keep details that support the main idea; cut the rest',
+  L('READ.COMP.L05.12', { style:'mission', band:'E45', pic:'📚', today:'I can keep details that support the main idea and cut the rest',
     why:'Good writers keep only the details that support the main idea.',
     hook:{ kind:'oddone', pic:'📰', m:{type:'photo', id:'core-t-cover-e45', file:'core-t-cover-e45.webp', w:1100, h:825, alt:'A boy on a rolling ladder in a library of books', cap:'The shul\'s new library'},
       t:'Rabbi Azoulay asks Nachman to edit the library article.', q:'Which sentence does not belong?', o:['It has 500 seforim.','The parking lot was paved.','It is open after Maariv.'],
       pay:'*The parking lot!* It does not tell about the library.' },
     learn:[
       { t:'A *detail* must *support* the main idea.',
-        act:{type:'findall', story:LIB.join(' '), q:'The library article', grid:LIB.slice(1), find:['The parking lot was paved last year.','The gabbai\'s son loves baseball.'], findSay:'sentence that does not belong',
+        act:{type:'findall', story:LIB.join(' '), q:'Here is the library article.', grid:LIB.slice(1), find:['The parking lot was paved last year.','The gabbai\'s son loves baseball.'], findSay:'sentence that does not belong',
           say:'Tap every sentence that does not support the main idea.', how:['Read the main idea first.','Ask of each sentence: does it tell about the library?']} },
       { who:{ q:'Main idea: the shul opened a new library. Does "The gabbai\'s car is blue" belong?',
           o:[['Meshulam','Yes. It is about the shul.'],['Gedalya','No. It does not tell about the library.']], a:1,
@@ -245,10 +245,10 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { t:'Details that *support* hold up the main idea.',
         m:{type:'organizer', shape:'web', center:'The shul opened a new library.', cards:['It has 500 seforim.','It is open after Maariv.']} } ],
     play:[
-      {type:'storymap', story:'The shul got a new Sefer Torah. A sofer wrote it over one year. Everyone danced in the street. The gabbai\'s car is blue.', q:'A second article: the new Sefer Torah', slots:['Main idea','A detail that belongs','A detail to cut'],
+      {type:'storymap', story:'The shul got a new Sefer Torah. A sofer wrote it over one year. Everyone danced in the street. The gabbai\'s car is blue.', q:'Here is a second article, about the new Sefer Torah.', slots:['Main idea','A detail that belongs','A detail to cut'],
         cards:['The shul got a new Sefer Torah.','Everyone danced in the street.','The gabbai\'s car is blue.'], extra:['A Sefer Torah'],
         say:'Fill the notes for the Sefer Torah article.', how:['The main idea is about the whole article.','A detail that belongs tells more about it.','A detail to cut is about something else.']},
-      {type:'sort', story:'Bubby has a big garden behind her house. Every week, the family eats what grows there. Main idea: Bubby\'s garden feeds the family.', q:'Details for the garden page', bins:['Belongs','Does not belong'],
+      {type:'sort', story:'Bubby has a big garden behind her house. Every week, the family eats what grows there. Main idea: Bubby\'s garden feeds the family.', q:'Which details belong on the garden page?', bins:['Belongs','Does not belong'],
         cards:[['She grows tomatoes and cucumbers.',0],['She picks peppers for supper.',0],['Her neighbor has a red car.',1],['Bubby was born in Morocco.',1]],
         say:'Sort each detail: belongs or does not belong.', how:['Read the main idea.','Does the detail help show it?'],
         why:{q:'Why does "Bubby was born in Morocco" not belong?', o:['It does not show the garden feeding the family','It is about Bubby','It is a long word'], a:'It does not show the garden feeding the family'}},
@@ -261,28 +261,28 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   /* ---------- L05.13 GIST: Sum It Up in 15 Words (workshop; a matzah bakery, then a birdhouse) ---------- */
   var MATZAH = ['First, flour and cold water are mixed.', 'The dough is rolled thin and poked with holes.', 'Then it bakes in a very hot oven.', 'From water to oven takes under 18 minutes.'];
   var BIRD = ['Shmuel and Zeidy built a birdhouse.', 'First, they cut six wooden boards.', 'Next, they nailed the boards together.', 'Then they painted the roof green.', 'Last, they hung it on the maple tree.'];
-  L('READ.COMP.L05.13', { style:'workshop', band:'E45', pic:'🫓', today:'Sum up a whole text in about 15 words',
+  L('READ.COMP.L05.13', { style:'workshop', band:'E45', pic:'🫓', today:'I can sum up a whole text in about 15 words',
     why:'Telling a friend what you read? Give the GIST: short, and about all of it.',
     hook:{ kind:'challenge', pic:'🫓', m:{type:'photo', id:'bowl-of-flour', file:'bowl-of-flour.webp', w:1100, h:733, alt:'A metal bowl full of flour', cap:'Flour and cold water: matzah begins'},
-      t:'A whole page about a matzah bakery. Tell it in 15 words?', q:'Which parts would you keep?',
+      t:'Here is a page about a matzah bakery. Can you tell it in 15 words?', q:'Which parts would you keep?',
       pay:'Keep the *big steps*. Drop the small details.' },
     learn:[
       { t:'First, find the *big steps* of the page.',
-        act:{type:'storymap', story:MATZAH.join(' '), q:'The matzah page', slots:['First','Then','Last'], cards:['Mix flour and cold water.','Roll and poke the dough.','Bake it, under 18 minutes in all.'], extra:['Everyone works fast.'],
+        act:{type:'storymap', story:MATZAH.join(' '), q:'Here is the matzah page.', slots:['First','Then','Last'], cards:['Mix flour and cold water.','Roll and poke the dough.','Bake it, under 18 minutes in all.'], extra:['Everyone works fast.'],
           say:'Put the three big steps in their places.', how:['Keep the steps; skip what is not a step.']} },
       { t:'A *GIST* is a short summary of all of it.',
         act:{type:'sort', story:'Dov\'s bike had a flat tire. Abba took the wheel off. They found the hole in a bucket of water. They glued on a round patch. Then they pumped the tire up.',
-          q:'Four summaries of the bike page', bins:['Good summary','Only one detail','Lots of details'],
+          q:'Here are four summaries of the bike page.', bins:['Good summary','Only one detail','Lots of details'],
           cards:[['Abba and Dov fixed the flat tire with a patch and a pump.',0],['The patch was round.',1],['They glued on a patch.',1],['A wheel, a bucket, water, a hole, glue, a patch, a pump.',2]],
-          say:'Sort each summary.', how:['Is it about the whole page?','One small part? Only one detail.','A long list? Lots of details.']} } ],
+          say:'Sort each summary into its box.', how:['Is it about the whole page?','One small part? Only one detail.','A long list? Lots of details.']} } ],
     play:[
-      {type:'combine', story:BIRD.join(' '), q:'Two big pieces of the birdhouse page', a:'Shmuel and Zeidy built a birdhouse.', b:'They hung it on the maple tree.', o:['and','but','because'], j:'and', r:'Shmuel and Zeidy built a birdhouse and hung it on the maple tree.',
+      {type:'combine', story:BIRD.join(' '), q:'Here are two big pieces of the birdhouse page.', a:'Shmuel and Zeidy built a birdhouse.', b:'They hung it on the maple tree.', o:['and','but','because'], j:'and', r:'Shmuel and Zeidy built a birdhouse and hung it on the maple tree.',
         say:'Join the two big pieces into one short GIST.', how:['Both pieces are big steps.','Pick the word that adds one to the other.'],
         why:{q:'Why keep these two pieces, not "painted the roof green"?', o:['They tell the whole page; the roof is one detail','They are longer','The roof is not on the page'], a:'They tell the whole page; the roof is one detail'}},
       {type:'write', what:'GIST', q:'Write the birdhouse page GIST, about 15 words.', p:BIRD,
         keys:[{w:['birdhouse','bird house','house for birds','birdhouses','home for birds','birds'], tip:'Tell what the page is about.'},{w:['built','build','builds','made','make','makes','created'], tip:'Tell the big thing they did: they built it.'}],
         min:6, max:18, model:'Shmuel and Zeidy built a birdhouse, painted it and hung it on a tree.',
-        say:'Write the GIST: the whole page, short.', how:['Who and what is it about?','Keep the big steps.','Stop at about 15 words.']},
+        say:'Write the GIST: tell the whole page in a few words.', how:['Who and what is it about?','Keep the big steps.','Stop at about 15 words.']},
       {type:'tiles', story:MATZAH.join(' '), q:'Build a GIST of the matzah page.', w:['matzah dough','is mixed, rolled and poked','and baked','in under 18 minutes'], extra:['in two hours','with warm water'],
         say:'Join the GIST pieces in order.', how:['Start with what the page is about.','Add what happens to it, in order.','Leave out pieces the page does not say.'],
         why:{q:'Why leave out "in two hours"?', o:['The page says under 18 minutes','It is too long','It is a small detail'], a:'The page says under 18 minutes'}} ],
@@ -291,7 +291,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   /* ---------- L05.14 Signal Words (discover; the shul's frozen pipe) ---------- */
   var PIPE = ['On Sunday night, the air got very cold.', 'Because of the cold, the shul pipe froze.', 'As a result, the pipe cracked.',
     'The next morning, water dripped onto the floor.', 'Then Reb Avraham called a plumber.', 'Later, the plumber fixed the crack.', 'Unlike the old pipe, the new one is thick.'];
-  L('READ.COMP.L05.14', { style:'discover', band:'E45', pic:'🧊', today:'Use signal words to see how a text is built',
+  L('READ.COMP.L05.14', { style:'discover', band:'E45', pic:'🧊', today:'I can use signal words to see how a text is built',
     why:'Small words like because and later show how the ideas link.',
     hook:{ kind:'notice', pic:'🚦', m:{type:'photo', id:'frozen-outdoor-tap-icicles', file:'frozen-outdoor-tap-icicles.webp', w:1100, h:825, alt:'An outdoor water tap and pipe covered in ice', cap:'The shul\'s pipe on a cold morning'},
       t:'On a freezing night, the shul pipe cracked.', q:'Which small words will tell us why?',
@@ -300,7 +300,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { t:'*Signal words* show how the ideas link.',
         m:{type:'organizer', shape:'compare', cols:['Signal words','They show'], rows:['Time','Cause','Compare'], cards:['first, then, later','time order','because, as a result','cause and effect','but, both, unlike','how two things are alike or differ']} },
       { t:'Find the *signal words* in two sentences.',
-        act:{type:'findall', story:PIPE.slice(1, 3).join(' '), q:'Two sentences from the page', grid:['Because of','the cold','the shul pipe','froze','As a result','the pipe','cracked'], find:['Because of','As a result'], findSay:'cause-and-effect signal',
+        act:{type:'findall', story:PIPE.slice(1, 3).join(' '), q:'Here are two sentences from the page.', grid:['Because of','the cold','the shul pipe','froze','As a result','the pipe','cracked'], find:['Because of','As a result'], findSay:'cause-and-effect signal',
           say:'Tap every signal word for cause and effect.', how:['Look for words that link a cause to what it made happen.']} },
       { who:{ q:'"Because of the cold, the water froze." What is the *cause*?',
           o:[['Eli','the water'],['Avi','the cold']], a:1,
@@ -308,20 +308,20 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     play:[
       {type:'organizer', shape:'chain', story:PIPE.join(' '),
         cards:['The air got very cold.','The water in the pipe froze.','The pipe cracked.'], extra:['Shul starts at seven.'],
-        say:'Build the cause-and-effect chain from the page.', how:['Start with the first cause.','Follow because of and as a result.'],
+        say:'Build the cause-and-effect chain from the page.', how:['Start with the first cause.','Follow “because of” and “as a result.”'],
         why:{q:'Which words show the pipe cracked because it froze?', o:['As a result','The next morning','On Sunday night'], a:'As a result'}},
       {type:'match', story:PIPE.join(' '), pairs:[['Later, the plumber fixed the crack.','time order'],['As a result, the pipe cracked.','cause and effect'],['Unlike the old pipe, the new one is thick.','compare']],
-        say:'Match each sentence to what its signal word shows.', how:['Find the signal word in each sentence.','When? Why? Alike or different?'],
+        say:'Match each sentence to what its signal word shows.', how:['Find the signal word in each sentence.','Does it tell when, why, or alike and different?'],
         why:{q:'Why does "Later" show time order?', o:['It tells when something happened','It tells why','It compares two things'], a:'It tells when something happened'}},
-      {type:'storymap', story:PIPE.join(' '), q:'After the pipe cracked', slots:['First','Then','Last'],
+      {type:'storymap', story:PIPE.join(' '), q:'What happened after the pipe cracked?', slots:['First','Then','Last'],
         cards:['Water dripped onto the floor.','Reb Avraham called a plumber.','The plumber fixed the crack.'], extra:['The air got warm.'],
-        say:'Use the time signals to put the events in order.', how:['Find each time word: next morning, then, later.']} ],
+        say:'Use the time signals to put the events in order.', how:['Find each time word: “next morning,” “then” and “later.”']} ],
     done:'*Signal words* link ideas: *because* shows why, *later* shows when.' });
 
   /* ---------- L05.15 How and Why (teachback; maple syrup) ---------- */
   var MAPLE = ['In late winter, farmers drill small holes in maple trees.', 'Sweet sap drips out into buckets.', 'Next, the sap is boiled for hours.',
     'The heat turns the water into steam.', 'So the sap gets thick and sweet.', 'About 40 gallons of sap make one gallon of syrup.'];
-  L('READ.COMP.L05.15', { style:'teachback', band:'E45', pic:'🍁', today:'Tell the steps of a process, and why each happens',
+  L('READ.COMP.L05.15', { style:'teachback', band:'E45', pic:'🍁', today:'I can tell the steps of a process and why each happens',
     why:'Explaining how something works? Give each step and its reason.',
     hook:{ kind:'predict', pic:'🍁', m:{type:'photo', id:'maple-sap-buckets-in-snow', file:'maple-sap-buckets-in-snow.webp', w:1100, h:825, alt:'Metal buckets hanging on maple trees in a snowy forest', cap:'Sap buckets on maple trees'},
       t:'Maple sap is thin, almost like water.', q:'How does it become thick syrup?',
@@ -330,23 +330,23 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { t:'A *process* is steps in order. Each step has a *reason*.',
         m:{type:'scene', e:'1️⃣2️⃣3️⃣', t:'Drill holes. Sap drips out. Boil the sap.'} },
       { t:'Join a step to its *reason*.',
-        act:{type:'combine', story:MAPLE.join(' '), q:'A step and its reason', a:'The sap is boiled for hours.', b:'The water turns into steam.', o:['so','but','or'], j:'so',
+        act:{type:'combine', story:MAPLE.join(' '), q:'Here is one step and its reason.', a:'The sap is boiled for hours.', b:'The water turns into steam.', o:['so','but','or'], j:'so',
           say:'Join the step and its reason.', how:['The first part is the step.','The second part tells what it does.']} } ],
     play:[
       {type:'order', story:MAPLE.join(' '), steps:['Drill small holes in the maple trees.','Sap drips out into buckets.','Boil the sap for hours.','The sap gets thick and sweet.'],
-        say:'Put the steps of making syrup in order.', how:['Find the first thing farmers do.','Follow the signal words: next, so.'],
+        say:'Put the steps of making syrup in order.', how:['Find the first thing farmers do.','Follow the signal words “next” and “so.”'],
         why:{q:'Why must the holes come before the boiling?', o:['No sap comes out without holes','Boiling is faster','Farmers like it'], a:'No sap comes out without holes'}},
-      {type:'storymap', story:MAPLE.join(' '), q:'Teach a friend one step and its reason', slots:['The step','Its reason'],
+      {type:'storymap', story:MAPLE.join(' '), q:'Teach a friend one step and its reason.', slots:['The step','Its reason'],
         cards:['The sap is boiled for hours.','The heat turns the water into steam.'], extra:['Maple leaves are red in fall.','The buckets are made of metal.'],
         say:'Put the step and the reason that explains it.', how:['The step is what farmers do.','The reason tells what it does or why.']},
       {type:'sort', story:'Elchanan told his class how syrup is made. Did he give only a step, or a step and its reason?', q:'Elchanan\'s sentences', bins:['Only a step','A step and its reason'],
         cards:[['The sap is boiled.',0],['Farmers drill holes in the trees.',0],['The sap is boiled so the water leaves as steam.',1],['Farmers drill holes so the sap can drip out.',1]],
-        say:'Sort each sentence: only a step, or a step and its reason.', how:['Look for so or because.','A reason tells why.'],
+        say:'Sort each sentence: only a step, or a step and its reason.', how:['Look for “so” or “because.”','A reason tells why.'],
         why:{q:'Why is "The sap is boiled" only a step?', o:['It does not say why','It is short','It is the first step'], a:'It does not say why'}} ],
     done:'Teach a *process*: each *step* in order, and *why* it happens.' });
 
   /* ---------- L05.16 Pick the Organizer (build; a sukkah, a tent and a leaky roof) ---------- */
-  L('READ.COMP.L05.16', { style:'build', band:'E45', pic:'🗂️', today:'Pick the organizer that fits how a text is built',
+  L('READ.COMP.L05.16', { style:'build', band:'E45', pic:'🗂️', today:'I can pick the organizer that fits how a text is built',
     why:'The right organizer has the same shape as the text.',
     hook:{ kind:'wouldyou', pic:'🛖', m:{type:'photo', id:'core-c45-p-sukkah', file:'core-c45-p-sukkah.webp', w:1100, h:620, alt:'A father and son build a sukkah at night', cap:'Building the sukkah'},
       t:'You want notes for "How to Build a Sukkah."', q:'Would you draw a line of steps, or two circles?', o:['A line of steps','Two circles'],
@@ -360,13 +360,13 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     play:[
       {type:'sort', story:'Parsley: First we plant it. Then we water it. Doves: Pigeons and doves look alike, but doves are smaller. Roof: Our roof leaked, so Abba fixed it. Challah: Mix, then braid, then bake.', q:'Which organizer fits each page?', bins:['Timeline','Compare chart','Problem and solution'],
         cards:[['Parsley',0],['Doves',1],['Roof',2],['Challah',0]],
-        say:'Sort each page to the organizer that fits it.', how:['Find the signal words.','Steps? Two things? A problem?'],
+        say:'Sort each page to the organizer that fits it.', how:['Find the signal words.','Does it tell steps, two things, or a problem?'],
         why:{q:'Why does the challah page get a timeline?', o:['It tells steps in order','It compares two breads','It has a problem'], a:'It tells steps in order'}},
       {type:'organizer', shape:'compare', story:'A sukkah has a roof of branches. You can see the stars through it. We eat our meals in it on Sukkos. A tent has a cloth roof that keeps out rain. Campers sleep in it.',
         cols:['Sukkah','Tent'], rows:['Roof','Used for'], cards:['Branches you can see stars through','Cloth that keeps out rain','Eating meals on Sukkos','Sleeping when camping'], extra:['Both have walls'],
         say:'Fill the compare chart for "Sukkah or Tent?"', how:['Read the top: sukkah or tent?','Then the row: roof, or what it is used for.']},
       {type:'storymap', story:'Rain dripped through the sukkah roof onto the table. Abba covered the table until the rain stopped. Then the family ate in the sukkah.',
-        q:'"The Leaky Sukkah Roof"', slots:['Problem','Solution','How it ended'],
+        q:'This page is called “The Leaky Sukkah Roof.”', slots:['Problem','Solution','How it ended'],
         cards:['Rain dripped onto the table.','Abba covered the table until the rain stopped.','The family ate in the sukkah.'], extra:['The sukkah had four walls.'],
         say:'Fill the problem and solution boxes.', how:['The problem is what went wrong.','The solution is how it was fixed.'],
         why:{q:'Why do problem and solution boxes fit this page?', o:['Something went wrong and was fixed','It compares two roofs','It lists steps'], a:'Something went wrong and was fixed'}} ],
@@ -375,7 +375,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   /* ---------- L05.17 Predict and Check (story; the shul's silver cups) ---------- */
   var CUPS1 = ['Every Friday, the shul\'s silver cups shone like new.', 'Nobody knew who polished them.', 'Avi saw a gray cloth in Reb Moshe\'s coat pocket.', 'Reb Moshe always came to shul very early.'];
   var CUPS2 = ['Avi guessed Reb Moshe. Dov guessed the rabbi.', 'One Friday, Avi came early too.', 'There was Reb Moshe, rubbing a cup with the gray cloth.', 'He smiled. "It is my thank-you to the shul."'];
-  L('READ.COMP.L05.17', { style:'story', band:'E45', pic:'🍷', today:'Predict with clues, then check what really happens',
+  L('READ.COMP.L05.17', { style:'story', band:'E45', pic:'🍷', today:'I can predict with clues, then check what really happens',
     why:'Good readers guess what comes next, then check.',
     hook:{ kind:'mystery', pic:'🍷', m:{type:'scene', e:'🍷✨', t:'The silver cups shine every Friday.'},
       t:'Somebody polishes the shul\'s cups every week.', q:'Who could it be?',
@@ -404,7 +404,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   /* ---------- L05.18 Ask a Good Question (workshop; how snails move) ---------- */
   var SNAIL = ['A snail moves on one big foot.', 'The foot makes a trail of slime.', 'The slime lets it slide without getting hurt.', 'Snails move very slowly.', 'When it is dry, a snail can sleep for months.'];
-  L('READ.COMP.L05.18', { style:'workshop', band:'E45', pic:'🐌', today:'Ask thin and thick questions while you read',
+  L('READ.COMP.L05.18', { style:'workshop', band:'E45', pic:'🐌', today:'I can ask thin and thick questions while I read',
     why:'Good questions help you think about what you read.',
     hook:{ kind:'puzzle', pic:'🐌', m:{type:'photo', id:'garden-snail-twig', file:'garden-snail-twig.webp', w:1088, h:853, alt:'A snail with a brown spiral shell climbing a twig', cap:'A snail on a twig'},
       t:'Yaakov wants to ask about snails.', q:'Which question can a snail page answer?', o:['How does a snail move?','What is my snail\'s name?'],
@@ -412,10 +412,10 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     learn:[
       { t:'*Thin* questions: right there. *Thick* questions: think and search.',
         act:{type:'organizer', shape:'compare', cols:['Kind','Where the answer is'], rows:['Thin','Thick','Off-track'], cards:['A thin question','in one sentence','A thick question','in two or more places','An off-track question','not in the text at all'], show:[0,2,4],
-          say:'Put where each kind of answer is found.', how:['Thin: one sentence.','Thick: more places.','Off-track: not there.']} },
+          say:'Put where each kind of answer is found.', how:['A thin answer is in one sentence.','A thick answer is in more places.','An off-track answer is not on the page.']} },
       { t:'Build a *thick* question about snails.',
         act:{type:'dictation', hear:'How does a snail move without getting hurt?', w:['How','does','a','snail','move','without','getting','hurt?'], extra:['what','is'],
-          say:'Build the thick question you hear.', how:['Listen to the question.','Start with How. End with a question mark.']} } ],
+          say:'Build the thick question you hear.', how:['Listen to the question.','Start with “How.” End with a question mark.']} } ],
     play:[
       {type:'edit', story:SNAIL.join(' '), q:'Yaakov wrote a thick question. One word sends it off-track.', t:'How does the shell help a snail slide safely?',
         fix:[{at:'shell', to:'slime', o:['color','name'], why:'The page tells how the slime keeps it safe.', hint:'Which thing on the page helps it slide?'}],
@@ -433,7 +433,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   /* ---------- L05.19 Clarify It (mission; the lighthouse keeper) ---------- */
   var BEES = ['Zeidy keeps bees by the shul.', 'He wears a veil, a net over his face.', 'Avi visited the hive.', 'He handed Avi a jar.', 'The honey was unbelievably sweet.'];
-  L('READ.COMP.L05.19', { style:'mission', band:'E45', pic:'🗼', today:'Get unstuck: reread, read on, or use word parts',
+  L('READ.COMP.L05.19', { style:'mission', band:'E45', pic:'🗼', today:'I can get unstuck: reread, read on, or use word parts',
     why:'Every reader gets stuck. Good readers know how to get unstuck.',
     hook:{ kind:'riddle', pic:'🗼', m:{type:'photo', id:'lighthouse-on-rocky-island', file:'lighthouse-on-rocky-island.webp', w:1024, h:853, alt:'A white lighthouse on a rocky island in the sea', cap:'A lighthouse on a rocky island'},
       t:'Moshe reads to his little brother. Suddenly, one word stops him.', q:'What can he do?',
@@ -443,7 +443,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         m:{type:'organizer', shape:'compare', cols:['Tricky spot','Fix-up'], rows:['New word','Who is he?','Long word'], cards:['A new word, with clues after it','Read on','Who is he? What is it?','Reread the part before','A long word with parts','Look at the word parts']} },
       { t:'A long word? Look at its *word parts*.',
         act:{type:'parts', parts:['un','safe'], extra:['re','ful'], mean:'not safe', roles:['prefix','root'],
-          say:'Build unsafe from its parts.', how:['Un- means not.','Put it before the root word.']} },
+          say:'Build “unsafe” from its parts.', how:['“Un-” means not.','Put it before the root word.']} },
       { who:{ q:'"Reb Shalom kept the lighthouse. Each night, he climbed the stairs." Who is he? Which *fix-up*?',
           o:[['Gavriel','Look at the word parts'],['Nachum','Reread the part before']], a:1,
           why:'Reread the part before. It names Reb Shalom.' } } ],
@@ -459,18 +459,18 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         why:{q:'Why does skipping not fix Avi\'s problem here?', o:['He still does not understand','It takes too long','The page is too short'], a:'He still does not understand'}},
       {type:'write', p:BEES, q:'Avi\'s little brother asks: What is a veil? Who handed Avi the jar? What does unbelievably mean?',
         plan:['A veil is ...','The one who handed the jar is ...','Unbelievably sweet means ...'],
-        keys:[{w:['net','cover','covers','covering','mask','cloth','screen'], tip:'Veil: read on. The words right after it tell you.'},
+        keys:[{w:['net','cover','covers','covering','mask','cloth','screen'], tip:'For “veil,” read on. The words right after it tell you.'},
               {w:['Zeidy','grandfather','grandpa','zaidy','zayde','beekeeper'], tip:'He: reread the part before. Whose name comes first?'},
               {w:['very','so','really','super','hard to believe','cannot believe','can\'t believe','could not believe','couldn\'t believe','can not believe','not believable','amazingly','extremely'], tip:'Unbelievably: un + believe + able + ly. Put the parts together.'}],
         traps:[{w:['Avi handed','Avi gave'], tip:'Avi got the jar. Reread: who handed it to him?'},{w:['not sweet','a little sweet'], tip:'Unbelievably: un + believe + able + ly. Is that a little, or a lot?'}],
         own:true, min:10, max:40, model:'A veil is a net that covers his face. Zeidy handed Avi the jar. Unbelievably sweet means very, very sweet.',
-        say:'Write the three answers, in your own words.', how:['Veil: read on for the clue.','He: look back for the name.','Like this: un + kind + ly. It means not in a kind way.'],
+        say:'Write the three answers, in your own words.', how:['For “veil,” read on for the clue.','For “he,” look back for the name.','Like this: un + kind + ly. It means not in a kind way.'],
         why:{q:'Which fix-up unlocked "unbelievably"?', o:['Look at the word parts','Read on','Reread the part before'], a:'Look at the word parts'}} ],
     done:'Stuck? *Reread*, *read on*, or look at the *word parts*.' });
 
   /* ---------- L05.20 The Best Summary (levels; the lost siddur) ---------- */
   var SIDDUR = ['On Sunday, Yosef could not find his siddur.', 'He looked under his bed and in his backpack.', 'He even checked the car, but it was not there.', 'At shul, Reb Leib opened the lost-and-found box.', 'There was Yosef\'s siddur, with his name inside.'];
-  L('READ.COMP.L05.20', { style:'levels', band:'E45', pic:'📖', today:'Write a summary: not too long, not too short',
+  L('READ.COMP.L05.20', { style:'levels', band:'E45', pic:'📖', today:'I can write a summary that is not too long or too short',
     why:'A good summary tells the main events, in order, and stops.',
     hook:{ kind:'compare', pic:'📖', m:{type:'scene', e:'📖🔍📦', t:'Yosef\'s lost siddur'},
       t:'Two boys tell the story. One talks for ten minutes. One says "a siddur."', q:'Which one helps you more?', o:['Ten minutes','"A siddur"','Neither'],
@@ -479,17 +479,17 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { t:'Find the *main events*: the problem and how it ended.',
         m:{type:'scene', e:'😟➡️😊', t:'Problem: the lights went out. End: Abba found the switch.'} },
       { t:'*Too short*, *too long*, or *just right*?',
-        act:{type:'sort', story:SIDDUR.join(' '), q:'Three summaries of the siddur story', bins:['Too short','Too long','Just right'],
+        act:{type:'sort', story:SIDDUR.join(' '), q:'Here are three summaries of the siddur story.', bins:['Too short','Too long','Just right'],
           cards:[['Yosef had a siddur.',0],['Yosef looked under his bed, in his backpack, in the car, and the siddur had his name.',1],['Yosef lost his siddur, and Reb Leib found it in the lost-and-found.',2]],
-          say:'Sort each summary.', how:['Main events, in order? Just right.','Missing the end? Too short.','Every little detail? Too long.']} } ],
+          say:'Sort each summary into its box.', how:['Main events, in order? Just right.','Missing the end? Too short.','Every little detail? Too long.']} } ],
     play:[
       {type:'storymap', story:SIDDUR.join(' '), q:'Main events or small details?', slots:['Problem','How it ended'],
         cards:['Yosef could not find his siddur.','Reb Leib had it in the lost-and-found.'], extra:['His name was inside.','He looked under his bed.'],
         say:'Put the two main events in place. Leave out details.', how:['The problem is what went wrong.','The end is how it was fixed.','Where he looked is a small detail.']},
-      {type:'combine', story:SIDDUR.join(' '), q:'Two main events, one summary', a:'Yosef lost his siddur.', b:'Reb Leib found it in the lost-and-found.', o:['but','because','or'], j:'but',
+      {type:'combine', story:SIDDUR.join(' '), q:'Join two main events into one summary.', a:'Yosef lost his siddur.', b:'Reb Leib found it in the lost-and-found.', o:['but','because','or'], j:'but',
         say:'Join the two main events into one summary.', how:['First the problem.','Then the turn: what fixed it.'],
         why:{q:'Why leave out "He looked under his bed"?', o:['It is a small detail','It is not true','It is the end'], a:'It is a small detail'}},
-      {type:'write', story:'Mordechai\'s kite got stuck in a tree. He tried to shake it down. Then Abba brought a long pole. They pulled the kite free, and it flew again.', q:'A new story: summarize the kite story in one sentence.',
+      {type:'write', story:'Mordechai\'s kite got stuck in a tree. He tried to shake it down. Then Abba brought a long pole. They pulled the kite free, and it flew again.', q:'Here is a new story. Sum up the kite story in one sentence.',
         keys:[{w:['kite'], tip:'Tell what the story is about.'},{w:['stuck','tree','caught','branch'], tip:'Tell the problem.'},{w:['free','pole','pulled','fixed','helped','took','got it','back'], tip:'Tell how it ended.'}],
         sentence:false, min:6, max:20, model:'Mordechai\'s kite got stuck in a tree, and Abba helped pull it free.',
         say:'Write a just-right summary of the kite story.', how:['Tell the problem.','Tell how it ended.','Skip small details.'],
@@ -498,16 +498,16 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   /* ---------- L05.21 Reading Coach (teachback; the tower of cups) ---------- */
   var TOWER = ['Binyamin stacked paper cups into a tall tower.', 'At ten cups high, it was wobbly.', 'It swayed and fell.', 'He looked at the bottom. It was only three cups wide.', 'He started again with a base six cups wide.', 'This time, the tower stood fifteen cups high.'];
-  L('READ.COMP.L05.21', { style:'teachback', band:'E45', pic:'🥤', today:'Use four reading moves: predict, question, clarify, summarize',
+  L('READ.COMP.L05.21', { style:'teachback', band:'E45', pic:'🥤', today:'I can use four reading moves: predict, question, clarify, summarize',
     why:'Strong readers use four moves while they read.',
     hook:{ kind:'fact', pic:'🥤', m:{type:'scene', e:'🥤🥤🥤', t:'A tower of paper cups'},
       t:'Strong readers use four moves as they read.', q:'What could the four moves be?',
       pay:'*Predict*, *question*, *clarify*, *summarize*.' },
     learn:[
       { t:'Teach the reading *moves*. Summarize comes at the end.',
-        act:{type:'storymap', story:'Binyamin\'s cup tower began to sway. It leaned left, then right.', q:'Three moves while he reads', slots:['Predict','Question','Clarify'],
+        act:{type:'storymap', story:'Binyamin\'s cup tower began to sway. It leaned left, then right.', q:'Here are three moves a boy makes while he reads.', slots:['Predict','Question','Clarify'],
           cards:['I think it will fall.','Why is it swaying?','Sway means move side to side.'], extra:['Cups are white.'],
-          say:'Put each sentence under its reading move.', how:['Predict guesses. Question asks. Clarify explains a word.']} },
+          say:'Put each sentence under its reading move.', how:['“Predict” guesses. “Question” asks. “Clarify” explains a word.']} },
       { t:'Say each *move*, in order, as you read.',
         m:{type:'scene', e:'🤔❓🔎📝', t:'Predict · Question · Clarify · Summarize'} } ],
     play:[
@@ -515,8 +515,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         keys:[{w:['shaky','shake','shakes','shaking','unsteady','sway','swayed','swaying','steady','wiggly','wobbles','moves','moving','tippy','fall','falling','tip','tipping','lean','leaning','not steady','unstable','not stable','not firm'], tip:'Look at what the tower did next.'}],
         traps:[{w:['tall','paper','high','white','ten cups'], tip:'That tells about the tower. What does wobbly mean?'}],
         sentence:false, min:1, max:15, model:'Wobbly means shaky, like it might fall.',
-        say:'Write what wobbly means, using a clue.', how:['Read the sentence after wobbly.','What did the tower do?','Like this: soggy means wet, because the cereal sat in milk.'],
-        why:{q:'Which clue helped you clarify wobbly?', o:['It swayed and fell','It was paper','It was ten cups'], a:'It swayed and fell'}},
+        say:'Write what “wobbly” means, using a clue.', how:['Read the sentence after “wobbly.”','What did the tower do?','Like this: soggy means wet, because the cereal sat in milk.'],
+        why:{q:'Which clue helped you clarify “wobbly”?', o:['It swayed and fell','It was paper','It was ten cups'], a:'It swayed and fell'}},
       {type:'evidence', p:TOWER.slice(0, 4), a:3, q:'Predict: how will Binyamin fix the tower? Which clue helps you predict?', look:'a clue about how to fix it',
         say:'Tap the clue that helps you predict the fix.', how:['What did Binyamin notice after it fell?']},
       {type:'combine', story:TOWER.join(' '), q:'Summarize the tower story in one sentence.', a:'Binyamin\'s narrow tower fell.', b:'He built a wider base, and it stood.', o:['so','because','or'], j:'so',
@@ -527,36 +527,36 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   /* ---------- L05.22 Firsthand or Secondhand? (case; a new Sefer Torah comes to shul) ---------- */
   var TORAH1 = ['I held one pole of the chuppah.', 'My arms shook, but I did not let go.', 'I watched Zeidy dance with the new Torah.', 'I will never forget that night.'];
   var TORAH2 = ['Reb Gershon was away that week.', 'He wrote this from what others told him.', 'Over two hundred people came.', 'The men danced in the street for an hour.'];
-  L('READ.COMP.L05.22', { style:'case', band:'E45', pic:'📜', today:'Tell a firsthand account from a secondhand one',
+  L('READ.COMP.L05.22', { style:'case', band:'E45', pic:'📜', today:'I can tell a firsthand account from a secondhand one',
     why:'Was the writer there? It changes what the account can tell you.',
     hook:{ kind:'mystery', pic:'📜', m:{type:'scene', e:'📝📰', t:'Two pages about the new Sefer Torah'},
       t:'Yonah wrote one page. The shul newsletter wrote the other.', q:'Which writer was there?',
       pay:'Look for clues: *I*, *my*, and what the writer saw and felt.' },
     learn:[
-      { t:'*Firsthand*: the writer was there. *Secondhand*: the writer was not.', m:{type:'scene', e:'🙋📰', t:'I was there · I heard about it'},
+      { t:'*Firsthand* means the writer was there. *Secondhand* means he was not.', m:{type:'scene', e:'🙋📰', t:'I was there · I heard about it'},
         act:{type:'dictation', hear:'I held one pole of the chuppah.', w:['I','held','one','pole','of','the','chuppah.'], extra:['he','saw'],
-          say:'Build Yonah\'s firsthand sentence.', how:['Listen for who did it.','I is a clue. Then ask: was he there?']} },
+          say:'Build Yonah\'s firsthand sentence.', how:['Listen for who did it.','“I” is a clue. Then ask: was he there?']} },
       { who:{ q:'Binyamin writes, "I heard Zeidy\'s wedding had loud music." Is it *firsthand*?',
           o:[['Shaya','Yes. It says I.'],['Elazar','No. He heard it; he was not there.']], a:1,
           why:'*I* is a clue, but ask: was the writer *there*?' } } ],
     play:[
       {type:'organizer', shape:'compare', story:'Yonah: I held one pole. My arms shook. / Newsletter: Reb Gershon was away. Others told him. Over two hundred people came.', cols:['Yonah (firsthand)','Newsletter (secondhand)'], rows:['Clue words','What it tells'],
         cards:['I, my','was away, others told him','his feelings: my arms shook','facts: over two hundred people'], extra:['the gabbai\'s car'],
-        say:'Fill the case file for the two pages.', how:['Read the top: Yonah or the newsletter.','Then the row: clue words, or what it tells.']},
+        say:'Fill the chart for the two pages.', how:['Read the top: Yonah or the newsletter.','Then the row: clue words, or what it tells.']},
       {type:'edit', story:'Reb Gershon writes the newsletter. He was away that night. Yonah told him what happened.', q:'Reb Gershon\'s draft has two words he cannot use.', t:'I held one pole. My arms shook.',
         fix:[{at:'I', to:'Yonah', o:['We'], why:'Reb Gershon was not there. Yonah held the pole.', hint:'Who really held the pole?'},
              {at:'My', to:'His', o:['Our'], why:'They were Yonah\'s arms, not Reb Gershon\'s.', hint:'Whose arms shook?'}],
-        say:'Tap the words only a firsthand writer could use. Fix them.', how:['Was Reb Gershon there? No.','So he cannot write I or my.','Swap in Yonah\'s name, or he and his.'],
+        say:'Tap the words only a firsthand writer could use. Fix them.', how:['Was Reb Gershon there? No.','So he cannot write “I” or “my.”','Swap in Yonah\'s name, or “he” and “his.”'],
         why:{q:'Why can\'t Reb Gershon write "I held one pole"?', o:['He was not there; Yonah was','The pole was heavy','It is too short'], a:'He was not there; Yonah was'}},
       {type:'evidence', p:TORAH1, a:1, story:'Yonah wrote this page himself, the night the new Torah came. Read each sentence. One tells a feeling.', q:'Which sentence tells how Yonah\'s body felt?', look:'a feeling in his body',
         say:'Tap the sentence that tells what Yonah felt.', how:['Look for a feeling, not a thing he did.'],
         why:{q:'Why can only Yonah tell that?', o:['Only he felt his own arms','It is the first sentence','It has a comma'], a:'Only he felt his own arms'}} ],
-    done:'*Firsthand*: the writer was there. *Secondhand*: he heard or read about it. *I* is only a clue.' });
+    done:'*Firsthand* means the writer was there. *Secondhand* means he heard or read about it. *I* is only a clue.' });
 
   /* ---------- L05.23 Two Accounts, One Event (discover; the science fair) ---------- */
   var FAIR1 = ['My heart pounded when the judges came.', 'I poured the vinegar, and foam burst out.', 'They called my name for first place!'];
   var FAIR2 = ['Shaul Peretz won first place at the science fair.', 'His volcano stood 40 centimeters tall.', 'About 120 people came to see the projects.'];
-  L('READ.COMP.L05.23', { style:'discover', band:'E45', pic:'🌋', today:'Compare a firsthand and a secondhand account of one event',
+  L('READ.COMP.L05.23', { style:'discover', band:'E45', pic:'🌋', today:'I can compare a firsthand and a secondhand account of one event',
     why:'Two accounts of one event tell different things. Read both.',
     hook:{ kind:'compare', pic:'🌋', m:{type:'scene', e:'🌋🏆', t:'Shaul\'s volcano wins the science fair'},
       t:'Shaul wrote about the fair. So did the town newspaper.', q:'Which one tells how Shaul felt?', o:['Shaul\'s','The newspaper'],
@@ -585,7 +585,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   /* ---------- L05.24 What the Diagram Adds (build; the class plant) ---------- */
   var PLANT = ['Our class grew a plant by the window.', 'It needs sunlight and water.', 'The roots take in water from the soil.', 'The leaves use sunlight to make food.'];
-  L('READ.COMP.L05.24', { style:'build', band:'E45', pic:'🌱', today:'See what a diagram adds to the words',
+  L('READ.COMP.L05.24', { style:'build', band:'E45', pic:'🌱', today:'I can see what a diagram adds to the words',
     why:'A diagram shows parts and places the words may not name.',
     hook:{ kind:'notice', pic:'🌱', m:{type:'photo', id:'read-comp-class-plant', file:'read-comp-class-plant.webp', w:1100, h:825, alt:'A leafy plant with one pink flower in a clear pot on a classroom windowsill, its roots showing in the soil, as a boy waters it', cap:'The class plant'},
       t:'The class plant page has words and a diagram.', q:'What can the diagram add?',
@@ -603,7 +603,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         why:{q:'What does the diagram add to "three parts"?', o:['The name and place of each part','Nothing new','How the ant smells'], a:'The name and place of each part'}},
       {type:'sort', story:PLANT.join(' '), q:'The words are on the left. The diagram is the plant you labeled.', bins:['Only the words','Only the diagram','Both'],
         cards:[['The plant needs water.',0],['The part between roots and leaves is the stem.',1],['Plants have leaves.',2],['The plant grows by the window.',0]],
-        say:'Sort each fact by where you can learn it.', how:['Check the words first.','Then check the labels.','In both? Both.'],
+        say:'Sort each fact by where you can learn it.', how:['Check the words first.','Then check the labels.','Is it in both? Pick both.'],
         why:{q:'Why is "the stem" only in the diagram?', o:['Only a label names it','It is long','The words say it'], a:'Only a label names it'}},
       {type:'evidence', p:PLANT, a:[2,3], story:'Words can tell what a part does. A label only names it.', q:'Which sentences tell what a part does?', look:'what a part does, not its name',
         say:'Tap both sentences that tell what a part does.', how:['A label names a part.','Words can tell what a part does.']} ],
@@ -612,7 +612,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   /* ---------- L05.25 Read the Map (immersive; the sukkah yard) ---------- */
   window.TL_PICS = window.TL_PICS || {};
   if (!window.TL_PICS['read-comp-sukkah-yard-map']) window.TL_PICS['read-comp-sukkah-yard-map'] = { file:'read-comp-sukkah-yard-map.webp', w:1100, h:700, alt:'A map of a backyard from above: a sukkah, a house, trees, a table, a gate, a key and a compass rose' };
-  L('READ.COMP.L05.25', { style:'immersive', band:'E45', pic:'🗺️', today:'Read a map: its key, compass rose and labels',
+  L('READ.COMP.L05.25', { style:'immersive', band:'E45', pic:'🗺️', today:'I can read a map: its key, compass rose and labels',
     why:'A map shows where things are. Its parts tell you how to read it.',
     hook:{ kind:'puzzle', pic:'🗺️', m:{type:'photo', id:'read-comp-sukkah-yard-map', file:'read-comp-sukkah-yard-map.webp', w:1100, h:700, alt:'A map of a backyard from above', cap:'Meir\'s map of the sukkah yard'},
       t:'Meir drew his yard from above. He wrote no words yet.', q:'How can you read it?',
@@ -626,13 +626,13 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     play:[
       {type:'cloze', m:{type:'photo', id:'read-comp-sukkah-yard-map', file:'read-comp-sukkah-yard-map.webp', w:1100, h:700, alt:'Meir\'s map', cap:'Meir\'s map'}, story:'North is up. West is left. The house is at the bottom.', t:'From the house, the sukkah is to the ___.', o:['north-west','south','east'], a:'north-west',
         say:'Fill in the direction from the house to the sukkah.', how:['Start at the house.','Is the sukkah up or down? Left or right?'],
-        why:{q:'Why north-west?', o:['The sukkah is up and to the left','The sukkah is big','North is cold'], a:'The sukkah is up and to the left'}},
+        why:{q:'Why is the answer north-west?', o:['The sukkah is up and to the left','The sukkah is big','North is cold'], a:'The sukkah is up and to the left'}},
       {type:'label', photo:'read-comp-sukkah-yard-map', story:'Meir\'s key is blank. On his map, trees are green circles. Tables are brown boxes. The sukkah has schach lines.',
         spots:[{name:'tree', x:78.2, y:12.9, lx:62, ly:8},{name:'table', x:78.2, y:19.4, lx:62, ly:22},{name:'sukkah', x:78.2, y:26.9, lx:62, ly:36}], extra:['gate'],
         say:'Finish Meir\'s key: label each mark.', how:['Find each mark in the key box.','Match it to the words on the left.'],
         why:{q:'What does a finished key tell you?', o:['What each mark on the map means','Which way is north','Whose yard it is'], a:'What each mark on the map means'}},
       {type:'match', m:{type:'photo', id:'read-comp-sukkah-yard-map', file:'read-comp-sukkah-yard-map.webp', w:1100, h:700, alt:'Meir\'s map', cap:'Meir\'s map'}, story:'Now Meir\'s map has a key, a compass rose and your labels.', pairs:[['What does a green circle mean?','The key'],['Which way is north?','The compass rose'],['Where is the word sukkah on the map?','A label']],
-        say:'Match each question to the map part that answers it.', how:['A mark, a direction, or a name?']} ],
+        say:'Match each question to the map part that answers it.', how:['Does it ask about a mark, a direction, or a name?']} ],
     done:'The *key* tells marks, the *compass rose* tells directions, *labels* tell names.' });
 
   /* ---------- "How to do it" boxes for this unit's check questions (show the way, never the answer) ---------- */
@@ -678,9 +678,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     '"Because of the sun, the houses come back, one by one." What is the cause?': 'Find "because of".\nThe cause makes the rest happen.',
     '"Later, the sun rises and warms the air." What does "Later" signal?': 'Ask: does this word tell when, why, or a difference?' });
   HOW('READ.COMP.L05.15', {
-    'In "How a Hurricane Grows," which step comes first?': 'Find the start of the process in the text.\nLook for first or the earliest thing.',
+    'In "How a Hurricane Grows," which step comes first?': 'Find the start of the process in the text.\nLook for “first” or the earliest thing.',
     'Why does a hurricane grow weaker over land?': 'Find the part about land.\nLook for the reason: what is missing over land?',
-    'Moishe says, "Over land, the hurricane grows weaker." What did he give?': 'Did he say what happens?\nDid he say why? Look for because or so.' });
+    'Moishe says, "Over land, the hurricane grows weaker." What did he give?': 'Did he say what happens?\nDid he say why? Look for “because” or “so.”' });
   HOW('READ.COMP.L05.16', {
     'Which organizer fits best: "How a Forecast Is Made"?': 'How is the text built: steps, two things, or a problem?\nPick the organizer with that shape.',
     'Which organizer fits best: "Rain or Snow?"': 'Is it steps, two things side by side, or a problem?\nPick the matching shape.',
@@ -705,7 +705,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   HOW('READ.COMP.L05.21', {
     'Clarify: Eli stops at "rigid" and reads on. What does rigid mean?': 'Read on past the word.\nWhat do the next sentences tell about it?',
     'Predict: Dovid\'s first bridge sags. Which clue best predicts how he will fix it?': 'Which clue is about making a bridge strong?',
-    'Summarize: which is the best summary of "Will It Hold?"': 'Main events, in order, not too short, not too long.' });
+    'Summarize: which is the best summary of "Will It Hold?"': 'Look for the main events, in order: not too short, not too long.' });
 
   HOW('READ.COMP.L05.22', {
     'What kind of account is "Up Before the Sun"?': 'Look for clues: I, my, what the writer saw or felt.\nWas the writer there?',
