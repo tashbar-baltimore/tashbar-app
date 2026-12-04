@@ -8,6 +8,10 @@
    The practice code 1234 (names left empty) works only on a look link or a test page, and saves nothing. The tests read the KSIGN object. */
 const $ = id => document.getElementById(id);
 const PRACTICE = '1234', OWN = 4, TEACHER = 6, GRADES = ['K', '1', '2', '3', '4', '5', '6', '7', '8'];
+/* Opt-in mock-up for look links and local tests. It must never change the live sign-in or send a real code from a look link. */
+const CODE_ONLY_PREVIEW = !!window.KGIRL && KGIRL.practice() && new URLSearchParams(location.search).get('code-only') === '1';
+const CODE_ONLY_DEMO = '123456';
+const LOCAL_TEST_BACKEND = /^(localhost|127\.)/.test(location.hostname) && !!window.KESER_API;
 const S = { mode: 'in', code: '', first: '', grade: '', house: '', tries: 0, open: false, busy: false };
 /* the house names in Hebrew with nekudos (M. Heinemann 2026-11-30) */
 const HOUSES = [['torah', 'Keser Torah', '#6E1428', 'כֶּתֶר תּוֹרָה'], ['malchus', 'Keser Malchus', '#1E3F8F', 'כֶּתֶר מַלְכוּת'], ['kehuna', 'Keser Kehuna', '#155E3C', 'כֶּתֶר כְּהֻנָּה']];
@@ -59,6 +63,13 @@ function setMode(m) {
   $('ask').textContent = m === 'in' ? 'My code' : m === 'teacher' ? 'The 6 numbers my teacher gave me' : 'Choose 4 numbers for my code';
   $('toNew').hidden = m === 'new'; $('toIn').hidden = m === 'in'; $('toTeacher').hidden = m === 'teacher';
   say(m === 'in' && window.KGIRL && KGIRL.practice() ? 'Practice code: 1234' : m === 'new' ? 'Remember your 4 numbers!' : '');
+  if (CODE_ONLY_PREVIEW) {
+    $('title').textContent = 'Sign in';
+    $('pad').classList.remove('small');
+    $('toNew').hidden = $('toIn').hidden = $('toTeacher').hidden = true;
+    $('ask').textContent = 'Enter your 6-digit code';
+    if (!LOCAL_TEST_BACKEND) say('Preview only. Try 123456.');
+  }
   show();
 }
 $('toNew').onclick = () => setMode('new'); $('toIn').onclick = () => setMode('in'); $('toTeacher').onclick = () => setMode('teacher');
@@ -74,6 +85,9 @@ function goIn(me) {
 const names = () => ({ first: $('first').value.trim(), last: $('last').value.trim() });
 function whole() {
   const code = S.code, K = window.KGIRL;
+  if (CODE_ONLY_PREVIEW && !LOCAL_TEST_BACKEND) {
+    return code === CODE_ONLY_DEMO ? goIn(null) : nope('That code did not open. For this preview, try 123456.');
+  }
   if (S.mode === 'teacher') { S.busy = true; return K.codeSignIn(code).then(goIn, e => nope(e.message)); }
   const n = names();
   if (S.mode === 'in') {
@@ -97,5 +111,5 @@ function press(k) {
 }
 addEventListener('keydown', e => { if (e.target && e.target.tagName === 'INPUT') { if (e.key === 'Enter') { e.preventDefault(); const nx = e.target.id === 'first' ? $('last') : null; nx ? nx.focus() : e.target.blur(); } return; }
   if (/^[0-9]$/.test(e.key)) press(e.key); else if (e.key === 'Backspace') press('back'); });
-setMode('in');
+setMode(CODE_ONLY_PREVIEW ? 'teacher' : 'in');
 window.KSIGN = { state: S, press, practice: PRACTICE, notes: NOTE, setMode };

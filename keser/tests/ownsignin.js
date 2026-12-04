@@ -83,14 +83,22 @@ module.exports = async (browser) => {
       const lead = await K.route({ api: 1, keser: 'firstLead', args: ['Mrs. Made-up'], key: KEY }, 'x', () => db, KEY);
       const st = await K.route({ api: 1, keser: 'staffSignIn', args: [lead.result.code] }, 'x', () => db, KEY);
       const add = await K.route({ api: 1, keser: 'addGirl', args: [st.result.token, { first: 'Tova', grade: '3' }] }, 'x', () => db, KEY);
-      await pg.evaluate(() => KGIRL.signOut()); await pg.goto(url + 'signin.html'); await pg.waitForFunction(() => window.KSIGN);
-      await pg.click('#toTeacher'); if (await pg.isVisible('#first')) say('the teacher-code way still asks for names');
-      await keys(add.result.code);
-      if (!(await pg.waitForURL(/world\.html/, { timeout: 10000 }).then(() => true, () => false))) say('a 6-number code from her teacher does not open');
+      await pg.evaluate(() => KGIRL.signOut()); await pg.goto(url + 'signin.html?code-only=1'); await pg.waitForFunction(() => window.KSIGN);
+      if (await pg.isVisible('#first') || await pg.isVisible('#last')) say('the code-only preview still asks for names');
+      if (await pg.isVisible('#toNew') || await pg.isVisible('#toTeacher')) say('the code-only preview offers an extra sign-in mode');
+      if (await pg.locator('#dots i').count() !== 6) say('the code-only page does not show six code digits');
+      await snap('5-code-only');
+      const validCode = String(add.result.code);
+      await keys(validCode.slice(0, -1) + (validCode.endsWith('0') ? '1' : '0'));
+      await pg.waitForFunction(() => KSIGN.state.code === '' && KSIGN.state.tries === 1);
+      if (!/did not open/i.test(await pg.textContent('#msg')) || !/signin/.test(pg.url())) say('a wrong code should clear and stay on the code-only page');
+      await keys(validCode);
+      if (!(await pg.waitForURL(/world\.html/, { timeout: 10000 }).then(() => true, () => false))) say('a teacher-issued code does not open from the code-only page');
+      else if (!(await pg.waitForFunction(() => /Hi, Tova/.test(document.getElementById('hi').textContent), null, { timeout: 8000 }).then(() => true, () => false))) say('code-only sign-in did not open the right student record');
       if (errs.length) say('page errors: ' + errs.slice(0, 3).join(' | '));
       await ctx.close();
     }
   } finally { srv.close(); }
-  if (!fails.length) oks.push('Keser Girls 3.0 her own sign-in: New here (name, grade, 4 numbers twice) puts her straight in with her name and Sign out; different entries are caught; she signs in again with name and code; a wrong code stays put; a teacher\'s 6-number code opens; her lab work reaches her records; at Chromebook and phone size');
+  if (!fails.length) oks.push('Keser Girls 3.0 her own sign-in: New here (name, grade, 4 numbers twice) puts her straight in with her name and Sign out; different entries are caught; she signs in again with name and code; a wrong code stays put; the opt-in code-only screen rejects a wrong code and opens the right record for a teacher\'s 6-number code; her lab work reaches her records; at Chromebook and phone size');
   return { fails, oks };
 };
