@@ -24,6 +24,9 @@ const cents=n=>Math.round((Number(n)||0)*100);
 const money=n=>(n<0?'−':'')+'$'+Math.abs(Number(n)||0).toFixed(2);
 const amt=c=>c<100?c+'¢':money(c/100);
 function css(){ if(document.getElementById('shp-css')) return; const s=document.createElement('style'); s.id='shp-css'; s.textContent=`
+.shp-world-library{min-height:176px;margin:8px auto 9px;border-radius:18px;border:1px solid #edcc88;display:flex;align-items:end;padding:16px 20px;color:#fff;background:#343052 linear-gradient(100deg,#2e2348f5,#2e2348bd 44%,#2e234814 86%);background-image:linear-gradient(100deg,#2e2348f5,#2e2348bd 44%,#2e234814 86%),url('/pics/ycw-k-library-2.webp');background-position:center,center 43%;background-size:cover;box-shadow:0 5px 18px #25204c50}
+.shp-world-library h2,.shp-world-library p{margin:3px 0;color:#fff}
+.shp-world-library h2{font-size:clamp(23px,4vw,34px)}
 .shp-card{margin:0 0 14px}
 .shp-card h3{margin:0 0 8px;font-size:21px;font-weight:900}
 .shp-card p{margin:6px 0;font-size:17px;line-height:1.45}
@@ -252,7 +255,12 @@ function lbLoad(force){ const id=sid(); if(!id||!S.on()) return; if(LB.sid!==id)
  S.call('libMyLibrary').then(r=>{ LB.busy=false; if(sid()!==LB.sid) return; LB.d=r||{off:true}; if(isOpen('library')) lbDraw(); }).catch(()=>{ LB.busy=false; if(isOpen('library')){ LB.d=LB.d||{err:1}; lbDraw(); } }); }
 function dayName(iso){ try{ const d=new Date(iso+'T12:00:00'), t=new Date(); t.setHours(12,0,0,0); const n=Math.round((d-t)/864e5); if(n===0) return 'today'; if(n===1) return 'tomorrow'; if(n<0) return 'already'; if(n<7) return d.toLocaleDateString([], {weekday:'long'}); return d.toLocaleDateString([], {month:'short',day:'numeric'}); }catch(e){ return iso; } }
 function lbBook(){ return card(`<h3>The Key in the Snow</h3><p>Code Aleph · Book 1 · 40 chapters. Read whenever you like.</p>${K().quiet('Read Book 1','data-shp="lb-aleph"')}`); }
-function lbBody(){ const d=LB.d, book=lbBook();
+/* Styling follows the student shell; the existing Library data and off switch still gate it. */
+function lbWorld(){
+ if(!S.studentWorld||!S.studentWorld()) return '';
+ return '<section class="shp-world-library"><div><p>My Library</p><h2>Find your next story</h2><p>Choose a shelf below. Your rebbe’s picks are under For me.</p></div></section>';
+}
+function lbBody(){ const d=LB.d, book=lbWorld()+lbBook();
  if(!d) return book+card('<p>Opening your Library…</p>');
  if(d.err) return book+card('<p>Your other shelves could not open. Try again in a moment.</p>');
  if(!d.on) return book;
