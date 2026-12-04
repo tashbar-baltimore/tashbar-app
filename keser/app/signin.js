@@ -44,7 +44,8 @@ GRADES.forEach(g => { const b = document.createElement('button'); b.type = 'butt
 
 HOUSES.forEach(([k, n, c, he], i) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.h = k; b.style.setProperty('--c', c); b.setAttribute('aria-pressed', 'false');
   b.innerHTML = '<span lang="he" dir="rtl">' + he + '</span>'; b.setAttribute('aria-label', n);
-  b.onclick = () => { S.house = k; [...$('houses').children].forEach(x => x.setAttribute('aria-pressed', String(x === b))); bell([0, 4, 7][i] + 12, 0, 0.06); }; $('houses').appendChild(b); });
+  /* her house is not a must (M. Heinemann 2026-12-02): she may skip it, and a second tap un-picks it; a teacher can set it later */
+  b.onclick = () => { S.house = S.house === k ? '' : k; [...$('houses').children].forEach(x => x.setAttribute('aria-pressed', String(x.dataset.h === S.house))); if (S.house) bell([0, 4, 7][i] + 12, 0, 0.06); }; $('houses').appendChild(b); });
 const need = () => S.mode === 'teacher' ? TEACHER : OWN;
 const say = (m, bad) => { $('msg').textContent = m || ''; $('msg').classList.toggle('bad', !!bad); };
 function show() {
@@ -84,7 +85,6 @@ function whole() {
   /* new here: choose 4 numbers, then the same 4 again */
   if (!n.first || !n.last) return nope('Type your first name and your last name.');
   if (!S.grade) return nope('Tap your grade.');
-  if (!S.house) return nope('Tap your house.');
   if (!S.first) { S.first = code; S.code = ''; show(); $('ask').textContent = 'Type the same 4 numbers again'; say('One more time, to be sure.'); return; }
   if (S.first !== code) { S.first = ''; $('ask').textContent = 'Choose 4 numbers for my code'; return nope('Those were not the same. Choose your 4 numbers again.'); }
   S.busy = true; return K.signUp({ first: n.first, last: n.last, grade: S.grade, house: S.house, code }).then(goIn, e => { S.first = ''; $('ask').textContent = 'Choose 4 numbers for my code'; nope(e.message); });
