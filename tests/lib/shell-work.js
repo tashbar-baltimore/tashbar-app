@@ -98,6 +98,7 @@ module.exports.page = async function (pg, map) {
 
       /* 3. THE TRAIL: one Start into his goal (level check says what comes next), one BOSS, locked says so, Change subject, skill tree */
       p = await open('map'); o.map = !!p;
+      if(p){ const sc=p.querySelector('.shw-scroll'), dock=p.querySelector('.shw-dock'); o.dockSeparate=!!(sc&&dock&&dock.querySelector('.shk-ledge')&&getComputedStyle(sc).overflowY==='auto'&&sc.getBoundingClientRect().bottom<=dock.getBoundingClientRect().top+1); }
       if (p) { o.mHouse = house(p); o.mKit = onlyKit(p); o.mMains = p.querySelectorAll('.tlk-main').length; o.goalH = (p.querySelector('.shw-goal h2') || {}).textContent || '';
         o.goalM = (p.querySelector('.shw-goal .m') || {}).textContent || ''; o.learn = (p.querySelector('.shw-goal .shw-learn') || {}).textContent || ''; o.lc = !!p.querySelector('.shw-goal.shw-lcg');
         { const hc = p.querySelector('.shw-hero'), r = hc && hc.getBoundingClientRect(); o.hero = !!hc && !!(r && r.width >= 320 && r.height >= 200) && /Today's lesson/.test(hc.textContent) && (hc.querySelector('.shw-hero h2') ? parseFloat(getComputedStyle(hc.querySelector('h2')).fontSize) >= 28 : false); }
@@ -156,6 +157,7 @@ module.exports.page = async function (pg, map) {
   if (o.missing) { fails.push('new shell C: window.SHK or src/ShWork.html did not load'); return { fails, oks }; }
   const J = x => JSON.stringify(x);
   chk(!o.err, 'the test crashed: ' + o.err);
+  chk(o.dockSeparate, 'the Learn dock has its own space below the independently scrolling trail');
   chk(o.on && o.tiles === 'map' && o.noWork, 'a Grade 5 boy has the Learn door and no My work door (his work is on the home) (got ' + J([o.on, o.tiles, o.noWork]) + ')');
   chk(o.rounds === 3 && o.live === 1, 'with no list, his day has the 3 rounds as stones, one now (got ' + o.rounds + ' stones, ' + o.live + ' now)');
   chk(o.lock1 === '', 'nothing is locked behind his work (everything is learning, school 2026-12-02): SHK.today().lock is empty (got "' + o.lock1 + '")');

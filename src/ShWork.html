@@ -184,7 +184,15 @@ function css(){ if(document.getElementById('shw-trail-css')) return; const s=doc
 .shw-tabs{display:flex;flex-wrap:wrap;gap:8px}.shw-wrap>.shw-tabs{margin:0 0 12px;justify-content:flex-start}.shw-tabs .tlk{box-shadow:0 3px 12px rgba(15,12,40,.32)}.shw-tabs .tlk[aria-pressed="true"]{outline:3px solid #E9C46A;outline-offset:1px}
 .shw-side{position:sticky;top:76px;display:grid;gap:12px}
 .shw-gmeta{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;color:#5B21B6;margin:0 0 4px}.shw-gmeta .shw-mini{width:30px;height:30px;object-fit:contain}.shw-gmeta b{color:#B45309}
-#shk-map .shw-map{padding-bottom:170px}
+/* The trail scrolls in its own space. The dock never floats over a playable stop. */
+#shk-map{display:flex;flex-direction:column;overflow:hidden}
+#shk-map>.shk-top{flex:none}
+#shk-map>.shk-body{width:100%;max-width:1120px;min-height:0;flex:1;display:flex;flex-direction:column;padding-bottom:0}
+#shk-map .shw-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+#shk-map .shw-map{padding:0 6px 18px}
+#shk-map .shw-dock{flex:none;padding:5px 0 max(6px,env(safe-area-inset-bottom,0px))}
+#shk-map .shw-dock .shk-ledge{position:relative!important;inset:auto!important;transform:none!important;margin:0 auto;width:100%;max-width:100%}
+#shk-map .shw-dock .shk-ltags{align-self:stretch;justify-content:safe center;overflow-x:auto;padding-bottom:5px}
 .shw-unit b{font-size:18px;font-weight:900;color:#1E1B4B}
 .shw-unit .shw-badge{width:40px;height:40px;object-fit:contain;vertical-align:middle;margin-right:6px}
 .shw-trail{position:relative;margin:0 auto;width:100%;max-width:640px}
@@ -215,9 +223,9 @@ function css(){ if(document.getElementById('shw-trail-css')) return; const s=doc
 .shw-say{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800;color:#4B4A6A}
 .shw-sheet p{font-size:16px;margin:6px 0}
 @media (prefers-reduced-motion:reduce){.shw-now,.shw-hero,.shw-stop.s-now,.shw-intro,.shw-msg{animation:none!important}}
-@media (max-width:820px){.shw-map{grid-template-columns:1fr;padding-bottom:180px}.shw-hero{padding:16px 16px!important}.shw-hero .shw-hpic img,.shw-hero .shw-hpic .shw-emo{width:64px;height:64px;font-size:44px;line-height:64px}.shw-side{position:static}.shw-two{grid-template-columns:1fr}
+@media (max-width:820px){.shw-map{grid-template-columns:1fr}.shw-hero{padding:16px 16px!important}.shw-hero .shw-hpic img,.shw-hero .shw-hpic .shw-emo{width:64px;height:64px;font-size:44px;line-height:64px}.shw-side{position:static}.shw-two{grid-template-columns:1fr}
  .shw-side .shw-goal{padding:12px 14px}.shw-side .shw-goal h2{font-size:21px}.shw-side .shw-goal .shw-learn{margin-bottom:4px}.shw-side .shw-goal .shw-act{margin-top:6px}}
-@media (max-width:600px){body:not(#shk-z) #shk-map .shk-ledge .shk-ltags{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px 2px!important}#shk-map .shk-ledge .shk-tlab{font-size:12px;overflow-wrap:normal!important;word-break:normal!important;hyphens:none}#shk-map .shw-map{padding-bottom:230px}.shw-stop{width:156px}.shw-stop.s-now,.shw-stop.s-boss{width:172px}.shw-stop .pad{width:50px;height:42px}.shw-stop.s-boss .pad{width:62px;height:58px}.shw-stop .lab b{font-size:16px}.shw-now .shw-big img,.shw-now .shw-big .shw-emo{width:60px;height:60px;font-size:40px;line-height:60px}.shw-tiles{grid-template-columns:1fr}}`; document.head.appendChild(s); }
+@media (max-width:600px){body:not(#shk-z) #shk-map .shk-ledge .shk-ltags{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px 2px!important}#shk-map .shk-ledge .shk-tlab{font-size:12px;overflow-wrap:normal!important;word-break:normal!important;hyphens:none}.shw-stop{width:156px}.shw-stop.s-now,.shw-stop.s-boss{width:172px}.shw-stop .pad{width:50px;height:42px}.shw-stop.s-boss .pad{width:62px;height:58px}.shw-stop .lab b{font-size:16px}.shw-now .shw-big img,.shw-now .shw-big .shw-emo{width:60px;height:60px;font-size:40px;line-height:60px}.shw-tiles{grid-template-columns:1fr}}`; document.head.appendChild(s); }
 const pill=(k,t)=>L()?L().pill(k,t):'<span>'+E(t)+'</span>';
 const box=(k,l,v)=>L()?L().box(k,l,v):'<span>'+E(l)+' '+E(v)+'</span>';
 function badge(k,cls){ return BADGE[k]?`<img class="${cls||''}" src="/pics/${BADGE[k]}.webp" alt="" draggable="false" decoding="async">`:''; }
@@ -325,11 +333,11 @@ function mapHTML(){ const ws=worlds(); if(!ws.length) return noMapHTML();
     ONE DOOR TO FIND A LESSON (HoS 2026-12-03): "My lessons" is one page with All lessons, My subjects and the skill tree (it replaced three doors). */
  const ic=(id,em)=>K.has&&K.has(id)?id:em, ins=(K.inside?K.inside('map'):[]).map(d=>K.placeTag(d.id)).filter(Boolean);
  const tags=[{icon:ic('ycw-ic-lessons','📚'),emoji:'📚',label:'My lessons',attrs:'data-shw="lessons"'}].concat(ins);
- return `<div class="shw-map"><aside class="shw-side">${goalHTML(w,p&&w.k===p.k)}</aside>${trailHTML(w)}</div>${K.ledge({tags,max:8})}`; }
+ return `<div class="shw-scroll"><div class="shw-map"><aside class="shw-side">${goalHTML(w,p&&w.k===p.k)}</aside>${trailHTML(w)}</div></div><div class="shw-dock">${K.ledge({tags,max:8})}</div>`; }
 function intro(){ try{ const s=sid(), key='shw-zoom:'+s+':'+new Date().toDateString(); if(!s||W.zoom===key) return; W.zoom=key; try{ if(localStorage.getItem(key)) return; localStorage.setItem(key,'1'); }catch(e){}
  const t=document.querySelector('#shk-map .shw-trail'); if(t) t.classList.add('shw-intro'); }catch(e){} }
 function scrollToNow(){ try{ if(window.innerWidth<=820) return;   /* on a phone today's lesson card comes first, so the page stays at the top */
- const pg=document.getElementById('shk-map'), n=pg&&pg.querySelector('.shw-stop.s-now'); if(!n) return; const r=n.getBoundingClientRect(), want=r.top+pg.scrollTop-pg.clientHeight*0.45; if(want>0) pg.scrollTop=Math.round(want); }catch(e){} }
+ const pg=document.querySelector('#shk-map .shw-scroll'), n=pg&&pg.querySelector('.shw-stop.s-now'); if(!n) return; const r=n.getBoundingClientRect(), want=r.top-pg.getBoundingClientRect().top+pg.scrollTop-pg.clientHeight*0.45; if(want>0) pg.scrollTop=Math.round(want); }catch(e){} }
 function openMap(){ css(); refreshMap(); K.page({id:'map',world:'k',scene:'ycw-k-trail',title:'Learn',icon:'ycw-ic-trail',body:mapHTML(),onClose:()=>{ stopSay(); }});
  scrollToNow(); intro(); }
 function lockMsg(b,id){ const tr=b.closest('.shw-trail'); if(!tr) return; tr.querySelectorAll('.shw-msg').forEach(x=>x.remove()); const n=nm(id), w=curWorld(worlds());
