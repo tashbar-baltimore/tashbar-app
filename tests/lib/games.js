@@ -89,6 +89,11 @@ function server() {
   const pv = res('gcPreview', 'gc-staff', 'sky', 7), pk = res('gcPreview', A.token, 'sky', 5);
   if (!pv || !pv.ok || !pv.preview || !pv.placed || pv.levels.some(l => l.state !== 'open') || pv.cents || (pv.today && pv.today.cents) || pv.target !== ev('gcTarget_(GC_GAMES.sky, 7)')) f('the staff preview opens every level for the grade asked (got ' + JSON.stringify(pv && { ok: pv.ok, e: pv.error, s: (pv.levels || []).map(l => l.state).slice(0, 3), t: pv.target }) + ')');
   if (!pk || !pk.error) f('the staff preview is for staff only: a boy is refused');
+  /* 2c. the games on the skill ladder (master prompt 1.5): staff only, every level on the rung of its skill, in order */
+  const gl = res('gcLadder', 'gc-staff'), glk = res('gcLadder', A.token);
+  if (!gl || !gl['MATH.OPS.L04.05'] || gl['MATH.OPS.L04.05'][0].g !== 'sky' || !gl['MATH.OPS.L04.05'][0].m || gl['MATH.OPS.L04.05'][0].lv.join('|') !== 'Times 3|Times 4|Times 6'
+    || !gl['MATH.OPS.L04.02'] || gl['MATH.OPS.L04.02'][0].m || (gl['MATH.OPS.L03.03'] || [{ lv: [] }])[0].lv.length !== 8) f('the ladder lists each game level on its rung, masters marked, division practice only (got ' + JSON.stringify(gl).slice(0, 300) + ')');
+  if (!glk || !glk.error) f('the games ladder is for staff only: a boy is refused');
   const other = res('gcMine', A.token, 'TESTGC02', 'sky'); if (!other || !other.error) f('a boy may not read another boy\'s game');
 
   /* the made-up clock: each round starts with a server round id, then 10 minutes pass before it is saved */

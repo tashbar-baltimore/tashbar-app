@@ -253,6 +253,18 @@ function gcSave(token, sid, game, round) {
 /* ---------- Independent Study (src/ClassesBucket.js): his game line for today ----------
    { t:'game', k:'GAME', name, skill:'GAME.<id>', lesson, done } ; done = he played one round of it today; null for a K-1 boy and when every
    level is mastered or placed (a built level still waiting for its second day keeps the line). ClassMode.html opens TLGAME for skill ids that start with GAME. */
+/* THE GAMES ON THE SKILL LADDER (master prompt 1.5, section 1c): for each ladder rung (skill id), the game levels that practise it,
+   in the game's order: { skill: [{ g: game id, name, m: true when the game can master the rung, lv: [level names] }] }. Staff only, read-only, no money. */
+function gcLadder(token) { sgStaff_(token); return gcLadder_(); }
+function gcLadder_() {
+  var o = {};
+  Object.keys(GC_GAMES).forEach(function (k) { var G = GC_GAMES[k], M = G.masters || {};
+    (G.levels || []).forEach(function (l) { if (!l.skill) return; var a = o[l.skill] = o[l.skill] || [], e = null;
+      a.forEach(function (x) { if (x.g === k) e = x; });
+      if (!e) { e = { g: k, name: String(G.name || k), m: Object.prototype.hasOwnProperty.call(M, l.skill), lv: [] }; a.push(e); }
+      e.lv.push(String(l.name || l.id)); }); });
+  return o;
+}
 function gcBucketLine_(sid, game, day) {
   var G = GC_GAMES[String(game || '')]; if (!G) return null; G.id = String(game);
   if (gcYoung_(sid)) return null;
