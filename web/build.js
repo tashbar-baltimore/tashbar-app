@@ -66,8 +66,13 @@ async function call(fn, args) {
   /* pages deleted from the app stay on the live site until named here (web/deploy_add.py keeps every live file it is not told to drop) */
   const DROP = ['/pages/pf/', '/pages/pfstaff/'];   /* the old Pathfinder page and report (deleted 2026-12-02) */
   try { const CA = process.env.CODE_ALEPH_DIR;
-    if (!ALEPH_OPEN) { DROP.push('/explore/aleph/'); console.log('Code Aleph reader: closed (its pages are removed)'); }
-    else if (CA && fs.existsSync(path.join(CA, 'books'))) { const r = require('../tools/aleph-reader.js').build(CA, path.join(OUT, 'explore', 'aleph')); console.log('Code Aleph reader: ' + r.pages + ' pages at /explore/aleph/'); }
+    if (!ALEPH_OPEN) { DROP.push('/explore/aleph/', '/read/code-aleph/'); console.log('Code Aleph reader: closed (its pages are removed)'); }
+    else if (CA && fs.existsSync(path.join(CA, 'books'))) {
+      const n = require('../tools/student-aleph.js').build(CA, path.join(OUT, 'read', 'code-aleph'));
+      console.log('Code Aleph student reader: ' + n + ' chapters at /read/code-aleph/');
+      const r = require('../tools/aleph-reader.js').build(CA, path.join(OUT, 'explore', 'aleph'));
+      console.log('Code Aleph reader: ' + r.pages + ' pages at /explore/aleph/');
+    }
     else console.log('Code Aleph reader: no checkout of code-aleph (no key yet), skipped');
   } catch (e) { console.warn('Code Aleph reader skipped: ' + e.message); }
   /* THE LIBRARY (HoS 2026-12-03: "all the things that were created that can have a dual usage and can be identified independently ...

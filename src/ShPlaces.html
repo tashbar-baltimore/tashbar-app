@@ -251,10 +251,11 @@ const LB={d:null,sid:null,busy:false,tab:0};
 function lbLoad(force){ const id=sid(); if(!id||!S.on()) return; if(LB.sid!==id){ LB.sid=id; LB.d=null; } if(LB.busy||(LB.d&&!force)) return; LB.busy=true;
  S.call('libMyLibrary').then(r=>{ LB.busy=false; if(sid()!==LB.sid) return; LB.d=r||{off:true}; if(isOpen('library')) lbDraw(); }).catch(()=>{ LB.busy=false; if(isOpen('library')){ LB.d=LB.d||{err:1}; lbDraw(); } }); }
 function dayName(iso){ try{ const d=new Date(iso+'T12:00:00'), t=new Date(); t.setHours(12,0,0,0); const n=Math.round((d-t)/864e5); if(n===0) return 'today'; if(n===1) return 'tomorrow'; if(n<0) return 'already'; if(n<7) return d.toLocaleDateString([], {weekday:'long'}); return d.toLocaleDateString([], {month:'short',day:'numeric'}); }catch(e){ return iso; } }
-function lbBody(){ const d=LB.d;
- if(!d) return card('<p>Opening your Library…</p>');
- if(d.err) return card('<p>Your Library could not open. Try again in a moment.</p>');
- if(!d.on) return card('<p>Your Library is not open yet.</p>');
+function lbBook(){ return card(`<h3>The Key in the Snow</h3><p>Code Aleph · Book 1 · 40 chapters. Read whenever you like.</p>${K().quiet('Read Book 1','data-shp="lb-aleph"')}`); }
+function lbBody(){ const d=LB.d, book=lbBook();
+ if(!d) return book+card('<p>Opening your Library…</p>');
+ if(d.err) return book+card('<p>Your other shelves could not open. Try again in a moment.</p>');
+ if(!d.on) return book;
  const pk={}; (d.picks||[]).forEach(p=>{ pk[p[0]]=p; });
  const tabs=[{name:'For me',icon:'📌'}].concat(d.shelves||[]); if(LB.tab>=tabs.length) LB.tab=0;
  let h=`<div class="shp-tabs" role="tablist" aria-label="My shelves">${tabs.map((s,i)=>i===LB.tab?K().pill('subj',s.icon+' '+s.name):K().quiet(s.icon+' '+s.name,'data-shp="lb-tab" data-i="'+i+'" role="tab"','tlk-small')).join('')}</div>`;
@@ -266,7 +267,7 @@ function lbBody(){ const d=LB.d;
   groups.forEach(g=>{ const bs=books.filter(b=>b[2]===g[0]); if(!bs.length) return;
    h+=card(`<div class="shp-shelf"><h3>${g[1]}<small>${g[2]}</small></h3><div class="shp-books">${bs.map(b=>{ const m=mastered(b[0]), n=b[0]===nextId;
     return `<button type="button" class="tlk tlk-tile" data-shp="lesson" data-id="${E(b[0])}" aria-label="${E(b[1])}${m?', mastered':''}${n?', your next book':''}${pk[b[0]]?', picked for you':''}"><span class="shp-bk" aria-hidden="true">${m?'📙':n?'📘':'📗'}${pk[b[0]]?'📌':''}</span><b>${E(b[1])}</b>${m?K().pill('rank','Mastered'):n?K().pill('now','Next'):''}</button>`; }).join('')}</div></div>`); }); }
- return h; }
+ return book+h; }
 function lbDraw(){ if(isOpen('library')) S.body('library',lbBody()); }
 function lbTitle(){ const s=st(), first=String((s&&s.name)||'').split(' ')[0]; return first?first+'’s Library':'My Library'; }
 S.place({id:'library',name:'My Library',world:'k',icon:'ycw-ic-library',scene:'ycw-k-library',door:'library',order:64,
@@ -382,6 +383,7 @@ document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.tar
  if(a.indexOf('cn-')===0) return cnClick(a,b);
  if(a.indexOf('tr-')===0) return trClick(a);
  if(a==='lesson'){ const id=b.dataset.id; tap(); return S.openLesson(id); }
+ if(a==='lb-aleph'){ window.location.assign('/read/code-aleph/'); return; }
  if(a==='lb-tab'){ LB.tab=+b.dataset.i||0; tap('tab'); return lbDraw(); }
  if(a==='oh-go') return S.close('olamhaba','home');
  if(a==='mu-mood'&&mu()){ const m=muPrefs(); m.mood=b.dataset.m; try{ if(m.mood==='off') muStop(); else muPlay(false); }catch(x){} try{ if(A.st) saveStudent(A.st); }catch(x){} return muDraw(); }
