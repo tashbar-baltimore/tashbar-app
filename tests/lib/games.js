@@ -179,6 +179,12 @@ function server() {
   if (!c4 || (c4.mastered || []).includes('A3')) f('review facts count only inside a real round (90%+ right): a weak round must not master a built bridge (got ' + JSON.stringify(c4 && { m: c4.mastered, e: c4.error }) + ')');
   const bl = ev("JSON.stringify((function(){var st=gcState_('TESTGC03','sky');GC_GAMES.sky.levels.forEach(function(l){st.lv[l.id]={s:'mastered',q:[]};});st.lv.D2={s:'built',q:['2026-12-12']};gcPutState_('TESTGC03','sky',st);return gcBucketLine_('TESTGC03','sky','2026-12-12');})())");
   if (!bl || bl === 'null' || bl.indexOf('All dividing') < 0) f('a built bridge still waiting for its second day keeps the game on Independent Study (got ' + bl + ')');
+  /* the game is the review: every bridge mastered, he comes back for one round when he played none in 7 days, and not before */
+  const rv = (d) => ev("JSON.stringify(gcBucketLine_('TESTGC04','sky','" + d + "'))");
+  ev("(function(){var st=gcState_('TESTGC04','sky');GC_GAMES.sky.levels.forEach(function(l){st.lv[l.id]={s:'mastered',q:[]};});st.days={'2026-12-12':{r:1,f:1}};gcPutState_('TESTGC04','sky',st);return 1;})()");
+  if (rv('2026-12-12').indexOf('short review round') < 0 || rv('2026-12-12').indexOf('"done":true') < 0) f('the day he played, the review line shows done (got ' + rv('2026-12-12') + ')');
+  if (rv('2026-12-15') !== 'null') f('every bridge mastered and a round 3 days ago: no game line yet (got ' + rv('2026-12-15') + ')');
+  const r19 = rv('2026-12-19'); if (r19.indexOf('short review round') < 0 || r19.indexOf('"done":false') < 0 || r19.indexOf('"review":true') < 0) f('every bridge mastered and no round in 7 days: the game comes back on his list for one review round (got ' + r19 + ')');
 
   /* 8. the $25 cap: many rounds in one day never pass it */
   setDay('2026-12-07');
