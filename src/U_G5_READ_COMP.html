@@ -10,7 +10,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
 
   /* ---------- READ.COMP.L06.06 Quote to Prove It: the matzah bakery report (workshop) ---------- */
-  L('READ.COMP.L06.06', { style: 'workshop', band: 'E45', pic: '📰', today: 'Quote the exact words that answer the question',
+  L('READ.COMP.L06.06', { style: 'workshop', band: 'E45', pic: '📰', today: 'I can quote the exact words that answer a question',
     why: 'A quote proves your answer only when it is exact.',
     hook: { kind: 'puzzle', t: 'Chaim copied the bakery sign into his report.',
       m: { type: 'table', rows: [['The sign', '"Every matzah is done in 18 minutes."'], ['Chaim\'s report', 'The sign says "every matzah is done in 20 minutes.']] },
@@ -22,10 +22,10 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           p: ['Matzah is made of flour and water.', 'Dough that waits too long starts to rise.', 'Boys roll the dough with wooden pins.', 'The oven is as hot as a fire.'], a: 1,
           say: 'Tap the sentence that says why the bakers rush.', how: ['Say the answer in your head first.', 'Some sentences are about the bakery but never say why.'] } }],
     play: [
-      { type: 'edit', story: 'The sign: "Wash your hands before you work." Rabbi Gross: "Keep your table clean and dry."',
+      { type: 'edit', story: 'The sign says, "Wash your hands before you work." Rabbi Gross says, "Keep your table clean and dry."',
         t: 'A sign said, "Wash your hands before you work. Rabbi Gross said, "Keep your table clean and neat."',
         fix: [{ at: 'work.', to: 'work."', o: ['work', 'work!'], why: 'A quote needs a quotation mark at both ends.' },
-          { at: 'neat."', to: 'dry."', o: ['tidy."', 'wet."'], why: 'He said dry. Copy his word.' }],
+          { at: 'neat."', to: 'dry."', o: ['tidy."', 'wet."'], why: 'He said "dry." Copy his exact word.' }],
         say: 'Fix the two quote mistakes in Chaim\'s report.', how: ['Read the sign and Rabbi Gross\'s words first.', 'Check every word. Then check for a mark at each end.'],
         why: { q: 'Why fix "neat" when the table should be neat?', o: ['A quote must copy his words exactly', 'Neat and dry mean the same, so either is fine', 'Neat is a better word for a table'], a: 'A quote must copy his words exactly' } },
       { type: 'storymap', story: 'Rabbi Gross: "We use a very hot oven. Then each matzah bakes in a minute or two. Boys wear white aprons."',
@@ -51,24 +51,24 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     'Which is quoted right? He hung the sheets to dry...': 'Find those words in the text. Does each word match? Is there a mark at each end?' });
 
   /* ---------- READ.COMP.L06.07 Two Clues, One Inference: who set up the menorah? (case) ---------- */
-  L('READ.COMP.L06.07', { style: 'case', band: 'E45', pic: '🕎', today: 'Join clues from all over a story into one inference',
+  L('READ.COMP.L06.07', { style: 'case', band: 'E45', pic: '🕎', today: 'I can join clues from all over a story into one inference',
     why: 'Clues hide all over a story. Join them to see the answer.',
-    hook: { kind: 'mystery', pic: '🕎', t: 'Fifth night of Chanukah. Abba is late, but the menorah is set up!',
+    hook: { kind: 'mystery', pic: '🕎', t: 'It is the fifth night of Chanukah. Abba is late, but the menorah is set up!',
       q: 'Who do you think did it?', o: ['Nono', 'Big brother Eliyahu', 'Rafi'], pay: 'One *clue* is never enough. Let\'s *collect* them.' },
     learn: [
-      { t: '*Clue* plus *clue* plus what I know: an *inference*.',
+      { t: '*Clue* plus *clue* plus what I know makes an *inference*.',
         m: { type: 'tiles', w: ['👢 Wet boots', '🧥 A dripping coat', '🧠 Rain makes things wet', '☔ It rained on his walk!'], hi: [3] } },
       { t: 'Clues hide *far apart*. Find the one that *joins*.', act: { type: 'evidence', q: 'The menorah sits up high on the windowsill. Which clue joins it?', look: 'how someone reached up high',
           p: ['Abba called to say he would be late.', 'Latkes were frying in the kitchen.', 'A kitchen stool stood right under the window.', 'Six wicks leaned this way and that.'], a: 2,
-          say: 'Tap the clue that joins with "up high".', how: ['Up high means hard to reach.', 'Which clue tells how someone reached it?'] } }],
+          say: 'Tap the clue that joins with "up high."', how: ['"Up high" means hard to reach.', 'Which clue tells how someone reached it?'] } }],
     play: [
       { type: 'write', what: 'answer', story: 'At five, the menorah stood ready. A stool stood under the window. Six wicks leaned every way. Small, oily fingerprints dotted the glass.', q: 'Who set up the menorah?',
         keys: [{ w: ['child', 'kid', 'young', 'someone small', 'small child', 'small boy', 'little boy', 'little brother', 'short', 'Rafi'], tip: 'Who needs a stool? Who leaves small fingerprints?' }, { w: ['stool', 'fingerprints', 'fingerprint', 'wicks'], tip: 'Add the clues that point there.' }],
         traps: [{ w: ['Nono', 'Eliyahu', 'Abba', 'Ima', 'Mommy', 'mother', 'Bubby', 'Zeidy', 'Savta', 'father', 'grandfather', 'thief', 'sister', 'grown-up', 'adult', 'tall'], tip: 'Would that person need a stool?' }],
         min: 5, max: 25, model: 'A young child did it, because of the stool and the small fingerprints.',
-        say: 'Write what kind of person set it up, with two clues.', how: ['Join the clues. What do they say together?', 'Write your idea, then two clues with because.'],
+        say: 'Write what kind of person set it up, with two clues.', how: ['Join the clues. What do they say together?', 'Write your idea, then two clues with "because."'],
         why: { q: 'Why use two clues, not just one?', o: ['One clue alone could fit someone else', 'Two clues make the answer longer', 'The second clue is always the strongest'], a: 'One clue alone could fit someone else' } },
-      { type: 'storymap', story: 'Six wicks leaned this way and that. Nono has lit a menorah for sixty years.', q: 'What does the wicks clue tell?',
+      { type: 'storymap', story: 'Six wicks leaned this way and that. Nono has lit a menorah for sixty years.', q: 'What does the clue about the wicks tell you?',
         slots: ['Clue', 'What I know', 'Inference'],
         cards: ['The wicks leaned every way.', 'Beginners do not set wicks straight.', 'A beginner set it up.'], extra: ['Nono set it up.', 'Wicks are made of cotton.'],
         say: 'Build the ladder: the clue, what you know, then the inference.', how: ['Start with what you can see in the story.', 'What would a beginner do with wicks?'],
@@ -92,9 +92,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   /* ---------- READ.COMP.L06.08 Strongest Evidence: the food drive before Sukkos (levels) ---------- */
   var DRIVE = 'They hung signs. Each boy brought cans. Forty families got a box before Yom Tov. One mother wrote, "Your box made our Yom Tov special."';
-  L('READ.COMP.L06.08', { style: 'levels', band: 'E45', pic: '📦', today: 'Pick the proof that shows the claim best',
+  L('READ.COMP.L06.08', { style: 'levels', band: 'E45', pic: '📦', today: 'I can pick the proof that shows a claim best',
     why: 'Many quotes fit a claim. The strongest one leaves no doubt.',
-    hook: { kind: 'challenge', pic: '📦', t: 'Before Sukkos, Rabbi Azulay\'s class ran a food drive. Claim: it was a big *success*.',
+    hook: { kind: 'challenge', pic: '📦', t: 'Before Sukkos, Rabbi Azulay\'s class ran a food drive. The claim: it was a big *success*.',
       m: { type: 'photo', id: 'read-comp-food-drive', file: 'read-comp-food-drive.webp', w: 1100, h: 825, alt: 'Boys in a classroom pack cans of food and boxes of pasta into cardboard boxes while their rebbe tapes a box shut' },
       q: 'Which proof would you pick?', pay: 'The families show how it *turned out*. Cans only show the *work*.' },
     learn: [
@@ -102,14 +102,14 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         m: { type: 'table', rows: [['Hints', '"Moshe got a letter."'], ['Shows', '"Moshe jumped up and cheered."']], hi: [[1, 1]] } },
       { t: 'Weak proof only hints. Pick proof that works *all by itself*.', act: { type: 'cloze', story: 'Claim: the principal loved the drive.',
           t: 'The principal ___', o: ['called it our best project ever.', 'walked past the boxes.', 'asked how many boxes.'], a: 'called it our best project ever.',
-          say: 'Pick the line that proves the principal loved it.', how: ['Read each line in the gap.', 'Walking past or asking only hints.'] } }],
+          say: 'Pick the line that proves the principal loved it.', how: ['Read each line in the gap.', '"Walking past" or "asking" only hints.'] } }],
     play: [
-      { type: 'findall', story: DRIVE, q: 'Claim: the drive helped families.',
+      { type: 'findall', story: DRIVE, q: 'The claim: the drive helped families. Which quotes prove it?',
         grid: ['"Forty families got a box before Yom Tov."', '"They hung signs."', '"Your box made our Yom Tov special."', '"Each boy brought cans."'],
         find: ['"Forty families got a box before Yom Tov."', '"Your box made our Yom Tov special."'], findSay: 'quote that shows families got help',
-        say: 'Tap every quote that shows families got help.', how: ['Read the claim again: helped families.', 'Ask of each: did a family get something?'],
+        say: 'Tap every quote that shows families got help.', how: ['Read the claim again: "helped families."', 'Ask of each: did a family get something?'],
         why: { q: 'Why is "Each boy brought cans" not enough?', o: ['It shows giving, not families getting help', 'More boys brought cans than signs', 'Cans are food, so they prove it'], a: 'It shows giving, not families getting help' } },
-      { type: 'write', what: 'answer', story: 'They hung signs. Each boy brought cans. Many boys gave up recess to pack boxes.', q: 'Claim: the boys worked hard.',
+      { type: 'write', what: 'answer', story: 'They hung signs. Each boy brought cans. Many boys gave up recess to pack boxes.', q: 'The claim: the boys worked hard. Which proof is strongest?',
         start: 'The boys worked hard:',
         keys: [{ w: ['recess'], tip: 'Which quote shows the hardest work? Use its words.' }, { w: ['pack boxes', 'gave up'], tip: 'Copy that proof word for word.' }],
         traps: [{ w: ['signs', 'hallway'], tip: 'Hanging signs only hints. Find stronger proof.' }],
@@ -132,7 +132,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   /* ---------- READ.COMP.L06.09 Draw a Conclusion: a winter walk with Zaidy (build) ---------- */
   var ZAIDY = 'Most workers walked to work. Land near the harbor cost a lot. Sharing walls saved bricks, so each house cost less. Families scrubbed their marble steps every week.';
-  L('READ.COMP.L06.09', { style: 'build', band: 'E45', pic: '🏘️', today: 'Join facts into a conclusion, then prove it',
+  L('READ.COMP.L06.09', { style: 'build', band: 'E45', pic: '🏘️', today: 'I can join facts into a conclusion and prove it',
     why: 'Facts are bricks. A conclusion is the house they build.',
     hook: { kind: 'notice', pic: '🏘️', t: 'On a winter walk, Zaidy shows narrow houses sharing walls.',
       m: { type: 'photo', id: 'core-c45-p-snow', file: 'core-c45-p-snow.webp', w: 1100, h: 620, alt: 'A snowy Baltimore street of brick rowhouses that share their side walls', cap: 'Old Baltimore rowhouses' },
@@ -155,8 +155,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         min: 5, max: 25, model: 'Rowhouses were built to last: "Families still live in them."',
         say: 'Write whether rowhouses last, then prove it with the author\'s words.', how: ['Read the facts. What do they add up to?', 'Write your idea. Then add the words in quotation marks.'] },
       { type: 'timeline', start: 'Long ago', end: 'Today', cards: ['In the 1800s', 'Today'],
-        events: [['Families came to work at the harbor.', 0, 'That was when the city grew.'], ['Builders put up narrow rowhouses.', 0, 'They were built long ago.'], ['Many rowhouses are over one hundred years old.', 1, 'Over one hundred years old is now.'], ['Families still live in them.', 1, 'Still means now.']],
-        say: 'Put each fact on its time: long ago, or today.', how: ['Look for clue words like still and today.', 'Long ago is when the houses were built.'],
+        events: [['Families came to work at the harbor.', 0, 'That was when the city grew.'], ['Builders put up narrow rowhouses.', 0, 'They were built long ago.'], ['Many rowhouses are over one hundred years old.', 1, '"Over one hundred years old" tells about now.'], ['Families still live in them.', 1, '"Still" means now.']],
+        say: 'Put each fact on its time: long ago, or today.', how: ['Look for clue words like "still" and "today."', 'Long ago is when the houses were built.'],
         why: { q: 'What does the timeline show about rowhouses?', o: ['The same houses stood then and still stand now', 'Rowhouses were built today', 'Families moved out long ago'], a: 'The same houses stood then and still stand now' } },
       { type: 'organizer', shape: 'compare', cols: ['Conclusion', 'Proof from the text'], rows: ['Homes', 'Money'],
         cards: ['Families were proud of their homes.', '"Families scrubbed their marble steps every week."', 'Rowhouses were cheaper to build.', '"Sharing walls saved bricks, so each house cost less."'],
@@ -177,9 +177,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   /* ---------- READ.COMP.L06.10 Sum Up an Article: the honey farm sign (teachback) ---------- */
   var BEES = 'Part 1: Bees sip nectar from flowers. They make it into honey. Part 2: They store honey in wax cells. They eat it in winter.';
-  L('READ.COMP.L06.10', { style: 'teachback', band: 'E45', pic: '🐝', today: 'Sum up an article: big ideas and key details',
+  L('READ.COMP.L06.10', { style: 'teachback', band: 'E45', pic: '🐝', today: 'I can sum up an article with its big ideas and key details',
     why: 'A summary tells a whole article in two short sentences.',
-    hook: { kind: 'fact', pic: '🐝', t: 'Akiva reads: a bee visits 100 flowers a trip!',
+    hook: { kind: 'fact', pic: '🐝', t: 'Akiva reads that a bee visits 100 flowers a trip!',
       m: { type: 'photo', id: 'bees-on-flower-pollen', file: 'bees-on-flower-pollen.webp', w: 960, h: 640, alt: 'Two honey bees on a white flower with a yellow middle', cap: 'At the honey farm before Rosh Hashanah' },
       q: 'Would Akiva put that in a short summary?', pay: 'Fun, but no! A *summary* keeps big ideas and *key details*.' },
     learn: [
@@ -197,7 +197,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         tell: { 'A hive can hold 50,000 bees.': 'A wow number. It does not explain how bees get winter food.', 'A bee visits 100 flowers a trip.': 'Fun, but it does not explain the big idea.' },
         say: 'Put each key detail around the big idea.', how: ['Ask of each card: does it explain the big idea?', 'A fact can be true and fun and still stay out.'],
         why: { q: 'Why keep "They store it in wax cells"?', o: ['It tells how bees save honey for winter', 'Every true sentence goes in a summary', 'It is the shortest card'], a: 'It tells how bees save honey for winter' } },
-      { type: 'write', what: 'summary', story: BEES, q: 'Akiva\'s little brother missed the sign.',
+      { type: 'write', what: 'summary', story: BEES, q: 'Akiva\'s little brother missed the sign. Tell him what it says.',
         keys: [{ w: ['nectar', 'make', 'makes', 'made', 'making', 'turn', 'turns'], neg: false, tip: 'Start with Part 1. What do bees do with nectar?' }, { w: ['winter'], neg: false, tip: 'Your summary stops early. Add Part 2: when do they eat it?' }],
         traps: [{ w: ['100', 'hundred', 'a trip', '50,000'], tip: 'That number is a wow fact. A summary can leave it out.', soft: true },
           { w: ['coolest', 'cool', 'amazing', 'awesome', 'best', 'yummy', 'delicious', 'love', 'like honey'], tip: 'That is your opinion. Tell only what the sign says.' },
@@ -207,7 +207,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Write the whole sign in two short sentences.', how: ['Tell Part 1 in a few words.', 'Then tell Part 2.', 'Check: no wow facts, no opinions.'] },
       { type: 'combine', story: 'From the sign: Bees make honey from nectar. They eat it in winter.', q: 'Join the two key details into one summary sentence.',
         a: 'Bees make honey from nectar.', b: 'They eat it in winter.', o: ['and', 'but', 'or'], j: 'and',
-        say: 'Join the two key details with the right word.', how: ['Do both parts belong in the summary?', 'Try each word aloud.'],
+        say: 'Join the two key details with the right word.', how: ['Do both parts belong in the summary?', 'Read the sentence aloud with each word.'],
         why: { q: 'Why does a summary join these two?', o: ['Together they tell the whole sign', 'They are wow facts', 'They are the shortest lines'], a: 'Together they tell the whole sign' } }],
     done: 'A *summary* is short: the big ideas, the *key details*, no extras.' });
 
@@ -217,9 +217,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     'Which is the best summary of "Cities Under the Sea"?': 'Check three things: the whole article, no opinion, no wow facts.' });
 
   /* ---------- READ.COMP.L06.11 Link Map: the hurricane hunters (discover) ---------- */
-  L('READ.COMP.L06.11', { style: 'discover', band: 'E45', pic: '🌀', today: 'Name how two ideas link, then map it',
+  L('READ.COMP.L06.11', { style: 'discover', band: 'E45', pic: '🌀', today: 'I can tell how two ideas link and map them',
     why: 'Ideas in an article link up. The link helps you follow it.',
-    hook: { kind: 'predict', pic: '🌀', t: 'Yoni reads: a plane flies right into a hurricane!',
+    hook: { kind: 'predict', pic: '🌀', t: 'Yoni reads that a plane flies right into a hurricane!',
       m: { type: 'photo', id: 'core-c45-p-hunters', file: 'core-c45-p-hunters.webp', w: 1100, h: 620, alt: 'A four-propeller airplane flies into a swirling hurricane over the sea', cap: 'Late summer: the hurricane hunters' },
       q: 'What do you think it does in there?', o: ['Measure the storm', 'Push the storm back', 'Make the rain stop'],
       pay: 'It *measures* the wind. Then people know what is coming. Ideas *link*!' },
@@ -233,8 +233,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     play: [
       { type: 'timeline', story: 'Before flying home, the plane drops tubes on parachutes. At the very start, it flies into the storm. The falling tubes measure the wind. Last of all, it flies home.',
         start: 'Takeoff', end: 'Home again', cards: ['First', 'Next', 'Finally'],
-        events: [['The plane flies into the storm.', 0, 'Find "At the very start".'], ['It drops tubes on parachutes.', 1, 'It happens before flying home, after flying in.'], ['The tubes measure the wind.', 1, 'They measure while they fall, right after the drop.'], ['The plane flies home.', 2, 'Find "Last of all".']],
-        say: 'Put each step of the trip on its time.', how: ['The sentences are not in time order.', 'Use the signal words: at the very start, before, last of all.'],
+        events: [['The plane flies into the storm.', 0, 'Find "At the very start."'], ['It drops tubes on parachutes.', 1, 'It happens before flying home, after flying in.'], ['The tubes measure the wind.', 1, 'They measure while they fall, right after the drop.'], ['The plane flies home.', 2, 'Find "Last of all."']],
+        say: 'Put each step of the trip on its time.', how: ['The sentences are not in time order.', 'Use the signal words: "at the very start," "before," "last of all."'],
         why: { q: 'Why is this link a sequence?', o: ['The steps tell what came next, in time', 'Flying in makes the plane fly home', 'It puts two planes side by side'], a: 'The steps tell what came next, in time' } },
       { type: 'edit', story: 'A thunderstorm lasts an hour or two. A hurricane can last for days. Each one brings wind and rain.',
         t: 'A thunderstorm lasts an hour, so a hurricane lasts days. First, storms bring wind and rain.',
@@ -262,7 +262,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   /* ---------- READ.COMP.L06.12 Explain It with the Text: the old water tower (story) ---------- */
   var SIGN = 'The sign: Pumps fill the tank at night. Few people use water then. Water flows downhill. From up high, it rushes to every sink.';
-  L('READ.COMP.L06.12', { style: 'story', band: 'E45', pic: '💧', today: 'Explain why with the text\'s own details',
+  L('READ.COMP.L06.12', { style: 'story', band: 'E45', pic: '💧', today: 'I can explain why with the text\'s own details',
     why: 'A guess can sound right. The text\'s details prove it.',
     hook: { kind: 'story', pic: '💧', t: 'Tzvi guesses the tank keeps the water cold.',
       m: { type: 'photo', id: 'core-c45-p-tower', file: 'core-c45-p-tower.webp', w: 1100, h: 620, alt: 'A tall stone tower on a hill above brick rowhouses, cut away to show its water tank and pipe', cap: 'Bein hazmanim: the old water tower' },
@@ -274,7 +274,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { t: 'Can you point to it in the text? If not, it is a *guess*.', act: { type: 'findall', story: SIGN,
           grid: ['Water flows downhill.', 'The tank keeps water cold.', 'Few people use water at night.', 'Birds cannot drink it up there.'],
           find: ['The tank keeps water cold.', 'Birds cannot drink it up there.'], findSay: 'outside guess',
-          say: 'Tap every outside guess, not on the sign.', how: ['Point to each card on the sign.', 'No match on the sign? It is a guess.'] } }],
+          say: 'Tap every outside guess, not on the sign.', how: ['Find each card\'s words on the sign.', 'No match on the sign? It is a guess.'] } }],
     play: [
       { type: 'write', what: 'answer', story: SIGN, q: 'Dod Shmuel asks how water gets to every sink.',
         start: 'Water reaches every sink because',
@@ -304,7 +304,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     'Why is the Dead Sea so salty? Which answer uses the text?': 'Find the part about the Dead Sea. Use its reason, not a guess.' });
 
   /* ---------- READ.COMP.L06.13 Built Two Ways: three shofar texts for Elul (workshop) ---------- */
-  L('READ.COMP.L06.13', { style: 'workshop', band: 'E45', pic: '🐏', today: 'See how each text is built from its signal words',
+  L('READ.COMP.L06.13', { style: 'workshop', band: 'E45', pic: '🐏', today: 'I can use signal words to see how a text is built',
     why: 'Texts on one topic can be built different ways.',
     hook: { kind: 'oddone', pic: '🐏', t: 'It is Elul. Nachum writes three shofar texts for shul.',
       q: 'Which opening is built a different way?', o: ['First, soak the horn. Next, shape it.', 'One horn is short, while one is long.', 'Then drill a hole. Finally, polish it.'],
@@ -318,8 +318,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     play: [
       { type: 'timeline', story: 'Text A: First, the maker soaks a ram\'s horn. Next, he heats it until it bends. Then he drills the mouthpiece. Finally, he polishes it.',
         start: 'A raw horn', end: 'Ready to blow', cards: ['First', 'Next', 'Then', 'Finally'],
-        events: [['He soaks the horn.', 0, 'Which signal word starts Text A?'], ['He heats it until it bends.', 1, 'What comes after the soaking?'], ['He drills the mouthpiece.', 2, 'Find then in Text A.'], ['He polishes it.', 3, 'Which signal word ends Text A?']],
-        say: 'Put each step of Text A on its signal word.', how: ['Find first, next, then and finally in Text A.', 'Each step sits with the signal word before it.'],
+        events: [['He soaks the horn.', 0, 'Which signal word starts Text A?'], ['He heats it until it bends.', 1, 'What comes after the soaking?'], ['He drills the mouthpiece.', 2, 'Find "then" in Text A.'], ['He polishes it.', 3, 'Which signal word ends Text A?']],
+        say: 'Put each step of Text A on its signal word.', how: ['Find "first," "next," "then" and "finally" in Text A.', 'Each step sits with the signal word before it.'],
         why: { q: 'Why is Text A built in time order?', o: ['Its steps come one after another', 'Soaking makes the horn shine', 'It sets two horns side by side'], a: 'Its steps come one after another' } },
       { type: 'storymap', story: 'Text B: A ram\'s horn is short and curved. A Yemenite shofar is long and twisty. Both are blown on Rosh Hashanah.',
         slots: ['Text B: only the ram\'s horn', 'Text B: both', 'Text B: only the Yemenite'], cards: ['short and curved', 'blown on Rosh Hashanah', 'long and twisty'],
@@ -328,7 +328,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         why: { q: 'Why is Text B built as compare and contrast?', o: ['It sets two shofars side by side', 'One shofar makes the other sound', 'It tells how a shofar is made, step by step'], a: 'It sets two shofars side by side' } },
       { type: 'combine', story: 'Text C: He presses his lips to the shofar and blows hard. His lips buzz, and the horn sounds.', q: 'Join Text C\'s cause and effect.',
         a: 'He presses his lips and blows.', b: 'His lips buzz and the horn sounds.', o: ['so', 'while', 'unlike'], j: 'so',
-        say: 'Join the cause and its effect.', how: ['Did the first part make the second happen?', 'Try each word aloud.'],
+        say: 'Join the cause and its effect.', how: ['Did the first part make the second happen?', 'Read the sentence aloud with each word.'],
         why: { q: 'Why is Text C built as cause and effect?', o: ['It tells what makes the shofar sound', 'It puts two horns side by side', 'It lists steps in time order'], a: 'It tells what makes the shofar sound' } }],
     done: 'Find the *signal words*. They show how the text is built.' });
 
@@ -339,13 +339,13 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   /* ---------- READ.COMP.L06.14 One Event, Many Accounts: the snow day (case) ---------- */
   var SNOW2 = 'Account A, Dovi\'s diary: "I shoveled our steps. My hands froze. Snow closed the yeshiva." Account B, the newsletter: "Snow closed the yeshiva on Monday. Forty buses stayed in the garage."';
-  L('READ.COMP.L06.14', { style: 'case', band: 'E45', pic: '❄️', today: 'Compare a firsthand and a secondhand account',
+  L('READ.COMP.L06.14', { style: 'case', band: 'E45', pic: '❄️', today: 'I can compare a firsthand and a secondhand account',
     why: 'Two people can tell one day in two ways.',
     hook: { kind: 'story', pic: '❄️', t: 'A big snow day! Dovi writes about it. So does the yeshiva newsletter.',
       m: { type: 'photo', id: 'core-c45-p-snow', file: 'core-c45-p-snow.webp', w: 1100, h: 620, alt: 'A quiet snowy street of rowhouses where a father shovels', cap: 'Monday morning on Dovi\'s street' },
       q: 'Will they tell the same story?', pay: 'No. One writer was *there*. One only heard about it.' },
     learn: [
-      { t: 'A *firsthand* account: he was there. *Secondhand*: he heard.',
+      { t: 'In a *firsthand* account, the writer was there. In a *secondhand* one, he heard about it.',
         m: { type: 'organizer', shape: 'compare', cols: ['Account A: Dovi\'s diary', 'Account B: the newsletter'], rows: ['Who wrote it', 'Was he there?'],
           cards: ['Dovi, age 11', 'the yeshiva office', 'yes, he shoveled', 'no, parents phoned in'] } },
       { t: 'Ask: was the writer *there*?', act: { type: 'cloze', story: 'The newsletter writer stayed home. Parents phoned him the news.',
@@ -364,7 +364,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { type: 'storymap', story: SNOW2, q: 'Where does each fact appear?', slots: ['Only in Account A', 'In both accounts', 'Only in Account B'],
         cards: ['His hands froze on the shovel.', 'Snow closed the yeshiva.', 'Forty buses stayed in the garage.'], extra: ['The buses got stuck on the hill.'],
         say: 'Put each fact where it appears.', how: ['Look for each fact in both accounts.', 'One card is in neither account.'] }],
-    done: '*Firsthand*: he was there. *Secondhand*: he heard. Compare what each tells.' });
+    done: '*Firsthand*: he was there. *Secondhand*: he heard about it. Compare what each tells.' });
 
   HOW('READ.COMP.L06.14', {
     'Is Account A a firsthand or a secondhand account?': 'Ask: was the writer there himself? Look for "I" and what he saw.',
@@ -372,7 +372,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     'What does Account B mostly focus on?': 'Read Account B. Is it about one family, the firefighters, or everyone?' });
 
   /* ---------- READ.COMP.L06.15 Why Accounts Differ: a letter home vs a faraway newspaper (teachback) ---------- */
-  L('READ.COMP.L06.15', { style: 'teachback', band: 'E45', pic: '✉️', today: 'Explain why two accounts of one event differ',
+  L('READ.COMP.L06.15', { style: 'teachback', band: 'E45', pic: '✉️', today: 'I can explain why two accounts of one event differ',
     why: 'Where he stood and why he wrote change the account.',
     hook: { kind: 'wouldyou', pic: '📰', t: 'Yossel writes to Bubby after a fire. A faraway paper writes too.',
       m: { type: 'photo', id: 'core-c45-b4-ch3-microfilm', file: 'core-c45-b4-ch3-microfilm.webp', w: 1100, h: 825, alt: 'Boys read an old newspaper on a microfilm screen', cap: 'An old newspaper from 1904' },
@@ -408,19 +408,19 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   /* ---------- READ.COMP.L06.16 Skim and Scan: a library book for the science fair (levels) ---------- */
   var MOTOR = 'The Electric Motor. HOW A MOTOR SPINS: A magnet pushes a wire. THE FIRST MOTORS: In 1821, a wire spun. In 1838, a motor ran a boat. MOTORS AT WORK: In 1888, motors ran trolleys.';
-  L('READ.COMP.L06.16', { style: 'levels', band: 'E45', pic: '🔋', today: 'Skim the headings and scan for one fact',
+  L('READ.COMP.L06.16', { style: 'levels', band: 'E45', pic: '🔋', today: 'I can skim headings and scan for one fact',
     why: 'You do not read every word to find one fact.',
     hook: { kind: 'challenge', pic: '🔋', t: 'In the shul library, Moshe finds a motor book.',
       m: { type: 'photo', id: 'bulb-wired-to-battery', file: 'bulb-wired-to-battery.webp', w: 1100, h: 822, alt: 'Drawing of a light bulb joined by two wires to a battery', cap: 'Moshe builds a circuit for the science fair' },
-      q: 'Can you find it in one minute?', pay: 'Yes! *Skim* the headings. *Scan* for the key word.' },
+      q: 'He needs one fact, fast. Can he find it in one minute?', pay: 'Yes! *Skim* the headings. *Scan* for the key word.' },
     learn: [
       { t: '*Skim*: read the headings fast. *Scan*: hunt for one word.', m: { type: 'tiles', w: ['Skim: the headings', 'Scan: one word or number'], hi: [1] } },
       { t: 'To find *when*, scan for a year.', act: { type: 'findall', story: MOTOR,
           grid: ['1821', 'magnet', 'HOW A MOTOR SPINS', '1838', 'trolleys', '1888'], find: ['1821', '1838', '1888'], findSay: 'year',
-          say: 'Tap every year on the page.', how: ['A year is a number like 1900.', 'Skip the words. Hunt numbers.'] } }],
+          say: 'Tap every year on the page.', how: ['A year is a number like 1900.', 'Skip the words. Look only for numbers.'] } }],
     play: [
       { type: 'timeline', story: MOTOR, start: 'Earliest', end: 'Latest', cards: ['First year', 'Next year', 'Last year'],
-        events: [['A motor runs a boat.', 1, 'Scan for the year next to boat.'], ['Motors run trolleys.', 2, 'Scan for trolleys.'], ['A wire spins near a magnet.', 0, 'Scan for the smallest year.']],
+        events: [['A motor runs a boat.', 1, 'Scan for the year next to "boat."'], ['Motors run trolleys.', 2, 'Scan for "trolleys."'], ['A wire spins near a magnet.', 0, 'Scan for the smallest year.']],
         say: 'Find each year. Put the events in order.', how: ['Find the key word, then the year beside it.', 'Smaller years came first.'],
         why: { q: 'Why scan instead of reading every word?', o: ['You need only one fact, a year', 'Scanning reads every word', 'Headings have no facts'], a: 'You need only one fact, a year' } },
       { type: 'storymap', story: MOTOR, q: 'Skim the headings. Which one answers each question?', slots: ['HOW A MOTOR SPINS', 'THE FIRST MOTORS', 'MOTORS AT WORK'],
@@ -430,16 +430,16 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { type: 'write', story: MOTOR + ' Moshe asks: "What year does the book give for trolleys?"', q: 'What will you scan for, and what is the answer?', what: 'answer', sentence: false,
         keys: [{ w: ['year', 'date', 'number', 'trolley', 'trolleys'], tip: 'What kind of word do you scan for?' }, { w: ['1888'], tip: 'Scan MOTORS AT WORK for the year.' }],
         min: 3, max: 15, model: 'Scan for a year near trolleys: 1888.',
-        say: 'Write the key word, then the answer.', how: ['When asks for a year.', 'Find trolleys, then read the year beside it.'] }],
+        say: 'Write the key word, then the answer.', how: ['"When" asks for a year.', 'Find "trolleys," then read the year beside it.'] }],
     done: '*Skim* the headings. *Scan* for the one fact you need.' });
 
   HOW('READ.COMP.L06.16', {
-    'To find WHEN the first battery was built, scan for...': 'When asks for a time. What kind of word shows a time?',
+    'To find WHEN the first battery was built, scan for...': '"When" asks for a time. What kind of word shows a time?',
     '"What did Volta stack to build his battery?" Under which heading is the answer?': 'Find the key word in the question. Which heading is about making the battery?',
     '"What does a charger do?" Under which heading is the answer?': 'What problem does a charger fix? Find that heading.' });
 
   /* ---------- READ.COMP.L06.17 Which Source?: Avrumi's Purim project (build) ---------- */
-  L('READ.COMP.L06.17', { style: 'build', band: 'E45', pic: '📜', today: 'Pick the right source for each question',
+  L('READ.COMP.L06.17', { style: 'build', band: 'E45', pic: '📜', today: 'I can pick the right source for each question',
     why: 'Each kind of source answers its own kind of question.',
     hook: { kind: 'predict', pic: '📜', t: 'Avrumi\'s Purim project has four questions. The shelf has four sources.',
       m: { type: 'photo', id: 'megillas-esther-scroll', file: 'megillas-esther-scroll.webp', w: 883, h: 459, alt: 'A Megillas Esther scroll rolled open on a wooden handle', cap: 'Avrumi\'s Purim project' },
@@ -447,7 +447,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       pay: 'A *how-to guide*. It gives the steps.' },
     learn: [
       { t: 'Each *source* answers a different kind of question.', m: { type: 'tiles', w: ['Dictionary: what a word means', 'How-to guide: the steps', 'History book: long ago', 'Table: exact numbers'], hi: [0] } },
-      { t: 'A *dictionary* tells what a word means.', act: { type: 'cloze', story: 'Avrumi asks: "What does the word grogger mean?"',
+      { t: 'A *dictionary* tells what a word means.', act: { type: 'cloze', story: 'Avrumi asks, "What does the word \'grogger\' mean?"',
           t: 'He should open the ___', o: ['dictionary.', 'history book.', 'how-to guide.'], a: 'dictionary.',
           say: 'Pick the best source.', how: ['Is he asking for a meaning, steps, or the past?', 'Match the question to the book.'] } }],
     play: [
@@ -461,23 +461,23 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         cols: ['History book', 'How-to guide', 'Table of numbers'], rows: ['Avrumi asks'],
         cards: ['When did Jews first read the Megillah?', 'How do I fold a Purim mask?', 'How many minutes is each play?'], extra: ['What did Avrumi eat today?'],
         tell: { 'What did Avrumi eat today?': 'No book on the shelf knows that.' },
-        say: 'Put each question under its best source.', how: ['Long ago, steps, or exact numbers?', 'One question fits no book.'],
+        say: 'Put each question under its best source.', how: ['Does it ask about long ago, steps, or exact numbers?', 'One question fits no book.'],
         why: { q: 'Why does the minutes question go under the table?', o: ['It asks for an exact number', 'It is about long ago', 'It asks for steps'], a: 'It asks for an exact number' } },
       { type: 'combine', story: 'Avrumi asks: "How did Purim plays begin?" He picks a source from the shelf.', q: 'Join his question and his source.',
         a: 'Avrumi wants to know how Purim plays began.', b: 'He opens the history book.', o: ['so', 'but', 'although'], j: 'so',
-        say: 'Join the question and the source.', how: ['Does the question lead to the book?', 'Try each word aloud.'],
+        say: 'Join the question and the source.', how: ['Does the question lead to the book?', 'Read the sentence aloud with each word.'],
         why: { q: 'It starts with "how." Why not the how-to guide?', o: ['"Begin" asks about long ago', 'How-to guides have no steps', 'Plays have no history'], a: '"Begin" asks about long ago' } }],
     done: 'Ask what the question needs. Then pick the *source* that has it.' });
 
   HOW('READ.COMP.L06.17', {
-    'Which source tells exactly when the bedroom lamp goes off?': 'Exactly when asks for a number. Which source gives exact numbers?',
-    'Which source tells how families began to use timers for Shabbos?': 'Began asks about the past. Which source tells about long ago?',
-    'Which source tells what a "dial" is?': 'What a word is asks for its meaning. Which source gives meanings?' });
+    'Which source tells exactly when the bedroom lamp goes off?': '"Exactly when" asks for a number. Which source gives exact numbers?',
+    'Which source tells how families began to use timers for Shabbos?': '"Began" asks about the past. Which source tells about long ago?',
+    'Which source tells what a "dial" is?': 'This question asks what a word means. Which source gives meanings?' });
 
   /* ---------- READ.COMP.L06.18 Read the Table: the Shabbos lamps (discover) ---------- */
   var LAMPS = 'Our Shabbos timer turns each lamp off by itself. The table shows when each lamp goes off.';
   var LAMPT = { type: 'table', head: ['Lamp', 'Off at'], rows: [['Kitchen', '10'], ['Bedroom', '8'], ['Living room', '12'], ['Hall', '6']] };
-  L('READ.COMP.L06.18', { style: 'discover', band: 'E45', pic: '💡', today: 'Read a table and compare its rows',
+  L('READ.COMP.L06.18', { style: 'discover', band: 'E45', pic: '💡', today: 'I can read a table and compare its rows',
     why: 'A table puts many facts in rows, so you can compare them.',
     hook: { kind: 'fact', pic: '💡', t: 'Before Shabbos, Abba sets a timer for each lamp.',
       m: { type: 'photo', id: 'cream-light-switch-on-wall', file: 'cream-light-switch-on-wall.webp', w: 1024, h: 819, alt: 'A plain cream light switch on a wall', cap: 'Erev Shabbos at Chaim\'s house' },
@@ -496,7 +496,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         events: [['The hall lamp goes off.', 0, 'Find the smallest number.'], ['The kitchen lamp goes off.', 2, 'Is it before or after 8?'], ['The living room lamp goes off.', 3, 'Find the biggest number.'], ['The bedroom lamp goes off.', 1, 'Is it before or after 10?']],
         say: 'Put the lamps in the order they go off.', how: ['Compare every row, not just two.', 'Smaller numbers come first.'],
         why: { q: 'How do you find the first lamp off?', o: ['Compare every row', 'Read one row', 'Compare two rows'], a: 'Compare every row' } },
-      { type: 'evidence', q: 'Chaim asks: what does the timer do? Where is the answer?', story: LAMPS, m: LAMPT,
+      { type: 'evidence', q: 'Chaim asks, "What does the timer do?" Where is the answer?', story: LAMPS, m: LAMPT,
         p: ['In the table', 'In the words', 'Not in the article'], a: 1, look: 'what the timer does',
         say: 'Tap where the answer is.', how: ['A job is not a number.', 'Read the words above the table.'],
         why: { q: 'Is "why the timer clicks" in this article?', o: ['No, not in the article', 'Yes, in the table', 'Yes, in the words'], a: 'No, not in the article' } }],
@@ -505,7 +505,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   HOW('READ.COMP.L06.18', {
     'What do the little pins on the dial do? Where is the answer?': 'Is it a number, or how something works? Look in both places.',
     'When does the living room lamp go off? Where is the answer?': 'An exact time is a number. Where do numbers sit?',
-    'Which light goes off first? How do you find out?': 'First means earliest of all. How many rows must you check?' });
+    'Which light goes off first? How do you find out?': '"First" means earliest of all. How many rows must you check?' });
 
 })(window.ONE_BITE, window.TL_DO);
 </script>
