@@ -269,7 +269,9 @@ YC.MAXCORE = 8; YC.MAXADD = 12;
    teacher can put on a boy's list (Teachers > Give work > Change his list), from the game core (GameCore.js GC_GAMES). */
 function ycGamesFor_() {
   if (typeof GC_GAMES !== 'object' || !GC_GAMES) return [];
-  return Object.keys(GC_GAMES).map(function (k) { return { k: k, name: GC_GAMES[k].name, subj: GC_GAMES[k].subj || '' }; });
+  var out = Object.keys(GC_GAMES).filter(function (k) { return k !== 'dash'; }).map(function (k) { return { k: k, name: GC_GAMES[k].name, subj: GC_GAMES[k].subj || '' }; });
+  if (ycDashOk_()) out.push({ k: 'dash', name: 'Midbar Dash', subj: 'Kriah' });   /* the Kriah game (row G-K3): its own engine, given the same way */
+  return out;
 }
 /* THE STANDARD LIST (autopilot, HoS 2026-12-01: "the core subjects, then the add-ons. Kodesh should be separate."; plan:
    docs/staff/INDEPENDENT-STUDY-PLAN.md). A boy the afternoon covers who has no list of his own gets this one; a teacher's own list
@@ -297,6 +299,7 @@ function ycCleanItems_(list, max) {
     x = x || {};
     if (x.t === 'subj' && YC.SUBJ.some(function (y) { return y[0] === x.k; })) return { t: 'subj', k: x.k, name: ycSubjName_(x.k) + ' at his level' };
     if (x.t === 'review') return { t: 'review', name: 'Review of old lessons' };
+    if (x.t === 'game' && (x.k === 'dash' || x.id === 'DASH')) return ycDashOk_() ? { t: 'game', k: 'dash', name: 'Midbar Dash (game)' } : null;   /* the Kriah game (src/MidbarDash.js), given like every game (Teachers > Give work) */
     if (x.t === 'game' && typeof GC_GAMES === 'object' && GC_GAMES[x.k]) return { t: 'game', k: String(x.k), name: GC_GAMES[x.k].name + ' (game)' };
     var id = String(x.id || ''); if (x.t === 'lesson' && (names[id] || built[id])) return { t: 'lesson', id: id, name: names[id] || id };
     if (x.t === 'sheet') { var sh = ycSheetRow_(id); if (sh && sh.j.ready) return { t: 'sheet', id: sh.key, name: sh.j.title }; }
@@ -321,6 +324,12 @@ function ycMasteredToday_(sid, day) {
   try { moneyRowsFor_(sid).forEach(function (r) { if (String(r.key || '').indexOf(pre) === 0 && ycDayOf_(r.at) === day) out.push(String(r.key).slice(pre.length)); }); } catch (e) {}
   return out;
 }
+/* Midbar Dash can be given once World 1's recordings are in (mdDayReady_, src/MidbarDash.js) */
+function ycDashOk_() { return typeof mdDayReady_ === 'function' && !!mdDayReady_(); }
+/* Midbar Dash on his list: null for K-1 (no game), else { done: he finished a run today } (st.dash.ld, set when a run ends) */
+function ycDashToday_(sid, day) { if (typeof mdDayReady_ !== 'function' || !mdDayReady_()) return null; var st = {}, g = ''; try { msStateRowOf_(sid).forEach(function (r) { if (String(r[0]) === sid) st = JSON.parse(r[1]) || {}; }); } catch (e) {}
+  try { msRows_('roster').forEach(function (r) { if (String(r[0]) === sid) g = String(r[8] || ''); }); } catch (e) {} var n = Number((/\d+/.exec(g) || [''])[0]); if (!(n >= 2)) return null;
+  var ld = st.dash && Number(st.dash.ld) || 0; return { done: !!(ld && ycDayOf_(new Date(ld).toISOString()) === day) }; }
 /* how many of his mastered lessons are due for review today (MasteryReview.html: st.mr[id] = [level, dueDay, kind], dueDay = days
    since 1970 by his own calendar date). 0 = no review line today. Teacher-made and B'Simcha lessons are never reviewed there either. */
 function ycReviewDue_(sid, date) {
@@ -337,6 +346,7 @@ function ycBucketNow_(sid, st, now) {
   if (!b || !(b.j.core || []).length) return null;
   var N = ycNowIds_(sid), today = ycMasteredToday_(sid, st.date), ever = null, usedToday = {};
   var line = function (x) {
+    if (x.t === 'game' && (x.k === 'dash' || x.id === 'DASH')) { var gd = ycDashToday_(sid, st.date); if (!gd) return null; return { t: 'game', k: 'GAME', name: 'Midbar Dash', subj: 'Kriah', skill: 'GAME.DASH', lesson: 'Midbar Dash: your Kriah run', done: gd.done }; }   /* K-1: left out (the game is grade 2 and up) */
     if (x.t === 'game') { try { return typeof gcBucketLine_ === 'function' ? gcBucketLine_(sid, x.k, st.date) : null; } catch (e) { return null; } }   /* a practice game (GameCore.js) */
     if (x.t === 'review') { var due = ycReviewDue_(sid, st.date); return due ? { t: 'review', k: 'REVIEW', name: 'Quick review', skill: YC.REVIEW, lesson: due + (due === 1 ? ' old lesson' : ' old lessons') + ' to keep strong' } : null; }
     var o = { t: x.t, name: x.name, k: x.t === 'subj' ? x.k : ycKeyOf_(x.id) };

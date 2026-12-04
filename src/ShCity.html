@@ -9,7 +9,8 @@
    - PAVILION (place 'games', door 'games'): Mistake Detective (cases from TL_MD.build, best score on this Chromebook only; pays and saves nothing),
      the Daily Mix, Kodesh Quest (place 'kq': a shell page, SHK.host, with the sealed game of src/KinderKriyah.html inside; right answers become evidence there and the server pays),
      Torah Games (2026-11-30: the free games of TorahGames.org by Rabbi Shmuel Kaufmann, played in a sealed frame over the Pavilion; pays and saves nothing;
-     the frame may not leave for another site or open a new window; TL_TORAHGAMES_OFF = true hides it).
+     the frame may not leave for another site or open a new window; TL_TORAHGAMES_OFF = true hides it),
+     Midbar Dash (2026-11-30: the Kriah running game; src/MidbarDash.html opens it in a sealed frame over the Pavilion; leaving the Pavilion closes it).
    - WORKSHOP (place 'workshop', no door of its own): Block Builders (place and door 'blockbuilders', Math level 2-4 or TEST- boys) and the Chumash & Timeline Lab
      (place and door 'chumashlab', grade 3 and up or TEST- boys). Each opens a shell page (SHK.host: the house, Back, the plaque, the clock and his money)
      and the workbook's own engine (BBX.mount, CLAB.mount) draws only inside it (one-door cleanup, 2026-12-03: their old full-screen frames are deleted).
@@ -304,7 +305,10 @@ function aAct(a,b){ R.err='';
 
 /* ================= THE GAME PAVILION: Mistake Detective, the Daily Mix, Kodesh Quest ================= */
 const G={v:'menu'};
-const GDEF={scene:'ycw-c-pavilion',title:'Game Pavilion',onBack:()=>gAct('menu'),onClose:()=>{ G.v='menu'; tgClose(); try{ speechSynthesis.cancel(); }catch(e){} }};
+const GDEF={scene:'ycw-c-pavilion',title:'Game Pavilion',onBack:()=>gAct('menu'),onClose:()=>{ G.v='menu'; tgClose(); try{ if(window.tlMidbarDash) tlMidbarDash.close(true); }catch(e){} try{ speechSynthesis.cancel(); }catch(e){} }};
+function dashOk(){ return !!(window.tlMidbarDash&&tlMidbarDash.ok()); }
+function dashTile(){ return dashOk()?tile('\u{1F3DC}\uFE0F','Midbar Dash','Run, read and build: your Kriah game','data-cy="dash" data-dash="open"',tlMidbarDash.pills()):''; }
+window.addEventListener('tl-dash-closed',()=>{ try{ if(G.v==='menu'&&document.getElementById('shk-games')) gDraw(); }catch(e){} });
 function mixDue(){ try{ return (window.TL_SPACED&&A.st)?(TL_SPACED.due(A.st)||[]):[]; }catch(e){ return []; } }   /* the Daily Mix engine (Review.html); it plays as a round (SHK.round) */
 function mdOk(){ return !window.TL_MD_OFF&&!!window.TL_MD; }
 function kqOk(){ return !!(window.KQX&&KQX.ok()); }
@@ -319,7 +323,7 @@ function mixTile(){ const d=mixDue(); if(!d.length) return ''; return tile('🔀
 function menuH(){
  const best=mdBest();
  return card(`<div class="cy-hero"><div class="cy-medal" aria-hidden="true">🎪</div><div class="cy-grow"><h2>Play and learn</h2><p>Every right answer still counts.</p></div></div>`,'cy-glow')
-  +`<div class="shk-tiles cy-menu">${lgTiles()}${mdOk()?tile(icon('ycw-ic-detective','🕵️'),'Mistake Detective','Spot it. Fix it. Prove it. 6 cases from your lessons.','data-cy="md"',best?P('rank','Your best: ⭐ '+best):''):''}${kqOk()?tile(icon('ycw-ic-kodesh','📜'),'Kodesh Quest','Games at every Kodesh level: letters, brachos, pesukim, the parsha and more','data-cy="kq"',P('subj','Kodesh')):''}${tgOk()?tile('🎮','Torah Games','Chumash, Gemara, nekudos and more from TorahGames.org','data-cy="tg"',P('subj','Kodesh')):''}${mixTile()}${typeof window.tlJokeBook==='function'?tile('😂','My Joke Book','Every joke you cracked after a lesson','data-cy="jokes"'):''}</div>`
+  +`<div class="shk-tiles cy-menu">${lgTiles()}${dashTile()}${mdOk()?tile(icon('ycw-ic-detective','🕵️'),'Mistake Detective','Spot it. Fix it. Prove it. 6 cases from your lessons.','data-cy="md"',best?P('rank','Your best: ⭐ '+best):''):''}${kqOk()?tile(icon('ycw-ic-kodesh','📜'),'Kodesh Quest','Games at every Kodesh level: letters, brachos, pesukim, the parsha and more','data-cy="kq"',P('subj','Kodesh')):''}${tgOk()?tile('🎮','Torah Games','Chumash, Gemara, nekudos and more from TorahGames.org','data-cy="tg"',P('subj','Kodesh')):''}${mixTile()}${typeof window.tlJokeBook==='function'?tile('😂','My Joke Book','Every joke you cracked after a lesson','data-cy="jokes"'):''}</div>`
   +(kqOk()?`<div class="cy-row">${Q('Kodesh Quest: only the Kodesh lands','data-cy="kqk"')}</div>`:''); }
 /* TORAH GAMES (2026-11-30): the free games of TorahGames.org (Rabbi Shmuel Kaufmann, Montreal), linked, not copied. Each one plays in a
    sealed frame (sandbox: scripts and its own saved progress only; it can never take the Chromebook to another site or open a window, so the
@@ -391,6 +395,7 @@ function gAct(a,b){
  if(a==='jokes'){ try{ window.tlJokeBook(); }catch(e){ console.error('Joke Book',e); } return; }   /* the Joke Book's one door (it was only on the old home) */
  if(a==='kq'||a==='kqk') return kqOpen(a==='kqk'?{kodesh:true}:undefined);
  if(a==='tg'){ G.v='tg'; return gDraw(); }
+ if(a==='dash'){ try{ window.tlMidbarDash.open(); }catch(e){ console.error('Midbar Dash',e); } return; }
  if(a==='tgplay') return tgOpen(b.dataset.n);
  if(a==='lesson') return K.openLesson(b.dataset.id);
 }
@@ -411,7 +416,7 @@ function wAct(a){ if(a==='bb') return bbOpen(); if(a==='clab') return clOpen(); 
 K.place({id:'arena',name:'Chavrusa Arena',world:'c',icon:icon('ycw-ic-arena','ycb-ic-duels'),scene:'ycw-c-arena',door:'arena',order:60,
  sub:()=>'Duel a chavrusa in any subject', pill:()=>R.stats?P('rank',title(R.stats.pts).t[1]+' · '+R.stats.pts+' points'):'', show:()=>K.on(), open:aOpen});
 K.place({id:'games',name:'Game Pavilion',world:'c',icon:icon('ycw-ic-games','ycw-ic-detective'),scene:'ycw-c-pavilion',door:'games',order:61,
- sub:()=>lgList().map(g=>g.name).concat(['Mistake Detective','Kodesh Quest and Torah Games']).join(', '), show:()=>K.on()&&(lgList().length>0||mdOk()||kqOk()), open:gOpen});
+ sub:()=>lgList().map(g=>g.name).concat(dashOk()?['Midbar Dash']:[]).concat(['Mistake Detective','Kodesh Quest and Torah Games']).join(', '), show:()=>K.on()&&(dashOk()||lgList().length>0||mdOk()||kqOk()), open:gOpen});
 K.place({id:'kq',name:'Kodesh Quest',world:'c',icon:icon('ycw-ic-kodesh','📜'),scene:'ycw-c-pavilion',door:'games',order:63,show:()=>K.on()&&kqOk(),open:()=>kqOpen(undefined,true)});   /* SHK.go opens it as asked (a teacher's open door, the staff Games list) */
 K.place({id:'blockbuilders',name:'Block Builders',world:'c',icon:icon('ycw-ic-blocks','🧱'),scene:'ycw-c-workshop',door:'blockbuilders',order:64,show:()=>K.on()&&bbOk(),open:()=>bbOpen(true)});
 K.place({id:'chumashlab',name:'Chumash & Timeline Lab',world:'c',icon:icon('ycw-ic-lab','📜'),scene:'ycw-c-workshop',door:'chumashlab',order:65,show:()=>K.on()&&clOk(),open:()=>clOpen(true)});

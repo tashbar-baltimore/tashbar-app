@@ -1,0 +1,3 @@
+{ "name": "midbar-3d-camp", "private": true, "version": "0.1.0",
+  "description": "Midbar 3D: his camp (a self-contained module the game plugs in; not built by the site)",
+  "dependencies": { "esbuild": "^0.20.2", "three": "0.160.0" } }

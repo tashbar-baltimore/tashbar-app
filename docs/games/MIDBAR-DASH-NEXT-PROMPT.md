@@ -1,0 +1,63 @@
+# MIDBAR DASH — part 2: make it a high-end game, then finish it (paste everything below the line into a new Claude Code session on tashbar-app)
+
+---
+
+You are taking over **Midbar Dash**, the Tashbar Learning app's flagship Kriah running game. Part 1 is built and works. Your job now is to make it look and feel like a **top-tier, glossy, over-the-top exciting mobile game**, then finish it.
+
+## 0. The HoS's words (keep them at the top of your plan; check every screen against them)
+> Original ask: "Reinforce Kriah in a way that will help kids who need special education, have a hard time sitting down, focusing, retention ... an exciting way, a very cutting-edge way. Deeply educational ... The game level of TorahGames.org, but 100 times better: higher quality, higher graphics, better movability. The pictures extraordinary, beautiful. Very fun. Genuinely, authentically teaching, so he remembers it forever."
+>
+> After part 1 (2026-11-30): "I think the graphics can be better ... a much better pictures. It's a great start ... we can do much better. **Over the top, high end, much more glossy, much more exciting.** This is great, but it's still very simple."
+
+"Nicer than before" is not the bar. The bar is: a boy who has played the best mobile runners says "wow". Anything that still looks flat, static or homemade is not done.
+
+## 1. Read first (in this order)
+1. `CLAUDE.md` and `CONTRIBUTING.md` (binding).
+2. `docs/games/midbar-dash.md`: what part 1 built, where everything lives, every HoS decision.
+3. The pull request for part 1: tashbar-baltimore/tashbar-app#925 (label `hold`), branch `claude/stoic-cerf-jtr3ys`. Read its description and look at every screenshot in `docs/screens/midbar-dash/`.
+4. The code: `web/games/midbar-dash/` (`game.js` is the screens and the PixiJS scene, `learn.js` the learning engine, `data.js` all content, `index.html`), `src/MidbarDash.html` (the app's door: the sealed frame, voice bridge, clips, pictures, evidence, saving), `web/games/build-games.js`, `tests/lib/midbardash.js`.
+5. `docs/games/midbar-dash-picture-orders.md` (order 1: what was asked, what arrived, what was used) and the art in `art/pics/dash-*` and `art/originals/dash-*`.
+6. The art rules: `art/README.md`, `docs/HANDOFF-PICS.md`, `art/CATALOG.md`. The button rules: `docs/BUTTON-SYSTEM.md`, `src/UiKit.html`.
+
+**Work on top of the part 1 branch.** If #925 has merged by the time you start, branch from `main`; if not, branch from `claude/stoic-cerf-jtr3ys` and open your pull request against it, or ask the HoS which.
+
+## 2. Already decided (do not ask again)
+- **Recordings:** Rabbi Khaver records the Hebrew sounds **tonight**. Do not wait for them; finish the game first. Build everything so the clips drop in (part 3 below). No computer voice ever says a Hebrew sound, letter, nekuda or syllable (our havara is Litvish).
+- **Cholam says "oh"** (HoS).
+- **Pictures:** the HoS said **do not hold the game for picture checks: use them.** Still look at every picture against the picture rules before it goes in (boys and men only, modest frum dress, no writing, no crosses or other religions' symbols, no non-kosher animals, nothing that gives an answer away), but do not wait for anyone's approval.
+- **Money:** the server pays right answers by its existing rule (`msCheckPay_`); evidence ids are `KRI.DASH.<world>.<item>`. You never add or change an amount. No T$ on staff screens.
+- **K–1:** not shown, not built.
+- **Every rule from part 1 still holds** (they are in `docs/games/midbar-dash.md`, the code comments and the tests): teach before test, errorless first gate, at most 3 new items a run, sound-twins never together, nothing covers the gate or the symbols, one celebration at a time, no red "wrong", buzzers, sad faces or points taken away, every line 12 words or fewer, never the Divine Name, kit buttons only outside the running scene (never restyle the kit), Reduce motion respected, sealed frame (`sandbox="allow-scripts"` only), Close/Escape/leaving the Pavilion/class time remove it, no outside links, 4,000-character save.
+
+## 3. The job, in order
+
+### A. The graphics overhaul ("over the top, high end, glossy") — the main work
+What is simple today, and what "high end" means for each (do all of it; add more):
+1. **The runner.** Today: one run pose with a code "bob". Make: a real **8–10 frame run cycle** per boy (back view), plus lean-left / lean-right frames for lane changes, a jump arc (take-off, air, landing), a stumble, a cheer turning to face us. Motion blur / speed lines at high speed. A soft contact shadow and a dust trail at his feet.
+2. **The path.** Today: a flat sand gradient with dots. Make: a real textured path in true perspective (use `art/pics/dash-path` as a scrolling perspective mesh, or order a better one), lane edges that glow faintly, footprints and pebbles streaming past, roadside props (palms, rocks, tents, canyon boulders) passing by on both sides as separate sprites at depth.
+3. **Depth and light.** Today: 4 still layers. Make: 5–6 parallax layers that really move, animated sky (drifting clouds, sun rays/god rays, a lens glow), heat shimmer, birds are NOT allowed unless kosher and clearly so (prefer none), swaying palms, sparkling oasis water, drifting sand in the canyon. A colour grade per world and per phase (Gold Rush turns the whole world golden).
+4. **The gates.** Today: a still painted gate that slides closer. Make: the gate **rises out of the sand** with dust and a rumble, its panel glows as the sound plays, the right choice **bursts open in gold light** when he runs through, a wrong choice gently crumbles to sand (no red, no "wrong"). The choice plaques become **glossy carved stone/gold plaques** with rim light, not flat cream boxes. The Hebrew stays real type drawn by the game, big and crisp.
+5. **Effects.** Today: dots. Make: real particle systems: gold bursts, sparkles, a combo flame or light trail behind the runner that grows with the combo, a shield ring, collectible light orbs that spin and glow, screen-edge glow on combos, a big Gold Rush entrance (one celebration at a time, never over a gate). Use additive blending; keep counts capped.
+6. **Screens.** Today: kit cards over a picture. Keep the kit buttons exactly as they are (do not restyle the kit), but make everything around them premium: animated title (layers moving, boys breathing/ready to run, the logo drawn as a glossy game title in the scene), the Meet screen as a glowing scroll/stone tablet with the letter carved in light and a trace that leaves a gold trail with sparkles, a level map that is a real animated map (a path that draws itself, markers that glow, his runner standing on his level), and an end screen with Zeidy Shlomo animated and the stars flying in one by one.
+7. **Sound polish** (code-made, no outside music unless licensed and approved): richer layered music per world, a Gold Rush music change, satisfying hit sounds. Still one voice at a time.
+
+**Order new pictures (order 2) the same way as order 1:** by email from this session's Gmail to the HoS's image account (the address is in the session prompt the HoS gives you, never in the repository), a numbered list with file name, use, size and exact prompt, transparent PNG where needed ("fully transparent background, clean soft edges, nothing behind it" — order 1's cut-outs had red/yellow fringes; clean them when converting). Ask for the art that code cannot make well: run-cycle sheets (8–10 frames, back view, each boy, the same scale and the same ground line in every frame), lean frames, glossy plaques (stone, gold, glowing), separate roadside props, cloud and god-ray layers, a Zeidy wave cycle, the effects sheet again (order 1's #18 was a REDO), an animated-map set. Every prompt ends with the defensive line from order 1 (in `docs/games/midbar-dash-picture-orders.md`). Log what arrives (LIVE / REDO and why). Into `art/` with catalog rows in the same pull request (≤1,100 px wide, ≤200 KB per file: slice wide art; originals ≤1.5 MB).
+
+**Performance is part of "high end".** It must still run smoothly on a school Chromebook (Celeron, 4 GB): 50+ fps while running (aim 60), playable in under 8 s on first open, under 150 MB, nothing running after Close. PixiJS 7 legacy is in `vendor/`: use WebGL filters and batching where the GPU is real, and keep the canvas fallback (part 1 switches to canvas when WebGL is software and lowers resolution there; part 1 measured 60 fps at full speed and 36 fps with the CPU slowed 4× in a browser with no graphics chip). Use sprite atlases, cap particles, pool objects, and **measure before and after** (`tools/screens/chromebook-speed.js` for the home; a slowed-CPU measurement of the game itself). Reduce motion: effects calm, no shake, no flashing.
+
+### B. Finish the game (each its own pull request unless they are tiny)
+1. **The recordings pipeline (ready before tonight):** a tool that takes the rabbi's 4 recordings (one per part, about 2 seconds of quiet between items), cuts them at the silences, checks the count against `docs/games/midbar-dash-recordings.md` (204 clips; file names there), trims, normalizes, and writes small mono MP3s to `art/sounds/md-*.mp3` with catalog rows. Then a world turns on by setting `CLIPS_READY` in `data.js` **and** `TL_DASH_CLIPS` in `src/MidbarDash.html` (the test checks they match and that every clip exists). The reply will come to the account the list was sent from (developer2); if this session cannot read that inbox, say so at once and ask the HoS to forward the 4 recordings. Listen to every clip; ask again for any unclear one.
+2. **A real Chromebook check** of speed and the first-open time (part 1 could only measure in a test browser).
+3. **The rebbe's staff view** (inside the existing staff screens, no T$): each boy's world and level, what he has strong / is learning / keeps missing, Focus Mode on or off, and the staff switch to turn Focus Mode on for a boy (`st.dashFocus`, already read by the game).
+4. **Assigning it as a day's work:** plug into today's list (`tests/lib/dailyplan.js`, `src/ClassMode.html`, `src/ClassesBucket.js`); a finished run counts. Do not build a second system.
+5. **Worlds 3–6** (one pull request each) on the same engine: Blending Bridge (Slide-and-blend runs on the stepping stones, Builder words), Tricky Dunes (Beat gates: beats only from the rebbe-checked Litvish data in `src/K1LettersUI.html`, never computed), Siddur Springs (phrase streams, only the app's existing safe tefillah texts), Chumash Camp (meaning gates from `src/Chumash.js`, the Gold Shoresh Gate). Each world adds its content to `data.js`, its proof rows (`node tools/midbar-dash-proof.js`), its recording list (sent the same way), its pictures, and its tests.
+
+## 4. How to check and ship (same as part 1)
+- **Look at it as a boy** at 1366×768 and 390 px wide, whole runs: a strong reader, a boy who struggles (misses, the same item twice, Focus Mode, "the next day"), and class time (it must stay shut). Screenshots of every screen in `docs/screens/midbar-dash/` and in the pull request, plus a short screen recording of a full run. Say plainly what the boy sees and feels; if you did not look at something, say so.
+- **A fresh reviewer** (a subagent that did not build it) scores 1–5: fun, teaches for real, right for special ed, **beauty**, smoothness, calm and clear, every answer right, picture rules, speed. **Beauty and fun must reach 5** for this part; anything below 4 is fixed first. A separate fresh reviewer re-checks every answer and sound-twin whenever content changes.
+- Tests: `tests/lib/midbardash.js` must stay green and grow with each feature; run single checks locally, GitHub's `test` check is the gate. Never a draft pull request. Keep `hold` until the HoS has looked; tell him in one line how to look and that removing `hold` sends it live.
+- After anything merges, check it really is live. A short CHANGE note in the Drive HQ LOG for anything that goes live.
+- Report to the HoS short and plain, with pictures. Ask only real decisions.
+
+## 5. Never
+Copy anything from TorahGames.org or any other game (names, art, levels, look, sounds); let a computer voice say a Hebrew sound; pair sound-twins; guess a beat, nekuda or meaning; write the Divine Name; show an answer in a picture; show red "wrong", a sad face, a buzzer, "game over" or points taken away; cover the gate or the symbols; draw your own buttons outside the running scene or restyle the kit; trap him (Close always works); slow the home or lessons; leave anything running after Close; use real student names, codes or data; add a money amount or put T$ on a staff screen; deploy by hand; write the image account's address, or the rabbi's, into the repository.

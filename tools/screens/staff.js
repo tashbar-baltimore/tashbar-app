@@ -24,12 +24,15 @@ function school() {
   const boys = names.map((n, i) => ['MADEUP' + String(i + 1).padStart(2, '0'), 'Made-up ' + n, String(8100 + i), 'grade ' + (3 + (i % 4))]);
   const roster = bk.tabs.MS_Roster.rows; boys.forEach((b, i) => { const row = roster[0].map(() => ''); row[0] = b[0]; row[1] = b[1]; row[5] = 'ss' + i; row[6] = H('ss' + i, b[2]); row[7] = true; row[8] = b[3]; roster.push(row); });
   const day = 864e5, m = d => ({ m: true, at: Date.now() - d * day, first: true, stars: 3 }), SK = [['MATH.OPS.L05.03', 'MATH.OPS.L05.04', 'READ.VOC.L05.06'], ['MATH.OPS.L05.03'], ['READ.VOC.L05.06', 'MATH.OPS.L05.04']];
+  const DASH = [{ sum: { w: 'Aleph-Beis Oasis', lv: 'Kaf to Mem', stars: 2 }, it: { alef: [4, 0, 1, 0, 1], beis: [3, 0, 1, 1, 1], gimmel: [2, 0, 1, 0, 1], daled: [1, 0, 1, 2, 1], hei: [3, 0, 1, 0, 1], vav: [1, 0, 1, 3, 1], zayin: [0, 0, -1, 0, 1] }, cur: 'W1.3' },
+    { sum: { w: 'Nekudos Canyon', lv: 'Patach', stars: 1 }, it: { 'n.kometz': [3, 0, 1, 0, 1], 'n.patach': [1, 0, 1, 2, 1], 'beis.kometz': [2, 0, 1, 0, 1], 'mem.patach': [0, 0, 1, 1, 1] }, cur: 'W2.2', fm: 1 },
+    { sum: { w: 'Aleph-Beis Oasis', lv: 'Aleph to Hei', stars: 0 }, it: { alef: [1, 0, 1, 0, 1], beis: [0, 0, -1, 2, 1] }, cur: 'W1.1' }];   /* Midbar Dash progress for the rebbe's view (made-up) */
   /* Teach (2026-12-01): a few made-up Grade 3 Math skills, mastered long ago (so Reports does not change), being worked on, or stuck (4 misses) */
   const T3 = [{ 'MATH.PV.L04.01': 'm', 'MATH.OPS.L04.04': 'm', 'MATH.OPS.L04.05': 'w' }, { 'MATH.PV.L04.01': 'm', 'MATH.OPS.L04.04': 'w' }, { 'MATH.PV.L04.01': 'm', 'MATH.OPS.L04.04': 's' }, { 'MATH.PV.L04.01': 'm' }, { 'MATH.OPS.L04.04': 'm', 'MATH.OPS.L04.05': 'w' }];
   boys.forEach((b, i) => { const sk = {}, fails = {}; (SK[i] || []).forEach((id, j) => sk[id] = m(j + 1));
     Object.entries(T3[i] || {}).forEach(([id, v]) => { if (v === 'm') sk[id] = m(40); else sk[id] = { m: false, at: Date.now() - 2 * day }; if (v === 's') fails[id] = 4; });
     const writing = i === 0 ? { 'WRIT.PARA.L05.06': { text: 'Made-up paragraph: The park near my house has tall trees, a big slide and a bench where my zeidy sits. In the summer we go after Mincha.', status: 'pending', at: Date.now() - 3600e3 } } : {};   /* his written work (pictures only) */
-    bk.tabs.MS_State.rows.push([b[0], JSON.stringify({ id: b[0], skills: sk, fails, writing }), new Date(), 1]); });   /* a few made-up steps climbed this week, so Reports has something to show */
+    bk.tabs.MS_State.rows.push([b[0], JSON.stringify(Object.assign({ id: b[0], skills: sk, fails, writing }, DASH[i] ? { dash: Object.assign({ v: 1, lv: {}, rn: 'ari', pl: 1, n: 3 }, DASH[i]) } : {})), new Date(), 1]); });   /* a few made-up steps climbed this week, so Reports has something to show */
   const tok = (t, id, name, role) => vm.runInContext("CacheService.getScriptCache().put('ms_tok_" + t + "', JSON.stringify({role:'staff',sid:null,pid:null,staff:null,who:{id:'" + id + "',name:'" + name + "',role:'" + role + "'}}), 600000)", rt.ctx);
   tok('st-head', 'STH', 'Made-up Head', 'head'); tok('st-t1', 'STT1', 'Made-up Teacher', 'teacher');
   /* one made-up Block Builders workbook page, so Workbook pages has something to show (pictures only) */
@@ -63,7 +66,7 @@ function school() {
     });
     const pg = await ctx.newPage(); const errs = []; pg.on('pageerror', e => errs.push(String(e)));
     await pg.exposeFunction('__srv', (fn, a) => { try { const v = S.rt.call(fn, JSON.parse(a)); return JSON.stringify({ v: v === undefined ? null : v }); } catch (e) { return JSON.stringify({ e: String(e && e.message || e) }); } });
-    await pg.route('**/*', r => { const u = r.request().url(); if (u === 'http://app.test/') return r.fulfill({ contentType: 'text/html', body: page }); if (/\/vendor\//.test(u)) return r.fulfill({ body: '' }); return r.abort(); });
+    await pg.route('**/*', r => { const u = r.request().url(); if (u === 'http://app.test/') return r.fulfill({ contentType: 'text/html', body: page }); if (/\/vendor\//.test(u)) return r.fulfill({ body: '' }); if (/\/games\/midbar-dash\/data\.js/.test(u)) return r.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(path.join(ROOT, 'web', 'games', 'midbar-dash', 'data.js')) }); return r.abort(); });
     await pg.goto('http://app.test/'); await pg.waitForTimeout(5000);
     /* STAFFKIT=file.js: a look to try, run in the page after it opens (pictures only; nothing in the app changes) */
     if (process.env.STAFFKIT) { await pg.evaluate(fs.readFileSync(process.env.STAFFKIT, 'utf8')); await pg.waitForTimeout(600); }
@@ -98,6 +101,8 @@ function school() {
     for (const a of ['students','today','curriculum','reports','school']) if (steps.includes(a)) { await click('#sh-top [data-sh=area][data-v=' + a + ']'); await pg.waitForTimeout(1500); await shot(a); if (a === 'curriculum') { await click('#wt [data-wt=sk]'); await pg.evaluate(() => { const d = document.querySelector('#wt .wt-det'); if (d) d.scrollIntoView({ block: 'center' }); }); await shot(a + '-skill'); } await pg.evaluate(() => window.scrollTo(0, 900)); await shot(a + '-2'); await pg.evaluate(() => window.scrollTo(0, 0)); }
     if (steps.includes('cls')) { await click('#sh-top [data-sh=area][data-v=students]'); await pg.waitForTimeout(1200); await click('[data-scv=cls]'); await pg.waitForTimeout(2500); await shot('cls'); await click('[data-scv=boys]'); }   /* Students → Classes (Moshe 2026-12-01) */
     if (steps.includes('me')) { await click('#sh-top [data-sh=me]'); await pg.waitForTimeout(1500); await shot('me'); await click('#sh-top [data-sh=area][data-v=today]'); }   /* My profile (Moshe 2026-12-01) */
+    if (steps.includes('md')) { await pg.evaluate(() => { const b = document.createElement('button'); b.setAttribute('data-tool', String(TL_PORTAL.kit.toolIx('btn:mds-btn'))); b.hidden = true; document.getElementById('tp').appendChild(b); b.click(); b.remove(); }); await pg.waitForTimeout(1500); await shot('md'); await click('[data-mds=focus]'); await pg.waitForTimeout(800); await shot('md-focus');
+      await click('[data-mds=close]'); }   /* Midbar Dash, the rebbe's view (Teachers › Track progress) */
     if (steps.includes('famall')) { await click('#sh-top [data-sh=area][data-v=school]'); await pg.waitForTimeout(800); await click('[data-sh=do][data-k=famall]'); await shot('famall'); await pg.evaluate(() => { const d = document.getElementById('sh-dlg'); if (d) d.remove(); }); }
     /* run:<key> opens one staff tool (a key of the A list in src/StaffHome.html: msg, staff, famall, store, canteen, classes, now, wk, gs, lkt ...) the way its card does, pictures it, then closes it */
     for (const s of steps.filter(x => /^run:/.test(x))) { const k = s.slice(4); await click('#sh-top [data-sh=area][data-v=today]'); await pg.evaluate(k => window.SH && window.SH.run(k), k); await pg.waitForTimeout(1800); await shot('run-' + k);

@@ -49,6 +49,10 @@ function staticChecks() {
   try { const a = require('./lib/art.js')(); a.fails.forEach(fail); a.oks.forEach(ok); } catch (e) { fail('art library check crashed: ' + String(e).slice(0, 200)); }
   /* CSS FONT SHORTHAND (gap A4, issue #402): no "font:<size> inherit", which the browser drops */
   try { const cf = require('./lib/cssfont.js')(); cf.fails.forEach(fail); cf.oks.forEach(ok); } catch (e) { fail('CSS font check crashed: ' + String(e).slice(0, 200)); }
+  /* MIDBAR DASH (HoS 2026-11-30): the Kriah game's content, learning engine, sealed frame and files (tests/lib/midbardash.js) */
+  try { const md = require('./lib/midbardash.js')(); md.fails.forEach(fail); md.oks.forEach(ok); } catch (e) { fail('Midbar Dash check crashed: ' + String(e).slice(0, 200)); }
+  /* MIDBAR DASH 3D (HoS 2026-12-01): its files, the shared learning engine (identical copies), the build up to date (tests/lib/midbar3d.js) */
+  try { const m3 = require('./lib/midbar3d.js').source(); m3.fails.forEach(fail); m3.oks.forEach(ok); } catch (e) { fail('Midbar Dash 3D check crashed: ' + String(e).slice(0, 200)); }
   /* LESSON DATA FILES (B1b): a listed lesson must be in the data file it names (two PRs once shared a file name and 6 lessons vanished) */
   try { const cd = require('./lib/corefiles.js')(); cd.fails.forEach(fail); cd.oks.forEach(ok); } catch (e) { fail('lesson data files check crashed: ' + String(e).slice(0, 200)); }
   try { const uf = require('./lib/unitfiles.js')(); uf.fails.forEach(fail); uf.oks.forEach(ok); } catch (e) { fail('unit files check crashed: ' + String(e).slice(0, 200)); }
@@ -227,6 +231,7 @@ async function kidTests(browser) {
       try { const sr = await require('./lib/' + f).page(pg, km.map); sr.fails.forEach(fail); sr.oks.forEach(ok); } catch (e) { fail('new shell test ' + f + ' crashed: ' + String(e && e.stack || e).slice(0, 300)); }
     }
     try { const yp = await require('./lib/classesbucket.js').page(pg); yp.fails.forEach(fail); yp.oks.forEach(ok); } catch (e) { fail('your classes & bucket page test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
+    try { const md = await require('./lib/midbardash.js').page(pg, km.map); md.fails.forEach(fail); md.oks.forEach(ok); } catch (e) { fail('Midbar Dash page test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   }
   catch (e) { fail('map home test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   /* CORE GROWTH (tests/lib/core.js, job T): every core lesson reached the page, no clash with an existing lesson */
@@ -310,6 +315,7 @@ async function staffTests(browser) {
       await pg.waitForTimeout(2000); errs.forEach(e => fail('kid page (quick lane): ' + e)); await ctx.close(); }
     catch (e) { fail('quick lane sign-in check crashed: ' + String(e && e.stack || e).slice(0, 400)); }
     await browser.close();
+    try { const m3 = await require('./lib/midbar3d.js').play(); m3.fails.forEach(fail); m3.oks.forEach(ok); } catch (e) { fail('Midbar Dash 3D play test crashed: ' + String(e && e.stack || e).slice(0, 300)); }   /* a web/games change takes the quick lane */
     console.log('\nQUICK LANE: lessons and staff pages not played (this change touches only web/, tools/, docs/ and art/)');
     console.log(fails.length ? '\n' + fails.length + ' FAILURE(S)' : '\nALL TESTS PASSED'); process.exit(fails.length ? 1 : 0);
   } else if (process.env.LANE) { console.log('FAIL  LANE must be "keser", "quick" or not set (got "' + process.env.LANE + '")'); process.exit(1); }
@@ -323,6 +329,7 @@ async function staffTests(browser) {
   catch (e) { fail('canteen test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   try { const w = await require('./lib/writtenwork.js')(); w.fails.forEach(fail); if (!w.fails.length) ok('written work in the staff portal: a teacher sees what he handed in and approves it; a boy cannot'); }
   catch (e) { fail('written work test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
+  if (PART.k === 0) { try { const m3 = await require('./lib/midbar3d.js').play(); m3.fails.forEach(fail); m3.oks.forEach(ok); } catch (e) { fail('Midbar Dash 3D play test crashed: ' + String(e && e.stack || e).slice(0, 300)); } }   /* the 3D game played by a made-up boy (one machine only) */
   try { const sl = await require('./lib/saveload.js')(); sl.fails.forEach(fail); sl.oks.forEach(ok); }   /* a class saving lessons at once: no "busy" (MS_State/MS_Evidence row-merge) */
   catch (e) { fail('class saving test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   try { const cs = require('./lib/core.js').server(); cs.fails.forEach(fail); cs.oks.forEach(ok); } catch (e) { fail('core skills check crashed: ' + String(e).slice(0, 200)); }   /* CORE GROWTH: the one way to add a skill (src/CoreSkills.js) */

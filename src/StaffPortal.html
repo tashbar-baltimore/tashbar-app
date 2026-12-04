@@ -237,6 +237,7 @@
  ['teachers','Track progress','Forgot a skill','Mastered, then missed in review.','All staff','page:slip'],
  ['teachers','Track progress','Where boys get stuck','The questions boys miss most.','All staff','page:stuck'],
  ['teachers','Track progress','Games gap map','Each boy’s levels in the learning games (mastered, working, stuck) and the class’s most-missed items this week.','All staff','page:gapmap'],
+ ['teachers','Track progress','Midbar Dash','Each boy’s Kriah run: his level, the sounds he has strong, is learning and keeps missing. Turn on Calm run.','All staff','btn:mds-btn'],
  ['teachers','Track progress','Lesson problem reports','Problems reported in lessons.','All staff','page:probrep'],
  ['teachers','Encourage','Stars and certificates','The month’s stars; print certificates.','All staff','page:stars'],
  ['teachers','Encourage','Tashbar Points','Daily sign-off: attendance, work, middos.','All staff','go:so=1'],
@@ -369,6 +370,7 @@
   if(how==='info'){ P.tool=i; P.toolSec=t[0]; go('tool'); return; }
   if(how.indexOf('play:')===0){ P.menu=null; nav(); play(how.slice(5)); return; }
   if(how.indexOf('go:')===0){ var u=(me().appUrl||location.origin+'/'), x=document.createElement('a'); x.href=u+(u.indexOf('?')<0?'?':'&')+how.slice(3); document.body.appendChild(x); x.click(); x.remove(); return; }   /* its own page (Tashbar Points ?so=1, the canteen kiosk ?canteen=1), not the classic screen; FireLinks.html carries the sign-in */
+  if(how.indexOf('btn:')===0){ var bt=document.getElementById(how.slice(4)); if(bt) bt.click(); return; }   /* a tool with its own window (Midbar Dash's rebbe's view, src/MidbarDashStaff.html) */
   if(how.indexOf('page:')===0){ go(how.slice(5)); if(how==='page:calendar') loadCal(); if(how==='page:boys') loadBoys(); if(how==='page:addboy'){ P.add={name:'',grade:'',code:''}; render(); } if(how==='page:class') loadClass(); if(how==='page:replies') loadReplies(); if(how==='page:assign') loadAssign(); var pg=PAGES[how.slice(5)]; if(pg&&pg.load) pg.load(); return; }
   }
  function showPortal(){ $('tp').style.display='flex'; P.shown=true; document.documentElement.classList.add('tp-on'); render(); }

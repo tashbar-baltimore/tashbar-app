@@ -1,0 +1,69 @@
+<script>
+/* MIDBAR DASH, the rebbe's view (HoS 2026-11-30; docs/games/midbar-dash.md). Staff portal → Teachers › Track progress → "Midbar Dash" (StaffPortal.html presses
+   the hidden #mds-btn). One row per boy the staff member may see: his world, level and stars; the sounds he has strong, is still learning and
+   keeps missing; and the Calm run switch (Focus Mode: he walks, each gate waits for him, 2 choices, no Gold Rush). Calls dashClass / dashSetFocus
+   (MidbarDashServer.js). The sounds' letters and names come from the game's own content file (/games/midbar-dash/data.js), so they always match the game.
+   No money on this screen. No double slash in this file. */
+(function(){
+ if(window.MDS) return;
+ const Z=window.MDS={data:null,err:'',open:false,busy:{}};
+ const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function call(fn){ const a=[].slice.call(arguments,1); return new Promise((ok,no)=>{ try{ google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn].apply(null,a); }catch(e){ no(e); } }); }
+ function tok(){ try{ if(typeof S!=='undefined'&&S&&S.token) return S.token; }catch(e){} try{ const t=JSON.parse(sessionStorage.getItem('tl-session')||'null'); return t&&t.token||''; }catch(e){ return ''; } }
+ /* the game's content (letters, nekudos, syllables): loaded once, only when this screen opens */
+ let DP=null;
+ function js(src){ return new Promise(ok=>{ const s=document.createElement('script'); s.src=src; s.onload=()=>ok(true); s.onerror=()=>ok(false); document.head.appendChild(s); }); }
+ /* data.js then learn.js (the game's own engine reads his compact save, folded levels included) */
+ function data(){ if(window.MD_DATA&&window.MD_LEARN) return Promise.resolve(window.MD_DATA); if(DP) return DP; DP=js('/games/midbar-dash/data.js').then(()=>window.MD_DATA?js('/games/midbar-dash/learn.js'):false).then(()=>window.MD_DATA||null); return DP; }
+ function css(){ if(document.getElementById('mds-css')) return; const s=document.createElement('style'); s.id='mds-css'; s.textContent=`
+#mds{position:fixed;inset:0;z-index:99980;background:#f3f5f9;color:#1d2433;font:15px/1.4 'Nunito','Segoe UI',system-ui,sans-serif;display:flex;flex-direction:column}
+#mds *{box-sizing:border-box} #mds button{font:inherit;cursor:pointer;color:inherit}
+.mds-top{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#1d2433;color:#fff}
+.mds-top b{flex:1;font-size:18px}
+.mds-x{border:0;background:rgba(255,255,255,.15);color:#fff!important;border-radius:10px;padding:8px 14px;font-weight:800}
+.mds-body{flex:1;overflow:auto;padding:14px}
+.mds-lead{color:#5b6475;margin:0 0 10px;max-width:900px}
+.mds-t{width:100%;border-collapse:separate;border-spacing:0 6px}
+.mds-t th{font-size:12px;color:#5b6475;text-align:left;font-weight:800;padding:0 8px}
+.mds-t td{background:#fff;padding:8px;vertical-align:top}
+.mds-t td:first-child{border-radius:12px 0 0 12px;font-weight:800;white-space:nowrap}
+.mds-t td:last-child{border-radius:0 12px 12px 0}
+.mds-he{font-family:'Frank Ruhl Libre','Noto Serif Hebrew','Times New Roman',serif;font-size:22px;direction:rtl;unicode-bidi:isolate;display:inline-block;margin:0 3px;padding:0 6px;border-radius:8px}
+.mds-s .mds-he{background:#cdeed9}.mds-l .mds-he{background:#fff2c6}.mds-m .mds-he{background:#ffe0d6}
+.mds-n{color:#5b6475;font-size:12px}
+.mds-f{border:1.5px solid #cfd5e0;background:#fff;border-radius:999px;padding:6px 12px;font-weight:800;white-space:nowrap}
+.mds-f.on{background:#1d2433;color:#fff!important;border-color:#1d2433}
+.mds-key{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#5b6475;margin:6px 0 10px}.mds-key i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px}
+`; document.head.appendChild(s); }
+ function root(){ let r=document.getElementById('mds'); if(!r){ r=document.createElement('div'); r.id='mds'; document.body.appendChild(r); } return r; }
+ /* strong: strength 3 or more (right on two different days); keeps missing: missed 2 times or more and not strong yet; learning: met, not strong */
+ function groups(it,p){ const g={s:[],l:[],m:[]}, LE=window.MD_LEARN, D=window.MD_DATA;
+   if(LE&&D&&p){ let P=null; try{ P=LE.load(p); }catch(e){} if(P){ D.order.forEach(id=>{ const x=LE.st(P,id); if(!x.met) return; if(x.s>=3) g.s.push(id); else if(x.miss>=2) g.m.push(id); else g.l.push(id); }); return g; } }
+   Object.keys(it||{}).forEach(id=>{ const a=it[id]; if(!Array.isArray(a)) return; const s=a[0]|0, miss=a[3]|0, met=a.length>4?a[4]|0:1; if(!met) return;
+   if(s>=3) g.s.push(id); else if(miss>=2) g.m.push(id); else g.l.push(id); }); return g; }
+ function chip(D,id){ const it=D&&D.items&&D.items[id]; if(!it) return `<span class="mds-n">${E(id)}</span>`; return `<span class="mds-he" title="${E(it.name)}">${E(it.he)}</span>`; }
+ function chips(D,ids,max){ if(!ids.length) return '<span class="mds-n">none</span>'; return ids.slice(0,max).map(id=>chip(D,id)).join('')+(ids.length>max?` <span class="mds-n">+${ids.length-max} more</span>`:''); }
+ function board(){ const D=Z.data, MD=Z.md;
+  let h=`<p class="mds-lead">Midbar Dash, the Kriah running game: each boy's world, level and stars, and the sounds he has strong, is still learning and keeps missing. Turn on <b>Calm run</b> for a boy who needs it: he walks, each gate waits for him, he gets 2 choices and no Gold Rush. The learning is the same.</p>`;
+  h+=`<div class="mds-key"><span><i style="background:#cdeed9"></i>strong (right on two different days)</span><span><i style="background:#fff2c6"></i>still learning</span><span><i style="background:#ffe0d6"></i>keeps missing (2 misses or more)</span></div>`;
+  if(Z.err) return h+`<p>Could not load: ${E(Z.err)}</p>`; if(!D) return h+'<p>Loading…</p>';
+  if(!D.boys.length) return h+'<p>No boys to show.</p>';
+  const rows=D.boys.slice().sort((a,b)=>(b.started-a.started)||String(a.name).localeCompare(String(b.name)));
+  h+=`<div style="overflow:auto"><table class="mds-t"><tr><th>Boy</th><th>World and level</th><th>Strong</th><th>Still learning</th><th>Keeps missing</th><th>Calm run</th></tr>`+rows.map(b=>{ const g=groups(b.it,b.p);
+   const lv=b.started?(b.sum?`${E(b.sum.w)} · ${E(b.sum.lv)} <span class="mds-n">${b.sum.stars?'★'.repeat(b.sum.stars):'no stars yet'}</span>`:'<span class="mds-n">started</span>'):'<span class="mds-n">not started</span>';
+   const f=b.focus, busy=Z.busy[b.id];
+   return `<tr><td>${E(b.name)}</td><td>${lv}${b.self&&!f?'<div class="mds-n">chose Calm run himself</div>':''}</td><td class="mds-s">${g.s.length?`<span class="mds-n">${g.s.length}</span> `:''}${chips(MD,g.s,8)}</td><td class="mds-l">${chips(MD,g.l,10)}</td><td class="mds-m">${chips(MD,g.m,10)}</td>
+    <td><button type="button" class="mds-f${f?' on':''}" data-mds="focus" data-s="${E(b.id)}" aria-pressed="${f}"${busy?' disabled':''}>${busy?'Saving…':f?'On':'Off'}</button></td></tr>`; }).join('')+`</table></div>`;
+  return h; }
+ function draw(){ css(); root().innerHTML=`<div class="mds-top"><b>🏃 Midbar Dash</b><button type="button" class="mds-x" data-mds="close">✕ Close</button></div><div class="mds-body">${board()}</div>`; }
+ Z.show=function(){ Z.open=true; draw(); Promise.all([call('dashClass',tok()),data()]).then(([r,md])=>{ Z.md=md; Z.data=r&&r.ok?r:{boys:[]}; Z.err=''; if(Z.open) draw(); }).catch(e=>{ Z.err=String(e&&e.message||e); if(Z.open) draw(); }); };
+ document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('[data-mds],#mds-btn'); if(!t) return;
+  if(t.id==='mds-btn'){ Z.show(); return; } const a=t.dataset.mds;
+  if(a==='close'){ Z.open=false; const r=document.getElementById('mds'); if(r) r.remove(); return; }
+  if(a==='focus'){ const sid=t.dataset.s, b=(Z.data&&Z.data.boys||[]).find(x=>x.id===sid); if(!b||Z.busy[sid]) return; const on=!b.focus; Z.busy[sid]=1; draw();
+   call('dashSetFocus',tok(),sid,on).then(r=>{ b.focus=!!(r&&r.focus); delete Z.busy[sid]; if(Z.open) draw(); }).catch(err=>{ delete Z.busy[sid]; Z.err=String(err&&err.message||err); if(Z.open) draw(); }); }
+ });
+ function addBtn(){ if(document.getElementById('mds-btn')||!document.body) return; const b=document.createElement('button'); b.type='button'; b.id='mds-btn'; b.hidden=true; b.textContent='Midbar Dash'; document.body.appendChild(b); }
+ if(document.body) addBtn(); else document.addEventListener('DOMContentLoaded',addBtn);
+})();
+</script>

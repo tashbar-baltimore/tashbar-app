@@ -1,0 +1,10 @@
+{
+  "name": "midbar-3d-build",
+  "private": true,
+  "description": "Builds web/games/midbar-3d/ (Midbar Dash 3D) with esbuild; three.js is bundled into game.js. See docs/games/midbar-3d.md.",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "esbuild": "0.20.2",
+    "three": "0.160.0"
+  }
+}

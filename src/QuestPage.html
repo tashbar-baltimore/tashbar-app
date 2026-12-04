@@ -1683,6 +1683,7 @@ const ev=svUnstash(st.id).concat(SRV.pendingEv.splice(0));
 SRV.states[st.id]=clone(st);
 run('msSave',token,st.id,clone(st),ev,bank).then(r=>{
 if(r&&typeof r.balance==='number'){ st.balance=r.balance; if(Array.isArray(r.ledger)) st.ledger=r.ledger; SRV.states[st.id]=clone(st); }
+if(r&&typeof r.dashFocus==='boolean'){ st.dashFocus=r.dashFocus; }
 SVQ.att=0; SVQ.busy=false; cbs.forEach(cb=>{ try{ cb(r); }catch(e){ console.error(e); } });
 if(SVQ.dirty&&SVQ.st===st&&SRV.token===token) svGo();
 }).catch(e=>{
