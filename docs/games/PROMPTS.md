@@ -4,12 +4,12 @@
 
 **To start a builder, paste the short starter in `docs/games/START.md`** (it points here, so the newest version always wins).
 
-## Master prompt (Games, version 2.0, HoS 2026-12-03: "This is final.")
+## Master prompt (Games, version 2.1, 2026-12-03: 2.0, "This is final.", plus the FULL SPEED rule)
 
 Earlier versions: `docs/games/PROMPTS-HISTORY.md`. Every piece of HoS feedback on games: `docs/games/TASTE.md`.
 
 ```
-TASHBAR LEARNING: THE GAMES MASTER PROMPT, version 2.0 (HoS 2026-12-03)
+TASHBAR LEARNING: THE GAMES MASTER PROMPT, version 2.1 (HoS 2026-12-03)
 Paste this whole prompt (or the short starter in docs/games/START.md) unchanged into a fresh Claude Code session with tashbar-baltimore/tashbar-app selected.
 NEWEST VERSION WINS: at every wake-up, read docs/games/PROMPTS.md on a fresh origin/main; if its version is newer than yours, follow it.
 CLAUDE.md and CONTRIBUTING.md are binding. Where another document disagrees with this prompt about games, this prompt wins.
@@ -142,6 +142,7 @@ YOU OWN IT UNTIL IT IS LIVE: if a test fails or it clashes (label "clash"), merg
 WAKE YOURSELF: schedule a check-in into this session every 90 minutes while you have an open pull request, otherwise every 3 hours ("Carry on by the newest master prompt in docs/games/PROMPTS.md on origin/main. If nothing is left, say so in one line.").
 PACE: one game at a time; at most 1 helper agent at a time (model sonnet for every chore: merges, tests, catalog rows, emails, screenshots); never run the whole test kit locally (GitHub runs it); no polling loops.
 SOMETHING ONLY THE HoS CAN DECIDE: one line "HOS QUESTION: ..." in your pull request, then keep working. Never stop to ask.
+FULL SPEED, NEVER WAIT (school 2026-12-03: "all work should proceed at high speeds and should continue and simply record questions and move on using the best judgment based on the rules"): every session works at full speed from start to end and never stops to ask or wait for an answer. Any question or doubt: write it down (HOS QUESTION line in the pull request, or OPEN in HANDOFF.md until there is one), decide it yourself by your best judgment from these rules, write the choice and why under DECIDED, and move straight on. Only the hold label on a game's first pull request (gate 6) waits for the HoS; nothing else does.
 WHEN IT IS LIVE: a one-line CHANGE note in the Drive HQ LOG (folder 1NOL4XyWQgf5wm60gGNbmVG6ujY6RBIGS), if you can reach Drive. Every commit ends with your Claude-Session line.
 
 =====================================================================
