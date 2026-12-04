@@ -57,7 +57,11 @@ const types={'.html':'text/html','.js':'text/javascript','.json':'application/js
   await frame.locator('body').click({position:{x:10,y:75}}); await p.keyboard.press('ArrowRight');
   await frame.getByText(/Page 2 of/).waitFor();
   await p.clock.fastForward(4*60*1000);
+  await p.evaluate(()=>{window.readerTestActivity=false;document.addEventListener('tashbar-reader-active',()=>{window.readerTestActivity=true;},{once:true});});
   await frame.getByRole('button',{name:'Bookmark page'}).click();
+  // The iframe's postMessage arrives asynchronously. Advance the parent clock
+  // only after the real reader interaction has been received by the app.
+  await p.waitForFunction(()=>window.readerTestActivity===true);
   await p.clock.fastForward(2*60*1000); assert.ok(await p.evaluate(()=>!!A.st));
   await p.clock.fastForward(4*60*1000); await p.waitForFunction(()=>A.st===null&&A.view==='signin');
   assert.equal(await p.locator('#shk-student-reader').count(),0);

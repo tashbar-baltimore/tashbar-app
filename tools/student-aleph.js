@@ -97,7 +97,7 @@ function buildShelf(dest,hasAleph){
     const t=out.find(t=>t.id===id);
     if(!t||t.source!=='original'||t.kind!=='story'||!t.pages.length)throw new Error('Not an eligible school original: '+id);
     const book='story'+(j+1), filenames=t.pages.map((_,i)=>book+'-p'+(i+1)+'.html');
-    cards.push('<section><h2>'+esc(t.title)+'</h2><p>'+esc(t.grade==='K'?'Early reader':'Grade '+t.grade)+' · Short story</p><a class="button" href="'+filenames[0]+'" data-book-resume="'+book+'">Open book</a></section>');
+    cards.push('<section><h2>'+esc(t.title)+'</h2><p>'+esc((t.grade==='K'||t.grade===0)?'Early reader':'Grade '+t.grade)+' · Short story</p><a class="button" href="'+filenames[0]+'" data-book-resume="'+book+'">Open book</a></section>');
     for(const [i,pg] of t.pages.entries()){
       const body=pg.map(p=>'<p dir="auto">'+(p.who?'<strong>'+esc(p.who)+'</strong> ':'' )+esc(p.s.join(' '))+'</p>').join('');
       fs.writeFileSync(path.join(dest,filenames[i]),page(t.title,false,leafHeader('Short story',i+1,t.pages.length)+'<h1>'+esc(t.title)+'</h1><article class="story">'+body+'</article>'+turns(filenames[i-1],filenames[i+1],'./'),'leaf'));
