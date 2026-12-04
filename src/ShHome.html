@@ -80,7 +80,7 @@ function css(){ if(document.getElementById('sh-home-css')) return; const s=docum
 #sh-home .sh-world-utilities{display:flex;flex-wrap:wrap;gap:5px;padding-top:4px;border-top:1px solid #d9cdb5}
 #sh-home .sh-world-utilities button{font-size:12px;padding:4px 9px}
 #sh-home .sh-world-checklist{list-style:none;padding:0;margin:0;font-size:14px}
-#sh-home .sh-world-checklist li{display:flex;gap:10px;padding:7px 0;border-top:1px solid #decfb8}
+#sh-home .sh-world-checklist li.sh-stone{display:flex;flex-direction:row;align-items:baseline;text-align:left;width:auto;gap:10px;padding:7px 0;border-top:1px solid #decfb8}
 #sh-home .sh-world-plan-title{margin:9px 0 4px;font-weight:800}
 #sh-home .sh-world-status{min-width:74px;font-weight:800;color:#51416d}
 #sh-home .sh-world-note{margin-top:8px}
@@ -124,35 +124,33 @@ function helloHTML(){ const nm0=String((A.st&&A.st.name)||'').trim().split(/\s+/
 const DOOR={map:'Learn',bank:'Money',profile:'Me'};
 function stone(x){ return `<span class="sh-stone s-${x.st}" title="${esc(x.t||'')}"><i aria-hidden="true">${x.st==='done'?'✓':esc(x.ic||'⭐')}</i><small>${esc(x.st==='now'?'Now':x.t||'')}</small></span>`; }
 /* Keep one actual recommendation and the same Start action. Other destinations keep their real doors. */
-function worldDoor(id,label,sub){
+function worldDoor(id,label,sub,primary){
  if(!SHK.shown(id)) return '';
  const t=SHK.placeTag(id);
- return t?'<button class="sh-world-door" type="button" '+t.attrs+'><b>'+esc(label||t.label)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</button>':'';
+ return t?'<button class="tlk tlk-tile sh-world-door'+(primary?' shk-tile':'')+'" type="button" '+t.attrs+'><b>'+esc(label||t.label)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</button>':'';
 }
 function worldLinks(Q){
- const groups=[['Learn & build',['map','library','passport','workshop','blockbuilders','chumashlab']],
-  ['Play & explore',['games','kq','arena','city','olamhaba','trophies']],
-  ['Everyday tools',['canteen','store','bank','profile','music','talk']]];
+ const groups=[['Learn & build',['library','passport','workshop','blockbuilders','chumashlab']],
+  ['Play & explore',['games','kq','arena','olamhaba']],
+  ['Everyday tools',['canteen','store']]];
  const directory=groups.map(([name,ids])=>{const doors=ids.map(id=>worldDoor(id)).join('');return doors?'<section><h3>'+esc(name)+'</h3>'+doors+'</section>':'';}).join('');
  return '<section class="sh-world-surface" aria-label="Student destinations"><h2>Go somewhere</h2><nav class="sh-world-primary" aria-label="Other ways to learn">'+
- (SHK.shown('map')?'<button class="sh-world-door" type="button" data-shpilot="lessons"><b>Lessons</b><small>Choose a lesson</small></button>':'')+
- worldDoor('library','Library','Read a book')+worldDoor('games','Practice games','Practice a skill')+worldDoor('arena','Chavrusa Arena','Learn with a partner')+
+ worldDoor('map','Learn','Choose a lesson or a book',true)+worldDoor('bank','Money','See what you have',true)+worldDoor('profile','Me','Your profile',true)+worldDoor('city','Play','Visit the Golden City',true)+
  '</nav><details class="sh-world-directory"><summary>All tools</summary><div class="sh-world-groups">'+directory+
- (SHK.shown('map')&&typeof SHK.trail==='function'?'<button class="sh-world-door" type="button" data-shpilot="practice">Explore skills</button>':'')+
- '</div></details><nav class="sh-world-utilities" aria-label="Student utilities">'+
- ['music','profile','talk','bank'].map(id=>worldDoor(id,id==='profile'?'Me':id==='bank'?'Money':null)).join('')+'</nav></section>';
+ (SHK.shown('map')?Q.quiet('Find a lesson','data-shpilot="lessons"','sh-world-door'):'')+(SHK.shown('map')&&typeof SHK.trail==='function'?Q.quiet('Explore skills','data-shpilot="practice"','sh-world-door'):'')+
+ '</div></details><nav class="sh-world-utilities" aria-label="Student utilities">'+['music','talk'].map(id=>worldDoor(id)).join('')+'</nav></section>';
 }
 function pilotDay(Q,D){
  const now=D.now&&D.now.id?D.now:null, progress=D.stones.length?(D.open?'Today’s plan is done':D.done+' of '+D.total+' done'):'';
  const current=now?'<div class="sh-daynow">'+(D.badge||'')+'<div class="sh-dtx"><small>'+esc(D.open?'Keep learning':now.subj||'Recommended lesson')+'</small><h2>'+esc(now.name)+'</h2></div><span class="sh-go">'+Q.main('Start','data-shnow="'+esc(now.id)+'"')+'</span></div>':
   '<p class="sh-dline">No lesson is recommended yet. You can choose one below.</p>';
- const rows=D.stones.map(x=>'<li><span class="sh-world-status">'+({done:'Done',now:'Up next',next:'Later',wait:'Not ready'}[x.st]||'')+'</span><span>'+esc(x.t||'Activity')+'</span></li>');
- const picks=D.picks.length?'<div class="sh-picks"><small>From '+esc(D.picks[0].by)+'</small>'+D.picks.map(p=>'<button type="button" class="sh-world-door" data-shnow="'+esc(p.id)+'">'+esc(p.name)+'</button>').join('')+'</div>':'';
+ const rows=D.stones.map(x=>'<li class="sh-stone"><span class="sh-world-status">'+({done:'Done',now:'Up next',next:'Later',wait:'Not ready'}[x.st]||'')+'</span><span>'+esc(x.t||'Activity')+'</span></li>');
+ const picks=D.picks.length?'<div class="sh-picks"><small>From '+esc(D.picks[0].by)+'</small>'+D.picks.map(p=>'<button type="button" class="tlk tlk-quiet sh-world-door" data-shnow="'+esc(p.id)+'">'+esc(p.name)+'</button>').join('')+'</div>':'';
  const head=rows.length?'<p class="sh-world-plan-title">'+esc(D.list?'Required today':'Today’s plan')+(progress?' · '+esc(progress):'')+'</p>':'';
  const checklist=head+(rows.length?'<ul class="sh-world-checklist">'+rows.slice(0,2).join('')+'</ul>':'');
  const details=rows.length>2||picks?'<details class="sh-day-details"><summary>'+esc(rows.length>2?'See the full plan':'Teacher picks')+'</summary>'+(rows.length>2?'<ul class="sh-world-checklist">'+rows.slice(2).join('')+'</ul>':'')+picks+'</details>':'';
  return '<section class="sh-day sh-pilot" aria-label="My day"><p class="sh-dhead">My Day</p>'+current+checklist+details+'</section>'+worldLinks(Q)+
-  (D.notes?'<button class="sh-world-door sh-world-note" type="button" data-shrebbe="1">From my rebbe ('+Number(D.notes)+')</button>':'')+
+  (D.notes?'<button class="tlk tlk-quiet sh-world-door sh-world-note" type="button" data-shrebbe="1">From my rebbe ('+Number(D.notes)+')</button>':'')+
   ((typeof SHK.crewCard==='function'&&SHK.crewCard())||'');
 }
 function dayHTML(Q,T){ const D=typeof SHK.day==='function'?SHK.day():null; if(!D) return '';
