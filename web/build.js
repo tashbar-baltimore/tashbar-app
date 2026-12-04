@@ -75,6 +75,8 @@ async function call(fn, args) {
     }
     else console.log('Code Aleph reader: no checkout of code-aleph (no key yet), skipped');
   } catch (e) { console.warn('Code Aleph reader skipped: ' + e.message); }
+  { const n = require('../tools/student-aleph.js').buildShelf(path.join(OUT, 'read', 'library'), fs.existsSync(path.join(OUT, 'read', 'code-aleph', 'index.html')));
+    console.log('Tashbar student shelves: ' + n + ' books'); }
   /* THE LIBRARY (HoS 2026-12-03: "all the things that were created that can have a dual usage and can be identified independently ...
      put in a library by itself"): /explore/library/, every book and story, lesson, plan, picture, sound, teacher guide and game, each to
      open on its own. Built by tools/library.js after the pictures and the Code Aleph reader (it links what they serve). */
