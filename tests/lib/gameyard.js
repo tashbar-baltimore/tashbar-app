@@ -102,4 +102,96 @@ function server() {
   if (!fails.length) oks.push('builders\' yard: chapter 1 levels on the ladder in order; refusals and masters right');
   return { fails, oks };
 }
-module.exports = { server };
+/* page(pg): a made-up Grade 3 boy opens The Builders' Yard (src/GameYardUI.html) at 1366 and 390 px on a pretend server: the story with one gold
+   button and the yard's world; then a round of every level (its own input: pegs, the slip pad, tiles, line-up), where each screen fits, has at
+   most one gold button and How to do it with steps and an example; a miss shows the right load drawn place by place; the build pegs never show
+   a numeral; and a whole B1 round of 20 loads ends with the gate's course and a "Next time" line. Returns { fails, oks }. */
+function freshView() {
+  const rt = createRuntime({ store: { books: {}, props: {} } });
+  return JSON.parse(vm.runInContext('(function(){ var G = GC_GAMES.yard; G.id = "yard"; var v = gcView_(G, { lv: {}, days: {}, boss: {} }, "TEST-GY3", 3, "2026-12-08"); v.today = { cents: 0, cap: 2500, rounds: 0, ms: 0 }; return JSON.stringify(v); })()', rt.ctx));
+}
+async function page(pg) {
+  const fails = [], oks = [], view = freshView();
+  for (const vp of [{ width: 1366, height: 768 }, { width: 390, height: 844 }]) {
+    await pg.setViewportSize(vp); const at = 'builders yard page ' + vp.width + 'px: ';
+    const r = await pg.evaluate(async (V0) => {
+      const out = { bad: [], levels: [] }, bad = m => out.bad.push(m), sleep = ms => new Promise(x => setTimeout(x, ms)), Q = s => document.querySelector(s);
+      if (!window.TLGAME || !TLGAME.has('yard')) { bad('GameYardUI.html did not load (the yard game is missing)'); return out; }
+      if (['MATH.PV.L03.02', 'MATH.PV.L03.03', 'MATH.PV.L03.01', 'MATH.PV.L03.04'].some(k => TLGAME.gameFor && TLGAME.gameFor(k) !== 'yard')) bad('the four Grade 2 place-value lessons must offer The Builders’ Yard on their Done screen');
+      const KEEP = { st: A.st, view: A.view, tok: SRV.token, run: window.google.script.run };
+      const V = JSON.parse(JSON.stringify(V0)), orig = KEEP.run;
+      const chain = (okf, nof) => new Proxy({}, { get(_, k) { if (k === 'withSuccessHandler') return f => chain(f, nof); if (k === 'withFailureHandler') return f => chain(okf, f); if (k === 'withUserObject') return () => chain(okf, nof);
+        return (...a) => setTimeout(() => {
+          if (k === 'gcMine') return okf && okf(JSON.parse(JSON.stringify(V)));
+          if (k === 'gcStart') return okf && okf({ ok: true, id: 'ytest' + Math.random().toString(36).slice(2, 10) });
+          if (k === 'gcSave') return okf && okf({ ok: true, paid: [], cents: 0, qualified: true, newBest: false, best: 5000, mastered: [], cur: V.cur, levels: V.levels, today: V.today, boss: {}, masteredSkills: [] });
+          return orig.withSuccessHandler(okf).withFailureHandler(nof)[k](...a); }, 20); } });
+      window.google.script.run = chain(null, null);
+      const tap = sel => { const b = Q('#tlg ' + sel); if (!b) return false; b.click(); return true; };
+      const golds = () => document.querySelectorAll('#tlg .tlk-main').length;
+      const fits = (sel, what) => { const e = Q(sel); if (!e) return bad(what + ' is missing'); const b = e.getBoundingClientRect(); if (b.left < -1 || b.right > innerWidth + 1 || b.top < -1 || b.bottom > innerHeight + 1) bad(what + ' does not fit the screen (' + Math.round(b.left) + ',' + Math.round(b.top) + ' to ' + Math.round(b.right) + ',' + Math.round(b.bottom) + ')'); };
+      const waitFor = async (fn, ms) => { const t = Date.now(); while (Date.now() - t < (ms || 4000)) { if (fn()) return true; await sleep(40); } return false; };
+      const playing = () => TLGAME.state() && TLGAME.state().round && !TLGAME.state().round.lock && TLGAME.state().screen === 'play';
+      /* answer the item on screen the way a boy does, right (or with a wrong answer) */
+      const answer = (R, right) => {
+        const a = String(R.item.a);
+        if (R.input === 'build') { const n = right ? Number(a) : Number(a) + (Number(a) % 10 === 9 ? -1 : 1), d = [Math.floor(n / 100), Math.floor(n / 10) % 10, n % 10];
+          d.forEach((x, i) => tap('[data-tlg="bd"][data-bd="' + i + '"][data-bn="' + x + '"]')); return tap('[data-tlg="bd"][data-bd="ok"]'); }
+        if (R.input === 'order') { const want = right ? a.split(', ') : a.split(', ').reverse(); want.forEach(w => tap('[data-tlg="o"][data-o="' + R.order.indexOf(w) + '"]')); return true; }
+        if (R.input === 'choices') { const c = right ? a : R.choices.filter(x => x !== a)[0]; return tap('[data-tlg="c"][data-c="' + R.choices.indexOf(c) + '"]'); }
+        const t = right ? a : String(Number(a) + 1); t.split('').forEach(ch => tap('[data-tlg="k"][data-k="' + ch + '"]')); if (TLGAME.state().round && !TLGAME.state().round.lock) tap('[data-tlg="k"][data-k="ok"]'); return true;
+      };
+      const INPUT = { B1: 'build', B2: 'pad', B3: 'choices', B4: 'choices', E1: 'choices', E2: 'pad', E3: 'pad', C1: 'choices', C2: 'order', J1: 'pad', J2: 'pad', J3: 'pad', J4: 'choices' };
+      try {
+        SRV.token = 't'; A.st = loadStudent({ id: 'TEST-GY3', name: 'Made-up Boy' }); A.st.grade = 3; A.st.skills = {}; A.st.balance = 5; A.view = 'hub';
+        V.placed = true;
+        for (const lv of Object.keys(INPUT)) {
+          V.cur = lv; V.levels.forEach(l => { l.state = l.id === lv ? 'working' : (Object.keys(INPUT).indexOf(l.id) < Object.keys(INPUT).indexOf(lv) ? 'mastered' : 'new'); });
+          if (!TLGAME.open('yard', { from: 'test' })) { bad('TLGAME.open must open The Builders’ Yard for a Grade 3 boy (' + lv + ')'); break; }
+          if (lv === 'B1') {
+            if (!(await waitFor(() => Q('#tlg [data-tlg="go"]') || Q('#tlg [data-tlg="play"]')))) bad('the story opening did not show');
+            if (Q('#tlg [data-tlg="go"]')) { if (!/new quarter/.test(Q('#tlg').innerText)) bad('the opening tells the yard’s story (the new quarter)'); if (golds() !== 1) bad('the opening has exactly one gold button (got ' + golds() + ')'); }
+            if (!Q('#tlg canvas')) bad('the yard’s world (a canvas) is missing');
+          }
+          if (Q('#tlg [data-tlg="go"]')) tap('[data-tlg="go"]');
+          if (!(await waitFor(() => Q('#tlg [data-tlg="play"]'), 4000))) { bad(lv + ': the map with its Build button did not show'); TLGAME.close(); continue; }
+          if (golds() !== 1) bad(lv + ': the map has exactly one gold button (got ' + golds() + ')');
+          tap('[data-tlg="play"]'); if (!(await waitFor(playing, 4000))) { bad(lv + ': the round did not start'); TLGAME.close(); continue; }
+          let R = TLGAME.state().round;
+          if (R.item.lv === lv && R.input !== INPUT[lv]) bad(lv + ': its answer input must be ' + INPUT[lv] + ' (got ' + R.input + ')');
+          fits('#tlg .tlg-card', lv + ' question card'); fits('#tlg .tlg-pad', lv + ' answer controls');
+          if (golds() > 1) bad(lv + ': the play screen has at most one gold button (got ' + golds() + ')');
+          if (document.documentElement.scrollWidth > innerWidth + 1) bad(lv + ': the game makes the page scroll sideways');
+          if (R.input === 'build' && /\d/.test(Q('#tlg .tlg-pad').innerText)) bad(lv + ': the build pegs must never show a numeral (got "' + Q('#tlg .tlg-pad').innerText.replace(/\s+/g, ' ').slice(0, 80) + '")');
+          tap('[data-tlg="how"]'); await waitFor(() => Q('#tlg .tlg-steps'));
+          if (document.querySelectorAll('#tlg .tlg-steps li').length < 2 || !Q('#tlg .tlg-ex') || Q('#tlg .tlg-ex').innerText.trim().length < 8) bad(lv + ': How to do it gives 2+ steps and a worked example');
+          tap('[data-tlg="unhow"]'); await waitFor(playing);
+          R = TLGAME.state().round; answer(R, false);
+          if (!(await waitFor(() => Q('#tlg .tlg-why svg, #tlg .tlg-why .tly-line'), 1500))) bad(lv + ': a miss must show the right load (a picture) or the right line-up');
+          await sleep(2400);
+          let n = 0, guard = 0;
+          while (TLGAME.state() && TLGAME.state().round && guard++ < (lv === 'B1' ? 40 : 3)) {
+            if (!(await waitFor(playing, 4000))) break; R = TLGAME.state().round;
+            if (!R.item.a || R.item.a === 'null') { bad(lv + ': an item with no answer ' + JSON.stringify(R.item.d)); break; }
+            if (R.input === 'choices' && R.choices.indexOf(String(R.item.a)) < 0) bad(lv + ': the right tile is missing for ' + JSON.stringify(R.item.d));
+            if (R.input === 'choices' && new Set(R.choices).size !== R.choices.length) bad(lv + ': two tiles are the same for ' + JSON.stringify(R.item.d));
+            answer(R, true); n++; await sleep(330);
+          }
+          out.levels.push(lv + ':' + n);
+          if (lv === 'B1') {
+            if (!(await waitFor(() => /loads?|course/i.test((Q('#tlg .tlg-panel') || {}).innerText || ''), 6000))) bad('B1: the end card must name the loads sent and the gate’s course');
+            else if (!/Next time:/.test(Q('#tlg .tlg-panel').innerText)) bad('B1: the end card says "Next time: ..."');
+          }
+          TLGAME.close(); await sleep(120);
+        }
+      } catch (e) { bad('crashed: ' + String(e && e.stack || e).slice(0, 300)); }
+      try { TLGAME.close(); } catch (e) {}
+      A.st = KEEP.st; A.view = KEEP.view; SRV.token = KEEP.tok; window.google.script.run = KEEP.run;
+      return out;
+    }, view);
+    r.bad.forEach(m => fails.push(at + m));
+    if (!r.bad.length) oks.push(at + 'every level plays with its own input (' + r.levels.join(' ') + '), one gold button, How to do it, a miss drawn place by place, no numeral on the pegs, the end card');
+  }
+  return { fails, oks };
+}
+module.exports = { server, page };

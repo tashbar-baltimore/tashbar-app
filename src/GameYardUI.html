@@ -1,0 +1,301 @@
+<script>
+/* GameYardUI.html: THE BUILDERS' YARD, the boy's page of the place-value game (Games Sprint row G-E5, design docs/games/designs/G-E5.md;
+   server side src/GameYard.js). He runs the yard's dispatch: he BUILDS THE LOAD (slabs = hundreds, beams = tens, blocks = ones) and WRITES
+   THE SLIP; every right load is lifted onto the Stone Gate, one course stone per answer, so the gate grows from his own count.
+   Chapter 1, The Stone Yard, climbs the Grade 2 place-value rungs in ladder order (B1-B4, E1-E3, C1-C2, J1-J4).
+   The inputs are the core's (docs/games/CORE-API.md): build (pegs per place, never a numeral), the pad (the slip, written freely, so 47 for
+   "4 hundreds and 7 ones" is possible), choices (place names, loads, signs, jumps, the stretched parts) and order (line up four loads).
+   The world is the game kit's stage (src/GameKitStage.html, TLStage): a slab is 100 small blocks and a beam 10, drawn as ONE batch of
+   blocks, so the base-ten picture is exact and cheap. A miss shows WHY as a drawing of the right load, place by place. */
+(function () {
+  if (!window.TLGAME || !window.TLGAME.register) return;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = rnd(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function dig(n) { n = Number(n); return [Math.floor(n / 100), Math.floor(n / 10) % 10, n % 10]; }
+  var PLACE = ['hundreds', 'tens', 'ones'], ONE = ['hundred', 'ten', 'one'], WORTH = [100, 10, 1];
+  var PIECE = ['slab', 'beam', 'block'], PIECES = ['slabs', 'beams', 'blocks'];
+  var OPS = { B1: 'build', B2: 'place', B3: 'which', B4: 'has', E1: 'stretch', E2: 'part', E3: 'join', C1: 'cmp', C2: 'order', J1: 'jump', J2: 'jump', J3: 'jump', J4: 'hop' };
+  function opOf(lv) { return OPS[lv] || ''; }
+  /* numbers in words, for the voice ("nine hundred eighty-seven") */
+  var U1 = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+  var T1 = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+  function words(n) { n = Number(n); if (n < 20) return U1[n]; if (n < 100) return T1[Math.floor(n / 10)] + (n % 10 ? '-' + U1[n % 10] : '');
+    return U1[Math.floor(n / 100)] + ' hundred' + (n % 100 ? ' ' + words(n % 100) : ''); }
+  function count(n, i) { return n + ' ' + (n === 1 ? ONE[i] : PLACE[i]); }
+  function parts(n) { var d = dig(n); return d.map(function (x, i) { return x * WORTH[i]; }).filter(function (x) { return x; }); }
+  function partsText(n) { return parts(n).join(' + '); }
+  function jumpText(k) { return (k > 0 ? '+' : '-') + Math.abs(k); }
+
+  /* the ONE right answer, the same rule as the server (src/GameYard.js); the server re-checks every one */
+  function answer(lv, d) {
+    var op = opOf(lv && lv.id ? lv.id : lv); if (!op || !d || !d.length) return null;
+    var a = Number(d[0]), b = Number(d[1]), c = Number(d[2]);
+    if (op === 'build') return String(a);
+    if (op === 'place' || op === 'join') return String(a * 100 + b * 10 + c);
+    if (op === 'which') return PLACE[b] || null;
+    if (op === 'has') { var hit = [d[2], d[3], d[4]].filter(function (x) { return dig(x)[a] === b; }); return hit.length === 1 ? String(hit[0]) : null; }
+    if (op === 'stretch') return partsText(a);
+    if (op === 'hop') { var k = b - a; return [1, -1, 10, -10, 100, -100].indexOf(k) < 0 ? null : jumpText(k); }
+    if (op === 'part') return String(dig(a)[b] * WORTH[b]);
+    if (op === 'cmp') return a < b ? '<' : a > b ? '>' : '=';
+    if (op === 'order') return d.map(Number).slice().sort(function (x, y) { return x - y; }).join(', ');
+    if (op === 'jump') return String(a + b);
+    return null;
+  }
+  /* the number the yard's proof load is: what goes up on the hoist after a right answer */
+  function proofOf(it) {
+    var op = opOf(it.lv), d = it.d;
+    if (op === 'build' || op === 'place' || op === 'join' || op === 'jump') return Number(answer(it.lv, d));
+    if (op === 'has') return Number(answer(it.lv, d));
+    if (op === 'cmp') return Math.max(d[0], d[1]);
+    if (op === 'order') return Math.max.apply(null, d);
+    if (op === 'hop') return Number(d[1]);
+    return Number(d[0]);
+  }
+
+  /* ---------- the inputs ---------- */
+  function inputFor(it) { var op = opOf(it.lv); return op === 'build' ? 'build' : op === 'order' ? 'order' : op === 'which' || op === 'has' || op === 'cmp' || op === 'hop' || op === 'stretch' ? 'choices' : 'pad'; }
+  function build() { return [{ name: 'Slabs', place: 'hundreds', value: 100 }, { name: 'Beams', place: 'tens', value: 10 }, { name: 'Blocks', place: 'ones', value: 1 }]; }
+  function order(it) { return it.d.map(String); }
+  function stretchChoices(n) {
+    var d = dig(n), right = partsText(n), o = [right];
+    var add = function (list) { var s = list.filter(function (x) { return x; }).join(' + '); if (s && o.indexOf(s) < 0) o.push(s); };
+    add([d[0], d[1], d[2]]);                                  /* the digits alone: 4 + 4 + 5 */
+    add([d[0] * 100, d[1], d[2] * 10]);                      /* tens and ones swapped: 400 + 4 + 50 */
+    add([d[0] * 10, d[1] * 100, d[2]]);                      /* hundreds and tens swapped: 40 + 400 + 5 */
+    add([d[0] * 100, d[1] * 100, d[2]]);                     /* the tens worth hundreds: 400 + 400 + 5 */
+    add([d[0] * 1000, d[1] * 10, d[2]]);                     /* one 0 too many: 4000 + 40 + 5 */
+    return shuffle(o.slice(0, 4));
+  }
+  function hopChoices(it) {
+    var k = Number(it.d[1]) - Number(it.d[0]), s = k > 0 ? 1 : -1, m = Math.abs(k), o = [jumpText(k), jumpText(-k)];
+    [100, 10, 1].forEach(function (x) { if (x !== m) o.push(jumpText(s * x)); });
+    return shuffle(o);
+  }
+  function choices(it) {
+    var op = opOf(it.lv), d = it.d;
+    if (op === 'which') return PLACE.slice();
+    if (op === 'has') return [d[2], d[3], d[4]].map(String);
+    if (op === 'cmp') return ['<', '>', '='];
+    if (op === 'hop') return hopChoices(it);
+    if (op === 'stretch') return stretchChoices(d[0]);
+    return [];
+  }
+
+  /* ---------- the question card ---------- */
+  function lit(n, p) { return String(n).split('').map(function (c, i) { return i === p ? '<mark class="tly-lit">' + c + '</mark>' : c; }).join(''); }
+  function placeWords(d, quiet0) { var ps = [0, 1, 2].map(function (i) { return count(d[i], i); }); if (quiet0) ps = ps.filter(function (x, i) { return d[i]; });
+    return ps.length > 2 ? ps.slice(0, -1).join(', ') + ' and ' + ps[ps.length - 1] : ps.join(' and '); }
+  function show(it) {
+    var op = opOf(it.lv), d = it.d, n = Number(d[0]);
+    if (op === 'build') {
+      if (d[1]) return { html: '<span class="tly-ear" aria-label="Listen to the order">Listen: build what you hear</span>{in}', say: 'Build ' + words(n) + '.', tag: 'Spoken order' };
+      return { html: 'Build <b>' + n + '</b>{in}', say: 'Build ' + words(n) + '.', tag: 'Order' };
+    }
+    if (op === 'place') return { html: placeWords(d, !!d[3]) + ' = {in}', say: 'Write the number for ' + placeWords(d, !!d[3]) + '.', tag: 'Write the slip', long: true };
+    if (op === 'which') return { html: 'In <b>' + lit(n, d[1]) + '</b>, the bright ' + String(n).charAt(d[1]) + ' is in which place?{in}', say: 'In ' + words(n) + ', which place is the ' + String(n).charAt(d[1]) + ' in?', tag: 'Which place?', long: true };
+    if (op === 'has') return { html: 'Which load has <b>' + d[1] + '</b> in the <b>' + PLACE[d[0]] + '</b>?{in}', say: 'Which load has ' + d[1] + ' in the ' + PLACE[d[0]] + ' place?', tag: 'Find the place' };
+    if (op === 'stretch') return { html: 'Stretch <b>' + n + '</b> into its parts.{in}', say: 'Stretch ' + words(n) + ' into hundreds, tens and ones.', tag: 'Stretch it' };
+    if (op === 'part') { var ps = String(n).split('').map(function (c, i) { return i === d[1] ? '{in}' : String(Number(c) * WORTH[i]); }).filter(function (x) { return x !== '0'; });
+      return { html: '<b>' + n + '</b> = ' + ps.join(' + '), say: words(n) + ' is ' + ps.map(function (x) { return x === '{in}' ? 'what' : words(x); }).join(' plus ') + '?', tag: 'The missing part' }; }
+    if (op === 'join') { var js = [d[0] * 100, d[1] * 10, d[2]].filter(function (x) { return x; }); return { html: js.join(' + ') + ' = {in}', say: js.map(words).join(' plus ') + ' makes what number?', tag: 'Squeeze it back' }; }
+    if (op === 'cmp') return { html: '<b>' + d[0] + '</b> {in} <b>' + d[1] + '</b>', say: 'Is ' + words(d[0]) + ' less than, more than, or the same as ' + words(d[1]) + '?', tag: 'Compare the loads' };
+    if (op === 'order') return { html: 'Line up the loads, smallest first.{in}', say: 'Tap the loads from smallest to biggest.', tag: 'Line them up' };
+    if (op === 'jump') { var k = Number(d[1]); return { html: '<b>' + n + '</b> ' + (k > 0 ? '+' : '−') + ' ' + Math.abs(k) + ' = {in}', say: words(n) + (k > 0 ? ' plus ' : ' minus ') + words(Math.abs(k)) + '?', tag: Math.abs(k) + (k > 0 ? ' more' : ' less') }; }
+    if (op === 'hop') return { html: 'The lift went from <b>' + d[0] + '</b> to <b>' + d[1] + '</b>. Which jump?{in}', say: 'The lift went from ' + words(d[0]) + ' to ' + words(d[1]) + '. Which jump was it?', tag: 'Which jump?', long: true };
+    return { text: String(d.join(' ')), say: '' };
+  }
+  function missSay(it) {
+    var op = opOf(it.lv), d = it.d, a = answer(it.lv, d);
+    if (op === 'build' || op === 'place' || op === 'join') return a + ' is ' + placeWords(dig(a)) + '.';
+    if (op === 'which') return 'The ' + String(d[0]).charAt(d[1]) + ' is in the ' + a + ' place.';
+    if (op === 'has') return a + ' has ' + d[1] + ' in the ' + PLACE[d[0]] + '.';
+    if (op === 'stretch') return d[0] + ' is ' + a.replace(/\+/g, 'plus') + '.';
+    if (op === 'part') return 'The missing part is ' + a + '.';
+    if (op === 'cmp') return d[0] + (a === '<' ? ' is less than ' : a === '>' ? ' is more than ' : ' is the same as ') + d[1] + '.';
+    if (op === 'order') return 'Smallest first: ' + a + '.';
+    if (op === 'jump') return d[0] + (d[1] > 0 ? ' plus ' : ' minus ') + Math.abs(d[1]) + ' is ' + a + '.';
+    if (op === 'hop') return 'It was ' + a.replace('+', 'plus ').replace('-', 'minus ') + '.';
+    return '';
+  }
+
+  /* ---------- How to do it: 2-3 steps for THIS kind, and a worked example on other numbers ---------- */
+  var HOW = {
+    build: [['Find the hundreds digit. Tap that many slabs.', 'Then the tens digit: that many beams.', 'Then the ones digit: that many blocks. Press Check.'], 'Build 352: 3 slabs, 5 beams, 2 blocks.'],
+    place: [['Write the hundreds first.', 'Then the tens. No tens? Write 0 to hold the place.', 'Then the ones. Press Check.'], '2 hundreds and 9 ones: 2, then 0 tens, then 9. That is 209.'],
+    which: [['Count the places from the right: ones, tens, hundreds.', 'Find the bright digit. Say its place.'], 'In 736, the 3 is in the tens place.'],
+    has: [['Look at the place it asks for in each load.', 'Find the load with that digit there. Tap it.'], 'Which has 0 tens? 350, 305, 530: 305 has 0 tens.'],
+    stretch: [['Each digit is worth something.', 'Hundreds digit: add two 0s. Tens digit: add one 0. Ones: just the digit.', 'A 0 digit adds nothing. Leave it out.'], '628 = 600 + 20 + 8. And 507 = 500 + 7.'],
+    part: [['Look at the digit in the missing place.', 'Write what it is worth there. A 0 digit is worth 0.'], '573 = 500 + ? + 3. The 7 is in the tens, so ? is 70.'],
+    join: [['Hundreds: write that digit first.', 'Then the tens digit. No tens? Write 0.', 'Then the ones digit. Press Check.'], '300 + 40 + 8 = 348. And 500 + 6 = 506.'],
+    cmp: [['Look at the hundreds first. The bigger hundreds wins.', 'Same hundreds? Look at the tens. Then the ones.', 'The open side of < or > faces the bigger number.'], '418 > 392, because 4 hundreds is more than 3 hundreds.'],
+    order: [['Find the load with the fewest hundreds. Tap it first.', 'Same hundreds? Look at the tens, then the ones.', 'Keep going to the biggest.'], '527, 275, 572, 257: first 257, then 275, 527, 572.'],
+    jump: [['Find the place that moves: 1, 10 or 100.', 'Change only that digit, up or down by one.', 'A 9 going up becomes 0, and the next place goes up.'], '463 + 10 = 473. And 295 + 10 = 305.'],
+    hop: [['Find the digit that changed.', 'Its place tells the size: 1, 10 or 100.', 'Bigger number at the end? It was a plus. Smaller? A minus.'], '624 to 524: the hundreds went down. That was -100.']
+  };
+  function howTo(it) { var h = HOW[opOf(it.lv)] || HOW.build; return { steps: h[0], example: h[1] }; }
+
+  /* ---------- WHY after a miss: the right load, drawn place by place ---------- */
+  function loadSvg(n, mark) {
+    var d = dig(n), x = 4, s = '', u = 6, g = 1, i, j, k;
+    function sq(x0, y0, col) { return '<rect x="' + x0 + '" y="' + y0 + '" width="' + (u - g) + '" height="' + (u - g) + '" fill="' + col + '"/>'; }
+    var cols = ['#e7c27d', '#efd6a0', '#f4e4bf'], edge = ['#8a5a1e', '#8a5a1e', '#8a5a1e'], top = 6, H = 10 * u, groups = [];
+    for (i = 0; i < d[0]; i++) { var t = ''; for (j = 0; j < 10; j++) for (k = 0; k < 10; k++) t += sq(x + k * u, top + j * u, cols[0]); s += '<g>' + t + '<rect x="' + x + '" y="' + top + '" width="' + (10 * u - g) + '" height="' + (H - g) + '" fill="none" stroke="' + edge[0] + '" stroke-width="1.2"/></g>'; x += 10 * u + 4; }
+    groups.push([4, x]); var x1 = x + (d[0] ? 6 : 0); x = x1;
+    for (i = 0; i < d[1]; i++) { var b = ''; for (j = 0; j < 10; j++) b += sq(x, top + j * u, cols[1]); s += b + '<rect x="' + x + '" y="' + top + '" width="' + (u - g) + '" height="' + (H - g) + '" fill="none" stroke="' + edge[1] + '" stroke-width="1.2"/>'; x += u + 3; }
+    groups.push([x1, x]); var x2 = x + (d[1] ? 6 : 0); x = x2;
+    for (i = 0; i < d[2]; i++) { s += sq(x, top + H - u, cols[2]) + '<rect x="' + x + '" y="' + (top + H - u) + '" width="' + (u - g) + '" height="' + (u - g) + '" fill="none" stroke="' + edge[2] + '" stroke-width="1.2"/>'; x += u + 3; }
+    groups.push([x2, x]); var w = Math.max(x + 4, 120), lab = '';
+    [0, 1, 2].forEach(function (p) { var gx = groups[p], cx = d[p] ? (gx[0] + gx[1]) / 2 : gx[0] + 8, on = mark && mark.indexOf(p) >= 0;
+      lab += '<text x="' + cx + '" y="' + (top + H + 15) + '" text-anchor="middle" font-size="12" font-weight="' + (on ? 800 : 600) + '" fill="' + (on ? '#b3460c' : '#3a2a14') + '">' + d[p] + ' ' + (d[p] === 1 ? ONE[p] : PLACE[p]) + '</text>'; });
+    return '<svg class="tly-why" viewBox="0 0 ' + w + ' ' + (top + H + 22) + '" width="' + Math.min(360, w * 1.15) + '" role="img" aria-label="' + esc(n + ': ' + placeWords(d)) + '">' + s + lab + '</svg>';
+  }
+  function why(it) {
+    var op = opOf(it.lv), d = it.d, a = answer(it.lv, d);
+    if (op === 'cmp') return '<div class="tly-pair">' + loadSvg(d[0]) + '<b>' + esc(a) + '</b>' + loadSvg(d[1]) + '</div>';
+    if (op === 'order') return '<div class="tly-line">' + esc(a) + '</div>';
+    if (op === 'jump' || op === 'hop') { var from = Number(d[0]), to = op === 'jump' ? Number(a) : Number(d[1]), ch = [0, 1, 2].filter(function (p) { return dig(from)[p] !== dig(to)[p]; });
+      return '<div class="tly-pair">' + loadSvg(from) + '<b>→</b>' + loadSvg(to, ch) + '</div>'; }
+    if (op === 'which') return loadSvg(d[0], [d[1]]);
+    if (op === 'part') return loadSvg(d[0], [d[1]]);
+    if (op === 'has') return loadSvg(Number(a), [d[0]]);
+    return loadSvg(op === 'stretch' ? d[0] : Number(a));
+  }
+
+  /* ---------- the world: the Builders' Yard on the kit's stage ---------- */
+  var V = null, NEED = 20, MAXB = 999;
+  function chOf(o) { return (o && (o.ch || (o.level && o.level.ch))) || 'c1'; }
+  function want(n) { var d = dig(n); return { h: d[0], t: d[1], o: d[2] }; }
+  function scene3d(S) {
+    var T = S.THREE, sc = S.scene, u = 0.1, slab = 10 * u;
+    S.ground('trail', 160, 6);
+    var road = S.mesh(new T.PlaneGeometry(40, 3.2), 'stone', 16, 1.2, { noShadow: true }); road.rotation.x = -Math.PI / 2; road.position.set(0, 0.01, 2.2); sc.add(road);
+    /* the far hills and the Golden City's wall on them: where this quarter is going */
+    [[-60, -120, 46, 12], [30, -140, 60, 16], [95, -110, 40, 10], [-120, -95, 36, 9]].forEach(function (h) { var m = S.mesh(new T.SphereGeometry(h[2], 32, 12, 0, Math.PI * 2, 0, Math.PI / 2), 'meadow', 8, 3, { noShadow: true }); m.scale.y = h[3] / h[2]; m.position.set(h[0], 0, h[1]); sc.add(m); });
+    var cw = new T.Group(); cw.position.set(20, 12, -132); sc.add(cw);
+    cw.add((function () { var m = S.box(70, 5, 2, 'stone', 3); m.position.y = 2.5; return m; })());
+    [-34, -20, -6, 8, 22, 34].forEach(function (x, i) { var t = S.box(4.4, 9 + (i % 3) * 2, 4.4, 'stone', 3); t.position.set(x, (9 + (i % 3) * 2) / 2, 0); cw.add(t); });
+    [[-12, 4.5], [14, 5.5]].forEach(function (p) { var dm = S.mesh(new T.SphereGeometry(p[1], 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), 'brass', 2, 1); dm.position.set(p[0], 5, -6); cw.add(dm); });
+    /* the Stone Gate: two piers that grow one course stone per right load, the lintel at the end */
+    var gate = new T.Group(); gate.position.set(0, 0, -7); sc.add(gate);
+    var CH = 0.42, piers = [];
+    for (var i = 0; i < NEED; i++) { var side = i % 2 ? 1 : -1, row = Math.floor(i / 2), st = S.box(1.9, CH - 0.03, 1.6, 'stone', 1.2); st.position.set(side * 2.1, CH / 2 + row * CH, 0); st.visible = false; gate.add(st); piers.push(st); }
+    var lintel = S.box(6.2, 0.8, 1.7, 'stone', 1.6); lintel.position.set(0, 10 * CH + 0.4, 0); lintel.visible = false; gate.add(lintel);
+    var scaff = S.box(0.16, 5.4, 0.16, 'wood', 1); scaff.position.set(-3.6, 2.7, 1); gate.add(scaff); var sc2 = scaff.clone(); sc2.position.x = 3.6; gate.add(sc2);
+    var plank = S.box(7.6, 0.14, 0.8, 'wood', 2); plank.position.set(0, 4.3, 1.3); gate.add(plank);
+    /* the treadwheel hoist beside the gate: a mast, a boom and a hook */
+    var mast = S.box(0.3, 7, 0.3, 'wood', 1); mast.position.set(5.6, 3.5, -4.5); sc.add(mast);
+    var boom = S.box(5.2, 0.24, 0.24, 'wood', 2); boom.position.set(3.4, 6.9, -4.5); boom.rotation.z = -0.12; sc.add(boom);
+    var wheel = S.mesh(new T.TorusGeometry(1.4, 0.12, 8, 28), 'wood', 4, 1); wheel.position.set(6.6, 1.5, -4.5); wheel.rotation.y = Math.PI / 2; sc.add(wheel);
+    var rope = S.mesh(new T.CylinderGeometry(0.035, 0.035, 1, 6), 'wood', 1, 4); rope.position.set(1.2, 5, -4.5); sc.add(rope);
+    /* the dispatch awning (canvas over the table) */
+    var aw = S.box(4.2, 0.08, 2.6, 'plaster', 2); aw.position.set(-6.2, 2.7, -1); aw.rotation.z = 0.1; sc.add(aw);
+    [[-8.2, -2.2], [-4.2, -2.2], [-8.2, 0.2], [-4.2, 0.2]].forEach(function (p) { var po = S.box(0.14, 2.8, 0.14, 'wood', 1); po.position.set(p[0], 1.4, p[1]); sc.add(po); });
+    var table = S.box(2.6, 0.12, 1.2, 'wood', 1.5); table.position.set(-6.2, 1, -1); sc.add(table);
+    /* the wagon he loads */
+    var wagon = new T.Group(); wagon.position.set(0, 0, 2.2); sc.add(wagon);
+    var bed = S.box(5.6, 0.22, 1.8, 'wood', 2); bed.position.y = 0.72; wagon.add(bed);
+    [[-2.2, 0.95], [2.2, 0.95], [-2.2, -0.95], [2.2, -0.95]].forEach(function (p) { var wh = S.mesh(new T.CylinderGeometry(0.5, 0.5, 0.12, 20), 'wood', 2, 1); wh.rotation.x = Math.PI / 2; wh.position.set(p[0], 0.5, p[1]); wagon.add(wh); });
+    var load = new T.Group(); load.position.y = 0.83; wagon.add(load);
+    /* every piece is made of small blocks: one instanced batch (a slab = 100, a beam = 10, a block = 1) */
+    var bm = S.mesh(new T.BoxGeometry(u * 0.92, u * 0.92, u * 0.92), 'stone', 0.25, 0.25), blocks = new T.InstancedMesh(bm.geometry, bm.material, MAXB + 20);
+    blocks.castShadow = true; blocks.receiveShadow = true; blocks.count = 0; blocks.frustumCulled = false; load.add(blocks);
+    var dummy = new T.Object3D();
+    function lay(h, t, o) {
+      var n = 0, x0 = -2.55, put = function (x, y, z) { if (n >= MAXB + 20) return; dummy.position.set(x, y, z); dummy.updateMatrix(); blocks.setMatrixAt(n++, dummy.matrix); }, i, j, k;
+      for (i = 0; i < h; i++) for (j = 0; j < 10; j++) for (k = 0; k < 10; k++) put(x0 + i * 0.16 + k * u, u / 2 + j * u, 0.55 - i * 0.12);   /* slabs stand on edge, 10 x 10 face to him, fanned so each shows */
+      var xb = x0 + (h ? 1.15 + h * 0.16 : 0);
+      for (i = 0; i < t; i++) for (j = 0; j < 10; j++) put(xb + i * 0.16, u / 2 + j * u, 0.55);                                                  /* beams stand as poles of 10 */
+      var xo = xb + (t ? t * 0.16 + 0.12 : 0);
+      for (i = 0; i < o; i++) put(xo + i * 0.16, u / 2, 0.55);                                                                                  /* blocks in one row */
+      blocks.count = n; blocks.instanceMatrix.needsUpdate = true;
+    }
+    function frame(dt, t) {
+      var aspect = S.camera.aspect || 1.6, far = aspect < 1 ? 15 : 10.5;
+      S.camera.position.set(0, aspect < 1 ? 4.6 : 3.4, far); S.camera.lookAt(0, aspect < 1 ? 2.4 : 1.9, -2.5);
+      if (V.lift) { var p = Math.min(1, (t - V.lift.t) / (V.reduce ? 0.05 : 0.7)); load.position.y = 0.83 + p * p * 4.5; load.position.z = -p * 6;
+        if (p >= 1) { V.lift = null; load.position.set(0, 0.83, 0); lay(V.b.h, V.b.t, V.b.o); } }
+      if (V.drop) { var q = Math.min(1, (t - V.drop.t) / (V.reduce ? 0.05 : 0.45)), s0 = piers[V.drop.i]; if (s0) { s0.visible = true; s0.position.y = CH / 2 + Math.floor(V.drop.i / 2) * CH + (1 - q) * (1 - q) * 1.6; } if (q >= 1) V.drop = null; }
+      wheel.rotation.x = V.spin; if (!V.reduce) V.spin += dt * (V.lift ? 4 : 0.2);
+      lintel.visible = V.laid >= NEED;
+      S.follow(new T.Vector3(0, 0, 0));
+    }
+    S.onFrame(frame);
+    return {
+      laid: function (k) { for (var i = 0; i < piers.length; i++) { piers[i].visible = i < k; piers[i].position.y = CH / 2 + Math.floor(i / 2) * CH; } },
+      show: function () { lay(V.b.h, V.b.t, V.b.o); }
+    };
+  }
+  function flatFrame(x, w, h) {   /* no 3D or reduce motion: the gate's courses and the wagon's load painted flat */
+    var S = V.S, pat = function (id) { try { return x.createPattern(S.tex(id), 'repeat'); } catch (e) { return '#c9a76e'; } };
+    var gx = w / 2, base = h * 0.6, ch = Math.max(8, h * 0.03), sw = Math.max(40, w * 0.07);
+    x.fillStyle = pat('stone');
+    for (var i = 0; i < Math.min(V.laid, NEED); i++) { var side = i % 2 ? 1 : -1, row = Math.floor(i / 2); x.fillRect(gx + side * sw * 1.15 - sw / 2, base - (row + 1) * ch, sw, ch - 2); }
+    if (V.laid >= NEED) x.fillRect(gx - sw * 1.75, base - 11 * ch, sw * 3.5, ch * 1.4);
+    var cell = Math.max(2, Math.min(5, w / 260)), bx = w * 0.18, by = h * 0.86, b = V.b, k, j;
+    x.fillStyle = pat('wood'); x.fillRect(bx - 10, by, w * 0.64, cell * 3);
+    x.fillStyle = '#e7c27d';
+    for (k = 0; k < b.h; k++) x.fillRect(bx + k * (cell * 11), by - cell * 10, cell * 10 - 1, cell * 10 - 1);
+    var tx = bx + b.h * cell * 11 + cell * 3; for (k = 0; k < b.t; k++) x.fillRect(tx + k * cell * 2, by - cell * 10, cell - 0.5, cell * 10 - 1);
+    var ox = tx + b.t * cell * 2 + cell * 3; for (j = 0; j < b.o; j++) x.fillRect(ox + j * cell * 2, by - cell, cell - 0.5, cell - 0.5);
+  }
+  function makeStage(el) {
+    var my = V; if (!my || !window.TLStage) return;
+    window.TLStage.make(el, { mood: 'day', reduce: my.reduce, flat: my.flat, ground: 'trail', onSlow: function () { if (V === my && V.S && !V.S.flat) { V.flat = true; var old = V.S; V.S = null; V.w = null; old.destroy(); makeStage(el); } } }).then(function (S) {
+      if (V !== my) { S.destroy(); return; }
+      my.S = S;
+      if (S.flat) { S.frame = flatFrame; S.start(); return; }
+      my.w = scene3d(S); my.w.laid(my.laid); my.w.show(); S.start();
+    }, function () {});
+  }
+  function repaint() { if (V && V.S && V.S.flat) V.S.paint(); }
+  var world = {
+    mount: function (el, api) { V = { el: el, laid: 0, need: NEED, b: { h: 0, t: 0, o: 0 }, spin: 0, reduce: !!api.reduce, flat: !!api.flat, lift: null, drop: null }; makeStage(el); },
+    scene: function (o) { if (!V) return; if (o.kind === 'map' || o.kind === 'intro') { V.laid = 0; V.b = { h: 0, t: 0, o: 0 }; if (V.w) { V.w.laid(0); V.w.show(); } } repaint(); },
+    roundStart: function (o) { if (!V) return; V.need = o.mode === 'place' ? 12 : (o.need || NEED); V.laid = 0; V.b = { h: 0, t: 0, o: 0 }; if (V.w) { V.w.laid(0); V.w.show(); } repaint(); void chOf(o); },
+    item: function () { if (!V) return; V.b = { h: 0, t: 0, o: 0 }; if (V.w && !V.lift) V.w.show(); repaint(); },
+    build: function (o) { if (!V) return; var k = ['h', 't', 'o'][o.i]; if (!k) return; V.b[k] = o.n; if (V.w && !V.lift) V.w.show(); repaint(); },
+    answer: function (r) {
+      if (!V) return;
+      if (r.ok) {
+        var w0 = want(proofOf(r.item)); V.b = w0; if (V.w) V.w.show();
+        var t = V.S && V.S.time || 0; V.lift = { t: t }; var i = Math.min(NEED - 1, Math.max(0, (r.stones || V.laid + 1) - 1)); V.laid = Math.max(V.laid, i + 1);
+        if (V.need < NEED) V.laid = Math.min(NEED, Math.round((r.n || V.laid) * NEED / V.need));
+        V.drop = { t: t + (V.reduce ? 0 : 0.35), i: i }; V.b = { h: 0, t: 0, o: 0 };
+      }
+      repaint();
+    },
+    roundEnd: function (s) { if (!V) return; if (s.stones >= s.need || s.bossWon) { V.laid = NEED; if (V.w) V.w.laid(NEED); } repaint(); },
+    destroy: function () { if (V && V.S) V.S.destroy(); V = null; }
+  };
+
+  /* the stones laid are written on top: the course he is building, and its goal */
+  function endLines(sum) {
+    var o = [];
+    if (sum.mode === 'boss') o.push(sum.bossWon ? 'The Stone Gate is raised! The first families can walk in.' : 'The gate needs a few more courses. Try the test again.');
+    else if (sum.stones >= sum.need) o.push('A full course of the Stone Gate is laid: ' + sum.stones + ' loads.');
+    else o.push(sum.stones + ' loads sent to the gate.');
+    var cur = sum.cur && sum.cur.name; if (cur) o.push('Next time: ' + cur + '.');
+    return o;
+  }
+
+  window.TLGAME.register({
+    id: 'yard',
+    name: 'The Builders’ Yard',
+    subj: 'Math', icon: '🧱', blurb: 'Place value: build every load from slabs, beams and blocks',
+    skills: ['MATH.PV.L03.02', 'MATH.PV.L03.03', 'MATH.PV.L03.01', 'MATH.PV.L03.04'],
+    covers: ['MATH.PV.L03.02', 'MATH.PV.L03.03', 'MATH.PV.L03.01', 'MATH.PV.L03.04'],
+    words: { level: 'job', Level: 'Job', levels: 'jobs', unit: 'load', units: 'loads', Units: 'Loads', item: 'order', trail: 'yard', build: 'Build', builds: 'builds', built: 'built',
+      crossed: 'Course laid!', higher: 'The gate rises!', rule: 'Each right load lays a stone on the gate. 20 stones lay a course.', undo: 'Undo' },
+    story: { lines: ['Families are moving into the new quarter before Pesach.', 'Every house, the well and the gate are built from this yard.', 'You run the yard. Every load that leaves is yours.'],
+      say: 'Families are moving into the new quarter before Pesach. Every house, the well and the gate are built from this yard. You run the yard. Every load that leaves is yours.' },
+    answer: answer,
+    inputFor: inputFor, build: build, order: order, choices: choices,
+    show: show, missSay: missSay, howTo: howTo, why: why,
+    endLines: endLines,
+    world: world
+  });
+  try { var st = document.createElement('style'); st.textContent = '#tlg mark.tly-lit{background:#ffd65a;color:#2a1606;border-radius:6px;padding:0 4px}#tlg .tly-ear{font-weight:700}#tlg .tly-pair{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}#tlg .tly-pair>b{font-size:28px}#tlg .tly-line{font-size:24px;font-weight:800;letter-spacing:.5px}#tlg svg.tly-why{max-width:100%;height:auto}'; document.head.appendChild(st); } catch (e) {}
+})();
+</script>
