@@ -67,7 +67,7 @@ const W = +(process.env.W || 1366), Hh = +(process.env.H || 768), tag = W + 'x' 
     await P.pg.waitForTimeout(1400);
   }
   await P.pg.waitForFunction(() => window.SHC.arena.v === 'done' && window.SHC.arena.reveal === 2, null, { timeout: 15000 }).catch(() => {});
-  await P.pg.waitForTimeout(800); await shot(P, '7-end-host'); await P.pg.evaluate(() => document.querySelector('#shk-arena .shk-body') && document.querySelector('#shk-arena .shk-body').scrollTo(0, 99999)); await shot(P, '8-end-review');
+  await P.pg.waitForTimeout(800); await shot(P, '7-end-host'); await P.pg.evaluate(() => { const r = document.querySelector('#shk-arena .cy-rv'); if (r) r.scrollIntoView({ block: 'center' }); }); await P.pg.waitForTimeout(300); await shot(P, '8-end-review');
   console.log('pictures in ' + OUT); console.log(JSON.stringify({ res: ev(`arGet_('${c}').res`), errsP: P.errs, errsQ: Q.errs, ev: await P.pg.evaluate(() => SRV.pendingEv.slice(-3).map(e => e.skill + ' ' + e.phase + ' ' + e.ok)) }));
   await browser.close();
 })().catch(e => { console.log('CRASH', e && e.stack || e); process.exit(1); });

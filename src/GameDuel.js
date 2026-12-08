@@ -17,6 +17,12 @@ function gdReached_(G, st) {
   var cur = gcCur_(G, st);
   return G.levels.filter(function (lv) { var x = st.lv[lv.id]; return (x && gcDone_(x.s)) || lv.id === cur; }).map(function (lv) { return lv.id; });
 }
+/* a level can be dealt when its game's duel() makes a question from at least 5 of its items (a game may keep a level out: duel() gives null) */
+function gdDealable_(G, lv) {
+  G._duelOk = G._duelOk || {};
+  if (G._duelOk[lv.id] == null) { var n = 0; gcItemsOf_(G, lv).list.some(function (d) { var h = null; try { h = G.duel(lv.id, d); } catch (e) { h = null; } if (h && h.q) n++; return n >= 5; }); G._duelOk[lv.id] = n >= 5; }
+  return G._duelOk[lv.id];
+}
 function gdPlayed_(st) { return Object.keys(st.lv || {}).length > 0 || Object.keys(st.days || {}).length > 0; }
 function gdCanJoin_(sid, game) {
   var G = gdGame_(game.id), lv = G.levels.filter(function (x) { return x.id === game.lv; })[0];
@@ -44,14 +50,15 @@ function arGameLevels(token) {
   gdGames_().forEach(function (id) {
     var G = GC_GAMES[id], st = gcState_(s.sid, id); if (!gdPlayed_(st)) return;
     var cur = gcCur_(G, st), R = gdReached_(G, st);
-    out.push({ id: id, name: G.name, levels: G.levels.filter(function (lv) { return R.indexOf(lv.id) >= 0; }).map(function (lv) { return { id: lv.id, name: lv.name, now: lv.id === cur }; }) });
+    var lvs = G.levels.filter(function (lv) { return R.indexOf(lv.id) >= 0 && gdDealable_(G, lv); }); if (!lvs.length) return;
+    out.push({ id: id, name: G.name, levels: lvs.map(function (lv) { return { id: lv.id, name: lv.name, now: lv.id === cur }; }) });
   });
   return { ok: true, games: out };
 }
 function arGameOpen(token, pack) {
   var s = arKid_(token); pack = pack || {};
   var G = gdGame_(pack.game), lv = G.levels.filter(function (x) { return x.id === String(pack.lv || ''); })[0];
-  if (!lv) throw new Error('Pick a level first.');
+  if (!lv || !gdDealable_(G, lv)) throw new Error('Pick a level first.');
   gdCanJoin_(s.sid, { id: G.id, lv: lv.id });
   var lt = pack.mode === 'lightning', want = lt ? GD.N_LT : GD.N, qs = [];
   gdShuffle_(gcItemsOf_(G, lv).list).some(function (d) { var q = gdQ_(G, lv, d); if (q) qs.push(q); return qs.length >= want; });

@@ -145,7 +145,9 @@ function topicList(){ const f=String(R.filt||'').toLowerCase(), Lt=topicIds().fi
    order; the SERVER deals the duel (arGameOpen) and checks his chavrusa reached the level too. Classic or Lightning only (no Makshan). */
 function gameH(){ const G=R.gl||[];
  return card(`<h2>🎮 Games: pick a level</h2><p class="cy-sm">You and your chavrusa race on a level you both reached. Your level now is on top.</p>${(R.mode==='live'?`<div class="cy-tog">${Q('Lightning Round','data-cy="lt"','tlk-small')}${P(R.lt?'now':'lock',R.lt?'On':'Off')}<span class="cy-sm">20 questions, 75 seconds. Answer as many right as you can!</span></div>`:'')}`,'cy-head')
-  +G.map(g=>card(`<h3>${E(g.name)}</h3><div class="cy-list">${g.levels.slice().reverse().map(l=>Q((l.now?'Now: ':'✓ ')+l.name,`data-cy="glv" data-g="${E(g.id)}" data-l="${E(l.id)}"`,'tlk-wide cy-left')).join('')}</div>`)).join('')
+  +(G.length>1?`<div class="cy-row">${G.map(g=>Q(g.name,`data-cy="gjump" data-g="${E(g.id)}"`,'tlk-small')).join('')}</div>`:'')
+  +G.map(g=>{ const now=g.levels.filter(l=>l.now), rest=g.levels.filter(l=>!l.now).reverse(), all=!!(R.glAll&&R.glAll[g.id]), show=now.concat(all?rest:rest.slice(0,5));
+   return card(`<h3 id="cy-g-${E(g.id)}">${E(g.name)}</h3><div class="cy-list">${show.map(l=>Q((l.now?'Now: ':'✓ ')+l.name,`data-cy="glv" data-g="${E(g.id)}" data-l="${E(l.id)}"`,'tlk-wide cy-left')).join('')}</div>${rest.length>5&&!all?`<div class="cy-row">${Q('Show all '+g.levels.length+' levels',`data-cy="gall" data-g="${E(g.id)}"`,'tlk-small')}</div>`:''}`); }).join('')
   +(G.length?'':card('<p class="cy-sm">Play a game first. Then you can duel on it!</p>')); }
 function gameGo(g,lv,again){ if(R.busy) return; R.busy=true; R.mk=false; R.tried={}; R.seenCh={}; const LT=!!R.lt;
  if(!again) R.last={subj:'GAMES',game:g,lv,lt:LT,label:''}; Object.assign(R,{reveal:0,stk:0,lead:0,prevThem:0,shookFx:0,subj:'GAMES'});
@@ -277,6 +279,8 @@ function aAct(a,b){ R.err='';
   let done=false; const to=setTimeout(()=>{ if(done) return; done=true; R.busy=false; R.err='The Parsha could not open just now. Try again.'; aDraw(); },20000);
   window.TLPAR.quiz(nm,lv,10,qs=>{ if(done) return; done=true; clearTimeout(to); R.busy=false; R.subj='PAR'; goWith(qs,'Parshas '+nm+' (Level '+lv+')'); }); return; }
  if(a==='glv') return gameGo(b.dataset.g,b.dataset.l);
+ if(a==='gall'){ R.glAll=Object.assign({},R.glAll,{[b.dataset.g]:1}); return aDraw(); }
+ if(a==='gjump'){ const h=document.getElementById('cy-g-'+b.dataset.g); if(h&&h.scrollIntoView) h.scrollIntoView({behavior:RM()?'auto':'smooth',block:'start'}); return; }
  if(a==='topic'||a==='mix'){ const ids=a==='mix'?topicIds().filter(mastered):[b.dataset.id]; R.lastIds=ids; R.lastPar=null; const S=SUBJ.find(x=>x[0]===R.subj)||['','',''];
   return goWith(build(ids,10),a==='mix'?S[1]+': mix of what I mastered':skillName(ids[0])); }
  if(a==='key'){ const k=b.dataset.k, n=R.mode==='cfjoin'?5:4;
@@ -520,7 +524,7 @@ document.addEventListener('keydown',e=>{ const open=K.open, top=open[open.length
 .cy-av{font-size:38px;line-height:1}.cy-nm{font-weight:800;font-size:17px;overflow-wrap:anywhere}.cy-sc{font-size:46px;font-weight:900;line-height:1.1;color:#1E1B4B}
 .cy-vs{font-size:28px;font-weight:900;color:#C7881B}.cy-vsbig{font-size:46px}
 .cy-lights{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:6px 0}.cy-lights i{width:12px;height:12px;border-radius:50%;background:rgba(30,27,75,.15)}
-.cy-lights i.on{background:#22C55E}.cy-lights i.no{background:#F87171}.cy-lights i.did{background:#F2B84B}
+.cy-lights i.on{background:#22C55E}@media (max-width:420px){.cy-lights{gap:2px;flex-wrap:nowrap}.cy-lights i{width:10px;height:10px}}.cy-lights i.no{background:#F87171}.cy-lights i.did{background:#F2B84B}
 .cy-count{display:grid;place-items:center;min-height:140px}.cy-count b{font-size:110px;font-weight:900;color:#E3A43A;text-shadow:0 6px 0 #fff,0 10px 30px rgba(170,110,10,.35)}
 .cy-pop{animation:cy-pop .5s cubic-bezier(.2,1.6,.4,1) both}@keyframes cy-pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
 .cy-fuse{position:relative;height:28px;border-radius:14px;background:rgba(30,27,75,.12);overflow:hidden}.cy-fuse i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#F59E0B,#FCD34D);transition:width .25s linear}.cy-fuse.hot i{background:linear-gradient(90deg,#EF4444,#F59E0B)}.cy-fuse b{position:relative;display:block;text-align:center;line-height:28px;font-weight:900}
@@ -550,12 +554,12 @@ document.addEventListener('keydown',e=>{ const open=K.open, top=open[open.length
 .cy-stamp{display:inline-block;transform:rotate(-8deg);font-size:40px;font-weight:900;letter-spacing:.1em;color:#16A34A;border:5px solid #16A34A;border-radius:12px;padding:2px 16px;margin:6px 0 10px}
 .cy-stampgo{animation:cy-stamp .45s cubic-bezier(.2,1.6,.4,1) both}@keyframes cy-stamp{from{transform:rotate(-8deg) scale(2.2);opacity:0}to{transform:rotate(-8deg) scale(1);opacity:1}}
 .cy-truth{display:grid;gap:8px;font-size:17px}.cy-truth small{display:block;font-size:16px;opacity:.75}.cy-truth b{font-size:20px}.cy-why{padding:10px 12px;border-radius:12px;background:#FFFBEB}
-.cy-banner{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:5;padding:12px 26px;border-radius:999px;font-size:22px;font-weight:900;background:#fff;color:#1E1B4B;box-shadow:0 10px 30px rgba(30,27,75,.25);animation:cy-ban 1.5s ease both;pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.cy-banner{position:fixed;top:78px;left:50%;transform:translateX(-50%);z-index:5;padding:12px 26px;border-radius:999px;font-size:22px;font-weight:900;background:#fff;color:#1E1B4B;box-shadow:0 10px 30px rgba(30,27,75,.25);animation:cy-ban 1.5s ease both;pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
 .cy-b-ok{background:#DCFCE7;color:#14532D}.cy-b-no{background:#FEF3C7;color:#78350F}.cy-b-pink{background:#FFE4EC;color:#9D174D}
 @keyframes cy-ban{0%{opacity:0;transform:translate(-50%,16px) scale(.9)}15%,80%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-8px)}}
 .cy-conf{position:fixed;top:-12px;width:10px;height:14px;border-radius:2px;z-index:4;pointer-events:none;animation:cy-fall 2.6s linear both}
 @keyframes cy-fall{to{transform:translate3d(0,105vh,0) rotate(540deg)}}
-@media (max-width:600px){.cy-menu,.cy-tg{grid-template-columns:1fr 1fr}.cy-hero{gap:12px}.cy-medal{width:60px;height:60px;font-size:34px}.cy-code b{width:52px;height:66px;font-size:36px}.cy-sc{font-size:36px}.cy-board{gap:6px}.cy-pod{padding:12px 6px}.cy-vs{font-size:20px}.cy-count b{font-size:84px}.cy-pw{grid-template-columns:1fr}.cy-pwi{grid-template-columns:auto auto 1fr;justify-items:start;align-items:center;text-align:left}.cy-banner{font-size:18px;bottom:20px}}
+@media (max-width:600px){.cy-menu,.cy-tg{grid-template-columns:1fr 1fr}.cy-hero{gap:12px}.cy-medal{width:60px;height:60px;font-size:34px}.cy-code b{width:52px;height:66px;font-size:36px}.cy-sc{font-size:36px}.cy-board{gap:6px}.cy-pod{padding:12px 6px}.cy-vs{font-size:20px}.cy-count b{font-size:84px}.cy-pw{grid-template-columns:1fr}.cy-pwi{grid-template-columns:auto auto 1fr;justify-items:start;align-items:center;text-align:left}.cy-banner{font-size:18px;top:112px}}
 @media (prefers-reduced-motion:reduce){.cy-medal,.cy-crown,.cy-pop,.cy-stampgo,.cy-banner{animation:none!important}.cy-bar i,.cy-fuse i{transition:none}}`; document.head.appendChild(s); })();
 window.SHC={arena:R,md:G,bbOk,clOk,build,skillsBy};
 })();
