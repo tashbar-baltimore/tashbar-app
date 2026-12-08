@@ -66,7 +66,8 @@ const THREE = path.join(ROOT, 'web', 'vendor', 'three');
     }
     /* a round's end: answer until the round ends (right every time) */
     await pg.click('#tlg [data-tlg="old"][data-lv="' + LVS[0] + '"]'); await ready();
-    for (let i = 0; i < 60; i++) { const S = await pg.evaluate(() => { const S = TLGAME.state(); return S ? S.screen : ''; }); if (S !== 'play') break; await ready().catch(() => {}); await pick(true); await pg.waitForTimeout(80); }
+    for (let i = 0; i < 120; i++) { const S = await pg.evaluate(() => { const S = TLGAME.state(); return S ? S.screen : ''; }); if (S !== 'play') break; await ready().catch(() => {}); await pick(true); await pg.waitForTimeout(80); }
+    await pg.waitForFunction(() => { const S = TLGAME.state(); return S && S.screen !== 'play'; }, null, { timeout: 20000 }).catch(() => console.log(vp.n, how, 'the round did not end'));   /* review 3: the end picture shows the end card */
     await pg.waitForTimeout(1500); await shot('5end');
     console.log(vp.n, how, 'frames a second', JSON.stringify(fps), errs.length ? 'PAGE ERRORS ' + JSON.stringify(errs.slice(0, 3)) : 'no page errors');
     await ctx.close();
