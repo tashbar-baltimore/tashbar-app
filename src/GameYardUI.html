@@ -90,18 +90,18 @@
   function show(it) {
     var op = opOf(it.lv), d = it.d, n = Number(d[0]);
     if (op === 'build') {
-      if (d[1]) return { html: '<span class="tly-ear" aria-label="Listen to the order">Listen: build what you hear</span>{in}', say: 'Build ' + words(n) + '.', tag: 'Spoken order' };
+      if (d[1]) return { html: '<span class="tly-ear" aria-label="Listen to the order">Listen: build what you hear</span>{in}', say: 'Build ' + words(n) + '.', tag: 'Spoken order', long: true };
       return { html: 'Build <b>' + n + '</b>{in}', say: 'Build ' + words(n) + '.', tag: 'Order' };
     }
     if (op === 'place') return { html: placeWords(d, !!d[3]) + ' = {in}', say: 'Write the number for ' + placeWords(d, !!d[3]) + '.', tag: 'Write the slip', long: true };
     if (op === 'which') return { html: 'In <b>' + lit(n, d[1]) + '</b>, the bright ' + String(n).charAt(d[1]) + ' is in which place?{in}', say: 'In ' + words(n) + ', which place is the ' + String(n).charAt(d[1]) + ' in?', tag: 'Which place?', long: true };
-    if (op === 'has') return { html: 'Which load has <b>' + d[1] + '</b> in the <b>' + PLACE[d[0]] + '</b>?{in}', say: 'Which load has ' + d[1] + ' in the ' + PLACE[d[0]] + ' place?', tag: 'Find the place' };
-    if (op === 'stretch') return { html: 'Stretch <b>' + n + '</b> into its parts.{in}', say: 'Stretch ' + words(n) + ' into hundreds, tens and ones.', tag: 'Stretch it' };
+    if (op === 'has') return { html: 'Which load has <b>' + d[1] + '</b> in the <b>' + PLACE[d[0]] + '</b>?{in}', say: 'Which load has ' + d[1] + ' in the ' + PLACE[d[0]] + ' place?', tag: 'Find the place', long: true };
+    if (op === 'stretch') return { html: 'Stretch <b>' + n + '</b> into its parts.{in}', say: 'Stretch ' + words(n) + ' into hundreds, tens and ones.', tag: 'Stretch it', long: true };
     if (op === 'part') { var ps = String(n).split('').map(function (c, i) { return i === d[1] ? '{in}' : String(Number(c) * WORTH[i]); }).filter(function (x) { return x !== '0'; });
-      return { html: '<b>' + n + '</b> = ' + ps.join(' + '), say: words(n) + ' is ' + ps.map(function (x) { return x === '{in}' ? 'what' : words(x); }).join(' plus ') + '?', tag: 'The missing part' }; }
+      return { html: '<b>' + n + '</b> = ' + ps.join(' + '), say: words(n) + ' is ' + ps.map(function (x) { return x === '{in}' ? 'what' : words(x); }).join(' plus ') + '?', tag: 'The missing part', long: true }; }
     if (op === 'join') { var js = [d[0] * 100, d[1] * 10, d[2]].filter(function (x) { return x; }); return { html: js.join(' + ') + ' = {in}', say: js.map(words).join(' plus ') + ' makes what number?', tag: 'Squeeze it back' }; }
     if (op === 'cmp') return { html: '<b>' + d[0] + '</b> {in} <b>' + d[1] + '</b>', say: 'Is ' + words(d[0]) + ' less than, more than, or the same as ' + words(d[1]) + '?', tag: 'Compare the loads' };
-    if (op === 'order') return { html: 'Line up the loads, smallest first.{in}', say: 'Tap the loads from smallest to biggest.', tag: 'Line them up' };
+    if (op === 'order') return { html: 'Line up the loads, smallest first.{in}', say: 'Tap the loads from smallest to biggest.', tag: 'Line them up', long: true };
     if (op === 'jump') { var k = Number(d[1]); return { html: '<b>' + n + '</b> ' + (k > 0 ? '+' : '−') + ' ' + Math.abs(k) + ' = {in}', say: words(n) + (k > 0 ? ' plus ' : ' minus ') + words(Math.abs(k)) + '?', tag: Math.abs(k) + (k > 0 ? ' more' : ' less') }; }
     if (op === 'hop') return { html: 'The lift went from <b>' + d[0] + '</b> to <b>' + d[1] + '</b>. Which jump?{in}', say: 'The lift went from ' + words(d[0]) + ' to ' + words(d[1]) + '. Which jump was it?', tag: 'Which jump?', long: true };
     return { text: String(d.join(' ')), say: '' };
@@ -276,7 +276,9 @@
     if (sum.mode === 'boss') o.push(sum.bossWon ? 'The Stone Gate is raised! The first families can walk in.' : 'The gate needs a few more courses. Try the test again.');
     else if (sum.stones >= sum.need) o.push('A full course of the Stone Gate is laid: ' + sum.stones + ' loads.');
     else o.push(sum.stones + ' loads sent to the gate.');
-    var cur = sum.cur && sum.cur.name; if (cur) o.push('Next time: ' + cur + '.');
+    var st = window.TLGAME.state() || {}, ls = (st.view && st.view.levels) || [], cid = sum.cur && sum.cur.id ? sum.cur.id : sum.cur || (st.view && st.view.cur);
+    var nx = ls.filter(function (l) { return l.id === cid; })[0] || ls.filter(function (l) { return l.state !== 'mastered' && l.state !== 'placed'; })[0];
+    o.push(nx ? 'Next time: ' + nx.name + '.' : 'Next time: the chapter test, The Gate Raising.');
     return o;
   }
 

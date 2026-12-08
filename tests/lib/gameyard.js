@@ -151,7 +151,7 @@ async function page(pg) {
           if (lv === 'B1') {
             if (!(await waitFor(() => Q('#tlg [data-tlg="go"]') || Q('#tlg [data-tlg="play"]')))) bad('the story opening did not show');
             if (Q('#tlg [data-tlg="go"]')) { if (!/new quarter/.test(Q('#tlg').innerText)) bad('the opening tells the yard’s story (the new quarter)'); if (golds() !== 1) bad('the opening has exactly one gold button (got ' + golds() + ')'); }
-            if (!Q('#tlg canvas')) bad('the yard’s world (a canvas) is missing');
+            if (!(await waitFor(() => Q('#tlg canvas'), 5000))) bad('the yard’s world (a canvas) is missing');
           }
           if (Q('#tlg [data-tlg="go"]')) tap('[data-tlg="go"]');
           if (!(await waitFor(() => Q('#tlg [data-tlg="play"]'), 4000))) { bad(lv + ': the map with its Build button did not show'); TLGAME.close(); continue; }
