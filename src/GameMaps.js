@@ -34,7 +34,10 @@ var GM_LISTS = {
   jbalt: ['Rabbi Avraham Rice arrives, 1840', 'the Lloyd Street Synagogue is built, 1845', 'Ner Israel begins, 1933'],
   explore: ['Columbus sails west, 1492', 'Magellan\'s trip begins, 1519', 'the Pilgrims land, 1620'],
   jamerica: ['Jews forced out of Spain, 1492', '23 Jews arrive in New Amsterdam, 1654', 'the Touro Synagogue opens, 1763'],
-  pilgrims: ['sail on the Mayflower, 1620', 'a hard, cold winter', 'Squanto teaches corn in the spring', 'the harvest feast, 1621']
+  pilgrims: ['sail on the Mayflower, 1620', 'a hard, cold winter', 'Squanto teaches corn in the spring', 'the harvest feast, 1621'],
+  revolution: ['the Stamp Act, 1765', 'the Boston Tea Party, 1773', 'fighting begins, 1775', 'the Declaration of Independence, 1776'],
+  gratz: ['a home for orphans, 1815', 'the Hebrew Sunday School, 1838', 'a Jewish foster home, 1855'],
+  nation: ['the Louisiana Purchase, 1803', 'the Civil War begins, 1861', 'the 13th Amendment ends slavery, 1865']
 };
 /* Every place he can land on in the world scenes: id -> { n: its name, k: kind, in: what it is in }. The page draws the same ids (with their
    outlines and points, design section 6); the test re-derives "which continent / which country" answers from in. */
@@ -71,7 +74,11 @@ var GM_PLACES = {
   newengland: { n: 'New England', k: 'region', in: 'america' }, southcolonies: { n: 'the Southern colonies', k: 'region', in: 'america' },
   eastcoast: { n: 'the east coast', k: 'coast', in: 'america' }, westcoast: { n: 'the west coast', k: 'coast', in: 'america' },
   spain: { n: 'Spain', k: 'country', in: 'eu' }, turkey: { n: 'Turkey', k: 'country', in: 'as' }, japan: { n: 'Japan', k: 'country', in: 'as' },
-  brazil: { n: 'Brazil', k: 'country', in: 'sa' }, recife: { n: 'Recife', k: 'city', in: 'brazil' }
+  brazil: { n: 'Brazil', k: 'country', in: 'sa' }, recife: { n: 'Recife', k: 'city', in: 'brazil' },
+  /* chapter 5, The Hall of Travellers: the Revolution, the Jews of the Revolution, Philadelphia, a growing nation */
+  philadelphia: { n: 'Philadelphia', k: 'city', in: 'pennsylvania' }, southcarolina: { n: 'South Carolina', k: 'state', in: 'america' },
+  poland: { n: 'Poland', k: 'country', in: 'eu' }, louisiana: { n: 'the Louisiana Territory', k: 'region', in: 'america' },
+  union: { n: 'the Union (the North)', k: 'side', in: 'america' }, confederacy: { n: 'the Confederacy (the South)', k: 'side', in: 'america' }
 };
 /* Latitude and longitude of the places compare items use, [north, east] in degrees (rounded): compare answers are re-derived from these. */
 var GM_LL = { baltimore: [39.3, -76.6], yerushalayim: [31.8, 35.2], london: [51.5, -0.1], recife: [-8.1, -34.9], plymouth: [42.0, -70.7],
@@ -83,13 +90,19 @@ var GM_MD = { maryland: [-76.8, 39.0], baltimore: [-76.61, 39.29], annapolis: [-
 var GM_YEARS = { 1492: ['Columbus sails west', 'Jews forced out of Spain'], 1519: ['Magellan\'s trip begins'], 1620: ['the Pilgrims land', 'sail on the Mayflower'],
   1621: ['the harvest feast'], 1634: ['Maryland is started'], 1654: ['23 Jews arrive in New Amsterdam'], 1763: ['the Touro Synagogue opens'],
   1814: ['Fort McHenry is attacked'], 1827: ['the B&O Railroad begins'], 1840: ['Rabbi Avraham Rice arrives'], 1845: ['the Lloyd Street Synagogue is built'],
-  1863: ['Thanksgiving becomes a national holiday'], 1933: ['Ner Israel begins'] };
+  1863: ['Thanksgiving becomes a national holiday'], 1933: ['Ner Israel begins'],
+  1765: ['the Stamp Act'], 1773: ['the Boston Tea Party'], 1775: ['fighting begins'], 1776: ['the Declaration of Independence', 'Francis Salvador is killed'],
+  1783: ['the war ends'], 1803: ['the Louisiana Purchase'], 1815: ['a home for orphans'], 1838: ['the Hebrew Sunday School'], 1855: ['a Jewish foster home'],
+  1861: ['the Civil War begins'], 1865: ['the 13th Amendment ends slavery'] };
 /* Travellers (deliver items): each one's place and year, the pack's own pairing. A deliver item lights exactly one target that fits him. */
 var GM_DEEDS = { 'Francis Scott Key': ['fortmchenry', '1814'], 'the first B&O train': ['bostation', '1827'], 'Rabbi Avraham Rice': ['baltimore', '1840'],
   'the builders of the Lloyd Street Synagogue': ['lloydst', '1845'], 'the first Ner Israel bochurim': ['nerisrael', '1933'],
   'Christopher Columbus': ['spain', '1492'], 'Ferdinand Magellan': ['1519'], 'the Jews of Spain': ['1492'],
   'the 23 Jews from Recife': ['newyork', '1654'], 'Asser Levy': ['newyork'],
-  'the Pilgrims': ['plymouth', '1620'], 'Squanto': ['plymouth'], 'Abraham Lincoln': ['1863'] };
+  'the Pilgrims': ['plymouth', '1620'], 'Squanto': ['plymouth'], 'Abraham Lincoln': ['1863', '1861', '1865', 'union'],
+  'the colonists of Boston': ['boston', '1773'], 'Thomas Jefferson': ['1776', 'philadelphia'], 'George Washington': ['1775', '1783'],
+  'the signers of the Declaration': ['philadelphia', '1776'], 'Haym Salomon': ['poland', 'newyork', 'philadelphia'],
+  'Francis Salvador': ['southcarolina', '1776'], 'Rebecca Gratz': ['philadelphia', '1815', '1838', '1855'], 'Lewis and Clark': ['louisiana', 'pacific'] };
 /* The coast scene (SS.GEO.L03.02): exactly one of each landform and water. */
 var GM_LANDFORMS = ['mountain', 'valley', 'island', 'peninsula', 'river', 'lake', 'bay', 'ocean'];
 var GM_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Shabbos'];
@@ -461,6 +474,88 @@ var GM_BANK = (function () {
     it('deliver', 'Fly the Pilgrims to where they landed.', 'plymouth', 'plymouth|recife|baltimore', 'the Pilgrims'),
     it('deliver', 'Fly Abraham Lincoln to the year he made Thanksgiving a national holiday.', '1863', '1863|1621|1776', 'Abraham Lincoln')
   ]);
+  /* E1 The road to 1776 (SS.HIST.L06.01, evidence only) */
+  B.E1 = slots('revolution', 'The road to revolution, oldest first.').concat([
+    it('year', 'Land on the year of the Stamp Act.', '1765', '1765|1773|1776'),
+    it('year', 'Land on the year of the Boston Tea Party.', '1773', '1773|1765|1775'),
+    it('year', 'Land on the year fighting with Britain began.', '1775', '1775|1773|1765'),
+    it('year', 'Land on the year of the Declaration of Independence.', '1776', '1776|1775|1620'),
+    it('year', 'Land on the year that came first.', '1765', '1765|1773'), it('year', 'Land on the later year.', '1775', '1775|1773'),
+    it('year', 'Land on the year that came first.', '1773', '1773|1776'), it('year', 'Land on the later year.', '1776', '1776|1765'),
+    it('place', 'Land on the city where colonists threw tea into the harbor.', 'boston', 'boston|baltimore|newyork'),
+    it('place', 'Land on the country whose king ruled the 13 colonies.', 'england', 'england|spain|france'),
+    it('place', 'Land on the ocean the British ships crossed to the colonies.', 'atlantic', 'atlantic|pacific|indian'),
+    it('deliver', 'Fly the colonists of Boston to the year of their Tea Party.', '1773', '1765|1773|1776', 'the colonists of Boston'),
+    it('deliver', 'Fly the colonists of Boston to the city of their Tea Party.', 'boston', 'boston|newyork|baltimore', 'the colonists of Boston')
+  ]);
+  /* E2 July 4, 1776 (SS.HIST.L06.02, evidence only) */
+  B.E2 = [
+    it('year', 'Land on the year the Declaration was signed.', '1776', '1776|1492|1863'),
+    it('year', 'Land on the year the colonies said they were free.', '1776', '1776|1773|1765'),
+    it('year', 'Land on the year the war with Britain ended.', '1783', '1783|1776|1765'),
+    it('year', 'Land on the year fighting with Britain began.', '1775', '1775|1783|1776'),
+    it('year', 'Land on the year that came first.', '1776', '1776|1783'), it('year', 'Land on the later year.', '1783', '1783|1775'),
+    it('deliver', 'Fly Thomas Jefferson to the year he wrote the Declaration.', '1776', '1776|1783|1620', 'Thomas Jefferson'),
+    it('deliver', 'Fly Thomas Jefferson to the city where the Declaration was signed.', 'philadelphia', 'philadelphia|boston|baltimore', 'Thomas Jefferson'),
+    it('deliver', 'Fly George Washington to the year the war he led ended.', '1783', '1783|1765|1620', 'George Washington'),
+    it('deliver', 'Fly George Washington to the year he took command of the army.', '1775', '1775|1765|1620', 'George Washington'),
+    it('deliver', 'Fly the signers of the Declaration to their city.', 'philadelphia', 'philadelphia|boston|plymouth', 'the signers of the Declaration'),
+    it('deliver', 'Fly the signers of the Declaration to their year.', '1776', '1776|1773|1783', 'the signers of the Declaration'),
+    it('place', 'Land on the city where the Declaration was signed.', 'philadelphia', 'philadelphia|boston|newyork'),
+    it('place', 'Land on the country the colonies broke away from.', 'england', 'england|spain|france'),
+    it('place', 'Land on the country that was born on July 4, 1776.', 'america', 'america|england|spain'),
+    it('place', 'Land on the ocean between the new country and England.', 'atlantic', 'atlantic|pacific|indian')
+  ];
+  /* E3 Patriots (SS.JHIST.L06.01, evidence only) */
+  B.E3 = [
+    it('deliver', 'Fly Haym Salomon to the land he came from.', 'poland', 'poland|spain|brazil', 'Haym Salomon'),
+    it('deliver', 'Fly Haym Salomon to the city where the British arrested him.', 'newyork', 'newyork|boston|plymouth', 'Haym Salomon'),
+    it('deliver', 'Fly Haym Salomon to the city where he raised money for the army.', 'philadelphia', 'philadelphia|boston|baltimore', 'Haym Salomon'),
+    it('deliver', 'Fly Francis Salvador to his colony.', 'southcarolina', 'southcarolina|maryland|massachusetts', 'Francis Salvador'),
+    it('deliver', 'Fly Francis Salvador to the year he was killed.', '1776', '1776|1654|1845', 'Francis Salvador'),
+    it('deliver', 'Fly Asser Levy to his city.', 'newyork', 'newyork|southcarolina|boston', 'Asser Levy'),
+    it('deliver', 'Fly the 23 Jews from Recife to the year they reached New Amsterdam.', '1654', '1654|1776|1845', 'the 23 Jews from Recife'),
+    it('place', 'Land on the country Haym Salomon came from.', 'poland', 'poland|spain|brazil'),
+    it('place', 'Haym Salomon came from Poland. Land on its continent.', 'eu', 'eu|as|sa'),
+    it('place', 'Land on the colony where Francis Salvador lived.', 'southcarolina', 'southcarolina|maryland|newyork'),
+    it('place', 'Land on the city where Haym Salomon was arrested as a spy.', 'newyork', 'newyork|philadelphia|boston'),
+    it('place', 'Land on the city where Haym Salomon raised money for the army.', 'philadelphia', 'philadelphia|newport|boston'),
+    it('place', 'Land on the ocean Haym Salomon crossed to reach America.', 'atlantic', 'atlantic|pacific|indian'),
+    it('place', 'Land on the country whose army Haym Salomon helped pay for.', 'america', 'america|england|poland'),
+    it('year', 'Land on the year Francis Salvador was killed.', '1776', '1776|1654|1845'),
+    it('year', 'Land on the year the 23 Jews reached New Amsterdam.', '1654', '1654|1776')
+  ];
+  /* E4 Jewish Philadelphia (SS.JHIST.L06.02, evidence only) */
+  B.E4 = slots('gratz', 'Rebecca Gratz\'s work, oldest first.').concat([
+    it('year', 'Land on the year the Hebrew Sunday School started.', '1838', '1838|1776|1654'),
+    it('year', 'Land on the year of the home for orphans.', '1815', '1815|1838|1855'),
+    it('year', 'Land on the year of the Jewish foster home.', '1855', '1855|1815|1838'),
+    it('year', 'Land on the year that came first.', '1815', '1815|1838'), it('year', 'Land on the year that came first.', '1838', '1838|1855'),
+    it('year', 'Land on the later year.', '1855', '1855|1815'), it('year', 'Land on the later year.', '1838', '1838|1776'),
+    it('deliver', 'Fly Rebecca Gratz to her city.', 'philadelphia', 'philadelphia|baltimore|newport', 'Rebecca Gratz'),
+    it('deliver', 'Fly Rebecca Gratz to the year she started the Hebrew Sunday School.', '1838', '1838|1776|1654', 'Rebecca Gratz'),
+    it('deliver', 'Fly Rebecca Gratz to the year she opened a home for orphans.', '1815', '1815|1776|1654', 'Rebecca Gratz'),
+    it('place', 'Land on the city where Rebecca Gratz lived.', 'philadelphia', 'philadelphia|baltimore|newport'),
+    it('place', 'Philadelphia is in Pennsylvania. Land on Pennsylvania.', 'pennsylvania', 'pennsylvania|maryland|virginia'),
+    it('place', 'Land on the city of the first Jewish Sunday school in America.', 'philadelphia', 'philadelphia|newyork|newport')
+  ]);
+  /* E5 A growing nation (SS.HIST.L06.03, evidence only) */
+  B.E5 = slots('nation', 'A growing nation, oldest first.').concat([
+    it('year', 'Land on the year of the Louisiana Purchase.', '1803', '1803|1776|1865'),
+    it('year', 'Land on the year the Civil War began.', '1861', '1861|1776|1803'),
+    it('year', 'Land on the year slavery ended in all of the United States.', '1865', '1865|1776|1803'),
+    it('year', 'Land on the year that came first.', '1803', '1803|1865'), it('year', 'Land on the later year.', '1865', '1865|1861'),
+    it('year', 'Land on the year that came first.', '1776', '1776|1803'),
+    it('place', 'Land on the country America bought the Louisiana Territory from.', 'france', 'france|england|spain'),
+    it('place', 'Land on the Louisiana Territory.', 'louisiana', 'louisiana|newengland|eastcoast'),
+    it('place', 'Lewis and Clark explored all the way to an ocean. Land on it.', 'pacific', 'pacific|atlantic|indian'),
+    it('place', 'Land on the side that won the Civil War.', 'union', 'union|confederacy'),
+    it('place', 'The Confederacy was which side? Land on it.', 'confederacy', 'confederacy|union'),
+    it('deliver', 'Fly Abraham Lincoln to the side he led in the Civil War.', 'union', 'union|confederacy', 'Abraham Lincoln'),
+    it('deliver', 'Fly Abraham Lincoln to the year the Civil War began.', '1861', '1861|1776|1803', 'Abraham Lincoln'),
+    it('deliver', 'Fly Lewis and Clark to the land they explored.', 'louisiana', 'louisiana|newengland|eastcoast', 'Lewis and Clark'),
+    it('deliver', 'Fly Lewis and Clark to the ocean they reached.', 'pacific', 'pacific|atlantic|indian', 'Lewis and Clark')
+  ]);
   return B;
 })();
 
@@ -487,14 +582,19 @@ var GM_BANK = (function () {
     { id: 'D4', ch: 'm4', op: 'slot', skill: 'SS.HIST.L05.01', name: 'The sea routes' },
     { id: 'D5', ch: 'm4', op: 'place', skill: 'SS.HIST.L05.02', name: 'The colonies' },
     { id: 'D6', ch: 'm4', op: 'slot', skill: 'SS.JHIST.L05.01', name: 'Recife to New Amsterdam' },
-    { id: 'D7', ch: 'm4', op: 'slot', skill: 'SS.HIST.L05.03', name: 'Plymouth' }
+    { id: 'D7', ch: 'm4', op: 'slot', skill: 'SS.HIST.L05.03', name: 'Plymouth' },
+    { id: 'E1', ch: 'm5', op: 'slot', skill: 'SS.HIST.L06.01', name: 'The road to 1776' },
+    { id: 'E2', ch: 'm5', op: 'deliver', skill: 'SS.HIST.L06.02', name: 'July 4, 1776' },
+    { id: 'E3', ch: 'm5', op: 'deliver', skill: 'SS.JHIST.L06.01', name: 'Patriots' },
+    { id: 'E4', ch: 'm5', op: 'slot', skill: 'SS.JHIST.L06.02', name: 'Jewish Philadelphia' },
+    { id: 'E5', ch: 'm5', op: 'deliver', skill: 'SS.HIST.L06.03', name: 'A growing nation' }
   ];
   L.forEach(function (x) { x.items = bank(x.id); });
   GC_GAMES.maps = {
     id: 'maps',
     name: 'The Map Tower',
     levels: L,
-    chapters: [{ id: 'm1', name: 'Flight School' }, { id: 'm2', name: 'The Globe Hall' }, { id: 'm3', name: 'The Bay Room' }, { id: 'm4', name: 'The American Wing' }],
+    chapters: [{ id: 'm1', name: 'Flight School' }, { id: 'm2', name: 'The Globe Hall' }, { id: 'm3', name: 'The Bay Room' }, { id: 'm4', name: 'The American Wing' }, { id: 'm5', name: 'The Hall of Travellers' }],
     answer: function (lv, d) { return d && d.length === 5 && d[2] != null && String(d[3]).split('|').indexOf(String(d[2])) >= 0 ? String(d[2]) : null; },
     target: function (grade) { return grade != null && grade <= 3 ? 8000 : grade != null && grade <= 5 ? 7000 : 6000; },
     masters: { 'SS.GEO.L02.01': ['A1', 'A2'], 'SS.GEO.L02.02': ['A3'], 'SS.GEO.L03.01': ['B1', 'B2'], 'SS.GEO.L03.02': ['B3'], 'SS.GEO.L03.03': ['B4'], 'SS.GEO.L04.01': ['C1'], 'SS.GEO.L04.02': ['C2'], 'SS.GEO.L05.01': ['D1'], 'SS.GEO.L05.02': ['D2', 'D3'] }

@@ -133,7 +133,13 @@ function server() {
         const EVN = { 'the British attacked Fort McHenry': 'Fort McHenry is attacked', 'the B&O Railroad began': 'the B&O Railroad begins', 'Rabbi Avraham Rice came to Baltimore': 'Rabbi Avraham Rice arrives',
           'the Lloyd Street Synagogue was built': 'the Lloyd Street Synagogue is built', 'Ner Israel began': 'Ner Israel begins', 'Columbus sailed': 'Columbus sails west',
           'Spain forced the Jews to leave': 'Jews forced out of Spain', 'Maryland was started': 'Maryland is started', 'the 23 Jews reached New Amsterdam': '23 Jews arrive in New Amsterdam',
-          'the Touro Synagogue opened': 'the Touro Synagogue opens', 'the Pilgrims landed': 'the Pilgrims land', 'of the harvest feast': 'the harvest feast' };
+          'the Touro Synagogue opened': 'the Touro Synagogue opens', 'the Pilgrims landed': 'the Pilgrims land', 'of the harvest feast': 'the harvest feast',
+          'of the Stamp Act': 'the Stamp Act', 'of the Boston Tea Party': 'the Boston Tea Party', 'fighting with Britain began': 'fighting begins',
+          'of the Declaration of Independence': 'the Declaration of Independence', 'the Declaration was signed': 'the Declaration of Independence',
+          'the colonies said they were free': 'the Declaration of Independence', 'the war with Britain ended': 'the war ends',
+          'Francis Salvador was killed': 'Francis Salvador is killed', 'the Hebrew Sunday School started': 'the Hebrew Sunday School',
+          'of the home for orphans': 'a home for orphans', 'of the Jewish foster home': 'a Jewish foster home', 'of the Louisiana Purchase': 'the Louisiana Purchase',
+          'the Civil War began': 'the Civil War begins', 'slavery ended in all of the United States': 'the 13th Amendment ends slavery' };
         const ph = p.replace(/^Land on the year /, '').replace(/\.$/, ''), name = EVN[ph];
         if (!name) bad.push(key + ': a year item whose event the check does not know'); else if (!yrHas(d[2], name)) bad.push(key + ': not that event\'s year');
       }
@@ -164,7 +170,7 @@ function server() {
     });
     if (Object.keys(words).length > 3 || nw * 6 > l.items.length) bad.push(l.id + ': too many word cards (' + nw + ' of ' + l.items.length + ')');
   });
-  ['baltimore', 'jbalt', 'explore', 'jamerica', 'pilgrims'].forEach(k => { const ys = LI[k].map(c => (/(\d{4}|today)$/.exec(c) || [])[1]).map(y => y === 'today' ? 9999 : +y);
+  ['baltimore', 'jbalt', 'explore', 'jamerica', 'pilgrims', 'revolution', 'gratz', 'nation'].forEach(k => { const ys = LI[k].map(c => (/(\d{4}|today)$/.exec(c) || [])[1]).map(y => y === 'today' ? 9999 : +y);
     if ((k !== 'pilgrims' && ys.some(y => !y)) || ys.filter(y => y).some((y, i, a) => i && y < a[i - 1]) || ys.some((y, i) => i && y && y === ys[i - 1])) bad.push('list ' + k + ': its cards must end in their year, oldest first');
     LI[k].forEach(c => { const y = /^(.*), (\d{4})$/.exec(c); if (y && !yrHas(y[2], y[1])) bad.push('list ' + k + ': "' + c + '" is not GM_YEARS ' + y[2]); }); });
   if (bad.length) f(bad.slice(0, 8).join('; '));
