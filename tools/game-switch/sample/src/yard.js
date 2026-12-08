@@ -50,10 +50,20 @@
     TLStage.make($('#stage'), { mood: 'gold', fov: 50, reduce: reduce, onSlow: function () { LOG.slow = true; } }).then(function (S) {
       window.SWITCH_STAGE = S;
       if (S.flat) { $('#flatnote').hidden = false; return; }
+      paintSky(S);
       build(S);
     });
   }
 
+  /* the painted gold sky (GAME-ART items 21-24) on the kit's dome: the picture's bottom edge sits on the horizon, mirrored round the circle;
+     until it loads (or if it cannot), the kit's own gold gradient stays */
+  function paintSky(S) {
+    var T = S.THREE; if (!T || !S.skyDome) return;
+    new T.TextureLoader().load('/pics/game-sky-gold-1.webp', function (t) {
+      t.colorSpace = T.SRGBColorSpace; t.wrapS = T.MirroredRepeatWrapping; t.repeat.set(3, 2); t.offset.set(0, -1);
+      var m = S.skyDome.material; if (m.map) m.map.dispose(); m.map = t; m.needsUpdate = true;
+    });
+  }
   function build(S) {
     var T = S.THREE, scene = S.scene, cam = S.camera, tall = innerWidth / innerHeight < 1;
     var GAP = tall ? 2.9 : 3.3;   /* half the distance between the two trains */
