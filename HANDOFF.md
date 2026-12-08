@@ -17,7 +17,7 @@ DONE
 - Server, chapter 8 (The Chronicle Gallery: H1 1939 to 1945, H2 Eretz Yisroel's years, H3 The Cold War with the Chronicle list of events from earlier chapters; 56 more items, 729 in 42 levels), with their 45 bank rows. Calm rules: World War II and the wars in Eretz Yisroel are places and years only (no war words). Checked by planting 3 wrong answers (all caught). The whole server bank is done.
 
 NEXT
-1. Work that does not wait for the look (master prompt Part 4, gate 0 WHO): the core's input 'world' as its own small pull request (design section 6, "Inputs"; model: the spot/blocks inputs on claude/work-game-core-inputs-1, #1311), with tests.
+1. The core's 'world' input: pull request #1362 (branch claude/work-game-core-world-1, its test tests/lib/games.js 3b5). Own it until live; then the page (src/GameMapsUI.html) uses inputFor 'world' + targets(item) + api.answer.
 2. The shared map data file: move the MAPS outlines out of src/CoreKitActs.html into one file both lessons and the game read (no copy); add Natural Earth continents, oceans and the countries listed in design section 6, plus the US state outlines, with a catalog row for the source and licence.
 3. The server is complete. What is left is the page (src/GameMapsUI.html: scenes, the world input, the glider) and gate 2, which wait on the core's 'world' input (NEXT 1) and the kit (G-KIT, NEXT 4). Until then: the shared map data file (NEXT 2), and art orders for the scenes (design section 10) if not yet ordered.
 4. Gate 2 (the 30-second sample) waits for the kit (G-KIT) to be live.
