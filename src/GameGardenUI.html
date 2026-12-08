@@ -24,7 +24,7 @@
   var SHADOW_NAME = { 'long-w': 'long, toward the west', 'mid-w': 'shorter, toward the west', short: 'short, under the stick',
     'mid-e': 'shorter, toward the east', 'long-e': 'long, toward the east', none: 'no shadow' };
   var BLOCKS = { tree: true, fence: true, boy: true, cart: true, window: false, air: false };
-  var THING = { post: 'the stick', tree: 'the apple tree', fence: 'the wooden fence', boy: 'the boy', cart: 'the garden cart', window: 'the clear glass window', air: 'the open air' };
+  var THING = { post: 'the stick', tree: 'the apple tree', fence: 'the wooden fence', boy: 'the boy', cart: 'the garden cart', window: 'the clear glass window', air: 'the open air in the gap of the fence' };
   var OWN = { post: "the stick's", tree: "the tree's", boy: "the boy's" };
   var SHORT = { tree: 'the tree', fence: 'the fence', boy: 'the boy', cart: 'the cart', window: 'the glass', air: 'open air' };
   var TILES = { p1: ['long in the morning', 'short at midday', 'long in the evening'], c3: ['long shadow', 'shorter shadow', 'shortest at noon', 'long again'] };
@@ -45,12 +45,12 @@
     if (d.k === 'sq') { var t = TILES[(d.from || [])[0]]; return t ? t.join(', ') : null; }
     return null;
   }
-  function wantText(w) { return w === 'longest' ? 'the longest shadow' : w === 'shortest' ? 'the shortest shadow' : w === 'long-w' ? 'a long shadow toward the west' : 'a long shadow toward the east'; }
+  var WANT_CARD = { longest: "the stick's longest shadow", shortest: "the stick's shortest shadow", 'long-w': "the stick's shadow long, toward the west", 'long-e': "the stick's shadow long, toward the east" };
   /* the card (the full question, read aloud only on tap) and the one short spoken line (6 words or fewer, test g) */
   function card(d) {
     if (d.k === 'pr') return (d.sun === 'none' ? 'A thick cloud hides the sun.' : TIME_CAP[d.sun] + ' sun.') + ' Where will ' + OWN[d.ob] + ' shadow fall?';
     if (d.k === 'sp') return TIME_CAP[d.sun] + ' sun. The stick blocks the light. Where will the dark spot fall?';
-    if (d.k === 'st') return 'Make ' + wantText(d.want).replace('the ', "the stick's ").replace(/^a long/, "the stick's long") + '. Where must the sun be?';
+    if (d.k === 'st') return 'Make ' + WANT_CARD[d.want] + '. Where must the sun be?';
     if (d.k === 'sl') return SL_TIME[d.t] + '. Will ' + OWN[d.ob] + ' shadow be long, or short?';
     if (d.k === 'sb') return 'The sun shines on ' + THING[d.ob] + '. Does it make a shadow, or let the light through?';
     if (d.k === 'sq') return d.from[0] === 'p1' ? "Put the stick's shadow in order through the day." : 'Put the shadows in order, from morning to evening.';
@@ -66,10 +66,10 @@
     return '';
   }
   /* the why line after a miss: 4 words or fewer, about 2 s by TLVoice's estimate, so the core's 2.2 s advance never cuts it (test f) */
+  var WHY = { 'long-w': 'Sun east, shadow west.', 'long-e': 'Sun west, shadow east.', short: 'High sun, short shadow.', 'mid-w': 'Higher sun, shorter shadow.', 'mid-e': 'Higher sun, shorter shadow.', none: 'No sun, no shadow.' };
   function why(d) {
     var a = answer('A2', d);
-    if (d.k === 'pr' || d.k === 'st') { var s = d.k === 'pr' ? a : (d.want === 'longest' ? 'long-w' : d.want === 'shortest' ? 'short' : d.want);
-      return { 'long-w': 'Sun east, shadow west.', 'long-e': 'Sun west, shadow east.', short: 'High sun, short shadow.', 'mid-w': 'Higher sun, shorter shadow.', 'mid-e': 'Higher sun, shorter shadow.', none: 'No sun, no shadow.' }[s]; }
+    if (d.k === 'pr' || d.k === 'st') { var s = d.k === 'pr' ? a : SHADOW[a]; return WHY[s]; }   /* SET: the shadow the RIGHT notch makes */
     if (d.k === 'sp') return 'Shadow falls behind it.';
     if (d.k === 'sl') return a === 'long' ? 'Low sun, long shadow.' : 'High sun, short shadow.';
     if (d.k === 'sb') return d.ob === 'air' ? 'Air lets light through.' : a === 'shadow' ? 'It blocks the light.' : 'Light passes through glass.';
@@ -80,8 +80,8 @@
     if (d.k === 'pr') return d.opts.map(function (o) { return { v: o, name: SHADOW_NAME[o] }; });
     if (d.k === 'sp') return d.opts.map(function (o) { return { v: o, name: SPOT_NAME[o] }; });
     if (d.k === 'st') return d.notches.map(function (n) { return { v: n, name: 'the sun at ' + SUN_NAME[n] }; });
-    if (d.k === 'sl') return [{ v: 'long', name: 'long shadow' }, { v: 'short', name: 'short shadow' }];
-    if (d.k === 'sb') return [{ v: 'shadow', name: 'makes a shadow' }, { v: 'light', name: 'lets light through' }];
+    if (d.k === 'sl') return [{ v: 'long', name: 'Long shadow' }, { v: 'short', name: 'Short shadow' }];
+    if (d.k === 'sb') return [{ v: 'shadow', name: 'Makes a shadow' }, { v: 'light', name: 'Light goes through' }];
     return [];
   }
   function howTo(d) {
@@ -92,7 +92,7 @@
     return { steps: ['Find the sun.', 'The shadow falls on the other side, away from the sun.', 'A low sun makes a long shadow. A high sun makes a short one.'], example: 'Sun low in the east: a long shadow toward the west.', pic: '' };
   }
   function orderOf(d) { var t = TILES[d.from[0]]; return SHOWN[d.from[0]].map(function (i) { return t[i]; }); }
-  var TEXT = { SUN: SUN, SHADOW: SHADOW, SHADOW_NAME: SHADOW_NAME, BLOCKS: BLOCKS, TILES: TILES, SHOWN: SHOWN, answer: answer, card: card, speak: speak, why: why, targets: targetsOf, howTo: howTo, order: orderOf,
+  var TEXT = { WHY: WHY, SUN: SUN, SHADOW: SHADOW, SHADOW_NAME: SHADOW_NAME, BLOCKS: BLOCKS, TILES: TILES, SHOWN: SHOWN, answer: answer, card: card, speak: speak, why: why, targets: targetsOf, howTo: howTo, order: orderOf,
     parts: function (d) { return targetsOf(d).map(function (t) { return (d.k === 'pr' ? 'ghost-shadow:' : d.k === 'sp' ? 'spot:' : d.k === 'st' ? 'sun-station:' : 'bin:') + t.v; }); },
     story: ['The valley needs a new almanac.', 'Prove every line. Will you help?'] };
   W.TLGARDEN_TEXT = TEXT;

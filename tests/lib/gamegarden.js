@@ -107,6 +107,8 @@ function server() {
       /* (f) why line; (g) spoken line; How to do it */
       const why = reg.missSay({ d, a }), sp = T.speak(d), card = T.card(d), how = reg.howTo({ d });
       if (!why || words(why) > 4 || est(why) > 2.0) f('(f) why line "' + why + '" (' + words(why) + ' words, ' + est(why).toFixed(2) + ' s; at most 4 words and 2.0 s): ' + key);
+      if ((d.k === 'st' || d.k === 'pr') && why !== T.WHY[d.k === 'st' ? T.SHADOW[a] : a]) f('(f) the why line must name the RIGHT shadow (' + (d.k === 'st' ? T.SHADOW[a] : a) + '): "' + why + '": ' + key);
+      if ((card.match(/stick's/g) || []).length > 1 || /the stick's (west|east)/.test(card)) f(key + ': garbled card "' + card + '"');
       if (!sp || words(sp) > 6) f('(g) spoken line "' + sp + '" (' + words(sp) + ' words; at most 6): ' + key);
       if (!card || card.length < sp.length) f(key + ': the card must carry the full question');
       if (!how || !how.steps || how.steps.length < 2) f(key + ': no How to do it steps');
