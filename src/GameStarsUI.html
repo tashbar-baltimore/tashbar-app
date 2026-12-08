@@ -681,7 +681,9 @@
         V.stripIv = setInterval(function () { if (V && V.S && V.S.flat) drawStrip(0); }, 250);   /* the flat version paints only on a change: the strip still steps aside when a card (end, How to do it) reaches over it */
         function mk(flat) { return W.TLStage.make(el, { mood: 'night', ground: 'slate', reduce: me.reduce, flat: flat, fov: 60, onSlow: function () { me.goFlat(); } }).then(function (S) {   /* B7: a slow machine moves to the flat version */
           if (V !== me) { S.destroy(); return; } V.S = S;
-          if (S.flat) { S.frame = flatFrame; S.start(); if (V.it) startItem(V.it); return; }
+          if (S.flat) { S.frame = flatFrame; S.start(); if (V.it) startItem(V.it);
+            var cb0 = -1, rei = setInterval(function () { if (V !== me || V.S !== S) { clearInterval(rei); return; } var c1 = cardRect(), b1 = c1 ? Math.round(c1.bottom) : 0; if (Math.abs(b1 - cb0) > 3) { cb0 = b1; V.card = c1; if (V.it) { frameView(); placeNames(); repaintFlat(); } } }, 400);   /* review 14: the flat chart also moves clear when the card grows (a pill row more on a phone hid the lamps under it) */
+            return; }
           try { build(S); if (V.it) startItem(V.it); } catch (e) { try { console.error('Star Chart world', e); } catch (x) {} }
         }).catch(function () {}); }
         mk(!!api.flat || !!W.TLSTARS_slow);   /* review 3 (B7): once this machine was too slow, the chart opens flat for the rest of the visit */
