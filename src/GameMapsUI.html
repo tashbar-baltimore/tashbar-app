@@ -152,7 +152,7 @@
     S.canvas.addEventListener('pointerdown', function (e) { var v = pickAt(e.clientX, e.clientY); if (v && V && V.api) { note('tap', { v: v }); V.api.answer(v); } });
     S.canvas.style.touchAction = 'manipulation';
     var sparks = [], sparkT = 0, sparkGeo = new T.SphereGeometry(0.45, 8, 6), sparkMat = new T.MeshBasicMaterial({ color: '#ffcf4a', transparent: true, opacity: 0.9, blending: T.AdditiveBlending, depthWrite: false });
-    var lastPh = null, beams = [], lamps = {}, sway = { x: 0, z: 0, tx: 0, tz: 0, y: 0, ty: 0 }, swayN = 0;
+    var launched = false, lastPh = null, beams = [], lamps = {}, sway = { x: 0, z: 0, tx: 0, tz: 0, y: 0, ty: 0 }, swayN = 0;
     /* a landing: a beam of light rises from the place, a warm chime, and a lamp stays lit there for the rest of the round */
     function beacon(at, t, place) {
       var m = new T.Mesh(new T.CylinderGeometry(1.4, 2.2, 46, 20, 1, true), new T.MeshBasicMaterial({ color: '#ffd98a', transparent: true, opacity: 0.7, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide }));
@@ -198,7 +198,8 @@
         setRing(L === 'ring' ? targets(it) : []);
         var fm = /You face (north|east|south|west)/.exec(String(it.d[1] || '')), fd = fm ? fm[1].charAt(0).toUpperCase() : '';   /* turns: the glider waits at the school, nose the way he faces */
         if (fd) { home.set(0, 7, 0); gl.rotation.y = Math.atan2(-ARROW[fd][0], -ARROW[fd][1]); } else { home.set(-13, 4, 12); gl.rotation.y = 0; }
-        if (!flight) gl.position.copy(home);
+        if (!launched && !V.reduce) { launched = true; flight = { a: new T.Vector3(-40, 34, -70), b: home.clone(), t: S.time || 0, dur: 1.8, back: true }; try { V.api.sound && V.api.sound('game-sfx-glide', { vol: 0.7 }); } catch (e) {} }   /* the round opens: the glider drops off the Tower's rail far up the valley and glides in */
+        else if (!flight) gl.position.copy(home);
         sway.ty = 0;
         if (!V.reduce) { swayN++; sway.tx = [0, 5, -5, 3, -3][swayN % 5]; sway.tz = [0, -3, 2, -2, 3][swayN % 5]; }
         if (V.keyCard) V.keyCard.style.display = L === 'keymap' ? '' : 'none';
