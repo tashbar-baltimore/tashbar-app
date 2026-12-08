@@ -58,7 +58,7 @@ TLGAME.register({
   input: 'choices', choices: function (item) { return ['were', 'where', 'wear']; },
   show: function (item) { return { text: '7 × 8', say: '7 times 8' }; },   /* or { html: 'We {in} late.', say, long: true (a sentence: smaller, wraps), tag: 'Twin lock' }; html is the game's own escaped markup, {in} is where the answer goes */
   missSay: function (item) { return 'We were late.'; },   /* optional: what read-aloud says after a miss (default: "<say> is <answer>.") */
-  words: { level: 'door', Level: 'Door', levels: 'doors', unit: 'lock', units: 'locks', Units: 'Locks', item: 'word', trail: 'tower', build: 'Open', builds: 'opens', built: 'opened', crossed: 'Door open!', higher: 'The tower wakes up!', rule: 'Each right key turns a lock. 20 locks open the door.' },   /* optional: the game's own words on the core's screens (default: The Sky Bridges' bridge, stone, fact, trail) */
+  words: { level: 'door', Level: 'Door', levels: 'doors', unit: 'lock', units: 'locks', Units: 'Locks', item: 'word', trail: 'tower', build: 'Open', builds: 'opens', built: 'opened', crossed: 'Door open!', higher: 'The tower wakes up!', rule: 'Each right key turns a lock. 20 locks open the door.', test: 'tower test', Test: 'Tower test', round: 'climb' },   /* optional: the game's own words on the core's screens (default: The Sky Bridges' bridge, stone, fact, trail; test/Test name the chapter test, default 'chapter test'; round names one play, default 'round': 'Next round', 'One more round') */
   /* inputs per item (G-E4, 2026-12-03): inputFor(item) returns 'pad' | 'choices' | 'spot' | 'blocks' | 'build' | 'order' | 'world'.
      spot: spot(item) gives the document's words; each word is a big tap target (40 px+) and a Clean key sits below; the answer is the word's
      index as a string, or 'ok' for Clean; a miss names the word he tapped and rings the right one. words.clean names the Clean key.
@@ -74,7 +74,20 @@ TLGAME.register({
      [{ v: 'value', name: 'the Atlantic Ocean' }, ...] (up to 9); the scene draws them and, on a tap, calls api.answer(value) (true when the
      value is lit; anything else is ignored). The core still shows the question card, How to do it and read-aloud. The keys 1-9 and Tab put
      the keyboard on a target (off-screen keys that show when focused; the scene hears world.focus({ i, v, name, item }) and shows where it
-     is) and Enter lands. A miss says "You picked <name>" and marks the right one. words.land names the keys' group for screen readers. */
+     is) and Enter lands. A miss says "You picked <name>" and marks the right one. words.land names the keys' group for screen readers.
+     fill and step (G-E1X): fill(item) or step(item) gives { min, max, step, start, big, marks: [{ at, label }], count }: a tall gauge (fill)
+     or a long line (step) from min to max in steps (at most 1000); four step keys (- big, - 1, + 1, + big, labelled in the item's own step,
+     e.g. "+ 0.01") and the arrow keys (PageUp and PageDown for big) move it, Enter or Check answers; only the marks the game gives are
+     labelled (label only the tenths for "count the hundredths"); the answer is the value where it stops, or with count: true the number of
+     steps from min; values are counted in whole steps, so 0.1 + 0.2 never drifts; each move calls world.line({ k, n, value, item }).
+     slide (G-E1X): slide(item) gives { digits: '564', at: 0, hi: 4, lo: -3 }; at is the place of the last digit (0 ones, -1 tenths, 2
+     hundreds); the load of digit tiles slides along the place-value arm (◀ ▶ or the arrow keys), the point fixed; a 0 tile fills every empty
+     column between the load and the point (564 slid one left is 5 6 4 0; slid three right is 0.564), so the tiles always spell the answer;
+     a phone shows the short place names (TTh Th H T O t h th); each slide calls world.slide({ at, value, item }).
+     cents (G-E1X): cents(item) gives { pre: '$7 and', coins: [{ name: 'dime', value: 10 }, { name: 'penny', value: 1 }], max: 99 }; he taps a
+     coin (or the keys 1-4) to lay it out, Undo or Backspace takes the last back; the tray shows the coins and the cents laid out, never the
+     dollars added in; the answer is the number of cents; a miss says "You laid out 7 dimes, 9 pennies"; each change calls world.cents({ cents, item }).
+     While he works with build, fill, step, slide or cents, his value never shows in the question's {in}. */
   inputFor: function (item) { return 'spot'; }, spot: function (item) { return ['We', 'saw', 'dovid', 'today.']; }, blocks: function (item) { return ['c', 'a', 'n', "'", 't']; }, targets: function (item) { return [{ v: 'atlantic', name: 'the Atlantic Ocean' }, { v: 'pacific', name: 'the Pacific Ocean' }]; },
   pad: { neg: true, dot: true },                  /* optional (2026-12-03): a minus key (−) and a point key (.) on the pad, for integers and decimals; the page and the server both count the same number typed another way as right (".75" for 0.75, "7.0" for 7; gcSame_) */
   howTo: function (item) { return { steps: ['...', '...'], example: '...', pic: '' }; },   /* every item has a How to do it box */
