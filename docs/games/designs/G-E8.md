@@ -17,7 +17,7 @@ A Game Duel has no levels of its own. Its "levels" are the live games' levels, i
 | Game (row) | Levels a duel can use | Rungs (skill ids, `src/Placement.js`) |
 |---|---|---|
 | The Sky Bridges (G-CORE, G-E1G) | A1-A6, S1-S2, M1-M9, MX, D1-D2 | MATH.OPS.L03.03, L04.04, L04.05, L04.06, L04.01, L04.02 (division: evidence only, as in the game) |
-| The Word Tower (G-E1W) | T1-T2, L1-L2, P1-P3, V1-V3, S1-S3, R1-R3 | READ.FLU.L02.01, READ.PHON.L02.04, L03.03, L04.01, READ.VOC.L03.01, L04.01, L05.01, L06.01, L08.02 |
+| The Word Tower (G-E1W) | L1, T1-T2, W1-W2, L2, P1-P3, N1, S1-S3, R1-R3, F1 (N2 and F2 held out: see below) | READ.PHON.L02.04, READ.FLU.L02.01, READ.VOC.L02.01, READ.PHON.L03.03, READ.VOC.L03.01, READ.PHON.L04.01, READ.VOC.L04.03, L05.01, L06.01, L06.02 |
 | every later game | every level, once the game adds its `duel()` hook (section 6) | its own rungs |
 
 **Each level's rung, rung name and teaching lesson** are exactly those on the game's own design page, which copied them from the ladder: The Sky Bridges in `src/GameSky.js` (levels A1-D2, each with its `skill`) and the gap map's rung list (`gcLadder`, staff Curriculum > Games), The Word Tower in `docs/games/designs/G-E1W.md` ("Skills (ids) and what the game may master", and "The chapters"). The duel adds no level, changes no order and shows the level by the same name as the game, so a boy and his rebbe see the same rung in both.
@@ -71,12 +71,9 @@ The server builds every question; the page never chooses the right answer (today
 | Sky | `×` [a, b] | "a × b = ?" | 3 drawn from the neighbours in the table a × (b ± 1), (a ± 1) × b, right ± 1, ± 2, a + b | same test |
 | Sky | `÷` [a, b] | "a ÷ b = ?" | 3 drawn from quotient ± 1, ± 2, and b | same test (division: evidence only, as in the game) |
 
-| Tower | `gap` [sentence, RIGHT, wrong, wrong, tip] | the sentence with ___ | the item's own two wrong words | the game's answer; each wrong word was checked when the game was built not to fit (G-E1W design); the test checks none equals the right word |
-| Tower | `part` | "Make a word that means 'not happy': ___ + happy" (or "care + ___") | the item's own two wrong parts | same |
-| Tower | `clue` | the sentence, then "What does *narrow* mean?" | the item's own three wrong meanings | same |
-| Tower | `twin` | "Which word means the same as big?" / "the opposite of" | the item's own three wrong words | same |
-| Tower | `root` | "In telephone, what does tele mean?" | the item's own three wrong meanings | same |
-| Tower | `rootw` | "Which word has a root that means 'far'?" | the item's own three wrong words | same |
+| Tower (2026-12-08, the Tower's 2.0 doors) | every lock kind: `end`, `endw`, `spell`, `name`, `odd`, `tile`, `part`, `pmean`, `lit`, `twin`, `pair`, `root`, `rootw`, `pairf`, `fkind` (a mixed level's item carries its kind first) | the game's own words, e.g. "Which ending fits? Yesterday, Dovi jump___ over the log.", "Which spelling fits? The dog ___ very big.", "What two things are compared?" | the item's own other keys (`CH` in `GC_GAMES.tower.duel` names each kind's key fields) | the game's own `answer()`; each wrong key was checked when the item was made; the test checks none equals the right one |
+| Tower | `flash` (the word shows for a moment) | not a duel question: a flash needs the timed show | | |
+| Tower | `say` (N2) and `fmean` (F2): what a saying or comparison means | held out of duels: the right meaning is the single longest choice in 47% (N2) and 92% (F2) of items, so a boy could win by length (issue #1354). The test lets them in once that is fixed | | |
 
 For every Sky item the pool is cleaned first: never below 0, never the right answer, no duplicates (so 0 × 0, 7 × 7, 10 − 0 and 10 − ? never repeat or give themselves away). Then the server first picks at random how many wrong answers sit BELOW the right one (0 to 3, as far as the pool allows) and draws them from each side, so the right answer's place among the four numbers gives nothing away (review 2026-12-08: "right ± 1, then ± 2" always put it second). The test deals every item 5 times and fails if any place holds the right answer more than 40% of the time (today about 27 / 30 / 28 / 14%).
 

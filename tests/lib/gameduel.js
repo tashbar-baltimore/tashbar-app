@@ -21,7 +21,7 @@ function server() {
   const all = ev(`(function () { var bad = [], n = 0, games = gdGames_();
     games.forEach(function (g) { var G = GC_GAMES[g]; G.levels.forEach(function (lv) { if (!gdDealable_(G, lv)) return; gcItemsOf_(G, lv).list.forEach(function (d) { n++;
       var q = gdQ_(G, lv, d), right = gcRight_(G, lv.id, d), k = g + ' ' + lv.id + ' ' + JSON.stringify(d);
-      if (!q) { bad.push(k + ': no question'); return; }
+      if (!q) { if (G.duel(lv.id, d)) bad.push(k + ': no question'); else n--; return; }   /* a lock kind the game keeps out of duels (a flash lock) is skipped */
       if (q.o[q.a] !== right) bad.push(k + ': the right answer is not at a');
       if (q.o.length < 3 || q.o.length > 4) bad.push(k + ': ' + q.o.length + ' choices');
       if (q.o.filter(function (x) { return gcSame_(x, right) || String(x).toLowerCase() === String(right).toLowerCase(); }).length !== 1) bad.push(k + ': the right answer is a choice more than once');
@@ -39,17 +39,17 @@ function server() {
       var v = m[2] === '+' ? a + x : m[2] === '-' ? a - x : m[2] === '×' ? a * x : a / x; if (v !== y) bad.push(lv.id + ' ' + q.q + ' -> ' + r); }); });
     return bad.slice(0, 5); })()`);
   if (sums.length) f('a Sky Bridges duel question does not add up: ' + sums.join('; '));
-  /* every Sky level and every Word Tower level but the clue words can be dealt (clue words stay out until their wrong meanings match the
-     right one's length: review 2026-12-08) */
+  /* every Sky level and every Word Tower level but the two meaning levels can be dealt (N2 and F2 stay out until their wrong meanings match
+     the right one's length: review 2026-12-08, issue 1354) */
   const deal = ev(`gdGames_().map(function (g) { var G = GC_GAMES[g]; return G.levels.filter(function (lv) { return !gdDealable_(G, lv); }).map(function (lv) { return g + ' ' + lv.id; }); }).reduce(function (a, b) { return a.concat(b); }, [])`);
-  if (deal.join(',') !== 'tower V1,tower V2,tower V3') f('only the Word Tower clue words (V1-V3) may stay out of duels (out now: ' + (deal.join(', ') || 'none') + ')');
+  if (deal.join(',') !== 'tower N2,tower F2') f('only the Word Tower meaning levels N2 and F2 may stay out of duels (out now: ' + (deal.join(', ') || 'none') + ')');
   /* a word answer never gives itself away by length: in every dealt level the right answer is the single longest choice in at most 40% of
-     its items (review 2026-12-08: the clue words' right meaning was the longest in up to 83%) */
+     its items (review 2026-12-08: the clue words' right meaning was the longest in up to 83%; on the new Tower, N2 and F2 in 47% and 92%) */
   const longest = ev(`(function () { var bad = []; gdGames_().forEach(function (g) { var G = GC_GAMES[g]; G.levels.forEach(function (lv) { if (!gdDealable_(G, lv)) return;
-      var L = gcItemsOf_(G, lv).list, n = 0; L.forEach(function (d) { var q = gdQ_(G, lv, d), r = q.o[q.a]; if (!/^\\d+$/.test(r) && q.o.every(function (x, i) { return i === q.a || x.length < r.length; })) n++; });
+      var L = gcItemsOf_(G, lv).list, n = 0; L.forEach(function (d) { var q = gdQ_(G, lv, d); if (!q) return; var r = q.o[q.a]; if (!/^\\d+$/.test(r) && q.o.every(function (x, i) { return i === q.a || x.length < r.length; })) n++; });
       if (n > 0.4 * L.length) bad.push(g + ' ' + lv.id + ' ' + n + '/' + L.length); }); }); return bad; })()`);
   if (longest.length) f('the right word is the single longest choice too often: ' + longest.join('; '));
-  else oks.push('game duel: no dealt level gives the right word away by its length (clue words held back until fixed)');
+  else oks.push('game duel: no dealt level gives the right word away by its length (the meaning levels N2 and F2 held back until fixed)');
   /* the right answer's place among the numbers gives nothing away: over 5 deals of every Sky item, no place (smallest .. largest) holds it
      more than 40% of the time (review 2026-12-08: "right ±1, then ±2" always put it second) */
   const rank = ev(`(function () { var G = GC_GAMES.sky, rk = [0, 0, 0, 0], n = 0; for (var t = 0; t < 5; t++) G.levels.forEach(function (lv) { gcItemsOf_(G, lv).list.forEach(function (d) {
