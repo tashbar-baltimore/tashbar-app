@@ -288,7 +288,7 @@ What is new here:
 
 **The story.**
 - **Opening (8 s, skippable, read aloud):** winter mist lifts off the garden; the instruments stand still; Reb Binyomin opens a blank almanac on the stone table. "The valley needs a new almanac." Then: "Prove every line. Will you help?" (each spoken line at most 6 words)
-- **The goal at every size:** each round proves one page (14 lines); each chapter fills one part of the almanac and wakes one station of the garden for good; at the end of chapter 7 the full almanac rides the cable car down to the valley, and the farmers, the miller and the shepherds (men and boys) open it at the mill. The almanac on his map screen shows every page he has proven.
+- **The goal at every size:** each round proves one page (20 lines: the core's 20 right answers, "Lines X of 20"); each chapter fills one part of the almanac and wakes one station of the garden for good; at the end of chapter 7 the full almanac rides the cable car down to the valley, and the farmers, the miller and the shepherds (men and boys) open it at the mill. The almanac on his map screen shows every page he has proven.
 - **The meaning:** the curriculum's own name for science is Niflaos HaBorei, the wonders of the Creator. The garden shows that the world runs by steady, wonderful laws he can learn and trust, and that knowing them helps real people (the farmer plants on time, the miller knows the river, the family knows when Rosh Chodesh comes).
 - **Torah ties, only where honest:** the sun's place for each tefillah (Shacharis, Mincha, Maariv) and the three stars of Motzaei Shabbos (SCI.SKY.L03.01, L03.04: the sky model shows both); the moon and the Jewish calendar (Rosh Chodesh, the 15th's full moon for Pesach and Sukkos, the 12 moon-months 11 days short of the sun's year, the extra Adar seven times in 19 years: SCI.SKY.L03.03, L04.03, L06.04); where a fruit grows and its bracha (SCI.PLANT.L03.03, with only the lesson's own foods); one year from Pesach to Pesach as the Earth goes once round the sun (SCI.SKY.L07.03). No pasuk is written anywhere in the game, so no pasuk with the Divine Name can appear. The curriculum's name, Niflaos HaBorei (the meaning below), may be read on the almanac's cover, so it is on the Kodesh list.
 - **Calm rules:** lightning is a soft flash far over the valley model and a low roll of thunder, never a strike on a person or a house; the volcano is a small model cone on the sand table with a slow glow of lava, no destruction; the launcher on Launch Hill is brass (Newton's thought experiment), never a weapon, and it launches a ball on a toy-sized planet. Nothing is dark or frightening. Only boys and men appear; all food is kosher (the lesson's own foods).
@@ -413,7 +413,7 @@ The quoted questions below are the card text; each is spoken in a form of at mos
 
 ## 9. One round, second by second
 
-A round is 14 items (the core's minimum is 12; 80% for a star round). Example: A2 Shadow Clocks, an average Grade 3 boy.
+A round ends at 20 right answers or 40 answers (the core's round; the progress pill reads "Lines X of 20"; the server counts a round with 12+ answers on his level; 80% for a star round). Example: A2 Shadow Clocks, an average Grade 3 boy.
 
 - **0-2 s:** the round's jingle; the camera glides through the Garden Gate. Reb Binyomin's voice, from 0.5 s while the camera settles, speaks only the short line: "Midday. Where will the shadow fall?" (6 words). The full question is on the card only, never spoken (the read-aloud button reads it on tap). Every spoken question is at most 6 words, so TLVoice.lead stays at 3 s.
 - **3.5 s:** the three ghost shadows fade in at the foot of the post, 3 s after the voice began (B5); the sun stands high over the gate.
@@ -496,7 +496,7 @@ A round is 14 items (the core's minimum is 12; 80% for a star round). Example: A
 
 - **The almanac** on his map screen (`mapTop`): one page per level he has proven, its line drawings his own runs; mastered pages get a gold edge (the server's two-day rule).
 - **The garden wakes:** each chapter's boss round wakes its station for good; on My Kingdom, The Sky Garden island lights one lantern per mastered level and raises a landmark per chapter (one line in `GK_REGIONS`: `games: ['garden']`).
-- **Goals at every size:** this round's page (14 lines), this chapter's station, the whole almanac; a daily goal and a day-streak (the core's); personal bests and three stars per round; "Next time: ..." on every end card (card only, read aloud only on tap).
+- **Goals at every size:** this round's page (20 lines), this chapter's station, the whole almanac; a daily goal and a day-streak (the core's); personal bests and three stars per round; "Next time: ..." on every end card (card only, read aloud only on tap).
 
 ## 14. Art and sound to make or order (ordered 2026-12-08 by email; docs/art-orders/G-E7.md)
 

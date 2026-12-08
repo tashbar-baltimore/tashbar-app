@@ -108,7 +108,7 @@ const PLAN = [
       const live = await pg.waitForFunction(() => { const g = TLGARDEN.state(); return g && (g.live || TLGAME.state().round.input === 'order'); }, null, { timeout: 12000 }).then(() => true).catch(() => false);
       await pg.waitForTimeout(700);
       const info = await pg.evaluate(() => { const g = TLGARDEN.state(), log = window.TLVoice ? TLVoice.log() : [], last = log.filter(l => l.q).slice(-1)[0];
-        return { fit: TLGARDEN.fit(), px: TLGARDEN.targetPx(), spoke: g.spoke, voiceAt: last ? last.t : null, liveAt: g.liveAt ? (g.liveAt - performance.now()) / 1000 : null, stats: g.stage && g.stage.stats ? g.stage.stats() : null, card: (document.querySelector('#tlg .tlg-q') || {}).innerText }; });
+        return { fit: TLGARDEN.fit(), cross: TLGARDEN.cross(), sort: TLGARDEN.sort(), labels: TLGARDEN.labels(), px: TLGARDEN.targetPx(), spoke: g.spoke, voiceAt: last ? last.t : null, liveAt: g.liveAt ? (g.liveAt - performance.now()) / 1000 : null, stats: g.stage && g.stage.stats ? g.stage.stats() : null, card: (document.querySelector('#tlg .tlg-q') || {}).innerText }; });
       shots.push(await shot(String(i + 1).padStart(2, '0') + '-' + p.tag + '-b-targets'));
       /* answer: a tap ON the model where the target is (or the order tiles) */
       if (i < PLAN.length - 1) await push(PLAN[i + 1].d);   /* the next planned item waits on the core's list before he answers (the core asks 260 ms after) */
@@ -133,6 +133,10 @@ const PLAN = [
   await browser.close();
   fs.writeFileSync(path.join(outDir, 'report.json'), JSON.stringify(report, null, 1));
   let unfit = 0; for (const n of Object.keys(report)) report[n].items.forEach(x => { if (x.fit && !x.fit.ok) unfit++; });
+  let crossed = 0, small = 0, nolab = 0; for (const n of Object.keys(report)) report[n].items.forEach(x => { if (x.cross && !x.cross.ok) crossed++; if (x.sort && !x.sort.ok) small++; if (x.labels && !x.labels.ok) nolab++; });
+  console.log(crossed ? 'CROSS FAIL: ' + crossed + ' item(s) have a ghost at 80-100 degrees to the upright' : 'CROSS ok: no ghost meets an upright at 80-100 degrees');
+  console.log(small ? 'SORT FAIL: ' + small + ' item(s) frame the asked thing under 120 px or the gap under 60 px' : 'SORT ok: every asked thing 120 px+, the gap 60 px+');
+  console.log(nolab ? 'LABELS FAIL: ' + nolab + ' item(s) without East/West on screen' : 'LABELS ok: East (sunrise) left and West (sunset) right on every item');
   console.log(unfit ? 'FIT FAIL: ' + unfit + ' item(s) have the sun, the thing or a target outside the space between the card and the bins' : 'FIT ok: every item fits between the card and the bins');
-  for (const n of Object.keys(report)) { const r = report[n]; console.log(n, 'errors:', r.errs.length, r.errs.slice(0, 5)); r.items.forEach(x => console.log(' ', x.tag, 'live', x.live, 'landed', x.landed, 'FIT', x.fit && x.fit.ok, x.fit && !x.fit.ok ? JSON.stringify(x.fit) : '', 'px', x.px, 'spoke', JSON.stringify(x.spoke), 'fps', x.stats && x.stats.fps, 'calls', x.stats && x.stats.calls, 'tris', x.stats && x.stats.tris, 'plain', x.stats && x.stats.plain && x.stats.plain.length)); }
+  for (const n of Object.keys(report)) { const r = report[n]; console.log(n, 'errors:', r.errs.length, r.errs.slice(0, 5)); r.items.forEach(x => console.log(' ', x.tag, 'cross', JSON.stringify(x.cross && x.cross.angles), 'sort', JSON.stringify(x.sort), 'live', x.live, 'landed', x.landed, 'FIT', x.fit && x.fit.ok, x.fit && !x.fit.ok ? JSON.stringify(x.fit) : '', 'px', x.px, 'spoke', JSON.stringify(x.spoke), 'fps', x.stats && x.stats.fps, 'calls', x.stats && x.stats.calls, 'tris', x.stats && x.stats.tris, 'plain', x.stats && x.stats.plain && x.stats.plain.length)); }
 })();

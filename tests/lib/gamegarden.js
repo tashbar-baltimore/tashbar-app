@@ -8,7 +8,8 @@
      (d) every practice and check item of the rung's lesson is mapped to at least one game item (`from`), except the 32 excused by id
          (design section 1e); every `from` names a real lesson item;
      (e) no level uses a later rung (each level's skill is its own rung, in ladder order);
-     (f) every why line (missSay) is 4 words or fewer and at most 2.0 s by TLVoice's estimate (words x 0.42 s + 0.3 s);
+     (f) every why line (missSay), for EVERY wrong pick, is 4 words or fewer and at most 2.0 s by TLVoice's estimate (words x 0.42 s + 0.3 s),
+         and answers that pick: a wrong side says the shadow goes away from the sun, too short a shadow says lower sun, SET longest/shortest name it;
      (g) every spoken line (question, story) is 6 words or fewer, with the full text on the card; every SET item has 3-5 notches and starts on
          a notch that is not the answer;
      (h) no bank string has a Kodesh word outside the section 15 list, and no Divine Name;
@@ -31,10 +32,10 @@ const KODESH_SCAN = KODESH_OK.concat(['hashem', 'torah', 'pasuk', 'pesukim', 'ro
 const DIVINE = /[י][ה][ו][ה]|\bG-?d\b|\bGod\b|\bLord\b|\bElohim\b/;
 
 /* (a) the second function: the sun's real geometry, written apart from the game's tables */
-const ANG = { early: 18, am: 50, noon: 90, pm: 130, late: 162 }, TILT = 35;
+const ANG = { early: 18, am: 50, noon: 90, pm: 130, late: 162 }, TILT = 25, R = 6.8, CY = 1.0, CZ = -4.0;   /* the arc: radius, the height of its feet, its middle pushed south */
 function geo(n, h) {
   if (!(n in ANG)) return { kind: 'none' };
-  const a = ANG[n] * Math.PI / 180, t = TILT * Math.PI / 180, up = Math.sin(a), sx = -Math.cos(a), sy = up * Math.cos(t), sz = -up * Math.sin(t);
+  const a = ANG[n] * Math.PI / 180, t = TILT * Math.PI / 180, up = Math.sin(a), sx = -Math.cos(a) * R, sy = CY + up * Math.cos(t) * R, sz = CZ - up * Math.sin(t) * R;   /* the sun's place, seen from the stick's foot */
   const elev = Math.atan2(sy, Math.hypot(sx, sz)), len = (h || 1) / Math.tan(elev), dx = -sx;   /* the shadow points away from the sun; +x is west */
   const ratio = len / (h || 1), size = ratio >= 2.5 ? 'long' : ratio > 1 ? 'mid' : 'short';
   if (size === 'short') return { kind: 'short', ratio };
@@ -64,7 +65,7 @@ function uiText() {   /* the page's text functions, read in node (src/GameGarden
   const w = { TLGAME: { register: () => {} } }; w.window = w;
   vm.runInNewContext(t, { window: w, TLGAME: w.TLGAME, Math, JSON, String, Object, Array });
   const T = w.TLGARDEN_TEXT;
-  return { T, reg: T && { missSay: it => T.why(it.d), howTo: it => T.howTo(it.d), order: it => T.order(it.d), skills: [] } };
+  return { T, reg: T && { missSay: it => T.why(it.d, it.pick), howTo: it => T.howTo(it.d), order: it => T.order(it.d), skills: [] } };
 }
 
 function server() {
@@ -106,8 +107,18 @@ function server() {
       if (d.k === 'st') { if (d.notches.length < 3 || d.notches.length > 5) f('(g) ' + key + ' has ' + d.notches.length + ' notches (3-5)'); if (d.start === a || d.notches.indexOf(d.start) < 0) f('(g) ' + key + ' starts on the answer or off the dial'); }
       /* (f) why line; (g) spoken line; How to do it */
       const why = reg.missSay({ d, a }), sp = T.speak(d), card = T.card(d), how = reg.howTo({ d });
-      if (!why || words(why) > 4 || est(why) > 2.0) f('(f) why line "' + why + '" (' + words(why) + ' words, ' + est(why).toFixed(2) + ' s; at most 4 words and 2.0 s): ' + key);
-      if ((d.k === 'st' || d.k === 'pr') && why !== T.WHY[d.k === 'st' ? T.SHADOW[a] : a]) f('(f) the why line must name the RIGHT shadow (' + (d.k === 'st' ? T.SHADOW[a] : a) + '): "' + why + '": ' + key);
+      const picks = d.k === 'sq' ? [''] : T.targets(d).map(t => t.v).filter(v => v !== a);
+      picks.forEach(p => { const w = reg.missSay({ d, a, pick: p }), pk = key + ' (picked ' + p + ')';
+        if (!w || words(w) > 4 || est(w) > 2.0) f('(f) why line "' + w + '" (' + words(w) + ' words, ' + est(w).toFixed(2) + ' s; at most 4 words and 2.0 s): ' + pk);
+        if (d.k === 'pr') { const sa = T.sideOf(a), sp2 = T.sideOf(p);
+          if (a === 'none' && w !== T.WHY.none) f('(f) a hidden sun must say "No sun, no shadow.": ' + pk);
+          else if (a !== 'none' && p === 'none' && w !== T.WHY.out) f('(f) "no shadow" picked in the sun must say "' + T.WHY.out + '": ' + pk);
+          else if (sa && sp2 && sa !== sp2 && w !== T.WHY.side) f('(f) the wrong side must say "' + T.WHY.side + '", not "' + w + '": ' + pk);
+          else if (p === 'short' && T.LEN[a] === 2 && w !== T.WHY.lower) f('(f) short picked at mid-morning or mid-afternoon must say "' + T.WHY.lower + '": ' + pk);
+          else if (a === 'short' && p !== 'none' && w !== T.WHY.short) f('(f) a midday miss must say "' + T.WHY.short + '": ' + pk); }
+        if (d.k === 'st' && d.want === 'longest' && w !== T.WHY.longest) f('(f) SET longest must say "' + T.WHY.longest + '": ' + pk);
+        if (d.k === 'st' && d.want === 'shortest' && w !== T.WHY.shortest) f('(f) SET shortest must say "' + T.WHY.shortest + '": ' + pk);
+        if (d.k === 'sp' && w !== T.WHY.spot) f('(f) the dark spot must say "' + T.WHY.spot + '": ' + pk); });
       if ((card.match(/stick's/g) || []).length > 1 || /the stick's (west|east)/.test(card)) f(key + ': garbled card "' + card + '"');
       if (!sp || words(sp) > 6) f('(g) spoken line "' + sp + '" (' + words(sp) + ' words; at most 6): ' + key);
       if (!card || card.length < sp.length) f(key + ': the card must carry the full question');
