@@ -311,7 +311,7 @@
   function gates3d(it) {
     if (!P3) return; var st = P3.st, T = st.THREE, R = (window.TLGAME.state() || {}).round, ch = (R && R.choices) || [];
     clearGates(); P3.tx = 0;   /* he steers back to the middle as the new gates come, so none hides under the tiles */
-    var gap = spacing(), w = Math.min(3.4, gap * (P3.st.camera.aspect > 1.2 ? 0.9 : 0.78)), n = ch.length;   /* portrait: narrower plates, a gap between gates and to the screen edge */
+    var gap = spacing(), w = Math.min(3.4, gap * (P3.st.camera.aspect > 1.2 ? 0.9 : 0.66)), n = ch.length;   /* portrait: narrower plates, a gap between gates and to the screen edge */
     ch.forEach(function (c, i) {
       var grp = new T.Group(), x = (i - (n - 1) / 2) * gap;
       var plate = st.plate(String(c), { w: w, h: w * 0.5, tex: 'plaster', font: "'Inter','Trebuchet MS',sans-serif" }); plate.position.y = 2.3; grp.add(plate);
