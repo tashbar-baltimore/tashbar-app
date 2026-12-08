@@ -326,9 +326,12 @@
     if (V && (V.ch === 'c7' || V.ch === 'c10') && it0 && kind(it0) === 'split' && P3.gates.length) {   /* Moguls and the Traverse: one snow bump for each beat; he hops them on his way through */
       var d1 = String(it0.d[1]), nb = d1.charAt(0) === '#' ? parseInt(d1.slice(1), 10) : String(right(it0)).split('-').length, bg = new T.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2);
       for (var b = 0; b < Math.min(nb || 0, 5); b++) { var mo = st.mesh(bg, 'snow', 1, 1, { tint: '#d6e2f5' }); mo.scale.set(1.5, 0.55, 0.8); mo.position.set(-P3.gates[0].x, 0, -1.8 - b * 1.9); mo.userData.keep = true; P3.gates[0].g.add(mo); } P3.hop = true; } else P3.hop = false;
+    if (V && V.ch === 'c4' && P3.gates.length) {   /* the Frozen Lake: open water just past the gates; the right gate's ice bridge rises over it */
+      var q1 = P3.gates[0], wat = new T.Mesh(new T.PlaneGeometry(P3.gates.length * spacing() + 6, 2.6), new T.MeshStandardMaterial({ color: '#2f74a8', roughness: 0.12, metalness: 0.1, emissive: '#123a5c', emissiveIntensity: 0.35 })); wat.rotation.x = -Math.PI / 2; wat.position.set(-q1.x, 0.03, -2.4); wat.receiveShadow = true; wat.userData.keep = wat.userData.own = true; q1.g.add(wat);
+      P3.gates.forEach(function (q) { var br = new T.Mesh(new T.BoxGeometry(Math.min(2.6, spacing() * 0.7), 0.22, 2.9), new T.MeshStandardMaterial({ color: '#d8ecfa', roughness: 0.25, emissive: '#7fb4dc', emissiveIntensity: 0.25 })); br.receiveShadow = true; br.position.set(0, 0.12, -2.4); br.visible = false; br.userData.keep = br.userData.own = true; q.g.add(br); q.bridge = br; }); }
     P3.come = performance.now(); P3.state = 'come'; P3.litOnce = false;
   }
-  function clearGates() { if (!P3) return; P3.gates.forEach(function (q) { P3.st.scene.remove(q.g); q.g.traverse(function (o) { if (o.isSprite) { o.material.map.dispose(); o.material.dispose(); } else if (o.geometry) o.geometry.dispose(); }); });   /* a sprite's shape is shared by three.js: free only its own paint */ P3.gates = []; }
+  function clearGates() { if (!P3) return; P3.gates.forEach(function (q) { P3.st.scene.remove(q.g); q.g.traverse(function (o) { if (o.isSprite) { o.material.map.dispose(); o.material.dispose(); } else if (o.geometry) { o.geometry.dispose(); if (o.userData.own) o.material.dispose(); } }); });   /* a sprite's shape is shared by three.js: free only its own paint */ P3.gates = []; }
   function plant3d(x) { if (!P3) return; var st = P3.st, T = st.THREE, grp = new T.Group();
     var pole = st.mesh(new T.CylinderGeometry(0.06, 0.06, 2.2, 6), 'brass', 1, 3, { tint: '#3a6fd8' }); pole.position.y = 1.1; grp.add(pole);
     var flag = st.mesh(new T.PlaneGeometry(0.7, 0.45), 'plaster', 1, 1, { tint: '#3a6fd8', side: T.DoubleSide }); flag.position.set(0.36, 1.95, 0); grp.add(flag);
@@ -366,6 +369,7 @@
   function answer3d(r) {
     if (!P3) return; var R = (window.TLGAME.state() || {}).round, picked = R ? String(R.typed) : '', a = String(r.item.a), qp = P3.gates.filter(function (q) { return q.c === picked; })[0], qa = P3.gates.filter(function (q) { return q.c === a; })[0];
     P3.tx = qp ? (r.ok ? qp.x : qp.x * 0.35) : 0; P3.glow = null;   /* a miss only leans toward his gate, so the glowing right gate stays in view */
+    if (qa && qa.bridge) qa.bridge.visible = true;   /* the Frozen Lake: the ice bridge forms under the right gate */
     if (r.ok) { P3.state = 'pass'; spray3d(P3.tx); plant3d(P3.tx); }
     else { P3.state = 'wait'; if (qa) { qa.plate.scale.set(1.15, 1.15, 1); P3.glow = qa.plate; } P3.gates.forEach(function (q) { if (q !== qa) q.g.children.forEach(function (o) { if (!o.userData.keep) o.visible = q === qp; }); });   /* the moguls stay: they belong to the slope, not to a gate */ setTimeout(function () { if (P3 && P3.state === 'wait') P3.state = 'pass'; }, 1700); }
   }
