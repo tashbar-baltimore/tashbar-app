@@ -60,12 +60,15 @@
   function order(it) { return it.d.map(String); }
   function stretchChoices(n) {
     var d = dig(n), right = partsText(n), o = [right];
-    var add = function (list) { var s = list.filter(function (x) { return x; }).join(' + '); if (s && o.indexOf(s) < 0) o.push(s); };
+    var add = function (list) { var sum = list.reduce(function (t, x) { return t + x; }, 0), s = list.filter(function (x) { return x; }).join(' + '); if (s && sum !== n && o.indexOf(s) < 0) o.push(s); };   /* a wrong choice never adds up to n (455 = 400 + 5 + 50 is right too) */
     add([d[0], d[1], d[2]]);                                  /* the digits alone: 4 + 4 + 5 */
     add([d[0] * 100, d[1], d[2] * 10]);                      /* tens and ones swapped: 400 + 4 + 50 */
     add([d[0] * 10, d[1] * 100, d[2]]);                      /* hundreds and tens swapped: 40 + 400 + 5 */
     add([d[0] * 100, d[1] * 100, d[2]]);                     /* the tens worth hundreds: 400 + 400 + 5 */
     add([d[0] * 1000, d[1] * 10, d[2]]);                     /* one 0 too many: 4000 + 40 + 5 */
+    add([d[0] * 100, d[1] * 10, d[2] * 10]);                 /* the ones worth tens: 400 + 40 + 50 */
+    add([d[0] * 10, d[1] * 10, d[2]]);                       /* the hundreds worth tens: 40 + 40 + 5 */
+    add([d[0] * 100 + 100, d[1] * 10, d[2]]);                /* one hundred too many */
     return shuffle(o.slice(0, 4));
   }
   function hopChoices(it) {
@@ -90,8 +93,8 @@
   function show(it) {
     var op = opOf(it.lv), d = it.d, n = Number(d[0]);
     if (op === 'build') {
-      if (d[1]) return { html: '<span class="tly-ear" aria-label="Listen to the order">Listen!</span>{in}', say: 'Build ' + words(n) + '.', tag: 'Spoken order: build what you hear' };
-      return { html: 'Build <b>' + n + '</b>{in}', say: 'Build ' + words(n) + '.', tag: 'Order' };
+      if (d[1]) return { html: '<span class="tly-ear" aria-label="Listen to the order">Listen!</span> {in}', say: 'Build ' + words(n) + '.', tag: 'Spoken order: build what you hear' };
+      return { html: 'Build <b>' + n + '</b> {in}', say: 'Build ' + words(n) + '.', tag: 'Order' };
     }
     if (op === 'place') return { html: placeWords(d, !!d[3]) + ' = {in}', say: 'Write the number for ' + placeWords(d, !!d[3]) + '.', tag: 'Write the slip', long: true };
     if (op === 'which') return { html: 'In <b>' + lit(n, d[1]) + '</b>, the bright ' + String(n).charAt(d[1]) + ' is in which place?{in}', say: 'In ' + words(n) + ', which place is the ' + String(n).charAt(d[1]) + ' in?', tag: 'Which place?', long: true };
@@ -116,7 +119,7 @@
     if (op === 'cmp') return d[0] + (a === '<' ? ' is less than ' : a === '>' ? ' is more than ' : ' is the same as ') + d[1] + '.';
     if (op === 'order') return 'Smallest first: ' + a + '.';
     if (op === 'jump') return d[0] + (d[1] > 0 ? ' plus ' : ' minus ') + Math.abs(d[1]) + ' is ' + a + '.';
-    if (op === 'hop') return 'It was ' + a.replace('+', 'plus ').replace('-', 'minus ') + '.';
+    if (op === 'hop') return 'It was ' + a.replace(/^[+-]/, '') + (a.charAt(0) === '-' ? ' less.' : ' more.');
     return '';
   }
 
@@ -131,7 +134,7 @@
     join: [['Hundreds: write that digit first.', 'Then the tens digit. No tens? Write 0.', 'Then the ones digit. Press Check.'], '300 + 40 + 8 = 348. And 500 + 6 = 506.'],
     cmp: [['Look at the hundreds first. The bigger hundreds wins.', 'Same hundreds? Look at the tens. Then the ones.', 'The open side of < or > faces the bigger number.'], '418 > 392, because 4 hundreds is more than 3 hundreds.'],
     order: [['Find the load with the fewest hundreds. Tap it first.', 'Same hundreds? Look at the tens, then the ones.', 'Keep going to the biggest.'], '527, 275, 572, 257: first 257, then 275, 527, 572.'],
-    jump: [['Find the place that moves: 1, 10 or 100.', 'Change only that digit, up or down by one.', 'A 9 going up becomes 0, and the next place goes up.'], '463 + 10 = 473. And 295 + 10 = 305.'],
+    jump: [['Find the place that moves: 1, 10 or 100.', 'Change only that digit, up or down by one.', 'A 9 going up becomes 0, and the next place goes up.', 'A 0 going down becomes 9, and the next place goes down.'], '463 + 10 = 473. 295 + 10 = 305. 205 − 10 = 195.'],
     hop: [['Find the digit that changed.', 'Its place tells the size: 1, 10 or 100.', 'Bigger number at the end? It was a plus. Smaller? A minus.'], '624 to 524: the hundreds went down. That was -100.']
   };
   function howTo(it) { var h = HOW[opOf(it.lv)] || HOW.build; return { steps: h[0], example: h[1] }; }
@@ -148,8 +151,8 @@
     for (i = 0; i < d[2]; i++) { s += sq(x, top + H - u, cols[2]) + '<rect x="' + x + '" y="' + (top + H - u) + '" width="' + (u - g) + '" height="' + (u - g) + '" fill="none" stroke="' + edge[2] + '" stroke-width="1.2"/>'; x += u + 3; }
     groups.push([x2, x]); var w = Math.max(x + 4, 120), lab = '';
     [0, 1, 2].forEach(function (p) { var gx = groups[p], cx = d[p] ? (gx[0] + gx[1]) / 2 : gx[0] + 8, on = mark && mark.indexOf(p) >= 0;
-      lab += '<text x="' + cx + '" y="' + (top + H + 15) + '" text-anchor="middle" font-size="12" font-weight="' + (on ? 800 : 600) + '" fill="' + (on ? '#b3460c' : '#3a2a14') + '">' + d[p] + ' ' + (d[p] === 1 ? ONE[p] : PLACE[p]) + '</text>'; });
-    return '<svg class="tly-why" viewBox="0 0 ' + w + ' ' + (top + H + 22) + '" width="' + Math.min(360, w * 1.15) + '" role="img" aria-label="' + esc(n + ': ' + placeWords(d)) + '">' + s + lab + '</svg>';
+      lab += '<text x="' + cx + '" y="' + (top + H + 15 + (p === 1 ? 14 : 0)) + '" text-anchor="middle" font-size="12" font-weight="' + (on ? 800 : 600) + '" fill="' + (on ? '#b3460c' : '#3a2a14') + '">' + d[p] + ' ' + (d[p] === 1 ? ONE[p] : PLACE[p]) + '</text>'; });
+    return '<svg class="tly-why" viewBox="0 0 ' + w + ' ' + (top + H + 36) + '" width="' + Math.min(360, w * 1.15) + '" role="img" aria-label="' + esc(n + ': ' + placeWords(d)) + '">' + s + lab + '</svg>';
   }
   function why(it) {
     var op = opOf(it.lv), d = it.d, a = answer(it.lv, d);
@@ -293,7 +296,7 @@
   function endLines(sum) {
     var o = [];
     if (sum.mode === 'boss') o.push(sum.bossWon ? 'The Stone Gate is raised! The first families can walk in.' : 'The gate needs a few more courses. Try the test again.');
-    else if (sum.stones >= sum.need) o.push('A full course of the Stone Gate is laid: ' + sum.stones + ' loads.');
+    else if (sum.stones >= sum.need) o.push('All 20 stones of the gate are laid: ' + sum.stones + ' loads.');
     else o.push(sum.stones + ' loads sent to the gate.');
     var st = window.TLGAME.state() || {}, ls = (st.view && st.view.levels) || [], cid = sum.cur && sum.cur.id ? sum.cur.id : sum.cur || (st.view && st.view.cur);
     var nx = ls.filter(function (l) { return l.id === cid; })[0] || ls.filter(function (l) { return l.state !== 'mastered' && l.state !== 'placed'; })[0];
@@ -308,7 +311,7 @@
     skills: ['MATH.PV.L03.02', 'MATH.PV.L03.03', 'MATH.PV.L03.01', 'MATH.PV.L03.04'],
     covers: ['MATH.PV.L03.02', 'MATH.PV.L03.03', 'MATH.PV.L03.01', 'MATH.PV.L03.04'],
     words: { level: 'job', Level: 'Job', levels: 'jobs', unit: 'load', units: 'loads', Units: 'Loads', item: 'load', trail: 'yard', build: 'Build', builds: 'builds', built: 'built',
-      crossed: 'Course laid!', higher: 'The gate rises!', rule: 'Each right load lays a stone on the gate. 20 stones lay a course.', undo: 'Undo' },
+      crossed: 'Gate finished!', higher: 'The gate rises!', rule: 'Each right load lays a stone on the gate. 20 stones finish it.', undo: 'Undo' },
     story: { lines: ['Families are moving into the new quarter before Pesach.', 'Every house, the well and the gate are built from this yard.', 'You run the yard. Every load that leaves is yours.'],
       say: 'Families are moving into the new quarter before Pesach. Every house, the well and the gate are built from this yard. You run the yard. Every load that leaves is yours.' },
     answer: answer,
