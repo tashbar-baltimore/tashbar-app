@@ -268,6 +268,8 @@
         Z.boatZ += (tz - Z.boatZ) * Math.min(1, dt * (Z.reduce ? 60 : 1.4)); Z.boatY += (ty - Z.boatY) * k;
         Z.boat.position.set(0, Z.boatY + (Z.reduce ? 0 : Math.sin(t * 1.6) * 0.03), Z.boatZ); Z.boat.rotation.z = Z.reduce ? 0 : Math.sin(t * 1.1) * 0.015;
         Z.gauge.position.set(-WIDE / 2 + 0.12, lockY(Z.lock) - DEPTH, -Z.lock * LOCK - 1.6); Z.mark.position.y = Z.level * DEPTH;
+        if (Z.sunL === undefined) { Z.sunL = null; S.scene.children.forEach(function (o) { if (o.isDirectionalLight && !Z.sunL) Z.sunL = o; }); if (Z.sunL) { Z.sun0 = Z.sunL.color.clone(); Z.sunI = Z.sunL.intensity; Z.warm = new T.Color(0xffa868); } }
+        if (Z.sunL) { var day = Math.min(1, Z.lock / Math.max(1, (Z.need || 20) - 1)); Z.sunL.color.copy(Z.sun0).lerp(Z.warm, day * 0.7); Z.sunL.intensity = Z.sunI * (1 - 0.25 * day); }   /* Erev Shabbos: each crate delivered, the sun sinks warmer and lower */
         if (Z.flag && !Z.reduce) Z.flag.rotation.y = Math.sin(t * 3.2) * 0.35;
         Z.gulls.forEach(function (gl) { var u = gl.userData, an = u.p + t * u.w * (Z.reduce ? 0 : 1); gl.position.set(Math.cos(an) * u.r, lockY(Z.lock) + u.h + Math.sin(t * 0.7 + u.p) * 0.3, Z.boatZ - 6 + Math.sin(an) * u.r); gl.rotation.y = -an; gl.scale.y = Z.reduce ? 1 : 1 + Math.sin(t * 6 + u.p) * 0.5; });
         var up = S.camera.aspect < 1;   /* a phone held upright: stand further back and look higher, so the boat shows above the keys */
