@@ -1,4 +1,4 @@
-/* Build the unlocked student edition of Book 1. The book comes from the same
+/* Build the unlocked student edition of the finished books (BOOKS below). They come from the same
    Code Aleph checkout as the editorial reader; do not copy its text into Git. */
 const fs = require('node:fs'), path = require('node:path');
 const { md2html } = require('./aleph-reader.js');
@@ -134,25 +134,39 @@ function studentMarkdown(text) {
      The private manuscript has no need for external links in the student reader. */
   return md2html(text.replace(/^(\*[^*\n]+\*)(?=\n\*[^*\n]+\*\s*$)/gm,'$1\uE000'), () => '#').replace(/\uE000 ?/g,'<br>');
 }
+/* The finished books (final round). Book 1 keeps its old address so bookmarks
+   on shared Chromebooks still open; later books get their own folder. */
+const BOOKS = [
+ {num:1,handle:'aleph',dir:'',title:BOOK,blurb:'A lights-out mystery. A clue in Hebrew. A key hidden in the snow.',tone:'blue',mark:'✧'},
+ {num:2,handle:'aleph2',dir:'book-2',title:'The Tunnel under the Old City',blurb:'A map torn in two. A tunnel under Yerushalayim. A key hidden since 1948.',tone:'plum',mark:'✦'}
+];
 function build(src, dest) {
+  let total=0;
+  for(const b of BOOKS){
+    if(b.num>1&&!fs.existsSync(path.join(src,'books','book-'+b.num,'ch40.md')))continue;
+    total+=buildBook(src,b.dir?path.join(dest,b.dir):dest,b);
+  }
+  return total;
+}
+function buildBook(src, dest, b) {
   const chapters = Array.from({length:40},(_,i)=>{
-    const n=i+1, file='ch'+String(n).padStart(2,'0'), md=fs.readFileSync(path.join(src,'books','book-1',file+'.md'),'utf8');
+    const n=i+1, file='ch'+String(n).padStart(2,'0'), md=fs.readFileSync(path.join(src,'books','book-'+b.num,file+'.md'),'utf8');
     const a=/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/.exec(md);
-    if(!a)throw Error('No chapter metadata: '+file);
+    if(!a)throw Error('No chapter metadata: book-'+b.num+'/'+file);
     const title=/^title:[ \t]*(.+)$/m.exec(a[1]), number=/^chapter:\s*(\d+)\s*$/m.exec(a[1]);
-    if(!title||!number||Number(number[1])!==n)throw Error('Incorrect chapter metadata: '+file);
+    if(!title||!number||Number(number[1])!==n)throw Error('Incorrect chapter metadata: book-'+b.num+'/'+file);
     const student=a[2].split(/^##\s+Pictures\s*$/mi)[0];
     const section=student.search(/^##\s+(?:Kivi|Code corner)/mi);
     const story=section<0?student:student.slice(0,section), extras=section<0?'':student.slice(section);
-    if(story.trim().split(/\s+/).length<300)throw Error('Incomplete chapter: '+file);
+    if(story.trim().split(/\s+/).length<300)throw Error('Incomplete chapter: book-'+b.num+'/'+file);
     return {n,file,title:title[1].trim().replace(/^["']|["']$/g,''), story,extras};
   });
   fs.mkdirSync(dest,{recursive:true});
-  const cover=path.join(src,'art','pics','ca-b1-cover.png');
+  const cover=path.join(src,'art','pics','ca-b'+b.num+'-cover.png');
   if(fs.existsSync(cover))fs.copyFileSync(cover,path.join(dest,'cover.png'));
-  const coverImg=fs.existsSync(cover)?'<img class="cover" src="cover.png" alt="The Key in the Snow cover" width="190" height="285">':'';
+  const coverImg=fs.existsSync(cover)?'<img class="cover" src="cover.png" alt="'+esc(b.title)+' cover" width="190" height="285">':'';
   const list=chapters.map(c=>'<li><a href="'+c.file+'.html">'+esc(c.title)+'</a></li>').join('');
-  fs.writeFileSync(path.join(dest,'index.html'),page(BOOK,false,coverImg+'<p class="kicker">Code Aleph · Book 1</p><h1>'+BOOK+'</h1><p>A lights-out mystery. A clue in Hebrew. A key hidden in the snow.</p><div class="actions"><a class="button" href="ch01.html">Start reading</a></div><h2>All 40 chapters</h2><ol class="list">'+list+'</ol>'));
+  fs.writeFileSync(path.join(dest,'index.html'),page(b.title,false,coverImg+'<p class="kicker">Code Aleph · Book '+b.num+'</p><h1>'+esc(b.title)+'</h1><p>'+esc(b.blurb)+'</p><div class="actions"><a class="button" href="ch01.html">Start reading</a></div><h2>All 40 chapters</h2><ol class="list">'+list+'</ol>'));
   const leaves = chapters.flatMap(c=>splitStory(c.story).map((body,i,all)=>({c,body,i,len:all.length,file:c.file+(i?'-p'+(i+1):'')+'.html'})));
   for(const [i,l] of leaves.entries()){
     const {c}=l, prev=leaves[i-1], next=leaves[i+1];
@@ -189,7 +203,10 @@ function buildShelf(dest,hasAleph){
   function spine(book,title,type,href,tone,mark) {
     return '<section><a class="spine" data-tone="'+tone+'" href="'+esc(href)+'" data-book-resume="'+book+'"><span class="spine-emblem" aria-hidden="true">'+mark+'</span><strong>'+esc(title)+'</strong><span class="spine-band" aria-hidden="true"></span><span class="spine-type">'+esc(type)+'</span><span class="spine-action" data-book-action>Open book</span></a></section>';
   }
-  if(hasAleph)cards.stories.push(spine('aleph',BOOK,'Code Aleph · 40 chapters','/read/code-aleph/','blue','✧'));
+  if(hasAleph)for(const b of BOOKS){
+    const href='/read/code-aleph/'+(b.dir?b.dir+'/':'');
+    if(b.num===1||fs.existsSync(path.join(dest,'..','code-aleph',b.dir,'index.html')))cards.stories.push(spine(b.handle,b.title,'Code Aleph · Book '+b.num,href,b.tone,b.mark));
+  }
   for(const [j,[id,collection,kind,label]] of SHORTS.entries()){
     const t=out.find(t=>t.id===id);
     if(!t||t.source!=='original'||t.kind!==kind||!t.pages.length||t.pages.length>9)throw new Error('Not an eligible school original: '+id);
@@ -210,4 +227,4 @@ function buildShelf(dest,hasAleph){
   fs.writeFileSync(path.join(dest,'index.html'),page('Tashbar Library',false,welcome+contents+comics+'<p class="shelf-note">Read for fun. Nothing is due.</p>','shelf'));
   return Object.values(cards).reduce((n,l)=>n+l.length,0);
 }
-module.exports = {build,buildShelf,splitStory};
+module.exports = {build,buildShelf,splitStory,BOOKS};
