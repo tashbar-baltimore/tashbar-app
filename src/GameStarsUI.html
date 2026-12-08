@@ -149,6 +149,16 @@
   var V = null, RS = 120;
   function D2R(x) { return x * Math.PI / 180; }
   function small() { return innerWidth < 600; }
+  /* THE ART (G-K2-1..3, from the HoS's image account, in art/pics): Reb Tuvia, the painted Golden City, the travellers. Until a picture loads (or if it cannot), the code-drawn version stays. */
+  var PICS = {};
+  function pic(n) { if (!(n in PICS)) { PICS[n] = null; try { var im = new Image(); im.decoding = 'async'; im.onload = function () { PICS[n] = im; if (V) { if (n === 'city-skyline') skyline(); repaintFlat(); } }; im.src = '/pics/game-stars-' + n + '.webp'; } catch (e) {} } return PICS[n]; }
+  function fadeTop(im) { var c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; var x = c.getContext('2d'); x.drawImage(im, 0, 0); x.globalCompositeOperation = 'destination-in';
+    var g = x.createLinearGradient(0, 0, 0, c.height); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.36, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,1)'); x.fillStyle = g; x.fillRect(0, 0, c.width, c.height); return c; }   /* its painted sky melts into the night */
+  function skyline() {   /* the painted city on a curved band around the roof, low on the horizon (3D) */
+    var im = pic('city-skyline'); if (!V || !V.T || !V.S || V.S.flat || !im || !V.eye || (V.skyM && V.skyM.parent)) return; var T = V.T, geo = new T.PlaneGeometry(1, 1, 48, 1), pos = geo.attributes.position, uv = geo.attributes.uv, R = 210, span = 112, a0 = -6, lo = -16, hi = 12;
+    for (var i = 0; i < pos.count; i++) { var p = dir(a0 + (uv.getX(i) - 0.5) * span, lo + uv.getY(i) * (hi - lo), T).multiplyScalar(R).add(V.eye); pos.setXYZ(i, p.x, p.y, p.z); }
+    geo.computeBoundingSphere(); V.skyM = new T.Mesh(geo, new T.MeshBasicMaterial({ map: texOf(T, fadeTop(im)), transparent: true, alphaTest: 0.03, depthWrite: true, fog: false, side: T.DoubleSide })); V.skyM.renderOrder = -1; V.S.scene.add(V.skyM);
+    (V.proc || []).forEach(function (o) { o.visible = false; }); }
   function glowCanvas(n, rgb, core) { var c = document.createElement('canvas'); c.width = c.height = n; var x = c.getContext('2d'), g = x.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2);
     g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(core || 0.12, 'rgba(' + rgb + ',0.95)'); g.addColorStop(0.4, 'rgba(' + rgb + ',0.28)'); g.addColorStop(1, 'rgba(' + rgb + ',0)'); x.fillStyle = g; x.fillRect(0, 0, n, n); return c; }
   function ringCanvas() { var c = document.createElement('canvas'); c.width = c.height = 128; var x = c.getContext('2d'); x.strokeStyle = 'rgba(255,214,110,0.95)'; x.lineWidth = 7; x.beginPath(); x.arc(64, 64, 52, 0, 7); x.stroke();
@@ -175,6 +185,7 @@
     /* the roof: slate, a stone parapet with a granite cap, the brass scope on its pier, Reb Tuvia's lantern */
     S.ground('slate', 40, 3);
     [[0, -6.5, 22, 0.5], [-11, 2, 0.5, 17], [11, 2, 0.5, 17]].forEach(function (p) { var b = S.box(p[2], 1.1, p[3], 'stone', 1.4); b.position.set(p[0], 0.55, p[1]); sc.add(b); var cap = S.box(p[2] + 0.3, 0.16, p[3] + 0.3, 'granite', 1.4); cap.position.set(p[0], 1.18, p[1]); sc.add(cap); });
+    var n0 = sc.children.length;   /* the code-drawn city, hills and road: hidden once the painted skyline is in */
     var town = S.mesh(new T.PlaneGeometry(900, 900), 'meadow', 90, 90, { noShadow: true, tint: '#3a4a55' }); town.rotation.x = -Math.PI / 2; town.position.y = -14; sc.add(town);
     var lit = [], i, seed = 77; function r1() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
     for (i = 0; i < 30; i++) {   /* the Golden City below: stone houses with flat roofs, a few gold domes, warm windows */
@@ -191,6 +202,7 @@
     var rg = new T.BufferGeometry(); rg.setAttribute('position', new T.BufferAttribute(rp, 3)); var rc = new Float32Array(ROAD.length * 3); rg.setAttribute('color', new T.BufferAttribute(rc, 3));
     V.road = new T.Points(rg, new T.PointsMaterial({ map: texOf(T, glowCanvas(32, '255,220,150', 0.3)), size: 3.2, vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending })); V.road.material.size = 6; sc.add(V.road);
     V.lantern = new T.Sprite(new T.SpriteMaterial({ map: texOf(T, glowCanvas(64, '255,170,70', 0.2)), transparent: true, depthWrite: false, blending: T.AdditiveBlending })); V.lantern.scale.set(9, 9, 1); sc.add(V.lantern);
+    V.proc = sc.children.slice(n0); skyline();
     var pier = S.box(1.1, 1.3, 1.1, 'stone', 1.2); pier.position.set(-1.6, 0.65, -1.4); sc.add(pier);
     var mount = new T.Group(); mount.position.set(-1.6, 1.55, -1.4); sc.add(mount);
     var yoke = S.mesh(new T.CylinderGeometry(0.22, 0.3, 0.5, 18), 'brass', 1, 1, { metal: 0.7, rough: 0.35 }); yoke.position.y = -0.05; mount.add(yoke);
