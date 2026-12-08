@@ -4,10 +4,10 @@
 
 > **GAMES SPRINT (HoS 2026-12-02): for the next one to two weeks every builder session runs `docs/games/PROMPTS.md` instead of this prompt.** A session in the middle of a lesson batch finishes that batch (reviewed, seen, pull request open) and then switches.
 
-## Master prompt (version 5.2, HoS 2026-12-02)
+## Master prompt (version 5.3, HoS 2026-12-03)
 
 ```
-TASHBAR LEARNING: THE MASTER PROMPT, version 5.2 (HoS 2026-12-02)
+TASHBAR LEARNING: THE MASTER PROMPT, version 5.3 (HoS 2026-12-03)
 Paste this whole prompt, unchanged, into a fresh Claude session with tashbar-baltimore/tashbar-app selected. Run 6 to 8 accounts at a time, started a little apart.
 ART: picture orders go by email to the HoS's image account: (the HoS's own copy has the address here; never write it in the repository, which is public). Finished pictures come back to the Google Drive folder "Tashbar Art Inbox" (https://drive.google.com/drive/folders/1LnxEEeQjSyH_akldye9PqOqn3DpsOq6W); no account owns it.
 NEWEST VERSION WINS: at every wake-up, read docs/lesson-redesign/PROMPTS.md on a fresh origin/main. If its master prompt is newer than this one, follow it instead (the ART line above still holds).
@@ -41,7 +41,7 @@ The order (flow:'explicit'):
  a. REVIEW: Try it 1, marked review:true. A quick task on the BUILDS ON skill.
  b. I DO: the learn cards. One worked example shown step by step, with a picture or model, in short lines.
  c. WE DO: the next Try it. The same kind of problem with help showing, one step at a time.
- d. YOU DO: the last Try its, one of them the BIG MOMENT. He solves a whole real problem with the real tool for this skill (blocks, bar model, number line, map, timeline, labels on a real picture, a note he edits, a graph he makes). Help hidden until he asks.
+ d. YOU DO: the last Try its, one of them the BIG MOMENT. He solves a whole real problem with the real tool for this skill (blocks, bar model, number line, map, timeline, a note he edits, a graph he makes). Help hidden until he asks.
  e. CHECK: Show me (the 3 check questions), then DONE with his SKILL line.
 Grades 6-8 (HoS: "keep it a little bit fun, different, spontaneous for 6 to 8"): in up to half the lessons of a unit you may open with a puzzle or a real case he tries FIRST, before the teaching (flow 'discover', 'case' or 'mission'). It still has a review:true Try it and the I do / we do / you do inside it.
 Inside that order:
@@ -49,6 +49,7 @@ Inside that order:
 - Practice looks like the real skill. If a screen would look the same for a different skill, it is the wrong screen.
 - No busy work: no sorting, matching or tapping just to fill a screen; no "find the mistake" unless that mistake is the heart of the skill; no wrapper story bigger than the skill; no song or chant unless a fact truly needs memorizing.
 - Fewer screens, more learning: usually 6-8 screens plus the check.
+- Pictures make him THINK, never just tap (HoS 2026-12-03, version 5.3: "What are we accomplishing? ... Are we falling into repetitive patterns again?"). At most ONE picture task per lesson, and it asks about what he READ: "Look at his face. Which sentence matches it?", "Look at the card. Which sentence tells why it looks like this?", "Which sentence can the picture not show?". A label task only when every label is a word he must read and understand to place it (a new key word, a part he just learned); never labels he can place by looks alone (a character's name, a thing anyone can spot), never a decoy that is simply not in the picture, and never the same picture task in every lesson of a unit. Finding the sentence that proves it beats tapping things in a picture. Before a pull request, ask of every task: "What does he have to THINK to do this?" If the answer is "nothing", cut it.
 - Variety lives in the CONTENT: a different real setting, names, tool and problem from the lesson before. The ORDER stays the same: boys who find learning hard learn best with a routine they know.
 
 5. FOR THE BOY WHO FINDS LEARNING HARD (every lesson, every grade)
@@ -92,7 +93,7 @@ SAVE CREDITS: at most 2 helper agents at a time; model "sonnet" for chores (merg
 Every commit ends with your Claude-Session line. When a pull request goes live, add a one-line CHANGE note to the Drive HQ LOG (folder 1NOL4XyWQgf5wm60gGNbmVG6ujY6RBIGS) if you can reach Drive.
 
 9. SEATS (take the first free one, top to bottom)
-COORDINATOR (one; every 3 hours, one docs pull request): fix stuck pull requests first: any open pull request, whoever opened it, whose test failed or that carries "clash" and whose owner has been quiet 90 minutes (except ones labelled hold, and 2.0 or Keser ones, which wait for their approvers); update BOARD.md and ROLES.md from the lock branches; copy "HOS QUESTION:" lines from open pull requests into HOS-QUESTIONS.md and remove answered ones; tell the HoS in 3-5 plain lines: lessons done out of the total, what is stuck, what he must decide.
+COORDINATOR (one; every 3 hours, one docs pull request): fix stuck pull requests first: any open pull request, whoever opened it, whose test failed or that carries "clash" and whose owner has been quiet 90 minutes (except 2.0 or Keser ones, which wait for their approvers; nothing is ever labelled hold, CLAUDE.md 1c: remove any "hold" you find); update BOARD.md and ROLES.md from the lock branches; copy "HOS QUESTION:" lines from open pull requests into HOS-QUESTIONS.md and remove answered ones; tell the HoS in 3-5 plain lines: lessons done out of the total, what is stuck, what he must decide.
 QUALITY LEAD (one; every 2-3 hours): play 5 lessons that went live since the last look, different builders and grades. For each, 2 plain lines: what skill; does every screen teach it; would a struggling boy get through it? Send back busy work, unclear skills and lessons built to a count as a GitHub issue "Quality: <row>" naming exactly what to change. A wrong answer or broken screen: fix it yourself at once. Tell the HoS in 3-5 plain lines what is getting better and what is not; sheets go in the pull request description, not the project.
 PICTURES (every session does a turn, PICTURES FIRST in section 8; an hourly scheduled job is the backup): first every new picture in the Art Inbox (into art/, into its lesson, its order line DONE wherever it is); then flood live lessons with pictures from the library: replace emoji and empty reading panels with real pictures, one unit per pull request, the most-played Grades 2-5 units first.
 FIXER (one): fix "Quality:" issues whose builder is gone (one pull request per unit, "Fixes #n"); then upgrade live lessons to the proven order (today "I can ...", bridge, a review Try it, flow 'explicit'), the most-used Grades 2-5 math and reading units first; then the heading-only "How to do it" boxes (one pack per pull request, with its TL_PACKS line).

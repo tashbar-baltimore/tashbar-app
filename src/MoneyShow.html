@@ -51,7 +51,8 @@ body.ob-on > #tlms-fx{ display:block !important; }
   color:#5B3A00; font:900 21px/1 var(--display,system-ui),system-ui,sans-serif; font-variant-numeric:tabular-nums; white-space:nowrap;
   opacity:0; visibility:hidden; transition:opacity .25s, box-shadow .3s, border-color .3s, scale .4s cubic-bezier(.3,1.5,.5,1); will-change:transform; transform-origin:50% 0; }
 #tlms.on{ opacity:1; visibility:visible; }
-#tlms.on.off{ visibility:hidden; transition:none; }   /* in a lesson with no room for it: out of sight at once (it never slides over the work) */
+#tlms.on.off{ visibility:hidden; transition:none; }
+#tlms.calm-plain{transition:none!important;animation:none!important;scale:1!important}  /* instant docking in the plain player, not a trip across the work */   /* in a lesson with no room for it: out of sight at once (it never slides over the work) */
 #tlms.up{ z-index:${HI}; }
 #tlms.peek{ transition:opacity .25s, box-shadow .3s, border-color .3s, scale .4s, transform .38s cubic-bezier(.3,1.35,.5,1); }
 #tlms .tc{ width:32px; height:32px; perspective:120px; flex:none; }
@@ -169,9 +170,16 @@ function midX(w){ if(!playing()) return (innerWidth-w)/2; const a=(document.getE
 function colRect(){ const sel=['#app .ob-play','#app .ob','#app .lf-card','#app .qcard','#app .stage','#app .play'];
   for(const q of sel){ const e=document.querySelector(q); if(!e) continue; const r=e.getBoundingClientRect(); if(r.width>0&&r.height>0) return r; }
   return {left:0,right:innerWidth,top:0,width:innerWidth}; }
+function plainSlotClear(x,y,w,h){
+ if(x<0||y<0||x+w>innerWidth||y+h>innerHeight)return false;
+ const work=document.querySelectorAll('#app .qcard,#app .opts,#app .play .fb,.lf-card');
+ return !Array.from(work).some(el=>{if(!vis(el))return false; const r=el.getBoundingClientRect();
+  return x<r.right+3 && x+w>r.left-3 && y<r.bottom+3 && y+h>r.top-3;});
+}
 function place(){ const m=document.getElementById('tlms'); if(!m) return; const now=Date.now(), pl=playing(), dk=!pl&&A.view==='result'&&!!slot(), show=pl||dk||now<S.peek||now<S.linger||now<S.cashUntil;
   if(m.classList.contains('on')!==show) m.classList.toggle('on',show); if(!show) return;
-  const w=m.offsetWidth, h=m.offsetHeight; let x, y, mode;
+  const w=m.offsetWidth, h=m.offsetHeight, calmPlain=pl&&calm()&&!onBite(); let x, y, mode;
+  m.classList.toggle('calm-plain',calmPlain);
   const sl=(pl||dk)?slot():null, sr=sl?sl.getBoundingClientRect():null;
   if(sl&&Math.abs(sl.offsetWidth-w)>1) sl.style.width=w+'px';
   const hid=sr&&sr.width>0&&(()=>{ const e=document.elementFromPoint(sr.left+sr.width/2,Math.max(1,sr.top+sr.height/2)); return !!e&&!sl.parentElement.contains(e); })();   /* something covers the top bar (a Learn-it card): the meter steps away with it */
@@ -181,7 +189,7 @@ function place(){ const m=document.getElementById('tlms'); if(!m) return; const 
     else if(innerWidth-skyW()-c.right>=w+24){ mode='side'; x=c.right+12; y=10; }
     else mode='peek'; }
   else mode='peek';
-  const off=(mode==='peek'||mode==='top')&&pl&&calm();   /* 'top' floats over a page that scrolls under it */ if(m.classList.contains('off')!==off) m.classList.toggle('off',off);
+  const off=pl&&calm()&&((mode==='peek'||mode==='top')||(calmPlain&&!plainSlotClear(x,y,w,h)));   /* 'top' floats over a page that scrolls under it */ if(m.classList.contains('off')!==off) m.classList.toggle('off',off);
   if(off){ mode='peek'; x=midX(w); y=-h-24; }   /* in a lesson the counter never drops down over the work */
   else if(mode==='peek'){ x=midX(w); if(!pl) x=Math.max(8,Math.min(x,innerWidth-w-112)); y=now<S.peek?8:-h-24; }   /* off the top-right Done / menu buttons of a game window */
   m.classList.toggle('peek',mode==='peek'); m.classList.toggle('up',now<S.peek||!pl);

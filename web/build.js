@@ -36,7 +36,7 @@ async function call(fn, args) {
   /* GAMES IN THEIR OWN FOLDER (Midbar Dash, HoS 2026-11-30): web/games/<game>/ is served at /games/<game>/, loaded only when a boy opens it (web/games/build-games.js) */
   { const g = require('./games/build-games.js').build(OUT); console.log('games: ' + g.files + ' files, ' + Math.round(g.bytes / 1024) + ' KB'); }
   { const n = require('../tools/art-use.js').copyUsed(['src', 'packs', 'texts', 'web/games'], OUT); console.log('art: ' + n.pics + ' pictures, ' + n.sounds + ' sounds, ' + n.models + ' models from art/'); }
-  /* the screen-snapshot helper (html2canvas 1.4.1, MIT) for the Chanukah olive oil on the home screen (OilTrail.html), and the PDF reader (pdf.js 3.11.174, Apache-2.0) that turns an uploaded worksheet into pages (StaffClasses.html), served at /vendor/ from our own site. */
+  /* the screen-snapshot helper (html2canvas 1.4.1, MIT) for the Chanukah olive oil on the home screen (OilTrail.html), the PDF reader (pdf.js 3.11.174, Apache-2.0) that turns an uploaded worksheet into pages (StaffClasses.html), and three.js 0.160.0 (MIT) for the game kit's world (GameKitStage.html, /vendor/three/), served at /vendor/ from our own site. */
   const VENDOR = path.join(__dirname, 'vendor'); if (fs.existsSync(VENDOR)) fs.cpSync(VENDOR, path.join(OUT, 'vendor'), { recursive: true });
   /* CORE GROWTH content store (job T): long texts (texts/<JOB>/<ID>.txt) as /texts/<ID>.json, loaded only when a boy opens one (TLCORE.text in CoreKit.html). A text with a problem stops the build. */
   { const n = require('../tools/core/texts.js').build(path.join(OUT, 'texts')); console.log('texts: ' + n); }
@@ -68,10 +68,17 @@ async function call(fn, args) {
   /* pages deleted from the app stay on the live site until named here (web/deploy_add.py keeps every live file it is not told to drop) */
   const DROP = ['/pages/pf/', '/pages/pfstaff/'];   /* the old Pathfinder page and report (deleted 2026-12-02) */
   try { const CA = process.env.CODE_ALEPH_DIR;
-    if (!ALEPH_OPEN) { DROP.push('/explore/aleph/'); console.log('Code Aleph reader: closed (its pages are removed)'); }
-    else if (CA && fs.existsSync(path.join(CA, 'books'))) { const r = require('../tools/aleph-reader.js').build(CA, path.join(OUT, 'explore', 'aleph')); console.log('Code Aleph reader: ' + r.pages + ' pages at /explore/aleph/'); }
+    if (!ALEPH_OPEN) { DROP.push('/explore/aleph/', '/read/code-aleph/'); console.log('Code Aleph reader: closed (its pages are removed)'); }
+    else if (CA && fs.existsSync(path.join(CA, 'books'))) {
+      const n = require('../tools/student-aleph.js').build(CA, path.join(OUT, 'read', 'code-aleph'));
+      console.log('Code Aleph student reader: ' + n + ' chapters at /read/code-aleph/');
+      const r = require('../tools/aleph-reader.js').build(CA, path.join(OUT, 'explore', 'aleph'));
+      console.log('Code Aleph reader: ' + r.pages + ' pages at /explore/aleph/');
+    }
     else console.log('Code Aleph reader: no checkout of code-aleph (no key yet), skipped');
   } catch (e) { console.warn('Code Aleph reader skipped: ' + e.message); }
+  { const n = require('../tools/student-aleph.js').buildShelf(path.join(OUT, 'read', 'library'), fs.existsSync(path.join(OUT, 'read', 'code-aleph', 'index.html')));
+    console.log('Tashbar student shelves: ' + n + ' books'); }
   /* THE LIBRARY (HoS 2026-12-03: "all the things that were created that can have a dual usage and can be identified independently ...
      put in a library by itself"): /explore/library/, every book and story, lesson, plan, picture, sound, teacher guide and game, each to
      open on its own. Built by tools/library.js after the pictures and the Code Aleph reader (it links what they serve). */

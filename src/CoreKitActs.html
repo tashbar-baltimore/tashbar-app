@@ -32,6 +32,7 @@
              {type:'scene3d', model:'volume', l:4, w:3, v:24, task:'make'}   {type:'scene3d', model:'blocks', n:243, start:{h:0,t:0,o:14}, brk:true}
              {type:'scene3d', model:'cube'|'pyramid'|'cylinder'|'cone'|'sphere', task:'faces'|'vertices'|'unfold'|'explore', parts:{apex:'The *point* is at the top.'}}   (part 2, line 4b)
              {type:'scene3d', model:'earth'|'seed', task:'explore'|'layers', parts:{crust:'The *crust* is the thin outside.'}}   (see inside, line 4b: cut it open, tap the layers outside to inside)
+             {type:'scene3d', model:'globe', task:'route', route:[['spain','Magellan\u2019s ships left *Spain*.'], ['brazil','...'], ..., ['spain','One ship came home!']]}   (line 29: he turns the globe and follows the ship west, stop by stop, all the way round; home comes back from the east)
              the concept comes alive in 3D (KIT-WISHLIST line 4): he turns and zooms a real-looking model and works with it. Details at T.scene3d below.
    write     {type:'write', q:'Write a headline for this paragraph.', p:['Seeds need water.','Then they sprout.'], keys:[['seed','seeds'],{w:['grow','sprout'], tip:'Tell what the seeds do.'}], min:3, max:10, model:'Seeds sprout when they get water.'}
              he WRITES a short answer (a sentence, a headline, a caption) in a big box. Check looks for each key idea (any one word of each key; need: how
@@ -682,7 +683,7 @@
   function s3Dims(d, f) { return f === 'top' || f === 'bottom' ? [d.l, d.w] : f === 'front' || f === 'back' ? [d.l, d.h] : [d.w, d.h]; }
   function s3Size(d) { var vw = Math.min(W.innerWidth || 800, 1400), vh = W.innerHeight || 800, w = Math.round(Math.max(260, Math.min(vw - 56, 560)));
     var room = vw < 600 ? (d && d.model === 'blocks' ? 560 : d && d.model === 'volume' ? 520 : 470) : (d && d.model === 'blocks' ? 520 : d && d.model === 'volume' ? 450 : 400);   /* what the screen needs above and under the stage */
-    if (s3IsIn(d)) return { w: w, h: Math.round(Math.max(262, Math.min(w * 0.92, vw < 600 ? 310 : 350, vh - room))) };   /* see inside: a little taller, so its thinnest inner layer stays 44 px */
+    if (s3Flat(d)) return { w: w, h: Math.round(Math.max(262, Math.min(w * 0.92, vw < 600 ? 310 : 350, vh - room))) };   /* see inside: a little taller, so its thinnest inner layer stays 44 px */
     return { w: w, h: Math.round(Math.max(d && (d.model === 'box' || s3IsSol(d)) ? 262 : 200, Math.min(w * 0.82, vw < 600 ? 300 : 340, vh - room))) }; }   /* the box keeps its faces 44 px even on a short phone (nothing sits under it) */
   function s3U(d) { var z = s3Size(d), m = Math.min(z.w, z.h);
     if (d.model === 'box') { if (d.task === 'unfold') return Math.floor(Math.min((z.w - 120) / (d.l + 2 * d.h), z.h * 0.92 / (2 * d.w + 2 * d.h)));
@@ -706,7 +707,7 @@
     var at = 'data-obk="turn" data-k="' + k + '"'; return W.TLK && W.TLK.tool ? W.TLK.tool(ic, ARL[k], at) : '<button type="button" class="obk-btn s3-tool" aria-label="' + ARL[k] + '" ' + at + '>' + ic + '</button>'; }
   /* zoom (part 2): the + and − tools, a pinch or the mouse wheel; clamped (a model he taps never gets smaller than it starts, so its parts stay 44 px) */
   var S3_ZI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6"/>';
-  function s3ZLo(d) { return d.model === 'box' || s3IsSol(d) || s3IsIn(d) ? 1 : 0.7; }
+  function s3ZLo(d) { return d.model === 'box' || s3IsSol(d) || s3Flat(d) ? 1 : 0.7; }
   function s3ZClamp(d, z) { return Math.round(Math.max(s3ZLo(d), Math.min(1.8, z)) * 100) / 100; }
   function s3Zm(s) { var z = s.zoom || 1; return 'scale3d(' + z + ',' + z + ',' + z + ')'; }
   function s3ZTool(d, s, k) { var ic = S3_ZI + (k === 'in' ? '<path d="M10.5 7.5v6"/>' : '') + '</svg>', z = s.zoom || 1, off = k === 'in' ? z >= 1.8 : z <= s3ZLo(d);
@@ -714,7 +715,7 @@
     return W.TLK && W.TLK.tool ? W.TLK.tool(ic, lab, at) : '<button type="button" class="obk-btn s3-tool" aria-label="' + lab + '" ' + at + '>' + ic + '</button>'; }
   function s3Stage(d, s, inner, label, c, acts, guide) { var z = s3Size(d), fk = s.fitK || 1;
     return '<div class="s3" style="--u:' + s3U(d) + 'px"><div class="s3-stage" data-s3-stage data-h="' + z.h + '" style="width:' + z.w + 'px;height:' + Math.round(z.h * fk) + 'px" role="group" aria-label="' + E(label) + '. Turn it with the arrows, or drag it. Zoom with plus and minus.">' +
-      '<div class="s3-fit" style="transform:scale(' + fk + ')"><div class="s3-zoom"' + s3Tf(s, 'zoom', s3Zm(s)) + '><div class="s3-cam"' + s3Tf(s, 'cam', s3Cam(s)) + '>' + (s3IsIn(d) ? '' : inner) + '</div>' + (s3IsIn(d) ? inner : '') + '</div></div>' +   /* see inside: one flat drawing, turned by redrawing it */
+      '<div class="s3-fit" style="transform:scale(' + fk + ')"><div class="s3-zoom"' + s3Tf(s, 'zoom', s3Zm(s)) + '><div class="s3-cam"' + s3Tf(s, 'cam', s3Cam(s)) + '>' + (s3Flat(d) ? '' : inner) + '</div>' + (s3Flat(d) ? inner : '') + '</div></div>' +   /* see inside: one flat drawing, turned by redrawing it */
       ['l', 'u', 'd', 'r'].map(function (k) { return '<span class="s3-turn s3-t' + k + '">' + s3Tool(k) + '</span>'; }).join('') +
       ['in', 'out'].map(function (k) { return '<span class="s3-turn s3-z' + k + '">' + s3ZTool(d, s, k) + '</span>'; }).join('') + (acts || '') + '</div>' +
       '<p class="obk-note s3-note" aria-live="polite">' + (s.note ? OBKkeys(s.note) : guide ? OBKkeys(guide) : '&nbsp;') + '</p></div>'; }
@@ -1010,6 +1011,7 @@
     [[-50, 60], [-42, 60], [-22, 70], [-20, 80], [-40, 83], [-60, 80], [-72, 77], [-55, 68]]];
   var S3_LON = 52;   /* longitude 0 sits 52 degrees round from the wedge: before the cut he sees the Atlantic, after it the Americas stay */
   function s3IsIn(d) { return !!(d && Object.prototype.hasOwnProperty.call(S3_IN, d.model)); }
+  function s3Flat(d) { return s3IsIn(d) || !!(d && d.model === 'globe'); }   /* drawn as one flat picture, redrawn as it turns (see inside, the globe) */
   function s3InR(d) { var z = s3Size(d); return d.model === 'seed' ? Math.min(z.w * (z.w < 400 ? 0.4 : 0.36), z.h * 0.6, 200) : Math.min(Math.min(z.w, z.h) * 0.44, 165); }
   function s3Rot(rx, ry) { var a = rx * Math.PI / 180, b = ry * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);   /* as CSS rotateX(rx) rotateY(ry) */
     return function (p) { var x1 = p[0] * cb + p[2] * sb, z1 = -p[0] * sb + p[2] * cb; return [x1, p[1] * ca - z1 * sa, p[1] * sa + z1 * ca]; }; }
@@ -1136,6 +1138,102 @@
         need = false; t0 = now; e = 0; paint(s.rx, s.ry); }
       if (s.cutGo) { s.cutT = cd ? Math.min(1, c0 + e / cd) : 1; if (s.cutT >= 1) s.cutGo = 0; paint(s.rx, s.ry); if (s.cutGo) return raf(fr); } };
     if (quick) fr(0); else raf(fr); };
+  /* ---------- scene3d, globe (KIT-WISHLIST line 29, kit-2, 2026-12-01): a round world he turns, and a ship he follows west all the way round ----------
+     What the 3D shows that a flat map cannot: the world has no edge. On a flat map a ship that sails off the left side is lost; on the globe he turns
+     it westward stop after stop, and the last stop, home, comes round to meet him from the EAST. The globe: oceans, the big lands and the latitude and
+     longitude lines (no names in the picture); the places are round dots; their names are in the line under the globe (the one place to read).
+       {type:'scene3d', model:'globe', task:'route', route:[['spain','Magellan’s ships left *Spain* in 1519.'], ['brazil','They crossed the ocean to *Brazil*.'], ..., ['spain','One ship came home!']]}
+       route: 4 to 9 stops [place, learn line]; the first and the last are the same place (home); every leg sails WEST, and the legs go round once
+       (360 degrees west in all); no leg crosses land (sea paths for the long legs are in S3_GLV). He starts at home, the ship on it; the line
+       under the globe names the next stop ("Sail west to *Brazil*."); he turns the globe (arrows or drag) and taps that stop's dot. The leg draws,
+       its learn line shows and is read aloud. A dot further along is a miss that teaches ("That is Guam. Find Brazil: look west of the ship.");
+       a stop already passed, or home before the end, is a note, never a miss. Done when the ship is home again: "West all the way, home from the east!" */
+  var S3_GLP = {   /* [longitude, latitude, name in a sentence]: a dot sits on the coast where the ships stopped (or in the sea beside it) */
+    spain: [-6, 37, 'Spain'], canary: [-16, 28, 'the Canary Islands'], brazil: [-41, -23, 'Brazil'], strait: [-70, -54, 'the tip of South America'],
+    guam: [145, 13, 'Guam'], philippines: [124, 11, 'the Philippines'], cape: [19, -36, 'the tip of Africa'], capeverde: [-24, 15, 'Cape Verde'],
+    baltimore: [-76, 39, 'Baltimore'], eretz: [35, 32, 'Eretz Yisroel'], hawaii: [-157, 21, 'Hawaii'], japan: [139, 35, 'Japan'], india: [73, 18, 'India'] };
+  var S3_GLV = {   /* sea paths [longitude, latitude] for legs whose straight line would cross land (from > to) */
+    'brazil>strait': [[-50, -36], [-62, -48]], 'philippines>cape': [[116, -12], [80, -28], [40, -40]], 'cape>spain': [[6, -20], [-12, -2], [-22, 12], [-16, 30]],
+    'cape>capeverde': [[6, -20], [-12, -2]], 'capeverde>spain': [[-18, 30]], 'india>cape': [[60, -5], [45, -25]] };
+  function s3GlLeg(a, b) { var A = S3_GLP[a], B = S3_GLP[b], P = [[A[0], A[1]]].concat((S3_GLV[a + '>' + b] || []).map(function (q) { return q.slice(); }), [[B[0], B[1]]]), i;
+    for (i = 1; i < P.length; i++) { while (P[i][0] - P[i - 1][0] > 180) P[i][0] -= 360; while (P[i][0] - P[i - 1][0] < -180) P[i][0] += 360; }   /* each step the short way round (a sea path may bend east for a while) */
+    return P; }
+  function s3GlWest(a, b) { var P = s3GlLeg(a, b); return P[0][0] - P[P.length - 1][0]; }   /* degrees sailed west on this leg */
+  function s3GlLand(lon, lat) { lon = ((lon + 540) % 360) - 180; return S3_LAND.some(function (L) { var c = false;   /* is this point inside a big land (as drawn)? */
+    for (var i = 0, j = L.length - 1; i < L.length; j = i++) { var xi = L[i][0], yi = L[i][1], xj = L[j][0], yj = L[j][1]; if ((yi > lat) !== (yj > lat) && lon < (xj - xi) * (lat - yi) / (yj - yi) + xi) c = !c; } return c; }); }
+  function s3GlWet(a, b) { var P = s3GlLeg(a, b), i, k;   /* the leg stays at sea (its first and last 3 degrees may touch the coast) */
+    for (i = 1; i < P.length; i++) { var A = P[i - 1], B = P[i], n = Math.max(2, Math.ceil(Math.max(Math.abs(B[0] - A[0]), Math.abs(B[1] - A[1])) / 1.5));
+      for (k = 0; k <= n; k++) { var x = A[0] + (B[0] - A[0]) * k / n, y = A[1] + (B[1] - A[1]) * k / n, d0 = Math.max(Math.abs(x - P[0][0]), Math.abs(y - P[0][1])), d1 = Math.max(Math.abs(x - P[P.length - 1][0]), Math.abs(y - P[P.length - 1][1]));
+        if (d0 > 3 && d1 > 3 && s3GlLand(x, y)) return false; } }
+    return true; }
+  function s3GlR(d) { var z = s3Size(d); return Math.min(Math.min(z.w, z.h) * 0.44, 165, z.w / 2 - 64); }   /* on a phone its edge stays clear of the turn and zoom tools */
+  function s3GlGeo(d, rx, ry) { var R = s3GlR(d), V = s3Rot(rx, ry), rad = Math.PI / 180;
+    var su = function (f, t) { f *= rad; t *= rad; return [R * Math.cos(t) * Math.sin(f), -R * Math.sin(t), R * Math.cos(t) * Math.cos(f)]; };
+    var push = function (x, y) { var l = Math.sqrt(x * x + y * y) || 1; return [x * R / l, y * R / l]; };   /* a point at the back goes out to the outline */
+    var out = []; for (var i = 0; i < 96; i++) out.push([R * Math.cos(i * Math.PI / 48), R * Math.sin(i * Math.PI / 48)]);
+    return { R: R, V: V, su: su, push: push, out: out, at: function (k) { var P = S3_GLP[k], q = V(su(P[0] + S3_LON, P[1])); return [q[0], q[1], q[2] / R]; } }; }
+  function s3GlFace(k) { var P = S3_GLP[k]; return { rx: Math.max(-80, Math.min(70, -P[1])), ry: -(P[0] + S3_LON) }; }   /* the turn that puts this place in front of him */
+  function s3GlPlaces(d) { var o = []; d.route.forEach(function (r) { if (o.indexOf(r[0]) < 0) o.push(r[0]); }); return o; }
+  function s3GlDraw(d, s, c, rx, ry) { var g = s3GlGeo(d, rx, ry), u = 's3g' + (s.uid || (s.uid = Math.floor(Math.random() * 1e6))), OUT = s3D(g.out), h = '', R = d.route, home = R[0][0], at = s.at || 0;
+    h += '<defs><radialGradient id="' + u + 'o" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#9CC1E6"/><stop offset=".55" stop-color="#4F80B8"/><stop offset="1" stop-color="#2D5486"/></radialGradient>' +
+      '<radialGradient id="' + u + 's" cx=".34" cy=".28" r=".85"><stop offset=".45" stop-color="#0C1A30" stop-opacity="0"/><stop offset="1" stop-color="#0C1A30" stop-opacity=".38"/></radialGradient></defs>';
+    h += '<path d="' + OUT + '" fill="url(#' + u + 'o)"/><g fill="#86A66B" stroke="#6E8C57" stroke-width="1" stroke-linejoin="round">' + S3_LAND.map(function (L) { var p = s3Globe(g, L, true); return p ? '<path d="' + p + '"/>' : ''; }).join('') + '</g>';
+    var gr = ''; [-60, -30, 0, 30, 60].forEach(function (la) { var L = []; for (var lo = -180; lo <= 180; lo += 10) L.push([lo - S3_LON, la]); gr += s3Globe(g, L, false); });
+    for (var lo = -180; lo < 180; lo += 30) { var L2 = []; for (var la = -80; la <= 80; la += 10) L2.push([lo - S3_LON, la]); gr += s3Globe(g, L2, false); }
+    h += '<path d="' + gr + '" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1"/><path d="' + OUT + '" fill="url(#' + u + 's)" pointer-events="none"/>';
+    var trail = ''; for (var i = 0; i < at; i++) trail += s3Globe(g, s3GlLeg(R[i][0], R[i + 1][0]), false);   /* the legs he sailed: one bright line */
+    if (trail) h += '<path class="s3g-trail" d="' + trail + '" fill="none" pointer-events="none"/>';
+    var nx = at < R.length - 1 ? R[at + 1][0] : '';
+    var pls = s3GlPlaces(d).filter(function (k) { return k !== nx; }).concat(nx ? [nx] : []), pos = {};   /* the next stop is drawn last: where two dots are close, it is the one on top */
+    pls.forEach(function (k) { pos[k] = g.at(k); });
+    pls.forEach(function (k) { var p = pos[k], see = p[2] > 0.5, n = -1, rr = 24;   /* a dot is a target only on the front of the globe, away from its edge */
+      pls.forEach(function (o) { var q = pos[o]; if (o !== k && q[2] > 0.5) rr = Math.min(rr, Math.max(23, Math.sqrt((p[0] - q[0]) * (p[0] - q[0]) + (p[1] - q[1]) * (p[1] - q[1])) / 2)); });   /* close dots share the room between them */
+      for (var j = 1; j <= at; j++) if (R[j][0] === k) n = j;
+      var cls = 's3g-pl' + (k === home ? ' home' : '') + (n > 0 || (k === home && at === 0) ? ' lit' : '') + (s.sel === k ? ' glow' : '') + (s.bad === k ? ' s3-bad' : '') + (c.hint && k === nx ? ' hint' : '') + (see ? '' : ' s3-back');
+      h += '<g class="' + cls + '" transform="translate(' + s3F(p[0]) + ' ' + s3F(p[1]) + ')" data-obk="face" data-k="' + k + '" data-part="' + k + '" role="button" tabindex="' + (see ? 0 : -1) + '" aria-label="' + E(S3_GLP[k][2]) + '">' +
+        '<circle r="' + s3F(rr) + '" fill="transparent"/><circle class="s3g-dot" r="' + (k === home ? 9 : 7) + '"/>' + (n > 0 && k !== home ? '<text class="s3g-n" text-anchor="middle" y="-13">' + n + '</text>' : '') + '</g>'; });
+    var sp = g.at(R[at][0]); if (sp[2] > 0.12) h += '<g class="s3g-ship" pointer-events="none" transform="translate(' + s3F(sp[0]) + ' ' + s3F(sp[1] - 4) + ')"><path d="M-11 -2h22l-4 7h-14z"/><path d="M-1 -2v-14l9 10h-9z" class="sail"/></g>';   /* the ship, where it is now */
+    return h; }
+  function s3GlNext(d, s) { var R = d.route, at = s.at || 0; return at < R.length - 1 ? 'Sail west to *' + S3_GLP[R[at + 1][0]][2] + '*.' : ''; }
+  S3.globe = function (d, s, c) { var z = s3Size(d), sh = s.inShown || { rx: s.rx, ry: s.ry }; s.inC = c;
+    var svg = '<svg class="s3i s3g" data-s3i width="' + z.w + '" height="' + z.h + '" viewBox="' + (-z.w / 2) + ' ' + (-z.h / 2) + ' ' + z.w + ' ' + z.h + '" style="margin-left:' + (-z.w / 2) + 'px;margin-top:' + (-z.h / 2) + 'px" role="group" aria-label="The globe">' + s3GlDraw(d, s, c, sh.rx, sh.ry) + '</svg>';
+    return s3Stage(d, s, svg, 'The globe, with the ship’s stops', c, '', (s.at ? '' : d.route[0][1] + ' ') + s3GlNext(d, s)); };   /* after a wrong tap: only where to sail next */
+  S3.globeTap = function (d, s, a, k) { if (a !== 'face' || !S3_GLP[k] || s3GlPlaces(d).indexOf(k) < 0) return; var R = d.route, at = s.at || 0, nm = function (x) { return S3_GLP[x][2]; };
+    if (at >= R.length - 1) return; var want = R[at + 1][0];
+    if (k === want) { s.at = at + 1; s.sel = k; var ln = R[at + 1][1]; speakIt(S(ln).replace(/\*/g, ''));
+      if (s.at === R.length - 1) { s.note = ln + ' West all the way, home from the *east*!'; return 'ok'; }
+      s.note = ln + ' ' + s3GlNext(d, s); return; }
+    var past = false; for (var j = 0; j <= at; j++) if (R[j][0] === k) past = true;
+    if (past) { s.sel = ''; s.note = (k === R[0][0] ? 'That is home, where the ship began. Keep sailing west.' : 'The ship was already at ' + nm(k) + '.') + ' ' + s3GlNext(d, s); return; }
+    s.bad = k; s.sel = ''; s.msg = s.keep = 'That is ' + nm(k) + '. Find ' + nm(want) + ': look west of the ship.'; return 'bump'; };
+  S3.globeMount = function (st, d, s) { var sv = st.querySelector('[data-s3i]'); if (!sv) return; var c = s.inC || {}, raf = W.requestAnimationFrame || function (f) { return setTimeout(function () { f(Date.now()); }, 16); };
+    var paint = function (rx, ry) { s.inShown = { rx: rx, ry: ry }; sv.innerHTML = s3GlDraw(d, s, c, rx, ry); };
+    s.inDraw = function () { paint(s.rx, s.ry); };
+    sv.addEventListener('keydown', function (e) { var el = e.target && e.target.closest ? e.target.closest('[data-obk]') : null; if (!el || (e.key !== 'Enter' && e.key !== ' ')) return; e.preventDefault(); el.dispatchEvent(new MouseEvent('click', { bubbles: true })); });
+    var from = s.inShown || { rx: s.rx, ry: s.ry }; if (from.rx === s.rx && from.ry === s.ry) return; if (s3Reduce()) return paint(s.rx, s.ry); paint(from.rx, from.ry);
+    var t0 = null, fr = function (now) { if (!sv.isConnected) return; if (t0 == null) t0 = now; var k = Math.min(1, (now - t0) / 520), k2 = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      paint(from.rx + (s.rx - from.rx) * k2, from.ry + (s.ry - from.ry) * k2); if (k < 1) raf(fr); };
+    raf(fr); };
+  function s3ErrGl(d) { var R = d.route, i;
+    if (d.task !== 'route') return 'the globe task must be route';
+    if (d.parts != null) return 'the globe takes route, not parts';
+    if (!isArr(R) || R.length < 4 || R.length > 9) return 'route needs 4 to 9 stops: [place, learn line]';
+    for (i = 0; i < R.length; i++) { var r = R[i];
+      if (!isArr(r) || r.length !== 2) return 'route stop ' + (i + 1) + ' must be [place, learn line]';
+      if (!Object.prototype.hasOwnProperty.call(S3_GLP, r[0])) return 'the globe has no place "' + r[0] + '" (places: ' + Object.keys(S3_GLP).join(', ') + ')';
+      if (typeof r[1] !== 'string' || !r[1].trim()) return 'route stop ' + (i + 1) + ' needs a short learn line';
+      if (s3Words(r[1]) > 12) return 'route stop ' + (i + 1) + ' is read aloud: 12 words or fewer';
+      if (S(r[1]).replace(/\*/g, '').split(/(?<=[.!?])\s+/).some(function (x) { return s3Words(x) > 10; })) return 'route stop ' + (i + 1) + ': every sentence 10 words or fewer';
+      if (/\bbites?\b/i.test(r[1])) return 'route stop ' + (i + 1) + ' must not use the word bite';
+      if (i && r[0] === R[i - 1][0]) return 'route stop ' + (i + 1) + ' is the same place as the stop before it'; }
+    if (R[R.length - 1][0] !== R[0][0]) return 'the route must end where it began (home), so he sees the ship come home';
+    for (i = 1; i < R.length - 1; i++) if (R[i][0] === R[0][0] || R.slice(i + 1, R.length - 1).some(function (q) { return q[0] === R[i][0]; })) return 'route: each stop once (home only at the start and the end)';
+    var tot = 0; for (i = 1; i < R.length; i++) { var w = s3GlWest(R[i - 1][0], R[i][0]);
+      if (w <= 0 || w >= 180) return 'route: the leg from ' + R[i - 1][0] + ' to ' + R[i][0] + ' does not sail west (the ships sail west all the way)';
+      if (!s3GlWet(R[i - 1][0], R[i][0])) return 'route: the leg from ' + R[i - 1][0] + ' to ' + R[i][0] + ' crosses land (add a sea path in S3_GLV)';
+      tot += w; }
+    if (tot !== 360) return 'route: the legs must go round the world once, west (they go ' + tot + ' degrees)';
+    return ''; }
   function s3ErrIn(d) { var m = d.model, M = S3_IN[m];
     if (d.task !== 'explore' && d.task !== 'layers') return 'the ' + m + ' task must be explore or layers';
     if (m === 'seed' && d.task === 'layers') return 'the seed is explore only: its baby plant lies beside the food store, not inside it';
@@ -1152,6 +1250,7 @@
   T.scene3d = {
     check: function (d) { return d.model === 'blocks' || (d.model === 'volume' && d.task === 'make'); },
     err: function (d) {
+      if (d.model === 'globe') return s3ErrGl(d);
       if (s3IsIn(d)) return s3ErrIn(d);
       if (s3IsSol(d)) return s3ErrSol(d);
       if (d.parts != null) return 'parts are only for the solids (cube, pyramid, cylinder, cone, sphere) and the see-inside models (earth, seed)';
@@ -1176,23 +1275,26 @@
         if ((st.h || 0) * 100 + (st.t || 0) * 10 + (st.o || 0) > 999) return 'start is more than 999';
         if (d.start && (st.h || 0) * 100 + (st.t || 0) * 10 + (st.o || 0) === d.n && (st.t || 0) < 10 && (st.o || 0) < 10) return 'start is already the answer';
         return ''; }
-      return 'model must be box, volume, blocks, cube, pyramid, cylinder, cone, sphere, earth or seed'; },
+      return 'model must be box, volume, blocks, cube, pyramid, cylinder, cone, sphere, earth, seed or globe'; },
     init: function (d) { var s = { tf: {}, note: '', bad: '', zoom: 1 };
-      if (s3IsIn(d)) { s.rx = S3_IN[d.model].rx; s.ry = S3_IN[d.model].ry; s.cut = 0; s.cutT = 0; s.seen = {}; s.found = []; s.sel = ''; }
+      if (d.model === 'globe') { var f0 = s3GlFace(d.route[0][0]); s.rx = f0.rx; s.ry = f0.ry; s.at = 0; s.sel = ''; }
+      else if (s3IsIn(d)) { s.rx = S3_IN[d.model].rx; s.ry = S3_IN[d.model].ry; s.cut = 0; s.cutT = 0; s.seen = {}; s.found = []; s.sel = ''; }
       else if (s3IsSol(d)) { s.rx = -26; s.ry = -32; s.lit = {}; s.vl = {}; s.seen = {}; s.n = 0; s.sel = ''; s.selV = -1; s.step = d.task === 'unfold' ? 'open' : 'go'; }
       else if (d.model === 'box') { s.rx = -34; s.ry = -34; s.lit = {}; s.sel = ''; s.step = d.task === 'unfold' ? 'open' : 'faces'; s.glow = d.glow || 'front';
         s.fold = { front: 1, back: 1, left: 1, right: 1, top: 1 }; }
       else if (d.model === 'volume') { s.rx = -24; s.ry = -32; s.rows = 0; s.layers = 0; }
       else { s.rx = -42; s.ry = -8; var st = d.start || {}; s.h = st.h || 0; s.t = st.t || 0; s.o = st.o || 0; }
       return s; },
-    say: function (d) { if (s3IsIn(d)) { var IM = S3_IN[d.model]; return d.task === 'explore' ? 'Tap each ' + IM.unit + ' of the ' + IM.nm + ' to learn it.' : 'Tap the ' + IM.unit + 's of the ' + IM.nm + ', outside to inside.'; }
+    say: function (d) { if (d.model === 'globe') return 'Follow the ship west. Tap each stop.';
+      if (s3IsIn(d)) { var IM = S3_IN[d.model]; return d.task === 'explore' ? 'Tap each ' + IM.unit + ' of the ' + IM.nm + ' to learn it.' : 'Tap the ' + IM.unit + 's of the ' + IM.nm + ', outside to inside.'; }
       if (s3IsSol(d)) { var nm = d.model;
         return d.task === 'faces' ? 'Turn the ' + nm + '. Tap each flat face once.' : d.task === 'vertices' ? 'Turn the ' + nm + '. Tap each corner once.'
           : d.task === 'unfold' ? (nm === 'pyramid' ? 'Open the pyramid flat. Then tap each face.' : 'Open the cylinder flat. Tap what was the curved side.') : 'Tap each part of the ' + nm + ' to learn it.'; }
       if (d.model === 'box') return d.task === 'faces' ? 'Tap a face. Then turn the box and find its twin.' : 'Open the box flat. Then find the twin.';
       if (d.model === 'volume') return 'Build a box of ' + d.v + ' cubes.';
       return 'Build ' + d.n + ' with hundreds, tens and ones.'; },
-    how: function (d) { if (s3IsIn(d)) return d.task === 'explore' ? 'Turn it with the arrows. Tap Cut it open to see inside. Tap a ' + S3_IN[d.model].unit + ' and read about it.'
+    how: function (d) { if (d.model === 'globe') return 'The right arrow spins the globe. West comes to you. Tap the next stop.';
+      if (s3IsIn(d)) return d.task === 'explore' ? 'Turn it with the arrows. Tap Cut it open to see inside. Tap a ' + S3_IN[d.model].unit + ' and read about it.'
         : 'Start at the outside. Tap Cut it open. Then go one ' + S3_IN[d.model].unit + ' in each time.';
       if (s3IsSol(d)) return d.task === 'faces' ? 'A face is a flat side. Turn it to see the hidden faces.' + (S3_FACT[d.model] && S3_FACT[d.model].curved ? ' A curved side is not a face.' : '')
         : d.task === 'vertices' ? 'A corner is a point where edges meet. Turn it to find the hidden corners.'
@@ -1202,13 +1304,13 @@
         : 'Tap Open the box and watch it lie flat. Then tap the face the same size as the glowing one.';
       if (d.model === 'volume') return 'Cover the floor with rows. Every layer has the same number of cubes. Stack layers, then tap Check.';
       return 'Tap + or − under each place. Ten ones snap into a ten: tap Trade. Then tap Check.'; },
-    label: function (d) { return s3IsIn(d) ? 'In 3D: inside the ' + S3_IN[d.model].nm + ' (' + d.task + ')' : s3IsSol(d) ? 'In 3D: a ' + d.model + ' (' + d.task + ')' : d.model === 'box' ? 'In 3D: a ' + d.l + ' × ' + d.w + ' × ' + d.h + ' box (' + d.task + ')' : d.model === 'volume' ? 'In 3D: volume, ' + d.v + ' cubes' : 'In 3D: build ' + d.n; },
-    view: function (d, s, c) { return (s3IsIn(d) ? S3.inside : s3IsSol(d) ? S3.solid : S3[d.model])(d, s, c || {}); },
+    label: function (d) { return d.model === 'globe' ? 'In 3D: a globe, a ship\u2019s route west' : s3IsIn(d) ? 'In 3D: inside the ' + S3_IN[d.model].nm + ' (' + d.task + ')' : s3IsSol(d) ? 'In 3D: a ' + d.model + ' (' + d.task + ')' : d.model === 'box' ? 'In 3D: a ' + d.l + ' × ' + d.w + ' × ' + d.h + ' box (' + d.task + ')' : d.model === 'volume' ? 'In 3D: volume, ' + d.v + ' cubes' : 'In 3D: build ' + d.n; },
+    view: function (d, s, c) { return (d.model === 'globe' ? S3.globe : s3IsIn(d) ? S3.inside : s3IsSol(d) ? S3.solid : S3[d.model])(d, s, c || {}); },
     tap: function (d, s, a, k, drop, c) { if (a !== 'turn' && s.dragEnd && Date.now() - s.dragEnd < 400) { if (s.keep) s.note = s.keep; return; }   /* the click that ends a drag is not a tap */
       s.bad = ''; s.newKey = ''; s.opening = 0; if (a === 'turn' || a === 'zoom') { if (s.keep) s.note = s.keep; } else { s.note = ''; s.keep = ''; }
       if (a === 'zoom') { s.zoom = s3ZClamp(d, (s.zoom || 1) + (k === 'in' ? 0.2 : -0.2)); return; }
       if (a === 'turn') { if (k === 'l') s.ry -= 45; else if (k === 'r') s.ry += 45; else if (k === 'u') s.rx = Math.max(-80, s.rx - 30); else if (k === 'd') s.rx = Math.min(70, s.rx + 30); return; }
-      return (s3IsIn(d) ? S3.insideTap : s3IsSol(d) ? S3.solidTap : S3[d.model + 'Tap'])(d, s, a, k, c || {}); },
+      return (d.model === 'globe' ? S3.globeTap : s3IsIn(d) ? S3.insideTap : s3IsSol(d) ? S3.solidTap : S3[d.model + 'Tap'])(d, s, a, k, c || {}); },
     ready: function (d, s) { if (d.model === 'volume') return s.layers > 0 && s.rows === 0; if (d.model === 'blocks') return s.h + s.t + s.o > 0; return false; },
     judge: function (d, s) { var r = T.scene3d.judge0(d, s); s.keep = r.ok ? '' : r.msg; return r; },   /* the advice stays while he turns the model (kitTap clears msg) */
     judge0: function (d, s) {
@@ -1223,7 +1325,8 @@
       if (s[P[0]] > 9) return { ok: false, msg: 'Look at your ' + nm + ': ' + s[P[0]] + ' is too many. Take some away.' };
       return { ok: false, msg: 'Look at your ' + nm + '. What digit is in the ' + nm + ' place of ' + d.n + '?' }; },
     solve: function (d, s) { s.bad = ''; s.newKey = '';
-      if (s3IsIn(d)) { var IM = S3_IN[d.model]; s.cut = 1; s.cutT = 1; s.cutGo = 0; s.sel = ''; if (d.task === 'explore') Object.keys(d.parts).forEach(function (p) { s.seen[p] = 1; }); else s.found = IM.order.slice(); s.note = s3InSum(IM); }
+      if (d.model === 'globe') { s.at = d.route.length - 1; s.sel = d.route[0][0]; var fh = s3GlFace(d.route[0][0]); s.rx = fh.rx; s.ry = fh.ry; s.note = d.route[s.at][1] + ' West all the way, home from the *east*!'; }
+      else if (s3IsIn(d)) { var IM = S3_IN[d.model]; s.cut = 1; s.cutT = 1; s.cutGo = 0; s.sel = ''; if (d.task === 'explore') Object.keys(d.parts).forEach(function (p) { s.seen[p] = 1; }); else s.found = IM.order.slice(); s.note = s3InSum(IM); }
       else if (s3IsSol(d)) { var g = s3Geo(d); var fn = 0; Object.keys(g.els).forEach(function (k) { if (d.task === 'explore') s.lit[k] = true; else if (d.task === 'faces' || d.task === 'unfold') { if (g.els[k].flat) s.lit[k] = ++fn; } }); if (d.task === 'vertices') g.verts.forEach(function (v, i) { s.vl[i] = i + 1; });
         if (d.task === 'explore') Object.keys(d.parts).forEach(function (p) { s.seen[p] = 1; }); if (d.task === 'unfold') { s.step = 'net'; s.rx = d.model === 'pyramid' ? -74 : 0; s.ry = 0; if (d.model === 'cylinder') s.lit = { side: true }; } }
       else if (d.model === 'box') { S3_FACES.forEach(function (f) { s.lit[f] = 1; }); s.sel = ''; s.note = 'Each face has a *twin*: the same size, on the other side.';
@@ -1247,8 +1350,8 @@
         if ((W.innerWidth || 800) < 600) { var pb = note.getBoundingClientRect().bottom - (foot.getBoundingClientRect().top - 8); if (pb > 0 && note.textContent.trim()) W.scrollBy(0, pb); return; }   /* a phone scrolls: bring the learn line up above the bottom bar */
         var ft = foot.getBoundingClientRect().top, lo = note.getBoundingClientRect().bottom, cur = st.offsetHeight, sc = st.getBoundingClientRect().height / (cur || 1) || 1;
         if (lo > ft - 6 && cur > 200) { var nh = Math.max(200, cur - (lo - ft + 10) / sc); if (nh >= cur) return; s.fitK = nh / h0; st.style.height = Math.round(nh) + 'px'; st.querySelector('.s3-fit').style.transform = 'scale(' + s.fitK + ')'; } } catch (x) {} };
-      if (s3IsSol(d) || s3IsIn(d)) { fitSol(); setTimeout(fitSol, 60); setTimeout(fitSol, 300); }
-      if (d.model !== 'box' && !s3IsSol(d) && !s3IsIn(d)) { fit(); setTimeout(fit, 60); setTimeout(fit, 300); setTimeout(fit, 900); }   /* the box and the solids have nothing under them, and their faces must stay 44 px */
+      if (s3IsSol(d) || s3Flat(d)) { fitSol(); setTimeout(fitSol, 60); setTimeout(fitSol, 300); }
+      if (d.model !== 'box' && !s3IsSol(d) && !s3Flat(d)) { fit(); setTimeout(fit, 60); setTimeout(fit, 300); setTimeout(fit, 900); }   /* the box and the solids have nothing under them, and their faces must stay 44 px */
       var g = null, dragged = false, pts = {}, pinch = null, zm = st.querySelector('.s3-zoom'), bills = [].slice.call(st.querySelectorAll('.s3-bill'));
       var setCam = function () { cam.style.transform = s3Cam(s); s.tf.cam = s3Cam(s); bills.forEach(function (b) { b.style.transform = s.tf.bill = 'rotateY(' + (-s.ry) + 'deg) rotateX(' + (-s.rx) + 'deg)'; }); if (s.inDraw) s.inDraw(); };   /* see inside: a drag redraws the picture at once */
       var setZoom = function (z) { z = s3ZClamp(d, z); if (z === s.zoom) return; s.zoom = z; zm.style.transform = s.tf.zoom = s3Zm(s);
@@ -1278,7 +1381,7 @@
             var see = s.step === 'net' || geo.verts[i].adj.some(function (n) { return s3Faces(n, s.rx, s.ry); }); el.classList.toggle('s3-back', !see); });
           raf(tick); };
         tick(); }
-      if (s3IsIn(d)) S3.insideMount(st, d, s);
+      if (d.model === 'globe') S3.globeMount(st, d, s); else if (s3IsIn(d)) S3.insideMount(st, d, s);
       /* Chrome's single-point hit test can miss faces of a 3D net (the back and the lid of the open box); when a tap on the model lands on no face,
          take the face that elementsFromPoint says is under his finger */
       st.addEventListener('click', function (e) { if (!e.isTrusted && !e.s3Probe) return; if (e.target.closest && e.target.closest('[data-obk]')) return;
@@ -1288,9 +1391,13 @@
       return { table: S3_FACT[d.model], flat: ks.filter(function (k) { return g.els[k].flat; }).length, curved: ks.filter(function (k) { return !g.els[k].flat; }).length,
         corners: d.model === 'cone' ? 0 : g.verts.length, apex: g.verts.filter(function (v) { return v.part === 'apex'; }).length, edges: s3Edges(d) }; },
     /* see inside: the layers from the outside in, as drawn and as real (tests/lib/scene3d3.js checks the order and the thickness) */
+    /* the globe: the places, the sea legs and how far west each goes (tests/lib/scene3dglobe.js checks a route goes round once, west, at sea) */
+    globe: function (d) { var R = d && isArr(d.route) ? d.route : null; return { places: S3_GLP, face: s3GlFace, legs: R ? R.slice(1).map(function (r, i) { return { from: R[i][0], to: r[0], west: s3GlWest(R[i][0], r[0]), sea: s3GlWet(R[i][0], r[0]), path: s3GlLeg(R[i][0], r[0]) }; }) : [] }; },
     inside: function (d) { if (!s3IsIn(d)) return null; var M = S3_IN[d.model]; return { order: M.order.slice(), names: M.pname, r: M.r, km: M.km || null }; },
     /* where a layer is surely under his finger now (client px): for the tests and the pictures */
-    spot: function (root, d, s, k) { var sv = root.querySelector('[data-s3i]'); if (!sv || !s3IsIn(d)) return null; var sh = s.inShown || { rx: s.rx, ry: s.ry }, g = s3InGeo(d, sh.rx, sh.ry), p = s3InTag(d, g, k, !!s.cut && (s.cutT || 0) >= 1);
+    spot: function (root, d, s, k) { var sv = root.querySelector('[data-s3i]'); if (sv && d.model === 'globe') { var gs = s.inShown || { rx: s.rx, ry: s.ry }, gp = s3GlGeo(d, gs.rx, gs.ry).at(k), gb = sv.getBoundingClientRect(), gz = gb.width / (+sv.getAttribute('width') || 1);
+        return { x: gb.left + gb.width / 2 + gp[0] * gz, y: gb.top + gb.height / 2 + gp[1] * gz, z: gz, front: gp[2] > 0.5 }; }
+      if (!sv || !s3IsIn(d)) return null; var sh = s.inShown || { rx: s.rx, ry: s.ry }, g = s3InGeo(d, sh.rx, sh.ry), p = s3InTag(d, g, k, !!s.cut && (s.cutT || 0) >= 1);
       var b = sv.getBoundingClientRect(), z = b.width / (+sv.getAttribute('width') || 1); return { x: b.left + b.width / 2 + p[0] * z, y: b.top + b.height / 2 + p[1] * z, z: z }; },
     faceAt: function (x, y, st) { var all = document.elementsFromPoint ? document.elementsFromPoint(x, y) : [];
       for (var i = 0; i < all.length; i++) { if (st && !st.contains(all[i])) continue; var f = all[i].closest && all[i].closest('.s3-face'); if (f && st.contains(f)) return f; } return null; }
@@ -1346,6 +1453,11 @@
     '.s3-vx.lit i{width:28px;height:28px;background:#FFE6A8;box-shadow:0 0 0 3px #B97F10}.s3-vx.show.lit i{width:18px;height:18px}.s3-vx.glow i{width:22px;height:22px;background:#FFE6A8;box-shadow:0 0 0 4px #E0AE4F}' +
     '.s3-vx.obk-pulse i{background:rgba(255,255,255,.85);box-shadow:0 0 0 3px #FF7A3D}.s3-vx.s3-back{visibility:hidden}' +
     /* see inside (earth, seed): the cut layers have a fine edge; a layer he found or learned has a gold edge, the one he just tapped a wide one */
+    '.s3g .s3g-trail{stroke:#FF7A3D;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.s3g-pl{cursor:pointer}.s3g-pl.s3-back{visibility:hidden;pointer-events:none}' +
+    '.s3g-dot{fill:#fff;stroke:#1F2A44;stroke-width:2.5}.s3g-pl.home .s3g-dot{fill:#DDF4E6;stroke:#2F9A5E;stroke-width:3}.s3g-pl.lit .s3g-dot{fill:#FFE6A8;stroke:#B97F10}.s3g-pl.glow .s3g-dot{fill:#FFE6A8;stroke:#E0AE4F;stroke-width:5}' +
+    '.s3g-pl.hint .s3g-dot{stroke:#FF7A3D;stroke-width:4;animation:obkPulse 1.2s ease-in-out infinite}.s3g-pl.s3-bad .s3g-dot{stroke:#E0533D;stroke-width:5}.s3g-pl:focus-visible .s3g-dot{stroke:#E0AE4F;stroke-width:5}' +
+    '.s3g-n{font:900 13px/1 system-ui,sans-serif;fill:#1F2A44;paint-order:stroke;stroke:#fff;stroke-width:3px}.s3g-ship path{fill:#7A4B24;stroke:#3E2610;stroke-width:1.2}.s3g-ship .sail{fill:#FFFDF6}' +
+    '@media (prefers-reduced-motion:reduce){.s3g-pl.hint .s3g-dot{animation:none}}' +
     '.s3i{position:absolute;left:50%;top:50%;overflow:visible}.s3i [data-obk]{cursor:pointer;outline:none}' +
     '.s3i-p{stroke:rgba(50,34,20,.45);stroke-width:1;stroke-linejoin:round}.s3i-p.lit{stroke:#B97F10;stroke-width:2.5}.s3i-p.glow{stroke:#E0AE4F;stroke-width:5}' +
     '.s3i-rim{stroke:rgba(28,44,72,.4);stroke-width:1.5}.s3i-rim.lit{stroke:#B97F10;stroke-width:3}.s3i-rim.glow{stroke:#E0AE4F;stroke-width:6}' +

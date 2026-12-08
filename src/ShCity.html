@@ -320,11 +320,28 @@ function gDraw(){ const back=G.v!=='menu'; view('games',GDEF,back,`<div class="c
 function lgList(){ try{ return (window.TLGAME&&typeof TLGAME.list==='function')?TLGAME.list():[]; }catch(e){ return []; } }
 function lgTiles(){ return lgList().map(g=>tile(g.icon||'🎮',g.name,g.blurb||'','data-cy="lg" data-id="'+E(g.id)+'"',g.subj?P('subj',g.subj):'')).join(''); }
 function mixTile(){ const d=mixDue(); if(!d.length) return ''; return tile('🔀','Daily Mix',d.length+' skill'+(d.length===1?'':'s')+' you already know: keep them strong','data-cy="mix"',P('now','Today'));}
+function pavilionWorld(){ return !!(K.studentWorld&&K.studentWorld()); }
+function pavilionArrival(oldChoices){
+ const contents=document.createElement('template');
+ contents.innerHTML=oldChoices;
+ const grid=contents.content.querySelector('.cy-menu');
+ if(!grid) return oldChoices;
+ const ext=grid.querySelector('[data-cy="tg"]');
+ if(ext) ext.remove();
+ const more=contents.content.querySelector('.cy-row');
+ return `<section class="cy-pavilion-world" aria-label="Game Pavilion">
+ <div class="cy-pavilion-plaque"><h2>Play and learn</h2><p>Choose a game to begin.</p></div>
+ <div class="cy-pavilion-space" aria-hidden="true"></div>
+ <section class="cy-pavilion-choices" aria-label="Game choices"><h3>From Tashbar</h3>${grid.outerHTML}
+ ${more?more.outerHTML:''}${ext?`<div class="cy-pavilion-other"><h3>From TorahGames.org</h3>${ext.outerHTML}</div>`:''}</section>
+ </section>`;
+}
 function menuH(){
  const best=mdBest();
- return card(`<div class="cy-hero"><div class="cy-medal" aria-hidden="true">🎪</div><div class="cy-grow"><h2>Play and learn</h2><p>Every right answer still counts.</p></div></div>`,'cy-glow')
+ const original=card(`<div class="cy-hero"><div class="cy-medal" aria-hidden="true">🎪</div><div class="cy-grow"><h2>Play and learn</h2><p>Every right answer still counts.</p></div></div>`,'cy-glow')
   +`<div class="shk-tiles cy-menu">${lgTiles()}${dashTile()}${mdOk()?tile(icon('ycw-ic-detective','🕵️'),'Mistake Detective','Spot it. Fix it. Prove it. 6 cases from your lessons.','data-cy="md"',best?P('rank','Your best: ⭐ '+best):''):''}${kqOk()?tile(icon('ycw-ic-kodesh','📜'),'Kodesh Quest','Games at every Kodesh level: letters, brachos, pesukim, the parsha and more','data-cy="kq"',P('subj','Kodesh')):''}${tgOk()?tile('🎮','Torah Games','Chumash, Gemara, nekudos and more from TorahGames.org','data-cy="tg"',P('subj','Kodesh')):''}${mixTile()}${typeof window.tlJokeBook==='function'?tile('😂','My Joke Book','Every joke you cracked after a lesson','data-cy="jokes"'):''}</div>`
-  +(kqOk()?`<div class="cy-row">${Q('Kodesh Quest: only the Kodesh lands','data-cy="kqk"')}</div>`:''); }
+  +(kqOk()?`<div class="cy-row">${Q('Kodesh Quest: only the Kodesh lands','data-cy="kqk"')}</div>`:'');
+ return pavilionWorld()?pavilionArrival(original):original; }
 /* TORAH GAMES (2026-11-30): the free games of TorahGames.org (Rabbi Shmuel Kaufmann, Montreal), linked, not copied. Each one plays in a
    sealed frame (sandbox: scripts and its own saved progress only; it can never take the Chromebook to another site or open a window, so the
    site's outside links cannot be reached from here). Left out until a person decides: Alef Beis Game (its start picture shows a girl,
@@ -453,6 +470,27 @@ document.addEventListener('keydown',e=>{ const open=K.open, top=open[open.length
 .cy-tin{align-self:stretch;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 16px 16px;min-height:118px;box-sizing:border-box}
 .cy-tin .shk-ic{width:56px;height:56px;object-fit:contain;font-size:40px;line-height:56px}.cy-tin b{font-size:19px}.cy-tin small{font-size:16px;opacity:.85}.cy-tin .cy-pills{margin:2px 0 0}
 .cy-menu{grid-template-columns:repeat(3,1fr)}
+#shk-games:has(.cy-pavilion-world) .shk-veil{opacity:.28}
+#shk-games:has(.cy-pavilion-world)::before{content:"";position:fixed;inset:0;pointer-events:none;background:url("/pics/ycw-c-pavilion-1.webp") left center/33.334% 100% no-repeat,url("/pics/ycw-c-pavilion-2.webp") center/33.334% 100% no-repeat,url("/pics/ycw-c-pavilion-3.webp") right center/33.334% 100% no-repeat;z-index:0}
+#shk-games:has(.cy-pavilion-world)>.shk-bg{z-index:-1}
+#shk-games:has(.cy-pavilion-world)>.shk-top,#shk-games:has(.cy-pavilion-world)>.shk-body{position:relative;z-index:1}
+.cy-pav:has(.cy-pavilion-world){width:min(1040px,100%);max-width:none;margin-inline:auto}
+.cy-pavilion-world{position:relative;padding:8px 8px 18px;overflow-wrap:anywhere}
+.cy-pavilion-plaque,.cy-pavilion-choices{background:#fffaf0;color:#382814;border:1px solid #9d7137;border-radius:16px;box-shadow:0 3px 16px #36210c42}
+.cy-pavilion-plaque{width:max-content;max-width:100%;padding:10px 15px;box-sizing:border-box}
+.cy-pavilion-plaque h2,.cy-pavilion-plaque p{margin:0}.cy-pavilion-plaque p{margin-top:3px}
+.cy-pavilion-space{height:clamp(90px,27vh,260px)}
+.cy-pavilion-choices{padding:10px 12px}
+.cy-pavilion-choices h3{margin:2px 0 7px;font-size:1.05em}
+.cy-pavilion-choices .cy-menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:8px}
+#shk-games .cy-pavilion-choices .cy-menu>.cy-tile{grid-column:auto}
+#shk-games .cy-pavilion-choices .cy-tile{min-height:46px;width:100%;text-align:left}
+.cy-pavilion-choices .cy-tin{display:flex;flex-direction:row;align-items:center;gap:8px;min-height:0;padding:0}.cy-pavilion-choices .cy-tin .shk-ic{width:28px;height:28px;line-height:28px;font-size:22px;object-fit:contain}
+.cy-pavilion-choices .cy-tin small,.cy-pavilion-choices .cy-tin .cy-pills{display:none}
+.cy-pavilion-other{margin-top:10px;padding-top:8px;border-top:1px solid #bd9c72}
+.cy-pavilion-other .cy-tile{width:auto}
+.cy-pavilion-world button:focus-visible{outline:3px solid #102b65;outline-offset:2px}
+
 .cy-tgh{margin:18px 4px 8px;font-size:20px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.5)}.cy-tg{grid-template-columns:repeat(4,1fr)}.cy-tg>.cy-tile:first-child:nth-last-child(5){grid-column:auto}
 .tgov{position:fixed;inset:0;z-index:2147483300;background:#0F172A;display:flex;flex-direction:column}
 .tgov .tgbar{display:flex;align-items:center;gap:12px;padding:8px 12px 8px 18px;color:#fff;min-height:60px;box-sizing:border-box}.tgov .tgbar b{font-size:20px}.tgov .tgbar small{opacity:.7;flex:1}
