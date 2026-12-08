@@ -3,7 +3,7 @@
    rests on the telescope's panel; he swings to the family it belongs to, then focuses on its star. The page: src/GameStarsUI.html (the world)
    on src/GameCoreUI.html (the core). Money, mastery and evidence: src/GameCore.js.
    KODESH (master prompt L3): no Divine Name in any form (not even the substitute form) appears anywhere in this file; every phrase is cut from
-   a pasuk that has no Name in it at all (Bereishis 1:13, 1:15, 1:19, 1:23, 1:30, 2:1, 2:6); word rows (" · ") are single words, not a pasuk. tests/lib/gamestars.js checks it.
+   a pasuk that has no Name in it at all (Bereishis 1:13, 1:15, 1:19, 1:23, 1:30, 2:1, 2:6, and 28:10-11 for the C3 road); word rows (" · ") are single words, not a pasuk. tests/lib/gamestars.js checks it.
    Every item is an array of strings: [kind, what the panel shows, the ONE RIGHT answer, ...]. answer() is always d[2]. Kinds:
      aim   [aim, word, RIGHT meaning, family]                    swing to the word's family, then its star (the family is the sort)
      front [front, word, RIGHT joined meaning, letter, base]     the front letter's star, then the word's star ("and" + "a tree")
@@ -113,7 +113,7 @@ var GS_BANK = {
     ['trace', 'וַיִּקְרָא', 'find the little letters in front|cover them|read the three root letters|say the meaning', 'steps'],
     ['trace', 'וַיִּבְרָא', 'and|He created', 'english'], ['trace', 'וַיִּקְרָא', 'and|He called', 'english']
   ],
-  /* B2 His, her, their: the tails (LK.CHU.L03.02). The level asks "Swing to its tail". */
+  /* B2 His, her, their: the tails (LK.CHU.L03.02). The level asks "Which tail? Light its star". */
   B2: [
     ['aim', 'לְמִינוֹ', 'his or its', 'tails'], ['aim', 'אֹתוֹ', 'his or its', 'tails'], ['aim', 'מְלַאכְתּוֹ', 'his or its', 'tails'],
     ['aim', 'אֹתָם', 'them or their', 'tails'], ['aim', 'לָהֶם', 'them or their', 'tails'], ['aim', 'לְמִינָהּ', 'her or its', 'tails'],
@@ -172,7 +172,7 @@ var GS_BANK = {
     ['trace', 'זֶרַע · וּפְרִי', 'a seed|and|fruit', 'english'],
     ['trace', 'מַיִם · וְעֵץ', 'water|and|a tree', 'english']
   ],
-  /* C1 All the endings (LK.CHU.L04.02): whose? my, your (one), our, your (all), their. The level asks "Whose is it? Swing to its tail". */
+  /* C1 All the endings (LK.CHU.L04.02): whose? my, your (one), our, your (all), their. The level asks "Whose is it? Light its tail". */
   C1: [
     ['aim', 'אָחִי', 'my', 'tails'], ['aim', 'בְנִי', 'my', 'tails'], ['aim', 'אָבִי', 'my', 'tails'],
     ['aim', 'אָחִיךָ', 'your (one person)', 'tails'], ['aim', 'אָבִיךָ', 'your (one person)', 'tails'],
@@ -219,11 +219,11 @@ var GS_BANK = {
     { id: 'A3', ask: 'Where does it live?', ch: 's1', op: 'star', skill: 'LK.CHU.L02.04', name: 'Little letters in front' },
     { id: 'A4', ask: 'Where does it live?', ch: 's1', op: 'star', skill: 'LK.CHU.L02.05', name: 'Word by word' },
     { id: 'B1', ask: 'Swing to its root', ch: 's2', op: 'star', skill: 'LK.CHU.L03.01', name: 'Root to meaning' },
-    { id: 'B2', ask: 'Swing to its tail', ch: 's2', op: 'star', skill: 'LK.CHU.L03.02', name: 'His, her, their' },
+    { id: 'B2', ask: 'Which tail? Light its star', ch: 's2', op: 'star', skill: 'LK.CHU.L03.02', name: 'His, her, their' },
     { id: 'B3', ask: 'Turn the ring to its time', ch: 's2', op: 'star', skill: 'LK.CHU.L03.03', name: 'The flip' },
     { id: 'B4', ask: 'Where does it live?', ch: 's2', op: 'star', skill: 'LK.CHU.L03.07', name: 'Chumash words 100' },
     { id: 'B5', ask: 'Where does it live?', ch: 's2', op: 'star', skill: 'LK.CHU.L03.07', name: 'Chumash words 100: the long night' },
-    { id: 'C1', ask: 'Whose is it? Swing to its tail', ch: 's3', op: 'star', skill: 'LK.CHU.L04.02', name: 'All the endings' },
+    { id: 'C1', ask: 'Whose is it? Light its tail', ch: 's3', op: 'star', skill: 'LK.CHU.L04.02', name: 'All the endings' },
     { id: 'C2', ask: 'Who is doing it?', ch: 's3', op: 'star', skill: 'LK.CHU.L04.03', name: 'Who is doing it' },
     { id: 'C3', ask: 'Where does it live?', ch: 's3', op: 'star', skill: 'LK.CHU.L04.04', name: 'Words alone' }
   ];

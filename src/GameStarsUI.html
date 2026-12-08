@@ -23,8 +23,8 @@
      sky on the rung that teaches it). Chapter 1's sky sits in one field: the six days across the top, the front letters above them, what was
      said and what happened below, the waters on the horizon. Chapter 2 rises to the right, chapter 3 to the left. */
   var LVS = ['A1', 'A2', 'A3', 'A4', 'B1', 'B2', 'B3', 'B4', 'B5', 'C1', 'C2', 'C3'];
-  var ASK = { A1: 'Where does it live?', A2: 'Where does it live?', A3: 'Where does it live?', A4: 'Where does it live?', B1: 'Swing to its root', B2: 'Swing to its tail',
-    B3: 'Turn the ring to its time', B4: 'Where does it live?', B5: 'Where does it live?', C1: 'Whose is it? Swing to its tail', C2: 'Who is doing it?', C3: 'Where does it live?' };
+  var ASK = { A1: 'Where does it live?', A2: 'Where does it live?', A3: 'Where does it live?', A4: 'Where does it live?', B1: 'Swing to its root', B2: 'Which tail? Light its star',
+    B3: 'Turn the ring to its time', B4: 'Where does it live?', B5: 'Where does it live?', C1: 'Whose is it? Light its tail', C2: 'Who is doing it?', C3: 'Where does it live?' };
   var FAM = {
     d1: { name: 'Day 1', az: -30, alt: 31, join: 'A1', stars: ['light', 'day', 'night'] },
     d2: { name: 'Day 2', az: -10, alt: 34, join: 'A1', stars: ['sky', 'a sky dome'], own: { 'a sky dome': 'B4' } },
@@ -59,8 +59,8 @@
   /* the short name in the sky (the full name is in the why lines) */
   var SKY = {'w': 'Waters', 'said': 'What was said', 'happened': 'What happened', 'talk': 'Talk words', 'roots': 'Roots', 'tails': 'Tails', 'times': 'Two Times', 'doers': 'Doers', 'road': 'Road to Charan', 'shabbos': 'Day 7'};
   function skyName(k) { return SKY[k] || FAM[k].name; }
-  function nameBelow(F) { var al = F.stars.map(function (s) { return BY[s] && BY[s].alt; }).filter(function (v) { return typeof v === 'number'; }); if (!al.length) return F.alt < 10 ? F.alt + 6 : F.alt - (F.stars.length > 4 ? 9 : 7); return F.alt < 10 ? Math.max.apply(null, al) + 4 : Math.min.apply(null, al) - 3.5; }   /* review 11: the name sits just under its lowest star, not far below */
-  function nameTop(F) { var al = F.stars.map(function (s) { return BY[s] && BY[s].alt; }).filter(function (v) { return typeof v === 'number'; }); return al.length ? Math.max.apply(null, al) + 3.5 : F.alt + (F.stars.length > 4 ? 9 : 7); }
+  function nameBelow(F) { var al = F.stars.map(function (s) { return BY[s] && BY[s].alt; }).filter(function (v) { return typeof v === 'number'; }); if (!al.length) return F.alt < 10 ? F.alt + 6 : F.alt - (F.stars.length > 4 ? 9 : 7); return F.alt < 10 ? Math.max.apply(null, al) + 2.8 : Math.min.apply(null, al) - 2.4; }   /* review 12: closer still */   /* review 11: the name sits just under its lowest star, not far below */
+  function nameTop(F) { var al = F.stars.map(function (s) { return BY[s] && BY[s].alt; }).filter(function (v) { return typeof v === 'number'; }); return al.length ? Math.max.apply(null, al) + 2.4 : F.alt + (F.stars.length > 4 ? 9 : 7); }
   /* a family name sits below its stars; when it would cover a neighbour's name, it moves above them (placeNames, every half second) */
   function nameAlt(F) { return V && V.nameUp && V.nameUp[F.key] ? nameTop(F) : nameBelow(F); }
   function center(k, lv) { var on = FAM[k].stars.filter(function (t) { return up(BY[t], lv); }).map(function (t) { return BY[t]; }); if (!on.length) on = [FAM[k]];
@@ -100,7 +100,7 @@
   function show(it) {
     var d = it.d || [], k = d[0], w = String(d[1] || ''), html;
     if (k === 'lit') { var ws = w.split(' '), n = Number(d[3]); html = ws.map(function (x, i) { return i + 1 === n ? '<mark>' + esc(x) + '</mark>' : esc(x); }).join(' '); }
-    else html = esc(w).replace(/ · /g, '\u00a0· ');   /* review 5: a line never starts with the dot */
+    else html = w.indexOf(' · ') >= 0 ? w.split(' · ').map(function (x) { return '<span class="gs-wd">' + esc(x) + '</span>'; }).join(' ') : esc(w);   /* review 12: a word row is spaced words that wrap whole (no dot left hanging at a line's edge) */
     var long = k === 'lit' || k === 'find' || k === 'trace' || k === 'count';
     return { html: '<span class="gs-he' + (long ? ' gs-row' : '') + '" lang="he" dir="rtl">' + html + '</span>', tag: ask(it), say: ask(it) };
   }
@@ -123,9 +123,9 @@
       return '<div class="gs-why"><p>It means <b>' + esc(a) + '</b>.</p>' + hid + tail + '</div>';
     }
     if (k === 'trace') return '<div class="gs-why"><p>In order: <b>' + esc(a.split('|').join(' → ')) + '</b></p></div>';
-    if (k === 'find') { var w0 = words(d); return '<div class="gs-why"><p>These fit: <b class="gs-he gs-small" lang="he" dir="rtl">' + esc(a.split(',').map(function (i) { return w0[Number(i) - 1] || ''; }).join('  ·  ')) + '</b></p></div>'; }
+    if (k === 'find') { var w0 = words(d); return '<div class="gs-why"><p>These fit: <b class="gs-he gs-small" lang="he" dir="rtl">' + a.split(',').map(function (i) { return '<span class="gs-wd">' + esc(w0[Number(i) - 1] || '') + '</span>'; }).join(' ') + '</b></p></div>'; }
     if (k === 'count') { var w1 = words(d), ix1 = String(d[4] || '0') === '0' ? [] : String(d[4]).split(',');   /* review 4: show which words counted */
-      return '<div class="gs-why"><p>' + (ix1.length ? 'These fit: <b class="gs-he gs-small" lang="he" dir="rtl">' + esc(ix1.map(function (i) { return w1[Number(i) - 1] || ''; }).join('  ·  ')) + '</b>' : 'None of them fit.') + '</p><p>That makes <b>' + esc(a) + '</b>.</p></div>'; }
+      return '<div class="gs-why"><p>' + (ix1.length ? 'These fit: <b class="gs-he gs-small" lang="he" dir="rtl">' + ix1.map(function (i) { return '<span class="gs-wd">' + esc(w1[Number(i) - 1] || '') + '</span>'; }).join(' ') + '</b>' : 'None of them fit.') + '</p><p>That makes <b>' + esc(a) + '</b>.</p></div>'; }
     return '<div class="gs-why"><p>The answer is <b>' + esc(a) + '</b>.</p></div>';
   }
   function missSay(it) {
@@ -334,11 +334,11 @@
   /* review 5: the travellers' story moves on screen at the 5th, 10th and 15th star (a button-kit pill over the road strip for a few seconds) */
   var TALE = { 5: 'They can see the road now!', 15: 'Five more stars to the gate!' };   /* review 8: each night its own road: where they set out, and where they rest halfway */
   var ROADS = { A1: ['Light stars. Guide the travellers!', 'Halfway! The boys rest a minute.'], A2: ['The donkey knows the way home.', 'Halfway! Water for the donkey.'], A3: ['The boys count the city lights.', 'Halfway! Abba lifts the lantern.'], A4: ['A long road tonight. Light it up!', 'Halfway! The boys sing as they go.'], B1: ['The lantern needs your stars.', 'Halfway! The gate is in sight.'], B2: ['The bags are heavy tonight.', 'Halfway! They share some bread.'], B3: ['The boys want to see the domes.', 'Halfway! Abba tells a story.'], B4: ['Cold wind tonight. Keep going!', 'Halfway! Scarves on, boys!'], B5: ['The donkey is tired. Help them!', 'Halfway! The donkey perks up.'], C1: ['The boys know the road now.', 'Halfway! They walk faster.'], C2: ['The city wall is close now.', 'Halfway! They hear the city.'], C3: ['Last night of the road!', 'Halfway! Almost home!'] };   /* review 9: each night's line is about the travellers he sees on the road */
-  function taleOf(n) { var r = ROADS[V && V.lv] || ROADS.A1; if (n === 5 && V && V.lastLit && V.lastLit.length <= 12) return '"' + V.lastLit + '" lights their road!'; return n === 0 ? r[0] : n === 10 ? r[1] : TALE[n]; }   /* review 10: the line names the word he just lit */
+  function taleOf(n) { var r = ROADS[V && V.lv] || ROADS.A1; if (n === 5 && V && V.lastLit && V.lastLit.length <= 12) return '"' + V.lastLit + '" lights their road!'; if (n === 15 && V && V.lastLit && V.lastLit.length <= 12) return 'Five to go! "' + V.lastLit + '" shines over the gate.';   /* review 12: the lines name what he lit */ return n === 0 ? r[0] : n === 10 ? r[1] : TALE[n]; }   /* review 10: the line names the word he just lit */
   function tale(n) {
     if (!V || !taleOf(n) || V.taleAt === n || !W.TLK) return; V.taleAt = n; var el = document.getElementById('gs-tale');
     if (!el) { el = document.createElement('div'); el.id = 'gs-tale'; el.setAttribute('aria-live', 'polite'); el.style.cssText = 'position:absolute;left:0;right:0;text-align:center;pointer-events:none;z-index:2;transition:opacity .4s'; V.el.appendChild(el); }
-    el.style.bottom = Math.round(stripH() * 0.28) + 'px'; el.style.textAlign = small() ? 'center' : (V.stripLX || 0) < innerWidth / 2 ? 'right' : 'left'; el.style.padding = small() ? '0 8px' : '0 28px';   /* review 7: on the far side from the travellers */
+    el.style.bottom = Math.round(small() ? stripH() + 6 : stripH() * 0.28) + 'px';   /* review 12: on a phone the line sits above the strip, never over the travellers */ el.style.textAlign = small() ? 'center' : (V.stripLX || 0) < innerWidth / 2 ? 'right' : 'left'; el.style.padding = small() ? '0 8px' : '0 28px';   /* review 7: on the far side from the travellers */
     var rt = pic('reb-tuvia'), D = small() ? 48 : 64, sc0 = D / 300; el.innerHTML = (rt ? '<span aria-hidden="true" style="display:inline-block;vertical-align:middle;width:' + D + 'px;height:' + D + 'px;border-radius:50%;margin-right:8px;background:#1b2540 url(' + rt.src + ') no-repeat;background-size:' + Math.round(560 * sc0) + 'px ' + Math.round(1002 * sc0) + 'px;background-position:' + Math.round(-110 * sc0) + 'px ' + Math.round(-2 * sc0) + 'px;box-shadow:0 0 0 2px rgba(255,214,140,.85),0 0 14px rgba(255,200,110,.5)"></span>' : '') + '<span style="display:inline-block;vertical-align:middle">' + TLK.pill('now', taleOf(n)) + '</span>'; el.style.opacity = '1';   /* review 8: Reb Tuvia's face beside his line (the travellers are a picture of their own) */
     clearTimeout(V.taleT); V.taleT = setTimeout(function () { el.style.opacity = '0'; }, 3200);
   }
@@ -490,7 +490,7 @@
     if (!V || !V.S || !V.sp) return; var S = V.S, cam = S.camera, k = V.reduce ? 1 : Math.min(1, dt * 5.5), c = S.canvas;
     var dz = V.goal.az - V.look.az; while (dz > 180) dz -= 360; while (dz < -180) dz += 360;
     if (V.moon) V.moon.visible = !(V.endOn && small());   /* review 10: no half moon at the phone's edge behind the end card */
-    if (V.skyM) { V.skyM.visible = !!V.endOn || !V.it; if (V.pier) { V.pier.visible = !V.skyM.visible; V.mount.visible = !V.skyM.visible; } }   /* review 9: no scope stubs in front of the painted city */   /* review 7: while he plays the city is in the road strip; the whole skyline for the map and the end */
+    if (V.skyM) { V.skyM.visible = !!V.endOn || !V.it; if (V.pier) { V.pier.visible = false; V.mount.visible = false; } }   /* review 12: no half scope popping in at the screen's foot; the painted city and the road strip are the ground */   /* review 9: no scope stubs in front of the painted city */   /* review 7: while he plays the city is in the road strip; the whole skyline for the map and the end */
     V.look.az += dz * k; V.look.alt += (V.goal.alt - V.look.alt) * k; V.look.fov += (V.goal.fov - V.look.fov) * k;
     var cw = c.clientWidth || 800, ch = c.clientHeight || 600; V.look.cx = V.look.cx == null ? cw / 2 : V.look.cx + ((V.goal.cx == null ? cw / 2 : V.goal.cx) - V.look.cx) * k; V.look.cy = V.look.cy == null ? ch / 2 : V.look.cy + ((V.goal.cy == null ? ch / 2 : V.goal.cy) - V.look.cy) * k;
     cam.fov = V.look.fov; cam.setViewOffset(cw, ch, cw / 2 - V.look.cx, ch / 2 - V.look.cy, cw, ch); cam.updateProjectionMatrix(); cam.rotation.set(D2R(V.look.alt), -D2R(V.look.az), 0);
@@ -572,6 +572,13 @@
     }
   }
   function back() { if (!V || !V.it) return; if (V.mode === 'star') { V.mode = 'fam'; V.zoom = null; } else if (V.pre.length) V.pre.pop(); else if (V.seq.length) V.seq.pop(); built(); frameView(); repaintFlat(); }
+  function spark(s0) {   /* review 12: a right answer sends a gold spark from the star he lit down to the travellers' lantern */
+    if (!V || !s0 || (V.api && V.api.reduce)) return; var p = scr(s0.az, s0.alt); if (!p) return;
+    var e = document.createElement('span'), tx = (V.stripLX || 80) - p[0], ty = innerHeight - stripH() * 0.55 - p[1];
+    e.setAttribute('aria-hidden', 'true'); e.style.cssText = 'position:fixed;left:' + Math.round(p[0] - 13) + 'px;top:' + Math.round(p[1] - 13) + 'px;width:26px;height:26px;border-radius:50%;pointer-events:none;z-index:2147483000;background:radial-gradient(circle,#fff8dc 0,#ffd27a 35%,rgba(255,180,60,0) 70%);transition:transform .7s cubic-bezier(.5,0,.8,.6),opacity .7s ease-in;opacity:1';
+    document.body.appendChild(e); requestAnimationFrame(function () { requestAnimationFrame(function () { e.style.transform = 'translate(' + Math.round(tx) + 'px,' + Math.round(ty) + 'px) scale(.55)'; e.style.opacity = '0.25'; }); });
+    setTimeout(function () { if (e.parentNode) e.parentNode.removeChild(e); }, 800);
+  }
   function flare(t, now) { var o = V.sp && V.sp[t]; if (o) o.flare = now; }
   function sfx(n) { try { if (V.api && V.api.sfx) V.api.sfx(n); } catch (e) {} }
   function tap(e) {
@@ -662,7 +669,7 @@
         V = { el: el, api: api, reduce: !!api.reduce, sp2: {}, lv: 'A1', fl: [], sel: {}, seq: [], pre: [], lampList: [], bends: 0, goal: { az: -6, alt: 24, fov: 60, cx: innerWidth / 2, cy: innerHeight / 2 } };
         if (!document.getElementById('gs-css')) { var st = document.createElement('style'); st.id = 'gs-css';
           st.textContent = "#tlg .gs-he{font-family:'Noto Serif Hebrew','Frank Ruhl Libre',serif;font-weight:700;font-size:min(clamp(52px,9vh,80px),12vw);line-height:1.25;direction:rtl;unicode-bidi:isolate}" +
-            "#tlg .gs-he.gs-row{font-size:min(clamp(48px,7vh,62px),10.5vw);white-space:normal}#tlg .gs-small{font-size:30px}#tlg .gs-why p{margin:4px 0;font-size:19px}" +
+            "#tlg .gs-he.gs-row{font-size:min(clamp(48px,7vh,62px),10.5vw);white-space:normal}#tlg .gs-small{font-size:30px}#tlg .gs-wd{display:inline-block;white-space:nowrap;margin:0 .32em}#tlg .gs-why p{margin:4px 0;font-size:19px}" +
             "#tlg{background:#0b1430}#tlg .tlg-card{background:#f4efe2}#tlg .tlg-q:has(.gs-row){white-space:normal;max-width:min(900px,90vw)}#tlg .gs-built{margin-top:8px}";
           document.head.appendChild(st); }
         var me = V;
@@ -692,7 +699,7 @@
           var s0 = BY[light[light.length - 1]], it0 = V.it;
           setTimeout(function () { if (!V || V.it !== it0) return;   /* the camera moves just after the first frame, so the answer shows at once (B3) */
             V.holdTo = performance.now() + 450;   /* review 3: the camera stays still on the star he lit (no swing into an empty sky) */
-            repaintFlat(); }, 40);
+            spark(s0); repaintFlat(); }, 40);
         } else if (V.mode === 'lamps') {   /* review 2: a miss among the lamps lights the right ones gold */
           var aL = k === 'find' ? a.split(',') : k === 'count' ? [a] : a.split('|'); V.wrong = {}; (k === 'find' ? picked.split(',') : k === 'count' ? [picked] : picked.split('|')).forEach(function (x) { if (x !== '' && aL.indexOf(x) < 0) V.wrong[x] = 1; });
           V.sel = {}; (k === 'find' ? a.split(',') : k === 'count' ? [a] : []).forEach(function (x) { V.sel[x] = 1; }); V.seq = k === 'find' || k === 'count' ? [] : a.split('|'); V.pre = []; built(); repaintFlat(); return;
