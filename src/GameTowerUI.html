@@ -500,7 +500,7 @@
       key.visible = true; key.position.set(from.x + (to.x - from.x) * e, from.y + (to.y - from.y) * e, 0.35 + (1 - e) * 1.2); key.rotation.set(0, 0, 0);
       if (k.ok) { if (age > fly) key.rotation.x = Math.min(1, (age - fly) / 0.22) * Math.PI / 2; if (age > 1.0) key.visible = false; }
       else { var back = age > 0.5 ? Math.min(1, (age - 0.5) / 0.45) : 0; key.rotation.z = Math.sin(age * 40) * 0.12 * (1 - back) + back * 0.7; key.position.y -= back * h.r * 0.6; key.position.x += back * h.r * 0.3; if (age > 1.0) key.visible = false; }
-      if (k.plate) { k.plate.position.copy(key.position); k.plate.position.y += h.r * 0.42; k.plate.position.x += h.r * 0.45; k.plate.visible = key.visible; k.plate.material.opacity = key.visible ? 1 : 0; }
+      if (k.plate) { k.plate.position.copy(key.position); k.plate.position.y += h.r * 0.42; k.plate.position.x += h.r * 0.45; var pv = key.visible && h.open < 0; k.plate.visible = pv; k.plate.material.opacity = pv ? 1 : 0; }
       if (age > 1.1) { if (k.plate) { S.scene.remove(k.plate); k.plate.geometry.dispose(); k.plate.material.map.dispose(); k.plate.material.dispose(); } h.key = null; } }
     if (h.open >= 0) { var oa = Math.min(1, (t - h.open) / (V.reduce ? 0.01 : 1.1)), eo = 1 - Math.pow(1 - oa, 3);
       h.hinge.rotation.y = V.reduce ? 0 : -eo * 1.35; h.light.material.opacity = eo; if (V.reduce) h.door.visible = oa < 1; }
@@ -512,6 +512,12 @@
     S.follow({ x: h.cx || 0, y: 0, z: 0 });
   }
   function hallBurst(h, x, y, n) { for (var i = 0; i < n && h.sp.length < 60; i++) { var a = Math.random() * Math.PI * 2, s = 0.6 + Math.random() * 1.6; h.sp.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s + 0.6, life: V.reduce ? 0.4 : 0.7 + Math.random() * 0.5 }); } }
+  function doorOpen(api) {   /* once a round: the finale, or the round's end for a chapter test won */
+    if (!V || V.open >= 0 || V.opening) return; var v = V; v.opening = true;
+    setTimeout(function () { if (V !== v) return; v.opening = false; if (v.open >= 0) return; v.open = v.t;   /* the last key turns first */
+      if (H && H.ready) { H.open = H.S.time; hallBurst(H, H.cx, H.cy, 40); }
+      try { if (api && api.sound) api.sound('game-sfx-gate'); } catch (e) {} }, v.reduce ? 0 : 450);
+  }
   function hallAnswer(r, api) {
     var h = H; if (!h || !h.ready) return; var t = h.S.time, plate = null;
     try { var w = keyWord(r); if (w) { plate = h.S.plate(w, { w: 1.7, h: 0.5, tex: 'plaster' }); plate.material.transparent = true; plate.scale.setScalar(h.r * 0.95); h.S.scene.add(plate); } } catch (e) { plate = null; }
@@ -547,7 +553,7 @@
         size(); window.addEventListener('resize', size); V.raf = requestAnimationFrame(frame); hallSync();
       },
       scene: function (o) { if (!V) return; V.mode = o.kind; V.ch = (o.level && o.level.ch) || V.ch; if (o.kind === 'map' || o.kind === 'intro') { V.lit = []; V.turned = 0; V.open = -1; V.key = null; if (H) { H.lit = []; H.open = -1; H.key = null; } } hallSync(); },
-      roundStart: function (o) { if (!V) return; V.need = o.mode === 'place' ? 12 : (o.need || 20); V.lit = []; V.turned = 0; V.open = -1; V.key = null; V.mode = o.mode; V.streak = 0; V.ch = o.ch || (o.level && o.level.ch) || V.ch; twistStart({ ch: V.ch, mode: o.mode }); hallSync(); if (H) { H.lit = []; H.open = -1; H.key = null; } },
+      roundStart: function (o) { if (!V) return; V.need = o.mode === 'place' ? 12 : (o.need || 20); V.lit = []; V.turned = 0; V.open = -1; V.opening = false; V.key = null; V.mode = o.mode; V.streak = 0; V.ch = o.ch || (o.level && o.level.ch) || V.ch; twistStart({ ch: V.ch, mode: o.mode }); hallSync(); if (H) { H.lit = []; H.open = -1; H.key = null; } },
       item: function () {},   /* the room stays the round's own room, even for a review lock from an earlier door */
       answer: function (r, api) {
         if (!V) return;
@@ -560,9 +566,12 @@
         } else V.miss = V.t;
         twistAnswer(r); hallAnswer(r, api);
       },
+      finale: function (o, api) {   /* the 20th lock turns: the door swings open before the end card */
+        if (!V) return 0; doorOpen(api); return V.reduce ? 900 : 1700;
+      },
       roundEnd: function (s, api) {
         if (!V) return;
-        if (s.stones >= s.need || s.bossWon) { V.open = V.t; if (H && H.ready) { H.open = H.S.time; hallBurst(H, H.cx, H.cy, 40); try { if (api && api.sound) api.sound('game-sfx-gate'); } catch (e) {} } }
+        if (s.stones >= s.need || s.bossWon) doorOpen(api);
         var n = s.mastered || s.bossWon ? 46 : s.newBest ? 30 : 18; burst(DX(), DY() - DR() * 0.6, n, ['#ffd65a', '#fff3c4', '#7cc4f2', '#ffffff']);
       },
       destroy: function () { hallDrop(); if (V && V.raf) cancelAnimationFrame(V.raf); window.removeEventListener('resize', size); if (C) C.remove(); C = null; X = null; V = null; T = null; }
