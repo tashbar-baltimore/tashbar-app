@@ -211,7 +211,11 @@
     var band = new T.Mesh(new T.PlaneGeometry(520, 130), new T.MeshBasicMaterial({ map: texOf(T, mw), transparent: true, depthWrite: false, fog: false, blending: T.AdditiveBlending }));
     band.position.copy(dir(-20, 44, T).multiplyScalar(300).add(V.eye)); band.lookAt(V.eye); band.rotateZ(-0.42); band.renderOrder = -5; sc.add(band); V.band = band;
     var mc = document.createElement('canvas'); mc.width = mc.height = 256; var mo = mc.getContext('2d'), mg = mo.createRadialGradient(128, 128, 30, 128, 128, 128); mg.addColorStop(0, 'rgba(255,240,200,0.35)'); mg.addColorStop(1, 'rgba(255,240,200,0)'); mo.fillStyle = mg; mo.fillRect(0, 0, 256, 256);
-    var cc = document.createElement('canvas'); cc.width = cc.height = 256; var co = cc.getContext('2d'); co.fillStyle = '#fff4d0'; co.beginPath(); co.arc(128, 128, 40, 0, 7); co.fill(); co.globalCompositeOperation = 'destination-out'; co.beginPath(); co.arc(146, 118, 38, 0, 7); co.fill(); mo.drawImage(cc, 0, 0);   /* review 2: the crescent is cut on its own, so the glow stays whole */
+    V.drawMoon = function (cut) {   /* review 6: the moon grows night by night (a thin crescent on the first night, nearly half by the last) */
+      mo.clearRect(0, 0, 256, 256); mo.fillStyle = mg; mo.beginPath(); mo.arc(128, 128, 128, 0, 7); mo.fill();
+      var cc = document.createElement('canvas'); cc.width = cc.height = 256; var co = cc.getContext('2d'); co.fillStyle = '#fff4d0'; co.beginPath(); co.arc(128, 128, 40, 0, 7); co.fill(); co.globalCompositeOperation = 'destination-out'; co.beginPath(); co.arc(128 + cut, 118, 38, 0, 7); co.fill(); mo.drawImage(cc, 0, 0);
+      if (V.moon && V.moon.material.map) V.moon.material.map.needsUpdate = true; };
+    V.drawMoon(18);   /* review 2: the crescent is cut on its own, so the glow stays whole */
     var moon = new T.Sprite(new T.SpriteMaterial({ map: texOf(T, mc), transparent: true, depthWrite: false, fog: false })); moon.position.copy(dir(58, 9, T).multiplyScalar(200).add(V.eye)); moon.scale.set(30, 30, 1); sc.add(moon); V.moon = moon;
     /* review 3: a shooting star now and then (every 12-18 seconds), a streak across the upper sky */
     var mtc = document.createElement('canvas'); mtc.width = 256; mtc.height = 16; var mtx = mtc.getContext('2d'), mtg = mtx.createLinearGradient(0, 0, 256, 0); mtg.addColorStop(0, 'rgba(255,255,255,0)'); mtg.addColorStop(0.85, 'rgba(255,244,214,0.8)'); mtg.addColorStop(1, 'rgba(255,255,255,1)'); mtx.fillStyle = mtg; mtx.beginPath(); mtx.moveTo(0, 8); mtx.lineTo(250, 3); mtx.lineTo(256, 8); mtx.lineTo(250, 13); mtx.fill();
@@ -219,6 +223,10 @@
     /* dawn: a warm glow that rises at the round's end, low on the left */
     var dc = document.createElement('canvas'); dc.width = 4; dc.height = 256; var dx = dc.getContext('2d'), dgr = dx.createLinearGradient(0, 0, 0, 256); dgr.addColorStop(0, 'rgba(255,170,110,0)'); dgr.addColorStop(0.6, 'rgba(255,170,120,0.55)'); dgr.addColorStop(1, 'rgba(255,214,150,0.95)'); dx.fillStyle = dgr; dx.fillRect(0, 0, 4, 256);
     V.dawn = new T.Mesh(new T.PlaneGeometry(900, 160), new T.MeshBasicMaterial({ map: texOf(T, dc), transparent: true, opacity: 0, depthWrite: false, fog: false })); V.dawn.position.copy(dir(-10, 8, T).multiplyScalar(320).add(V.eye)); V.dawn.lookAt(V.eye); V.dawn.renderOrder = -4; sc.add(V.dawn);
+    /* review 6: some nights a low mist lies over the hills (it drifts slowly) */
+    var mcv = document.createElement('canvas'); mcv.width = 512; mcv.height = 64; var mx = mcv.getContext('2d'); for (var mi = 0; mi < 40; mi++) { var mxp = (mi * 97) % 512, myp = 26 + (mi * 37) % 22, mgr = mx.createRadialGradient(mxp, myp, 0, mxp, myp, 46); mgr.addColorStop(0, 'rgba(190,205,235,0.28)'); mgr.addColorStop(1, 'rgba(190,205,235,0)'); mx.fillStyle = mgr; mx.fillRect(0, 0, 512, 64); }
+    var mtex = texOf(T, mcv); mtex.wrapS = T.RepeatWrapping; mtex.repeat.set(3, 1);
+    V.mist = new T.Mesh(new T.PlaneGeometry(1400, 70), new T.MeshBasicMaterial({ map: mtex, transparent: true, opacity: 0, depthWrite: false, fog: false })); V.mist.position.copy(dir(0, -2, T).multiplyScalar(300).add(V.eye)); V.mist.lookAt(V.eye); sc.add(V.mist);
     /* the chart: every star at its place, its English name, and its family's lines */
     var starT = texOf(T, glowCanvas(64, '255,236,180')), ringT = texOf(T, ringCanvas()); V.sp = {}; V.fams = {};
     STARS.forEach(function (s) {
@@ -260,6 +268,7 @@
     if (V.mode === 'lamps') return V.lampList.map(function (L) { return { id: L.id, kind: 'lamp', az: L.az, alt: L.alt }; });
     return [];
   }
+  var NIGHTS = ['A1', 'A2', 'A3', 'A4', 'B1', 'B2', 'B3', 'B4', 'B5', 'C1', 'C2', 'C3'];   /* review 6: each night a little different (the moon grows, mist some nights) */
   /* the families he chooses from: the level's chapter sky (every family that is up and part of this item's field) */
   var FIELD = { A: ['d1', 'd2', 'd3', 'w', 'fr', 'said', 'happened', 'talk'], B: ['d1', 'd2', 'd3', 'd4', 'w', 'fr', 'said', 'happened', 'talk', 'num', 'roots', 'tails', 'times'], C: ['tails', 'doers', 'road', 'shabbos', 'd1', 'd2', 'd3', 'fr'] };
   function field(lv) { var f = FIELD[String(lv).charAt(0)] || FIELD.A; return f.filter(function (k) { return FAM[k].stars.some(function (t) { return up(BY[t], lv); }); }); }
@@ -490,6 +499,7 @@
     var bi = Math.min(ROAD.length - 1, n), bb = ROAD[bi], tgtL = new V.T.Vector3(Math.sin(D2R(bb.az)) * bb.d, roadY(bb) + 0.8, -Math.cos(D2R(bb.az)) * bb.d); V.lantern.position.lerp(tgtL, V.reduce ? 1 : Math.min(1, dt * 3)); V.lantern.material.opacity = 0.75 + 0.25 * Math.sin(t * 6);
     drawStrip(t);
     if (!V.fpsDone && V.goFlat && !W.TLSTARS_keep3d) { V.fpsW = (V.fpsW || 0) + dt; if (V.fpsW > 2.5) { (V.fpsD = V.fpsD || []).push(dt); if (V.fpsD.length >= 45) { V.fpsDone = true; var md = V.fpsD.slice().sort(function (p, q) { return p - q; })[22]; if (md > 1 / 20) { var gf = V.goFlat; setTimeout(gf, 0); } } } }   /* review 3 (B7): when the typical frame (the median of 45, after loading) is slower than 20 a second, the flat version at once */
+    if (V.mist) { V.mist.material.opacity += ((V.mistOn ? 0.9 : 0) - V.mist.material.opacity) * Math.min(1, dt * 0.8); if (!V.reduce) V.mist.material.map.offset.x = (t * 0.004) % 1; }
     var mb = V.bends || 0; if (V.moon) { V.moonA = V.moonA == null ? mb : V.moonA + (mb - V.moonA) * Math.min(1, dt * 1.5); V.moon.position.copy(dir(30 + V.moonA * 1.2, 4 + V.moonA * 1.6, V.T).multiplyScalar(200).add(V.eye)); }   /* review 4: the moon climbs as the stars are lit */
     if ((mb === 10 || mb === 15) && V.showerAt !== mb) { V.showerAt = mb; V.showerTo = t + 4; V.metAt = t - 1; }   /* at the 10th and 15th star, a meteor shower for four seconds */
     if (V.met && !V.reduce) { if (t > V.metAt + 0.9) { V.metAt = t < (V.showerTo || 0) ? t + 0.05 : t + 12 + Math.random() * 6; V.metA = { az: V.look.az + (Math.random() - 0.5) * V.look.fov, alt: V.look.alt + V.look.fov * 0.3, d: Math.random() < 0.5 ? -1 : 1 }; }
@@ -630,7 +640,7 @@
         el.addEventListener('pointerup', tap); document.addEventListener('pointerup', tapUi, true);
       },
       scene: function (o) { if (!V) return; V.endOn = false; if (o.kind === 'map' || o.kind === 'intro') { V.it = null; V.mode = ''; if (o.kind === 'map') { V.lv = o.level && o.level.id ? String(o.level.id).slice(0, 2) : 'C3'; V.sp2 = {}; STARS.forEach(function (x) { var on = !!MAPDONE[x.join]; if (V.sp && V.sp[x.t]) V.sp[x.t].lit = on ? 1 : 0; if (on) V.sp2[x.t] = { lit: 1 }; }); lines(); } V.lampList = []; V.sel = {}; V.seq = []; syncLamps(); V.dawnOn = false; V.fl = field(V.lv); V.goal = { az: -6, alt: 22, fov: 66, cx: innerWidth / 2, cy: innerHeight * 0.55 }; built(); repaintFlat(); } },
-      roundStart: function (o) { if (!V) return; V.endOn = false; V.lv = String((o.level && o.level.id) || o.lv || V.lv).slice(0, 2); V.first = true; V.dawnOn = false; V.bends = 0; V.aimed = {}; V.innT = 0; V.gateT = 0; V.taleAt = 0; var tl0 = document.getElementById('gs-tale'); if (tl0) tl0.style.opacity = '0'; Object.keys(V.sp || {}).forEach(function (k) { V.sp[k].lit = 0; }); V.sp2 = {}; lines(); },
+      roundStart: function (o) { if (!V) return; V.endOn = false; V.lv = String((o.level && o.level.id) || o.lv || V.lv).slice(0, 2); V.first = true; V.dawnOn = false; V.bends = 0; V.aimed = {}; var nx0 = NIGHTS.indexOf(V.lv); if (V.drawMoon && nx0 >= 0) V.drawMoon(18 + nx0 * 4); V.mistOn = nx0 >= 0 && nx0 % 3 === 1; V.innT = 0; V.gateT = 0; V.taleAt = 0; var tl0 = document.getElementById('gs-tale'); if (tl0) tl0.style.opacity = '0'; Object.keys(V.sp || {}).forEach(function (k) { V.sp[k].lit = 0; }); V.sp2 = {}; lines(); },
       item: function (it) {
         if (!V) return; startItem(it); if (V.sp) lines();
         var q = ask(it); if (V.first) { q = 'Tonight, the road to Yerushalayim. ' + q; V.first = false; }
