@@ -6,7 +6,7 @@ The shared look and sound of every game world (`docs/games/PROMPTS.md` section 8
 The HoS picked **Look A, a real 3D world with painted surfaces** (`docs/games/ART-BIBLE.md`, G-KIT). Nothing drawn in code is ever seen as a plain coloured shape: every 3D shape wears a painted, seamless texture. So:
 - **The painted set is ordered:** 20 seamless textures (meadow, trail, sand, snow, water, gravel, golden stone, cobbles, brick, planks, roof tiles, slate, plaster, sandstone, granite, canyon rock, bark, ice, rope, brass), 4 skies (day, gold, dusk, night) and 2 far layers (peaks, mesas): order GAME-TEX-1 in `docs/art-orders/GAME-ART.md`. Ids `game-tex-*`, `game-sky-*-1/-2`, `game-far-*-1/-2`; load a sky or far layer as its two halves side by side.
 - **Until they arrive** the kit paints stand-ins in code (G-KIT's `tools/game-kit`), never a plain colour; a game names the texture by its id so the real one drops in with no code change.
-- **The flat-coloured models below** (`game-stone`, `game-rock`, `game-pine` ...) do not meet Look A as they are. Use their shapes with a painted texture on top, or wait for the textured versions (new ids `game-*-2`, never a replaced file) that this seat makes when GAME-TEX-1 arrives.
+- **The painted models (Look A, 2026-12-08):** use the `-2` ids below (`game-stone-2`, `game-plank-2`, `game-pine-2`, `game-rock-2`, `game-peak-2`, `game-island-2`, `game-gate-2`, `game-lantern-2`). They are the same shapes wearing the painted textures, and the model loads its own paintings: three.js `GLTFLoader` fetches `../pics/game-tex-*.webp` next to `/models/`, so a game writes no texture code. The flat-coloured originals (`game-stone`, `game-rock` ...) stay in the library unchanged but do not meet Look A; never use them in a new game. The eagle, cloud and crystal keep their colours for now (no matching painting), and the boy and guide wait for the real 3D characters (GAME-3D-1).
 - **Every texture is checked on arrival:** `node tools/game-art/tile-check.js <file> [--x-only] [--out tiled.png]` (seam score under 1.5, and look at it tiled 3 x 3).
 
 ## Music loops (`art/sounds/`, `.ogg` and `.mp3`)
@@ -69,6 +69,17 @@ The player and the guide are the same in every game (`PROMPTS.md` section 3i). R
 - The real characters will be new library files with their own ids; one line in each game's loader switches to them.
 
 Models are made by `node tools/game-art/models.js` (then the flat pictures are drawn from them). The same rule: never replace or rename a library file; a changed model gets a new id and a catalog row.
+
+| Painted model | Paintings it wears |
+|---|---|
+| `game-stone-2` | goldstone (one tile per 3 m: one big stone) |
+| `game-plank-2` | planks |
+| `game-pine-2` | bark (trunk), meadow tinted pine green (needles) |
+| `game-rock-2` | granite |
+| `game-peak-2` | granite, snow on the top, meadow at the foot |
+| `game-island-2` | meadow on top, trail on the rim, canyon rock below |
+| `game-gate-2` | goldstone, brass band on the lintel |
+| `game-lantern-2` | planks (post), brass (frame and roof); the glowing core keeps its warm colour |
 
 ## Playing them in a game (the game core does it, 2026-12-03)
 The core (`src/GameCoreUI.html`) plays the kit for every game with no code in the game:
