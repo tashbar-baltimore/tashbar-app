@@ -560,9 +560,9 @@
         } else V.miss = V.t;
         twistAnswer(r); hallAnswer(r, api);
       },
-      roundEnd: function (s) {
+      roundEnd: function (s, api) {
         if (!V) return;
-        if (s.stones >= s.need || s.bossWon) { V.open = V.t; if (H && H.ready) { H.open = H.S.time; hallBurst(H, H.cx, H.cy, 40); } }
+        if (s.stones >= s.need || s.bossWon) { V.open = V.t; if (H && H.ready) { H.open = H.S.time; hallBurst(H, H.cx, H.cy, 40); try { if (api && api.sound) api.sound('game-sfx-gate'); } catch (e) {} } }
         var n = s.mastered || s.bossWon ? 46 : s.newBest ? 30 : 18; burst(DX(), DY() - DR() * 0.6, n, ['#ffd65a', '#fff3c4', '#7cc4f2', '#ffffff']);
       },
       destroy: function () { hallDrop(); if (V && V.raf) cancelAnimationFrame(V.raf); window.removeEventListener('resize', size); if (C) C.remove(); C = null; X = null; V = null; T = null; }
