@@ -113,22 +113,22 @@ var GS_BANK = {
     ['trace', 'וַיִּקְרָא', 'find the little letters in front|cover them|read the three root letters|say the meaning', 'steps'],
     ['trace', 'וַיִּבְרָא', 'and|He created', 'english'], ['trace', 'וַיִּקְרָא', 'and|He called', 'english']
   ],
-  /* B2 His, her, their: the tails (LK.CHU.L03.02). The level asks "Which tail? Light its star". */
+  /* B2 His, her, their: the tails (LK.CHU.L03.02). The level asks "Which tail? Light its star". אֹתוֹ means him or it (the lesson's own match), not his: so it is left out of the game (review 18). */
   B2: [
-    ['aim', 'לְמִינוֹ', 'his or its', 'tails'], ['aim', 'אֹתוֹ', 'his or its', 'tails'], ['aim', 'מְלַאכְתּוֹ', 'his or its', 'tails'],
+    ['aim', 'לְמִינוֹ', 'his or its', 'tails'], ['aim', 'מְלַאכְתּוֹ', 'his or its', 'tails'],
     ['aim', 'אֹתָם', 'them or their', 'tails'], ['aim', 'לָהֶם', 'them or their', 'tails'], ['aim', 'לְמִינָהּ', 'her or its', 'tails'],
-    ['recall', 'לְמִינָהּ', 'her or its', 'tails'], ['recall', 'לְמִינוֹ', 'his or its', 'tails'], ['recall', 'אֹתוֹ', 'his or its', 'tails'], ['recall', 'מְלַאכְתּוֹ', 'his or its', 'tails'],
+    ['recall', 'לְמִינָהּ', 'her or its', 'tails'], ['recall', 'לְמִינוֹ', 'his or its', 'tails'], ['recall', 'מְלַאכְתּוֹ', 'his or its', 'tails'],
     ['recall', 'אֹתָם', 'them or their', 'tails'], ['recall', 'לָהֶם', 'them or their', 'tails'],
     ['find', 'אֹתָם · הַמַּיִם · לָהֶם · שָׁמַיִם', '1,3', 'every word with a tail that means them'],
     ['find', 'מְלַאכְתּוֹ · הַמַּיִם · אֹתָם · שָׁמַיִם', '3', 'every word with a tail that means them'],
     ['find', 'שָׁמַיִם · לָהֶם · לְמִינוֹ · מַיִם', '2', 'every word with a tail that means them'],
-    ['find', 'לְמִינוֹ · אֹתָם · מְלַאכְתּוֹ · שָׁמַיִם', '1,3', 'every word with a hook tail (his or its)'],
-    ['find', 'לָהֶם · מְלַאכְתּוֹ · אֹתוֹ · מַיִם', '2,3', 'every word with a hook tail (his or its)'],
-    ['find', 'אֹתוֹ · לְמִינוֹ · אֹתָם', '1,2', 'every word with a hook tail (his or its)'],
-    ['find', 'אֹתָם · לְמִינָהּ · מְלַאכְתּוֹ · אֹתוֹ', '2', 'every word with a dotted ה tail (her or its)'],
+    ['find', 'לְמִינוֹ · אֹתָם · מְלַאכְתּוֹ · שָׁמַיִם', '1,3', 'every word with a hook tail (ו)'],
+    ['find', 'לָהֶם · מְלַאכְתּוֹ · לְמִינוֹ · מַיִם', '2,3', 'every word with a hook tail (ו)'],
+    ['find', 'מְלַאכְתּוֹ · לְמִינוֹ · אֹתָם', '1,2', 'every word with a hook tail (ו)'],
+    ['find', 'אֹתָם · לְמִינָהּ · מְלַאכְתּוֹ · לָהֶם', '2', 'every word with a dotted ה tail (her or its)'],
     ['find', 'לְמִינָהּ · מְלַאכְתּוֹ · לָהֶם', '1', 'every word with a dotted ה tail (her or its)'],
     ['count', 'אֹתָם · שָׁמַיִם · לָהֶם · הַמַּיִם', '2', 'How many words have a tail that means them?', '1,3'],
-    ['count', 'לְמִינוֹ · אֹתָם · מְלַאכְתּוֹ · אֹתוֹ', '3', 'How many words have a hook tail?', '1,3,4'],
+    ['count', 'לְמִינוֹ · אֹתָם · מְלַאכְתּוֹ · לְמִינָהּ', '2', 'How many words have a hook tail?', '1,3'],
     ['trace', 'לָהֶם', 'to|them', 'english'], ['trace', 'וְלָהֶם', 'and|to them', 'english']
   ],
   /* B3 Future form, past meaning: the flip (LK.CHU.L03.03). The level asks "Turn the ring to its time" (the brass time-ring). */

@@ -89,7 +89,7 @@
   /* ---------- the panel (the core's card): the Hebrew word, still; the question above it ---------- */
   function ask(it) {
     var d = it.d || [], k = d[0];
-    if (k === 'trace') return d[3] === 'made' ? 'Light them in the order of their days' : d[3] === 'steps' ? 'Light the steps in order' : 'Light them in English order';
+    if (k === 'trace') return d[3] === 'made' ? 'Light them in day order' : d[3] === 'steps' ? 'Light the steps in order' : String(d[1] || '').indexOf(' · ') < 0 ? 'Light its English words in order' : 'Light them in English order';   /* review 18: one Hebrew word, its English words */
     if (k === 'find') return 'Light ' + d[3] + ', then Done';
     if (k === 'count') return String(d[3] || 'How many?');
     if (k === 'lit') return 'What does the lit word mean?';
@@ -119,7 +119,7 @@
       var hid = k === 'front' && d[3] !== 'ה' && /(^| )the /.test(a) ? '<p>The vowel under <b>' + esc(d[3]) + '</b> hides a ה: it means <b>the</b>.</p>' : '';
       var frN = P && P.pre.length ? ((famOf(P.pre[0]) || {}).name || 'Front letters') : '', fn = F ? F.name : '';   /* review 5: each piece in its own family (and is never in Day 1) */
       var tail = P && P.pre.length ? '<p>Tap ' + P.pre.map(function (p) { return '<b>' + esc(p) + '</b>'; }).join(', then ') + ' in <b>' + esc(frN) + '</b>, then <b>' + esc(P.base) + '</b> in <b>' + esc(fn) + '</b>.</p>'   /* review 6: the order and the families in one line (the why is at most 3 lines) */
-        : '<p><b>' + esc(a) + '</b> lives in <b>' + esc(fn) + '</b>.</p>';
+        : '<p><b>' + esc(a.charAt(0).toUpperCase() + a.slice(1)) + '</b> lives in <b>' + esc(fn) + '</b>.</p>';   /* review 18: a line starts with a capital */
       return '<div class="gs-why"><p>It means <b>' + esc(a) + '</b>.</p>' + hid + tail + '</div>';
     }
     if (k === 'trace') return '<div class="gs-why"><p>In order: <b>' + esc(a.split('|').join(' → ')) + '</b></p></div>';
