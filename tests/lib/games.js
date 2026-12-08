@@ -289,10 +289,10 @@ async function page(pg) {
         if (golds() !== 1) bad('the end card has exactly one gold button (got ' + golds() + ')');
         tap('[data-tlg="close"]'); await sleep(100); if (Q('#tlg')) bad('Close must close the game');
         if (TLGAME.sounds().want || TLGAME.sounds().music) bad('sounds: closing the game stops its music (got ' + JSON.stringify(TLGAME.sounds()) + ')');
-        /* 3b. the optional hooks a game may give (docs/games/CORE-API.md): mapTop on the map, hud on the play bar, endLines on the end card */
+        /* 3b. the optional hooks a game may give (docs/games/CORE-API.md): mapTop on the map, hud on the play bar, endLines on the end card, the world's finale before it */
         if (innerWidth > 1000) {
           TLGAME.register({ id: 'hooktest', name: 'Hook test', answer: (lv, d) => d[0] + d[1], show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }),
-            mapTop: v => ({ html: '<div id="hk-top">' + v.levels.length + '</div>', say: 'Hook say.' }), hud: Rr => '<span id="hk-hud">' + Rr.stones + '</span>', endLines: sm => ['Hook line ' + sm.stones + ' of ' + sm.need], world: {} });
+            mapTop: v => ({ html: '<div id="hk-top">' + v.levels.length + '</div>', say: 'Hook say.' }), hud: Rr => '<span id="hk-hud">' + Rr.stones + '</span>', endLines: sm => ['Hook line ' + sm.stones + ' of ' + sm.need], world: { finale: o => { window.__fin = { at: Date.now(), o: o }; setTimeout(() => { window.__finBar = (Q('#tlg .tlg-top .tlk-prog') || {}).textContent || ''; window.__finTop = ((Q('#tlg .tlg-top .tlk-now') || {}).textContent || ''); const cd = Q('#tlg #tlg-card'); window.__finCard = cd ? getComputedStyle(cd).opacity : 'none'; }, 400); return 900; } } });
           TLGAME.open('hooktest', { from: 'test' });
           if (!(await waitFor(() => Q('#tlg [data-tlg="play"]')))) bad('hooks: the map did not open');
           else {
@@ -301,6 +301,12 @@ async function page(pg) {
             if (!Q('#tlg .tlg-top #hk-hud')) bad('hooks: hud must draw on the play screen\'s top bar');
             let g2 = 0; while (TLGAME.state() && TLGAME.state().round && g2++ < 60) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R2 = TLGAME.state().round; if (!R2) break; typeAns(R2.item.a); await sleep(300); }
             if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000)) || !/Hook line 20 of 20/.test((Q('#tlg .tlg-panel') || {}).innerText || '')) bad('hooks: endLines must add its lines to the end card');
+            const fin = window.__fin, endAt = Date.now(); window.__fin = null;   /* finale: the world's big moment shows before the end card */
+            if (!fin || !fin.o || fin.o.stones !== 20 || fin.o.need !== 20) bad('hooks: finale must be called once the goal is reached, with { stones, need } (got ' + JSON.stringify(fin && fin.o) + ')');
+            else if (/ in a row$/i.test(window.__finTop)) bad('hooks: during the finale the title pill must keep its title (got "' + window.__finTop + '")');
+            else if (window.__finCard !== '0' && window.__finCard !== 'none') bad('hooks: during the finale the question card must step aside (opacity ' + window.__finCard + ')');
+            else if (!/20 of 20/.test(window.__finBar || '')) bad('hooks: during the finale the top bar must show the goal reached (got "' + window.__finBar + '")');
+            else if (endAt - fin.at < 800) bad('hooks: the end card must wait for the world\'s finale (900 ms asked, came after ' + (endAt - fin.at) + ' ms)');
           }
           TLGAME.close(); await sleep(100);
           /* 3b1. reviewOk (G-E3): a game decides which earlier levels mix in as review and as the easier items after two misses */
@@ -333,6 +339,10 @@ async function page(pg) {
             const mapTxt = Q('#tlg .tlg-panel').innerText;
             if (!/^Open: /.test(Q('#tlg [data-tlg="play"]').textContent.trim()) || /bridge|stone/i.test(mapTxt) || !/20 locks open the door/.test(mapTxt)) bad('choices: the map must use the game\'s own words (got "' + mapTxt.replace(/\s+/g, ' ').slice(0, 160) + '")');
             tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+            { const pd = Q('#tlg .tlg-keys'), cs = pd ? pd.querySelectorAll('.tlg-c') : [];   /* 3 short tiles in two columns: the third sits centred, never beside an empty cell */
+              if (pd && cs.length === 3) { pd.classList.remove('tlg-long'); const a0 = pd.getBoundingClientRect(), a3 = cs[2].getBoundingClientRect(), mid = (a0.left + a0.right) / 2, m3 = (a3.left + a3.right) / 2;
+                if (Math.abs(mid - m3) > 4 || a3.width < 40) bad('choices: with 3 tiles in two columns the third must sit centred (pad middle ' + Math.round(mid) + ', tile middle ' + Math.round(m3) + ')');
+                pd.classList.add('tlg-long'); } else bad('choices: expected 3 key tiles'); }
             const tiles = document.querySelectorAll('#tlg .tlg-keys [data-tlg="c"]').length;
             if (tiles !== 3 || Q('#tlg [data-tlg="k"]')) bad('choices: the play screen shows the 3 key tiles and no number pad (got ' + tiles + ' tiles)');
             if (!Q('#tlg .tlg-q.long b') || !Q('#tlg .tlg-tag') || !/Locks 0 of 20/.test(Q('#tlg .tlg-top').innerText)) bad('choices: the card draws the game\'s html, its tag, and "Locks 0 of 20"');
@@ -502,6 +512,59 @@ async function page(pg) {
             }
             if (!wKeys) bad('world: the keys were never tried');
             if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000))) bad('world: right landings (scene taps and keys) must end the round');
+          }
+          TLGAME.close(); await sleep(100);
+          /* 3b6. FILL, STEP, SLIDE and CENTS (G-E1X, docs/games/CORE-API.md): fill and step set a value step by step (four step keys, the arrow
+             keys, Enter); slide moves the load of digits along the place-value arm, zero tiles filling the empty columns (5640, 0.564); cents lays
+             out coins and the tray shows only the cents laid out. While he works, his value never shows in the question; a miss names what he set */
+          const HKM = new Map(); let hkn = 0; const HK = d => { const k = JSON.stringify(d); if (!HKM.has(k)) HKM.set(k, hkn++ % 4); return HKM.get(k); };   /* each new item gets the next of the four moves, so every round meets all four */
+          const HA = d => HK(d) === 0 ? String(((d[0] * 7 + d[1]) % 100) / 100) : HK(d) === 1 ? String((d[0] + d[1]) % 21 - 10) : HK(d) === 2 ? (((d[0] + d[1]) % 2) ? '5640' : '5.64') : String((d[0] * 11 + d[1]) % 60 + 3);
+          TLGAME.register({ id: 'harbourtest', name: 'Harbour test', answer: (lv, d) => HA(d), inputFor: it => ['fill', 'step', 'slide', 'cents'][HK(it.d)],
+            fill: () => ({ min: 0, max: 1, step: 0.01, marks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(t => ({ at: t / 10, label: t === 10 ? '1' : '0.' + t })) }),
+            step: () => ({ min: -15, max: 15, step: 1, start: 0, big: 5, marks: [-15, -10, -5, 0, 5, 10, 15].map(t => ({ at: t, label: String(t) })) }),
+            slide: () => ({ digits: '564', at: 0 }), cents: () => ({ pre: '$7 and', coins: [{ name: 'dime', value: 10 }, { name: 'penny', value: 1 }] }),
+            show: it => ({ html: 'Set it {in}', say: 'harbour' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+          TLGAME.open('harbourtest', { from: 'test' });
+          if (!(await waitFor(() => Q('#tlg [data-tlg="play"]')))) bad('harbour inputs: the map did not open');
+          else {
+            tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+            const key = k => document.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true }));
+            const seen = {}, missed = {}; let g6 = 0;
+            while (TLGAME.state() && TLGAME.state().round && g6++ < 90) {
+              await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R6 = TLGAME.state().round; if (!R6) break;
+              const kind = R6.input, a = String(R6.item.a); seen[kind] = 1;
+              if (kind === 'fill' || kind === 'step') {
+                const L = R6.line; if (!L || !Q('#tlg .tlg-lsvg') || document.querySelectorAll('#tlg .tlg-line [data-tlg="ln"]').length !== 5) { bad(kind + ': the line, four step keys and Check'); break; }
+                const want = Math.round((Number(a) - L.min) / L.step), big = Math.floor(Math.abs(want - L.k) / L.big), dir = want >= L.k ? 1 : -1;
+                for (let i = 0; i < big; i++) tap('[data-tlg="ln"][data-ln="' + dir * L.big + '"]');
+                while (TLGAME.state().round.line.k !== want) { const before = TLGAME.state().round.line.k; key(dir > 0 ? 'ArrowUp' : 'ArrowDown'); if (TLGAME.state().round.line.k === before) break; }
+                if (Number(TLGAME.state().round.typed) !== Number(a)) { bad(kind + ': set ' + TLGAME.state().round.typed + ' for ' + a); break; }
+                if ((Q('#tlg-in').textContent || '') !== '') bad(kind + ': his value never shows in the question while he works');
+                if (!missed[kind]) { missed[kind] = 1; key(want < L.n ? 'ArrowUp' : 'ArrowDown'); key('Enter');
+                  if (!(await waitFor(() => Q('#tlg .tlg-typed'), 1500)) || !/^You set/.test(Q('#tlg .tlg-typed').textContent)) bad(kind + ': a miss says "You set"'); await sleep(2400); continue; }
+                if (g6 % 2) key('Enter'); else tap('[data-tlg="ln"][data-ln="ok"]');
+              } else if (kind === 'slide') {
+                if (!Q('#tlg .tlg-arm') || document.querySelectorAll('#tlg .tlg-arm .tlg-col').length !== 8) { bad('slide: the arm has 8 places, ten-thousands to thousandths'); break; }
+                if (!missed.slide) { missed.slide = 1; key('ArrowRight'); key('ArrowRight'); key('ArrowRight');
+                  if (TLGAME.state().round.typed !== '0.564' || !Q('#tlg .tlg-col.one .tlg-tile.z')) bad('slide: 564 slid 3 places right is 0.564, with a 0 tile in the ones (got ' + TLGAME.state().round.typed + ')');
+                  key('Enter'); if (!(await waitFor(() => Q('#tlg .tlg-typed'), 1500)) || !/^Your load spells/.test(Q('#tlg .tlg-typed').textContent)) bad('slide: a miss says "Your load spells"'); await sleep(2400); continue; }
+                if (a === '5640') { tap('[data-tlg="sl"][data-sl="1"]'); if (document.querySelectorAll('#tlg .tlg-arm .tlg-tile').length !== 4 || document.querySelectorAll('#tlg .tlg-arm .tlg-tile.z').length !== 1) bad('slide: 5640 shows 5 6 4 and a 0 tile'); }
+                else { key('ArrowRight'); key('ArrowRight'); }
+                if (TLGAME.state().round.typed !== a) { bad('slide: the load spells ' + TLGAME.state().round.typed + ' for ' + a); break; }
+                tap('[data-tlg="sl"][data-sl="ok"]');
+              } else if (kind === 'cents') {
+                const n = Number(a), dimes = Math.floor(n / 10), pennies = n % 10;
+                if (document.querySelectorAll('#tlg .tlg-cents [data-tlg="cn"]').length !== 4) { bad('cents: two coins, Undo and Check'); break; }
+                if (!/\$7 and/.test(Q('#tlg .tlg-tray').textContent)) bad('cents: the tray shows the dollars already there');
+                for (let i = 0; i < dimes; i++) key('1'); tap('[data-tlg="cn"][data-cn="1"]'); tap('[data-tlg="cn"][data-cn="del"]'); for (let i = 0; i < pennies; i++) tap('[data-tlg="cn"][data-cn="1"]');
+                if (TLGAME.state().round.typed !== a || !new RegExp('\\b' + n + ' cents?\\b').test(Q('#tlg .tlg-tray').textContent) || /7\.\d\d/.test(Q('#tlg .tlg-tray').textContent)) bad('cents: the tray shows the cents laid out (' + n + '), never the dollars added in (got ' + Q('#tlg .tlg-tray').textContent + ')');
+                if (!missed.cents) { missed.cents = 1; key('2'); key('Enter'); if (!(await waitFor(() => Q('#tlg .tlg-typed'), 1500)) || !/^You laid out/.test(Q('#tlg .tlg-typed').textContent) || !/penn/.test(Q('#tlg .tlg-typed s').textContent)) bad('cents: a miss says "You laid out" with his coins'); await sleep(2400); continue; }
+                key('Enter');
+              } else { bad('harbour inputs: inputFor must choose fill, step, slide or cents (got ' + kind + ')'); break; }
+              await sleep(300);
+            }
+            ['fill', 'step', 'slide', 'cents'].forEach(k => { if (!seen[k]) bad('harbour inputs: the round never used ' + k); });
+            if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000))) bad('harbour inputs: right values must end the round');
           }
           TLGAME.close(); await sleep(100);
         }
