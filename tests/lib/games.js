@@ -292,7 +292,7 @@ async function page(pg) {
         /* 3b. the optional hooks a game may give (docs/games/CORE-API.md): mapTop on the map, hud on the play bar, endLines on the end card, the world's finale before it */
         if (innerWidth > 1000) {
           TLGAME.register({ id: 'hooktest', name: 'Hook test', answer: (lv, d) => d[0] + d[1], show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }),
-            mapTop: v => ({ html: '<div id="hk-top">' + v.levels.length + '</div>', say: 'Hook say.' }), hud: Rr => '<span id="hk-hud">' + Rr.stones + '</span>', endLines: sm => ['Hook line ' + sm.stones + ' of ' + sm.need], world: { finale: o => { window.__fin = { at: Date.now(), o: o }; setTimeout(() => { window.__finBar = (Q('#tlg .tlg-top .tlk-prog') || {}).textContent || ''; const cd = Q('#tlg #tlg-card'); window.__finCard = cd ? getComputedStyle(cd).opacity : 'none'; }, 400); return 900; } } });
+            mapTop: v => ({ html: '<div id="hk-top">' + v.levels.length + '</div>', say: 'Hook say.' }), hud: Rr => '<span id="hk-hud">' + Rr.stones + '</span>', endLines: sm => ['Hook line ' + sm.stones + ' of ' + sm.need], world: { finale: o => { window.__fin = { at: Date.now(), o: o }; setTimeout(() => { window.__finBar = (Q('#tlg .tlg-top .tlk-prog') || {}).textContent || ''; window.__finTop = ((Q('#tlg .tlg-top .tlk-now') || {}).textContent || ''); const cd = Q('#tlg #tlg-card'); window.__finCard = cd ? getComputedStyle(cd).opacity : 'none'; }, 400); return 900; } } });
           TLGAME.open('hooktest', { from: 'test' });
           if (!(await waitFor(() => Q('#tlg [data-tlg="play"]')))) bad('hooks: the map did not open');
           else {
@@ -303,6 +303,7 @@ async function page(pg) {
             if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000)) || !/Hook line 20 of 20/.test((Q('#tlg .tlg-panel') || {}).innerText || '')) bad('hooks: endLines must add its lines to the end card');
             const fin = window.__fin, endAt = Date.now(); window.__fin = null;   /* finale: the world's big moment shows before the end card */
             if (!fin || !fin.o || fin.o.stones !== 20 || fin.o.need !== 20) bad('hooks: finale must be called once the goal is reached, with { stones, need } (got ' + JSON.stringify(fin && fin.o) + ')');
+            else if (/ in a row$/i.test(window.__finTop)) bad('hooks: during the finale the title pill must keep its title (got "' + window.__finTop + '")');
             else if (window.__finCard !== '0' && window.__finCard !== 'none') bad('hooks: during the finale the question card must step aside (opacity ' + window.__finCard + ')');
             else if (!/20 of 20/.test(window.__finBar || '')) bad('hooks: during the finale the top bar must show the goal reached (got "' + window.__finBar + '")');
             else if (endAt - fin.at < 800) bad('hooks: the end card must wait for the world\'s finale (900 ms asked, came after ' + (endAt - fin.at) + ' ms)');

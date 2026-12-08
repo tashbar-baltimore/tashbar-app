@@ -418,7 +418,7 @@
     var t0 = Date.now(), after = function (fn) { var left = hold - (Date.now() - t0); if (left > 0) setTimeout(function () { if (S === me) fn(); }, left); else fn(); };
     if (!hold) paint(top(GAMES[S.id].name) + '<div class="tlg-panel"><h2>Saving your ' + w('level') + '…</h2></div>');
     else { try { var pp = document.querySelector('#tlg .tlg-top .tlk-prog'); if (pp) pp.textContent = w('Units') + ' ' + R.stones + ' of ' + R.need;
-        var pn = document.querySelector('#tlg .tlg-top .tlk-now'); if (pn && R.streak >= 3) pn.textContent = R.streak + ' in a row';
+        Array.prototype.forEach.call(document.querySelectorAll('#tlg .tlg-top .tlk-now'), function (pn) { if (/ in a row$/.test(pn.textContent) && R.streak >= 3) pn.textContent = R.streak + ' in a row'; });
         var u0 = ui(); if (u0) u0.classList.add('tlg-fin'); } catch (e) {}   /* the finale: the bar shows the goal reached; the card and tiles step aside so the world's moment shows */
       after(function () { if (S.screen === 'saving') paint(top(GAMES[S.id].name) + '<div class="tlg-panel"><h2>Saving your ' + w('level') + '…</h2></div>'); }); }
     var payload = { id: R.id, mode: R.mode, lv: R.lv, push: !!S.push, answers: R.answers.map(function (a) { return { lv: a.lv, d: a.d, g: a.g, ms: a.ms, h: a.h }; }) };
