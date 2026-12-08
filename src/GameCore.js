@@ -58,11 +58,14 @@ function gcRight_(G, lvId, d) {   /* the one right answer, or null when d is not
   return a == null ? null : String(a);
 }
 /* the same number: "0.75" and ".75", "-3" and "−3" (the page uses the same rule); anything else must match exactly */
-function gcSame_(g, right) { g = String(g == null ? '' : g).replace(/\u2212/g, '-').trim(); right = String(right); if (g === right) return true;
+function gcSame_(g, right) { g = String(g == null ? '' : g).replace(/\u2212/g, '-').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').trim(); right = String(right).replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"'); if (g === right) return true;   /* curly and straight quotes and apostrophes are the same (G-E4) */
   var num = /^-?(\d+\.?\d*|\.\d+)$/; if (!num.test(g) || !num.test(right)) return false; return Math.abs(Number(g) - Number(right)) < 1e-9; }
 function gcDone_(s) { return s === 'mastered' || s === 'placed' || s === 'built'; }   /* built = one strong day: the next level opens; mastered needs a second day */
 function gcCur_(G, st) { for (var i = 0; i < G.levels.length; i++) { var x = st.lv[G.levels[i].id]; if (!x || !gcDone_(x.s)) return G.levels[i].id; } return ''; }
 function gcIdx_(G, id) { for (var i = 0; i < G.levels.length; i++) if (G.levels[i].id === id) return i; return -1; }
+/* the skill an answer is evidence for: the game's optional skillOf(levelId, item) (a level whose items practise several rungs, e.g. a
+   sorting game), else the level's own skill. A hook that throws or gives nothing falls back to the level's skill. */
+function gcSkillOf_(G, lv, d) { var s = null; if (typeof G.skillOf === 'function') { try { s = G.skillOf(lv.id, d); } catch (e) { s = null; } } return s ? String(s) : String(lv.skill || ''); }
 function gcMasteredSkills_(G, st) {
   var M = G.masters || {};
   return Object.keys(M).filter(function (sk) { return M[sk].length && M[sk].every(function (id) { var x = st.lv[id]; return x && x.s === 'mastered'; });   /* placed alone never masters a lesson */ });
@@ -173,7 +176,7 @@ function gcSave(token, sid, game, round) {
       var lv = G.levels[gcIdx_(G, lvId)], s = stats[lvId] = stats[lvId] || { n: 0, ok: 0, ms: [], allFast: true };
       var helped = !!a.h; s.n++; if (ok && !helped && ms >= GC.FAST_MS) s.ms.push(ms); if (ok && !helped) s.ok++;   /* after How to do it: practice, not proof (no pay, no strong-round count) */
       if (ok && ms <= target && ms >= GC.FAST_MS) s.good = (s.good || 0) + 1;   /* placement counts right answers at speed (not slower than the goal, not too fast to be real) */
-      ev.push([new Date(), sid, String(lv.skill || '').slice(0, 40), 'game', (G.id + ' ' + lvId + ' ' + JSON.stringify(a.d)).slice(0, 120), ok ? 1 : 0, a.h ? 0 : 1, 1, a.h ? 1 : 0, Math.round(ms / 1000)]);
+      ev.push([new Date(), sid, String(gcSkillOf_(G, lv, a.d) || '').slice(0, 40), 'game', (G.id + ' ' + lvId + ' ' + JSON.stringify(a.d)).slice(0, 120), ok ? 1 : 0, a.h ? 0 : 1, 1, a.h ? 1 : 0, Math.round(ms / 1000)]);
       /* the facts he missed come back in later rounds (kept per level, at most GC.MISS) until he gets them right */
       var xl = st.lv[lvId] = st.lv[lvId] || {}, key = JSON.stringify(a.d); xl.miss = (xl.miss || []).filter(function (m) { return JSON.stringify(m) !== key; });
       if (!ok) { xl.miss.push(a.d); if (xl.miss.length > GC.MISS) xl.miss.shift(); }
@@ -253,6 +256,18 @@ function gcSave(token, sid, game, round) {
 /* ---------- Independent Study (src/ClassesBucket.js): his game line for today ----------
    { t:'game', k:'GAME', name, skill:'GAME.<id>', lesson, done } ; done = he played one round of it today; null for a K-1 boy and when every
    level is mastered or placed (a built level still waiting for its second day keeps the line). ClassMode.html opens TLGAME for skill ids that start with GAME. */
+/* THE GAMES ON THE SKILL LADDER (master prompt 1.5, section 1c): for each ladder rung (skill id), the game levels that practise it,
+   in the game's order: { skill: [{ g: game id, name, m: true when the game can master the rung, lv: [level names] }] }. Staff only, read-only, no money. */
+function gcLadder(token) { sgStaff_(token); return gcLadder_(); }
+function gcLadder_() {
+  var o = {};
+  Object.keys(GC_GAMES).forEach(function (k) { var G = GC_GAMES[k], M = G.masters || {};
+    (G.levels || []).forEach(function (l) { if (!l.skill) return; var a = o[l.skill] = o[l.skill] || [], e = null;
+      a.forEach(function (x) { if (x.g === k) e = x; });
+      if (!e) { e = { g: k, name: String(G.name || k), m: Object.prototype.hasOwnProperty.call(M, l.skill), lv: [] }; a.push(e); }
+      e.lv.push(String(l.name || l.id)); }); });
+  return o;
+}
 function gcBucketLine_(sid, game, day) {
   var G = GC_GAMES[String(game || '')]; if (!G) return null; G.id = String(game);
   if (gcYoung_(sid)) return null;
