@@ -12,17 +12,17 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   L('READ.FLU.L03.01', {
     style: 'story', band: 'B23',
-    today: 'Let the marks tell your voice what to do',
+    today: 'I can let the end marks tell my voice what to do',
     hook: { kind: 'predict', pic: '🫘', m: { type: 'photo', id: 'bean-sprout-pushing-up-from-soil', file: 'bean-sprout-pushing-up-from-soil.webp', w: 1100, h: 825, alt: 'A young bean sprout pushing up out of dark soil' },
-      t: 'Eli and Avi plant *bean seeds*. A green shoot pops up!', q: 'How will Avi sound?', o: ['excited', 'sleepy', 'sad'],
+      t: 'Eli and Avi plant *bean seeds*. A green shoot pops up!', q: 'How will Avi sound when he sees it?', o: ['excited', 'sleepy', 'sad'],
       pay: '*Excited*! He shouts, "Look!" with a strong *!* mark.' },
     learn: [
-      { t: 'The end *mark* tells your voice how.', m: { type: 'tiles', w: ['.  telling', '?  asking', '!  excited'] } },
-      { t: 'A *mark* changes your voice. Listen.', act: { type: 'listen', hear: 'Where is the pot?', q: '"Where is the pot?" said Eli.', o: ['asking', 'telling', 'excited'], a: 'asking', say: 'Tap the voice Eli uses.', how: ['Look at the mark at the end of his words.', 'Is it a period, a ? or a !?'] } },
-      { t: 'Put each line with its *voice*.', act: { type: 'sort', bins: ['telling .', 'asking ?', 'excited !'], cards: [['Eli said, "Not yet."', 0], ['"Can I water it?" said Avi.', 1], ['"Look, a shoot!" said Avi.', 2]], say: 'Sort each line by the mark at its end.', how: ['Find the last mark inside the talking words.', 'Period: telling. ? : asking. ! : excited.'] } }],
+      { t: 'The end *mark* tells how your voice sounds.', m: { type: 'tiles', w: ['.  telling', '?  asking', '!  excited'] } },
+      { t: 'A *mark* changes your voice. Listen.', act: { type: 'listen', hear: 'Where is the pot?', q: '"Where is the pot?" said Eli.', o: ['asking', 'telling', 'excited'], a: 'asking', say: 'Tap the voice Eli uses.', how: ['Look at the mark at the end of his words.', 'Is it a period, a question mark or an exclamation mark?'] } },
+      { t: 'Put each line with its *voice*.', act: { type: 'sort', bins: ['telling .', 'asking ?', 'excited !'], cards: [['Eli said, "Not yet."', 0], ['"Can I water it?" said Avi.', 1], ['"Look, a shoot!" said Avi.', 2]], say: 'Sort each line by the mark at its end.', how: ['Find the last mark inside the talking words.', 'A period is telling. A ? is asking. A ! is excited.'] } }],
     play: [
       { type: 'voice', text: 'Every morning, they gave the pot some water. "Is it growing yet?" said Avi. Eli said, "Not yet."', focus: 'marks',
-        q: 'Read it the way the marks say.', say: 'Read the bean lines aloud, two times.',
+        q: 'Read it the way the marks say.', say: 'Read the bean lines out loud, two times.',
         how: ['Listen to the reader first.', 'Make your voice go up at the ?. Stop at each period.'], tell: 'Your voice followed the marks!' },
       { type: 'storymap', story: 'Eli and Avi planted beans. "Is it up?" said Avi. Eli said, "Not yet." Then a shoot came up! "Look!" said Avi.', q: 'Tell the bean story.',
         slots: ['Who', 'What they planted', 'What came up', 'How Avi felt'], cards: ['Eli and Avi', 'beans', 'a green shoot', 'excited'], extra: ['a red flower', 'sad'],
@@ -40,7 +40,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   L('READ.FLU.L03.02', {
     style: 'build', band: 'B23',
-    today: 'Read in scoops: words that go together',
+    today: 'I can read in scoops of words that go together',
     hook: { kind: 'notice', pic: '🍂', m: { type: 'photo', id: 'core-c45-p-sukkah', file: 'core-c45-p-sukkah.webp', w: 1100, h: 620, alt: 'A father and son build a sukkah at night' },
       t: 'Abba and Yehuda build the sukkah at night.', q: 'Which words go together?',
       pay: 'Each group *goes together*. We call it a *scoop*.' },
@@ -63,14 +63,14 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   L('READ.FLU.L03.03', {
     style: 'case', band: 'B23',
-    today: 'Find who is talking and read it with feeling',
+    today: 'I can find who is talking and read it with feeling',
     hook: { kind: 'mystery', pic: '🚗', m: { type: 'photo', id: 'm2-blue-car-drawing', file: 'm2-blue-car-drawing.webp', w: 1076, h: 628, alt: 'A drawing of a small blue car' },
       t: 'Four people ride to Bubby. "Are we there yet?" asked Ezra.', q: 'How can you tell who asked?',
       o: ['the words after it', 'how long the line is', 'the color of the car'],
-      pay: 'The words after it, "asked Ezra", tell *who* is talking!' },
+      pay: 'The words after it, "asked Ezra," tell *who* is talking!' },
     learn: [
       { t: '*Quotation marks* hug the talking words.', m: { type: 'tiles', w: ['Avi said,', '“', 'I see the bridge!', '”'], hi: [1, 3] } },
-      { t: 'The *tag* tells who is talking: said Avi.', act: { type: 'evidence', q: 'Each person says one line.', p: ['"I see the bridge!" said Avi.', '"Me too," said Eli.', '"Count the boats," said Abba.'], a: 2, look: 'the line Abba says',
+      { t: 'The *tag* tells who is talking: "said Avi."', act: { type: 'evidence', q: 'Each person says one line.', p: ['"I see the bridge!" said Avi.', '"Me too," said Eli.', '"Count the boats," said Abba.'], a: 2, look: 'the line Abba says',
         say: 'Tap the line that Abba says.', how: ['Find the tag after each line.', 'Look for the name in the tag.'] } },
       { t: 'The tag word tells *how* to read.', act: { type: 'listen', hear: 'Wake up, it is morning!', q: '"Wake up, it is morning!" shouted Eli.', o: ['loud', 'soft', 'asking'], a: 'loud',
         say: 'Tap how Eli\'s line should sound.', how: ['Read the tag word after his words.', 'It tells how he said it.'] } }],
@@ -82,22 +82,22 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         q: 'Read it the way each person feels.', say: 'Read each line the way that person feels.',
         how: ['Look at each tag word.', 'Ari asks. Abba is calm. Dan is excited.'], tell: 'You gave each person his own voice!' },
       { type: 'cloze', story: '"We won the game!" shouted Ezra.', t: 'Dovid read it softly. Read it ___.', o: ['in a big, happy voice', 'in a tiny voice', 'like a question'], a: 'in a big, happy voice',
-        say: 'Fix how Dovid read Ezra\'s line.', how: ['Find the tag word after the talking words.', 'Does it say how Ezra said it?'] },
+        say: 'Pick how Dovid should read Ezra\'s line.', how: ['Find the tag word after the talking words.', 'Does it say how Ezra said it?'] },
       { type: 'dictation', hear: 'Chaim whispered, "Shh, Abba is on the phone."', w: ['Chaim', 'whispered,', '"Shh,', 'Abba', 'is', 'on', 'the', 'phone."'], extra: ['shouted,'], q: 'Chaim talks softly in the car.',
         say: 'Build Chaim\'s soft line with its marks.', how: ['Start with who is talking and the tag word.', 'The talking words go inside the marks.'] }],
     done: 'Quotation marks hug the *talking words*. The *tag* tells who, and how.' });
 
   L('READ.FLU.L03.04', {
     style: 'discover', band: 'B23',
-    today: 'Read at just-right speed: not too fast, not too slow',
+    today: 'I can read at a just-right speed, like talking',
     hook: { kind: 'fact', pic: '🐢', m: { type: 'photo', id: 'core-w13-readaloud-today', file: 'core-w13-readaloud-today.webp', w: 1100, h: 619, alt: 'A small boy reads his page out loud while his friend listens' },
       t: 'Did you know? Good readers read like they *talk*.', q: 'Does your reading sound like talking?',
       pay: 'Not too slow, not too fast: *just right*, like talking.' },
     learn: [
       { t: 'Listen to Yosef *read*.', act: { type: 'listen', hear: 'My. Brother. Is. Six.', q: 'Yosef reads: My. Brother. Is. Six.', o: ['too slow', 'too fast', 'just right'], a: 'too slow',
-        say: 'Tap the word for Yosef\'s reading.', how: ['Read it the way Yosef does.', 'Does it sound like talking?'] } },
-      { t: 'Too fast *skips* parts. Slow down and reread.', act: { type: 'edit', q: 'The book says: The dogs ran home.', t: 'Ari read: The dog ran home.',
-        fix: [{ at: 'dog', to: 'dogs', o: ['dig', 'dot'], why: 'The book says dogs. Reading too fast skipped the s.', hint: 'Look at the book line again.' }],
+        say: 'Tap the words that tell how Yosef reads.', how: ['Read it the way Yosef does.', 'Does it sound like talking?'] } },
+      { t: 'Reading too fast *skips* parts. Slow down and reread.', act: { type: 'edit', q: 'The book says: The dogs ran home.', t: 'Ari read: The dog ran home.',
+        fix: [{ at: 'dog', to: 'dogs', o: ['dig', 'dot'], why: 'The book says "dogs." Reading too fast skipped the s.', hint: 'Look at the book line again.' }],
         say: 'Tap the word Ari read wrong, then fix it.', how: ['Read the book line, then Ari\'s line.', 'Find the word that is not the same.'] } },
       { t: 'A *new word*? Slow down, then speed up.', m: { type: 'tiles', w: ['ad', 'ven', 'ture'] } }],
     play: [
@@ -113,15 +113,15 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   L('READ.FLU.L03.05', {
     style: 'workshop', band: 'B23',
-    today: 'Read a poem with its beat and rhymes',
+    today: 'I can read a poem with its beat and rhymes',
     hook: { kind: 'riddle', pic: '❓', m: { type: 'photo', id: 'core-t-mybook', file: 'core-t-mybook.webp', w: 980, h: 620, alt: 'A wooden bookshelf of handmade books with colorful covers' },
       t: 'I have lines. I am not a road. My line ends sound alike.', q: 'What am I?',
       pay: 'A *poem*! Its line ends *rhyme*.' },
     learn: [
       { t: '*Rhyme* words end with the same sound.', act: { type: 'match', pairs: [['night', 'bright'], ['snow', 'go'], ['cake', 'bake']],
         say: 'Match each word to the word it rhymes with.', how: ['Say both words out loud.', 'Do they end with the same sound?'] } },
-      { t: 'No mark at a line end? Take a *tiny breath*.', m: { type: 'tiles', w: ['We light one candle more', '→ breath →', 'and set it by the door.'], hi: [1] } },
-      { t: 'Clap the *beat*. Big claps on strong parts.', m: { type: 'move', t: 'Clap and say: SNOW is FALL-ing DOWN. Big claps on the strong parts!' } },
+      { t: 'A line with no end mark? Take a *tiny breath*.', m: { type: 'tiles', w: ['We light one candle more', '→ breath →', 'and set it by the door.'], hi: [1] } },
+      { t: 'Clap the *beat*. Clap big on the strong parts.', m: { type: 'move', t: 'Clap and say: SNOW is FALL-ing DOWN. Big claps on the strong parts!' } },
       { t: 'A long word has one *strong part*.', act: { type: 'listen', hear: 'candles', q: 'can | dles', o: ['can', 'dles', 'both the same'], a: 'can',
         say: 'Tap the strong part of candles.', how: ['Say it and clap it.', 'Which clap is louder?'] } }],
     play: [
@@ -140,20 +140,20 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   L('READ.FLU.L03.06', {
     style: 'mission', flow: ['hook', 'learn:0', 'learn:1', 'learn:2', 'help:3', 'try:0', 'try:1', 'try:2', 'check'], band: 'B23',
-    today: 'Read your part in a play, right on cue',
+    today: 'I can read my part in a play, right on cue',
     hook: { kind: 'wouldyou', pic: '🎭', m: { type: 'photo', id: 'core-c45-p-spell', file: 'core-c45-p-spell.webp', w: 1100, h: 620, alt: 'Two boys at microphones on a stage as the school watches' },
       t: 'Our class is on the school stage. We will read a play!', q: 'Which job would you pick?', o: ['read a part', 'make hats', 'set chairs'],
       pay: 'Every job helps! Readers need one big skill: their *cue*.' },
     learn: [
       { t: 'Each play line starts with a *name*.', m: { type: 'tiles', w: ['SHIMON: (smiling) Good morning!', 'ZEV: (sleepy) Is it time to get up?'] } },
-      { t: 'Skip the *name*. Skip the ( ) words too.', act: { type: 'findall', grid: ['EZRA:', '(softly)', 'Shh,', 'Abba', 'is', 'resting.'], find: ['EZRA:', '(softly)'], findSay: 'part Ezra does not read out loud',
+      { t: 'Do not read the *name* out loud. Skip the ( ) words too.', act: { type: 'findall', grid: ['EZRA:', '(softly)', 'Shh,', 'Abba', 'is', 'resting.'], find: ['EZRA:', '(softly)'], findSay: 'part Ezra does not read out loud',
         say: 'Tap every part Ezra does not read out loud.', how: ['Find the name at the start.', 'Look for words inside ( ).'] } },
       { t: 'The *( ) words* tell how you sound.', act: { type: 'match', pairs: [['(sleepy)', 'slow and soft'], ['(happy)', 'bright and loud'], ['(in a little voice)', 'small and soft']],
         say: 'Match each ( ) word to how the voice sounds.', how: ['Read the word inside the ( ).', 'Try each voice out loud.'] } },
       { t: 'Your *cue* is the line right before yours.', m: { type: 'tiles', w: ['MOSHE: The cake is ready!', 'YOU: I will get the plates.'], hi: [0] } }],
     play: [
       { type: 'organizer', shape: 'chain', join: 'then', story: 'MOSHE: It is dark! NISSIM: I need a lamp. EZRA: Here it is! DOVID: Now we see!',
-        find: 'You read EZRA.',
+        find: 'You read Ezra\'s part.',
         slots: ['Your cue', 'Your line'], cards: ['I need a lamp.', 'Here it is!'], extra: ['It is dark!', 'Now we see!'],
         say: 'Build the chain: Ezra\'s cue, then Ezra\'s line.', how: ['Find EZRA in the play first.', 'If Chaim read right before you, Chaim\'s line is your cue.'] },
       { type: 'storymap', story: 'DOVID: (proud) We did it! ZEV: (happy) Nice job, boys! EZRA: (smiling) Thank you all!',
@@ -162,20 +162,20 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Put the words each boy says out loud in his box.', how: ['Find each name, then read his line.', 'Leave out what stays quiet.'] },
       { type: 'voice', text: 'Where is my hat? Look on the shelf! It is on your head!', focus: 'feel',
         story: 'NISSIM: (worried) Where is my hat? MOSHE: (calm) Look on the shelf! EZRA: (laughing) It is on your head!',
-        q: 'The boys practice the hat play.', say: 'Read your hat-play part, then once more.',
+        q: 'The boys practice the hat play.', say: 'Read the hat play, then read it once more.',
         how: ['Look at the ( ) word before each line.', 'Change your voice for each new reader.'], tell: 'Your voice made the play come alive!' }],
     done: 'Skip the name and the ( ) words. Read on your *cue*!' });
 
   L('READ.FLU.L03.07', {
     style: 'teachback', flow: ['hook', 'learn:0', 'learn:1', 'try:0', 'learn:2', 'try:1', 'try:2', 'try:3', 'check'], band: 'B23',
-    today: 'Catch a word that makes no sense, and fix it',
+    today: 'I can catch a word that makes no sense and fix it',
     hook: { kind: 'whatswrong', pic: '✉️', m: { type: 'photo', id: 'core-w13-letter-today', file: 'core-w13-letter-today.webp', w: 1100, h: 619, alt: 'A boy puts a thank-you letter into an envelope as his grandfather smiles' },
       t: 'Yosef reads his thank-you letter to Zeidy. "I rode a candle in the sand!"', q: 'What went wrong?',
-      pay: 'Candle makes *no sense*! He looks again: *camel*.' },
+      pay: '"Candle" makes *no sense*! He looks again. It says *camel*.' },
     learn: [
       { t: 'Good readers *fix it* as they go.', m: { type: 'tiles', w: ['1. Does it make sense?', '2. No? Stop.', '3. Look at the letters.', '4. Read it again.'], hi: [0] } },
       { t: 'Ask each time: does it *make sense*?', act: { type: 'sort', bins: ['Makes sense', 'Does not make sense'], cards: [['We ate dates from a tree.', 0], ['We ate dots from a tree.', 1], ['A duck swam in the pond.', 0], ['A sock swam in the pond.', 1], ['Abba went to the shop.', 0], ['The bike has a chain.', 0]],
-        say: 'Sort each line by whether it makes sense.', how: ['Read it like talking.', 'Could it really happen?'] } },
+        say: 'Sort each line: makes sense, or does not.', how: ['Read it like talking.', 'Could it really happen?'] } },
       { t: 'The fix must *look right* and make sense.', act: { type: 'evidence', q: 'Yosef wrote: I wore a sun h_t.', p: ['I wore a sun hot.', 'I wore a sun hat.', 'I wore a sun cap.'], a: 1, look: 'the line that looks right and makes sense',
         say: 'Tap the line that looks right and makes sense.', how: ['Does the word match the letters h _ t?', 'Then read it. Does it make sense?'] } }],
     play: [
@@ -197,9 +197,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   L('READ.FLU.L03.08', {
     style: 'levels', flow: 'levels', band: 'B23',
-    today: 'Read a story full of soft c words, smoothly',
+    today: 'I can read a story with soft c words smoothly',
     hook: { kind: 'oddone', pic: '🥖', m: { type: 'photo', id: 'core-c45-p-bakery', file: 'core-c45-p-bakery.webp', w: 1100, h: 620, alt: 'A father braids challah while a boy folds bakery boxes' },
-      t: 'Friday at the bakery! Tzvi Hirsch reads four signs.', q: 'Which c sounds different?', o: ['fancy', 'spice', 'cookie', 'slice'],
+      t: 'It is Friday at the bakery! Tzvi Hirsch reads four signs.', q: 'Which word has a different c sound?', o: ['fancy', 'spice', 'cookie', 'slice'],
       pay: 'Cookie! Its c says *k*. The others hiss: sss.' },
     learn: [
       { t: 'C before *e, i or y* says sss.', m: { type: 'tiles', w: ['ce', 'ci', 'cy'], hi: [0, 1, 2] } },
@@ -223,7 +223,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   L('READ.FLU.L03.09', {
     style: 'case', band: 'B23',
-    today: 'Read past quiet letters: kn and wr',
+    today: 'I can read words with quiet letters, like kn and wr',
     hook: { kind: 'puzzle', pic: '🧤', m: { type: 'photo', id: 'gray-glove-on-fallen-leaves', file: 'gray-glove-on-fallen-leaves.webp', w: 1100, h: 733, alt: 'One gray knitted glove lying on the ground among fallen leaves' },
       t: 'Ben finds a knit glove in the leaves.', q: 'Whose glove can it be?',
       pay: 'Read the hints. *Quiet letters* hide inside them!' },
@@ -232,14 +232,14 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { t: 'Meet a small brown *bird*.', m: { type: 'photo', id: 'marsh-wren-singing', file: 'marsh-wren-singing.webp', w: 1100, h: 832, alt: 'A small brown marsh wren on a branch among green leaves, its beak wide open as it sings' },
         act: { type: 'match', pairs: [['wren', 'a small bird'], ['wrist', 'part of your arm'], ['knee', 'part of your leg']],
           say: 'Match each word to what it means.', how: ['Skip the quiet letter and read the rest.', 'Which one is a bird? Which is on your arm?'] } },
-      { t: 'In *kn*, k hides. In *wr*, w hides.', act: { type: 'findall', grid: ['knot', 'rap', 'know', 'nut', 'wrong', 'ring'], find: ['knot', 'know', 'wrong'], findSay: 'word with a quiet letter',
+      { t: 'In *kn*, the k is quiet. In *wr*, the w is quiet.', act: { type: 'findall', grid: ['knot', 'rap', 'know', 'nut', 'wrong', 'ring'], find: ['knot', 'know', 'wrong'], findSay: 'word with a quiet letter',
         say: 'Tap each word that starts with kn or wr.', how: ['Look at the first two letters.', 'Kn or wr? The first one is silent.'] } }],
     play: [
       { type: 'parts', story: 'Zeidy sits by the fire. His two long needles go click, click.', find: 'What is Zeidy doing?',
         parts: ['knit', 'ting'], roles: ['part', 'part'], extra: ['nit'], mean: 'making something from yarn with two needles',
         say: 'Build the word for what Zeidy is doing.', how: ['Say each part out loud.', 'The first part has a quiet letter.'] },
       { type: 'voice', text: 'Ben found a glove / on the wet leaves. / It was knit / from soft gray wool. / He knew / that Zeidy made it.', focus: 'scoops',
-        q: 'Ben tells Abba about the glove he found.', say: 'Read the glove story; skip the quiet letters.',
+        q: 'Ben tells Abba about the glove he found.', say: 'Read the glove story. Keep the quiet letters quiet.',
         how: ['Keep each quiet letter quiet.', 'Read each scoop together. Pause a tiny bit between.'], tell: 'Every quiet letter stayed quiet!' },
       { type: 'storymap', story: 'The lost glove is gray. Zeidy knit gray gloves for Eli. Avi wrote, "Mine are red."', find: 'Whose glove is it?',
         slots: ['The color of the glove', 'Why it is not Avi\'s', 'Whose glove it is'], cards: ['gray', 'Avi\'s gloves are red.', 'Eli'], extra: ['red', 'Avi'],
@@ -248,7 +248,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   L('READ.FLU.L03.10', {
     style: 'mission', flow: 'mission', band: 'B23',
-    today: 'Follow Zeidy\'s notes: soft c and quiet letters',
+    today: 'I can read soft c and quiet letters in Zeidy\'s notes',
     hook: { kind: 'predict', pic: '🌳', m: { type: 'photo', id: 'core-math-meas0403-today', file: 'core-math-meas0403-today.webp', w: 1100, h: 620, alt: 'A grandfather and boys run string around a vegetable garden between corner stakes' },
       t: 'Zeidy hid a treat in his spring garden.', q: 'Where do you think he hid it?', o: ['in the shed', 'under a tree', 'by the steps'],
       pay: 'Read Zeidy\'s notes to find out. Look for *soft c* and *quiet letters*!' },
@@ -261,7 +261,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     play: [
       { type: 'timeline', start: 'Zev starts at the back door', end: 'He finds the treat!', cards: ['Stop 1', 'Stop 2', 'Stop 3'],
         story: 'Note 1: Go to the center. Bench note: Find the knotty tree. Center note: Climb to the bench.',
-        find: 'Where next?',
+        find: 'Where does each note send Zev?',
         events: [['the center', 0, 'Note 1 names the first stop.'], ['the bench', 1, 'Read the center note.'], ['the knotty tree', 2, 'Read the bench note.']],
         say: 'Put each stop on Zev\'s path, note to note.', how: ['Start with note 1.', 'Each note says where to go next.'] },
       { type: 'findall', story: 'The last note says: Kneel. Find the crumbs. Wrap up the treat.',
@@ -276,12 +276,12 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   L('READ.FLU.L03.11', {
     style: 'build', flow: 'build', band: 'B23',
-    today: 'Read a story full of drop-e words',
+    today: 'I can read a story full of drop-e words',
     hook: { kind: 'story', pic: '🍪', m: { type: 'photo', id: 'oatmeal-cookies-on-tray', file: 'oatmeal-cookies-on-tray.webp', w: 960, h: 488, alt: 'A row of oatmeal cookies on a white tray' },
-      t: 'A new family moved in next door.', q: 'Avi is making cookies. Where did the e in make go?',
+      t: 'A new family moved in next door.', q: 'Avi is making cookies. Where did the e in "make" go?',
       pay: 'It dropped off! A *quiet e* drops before -ing.' },
     learn: [
-      { t: 'The *base word* is make. Its *quiet e* drops before -ing.', m: { type: 'tiles', w: ['mak', 'e', '+ ing', '→', 'making'], hi: [1] } },
+      { t: 'The *base word* is "make." Its *quiet e* drops before -ing.', m: { type: 'tiles', w: ['mak', 'e', '+ ing', '→', 'making'], hi: [1] } },
       { t: 'Some words just add -ing. Some drop a *quiet e*.', act: { type: 'sort', bins: ['dropped the e', 'nothing changed'], cards: [['closing', 0], ['mixing', 1], ['hiking', 0], ['jumping', 1], ['smiling', 0], ['reading', 1]],
         say: 'Sort each word by what happened to its base word.', how: ['Cover -ing. Read what is left.', 'Not a real word? Add a quiet e.'] } },
       { t: 'Check Avi\'s job list for *-ing* words.', act: { type: 'edit', q: 'Avi made a list of cookie jobs.', t: 'Jobs: Mix the flour. Start placeing cookies on the tray. Stop joking around. Wave to the new family.',
@@ -307,17 +307,17 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   L('READ.FLU.L03.12', {
     style: 'story', band: 'B23',
-    today: 'Read a story where y changes to i',
+    today: 'I can read words where y changes to i',
     hook: { kind: 'compare', pic: '🐐', m: { type: 'photo', id: 'brown-goat-grass', file: 'brown-goat-grass.webp', w: 854, h: 960, alt: 'A brown and white goat standing on the grass' },
       t: 'Nissim feeds one baby goat. Shlomo feeds five.', q: 'Shlomo feeds more. Which spelling fits his goats?', o: ['babys', 'babies'],
-      pay: '*babies*: the y changed to *i*, then -es came.' },
+      pay: '*Babies*! The y changed to *i*, then -es was added.' },
     learn: [
       { t: 'Look at the letter before y. Not a, e, i, o or u? Change *y to i*, then add -es.', m: { type: 'tiles', w: ['b', 'a', 'b', 'y', '→', 'bab', 'i', 'es'], hi: [2, 6] } },
       { t: 'A vowel before y? The y *stays*. Before -ing, it *stays* too.', m: { type: 'organizer', shape: 'compare', cols: ['add -ed', 'add -ing'], rows: ['try', 'play'], cards: ['tried', 'trying', 'played', 'playing'] } },
       { t: 'Build a goat sentence. Carry has *r* before y.', act: { type: 'dictation', hear: 'The boys carried the hay.', w: ['The', 'boys', 'carried', 'the', 'hay.'], extra: ['carryed'],
         say: 'Spell the hay sentence with the tiles.', how: ['Find the first word first.', 'Look at the letter before the y in carry.'] } },
       { t: 'Now find a *base word*. Take off the ending first.', act: { type: 'listen', hear: 'cried', q: 'The little goat cried for its mother.', o: ['cry', 'crie', 'cri'], a: 'cry',
-        say: 'Tap the base word of cried.', how: ['Take off the -ed.', 'An i at the end may have been a y.'] } }],
+        say: 'Tap the base word of "cried."', how: ['Take off the -ed.', 'An i at the end may have been a y.'] } }],
     play: [
       { type: 'write', story: 'At the farm, the boys feed the goats and a pony. They carry hay. They hurry to the barn.', q: 'What did the boys do?', find: 'Use a word where y changed to i.',
         keys: [['carried', 'hurried', 'tried', 'babies', 'puppies', 'families', 'worried']], min: 4, max: 12, model: 'The boys hurried to feed the goats.',
@@ -337,23 +337,23 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   L('READ.FLU.L03.13', {
     style: 'workshop', band: 'B23',
-    today: 'Read words with re, un, pre and dis',
+    today: 'I can read words with re, un, pre and dis',
     hook: { kind: 'challenge', pic: '🧳', m: { type: 'photo', id: 'old-leather-suitcase-open', file: 'old-leather-suitcase-open.webp', w: 1100, h: 708, alt: 'An old brown leather suitcase, open and empty' },
-      t: 'Chaim packs for Shabbos at Bubby\'s.', q: 'Read packed and unpacked. What is new?',
+      t: 'Chaim packs for Shabbos at Bubby\'s.', q: 'Read "packed" and "unpacked." What is new?',
       pay: 'A small *front part*! It changes the meaning.' },
     learn: [
       { t: 'A *prefix* is a small front part. Each one has a meaning.', m: { type: 'tiles', w: ['re = again', 'un = not', 'pre = before', 'dis = not'], hi: [0, 1, 2, 3] } },
-      { t: 'Use *re*: do it again.', act: { type: 'cloze', t: 'Avi liked the story, so he will ___ it.', o: ['reread', 'unread'], a: 'reread',
+      { t: '*Re* means do it again.', act: { type: 'cloze', t: 'Avi liked the story, so he will ___ it.', o: ['reread', 'unread'], a: 'reread',
         say: 'Pick the word that makes sense.', how: ['Read the sentence with each word.', 'Will Avi read it one more time?'] } },
-      { t: 'Use *un*: it means not. One word here is *wrong*.', act: { type: 'edit', q: 'Dovid read a line about Shlomo.', t: 'Shlomo shares his toys. He is very unkind.',
+      { t: '*Un* means not. One word here is *wrong*.', act: { type: 'edit', q: 'Dovid read a line about Shlomo.', t: 'Shlomo shares his toys. He is very unkind.',
         fix: [{ at: 'unkind', to: 'kind', o: ['rekind'], why: 'Sharing is kind. Unkind means not kind.', hint: 'Which word does not fit Shlomo?' }],
         say: 'Tap the word that does not make sense, then fix it.', how: ['Read each sentence. Does it fit Shlomo?', 'Un means not. Is Shlomo not kind?'] } },
-      { t: '*dis* can mean not, like un.', act: { type: 'listen', hear: 'dislikes', q: 'Ezra dislikes loud noise.', o: ['does not like', 'likes again', 'likes before'], a: 'does not like',
-        say: 'Tap what dislikes means.', how: ['Cover dis. Read the word that is left.', 'Then add what dis means.'] } }],
+      { t: '*Dis* can mean not, like "un."', act: { type: 'listen', hear: 'dislikes', q: 'Ezra dislikes loud noise.', o: ['does not like', 'likes again', 'likes before'], a: 'does not like',
+        say: 'Tap what "dislikes" means.', how: ['Cover dis. Read the word that is left.', 'Then add what dis means.'] } }],
     play: [
       { type: 'dictation', story: 'Eli could not find his hat. He looked all over.', q: 'Listen to how Eli felt.',
         hear: 'Eli was unhappy at first.', w: ['Eli', 'was', 'unhappy', 'at', 'first.'], extra: ['happy'],
-        say: 'Build the line about how Eli felt.', how: ['Look for the word with the end mark.', 'Listen for a small part at the front of a word.'] },
+        say: 'Build the line about how Eli felt.', how: ['Listen to the whole line first.', 'Listen for a small part at the front of a word.'] },
       { type: 'write', story: 'Chaim packs too fast. His shirt is a mess. His bag will not close.',
         q: 'What must Chaim do now?', find: 'Use a word with re.',
         keys: [['repack', 'refold', 'redo', 'retie', 'repacks', 'refolds', 'repacked', 'refolded']], min: 4, max: 14, caps: true,
@@ -375,20 +375,20 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   L('READ.FLU.L03.14', {
     style: 'discover', band: 'B23',
-    today: 'Read a story full of soft g',
+    today: 'I can read a story full of soft g',
     hook: { kind: 'notice', pic: '🐹',
-      t: 'Our class hamster is named Ginger.', q: 'Say Ginger slowly. What does the first g say?',
+      t: 'Our class hamster is named Ginger.', q: 'Say "Ginger" slowly. What does the first g say?',
       pay: 'It says *j*, like jam! Let\'s find out why.' },
     learn: [
       { t: 'See *e, i or y* after g? Then g often says j. That is a *soft g*.', m: { type: 'tiles', w: ['G', 'i', 'n', 'g', 'e', 'r'], hi: [1, 4] } },
-      { t: '*Often*, not always: get says guh. Listen to this one.', act: { type: 'listen', hear: 'giant', q: 'Refael saw a giant snail by the school.', o: ['j, like jam', 'g, like go'], a: 'j, like jam',
+      { t: '*Often*, not always: "get" says guh. Listen to this one.', act: { type: 'listen', hear: 'giant', q: 'Refael saw a giant snail by the school.', o: ['j, like jam', 'g, like go'], a: 'j, like jam',
         say: 'Tap the sound the g in giant makes.', how: ['Look at the letter right after the g.', 'Is it e, i or y?'] } },
       { t: 'Now build a *soft g* sentence.', act: { type: 'dictation', hear: 'Ginger hid by the edge.', w: ['Ginger', 'hid', 'by', 'the', 'edge.'], extra: ['edje.'],
         say: 'Put the Ginger sentence together.', how: ['Read your line to check it.', 'Which letter spells the j sound here?'] } }],
     play: [
       { type: 'organizer', shape: 'compare', story: 'In her cage, Ginger got a seed. Out of the cage, she hid by the edge of a bag.', q: 'Which g is soft? Which is hard?',
         cols: ['soft g: j', 'hard g: guh'], rows: ['In the cage', 'Out of the cage'], cards: ['Ginger', 'got', 'edge', 'bag'], extra: ['seed', 'hid'],
-        say: 'Put each g word in its place and column.', how: ['Find the word in the story first.', 'Look at the letter right after the g.'] },
+        say: 'Put each g word in the right box.', how: ['Find the word in the story first.', 'Look at the letter right after the g.'] },
       { type: 'write', what: 'sign', story: 'Ginger got out again! The class wants a sign for her cage.', q: 'What should the sign say?', find: 'Use a soft g word.',
         keys: [['gentle', 'huge', 'giant', 'orange', 'edge', 'danger', 'change', 'large', 'page', 'germs', 'gem']], min: 3, max: 10, model: 'Please be gentle with our hamster.',
         say: 'Write a sign for the cage with a soft g word.', how: ['Think of a word where g says j.', 'Tell the kids how to treat her.'] },
@@ -400,7 +400,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   L('READ.FLU.L03.15', {
     style: 'workshop', band: 'B23',
-    today: 'Read ph words and write about a picture',
+    today: 'I can read ph words and write about a picture',
     hook: { kind: 'riddle', pic: '🌊', m: { type: 'photo', id: 'open-sea-waves', file: 'open-sea-waves.webp', w: 1100, h: 726, alt: 'The open sea with waves, stretching far away' },
       t: 'I live in the sea. I am no fish.', q: 'I jump and play. What am I?',
       pay: 'A *dolphin*! Its *p and h* say fff.' },
@@ -428,15 +428,15 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   L('READ.FLU.L03.16', {
     style: 'levels', band: 'B23',
-    today: 'Know when to double before -ing',
+    today: 'I can tell when to double before -ing',
     hook: { kind: 'mystery', pic: '🏃', m: { type: 'photo', id: 'running-track-curve-lanes', file: 'running-track-curve-lanes.webp', w: 1100, h: 736, alt: 'The curved lanes of an empty running track' },
-      t: 'Field day! Chaim is running fast.', q: 'Why does running have two n\'s?',
+      t: 'It is field day! Chaim is running fast.', q: 'Why does running have two n\'s?',
       pay: 'Run: one vowel, then *one* last letter. So the n *doubles*!' },
     learn: [
       { t: 'One vowel, then one last letter: *double* it.', m: { type: 'tiles', w: ['swim', 'm', 'ing'], hi: [1] } },
-      { t: 'Double, add -ing, or drop the *e*?', act: { type: 'sort', bins: ['Double it', 'Just add -ing', 'Drop the e'], cards: [['hop', 0], ['help', 1], ['bake', 2], ['clap', 0], ['jump', 1], ['ride', 2]],
+      { t: 'Double it, add -ing, or drop the *e*?', act: { type: 'sort', bins: ['Double it', 'Just add -ing', 'Drop the e'], cards: [['hop', 0], ['help', 1], ['bake', 2], ['clap', 0], ['jump', 1], ['ride', 2]],
         say: 'Sort each word by what it needs before -ing.', how: ['Look at the last letters of each word.', 'Two letters after the vowel, like l-p? Nothing doubles.'] } },
-      { t: 'Cover -ing and one letter: the *base word*.', act: { type: 'listen', hear: 'jogging', q: 'Ezra was jogging around the track. Base word?', o: ['jog', 'jogg', 'joge'], a: 'jog',
+      { t: 'Cover -ing. Drop the extra letter. That is the *base word*.', act: { type: 'listen', hear: 'jogging', q: 'Ezra was jogging around the track. What is the base word?', o: ['jog', 'jogg', 'joge'], a: 'jog',
         say: 'Pick the base word of jogging.', how: ['Cover the -ing with your finger.', 'Two g\'s left? Take one away.'] } }],
     play: [
       { type: 'dictation', story: 'Dovid jumps on one foot to the end.', q: 'What was Dovid doing?',
@@ -451,7 +451,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           { at: 'tuging', to: 'tugging', o: ['tugeing', 'tuggng'], why: 'Tug: one vowel, one last letter. Double the g.' },
           { at: 'swiming', to: 'swimming', o: ['swimeing', 'swimmng'], why: 'Swim: one vowel, one last letter. Double the m.' }],
         say: 'Tap each word that forgot to double, then fix it.', how: ['Look at the letters just before -ing.', 'One vowel, then one letter? It needed a partner.'] }],
-    done: 'One vowel, one last letter? We *doubled the letter*. Then add *-ing*.' });
+    done: 'One vowel, one last letter? *Double the letter*. Then add *-ing*.' });
 
   HOW('READ.FLU.L03.16', {
     'Read: "Yanky was digging in the sand." What happened to the base word dig?': 'Say dig, then digging.\nLook at the letters just before -ing.',
@@ -461,17 +461,17 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   L('READ.FLU.L03.17', {
     style: 'teachback', band: 'B23',
-    today: 'Read the endings -ful, -less, -ly and -ness',
+    today: 'I can read the endings -ful, -less, -ly and -ness',
     hook: { kind: 'fact', pic: '🍂', m: { type: 'photo', id: 'broom-sweeping-leaves', file: 'broom-sweeping-leaves.webp', w: 1024, h: 683, alt: 'A broom sweeping a pile of dry leaves on the ground' },
       t: 'Did you know? An ending can add meaning.', q: 'Add -ful to help. What does it mean?',
       pay: '*Helpful* means *full of* help. One ending changed it!' },
     learn: [
-      { t: 'An *ending* sticks on a word\'s back.', m: { type: 'tiles', w: ['help', 'ful'], hi: [1] } },
+      { t: 'An *ending* sticks to the end of words.', m: { type: 'tiles', w: ['help', 'ful'], hi: [1] } },
       { t: 'Sing what each *ending* means!', m: { type: 'chant', lines: ['-ful is full, -less is none,', '-ly tells how a job is done,', '-ness names it: kind, kindness!'] } },
       { t: 'Cover the *ending*. Add its meaning back.', act: { type: 'listen', hear: 'The floor is spotless now.', q: '"The floor is spotless now," said Yehuda.', o: ['no spots at all', 'full of spots', 'spots again'], a: 'no spots at all',
         say: 'Tap what spotless means.', how: ['Cover -less. Read the base word: spot.', 'Cloudless works the same way: no clouds at all.'] } },
       { t: '-ness makes a naming word: kind, *kindness*.', act: { type: 'dictation', q: 'Night came. The sky got dark.', hear: 'The darkness came fast.', w: ['The', 'darkness', 'came', 'fast.'], extra: ['darknes', 'darkniss'],
-        say: 'Put the night sentence together.', how: ['Dark stays the same, like sad in sadness.', 'Check the end of the ending.'] } }],
+        say: 'Put the night sentence together.', how: ['Dark stays the same, like sad in sadness.', 'Check the letters at the very end.'] } }],
     play: [
       { type: 'parts', story: 'Meir sweeps leaves for Mister Gold. He sings as he works.', q: 'How does Meir work?',
         parts: ['cheer', 'ful', 'ly'], roles: ['part', 'part', 'part'], extra: ['less', 'ness'], mean: 'in a way full of cheer',
@@ -479,9 +479,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { type: 'write', story: 'Your cousin Gedalya reads hopeless. He does not know it.', q: 'What does hopeless mean?', find: 'Write it to teach him.',
         keys: [{ w: ['without', 'no', 'none', 'zero', 'not any', 'not have', 'do not have', 'don\'t have', 'have any', 'nothing'], tip: 'Tell what -less adds to hope.', neg: false }],
         min: 2, max: 15, model: 'Hopeless means without hope.',
-        say: 'Write what hopeless means for your brother.', how: ['Cover -less. Read the base word.', 'Then tell what -less adds to it.'] },
+        say: 'Write what "hopeless" means for Gedalya.', how: ['Cover -less. Read the base word.', 'Then tell what -less adds to it.'] },
       { type: 'voice', story: 'On Sunday, the chesed club helps Mister Gold.', text: 'The boys worked quickly. / The yard was spotless. / Mister Gold was thankful. / Such kindness!', focus: 'words',
-        q: 'Read the helper story with every ending.', say: 'Read the helper story aloud, two times.',
+        q: 'Read the helper story with every ending.', say: 'Read the helper story out loud, two times.',
         how: ['Hear it first. Then you read.', 'Say every ending: -ful, -less, -ly, -ness.'], tell: 'You read every ending!' }],
     done: '*-ful* is full. *-less* is none. -ly tells how. *-ness* names it.' });
 
@@ -494,7 +494,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   L('READ.FLU.L03.18', {
     style: 'case', band: 'B23',
-    today: 'Read a play: only your line, right on your cue',
+    today: 'I can read only my line in a play, right on cue',
     hook: { kind: 'predict', pic: '🎭', m: { type: 'photo', id: 'core-w13-bookresponse-today', file: 'core-w13-bookresponse-today.webp', w: 1100, h: 619, alt: 'A boy gives a thumbs up as he tells his friends about a book he liked' },
       t: 'The boys put on a play. AVI: (upset) Where is my book?', q: 'What will Avi say out loud?',
       o: ['Where is my book?', 'Upset. Where is my book?'],
@@ -515,7 +515,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         how: ['Upset first, then sad.', 'Last, sound glad and thankful.'], tell: 'You read only your part, with feeling!' },
       { type: 'dictation', story: 'You read DOVID in the class play. DOVID: (softly) Is anyone here? AVI: I am here! DOVID: (loudly) Look at the snow!', q: 'Build only what Dovid says.',
         hear: 'Look at the snow!', w: ['Look', 'at', 'the', 'snow!'], extra: ['DOVID:', '(loudly)'],
-        say: 'Build Dovid\'s second line, only the words he says.', how: ['Skip the name before the dots.', 'Skip the ( ) word: it tells how, not what.'] }],
+        say: 'Build Dovid\'s second line, only the words he says.', how: ['Skip the name at the start.', 'Skip the ( ) word: it tells how, not what.'] }],
     done: 'Know your *cue*. Say just your line, with its feeling.' });
 
   HOW('READ.FLU.L03.18', {
@@ -526,9 +526,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   L('READ.FLU.L03.19', {
     style: 'workshop', band: 'B23',
-    today: 'Make each play line sound the way it should',
+    today: 'I can make each play line sound the way it should',
     hook: { kind: 'story', pic: '❄️', m: { type: 'photo', id: 'two-snowmen-in-yard', file: 'two-snowmen-in-yard.webp', w: 1100, h: 1100, alt: 'Two snowmen with stick arms in deep snow' },
-      t: 'A snow day! The boys write a play.', q: 'How does a very cold boy talk?',
+      t: 'It is a snow day! The boys write a play.', q: 'How does a very cold boy talk?',
       pay: 'His voice *shakes*: "B-b-brrr!" A play tells you *how* to sound.' },
     learn: [
       { t: 'Act out the ( ) word. Your *voice* follows.', m: { type: 'tiles', w: ['YOSEF:', '(shaking)', 'My hands are like ice!'], hi: [1] } },
@@ -559,15 +559,15 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   L('READ.FLU.L03.20', {
     style: 'levels', band: 'B23',
-    today: 'Spot every Grade 2 pattern and read it smooth',
+    today: 'I can spot every Grade 2 pattern and read it smoothly',
     hook: { kind: 'challenge', pic: '🪧', m: { type: 'photo', id: 'w48-g5u1-opener', file: 'w48-g5u1-opener.webp', w: 1100, h: 620, alt: 'Five boys at a library table plan a big three-part poster with a bee at the top' },
       t: 'The club fair is today. Each poster has a tricky word.', q: 'Which word has a quiet letter?', o: ['knot', 'gum', 'city'],
       pay: '*Knot*! You see the k, but it is *quiet*.' },
     learn: [
-      { t: 'In knot, your eyes see a *k*. Your ears do not.', m: { type: 'photo', id: 'red-cord-simple-knot', file: 'red-cord-simple-knot.webp', w: 1100, h: 495, alt: 'A red cord with one knot tied in it, on a white background' } },
+      { t: 'In "knot," your eyes see a *k*. Your ears do not.', m: { type: 'photo', id: 'red-cord-simple-knot', file: 'red-cord-simple-knot.webp', w: 1100, h: 495, alt: 'A red cord with one knot tied in it, on a white background' } },
       { t: 'Say it. Which letter makes no *sound*?', act: { type: 'listen', hear: 'wrist', q: 'Avi wears a watch on his wrist.', o: ['w', 'r', 't'], a: 'w',
         say: 'Tap the letter you can\'t hear in wrist.', how: ['Say wrist slowly.', 'Which letter do you see but not hear?'] } },
-      { t: 'Often, g goes *soft* before e, i, y.', act: { type: 'findall', grid: ['page', 'gate', 'gym', 'got', 'giant', 'gum'], find: ['page', 'gym', 'giant'], findSay: 'g that says j',
+      { t: 'G often goes *soft* before e, i or y.', act: { type: 'findall', grid: ['page', 'gate', 'gym', 'got', 'giant', 'gum'], find: ['page', 'gym', 'giant'], findSay: 'g that says j',
         say: 'Find every g that says j.', how: ['Look at the letter right after the g.', 'Is it e, i or y?'] } }],
     play: [
       { type: 'parts', story: 'The boys made a plan. Now the posters are up.', q: 'Last week we ___ it.',
@@ -582,9 +582,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         hear: 'Ezra wrote a nice sign.', w: ['Ezra', 'wrote', 'a', 'nice', 'sign.'], extra: ['wrot', 'sine.', 'nise'],
         say: 'Build what Ezra did at the fair.', how: ['Start with a capital E.', 'Wrote has a quiet w. Sign has a quiet g.'] },
       { type: 'voice', story: 'Eli made a sign for his club at the school fair.', text: 'Eli tied a knot. / He hung the sign up. / Then he waved and hopped!', focus: 'pace',
-        q: 'Read the story at talking speed.', say: 'Read Eli\'s story aloud at talking speed.',
+        q: 'Read the story at talking speed.', say: 'Read Eli\'s story out loud at talking speed.',
         how: ['Not too fast, not too slow.', 'Glide over each tricky word.'], tell: 'Smooth and steady, like talking!' }],
-    done: 'You know every *pattern*. Read them all *smooth*!' });
+    done: 'You know every *pattern*. Read them all *smoothly*!' });
 
   HOW('READ.FLU.L03.20', {
     'Read: "Dovid wrapped the cookies in a napkin." Which letter in wrapped is quiet?': 'Look at the first two letters.\nWhich one do you see but not hear?',
