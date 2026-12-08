@@ -441,7 +441,7 @@
     if (!C || !C.parentNode) return;
     var host = C.parentNode, el = document.createElement('div'), h = { el: el, ch: V.ch, S: null, ready: false, key: null, lit: [], open: -1, miss: -1, sp: [] };
     el.setAttribute('aria-hidden', 'true'); el.style.cssText = 'position:absolute;inset:0;pointer-events:none'; host.appendChild(el); H = h;
-    window.TLStage.make(el, { mood: 'gold', reduce: V.reduce, onSlow: function () { if (V) V.no3d = true; hallDrop(); } }).then(function (S) {
+    window.TLStage.make(el, { mood: 'day', reduce: V.reduce, onSlow: function () { if (V) V.no3d = true; hallDrop(); } }).then(function (S) {
       if (H !== h) { try { S.destroy(); } catch (e) {} return; }
       if (S.flat) { S.destroy(); hallDrop(); return; }
       h.S = S; hallBuild(h); (V.lit || []).forEach(function (on, i) { if (on) h.lit[i] = 0.001; }); h.ready = true;   /* locks turned while the hall was still building stay lit */ if (C) C.style.visibility = 'hidden'; S.start();
@@ -455,24 +455,24 @@
     var wallM = S.box(70, 30, 0.6, R3.wall, R3.wk); wallM.position.set(0, 12, -0.9); wallM.castShadow = false; sc.add(wallM);
     if (V.ch !== 't1' && wallM.material && wallM.material.color) wallM.material.color.set(RM.wall[1]);
     var door = new T3.Group(), hinge = new T3.Group(); hinge.add(door); sc.add(hinge); h.door = door; h.hinge = hinge;
-    var face = S.mesh(new T3.CylinderGeometry(1, 1, 0.34, 64), 'brass', 2, 1, { rough: 0.55, metal: 0.12, tint: '#f2d08a' }); face.rotation.x = Math.PI / 2; door.add(face);
-    var inner = S.mesh(new T3.CylinderGeometry(0.8, 0.8, 0.38, 64), 'brass', 2, 1, { rough: 0.5, metal: 0.1, tint: '#e8c070' }); inner.rotation.x = Math.PI / 2; door.add(inner);
-    var rim = S.mesh(new T3.TorusGeometry(1.06, 0.09, 12, 72), 'brass', 4, 1, { rough: 0.5, metal: 0.1, tint: '#c99a48' }); rim.position.z = 0.02; sc.add(rim); h.rim = rim;
+    var face = S.mesh(new T3.CylinderGeometry(1, 1, 0.34, 64), 'brass', 2, 1, { rough: 0.55, metal: 0.12, tint: '#fff6e0' }); face.rotation.x = Math.PI / 2; door.add(face);
+    var inner = S.mesh(new T3.CylinderGeometry(0.8, 0.8, 0.38, 64), 'brass', 2, 1, { rough: 0.5, metal: 0.1, tint: '#fbe8c0' }); inner.rotation.x = Math.PI / 2; door.add(inner);
+    var rim = S.mesh(new T3.TorusGeometry(1.06, 0.09, 12, 72), 'brass', 4, 1, { rough: 0.5, metal: 0.1, tint: '#ead2a0' }); rim.position.z = 0.02; sc.add(rim); h.rim = rim;
     var hole = S.mesh(new T3.CylinderGeometry(0.09, 0.09, 0.4, 20), 'slate', 1, 1, { tint: '#1b1712' }); hole.rotation.x = Math.PI / 2; hole.position.set(0, 0.05, 0.02); door.add(hole);
     var slot = S.mesh(new T3.BoxGeometry(0.07, 0.22, 0.4), 'slate', 1, 1, { tint: '#1b1712' }); slot.position.set(0, -0.08, 0.02); door.add(slot);
     h.tum = [];
-    for (var i = 0; i < 20; i++) { var a = Math.PI / 2 - i / 20 * Math.PI * 2, t = S.mesh(new T3.CylinderGeometry(0.06, 0.06, 0.42, 16), 'brass', 1, 1, { rough: 0.45, metal: 0.1, tint: '#9a7a40' });
+    for (var i = 0; i < 20; i++) { var a = Math.PI / 2 - i / 20 * Math.PI * 2, t = S.mesh(new T3.CylinderGeometry(0.06, 0.06, 0.42, 16), 'brass', 1, 1, { rough: 0.45, metal: 0.1, tint: '#b89a68' });
       t.rotation.x = Math.PI / 2; t.position.set(Math.cos(a) * 0.66, Math.sin(a) * 0.66, 0.01); t.material.emissive.set(RM.glow); t.material.emissiveIntensity = 0; door.add(t); h.tum.push(t); }
     var gc = document.createElement('canvas'); gc.width = gc.height = 128; var gx = gc.getContext('2d'), gg = gx.createRadialGradient(64, 64, 0, 64, 64, 64);
     gg.addColorStop(0, '#fff6dc'); gg.addColorStop(0.35, RM.glow + '99'); gg.addColorStop(1, RM.glow + '00'); gx.fillStyle = gg; gx.fillRect(0, 0, 128, 128);
     var gt = new T3.CanvasTexture(gc); gt.colorSpace = T3.SRGBColorSpace; h.glowT = gt;
     var light = new T3.Sprite(new T3.SpriteMaterial({ map: gt, transparent: true, depthWrite: false, opacity: 0 })); light.position.z = -0.2; sc.add(light); h.light = light;
-    h.lamps = [-1, 1].map(function (sd) { var post = S.mesh(new T3.CylinderGeometry(0.12, 0.16, 2.6, 16), 'brass', 1, 2, { rough: 0.5, metal: 0.1, tint: '#a07a3a' }); post.position.set(0, 1.3, 0); var cap = S.mesh(new T3.CylinderGeometry(0.3, 0.2, 0.42, 16), 'brass', 1, 1, { rough: 0.45, metal: 0.1, tint: '#e0b860' }); cap.position.y = 2.8;
+    h.lamps = [-1, 1].map(function (sd) { var post = S.mesh(new T3.CylinderGeometry(0.12, 0.16, 2.6, 16), 'brass', 1, 2, { rough: 0.5, metal: 0.1, tint: '#d8bc8c' }); post.position.set(0, 1.3, 0); var cap = S.mesh(new T3.CylinderGeometry(0.3, 0.2, 0.42, 16), 'brass', 1, 1, { rough: 0.45, metal: 0.1, tint: '#fff0cc' }); cap.position.y = 2.8;
       var g = new T3.Sprite(new T3.SpriteMaterial({ map: gt, transparent: true, depthWrite: false, opacity: 0.85 })); g.position.y = 2.85; g.scale.set(1.5, 1.5, 1);
       var grp = new T3.Group(); grp.add(post); grp.add(cap); grp.add(g); grp.userData.side = sd; sc.add(grp); return grp; });
-    var key = new T3.Group(), bow = S.mesh(new T3.TorusGeometry(0.16, 0.05, 10, 28), 'brass', 1, 1, { rough: 0.45, metal: 0.1, tint: '#f6d27a' });
-    var shaft = S.mesh(new T3.CylinderGeometry(0.035, 0.035, 0.62, 12), 'brass', 1, 1, { rough: 0.45, metal: 0.1, tint: '#f6d27a' }); shaft.rotation.z = Math.PI / 2; shaft.position.x = 0.46;
-    var t1 = S.mesh(new T3.BoxGeometry(0.05, 0.12, 0.04), 'brass', 1, 1, { tint: '#f0c860' }), t2 = t1.clone(); t1.position.set(0.66, -0.07, 0); t2.position.set(0.55, -0.06, 0);
+    var key = new T3.Group(), bow = S.mesh(new T3.TorusGeometry(0.16, 0.05, 10, 28), 'brass', 1, 1, { rough: 0.45, metal: 0.1, tint: '#fff3d0' });
+    var shaft = S.mesh(new T3.CylinderGeometry(0.035, 0.035, 0.62, 12), 'brass', 1, 1, { rough: 0.45, metal: 0.1, tint: '#fff3d0' }); shaft.rotation.z = Math.PI / 2; shaft.position.x = 0.46;
+    var t1 = S.mesh(new T3.BoxGeometry(0.05, 0.12, 0.04), 'brass', 1, 1, { tint: '#fbe6b8' }), t2 = t1.clone(); t1.position.set(0.66, -0.07, 0); t2.position.set(0.55, -0.06, 0);
     key.add(bow); key.add(shaft); key.add(t1); key.add(t2); key.visible = false; sc.add(key); h.keyM = key;
     var pc = new T3.BufferGeometry(), pos = new Float32Array(60 * 3); pc.setAttribute('position', new T3.BufferAttribute(pos, 3));
     var pts = new T3.Points(pc, new T3.PointsMaterial({ map: gt, size: 0.22, transparent: true, depthWrite: false, opacity: 0 })); sc.add(pts); h.pts = pts; h.sp = [];
