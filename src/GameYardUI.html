@@ -149,7 +149,7 @@
     for (i = 0; i < d[1]; i++) { var b = ''; for (j = 0; j < 10; j++) b += sq(x, top + j * u, cols[1]); s += b + '<rect x="' + x + '" y="' + top + '" width="' + (u - g) + '" height="' + (H - g) + '" fill="none" stroke="' + edge[1] + '" stroke-width="1.2"/>'; x += u + 3; }
     groups.push([x1, x]); var x2 = x + (d[1] ? 6 : 0); x = x2;
     for (i = 0; i < d[2]; i++) { s += sq(x, top + H - u, cols[2]) + '<rect x="' + x + '" y="' + (top + H - u) + '" width="' + (u - g) + '" height="' + (u - g) + '" fill="none" stroke="' + edge[2] + '" stroke-width="1.2"/>'; x += u + 3; }
-    groups.push([x2, x]); var w = Math.max(x + 4, 120), lab = '';
+    groups.push([x2, x]); var w = Math.max(x + 34, 120), lab = '';
     [0, 1, 2].forEach(function (p) { var gx = groups[p], cx = d[p] ? (gx[0] + gx[1]) / 2 : gx[0] + 8, on = mark && mark.indexOf(p) >= 0;
       lab += '<text x="' + cx + '" y="' + (top + H + 15 + (p === 1 ? 14 : 0)) + '" text-anchor="middle" font-size="12" font-weight="' + (on ? 800 : 600) + '" fill="' + (on ? '#b3460c' : '#3a2a14') + '">' + d[p] + ' ' + (d[p] === 1 ? ONE[p] : PLACE[p]) + '</text>'; });
     return '<svg class="tly-why" viewBox="0 0 ' + w + ' ' + (top + H + 36) + '" width="' + Math.min(360, w * 1.15) + '" role="img" aria-label="' + esc(n + ': ' + placeWords(d)) + '">' + s + lab + '</svg>';
