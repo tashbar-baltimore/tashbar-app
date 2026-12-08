@@ -56,7 +56,7 @@
      writemake    outside writing and language units (WRIT., LANG.), "write" does not count as real making: 2 other real making screens are needed
    and, across its set:
      realpic      the opening (hook) shows a real picture from the art library (an m with a file, or a TL_PIC_MAP entry for the lesson), or
-                  the lesson is named in docs/art-orders/QUEUE.md (the picture is ordered); an emoji alone is not a picture
+                  the lesson is named in a docs/art-orders/*.md order file (the picture is ordered); an emoji alone is not a picture
      wordy        a text block a boy reads (the hook, a learn card, a Try it reading panel) longer than his grade allows: K-1 12 words,
                   Grades 2-3 20, 4-5 30, 6-8 40 (HoS 2026-11-30: "exceedingly simple for kids to understand and beautiful to look at")
      short        a sentence in those blocks longer than K-1 6 words, Grades 2-3 8 words (4-8 keep the 10-word limit)
@@ -72,7 +72,7 @@
      slotcap      at most 2 "put a card in a slot" screens (R2_SLOT: organizer, storymap, sort, match, tiles, order, cloze, evidence,
                   findall, parts) in the whole lesson (learn and Try it)
      panel        every Try it reading panel holds real content: a story or question of 8+ words, or a picture model (m)
-     realpic      (tightened) the real picture must be on the OPENING: the hook's m with a file, or TL_PIC_MAP 'ID|*', or an order in QUEUE.md
+     realpic      (tightened) the real picture must be on the OPENING: the hook's m with a file, or TL_PIC_MAP 'ID|*', or an order in docs/art-orders/*.md
    VERSION 4.7 (HoS 2026-12-01: "the old repetition, fall into the same easy habit ... must be fixed"). Round 2 lessons are ALSO checked by:
      shortedit    an edit with 1-2 fixes is not a big moment: a lesson whose only big Try it is such a short edit fails
      flow         (KIT-WISHLIST 31) a lesson's flow (the order of its steps, master prompt A4c) is a recipe name or a list of steps that starts
@@ -281,7 +281,8 @@ const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color
     b43 = { note: 'Round 2 lessons already live on 2026-11-30 that broke the version 4.3 and 4.4 rules (tests/lib/obquality.js). Each is excused only from the rules listed for it. This list may only shrink: fix a lesson, take it off. Never add to it.', frozen: Object.keys(first).length, lessons: first };
     fs.writeFileSync(F43, JSON.stringify(b43, null, 1) + '\n'); out.oks.push('version 4.3 list written (' + b43.frozen + ' lessons)'); }
   const ex43 = (b43 && b43.lessons) || {};
-  let queue = ''; try { queue = fs.readFileSync(path.join(__dirname, '..', '..', 'docs', 'art-orders', 'QUEUE.md'), 'utf8'); } catch (e) {}
+  /* picture orders: every docs/art-orders/*.md (one file per unit, so picture pull requests never clash; QUEUE.md keeps the older lines) */
+  let queue = ''; try { const D = path.join(__dirname, '..', '..', 'docs', 'art-orders'); queue = fs.readdirSync(D).filter(f => /\.md$/i.test(f)).sort().map(f => fs.readFileSync(path.join(D, f), 'utf8')).join('\n'); } catch (e) {}
   Object.keys(now).forEach(id => { if (queue.indexOf(id) >= 0) now[id] = now[id].filter(c => c !== 'realpic'); if (!now[id].length) delete now[id]; });
   if (b43 && Object.keys(ex43).length > (Number(b43.frozen) || 0)) bad.push('tests/quality-v43-before.json lists more lessons than its frozen ' + b43.frozen + ': lessons may only come OFF that list');
   const live = Object.keys(now).some(id => now[id].some(c => V43.indexOf(c) >= 0)) ? await liveV43(SCAN, V5) : null;   /* only when there is something to excuse */

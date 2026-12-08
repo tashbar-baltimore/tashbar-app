@@ -1,6 +1,6 @@
 # New Lessons board, Round 2 (HoS 2026-11-29)
 
-Updated 2026-12-01 15:10 UTC (coordinator pass 14)
+Updated 2026-12-02 00:05 UTC (coordinator pass 17)
 
 > **Round 2 is on (HoS 2026-11-29).** Only sessions running the Round 2 master prompt (PROMPTS.md) claim rows. A session running the old Round 1 Builder prompt stops now: its prompt is retired.
 
@@ -28,6 +28,7 @@ Updated 2026-12-01 15:10 UTC (coordinator pass 14)
 | G2-READ.COMP | 2 | READ.COMP.L03 | 6 | 0 | SAMPLE (built by the HoS session; copy its quality) | | | |
 | G2-READ.FLU | 2 | READ.FLU.L03 | 20 | 0 | DONE | https://claude.ai/code/session_015qUdtmxjbPLWBmQaB4ZWjm | 2026-11-30 23:27 | 20 of 20 live (#862, #890, #891, #978); quality issue #915 fixed (#891, #978). |
 | G2-READ.LIT | 2 | READ.LIT.L03 | 1 | 0 | DONE | https://claude.ai/code/session_01BjtXCTnczHguxY6C2dGRdj | 2026-11-30 04:49 | The unit (1 lesson) is live (#837) |
+| G2-READ.BOOKS | 2 | READ.LIT.L03.02-.11 (chapter books "Shmuli in Grade 2" with pictures; src/U_G2_READ_BOOKS.html) | 10 | 0 | .05-.08 live (#1176); .02 Shaul Can Draw live (#1261); .03 The Blue Clues ships with its 13 pictures (2026-12-03); .04, .09-.11 BUILT on branch claude/work-quality-lead-g2set2, waiting for pictures | https://claude.ai/code/session_011aBuQpotvwMVk5zm1VfdrQ | 2026-12-03 | Each book sits right after its phonics lesson |
 | G2-READ.LV | 2 | READ.LV.L03 | 6 | 0 | DONE | https://claude.ai/code/session_01AAtYyjrnFtMCrGAjocX6pB | 2026-11-29 21:21 | 6 of 6 live (#768) |
 | G2-READ.PHON | 2 | READ.PHON.L03 | 18 | 0 | DONE | https://claude.ai/code/session_01TScHB5hGhNCB6qWemH2cT5 | 2026-11-30 00:39 | 18 of 18 live (#810, #784) |
 | G2-READ.VOC | 2 | READ.VOC.L03 | 6 | 0 | DONE | https://claude.ai/code/session_01F5TiU2JovUbad2xo946NhE | 2026-11-29 20:55 | 6 of 6 live (#776, #771) |
@@ -105,18 +106,18 @@ Updated 2026-12-01 15:10 UTC (coordinator pass 14)
 | G6-LANG.USE | 6 | LANG.USE.L07 | 2 | 0 | DONE | https://claude.ai/code/session_013qbMrdtrvzJNv18gxoJ9W3 | 2026-12-01 13:04 | The unit (2 lessons) is live (#1085) |
 | G6-WRIT.ESSAY | 6 | WRIT.ESSAY.L07 | 7 | 5 of 7 (UPGRADE) | OPEN (stale since 08:43) | https://claude.ai/code/session_01Ranvkmy5psGMsrkjXpFFHv | 2026-12-01 08:43 | Claimed 08:43; no work branch since: free to take over |
 | G6-WRIT.PARA | 6 | WRIT.PARA.L07 | 10 | 8 of 10 (UPGRADE) | DONE | https://claude.ai/code/session_013qbMrdtrvzJNv18gxoJ9W3 | 2026-12-01 14:24 | Unit complete (10 of 10): #1099, #1114, #1121 live |
-| G6-WRIT.RES | 6 | WRIT.RES.L07 | 4 | 0 | TAKEN | https://claude.ai/code/session_015qUdtiwmiKCRasRRzBriUM | 2026-12-01 10:26 | #1102: coordinator fixed it (pass 13) and merged main (pass 14); waits for its test |
+| G6-WRIT.RES | 6 | WRIT.RES.L07 | 4 | 0 | DONE | https://claude.ai/code/session_015qUdtiwmiKCRasRRzBriUM | 2026-12-01 12:02 | 4 lessons live (#1102) |
 | G6-SS.GEO | 6 | SS.GEO.L07 | 1 | 1 of 1 (UPGRADE) | DONE | https://claude.ai/code/session_0131oV4SPjr9emHwp9PWakdY | 2026-12-01 12:34 | 1 of 1 live (#1105) |
 | G6-SS.HIST | 6 | SS.HIST.L07 | 4 | 4 of 4 (UPGRADE) | OPEN (stale since 10:41) | https://claude.ai/code/session_01Ranvkmy5psGMsrkjXpFFHv | 2026-12-01 10:41 | Claimed 10:41; no work branch since (that session now holds G7-READ.COMP): free to take over |
 | G6-SS.JHIST | 6 | SS.JHIST.L07 | 1 | 1 of 1 (UPGRADE) | DONE | https://claude.ai/code/session_01Ranvkmy5psGMsrkjXpFFHv | 2026-12-01 11:42 | 1 of 1 live (#1110) |
-| G6-SCI.LAND | 6 | SCI.LAND.L07 | 4 | 0 | TAKEN | https://claude.ai/code/session_0131oV4SPjr9emHwp9PWakdY | 2026-12-01 14:33 | #1119 in tests |
-| G7-READ.COMP | 7 | READ.COMP.L08 | 11 | 10 of 11 (UPGRADE) | TAKEN | https://claude.ai/code/session_01Ranvkmy5psGMsrkjXpFFHv | 2026-12-01 12:42 | Claimed |
-| G7-READ.LIT | 7 | READ.LIT.L08 | 5 | 4 of 5 (UPGRADE) | TAKEN | https://claude.ai/code/session_013qbMrdtrvzJNv18gxoJ9W3 | 2026-12-01 13:48 | Claimed |
-| G7-READ.VOC | 7 | READ.VOC.L08 | 8 | 6 of 8 (UPGRADE) | OPEN | | | |
-| G7-LANG.GRAM | 7 | LANG.GRAM.L08 | 3 | 0 | OPEN | | | |
-| G7-LANG.MECH | 7 | LANG.MECH.L08 | 2 | 0 | OPEN | | | |
-| G7-LANG.SENT | 7 | LANG.SENT.L08 | 2 | 0 | OPEN | | | |
-| G7-LANG.USE | 7 | LANG.USE.L08 | 1 | 0 | OPEN | | | |
+| G6-SCI.LAND | 6 | SCI.LAND.L07 | 4 | 0 | DONE | https://claude.ai/code/session_0131oV4SPjr9emHwp9PWakdY | 2026-12-01 17:33 | Live (#1119) |
+| G7-READ.COMP | 7 | READ.COMP.L08 | 11 | 10 of 11 (UPGRADE) | OPEN (stale since 12:51) | https://claude.ai/code/session_01Ranvkmy5psGMsrkjXpFFHv | 2026-12-01 12:42 | Claimed 12:42; last work 12:51 (claude/work-G7-READ.COMP-1): free to take over from that branch |
+| G7-READ.LIT | 7 | READ.LIT.L08 | 5 | 4 of 5 (UPGRADE) | DONE | https://claude.ai/code/session_013qbMrdtrvzJNv18gxoJ9W3 | 2026-12-01 18:47 | 5 of 5 live (#1138, #1140) |
+| G7-READ.VOC | 7 | READ.VOC.L08 | 8 | 6 of 8 (UPGRADE) | OPEN (stale since 16:48) | https://claude.ai/code/session_01WBvMWzx3Td2o7pL3bLtjDf | 2026-12-01 15:32 | Last work 16:48 (claude/work-G7-READ.VOC-2): free to take over from that branch |
+| G7-LANG.GRAM | 7 | LANG.GRAM.L08 | 3 | 0 | DONE |  | 2026-12-01 19:12 | Unit (3 of 3) live (#1149) |
+| G7-LANG.MECH | 7 | LANG.MECH.L08 | 2 | 0 | DONE | https://claude.ai/code/session_0131oV4SPjr9emHwp9PWakdY | 2026-12-01 20:33 | 2 of 2 live (#1148) |
+| G7-LANG.SENT | 7 | LANG.SENT.L08 | 2 | 0 | DONE | https://claude.ai/code/session_0131oV4SPjr9emHwp9PWakdY | 2026-12-01 22:34 | 2 of 2 live (#1159) |
+| G7-LANG.USE | 7 | LANG.USE.L08 | 1 | 0 | TAKEN | https://claude.ai/code/session_0131oV4SPjr9emHwp9PWakdY | 2026-12-01 23:34 | #1168 in tests |
 | G7-WRIT.ESSAY | 7 | WRIT.ESSAY.L08 | 5 | 2 of 5 (UPGRADE) | OPEN | | | |
 | G7-WRIT.PARA | 7 | WRIT.PARA.L08 | 11 | 10 of 11 (UPGRADE) | OPEN | | | |
 | G7-WRIT.RES | 7 | WRIT.RES.L08 | 4 | 0 | OPEN | | | |
@@ -177,3 +178,5 @@ Updated 2026-12-01 15:10 UTC (coordinator pass 14)
 | G2-LK.CHU | 2 | LK.CHU.L03 | 8 | 0 | WAIT (Kodesh last: take only when every general-studies row is TAKEN or DONE) | | | |
 | G2-LK.KRI | 2 | LK.KRI.L03 | 9 | 0 | WAIT (Kodesh last: take only when every general-studies row is TAKEN or DONE) | | | |
 | G3-LK.CHU | 3 | LK.CHU.L04 | 4 | 0 | WAIT (Kodesh last: take only when every general-studies row is TAKEN or DONE) | | | |
+| G3-READ.BOOKS | 3 | READ.COMP.L04.02, READ.LIT.L04.04, .09, .13 (Clock Tower chapter-book lessons, src/U_G3_READ_BOOKS.html) | 4 | 0 | BUILT, on branch claude/work-quality-lead-g3lessons | https://claude.ai/code/session_011aBuQrM6B2ZgAZp9bEKYLB | 2026-12-02 | ch. 1-3 prove it, 4-6 why characters act, 7-9 who is telling, 10-12 big lesson |
+| G4-READ.BOOKS | 4 | READ.LIT.L05.40, .09, .12, READ.COMP.L05.26 (Bridge Builders chapter-book lessons, src/U_G4_READ_BOOKS.html) | 4 | 0 | BUILT, on branch claude/work-quality-lead-g4lessons | https://claude.ai/code/session_011aBuQrM6B2ZgAZp9bEKYLB | 2026-12-02 | ch. 1-3 diagram and map, 4-6 play and poem parts, 7 two tales, 8-10 evidence |

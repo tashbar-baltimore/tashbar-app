@@ -26,7 +26,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         act: { type: 'read', text: 'S.ANCI6.03', page: 0, say: 'Open the book. Read Benny\'s notebook.',
           how: ['Read every page. Tap a blue word to see what it means.', 'Tap Next at the end.'] } },
       { t: 'The *chain* of the Oral Torah, link by link.',
-        m: { type: 'tiles', w: ['1. Har Sinai: taught by mouth, teacher to student.', '2. After the Churban: learning goes on at Yavneh.', '3. Rebbi writes the Mishnah. Its sages: the Tannaim.', '4. In Bavel, the Amoraim explain it: the Gemara.'], hi: [2] } },
+        m: { type: 'tiles', w: ['1. Har Sinai: taught by mouth, teacher to student.', '2. After the Churban: learning goes on at Yavneh.', '3. Rebbi writes the Mishnah. Its sages are the Tannaim.', '4. In Bavel, the Amoraim explain it in the Gemara.'], hi: [2] } },
       { who: { q: 'Which came first, the *Mishnah* or the *Gemara*?',
         o: [['Akiva', 'The Gemara, the bigger book'], ['Eli', 'The Mishnah']], a: 1,
         why: 'The *Gemara* explains the Mishnah. So the Mishnah came first.' } },
@@ -40,7 +40,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           how: ['Use the numbered chain card.', 'Like this: "Moshe received the Torah. Then he taught Yehoshua."'] } }
     ],
     play: [
-      { review: true, type: 'cloze', q: 'Review: Rome and the Churban. Look at the arch.',
+      { review: true, type: 'cloze', q: 'Review: who destroyed the second Beis Hamikdash? Look at the arch.',
         m: P('review', 'arch-of-titus-menorah.webp', 960, 1152, 'Stone carving on the Arch of Titus in Rome: Roman soldiers carrying the Menorah from the Beis Hamikdash'),
         t: '___ destroyed the second Beis Hamikdash.', o: ['Rome', 'Bavel', 'Persia'], a: 'Rome',
         say: 'Pick the kingdom that destroyed the second Beis Hamikdash.',
@@ -58,7 +58,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         caps: true, min: 6, max: 30, model: 'He wrote it so the Oral Torah would not be forgotten in galus.',
         say: 'Write why Rebbi wrote down the Mishnah.',
         how: ['Reread where Rebbi writes the Mishnah in Benny\'s notebook.', 'Like this: "I wrote the list so I would not forget it."'] },
-      { type: 'timeline', q: 'Benny draws the chain from Har Sinai to today. Pin each link.',
+      { type: 'timeline', q: 'Benny draws the chain from Har Sinai to today. Put each link in its place.',
         start: 'Har Sinai: Moshe Rabbeinu receives the Torah', end: 'Today: a boy opens his Gemara', cards: ['Moshe Rabbeinu\'s students', 'Rabban Yochanan ben Zakkai', 'Rabbi Yehuda HaNasi', 'Rav Ashi and Ravina'],
         say: 'Put each link on the time it belongs to.',
         how: ['Tap a link, then the person of its time.', 'The chain goes in order, from Har Sinai to today.'],

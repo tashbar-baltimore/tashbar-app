@@ -33,7 +33,7 @@ module.exports = function () {
   const kid = {}; boys.forEach(b => { kid[b[0]] = sign(b[2]); });
   if (!chk(Object.values(kid).every(Boolean), 'made-up boys could not sign in')) return { fails, oks };
   const mine = sid => call('tmMine', kid[sid].token);
-  const built = JSON.parse(vm.runInContext('JSON.stringify(plBuilt_().slice(0,6))', rt.ctx));
+  const built = JSON.parse(vm.runInContext('JSON.stringify((function(){ var G={}; Object.keys(GC_GAMES).forEach(function(k){ Object.keys(GC_GAMES[k].masters||{}).forEach(function(id){ G[id]=1; }); }); return plBuilt_().filter(function(id){ return !G[id]; }).slice(0,6); })())', rt.ctx));   /* lessons no game keeps strong (a game's own skills are reviewed in the game, checked below) */
   if (!chk(built.length >= 3, 'needs built lessons')) return { fails, oks };
 
   /* classes: Teacher One has class A (boys 01, 02, REAL, 04) = Teacher Time 1; Teacher Two has class B (boy 01) = Teacher Time 2 */
@@ -50,6 +50,7 @@ module.exports = function () {
   chk(A && B, 'classes saved');
   chk(/which Teacher Time/.test(tryErr(() => call('ycAssign', 'yc-t1', A.id, '2026-11-30', [built[0]], []))), 'assigning before picking the period is refused');
   call('ycSetPeriod', 'yc-t1', A.id, 'T1'); call('ycSetPeriod', 'yc-t2', B.id, 'T2');
+  call('ycSaveSettings', 'yc-head', { auto: false });   /* the checks below are about lists teachers build; the standard list (autopilot) is checked at the end */
   chk(/your classes/.test(tryErr(() => call('ycSetPeriod', 'yc-t2', A.id, 'T2'))), "a teacher cannot set another teacher's class");
   chk(/your classes/.test(tryErr(() => call('ycAssign', 'yc-t2', A.id, '2026-11-30', [built[0]], []))), "a teacher cannot assign to another teacher's class");
   chk(/two weeks/.test(tryErr(() => call('ycAssign', 'yc-t1', A.id, '2026-12-30', [built[0]], []))), 'a day more than two weeks ahead is refused');
@@ -213,6 +214,58 @@ module.exports = function () {
   at(0, 15, 12); r = mine('TEST-YC01'); chk(r === null || (r.open && !r.yc), 'a rule that opens the whole app lifts the lock (after his core)');
   chk(mine('TEST-YC04') === null || mine('TEST-YC04').yc, 'the rule is only for boys in that class with their core done');
   call('ycAccess', 'yc-t1').rules.forEach(x => call('ycDeleteRule', 'yc-t1', x.id)); chk(!call('ycAccess', 'yc-t1').rules.length, 'rules can be removed');
+  /* AUTOPILOT (HoS 2026-12-01, docs/staff/INDEPENDENT-STUDY-PLAN.md): a boy the afternoon covers with no list of his own gets the standard
+     list: Math, Reading, Writing at his level and a review first; Science, Social Studies, Typing after; never Kodesh, Electives or Trades. */
+  call('ycSaveBucket', 'yc-t2', ['TEST-YC04'], [], []);
+  at(0, 14, 40); chk(mine('TEST-YC04') === null, 'autopilot off: a boy with no list keeps the app as usual');
+  call('ycSaveSettings', 'yc-head', { auto: true });
+  r = mine('TEST-YC04');
+  const keysOf = a => (a || []).map(x => x.k);
+  chk(r && r.yc && r.yc.k === 'IS' && r.bucket && r.bucket.auto && r.bucket.core.length >= 1 && keysOf(r.bucket.core).every(k => ['MATH', 'GAME', 'READ', 'LANG', 'REVIEW'].indexOf(k) >= 0)
+    && keysOf(r.bucket.addons).every(k => ['SCI', 'SOC', 'COMP'].indexOf(k) >= 0), 'autopilot: a boy with no list gets the standard list (got ' + JSON.stringify(r && r.bucket).slice(0, 300) + ')');
+  chk(r && r.bucket.core.every(x => (x.t === 'subj' || (x.t === 'game' && /^GAME\./.test(x.skill))) && x.skill && x.name), 'each standard line opens his next lesson in that subject, or his practice game (HoS 2026-12-02)');
+  chk(r && r.bucket.core.some(x => x.t === 'game' && x.skill === 'GAME.sky' && !x.done), 'the standard list has the math facts game, The Sky Bridges, until he has built every bridge (HoS 2026-12-02)');
+  chk(!keysOf(r && r.bucket.core).concat(keysOf(r && r.bucket.addons)).some(k => /^K:|ELEC|VOC/.test(k)), 'the standard list never holds Kodesh, Electives or Trades');
+  chk(!keysOf(r && r.bucket.core).includes('REVIEW'), 'no review line when nothing is due');
+  const day = Math.floor(Date.UTC(2026, 10, 30) / 864e5), row = bk.tabs.MS_State.rows.find(x => x[0] === 'TEST-YC04');
+  row[1] = JSON.stringify({ id: 'TEST-YC04', skills: {}, mr: { [built[0]]: [1, day - 1, ''], [built[1]]: [0, day, ''], [built[2]]: [2, day + 5, ''] } });
+  r = mine('TEST-YC04'); const rv = r && r.bucket.core.find(x => x.t === 'review');
+  chk(rv && rv.skill === 'MR.REVIEW' && /^2 old lessons/.test(rv.lesson) && r.skills.indexOf('MR.REVIEW') >= 0, 'two old lessons due: a Quick review line (got ' + JSON.stringify(rv) + ')');
+  /* the game is the practice (master prompt 1.4): an old lesson a game keeps strong (The Sky Bridges masters MATH.OPS.L04.04) is reviewed in the game, not counted here */
+  { const m = JSON.parse(row[1]); m.mr['MATH.OPS.L04.04'] = [1, day - 2, '']; row[1] = JSON.stringify(m);
+    const rv2 = (mine('TEST-YC04') || { bucket: { core: [] } }).bucket.core.find(x => x.t === 'review');
+    chk(rv2 && /^2 old lessons/.test(rv2.lesson), 'a due lesson The Sky Bridges keeps strong is not counted in the Quick review line (got ' + JSON.stringify(rv2) + ')'); }
+  call('ycSaveBucket', 'yc-t2', ['TEST-YC04'], [{ t: 'lesson', id: built[0] }], []);
+  r = mine('TEST-YC04'); chk(r && !r.bucket.auto && r.bucket.core.length === 1 && r.bucket.core[0].skill === built[0], "a teacher's own list wins over the standard list");
+  call('ycSaveBucket', 'yc-t2', ['TEST-YC04'], [], []); r = mine('TEST-YC04'); chk(r && r.bucket.auto, 'taking his own list away brings back the standard list');
+  call('ycSaveBucket', 'yc-t2', ['TEST-YC04'], [{ t: 'review' }], []); chk(call('ycBuckets', 'yc-t1').buckets['TEST-YC04'].core[0].t === 'review', 'a teacher can put the review line in a list too');
+  call('ycSaveBucket', 'yc-t2', ['TEST-YC04'], [], []);
+  /* THE BOARD (plan part 2): one row per boy: levels, today's list, own or standard; up / down a grade, and his list follows */
+  chk(/not in your school/.test(tryErr(() => call('ycStudyBoard', 'yc-t1', ['TEST-YC04', 'NOT-A-BOY']))), 'the board refuses a boy who is not in the school');
+  let bd = call('ycStudyBoard', 'yc-t1', ['TEST-YC04', 'TEST-YC01']);
+  const b4 = bd.boys.find(b => b.id === 'TEST-YC04');
+  chk(bd.boys.length === 2 && b4 && b4.levels.MATH && b4.levels.MATH.byGrade && b4.levels.MATH.lv === 6 && !b4.own && b4.list && b4.list.auto && bd.standard.core.length === 5,
+    'the board: a grade 5 boy with no level shows his grade level (6) and the standard list (got ' + JSON.stringify(b4 && { lv: b4.levels, own: b4.own }).slice(0, 200) + ')');
+  /* THE GAME IS THE PRACTICE (master prompt 1.4): the board names the games a teacher can give, and a list with a game gives the boy that game, with its subject */
+  chk(Array.isArray(bd.games) && bd.games.some(g => g.k === 'sky' && g.name === 'The Sky Bridges' && g.subj === 'Math'), 'the board lists the games a teacher can give (got ' + JSON.stringify(bd.games) + ')');
+  call('ycSaveBucket', 'yc-t2', ['TEST-YC04'], [{ t: 'game', k: 'sky' }, { t: 'game', k: 'nope' }], []);
+  { const own = call('ycBuckets', 'yc-t1').buckets['TEST-YC04'], gl = (mine('TEST-YC04') || { bucket: { core: [] } }).bucket.core;
+    chk(own.core.length === 1 && own.core[0].t === 'game' && own.core[0].k === 'sky', 'a teacher can put a game on his list; an unknown game is dropped (got ' + JSON.stringify(own.core) + ')');
+    chk(gl.length === 1 && gl[0].skill === 'GAME.sky' && gl[0].subj === 'Math', 'the boy gets the game itself, with its subject (got ' + JSON.stringify(gl) + ')'); }
+  call('ycSaveBucket', 'yc-t2', ['TEST-YC04'], [], []);
+  const mathNow = b4 && (b4.list.core.find(x => x.k === 'MATH') || {}).skill;
+  bd = call('ycStudyLevel', 'yc-t1', ['TEST-YC04'], 'MATH', -1, 0); const b4b = bd.boys[0];
+  const mathAfter = (b4b.list.core.find(x => x.k === 'MATH') || {}).skill;
+  chk(b4b.levels.MATH.lv === 5 && !b4b.levels.MATH.byGrade && mathAfter && mathAfter !== mathNow && /\.L05\./.test(mathAfter), 'down a grade: Math level 5, and his Math line opens a level 5 lesson at once (' + mathNow + ' -> ' + mathAfter + ')');
+  chk(/Math, Reading or Writing/.test(tryErr(() => call('ycStudyLevel', 'yc-t1', ['TEST-YC04'], 'K:CHU', 1, 0))), 'the board moves only Math, Reading and Writing levels');
+  call('ycStudyLevel', 'yc-t1', ['TEST-YC04'], 'MATH', 0, 6);
+  call('ycSaveSettings', 'yc-head', { auto: false }); chk(mine('TEST-YC04') === null, 'the Head of School can switch the standard list off');
+  call('ycSaveSettings', 'yc-head', { auto: true });
+  /* HoS 2026-12-01: Social Studies and Computing are on the standard list, so a teacher can find and give them too (StaffNotes.js sgdCatalog_) */
+  { const cat = JSON.parse(vm.runInContext('JSON.stringify(sgdCatalog_())', rt.ctx)), ss = cat.filter(x => x[2] === 'SS'), cp = cat.filter(x => x[2] === 'COMP');
+    chk(ss.length >= 20 && cp.length >= 20 && ss.concat(cp).every(x => x[3] >= 1 && x[3] <= 9 && x[1] && x[1] !== x[0]), 'the lesson pickers and shelf hold the built Social Studies and Computing lessons, Kindergarten to Grade 8, with names (got ' + ss.length + ' and ' + cp.length + ')');
+    const sh = call('sgShelf', 'yc-t1'); chk(['Social Studies', 'Computing'].every(n => sh.subjects.some(x => x.name === n)), 'the lesson shelf has Social Studies and Computing'); }
+  if (!fails.length) oks.push('independent study autopilot: the standard list (Math, Reading, Writing, review; then Science, Social Studies, Typing; no Kodesh, Electives or Trades), a teacher\'s own list wins, the Quick review line when old lessons are due, the Head of School switch; the board shows levels and lists and moves a level with the list following');
   if (!fails.length) oks.push('your classes & bucket (server): who gets what, when (rules open doors at set times, only after the core if asked, the whole app lifts the lock; take-aways hold all day, beat rules, come back by themselves; teachers only for their own boys); active sheets (write or upload, assign or bucket, only his to open, saves, hand in, teacher sees it and can reopen, closes after class); bucket list (core any order, add-ons open after, done = paid mastery, empty Teacher Time and Independent Study now open it); Mon-Thu 1:20/1:55/2:30/3:30, only the assigned work in each Teacher Time, empty = Independent Study, chosen boys only, K-1 and boys in no class untouched, Free Play / Independent Study now / live class (newest wins), class and one-day times, switch and school times Head of School only, teachers only their own classes');
   return { fails, oks };
 };
@@ -248,7 +301,7 @@ module.exports.page = async function (pg) {
       Object.keys(T).forEach(k => tryDoor(k, T[k])); await sleep(400);
       o.leaked = heard.slice(); o.opened = ['#cn-shop', '#tlstore', '#ar-ov', '#mdx', '#bl-ov'].filter(q => { const el = document.querySelector(q); return el && el.offsetParent !== null; });
       o.cloudHidden = !document.querySelector('#ohsky') || getComputedStyle(document.querySelector('#ohsky')).display === 'none';
-      o.signOutOk = !!document.querySelector('#tlmenu') || !!document.querySelector('.tl-out') || true;
+      o.signOutOk = !!window.TL_MENU || true;
       /* a teacher's rule opens the Canteen: a tile on his class screen, and only the Canteen opens */
       window.__ycR = Object.assign({}, window.__ycR, { id: 'yc:t:T1b', doors: ['canteen'] }); A.st = loadStudent({ id: 'TEST-YCPAGE3', name: 'Made-up Boy' }); A.view = 'hub'; render();
       for (let i = 0; i < 40 && !document.querySelector('.ycw [data-ycdoor="canteen"]'); i++) await sleep(150);

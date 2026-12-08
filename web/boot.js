@@ -10,11 +10,13 @@
   var PAGE_FN = KIND === 'staff' ? 'apiStaffPage' : 'apiKidPage', PAGE_KEY = KIND === 'staff' ? '/__page_staff' : '/__page', HASH_URL = KIND === 'staff' ? '/staff/page-hash.json' : '/page-hash.json';
   /* links: ?sg=1 is the staff portal (also on this host); the other special pages still live on the Apps Script link */
   try { var q = location.search || ''; if (KIND === 'kid' && /[?&]sg=1/.test(q)) { location.replace('/staff/'); return; }
+    /* the Pathfinder page was deleted (2026-12-02): an old ?pf=1 link opens the boy's home; a staff report link opens the staff portal */
+    if (KIND === 'kid' && /[?&]pf=1(&|$)/.test(q)) { location.replace(/[?&](report|rebbe)=/.test(q) ? '/staff/' : '/'); return; }
     /* ALL PAGES ON FIREBASE (2026-11-19): those pages are fast files on this site now (/pages/<kind>/, built by web/build.js) */
     var pk = /[?&]canteen=1(&|$)/.test(q) ? 'canteen' : /[?&]so=1(&|$)/.test(q) ? 'so' : /[?&]pp=1(&|$)/.test(q) ? 'pp' : /[?&]cp=1(&|$)/.test(q) ? 'cp'
-      : /[?&]spark=1(&|$)/.test(q) ? 'spark' : (/[?&]pl=1(&|$)/.test(q) && /[?&]check=1(&|$)/.test(q)) ? 'pl' : /[?&]pf=1(&|$)/.test(q) ? (/[?&](report|rebbe)=/.test(q) ? 'pfstaff' : 'pf') : '';
+      : /[?&]spark=1(&|$)/.test(q) ? 'spark' : (/[?&]pl=1(&|$)/.test(q) && /[?&]check=1(&|$)/.test(q)) ? 'pl' : '';
     if (pk && !/[?&]old=1(&|$)/.test(q)) { location.replace('/pages/' + pk + '/' + q + location.hash); return; }
-    if (APPS && /[?&](pf|cp|pp|canteen|so|pl|spark)=/.test(q)) { location.replace(APPS + q); return; } } catch (e) {}
+    if (APPS && /[?&](cp|pp|canteen|so|pl|spark)=/.test(q)) { location.replace(APPS + q); return; } } catch (e) {}
   function inject(html, h, at) { var i = html.indexOf('<head>'); if (i < 0) return null;
     return html.slice(0, i + 6) + '<meta name="viewport" content="width=device-width, initial-scale=1"><script>window.TL_PAGE_HASH=' + JSON.stringify(h) + ';window.TL_PAGE_BUILT=' + Number(at) + ';window.TL_PAGE_FROM="device";window.TL_PAGE_KIND="' + KIND + '";<\/script><script src="/boot.js"><\/script>' + html.slice(i + 6); }
   function remote(fn, args) {
@@ -91,9 +93,20 @@
   function smoothReload() { try { var c = document.createElement('div'); c.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#0B0630;opacity:0;transition:opacity .25s ease;pointer-events:none';
       (document.body || document.documentElement).appendChild(c); requestAnimationFrame(function () { c.style.opacity = '1'; }); setTimeout(function () { try { document.documentElement.classList.add('tl-boot'); } catch (e) {} location.reload(); }, 280); }
     catch (e) { location.reload(); } }
-  function swapIfIdle() { staffBar(); if (!NEWER || !idle()) return; var k = 'tl-swapped-' + KIND; try { if (sessionStorage.getItem(k) === NEWER) return; var last = +sessionStorage.getItem('tl-reload-at') || 0; if (Date.now() - last < 120000) return;
-      sessionStorage.setItem(k, NEWER); sessionStorage.setItem('tl-reload-at', String(Date.now())); } catch (e) { return; } smoothReload(); }   /* once per new page: never a reload loop */
-  setInterval(function () { if (NEWER) return swapIfIdle(); if (idle() || document.hidden || KIND === 'staff') check(); }, 120000);   /* staff: check every 2 minutes even while signed in (the bar asks before reloading) */
+  /* A BOY WHO STAYS SIGNED IN (one-door item 7, 2026-12-03): a calm moment is his home with nothing open (no lesson, place, pop-up or
+     game), no typing, and no tap or key for a minute. Then the tab keeps his sign-in for 3 minutes (tl-resume, read by SignIn.html)
+     and reloads, so he lands on his home again with the new version. Never during a lesson, never with work open. */
+  var lastTouch = Date.now(); ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (n) { document.addEventListener(n, function () { lastTouch = Date.now(); }, { capture: true, passive: true }); });
+  function calmHome() { try { if (KIND === 'staff' || typeof A === 'undefined' || !A || !A.st || A.view !== 'hub' || A.overlay || A.busy) return false;
+      if (Date.now() - lastTouch < 60000 || typeof SRV === 'undefined' || !SRV.token) return false;
+      var ae = document.activeElement; if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return false;
+      var open = document.querySelectorAll('.shk-page,.shk-pop,[role=dialog],#klov,#krov,#kkov,#kkov2,#g1mov,#g1rov,#k1cov,.overlay');
+      for (var i = 0; i < open.length; i++) { var r = open[i].getBoundingClientRect(); if (r.width > 0 && r.height > 0 && getComputedStyle(open[i]).visibility !== 'hidden') return false; }
+      return true; } catch (e) { return false; } }
+  function swapIfIdle() { staffBar(); if (!NEWER) return; var calm = !idle() && calmHome(); if (!idle() && !calm) return; var k = 'tl-swapped-' + KIND; try { if (sessionStorage.getItem(k) === NEWER) return; var last = +sessionStorage.getItem('tl-reload-at') || 0; if (Date.now() - last < 120000) return;
+      sessionStorage.setItem(k, NEWER); sessionStorage.setItem('tl-reload-at', String(Date.now()));
+      if (calm) sessionStorage.setItem('tl-resume', JSON.stringify({ token: SRV.token, sid: A.st.id, name: A.st.name, at: Date.now() })); } catch (e) { return; } smoothReload(); }   /* once per new page: never a reload loop */
+  setInterval(function () { if (NEWER) return swapIfIdle(); if (idle() || document.hidden || KIND === 'staff' || calmHome()) check(); }, 120000);   /* staff: check every 2 minutes even while signed in (the bar asks before reloading) */
   /* lesson pieces changed (a new add-on such as the new voice) without a new page: also reload on the sign-in screen, once per change */
   var PARTS0 = null; getJSON('/parts/manifest.json').then(function (m) { PARTS0 = (m.order || []).join(','); }, function () {});
   setInterval(function () { if (NEWER || PARTS0 == null) return; getJSON('/parts/manifest.json').then(function (m) { var now = (m.order || []).join(','); if (now && now !== PARTS0) { NEWER = 'parts:' + now.length + ':' + now.slice(-24); swapIfIdle(); } }, function () {}); }, 120000);

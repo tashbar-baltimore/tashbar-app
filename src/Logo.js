@@ -1,5 +1,5 @@
 /* v79 (2026-11-12, Head of School: "Put the Tashbar logo on all the pages"). The school logo, added to every page by tlTheme_ (Look.js).
-   A small white plaque with the logo is put at the start of the page's first <header>. The sign-in screen keeps its own big logo (HomePage.html).
+   A small white plaque with the logo is put at the start of the page's first <header>. The sign-in screen has the school name on the Gate (SignIn.html).
    Looks only: if anything fails, the page shows as before. */
 /* v154 (HoS 2026-11-13, "a sweet retake of schooling"): the Tashbar honey brand. A honey dipper pours a golden Aleph (Kodesh) and a little Latin A (Chol)
    on a deep navy app tile, after the minhag of honey on the Aleph-Beis on a child's first day of learning. v155: a full, clear Aleph (Frank Ruhl Libre) and the wordmark in the style of the original school logo

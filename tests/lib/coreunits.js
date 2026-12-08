@@ -4,7 +4,8 @@
              is changed with CU_LIVE 'on' (the live setting) and not while it is 'test'; staff and bad tokens are refused; no money and no mastery are written.
    page(pg):  with a made-up unit of real Reading lessons: the boss entrance, every question answered right -> "Unit cleared!" and the save;
              answered wrong -> "Almost there!" with "Practice: <the missed lesson>" that opens exactly that lesson; the pre-check shows what he
-             skips; starting a unit's first lesson as a TEST- boy opens the pre-check first. Button system only, at 1366 and 390. */
+             skips; HoS 2026-12-01: by default (CU_PRE 'off') starting a unit's first lesson opens the lesson, no pre-check; with CU_PRE 'on'
+             (the engine, kept) a TEST- boy gets the pre-check first. Button system only, at 1366 and 390. */
 const R = require('path').join(__dirname, '..', '..', 'server') + '/';
 const { createRuntime } = require(R + 'runtime.js'), vm = require('vm');
 function server() {
@@ -137,13 +138,16 @@ async function page(pg) {
         else { const ord = good ? s.order : s.order.slice().reverse(); for (const j of ord) { Q('#cun [data-cu=tile][data-k="' + j + '"]').click(); await sleep(5); } Q('#cun [data-cu=check]').click(); }
         await sleep(10); Q('#cun [data-cu=next]').click(); await sleep(10); k++; }
       await look('pre-result'); out.preText = (Q('#cun .cu-end h2') || {}).textContent; Q('#cun [data-cu=done]').click(); out.r3 = await p;
-      /* 4. the hook: a TEST- boy starting the unit's first lesson gets the pre-check first */
-      const prevLive = window.CU_LIVE; window.CU_LIVE = 'test'; U.reset(); A.st = loadStudent({ id: 'TEST-01', name: 'Test Kid' }); A.st.skills = {};
+      /* 4. the hook. HoS 2026-12-01 ("take out all ... pre lesson checks"): by default (CU_PRE 'off') the unit's first lesson opens at once;
+         the engine is still tested with CU_PRE 'on': a TEST- boy starting the unit's first lesson gets the pre-check first */
+      const prevLive = window.CU_LIVE, prevPre = window.CU_PRE; out.preDefault = window.CU_PRE; window.CU_LIVE = 'test'; U.reset(); A.st = loadStudent({ id: 'TEST-01', name: 'Test Kid' }); A.st.skills = {};
       startMission('READ', unit.skills[0], 'skill'); await sleep(150); out.noWait = !Q('#cun') && !!A.play;   /* results not loaded yet: the lesson just opens */
       A.play = null; A.view = 'hub'; await U.mine();
+      startMission('READ', unit.skills[0], 'skill'); await sleep(150); out.offOpens = !Q('#cun') && !!A.play && A.play.id === unit.skills[0]; if (Q('#cun')) Q('#cun [data-cu=exit]').click();
+      A.play = null; A.view = 'hub'; window.CU_PRE = 'on';
       startMission('READ', unit.skills[0], 'skill'); await sleep(150); out.hook = !!Q('#cun') && U.state() && U.state().mode; if (Q('#cun')) Q('#cun [data-cu=exit]').click();
       await sleep(80); out.afterPre = A.play ? [A.play.id, !!A.play.ob] : null; A.play = null; A.view = 'hub';
-      window.CU_LIVE = prevLive; window.google.script.run = orig;
+      window.CU_LIVE = prevLive; window.CU_PRE = prevPre; window.google.script.run = orig;
       /* take the made-up unit away again, so it never touches a later test; put the page back (never an empty boy) */
       delete U.byId[unit.id]; const li = U.list.indexOf(unit); if (li >= 0) U.list.splice(li, 1); unit.skills.forEach(id => { if (U.ofSkill[id] === unit.id) delete U.ofSkill[id]; }); U.reset();
       A.play = null; A.st = KEEP.st || loadStudent({ id: 'TEST-01', name: 'Test Kid' }); A.view = 'hub'; A.overlay = null; window.OB_LIVE = KEEP.live; try { render(); } catch (e) {}
@@ -165,10 +169,11 @@ async function page(pg) {
     const pre = r.saves.find(s => s[1] === 'pre'), chk = r.saves.filter(s => s[1] === 'check');
     if (!pre || pre[2].shown.length !== 2 || !/already know 2/.test(r.preText || '')) fails.push(at + 'the pre-check must save the 2 skills he showed and tell him (' + r.preText + ')');
     if (chk.length !== 2 || chk[0][2].right !== chk[0][2].total || chk[1][2].right !== 0) fails.push(at + 'each unit check must be saved once with its score');
-    if (r.hook !== 'pre') fails.push(at + 'starting the first lesson of a unit (TEST- boy) must open the pre-check first (got ' + r.hook + ')');
+    if (r.preDefault !== 'off' || !r.offOpens) fails.push(at + 'HoS 2026-12-01: by default (CU_PRE "off") starting the first lesson of a unit must open the lesson, never the pre-check (got ' + JSON.stringify([r.preDefault, r.offOpens]) + ')');
+    if (r.hook !== 'pre') fails.push(at + 'with CU_PRE "on", starting the first lesson of a unit (TEST- boy) must open the pre-check first (got ' + r.hook + ')');
   }
   await pg.setViewportSize({ width: 1366, height: 768 });
-  if (!fails.length) oks.push('unit checks (page): boss entrance, cleared at 80%+ with "Start your project" (the unit Workshop piece, listed by projects() until sent), "Almost there!" with Practice that opens exactly the missed lesson, pre-check skips what he showed, the pre-check opens before a unit (TEST- boys); button system only at 1366 and 390');
+  if (!fails.length) oks.push('unit checks (page): boss entrance, cleared at 80%+ with "Start your project" (the unit Workshop piece, listed by projects() until sent), "Almost there!" with Practice that opens exactly the missed lesson, pre-check skips what he showed, no pre-check before a unit by default (HoS 2026-12-01) and the engine still opens it with CU_PRE on (TEST- boys); button system only at 1366 and 390');
   return { fails: fails.map(x => 'unit checks: ' + x), oks };
 }
 module.exports = { server, page };

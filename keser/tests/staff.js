@@ -35,7 +35,8 @@ module.exports = async (browser) => {
             if (b.height < 44 || b.width < 44) bad.push((el.textContent.trim() || el.getAttribute('aria-label')) + ' is too small to tap'); }
           return { bad, wide: document.documentElement.scrollWidth > vw + 1, text: document.body.innerText }; });
         if (r.wide) say(where + ': the page is wider than the screen'); r.bad.forEach(b => say(where + ': ' + b));
-        if (/\$|\bcoins?\b|\bpoints?\b|\bgems?\b|\bprices?\b|\bmoney\b|T\$/i.test(r.text)) say(where + ': money, points or gems on a staff screen'); return r.text; };
+        /* the one exception (M. Heinemann 2026-12-01): the House Points button that opens the teachers' House Points app (/points/) */
+        if (/\$|\bcoins?\b|\bpoints?\b|\bgems?\b|\bprices?\b|\bmoney\b|T\$/i.test(r.text.replace(/House Points\s*Add points to the three houses/, ''))) say(where + ': money, points or gems on a staff screen'); return r.text; };
       const pad = async code => { for (const d of code) await pg.click('#pad button[data-k="' + d + '"]'); await pg.waitForTimeout(400); };
 
       await pg.goto(url); await pg.waitForSelector('#pad button'); await tidy('sign-in'); await snap('1-signin');
@@ -47,7 +48,7 @@ module.exports = async (browser) => {
       await pg.click('#codeDone'); if ((await pg.textContent('#codeNum')) !== '') say('the staff code stayed on the page after Done');
       await pad(leadCode); if ((await on()) !== 'home') say('the lead could not sign in with her new code');
       const homeBtns = await pg.evaluate(() => [...document.querySelectorAll('#home .big')].filter(b => !b.hidden).map(b => b.firstChild.textContent.trim()));
-      if (homeBtns.join('|') !== 'My girls|Add a girl|Add staff') say('home should have exactly My girls, Add a girl, Add staff (the lead), got ' + homeBtns.join(', '));
+      if (homeBtns.join('|') !== 'My girls|Add a girl|House Points|Add staff') say('home should have exactly My girls, Add a girl, House Points, Add staff (the lead), got ' + homeBtns.join(', '));
       await tidy('home'); await snap('4-home');
       /* add two girls */
       const codes = {};
@@ -96,7 +97,7 @@ module.exports = async (browser) => {
       const tc = await pg.textContent('#codeNum'); await pg.click('#codeDone');
       await pg.click('#out'); if ((await on()) !== 'signin') say('Sign out did not go back to the code pad');
       await pad(tc); const teacherBtns = await pg.evaluate(() => [...document.querySelectorAll('#home .big')].filter(b => !b.hidden).length);
-      if (teacherBtns !== 2) say('a staff member who is not the lead should see 2 buttons (no Add staff), saw ' + teacherBtns);
+      if (teacherBtns !== 3) say('a staff member who is not the lead should see 3 buttons (no Add staff), saw ' + teacherBtns);
       await pg.reload(); await pg.waitForSelector('#pad button', { state: 'attached' }); await pg.waitForTimeout(800); if ((await on()) !== 'home') say('after a reload, a signed-in staff member was not kept signed in');
       errs.forEach(e => say(e));
       if (!fails.some(f => f.indexOf('(' + tag + ')') >= 0)) oks.push('Keser staff (' + tag + '): first time, sign-in pad, home with one button per job, Add a girl (code once), My girls, her card (finished, not done yet, found hard), Change, New code, Add staff, Sign out; no codes in lists, nothing off screen, no money');

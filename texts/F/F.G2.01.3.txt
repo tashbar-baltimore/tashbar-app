@@ -1,0 +1,21 @@
+id: F.G2.01.3
+title: Shaul's Turn
+grade: 2
+kind: chapter
+book: Shaul Can Draw
+chapter: 3
+topic: Shmuli in Grade 2
+source: original
+pic: g2-draw-cover.webp
+---
+[pic: g2-draw-c3p1.webp]
+"Come play ball with us," said Shmuli. Shaul looked down. "I can draw," he said. "But I can't kick at all. I always fall."
+===
+[pic: g2-draw-c3p2.webp]
+"We will help you," said Dov. "Look at the ball. Then kick it hard!" Shaul came around to Shmuli's lawn. He walked up to the ball.
+===
+[pic: g2-draw-c3p3.webp]
+Shaul gave the ball a big kick. Up, up, up! It sailed over the wall. Thump!
+===
+[pic: g2-draw-c3p4.webp]
+Shmuli and Dov fell on the lawn, smiling. "Don't worry," said Shaul. "I know a boy who lives there!"

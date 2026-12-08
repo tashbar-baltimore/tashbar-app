@@ -32,13 +32,12 @@ try{ if(!document.getElementById('kln-css')){ const s=document.createElement('st
 .klncard .knb{display:flex;flex-wrap:wrap;gap:8px;width:100%}
 .klncard button{border:0;border-radius:14px;padding:8px 14px;font:inherit;font-weight:800;font-size:16px;min-height:44px;cursor:pointer;background:#fff;color:#1F2A44;border:2px solid #7BC68A}
 .klncard button.knn{background:#2E8B57;color:#fff;border-color:#2E8B57}`; document.head.appendChild(s); } }catch(e){}
-const _find=window.tlFindLevelCard;
-window.tlFindLevelCard=function(st){ let h=''; try{ h=_find?_find(st):''; }catch(e){}
+(window.TL_SUBJECT||Object)(function(st){ let h='';
   try{ if(st&&typeof A!=='undefined'&&A.view==='hub'&&window.KLEARN.mine().length){ const rv=window.KLEARN.review(st).slice(0,3), nx=window.KLEARN.next(st);
     if(rv.length||nx){ let b=''; if(nx) b+='<button type="button" class="knn" data-kln="'+esc(nx.id)+'">▶ Next: '+esc(nx.title)+'</button>';
       rv.forEach(x=>{ b+='<button type="button" data-kln="'+esc(x.id)+'">↻ '+esc(x.title)+' ('+x.ok+'/3)</button>'; });
       h='<section class="klncard" data-klncard="1"><span class="kni" aria-hidden="true">🌱</span><span class="knt"><b>'+(rv.length?'Practice Again':'Keep Learning')+'</b><small>'+(rv.length?'Try these again to get all 3 right.':'Your next lesson is ready.')+'</small></span><span class="knb">'+b+'</span></section>'+h; } } }catch(e){}
-  return h; };
+  return h; });
 document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.target.closest('[data-kln]'); if(!b) return; e.preventDefault(); window.KLEARN.open(b.getAttribute('data-kln')); });
 })();
 </script>
