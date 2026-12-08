@@ -21,8 +21,11 @@ const roster = bk.tabs.MS_Roster.rows; boys.forEach((b, i) => { const row = rost
 const tok = [res('msSignInFast', '7531').token, res('msSignInFast', '7532').token];
 const put = (sid, game, upto) => vm.runInContext(`(function () { var G = GC_GAMES['${game}'], st = gcState_('${sid}', '${game}'), i = gcIdx_(G, '${upto}');
   G.levels.slice(0, i).forEach(function (lv) { st.lv[lv.id] = { s: 'built' }; }); st.days['2026-12-07'] = { f: 1 }; gcPutState_('${sid}', '${game}', st); })()`, rt.ctx);
-put('TESTGDX1', 'sky', 'M7'); put('TESTGDX1', 'tower', 'S1'); put('TESTGDX2', 'sky', 'M9');
-const W = +(process.env.W || 1366), Hh = +(process.env.H || 768), tag = W + 'x' + Hh;
+const GAME = process.env.GAME || 'sky', LV = process.env.LV || 'M7', GR = (process.env.GRADES || '5,6').split(',').map(Number);
+const nextOf = (g, id) => ev(`(function () { var L = GC_GAMES['${g}'].levels, i = gcIdx_(GC_GAMES['${g}'], '${id}'); return L[Math.min(L.length - 1, i + 2)].id; })()`);
+put('TESTGDX1', GAME, LV); put('TESTGDX1', GAME === 'sky' ? 'tower' : 'sky', GAME === 'sky' ? 'S1' : 'M3'); put('TESTGDX2', GAME, nextOf(GAME, LV));
+roster.forEach(r => { if (r[0] === 'TESTGDX1') r[8] = 'grade ' + GR[0]; if (r[0] === 'TESTGDX2') r[8] = 'grade ' + GR[1]; });
+const W = +(process.env.W || 1366), Hh = +(process.env.H || 768), tag = GAME + '-' + LV + '-' + W + 'x' + Hh;
 (async () => {
   const K = B.kid(), km = require(ROOT + '/tests/lib/kidmap.js')(), browser = await chromium.launch();
   const open = async who => {
@@ -43,7 +46,7 @@ const W = +(process.env.W || 1366), Hh = +(process.env.H || 768), tag = W + 'x' 
       Object.defineProperty(window.google.script, 'run', { configurable: true, get: () => chain(null, null) });
       const MM = JSON.parse(JSON.stringify(M)); MM.sid = id; MM.grade = grade; window.TL_MAP = MM; SRV.token = 't'; SRV.pendingEv = SRV.pendingEv || [];
       A.st = loadStudent({ id, name }); A.st.skills = A.st.skills || {}; A.view = 'hub'; A.play = null; render(); SHK.closeAll(); SHK.go('arena');
-    }, [km.map, boys[who][0], boys[who][1], who ? 6 : 5]);
+    }, [km.map, boys[who][0], boys[who][1], GR[who]]);
     await pg.waitForTimeout(800); return { pg, errs };
   };
   const [P, Q] = [await open(0), await open(1)];
@@ -51,16 +54,16 @@ const W = +(process.env.W || 1366), Hh = +(process.env.H || 768), tag = W + 'x' 
   const click = async (p, sel) => { const ok = await p.pg.evaluate(sel => { const b = document.querySelector('#shk-arena ' + sel); if (b) b.click(); return !!b; }, sel); if (!ok) throw new Error('no ' + sel); await p.pg.waitForTimeout(400); };
   await click(P, '[data-cy="new"]'); await P.pg.waitForTimeout(800); await shot(P, '1-subjects');
   await click(P, '[data-cy="subj"][data-k="GAMES"]'); await shot(P, '2-levels');
-  await click(P, '[data-cy="glv"][data-l="M7"]'); await P.pg.waitForTimeout(800); await shot(P, '3-code');
+  await click(P, '[data-cy="gall"][data-g="' + GAME + '"]').catch(() => {}); await click(P, `[data-cy="glv"][data-g="${GAME}"][data-l="${LV}"]`); await P.pg.waitForTimeout(800); await shot(P, '3-code');
   const c = await P.pg.evaluate(() => window.SHC.arena.m.code);
   /* Benny joins with the code */
   await click(Q, '[data-cy="join"]'); for (const d of c) await click(Q, `[data-cy="key"][data-k="${d}"]`);
   await Q.pg.waitForTimeout(1500); await shot(Q, '4-countdown');
   await Q.pg.waitForFunction(() => window.SHC.arena.v === 'play', null, { timeout: 15000 }); await P.pg.waitForFunction(() => window.SHC.arena.v === 'play', null, { timeout: 15000 });
   await P.pg.waitForTimeout(300); await shot(P, '5-duel');
-  const right = ev(`arGet_('${c}').a`);
-  for (let i = 0; i < 10; i++) {
-    for (const [p, wrongAt] of [[P, 3], [Q, -1]]) { const k = i === wrongAt ? (right[i] + 1) % 4 : right[i];
+  const right = ev(`arGet_('${c}').a`), nO = ev(`arGet_('${c}').qs.map(function (q) { return q.o.length; })`);
+  const N = ev(`arGet_('${c}').qs.length`); for (let i = 0; i < N; i++) {
+    for (const [p, wrongAt] of [[P, 3], [Q, -1]]) { const k = i === wrongAt ? (right[i] + 1) % nO[i] : right[i];
       await p.pg.waitForFunction(i => window.SHC.arena.i === i && window.SHC.arena.v === 'play', i, { timeout: 8000 }).catch(() => {});
       await p.pg.evaluate(sel => { const b = document.querySelector(sel); if (b) b.click(); }, `#shk-arena .cy-op[data-cy="ans"][data-k="${k}"]`); }
     if (i === 3) { await P.pg.waitForTimeout(300); await shot(P, '6-miss'); }
