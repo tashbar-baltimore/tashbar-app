@@ -484,11 +484,15 @@
     var pl = new T3.PointLight('#ffcf80', 0, 9, 1.6); sc.add(pl); h.pl = pl;
     h.tum = [];
     for (var i = 0; i < 20; i++) { var a = Math.PI / 2 - i / 20 * Math.PI * 2, t = S.mesh(new T3.SphereGeometry(0.075, 16, 10), 'brass', 1, 1, { rough: 0.3, metal: 0.85, tint: '#b89a68' });
-      t.scale.set(1, 1, 0.7); t.position.set(Math.cos(a) * 0.66, Math.sin(a) * 0.66, 0.2); var sock = S.mesh(new T3.TorusGeometry(0.09, 0.022, 8, 20), 'brass', 1, 1, { rough: 0.4, metal: 0.85, tint: '#9a7c4c' }); sock.position.set(t.position.x, t.position.y, 0.2); door.add(sock); t.material.emissive.set(RM.glow); t.material.emissiveIntensity = 0; door.add(t); h.tum.push(t); }
+      t.scale.set(1, 1, 0.7); t.position.set(Math.cos(a) * 0.66, Math.sin(a) * 0.66, 0.2); var sock = S.mesh(new T3.TorusGeometry(0.09, 0.022, 8, 20), 'brass', 1, 1, { rough: 0.4, metal: 0.85, tint: '#9a7c4c' }); sock.position.set(t.position.x, t.position.y, 0.2); door.add(sock); (h.sock = h.sock || []).push(sock); t.material.emissive.set(RM.glow); t.material.emissiveIntensity = 0; door.add(t); h.tum.push(t); }
     var gc = document.createElement('canvas'); gc.width = gc.height = 128; var gx = gc.getContext('2d'), gg = gx.createRadialGradient(64, 64, 0, 64, 64, 64);
     gg.addColorStop(0, '#fff6dc'); gg.addColorStop(0.35, RM.glow + '99'); gg.addColorStop(1, RM.glow + '00'); gx.fillStyle = gg; gx.fillRect(0, 0, 128, 128);
     var gt = new T3.CanvasTexture(gc); gt.colorSpace = T3.SRGBColorSpace; h.glowT = gt;
     var light = new T3.Sprite(new T3.SpriteMaterial({ map: gt, transparent: true, depthWrite: false, opacity: 0 })); light.position.z = -0.2; sc.add(light); h.light = light;
+    var pic = function (file, cb) { try { new T3.TextureLoader().load('/pics/' + file, function (tx) { if (H !== h) return; tx.colorSpace = T3.SRGBColorSpace; tx.anisotropy = 4; cb(tx); }, undefined, function () {}); } catch (e) {} };   /* picture order 1: each painting swaps in when it is in the library; until then the hall keeps its built look */
+    pic('game-tower-doorface-1.webp', function (tx) { var df = new T3.Mesh(new T3.PlaneGeometry(2.02, 2.02), new T3.MeshStandardMaterial({ map: tx, transparent: true, alphaTest: 0.5, roughness: 0.45, metalness: 0.35 })); df.position.z = 0.203; df.receiveShadow = true; door.add(df); inner.visible = false; (h.sock || []).forEach(function (k) { k.visible = false; }); });
+    pic('game-tower-stair-1.webp', function (tx) { endM.material.map = tx; endM.material.color.set('#ffffff'); endM.material.needsUpdate = true; steps.visible = false; });
+    pic('game-tower-stud-1.webp', function (tx) { h.studOn = h.tum.map(function (m) { var mk = function (off) { var c = tx.clone(); c.repeat.set(0.5, 1); c.offset.set(off, 0); c.needsUpdate = true; var q = new T3.Mesh(new T3.PlaneGeometry(0.2, 0.2), new T3.MeshBasicMaterial({ map: c, transparent: true, depthWrite: false })); q.position.set(m.position.x, m.position.y, 0.215); door.add(q); return q; }; mk(0); m.visible = false; var on = mk(0.5); on.material.opacity = 0; return on; }); });
     h.halo = h.tum.map(function (m) { var hs = new T3.Sprite(new T3.SpriteMaterial({ map: gt, transparent: true, depthWrite: false, opacity: 0 })); hs.position.copy(m.position); hs.position.z = 0.3; hs.scale.set(0.34, 0.34, 1); door.add(hs); return hs; });
     h.lamps = [-1, 1].map(function (sd) { var post = S.mesh(new T3.CylinderGeometry(0.12, 0.16, 2.6, 16), 'brass', 1, 2, { rough: 0.32, metal: 0.85, tint: '#d8bc8c' }); post.position.set(0, 1.3, 0); var cap = S.mesh(new T3.CylinderGeometry(0.3, 0.2, 0.42, 16), 'brass', 1, 1, { rough: 0.32, metal: 0.85, tint: '#fff0cc' }); cap.position.y = 2.8;
       var g = new T3.Sprite(new T3.SpriteMaterial({ map: gt, transparent: true, depthWrite: false, opacity: 0.85 })); g.position.y = 2.85; g.scale.set(1.5, 1.5, 1);
@@ -525,7 +529,7 @@
   function hallFrame(h, dt, t) {
     var S = h.S, k = h.key, key = h.keyM;
     var lean = V.reduce ? 0 : Math.sin(t * 0.35) * 0.06; S.camera.position.x = lean; S.camera.lookAt(lean * 0.4, 2.2, 0);
-    h.tum.forEach(function (m, i) { var on = h.lit[i], v = on ? Math.max(0, Math.min(1, (t - on) * 5)) : 0; m.material.emissiveIntensity = v * 1.4; h.halo[i].material.opacity = v * 0.9; });
+    h.tum.forEach(function (m, i) { var on = h.lit[i], v = on ? Math.max(0, Math.min(1, (t - on) * 5)) : 0; m.material.emissiveIntensity = v * 1.4; h.halo[i].material.opacity = v * 0.9; if (h.studOn) h.studOn[i].material.opacity = v; });
     h.lamps.forEach(function (g, i) { var fl = g.userData.flame; if (fl) { var f = V.reduce ? 1 : 1 + Math.sin(t * 13 + i * 2) * 0.06 + Math.sin(t * 7.3 + i) * 0.05; fl.scale.set(0.22 * f, 0.42 * (2 - f), 1); } });
     if (k) { var age = t - k.t, fly = V.reduce ? 0.01 : 0.3, from = hallScreen(h, V.w * (wide() ? 0.86 : 0.5), wide() ? V.h * 0.55 : V.h * 0.86);
       /* the key flies from the tiles, tip first, and goes INTO the keyhole at a slant (so its bow faces the boy), then turns a clear quarter turn */
