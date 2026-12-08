@@ -1,4 +1,4 @@
-ROW: G-K2 · WORK BRANCH: claude/work-game-G-K2-1 · GATE REACHED: 1 (gate 2 review 5 REJECT 2026-12-08: fixes in, rv14 pictures, then review 6)
+ROW: G-K2 · WORK BRANCH: claude/work-game-G-K2-1 · GATE REACHED: 1 (gate 2 review 6 REJECT 2026-12-08: code fixes in; next review only once the ordered art is in)
 
 DONE
 - Claimed G-K2 (lock claude/claim-game-G-K2, session https://claude.ai/code/session_012aQwkz9B1hYghUaQ3RKNTm).
@@ -29,6 +29,8 @@ NEXT
 - 2026-12-08: count misses show which words counted (count rows have a 5th part, checked by the test); an inn halfway lights at the 10th star, a warm ring at the gate at the 20th; flat version's road strip steps aside for the end card (it hid 'My star chart' on the phone). rv13 full set (149 pictures, no page errors). Review 5 sent.
 - 2026-12-08: review 5 REJECT (look 2, repetitive 2, story 2, 400/tomorrow 2, plot 2, taste 2, difficulty 3, feel 3; correct 5; Chromebook 5; Kodesh PASS). Fixed: a miss names each piece's own family; never the same word or meaning twice in a row (core: optional sameAs); English-order traces are lamp rows (names piled up in the sky); no star names over lamps; a Hebrew row never breaks before its dot; 'a tail that means them'; Reb Tuvia's story lines at the 5th, 10th and 15th star; a front-letter word offers its two families only (a forced third put Day 1 off the phone). Tried and dropped: a third family at the wide view on the phone (taps missed off screen).
   Still open from review 5: the world (scenes; mostly waits on the art); end-card stars gold-grey-gold (core, shared by every game: tell G-KIT); A1 phone offers 2 families; A2 front step offers 'and' beside day/sky (only ו is taught by then); card left of centre on the Chromebook (core layout).
+- 2026-12-08: review 6 REJECT (look 2 'cannot reach 5 without the ordered art'; repetitive 2, story 2, 400 2, plot 2, taste 2; difficulty 3, feel 3; correct 5; Kodesh PASS). Fixed in code: Done with nothing lit asks him to light one first; the why at most 3 lines; a miss names only the answer; lamps clear of the Chromebook's edges; bigger right-answer flare; bigger travellers; a recall only after he found that word with its name (core: optional notNow); family names keep a clear gap; the moon grows night by night and low mist some nights.
+  Decided: no review 7 until the G-K2 art is in (reviews 5 and 6 both said the look cannot reach 5 without it; a review costs about 155k tokens). Still open in code: one lamp style at both sizes; 3 families on the A1 phone; Reb Tuvia's face for his lines (art); for G-KIT (core): end card cuts off Next round on the phone, card left of centre on the Chromebook, end-card stars order.
 
 DECIDED
 - Game id `stars`, The Star Chart, guide Reb Tuvia, island The Study Hall (observatory on the Study Hall roof). Look A (HoS).
