@@ -21,8 +21,8 @@ var GS_FAMILY = {
   d2: { name: 'Day 2', stars: ['sky', 'a sky dome'] },
   d3: { name: 'Day 3', stars: ['land', 'a tree', 'fruit', 'a seed'] },
   d4: { name: 'Day 4', stars: ['lights in the sky'] }, d5: { name: 'Day 5', stars: [] }, d6: { name: 'Day 6', stars: [] },   /* a star joins its family on the rung that teaches it */
-  w: { name: 'The Waters', stars: ['water'] },   /* along the horizon, mirrored in the lake: water is in no day sort of the lesson */
-  fr: { name: 'Little front letters', stars: ['and', 'the', 'in', 'to', 'from'] },
+  w: { name: 'Waters', stars: ['water'] },   /* along the horizon, mirrored in the lake: water is in no day sort of the lesson */
+  fr: { name: 'Front letters', stars: ['and', 'the', 'in', 'to', 'from'] },
   said: { name: 'What was said', stars: ['let there be'] },   /* the L02.05 lesson's sort: what was said, or what happened */
   happened: { name: 'What happened', stars: ['and there was'] },
   talk: { name: 'Talk words', stars: ['and said'] },

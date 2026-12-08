@@ -31,7 +31,7 @@
     d3: { name: 'Day 3', az: 10, alt: 31, join: 'A1', stars: ['land', 'a tree', 'fruit', 'a seed'], own: { fruit: 'B4', 'a seed': 'B4' } },
     d4: { name: 'Day 4', az: 30, alt: 34, join: 'B4', stars: ['lights in the sky'] },
     d5: { name: 'Day 5', az: 48, alt: 31, join: 'Z', stars: [] }, d6: { name: 'Day 6', az: 64, alt: 34, join: 'Z', stars: [] },
-    w: { name: 'The Waters', az: 0, alt: 5, join: 'A1', stars: ['water'] },
+    w: { name: 'Waters', az: 0, alt: 5, join: 'A1', stars: ['water'] },
     fr: { name: 'Front letters', az: -10, alt: 50, join: 'A3', stars: ['and', 'the', 'in', 'to', 'from'], own: { and: 'A2' } },
     said: { name: 'What was said', az: -10, alt: 17, join: 'A4', stars: ['let there be'] },
     happened: { name: 'What happened', az: 12, alt: 17, join: 'A4', stars: ['and there was'] },
@@ -167,9 +167,9 @@
   function labelCanvas(text, o) { o = o || {}; var c = document.createElement('canvas'), x = c.getContext('2d'), fs = 64, face = o.he ? "'Noto Serif Hebrew','Frank Ruhl Libre',serif" : "'Fredoka','Noto Serif Hebrew','Trebuchet MS',sans-serif", f = '700 ' + fs + 'px ' + face;
     var lines = o.wrap && text.length > 9 && text.indexOf(' ') > 0 ? (function () { var w = text.split(' '), best = null; for (var i = 1; i < w.length; i++) { var a = w.slice(0, i).join(' '), b = w.slice(i).join(' '), m = Math.max(a.length, b.length); if (!best || m < best[2]) best = [a, b, m]; } return [best[0], best[1]]; })() : [text];
     x.font = f; var w0 = Math.max.apply(null, lines.map(function (l) { return x.measureText(l).width; })), w = Math.ceil(w0) + 56, h = 96 + (lines.length - 1) * 76; c.width = w; c.height = h; x.font = f; x.textAlign = 'center'; x.textBaseline = 'middle'; if (o.he) x.direction = 'rtl';
-    x.fillStyle = o.bg || 'rgba(12,18,40,0.62)'; var r = 30; x.beginPath(); x.moveTo(r, 4); x.arcTo(w - 4, 4, w - 4, h - 4, r); x.arcTo(w - 4, h - 4, 4, h - 4, r); x.arcTo(4, h - 4, 4, 4, r); x.arcTo(4, 4, w - 4, 4, r); x.fill();
-    if (o.line) { x.strokeStyle = o.line; x.lineWidth = 5; x.stroke(); }
-    lines.forEach(function (l, i) { var y = 48 + i * 76 + 3; x.lineWidth = 10; x.lineJoin = 'round'; x.strokeStyle = 'rgba(8,10,24,0.9)'; x.strokeText(l, w / 2, y); x.fillStyle = o.ink || '#fff6dc'; x.fillText(l, w / 2, y); });
+    x.fillStyle = o.bg || 'rgba(52,34,12,0.82)'; var r = 30;   /* review 9: one brass label style for the whole game */ x.beginPath(); x.moveTo(r, 4); x.arcTo(w - 4, 4, w - 4, h - 4, r); x.arcTo(w - 4, h - 4, 4, h - 4, r); x.arcTo(4, h - 4, 4, 4, r); x.arcTo(4, 4, w - 4, 4, r); x.fill();
+    x.strokeStyle = o.line || 'rgba(255,210,122,0.75)'; x.lineWidth = 5; x.stroke();
+    lines.forEach(function (l, i) { var y = 48 + i * 76 + 3; x.shadowColor = 'rgba(0,0,0,0.55)'; x.shadowBlur = 8; x.shadowOffsetY = 2; x.fillStyle = o.ink || '#fff6dc'; x.fillText(l, w / 2, y); x.shadowColor = 'rgba(0,0,0,0)'; });   /* crisp letters, a soft shadow, no heavy outline */
     c.lines = lines.length; return c; }
   function dir(az, alt, T) { var a = D2R(az), b = D2R(alt); return new T.Vector3(Math.cos(b) * Math.sin(a), Math.sin(b), -Math.cos(b) * Math.cos(a)); }
   function texOf(T, c) { var t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t; }
@@ -212,7 +212,7 @@
     var tube = S.mesh(new T.CylinderGeometry(0.17, 0.24, 3.0, 24, 1, true), 'brass', 2, 2, { metal: 0.75, rough: 0.32, side: T.DoubleSide }); tube.rotation.x = Math.PI / 2; tube.position.z = -0.6; tilt.add(tube);
     [[0.26, -2.05], [0.2, 0.5]].forEach(function (rr) { var ring = S.mesh(new T.TorusGeometry(rr[0], 0.045, 10, 28), 'brass', 1, 1, { metal: 0.8, rough: 0.3 }); ring.position.z = rr[1]; tilt.add(ring); });
     var eye = S.mesh(new T.CylinderGeometry(0.06, 0.08, 0.4, 14), 'wood', 1, 1); eye.rotation.x = Math.PI / 2; eye.position.z = 1.0; tilt.add(eye);
-    V.mount = mount; V.tilt = tilt;
+    V.mount = mount; V.tilt = tilt; V.pier = pier;
     var lamp = S.box(0.34, 0.5, 0.34, 'brass', 0.5); lamp.position.set(1.9, 1.45, -2.4); lamp.material.emissive = new T.Color('#ffb15a'); lamp.material.emissiveIntensity = 0.9; sc.add(lamp);
     var post = S.mesh(new T.CylinderGeometry(0.06, 0.08, 1.2, 10), 'wood', 1, 1); post.position.set(1.9, 0.6, -2.4); sc.add(post);
     var pl = new T.PointLight('#ffb766', 9, 14, 1.6); pl.position.set(1.9, 1.6, -2.2); sc.add(pl);
@@ -252,7 +252,7 @@
       V.sp[s.t] = { s: s, g: g, ring: ring, lb: lb, p: p, lit: 0, flare: -9, dim: -9 };
     });
     Object.keys(FAM).forEach(function (k) {
-      var F = FAM[k], nc = labelCanvas(skyName(k), { bg: 'rgba(60,40,10,0.6)', ink: '#ffd27a', line: 'rgba(255,210,122,0.55)' });
+      var F = FAM[k], nc = labelCanvas(skyName(k), { ink: '#ffd27a' });
       var nl = new T.Sprite(new T.SpriteMaterial({ map: texOf(T, nc), transparent: true, depthWrite: false, fog: false })); nl.userData.ar = nc.width / nc.height; nl.userData.lines = nc.lines;
       nl.position.copy(dir(F.az, nameAlt(F), T).multiplyScalar(RS).add(V.eye)); sc.add(nl);
       var ln = new T.Line(new T.BufferGeometry(), new T.LineBasicMaterial({ color: '#8fa6e8', transparent: true, opacity: 0.3, fog: false })); sc.add(ln);
@@ -333,7 +333,7 @@
   }
   /* review 5: the travellers' story moves on screen at the 5th, 10th and 15th star (a button-kit pill over the road strip for a few seconds) */
   var TALE = { 5: 'They can see the road now!', 15: 'Five more stars to the gate!' };   /* review 8: each night its own road: where they set out, and where they rest halfway */
-  var ROADS = { A1: ['Light stars. Guide the travellers!', 'Halfway! A rest by the well.'], A2: ['Tonight they cross the olive hills.', 'Halfway! The olive grove.'], A3: ['Tonight: the long valley road.', 'Halfway! The shepherds\' fire.'], A4: ['Tonight they climb the high pass.', 'Halfway! The top of the pass.'], B1: ['Tonight: the road by the river.', 'Halfway! They cross the bridge.'], B2: ['Tonight: through the vineyards.', 'Halfway! The vineyard tower.'], B3: ['Tonight: across the wide plain.', 'Halfway! The old inn.'], B4: ['Tonight: the rocky hills.', 'Halfway! A cave to rest in.'], B5: ['Tonight: past the fig trees.', 'Halfway! Figs for supper.'], C1: ['Tonight: over the last hills.', 'Halfway! The city lights show.'], C2: ['Tonight: the road to the walls.', 'Halfway! The walls are near.'], C3: ['Tonight: the final night!', 'Halfway! Almost home.'] };
+  var ROADS = { A1: ['Light stars. Guide the travellers!', 'Halfway! The boys rest a minute.'], A2: ['The donkey knows the way home.', 'Halfway! Water for the donkey.'], A3: ['The boys count the city lights.', 'Halfway! Abba lifts the lantern.'], A4: ['A long road tonight. Light it up!', 'Halfway! The boys sing as they go.'], B1: ['The lantern needs your stars.', 'Halfway! The gate is in sight.'], B2: ['The bags are heavy tonight.', 'Halfway! They share some bread.'], B3: ['The boys want to see the domes.', 'Halfway! Abba tells a story.'], B4: ['Cold wind tonight. Keep going!', 'Halfway! Scarves on, boys!'], B5: ['The donkey is tired. Help them!', 'Halfway! The donkey perks up.'], C1: ['The boys know the road now.', 'Halfway! They walk faster.'], C2: ['The city wall is close now.', 'Halfway! They hear the city.'], C3: ['Last night of the road!', 'Halfway! Almost home!'] };   /* review 9: each night's line is about the travellers he sees on the road */
   function taleOf(n) { var r = ROADS[V && V.lv] || ROADS.A1; return n === 0 ? r[0] : n === 10 ? r[1] : TALE[n]; }
   function tale(n) {
     if (!V || !taleOf(n) || V.taleAt === n || !W.TLK) return; V.taleAt = n; var el = document.getElementById('gs-tale');
@@ -460,7 +460,7 @@
     x.fillStyle = '#1b2533'; x.beginPath(); x.moveTo(0, h); for (var hx = 0; hx <= w; hx += 12) x.lineTo(hx, h * 0.42 + 6 * Math.sin(hx / 70) + 4 * Math.sin(hx / 23)); x.lineTo(w, h); x.fill();
     }
     x.globalAlpha = 1;
-    var tvw = (small() ? 38 : 60) * 600 / 381, x0 = Math.max(tvw + 6, cl + cw2 * 0.06), x1 = V.cityC ? Math.min(w - 24, cl + cw2 * 0.93) : w - 40, pt = function (k0) { return [x0 + (x1 - x0) * k0 / (N - 1), h * 0.88 + Math.sin(k0 * 0.9) * h * 0.035]; };
+    var tvw = (small() ? 46 : 78) * 600 / 381, x0 = Math.max(tvw + 24, cl + cw2 * 0.06), x1 = V.cityC ? Math.min(w - 24, cl + cw2 * 0.93) : w - 40, pt = function (k0) { return [x0 + (x1 - x0) * k0 / (N - 1), h * 0.88 + Math.sin(k0 * 0.9) * h * 0.035]; };
     x.lineCap = 'round'; x.lineJoin = 'round';
     x.strokeStyle = 'rgba(255,214,140,0.2)'; x.lineWidth = 3; x.beginPath(); for (i = 0; i < N; i++) { q = pt(i); if (i) x.lineTo(q[0], q[1]); else x.moveTo(q[0], q[1]); } x.stroke();
     if (n > 0) { x.strokeStyle = 'rgba(255,214,140,0.9)'; x.lineWidth = 3; x.beginPath(); for (i = 0; i <= Math.min(n, N - 1); i++) { q = pt(i); if (i) x.lineTo(q[0], q[1]); else x.moveTo(q[0], q[1]); } x.stroke(); }
@@ -474,7 +474,7 @@
     t = performance.now() / 1000; var tgtI = Math.min(n, N - 1), k = V.reduce || (V.S && V.S.flat) || !V.stripT ? 1 : Math.min(1, (t - V.stripT) * 2.2); V.stripT = t;   /* its own clock: the flat version's stage clock stands still */ V.stripI = V.stripI == null ? tgtI : V.stripI + (tgtI - V.stripI) * k;
     var a = Math.floor(V.stripI), f = V.stripI - a, pa = pt(a), pb = pt(Math.min(N - 1, a + 1)), lx = pa[0] + (pb[0] - pa[0]) * f, ly = pa[1] + (pb[1] - pa[1]) * f, walk = Math.abs(tgtI - V.stripI) > 0.02 ? Math.sin((t || 0) * 14) * 1.5 : 0;
     V.stripLX = lx; var tv = pic('travellers');
-    if (tv) { var th = small() ? 38 : 60, tw = th * tv.width / tv.height, bob = walk ? Math.abs(walk) * 0.6 : 0, tx = lx + 8 - tw * 0.96, ty = ly + 2 - th - bob, gx0 = tx + tw * 0.958, gy0 = ty + th * 0.42;   /* the ordered picture: Reb Tuvia with his lantern, two boys and the donkey, feet on the road */
+    if (tv) { var th = small() ? 46 : 78, tw = th * tv.width / tv.height, bob = walk ? Math.abs(walk) * 0.6 : 0, tx = lx + 8 - tw * 0.96, ty = ly + 2 - th - bob, gx0 = tx + tw * 0.958, gy0 = ty + th * 0.42;   /* the ordered picture: Reb Tuvia with his lantern, two boys and the donkey, feet on the road */
       var tg0 = x.createRadialGradient(gx0, gy0, 0, gx0, gy0, th * 0.55); tg0.addColorStop(0, 'rgba(255,236,180,0.9)'); tg0.addColorStop(0.3, 'rgba(255,180,80,0.5)'); tg0.addColorStop(1, 'rgba(255,170,70,0)'); x.fillStyle = tg0; x.beginPath(); x.arc(gx0, gy0, th * 0.55, 0, 7); x.fill();
       x.drawImage(tv, tx, ty, tw, th); return; }
     var LZ = small() ? 1.1 : 1.4; var lg = x.createRadialGradient(lx + 7 * LZ, ly - 14 * LZ, 0, lx + 7 * LZ, ly - 14 * LZ, 18); lg.addColorStop(0, 'rgba(255,236,180,1)'); lg.addColorStop(0.25, 'rgba(255,180,80,0.85)'); lg.addColorStop(1, 'rgba(255,170,70,0)'); x.fillStyle = lg; x.beginPath(); x.arc(lx + 7 * LZ, ly - 14 * LZ, 18, 0, 7); x.fill();
@@ -483,13 +483,13 @@
       x.beginPath(); x.arc(bx, by - 17 * s0, 3 * s0, 0, 7); x.fill(); x.fillRect(bx - 4.5 * s0, by - 20.5 * s0, 9 * s0, 1.6 * s0); x.fillRect(bx - 2.6 * s0, by - 23 * s0, 5.2 * s0, 3 * s0); });
     x.fillStyle = '#ffe9b0'; x.beginPath(); x.arc(lx + 7 * LZ, ly - 14 * LZ, 2.6, 0, 7); x.fill();
   }
-  function cardRect() { var e = document.querySelector('#tlg #tlg-card') || document.querySelector('#tlg .tlg-panel'); return e ? e.getBoundingClientRect() : null; }
+  function cardRect() { var es = document.querySelectorAll('#tlg #tlg-card, #tlg .tlg-panel'); for (var i = 0; i < es.length; i++) { var r = es[i].getBoundingClientRect(); if (r.height > 0 && r.width > 0) return r; } return null; }   /* review 9: the card that is really on screen (the end card too) */
   function px() { return small() ? 40 : 48; }   /* B4: the names he answers with, on screen */
 
   function frame(dt, t) {
     if (!V || !V.S || !V.sp) return; var S = V.S, cam = S.camera, k = V.reduce ? 1 : Math.min(1, dt * 5.5), c = S.canvas;
     var dz = V.goal.az - V.look.az; while (dz > 180) dz -= 360; while (dz < -180) dz += 360;
-    if (V.skyM) V.skyM.visible = !!V.endOn || !V.it;   /* review 7: while he plays the city is in the road strip; the whole skyline for the map and the end */
+    if (V.skyM) { V.skyM.visible = !!V.endOn || !V.it; if (V.pier) { V.pier.visible = !V.skyM.visible; V.mount.visible = !V.skyM.visible; } }   /* review 9: no scope stubs in front of the painted city */   /* review 7: while he plays the city is in the road strip; the whole skyline for the map and the end */
     V.look.az += dz * k; V.look.alt += (V.goal.alt - V.look.alt) * k; V.look.fov += (V.goal.fov - V.look.fov) * k;
     var cw = c.clientWidth || 800, ch = c.clientHeight || 600; V.look.cx = V.look.cx == null ? cw / 2 : V.look.cx + ((V.goal.cx == null ? cw / 2 : V.goal.cx) - V.look.cx) * k; V.look.cy = V.look.cy == null ? ch / 2 : V.look.cy + ((V.goal.cy == null ? ch / 2 : V.goal.cy) - V.look.cy) * k;
     cam.fov = V.look.fov; cam.setViewOffset(cw, ch, cw / 2 - V.look.cx, ch / 2 - V.look.cy, cw, ch); cam.updateProjectionMatrix(); cam.rotation.set(D2R(V.look.alt), -D2R(V.look.az), 0);
@@ -503,7 +503,7 @@
       var o = V.sp[key], s = o.s, isUp = up(s, lv), inF = V.fl && V.fl.indexOf(s.f) >= 0, tgt = !!on[key] || (V.mode === 'fam' && on[s.f]);
       var fl = Math.max(0, 1 - (t - o.flare) / 0.9), dm = Math.max(0, 1 - (t - o.dim) / 1.8), tw = 0.88 + 0.12 * Math.sin(t * 2.1 + s.az), focus = V.mode !== 'fam' && V.tg0 && V.tg0.id === key, shown0 = V.mode === 'shown' && V.light && V.light.indexOf(key) >= 0;
       var size = (isUp ? (o.lit || shown0 ? 46 * (shown0 ? 1 + 0.15 * Math.sin(t * 7) : 1) : tgt ? (V.mode === 'fam' ? 26 : 40) : inF ? 20 : 12) : 6) * (1 + fl * 2.2) * tw;   /* review 6: a right answer flares big */
-      o.g.scale.set(size * wpp, size * wpp, 1); o.g.material.opacity = isUp ? (dm ? 0.45 : 1) : 0.3; if (card) { var gp = scr(s.az, s.alt), gr0 = size / 2; if (gp && gp[0] > card.left - gr0 && gp[0] < card.right + gr0 && gp[1] > card.top - gr0 && gp[1] < card.bottom + gr0) o.g.material.opacity = 0; }   /* review 7: no glow half under a card */
+      o.g.scale.set(size * wpp, size * wpp, 1); o.g.material.opacity = isUp ? (dm ? 0.45 : 1) : 0.3; var gp = scr(s.az, s.alt), gr0 = size / 2; if (gp && (gp[1] < gr0 + 4 || (card && gp[0] > card.left - gr0 && gp[0] < card.right + gr0 && gp[1] > card.top - gr0 && gp[1] < card.bottom + gr0))) o.g.material.opacity = 0;   /* review 7: no glow half under a card */
       o.g.material.color.set(dm ? '#ff8f80' : o.lit ? '#ffd76a' : '#e6ecff');
       var rs = (focus || shown0 ? 70 : fl ? 56 + fl * 80 : 0); o.ring.material.opacity = focus || shown0 ? 0.9 : fl * 0.9; if (card && o.ring.material.opacity > 0) { var rp0 = scr(s.az, s.alt), rr0 = rs / 2; if (rp0 && rp0[0] > card.left - rr0 && rp0[0] < card.right + rr0 && rp0[1] > card.top - rr0 && rp0[1] < card.bottom + rr0) o.ring.material.opacity = 0; }   /* review 8: no ring cut by the card */ o.ring.scale.set(rs * wpp, rs * wpp, 1);
       var shownS = shown0, named = isUp && V.mode !== 'lamps' && !under(o) && !(V.mode === 'star' && !inZ(s)) && (shownS || (V.mode === 'shown' && s.f === V.zoom) || (V.mode === 'star' && inZ(s) && !V.hideNames) || V.mode === 'trace' && inF || (o.lit && V.mode !== 'fam' && V.mode !== 'shown') || (fl > 0 && !V.hideNames) || (dm > 0));
@@ -516,7 +516,7 @@
       f.name.visible = show0 && !under({ s: { az: FAM[fk].az, alt: nameAlt(FAM[fk]) } }); var lh = isT ? P : 22, ln = f.name.userData.lines;
       var hk = 1 + (ln - 1) * 0.79; f.name.scale.set(lh * wpp * 1.5 * hk * f.name.userData.ar, lh * wpp * 1.5 * hk, 1); f.name.material.opacity = foc ? 1 : isT ? 0.95 : 0.55;
       var nq = f.name.visible && scr(FAM[fk].az, nameAlt(FAM[fk])), nw = lh * 1.5 * hk * f.name.userData.ar / 2, nh = lh * 1.5 * hk / 2, ndx = 0;
-      if (nq) { if (nq[0] - nw < 6) ndx = 6 - (nq[0] - nw); else if (nq[0] + nw > innerWidth - 6) ndx = innerWidth - 6 - (nq[0] + nw); var stp = 2 * nh + 10, ups = [0, stp, -stp, 2 * stp, -2 * stp], upv = 0, sy = innerHeight - stripH(); for (var ui = 0; ui < ups.length; ui++) { var u0 = ups[ui], bx0 = [nq[0] - nw + ndx - 4, nq[0] + nw + ndx + 4, nq[1] - nh - u0 - 4, nq[1] + nh - u0 + 4]; if (bx0[3] > sy || bx0[2] < 74) continue; if (!taken.slice(1).some(function (q) { return bx0[0] < q[1] && bx0[1] > q[0] && bx0[2] < q[3] && bx0[3] > q[2]; })) { upv = u0; break; } }   /* review 7: two family names never print on each other, nor on the road */
+      if (nq) { if (nq[0] - nw < 6) ndx = 6 - (nq[0] - nw); else if (nq[0] + nw > innerWidth - 6) ndx = innerWidth - 6 - (nq[0] + nw); var stp = 2 * nh + 10, ups = [0, stp, -stp, 2 * stp, -2 * stp], upv = 0, sy = innerHeight - stripH(); for (var ui = 0; ui < ups.length; ui++) { var u0 = ups[ui], bx0 = [nq[0] - nw + ndx - 10, nq[0] + nw + ndx + 10, nq[1] - nh - u0 - 6, nq[1] + nh - u0 + 6]; if (bx0[3] > sy || bx0[2] < 74) continue; if (!taken.slice(1).some(function (q) { return bx0[0] < q[1] && bx0[1] > q[0] && bx0[2] < q[3] && bx0[3] > q[2]; })) { upv = u0; break; } }   /* review 7: two family names never print on each other, nor on the road */
         f.name.center.set(0.5 - ndx / (2 * nw), 0.5 - upv / (2 * nh)); V.nameOff[fk] = [ndx, -upv]; taken.push([nq[0] - nw + ndx, nq[0] + nw + ndx, nq[1] - nh - upv, nq[1] + nh - upv]); }   /* review 3: a family name never runs off the screen's edge */
       f.line.visible = !!(V.fl && V.fl.indexOf(fk) >= 0); });
     cands.forEach(function (c) { taken.push([c.x - 6, c.x + 6, c.y - 6, c.y + 6]); }); if (V.endOn) cands = []; var lay = layLabels(cands, taken); V.labBox = {}; Object.keys(lay).forEach(function (k) { V.labBox[k] = lay[k].b; });
@@ -606,7 +606,7 @@
     var font = function (n, he) { return '700 ' + Math.round(n * dpr) + 'px ' + (he ? "'Noto Serif Hebrew','Frank Ruhl Libre',serif" : "'Fredoka','Noto Serif Hebrew',sans-serif"); };
     var card = cardRect(), cands = [], taken = [[0, innerWidth, 0, 70]].concat(card ? [[card.left, card.right, card.top, card.bottom]] : []);   /* the top bar's pills too */
     var pill = function (X, Y, bw, bh, bg, line) { var r = bh * 0.31, l = X - bw / 2, t0 = Y - bh / 2; x.fillStyle = bg; x.beginPath(); x.moveTo(l + r, t0); x.arcTo(l + bw, t0, l + bw, t0 + bh, r); x.arcTo(l + bw, t0 + bh, l, t0 + bh, r); x.arcTo(l, t0 + bh, l, t0, r); x.arcTo(l, t0, l + bw, t0, r); x.fill(); if (line) { x.strokeStyle = line; x.lineWidth = 4 * dpr; x.stroke(); } };
-    var text = function (t, X, Y, n, ink, he) { x.font = font(n, he); x.lineWidth = 6 * dpr; x.strokeStyle = 'rgba(8,10,24,.92)'; x.strokeText(t, X, Y); x.fillStyle = ink; x.fillText(t, X, Y); };
+    var text = function (t, X, Y, n, ink, he) { x.font = font(n, he); x.shadowColor = 'rgba(0,0,0,0.55)'; x.shadowBlur = 6 * dpr; x.shadowOffsetY = 2 * dpr; x.fillStyle = ink; x.fillText(t, X, Y); x.shadowColor = 'rgba(0,0,0,0)'; };
     STARS.forEach(function (s) { if (!up(s, lv)) return; var q = P(s.az, s.alt), X = q[0], Y = q[1]; if (X < -80 || X > w + 80 || Y > hz) return;
       var o = V.sp2[s.t] || {}, tgt = !!on[s.t] || (V.mode === 'fam' && on[s.f]), r = (o.lit ? 10 : tgt ? 8 : 4) * dpr, gr = x.createRadialGradient(X, Y, 0, X, Y, r * 3);
       gr.addColorStop(0, '#fff'); gr.addColorStop(0.3, o.lit ? 'rgba(255,215,106,.95)' : 'rgba(220,230,255,.85)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.beginPath(); x.arc(X, Y, r * 3, 0, 7); x.fill();
@@ -614,11 +614,11 @@
       var shown0 = V.mode === 'shown' && V.light && V.light.indexOf(s.t) >= 0, named = shown0 || (V.mode === 'shown' && s.f === V.zoom) || (V.mode === 'star' && inZ(s) && !V.hideNames) || (V.mode === 'trace' && V.fl.indexOf(s.f) >= 0) || (o.lit && V.mode !== 'fam' && V.mode !== 'shown'); if (V.mode === 'lamps') named = false;   /* review 5: no star name over the lamps */
       var n = ((V.mode === 'star' || V.mode === 'trace') && tgt) || shown0 ? px() : 24, c0 = scr(s.az, s.alt); taken.push([c0[0] - 6, c0[0] + 6, c0[1] - 6, c0[1] + 6]);
       if (named) cands.push({ k: s.t, n: n, x: c0[0], y: c0[1], w: boxW(s.t, n), h: n * 1.5, g: n * 0.375, below: labelBelow(s), pri: shown0 || (tgt && V.mode !== 'fam') ? 3 : o.lit && V.it ? 2 : 1 }); });
-    V.nameOff = {}; Object.keys(FAM).forEach(function (fk) { if (V.fl.indexOf(fk) < 0 || !(V.mode === 'fam' || V.mode === 'trace')) return; var F = FAM[fk], q = scr(F.az, nameAlt(F)).slice(), n = V.mode === 'fam' ? px() : 22, bw = boxW(skyName(fk), n), foc = V.mode === 'fam' && V.tg0 && V.tg0.id === fk; var qx0 = q[0]; q[0] = Math.max(6 + bw / 2, Math.min(innerWidth - 6 - bw / 2, q[0])); var stq = n * 1.5 + 10, upq = [0, stq, -stq, 2 * stq, -2 * stq], uq = 0, syq = innerHeight - stripH(); for (var uk = 0; uk < upq.length; uk++) { var bq = [q[0] - bw / 2 - 4, q[0] + bw / 2 + 4, q[1] - n * 0.75 - upq[uk] - 4, q[1] + n * 0.75 - upq[uk] + 4]; if (bq[3] > syq || bq[2] < 74) continue; if (!taken.slice(1).some(function (r2) { return bq[0] < r2[1] && bq[1] > r2[0] && bq[2] < r2[3] && bq[3] > r2[2]; })) { uq = upq[uk]; break; } } q[1] -= uq; V.nameOff[fk] = [q[0] - qx0, -uq];   /* review 8: the flat version keeps names apart too */
-      taken.push([q[0] - bw / 2, q[0] + bw / 2, q[1] - n * 0.75, q[1] + n * 0.75]); pill(q[0] * dpr, q[1] * dpr, bw * dpr, n * 1.5 * dpr, 'rgba(12,18,40,0.62)', foc ? '#ffd66e' : null);
+    V.nameOff = {}; Object.keys(FAM).forEach(function (fk) { if (V.fl.indexOf(fk) < 0 || !(V.mode === 'fam' || V.mode === 'trace')) return; var F = FAM[fk], q = scr(F.az, nameAlt(F)).slice(), n = V.mode === 'fam' ? px() : 22, bw = boxW(skyName(fk), n), foc = V.mode === 'fam' && V.tg0 && V.tg0.id === fk; var qx0 = q[0]; q[0] = Math.max(6 + bw / 2, Math.min(innerWidth - 6 - bw / 2, q[0])); var stq = n * 1.5 + 10, upq = [0, stq, -stq, 2 * stq, -2 * stq], uq = 0, syq = innerHeight - stripH(); for (var uk = 0; uk < upq.length; uk++) { var bq = [q[0] - bw / 2 - 10, q[0] + bw / 2 + 10, q[1] - n * 0.75 - upq[uk] - 6, q[1] + n * 0.75 - upq[uk] + 6]; if (bq[3] > syq || bq[2] < 74) continue; if (!taken.slice(1).some(function (r2) { return bq[0] < r2[1] && bq[1] > r2[0] && bq[2] < r2[3] && bq[3] > r2[2]; })) { uq = upq[uk]; break; } } q[1] -= uq; V.nameOff[fk] = [q[0] - qx0, -uq];   /* review 8: the flat version keeps names apart too */
+      taken.push([q[0] - bw / 2, q[0] + bw / 2, q[1] - n * 0.75, q[1] + n * 0.75]); pill(q[0] * dpr, q[1] * dpr, bw * dpr, n * 1.5 * dpr, 'rgba(52,34,12,0.82)', foc ? '#ffd66e' : 'rgba(255,210,122,0.75)');
       text(skyName(fk), q[0] * dpr, q[1] * dpr, n, '#ffd27a'); });
     if (V.endOn) cands = []; var lay = layLabels(cands, taken); V.labBox = {}; Object.keys(lay).forEach(function (k) { V.labBox[k] = lay[k].b; });
-    cands.forEach(function (c) { var r = lay[c.k]; if (!r) return; var cx = (r.b[0] + r.b[1]) / 2 * dpr, cy = (r.b[2] + r.b[3]) / 2 * dpr; pill(cx, cy, c.w * dpr, c.h * dpr, 'rgba(12,18,40,0.62)'); text(c.k, cx, cy, c.n, '#fff6dc'); });
+    cands.forEach(function (c) { var r = lay[c.k]; if (!r) return; var cx = (r.b[0] + r.b[1]) / 2 * dpr, cy = (r.b[2] + r.b[3]) / 2 * dpr; pill(cx, cy, c.w * dpr, c.h * dpr, 'rgba(52,34,12,0.82)', 'rgba(255,210,122,0.75)'); text(c.k, cx, cy, c.n, '#fff6dc'); });
     (V.lampList || []).forEach(function (L) { var q = P(L.az, L.alt), lit = !!(V.sel[L.id] || V.seq.indexOf(L.id) >= 0), bad = !lit && !!(V.wrong && V.wrong[L.id]), gr = x.createRadialGradient(q[0], q[1], 0, q[0], q[1], 26 * dpr);
       gr.addColorStop(0, '#fff'); gr.addColorStop(0.3, lit ? 'rgba(255,224,138,.95)' : bad ? 'rgba(230,110,100,.55)' : L.done ? 'rgba(140,230,160,.9)' : 'rgba(255,190,90,.8)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.beginPath(); x.arc(q[0], q[1], 26 * dpr, 0, 7); x.fill();
       if (V.tg0 && V.tg0.id === L.id) { x.strokeStyle = '#ffd66e'; x.lineWidth = 4 * dpr; x.beginPath(); x.arc(q[0], q[1], 30 * dpr, 0, 7); x.stroke(); }
