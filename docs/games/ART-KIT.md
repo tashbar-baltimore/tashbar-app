@@ -40,6 +40,13 @@ All loops are seamless: loop them with Web Audio (`source.loop = true`) on the *
 | `game-sfx-fog` | fog rolls in, a memory moment |
 | `game-sfx-gate` | a gate opens: a new place opened by mastery |
 | `game-sfx-soft-miss` | a miss: soft and kind, never "wrong" (use with the core's own miss sound, or instead of it) |
+| `game-sfx-lever` | a lever is thrown, a switch is set (The Switch Yard) |
+| `game-sfx-rails` | wheels click over the rail joints as a car rolls in |
+| `game-sfx-couple` | a car couples onto the train: a clank and a little spark fizz |
+| `game-sfx-horn` | a warm, low harbour horn from the shore (a streak; never loud or scary) |
+| `game-sfx-carve` | skis carve through a gate: a quick snowy swoosh, left to right |
+| `game-sfx-page` | a page or a note turns over (a clue is found) |
+| `game-sfx-click` | a brass click: a telescope or a dial settles on its target |
 
 The core's own sounds (`TLK.sfx`: right, wrong, combo, coin, done, mastered, best, star) stay for the answer itself; these add the world.
 

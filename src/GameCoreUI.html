@@ -28,7 +28,8 @@
      Every id is written out here so the site build ships its file (tools/art-use.js). */
   var GS_IDS = ['game-music-kingdom', 'game-music-play', 'game-music-boss', 'game-music-city', 'game-jingle-start', 'game-jingle-chapter', 'game-jingle-summit',
     'game-sfx-stone-1', 'game-sfx-stone-2', 'game-sfx-stone-3', 'game-sfx-step', 'game-sfx-wind', 'game-sfx-water', 'game-sfx-rise', 'game-sfx-sparkle',
-    'game-sfx-glide', 'game-sfx-crystal', 'game-sfx-fog', 'game-sfx-gate', 'game-sfx-soft-miss'];
+    'game-sfx-glide', 'game-sfx-crystal', 'game-sfx-fog', 'game-sfx-gate', 'game-sfx-soft-miss',
+    'game-sfx-lever', 'game-sfx-rails', 'game-sfx-couple', 'game-sfx-horn', 'game-sfx-carve', 'game-sfx-page', 'game-sfx-click'];
   var GS = { ctx: null, buf: {}, wait: {}, mus: null, musId: '', want: '', gain: 0.3, played: [] };   /* want: the loop this screen asks for (it starts when sound and music allow) */
   function gsOn() { try { return !K() || !K().sfxOn || K().sfxOn('done') !== false; } catch (e) { return true; } }
   function gsMusicOk() {
