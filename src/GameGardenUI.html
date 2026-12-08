@@ -109,7 +109,7 @@
     return { x: -v.x / hz * L, z: -v.z / hz * L, len: L }; }
   /* a ghost's shape for an outcome id (the same rule, drawn): the station that makes it */
   var MAKER = { 'long-w': 'early', 'mid-w': 'am', short: 'noon', 'mid-e': 'pm', 'long-e': 'late' };
-  var OBJ = { post: { x: 0, z: 0, h: 2.45 }, tree: { x: 3.3, z: -6.3, h: 3.9 }, boy: { x: -7.5, z: -2.6, h: 1.45 }, fence: { x: -5.4, z: -5.0, h: 1.3 }, cart: { x: 6.5, z: -4.2, h: 1.0 }, window: { x: -2.2, z: -7.4, h: 1.8 }, air: { x: 2.8, z: 4.9, h: 0 } };
+  var OBJ = { post: { x: 0, z: 0, h: 2.45 }, tree: { x: 3.3, z: -6.3, h: 3.9 }, boy: { x: -7.5, z: -2.6, h: 1.45 }, fence: { x: -5.4, z: -5.0, h: 1.3 }, cart: { x: 6.5, z: -4.2, h: 1.0 }, window: { x: -2.2, z: -7.4, h: 1.8 }, air: { x: 4.6, z: 1.8, h: 0 } };
 
   /* ---------- paintings made in code (this game's own; the kit's set covers stone, brass, meadow, wood, granite, water, sand) ---------- */
   var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
@@ -213,7 +213,8 @@
     var pane = new T.Mesh(new T.PlaneGeometry(1.76, 1.65), own(S, 'glass', 1, 1, { transparent: true, opacity: 0.5, rough: 0.05, metal: 0.1, side: T.DoubleSide, depthWrite: false })); pane.position.y = 0.96; wi.add(pane);
     [-0.95, 0.95].forEach(function (x0) { var ft = S.box(0.5, 0.08, 0.5, 'stone', 1); ft.position.set(x0, 0.04, 0); wi.add(ft); });
     sc.add(wi);
-    var airRing = new T.Mesh(new T.RingGeometry(0.62, 0.74, 48), S.mat('brass', 6, 1, { rough: 0.45, metal: 0.2, tint: '#f0d090' })); airRing.rotation.x = -Math.PI / 2; airRing.position.set(OBJ.air.x, 0.245, OBJ.air.z); sc.add(airRing);
+    var airRing = new T.Mesh(new T.TorusGeometry(0.62, 0.06, 10, 48), S.mat('brass', 6, 1, { rough: 0.45, metal: 0.25, tint: '#f0d090' })); airRing.position.set(OBJ.air.x, 1.32, OBJ.air.z); airRing.rotation.y = -0.25; sc.add(airRing);   /* the open air: an empty brass hoop standing up, so it never looks like a target ring on the ground */
+    var airPost = S.box(0.09, 0.7, 0.09, 'brass', 1); airPost.position.set(OBJ.air.x, 0.35, OBJ.air.z); sc.add(airPost);
     /* the garden around the court: beds of herbs along the path, and two apple saplings, so the court sits in a living garden */
     [[-4, 13], [4, 13], [-4, 18], [4, 18]].forEach(function (p, j) { var hb = new T.Mesh(new T.BoxGeometry(3.2, 0.3, 1.6), [S.mat('stone', 2, 1), S.mat('stone', 2, 1), own(S, 'soil', 2, 1), own(S, 'soil', 2, 1), S.mat('stone', 2, 1), S.mat('stone', 2, 1)]); hb.position.set(p[0], 0.15, p[1]); sc.add(hb);
       for (var q = 0; q < 5; q++) { var hs = new T.Mesh(new T.IcosahedronGeometry(0.32 + ((q + j) % 3) * 0.05, 1), own(S, 'leaf', 0.6, 0.6)); hs.scale.y = 0.75; hs.position.set(p[0] - 1.2 + q * 0.6, 0.48, p[1] + ((q % 2) - 0.5) * 0.5); hs.castShadow = true; sc.add(hs); } });
@@ -239,9 +240,13 @@
   }
 
   /* ---------- the camera: one framing per thing, glides of about 1 s ---------- */
-  function frame(ob, wide) {   /* the sun, the thing and its ghosts all sit below the question card (it covers the top 40% at 1366x768, 46% on a phone); high enough to see the ground's shadows open */
-    var o = OBJ[ob] || OBJ.post, ph = G.el.clientWidth < G.el.clientHeight, sx = wide ? 0 : o.x;
-    return ph ? { p: [sx * 0.45, 9.0, 22 + o.z * 0.25], l: [sx * 0.55, 7.5, -2], fov: 70 } : { p: [sx * 0.55, 7.0, 14 + o.z * 0.3], l: [sx * 0.65, 5.5, -2], fov: 55 };
+  function frame(ob, wide, d) {   /* the sun, the thing and its ghosts all sit below the question card (it covers the top 40% at 1366x768, 46% on a phone); high enough to see the ground's shadows open */
+    var back = 0, o = OBJ[ob] || OBJ.post, ph = G.el.clientWidth < G.el.clientHeight, sx = wide ? 0 : o.x, sort = d && (d.k === 'sl' || d.k === 'sb');
+    if (d && d.k === 'pr') { var xs = [o.x]; d.opts.forEach(function (v) { if (v !== 'none') xs.push(o.x + shadowOf(MAKER[v], o.h, ob === 'tree' ? 6.6 : 6.2).x); });   /* centre on the thing and every ghost's tip, so no tip is off screen */
+      sx = (Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2; back = ph ? Math.max(0, Math.max.apply(null, xs) - Math.min.apply(null, xs) - 7) * 0.9 : 0; }
+    if (ph) return sort ? { p: [sx * 0.8, 9.0, 21 + o.z * 0.25], l: [sx * 0.85, 3.6, -2], fov: 70 } : { p: [sx * (d && d.k === 'pr' ? 0.85 : 0.45), 9.0 + (back || 0) * 0.5, 22 + o.z * 0.25 + (back || 0)], l: [sx * (d && d.k === 'pr' ? 0.9 : 0.55), 7.5, -2], fov: 70 };
+    if (d && d.k === 'sq') return { p: [3.6, 7.6, 16.5], l: [4.4, 5.3, -2], fov: 55 };   /* the core's order tiles sit on the right at 1366: the whole arc stays left of them */
+    return sort ? { p: [sx * 0.55, 7.0, 14 + o.z * 0.3], l: [sx * 0.65, 4.2, -2], fov: 55 } : { p: [sx * 0.55, 7.0, 14 + o.z * 0.3], l: [sx * 0.65, 5.5, -2], fov: 55 };
   }
   function glide(f, ms) { var c = G.stage.camera; G.cam = { from: { p: c.position.toArray(), l: G.look.slice(), fov: c.fov }, to: f, t0: now(), ms: G.api.reduce ? 1 : ms }; }
   function now() { return (W.performance ? performance.now() : Date.now()); }
@@ -271,17 +276,17 @@
   function stationTarget(n) { var S = G.stage, T = S.THREE, p = sunPos(n), gs = new T.Sprite(new T.SpriteMaterial({ map: texOf(T, 'ring', 1, 1), transparent: true, depthWrite: false, opacity: 1 })); gs.scale.set(1.7, 1.7, 1); gs.position.set(p.x, p.y, p.z + 0.3); gs.renderOrder = 6;
     var hit = new T.Mesh(new T.SphereGeometry(1.0, 12, 8), new T.MeshBasicMaterial()); hit.position.copy(gs.position); return addTarget(n, 'the sun at ' + SUN_NAME[n], [gs], hit, gs, 1.7); }
   /* the two sort bins hang in front of the camera at fixed places on screen, so they never cover each other or the model */
-  function binTarget(v, text, nx, ny) { var S = G.stage, T = S.THREE, pl = S.plate(text, { w: 3.4, h: 1.0, tex: 'plaster', glow: 0.55, font: "'Inter','Trebuchet MS',sans-serif" }); pl.userData.bill = true; pl.renderOrder = 9; pl.material.depthTest = false; pl.material.transparent = true;
-    var hit = new T.Mesh(new T.PlaneGeometry(3.5, 1.15), new T.MeshBasicMaterial()); hit.userData.bill = true; var t = addTarget(v, text.toLowerCase(), [pl], hit, pl, 0); t.screen = [nx, ny]; return t; }
+  function binTarget(v, text, nx, ny) { var S = G.stage, T = S.THREE, pl = S.plate(text, { w: 3.6, h: 1.0, tex: 'plaster', glow: 0.55, font: "'Inter','Trebuchet MS',sans-serif" }); pl.userData.bill = true; pl.renderOrder = 9; pl.material.depthTest = false; pl.material.transparent = true;
+    var hit = new T.Mesh(new T.PlaneGeometry(3.7, 1.15), new T.MeshBasicMaterial()); hit.userData.bill = true; var t = addTarget(v, targetsOf(G.item).filter(function (o) { return o.v === v; })[0].name, [pl], hit, pl, 0); t.screen = [nx, ny]; return t; }
   function pinToScreen(tg, focus) { var S = G.stage, c = S.camera, T = S.THREE, H = G.el.clientHeight || 768, ph = G.el.clientWidth < 700, D = 8;
     if (!_s) _s = new T.Vector3(); _s.set(tg.screen[0], tg.screen[1], 0.5).unproject(c).sub(c.position).normalize().multiplyScalar(D).add(c.position);
-    var worldPerPx = 2 * D * Math.tan(c.fov * Math.PI / 360) / H, plateH = (ph ? 96 : 116) * focus, s = plateH * worldPerPx;
+    var worldPerPx = 2 * D * Math.tan(c.fov * Math.PI / 360) / H, plateH = (ph ? 102 : 118) * focus, s = plateH * worldPerPx;
     tg.handle.position.copy(_s); tg.handle.scale.set(s, s, 1); tg.hit.position.copy(_s); tg.hit.scale.set(s, s, 1); }
 
   function setup(d) {
     clearTargets(); var k = G.k; k.shade.visible = false; k.ray.visible = false; G.run = null; G.item = d;
     var ob = d.ob || 'post', wide = d.k === 'st' || d.k === 'sq';
-    glide(frame(ob, wide), G.first ? 1 : 1000); G.first = false;
+    glide(frame(ob, wide, d), G.first ? 1 : 1000); G.first = false;
     var sunAt = d.k === 'st' ? d.start : d.k === 'sb' ? 'am' : d.sun || 'am'; if (d.k === 'sq') sunAt = 'early';
     sunTo(sunAt, 900);
     var o = OBJ[ob];
@@ -290,8 +295,8 @@
       d.opts.forEach(function (v) { var p = v === 'away' ? [ux * D, uz * D] : v === 'front' ? [-ux * D, -uz * D] : [uz * D * 0.95 + ux * 0.6, -ux * D * 0.95 + uz * 0.6]; spotTarget(v, o.x + p[0], o.z + p[1]); }); }
     if (d.k === 'st') d.notches.forEach(function (n) { stationTarget(n); });
     if (d.k === 'sl' || d.k === 'sb') { var c = frame(ob, false), ph = G.el.clientWidth < G.el.clientHeight, bx = ph ? 1.9 : 2.6, bz = o.z + (ph ? 4.6 : 4.2), cx = o.x * (ph ? 0.75 : 0.85);
-      var lab = d.k === 'sl' ? [['long', 'Long shadow'], ['short', 'Short shadow']] : [['shadow', 'Makes a shadow'], ['light', 'Lets light through']];
-      if (ph) { binTarget(lab[0][0], lab[0][1], 0, -0.36); binTarget(lab[1][0], lab[1][1], 0, -0.66); } else { binTarget(lab[0][0], lab[0][1], -0.33, -0.66); binTarget(lab[1][0], lab[1][1], 0.33, -0.66); } void c; void bx; void bz; void cx; }
+      var lab = d.k === 'sl' ? [['long', 'Long'], ['short', 'Short']] : [['shadow', 'Shadow'], ['light', 'No shadow']];   /* 9 letters at most: the words stay full size (B4: 48 px, 40 px on a phone) */
+      if (ph) { binTarget(lab[0][0], lab[0][1], 0, -0.58); binTarget(lab[1][0], lab[1][1], 0, -0.84); } else { binTarget(lab[0][0], lab[0][1], -0.34, -0.8); binTarget(lab[1][0], lab[1][1], 0.34, -0.8); } void c; void bx; void bz; void cx; }
     if (G.tg.length) G.dir.mark(d.k + ':' + ob);
   }
   /* the voice first (B5): the short line, then the targets fade in max(3 s, the line) after it starts */
@@ -379,19 +384,58 @@
 
   /* ---------- the flat version (no WebGL, or a slow Chromebook): the same court as a painted panel from above ---------- */
   function flatDraw(x, w, h) {
-    var d = G.item, cx = w / 2, cy = h * 0.66, R = Math.min(w * 0.42, h * 0.3), sc = R / 9.4, P = function (X, Z) { return [cx + X * sc, cy + Z * sc * 0.62]; };
-    var S = G.stage, pat = x.createPattern(S.tex('stone'), 'repeat'); x.save(); x.fillStyle = pat; x.beginPath(); x.ellipse(cx, cy, R, R * 0.62, 0, 0, 6.3); x.fill(); x.lineWidth = 6; x.strokeStyle = 'rgba(120,84,40,.8)'; x.stroke(); x.restore();
-    var sunN = G.run && G.run.station ? G.run.station : d ? (d.k === 'st' ? d.start : d.sun || 'am') : 'am';
-    if (sunN && sunN !== 'none') { var sp = sunPos(sunN), q = P(sp.x, sp.z - sp.y * 0.9), g = x.createRadialGradient(q[0], q[1], 2, q[0], q[1], 46); g.addColorStop(0, '#fffbe8'); g.addColorStop(0.35, '#ffd66e'); g.addColorStop(1, 'rgba(255,200,90,0)'); x.fillStyle = g; x.beginPath(); x.arc(q[0], q[1], 46, 0, 6.3); x.fill(); }
-    var o = OBJ[(d && d.ob) || 'post'], base = P(o.x, o.z);
-    if (G.run && sunN) { var s = shadowOf(sunN, o.h), e = P(o.x + s.x, o.z + s.z); x.strokeStyle = 'rgba(20,24,40,.6)'; x.lineCap = 'round'; x.lineWidth = 14; x.beginPath(); x.moveTo(base[0], base[1]); x.lineTo(e[0], e[1]); x.stroke(); }
-    var bp = x.createPattern(S.tex('brass'), 'repeat'); x.fillStyle = bp; x.beginPath(); x.arc(base[0], base[1], 12, 0, 6.3); x.fill();
-    G.flat2 = { hits: [], px: 0 };
-    (G.tg || []).forEach(function (t) { if (!G.live) return; var p = P(t.fx, t.fz), rr = Math.max(30, R * 0.12); x.fillStyle = t.state === 'mine' ? 'rgba(150,160,170,.6)' : 'rgba(255,214,110,.7)'; x.strokeStyle = 'rgba(255,240,190,1)'; x.lineWidth = 5; x.beginPath(); x.arc(p[0], p[1], rr, 0, 6.3); x.fill(); x.stroke();
-      G.flat2.hits.push({ v: t.v, x: p[0], y: p[1], r: rr }); G.flat2.px = rr * 2 / (W.devicePixelRatio || 1); });
+    var d = G.item, dpr = Math.min(W.devicePixelRatio || 1, 2), ph = w < h, sort = d && (d.k === 'sl' || d.k === 'sb'), S = G.stage;
+    var R = ph ? w * 0.47 : Math.min(w * 0.34, h * 0.42), cx = w / 2, cy = ph ? h * (sort ? 0.6 : 0.72) : h * (sort ? 0.66 : 0.76), sc = R / 9.4, Ra = R * 0.82, cyA = cy - R * 0.06;
+    var P = function (X, Z) { return [cx + X * sc, cy + Z * sc * 0.42]; }, U = function (n) { var a = rad(SUN[n]); return [cx - Math.cos(a) * Ra, cyA - Math.sin(a) * Ra * 0.66]; };
+    var minR = (ph ? 26 : 32) * dpr, f = G.run ? Math.min(1, (now() - G.run.t0) / (G.api.reduce ? 300 : 1250)) : 0;
+    /* the court: paving inside a stone rim */
+    x.save(); var pv = x.createPattern(S.tex('stone'), 'repeat'); try { if (pv.setTransform && W.DOMMatrix) pv.setTransform(new W.DOMMatrix().scale(0.3 * dpr, 0.18 * dpr)); } catch (e0) {} x.fillStyle = pv; x.beginPath(); x.ellipse(cx, cy, R, R * 0.42, 0, 0, 6.3); x.fill(); x.lineWidth = 7 * dpr; x.strokeStyle = 'rgba(110,78,40,.85)'; x.stroke(); x.restore();
+    /* the brass arc and its five beads */
+    x.save(); x.strokeStyle = '#b08a3a'; x.lineWidth = 6 * dpr; x.beginPath(); for (var a = 0; a <= 180; a += 6) { var pa = [cx - Math.cos(rad(a)) * Ra, cyA - Math.sin(rad(a)) * Ra * 0.66]; if (a) x.lineTo(pa[0], pa[1]); else x.moveTo(pa[0], pa[1]); } x.stroke();
+    Object.keys(SUN).forEach(function (n) { var q = U(n); x.fillStyle = '#8a6a2a'; x.beginPath(); x.arc(q[0], q[1], 6 * dpr, 0, 6.3); x.fill(); }); x.restore();
+    var sunN = G.run && G.run.station && SUN[G.run.station] != null ? G.run.station : d ? (d.k === 'st' ? d.start : d.k === 'sb' ? 'am' : d.k === 'sq' ? 'early' : d.sun || 'am') : 'am';
+    if (G.run && G.run.d && G.run.d.k === 'sq') { var sa = SUN.early + (SUN.late - SUN.early) * f; SUN._fly = sa; sunN = '_fly'; }
+    var ob = (d && d.ob) || 'post', o = OBJ[ob], base = P(o.x, o.z), topY = base[1] - o.h * sc * 1.1;
+    /* every thing in the court, far ones first; the one he is asked about wears a soft gold glow */
+    var order = Object.keys(OBJ).sort(function (a2, b2) { return OBJ[a2].z - OBJ[b2].z; });
+    var shadowNow = function () { if (!G.run || !(sunN in SUN) || (d && d.k === 'sb' && !BLOCKS[ob])) return null; var s = shadowOf(sunN, o.h, ob === 'tree' ? 6.6 : 6.2), e = P(o.x + s.x * f, o.z + s.z * f); return e; };
+    var e = shadowNow(); if (e) { x.save(); x.strokeStyle = 'rgba(20,26,42,.72)'; x.lineCap = 'round'; x.lineWidth = (ob === 'tree' ? 22 : ob === 'fence' || ob === 'cart' ? 18 : 11) * dpr; x.beginPath(); x.moveTo(base[0], base[1]); x.lineTo(e[0], e[1]); x.stroke(); x.restore(); }
+    order.forEach(function (k) { var q = OBJ[k], b = P(q.x, q.z), H = q.h * sc * 1.1, u = sc;
+      if (k === ob && d && d.k !== 'sq') { var gl = x.createRadialGradient(b[0], b[1] - H / 2, 4, b[0], b[1] - H / 2, Math.max(40 * dpr, H)); gl.addColorStop(0, 'rgba(255,226,140,.55)'); gl.addColorStop(1, 'rgba(255,226,140,0)'); x.fillStyle = gl; x.beginPath(); x.arc(b[0], b[1] - H / 2, Math.max(40 * dpr, H), 0, 6.3); x.fill(); }
+      x.save();
+      if (k === 'post') { x.fillStyle = '#9a7b3a'; x.beginPath(); x.ellipse(b[0], b[1], u * 0.9, u * 0.38, 0, 0, 6.3); x.fill(); x.fillStyle = '#5a4020'; x.fillRect(b[0] - u * 0.09, b[1] - H, u * 0.18, H); x.fillStyle = '#c9a24a'; x.beginPath(); x.arc(b[0], b[1] - H, u * 0.16, 0, 6.3); x.fill(); }
+      else if (k === 'tree') { x.fillStyle = '#4a3020'; x.fillRect(b[0] - u * 0.25, b[1] - H * 0.55, u * 0.5, H * 0.55); x.fillStyle = x.createPattern(S.tex('meadow'), 'repeat'); x.beginPath(); x.ellipse(b[0], b[1] - H * 0.72, u * 1.5, H * 0.34, 0, 0, 6.3); x.fill(); x.fillStyle = 'rgba(30,80,30,.55)'; x.fill(); x.fillStyle = '#c0392b'; [[-0.6, -0.7], [0.5, -0.8], [0.1, -0.6]].forEach(function (ap) { x.beginPath(); x.arc(b[0] + ap[0] * u, b[1] + ap[1] * H, u * 0.12, 0, 6.3); x.fill(); }); }
+      else if (k === 'fence') { x.fillStyle = '#6b4424'; for (var i = 0; i < 7; i++) x.fillRect(b[0] - u * 1.4 + i * u * 0.4, b[1] - H, u * 0.36, H); }
+      else if (k === 'window') { x.strokeStyle = '#3b2a1a'; x.lineWidth = u * 0.14; x.strokeRect(b[0] - u * 0.8, b[1] - H, u * 1.6, H * 0.8); x.fillStyle = 'rgba(200,230,255,.35)'; x.fillRect(b[0] - u * 0.8, b[1] - H, u * 1.6, H * 0.8); x.fillRect(b[0] - u * 0.07, b[1] - H * 0.2, u * 0.14, H * 0.2); }
+      else if (k === 'cart') { x.fillStyle = '#7a4a26'; x.fillRect(b[0] - u * 0.9, b[1] - H, u * 1.8, H * 0.6); x.fillStyle = '#3a2614'; x.beginPath(); x.arc(b[0] - u * 0.4, b[1] - H * 0.3, u * 0.32, 0, 6.3); x.arc(b[0] + u * 0.5, b[1] - H * 0.3, u * 0.32, 0, 6.3); x.fill(); }
+      else if (k === 'boy') { if (G.boyIm && G.boyIm.complete) { var bh = H * 1.05, bw = bh * G.boyIm.width / Math.max(1, G.boyIm.height); x.drawImage(G.boyIm, b[0] - bw / 2, b[1] - bh, bw, bh); } }
+      else if (k === 'air') { x.strokeStyle = '#b08a3a'; x.lineWidth = u * 0.1; x.beginPath(); x.arc(b[0], b[1] - u * 1.3, u * 0.6, 0, 6.3); x.stroke(); x.fillStyle = '#b08a3a'; x.fillRect(b[0] - u * 0.05, b[1] - u * 0.7, u * 0.1, u * 0.7); }
+      x.restore(); });
+    /* the sun, and in a run the ray that grazes the top of the thing to the tip of its shadow */
+    if (sunN in SUN) { var q = U(sunN), g = x.createRadialGradient(q[0], q[1], 2, q[0], q[1], 34 * dpr); g.addColorStop(0, '#fffbe8'); g.addColorStop(0.45, '#ffd66e'); g.addColorStop(1, 'rgba(255,200,90,0)'); x.fillStyle = g; x.beginPath(); x.arc(q[0], q[1], 34 * dpr, 0, 6.3); x.fill();
+      if (e && f > 0.2 && o.h > 0) { x.save(); x.strokeStyle = 'rgba(255,246,200,.9)'; x.lineWidth = 3 * dpr; x.beginPath(); x.moveTo(q[0], q[1]); x.lineTo(base[0], topY); x.lineTo(e[0], e[1]); x.stroke(); x.restore(); } }
+    if (SUN._fly != null) delete SUN._fly;
+    /* the targets: gold while live, the right one bright and his pick grey after a miss */
+    G.flat2 = { hits: [], px: 0 }; var show = G.live || G.run; if (!show || !d) return;
+    var col = function (t) { return t.state === 'mine' ? 'rgba(150,160,170,.75)' : t.state === 'off' ? 'rgba(255,214,110,.25)' : t.state === 'truth' || t.state === 'right' ? 'rgba(255,226,120,.95)' : 'rgba(255,214,110,.75)'; };
+    var ring = function (t, X, Y, r) { x.save(); x.fillStyle = col(t); x.strokeStyle = 'rgba(255,244,205,1)'; x.lineWidth = 4 * dpr; x.beginPath(); x.arc(X, Y, r, 0, 6.3); x.fill(); x.stroke(); x.restore(); G.flat2.hits.push({ v: t.v, x: X, y: Y, r: r }); };
+    G.tg.forEach(function (t) {
+      if (d.k === 'pr') { var s = t.v === 'none' ? { x: 0, z: 0 } : shadowOf(MAKER[t.v], o.h, ob === 'tree' ? 6.6 : 6.2), tp = P(o.x + s.x, o.z + s.z); x.save(); x.strokeStyle = col(t); x.lineCap = 'round'; x.lineWidth = 9 * dpr; x.beginPath(); x.moveTo(base[0], base[1]); x.lineTo(tp[0], tp[1]); x.stroke(); x.restore(); ring(t, tp[0], tp[1], minR); }
+      else if (d.k === 'sp') { var sv = sunVec(d.sun), hz = Math.sqrt(sv.x * sv.x + sv.z * sv.z), ux = -sv.x / hz, uz = -sv.z / hz, D = 2.6, pp = t.v === 'away' ? [ux * D, uz * D] : t.v === 'front' ? [-ux * D, -uz * D] : [uz * D * 0.95 + ux * 0.6, -ux * D * 0.95 + uz * 0.6], sp2 = P(o.x + pp[0], o.z + pp[1]); ring(t, sp2[0], sp2[1], minR); }
+      else if (d.k === 'st') { var st = U(t.v); ring(t, st[0], st[1], minR); }
+      else if (sort) { var fs = (ph ? 40 : 48) * dpr, lab = { long: 'Long', short: 'Short', shadow: 'Shadow', light: 'No shadow' }[t.v], i2 = d.k === 'sl' ? ['long', 'short'].indexOf(t.v) : ['shadow', 'light'].indexOf(t.v);
+        x.save(); x.font = '700 ' + fs + "px 'Inter','Trebuchet MS',sans-serif"; var tw = x.measureText(lab).width, bw2 = tw + 56 * dpr, bh2 = fs * 1.8, bx2 = ph ? cx : cx + (i2 ? 1 : -1) * w * 0.2, by2 = ph ? h - (i2 ? 1 : 2.15) * (bh2 + 10 * dpr) + bh2 / 2 - 8 * dpr : h * 0.9;
+        x.fillStyle = x.createPattern(S.tex('plaster'), 'repeat'); x.fillRect(bx2 - bw2 / 2, by2 - bh2 / 2, bw2, bh2); x.fillStyle = col(t); x.globalAlpha = 0.35; x.fillRect(bx2 - bw2 / 2, by2 - bh2 / 2, bw2, bh2); x.globalAlpha = 1; x.lineWidth = 6 * dpr; x.strokeStyle = t.state === 'mine' ? '#8a929a' : '#7a5020'; x.strokeRect(bx2 - bw2 / 2, by2 - bh2 / 2, bw2, bh2);
+        x.fillStyle = '#2a1606'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(lab, bx2, by2); x.restore();
+        G.flat2.hits.push({ v: t.v, x: bx2, y: by2, r: Math.max(bw2, bh2) / 2, box: [bx2 - bw2 / 2, by2 - bh2 / 2, bw2, bh2] }); G.flat2.text = fs / dpr; }
+    });
+    G.flat2.px = sort ? G.flat2.text : minR * 2 / dpr;
   }
-  function flatTap(e) { var r = G.el.getBoundingClientRect(), dpr = Math.min(W.devicePixelRatio || 1, 2), X = (e.clientX - r.left) * dpr, Y = (e.clientY - r.top) * dpr; (G.flat2 ? G.flat2.hits : []).some(function (h) { if ((X - h.x) * (X - h.x) + (Y - h.y) * (Y - h.y) <= h.r * h.r) { G.api.answer(h.v); return true; } return false; }); }
-  function flatSetup(d) { G.tg = targetsOf(d).map(function (t, i, all) { var n = all.length, ang = Math.PI * (0.15 + 0.7 * i / Math.max(1, n - 1)); return { v: t.v, name: t.name, fx: Math.cos(ang) * 6.5 - 0, fz: Math.sin(ang) * 3 + 2, state: '', parts: [], hit: null }; }); }
+  function flatTap(e) { var r = G.el.getBoundingClientRect(), dpr = Math.min(W.devicePixelRatio || 1, 2), X = (e.clientX - r.left) * dpr, Y = (e.clientY - r.top) * dpr;
+    (G.flat2 ? G.flat2.hits : []).some(function (h) { var inn = h.box ? X >= h.box[0] && X <= h.box[0] + h.box[2] && Y >= h.box[1] && Y <= h.box[1] + h.box[3] : (X - h.x) * (X - h.x) + (Y - h.y) * (Y - h.y) <= h.r * h.r; if (inn) { G.api.answer(h.v); return true; } return false; }); }
+  function flatSetup(d) { G.tg = targetsOf(d).map(function (t) { return { v: t.v, name: t.name, state: '', parts: [], hit: null }; });
+    if (!G.boyIm) { G.boyIm = new Image(); G.boyIm.onload = function () { if (G && G.stage && G.stage.flat) G.stage.paint(); }; G.boyIm.src = '/pics/game-boy-flat.webp'; } }
+  function flatRun() { var t0 = now(), step = function () { if (!G || !G.stage || !G.stage.flat || !G.run) return; G.stage.paint(); if (now() - t0 < 1400) setTimeout(step, 70); }; step(); }   /* about 14 frames a second for the run only: light on a slow Chromebook */
 
   /* ---------- the core's hooks ---------- */
   function mount(el, api) {
@@ -400,7 +444,7 @@
     el.addEventListener('pointerdown', onTap);
     W.TLStage.make(el, { mood: 'day', fov: 50, reduce: api.reduce, shadows: false, flat: api.flat, ground: 'meadow', onSlow: function () { if (!W.TLGARDEN_KEEP3D) goFlat(); } }).then(function (S) {
       if (G !== g0) { S.destroy(); return; } G.stage = S;
-      if (S.flat) { S.frame = flatDraw; S.start(); if (G.item) { flatSetup(G.item); } return; }
+      if (S.flat) { S.frame = flatDraw; S.start(); if (G.pending) { var p0 = G.pending; G.pending = null; itemIn(p0); } return; }
       S.scene.fog = new S.THREE.Fog('#d6e4ee', 60, 560); G.k = build(S); placeSun(G.sunA); var f = frame('post', true); S.camera.position.set(f.p[0], f.p[1], f.p[2]); G.look = f.l.slice(); S.camera.fov = f.fov; S.camera.updateProjectionMatrix();
       S.onFrame(tick); S.start(); if (G.pending) { var p = G.pending; G.pending = null; itemIn(p); }
     });
@@ -410,7 +454,8 @@
   function itemIn(it) {
     if (!G) return; var d = it.d; G.idle = false; G.lastAns = G.lastAns || 0;
     if (!G.stage) { G.pending = it; return; }
-    if (G.stage.flat) { G.item = d; flatSetup(d); G.live = false; G.run = null; var hold0 = holdMs(); setTimeout(function () { if (!G || G.item !== d) return; speakAndShow(d); setTimeout(function () { if (G && G.item === d) { G.live = true; G.stage.paint(); } }, Math.max(0, G.liveAt - now())); }, hold0); G.stage.paint(); return; }
+    if (G.stage.flat) { var left0 = G.run ? Math.max(0, (G.api.reduce ? 300 : 1250) + 250 - (now() - G.run.t0)) : 0; G.live = false;   /* the run plays to its end first, as in 3D */
+      setTimeout(function () { if (!G || !G.stage) return; G.item = d; flatSetup(d); G.run = null; G.stage.paint(); var hold0 = holdMs(); setTimeout(function () { if (!G || G.item !== d) return; speakAndShow(d); setTimeout(function () { if (G && G.item === d) { G.live = true; G.stage.paint(); } }, Math.max(0, G.liveAt - now())); }, hold0); }, left0); return; }
     var hold = holdMs(), runLeft = G.run ? Math.max(0, (G.api.reduce ? 300 : 1250) + 250 - (now() - G.run.t0)) : 0;
     G.liveAt = 0; G.live = false;
     /* the world holds the next voice until the run's main beat (about 0.8 s after a right answer); after a miss it starts at once */
@@ -422,7 +467,7 @@
     if (!G) return; var d = res.item.d, pick = ''; try { pick = String(W.TLGAME.state().round.typed); } catch (e) {}
     G.lastAns = now(); G.lastOk = !!res.ok; G.streak = res.ok ? res.streak : 0; G.live = false;
     if (G.stage && !G.stage.flat) runFor(d, pick, !!res.ok);
-    else if (G.stage && G.stage.flat) { G.run = { station: d.k === 'st' ? pick : d.k === 'sq' ? 'late' : d.k === 'sb' ? 'am' : d.sun, t0: now(), d: d }; (G.tg || []).forEach(function (t) { t.state = t.v === pick ? (res.ok ? 'right' : 'mine') : ''; }); G.live = true; G.stage.paint(); G.live = false; }
+    else if (G.stage && G.stage.flat) { var right0 = answer('A2', d); G.run = { station: d.k === 'st' ? pick : d.k === 'sq' ? 'late' : d.k === 'sb' ? 'am' : d.sun, t0: now(), d: d }; (G.tg || []).forEach(function (t) { t.state = t.v === pick ? (res.ok ? 'right' : 'mine') : (!res.ok && t.v === right0 ? 'truth' : 'off'); }); flatRun(); }
     if (!res.ok && W.TLVoice) setTimeout(function () { if (G) W.TLVoice.say(why(d), { q: true }); }, 100);   /* the why line, from 0.1 s, at most 4 words (about 2 s): it ends before the core's 2.2 s advance */
   }
 
