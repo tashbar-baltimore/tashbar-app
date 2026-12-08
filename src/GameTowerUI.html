@@ -211,7 +211,8 @@
     var S = window.TLGAME.state(); if (!S || !S.view) return '';
     var cur = lvObj(sum.cur || S.view.cur); if (!cur) return 'Next time: keep every key bright.';
     var ch = (S.view.chapters || []).filter(function (c) { return c.id === cur.ch; })[0];
-    if (cur.id === sum.lv) return 'Next time: ' + cur.name + ' again, to make this door strong.';
+    var all = sum.stars && sum.stars.length && sum.stars.every(Boolean);
+    if (cur.id === sum.lv) return all ? 'Strong door! One more strong round on another day makes ' + cur.name + ' yours for good.' : 'Next time: ' + cur.name + ' again, to make this door strong.';
     return 'Next time: ' + cur.name + (ch ? ', in ' + ch.name : '') + '.';
   }
   function endLines(sum) {
