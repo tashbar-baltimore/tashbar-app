@@ -193,6 +193,9 @@
         Object.keys(rings).forEach(function (k) { var v = rings[k].userData.v, isKey = k.indexOf('key:') === 0; rings[k].visible = o !== 'head' && t.indexOf(v) >= 0 && (isKey ? L === 'keymap' : L === 'valley'); });
         Object.keys(arrows).forEach(function (d) { arrows[d].userData.on = o === 'head' && t.indexOf(d) >= 0; arrows[d].visible = L !== 'ring'; plates['dir' + d].visible = L !== 'ring' && d === 'N'; });
         setRing(L === 'ring' ? targets(it) : []);
+        var fm = /You face (north|east|south|west)/.exec(String(it.d[1] || '')), fd = fm ? fm[1].charAt(0).toUpperCase() : '';   /* turns: the glider waits at the school, nose the way he faces */
+        if (fd) { home.set(0, 7, 0); gl.rotation.y = Math.atan2(-ARROW[fd][0], -ARROW[fd][1]); } else { home.set(-13, 4, 12); gl.rotation.y = 0; }
+        if (!flight) gl.position.copy(home);
         if (!V.reduce) { swayN++; sway.tx = [0, 5, -5, 3, -3][swayN % 5]; sway.tz = [0, -3, 2, -2, 3][swayN % 5]; }
         if (V.keyCard) V.keyCard.style.display = L === 'keymap' ? '' : 'none';
       },
