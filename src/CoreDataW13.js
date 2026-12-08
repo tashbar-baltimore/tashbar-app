@@ -55,7 +55,11 @@ CORE_SKILLS.W13 = [
   ["WRIT.PARA.L04.10", "Introduce the Topic", "Open an opinion piece by naming the topic and stating his opinion", { after: "WRIT.ESSAY.L04.02", std: "W.3.1a", file: "CoreDataW13H6", min: 7 }],
   ["WRIT.PARA.L04.11", "Reasons That Support", "Give reasons that really support the opinion", { after: "WRIT.PARA.L04.10", std: "W.3.1b", file: "CoreDataW13H6", min: 7 }],
   ["WRIT.PARA.L04.12", "Linking Words", "Link opinion and reasons with because, therefore, since and for example", { after: "WRIT.PARA.L04.11", std: "W.3.1c", file: "CoreDataW13H6", min: 7 }],
-  ["WRIT.PARA.L04.13", "Concluding Statement", "End an opinion piece with a strong concluding statement", { after: "WRIT.PARA.L04.12", std: "W.3.1d", file: "CoreDataW13H6", min: 7 }]
+  ["WRIT.PARA.L04.13", "Concluding Statement", "End an opinion piece with a strong concluding statement", { after: "WRIT.PARA.L04.12", std: "W.3.1d", file: "CoreDataW13H6", min: 7 }],
+  ["WRIT.ESSAY.L03.02", "WWW Story Plan", "Plan a story with W-W-W, What 2, How 2", { before: "WRIT.PARA.L03.03", std: "W.2.3", file: "CoreDataW137", min: 8 }],
+  ["WRIT.PARA.L03.07", "Actions and Thoughts", "Tell what the character did, thought and felt", { after: "WRIT.PARA.L03.03", std: "W.2.3", file: "CoreDataW137", min: 7 }],
+  ["WRIT.PARA.L03.08", "Time-Order Words", "Move the story along with time-order words", { after: "WRIT.PARA.L03.07", std: "W.2.3", file: "CoreDataW137", min: 7 }],
+  ["WRIT.PARA.L03.09", "Story Ending", "End with how the problem was solved and how he felt", { after: "WRIT.PARA.L03.08", std: "W.2.3", file: "CoreDataW137", min: 7 }]
 ];
 
 /* W13 helper data files with no skill rows of their own (they load with the boy's page): Grade 2-3 quick writes. */
