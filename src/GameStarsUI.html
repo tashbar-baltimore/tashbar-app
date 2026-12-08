@@ -316,10 +316,10 @@
   /* a little row of lamps in the sky, just below the six days (right to left for Hebrew words: the first word on the right) */
   /* review 2: the lamps wrap into rows (3 a row on a phone, 5 on a Chromebook) in reading order, and Done sits on its own line below */
   function lampRow(list, he) {   /* review 2-3: lamps pack into rows by the real width of their names (reading order; Done alone below), so no two names touch */
-    var P = px(), ppd = innerHeight / 55, maxW = innerWidth - (small() ? 40 : 200), gap = small() ? 46 : 28,   /* review 14: phone lamps keep a clear gap even when the view zooms out to fit */ dn = list.filter(function (L) { return L.done; }), ws = list.filter(function (L) { return !L.done; }), rows = [], cur = [], cw = 0;
+    var P = px(), ppd = innerHeight / 55, maxW = innerWidth - (small() ? 20 : 200), gap = small() ? 30 : 28,   /* review 14: three short words to a phone row, so the rows fit under a tall card without the view zooming out (zooming out pushed them together) */ dn = list.filter(function (L) { return L.done; }), ws = list.filter(function (L) { return !L.done; }), rows = [], cur = [], cw = 0;
     if (he) ws = ws.slice().reverse();
     ws.forEach(function (L) { var w0 = boxW(L.text, P, L.he); L.lh = Math.max(22, Math.min(P, P * maxW / w0)); var w = Math.max(boxW(L.text, L.lh, L.he), 56);   /* review 4: a long step shrinks to fit the screen */ if (cur.length && (cw + gap + w > maxW || cur.length >= (small() ? 3 : 5))) { rows.push(cur); cur = []; cw = 0; } cur.push([L, w]); cw += (cur.length > 1 ? gap : 0) + w; });
-    if (cur.length) rows.push(cur); var out = [], dy = (P * 1.5 + 44) / ppd;
+    if (cur.length) rows.push(cur); var out = [], dy = (P * 1.5 + (small() ? 30 : 44)) / ppd;
     rows.forEach(function (row, r) { var tot = row.reduce(function (a, q) { return a + q[1]; }, 0) + gap * (row.length - 1), x = -tot / 2, alt = 24 - r * dy;
       (he ? row.slice().reverse() : row).forEach(function (q) { q[0].az = -2 + (x + q[1] / 2) / ppd / Math.cos(D2R(alt)); q[0].alt = alt; x += q[1] + gap; out.push(q[0]); }); });
     dn.forEach(function (L) { L.az = -2; L.alt = 24 - rows.length * dy; out.push(L); }); V.lampList = out; }
