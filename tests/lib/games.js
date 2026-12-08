@@ -333,6 +333,10 @@ async function page(pg) {
             const mapTxt = Q('#tlg .tlg-panel').innerText;
             if (!/^Open: /.test(Q('#tlg [data-tlg="play"]').textContent.trim()) || /bridge|stone/i.test(mapTxt) || !/20 locks open the door/.test(mapTxt)) bad('choices: the map must use the game\'s own words (got "' + mapTxt.replace(/\s+/g, ' ').slice(0, 160) + '")');
             tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+            { const pd = Q('#tlg .tlg-keys'), cs = pd ? pd.querySelectorAll('.tlg-c') : [];   /* 3 short tiles in two columns: the third sits centred, never beside an empty cell */
+              if (pd && cs.length === 3) { pd.classList.remove('tlg-long'); const a0 = pd.getBoundingClientRect(), a3 = cs[2].getBoundingClientRect(), mid = (a0.left + a0.right) / 2, m3 = (a3.left + a3.right) / 2;
+                if (Math.abs(mid - m3) > 4 || a3.width < 40) bad('choices: with 3 tiles in two columns the third must sit centred (pad middle ' + Math.round(mid) + ', tile middle ' + Math.round(m3) + ')');
+                pd.classList.add('tlg-long'); } else bad('choices: expected 3 key tiles'); }
             const tiles = document.querySelectorAll('#tlg .tlg-keys [data-tlg="c"]').length;
             if (tiles !== 3 || Q('#tlg [data-tlg="k"]')) bad('choices: the play screen shows the 3 key tiles and no number pad (got ' + tiles + ' tiles)');
             if (!Q('#tlg .tlg-q.long b') || !Q('#tlg .tlg-tag') || !/Locks 0 of 20/.test(Q('#tlg .tlg-top').innerText)) bad('choices: the card draws the game\'s html, its tag, and "Locks 0 of 20"');
