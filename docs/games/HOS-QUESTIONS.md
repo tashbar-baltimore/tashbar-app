@@ -15,3 +15,6 @@ The games coordinator copies every "HOS QUESTION:" line from game pull requests 
 | 2026-12-03 | #1287 (The Word Tower, live) | The guide here is "Reb Shimon, the Keeper"; The Sky Bridges uses Reb Ezra. Should every game share one guide? | 2026-12-03: "every game should have their own guide." |
 | 2026-12-03 | #1321 (The Word Tower doors, in tests) | Context clues stay a lesson (GAME-PLAN section 3). Keep them out of The Word Tower, or give them a door into it? | |
 | 2026-12-03 | #1326 (The Case Files art order) | Please send order GAME-E4-1 to the image account. | Sent by the games coordinator 2026-12-03 12:45 UTC; nothing for the HoS to do. |
+| 2026-12-03 | #925 (Midbar Dash, on hold) | The recordings (272 clips, list emailed 2026-12-03): when can they be made, or may another rebbe with the same havara record them? Worlds 1-4 stay "Coming soon" until then. | |
+| 2026-12-03 | #925 (Midbar Dash, on hold) | Midbar Dash is a painted 2D world. Does it keep its look whatever the shared game look (G-KIT, Look A) is? | |
+| 2026-12-03 | #925 (Midbar Dash, on hold) | Chumash words: World 6 of Midbar Dash, or The Star Chart (row G-K2)? | |

@@ -17,25 +17,42 @@ function inline(t, link) {
   t = t.replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/(^|[^*\w])\*([^*\n]+)\*(?!\w)/g, '$1<i>$2</i>').replace(/(^|\W)_([^_\n]+)_(?!\w)/g, '$1<i>$2</i>');
   return t;
 }
-/* direction of a line by its letters, not its first word: an English line that starts with a Hebrew name stays left to right */
-function dir(t) { const he = (String(t).match(/[\u0590-\u05FF]/g) || []).length, en = (String(t).match(/[A-Za-z]/g) || []).length; return en > he ? 'ltr' : he ? 'rtl' : 'auto'; }
+/* Code Aleph is an English reader. Mixed blocks follow the authored English
+   reading order even if they start with a pointed Hebrew word. Pure Hebrew
+   blocks (including numeric references) keep their natural right-to-left base.
+   Inspect rendered text only: markdown URLs and escaped punctuation aren't words. */
+const HTML_TAG = /(<[^>]+>)/g;
+const HE_RUNE = '[\\u0591-\\u05C7\\u05D0-\\u05EA\\u05EF-\\u05F4\\uFB1D-\\uFB4F]';
+const HE_RUN = new RegExp(HE_RUNE + '+(?:[ \\t\\u00A0]+' + HE_RUNE + '+)*', 'g');
+const HEBREW = /[\u05D0-\u05EA\u05EF-\u05F2\uFB1D-\uFB4F]/;
+const LATIN = /\p{Script=Latin}/u;
+function textOf(t) { return t.split(HTML_TAG).filter((_,i) => i%2===0).join('').replace(/&(?:#\d+|#x[\da-f]+|[a-z][a-z\d]*);/gi, ''); }
+function isolateHebrew(t) {
+  return t.split(HTML_TAG).map((s, i) => i%2 ? s : s.replace(HE_RUN, w => HEBREW.test(w) ? '<bdi dir="rtl" lang="he">' + w + '</bdi>' : w)).join('');
+}
+function textBlock(tag, t, link) {
+  const h = inline(t, link), plain = textOf(h);
+  if (!HEBREW.test(plain)) return '<' + tag + ' dir="' + (LATIN.test(plain) ? 'ltr' : 'auto') + '">' + h + '</' + tag + '>';
+  if (!LATIN.test(plain)) return '<' + tag + ' dir="rtl" lang="he">' + h + '</' + tag + '>';
+  return '<' + tag + ' dir="ltr">' + isolateHebrew(h) + '</' + tag + '>';
+}
 /* a small Markdown reader: headings, paragraphs, lists, tables, quotes, rules, pictures, links */
 function md2html(md, link) {
   const L = md.replace(/\r/g, '').split('\n'), out = []; let i = 0;
   const para = [];
-  const flush = () => { if (para.length) { out.push('<p dir="' + dir(para.join(' ')) + '">' + inline(para.join(' '), link) + '</p>'); para.length = 0; } };
+  const flush = () => { if (para.length) { out.push(textBlock('p', para.join(' '), link)); para.length = 0; } };
   while (i < L.length) { const l = L[i];
     if (!l.trim()) { flush(); i++; continue; }
     let m;
-    if ((m = /^(#{1,6})\s+(.*)$/.exec(l))) { flush(); const n = Math.min(6, m[1].length + 1); out.push('<h' + n + ' dir="' + dir(m[2]) + '">' + inline(m[2], link) + '</h' + n + '>'); i++; continue; }
+    if ((m = /^(#{1,6})\s+(.*)$/.exec(l))) { flush(); const n = Math.min(6, m[1].length + 1); out.push(textBlock('h' + n, m[2], link)); i++; continue; }
     if (/^(-{3,}|\*{3,})\s*$/.test(l)) { flush(); out.push('<hr>'); i++; continue; }
     if (/^\|/.test(l) && i + 1 < L.length && /^\|?\s*:?-{2,}/.test(L[i + 1])) { flush(); const row = s => s.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
       const head = row(l); i += 2; const rows = []; while (i < L.length && /^\|/.test(L[i])) rows.push(row(L[i++]));
-      out.push('<div class="tw"><table><thead><tr>' + head.map(c => '<th dir="' + dir(c) + '">' + inline(c, link) + '</th>').join('') + '</tr></thead><tbody>' + rows.map(r => '<tr>' + r.map(c => '<td dir="' + dir(c) + '">' + inline(c, link) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>'); continue; }
+      out.push('<div class="tw"><table><thead><tr>' + head.map(c => textBlock('th', c, link)).join('') + '</tr></thead><tbody>' + rows.map(r => '<tr>' + r.map(c => textBlock('td', c, link)).join('') + '</tr>').join('') + '</tbody></table></div>'); continue; }
     if (/^>\s?/.test(l)) { flush(); const q = []; while (i < L.length && /^>\s?/.test(L[i])) q.push(L[i++].replace(/^>\s?/, '')); out.push('<blockquote>' + md2html(q.join('\n'), link) + '</blockquote>'); continue; }
     if (/^\s*([-*+]|\d+[.)])\s+/.test(l)) { flush(); const ord = /^\s*\d/.test(l), items = [];
       while (i < L.length && (/^\s*([-*+]|\d+[.)])\s+/.test(L[i]) || (/^\s{2,}\S/.test(L[i]) && items.length))) { if (/^\s*([-*+]|\d+[.)])\s+/.test(L[i])) items.push(L[i].replace(/^\s*([-*+]|\d+[.)])\s+/, '')); else items[items.length - 1] += ' ' + L[i].trim(); i++; }
-      out.push('<' + (ord ? 'ol' : 'ul') + '>' + items.map(t => '<li dir="' + dir(t) + '">' + inline(t, link) + '</li>').join('') + '</' + (ord ? 'ol' : 'ul') + '>'); continue; }
+      out.push('<' + (ord ? 'ol' : 'ul') + '>' + items.map(t => textBlock('li', t, link)).join('') + '</' + (ord ? 'ol' : 'ul') + '>'); continue; }
     para.push(l.trim()); i++; }
   flush(); return out.join('\n');
 }
@@ -80,7 +97,7 @@ function build(SRC, OUT) {
   const pages = [];
   const render = (f, crumb) => { const { meta, body } = front(rd(f)), t = (meta.title || (/^#\s+(.+)/m.exec(body) || [])[1] || path.basename(f, '.md')).replace(/^["']|["']$/g, '');
     const depth = f.split('/').length - 1; let words = '';
-    if (meta.new_words) words = '<p class="meta">New words: <span class="he">' + esc(meta.new_words.replace(/^\[|\]$/g, '')) + '</span></p>';
+    if (meta.new_words) words = '<p class="meta">New words: <span class="he">' + isolateHebrew(esc(meta.new_words.replace(/^\[|\]$/g, ''))) + '</span></p>';
     const o = path.join(OUT, f.replace(/\.md$/i, '.html')); fs.mkdirSync(path.dirname(o), { recursive: true });
     pages.push({ f, t, o, depth, crumb, html: (meta.chapter ? '' : '') + '<h1 dir="auto">' + esc(t) + '</h1>' + (meta.chapter ? '<p class="meta">Book ' + esc(meta.book) + ' · Chapter ' + esc(meta.chapter) + '</p>' : '') + words + md2html(body.replace(/^#\s+.+\n/, ''), linker(f)) });
     return { t, meta }; };
@@ -99,7 +116,7 @@ function build(SRC, OUT) {
   /* the word list as one searchable page */
   if (ex('words/core.csv')) { const rows = rd('words/core.csv').trim().split('\n').map(l => { const o = []; let c = '', q = false; for (const ch of l) { if (ch === '"') q = !q; else if (ch === ',' && !q) { o.push(c); c = ''; } else c += ch; } o.push(c); return o; });
     const H = rows.shift(), ix = k => H.indexOf(k), body = '<h1>The word list</h1><p class="meta">' + rows.length + ' words, in teaching order.</p><input class="q" id="q" placeholder="Find a word (Hebrew or English)" aria-label="Find a word"><div class="tw"><table id="t"><thead><tr><th>Level</th><th>Hebrew</th><th>Root</th><th>English</th><th>Kind</th><th>Times in Tanach</th></tr></thead><tbody>'
-      + rows.map(r => '<tr><td>' + esc(r[ix('level')]) + '</td><td class="he" dir="rtl">' + esc(r[ix('hebrew')]) + '</td><td class="he" dir="rtl">' + esc(r[ix('root')]) + '</td><td>' + esc(r[ix('english')]) + '</td><td>' + esc(r[ix('pos')]) + '</td><td>' + esc(r[ix('tanach_count')]) + '</td></tr>').join('') + '</tbody></table></div>'
+      + rows.map(r => '<tr><td>' + esc(r[ix('level')]) + '</td><td class="he" dir="rtl" lang="he">' + esc(r[ix('hebrew')]) + '</td><td class="he" dir="rtl" lang="he">' + esc(r[ix('root')]) + '</td><td>' + isolateHebrew(esc(r[ix('english')])) + '</td><td>' + esc(r[ix('pos')]) + '</td><td>' + esc(r[ix('tanach_count')]) + '</td></tr>').join('') + '</tbody></table></div>'
       + '<script>document.getElementById("q").oninput=function(){var v=this.value.toLowerCase();[].forEach.call(document.querySelectorAll("#t tbody tr"),function(r){r.style.display=r.textContent.toLowerCase().indexOf(v)<0?"none":"";});};</script>';
     fs.mkdirSync(path.join(OUT, 'words'), { recursive: true }); fs.writeFileSync(path.join(OUT, 'words', 'list.html'), page('The word list', 'Words', body, 1)); }
   /* write every page, with Previous / Next in a book */
