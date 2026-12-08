@@ -461,7 +461,8 @@ async function page(pg) {
           /* 3b5. FILL, STEP, SLIDE and CENTS (G-E1X, docs/games/CORE-API.md): fill and step set a value step by step (four step keys, the arrow
              keys, Enter); slide moves the load of digits along the place-value arm, zero tiles filling the empty columns (5640, 0.564); cents lays
              out coins and the tray shows only the cents laid out. While he works, his value never shows in the question; a miss names what he set */
-          const HK = d => d[0] % 4, HA = d => HK(d) === 0 ? String(((d[0] * 7 + d[1]) % 100) / 100) : HK(d) === 1 ? String((d[0] + d[1]) % 21 - 10) : HK(d) === 2 ? (((d[0] + d[1]) % 2) ? '5640' : '5.64') : String((d[0] * 11 + d[1]) % 60 + 3);
+          const HKM = new Map(); let hkn = 0; const HK = d => { const k = JSON.stringify(d); if (!HKM.has(k)) HKM.set(k, hkn++ % 4); return HKM.get(k); };   /* each new item gets the next of the four moves, so every round meets all four */
+          const HA = d => HK(d) === 0 ? String(((d[0] * 7 + d[1]) % 100) / 100) : HK(d) === 1 ? String((d[0] + d[1]) % 21 - 10) : HK(d) === 2 ? (((d[0] + d[1]) % 2) ? '5640' : '5.64') : String((d[0] * 11 + d[1]) % 60 + 3);
           TLGAME.register({ id: 'harbourtest', name: 'Harbour test', answer: (lv, d) => HA(d), inputFor: it => ['fill', 'step', 'slide', 'cents'][HK(it.d)],
             fill: () => ({ min: 0, max: 1, step: 0.01, marks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(t => ({ at: t / 10, label: t === 10 ? '1' : '0.' + t })) }),
             step: () => ({ min: -15, max: 15, step: 1, start: 0, big: 5, marks: [-15, -10, -5, 0, 5, 10, 15].map(t => ({ at: t, label: String(t) })) }),
@@ -620,13 +621,21 @@ async function harbourPage(pg) {
   const fs = require('fs'), path = require('path'), fails = [], view = harbourView();
   /* the page's own answer for EVERY item of every level is the server's (the page marks right and wrong as he plays; a wrong op would mark right answers wrong) */
   { let reg = null; const src = fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'GameHarbourUI.html'), 'utf8').replace(/^\s*<script>/, '').replace(/<\/script>\s*$/, '');
-    const ctx = { window: { TLGAME: { has: () => false, register: o => { reg = o; } } }, setInterval: () => 0, document: {}, Math, Number, String, JSON };
+    const ctx = { window: { TLGAME: { has: () => false, register: o => { reg = o; }, state: () => null } }, setInterval: () => 0, document: {}, Math, Number, String, JSON };
     try { vm.runInNewContext(src, ctx); } catch (e) { fails.push('harbour: GameHarbourUI.html did not run: ' + e.message); }
     if (reg) { let n = 0; const wrong = []; view.levels.forEach(l => l.items.forEach((d, i) => { n++; const a = String(reg.answer(l, d)); if (a !== view.key[l.id][i]) wrong.push(l.id + ' ' + JSON.stringify(d) + ': page ' + a + ', server ' + view.key[l.id][i]); }));
       const give = []; view.levels.forEach(l => l.items.forEach((d, i) => { const a = view.key[l.id][i], A = Number(a) < 0 ? '−' + a.slice(1) : a, st = (reg.howTo({ lv: l.id, d: d, op: l.op, a: a }).steps || []).slice(0, -1).join(' | ');
         if (new RegExp('(=|is) ' + A.replace(/[.]/g, '\\.') + '([^0-9]|$)').test(st)) give.push(l.id + ' ' + JSON.stringify(d) + ': ' + st); }));
       if (give.length) fails.push('harbour: How to do it must never say the answer of his own item (' + give.length + ', e.g. ' + give.slice(0, 2).join('; ') + ')');
-      if (wrong.length) fails.push('harbour: the page and the server must agree on every answer (' + wrong.length + ' of ' + n + ' differ, e.g. ' + wrong.slice(0, 3).join('; ') + ')'); } }
+      if (wrong.length) fails.push('harbour: the page and the server must agree on every answer (' + wrong.length + ' of ' + n + ' differ, e.g. ' + wrong.slice(0, 3).join('; ') + ')');
+      /* every item can be answered with its move: the crane's load reaches the answer on the arm (ten-thousands to thousandths), the depth line
+         (-30 to 30) holds the answer, the gauge holds the decimal or the hundredths, the cents are 1-99 */
+      const cant = []; view.levels.forEach(l => l.items.forEach((d, i) => { const a = Number(view.key[l.id][i]), it = { lv: l.id, d: d, op: l.op };
+        if (l.op === '×' || l.op === '÷') { const ld = reg.slide(it), len = ld.digits.length; let ok = false; for (let at = -3; at + len - 1 <= 4; at++) if (Math.abs(Number(ld.digits) * Math.pow(10, at) - a) < 1e-9 * Math.max(1, a)) ok = true; if (!ok) cant.push(l.id + ' ' + JSON.stringify(d)); }
+        else if (l.op === '+' || l.op === '-') { const st = reg.step(it); if (a < st.min || a > st.max || st.start < st.min || st.start > st.max) cant.push(l.id + ' ' + JSON.stringify(d)); }
+        else if (l.op === 'f.' || l.op === 'h') { const f = reg.fill(it), k = f.count ? a : Math.round(a / f.step); if (!(k >= 0 && k <= Math.round((f.max - f.min) / f.step)) || (!f.count && Math.abs(k * f.step - a) > 1e-9)) cant.push(l.id + ' ' + JSON.stringify(d)); }
+        else if (l.op === 'm') { if (!(a >= 1 && a <= reg.cents(it).max)) cant.push(l.id + ' ' + JSON.stringify(d)); } }));
+      if (cant.length) fails.push('harbour: every item must be answerable with its move (' + cant.length + ' are not, e.g. ' + cant.slice(0, 3).join('; ') + ')'); } }
   for (const vp of [{ width: 1366, height: 768 }, { width: 390, height: 844 }]) {
     await pg.setViewportSize(vp); const at = 'harbour page ' + vp.width + 'px: ';
     const r = await pg.evaluate(async (V0) => {
@@ -649,8 +658,17 @@ async function harbourPage(pg) {
       const golds = () => document.querySelectorAll('#tlg .tlk-main').length;
       const waitFor = async (fn, ms) => { const t = Date.now(); while (Date.now() - t < (ms || 4000)) { if (fn()) return true; await sleep(40); } return false; };
       const fits = (sel, what) => { const e = Q(sel); if (!e) return bad(what + ' is missing'); const b = e.getBoundingClientRect(); if (b.left < -1 || b.right > innerWidth + 1 || b.top < -1 || b.bottom > innerHeight + 1) bad(what + ' does not fit the screen'); };
+      /* answer with the move the round shows (the core's inputs): the pad, the gauge or depth line (step keys), the crane's load (slide) or the cents */
+      const kd = k0 => document.dispatchEvent(new KeyboardEvent('keydown', { key: k0, bubbles: true }));
+      const answer = (miss) => { const R = TLGAME.state().round, a = String(R.item.a);
+        if (R.line) { const L = R.line, want = L.count ? Number(a) : Math.round((Number(a) - L.min) / L.step); let g0 = 0; while (TLGAME.state().round.line.k !== want && g0++ < 1200) kd(TLGAME.state().round.line.k < want ? 'ArrowUp' : 'ArrowDown');
+          if (TLGAME.state().round.line.k !== want) bad(R.input + ': could not reach ' + a); if (miss) kd(want < L.n ? 'ArrowUp' : 'ArrowDown'); kd('Enter'); return; }
+        if (R.slide) { for (let g0 = 0; g0 < 9 && Number(TLGAME.state().round.typed) < Number(a); g0++) kd('ArrowLeft'); for (let g0 = 0; g0 < 9 && Number(TLGAME.state().round.typed) > Number(a); g0++) kd('ArrowRight');
+          if (Number(TLGAME.state().round.typed) !== Number(a)) bad('slide: the load could not spell ' + a + ' (got ' + TLGAME.state().round.typed + ')'); if (miss) { const t0 = TLGAME.state().round.typed; kd('ArrowLeft'); if (TLGAME.state().round.typed === t0) kd('ArrowRight'); } kd('Enter'); return; }
+        if (R.coins) { const n = Number(a) + (miss ? 1 : 0); for (let i = 0; i < Math.floor(n / 10); i++) kd('1'); for (let i = 0; i < n % 10; i++) kd('2'); if (TLGAME.state().round.typed !== String(n)) bad('cents: laid out ' + TLGAME.state().round.typed + ' for ' + n); kd('Enter'); return; }
+        typeAns(miss ? Number(a) + 1 : a); };
       const playRound = async (wrongFirst) => { let g = 0, k = 0; while (TLGAME.state() && TLGAME.state().round && g++ < 60) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && TLGAME.state().screen === 'play');
-          const R = TLGAME.state().round; if (!R) break; const miss = wrongFirst && k++ === 0; typeAns(miss ? Number(R.item.a) + 1 : R.item.a); await sleep(miss ? 2400 : 330); }
+          const R = TLGAME.state().round; if (!R) break; const miss = wrongFirst && k++ === 0; answer(miss); await sleep(miss ? 2400 : 330); }
         return waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000); };
       try {
         SRV.token = 't'; A.st = loadStudent({ id: 'TEST-GH6', name: 'Made-up Boy' }); A.st.grade = 6; A.st.skills = {}; A.st.balance = 12; A.view = 'hub';
@@ -663,17 +681,19 @@ async function harbourPage(pg) {
         if (!Q('#tlg canvas')) bad('the harbour world (a canvas) is missing');
         if (golds() !== 1) bad('the map has exactly one gold button (got ' + golds() + ')');
         tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play' && Q('#tlg .tlg-pad'));
-        if (!Q('#tlg [data-k="neg"]') || !Q('#tlg [data-k="dot"]')) bad('the harbour pad must have the minus and point keys');
-        fits('#tlg .tlg-pad', 'the number pad'); fits('#tlg .tlg-card', 'the question card');
+        { const R0 = TLGAME.state().round, want = { 'f.': 'fill', h: 'fill', m: 'cents', '×': 'slide', '÷': 'slide', '+': 'step', '-': 'step' }[R0.item.op];   /* the first item may be a review from an earlier level */
+          if (R0.input !== want) bad('each item uses its own move (' + R0.item.lv + ' should be ' + want + ', got ' + R0.input + ')');
+          if (R0.input === 'step' && (!Q('#tlg .tlg-line .tlg-lsvg') || document.querySelectorAll('#tlg .tlg-line [data-tlg="ln"]').length !== 5)) bad('the Ice Channel steps the boat on the depth line (the line, four step keys and Check)'); }
+        fits('#tlg .tlg-pad', 'the depth line and its keys'); fits('#tlg .tlg-card', 'the question card');
         if (document.documentElement.scrollWidth > innerWidth + 1) bad('the game makes the page scroll sideways');
         let R = TLGAME.state().round; if (!R || R.lv !== 'I1') bad('the round must be the Ice Channel level I1 (got ' + (R && R.lv) + ')');
         tap('[data-tlg="how"]'); await waitFor(() => Q('#tlg .tlg-steps'));
         const stp = [...document.querySelectorAll('#tlg .tlg-steps li')].map(e => e.textContent); if (stp.length < 2 || !Q('#tlg .tlg-ex') || (/^I/.test(R.item.lv) && !/depth line/.test(stp.join(' ')))) bad('How to do it for integers: steps on the depth line and a worked example (got ' + JSON.stringify(stp) + ')');
         tap('[data-tlg="unhow"]'); await waitFor(() => TLGAME.state().screen === 'play' && Q('#tlg .tlg-pad'));
-        R = TLGAME.state().round; typeAns(Number(R.item.a) + 1);
+        R = TLGAME.state().round; answer(true);
         if (!(await waitFor(() => Q('#tlg .tlg-why svg'), 1500))) bad('a miss must show the picture of why (the depth line)');
         await sleep(2400);
-        if (!(await playRound(false))) bad('20 right integers (some typed with the minus key) must end the round');
+        if (!(await playRound(false))) bad('20 right integers (stepped on the depth line, some below zero) must end the round');
         const ps = out.saves.find(x => x.mode === 'play'); if (!ps || !ps.answers.some(x => /^-/.test(x.g))) bad('a negative answer must reach the server with its minus sign');
         if (golds() !== 1) bad('the end card has exactly one gold button (got ' + golds() + ')');
         TLGAME.close(); await sleep(100);
@@ -681,8 +701,9 @@ async function harbourPage(pg) {
         if (innerWidth > 1000) {
           at('K4'); out.saves.length = 0; TLGAME.open('harbour', { from: 'test' }); await waitFor(() => Q('#tlg [data-tlg="play"]'));
           tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
-          R = TLGAME.state().round; if (R && /^K/.test(R.item.lv)) { typeAns(Number(R.item.a) + 1); if (!(await waitFor(() => Q('#tlg .tlg-why svg'), 1500))) bad('a decimal miss must show the place-value picture'); await sleep(2400); }
-          if (!(await playRound(false))) bad('20 decimals typed with the point key must end the round');
+          R = TLGAME.state().round; if (R && /^K/.test(R.item.lv) && !R.slide) bad('the Crane Docks slide the load of digits along the arm');
+          if (R && /^K/.test(R.item.lv)) { answer(true); if (!(await waitFor(() => Q('#tlg .tlg-why svg'), 1500))) bad('a decimal miss must show the place-value picture'); await sleep(2400); }
+          if (!(await playRound(false))) bad('20 decimals spelled by the sliding load must end the round');
           const pk = out.saves.find(x => x.mode === 'play'); if (!pk || !pk.answers.some(x => /\./.test(x.g))) bad('a decimal answer must reach the server with its point');
           TLGAME.close(); await sleep(100);
         }

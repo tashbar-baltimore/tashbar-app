@@ -12,6 +12,9 @@
   if (!window.TLGAME || window.TLGAME.has('harbour')) return;
   function clean(x) { return Number(Number(x).toFixed(6)); }
   function calc(op, a, b) { return op === '+' ? clean(a + b) : op === '-' ? clean(a - b) : op === '×' ? clean(a * b) : op === '÷' ? clean(a / b) : op === 'f%' ? clean(a / b * 100) : op === 'f.' || op === '%.' ? clean(a / b) : op === 'h' ? clean(a * 100) : op === 'm' ? b : NaN; }
+  function load(x) {   /* the crane's load: the digits of x with no zeros at either end, and the place of its last digit (4000 is '4' at the thousands; 0.59 is '59' at the hundredths) */
+    var s = String(x); if (/e/i.test(s)) s = Number(x).toFixed(6); var p = s.replace('-', '').split('.'), ip = p[0], fp = (p[1] || '').replace(/0+$/, ''), all = (ip + fp).replace(/^0+/, ''), at = -fp.length;
+    while (all.length > 1 && all.charAt(all.length - 1) === '0') { all = all.slice(0, -1); at++; } return { digits: all || '0', at: at }; }
   function sn(n) { return n < 0 ? '−' + (-n) : String(n); }   /* a minus sign a boy reads */
   function sp(n) { return n < 0 ? '(' + sn(n) + ')' : String(n); }   /* a negative number after a sign goes in brackets */
   function say(n) { return n < 0 ? 'negative ' + (-n) : String(n); }
@@ -175,7 +178,16 @@
     name: 'The Harbour Pilot',
     subj: 'Math', icon: '⛵', blurb: 'Grades 6-7 decimals, powers of ten and integers: every right number steers the boat through a gate',
     story: { lines: ['It is Erev Shabbos, and the shul\'s delivery is still on the boat.', 'You are the pilot. Call the right number and the boat sails through that gate.', 'Bring every crate to the dock before Shabbos.'], say: 'It is Erev Shabbos, and the shul\'s delivery is still on the boat. You are the pilot. Call the right number and the boat sails through that gate. Bring every crate to the dock before Shabbos.' },
-    pad: { neg: true, dot: true },
+    pad: { neg: true, dot: true },   /* the Storm Crossing (each chapter's test) and the placement check stay typed, like the lesson's check */
+    /* THE ANSWER IS THE MOVE (design page, "The inputs these moves need"): he fills the lock to the mark (D1, D2), lays out the cents (D3),
+       slides the crane's load of digits (K1-K5) and steps the boat on the depth line (I1, I2); the core's inputs (docs/games/CORE-API.md) */
+    inputFor: function (it) { var s = window.TLGAME.state && window.TLGAME.state(), m = s && s.round && s.round.mode; if (m === 'boss' || m === 'place') return 'pad';
+      var op = it.op; return op === 'f.' || op === 'h' ? 'fill' : op === 'm' ? 'cents' : op === '×' || op === '÷' ? 'slide' : op === '+' || op === '-' ? 'step' : 'pad'; },
+    fill: function (it) { var tenths = []; for (var t = 0; t <= 10; t++) tenths.push({ at: t / 10, label: t === 0 ? '0' : t === 10 ? '1' : '0.' + t });   /* only the tenths are labelled: in D2 he counts the hundredth lines himself */
+      return { min: 0, max: 1, step: 0.01, marks: tenths, count: it.op === 'h' }; },
+    cents: function (it) { return { pre: '$' + it.d[0] + ' and', coins: [{ name: 'dime', value: 10 }, { name: 'penny', value: 1 }], max: 99 }; },   /* the dollars are already on the tray; he lays out only the cents */
+    slide: function (it) { return load(it.d[0]); },
+    step: function (it) { var mk = []; for (var t = -30; t <= 30; t += 10) mk.push({ at: t, label: sn(t) }); return { min: -30, max: 30, step: 1, start: it.d[0], big: 5, marks: mk }; },   /* the boat starts at the first number on the depth line */
     covers: /^(MATH\.PV\.L06\.01|MATH\.NUM\.L07\.01|MATH\.FRAC\.L06\.02)$/,   /* the core's door at the end of these lessons: "Practice game: The Harbour Pilot" */
     words: { level: 'run', Level: 'Run', levels: 'runs', unit: 'gate', units: 'gates', Units: 'Gates', item: 'number', trail: 'harbour', build: 'Sail', builds: 'sails', built: 'sailed', crossed: 'Crate delivered!', higher: 'The harbour lights up!', rule: 'Each right number takes the boat through a gate. 20 gates bring the crate to the dock.' },
     answer: function (lv, d) { var l = typeof lv === 'string' ? lvOf(lv) : lv; return calc(l && l.op, d[0], d[1]); },   /* the core passes the level (with its op) */
