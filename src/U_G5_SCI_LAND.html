@@ -18,7 +18,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   /* .01 The ocean: case, Nosson's flight over the sea (clues: how much, how deep, how salty). Big moments: real photos from the shore
      to the dark deep, then Everest dropped into the trench as a bar model. */
   L('SCI.LAND.L06.01', {
-    band: 'E45', style: 'case', today: 'How big, how deep and how salty the ocean is',
+    band: 'E45', style: 'case', today: 'I can tell how big, how deep and how salty the ocean is',
     hook: { kind: 'notice', pic: '🌊', m: { type: 'photo', id: 'sci-land-plane-window-ocean', file: 'sci-land-plane-window-ocean.webp', w: 1100, h: 620, alt: 'A boy at an airplane window looks down at the endless blue ocean while his father smiles and points', cap: 'Nosson’s flight over the sea' },
       t: 'Nosson flies to Eretz Yisroel. For hours, he sees only blue.',
       q: 'Is the whole world water?',
@@ -44,7 +44,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         why: { q: 'Why is the deep ocean dark?', o: ['Sunlight cannot reach that far down', 'The water down there is dirty', 'The sea floor is painted black'], a: 'Sunlight cannot reach that far down' } },
       { type: 'barmodel', story: 'Mount Everest is about 9 km tall. The deepest trench is about 11 km deep. Nosson drops Everest into the trench. How far under the water is its top?',
         shape: 'compare', vals: { big: 11, small: 9 }, ask: 'diff', unit: 'km', names: { big: 'Trench', small: 'Everest' },
-        say: 'Build the bar model. Find how far under the top is.',
+        say: 'Build the bar model. Find how far under water Everest’s top is.',
         how: ['One bar is the trench. One bar is Everest.', 'The gap at the end is the water over its top.'],
         why: { q: 'What does this tell Nosson about the ocean?', o: ['It is deeper than the tallest mountain is tall', 'It is as deep as a lake', 'Mountains are taller than any sea is deep'], a: 'It is deeper than the tallest mountain is tall' } },
       { type: 'organizer', shape: 'chain', join: 'so', q: 'Sailors far out at sea get thirsty. Why can they not drink the sea?',
@@ -60,7 +60,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   /* .02 Fresh water: workshop, Mr. Halpern's 100 cups; he fixes a class poster. Big moment: the poster edit, every fix from memory. */
   L('SCI.LAND.L06.02', {
-    band: 'E45', style: 'workshop', today: 'Why so little of the earth’s water is fresh',
+    band: 'E45', style: 'workshop', today: 'I can tell why so little of the earth’s water is fresh',
     hook: { kind: 'guess', pic: '🥛', m: { type: 'photo', id: 'glass-of-water', file: 'glass-of-water.webp', w: 960, h: 1335, alt: 'A tall clear glass half full of water on a wooden table' },
       t: 'Mr. Halpern fills 100 cups: all the earth’s water.',
       q: 'How many cups can people easily use?', o: ['About 50 cups', 'About 10 cups', 'About 1 cup'],
@@ -84,7 +84,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           { at: '50', to: '97', o: ['10', '70'], why: '97 of 100 cups went into the OCEAN bucket.', hint: 'Think of the OCEAN bucket.' },
           { at: 'rivers', to: 'ice', o: ['clouds', 'lakes'], why: 'The big ice sheets hold most fresh water.', hint: 'Which cups did Mr. Halpern lift?' },
           { at: 'salty', n: 1, to: 'fresh', o: ['muddy', 'bitter'], why: 'The salt stays behind in the sea.', hint: 'Can salt rise into the clouds?' }],
-        say: 'Tap each wrong word. Pick the right fact.',
+        say: 'Tap each wrong word, then pick the right fact.',
         how: ['Read one sentence at a time.', 'Check it against the 100 cups.'],
         why: { q: 'Which holds the least of the earth’s water?', o: ['Lakes, rivers and underground', 'Ice and glaciers', 'Salty oceans'], a: 'Lakes, rivers and underground' } },
       { type: 'fbar', d: 3, a: 2, whole: 'The fresh cups', q: 'Mr. Halpern holds up the 3 fresh cups. He lifts 2 of the 3: they are frozen.',
@@ -94,7 +94,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         why: { q: 'Where is that frozen water?', o: ['Near the poles and on tall mountains', 'Under every big city', 'Inside the clouds'], a: 'Near the poles and on tall mountains' } },
       { type: 'sort', q: 'Mr. Halpern holds up five kinds of water. Which ones are fresh?', bins: ['Salty', 'Fresh'],
         cards: [['the Atlantic Ocean', 0], ['rain on the window', 1], ['a glacier', 1], ['water from a deep well', 1], ['a wave at the beach', 0]],
-        say: 'Sort each water: salty or fresh.',
+        say: 'Sort each kind of water: salty or fresh.',
         how: ['Ask: did it come from the sea, or did the salt stay behind?', 'Rain, snow and ice left the salt in the sea.'],
         why: { q: 'Why is a glacier fresh, though it sits near the sea?', o: ['It is made of snow, and snow is fresh', 'The cold freezes the salt away', 'Glaciers filter the salt'], a: 'It is made of snow, and snow is fresh' } }
     ],
@@ -103,7 +103,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   /* .03 Groundwater: story, Yaakov at Saba's old well on the moshav. Big moment: the dry summer on the balance (how much deeper to dig). */
   L('SCI.LAND.L06.03', {
-    band: 'E45', style: 'story', today: 'Find the water hidden under the ground',
+    band: 'E45', style: 'story', today: 'I can find the water hidden under the ground',
     hook: { kind: 'mystery', pic: '🪣', m: { type: 'photo', id: 'sci-land-saba-moshav-well', file: 'sci-land-saba-moshav-well.webp', w: 1100, h: 620, alt: 'A boy and his Saba pull a full bucket of water up from an old stone well on a dry golden hillside', cap: 'Saba’s old well' },
       t: 'Saba’s old well stands far from any river. Yet it is full.',
       q: 'Where does its water come from?',
@@ -133,7 +133,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         cards: ['just below the water table', 'far below the water table', 'runs dry', 'still gives water'],
         extra: ['turns salty'], tell: { 'turns salty': 'Groundwater stays fresh. Think about where the water goes.' },
         say: 'Put each card in its box on the chart.',
-        how: ['Think: where does the water go with no rain?', 'Which well can still reach the soaked ground?'],
+        how: ['Ask: where does the water table go with no rain?', 'Which well can still reach the soaked ground?'],
         why: { q: 'Why does the deep well still give water?', o: ['It still reaches below the water table', 'Deep wells make their own water', 'Deep wells catch more rain'], a: 'It still reaches below the water table' } },
       { type: 'write', q: 'Saba’s neighbor dug a hole 6 meters deep. Saba’s water table is 11 meters down.',
         sentence: true, caps: true, min: 5, max: 20,
@@ -151,9 +151,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   /* .04 Bal tashchis: mission, the Mizrahi family's water week. Big moment: the bar graph he works out from four days of saving. */
   L('SCI.LAND.L06.04', {
-    band: 'E45', style: 'mission', today: 'Guard the world, and never waste',
+    band: 'E45', style: 'mission', today: 'I can guard the world and never waste (bal tashchis)',
     hook: { kind: 'predict', pic: '🌳', m: { type: 'photo', id: 'sci-land-pasuk-fruit-trees-v2', file: 'sci-land-pasuk-fruit-trees-v2.webp', w: 1100, h: 620, alt: 'A boy and his father learn Chumash together on a garden bench under an apple tree and a fig tree heavy with fruit' },
-      t: 'Refael learns a pasuk with Abba. An army needs wood.',
+      t: 'Refael learns a pasuk with Abba. In it, an army needs wood.',
       q: 'May the soldiers cut down the fruit trees?', o: ['Yes, they need the wood', 'No, the Torah says not to'],
       pay: '*No* (Devarim 20:19). From this, Chazal learn *bal tashchis*.' },
     learn: [
@@ -166,9 +166,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     ],
     play: [
       { type: 'graph', m: { type: 'photo', id: 'sci-land-family-water-week', file: 'sci-land-family-water-week.webp', w: 1100, h: 620, alt: 'A busy family kitchen: Abba fixes a dripping pipe over a bucket, boys turn off the tap and fill the dishwasher, and blue buckets stand ready', cap: 'The family’s water week' }, kind: 'bar', title: 'Buckets saved in 4 days', cats: ['Fixed drip', 'Tap off', 'Short showers'], data: [8, 4, 6], scale: 2, max: 8, label: 'buckets', source: 'none',
-        q: 'Refael checks 4 days. The fixed drip saved 2 buckets each day. Tap off saved 1 bucket each day. In all, three brothers each saved 2 by short showers.',
+        q: 'Refael checks 4 days. The fixed drip saved 2 buckets a day. Turning the tap off saved 1 a day. In all, three brothers each saved 2 by short showers.',
         say: 'Work out each total. Then build the bar graph.',
-        how: ['A day number times 4 days gives the total.', 'For the showers, add one amount for each brother.'],
+        how: ['Multiply each day’s buckets by 4 days.', 'For the showers, add one amount for each brother.'],
         tell: { 'Fixed drip': '2 buckets a day, for 4 days.', 'Tap off': '1 bucket a day, for 4 days.', 'Short showers': '2 buckets for each of 3 brothers.' },
         why: { q: 'Which change saved the most water?', o: ['Fixing the drip', 'Shorter showers', 'Tap off while brushing'], a: 'Fixing the drip' } },
       { type: 'storymap', q: 'Refael’s brother’s toy car loses a wheel. He wants to toss it.', slots: ['First', 'If it can be fixed', 'If it cannot', 'Only at the end'],
