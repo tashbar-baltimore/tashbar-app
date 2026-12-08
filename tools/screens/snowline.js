@@ -13,7 +13,7 @@ function view() {
   return JSON.parse(vm.runInContext('(function(){ var G = GC_GAMES.snow; G.id = "snow"; var v = gcView_(G, { lv: {}, days: {}, boss: {} }, "TEST-GS9", ' + GRADE + ', "2026-12-03"); v.today = { cents: 0, cap: 2500, rounds: 0, ms: 0 }; return JSON.stringify(v); })()', rt.ctx));
 }
 const ONLY = (process.env.ONLY || '').split(',').filter(Boolean);   /* ONLY=C1,E1: just those slopes' first runs, at 1366, nothing else (a quick look) */
-const FIRSTS = ONLY.length ? ONLY : ['A1', 'B1', 'C1', 'D1', 'E1', 'F1', 'G1', 'H1', 'I1', 'J1', 'K1', 'L1'];   /* ONLY may name any level, e.g. G3 */
+const FIRSTS = ONLY.length ? ONLY.filter(id => /^[A-L][0-9]$/.test(id)) : ['A1', 'B1', 'C1', 'D1', 'E1', 'F1', 'G1', 'H1', 'I1', 'J1', 'K1', 'L1'];   /* ONLY may name any level, e.g. G3 */
 /* in the page: a fake server for the game (gcMine / gcPreview / gcStart / gcSave), every run open */
 function setup(o) {
   const V0 = o.v, preview = o.p; window.TL_LOOK_KEEP3D = !o.slow;   /* headless 3D is drawn in software (slow): keep 3D for the pictures, except in the slow Chromebook run */
@@ -53,7 +53,7 @@ function setup(o) {
       if (id === 'A1' || id === 'J1') { await pick(false); await shot('11-miss-' + id); await pg.waitForTimeout(2300); }
       if (id === 'B1') { await pg.click('#tlg [data-tlg="how"]'); await shot('12-how-' + id); await pg.click('#tlg [data-tlg="unhow"]'); }
     }
-    if (!ONLY.length) {
+    if (!ONLY.length || ONLY.includes('slow')) {   /* ONLY=slow: the full run, race run, calm and slow Chromebook too */
     /* 3. a full run: 20 right gates to the end card, timing the game's own time between gates */
     await pg.evaluate(setup, { v: V0, p: false }); await open(false); await pg.waitForSelector('#tlg [data-tlg="play"]'); await pg.click('#tlg [data-tlg="play"]');
     const gaps = []; let n = 0;

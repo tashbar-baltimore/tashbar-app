@@ -323,7 +323,7 @@
     });
     var it0 = R && R.item, bl = it0 && kind(it0) === 'read' ? (String(right(it0)).toLowerCase().match(/^[^aeiouy]+/) || [''])[0] : '';
     if (V && V.ch === 'c3' && bl.length >= 2 && P3.gates.length) {   /* the Ridge: the trail forks, and the fork sign shows the blend he listens for */
-      var q0 = P3.gates[0], sg = new T.Group(), sp = st.plate(bl + '-', { w: 1.6, h: 0.9, tex: 'wood', font: "'Inter','Trebuchet MS',sans-serif" }); sp.position.y = 4.3; sg.add(sp);
+      var q0 = P3.gates[0], sg = new T.Group(), sp = st.plate(bl + '-', { w: 1.6, h: 0.9, tex: 'wood', font: "'Inter','Trebuchet MS',sans-serif" }); sp.position.y = 2.3 + q0.plate.geometry.parameters.height / 2 + (st.camera.aspect > 1.2 ? 0.9 : 0.6); if (st.camera.aspect <= 1.2) sp.scale.set(0.8, 0.8, 1); sg.add(sp);   /* just over the gates, clear of the card on a phone */
       sg.position.set(-q0.x, 0, 0.2); q0.g.add(sg); }   /* high over the middle of the fork, where every gate starts */
     if (V && (V.ch === 'c7' || V.ch === 'c10') && it0 && kind(it0) === 'split' && P3.gates.length) {   /* Moguls and the Traverse: one snow bump for each beat; he hops them on his way through */
       var d1 = String(it0.d[1]), nb = d1.charAt(0) === '#' ? parseInt(d1.slice(1), 10) : String(right(it0)).split('-').length, bg = new T.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2);
