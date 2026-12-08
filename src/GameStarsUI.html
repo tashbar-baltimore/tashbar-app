@@ -431,10 +431,10 @@
   function layLabels(list, taken) {
     var W = innerWidth, H = innerHeight - stripH(), out = {};
     list.sort(function (a, b) { return b.pri - a.pri; }).forEach(function (c) {
-      function box(bl, lift) { lift = lift || 0; var top = bl ? c.y + c.g + lift * c.h : c.y - c.g - c.h - lift * c.h, l = c.x - c.w / 2, dx = 0; if (l < 4) dx = 4 - l; if (l + c.w + dx > W - 4) dx = W - 4 - c.w - l; return { b: [l + dx, l + dx + c.w, top, top + c.h], dx: dx, bl: bl, lift: lift }; }
+      function box(bl, lift, ox) { lift = lift || 0; var top = bl ? c.y + c.g + lift * c.h : c.y - c.g - c.h - lift * c.h, l = c.x - c.w / 2 + (ox || 0), dx = 0; if (l < 4) dx = 4 - l; if (l + c.w + dx > W - 4) dx = W - 4 - c.w - l; return { b: [l + dx, l + dx + c.w, top, top + c.h], dx: dx + (ox || 0), bl: bl, lift: lift }; }
       function bad(r) { return r.b[2] < 2 || r.b[3] > H - 2 || taken.some(function (d) { return r.b[0] < d[1] + 12 && r.b[1] > d[0] - 12 && r.b[2] < d[3] + 8 && r.b[3] > d[2] - 8; });   /* review 10: a clear gap between every two labels */ }
       function over(q) { return taken.reduce(function (a, d) { var w = Math.min(q.b[1], d[1]) - Math.max(q.b[0], d[0]), h = Math.min(q.b[3], d[3]) - Math.max(q.b[2], d[2]); return a + (w > 0 && h > 0 ? w * h : 0); }, 0) + (q.b[2] < 2 || q.b[3] > H - 2 ? 1e6 : 0); }
-      var tries = [box(c.below), box(!c.below), box(c.below, 1), box(!c.below, 1), box(c.below, 2), box(!c.below, 2)], r = tries.filter(function (q) { return !bad(q); })[0];
+      var tries = [box(c.below), box(!c.below), box(c.below, 1), box(!c.below, 1), box(c.below, 2), box(!c.below, 2), box(c.below, 0, c.w * 0.6 + 8), box(c.below, 0, -c.w * 0.6 - 8), box(!c.below, 0, c.w * 0.6 + 8), box(!c.below, 0, -c.w * 0.6 - 8)], r =   /* review 11: a crowded family also tries beside the star */ tries.filter(function (q) { return !bad(q); })[0];
       if (!r && c.pri >= 3) r = tries.slice().sort(function (p, q) { return over(p) - over(q); })[0];   /* review 3: only the answer's own names are forced, at their least crowded place */
       if (r) { taken.push(r.b); out[c.k] = r; } });
     return out;
