@@ -41,7 +41,7 @@
   function show(it) { var o = show0(it); o.tag = review(it) + o.tag; return o; }
   function show0(it) {
     var d = it.d, k = d[0], lv = it.lv;
-    if (k === 'order') return { text: d[1], tag: 'Tap the parts in order', say: d[1] + ' Tap the parts of the letter in order.' };
+    if (k === 'order') return { html: esc(d[1]), long: true, tag: 'Tap the parts in order', say: d[1] + ' Tap the parts of the letter in order.' };
     if (k === 'spot') return { text: d[1], tag: 'Tap the mistake, or Clean', say: d[1] + '. Tap the mistake. No mistake? Tap Clean.' };
     if (k === 'multi' && lv === 'Q1') return { text: d[1], tag: 'Tap his first word and his last word, then Check', say: d[1] + '. Where do his words start and end? Tap both.' };
     if (k === 'multi') return { text: d[1], tag: 'Tap every word that needs a capital, then Check', say: d[1] + '. Tap every word that needs a capital.' };

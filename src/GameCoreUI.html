@@ -279,7 +279,7 @@
       keys += '<div class="tlg-bgo">' + k.main(k.WORDS.check, 'data-tlg="bd" data-bd="ok"') + '</div>';
       pad = '<div class="tlg-pad tlg-build" role="group" aria-label="Build it">' + keys + '</div>';
     } else if (R.order) {   /* ORDER (G-E5): he taps the tiles in order; each tapped tile shows its turn; four taps (or all of them) answer */
-      R.order.forEach(function (c, i) { var at = R.picked.indexOf(i); keys += '<div class="tlg-c' + (at >= 0 ? ' tlg-c-in' : '') + '">' + k.quiet((at >= 0 ? '<b class="tlg-turn">' + (at + 1) + '</b> ' : '') + esc(c), 'data-tlg="o" data-o="' + i + '" aria-keyshortcuts="' + (i + 1) + '"' + (at >= 0 ? ' disabled' : '')) + '</div>'; });
+      R.order.forEach(function (c, i) { var at = R.picked.indexOf(i); keys += '<div class="tlg-c' + (at >= 0 ? ' tlg-c-in' : '') + '">' + k.quiet('\u0001' + c, 'data-tlg="o" data-o="' + i + '" aria-keyshortcuts="' + (i + 1) + '"' + (at >= 0 ? ' disabled' : '')).replace('\u0001', at >= 0 ? '<b class="tlg-turn">' + (at + 1) + '</b> ' : '') + '</div>'; });   /* the kit escapes a label, so his turn goes in after */
       keys += '<div class="tlg-c">' + k.quiet(w('undo') || 'Undo', 'data-tlg="o" data-o="del"') + '</div>';
       pad = '<div class="tlg-pad tlg-keys" role="group" aria-label="Tap them in order">' + keys + '</div>';
     } else if (R.blocks) {   /* BLOCKS (G-E4): he builds the answer block by block, then Check */
@@ -356,7 +356,7 @@
   function orderIt(i) {
     var R = S.round; if (!R || R.lock || S.screen !== 'play' || !R.order) return;
     if (i === 'del') R.picked.pop(); else { i = Number(i); if (R.order[i] == null || R.picked.indexOf(i) >= 0) return; R.picked.push(i); }
-    R.typed = R.picked.map(function (j) { return R.order[j]; }).join(', '); sfx('type');
+    R.typed = R.picked.map(function (j) { return R.order[j]; }).join(', '); R.shown = R.picked.map(function (j) { return R.order[j]; }).join(' → '); sfx('type');
     if (R.picked.length === R.order.length) return submit();
     drawPlay();
   }
