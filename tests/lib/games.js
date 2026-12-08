@@ -89,6 +89,11 @@ function server() {
   const pv = res('gcPreview', 'gc-staff', 'sky', 7), pk = res('gcPreview', A.token, 'sky', 5);
   if (!pv || !pv.ok || !pv.preview || !pv.placed || pv.levels.some(l => l.state !== 'open') || pv.cents || (pv.today && pv.today.cents) || pv.target !== ev('gcTarget_(GC_GAMES.sky, 7)')) f('the staff preview opens every level for the grade asked (got ' + JSON.stringify(pv && { ok: pv.ok, e: pv.error, s: (pv.levels || []).map(l => l.state).slice(0, 3), t: pv.target }) + ')');
   if (!pk || !pk.error) f('the staff preview is for staff only: a boy is refused');
+  /* 2c. the games on the skill ladder (master prompt 1.5): staff only, every level on the rung of its skill, in order */
+  const gl = res('gcLadder', 'gc-staff'), glk = res('gcLadder', A.token);
+  if (!gl || !gl['MATH.OPS.L04.05'] || gl['MATH.OPS.L04.05'][0].g !== 'sky' || !gl['MATH.OPS.L04.05'][0].m || gl['MATH.OPS.L04.05'][0].lv.join('|') !== 'Times 3|Times 4|Times 6'
+    || !gl['MATH.OPS.L04.02'] || gl['MATH.OPS.L04.02'][0].m || (gl['MATH.OPS.L03.03'] || [{ lv: [] }])[0].lv.length !== 8) f('the ladder lists each game level on its rung, masters marked, division practice only (got ' + JSON.stringify(gl).slice(0, 300) + ')');
+  if (!glk || !glk.error) f('the games ladder is for staff only: a boy is refused');
   const other = res('gcMine', A.token, 'TESTGC02', 'sky'); if (!other || !other.error) f('a boy may not read another boy\'s game');
 
   /* the made-up clock: each round starts with a server round id, then 10 minutes pass before it is saved */
@@ -179,6 +184,12 @@ function server() {
   if (!c4 || (c4.mastered || []).includes('A3')) f('review facts count only inside a real round (90%+ right): a weak round must not master a built bridge (got ' + JSON.stringify(c4 && { m: c4.mastered, e: c4.error }) + ')');
   const bl = ev("JSON.stringify((function(){var st=gcState_('TESTGC03','sky');GC_GAMES.sky.levels.forEach(function(l){st.lv[l.id]={s:'mastered',q:[]};});st.lv.D2={s:'built',q:['2026-12-12']};gcPutState_('TESTGC03','sky',st);return gcBucketLine_('TESTGC03','sky','2026-12-12');})())");
   if (!bl || bl === 'null' || bl.indexOf('All dividing') < 0) f('a built bridge still waiting for its second day keeps the game on Independent Study (got ' + bl + ')');
+  /* the game is the review: every bridge mastered, he comes back for one round when he played none in 7 days, and not before */
+  const rv = (d) => ev("JSON.stringify(gcBucketLine_('TESTGC04','sky','" + d + "'))");
+  ev("(function(){var st=gcState_('TESTGC04','sky');GC_GAMES.sky.levels.forEach(function(l){st.lv[l.id]={s:'mastered',q:[]};});st.days={'2026-12-12':{r:1,f:1}};gcPutState_('TESTGC04','sky',st);return 1;})()");
+  if (rv('2026-12-12').indexOf('short review round') < 0 || rv('2026-12-12').indexOf('"done":true') < 0) f('the day he played, the review line shows done (got ' + rv('2026-12-12') + ')');
+  if (rv('2026-12-15') !== 'null') f('every bridge mastered and a round 3 days ago: no game line yet (got ' + rv('2026-12-15') + ')');
+  const r19 = rv('2026-12-19'); if (r19.indexOf('short review round') < 0 || r19.indexOf('"done":false') < 0 || r19.indexOf('"review":true') < 0) f('every bridge mastered and no round in 7 days: the game comes back on his list for one review round (got ' + r19 + ')');
 
   /* 8. the $25 cap: many rounds in one day never pass it */
   setDay('2026-12-07');
@@ -188,6 +199,14 @@ function server() {
   /* 9. evidence rows under the skill, phase game */
   const evRows = bk.tabs.MS_Evidence ? bk.tabs.MS_Evidence.rows.filter(r => r[1] === SID && r[3] === 'game') : [];
   if (evRows.length < 100 || !evRows.some(r => r[2] === 'MATH.OPS.L03.03')) f('every answer must be an evidence row under its skill, phase game (got ' + evRows.length + ')');
+
+  /* 9b. skillOf (G-E3): a game's skillOf(levelId, item) decides the evidence skill; without it (The Sky Bridges above) the level's skill */
+  vm.runInContext('GC_GAMES.sotest = { name: "SkillOf test", levels: [{ id: "Q1", ch: "c1", skill: "TEST.LEVEL.L01.01", items: function () { var o = []; for (var i = 1; i <= 20; i++) o.push([i, i % 2]); return o; } }], chapters: [{ id: "c1", name: "C" }], answer: function (lv, d) { return d[1]; }, target: function () { return 3000; }, masters: {}, skillOf: function (lv, d) { return d[1] ? "TEST.ODD.L01.01" : null; } };', rt.ctx);
+  { const so = []; for (let i = 1; i <= 12; i++) so.push({ lv: 'Q1', d: [i, i % 2], g: String(i % 2), ms: 1500 });
+    const sid0 = res('gcStart', A.token, SID, 'sotest'); tick(600000); res('gcSave', A.token, SID, 'sotest', { id: sid0 && sid0.id, mode: 'play', lv: 'Q1', answers: so });
+    const sr = (bk.tabs.MS_Evidence ? bk.tabs.MS_Evidence.rows : []).filter(r => r[1] === SID && r[3] === 'game' && /^sotest /.test(r[4]));
+    if (sr.length !== 12 || sr.filter(r => r[2] === 'TEST.ODD.L01.01').length !== 6 || sr.filter(r => r[2] === 'TEST.LEVEL.L01.01').length !== 6) f('skillOf decides the evidence skill, and nothing from it falls back to the level\'s skill (got ' + JSON.stringify(sr.map(r => r[2])) + ')'); }
+  vm.runInContext('delete GC_GAMES.sotest;', rt.ctx);
 
   /* 10. every How to do it box and every picture of why says only true things, and the steps end on the answer */
   tipsTrue().forEach(f);
@@ -282,6 +301,25 @@ async function page(pg) {
             if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000)) || !/Hook line 20 of 20/.test((Q('#tlg .tlg-panel') || {}).innerText || '')) bad('hooks: endLines must add its lines to the end card');
           }
           TLGAME.close(); await sleep(100);
+          /* 3b1. reviewOk (G-E3): a game decides which earlier levels mix in as review and as the easier items after two misses */
+          { const keep = JSON.stringify({ lv: V.levels, cur: V.cur, placed: V.placed });
+            V.levels.forEach((l, i) => { l.state = i < 5 ? 'mastered' : 'new'; }); V.cur = 'A6'; V.placed = true;
+            TLGAME.register({ id: 'reviewtest', name: 'Review test', answer: (lv, d) => d[0] + d[1], reviewOk: (cur, o) => cur.id === 'A6' && o.id === 'A4', show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+            TLGAME.open('reviewtest', { from: 'test' }); const lvs = [];
+            if (!(await waitFor(() => Q('#tlg [data-tlg="play"]')))) bad('reviewOk: the map did not open');
+            else { tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+              let g4 = 0; while (TLGAME.state() && TLGAME.state().round && g4++ < 60) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R4 = TLGAME.state().round; if (!R4) break;
+                lvs.push(R4.item.lv); typeAns(g4 <= 2 ? '99' : R4.item.a); await sleep(g4 <= 2 ? 2300 : 300); } }
+            if (lvs.some(x => x !== 'A6' && x !== 'A4') || lvs.indexOf('A4') < 0) bad('reviewOk: only the levels it allows mix in, and the easy items after two misses come from them (got ' + lvs.join(',') + ')');
+            TLGAME.close(); await sleep(100);
+            /* follow (G-E3): after a right answer, the item the game names comes next, marked follow; after a miss, no follow */
+            TLGAME.register({ id: 'followtest', name: 'Follow test', answer: (lv, d) => d[0] + d[1], follow: it => it.d[0] === 3 ? [4, 4] : [3, 3], show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+            V.levels.forEach(l => { l.state = 'new'; }); V.cur = 'A2';
+            TLGAME.open('followtest', { from: 'test' }); const fl = [];
+            if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+              for (let g5 = 0; g5 < 6; g5++) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R5 = TLGAME.state().round; if (!R5) break; fl.push([R5.item.d.join(), !!R5.item.follow]); typeAns(R5.item.a); await sleep(300); } }
+            if (fl.length < 6 || fl[1][0] !== (fl[0][0] === '3,3' ? '4,4' : '3,3') || !fl[1][1] || fl[0][1]) bad('follow: after a right answer the item the game names comes next, marked follow (got ' + JSON.stringify(fl) + ')');
+            TLGAME.close(); await sleep(100); const k0 = JSON.parse(keep); V.levels = k0.lv; V.cur = k0.cur; V.placed = k0.placed; }
           /* 3b2. CHOICES and a game's own words (G-E1W, docs/games/CORE-API.md): big key tiles instead of the pad, a tap (or the key 1-4) is the
              answer, a miss names his pick and marks the right tile; the core's screens use the game's words (door, lock), never "bridge" */
           TLGAME.register({ id: 'choicetest', name: 'Choice test', input: 'choices', answer: (lv, d) => d[0] + d[1], choices: it => [String(it.a), String(Number(it.a) + 1), String(Number(it.a) + 2)],
@@ -347,6 +385,52 @@ async function page(pg) {
             }
             if (!spotSeen || !blocksSeen) bad('inputs: one round must use both spot and blocks');
             if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000))) bad('inputs: right spots and right blocks (a curly apostrophe too) must end the round');
+          }
+          TLGAME.close(); await sleep(100);
+          /* 3b4. BUILD and ORDER (G-E5, docs/games/CORE-API.md): build: one row of pegs 0-9 per place (tallies, never a numeral of what
+             he built), one tap sets the place, then Check; the keys 1-4 add one, Shift takes one off; a miss says "You built" with his count by place.
+             order: he taps the tiles in order (or the keys 1-4), Undo takes the last back, the last tap answers */
+          const BA = d => (d[0] % 2) ? String((d[0] % 10) * 10 + (d[1] % 10)) : 'a, b, c, d';
+          TLGAME.register({ id: 'buildtest', name: 'Build test', answer: (lv, d) => BA(d), inputFor: it => (it.d[0] % 2) ? 'build' : 'order',
+            build: () => [{ name: 'Beams', place: 'tens', value: 10 }, { name: 'Blocks', place: 'ones', value: 1 }], order: () => ['c', 'a', 'd', 'b'],
+            show: it => ({ html: 'Load {in}', say: 'build' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+          TLGAME.open('buildtest', { from: 'test' });
+          if (!(await waitFor(() => Q('#tlg [data-tlg="play"]')))) bad('build: the map did not open');
+          else {
+            tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+            let bMiss = false, bSeen = false, oSeen = false, g5 = 0;
+            const key = (k, sh) => document.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: /^\d$/.test(k) ? 'Digit' + k : '', shiftKey: !!sh, bubbles: true }));
+            while (TLGAME.state() && TLGAME.state().round && g5++ < 80) {
+              await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R5 = TLGAME.state().round; if (!R5) break;
+              if (R5.build) {
+                bSeen = true; const a = Number(R5.item.a), t = Math.floor(a / 10), o = a % 10;
+                if (document.querySelectorAll('#tlg .tlg-build [data-tlg="bd"]').length !== 21) { bad('build: two rows of 10 pegs and one Check'); break; }
+                if (/\d/.test(Q('#tlg .tlg-pegs').textContent)) bad('build: the pegs show no numerals'); if (document.querySelector('#tlg .tlg-pegs [title]')) bad('build: no peg has a title (it would show a numeral on hover)'); if (!document.querySelector('#tlg .tlg-pegs .tlk-quiet svg')) bad('build: the pegs are quiet keys with a tally picture');
+                if (!bMiss) {
+                  bMiss = true; tap('[data-bd="1"][data-bn="1"]'); key('1'); key('1'); key('1', true);
+                  if ((Q('#tlg-in').textContent || '') !== '') bad('build: the number he built must never show while he builds');
+                  if (TLGAME.state().round.typed !== '11') bad('build: + and the keys build the number (got ' + TLGAME.state().round.typed + ')');
+                  if (a === 11) { tap('[data-bd="1"][data-bn="2"]'); }
+                  tap('[data-bd="ok"]');
+                  if (!(await waitFor(() => Q('#tlg .tlg-typed'), 1500)) || !/You built/.test(Q('#tlg .tlg-typed').textContent) || !/tens/.test(Q('#tlg .tlg-typed s').textContent)) bad('build: a miss says what he built by place');
+                  await sleep(2400); continue;
+                }
+                for (let n = 0; n < t; n++) key('1'); tap('[data-bd="1"][data-bn="' + o + '"]');
+                if (!Q('#tlg [data-bd="1"][data-bn="' + o + '"][aria-pressed="true"]')) bad('build: the peg he tapped shows pressed');
+                if (TLGAME.state().round.typed !== String(a)) bad('build: built ' + TLGAME.state().round.typed + ' for ' + a);
+                if (g5 % 2) key('Enter'); else tap('[data-bd="ok"]');
+              } else if (R5.order) {
+                oSeen = true;
+                if (document.querySelectorAll('#tlg .tlg-pad [data-tlg="o"]').length !== 5) { bad('order: four tiles and Undo'); break; }
+                key('2'); tap('[data-o="2"]'); tap('[data-o="del"]');
+                if (TLGAME.state().round.typed !== 'a') bad('order: Undo takes the last tap back (got ' + TLGAME.state().round.typed + ')');
+                if (/</.test(Q('#tlg [data-o="1"]').textContent) || !Q('#tlg [data-o="1"] .tlg-turn')) bad('order: a tapped tile shows its turn as a number, never as markup text');
+                tap('[data-o="3"]'); key('1'); tap('[data-o="2"]');
+              } else { bad('build: inputFor must choose build or order'); break; }
+              await sleep(300);
+            }
+            if (!bSeen || !oSeen) bad('build: one round must use both build and order');
+            if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000))) bad('build: right loads and right orders must end the round');
           }
           TLGAME.close(); await sleep(100);
         }
