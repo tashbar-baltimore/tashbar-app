@@ -141,7 +141,7 @@
     c9: { goal: 'Pole the icefall for the doctor.', say: ['Chanukah is here, and a boy in Pinewood Hollow is sick. The doctor must come over the high pass.', 'Mark him a safe line down the icefall, gate by gate.'] },
     c10: { goal: 'Pole the high traverse.', say: ['The high traverse is narrow.', 'Steady now. Read each word all the way through.'] },
     c11: { goal: 'Pole the line below the cornice.', say: ['Careful under the cornice. Some letters say two sounds.', 'The snow holds on the right gate.'] },
-    c12: { goal: 'Pole the whole descent.', say: ['The long descent, all the way home.', 'Mark it once more, and the pass stays open all winter.'] },
+    c12: { goal: 'Pole the whole descent.', say: ['The long descent, all the way home.', 'Five clean in a row and you tuck. How long can you go?'] },
     done: { say: ['The pass is open. The doctor can come all winter.', 'Come back to keep your line sharp.'] }
   };
   function curCh() { var S = window.TLGAME.state(); if (!S || !S.view) return ''; var l = lvObj(S.view.cur); return l ? l.ch : ''; }
@@ -157,6 +157,7 @@
     if (!T || !window.TLK || R.mode === 'place') return '';
     if (R.mode === 'boss') { var ans = R.answers || [], ok = ans.filter(function (a) { return a && a.ok; }).length; if (!ans.length) return TLK.pill('rank', narrow() ? 'Pass: 9 of 10' : 'Race run: get 9 of 10 right'); return TLK.pill('rank', narrow() ? ok + ' of ' + ans.length + ' right' : 'Race run: ' + ok + ' of ' + ans.length + ' right (pass: 9 of 10)'); }
     if (T.ch === 'c2') return TLK.pill('rank', T.lit ? 'Lanterns lit!' : (narrow() ? '🏮 ' : 'Lanterns: ') + Math.min(R.streak || 0, 5) + ' of 5');
+    if (T.ch === 'c12') return TLK.pill('rank', (T.tuck ? 'Tuck! ' : '') + (narrow() ? 'Run ' : 'Clean run: ') + (R.streak || 0) + (T.best ? ' · best ' + T.best : ''));   /* the Long Descent: his longest clean run on the whole mountain (no clock) */
     if (T.ch === 'c5') return TLK.pill('rank', T.tuck ? 'Tuck!' : (narrow() ? '⛷️ ' : 'Tuck: ') + Math.min(R.streak || 0, 5) + ' of 5');
     return '';
   }
@@ -165,6 +166,7 @@
     if (T && sum.mode === 'play') {
       if (sum.stones >= sum.need) out.push('The sleds start up your run.');
       else out.push(sum.stones + ' of ' + sum.need + ' poles. The sleds wait for the rest.');
+      if (T.ch === 'c12') out.push('Longest clean run: ' + T.best + '.');
       if (T.ch === 'c2') out.push(T.lit ? 'The trail lanterns are lit!' : 'Best run: ' + T.best + '. Five in a row lights the lanterns.');
       if (T.best >= 10) out.push(T.best + ' clean gates in a row!');
     }
@@ -455,7 +457,7 @@
       answer: function (r) {
         if (!V) return;
         var was = T ? { lit: T.lit, tuck: T.tuck } : {};
-        if (r.ok) { V.poles = r.stones || V.poles + 1; if (T) { T.best = Math.max(T.best, r.streak || 0); if (T.ch === 'c2' && r.streak >= 5) T.lit = true; if (T.ch === 'c5' && r.streak >= 5) T.tuck = true; } }
+        if (r.ok) { V.poles = r.stones || V.poles + 1; if (T) { T.best = Math.max(T.best, r.streak || 0); if (T.ch === 'c2' && r.streak >= 5) T.lit = true; if ((T.ch === 'c5' || T.ch === 'c12') && r.streak >= 5) T.tuck = true; } }
         else if (T) T.tuck = false;   /* a miss ends the tuck (the lanterns stay lit) */
         try { if (r.ok) SNOW.carve(); else SNOW.miss();
           if (r.ok && T) setTimeout(function () { if (!T) return; if (T.lit && !was.lit) SNOW.lanterns(); else if (T.tuck && !was.tuck) SNOW.tuck(); else if (r.streak === 3 || r.streak === 5 || r.streak === 10) SNOW.streak(r.streak); }, 650); } catch (e) {}
