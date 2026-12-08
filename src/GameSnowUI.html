@@ -97,8 +97,9 @@
   /* ---------- How to do it (design section 12, with his own word) ---------- */
   function howTo(it) {
     var d = it.d, k = kind(it), a = right(it), w = String(d[1]);
-    if (k === 'read') return { steps: ['Say the word slowly.', 'Touch each sound as you say it.', 'Find the gate with those letters.'], example: a + ': ' + sounds(a).join(', ') + '.' };
-    if (k === 'non') return { steps: ['It is a made-up word. It is not in a book.', 'Say each sound.', 'Find the letters for each sound.'], example: 'zat: z, a, t.' };
+    if (k === 'read') { var gs = (gates(it.d) || []).map(function (c) { return String(c).toLowerCase(); }), ex = ['ship', 'frog', 'cake', 'rain', 'stamp', 'moon'].filter(function (e) { return gs.indexOf(e) < 0; })[0];   /* never a word on his gates */
+      return { steps: ['Say the word slowly.', 'Touch each sound as you say it.', 'Find the gate with those letters.'], example: ex + ': ' + sounds(ex).join(', ') + '.' }; }
+    if (k === 'non') return { steps: ['It is a made-up word. It is not in a book.', 'Say each sound.', 'Find the letters for each sound.'], example: a === 'zat' ? 'mip: m, i, p.' : 'zat: z, a, t.' };
     if (k === 'spell') { var ex = (SPELLEX[it.lv] || ['Say each sound. Check there are letters for every sound.']).filter(function (e) { return e.toLowerCase().indexOf(w.toLowerCase()) < 0; })[0] || 'Say each sound. Check there are letters for every sound.';   /* never the word he is spelling now */
       return { steps: ['Say the word slowly.', 'Think of the rule for this run: ' + (lvObj(it.lv) || {}).name + '.', 'Pick the gate that follows the rule.'], example: ex }; }
     if (k === 'swap') { var p = d[2].split('>'); return { steps: ['Say ' + w + '.', 'Take out the ' + p[0] + '.', 'Put in the ' + p[1] + '. Say the new word.'], example: 'map, p to t: mat.' }; }
@@ -279,17 +280,19 @@
     var skis = new T.Group(), sg = skiGeo(), edge = new T.BoxGeometry(0.125, 0.018, 1.4); [-0.22, 0.22].forEach(function (x0) { var b = st.mesh(sg, 'wood', 1, 4, { tint: '#c0392b', noShadow: true }); b.position.set(x0, 0, 0); skis.add(b);
       var e = st.mesh(edge, 'plaster', 1, 1, { tint: '#e9edf2', noShadow: true }); e.position.set(x0, -0.008, 0.25); skis.add(e); });   /* the pale steel edge under each board */
     var sim = new Image(); sim.onload = function () { if (!P3 || P3.st !== st) return; var sp = st.cutout(sim, 2.4); sp.position.set(-6.6, 0, -9); sp.visible = !!(V && V.sled); sc.add(sp); P3.sled = sp; }; sim.src = '/pics/snow-sled.webp';   /* the supply sled (SNOW-PICS-1): it waits on the slope ahead on the map and the opening, for the line he marks */
-    var nim = new Image(); nim.onload = function () { if (!P3 || P3.st !== st) return; var sp = st.cutout(nim, 1.9); sp.position.set(-3.9, 0, -7.2); sp.visible = !!(V && V.sled); sc.add(sp); P3.nosson = sp; }; nim.src = '/pics/snow-nosson.webp';   /* Reb Nosson (SNOW-PICS-1 item 4) stands by his sled on the map and the opening: the guide who asked him to mark the line */
+    var nim = new Image(); nim.onload = function () { if (!P3 || P3.st !== st) return; var sp = st.cutout(nim, 1.9); sp.position.set(cam.aspect > 1.2 ? -2.6 : -0.9, 0, -4.6); sp.visible = !!(V && V.sled); sc.add(sp); P3.nosson = sp; }; nim.src = '/pics/snow-nosson.webp';   /* Reb Nosson (SNOW-PICS-1 item 4) stands by his sled on the map and the opening: the guide who asked him to mark the line */
     /* THE SKIER (SNOW-PICS-1 items 1-3): when his three cut-outs load, the camera rides behind him (third person) and his own first-person skis go;
        until then (or if one fails) the first-person view stays. back = straight, left/right = carving into a gate. */
     var poses = {}, want = ['back', 'left', 'right'], got = 0;
     want.forEach(function (k) { var im = new Image(); im.onload = function () { if (!P3 || P3.st !== st) return; poses[k] = im; if (++got === want.length) rider(); }; im.src = '/pics/snow-skier-' + k + '.webp'; });
-    function rider() { var R0 = { grp: new T.Group(), sp: {} }; want.forEach(function (k) { var sp = st.cutout(poses[k], 2.0); sp.visible = k === 'back'; R0.sp[k] = sp; R0.grp.add(sp); });
-      var sh = new T.Mesh(new T.CircleGeometry(0.55, 20), new T.MeshBasicMaterial({ map: new T.CanvasTexture(shadowDot()), transparent: true, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.position.y = 0.02; sh.scale.set(1, 1.8, 1); R0.grp.add(sh);
-      R0.grp.position.set(0, 0, 0); sc.add(R0.grp); P3.rider = R0; skis.visible = false; }
+    function rider() { var R0 = { grp: new T.Group(), sp: {} }, hh = cam.aspect > 1.2 ? 2.0 : 1.6; want.forEach(function (k) { var sp = st.cutout(poses[k], hh);   /* portrait: 1.6 m, so he never reaches the gate plates */ sp.visible = k === 'back'; R0.sp[k] = sp; R0.grp.add(sp); });
+      var sh = new T.Mesh(new T.CircleGeometry(0.55, 20), new T.MeshBasicMaterial({ map: new T.CanvasTexture(shadowDot()), transparent: true, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.position.y = 0.02; sh.scale.set(1.5, 2.2, 1); R0.grp.add(sh);
+      R0.grp.position.set(0, 0, 0); R0.grp.visible = !(V && V.sled); sc.add(R0.grp); P3.rider = R0; skis.visible = false; }
     cam.add(skis); sc.add(cam); skis.position.set(0, -0.78, -1.7); skis.rotation.x = -0.05; P3.skis = skis;
-    st.onFrame(function (dt) { tick3d(dt); });
+    /* B7: judge speed on time, not on a frame count: under 20 frames a second for 2 seconds = the flat slope */
+    var fps = { t: 0, n: 0 }; st.onFrame(function (dt) { tick3d(dt); if (V.flat || fps.done) return; fps.t += dt; fps.n++; if (fps.t >= 2) { if (fps.n / fps.t < 20) { fps.done = true; V.flat = true; drop3d(); flat2d(); return; } fps.t = 0; fps.n = 0; } });
     st.start();
+    if (V && V.it && V.gate) gates3d(V.it);   /* a new mood rebuilds the world after the item came: its gates come now, never a slope with nothing to carve through */
   }
   function spacing() { var st = P3.st, cam = st.camera, wide = cam.aspect > 1.2, half = Math.tan(cam.fov * Math.PI / 360) * 15 * cam.aspect * (wide ? 0.58 : 0.86); return Math.max(1.8, Math.min(4.2, half * 0.6)); }
   /* the slope's centre sits in the free part of the screen: left of the gate tiles on a wide screen, and below the question card */
@@ -314,7 +317,7 @@
     grp.position.set(x + 1.2, 0, 1); st.scene.add(grp); P3.poles.push(grp); if (P3.poles.length > 24) { st.scene.remove(P3.poles.shift()); } }
   var SHADOW = null;   /* his soft shadow on the snow, painted once */
   function shadowDot() { if (SHADOW) return SHADOW; var c = document.createElement('canvas'); c.width = c.height = 64; var x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
-    g.addColorStop(0, 'rgba(40,55,90,.45)'); g.addColorStop(1, 'rgba(40,55,90,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return (SHADOW = c); }
+    g.addColorStop(0, 'rgba(30,42,70,.7)'); g.addColorStop(0.6, 'rgba(30,42,70,.35)'); g.addColorStop(1, 'rgba(40,55,90,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return (SHADOW = c); }
   var GLOW = null;   /* a warm round glow, painted once (the lanterns' light) */
   function glow() { if (GLOW) return GLOW; var c = document.createElement('canvas'); c.width = c.height = 64; var x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
     g.addColorStop(0, 'rgba(255,240,200,1)'); g.addColorStop(0.3, 'rgba(255,200,110,.55)'); g.addColorStop(1, 'rgba(255,180,80,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return (GLOW = c); }
@@ -407,12 +410,12 @@
     endLines: endLines,
     world: {
       mount: function (el, api) { css(); V = { t: 0, w: 1, h: 1, poles: 0, ch: '', el: el, reduce: !!api.reduce, flat: !!api.flat }; make3d(); },
-      scene: function (o) { if (!V) return; var ch = (o.level && o.level.ch) || V.ch; if (o.kind === 'map' || o.kind === 'intro') { V.poles = 0; V.gate = null; if (P3) clearGates(); } V.sled = o.kind === 'map' || o.kind === 'intro'; if (P3 && P3.sled) P3.sled.visible = V.sled; if (P3 && P3.nosson) P3.nosson.visible = V.sled;
+      scene: function (o) { if (!V) return; var ch = (o.level && o.level.ch) || V.ch; if (o.kind === 'map' || o.kind === 'intro') { V.poles = 0; V.gate = null; if (P3) clearGates(); } V.sled = o.kind === 'map' || o.kind === 'intro'; if (P3 && P3.sled) P3.sled.visible = V.sled; if (P3 && P3.nosson) P3.nosson.visible = V.sled; if (P3 && P3.rider) P3.rider.grp.visible = !V.sled;
         if (ch !== V.ch) { V.ch = ch; if (P3 && P3.mood !== moodOf(ch)) { drop3d(); make3d(); } } },
-      roundStart: function (o) { if (!V) return; V.poles = 0; V.sled = false; if (P3 && P3.sled) P3.sled.visible = false; if (P3 && P3.nosson) P3.nosson.visible = false; var ch = o.ch || (o.level && o.level.ch) || V.ch; if (ch !== V.ch) { V.ch = ch; if (P3 && P3.mood !== moodOf(ch)) { drop3d(); make3d(); } }
+      roundStart: function (o) { if (!V) return; V.poles = 0; V.sled = false; if (P3 && P3.sled) P3.sled.visible = false; if (P3 && P3.nosson) P3.nosson.visible = false; if (P3 && P3.rider) P3.rider.grp.visible = true; var ch = o.ch || (o.level && o.level.ch) || V.ch; if (ch !== V.ch) { V.ch = ch; if (P3 && P3.mood !== moodOf(ch)) { drop3d(); make3d(); } }
         T = { ch: V.ch, mode: o.mode, best: 0, lit: false, tuck: false }; if (window.TLVoice) try { TLVoice.start(); } catch (e) {}
         V.plan = plan(V.ch); V.gatesSeen = 0; toPiece(V.plan[0], true); SNOW.wind(true); },
-      item: function (it, api) { sayGate(it, api); if (V && V.plan) { toPiece(V.plan[Math.floor(V.gatesSeen / 3) % V.plan.length]); V.gatesSeen++; } V.gate = { words: (((window.TLGAME.state() || {}).round || {}).choices || []).slice(), t: V.t, ok: -1 }; gates3d(it); },   /* the voice leads every gate: he hears it first (design section 7) */
+      item: function (it, api) { V.it = it; sayGate(it, api); if (V && V.plan) { toPiece(V.plan[Math.floor(V.gatesSeen / 3) % V.plan.length]); V.gatesSeen++; } V.gate = { words: (((window.TLGAME.state() || {}).round || {}).choices || []).slice(), t: V.t, ok: -1 }; gates3d(it); },   /* the voice leads every gate: he hears it first (design section 7) */
       answer: function (r) {
         if (!V) return;
         var was = T ? { lit: T.lit, tuck: T.tuck } : {};
