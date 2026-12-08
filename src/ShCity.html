@@ -56,7 +56,7 @@ function opts(q,attr,picked,hide){ const LT='ABCDEF';
  return `<div class="cy-ops">${q.o.map((o,k)=>{ const gone=hide&&hide.indexOf(k)>=0; if(gone) return `<div class="cy-opi cy-gone"><span class="cy-lt">${LT[k]}</span><span>${E(o)}</span>${P('lock','Not this one')}</div>`;
   return Q(LT[k]+'   '+o,`data-cy="${attr}" data-k="${k}"${picked?' disabled':''}`,'tlk-wide cy-op'); }).join('')}</div>`; }
 function splitQ(t){ t=String(t||''); const k=t.indexOf('  🗣️ '); if(k<0) return E(t); return E(t.slice(0,k))+`<div class="cy-claim">${E(t.slice(k+2))}</div>`; }
-function qCard(q,i,n,label,body){ return card(`<div class="cy-qh">${P('prog','Question '+(i+1)+' of '+n)}${label?P('subj',label):''}</div><div class="cy-qt">${splitQ(q.q)}</div>${q.pic?`<div class="cy-pic">${E(q.pic)}</div>`:''}${body}`,'cy-q'); }
+function qCard(q,i,n,label,body){ return card(`<div class="cy-qh">${P('prog','Question '+(i+1)+' of '+n)}${label?P('subj',label):''}</div><div class="cy-qt${String(q.q).length<=14?' cy-qbig':''}">${splitQ(q.q)}</div>${q.pic?`<div class="cy-pic">${E(q.pic)}</div>`:''}${body}`,'cy-q'); }
 
 /* ================= THE CHAVRUSA ARENA ================= */
 const SUBJ=[['LK','Kodesh','📜'],['HEB','Lashon Hakodesh','א'],['MATH','Math','➗'],['READ','Reading','📖'],['WRIT','Writing','✏️'],['LANG','Language','🔤'],['SCI','Science','🔬'],['SOC','Social Studies','🌎'],['SS','Social Studies','🌎'],['COMP','Computing','💻'],['ELEC','Electives','⚛️'],['LIFE','Life Skills','🧭'],['ART','Arts','🎨'],['FF','Fact Finders','🔎']];
@@ -144,8 +144,8 @@ function topicList(){ const f=String(R.filt||'').toLowerCase(), Lt=topicIds().fi
 /* THE GAME DUEL (row G-E8, docs/games/designs/G-E8.md): the levels he reached in each game he played (server: arGameLevels), in the game's
    order; the SERVER deals the duel (arGameOpen) and checks his chavrusa reached the level too. Classic or Lightning only (no Makshan). */
 function gameH(){ const G=R.gl||[];
- return card(`<h2>🎮 Games: pick a level</h2><p class="cy-sm">You and your chavrusa race on a level you both reached.</p>${(R.mode==='live'?`<div class="cy-tog">${Q('Lightning Round','data-cy="lt"','tlk-small')}${P(R.lt?'now':'lock',R.lt?'On':'Off')}<span class="cy-sm">20 questions, 75 seconds. Answer as many right as you can!</span></div>`:'')}`,'cy-head')
-  +G.map(g=>card(`<h3>${E(g.name)}</h3><div class="cy-list">${g.levels.map(l=>Q((l.now?'Now: ':'✓ ')+l.name,`data-cy="glv" data-g="${E(g.id)}" data-l="${E(l.id)}"`,'tlk-wide cy-left')).join('')}</div>`)).join('')
+ return card(`<h2>🎮 Games: pick a level</h2><p class="cy-sm">You and your chavrusa race on a level you both reached. Your level now is on top.</p>${(R.mode==='live'?`<div class="cy-tog">${Q('Lightning Round','data-cy="lt"','tlk-small')}${P(R.lt?'now':'lock',R.lt?'On':'Off')}<span class="cy-sm">20 questions, 75 seconds. Answer as many right as you can!</span></div>`:'')}`,'cy-head')
+  +G.map(g=>card(`<h3>${E(g.name)}</h3><div class="cy-list">${g.levels.slice().reverse().map(l=>Q((l.now?'Now: ':'✓ ')+l.name,`data-cy="glv" data-g="${E(g.id)}" data-l="${E(l.id)}"`,'tlk-wide cy-left')).join('')}</div>`)).join('')
   +(G.length?'':card('<p class="cy-sm">Play a game first. Then you can duel on it!</p>')); }
 function gameGo(g,lv,again){ if(R.busy) return; R.busy=true; R.mk=false; R.tried={}; R.seenCh={}; const LT=!!R.lt;
  if(!again) R.last={subj:'GAMES',game:g,lv,lt:LT,label:''}; Object.assign(R,{reveal:0,stk:0,lead:0,prevThem:0,shookFx:0,subj:'GAMES'});
@@ -524,7 +524,7 @@ document.addEventListener('keydown',e=>{ const open=K.open, top=open[open.length
 .cy-count{display:grid;place-items:center;min-height:140px}.cy-count b{font-size:110px;font-weight:900;color:#E3A43A;text-shadow:0 6px 0 #fff,0 10px 30px rgba(170,110,10,.35)}
 .cy-pop{animation:cy-pop .5s cubic-bezier(.2,1.6,.4,1) both}@keyframes cy-pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
 .cy-fuse{position:relative;height:28px;border-radius:14px;background:rgba(30,27,75,.12);overflow:hidden}.cy-fuse i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#F59E0B,#FCD34D);transition:width .25s linear}.cy-fuse.hot i{background:linear-gradient(90deg,#EF4444,#F59E0B)}.cy-fuse b{position:relative;display:block;text-align:center;line-height:28px;font-weight:900}
-.cy-qh{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.cy-qt{font-size:clamp(20px,2.4vw,26px);font-weight:800;line-height:1.35;margin:4px 0 12px}
+.cy-qh{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.cy-qt{font-size:clamp(20px,2.4vw,26px);font-weight:800;line-height:1.35;margin:4px 0 12px}.cy-qt.cy-qbig{font-size:clamp(40px,5vw,56px);line-height:1.15;text-align:center;letter-spacing:.02em}
 .cy-pic{font-size:34px;text-align:center;margin:6px 0}
 .cy-claim{margin-top:10px;padding:12px 14px;border-radius:16px;background:#FFF3D6;border:2px dashed #F2A10F;font-size:.85em}
 .cy-ops{display:grid;gap:10px}.tlk.tlk-quiet.cy-op{justify-content:flex-start;text-align:left;min-height:60px;white-space:pre-wrap}
