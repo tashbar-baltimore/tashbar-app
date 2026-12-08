@@ -300,7 +300,8 @@
       var ps = a.split('|');
       if (d[3] === 'made' && ps.every(function (p) { return BY[p] && up(BY[p], V.lv); })) { V.mode = 'trace';   /* review 5: only the made-order trace is a path across the sky (day after day); a phrase in English order is a row of lamps, every name in clear space */ V.need = ps.length; var fs = {}; ps.forEach(function (p) { fs[BY[p].f] = 1; }); V.fl = Object.keys(fs); }
       else { V.mode = 'lamps'; V.need = ps.length; var uniq = ps.filter(function (p, i) { return ps.indexOf(p) === i; }), extra = STARS.filter(function (s) { return up(s, V.lv) && uniq.indexOf(s.t) < 0 && s.t.length < 16; }).map(function (s) { return s.t; });
-        lampRow(shuffle(uniq.concat(shuffle(extra).slice(0, d[3] === 'steps' ? 0 : Math.max(1, 4 - uniq.length)))).map(function (t) { return { id: t, text: t }; }), false); }
+        var fa = {}; uniq.forEach(function (p) { if (BY[p]) fa[BY[p].f] = 1; }); extra = shuffle(extra.filter(function (t) { return BY[t] && fa[BY[t].f]; })).concat(shuffle(extra.filter(function (t) { return !(BY[t] && fa[BY[t].f]); })));   /* review 19: decoys first from the answer's own families (to, them: other little words), so the order must be read */
+        lampRow(shuffle(uniq.concat(extra.slice(0, d[3] === 'steps' ? 0 : Math.max(1, 4 - uniq.length)))).map(function (t) { return { id: t, text: t }; }), false); }
     } else if (k === 'find') { V.mode = 'lamps'; var ws = words(d); lampRow(ws.map(function (wd, i) { return { id: String(i + 1), text: wd, he: true }; }).reverse().concat([{ id: 'done', text: 'Done ✓', done: true }]), true); }
     else if (k === 'count') { V.mode = 'lamps'; var n = words(d).length; lampRow(Array.apply(null, Array(n + 1)).map(function (_, i) { return { id: String(i), text: String(i) }; }), false); }
     else { V.mode = 'fam';   /* he chooses among 4 families: the right one (and Front letters when the word has one) and its nearest neighbours in the sky */
