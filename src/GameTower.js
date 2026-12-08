@@ -326,6 +326,18 @@ GT_BANK.R3 = (function () {
       { id: 't4', name: 'The Reading Room' }, { id: 't5', name: 'The Hall of Mirrors' }, { id: 't6', name: 'The Clock Room' }
     ],
     answer: function (lv, d) { var k = AT[OP[lv]]; return k == null || !d || d[k] == null ? null : String(d[k]); },
+    /* THE GAME DUEL (row G-E8, docs/games/designs/G-E8.md): the question in plain words and the item's own wrong words (each was checked not
+       to fit when the item was made); the Arena adds the right word from answer() and shuffles */
+    duel: function (lv, d) {
+      var op = OP[lv], star = function (t) { var m = /\*([^*]+)\*/.exec(t); return m ? m[1] : ''; };
+      if (op === 'gap') return { q: d[0].replace('_', '___'), o: d.slice(2, 4) };
+      if (op === 'part') return { q: 'Make a word that means “' + d[0] + '”: ' + (d[5] === 'suf' ? d[1] + ' + ___' : '___ + ' + d[1]), o: d.slice(3, 5) };
+      if (op === 'clue') return { q: d[0].replace(/\*/g, '') + ' What does “' + star(d[0]) + '” mean?', o: d.slice(2, 5) };
+      if (op === 'twin') return { q: 'Which word means ' + (d[1] === 'same' ? 'the same as' : 'the opposite of') + ' “' + d[0] + '”?', o: d.slice(3, 6) };
+      if (op === 'root') return { q: 'In “' + d[0] + '”, what does the root “' + d[1] + '” mean?', o: d.slice(3, 6) };
+      if (op === 'rootw') return { q: 'Which word has a root that means “' + d[0] + '”?', o: d.slice(2, 5) };
+      return null;
+    },
     target: function (grade) { return grade != null && grade <= 3 ? 6000 : grade != null && grade <= 5 ? 5000 : 4500; },
     masters: { 'READ.VOC.L03.01': ['P1'], 'READ.PHON.L04.01': ['P1', 'P2', 'P3'], 'READ.VOC.L04.01': ['V1', 'V2'], 'READ.VOC.L05.01': ['S1', 'S2', 'S3'], 'READ.VOC.L06.01': ['R1', 'R2', 'R3'] }
   };

@@ -41,7 +41,7 @@ New:
 3. **The duel itself** runs on the Arena's board, unchanged, with the game's question text (from the game's `duel()` hook) and its 3-4 answer tiles.
 4. **Rematch** deals a fresh 10 from the same level.
 
-Makshan mode and the Shtender duel (one Chromebook) also work with game levels; the Challenge (ghost race) does too, because they all use the same question list.
+Game levels are offered in **classic and Lightning duels only** (review 2026-12-08). Makshan mode, the Shtender duel (one Chromebook) and the Challenge (ghost race) need the right answer on the page or skip the guest's level check, so they stay on topics, as today; none of them was asked for.
 
 ## 5. One duel, second by second
 
@@ -50,7 +50,7 @@ Makshan mode and the Shtender duel (one Chromebook) also work with game levels; 
 - Lightning: up to 20 items in 75 seconds.
 - End: drum roll (1.7 s), the winner, the review of misses with the right answer, teach, handshake, rematch.
 
-Answers per minute: classic about 9-12; Lightning 12-16. (E8 in the plan: "10 per duel". A duel is a short showdown, not his practice; B1's 12-a-minute is met in Lightning and is not the job of a classic duel.)
+Answers per minute: classic about 9-12; Lightning 12-16. (E8 in the plan: "10 per duel". A duel is a short showdown, not his practice; B1's 12-a-minute is met in Lightning. The classic duel's 1.3 s pause between questions is the live Arena's and is an exception to B1 for a showdown: written here so the HoS sees it.)
 
 ## 6. Every item kind, and how its answer is checked
 
@@ -58,16 +58,18 @@ The server builds every question; the page never chooses the right answer (today
 1. takes the item from the level's own list (`gcItemsOf_`),
 2. gets the ONE right answer from the game's own `answer(lv, d)` (the same function that checks his game answers),
 3. asks the game's `duel(lv, d)` hook for the question text and the wrong choices,
-4. refuses the item if a wrong choice equals the right answer (after `gcSame_`), or if there are fewer than 2 wrong choices,
+4. drops a wrong choice that equals the right answer (after `gcSame_`, or the same word in other capitals); an item left with fewer than 2 wrong choices would be skipped, and the test proves that never happens: every item of every level (1,170 today) makes a question with the right answer exactly once,
 5. shuffles the choices and keeps the right index on the server (as every Arena duel does).
 
 | Game | Item kind | Question text | Wrong choices | How the answer was checked |
 |---|---|---|---|---|
-| Sky | `+` [a, b] | "a + b = ?" | the near misses a boy really makes: right ± 1, right ± 2, right ± 10 (never below 0), in that order, the first 3 distinct | right = `answer()`; a test solves every item of every level with plain arithmetic and checks no wrong choice equals it |
-| Sky | `+?` [a, 10] | "a + ? = 10" | 10 - a ± 1, and a itself when it is not the answer (the boy who copies the number), then ± 2 | same test |
-| Sky | `-` [a, b] | "a − b = ?" | right ± 1, a + b (added instead), right ± 2 | same test |
-| Sky | `×` [a, b] | "a × b = ?" | the neighbours in the same table: a × (b ± 1) and (a ± 1) × b, then right ± 1; never the right answer | same test; for 0 and 1 rows: right ± 1, a + b |
-| Sky | `÷` [a, b] | "a ÷ b = ?" | quotient ± 1, quotient ± 2, the divisor b when it is not the answer (never below 0) | same test |
+| Sky | `+` [a, b] | "a + b = ?" | 3 drawn at random from right ± 1, ± 2, ± 10 | right = `answer()`; the test works out every fact text and checks it equals the right answer |
+| Sky | `+?` [a, 10] | "a + ? = 10" | 3 drawn from 10 - a ± 1, ± 2, and a itself (the boy who copies the number) | same test |
+| Sky | `-` [a, b] | "a − b = ?" | 3 drawn from right ± 1, ± 2, and a + b (added instead) | same test |
+| Sky | `×` [a, b] | "a × b = ?" | 3 drawn from the neighbours in the table a × (b ± 1), (a ± 1) × b, right ± 1, ± 2, a + b | same test |
+| Sky | `÷` [a, b] | "a ÷ b = ?" | 3 drawn from quotient ± 1, ± 2, and b | same test (division: evidence only, as in the game) |
+
+For every Sky item the pool is cleaned first: never below 0, never the right answer, no duplicates (so 0 × 0, 7 × 7, 10 − 0 and 10 − ? never repeat or give themselves away). Then the server first picks at random how many wrong answers sit BELOW the right one (0 to 3, as far as the pool allows) and draws them from each side, so the right answer's place among the four numbers gives nothing away (review 2026-12-08: "right ± 1, then ± 2" always put it second). The test deals every item 5 times and fails if any place holds the right answer more than 40% of the time (today about 27 / 30 / 28 / 14%).
 | Tower | `gap` [sentence, RIGHT, wrong, wrong, tip] | the sentence with ___ | the item's own two wrong words | the game's answer; each wrong word was checked when the game was built not to fit (G-E1W design); the test checks none equals the right word |
 | Tower | `part` | "Make a word that means 'not happy': ___ + happy" (or "care + ___") | the item's own two wrong parts | same |
 | Tower | `clue` | the sentence, then "What does *narrow* mean?" | the item's own three wrong meanings | same |
@@ -79,8 +81,8 @@ A new game joins by adding `duel: function (lv, d) { return { q: '...', o: ['wro
 
 ## 7. The lines nobody crosses
 
-- **L1 money and mastery:** a Game Duel pays no money and masters nothing (a choice of 4 is easier than the game's own answer pad). It earns only Arena points, as every duel does today (`arPoints_`, server side, capped at 12 duels a day and 4 with the same chavrusa). Nothing new is paid.
-- **Evidence:** each answer is evidence under the level's skill (or the game's `skillOf`), phase `arena`, as every Arena answer is today, so his teacher sees it; it never changes his game state.
+- **L1 money and mastery:** a Game Duel pays no money and masters nothing (a duel never calls `gcSave`, so it never changes his game, his rounds or his mastery). It earns only Arena points, as every duel does today (`arPoints_`, server side, capped at 12 duels a day and 4 with the same chavrusa). Nothing new is paid.
+- **Evidence:** the Arena page writes each answer as evidence under the level's skill (or the game's `skillOf`), phase `arena`, as it does for every Arena answer today. The teacher's games gap map reads only phase `game` rows, so duel answers do not show there; they show where Arena answers already show. It never changes his game state.
 - **L2:** the server re-checks every answer (section 6). A wrong key is the worst bug; the test solves every item.
 - **L3:** the live games in it have no Kodesh items. A Kodesh game that adds `duel()` later brings its own REVIEW line.
 - **L5:** buttons only from the kit (the Arena already uses `TLK`); no money on any screen; Kindergarten and Grade 1 boys have no games, so no Games tile.
@@ -108,7 +110,7 @@ The Duel adds no world and no art, so gate 0 (the kit) and gate 2's new look do 
 
 ## 10. Files
 
-- `src/GameDuel.js` (new): `arGameLevels(token)` (his reached levels in every duel game) and `arGameOpen(token, pack)` (`{ game, lv, mode, av }`: builds and opens the duel through the Arena's own opener); the guest check in `arJoin`.
+- `src/GameDuel.js` (new): `arGameLevels(token)` (his reached levels in every duel game) and `arGameOpen(token, pack)` (`{ game, lv, mode, av }`: checks on the server that the HOST reached the level, builds the duel and opens it through the Arena's own opener, storing `game: { id, lv }` in the match); `gdCanJoin_`, the guest check `arJoin` calls. The duel's subject (for the Arena quest "two subjects") is the first part of the level's skill id (MATH, READ).
 - `src/Arena.js`: `arOpen` split so the server-built pack uses the same opener; `arJoin` calls the game-level check when the duel has a game.
 - `src/GameSky.js`, `src/GameTower.js`: the `duel()` hook.
 - `src/ShCity.html`: the Games tile and the level pick.
