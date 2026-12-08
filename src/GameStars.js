@@ -17,7 +17,7 @@
 var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
 /* the families of the sky, chapter 1 (The Beginning, the six days, the little front letters): each meaning star lives in exactly one */
 var GS_FAMILY = {
-  d1: { name: 'Day 1', stars: ['light', 'day', 'night'] },   /* a Day family: made or named on that day (the L02.02 lesson's own day sort) */
+  d1: { name: 'Day 1', stars: ['light', 'day', 'night'] },   /* a Day family: the words the Torah makes or names in that day's account (the L02.02 lesson's own day sort; the sky and the land were created in 1:1 and named on Days 2 and 3) */
   d2: { name: 'Day 2', stars: ['sky', 'a sky dome'] },
   d3: { name: 'Day 3', stars: ['land', 'a tree', 'fruit', 'a seed'] },
   d4: { name: 'Day 4', stars: ['lights in the sky'] }, d5: { name: 'Day 5', stars: [] }, d6: { name: 'Day 6', stars: [] },   /* a star joins its family on the rung that teaches it */
@@ -48,9 +48,9 @@ var GS_BANK = {
     ['trace', 'עֵץ · שָׁמַיִם · אוֹר', 'light|sky|a tree', 'made'],
     ['trace', 'שָׁמַיִם · יוֹם · אֶרֶץ', 'day|sky|land', 'made'],
     ['trace', 'עֵץ · לַיְלָה · שָׁמַיִם', 'night|sky|a tree', 'made'],
-    ['find', 'אוֹר · עֵץ · יוֹם · אֶרֶץ · לַיְלָה', '1,3,5', 'every word made or named on Day 1'],
-    ['find', 'עֵץ · יוֹם · אוֹר · אֶרֶץ', '1,4', 'every word made or named on Day 3'],
-    ['find', 'יוֹם · שָׁמַיִם · לַיְלָה · אֶרֶץ', '2', 'every word made or named on Day 2']
+    ['find', 'אוֹר · עֵץ · יוֹם · אֶרֶץ · לַיְלָה', '1,3,5', 'every word whose star is in Day 1'],
+    ['find', 'עֵץ · יוֹם · אוֹר · אֶרֶץ', '1,4', 'every word whose star is in Day 3'],
+    ['find', 'יוֹם · שָׁמַיִם · לַיְלָה · אֶרֶץ', '2', 'every word whose star is in Day 2']
   ],
   /* A2 The hook vav in front: and (LK.CHU.L02.03), on the seven words */
   A2: [
@@ -98,7 +98,7 @@ var GS_BANK = {
     ['trace', 'וַיְהִי · לַיְלָה · וְאֶרֶץ', 'and there was|night|and|land', 'english'],
     ['trace', 'וַיְהִי · עֵץ · וּמַיִם', 'and there was|a tree|and|water', 'english'],
     ['find', 'וַיְהִי עֶרֶב וַיְהִי בֹקֶר יוֹם שְׁלִישִׁי', '1,3', 'every word that means "and there was"'],
-    ['find', 'יְהִי · וַיְהִי · עֵץ · וַיְהִי · וַיֹּאמֶר', '2,4', 'every word that means "and there was"'],
+    ['find', 'יְהִי · וַיְהִי · עֵץ · וַיֹּאמֶר · לַיְלָה', '2', 'the word that means "and there was"'],
     ['find', 'וַיְהִי · עֵץ · יְהִי · לַיְלָה', '3', 'the word that means "let there be"']
   ],
   /* B1 Root to meaning (LK.CHU.L03.01): the say, call and create roots. The level asks "Swing to its root". */
@@ -152,8 +152,8 @@ var GS_BANK = {
     ['aim', 'מַיִם', 'water', 'w'], ['aim', 'רָקִיעַ', 'a sky dome', 'd2'], ['aim', 'מְאֹרֹת', 'lights in the sky', 'd4'],
     ['recall', 'פְּרִי', 'fruit', 'd3'], ['recall', 'זֶרַע', 'a seed', 'd3'], ['recall', 'אֶחָד', 'one', 'num'], ['recall', 'עֵץ', 'a tree', 'd3'],
     ['recall', 'מַיִם', 'water', 'w'], ['recall', 'רָקִיעַ', 'a sky dome', 'd2'], ['recall', 'מְאֹרֹת', 'lights in the sky', 'd4'],
-    ['find', 'פְּרִי · אוֹר · זֶרַע · רָקִיעַ · עֵץ', '1,3,5', 'every word made or named on Day 3'],
-    ['find', 'מַיִם · שָׁמַיִם · הַמַּיִם · הַשָּׁמַיִם', '1,3', 'every word that means water'],
+    ['find', 'פְּרִי · אוֹר · זֶרַע · רָקִיעַ · עֵץ', '1,3,5', 'every word whose star is in Day 3'],
+    ['find', 'מַיִם · שָׁמַיִם · הַמַּיִם · הַשָּׁמַיִם', '1,3', 'every word with water in its meaning'],
     ['find', 'עֵץ · רָקִיעַ · פְּרִי · מְאֹרֹת', '2,4', 'every word for something up in the sky'],
     ['trace', 'פְּרִי · מְאֹרֹת · רָקִיעַ', 'a sky dome|fruit|lights in the sky', 'made'],
     ['trace', 'זֶרַע · שָׁמַיִם · אוֹר', 'light|sky|a seed', 'made'],
@@ -164,10 +164,10 @@ var GS_BANK = {
     ['recall', 'אוֹר', 'light', 'd1'], ['recall', 'יוֹם', 'day', 'd1'], ['recall', 'לַיְלָה', 'night', 'd1'], ['recall', 'שָׁמַיִם', 'sky', 'd2'],
     ['recall', 'רָקִיעַ', 'a sky dome', 'd2'], ['recall', 'אֶרֶץ', 'land', 'd3'], ['recall', 'עֵץ', 'a tree', 'd3'], ['recall', 'פְּרִי', 'fruit', 'd3'],
     ['recall', 'זֶרַע', 'a seed', 'd3'], ['recall', 'מְאֹרֹת', 'lights in the sky', 'd4'], ['recall', 'מַיִם', 'water', 'w'], ['recall', 'אֶחָד', 'one', 'num'],
-    ['find', 'לַיְלָה · עֵץ · אוֹר · זֶרַע · יוֹם', '1,3,5', 'every word made or named on Day 1'],
-    ['find', 'זֶרַע · רָקִיעַ · אֶרֶץ · מְאֹרֹת', '1,3', 'every word made or named on Day 3'],
-    ['find', 'מְאֹרֹת · פְּרִי · רָקִיעַ · זֶרַע', '1', 'every word made or named on Day 4'],
-    ['find', 'אֶחָד · שָׁמַיִם · פְּרִי · רָקִיעַ', '2,4', 'every word made or named on Day 2'],
+    ['find', 'לַיְלָה · עֵץ · אוֹר · זֶרַע · יוֹם', '1,3,5', 'every word whose star is in Day 1'],
+    ['find', 'זֶרַע · רָקִיעַ · אֶרֶץ · מְאֹרֹת', '1,3', 'every word whose star is in Day 3'],
+    ['find', 'מְאֹרֹת · פְּרִי · רָקִיעַ · זֶרַע', '1', 'every word whose star is in Day 4'],
+    ['find', 'אֶחָד · שָׁמַיִם · פְּרִי · רָקִיעַ', '2,4', 'every word whose star is in Day 2'],
     ['trace', 'מְאֹרֹת · אוֹר · פְּרִי', 'light|fruit|lights in the sky', 'made'],
     ['trace', 'עֵץ · רָקִיעַ · יוֹם', 'day|a sky dome|a tree', 'made'],
     ['trace', 'זֶרַע · וּפְרִי', 'a seed|and|fruit', 'english'],

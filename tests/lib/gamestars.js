@@ -52,7 +52,7 @@ function server() {
   /* find and trace items checked by meaning: "made on Day N" finds light exactly the words of that day */
   const MEAN = {}; L.forEach(l => l.items.forEach(d => { if (d[0] === 'aim' || d[0] === 'recall') MEAN[strip(d[1])] = d[3]; }));
   L.forEach(l => l.items.forEach(d => {
-    const m = d[0] === 'find' && (/made or named on Day (\d)/.exec(d[3]) || (/The Beginning/.test(d[3]) && [0, '0'])); if (!m) return;
+    const m = d[0] === 'find' && (/(?:made or named on|whose star is in) Day (\d)/.exec(d[3]) || (/The Beginning/.test(d[3]) && [0, '0'])); if (!m) return;
     const fam = m[1] === '0' ? 'b0' : 'd' + m[1], want = strip(d[1]).split(/\s*·\s*/).map((w, i) => MEAN[w] === fam ? i + 1 : 0).filter(Boolean).join(',');
     if (want !== d[2]) bad.push(l.id + ' ' + JSON.stringify(d) + ': the Day ' + m[1] + ' words are ' + want);
   }));

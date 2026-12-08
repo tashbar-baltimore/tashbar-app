@@ -89,7 +89,7 @@
   /* ---------- the panel (the core's card): the Hebrew word, still; the question above it ---------- */
   function ask(it) {
     var d = it.d || [], k = d[0];
-    if (k === 'trace') return d[3] === 'made' ? 'Light them in day order' : d[3] === 'steps' ? 'Light the steps in order' : String(d[1] || '').indexOf(' · ') < 0 ? 'Light its English words in order' : 'Light them in English order';   /* review 18: one Hebrew word, its English words */
+    if (k === 'trace') return d[3] === 'made' ? 'Light them in the order of their Day stars' : d[3] === 'steps' ? 'Light the steps in order' : String(d[1] || '').indexOf(' · ') < 0 ? 'Light its English words in order' : 'Light them in English order';   /* review 18: one Hebrew word, its English words */
     if (k === 'find') return 'Light ' + d[3] + ', then Done';
     if (k === 'count') return String(d[3] || 'How many?');
     if (k === 'lit') return 'What does the lit word mean?';
@@ -97,6 +97,7 @@
     if (k === 'recall') return 'Where does it live? The stars hide their names';
     return ASK[lvOf(it)] || 'Where does it live?';
   }
+  var WHY_DAY = { light: 'light was made on Day 1', day: 'day was named on Day 1', night: 'night was named on Day 1', sky: 'the sky was named on Day 2', 'a sky dome': 'the sky dome was made on Day 2', land: 'the land was named on Day 3', 'a tree': 'trees were made on Day 3', fruit: 'fruit was made on Day 3', 'a seed': 'seeds were made on Day 3', 'lights in the sky': 'the lights in the sky were made on Day 4' };   /* review 23: the true reason for each Day star (the sky and the land were created in 1:1, named on Days 2 and 3) */
   function show(it) {
     var d = it.d || [], k = d[0], w = String(d[1] || ''), html;
     if (k === 'lit') { var ws = w.split(/([ \u05BE])/), n = Number(d[3]), wi = 0; html = ws.map(function (x) { if (x === ' ' || x === '\u05BE') return x; wi++; return wi === n ? '<mark>' + esc(x) + '</mark>' : esc(x); }).join(''); }
@@ -120,7 +121,7 @@
       var hid = k === 'front' && d[3] !== 'ה' && /(^| )the /.test(a) ? '<p>The vowel under <b>' + esc(d[3]) + '</b> hides a ה: it means <b>the</b>.</p>' : '';
       var frN = P && P.pre.length ? ((famOf(P.pre[0]) || {}).name || 'Front letters') : '', fn = F ? F.name : '';   /* review 5: each piece in its own family (and is never in Day 1) */
       var tail = P && P.pre.length ? '<p>Tap ' + P.pre.map(function (p) { return '<b>' + esc(p) + '</b>'; }).join(', then ') + ' in <b>' + esc(frN) + '</b>, then <b>' + esc(P.base) + '</b> in <b>' + esc(fn) + '</b>.</p>'   /* review 6: the order and the families in one line (the why is at most 3 lines) */
-        : '<p>Its star is in <b>' + esc(fn) + '</b>' + (/^Day [0-9]/.test(fn) ? ', the day it was made or named' : '') + '.</p>';   /* review 21: never "Day lives in Day 1" under יוֹם שְׁלִישִׁי */
+        : '<p>Its star is in <b>' + esc(fn) + '</b>' + (WHY_DAY[P ? P.base : a] ? ': ' + WHY_DAY[P ? P.base : a] : '') + '.</p>';   /* review 21: never "Day lives in Day 1" under יוֹם שְׁלִישִׁי */
       return '<div class="gs-why"><p>It means <b>' + esc(a) + '</b>.</p>' + hid + tail + '</div>';
     }
     if (k === 'trace') return '<div class="gs-why"><p>In order: <b>' + esc(a.split('|').join(' → ')) + '</b></p></div>';
@@ -134,13 +135,13 @@
     if (k === 'trace') return 'The order is ' + a.split('|').join(', then ') + '.';
     if (k === 'find') return 'Look again at each word.';
     if (k === 'count') return a === '1' ? 'Only 1 word fits.' : a === '0' ? 'None of them fit.' : a + ' words fit.';
-    return 'It means ' + a + '.' + (F ? ' Its star is in ' + F.name + (/^Day [0-9]/.test(F.name) ? ', the day it was made or named' : '') + '.' : '') + (P && P.pre.length && famOf(P.pre[0]) ? ' ' + P.pre.join(' and ') + (P.pre.length > 1 ? ' live' : ' lives') + ' in ' + famOf(P.pre[0]).name + '.' : '');
+    return 'It means ' + a + '.' + (F ? ' Its star is in ' + F.name + (WHY_DAY[P ? P.base : a] ? ': ' + WHY_DAY[P ? P.base : a] : '') + '.' : '') + (P && P.pre.length && famOf(P.pre[0]) ? ' ' + P.pre.join(' and ') + (P.pre.length > 1 ? ' live' : ' lives') + ' in ' + famOf(P.pre[0]).name + '.' : '');
   }
   function howTo(it) {
     var d = it.d || [], k = d[0];
     if (k === 'front' && d[3] !== 'ה' && /(^| )the /.test(String(it.a))) return { steps: ['Look at the first letter: ב in, ל to, מ from.', 'Look under it. A ַ or ָ there hides a ה.', 'The hidden ה means the.', 'Tap the front letter, then the word.'], example: 'בַּיּוֹם: the ַ under ב hides a ה. In + the + day = in the day.' };
     if (k === 'front') return { steps: ['Look at the first letter of the word.', 'Is it a front letter: ו and, ה the, ב in, ל to, מ from?', 'Tap Front letters, then that letter\'s star.', 'Then find the rest of the word in its family.'], example: 'וְיוֹם: ו is and, יוֹם is day. Tap and, then day.' };
-    if (k === 'trace') return { steps: ['Read each word on the panel.', 'Say each one in English.', d[3] === 'made' ? 'Which one\'s day comes first? (the day it was made or named)' : d[3] === 'steps' ? 'What do you do first?' : 'How do we say it in English?', 'Light them one by one, in that order.'], example: d[3] === 'made' ? 'Light is from Day 1; the sky was named on Day 2. Light comes first.' : 'יוֹם · וְעֵץ: day, and, a tree.' };
+    if (k === 'trace') return { steps: ['Read each word on the panel.', 'Say each one in English.', d[3] === 'made' ? 'Which one\'s Day star comes first? (Day 1, then Day 2, then Day 3)' : d[3] === 'steps' ? 'What do you do first?' : 'How do we say it in English?', 'Light them one by one, in that order.'], example: d[3] === 'made' ? 'Light was made on Day 1; the sky was named on Day 2. Light comes first.' : 'יוֹם · וְעֵץ: day, and, a tree.' };
     if (k === 'find') return { steps: ['Read the words, one at a time.', 'Ask about each word: does it fit?', 'Light every lamp that fits.', 'Then tap Done.'], example: 'Day 1 holds light, day and night.' };
     if (k === 'count') return { steps: ['Read the words one at a time.', 'Count each word that fits.', 'Tap that number.'], example: 'Count with your finger, word by word.' };
     return { steps: ['Read the word on the panel.', 'Say it in English in your head.', 'Tap the family of stars it lives in.', 'Then tap its star.'], example: 'יוֹם means day. Day was named on Day 1: tap Day 1, then day.' };
