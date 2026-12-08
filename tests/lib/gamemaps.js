@@ -273,4 +273,76 @@ function server() {
   return { fails, oks };
 }
 
-module.exports = { server };
+/* page(pg): the Map Tower page (src/GameMapsUI.html) on the kid page, a made-up Grade 3 boy, at Chromebook and phone size:
+   the story and map each have one gold button; a round on Four ways uses the world input (the places and arrows are the targets, with
+   off-screen keys, no number pad, no tiles); a miss shows why; the round plays to its end card; Close closes it. The server is faked here
+   (the real server is checked by server() above). */
+function freshView() {
+  const rt = createRuntime({ store: { books: {}, props: {} } });
+  return JSON.parse(vm.runInContext('(function(){ var G = GC_GAMES.maps; G.id = "maps"; var v = gcView_(G, { lv: {}, days: {}, boss: {} }, "TEST-GM9", 3, "2026-12-08"); v.today = { cents: 0, cap: 2500, rounds: 0, ms: 0 }; return JSON.stringify(v); })()', rt.ctx));
+}
+async function page(pg) {
+  const fails = [], oks = [], view = freshView();
+  for (const vp of [{ width: 1366, height: 768 }, { width: 390, height: 844 }]) {
+    await pg.setViewportSize(vp); const at = 'map tower page ' + vp.width + 'px: ';
+    const r = await pg.evaluate(async (V0) => {
+      const out = { bad: [], saves: [] }, bad = m => out.bad.push(m), sleep = ms => new Promise(x => setTimeout(x, ms)), Q = s => document.querySelector(s);
+      if (!window.TLGAME || !TLGAME.has('maps')) { bad('GameMapsUI.html did not load (the maps game is missing)'); return out; }
+      const KEEP = { st: A.st, view: A.view, tok: SRV.token, run: window.google.script.run };
+      const V = JSON.parse(JSON.stringify(V0)), orig = KEEP.run;
+      V.placed = true; V.cur = 'A1'; V.levels.forEach(l => { l.state = l.id === 'A1' ? 'working' : 'new'; });
+      const chain = (okf, nof) => new Proxy({}, { get(_, k) { if (k === 'withSuccessHandler') return f => chain(f, nof); if (k === 'withFailureHandler') return f => chain(okf, f); if (k === 'withUserObject') return () => chain(okf, nof);
+        return (...a) => setTimeout(() => {
+          if (k === 'gcMine') return okf && okf(JSON.parse(JSON.stringify(V)));
+          if (k === 'gcStart') return okf && okf({ ok: true, id: 'mtest' + Math.random().toString(36).slice(2, 10) });
+          if (k === 'gcSave') { out.saves.push(a[3]); return okf && okf({ ok: true, paid: [{ why: 'right answer', cents: 200 }], cents: 200, qualified: true, newBest: false, best: 5000, mastered: [], cur: 'A1', levels: V.levels, today: V.today, boss: {}, masteredSkills: [] }); }
+          return orig.withSuccessHandler(okf).withFailureHandler(nof)[k](...a); }, 20); } });
+      const golds = () => document.querySelectorAll('#tlg .tlk-main').length;
+      const waitFor = async (fn, ms) => { const t = Date.now(); while (Date.now() - t < (ms || 5000)) { if (fn()) return true; await sleep(40); } return false; };
+      const playing = () => TLGAME.state() && TLGAME.state().round && !TLGAME.state().round.lock && TLGAME.state().screen === 'play';
+      const rightOf = R => String(R.item.a != null ? R.item.a : R.item.d[2]);
+      const keyFor = (R, v) => Q('#tlg [data-tlg="wt"][data-wt="' + R.world.findIndex(t => String(t.v) === v) + '"]');
+      try {
+        window.google.script.run = chain(null, null);
+        SRV.token = 't'; A.st = loadStudent({ id: 'TEST-GM9', name: 'Made-up Boy' }); A.st.grade = 3; A.st.skills = {}; A.st.balance = 5; A.view = 'hub';
+        try { localStorage.removeItem('tlg-maps-seen-TEST-GM9'); } catch (e) {}
+        if (!TLGAME.open('maps', { from: 'test' })) bad('TLGAME.open must open The Map Tower for a Grade 3 boy');
+        if (!(await waitFor(() => Q('#tlg [data-tlg="go"]') || Q('#tlg [data-tlg="play"]')))) bad('the story or the map did not show');
+        if (Q('#tlg [data-tlg="go"]')) { if (golds() !== 1) bad('the story has exactly one gold button (got ' + golds() + ')'); Q('#tlg [data-tlg="go"]').click(); }
+        if (!(await waitFor(() => Q('#tlg [data-tlg="play"]')))) bad('the map with its Open button must show');
+        else if (golds() !== 1) bad('the map has exactly one gold button (got ' + golds() + ')');
+        Q('#tlg [data-tlg="play"]') && Q('#tlg [data-tlg="play"]').click();
+        if (!(await waitFor(playing))) { bad('the round did not start'); return out; }
+        let R = TLGAME.state().round;
+        if (R.input !== 'world') bad('a Map Tower round uses the world input (got ' + R.input + ')');
+        const keys = document.querySelectorAll('#tlg [data-tlg="wt"]');
+        if (!R.world || R.world.length < 2 || R.world.length > 9 || keys.length !== R.world.length) bad('the world gives 2 to 9 targets, each with a key (got ' + (R.world || []).length + ' targets, ' + keys.length + ' keys)');
+        if (Q('#tlg [data-tlg="k"]') || Q('#tlg [data-tlg="c"]')) bad('the Map Tower shows no number pad and no tiles');
+        if (!Q('#tlg canvas')) bad('the valley (a canvas) is missing');
+        if (/=\s*_+/.test((Q('#tlg .tlg-card') || {}).innerText || '')) bad('a direction question shows no "= ___" blank');
+        if (document.documentElement.scrollWidth > innerWidth + 1) bad('the game makes the page scroll sideways');
+        if (golds() > 1) bad('the play screen has at most one gold button');
+        const wrong = R.world.find(t => String(t.v) !== rightOf(R)); keyFor(R, String(wrong.v)).click();
+        if (!(await waitFor(() => Q('#tlg .tlg-why'), 1500))) bad('a miss must show the right answer and why');
+        await sleep(2400);
+        let guard = 0;
+        while (TLGAME.state() && TLGAME.state().round && guard++ < 60) {
+          if (!(await waitFor(playing, 4000))) break; R = TLGAME.state().round; if (!R) break;
+          const k = keyFor(R, rightOf(R)); if (!k) { bad('the right target has no key for ' + JSON.stringify(R.item.d)); break; } k.click(); await sleep(80);
+        }
+        if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000))) bad('the round must end with its end card');
+        const play = out.saves.find(x => x.mode === 'play'); if (!play || play.answers.length < 21) bad('the round sends its answers to the server (got ' + JSON.stringify(play && play.answers.length) + ')');
+        if (golds() !== 1) bad('the end card has exactly one gold button');
+        const log = ((window.GMAPS || {}).log || []).map(e => e.k); if (log.indexOf('mount') < 0 || log.indexOf('item') < 0 || log.indexOf('answer') < 0) bad('the world must mount, take each item and hear each answer');
+        const c = Q('#tlg [data-tlg="close"]'); if (c) c.click(); await sleep(100); if (Q('#tlg')) bad('Close must close the game');
+      } catch (e) { bad('crashed: ' + String(e && e.stack || e).slice(0, 200)); }
+      finally { try { TLGAME.close(); } catch (e) {} A.st = KEEP.st; A.view = KEEP.view; SRV.token = KEEP.tok; window.google.script.run = KEEP.run; }
+      return out;
+    }, view);
+    r.bad.forEach(b => fails.push(at + b));
+    if (!r.bad.length) oks.push(at + 'story, map, a world round (miss, then right landings), end card, Close');
+  }
+  return { fails, oks };
+}
+
+module.exports = { server, page };
