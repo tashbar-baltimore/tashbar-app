@@ -51,7 +51,8 @@ body.ob-on > #tlms-fx{ display:block !important; }
   color:#5B3A00; font:900 21px/1 var(--display,system-ui),system-ui,sans-serif; font-variant-numeric:tabular-nums; white-space:nowrap;
   opacity:0; visibility:hidden; transition:opacity .25s, box-shadow .3s, border-color .3s, scale .4s cubic-bezier(.3,1.5,.5,1); will-change:transform; transform-origin:50% 0; }
 #tlms.on{ opacity:1; visibility:visible; }
-#tlms.on.off{ visibility:hidden; transition:none; }   /* in a lesson with no room for it: out of sight at once (it never slides over the work) */
+#tlms.on.off{ visibility:hidden; transition:none; }
+#tlms.calm-plain{transition:none!important;animation:none!important;scale:1!important}  /* instant docking in the plain player, not a trip across the work */   /* in a lesson with no room for it: out of sight at once (it never slides over the work) */
 #tlms.up{ z-index:${HI}; }
 #tlms.peek{ transition:opacity .25s, box-shadow .3s, border-color .3s, scale .4s, transform .38s cubic-bezier(.3,1.35,.5,1); }
 #tlms .tc{ width:32px; height:32px; perspective:120px; flex:none; }
@@ -162,25 +163,33 @@ function kick(cls){ const m=meter(); if(RM&&cls!=='whirl') return; m.classList.r
    out of sight above the screen; it drops down to catch the money for a moment after a right answer (and for the cash in), then slides
    back up. Everywhere else (game windows, Kodesh Quest, Chumash, Block Builders, Arena, Review): always "peek", in front of that window.
    Taps always pass through it. */
-function slot(){ return document.querySelector('#app .ob-head .tlms-slot'); }
+function slot(){ return document.querySelector('#app .ob-head .tlms-slot')||document.querySelector('#app .shk-ltop .tlms-slot'); }   /* One Bite's header, or the lesson's own top bar (ShellKit lessonTop: every lesson frame and its end screen) */
 function headBottom(){ const h=playing()&&document.querySelector('#app .ob-head'), r=h&&h.getBoundingClientRect(); return r&&r.height?r.bottom:0; }   /* in a lesson the show stays inside the top bar (KIT-WISHLIST 33) */
 function skyW(){ return document.body.classList.contains('oh-sky')?(parseFloat(getComputedStyle(document.body).getPropertyValue('--skyw'))||0):0; }
 function midX(w){ if(!playing()) return (innerWidth-w)/2; const a=(document.getElementById('app')||document.body).getBoundingClientRect(), l=Math.max(0,a.left), r=Math.min(innerWidth-skyW(),a.right>l?a.right:innerWidth); return (l+r-w)/2; }
 function colRect(){ const sel=['#app .ob-play','#app .ob','#app .lf-card','#app .qcard','#app .stage','#app .play'];
   for(const q of sel){ const e=document.querySelector(q); if(!e) continue; const r=e.getBoundingClientRect(); if(r.width>0&&r.height>0) return r; }
   return {left:0,right:innerWidth,top:0,width:innerWidth}; }
-function place(){ const m=document.getElementById('tlms'); if(!m) return; const now=Date.now(), pl=playing(), show=pl||now<S.peek||now<S.linger||now<S.cashUntil;
+function plainSlotClear(x,y,w,h){
+ if(x<0||y<0||x+w>innerWidth||y+h>innerHeight)return false;
+ const work=document.querySelectorAll('#app .qcard,#app .opts,#app .play .fb,.lf-card');
+ return !Array.from(work).some(el=>{if(!vis(el))return false; const r=el.getBoundingClientRect();
+  return x<r.right+3 && x+w>r.left-3 && y<r.bottom+3 && y+h>r.top-3;});
+}
+function place(){ const m=document.getElementById('tlms'); if(!m) return; const now=Date.now(), pl=playing(), dk=!pl&&A.view==='result'&&!!slot(), show=pl||dk||now<S.peek||now<S.linger||now<S.cashUntil;
   if(m.classList.contains('on')!==show) m.classList.toggle('on',show); if(!show) return;
-  const w=m.offsetWidth, h=m.offsetHeight; let x, y, mode;
-  const sl=pl?slot():null, sr=sl?sl.getBoundingClientRect():null;
+  const w=m.offsetWidth, h=m.offsetHeight, calmPlain=pl&&calm()&&!onBite(); let x, y, mode;
+  m.classList.toggle('calm-plain',calmPlain);
+  const sl=(pl||dk)?slot():null, sr=sl?sl.getBoundingClientRect():null;
   if(sl&&Math.abs(sl.offsetWidth-w)>1) sl.style.width=w+'px';
-  if(sr&&sr.bottom>=4){ mode='slot'; x=sr.left+(sr.width-w)/2; y=sr.top+(sr.height-h)/2; }
+  const hid=sr&&sr.width>0&&(()=>{ const e=document.elementFromPoint(sr.left+sr.width/2,Math.max(1,sr.top+sr.height/2)); return !!e&&!sl.parentElement.contains(e); })();   /* something covers the top bar (a Learn-it card): the meter steps away with it */
+  if(sr&&sr.bottom>=4&&!hid){ mode='slot'; x=sr.left+(sr.width-w)/2; y=sr.top+(sr.height-h)/2; }
   else if(pl){ const c=colRect();
     if(!sl&&c.top>=h+12){ mode='top'; x=midX(w); y=10; }
     else if(innerWidth-skyW()-c.right>=w+24){ mode='side'; x=c.right+12; y=10; }
     else mode='peek'; }
   else mode='peek';
-  const off=(mode==='peek'||mode==='top')&&pl&&calm();   /* 'top' floats over a page that scrolls under it */ if(m.classList.contains('off')!==off) m.classList.toggle('off',off);
+  const off=pl&&calm()&&((mode==='peek'||mode==='top')||(calmPlain&&!plainSlotClear(x,y,w,h)));   /* 'top' floats over a page that scrolls under it */ if(m.classList.contains('off')!==off) m.classList.toggle('off',off);
   if(off){ mode='peek'; x=midX(w); y=-h-24; }   /* in a lesson the counter never drops down over the work */
   else if(mode==='peek'){ x=midX(w); if(!pl) x=Math.max(8,Math.min(x,innerWidth-w-112)); y=now<S.peek?8:-h-24; }   /* off the top-right Done / menu buttons of a game window */
   m.classList.toggle('peek',mode==='peek'); m.classList.toggle('up',now<S.peek||!pl);
@@ -311,6 +320,7 @@ function addTap(f){ try{ const src=f.getAttribute('srcdoc')||''; if(!src||src.in
     const m=/^\s*(<!doctype[^>]*>)?\s*(<html[^>]*>)?\s*(<head(\s[^>]*)?>)?/i.exec(src), j=m?m[0].length:0;   /* only the page's own opening tags, never inside its code */
     f.setAttribute('srcdoc',src.slice(0,j)+TAP_JS+src.slice(j)); }catch(e){} }
 function scanFrames(){ GAMEOV.concat(['kkov']).forEach(id=>{ const o=document.getElementById(id); if(!o) return; o.querySelectorAll('iframe[srcdoc]').forEach(addTap); }); }
+try{ if(window.TL_WATCH) TL_WATCH(()=>{ if(A.view==='play'||A.view==='result') place(); }); }catch(e){}   /* a card opened or closed over the lesson's top bar: the docked meter checks it is still uncovered */
 try{ new MutationObserver(ms=>{ let hit=false; for(const m of ms){ if(m.type==='attributes'&&m.target.tagName==='IFRAME') hit=true; else if(m.addedNodes&&m.addedNodes.length) hit=true; if(hit) break; } if(hit) scanFrames(); })
   .observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['srcdoc']}); }catch(e){}
 function frameOf(src){ const all=[...document.querySelectorAll('iframe')]; return all.find(f=>f.contentWindow===src)||null; }
@@ -349,7 +359,7 @@ function cashIn(from,to){ if(quiet()){ S.coins=0; S.stars=0; S.streak=0; setHeat
   const d=Math.round((to-from)*100)/100; S.cashUntil=Date.now()+5200; peek(5000);
   const pile=S.coins, t=target();
   if(t&&!RM){ for(let k=0;k<Math.min(10,Math.max(4,pile));k++){ setTimeout(()=>{ const t2=target(); if(!t2) return; sparks(t2.x,t2.y,5,k%2?'#4ADE80':'#FDE047'); clink(k); if(S.coins>0){ S.coins--; setPile(false); } },k*110); }
-    banner('+'+money(d),'YOU EARNED IT!','cash'); rain(Math.min(30,10+Math.round(d)),'coin'); fanfare(true); }
+    { const card=document.querySelector('#app .tlres-pay'); if(card){ card.classList.remove('tlres-glow'); void card.offsetWidth; card.classList.add('tlres-glow'); } else banner('+'+money(d),'YOU EARNED IT!','cash'); }   /* ONE MONEY LINE (2026-12-03): on the end screen the card's own "+$x earned" lights up instead of a second banner */ rain(Math.min(30,10+Math.round(d)),'coin'); fanfare(true); }
   setTimeout(()=>{ S.coins=0; S.stars=0; S.streak=0; setHeat(); setPile(false); S.shown=to; setOd(to,false); kick('jump'); kick('whirl'); chaChing(); const t3=target(); if(t3){ sparks(t3.x,t3.y,22,'#4ADE80',50); ring(t3.x,t3.y,8); } },RM?0:Math.min(10,Math.max(4,pile))*110+500); }
 
 /* ---------- DONE: the big celebration moved here from the lesson (HoS 2026-12-01). The coins he earned in the lesson rain into the counter,
