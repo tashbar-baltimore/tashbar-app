@@ -179,25 +179,25 @@
      to his level and the gauge's brass marker follows it. A right answer: the water tops up, the gates swing open, the boat moves up into
      the next lock (a splash). A miss: the water drains back to where it was and the gate shudders. Every 5 in a row the lock lanterns light.
      Without 3D (no WebGL, or the kit not loaded, or the flat version) the painted sketch below runs instead, unchanged. */
-  var LOCK = 12, RISE = 1.1, DEPTH = 2.4, WIDE = 4.2;   /* metres: lock length, step between locks, lock depth, inside width */
+  var LOCK = 12, DEPTH = 2.4, RISE = DEPTH * 0.85, WIDE = 4.2, SEA = -DEPTH - 0.8;   /* metres: lock length, lock depth, step between locks (a full lock is level with the next one's low water, so the boat steps UP), inside width, the sea below the first lock */
   function W3(sketch) {
     var Z = null, on = null;   /* Z: the 3D state; on: 'stage' | 'sketch' */
     function lockY(i) { return i * RISE; }
     function build(S) {
       var T = S.THREE, sc = S.scene, i, n = Math.max(8, Math.min(24, (Z.need || 20) + 3));
-      S.ground('water', 500, 14).position.y = -0.4;
+      S.ground('water', 500, 14).position.y = SEA;
       Z.locks = []; Z.water = []; Z.gates = [];
       for (i = 0; i < n; i++) {
         var y0 = lockY(i) - DEPTH, z0 = -i * LOCK;
         [-1, 1].forEach(function (sd) {   /* the two walls of the lock, capped in stone, with the quay beyond */
-          var wall = S.box(1.4, DEPTH + 0.9, LOCK, 'granite', 2); wall.position.set(sd * (WIDE / 2 + 0.7), y0 + (DEPTH + 0.9) / 2, z0); sc.add(wall);
+          var wh = DEPTH + 0.9 + (y0 - SEA) + 0.2, wall = S.box(1.4, wh, LOCK, 'granite', 2); wall.position.set(sd * (WIDE / 2 + 0.7), lockY(i) + 0.9 - wh / 2, z0); sc.add(wall);
           var cap = S.box(1.6, 0.18, LOCK, 'slate', 1.5); cap.position.set(sd * (WIDE / 2 + 0.7), lockY(i) + 0.99, z0); sc.add(cap);
           [-LOCK / 4, LOCK / 4].forEach(function (dz) {   /* a lantern on a brass post, two to a wall */
             var post = S.box(0.12, 1.1, 0.12, 'brass', 1); post.position.set(sd * (WIDE / 2 + 1.2), lockY(i) + 1.63, z0 + dz); sc.add(post);
             var lamp = new T.Mesh(new T.BoxGeometry(0.34, 0.4, 0.34), Z.glow || (Z.glow = new T.MeshStandardMaterial({ color: 0xffe2a0, emissive: 0xffb84a, emissiveIntensity: 0.9 })));
             lamp.position.set(sd * (WIDE / 2 + 1.2), lockY(i) + 2.38, z0 + dz); sc.add(lamp);
             var hat = S.mesh(new T.ConeGeometry(0.3, 0.25, 4), 'slate', 1, 1); hat.rotation.y = Math.PI / 4; hat.position.set(sd * (WIDE / 2 + 1.2), lockY(i) + 2.7, z0 + dz); sc.add(hat); });
-          var quay = S.box(9, DEPTH + 0.9, LOCK, 'granite', 3); quay.position.set(sd * (WIDE / 2 + 1.4 + 4.5), y0 + (DEPTH + 0.9) / 2 - 0.05, z0); sc.add(quay);
+          var quay = S.box(9, wh, LOCK, 'granite', 3); quay.position.set(sd * (WIDE / 2 + 1.4 + 4.5), lockY(i) + 0.85 - wh / 2, z0); sc.add(quay);
           if (i % 2 === 0) { var hx = sd * (WIDE / 2 + 7.5), house = S.box(4.2, 3.6, 5, i % 4 ? 'plaster' : 'brick', 1.5); house.position.set(hx, lockY(i) + 0.9 + 1.8, z0 - 1); sc.add(house);
             var roof = S.mesh(new T.ConeGeometry(3.6, 2, 4), 'roof', 2, 1.5); roof.rotation.y = Math.PI / 4; roof.scale.set(1, 1, 1.25); roof.position.set(hx, lockY(i) + 0.9 + 3.6 + 1, z0 - 1); sc.add(roof);
             var door = S.box(0.9, 1.7, 0.08, 'wood', 1); door.position.set(hx - sd * 2.11, lockY(i) + 0.9 + 0.85, z0 - 1); door.rotation.y = Math.PI / 2; sc.add(door); }
@@ -208,9 +208,11 @@
         gate.position.set(0, y0 + (DEPTH + 0.6) / 2, z0 - LOCK / 2); sc.add(gate); Z.gates.push(gate);
       }
       /* the tide gauge on the left wall of every lock: a plank post with ten brass marks; the marker shows his level in the boat's lock */
-      Z.gauge = new T.Group(); Z.gauge.scale.set(1.6, 1, 1.6); var post = S.box(0.28, DEPTH, 0.16, 'wood', 0.6); post.position.y = DEPTH / 2; Z.gauge.add(post);
-      for (i = 1; i <= 10; i++) { var mk = S.box(i % 5 ? 0.22 : 0.4, 0.05, 0.06, 'brass', 0.5); mk.position.set(0.14 + (i % 5 ? 0.11 : 0.2), i * DEPTH / 10, 0.06); Z.gauge.add(mk); }
-      Z.mark = S.box(0.6, 0.09, 0.2, 'brass', 0.5); Z.mark.position.set(0.32, 0, 0.1); Z.gauge.add(Z.mark); sc.add(Z.gauge);
+      Z.gauge = new T.Group(); var post = S.box(0.16, DEPTH + 0.5, 0.16, 'wood', 0.6); post.position.set(-0.1, (DEPTH + 0.5) / 2, -0.12); Z.gauge.add(post);
+      var paint = [new T.MeshStandardMaterial({ color: 0xf4efe4, roughness: 0.7 }), new T.MeshStandardMaterial({ color: 0xc23b2e, roughness: 0.7 })];
+      for (i = 0; i < 10; i++) { var band = new T.Mesh(new T.BoxGeometry(0.5, DEPTH / 10 - 0.015, 0.08), paint[i % 2]); band.position.set(0.2, (i + 0.5) * DEPTH / 10, 0); Z.gauge.add(band); }   /* ten painted bands, one a tenth */
+      [5, 10].forEach(function (b) { var mk = S.box(0.7, 0.05, 0.1, 'brass', 0.5); mk.position.set(0.3, b * DEPTH / 10, 0.04); Z.gauge.add(mk); });
+      Z.mark = new T.Mesh(new T.ConeGeometry(0.16, 0.36, 3), new T.MeshStandardMaterial({ color: 0xffc83d, emissive: 0x8a5a00, emissiveIntensity: 0.4 })); Z.mark.rotation.z = Math.PI / 2; Z.mark.position.set(0.68, 0, 0.05); Z.gauge.add(Z.mark); sc.add(Z.gauge);   /* a gold arrow at his level */
       /* the boat: a plank hull with a pointed bow, a plaster cabin with a tile roof, and the crates for the shul */
       Z.boat = new T.Group(); var hull = S.box(1.7, 0.8, 3.4, 'wood', 1.2); hull.position.y = 0.2; Z.boat.add(hull);
       var bow = S.mesh(new T.ConeGeometry(0.85, 1.3, 4), 'wood', 1, 1); bow.rotation.x = -Math.PI / 2; bow.rotation.y = Math.PI / 4; bow.scale.set(1, 1, 0.6); bow.position.set(0, 0.3, -2.3); Z.boat.add(bow);
@@ -224,19 +226,19 @@
         Z.level += (Z.want - Z.level) * k;
         var wl = Z.water[Z.lock]; if (wl) { var h = Math.max(0.02, Z.level * DEPTH); wl.scale.y = h; wl.position.y = lockY(Z.lock) - DEPTH + h / 2; }
         for (var j = 0; j < Z.water.length; j++) if (j < Z.lock) { Z.water[j].scale.y = DEPTH * 0.98; Z.water[j].position.y = lockY(j) - DEPTH + DEPTH * 0.49; }   /* the locks he has passed stay full */
-        var open = Z.openT != null ? Math.min(1, (t - Z.openT) / (Z.reduce ? 0.01 : 0.7)) : 0, shake = Z.missT != null && !Z.reduce ? Math.sin((t - Z.missT) * 30) * 0.04 * Math.max(0, 1 - (t - Z.missT) / 0.5) : 0;
+        var open = Z.openT != null ? Math.max(0, Math.min(1, (t - Z.openT) / (Z.reduce ? 0.01 : 0.7))) : 0, shake = Z.missT != null && !Z.reduce ? Math.sin((t - Z.missT) * 30) * 0.04 * Math.max(0, 1 - (t - Z.missT) / 0.5) : 0;
         var g = Z.gates[Z.lock]; if (g) g.children.forEach(function (hg) { hg.rotation.y = hg.userData.sd * (open * 1.35) + shake; });
         var tz = -Z.lock * LOCK, ty = lockY(Z.lock) - DEPTH + Z.level * DEPTH + 0.05;
         Z.boatZ += (tz - Z.boatZ) * Math.min(1, dt * (Z.reduce ? 60 : 1.4)); Z.boatY += (ty - Z.boatY) * k;
         Z.boat.position.set(0, Z.boatY + (Z.reduce ? 0 : Math.sin(t * 1.6) * 0.03), Z.boatZ); Z.boat.rotation.z = Z.reduce ? 0 : Math.sin(t * 1.1) * 0.015;
-        Z.gauge.position.set(-WIDE / 2 + 0.15, lockY(Z.lock) - DEPTH, -Z.lock * LOCK - LOCK / 2 + 1.2); Z.mark.position.y = Z.level * DEPTH;
+        Z.gauge.position.set(-WIDE / 2 + 0.12, lockY(Z.lock) - DEPTH, -Z.lock * LOCK - 1.6); Z.mark.position.y = Z.level * DEPTH;
         var up = S.camera.aspect < 1;   /* a phone held upright: stand further back and look higher, so the boat shows above the keys */
         var top = lockY(Z.lock) + 1; S.camera.position.set(up ? 0.6 : 1.4, top + (up ? 7.5 : 5.2), Z.boatZ + (up ? 12 : 8.5)); S.camera.lookAt(up ? 0 : 1.8, top - (up ? 2.6 : 1.2), Z.boatZ - (up ? -0.5 : 3));   /* the boat and the gauge low and left of centre: clear of the question card above and the keys at the right (a phone: above the keys) */ S.follow(S.camera.position);
       });
     }
     function next(r) { if (!Z || !Z.S || Z.S.flat) return; var t = Z.S.time;
-      if (r.ok) { Z.want = 1; Z.openT = t; Z.goT = t;
-        setTimeout(function () { if (!Z) return; Z.lock = Math.min(Z.water.length - 2, Z.lock + 1); Z.openT = null; Z.want = 0.15; Z.level = 0.15; }, Z.reduce ? 30 : 750); }
+      if (r.ok) { Z.want = 1; Z.openT = t + (Z.reduce ? 0 : 0.35); Z.goT = t; Z.busy = true; Z.pend = null;   /* he sees it: the lock tops up, the gates swing, then the boat glides on */
+        setTimeout(function () { if (!Z) return; Z.lock = Math.min(Z.water.length - 2, Z.lock + 1); Z.openT = null; Z.level = 0.15; Z.want = Z.pend != null ? Z.pend : 0.15; Z.busy = false; Z.pend = null; }, Z.reduce ? 30 : 1300); }
       else { Z.missT = t; Z.want = Z.base == null ? 0.15 : Z.base; } }
     function useSketch(el, api) { on = 'sketch'; sketch.mount(el, api); }
     return {
@@ -254,7 +256,7 @@
       roundStart: function (o) { if (on === 'sketch') return sketch.roundStart(o); if (Z) { Z.need = o.need || 20; Z.lock = 0; Z.want = 0.15; Z.level = 0.15; Z.openT = null; } },
       item: function (it) { if (on === 'sketch') return sketch.item(it); if (Z) { Z.base = 0.15; Z.want = 0.15; } },
       line: function (o) { var a = Z && Z.api, now = Date.now(); if (a && a.sound && !(Z.slosh > now - 500)) { Z.slosh = now; a.sound('game-sfx-water', { vol: 0.35, rate: 0.9 + 0.3 * ((o && o.n) ? o.k / o.n : 0.5) }); }   /* a quiet slosh as he fills, higher as the water rises, at most twice a second */
-        if (on === 'sketch') return; if (Z && o && o.n) { Z.want = Math.max(0.04, o.k / o.n); Z.base = Z.want; } },
+        if (on === 'sketch') return; if (Z && o && o.n) { var v = Math.max(0.04, o.k / o.n); Z.base = v; if (Z.busy) Z.pend = v; else Z.want = v; } },
       answer: function (r, api) { var a = api && api.sound ? api : Z && Z.api;
         if (r && r.ok && a && a.sound) { a.sound('game-sfx-rise', { vol: 0.6 }); setTimeout(function () { if (Z) a.sound('game-sfx-gate', { vol: 0.7 }); }, Z && Z.reduce ? 30 : 600); }   /* the water rises, then the gates swing */
         if (on === 'sketch') return sketch.answer(r, api); next(r); },
