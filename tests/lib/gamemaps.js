@@ -23,8 +23,11 @@ function server() {
   /* 1. the item shape, one right target, the server agrees */
   const L = ev('GC_GAMES.maps.levels.map(function (l) { return { id: l.id, op: l.op, ch: l.ch, skill: l.skill, items: l.items() }; })');
   const V = ev('GM_VALLEY'), K = ev('GM_KEYMAP'), LI = ev('GM_LISTS'), DAYS = ev('GM_DAYS'), MONTHS = ev('GM_MONTHS');
-  const OPS = ['head', 'rel', 'key', 'wheel', 'slot', 'word', 'place', 'landform', 'year', 'scale', 'deliver'], bad = [];
-  const MD = ev('GM_MD'), YRS = ev('GM_YEARS'), DEEDS = ev('GM_DEEDS');
+  const OPS = ['head', 'rel', 'key', 'wheel', 'slot', 'word', 'place', 'landform', 'year', 'scale', 'deliver', 'grid', 'compare'], bad = [];
+  const MD = ev('GM_MD'), YRS = ev('GM_YEARS'), DEEDS = ev('GM_DEEDS'), LLP = ev('GM_LL');
+  const yrHas = (y, name) => (YRS[y] || []).indexOf(name) >= 0;
+  /* a grid line or crossing: lat<deg> (east to west), lon<deg> (north to south), <lat>N<lon>W */
+  const gline = t => { let m = /^(lat|lon)(\d+)$/.exec(t); if (m) return { k: m[1], v: +m[2] }; m = /^(\d+)N(\d+)W$/.exec(t); return m ? { k: 'x', lat: +m[1], lon: +m[2] } : null; };
   /* the one compass way from a to b on Maryland's map: the bigger move wins, and it must be at least 1.5 times the other (else no clear way) */
   const mdWay = (a, b) => { const dx = MD[b][0] - MD[a][0], dy = MD[b][1] - MD[a][1];
     return Math.abs(dx) >= 1.5 * Math.abs(dy) ? (dx > 0 ? 'E' : 'W') : Math.abs(dy) >= 1.5 * Math.abs(dx) ? (dy > 0 ? 'N' : 'S') : ''; };
@@ -111,18 +114,44 @@ function server() {
         if (fit.length !== 1 || fit[0] !== d[2]) bad.push(key + ': exactly one lit target must fit the traveller');
         if (T.some(t => !P[t] && !/^\d{4}$|^today$/.test(t))) bad.push(key + ': a target that is not a place or a year');
       }
-      if (d[0] === 'year' && (m = /the year (?:the British attacked Fort McHenry|the B&O Railroad began|Rabbi Avraham Rice came to Baltimore|the Lloyd Street Synagogue was built|Ner Israel began)\./.exec(p))) {
-        const ev2 = { 'the British attacked Fort McHenry': 'Fort McHenry is attacked', 'the B&O Railroad began': 'the B&O Railroad begins', 'Rabbi Avraham Rice came to Baltimore': 'Rabbi Avraham Rice arrives', 'the Lloyd Street Synagogue was built': 'the Lloyd Street Synagogue is built', 'Ner Israel began': 'Ner Israel begins' };
-        const name = ev2[m[0].replace(/^the year /, '').replace(/\.$/, '')];
-        if (YRS[d[2]] !== name) bad.push(key + ': not that event\'s year');
+      if (d[0] === 'year' && /^Land on the year /.test(p) && !/\b(first|earlier|later)\b/.test(p)) {
+        const EVN = { 'the British attacked Fort McHenry': 'Fort McHenry is attacked', 'the B&O Railroad began': 'the B&O Railroad begins', 'Rabbi Avraham Rice came to Baltimore': 'Rabbi Avraham Rice arrives',
+          'the Lloyd Street Synagogue was built': 'the Lloyd Street Synagogue is built', 'Ner Israel began': 'Ner Israel begins', 'Columbus sailed': 'Columbus sails west',
+          'Spain forced the Jews to leave': 'Jews forced out of Spain', 'Maryland was started': 'Maryland is started', 'the 23 Jews reached New Amsterdam': '23 Jews arrive in New Amsterdam',
+          'the Touro Synagogue opened': 'the Touro Synagogue opens', 'the Pilgrims landed': 'the Pilgrims land', 'of the harvest feast': 'the harvest feast' };
+        const ph = p.replace(/^Land on the year /, '').replace(/\.$/, ''), name = EVN[ph];
+        if (!name) bad.push(key + ': a year item whose event the check does not know'); else if (!yrHas(d[2], name)) bad.push(key + ': not that event\'s year');
+      }
+      if (d[0] === 'grid') {
+        const G = T.map(gline), r = gline(d[2]);
+        if (G.some(g => !g)) bad.push(key + ': a target that is not a grid line or crossing');
+        else if ((m = /^Land at (\d+)° N, (\d+)° W\.$/.exec(p))) { if (d[2] !== m[1] + 'N' + m[2] + 'W') bad.push(key + ': not that crossing'); }
+        else {
+          const want = /latitude|east to west|how far north or south/.test(p) ? 'lat' : /longitude|north to south|how far east or west/.test(p) ? 'lon' : /equator|hot all year/.test(p) ? 'lat0' : /Prime Meridian|England/.test(p) ? 'lon0' : '';
+          const zero = (m = /(\d+)° (latitude|longitude)/.exec(p)) ? (m[2] === 'latitude' ? 'lat' : 'lon') + m[1] : want.length > 3 ? want : '';
+          const hits = zero ? T.filter(t => t === zero) : T.filter(t => gline(t).k === want);
+          if (!want && !zero) bad.push(key + ': a grid item the check does not know'); else if (hits.length !== 1 || hits[0] !== d[2]) bad.push(key + ': not exactly one lit line of that kind');
+        }
+      }
+      if (d[0] === 'compare') {
+        const lat = t => { const g = gline(t); return g && g.k === 'lat' ? g.v : LLP[t] ? LLP[t][0] : NaN; };
+        const ys = T.map(lat);
+        if (ys.some(y => isNaN(y)) || T.length !== 2) bad.push(key + ': compare lights two places with a latitude (GM_LL) or two latitude lines');
+        else {
+          const sc = /farther north|closer to (it|the North Pole)/.test(p) ? y => y : /farther south/.test(p) ? y => -y : /closer to the equator/.test(p) ? y => -Math.abs(y) : null;
+          if (!sc) bad.push(key + ': a compare item the check does not know');
+          else if (Math.abs(sc(ys[0]) - sc(ys[1])) < 3 || T[sc(ys[0]) > sc(ys[1]) ? 0 : 1] !== d[2]) bad.push(key + ': not the one that fits (or less than 3° apart)');
+          const said = p.match(/(\w+) is about (\d+)° north/g) || [];
+          said.forEach(x => { const q = /(\w+) is about (\d+)° north/.exec(x), id = byName(q[1])[0]; if (!id || !LLP[id] || Math.round(LLP[id][0]) !== +q[2]) bad.push(key + ': ' + q[1] + ' is not about ' + q[2] + '° north'); });
+        }
       }
       if (/[ӀЀ-ӿ]/.test(p) || /\bbite\b/i.test(p)) bad.push(key + ': stray letters or a word we never use');
     });
     if (Object.keys(words).length > 3 || nw * 6 > l.items.length) bad.push(l.id + ': too many word cards (' + nw + ' of ' + l.items.length + ')');
   });
-  ['baltimore', 'jbalt'].forEach(k => { const ys = LI[k].map(c => (/(\d{4}|today)$/.exec(c) || [])[1]).map(y => y === 'today' ? 9999 : +y);
-    if (ys.some(y => !y) || ys.some((y, i) => i && y <= ys[i - 1])) bad.push('list ' + k + ': its cards must end in their year, oldest first');
-    LI[k].forEach(c => { const y = /(\d{4})$/.exec(c); if (y && (!YRS[y[1]] || c.indexOf(YRS[y[1]]) !== 0)) bad.push('list ' + k + ': "' + c + '" is not GM_YEARS ' + (y && y[1])); }); });
+  ['baltimore', 'jbalt', 'explore', 'jamerica', 'pilgrims'].forEach(k => { const ys = LI[k].map(c => (/(\d{4}|today)$/.exec(c) || [])[1]).map(y => y === 'today' ? 9999 : +y);
+    if ((k !== 'pilgrims' && ys.some(y => !y)) || ys.filter(y => y).some((y, i, a) => i && y < a[i - 1]) || ys.some((y, i) => i && y && y === ys[i - 1])) bad.push('list ' + k + ': its cards must end in their year, oldest first');
+    LI[k].forEach(c => { const y = /^(.*), (\d{4})$/.exec(c); if (y && !yrHas(y[2], y[1])) bad.push('list ' + k + ': "' + c + '" is not GM_YEARS ' + y[2]); }); });
   if (bad.length) f(bad.slice(0, 8).join('; '));
   if (ev('gcRight_(GC_GAMES.maps, "A1", ["head", "Fly up.", "N", "N|E|S|W", ""])') !== null || ev('gcRight_(GC_GAMES.maps, "A1", ' + JSON.stringify(L.find(l => l.id === 'A3').items[0]) + ')') !== null) f('an item that is not in its level must be refused');
 

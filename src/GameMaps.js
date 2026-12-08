@@ -7,7 +7,9 @@
               year (a year or event on the river) | rel (a spot on a map, found by direction or by what is next to it) | key (a spot on the key map) |
               wheel (a day or a month on the year wheel) | slot (a gap in an order list) | word (a card: a meaning with no place or year) |
               scale (miles from the map's scale, typed on the number pad; the other targets are the two usual mistakes) |
-              deliver (a traveller with a name tag, flown to his place or year; GM_DEEDS)
+              deliver (a traveller with a name tag, flown to his place or year; GM_DEEDS) |
+              grid (a line of latitude or longitude, lat<deg> / lon<deg>, or a crossing <lat>N<lon>W) |
+              compare (two places or lines: the one farther north or south, or closer to the equator or the North Pole; GM_LL)
      prompt   what he reads and hears
      RIGHT    the one right target id (answer())
      targets  every target lit for this item, '|' between them; RIGHT is always one of them, never twice
@@ -29,7 +31,10 @@ var GM_LISTS = {
   shabbos: ['light candles', 'Kiddush', 'Havdalah'],
   yomtov: ['Rosh Hashanah', 'Chanukah', 'Pesach'],
   baltimore: ['Fort McHenry is attacked, 1814', 'the B&O Railroad begins, 1827', 'ships still come to the harbor, today'],
-  jbalt: ['Rabbi Avraham Rice arrives, 1840', 'the Lloyd Street Synagogue is built, 1845', 'Ner Israel begins, 1933']
+  jbalt: ['Rabbi Avraham Rice arrives, 1840', 'the Lloyd Street Synagogue is built, 1845', 'Ner Israel begins, 1933'],
+  explore: ['Columbus sails west, 1492', 'Magellan\'s trip begins, 1519', 'the Pilgrims land, 1620'],
+  jamerica: ['Jews forced out of Spain, 1492', '23 Jews arrive in New Amsterdam, 1654', 'the Touro Synagogue opens, 1763'],
+  pilgrims: ['sail on the Mayflower, 1620', 'a hard, cold winter', 'Squanto teaches corn in the spring', 'the harvest feast, 1621']
 };
 /* Every place he can land on in the world scenes: id -> { n: its name, k: kind, in: what it is in }. The page draws the same ids (with their
    outlines and points, design section 6); the test re-derives "which continent / which country" answers from in. */
@@ -55,16 +60,36 @@ var GM_PLACES = {
   harbor: { n: 'the harbor', k: 'spot', in: 'baltimore' }, fortmchenry: { n: 'Fort McHenry', k: 'spot', in: 'baltimore' },
   bostation: { n: 'the B&O station', k: 'spot', in: 'baltimore' }, lloydst: { n: 'the Lloyd Street Synagogue', k: 'spot', in: 'baltimore' },
   nerisrael: { n: 'Ner Israel', k: 'spot', in: 'baltimore' },
-  scale: { n: 'the scale', k: 'helper' }, key: { n: 'the key', k: 'helper' }, compass: { n: 'the compass rose', k: 'helper' }
+  scale: { n: 'the scale', k: 'helper' }, key: { n: 'the key', k: 'helper' }, compass: { n: 'the compass rose', k: 'helper' },
+  /* chapter 4, The American Wing: the five regions, more states, the colonies and the old sea routes */
+  northeast: { n: 'the Northeast', k: 'region', in: 'america' }, southeast: { n: 'the Southeast', k: 'region', in: 'america' },
+  midwest: { n: 'the Midwest', k: 'region', in: 'america' }, southwest: { n: 'the Southwest', k: 'region', in: 'america' }, west: { n: 'the West', k: 'region', in: 'america' },
+  arizona: { n: 'Arizona', k: 'state', in: 'america' }, illinois: { n: 'Illinois', k: 'state', in: 'america' }, hawaii: { n: 'Hawaii', k: 'state', in: 'america' },
+  massachusetts: { n: 'Massachusetts', k: 'state', in: 'america' }, rhodeisland: { n: 'Rhode Island', k: 'state', in: 'america' },
+  plymouth: { n: 'Plymouth', k: 'city', in: 'massachusetts' }, boston: { n: 'Boston', k: 'city', in: 'massachusetts' },
+  jamestown: { n: 'Jamestown', k: 'city', in: 'virginia' }, newport: { n: 'Newport', k: 'city', in: 'rhodeisland' },
+  newengland: { n: 'New England', k: 'region', in: 'america' }, southcolonies: { n: 'the Southern colonies', k: 'region', in: 'america' },
+  eastcoast: { n: 'the east coast', k: 'coast', in: 'america' }, westcoast: { n: 'the west coast', k: 'coast', in: 'america' },
+  spain: { n: 'Spain', k: 'country', in: 'eu' }, turkey: { n: 'Turkey', k: 'country', in: 'as' }, japan: { n: 'Japan', k: 'country', in: 'as' },
+  brazil: { n: 'Brazil', k: 'country', in: 'sa' }, recife: { n: 'Recife', k: 'city', in: 'brazil' }
 };
+/* Latitude and longitude of the places compare items use, [north, east] in degrees (rounded): compare answers are re-derived from these. */
+var GM_LL = { baltimore: [39.3, -76.6], yerushalayim: [31.8, 35.2], london: [51.5, -0.1], recife: [-8.1, -34.9], plymouth: [42.0, -70.7],
+  jamestown: [37.2, -76.8], melbourne: [-37.8, 145.0], newyork: [40.7, -74.0] };
 /* Where the Maryland spots are, [east, north] (longitude and latitude, rounded): direction items are re-derived from these by the test. */
 var GM_MD = { maryland: [-76.8, 39.0], baltimore: [-76.61, 39.29], annapolis: [-76.49, 38.98], oceancity: [-75.08, 38.34], frederick: [-77.41, 39.41],
   westernmd: [-78.76, 39.65], easternshore: [-75.9, 38.6], chesapeake: [-76.35, 38.75], pennsylvania: [-77.5, 40.9] };
 /* Baltimore's years (SS.HIST.L04.01, SS.JHIST.L04.01: the pack's own years); the order lists below are built from them, oldest first. */
-var GM_YEARS = { 1814: 'Fort McHenry is attacked', 1827: 'the B&O Railroad begins', 1840: 'Rabbi Avraham Rice arrives', 1845: 'the Lloyd Street Synagogue is built', 1933: 'Ner Israel begins' };
+var GM_YEARS = { 1492: ['Columbus sails west', 'Jews forced out of Spain'], 1519: ['Magellan\'s trip begins'], 1620: ['the Pilgrims land', 'sail on the Mayflower'],
+  1621: ['the harvest feast'], 1634: ['Maryland is started'], 1654: ['23 Jews arrive in New Amsterdam'], 1763: ['the Touro Synagogue opens'],
+  1814: ['Fort McHenry is attacked'], 1827: ['the B&O Railroad begins'], 1840: ['Rabbi Avraham Rice arrives'], 1845: ['the Lloyd Street Synagogue is built'],
+  1863: ['Thanksgiving becomes a national holiday'], 1933: ['Ner Israel begins'] };
 /* Travellers (deliver items): each one's place and year, the pack's own pairing. A deliver item lights exactly one target that fits him. */
 var GM_DEEDS = { 'Francis Scott Key': ['fortmchenry', '1814'], 'the first B&O train': ['bostation', '1827'], 'Rabbi Avraham Rice': ['baltimore', '1840'],
-  'the builders of the Lloyd Street Synagogue': ['lloydst', '1845'], 'the first Ner Israel bochurim': ['nerisrael', '1933'] };
+  'the builders of the Lloyd Street Synagogue': ['lloydst', '1845'], 'the first Ner Israel bochurim': ['nerisrael', '1933'],
+  'Christopher Columbus': ['spain', '1492'], 'Ferdinand Magellan': ['1519'], 'the Jews of Spain': ['1492'],
+  'the 23 Jews from Recife': ['newyork', '1654'], 'Asser Levy': ['newyork'],
+  'the Pilgrims': ['plymouth', '1620'], 'Squanto': ['plymouth'], 'Abraham Lincoln': ['1863'] };
 /* The coast scene (SS.GEO.L03.02): exactly one of each landform and water. */
 var GM_LANDFORMS = ['mountain', 'valley', 'island', 'peninsula', 'river', 'lake', 'bay', 'ocean'];
 var GM_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Shabbos'];
@@ -308,6 +333,131 @@ var GM_BANK = (function () {
     it('place', 'Land on the yeshiva that began in 1933.', 'nerisrael', JS),
     it('place', 'The Lloyd Street Synagogue is the oldest shul building in a state. Land on that state.', 'maryland', 'maryland|texas|florida')
   ]);
+
+  /* D1 The five regions (SS.GEO.L05.01): each region by what it is like, and states in their regions. Two word cards (how many states, regions). */
+  var R5 = 'northeast|southeast|midwest|southwest|west';
+  B.D1 = [
+    it('place', 'Land on the region with deserts and cactus.', 'southwest', R5),
+    it('place', 'Land on the region with the Rocky Mountains.', 'west', R5),
+    it('place', 'Florida has warm weather and beaches. Land on its region.', 'southeast', R5),
+    it('place', 'Land on the region with big farms and the Great Lakes.', 'midwest', R5),
+    it('place', 'New York City is in which region? Land on it.', 'northeast', R5),
+    it('place', 'Arizona has deserts. Land on its region.', 'southwest', R5),
+    it('place', 'Land on the region with the Pacific coast and Alaska.', 'west', R5),
+    it('place', 'Your cousin in Chicago has big farms and a Great Lake. Land on his region.', 'midwest', R5),
+    it('place', 'Land on the dry region, with little rain.', 'southwest', R5),
+    it('place', 'Land on the region with palm trees and beaches.', 'southeast', R5),
+    it('place', 'Land on the state made of islands in the Pacific Ocean.', 'hawaii', 'hawaii|texas|illinois'),
+    it('place', 'Land on the ocean on America\'s east coast.', 'atlantic', 'atlantic|pacific'),
+    it('place', 'Land on the ocean on America\'s west coast.', 'pacific', 'pacific|atlantic'),
+    it('place', 'Land on Arizona, a desert state.', 'arizona', 'arizona|florida|hawaii'),
+    it('place', 'Land on Illinois, a farm state with a Great Lake.', 'illinois', 'illinois|arizona|florida'),
+    it('place', 'Land on Florida, a warm state with beaches.', 'florida', 'florida|illinois|arizona'),
+    it('word', 'How many states are in the United States?', '50', '50|13|100'),
+    it('word', 'How many regions do we use for the United States?', '5', '5|50|2')
+  ];
+  /* D2 The grid lines (SS.GEO.L05.02): latitude lines run east to west and tell how far north or south; longitude lines run north to south and tell
+     how far east or west; 0° latitude is the equator, 0° longitude the Prime Meridian (through England). Line ids: lat<degrees>, lon<degrees>. */
+  var LL = 'lat40|lon80';
+  B.D2 = [
+    it('grid', 'Land on a line of latitude.', 'lat40', LL), it('grid', 'Land on a line of longitude.', 'lon80', LL),
+    it('grid', 'Land on the line that goes east to west.', 'lat40', LL), it('grid', 'Land on the line that goes north to south.', 'lon80', LL),
+    it('grid', 'Land on the line that tells how far north or south.', 'lat40', LL),
+    it('grid', 'Land on the line that tells how far east or west.', 'lon80', LL),
+    it('grid', 'Land on 0° latitude.', 'lat0', 'lat0|lon0'), it('grid', 'Land on 0° longitude.', 'lon0', 'lon0|lat0'),
+    it('grid', 'Land on the equator.', 'lat0', 'lat0|lon0|lat60'), it('grid', 'Land on the Prime Meridian.', 'lon0', 'lon0|lat0|lon80'),
+    it('grid', 'Land on the line that runs through England.', 'lon0', 'lon0|lat0'),
+    it('grid', 'A ship\'s captain says, "We are at 0° latitude." Land on that line.', 'lat0', 'lat0|lon0|lat60'),
+    it('grid', 'Land where it is usually hot all year.', 'lat0', 'lat0|lat60'),
+    it('compare', 'The North Pole is at 90° north. Land on the line closer to it.', 'lat60', 'lat60|lat20'),
+    it('compare', 'Land on the line closer to the equator.', 'lat10', 'lat10|lat70'),
+    it('compare', 'Land on the line closer to the North Pole.', 'lat50', 'lat50|lat30'),
+    it('word', 'Can two lines find one exact place?', 'yes', 'yes|no')
+  ];
+  /* D3 Land on the crossing (SS.GEO.L05.02): a latitude and a longitude meet at one place. Every crossing lights 3 others that share a line with it. */
+  var LATS = [30, 40, 50], LONS = [70, 80, 100, 120];
+  function X(a, b) { return a + 'N' + b + 'W'; }
+  B.D3 = [];
+  LATS.forEach(function (a, i) {
+    LONS.forEach(function (b, j) {
+      var a2 = LATS[(i + 1) % 3], b2 = LONS[(j + 1) % 4];
+      B.D3.push(it('grid', 'Land at ' + a + '° N, ' + b + '° W.', X(a, b), [X(a, b), X(a, b2), X(a2, b), X(a2, b2)].join('|')));
+    });
+  });
+  B.D3 = B.D3.concat([
+    it('compare', 'Baltimore is about 39° north. Yerushalayim is about 32° north. Land on the one farther north.', 'baltimore', 'baltimore|yerushalayim'),
+    it('compare', 'Land on the city farther north: London or Baltimore.', 'london', 'london|baltimore'),
+    it('compare', 'Land on the city closer to the equator: Recife or New York.', 'recife', 'recife|newyork'),
+    it('compare', 'Land on the town farther north: Plymouth or Jamestown.', 'plymouth', 'plymouth|jamestown'),
+    it('compare', 'Land on the city closer to the equator: Yerushalayim or London.', 'yerushalayim', 'yerushalayim|london'),
+    it('compare', 'Land on the city farther south: Melbourne or London.', 'melbourne', 'melbourne|london')
+  ]);
+  /* D4 The sea routes (SS.HIST.L05.01, evidence only) */
+  B.D4 = slots('explore', 'The explorers, oldest first.').concat([
+    it('year', 'Land on the year Columbus sailed.', '1492', '1492|1776|1620'),
+    it('year', 'Land on the year Spain forced the Jews to leave.', '1492', '1492|1654|1814'),
+    it('year', 'Land on the year that came first.', '1492', '1492|1620'),
+    it('year', 'Land on the later year.', '1519', '1519|1492'),
+    it('deliver', 'Fly Christopher Columbus to the year he sailed west.', '1492', '1492|1519|1620', 'Christopher Columbus'),
+    it('deliver', 'Fly Christopher Columbus to the land he sailed from.', 'spain', 'spain|england|eretz', 'Christopher Columbus'),
+    it('deliver', 'Fly Ferdinand Magellan to the year his trip began.', '1519', '1492|1519|1620', 'Ferdinand Magellan'),
+    it('deliver', 'Fly the Jews of Spain to the year they had to leave.', '1492', '1492|1654|1763', 'the Jews of Spain'),
+    it('head', 'Columbus sails from Spain toward Asia. Which way does he go?', 'W', D4),
+    it('place', 'Land on where Columbus thought he was going.', 'as', 'as|an|au'),
+    it('place', 'Land on the ocean Columbus sailed across.', 'atlantic', 'atlantic|pacific|indian'),
+    it('place', 'Land on the country the Jews had to leave in 1492.', 'spain', 'spain|america|eretz'),
+    it('place', 'Some Jews who left Spain went to the Ottoman Empire. Land on that land today.', 'turkey', 'turkey|canada|japan')
+  ]);
+  /* D5 The colonies (SS.HIST.L05.02, evidence only) */
+  B.D5 = [
+    it('year', 'Land on the year Maryland was started.', '1634', '1634|1776|1492'),
+    it('year', 'Land on the year that came first.', '1492', '1492|1634'),
+    it('year', 'Land on the later year.', '1776', '1776|1634'),
+    it('place', 'Land on the first English colony town that lasted.', 'jamestown', 'jamestown|baltimore|newyork'),
+    it('place', 'Land on Jamestown, in Virginia.', 'jamestown', 'jamestown|plymouth|baltimore'),
+    it('place', 'Land on the country that ruled the 13 colonies.', 'england', 'england|spain|canada'),
+    it('place', 'Land on the country Lord Baltimore came from.', 'england', 'england|spain|eretz'),
+    it('place', 'Land on the ocean the 13 colonies were along.', 'atlantic', 'atlantic|pacific|indian'),
+    it('place', 'Land on the coast where the 13 colonies were.', 'eastcoast', 'eastcoast|westcoast'),
+    it('place', 'Land on the northern colonies, called New England.', 'newengland', 'newengland|southcolonies'),
+    it('place', 'Maryland was one of the Southern colonies. Land on that group.', 'southcolonies', 'southcolonies|newengland'),
+    it('place', 'Land on the colony started by Lord Baltimore\'s family.', 'maryland', 'maryland|pennsylvania|virginia'),
+    it('place', 'Land on the city named after Lord Baltimore.', 'baltimore', 'baltimore|annapolis|jamestown'),
+    it('place', 'Land on the state that was the colony of Maryland.', 'maryland', 'maryland|florida|texas'),
+    it('place', 'The 13 colonies became the first 13 states. Land on the country they became.', 'america', 'america|england|spain'),
+    it('place', 'Land on Virginia, the colony where Jamestown was.', 'virginia', 'virginia|maryland|pennsylvania')
+  ];
+  /* D6 Recife to New Amsterdam (SS.JHIST.L05.01, evidence only) */
+  B.D6 = slots('jamerica', 'The first Jews in America, oldest first.').concat([
+    it('year', 'Land on the year the 23 Jews reached New Amsterdam.', '1654', '1654|1492|1845'),
+    it('year', 'Land on the year the Touro Synagogue opened.', '1763', '1763|1654|1845'),
+    it('year', 'Land on the year that came first.', '1654', '1654|1763'),
+    it('year', 'Land on the later year.', '1763', '1763|1492'),
+    it('place', 'Land on where the 23 Jews came from.', 'recife', 'recife|london|yerushalayim'),
+    it('place', 'Recife is in Brazil. Land on its continent.', 'sa', 'sa|eu|af'),
+    it('place', 'Land on New Amsterdam, called New York today.', 'newyork', 'newyork|baltimore|boston'),
+    it('place', 'Land on the city with the oldest shul building in America.', 'newport', 'newport|baltimore|recife'),
+    it('place', 'Land on the ocean the 23 Jews sailed across.', 'atlantic', 'atlantic|pacific|indian'),
+    it('place', 'Land on the country the Jews had to leave in 1492.', 'spain', 'spain|brazil|america'),
+    it('deliver', 'Fly the 23 Jews from Recife to the city they reached in 1654.', 'newyork', 'newyork|newport|baltimore', 'the 23 Jews from Recife'),
+    it('deliver', 'Fly the 23 Jews from Recife to their year.', '1654', '1492|1654|1763', 'the 23 Jews from Recife'),
+    it('deliver', 'Fly Asser Levy to the city where he stood guard.', 'newyork', 'newyork|newport|recife', 'Asser Levy')
+  ]);
+  /* D7 Plymouth (SS.HIST.L05.03, evidence only) */
+  B.D7 = slots('pilgrims', 'The Pilgrims\' story, in order.').concat([
+    it('year', 'Land on the year the Pilgrims landed.', '1620', '1620|1492|1776'),
+    it('year', 'Land on the year of the harvest feast.', '1621', '1621|1620|1863'),
+    it('year', 'Land on the year that came first.', '1620', '1620|1863'),
+    it('year', 'Land on the later year.', '1863', '1863|1621'),
+    it('place', 'Land on where the Pilgrims landed.', 'plymouth', 'plymouth|baltimore|recife'),
+    it('place', 'Plymouth is in Massachusetts. Land on Massachusetts.', 'massachusetts', 'massachusetts|maryland|florida'),
+    it('place', 'Land on the ocean the Mayflower crossed.', 'atlantic', 'atlantic|pacific|indian'),
+    it('place', 'Land on the country the Pilgrims sailed from.', 'england', 'england|spain|eretz'),
+    it('deliver', 'Fly Squanto to the place where he taught the Pilgrims corn.', 'plymouth', 'plymouth|jamestown|newyork', 'Squanto'),
+    it('deliver', 'Fly the Pilgrims to the year they sailed on the Mayflower.', '1620', '1492|1620|1776', 'the Pilgrims'),
+    it('deliver', 'Fly the Pilgrims to where they landed.', 'plymouth', 'plymouth|recife|baltimore', 'the Pilgrims'),
+    it('deliver', 'Fly Abraham Lincoln to the year he made Thanksgiving a national holiday.', '1863', '1863|1621|1776', 'Abraham Lincoln')
+  ]);
   return B;
 })();
 
@@ -327,16 +477,23 @@ var GM_BANK = (function () {
     { id: 'C1', ch: 'm3', op: 'place', skill: 'SS.GEO.L04.01', name: 'Maryland from the air' },
     { id: 'C2', ch: 'm3', op: 'scale', skill: 'SS.GEO.L04.02', name: 'How far?' },
     { id: 'C3', ch: 'm3', op: 'slot', skill: 'SS.HIST.L04.01', name: 'Baltimore\'s years' },
-    { id: 'C4', ch: 'm3', op: 'slot', skill: 'SS.JHIST.L04.01', name: 'Baltimore\'s shuls and yeshivos' }
+    { id: 'C4', ch: 'm3', op: 'slot', skill: 'SS.JHIST.L04.01', name: 'Baltimore\'s shuls and yeshivos' },
+    { id: 'D1', ch: 'm4', op: 'place', skill: 'SS.GEO.L05.01', name: 'The five regions' },
+    { id: 'D2', ch: 'm4', op: 'grid', skill: 'SS.GEO.L05.02', name: 'The grid lines' },
+    { id: 'D3', ch: 'm4', op: 'grid', skill: 'SS.GEO.L05.02', name: 'Land on the crossing' },
+    { id: 'D4', ch: 'm4', op: 'slot', skill: 'SS.HIST.L05.01', name: 'The sea routes' },
+    { id: 'D5', ch: 'm4', op: 'place', skill: 'SS.HIST.L05.02', name: 'The colonies' },
+    { id: 'D6', ch: 'm4', op: 'slot', skill: 'SS.JHIST.L05.01', name: 'Recife to New Amsterdam' },
+    { id: 'D7', ch: 'm4', op: 'slot', skill: 'SS.HIST.L05.03', name: 'Plymouth' }
   ];
   L.forEach(function (x) { x.items = bank(x.id); });
   GC_GAMES.maps = {
     id: 'maps',
     name: 'The Map Tower',
     levels: L,
-    chapters: [{ id: 'm1', name: 'Flight School' }, { id: 'm2', name: 'The Globe Hall' }, { id: 'm3', name: 'The Bay Room' }],
+    chapters: [{ id: 'm1', name: 'Flight School' }, { id: 'm2', name: 'The Globe Hall' }, { id: 'm3', name: 'The Bay Room' }, { id: 'm4', name: 'The American Wing' }],
     answer: function (lv, d) { return d && d.length === 5 && d[2] != null && String(d[3]).split('|').indexOf(String(d[2])) >= 0 ? String(d[2]) : null; },
     target: function (grade) { return grade != null && grade <= 3 ? 8000 : grade != null && grade <= 5 ? 7000 : 6000; },
-    masters: { 'SS.GEO.L02.01': ['A1', 'A2'], 'SS.GEO.L02.02': ['A3'], 'SS.GEO.L03.01': ['B1', 'B2'], 'SS.GEO.L03.02': ['B3'], 'SS.GEO.L03.03': ['B4'], 'SS.GEO.L04.01': ['C1'], 'SS.GEO.L04.02': ['C2'] }
+    masters: { 'SS.GEO.L02.01': ['A1', 'A2'], 'SS.GEO.L02.02': ['A3'], 'SS.GEO.L03.01': ['B1', 'B2'], 'SS.GEO.L03.02': ['B3'], 'SS.GEO.L03.03': ['B4'], 'SS.GEO.L04.01': ['C1'], 'SS.GEO.L04.02': ['C2'], 'SS.GEO.L05.01': ['D1'], 'SS.GEO.L05.02': ['D2', 'D3'] }
   };
 })();

@@ -1,4 +1,4 @@
-ROW: G-E6 · WORK BRANCH: claude/work-game-G-E6-1 · GATE REACHED: 1 passed; server for chapters 1-3 built (gate 3 work that does not wait for the look)
+ROW: G-E6 · WORK BRANCH: claude/work-game-G-E6-1 · GATE REACHED: 1 passed; server for chapters 1-4 built (gate 3 work that does not wait for the look)
 
 DONE
 - Row claimed (lock claude/claim-game-G-E6, session https://claude.ai/code/session_015qUdtiwmiKCRasRRzBriUM). Taken over 2026-12-08 (quiet 5 days) by https://claude.ai/code/session_01Ub8m787SQukuA7a6e5vY2g.
@@ -8,10 +8,12 @@ DONE
 
 - Server, chapter 3 (The Bay Room: C1 Maryland from the air, C2 How far? (op 'scale', typed on the pad), C3 Baltimore's years, C4 Baltimore's shuls and yeshivos; 73 more items, 255 in all), from the pack questions of SS.GEO.L04.01, SS.GEO.L04.02, SS.HIST.L04.01, SS.JHIST.L04.01 (packs/SocialMore.html). New data: Maryland places in GM_PLACES, GM_MD (positions, so direction items are re-derived), GM_YEARS (the events' years; the order lists must match them), GM_DEEDS (each traveller's place and year; a deliver item lights exactly one that fits). Two new ops: 'scale' (targets = the right miles plus the two usual mistakes, added or just the inches, for the "why" on a miss) and 'deliver' (extra = the traveller). Test re-derives miles and hours, Maryland directions, event years, list order and deliver fits; checked by planting 7 wrong answers (all caught).
 
+- Server, chapter 4 (The American Wing: D1 The five regions, D2 The grid lines, D3 Land on the crossing, D4 The sea routes, D5 The colonies, D6 Recife to New Amsterdam, D7 Plymouth; 117 more items, 372 in 21 levels), from the pack questions of SS.GEO.L05.01, SS.GEO.L05.02, SS.HIST.L05.01-03, SS.JHIST.L05.01. New data: regions, states, colony towns and countries in GM_PLACES; GM_LL (latitude and longitude of the places compare items use); GM_YEARS now holds a list of events per year; GM_DEEDS and GM_LISTS (explore, jamerica, pilgrims) grown. Two new ops: 'grid' (lines lat<deg> / lon<deg>, crossings <lat>N<lon>W) and 'compare' (farther north or south, closer to the equator or the North Pole; at least 3 degrees apart). Masters: SS.GEO.L05.01 [D1], SS.GEO.L05.02 [D2, D3]. Test re-derives every grid and compare answer, every "the year ..." item (an unknown event fails), and the stated degrees; checked by planting 8 wrong answers (all caught).
+
 NEXT
 1. Work that does not wait for the look (master prompt Part 4, gate 0 WHO): the core's input 'world' as its own small pull request (design section 6, "Inputs"; model: the spot/blocks inputs on claude/work-game-core-inputs-1, #1311), with tests.
 2. The shared map data file: move the MAPS outlines out of src/CoreKitActs.html into one file both lessons and the game read (no copy); add Natural Earth continents, oceans and the countries listed in design section 6, plus the US state outlines, with a catalog row for the source and licence.
-3. Chapter 4 server levels (design table rows 12-18: GEO.L05.01 regions, GEO.L05.02 latitude and longitude, HIST.L05.01 explorers, HIST.L05.02 colonies, JHIST.L05.01 first Jews, HIST.L05.03 Pilgrims) in src/GameMaps.js, same item shape and the same way as chapter 3 (pack questions in packs/SocialMore.html; o[0] is right, t:'order' tiles are in order), with re-derivation checks in tests/lib/gamemaps.js. Wait for the core's 'world' input (step 1) only if the open core pull requests (#1311 inputFor, #1323, #1330, #1332) have landed; they all touch src/GameCoreUI.html, so a 'world' input built before them would clash. Leave out lesson-only questions (design section 1). Then the bank listing of every pack question with its game form (design section 1): every pack question of the 38 rungs with its game form or "lesson only: <reason>"; src/GameMaps.js server levels and answer(); tests (every answer re-derived; no two right targets; distractor rule; GEO lesson-only rule).
+3. The bank listing (design section 1): every pack question of the 38 rungs with its game form or "lesson only: <reason>", checked against src/GameMaps.js; then chapter 5 server levels (design table rows after 18), the same way as chapters 3 and 4.
 4. Gate 2 (the 30-second sample) waits for the kit (G-KIT) to be live.
 
 DECIDED
@@ -20,6 +22,7 @@ DECIDED
 - Look A (HoS, G-KIT): a real 3D world with painted surfaces (docs/games/ART-BIBLE.md on claude/work-game-G-KIT-1).
 
 - Item shape for every kind: [op, prompt, RIGHT, targets ('|'), extra]; answer() is d[2] when it is a lit target. Valley, key map, lists, days and months live once in src/GameMaps.js (the page reads the same ids).
+- Chapter 4: grid answers are line or crossing ids ('lat40', 'lon0', '40N80W'); a D3 crossing lights 3 others that share a line with it, so he must read both numbers. Compare items use GM_LL and stay 3 degrees or more apart.
 - Chapter 3 scale items: the pad answer is a whole number; hours items (push mode) are miles / speed, whole numbers only. The page will show the scale bar and fill the fuel tank to his number.
 - A2 'Go around' stays on 4 directions (N, E, S, W): the rung (Grade 1) teaches only four, so the design's 'NE, SE, SW, NW from A2' is dropped (design page section 6 updated).
 
