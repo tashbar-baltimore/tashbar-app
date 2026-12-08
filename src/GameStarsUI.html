@@ -433,6 +433,11 @@
     return [g.cx + dz * ppd * Math.cos(D2R(alt)), g.cy - (alt - g.alt) * ppd];
   }
   /* B4/review 2: every star name gets a place of its own, inside the screen, clear of the card, the family names and the other names; the most important first */
+  function leads(x, cands, lay, k) {   /* review 16: a thin gold line from each star to its name when the name had to sit away from it, so a boy sees whose name it is */
+    x.save(); x.lineWidth = 1.5 * k; x.strokeStyle = 'rgba(255,214,140,0.7)'; x.lineCap = 'round';
+    cands.forEach(function (c) { var r = lay[c.k]; if (!r) return; var b = r.b, px0 = Math.max(b[0] + 6, Math.min(b[1] - 6, c.x)), py0 = c.y < b[2] ? b[2] : c.y > b[3] ? b[3] : (b[2] + b[3]) / 2, d = Math.hypot(px0 - c.x, py0 - c.y); if (d < 30) return;
+      var ux = (px0 - c.x) / d, uy = (py0 - c.y) / d; x.beginPath(); x.moveTo((c.x + ux * 9) * k, (c.y + uy * 9) * k); x.lineTo((px0 - ux * 3) * k, (py0 - uy * 3) * k); x.stroke(); });
+    x.restore(); }
   function layLabels(list, taken) {
     var W = innerWidth, H = innerHeight - stripH(), out = {};
     list.sort(function (a, b) { return b.pri - a.pri; }).forEach(function (c) {
@@ -528,6 +533,8 @@
       var inFl = !!(V.fl && V.fl.indexOf(fk) >= 0); f.line.visible = !V.endOn && V.mode !== 'lamps'; f.line.material.opacity = inFl ? 0.3 : 0.1; });   /* review 15: no chart lines behind a row of lamps */   /* review 11: the whole chart shows faintly; the families in play brighter */
     if (V.endOn) Object.keys(V.sp).forEach(function (key) { var o = V.sp[key]; o.g.material.opacity = 0; o.ring.material.opacity = 0; });   /* review 10: no star glow behind the end screen (nothing shows through the end card) */
     cands.forEach(function (c) { taken.push([c.x - 11, c.x + 11, c.y - 11, c.y + 11]); }); if (V.endOn) cands = []; var lay = layLabels(cands, taken); V.labBox = {}; Object.keys(lay).forEach(function (k) { V.labBox[k] = lay[k].b; });
+    var lc0 = V.leadC; if (!lc0) { lc0 = V.leadC = document.createElement('canvas'); lc0.setAttribute('aria-hidden', 'true'); lc0.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:1'; V.el.appendChild(lc0); }
+    var ldp = Math.min(2, W.devicePixelRatio || 1); if (lc0.width !== Math.round(innerWidth * ldp) || lc0.height !== Math.round(innerHeight * ldp)) { lc0.width = Math.round(innerWidth * ldp); lc0.height = Math.round(innerHeight * ldp); } var lx0 = lc0.getContext('2d'); lx0.clearRect(0, 0, lc0.width, lc0.height); leads(lx0, cands, lay, ldp);
     cands.forEach(function (c) { var r = lay[c.k]; if (!r) return; c.o.lb.visible = true; c.o.lb.center.set(0.5 - r.dx / c.w, r.bl ? 1 + c.g / c.h + r.lift : -c.g / c.h - r.lift); });
     (V.lamps || []).forEach(function (o) { var lit = !!(V.sel[o.L.id] || V.seq.indexOf(o.L.id) >= 0), bad = !lit && !!(V.wrong && V.wrong[o.L.id]), foc = V.tg0 && V.tg0.id === o.L.id, sz = (lit ? 58 : 40) * (0.92 + 0.08 * Math.sin(t * 3 + o.L.az)) * (foc ? 1.25 : 1);
       o.g.scale.set(sz * wpp, sz * wpp, 1); o.g.material.color.set(lit ? '#ffe08a' : bad ? '#ff6a5a' : '#ffffff'); var mw = lit ? o.mapOn : o.mapOff; if (mw && o.lb.material.map !== mw) { o.lb.material.map = mw; o.lb.material.needsUpdate = true; } var lp = (o.L.lh || P) * (lit && !o.L.done ? 1.08 : 1); o.lb.center.set(0.5, 1.1); o.lb.scale.set(lp * wpp * o.lb.userData.ar * 1.5, lp * wpp * 1.5, 1); o.lb.material.opacity = lit ? 1 : bad ? 0.5 : 0.9; o.g.material.opacity = bad ? 0.6 : 1; });   /* review 7: the lamp he picked wrongly glows dim red */
@@ -636,6 +643,7 @@
       q[1] -= uq; V.nameOff[fk] = [q[0] - qx0, -uq];   /* review 8: the flat version keeps names apart too */
       taken.push([q[0] - bw / 2, q[0] + bw / 2, q[1] - n * 0.75, q[1] + n * 0.75]); nbF.push(taken[taken.length - 1]); V.nameC = V.nameC || {}; var ncv = V.nameC[fk] || (V.nameC[fk] = labelCanvas(skyName(fk), { plain: true })), nsk = n * 0.8 * dpr / 64; x.globalAlpha = foc ? 1 : 0.92; x.drawImage(ncv, q[0] * dpr - ncv.width * nsk / 2, q[1] * dpr - ncv.height * nsk / 2, ncv.width * nsk, ncv.height * nsk); x.globalAlpha = 1; });   /* review 14: drawn once, then copied (live text shadows were slow on a phone) */   /* review 14: chart lettering in the flat version too */
     if (V.endOn) cands = []; var lay = layLabels(cands, taken); V.labBox = {}; Object.keys(lay).forEach(function (k) { V.labBox[k] = lay[k].b; });
+    leads(x, cands, lay, dpr);
     cands.forEach(function (c) { var r = lay[c.k]; if (!r) return; var cx = (r.b[0] + r.b[1]) / 2 * dpr, cy = (r.b[2] + r.b[3]) / 2 * dpr; pill(cx, cy, c.w * dpr, c.h * dpr, 'rgba(52,34,12,0.82)', 'rgba(255,210,122,0.75)'); text(c.k, cx, cy, c.n, '#fff6dc'); });
     (V.lampList || []).forEach(function (L) { var q = P(L.az, L.alt), lit = !!(V.sel[L.id] || V.seq.indexOf(L.id) >= 0), bad = !lit && !!(V.wrong && V.wrong[L.id]), gr = x.createRadialGradient(q[0], q[1], 0, q[0], q[1], 26 * dpr);
       gr.addColorStop(0, '#fff'); gr.addColorStop(0.3, lit ? 'rgba(255,224,138,.95)' : bad ? 'rgba(230,110,100,.55)' : L.done ? 'rgba(140,230,160,.9)' : 'rgba(255,190,90,.8)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.beginPath(); x.arc(q[0], q[1], 26 * dpr, 0, 7); x.fill();
@@ -684,7 +692,7 @@
         V.stripIv = setInterval(function () { if (V && V.S && V.S.flat) drawStrip(0); }, 250);   /* the flat version paints only on a change: the strip still steps aside when a card (end, How to do it) reaches over it */
         function mk(flat) { return W.TLStage.make(el, { mood: 'night', ground: 'slate', reduce: me.reduce, flat: flat, fov: 60, onSlow: function () { me.goFlat(); } }).then(function (S) {   /* B7: a slow machine moves to the flat version */
           if (V !== me) { S.destroy(); return; } V.S = S;
-          if (S.flat) { S.frame = flatFrame; S.start(); if (V.it) startItem(V.it);
+          if (S.flat) { if (V.leadC) { if (V.leadC.parentNode) V.leadC.parentNode.removeChild(V.leadC); V.leadC = null; } S.frame = flatFrame; S.start(); if (V.it) startItem(V.it);
             var cb0 = -1, rei = setInterval(function () { if (V !== me || V.S !== S) { clearInterval(rei); return; } var c1 = cardRect(), b1 = c1 ? Math.round(c1.bottom) : 0; if (Math.abs(b1 - cb0) > 3) { cb0 = b1; V.card = c1; if (V.it) { frameView(); placeNames(); repaintFlat(); } } }, 400);   /* review 14: the flat chart also moves clear when the card grows (a pill row more on a phone hid the lamps under it) */
             return; }
           try { build(S); if (V.it) startItem(V.it); } catch (e) { try { console.error('Star Chart world', e); } catch (x) {} }
