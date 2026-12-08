@@ -41,6 +41,13 @@ function server() {
   const store = { books: {}, props: { SCHOOL_STAGING_DATABASE_ID: BOOK } };
   const rt = createRuntime({ store });
   if (rt.loadErrors.length) return { fails: rt.loadErrors.map(e => 'server file failed to load: ' + e), oks: [] };
+  { /* THE GAME SOUNDS (docs/games/ART-KIT.md): every sound the core names is in the art library (.ogg and .mp3) with a catalog row */
+    const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..', '..'), core = fs.readFileSync(path.join(root, 'src', 'GameCoreUI.html'), 'utf8');
+    const m = /var GS_IDS = \[([^\]]+)\]/.exec(core), ids = m ? (m[1].match(/'([a-z0-9-]+)'/g) || []).map(x => x.slice(1, -1)) : [], cat = fs.readFileSync(path.join(root, 'art', 'CATALOG.md'), 'utf8');
+    if (ids.length < 20) f('the game core must list the kit sounds in GS_IDS (found ' + ids.length + ')');
+    ids.forEach(id => { ['ogg', 'mp3'].forEach(x => { if (!fs.existsSync(path.join(root, 'art', 'sounds', id + '.' + x))) f('sound ' + id + '.' + x + ' is named by the game core but missing from art/sounds'); }); if (cat.indexOf(id) < 0) f('sound ' + id + ' has no catalog row'); });
+    if (ids.length >= 20) oks.push('games: the core\'s ' + ids.length + ' kit sounds are all in the art library');
+  }
   const ev = s => JSON.parse(vm.runInContext('JSON.stringify(' + s + ')', rt.ctx));
   const res = (fn, ...a) => { try { return rt.call(fn, a); } catch (e) { return { error: String(e && e.message || e) }; } };
   const TABLES = ev('TABLES'), bk = store.books[BOOK] = { tabs: {}, order: [] };
@@ -172,6 +179,12 @@ function server() {
   if (!c4 || (c4.mastered || []).includes('A3')) f('review facts count only inside a real round (90%+ right): a weak round must not master a built bridge (got ' + JSON.stringify(c4 && { m: c4.mastered, e: c4.error }) + ')');
   const bl = ev("JSON.stringify((function(){var st=gcState_('TESTGC03','sky');GC_GAMES.sky.levels.forEach(function(l){st.lv[l.id]={s:'mastered',q:[]};});st.lv.D2={s:'built',q:['2026-12-12']};gcPutState_('TESTGC03','sky',st);return gcBucketLine_('TESTGC03','sky','2026-12-12');})())");
   if (!bl || bl === 'null' || bl.indexOf('All dividing') < 0) f('a built bridge still waiting for its second day keeps the game on Independent Study (got ' + bl + ')');
+  /* the game is the review: every bridge mastered, he comes back for one round when he played none in 7 days, and not before */
+  const rv = (d) => ev("JSON.stringify(gcBucketLine_('TESTGC04','sky','" + d + "'))");
+  ev("(function(){var st=gcState_('TESTGC04','sky');GC_GAMES.sky.levels.forEach(function(l){st.lv[l.id]={s:'mastered',q:[]};});st.days={'2026-12-12':{r:1,f:1}};gcPutState_('TESTGC04','sky',st);return 1;})()");
+  if (rv('2026-12-12').indexOf('short review round') < 0 || rv('2026-12-12').indexOf('"done":true') < 0) f('the day he played, the review line shows done (got ' + rv('2026-12-12') + ')');
+  if (rv('2026-12-15') !== 'null') f('every bridge mastered and a round 3 days ago: no game line yet (got ' + rv('2026-12-15') + ')');
+  const r19 = rv('2026-12-19'); if (r19.indexOf('short review round') < 0 || r19.indexOf('"done":false') < 0 || r19.indexOf('"review":true') < 0) f('every bridge mastered and no round in 7 days: the game comes back on his list for one review round (got ' + r19 + ')');
 
   /* 8. the $25 cap: many rounds in one day never pass it */
   setDay('2026-12-07');
@@ -234,6 +247,7 @@ async function page(pg) {
         tap('[data-tlg="go"]'); await waitFor(() => TLGAME.state() && TLGAME.state().round);
         for (let i = 0; i < 4; i++) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && TLGAME.state().screen === 'play'); const R = TLGAME.state().round; if (!R) break; await sleep(480); typeAns(R.item.lv === 'A1' ? R.item.a : (Number(R.item.a) + 1)); await sleep(R.item.lv === 'A1' ? 400 : 2400); }
         if (!(await waitFor(() => Q('#tlg [data-tlg="play"]'), 6000))) bad('after placement the trail map with its Build button must show');
+        if (TLGAME.sounds().want !== 'game-music-kingdom') bad('sounds: the map plays the Kingdom music (docs/games/ART-KIT.md; got "' + TLGAME.sounds().want + '")');
         const pl = out.saves.find(x => x.mode === 'place'); if (!pl || pl.answers.length !== 4) bad('placement must save its 4 answers (got ' + JSON.stringify(pl && pl.answers.length) + ')');
         if (!/Doubles/.test((Q('#tlg [data-tlg="play"]') || {}).textContent || '')) bad('the map must offer the next bridge, Doubles');
         if (golds() !== 1) bad('the trail map has exactly one gold button (got ' + golds() + ')');
@@ -241,6 +255,7 @@ async function page(pg) {
         tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
         fits('#tlg .tlg-pad', 'the number pad'); fits('#tlg .tlg-card', 'the question card');
         if (golds() !== 1) bad('the play screen has exactly one gold button, Check (got ' + golds() + ')');
+        { const so = TLGAME.sounds(); if (so.want !== 'game-music-play' || so.jingle !== 'game-jingle-start') bad('sounds: a round plays the round music and the start jingle (got ' + JSON.stringify(so) + ')'); }
         if (document.documentElement.scrollWidth > innerWidth + 1) bad('the game makes the page scroll sideways');
         tap('[data-tlg="how"]'); await waitFor(() => Q('#tlg .tlg-steps'));
         const steps = document.querySelectorAll('#tlg .tlg-steps li').length; if (steps < 2 || !Q('#tlg .tlg-ex')) bad('How to do it must give 2-3 steps and a worked example (got ' + steps + ' steps)');
@@ -258,6 +273,7 @@ async function page(pg) {
         if (!/\$2\.00/.test(end) || !/★/.test(end)) bad('the end card shows the stars and the server\'s money ($2.00) (got "' + out.end + '")');
         if (golds() !== 1) bad('the end card has exactly one gold button (got ' + golds() + ')');
         tap('[data-tlg="close"]'); await sleep(100); if (Q('#tlg')) bad('Close must close the game');
+        if (TLGAME.sounds().want || TLGAME.sounds().music) bad('sounds: closing the game stops its music (got ' + JSON.stringify(TLGAME.sounds()) + ')');
         /* 3b. the optional hooks a game may give (docs/games/CORE-API.md): mapTop on the map, hud on the play bar, endLines on the end card */
         if (innerWidth > 1000) {
           TLGAME.register({ id: 'hooktest', name: 'Hook test', answer: (lv, d) => d[0] + d[1], show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }),
