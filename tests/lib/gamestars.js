@@ -154,6 +154,13 @@ function server() {
   else { let PF = {}; try { PF = vm.runInNewContext('(' + fm[1] + ')'); } catch (e) { f('the page chart could not be read: ' + e); }
     Object.keys(FAM).forEach(k => { const a = JSON.stringify(FAM[k].stars), b = JSON.stringify((PF[k] || {}).stars); if (a !== b) f('the page chart\'s family ' + k + ' is ' + b + ', the server\'s is ' + a + ' (keep them the same)'); });
     Object.keys(PF).forEach(k => { if (!FAM[k]) f('the page chart has a family the server does not: ' + k); }); }
+  /* L3: a miss's "You picked" line is struck through in red by the core, so it must never hold Hebrew: label() for every find and count item, with wrong picks */
+  const lm = /function label\(c, it\) \{[\s\S]*?\n  \}\n/.exec(ui);
+  if (!lm) f('src/GameStarsUI.html must keep its "You picked" text in function label(c, it)');
+  else { let lab = null; try { lab = vm.runInNewContext('(function () { function words(d) { return String(d[1] || "").split(/\\s*·\\s*|\\s+/).filter(Boolean); } ' + lm[0] + ' return label; })()'); } catch (e) { f('label() could not be read: ' + e); }
+    if (lab) L.forEach(l => l.items.forEach(d => { if (d[0] !== 'find' && d[0] !== 'count' && d[0] !== 'trace') return; const nw = strip(d[1]).split(/\s*·\s*|\s+/).filter(Boolean).length;
+      [d[0] === 'find' ? Array.from({ length: nw }, (_, i) => i + 1).join(',') : d[0] === 'count' ? '1' : d[2].split('|').reverse().join('|'), ''].forEach(pick => { let t = ''; try { t = String(lab(pick, { d: d })); } catch (e) { t = 'crash'; }
+        if (/[\u0590-\u05FF]/.test(t) || t === 'crash') f(l.id + ' ' + JSON.stringify(d).slice(0, 80) + ': the struck-through "You picked" line would show "' + t.slice(0, 60) + '" (Hebrew is never struck through, L3)'); }); })); }
   const uh = strip(ui).split(/\n/).map((s, i) => NAME.test(s) ? i + 1 : 0).filter(Boolean);
   if (uh.length) f('a Divine Name form on line ' + uh.join(', ') + ' of src/GameStarsUI.html (master prompt L3)');
   if (!fails.length) oks.push('star chart (server): ' + n + ' items in ' + L.length + ' levels, each with one right answer; the sky is fixed (one family per star); no Divine Name; the page chart matches the server; levels in Chumash ladder order; evidence only (BOTH)');

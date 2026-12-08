@@ -108,7 +108,8 @@
   function label(c, it) {
     var d = (it && it.d) || [], k = d[0];
     if (k === 'trace') return String(c).split('|').join(' → ');
-    if (k === 'find') { var w = words(d); return String(c) === '' ? 'no lamps (tap each word that fits, then Done)' : String(c).split(',').map(function (i) { return w[Number(i) - 1] || ''; }).join('  ·  '); }
+    if (k === 'find') { var ix = String(c) === '' ? [] : String(c).split(','), ORD = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th'];   /* L3: never Hebrew in the struck-through "You picked" line; the lamps by place, in English */
+      return !ix.length ? 'no lamps' : 'the ' + ix.map(function (i) { return ORD[Number(i) - 1] || i; }).join(', ').replace(/, ([^,]*)$/, ' and $1') + (ix.length === 1 ? ' word' : ' words'); }
     return String(c);
   }
   function famOf(t) { var s = BY[t]; return s ? FAM[s.f] : null; }
@@ -120,7 +121,7 @@
       return '<div class="gs-why"><p>It means <b>' + esc(a) + '</b>.</p>' + hid + '<p>' + pre + '<b>' + esc(P ? P.base : a) + '</b> lives in <b>' + esc(F ? F.name : '') + '</b>.</p></div>';
     }
     if (k === 'trace') return '<div class="gs-why"><p>In order: <b>' + esc(a.split('|').join(' → ')) + '</b></p></div>';
-    if (k === 'find') return '<div class="gs-why"><p>These fit: <b class="gs-he gs-small" lang="he" dir="rtl">' + esc(label(a, it)) + '</b></p></div>';
+    if (k === 'find') { var w0 = words(d); return '<div class="gs-why"><p>These fit: <b class="gs-he gs-small" lang="he" dir="rtl">' + esc(a.split(',').map(function (i) { return w0[Number(i) - 1] || ''; }).join('  ·  ')) + '</b></p></div>'; }
     return '<div class="gs-why"><p>The answer is <b>' + esc(a) + '</b>.</p></div>';
   }
   function missSay(it) {
