@@ -281,7 +281,6 @@
       var cs = {}; all.concat(needF).forEach(function (f) { cs[f] = center(f, V.lv); });
       var near = all.filter(function (f) { return needF.indexOf(f) < 0; }).sort(function (p, q) { function dd(f) { return Math.min.apply(null, needF.map(function (n) { return Math.hypot((cs[f].az - cs[n].az) * Math.cos(D2R(cs[n].alt)), cs[f].alt - cs[n].alt); })); } return dd(p) - dd(q); });
       var pickF = needF.slice(); near.forEach(function (f) { if (pickF.length < 4 && famsFit(pickF.concat([f]), V.lv)) pickF.push(f); });
-      if (pickF.length < 3) near.forEach(function (f) { if (pickF.length < 3 && pickF.indexOf(f) < 0 && famsFit(pickF.concat([f]), V.lv, 47)) pickF.push(f); });   /* review 5: two families is a coin toss: a third with the wider view when it fits */
       if (pickF.length === needF.length && near.length) { var f2 = near.filter(function (f) { return famsFit(needF.concat([f]), V.lv, 47); })[0]; pickF.push(f2 || near[0]); }   /* always at least one other family to choose from: the nearest that still fits */
       V.fl = pickF;
       if (needF.length === 1 && SOLO[V.lv] === needF[0]) { V.fl = [needF[0]]; V.mode = 'star'; V.zoom = needF[0]; V.extra = []; }   /* review 4: on a one-family night (roots, tails, times, doers) the family tap decides nothing, so he goes straight to its stars */

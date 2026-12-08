@@ -46,7 +46,7 @@ const THREE = path.join(ROOT, 'web', 'vendor', 'three');
     const step = async (right, onFam) => { const P = await pg.evaluate(() => { const S = TLGAME.state(); return S && S.round && !S.round.lock && window.TLSTARS_peek ? TLSTARS_peek() : null; }); if (!P || !P.targets.length) return false;
       let id;
       if (P.kind === 'count') id = right ? P.a : P.targets.map(t => t.id).find(x => x !== P.a);
-      else if (P.mode === 'trace' || P.mode === 'lamps') { const n = need(P), nx = n[P.seq.length]; id = right ? nx : P.targets.map(t => t.id).find(x => x !== nx); }
+      else if (P.mode === 'trace' || P.mode === 'lamps') { const n = need(P), nx = n[P.seq.length]; id = right ? nx : (P.targets.map(t => t.id).find(x => x !== nx && P.seq.indexOf(x) < 0 && x !== 'done') || nx); }   /* a wrong tap never repeats a lit lamp (the game refuses repeats) */
       else { const n = need(P), nx = n[P.pre.length]; if (P.mode === 'fam') { const f = P.famOf[nx]; id = right ? f : (P.targets.map(t => t.id).find(x => x !== f) || f); } else id = right ? nx : (P.targets.map(t => t.id).find(x => x !== nx) || nx); }
       const t = P.targets.find(q => q.id === id); if (!t || t.x == null) { await pg.evaluate(v => TLGAME.pick(v), right ? P.a : P.a + ' (not this one)'); return false; }
       await pg.mouse.click(t.x, t.y); await pg.waitForTimeout(60); if (P.mode === 'fam' && onFam) { await pg.waitForTimeout(600); await onFam(); } return true; };
