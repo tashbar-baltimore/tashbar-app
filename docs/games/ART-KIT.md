@@ -6,7 +6,7 @@ The shared look and sound of every game world (`docs/games/PROMPTS.md` section 8
 The HoS picked **Look A, a real 3D world with painted surfaces** (`docs/games/ART-BIBLE.md`, G-KIT). Nothing drawn in code is ever seen as a plain coloured shape: every 3D shape wears a painted, seamless texture. So:
 - **The 20 painted textures are here (GAME-TEX-1, live 2026-12-08, #1353):** `art/pics/game-tex-<name>.webp`, 1024 px, seamless: meadow, trail, sand, snow, water, gravel, goldstone, cobble, brick, planks, rooftile, slate, plaster, sandstone, granite, canyon, bark, ice, rope (a 1024 x 128 strip, tiles along its length), brass. Load them by id (`/pics/game-tex-meadow.webp`), `RepeatWrapping`, about one tile per 4 x 4 m, `colorSpace = SRGBColorSpace`. **Still on order:** the 4 skies (`game-sky-day/gold/dusk/night-1`, `-2`) and the 2 far layers (`game-far-peaks-1/-2`, `game-far-mesas-1/-2`); until they come the kit keeps its painted stand-ins for those.
 - **The kit's stand-in names and the real files** (G-KIT's `TLStage.TEX` in `src/GameKitStage.html`): sand = `game-tex-sand`, stone = `game-tex-goldstone`, brick = `game-tex-brick`, wood = `game-tex-planks`, rock = `game-tex-canyon`, granite = `game-tex-granite`, meadow = `game-tex-meadow`, trail = `game-tex-trail`, water = `game-tex-water`, plaster = `game-tex-plaster`, slate = `game-tex-slate`, brass = `game-tex-brass`, snow = `game-tex-snow`, roof = `game-tex-rooftile`. New in the library with no stand-in yet: gravel, cobble, sandstone, bark, ice, rope. The kit swaps each stand-in for its file (falling back to the painted stand-in only if the file fails to load), so no game changes a line.
-- **The painted models (Look A, 2026-12-08):** use the `-2` ids below (`game-stone-2`, `game-plank-2`, `game-pine-2`, `game-rock-2`, `game-peak-2`, `game-island-2`, `game-gate-2`, `game-lantern-2`). They are the same shapes wearing the painted textures, and the model loads its own paintings: three.js `GLTFLoader` fetches `../pics/game-tex-*.webp` next to `/models/`, so a game writes no texture code. The flat-coloured originals (`game-stone`, `game-rock` ...) stay in the library unchanged but do not meet Look A; never use them in a new game. The eagle, cloud and crystal keep their colours for now (no matching painting), and the boy and guide wait for the real 3D characters (GAME-3D-1).
+- **The painted models (Look A, 2026-12-08):** use the `-2` ids below (`game-stone-2`, `game-plank-2`, `game-pine-2`, `game-rock-2`, `game-peak-2`, `game-island-2`, `game-gate-2`, `game-lantern-2`; for winter `game-pine-snow-2`, `game-peak-snow-2`). They are the same shapes wearing the painted textures, and the model loads its own paintings: three.js `GLTFLoader` fetches `../pics/game-tex-*.webp` next to `/models/`, so a game writes no texture code. The flat-coloured originals (`game-stone`, `game-rock` ...) stay in the library unchanged but do not meet Look A; never use them in a new game. The eagle, cloud and crystal keep their colours for now (no matching painting), and the boy and guide wait for the real 3D characters (GAME-3D-1).
 - **Every texture is checked on arrival** (all 20 of GAME-TEX-1 passed on 2026-12-08: seam scores 0.14-1.12): `node tools/game-art/tile-check.js <file> [--x-only] [--out tiled.png]` (seam score under 1.5, and look at it tiled 3 x 3).
 
 ## Music loops (`art/sounds/`, `.ogg` and `.mp3`)
@@ -40,6 +40,13 @@ All loops are seamless: loop them with Web Audio (`source.loop = true`) on the *
 | `game-sfx-fog` | fog rolls in, a memory moment |
 | `game-sfx-gate` | a gate opens: a new place opened by mastery |
 | `game-sfx-soft-miss` | a miss: soft and kind, never "wrong" (use with the core's own miss sound, or instead of it) |
+| `game-sfx-lever` | a lever is thrown, a switch is set (The Switch Yard) |
+| `game-sfx-rails` | wheels click over the rail joints as a car rolls in |
+| `game-sfx-couple` | a car couples onto the train: a clank and a little spark fizz |
+| `game-sfx-horn` | a warm, low harbour horn from the shore (a streak; never loud or scary) |
+| `game-sfx-carve` | skis carve through a gate: a quick snowy swoosh, left to right |
+| `game-sfx-page` | a page or a note turns over (a clue is found) |
+| `game-sfx-click` | a brass click: a telescope or a dial settles on its target |
 
 The core's own sounds (`TLK.sfx`: right, wrong, combo, coin, done, mastered, best, star) stay for the answer itself; these add the world.
 
@@ -80,6 +87,8 @@ Models are made by `node tools/game-art/models.js` (then the flat pictures are d
 | `game-island-2` | meadow on top, trail on the rim, canyon rock below |
 | `game-gate-2` | goldstone, brass band on the lintel |
 | `game-lantern-2` | planks (post), brass (frame and roof); the glowing core keeps its warm colour |
+| `game-pine-snow-2` | bark, meadow tinted pine green, snow on the part of each tier he sees (winter: Snowline) |
+| `game-peak-snow-2` | snow over most of it, granite below (winter: Snowline) |
 
 ## Playing them in a game (the game core does it, 2026-12-03)
 The core (`src/GameCoreUI.html`) plays the kit for every game with no code in the game:
