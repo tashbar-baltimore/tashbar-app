@@ -2,7 +2,7 @@
    node tools/screens/star-chart.js OUTDIR [levels]      e.g. node tools/screens/star-chart.js /tmp/stars A1,A2,A3,A4
    Plays the game in staff preview (every level open, no money) as a made-up boy at 1366x768 and 390x844, three ways:
      normal (3D), calm (reduced motion: the flat 2D version) and slow (the CPU slowed 4x, a slow Chromebook);
-   for each level: the question, 150 ms after a right answer, the next question, and a miss (its why); plus the map and a round's end.
+   for each level: the question, about 100 ms after a right answer (as soon as the answer is in), the next question, and a miss (its why); plus the map and a round's end.
    The normal Chromebook run also records a video of about 30 seconds of play (OUTDIR/video-*.webm).
    OUTDIR must be outside the project (no screenshots in the project). Prints frames a second and any page error. */
 const path = require('path'), fs = require('fs'), vm = require('vm');
@@ -52,15 +52,16 @@ const THREE = path.join(ROOT, 'web', 'vendor', 'three');
       else { const n = need(P), nx = n[P.pre.length]; if (P.mode === 'fam') { const f = P.famOf[nx]; id = right ? f : (P.targets.map(t => t.id).find(x => x !== f) || f); } else id = right ? nx : (P.targets.map(t => t.id).find(x => x !== nx) || nx); }
       const t = P.targets.find(q => q.id === id); if (!t || t.x == null) { await pg.evaluate(v => TLGAME.pick(v), right ? P.a : P.a + ' (not this one)'); return false; }
       await pg.mouse.click(t.x, t.y); await pg.waitForTimeout(60); if (P.mode === 'fam' && onFam) { await pg.waitForTimeout(600); await onFam(); } return true; };
-    const pick = async (right, onFam) => { const sel = {}; for (let i = 0; i < 12; i++) { const P = await pg.evaluate(() => { const S = TLGAME.state(); return S && S.round && !S.round.lock && window.TLSTARS_peek ? TLSTARS_peek() : null; }); if (!P) return;
-      if (P.kind === 'find') { const ok = P.a ? P.a.split(',') : [], bad = P.targets.map(q => q.id).find(x => x !== 'done' && ok.indexOf(x) < 0 && !sel[x]), nx = right ? ok.find(x => !sel[x]) : (Object.keys(sel).length ? null : bad || ok[0]), id = nx || 'done', t = P.targets.find(q => q.id === id); if (nx) sel[nx] = 1; if (!t || t.x == null) { await pg.evaluate(v => TLGAME.pick(v), right ? P.a : 'x'); return; } await pg.mouse.click(t.x, t.y); await pg.waitForTimeout(80); if (id === 'done') return; continue; }
-      if (!await step(right, i === 0 ? onFam : null)) return; await pg.waitForTimeout(80); } };
+    const locked = () => pg.evaluate(() => { const S = TLGAME.state(); return !!(S && S.round && S.round.lock); });
+    const pick = async (right, onFam, onDone) => {   /* onDone: a picture as soon as the answer is in (the core moves on after 260 ms) */ const sel = {}; for (let i = 0; i < 12; i++) { const P = await pg.evaluate(() => { const S = TLGAME.state(); return S && S.round && !S.round.lock && window.TLSTARS_peek ? TLSTARS_peek() : null; }); if (!P) return;
+      if (P.kind === 'find') { const ok = P.a ? P.a.split(',') : [], bad = P.targets.map(q => q.id).find(x => x !== 'done' && ok.indexOf(x) < 0 && !sel[x]), nx = right ? ok.find(x => !sel[x]) : (Object.keys(sel).length ? null : bad || ok[0]), id = nx || 'done', t = P.targets.find(q => q.id === id); if (nx) sel[nx] = 1; if (!t || t.x == null) { await pg.evaluate(v => TLGAME.pick(v), right ? P.a : 'x'); return; } await pg.mouse.click(t.x, t.y); if (id === 'done') { if (onDone) { await pg.waitForTimeout(100); await onDone(); } return; } await pg.waitForTimeout(80); continue; }
+      if (!await step(right, i === 0 ? onFam : null)) return; if (onDone && await locked()) { await onDone(); return; } await pg.waitForTimeout(80); } };
     const ready = () => pg.waitForFunction(() => { const S = TLGAME.state(); return S && S.screen === 'play' && S.round && !S.round.lock; }, null, { timeout: 15000 });
     await open(); await shot('0map');
     let fps = [];
     for (const lv of LVS) {
       await pg.click('#tlg [data-tlg="old"][data-lv="' + lv + '"]'); await ready(); await pg.waitForTimeout(1800);
-      await shot(lv + '-1question'); await pick(true, () => shot(lv + '-1family')); await pg.waitForTimeout(150); await shot(lv + '-2right');
+      await shot(lv + '-1question'); await pick(true, () => shot(lv + '-1family'), () => shot(lv + '-2right'));
       await ready(); await pg.waitForTimeout(1200); await shot(lv + '-3next');
       await pick(false); await pg.waitForTimeout(900); await shot(lv + '-4miss');
       if (video && lv === LVS[0]) for (let i = 0; i < 12; i++) { await ready(); await pg.waitForTimeout(900); await pick(i % 5 !== 3); }   /* about 30 seconds of play: mostly right, a miss now and then */
