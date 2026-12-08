@@ -230,7 +230,6 @@ function ycConfetti(){ if(YCW.reduce) return; const c=document.createElement('di
 /* SHELL OVERHAUL STEP 3: the afternoon on the new shell's look (kit scene, stone plaque, picture buttons, readable cards) */
 function ycnCss(){ if(document.getElementById('ycn-css')) return; const st=document.createElement('style'); st.id='ycn-css'; st.textContent=`
 body:has(.ycn) #ycworld{display:none!important}
-body:has(.ycn) #tlcash,body:has(.ycn) .shm-badge,body:has(.ycn) #tlclock{display:none!important}
 body:has(.ycn) #app .tl-logo,body:has(.ycn) .hl2-logo{display:none!important}
 .ycn .tlk.tlk-tile.ycdoor{width:auto;min-height:96px;margin:0;transform:none;animation:none;padding:12px 14px;background:transparent}
 .ycw.ycn{position:relative;min-height:100vh;display:block;padding:16px max(16px,env(safe-area-inset-right,0px)) 96px max(16px,env(safe-area-inset-left,0px));box-sizing:border-box;color:#1E1B4B}
@@ -342,7 +341,7 @@ function lockManyHTML(){ const s=TMC.s, sk=SKILLS();
  <p class="sub" style="margin-top:18px">${s.note?'📝 '+E(s.note):'Your teacher picked these lessons for now. Tap one to start.'}</p><div class="tmlist">${rows}</div>
  <p class="foot">The rest of the app opens again when class ends${s.until?` (at ${E(tm(s.until))})`:''}.</p></div></section>`; }
 function startClass(pick){ const s=TMC.s; if(!s) return; const sk=SKILLS(); const id=pick&&sk.indexOf(pick)>=0?pick:sk[0]; const subj=subjOf(id);
- if(id==='MR.REVIEW'){ A.overlay=null; if(typeof window.tlMasteryQuick==='function') window.tlMasteryQuick(); else { try{ toast('The review is still loading. Try again in a moment.'); }catch(e){} } return; }   /* the review line of his Independent Study list (src/ClassesBucket.js YC.REVIEW) */
+ if(id==='MR.REVIEW'){ A.overlay=null; const r=window.tlMastery&&window.SHK&&SHK.round&&tlMastery.round(); if(r){ r.onEnd=()=>{ TMC.done++; if(TMC.s&&TMC.s.bucket) setTimeout(check,4000); }; SHK.round(r); } else { try{ toast('The review is still loading. Try again in a moment.'); }catch(e){} } return; }   /* the review line of his Independent Study list (src/ClassesBucket.js YC.REVIEW) */
  if(/^GAME\./.test(id)){ A.overlay=null; if(!(window.TLGAME&&TLGAME.open(id.slice(5),{from:'bucket',onClose:function(){ try{ check(); }catch(e){} }}))){ try{ toast('The game is still loading. Try again in a moment.'); }catch(e){} } return; }   /* a practice game line (GameCore.js gcBucketLine_, HoS 2026-12-02) */
  if(/^SHEET\./.test(id)){ const ln=s.bucket&&s.bucket.core.concat(s.bucket.addons).find(x=>x.skill===id); if(window.TL_SHEET) window.TL_SHEET.open(id.slice(6),ln?ln.name:nameOf(id)); return; }   /* an active sheet: the worksheet screen */
  if(subj==='SCI'||subj==='ELEC'){ const b=document.createElement('button'); if(subj==='SCI'){ b.dataset.sci='open'; } else { b.dataset.elec='open'; } b.dataset.id=id; b.style.display='none'; document.body.appendChild(b); b.click(); b.remove();
@@ -376,10 +375,10 @@ const DOORS={
  canteen:{n:'Canteen',i:'🥪',sel:'[data-cno]',ov:'#cn-shop',go:()=>hidden({'data-cno':'open'})},
  store:{n:'Store',i:'🛍️',sel:'[data-st],[data-gmnav="money"],[data-gmnav="store"],[data-gm="pfshop"],[data-gm="mstory"],.mm-c',ov:'#tlstore',go:()=>{ if(typeof window.tlStore==='function') window.tlStore(); else hidden({'data-st':'open','data-t':'fun'}); }},
  arena:{n:'Chavrusa duels',i:'⚔️',sel:'[data-aropen],[data-ar]',ov:'#ar-ov,#shk-arena',go:()=>{ if(window.SHK) SHK.go('arena'); }},
- games:{n:'Mistake Detective',i:'🕵️',sel:'[data-mdopen],[data-md],[data-kk],[data-hp="jokes"],[data-gmnav="games"]',ov:'#mdx,#kkov,#tgov',go:()=>hidden({'data-mdopen':'1'})},
- blockbuilders:{n:'Block Builders',i:'🧱',sel:'#bbx-door',hide:'#bbx-door',ov:'#bbx',go:()=>{ if(window.BBX&&BBX.openBook) BBX.openBook(); }},
- chumashlab:{n:'Chumash Lab',i:'🧪',sel:'#clab-door',hide:'#clab-door',ov:'#clab',go:()=>{ if(window.CLAB&&CLAB.openLab) CLAB.openLab(); }},
- library:{n:'My Library',i:'📚',sel:'[data-bl-open]',ov:'#bl-ov,#shk-library',go:()=>{ if(window.SHK) SHK.go('library'); }},
+ games:{n:'Mistake Detective',i:'🕵️',sel:'[data-mdopen],[data-md],[data-kk],[data-hp="jokes"],[data-gmnav="games"]',ov:'#mdx,#shk-kq,#tgov',go:()=>hidden({'data-mdopen':'1'})},
+ blockbuilders:{n:'Block Builders',i:'🧱',sel:'[data-cy="bb"]',ov:'#shk-bb',go:()=>{ if(window.SHK) SHK.go('blockbuilders'); }},
+ chumashlab:{n:'Chumash Lab',i:'🧪',sel:'[data-cy="clab"]',ov:'#shk-clab',go:()=>{ if(window.SHK) SHK.go('chumashlab'); }},
+ library:{n:'My Library',i:'📚',sel:'[data-bl-open]',ov:'#bl-ov,#shk-library,#shk-student-reader',go:()=>{ if(window.SHK) SHK.go('library'); }},
  olamhaba:{n:'Olam Haba',i:'☁️',sel:'#ohsky,#ohb',hide:'#ohsky',ov:'.ohsheet'},
  torah:{n:'Torah Tracks',i:'📜',sel:'[data-tj],[data-tq],[data-chmopen],[data-csg]',ov:'.tt-ov,.tt-pv,#csg,.tq-ov,.tq-pv,#chm-ov'},
  music:{n:'Music',i:'🎵',sel:'[data-act="mubtn"],[data-act="munext"],[data-action="musicPanel"],[data-action="playPause"],[data-action="next"]'},
@@ -388,8 +387,8 @@ const DOORS={
 };
 Object.keys(DOORS).forEach(k=>{ DOORS[k].sel+=',[data-shdoor="'+k+'"]'; });   /* THE NEW SHELL (docs/SHELL-CONTRACT.md): a tile or button with data-shdoor="<door>" is that door. A place with no door stays shut during class, like any other part of the app */
 window.TL_DOORS=DOORS;
-const SAFE='#tlg,#ysheet,.ycw,.tmw,[data-act="signout"],[data-gm="pfout"],.tlk-ask,#kpr,#kprb,#toast,[data-th],#tlclock';
-const FLOAT='#ohsky,#bbx-door,#clab-door,#pr-av,#tashbar-sound';   /* floating doors hidden while locked (unless opened) */
+const SAFE='#tlg,#ysheet,.ycw,.tmw,[data-act="signout"],[data-gm="pfout"],.tlk-ask,#kpr,#kprb,#toast,[data-th],.shk-clock';
+const FLOAT='#ohsky,#pr-av,#tashbar-sound';   /* floating doors hidden while locked (unless opened) */
 function locked(){ return !!(TMC.s&&A.st&&A.view!=='signin'); }
 function doorOpen(d){ return !!(TMC.s&&(TMC.s.doors||[]).indexOf(d)>=0&&(TMC.closed||[]).indexOf(d)<0); }
 function doorOf(t){ for(const k in DOORS){ try{ if(t.closest(DOORS[k].sel)) return k; }catch(e){} } return ''; }

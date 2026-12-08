@@ -72,6 +72,8 @@
      slotcap      at most 2 "put a card in a slot" screens (R2_SLOT: organizer, storymap, sort, match, tiles, order, cloze, evidence,
                   findall, parts) in the whole lesson (learn and Try it)
      panel        every Try it reading panel holds real content: a story or question of 8+ words, or a picture model (m)
+     picmax       (HoS 2026-12-03: "What are we accomplishing? ... Are we falling into repetitive patterns again?") at most ONE label activity
+                  in the whole lesson (learn and Try it); master prompt 5.3, section 4: a picture task must make him think
      realpic      (tightened) the real picture must be on the OPENING: the hook's m with a file, or TL_PIC_MAP 'ID|*', or an order in docs/art-orders/*.md
    VERSION 4.7 (HoS 2026-12-01: "the old repetition, fall into the same easy habit ... must be fixed"). Round 2 lessons are ALSO checked by:
      shortedit    an edit with 1-2 fixes is not a big moment: a lesson whose only big Try it is such a short edit fails
@@ -213,6 +215,7 @@ const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color
           const nPics = (JSON.stringify([h, L, Y]).match(/"file":"[^"]+\.(webp|png|jpe?g|svg)"/g) || []).length + Object.keys(pm).filter(k => k.indexOf(id + '|') === 0).length;
           if (nPics < 3) v.push('picmin'); }   /* HoS 2026-12-01: "I wouldn't mind the steady stream of pictures just flooding the app" */
         if (all.filter(a => R2_SLOT.indexOf(ty(a)) >= 0).length > 2) v.push('slotcap');
+        if (all.filter(a => ty(a) === 'label').length > 1) v.push('picmax');   /* HoS 2026-12-03: one picture task per lesson, and it makes him think */
         if (Y.some(a => { if (!a || a.m) return false; const sv = a.story || (a.q && words(a.q) >= 4 ? a.q : ''); return words(S(sv).replace(/\*/g, '')) < 8; })) v.push('panel');   /* version 4.3: a real opening picture, or one ordered (QUEUE.md, checked below) */
         if (!/^(WRIT|LANG)\./.test(id) && all.filter(a => ty(a) !== 'write' && R2_REAL.indexOf(ty(a)) >= 0).length < 2) v.push('writemake');   /* version 4.3: write is real making only where writing is the skill */
         if (R2_CAPPED.some(k => all.filter(a => (ty(a) === 'sequence' ? 'order' : ty(a)) === k).length > 1)) v.push('capped');   /* pictures in order (sequence) count with the order strip: at most 1 of the two (A5) */
@@ -274,7 +277,7 @@ const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color
   const listed = base.lessons || {}, frozen = Number(base.frozen) || 0, listSize = Object.keys(listed).length;
   const now = found.res, bad = [];
   /* version 4.3 rules (HoS 2026-11-30): live lessons that broke them on the day they began are excused from those rules only */
-  const V47 = ['shortedit', 'skill', 'bridge', 'review', 'explicit', 'explicitmix', 'picmin'], V43 = V47.concat(['writemake', 'orgmix', 'writelast', 'songrepeat', 'realpic', 'wrongmix', 'wordy', 'short', 'bigmoment', 'slotcap', 'panel']), F43 = path.join(__dirname, '..', 'quality-v43-before.json');
+  const V47 = ['shortedit', 'skill', 'bridge', 'review', 'explicit', 'explicitmix', 'picmin'], V43 = V47.concat(['writemake', 'orgmix', 'writelast', 'songrepeat', 'realpic', 'wrongmix', 'wordy', 'short', 'bigmoment', 'slotcap', 'panel', 'picmax']), F43 = path.join(__dirname, '..', 'quality-v43-before.json');
   let b43 = null; try { b43 = JSON.parse(fs.readFileSync(F43, 'utf8')); } catch (e) {}
   if (!b43 && process.env.QUALITY_V43_WRITE) {
     const first = {}; Object.keys(now).forEach(id => { const c = now[id].filter(x => V43.indexOf(x) >= 0); if (c.length) first[id] = c; });

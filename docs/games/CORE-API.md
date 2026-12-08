@@ -60,24 +60,34 @@ TLGAME.register({
   show: function (item) { return { text: '7 × 8', say: '7 times 8' }; },   /* or { html: 'We {in} late.', say, long: true (a sentence: smaller, wraps), tag: 'Twin lock' }; html is the game's own escaped markup, {in} is where the answer goes */
   missSay: function (item) { return 'We were late.'; },   /* optional: what read-aloud says after a miss (default: "<say> is <answer>.") */
   words: { level: 'door', Level: 'Door', levels: 'doors', unit: 'lock', units: 'locks', Units: 'Locks', item: 'word', trail: 'tower', build: 'Open', builds: 'opens', built: 'opened', crossed: 'Door open!', higher: 'The tower wakes up!', rule: 'Each right key turns a lock. 20 locks open the door.' },   /* optional: the game's own words on the core's screens (default: The Sky Bridges' bridge, stone, fact, trail) */
-  /* inputs per item (G-E4, 2026-12-03): inputFor(item) returns 'pad' | 'choices' | 'spot' | 'multi' | 'blocks'.
+  /* inputs per item (G-E4, 2026-12-03): inputFor(item) returns 'pad' | 'choices' | 'spot' | 'multi' | 'blocks' | 'build' | 'order'.
      multi: like spot (spot(item) gives the words), but he taps EVERY word that needs a fix (a second tap lets it go) and presses Check (or
      Enter); the answer is the tapped indices in order joined by ',' ('0,2'); a miss shows what he picked and rings every right word; no Clean key.
      spot: spot(item) gives the document's words; each word is a big tap target (40 px+) and a Clean key sits below; the answer is the word's
      index as a string, or 'ok' for Clean; a miss names the word he tapped and rings the right one. words.clean names the Clean key.
      blocks: blocks(item) gives up to 18 letter or mark blocks; he builds the answer (keyboard letters work too) and presses Check; the page
-     and the server count curly and straight quotes and apostrophes as the same (gcSame_) */
+     and the server count curly and straight quotes and apostrophes as the same (gcSame_)
+     build (G-E5): build(item) gives up to 4 places, biggest first: [{ name: 'Slabs', place: 'hundreds', value: 100 }, ...]; under each place is
+     a row of 10 counting pegs, 0-9, marked as tallies (never a numeral, so the screen never shows the number he built); one tap sets that
+     place, then Check; the answer is the sum of count x value; the keys 1-4 add one to that place, Shift takes one off, Backspace takes the
+     last one off, Enter checks; a miss says "You built 3 hundreds, 0 tens, 7 ones"; each change calls world.build({ i, n, item }).
+     order (G-E5): order(item) gives 2-4 tiles; he taps them in order (or the keys 1-4), each tapped tile shows its turn, Undo or Backspace
+     takes the last back, the last tap answers; the answer is the tiles joined with ', ' (e.g. '239, 352, 407, 861'). words.undo names Undo. */
   inputFor: function (item) { return 'spot'; }, spot: function (item) { return ['We', 'saw', 'dovid', 'today.']; }, blocks: function (item) { return ['c', 'a', 'n', "'", 't']; },
   pad: { neg: true, dot: true },                  /* optional (2026-12-03): a minus key (−) and a point key (.) on the pad, for integers and decimals; the page and the server both count the same number typed another way as right (".75" for 0.75, "7.0" for 7; gcSame_) */
   howTo: function (item) { return { steps: ['...', '...'], example: '...', pic: '' }; },   /* every item has a How to do it box */
   why: function (item) { return svgOrHtml; },   /* the picture shown for 2 s after a miss (array, number line, map) */
   world: {
-    mount: function (el, api) {},  /* build your 3D world in el; api: { flat, reduce, sfx(name), say(text) } */
+    mount: function (el, api) {},  /* build your 3D world in el; api: { flat, reduce, sfx(name), say(text), sound(id, { vol, rate }), music(id) } */
+    /* sound(id): a kit world sound or jingle (docs/games/ART-KIT.md), e.g. api.sound('game-sfx-stone-2', { rate: 1 + 0.03 * streak }); music(id): one kit loop ('' stops it).
+       The core already plays the map, round and chapter-test music and the start, chapter and mastery jingles; register({ music: { map, play, boss } }) picks other kit loops. */
     item: function (item) {},      /* a new item is up */
     answer: function (res) {},     /* res: { ok, item, ms, streak, stones, need, n (answers so far) } - make the world react within 100 ms */
     roundEnd: function (sum) {},   /* sum: { right, of, stars, medianMs, best, newBest, cents, qualified, mastered } */
     destroy: function () {}
   },
+  follow: function (item) { return null; },   /* optional (G-E3, 2026-12-03): after a right answer in a round, the data of another item of the SAME level to come next (e.g. the same word in a new sentence); it arrives with item.follow = true; null for none */
+  reviewOk: function (cur, other) { return other.op === cur.op; },   /* optional (G-E3, 2026-12-03): which earlier levels (level objects) may mix into a round as review and as the easier items after two misses; default: all */
   /* optional hooks (G-E1G, 2026-12-02): a game that grows chapter by chapter shows its own progress, goals and story with them */
   mapTop: function (view) { return { html: '<svg>...</svg>', say: '...' }; },   /* a picture or story moment at the top of the map screen (html, or { html, say }) */
   hud: function (round) { return TLK.pill('now', 'Goal: ...'); },             /* button-kit pills on the play screen's top bar (redrawn every item) */
@@ -96,4 +106,5 @@ The map that ties every game together (`src/GameKingdom.js`, `src/GameKingdomUI.
 ## The teacher's gap map (row G-GAPMAP)
 Staff portal, Teachers › Track progress › Games gap map (`src/PortalGapMap.html`; design `docs/games/designs/G-GAPMAP.md`). Your game shows there by itself: it reads MS_Games and the evidence rows the core already writes.
 - `gcGapMap(token, classId)` (`src/GameGapMap.js`, staff only, read only, never money) -> `{ ok, classes:[{ id, name, staff, mine, boys }], cls:{ id, name, staff, mine }, week:7, rule:{ answers, days, within }, partial?, since?, cut?:{ shown, of }, boys:[{ id, name, answers, minutes, games:[{ game, name, cur, curName, chapter, mastered, placed, built, working, stuck:[{ lv, name, answers, days, pct, why }], answers, right, minutes, started }] }], missed:[{ game, gameName, lv, lvName, text, misses, tries, boys, who }] }`
+- **Optional `skillOf(levelId, item)`** on `GC_GAMES.<id>` (G-E3, 2026-12-03): the skill id this item's answer is evidence for, when one level practises several rungs (a sorting game: a noun car is evidence for the noun lesson). Return null or nothing to use the level's own `skill`. Only evidence changes; money and mastery stay per level.
 - **Optional `show(levelId, item)`** on `GC_GAMES.<id>`: the item in a teacher's plain words for the "Most missed this week" box (e.g. `'7 × 8'`). Without it the core writes `a op b` from the level's `op` (`+`, `-`, `×`, `÷`; `+?` = `a + ? = b`), else the item's numbers.

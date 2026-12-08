@@ -2,6 +2,13 @@
 
 The shared look and sound of every game world (`docs/games/PROMPTS.md` section 8). **Use these before you make your own**, so every game feels like one Mountain Kingdom. Everything lives in `art/` with a catalog row (`art/CATALOG.md`, search `game-`). Everything here is made in code for Tashbar (no samples, no packs), so the school owns it.
 
+## Look A (HoS 2026-12-03): painted surfaces on everything
+The HoS picked **Look A, a real 3D world with painted surfaces** (`docs/games/ART-BIBLE.md`, G-KIT). Nothing drawn in code is ever seen as a plain coloured shape: every 3D shape wears a painted, seamless texture. So:
+- **The 20 painted textures are here (GAME-TEX-1, live 2026-12-08, #1353):** `art/pics/game-tex-<name>.webp`, 1024 px, seamless: meadow, trail, sand, snow, water, gravel, goldstone, cobble, brick, planks, rooftile, slate, plaster, sandstone, granite, canyon, bark, ice, rope (a 1024 x 128 strip, tiles along its length), brass. Load them by id (`/pics/game-tex-meadow.webp`), `RepeatWrapping`, about one tile per 4 x 4 m, `colorSpace = SRGBColorSpace`. **Still on order:** the 4 skies (`game-sky-day/gold/dusk/night-1`, `-2`) and the 2 far layers (`game-far-peaks-1/-2`, `game-far-mesas-1/-2`); until they come the kit keeps its painted stand-ins for those.
+- **The kit's stand-in names and the real files** (G-KIT's `TLStage.TEX` in `src/GameKitStage.html`): sand = `game-tex-sand`, stone = `game-tex-goldstone`, brick = `game-tex-brick`, wood = `game-tex-planks`, rock = `game-tex-canyon`, granite = `game-tex-granite`, meadow = `game-tex-meadow`, trail = `game-tex-trail`, water = `game-tex-water`, plaster = `game-tex-plaster`, slate = `game-tex-slate`, brass = `game-tex-brass`, snow = `game-tex-snow`, roof = `game-tex-rooftile`. New in the library with no stand-in yet: gravel, cobble, sandstone, bark, ice, rope. The kit swaps each stand-in for its file (falling back to the painted stand-in only if the file fails to load), so no game changes a line.
+- **The flat-coloured models below** (`game-stone`, `game-rock`, `game-pine` ...) do not meet Look A as they are. Use their shapes with a painted texture on top, or wait for the textured versions (new ids `game-*-2`, never a replaced file) that this seat makes when GAME-TEX-1 arrives.
+- **Every texture is checked on arrival** (all 20 of GAME-TEX-1 passed on 2026-12-08: seam scores 0.14-1.12): `node tools/game-art/tile-check.js <file> [--x-only] [--out tiled.png]` (seam score under 1.5, and look at it tiled 3 x 3).
+
 ## Music loops (`art/sounds/`, `.ogg` and `.mp3`)
 All loops are seamless: loop them with Web Audio (`source.loop = true`) on the **`.ogg`** file where the browser plays it (the `.mp3` has the usual encoder gap at the start). Play music quietly (gain about 0.35) under the answer sounds, fade it in over 1 second, and stop it when "music off" is set or the boy leaves. Music never plays on staff screens.
 
@@ -63,5 +70,13 @@ The player and the guide are the same in every game (`PROMPTS.md` section 3i). R
 
 Models are made by `node tools/game-art/models.js` (then the flat pictures are drawn from them). The same rule: never replace or rename a library file; a changed model gets a new id and a catalog row.
 
+## Playing them in a game (the game core does it, 2026-12-03)
+The core (`src/GameCoreUI.html`) plays the kit for every game with no code in the game:
+- **Music:** `game-music-kingdom` on the story and the map, `game-music-play` in a round, `game-music-boss` in a chapter test; back to the map music at the round's end; stopped when he leaves. A game picks other loops with `register({ music: { map: 'game-music-city' } })`.
+- **Jingles:** `game-jingle-start` when a round starts, `game-jingle-chapter` when he passes a chapter test, `game-jingle-summit` when a level is mastered.
+- **World sounds, one line in the game's world:** `api.sound('game-sfx-gate')`, or `api.sound('game-sfx-stone-1', { rate: 1 + 0.03 * streak })` to step the pitch up with a streak. The core loads every world sound when the game opens, so the first one plays at once (B3).
+- **Rules it keeps:** sound off = silence; music only when the school's music is on and his own music is not playing (his choice wins); music quietly (0.3) under the answer sounds, dipping while a line is read aloud (B5); the `.ogg` loops with no gap; never on staff screens.
+- A new sound id must be added to `GS_IDS` in the core (that list is also how the site build knows to ship the file).
+
 ## Coming next from this seat
-The sound and music hooks in the game core (so every game world can play these with one line), then more of the world: water, a waterfall, a rope bridge, the Golden City pieces, and more of the cast.
+When GAME-TEX-1 arrives: check each texture, add it to `art/`, then textured versions of the world models (`game-*-2`). Then more of the world: a waterfall, a rope bridge, the Golden City pieces, and more of the cast.
