@@ -194,4 +194,4 @@ async function page(pg) {
   }
   return { fails, oks };
 }
-module.exports = { server, page };
+module.exports = { server, page, view: freshView };
