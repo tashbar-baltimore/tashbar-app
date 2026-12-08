@@ -537,12 +537,14 @@
       (opts.preview ? call('gcPreview', opts.preview, id, opts.grade || 5) : call('gcMine', tok(), s0.id, id)).then(function (v) {   /* opts.preview: a staff token from the Curriculum Preview */
         if (!S) return;
         if (!v || !v.ok) { close(); return; }
-        S.view = v; if (v.placed) map(); else intro();   /* the story opens his first visit; after that he lands on his trail */
+        S.view = v; var rl = v.placed && opts.skill ? rungLevel(v, opts.skill) : '';
+        if (rl) startRound('play', rl); else if (v.placed) map(); else intro();   /* the story opens his first visit; after that he lands on his trail; from a lesson he plays that rung's level at once */
       }).catch(function () { if (!S) return; paint(top(GAMES[id].name) + '<div class="tlg-panel"><h2>The game could not open</h2><p>Check the internet and try again.</p><div class="tlg-acts">' + K().main(K().WORDS.close, 'data-tlg="close"') + '</div></div>'); });
       return true;
     },
     close: function () { if (S) close(); },
-    state: function () { return S; }
+    state: function () { return S; },
+    rungLevel: rungLevel
   };
 
   /* THE DOOR AT THE END OF A LESSON, FOR EVERY GAME (master prompt 1.4: "a lesson teaches, a game practises"; docs/GAME-PLAN.md section 2):
@@ -552,17 +554,24 @@
   var OKS = { mastered: 1, replayok: 1, bosswin: 1 };
   function covers(g, id) { var c = g && g.covers; if (!c) return false; if (c instanceof RegExp) return c.test(id); return Array.isArray(c) && c.indexOf(id) >= 0; }
   function gameFor(id) { var k = Object.keys(GAMES).filter(function (k) { return covers(GAMES[k], id); })[0]; return k || ''; }
+  /* THE RUNG'S OWN LEVEL (master prompt 1.5, section 1c): from a lesson, the game opens at a level for that lesson's skill that he may play now:
+     the one he is working on, else one he has built, mastered or was placed past (practice); a level he has not reached opens his trail instead. */
+  function rungLevel(v, skill) {
+    var ls = (v.levels || []).filter(function (l) { return l.skill === skill; }), pick = '';
+    ['working', 'built', 'mastered', 'placed'].some(function (s) { return ls.some(function (l) { if (l.state === s && l.id) { pick = l.id; return true; } return false; }); });
+    return pick;
+  }
   function lessonDoor() {
     try {
       if (typeof A === 'undefined' || !A || A.view !== 'result' || !A.res || !OKS[A.res.outcome] || document.getElementById('tlg')) return;
       var id = String(A.res.id || (A.play && A.play.id) || ''), k = gameFor(id); if (!k) return;
       var b = document.body.classList; if (b.contains('tl-quiet') || b.contains('tlk-dark') || young()) return;
       var foot = document.querySelector('#app .ob-foot'); if (!foot || foot.querySelector('[data-tlgdoor]') || !W.TLK) return;
-      foot.insertAdjacentHTML('afterbegin', TLK.quiet('Practice game: ' + GAMES[k].name, 'data-tlgdoor="' + esc(k) + '"'));
+      foot.insertAdjacentHTML('afterbegin', TLK.quiet('Practice game: ' + GAMES[k].name, 'data-tlgdoor="' + esc(k) + '" data-skill="' + esc(id) + '"'));
     } catch (e) {}
   }
   setInterval(lessonDoor, 700);
-  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-tlgdoor]'); if (!b) return; e.preventDefault(); W.TLGAME.open(b.getAttribute('data-tlgdoor'), { from: 'lesson' }); });
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-tlgdoor]'); if (!b) return; e.preventDefault(); W.TLGAME.open(b.getAttribute('data-tlgdoor'), { from: 'lesson', skill: b.getAttribute('data-skill') || '' }); });
   W.TLGAME.sounds = function () { return { want: GS.want, music: GS.musId, jingle: GS.jingle || '', played: GS.played.slice(), loading: Object.keys(GS.wait).concat(Object.keys(GS.buf)) }; };   /* for the checks (tests/lib/games.js) */
   W.TLGAME.gameFor = gameFor;   /* which game practises this lesson ('' for none) */
   /* THE GAME IS THE PRACTICE (master prompt 1.4): a skill a game masters (its register({skills}), the same lesson ids as the server's
