@@ -50,6 +50,28 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
       if (op === '÷') return b ? a / b : null;
       return null;
     },
+    /* THE GAME DUEL (row G-E8, docs/games/designs/G-E8.md): the fact in plain words and three wrong answers drawn at random from near misses
+       on BOTH sides of the right one (so its place among the choices gives nothing away): one off, two off, ten off, the next or last fact in
+       the same table, the other operation. Never below 0, never the right answer; the Arena adds the right answer and shuffles */
+    duel: function (lv, d) {
+      var op = OP[lv], a = Number(d && d[0]), b = Number(d && d[1]), r = GC_GAMES.sky.answer(lv, d), c;
+      if (r == null) return null;
+      if (op === '+') c = [r + 1, r - 1, r + 2, r - 2, r + 10, r - 10];
+      else if (op === '+?') c = [r + 1, r - 1, r + 2, r - 2, a];
+      else if (op === '-') c = [r + 1, r - 1, r + 2, r - 2, a + b];
+      else if (op === '×') c = [a * (b + 1), a * (b - 1), (a + 1) * b, (a - 1) * b, r + 1, r - 1, r + 2, r - 2, a + b];
+      else if (op === '÷') c = [r + 1, r - 1, r + 2, r - 2, b];
+      else return null;
+      var seen = {}, pool = []; seen[r] = 1;
+      c.forEach(function (x) { if (x >= 0 && Math.floor(x) === x && !seen[x]) { seen[x] = 1; pool.push(x); } });
+      var mix = function (x) { for (var i = x.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = x[i]; x[i] = x[j]; x[j] = t; } return x; };
+      /* how many wrong answers sit below the right one: any number from 0 to 3 the pool allows, so the right one is not always in the middle */
+      var lo = mix(pool.filter(function (x) { return x < r; })), hi = mix(pool.filter(function (x) { return x > r; }));
+      var kMin = Math.max(0, 3 - hi.length), kMax = Math.min(3, lo.length), k = kMin + Math.floor(Math.random() * (kMax - kMin + 1));
+      pool = kMin <= kMax ? lo.slice(0, k).concat(hi.slice(0, 3 - k)) : lo.concat(hi);
+      var sym = { '+': '+', '+?': '+', '-': '\u2212', '×': '×', '÷': '÷' }[op];
+      return { q: op === '+?' ? a + ' + ? = ' + b : a + ' ' + sym + ' ' + b + ' = ?', o: pool.slice(0, 3).map(String) };
+    },
     target: function (grade) { return grade != null && grade <= 3 ? 4000 : 3000; },
     masters: { 'MATH.OPS.L03.03': ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'S1', 'S2'], 'MATH.OPS.L04.04': ['M1', 'M2', 'M3'], 'MATH.OPS.L04.05': ['M4', 'M5', 'M6'], 'MATH.OPS.L04.06': ['M7', 'M8', 'M9'], 'MATH.OPS.L04.01': ['MX'] }
   };
