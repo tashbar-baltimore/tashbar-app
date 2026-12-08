@@ -21,7 +21,13 @@ DECIDED:
 OPEN:
 - 2026-12-08 11:55: THE KIT IS LIVE (#1322 merged; Look A, real 3D with painted textures; docs/games/ART-KIT.md). Gate 2 can start now. PLAN (do in this order):
   1. DONE 2026-12-08 12:10: main (with the kit) is merged in; the games page and harbour checks pass.
-  2. Harbour models in code with tools/game-art/models.js (new ids, catalog rows; never rename old ones): lock chamber walls (game-tex-granite / sandstone),
+  2. CHANGED 2026-12-08 12:50: no .glb models (nothing in the app loads them); the scene is built straight on the kit's stage (S.box, S.mesh, S.ground; texture ids sand stone brick wood rock granite meadow trail water plaster slate brass snow roof), like The Case Files (G-E4, src/GameCaseUI.html on its branch).
+     FIRST PASS DONE (src/GameHarbourUI.html, function W3): the lock steps in 3D: granite locks climbing from the sea, quays, houses with tile roofs, plank gates that swing open,
+     water in the boat's lock that follows his fill (world.line), the boat moving up a lock on a right answer, the gauge post with brass marks; the 2D sketch still runs when there is no 3D.
+     It renders and plays (pictures: run the scratch script in HANDOFF 'RUN'). NOT YET GOOD: the boat is hard to see (camera too low and close: frame the boat and the gauge
+     in the left half of a Chromebook, above the keys on a phone); the quays read as planks (try 'granite' tops with 'stone' faces, check what 'stone' maps to); the houses are
+     tall boxes (add windows, a door frame, chimneys, vary heights); the gauge must be big and readable from the camera; a lantern row on the lock walls; sea and far shore.
+     OLD PLAN, kept for reference: Harbour models in code with tools/game-art/models.js (new ids, catalog rows; never rename old ones): lock chamber walls (game-tex-granite / sandstone),
      lock gates (planks), the tide gauge post (planks + painted marks), the boat (planks hull, plaster cabin, rooftile roof), quay houses (plaster/brick/rooftile),
      bollards and rope; water = game-tex-water on a plane, rising with world.line({ k, n }) (the fill input). Reuse game-lantern-2 and game-stone-2 where they fit.
   3. The scene = scene 1 "The lock steps" (design page): camera fixed by the kit's director; the water level follows his fill; a right answer opens the gate
@@ -36,5 +42,6 @@ OPEN:
 - 2026-12-03 12:58: the kit (#1322) is open and waits for the HoS's yes; Look A (painted) is picked. After 3 quiet check-ins this session stopped scheduling them (master prompt 2.0, Part 6c). Whoever comes next (this session or a takeover): when #1322 is live, start NEXT step 1 (gate 2, the lock-steps scene in Look A on the kit).
 
 RUN:
+- 3D pictures: a playwright script that serves web/vendor/three/three.module.min.js and art/pics/game-*.webp (route), opens harbour on D1 with a stubbed google.script.run (gcMine from gcView_), launch with --use-gl=swiftshader; fill to the answer with ArrowUp, Enter.
 - node -e "const g=require('./tests/lib/games.js').server(); console.log(g.fails)"
 - the page test: tests/lib/games.js page(pg) via the kid page (tests/lib/build.js kid() + tools/audit/fake.js), as in tests/run.js
