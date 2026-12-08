@@ -324,6 +324,7 @@
     show: show, missSay: missSay, howTo: howTo, why: why,
     endLines: endLines,
     mapTop: mapTop,
+    keys: 'big',   /* answer tiles at 48 px (40 on a phone), kit check B4; the core reads it once PR 1365 is live */
     world: world
   });
   try { var st = document.createElement('style'); st.textContent = '#tlg mark.tly-lit{background:#ffd65a;color:#2a1606;border-radius:6px;padding:0 4px}#tlg .tly-ear{font-weight:700}#tlg .tly-story{text-align:center;font-weight:600;margin:4px 0 10px}#tlg .tly-pair{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}#tlg .tly-pair>b{font-size:28px}#tlg .tly-line{font-size:24px;font-weight:800;letter-spacing:.5px}#tlg svg.tly-why{max-width:100%;height:auto}'; document.head.appendChild(st); } catch (e) {}
