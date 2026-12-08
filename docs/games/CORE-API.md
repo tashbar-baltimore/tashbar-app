@@ -94,6 +94,13 @@ TLGAME.open('sky', { from: 'lesson' | 'bucket' | 'pavilion' });
 ```
 The core draws the answer pad or tiles (button kit only), the question card, the How to do it button, the round's end card and the chapter map; your world draws everything behind them.
 
+## The Game Duel (row G-E8): your game in the Chavrusa Arena
+Two boys can duel on any level of your game that BOTH reached (`src/GameDuel.js`, design `docs/games/designs/G-E8.md`). **Your game joins in one hook** on its `GC_GAMES` entry:
+```js
+duel: function (lv, d) { return { q: '7 × 8 = ?', o: ['54', '63', '48'] }; }   /* the question in plain words and 2-3 WRONG answers; the Arena adds the right one from answer(), drops a wrong one equal to it, and shuffles */
+```
+Wrong answers must be real near misses, never the right answer, and (for numbers) spread on both sides of it so its place gives nothing away (`tests/lib/gameduel.js` checks every item of every level). A duel pays no money and changes nothing in his game: Arena points only. A game without `duel` is simply not offered in the Arena.
+
 ## My Kingdom (row G-META): every game is one island
 The map that ties every game together (`src/GameKingdom.js`, `src/GameKingdomUI.html`, design `docs/games/designs/G-META.md`). Each region of the Mountain Kingdom is a floating island; every level a boy MASTERS (the server's rule) lights a lantern on his game's island, and a chapter mastered raises its landmark. A region with no live game sleeps in mist, with no name.
 - **Your game joins its island in one line:** put its `GC_GAMES` id in its region's `games` list in `GK_REGIONS` (`src/GameKingdom.js`; each region names its board row). Your chapters become the island's landmarks and your levels its lanterns; nothing else to build. A region with a game of its own look (like the Sky Bridges' bridges) can get its own landmark drawing in `GameKingdomUI.html`; otherwise it gets the shared towers.
