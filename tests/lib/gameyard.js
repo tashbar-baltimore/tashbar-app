@@ -101,7 +101,7 @@ function server() {
   if (ev('GC_GAMES.yard.target(2)') !== 9000 || ev('GC_GAMES.yard.target(5)') !== 7000) f('target: 9 s to Grade 3, 7 s after');
   if (!fails.length) oks.push('builders\' yard: chapter 1 levels on the ladder in order; refusals and masters right');
   try {   /* Stretch it: a wrong choice must never add up to the number too (455 = 400 + 5 + 50 is right as well) */
-    const src = fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'GameYardUI.html'), 'utf8');
+    const src = require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'src', 'GameYardUI.html'), 'utf8');
     const dg = n => [Math.floor(n / 100), Math.floor(n / 10) % 10, n % 10], pa = n => dg(n).map((x, i) => x * [100, 10, 1][i]).filter(x => x);
     const body = src.slice(src.indexOf('function stretchChoices'), src.indexOf('function hopChoices'));
     const sc = new Function('dig', 'shuffle', 'parts', 'function partsText(n) { return parts(n).join(" + "); }' + body + ' return stretchChoices;')(dg, a => a, pa);
