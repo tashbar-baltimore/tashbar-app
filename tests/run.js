@@ -250,6 +250,7 @@ async function kidTests(browser) {
   try { const k = await require('./lib/k1home.js')(pg); k.fails.forEach(fail); k.oks.forEach(ok); } catch (e) { fail('K-1 games-only check crashed: ' + String(e).slice(0, 200)); }
   try { const w = await require('./lib/signin.js')(pg); w.fails.forEach(fail); w.oks.forEach(ok); } catch (e) { fail('sign-in check crashed: ' + String(e).slice(0, 200)); }
   try { const gm = await require('./lib/games.js').page(pg); gm.fails.forEach(fail); gm.oks.forEach(ok); } catch (e) { fail('games page check crashed: ' + String(e).slice(0, 200)); }
+  try { const gt = await require('./lib/gametower.js').page(pg); gt.fails.forEach(fail); gt.oks.forEach(ok); } catch (e) { fail('word tower page check crashed: ' + String(e).slice(0, 200)); }   /* THE WORD TOWER (Games G-E1W) */
   try { const gk = await require('./lib/kingdom.js').page(pg); gk.fails.forEach(fail); gk.oks.forEach(ok); } catch (e) { fail('kingdom page check crashed: ' + String(e).slice(0, 200)); }   /* MY KINGDOM (Games G-META) */
   /* BLOCK BUILDERS workbook (tests/lib/blockbuilders.js, HoS 2026-11-22) */
   try { const bb = await require('./lib/blockbuilders.js')(pg); bb.fails.forEach(fail); bb.oks.forEach(ok); Object.assign(report.counts, bb.counts); }
@@ -320,6 +321,8 @@ async function staffTests(browser) {
   catch (e) { fail('Keser records test crashed: ' + String(e && e.stack || e).slice(0, 300)); }   /* Keser Girls 3.0 piece 1 */
   try { const c = await require('./lib/canteen.js')(); c.fails.forEach(fail); if (!c.fails.length) ok('canteen on the Firebase engine: sell, same sale charged once, crew cashier, two kiosks at once, last sale, undo'); report.timings.canteenSaleMs = c.ms.sale; }
   catch (e) { fail('canteen test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
+  try { const w = await require('./lib/writtenwork.js')(); w.fails.forEach(fail); if (!w.fails.length) ok('written work in the staff portal: a teacher sees what he handed in and approves it; a boy cannot'); }
+  catch (e) { fail('written work test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   try { const sl = await require('./lib/saveload.js')(); sl.fails.forEach(fail); sl.oks.forEach(ok); }   /* a class saving lessons at once: no "busy" (MS_State/MS_Evidence row-merge) */
   catch (e) { fail('class saving test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   try { const cs = require('./lib/core.js').server(); cs.fails.forEach(fail); cs.oks.forEach(ok); } catch (e) { fail('core skills check crashed: ' + String(e).slice(0, 200)); }   /* CORE GROWTH: the one way to add a skill (src/CoreSkills.js) */
@@ -339,6 +342,7 @@ async function staffTests(browser) {
   /* BONUS TESTS (HoS 2026-12-01, src/BonusTests.js): $5 for taking a Level Check or a unit check, paid once by the server */
   try { const bt = require('./lib/bonustests.js').server(); bt.fails.forEach(fail); bt.oks.forEach(ok); } catch (e) { fail('bonus tests (server) crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   try { const gm = require('./lib/games.js').server(); gm.fails.forEach(fail); gm.oks.forEach(ok); } catch (e) { fail('games (server) crashed: ' + String(e && e.stack || e).slice(0, 300)); }
+  try { const gt = require('./lib/gametower.js').server(); gt.fails.forEach(fail); gt.oks.forEach(ok); } catch (e) { fail('word tower (server) crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   try { const gg = require('./lib/gapmap.js').server(); gg.fails.forEach(fail); gg.oks.forEach(ok); } catch (e) { fail('gap map (server) crashed: ' + String(e && e.stack || e).slice(0, 300)); }   /* Games G-GAPMAP (src/GameGapMap.js) */
   try { const gk = require('./lib/kingdom.js').server(); gk.fails.forEach(fail); gk.oks.forEach(ok); } catch (e) { fail('kingdom (server) crashed: ' + String(e && e.stack || e).slice(0, 300)); }   /* MY KINGDOM (Games G-META) */
   await browser.close();

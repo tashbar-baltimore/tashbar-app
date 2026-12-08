@@ -1,11 +1,11 @@
 /* A WRITE IS NEVER RIGHT ON ITS OWN (gap A3a, HoS 2026-11-25: "really writes").
    Before: checkAnswer said `if(it.t==='write') return true;`, and 160+ writing boxes had min:0, so a blank box counted as right.
-   Now, on the boy page (QuestPage.html) and the older page (MiddleSchoolPage.html):
+   Now, on the boy page (QuestPage.html; the older teacher page MiddleSchoolPage.html is deleted, 2026-12-03):
      - a practice write must not be blank and must meet its own min;
      - the graded check piece needs at least the grade minimum: Grades 2-5 (levels 3-6) 25 words, Grades 6-8 (levels 7-9+) 35;
      - K-1 (levels 1-2) is picture/oral and stays as it was.
    The Writing Workshop (CoreWrite.html) refuses a task whose min is below its grade minimum.
-     source(): both pages' checkAnswer + wrPrep, run as written, on blank, too-short and long-enough pieces.
+     source(): the page's checkAnswer + wrPrep, run as written, on blank, too-short and long-enough pieces.
      page(pg): the same on the live boy page with real lessons, every graded check piece's minimum, and the Workshop rule. */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const SRC = path.join(__dirname, '..', '..', 'src');
@@ -37,7 +37,7 @@ function cases(checkAnswer, wrPrep, where, fails) {
 
 function source() {
   const fails = [], oks = [];
-  for (const f of ['QuestPage.html', 'MiddleSchoolPage.html']) {
+  for (const f of ['QuestPage.html']) {
     const s = fs.readFileSync(path.join(SRC, f), 'utf8');
     if (/t===['"]write['"]\)\s*return true/.test(s)) fails.push('writing: ' + f + ' still counts every write as right');
     const ca = fnText(s, 'checkAnswer'), wp = fnText(s, 'wrPrep');

@@ -12,3 +12,16 @@ Rules: `docs/VISUAL-SUPPORT.md`. Unit plan: `docs/lesson-redesign/plans/G7-READ.
 No text in batch 1 asks him to picture a place, a route or a timeline.
 Facts checked: bellum is Latin for war and pax (pac-) for peace; the Arch of Titus shows Roman soldiers carrying the Menorah; a ship's bowsprit is the pole that sticks out from the front, the mast holds the sails, the rigging is the ropes, the hull is the body.
 Accuracy problems: none found. The .02 DRAFT check showed its dictionary entry too small on a phone; fixed in the unit file (see the unit plan).
+
+## Batch 2
+
+| # | Text | Visual the boy builds | Priority | Status |
+|---|---|---|---|---|
+| V5 | .06: twin words share one meaning but carry different feelings | He fills a chart: each row is one shared meaning (denotation), the columns are praises and complains (organizer) | MEDIUM | batch 2 |
+| V6 | .08: an essay's parts come in order (claim, evidence, reasoning, the other side and its answer) | He builds Dovi's essay outline, each sentence on its part, start to end (timeline) | MEDIUM | batch 2 |
+| V7 | .05: reading an allusion takes steps (the name, the story, what it is known for, what it means here) | He fills the chain of steps for Shmuel's line (organizer chain) | LOW | batch 2 |
+| V8 | .07: an analogy's two pairs share one relationship | He fills Mendy's chart: relationship and answer for each analogy (organizer) | LOW | batch 2 |
+
+No text in batch 2 asks him to picture a place, a route or a timeline of events.
+Facts checked: Dovid beat Golyas with a sling and a stone; Hillel stayed patient with a man who tried to anger him; Noach built the ark over many years; Yaakov gave Yosef a special coat (a coat of many colors); Mesushelach lived 969 years (a help example).
+Accuracy problems: none found.

@@ -33,16 +33,14 @@ h1{font-size:clamp(34px,5vw,56px);line-height:1.05;margin:10px 0 16px;letter-spa
 .hero .acts{display:flex;flex-wrap:wrap;gap:10px}
 .hero figure{margin:0;border-radius:22px;overflow:hidden;box-shadow:0 20px 50px rgba(20,33,61,.18);aspect-ratio:4/3;background:var(--line)}
 .hero figure img{width:100%;height:100%;object-fit:cover;display:block}
-.who{padding:10px 0 40px}
-.who ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
-.who li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 12px;text-align:center;font-weight:700;font-size:15px}
-.who li b{display:block;font-size:28px;line-height:1.2;margin-bottom:4px}
 section{padding:46px 0;border-top:1px solid var(--line);scroll-margin-top:66px}
 h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;margin:0 0 8px;letter-spacing:-.01em}
 .sub{color:var(--mut);margin:0 0 26px;max-width:62ch}
 .grid{display:grid;gap:16px}
 .g3{grid-template-columns:repeat(3,1fr)}
 .g2{grid-template-columns:repeat(2,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+h3.grp{font:800 13px system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:24px 0 10px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:6px}
 .card h3{margin:0;font-size:20px}
 .card p{margin:0;color:var(--mut);font-size:16px}
@@ -50,22 +48,6 @@ h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;margin:0 0 8px;letter-spaci
 .card ul{margin:6px 0 0;padding-left:18px;color:var(--mut);font-size:15.5px}
 .card .go[hidden]{display:none}.card .go{margin-top:auto;padding-top:10px;font-weight:800;text-decoration:none;color:var(--blue)}
 .card .go::after{content:" →"}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;counter-reset:s}
-.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 14px;position:relative}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#14213d;color:var(--gold);font-weight:900;margin-bottom:8px}
-.steps b{display:block;font-size:17px}
-.steps span{color:var(--mut);font-size:15px}
-.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 26px}
-.nums div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-.nums b{display:block;font-size:34px;line-height:1.1;letter-spacing:-.02em}
-.nums span{color:var(--mut);font-size:15px}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
-.split img{width:100%;border-radius:20px;display:block;aspect-ratio:4/3;object-fit:cover;background:var(--line)}
-.checks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.checks li{padding-left:34px;position:relative}
-.checks li::before{content:"✓";position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green);font-weight:900;display:grid;place-items:center;font-size:14px}
-.checks b{display:block}
-.checks span{color:var(--mut);font-size:16px}
 .doors{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .doors a{display:flex;flex-direction:column;gap:2px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
 .doors a b{font-size:17px}
@@ -110,16 +92,40 @@ details.box>summary small{color:var(--mut);font-size:14px;flex:1 1 220px}
 .c-LESSON{background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green)}
 .rule{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:14px;padding:14px 16px;margin:0 0 10px}
 .rule b{display:block;font-size:17px}.rule q{display:block;color:var(--mut);font-style:italic;margin:4px 0}.rule p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.card.pic{padding-top:0;overflow:hidden}
+.card.pic img{display:block;width:calc(100% + 40px);margin:0 -20px 10px;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--line)}
+.see .card .btn{align-self:flex-start;margin-top:auto;padding:9px 20px;font-size:15px}
+.see .card p{margin-bottom:12px}
+.see .card[hidden]{display:none}
+.method{display:grid;gap:10px}
+.method .m{display:grid;grid-template-columns:1fr 1.15fr;gap:8px 24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.method .m>div>b{display:block;font-size:18px}
+.method .m>div>span{color:var(--mut);font-size:15.5px}
+.ex{margin:0;background:var(--bg);border-radius:12px;padding:12px 14px;font-size:15.5px}
+.ex q{display:block;font-weight:700;font-size:17px;quotes:"\201C" "\201D"}
+.ex figcaption{color:var(--mut);font-size:14px;margin-top:2px}
+.ex p{margin:0}.ex p+p{margin-top:6px}
+.ex .ask{font-weight:700}
+.ex small{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+.flow{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.flow li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:700;font-size:14.5px}
+.flow li+li::before{content:"→";margin:0 8px 0 -2px;color:var(--mut);font-weight:400}
+.wk .row{align-items:center}
+.wk .row b{flex:1 1 300px;font-weight:600}
+.wk .row .d{color:var(--mut);font-size:14px;white-space:nowrap}
+.pair .card{gap:8px}.pair .flow{margin:2px 0 4px}.pair ul{list-style:none;padding:0;margin:4px 0 0}.pair ul li{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line)}.pair ul li b{color:var(--ink);font-weight:700}.pair ul li .chip{font-style:normal}
+.lib .card{text-decoration:none}.lib .card:hover{border-color:var(--blue)}
+.c-area{background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue)}
 footer{padding:30px 0 50px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
-@media (max-width:980px){.who ul{grid-template-columns:repeat(3,1fr)}.steps{grid-template-columns:1fr 1fr}.nums{grid-template-columns:1fr 1fr}.doors{grid-template-columns:1fr 1fr}}
-@media (max-width:760px){body{font-size:16px}.hero{padding:28px 0 20px}.hero .w,.split,.g3,.g2{grid-template-columns:1fr}.lead{font-size:18px}nav.jump{display:none}.steps{grid-template-columns:1fr}section{padding:34px 0}}
-@media (max-width:420px){.who ul{grid-template-columns:1fr 1fr}.doors{grid-template-columns:1fr}}
+@media (max-width:980px){.g4{grid-template-columns:1fr 1fr}.doors{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){body{font-size:16px}.hero{padding:28px 0 20px}.hero .w,.g3,.g2,.g4,.method .m{grid-template-columns:1fr}.lead{font-size:18px}nav.jump{display:none}section{padding:34px 0}.card.pic img{aspect-ratio:2/1}}
+@media (max-width:420px){.doors{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header class="top"><div class="w">
  <a class="logo" href="#top"><i>T</i>Tashbar Learning</a>
- <nav class="jump" aria-label="On this page"><a href="#explore">Explore</a><a href="#programs">Programs</a><a href="#how">How it teaches</a><a href="#level">His level</a><a href="#for">Who it is for</a><a href="#signin">Sign in</a></nav>
+ <nav class="jump" aria-label="On this page"><a href="#see">See it</a><a href="#practice">Lessons and games</a><a href="#programs">Programs</a><a href="#how">How it teaches</a><a href="#for">Who it helps</a><a href="#library">Library</a><a href="#explore">Look inside</a><a href="#signin">Sign in</a></nav>
 </div></header>
 
 <main id="top">
@@ -127,123 +133,120 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:14px;border-top:1px solid 
  <div>
   <div class="eyebrow">Kindergarten to Grade 8 · Torah and general studies</div>
   <h1>Learning for kids who need something different.</h1>
-  <p class="lead">One clear skill at a time, at each child's own level, on any Chromebook. Built by a school, for kids who do not learn best sitting in rows all day.</p>
-  <div class="acts"><a class="btn gold" href="#explore">Explore everything</a><a class="btn line" href="#signin">Sign in</a></div>
+  <p class="lead">One skill at a time, at each child's own level.</p>
+  <div class="acts"><a class="btn gold" href="#see">See it</a><a class="btn line" href="#signin">Sign in</a></div>
  </div>
  <figure><img src="pics/g4-bridge-c1.webp" alt="A teacher holds up a bucket and craft sticks while boys lean forward to plan a bridge test" width="640" height="480"></figure>
 </div></div>
 
-<div class="who"><div class="w"><ul aria-label="Who it helps">
- <li><b>👦</b>Boys</li><li><b>👧</b>Girls</li><li><b>🏫</b>Schools</li><li><b>🧑‍🏫</b>Teachers</li><li><b>🏠</b>Parents and homeschool</li><li><b>🧩</b>Kids who learn differently</li>
-</ul></div></div>
+<section id="see"><div class="w">
+ <h2>See it</h2>
+ <p class="sub">Real pieces you can open now. No sign-in needed.</p>
+ <div class="grid g4 see">
+  <div class="card" style="--c:var(--blue)"><span class="tag">Kindergarten · Math</span><h3>Numbers</h3><p>Counting, ten frames and first adding, one stop at a time, every word spoken aloud.</p><a class="btn line" href="https://tashbar-learning-v2.web.app/k-numbers/" target="_blank" rel="noopener">Open</a></div>
+  <div class="card" style="--c:var(--green)"><span class="tag">Kindergarten · Kriyah</span><h3>The Alef-Beis</h3><p>Hear a letter, find it and build it in short 3D games.</p><a class="btn line" href="https://tashbar-learning-v2.web.app/k-kriyah/" target="_blank" rel="noopener">Open</a></div>
+  <div class="card" style="--c:var(--gold2)"><span class="tag">Trades · Electricity</span><h3>Spark Path</h3><p>Nine levels, from safety to circuits. Each has picture lessons, practice games and three check questions.</p><a class="btn line" href="/pages/spark/" target="_blank" rel="noopener">Open</a></div>
+  <div class="card aleph-read" style="--c:var(--plum)" hidden><span class="tag">Grade 2 · Hebrew</span><h3>Code Aleph</h3><p>Chapter 1 of an adventure book that teaches Hebrew words as the story goes.</p><a class="btn line" href="aleph/books/book-1/ch01.html" target="_blank" rel="noopener">Read</a></div>
+ </div>
+ <p class="ex-note">Progress in these samples stays in this browser.</p>
+</div></section>
 
-
-<section id="explore"><div class="w">
- <h2>Explore everything</h2>
- <p class="sub">Every skill, every program, every screen, and what is being built right now. Open any box. Tap Preview to see a lesson as a boy sees it (staff sign-in).</p>
- <div class="ex-tabs" role="tablist" id="exTabs"></div>
- <div id="exBody"><div class="ex-empty">Loading…</div></div>
+<section id="practice"><div class="w">
+ <h2>Taught in a lesson. Practiced in a game.</h2>
+ <p class="sub">Doing the same drill over and over bores a child, and that is where many are lost. So the practice moves into games he wants to play.</p>
+ <div class="grid g2 pair">
+  <div class="card" style="--c:var(--green)"><span class="tag">Taught</span><h3>In a lesson</h3><p>A new skill, taught clearly, one step at a time.</p>
+   <ol class="flow"><li>Review</li><li>I do</li><li>We do</li><li>You do</li><li>Check</li></ol>
+   <ul><li><b>Math</b><span>What a fraction is</span></li><li><b>Reading</b><span>Finding a story's main idea</span></li><li><b>Chumash</b><span>What a pasuk means</span></li></ul></div>
+  <div class="card" style="--c:var(--gold2)"><span class="tag">Practiced</span><h3>In a game</h3><p>Repetition, review and reinforcement, a few minutes every day.</p>
+   <ul><li><b>The Sky Bridges</b><span>Math facts</span><i class="chip c-live">Live</i></li><li><b>The Word Tower</b><span>Word meanings</span><i class="chip c-live">Live</i></li><li><b>A sound game</b><span>Hear a sound, find its letters</span><i class="chip c-none">Coming</i></li><li><b>A map game</b><span>Places on a map and globe</span><i class="chip c-none">Coming</i></li><li><b>A bracha game</b><span>Which bracha on which food</span><i class="chip c-none">Coming</i></li></ul>
+   <a class="go" href="#explore" data-go="games">All games</a></div>
+ </div>
 </div></section>
 
 <section id="programs"><div class="w">
- <h2>Everything we built</h2>
- <p class="sub">Each program stands on its own. They share one skill ladder, one teaching method and one picture library.</p>
+ <h2>Programs</h2>
+ <h3 class="grp">Live</h3>
+ <div class="grid g4">
+  <div class="card pic" style="--c:var(--blue)"><img src="pics/core-c45-b4-ch2-map.webp" alt="Boys and their grandfather study an old harbor map" width="640" height="360" loading="lazy"><h3>Boys' program</h3><p>Torah and general studies, Kindergarten to Grade 8.</p>
+   <ul><li>Math, Reading, Writing, Science, Social Studies</li><li>Kriyah, Chumash, Rashi, Mishnayos, Gemara</li></ul><a class="go" href="/">Open</a></div>
+  <div class="card pic" style="--c:var(--gold2)"><img src="pics/core-gm-world-math.webp" alt="An abacus with colored beads and building blocks" width="640" height="360" loading="lazy"><h3>Games</h3><p>Alone, with a partner or with the whole class.</p>
+   <ul><li>The Sky Bridges: math facts in 3D</li><li>Chavrusa Arena: two players, head to head</li><li>Class Chidon: a team quiz on the projector</li></ul><a class="go" href="#explore" data-go="games">All games</a></div>
+  <div class="card pic" style="--c:var(--green)"><img src="pics/writ-para3-class-prize.webp" alt="A rebbe points to drawings on the board while boys raise their hands" width="640" height="360" loading="lazy"><h3>For teachers</h3><p>Each child's level, and what to teach next.</p>
+   <ul><li>Who is stuck right now</li><li>Small groups on the same step</li><li>Report cards from real work</li></ul><a class="go" href="/staff/">Staff sign-in</a></div>
+  <div class="card pic" style="--c:var(--blue)"><img src="pics/core-c45-p-sukkah.webp" alt="A father and son build a sukkah at night" width="640" height="360" loading="lazy"><h3>For parents</h3><p>Your son's week: what he learned and where he is growing.</p><a class="go" href="/">Parent sign-in</a></div>
+ </div>
+ <h3 class="grp">In progress</h3>
  <div class="grid g3">
-  <div class="card" style="--c:var(--blue)"><span class="tag">Live</span><h3>Tashbar Learning for boys</h3><p>The full program: Torah and general studies from Kindergarten to Grade 8.</p>
-   <ul><li>Today's lesson in one tap</li><li>Math, Reading, Writing, Science, Social Studies</li><li>Kriyah, Chumash, Rashi, Mishnayos, Gemara</li></ul><a class="go" href="/">Open it</a></div>
-  <div class="card" style="--c:var(--plum)"><span class="tag">Being built</span><h3>Tashbar Learning 2.0</h3><p>A calmer, cleaner edition, rebuilt piece by piece and checked by educators before anything goes in.</p>
-   <ul><li>Young learners first: Kindergarten numbers, Alef-Beis, ABC</li><li>The same boys and progress as the full program</li></ul><a class="go" href="https://tashbar-learning-v2.web.app">Take a look</a></div>
-  <div class="card" style="--c:var(--rose)"><span class="tag">Being built</span><h3>Keser Girls</h3><p>Its own learning app for girls, led by its own team, with girls' stories and its own look.</p>
-   <ul><li>Kodesh and the Jewish timeline first</li><li>Separate from the boys' programs</li></ul><a class="go" href="https://keser-girls-3.web.app">Take a look</a></div>
-  <div class="card" style="--c:var(--plum)"><span class="tag">Being written</span><h3>Code Aleph</h3><p>An illustrated adventure series in 7 books that teaches Hebrew, one book a grade from Grade 2 to Grade 8, with a teacher guide and tests.</p>
-   <ul><li>Read every book, the word list and the teacher guide here</li><li>The team works on it on GitHub</li></ul><a class="go aleph-read" href="aleph/" hidden>Read the books</a><a class="go" href="https://github.com/tashbar-baltimore/code-aleph/blob/main/START-HERE.md" target="_blank" rel="noopener">Start here (team, on GitHub)</a></div>
-  <div class="card" style="--c:var(--gold2)"><span class="tag">Live · more coming</span><h3>Games that teach</h3><p>Real games kids want to play. Each one drills the skills that need lots of practice.</p>
-   <ul><li>The Sky Bridges: math facts in 3D</li><li>Chavrusa Arena: learn in pairs, head to head</li><li>Class Chidon: a team quiz on the projector</li><li>Many more being built now: words, maps, science, brachos</li></ul><a class="go" href="#explore" data-go="games">See every game</a></div>
-  <div class="card" style="--c:var(--green)"><span class="tag">Live</span><h3>For teachers</h3><p>A staff portal that shows each boy and what to do next.</p>
-   <ul><li>Who needs me now, who is stuck</li><li>Teach a small group the same step</li><li>Report cards built from real work</li></ul><a class="go" href="/staff/">Staff sign-in</a></div>
-  <div class="card" style="--c:var(--blue)"><span class="tag">Live</span><h3>For parents</h3><p>See your son's week: what he learned, where he is growing, notes from his rebbe.</p>
-   <ul><li>Sign in with your parent code</li><li>A weekly page for the family</li></ul><a class="go" href="/">Parent sign-in</a></div>
+  <div class="card pic" style="--c:var(--rose)"><img src="pics/core-gm-world-chumash.webp" style="object-fit:contain;background:#FFF8EC;padding:10px 0" alt="A closed sefer with a blue velvet cover and gold edges" width="640" height="360" loading="lazy"><h3>Keser Girls</h3><p>A learning app for girls, with its own stories and look.</p><a class="go" href="https://keser-girls-3.web.app">Open</a></div>
+  <div class="card pic" style="--c:var(--plum)"><img class="aleph-cover" src="aleph/art/pics/ca-b1-cover.png" alt="The cover of Code Aleph, Book 1" width="640" height="360" loading="lazy" onerror="this.remove()"><h3>Code Aleph</h3><p>Seven illustrated adventure books that teach Hebrew, one for each grade from 2 to 8.</p><a class="go aleph-read" href="aleph/" hidden>Read the books</a></div>
+  <div class="card pic" style="--c:var(--plum)"><img src="pics/core-f-cast-k1.webp" alt="A father in a baker's apron hands a challah to two young boys" width="640" height="360" loading="lazy"><h3>Tashbar Learning 2.0</h3><p>A calmer edition of the boys' program, starting with Kindergarten.</p><a class="go" href="https://tashbar-learning-v2.web.app">Open</a></div>
  </div>
 </div></section>
 
 <section id="how"><div class="w">
  <h2>How it teaches</h2>
- <p class="sub">Every lesson names one skill ("I can …"), builds on the lesson before it, and follows the order good teachers use.</p>
- <ol class="steps" style="margin-bottom:14px">
-  <li><b>Review</b><span>A quick look back at what he already knows.</span></li>
-  <li><b>I do</b><span>A clear model, step by step.</span></li>
-  <li><b>We do</b><span>He tries it with help that fades.</span></li>
-  <li><b>You do</b><span>Hands-on work on his own.</span></li>
-  <li><b>Check</b><span>A short check shows he really has it.</span></li>
- </ol>
- <div class="card" style="--c:var(--gold2)"><span class="tag">Then he plays it</span><h3>A strong lesson once, then its game every day</h3><p>Some skills need understanding: those stay lessons. Some need lots of practice, like math facts, phonics or capitals: after one strong lesson, he practices them in a game. Many skills get both.</p><a class="go" href="#explore" data-go="games">See what is taught and what is played</a></div>
-</div></section>
-
-<section id="ladder"><div class="w">
- <h2>The full ladder, Kindergarten to Grade 8</h2>
- <p class="sub">Every skill has its place: what it builds on and what it leads to. A child climbs one step at a time and never skips the ground under him.</p>
- <div class="nums">
-  <div><b>1,400+</b><span>skills mapped, each in its place</span></div>
-  <div><b>9</b><span>grades, K to 8</span></div>
-  <div><b>4</b><span>big areas: English, Math, Science, Limudei Kodesh</span></div>
-  <div><b>1</b><span>skill per lesson, always named</span></div>
+ <p class="sub">More than 1,400 skills, in order, from Kindergarten to Grade 8.</p>
+ <div class="method">
+  <div class="m"><div><b>One skill per lesson</b><span>Each lesson names its skill and the lesson it builds on.</span></div>
+   <figure class="ex"><q>I can tell what a diagram or map adds.</q><figcaption>Grade 4 Reading · builds on “Read the Map”</figcaption></figure></div>
+  <div class="m"><div><b>The proven order</b><span>A clear model first, then practice with help, then on his own.</span></div>
+   <figure class="ex"><ol class="flow"><li>Review</li><li>I do</li><li>We do</li><li>You do</li><li>Check</li></ol></figure></div>
+  <div class="m"><div><b>His own level in each subject</b><span>A short check sets where he starts. Reading can be at one level and Math at another.</span></div>
+   <figure class="ex"><p>His teacher sees, the same day, who is stuck, who is guessing and who is ready to move up.</p></figure></div>
+  <div class="m"><div><b>Help on every question</b><span>A “How to do it” box, read-aloud, larger text and a calm screen.</span></div>
+   <figure class="ex"><p class="ask">Put each map part with its job.</p><p><small>How to do it</small>Read the story for the three parts. Like this: a compass has N on it.</p></figure></div>
  </div>
 </div></section>
-
-<section id="level"><div class="w"><div class="split">
- <img src="pics/core-w13-source-today.webp" alt="A boy proudly shows his rebbe the book where his group found its facts" width="640" height="480" loading="lazy">
- <div>
-  <h2>He starts where he is</h2>
-  <p class="sub">Not every child in Grade 5 reads at Grade 5. Here that is normal.</p>
-  <ul class="checks">
-   <li><b>His own level in each subject</b><span>A placement check finds where he is. Reading can be at one level, Math at another.</span></li>
-   <li><b>Help built in</b><span>Every question has a "How to do it" box. Words can be read aloud, and the text can be made bigger.</span></li>
-   <li><b>Calm when he needs calm</b><span>Effects can be turned off. Sensitive lessons run in a quiet mode.</span></li>
-   <li><b>Short, simple words</b><span>Sentences are kept short so a weak reader can still learn the skill.</span></li>
-   <li><b>His teacher sees it</b><span>Stuck, guessing, or ready to move up: his teacher knows the same day.</span></li>
-  </ul>
- </div>
-</div></div></section>
 
 <section id="for"><div class="w">
- <h2>Who it is for</h2>
- <p class="sub">For anyone teaching a child who needs a different way in.</p>
- <div class="grid g2">
-  <div class="card"><h3>🏫 Schools</h3><p>A full program with levels, report cards, classes and a staff portal. One Chromebook per child is enough.</p></div>
-  <div class="card"><h3>🧑‍🏫 Teachers and therapists</h3><p>See exactly where each child is stuck. Give one lesson, a small group, or a class lesson with everything else closed.</p></div>
-  <div class="card"><h3>🏠 Parents and homeschool</h3><p>A clear path through Torah and general studies, with lessons that teach before they test.</p></div>
-  <div class="card"><h3>🧩 Special education</h3><p>Small steps, his own level, read-aloud help, a calm screen, and progress you can see.</p></div>
+ <h2>Who it helps</h2>
+ <div class="grid g2" style="margin-top:22px">
+  <div class="card"><h3>Schools</h3><p>Levels, classes, report cards and a staff portal. One Chromebook per child.</p></div>
+  <div class="card"><h3>Teachers and therapists</h3><p>One lesson, a small group, or the whole class on one task.</p></div>
+  <div class="card"><h3>Parents and homeschool</h3><p>A clear path through Torah and general studies.</p></div>
+  <div class="card"><h3>Special education</h3><p>Small steps, his own level, short sentences, read-aloud and a calm screen.</p></div>
  </div>
+ <p class="ex-note" style="margin-top:16px">Stories show warm, modest Jewish family life. Kodesh lessons are reviewed by a rebbe.</p>
 </div></section>
 
-<section id="values"><div class="w"><div class="split">
- <div>
-  <h2>Warm, frum, and real</h2>
-  <p class="sub">Stories show modest, warm Jewish family life: Shabbos tables, chesed, yom tov. Kodesh lessons are reviewed by a rebbe.</p>
-  <ul class="checks">
-   <li><b>Effort is rewarded</b><span>Kids earn for real work, save, and give tzedakah.</span></li>
-   <li><b>Torah first</b><span>Kriyah to Gemara on the same ladder as Math and Reading.</span></li>
-  </ul>
+<section id="library"><div class="w">
+ <h2>Library</h2>
+ <p class="sub">Everything made for the program, to find and use on its own.</p>
+ <div class="grid g3 lib">
+  <a class="card" href="library/?kind=books" style="--c:var(--plum)"><span class="tag">Read</span><h3>Books and stories</h3><p>Chapter books, stories, articles, poems and plays, Kindergarten to Grade 8.</p></a>
+  <a class="card" href="library/?kind=lessons" style="--c:var(--green)"><span class="tag">Teach</span><h3>Lessons</h3><p>Every built lesson, by skill, subject and grade.</p></a>
+  <a class="card" href="library/?kind=plans" style="--c:var(--green)"><span class="tag">Plan</span><h3>Lesson plans</h3><p>How each unit is planned and taught.</p></a>
+  <a class="card" href="library/?kind=pics" style="--c:var(--blue)"><span class="tag">See</span><h3>Pictures</h3><p>The shared art library: photos, drawings and maps.</p></a>
+  <a class="card" href="library/?kind=sounds" style="--c:var(--blue)"><span class="tag">Hear</span><h3>Sounds</h3><p>Sound effects, music and voices.</p></a>
+  <a class="card" href="library/?kind=guides" style="--c:var(--gold2)"><span class="tag">Print</span><h3>Teacher guides</h3><p>Guides, tests and printables for teachers.</p></a>
  </div>
- <img src="pics/read-comp-food-drive.webp" alt="Boys pack food into boxes in their classroom before Sukkos while their rebbe tapes a box shut" width="640" height="480" loading="lazy">
-</div></div></section>
+ <p style="margin:18px 0 0"><a class="btn line" href="library/">Open the library</a></p>
+</div></section>
+
+<section id="explore"><div class="w">
+ <h2>Look inside</h2>
+ <p class="sub">Every skill, game and program, and what is being worked on now.</p>
+ <div class="ex-tabs" role="tablist" id="exTabs"></div>
+ <div id="exBody"><div class="ex-empty">Loading…</div></div>
+</div></section>
 
 <section id="signin"><div class="w">
  <h2>Sign in</h2>
- <p class="sub">Already part of it? Pick your door.</p>
- <div class="doors">
-  <a href="/"><b>👦 Boys</b><span>Type your code</span></a>
-  <a href="/"><b>👪 Parents</b><span>Type your parent code</span></a>
-  <a href="/staff/"><b>🧑‍🏫 Staff</b><span>Teachers and office</span></a>
-  <a href="https://tashbar-learning-v2.web.app"><b>✨ 2.0</b><span>The new edition</span></a>
+ <div class="doors" style="margin-top:22px">
+  <a href="/"><b>Boys</b><span>Your code</span></a>
+  <a href="/"><b>Parents</b><span>Your parent code</span></a>
+  <a href="/staff/"><b>Staff</b><span>Teachers and office</span></a>
+  <a href="https://keser-girls-3.web.app"><b>Keser Girls</b><span>Your code</span></a>
  </div>
 </div></section>
 </main>
 
-<footer><div class="w">Tashbar Learning · made by Tashbar of Baltimore</div></footer>
+<footer><div class="w">Tashbar Learning · Tashbar of Baltimore</div></footer>
 <script>
 (function(){
- var D=null, T='ladder', S={subj:'',q:'',prog:'v2'}, PR=null, LIVE=null;
+ var T0=(/[?&]tab=([a-z]+)/.exec(location.search)||[])[1];
+ var D=null, T=/^(ladder|games|programs|tools|now|help|library)$/.test(T0||'')?T0:'ladder', S={subj:'',q:'',prog:'v2'}, PR=null, LIVE=null;
  var REPO='tashbar-baltimore/tashbar-app';
  var $=function(id){ return document.getElementById(id); };
  function esc(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
@@ -253,8 +256,8 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:14px;border-top:1px solid 
  function gName(n){ return n.g==='K'?'Kindergarten':n.g?'Grade '+n.g:'Level '+n.L; }
  var SEC={students:'What a boy sees',teachers:'For teachers',parents:'For parents',admin:'For the office'};
  function tabs(){ var all=D?D.skills.reduce(function(a,s){ return a+s.nodes.length; },0):0;
-  var L=[['ladder','Skill ladder',all],['games','Games',D?D.games.length:0],['programs','Programs',D?D.programs.v2.length+D.programs.keser.length:0],['tools','Screens and tools',D?D.tools.length:0],['now','Being built now',PR?PR.length:''],['help','Help wanted',''],['library','Team library',D?D.docs.length:0]];
-  $('exTabs').innerHTML=L.map(function(t){ return '<button type="button" role="tab" aria-selected="'+(T===t[0])+'" class="'+(T===t[0]?'on':'')+'" data-t="'+t[0]+'">'+t[1]+(t[2]!==''?'<small>'+t[2]+'</small>':'')+'</button>'; }).join(''); }
+  var L=[['ladder','Skills'],['games','Games'],['programs','Programs in progress'],['tools','Screens'],['now','Being worked on'],['help','Help wanted'],['library','For the team']];
+  $('exTabs').innerHTML=L.map(function(t){ return '<button type="button" role="tab" aria-selected="'+(T===t[0])+'" class="'+(T===t[0]?'on':'')+'" data-t="'+t[0]+'">'+t[1]+'</button>'; }).join(''); }
  function sortOf(prefixes){ var S0=(D&&D.sort)||[], hit=null; S0.forEach(function(u){ (u.codes||[]).forEach(function(c){ prefixes.forEach(function(p){ if(c===p||(/\.\*$/.test(c)&&p.indexOf(c.slice(0,-1))===0)) hit=hit||u; }); }); }); return hit; }
  var SORTW={GAME:'Played in a game',BOTH:'Taught and played',LESSON:'Taught in lessons'};
  function sortChip(u){ return u?'<span class="chip c-'+esc(u.sort)+'" title="'+esc(u.game?'The game: '+u.game:'')+'">'+esc(SORTW[u.sort]||u.sort)+'</span>':''; }
@@ -267,7 +270,7 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:14px;border-top:1px solid 
   var q=S.q.trim().toLowerCase();
   if(q){ var hits=[]; subs.forEach(function(s){ s.nodes.forEach(function(n){ if((n.name+' '+n.obj+' '+n.id+' '+n.std).toLowerCase().indexOf(q)>=0) hits.push([s,n]); }); });
    return h+(hits.length?'<div class="box" style="background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 16px">'+hits.slice(0,120).map(function(x){ return skillRow(x[1]).replace('<span class="o">','<span class="o">'+esc(x[0].title)+' · '+esc(gName(x[1]))+' · '); }).join('')+'</div>'+(hits.length>120?'<p class="ex-note">'+hits.length+' found; the first 120 are shown.</p>':''):'<div class="ex-empty">No skill has those words.</div>'); }
-  h+='<p class="ex-note" style="margin:0 0 12px">'+esc(F.title)+': from '+esc(F.from)+' to '+esc(F.to)+'. Each box is one topic, in climbing order.</p>';
+  h+='<p class="ex-note" style="margin:0 0 12px">'+esc(F.title)+': from '+esc(F.from)+' to '+esc(F.to)+'. Each box is one topic, in order.</p>';
   F.lanes.forEach(function(l){ var ns=F.nodes.filter(function(n){ return n.lane===l.id; }); if(!ns.length) return; var b=ns.filter(built).length, g={}, order=[];
    ns.forEach(function(n){ var k=gName(n); if(!g[k]){ g[k]=[]; order.push(k); } g[k].push(n); });
    var pre={}; ns.forEach(function(n){ pre[n.id.split('.').slice(0,2).join('.')]=1; }); var su=sortOf(Object.keys(pre));
@@ -279,7 +282,7 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:14px;border-top:1px solid 
  var ALEPH_READ=false; fetch('aleph/index.html',{method:'HEAD'}).then(function(r){ if(r.ok){ ALEPH_READ=true; document.querySelectorAll('.aleph-read').forEach(function(x){ x.hidden=false; }); if(T==='programs') draw(); } }).catch(function(){});
  function aleph(){ return '<details class="box"><summary><b>Code Aleph</b><small>7 books that teach Hebrew, Grades 2-8 · being written</small></summary><div class="inner">'+(ALEPH_READ?'<div class="row"><b>Read the books, the word list and the teacher guide</b><a class="pv" href="aleph/">Read it here</a></div>':'')+'<p class="ex-note" style="margin:8px 0 0">On GitHub (team members added to it):</p>'+CAL.map(function(x){ return '<div class="row"><b>'+esc(x[0])+'</b><a class="pv" href="'+CA+x[1]+'" target="_blank" rel="noopener">Open it</a></div>'; }).join('')+'</div></details>'; }
  function programs(){ var P=D.programs, L=[['v2','Tashbar Learning 2.0','https://tashbar-learning-v2.web.app',P.v2],['keser','Keser Girls','https://keser-girls-3.web.app',P.keser]];
-  return '<p class="ex-note" style="margin:0 0 12px">The full boys’ program is live at <a href="/">tashbar-learning-live.web.app</a>. These two are being built, one piece at a time, each checked by its own team.</p>'
+  return '<p class="ex-note" style="margin:0 0 12px">Each piece and where it stands.</p>'
    +aleph()+L.map(function(x){ var cnt={}; x[3].forEach(function(r){ cnt[r.status]=(cnt[r.status]||0)+1; });
     return '<details class="box" open><summary><b>'+esc(x[1])+'</b><small>'+x[3].length+' pieces · '+Object.keys(cnt).map(function(k){ return cnt[k]+' '+esc(k.toLowerCase()||'not looked at'); }).join(' · ')+'</small>'+(x[2]?'<a class="pv" href="'+x[2]+'" target="_blank" rel="noopener">Open it</a>':'')+'</summary><div class="inner">'
      +x[3].map(function(r){ return '<div class="row"><b>'+esc(r.name)+'</b>'+stChip(r.status)+'<span class="o">'+esc(r.note)+'</span></div>'; }).join('')+'</div></details>'; }).join(''); }
@@ -287,42 +290,61 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:14px;border-top:1px solid 
   return order.map(function(sec){ var G=by[sec], n=Object.keys(G).reduce(function(a,k){ return a+G[k].length; },0);
    return '<details class="box"'+(sec==='students'?' open':'')+'><summary><b>'+esc(SEC[sec]||sec)+'</b><small>'+n+' screens and tools</small></summary><div class="inner">'
     +Object.keys(G).map(function(g){ return '<div class="gr">'+esc(g)+'</div>'+G[g].map(function(t){ return '<div class="row"><b>'+esc(t.name)+'</b><span class="o">'+esc(t.what)+'</span><span class="chip c-none">'+esc(t.who)+'</span></div>'; }).join(''); }).join('')+'</div></details>'; }).join('')
-   +'<p class="ex-note">Staff can open every one of these from the staff portal: <a href="/staff/">/staff/</a>.</p>'; }
- function area(t){ return /2\.0|^v2/i.test(t)?'Tashbar Learning 2.0':/keser/i.test(t)?'Keser Girls':/lesson|grade \d|unit|book|chapter/i.test(t)?'Lessons':/staff|portal|teacher|parent/i.test(t)?'Staff and parents':/art|picture|sound/i.test(t)?'Pictures and sounds':'The boys’ app'; }
- function prRow(p){ var hold=(p.labels||[]).some(function(l){ return l.name==='hold'; }); return '<div class="row"><b>'+esc(p.title)+'</b>'+(hold?'<span class="chip c-hold">waits for a decision</span>':'')+'<span class="o">'+(p.merged_at?'went live '+new Date(p.merged_at).toLocaleDateString():'started '+new Date(p.created_at).toLocaleDateString())+'</span><a class="pv" href="'+esc(p.html_url)+'" target="_blank" rel="noopener">See it</a></div>'; }
- function grouped(L,open){ var by={}, order=[]; L.forEach(function(p){ var a=area(p.title); if(!by[a]){ by[a]=[]; order.push(a); } by[a].push(p); });
-  return order.sort().map(function(a){ return '<details class="box"'+(open?' open':'')+'><summary><b>'+esc(a)+'</b><small>'+by[a].length+'</small></summary><div class="inner">'+by[a].map(prRow).join('')+'</div></details>'; }).join(''); }
- function now(){ if(PR===null) return '<div class="ex-empty">Loading the work in progress…</div>'; if(PR===false) return '<div class="ex-empty">The list could not load right now. See it on <a href="https://github.com/'+REPO+'/pulls">GitHub</a>.</div>';
-  return '<h3 style="margin:0 0 10px">In progress ('+PR.length+')</h3>'+grouped(PR,false)+(LIVE&&LIVE.length?'<h3 style="margin:22px 0 10px">Just went live</h3>'+grouped(LIVE,false):'')
-   +'<p class="ex-note">Each piece is checked by the tests and goes live by itself when they pass. 2.0 and Keser pieces go in only after their own team approves.</p>'; }
- function help(){ var h='<p class="ex-note" style="margin:0 0 12px">These skills are on the ladder but still need a lesson (or have only a short quiz). Pick a topic you know well.</p>';
+   +'<p class="ex-note">Staff open these from the staff portal: <a href="/staff/">/staff/</a>.</p>'; }
+ function area(t){ return /2\.0|^v2/i.test(t)?'Tashbar Learning 2.0':/keser/i.test(t)?'Keser Girls':/code aleph/i.test(t)?'Code Aleph':/game|arena|chidon|sky bridges|word tower|kingdom|pavilion|midbar/i.test(t)?'Games':/lesson|grade \d|\bG\d\b|unit|book|chapter|line edit/i.test(t)?'Lessons':/staff|portal|teacher|parent/i.test(t)?'Teachers and parents':/explorer/i.test(t)?'This page':/\bart\b|picture|sound/i.test(t)?'Pictures and sounds':'The boys’ app'; }
+ var INNER=/coordinator|lead pass|master prompt|prompt|board|status page|claude\.md|\bDONE\b|decisions|credits|ledger|\btest\b|\bfix the\b|one door item|door count|^\s*hold\b/i;
+ function plain(t){ var s=' '+String(t||'')+' ';
+  s=s.replace(/#\d+/g,'').replace(/\b[A-Z]{1,6}\d*(?:[.-][A-Z0-9]+)*\.L\d{2}(?:\.\d+)?(?:[-–,]\s*\.?\d+)*/g,'').replace(/\bL\d{2}\.\d+(?:,\s*\.\d+)*/g,'').replace(/\bG\d?-[A-Z0-9.]+\b/g,'');
+  var par=/\(([^)]+)\)/.exec(s), pc=par&&!/hos|hold|wait|draft|approv|#/i.test(par[1])?par[1].trim():'';
+  s=s.replace(/\(.*$/,'').replace(/\s[–—-]\s.*$/,'').replace(/\s+/g,' ').trim();
+  var m=/^Line edit (.+?):/i.exec(s); if(m) s='Clearer words in '+m[1];
+  var i=s.indexOf(':'); if(i>=0){ var head=s.slice(0,i).trim(), tail=s.slice(i+1).trim(), hw=head.split(/\s+/).length, tw=tail.split(/\s+/).length; s=/^new lessons/i.test(head)?tail:/\b(K|G\d|Grade \d|Kindergarten)\b/.test(head)&&tw<=6?head+': '+tail:hw<=3&&tail.length>6?tail:tw<=5?head+': '+tail:head; }
+  if(s.split(/\s+/).length<=2&&pc) s+=', '+pc;
+  if(s.length>80) s=s.slice(0,s.indexOf(',',30)>0?s.indexOf(',',30):80);
+  s=s.replace(/^(?:2\.0|Keser)\s+/i,'').replace(/\bG([1-8])\b/g,'Grade $1').replace(/\bK\b(?=\s+[A-Z])/g,'Kindergarten').replace(/\s+([,;])/g,'$1').replace(/[\s,;:.]+$/,'').trim();
+  return s.charAt(0).toUpperCase()+s.slice(1); }
+ function shown(L,when){ return (L||[]).filter(function(p){ return !INNER.test(p.title)&&!/\b[a-z]+[A-Z]\w*|\b[A-Z][a-z]+[A-Z]\w*/.test(p.title); }).sort(function(a,b){ return new Date(b[when])-new Date(a[when]); }); }
+ function day(d){ return new Date(d).toLocaleDateString(undefined,{month:'short',day:'numeric'}); }
+ function prRow(p,when){ var hold=(p.labels||[]).some(function(l){ return l.name==='hold'; }), s=plain(p.title); if(!s) return '';
+  return '<div class="row"><span class="chip c-area">'+esc(area(p.title))+'</span><b>'+esc(s)+'</b>'+(hold?'<span class="chip c-hold">waits for a decision</span>':'')+'<span class="d">'+day(p[when])+'</span></div>'; }
+ function now(){ if(PR===null) return '<div class="ex-empty">Loading…</div>'; if(PR===false) return '<div class="ex-empty">The list could not load right now. See it on <a href="https://github.com/'+REPO+'/pulls">GitHub</a>.</div>';
+  var P=shown(PR,'created_at').slice(0,30), Lv=shown(LIVE,'merged_at').slice(0,10);
+  return '<div class="wk"><h3 style="margin:0 0 6px">In progress</h3><div class="box" style="background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 16px">'+(P.length?P.map(function(p){ return prRow(p,'created_at'); }).join(''):'<div class="ex-empty">Nothing right now.</div>')+'</div>'
+   +(Lv.length?'<h3 style="margin:22px 0 6px">Just went live</h3><div class="box" style="background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 16px">'+Lv.map(function(p){ return prRow(p,'merged_at'); }).join('')+'</div>':'')
+   +'<p class="ex-note">Each piece goes live when its tests pass. The full list is on <a href="https://github.com/'+REPO+'/pulls">GitHub</a>.</p></div>'; }
+ function help(){ var h='<p class="ex-note" style="margin:0 0 12px">Skills that still need a lesson, or have only a quiz.</p>';
   D.skills.forEach(function(s){ var need=s.nodes.filter(function(n){ return !built(n)||n.d==='quiz'; }); if(!need.length) return; var lanes={}; s.lanes.forEach(function(l){ lanes[l.id]=l.name; });
    var by={}; need.forEach(function(n){ var k=lanes[n.lane]||n.lane; (by[k]=by[k]||[]).push(n); });
    h+='<details class="box"><summary><b>'+esc(s.title)+'</b><small>'+need.length+' skills need work</small></summary><div class="inner">'+Object.keys(by).map(function(k){ return '<div class="gr">'+esc(k)+' · '+by[k].length+'</div>'+by[k].map(function(n){ return skillRow(n).replace('<span class="o">','<span class="o">'+esc(gName(n))+' · '); }).join(''); }).join('')+'</div></details>'; });
-  return h+'<div class="card" style="margin-top:16px"><h3>How to get involved</h3><p>1. Read the rules and how a lesson is shaped (Team library). 2. Pick one topic or one missing skill. 3. Build it with the team’s Claude prompts; the tests check it, and it goes live when they pass.</p></div>'; }
+  return h+'<div class="card" style="margin-top:16px"><h3>How to get involved</h3><p>Read the rules under For the team, pick one missing skill or topic, and build it. It goes live when its tests pass.</p></div>'; }
  function gameStatus(t){ var s=String(t||'').toUpperCase(); return s.indexOf('LIVE')>=0?['Live','c-live']:/CLAIM|BUILD|WIP|PR/.test(s)?['Being built','c-guided']:['Open for a builder','c-none']; }
  function gamesView(){ var G=D.games||[], live=G.filter(function(g){ return /LIVE/i.test(g.status); }), rest=G.filter(function(g){ return !/LIVE/i.test(g.status); });
-  var h='<p class="ex-note" style="margin:0 0 12px">The Games Sprint: real games kids want to play, each drilling the skills that need lots of practice. After one strong lesson, a boy practices those skills in its game. He earns for right answers, streaks and new bests.</p>';
-  h+='<div class="grid g2" style="margin:0 0 16px">'+live.map(function(g){ return '<div class="card" style="--c:var(--green)"><span class="tag">Live</span><h3>'+esc(g.name)+'</h3><p>'+esc(g.what)+'</p>'+(g.skills?'<p style="font-size:14px">Skills: '+esc(g.skills)+'</p>':'')+'<p style="font-size:14px">A boy finds it on the Done screen of its lessons ("Practice game") and on his Independent Study list.</p></div>'; }).join('')+'</div>';
-  h+='<details class="box" open><summary><b>Every game on the board</b><small>'+G.length+' games · '+live.length+' live</small></summary><div class="inner">'+rest.map(function(g){ var st=gameStatus(g.status); return '<div class="row"><b>'+esc(g.name)+'</b><span class="chip '+st[1]+'">'+st[0]+'</span><span class="o">'+esc(g.what)+'</span></div>'; }).join('')+'</div></details>';
+  var h='';
+  h+='<div class="grid g2" style="margin:0 0 16px">'+live.map(function(g){ return '<div class="card" style="--c:var(--green)"><span class="tag">Live</span><h3>'+esc(g.name)+'</h3><p>'+esc(g.what)+'</p>'+(g.skills?'<p style="font-size:14px">Skills: '+esc(g.skills)+'</p>':'')+'<p style="font-size:14px">Opens from the end of its lessons and from his daily list.</p></div>'; }).join('')+'</div>';
+  h+='<details class="box" open><summary><b>All games</b><small>'+G.length+' games · '+live.length+' live</small></summary><div class="inner">'+rest.map(function(g){ var st=gameStatus(g.status); return '<div class="row"><b>'+esc(g.name)+'</b><span class="chip '+st[1]+'">'+st[0]+'</span><span class="o">'+esc(g.what)+'</span></div>'; }).join('')+'</div></details>';
   var by={}, order=[]; (D.sort||[]).forEach(function(u){ if(!by[u.area]){ by[u.area]=[]; order.push(u.area); } by[u.area].push(u); });
-  h+='<h3 style="margin:22px 0 6px">Taught or played?</h3><p class="ex-note" style="margin:0 0 12px">Each unit of the program, sorted: <span class="chip c-GAME">Played in a game</span> most practice in a game; <span class="chip c-BOTH">Taught and played</span> about half; <span class="chip c-LESSON">Taught in lessons</span> understanding, reading, writing and meaning stay lessons.</p>';
+  h+='<h3 style="margin:22px 0 6px">Taught or played?</h3><p class="ex-note" style="margin:0 0 12px"><span class="chip c-GAME">Played in a game</span> mostly practiced in a game · <span class="chip c-BOTH">Taught and played</span> about half · <span class="chip c-LESSON">Taught in lessons</span> stays a lesson</p>';
   h+=order.map(function(a){ return '<details class="box"><summary><b>'+esc(a)+'</b><small>'+by[a].length+' units</small></summary><div class="inner">'+by[a].map(function(u){ return '<div class="row"><b>'+esc(u.unit)+'</b>'+sortChip(u)+'<span class="o">'+(u.game&&u.game!=='none'?'Game: '+esc(u.game):'')+(u.lesson?(u.game&&u.game!=='none'?' · ':'')+'Lesson: '+esc(u.lesson):'')+'</span></div>'; }).join('')+'</div></details>'; }).join('');
-  return h+'<p class="ex-note">From the team’s game plan and games board; it updates with every publish.</p>'; }
+  return h+'<p class="ex-note">Updated with every publish.</p>'; }
  function library(){ var by={}, order=[], R=D.rules||[];
   var rh=R.length?'<h3 style="margin:0 0 10px">The rules in force now</h3>'+R.map(function(r){ return '<div class="rule"><b>'+esc(r.title)+(r.when?' <small style="color:var(--mut);font-weight:600">· '+esc(r.when)+'</small>':'')+'</b>'+(r.say?'<q>'+esc(r.say)+'</q>':'')+'<p>'+esc(r.text)+'</p></div>'; }).join('')+'<h3 style="margin:22px 0 10px">Documents</h3>':'';
   D.docs.forEach(function(d){ if(!by[d.grp]){ by[d.grp]=[]; order.push(d.grp); } by[d.grp].push(d); });
   return rh+order.map(function(g){ return '<details class="box" open><summary><b>'+esc(g)+'</b></summary><div class="inner">'+by[g].map(function(d){ return '<div class="row"><b>'+esc(d.name)+'</b><a class="pv" href="'+esc(d.url)+'" target="_blank" rel="noopener">Read it</a></div>'; }).join('')+'</div></details>'; }).join(''); }
- function draw(){ tabs(); var b=$('exBody'); if(!D){ return; } var keepQ=document.activeElement&&document.activeElement.id==='exQ', pos=keepQ?document.activeElement.selectionStart:0;
+ function draw(){ tabs(); var b=$('exBody'); if(T==='now') loadWork(); if(!D){ load(); return; } var keepQ=document.activeElement&&document.activeElement.id==='exQ', pos=keepQ?document.activeElement.selectionStart:0;
   b.innerHTML=T==='ladder'?ladder():T==='games'?gamesView():T==='programs'?programs():T==='tools'?tools():T==='now'?now():T==='help'?help():library();
   if(keepQ){ var q=$('exQ'); if(q){ q.focus(); try{ q.setSelectionRange(pos,pos); }catch(e){} } } }
  document.addEventListener('click',function(e){ var gg=e.target.closest('[data-go]'); if(gg){ T=gg.getAttribute('data-go'); draw(); }
   var t=e.target.closest('[data-t]'); if(t&&t.closest('#exTabs')){ T=t.getAttribute('data-t'); draw(); return; }
   var s=e.target.closest('[data-subj]'); if(s){ S.subj=s.getAttribute('data-subj'); S.q=''; draw(); } });
  document.addEventListener('input',function(e){ if(e.target.id==='exQ'){ S.q=e.target.value; draw(); } });
- fetch('data.json').then(function(r){ return r.json(); }).then(function(d){ D=d; draw(); }).catch(function(){ $('exBody').innerHTML='<div class="ex-empty">The explorer could not load.</div>'; });
- fetch('https://api.github.com/repos/'+REPO+'/pulls?state=open&per_page=100').then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(L){ PR=L; draw(); }).catch(function(){ PR=false; draw(); });
- fetch('https://api.github.com/repos/'+REPO+'/pulls?state=closed&sort=updated&direction=desc&per_page=40').then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(L){ LIVE=L.filter(function(p){ return p.merged_at; }).slice(0,25); draw(); }).catch(function(){ LIVE=[]; });
+ /* data.json (about 270 KB) and the work list load only when the visitor nears or opens Look inside */
+ var asked=false, workAsked=false;
+ function load(){ if(asked) return; asked=true; fetch('data.json').then(function(r){ return r.json(); }).then(function(d){ D=d; draw(); }).catch(function(){ $('exBody').innerHTML='<div class="ex-empty">This part could not load.</div>'; }); }
+ function loadWork(){ if(workAsked) return; workAsked=true;
+  fetch('https://api.github.com/repos/'+REPO+'/pulls?state=open&per_page=100').then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(L){ PR=L; if(T==='now') draw(); }).catch(function(){ PR=false; if(T==='now') draw(); });
+  fetch('https://api.github.com/repos/'+REPO+'/pulls?state=closed&sort=updated&direction=desc&per_page=50').then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(L){ LIVE=L.filter(function(p){ return p.merged_at; }); if(T==='now') draw(); }).catch(function(){ LIVE=[]; }); }
+ tabs();
+ var ex=$('explore'); if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(es){ if(es.some(function(e){ return e.isIntersecting; })){ io.disconnect(); load(); } },{rootMargin:'800px 0px'}); io.observe(ex); } else load();
 })();
 </script>
 </body>

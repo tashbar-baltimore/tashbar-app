@@ -8,7 +8,7 @@
    A new game joins by adding its GC_GAMES id to its region's games list below (one line); a region with no live game stays in mist, unnamed. */
 var GK_REGIONS = [
   { id: 'bridges', name: 'The Sky Bridges', games: ['sky'], row: 'G-CORE' },
-  { id: 'words', name: 'The Word Tower', games: [], row: 'G-E1W' },
+  { id: 'words', name: 'The Word Tower', games: ['tower'], row: 'G-E1W' },
   { id: 'yard', name: 'The Builders’ Yard', games: [], row: 'G-E5' },
   { id: 'maps', name: 'The Map Tower', games: [], row: 'G-E6' },
   { id: 'market', name: 'The Sorting Market', games: [], row: 'G-E3' },

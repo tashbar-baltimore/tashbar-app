@@ -7,7 +7,7 @@ Two parts per skill:
   L['ID'] = the textbook lesson page shown BEFORE the items: opener, Big Question, Words to Know, labeled diagram,
             Did You Know, virtual lab, Niflaos HaBorei box. Every Torah source is marked STAFF VERIFY in the proof doc.
 No QuestPage edits: this file adds SCI to CURR/WORLD/WCOL/WG, puts a Science Lab panel on the home screen
-(through tlFindLevelCard, the same hook ReadMore uses) and plays items with the page's own startMission('SCI', id).
+(through TL_SUBJECT, the same hook ReadMore uses) and plays items with the page's own startMission('SCI', id).
 Read-aloud: the speaker reads q only, so q always says everything a non-reader needs. Anyone may add skills: log it in HQ. */
 (function(){
 if(typeof BANK_ALL==='undefined'||typeof startMission!=='function') return;
@@ -1993,8 +1993,7 @@ function sciPanel(st){
  const nodes=show.map(id=>{ const s=done(st,id)?'done':id===next?'now':'locked'; return `<button class="scinode ${s}" type="button" ${s==='locked'?'disabled':`data-sci="open" data-id="${id}"`} aria-label="${E(BANK_ALL[id].name)}${s==='done'?', mastered':s==='now'?', play now':', locked'}">${s==='done'?'✓':s==='now'?'▶':'🔒'} ${E(BANK_ALL[id].name)}</button>`; }).join('');
  return `<section class="scipanel">${head}<div class="sb"><div class="snodes">${nodes}</div><p class="scimuted">${next?`Next: <b>${E(BANK_ALL[next].name)}</b>. Each lesson starts with a picture page and a lab.`:'<b>You finished every science lesson ready for your level!</b> More are coming.'}</p></div></section>`;
 }
-const _find=window.tlFindLevelCard;
-window.tlFindLevelCard=function(st){ let h=''; try{ h=_find?_find(st):''; }catch(e){} try{ h+=sciPanel(st); }catch(e){ console.error('ScienceMore panel',e); } return h; };
+(window.TL_SUBJECT||Object)(function(st){ let h=''; try{ h+=sciPanel(st); }catch(e){ console.error('ScienceMore panel',e); } return h; });
 
 /* ---------- 7. The textbook lesson page ---------- */
 let OPEN=null, LAB=null;
