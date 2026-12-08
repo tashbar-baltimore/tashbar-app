@@ -202,7 +202,7 @@
     var rg = new T.BufferGeometry(); rg.setAttribute('position', new T.BufferAttribute(rp, 3)); var rc = new Float32Array(ROAD.length * 3); rg.setAttribute('color', new T.BufferAttribute(rc, 3));
     V.road = new T.Points(rg, new T.PointsMaterial({ map: texOf(T, glowCanvas(32, '255,220,150', 0.3)), size: 3.2, vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending })); V.road.material.size = 6; sc.add(V.road);
     V.lantern = new T.Sprite(new T.SpriteMaterial({ map: texOf(T, glowCanvas(64, '255,170,70', 0.2)), transparent: true, depthWrite: false, blending: T.AdditiveBlending })); V.lantern.scale.set(9, 9, 1); sc.add(V.lantern);
-    V.proc = sc.children.slice(n0); skyline();
+    V.proc = sc.children.slice(n0); skyline(); pic('travellers'); pic('reb-tuvia');
     var pier = S.box(1.1, 1.3, 1.1, 'stone', 1.2); pier.position.set(-1.6, 0.65, -1.4); sc.add(pier);
     var mount = new T.Group(); mount.position.set(-1.6, 1.55, -1.4); sc.add(mount);
     var yoke = S.mesh(new T.CylinderGeometry(0.22, 0.3, 0.5, 18), 'brass', 1, 1, { metal: 0.7, rough: 0.35 }); yoke.position.y = -0.05; mount.add(yoke);
@@ -334,7 +334,7 @@
   function tale(n) {
     if (!V || !TALE[n] || V.taleAt === n || !W.TLK) return; V.taleAt = n; var el = document.getElementById('gs-tale');
     if (!el) { el = document.createElement('div'); el.id = 'gs-tale'; el.setAttribute('aria-live', 'polite'); el.style.cssText = 'position:absolute;left:0;right:0;text-align:center;pointer-events:none;z-index:2;transition:opacity .4s'; V.el.appendChild(el); }
-    el.style.bottom = Math.round(stripH() * 0.28) + 'px'; el.innerHTML = TLK.pill('now', TALE[n]); el.style.opacity = '1';
+    el.style.bottom = Math.round(stripH() * 0.28) + 'px'; var rt = pic('reb-tuvia'), rh = small() ? 64 : 92; el.innerHTML = (rt ? '<img src="' + rt.src + '" alt="" style="height:' + rh + 'px;width:auto;vertical-align:bottom;margin-right:8px;filter:drop-shadow(0 0 10px rgba(255,214,140,.45))">' : '') + '<span style="display:inline-block;vertical-align:middle;margin-bottom:' + Math.round(rh * 0.3) + 'px">' + TLK.pill('now', TALE[n]) + '</span>';   /* Reb Tuvia, the star-keeper, tells his line */ el.style.opacity = '1';
     clearTimeout(V.taleT); V.taleT = setTimeout(function () { el.style.opacity = '0'; }, 3200);
   }
   /* the built answer so far, under the panel ("and ...", "light → sky → ...", the lamps he lit) */
@@ -660,7 +660,7 @@
         el.addEventListener('pointerup', tap); document.addEventListener('pointerup', tapUi, true);
       },
       scene: function (o) { if (!V) return; V.endOn = false; if (o.kind === 'map' || o.kind === 'intro') { V.it = null; V.mode = ''; if (o.kind === 'map') { V.lv = o.level && o.level.id ? String(o.level.id).slice(0, 2) : 'C3'; V.sp2 = {}; STARS.forEach(function (x) { var on = !!MAPDONE[x.join]; if (V.sp && V.sp[x.t]) V.sp[x.t].lit = on ? 1 : 0; if (on) V.sp2[x.t] = { lit: 1 }; }); lines(); } V.lampList = []; V.sel = {}; V.seq = []; syncLamps(); V.dawnOn = false; V.fl = field(V.lv); V.goal = { az: -6, alt: 22, fov: 66, cx: innerWidth / 2, cy: innerHeight * 0.55 }; built(); repaintFlat(); } },
-      roundStart: function (o) { if (!V) return; V.endOn = false; V.lv = String((o.level && o.level.id) || o.lv || V.lv).slice(0, 2); V.first = true; V.dawnOn = false; V.bends = 0; V.aimed = {}; var nx0 = NIGHTS.indexOf(V.lv); if (V.drawMoon && nx0 >= 0) V.drawMoon(18 + nx0 * 4); V.mistOn = nx0 >= 0 && nx0 % 3 === 1; V.innT = 0; V.gateT = 0; V.taleAt = 0; var tl0 = document.getElementById('gs-tale'); if (tl0) tl0.style.opacity = '0'; Object.keys(V.sp || {}).forEach(function (k) { V.sp[k].lit = 0; }); V.sp2 = {}; lines(); },
+      roundStart: function (o) { if (!V) return; V.endOn = false; V.lv = String((o.level && o.level.id) || o.lv || V.lv).slice(0, 2); V.first = true; V.dawnOn = false; V.bends = 0; V.aimed = {}; var nx0 = NIGHTS.indexOf(V.lv); if (V.drawMoon && nx0 >= 0) V.drawMoon(18 + nx0 * 4); V.mistOn = nx0 >= 0 && nx0 % 3 === 1; V.innT = 0; V.gateT = 0; V.taleAt = 0; pic('reb-tuvia'); var tl0 = document.getElementById('gs-tale'); if (tl0) tl0.style.opacity = '0'; Object.keys(V.sp || {}).forEach(function (k) { V.sp[k].lit = 0; }); V.sp2 = {}; lines(); },
       item: function (it) {
         if (!V) return; startItem(it); if (V.sp) lines();
         var q = ask(it); if (V.first) { q = 'Tonight, the road to Yerushalayim. ' + q; V.first = false; }
