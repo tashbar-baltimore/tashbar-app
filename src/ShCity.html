@@ -132,6 +132,7 @@ function cfListH(){ const Lc=R.cfl; let h='';
  return h+`<div class="cy-row">${Q('Take a challenge by code','data-cy="cfjoin"')}</div>`; }
 const SUBCOL=['#FF8A8A','#6DB8F2','#F6C35B','#6CCB8E','#B48CF0','#F28BB0','#4CC9C0','#FFA36B','#8D9BEA','#E38C7E','#5BC0A8','#C08DE0'];
 function subjH(){ const S=skillsBy(); let k=0, h='';
+ if(R.mode==='live'&&R.gl&&R.gl.length) h+=tile('🎮','Games','Duel on a level you reached',`data-cy="subj" data-k="GAMES" style="--cy-c:#4CC9C0"`);
  if(window.TLPAR&&window.TLPAR.quiz) h+=tile('📜','Parsha','All 54 parshiyos',`data-cy="subj" data-k="PAR" style="--cy-c:#F6C35B"`);
  SUBJ.filter(x=>S[x[0]]&&S[x[0]].length).filter((x,i,a)=>a.findIndex(y=>y[1]===x[1])===i).forEach(x=>{ h+=tile(x[2],x[1],S[x[0]].length+' topics',`data-cy="subj" data-k="${x[0]}" style="--cy-c:${SUBCOL[(k++)%SUBCOL.length]}"`); });
  return card(`<h2>${R.mode==='pp'?'Shtender duel: pick':R.mode==='cf'?'Your challenge: pick':'Pick'} a subject</h2>`,'cy-head')+`<div class="shk-tiles cy-subj">${h}</div>`; }
@@ -140,7 +141,16 @@ function toggles(){ return `<div class="cy-tog">${Q('Makshan mode','data-cy="mk"
  +(R.mode==='live'?`<div class="cy-tog">${Q('Lightning Round','data-cy="lt"','tlk-small')}${P(R.lt?'now':'lock',R.lt?'On':'Off')}<span class="cy-sm">20 questions, 75 seconds. Answer as many right as you can!</span></div>`:''); }
 function topicList(){ const f=String(R.filt||'').toLowerCase(), Lt=topicIds().filter(id=>!f||skillName(id).toLowerCase().indexOf(f)>=0).sort((a,b)=>(mastered(b)-mastered(a))||a.localeCompare(b)).slice(0,120);
  return Lt.map(id=>Q((mastered(id)?'✓ ':'')+skillName(id),`data-cy="topic" data-id="${E(id)}"`,'tlk-wide cy-left')).join('')||'<p class="cy-sm">No topics match.</p>'; }
-function topicH(){ if(R.subj==='PAR') return parH(); const S=SUBJ.find(x=>x[0]===R.subj)||['','',''], mine=topicIds().filter(mastered);
+/* THE GAME DUEL (row G-E8, docs/games/designs/G-E8.md): the levels he reached in each game he played (server: arGameLevels), in the game's
+   order; the SERVER deals the duel (arGameOpen) and checks his chavrusa reached the level too. Classic or Lightning only (no Makshan). */
+function gameH(){ const G=R.gl||[];
+ return card(`<h2>🎮 Games: pick a level</h2><p class="cy-sm">You and your chavrusa race on a level you both reached.</p>${(R.mode==='live'?`<div class="cy-tog">${Q('Lightning Round','data-cy="lt"','tlk-small')}${P(R.lt?'now':'lock',R.lt?'On':'Off')}<span class="cy-sm">20 questions, 75 seconds. Answer as many right as you can!</span></div>`:'')}`,'cy-head')
+  +G.map(g=>card(`<h3>${E(g.name)}</h3><div class="cy-list">${g.levels.map(l=>Q((l.now?'Now: ':'✓ ')+l.name,`data-cy="glv" data-g="${E(g.id)}" data-l="${E(l.id)}"`,'tlk-wide cy-left')).join('')}</div>`)).join('')
+  +(G.length?'':card('<p class="cy-sm">Play a game first. Then you can duel on it!</p>')); }
+function gameGo(g,lv,again){ if(R.busy) return; R.busy=true; R.mk=false; R.tried={}; R.seenCh={}; const LT=!!R.lt;
+ if(!again) R.last={subj:'GAMES',game:g,lv,lt:LT,label:''}; Object.assign(R,{reveal:0,stk:0,lead:0,prevThem:0,shookFx:0,subj:'GAMES'});
+ C('arGameOpen',{game:g,lv,mode:LT?'lightning':'classic',av:R.av}).then(v=>{ R.busy=false; R.m=v; R.v='wait'; aDraw(); startPoll(); }).catch(err=>{ R.busy=false; R.err=msg(err); aDraw(); }); }
+function topicH(){ if(R.subj==='PAR') return parH(); if(R.subj==='GAMES') return gameH(); const S=SUBJ.find(x=>x[0]===R.subj)||['','',''], mine=topicIds().filter(mastered);
  return card(`<h2>${S[2]} ${E(S[1])}: pick a topic</h2>${mine.length>=2?`<div class="cy-row">${M('Mix of everything I mastered','data-cy="mix"')}${P('prog',mine.length+' topics')}</div>`:''}${toggles()}`,'cy-head')
   +card(`<label class="cy-find"><span aria-hidden="true">🔎</span><input class="cy-srch" type="search" autocomplete="off" placeholder="Find a topic…" aria-label="Find a topic" value="${E(R.filt)}"></label><div class="cy-list cy-tlist">${topicList()}</div>`); }
 function parH(){ const T=window.TLPAR, wk=T.week&&T.week(), lv=R.plv||((me().chm&&me().chm.lv)||3);
@@ -249,7 +259,7 @@ function cheersIn(Lc){ (Lc||[]).forEach(c=>{ if(R.seenCh[c.id]) return; R.seenCh
 function aAct(a,b){ R.err='';
 
  if(a==='home'){ stopAll(); R.cf=null; R.g=null; R.m=null; R.pp=null; R.v='home'; aDraw(); loadStats(); cfLoad(); return; }
- if(a==='new'){ R.mode='live'; R.v='subj'; return aDraw(); }
+ if(a==='new'){ R.mode='live'; R.v='subj'; R.gl=null; C('arGameLevels').then(x=>{ R.gl=(x&&x.games)||[]; if(R.v==='subj'&&R.mode==='live') aDraw(); }).catch(()=>{ R.gl=[]; }); return aDraw(); }
  if(a==='ppnew'){ R.mode='pp'; R.pp={step:'names',n:[first()==='You'?'Player 1':first(),'']}; R.v='pp'; return aDraw(); }
  if(a==='ppgo'){ const n=(document.getElementById('cy-p2')||{}).value||''; R.pp.n[1]=n.trim().slice(0,24)||'Player 2'; R.v='subj'; return aDraw(); }
  if(a==='join'){ R.mode='live'; R.code=''; R.v='join'; return aDraw(); }
@@ -266,6 +276,7 @@ function aAct(a,b){ R.err='';
  if(a==='ptopic'){ if(R.busy) return; R.busy=true; const nm=b.dataset.p, lv=R.plv||((me().chm&&me().chm.lv)||3); R.lastPar=[nm,lv]; R.lastIds=null; b.disabled=true;
   let done=false; const to=setTimeout(()=>{ if(done) return; done=true; R.busy=false; R.err='The Parsha could not open just now. Try again.'; aDraw(); },20000);
   window.TLPAR.quiz(nm,lv,10,qs=>{ if(done) return; done=true; clearTimeout(to); R.busy=false; R.subj='PAR'; goWith(qs,'Parshas '+nm+' (Level '+lv+')'); }); return; }
+ if(a==='glv') return gameGo(b.dataset.g,b.dataset.l);
  if(a==='topic'||a==='mix'){ const ids=a==='mix'?topicIds().filter(mastered):[b.dataset.id]; R.lastIds=ids; R.lastPar=null; const S=SUBJ.find(x=>x[0]===R.subj)||['','',''];
   return goWith(build(ids,10),a==='mix'?S[1]+': mix of what I mastered':skillName(ids[0])); }
  if(a==='key'){ const k=b.dataset.k, n=R.mode==='cfjoin'?5:4;
@@ -289,6 +300,7 @@ function aAct(a,b){ R.err='';
  if(a==='shake'){ if(R.busy||!R.m) return; R.busy=true; C('arShake',R.m.code).then(r=>{ R.busy=false; if(r&&r.view) R.m=Object.assign(R.m,r.view); else { R.m.shake=Object.assign({},R.m.shake,{me:true}); } FX.ding(); if(r&&r.done&&!R.shookFx){ R.shookFx=1; confetti('arena',50); FX.fan(); loadStats(); } else if(!R.poll) startPoll(); aDraw(); }).catch(err=>{ R.busy=false; R.err=msg(err); aDraw(); }); return; }
  if(a==='taught'){ if(R.busy||!R.m) return; R.busy=true; C('arTeach',R.m.code).then(()=>{ R.busy=false; R.m.taught=true; aDraw(); }).catch(err=>{ R.busy=false; R.err=msg(err); aDraw(); }); return; }
  if(a==='rematch'){ const Ls=R.last; if(!Ls||R.busy) return; stopAll(); R.m=null; R.mode='live'; R.subj=Ls.subj; R.mk=Ls.mk; R.lt=!!Ls.lt;
+  if(Ls.game) return gameGo(Ls.game,Ls.lv,true);
   if(Ls.par&&window.TLPAR&&window.TLPAR.quiz){ R.busy=true; window.TLPAR.quiz(Ls.par[0],Ls.par[1],10,qs=>{ R.busy=false; goWith(qs,Ls.label.replace(/ · Makshan$/,''),true); }); return; }
   if(Ls.ids&&Ls.ids.length) goWith(build(Ls.ids,10),Ls.label.replace(/ · Makshan$/,''),true); return; }
  if(a==='cfans'){ const c=R.cf; if(!c) return; const i=c.i; if(c.picked[i]||R.busy) return; const k=+b.dataset.k; R.busy=true; c.picked[i]={c:k,pending:true}; b.disabled=true;
