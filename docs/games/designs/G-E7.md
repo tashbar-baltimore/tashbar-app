@@ -498,13 +498,13 @@ A round is 14 items (the core's minimum is 12; 80% for a star round). Example: A
 - **The garden wakes:** each chapter's boss round wakes its station for good; on My Kingdom, The Sky Garden island lights one lantern per mastered level and raises a landmark per chapter (one line in `GK_REGIONS`: `games: ['garden']`).
 - **Goals at every size:** this round's page (14 lines), this chapter's station, the whole almanac; a daily goal and a day-streak (the core's); personal bests and three stars per round; "Next time: ..." on every end card (card only, read aloud only on tap).
 
-## 14. Art and sound to make or order (not ordered yet)
+## 14. Art and sound to make or order (ordered 2026-12-08 by email; docs/art-orders/G-E7.md)
 
 **Made in code:** the garden terrain and walls, the instruments (gnomon and arc, orrery, month-ring, scale, thermometer, ramps, benches, launcher, tube), the plants (seedlings, vines, trees built from bark and leaf textures), the ghost outcomes, the sand table's height-field, every label. Sounds added to `tools/game-art/sounds.js` with catalog rows: water pour, drip, sizzle, ice crack, soft distant thunder, bee hum, a string pluck at any frequency (220, 440 ...), a bulb hum, a scale tick, a wind chime.
 
 **Public-domain data with catalog rows:** the orrery's Earth (NASA Blue Marble, public domain, reduced to 1024 x 512) and the moon (NASA LRO colour map, public domain, 1024 x 512).
 
-**To order** from the HoS's image account (a numbered list, by email, when gate 2 starts):
+**Ordered** from the HoS's image account on 2026-12-08 (one numbered list, by email):
 
 | # | File name | Screen | Size | Exact prompt |
 |---|---|---|---|---|
