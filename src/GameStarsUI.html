@@ -334,7 +334,7 @@
   /* review 5: the travellers' story moves on screen at the 5th, 10th and 15th star (a button-kit pill over the road strip for a few seconds) */
   var TALE = { 5: 'They can see the road now!', 15: 'Five more stars to the gate!' };   /* review 8: each night its own road: where they set out, and where they rest halfway */
   var ROADS = { A1: ['Light stars. Guide the travellers!', 'Halfway! The boys rest a minute.'], A2: ['The donkey knows the way home.', 'Halfway! Water for the donkey.'], A3: ['The boys count the city lights.', 'Halfway! Abba lifts the lantern.'], A4: ['A long road tonight. Light it up!', 'Halfway! The boys sing as they go.'], B1: ['The lantern needs your stars.', 'Halfway! The gate is in sight.'], B2: ['The bags are heavy tonight.', 'Halfway! They share some bread.'], B3: ['The boys want to see the domes.', 'Halfway! Abba tells a story.'], B4: ['Cold wind tonight. Keep going!', 'Halfway! Scarves on, boys!'], B5: ['The donkey is tired. Help them!', 'Halfway! The donkey perks up.'], C1: ['The boys know the road now.', 'Halfway! They walk faster.'], C2: ['The city wall is close now.', 'Halfway! They hear the city.'], C3: ['Last night of the road!', 'Halfway! Almost home!'] };   /* review 9: each night's line is about the travellers he sees on the road */
-  function taleOf(n) { var r = ROADS[V && V.lv] || ROADS.A1; return n === 0 ? r[0] : n === 10 ? r[1] : TALE[n]; }
+  function taleOf(n) { var r = ROADS[V && V.lv] || ROADS.A1; if (n === 5 && V && V.lastLit && V.lastLit.length <= 12) return '"' + V.lastLit + '" lights their road!'; return n === 0 ? r[0] : n === 10 ? r[1] : TALE[n]; }   /* review 10: the line names the word he just lit */
   function tale(n) {
     if (!V || !taleOf(n) || V.taleAt === n || !W.TLK) return; V.taleAt = n; var el = document.getElementById('gs-tale');
     if (!el) { el = document.createElement('div'); el.id = 'gs-tale'; el.setAttribute('aria-live', 'polite'); el.style.cssText = 'position:absolute;left:0;right:0;text-align:center;pointer-events:none;z-index:2;transition:opacity .4s'; V.el.appendChild(el); }
@@ -432,7 +432,7 @@
     var W = innerWidth, H = innerHeight - stripH(), out = {};
     list.sort(function (a, b) { return b.pri - a.pri; }).forEach(function (c) {
       function box(bl, lift) { lift = lift || 0; var top = bl ? c.y + c.g + lift * c.h : c.y - c.g - c.h - lift * c.h, l = c.x - c.w / 2, dx = 0; if (l < 4) dx = 4 - l; if (l + c.w + dx > W - 4) dx = W - 4 - c.w - l; return { b: [l + dx, l + dx + c.w, top, top + c.h], dx: dx, bl: bl, lift: lift }; }
-      function bad(r) { return r.b[2] < 2 || r.b[3] > H - 2 || taken.some(function (d) { return r.b[0] < d[1] + 4 && r.b[1] > d[0] - 4 && r.b[2] < d[3] + 2 && r.b[3] > d[2] - 2; }); }
+      function bad(r) { return r.b[2] < 2 || r.b[3] > H - 2 || taken.some(function (d) { return r.b[0] < d[1] + 12 && r.b[1] > d[0] - 12 && r.b[2] < d[3] + 8 && r.b[3] > d[2] - 8; });   /* review 10: a clear gap between every two labels */ }
       function over(q) { return taken.reduce(function (a, d) { var w = Math.min(q.b[1], d[1]) - Math.max(q.b[0], d[0]), h = Math.min(q.b[3], d[3]) - Math.max(q.b[2], d[2]); return a + (w > 0 && h > 0 ? w * h : 0); }, 0) + (q.b[2] < 2 || q.b[3] > H - 2 ? 1e6 : 0); }
       var tries = [box(c.below), box(!c.below), box(c.below, 1), box(!c.below, 1), box(c.below, 2), box(!c.below, 2)], r = tries.filter(function (q) { return !bad(q); })[0];
       if (!r && c.pri >= 3) r = tries.slice().sort(function (p, q) { return over(p) - over(q); })[0];   /* review 3: only the answer's own names are forced, at their least crowded place */
@@ -447,12 +447,12 @@
     if (!c || !c.isConnected) { c = V.strip = document.createElement('canvas'); c.id = 'gs-road'; c.setAttribute('aria-hidden', 'true'); c.style.cssText = 'position:absolute;left:0;bottom:0;width:100%;pointer-events:none;z-index:1'; V.el.appendChild(c); }
     var dpr = Math.min(2, W.devicePixelRatio || 1), w = innerWidth, h = stripH(); c.style.height = h + 'px'; if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
     var pn = document.querySelectorAll('#tlg .tlg-panel, #tlg #tlg-card, #tlg .tlg-card'), cover = false; for (var pi = 0; pi < pn.length; pi++) { var rb = pn[pi].getBoundingClientRect(); if (rb.height && rb.bottom > innerHeight - h) cover = true; }
-    if (V.endOn) cover = true; c.style.display = cover ? 'none' : ''; if (cover) return;   /* review 4: never over a card's buttons */
+    c.style.display = cover ? 'none' : ''; if (cover) return;   /* review 4: never over a card's buttons */
     var x = c.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, w, h); 
     var cy1 = pic('city-skyline'); if (cy1 && !V.cityC) V.cityC = fadeTop(cy1);
     var N = ROAD.length, n = V.bends || 0, tn = performance.now() / 1000, open = V.dawnOn, cl = 0, cw2 = w, i, q;
     var sTop = innerHeight - h - 6, blk = V.it && targets().some(function (t1) { var p1; if (t1.kind === 'fam') { var F2 = FAM[t1.id], o2 = (V.nameOff || {})[t1.id]; p1 = scr(F2.az, nameAlt(F2)); if (p1 && o2) p1 = [p1[0] + o2[0], p1[1] + o2[1]]; } else p1 = scr(t1.az, t1.alt); return p1 && p1[1] > sTop - 24; });   /* review 7: something he must tap is down here: the strip fades so it shows */
-    V.stripA = V.stripA == null ? 1 : V.stripA + ((blk ? 0.22 : 1) - V.stripA) * 0.25; x.globalAlpha = V.stripA;
+    V.stripA = V.stripA == null ? 1 : V.stripA + ((blk ? 0.22 : 1) - V.stripA) * 0.25; x.globalAlpha = V.endOn ? 0 : V.stripA;   /* review 10: at the end only the travellers stand at the gate, before the whole painted city */
     if (V.cityC) { var hp = Math.max(h * 1.7, (w + 40) / 4.4), wp = hp * 4.4; cl = (w - wp) / 2; cw2 = wp; x.drawImage(V.cityC, cl, h - hp, wp, hp); x.globalCompositeOperation = 'destination-in'; var tf = x.createLinearGradient(0, 0, 0, h * 0.45); tf.addColorStop(0, 'rgba(0,0,0,0)'); tf.addColorStop(1, 'rgba(0,0,0,1)'); x.fillStyle = tf; x.fillRect(0, 0, w, h); x.globalCompositeOperation = 'source-over';   /* review 7: the painted city IS the road strip, always in sight while he plays */
       var gg = x.createLinearGradient(0, h * 0.72, 0, h); gg.addColorStop(0, 'rgba(10,16,38,0)'); gg.addColorStop(1, 'rgba(10,16,38,0.85)'); x.fillStyle = gg; x.fillRect(0, h * 0.72, w, h * 0.28); }
     else {
@@ -461,7 +461,7 @@
     }
     x.globalAlpha = 1;
     var tvw = (small() ? 46 : 78) * 600 / 381, x0 = Math.max(tvw + 24, cl + cw2 * 0.06), x1 = V.cityC ? Math.min(w - 24, cl + cw2 * 0.93) : w - 40, pt = function (k0) { return [x0 + (x1 - x0) * k0 / (N - 1), h * 0.88 + Math.sin(k0 * 0.9) * h * 0.035]; };
-    x.lineCap = 'round'; x.lineJoin = 'round';
+    x.lineCap = 'round'; x.lineJoin = 'round'; x.globalAlpha = V.endOn ? 0 : 1;
     x.strokeStyle = 'rgba(255,214,140,0.2)'; x.lineWidth = 3; x.beginPath(); for (i = 0; i < N; i++) { q = pt(i); if (i) x.lineTo(q[0], q[1]); else x.moveTo(q[0], q[1]); } x.stroke();
     if (n > 0) { x.strokeStyle = 'rgba(255,214,140,0.9)'; x.lineWidth = 3; x.beginPath(); for (i = 0; i <= Math.min(n, N - 1); i++) { q = pt(i); if (i) x.lineTo(q[0], q[1]); else x.moveTo(q[0], q[1]); } x.stroke(); }
     for (i = 0; i < N; i++) { q = pt(i); x.fillStyle = i < n ? '#ffd98a' : 'rgba(255,214,140,0.3)'; x.beginPath(); x.arc(q[0], q[1], i < n ? 3.2 : 1.8, 0, 7); x.fill(); }
@@ -469,7 +469,7 @@
     var iq = pt(Math.min(10, N - 1)), lit = n >= 10;   /* the inn halfway and the gate at the end are the painting's own: they glow when the travellers reach them */
     if (lit) glowAt(iq[0], iq[1] - h * 0.25, h * 0.35, 0.4);
     if (lit && V.innT && tn - V.innT < 2.4) { var ir = (tn - V.innT) / 2.4; x.strokeStyle = 'rgba(255,214,140,' + (0.8 * (1 - ir)).toFixed(3) + ')'; x.lineWidth = 2.5; x.beginPath(); x.arc(iq[0], iq[1] - h * 0.25, 8 + ir * 34, 0, 7); x.stroke(); }
-    var gq = pt(N - 1); glowAt(gq[0], gq[1] - h * 0.3, h * 0.4, open ? 0.75 : 0.18);
+    x.globalAlpha = 1; var gq = pt(N - 1); glowAt(gq[0], gq[1] - h * 0.3, h * 0.4, open ? 0.75 : 0.18);
     if (open && V.gateT && tn - V.gateT < 3) { var gr = (tn - V.gateT) / 3; x.strokeStyle = 'rgba(255,224,160,' + (0.85 * (1 - gr)).toFixed(3) + ')'; x.lineWidth = 3; x.beginPath(); x.arc(gq[0], gq[1] - h * 0.3, 10 + gr * 60, 0, 7); x.stroke(); }
     t = performance.now() / 1000; var tgtI = Math.min(n, N - 1), k = V.reduce || (V.S && V.S.flat) || !V.stripT ? 1 : Math.min(1, (t - V.stripT) * 2.2); V.stripT = t;   /* its own clock: the flat version's stage clock stands still */ V.stripI = V.stripI == null ? tgtI : V.stripI + (tgtI - V.stripI) * k;
     var a = Math.floor(V.stripI), f = V.stripI - a, pa = pt(a), pb = pt(Math.min(N - 1, a + 1)), lx = pa[0] + (pb[0] - pa[0]) * f, ly = pa[1] + (pb[1] - pa[1]) * f, walk = Math.abs(tgtI - V.stripI) > 0.02 ? Math.sin((t || 0) * 14) * 1.5 : 0;
@@ -489,6 +489,7 @@
   function frame(dt, t) {
     if (!V || !V.S || !V.sp) return; var S = V.S, cam = S.camera, k = V.reduce ? 1 : Math.min(1, dt * 5.5), c = S.canvas;
     var dz = V.goal.az - V.look.az; while (dz > 180) dz -= 360; while (dz < -180) dz += 360;
+    if (V.moon) V.moon.visible = !(V.endOn && small());   /* review 10: no half moon at the phone's edge behind the end card */
     if (V.skyM) { V.skyM.visible = !!V.endOn || !V.it; if (V.pier) { V.pier.visible = !V.skyM.visible; V.mount.visible = !V.skyM.visible; } }   /* review 9: no scope stubs in front of the painted city */   /* review 7: while he plays the city is in the road strip; the whole skyline for the map and the end */
     V.look.az += dz * k; V.look.alt += (V.goal.alt - V.look.alt) * k; V.look.fov += (V.goal.fov - V.look.fov) * k;
     var cw = c.clientWidth || 800, ch = c.clientHeight || 600; V.look.cx = V.look.cx == null ? cw / 2 : V.look.cx + ((V.goal.cx == null ? cw / 2 : V.goal.cx) - V.look.cx) * k; V.look.cy = V.look.cy == null ? ch / 2 : V.look.cy + ((V.goal.cy == null ? ch / 2 : V.goal.cy) - V.look.cy) * k;
@@ -519,7 +520,7 @@
       if (nq) { if (nq[0] - nw < 6) ndx = 6 - (nq[0] - nw); else if (nq[0] + nw > innerWidth - 6) ndx = innerWidth - 6 - (nq[0] + nw); var stp = 2 * nh + 10, ups = [0, stp, -stp, 2 * stp, -2 * stp], upv = 0, sy = innerHeight - stripH(); for (var ui = 0; ui < ups.length; ui++) { var u0 = ups[ui], bx0 = [nq[0] - nw + ndx - 10, nq[0] + nw + ndx + 10, nq[1] - nh - u0 - 6, nq[1] + nh - u0 + 6]; if (bx0[3] > sy || bx0[2] < 74) continue; if (!taken.slice(1).some(function (q) { return bx0[0] < q[1] && bx0[1] > q[0] && bx0[2] < q[3] && bx0[3] > q[2]; })) { upv = u0; break; } }   /* review 7: two family names never print on each other, nor on the road */
         f.name.center.set(0.5 - ndx / (2 * nw), 0.5 - upv / (2 * nh)); V.nameOff[fk] = [ndx, -upv]; taken.push([nq[0] - nw + ndx, nq[0] + nw + ndx, nq[1] - nh - upv, nq[1] + nh - upv]); }   /* review 3: a family name never runs off the screen's edge */
       f.line.visible = !!(V.fl && V.fl.indexOf(fk) >= 0); });
-    cands.forEach(function (c) { taken.push([c.x - 6, c.x + 6, c.y - 6, c.y + 6]); }); if (V.endOn) cands = []; var lay = layLabels(cands, taken); V.labBox = {}; Object.keys(lay).forEach(function (k) { V.labBox[k] = lay[k].b; });
+    cands.forEach(function (c) { taken.push([c.x - 11, c.x + 11, c.y - 11, c.y + 11]); }); if (V.endOn) cands = []; var lay = layLabels(cands, taken); V.labBox = {}; Object.keys(lay).forEach(function (k) { V.labBox[k] = lay[k].b; });
     cands.forEach(function (c) { var r = lay[c.k]; if (!r) return; c.o.lb.visible = true; c.o.lb.center.set(0.5 - r.dx / c.w, r.bl ? 1 + c.g / c.h + r.lift : -c.g / c.h - r.lift); });
     (V.lamps || []).forEach(function (o) { var lit = !!(V.sel[o.L.id] || V.seq.indexOf(o.L.id) >= 0), bad = !lit && !!(V.wrong && V.wrong[o.L.id]), foc = V.tg0 && V.tg0.id === o.L.id, sz = (lit ? 58 : 40) * (0.92 + 0.08 * Math.sin(t * 3 + o.L.az)) * (foc ? 1.25 : 1);
       o.g.scale.set(sz * wpp, sz * wpp, 1); o.g.material.color.set(lit ? '#ffe08a' : bad ? '#ff6a5a' : '#ffffff'); var lp = o.L.lh || P; o.lb.center.set(0.5, 1.1); o.lb.scale.set(lp * wpp * o.lb.userData.ar * 1.5, lp * wpp * 1.5, 1); o.lb.material.opacity = lit ? 1 : bad ? 0.5 : 0.9; o.g.material.opacity = bad ? 0.6 : 1; });   /* review 7: the lamp he picked wrongly glows dim red */
@@ -554,7 +555,7 @@
     var k = (V.it.d || [])[0], a = String(V.it.a), now = V.S ? V.S.time || 0 : 0;
     if (V.mode === 'fam') { var one = FAM[t.id].stars.filter(function (q) { return up(BY[q], V.lv); });
       V.zoom = t.id; V.mode = 'star'; V.focus = 0; V.tg0 = null;
-      V.extra = one.length === 1 ? nearStars(t.id, 2) : [];   /* review 3: a family with one star also shows the nearest stars of other families, so the star step is a real choice */
+      V.extra = one.length === 1 && t.id !== 'fr' ? nearStars(t.id, 2) : [];   /* review 10: never 'day' or 'sky' beside a front letter */   /* review 3: a family with one star also shows the nearest stars of other families, so the star step is a real choice */
       sfx('tap'); frameView(); repaintFlat(); return; }
     if (V.mode === 'star') {
       if (t.id in PRE && FAM[BY[t.id].f] === FAM.fr && parts(a) && parts(a).pre.length > V.pre.length) {   /* a front letter: it joins the built answer, and the scope swings back out for the word */
@@ -685,7 +686,7 @@
         var P0 = parts(a), light = k === 'trace' ? a.split('|') : P0 ? P0.pre.concat([P0.base]) : []; V.light = light;
         if (r.ok) {
           light.forEach(function (x) { var o = V.sp && V.sp[x]; if (o) { o.lit = 1; o.flare = now; } V.sp2[x] = { lit: 1 }; });
-          V.bends = Math.min(ROAD.length, (r.stones || V.bends + 1)); if (V.bends >= 10 && !V.innT) V.innT = performance.now() / 1000; tale(V.bends); setTimeout(function () { if (V) lines(); }, 120); V.mode = ''; V.tg0 = null;
+          V.lastLit = (light.filter(function (x) { return BY[x]; }).slice(-1)[0]) || ''; V.bends = Math.min(ROAD.length, (r.stones || V.bends + 1)); if (V.bends >= 10 && !V.innT) V.innT = performance.now() / 1000; tale(V.bends); setTimeout(function () { if (V) lines(); }, 120); V.mode = ''; V.tg0 = null;
           var s0 = BY[light[light.length - 1]], it0 = V.it;
           setTimeout(function () { if (!V || V.it !== it0) return;   /* the camera moves just after the first frame, so the answer shows at once (B3) */
             V.holdTo = performance.now() + 450;   /* review 3: the camera stays still on the star he lit (no swing into an empty sky) */
