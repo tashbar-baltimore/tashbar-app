@@ -56,10 +56,13 @@ TLGAME.register({
   /* input: the core draws a number pad; input: 'choices' draws 2-4 big key tiles instead (G-E1W, 2026-12-03): choices(item) gives the words
      (the right one is always kept on the ring), a tap or the keys 1-4 is the answer, a miss says "You picked ..." and marks the right tile */
   input: 'choices', choices: function (item) { return ['were', 'where', 'wear']; },
+  keys: 'big',   /* optional (G-E4): the key tiles at 48 px (40 px on a phone), the B4 size; keep each tile's words short */
   show: function (item) { return { text: '7 × 8', say: '7 times 8' }; },   /* or { html: 'We {in} late.', say, long: true (a sentence: smaller, wraps), tag: 'Twin lock' }; html is the game's own escaped markup, {in} is where the answer goes */
   missSay: function (item) { return 'We were late.'; },   /* optional: what read-aloud says after a miss (default: "<say> is <answer>.") */
   words: { level: 'door', Level: 'Door', levels: 'doors', unit: 'lock', units: 'locks', Units: 'Locks', item: 'word', trail: 'tower', build: 'Open', builds: 'opens', built: 'opened', crossed: 'Door open!', higher: 'The tower wakes up!', rule: 'Each right key turns a lock. 20 locks open the door.', test: 'tower test', Test: 'Tower test', round: 'climb' },   /* optional: the game's own words on the core's screens (default: The Sky Bridges' bridge, stone, fact, trail; test/Test name the chapter test, default 'chapter test'; round names one play, default 'round': 'Next round', 'One more round') */
-  /* inputs per item (G-E4, 2026-12-03): inputFor(item) returns 'pad' | 'choices' | 'spot' | 'blocks' | 'build' | 'order' | 'world'.
+  /* inputs per item (G-E4, 2026-12-03): inputFor(item) returns 'pad' | 'choices' | 'spot' | 'multi' | 'blocks' | 'build' | 'order' | 'world'.
+     multi: like spot (spot(item) gives the words), but he taps EVERY word that needs a fix (a second tap lets it go) and presses Check (or
+     Enter); the answer is the tapped indices in order joined by ',' ('0,2'); a miss shows what he picked and rings every right word; no Clean key.
      spot: spot(item) gives the document's words; each word is a big tap target (40 px+) and a Clean key sits below; the answer is the word's
      index as a string, or 'ok' for Clean; a miss names the word he tapped and rings the right one. words.clean names the Clean key.
      blocks: blocks(item) gives up to 18 letter or mark blocks; he builds the answer (keyboard letters work too) and presses Check; the page
@@ -99,6 +102,7 @@ TLGAME.register({
     item: function (item) {},      /* a new item is up */
     answer: function (res) {},     /* res: { ok, item, ms, streak, stones, need, n (answers so far) } - make the world react within 100 ms */
     roundEnd: function (sum) {},   /* sum: { right, of, stars, medianMs, best, newBest, cents, qualified, mastered } */
+    finale: function (o, api) { return 1600; },   /* optional: the goal was just reached (o: { stones, need, mode, lv }); play your big moment (a door swings open) and return how many ms to show it, at most 2000. The round is saved meanwhile; the end card waits for it. Not called when he closes mid-round. */
     destroy: function () {}
   },
   follow: function (item) { return null; },   /* optional (G-E3, 2026-12-03): after a right answer in a round, the data of another item of the SAME level to come next (e.g. the same word in a new sentence); it arrives with item.follow = true; null for none */
@@ -111,6 +115,13 @@ TLGAME.register({
 TLGAME.open('sky', { from: 'lesson' | 'bucket' | 'pavilion' });
 ```
 The core draws the answer pad or tiles (button kit only), the question card, the How to do it button, the round's end card and the chapter map; your world draws everything behind them.
+
+## The Game Duel (row G-E8): your game in the Chavrusa Arena
+Two boys can duel on any level of your game that BOTH reached (`src/GameDuel.js`, design `docs/games/designs/G-E8.md`). **Your game joins in one hook** on its `GC_GAMES` entry:
+```js
+duel: function (lv, d) { return { q: '7 × 8 = ?', o: ['54', '63', '48'] }; }   /* the question in plain words and 2-3 WRONG answers; the Arena adds the right one from answer(), drops a wrong one equal to it, and shuffles */
+```
+Wrong answers must be real near misses, never the right answer, and (for numbers) spread on both sides of it so its place gives nothing away (`tests/lib/gameduel.js` checks every item of every level). A duel pays no money and changes nothing in his game: Arena points only. A game without `duel` is simply not offered in the Arena.
 
 ## My Kingdom (row G-META): every game is one island
 The map that ties every game together (`src/GameKingdom.js`, `src/GameKingdomUI.html`, design `docs/games/designs/G-META.md`). Each region of the Mountain Kingdom is a floating island; every level a boy MASTERS (the server's rule) lights a lantern on his game's island, and a chapter mastered raises its landmark. A region with no live game sleeps in mist, with no name.

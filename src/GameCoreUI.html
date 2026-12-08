@@ -99,6 +99,7 @@
       '#tlg .tlg-top .tlk-x{position:absolute;top:10px;right:12px}',
       '#tlg .tlg-say{position:absolute;top:10px;left:12px}',
       '#tlg .tlg-card{margin-top:clamp(8px,4vh,40px);background:rgba(255,255,255,.93);border-radius:24px;box-shadow:0 12px 40px rgba(20,40,80,.25);padding:16px 28px;min-width:min(420px,88vw);max-width:92vw;text-align:center;box-sizing:border-box;transition:transform .12s ease}',
+      '#tlg .tlg-ui.tlg-fin #tlg-card,#tlg .tlg-ui.tlg-fin .tlg-pad{opacity:0;transition:opacity .25s;pointer-events:none}' +
       '#tlg .tlg-q{font-size:min(clamp(44px,8vh,76px),11vw);font-weight:700;letter-spacing:1px;line-height:1.1;white-space:nowrap}',
       '#tlg .tlg-q .tlg-in{display:inline-block;min-width:1.6em;border-bottom:5px solid #e8b53a;color:#1d5fa8}#tlg .tlg-q .tlg-in.fix{color:#1f8a4c;border-color:#1f8a4c}#tlg .tlg-typed{font-size:17px;color:#7a6a6a}#tlg .tlg-typed s{color:#b33a3a}',
       '#tlg .tlg-sub{font-size:17px;color:#55657c;margin-top:4px;min-height:22px}',
@@ -110,8 +111,9 @@
       '#tlg .tlg-pad .tlk{min-height:clamp(52px,8vh,66px);font-size:28px;font-weight:700;margin:0;width:100%}',
       '#tlg .tlg-pad .tlg-wide{grid-column:span 3}',
       '#tlg .tlg-help{margin-top:10px}',
+      '#tlg .tlg-keys:not(.tlg-long)>.tlg-c:nth-child(odd):last-child{grid-column:1 / -1;justify-self:center;width:calc(50% - 5px)}' +
       '#tlg .tlg-keys{grid-template-columns:repeat(2,minmax(110px,150px))}#tlg .tlg-keys.tlg-long{grid-template-columns:minmax(200px,300px)}',
-      '#tlg .tlg-keys .tlk{font-size:clamp(20px,3.2vh,28px);white-space:normal;line-height:1.15;min-height:clamp(56px,9vh,74px)}#tlg .tlg-c{display:flex}#tlg .tlg-c>.tlk{flex:1}',
+      '#tlg .tlg-keys .tlk{font-size:clamp(20px,3.2vh,28px);white-space:normal;line-height:1.15;min-height:clamp(56px,9vh,74px)}#tlg .tlg-keys.tlg-big .tlk{font-size:clamp(40px,6.4vh,48px);line-height:1.05}#tlg .tlg-keys.tlg-big.tlg-long{grid-template-columns:minmax(240px,440px)}#tlg .tlg-c{display:flex}#tlg .tlg-c>.tlk{flex:1}',
       '#tlg .tlg-build{display:flex;flex-direction:column;gap:8px;grid-template-columns:none}#tlg .tlg-brow{display:flex;align-items:center;gap:8px}#tlg .tlg-blab{min-width:84px;font-weight:800;font-size:18px;line-height:1.1;text-align:right}#tlg .tlg-blab small{display:block;font-size:13px;font-weight:700;opacity:.7}',
       '#tlg .tlg-pegs{display:grid;grid-template-columns:repeat(10,44px);gap:4px}#tlg .tlg-pegs .tlk{min-width:0;min-height:44px;padding:0;justify-content:center}#tlg .tlg-pegs .tlk[aria-pressed=true]{box-shadow:0 0 0 3px #1f8a4c}#tlg .tlg-bgo{display:flex;justify-content:center}#tlg .tlg-c-in{opacity:.55}#tlg .tlg-turn{display:inline-block;min-width:1.4em;border-radius:50%;background:#1f8a4c;color:#fff;font-size:.8em}',
       '#tlg .tlg-line,#tlg .tlg-slide,#tlg .tlg-cents{display:flex;flex-direction:column;align-items:center;gap:10px;grid-template-columns:none}#tlg .tlg-lsvg{width:min(640px,88vw);height:auto}#tlg .tlg-lsvg.tall{width:auto;height:min(300px,36vh)}#tlg .tlg-lkeys{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#tlg .tlg-lkeys .tlk{flex:0 0 auto;width:auto;min-width:64px;min-height:48px;font-size:20px}',
@@ -121,7 +123,7 @@
       '#tlg .tlg-wkeys{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}#tlg .tlg-wkeys:focus-within{position:static;width:auto;height:auto;overflow:visible}',
       '#tlg .tlg-c-off>.tlk{opacity:1;color:#9aa3b2;background:#eef1f5;box-shadow:none}#tlg .tlg-c-right{border-radius:18px;box-shadow:0 0 0 4px #1f8a4c}',
       '#tlg .tlg-spot{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;max-width:900px}#tlg .tlg-spot .tlk{font-size:clamp(40px,6.4vh,52px);font-weight:700;min-height:0;padding:2px 10px;line-height:1.2;white-space:nowrap}',
-      '#tlg .tlg-spot .tlk.tlg-c-right{border-radius:14px;box-shadow:0 0 0 4px #1f8a4c}#tlg .tlg-blocks{grid-template-columns:repeat(6,minmax(52px,74px))}#tlg .tlg-blocks .tlk{font-size:clamp(40px,6vh,48px);text-transform:none;padding:0}#tlg .tlg-blocks .tlk-main{grid-column:span 2;font-size:22px}',
+      '#tlg .tlg-spot .tlk[aria-pressed="true"]{border-radius:14px;box-shadow:0 0 0 4px #2f6fb5}#tlg .tlg-spot .tlk.tlg-c-right{border-radius:14px;box-shadow:0 0 0 4px #1f8a4c}#tlg .tlg-blocks{grid-template-columns:repeat(6,minmax(52px,74px))}#tlg .tlg-blocks .tlk{font-size:clamp(40px,6.4vh,48px);text-transform:none;padding:0}#tlg .tlg-blocks .tlk-main{grid-column:span 2;font-size:22px}',
       '#tlg .tlg-q.long{font-size:clamp(22px,3.6vh,32px);white-space:normal;line-height:1.35;letter-spacing:0;font-weight:600;max-width:640px}#tlg .tlg-q.long .tlg-in{min-width:3em}#tlg .tlg-q mark{background:#ffe9a8;color:inherit;border-radius:6px;padding:0 4px}',
       '#tlg .tlg-tag{font-size:15px;font-weight:700;letter-spacing:1px;color:#8a5a12;text-transform:uppercase;margin-bottom:2px}',
       '#tlg .tlg-panel{margin:auto;background:rgba(255,255,255,.96);border-radius:26px;box-shadow:0 16px 50px rgba(20,40,80,.3);padding:22px 26px;width:min(560px,92vw);max-height:86vh;overflow:auto;box-sizing:border-box;text-align:center}',
@@ -173,7 +175,7 @@
      tiles always spell the answer; the arrow keys slide it) or 'cents' (he lays out coins: cents(item) gives { pre: '$7 and', coins: [{ name,
      value, pic }], max }; the tray shows only the cents he laid out; the answer is that number of cents; keys 1-4 add a coin, Backspace takes the
      last back) */
-  function inputOf(it) { var g = S && GAMES[S.id]; if (g && typeof g.inputFor === 'function') { try { var m = g.inputFor(it); if (m === 'spot' || m === 'blocks' || m === 'choices' || m === 'pad' || m === 'build' || m === 'order' || m === 'world' || m === 'fill' || m === 'step' || m === 'slide' || m === 'cents') return m; } catch (e) {} } return choicy() ? 'choices' : 'pad'; }
+  function inputOf(it) { var g = S && GAMES[S.id]; if (g && typeof g.inputFor === 'function') { try { var m = g.inputFor(it); if (m === 'spot' || m === 'multi' || m === 'blocks' || m === 'choices' || m === 'pad' || m === 'build' || m === 'order' || m === 'world' || m === 'fill' || m === 'step' || m === 'slide' || m === 'cents') return m; } catch (e) {} } return choicy() ? 'choices' : 'pad'; }
   function rightOf(lv, d) { var g = GAMES[S.id]; return String(g.answer(lvOf(lv), d)); }
   /* optional hooks a game may give (docs/games/CORE-API.md): mapTop(view) -> html or {html, say} at the top of the map screen; hud(round) ->
      html (button-kit pills) on the play screen's top bar; endLines(sum) -> plain lines on the round's end card. A hook that throws is skipped. */
@@ -189,7 +191,7 @@
       (k ? k.pill('now', title) : '') + (extra || '') + (k ? k.x('data-tlg="close"', '', 'Close the game') : '') + '</div>';
   }
   function moneyPill() { var t = S.view.today || {}; return K() ? K().pill('money', 'Games today ' + money(t.cents) + ' of ' + money(t.cap)) : ''; }
-  function paint(html) { var u = ui(); if (u) u.innerHTML = html; }
+  function paint(html) { var u = ui(); if (u) { u.classList.remove('tlg-fin'); u.innerHTML = html; } }
 
   /* ---------- screens ---------- */
   function intro() {
@@ -268,9 +270,10 @@
     if (R.input === 'slide') { try { R.slide = slideOf(GAMES[S.id].slide(R.item) || {}); } catch (e) { R.slide = null; } if (R.slide) R.typed = slideVal(R.slide); }
     if (R.input === 'cents') { try { R.coins = coinsOf(GAMES[S.id].cents(R.item) || {}); } catch (e) { R.coins = null; } }
     if (R.input === 'world') { try { R.world = (GAMES[S.id].targets(R.item) || []).slice(0, 9).map(function (t) { return t && typeof t === 'object' ? { v: String(t.v), name: String(t.name != null ? t.name : t.v) } : { v: String(t), name: String(t) }; }); } catch (e) { R.world = []; } }
+    R.multi = null; if (R.input === 'multi') R.multi = [];
     if (R.input === 'build') { try { R.build = (GAMES[S.id].build(R.item) || []).slice(0, 4).map(function (p) { return { name: String(p.name || ''), place: String(p.place || ''), value: Number(p.value) || 1, n: 0 }; }); } catch (e) { R.build = []; } }
     if (R.input === 'order') { try { R.order = (GAMES[S.id].order(R.item) || []).map(String).slice(0, 4); } catch (e) { R.order = []; } R.picked = []; }
-    if (R.input === 'spot') { try { R.spot = (GAMES[S.id].spot(R.item) || []).map(String); } catch (e) { R.spot = []; } }
+    if (R.input === 'spot' || R.input === 'multi') { try { R.spot = (GAMES[S.id].spot(R.item) || []).map(String); } catch (e) { R.spot = []; } }
     if (R.input === 'blocks') { try { R.blocks = (GAMES[S.id].blocks(R.item) || []).map(String).slice(0, 18); } catch (e) { R.blocks = []; } }
     R.choices = null; if (R.input === 'choices' && typeof GAMES[S.id].choices === 'function') { try { R.choices = (GAMES[S.id].choices(R.item) || []).map(String).slice(0, 4); } catch (e) { R.choices = []; } if (R.choices.indexOf(String(R.item.a)) < 0) { R.choices = R.choices.slice(0, 3); R.choices.splice(rnd(R.choices.length + 1), 0, String(R.item.a)); } }   /* the right key is always on the ring */
     S.screen = 'play'; drawPlay(); world('item', R.item);
@@ -287,7 +290,12 @@
       if (acc >= 0.8) { var med = median(oks.map(function (a) { return a.ms; }).filter(function (x) { return x >= 400; })); pace = k.pill('rank', (med / 1000).toFixed(1) + ' seconds a ' + w('item') + ((lvOf(R.lv) || {}).best ? ' · your best ' + ((lvOf(R.lv).best) / 1000).toFixed(1) : '')); }
     }
     var keys = '', pad, spotQ = '';
-    if (R.spot) {   /* SPOT (G-E4): every word is a big tap target in the card; the Clean key says the document has no mistake */
+    if (R.multi) {   /* MULTI (G-E4): he taps every word that needs a fix (a tap again lets it go), then Check; the answer is the indices joined by ',' */
+      var want = fix ? String(it.a).split(',') : [];
+      R.spot.forEach(function (wd, i) { spotQ += k.quiet(wd, 'data-tlg="m" data-m="' + i + '" aria-pressed="' + (R.multi.indexOf(i) >= 0 ? 'true' : 'false') + '"', fix && want.indexOf(String(i)) >= 0 ? 'tlg-c-right' : ''); });
+      spotQ = '<div class="tlg-spot" role="group" aria-label="Tap every word that needs a fix">' + spotQ + '</div>';
+      pad = '<div class="tlg-pad tlg-keys tlg-long" role="group">' + k.main(k.WORDS.check, 'data-tlg="m" data-m="ok"') + '</div>';
+    } else if (R.spot) {   /* SPOT (G-E4): every word is a big tap target in the card; the Clean key says the document has no mistake */
       R.spot.forEach(function (wd, i) { spotQ += k.quiet(wd, 'data-tlg="s" data-s="' + i + '"', fix && String(i) === String(it.a) ? 'tlg-c-right' : ''); });
       spotQ = '<div class="tlg-spot" role="group" aria-label="Tap the mistake">' + spotQ + '</div>';
       pad = '<div class="tlg-pad tlg-keys tlg-long" role="group"><div class="tlg-c' + (fix ? (String(it.a) === 'ok' ? ' tlg-c-right' : ' tlg-c-off') : '') + '">' + k.quiet(w('clean') || 'Clean: no mistake', 'data-tlg="s" data-s="ok"') + '</div></div>';
@@ -322,7 +330,7 @@
     } else if (R.choices) {   /* CHOICES (G-E1W): 2-4 big tiles from the button kit; a tap (or the keys 1-4) is the answer; no Check */
       var longC = R.choices.some(function (c) { return c.length > 14; });
       R.choices.forEach(function (c, i) { var st0 = fix ? (c === String(it.a) ? ' tlg-c-right' : ' tlg-c-off') : ''; keys += '<div class="tlg-c' + st0 + '">' + k.quiet(c, 'data-tlg="c" data-c="' + i + '" aria-keyshortcuts="' + (i + 1) + '"') + '</div>'; });
-      pad = '<div class="tlg-pad tlg-keys' + (longC ? ' tlg-long' : '') + '" role="group" aria-label="Choose one">' + keys + '</div>';
+      pad = '<div class="tlg-pad tlg-keys' + (longC ? ' tlg-long' : '') + (g.keys === 'big' ? ' tlg-big' : '') + '" role="group" aria-label="Choose one">' + keys + '</div>';   /* keys: 'big' (G-E4): tiles at 48 px (40 on a phone), B4 */
     } else {
       ['1', '2', '3', '4', '5', '6', '7', '8', '9'].forEach(function (d) { keys += k.quiet(d, 'data-tlg="k" data-k="' + d + '"'); });
       keys += k.quiet('⌫', 'data-tlg="k" data-k="del" aria-label="Delete"') + k.quiet('0', 'data-tlg="k" data-k="0"') + k.main(k.WORDS.check, 'data-tlg="k" data-k="ok"');
@@ -358,6 +366,12 @@
   function spotIt(i) {
     var R = S.round; if (!R || R.lock || S.screen !== 'play' || !R.spot) return;
     R.typed = String(i); R.shown = i === 'ok' ? (w('clean') || 'Clean') : (R.spot[Number(i)] || ''); submit();
+  }
+  function multiIt(i) {
+    var R = S.round; if (!R || R.lock || S.screen !== 'play' || !R.multi) return;
+    if (i === 'ok') { if (!R.multi.length) return; var sel = R.multi.slice().sort(function (a, b) { return a - b; }); R.typed = sel.join(','); R.shown = sel.map(function (j) { return R.spot[j]; }).join(' '); return submit(); }
+    var n = Number(i), at = R.multi.indexOf(n); if (at >= 0) R.multi.splice(at, 1); else R.multi.push(n);
+    var b = document.querySelector('#tlg [data-tlg="m"][data-m="' + n + '"]'); if (b) b.setAttribute('aria-pressed', at >= 0 ? 'false' : 'true'); sfx('type');
   }
   function block(i) {
     var R = S.round; if (!R || R.lock || S.screen !== 'play' || !R.blocks) return;
@@ -498,10 +512,17 @@
   }
   function endRound() {
     var R = S.round; S.screen = 'saving'; R.lock = true; clearTimeout(R.timer);
-    paint(top(GAMES[S.id].name) + '<div class="tlg-panel"><h2>Saving your ' + w('level') + '…</h2></div>');
+    var gw = GAMES[S.id].world, hold = 0, me = S;   /* finale: the world's own moment when the goal is reached (a door swings open), at most 2 s; the save runs meanwhile */
+    if (!S.closeAfter && gw && typeof gw.finale === 'function' && R.stones >= R.need) { try { hold = Math.max(0, Math.min(2000, Number(gw.finale({ stones: R.stones, need: R.need, mode: R.mode, lv: R.lv }, S.api)) || 0)); } catch (e) { hold = 0; } }
+    var t0 = Date.now(), after = function (fn) { var left = hold - (Date.now() - t0); if (left > 0) setTimeout(function () { if (S === me) fn(); }, left); else fn(); };
+    if (!hold) paint(top(GAMES[S.id].name) + '<div class="tlg-panel"><h2>Saving your ' + w('level') + '…</h2></div>');
+    else { try { var pp = document.querySelector('#tlg .tlg-top .tlk-prog'); if (pp) pp.textContent = w('Units') + ' ' + R.stones + ' of ' + R.need;
+        Array.prototype.forEach.call(document.querySelectorAll('#tlg .tlg-top .tlk-now'), function (pn) { if (/ in a row$/.test(pn.textContent) && R.streak >= 3) pn.textContent = R.streak + ' in a row'; });
+        var u0 = ui(); if (u0) u0.classList.add('tlg-fin'); } catch (e) {}   /* the finale: the bar shows the goal reached; the card and tiles step aside so the world's moment shows */
+      after(function () { if (S.screen === 'saving') paint(top(GAMES[S.id].name) + '<div class="tlg-panel"><h2>Saving your ' + w('level') + '…</h2></div>'); }); }
     var payload = { id: R.id, mode: R.mode, lv: R.lv, push: !!S.push, answers: R.answers.map(function (a) { return { lv: a.lv, d: a.d, g: a.g, ms: a.ms, h: a.h }; }) };
-    (S.preview ? Promise.resolve(previewResult(R)) : call('gcSave', tok(), st().id, S.id, payload)).then(function (res) { if (S) saved(res); }).catch(function (e) {
-      if (!S) return; if (S.closeAfter) { S.closeAfter = false; S.round = null; S.screen = 'closing'; return close(); }
+    (S.preview ? Promise.resolve(previewResult(R)) : call('gcSave', tok(), st().id, S.id, payload)).then(function (res) { if (S === me) after(function () { saved(res); }); }).catch(function (e) {
+      if (S !== me) return; if (S.closeAfter) { S.closeAfter = false; S.round = null; S.screen = 'closing'; return close(); }
       S.screen = 'error';
       paint(top(GAMES[S.id].name) + '<div class="tlg-panel"><h2>We could not save that round</h2><p>Your answers are still here. Check the internet and try again.</p><div class="tlg-acts">' + K().main(K().WORDS.tryAgain, 'data-tlg="retry"') + '</div></div>');
     });
@@ -571,7 +592,7 @@
   /* ---------- open and close ---------- */
   function close() {
     if (!S) return;
-    if (S.screen === 'saving') return;   /* saving: the game closes itself when the save comes back */
+    if (S.screen === 'saving') { S.closeAfter = true; return; }   /* saving: the game closes itself when the save comes back */
     if (S && S.round && S.round.answers.length && (S.screen === 'play' || S.screen === 'how')) { S.closeAfter = true; return endRound(); }   /* never throw away answers he already gave */
     try { var gw = GAMES[S.id].world; if (gw && gw.destroy) gw.destroy(S.api); } catch (e) {}
     document.removeEventListener('keydown', onKey, true);
@@ -584,6 +605,7 @@
     if (e.key === 'Escape') { e.preventDefault(); return close(); }
     if (S.screen !== 'play') return;
     if (S.round && S.round.blocks) { if (e.key === 'Enter') { e.preventDefault(); block('ok'); } else if (e.key === 'Backspace') { e.preventDefault(); block('del'); } else if (e.key.length === 1 && /[A-Za-z'\u2019.,!?\-\u2014]/.test(e.key)) { e.preventDefault(); block(e.key); } return; }
+    if (S.round && S.round.multi) { if (e.key === 'Enter') { e.preventDefault(); multiIt('ok'); } return; }
     if (S.round && S.round.spot) return;
     if (S.round && S.round.build) { var bi = /^Digit[1-4]$/.test(e.code || '') ? Number(e.code.slice(5)) - 1 : /^[1-4]$/.test(e.key) ? Number(e.key) - 1 : -1;
       if (bi >= 0) { e.preventDefault(); buildIt(bi, S.round.build[bi] ? S.round.build[bi].n + (e.shiftKey ? -1 : 1) : 0); }
@@ -612,6 +634,7 @@
     if (a === 'wt') return land(Number(b.getAttribute('data-wt')));
     if (a === 's') return spotIt(b.getAttribute('data-s'));
     if (a === 'b') return block(b.getAttribute('data-b'));
+    if (a === 'm') return multiIt(b.getAttribute('data-m'));
     if (a === 'bd') return buildIt(b.getAttribute('data-bd'), Number(b.getAttribute('data-bn')));
     if (a === 'o') return orderIt(b.getAttribute('data-o'));
     if (a === 'ln') { var lv0 = b.getAttribute('data-ln'); return lineIt(lv0 === 'ok' ? 'ok' : Number(lv0)); }
