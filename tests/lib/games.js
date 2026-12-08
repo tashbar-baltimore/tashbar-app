@@ -289,10 +289,10 @@ async function page(pg) {
         if (golds() !== 1) bad('the end card has exactly one gold button (got ' + golds() + ')');
         tap('[data-tlg="close"]'); await sleep(100); if (Q('#tlg')) bad('Close must close the game');
         if (TLGAME.sounds().want || TLGAME.sounds().music) bad('sounds: closing the game stops its music (got ' + JSON.stringify(TLGAME.sounds()) + ')');
-        /* 3b. the optional hooks a game may give (docs/games/CORE-API.md): mapTop on the map, hud on the play bar, endLines on the end card */
+        /* 3b. the optional hooks a game may give (docs/games/CORE-API.md): mapTop on the map, hud on the play bar, endLines on the end card, the world's finale before it */
         if (innerWidth > 1000) {
           TLGAME.register({ id: 'hooktest', name: 'Hook test', answer: (lv, d) => d[0] + d[1], show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }),
-            mapTop: v => ({ html: '<div id="hk-top">' + v.levels.length + '</div>', say: 'Hook say.' }), hud: Rr => '<span id="hk-hud">' + Rr.stones + '</span>', endLines: sm => ['Hook line ' + sm.stones + ' of ' + sm.need], world: {} });
+            mapTop: v => ({ html: '<div id="hk-top">' + v.levels.length + '</div>', say: 'Hook say.' }), hud: Rr => '<span id="hk-hud">' + Rr.stones + '</span>', endLines: sm => ['Hook line ' + sm.stones + ' of ' + sm.need], world: { finale: o => { window.__fin = { at: Date.now(), o: o }; setTimeout(() => { window.__finBar = (Q('#tlg .tlg-top .tlk-prog') || {}).textContent || ''; window.__finTop = ((Q('#tlg .tlg-top .tlk-now') || {}).textContent || ''); const cd = Q('#tlg #tlg-card'); window.__finCard = cd ? getComputedStyle(cd).opacity : 'none'; }, 400); return 900; } } });
           TLGAME.open('hooktest', { from: 'test' });
           if (!(await waitFor(() => Q('#tlg [data-tlg="play"]')))) bad('hooks: the map did not open');
           else {
@@ -301,6 +301,12 @@ async function page(pg) {
             if (!Q('#tlg .tlg-top #hk-hud')) bad('hooks: hud must draw on the play screen\'s top bar');
             let g2 = 0; while (TLGAME.state() && TLGAME.state().round && g2++ < 60) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R2 = TLGAME.state().round; if (!R2) break; typeAns(R2.item.a); await sleep(300); }
             if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000)) || !/Hook line 20 of 20/.test((Q('#tlg .tlg-panel') || {}).innerText || '')) bad('hooks: endLines must add its lines to the end card');
+            const fin = window.__fin, endAt = Date.now(); window.__fin = null;   /* finale: the world's big moment shows before the end card */
+            if (!fin || !fin.o || fin.o.stones !== 20 || fin.o.need !== 20) bad('hooks: finale must be called once the goal is reached, with { stones, need } (got ' + JSON.stringify(fin && fin.o) + ')');
+            else if (/ in a row$/i.test(window.__finTop)) bad('hooks: during the finale the title pill must keep its title (got "' + window.__finTop + '")');
+            else if (window.__finCard !== '0' && window.__finCard !== 'none') bad('hooks: during the finale the question card must step aside (opacity ' + window.__finCard + ')');
+            else if (!/20 of 20/.test(window.__finBar || '')) bad('hooks: during the finale the top bar must show the goal reached (got "' + window.__finBar + '")');
+            else if (endAt - fin.at < 800) bad('hooks: the end card must wait for the world\'s finale (900 ms asked, came after ' + (endAt - fin.at) + ' ms)');
           }
           TLGAME.close(); await sleep(100);
           /* 3b1. reviewOk (G-E3): a game decides which earlier levels mix in as review and as the easier items after two misses */
@@ -333,6 +339,10 @@ async function page(pg) {
             const mapTxt = Q('#tlg .tlg-panel').innerText;
             if (!/^Open: /.test(Q('#tlg [data-tlg="play"]').textContent.trim()) || /bridge|stone/i.test(mapTxt) || !/20 locks open the door/.test(mapTxt)) bad('choices: the map must use the game\'s own words (got "' + mapTxt.replace(/\s+/g, ' ').slice(0, 160) + '")');
             tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+            { const pd = Q('#tlg .tlg-keys'), cs = pd ? pd.querySelectorAll('.tlg-c') : [];   /* 3 short tiles in two columns: the third sits centred, never beside an empty cell */
+              if (pd && cs.length === 3) { pd.classList.remove('tlg-long'); const a0 = pd.getBoundingClientRect(), a3 = cs[2].getBoundingClientRect(), mid = (a0.left + a0.right) / 2, m3 = (a3.left + a3.right) / 2;
+                if (Math.abs(mid - m3) > 4 || a3.width < 40) bad('choices: with 3 tiles in two columns the third must sit centred (pad middle ' + Math.round(mid) + ', tile middle ' + Math.round(m3) + ')');
+                pd.classList.add('tlg-long'); } else bad('choices: expected 3 key tiles'); }
             const tiles = document.querySelectorAll('#tlg .tlg-keys [data-tlg="c"]').length;
             if (tiles !== 3 || Q('#tlg [data-tlg="k"]')) bad('choices: the play screen shows the 3 key tiles and no number pad (got ' + tiles + ' tiles)');
             if (!Q('#tlg .tlg-q.long b') || !Q('#tlg .tlg-tag') || !/Locks 0 of 20/.test(Q('#tlg .tlg-top').innerText)) bad('choices: the card draws the game\'s html, its tag, and "Locks 0 of 20"');

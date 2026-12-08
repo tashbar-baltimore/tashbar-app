@@ -99,6 +99,7 @@ TLGAME.register({
     item: function (item) {},      /* a new item is up */
     answer: function (res) {},     /* res: { ok, item, ms, streak, stones, need, n (answers so far) } - make the world react within 100 ms */
     roundEnd: function (sum) {},   /* sum: { right, of, stars, medianMs, best, newBest, cents, qualified, mastered } */
+    finale: function (o, api) { return 1600; },   /* optional: the goal was just reached (o: { stones, need, mode, lv }); play your big moment (a door swings open) and return how many ms to show it, at most 2000. The round is saved meanwhile; the end card waits for it. Not called when he closes mid-round. */
     destroy: function () {}
   },
   follow: function (item) { return null; },   /* optional (G-E3, 2026-12-03): after a right answer in a round, the data of another item of the SAME level to come next (e.g. the same word in a new sentence); it arrives with item.follow = true; null for none */
@@ -111,6 +112,13 @@ TLGAME.register({
 TLGAME.open('sky', { from: 'lesson' | 'bucket' | 'pavilion' });
 ```
 The core draws the answer pad or tiles (button kit only), the question card, the How to do it button, the round's end card and the chapter map; your world draws everything behind them.
+
+## The Game Duel (row G-E8): your game in the Chavrusa Arena
+Two boys can duel on any level of your game that BOTH reached (`src/GameDuel.js`, design `docs/games/designs/G-E8.md`). **Your game joins in one hook** on its `GC_GAMES` entry:
+```js
+duel: function (lv, d) { return { q: '7 × 8 = ?', o: ['54', '63', '48'] }; }   /* the question in plain words and 2-3 WRONG answers; the Arena adds the right one from answer(), drops a wrong one equal to it, and shuffles */
+```
+Wrong answers must be real near misses, never the right answer, and (for numbers) spread on both sides of it so its place gives nothing away (`tests/lib/gameduel.js` checks every item of every level). A duel pays no money and changes nothing in his game: Arena points only. A game without `duel` is simply not offered in the Arena.
 
 ## My Kingdom (row G-META): every game is one island
 The map that ties every game together (`src/GameKingdom.js`, `src/GameKingdomUI.html`, design `docs/games/designs/G-META.md`). Each region of the Mountain Kingdom is a floating island; every level a boy MASTERS (the server's rule) lights a lantern on his game's island, and a chapter mastered raises its landmark. A region with no live game sleeps in mist, with no name.

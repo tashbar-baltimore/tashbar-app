@@ -344,6 +344,7 @@ async function staffTests(browser) {
   /* BONUS TESTS (HoS 2026-12-01, src/BonusTests.js): $5 for taking a Level Check or a unit check, paid once by the server */
   try { const bt = require('./lib/bonustests.js').server(); bt.fails.forEach(fail); bt.oks.forEach(ok); } catch (e) { fail('bonus tests (server) crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   try { const gm = require('./lib/games.js').server(); gm.fails.forEach(fail); gm.oks.forEach(ok); } catch (e) { fail('games (server) crashed: ' + String(e && e.stack || e).slice(0, 300)); }
+  try { const gd = require('./lib/gameduel.js').server(); gd.fails.forEach(fail); gd.oks.forEach(ok); } catch (e) { fail('game duel (server) crashed: ' + String(e && e.stack || e).slice(0, 300)); }   /* THE GAME DUEL (Games G-E8) */
   try { const gt = require('./lib/gametower.js').server(); gt.fails.forEach(fail); gt.oks.forEach(ok); } catch (e) { fail('word tower (server) crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   try { const gg = require('./lib/gamegarden.js').server(); gg.fails.forEach(fail); gg.oks.forEach(ok); } catch (e) { fail('sky garden (server) crashed: ' + String(e && e.stack || e).slice(0, 300)); }   /* THE SKY GARDEN (Games G-E7): answers by the sun's geometry, the lesson's items mapped, voice lines */
   try { const gk = require('./lib/gamecheck.js').server(); gk.fails.forEach(fail); gk.oks.forEach(ok); } catch (e) { fail('game checks (server) crashed: ' + String(e && e.stack || e).slice(0, 300)); }   /* THE GAME CHECKS for every game (Games G-KIT, gate 0 d) */
