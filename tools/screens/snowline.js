@@ -31,7 +31,7 @@ function setup(o) {
 }
 (async () => {
   const V0 = view(), lines = [];
-  for (const [w, h, nm] of ONLY.length ? [[1366, 768, 'cb']] : [[1366, 768, 'cb'], [390, 844, 'ph']]) {
+  for (const [w, h, nm] of ONLY.length ? (process.env.PHONE ? [[390, 844, 'ph']] : [[1366, 768, 'cb']]) : [[1366, 768, 'cb'], [390, 844, 'ph']]) {
     const { browser, pg, errs } = await S.kidPage({ width: w, height: h, scale: Number(process.env.SCALE || 2), pics: true, video: nm === 'cb' ? OUT : null });
     await pg.route('**/vendor/three/**', r => { const f = path.join(__dirname, '..', '..', 'web', 'vendor', 'three', path.basename(new URL(r.request().url()).pathname)); return fs.existsSync(f) ? r.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(f) }) : r.abort(); });   /* the kit's three.js, as the site serves it */
     const shot = async (n) => { await pg.waitForTimeout(450); const f = path.join(OUT, nm + '-' + n + '.png'); await pg.screenshot({ path: f }); lines.push(nm + ' ' + n); };

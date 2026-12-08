@@ -255,7 +255,7 @@
     if (sc.fog && mood !== 'night') sc.fog.color.set(mood === 'day' ? '#dde7f2' : mood === 'gold' ? '#ece6e4' : '#c9c6dc');   /* cold mountain air: far peaks read as snow, not sand */
     sc.traverse(function (o) { if (o.isHemisphereLight) { o.groundColor.set(mood === 'night' ? '#4a5470' : '#9aa8c0'); if (mood === 'gold') o.color.set('#c4d2ea'); if (mood === 'dusk') o.color.set('#a9b8d8'); } if (o.isDirectionalLight && mood === 'gold') o.color.set('#ffe9cc'); if (o.isDirectionalLight && mood === 'dusk') o.color.set('#ffd2b8'); });   /* dusk: the sky stays warm, the snow stays pale blue (never purple) */   /* snow throws back cool light, not brown earth; low sun warms it a little, never to sand */
     if (mood === 'gold' && g.material && g.material.color) g.material.color.set('#e4ecf8');
-    cam.position.set(0, 3.2, 9); cam.lookAt(0, 1.4, -12);
+    cam.position.set(0, 3.2, cam.aspect > 1.2 ? 9 : 7.8);   /* a phone: a step closer, so the gates fill the screen */ cam.lookAt(0, 1.4, -12);
     /* the scenery: shared shapes and painted materials, made once; every scene streams rows of them up the slope */
     var TIERS = [[[0, 0.9], [1.6, 0.8], [0.35, 2.0], [1.25, 1.8], [0.25, 3.0], [0.85, 2.8], [0, 4.4]], [[0, 0.8], [1.75, 0.7], [0.4, 1.7], [1.4, 1.55], [0.3, 2.6], [1.0, 2.45], [0.2, 3.4], [0.6, 3.3], [0, 4.4]],
       [[0, 1.0], [1.45, 0.95], [0.3, 2.2], [1.15, 2.0], [0.2, 3.2], [0.7, 3.05], [0, 4.4]]].map(function (t) { return t.map(function (q) { return new T.Vector2(q[0], q[1]); }); });
@@ -320,14 +320,14 @@
       var i = -1; P3.gates.forEach(function (q, j) { var o = hit.object; while (o) { if (o === q.g) i = j; o = o.parent; } }); if (i < 0) return;
       land(P3.gates[i].c); });   /* a new mood rebuilds the world after the item came: its gates come now, never a slope with nothing to carve through */
   }
-  function spacing() { var st = P3.st, cam = st.camera, wide = cam.aspect > 1.2, half = Math.tan(cam.fov * Math.PI / 360) * 15 * cam.aspect * (wide ? 0.75 : 0.86); return Math.max(1.8, Math.min(4.2, half * 0.6)); }
+  function spacing() { var st = P3.st, cam = st.camera, wide = cam.aspect > 1.2, half = Math.tan(cam.fov * Math.PI / 360) * (wide ? 15 : 12.5) * cam.aspect * (wide ? 0.75 : 0.9); return Math.max(1.8, Math.min(4.2, half * 0.6)); }
   /* the slope sits below the question card, in the middle (the gates are the answer: no tile panel takes a side) */
-  function frameView(cam, cv) { var w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; var wide = w / h > 1.2, ox = 0, oy = -Math.round(h * (wide ? 0.1 : 0.04));
+  function frameView(cam, cv) { var w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; var wide = w / h > 1.2, ox = 0, oy = -Math.round(h * (wide ? 0.1 : 0.13));
     if (!cam.view || cam.view.fullWidth !== w || cam.view.fullHeight !== h || cam.view.offsetX !== ox || cam.view.offsetY !== oy) cam.setViewOffset(w, h, ox, oy, w, h); }
   function gates3d(it) {
     if (!P3) return; var st = P3.st, T = st.THREE, R = (window.TLGAME.state() || {}).round, ch = gateWords();
     clearGates(); P3.tx = 0;   /* he steers back to the middle as the new gates come */
-    var gap = spacing(), w = Math.min(3.4, gap * (P3.st.camera.aspect > 1.2 ? 0.9 : 0.66)), n = ch.length, most = Math.max.apply(null, ch.map(function (c) { return String(c).length; }).concat([1])), ph = w * Math.max(0.38, Math.min(0.5, 2.1 / most));   /* every sign the same height, made for the longest word: one letter size on all of them */   /* portrait: narrower plates, a gap between gates and to the screen edge */
+    var gap = spacing(), w = Math.min(3.4, gap * (P3.st.camera.aspect > 1.2 ? 0.9 : 0.78)), n = ch.length, most = Math.max.apply(null, ch.map(function (c) { return String(c).length; }).concat([1])), ph = w * Math.max(0.38, Math.min(0.5, 2.1 / most));   /* every sign the same height, made for the longest word: one letter size on all of them */   /* portrait: narrower plates, a gap between gates and to the screen edge */
     ch.forEach(function (c, i) {
       var grp = new T.Group(), x = (i - (n - 1) / 2) * gap;
       var plate = st.plate(String(c), { w: w, h: ph, tex: 'plaster', font: "'Inter','Trebuchet MS',sans-serif" }); plate.position.y = 2.3; grp.add(plate);
@@ -379,7 +379,7 @@
     P3.poles.forEach(function (p) { p.position.z += dz; });
     P3.gates.forEach(function (q) { if (q.hinge && q.hinge.userData.open) q.hinge.rotation.y += (-1.7 - q.hinge.rotation.y) * Math.min(1, dt * 5); if (q.ledge && q.ledge.userData.cut) q.ledge.position.y += (-0.42 - q.ledge.position.y) * Math.min(1, dt * 6); if (q.lip && q.lip.userData.fall) { q.lip.position.y -= dt * 2.5; q.lip.rotation.x += dt * 1.5; if (q.lip.position.y < -1.2) q.lip.visible = false; } });   /* the fence door swings open */
     if (P3.state === 'come') { var f = V.reduce ? 1 : Math.min(1, (performance.now() - P3.come) / 2500), e = 1 - Math.pow(1 - f, 3);   /* on the clock, not the frame count: the gates are close and big within 2.5 s on any machine */
-      var lit = Math.max(0, Math.min(1, (e - 0.6) / 0.3)); P3.gates.forEach(function (q) { q.g.position.z = -70 + 64 * e; if (q.lamp) { q.plate.material.emissiveIntensity = 0.03 + 0.72 * lit; q.plate.material.color.setRGB(0.16 + 0.84 * lit, 0.2 + 0.8 * lit, 0.31 + 0.69 * lit); q.lamp.material.opacity = 0.45 * lit; } });
+      var lit = Math.max(0, Math.min(1, (e - 0.6) / 0.3)); P3.gates.forEach(function (q) { q.g.position.z = -70 + (P3.st.camera.aspect > 1.2 ? 64 : 66.5) * e;   /* a phone: the gates stop closer, so the signs read big */ if (q.lamp) { q.plate.material.emissiveIntensity = 0.03 + 0.72 * lit; q.plate.material.color.setRGB(0.16 + 0.84 * lit, 0.2 + 0.8 * lit, 0.31 + 0.69 * lit); q.lamp.material.opacity = 0.45 * lit; } });
       if (lit > 0 && !P3.litOnce && P3.gates.some(function (q) { return q.lamp; })) { P3.litOnce = true; try { SNOW.light(); } catch (er) {} } if (f >= 1) P3.state = 'wait'; }
     else if (P3.state === 'pass') { P3.gates.forEach(function (q) { q.g.position.z += dz; }); if (P3.gates.length && P3.gates[0].g.position.z > 14) { clearGates(); P3.state = 'idle'; } }
     else if (P3.state === 'wait' && !V.reduce) P3.gates.forEach(function (q, i) { q.g.position.y = Math.sin(P3.t * 2 + i) * 0.04; if (q.g.position.z < -3.5) q.g.position.z += dz * 0.1; });   /* the gates creep closer as he glides, never past him */
