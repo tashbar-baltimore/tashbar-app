@@ -377,7 +377,7 @@
     var f = fitAll(items, half); if (!f.fit) return false; var done = [];
     return list.slice().sort(function (p, q) { return FAM[p].az - FAM[q].az; }).every(function (k) { var F = FAM[k], w = boxW(skyName(k), P), h = P * 1.5;
       function box(top) { var X = f.un(F.az) * f.cosA * f.k, Y = -(top ? nameTop(F) : nameBelow(F)) * f.k; return [X - w / 2, X + w / 2, Y - h / 2, Y + h / 2]; }
-      function hits(b) { return done.some(function (d) { return b[0] < d[1] + 8 && b[1] > d[0] - 8 && b[2] < d[3] + 6 && b[3] > d[2] - 6; }); }
+      function hits(b) { return done.some(function (d) { return b[0] < d[1] + 18 && b[1] > d[0] - 18 && b[2] < d[3] + 10 && b[3] > d[2] - 10; });   /* review 6: family names never touch */ }
       var b = box(false); if (hits(b)) b = box(true); if (hits(b)) return false; done.push(b); return true; });
   }
   function placeNames() {
@@ -465,10 +465,10 @@
     Object.keys(V.sp).forEach(function (key) {
       var o = V.sp[key], s = o.s, isUp = up(s, lv), inF = V.fl && V.fl.indexOf(s.f) >= 0, tgt = !!on[key] || (V.mode === 'fam' && on[s.f]);
       var fl = Math.max(0, 1 - (t - o.flare) / 0.9), dm = Math.max(0, 1 - (t - o.dim) / 1.8), tw = 0.88 + 0.12 * Math.sin(t * 2.1 + s.az), focus = V.mode !== 'fam' && V.tg0 && V.tg0.id === key, shown0 = V.mode === 'shown' && V.light && V.light.indexOf(key) >= 0;
-      var size = (isUp ? (o.lit || shown0 ? 46 * (shown0 ? 1 + 0.15 * Math.sin(t * 7) : 1) : tgt ? (V.mode === 'fam' ? 26 : 40) : inF ? 20 : 12) : 6) * (1 + fl * 2.6) * tw;   /* review 6: a right answer flares big */
+      var size = (isUp ? (o.lit || shown0 ? 46 * (shown0 ? 1 + 0.15 * Math.sin(t * 7) : 1) : tgt ? (V.mode === 'fam' ? 26 : 40) : inF ? 20 : 12) : 6) * (1 + fl * 2.2) * tw;   /* review 6: a right answer flares big */
       o.g.scale.set(size * wpp, size * wpp, 1); o.g.material.opacity = isUp ? (dm ? 0.45 : 1) : 0.3;
       o.g.material.color.set(dm ? '#ff8f80' : o.lit ? '#ffd76a' : '#e6ecff');
-      var rs = (focus || shown0 ? 70 : fl ? 60 + fl * 110 : 0); o.ring.material.opacity = focus || shown0 ? 0.9 : fl * 0.9; o.ring.scale.set(rs * wpp, rs * wpp, 1);
+      var rs = (focus || shown0 ? 70 : fl ? 56 + fl * 80 : 0); o.ring.material.opacity = focus || shown0 ? 0.9 : fl * 0.9; o.ring.scale.set(rs * wpp, rs * wpp, 1);
       var shownS = shown0, named = isUp && V.mode !== 'lamps' && !under(o) && !(V.mode === 'star' && !inZ(s)) && (shownS || (V.mode === 'shown' && s.f === V.zoom) || (V.mode === 'star' && inZ(s) && !V.hideNames) || V.mode === 'trace' && inF || (o.lit && V.mode !== 'fam' && V.mode !== 'shown') || (fl > 0 && !V.hideNames) || (dm > 0));
       var lh = ((V.mode === 'star' || V.mode === 'trace') && tgt) || shownS ? P : 26, q = named && scr(s.az, s.alt);
       o.lb.visible = false; o.lb.scale.set(lh * wpp * o.lb.userData.ar * 1.5, lh * wpp * 1.5, 1);
