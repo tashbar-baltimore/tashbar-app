@@ -90,7 +90,7 @@
   function show(it) {
     var op = opOf(it.lv), d = it.d, n = Number(d[0]);
     if (op === 'build') {
-      if (d[1]) return { html: '<span class="tly-ear" aria-label="Listen to the order">Listen: build what you hear</span>{in}', say: 'Build ' + words(n) + '.', tag: 'Spoken order', long: true };
+      if (d[1]) return { html: '<span class="tly-ear" aria-label="Listen to the order">Listen!</span>{in}', say: 'Build ' + words(n) + '.', tag: 'Spoken order: build what you hear' };
       return { html: 'Build <b>' + n + '</b>{in}', say: 'Build ' + words(n) + '.', tag: 'Order' };
     }
     if (op === 'place') return { html: placeWords(d, !!d[3]) + ' = {in}', say: 'Write the number for ' + placeWords(d, !!d[3]) + '.', tag: 'Write the slip', long: true };

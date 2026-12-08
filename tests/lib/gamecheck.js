@@ -136,6 +136,8 @@ async function page(pg) {
               const ta = performance.now();
               if (world) TLGAME.pick(miss ? right + ' (not this one)' : right);
               else if (Rr.choices) { let i = Rr.choices.indexOf(right); if (miss) i = Rr.choices.findIndex(c => String(c) !== right); const k = Q('#tlg [data-tlg="c"][data-c="' + i + '"]'); if (k) k.click(); }
+              else if (Rr.build && Rr.build.length) { const v = Number(right) + (miss ? 1 : 0); Rr.build.forEach((p, i) => { const k = Q('#tlg [data-tlg="bd"][data-bd="' + i + '"][data-bn="' + (Math.floor(v / p.value) % 10) + '"]'); if (k) k.click(); }); const okb = Q('#tlg [data-tlg="bd"][data-bd="ok"]'); if (okb) okb.click(); }   /* a build game (input 'build'): he sets each place's pegs, then Check */
+              else if (Rr.order && Rr.order.length) { const want = right.split(/,\s*/), idx = want.map(x => Rr.order.indexOf(x)); if (miss) idx.reverse(); idx.forEach(i => { const k = Q('#tlg [data-tlg="o"][data-o="' + i + '"]'); if (k) k.click(); }); }   /* an order game: he taps the items in order */
               else { const ans = miss ? (isNaN(Number(right)) ? right + 'x' : String(Number(right) + 1)) : right; for (const ch of ans) { const k = Q('#tlg [data-tlg="k"][data-k="' + ch + '"]'); if (k) k.click(); } const okb = Q('#tlg [data-tlg="k"][data-k="ok"]'); if (okb) okb.click(); }
               await sleep(120); mo.disconnect(); m.fb = Math.max(m.fb, mut ? mut - ta : 999);
               const prevIt = Rr.item;   /* the same item can come back (a missed one does), so wait for a NEW item object, not a different one */

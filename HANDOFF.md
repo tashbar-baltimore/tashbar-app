@@ -43,6 +43,7 @@ DECIDED
 - Gate 2 sample built standalone before G-KIT lands (full speed rule): the look and the feel can be judged now; it moves onto the kit's director and world when the kit is on main. Controls: pegs 0-9 per place in a compact panel at the bottom; the picture's centre is lifted above it (camera view offset).
 - B4 one right load until a several-answer tile input exists; L03.01 mastered by C1-C2; chapter 8 GEO rungs evidence only.
 
+OPEN (kit, 2026-12-08): the kit check B4 wants the answer target at 48 px (1366) / 40 px (390), but the core's choice tiles are clamp(20px,3.2vh,28px) (GameCoreUI.html .tlg-keys .tlk), so every choices level fails B4 (tower is in gamecheck-baseline.json for it). The yard can't fix this without changing the core: the kit owner (G-KIT-2, PR 1322) decides the tile size. Everything else in the kit check passes for the yard (dead 0.35 s, 32 answers/min, feedback 35 ms, read-aloud 18/18). gamecheck.js now plays build and order rounds too.
 OPEN
 - The answer clock after the voice lead is the kit's voice job (G-KIT part c, another session, active): not built here, to avoid a clash.
 - tests/lib/gameyard.js is not yet in tests/run.js: register it in the same pull request as the page (gate 3).
