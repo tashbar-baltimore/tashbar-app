@@ -16,8 +16,9 @@
   function rnd(n) { return Math.floor(Math.random() * n); }
   var TR = { ppt: ['Person', 'Place', 'Thing'], pos2: ['Noun', 'Verb'], num: ['One', 'Many'], pos3: ['Noun', 'Verb', 'Describing'], time: ['Past', 'Present', 'Future'],
     grp: ['One thing', 'Group'], adv: ['What kind', 'How'], abs: ['Thing', 'Idea'], fix: ['Right', 'Mistake'], pos4: ['Noun', 'Verb', 'Describing', 'Adverb'] };
-  var PAIR = { agr: 1, form: 1 }, POS = { pos2: 2, pos3: 3, pos4: 4 };
-  function pairOf(it) { var d = it.d; if (it.op === 'agr') { var o = ['is', 'was', 'has'], m = ['are', 'were', 'have'], k = o.indexOf(d[1]) >= 0 ? o.indexOf(d[1]) : m.indexOf(d[1]); return k < 0 ? [d[1], d[3]] : [o[k], m[k]]; }
+  var PAIR = { agr: 1, form: 1, find: 1 }, POS = { pos2: 2, pos3: 3, pos4: 4 };
+  function pairOf(it) { var d = it.d; if (it.op === 'find') { var ws = words(d[0]).map(function (x) { return x.toLowerCase(); }); return ws.indexOf(String(d[1]).toLowerCase()) < ws.indexOf(String(d[3]).toLowerCase()) ? [d[1], d[3]] : [d[3], d[1]]; }   /* find it: the two words in sentence order */
+    if (it.op === 'agr') { var o = ['is', 'was', 'has'], m = ['are', 'were', 'have'], k = o.indexOf(d[1]) >= 0 ? o.indexOf(d[1]) : m.indexOf(d[1]); return k < 0 ? [d[1], d[3]] : [o[k], m[k]]; }
     return /ly$/.test(d[1]) ? [d[3], d[1]] : [d[1], d[3]]; }   /* one-group verb or describing word first, many verb or -ly word second */
   var COL = { Noun: '#2f6fd0', Verb: '#e0662f', Describing: '#2f9e57', Past: '#7a5ad0', Present: '#d9891f', Future: '#1f97a6', Person: '#2f6fd0', Place: '#2f9e57', Thing: '#b0702a',
     One: '#2f6fd0', Many: '#7a5ad0', 'One thing': '#2f6fd0', Group: '#2f9e57', 'What kind': '#2f9e57', How: '#d9891f', Idea: '#7a5ad0', Right: '#2f9e57', Mistake: '#b0413e', Adverb: '#d9891f' };
@@ -40,9 +41,10 @@
 
   /* ---------- the car on the card ---------- */
   var TAG = { ppt: 'A person, a place or a thing?', pos2: 'Noun or verb?', num: 'One or many?', pos3: 'Noun, verb or describing?', J: 'Two jobs: read the whole car', time: 'When does it happen?',
-    grp: 'One thing, or a group?', adv: 'What kind, or how?', abs: 'A thing, or an idea?', fix: 'The right past, or a mistake?', agr: 'One group, or many?', form: 'What kind, or how?' };
+    grp: 'One thing, or a group?', adv: 'What kind, or how?', abs: 'A thing, or an idea?', fix: 'The right past, or a mistake?', agr: 'One group, or many?', form: 'What kind, or how?', find: 'Find the action word' };
   function show(it) {
     var s = it.d[0], w = lit(s), tag = it.follow ? 'Twin car: the same word, a new sentence' : review(it) + (TAG[kind(it)] || '');
+    if (it.op === 'find') return { html: esc(s) + '<br><span style="font-size:.85em;color:#55657c">Which word is the action?</span>', long: true, tag: tag, say: plain(s) + ' Which word is the action: ' + pairOf(it).join(' or ') + '?' };
     if (PAIR[it.op]) return { html: esc(s).replace(/\*([^*]+)\*/, '<mark>$1</mark>').replace('_', '{in}') + '<br><span style="font-size:.85em;color:#55657c">Which word fits?</span>', long: true, tag: tag, say: plain(s).replace('_', 'blank') + ' Which word fits: ' + pairOf(it).join(' or ') + '?' };
     var html = esc(s).replace(/\*([^*]+)\*/, '<mark>$1</mark>') + '<br><span style="font-size:.85em;color:#55657c">Which track for <b>' + esc(w) + '</b>?</span> {in}';
     return { html: html, long: true, tag: tag, say: plain(s) + ' Which track for ' + w + '?' };
@@ -91,6 +93,7 @@
     else if (k === 'grp') steps = ['Read the sentence. Find the lit word.', 'Does it name one thing, like a bird? One thing.', 'Does one word name a whole group, like a flock of birds? Group.'];
     else if (k === 'adv') steps = ['Read the sentence. Find the lit word.', 'Does it tell what kind of thing (a quick runner)? What kind.', 'Does it tell how someone did it (ran quickly)? How. Many how words end in -ly.'];
     else if (k === 'agr') steps = ['Find the lit word. It is who the sentence is about.', 'Is it one group, like a team or a flock? Use is, was or has.', 'Is it more than one, like players or birds? Use are, were or have.'];
+    else if (k === 'find') steps = ['Read the whole sentence.', 'Ask: what did someone or something DO?', 'That doing word is the action. A naming word tells who or what.'];
     else if (k === 'form') steps = ['Find the gap. Read the words around it.', 'Does the gap tell about a thing (a soft song)? Use the describing word.', 'Does it tell how someone did it (sang softly)? Use the -ly word.'];
     else if (k === 'J' && it.op === 'pos4') steps = ['Read the whole sentence. Ask what the lit word does HERE.', 'A thing? Noun. Something someone does? Verb. What a thing is like? Describing.', 'Does it tell how, when or where something happens (works hard, came early)? Adverb.'];
     else if (k === 'fix') steps = ['Read the sentence. Say the lit word out loud.', 'Some verbs do not take -ed in the past: go, went. Sing, sang.', 'Is it the real past word? Right. Did someone add -ed where it does not belong? Mistake.'];
@@ -429,7 +432,7 @@
       item: function (it) {
         if (!V) return; setTracks(tracksOf(it));
         var key = JSON.stringify(it.d), back = V.side.filter(function (c) { return c.key === key; })[0];
-        V.car = { word: it.op === 'form' ? pairOf(it)[0] : lit(it.d[0]), key: key, t: V.t, ph: 'in' }; if (back) { V.car.fromSide = true; V.side = V.side.filter(function (c) { return c !== back; }); }
+        V.car = { word: it.op === 'form' ? pairOf(it)[0] : it.op === 'find' ? '?' : lit(it.d[0]), key: key, t: V.t, ph: 'in' }; if (back) { V.car.fromSide = true; V.side = V.side.filter(function (c) { return c !== back; }); }
         V.dirty = true;
       },
       answer: function (r) {

@@ -7,12 +7,13 @@
 
 ## The rungs (master prompt 2.0, Part 1 items 3-5): the LANG.GRAM ladder, rung by rung
 
-The levels are the GRAM lane of the ladder (`src/SkillFlowData.js`, the English ladder in teaching order; `src/Placement.js` LANG_K8 lists only some of these rungs) from its first rung to L04.07, one rung per level or two levels for one rung, each named for its rung. A level uses only its own rung and the rungs before it; every answer is evidence under its level's rung (no `skillOf`); review mixes in only lines on the same tracks (`reviewOk`). The game opens at his rung (the core's placement), and the Done screen of each rung's lesson offers this game (`covers` lists every rung).
+The levels are the GRAM lane of the ladder (`src/SkillFlowData.js`, the English ladder in teaching order; `src/Placement.js` LANG_K8 lists only some of these rungs) from its first rung to L04.07, one rung per level or two or three levels for one rung, each named for its rung. A level uses only its own rung and the rungs before it; every answer is evidence under its level's rung (no `skillOf`); review mixes in only lines on the same tracks (`reviewOk`). The game opens at his rung (the core's placement), and the Done screen of each rung's lesson offers this game (`covers` lists every rung).
 
 | Platform (chapter, a stretch of the ladder) | Level | Rung (skill id, name, the lesson that teaches it) | Tracks (the levers) | The rung's check-question kinds, and how the level covers them |
 |---|---|---|---|---|
 | 1 The Morning Line (Grades K-1) | N1 Naming Words | LANG.GRAM.L01.01 Naming Words | Person, Place, Thing | which word is a noun; person, place or thing: sorted in a sentence |
 | | N2, N3 Action Words 1, 2 | LANG.GRAM.L01.02 Action Words | Noun, Verb | which word is the action: sorted against nouns |
+| | N4 Action Words 3 (find it) | LANG.GRAM.L01.02 Action Words | the car's own two words, in sentence order | "which word is the action?": the car brings a whole sentence with nothing lit; the levers are two of its words (the action word and a naming word); he pulls the action word, exactly the lesson check's question (added 2026-12-08 after gate 2 review 1) |
 | | P1 One or Many | LANG.GRAM.L02.01 One or Many | One, Many | one or more than one (-s, -es): sorted |
 | 2 The Market Line (Grade 1) | D1, D2 Describing Words 1, 2 | LANG.GRAM.L02.02 Describing Words | Noun, Verb, Describing | which word describes: sorted against nouns and verbs |
 | | T1 Then and Now | LANG.GRAM.L02.03 Then and Now | Past, Present, Future | past, present or future verb: sorted |

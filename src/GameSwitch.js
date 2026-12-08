@@ -16,7 +16,7 @@ var GSW_TRACKS = { ppt: ['Person', 'Place', 'Thing'], pos2: ['Noun', 'Verb'], nu
   grp: ['One thing', 'Group'], adv: ['What kind', 'How'], abs: ['Thing', 'Idea'], fix: ['Right', 'Mistake'], pos4: ['Noun', 'Verb', 'Describing', 'Adverb'] };
 /* PAIR lines: the two levers are the car's own two words (is or are; soft or softly), always in the same order: the one-group verb or the
    describing word on the first lever, the many verb or the -ly word on the second. Items: [sentence with _ (and a lit noun), RIGHT word, why, other word] */
-var GSW_PAIR = { agr: 1, form: 1 };
+var GSW_PAIR = { agr: 1, form: 1, find: 1 };
 var GSW_BANK = {
   F1: [
     ['Yesterday we *went* to the zoo.', 'Right', 'Went is the past of go.'], ['Yesterday we *goed* to the zoo.', 'Mistake', 'Goed is a mistake. The past of go is went.'],
@@ -176,6 +176,41 @@ var GSW_BANK = {
     ['A *bee* is on the flower.', 'Noun'], ['Shmuel *opened* the gate.', 'Verb'], ['The *gate* is open.', 'Noun'], ['We *walked* to shul.', 'Verb'],
     ['The *shul* is near my house.', 'Noun'], ['Zeidy *told* a story.', 'Verb'], ['I have two *apples*.', 'Noun'], ['The kids *laughed* a lot.', 'Verb']
   ],
+  N4: [   /* FIND IT (review 1 of gate 2: the lesson's check asks "which word is the action?"): two words of the sentence are the levers, in
+     sentence order; he pulls the action word. Items: [sentence, the action word, why, the other word (a naming word)] */
+    ["The baby slept in the crib.", "slept", "slept is the action. It tells what the baby did.", "baby"],
+    ["Moshe kicked the ball.", "kicked", "kicked is the action. It tells what Moshe did.", "ball"],
+    ["The frog jumped into the pond.", "jumped", "jumped is the action. It tells what the frog did.", "frog"],
+    ["Ima baked a cake.", "baked", "baked is the action. It tells what Ima did.", "cake"],
+    ["The bird sang a song.", "sang", "sang is the action. It tells what the bird did.", "bird"],
+    ["Dovid opened the door.", "opened", "opened is the action. It tells what Dovid did.", "door"],
+    ["The children laughed together.", "laughed", "laughed is the action. It tells what the children did.", "children"],
+    ["We ate our lunch.", "ate", "ate is the action. It tells what we did.", "lunch"],
+    ["The cat chased a mouse.", "chased", "chased is the action. It tells what the cat did.", "cat"],
+    ["Tatty drove the car.", "drove", "drove is the action. It tells what Tatty did.", "car"],
+    ["The rabbit hid under the bush.", "hid", "hid is the action. It tells what the rabbit did.", "rabbit"],
+    ["Shmuel found his shoe.", "found", "found is the action. It tells what Shmuel did.", "shoe"],
+    ["The horse galloped across the field.", "galloped", "galloped is the action. It tells what the horse did.", "horse"],
+    ["Zeidy told a story.", "told", "told is the action. It tells what Zeidy did.", "story"],
+    ["The ice melted in the sun.", "melted", "melted is the action. It tells what the ice did.", "ice"],
+    ["Eli carried the bag.", "carried", "carried is the action. It tells what Eli did.", "bag"],
+    ["The goose swam in the lake.", "swam", "swam is the action. It tells what the goose did.", "goose"],
+    ["Avi climbed the tree.", "climbed", "climbed is the action. It tells what Avi did.", "tree"],
+    ["The boys clapped their hands.", "clapped", "clapped is the action. It tells what the boys did.", "boys"],
+    ["Chaim built a tower.", "built", "built is the action. It tells what Chaim did.", "tower"],
+    ["The bee buzzed by my ear.", "buzzed", "buzzed is the action. It tells what the bee did.", "bee"],
+    ["Yossi washed the dishes.", "washed", "washed is the action. It tells what Yossi did.", "dishes"],
+    ["The puppy chewed my sock.", "chewed", "chewed is the action. It tells what the puppy did.", "puppy"],
+    ["We planted seeds.", "planted", "planted is the action. It tells what we did.", "seeds"],
+    ["The wind blew the leaves.", "blew", "blew is the action. It tells what the wind did.", "wind"],
+    ["Mendy drank his milk.", "drank", "drank is the action. It tells what Mendy did.", "milk"],
+    ["The lion roared loudly.", "roared", "roared is the action. It tells what the lion did.", "lion"],
+    ["Baruch mailed a letter.", "mailed", "mailed is the action. It tells what Baruch did.", "letter"],
+    ["The owl hooted at night.", "hooted", "hooted is the action. It tells what the owl did.", "owl"],
+    ["Tzvi hugged his brother.", "hugged", "hugged is the action. It tells what Tzvi did.", "brother"],
+    ["The kitten napped on the rug.", "napped", "napped is the action. It tells what the kitten did.", "kitten"],
+    ["Reuven caught the ball.", "caught", "caught is the action. It tells what Reuven did.", "ball"]
+  ],
   N3: [
     ['My *teacher* is kind.', 'Noun'], ['The rain *splashed* on the roof.', 'Verb'], ['Chaim *builds* with blocks.', 'Verb'], ['We went to the *zoo*.', 'Noun'],
     ['The *river* is wide.', 'Noun'], ['Eli *carried* the heavy box.', 'Verb'], ['The *pilot* flew the plane.', 'Noun'], ['The plane *landed* safely.', 'Verb'],
@@ -279,6 +314,7 @@ var GSW_BANK = {
     { id: 'N1', ch: 'p1', op: 'ppt', skill: 'LANG.GRAM.L01.01', name: 'Naming Words' },
     { id: 'N2', ch: 'p1', op: 'pos2', skill: 'LANG.GRAM.L01.02', name: 'Action Words 1' },
     { id: 'N3', ch: 'p1', op: 'pos2', skill: 'LANG.GRAM.L01.02', name: 'Action Words 2' },
+    { id: 'N4', ch: 'p1', op: 'find', skill: 'LANG.GRAM.L01.02', name: 'Action Words 3' },
     { id: 'P1', ch: 'p1', op: 'num', skill: 'LANG.GRAM.L02.01', name: 'One or Many' },
     { id: 'D1', ch: 'p2', op: 'pos3', skill: 'LANG.GRAM.L02.02', name: 'Describing Words 1' },
     { id: 'D2', ch: 'p2', op: 'pos3', skill: 'LANG.GRAM.L02.02', name: 'Describing Words 2' },
@@ -309,6 +345,6 @@ var GSW_BANK = {
     answer: function (lv, d) { if (!d) return null; if (GSW_PAIR[OP[lv]]) return d[1] && d[3] && d[1] !== d[3] ? String(d[1]) : null; var t = GSW_TRACKS[OP[lv]]; return !t || t.indexOf(d[1]) < 0 ? null : String(d[1]); },
     target: function (grade) { return grade != null && grade <= 3 ? 6000 : grade != null && grade <= 5 ? 5000 : 4000; },
     masters: {},   /* BOTH skills: evidence only (see the top of this file) */
-    show: function (lv, d) { return String(d && d[0] || '').replace(/\*/g, '') + ' (' + String(d && d[0] || '').replace(/^[^*]*\*([^*]+)\*.*$/, '$1') + ')'; }   /* the gap map: the sentence and its lit word */
+    show: function (lv, d) { var s0 = String(d && d[0] || ''); return s0.replace(/\*/g, '') + ' (' + (/\*/.test(s0) ? s0.replace(/^[^*]*\*([^*]+)\*.*$/, '$1') : String(d && d[1] || '')) + ')'; }   /* the gap map: the sentence and its lit word */
   };
 })();

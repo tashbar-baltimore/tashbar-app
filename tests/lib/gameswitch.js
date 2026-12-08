@@ -18,6 +18,7 @@ const TRACKS = { ppt: ['Person', 'Place', 'Thing'], pos2: ['Noun', 'Verb'], num:
   grp: ['One thing', 'Group'], adv: ['What kind', 'How'], abs: ['Thing', 'Idea'], fix: ['Right', 'Mistake'], pos4: ['Noun', 'Verb', 'Describing', 'Adverb'] };
 /* PAIR lines: the levers are the car's own two words, always in the same order: one-group verb or describing word first, many verb or -ly word second */
 const PAIR = { agr: d => { const o = ['is', 'was', 'has'], m = ['are', 'were', 'have'], k = o.indexOf(d[1]) >= 0 ? o.indexOf(d[1]) : m.indexOf(d[1]); return k < 0 ? null : [o[k], m[k]]; },
+  find: d => { const ws = String(d[0]).toLowerCase().replace(/[.,!?*]/g, '').split(/\s+/), i = ws.indexOf(String(d[1]).toLowerCase()), j = ws.indexOf(String(d[3]).toLowerCase()); return i < 0 || j < 0 || i === j ? null : i < j ? [d[1], d[3]] : [d[3], d[1]]; },
   form: d => { const ly = [d[1], d[3]].filter(x => /ly$/.test(x)); return ly.length === 1 ? [d[1], d[3]].filter(x => !/ly$/.test(x)).concat(ly) : null; } };
 /* rungs between the game's first and last that are taught only (not a sort), as the design page says */
 const TAUGHT_ONLY = ['LANG.GRAM.L03.04', 'LANG.GRAM.L03.06'];
@@ -40,9 +41,12 @@ function server() {
   let n = 0; const bad = [], same = {};
   L.forEach(l => {
     const seen = {}, per = {}, pair = PAIR[l.op], tr = pair ? null : TRACKS[l.op], junction = /^J/.test(l.id);
-    if (pair) { const sides = [0, 0]; l.items.forEach(d => { const ring = pair(d), k = /^(agr|form)$/.test(l.op) && ring ? ring.indexOf(d[1]) : -1;
+    if (pair) { const sides = [0, 0]; l.items.forEach(d => { const ring = pair(d), k = /^(agr|form|find)$/.test(l.op) && ring ? ring.indexOf(d[1]) : -1;
         if (!ring || ring.indexOf(d[3]) < 0 || d[1] === d[3]) bad.push(l.id + ' ' + JSON.stringify(d) + ': the two words must be a real pair (is/are, was/were, has/have; a word and its -ly)'); else sides[k]++;
-        if (String(d[0]).split('_').length !== 2) bad.push(l.id + ' ' + JSON.stringify(d) + ': exactly one gap _');
+        if (l.op === 'find') { if (/[_*]/.test(d[0])) bad.push(l.id + ' ' + JSON.stringify(d) + ': a find-it car is a plain sentence (no gap, nothing lit)');
+          if (!/ed$|^(ate|sang|drove|hid|found|told|swam|built|blew|drank|caught|ran|sat|saw|went|slept)$/.test(d[1]) || /ed$/.test(d[3]) || /^(is|are|was|were)$/.test(d[3])) bad.push(l.id + ' ' + JSON.stringify(d) + ': the action word is a past verb and the other word a naming word');
+          if (String(d[0]).toLowerCase().split(/\s+/).filter(w => /^(is|are|was|were|has|have)[.!?]?$/.test(w)).length) bad.push(l.id + ' ' + JSON.stringify(d) + ': no second verb in a find-it sentence'); }
+        else if (String(d[0]).split('_').length !== 2) bad.push(l.id + ' ' + JSON.stringify(d) + ': exactly one gap _');
         if (l.op === 'agr' && !/\*[^*]+\*/.test(d[0])) bad.push(l.id + ' ' + JSON.stringify(d) + ': the subject noun is lit');
         if (l.op === 'form' && ring && d[1] === ring[1] && !/^[a-z]+ly tells how/i.test(d[2])) bad.push(l.id + ' ' + JSON.stringify(d) + ': an -ly answer says it tells how');
         if (!d[2] || d[2].toLowerCase().indexOf(String(d[1]).toLowerCase()) < 0) bad.push(l.id + ' ' + JSON.stringify(d) + ': the why names the right word');
@@ -108,7 +112,7 @@ function server() {
   setDay('2026-12-03');
   const k1 = res('gcMine', B.token, 'TESTSW02', 'switch'); if (!k1 || k1.ok !== false || k1.why !== 'k1') f('a Grade 1 boy must be refused');
   const m0 = res('gcMine', A.token, SID, 'switch');
-  if (!m0 || !m0.ok || m0.cur !== 'N1' || m0.placed || m0.levels.length !== 21 || m0.target !== 5000 || (m0.chapters || []).length !== 5) f('a new Grade 5 boy: cur N1, not placed, 21 lines on 5 platforms, a 5 second goal (got ' + JSON.stringify(m0 && { cur: m0.cur, n: m0.levels && m0.levels.length, t: m0.target, e: m0.error }) + ')');
+  if (!m0 || !m0.ok || m0.cur !== 'N1' || m0.placed || m0.levels.length !== 22 || m0.target !== 5000 || (m0.chapters || []).length !== 5) f('a new Grade 5 boy: cur N1, not placed, 22 lines on 5 platforms, a 5 second goal (got ' + JSON.stringify(m0 && { cur: m0.cur, n: m0.levels && m0.levels.length, t: m0.target, e: m0.error }) + ')');
   let NOW = Date.parse('2026-12-03T15:00:00Z'); vm.runInContext('gcNow_ = function () { return globalThis.__gcNow; };', rt.ctx);
   const tick = ms => { NOW += ms; vm.runInContext('globalThis.__gcNow = ' + NOW, rt.ctx); }; tick(0);
   const start = () => { const r = res('gcStart', A.token, SID, 'switch'); tick(600000); return r && r.id; };
@@ -123,7 +127,7 @@ function server() {
   /* 4. 20 right cars on N3: exactly $4.00, opens the next line */
   const round = (id, k, ms, wrongAt) => { const I = items(id), a = []; for (let i = 0; i < k; i++) a.push(ans(id, I[i % I.length], ms, wrongAt && wrongAt.indexOf(i) >= 0)); return { id: start(), mode: 'play', lv: id, answers: a }; };
   const r1 = res('gcSave', A.token, SID, 'switch', round('N3', 20, 3000));
-  if (!r1 || !r1.ok || r1.cents !== 400 || r1.built !== 'N3' || r1.cur !== 'P1') f('20 right cars pay exactly $4.00 and open the next line (got ' + JSON.stringify(r1 && { c: r1.cents, b: r1.built, cur: r1.cur, e: r1.error, w: r1.why }) + ')');
+  if (!r1 || !r1.ok || r1.cents !== 400 || r1.built !== 'N3' || r1.cur !== 'N4') f('20 right cars pay exactly $4.00 and open the next line (got ' + JSON.stringify(r1 && { c: r1.cents, b: r1.built, cur: r1.cur, e: r1.error, w: r1.why }) + ')');
   /* 5. a wrong track pays nothing: 12 cars, 2 wrong -> 10 x 10c, no streak dollar */
   const before = gcCents(), r2 = res('gcSave', A.token, SID, 'switch', round('P1', 12, 3000, [3, 8]));
   if (!r2 || r2.cents !== 100 || gcCents() - before !== 100) f('12 cars with 2 wrong pay exactly $1.00 (10 right x 10c, no run of 10) (got ' + JSON.stringify(r2 && (r2.cents != null ? r2.cents : r2.error || r2.why)) + ')');
@@ -137,7 +141,7 @@ function server() {
   const evRows = bk.tabs.MS_Evidence ? bk.tabs.MS_Evidence.rows.filter(r => r[1] === SID && r[3] === 'game') : [];
   if (evRows.length < 60 || !evRows.some(r => r[2] === 'LANG.GRAM.L02.01') || !evRows.some(r => r[2] === 'LANG.GRAM.L01.01') || !evRows.some(r => r[2] === 'LANG.GRAM.L01.02')) f('every answer is an evidence row under its line\'s skill (got ' + evRows.length + ')');
   if (ev('GC_GAMES["switch"].show("J1", ["We *play* ball at recess.", "Verb", "x"])') !== 'We play ball at recess. (play)') f('the gap map shows the sentence and its lit word');
-  if (!fails.length) oks.push('switch yard (server): ' + n + ' cars on 21 lines, one LANG.GRAM rung each in ladder order, each with one right track, the two-jobs rule kept; placement pays nothing; 20 cars pay $4.00; wrong tracks pay nothing; the day stops at $25; two strong days master a line, never a lesson (BOTH); evidence under each skill');
+  if (!fails.length) oks.push('switch yard (server): ' + n + ' cars on 22 lines, one LANG.GRAM rung each in ladder order, each with one right track, the two-jobs rule kept; placement pays nothing; 20 cars pay $4.00; wrong tracks pay nothing; the day stops at $25; two strong days master a line, never a lesson (BOTH); evidence under each skill');
   return { fails, oks };
 }
 
@@ -191,7 +195,7 @@ async function page(pg) {
         /* 3. the map: the station, Reb Yona's moment, the goal, the lines running, one gold button, no bridge or door words */
         const mapTxt = Q('#tlg .tlg-panel').innerText;
         if (!Q('#tlg svg.sw-station')) bad('the map must show the station');
-        if (!/Reb Yona/.test(mapTxt) || !/Goal:/.test(mapTxt) || !/Lines running for good: 0 of 21/.test(mapTxt)) bad('the map shows Reb Yona\'s moment, the platform\'s goal and the lines running (got "' + mapTxt.replace(/\s+/g, ' ').slice(0, 200) + '")');
+        if (!/Reb Yona/.test(mapTxt) || !/Goal:/.test(mapTxt) || !/Lines running for good: 0 of 22/.test(mapTxt)) bad('the map shows Reb Yona\'s moment, the platform\'s goal and the lines running (got "' + mapTxt.replace(/\s+/g, ' ').slice(0, 200) + '")');
         if (/bridge|stone|\bdoor\b|\block\b/i.test(mapTxt)) bad('the map must not talk about bridges, stones, doors or locks');
         if (!/^Open: Action Words 1/.test(Q('#tlg [data-tlg="play"]').textContent.trim())) bad('the map must offer the next line, Action Words 1');
         if (golds() !== 1) bad('the map has exactly one gold button (got ' + golds() + ')');
@@ -216,7 +220,7 @@ async function page(pg) {
           if (JSON.stringify(R.item.d) === JSON.stringify(missed.d)) seenMiss++;
           const rop = (TLGAME.state().view.levels.find(l => l.id === R.lv) || {}).op, PO = { pos2: 2, pos3: 3, pos4: 4 }, iop = PO[R.item.op] && PO[rop] > PO[R.item.op] ? rop : R.item.op;
           if ((rop === 'time') !== (R.item.op === 'time')) bad('a time car and a word car never mix in one round (round ' + R.lv + ', car ' + R.item.lv + ')');
-          const want = R.item.op === 'agr' || R.item.op === 'form' ? R.choices.slice().sort((a, b) => (/^(are|were|have)$|ly$/.test(a) ? 1 : 0) - (/^(are|were|have)$|ly$/.test(b) ? 1 : 0)).join() : { pos4: 'Noun,Verb,Describing,Adverb', fix: 'Right,Mistake', ppt: 'Person,Place,Thing', pos2: 'Noun,Verb', num: 'One,Many', pos3: 'Noun,Verb,Describing', time: 'Past,Present,Future', grp: 'One thing,Group', adv: 'What kind,How', abs: 'Thing,Idea' }[iop];
+          const want = R.item.op === 'find' ? (() => { const ws = String(R.item.d[0]).toLowerCase().replace(/[.,!?]/g, '').split(/\s+/); return R.choices.slice().sort((x, y) => ws.indexOf(x.toLowerCase()) - ws.indexOf(y.toLowerCase())).join(); })() : R.item.op === 'agr' || R.item.op === 'form' ? R.choices.slice().sort((a, b) => (/^(are|were|have)$|ly$/.test(a) ? 1 : 0) - (/^(are|were|have)$|ly$/.test(b) ? 1 : 0)).join() : { pos4: 'Noun,Verb,Describing,Adverb', fix: 'Right,Mistake', ppt: 'Person,Place,Thing', pos2: 'Noun,Verb', num: 'One,Many', pos3: 'Noun,Verb,Describing', time: 'Past,Present,Future', grp: 'One thing,Group', adv: 'What kind,How', abs: 'Thing,Idea' }[iop];
           if (R.choices.join() !== want) bad('the levers must always be ' + want + ', in that order (got ' + R.choices.join() + ')');
           pickTrack(R.item.a); last = performance.now(); await sleep(60);
         }
@@ -244,7 +248,7 @@ async function page(pg) {
             tap('[data-tlg="old"][data-lv="' + id + '"]'); if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'play'))) { bad('preview: line ' + id + ' did not play'); continue; }
             R = TLGAME.state().round; const tag = (Q('#tlg .tlg-tag') || {}).textContent || '';
             if (!tag || !Q('#tlg #tlg-in') || (id !== 'A2' && !Q('#tlg .tlg-q mark'))) bad('line ' + id + ': the car needs its tag, its lit word and its answer place');
-            { const nl = { pos4: 4, agr: 2, form: 2, fix: 2, ppt: 3, pos3: 3, time: 3, num: 2, grp: 2, adv: 2, abs: 2 }[(TLGAME.state().view.levels.find(l => l.id === id) || {}).op]; if (document.querySelectorAll('#tlg [data-tlg="c"]').length !== nl) bad('line ' + id + ': ' + nl + ' levers'); } tilesFit();
+            { const nl = { pos4: 4, agr: 2, find: 2, form: 2, fix: 2, ppt: 3, pos3: 3, time: 3, num: 2, grp: 2, adv: 2, abs: 2 }[(TLGAME.state().view.levels.find(l => l.id === id) || {}).op]; if (document.querySelectorAll('#tlg [data-tlg="c"]').length !== nl) bad('line ' + id + ': ' + nl + ' levers'); } tilesFit();
             tap('[data-tlg="how"]'); await waitFor(() => Q('#tlg .tlg-steps')); if (!Q('#tlg .tlg-ex') || /undefined|NaN/.test(Q('#tlg .tlg-panel').innerText)) bad('line ' + id + ': How to do it is broken'); tap('[data-tlg="unhow"]'); await waitFor(() => Q('#tlg .tlg-keys'));
             pickTrack(wrongOf(R)); await waitFor(() => Q('#tlg .tlg-why div'), 1500);
             { const pk = (Q('#tlg .tlg-typed') || {}).textContent || ''; if (!(/^(G2|A2)$/.test(id) ? /^You picked/ : /^You sent it to/).test(pk)) bad('line ' + id + ': a miss says ' + (/^(G2|A2)$/.test(id) ? '"You picked"' : '"You sent it to"') + ' (got "' + pk + '")'); }
