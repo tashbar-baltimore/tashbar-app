@@ -43,7 +43,7 @@
 ## WRIT.RES.L08.02 Search Smart (style `workshop`)
 - **SKILL:** I can pick sharp search words and the right result.
 - **BUILDS ON:** WRIT.RES.L08.01 (Follow-Up Questions), reason above.
-- **READY WHEN:** he turns a question into sharp search words (key words, one exact word, a word with two meanings pinned), tells them from too wide and two meanings, reads each result card (Sponsored: an ad; not about the question: off my question; else open it) and does the four steps in order.
+- **READY WHEN:** he turns a question into sharp search words (key words, clear words, a word with two meanings pinned), tells them from too wide and two meanings, reads each result card (Sponsored: an ad; not about the question: off my question; else open it) and does the four steps in order.
 
 | # | Screen | What he sees and does | How it teaches the skill | Check |
 |---|---|---|---|---|
