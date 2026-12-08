@@ -226,7 +226,7 @@
         Z.boat.position.set(0, Z.boatY + (Z.reduce ? 0 : Math.sin(t * 1.6) * 0.03), Z.boatZ); Z.boat.rotation.z = Z.reduce ? 0 : Math.sin(t * 1.1) * 0.015;
         Z.gauge.position.set(-WIDE / 2 + 0.15, lockY(Z.lock) - DEPTH, -Z.lock * LOCK - LOCK / 2 + 1.2); Z.mark.position.y = Z.level * DEPTH;
         var up = S.camera.aspect < 1;   /* a phone held upright: stand further back and look higher, so the boat shows above the keys */
-        var top = lockY(Z.lock) + 1; S.camera.position.set(up ? 0.6 : 1.4, top + (up ? 7.5 : 5.2), Z.boatZ + (up ? 12 : 8.5)); S.camera.lookAt(up ? 0 : 1.8, top - (up ? 0.6 : 1.2), Z.boatZ - (up ? 4 : 3));   /* the boat and the gauge low and left of centre: clear of the question card above and the keys at the right (a phone: above the keys) */ S.follow(S.camera.position);
+        var top = lockY(Z.lock) + 1; S.camera.position.set(up ? 0.6 : 1.4, top + (up ? 7.5 : 5.2), Z.boatZ + (up ? 12 : 8.5)); S.camera.lookAt(up ? 0 : 1.8, top - (up ? 2.6 : 1.2), Z.boatZ - (up ? -0.5 : 3));   /* the boat and the gauge low and left of centre: clear of the question card above and the keys at the right (a phone: above the keys) */ S.follow(S.camera.position);
       });
     }
     function next(r) { if (!Z || !Z.S || Z.S.flat) return; var t = Z.S.time;
