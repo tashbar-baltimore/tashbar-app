@@ -1,7 +1,7 @@
 /* LOOK HARNESS for The Sky Garden (Games G-E7; master prompt 2.3, gates 2, 4 and 6; model: tools/screens/midbar-dash.js, tools/screens/yard.js).
    Builds a small page from the real files (src/UiKit.html, the kit src/GameKitPlay.html + src/GameKitStage.html, the core
    src/GameCoreUI.html, the game src/GameGardenUI.html) with a made-up Grade 3 boy and the real server's view of the game (src/GameGarden.js
-   through server/runtime.js), serves three.js from web/vendor and the art library at /pics/ and /sounds/, opens the game in staff preview
+   through server/runtime.js), serves three.js from web/vendor and the art library at /pics/, /sounds/ and /models/, opens the game in staff preview
    (nothing saved, no money), plays a round of A2 Shadow Clocks as a made-up boy (each kind of item, one miss on purpose) at 1366x768 and
    390x844, and saves a picture of each moment plus the numbers (voice lead per item, target size, frames a second, draw calls, plain
    shapes, page errors) into <out dir>/report.json.
@@ -62,7 +62,7 @@ const PLAN = [
   const { chromium } = require('playwright');
   const V = view(), HTML = page(V);
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required', '--ignore-gpu-blocklist'] });
-  const TYPES = { webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', ogg: 'audio/ogg', mp3: 'audio/mpeg', js: 'text/javascript' };
+  const TYPES = { webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', ogg: 'audio/ogg', mp3: 'audio/mpeg', js: 'text/javascript', glb: 'model/gltf-binary' };
   const report = {};
   for (const [name, [w, h]] of Object.entries({ wide: [1366, 768], phone: [390, 844] }).filter(([n]) => !process.env.SIZES || process.env.SIZES.split(',').indexOf(n) >= 0)) {
     const pg = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: scale }), errs = [];
@@ -74,6 +74,7 @@ const PLAN = [
       if (u.pathname.startsWith('/vendor/')) f = path.join(ROOT, 'web', u.pathname);
       else if (u.pathname.startsWith('/pics/')) f = path.join(ROOT, 'art', u.pathname);
       else if (u.pathname.startsWith('/sounds/')) f = path.join(ROOT, 'art', u.pathname);
+      else if (u.pathname.startsWith('/models/')) f = path.join(ROOT, 'art', u.pathname);   /* the kit models (#1369) */
       if (f && fs.existsSync(f)) return r.fulfill({ contentType: TYPES[f.split('.').pop()] || 'application/octet-stream', body: fs.readFileSync(f) });
       errs.push('missing: ' + u.pathname); return r.fulfill({ status: 404, body: '' });
     });
