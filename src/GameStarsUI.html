@@ -59,8 +59,8 @@
   /* the short name in the sky (the full name is in the why lines) */
   var SKY = {'w': 'Waters', 'said': 'What was said', 'happened': 'What happened', 'talk': 'Talk words', 'roots': 'Roots', 'tails': 'Tails', 'times': 'Two Times', 'doers': 'Doers', 'road': 'Road to Charan', 'shabbos': 'Day 7'};
   function skyName(k) { return SKY[k] || FAM[k].name; }
-  function nameBelow(F) { return F.alt < 10 ? F.alt + 6 : F.alt - (F.stars.length > 4 ? 9 : 7); }
-  function nameTop(F) { return F.alt + (F.stars.length > 4 ? 9 : 7); }
+  function nameBelow(F) { var al = F.stars.map(function (s) { return BY[s] && BY[s].alt; }).filter(function (v) { return typeof v === 'number'; }); if (!al.length) return F.alt < 10 ? F.alt + 6 : F.alt - (F.stars.length > 4 ? 9 : 7); return F.alt < 10 ? Math.max.apply(null, al) + 4 : Math.min.apply(null, al) - 3.5; }   /* review 11: the name sits just under its lowest star, not far below */
+  function nameTop(F) { var al = F.stars.map(function (s) { return BY[s] && BY[s].alt; }).filter(function (v) { return typeof v === 'number'; }); return al.length ? Math.max.apply(null, al) + 3.5 : F.alt + (F.stars.length > 4 ? 9 : 7); }
   /* a family name sits below its stars; when it would cover a neighbour's name, it moves above them (placeNames, every half second) */
   function nameAlt(F) { return V && V.nameUp && V.nameUp[F.key] ? nameTop(F) : nameBelow(F); }
   function center(k, lv) { var on = FAM[k].stars.filter(function (t) { return up(BY[t], lv); }).map(function (t) { return BY[t]; }); if (!on.length) on = [FAM[k]];
