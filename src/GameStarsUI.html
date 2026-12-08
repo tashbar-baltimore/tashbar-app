@@ -224,9 +224,10 @@
     var dc = document.createElement('canvas'); dc.width = 4; dc.height = 256; var dx = dc.getContext('2d'), dgr = dx.createLinearGradient(0, 0, 0, 256); dgr.addColorStop(0, 'rgba(255,170,110,0)'); dgr.addColorStop(0.6, 'rgba(255,170,120,0.55)'); dgr.addColorStop(1, 'rgba(255,214,150,0.95)'); dx.fillStyle = dgr; dx.fillRect(0, 0, 4, 256);
     V.dawn = new T.Mesh(new T.PlaneGeometry(900, 160), new T.MeshBasicMaterial({ map: texOf(T, dc), transparent: true, opacity: 0, depthWrite: false, fog: false })); V.dawn.position.copy(dir(-10, 8, T).multiplyScalar(320).add(V.eye)); V.dawn.lookAt(V.eye); V.dawn.renderOrder = -4; sc.add(V.dawn);
     /* review 6: some nights a low mist lies over the hills (it drifts slowly) */
-    var mcv = document.createElement('canvas'); mcv.width = 512; mcv.height = 64; var mx = mcv.getContext('2d'); for (var mi = 0; mi < 40; mi++) { var mxp = (mi * 97) % 512, myp = 26 + (mi * 37) % 22, mgr = mx.createRadialGradient(mxp, myp, 0, mxp, myp, 46); mgr.addColorStop(0, 'rgba(190,205,235,0.28)'); mgr.addColorStop(1, 'rgba(190,205,235,0)'); mx.fillStyle = mgr; mx.fillRect(0, 0, 512, 64); }
-    var mtex = texOf(T, mcv); mtex.wrapS = T.RepeatWrapping; mtex.repeat.set(3, 1);
-    V.mist = new T.Mesh(new T.PlaneGeometry(1400, 70), new T.MeshBasicMaterial({ map: mtex, transparent: true, opacity: 0, depthWrite: false, fog: false })); V.mist.position.copy(dir(0, -2, T).multiplyScalar(300).add(V.eye)); V.mist.lookAt(V.eye); sc.add(V.mist);
+    var mcv = document.createElement('canvas'); mcv.width = 512; mcv.height = 64; var mx = mcv.getContext('2d'); for (var mi = 0; mi < 40; mi++) { var mxp = (mi * 97) % 512, myp = 26 + (mi * 37) % 22, mgr = mx.createRadialGradient(mxp, myp, 0, mxp, myp, 46); mgr.addColorStop(0, 'rgba(190,205,235,0.22)'); mgr.addColorStop(1, 'rgba(190,205,235,0)'); mx.fillStyle = mgr; [-512, 0, 512].forEach(function (ox) { mx.save(); mx.translate(ox, 0); mx.fillRect(-ox, 0, 512, 64); mx.restore(); }); }
+    mx.globalCompositeOperation = 'destination-in'; var mfd = mx.createLinearGradient(0, 0, 0, 64); mfd.addColorStop(0, 'rgba(0,0,0,0)'); mfd.addColorStop(0.45, 'rgba(0,0,0,1)'); mfd.addColorStop(0.7, 'rgba(0,0,0,1)'); mfd.addColorStop(1, 'rgba(0,0,0,0)'); mx.fillStyle = mfd; mx.fillRect(0, 0, 512, 64);   /* soft above and below; the puffs wrap so the tiles meet without a seam */
+    var mtex = texOf(T, mcv); mtex.wrapS = T.RepeatWrapping; mtex.repeat.set(5, 1);
+    V.mist = new T.Mesh(new T.PlaneGeometry(2400, 70), new T.MeshBasicMaterial({ map: mtex, transparent: true, opacity: 0, depthWrite: false, fog: false })); V.mist.position.copy(dir(0, 7, T).multiplyScalar(300).add(V.eye)); V.mist.lookAt(V.eye); sc.add(V.mist);
     /* the chart: every star at its place, its English name, and its family's lines */
     var starT = texOf(T, glowCanvas(64, '255,236,180')), ringT = texOf(T, ringCanvas()); V.sp = {}; V.fams = {};
     STARS.forEach(function (s) {
@@ -348,7 +349,7 @@
     tg.forEach(function (t) {
       if (t.kind === 'fam') { var F = FAM[t.id]; t.stars.forEach(function (x) { pts.push(BY[x]); }); boxes.push([F.az, nameAlt(F), boxW(skyName(t.id), P), P * 1.5, 0]); }
       else if (t.kind === 'star') { var s0 = BY[t.id]; pts.push(s0); if (!V.hideNames) boxes.push([s0.az, s0.alt, boxW(s0.t, P), P * 1.5, labelBelow(s0) ? P * 1.2 : -P * 1.2]); }
-      else { pts.push(t); var L = (V.lampList || []).filter(function (q) { return q.id === t.id; })[0]; if (L) boxes.push([L.az, L.alt, boxW(L.text, L.lh || P, L.he), (L.lh || P) * 1.5, (L.lh || P) * 1.1]); } });
+      else { pts.push(t); var L = (V.lampList || []).filter(function (q) { return q.id === t.id; })[0]; if (L) boxes.push([L.az, L.alt, boxW(L.text, L.lh || P, L.he) + (small() ? 16 : 120), (L.lh || P) * 1.5, (L.lh || P) * 1.1]); } });   /* review 6: lamps keep well clear of the screen's edges */
     if (!pts.length) return;
     var L0 = pts.map(function (q) { return [q.az, q.alt, 40, 40, 0]; }).concat(boxes), F0 = fitAll(L0); if (!F0.fit) F0 = fitAll(L0, 47);   /* when it cannot fit in 70 degrees, up to 94 (the camera check corrects the stretch) */
     var k = F0.k, cz = F0.cz, ca = F0.ca, R = freeRect();
