@@ -258,10 +258,12 @@ async function page(pg) {
         if (!Q('#tlg canvas')) bad('the 3D world (a canvas) is missing');
         /* 2. placement: A1 right twice, then A2 wrong -> his trail starts at A2 */
         tap('[data-tlg="go"]'); await waitFor(() => TLGAME.state() && TLGAME.state().round);
-        for (let i = 0; i < 4; i++) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && TLGAME.state().screen === 'play'); const R = TLGAME.state().round; if (!R) break; await sleep(480); typeAns(R.item.lv === 'A1' ? R.item.a : (Number(R.item.a) + 1)); await sleep(R.item.lv === 'A1' ? 400 : 2400); }
-        if (!(await waitFor(() => Q('#tlg [data-tlg="play"]'), 6000))) bad('after placement the trail map with its Build button must show');
+        /* placement counts a right answer only at speed, so on a slow test machine it may ask more than 4: answer until it ends (at most 12), each item only once it is really open */
+        let placeN = 0;
+        for (let i = 0; i < 12; i++) { if (!(await waitFor(() => TLGAME.state().screen !== 'play' || (TLGAME.state().round && !TLGAME.state().round.lock && TLGAME.state().round.item), 15000))) break; const R = TLGAME.state().round; if (TLGAME.state().screen !== 'play' || !R || R.mode !== 'place') break; await sleep(480); typeAns(R.item.lv === 'A1' ? R.item.a : (Number(R.item.a) + 1)); placeN++; await waitFor(() => TLGAME.state().screen !== 'play' || !TLGAME.state().round || TLGAME.state().round.answers.length >= placeN, 15000); await sleep(R.item.lv === 'A1' ? 400 : 2400); }
+        if (!(await waitFor(() => Q('#tlg [data-tlg="play"]'), 20000))) bad('after placement the trail map with its Build button must show');
         if (TLGAME.sounds().want !== 'game-music-kingdom') bad('sounds: the map plays the Kingdom music (docs/games/ART-KIT.md; got "' + TLGAME.sounds().want + '")');
-        const pl = out.saves.find(x => x.mode === 'place'); if (!pl || pl.answers.length !== 4) bad('placement must save its 4 answers (got ' + JSON.stringify(pl && pl.answers.length) + ')');
+        const pl = out.saves.find(x => x.mode === 'place'); if (!pl || placeN < 4 || pl.answers.length !== placeN) bad('placement must save every answer he gave, at least 4 (gave ' + placeN + ', saved ' + JSON.stringify(pl && pl.answers.length) + ')');
         if (!/Doubles/.test((Q('#tlg [data-tlg="play"]') || {}).textContent || '')) bad('the map must offer the next bridge, Doubles');
         if (golds() !== 1) bad('the trail map has exactly one gold button (got ' + golds() + ')');
         /* 3. a round: one miss (picture of why), How to do it, then 20 stones */
@@ -433,7 +435,49 @@ async function page(pg) {
             if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000))) bad('build: right loads and right orders must end the round');
           }
           TLGAME.close(); await sleep(100);
-          /* 3b5. FILL, STEP, SLIDE and CENTS (G-E1X, docs/games/CORE-API.md): fill and step set a value step by step (four step keys, the arrow
+          /* 3b5. WORLD (G-E6, docs/games/CORE-API.md): the game's scene is the input. targets(item) names the lit targets; the scene calls
+             api.answer(value) (a value that is not lit is ignored); the keys 1-9 and Tab put the keyboard on a target (the scene hears world.focus)
+             and Enter lands; those keys sit off screen until focused; a miss says "You picked <name>" and marks the right one */
+          const WA = d => ['n', 'e', 's'][(d[0] + d[1]) % 3], WN = { n: 'North beacon', e: 'East beacon', s: 'South beacon' };
+          let wApi = null, wFocus = [];
+          TLGAME.register({ id: 'worldtest', name: 'World test', answer: (lv, d) => WA(d), inputFor: () => 'world',
+            targets: () => ['n', 'e', 's'].map(v => ({ v, name: WN[v] })),
+            show: () => ({ text: 'Land on the beacon', pre: 'Land on the beacon', say: 'world' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }),
+            world: { item: (it, api) => { wApi = api; }, focus: f => { wFocus.push(f.v); } } });
+          TLGAME.open('worldtest', { from: 'test' });
+          if (!(await waitFor(() => Q('#tlg [data-tlg="play"]')))) bad('world: the map did not open');
+          else {
+            tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+            let wMiss = false, wKeys = false, g6 = 0;
+            const key6 = k => document.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true }));
+            while (TLGAME.state() && TLGAME.state().round && g6++ < 80) {
+              await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R6 = TLGAME.state().round; if (!R6) break;
+              if (!R6.world || R6.world.length !== 3) { bad('world: inputFor "world" gives the 3 lit targets'); break; }
+              if (Q('#tlg [data-tlg="k"]') || Q('#tlg [data-tlg="c"]')) { bad('world: no number pad and no choice tiles'); break; }
+              const wk = Q('#tlg .tlg-wkeys'); if (!wk || wk.getBoundingClientRect().left > -1000) bad('world: the keyboard keys sit off screen until focused');
+              if (!wApi || typeof wApi.answer !== 'function') { bad('world: the scene gets api.answer'); break; }
+              const ri = ['n', 'e', 's'].indexOf(R6.item.a);
+              if (!wMiss) {
+                wMiss = true;
+                if (wApi.answer('x') !== false || TLGAME.state().round.lock) bad('world: a value that is not lit is ignored');
+                const wrong = ['n', 'e', 's'][(ri + 1) % 3]; wApi.answer(wrong);
+                if (!(await waitFor(() => Q('#tlg .tlg-typed'), 1500)) || !/^You picked/.test(Q('#tlg .tlg-typed').textContent) || Q('#tlg .tlg-typed s').textContent !== WN[wrong] || !Q('#tlg .tlg-c-right [data-wt="' + ri + '"]')) bad('world: a miss says "You picked" with the target\'s name and marks the right one');
+                await sleep(2400); continue;
+              }
+              if (!wKeys) {
+                wKeys = true; wFocus = [];
+                key6(String(ri + 1));
+                if (wFocus[wFocus.length - 1] !== R6.item.a || document.activeElement !== Q('#tlg [data-wt="' + ri + '"]')) bad('world: the key ' + (ri + 1) + ' puts the keyboard on that target and tells the scene');
+                if (Q('#tlg .tlg-wkeys').getBoundingClientRect().left < -1000) bad('world: a focused key shows on screen');
+                document.activeElement.click();
+              } else wApi.answer(R6.item.a);
+              await sleep(300);
+            }
+            if (!wKeys) bad('world: the keys were never tried');
+            if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000))) bad('world: right landings (scene taps and keys) must end the round');
+          }
+          TLGAME.close(); await sleep(100);
+          /* 3b6. FILL, STEP, SLIDE and CENTS (G-E1X, docs/games/CORE-API.md): fill and step set a value step by step (four step keys, the arrow
              keys, Enter); slide moves the load of digits along the place-value arm, zero tiles filling the empty columns (5640, 0.564); cents lays
              out coins and the tray shows only the cents laid out. While he works, his value never shows in the question; a miss names what he set */
           const HKM = new Map(); let hkn = 0; const HK = d => { const k = JSON.stringify(d); if (!HKM.has(k)) HKM.set(k, hkn++ % 4); return HKM.get(k); };   /* each new item gets the next of the four moves, so every round meets all four */
