@@ -167,7 +167,7 @@
       var cx = sway.x, cz = (ph ? 44 : 52) + sway.z, cy = (ph ? 96 : 72) + sway.y;   /* the whole valley and its four arrows in view, below the question card */
       if (ph !== lastPh) { lastPh = ph; S.camera.fov = ph ? 66 : 55; S.camera.updateProjectionMatrix();
         ['E', 'W'].forEach(function (d) { var a = ARROW[d], r = (ph ? 2.9 : 3.25) * G; arrows[d].position.x = a[0] * r; plates['dir' + d].position.x = a[0] * (r + (ph ? 0 : 5.5)); plates['dir' + d].position.z = ph ? -6 : 0; }); }
-      S.camera.position.set(cx, cy, cz); S.camera.lookAt(cx * 0.6, 0, (ph ? -8 : -19) - sway.y * 0.55);
+      S.camera.position.set(cx, cy, cz); S.camera.lookAt(cx * 0.6, 0, (ph ? -24 : -19) - sway.y * 0.55);
       if (flight) { var p = Math.min(1, (t - flight.t) / (V.reduce ? 0.05 : flight.dur)), e = p * p * (3 - 2 * p);
         gl.position.lerpVectors(flight.a, flight.b, e); gl.position.y += Math.sin(p * Math.PI) * 2.5;
         var dx = flight.b.x - flight.a.x, dz = flight.b.z - flight.a.z; if (Math.abs(dx) + Math.abs(dz) > 0.1) gl.rotation.y = Math.atan2(-dx, -dz);
