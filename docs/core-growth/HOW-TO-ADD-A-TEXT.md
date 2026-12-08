@@ -4,6 +4,8 @@ Job T wrote this note (2026-11-24). It is for every job that writes stories, cha
 
 **Why a store?** Every Chromebook already downloads about 40 MB when it starts. Long texts would make that worse. So a text lives in its own file and is loaded **only when a boy opens it**.
 
+**Visual support (HoS 2026-11-27):** before building, read the text and every question on it, and write the unit's Visual Support Plan in `docs/visual-plans/<unit id>.md`. Rules: `docs/VISUAL-SUPPORT.md`.
+
 ## 1. Write the text
 Make `texts/<JOB>/<ID>.txt`. The file name is the id, and the id starts with your job letters, for example `texts/C45/C45.ANTS.01.txt`.
 
@@ -35,6 +37,8 @@ queen: the one ant that lays all the eggs
 - **pic** (optional): a picture already in the shared art library `art/pics/`, with its row in `art/CATALOG.md` (`art/README.md`).
 - **words** (optional): the robust-vocabulary words for this text, 5–8 of them, each with a kid-friendly meaning of 120 letters at most. A boy taps the word in the Reader to see its meaning. Each one must be **one word, written exactly as it appears in the text** ("gasped", not "gasp"); the check refuses anything else.
 - **Pages:** a page is what fits on one screen of the Reader. Aim for about 80–150 words a page for Grades 2–3, 150–250 for 4–5 and 200–300 for 6–8. K–1 pages are 1–3 sentences.
+
+**A picture on each page (K–1 listen-along stories).** Put `[pic: name.webp]` (a picture in `art/pics` with its catalog row) or `[pic: 🐐🌾]` (a few emoji, no letters) on its own line inside a page. The Reader shows it above that page's words. Example: `texts/F/F.LA.K01.txt`.
 
 ## 2. Check it
 ```bash

@@ -1,0 +1,14 @@
+id: FH1.K.19
+title: Hop Can Dig
+grade: K
+kind: story
+topic: Friends on Maple Street
+source: original
+---
+Hop can dig. Gad can see Hop dig.
+===
+Hop dug in the mud. Dig, dig, dig!
+===
+Hop dug up a lid. It is a pot lid!
+
+Hop ran to Dan. Dan has a pot. It is his lid. Dan can pat Hop.

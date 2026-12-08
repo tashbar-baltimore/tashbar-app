@@ -13,16 +13,22 @@ function muCtx(){ if(!MU.ctx){ const AC=window.AudioContext||window.webkitAudioC
 function muLoadSfx(){ const c=muCtx(); if(!c) return; Object.keys(MU_SFX).forEach(k=>{ if(MU.sfx[k]) return; fetch(MU_SFX[k]).then(r=>r.arrayBuffer()).then(a=>c.decodeAudioData(a)).then(b=>{ MU.sfx[k]=b; }).catch(()=>{}); }); }
 function muFx(k,vol,rate){ try{ if(!SND.on) return false; const c=muCtx(), b=MU.sfx[k]; if(!c||!b) return false; const s=c.createBufferSource(), g=c.createGain(); s.buffer=b; if(rate) s.playbackRate.value=rate; g.gain.value=(vol==null?.8:vol)*muSfxVol(); s.connect(g); g.connect(c.destination); s.start(); return true; }catch(e){ return false; } }
 function muSfxVol(){ const m=muPrefs(); return .35+.65*(m.vol==null?.6:m.vol); }
-function muPrefs(){ const st=A.st; if(!st) return {mood:'off',vol:.6}; st.music=st.music||{mood:'off',vol:.6}; if(st.music.mood==='niggun') st.music.mood='off'; if(st.music.mood==='club') st.music.mood='mix'; return st.music; }
-/* real sound effects in place of the synth beeps (synth stays as a fallback until the files decode) */
+function muPrefs(){ const st=A.st; if(!st) return {mood:'off',vol:.6}; st.music=st.music||{mood:'off',vol:.6}; if(st.music.mood==='niggun') st.music.mood='off'; if(st.music.mood==='club') st.music.mood='mix'; st.music.mood=muFour(st.music.mood); return st.music; }
+/* FOUR MOODS (HoS 2026-12-02: "insane simplicity"): Calm (focus), Happy (mix), Energy (power: the high-energy beats and the lively orchestra), Quiet (off).
+   A boy who saved one of the old 14 styles keeps the nearest of the four. */
+function muFour(m){ return m==='off'||m==='focus'||m==='mix'||m==='power'?m:['edm','trance','techno','dnb','energy'].indexOf(m)>=0?'power':m?'mix':'off'; }
+/* real sound effects in place of the synth beeps (synth stays as a fallback until the files decode).
+   HoS 2026-12-01 ("use the library sounds for right and wrong ... everything means everything"): the shared sound library (TLK.sfx, src/UiKit.html) plays first;
+   these five recordings play only when the library has not loaded yet. */
+function tlkFx(n){ try{ return !!(window.TLK&&TLK.sfx&&TLK.sfx(n)); }catch(e){ return false; } }
 (function(){ const o={right:SND.right.bind(SND),wrong:SND.wrong.bind(SND),coin:SND.coin.bind(SND),win:SND.win.bind(SND),level:SND.level.bind(SND),tap:SND.tap.bind(SND)};
- SND.right=function(combo){ if(!muFx('right',.75,1+Math.min(combo||0,8)*.03)) o.right(combo); };
- SND.wrong=function(){ if(!muFx('miss',.6)) o.wrong(); };
- SND.coin=function(i){ if(!muFx('coin',.55,1+((i||0)%4)*.05)) o.coin(i); };
- SND.win=function(){ if(!muFx('mastered',.8)) o.win(); };
- SND.level=function(){ if(!muFx('fanfare',.9)) o.level(); };
- SND.tap=function(){ if(!muFx('tap',.5)) o.tap(); };
- if(typeof window.p3Fanfare==='function') window.p3Fanfare=function(){ if(!muFx('fanfare',.95)) o.level(); };
+ SND.right=function(combo){ if(tlkFx((combo||0)>=3&&(combo||0)%3===0?'combo':'right')) return; if(!muFx('right',.75,1+Math.min(combo||0,8)*.03)) o.right(combo); };
+ SND.wrong=function(){ if(tlkFx('wrong')) return; if(!muFx('miss',.6)) o.wrong(); };
+ SND.coin=function(i){ if(tlkFx((i||0)>=3?'badge':'coin')) return; if(!muFx('coin',.55,1+((i||0)%4)*.05)) o.coin(i); };
+ SND.win=function(){ let si=false; try{ si=A.view==='signin'; }catch(e){} if(tlkFx(si?'welcome':'done')) return; if(!muFx('mastered',.8)) o.win(); };
+ SND.level=function(){ if(tlkFx('level')) return; if(!muFx('fanfare',.9)) o.level(); };
+ SND.tap=function(){ if(tlkFx('tap')) return; if(!muFx('tap',.5)) o.tap(); };
+ if(typeof window.p3Fanfare==='function') window.p3Fanfare=function(){ if(tlkFx('level')) return; if(!muFx('fanfare',.95)) o.level(); };
  document.addEventListener('pointerdown',()=>{ muCtx(); muLoadSfx(); },{once:true,capture:true});
 })();
 /* ---------- music ---------- */
@@ -41,6 +47,7 @@ const MU_MOODS=[
  ['focus','🎹','Focus','Calm and steady']
 ];
 const MU_HAPPY=['happy','parade','swing','sunny','hero','arcade','game','energy'];
+const MU_CHEER=['happy','parade','swing','sunny','hero','arcade','game'];   /* Happy (four moods, 2026-12-02): the cheerful songs only; the beats and the lively orchestra are Energy */
 /* ---------- High-energy music (Head of School 2026-11-17: "much more rocking ... techno, trance, EDM ... very high energy"; v384: never call it "club", put it all in Happy Mix).
    Every high-energy track is ORIGINAL, made live in the browser by Web Audio from a fixed recipe (style + seed): no files to download, nothing copyrighted.
    A track runs about 2.5 to 3 minutes: intro, build-up (riser + snare roll), drop, break, build-up, drop, outro.
@@ -141,9 +148,9 @@ function muClubPlayer(t){ const P=muClubPlan(t), A2={_v:0,onended:null}; let c=n
   timer=setInterval(tick,200); tick(); return c.state==='running'?Promise.resolve():c.resume(); };
  A2.pause=function(){ A2._held=i; done=true; off(); };
  A2.duration=P.steps*P.spb/4; return A2; }
-MU_MOODS.splice(1,0,...MU_CLUB_MOODS); MU_HAPPY.push(...MU_CLUB_GENRES); MU_MOODS[0][3]='Everything, shuffled: happy, EDM, trance, techno';
+MU_MOODS.splice(1,0,...MU_CLUB_MOODS); MU_HAPPY.push(...MU_CLUB_GENRES); MU_MOODS[0][3]='Everything, shuffled: happy, EDM, trance, techno'; MU_MOODS.push(['power','⚡','Energy','Big beats, fast and strong']);
 function muIcon(mood){ const r=MU_MOODS.find(x=>x[0]===mood); return r?r[1]:'🎵'; }
-function muTracks(mood){ const all=((MU.info&&MU.info.tracks)||[]).concat(MU_CLUB); return mood==='mix'?all.filter(t=>MU_HAPPY.indexOf(t.mood)>=0):mood==='club'?all.filter(t=>MU_CLUB_GENRES.indexOf(t.mood)>=0):all.filter(t=>t.mood===mood); }
+function muTracks(mood){ const all=((MU.info&&MU.info.tracks)||[]).concat(MU_CLUB); return mood==='mix'?all.filter(t=>MU_CHEER.indexOf(t.mood)>=0):mood==='power'?all.filter(t=>MU_CLUB_GENRES.indexOf(t.mood)>=0||t.mood==='energy'):mood==='club'?all.filter(t=>MU_CLUB_GENRES.indexOf(t.mood)>=0):all.filter(t=>t.mood===mood); }
 function muNextTrack(mood){ const list=muTracks(mood); if(!list.length) return null; MU.q=MU.q||{};
  let q=(MU.q[mood]||[]).filter(id=>list.some(t=>t.id===id));
  if(!q.length){ q=list.map(t=>t.id); for(let i=q.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [q[i],q[j]]=[q[j],q[i]]; } if(q.length>1&&MU.track&&q[0]===MU.track.id) q.push(q.shift()); }
@@ -173,7 +180,7 @@ function muPlay(next){ const m=muPrefs(); if(!SRV.token||!A.st||m.mood==='off'||
  (t.synth?Promise.resolve(''):muFetch(t)).then(url=>{ MU.loading=false; if(muPrefs().mood!==t.pick) return; if(MU.audio) MU.audio.pause(); const a=t.synth?muClubPlayer(t):new Audio(url); a.volume=0; a.onended=()=>{ if(MU.audio===a) muPlay(true); }; MU.audio=a; MU.track=t; a.play().then(()=>muFade(muTarget(),1200)).catch(()=>{}); muUI(); muToast(t); })
   .catch(e=>{ MU.loading=false; console.error('Music',e); muUI(); toast('The music didn’t load. Check the Wi-Fi.'); }); }
 function muLoadInfo(){ if(MU.info||!SRV.token) return Promise.resolve(MU.info); return run('msMusicInfo',SRV.token).then(i=>{ MU.info=i; return i; }).catch(()=>null); }
-function muPlace(){ if(A.view==='play'&&A.play){ const it=A.play.items[A.play.i]; return A.play.c==='READ'||(it&&(it.p||it.t==='write'))?.25:.45; } return 1; }
+function muPlace(){ try{ if(window.tlQuiet&&window.tlQuiet()) return 0; }catch(e){} if(A.view==='play'&&A.play){ const it=A.play.items[A.play.i]; return A.play.c==='READ'||(it&&(it.p||it.t==='write'))?.25:.45; } return 1; }
 function muUI(){ const b=document.getElementById('mubtn'); if(b){ const m=muPrefs(); b.textContent=m.mood==='off'?'🎵':MU.loading?'⏳':muIcon(m.mood); b.setAttribute('aria-label','Music: '+m.mood); }
  const np=document.getElementById('munow'); if(np){ np.innerHTML=MU.loading?'<span class="mueq"><i></i><i></i><i></i></span><b>Getting the music ready…</b>':MU.track?`<span class="mueq on"><i></i><i></i><i></i><i></i></span><span class="mut"><small>Now playing</small><b>${esc(MU.track.title)}</b><small>${esc(MU.track.by)}</small></span><button class="btn munext" data-act="munext" aria-label="Next song">Next ⏭</button>`:''; np.classList.toggle('show',!!(MU.loading||MU.track)); } muPill(); }
 function muToast(t){ try{ if(A.view!=='hub'||!t) return; const el=document.getElementById('mutoast')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'mutoast'}));
@@ -186,12 +193,11 @@ function muPanel(){ const wait=!MU.info&&!!SRV.token; MU.slow=false; muDraw(wait
  muLoadInfo().then(()=>{ clearTimeout(t); if(open()){ MU.slow=false; muDraw(false); } }); }
 function muDraw(wait){ { const m=muPrefs(), off=MU.info&&MU.info.off;
  const mood=(k,ic,name,sub,dis)=>`<button class="mumood ${m.mood===k?'on':''}" data-act="mumood" data-m="${k}" ${dis?'disabled':''}><span class="mui">${ic}</span><b>${name}</b><small>${sub}</small></button>`;
- A.overlay={html:`<div class="overlay" data-act="closeov-bg"><div class="ocard mupanel" role="dialog" aria-modal="true" aria-label="Music">
+ A.overlay={html:`<div class="overlay" data-act="closeov-bg"><div class="ocard mupanel" role="dialog" aria-modal="true" aria-label="Music">${window.TLK?TLK.x('data-act="closeov"','tr'):'<button type="button" class="btn" data-act="closeov" aria-label="Close">✕</button>'}
  <h2>🎵 Music</h2>${off?'<p class="muoff">Your teacher turned music off for the school right now. Sound effects still work.</p>':''}
- <p class="musub">${MU.slow?'The songs are taking a long time to come. Tap Done and try the music button again in a minute.':wait?'⏳ Getting the songs ready…':'Pick a kind of music. It keeps playing new songs of that kind.'}</p><div class="mumoods">${mood('off','🔇','No music','Quiet. Game sounds stay on.',false)}${MU_MOODS.map(r=>mood(r[0],r[1],r[2],r[3]+(muTracks(r[0]).length?' · '+muTracks(r[0]).length+' songs':''),off||wait)).join('')}</div>
+ <p class="musub">${MU.slow?'The songs are taking a long time to come. Close this and try the music button again in a minute.':wait?'⏳ Getting the songs ready…':'Pick a kind of music. It keeps playing new songs of that kind.'}</p><div class="mumoods">${mood('off','🔇','No music','Quiet. Game sounds stay on.',false)}${MU_MOODS.map(r=>mood(r[0],r[1],r[2],r[3]+(muTracks(r[0]).length?' · '+muTracks(r[0]).length+' songs':''),off||wait)).join('')}</div>
  <label class="muvol"><span>🔈</span><input type="range" id="muvol" min="0" max="100" value="${Math.round((m.vol==null?.6:m.vol)*100)}" aria-label="Volume"><span>🔊</span></label>
- <p class="muhp">🎧 Please use headphones, so the music is just for you.</p><p id="munow" class="munow"></p>
- <button class="btn go big" data-act="closeov">Done</button></div></div>`};
+ <p class="muhp">🎧 Please use headphones, so the music is just for you.</p><p id="munow" class="munow"></p></div></div>`};
  const cur=document.querySelector('.mupanel'); if(cur){ const t=document.createElement('div'); t.innerHTML=A.overlay.html; const nw=t.querySelector('.mupanel'), y=cur.scrollTop; cur.innerHTML=nw.innerHTML; cur.scrollTop=y; } else render(); muUI(); } }
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-act]'); if(!b) return; const a=b.dataset.act;
  if(a==='mubtn'){ muCtx(); muLoadSfx(); return muPanel(); }

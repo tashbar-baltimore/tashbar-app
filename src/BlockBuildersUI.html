@@ -1,6 +1,6 @@
 <script>
 /* BLOCK BUILDERS WORKBOOK player (HoS 2026-11-22: "a mix of A and B, the full shebang").
-   The boy opens his workbook (the 📘 button on his Math map). Every job has two parts:
+   The boy opens his workbook from the Workshop in the Golden City (ShCity.html: a shell page, SHK.host, draws the top). Every job has two parts:
      1. WATCH ME (B): Dot or Tenzi says the job's words out loud, then the job's example plays one step per tap,
         with the numbers on the mat and the blocks moving (ones snap into a new ten, a ten breaks into 10 ones).
      2. THE WORKBOOK PAGE (A + B): the page itself, as printed, with the boy's name and today's date on it.
@@ -16,6 +16,10 @@
  const X=window.BBX={ready:true,open:false,view:'home',job:null,mine:null,vals:{},ok:{},first:{},miss:{},strokes:[],tool:'tap',sel:null,undo:[],dirty:0,mute:false,t0:0};
  window.BB_LIVE=window.BB_LIVE||'on';   /* 'on' = Math levels 2-4 and TEST- boys, 'all' = every boy, 'test' = TEST- boys only, 'off' */
  const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ /* button system step 7: the workbook's action buttons are the kit's (MAIN = the one thing to do now, QUIET = every other choice), words only */
+ const KT=(ic,lab,a)=>window.TLK?TLK.tool(ic,lab,a):'<button type="button" class="bbx-hear" aria-label="'+E(lab)+'" '+a+'>'+ic+'</button>';
+ const KL=(k,t)=>window.TLK?TLK.pill(k,t):E(t);
+ const KB=(main,t,a,x)=>window.TLK?(main?TLK.main(t,a,x):TLK.quiet(t,a,x)):'<button type="button" class="bbx-btn'+(main?' go':'')+'" '+a+'>'+E(t)+'</button>';
  const B=()=>window.BB_BOOK;
  const pad2=n=>String(n).padStart(2,'0');
  function call(fn){ const a=[].slice.call(arguments,1); return new Promise((ok,no)=>{ try{ google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn].apply(null,a); }catch(e){ no(e); } }); }
@@ -28,16 +32,13 @@
 
  /* ---------------- CSS ---------------- */
  function css(){ if(document.getElementById('bbx-css')) return; const s=document.createElement('style'); s.id='bbx-css'; s.textContent=`
-#bbx{position:fixed;inset:0;z-index:2147482000;background:#e9edf4;color:#1d2433;font:16px/1.4 'Nunito','Segoe UI',system-ui,sans-serif;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none}
+#bbx{position:relative;flex:1 1 auto;min-height:0;color:#1d2433;font:16px/1.4 'Nunito','Segoe UI',system-ui,sans-serif;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none}
 #bbx *{box-sizing:border-box}
-#bbx button{font:inherit;color:inherit;cursor:pointer}
-.bbx-top{flex:none;display:flex;align-items:center;gap:8px;padding:8px 12px;background:#1d2433;color:#fff;min-height:56px}
-.bbx-top .t{flex:1;min-width:0;font-weight:800;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bbx-top .t small{display:block;font-weight:600;font-size:12px;opacity:.75}
-.bbx-ib{border:0;background:rgba(255,255,255,.14);color:#fff!important;border-radius:12px;min-width:44px;height:44px;padding:0 12px;font-weight:800;font-size:16px;display:inline-flex;align-items:center;gap:6px}
-.bbx-ib.on{background:#f08a24}
+#bbx button:not(.tlk){font:inherit;color:inherit;cursor:pointer}
 .bbx-star{background:#ffd34d;color:#1d2433!important}
 .bbx-scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
+.bbx-row{flex:none;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:0 14px 6px;flex-wrap:wrap}
+.bbx-row .tlk-pill{flex:none}
 .bbx-wrap{max-width:900px;margin:0 auto;padding:14px 12px 120px}
 .bbx-cover{background:linear-gradient(135deg,#2a6fdb,#7b4fd6);color:#fff;border-radius:22px;padding:22px 20px;box-shadow:0 8px 24px rgba(42,111,219,.25);position:relative;overflow:hidden}
 .bbx-cover h1{margin:0 0 4px;font-size:28px;line-height:1.1;padding-right:70px}
@@ -56,7 +57,15 @@
 .bbx-job.done{border-color:#8fd3a8;background:#effaf3}
 .bbx-job.soon{opacity:.55;cursor:default}
 .bbx-sh{display:flex;gap:4px;margin-top:auto}.bbx-sh span{font-size:11px;font-weight:800;border-radius:8px;padding:2px 6px;background:#e6eaf2}.bbx-sh span.d{background:#1f9d55;color:#fff}.bbx-sh span.p{background:#ffd9b0}
-.bbx-soon{color:#5b6475;font-size:14px;background:#f6f7fa;border:1px dashed #cfd5e0;border-radius:12px;padding:10px 12px}
+.bbx-soon{color:#5b6475;font-size:14px;padding:4px 0}
+/* button system step 7 (Workbook, HoS 2026-11-25: "do the whole labeling and button system there"): buttons are the kit's, labels are kit pills; holders flat */
+#bbx .tlk.bbx-jt{padding:10px 12px;min-height:88px;gap:4px}.bbx-jt small{color:#5b6475;font-size:12px;font-weight:700}.bbx-jt b{font-size:14px;line-height:1.2}
+.bbx-jt .bbx-sh{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}.bbx-jt .bbx-sh .tlk-pill{font-size:11px;padding:2px 6px}
+.bbx-cover{box-shadow:none}#bbx .bbx-cover .who{background:none;padding:0;border:0;box-shadow:none;font-size:17px;line-height:1.35}
+.bbx-tools{align-items:center}.bbx-tools .tlk-pill{font-size:14px;padding:8px 12px}
+.bbx-band>div:first-child{min-width:0}.bbx-band .tlk-pill{white-space:normal}
+#bbx .bbx-ph:has(.tlk-tool){align-items:center}#bbx .bbx-ph .tlk.tlk-tool{width:44px;height:44px;min-width:44px;font-size:17px}
+.bbx-pnote{border:0}.bbx-done{box-shadow:none}.bbx-job small .tlk-pill{font-size:12px;padding:2px 8px;margin-left:4px}.bbx-job.soon .tlk-pill{white-space:normal}.bbx-soon .tlk-pill{white-space:normal}
 /* watch me */
 .bbx-say{display:flex;gap:12px;align-items:center;background:#e6efff;border-radius:16px;padding:12px 14px;font-size:18px;font-weight:700}
 .bbx-av{flex:none;width:54px;text-align:center;font-size:12px;font-weight:900}
@@ -170,10 +179,7 @@
 .bbx-done h2{font-size:30px;margin:8px 0}
 .bbx-timer{font-variant-numeric:tabular-nums}
 /* the door on the map */
-#bbx-door{position:fixed;right:52px;top:calc(env(safe-area-inset-top) + 14px);z-index:60;border:2px solid rgba(255,255,255,.7);border-radius:999px;background:linear-gradient(135deg,#2a6fdb,#7b4fd6);color:#fff;font:900 14px/1 'Nunito',system-ui,sans-serif;height:38px;padding:0 12px 0 8px;box-shadow:0 4px 12px rgba(42,111,219,.45);display:flex;align-items:center;gap:6px;cursor:pointer;animation:bbxdoor 2.6s ease-in-out 3}
-#bbx-door .i{font-size:20px;line-height:1}
 @keyframes bbxdoor{0%,100%{transform:none}50%{transform:scale(1.07)}}
-body.bbx-open>:not(#bbx):not(script):not(style):not(#bbx-pad){visibility:hidden!important}
 @media (max-width:560px){ .bbx-cover .bl{display:none} .bbx-cover h1{padding-right:0} .bbx-paper{padding:14px 10px 50px} .bbx-band h2{font-size:21px} .bbx-it .tx{font-size:15px} .bbx-nd b{min-width:80px} .bbx-foot{left:10px;right:10px} }
 @media (prefers-reduced-motion:reduce){ #bbx *{animation:none!important;transition:none!important} }
 `; document.head.appendChild(s); }
@@ -389,10 +395,10 @@ body.bbx-open>:not(#bbx):not(script):not(style):not(#bbx-pad){visibility:hidden!
  function avatar(who){ return who==='tenzi'?'<div class="bbx-av"><div class="ten"></div>Tenzi</div>':'<div class="bbx-av"><div class="one"></div>Dot</div>'; }
  function watchHTML(){ const j=X.job, ex=X.wex||j.ex, step=X.wstep||0; const lines=ex?exLines(ex):[];
   const words=X.wex?'Watch me do one like yours. Tap Next step.':j.says;
-  let h=`<div class="bbx-wrap"><div class="bbx-say">${avatar(j.who)}<div style="flex:1">${E(words)}</div><button type="button" class="bbx-hear" data-bb="hear" aria-label="Read it to me">🔊</button></div>`;
+  let h=`<div class="bbx-wrap"><div class="bbx-say">${avatar(j.who)}<div style="flex:1">${E(words)}</div>${KT('🔊','Read it to me','data-bb="hear"')}</div>`;
   if(ex){ h+=`<div class="bbx-watch"><div>${exVisual(ex,step)}</div><div class="bbx-steps"><div style="font-weight:900;margin-bottom:6px;color:#f08a24">${ex.t==='text'?'EXAMPLE':'WATCH ME · '+(ex.a)+' '+(ex.t==='borrow'?'−':'+')+' '+ex.b}</div><ol>${lines.map((l,i)=>`<li class="${i<step?'was':i===step?'now':''}">${E(l)}</li>`).join('')}</ol></div></div>`;
-   h+=`<div class="bbx-cta">${step>0?'<button type="button" class="bbx-btn" data-bb="wback">◀ Back</button>':''}${step<lines.length-1?'<button type="button" class="bbx-btn go" data-bb="wnext">Next step ▶</button>':''}${step>=lines.length-1?`<button type="button" class="bbx-btn y" data-bb="topage">${X.wex?'◀ Back to my page':'✏️ Open my workbook page'}</button>`:''}</div>`; }
-  else h+=`<div class="bbx-cta"><button type="button" class="bbx-btn y" data-bb="topage">✏️ Open my workbook page</button></div>`;
+   h+=`<div class="bbx-cta">${step>0?KB(0,'‹ Back','data-bb="wback"'):''}${step<lines.length-1?KB(1,'Next step','data-bb="wnext"'):''}${step>=lines.length-1?KB(1,X.wex?'Back to my page':'Open my workbook page','data-bb="topage"'):''}</div>`; }
+  else h+=`<div class="bbx-cta">${KB(1,'Open my workbook page','data-bb="topage"')}</div>`;
   return h+'</div>'; }
 
  /* ---------------- the page ---------------- */
@@ -400,59 +406,65 @@ body.bbx-open>:not(#bbx):not(script):not(style):not(#bbx-pad){visibility:hidden!
   if(ex.t==='text') return `<div class="bbx-exb"><div>${lines.map(l=>'<div>'+E(l)+'</div>').join('')}</div></div>`;
   return `<div class="bbx-exb"><div>${exVisual(ex,lines.length-1).replace(/ big"/,'"').replace(/<div class="bbx-blocks"[\s\S]*$/,'')}</div><div><b>Example</b>${lines.map((l,i)=>'<div>'+(i+1)+' '+E(l)+'</div>').join('')}</div></div>`; }
  function paperHTML(j,opts){ opts=opts||{}; const sec=secOf(j.sec), who=opts.name!=null?opts.name:me().name, date=new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
-  let n=0, h=`<div class="bbx-band"><div><span class="bbx-tag">${E(j.tag)}</span><h2>Job ${j.n} · ${E(j.title)}${j.sheet?` <small style="font-size:15px;color:#f08a24">Sheet ${j.sheet}</small>`:''}</h2></div><div class="bbx-nd">${j.timed?`Time <b class="bbx-timer" data-bb="time">${opts.readonly?'':'0:00'}</b><br><br>`:''}Name <b>${E(who)}</b><br><br>Date <b>${E(opts.date||date)}</b></div></div>`;
-  h+=`<div class="bbx-say">${avatar(j.who)}<div style="flex:1"><b>${j.who==='tenzi'?'Tenzi':'Dot'} says:</b> ${E(j.says)}</div>${opts.readonly?'':'<button type="button" class="bbx-hear" data-bb="hear" aria-label="Read it to me">🔊</button>'}</div>`;
+  let n=0, h=`<div class="bbx-band"><div>${KL('subj',j.tag)}<h2>Job ${j.n} · ${E(j.title)}${j.sheet?` <small style="font-size:15px;color:#f08a24">Sheet ${j.sheet}</small>`:''}</h2></div><div class="bbx-nd">${j.timed?`Time <b class="bbx-timer" data-bb="time">${opts.readonly?'':'0:00'}</b><br><br>`:''}Name <b>${E(who)}</b><br><br>Date <b>${E(opts.date||date)}</b></div></div>`;
+  h+=`<div class="bbx-say">${avatar(j.who)}<div style="flex:1"><b>${j.who==='tenzi'?'Tenzi':'Dot'} says:</b> ${E(j.says)}</div>${opts.readonly?'':KT('🔊','Read it to me','data-bb="hear"')}</div>`;
   h+=exBox(j);
   if(X.pencil&&!opts.readonly) h+=`<div class="bbx-pnote">✏️ Pencil page: write every answer with your pen, just like on paper. When you finish, tap <b>Check my work</b> and the right answers will show in green next to yours.</div>`;
   let ci=0;
-  j.parts.forEach((p,pi)=>{ const cols=p.cols||2; h+=`<div class="bbx-part">${p.d?`<div class="bbx-ph">${p.L?`<b>${E(p.L)}</b>`:''}<span>${E(p.d)}</span>${opts.readonly?'':`<button type="button" class="bbx-hear" style="width:34px;height:34px;font-size:15px" data-bb="hearp" data-p="${pi}" aria-label="Read it to me">🔊</button>`}</div>`:''}${p.ex?`<div class="bbx-exb">${E(p.ex)}</div>`:''}<div class="bbx-grid" style="grid-template-columns:repeat(var(--bbc${cols}),minmax(0,1fr))">`;
+  j.parts.forEach((p,pi)=>{ const cols=p.cols||2; h+=`<div class="bbx-part">${p.d?`<div class="bbx-ph">${p.L?`<b>${E(p.L)}</b>`:''}<span>${E(p.d)}</span>${opts.readonly?'':KT('🔊','Read it to me',`data-bb="hearp" data-p="${pi}"`)}</div>`:''}${p.ex?`<div class="bbx-exb">${E(p.ex)}</div>`:''}<div class="bbx-grid" style="grid-template-columns:repeat(var(--bbc${cols}),minmax(0,1fr))">`;
    p.items.forEach(()=>{ const c=X.cj[ci++]; n++; h+=itemHTML(c,c.it.t==='code'?'':n); });
    h+='</div></div>'; });
   if((j.inspect||j.score)&&!X.pencil){ const g=X.cj.filter(c=>c.graded), sc=g.filter(c=>X.ok[c.id]&&X.first[c.id]).length; h+=`<div style="margin-top:16px;font-weight:900;font-size:18px">${j.inspect?'Inspection score':'My score'}: <span style="border-bottom:2px solid #1d2433;padding:0 10px">${opts.readonly||X.done?sc:''}</span> out of ${j.inspect||j.score}</div>`; }
-  if(!opts.readonly) h+=X.pencil?(X.checked?`<div class="bbx-pnote" style="margin-top:18px">✅ Checked! Look at each green answer next to yours. Fix any that don’t match with your pen.</div><button type="button" class="bbx-btn go bbx-fin" data-bb="pdone">🏁 I fixed my mistakes</button>`:`<button type="button" class="bbx-btn y bbx-fin" data-bb="pcheck">✅ Check my work</button>`):`<button type="button" class="bbx-btn y bbx-fin" data-bb="finish">✅ I finished this page</button>`;
+  if(!opts.readonly) h+=X.pencil?(X.checked?`<div class="bbx-pnote" style="margin-top:18px">✅ Checked! Look at each green answer next to yours. Fix any that don’t match with your pen.</div><div class="bbx-cta">${KB(1,'I fixed my mistakes','data-bb="pdone"')}</div>`:`<div class="bbx-cta">${KB(1,'Check my work','data-bb="pcheck"')}</div>`):`<div class="bbx-cta">${KB(1,'I finished this page','data-bb="finish"')}</div>`;
   h+=`<div class="bbx-foot"><span>Block Builders: ${E(sec.name)}</span><span>Job ${j.n} of ${sec.of}${j.sheet?', Sheet '+j.sheet:''}</span></div>`;
   return h; }
  function colVars(){ const w=window.innerWidth; const map={1:1,2:w<520?1:2,3:w<520?2:3,4:w<520?2:w<760?3:4,6:w<520?3:w<760?4:6}; return Object.keys(map).map(k=>`--bbc${k}:${map[k]}`).join(';'); }
 
  /* ---------------- screens ---------------- */
+ /* button system step 5: labels a boy only reads (Next, Page on the way) are kit pills, flat, never a button */
+ function L(k,t){ return window.TLK?TLK.pill(k,t):E(t); }
  function homeHTML(){ const bk=B(), nx=nextJob(), m=me();
-  let h=`<div class="bbx-wrap"><div class="bbx-cover"><h1>📘 ${E(bk.title)}</h1><p>${E(bk.sub)}</p><div class="who">Hi, builder! Let’s get to work! · This book belongs to: <b>${E(m.name||'me')}</b></div><div class="bl">${rods(3,4)}</div>${nx?`<div><button type="button" class="bbx-next" data-bb="job" data-j="${nx.id}">▶ Next: Job ${nx.n} · ${E(nx.title)}</button></div>`:'<div class="who">🏆 Every page here is done. Amazing building!</div>'}</div>`;
+  let h=`<div class="bbx-wrap"><div class="bbx-cover"><h1>📘 ${E(bk.title)}</h1><p>${E(bk.sub)}</p><div class="who">Hi, builder! Let’s get to work! · This book belongs to: <b>${E(m.name||'me')}</b></div><div class="bl">${rods(3,4)}</div>${nx?`<div class="bbx-cta" style="justify-content:flex-start">${KB(1,'Next: Job '+nx.n+' · '+nx.title,`data-bb="job" data-j="${nx.id}"`)}</div>`:'<div class="who">🏆 Every page here is done. Amazing building!</div>'}</div>`;
   bk.sections.forEach(s=>{ const js=jobsOf(s.k); const nums=[]; js.forEach(j=>{ if(nums.indexOf(j.n)<0) nums.push(j.n); });
    const doneN=nums.filter(n=>{ const a=js.find(j=>j.n===n&&(!j.sheet||j.sheet==='A')); return a&&jobDone(a); }).length;
    h+=`<div class="bbx-sec"><h2><span>${s.ico}</span>${E(s.name)}</h2><div class="sub">${E(s.sub)} · ${E(s.pages)}</div>`;
    if(s.of) h+=`<div class="bbx-bar"><i style="width:${Math.round(doneN/s.of*100)}%;background:${s.color}"></i></div>`;
    h+='<div class="bbx-jobs">';
-   for(let n=1;n<=s.of;n++){ const two=js.filter(j=>j.n===n); if(!two.length){ h+=`<div class="bbx-job soon"><small>Job ${n}</small><b>📦 Page on the way</b></div>`; continue; }
+   for(let n=1;n<=s.of;n++){ const two=js.filter(j=>j.n===n); if(!two.length){ h+=`<div class="bbx-job soon"><small>Job ${n}</small>${L('lock','Page on the way')}</div>`; continue; }
     const a=two.find(j=>!j.sheet||j.sheet==='A')||two[0]; const isNext=nx&&nx.id===a.id; const d=jobDone(a);
-    h+=`<button type="button" class="bbx-job${isNext?' next':''}${d?' done':''}" data-bb="job" data-j="${a.id}"><small>Job ${n}${isNext?' · ▶ next':''}</small><b>${E(a.title)}</b><div class="bbx-sh">${two.map(j=>{ const p=pageState(j.id); return `<span class="${p&&p.done?'d':p?'p':''}">${j.sheet?j.sheet+' ':''}${p&&p.done?'★'.repeat(stars(p.score,p.total)):p?'…':''}</span>`; }).join('')}</div></button>`; }
+    h+=`<button type="button" class="${window.TLK?'tlk tlk-tile ':''}bbx-jt" data-bb="job" data-j="${a.id}"><small>Job ${n}${isNext?' '+L('now','Next'):d?' '+L('prog','Done'):''}</small><b>${E(a.title)}</b><div class="bbx-sh">${two.map(j=>{ const p=pageState(j.id); return p&&p.done?L('prog',(j.sheet?'Sheet '+j.sheet+' ':'')+'★'.repeat(stars(p.score,p.total))):p?L('now',(j.sheet?'Sheet '+j.sheet+' ':'')+'started'):''; }).join('')}</div></button>`; }
    h+='</div>';
-   if(!s.of) h+=`<div class="bbx-soon">📦 These pages are on the way. Keep building!</div>`;
+   if(!s.of) h+=`<div class="bbx-soon">${L('lock','These pages are on the way. Keep building!')}</div>`;
    h+='</div>'; });
   return h+'</div>'; }
- function doneHTML(){ if(X.pencil){ const nx=nextJob(); return `<div class="bbx-wrap"><div class="bbx-done"><div class="stars">✏️</div><h2>Page done, builder!</h2><p style="font-size:18px;font-weight:700">You wrote it, checked it and fixed it, just like a real builder. Your rebbe will look at your page.</p><div class="bbx-cta">${nx?`<button type="button" class="bbx-btn go" data-bb="job" data-j="${nx.id}">▶ Next job</button>`:''}<button type="button" class="bbx-btn" data-bb="home">📘 My workbook</button></div></div></div>`; }
+ function doneHTML(){ if(X.pencil){ const nx=nextJob(); return `<div class="bbx-wrap"><div class="bbx-done"><div class="stars">✏️</div><h2>Page done, builder!</h2><p style="font-size:18px;font-weight:700">You wrote it, checked it and fixed it, just like a real builder. Your rebbe will look at your page.</p><div class="bbx-cta">${nx?KB(1,'Next job',`data-bb="job" data-j="${nx.id}"`):''}${KB(0,'My workbook','data-bb="home"')}</div></div></div>`; }
   const j=X.job, g=X.cj.filter(c=>c.graded), sc=g.filter(c=>X.first[c.id]).length, st=stars(sc,g.length); const sib=j.sheet==='A'?B().byId[j.id.slice(0,3)+'B']:null; const nx=nextJob();
   return `<div class="bbx-wrap"><div class="bbx-done"><div class="stars">${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</div><h2>Job done, builder!</h2><p style="font-size:18px;font-weight:700">${sc} of ${g.length} right on the first try${X.timeTxt?' · ⏱ '+X.timeTxt:''}</p>
    ${sib&&sc/g.length<.8?`<p style="color:#a85a12;font-weight:800">Sheet B has the same job with new numbers. One more try makes it strong!</p>`:''}
-   <div class="bbx-cta">${sib?`<button type="button" class="bbx-btn ${sc/g.length<.8?'y':''}" data-bb="job" data-j="${sib.id}" data-direct="1">📄 Sheet B: more practice</button>`:''}${nx?`<button type="button" class="bbx-btn go" data-bb="job" data-j="${nx.id}">▶ Next job</button>`:''}<button type="button" class="bbx-btn" data-bb="home">📘 My workbook</button></div></div></div>`; }
+   <div class="bbx-cta">${sib?KB(0,'Sheet B: more practice',`data-bb="job" data-j="${sib.id}" data-direct="1"`):''}${nx?KB(1,'Next job',`data-bb="job" data-j="${nx.id}"`):''}${KB(0,'My workbook','data-bb="home"')}</div></div></div>`; }
 
- function topHTML(){ const j=X.job; if(X.view==='home') return `<button type="button" class="bbx-ib" data-bb="close" aria-label="Close">✕</button><div class="t">📘 My Workbook<small>Block Builders</small></div><button type="button" class="bbx-ib" data-bb="mute">${X.mute?'🔇':'🔊'}</button>`;
-  const sec=secOf(j.sec); const g=X.cj?X.cj.filter(c=>c.graded):[], okN=g.filter(c=>X.ok[c.id]).length;
-  return `<button type="button" class="bbx-ib" data-bb="home" aria-label="Back to my workbook">◀ 📘</button><div class="t">Job ${j.n} · ${E(j.title)}<small>${E(sec.name)}${j.sheet?' · Sheet '+j.sheet:''}</small></div>${X.view==='page'&&!X.pencil?`<span class="bbx-ib bbx-star">⭐ ${okN}/${g.length}</span>`:''}<button type="button" class="bbx-ib" data-bb="mute">${X.mute?'🔇':'🔊'}</button>`; }
- function toolsHTML(){ const T=(k,lab)=>`<button type="button" class="bbx-tl${X.tool===k?' on':''}" data-tool="${k}">${lab}</button>`;
-  return `<div class="bbx-tools">${T('tap','👆 Tap')}${T('pen','✏️ Pen')}${['#1d2433','#2a6fdb','#d64545'].map(c=>`<button type="button" class="bbx-tl${X.color===c&&X.tool==='pen'?' on':''}" data-color="${c}" aria-label="pen color"><i style="background:${c}"></i></button>`).join('')}${T('erase','🧽 Eraser')}<button type="button" class="bbx-tl" data-bb="undo">↶ Undo</button><button type="button" class="bbx-tl" data-bb="clear">🗑 Clear pen</button>${X.job.ex?'<button type="button" class="bbx-tl" data-bb="watch">👀 Watch me</button>':''}<button type="button" class="bbx-tl${X.pencil?' on':''}" data-bb="pencil" title="Write every answer with the pen, like on paper">${X.pencil?'✏️ Pencil page: on':'✏️ Pencil page'}</button></div>`; }
+ /* THE TOP IS THE SHELL'S (one-door cleanup, 2026-12-03): the house, Back, the plaque, the clock and his money come from SHK.host (ShCity.html).
+    The workbook names the page and says what Back does; one small row under it holds the page's progress and the sound switch. */
+ function head(){ const H=X.host; if(!H) return; const j=X.job;
+  if(X.view==='home'||!j){ H.title('Block Builders','My Workbook'); H.back(null); return; }
+  H.title('Job '+j.n+' · '+j.title,secOf(j.sec).name+(j.sheet?' · Sheet '+j.sheet:'')); H.back(()=>{ save(true); X.view='home'; X.job=null; X.sel=null; hush(); clearInterval(X.timer); draw(); }); }
+ function rowHTML(){ const g=X.job&&X.cj?X.cj.filter(c=>c.graded):[], okN=g.filter(c=>X.ok[c.id]).length;
+  return `${X.view==='page'&&!X.pencil&&X.job?KL('prog',okN+' of '+g.length+' right'):''}${KT(X.mute?'🔕':'🔔',X.mute?'Sound off: turn it on':'Sound on: turn it off','data-bb="mute"')}`; }
+ function toolsHTML(){ const T=(k,lab)=>X.tool===k?KL('now',lab):KB(0,lab,`data-tool="${k}"`,'tlk-small');
+  return `<div class="bbx-tools">${T('tap','Tap')}${T('pen','Pen')}${['#1d2433','#2a6fdb','#d64545'].map(c=>`<button type="button" class="bbx-tl${X.color===c&&X.tool==='pen'?' on':''}" data-color="${c}" aria-label="pen color"><i style="background:${c}"></i></button>`).join('')}${T('erase','Eraser')}${KB(0,'Undo','data-bb="undo"','tlk-small')}${KB(0,'Clear pen','data-bb="clear"','tlk-small')}${X.job.ex?KB(0,'Watch me','data-bb="watch"','tlk-small'):''}${X.pencil?KL('now','Pencil page')+KB(0,'Stop pencil page','data-bb="pencil"','tlk-small'):KB(0,'Pencil page','data-bb="pencil" title="Write every answer with the pen, like on paper"','tlk-small')}</div>`; }
 
- function draw(){ if(!X.open) return; css(); let r=document.getElementById('bbx'); if(!r){ r=document.createElement('div'); r.id='bbx'; document.body.appendChild(r); }
+ function draw(){ if(!X.open||!X.host) return; css(); let r=document.getElementById('bbx'); if(!r){ r=document.createElement('div'); r.id='bbx'; X.host.body.appendChild(r); } head();
   let body='';
   if(X.view==='home') body=`<div class="bbx-scroll">${homeHTML()}</div>`;
   else if(X.view==='watch') body=`<div class="bbx-scroll">${watchHTML()}</div>`;
   else if(X.view==='done') body=`<div class="bbx-scroll">${doneHTML()}</div>`;
   else body=toolsHTML()+`<div class="bbx-scroll" id="bbx-sc"><div class="bbx-wrap" style="${colVars()}"><div class="bbx-paper${X.tool!=='tap'?' pen':''}" id="bbx-paper">${paperHTML(X.job)}<canvas class="bbx-ink" id="bbx-ink"></canvas></div></div></div>`;
   const sc=document.getElementById('bbx-sc'), keep=sc?sc.scrollTop:0;
-  r.innerHTML=`<div class="bbx-top">${topHTML()}</div>${body}<div class="bbx-pad${X.sel?' on':''}${X.sel&&X.selLet?' let':''}" id="bbx-pad"></div>`;
+  r.innerHTML=`<div class="bbx-row">${rowHTML()}</div>${body}<div class="bbx-pad${X.sel?' on':''}${X.sel&&X.selLet?' let':''}" id="bbx-pad"></div>`;
   if(X.view==='page'){ const s2=document.getElementById('bbx-sc'); if(s2) s2.scrollTop=keep; inkSize(); padDraw(); }
  }
  /* redraw only one item (fast typing on a slow Chromebook) */
- function drawItem(c){ const el=document.querySelector(`#bbx [data-it="${c.id}"]`); if(!el){ draw(); return; } const n=el.querySelector('.no'); const tmp=document.createElement('div'); tmp.innerHTML=itemHTML(c,n?n.textContent:''); el.replaceWith(tmp.firstChild); const top=document.querySelector('#bbx .bbx-top'); if(top) top.innerHTML=topHTML(); padDraw(); }
+ function drawItem(c){ const el=document.querySelector(`#bbx [data-it="${c.id}"]`); if(!el){ draw(); return; } const n=el.querySelector('.no'); const tmp=document.createElement('div'); tmp.innerHTML=itemHTML(c,n?n.textContent:''); el.replaceWith(tmp.firstChild); const row=document.querySelector('#bbx .bbx-row'); if(row) row.innerHTML=rowHTML(); padDraw(); }
 
  /* ---------------- number pad ---------------- */
  function padDraw(){ const p=document.getElementById('bbx-pad'); if(!p) return; p.classList.toggle('on',!!X.sel); p.classList.toggle('let',!!(X.sel&&X.selLet)); if(!X.sel){ p.innerHTML=''; return; }
@@ -476,10 +488,11 @@ body.bbx-open>:not(#bbx):not(script):not(style):not(#bbx-pad){visibility:hidden!
  function tryCheck(c,quiet){ const vals=X.vals[c.id]||{}; if(!filled(c,vals)){ if(!quiet) drawItem(c); return; }
   const r=checkItem(c,vals); X.bad=X.bad||{}; X.why=X.why||{};
   if(r.ok){ X.ok[c.id]=1; if(X.first[c.id]==null) X.first[c.id]=1; delete X.bad[c.id]; delete X.why[c.id]; cheer(); }
-  else { X.miss[c.id]=(X.miss[c.id]||0)+1; X.first[c.id]=0; X.bad[c.id]=r.bad; if(r.why) X.why[c.id]=r.why; else delete X.why[c.id]; }
+  else { X.miss[c.id]=(X.miss[c.id]||0)+1; X.first[c.id]=0; X.bad[c.id]=r.bad; if(r.why) X.why[c.id]=r.why; else delete X.why[c.id]; bbS('wrong'); }
   X.dirty=1; save(); if(!quiet) draw(); if(r.ok) maybeAllDone(); }
- function cheer(){ try{ const ac=X.ac||(X.ac=new (window.AudioContext||window.webkitAudioContext)()); const o=ac.createOscillator(), g=ac.createGain(); o.type='triangle'; o.frequency.setValueAtTime(660,ac.currentTime); o.frequency.setValueAtTime(880,ac.currentTime+.08); g.gain.setValueAtTime(.06,ac.currentTime); g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.25); o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+.26); }catch(e){} }
- function maybeAllDone(){ const g=X.cj.filter(c=>c.graded); if(g.length&&g.every(c=>X.ok[c.id])){ X.done=true; if(X.timer){ clearInterval(X.timer); X.timer=null; } save(true); setTimeout(()=>{ if(X.view==='page'){ X.view='done'; hush(); say('Job done, builder!'); draw(); } },700); } }
+ function bbS(n){ try{ return !!(window.TLK&&TLK.sfx&&TLK.sfx(n)); }catch(e){ return false; } }   /* the shared sound library (TLK.sfx) */
+ function cheer(){ if(bbS('right')) return; try{ const ac=X.ac||(X.ac=new (window.AudioContext||window.webkitAudioContext)()); const o=ac.createOscillator(), g=ac.createGain(); o.type='triangle'; o.frequency.setValueAtTime(660,ac.currentTime); o.frequency.setValueAtTime(880,ac.currentTime+.08); g.gain.setValueAtTime(.06,ac.currentTime); g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.25); o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+.26); }catch(e){} }
+ function maybeAllDone(){ const g=X.cj.filter(c=>c.graded); if(g.length&&g.every(c=>X.ok[c.id])){ X.done=true; if(X.timer){ clearInterval(X.timer); X.timer=null; } save(true); setTimeout(()=>{ if(X.view==='page'){ X.view='done'; hush(); bbS('done'); say('Job done, builder!'); draw(); } },700); } }
 
  /* ---------------- pen layer ---------------- */
  function inkSize(){ const cv=document.getElementById('bbx-ink'), pp=document.getElementById('bbx-paper'); if(!cv||!pp) return; const d=window.devicePixelRatio||1; const w=pp.offsetWidth, h=pp.offsetHeight; cv.style.width=w+'px'; cv.style.height=h+'px'; cv.width=Math.round(w*d); cv.height=Math.round(h*d); inkDraw(); }
@@ -516,8 +529,9 @@ body.bbx-open>:not(#bbx):not(script):not(style):not(#bbx-pad){visibility:hidden!
   if(X.pencil) X.tool='pen';
   X.view=direct||started||(!j.ex&&!j.says)?'page':'watch'; if(X.view==='page') startTimer(); draw(); if(X.view==='watch') say(j.says); }
  function startTimer(){ if(!X.job||!X.job.timed||X.done) return; clearInterval(X.timer); X.t0=Date.now()-(X.vals._t||0)*1000; X.timer=setInterval(()=>{ const s=Math.round((Date.now()-X.t0)/1000); X.vals._t=s; X.timeTxt=Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); const el=document.querySelector('#bbx [data-bb="time"]'); if(el) el.textContent=X.timeTxt; if(X.view!=='page'){ clearInterval(X.timer); X.timer=null; } },1000); }
- X.openBook=function(jobId){ X.open=true; document.body.classList.add('bbx-open'); X.view='home'; X.sel=null; css(); draw(); loadMine().then(()=>{ if(X.view==='home') draw(); if(jobId) openJob(jobId); }); };
- X.close=function(){ save(true); X.open=false; document.body.classList.remove('bbx-open'); hush(); clearInterval(X.timer); const r=document.getElementById('bbx'); if(r) r.remove(); };
+ /* mount(h, jobId): the workbook inside a shell host page (h = SHK.host(...), ShCity.html place 'blockbuilders'); the host's onClose calls X.close() */
+ X.mount=function(h,jobId){ X.host=h; X.open=true; X.view='home'; X.job=null; X.sel=null; css(); draw(); loadMine().then(()=>{ if(X.view==='home') draw(); if(jobId) openJob(jobId); }); };
+ X.close=function(){ if(!X.open) return; save(true); X.open=false; X.host=null; hush(); clearInterval(X.timer); const r=document.getElementById('bbx'); if(r) r.remove(); };
 
  /* ---------------- events ---------------- */
  document.addEventListener('click',e=>{ const root=document.getElementById('bbx'); if(!root||!root.contains(e.target)) return;
@@ -527,15 +541,15 @@ body.bbx-open>:not(#bbx):not(script):not(style):not(#bbx-pad){visibility:hidden!
   if(t.dataset.ci){ const c=X.cj.find(x=>x.id===t.dataset.ci); if(!c||X.ok[c.id]) return; const vals=(X.vals[c.id]=X.vals[c.id]||{}); vals[t.dataset.ck]=t.dataset.cv; if(X.bad&&X.bad[c.id]) X.bad[c.id]=X.bad[c.id].filter(k=>k!==t.dataset.ck); X.dirty=1; X.sel=null;
    const rest=orderOf(c).filter(k=>String(vals[k]||'')===''); if(c.it.t==='det'&&vals.w==='wrong'&&String(vals.f||'')===''){ X.sel={id:c.id,k:'f'}; draw(); return; }
    if(filled(c,vals)) tryCheck(c); else { if(rest.length){ X.sel={id:c.id,k:rest[0]}; } save(); draw(); } return; }
-  if(t.dataset.pc){ const c=X.cj.find(x=>x.id===t.dataset.pc); if(!c) return; const st=(X.picSt[c.id]=X.picSt[c.id]||{}); st[t.dataset.pk]=!st[t.dataset.pk]; X.dirty=1; save(); drawItem(c); return; }
-  if(t.dataset.ring){ const c=X.cj.find(x=>x.id===t.dataset.ring); const st=(X.picSt[c.id]=X.picSt[c.id]||{}); st.ring=!st.ring; save(); drawItem(c); return; }
-  if(t.dataset.bd){ const c=X.cj.find(x=>x.id===t.dataset.bd); if(!c||X.ok[c.id]) return; const vals=(X.vals[c.id]=X.vals[c.id]||{}); const p=String(vals.b||'0,0').split(','); let tt=+p[0]||0, oo=+p[1]||0; const v=t.dataset.bv;
-   if(v==='ok'){ tryCheck(c); return; } if(v==='t+') tt=Math.min(12,tt+1); if(v==='o+') oo=Math.min(25,oo+1); if(v==='t-') tt=Math.max(0,tt-1); if(v==='o-') oo=Math.max(0,oo-1); vals.b=tt+','+oo; if(X.bad) delete X.bad[c.id]; save(); drawItem(c); return; }
+  if(t.dataset.pc){ const c=X.cj.find(x=>x.id===t.dataset.pc); if(!c) return; const st=(X.picSt[c.id]=X.picSt[c.id]||{}); st[t.dataset.pk]=!st[t.dataset.pk]; bbS('tick'); X.dirty=1; save(); drawItem(c); return; }
+  if(t.dataset.ring){ const c=X.cj.find(x=>x.id===t.dataset.ring); const st=(X.picSt[c.id]=X.picSt[c.id]||{}); st.ring=!st.ring; bbS('pop'); save(); drawItem(c); return; }
+  if(t.dataset.bd){ const c=X.cj.find(x=>x.id===t.dataset.bd); if(!c||X.ok[c.id]) return; const vals=(X.vals[c.id]=X.vals[c.id]||{}); const p=String(vals.b||'0,0').split(','); let tt=+p[0]||0, oo=+p[1]||0; const v=t.dataset.bv, tt0=tt, oo0=oo;
+   if(v==='ok'){ tryCheck(c); return; } if(v==='t+') tt=Math.min(12,tt+1); if(v==='o+') oo=Math.min(25,oo+1); if(v==='t-') tt=Math.max(0,tt-1); if(v==='o-') oo=Math.max(0,oo-1); if(tt===tt0&&oo===oo0) bbS('bump'); else if(v==='t+'||v==='o+') bbS('land')||bbS('place'); else bbS('pop'); vals.b=tt+','+oo; if(X.bad) delete X.bad[c.id]; save(); drawItem(c); return; }
   if(t.dataset.teach){ const c=X.cj.find(x=>x.id===t.dataset.teach); const it=c.it; const op=it.op||'+'; X.wex={t:op==='-'?'borrow':'carry',a:it.a,b:it.b}; if(it.c!=null) X.wex={t:'text',lines:['Add the ones of all three numbers: '+[it.a,it.b,it.c].map(n=>n%10).join(' + ')+' = '+[it.a,it.b,it.c].reduce((s,n)=>s+n%10,0)+'.','Write the ones digit. Carry the tens of that number into the carry box.','Add all the tens and the carry.']}; X.wstep=0; X.view='watch'; X.sel=null; draw(); say(exLines(X.wex)[0]); return; }
   if(t.dataset.tool){ X.tool=t.dataset.tool; X.autoPen=0; X.sel=null; draw(); return; }
   if(t.dataset.color){ X.color=t.dataset.color; X.tool='pen'; X.autoPen=0; X.sel=null; draw(); return; }
   const a=t.dataset.bb;
-  if(a==='close'){ X.close(); return; }
+  if(a==='close'){ if(X.host) X.host.close('back'); else X.close(); return; }
   if(a==='home'){ save(true); X.view='home'; X.job=null; X.sel=null; hush(); clearInterval(X.timer); draw(); return; }
   if(a==='job'){ save(true); openJob(t.dataset.j,!!t.dataset.direct); return; }
   if(a==='mute'){ X.mute=!X.mute; if(X.mute) hush(); draw(); return; }
@@ -549,8 +563,8 @@ body.bbx-open>:not(#bbx):not(script):not(style):not(#bbx-pad){visibility:hidden!
   if(a==='clear'){ if(X.strokes.length&&confirm('Clear all pen writing on this page?')){ X.strokes=[]; X.undo=[]; X.dirty=1; save(); inkDraw(); } return; }
   if(a==='pencil'){ X.pencil=!X.pencil; X.checked=false; X.tool=X.pencil?'pen':'tap'; X.sel=null; X.dirty=1; save(); draw(); return; }
   if(a==='pcheck'){ X.checked=true; X.done=true; if(X.timer){ clearInterval(X.timer); X.timer=null; } save(true); draw(); say('Look at each green answer next to yours. Fix any that do not match.'); const pp=document.getElementById('bbx-sc'); if(pp) pp.scrollTop=0; return; }
-  if(a==='pdone'){ X.view='done'; save(true); draw(); return; }
-  if(a==='finish'){ const g=X.cj.filter(c=>c.graded), left=g.filter(c=>!X.ok[c.id]); if(!left.length){ X.done=true; save(true); X.view='done'; draw(); return; }
+  if(a==='pdone'){ X.view='done'; save(true); bbS('done'); draw(); return; }
+  if(a==='finish'){ const g=X.cj.filter(c=>c.graded), left=g.filter(c=>!X.ok[c.id]); if(!left.length){ X.done=true; save(true); X.view='done'; bbS('done'); draw(); return; }
    const el=document.querySelector(`#bbx [data-it="${left[0].id}"]`); if(el){ el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.add('bad'); } say(left.length===1?'One more to go! Look at the box I showed you.':left.length+' more to go. You can do it!'); const b=t; b.textContent='✏️ '+left.length+' more to go'; setTimeout(()=>{ if(b.isConnected) b.textContent='✅ I finished this page'; },2500); return; }
  });
  document.addEventListener('pointerdown',penDown,true); document.addEventListener('pointermove',penMove,{capture:true,passive:false}); document.addEventListener('pointerup',penUp,true); document.addEventListener('pointercancel',penUp,true);
@@ -558,14 +572,9 @@ body.bbx-open>:not(#bbx):not(script):not(style):not(#bbx-pad){visibility:hidden!
  window.addEventListener('resize',()=>{ if(X.open&&X.view==='page'){ clearTimeout(X.rz); X.rz=setTimeout(draw,150); } });
  document.addEventListener('visibilitychange',()=>{ if(document.hidden&&X.open) save(true); });
 
- /* ---------------- the door on the boy's Math map ---------------- */
- function eligible(){ const live=window.BB_LIVE; if(live==='off') return false; const id=me().id; if(!id) return false; if(live==='all') return true; if(/^TEST/.test(id)) return true; if(live==='test') return false;
-  try{ const M=window.TL_MAP||(typeof TL_MAP!=='undefined'?TL_MAP:null); const m=M&&M.subjects&&M.subjects.MATH; const lv=m&&Number(m.level); return lv>=2&&lv<=4; }catch(e){ return false; } }
- function door(){ try{ const on=!X.open&&typeof A!=='undefined'&&A&&A.view==='hub'&&document.body.classList.contains('gm-on')&&typeof GM!=='undefined'&&GM&&(GM.tab==='map'&&(!GM.world||GM.world==='MATH')||GM.tab==='home')&&eligible();
-   let d=document.getElementById('bbx-door');
-   if(on&&!d){ css(); d=document.createElement('button'); d.type='button'; d.id='bbx-door'; d.setAttribute('aria-label','Open my Block Builders workbook'); d.innerHTML='<span class="i">📘</span><span>Workbook</span>'; d.addEventListener('click',()=>X.openBook()); document.body.appendChild(d); }
-   else if(!on&&d) d.remove(); }catch(e){} }
- if(!window.BBX_STAFF){ setInterval(door,800); if(/workbook/.test(location.hash)) setTimeout(()=>{ if(typeof A!=='undefined'&&A&&A.st) X.openBook(); },1500); }
+ /* (one-door cleanup, 2026-12-03: the floating "Workbook" button over the old map is deleted. The one door is the Workshop in the Golden City,
+    ShCity.html place 'blockbuilders'; a #workbook link opens that place.) */
+ if(!window.BBX_STAFF&&/workbook/.test(location.hash)) setTimeout(()=>{ try{ if(typeof A!=='undefined'&&A&&A.st&&window.SHK) SHK.go('blockbuilders'); }catch(e){} },1500);
 
  /* for the teacher board (BlockBuildersStaff.html): one boy's page, read only, with his writing */
  X.paper=function(jobId,saved,strokes,name,mount){ const j=B().byId[jobId]; if(!j) return; css(); const keep={cj:X.cj,vals:X.vals,ok:X.ok,first:X.first,miss:X.miss,bad:X.bad,picSt:X.picSt,sel:X.sel,done:X.done,pencil:X.pencil,checked:X.checked};

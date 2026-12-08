@@ -9,10 +9,32 @@
    - a question pop-up has exactly one MAIN and one QUIET "Not now", and no X;
    - the kit is loaded before every other part of the page. Returns { fails, oks }. */
 module.exports = async function uikit(pg) {
+  const r = await look(pg);
+  /* SOUND (HoS 2026-12-01): the kit plays the shared sound library; every sound it names is in art/sounds as OGG and MP3, with a catalog row */
+  try {
+    const fs = require('fs'), path = require('path'), ART = path.join(__dirname, '..', '..', 'art'), cat = fs.readFileSync(path.join(ART, 'CATALOG.md'), 'utf8');
+    const s = await pg.evaluate(() => { const T = window.TLK; if (!T || typeof T.sfx !== 'function') return null;
+      const files = T.sfxFiles(), before = T.sfx('tap');   /* nothing has been tapped in this check: no sound may play (never autoplay) */
+      let staffOff = null; try { if (typeof A !== 'undefined' && A) { const w = A.who; A.who = 'staff'; staffOff = !T.sfxOn('tap'); A.who = w; } } catch (e) {}
+      return { files, before, staffOff, names: Object.keys(T.SFX) }; });
+    if (!s) r.fails.push('button system: TLK.sfx (the kit\'s sound) is missing');
+    else {
+      const miss = [];
+      s.files.forEach(f => { ['.ogg', '.mp3'].forEach(x => { if (!fs.existsSync(path.join(ART, 'sounds', f + x))) miss.push('art/sounds/' + f + x); }); if (!cat.includes('| ' + f + ' |')) miss.push(f + ' (no catalog row)'); });
+      if (miss.length) r.fails.push('button system: the kit names sounds that are not in the library: ' + miss.slice(0, 8).join(', '));
+      if (s.before) r.fails.push('button system: a sound played before the boy tapped anything (never autoplay)');
+      if (s.staffOff === false) r.fails.push('button system: sounds must be off on staff screens');
+      ['tap', 'right', 'wrong', 'done', 'badge', 'streak', 'page', 'flip', 'drop', 'type'].forEach(n => { if (s.names.indexOf(n) < 0) r.fails.push('button system: the sound "' + n + '" is missing from TLK.SFX'); });
+      if (!r.fails.length) r.oks.push('button system sound: ' + s.names.length + ' moments, ' + s.files.length + ' library sounds (OGG + MP3, all cataloged), silent until the first tap, off on staff screens');
+    }
+  } catch (e) { r.fails.push('button system: sound check failed: ' + e.message); }
+  return r;
+};
+async function look(pg) {
   return pg.evaluate(() => {
     const fails = [], oks = [], T = window.TLK, fail2 = m => fails.push('button system: ' + m);
     if (!T) return { fails: ['button system: window.TLK is missing (src/UiKit.html not loaded by sgQuest_)'], oks };
-    const css = document.getElementById('tlk-css'), firstOther = document.getElementById('hp-css');   /* HomePage.html's style: a fixed part that loads after the kit (some parts move themselves to the top of the page later) */
+    const css = document.getElementById('tlk-css'), firstOther = document.getElementById('tl-basics-css');   /* SignOutBar.html's page basics: a fixed part that loads after the kit (some parts move themselves to the top of the page later) */
     if (!css) fails.push('button system: the kit style (#tlk-css) is not on the page');
     else if (firstOther && (css.compareDocumentPosition(firstOther) & Node.DOCUMENT_POSITION_PRECEDING)) fails.push('button system: the kit must load before the other parts of the page');
     ['main', 'quiet', 'x', 'home', 'back', 'tool', 'pill', 'box', 'ask'].forEach(k => { if (typeof T[k] !== 'function') fails.push('button system: TLK.' + k + ' is missing'); });
@@ -76,4 +98,4 @@ module.exports = async function uikit(pg) {
     if (!fails.length) oks.push('button system (src/UiKit.html): soft-lift MAIN and QUIET, round X, house and back arrow (44 px, picture exactly centered, no words), the bigger K-3 Home and Back (picture + word), information flat in one color per meaning, question = MAIN + "Not now" with no X; the look holds inside a footer of link-style buttons');
     return { fails, oks };
   });
-};
+}

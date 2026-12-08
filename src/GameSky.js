@@ -1,0 +1,56 @@
+/* GameSky.js: THE SKY BRIDGES, the server side of the first practice game (Games Sprint E1, HoS 2026-12-02; docs/GAME-PLAN.md section 4).
+   Math facts. The trail up the mountain crosses deep valleys and the bridges are gone: each level is one bridge (one fact family), each right
+   answer lays a stone. The page: src/GameSkyUI.html (the world) on src/GameCoreUI.html (the core). Money, mastery and evidence: src/GameCore.js.
+   Items are [a, b]; the level's op says what to do with them. answer() is the ONE right answer, re-checked on the server for every answer.
+   masters: the GAME skills this game may mark mastered (docs/GAME-PLAN.md section 3: math facts are GAME skills). Division facts are recorded
+   as evidence under MATH.OPS.L04.02 but never mark a lesson mastered (that lesson teaches more than the facts). */
+var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
+(function () {
+  function range(a, b) { var o = []; for (var i = a; i <= b; i++) o.push(i); return o; }
+  function both(list) { var seen = {}, o = []; list.forEach(function (p) { [p, [p[1], p[0]]].forEach(function (q) { var k = q[0] + ',' + q[1]; if (!seen[k]) { seen[k] = 1; o.push(q); } }); }); return o; }
+  function times(n, from) { return both(range(from == null ? 1 : from, 10).map(function (a) { return [a, n]; })); }
+  var ADD = 'MATH.OPS.L03.03', EASY = 'MATH.OPS.L04.04', MID = 'MATH.OPS.L04.05', HARD = 'MATH.OPS.L04.06', ALL = 'MATH.OPS.L04.01', DIV = 'MATH.OPS.L04.02';
+  var L = [
+    { id: 'A1', ch: 'c1', op: '+', skill: ADD, name: 'Add 0, 1 and 2', items: function () { var o = []; range(0, 10).forEach(function (a) { range(0, 2).forEach(function (b) { o.push([a, b]); }); }); return both(o); } },
+    { id: 'A2', ch: 'c1', op: '+', skill: ADD, name: 'Doubles', items: function () { return range(0, 10).map(function (a) { return [a, a]; }); } },
+    /* Make 10 is a missing-number fact (7 + ? = 10): with [a, 10 - a] the answer would always be 10 (review 2026-12-02) */
+    { id: 'A3', ch: 'c1', op: '+?', skill: ADD, name: 'Make 10', items: function () { return range(0, 10).map(function (a) { return [a, 10]; }); } },
+    { id: 'A4', ch: 'c1', op: '+', skill: ADD, name: 'Near doubles', items: function () { return both(range(1, 9).map(function (a) { return [a, a + 1]; })); } },
+    { id: 'A5', ch: 'c1', op: '+', skill: ADD, name: 'Add 8 and 9', items: function () { var o = []; range(2, 10).forEach(function (a) { o.push([a, 9], [a, 8]); }); return both(o); } },
+    { id: 'A6', ch: 'c1', op: '+', skill: ADD, name: 'All facts to 20', items: function () { var o = []; range(0, 10).forEach(function (a) { range(0, 10).forEach(function (b) { o.push([a, b]); }); }); return o; } },
+    { id: 'S1', ch: 'c2', op: '-', skill: ADD, name: 'Take away within 10', items: function () { var o = []; range(0, 10).forEach(function (a) { range(0, a).forEach(function (b) { o.push([a, b]); }); }); return o; } },
+    { id: 'S2', ch: 'c2', op: '-', skill: ADD, name: 'Take away within 20', items: function () { var o = []; range(11, 20).forEach(function (a) { range(a - 10, 10).forEach(function (b) { o.push([a, b]); }); }); return o; } },
+    { id: 'M1', ch: 'c3', op: '×', skill: EASY, name: 'Times 0 and 1', items: function () { return times(0, 0).concat(times(1, 0)).filter(function (p, i, arr) { return arr.findIndex(function (q) { return q[0] === p[0] && q[1] === p[1]; }) === i; }); } },
+    { id: 'M2', ch: 'c3', op: '×', skill: EASY, name: 'Times 2', items: function () { return times(2); } },
+    { id: 'M3', ch: 'c3', op: '×', skill: EASY, name: 'Times 5 and 10', items: function () { return times(5).concat(times(10)).filter(function (p, i, arr) { return arr.findIndex(function (q) { return q[0] === p[0] && q[1] === p[1]; }) === i; }); } },
+    { id: 'M4', ch: 'c4', op: '×', skill: MID, name: 'Times 3', items: function () { return times(3); } },
+    { id: 'M5', ch: 'c4', op: '×', skill: MID, name: 'Times 4', items: function () { return times(4); } },
+    { id: 'M6', ch: 'c4', op: '×', skill: MID, name: 'Times 6', items: function () { return times(6); } },
+    { id: 'M7', ch: 'c5', op: '×', skill: HARD, name: 'Times 7', items: function () { return times(7); } },
+    { id: 'M8', ch: 'c5', op: '×', skill: HARD, name: 'Times 8', items: function () { return times(8); } },
+    { id: 'M9', ch: 'c5', op: '×', skill: HARD, name: 'Times 9', items: function () { return times(9); } },
+    { id: 'MX', ch: 'c5', op: '×', skill: ALL, name: 'All times tables', items: function () { var o = []; range(2, 10).forEach(function (a) { range(2, 10).forEach(function (b) { o.push([a, b]); }); }); return o; } },
+    { id: 'D1', ch: 'c6', op: '÷', skill: DIV, name: 'Divide by 2, 5 and 10', items: function () { var o = []; [2, 5, 10].forEach(function (b) { range(1, 10).forEach(function (q) { o.push([b * q, b]); }); }); return o; } },
+    { id: 'D2', ch: 'c6', op: '÷', skill: DIV, name: 'All dividing', items: function () { var o = []; range(2, 10).forEach(function (b) { range(1, 10).forEach(function (q) { o.push([b * q, b]); }); }); return o; } }
+  ];
+  var OP = {}; L.forEach(function (x) { OP[x.id] = x.op; });
+  GC_GAMES.sky = {
+    id: 'sky',
+    name: 'The Sky Bridges',
+    subj: 'Math',   /* the subject a teacher and the boy see on his list (Independent Study) */
+    levels: L,
+    chapters: [
+      { id: 'c1', name: 'The Meadow Valley' }, { id: 'c2', name: 'The River Gorge' }, { id: 'c3', name: 'The Pine Cliffs' },
+      { id: 'c4', name: 'The High Falls' }, { id: 'c5', name: 'The Eagle Peaks' }, { id: 'c6', name: 'The Summit Road' }
+    ],
+    answer: function (lv, d) {
+      var a = Number(d && d[0]), b = Number(d && d[1]), op = OP[lv];
+      if (!(isFinite(a) && isFinite(b))) return null;
+      if (op === '+') return a + b; if (op === '+?') return b - a; if (op === '-') return a - b; if (op === '×') return a * b;
+      if (op === '÷') return b ? a / b : null;
+      return null;
+    },
+    target: function (grade) { return grade != null && grade <= 3 ? 4000 : 3000; },
+    masters: { 'MATH.OPS.L03.03': ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'S1', 'S2'], 'MATH.OPS.L04.04': ['M1', 'M2', 'M3'], 'MATH.OPS.L04.05': ['M4', 'M5', 'M6'], 'MATH.OPS.L04.06': ['M7', 'M8', 'M9'], 'MATH.OPS.L04.01': ['MX'] }
+  };
+})();

@@ -1,0 +1,31 @@
+id: F.G1.11
+title: Where Is the Tooth?
+grade: 1
+kind: story
+topic: Read with Shmuli
+source: original
+pic: g1-tooth-cover.webp
+---
+[pic: g1-tooth-p1.webp]
+Shmuli had a tooth that went wig, wag!
+===
+[pic: g1-tooth-p2.webp]
+At lunch, Shmuli bit the toast. Pop!
+===
+[pic: g1-tooth-p3.webp]
+"My tooth!" said Shmuli. "It came out!"
+===
+[pic: g1-tooth-p4.webp]
+Where did it go? Not on the plate!
+===
+[pic: g1-tooth-p5.webp]
+Shmuli and Eli looked down. They looked all around.
+===
+[pic: g1-tooth-p6.webp]
+Not in the jam. Not on Hop!
+===
+[pic: g1-tooth-p7.webp]
+Eli held up the toast. "Look!"
+===
+[pic: g1-tooth-p8.webp]
+The tooth was in the toast! Shmuli had a gap!

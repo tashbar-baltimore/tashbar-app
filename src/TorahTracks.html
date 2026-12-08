@@ -3900,8 +3900,8 @@ function draw(){ const s=SONGS()[S.id]||{}, L=lines();
   else { const parts=String(it.l).split(it.ans); body='<div class="song"><p class="hint">Line '+(g.k+1)+' of '+g.items.length+'</p><p class="gq">'+E(parts[0])+'<span class="gap">?</span>'+E(parts.slice(1).join(it.ans))+'</p><div class="chs">'+it.o.map(w=>'<button type="button" class="ch" data-csg="pick" data-w="'+E(w)+'">'+E(w)+'</button>').join('')+'</div></div><div class="bar"><button type="button" class="b g" data-csg="go">Skip to the lesson ▶</button></div>'; } }
  S.el.innerHTML='<div class="in"><div class="hd"><span class="tag">🎵 CHEMDAS SONG</span><h1>'+E(s.title||'Chemdas')+'</h1><button type="button" class="x" data-csg="go">Skip ✕</button></div><p class="sub">'+E(s.sub||'')+' · from Rabbi Brody\'s Chemdas booklet</p>'+body+'</div>';
  const f=S.el.querySelector(S.mode==='sing'?'[data-csg="sing"]':'.ch,[data-csg="go"]'); if(f) try{ f.focus({preventScroll:true}); }catch(e){} }
-function pick(b){ const g=S.g, it=g.items[g.k]; if(!it||g.lock) return; g.lock=true; const ok=b.dataset.w===it.ans; b.classList.add(ok?'ok':'no'); if(ok) g.ok++; else S.el.querySelectorAll('.ch').forEach(x=>{ if(x.dataset.w===it.ans) x.classList.add('ok'); });
- setTimeout(()=>{ g.lock=false; g.k++; draw(); },ok?650:1300); }
+function pick(b){ const g=S.g, it=g.items[g.k]; if(!it||g.lock) return; g.lock=true; const ok=b.dataset.w===it.ans; b.classList.add(ok?'ok':'no'); try{ if(window.TLK&&TLK.sfx) TLK.sfx(ok?'right':'wrong'); }catch(e){} if(ok) g.ok++; else S.el.querySelectorAll('.ch').forEach(x=>{ if(x.dataset.w===it.ans) x.classList.add('ok'); });
+ setTimeout(()=>{ g.lock=false; g.k++; if(g.k>=g.items.length) try{ if(window.TLK&&TLK.sfx) TLK.sfx('done'); }catch(e){} draw(); },ok?650:1300); }
 function key(e){ if(!S.el) return; if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); return start(); } if(e.key==='Enter'&&!(e.target&&e.target.closest&&e.target.closest('#csg button'))){ e.preventDefault(); e.stopPropagation(); return start(); } if(e.key===' '&&S.mode==='sing'&&!(e.target&&e.target.tagName==='BUTTON')){ e.preventDefault(); sing(); } }
 function start(){ const go=S.go; close(); if(go) go(); }
 function open(id,go){ css(); close(); S.id=id; S.go=go; S.mode='sing'; S.el=document.createElement('div'); S.el.id='csg'; S.el.setAttribute('role','dialog'); S.el.setAttribute('aria-modal','true'); S.el.setAttribute('aria-label','Chemdas song'); document.body.appendChild(S.el); draw(); document.addEventListener('keydown',key,true); }
@@ -3935,7 +3935,7 @@ try{ const O=window.TL_LK_ORDER; if(O){ TRK.forEach(t=>{ O[t[0]]=ids(t[0]); });
  /* the boy's Limudei Kodesh panel row "Brachos, Davening and Yom Tov": Halacha, Tefillah, Yom Tov and Middos, level by level */
  if(Array.isArray(O.MIN)){ const add=[1,2,3].reduce((a,L)=>a.concat(['HAL','TEF','YT','MID'].reduce((b,k)=>b.concat(ids(k).filter(id=>lvl(id)===L)),[])),[]); add.forEach(id=>{ if(O.MIN.indexOf(id)<0) O.MIN.push(id); }); }
  if(typeof window.TLLK_COUNT==='number') window.TLLK_COUNT+=Object.keys(TT).length; } }catch(e){ console.error('TorahTracks order',e); }
-if(typeof render!=='function'||typeof vHub!=='function'||typeof A==='undefined') return;
+if(typeof render!=='function'||typeof A==='undefined') return;
 const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const done=id=>{ try{ const s=A.st&&A.st.skills&&A.st.skills[id]; return !!(s&&s.m); }catch(e){ return false; } };
 const REG={HAL:['#16a34a','#dcfce7','🍎','The Orchard of Halacha','Brachos, Shabbos, kashrus, mitzvos we do every day'],TEF:['#2563eb','#dbeafe','🙏','The Gates of Tefillah','From Modeh Ani to Shemoneh Esrei and Ani Ma\'amin'],YT:['#d97706','#fef3c7','🕎','The Calendar Road','Every Yom Tov, every month, every fast'],MID:['#db2777','#fce7f3','💛','The Garden of Middos','Pirkei Avos and the middos of a mentsch'],PAR:['#7c3aed','#ede9fe','📜','The Parsha Trail','From Bereishis to Vezos Habrachah'],NAV:['#b91c1c','#fee2e2','👑','The Road of the Nevi\'im','Yehoshua, Shmuel, Dovid, Eliyahu, Ezra'],CHEM:['#0f766e','#ccfbf1','💎','The Chemdas Treasury','Yediyos Kelaliyos: lists, orders, who and when']};
@@ -3961,7 +3961,7 @@ function css(){ if(document.getElementById('tt-css')) return; const s=document.c
 body.oh-sky .tt-ov{right:var(--skyw,96px)}
 body.oh-sky .tt-pv{right:var(--skyw,96px)}
 .tt-hd{position:sticky;top:0;z-index:2;display:flex;gap:8px;align-items:center;padding:10px 14px;background:var(--c);color:#fff;box-shadow:0 2px 8px #0003}
-.tt-hd h2{margin:0;font-size:19px;flex:1}.tt-hd button{border:0;border-radius:10px;padding:8px 12px;font-weight:800;cursor:pointer;background:#fff;color:#111}
+.tt-hd h2{margin:0;font-size:19px;flex:1}.tt-hd button:not(.tlk){border:0;border-radius:10px;padding:8px 12px;font-weight:800;cursor:pointer;background:#fff;color:#111}
 .tt-in{max-width:720px;margin:0 auto;padding:14px 14px 90px}
 .tt-guide{display:flex;gap:10px;align-items:flex-start;background:#fff;border:2px solid var(--c);border-radius:18px;padding:12px;margin:6px 0 16px;box-shadow:0 3px 10px #0001}
 .tt-guide .av{font-size:40px;line-height:1}.tt-guide b{color:var(--c)}.tt-guide p{margin:4px 0 0;font-size:15px;line-height:1.45}
@@ -3989,36 +3989,32 @@ body.oh-sky .tt-pv{right:var(--skyw,96px)}
 @media (prefers-reduced-motion:reduce){.tt-st.nx .tt-dot{animation:none}}
 `; document.head.appendChild(s); }
 const GR={1:'Grades K–2',2:'Grades 3–5',3:'Grades 6–8'};
-function card(){ const k=lastTrk(), nx=nextIn(k)||Object.keys(REG).map(nextIn).find(Boolean), n=stamps(), tot=Object.keys(TT).length;
- return '<div class="tt-card"><h3>🧭 Torah Journey · <span class="he">מַסַּע הַתּוֹרָה</span></h3><div class="sub">Seven lands to travel: Halacha, Tefillah, Yomim Tovim, Middos, Parsha, Navi and Chemdas. Every station you master gets a stamp in your passport.</div>'
- +'<div class="tt-top">'+(nx?'<button type="button" class="tt-go" data-tj="go" data-id="'+nx+'">▶ Continue my journey<small>Next stop: '+E(short(TT[nx].name))+'</small></button>':'')+'<button type="button" class="tt-pp" data-tj="pass">🛂 My passport · '+n+' of '+tot+' stamps</button></div>'
- +'<div class="tt-g">'+Object.keys(REG).map(k=>{ const R=REG[k], L=ids(k), d=L.filter(done).length, x=nextIn(k); return '<button type="button" class="tt-t" style="--c:'+R[0]+';--b:'+R[1]+'" data-tj="trk" data-k="'+k+'"><span class="ic">'+R[2]+'</span><b>'+E(R[3])+'</b><span class="nx">'+(x?'Next: '+E(short(TT[x].name)):'Land complete! ✓')+'</span><span class="bar"><i style="width:'+Math.round(100*d/Math.max(1,L.length))+'%"></i></span></button>'; }).join('')+'</div></div>'; }
 function shut(){ document.querySelectorAll('.tt-ov,.tt-pv').forEach(x=>x.remove()); }
 function map(k){ const R=REG[k]; if(!R) return; shut(); try{ if(A.st){ A.st.ttLast=k; } }catch(e){} const L=ids(k), x=nextIn(k);
  const ov=document.createElement('div'); ov.className='tt-ov'; ov.style.cssText='--c:'+R[0]+';--b:'+R[1];
  const gd=x?'Next stop: <b>'+E(short(TT[x].name))+'</b>. '+E(opener(x)):'You traveled this whole land. Mazel tov! Review any station, or pick a new land.';
- ov.innerHTML='<div class="tt-hd"><h2>'+R[2]+' '+E(R[3])+'</h2><button data-tj="pass">🛂</button><button data-tj="x">✕</button></div><div class="tt-in">'
+ ov.innerHTML='<div class="tt-hd"><h2>'+R[2]+' '+E(R[3])+'</h2><button data-tj="pass">🛂</button>'+(window.TLK?TLK.x('data-tj="x"',''):'<button data-tj="x" aria-label="Close">✕</button>')+'</div><div class="tt-in">'
   +'<div class="tt-guide"><div class="av">🧑‍🏫</div><div><b>Your guide</b><p>'+gd+'</p></div></div>'
   +'<div class="tt-path">'+L.map((id,i)=>{ const ok=done(id), nx=id===x; return '<button type="button" class="tt-st'+(i%2?' r':'')+(ok?' ok':'')+(nx?' nx':'')+'" data-tj="pv" data-id="'+id+'"><span class="tt-dot">'+(ok?'✓':(nx?'⭐':(i+1)))+'</span><span class="tt-lb"><b>'+E(short(TT[id].name))+'</b><small>'+GR[lvl(id)]+(ok?' · stamped ✓':'')+'</small></span></button>'; }).join('')+'</div></div>';
- document.body.appendChild(ov); try{ if(typeof SND!=='undefined') SND.tap(); }catch(e){}
- const nx=ov.querySelector('.tt-st.nx'); if(nx) setTimeout(()=>nx.scrollIntoView({block:'center'}),150); }
+ document.body.appendChild(ov); try{ if(window.TLK&&TLK.sfx&&(TLK.sfx('portal')||TLK.sfx('enter'))){} else if(typeof SND!=='undefined') SND.tap(); }catch(e){}
+ const nx=ov.querySelector('.tt-st.nx'); if(nx) setTimeout(()=>{ nx.scrollIntoView({block:'center'}); try{ if(window.TLK&&TLK.sfx) TLK.sfx('step'); }catch(e){} },150); }
 function preview(id){ const k=id.split('.')[1], R=REG[k]; document.querySelectorAll('.tt-pv').forEach(x=>x.remove()); const sk=TT[id];
  const pv=document.createElement('div'); pv.className='tt-pv'; pv.style.cssText='--c:'+R[0]+';--b:'+R[1];
  pv.innerHTML='<h3>'+R[2]+' '+E(sk.name)+'</h3><p>'+E(opener(id))+'</p>'+(sk.peg?'<p class="peg">🔑 Remember: '+E(sk.peg.show)+'</p>':'')+'<p style="font-size:13px;color:#64748b">'+GR[lvl(id)]+' · learn it, try it together, practice in 4 ways, then show what you know'+(done(id)?' · already stamped ✓':'')+'</p>'
   +'<div class="row"><button class="c" data-tj="pvx">Back to the map</button><button class="s" data-tj="go" data-id="'+id+'">'+(done(id)?'Review ▶':'Start this station ▶')+'</button></div>';
  document.body.appendChild(pv); }
 function passport(){ shut(); const ov=document.createElement('div'); ov.className='tt-ov'; ov.style.cssText='--c:#4338ca;--b:#eef2ff'; const n=stamps(), tot=Object.keys(TT).length;
- ov.innerHTML='<div class="tt-hd"><h2>🛂 My Torah Passport · '+n+' of '+tot+'</h2><button data-tj="x">✕</button></div><div class="tt-in">'
+ ov.innerHTML='<div class="tt-hd"><h2>🛂 My Torah Passport · '+n+' of '+tot+'</h2>'+(window.TLK?TLK.x('data-tj="x"',''):'<button data-tj="x" aria-label="Close">✕</button>')+'</div><div class="tt-in">'
   +'<div class="tt-guide"><div class="av">🧑‍🏫</div><div><b>Your guide</b><p>'+(n?'You have '+n+' stamp'+(n===1?'':'s')+'. Every stamp is Torah you carry with you forever.':'Your passport is waiting for its first stamp. Pick a land and start traveling!')+'</p></div></div>'
   +Object.keys(REG).map(k=>{ const R=REG[k]; return '<div class="tt-reg" style="color:'+R[0]+'">'+R[2]+' '+E(R[3])+'</div><div class="tt-ppbook">'+ids(k).map(id=>'<div class="tt-stamp'+(done(id)?' on':'')+'" style="--sc:'+R[0]+'"><span class="e">'+R[2]+'</span>'+E(short(TT[id].name))+'</div>').join('')+'</div>'; }).join('')+'</div>';
  document.body.appendChild(ov); }
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-tj]'); if(!b) return; const a=b.dataset.tj;
  if(a==='trk'){ e.preventDefault(); map(b.dataset.k); return; }
- if(a==='pv'){ preview(b.dataset.id); return; }
- if(a==='pvx'){ document.querySelectorAll('.tt-pv').forEach(x=>x.remove()); return; }
- if(a==='pass'){ passport(); return; }
+ if(a==='pv'){ try{ if(window.TLK&&TLK.sfx) TLK.sfx('pop'); }catch(x){} preview(b.dataset.id); return; }
+ if(a==='pvx'){ try{ if(window.TLK&&TLK.sfx) TLK.sfx('close'); }catch(x){} document.querySelectorAll('.tt-pv').forEach(x=>x.remove()); return; }
+ if(a==='pass'){ try{ if(window.TLK&&TLK.sfx) TLK.sfx('paper')||TLK.sfx('open'); }catch(x){} passport(); return; }
  if(a==='x'){ shut(); try{ render(); }catch(x){} return; }
- if(a==='go'){ const id=b.dataset.id; shut(); try{ A.st&&(A.st.ttLast=id.split('.')[1]); A.overlay=null; startMission('LK',id,'skill'); }catch(x){ console.error('TorahTracks start',x); } return; } });
+ if(a==='go'){ const id=b.dataset.id; try{ if(window.TLK&&TLK.sfx) TLK.sfx('lesson'); }catch(x){} shut(); try{ A.st&&(A.st.ttLast=id.split('.')[1]); A.overlay=null; startMission('LK',id,'skill'); }catch(x){ console.error('TorahTracks start',x); } return; } });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.querySelector('.tt-ov,.tt-pv')) shut(); });
 /* v264 HAND-WRITTEN TEACHER TIME for the youngest (takeover3, HoS 2026-11-15 "teaching in a real way, kid-friendly ... they shouldn't be confused").
    Kriyah Blending 1-6 and the K-2 Tu B'Shvat and Purim lessons. Short lines, one idea at a time, every example shows the word big (pic),
@@ -4130,21 +4126,7 @@ render=function(){
  return r; };
 }
 
-const _vHub=vHub;
-vHub=function(){ const h=_vHub.apply(this,arguments); try{ if(!A.st) return h; css(); const s=card(); const i=h.indexOf('</header>'); return i>=0?h.slice(0,i+9)+s+h.slice(i+9):s+h; }catch(e){ console.error('TorahTracks',e); return h; } };
-/* v266 MY SCHOOL ON THE HOME SCREEN (takeover3, HoS 2026-11-15 "giving kids from not Baltimore better access"): a child in a family, homeschool
-   pod, group or another school sees his own place's name, emoji and color at the top of his home screen (SchoolBuilder.js sbMySchool).
-   Tashbar of Baltimore children see nothing new. */
-{
-let MS_DONE=false;
-function msGet(){ if(MS_DONE||!A.st||typeof SRV==='undefined'||!SRV.token||SRV.token==='preview'||typeof google==='undefined') return; MS_DONE=true;
- try{ google.script.run.withSuccessHandler(r=>{ window.TL_MYSCHOOL=r||null; if(r&&!r.def&&A.view==='hub') render(); }).withFailureHandler(()=>{}).sbMySchool(SRV.token); }catch(e){} }
-const MS_V=vHub;
-vHub=function(){ const h=MS_V.apply(this,arguments); try{ msGet(); const s=window.TL_MYSCHOOL; if(!s||s.def) return h;
- const c=/^#[0-9A-Fa-f]{6}$/.test(s.color||'')?s.color:'#6D28D9', k={family:'family',homeschool:'homeschool pod',group:'group',school:'school'}[s.kind]||'school';
- const b=`<div class="ms-me" style="order:1;grid-column:1/-1;width:100%;margin:10px auto 0;max-width:1180px;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:18px;background:linear-gradient(110deg,${c},${c}CC);color:#fff;font:700 16px var(--display,system-ui),sans-serif;box-shadow:0 8px 22px ${c}55"><span style="font-size:34px">${String(s.emoji||'🏫').replace(/[<>&"]/g,'')}</span><span style="flex:1"><b style="display:block;font-size:20px">${String(s.name||'').replace(/[<>&"]/g,'')}</b><small style="opacity:.9">Your own ${k} learning space ✨</small></span></div>`;
- const i=h.indexOf('</header>'); return i>=0?h.slice(0,i+9)+b+h.slice(i+9):b+h; }catch(e){ return h; } };
-}
+/* (2026-12-02: the old hub page is deleted; his school's name is in Me, src/ShProfile.html schoolHTML) */
 
 }catch(e){ console.error('TorahTracks',e); }
 })();
