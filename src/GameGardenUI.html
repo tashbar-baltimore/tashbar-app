@@ -16,7 +16,7 @@
   var W = window; if (!W.TLGAME) return;
 
   /* ===================== THE TEXT (pure: tests/lib/gamegarden.js reads it in node) ===================== */
-  var SUN = { early: 18, am: 50, noon: 90, pm: 130, late: 162 }, TILT = 35, ARC_R = 8.4, ARC_Y = 1.1;
+  var SUN = { early: 18, am: 50, noon: 90, pm: 130, late: 162 }, TILT = 35, ARC_R = 6.8, ARC_Y = 1.0;
   var SUN_NAME = { early: 'early morning', am: 'mid-morning', noon: 'midday', pm: 'mid-afternoon', late: 'late evening' };
   var TIME_CAP = { early: 'Early morning', am: 'Mid-morning', noon: 'Midday', pm: 'Mid-afternoon', late: 'Late evening' };
   var SHADOW = { early: 'long-w', am: 'mid-w', noon: 'short', pm: 'mid-e', late: 'long-e', none: 'none' };
@@ -109,7 +109,7 @@
     return { x: -v.x / hz * L, z: -v.z / hz * L, len: L }; }
   /* a ghost's shape for an outcome id (the same rule, drawn): the station that makes it */
   var MAKER = { 'long-w': 'early', 'mid-w': 'am', short: 'noon', 'mid-e': 'pm', 'long-e': 'late' };
-  var OBJ = { post: { x: 0, z: 0, h: 2.45 }, tree: { x: 5.4, z: -2.6, h: 3.9 }, boy: { x: -4.6, z: 1.4, h: 1.45 }, fence: { x: -5.2, z: -3.9, h: 1.3 }, cart: { x: 4.4, z: 2.4, h: 1.0 }, window: { x: 0.6, z: -5.6, h: 1.8 }, air: { x: -2.2, z: 4.6, h: 0 } };
+  var OBJ = { post: { x: 0, z: 0, h: 2.45 }, tree: { x: 3.3, z: -6.3, h: 3.9 }, boy: { x: -7.5, z: -2.6, h: 1.45 }, fence: { x: -5.4, z: -5.0, h: 1.3 }, cart: { x: 6.5, z: -4.2, h: 1.0 }, window: { x: -2.2, z: -7.4, h: 1.8 }, air: { x: 2.8, z: 4.9, h: 0 } };
 
   /* ---------- paintings made in code (this game's own; the kit's set covers stone, brass, meadow, wood, granite, water, sand) ---------- */
   var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
@@ -159,32 +159,35 @@
   function build(S) {
     var T = S.THREE, sc = S.scene, k = {};
     /* the high shelf: meadow, the garden path, then the cliff edge and the valley far below with its farms, river and blue peaks */
-    var shelf = new T.Mesh(new T.CircleGeometry(70, 72), S.mat('meadow', 16, 16)); shelf.rotation.x = -Math.PI / 2; shelf.receiveShadow = true; sc.add(shelf);
-    var cliff = new T.Mesh(new T.CylinderGeometry(70, 64, 90, 72, 1, true), S.mat('rock', 30, 4)); cliff.position.y = -45.05; sc.add(cliff);
+    var shelf = new T.Mesh(new T.CircleGeometry(34, 72), S.mat('meadow', 8, 8)); shelf.rotation.x = -Math.PI / 2; shelf.receiveShadow = true; sc.add(shelf);
+    var cliff = new T.Mesh(new T.CylinderGeometry(34, 28, 90, 72, 1, true), S.mat('rock', 16, 4)); cliff.position.y = -45.05; sc.add(cliff);
     var valley = new T.Mesh(new T.PlaneGeometry(1800, 1800), own(S, 'hill', 22, 22)); valley.rotation.x = -Math.PI / 2; valley.position.y = -90; sc.add(valley);
     var river = new T.Mesh(new T.PlaneGeometry(26, 1600), S.mat('water', 1, 40, { rough: 0.35 })); river.rotation.x = -Math.PI / 2; river.rotation.z = 0.5; river.position.set(-60, -89.6, -300); sc.add(river);
-    var peaks = new T.Group(); for (var i = 0; i < 16; i++) { var ang = Math.PI * (0.05 + 0.9 * i / 15), dist = 380 + (i % 3) * 90, hgt = 90 + ((i * 37) % 70) + (i % 2) * 40;
-      var pk = new T.Mesh(new T.ConeGeometry(hgt * 0.95, hgt, 7, 1), S.mat('granite', 3, 2)); pk.position.set(Math.cos(ang) * dist * 1.3, -90 + hgt / 2, -Math.sin(ang) * dist); pk.rotation.y = i; peaks.add(pk);
-      var cap = new T.Mesh(new T.ConeGeometry(hgt * 0.95 * 0.3, hgt * 0.3, 7, 1), S.mat('snow', 1, 1)); cap.position.set(pk.position.x, -90 + hgt * 0.85 + 0.2, pk.position.z); cap.rotation.y = i; peaks.add(cap); }
+    var peaks = new T.Group(); for (var i = 0; i < 14; i++) { var ang = Math.PI * (0.04 + 0.92 * i / 13), dist = 300 + (i % 3) * 80, hgt = 80 + ((i * 37) % 60) + (i % 2) * 45;
+      var pg = new T.ConeGeometry(hgt * 1.1, hgt, 28, 10), pp = pg.attributes.position;
+      for (var vi = 0; vi < pp.count; vi++) { var vx = pp.getX(vi), vy = pp.getY(vi), vz = pp.getZ(vi), rr = Math.sqrt(vx * vx + vz * vz); if (rr < 0.01) continue; var th = Math.atan2(vz, vx), nz = 1 + 0.22 * Math.sin(th * 3 + i) + 0.12 * Math.sin(th * 7 + vy * 0.05 + i * 2) + 0.06 * Math.sin(th * 13 + vy * 0.11); pp.setX(vi, vx * nz); pp.setZ(vi, vz * nz); pp.setY(vi, vy + Math.sin(th * 5 + i) * hgt * 0.04 * (rr / (hgt * 1.1))); }
+      pg.computeVertexNormals(); var pk = new T.Mesh(pg, S.mat('granite', 4, 3)); pk.position.set(Math.cos(ang) * dist * 1.4, -95 + hgt / 2, -Math.sin(ang) * dist); pk.rotation.y = i; peaks.add(pk);
+      var cg = new T.ConeGeometry(hgt * 1.1 * 0.33, hgt * 0.33, 28, 3), cpp = cg.attributes.position; for (vi = 0; vi < cpp.count; vi++) { var cx2 = cpp.getX(vi), cz2 = cpp.getZ(vi), cth = Math.atan2(cz2, cx2), cn = 1.03 + 0.22 * Math.sin(cth * 3 + i) + 0.12 * Math.sin(cth * 7 + i * 2); cpp.setX(vi, cx2 * cn); cpp.setZ(vi, cz2 * cn); }
+      cg.computeVertexNormals(); var cap = new T.Mesh(cg, S.mat('snow', 1, 1)); cap.position.set(pk.position.x, -95 + hgt - hgt * 0.165 + 0.3, pk.position.z); cap.rotation.y = i; peaks.add(cap); }
     sc.add(peaks);
     var path = new T.Mesh(new T.PlaneGeometry(3.2, 40), S.mat('trail', 1, 12)); path.rotation.x = -Math.PI / 2; path.position.set(0, 0.012, 29); sc.add(path);
     /* the Sun Court: a round paved court of warm stone, raised a step, with its low wall around the south half */
-    var court = new T.Mesh(new T.CylinderGeometry(9.4, 9.6, 0.24, 72), [S.mat('stone', 6, 1), S.mat('stone', 5, 5), S.mat('stone', 5, 5)]); court.position.y = 0.12; court.receiveShadow = true; sc.add(court);
+    var court = new T.Mesh(new T.CylinderGeometry(9.4, 9.6, 0.24, 72), [S.mat('stone', 18, 1), S.mat('stone', 14, 14), S.mat('stone', 14, 14)]); court.position.y = 0.12; court.receiveShadow = true; sc.add(court);
     var rim = new T.Mesh(new T.TorusGeometry(9.5, 0.16, 8, 96), S.mat('stone', 40, 1)); rim.rotation.x = Math.PI / 2; rim.position.y = 0.24; sc.add(rim);
     var wallO = new T.Mesh(new T.CylinderGeometry(10.6, 10.6, 0.9, 64, 1, true, Math.PI * 0.5, Math.PI), S.mat('stone', 16, 1)); wallO.position.y = 0.45; sc.add(wallO);
     var wallI = new T.Mesh(new T.CylinderGeometry(10.1, 10.1, 0.9, 64, 1, true, Math.PI * 0.5, Math.PI), S.mat('stone', 15, 1, { side: T.BackSide })); wallI.position.y = 0.45; sc.add(wallI);
     var wallT = new T.Mesh(new T.RingGeometry(10.1, 10.6, 64, 1, Math.PI, Math.PI), S.mat('stone', 12, 1)); wallT.rotation.x = -Math.PI / 2; wallT.position.y = 0.9; sc.add(wallT);
     /* the two pedestals where the brass sun arc stands, east and west */
     [-1, 1].forEach(function (sx) { var pd = S.box(1.3, ARC_Y, 1.3, 'stone', 1.2); pd.position.set(sx * ARC_R, ARC_Y / 2 + 0.2, 0); sc.add(pd);
-      var cp = S.box(1.5, 0.16, 1.5, 'brass', 1); cp.material.metalness = 0.6; cp.material.roughness = 0.4; cp.position.set(sx * ARC_R, ARC_Y + 0.22, 0); sc.add(cp); });
+      var cp = S.box(1.5, 0.16, 1.5, 'brass', 1); cp.material.metalness = 0.25; cp.material.roughness = 0.45; cp.position.set(sx * ARC_R, ARC_Y + 0.22, 0); sc.add(cp); });
     /* the brass sun arc (a half ring, tilted 35 degrees toward the south) and its five hour beads */
-    var arc = new T.Mesh(new T.TorusGeometry(ARC_R, 0.12, 10, 128, Math.PI), S.mat('brass', 24, 1, { rough: 0.35, metal: 0.75 })); arc.position.y = ARC_Y; arc.rotation.x = -rad(TILT); arc.castShadow = false; sc.add(arc); k.arc = arc;
-    Object.keys(SUN).forEach(function (n) { var p = sunPos(n), b = new T.Mesh(new T.SphereGeometry(0.2, 16, 12), S.mat('brass', 1, 1, { rough: 0.3, metal: 0.8 })); b.position.set(p.x, p.y, p.z); sc.add(b); });
+    var arc = new T.Mesh(new T.TorusGeometry(ARC_R, 0.12, 10, 128, Math.PI), S.mat('brass', 24, 1, { rough: 0.42, metal: 0.25 })); arc.position.y = ARC_Y; arc.rotation.x = -rad(TILT); arc.castShadow = false; sc.add(arc); k.arc = arc;
+    Object.keys(SUN).forEach(function (n) { var p = sunPos(n), b = new T.Mesh(new T.SphereGeometry(0.2, 16, 12), S.mat('brass', 1, 1, { rough: 0.4, metal: 0.25 })); b.position.set(p.x, p.y, p.z); sc.add(b); });
     /* the gnomon: one bronze upright on a round stone plinth, a brass ball on top; nothing ever crosses it */
     var pl = new T.Mesh(new T.CylinderGeometry(0.75, 0.85, 0.36, 40), [S.mat('stone', 3, 1), S.mat('stone', 1, 1), S.mat('stone', 1, 1)]); pl.position.y = 0.42; sc.add(pl);
-    var band = new T.Mesh(new T.CylinderGeometry(0.78, 0.78, 0.06, 40), S.mat('brass', 4, 1, { rough: 0.35, metal: 0.7 })); band.position.y = 0.6; sc.add(band);
-    var post = new T.Mesh(new T.CylinderGeometry(0.07, 0.1, OBJ.post.h - 0.6, 20), S.mat('brass', 1, 4, { rough: 0.38, metal: 0.7, tint: '#c9a46a' })); post.position.y = 0.6 + (OBJ.post.h - 0.6) / 2; sc.add(post);
-    var ball = new T.Mesh(new T.SphereGeometry(0.15, 20, 14), S.mat('brass', 1, 1, { rough: 0.3, metal: 0.8 })); ball.position.y = OBJ.post.h; sc.add(ball);
+    var band = new T.Mesh(new T.CylinderGeometry(0.78, 0.78, 0.06, 40), S.mat('brass', 4, 1, { rough: 0.42, metal: 0.25 })); band.position.y = 0.6; sc.add(band);
+    var post = new T.Mesh(new T.CylinderGeometry(0.07, 0.1, OBJ.post.h - 0.6, 20), S.mat('brass', 1, 4, { rough: 0.42, metal: 0.25, tint: '#d8b77a' })); post.position.y = 0.6 + (OBJ.post.h - 0.6) / 2; sc.add(post);
+    var ball = new T.Mesh(new T.SphereGeometry(0.15, 20, 14), S.mat('brass', 1, 1, { rough: 0.4, metal: 0.25 })); ball.position.y = OBJ.post.h; sc.add(ball);
     /* the apple tree (west of the court), the fence of upright boards, the garden cart, the clear glass window, the boy */
     var tr = new T.Group(); tr.position.set(OBJ.tree.x, 0, OBJ.tree.z);
     var trunk = new T.Mesh(new T.CylinderGeometry(0.16, 0.3, 2.2, 14), own(S, 'bark', 1, 2)); trunk.position.y = 1.1; trunk.castShadow = true; tr.add(trunk);
@@ -210,7 +213,7 @@
     var pane = new T.Mesh(new T.PlaneGeometry(1.76, 1.65), own(S, 'glass', 1, 1, { transparent: true, opacity: 0.5, rough: 0.05, metal: 0.1, side: T.DoubleSide, depthWrite: false })); pane.position.y = 0.96; wi.add(pane);
     [-0.95, 0.95].forEach(function (x0) { var ft = S.box(0.5, 0.08, 0.5, 'stone', 1); ft.position.set(x0, 0.04, 0); wi.add(ft); });
     sc.add(wi);
-    var airRing = new T.Mesh(new T.RingGeometry(0.62, 0.74, 48), S.mat('brass', 6, 1, { rough: 0.4, metal: 0.7 })); airRing.rotation.x = -Math.PI / 2; airRing.position.set(OBJ.air.x, 0.245, OBJ.air.z); sc.add(airRing);
+    var airRing = new T.Mesh(new T.RingGeometry(0.62, 0.74, 48), S.mat('brass', 6, 1, { rough: 0.45, metal: 0.2, tint: '#f0d090' })); airRing.rotation.x = -Math.PI / 2; airRing.position.set(OBJ.air.x, 0.245, OBJ.air.z); sc.add(airRing);
     /* the garden around the court: beds of herbs along the path, and two apple saplings, so the court sits in a living garden */
     [[-4, 13], [4, 13], [-4, 18], [4, 18]].forEach(function (p, j) { var hb = new T.Mesh(new T.BoxGeometry(3.2, 0.3, 1.6), [S.mat('stone', 2, 1), S.mat('stone', 2, 1), own(S, 'soil', 2, 1), own(S, 'soil', 2, 1), S.mat('stone', 2, 1), S.mat('stone', 2, 1)]); hb.position.set(p[0], 0.15, p[1]); sc.add(hb);
       for (var q = 0; q < 5; q++) { var hs = new T.Mesh(new T.IcosahedronGeometry(0.32 + ((q + j) % 3) * 0.05, 1), own(S, 'leaf', 0.6, 0.6)); hs.scale.y = 0.75; hs.position.set(p[0] - 1.2 + q * 0.6, 0.48, p[1] + ((q % 2) - 0.5) * 0.5); hs.castShadow = true; sc.add(hs); } });
@@ -219,24 +222,26 @@
       [[0, 3.3, 0, 1.6], [0.9, 2.9, 0.3, 1.1], [-0.9, 3.0, -0.2, 1.15]].forEach(function (b) { var cm = new T.Mesh(new T.IcosahedronGeometry(b[3], 2), own(S, 'leaf', 1.6, 1.6)); cm.position.set(b[0], b[1], b[2]); g2.add(cm); });
       g2.rotation.y = j; sc.add(g2); });
     /* the sun: a warm painted orb that glows, on the arc */
-    var sun = new T.Group(); var orb = new T.Mesh(new T.SphereGeometry(0.5, 32, 20), own(S, 'sun', 1, 1, { emissive: '#ffffff', ei: 1.1, rough: 1 })); sun.add(orb);
-    var halo = new T.Sprite(new T.SpriteMaterial({ map: texOf(T, 'glow', 1, 1), color: '#ffd98a', transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: 0.9 })); halo.scale.set(3.4, 3.4, 1); sun.add(halo);
+    var sun = new T.Group(); var orb = new T.Mesh(new T.SphereGeometry(0.5, 32, 20), own(S, 'sun', 1, 1, { emissive: '#ffd27a', ei: 0.9, rough: 1, tint: '#ffe2a0' })); sun.add(orb);
+    var halo = new T.Sprite(new T.SpriteMaterial({ map: texOf(T, 'glow', 1, 1), color: '#fff1c4', transparent: true, depthWrite: false, opacity: 0.85 })); halo.scale.set(3.0, 3.0, 1); sun.add(halo);
     sc.add(sun); k.sun = sun; k.halo = halo; k.orb = orb;
     var cloud = new T.Sprite(new T.SpriteMaterial({ map: texOf(T, 'cloud', 1, 1), transparent: true, depthWrite: false, opacity: 0 })); cloud.scale.set(5.2, 2.6, 1); sc.add(cloud); k.cover = cloud;
     k.sky = []; [[-60, 40, -160, 50], [40, 52, -200, 64], [120, 36, -170, 44], [-140, 46, -220, 70]].forEach(function (c0) { var cs = new T.Sprite(new T.SpriteMaterial({ map: texOf(T, 'cloud', 1, 1), transparent: true, depthWrite: false, opacity: 0.85, fog: false })); cs.scale.set(c0[3], c0[3] / 2, 1); cs.position.set(c0[0], c0[1], c0[2]); sc.add(cs); k.sky.push(cs); });
     /* the boy (the library's own picture of the game's boy, a cut-out that faces the camera) */
     k.boy = null; var im = new Image(); im.decoding = 'async'; im.onload = function () { if (!G || G.stage !== S) return; var sp = S.cutout(im, OBJ.boy.h + 0.15); sp.position.set(OBJ.boy.x, 0.24, OBJ.boy.z); sc.add(sp); k.boy = sp; }; im.src = '/pics/game-boy-flat.webp';
+    /* soft contact shade under every thing (no direction: the sun's shadow is the one the run draws) */
+    [['post', 2.2, 2.2], ['tree', 3.0, 3.0], ['boy', 1.0, 0.8], ['cart', 2.6, 2.0], ['fence', 3.4, 1.0], ['window', 3.0, 0.9]].forEach(function (b) { var o = OBJ[b[0]], m = new T.Mesh(new T.PlaneGeometry(b[1], b[2]), wash(S, 'glow', { opacity: 0.42, color: '#000000' }));
+      m.rotation.x = -Math.PI / 2; m.rotation.z = b[0] === 'fence' ? -0.5 : 0; m.position.set(o.x, 0.252, o.z); m.renderOrder = 1; sc.add(m); });
     /* the drawn shadows: the subject's real shadow (dark wash) and soft contact shade under every thing */
-    k.shade = new T.Mesh(new T.PlaneGeometry(1, 1), wash(S, 'shade', { opacity: 0.62, color: '#1a2030' })); k.shade.rotation.x = -Math.PI / 2; k.shade.renderOrder = 2; k.shade.visible = false; sc.add(k.shade);
+    k.shade = new T.Mesh(new T.PlaneGeometry(1, 1), wash(S, 'shade', { opacity: 0.78, color: '#141a2a' })); k.shade.rotation.x = -Math.PI / 2; k.shade.renderOrder = 7; k.shade.visible = false; sc.add(k.shade);
     k.ray = new T.Mesh(new T.CylinderGeometry(0.5, 0.5, 1, 12, 1, true), wash(S, 'ray', { add: true, opacity: 0 })); k.ray.renderOrder = 4; k.ray.visible = false; sc.add(k.ray);
     return k;
   }
 
   /* ---------- the camera: one framing per thing, glides of about 1 s ---------- */
-  function frame(ob, wide) {
-    var o = OBJ[ob] || OBJ.post, ph = G.el.clientWidth < G.el.clientHeight;
-    if (wide) return ph ? { p: [0, 9.5, 27], l: [0, 3.6, -1.5], fov: 62 } : { p: [0, 6.2, 19.5], l: [0, 4.0, -1.8], fov: 50 };
-    return ph ? { p: [o.x * 0.6, 11.5, o.z + 15.5], l: [o.x * 0.75, 0.2, o.z + 1.2], fov: 64 } : { p: [o.x * 0.7, 6.2, o.z + 11.6], l: [o.x * 0.85, 1.0, o.z + 0.4], fov: 50 };
+  function frame(ob, wide) {   /* the sun, the thing and its ghosts all sit below the question card (it covers the top 40% at 1366x768, 46% on a phone); high enough to see the ground's shadows open */
+    var o = OBJ[ob] || OBJ.post, ph = G.el.clientWidth < G.el.clientHeight, sx = wide ? 0 : o.x;
+    return ph ? { p: [sx * 0.45, 9.0, 22 + o.z * 0.25], l: [sx * 0.55, 7.5, -2], fov: 70 } : { p: [sx * 0.55, 7.0, 14 + o.z * 0.3], l: [sx * 0.65, 5.5, -2], fov: 55 };
   }
   function glide(f, ms) { var c = G.stage.camera; G.cam = { from: { p: c.position.toArray(), l: G.look.slice(), fov: c.fov }, to: f, t0: now(), ms: G.api.reduce ? 1 : ms }; }
   function now() { return (W.performance ? performance.now() : Date.now()); }
@@ -254,20 +259,24 @@
   function addTarget(v, name, parts, hit, handle, minPx) { var t = { v: v, name: name, parts: parts, hit: hit, handle: handle, minPx: minPx || 1, a: 0, state: '' }; parts.forEach(function (m) { m.userData.fade = m.material.opacity; m.material.opacity = 0; m.visible = false; G.stage.scene.add(m); }); hit.visible = false; G.stage.scene.add(hit); t.parts.push(hit); G.tg.push(t); return t; }
   function ghostShadow(ob, sx, sz, len, v) {   /* a glowing gold ghost lying on the ground from the thing's foot, with a ring at its tip to tap */
     var S = G.stage, T = S.THREE, o = OBJ[ob], y = 0.262 + G.tg.length * 0.003, parts = [], ring;
-    if (len > 0.01) { var g = new T.Mesh(new T.PlaneGeometry(len, 0.42), wash(S, 'ghost', { opacity: 0.8, add: false })); g.rotation.x = -Math.PI / 2; g.rotation.z = Math.atan2(-sz, sx); g.position.set(o.x + sx / 2, y, o.z + sz / 2); g.renderOrder = 3; parts.push(g);
-      ring = new T.Mesh(new T.PlaneGeometry(1.1, 1.1), wash(S, 'ring', { opacity: 1 })); ring.rotation.x = -Math.PI / 2; ring.position.set(o.x + sx, y + 0.01, o.z + sz); }
-    else { ring = new T.Mesh(new T.PlaneGeometry(2.3, 2.3), wash(S, 'ring', { opacity: 1 })); ring.rotation.x = -Math.PI / 2; ring.position.set(o.x, y + 0.01, o.z); }
+    if (len > 0.01) { var g = new T.Mesh(new T.PlaneGeometry(len, 0.62), wash(S, 'ghost', { opacity: 0.95, add: true, color: '#ffc844' })); g.rotation.x = -Math.PI / 2; g.rotation.z = Math.atan2(-sz, sx); g.position.set(o.x + sx / 2, y, o.z + sz / 2); g.renderOrder = 3; parts.push(g);
+      ring = new T.Mesh(new T.PlaneGeometry(1.1, 1.1), wash(S, 'ring', { opacity: 1, add: true, color: '#ffd35a' })); ring.rotation.x = -Math.PI / 2; ring.position.set(o.x + sx, y + 0.01, o.z + sz); }
+    else { ring = new T.Mesh(new T.PlaneGeometry(2.3, 2.3), wash(S, 'ring', { opacity: 1, add: true, color: '#ffd35a' })); ring.rotation.x = -Math.PI / 2; ring.position.set(o.x, y + 0.01, o.z); }
     ring.renderOrder = 5; parts.push(ring);
     var hit = new T.Mesh(new T.CircleGeometry(len > 0.01 ? 0.95 : 1.3, 20), new T.MeshBasicMaterial()); hit.rotation.x = -Math.PI / 2; hit.position.copy(ring.position);
     return addTarget(v, SHADOW_NAME[v] || v, parts, hit, ring, 1.1);
   }
-  function spotTarget(v, dx, dz) { var S = G.stage, T = S.THREE, ring = new T.Mesh(new T.PlaneGeometry(1.3, 1.3), wash(S, 'ring', { opacity: 1 })); ring.rotation.x = -Math.PI / 2; ring.position.set(dx, 0.27, dz); ring.renderOrder = 5;
+  function spotTarget(v, dx, dz) { var S = G.stage, T = S.THREE, ring = new T.Mesh(new T.PlaneGeometry(1.3, 1.3), wash(S, 'ring', { opacity: 1, add: true, color: '#ffd35a' })); ring.rotation.x = -Math.PI / 2; ring.position.set(dx, 0.27, dz); ring.renderOrder = 5;
     var hit = new T.Mesh(new T.CircleGeometry(0.9, 20), new T.MeshBasicMaterial()); hit.rotation.x = -Math.PI / 2; hit.position.copy(ring.position); return addTarget(v, SPOT_NAME[v], [ring], hit, ring, 1.3); }
   function stationTarget(n) { var S = G.stage, T = S.THREE, p = sunPos(n), gs = new T.Sprite(new T.SpriteMaterial({ map: texOf(T, 'ring', 1, 1), transparent: true, depthWrite: false, opacity: 1 })); gs.scale.set(1.7, 1.7, 1); gs.position.set(p.x, p.y, p.z + 0.3); gs.renderOrder = 6;
     var hit = new T.Mesh(new T.SphereGeometry(1.0, 12, 8), new T.MeshBasicMaterial()); hit.position.copy(gs.position); return addTarget(n, 'the sun at ' + SUN_NAME[n], [gs], hit, gs, 1.7); }
-  function binTarget(v, text, x, z) { var S = G.stage, T = S.THREE, pl = S.plate(text, { w: 3.4, h: 1.0, tex: 'plaster', glow: 0.55 }); pl.position.set(x, 1.15, z); pl.userData.bill = true;
-    var stand = S.box(0.12, 0.6, 0.12, 'brass', 1); stand.position.set(x, 0.55, z);
-    var hit = new T.Mesh(new T.PlaneGeometry(3.6, 1.3), new T.MeshBasicMaterial()); hit.position.copy(pl.position); hit.userData.bill = true; return addTarget(v, text.toLowerCase(), [pl, stand], hit, pl, 0); }
+  /* the two sort bins hang in front of the camera at fixed places on screen, so they never cover each other or the model */
+  function binTarget(v, text, nx, ny) { var S = G.stage, T = S.THREE, pl = S.plate(text, { w: 3.4, h: 1.0, tex: 'plaster', glow: 0.55, font: "'Inter','Trebuchet MS',sans-serif" }); pl.userData.bill = true; pl.renderOrder = 9; pl.material.depthTest = false; pl.material.transparent = true;
+    var hit = new T.Mesh(new T.PlaneGeometry(3.5, 1.15), new T.MeshBasicMaterial()); hit.userData.bill = true; var t = addTarget(v, text.toLowerCase(), [pl], hit, pl, 0); t.screen = [nx, ny]; return t; }
+  function pinToScreen(tg, focus) { var S = G.stage, c = S.camera, T = S.THREE, H = G.el.clientHeight || 768, ph = G.el.clientWidth < 700, D = 8;
+    if (!_s) _s = new T.Vector3(); _s.set(tg.screen[0], tg.screen[1], 0.5).unproject(c).sub(c.position).normalize().multiplyScalar(D).add(c.position);
+    var worldPerPx = 2 * D * Math.tan(c.fov * Math.PI / 360) / H, plateH = (ph ? 96 : 116) * focus, s = plateH * worldPerPx;
+    tg.handle.position.copy(_s); tg.handle.scale.set(s, s, 1); tg.hit.position.copy(_s); tg.hit.scale.set(s, s, 1); }
 
   function setup(d) {
     clearTargets(); var k = G.k; k.shade.visible = false; k.ray.visible = false; G.run = null; G.item = d;
@@ -282,7 +291,7 @@
     if (d.k === 'st') d.notches.forEach(function (n) { stationTarget(n); });
     if (d.k === 'sl' || d.k === 'sb') { var c = frame(ob, false), ph = G.el.clientWidth < G.el.clientHeight, bx = ph ? 1.9 : 2.6, bz = o.z + (ph ? 4.6 : 4.2), cx = o.x * (ph ? 0.75 : 0.85);
       var lab = d.k === 'sl' ? [['long', 'Long shadow'], ['short', 'Short shadow']] : [['shadow', 'Makes a shadow'], ['light', 'Lets light through']];
-      binTarget(lab[0][0], lab[0][1], cx - bx, bz); binTarget(lab[1][0], lab[1][1], cx + bx, bz); void c; }
+      if (ph) { binTarget(lab[0][0], lab[0][1], 0, -0.36); binTarget(lab[1][0], lab[1][1], 0, -0.66); } else { binTarget(lab[0][0], lab[0][1], -0.33, -0.66); binTarget(lab[1][0], lab[1][1], 0.33, -0.66); } void c; void bx; void bz; void cx; }
     if (G.tg.length) G.dir.mark(d.k + ':' + ob);
   }
   /* the voice first (B5): the short line, then the targets fade in max(3 s, the line) after it starts */
@@ -312,7 +321,7 @@
     if (d.k === 'sq') { var a = SUN.early + (SUN.late - SUN.early) * ease(f); var vv = (function () { var t = rad(TILT), rr = rad(a), up = Math.sin(rr); return { x: -Math.cos(rr), y: up * Math.cos(t), z: -up * Math.sin(t) }; })(), hz = Math.sqrt(vv.x * vv.x + vv.z * vv.z), L = Math.min(r.h / Math.tan(Math.atan2(vv.y, hz)), 6.2); s = { x: -vv.x / hz * L, z: -vv.z / hz * L, len: L }; f = 1; }
     else s = n === 'none' ? { len: 0 } : shadowOf(n, r.h, ob === 'tree' ? 6.6 : 6.2);
     if (!s.len) { k.shade.visible = false; return; }
-    var L2 = s.len * ease(f), ang = Math.atan2(-s.z, s.x), w = ob === 'tree' ? 1.6 : ob === 'fence' ? 2.2 : ob === 'cart' ? 1.3 : ob === 'boy' ? 0.5 : ob === 'window' ? 1.9 : 0.3;
+    var L2 = s.len * ease(f), ang = Math.atan2(-s.z, s.x), w = ob === 'tree' ? 1.6 : ob === 'fence' ? 2.2 : ob === 'cart' ? 1.3 : ob === 'boy' ? 0.5 : ob === 'window' ? 1.9 : 0.42;
     k.shade.visible = L2 > 0.02; k.shade.scale.set(Math.max(0.02, L2), w, 1); k.shade.rotation.z = ang; k.shade.position.set(o.x + s.x / s.len * L2 / 2, 0.258, o.z + s.z / s.len * L2 / 2);
     /* the sun's ray: parallel to the light, grazing the top of the thing, landing on the shadow's tip */
     var T = G.stage.THREE, sv = sunVec(n || 'late'), len = 7.5, tip = new T.Vector3(o.x + s.x, 0.26, o.z + s.z), from = new T.Vector3(o.x + sv.x * len, r.h + sv.y * len, o.z + sv.z * len);
@@ -331,19 +340,20 @@
     c.lookAt(G.look[0], G.look[1], G.look[2]);
     if (G.sunGo) { var u = ease((t - G.sunGo.t0) / G.sunGo.ms); placeSun(G.sunGo.from + (G.sunGo.to - G.sunGo.from) * u); if (u >= 1) G.sunGo = null; }
     k.cover.material.opacity += ((G.hidden ? 0.97 : 0) - k.cover.material.opacity) * Math.min(1, dt * 5); k.halo.material.opacity = 0.9 * (1 - k.cover.material.opacity * 0.8);
-    k.halo.scale.setScalar(3.4 + Math.sin(time * 1.7) * 0.15);
+    k.halo.scale.setScalar(3.0 + Math.sin(time * 1.7) * 0.12);
     if (!G.api.reduce) { k.crown.rotation.z = Math.sin(time * 0.9) * 0.025; k.crown.rotation.x = Math.sin(time * 0.7 + 1) * 0.02; k.sky.forEach(function (s, i) { s.position.x += dt * (0.6 + i * 0.15); if (s.position.x > 260) s.position.x = -260; }); }
     if (!G.live && G.liveAt && t >= G.liveAt && G.tg.length) goLive();
     /* targets: fade, pulse, and never smaller on screen than the reading rule (60 px at 1366x768, 48 px on a phone; B4) */
     var H = G.el.clientHeight || 768, minPx = (G.el.clientWidth < 700 ? 52 : 64);
     G.tg.forEach(function (tg, i) {
-      var want = G.live ? 1 : 0, st = tg.state; tg.a += (want - tg.a) * Math.min(1, dt * 6);
+      var want = G.live || G.run ? 1 : 0, st = tg.state; tg.a += (want - tg.a) * Math.min(1, dt * 6);
       var pulse = st ? 1 : 0.85 + 0.15 * Math.sin(time * 3 + i), focus = G.aim === i ? 1.25 : 1;
       tg.parts.forEach(function (m) { if (m === tg.hit || !m.material) return; var f0 = m.userData.fade == null ? 1 : m.userData.fade, mat = m.material;
         var a = tg.a * f0 * (st === 'off' ? 0.25 : st === 'mine' ? 0.55 : 1) * (st ? 1 : pulse); mat.opacity = a; m.visible = a > 0.01;
         if (mat.color) mat.color.set(st === 'mine' ? '#9aa3ad' : st === 'truth' ? '#fff0b0' : st === 'right' ? '#ffe28a' : '#ffffff');
         if (m.userData.bill) m.quaternion.copy(c.quaternion); });
       if (tg.hit.userData.bill) tg.hit.quaternion.copy(c.quaternion);
+      if (tg.screen) { pinToScreen(tg, focus); return; }
       var h = tg.handle; if (!h) return; var px = sizeOnScreen(h, tg.minPx || 1), sc0 = px > 0 ? Math.max(1, minPx / px) : 1; if (!h.userData.base) h.userData.base = h.scale.clone();
       if (!h.userData.plate) { h.scale.set(h.userData.base.x * sc0 * focus, h.userData.base.y * sc0 * focus, h.userData.base.z); tg.hit.scale.setScalar(Math.max(1, sc0)); }
       else { var tp = S.px(h) / (h.scale.y || 1), need = minPx / Math.max(1, tp); var s2 = Math.max(1, need) * focus; h.scale.set(s2, s2, 1); tg.hit.scale.set(s2, s2, 1); }
@@ -351,7 +361,7 @@
     if (G.run) { var f = (t - G.run.t0) / (G.api.reduce ? 300 : 1250); drawShade(G.run, Math.min(1, f)); }
     else if (G.idle) drawShade({ d: { k: 'pr', ob: 'post' }, station: 'am', h: OBJ.post.h, t0: 0 }, 1);
   }
-  var _v = null, _w = null;
+  var _v = null, _w = null, _s = null;
   function sizeOnScreen(m, size) { if (!_v) { _v = new G.stage.THREE.Vector3(); _w = new G.stage.THREE.Vector3(); } var c = G.stage.camera; m.getWorldPosition(_v); var dist = _v.distanceTo(c.position), H = G.el.clientHeight || 768;
     return size / (2 * dist * Math.tan(rad(c.fov) / 2)) * H; }
   function targetPx() { if (!G || !G.stage || G.stage.flat || !G.tg || !G.tg.length) return G && G.flat2 ? G.flat2.px : 0; var minPx = G.el.clientWidth < 700 ? 52 : 64, m = 999;
@@ -391,7 +401,7 @@
     W.TLStage.make(el, { mood: 'day', fov: 50, reduce: api.reduce, shadows: false, flat: api.flat, ground: 'meadow', onSlow: function () { if (!W.TLGARDEN_KEEP3D) goFlat(); } }).then(function (S) {
       if (G !== g0) { S.destroy(); return; } G.stage = S;
       if (S.flat) { S.frame = flatDraw; S.start(); if (G.item) { flatSetup(G.item); } return; }
-      S.scene.fog = new S.THREE.Fog('#dbe9f4', 120, 900); G.k = build(S); placeSun(G.sunA); var f = frame('post', true); S.camera.position.set(f.p[0], f.p[1], f.p[2]); G.look = f.l.slice(); S.camera.fov = f.fov; S.camera.updateProjectionMatrix();
+      S.scene.fog = new S.THREE.Fog('#d6e4ee', 60, 560); G.k = build(S); placeSun(G.sunA); var f = frame('post', true); S.camera.position.set(f.p[0], f.p[1], f.p[2]); G.look = f.l.slice(); S.camera.fov = f.fov; S.camera.updateProjectionMatrix();
       S.onFrame(tick); S.start(); if (G.pending) { var p = G.pending; G.pending = null; itemIn(p); }
     });
   }

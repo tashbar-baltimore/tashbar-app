@@ -57,7 +57,7 @@ const PLAN = [
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required', '--ignore-gpu-blocklist'] });
   const TYPES = { webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', ogg: 'audio/ogg', mp3: 'audio/mpeg', js: 'text/javascript' };
   const report = {};
-  for (const [name, [w, h]] of Object.entries({ wide: [1366, 768], phone: [390, 844] })) {
+  for (const [name, [w, h]] of Object.entries({ wide: [1366, 768], phone: [390, 844] }).filter(([n]) => !process.env.SIZES || process.env.SIZES.split(',').indexOf(n) >= 0)) {
     const pg = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: scale }), errs = [];
     pg.on('pageerror', e => errs.push(String(e))); pg.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
     await pg.route('**/*', r => {
@@ -71,6 +71,7 @@ const PLAN = [
       errs.push('missing: ' + u.pathname); return r.fulfill({ status: 404, body: '' });
     });
     if (FLAT) await pg.addInitScript(() => { const gc = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, o) { return /webgl/.test(k) ? null : gc.call(this, k, o); }; });
+    await pg.addInitScript(() => { window.TLGARDEN_KEEP3D = true; });   /* the harness's software GPU is slow: keep the 3D garden to look at it (the flat version has its own run: flat) */
     await pg.goto('http://garden.test/');
     await pg.waitForFunction(() => window.TLGAME && TLGAME.has('garden'));
     const shot = async (tag) => { const f = name + '-' + tag + '.png'; await pg.screenshot({ path: path.join(outDir, f) }); return f; };
@@ -78,6 +79,7 @@ const PLAN = [
     await pg.waitForSelector('#tlg [data-tlg="old"]', { timeout: 30000 });
     await pg.waitForTimeout(3500);
     const shots = [await shot('00-map')];
+    console.log(name, 'layout', JSON.stringify(await pg.evaluate(() => [...document.querySelectorAll('#tlg .tlg-ui, #tlg .tlg-ui > *')].map(e => [e.className, Math.round(e.getBoundingClientRect().left), Math.round(e.getBoundingClientRect().width)]))));
     /* every next item comes from the plan: put it on the core's "due" list before the core asks for the next one */
     await pg.evaluate(() => { const b = [...document.querySelectorAll('#tlg [data-tlg="old"]')].find(x => x.getAttribute('data-lv') === 'A2'); b.click(); });
     await pg.waitForFunction(() => TLGAME.state() && TLGAME.state().round, null, { timeout: 15000 });
@@ -88,9 +90,9 @@ const PLAN = [
       return ok ? right : R.world.map(t => t.v).find(x => x !== right); }, [ok]);
     /* a warm-up item (the core's own first pick), answered right; the plan starts after it */
     await pg.waitForFunction(() => { const g = TLGARDEN.state(), R = TLGAME.state().round; return R && R.item && !R.lock && (R.input === 'order' || (g && g.live)); }, null, { timeout: 20000 }).catch(() => {});
-    { const v = await answerNow(true); if (await pg.evaluate(() => TLGAME.state().round.input !== 'order')) await pg.evaluate((v) => TLGAME.state().api.answer(v), v); }
     await push(PLAN[0].d);
-    for (let i = 0; i < PLAN.length; i++) {
+    { const v = await answerNow(true); if (await pg.evaluate(() => TLGAME.state().round.input !== 'order')) await pg.evaluate((v) => TLGAME.state().api.answer(v), v); }
+    for (let i = 0; i < Math.min(PLAN.length, Number(process.env.N || PLAN.length)); i++) {
       const p = PLAN[i], t0 = Date.now();
       await pg.waitForFunction((d) => { const R = TLGAME.state().round; return R && JSON.stringify(R.item.d) === JSON.stringify(d) && !R.lock; }, p.d, { timeout: 15000 }).catch(() => {});
       await pg.waitForTimeout(1300);
@@ -102,6 +104,8 @@ const PLAN = [
         return { px: TLGARDEN.targetPx(), spoke: g.spoke, voiceAt: last ? last.t : null, liveAt: g.liveAt ? (g.liveAt - performance.now()) / 1000 : null, stats: g.stage && g.stage.stats ? g.stage.stats() : null, card: (document.querySelector('#tlg .tlg-q') || {}).innerText }; });
       shots.push(await shot(String(i + 1).padStart(2, '0') + '-' + p.tag + '-b-targets'));
       /* answer: a tap ON the model where the target is (or the order tiles) */
+      if (i < PLAN.length - 1) await push(PLAN[i + 1].d);   /* the next planned item waits on the core's list before he answers (the core asks 260 ms after) */
+      if (i === 0) console.log(name, 'card', JSON.stringify(await pg.evaluate(() => [...document.querySelectorAll('#tlg .tlg-ui > *')].map(e => [e.className, Math.round(e.getBoundingClientRect().left), Math.round(e.getBoundingClientRect().width), getComputedStyle(e).position]).concat([['scroll', document.querySelector('#tlg').scrollLeft, document.querySelector('#tlg .tlg-ui').scrollLeft, document.scrollingElement.scrollLeft]]))));
       const ans = await answerNow(p.ok);
       if (await pg.evaluate(() => TLGAME.state().round.input !== 'order')) {
         /* find the target's place on screen and click it there, as a boy would */
@@ -109,10 +113,9 @@ const PLAN = [
         if (xy) await pg.mouse.click(xy[0], xy[1]); else await pg.evaluate((v) => TLGAME.state().api.answer(v), ans);
       }
       const landed = await pg.waitForFunction(() => TLGAME.state().round.lock, null, { timeout: 2000 }).then(() => true).catch(() => false);
-      if (i < PLAN.length - 1) await push(PLAN[i + 1].d);
       await pg.waitForTimeout(p.ok ? 450 : 900);
       shots.push(await shot(String(i + 1).padStart(2, '0') + '-' + p.tag + '-c-run'));
-      if (!p.ok) { await pg.waitForTimeout(700); shots.push(await shot(String(i + 1).padStart(2, '0') + '-' + p.tag + '-d-why')); }
+      /* the why line shows in the c-run shot (the core moves on 2.2 s after a miss) */
       items.push(Object.assign({ tag: p.tag, live, landed, ms: Date.now() - t0 }, info));
       await pg.waitForTimeout(p.ok ? 400 : 900);
     }
