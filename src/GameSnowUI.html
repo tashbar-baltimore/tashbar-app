@@ -293,7 +293,7 @@
       R0.grp.position.set(0, 0, 0); R0.grp.visible = !(V && V.sled); sc.add(R0.grp); P3.rider = R0; skis.visible = false; }
     cam.add(skis); sc.add(cam); skis.position.set(0, -0.78, -1.7); skis.rotation.x = -0.05; P3.skis = skis;
     /* B7: judge speed on time, not on a frame count: after 2 s to settle, under 15 frames a second over 3 seconds = the flat slope (TL_LOOK_KEEP3D: the look harness keeps 3D for its pictures) */
-    var fps = { t: -2, n: 0 }; st.onFrame(function (dt) { tick3d(dt); if (V.flat || fps.done || window.TL_LOOK_KEEP3D) return; fps.t += dt; if (fps.t < 0) return; fps.n++; if (fps.t >= 3) { if (fps.n / fps.t < 15) { fps.done = true; V.flat = true; drop3d(); flat2d(); return; } fps.t = 0; fps.n = 0; } });
+    var fps = { t: -2, n: 0 }; st.onFrame(function (dt) { tick3d(dt); if (V.flat || fps.done || window.TL_LOOK_KEEP3D) return; fps.t += dt; if (fps.t < 0) return; fps.n++; if (fps.t >= 3) { if (fps.n / fps.t < 15) { fps.done = true; setTimeout(function () { if (!V || !P3 || P3.st !== st) return; V.flat = true; drop3d(); flat2d(); }, 0); return; }   /* after this frame is drawn: never close the stage in the middle of its own frame */ fps.t = 0; fps.n = 0; } });
     st.start();
     if (V && V.it && V.gate) gates3d(V.it);
     /* tap the gate itself: a tap on a gate's sign or poles picks that gate, the same as its tile (the core's own button, so every rule stays the core's) */
