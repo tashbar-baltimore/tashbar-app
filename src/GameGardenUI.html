@@ -1,0 +1,451 @@
+<script>
+/* GameGardenUI.html: THE SKY GARDEN, the boy's page (Games row G-E7; design docs/games/designs/G-E7.md; server src/GameGarden.js).
+   On the game kit (src/GameKitStage.html TLStage, src/GameKitPlay.html TLVoice and TLDirector) and the core (src/GameCoreUI.html,
+   input 'world': the scene is the input; the core keeps the question card, How to do it and read-aloud).
+   Gate 2, THE 30-SECOND SAMPLE: the Sun Court, level A2 Shadow Clocks (SCI.SKY.L03.02). Each item: the model is set (the sun on its
+   brass arc), Reb Binyomin's voice says one short line (6 words or fewer; the full question is on the card), the targets fade in on the
+   model 3 s after the voice starts (B5), he taps his prediction ON the model (a ghost shadow, a sun station, a bin), and within 100 ms the
+   model runs: the sun's ray grazes the top of the stick and the real shadow sweeps out to where it truly falls. A miss keeps his ghost in
+   grey beside the truth and speaks one why line of 4 words or fewer through TLVoice (about 2 s, never cut by the core's 2.2 s advance).
+   NO CROSSES (WORLD.md, rule L4, design section 12): the gnomon is one upright with a ball on top, nothing across it; the arc is a curve
+   that never meets the gnomon in view; the fence is upright boards edge to edge with no rail in front; the window frame meets only at
+   its corners (no glazing bars); the cart's wheels are solid discs; no grid or pattern of crossing lines anywhere.
+   Every surface wears a texture painted in code (the kit's TLStage.TEX set, or this file's own paintings below: bark, leaves, glass, the
+   ghost and shadow washes); no plain coloured shape is ever drawn (B6, TASTE 22). No double slash in this file (HtmlService rule). */
+(function () {
+  var W = window; if (!W.TLGAME) return;
+
+  /* ===================== THE TEXT (pure: tests/lib/gamegarden.js reads it in node) ===================== */
+  var SUN = { early: 18, am: 50, noon: 90, pm: 130, late: 162 }, TILT = 35, ARC_R = 8.4, ARC_Y = 1.1;
+  var SUN_NAME = { early: 'early morning', am: 'mid-morning', noon: 'midday', pm: 'mid-afternoon', late: 'late evening' };
+  var TIME_CAP = { early: 'Early morning', am: 'Mid-morning', noon: 'Midday', pm: 'Mid-afternoon', late: 'Late evening' };
+  var SHADOW = { early: 'long-w', am: 'mid-w', noon: 'short', pm: 'mid-e', late: 'long-e', none: 'none' };
+  var LEN = { 'long-w': 3, 'long-e': 3, 'mid-w': 2, 'mid-e': 2, short: 1, none: 0 };
+  var SHADOW_NAME = { 'long-w': 'long, toward the west', 'mid-w': 'shorter, toward the west', short: 'short, under the stick',
+    'mid-e': 'shorter, toward the east', 'long-e': 'long, toward the east', none: 'no shadow' };
+  var BLOCKS = { tree: true, fence: true, boy: true, cart: true, window: false, air: false };
+  var THING = { post: 'the stick', tree: 'the apple tree', fence: 'the wooden fence', boy: 'the boy', cart: 'the garden cart', window: 'the clear glass window', air: 'the open air' };
+  var OWN = { post: "the stick's", tree: "the tree's", boy: "the boy's" };
+  var SHORT = { tree: 'the tree', fence: 'the fence', boy: 'the boy', cart: 'the cart', window: 'the glass', air: 'open air' };
+  var TILES = { p1: ['long in the morning', 'short at midday', 'long in the evening'], c3: ['long shadow', 'shorter shadow', 'shortest at noon', 'long again'] };
+  var SHOWN = { p1: [1, 2, 0], c3: [2, 0, 3, 1] };   /* the order the tiles are laid out in (never already right) */
+  var SPOT_NAME = { away: 'behind the stick, away from the sun', front: 'in front, toward the sun', side: 'off to the side, in the sun' };
+  var SL_TIME = { early: 'Early morning', late: 'Late evening', midday: 'Midday', lunch: 'Lunchtime' };
+  function lenOf(n) { return LEN[SHADOW[n]]; }
+  function answer(lv, d) {
+    var id = lv && typeof lv === 'object' ? lv.id : lv; if (id !== 'A2' || !d) return null;
+    if (d.k === 'pr') { var a = SHADOW[d.sun]; return a && (d.opts || []).indexOf(a) >= 0 ? a : null; }
+    if (d.k === 'sp') return SUN[d.sun] != null ? 'away' : null;
+    if (d.k === 'st') { var ns = d.notches || [], hit;
+      if (d.want === 'longest' || d.want === 'shortest') { var b = d.want === 'longest' ? Math.max.apply(null, ns.map(lenOf)) : Math.min.apply(null, ns.map(lenOf)); hit = ns.filter(function (n) { return lenOf(n) === b; }); }
+      else hit = ns.filter(function (n) { return SHADOW[n] === d.want; });
+      return hit.length === 1 && hit[0] !== d.start ? hit[0] : null; }
+    if (d.k === 'sl') { var L = lenOf(d.sun); return L === 3 ? 'long' : L === 1 ? 'short' : null; }
+    if (d.k === 'sb') return BLOCKS[d.ob] == null ? null : BLOCKS[d.ob] ? 'shadow' : 'light';
+    if (d.k === 'sq') { var t = TILES[(d.from || [])[0]]; return t ? t.join(', ') : null; }
+    return null;
+  }
+  function wantText(w) { return w === 'longest' ? 'the longest shadow' : w === 'shortest' ? 'the shortest shadow' : w === 'long-w' ? 'a long shadow toward the west' : 'a long shadow toward the east'; }
+  /* the card (the full question, read aloud only on tap) and the one short spoken line (6 words or fewer, test g) */
+  function card(d) {
+    if (d.k === 'pr') return (d.sun === 'none' ? 'A thick cloud hides the sun.' : TIME_CAP[d.sun] + ' sun.') + ' Where will ' + OWN[d.ob] + ' shadow fall?';
+    if (d.k === 'sp') return TIME_CAP[d.sun] + ' sun. The stick blocks the light. Where will the dark spot fall?';
+    if (d.k === 'st') return 'Make ' + wantText(d.want).replace('the ', "the stick's ").replace(/^a long/, "the stick's long") + '. Where must the sun be?';
+    if (d.k === 'sl') return SL_TIME[d.t] + '. Will ' + OWN[d.ob] + ' shadow be long, or short?';
+    if (d.k === 'sb') return 'The sun shines on ' + THING[d.ob] + '. Does it make a shadow, or let the light through?';
+    if (d.k === 'sq') return d.from[0] === 'p1' ? "Put the stick's shadow in order through the day." : 'Put the shadows in order, from morning to evening.';
+    return '';
+  }
+  function speak(d) {
+    if (d.k === 'pr') return d.sun === 'none' ? 'The sun is hidden. Shadow?' : TIME_CAP[d.sun] + ". Where's the shadow?";
+    if (d.k === 'sp') return 'Where will the dark spot fall?';
+    if (d.k === 'st') return d.want === 'longest' ? 'Make the longest shadow.' : d.want === 'shortest' ? 'Make the shortest shadow.' : d.want === 'long-w' ? 'Long shadow, toward the west.' : 'Long shadow, toward the east.';
+    if (d.k === 'sl') return SL_TIME[d.t] + '. Long or short?';
+    if (d.k === 'sb') return 'Does ' + SHORT[d.ob] + ' make a shadow?';
+    if (d.k === 'sq') return d.from[0] === 'p1' ? 'Order the shadow through the day.' : 'Morning to evening. Order the shadows.';
+    return '';
+  }
+  /* the why line after a miss: 4 words or fewer, about 2 s by TLVoice's estimate, so the core's 2.2 s advance never cuts it (test f) */
+  function why(d) {
+    var a = answer('A2', d);
+    if (d.k === 'pr' || d.k === 'st') { var s = d.k === 'pr' ? a : (d.want === 'longest' ? 'long-w' : d.want === 'shortest' ? 'short' : d.want);
+      return { 'long-w': 'Sun east, shadow west.', 'long-e': 'Sun west, shadow east.', short: 'High sun, short shadow.', 'mid-w': 'Higher sun, shorter shadow.', 'mid-e': 'Higher sun, shorter shadow.', none: 'No sun, no shadow.' }[s]; }
+    if (d.k === 'sp') return 'Shadow falls behind it.';
+    if (d.k === 'sl') return a === 'long' ? 'Low sun, long shadow.' : 'High sun, short shadow.';
+    if (d.k === 'sb') return d.ob === 'air' ? 'Air lets light through.' : a === 'shadow' ? 'It blocks the light.' : 'Light passes through glass.';
+    if (d.k === 'sq') return 'Long, short, long again.';
+    return '';
+  }
+  function targetsOf(d) {
+    if (d.k === 'pr') return d.opts.map(function (o) { return { v: o, name: SHADOW_NAME[o] }; });
+    if (d.k === 'sp') return d.opts.map(function (o) { return { v: o, name: SPOT_NAME[o] }; });
+    if (d.k === 'st') return d.notches.map(function (n) { return { v: n, name: 'the sun at ' + SUN_NAME[n] }; });
+    if (d.k === 'sl') return [{ v: 'long', name: 'long shadow' }, { v: 'short', name: 'short shadow' }];
+    if (d.k === 'sb') return [{ v: 'shadow', name: 'makes a shadow' }, { v: 'light', name: 'lets light through' }];
+    return [];
+  }
+  function howTo(d) {
+    if (d.k === 'sb') return { steps: ['Look at the thing in the sun.', 'Can light go through it?', 'If it blocks the light, it makes a shadow.'], example: 'A fence blocks the light: it makes a shadow. Clear glass lets the light through.', pic: '' };
+    if (d.k === 'sp') return { steps: ['Find the sun.', 'The stick blocks the light.', 'The dark spot falls behind the stick, on the side away from the sun.'], example: 'Sun in the east: the dark spot falls to the west.', pic: '' };
+    if (d.k === 'sq') return { steps: ['Start in the morning.', 'The sun is low, so the shadow is long.', 'At midday the sun is high: the shadow is short. Then it grows long again.'], example: 'Long, shorter, shortest at noon, long again.', pic: '' };
+    if (d.k === 'st') return { steps: ['A low sun makes a long shadow.', 'A high sun makes a short shadow.', 'The shadow falls on the side away from the sun.'], example: 'For a long shadow toward the west, the sun is low in the east.', pic: '' };
+    return { steps: ['Find the sun.', 'The shadow falls on the other side, away from the sun.', 'A low sun makes a long shadow. A high sun makes a short one.'], example: 'Sun low in the east: a long shadow toward the west.', pic: '' };
+  }
+  function orderOf(d) { var t = TILES[d.from[0]]; return SHOWN[d.from[0]].map(function (i) { return t[i]; }); }
+  var TEXT = { SUN: SUN, SHADOW: SHADOW, SHADOW_NAME: SHADOW_NAME, BLOCKS: BLOCKS, TILES: TILES, SHOWN: SHOWN, answer: answer, card: card, speak: speak, why: why, targets: targetsOf, howTo: howTo, order: orderOf,
+    parts: function (d) { return targetsOf(d).map(function (t) { return (d.k === 'pr' ? 'ghost-shadow:' : d.k === 'sp' ? 'spot:' : d.k === 'st' ? 'sun-station:' : 'bin:') + t.v; }); },
+    story: ['The valley needs a new almanac.', 'Prove every line. Will you help?'] };
+  W.TLGARDEN_TEXT = TEXT;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  if (typeof document === 'undefined') return;   /* node (the tests): the text above is all they read */
+
+  /* ===================== THE WORLD ===================== */
+  var G = null;   /* the live world: { el, api, stage, T, ... } */
+  function rad(x) { return x * Math.PI / 180; }
+  function sunVec(n) { var a = rad(SUN[n] == null ? 90 : SUN[n]), t = rad(TILT), up = Math.sin(a); return { x: -Math.cos(a), y: up * Math.cos(t), z: -up * Math.sin(t) }; }   /* east is -x, south is -z (the camera stands in the north) */
+  function sunPos(n) { var a = rad(SUN[n] == null ? 90 : SUN[n]), t = rad(TILT), up = Math.sin(a); return { x: -Math.cos(a) * ARC_R, y: ARC_Y + up * Math.cos(t) * ARC_R, z: -up * Math.sin(t) * ARC_R }; }
+  /* where a shadow lands: from the foot of a thing of height h, away from the sun, h / tan(elevation) long (drawn up to cap) */
+  function shadowOf(n, h, cap) { if (n === 'none' || SUN[n] == null) return { x: 0, z: 0, len: 0 }; var v = sunVec(n), hz = Math.sqrt(v.x * v.x + v.z * v.z), el = Math.atan2(v.y, hz), L = Math.min(h / Math.tan(el), cap || 6.2);
+    return { x: -v.x / hz * L, z: -v.z / hz * L, len: L }; }
+  /* a ghost's shape for an outcome id (the same rule, drawn): the station that makes it */
+  var MAKER = { 'long-w': 'early', 'mid-w': 'am', short: 'noon', 'mid-e': 'pm', 'long-e': 'late' };
+  var OBJ = { post: { x: 0, z: 0, h: 2.45 }, tree: { x: 5.4, z: -2.6, h: 3.9 }, boy: { x: -4.6, z: 1.4, h: 1.45 }, fence: { x: -5.2, z: -3.9, h: 1.3 }, cart: { x: 4.4, z: 2.4, h: 1.0 }, window: { x: 0.6, z: -5.6, h: 1.8 }, air: { x: -2.2, z: 4.6, h: 0 } };
+
+  /* ---------- paintings made in code (this game's own; the kit's set covers stone, brass, meadow, wood, granite, water, sand) ---------- */
+  var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  function cv(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h || w; return c; }
+  function noiseInto(x, n, base, amp, cells, alpha) { var g = [], i, X, Y; for (i = 0; i < cells * cells; i++) g.push(rnd()); var im = x.getImageData(0, 0, n, n), d = im.data;
+    for (Y = 0; Y < n; Y++) for (X = 0; X < n; X++) { var fx = X / n * cells, fy = Y / n * cells, x0 = Math.floor(fx), y0 = Math.floor(fy), tx = fx - x0, ty = fy - y0, sx = tx * tx * (3 - 2 * tx), sy = ty * ty * (3 - 2 * ty);
+      var a = g[(y0 % cells) * cells + x0 % cells], b = g[(y0 % cells) * cells + (x0 + 1) % cells], c = g[((y0 + 1) % cells) * cells + x0 % cells], e = g[((y0 + 1) % cells) * cells + (x0 + 1) % cells], v = (a + (b - a) * sx + (c - a) * sy + (a - b - c + e) * sx * sy) - 0.5, k = (Y * n + X) * 4;
+      d[k] += v * amp * base[0]; d[k + 1] += v * amp * base[1]; d[k + 2] += v * amp * base[2]; if (alpha) d[k + 3] = 255; } x.putImageData(im, 0, 0); }
+  var PAINT = {
+    bark: function () { seed = 31; var n = 256, c = cv(n), x = c.getContext('2d'); x.fillStyle = '#6b4a30'; x.fillRect(0, 0, n, n); noiseInto(x, n, [90, 70, 50], 1, 8); noiseInto(x, n, [60, 50, 40], 0.8, 32);
+      for (var i = 0; i < 70; i++) { var px = rnd() * n, w = 2 + rnd() * 5, col = rnd() < 0.6 ? 'rgba(40,24,12,.55)' : 'rgba(170,130,90,.35)'; x.strokeStyle = col; x.lineWidth = w; x.beginPath(); x.moveTo(px, -4); x.bezierCurveTo(px + 8 - rnd() * 16, n / 3, px + 8 - rnd() * 16, n * 2 / 3, px, n + 4); x.stroke(); } return c; },
+    leaf: function () { seed = 53; var n = 512, c = cv(n), x = c.getContext('2d'); x.fillStyle = '#3f7d34'; x.fillRect(0, 0, n, n); noiseInto(x, n, [60, 90, 40], 1, 6);
+      for (var i = 0; i < 1500; i++) { var px = rnd() * n, py = rnd() * n, r = 6 + rnd() * 10, rot = rnd() * 6.3, lit = rnd(), col = lit > 0.62 ? 'rgba(150,200,90,.85)' : lit > 0.3 ? 'rgba(78,140,58,.85)' : 'rgba(36,82,34,.9)';
+        [-n, 0, n].forEach(function (dx) { [-n, 0, n].forEach(function (dy) { x.save(); x.translate(px + dx, py + dy); x.rotate(rot); x.fillStyle = col; x.beginPath(); x.ellipse(0, 0, r, r * 0.45, 0, 0, 6.3); x.fill(); x.strokeStyle = 'rgba(30,60,25,.35)'; x.lineWidth = 1; x.beginPath(); x.moveTo(-r, 0); x.lineTo(r, 0); x.stroke(); x.restore(); }); }); } return c; },
+    soil: function () { seed = 71; var n = 256, c = cv(n), x = c.getContext('2d'); x.fillStyle = '#5a3d27'; x.fillRect(0, 0, n, n); noiseInto(x, n, [70, 50, 35], 1, 8); noiseInto(x, n, [50, 40, 30], 1, 64);
+      for (var i = 0; i < 220; i++) { var px = rnd() * n, py = rnd() * n, r = 1 + rnd() * 2.5; x.fillStyle = rnd() < 0.5 ? 'rgba(30,18,10,.6)' : 'rgba(150,115,80,.5)'; x.beginPath(); x.arc(px, py, r, 0, 6.3); x.fill(); } return c; },
+    glass: function () { var c = cv(256), x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 256, 256); g.addColorStop(0, 'rgba(225,240,255,.55)'); g.addColorStop(0.45, 'rgba(190,220,245,.18)'); g.addColorStop(0.55, 'rgba(255,255,255,.42)'); g.addColorStop(0.62, 'rgba(190,220,245,.14)'); g.addColorStop(1, 'rgba(170,205,235,.3)'); x.fillStyle = g; x.fillRect(0, 0, 256, 256); return c; },
+    sun: function () { var c = cv(256), x = c.getContext('2d'), g = x.createRadialGradient(128, 118, 8, 128, 128, 128); g.addColorStop(0, '#fffbe8'); g.addColorStop(0.45, '#ffe9a6'); g.addColorStop(0.8, '#ffc955'); g.addColorStop(1, '#f2a531'); x.fillStyle = g; x.fillRect(0, 0, 256, 256); return c; },
+    glow: function () { var rgb = '255,236,180', c = cv(128), x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(' + rgb + ',1)'); g.addColorStop(0.3, 'rgba(' + rgb + ',.55)'); g.addColorStop(1, 'rgba(' + rgb + ',0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return c; },
+    /* a shadow's wash along its length: dark and crisp at the foot, softer at the tip (u along the shadow, v across it) */
+    shade: function () { var c = cv(256, 64), x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 64); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.22, 'rgba(0,0,0,.9)'); g.addColorStop(0.78, 'rgba(0,0,0,.9)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 256, 64);
+      x.globalCompositeOperation = 'destination-in'; var h = x.createLinearGradient(0, 0, 256, 0); h.addColorStop(0, 'rgba(0,0,0,1)'); h.addColorStop(0.8, 'rgba(0,0,0,.85)'); h.addColorStop(1, 'rgba(0,0,0,.25)'); x.fillStyle = h; x.fillRect(0, 0, 256, 64); return c; },
+    ghost: function () { var c = cv(256, 64), x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 64); g.addColorStop(0, 'rgba(255,214,110,0)'); g.addColorStop(0.2, 'rgba(255,214,110,.85)'); g.addColorStop(0.5, 'rgba(255,246,205,1)'); g.addColorStop(0.8, 'rgba(255,214,110,.85)'); g.addColorStop(1, 'rgba(255,214,110,0)'); x.fillStyle = g; x.fillRect(0, 0, 256, 64);
+      x.globalCompositeOperation = 'destination-in'; var h = x.createLinearGradient(0, 0, 256, 0); h.addColorStop(0, 'rgba(0,0,0,.5)'); h.addColorStop(0.15, 'rgba(0,0,0,1)'); h.addColorStop(1, 'rgba(0,0,0,1)'); x.fillStyle = h; x.fillRect(0, 0, 256, 64); return c; },
+    ring: function () { var c = cv(256), x = c.getContext('2d'); x.lineWidth = 22; x.strokeStyle = 'rgba(255,226,140,1)'; x.shadowColor = 'rgba(255,200,90,1)'; x.shadowBlur = 24; x.beginPath(); x.arc(128, 128, 96, 0, 6.3); x.stroke();
+      var g = x.createRadialGradient(128, 128, 0, 128, 128, 90); g.addColorStop(0, 'rgba(255,240,190,.55)'); g.addColorStop(1, 'rgba(255,220,130,.15)'); x.shadowBlur = 0; x.fillStyle = g; x.beginPath(); x.arc(128, 128, 88, 0, 6.3); x.fill(); return c; },
+    ray: function () { var c = cv(64, 256), x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 64, 0); g.addColorStop(0, 'rgba(255,230,150,0)'); g.addColorStop(0.5, 'rgba(255,248,215,1)'); g.addColorStop(1, 'rgba(255,230,150,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 256);
+      x.globalCompositeOperation = 'destination-in'; var h = x.createLinearGradient(0, 0, 0, 256); h.addColorStop(0, 'rgba(0,0,0,0)'); h.addColorStop(0.5, 'rgba(0,0,0,.8)'); h.addColorStop(1, 'rgba(0,0,0,1)'); x.fillStyle = h; x.fillRect(0, 0, 64, 256); return c; },
+    cloud: function () { seed = 91; var c = cv(512, 256), x = c.getContext('2d'); for (var i = 0; i < 26; i++) { var px = 90 + rnd() * 330, py = 120 + (rnd() - 0.5) * 70 - Math.sin((px - 90) / 330 * Math.PI) * 30, r = 40 + rnd() * 50, g = x.createRadialGradient(px, py - r * 0.2, r * 0.1, px, py, r);
+      g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(0.6, 'rgba(244,248,255,.7)'); g.addColorStop(1, 'rgba(230,238,250,0)'); x.fillStyle = g; x.beginPath(); x.arc(px, py, r, 0, 6.3); x.fill(); } return c; },
+    apple: function () { var c = cv(64), x = c.getContext('2d'), g = x.createRadialGradient(24, 22, 2, 32, 32, 34); g.addColorStop(0, '#ff8a6a'); g.addColorStop(0.5, '#d2352a'); g.addColorStop(1, '#8a1a14'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return c; },
+    hill: function () { seed = 113; var n = 512, c = cv(n), x = c.getContext('2d'); x.fillStyle = '#6f9e55'; x.fillRect(0, 0, n, n); noiseInto(x, n, [70, 90, 50], 1, 4); noiseInto(x, n, [40, 60, 30], 0.8, 16);
+      var cols = ['rgba(196,186,92,.45)', 'rgba(120,160,70,.4)', 'rgba(90,130,60,.45)', 'rgba(170,150,90,.4)'];
+      for (var i = 0; i < 40; i++) { var px = rnd() * n, py = rnd() * n, w = 40 + rnd() * 90, h = 24 + rnd() * 50, rot = (rnd() - 0.5) * 0.6, col = cols[Math.floor(rnd() * cols.length)];
+        [-n, 0, n].forEach(function (dx) { [-n, 0, n].forEach(function (dy) { x.save(); x.translate(px + dx, py + dy); x.rotate(rot); x.fillStyle = col; x.fillRect(-w / 2, -h / 2, w, h); x.restore(); }); }); }
+      for (i = 0; i < 160; i++) { var tx = rnd() * n, ty = rnd() * n, tr = 3 + rnd() * 6; [-n, 0, n].forEach(function (dx) { [-n, 0, n].forEach(function (dy) { x.fillStyle = 'rgba(34,70,30,.7)'; x.beginPath(); x.arc(tx + dx, ty + dy, tr, 0, 6.3); x.fill(); }); }); }
+      return c; }
+  };
+  var CACHE = {};
+  function texOf(T, id, rx, ry) { var key = id; if (!CACHE[key]) { var t = new T.CanvasTexture(PAINT[id]()); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; CACHE[key] = t; }
+    var tt = CACHE[key].clone(); tt.needsUpdate = true; tt.repeat.set(rx || 1, ry || rx || 1); return tt; }
+  function own(S, id, rx, ry, o) { o = o || {}; var T = S.THREE, m = new T.MeshStandardMaterial({ map: texOf(T, id, rx, ry), roughness: o.rough == null ? 0.9 : o.rough, metalness: o.metal || 0, transparent: !!o.transparent, opacity: o.opacity == null ? 1 : o.opacity, side: o.side || T.FrontSide, depthWrite: o.depthWrite !== false });
+    if (o.tint) m.color.set(o.tint); if (o.emissive) { m.emissive.set(o.emissive); m.emissiveMap = m.map; m.emissiveIntensity = o.ei == null ? 1 : o.ei; } return m; }
+  function wash(S, id, o) { o = o || {}; var T = S.THREE; return new T.MeshBasicMaterial({ map: texOf(T, id), transparent: true, opacity: o.opacity == null ? 1 : o.opacity, depthWrite: false, blending: o.add ? T.AdditiveBlending : T.NormalBlending, side: T.DoubleSide, color: o.color || '#ffffff', fog: o.fog !== false }); }
+
+  /* ---------- the garden, built once ---------- */
+  function build(S) {
+    var T = S.THREE, sc = S.scene, k = {};
+    /* the high shelf: meadow, the garden path, then the cliff edge and the valley far below with its farms, river and blue peaks */
+    var shelf = new T.Mesh(new T.CircleGeometry(70, 72), S.mat('meadow', 16, 16)); shelf.rotation.x = -Math.PI / 2; shelf.receiveShadow = true; sc.add(shelf);
+    var cliff = new T.Mesh(new T.CylinderGeometry(70, 64, 90, 72, 1, true), S.mat('rock', 30, 4)); cliff.position.y = -45.05; sc.add(cliff);
+    var valley = new T.Mesh(new T.PlaneGeometry(1800, 1800), own(S, 'hill', 22, 22)); valley.rotation.x = -Math.PI / 2; valley.position.y = -90; sc.add(valley);
+    var river = new T.Mesh(new T.PlaneGeometry(26, 1600), S.mat('water', 1, 40, { rough: 0.35 })); river.rotation.x = -Math.PI / 2; river.rotation.z = 0.5; river.position.set(-60, -89.6, -300); sc.add(river);
+    var peaks = new T.Group(); for (var i = 0; i < 16; i++) { var ang = Math.PI * (0.05 + 0.9 * i / 15), dist = 380 + (i % 3) * 90, hgt = 90 + ((i * 37) % 70) + (i % 2) * 40;
+      var pk = new T.Mesh(new T.ConeGeometry(hgt * 0.95, hgt, 7, 1), S.mat('granite', 3, 2)); pk.position.set(Math.cos(ang) * dist * 1.3, -90 + hgt / 2, -Math.sin(ang) * dist); pk.rotation.y = i; peaks.add(pk);
+      var cap = new T.Mesh(new T.ConeGeometry(hgt * 0.95 * 0.3, hgt * 0.3, 7, 1), S.mat('snow', 1, 1)); cap.position.set(pk.position.x, -90 + hgt * 0.85 + 0.2, pk.position.z); cap.rotation.y = i; peaks.add(cap); }
+    sc.add(peaks);
+    var path = new T.Mesh(new T.PlaneGeometry(3.2, 40), S.mat('trail', 1, 12)); path.rotation.x = -Math.PI / 2; path.position.set(0, 0.012, 29); sc.add(path);
+    /* the Sun Court: a round paved court of warm stone, raised a step, with its low wall around the south half */
+    var court = new T.Mesh(new T.CylinderGeometry(9.4, 9.6, 0.24, 72), [S.mat('stone', 6, 1), S.mat('stone', 5, 5), S.mat('stone', 5, 5)]); court.position.y = 0.12; court.receiveShadow = true; sc.add(court);
+    var rim = new T.Mesh(new T.TorusGeometry(9.5, 0.16, 8, 96), S.mat('stone', 40, 1)); rim.rotation.x = Math.PI / 2; rim.position.y = 0.24; sc.add(rim);
+    var wallO = new T.Mesh(new T.CylinderGeometry(10.6, 10.6, 0.9, 64, 1, true, Math.PI * 0.5, Math.PI), S.mat('stone', 16, 1)); wallO.position.y = 0.45; sc.add(wallO);
+    var wallI = new T.Mesh(new T.CylinderGeometry(10.1, 10.1, 0.9, 64, 1, true, Math.PI * 0.5, Math.PI), S.mat('stone', 15, 1, { side: T.BackSide })); wallI.position.y = 0.45; sc.add(wallI);
+    var wallT = new T.Mesh(new T.RingGeometry(10.1, 10.6, 64, 1, Math.PI, Math.PI), S.mat('stone', 12, 1)); wallT.rotation.x = -Math.PI / 2; wallT.position.y = 0.9; sc.add(wallT);
+    /* the two pedestals where the brass sun arc stands, east and west */
+    [-1, 1].forEach(function (sx) { var pd = S.box(1.3, ARC_Y, 1.3, 'stone', 1.2); pd.position.set(sx * ARC_R, ARC_Y / 2 + 0.2, 0); sc.add(pd);
+      var cp = S.box(1.5, 0.16, 1.5, 'brass', 1); cp.material.metalness = 0.6; cp.material.roughness = 0.4; cp.position.set(sx * ARC_R, ARC_Y + 0.22, 0); sc.add(cp); });
+    /* the brass sun arc (a half ring, tilted 35 degrees toward the south) and its five hour beads */
+    var arc = new T.Mesh(new T.TorusGeometry(ARC_R, 0.12, 10, 128, Math.PI), S.mat('brass', 24, 1, { rough: 0.35, metal: 0.75 })); arc.position.y = ARC_Y; arc.rotation.x = -rad(TILT); arc.castShadow = false; sc.add(arc); k.arc = arc;
+    Object.keys(SUN).forEach(function (n) { var p = sunPos(n), b = new T.Mesh(new T.SphereGeometry(0.2, 16, 12), S.mat('brass', 1, 1, { rough: 0.3, metal: 0.8 })); b.position.set(p.x, p.y, p.z); sc.add(b); });
+    /* the gnomon: one bronze upright on a round stone plinth, a brass ball on top; nothing ever crosses it */
+    var pl = new T.Mesh(new T.CylinderGeometry(0.75, 0.85, 0.36, 40), [S.mat('stone', 3, 1), S.mat('stone', 1, 1), S.mat('stone', 1, 1)]); pl.position.y = 0.42; sc.add(pl);
+    var band = new T.Mesh(new T.CylinderGeometry(0.78, 0.78, 0.06, 40), S.mat('brass', 4, 1, { rough: 0.35, metal: 0.7 })); band.position.y = 0.6; sc.add(band);
+    var post = new T.Mesh(new T.CylinderGeometry(0.07, 0.1, OBJ.post.h - 0.6, 20), S.mat('brass', 1, 4, { rough: 0.38, metal: 0.7, tint: '#c9a46a' })); post.position.y = 0.6 + (OBJ.post.h - 0.6) / 2; sc.add(post);
+    var ball = new T.Mesh(new T.SphereGeometry(0.15, 20, 14), S.mat('brass', 1, 1, { rough: 0.3, metal: 0.8 })); ball.position.y = OBJ.post.h; sc.add(ball);
+    /* the apple tree (west of the court), the fence of upright boards, the garden cart, the clear glass window, the boy */
+    var tr = new T.Group(); tr.position.set(OBJ.tree.x, 0, OBJ.tree.z);
+    var trunk = new T.Mesh(new T.CylinderGeometry(0.16, 0.3, 2.2, 14), own(S, 'bark', 1, 2)); trunk.position.y = 1.1; trunk.castShadow = true; tr.add(trunk);
+    var crown = new T.Group(); crown.position.y = 2.75; [[0, 0.2, 0, 1.25], [0.7, -0.1, 0.3, 0.9], [-0.7, -0.05, 0.2, 0.95], [0.1, 0.55, -0.4, 0.85], [0.2, -0.2, -0.6, 0.8], [-0.3, 0.1, 0.7, 0.8]].forEach(function (b) {
+      var m = new T.Mesh(new T.IcosahedronGeometry(b[3], 2), own(S, 'leaf', 1.4, 1.4, { rough: 0.85 })); m.position.set(b[0], b[1], b[2]); m.castShadow = true; crown.add(m); });
+    [[0.8, 0.1, 0.75], [-0.6, -0.4, 0.8], [0.3, -0.5, 1.0], [-0.95, 0.3, 0.45], [0.95, -0.35, 0.2]].forEach(function (p) { var ap = new T.Mesh(new T.SphereGeometry(0.11, 12, 10), own(S, 'apple', 1, 1, { rough: 0.5 })); ap.position.set(p[0], p[1], p[2]); crown.add(ap); });
+    tr.add(crown); sc.add(tr); k.crown = crown;
+    var bed = new T.Mesh(new T.CylinderGeometry(1.1, 1.15, 0.22, 28), [S.mat('stone', 3, 1), own(S, 'soil', 1.5, 1.5), own(S, 'soil', 1.5, 1.5)]); bed.position.set(OBJ.tree.x, 0.11, OBJ.tree.z); sc.add(bed);
+    var fe = new T.Group(); fe.position.set(OBJ.fence.x, 0, OBJ.fence.z); fe.rotation.y = 0.5;
+    for (i = 0; i < 9; i++) { var bh = 1.25 + (i % 2) * 0.05, bd = S.box(0.28, bh, 0.06, 'wood', 1); bd.position.set((i - 4) * 0.285, bh / 2, 0); fe.add(bd);
+      var tip = new T.Mesh(new T.ConeGeometry(0.2, 0.18, 4), S.mat('wood', 1, 1)); tip.scale.z = 0.22; tip.rotation.y = Math.PI / 4; tip.position.set((i - 4) * 0.285, bh + 0.09, 0); fe.add(tip); }
+    sc.add(fe); k.fence = fe;
+    var ca = new T.Group(); ca.position.set(OBJ.cart.x, 0, OBJ.cart.z); ca.rotation.y = -0.6;
+    var body = S.box(1.5, 0.5, 0.95, 'wood', 1); body.position.y = 0.72; ca.add(body);
+    var inner = S.box(1.36, 0.06, 0.82, 'wood', 1); inner.position.y = 0.95; ca.add(inner);
+    [-0.52, 0.52].forEach(function (z) { var wh = new T.Mesh(new T.CylinderGeometry(0.45, 0.45, 0.1, 28), [S.mat('wood', 2, 1), S.mat('brass', 1, 1, { rough: 0.5, metal: 0.4, tint: '#8c6a3c' }), S.mat('brass', 1, 1, { rough: 0.5, metal: 0.4, tint: '#8c6a3c' })]); wh.rotation.x = Math.PI / 2; wh.position.set(0.1, 0.45, z); ca.add(wh); });
+    [-0.36, 0.36].forEach(function (z) { var hd = new T.Mesh(new T.CylinderGeometry(0.04, 0.04, 1.3, 10), S.mat('wood', 1, 2)); hd.rotation.z = Math.PI / 2 - 0.25; hd.position.set(-1.2, 0.85, z); ca.add(hd); });
+    var load = new T.Mesh(new T.SphereGeometry(0.5, 16, 10, 0, 6.3, 0, 1.4), own(S, 'soil', 1, 1)); load.scale.y = 0.45; load.position.y = 0.95; ca.add(load);
+    sc.add(ca);
+    var wi = new T.Group(); wi.position.set(OBJ.window.x, 0, OBJ.window.z);
+    [[-0.95, 0.95], [0.95, 0.95]].forEach(function (p) { var up = S.box(0.14, 1.9, 0.14, 'wood', 1); up.position.set(p[0], p[1], 0); wi.add(up); });
+    [0.07, 1.86].forEach(function (y) { var hz = S.box(2.04, 0.14, 0.14, 'wood', 1); hz.position.set(0, y, 0); wi.add(hz); });   /* the frame's top and bottom meet the uprights only at the corners */
+    var pane = new T.Mesh(new T.PlaneGeometry(1.76, 1.65), own(S, 'glass', 1, 1, { transparent: true, opacity: 0.5, rough: 0.05, metal: 0.1, side: T.DoubleSide, depthWrite: false })); pane.position.y = 0.96; wi.add(pane);
+    [-0.95, 0.95].forEach(function (x0) { var ft = S.box(0.5, 0.08, 0.5, 'stone', 1); ft.position.set(x0, 0.04, 0); wi.add(ft); });
+    sc.add(wi);
+    var airRing = new T.Mesh(new T.RingGeometry(0.62, 0.74, 48), S.mat('brass', 6, 1, { rough: 0.4, metal: 0.7 })); airRing.rotation.x = -Math.PI / 2; airRing.position.set(OBJ.air.x, 0.245, OBJ.air.z); sc.add(airRing);
+    /* the garden around the court: beds of herbs along the path, and two apple saplings, so the court sits in a living garden */
+    [[-4, 13], [4, 13], [-4, 18], [4, 18]].forEach(function (p, j) { var hb = new T.Mesh(new T.BoxGeometry(3.2, 0.3, 1.6), [S.mat('stone', 2, 1), S.mat('stone', 2, 1), own(S, 'soil', 2, 1), own(S, 'soil', 2, 1), S.mat('stone', 2, 1), S.mat('stone', 2, 1)]); hb.position.set(p[0], 0.15, p[1]); sc.add(hb);
+      for (var q = 0; q < 5; q++) { var hs = new T.Mesh(new T.IcosahedronGeometry(0.32 + ((q + j) % 3) * 0.05, 1), own(S, 'leaf', 0.6, 0.6)); hs.scale.y = 0.75; hs.position.set(p[0] - 1.2 + q * 0.6, 0.48, p[1] + ((q % 2) - 0.5) * 0.5); hs.castShadow = true; sc.add(hs); } });
+    [[-15, -6], [16, 4], [-13, 9]].forEach(function (p, j) { var g2 = new T.Group(); g2.position.set(p[0], 0, p[1]);
+      var t2 = new T.Mesh(new T.CylinderGeometry(0.18, 0.32, 2.6, 12), own(S, 'bark', 1, 2)); t2.position.y = 1.3; g2.add(t2);
+      [[0, 3.3, 0, 1.6], [0.9, 2.9, 0.3, 1.1], [-0.9, 3.0, -0.2, 1.15]].forEach(function (b) { var cm = new T.Mesh(new T.IcosahedronGeometry(b[3], 2), own(S, 'leaf', 1.6, 1.6)); cm.position.set(b[0], b[1], b[2]); g2.add(cm); });
+      g2.rotation.y = j; sc.add(g2); });
+    /* the sun: a warm painted orb that glows, on the arc */
+    var sun = new T.Group(); var orb = new T.Mesh(new T.SphereGeometry(0.5, 32, 20), own(S, 'sun', 1, 1, { emissive: '#ffffff', ei: 1.1, rough: 1 })); sun.add(orb);
+    var halo = new T.Sprite(new T.SpriteMaterial({ map: texOf(T, 'glow', 1, 1), color: '#ffd98a', transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: 0.9 })); halo.scale.set(3.4, 3.4, 1); sun.add(halo);
+    sc.add(sun); k.sun = sun; k.halo = halo; k.orb = orb;
+    var cloud = new T.Sprite(new T.SpriteMaterial({ map: texOf(T, 'cloud', 1, 1), transparent: true, depthWrite: false, opacity: 0 })); cloud.scale.set(5.2, 2.6, 1); sc.add(cloud); k.cover = cloud;
+    k.sky = []; [[-60, 40, -160, 50], [40, 52, -200, 64], [120, 36, -170, 44], [-140, 46, -220, 70]].forEach(function (c0) { var cs = new T.Sprite(new T.SpriteMaterial({ map: texOf(T, 'cloud', 1, 1), transparent: true, depthWrite: false, opacity: 0.85, fog: false })); cs.scale.set(c0[3], c0[3] / 2, 1); cs.position.set(c0[0], c0[1], c0[2]); sc.add(cs); k.sky.push(cs); });
+    /* the boy (the library's own picture of the game's boy, a cut-out that faces the camera) */
+    k.boy = null; var im = new Image(); im.decoding = 'async'; im.onload = function () { if (!G || G.stage !== S) return; var sp = S.cutout(im, OBJ.boy.h + 0.15); sp.position.set(OBJ.boy.x, 0.24, OBJ.boy.z); sc.add(sp); k.boy = sp; }; im.src = '/pics/game-boy-flat.webp';
+    /* the drawn shadows: the subject's real shadow (dark wash) and soft contact shade under every thing */
+    k.shade = new T.Mesh(new T.PlaneGeometry(1, 1), wash(S, 'shade', { opacity: 0.62, color: '#1a2030' })); k.shade.rotation.x = -Math.PI / 2; k.shade.renderOrder = 2; k.shade.visible = false; sc.add(k.shade);
+    k.ray = new T.Mesh(new T.CylinderGeometry(0.5, 0.5, 1, 12, 1, true), wash(S, 'ray', { add: true, opacity: 0 })); k.ray.renderOrder = 4; k.ray.visible = false; sc.add(k.ray);
+    return k;
+  }
+
+  /* ---------- the camera: one framing per thing, glides of about 1 s ---------- */
+  function frame(ob, wide) {
+    var o = OBJ[ob] || OBJ.post, ph = G.el.clientWidth < G.el.clientHeight;
+    if (wide) return ph ? { p: [0, 9.5, 27], l: [0, 3.6, -1.5], fov: 62 } : { p: [0, 6.2, 19.5], l: [0, 4.0, -1.8], fov: 50 };
+    return ph ? { p: [o.x * 0.6, 11.5, o.z + 15.5], l: [o.x * 0.75, 0.2, o.z + 1.2], fov: 64 } : { p: [o.x * 0.7, 6.2, o.z + 11.6], l: [o.x * 0.85, 1.0, o.z + 0.4], fov: 50 };
+  }
+  function glide(f, ms) { var c = G.stage.camera; G.cam = { from: { p: c.position.toArray(), l: G.look.slice(), fov: c.fov }, to: f, t0: now(), ms: G.api.reduce ? 1 : ms }; }
+  function now() { return (W.performance ? performance.now() : Date.now()); }
+  function ease(t) { return t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t); }
+
+  /* ---------- the sun on its arc ---------- */
+  function sunTo(n, ms) { var p = SUN[n] == null ? SUN.noon : SUN[n]; G.sunGo = { from: G.sunA, to: p, t0: now(), ms: G.api.reduce ? 1 : ms }; G.hidden = n === 'none'; }
+  function placeSun(a) { var t = rad(TILT), r = rad(a), up = Math.sin(r), x = -Math.cos(r) * ARC_R, y = ARC_Y + up * Math.cos(t) * ARC_R, z = -up * Math.sin(t) * ARC_R, k = G.k, S = G.stage;
+    k.sun.position.set(x, y, z); k.cover.position.set(x + 0.2, y + 0.1, z + 0.9);
+    var v = { x: -Math.cos(r), y: up * Math.cos(t), z: -up * Math.sin(t) }; S.sun.position.set(v.x * 60, Math.max(8, v.y * 60), v.z * 60); S.sun.target.position.set(0, 0, 0);
+    S.sun.intensity = 1.25 + 1.1 * Math.max(0, v.y); G.sunA = a; }
+
+  /* ---------- the targets ---------- */
+  function clearTargets() { (G.tg || []).forEach(function (t) { t.parts.forEach(function (m) { G.stage.scene.remove(m); }); }); G.tg = []; G.live = false; G.liveAt = 0; }
+  function addTarget(v, name, parts, hit, handle, minPx) { var t = { v: v, name: name, parts: parts, hit: hit, handle: handle, minPx: minPx || 1, a: 0, state: '' }; parts.forEach(function (m) { m.userData.fade = m.material.opacity; m.material.opacity = 0; m.visible = false; G.stage.scene.add(m); }); hit.visible = false; G.stage.scene.add(hit); t.parts.push(hit); G.tg.push(t); return t; }
+  function ghostShadow(ob, sx, sz, len, v) {   /* a glowing gold ghost lying on the ground from the thing's foot, with a ring at its tip to tap */
+    var S = G.stage, T = S.THREE, o = OBJ[ob], y = 0.262 + G.tg.length * 0.003, parts = [], ring;
+    if (len > 0.01) { var g = new T.Mesh(new T.PlaneGeometry(len, 0.42), wash(S, 'ghost', { opacity: 0.8, add: false })); g.rotation.x = -Math.PI / 2; g.rotation.z = Math.atan2(-sz, sx); g.position.set(o.x + sx / 2, y, o.z + sz / 2); g.renderOrder = 3; parts.push(g);
+      ring = new T.Mesh(new T.PlaneGeometry(1.1, 1.1), wash(S, 'ring', { opacity: 1 })); ring.rotation.x = -Math.PI / 2; ring.position.set(o.x + sx, y + 0.01, o.z + sz); }
+    else { ring = new T.Mesh(new T.PlaneGeometry(2.3, 2.3), wash(S, 'ring', { opacity: 1 })); ring.rotation.x = -Math.PI / 2; ring.position.set(o.x, y + 0.01, o.z); }
+    ring.renderOrder = 5; parts.push(ring);
+    var hit = new T.Mesh(new T.CircleGeometry(len > 0.01 ? 0.95 : 1.3, 20), new T.MeshBasicMaterial()); hit.rotation.x = -Math.PI / 2; hit.position.copy(ring.position);
+    return addTarget(v, SHADOW_NAME[v] || v, parts, hit, ring, 1.1);
+  }
+  function spotTarget(v, dx, dz) { var S = G.stage, T = S.THREE, ring = new T.Mesh(new T.PlaneGeometry(1.3, 1.3), wash(S, 'ring', { opacity: 1 })); ring.rotation.x = -Math.PI / 2; ring.position.set(dx, 0.27, dz); ring.renderOrder = 5;
+    var hit = new T.Mesh(new T.CircleGeometry(0.9, 20), new T.MeshBasicMaterial()); hit.rotation.x = -Math.PI / 2; hit.position.copy(ring.position); return addTarget(v, SPOT_NAME[v], [ring], hit, ring, 1.3); }
+  function stationTarget(n) { var S = G.stage, T = S.THREE, p = sunPos(n), gs = new T.Sprite(new T.SpriteMaterial({ map: texOf(T, 'ring', 1, 1), transparent: true, depthWrite: false, opacity: 1 })); gs.scale.set(1.7, 1.7, 1); gs.position.set(p.x, p.y, p.z + 0.3); gs.renderOrder = 6;
+    var hit = new T.Mesh(new T.SphereGeometry(1.0, 12, 8), new T.MeshBasicMaterial()); hit.position.copy(gs.position); return addTarget(n, 'the sun at ' + SUN_NAME[n], [gs], hit, gs, 1.7); }
+  function binTarget(v, text, x, z) { var S = G.stage, T = S.THREE, pl = S.plate(text, { w: 3.4, h: 1.0, tex: 'plaster', glow: 0.55 }); pl.position.set(x, 1.15, z); pl.userData.bill = true;
+    var stand = S.box(0.12, 0.6, 0.12, 'brass', 1); stand.position.set(x, 0.55, z);
+    var hit = new T.Mesh(new T.PlaneGeometry(3.6, 1.3), new T.MeshBasicMaterial()); hit.position.copy(pl.position); hit.userData.bill = true; return addTarget(v, text.toLowerCase(), [pl, stand], hit, pl, 0); }
+
+  function setup(d) {
+    clearTargets(); var k = G.k; k.shade.visible = false; k.ray.visible = false; G.run = null; G.item = d;
+    var ob = d.ob || 'post', wide = d.k === 'st' || d.k === 'sq';
+    glide(frame(ob, wide), G.first ? 1 : 1000); G.first = false;
+    var sunAt = d.k === 'st' ? d.start : d.k === 'sb' ? 'am' : d.sun || 'am'; if (d.k === 'sq') sunAt = 'early';
+    sunTo(sunAt, 900);
+    var o = OBJ[ob];
+    if (d.k === 'pr') d.opts.forEach(function (v) { var s = v === 'none' ? { x: 0, z: 0, len: 0 } : shadowOf(MAKER[v], o.h, ob === 'tree' ? 6.6 : 6.2); ghostShadow(ob, s.x, s.z, s.len, v); });
+    if (d.k === 'sp') { var sv = sunVec(d.sun), hz = Math.sqrt(sv.x * sv.x + sv.z * sv.z), ux = -sv.x / hz, uz = -sv.z / hz, D = 2.1;
+      d.opts.forEach(function (v) { var p = v === 'away' ? [ux * D, uz * D] : v === 'front' ? [-ux * D, -uz * D] : [uz * D * 0.95 + ux * 0.6, -ux * D * 0.95 + uz * 0.6]; spotTarget(v, o.x + p[0], o.z + p[1]); }); }
+    if (d.k === 'st') d.notches.forEach(function (n) { stationTarget(n); });
+    if (d.k === 'sl' || d.k === 'sb') { var c = frame(ob, false), ph = G.el.clientWidth < G.el.clientHeight, bx = ph ? 1.9 : 2.6, bz = o.z + (ph ? 4.6 : 4.2), cx = o.x * (ph ? 0.75 : 0.85);
+      var lab = d.k === 'sl' ? [['long', 'Long shadow'], ['short', 'Short shadow']] : [['shadow', 'Makes a shadow'], ['light', 'Lets light through']];
+      binTarget(lab[0][0], lab[0][1], cx - bx, bz); binTarget(lab[1][0], lab[1][1], cx + bx, bz); void c; }
+    if (G.tg.length) G.dir.mark(d.k + ':' + ob);
+  }
+  /* the voice first (B5): the short line, then the targets fade in max(3 s, the line) after it starts */
+  function speakAndShow(d) {
+    var line = speak(d), V = W.TLVoice; G.spoke = line;
+    if (V && line) { V.say(line, { q: true }); G.liveAt = (V.answerAt(line) - (now() / 1000)) * 1000 + now(); }
+    else G.liveAt = now() + 3000;
+  }
+  function goLive() { G.live = true; G.dir.mark('targets'); G.tg.forEach(function (t) { t.parts.forEach(function (m) { if (m !== t.hit) m.visible = true; }); }); try { if (G.api.live) G.api.live(); } catch (e) {} if (G.tg.length) G.api.sound('game-sfx-sparkle', { vol: 0.25 }); }
+
+  /* ---------- the run: the truth plays out (within 100 ms of his tap) ---------- */
+  function runFor(d, pick, ok) {
+    var o = OBJ[d.ob || 'post'], t0 = now(), r = { t0: t0, ok: ok, pick: pick, d: d };
+    var station = d.k === 'st' ? pick : d.k === 'sb' ? 'am' : d.k === 'sq' ? 'late' : d.sun;
+    if (d.k === 'st' || d.k === 'sq') sunTo(station, d.k === 'sq' ? 1500 : 700);
+    r.station = station; r.h = d.k === 'sb' ? o.h : (d.k === 'sp' ? OBJ.post.h : o.h);
+    var right = answer('A2', d);
+    G.tg.forEach(function (t) { t.state = t.v === pick ? (ok ? 'right' : 'mine') : (!ok && t.v === right ? 'truth' : 'off'); });
+    G.run = r; G.dir.mark('run');
+    G.api.sound(ok ? 'game-sfx-crystal' : 'game-sfx-soft-miss', { vol: ok ? 0.55 : 0.4, rate: ok ? 1 + Math.min(10, G.streak) * 0.03 : 1 });
+    if (ok) setTimeout(function () { if (G && G.run === r) G.api.sound('game-sfx-page', { vol: 0.45 }); }, 650);
+  }
+  function drawShade(r, f) {
+    var k = G.k, d = r.d, ob = d.ob || 'post', o = OBJ[ob];
+    if (d.k === 'sb' && !BLOCKS[ob]) { k.shade.visible = false; return; }
+    var n = d.k === 'sq' ? null : r.station, s;
+    if (d.k === 'sq') { var a = SUN.early + (SUN.late - SUN.early) * ease(f); var vv = (function () { var t = rad(TILT), rr = rad(a), up = Math.sin(rr); return { x: -Math.cos(rr), y: up * Math.cos(t), z: -up * Math.sin(t) }; })(), hz = Math.sqrt(vv.x * vv.x + vv.z * vv.z), L = Math.min(r.h / Math.tan(Math.atan2(vv.y, hz)), 6.2); s = { x: -vv.x / hz * L, z: -vv.z / hz * L, len: L }; f = 1; }
+    else s = n === 'none' ? { len: 0 } : shadowOf(n, r.h, ob === 'tree' ? 6.6 : 6.2);
+    if (!s.len) { k.shade.visible = false; return; }
+    var L2 = s.len * ease(f), ang = Math.atan2(-s.z, s.x), w = ob === 'tree' ? 1.6 : ob === 'fence' ? 2.2 : ob === 'cart' ? 1.3 : ob === 'boy' ? 0.5 : ob === 'window' ? 1.9 : 0.3;
+    k.shade.visible = L2 > 0.02; k.shade.scale.set(Math.max(0.02, L2), w, 1); k.shade.rotation.z = ang; k.shade.position.set(o.x + s.x / s.len * L2 / 2, 0.258, o.z + s.z / s.len * L2 / 2);
+    /* the sun's ray: parallel to the light, grazing the top of the thing, landing on the shadow's tip */
+    var T = G.stage.THREE, sv = sunVec(n || 'late'), len = 7.5, tip = new T.Vector3(o.x + s.x, 0.26, o.z + s.z), from = new T.Vector3(o.x + sv.x * len, r.h + sv.y * len, o.z + sv.z * len);
+    var dir = from.clone().sub(tip), dl = dir.length();
+    k.ray.visible = f > 0.05 && d.k !== 'sq'; k.ray.position.copy(tip.clone().add(from).multiplyScalar(0.5)); k.ray.scale.set(0.16, dl, 0.16);
+    k.ray.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), dir.normalize());
+    k.ray.material.opacity = 0.75 * Math.min(1, f * 1.4) * Math.max(0, 1 - Math.max(0, now() - r.t0 - 1400) / 900);
+  }
+
+  /* ---------- every frame ---------- */
+  function tick(dt, time) {
+    if (!G || !G.stage) return; var S = G.stage, c = S.camera, t = now(), k = G.k;
+    if (G.cam) { var q = ease((t - G.cam.t0) / G.cam.ms), A = G.cam.from, B = G.cam.to; c.position.set(A.p[0] + (B.p[0] - A.p[0]) * q, A.p[1] + (B.p[1] - A.p[1]) * q, A.p[2] + (B.p[2] - A.p[2]) * q);
+      G.look = [A.l[0] + (B.l[0] - A.l[0]) * q, A.l[1] + (B.l[1] - A.l[1]) * q, A.l[2] + (B.l[2] - A.l[2]) * q]; var fv = A.fov + (B.fov - A.fov) * q; if (Math.abs(c.fov - fv) > 0.01) { c.fov = fv; c.updateProjectionMatrix(); } if (q >= 1) G.cam = null; }
+    if (G.idle && !G.cam && !G.api.reduce) { var ang = time * 0.05; c.position.set(Math.sin(ang) * 3, 6.5, 19.5 + Math.cos(ang) * 1.5); }
+    c.lookAt(G.look[0], G.look[1], G.look[2]);
+    if (G.sunGo) { var u = ease((t - G.sunGo.t0) / G.sunGo.ms); placeSun(G.sunGo.from + (G.sunGo.to - G.sunGo.from) * u); if (u >= 1) G.sunGo = null; }
+    k.cover.material.opacity += ((G.hidden ? 0.97 : 0) - k.cover.material.opacity) * Math.min(1, dt * 5); k.halo.material.opacity = 0.9 * (1 - k.cover.material.opacity * 0.8);
+    k.halo.scale.setScalar(3.4 + Math.sin(time * 1.7) * 0.15);
+    if (!G.api.reduce) { k.crown.rotation.z = Math.sin(time * 0.9) * 0.025; k.crown.rotation.x = Math.sin(time * 0.7 + 1) * 0.02; k.sky.forEach(function (s, i) { s.position.x += dt * (0.6 + i * 0.15); if (s.position.x > 260) s.position.x = -260; }); }
+    if (!G.live && G.liveAt && t >= G.liveAt && G.tg.length) goLive();
+    /* targets: fade, pulse, and never smaller on screen than the reading rule (60 px at 1366x768, 48 px on a phone; B4) */
+    var H = G.el.clientHeight || 768, minPx = (G.el.clientWidth < 700 ? 52 : 64);
+    G.tg.forEach(function (tg, i) {
+      var want = G.live ? 1 : 0, st = tg.state; tg.a += (want - tg.a) * Math.min(1, dt * 6);
+      var pulse = st ? 1 : 0.85 + 0.15 * Math.sin(time * 3 + i), focus = G.aim === i ? 1.25 : 1;
+      tg.parts.forEach(function (m) { if (m === tg.hit || !m.material) return; var f0 = m.userData.fade == null ? 1 : m.userData.fade, mat = m.material;
+        var a = tg.a * f0 * (st === 'off' ? 0.25 : st === 'mine' ? 0.55 : 1) * (st ? 1 : pulse); mat.opacity = a; m.visible = a > 0.01;
+        if (mat.color) mat.color.set(st === 'mine' ? '#9aa3ad' : st === 'truth' ? '#fff0b0' : st === 'right' ? '#ffe28a' : '#ffffff');
+        if (m.userData.bill) m.quaternion.copy(c.quaternion); });
+      if (tg.hit.userData.bill) tg.hit.quaternion.copy(c.quaternion);
+      var h = tg.handle; if (!h) return; var px = sizeOnScreen(h, tg.minPx || 1), sc0 = px > 0 ? Math.max(1, minPx / px) : 1; if (!h.userData.base) h.userData.base = h.scale.clone();
+      if (!h.userData.plate) { h.scale.set(h.userData.base.x * sc0 * focus, h.userData.base.y * sc0 * focus, h.userData.base.z); tg.hit.scale.setScalar(Math.max(1, sc0)); }
+      else { var tp = S.px(h) / (h.scale.y || 1), need = minPx / Math.max(1, tp); var s2 = Math.max(1, need) * focus; h.scale.set(s2, s2, 1); tg.hit.scale.set(s2, s2, 1); }
+    });
+    if (G.run) { var f = (t - G.run.t0) / (G.api.reduce ? 300 : 1250); drawShade(G.run, Math.min(1, f)); }
+    else if (G.idle) drawShade({ d: { k: 'pr', ob: 'post' }, station: 'am', h: OBJ.post.h, t0: 0 }, 1);
+  }
+  var _v = null, _w = null;
+  function sizeOnScreen(m, size) { if (!_v) { _v = new G.stage.THREE.Vector3(); _w = new G.stage.THREE.Vector3(); } var c = G.stage.camera; m.getWorldPosition(_v); var dist = _v.distanceTo(c.position), H = G.el.clientHeight || 768;
+    return size / (2 * dist * Math.tan(rad(c.fov) / 2)) * H; }
+  function targetPx() { if (!G || !G.stage || G.stage.flat || !G.tg || !G.tg.length) return G && G.flat2 ? G.flat2.px : 0; var minPx = G.el.clientWidth < 700 ? 52 : 64, m = 999;
+    G.tg.forEach(function (t) { var h = t.handle; if (!h) return; var px = h.userData.plate ? G.stage.px(h) : sizeOnScreen(h, (t.minPx || 1) * (h.userData.base ? h.scale.x / h.userData.base.x : 1)); m = Math.min(m, Math.max(px, h.userData.plate ? 0 : 0)); }); return Math.round(m === 999 ? 0 : m); }
+
+  /* ---------- his tap on the model ---------- */
+  function onTap(e) {
+    if (!G || !G.live || !G.tg.length || G.run) return; var S = G.stage; if (S.flat) return flatTap(e);
+    var r = G.el.getBoundingClientRect(), T = S.THREE, x = ((e.clientX - r.left) / r.width) * 2 - 1, y = -((e.clientY - r.top) / r.height) * 2 + 1;
+    G.ray = G.ray || new T.Raycaster(); G.ray.setFromCamera(new T.Vector2(x, y), S.camera);
+    var hits = G.ray.intersectObjects(G.tg.map(function (t) { return t.hit; }), false); if (!hits.length) return;
+    var tg = G.tg.filter(function (t) { return t.hit === hits[0].object; })[0]; if (!tg) return;
+    G.api.sound('game-sfx-click', { vol: 0.5 }); G.api.answer(tg.v);
+  }
+
+  /* ---------- the flat version (no WebGL, or a slow Chromebook): the same court as a painted panel from above ---------- */
+  function flatDraw(x, w, h) {
+    var d = G.item, cx = w / 2, cy = h * 0.66, R = Math.min(w * 0.42, h * 0.3), sc = R / 9.4, P = function (X, Z) { return [cx + X * sc, cy + Z * sc * 0.62]; };
+    var S = G.stage, pat = x.createPattern(S.tex('stone'), 'repeat'); x.save(); x.fillStyle = pat; x.beginPath(); x.ellipse(cx, cy, R, R * 0.62, 0, 0, 6.3); x.fill(); x.lineWidth = 6; x.strokeStyle = 'rgba(120,84,40,.8)'; x.stroke(); x.restore();
+    var sunN = G.run && G.run.station ? G.run.station : d ? (d.k === 'st' ? d.start : d.sun || 'am') : 'am';
+    if (sunN && sunN !== 'none') { var sp = sunPos(sunN), q = P(sp.x, sp.z - sp.y * 0.9), g = x.createRadialGradient(q[0], q[1], 2, q[0], q[1], 46); g.addColorStop(0, '#fffbe8'); g.addColorStop(0.35, '#ffd66e'); g.addColorStop(1, 'rgba(255,200,90,0)'); x.fillStyle = g; x.beginPath(); x.arc(q[0], q[1], 46, 0, 6.3); x.fill(); }
+    var o = OBJ[(d && d.ob) || 'post'], base = P(o.x, o.z);
+    if (G.run && sunN) { var s = shadowOf(sunN, o.h), e = P(o.x + s.x, o.z + s.z); x.strokeStyle = 'rgba(20,24,40,.6)'; x.lineCap = 'round'; x.lineWidth = 14; x.beginPath(); x.moveTo(base[0], base[1]); x.lineTo(e[0], e[1]); x.stroke(); }
+    var bp = x.createPattern(S.tex('brass'), 'repeat'); x.fillStyle = bp; x.beginPath(); x.arc(base[0], base[1], 12, 0, 6.3); x.fill();
+    G.flat2 = { hits: [], px: 0 };
+    (G.tg || []).forEach(function (t) { if (!G.live) return; var p = P(t.fx, t.fz), rr = Math.max(30, R * 0.12); x.fillStyle = t.state === 'mine' ? 'rgba(150,160,170,.6)' : 'rgba(255,214,110,.7)'; x.strokeStyle = 'rgba(255,240,190,1)'; x.lineWidth = 5; x.beginPath(); x.arc(p[0], p[1], rr, 0, 6.3); x.fill(); x.stroke();
+      G.flat2.hits.push({ v: t.v, x: p[0], y: p[1], r: rr }); G.flat2.px = rr * 2 / (W.devicePixelRatio || 1); });
+  }
+  function flatTap(e) { var r = G.el.getBoundingClientRect(), dpr = Math.min(W.devicePixelRatio || 1, 2), X = (e.clientX - r.left) * dpr, Y = (e.clientY - r.top) * dpr; (G.flat2 ? G.flat2.hits : []).some(function (h) { if ((X - h.x) * (X - h.x) + (Y - h.y) * (Y - h.y) <= h.r * h.r) { G.api.answer(h.v); return true; } return false; }); }
+  function flatSetup(d) { G.tg = targetsOf(d).map(function (t, i, all) { var n = all.length, ang = Math.PI * (0.15 + 0.7 * i / Math.max(1, n - 1)); return { v: t.v, name: t.name, fx: Math.cos(ang) * 6.5 - 0, fz: Math.sin(ang) * 3 + 2, state: '', parts: [], hit: null }; }); }
+
+  /* ---------- the core's hooks ---------- */
+  function mount(el, api) {
+    G = { el: el, api: api, stage: null, k: null, tg: [], look: [0, 3, 0], sunA: SUN.am, first: true, idle: true, streak: 0, item: null, dir: W.TLDirector ? W.TLDirector.make({ pieces: [{ id: 'court' }, { id: 'court2' }], key: 'garden' }) : { mark: function () {}, run: function () { return []; } } };
+    G.dir.run(); var g0 = G;
+    el.addEventListener('pointerdown', onTap);
+    W.TLStage.make(el, { mood: 'day', fov: 50, reduce: api.reduce, shadows: false, flat: api.flat, ground: 'meadow', onSlow: function () { if (!W.TLGARDEN_KEEP3D) goFlat(); } }).then(function (S) {
+      if (G !== g0) { S.destroy(); return; } G.stage = S;
+      if (S.flat) { S.frame = flatDraw; S.start(); if (G.item) { flatSetup(G.item); } return; }
+      S.scene.fog = new S.THREE.Fog('#dbe9f4', 120, 900); G.k = build(S); placeSun(G.sunA); var f = frame('post', true); S.camera.position.set(f.p[0], f.p[1], f.p[2]); G.look = f.l.slice(); S.camera.fov = f.fov; S.camera.updateProjectionMatrix();
+      S.onFrame(tick); S.start(); if (G.pending) { var p = G.pending; G.pending = null; itemIn(p); }
+    });
+  }
+  function goFlat() { if (!G || !G.stage || G.stage.flat) return; var it = G.item; try { G.stage.destroy(); } catch (e) {} G.stage = null; G.tg = [];
+    W.TLStage.make(G.el, { flat: true, mood: 'day', ground: 'meadow' }).then(function (S) { if (!G) { S.destroy(); return; } G.stage = S; S.frame = flatDraw; S.start(); if (it) { flatSetup(it); G.live = true; S.paint(); } }); }
+  function itemIn(it) {
+    if (!G) return; var d = it.d; G.idle = false; G.lastAns = G.lastAns || 0;
+    if (!G.stage) { G.pending = it; return; }
+    if (G.stage.flat) { G.item = d; flatSetup(d); G.live = false; G.run = null; var hold0 = holdMs(); setTimeout(function () { if (!G || G.item !== d) return; speakAndShow(d); setTimeout(function () { if (G && G.item === d) { G.live = true; G.stage.paint(); } }, Math.max(0, G.liveAt - now())); }, hold0); G.stage.paint(); return; }
+    var hold = holdMs(), runLeft = G.run ? Math.max(0, (G.api.reduce ? 300 : 1250) + 250 - (now() - G.run.t0)) : 0;
+    G.liveAt = 0; G.live = false;
+    /* the world holds the next voice until the run's main beat (about 0.8 s after a right answer); after a miss it starts at once */
+    var start = function () { if (!G || G.item !== d) return; speakAndShow(d); };
+    G.item = d; setTimeout(function () { if (!G || G.item !== d) return; setup(d); setTimeout(start, hold); }, runLeft);
+  }
+  function holdMs() { var since = now() - (G.lastAns || 0); return G.lastOk ? Math.max(0, 800 - since) : 0; }
+  function answerIn(res) {
+    if (!G) return; var d = res.item.d, pick = ''; try { pick = String(W.TLGAME.state().round.typed); } catch (e) {}
+    G.lastAns = now(); G.lastOk = !!res.ok; G.streak = res.ok ? res.streak : 0; G.live = false;
+    if (G.stage && !G.stage.flat) runFor(d, pick, !!res.ok);
+    else if (G.stage && G.stage.flat) { G.run = { station: d.k === 'st' ? pick : d.k === 'sq' ? 'late' : d.k === 'sb' ? 'am' : d.sun, t0: now(), d: d }; (G.tg || []).forEach(function (t) { t.state = t.v === pick ? (res.ok ? 'right' : 'mine') : ''; }); G.live = true; G.stage.paint(); G.live = false; }
+    if (!res.ok && W.TLVoice) setTimeout(function () { if (G) W.TLVoice.say(why(d), { q: true }); }, 100);   /* the why line, from 0.1 s, at most 4 words (about 2 s): it ends before the core's 2.2 s advance */
+  }
+
+  TLGAME.register({
+    id: 'garden',
+    name: 'The Sky Garden',
+    subj: 'Science', icon: '🌞', blurb: 'Science you can try: say what will happen, then run the model and see',
+    skills: [],   /* SCI is BOTH: the game masters no skill (the server's masters is empty); the lesson's check decides */
+    covers: ['SCI.SKY.L03.02'],
+    story: { lines: TEXT.story, say: TEXT.story.join(' ') },
+    words: { level: 'page', Level: 'Page', levels: 'pages', unit: 'line', units: 'lines', Units: 'Lines', item: 'prediction', trail: 'almanac', build: 'Prove', builds: 'proves', built: 'proved',
+      crossed: 'Page proved!', higher: 'The garden wakes up!', rule: 'Each right prediction writes one line in the almanac. 20 lines prove the page.', test: 'garden test', Test: 'Garden test', round: 'page', land: 'Tap your prediction' },
+    answer: answer,
+    inputFor: function (it) { return it && it.d && it.d.k === 'sq' ? 'order' : 'world'; },
+    targets: function (it) { return targetsOf(it.d); },
+    order: function (it) { return orderOf(it.d); },
+    show: function (it) { return { html: esc(card(it.d)), say: card(it.d), long: true, tag: 'The Sun Court' }; },
+    missSay: function (it) { return why(it.d); },
+    howTo: function (it) { return howTo(it.d); },
+    why: function (it) { return '<b style="font-size:22px;color:#7a4e12">' + esc(why(it.d)) + '</b>'; },
+    world: {
+      mount: mount,
+      item: itemIn,
+      answer: answerIn,
+      focus: function (f) { if (G) G.aim = f.i; },
+      scene: function (s) { if (!G) return; G.idle = true; G.item = null; if (G.stage && !G.stage.flat) { clearTargets(); G.run = null; glide(frame('post', true), 1200); sunTo('am', 1200); } },
+      roundStart: function () { if (G) { G.idle = false; G.dir.run(); } },
+      roundEnd: function () { if (!G || !G.stage || G.stage.flat) return; clearTargets(); G.idle = true; glide(frame('post', true), 1400); sunTo('am', 1400); G.api.sound('game-sfx-rise', { vol: 0.4 }); },
+      targetPx: function () { return targetPx(); },
+      destroy: function () { if (!G) return; try { G.el.removeEventListener('pointerdown', onTap); } catch (e) {} try { if (G.stage) G.stage.destroy(); } catch (e) {} try { if (W.TLVoice) W.TLVoice.cancel(); } catch (e) {} G = null; }
+    }
+  });
+  /* for the look harness and the checks: the scene's own state (never used by the game itself) */
+  W.TLGARDEN = { state: function () { return G; }, targetPx: function () { return targetPx(); }, frame: frame };
+})();
+</script>

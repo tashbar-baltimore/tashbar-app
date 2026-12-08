@@ -1,0 +1,126 @@
+/* LOOK HARNESS for The Sky Garden (Games G-E7; master prompt 2.3, gates 2, 4 and 6; model: tools/screens/midbar-dash.js, tools/screens/yard.js).
+   Builds a small page from the real files (src/UiKit.html, the kit src/GameKitPlay.html + src/GameKitStage.html, the core
+   src/GameCoreUI.html, the game src/GameGardenUI.html) with a made-up Grade 3 boy and the real server's view of the game (src/GameGarden.js
+   through server/runtime.js), serves three.js from web/vendor and the art library at /pics/ and /sounds/, opens the game in staff preview
+   (nothing saved, no money), plays a round of A2 Shadow Clocks as a made-up boy (each kind of item, one miss on purpose) at 1366x768 and
+   390x844, and saves a picture of each moment plus the numbers (voice lead per item, target size, frames a second, draw calls, plain
+   shapes, page errors) into <out dir>/report.json.
+     node tools/screens/garden.js <out dir> [scale] [flat]
+   Pictures go to <out dir> only (never into the project's docs). Prints a short report. */
+'use strict';
+const path = require('path'), fs = require('fs'), vm = require('vm');
+const ROOT = path.join(__dirname, '..', '..');
+const [outDir, sc, flatArg] = process.argv.slice(2);
+if (!outDir) { console.log('usage: node tools/screens/garden.js <out dir> [scale] [flat]'); process.exit(1); }
+fs.mkdirSync(outDir, { recursive: true });
+const scale = Number(sc || 1), FLAT = flatArg === 'flat';
+
+function view() {
+  const { createRuntime } = require(path.join(ROOT, 'server', 'runtime.js'));
+  const rt = createRuntime({ store: { books: {}, props: {} } });
+  return JSON.parse(vm.runInContext(`(function () { var G = GC_GAMES.garden; G.id = 'garden';
+    var v = gcView_(G, { lv: {}, days: {}, boss: {} }, 'TEST-G7', 3, '2026-12-08'); v.levels.forEach(function (l) { l.state = 'open'; }); v.placed = true; v.preview = true; v.cur = v.levels[0].id;
+    v.today = { cents: 0, cap: 2500, rounds: 0, ms: 0 }; return JSON.stringify(v); })()`, rt.ctx));
+}
+function page(V) {
+  const rd = f => fs.readFileSync(path.join(ROOT, 'src', f), 'utf8');
+  const boot = `<script>
+    window.A = { st: { id: 'TEST-G7', name: 'Made-up Boy', grade: 3 } }; window.SRV = { token: 't' };
+    var V0 = ${JSON.stringify(V)};
+    var API = { gcPreview: function () { return JSON.parse(JSON.stringify(V0)); }, gcMine: function () { return JSON.parse(JSON.stringify(V0)); }, gcStart: function () { return { ok: true, id: 'r1' }; },
+      gcSave: function () { return { ok: true, paid: [], cents: 0, today: V0.today, levels: V0.levels, cur: V0.cur, boss: {}, mastered: [], placedNow: [], masteredSkills: [] }; } };
+    function chain(okf, nof) { return new Proxy({}, { get: function (_, k) { if (k === 'withSuccessHandler') return function (f) { return chain(f, nof); }; if (k === 'withFailureHandler') return function (f) { return chain(okf, f); };
+      return function () { var a = arguments; setTimeout(function () { okf && okf(API[k] ? API[k].apply(null, a) : null); }, 20); }; } }); }
+    window.google = { script: { run: chain(null, null) } };
+  </script>`;
+  return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Sky Garden sample</title></head><body style="margin:0">' +
+    boot + rd('UiKit.html') + rd('GameKitPlay.html') + rd('GameKitStage.html') + rd('GameCoreUI.html') + rd('GameGardenUI.html') + '</body></html>';
+}
+
+/* the round the made-up boy plays: each kind of item once, one miss on purpose (the 3rd) */
+const PLAN = [
+  { d: { k: 'pr', ob: 'post', sun: 'early', opts: ['long-w', 'short', 'long-e'], from: ['p3', 'p6', 'c2'] }, ok: true, tag: 'predict-early' },
+  { d: { k: 'st', ob: 'post', want: 'longest', notches: ['early', 'am', 'noon'], start: 'noon', from: ['c2', 'p3'] }, ok: true, tag: 'set-longest' },
+  { d: { k: 'pr', ob: 'post', sun: 'noon', opts: ['long-w', 'short', 'long-e'], from: ['p3', 'p6', 'c1'] }, ok: false, tag: 'predict-noon-miss' },
+  { d: { k: 'sb', ob: 'fence', sun: 'am', from: ['p4', 'p7'] }, ok: true, tag: 'sort-fence' },
+  { d: { k: 'pr', ob: 'tree', sun: 'pm', opts: ['mid-w', 'short', 'mid-e'], from: ['c3'] }, ok: true, tag: 'predict-tree-pm' },
+  { d: { k: 'sl', ob: 'post', t: 'late', sun: 'late', from: ['p2'] }, ok: true, tag: 'sort-late' },
+  { d: { k: 'sb', ob: 'window', sun: 'am', from: ['p4', 'p7'] }, ok: true, tag: 'sort-window' },
+  { d: { k: 'sp', ob: 'post', sun: 'am', opts: ['front', 'away', 'side'], from: ['p5'] }, ok: true, tag: 'spot-am' },
+  { d: { k: 'pr', ob: 'boy', sun: 'late', opts: ['long-w', 'short', 'long-e'], from: ['p6', 'c2'] }, ok: true, tag: 'predict-boy-late' },
+  { d: { k: 'sq', ob: 'post', from: ['p1'] }, ok: true, tag: 'sequence' }
+];
+
+(async () => {
+  const { chromium } = require('playwright');
+  const V = view(), HTML = page(V);
+  const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required', '--ignore-gpu-blocklist'] });
+  const TYPES = { webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', ogg: 'audio/ogg', mp3: 'audio/mpeg', js: 'text/javascript' };
+  const report = {};
+  for (const [name, [w, h]] of Object.entries({ wide: [1366, 768], phone: [390, 844] })) {
+    const pg = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: scale }), errs = [];
+    pg.on('pageerror', e => errs.push(String(e))); pg.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+    await pg.route('**/*', r => {
+      const u = new URL(r.request().url());
+      if (u.pathname === '/') return r.fulfill({ contentType: 'text/html', body: HTML });
+      let f = null;
+      if (u.pathname.startsWith('/vendor/')) f = path.join(ROOT, 'web', u.pathname);
+      else if (u.pathname.startsWith('/pics/')) f = path.join(ROOT, 'art', u.pathname);
+      else if (u.pathname.startsWith('/sounds/')) f = path.join(ROOT, 'art', u.pathname);
+      if (f && fs.existsSync(f)) return r.fulfill({ contentType: TYPES[f.split('.').pop()] || 'application/octet-stream', body: fs.readFileSync(f) });
+      errs.push('missing: ' + u.pathname); return r.fulfill({ status: 404, body: '' });
+    });
+    if (FLAT) await pg.addInitScript(() => { const gc = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, o) { return /webgl/.test(k) ? null : gc.call(this, k, o); }; });
+    await pg.goto('http://garden.test/');
+    await pg.waitForFunction(() => window.TLGAME && TLGAME.has('garden'));
+    const shot = async (tag) => { const f = name + '-' + tag + '.png'; await pg.screenshot({ path: path.join(outDir, f) }); return f; };
+    await pg.evaluate(() => TLGAME.open('garden', { from: 'test', preview: 'staff-test', grade: 3 }));
+    await pg.waitForSelector('#tlg [data-tlg="old"]', { timeout: 30000 });
+    await pg.waitForTimeout(3500);
+    const shots = [await shot('00-map')];
+    /* every next item comes from the plan: put it on the core's "due" list before the core asks for the next one */
+    await pg.evaluate(() => { const b = [...document.querySelectorAll('#tlg [data-tlg="old"]')].find(x => x.getAttribute('data-lv') === 'A2'); b.click(); });
+    await pg.waitForFunction(() => TLGAME.state() && TLGAME.state().round, null, { timeout: 15000 });
+    const items = [];
+    const push = (d) => pg.evaluate((d) => { const R = TLGAME.state().round, a = TLGARDEN_TEXT.answer('A2', d); R.due.unshift({ at: 0, item: { lv: 'A2', d: d, a: a, op: '' } }); }, d);
+    const answerNow = (ok) => pg.evaluate(([ok]) => { const R = TLGAME.state().round, right = String(R.item.a);
+      if (R.input === 'order') { const tiles = R.order.slice(); right.split(', ').forEach(w0 => { document.querySelector('#tlg [data-tlg="o"][data-o="' + tiles.indexOf(w0) + '"]').click(); }); return right; }
+      return ok ? right : R.world.map(t => t.v).find(x => x !== right); }, [ok]);
+    /* a warm-up item (the core's own first pick), answered right; the plan starts after it */
+    await pg.waitForFunction(() => { const g = TLGARDEN.state(), R = TLGAME.state().round; return R && R.item && !R.lock && (R.input === 'order' || (g && g.live)); }, null, { timeout: 20000 }).catch(() => {});
+    { const v = await answerNow(true); if (await pg.evaluate(() => TLGAME.state().round.input !== 'order')) await pg.evaluate((v) => TLGAME.state().api.answer(v), v); }
+    await push(PLAN[0].d);
+    for (let i = 0; i < PLAN.length; i++) {
+      const p = PLAN[i], t0 = Date.now();
+      await pg.waitForFunction((d) => { const R = TLGAME.state().round; return R && JSON.stringify(R.item.d) === JSON.stringify(d) && !R.lock; }, p.d, { timeout: 15000 }).catch(() => {});
+      await pg.waitForTimeout(1300);
+      shots.push(await shot(String(i + 1).padStart(2, '0') + '-' + p.tag + '-a-setup'));
+      /* wait for the targets to come alive (B5: max(3 s, the line) after the voice starts) */
+      const live = await pg.waitForFunction(() => { const g = TLGARDEN.state(); return g && (g.live || TLGAME.state().round.input === 'order'); }, null, { timeout: 12000 }).then(() => true).catch(() => false);
+      await pg.waitForTimeout(700);
+      const info = await pg.evaluate(() => { const g = TLGARDEN.state(), log = window.TLVoice ? TLVoice.log() : [], last = log.filter(l => l.q).slice(-1)[0];
+        return { px: TLGARDEN.targetPx(), spoke: g.spoke, voiceAt: last ? last.t : null, liveAt: g.liveAt ? (g.liveAt - performance.now()) / 1000 : null, stats: g.stage && g.stage.stats ? g.stage.stats() : null, card: (document.querySelector('#tlg .tlg-q') || {}).innerText }; });
+      shots.push(await shot(String(i + 1).padStart(2, '0') + '-' + p.tag + '-b-targets'));
+      /* answer: a tap ON the model where the target is (or the order tiles) */
+      const ans = await answerNow(p.ok);
+      if (await pg.evaluate(() => TLGAME.state().round.input !== 'order')) {
+        /* find the target's place on screen and click it there, as a boy would */
+        const xy = await pg.evaluate((v) => { const g = TLGARDEN.state(), t = g.tg.find(x => x.v === v); if (!t || !g.stage.THREE) return null; const p = t.hit.getWorldPosition(new g.stage.THREE.Vector3()).project(g.stage.camera); const r = g.el.getBoundingClientRect(); return [r.left + (p.x + 1) / 2 * r.width, r.top + (1 - p.y) / 2 * r.height]; }, ans);
+        if (xy) await pg.mouse.click(xy[0], xy[1]); else await pg.evaluate((v) => TLGAME.state().api.answer(v), ans);
+      }
+      const landed = await pg.waitForFunction(() => TLGAME.state().round.lock, null, { timeout: 2000 }).then(() => true).catch(() => false);
+      if (i < PLAN.length - 1) await push(PLAN[i + 1].d);
+      await pg.waitForTimeout(p.ok ? 450 : 900);
+      shots.push(await shot(String(i + 1).padStart(2, '0') + '-' + p.tag + '-c-run'));
+      if (!p.ok) { await pg.waitForTimeout(700); shots.push(await shot(String(i + 1).padStart(2, '0') + '-' + p.tag + '-d-why')); }
+      items.push(Object.assign({ tag: p.tag, live, landed, ms: Date.now() - t0 }, info));
+      await pg.waitForTimeout(p.ok ? 400 : 900);
+    }
+    const voice = await pg.evaluate(() => window.TLVoice ? TLVoice.log() : []);
+    report[name] = { items, voice, errs, shots };
+    await pg.close();
+  }
+  await browser.close();
+  fs.writeFileSync(path.join(outDir, 'report.json'), JSON.stringify(report, null, 1));
+  for (const n of Object.keys(report)) { const r = report[n]; console.log(n, 'errors:', r.errs.length, r.errs.slice(0, 5)); r.items.forEach(x => console.log(' ', x.tag, 'live', x.live, 'landed', x.landed, 'px', x.px, 'spoke', JSON.stringify(x.spoke), 'fps', x.stats && x.stats.fps, 'calls', x.stats && x.stats.calls, 'tris', x.stats && x.stats.tris, 'plain', x.stats && x.stats.plain && x.stats.plain.length)); }
+})();
