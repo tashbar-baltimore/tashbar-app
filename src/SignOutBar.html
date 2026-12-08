@@ -8,6 +8,8 @@
    The floating "Sign out" button and the corner menu are deleted: Sign out is on his home and in Me. */
 (function(){
  var IDLE=5*60000, last=Date.now();
+ /* The student Library forwards only foreground, trusted iframe user activity. */
+ document.addEventListener('tashbar-reader-active',function(){ last=Date.now(); });
  ['pointerdown','keydown','touchstart','wheel'].forEach(function(ev){ document.addEventListener(ev,function(){ last=Date.now(); },{passive:true,capture:true}); });
  function signedIn(){ try{ return typeof A!=='undefined'&&A&&A.view!=='signin'&&!!A.st; }catch(e){ return false; } }
  /* Head of School 2026-11-11: any Sign out saves the boy's work first (state + answers not yet sent), then signs out to the home keypad. */
@@ -173,8 +175,7 @@
  /* button system: "‹ Back" on teaching screens only for grade 3 and up, never for K-2 */
  +'body.tll-k2 #tchb [data-tb="back"]{display:none!important}'
  +'html body .phero .qn.tlk-pill,html body .phero .combo.tlk-pill{font-size:15px;padding:5px 12px;border-radius:8px;box-shadow:none;border:0}'
- /* the lesson X sits top left: the clock moves to the bottom left on wide screens (it was under the X), and on a phone the goal bar starts after the X */
- +'@media (min-width:1130px){html body.tlplay.tl-back-on #tlclock{top:auto;bottom:calc(14px + env(safe-area-inset-bottom,0px))}html body.tlplay.tl-back-on #tlclock:not(.big){transform-origin:bottom left}}'
+ /* the lesson X sits top left: on a phone the goal bar starts after the X */
  +'@media (max-width:1129px){html body.tl-back-on .tlgoal{margin-left:58px!important}}'
  +'@media (max-width:700px){html body #tchb .bar button.tll{min-height:44px!important;padding:0 14px!important;font-size:15px!important}}';
  document.head.appendChild(css);
@@ -183,7 +184,7 @@
  soon();
 })();
 </script>
-<style id="tl-basics-css">button,[role=button],[data-act]{cursor:pointer}button:disabled{cursor:default}button:focus-visible,[role=button]:focus-visible{outline:3px solid #FDE047!important;outline-offset:2px}.overlay{overflow-y:auto!important;overscroll-behavior:contain;overflow-anchor:none;align-items:start!important}.overlay>.ocard{margin-block:auto}.overlay.tl-still,.overlay.tl-still *{animation:none!important}@media (max-width:760px){body:has(.overlay) #tlclock{display:none!important}}</style>
+<style id="tl-basics-css">button,[role=button],[data-act]{cursor:pointer}button:disabled{cursor:default}button:focus-visible,[role=button]:focus-visible{outline:3px solid #FDE047!important;outline-offset:2px}.overlay{overflow-y:auto!important;overscroll-behavior:contain;overflow-anchor:none;align-items:start!important}.overlay>.ocard{margin-block:auto}.overlay.tl-still,.overlay.tl-still *{animation:none!important}</style>
 <script>
 /* PAGE BASICS (moved 2026-12-02 from CalmScreens.html and HomePage.html, both deleted): every button shows the hand pointer and a yellow ring
    when picked with the keyboard; a pop-up taller than the screen scrolls and opens at its top; on phones the floating clock does not cover
