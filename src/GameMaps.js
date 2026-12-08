@@ -41,7 +41,12 @@ var GM_LISTS = {
   exile: ['Bavel destroys the first Beis Hamikdash', 'Persia conquers Bavel', 'Koresh lets the Jews return'],
   empires: ['Bavel', 'Persia', 'Greece'],
   chanukah: ['Antiochus bans the Torah', 'the Chashmonaim fight back', 'the Beis Hamikdash is rededicated'],
-  mishnah: ['Torah learning continues at Yavneh', 'Rabbi Yehuda HaNasi writes down the Mishnah', 'the Gemara is completed in Bavel']
+  mishnah: ['Torah learning continues at Yavneh', 'Rabbi Yehuda HaNasi writes down the Mishnah', 'the Gemara is completed in Bavel'],
+  rishonim: ['the Gemara is completed', 'the Geonim lead the yeshivos of Bavel', 'Rashi is born, 1040', 'the Rambam is born, 1138'],
+  feudal: ['the king', 'the lords', 'the knights', 'the peasants'],
+  expel: ['Jews forced out of England, 1290', 'Jews forced out of France, 1306', 'Jews forced out of Spain, 1492', 'Jews forced out of Portugal, 1497'],
+  poland: ['the Baal Shem Tov is born, 1698', 'the Vilna Gaon is born, 1720', 'the first Bais Yaakov opens, 1917'],
+  ww1: ['World War I begins, 1914', 'America joins World War I, 1917', 'World War I ends, 1918']
 };
 /* Every place he can land on in the world scenes: id -> { n: its name, k: kind, in: what it is in }. The page draws the same ids (with their
    outlines and points, design section 6); the test re-derives "which continent / which country" answers from in. */
@@ -92,7 +97,13 @@ var GM_PLACES = {
   nile: { n: 'the Nile', k: 'river', in: 'egypt' }, twinrivers: { n: 'the Tigris and the Euphrates', k: 'river', in: 'iraq' }, pyramids: { n: 'the pyramids', k: 'spot', in: 'egypt' },
   bavel: { n: 'Bavel', k: 'empire', in: 'as' }, persia: { n: 'Persia', k: 'empire', in: 'as' }, greece: { n: 'Greece', k: 'empire', in: 'eu' }, rome: { n: 'Rome', k: 'empire', in: 'eu' },
   athens: { n: 'Athens', k: 'city', in: 'greece' }, kosel: { n: 'the Kosel', k: 'spot', in: 'yerushalayim' }, yavneh: { n: 'Yavneh', k: 'town', in: 'eretz' },
-  sura: { n: 'Sura', k: 'city', in: 'bavel' }, pumbedisa: { n: 'Pumbedisa', k: 'city', in: 'bavel' }
+  sura: { n: 'Sura', k: 'city', in: 'bavel' }, pumbedisa: { n: 'Pumbedisa', k: 'city', in: 'bavel' },
+  /* chapter 7, The Wandering: the Rishonim, the Middle Ages, the expulsions, Poland and Lithuania, the great wave, World War I */
+  germany: { n: 'Germany', k: 'country', in: 'eu' }, portugal: { n: 'Portugal', k: 'country', in: 'eu' }, lithuania: { n: 'Lithuania', k: 'country', in: 'eu' },
+  britain: { n: 'Britain', k: 'country', in: 'eu' }, ottoman: { n: 'the Ottoman Empire', k: 'empire', in: 'as' }, easterneurope: { n: 'Eastern Europe', k: 'region', in: 'eu' },
+  mainz: { n: 'Mainz', k: 'city', in: 'germany' }, vilna: { n: 'Vilna', k: 'city', in: 'lithuania' }, krakow: { n: 'Krakow', k: 'city', in: 'poland' },
+  castle: { n: 'the castle', k: 'spot' }, ellisisland: { n: 'Ellis Island', k: 'spot', in: 'newyork' },
+  liberty: { n: 'the Statue of Liberty', k: 'spot', in: 'newyork' }, lowereastside: { n: 'the Lower East Side', k: 'spot', in: 'newyork' }
 };
 /* Where the Middle East places sit on the chapter 6 map, [east, north] in degrees (rounded, placed so each way is clear): 8-way heading and
    "the country north of ..." answers are re-derived from these (the way must be within 15 degrees of one of the 8). */
@@ -111,11 +122,14 @@ var GM_YEARS = { 1492: ['Columbus sails west', 'Jews forced out of Spain'], 1519
   1863: ['Thanksgiving becomes a national holiday'], 1933: ['Ner Israel begins'],
   1765: ['the Stamp Act'], 1773: ['the Boston Tea Party'], 1775: ['fighting begins'], 1776: ['the Declaration of Independence', 'Francis Salvador is killed'],
   1783: ['the war ends'], 1803: ['the Louisiana Purchase'], 1815: ['a home for orphans'], 1838: ['the Hebrew Sunday School'], 1855: ['a Jewish foster home'],
-  1861: ['the Civil War begins'], 1865: ['the 13th Amendment ends slavery'], 70: ['the second Beis Hamikdash is destroyed'] };
+  1861: ['the Civil War begins'], 1865: ['the 13th Amendment ends slavery'], 70: ['the second Beis Hamikdash is destroyed'],
+  1040: ['Rashi is born'], 1096: ['the First Crusade'], 1138: ['the Rambam is born'], 1290: ['Jews forced out of England'], 1306: ['Jews forced out of France'],
+  1497: ['Jews forced out of Portugal'], 1698: ['the Baal Shem Tov is born'], 1720: ['the Vilna Gaon is born'], 1880: ['the great wave of immigrants begins'],
+  1914: ['World War I begins'], 1917: ['the first Bais Yaakov opens', 'America joins World War I'], 1918: ['World War I ends'], 1924: ['the great wave of immigrants ends'] };
 /* Travellers (deliver items): each one's place and year, the pack's own pairing. A deliver item lights exactly one target that fits him. */
 var GM_DEEDS = { 'Francis Scott Key': ['fortmchenry', '1814'], 'the first B&O train': ['bostation', '1827'], 'Rabbi Avraham Rice': ['baltimore', '1840'],
   'the builders of the Lloyd Street Synagogue': ['lloydst', '1845'], 'the first Ner Israel bochurim': ['nerisrael', '1933'],
-  'Christopher Columbus': ['spain', '1492'], 'Ferdinand Magellan': ['1519'], 'the Jews of Spain': ['1492'],
+  'Christopher Columbus': ['spain', '1492'], 'Ferdinand Magellan': ['1519'], 'the Jews of Spain': ['1492', 'ottoman'],
   'the 23 Jews from Recife': ['newyork', '1654'], 'Asser Levy': ['newyork'],
   'the Pilgrims': ['plymouth', '1620'], 'Squanto': ['plymouth'], 'Abraham Lincoln': ['1863', '1861', '1865', 'union'],
   'the colonists of Boston': ['boston', '1773'], 'Thomas Jefferson': ['1776', 'philadelphia'], 'George Washington': ['1775', '1783'],
@@ -126,7 +140,10 @@ var GM_DEEDS = { 'Francis Scott Key': ['fortmchenry', '1814'], 'the first B&O tr
   'the exiles of the first Churban': ['bavel'], 'Mordechai and Esther': ['persia'], 'Alexander the Great': ['greece'], 'the Chashmonaim': ['yerushalayim'],
   'Antiochus': ['greece'], 'the citizens of Athens': ['athens'], 'the first Olympic runners': ['greece'], 'Titus': ['rome', 'yerushalayim', '70'],
   'the Arch of Titus': ['rome'], 'Jews who daven at the Kosel': ['yerushalayim', 'kosel'], 'Rabban Yochanan ben Zakkai': ['yavneh'],
-  'Rabbi Yehuda HaNasi': ['eretz'], 'the Amoraim': ['bavel', 'sura', 'pumbedisa'] };
+  'Rabbi Yehuda HaNasi': ['eretz'], 'the Amoraim': ['bavel', 'sura', 'pumbedisa'],
+  'Rashi': ['france', '1040'], 'the Rambam': ['spain', 'egypt', '1138'], 'the Geonim': ['bavel'], 'the Crusaders': ['eretz'], 'the lords': ['castle'],
+  'Doña Gracia Nasi': ['ottoman'], 'the Vilna Gaon': ['vilna', 'lithuania', '1720'], 'the Baal Shem Tov': ['poland', '1698'], 'Sarah Schenirer': ['krakow', '1917'],
+  'the immigrants of the great wave': ['ellisisland', 'newyork', 'lowereastside', '1880'], 'the British army': ['eretz'] };
 /* The coast scene (SS.GEO.L03.02): exactly one of each landform and water. */
 var GM_LANDFORMS = ['mountain', 'valley', 'island', 'peninsula', 'river', 'lake', 'bay', 'ocean'];
 var GM_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Shabbos'];
@@ -693,6 +710,97 @@ var GM_BANK = (function () {
     it('deliver', 'Fly the Amoraim to their yeshiva city.', 'sura', 'sura|athens|plymouth', 'the Amoraim'),
     it('deliver', 'Fly Titus to the empire he came from.', 'rome', 'rome|persia|greece', 'Titus')
   ]);
+  /* G1 Geonim and Rishonim (SS.JHIST.L08.01, evidence only) */
+  B.G1 = slots('rishonim', 'From the Gemara to the Rishonim, in order.').concat([
+    it('year', 'Land on the year Rashi was born.', '1040', '1040|1492|1776'), it('year', 'Land on the year the Rambam was born.', '1138', '1138|1040|1492'),
+    it('year', 'Land on the year that came first.', '1040', '1040|1138'), it('year', 'Land on the later year.', '1138', '1138|1040'),
+    it('year', 'Land on the later year.', '1492', '1492|1138'),
+    it('place', 'Land on the country where Rashi lived.', 'france', 'france|egypt|bavel'),
+    it('place', 'Land on the country where the Rambam was born.', 'spain', 'spain|france|egypt'),
+    it('place', 'Land on the land where the Rambam was a doctor.', 'egypt', 'egypt|france|spain'),
+    it('place', 'Land on the land of the Geonim\'s yeshivos.', 'bavel', 'bavel|france|rome'),
+    it('place', 'Land on the land where the Gemara was completed.', 'bavel', 'bavel|france'),
+    it('deliver', 'Fly Rashi to his country.', 'france', 'france|egypt|bavel', 'Rashi'),
+    it('deliver', 'Fly the Rambam to the land where he was born.', 'spain', 'spain|france|bavel', 'the Rambam'),
+    it('deliver', 'Fly the Geonim to their yeshivos.', 'bavel', 'bavel|france|spain', 'the Geonim'),
+    it('deliver', 'Fly Rashi to the year he was born.', '1040', '1040|1138|1492', 'Rashi')
+  ]);
+  /* G2 The Middle Ages (SS.HIST.L08.01, evidence only). The attacks on Jews stay in the lesson (no cheers on them). */
+  B.G2 = slots('feudal', 'The feudal ladder, top to bottom.').concat([
+    it('place', 'Land on the land the Crusaders were marching to.', 'eretz', 'eretz|america|england'),
+    it('place', 'Land on where lords lived.', 'castle', 'castle|pyramids|kosel'),
+    it('place', 'Land on Mainz, a town on the Rhine.', 'mainz', 'mainz|baltimore|athens'),
+    it('place', 'Mainz is in Germany. Land on Germany.', 'germany', 'germany|france|spain'),
+    it('place', 'Land on the country where Rashi lived in the Middle Ages.', 'france', 'france|germany|egypt'),
+    it('year', 'Land on the year of the First Crusade.', '1096', '1096|1492|1040'), it('year', 'Land on the year Rashi was born.', '1040', '1040|1096|1492'),
+    it('year', 'Land on the year that came first.', '1040', '1040|1096'), it('year', 'Land on the later year.', '1096', '1096|1040'),
+    it('deliver', 'Fly the Crusaders to the land they marched to.', 'eretz', 'eretz|england|america', 'the Crusaders'),
+    it('deliver', 'Fly the lords to their castle.', 'castle', 'castle|pyramids|kosel', 'the lords'),
+    it('deliver', 'Fly Rashi to his country.', 'france', 'france|germany|egypt', 'Rashi')
+  ]);
+  /* G3 The wandering (SS.JHIST.L08.02, evidence only): the land and the year, alternating (design chapter 7) */
+  B.G3 = slots('expel', 'The expulsions, oldest first.').concat([
+    it('year', 'Land on the year the Jews were forced out of England.', '1290', '1290|1492|1654'),
+    it('year', 'Land on the year the Jews were forced out of France.', '1306', '1306|1290|1492'),
+    it('year', 'Land on the year the Jews were forced out of Spain.', '1492', '1492|1306|1290'),
+    it('year', 'Land on the year the Jews were forced out of Portugal.', '1497', '1497|1492|1306'),
+    it('year', 'Land on the year that came first.', '1290', '1290|1306'), it('year', 'Land on the later year.', '1497', '1497|1492'),
+    it('place', 'Land on the country that forced its Jews out first.', 'england', 'england|spain|portugal'),
+    it('place', 'Land on the country that forced its Jews out in 1306.', 'france', 'france|portugal|england'),
+    it('place', 'Land on the country that forced its Jews out the year Columbus sailed.', 'spain', 'spain|england|france'),
+    it('place', 'Land on the country that forced its Jews out in 1497.', 'portugal', 'portugal|spain|france'),
+    it('place', 'Land on where many Jews found safety after Spain and Portugal.', 'ottoman', 'ottoman|england|france'),
+    it('deliver', 'Fly Doña Gracia Nasi to the safe land she helped Jews reach.', 'ottoman', 'ottoman|england|france', 'Doña Gracia Nasi'),
+    it('deliver', 'Fly the Jews of Spain to a safe land.', 'ottoman', 'ottoman|england|france', 'the Jews of Spain')
+  ]);
+  /* G4 Poland and Lithuania (SS.JHIST.L08.03, evidence only). Tach v'Tat stays in the lesson (no cheers on it). */
+  B.G4 = slots('poland', 'Poland and Lithuania, oldest first.').concat([
+    it('place', 'Land on the city of the Vilna Gaon.', 'vilna', 'vilna|krakow|mainz'),
+    it('place', 'Land on the city of the first Bais Yaakov.', 'krakow', 'krakow|vilna|baltimore'),
+    it('place', 'Land on Lithuania.', 'lithuania', 'lithuania|poland|france'), it('place', 'Land on Poland.', 'poland', 'poland|lithuania|spain'),
+    it('place', 'Vilna is in Lithuania. Land on its continent.', 'eu', 'eu|as|af'),
+    it('place', 'Land on the country many Jews moved to after the expulsions.', 'poland', 'poland|england|spain'),
+    it('year', 'Land on the year Sarah Schenirer opened Bais Yaakov.', '1917', '1917|1776|1492'),
+    it('year', 'Land on the year the Baal Shem Tov was born.', '1698', '1698|1720|1492'),
+    it('year', 'Land on the year that came first.', '1698', '1698|1720'),
+    it('deliver', 'Fly the Vilna Gaon to his city.', 'vilna', 'vilna|krakow|mainz', 'the Vilna Gaon'),
+    it('deliver', 'Fly the Vilna Gaon to his country.', 'lithuania', 'lithuania|poland|france', 'the Vilna Gaon'),
+    it('deliver', 'Fly the Baal Shem Tov to the land where he began Chassidus.', 'poland', 'poland|lithuania|spain', 'the Baal Shem Tov'),
+    it('deliver', 'Fly Sarah Schenirer to the city of the first Bais Yaakov.', 'krakow', 'krakow|vilna|baltimore', 'Sarah Schenirer'),
+    it('deliver', 'Fly Sarah Schenirer to her year.', '1917', '1917|1776|1492', 'Sarah Schenirer')
+  ]);
+  /* G5 Across the ocean (SS.HIST.L08.02, evidence only) */
+  B.G5 = [
+    it('year', 'Land on the year the great wave of immigrants began.', '1880', '1880|1654|1776'),
+    it('year', 'Land on the year the great wave of immigrants ended.', '1924', '1924|1880|1776'),
+    it('year', 'Land on the year that came first.', '1654', '1654|1880'), it('year', 'Land on the later year.', '1924', '1924|1880'),
+    it('year', 'Land on the year the 23 Jews reached New Amsterdam.', '1654', '1654|1880'),
+    it('place', 'Land on the island where immigrants were checked.', 'ellisisland', 'ellisisland|hawaii|plymouth'),
+    it('place', 'Land on the statue immigrants saw in New York Harbor.', 'liberty', 'liberty|pyramids|kosel'),
+    it('place', 'Land on where many Jewish immigrants lived in New York.', 'lowereastside', 'lowereastside|plymouth|newport'),
+    it('place', 'Land on the part of the world most of them came from.', 'easterneurope', 'easterneurope|sa|au'),
+    it('place', 'Land on the ocean they crossed by ship.', 'atlantic', 'atlantic|pacific|indian'),
+    it('place', 'Land on New Amsterdam, called New York today.', 'newyork', 'newyork|boston|baltimore'),
+    it('place', 'Land on the city where Ellis Island is.', 'newyork', 'newyork|boston|plymouth'),
+    it('place', 'Land on Ellis Island.', 'ellisisland', 'ellisisland|hawaii|liberty'),
+    it('place', 'Land on Poland, a land many immigrants left.', 'poland', 'poland|america|au'),
+    it('deliver', 'Fly the immigrants of the great wave to the island where they were checked.', 'ellisisland', 'ellisisland|hawaii|plymouth', 'the immigrants of the great wave'),
+    it('deliver', 'Fly the immigrants of the great wave to the year it began.', '1880', '1880|1654|1776', 'the immigrants of the great wave')
+  ];
+  /* G6 1914 to 1918 (SS.HIST.L08.03, evidence only) */
+  B.G6 = slots('ww1', 'World War I, in order.').concat([
+    it('year', 'Land on the year World War I began.', '1914', '1914|1861|1775'), it('year', 'Land on the year World War I ended.', '1918', '1918|1865|1776'),
+    it('year', 'Land on the year America joined World War I.', '1917', '1917|1914|1918'),
+    it('year', 'Land on the year that came first.', '1914', '1914|1918'), it('year', 'Land on the later year.', '1918', '1918|1917'),
+    it('place', 'Land on the empire that was a Central Power and ruled Eretz Yisroel.', 'ottoman', 'ottoman|britain|france'),
+    it('place', 'Land on the country that took Eretz Yisroel in 1917-1918.', 'britain', 'britain|germany|france'),
+    it('place', 'Land on the land Britain ruled after 1918.', 'eretz', 'eretz|america|au'),
+    it('place', 'Land on Germany, a Central Power.', 'germany', 'germany|america|britain'),
+    it('place', 'Land on the country that joined the Allies in 1917.', 'america', 'america|germany|ottoman'),
+    it('place', 'Land on the ocean American soldiers crossed to the war.', 'atlantic', 'atlantic|pacific|indian'),
+    it('place', 'Land on the continent where most of the war was fought.', 'eu', 'eu|na|au'),
+    it('deliver', 'Fly the British army to the land it took in 1917-1918.', 'eretz', 'eretz|germany|america', 'the British army')
+  ]);
   return B;
 })();
 
@@ -731,14 +839,20 @@ var GM_BANK = (function () {
     { id: 'F4', ch: 'm6', op: 'slot', skill: 'SS.HIST.L07.02', name: 'The empires in order' },
     { id: 'F5', ch: 'm6', op: 'slot', skill: 'SS.HIST.L07.03', name: 'Greece' },
     { id: 'F6', ch: 'm6', op: 'deliver', skill: 'SS.HIST.L07.04', name: 'Rome' },
-    { id: 'F7', ch: 'm6', op: 'slot', skill: 'SS.JHIST.L07.01', name: 'Yavneh to Bavel' }
+    { id: 'F7', ch: 'm6', op: 'slot', skill: 'SS.JHIST.L07.01', name: 'Yavneh to Bavel' },
+    { id: 'G1', ch: 'm7', op: 'slot', skill: 'SS.JHIST.L08.01', name: 'Geonim and Rishonim' },
+    { id: 'G2', ch: 'm7', op: 'slot', skill: 'SS.HIST.L08.01', name: 'The Middle Ages' },
+    { id: 'G3', ch: 'm7', op: 'slot', skill: 'SS.JHIST.L08.02', name: 'The wandering' },
+    { id: 'G4', ch: 'm7', op: 'slot', skill: 'SS.JHIST.L08.03', name: 'Poland and Lithuania' },
+    { id: 'G5', ch: 'm7', op: 'place', skill: 'SS.HIST.L08.02', name: 'Across the ocean' },
+    { id: 'G6', ch: 'm7', op: 'year', skill: 'SS.HIST.L08.03', name: '1914 to 1918' }
   ];
   L.forEach(function (x) { x.items = bank(x.id); });
   GC_GAMES.maps = {
     id: 'maps',
     name: 'The Map Tower',
     levels: L,
-    chapters: [{ id: 'm1', name: 'Flight School' }, { id: 'm2', name: 'The Globe Hall' }, { id: 'm3', name: 'The Bay Room' }, { id: 'm4', name: 'The American Wing' }, { id: 'm5', name: 'The Hall of Travellers' }, { id: 'm6', name: 'The Ancient Wing' }],
+    chapters: [{ id: 'm1', name: 'Flight School' }, { id: 'm2', name: 'The Globe Hall' }, { id: 'm3', name: 'The Bay Room' }, { id: 'm4', name: 'The American Wing' }, { id: 'm5', name: 'The Hall of Travellers' }, { id: 'm6', name: 'The Ancient Wing' }, { id: 'm7', name: 'The Wandering' }],
     answer: function (lv, d) { return d && d.length === 5 && d[2] != null && String(d[3]).split('|').indexOf(String(d[2])) >= 0 ? String(d[2]) : null; },
     target: function (grade) { return grade != null && grade <= 3 ? 8000 : grade != null && grade <= 5 ? 7000 : 6000; },
     masters: { 'SS.GEO.L02.01': ['A1', 'A2'], 'SS.GEO.L02.02': ['A3'], 'SS.GEO.L03.01': ['B1', 'B2'], 'SS.GEO.L03.02': ['B3'], 'SS.GEO.L03.03': ['B4'], 'SS.GEO.L04.01': ['C1'], 'SS.GEO.L04.02': ['C2'], 'SS.GEO.L05.01': ['D1'], 'SS.GEO.L05.02': ['D2', 'D3'], 'SS.GEO.L07.01': ['F1', 'F2'] }

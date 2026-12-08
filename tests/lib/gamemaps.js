@@ -145,7 +145,12 @@ function server() {
           'Francis Salvador was killed': 'Francis Salvador is killed', 'the Hebrew Sunday School started': 'the Hebrew Sunday School',
           'of the home for orphans': 'a home for orphans', 'of the Jewish foster home': 'a Jewish foster home', 'of the Louisiana Purchase': 'the Louisiana Purchase',
           'the Civil War began': 'the Civil War begins', 'slavery ended in all of the United States': 'the 13th Amendment ends slavery',
-          'the second Beis Hamikdash was destroyed': 'the second Beis Hamikdash is destroyed' };
+          'the second Beis Hamikdash was destroyed': 'the second Beis Hamikdash is destroyed', 'Rashi was born': 'Rashi is born', 'the Rambam was born': 'the Rambam is born',
+          'of the First Crusade': 'the First Crusade', 'the Jews were forced out of England': 'Jews forced out of England', 'the Jews were forced out of France': 'Jews forced out of France',
+          'the Jews were forced out of Spain': 'Jews forced out of Spain', 'the Jews were forced out of Portugal': 'Jews forced out of Portugal',
+          'Sarah Schenirer opened Bais Yaakov': 'the first Bais Yaakov opens', 'the Baal Shem Tov was born': 'the Baal Shem Tov is born',
+          'the great wave of immigrants began': 'the great wave of immigrants begins', 'the great wave of immigrants ended': 'the great wave of immigrants ends',
+          'World War I began': 'World War I begins', 'World War I ended': 'World War I ends', 'America joined World War I': 'America joins World War I' };
         const ph = p.replace(/^Land on the year /, '').replace(/\.$/, ''), name = EVN[ph];
         if (!name) bad.push(key + ': a year item whose event the check does not know'); else if (!yrHas(d[2], name)) bad.push(key + ': not that event\'s year');
       }
@@ -186,7 +191,7 @@ function server() {
     });
     if (Object.keys(words).length > 3 || nw * 6 > l.items.length) bad.push(l.id + ': too many word cards (' + nw + ' of ' + l.items.length + ')');
   });
-  ['baltimore', 'jbalt', 'explore', 'jamerica', 'pilgrims', 'revolution', 'gratz', 'nation'].forEach(k => { const ys = LI[k].map(c => (/(\d{4}|today)$/.exec(c) || [])[1]).map(y => y === 'today' ? 9999 : +y);
+  ['baltimore', 'jbalt', 'explore', 'jamerica', 'pilgrims', 'revolution', 'gratz', 'nation', 'expel', 'poland', 'ww1'].forEach(k => { const ys = LI[k].map(c => (/(\d{4}|today)$/.exec(c) || [])[1]).map(y => y === 'today' ? 9999 : +y);
     if ((k !== 'pilgrims' && ys.some(y => !y)) || ys.filter(y => y).some((y, i, a) => i && y < a[i - 1]) || ys.some((y, i) => i && y && y === ys[i - 1])) bad.push('list ' + k + ': its cards must end in their year, oldest first');
     LI[k].forEach(c => { const y = /^(.*), (\d{4})$/.exec(c); if (y && !yrHas(y[2], y[1])) bad.push('list ' + k + ': "' + c + '" is not GM_YEARS ' + y[2]); }); });
   if (bad.length) f(bad.slice(0, 8).join('; '));
