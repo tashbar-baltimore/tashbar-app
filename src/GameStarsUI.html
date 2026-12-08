@@ -436,7 +436,7 @@
   }
   /* review 3: THE ROAD STRIP, always in frame along the bottom: the hills, the road's twenty bends (lit gold as he lights stars), the travellers with
      their lantern on the next bend (they walk there after each right answer), and the city gate at the end (it glows when they arrive at dawn) */
-  function stripH() { return small() ? 84 : 116; }   /* review 4: a bigger road; review 7: the painted city in it */
+  function stripH() { return small() ? 64 : 116; }   /* review 4: a bigger road; review 7: the painted city in it */
   function drawStrip(t) {
     if (!V || !V.el) return; var c = V.strip;
     if (!c || !c.isConnected) { c = V.strip = document.createElement('canvas'); c.id = 'gs-road'; c.setAttribute('aria-hidden', 'true'); c.style.cssText = 'position:absolute;left:0;bottom:0;width:100%;pointer-events:none;z-index:1'; V.el.appendChild(c); }
