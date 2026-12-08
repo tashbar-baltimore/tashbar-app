@@ -32,6 +32,7 @@
   var PM = { 'un-': 'not, or undo', 're-': 'again', 'dis-': 'not, or the opposite', 'mis-': 'wrong or badly', 'pre-': 'before', 'non-': 'not or without', 'over-': 'too much',
     '-ful': 'full of', '-less': 'without', '-er': 'a person who', '-ly': 'in a ... way', '-able': 'can be', '-ness': 'being, or how it feels', 'no part': 'the plain word, with nothing added' };
   var EM = { '-s': 'now, or more than one', '-ed': 'it already happened', '-ing': 'it is happening right now' };
+  var EV = { '-s': 'one person does it', '-ed': 'it already happened', '-ing': 'it is happening right now' };   /* in a sentence the word is a doing word: -s is one person, never more than one */
   function joined(d) { if (d[2] === 'no part') return d[1]; var p = d[2].replace('-', ''); return d[5] === 'suf' ? d[1] + p : p + d[1]; }
   function partOf(d, p) { if (p === 'no part') return d[1]; return d[5] === 'suf' ? d[1] + ' + ' + p : p + ' + ' + d[1]; }
   function fill(s, w) { return s.replace('_', w); }
@@ -52,7 +53,7 @@
   function show(it) { var o = show0(N(it)); if (o.tag) o.tag = review(it) + o.tag; return o; }
   function show0(n) {
     var d = n.d, op = n.op, p;
-    if (op === 'end') { p = d[0].split('_'); return { html: esc(p[0]) + '{in}' + esc(p[1]), long: true, tag: 'Snap on the ending', say: d[0].replace('_', ', blank,') }; }
+    if (op === 'end') { p = d[0].split('_'); var sp = p[0].lastIndexOf(' ') + 1; return { html: esc(p[0].slice(0, sp)) + '<span style="white-space:nowrap">' + esc(p[0].slice(sp)) + '{in}</span>' + esc(p[1]), long: true, tag: 'Snap on the ending', say: d[0].replace('_', ', blank,') }; }
     if (op === 'endw') return { html: '<b>' + esc(d[0]) + '</b> = ' + esc(d[1]) + ' + {in}', long: true, tag: 'Word sum: pull off the ending', say: d[0] + ' is ' + d[1] + ' plus what?' };
     if (op === 'flash') return { html: '<span class="tw-flash">' + esc(d[0]) + '</span><br>Which one did you see? {in}', long: true, tag: 'Catch it in a flash', say: 'Look fast! Which one did you see?' };
     if (op === 'spell') { p = d[4].split('_'); return { html: esc(p[0]) + '{in}' + esc(p[1]), long: true, tag: 'Spelling lock: which key is spelled right?', say: 'Spell the word ' + d[0] + '. ' + fill(d[4], d[0]) }; }
@@ -101,7 +102,7 @@
   function grey(ws, ok) { return ws.map(function (w) { return w === ok ? '<b style="color:#1f8a4c">' + esc(w) + '</b>' : '<span style="color:#8a94a6">' + esc(w) + '</span>'; }).join(' · '); }
   function why(it) {
     var n = N(it), d = n.d, op = n.op;
-    if (op === 'end') return '<div><b>' + esc(d[2]) + '</b> means ' + esc(EM[d[2]]) + '.</div><div>' + esc(endFill(d, d[2])) + '</div>';
+    if (op === 'end') return '<div><b>' + esc(d[2]) + '</b> means ' + esc(EV[d[2]]) + '.</div><div>' + esc(endFill(d, d[2])) + '</div>';
     if (op === 'endw') return '<div>' + esc(d[0]) + ' = <b>' + esc(d[1]) + '</b> + <b>' + esc(d[2]) + '</b>.</div><div>' + esc(d[2]) + ' means ' + esc(EM[d[2]]) + '.</div>';
     if (op === 'flash') return '<div>The word was <b>' + esc(d[0]) + '</b>, spelled ' + esc(spell(d[0])) + '.</div><div>Look closely: ' + grey([d[1], d[2], d[3]], d[1]) + '</div>';
     if (op === 'spell') return '<div><b>' + esc(d[0]) + '</b> is spelled ' + esc(spell(d[0])) + '.</div><div>' + esc(fill(d[4], d[0])) + '</div>';
@@ -128,7 +129,7 @@
     var n0 = N(it), l = lvObj(it.lv); if (!l) return '';
     var others = l.items.map(function (d) { return N({ lv: it.lv, op: l.op, d: d }); }).filter(function (m) { return m.op === n0.op && JSON.stringify(m.d) !== JSON.stringify(n0.d) && String(m.d[AT[m.op]]) !== String(n0.d[AT[n0.op]]); });
     var n = others[rnd(others.length)] || n0, d = n.d, op = n.op;
-    if (op === 'end') return d[0] + ' The ending is ' + d[2] + ' (' + EM[d[2]] + '): ' + endFill(d, d[2]);
+    if (op === 'end') return d[0] + ' The ending is ' + d[2] + ' (' + EV[d[2]] + '): ' + endFill(d, d[2]);
     if (op === 'part') return 'Make a word that means ' + d[0] + '. ' + d[2] + ' means ' + (PM[d[2]] || '') + ', so ' + partOf(d, d[2]) + ' = ' + joined(d) + '.';
     if (op === 'twin') return d[1] === 'same' ? 'Twin mirror: ' + d[0] + '. ' + d[2] + ' means the same, so it fits. ' + d[3] + ' is the opposite, so it does not.' : 'Mirror: ' + d[0] + '. ' + d[2] + ' is the opposite, so it fits. ' + d[3] + ' means almost the same, so it does not.';
     if (op === 'root') return 'In ' + d[0] + ', the root is ' + d[1] + '. It means ' + d[2] + '.';
@@ -432,7 +433,7 @@
      fades open). A slow Chromebook or no 3D: the canvas room above takes over by itself, and drops to the flat door if it is slow too. Only the Gate Hall (t1) for now. */
   var H = null;
   var HALL3D = {   /* each room in 3D: its wall, floor and how big the wall pattern repeats; colours come from ROOM */
-    t1: { wall: 'stone', wk: 7, floor: 'stone', ft: '#a08468' }, t2: { wall: 'plaster', wk: 6, floor: 'wood' }, t3: { wall: 'brick', wk: 4, floor: 'slate' },
+    t1: { wall: 'stone', wk: 4, wt: '#c8a27a', floor: 'stone', ft: '#a08468' }, t2: { wall: 'plaster', wk: 6, floor: 'wood' }, t3: { wall: 'brick', wk: 4, floor: 'slate' },
     t4: { wall: 'plaster', wk: 6, floor: 'wood' }, t5: { wall: 'brick', wk: 4, floor: 'granite' }, t6: { wall: 'plaster', wk: 6, floor: 'wood' },
     t7: { wall: 'granite', wk: 6, floor: 'slate' }, t8: { wall: 'stone', wk: 7, floor: 'wood' }, t9: { wall: 'stone', wk: 7, floor: 'wood' } };
   function hallWant() { return !!(V && !V.flat && !V.no3d && window.TLStage && HALL3D[V.ch]); }   /* no3d: the 3D hall was slow here, so the canvas room takes over (it has its own slow check, down to the flat door) */
@@ -458,22 +459,25 @@
     var S = h.S, T3 = S.THREE, sc = S.scene, cam = S.camera, d = 8;
     cam.fov = 50; cam.position.set(0, 2.2, d); cam.lookAt(0, 2.2, 0); cam.updateProjectionMatrix();
     var R3 = HALL3D[V.ch] || HALL3D.t1, RM = ROOM[V.ch] || ROOM.t1;
-    var floor = S.ground(R3.floor, 80, 3); h.floor = floor; if (R3.ft) floor.material.color.set(R3.ft);
+    var floor = S.ground(R3.floor, 80, 5); h.floor = floor; if (R3.ft) floor.material.color.set(R3.ft);
     var wallM = S.mesh(new T3.BufferGeometry(), R3.wall, 1 / R3.wk, 1 / R3.wk); wallM.castShadow = false; sc.add(wallM); h.wall = wallM;
     h.wallGeo = function (r) { var sh = new T3.Shape(); sh.moveTo(-40, -20); sh.lineTo(40, -20); sh.lineTo(40, 30); sh.lineTo(-40, 30); sh.lineTo(-40, -20);
       var hole = new T3.Path(); hole.absarc(0, 0, r * 1.08, 0, Math.PI * 2, true); sh.holes.push(hole); return new T3.ExtrudeGeometry(sh, { depth: 0.6, bevelEnabled: false, curveSegments: 48 }); };
     var skirt = S.box(80, 0.42, 0.5, 'stone', 3); skirt.material.color.set('#8a6e52'); skirt.castShadow = false; skirt.receiveShadow = false; sc.add(skirt); h.skirt = skirt;
     var frame = S.mesh(new T3.TorusGeometry(1.2, 0.13, 14, 72), 'granite', 6, 1, { tint: '#8a7a68' }); sc.add(frame); h.frame = frame;
-    var tun = S.mesh(new T3.CylinderGeometry(1.08, 1.08, 7, 40, 1, true), R3.wall, 3, 2, { side: T3.BackSide, noShadow: true }); tun.rotation.x = Math.PI / 2; sc.add(tun); h.tun = tun;
-    var steps = new T3.Group(); for (var si = 0; si < 6; si++) { var st = S.box(1.5, 0.18, 0.7, 'stone', 2); st.material.color.set('#c8ac84'); st.position.set(0, -0.9 + si * 0.18, -si * 0.7); steps.add(st); } sc.add(steps); h.steps = steps;
+    var tun = S.mesh(new T3.CylinderGeometry(1.08, 1.08, 7, 40, 1, true), 'stone', 3, 2, { side: T3.BackSide, noShadow: true, tint: '#8a7258' }); tun.rotation.x = Math.PI / 2; sc.add(tun); h.tun = tun;
+    var steps = new T3.Group(); for (var si = 0; si < 6; si++) { var st = S.box(1.5, 0.18, 0.7, 'stone', 2); st.material.color.set('#e2c49a'); st.position.set(0, -0.9 + si * 0.18, -si * 0.7); steps.add(st); } sc.add(steps); h.steps = steps;
     var endM = new T3.Mesh(new T3.CircleGeometry(1.1, 40), new T3.MeshBasicMaterial({ color: '#fff0c8' })); sc.add(endM); h.endM = endM;
-    if (V.ch !== 't1' && wallM.material && wallM.material.color) wallM.material.color.set(RM.wall[1]);
+    if (wallM.material && wallM.material.color) wallM.material.color.set(R3.wt || RM.wall[1]);
     var door = new T3.Group(), hinge = new T3.Group(); hinge.add(door); sc.add(hinge); h.door = door; h.hinge = hinge;
     var face = S.mesh(new T3.CylinderGeometry(1, 1, 0.34, 64), 'brass', 2, 1, { rough: 0.32, metal: 0.85, tint: '#fff6e0' }); face.rotation.x = Math.PI / 2; door.add(face);
     var inner = S.mesh(new T3.CylinderGeometry(0.8, 0.8, 0.38, 64), 'brass', 2, 1, { rough: 0.32, metal: 0.85, tint: '#fbe8c0' }); inner.rotation.x = Math.PI / 2; door.add(inner);
     var rim = S.mesh(new T3.TorusGeometry(1.06, 0.09, 12, 72), 'brass', 4, 1, { rough: 0.32, metal: 0.85, tint: '#ead2a0' }); rim.position.z = 0.02; sc.add(rim); h.rim = rim;
     var hole = S.mesh(new T3.CylinderGeometry(0.09, 0.09, 0.4, 20), 'slate', 1, 1, { tint: '#1b1712' }); hole.rotation.x = Math.PI / 2; hole.position.set(0, 0.05, 0.02); door.add(hole);
     var slot = S.mesh(new T3.BoxGeometry(0.07, 0.22, 0.4), 'slate', 1, 1, { tint: '#1b1712' }); slot.position.set(0, -0.08, 0.02); door.add(slot);
+    var backRim = S.mesh(new T3.TorusGeometry(0.9, 0.07, 10, 56), 'brass', 4, 1, { rough: 0.32, metal: 0.85, tint: '#ead2a0' }); backRim.position.z = -0.19; door.add(backRim);
+    var bar = S.mesh(new T3.BoxGeometry(1.5, 0.16, 0.1), 'brass', 3, 1, { rough: 0.35, metal: 0.85, tint: '#d8bc8c' }); bar.position.z = -0.2; door.add(bar);
+    var pl = new T3.PointLight('#ffcf80', 0, 9, 1.6); sc.add(pl); h.pl = pl;
     h.tum = [];
     for (var i = 0; i < 20; i++) { var a = Math.PI / 2 - i / 20 * Math.PI * 2, t = S.mesh(new T3.SphereGeometry(0.075, 16, 10), 'brass', 1, 1, { rough: 0.3, metal: 0.85, tint: '#b89a68' });
       t.scale.set(1, 1, 0.7); t.position.set(Math.cos(a) * 0.66, Math.sin(a) * 0.66, 0.2); t.material.emissive.set(RM.glow); t.material.emissiveIntensity = 0; door.add(t); h.tum.push(t); }
@@ -485,7 +489,7 @@
     h.lamps = [-1, 1].map(function (sd) { var post = S.mesh(new T3.CylinderGeometry(0.12, 0.16, 2.6, 16), 'brass', 1, 2, { rough: 0.32, metal: 0.85, tint: '#d8bc8c' }); post.position.set(0, 1.3, 0); var cap = S.mesh(new T3.CylinderGeometry(0.3, 0.2, 0.42, 16), 'brass', 1, 1, { rough: 0.32, metal: 0.85, tint: '#fff0cc' }); cap.position.y = 2.8;
       var g = new T3.Sprite(new T3.SpriteMaterial({ map: gt, transparent: true, depthWrite: false, opacity: 0.85 })); g.position.y = 2.85; g.scale.set(1.5, 1.5, 1);
       var grp = new T3.Group(); grp.add(post); grp.add(cap); grp.add(g); grp.userData.side = sd; sc.add(grp);
-      if (S.model) S.model('game-lantern-2').then(function (o) { if (!o || H !== h) return; grp.remove(post); grp.remove(cap); o.scale.setScalar(1.25); grp.add(o); g.position.y = 2.45; var fl = new T3.Sprite(new T3.SpriteMaterial({ map: flameT(T3), transparent: true, depthWrite: false })); fl.position.set(0, 2.42, 0.16); fl.scale.set(0.16, 0.3, 1); grp.add(fl); grp.userData.flame = fl; }, function () {});   /* the painted lantern from the library; the brass post stays if it cannot load */
+      if (S.model) S.model('game-lantern-2').then(function (o) { if (!o || H !== h) return; grp.remove(post); grp.remove(cap); o.scale.set(1.7, 1.25, 1.7); grp.add(o); g.position.y = 2.45; var fl = new T3.Sprite(new T3.SpriteMaterial({ map: flameT(T3), transparent: true, depthWrite: false })); fl.position.set(0, 2.42, 0.16); fl.scale.set(0.16, 0.3, 1); grp.add(fl); grp.userData.flame = fl; }, function () {});   /* the painted lantern from the library; the brass post stays if it cannot load */
       return grp; });
     var key = new T3.Group(), bow = S.mesh(new T3.TorusGeometry(0.16, 0.05, 10, 28), 'brass', 1, 1, { rough: 0.32, metal: 0.85, tint: '#fff3d0' });
     var shaft = S.mesh(new T3.CylinderGeometry(0.035, 0.035, 0.62, 12), 'brass', 1, 1, { rough: 0.32, metal: 0.85, tint: '#fff3d0' }); shaft.rotation.z = Math.PI / 2; shaft.position.x = 0.46;
@@ -501,11 +505,11 @@
       if (h.wallR !== r) { if (wallM.geometry) wallM.geometry.dispose(); wallM.geometry = h.wallGeo(r); h.wallR = r; } wallM.position.set(h.cx, h.cy, -1.2);
       frame.position.set(h.cx, h.cy, -0.55); frame.scale.set(r, r, r);
       tun.position.set(h.cx, h.cy, -4.6); tun.scale.set(r, 1, r); endM.position.set(h.cx, h.cy, -8); endM.scale.set(r, r, 1);
-      steps.position.set(h.cx, h.cy, -1.6); steps.scale.set(r, r, r);
+      steps.position.set(h.cx, h.cy, -1.6); steps.scale.set(r, r, r); pl.position.set(h.cx, h.cy + r * 0.4, -3.2);
       if (S.sun) { S.sun.shadow.bias = -0.002; S.sun.shadow.normalBias = 0.03; var shc = S.sun.shadow.camera; shc.left = -9; shc.right = 9; shc.top = 9; shc.bottom = -9; shc.updateProjectionMatrix(); S.sun.target.position.set(h.cx, h.cy, 0); }
       light.position.set(h.cx, h.cy, -2.2); light.scale.set(r * 3.2, r * 3.2, 1);
-      floor.position.y = h.cy - r * 1.18; skirt.position.set(0, floor.position.y + 0.21, -0.85);
-      h.lamps.forEach(function (g) { g.position.set(h.cx + g.userData.side * r * 1.75, floor.position.y, 0.3); g.scale.setScalar(Math.max(0.45, r * 0.62)); });
+      floor.position.y = h.cy - r * 1.18; skirt.position.set(0, floor.position.y + 0.22, -0.48);
+      var lx = Math.min(r * 1.75, h.th * h.ar * 0.84); h.lamps.forEach(function (g) { g.visible = lx > r * 1.3; g.position.set(h.cx + g.userData.side * lx, floor.position.y, 0.3); g.scale.setScalar(Math.max(0.45, r * 0.62)); });
       key.scale.setScalar(r * 0.95); };
     h.place(); window.addEventListener('resize', h.place); h.unplace = function () { window.removeEventListener('resize', h.place); };
     S.onFrame(function (dt, t) { hallFrame(h, dt, t); });
@@ -517,17 +521,22 @@
     var lean = V.reduce ? 0 : Math.sin(t * 0.35) * 0.06; S.camera.position.x = lean; S.camera.lookAt(lean * 0.4, 2.2, 0);
     h.tum.forEach(function (m, i) { var on = h.lit[i], v = on ? Math.max(0, Math.min(1, (t - on) * 5)) : 0; m.material.emissiveIntensity = v * 1.4; h.halo[i].material.opacity = v * 0.9; });
     h.lamps.forEach(function (g, i) { var fl = g.userData.flame; if (fl) { var f = V.reduce ? 1 : 1 + Math.sin(t * 13 + i * 2) * 0.06 + Math.sin(t * 7.3 + i) * 0.05; fl.scale.set(0.16 * f, 0.3 * (2 - f), 1); } });
-    if (k) { var age = t - k.t, fly = V.reduce ? 0.01 : 0.4, from = hallScreen(h, V.w * (wide() ? 0.86 : 0.5), wide() ? V.h * 0.55 : V.h * 0.86);
-      var to = { x: h.cx - h.r * 0.98, y: h.cy + h.r * 0.05 }, p = Math.min(1, age / fly), e = 1 - Math.pow(1 - p, 3);
-      key.visible = true; key.position.set(from.x + (to.x - from.x) * e, from.y + (to.y - from.y) * e + Math.sin(Math.PI * e) * h.r * 0.5, 0.35 + (1 - e) * 1.2); key.rotation.set(0, 0, 0);
-      if (k.ok) { if (age > fly) key.rotation.x = Math.min(1, (age - fly) / 0.22) * Math.PI / 2; if (age > 1.0) key.visible = false; }
-      else { var back = age > 0.5 ? Math.min(1, (age - 0.5) / 0.45) : 0; key.rotation.z = Math.sin(age * 40) * 0.12 * (1 - back) + back * 0.7; key.position.y -= back * h.r * 0.6; key.position.x += back * h.r * 0.3; if (age > 1.0) key.visible = false; }
+    if (k) { var age = t - k.t, fly = V.reduce ? 0.01 : 0.42, from = hallScreen(h, V.w * (wide() ? 0.86 : 0.5), wide() ? V.h * 0.55 : V.h * 0.86);
+      /* the key flies from the tiles, tip first, and goes INTO the keyhole at a slant (so its bow faces the boy), then turns a clear quarter turn */
+      var ks = h.r * 0.95, yaw = Math.PI / 2 + 0.6, dx = Math.cos(yaw), dz = -Math.sin(yaw), deep = k.ok ? 0.5 : 0.8, hz = h.r * 0.11;
+      var to = { x: h.cx - dx * deep * ks, y: h.cy + h.r * 0.05, z: hz - dz * deep * ks }, p = Math.min(1, age / fly), e = 1 - Math.pow(1 - p, 3);
+      key.visible = true; key.rotation.order = 'YXZ';
+      key.position.set(from.x + (to.x - from.x) * e, from.y + (to.y - from.y) * e + Math.sin(Math.PI * e) * h.r * 0.45, to.z + (1 - e) * 1.4);
+      key.rotation.set(0, Math.PI + (yaw - Math.PI) * e, 0);
+      if (k.ok) { if (age > fly) key.rotation.x = Math.min(1, (age - fly) / 0.18) * Math.PI / 2; if (age > 1.05) key.visible = false; }
+      else { var back = age > fly + 0.45 ? Math.min(1, (age - fly - 0.45) / 0.45) : 0; if (age > fly) key.rotation.x = Math.sin((age - fly) * 38) * 0.35 * (1 - back);
+        key.position.x += back * h.r * 0.9; key.position.y -= back * h.r * 0.5; key.position.z += back * 0.6; if (age > fly + 0.95) key.visible = false; }
       if (k.plate) { k.plate.position.copy(key.position); k.plate.position.y -= h.r * 0.3; k.plate.position.x += h.r * 0.2; k.plate.position.z += 0.3; var pv = key.visible && h.open < 0; k.plate.visible = pv; k.plate.material.opacity = pv ? 1 : 0; }
-      if (age > 1.1) { dropPlate(h, k); h.key = null; } }
+      if (age > 1.5) { dropPlate(h, k); h.key = null; } }
     if (h.open >= 0 && h.key) dropPlate(h, h.key);   /* the door swings: the word plate steps aside first */
     if (h.open >= 0) { var oa = Math.min(1, (t - h.open) / (V.reduce ? 0.01 : 1.1)), eo = 1 - Math.pow(1 - oa, 3);
-      h.hinge.rotation.y = V.reduce ? 0 : -eo * 1.35; h.light.material.opacity = eo; if (V.reduce) h.door.visible = oa < 1; }
-    else { h.hinge.rotation.y = 0; h.light.material.opacity = 0; h.door.visible = true; }
+      h.hinge.rotation.y = V.reduce ? 0 : -eo * 1.35; h.light.material.opacity = eo; h.pl.intensity = eo * 6; if (V.reduce) h.door.visible = oa < 1; }
+    else { h.hinge.rotation.y = 0; h.light.material.opacity = 0; h.pl.intensity = 0; h.door.visible = true; }
     var pos = h.pts.geometry.attributes.position, alive = 0;
     h.sp = h.sp.filter(function (p) { p.life -= dt; return p.life > 0; });
     for (var i = 0; i < 60; i++) { var p = h.sp[i]; if (p) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy -= 3 * dt; pos.setXYZ(i, p.x, p.y, 0.5); alive++; } else pos.setXYZ(i, 0, -50, 0); }
