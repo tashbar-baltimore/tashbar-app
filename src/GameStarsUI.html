@@ -161,8 +161,10 @@
     (V.proc || []).concat(V.roof || []).forEach(function (o) { o.visible = false; }); }
   function glowCanvas(n, rgb, core) { var c = document.createElement('canvas'); c.width = c.height = n; var x = c.getContext('2d'), g = x.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2);
     g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(core || 0.12, 'rgba(' + rgb + ',0.95)'); g.addColorStop(0.4, 'rgba(' + rgb + ',0.28)'); g.addColorStop(1, 'rgba(' + rgb + ',0)'); x.fillStyle = g; x.fillRect(0, 0, n, n); return c; }
-  function ringCanvas() { var c = document.createElement('canvas'); c.width = c.height = 128; var x = c.getContext('2d'); x.strokeStyle = 'rgba(255,214,110,0.95)'; x.lineWidth = 7; x.beginPath(); x.arc(64, 64, 52, 0, 7); x.stroke();
-    x.strokeStyle = 'rgba(255,240,190,0.5)'; x.lineWidth = 16; x.beginPath(); x.arc(64, 64, 52, 0, 7); x.stroke(); return c; }
+  function ringCanvas() { var c = document.createElement('canvas'); c.width = c.height = 128; var x = c.getContext('2d'); var hg = x.createRadialGradient(64, 64, 30, 64, 64, 62); hg.addColorStop(0, 'rgba(255,214,120,0)'); hg.addColorStop(0.6, 'rgba(255,214,120,0.32)'); hg.addColorStop(1, 'rgba(255,214,120,0)'); x.fillStyle = hg; x.fillRect(0, 0, 128, 128);
+    x.strokeStyle = 'rgba(255,224,150,0.85)'; x.lineWidth = 2.5; x.beginPath(); x.arc(64, 64, 46, 0, 7); x.stroke();
+    [0, 1, 2, 3].forEach(function (i) { var a = i * Math.PI / 2, gx = 64 + Math.cos(a) * 56, gy = 64 + Math.sin(a) * 56, gl = x.createRadialGradient(gx, gy, 0, gx, gy, 7); gl.addColorStop(0, 'rgba(255,248,220,1)'); gl.addColorStop(1, 'rgba(255,220,140,0)'); x.fillStyle = gl; x.beginPath(); x.arc(gx, gy, 7, 0, 7); x.fill(); });   /* review 15: a soft gold halo with four glints, not a donut */
+    return c; }
   /* a name in the sky: one or two lines, light ink on a soft dark pill (he) uses the Hebrew face, right to left */
   function labelCanvas(text, o) { o = o || {}; var c = document.createElement('canvas'), x = c.getContext('2d'), fs = 64, face = o.he ? "'Noto Serif Hebrew','Frank Ruhl Libre',serif" : o.plain ? "'Cormorant Garamond','Palatino Linotype','Noto Serif',Georgia,serif" : "'Fredoka','Noto Serif Hebrew','Trebuchet MS',sans-serif", f = '700 ' + fs + 'px ' + face;
     var lines = o.wrap && text.length > 9 && text.indexOf(' ') > 0 ? (function () { var w = text.split(' '), best = null; for (var i = 1; i < w.length; i++) { var a = w.slice(0, i).join(' '), b = w.slice(i).join(' '), m = Math.max(a.length, b.length); if (!best || m < best[2]) best = [a, b, m]; } return [best[0], best[1]]; })() : [text];
@@ -579,7 +581,7 @@
   function spark(s0) {   /* review 12: a right answer sends a gold spark from the star he lit down to the travellers' lantern */
     if (!V || !s0 || (V.api && V.api.reduce)) return; var p = scr(s0.az, s0.alt); if (!p) return;
     var e = document.createElement('span'), tx = (V.stripLX || 80) - p[0], ty = innerHeight - stripH() * 0.55 - p[1];
-    e.setAttribute('aria-hidden', 'true'); e.style.cssText = 'position:fixed;left:' + Math.round(p[0] - 13) + 'px;top:' + Math.round(p[1] - 13) + 'px;width:26px;height:26px;border-radius:50%;pointer-events:none;z-index:2147483000;background:radial-gradient(circle,#fff8dc 0,#ffd27a 35%,rgba(255,180,60,0) 70%);transition:transform .7s cubic-bezier(.5,0,.8,.6),opacity .7s ease-in;opacity:1';
+    e.setAttribute('aria-hidden', 'true'); e.style.cssText = 'position:fixed;left:' + Math.round(p[0] - 17) + 'px;top:' + Math.round(p[1] - 17) + 'px;width:34px;height:34px;border-radius:50%;pointer-events:none;z-index:2147483000;background:radial-gradient(circle,#fffbe8 0,#ffd27a 38%,rgba(255,180,60,0) 72%);box-shadow:0 0 22px 8px rgba(255,200,90,.45);transition:transform .7s cubic-bezier(.5,0,.8,.6),opacity .7s ease-in;opacity:1';
     document.body.appendChild(e); requestAnimationFrame(function () { requestAnimationFrame(function () { e.style.transform = 'translate(' + Math.round(tx) + 'px,' + Math.round(ty) + 'px) scale(.55)'; e.style.opacity = '0.25'; }); });
     setTimeout(function () { if (e.parentNode) e.parentNode.removeChild(e); }, 800);
   }
