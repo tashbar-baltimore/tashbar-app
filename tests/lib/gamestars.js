@@ -64,7 +64,7 @@ function server() {
   }));
   /* root, tail and flip finds and counts: exactly the words whose aim in the game puts them there */
   const AIMS = {}; L.forEach(l => l.items.forEach(d => { if (d[0] === 'aim') (AIMS[strip(d[1])] = AIMS[strip(d[1])] || {})[d[3]] = d[2]; }));
-  const BYQ = [[/them tail/, 'tails', 'them or their'], [/hook tail/, 'tails', 'his or its'], [/dotted ה tail/, 'tails', 'her or its'], [/the say root/, 'roots', 'say'], [/the call root/, 'roots', 'call'], [/the create root/, 'roots', 'create'], [/the flip/, 'times', 'it happened'], [/the my tail/, 'tails', 'my'], [/the our tail/, 'tails', 'our'], [/means "your, all of you"/, 'tails', 'your (all of you)'],
+  const BYQ = [[/tail that means them/, 'tails', 'them or their'], [/hook tail/, 'tails', 'his or its'], [/dotted ה tail/, 'tails', 'her or its'], [/the say root/, 'roots', 'say'], [/the call root/, 'roots', 'call'], [/the create root/, 'roots', 'create'], [/the flip/, 'times', 'it happened'], [/the my tail/, 'tails', 'my'], [/the our tail/, 'tails', 'our'], [/means "your, all of you"/, 'tails', 'your (all of you)'],
     [/I-did ending/, 'doers', 'I did'], [/we-did ending/, 'doers', 'we did'], [/say he or it will/, 'doers', 'he or it will'], [/say I will/, 'doers', 'I will'], [/road to Charan/, 'road', null]];
   L.forEach(l => l.items.forEach(d => {
     if (d[0] !== 'find' && d[0] !== 'count') return;

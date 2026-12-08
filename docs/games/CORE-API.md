@@ -56,6 +56,7 @@ TLGAME.register({
   /* input: the core draws a number pad; input: 'choices' draws 2-4 big key tiles instead (G-E1W, 2026-12-03): choices(item) gives the words
      (the right one is always kept on the ring), a tap or the keys 1-4 is the answer, a miss says "You picked ..." and marks the right tile */
   input: 'choices', choices: function (item) { return ['were', 'where', 'wear']; },
+  sameAs: function (d, prevD) { return d[1] === prevD[1]; },   /* optional (G-K2, 2026-12-08): true when this item would feel like the last one again (the same word as an aim, then a recall); the core then tries another */
   label: function (choice, item) { return choice.split('|').join(' → '); },   /* optional (G-K2, 2026-12-03): the words on a key when the answer string is not what he should read */
   keys: 'big',                                    /* optional (G-K2): the choice keys at the B4 size, 48 px (40 px on a phone); the check tests/lib/gamecheck.js measures the keys of a choices game */
   /* or input: 'world' (G-K2): the world IS the answer (aim at a star and tap it); the core draws no keys. The world answers with api.pick(value)

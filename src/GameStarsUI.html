@@ -116,10 +116,11 @@
   function why(it) {
     var d = it.d || [], k = d[0], a = String(it.a), P = parts(a), F = P ? famOf(P.base) : null;
     if (k === 'aim' || k === 'recall' || k === 'lit' || k === 'front') {
-      var pre = P && P.pre.length ? P.pre.map(function (p) { return '<b>' + esc(p) + '</b>'; }).join(' + ') + ' + ' : '';
+      var pre = P && P.pre.length ? P.pre.map(function (p) { return '<b>' + esc(p) + '</b>'; }).join(' and ') + ' + ' : '';
       var hid = k === 'front' && d[3] !== 'ה' && /(^| )the /.test(a) ? '<p>The vowel under <b>' + esc(d[3]) + '</b> hides a ה: it means <b>the</b>.</p>' : '';
       var ord = P && P.pre.length && (k === 'front' || k === 'lit') ? '<p>Front letter first: tap <b>' + esc(P.pre.join(', then ')) + '</b>, then <b>' + esc(P.base) + '</b>.</p>' : '';   /* review 4: the order rule */
-      return '<div class="gs-why"><p>It means <b>' + esc(a) + '</b>.</p>' + hid + ord + '<p>' + pre + '<b>' + esc(P ? P.base : a) + '</b> lives in <b>' + esc(F ? F.name : '') + '</b>.</p></div>';
+      var frN = P && P.pre.length ? ((famOf(P.pre[0]) || {}).name || 'Front letters') : '';   /* review 5: each piece in its own family (and is never in Day 1) */
+      return '<div class="gs-why"><p>It means <b>' + esc(a) + '</b>.</p>' + hid + ord + '<p><b>' + esc(P ? P.base : a) + '</b> lives in <b>' + esc(F ? F.name : '') + '</b>' + (frN ? '; ' + pre.replace(/ \+ $/, '') + ' ' + (P.pre.length > 1 ? 'live' : 'lives') + ' in <b>' + esc(frN) + '</b>' : '') + '.</p></div>';
     }
     if (k === 'trace') return '<div class="gs-why"><p>In order: <b>' + esc(a.split('|').join(' → ')) + '</b></p></div>';
     if (k === 'find') { var w0 = words(d); return '<div class="gs-why"><p>These fit: <b class="gs-he gs-small" lang="he" dir="rtl">' + esc(a.split(',').map(function (i) { return w0[Number(i) - 1] || ''; }).join('  ·  ')) + '</b></p></div>'; }
@@ -132,7 +133,7 @@
     if (k === 'trace') return 'The order is ' + a.split('|').join(', then ') + '.';
     if (k === 'find') return 'Look again at each word.';
     if (k === 'count') return a === '1' ? 'Only 1 word fits.' : a === '0' ? 'None of them fit.' : a + ' words fit.';
-    return 'It means ' + a + '.' + (F ? ' ' + (P.base) + ' lives in ' + F.name + '.' : '');
+    return 'It means ' + a + '.' + (F ? ' ' + (P.base) + ' lives in ' + F.name + '.' : '') + (P && P.pre.length && famOf(P.pre[0]) ? ' ' + P.pre.join(' and ') + (P.pre.length > 1 ? ' live' : ' lives') + ' in ' + famOf(P.pre[0]).name + '.' : '');
   }
   function howTo(it) {
     var d = it.d || [], k = d[0];
@@ -591,6 +592,7 @@
     input: 'world', still: true, label: label,
     answer: function (lv, d) { return d && d[2] != null ? String(d[2]) : ''; },
     show: show, why: why, missSay: missSay, howTo: howTo,
+    sameAs: function (d, p) { return !!(d && p && (d[1] === p[1] || (d[2] === p[2] && d[0] !== 'count'))); },   /* review 5: never the same word (or the same meaning) twice in a row */
     words: { level: 'night', Level: 'Night', levels: 'nights', unit: 'star', units: 'stars', Units: 'Stars', item: 'word', trail: 'star chart', build: 'Light', builds: 'lights', built: 'lit',
       crossed: 'The travellers reached the gate!', higher: 'A new part of the sky!', rule: 'Each word you know lights a star. Light 20 stars to bring the travellers to the gate.', picked: 'You picked' },
     mapTop: function (v) { MAPDONE = {}; (v && v.levels || []).forEach(function (l) { if (l.state === 'mastered' || l.state === 'built' || l.state === 'placed') MAPDONE[l.id] = 1; });   /* review 2 (B8): the chart fills in, night by night */
