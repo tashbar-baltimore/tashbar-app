@@ -14,7 +14,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   /* .01 POW + W-W-W (W.4.3a, W.4.5): plan a story before writing it. Shmuel's siddur, lost on the school bus. */
   L('WRIT.ESSAY.L05.01', {
     band: 'E45', style: 'workshop', pic: '📝',
-    today: 'Plan a story with POW and the W-W-W questions',
+    today: 'I can plan a story with POW and the W-W-W questions',
     why: 'A story you plan first is a story people want to hear.',
     hook: { kind: 'predict', pic: '🚌', m: { type: 'photo', id: 'writ-essay-siddur-bus', file: 'writ-essay-siddur-bus.webp', w: 1100, h: 620, alt: 'A worried boy kneels in the aisle of a school bus and looks under a seat for his siddur' },
       t: 'Shmuel lost his siddur on the bus. He wants to write about it.',
@@ -27,11 +27,11 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           say: 'Match each POW step to what Shmuel does.',
           how: ['First he chooses what the story is about.', 'Then he gets ready. Last he writes.'] } },
       { t: '*W-W-W* notes answer: Who? When? Where? What does he want? What happens? How does it end? How does he feel?',
-        act: { type: 'storymap', q: 'Shmuel\'s notes',
+        act: { type: 'storymap', q: 'Where does each of Shmuel\'s notes go?',
           slots: ['Who, when, where', 'What happens', 'How it ends', 'How he feels'],
           cards: ['Shmuel, bus, Monday', 'it slid under a seat', 'the driver finds it', 'worried, then glad'],
           say: 'Put each of Shmuel\'s notes in its box.',
-          how: ['Read the box name. Find the note that answers it.', 'Feelings go in How he feels.'] } }
+          how: ['Read the box name. Find the note that answers it.', 'Feelings go in the box "How he feels".'] } }
     ],
     play: [
       { type: 'timeline', q: 'Binyamin\'s sukkah story notes got mixed up. Put each note on its part of the story.',
@@ -45,28 +45,28 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         keys: [{ w: ['lost', 'lose', 'losing', 'missing', 'left', 'dropped', 'forgot', 'find', 'looked', 'search', 'searched', 'gone', 'misplaced', 'disappeared', 'vanished', 'fell', 'blew', 'blown', 'flew', 'rolled', 'slid', 'broke', 'away', 'stolen', 'took', 'taken'], neg: false, tip: 'Tell what you lost, or where.' }, { w: ['worried', 'scared', 'sad', 'upset', 'nervous', 'afraid', 'felt', 'feel', 'feeling', 'frightened', 'unhappy', 'happy', 'glad', 'proud', 'relieved', 'cried', 'cry', 'tears', 'heart', 'panic', 'panicked', 'shocked', 'surprised', 'calm', 'excited', 'thankful', 'grateful', 'terrible', 'awful', 'lonely', 'shaking', 'gasped', 'miserable', 'hurt', 'stomach', 'worry', 'anxious', 'devastated', 'heartbroken', 'upset', 'mad', 'angry', 'embarrassed', 'confused', 'frantic', 'thrilled', 'joyful', 'disappointed'], neg: false, tip: 'Say more: how did you feel?' }],
         caps: true, min: 6, max: 24, model: 'I lost my tefillin bag at shul, and I felt scared.',
         say: 'Write the first line of your own lost-something story.',
-        how: ['Who, where: I lost my ... at ...', 'Add a feeling: and I felt ...'] },
+        how: ['Tell what and where, like "I lost my hat at the park".', 'Add a feeling, like "and I felt worried".'] },
       { type: 'edit', mode: 'weak', q: 'Two feeling words in Tzvi\'s story say too little. Fix them.',
         t: 'A gust blew Tzvi\'s kite into a tree. Tzvi felt bad. His brother poked it free. Tzvi felt good.',
         fix: [{ at: 'bad.', to: 'worried.', ok: ['upset.'], o: ['nice.', 'fine.'], hint: 'Think: how do you feel when your kite is stuck?' },
           { at: 'good.', to: 'relieved.', ok: ['thankful.'], o: ['bad.', 'okay.'], hint: 'Think: how do you feel when the worry is over?' }],
         say: 'Tap each weak feeling word. Swap in one that says more.',
-        how: ['Bad and good tell little. Which feeling exactly?', 'Like this: "I felt bad" becomes "I felt embarrassed".'],
+        how: ['"Bad" and "good" tell little. Which feeling is it, exactly?', 'Like this: "I felt bad" becomes "I felt embarrassed".'],
         why: { q: 'Why is "worried" better than "bad"?', o: ['It tells exactly how Tzvi felt', 'It is longer', 'It rhymes with kite'], a: 'It tells exactly how Tzvi felt' } }
     ],
-    done: 'Lost something? Your story starts with W-W-W notes.'
+    done: 'Your next story: plan it first with POW and W-W-W notes.'
   });
 
   /* .02 POW + TREE (W.4.1a-d): plan an opinion piece. Our class needs a bike rack. */
   L('WRIT.ESSAY.L05.02', {
     band: 'E45', style: 'build', pic: '🚲',
-    today: 'Plan an opinion with POW and TREE',
+    today: 'I can plan an opinion piece with POW and TREE',
     why: 'Want something changed? Reasons and facts help people say yes.',
     hook: { kind: 'puzzle', pic: '✉️', m: { type: 'photo', id: 'writ-essay-bike-rack', file: 'writ-essay-bike-rack.webp', w: 1100, h: 620, alt: 'Two boys look at a messy pile of bicycles on the grass beside the school; one holds a folded note' },
       t: 'Note A: "We want a bike rack." Note B: "We need a bike rack. Two bikes broke this week."',
       q: 'Which note will the menahel say yes to?',
       o: ['Note A', 'Note B'],
-      pay: 'Note B! It gives a *reason* and a *fact*. TREE helps.' },
+      pay: 'Note B! It gives a *reason* and a *fact*. TREE helps you plan one.' },
     learn: [
       { t: '*TREE*: Topic sentence, Reasons, Explain, Ending. Reasons tell why.',
         act: { type: 'organizer', shape: 'web', center: 'Our class needs a bike rack.', hub: 'Topic sentence', slots: ['Reason', 'Reason', 'Reason'],
@@ -74,10 +74,10 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           say: 'Put each reason around Yehuda\'s topic sentence.',
           how: ['Ask: does it tell why the class needs a rack?', 'One card is only about Yehuda.'] } },
       { t: '*Explain* each reason with a fact that proves it.',
-        act: { type: 'match', q: 'Yehuda\'s reasons and facts',
+        act: { type: 'match', q: 'Which fact proves each of Yehuda\'s reasons?',
           pairs: [['Bikes get broken.', 'Two were stepped on this week.'], ['Bikes block the door.', 'Rebbi tripped on Tuesday morning.'], ['Boys could ride more.', 'Six more boys asked to start.']],
           say: 'Match each reason to the fact that explains it.',
-          how: ['A fact can be checked: a number, a day.', 'Which fact proves that reason?'] } }
+          how: ['A fact can be checked, like a number or a day.', 'Which fact proves that reason?'] } }
     ],
     play: [
       { type: 'storymap', q: 'Chaim\'s plan: the shul needs a second water fountain.',
@@ -91,7 +91,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         traps: [{ w: ['not need', 'do not need', 'dont need', 'no need'], tip: 'Yehuda thinks the class DOES need one.' }, { w: ['I have', 'my bike', 'coat', 'coats', 'broken', 'stepped', 'block'], tip: 'An ending gives the opinion again, not a reason.' }],
         caps: true, min: 5, max: 24, model: 'For all these reasons, our class needs a bike rack.',
         say: 'Write an ending for Yehuda\'s piece.',
-        how: ['The ending says the opinion again.', 'Try For all these reasons ...'] },
+        how: ['The ending says the opinion again.', 'Try starting with "For all these reasons".'] },
       { type: 'evidence', q: 'Yehuda\'s middle part. One line does not help his opinion.',
         p: ['Bikes get broken on the grass.', 'Two bikes were stepped on this week.', 'My bike has a bell.', 'A rack would keep them safe.'], a: 2,
         say: 'Tap the line that does not help Yehuda\'s opinion.',
@@ -104,7 +104,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   /* .03 TIDE (W.4.2a-e): plan an information piece. How the eruv gets checked every week. */
   L('WRIT.ESSAY.L05.03', {
     band: 'E45', style: 'discover', pic: '🧵',
-    today: 'Plan an information piece with TIDE',
+    today: 'I can plan an information piece with TIDE',
     why: 'A report with a plan teaches the reader step by step.',
     hook: { kind: 'mystery', pic: '🧵', m: { type: 'photo', id: 'writ-essay-eruv-check', file: 'writ-essay-eruv-check.webp', w: 1100, h: 620, alt: 'Two men with a clipboard walk down a street looking up at the eruv wire; a boy walks with them, pointing up' },
       t: 'Every Friday, the shul says the eruv is up.',
@@ -115,7 +115,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         act: { type: 'sort', q: 'Natan\'s notes about the eruv', bins: ['Important idea', 'Detail'],
           cards: [['The eruv is checked each week.', 0], ['A checker drives along the whole line.', 1], ['Breaks get fixed fast.', 0], ['A torn wire is tied the same day.', 1]],
           say: 'Sort Natan\'s notes: important idea or detail.',
-          how: ['A big part of the job: important idea.', 'More about one part: detail.'] } },
+          how: ['Is it a big part of the job? It is an important idea.', 'Does it tell more about one part? It is a detail.'] } },
       { t: '*TIDE*: Topic sentence, Important ideas, Details, Ending.',
         m: { type: 'tiles', w: ['T: topic sentence', 'I: important ideas', 'D: details', 'E: ending'], hi: [0] } }
     ],
@@ -127,7 +127,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         caps: true, min: 4, max: 24, model: 'A torn wire gets tied up again.',
         say: 'Write one detail about fixing breaks.',
         how: ['Pick one note.', 'Turn it into a sentence.'] },
-      { type: 'storymap', q: 'Natan builds his whole plan.',
+      { type: 'storymap', q: 'Natan builds his whole plan. Which note goes in each box?',
         slots: ['Topic sentence', 'Important idea', 'Detail', 'Ending'], cards: ['Every week, the eruv is checked.', 'The weekly check', 'A checker drives the whole line.', 'So everyone can carry things on Shabbos.'], extra: ['A torn wire is tied.'],
         say: 'Build Natan\'s TIDE plan in order.',
         how: ['The topic sentence tells what the piece is about.', 'The detail must fit the important idea above it.'],
@@ -144,7 +144,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   /* .04 Group it (W.4.2a): sort facts into named groups, one group for each paragraph. A letter's trip, Akiva's report. */
   L('WRIT.ESSAY.L05.04', {
     band: 'E45', style: 'case', pic: '🗂️',
-    today: 'Sort facts into groups, one group for each paragraph',
+    today: 'I can sort facts into groups, one group for each paragraph',
     why: 'Groups let a reader learn one part at a time.',
     hook: { kind: 'oddone', pic: '✉️', m: { type: 'photo', id: 'writ-essay-post-office-sort', file: 'writ-essay-post-office-sort.webp', w: 1100, h: 620, alt: 'A postal worker sorts envelopes into wooden cubbies while boys on a class visit watch with a notebook' },
       t: 'Akiva\'s notes about a letter\'s trip got mixed up.',
@@ -156,7 +156,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         m: { type: 'tiles', w: ['one part', 'one group', 'one paragraph'], hi: [1] } },
       { who: { q: 'Akiva needs a name for his truck facts. Who named the group well?',
         o: [['Hillel', 'Mail'], ['Eli', 'On the Truck']], a: 1,
-        why: 'Eli\'s name fits one part. *Mail* names the whole report: too big.' } }
+        why: 'Eli\'s name fits one part. *Mail* names the whole report, so it is too big.' } }
     ],
     play: [
       { type: 'timeline', q: 'Akiva\'s facts about a letter\'s trip are in a jumble. Put each fact on its group, in trip order.',
@@ -164,15 +164,15 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         events: [['Machines read each address.', 0], ['Workers sort letters by street.', 0], ['The carrier loads the truck.', 1], ['The truck drives the same route.', 1], ['It stops on every block.', 1], ['The carrier fills each mailbox.', 2], ['He rings the bell for a big box.', 2], ['A machine stamps the date on each letter.', 0]],
         say: 'Put each fact on its group, from mailing to reading.',
         how: ['Ask: where does this fact happen?', 'Like this: "loads the truck" happens on the truck.'],
-        why: { q: 'Why does "rings the bell" go At the Door?', o: ['It happens at Zeidy\'s house', 'It is the shortest fact', 'It is about machines'], a: 'It happens at Zeidy\'s house' } },
+        why: { q: 'Why does "rings the bell" go in "At the Door"?', o: ['It happens at Zeidy\'s house', 'It is the shortest fact', 'It is about machines'], a: 'It happens at Zeidy\'s house' } },
       { type: 'write', q: 'Akiva found one more group. Read the facts. Write a short name for the group.', what: 'group name', sentence: false,
         p: ['Moishy writes to his Zeidy.', 'He folds the letter into an envelope.', 'He adds the address and a stamp.'],
-        keys: [{ w: ['writing', 'write', 'writes', 'ready', 'address', 'addressing', 'stamp', 'stamps', 'stamping', 'envelope', 'envelopes', 'folding', 'fold', 'before', 'home', 'preparing', 'prepare', 'packing', 'desk', 'making', 'start', 'starting', 'getting'], neg: false, tip: 'Name this part only: what happens before the post office? Mail alone is too big.' }],
+        keys: [{ w: ['writing', 'write', 'writes', 'ready', 'address', 'addressing', 'stamp', 'stamps', 'stamping', 'envelope', 'envelopes', 'folding', 'fold', 'before', 'home', 'preparing', 'prepare', 'packing', 'desk', 'making', 'start', 'starting', 'getting'], neg: false, tip: 'Name this part only: what happens before the post office? "Mail" alone is too big.' }],
         traps: [{ w: ['trip', 'journey'], tip: 'Too big: that names the whole trip. Name only this part.' }],
         caps: false, min: 1, max: 5, model: 'Getting It Ready',
         say: 'Name Moishy\'s group in a few words.',
         how: ['What are all three facts about?', 'Not too big: not the whole trip. Like this: "Baking the Challah", not "Challah".'] },
-      { type: 'storymap', q: 'Build Akiva\'s At the Door paragraph. One fact is from another group.',
+      { type: 'storymap', q: 'Build Akiva\'s "At the Door" paragraph. One fact is from another group.',
         slots: ['Sentence 1', 'Sentence 2', 'Sentence 3'], cards: ['The carrier walks up the path.', 'He slides the letters into the box.', 'Then he waves to Zeidy.'], extra: ['A clerk stacks the letter bins.'],
         say: 'Build the paragraph with only door facts.',
         how: ['Every fact here happens at the door.', 'Leave out the fact from another group.'],
@@ -184,7 +184,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   /* .05 Headings help (W.4.2a): a heading over each paragraph, a picture with a caption. Akiva's report goes on the school newsletter page. */
   L('WRIT.ESSAY.L05.05', {
     band: 'E45', style: 'mission', pic: '📰',
-    today: 'Add headings, and a picture with a caption',
+    today: 'I can add headings, and a picture with a caption',
     why: 'Headings and captions help a reader find things fast.',
     hook: { kind: 'challenge', pic: '🕎',
       t: 'Yaakov wrote a whole page about the shul Chanukah party.',
@@ -192,7 +192,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       pay: 'A *heading* on top of each part! Readers find it fast.' },
     learn: [
       { t: 'A *heading* names what one paragraph is about. Keep it short.',
-        act: { type: 'match', q: 'Yaakov\'s three paragraphs',
+        act: { type: 'match', q: 'Which heading fits each of Yaakov\'s paragraphs?',
           pairs: [['The rav says the brachos. The flames glow.', 'The Menorah'], ['Men fry potato pancakes in big pans.', 'In the Kitchen'], ['Boys spin dreidels for nuts.', 'Games']],
           say: 'Match each paragraph to its heading.',
           how: ['Read the paragraph. What is it all about?', 'The heading says that in a few words.'] } },
@@ -209,7 +209,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         how: ['What is every line about?', 'Say it in five words or fewer. Like this: "Feeding the Ducks".'] },
       { type: 'organizer', shape: 'page', img: '🥔', q: 'Build the kitchen part of Yaakov\'s page. The picture shows potatoes.',
         cards: ['In the Kitchen', 'Potatoes wait to be grated.', 'The men fried 300 latkes.'], extra: ['Yum!', 'Games'],
-        tell: { 'Yum!': 'Yum tells nothing about the picture.', 'Games': 'That heading names a different part.' },
+        tell: { 'Yum!': '"Yum!" tells nothing about the picture.', 'Games': 'That heading names a different part.' },
         say: 'Put the heading, caption and fact in their boxes.',
         how: ['The heading names the whole part.', 'The caption tells what is in the picture.'],
         why: { q: 'Why does the heading go on top?', o: ['A reader sees what the part is about first', 'It is the longest card', 'It tells about the picture'], a: 'A reader sees what the part is about first' } },
@@ -228,19 +228,19 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   /* .06 Revise with ARMS (W.4.5): Add, Remove, Move, Substitute, for meaning. Reuven's report: how a guide dog is trained. */
   L('WRIT.ESSAY.L05.06', {
     band: 'E45', style: 'story', pic: '🦮',
-    today: 'Revise for meaning with ARMS',
+    today: 'I can revise for meaning with ARMS',
     why: 'Revising makes your writing say what you mean.',
     hook: { kind: 'whatswrong', pic: '🦮', m: { type: 'photo', id: 'writ-essay-guide-dog', file: 'writ-essay-guide-dog.webp', w: 1100, h: 620, alt: 'A guide dog in a harness stops at the curb with its owner; a boy with a notebook watches from a few steps back' },
       t: 'Reuven says, "I revised my guide dog report! I fixed two spellings."',
-      q: 'What is wrong?',
+      q: 'What is wrong with what Reuven says?',
       o: ['Spelling is editing, not revising', 'Nothing, he is done'],
       pay: '*Revising* makes the meaning better. Writers use *ARMS*.' },
     learn: [
       { t: '*ARMS*: Add, Remove, Move, Substitute. Each fixes the meaning.',
-        m: { type: 'tiles', w: ['A: Add what is missing', 'R: Remove what wanders', 'M: Move what is out of place', 'S: Substitute a weak word'], hi: [0] } },
+        m: { type: 'tiles', w: ['A: Add what is missing', 'R: Remove what is off topic', 'M: Move what is out of place', 'S: Substitute a weak word'], hi: [0] } },
       { who: { q: 'Reuven wrote: "The puppy learns stuff." Who revised it?',
         o: [['Shimon', 'The puppy learns to stop at every curb.'], ['Yaakov', 'The puppy learns stuff!']], a: 0,
-        why: 'Shimon *substituted* clear words. Yaakov only edited the mark.' } }
+        why: 'Shimon *substituted* clear words. Yaakov only changed the end mark.' } }
     ],
     play: [
       { type: 'storymap', q: 'Shimon read Reuven\'s draft and found four problems. Which ARMS move fixes each?',
@@ -275,7 +275,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   /* .07 Edit with COPS (W.4.5, L.4.2): Capitals, Order of words, Punctuation, Spelling, in three rising levels. Reuven edits his report. */
   L('WRIT.ESSAY.L05.07', {
     band: 'E45', style: 'levels', pic: '✏️',
-    today: 'Edit with COPS after you revise',
+    today: 'I can edit with COPS after I revise',
     why: 'Clean writing lets the reader enjoy your facts.',
     hook: { kind: 'story', pic: '🚑',
       t: 'Yitzy revised his Hatzalah report. Tomorrow it goes in the class library.',
@@ -284,7 +284,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     learn: [
       { t: 'Revise first. Then *COPS* checks four things.',
         m: { type: 'organizer', shape: 'chain', join: 'then', slots: ['Step 1', 'Step 2', 'Step 3'], cards: ['Revise with ARMS', 'Edit with COPS', 'Hand it in'] },
-        act: { type: 'match', q: 'One mistake in each line of Yitzy\'s draft',
+        act: { type: 'match', q: 'Each line of Yitzy\'s draft has one mistake. Which COPS letter fixes it?',
           pairs: [['the radio beeps at night.', 'Capitals'], ['The members out rush.', 'Order of words'], ['Who answers the call', 'Punctuation'], ['The ambulanse is ready.', 'Spelling']],
           say: 'Match each line to the COPS letter that fixes it.',
           how: ['Check the first letter. Read it aloud.', 'Look at the end. Look at each word.'] } },
@@ -329,7 +329,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   HOW("WRIT.ESSAY.L05.02", {
     "Binyamin plans a piece: our class should start a chess club. His first note says: “I think every class needs a chess club.” Which TREE part is it?": "Ask: does this note tell what he thinks, why, a fact, or a wrap-up?\nNotes with \"I think\" or \"needs\" say what he thinks.\nLike this: \"Our class needs a bike rack.\" was the first part of Yehuda's TREE.",
     "Avrumi plans a piece: Glen Avenue needs a crosswalk by the shul. His reason: the street is too busy to cross safely. His next note: “cars pass the shul every minute.” Which TREE part is the next note?": "Ask: is the note a reason why, or something you can check that proves a reason?\nA number or a time you can count proves the reason.\nLike this: \"Two bikes were stepped on this week\" proved \"Bikes get broken\".",
-    "Yehuda plans a piece about a class library shelf. Put his notes in TREE order. Tap the tiles in order.": "TREE goes: what he thinks, why, a fact for the why, then say it again.\nFind the opinion note first. A note with So or For all these reasons goes last.\nLike this: Chaim's plan was fountain, long line, twelve boys, so add a fountain." });
+    "Yehuda plans a piece about a class library shelf. Put his notes in TREE order. Tap the tiles in order.": "TREE goes: what he thinks, why, a fact for the why, then say it again.\nFind the opinion note first. A note with \"So\" or \"For all these reasons\" goes last.\nLike this: Chaim's plan was fountain, long line, twelve boys, so add a fountain." });
   HOW("WRIT.ESSAY.L05.03", {
     "Binyamin plans a Gazette piece: how his family makes plov for Shabbos. His first note says: “My family makes plov for Shabbos in three steps.” Which TIDE part is it?": "Ask: does the note tell about the whole piece, one big part, one fact, or the wrap-up?\nA note that names the whole piece opens it.\nLike this: \"Every week, the eruv is checked.\" opened Natan's plan.",
     "Dovid plans a piece: how the class weather station works. One important idea is “the rain gauge.” His next note: “it filled to 2 inches last week.” Which TIDE part is the next note?": "A big part is named in a few words. A fact tells more about that part.\nIs \"filled to 2 inches\" a big part, or more about the rain gauge?\nLike this: \"A torn wire is tied the same day\" told more about fixing breaks.",
@@ -343,7 +343,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     "Avrumi draws his Abba, a sofer, writing a mezuzah with a feather quill. Under it he writes: “My Abba writes a mezuzah with a feather quill.” What kind of caption is it?": "Look at the picture: what is in it?\nRead the caption: does it name those same things?\nLike this: \"Potatoes wait to be grated\" under a picture of potatoes.",
     "Yehuda builds one part of his piece about Pesach cleaning in shul. Tap the parts in order, top to bottom.": "The part that names the whole section sits on top.\nThe picture comes next, and the line about the picture sits right under it.\nLike this: \"In the Kitchen\", then the potato picture, then its line." });
   HOW("WRIT.ESSAY.L05.06", {
-    "Dovid’s paragraph is about how a lighthouse helps ships at night. One sentence says: “My Zeidy likes fishing.” Which ARMS move fixes it?": "Ask: is this line about the topic, a lighthouse helping ships?\nA line that wanders off does not get fixed; it comes out.\nLike this: the line about his cousin's cat left Reuven's dog report.",
+    "Dovid’s paragraph is about how a lighthouse helps ships at night. One sentence says: “My Zeidy likes fishing.” Which ARMS move fixes it?": "Ask: is this line about the topic, a lighthouse helping ships?\nA line that wanders off the topic comes out.\nLike this: the line about his cousin's cat left Reuven's dog report.",
     "Binyamin writes: “The moon goes around the earth in some time.” “Some time” is weak. Which ARMS move swaps in “about 27 days”?": "Is a line missing, extra, out of place, or is one word weak?\nTrading a weak word for a clear one is one ARMS move. Which?\nLike this: Reuven traded \"thing\" for \"curb\".",
     "Tzvi Hirsch revises his paragraph about trains. Move his sentences into the order that makes sense. Tap the tiles in order.": "Start with the sentence that tells what the paragraph is about.\nThen follow the time words: First, Next. The wrap-up goes last.\nLike this: the family raised the puppy before it went to dog school." });
   HOW("WRIT.ESSAY.L05.07", {
