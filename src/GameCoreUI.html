@@ -28,7 +28,8 @@
      Every id is written out here so the site build ships its file (tools/art-use.js). */
   var GS_IDS = ['game-music-kingdom', 'game-music-play', 'game-music-boss', 'game-music-city', 'game-jingle-start', 'game-jingle-chapter', 'game-jingle-summit',
     'game-sfx-stone-1', 'game-sfx-stone-2', 'game-sfx-stone-3', 'game-sfx-step', 'game-sfx-wind', 'game-sfx-water', 'game-sfx-rise', 'game-sfx-sparkle',
-    'game-sfx-glide', 'game-sfx-crystal', 'game-sfx-fog', 'game-sfx-gate', 'game-sfx-soft-miss'];
+    'game-sfx-glide', 'game-sfx-crystal', 'game-sfx-fog', 'game-sfx-gate', 'game-sfx-soft-miss',
+    'game-sfx-lever', 'game-sfx-rails', 'game-sfx-couple', 'game-sfx-horn', 'game-sfx-carve', 'game-sfx-page', 'game-sfx-click'];
   var GS = { ctx: null, buf: {}, wait: {}, mus: null, musId: '', want: '', gain: 0.3, played: [] };   /* want: the loop this screen asks for (it starts when sound and music allow) */
   function gsOn() { try { return !K() || !K().sfxOn || K().sfxOn('done') !== false; } catch (e) { return true; } }
   function gsMusicOk() {
@@ -150,9 +151,10 @@
   function idxOf(id) { for (var i = 0; i < S.view.levels.length; i++) if (S.view.levels[i].id === id) return i; return -1; }
   function done(l) { return l && (l.state === 'mastered' || l.state === 'placed' || l.state === 'built'); }
   /* A GAME'S OWN WORDS (G-E1W, 2026-12-03): the core's screens name the game's things through w(); a game gives words: { level, Level, levels,
-     unit, units, Units, item, trail, build, builds, built, crossed, higher, rule, picked } (the defaults are The Sky Bridges' words) */
+     unit, units, Units, item, trail, build, builds, built, crossed, higher, rule, picked, test, Test, round } (the defaults are The Sky Bridges' words) */
   var WD = { level: 'bridge', Level: 'Bridge', levels: 'bridges', unit: 'stone', units: 'stones', Units: 'Stones', item: 'fact', trail: 'trail', build: 'Build', builds: 'builds', built: 'built',
-    crossed: 'Bridge crossed!', higher: 'The trail goes higher!', rule: 'Each right answer puts down a stone. 20 stones build the bridge.', picked: '' };
+    crossed: 'Bridge crossed!', higher: 'The trail goes higher!', rule: 'Each right answer puts down a stone. 20 stones build the bridge.', picked: '',
+    test: 'chapter test', Test: 'Chapter test', round: 'round' };
   function w(k) { var g = S && GAMES[S.id], o = g && g.words; return o && o[k] != null ? String(o[k]) : WD[k]; }
   function choicy() { var g = S && GAMES[S.id]; return !!(g && g.input === 'choices' && typeof g.choices === 'function'); }
   /* INPUTS (G-E4, 2026-12-03): a game may choose the answer input per item with inputFor(item): 'pad' (numbers), 'choices' (2-4 tiles),
@@ -201,15 +203,15 @@
     S.screen = 'map'; gsMusic(gsPick('map')); var v = S.view, g = GAMES[S.id], cur = lvOf(v.cur);
     var chs = (v.chapters || []).map(function (c) {
       var ls = v.levels.filter(function (l) { return l.ch === c.id; }), all = ls.length && ls.every(done), won = v.boss && v.boss[c.id];
-      return '<div class="tlg-ch"><b>' + esc(c.name) + '</b>' + (won ? ' ' + K().pill('prog', 'You passed the chapter test!') : '') + '<div class="tlg-stones">' +
+      return '<div class="tlg-ch"><b>' + esc(c.name) + '</b>' + (won ? ' ' + K().pill('prog', 'You passed the ' + w('test') + '!') : '') + '<div class="tlg-stones">' +
         ls.map(function (l) { var s0 = l.id === v.cur ? 'working' : l.state; return '<span class="tlg-st ' + esc(s0) + '">' + esc(l.name) + (l.best ? ' · best ' + (l.best / 1000).toFixed(1) + ' seconds' : '') + '</span>'; }).join('') + '</div>' +
-        (S.preview ? '<div class="tlg-acts">' + ls.map(function (l) { return K().quiet('Play: ' + l.name, 'data-tlg="old" data-lv="' + esc(l.id) + '"'); }).join('') + K().quiet('Chapter test: ' + c.name, 'data-tlg="boss" data-ch="' + esc(c.id) + '"') + '</div>' : '') +
-        (!S.preview && all && (!won || ls.some(function (l) { return l.state === 'placed' || l.state === 'built'; })) ? '<div class="tlg-acts">' + K().quiet('Chapter test: ' + c.name, 'data-tlg="boss" data-ch="' + esc(c.id) + '"') + '</div>' : '') + '</div>';
+        (S.preview ? '<div class="tlg-acts">' + ls.map(function (l) { return K().quiet('Play: ' + l.name, 'data-tlg="old" data-lv="' + esc(l.id) + '"'); }).join('') + K().quiet(w('Test') + ': ' + c.name, 'data-tlg="boss" data-ch="' + esc(c.id) + '"') + '</div>' : '') +
+        (!S.preview && all && (!won || ls.some(function (l) { return l.state === 'placed' || l.state === 'built'; })) ? '<div class="tlg-acts">' + K().quiet(w('Test') + ': ' + c.name, 'data-tlg="boss" data-ch="' + esc(c.id) + '"') + '</div>' : '') + '</div>';
     }).join('');
     var main = cur ? K().main(w('build') + ': ' + cur.name, 'data-tlg="play"') : '';
     var old = v.levels.filter(function (l) { return l.state === 'placed' || l.state === 'built'; })[0] || v.levels.filter(function (l) { return l.state === 'mastered'; }).sort(function (a, b) { return (b.best || 9e9) - (a.best || 9e9); })[0];   /* a placed or built bridge first (one more strong day masters it), else his slowest mastered one */
     var again = S.preview ? K().quiet('Try the placement check', 'data-tlg="replace"') : cur && cur.ch === ((v.chapters || [])[0] || {}).id && v.placed ? K().quiet('Find my ' + w('level') + ' again', 'data-tlg="replace"') : '';
-    var oldBtn = S.preview ? '' : old ? K().quiet('Practise an old ' + w('level') + ': ' + old.name, 'data-tlg="old" data-lv="' + esc(old.id) + '"') : '';
+    var oldBtn = S.preview ? '' : old ? K().quiet('Practice an old ' + w('level') + ': ' + old.name, 'data-tlg="old" data-lv="' + esc(old.id) + '"') : '';
     var mt = hook('mapTop', v), mtHtml = mt && typeof mt === 'object' ? mt.html || '' : mt || '', mtSay = mt && typeof mt === 'object' ? mt.say || '' : '';
     S.say = (mtSay ? mtSay + ' ' : '') + (cur ? 'Your next ' + w('level') + ' is ' + cur.name + '.' : 'You ' + w('built') + ' every ' + w('level') + '!');
     paint(top(g.name, moneyPill()) + '<div class="tlg-panel">' + (S.preview ? '<p class="tlg-prev"><b>Staff preview:</b> every ' + w('level') + ' and chapter test is open. Nothing is saved and no money is paid.</p>' : '') + mtHtml + (note ? '<p><b>' + esc(note) + '</b></p>' : '') +
@@ -277,7 +279,7 @@
   function show(it) { var g = GAMES[S.id]; return g.show ? g.show(it) : { text: it.d.join(' ' + it.op + ' '), say: '' }; }
   function drawPlay(extra, fix) {
     var R = S.round, g = GAMES[S.id], it = R.item, sh = show(it), k = K();
-    var title = R.mode === 'place' ? 'Finding your ' + w('level') : R.mode === 'boss' ? 'Chapter test' : (lvOf(R.lv) || {}).name || g.name;
+    var title = R.mode === 'place' ? 'Finding your ' + w('level') : R.mode === 'boss' ? w('Test') : (lvOf(R.lv) || {}).name || g.name;
     var prog = R.mode === 'place' ? k.pill('prog', w('Level') + ' ' + (R.pi + 1) + ' of ' + R.plan.length) : k.pill('prog', w('Units') + ' ' + R.stones + ' of ' + R.need);
     var pace = '';
     if (R.mode !== 'place' && R.answers.length >= 5) {
@@ -531,7 +533,7 @@
     var stars = [acc >= 0.9, med && med <= tgt, !R.answers.some(function (a) { return a.h; })];
     var lv = lvOf(R.lv), mastered = (res.mastered || []).indexOf(R.lv) >= 0, others = (res.mastered || []).filter(function (id) { return id !== R.lv; }).map(function (id) { return (lvOf(id) || {}).name || id; }), k = K();
     var boss = R.mode === 'boss', nt = res.note || {}, goal = ((nt.target || S.view.target) / 1000).toFixed(1);
-    var head = boss ? (res.bossWon ? 'You passed the chapter test!' : 'Chapter test: not yet') : mastered || (others.length && !res.built) ? w('Level') + ' ' + w('built') + ' for good!' : res.built ? w('Level') + ' ' + w('built') + '!' : R.stones >= R.need ? w('crossed') : 'Good work!';
+    var head = boss ? (res.bossWon ? 'You passed the ' + w('test') + '!' : w('Test') + ': not yet') : mastered || (others.length && !res.built) ? w('Level') + ' ' + w('built') + ' for good!' : res.built ? w('Level') + ' ' + w('built') + '!' : R.stones >= R.need ? w('crossed') : 'Good work!';
     var lines = [];
     if (boss) lines.push(res.bossWon ? 'Every ' + w('level') + ' in this chapter is yours.' : 'You got ' + oks.length + ' of ' + R.answers.length + '. Pass with 9 out of 10 right, at ' + goal + ' seconds a ' + w('item') + '.');
     else if (mastered) lines.push('You mastered ' + (lv ? lv.name : 'this ' + w('level')) + '. ' + w('higher'));
@@ -556,7 +558,7 @@
       '<div class="tlg-stats">' + k.box('prog', 'Right', oks.length + ' of ' + R.answers.length) + (med ? k.box('rank', 'Speed', (med / 1000).toFixed(1) + ' seconds a ' + w('item')) : '') + k.box('money', 'Earned', money(res.cents)) + '</div>' +
       lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') +
       '<p style="font-size:14px;color:#617088">Get a star for: 9 out of 10 right. Fast enough. No help.</p>' +
-      '<div class="tlg-acts">' + (enough ? k.main('Back to my list', 'data-tlg="close"') + (S.view.cur ? k.quiet('One more round', 'data-tlg="play"') : '') : (S.view.cur ? k.main('Next round', 'data-tlg="play"') : '') + k.quiet('My ' + w('trail'), 'data-tlg="map"')) + (mastered || res.bossWon ? kingdomBtn('See it in my Kingdom') : '') + '</div></div>');
+      '<div class="tlg-acts">' + (enough ? k.main('Back to my list', 'data-tlg="close"') + (S.view.cur ? k.quiet('One more ' + w('round'), 'data-tlg="play"') : '') : (S.view.cur ? k.main('Next ' + w('round'), 'data-tlg="play"') : '') + k.quiet('My ' + w('trail'), 'data-tlg="map"')) + (mastered || res.bossWon ? kingdomBtn('See it in my Kingdom') : '') + '</div></div>');
   }
   function how() {
     var R = S.round; if (!R || S.screen !== 'play') return; R.helped = true;

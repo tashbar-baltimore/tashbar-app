@@ -3,8 +3,8 @@
    2026-12-03: "a real 3D world with painted surfaces", docs/games/ART-BIBLE.md). One engine for every game, on top of the game core.
    - three.js 0.160.0 (MIT) is served from our own site, /vendor/three/three.module.min.js, and loaded only when a game opens (TLStage.ready()).
    - Nothing is ever a plain coloured shape (Art Bible 1.2): every material the stage makes wears a painted texture, named by id
-     (TLStage.TEX). Until the ordered painted set (docs/games/ART-KIT.md, GAME-TEX-1) arrives, the stage paints each one in code
-     as a seamless stand-in; a game names the id, so the real texture drops in with no change to the game.
+     (TLStage.TEX). Each id wears its real painting from the painted set (art/pics/game-tex-*.webp, TLStage.FILES, GAME-TEX-1) once
+     it loads; until then, or if it fails, the stage paints a seamless stand-in in code. A game names the id and changes no line.
    - One sun, one direction, real shadows (Art Bible 1.5); a sky dome painted for the mood (day, gold, dusk, night with stars);
      far, middle and near depths are the game's to place.
    - Cut-outs (people, animals) always face the camera; their see-through edges are bled so they never get a dark rim.
@@ -71,6 +71,20 @@
     roof: function () { return blocks(256, 6, [150, 64, 44, 50, 26, 20], 'rgba(70,24,16,.9)', '255,190,160'); }
   };
   var TEX = Object.keys(PAINT);
+  /* the painted set (GAME-TEX-1, art/pics, docs/games/ART-KIT.md): each stand-in id wears its real painting once the file arrives;
+     until then, or if it fails to load, the painted stand-in stays, so a game never sees a blank surface */
+  var FILES = { sand: 'game-tex-sand.webp', stone: 'game-tex-goldstone.webp', brick: 'game-tex-brick.webp', wood: 'game-tex-planks.webp',
+    rock: 'game-tex-canyon.webp', granite: 'game-tex-granite.webp', meadow: 'game-tex-meadow.webp', trail: 'game-tex-trail.webp',
+    water: 'game-tex-water.webp', plaster: 'game-tex-plaster.webp', slate: 'game-tex-slate.webp', brass: 'game-tex-brass.webp',
+    snow: 'game-tex-snow.webp', roof: 'game-tex-rooftile.webp' };
+  var real = {};   /* id -> a loaded Image, shared by every stage on the page */
+  function realImg(id, done) {
+    if (!FILES[id] || typeof Image === 'undefined') return;
+    var r = real[id]; if (!r) { r = real[id] = { img: new Image(), ok: false, fns: [] }; r.img.decoding = 'async';
+      r.img.onload = function () { r.ok = true; r.fns.forEach(function (f) { try { f(r.img); } catch (e) {} }); r.fns = []; };
+      r.img.onerror = function () { r.fns = []; }; r.img.src = '/pics/' + FILES[id]; }
+    if (r.ok) done(r.img); else r.fns.push(done);
+  }
   TEX.forEach(function (id, i) { var f = PAINT[id]; PAINT[id] = function () { var keep = seed; seed = 1000 + i * 7919; try { return f(); } finally { seed = keep; } }; });   /* the same picture every time */
   /* the sky dome, painted top to horizon for the mood; night gets its stars from the stage, not the dome */
   var MOODS = { day: ['#4f8fd0', '#9cc8ec', '#f4e7c8'], gold: ['#5c7fb8', '#f0b870', '#ffe2a8'], dusk: ['#1f2d5a', '#7a5a8c', '#f0a070'], night: ['#050a1c', '#0f1d3f', '#263a62'] };
@@ -117,9 +131,10 @@
       var scene = new T.Scene(), camera = new T.PerspectiveCamera(opts.fov || 55, Math.max(2, r0.width) / Math.max(2, r0.height), 0.1, 900);
       var cache = {}, mats = [], frameFns = [], alive = true, raf = 0, last = 0, t0 = 0;
       var S = { THREE: T, scene: scene, camera: camera, renderer: renderer, canvas: canvas, flat: false, mood: mood, reduce: reduce, time: 0, slow: 0 };
-      function texOf(id) { if (!PAINT[id]) throw new Error('TLStage: no texture "' + id + '" (TLStage.TEX)'); if (!cache[id]) { var t = new T.CanvasTexture(PAINT[id]()); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); cache[id] = t; } return cache[id]; }
+      function texOf(id) { if (!PAINT[id]) throw new Error('TLStage: no texture "' + id + '" (TLStage.TEX)'); if (!cache[id]) { var t = new T.CanvasTexture(PAINT[id]()); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); cache[id] = t;
+        t.users = []; realImg(id, function (img) { if (!alive) return; t.source.data = img; t.needsUpdate = true; t.users.forEach(function (u) { u.needsUpdate = true; }); }); }   /* every material's copy shares this picture, so all of them switch at once */ return cache[id]; }
       /* a material always wears a texture; rx, ry: how many times it repeats */
-      S.mat = function (id, rx, ry, o) { o = o || {}; var t = texOf(id).clone(); t.needsUpdate = true; t.repeat.set(rx || 1, ry || rx || 1);
+      S.mat = function (id, rx, ry, o) { o = o || {}; var base = texOf(id), t = base.clone(); t.needsUpdate = true; base.users.push(t); t.repeat.set(rx || 1, ry || rx || 1);
         var m = new T.MeshStandardMaterial({ map: t, roughness: o.rough == null ? 0.92 : o.rough, metalness: o.metal || 0, side: o.side || T.FrontSide }); if (o.tint) m.color.set(o.tint); mats.push(m); return m; };
       S.mesh = function (geo, id, rx, ry, o) { var m = new T.Mesh(geo, S.mat(id, rx, ry, o)); m.castShadow = !(o && o.noShadow); m.receiveShadow = true; return m; };
       S.box = function (w, h, d, id, scale) { var k = scale || 2; return S.mesh(new T.BoxGeometry(w, h, d), id, Math.max(1, w / k), Math.max(1, h / k)); };
@@ -173,6 +188,6 @@
       camera.position.set(0, 3, 10); camera.lookAt(0, 1.5, 0);
       return S;
   }
-  W.TLStage = { ready: ready, make: make, TEX: TEX, MOODS: Object.keys(MOODS), paint: function (id) { return PAINT[id](); }, src: SRC };
+  W.TLStage = { ready: ready, make: make, TEX: TEX, FILES: FILES, MOODS: Object.keys(MOODS), paint: function (id) { return PAINT[id](); }, src: SRC };
 })();
 </script>
