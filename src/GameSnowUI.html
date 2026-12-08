@@ -323,6 +323,9 @@
     if (V && V.ch === 'c3' && bl.length >= 2 && P3.gates.length) {   /* the Ridge: the trail forks, and the fork sign shows the blend he listens for */
       var q0 = P3.gates[0], sg = new T.Group(), sp = st.plate(bl + '-', { w: 1.6, h: 0.9, tex: 'wood', font: "'Inter','Trebuchet MS',sans-serif" }); sp.position.y = 4.3; sg.add(sp);
       sg.position.set(-q0.x, 0, 0.2); q0.g.add(sg); }   /* high over the middle of the fork, where every gate starts */
+    if (V && (V.ch === 'c7' || V.ch === 'c10') && it0 && kind(it0) === 'split' && P3.gates.length) {   /* Moguls and the Traverse: one snow bump for each beat; he hops them on his way through */
+      var d1 = String(it0.d[1]), nb = d1.charAt(0) === '#' ? parseInt(d1.slice(1), 10) : String(right(it0)).split('-').length, bg = new T.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2);
+      for (var b = 0; b < Math.min(nb || 0, 5); b++) { var mo = st.mesh(bg, 'snow', 1, 1, { tint: '#d6e2f5' }); mo.scale.set(1.5, 0.55, 0.8); mo.position.set(-P3.gates[0].x, 0, -1.8 - b * 1.9); mo.userData.keep = true; P3.gates[0].g.add(mo); } P3.hop = true; } else P3.hop = false;
     P3.come = performance.now(); P3.state = 'come'; P3.litOnce = false;
   }
   function clearGates() { if (!P3) return; P3.gates.forEach(function (q) { P3.st.scene.remove(q.g); q.g.traverse(function (o) { if (o.isSprite) { o.material.map.dispose(); o.material.dispose(); } else if (o.geometry) o.geometry.dispose(); }); });   /* a sprite's shape is shared by three.js: free only its own paint */ P3.gates = []; }
@@ -354,7 +357,7 @@
     else if (P3.state === 'wait' && !V.reduce) P3.gates.forEach(function (q, i) { q.g.position.y = Math.sin(P3.t * 2 + i) * 0.04; if (q.g.position.z < -3.5) q.g.position.z += dz * 0.1; });   /* the gates creep closer as he glides, never past him */
     cam.position.y += ((T && T.tuck ? 2.6 : 3.2) - cam.position.y) * Math.min(1, dt * 2);   /* the tuck: lower to the snow */
     if (P3.rider) { var lean = P3.tx - P3.cx, pose = V.reduce ? 'back' : lean > 0.25 ? 'right' : lean < -0.25 ? 'left' : 'back', rg = P3.rider.grp;   /* he rides where the camera looks, posed by his carve */
-      Object.keys(P3.rider.sp).forEach(function (k) { P3.rider.sp[k].visible = k === pose; }); rg.position.x = P3.cx; rg.scale.y += ((T && T.tuck ? 0.86 : 1) - rg.scale.y) * Math.min(1, dt * 3); rg.position.y = V.reduce ? 0 : Math.abs(Math.sin(P3.t * 4.5)) * 0.03; }
+      Object.keys(P3.rider.sp).forEach(function (k) { P3.rider.sp[k].visible = k === pose; }); rg.position.x = P3.cx; rg.scale.y += ((T && T.tuck ? 0.86 : 1) - rg.scale.y) * Math.min(1, dt * 3); rg.position.y = V.reduce ? 0 : Math.abs(Math.sin(P3.t * (P3.hop && P3.state === 'pass' ? 9 : 4.5))) * (P3.hop && P3.state === 'pass' ? 0.45 : 0.03);   /* over the moguls he hops, beat by beat */ }
     if (P3.state === 'wait' && !V.reduce) { P3.ch = (P3.ch || 0) - dt; if (P3.ch <= 0) { P3.ch = 0.7 + Math.random() * 0.9; SNOW.chatter(); } }
     P3.cx += (P3.tx - P3.cx) * Math.min(1, dt * 5); cam.position.x = P3.cx * 0.85; cam.rotation.z = V.reduce ? 0 : -(P3.tx - P3.cx) * 0.04; if (P3.skis) { P3.skis.rotation.y = V.reduce ? 0 : -(P3.tx - P3.cx) * 0.25; P3.skis.position.y = -0.78 + (V.reduce ? 0 : Math.sin(P3.t * 9) * 0.004 * P3.speed / 14); }
     P3.spray = P3.spray.filter(function (p) { p.t += dt; var v = p.s.userData.v; p.s.position.x += v[0] * dt; p.s.position.y += v[1] * dt; p.s.position.z += v[2] * dt; v[1] -= 9 * dt; if (p.t > 0.9) { st.scene.remove(p.s); return false; } return true; });
@@ -364,7 +367,7 @@
     if (!P3) return; var R = (window.TLGAME.state() || {}).round, picked = R ? String(R.typed) : '', a = String(r.item.a), qp = P3.gates.filter(function (q) { return q.c === picked; })[0], qa = P3.gates.filter(function (q) { return q.c === a; })[0];
     P3.tx = qp ? (r.ok ? qp.x : qp.x * 0.35) : 0; P3.glow = null;   /* a miss only leans toward his gate, so the glowing right gate stays in view */
     if (r.ok) { P3.state = 'pass'; spray3d(P3.tx); plant3d(P3.tx); }
-    else { P3.state = 'wait'; if (qa) { qa.plate.scale.set(1.15, 1.15, 1); P3.glow = qa.plate; } P3.gates.forEach(function (q) { if (q !== qa) q.g.visible = q === qp; }); setTimeout(function () { if (P3 && P3.state === 'wait') P3.state = 'pass'; }, 1700); }
+    else { P3.state = 'wait'; if (qa) { qa.plate.scale.set(1.15, 1.15, 1); P3.glow = qa.plate; } P3.gates.forEach(function (q) { if (q !== qa) q.g.children.forEach(function (o) { if (!o.userData.keep) o.visible = q === qp; }); });   /* the moguls stay: they belong to the slope, not to a gate */ setTimeout(function () { if (P3 && P3.state === 'wait') P3.state = 'pass'; }, 1700); }
   }
   /* ---------- the slope's own sounds, made in code (Web Audio): wind, a carve, a pole planted, a slide past. The recorded snow sounds (order 1) replace them when they come.
      They follow the app's Sound switch and quiet mode (TLK.sfxOn), never play on a staff screen, and are softer with reduce motion. ---------- */

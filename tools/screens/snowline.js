@@ -13,7 +13,7 @@ function view() {
   return JSON.parse(vm.runInContext('(function(){ var G = GC_GAMES.snow; G.id = "snow"; var v = gcView_(G, { lv: {}, days: {}, boss: {} }, "TEST-GS9", ' + GRADE + ', "2026-12-03"); v.today = { cents: 0, cap: 2500, rounds: 0, ms: 0 }; return JSON.stringify(v); })()', rt.ctx));
 }
 const ONLY = (process.env.ONLY || '').split(',').filter(Boolean);   /* ONLY=C1,E1: just those slopes' first runs, at 1366, nothing else (a quick look) */
-const FIRSTS = ['A1', 'B1', 'C1', 'D1', 'E1', 'F1', 'G1', 'H1', 'I1', 'J1', 'K1', 'L1'].filter(id => !ONLY.length || ONLY.includes(id));
+const FIRSTS = ONLY.length ? ONLY : ['A1', 'B1', 'C1', 'D1', 'E1', 'F1', 'G1', 'H1', 'I1', 'J1', 'K1', 'L1'];   /* ONLY may name any level, e.g. G3 */
 /* in the page: a fake server for the game (gcMine / gcPreview / gcStart / gcSave), every run open */
 function setup(o) {
   const V0 = o.v, preview = o.p; window.TL_LOOK_KEEP3D = !o.slow;   /* headless 3D is drawn in software (slow): keep 3D for the pictures, except in the slow Chromebook run */
