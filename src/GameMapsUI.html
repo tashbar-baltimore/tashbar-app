@@ -120,7 +120,7 @@
     /* the lit rings: a glowing brass ring round each lit place, its name on a plate above (not for the key map: there the key is the skill) */
     function ringFor(k, obj, label) {
       var rg = new T.Group(), t = S.mesh(new T.TorusGeometry(4.6, 0.28, 10, 48), 'brass', 6, 1); t.material.emissive = new T.Color('#ffb347'); t.material.emissiveIntensity = 0.55; t.rotation.x = Math.PI / 2; t.position.y = 0.3; rg.add(t);
-      if (label) { var pl = S.plate(label, { w: 5.2, h: 1.5, tex: 'plaster' }); pl.position.set(0, 7.2, 0); rg.add(pl); plates[k] = pl; }
+      if (label) { var pl = S.plate(label, { w: 8.4, h: 2.6, tex: 'plaster' }); pl.rotation.x = -1.0; pl.position.set(0, 2.2, 6.2); rg.add(pl); plates[k] = pl; }
       rg.position.copy(obj.position); rg.visible = false; rg.userData.v = k; rg.userData.ring = t; sc.add(rg); rings[k] = rg; picks.push(rg); return rg;
     }
     Object.keys(VALLEY).forEach(function (k) { ringFor(k, spotObj[k], k); });
@@ -132,12 +132,12 @@
     /* the glider: a wooden frame with canvas wings (Reb Gedalya's), built in code from painted wood and canvas */
     var gl = new T.Group();
     var body = S.box(0.7, 0.6, 4.2, 'wood', 1); gl.add(body);
-    var wing = S.box(9, 0.12, 1.7, 'plaster', 3); wing.position.set(0, 0.4, -0.2); gl.add(wing);
+    var wing = S.box(9, 0.12, 1.7, 'roof', 3); wing.position.set(0, 0.4, -0.2); gl.add(wing);
     [-4.4, -1.5, 1.5, 4.4].forEach(function (x) { var rib = S.box(0.1, 0.16, 1.8, 'wood', 1); rib.position.set(x, 0.48, -0.2); gl.add(rib); });
-    var tail = S.box(3, 0.1, 0.9, 'plaster', 1); tail.position.set(0, 0.3, 2); gl.add(tail); var fin = S.box(0.1, 1, 0.9, 'plaster', 1); fin.position.set(0, 0.8, 2.1); gl.add(fin);
+    var tail = S.box(3, 0.1, 0.9, 'roof', 1); tail.position.set(0, 0.3, 2); gl.add(tail); var fin = S.box(0.1, 1, 0.9, 'plaster', 1); fin.position.set(0, 0.8, 2.1); gl.add(fin);
     var nose = S.mesh(new T.ConeGeometry(0.42, 0.9, 12), 'brass', 1, 1); nose.rotation.x = -Math.PI / 2; nose.position.z = -2.5; gl.add(nose);
     sc.add(gl);
-    gl.scale.setScalar(1.5); var home = new T.Vector3(0, 9, 9), flight = null, ray = new T.Raycaster(), mouse = new T.Vector2();
+    gl.scale.setScalar(1.9); var home = new T.Vector3(0, 4, 11), flight = null, ray = new T.Raycaster(), mouse = new T.Vector2();
     gl.position.copy(home);
     function aim(v) {   /* where the glider flies for a value */
       if (ARROW[v]) { var a = ARROW[v]; return new T.Vector3(a[0] * 3 * G, 9, a[1] * 3 * G); }
@@ -151,10 +151,13 @@
       return null; }
     S.canvas.addEventListener('pointerdown', function (e) { var v = pickAt(e.clientX, e.clientY); if (v && V && V.api) { note('tap', { v: v }); V.api.answer(v); } });
     S.canvas.style.touchAction = 'manipulation';
+    var lastPh = null;
     function frame(dt, t) {
       var aspect = S.camera.aspect || 1.6, ph = aspect < 1;
-      var cx = 0, cz = ph ? 58 : 46, cy = ph ? 118 : 64;   /* the whole valley and its four arrows in view, below the question card */
-      S.camera.position.set(cx, cy, cz); S.camera.lookAt(cx, 0, ph ? -12 : -14);
+      var cx = 0, cz = ph ? 44 : 52, cy = ph ? 96 : 72;   /* the whole valley and its four arrows in view, below the question card */
+      if (ph !== lastPh) { lastPh = ph; S.camera.fov = ph ? 66 : 55; S.camera.updateProjectionMatrix();
+        ['E', 'W'].forEach(function (d) { var a = ARROW[d], r = (ph ? 2.9 : 3.25) * G; arrows[d].position.x = a[0] * r; plates['dir' + d].position.x = a[0] * (r + (ph ? 0 : 5.5)); plates['dir' + d].position.z = ph ? -6 : 0; }); }
+      S.camera.position.set(cx, cy, cz); S.camera.lookAt(cx, 0, ph ? -8 : -19);
       if (flight) { var p = Math.min(1, (t - flight.t) / (V.reduce ? 0.05 : flight.dur)), e = p * p * (3 - 2 * p);
         gl.position.lerpVectors(flight.a, flight.b, e); gl.position.y += Math.sin(p * Math.PI) * 2.5;
         var dx = flight.b.x - flight.a.x, dz = flight.b.z - flight.a.z; if (Math.abs(dx) + Math.abs(dz) > 0.1) gl.rotation.y = Math.atan2(-dx, -dz);
