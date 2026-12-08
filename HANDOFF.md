@@ -36,6 +36,7 @@ DECIDED
 - src/GameCase.js ships ONLY with its page in the game's first (held) pull request: GC_GAMES.masters alone would make a boy's Writing line a game with no screen (src/DailyPlan.js tdlGameFor_).
 
 OPEN
+- (18:45) WAITS ON THE ART: gate 2 (the 30-second sample) needs the people cut-outs of order GAME-E4-1; the Drive connector here finds no file for it and cannot see the folder "Tashbar Art Inbox". Everything else in chapter 1 (places, signs, lanterns, story moment, map, flat version, voice) is built. When the art is in: add it to art/ with catalog rows, put the people in the scenes, then the fresh reviewer (gate 2), then gates 3-6.
 - Core fixes to #1323's order input live on THIS branch (src/GameCoreUI.html): the kit escapes a button label, so the turn number showed as raw "<b class=tlg-turn>1</b>" text (now put in after the button is built), and a miss now shows his order with arrows (R.shown) instead of "a,, b". #1323 went live 2026-12-08 with the bug; the same fix (and a test line) is now in #1311 (main merged in 08:30, in its tests).
 - tests/lib/gamecheck.js (kit, #1322) changed on this branch so it plays the core's spot, multi and blocks inputs; the kit session (https://claude.ai/code/session_012aQwkz9B1hYghUaQ3RKNTm) could not be messaged; the change merges in with this game's pull request.
 - #1311 (core inputs) must pass and go live; owner: this row. Check-ins every 90 min while it is open.
