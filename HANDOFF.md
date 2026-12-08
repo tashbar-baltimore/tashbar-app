@@ -18,7 +18,7 @@ DONE
 
 NEXT
 1. DONE: the core's 'world' input is live (#1362, merged 2026-12-08): inputFor 'world' + targets(item) + api.answer(value); world.focus for the keys. The page (src/GameMapsUI.html) uses it.
-2. The shared map data file: move the MAPS outlines out of src/CoreKitActs.html into one file both lessons and the game read (no copy); add Natural Earth continents, oceans and the countries listed in design section 6, plus the US state outlines, with a catalog row for the source and licence.
+2. The shared map data file: PART 1 in PR #1373 (G and MAPS moved unchanged from src/CoreKitActs.html to src/MapData.html, window.TLMAPDATA, loaded before CoreKitActs; the map kind reads it when used). PART 2, after #1373 is live: add Natural Earth continents, oceans, the design section 6 countries and the US state outlines to src/MapData.html, with a catalog row for the source and licence (needs a download host the network allows; check first).
 3. The server is complete. What is left is the page (src/GameMapsUI.html: scenes, the world input, the glider) and gate 2, which wait on the core's 'world' input (NEXT 1) and the kit (G-KIT, NEXT 4). Until then: the shared map data file (NEXT 2), and art orders for the scenes (design section 10) if not yet ordered.
 4. Gate 2 (the 30-second sample) waits for the kit (G-KIT) to be live.
 
