@@ -16,7 +16,7 @@ const ONLY = (process.env.ONLY || '').split(',').filter(Boolean);   /* ONLY=C1,E
 const FIRSTS = ['A1', 'B1', 'C1', 'D1', 'E1', 'F1', 'G1', 'H1', 'I1', 'J1', 'K1', 'L1'].filter(id => !ONLY.length || ONLY.includes(id));
 /* in the page: a fake server for the game (gcMine / gcPreview / gcStart / gcSave), every run open */
 function setup(o) {
-  const V0 = o.v, preview = o.p;
+  const V0 = o.v, preview = o.p; window.TL_LOOK_KEEP3D = !o.slow;   /* headless 3D is drawn in software (slow): keep 3D for the pictures, except in the slow Chromebook run */
   const V = JSON.parse(JSON.stringify(V0)); if (preview) { V.levels.forEach(l => { l.state = 'open'; }); V.placed = true; V.preview = true; }
   else { V.placed = true; V.levels[0].state = 'placed'; V.cur = V.levels[1].id; }
   const chain = (okf, nof) => new Proxy({}, { get(_, k) { if (k === 'withSuccessHandler') return f => chain(f, nof); if (k === 'withFailureHandler') return f => chain(okf, f); if (k === 'withUserObject') return () => chain(okf, nof);
@@ -68,7 +68,8 @@ function setup(o) {
       await pg.waitForSelector('#tlg [data-tlg="play"]'); await pg.click('#tlg [data-tlg="play"]'); await ready(); await shot('40-calm');
       await pg.evaluate(() => { TLGAME.close(); document.body.classList.remove('tl-reduce'); });
       const cdp = await pg.context().newCDPSession(pg); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
-      await pg.evaluate(setup, { v: V0, p: false }); await open(false); await pg.waitForSelector('#tlg [data-tlg="play"]'); await pg.click('#tlg [data-tlg="play"]'); await ready();
+      await pg.evaluate(setup, { v: V0, p: false, slow: true }); await open(false); await pg.waitForSelector('#tlg [data-tlg="play"]'); await pg.click('#tlg [data-tlg="play"]'); await ready();
+      await pg.waitForTimeout(7000); lines.push('slow Chromebook: ' + (await pg.evaluate(() => document.querySelectorAll('#tlg canvas').length && !document.querySelector('#tlg canvas').getContext('2d') ? '3D' : 'went to the flat slope')));
       const fps = await pg.evaluate(() => new Promise(res => { let f = 0; const t0 = performance.now(); (function k() { f++; if (performance.now() - t0 < 3000) requestAnimationFrame(k); else res(Math.round(f / 3)); })(); }));
       await shot('41-slow'); lines.push('slow Chromebook (CPU 4x): ' + fps + ' frames a second');
       await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
