@@ -379,9 +379,9 @@
   function layLabels(list, taken) {
     var W = innerWidth, H = innerHeight, out = {};
     list.sort(function (a, b) { return b.pri - a.pri; }).forEach(function (c) {
-      function box(bl) { var top = bl ? c.y + c.g : c.y - c.g - c.h, l = c.x - c.w / 2, dx = 0; if (l < 4) dx = 4 - l; if (l + c.w + dx > W - 4) dx = W - 4 - c.w - l; return { b: [l + dx, l + dx + c.w, top, top + c.h], dx: dx, bl: bl }; }
+      function box(bl, lift) { lift = lift || 0; var top = bl ? c.y + c.g + lift * c.h : c.y - c.g - c.h - lift * c.h, l = c.x - c.w / 2, dx = 0; if (l < 4) dx = 4 - l; if (l + c.w + dx > W - 4) dx = W - 4 - c.w - l; return { b: [l + dx, l + dx + c.w, top, top + c.h], dx: dx, bl: bl, lift: lift }; }
       function bad(r) { return r.b[2] < 2 || r.b[3] > H - 2 || taken.some(function (d) { return r.b[0] < d[1] + 4 && r.b[1] > d[0] - 4 && r.b[2] < d[3] + 2 && r.b[3] > d[2] - 2; }); }
-      var a = box(c.below), b = box(!c.below), r = !bad(a) ? a : !bad(b) ? b : c.pri >= 2 ? a : null;
+      var tries = [box(c.below), box(!c.below), box(c.below, 1), box(!c.below, 1)], r = tries.filter(function (q) { return !bad(q); })[0] || (c.pri >= 2 ? tries[0] : null);
       if (r) { taken.push(r.b); out[c.k] = r; } });
     return out;
   }
@@ -419,7 +419,7 @@
       var nq = f.name.visible && scr(FAM[fk].az, nameAlt(FAM[fk])), nw = lh * 1.5 * hk * f.name.userData.ar / 2, nh = lh * 1.5 * hk / 2; if (nq) taken.push([nq[0] - nw, nq[0] + nw, nq[1] - nh, nq[1] + nh]);
       f.line.visible = !!(V.fl && V.fl.indexOf(fk) >= 0); });
     cands.forEach(function (c) { taken.push([c.x - 6, c.x + 6, c.y - 6, c.y + 6]); }); var lay = layLabels(cands, taken);
-    cands.forEach(function (c) { var r = lay[c.k]; if (!r) return; c.o.lb.visible = true; c.o.lb.center.set(0.5 - r.dx / c.w, r.bl ? 1 + c.g / c.h : -c.g / c.h); });
+    cands.forEach(function (c) { var r = lay[c.k]; if (!r) return; c.o.lb.visible = true; c.o.lb.center.set(0.5 - r.dx / c.w, r.bl ? 1 + c.g / c.h + r.lift : -c.g / c.h - r.lift); });
     (V.lamps || []).forEach(function (o) { var lit = !!(V.sel[o.L.id] || V.seq.indexOf(o.L.id) >= 0), foc = V.tg0 && V.tg0.id === o.L.id, sz = (lit ? 58 : 40) * (0.92 + 0.08 * Math.sin(t * 3 + o.L.az)) * (foc ? 1.25 : 1);
       o.g.scale.set(sz * wpp, sz * wpp, 1); o.g.material.color.set(lit ? '#ffe08a' : '#ffffff'); o.lb.center.set(0.5, 1.1); o.lb.scale.set(P * wpp * o.lb.userData.ar * 1.5, P * wpp * 1.5, 1); o.lb.material.opacity = lit ? 1 : 0.9; });
     /* the road: lit bends glow gold, the lantern on the next bend; dawn rises at the round's end */
