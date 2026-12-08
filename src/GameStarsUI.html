@@ -74,7 +74,7 @@
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = rnd(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function words(d) { return String(d[1] || '').split(/\s*·\s*|\s+/).filter(Boolean); }   /* a row of single words (dots) or a phrase (spaces): the same split as the star chart check */
   /* review 2: the end card names the next night (the same names as src/GameStars.js) */
-  var MAPDONE = {};
+  var MAPDONE = {}, SOLO = { B1: 'roots', B2: 'tails', B3: 'times', C1: 'tails', C2: 'doers' };
   var LVNAME = { A1: 'First words', A2: 'The hook letter in front', A3: 'Little letters in front', A4: 'Word by word', B1: 'Root to meaning', B2: 'His, her, their', B3: 'The flip', B4: 'Chumash words 100', B5: 'Chumash words 100: the long night', C1: 'All the endings', C2: 'Who is doing it', C3: 'Words alone' };
   function lvOf(it) { return String(it && it.lv || '').slice(0, 2); }
   /* an answer as stars: one star, or front-letter stars then one word star ("and the land" = and + the + land) */
@@ -118,7 +118,8 @@
     if (k === 'aim' || k === 'recall' || k === 'lit' || k === 'front') {
       var pre = P && P.pre.length ? P.pre.map(function (p) { return '<b>' + esc(p) + '</b>'; }).join(' + ') + ' + ' : '';
       var hid = k === 'front' && d[3] !== 'ה' && /(^| )the /.test(a) ? '<p>The vowel under <b>' + esc(d[3]) + '</b> hides a ה: it means <b>the</b>.</p>' : '';
-      return '<div class="gs-why"><p>It means <b>' + esc(a) + '</b>.</p>' + hid + '<p>' + pre + '<b>' + esc(P ? P.base : a) + '</b> lives in <b>' + esc(F ? F.name : '') + '</b>.</p></div>';
+      var ord = P && P.pre.length && (k === 'front' || k === 'lit') ? '<p>Front letter first: tap <b>' + esc(P.pre.join(', then ')) + '</b>, then <b>' + esc(P.base) + '</b>.</p>' : '';   /* review 4: the order rule */
+      return '<div class="gs-why"><p>It means <b>' + esc(a) + '</b>.</p>' + hid + ord + '<p>' + pre + '<b>' + esc(P ? P.base : a) + '</b> lives in <b>' + esc(F ? F.name : '') + '</b>.</p></div>';
     }
     if (k === 'trace') return '<div class="gs-why"><p>In order: <b>' + esc(a.split('|').join(' → ')) + '</b></p></div>';
     if (k === 'find') { var w0 = words(d); return '<div class="gs-why"><p>These fit: <b class="gs-he gs-small" lang="he" dir="rtl">' + esc(a.split(',').map(function (i) { return w0[Number(i) - 1] || ''; }).join('  ·  ')) + '</b></p></div>'; }
@@ -277,7 +278,9 @@
       var near = all.filter(function (f) { return needF.indexOf(f) < 0; }).sort(function (p, q) { function dd(f) { return Math.min.apply(null, needF.map(function (n) { return Math.hypot((cs[f].az - cs[n].az) * Math.cos(D2R(cs[n].alt)), cs[f].alt - cs[n].alt); })); } return dd(p) - dd(q); });
       var pickF = needF.slice(); near.forEach(function (f) { if (pickF.length < 4 && famsFit(pickF.concat([f]), V.lv)) pickF.push(f); });
       if (pickF.length === needF.length && near.length) { var f2 = near.filter(function (f) { return famsFit(needF.concat([f]), V.lv, 47); })[0]; pickF.push(f2 || near[0]); }   /* always at least one other family to choose from: the nearest that still fits */
-      V.fl = pickF; }
+      V.fl = pickF;
+      if (needF.length === 1 && SOLO[V.lv] === needF[0]) { V.fl = [needF[0]]; V.mode = 'star'; V.zoom = needF[0]; V.extra = []; }   /* review 4: on a one-family night (roots, tails, times, doers) the family tap decides nothing, so he goes straight to its stars */
+    }
     frameView(); syncLamps(); built();
     if (V.S && V.S.flat) repaintFlat();
   }
@@ -286,7 +289,7 @@
   function lampRow(list, he) {   /* review 2-3: lamps pack into rows by the real width of their names (reading order; Done alone below), so no two names touch */
     var P = px(), ppd = innerHeight / 55, maxW = innerWidth - 40, gap = 28, dn = list.filter(function (L) { return L.done; }), ws = list.filter(function (L) { return !L.done; }), rows = [], cur = [], cw = 0;
     if (he) ws = ws.slice().reverse();
-    ws.forEach(function (L) { var w = Math.max(boxW(L.text, P, L.he), 56); if (cur.length && (cw + gap + w > maxW || cur.length >= (small() ? 3 : 5))) { rows.push(cur); cur = []; cw = 0; } cur.push([L, w]); cw += (cur.length > 1 ? gap : 0) + w; });
+    ws.forEach(function (L) { var w0 = boxW(L.text, P, L.he); L.lh = Math.max(22, Math.min(P, P * maxW / w0)); var w = Math.max(boxW(L.text, L.lh, L.he), 56);   /* review 4: a long step shrinks to fit the screen */ if (cur.length && (cw + gap + w > maxW || cur.length >= (small() ? 3 : 5))) { rows.push(cur); cur = []; cw = 0; } cur.push([L, w]); cw += (cur.length > 1 ? gap : 0) + w; });
     if (cur.length) rows.push(cur); var out = [], dy = (P * 1.5 + 44) / ppd;
     rows.forEach(function (row, r) { var tot = row.reduce(function (a, q) { return a + q[1]; }, 0) + gap * (row.length - 1), x = -tot / 2, alt = 24 - r * dy;
       (he ? row.slice().reverse() : row).forEach(function (q) { q[0].az = -2 + (x + q[1] / 2) / ppd / Math.cos(D2R(alt)); q[0].alt = alt; x += q[1] + gap; out.push(q[0]); }); });
@@ -324,7 +327,7 @@
     tg.forEach(function (t) {
       if (t.kind === 'fam') { var F = FAM[t.id]; t.stars.forEach(function (x) { pts.push(BY[x]); }); boxes.push([F.az, nameAlt(F), boxW(skyName(t.id), P), P * 1.5, 0]); }
       else if (t.kind === 'star') { var s0 = BY[t.id]; pts.push(s0); if (!V.hideNames) boxes.push([s0.az, s0.alt, boxW(s0.t, P), P * 1.5, labelBelow(s0) ? P * 1.2 : -P * 1.2]); }
-      else { pts.push(t); var L = (V.lampList || []).filter(function (q) { return q.id === t.id; })[0]; if (L) boxes.push([L.az, L.alt, boxW(L.text, P, L.he), P * 1.5, P * 1.1]); } });
+      else { pts.push(t); var L = (V.lampList || []).filter(function (q) { return q.id === t.id; })[0]; if (L) boxes.push([L.az, L.alt, boxW(L.text, L.lh || P, L.he), (L.lh || P) * 1.5, (L.lh || P) * 1.1]); } });
     if (!pts.length) return;
     var L0 = pts.map(function (q) { return [q.az, q.alt, 40, 40, 0]; }).concat(boxes), F0 = fitAll(L0); if (!F0.fit) F0 = fitAll(L0, 47);   /* when it cannot fit in 70 degrees, up to 94 (the camera check corrects the stretch) */
     var k = F0.k, cz = F0.cz, ca = F0.ca, R = freeRect();
@@ -399,11 +402,13 @@
   }
   /* review 3: THE ROAD STRIP, always in frame along the bottom: the hills, the road's twenty bends (lit gold as he lights stars), the travellers with
      their lantern on the next bend (they walk there after each right answer), and the city gate at the end (it glows when they arrive at dawn) */
-  function stripH() { return small() ? 56 : 66; }
+  function stripH() { return small() ? 64 : 80; }   /* review 4: a bigger road */
   function drawStrip(t) {
     if (!V || !V.el) return; var c = V.strip;
     if (!c || !c.isConnected) { c = V.strip = document.createElement('canvas'); c.id = 'gs-road'; c.setAttribute('aria-hidden', 'true'); c.style.cssText = 'position:absolute;left:0;bottom:0;width:100%;pointer-events:none;z-index:1'; V.el.appendChild(c); }
     var dpr = Math.min(2, W.devicePixelRatio || 1), w = innerWidth, h = stripH(); c.style.height = h + 'px'; if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+    var pn = document.querySelectorAll('#tlg .tlg-panel, #tlg #tlg-card, #tlg .tlg-card'), cover = false; for (var pi = 0; pi < pn.length; pi++) { var rb = pn[pi].getBoundingClientRect(); if (rb.height && rb.bottom > innerHeight - h) cover = true; }
+    c.style.display = cover ? 'none' : ''; if (cover) return;   /* review 4: never over a card's buttons */
     var x = c.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, w, h); 
     var g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, 'rgba(8,14,40,0)'); g.addColorStop(0.35, 'rgba(10,18,48,0.88)'); g.addColorStop(1, 'rgba(14,24,58,0.97)'); x.fillStyle = g; x.fillRect(0, 0, w, h);
     x.fillStyle = '#1b2533'; x.beginPath(); x.moveTo(0, h); for (var hx = 0; hx <= w; hx += 12) x.lineTo(hx, h * 0.42 + 6 * Math.sin(hx / 70) + 4 * Math.sin(hx / 23)); x.lineTo(w, h); x.fill();
@@ -461,7 +466,7 @@
     cands.forEach(function (c) { taken.push([c.x - 6, c.x + 6, c.y - 6, c.y + 6]); }); if (V.endOn) cands = []; var lay = layLabels(cands, taken); V.labBox = {}; Object.keys(lay).forEach(function (k) { V.labBox[k] = lay[k].b; });
     cands.forEach(function (c) { var r = lay[c.k]; if (!r) return; c.o.lb.visible = true; c.o.lb.center.set(0.5 - r.dx / c.w, r.bl ? 1 + c.g / c.h + r.lift : -c.g / c.h - r.lift); });
     (V.lamps || []).forEach(function (o) { var lit = !!(V.sel[o.L.id] || V.seq.indexOf(o.L.id) >= 0), foc = V.tg0 && V.tg0.id === o.L.id, sz = (lit ? 58 : 40) * (0.92 + 0.08 * Math.sin(t * 3 + o.L.az)) * (foc ? 1.25 : 1);
-      o.g.scale.set(sz * wpp, sz * wpp, 1); o.g.material.color.set(lit ? '#ffe08a' : '#ffffff'); o.lb.center.set(0.5, 1.1); o.lb.scale.set(P * wpp * o.lb.userData.ar * 1.5, P * wpp * 1.5, 1); o.lb.material.opacity = lit ? 1 : 0.9; });
+      o.g.scale.set(sz * wpp, sz * wpp, 1); o.g.material.color.set(lit ? '#ffe08a' : '#ffffff'); var lp = o.L.lh || P; o.lb.center.set(0.5, 1.1); o.lb.scale.set(lp * wpp * o.lb.userData.ar * 1.5, lp * wpp * 1.5, 1); o.lb.material.opacity = lit ? 1 : 0.9; });
     /* the road: lit bends glow gold, the lantern on the next bend; dawn rises at the round's end */
     var cols = V.road.geometry.attributes.color, n = V.bends || 0; for (var i = 0; i < ROAD.length; i++) { var lb = i < n ? 1 : 0.28; cols.setXYZ(i, lb, lb * 0.85, lb * 0.55); } cols.needsUpdate = true;
     var bi = Math.min(ROAD.length - 1, n), bb = ROAD[bi], tgtL = new V.T.Vector3(Math.sin(D2R(bb.az)) * bb.d, roadY(bb) + 0.8, -Math.cos(D2R(bb.az)) * bb.d); V.lantern.position.lerp(tgtL, V.reduce ? 1 : Math.min(1, dt * 3)); V.lantern.material.opacity = 0.75 + 0.25 * Math.sin(t * 6);
@@ -555,7 +560,7 @@
     (V.lampList || []).forEach(function (L) { var q = P(L.az, L.alt), lit = !!(V.sel[L.id] || V.seq.indexOf(L.id) >= 0), gr = x.createRadialGradient(q[0], q[1], 0, q[0], q[1], 26 * dpr);
       gr.addColorStop(0, '#fff'); gr.addColorStop(0.3, lit ? 'rgba(255,224,138,.95)' : L.done ? 'rgba(140,230,160,.9)' : 'rgba(255,190,90,.8)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.beginPath(); x.arc(q[0], q[1], 26 * dpr, 0, 7); x.fill();
       if (V.tg0 && V.tg0.id === L.id) { x.strokeStyle = '#ffd66e'; x.lineWidth = 4 * dpr; x.beginPath(); x.arc(q[0], q[1], 30 * dpr, 0, 7); x.stroke(); }
-      if (L.he) x.direction = 'rtl'; text(L.text, q[0], q[1] + px() * 1.1 * dpr, px(), lit ? '#ffe08a' : '#fff6dc', L.he); x.direction = 'ltr'; });
+      if (L.he) x.direction = 'rtl'; text(L.text, q[0], q[1] + (L.lh || px()) * 1.1 * dpr, L.lh || px(), lit ? '#ffe08a' : '#fff6dc', L.he); x.direction = 'ltr'; });
     x.restore(); drawStrip(V.S && V.S.time || 0);
   }
   function repaintFlat() { if (V && V.S && V.S.flat && V.S.alive !== false) V.S.paint(); }
@@ -625,7 +630,7 @@
           light.forEach(function (x) { var o = V.sp && V.sp[x]; if (o) o.flare = now + 0.3; });
           var s1 = BY[light[light.length - 1]], it1 = V.it; V.hideNames = false;
           setTimeout(function () { if (!V || V.it !== it1) return;
-            if (k === 'trace' && light.every(function (x) { return BY[x]; })) { V.mode = 'trace'; V.fl = light.map(function (x) { return BY[x].f; }).filter(function (f, i, a) { return a.indexOf(f) === i; }); frameView(); V.mode = 'shown'; }
+            if (light.length > 1 && light.every(function (x) { return BY[x]; })) { V.zoom = null; V.mode = 'trace'; V.fl = light.map(function (x) { return BY[x].f; }).filter(function (f, i, a) { return a.indexOf(f) === i; }); frameView(); V.mode = 'shown'; }   /* review 4: every star of the answer in view, below the card, named alone */
             else if (s1) { V.zoom = s1.f; V.mode = 'star'; frameView(); V.goal.fov = Math.max(V.goal.fov, 36); V.mode = 'shown'; }
             repaintFlat(); }, 40);
         }
