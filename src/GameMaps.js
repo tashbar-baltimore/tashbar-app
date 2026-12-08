@@ -46,7 +46,11 @@ var GM_LISTS = {
   feudal: ['the king', 'the lords', 'the knights', 'the peasants'],
   expel: ['Jews forced out of England, 1290', 'Jews forced out of France, 1306', 'Jews forced out of Spain, 1492', 'Jews forced out of Portugal, 1497'],
   poland: ['the Baal Shem Tov is born, 1698', 'the Vilna Gaon is born, 1720', 'the first Bais Yaakov opens, 1917'],
-  ww1: ['World War I begins, 1914', 'America joins World War I, 1917', 'World War I ends, 1918']
+  ww1: ['World War I begins, 1914', 'America joins World War I, 1917', 'World War I ends, 1918'],
+  ww2: ['Germany invades Poland, 1939', 'Pearl Harbor is attacked, 1941', 'D-Day, 1944', 'World War II ends, 1945'],
+  israel: ['the Balfour Declaration, 1917', 'the State of Israel is declared, 1948', 'the Six-Day War, 1967', 'the Yom Kippur War, 1973'],
+  coldwar: ['the rally for Soviet Jews, 1987', 'the Berlin Wall falls, 1989', 'the Soviet Union ends, 1991'],
+  chronicle: ['Columbus sails west, 1492', 'the Declaration of Independence, 1776', 'World War I begins, 1914', 'the State of Israel is declared, 1948']
 };
 /* Every place he can land on in the world scenes: id -> { n: its name, k: kind, in: what it is in }. The page draws the same ids (with their
    outlines and points, design section 6); the test re-derives "which continent / which country" answers from in. */
@@ -103,7 +107,12 @@ var GM_PLACES = {
   britain: { n: 'Britain', k: 'country', in: 'eu' }, ottoman: { n: 'the Ottoman Empire', k: 'empire', in: 'as' }, easterneurope: { n: 'Eastern Europe', k: 'region', in: 'eu' },
   mainz: { n: 'Mainz', k: 'city', in: 'germany' }, vilna: { n: 'Vilna', k: 'city', in: 'lithuania' }, krakow: { n: 'Krakow', k: 'city', in: 'poland' },
   castle: { n: 'the castle', k: 'spot' }, ellisisland: { n: 'Ellis Island', k: 'spot', in: 'newyork' },
-  liberty: { n: 'the Statue of Liberty', k: 'spot', in: 'newyork' }, lowereastside: { n: 'the Lower East Side', k: 'spot', in: 'newyork' }
+  liberty: { n: 'the Statue of Liberty', k: 'spot', in: 'newyork' }, lowereastside: { n: 'the Lower East Side', k: 'spot', in: 'newyork' },
+  /* chapter 8, The Chronicle Gallery: World War II as places and years only, Eretz Yisroel's years, the Cold War */
+  pearlharbor: { n: 'Pearl Harbor', k: 'spot', in: 'hawaii' }, normandy: { n: 'Normandy', k: 'region', in: 'france' },
+  sovietunion: { n: 'the Soviet Union', k: 'country' }, moscow: { n: 'Moscow', k: 'city', in: 'sovietunion' },
+  washingtondc: { n: 'Washington, D.C.', k: 'city', in: 'america' }, berlinwall: { n: 'the Berlin Wall', k: 'spot', in: 'germany' },
+  oldcity: { n: 'the Old City of Yerushalayim', k: 'spot', in: 'yerushalayim' }
 };
 /* Where the Middle East places sit on the chapter 6 map, [east, north] in degrees (rounded, placed so each way is clear): 8-way heading and
    "the country north of ..." answers are re-derived from these (the way must be within 15 degrees of one of the 8). */
@@ -125,7 +134,10 @@ var GM_YEARS = { 1492: ['Columbus sails west', 'Jews forced out of Spain'], 1519
   1861: ['the Civil War begins'], 1865: ['the 13th Amendment ends slavery'], 70: ['the second Beis Hamikdash is destroyed'],
   1040: ['Rashi is born'], 1096: ['the First Crusade'], 1138: ['the Rambam is born'], 1290: ['Jews forced out of England'], 1306: ['Jews forced out of France'],
   1497: ['Jews forced out of Portugal'], 1698: ['the Baal Shem Tov is born'], 1720: ['the Vilna Gaon is born'], 1880: ['the great wave of immigrants begins'],
-  1914: ['World War I begins'], 1917: ['the first Bais Yaakov opens', 'America joins World War I'], 1918: ['World War I ends'], 1924: ['the great wave of immigrants ends'] };
+  1914: ['World War I begins'], 1917: ['the first Bais Yaakov opens', 'America joins World War I', 'the Balfour Declaration'], 1918: ['World War I ends'], 1924: ['the great wave of immigrants ends'],
+  1939: ['Germany invades Poland'], 1941: ['Pearl Harbor is attacked'], 1944: ['D-Day'], 1945: ['World War II ends'], 1947: ['the UN votes to divide the land'],
+  1948: ['the State of Israel is declared'], 1967: ['the Six-Day War'], 1973: ['the Yom Kippur War'], 1979: ['peace with Egypt'],
+  1987: ['the rally for Soviet Jews'], 1989: ['the Berlin Wall falls'], 1991: ['the Soviet Union ends'] };
 /* Travellers (deliver items): each one's place and year, the pack's own pairing. A deliver item lights exactly one target that fits him. */
 var GM_DEEDS = { 'Francis Scott Key': ['fortmchenry', '1814'], 'the first B&O train': ['bostation', '1827'], 'Rabbi Avraham Rice': ['baltimore', '1840'],
   'the builders of the Lloyd Street Synagogue': ['lloydst', '1845'], 'the first Ner Israel bochurim': ['nerisrael', '1933'],
@@ -143,7 +155,8 @@ var GM_DEEDS = { 'Francis Scott Key': ['fortmchenry', '1814'], 'the first B&O tr
   'Rabbi Yehuda HaNasi': ['eretz'], 'the Amoraim': ['bavel', 'sura', 'pumbedisa'],
   'Rashi': ['france', '1040'], 'the Rambam': ['spain', 'egypt', '1138'], 'the Geonim': ['bavel'], 'the Crusaders': ['eretz'], 'the lords': ['castle'],
   'Doña Gracia Nasi': ['ottoman'], 'the Vilna Gaon': ['vilna', 'lithuania', '1720'], 'the Baal Shem Tov': ['poland', '1698'], 'Sarah Schenirer': ['krakow', '1917'],
-  'the immigrants of the great wave': ['ellisisland', 'newyork', 'lowereastside', '1880'], 'the British army': ['eretz'] };
+  'the immigrants of the great wave': ['ellisisland', 'newyork', 'lowereastside', '1880'], 'the British army': ['eretz'],
+  'David Ben-Gurion': ['eretz', '1948'], 'Natan Sharansky': ['sovietunion', 'eretz'], 'the marchers of 1987': ['washingtondc', '1987'] };
 /* The coast scene (SS.GEO.L03.02): exactly one of each landform and water. */
 var GM_LANDFORMS = ['mountain', 'valley', 'island', 'peninsula', 'river', 'lake', 'bay', 'ocean'];
 var GM_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Shabbos'];
@@ -801,6 +814,53 @@ var GM_BANK = (function () {
     it('place', 'Land on the continent where most of the war was fought.', 'eu', 'eu|na|au'),
     it('deliver', 'Fly the British army to the land it took in 1917-1918.', 'eretz', 'eretz|germany|america', 'the British army')
   ]);
+  /* H1 1939 to 1945 (SS.HIST.L09.01, evidence only). Calm rules (design scene notes): places and years only, plain facts, no war words. */
+  B.H1 = slots('ww2', 'World War II, in order.').concat([
+    it('year', 'Land on the year Germany invaded Poland.', '1939', '1939|1914|1918'),
+    it('year', 'Land on the year Pearl Harbor was attacked.', '1941', '1941|1944|1776'),
+    it('year', 'Land on the year of D-Day.', '1944', '1944|1941|1939'),
+    it('year', 'Land on the year World War II ended.', '1945', '1945|1918|1939'),
+    it('year', 'Land on the year that came first.', '1939', '1939|1945'), it('year', 'Land on the later year.', '1945', '1945|1918'),
+    it('year', 'Land on the year that came first.', '1914', '1914|1939'),
+    it('place', 'Land on Pearl Harbor.', 'pearlharbor', 'pearlharbor|baltimore|plymouth'),
+    it('place', 'Pearl Harbor is in Hawaii. Land on Hawaii.', 'hawaii', 'hawaii|maryland|texas'),
+    it('place', 'Land on Normandy, where D-Day landed.', 'normandy', 'normandy|mainz|vilna'),
+    it('place', 'Normandy is in France. Land on France.', 'france', 'france|germany|japan'),
+    it('place', 'Land on the country Germany invaded in 1939.', 'poland', 'poland|england|japan'),
+    it('place', 'Land on Japan, on the Axis side.', 'japan', 'japan|britain|america'),
+    it('place', 'Land on Britain, an Allied power.', 'britain', 'britain|italy|japan'),
+    it('place', 'Land on the ocean where Pearl Harbor is.', 'pacific', 'pacific|atlantic|indian')
+  ]);
+  /* H2 Eretz Yisroel's years (SS.JHIST.L09.02, evidence only). The wars are years on the river only. */
+  B.H2 = slots('israel', 'Eretz Yisroel\'s years, in order.').concat([
+    it('year', 'Land on the year of the Balfour Declaration.', '1917', '1917|1948|1967'),
+    it('year', 'Land on the year the State of Israel was declared.', '1948', '1948|1947|1776'),
+    it('year', 'Land on the year the UN voted to divide the land.', '1947', '1947|1948|1917'),
+    it('year', 'Land on the year of the Six-Day War.', '1967', '1967|1948|1973'),
+    it('year', 'Land on the year of the Yom Kippur War.', '1973', '1973|1967|1948'),
+    it('year', 'Land on the year of peace with Egypt.', '1979', '1979|1948|1917'),
+    it('year', 'Land on the year that came first.', '1948', '1948|1967'), it('year', 'Land on the later year.', '1967', '1967|1948'),
+    it('year', 'Land on the later year.', '1979', '1979|1973'),
+    it('place', 'Land on the country that ruled the land from 1920 until 1948.', 'britain', 'britain|france|japan'),
+    it('place', 'Land on the Old City of Yerushalayim.', 'oldcity', 'oldcity|pyramids|ellisisland'),
+    it('place', 'Land on the empire Britain took the land from.', 'ottoman', 'ottoman|rome'),
+    it('deliver', 'Fly David Ben-Gurion to the year he declared the State.', '1948', '1948|1917|1967', 'David Ben-Gurion')
+  ]);
+  /* H3 The Cold War (SS.HIST.L09.02, evidence only), with the Chronicle: events from earlier chapters, in order */
+  B.H3 = slots('coldwar', 'The end of the Cold War, in order.').concat(slots('chronicle', 'The Chronicle, oldest first.')).concat([
+    it('year', 'Land on the year the Soviet Union ended.', '1991', '1991|1945|1776'),
+    it('year', 'Land on the year the Berlin Wall fell.', '1989', '1989|1991|1987'),
+    it('year', 'Land on the year of the rally for Soviet Jews.', '1987', '1987|1989|1991'),
+    it('year', 'Land on the year that came first.', '1987', '1987|1991'), it('year', 'Land on the later year.', '1991', '1991|1989'),
+    it('place', 'Land on the city of the 1987 rally for Soviet Jews.', 'washingtondc', 'washingtondc|moscow|rome'),
+    it('place', 'Land on the Berlin Wall.', 'berlinwall', 'berlinwall|kosel|pyramids'),
+    it('place', 'Land on the Soviet Union.', 'sovietunion', 'sovietunion|america|france'),
+    it('place', 'Land on the Cold War rival of the United States.', 'sovietunion', 'sovietunion|france|egypt'),
+    it('place', 'Land on the land about one million Soviet Jews moved to.', 'eretz', 'eretz|japan|au'),
+    it('deliver', 'Fly Natan Sharansky to the land that put him in prison.', 'sovietunion', 'sovietunion|america|britain', 'Natan Sharansky'),
+    it('deliver', 'Fly the marchers of 1987 to their city.', 'washingtondc', 'washingtondc|moscow|rome', 'the marchers of 1987'),
+    it('deliver', 'Fly the marchers of 1987 to their year.', '1987', '1987|1991|1945', 'the marchers of 1987')
+  ]);
   return B;
 })();
 
@@ -845,14 +905,17 @@ var GM_BANK = (function () {
     { id: 'G3', ch: 'm7', op: 'slot', skill: 'SS.JHIST.L08.02', name: 'The wandering' },
     { id: 'G4', ch: 'm7', op: 'slot', skill: 'SS.JHIST.L08.03', name: 'Poland and Lithuania' },
     { id: 'G5', ch: 'm7', op: 'place', skill: 'SS.HIST.L08.02', name: 'Across the ocean' },
-    { id: 'G6', ch: 'm7', op: 'year', skill: 'SS.HIST.L08.03', name: '1914 to 1918' }
+    { id: 'G6', ch: 'm7', op: 'year', skill: 'SS.HIST.L08.03', name: '1914 to 1918' },
+    { id: 'H1', ch: 'm8', op: 'slot', skill: 'SS.HIST.L09.01', name: '1939 to 1945' },
+    { id: 'H2', ch: 'm8', op: 'slot', skill: 'SS.JHIST.L09.02', name: 'Eretz Yisroel\'s years' },
+    { id: 'H3', ch: 'm8', op: 'slot', skill: 'SS.HIST.L09.02', name: 'The Cold War' }
   ];
   L.forEach(function (x) { x.items = bank(x.id); });
   GC_GAMES.maps = {
     id: 'maps',
     name: 'The Map Tower',
     levels: L,
-    chapters: [{ id: 'm1', name: 'Flight School' }, { id: 'm2', name: 'The Globe Hall' }, { id: 'm3', name: 'The Bay Room' }, { id: 'm4', name: 'The American Wing' }, { id: 'm5', name: 'The Hall of Travellers' }, { id: 'm6', name: 'The Ancient Wing' }, { id: 'm7', name: 'The Wandering' }],
+    chapters: [{ id: 'm1', name: 'Flight School' }, { id: 'm2', name: 'The Globe Hall' }, { id: 'm3', name: 'The Bay Room' }, { id: 'm4', name: 'The American Wing' }, { id: 'm5', name: 'The Hall of Travellers' }, { id: 'm6', name: 'The Ancient Wing' }, { id: 'm7', name: 'The Wandering' }, { id: 'm8', name: 'The Chronicle Gallery' }],
     answer: function (lv, d) { return d && d.length === 5 && d[2] != null && String(d[3]).split('|').indexOf(String(d[2])) >= 0 ? String(d[2]) : null; },
     target: function (grade) { return grade != null && grade <= 3 ? 8000 : grade != null && grade <= 5 ? 7000 : 6000; },
     masters: { 'SS.GEO.L02.01': ['A1', 'A2'], 'SS.GEO.L02.02': ['A3'], 'SS.GEO.L03.01': ['B1', 'B2'], 'SS.GEO.L03.02': ['B3'], 'SS.GEO.L03.03': ['B4'], 'SS.GEO.L04.01': ['C1'], 'SS.GEO.L04.02': ['C2'], 'SS.GEO.L05.01': ['D1'], 'SS.GEO.L05.02': ['D2', 'D3'], 'SS.GEO.L07.01': ['F1', 'F2'] }
