@@ -462,6 +462,48 @@ async function page(pg) {
             if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000))) bad('build: right loads and right orders must end the round');
           }
           TLGAME.close(); await sleep(100);
+          /* 3b5. WORLD (G-E6, docs/games/CORE-API.md): the game's scene is the input. targets(item) names the lit targets; the scene calls
+             api.answer(value) (a value that is not lit is ignored); the keys 1-9 and Tab put the keyboard on a target (the scene hears world.focus)
+             and Enter lands; those keys sit off screen until focused; a miss says "You picked <name>" and marks the right one */
+          const WA = d => ['n', 'e', 's'][(d[0] + d[1]) % 3], WN = { n: 'North beacon', e: 'East beacon', s: 'South beacon' };
+          let wApi = null, wFocus = [];
+          TLGAME.register({ id: 'worldtest', name: 'World test', answer: (lv, d) => WA(d), inputFor: () => 'world',
+            targets: () => ['n', 'e', 's'].map(v => ({ v, name: WN[v] })),
+            show: () => ({ text: 'Land on the beacon', pre: 'Land on the beacon', say: 'world' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }),
+            world: { item: (it, api) => { wApi = api; }, focus: f => { wFocus.push(f.v); } } });
+          TLGAME.open('worldtest', { from: 'test' });
+          if (!(await waitFor(() => Q('#tlg [data-tlg="play"]')))) bad('world: the map did not open');
+          else {
+            tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+            let wMiss = false, wKeys = false, g6 = 0;
+            const key6 = k => document.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true }));
+            while (TLGAME.state() && TLGAME.state().round && g6++ < 80) {
+              await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R6 = TLGAME.state().round; if (!R6) break;
+              if (!R6.world || R6.world.length !== 3) { bad('world: inputFor "world" gives the 3 lit targets'); break; }
+              if (Q('#tlg [data-tlg="k"]') || Q('#tlg [data-tlg="c"]')) { bad('world: no number pad and no choice tiles'); break; }
+              const wk = Q('#tlg .tlg-wkeys'); if (!wk || wk.getBoundingClientRect().left > -1000) bad('world: the keyboard keys sit off screen until focused');
+              if (!wApi || typeof wApi.answer !== 'function') { bad('world: the scene gets api.answer'); break; }
+              const ri = ['n', 'e', 's'].indexOf(R6.item.a);
+              if (!wMiss) {
+                wMiss = true;
+                if (wApi.answer('x') !== false || TLGAME.state().round.lock) bad('world: a value that is not lit is ignored');
+                const wrong = ['n', 'e', 's'][(ri + 1) % 3]; wApi.answer(wrong);
+                if (!(await waitFor(() => Q('#tlg .tlg-typed'), 1500)) || !/^You picked/.test(Q('#tlg .tlg-typed').textContent) || Q('#tlg .tlg-typed s').textContent !== WN[wrong] || !Q('#tlg .tlg-c-right [data-wt="' + ri + '"]')) bad('world: a miss says "You picked" with the target\'s name and marks the right one');
+                await sleep(2400); continue;
+              }
+              if (!wKeys) {
+                wKeys = true; wFocus = [];
+                key6(String(ri + 1));
+                if (wFocus[wFocus.length - 1] !== R6.item.a || document.activeElement !== Q('#tlg [data-wt="' + ri + '"]')) bad('world: the key ' + (ri + 1) + ' puts the keyboard on that target and tells the scene');
+                if (Q('#tlg .tlg-wkeys').getBoundingClientRect().left < -1000) bad('world: a focused key shows on screen');
+                document.activeElement.click();
+              } else wApi.answer(R6.item.a);
+              await sleep(300);
+            }
+            if (!wKeys) bad('world: the keys were never tried');
+            if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000))) bad('world: right landings (scene taps and keys) must end the round');
+          }
+          TLGAME.close(); await sleep(100);
         }
         /* 3c. THE SKY BRIDGES GROWS (G-E1G): the trail map and Reb Ezra's chapter moment on the map; the River Gorge (3 in a row lifts the
            stones high and dry) and the High Falls (a gust at stone 6: 5 in a row ties the anchor ropes) react to his answers and report on the
