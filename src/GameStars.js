@@ -56,14 +56,13 @@ var GS_BANK = {
     ['front', 'וּמַיִם', 'and water', 'ו', 'water'],
     ['trace', 'יוֹם · וְעֵץ', 'day|and|a tree', 'english'], ['trace', 'לַיְלָה · וְאֶרֶץ', 'night|and|land', 'english'],
     ['trace', 'עֵץ · וּמַיִם', 'a tree|and|water', 'english'],
-    ['trace', 'וְעֵץ', 'find the hook letter in front|say and|say the word after it', 'steps'],
     ['find', 'וְלַיְלָה · אוֹר · וּמַיִם · יוֹם · וְעֵץ', '1,3,5', 'every word with the hook ו (and) in front'],
     ['find', 'עֵץ · וְאוֹר · שָׁמַיִם · יוֹם · וְאֶרֶץ', '2,5', 'every word with the hook ו (and) in front'],
     ['find', 'לַיְלָה · מַיִם · וְיוֹם · וְשָׁמַיִם', '3,4', 'every word with the hook ו (and) in front'],
     ['find', 'מַיִם · וְיוֹם · אֶרֶץ · וְלַיְלָה · שָׁמַיִם', '2,4', 'every word with the hook ו (and) in front'],
     ['trace', 'אֶרֶץ · וּמַיִם', 'land|and|water', 'english'], ['trace', 'שָׁמַיִם · וְעֵץ', 'sky|and|a tree', 'english'],
     ['trace', 'עֵץ · וְלַיְלָה', 'a tree|and|night', 'english'], ['trace', 'מַיִם · וְאֶרֶץ', 'water|and|land', 'english'],
-    ['trace', 'וּמַיִם', 'find the hook letter in front|say and|say the word after it', 'steps']
+    ['find', 'וְאוֹר · יוֹם · וּמַיִם · לַיְלָה', '1,3', 'every word with the hook ו (and) in front'], ['find', 'עֵץ · וְשָׁמַיִם · מַיִם · וְיוֹם · וְאֶרֶץ', '2,4,5', 'every word with the hook ו (and) in front']
   ],
   /* A3 Little letters in front: the, in, to, from (LK.CHU.L02.04), on the seven words */
   A3: [
@@ -109,9 +108,8 @@ var GS_BANK = {
     ['find', 'קָרָא · בָּרָא · וַיִּקְרָא · לֵאמֹר', '1,3', 'every word with the call root'],
     ['find', 'וַיֹּאמֶר · בָּרָא · קָרָא · וַיִּבְרָא', '2,4', 'every word with the create root'],
     ['find', 'לֵאמֹר · בָּרָא · וַיִּקְרָא', '1', 'every word with the say root'],
-    ['trace', 'וַיִּבְרָא', 'find the little letters in front|cover them|read the three root letters|say the meaning', 'steps'],
-    ['trace', 'וַיִּקְרָא', 'find the little letters in front|cover them|read the three root letters|say the meaning', 'steps'],
-    ['trace', 'וַיִּבְרָא', 'and|He created', 'english'], ['trace', 'וַיִּקְרָא', 'and|He called', 'english']
+    ['trace', 'וַיִּבְרָא', 'and|He created', 'english'], ['trace', 'וַיִּקְרָא', 'and|He called', 'english'],
+    ['count', 'קָרָא · וַיֹּאמֶר · בָּרָא · לֵאמֹר', '2', 'How many words have the say root?', '2,4'], ['count', 'וַיִּבְרָא · וַיִּקְרָא · בָּרָא', '2', 'How many words have the create root?', '1,3']
   ],
   /* B2 His, her, their: the tails (LK.CHU.L03.02). The level asks "Which tail? Light its star". אֹתוֹ means him or it (the lesson's own match), not his: so it is left out of the game (review 18). */
   B2: [
