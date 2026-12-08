@@ -19,6 +19,7 @@ DECIDED:
 - No pull request until gate 5; its first pull request carries "hold" until the HoS says yes (gate 6).
 
 OPEN:
+- 2026-12-08 06:30: TAKEN OVER by https://claude.ai/code/session_01F5TiU3fH14MFwm4YvHdszC (lock claude/claim-game-G-E1X). The kit #1322 has no hold since 2026-12-03 13:53 and its tests run now (owner active 06:13). Next: when it is live, gate 2.
 - 2026-12-03 12:58: the kit (#1322) is open and waits for the HoS's yes; Look A (painted) is picked. After 3 quiet check-ins this session stopped scheduling them (master prompt 2.0, Part 6c). Whoever comes next (this session or a takeover): when #1322 is live, start NEXT step 1 (gate 2, the lock-steps scene in Look A on the kit).
 
 RUN:
