@@ -116,11 +116,11 @@
   function why(it) {
     var d = it.d || [], k = d[0], a = String(it.a), P = parts(a), F = P ? famOf(P.base) : null;
     if (k === 'aim' || k === 'recall' || k === 'lit' || k === 'front') {
-      var pre = P && P.pre.length ? P.pre.map(function (p) { return '<b>' + esc(p) + '</b>'; }).join(' and ') + ' + ' : '';
       var hid = k === 'front' && d[3] !== 'ה' && /(^| )the /.test(a) ? '<p>The vowel under <b>' + esc(d[3]) + '</b> hides a ה: it means <b>the</b>.</p>' : '';
-      var ord = P && P.pre.length && (k === 'front' || k === 'lit') ? '<p>Front letter first: tap <b>' + esc(P.pre.join(', then ')) + '</b>, then <b>' + esc(P.base) + '</b>.</p>' : '';   /* review 4: the order rule */
-      var frN = P && P.pre.length ? ((famOf(P.pre[0]) || {}).name || 'Front letters') : '';   /* review 5: each piece in its own family (and is never in Day 1) */
-      return '<div class="gs-why"><p>It means <b>' + esc(a) + '</b>.</p>' + hid + ord + '<p><b>' + esc(P ? P.base : a) + '</b> lives in <b>' + esc(F ? F.name : '') + '</b>' + (frN ? '; ' + pre.replace(/ \+ $/, '') + ' ' + (P.pre.length > 1 ? 'live' : 'lives') + ' in <b>' + esc(frN) + '</b>' : '') + '.</p></div>';
+      var frN = P && P.pre.length ? ((famOf(P.pre[0]) || {}).name || 'Front letters') : '', fn = F ? F.name : '';   /* review 5: each piece in its own family (and is never in Day 1) */
+      var tail = P && P.pre.length ? '<p>Tap ' + P.pre.map(function (p) { return '<b>' + esc(p) + '</b>'; }).join(', then ') + ' in <b>' + esc(frN) + '</b>, then <b>' + esc(P.base) + '</b> in <b>' + esc(fn) + '</b>.</p>'   /* review 6: the order and the families in one line (the why is at most 3 lines) */
+        : '<p><b>' + esc(a) + '</b> lives in <b>' + esc(fn) + '</b>.</p>';
+      return '<div class="gs-why"><p>It means <b>' + esc(a) + '</b>.</p>' + hid + tail + '</div>';
     }
     if (k === 'trace') return '<div class="gs-why"><p>In order: <b>' + esc(a.split('|').join(' → ')) + '</b></p></div>';
     if (k === 'find') { var w0 = words(d); return '<div class="gs-why"><p>These fit: <b class="gs-he gs-small" lang="he" dir="rtl">' + esc(a.split(',').map(function (i) { return w0[Number(i) - 1] || ''; }).join('  ·  ')) + '</b></p></div>'; }
@@ -291,7 +291,7 @@
   /* a little row of lamps in the sky, just below the six days (right to left for Hebrew words: the first word on the right) */
   /* review 2: the lamps wrap into rows (3 a row on a phone, 5 on a Chromebook) in reading order, and Done sits on its own line below */
   function lampRow(list, he) {   /* review 2-3: lamps pack into rows by the real width of their names (reading order; Done alone below), so no two names touch */
-    var P = px(), ppd = innerHeight / 55, maxW = innerWidth - 40, gap = 28, dn = list.filter(function (L) { return L.done; }), ws = list.filter(function (L) { return !L.done; }), rows = [], cur = [], cw = 0;
+    var P = px(), ppd = innerHeight / 55, maxW = innerWidth - (small() ? 40 : 200), gap = 28, dn = list.filter(function (L) { return L.done; }), ws = list.filter(function (L) { return !L.done; }), rows = [], cur = [], cw = 0;
     if (he) ws = ws.slice().reverse();
     ws.forEach(function (L) { var w0 = boxW(L.text, P, L.he); L.lh = Math.max(22, Math.min(P, P * maxW / w0)); var w = Math.max(boxW(L.text, L.lh, L.he), 56);   /* review 4: a long step shrinks to fit the screen */ if (cur.length && (cw + gap + w > maxW || cur.length >= (small() ? 3 : 5))) { rows.push(cur); cur = []; cw = 0; } cur.push([L, w]); cw += (cur.length > 1 ? gap : 0) + w; });
     if (cur.length) rows.push(cur); var out = [], dy = (P * 1.5 + 44) / ppd;
@@ -321,7 +321,7 @@
     var t = '', k = V.it && (V.it.d || [])[0];
     if (V.pre.length) t = V.pre.join(' ') + ' …';
     else if (V.seq.length) t = V.seq.join(' → ') + (V.seq.length < V.need ? ' → …' : '');
-    else if (k === 'find' && Object.keys(V.sel).length) t = Object.keys(V.sel).length + ' lit';
+    else if (k === 'find' && (V.nudge || 0) > performance.now()) { t = 'Light at least one word first.'; setTimeout(function () { if (V) built(); }, 2700); }   /* review 6: Done with nothing lit is not an answer; the lit lamps show the count themselves */
     el.innerHTML = t && W.TLK ? TLK.pill('now', t) : ''; el.style.display = t ? '' : 'none';
   }
 
@@ -441,11 +441,11 @@
     if (open && V.gateT && tn - V.gateT < 3) { var gr = (tn - V.gateT) / 3; x.strokeStyle = 'rgba(255,224,160,' + (0.85 * (1 - gr)).toFixed(3) + ')'; x.lineWidth = 3; x.beginPath(); x.arc(gx + gw * 0.5, h * 0.6, 10 + gr * 60, 0, 7); x.stroke(); }
     t = performance.now() / 1000; var tgtI = Math.min(n, N - 1), k = V.reduce || (V.S && V.S.flat) || !V.stripT ? 1 : Math.min(1, (t - V.stripT) * 2.2); V.stripT = t;   /* its own clock: the flat version's stage clock stands still */ V.stripI = V.stripI == null ? tgtI : V.stripI + (tgtI - V.stripI) * k;
     var a = Math.floor(V.stripI), f = V.stripI - a, pa = pt(a), pb = pt(Math.min(N - 1, a + 1)), lx = pa[0] + (pb[0] - pa[0]) * f, ly = pa[1] + (pb[1] - pa[1]) * f, walk = Math.abs(tgtI - V.stripI) > 0.02 ? Math.sin((t || 0) * 14) * 1.5 : 0;
-    var lg = x.createRadialGradient(lx + 7, ly - 14, 0, lx + 7, ly - 14, 18); lg.addColorStop(0, 'rgba(255,236,180,1)'); lg.addColorStop(0.25, 'rgba(255,180,80,0.85)'); lg.addColorStop(1, 'rgba(255,170,70,0)'); x.fillStyle = lg; x.beginPath(); x.arc(lx + 7, ly - 14, 18, 0, 7); x.fill();
-    [[-6, 1], [3, 0.88]].forEach(function (m, j) { var bx = lx + m[0], by = ly - 1 + (j ? -walk : walk), s0 = m[1];   /* two travellers in long coats and hats, walking */
+    var LZ = small() ? 1.1 : 1.4; var lg = x.createRadialGradient(lx + 7 * LZ, ly - 14 * LZ, 0, lx + 7 * LZ, ly - 14 * LZ, 18); lg.addColorStop(0, 'rgba(255,236,180,1)'); lg.addColorStop(0.25, 'rgba(255,180,80,0.85)'); lg.addColorStop(1, 'rgba(255,170,70,0)'); x.fillStyle = lg; x.beginPath(); x.arc(lx + 7 * LZ, ly - 14 * LZ, 18, 0, 7); x.fill();
+    [[-6, 1], [3, 0.88]].forEach(function (m, j) { var zs = small() ? 1.1 : 1.4, bx = lx + m[0] * zs, by = ly - 1 + (j ? -walk : walk), s0 = m[1] * zs;   /* review 6: big enough to see */   /* two travellers in long coats and hats, walking */
       x.fillStyle = '#0d111c'; x.beginPath(); x.moveTo(bx - 4 * s0, by); x.lineTo(bx - 3 * s0, by - 14 * s0); x.lineTo(bx + 3 * s0, by - 14 * s0); x.lineTo(bx + 4 * s0, by); x.fill();
       x.beginPath(); x.arc(bx, by - 17 * s0, 3 * s0, 0, 7); x.fill(); x.fillRect(bx - 4.5 * s0, by - 20.5 * s0, 9 * s0, 1.6 * s0); x.fillRect(bx - 2.6 * s0, by - 23 * s0, 5.2 * s0, 3 * s0); });
-    x.fillStyle = '#ffe9b0'; x.beginPath(); x.arc(lx + 7, ly - 14, 2.6, 0, 7); x.fill();
+    x.fillStyle = '#ffe9b0'; x.beginPath(); x.arc(lx + 7 * LZ, ly - 14 * LZ, 2.6, 0, 7); x.fill();
   }
   function cardRect() { var e = document.querySelector('#tlg #tlg-card') || document.querySelector('#tlg .tlg-panel'); return e ? e.getBoundingClientRect() : null; }
   function px() { return small() ? 40 : 48; }   /* B4: the names he answers with, on screen */
@@ -465,11 +465,11 @@
     Object.keys(V.sp).forEach(function (key) {
       var o = V.sp[key], s = o.s, isUp = up(s, lv), inF = V.fl && V.fl.indexOf(s.f) >= 0, tgt = !!on[key] || (V.mode === 'fam' && on[s.f]);
       var fl = Math.max(0, 1 - (t - o.flare) / 0.9), dm = Math.max(0, 1 - (t - o.dim) / 1.8), tw = 0.88 + 0.12 * Math.sin(t * 2.1 + s.az), focus = V.mode !== 'fam' && V.tg0 && V.tg0.id === key, shown0 = V.mode === 'shown' && V.light && V.light.indexOf(key) >= 0;
-      var size = (isUp ? (o.lit || shown0 ? 46 * (shown0 ? 1 + 0.15 * Math.sin(t * 7) : 1) : tgt ? (V.mode === 'fam' ? 26 : 40) : inF ? 20 : 12) : 6) * (1 + fl * 1.8) * tw;
+      var size = (isUp ? (o.lit || shown0 ? 46 * (shown0 ? 1 + 0.15 * Math.sin(t * 7) : 1) : tgt ? (V.mode === 'fam' ? 26 : 40) : inF ? 20 : 12) : 6) * (1 + fl * 2.6) * tw;   /* review 6: a right answer flares big */
       o.g.scale.set(size * wpp, size * wpp, 1); o.g.material.opacity = isUp ? (dm ? 0.45 : 1) : 0.3;
       o.g.material.color.set(dm ? '#ff8f80' : o.lit ? '#ffd76a' : '#e6ecff');
-      var rs = (focus || shown0 ? 70 : fl ? 50 + fl * 60 : 0); o.ring.material.opacity = focus || shown0 ? 0.9 : fl * 0.9; o.ring.scale.set(rs * wpp, rs * wpp, 1);
-      var shownS = shown0, named = isUp && V.mode !== 'lamps' && !under(o) && !(V.mode === 'star' && !inZ(s)) && (shownS || (V.mode === 'shown' && s.f === V.zoom) || (V.mode === 'star' && inZ(s) && !V.hideNames) || V.mode === 'trace' && inF || (o.lit && V.mode !== 'fam') || (fl > 0 && !V.hideNames) || (dm > 0));
+      var rs = (focus || shown0 ? 70 : fl ? 60 + fl * 110 : 0); o.ring.material.opacity = focus || shown0 ? 0.9 : fl * 0.9; o.ring.scale.set(rs * wpp, rs * wpp, 1);
+      var shownS = shown0, named = isUp && V.mode !== 'lamps' && !under(o) && !(V.mode === 'star' && !inZ(s)) && (shownS || (V.mode === 'shown' && s.f === V.zoom) || (V.mode === 'star' && inZ(s) && !V.hideNames) || V.mode === 'trace' && inF || (o.lit && V.mode !== 'fam' && V.mode !== 'shown') || (fl > 0 && !V.hideNames) || (dm > 0));
       var lh = ((V.mode === 'star' || V.mode === 'trace') && tgt) || shownS ? P : 26, q = named && scr(s.az, s.alt);
       o.lb.visible = false; o.lb.scale.set(lh * wpp * o.lb.userData.ar * 1.5, lh * wpp * 1.5, 1);
       if (q) cands.push({ k: key, o: o, x: q[0], y: q[1], w: lh * 1.5 * o.lb.userData.ar, h: lh * 1.5, g: lh * 0.375, below: labelBelow(s), pri: shownS || (tgt && V.mode !== 'fam') ? 3 : o.lit && V.it ? 2 : 1 });
@@ -524,7 +524,7 @@
     }
     if (V.mode === 'trace') { if (V.seq.indexOf(t.id) >= 0 && !V.dupOk) { sfx('tap'); return; } V.seq.push(t.id); flare(t.id, now); built(); sfx('tap'); if (V.seq.length >= V.need) V.api.pick(V.seq.join('|')); repaintFlat(); return; }
     if (V.mode === 'lamps') {
-      if (k === 'find') { if (t.id === 'done') { V.api.pick(Object.keys(V.sel).map(Number).sort(function (p, q) { return p - q; }).join(',')); return; } if (V.sel[t.id]) delete V.sel[t.id]; else V.sel[t.id] = 1; built(); sfx('tap'); repaintFlat(); return; }
+      if (k === 'find') { if (t.id === 'done' && !Object.keys(V.sel).length) { V.nudge = performance.now() + 2600; built(); sfx('tap'); return; } if (t.id === 'done') { V.api.pick(Object.keys(V.sel).map(Number).sort(function (p, q) { return p - q; }).join(',')); return; } if (V.sel[t.id]) delete V.sel[t.id]; else V.sel[t.id] = 1; built(); sfx('tap'); repaintFlat(); return; }
       if (k === 'count') { V.api.pick(t.id); return; }
       if (V.seq.indexOf(t.id) >= 0 && !V.dupOk) { sfx('tap'); return; } V.seq.push(t.id); built(); sfx('tap'); if (V.seq.length >= V.need) V.api.pick(V.seq.join('|')); repaintFlat(); return;
     }
@@ -569,7 +569,7 @@
       var o = V.sp2[s.t] || {}, tgt = !!on[s.t] || (V.mode === 'fam' && on[s.f]), r = (o.lit ? 10 : tgt ? 8 : 4) * dpr, gr = x.createRadialGradient(X, Y, 0, X, Y, r * 3);
       gr.addColorStop(0, '#fff'); gr.addColorStop(0.3, o.lit ? 'rgba(255,215,106,.95)' : 'rgba(220,230,255,.85)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.beginPath(); x.arc(X, Y, r * 3, 0, 7); x.fill();
       if (V.tg0 && V.tg0.id === s.t) { x.strokeStyle = '#ffd66e'; x.lineWidth = 4 * dpr; x.beginPath(); x.arc(X, Y, r * 3.4, 0, 7); x.stroke(); }
-      var shown0 = V.mode === 'shown' && V.light && V.light.indexOf(s.t) >= 0, named = shown0 || (V.mode === 'shown' && s.f === V.zoom) || (V.mode === 'star' && inZ(s) && !V.hideNames) || (V.mode === 'trace' && V.fl.indexOf(s.f) >= 0) || (o.lit && V.mode !== 'fam'); if (V.mode === 'lamps') named = false;   /* review 5: no star name over the lamps */
+      var shown0 = V.mode === 'shown' && V.light && V.light.indexOf(s.t) >= 0, named = shown0 || (V.mode === 'shown' && s.f === V.zoom) || (V.mode === 'star' && inZ(s) && !V.hideNames) || (V.mode === 'trace' && V.fl.indexOf(s.f) >= 0) || (o.lit && V.mode !== 'fam' && V.mode !== 'shown'); if (V.mode === 'lamps') named = false;   /* review 5: no star name over the lamps */
       var n = ((V.mode === 'star' || V.mode === 'trace') && tgt) || shown0 ? px() : 24, c0 = scr(s.az, s.alt); taken.push([c0[0] - 6, c0[0] + 6, c0[1] - 6, c0[1] + 6]);
       if (named) cands.push({ k: s.t, n: n, x: c0[0], y: c0[1], w: boxW(s.t, n), h: n * 1.5, g: n * 0.375, below: labelBelow(s), pri: shown0 || (tgt && V.mode !== 'fam') ? 3 : o.lit && V.it ? 2 : 1 }); });
     Object.keys(FAM).forEach(function (fk) { if (V.fl.indexOf(fk) < 0 || !(V.mode === 'fam' || V.mode === 'trace')) return; var F = FAM[fk], q = scr(F.az, nameAlt(F)).slice(), n = V.mode === 'fam' ? px() : 22, bw = boxW(skyName(fk), n), foc = V.mode === 'fam' && V.tg0 && V.tg0.id === fk; q[0] = Math.max(6 + bw / 2, Math.min(innerWidth - 6 - bw / 2, q[0]));
@@ -600,6 +600,7 @@
     input: 'world', still: true, label: label,
     answer: function (lv, d) { return d && d[2] != null ? String(d[2]) : ''; },
     show: show, why: why, missSay: missSay, howTo: howTo,
+    notNow: function (d) { return !!(d && d[0] === 'recall' && V && !(V.aimed || {})[d[1]]); },   /* review 6: a hidden-name recall only after he has found that word with its name shown this round */
     sameAs: function (d, p) { return !!(d && p && (d[1] === p[1] || (d[2] === p[2] && d[0] !== 'count'))); },   /* review 5: never the same word (or the same meaning) twice in a row */
     words: { level: 'night', Level: 'Night', levels: 'nights', unit: 'star', units: 'stars', Units: 'Stars', item: 'word', trail: 'star chart', build: 'Light', builds: 'lights', built: 'lit',
       crossed: 'The travellers reached the gate!', higher: 'A new part of the sky!', rule: 'Each word you know lights a star. Light 20 stars to bring the travellers to the gate.', picked: 'You picked' },
@@ -629,13 +630,13 @@
         el.addEventListener('pointerup', tap); document.addEventListener('pointerup', tapUi, true);
       },
       scene: function (o) { if (!V) return; V.endOn = false; if (o.kind === 'map' || o.kind === 'intro') { V.it = null; V.mode = ''; if (o.kind === 'map') { V.lv = o.level && o.level.id ? String(o.level.id).slice(0, 2) : 'C3'; V.sp2 = {}; STARS.forEach(function (x) { var on = !!MAPDONE[x.join]; if (V.sp && V.sp[x.t]) V.sp[x.t].lit = on ? 1 : 0; if (on) V.sp2[x.t] = { lit: 1 }; }); lines(); } V.lampList = []; V.sel = {}; V.seq = []; syncLamps(); V.dawnOn = false; V.fl = field(V.lv); V.goal = { az: -6, alt: 22, fov: 66, cx: innerWidth / 2, cy: innerHeight * 0.55 }; built(); repaintFlat(); } },
-      roundStart: function (o) { if (!V) return; V.endOn = false; V.lv = String((o.level && o.level.id) || o.lv || V.lv).slice(0, 2); V.first = true; V.dawnOn = false; V.bends = 0; V.innT = 0; V.gateT = 0; V.taleAt = 0; var tl0 = document.getElementById('gs-tale'); if (tl0) tl0.style.opacity = '0'; Object.keys(V.sp || {}).forEach(function (k) { V.sp[k].lit = 0; }); V.sp2 = {}; lines(); },
+      roundStart: function (o) { if (!V) return; V.endOn = false; V.lv = String((o.level && o.level.id) || o.lv || V.lv).slice(0, 2); V.first = true; V.dawnOn = false; V.bends = 0; V.aimed = {}; V.innT = 0; V.gateT = 0; V.taleAt = 0; var tl0 = document.getElementById('gs-tale'); if (tl0) tl0.style.opacity = '0'; Object.keys(V.sp || {}).forEach(function (k) { V.sp[k].lit = 0; }); V.sp2 = {}; lines(); },
       item: function (it) {
         if (!V) return; startItem(it); if (V.sp) lines();
         var q = ask(it); if (V.first) { q = 'Tonight, the road to Yerushalayim. ' + q; V.first = false; }
         if (W.TLVoice) try { TLVoice.say(q, { q: true }); } catch (e) {}   /* the question with every word (B5); the first one opens the night */
       },
-      answer: function (r) {
+      answer: function (r) { if (V && r && r.ok && r.item && (r.item.d || [])[0] === 'aim') (V.aimed = V.aimed || {})[r.item.d[1]] = 1;
         if (!V) return; var it = r.item, d = it.d || [], k = d[0], a = String(it.a), now = V.S ? V.S.time || 0 : 0, st = TLGAME.state(), picked = st && st.round ? String(st.round.typed || '') : '';
         var P0 = parts(a), light = k === 'trace' ? a.split('|') : P0 ? P0.pre.concat([P0.base]) : []; V.light = light;
         if (r.ok) {

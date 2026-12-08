@@ -249,7 +249,7 @@
     if (R.ease > 0 && (prev.length || old.length)) { R.ease--; return itemFrom(pick(prev.length ? prev : old)); }   /* he is struggling: a few easier facts to get his feet back */
     var left = R.need - R.stones, needCur = 12 - R.onLv;   /* the server counts a round only with 12+ answers on his level: never let that slip out of reach */
     var r = rnd(100), id = needCur >= left || r < 70 || (!prev.length && !old.length) ? R.lv : r < 90 && prev.length ? pick(prev) : old.length ? pick(old) : (prev.length ? pick(prev) : R.lv);
-    var g1 = GAMES[S.id], same = function (x) { var a = JSON.stringify([x.lv, x.d]); if (a === R.last) return true; if (typeof g1.sameAs === 'function' && R.item) { try { return !!g1.sameAs(x.d, R.item.d); } catch (e) {} } return false; };   /* optional sameAs(d, prevD) (G-K2): two items that would feel like the same question twice in a row */
+    var g1 = GAMES[S.id], same = function (x) { var a = JSON.stringify([x.lv, x.d]); if (a === R.last) return true; if (typeof g1.notNow === 'function') { try { if (g1.notNow(x.d)) return true; } catch (e) {} } if (typeof g1.sameAs === 'function' && R.item) { try { return !!g1.sameAs(x.d, R.item.d); } catch (e) {} } return false; };   /* optional sameAs(d, prevD) (G-K2): two items that would feel like the same question twice in a row; optional notNow(d): an item that should not come yet (a recall before its word was seen) */
     var it, tries = 0; do { it = itemFrom(id, id === R.lv && rnd(100) < 30); tries++; } while (tries < 6 && same(it));
     return it;
   }
