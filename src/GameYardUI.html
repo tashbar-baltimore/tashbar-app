@@ -274,6 +274,22 @@
   };
 
   /* the stones laid are written on top: the course he is building, and its goal */
+  /* ---------- the Stone Gate at the top of his map (mapTop): one pier stone per job done, Reb Avraham the foreman beside it ---------- */
+  function foremanSvg(x, y) {   /* Reb Avraham, the foreman: a stand-in drawn in code until his picture comes (GAME-E5-1), work apron, dark hat, short beard */
+    return '<g transform="translate(' + x + ' ' + y + ')"><ellipse cx="0" cy="40" rx="15" ry="4" fill="rgba(0,0,0,.18)"/><path d="M-12 40 L-10 9 Q0 3 10 9 L12 40 Z" fill="#3a4152"/><path d="M-7 12 L7 12 L8 38 L-8 38 Z" fill="#c9a76e"/>' +
+      '<circle cx="0" cy="-1" r="9" fill="#e8c39e"/><path d="M-7 2 Q0 13 7 2 Q0 7 -7 2 Z" fill="#5a3a1e"/><rect x="-11" y="-13" width="22" height="4" rx="1" fill="#1d1f26"/><rect x="-7" y="-21" width="14" height="9" rx="2" fill="#1d1f26"/></g>';
+  }
+  function mapTop(v) {
+    var ls = (v && v.levels) || [], done = ls.filter(function (l) { return l.state === 'mastered' || l.state === 'placed' || l.state === 'built'; }).length, all = ls.length || 13;
+    var won = v && v.boss && Object.keys(v.boss).some(function (k) { return v.boss[k]; }), W = 380, H = 150, i, h = '';
+    var per = Math.round(done / all * 20); if (won) per = 20;
+    for (i = 0; i < 20; i++) { var side = i % 2 ? 1 : -1, row = Math.floor(i / 2), x0 = 190 + side * 44 - 20, y0 = 128 - (row + 1) * 10;
+      h += '<rect x="' + x0 + '" y="' + y0 + '" width="40" height="9" rx="1.5" fill="' + (i < per ? '#d9c39a' : '#f3eee4') + '" stroke="' + (i < per ? '#8a6a3a' : '#d6cfc0') + '"/>'; }
+    if (per >= 20) h += '<rect x="138" y="14" width="104" height="14" rx="2" fill="#d9c39a" stroke="#8a6a3a"/>';
+    var line = won ? 'The Stone Gate stands! The families can walk in.' : done ? done + ' of ' + all + ' jobs done. The gate is rising.' : 'The gate starts with you. Send Reb Avraham a load!';
+    return { html: '<div class="tly-top"><svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="max-width:380px;display:block;margin:0 auto" role="img" aria-label="' + esc(line) + '">' +
+      '<rect x="0" y="128" width="' + W + '" height="22" fill="#d8c29a"/>' + h + foremanSvg(320, 86) + '</svg><p class="tly-story">' + esc(line) + '</p></div>', say: line };
+  }
   function endLines(sum) {
     var o = [];
     if (sum.mode === 'boss') o.push(sum.bossWon ? 'The Stone Gate is raised! The first families can walk in.' : 'The gate needs a few more courses. Try the test again.');
@@ -291,7 +307,7 @@
     subj: 'Math', icon: '🧱', blurb: 'Place value: build every load from slabs, beams and blocks',
     skills: ['MATH.PV.L03.02', 'MATH.PV.L03.03', 'MATH.PV.L03.01', 'MATH.PV.L03.04'],
     covers: ['MATH.PV.L03.02', 'MATH.PV.L03.03', 'MATH.PV.L03.01', 'MATH.PV.L03.04'],
-    words: { level: 'job', Level: 'Job', levels: 'jobs', unit: 'load', units: 'loads', Units: 'Loads', item: 'order', trail: 'yard', build: 'Build', builds: 'builds', built: 'built',
+    words: { level: 'job', Level: 'Job', levels: 'jobs', unit: 'load', units: 'loads', Units: 'Loads', item: 'load', trail: 'yard', build: 'Build', builds: 'builds', built: 'built',
       crossed: 'Course laid!', higher: 'The gate rises!', rule: 'Each right load lays a stone on the gate. 20 stones lay a course.', undo: 'Undo' },
     story: { lines: ['Families are moving into the new quarter before Pesach.', 'Every house, the well and the gate are built from this yard.', 'You run the yard. Every load that leaves is yours.'],
       say: 'Families are moving into the new quarter before Pesach. Every house, the well and the gate are built from this yard. You run the yard. Every load that leaves is yours.' },
@@ -299,8 +315,9 @@
     inputFor: inputFor, build: build, order: order, choices: choices,
     show: show, missSay: missSay, howTo: howTo, why: why,
     endLines: endLines,
+    mapTop: mapTop,
     world: world
   });
-  try { var st = document.createElement('style'); st.textContent = '#tlg mark.tly-lit{background:#ffd65a;color:#2a1606;border-radius:6px;padding:0 4px}#tlg .tly-ear{font-weight:700}#tlg .tly-pair{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}#tlg .tly-pair>b{font-size:28px}#tlg .tly-line{font-size:24px;font-weight:800;letter-spacing:.5px}#tlg svg.tly-why{max-width:100%;height:auto}'; document.head.appendChild(st); } catch (e) {}
+  try { var st = document.createElement('style'); st.textContent = '#tlg mark.tly-lit{background:#ffd65a;color:#2a1606;border-radius:6px;padding:0 4px}#tlg .tly-ear{font-weight:700}#tlg .tly-story{text-align:center;font-weight:600;margin:4px 0 10px}#tlg .tly-pair{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}#tlg .tly-pair>b{font-size:28px}#tlg .tly-line{font-size:24px;font-weight:800;letter-spacing:.5px}#tlg svg.tly-why{max-width:100%;height:auto}'; document.head.appendChild(st); } catch (e) {}
 })();
 </script>
