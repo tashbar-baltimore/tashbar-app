@@ -74,3 +74,19 @@ RUN
 - 2026-12-08 gate 4 Grade 3 run: no errors, 14 answers a minute (Chromebook), 15 (phone). Note for the core (not Snowline): the end card's Speed is the page's median, 'New best' is the server's median; with the look bot answering in 0.6 s they differ (0.6 vs 4.2 s). A real boy sees matching numbers; only worth a look if a fast boy reports it. Fork sign now sits just over the gates (phone: clear of the card). Look harness: ONLY=slow adds the full run, race, calm and slow Chromebook.
 - 2026-12-08 slow Chromebook: alone it stays 3D (27 fps); after 12 slopes in one sitting it steps down to the flat slope. That is the kit's own rule (90 frames over 34 ms, twice) at the edge of 29 fps, not a leak (the kit frees everything). So the flat slope matters: it now has the skier picture (above the tiles on a phone) and snowy peaks. Look harness: FLAT=1 shows the flat slope (window.TL_LOOK_FLAT). Flat slope has no chapter twists yet.
 - 2026-12-08 GATE 4 DONE: three made-up boys (Grades 3, 5, 7), 1366x768 and 390 px, slow Chromebook run each: no errors; 14 answers a minute (Chromebook), 15 (phone); slow Chromebook (CPU 4x, after the full run) steps down to the flat slope at 33-40 fps there. Pictures looked at (map, race run, calm, flat, every slope's first run). NEXT: gate 5 two fresh reviews (art director, then play/teaching), fix, gate 6 HOS LOOK page, pull request.
+- 2026-12-08 GATE 5 ART DIRECTOR (fresh reviewer): LOOK 2/5, does not ship. Gate 2 never passed (no APPROVED pictures on G-E2.md), so the look must pass gate 2 again before gate 5. Fix list, most important first:
+  1 plain code shapes (TASTE 22): mountains smooth cones, pines stacked cones, ice wall a box, cornice a slab, fork sign floats with no post, boulders do not sit in the snow -> painted models (ridged peaks, layered snowy pines, blue ice with depth, curled cornice, sign on a post), or painted pictures.
+  2 frozen lake reads as a sports field (khaki ground, white bands, blue stripe) -> real dark glossy ice with cracks and drifts.
+  3 snow moire/flicker far away (corduroy), moguls a flat ring texture -> anisotropic filtering, fade grooves with distance, real bumps.
+  4 flat 2D world and end card do not match the 3D look -> painted backdrop; end card on the 3D world.
+  5 every word twice (sign + tile) and the tile panel hides the slope (TASTE 13).
+  6 phone gates: tall posts nearly touching, small plates, long words unreadable.
+  7 plate text size jumps (fit-to-width) -> wider plates, one size.
+  8 a miss shows nothing in the world; skier head overlaps a plate (miss-A1).
+  9 run-middle: HUD 10 of 20 but no planted poles visible.
+  10 H1 lantern post through a plate, blown-out halos; F1/K1 fence rails through plates; skier ghost through the end card.
+  11 blurred trees through the cards look like smudges.
+  12 story: Reb Nosson and horses small, hard white base disc, cut off on phone.
+  13 light vs chapter title (Night Flight F1 in daylight).
+  14 skier pose frozen; lean and plant poles.
+  15 phone run-middle HUD "0.0 seconds a gate"; end card 0.6 vs New best 4.2.
