@@ -258,10 +258,12 @@ async function page(pg) {
         if (!Q('#tlg canvas')) bad('the 3D world (a canvas) is missing');
         /* 2. placement: A1 right twice, then A2 wrong -> his trail starts at A2 */
         tap('[data-tlg="go"]'); await waitFor(() => TLGAME.state() && TLGAME.state().round);
-        for (let i = 0; i < 4; i++) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && TLGAME.state().screen === 'play'); const R = TLGAME.state().round; if (!R) break; await sleep(480); typeAns(R.item.lv === 'A1' ? R.item.a : (Number(R.item.a) + 1)); await sleep(R.item.lv === 'A1' ? 400 : 2400); }
-        if (!(await waitFor(() => Q('#tlg [data-tlg="play"]'), 6000))) bad('after placement the trail map with its Build button must show');
+        /* placement counts a right answer only at speed, so on a slow test machine it may ask more than 4: answer until it ends (at most 12), each item only once it is really open */
+        let placeN = 0;
+        for (let i = 0; i < 12; i++) { if (!(await waitFor(() => TLGAME.state().screen !== 'play' || (TLGAME.state().round && !TLGAME.state().round.lock && TLGAME.state().round.item), 15000))) break; const R = TLGAME.state().round; if (TLGAME.state().screen !== 'play' || !R || R.mode !== 'place') break; await sleep(480); typeAns(R.item.lv === 'A1' ? R.item.a : (Number(R.item.a) + 1)); placeN++; await waitFor(() => TLGAME.state().screen !== 'play' || !TLGAME.state().round || TLGAME.state().round.answers.length >= placeN, 15000); await sleep(R.item.lv === 'A1' ? 400 : 2400); }
+        if (!(await waitFor(() => Q('#tlg [data-tlg="play"]'), 20000))) bad('after placement the trail map with its Build button must show');
         if (TLGAME.sounds().want !== 'game-music-kingdom') bad('sounds: the map plays the Kingdom music (docs/games/ART-KIT.md; got "' + TLGAME.sounds().want + '")');
-        const pl = out.saves.find(x => x.mode === 'place'); if (!pl || pl.answers.length !== 4) bad('placement must save its 4 answers (got ' + JSON.stringify(pl && pl.answers.length) + ')');
+        const pl = out.saves.find(x => x.mode === 'place'); if (!pl || placeN < 4 || pl.answers.length !== placeN) bad('placement must save every answer he gave, at least 4 (gave ' + placeN + ', saved ' + JSON.stringify(pl && pl.answers.length) + ')');
         if (!/Doubles/.test((Q('#tlg [data-tlg="play"]') || {}).textContent || '')) bad('the map must offer the next bridge, Doubles');
         if (golds() !== 1) bad('the trail map has exactly one gold button (got ' + golds() + ')');
         /* 3. a round: one miss (picture of why), How to do it, then 20 stones */
