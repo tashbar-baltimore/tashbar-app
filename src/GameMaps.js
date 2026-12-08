@@ -191,6 +191,10 @@ var GM_BANK = (function () {
     B.A1.push(it('head', 'You are at the school. Which way is the ' + s + '?', d, D4));
   });
 
+  [['store', 'shul'], ['shul', 'store'], ['park', 'house'], ['house', 'park']].forEach(function (q) {   /* harder: from one place to another, not from the school */
+    B.A1.push(it('head', 'You are at the ' + q[0] + '. Which way is the ' + q[1] + '?', dirOf(q[0], q[1]), D4));
+  });
+
   /* A2 Go around (SS.GEO.L02.01): the order going around (north, east, south, west) as turns, and the pack's order card. */
   var RING = ['N', 'E', 'S', 'W'];
   B.A2 = [];
