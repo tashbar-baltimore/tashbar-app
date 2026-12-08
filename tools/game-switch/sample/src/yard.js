@@ -63,7 +63,7 @@
 
     /* ---------- the ground: the yard's ballast, packed earth around it ---------- */
     S.ground('trail', 400, 3);
-    var bed = S.mesh(new T.BoxGeometry(GAP * 2 + 4.2, 0.1, 80), 'granite', 4, 50, { tint: '#b9ab98' }); bed.position.set(0, 0.03, -12); bed.castShadow = false; scene.add(bed);
+    var bed = S.mesh(new T.BoxGeometry(GAP * 2 + 4.2, 0.1, 80), 'gravel', 3, 28); bed.position.set(0, 0.03, -12); bed.castShadow = false; scene.add(bed);
 
     /* ---------- rails and sleepers ---------- */
     var railMat = S.mat('granite', 1, 30, { metal: 0.55, rough: 0.4, tint: '#a8a29a' }), sleepers = [];
@@ -146,10 +146,18 @@
       m4.compose(v1.set(hx, hh / 2, hz), q.identity(), new T.Vector3(hw, hh, hd)); houses.setMatrixAt(hi, m4); houses.setColorAt(hi, col.set(TINTS[hi % 5]));
     }
     houses.castShadow = true; houses.receiveShadow = true; scene.add(houses);
+    /* every house: a stone parapet round its flat roof, and deep-set arched windows on the side he sees (all instanced: 3 draw calls) */
+    var capMat = S.mat('stone', 1, 0.25, { tint: '#ffe9c4' }), caps = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), capMat, NH);
+    var winMat = S.mat('slate', 1, 1, { tint: '#3a2c1e', rough: 1 }), NW = NH * 2, wins = new T.InstancedMesh(new T.BoxGeometry(0.7, 1.1, 0.12), winMat, NW), hm = new T.Matrix4(), hp = new T.Vector3(), hs = new T.Vector3();
+    for (var hj = 0; hj < NH; hj++) { houses.getMatrixAt(hj, hm); hm.decompose(hp, q, hs);
+      m4.compose(v1.set(hp.x, hs.y + 0.18, hp.z), q.identity(), new T.Vector3(hs.x + 0.25, 0.36, hs.z + 0.25)); caps.setMatrixAt(hj, m4);
+      for (var wk = 0; wk < 2; wk++) { m4.compose(v1.set(hp.x + (wk ? 0.25 : -0.25) * hs.x, Math.min(hs.y - 1, 1.6 + (hs.y > 5 ? 2.2 * wk : 0)), hp.z + hs.z / 2 + 0.04), q.identity(), new T.Vector3(1, 1, 1)); wins.setMatrixAt(hj * 2 + wk, m4); } }
+    caps.castShadow = true; scene.add(caps); scene.add(wins);
     var wallMat = S.mat('plaster', 24, 1, { tint: '#e8cc98' }), wall = new T.Mesh(new T.BoxGeometry(240, 10, 2.5), wallMat); wall.position.set(0, 5, -78); wall.receiveShadow = true; scene.add(wall);
     var towerMat = S.mat('plaster', 1, 2, { tint: '#e2c48e' }), NT = 11, towers = new T.InstancedMesh(new T.BoxGeometry(6, 15, 6), towerMat, NT);
     for (var ti = 0; ti < NT; ti++) { m4.makeTranslation((ti - 5) * 20, 7.5, -77); towers.setMatrixAt(ti, m4); } scene.add(towers);
-    var cyMat = S.mat('meadow', 1, 2, { tint: '#3f6a34' }), NC = 34, cyp = new T.InstancedMesh(new T.ConeGeometry(0.8, 5.5, 10), cyMat, NC);
+    var cyMat = S.mat('meadow', 1, 3, { tint: '#6a9a52' }), NC = 34, cyGeo = new T.SphereGeometry(0.75, 12, 10); cyGeo.scale(1, 3.6, 1); cyGeo.translate(0, 0, 0);   /* a cypress: a tall, soft spindle, not a cone */
+    var cyp = new T.InstancedMesh(cyGeo, cyMat, NC);
     for (var ci = 0; ci < NC; ci++) { var cside = ci % 2 ? 1 : -1; m4.makeTranslation(cside * (GAP + 3.2 + rc() * 3), 2.75, 8 - ci * 2.1 - rc()); cyp.setMatrixAt(ci, m4); } cyp.castShadow = true; scene.add(cyp);
     var hillMat = S.mat('meadow', 8, 2, { tint: '#c4ad7a' });
     [[-140, -170, 100], [0, -190, 120], [140, -170, 100]].forEach(function (hl) { var hill = new T.Mesh(new T.SphereGeometry(hl[2], 24, 10, 0, Math.PI * 2, 0, Math.PI / 2), hillMat); hill.scale.y = 0.3; hill.position.set(hl[0], 0, hl[1]); scene.add(hill); });

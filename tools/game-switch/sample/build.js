@@ -11,6 +11,6 @@ const kit = ['UiKit', 'GameKitStage', 'GameKitPlay'].map((f) => fs.readFileSync(
 fs.writeFileSync(path.join(out, 'index.html'), fs.readFileSync(path.join(HERE, 'src', 'index.html'), 'utf8').replace('__KIT__', () => kit));
 fs.copyFileSync(path.join(HERE, 'src', 'yard.js'), path.join(out, 'yard.js'));
 fs.copyFileSync(path.join(ROOT, 'web', 'vendor', 'three', 'three.module.min.js'), path.join(out, 'vendor', 'three', 'three.module.min.js'));
-fs.copyFileSync(path.join(ROOT, 'art', 'pics', 'game-guide-flat.webp'), path.join(out, 'pics', 'game-guide-flat.webp'));
+fs.readdirSync(path.join(ROOT, 'art', 'pics')).filter((f) => /^game-(tex-|guide-flat|sky-|far-|e3-)/.test(f)).forEach((f) => fs.copyFileSync(path.join(ROOT, 'art', 'pics', f), path.join(out, 'pics', f)));   /* the painted set the kit loads from /pics/ */
 fs.readdirSync(path.join(ROOT, 'art', 'sounds')).filter((f) => /^(sfx-|game-music-play)/.test(f)).forEach((f) => fs.copyFileSync(path.join(ROOT, 'art', 'sounds', f), path.join(out, 'sounds', f)));
 console.log('Switch Yard sample: ' + out);

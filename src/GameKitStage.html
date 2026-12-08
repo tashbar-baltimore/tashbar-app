@@ -68,7 +68,9 @@
     slate: function () { return blocks(256, 8, [74, 82, 96, 40, 40, 44], 'rgba(30,34,42,.9)', '200,210,230'); },
     brass: function () { return noise(256, [184, 142, 64, 70, 54, 24], [[2, 0.5], [8, 0.3], [64, 0.2]], function (x, n) { var i; for (i = 0; i < 90; i++) { var y = rnd() * n; x.strokeStyle = 'rgba(255,236,170,' + (0.05 + rnd() * 0.1).toFixed(2) + ')'; x.lineWidth = 1; x.beginPath(); x.moveTo(0, y); x.lineTo(n, y); x.stroke(); } }); },
     snow: function () { return noise(256, [236, 242, 250, 20, 18, 14], [[4, 0.5], [32, 0.4], [128, 0.3]]); },
-    roof: function () { return blocks(256, 6, [150, 64, 44, 50, 26, 20], 'rgba(70,24,16,.9)', '255,190,160'); }
+    roof: function () { return blocks(256, 6, [150, 64, 44, 50, 26, 20], 'rgba(70,24,16,.9)', '255,190,160'); },
+    gravel: function () { return noise(256, [128, 118, 104, 60, 56, 50], [[8, 0.4], [64, 0.5], [256, 0.5]]); },   /* railway ballast (The Switch Yard) */
+    cobble: function () { return noise(256, [150, 138, 120, 50, 46, 40], [[4, 0.4], [16, 0.5], [128, 0.3]]); }
   };
   var TEX = Object.keys(PAINT);
   /* the painted set (GAME-TEX-1, art/pics, docs/games/ART-KIT.md): each stand-in id wears its real painting once the file arrives;
@@ -76,7 +78,7 @@
   var FILES = { sand: 'game-tex-sand.webp', stone: 'game-tex-goldstone.webp', brick: 'game-tex-brick.webp', wood: 'game-tex-planks.webp',
     rock: 'game-tex-canyon.webp', granite: 'game-tex-granite.webp', meadow: 'game-tex-meadow.webp', trail: 'game-tex-trail.webp',
     water: 'game-tex-water.webp', plaster: 'game-tex-plaster.webp', slate: 'game-tex-slate.webp', brass: 'game-tex-brass.webp',
-    snow: 'game-tex-snow.webp', roof: 'game-tex-rooftile.webp' };
+    snow: 'game-tex-snow.webp', roof: 'game-tex-rooftile.webp', gravel: 'game-tex-gravel.webp', cobble: 'game-tex-cobble.webp' };
   var real = {};   /* id -> a loaded Image, shared by every stage on the page */
   function realImg(id, done) {
     if (!FILES[id] || typeof Image === 'undefined') return;
