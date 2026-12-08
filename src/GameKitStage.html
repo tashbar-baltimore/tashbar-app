@@ -68,8 +68,11 @@
     slate: function () { return blocks(256, 8, [74, 82, 96, 40, 40, 44], 'rgba(30,34,42,.9)', '200,210,230'); },
     brass: function () { return noise(256, [184, 142, 64, 70, 54, 24], [[2, 0.5], [8, 0.3], [64, 0.2]], function (x, n) { var i; for (i = 0; i < 90; i++) { var y = rnd() * n; x.strokeStyle = 'rgba(255,236,170,' + (0.05 + rnd() * 0.1).toFixed(2) + ')'; x.lineWidth = 1; x.beginPath(); x.moveTo(0, y); x.lineTo(n, y); x.stroke(); } }); },
     snow: function () { return noise(256, [236, 242, 250, 20, 18, 14], [[4, 0.5], [32, 0.4], [128, 0.3]]); },
+    bark: function () { return PAINT.wood(); }, ice: function () { return PAINT.snow(); }, cobble: function () { return PAINT.granite(); }, gravel: function () { return PAINT.granite(); }, sandstone: function () { return PAINT.sand(); }, rope: function () { return PAINT.wood(); },
     roof: function () { return blocks(256, 6, [150, 64, 44, 50, 26, 20], 'rgba(70,24,16,.9)', '255,190,160'); }
   };
+  /* GAME-TEX-1 (docs/art-orders/GAME-ART.md): the ordered painted surface for each texture; the code-painted one stays as the instant stand-in and the flat version */
+  var PIC = { sand: 'sand', stone: 'goldstone', brick: 'brick', wood: 'planks', rock: 'canyon', granite: 'granite', meadow: 'meadow', trail: 'trail', water: 'water', plaster: 'plaster', slate: 'slate', brass: 'brass', snow: 'snow', roof: 'rooftile', bark: 'bark', ice: 'ice', cobble: 'cobble', gravel: 'gravel', sandstone: 'sandstone', rope: 'rope' };
   var TEX = Object.keys(PAINT);
   TEX.forEach(function (id, i) { var f = PAINT[id]; PAINT[id] = function () { var keep = seed; seed = 1000 + i * 7919; try { return f(); } finally { seed = keep; } }; });   /* the same picture every time */
   /* the sky dome, painted top to horizon for the mood; night gets its stars from the stage, not the dome */
@@ -117,7 +120,8 @@
       var scene = new T.Scene(), camera = new T.PerspectiveCamera(opts.fov || 55, Math.max(2, r0.width) / Math.max(2, r0.height), 0.1, 900);
       var cache = {}, mats = [], frameFns = [], alive = true, raf = 0, last = 0, t0 = 0;
       var S = { THREE: T, scene: scene, camera: camera, renderer: renderer, canvas: canvas, flat: false, mood: mood, reduce: reduce, time: 0, slow: 0 };
-      function texOf(id) { if (!PAINT[id]) throw new Error('TLStage: no texture "' + id + '" (TLStage.TEX)'); if (!cache[id]) { var t = new T.CanvasTexture(PAINT[id]()); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); cache[id] = t; } return cache[id]; }
+      function texOf(id) { if (!PAINT[id]) throw new Error('TLStage: no texture "' + id + '" (TLStage.TEX)'); if (!cache[id]) { var t = new T.CanvasTexture(PAINT[id]()); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); cache[id] = t;
+        if (PIC[id]) { var im = new Image(); im.onload = function () { if (!alive) return; t.image = im; t.needsUpdate = true; }; im.src = '/pics/game-tex-' + PIC[id] + '.webp'; } }   /* the painted texture shows at once; the ordered picture (GAME-TEX-1, art/pics) replaces it when it loads */ return cache[id]; }
       /* a material always wears a texture; rx, ry: how many times it repeats */
       S.mat = function (id, rx, ry, o) { o = o || {}; var t = texOf(id).clone(); t.needsUpdate = true; t.repeat.set(rx || 1, ry || rx || 1);
         var m = new T.MeshStandardMaterial({ map: t, roughness: o.rough == null ? 0.92 : o.rough, metalness: o.metal || 0, side: o.side || T.FrontSide }); if (o.tint) m.color.set(o.tint); mats.push(m); return m; };

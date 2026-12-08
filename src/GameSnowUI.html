@@ -237,7 +237,7 @@
     P3 = { st: st, mood: mood, gates: [], poles: [], spray: [], speed: 0, cx: 0, tx: 0, t: 0 };
     var g = st.ground('snow', 600, 8); P3.ground = g;
     if (sc.fog && mood !== 'night') sc.fog.color.set(mood === 'day' ? '#dde7f2' : mood === 'gold' ? '#ece6e4' : '#c9c6dc');   /* cold mountain air: far peaks read as snow, not sand */
-    sc.traverse(function (o) { if (o.isHemisphereLight) { o.groundColor.set(mood === 'night' ? '#4a5470' : '#9aa8c0'); if (mood === 'gold') o.color.set('#c4d2ea'); } if (o.isDirectionalLight && mood === 'gold') o.color.set('#ffe9cc'); });   /* snow throws back cool light, not brown earth; low sun warms it a little, never to sand */
+    sc.traverse(function (o) { if (o.isHemisphereLight) { o.groundColor.set(mood === 'night' ? '#4a5470' : '#9aa8c0'); if (mood === 'gold') o.color.set('#c4d2ea'); if (mood === 'dusk') o.color.set('#a9b8d8'); } if (o.isDirectionalLight && mood === 'gold') o.color.set('#ffe9cc'); if (o.isDirectionalLight && mood === 'dusk') o.color.set('#ffd2b8'); });   /* dusk: the sky stays warm, the snow stays pale blue (never purple) */   /* snow throws back cool light, not brown earth; low sun warms it a little, never to sand */
     if (mood === 'gold' && g.material && g.material.color) g.material.color.set('#e4ecf8');
     cam.position.set(0, 3.2, 9); cam.lookAt(0, 1.4, -12);
     /* the scenery: shared shapes and painted materials, made once; every scene streams rows of them up the slope */
