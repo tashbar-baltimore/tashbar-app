@@ -1,0 +1,304 @@
+<script>
+/* U_G2_LANG_USE.html: Grade 2 word choice, friend talk and school writing (LANG.USE.L03.01, Round 2). Built by Claude session 01Cri5bREwAh5Z6eYrnDS3s2.
+   ONE FILE PER UNIT (src/Units.js): this lesson replaces the copy in CoreDataG5.html (kept there as a fallback; this file is the source).
+   Plan: docs/lesson-redesign/plans/G2-LANG.USE.md. Pictures: art/pics/lang-use-bus-chat.webp (order A1; the report page picture from the same order did not fit the write screen yet). No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+
+  L('LANG.USE.L03.01', {
+    "band": "B23",
+    "why": "We pick our words to fit who will hear or read them.",
+    "pic": "💬",
+    "style": "workshop",
+    "today": "I can pick friend words or school words",
+    "hook": {
+      "kind": "story",
+      "pic": "💬",
+      "m": {
+        "type": "photo",
+        "id": "lang-use-bus-chat",
+        "file": "lang-use-bus-chat.webp",
+        "w": 1100,
+        "h": 688,
+        "alt": "Two boys chat on a yellow school bus; a red barn and goats outside the window",
+        "cap": "Eliyahu and Yanky on the bus home from the farm"
+      },
+      "t": "On the bus, Eliyahu tells his *friend* Yanky: \"Yeah! The farm was fun. We are gonna visit again!\"",
+      "q": "Now he writes for Rabbi Mizrahi. Should he use the same words?",
+      "pay": "Not the same! *Friend talk* for Yanky. *School writing* for Rabbi Mizrahi."
+    },
+    "learn": [
+      {
+        "t": "*Gonna* is short for \"going to.\" In school writing, *yeah* is \"yes.\"",
+        "m": {
+          "type": "table",
+          "head": [
+            "",
+            "To a friend",
+            "For Rabbi Mizrahi"
+          ],
+          "rows": [
+            [
+              "👍",
+              "Yeah!",
+              "Yes!"
+            ],
+            [
+              "🗓️",
+              "gonna",
+              "going to"
+            ],
+            [
+              "⭐",
+              "wanna",
+              "want to"
+            ]
+          ],
+          "hi": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        }
+      },
+      {
+        "t": "Before you write, ask: *who* is it for? With friends, friend talk is fine.",
+        "m": {
+          "type": "move",
+          "t": "Turn and wave to a friend: friend talk! Sit up tall, pencil up: school writing!"
+        }
+      },
+      {
+        "t": "Now Yanky uses *friend talk*. Find his friend words.",
+        "act": {
+          "type": "findall",
+          "q": "Yanky: \"Yeah, I wanna go back! I dunno when.\"",
+          "grid": [
+            "Yeah",
+            "wanna",
+            "go",
+            "back",
+            "dunno",
+            "when"
+          ],
+          "find": [
+            "Yeah",
+            "wanna",
+            "dunno"
+          ],
+          "findSay": "friend word",
+          "say": "Tap every *friend word* Yanky said.",
+          "how": [
+            "Read each word.",
+            "Would you write it for your rebbe?",
+            "If not, it is a friend word."
+          ]
+        }
+      },
+      {
+        "t": "For Rabbi Mizrahi, write a *whole sentence* in school writing.",
+        "act": {
+          "type": "dictation",
+          "hear": "We are going to visit again.",
+          "w": [
+            "We",
+            "are",
+            "going",
+            "to",
+            "visit",
+            "again."
+          ],
+          "extra": [
+            "gonna"
+          ],
+          "say": "Listen. Then build it in *school writing*.",
+          "how": [
+            "Start with a capital.",
+            "Use full words.",
+            "End with a period."
+          ]
+        }
+      }
+    ],
+    "play": [
+      {
+        "type": "organizer",
+        "shape": "compare",
+        "pic": "📒",
+        "q": "Eliyahu makes a chart of friend words and school words.",
+        "cols": [
+          "Friend talk",
+          "School writing"
+        ],
+        "rows": [
+          "👍 Saying OK",
+          "🗓️ A plan",
+          "⭐ Wanting",
+          "🤷 Not sure"
+        ],
+        "cards": [
+          "yeah",
+          "yes",
+          "gonna",
+          "going to",
+          "wanna",
+          "want to",
+          "dunno",
+          "do not know"
+        ],
+        "show": [
+          0,
+          1
+        ],
+        "extra": [
+          "wanted"
+        ],
+        "tell": {
+          "wanted": "\"Wanted\" already happened. \"Wanna\" means \"want to.\""
+        },
+        "say": "Put each word in its row.",
+        "how": [
+          "Read the row name first.",
+          "Put the friend word on the left.",
+          "Put the full school words on the right."
+        ]
+      },
+      {
+        "type": "sort",
+        "pic": "🤔",
+        "q": "Who is it for? Pick friend talk or school writing.",
+        "bins": [
+          "👦 Friend talk",
+          "📝 School writing"
+        ],
+        "cards": [
+          [
+            "a joke with Yanky at recess",
+            0
+          ],
+          [
+            "a report for Rabbi Mizrahi",
+            1
+          ],
+          [
+            "a page for the class newsletter",
+            1
+          ],
+          [
+            "a game with his little brother",
+            0
+          ],
+          [
+            "a story for the class book",
+            1
+          ],
+          [
+            "jokes with his cousin on the bus",
+            0
+          ]
+        ],
+        "say": "Put each one in its bin: friend talk or *school writing*.",
+        "how": [
+          "Ask: who is it for?",
+          "Friends or family at play: friend talk.",
+          "Rebbe, a report, a class page: school writing."
+        ]
+      },
+      {
+        "type": "write",
+        "q": "Eliyahu's report for Rabbi Mizrahi has friend words. Fix them.",
+        "p": [
+          "Yeah, we wanna pet the goats again!"
+        ],
+        "keys": [
+          {
+            "w": [
+              "want to",
+              "would like",
+              "hope to",
+              "wish to"
+            ],
+            "neg": false,
+            "tip": "\"Wanna\" is friend talk. Write the full words: \"want to.\""
+          },
+          {
+            "w": [
+              "pet"
+            ],
+            "neg": false,
+            "tip": "Keep the rest: pet the goats again."
+          },
+          {
+            "w": [
+              "goats"
+            ],
+            "neg": false,
+            "tip": "Keep the rest: pet the goats again."
+          }
+        ],
+        "traps": [
+          {
+            "w": [
+              "wanna",
+              "gonna",
+              "gotta",
+              "kinda"
+            ],
+            "tip": "That is friend talk. Use the full words."
+          },
+          {
+            "w": [
+              "wanted"
+            ],
+            "tip": "\"Wanted\" already happened. He wants to go again."
+          },
+          {
+            "w": [
+              "yeah",
+              "ya",
+              "yah",
+              "yea",
+              "yup",
+              "yep"
+            ],
+            "tip": "\"Yeah\" is friend talk. Write \"yes,\" or start with \"We.\""
+          }
+        ],
+        "caps": true,
+        "min": 4,
+        "max": 10,
+        "model": "We want to pet the goats again!",
+        "say": "Write his line in *school writing*.",
+        "how": [
+          "Find each friend word.",
+          "Change it to full words.",
+          "Keep the rest the same."
+        ],
+        "pic": "📝"
+      }
+    ],
+    "done": "You ask *who* it is for, then pick your words.",
+    "ways": [
+      "story",
+      "model",
+      "notice the friend words",
+      "movement",
+      "dictation",
+      "build a chart",
+      "sort by reader",
+      "write it in school writing"
+    ]
+  });
+
+})(window.ONE_BITE, window.TL_DO);
+</script>

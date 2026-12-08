@@ -14,7 +14,19 @@ const { Firestore } = require('@google-cloud/firestore');
 const vm = require('vm');
 /* Google Drive work is asked of the Apps Script app (apiExport 'drive'). Drive files are kept here for 30 minutes (music, Chumash). */
 const DRIVE_FILES = new Map(); let DRIVE_BYTES = 0;
+/* YOUR CLASSES & BUCKET (src/ClassesBucket.js): worksheet pages and boys' work are files in Cloud Storage (classwork/...).
+   Only the app's own server code asks for them (TL_REMOTE_ 'ycPut' / 'ycGet'), after it has checked who may see them. */
+const CW_KEY = /^(sheets\/[a-f0-9]{12}\/p\d{1,2}|answers\/[a-f0-9]{12}\/[A-Za-z0-9_-]{1,40}\.json)$/;
+async function classwork(name, args) {
+  const key = String(args[0] || ''); if (!CW_KEY.test(key)) throw new Error('Not allowed.');
+  const { Storage } = require('@google-cloud/storage'), obj = new Storage().bucket('tashbar-learning-live-backups').file('classwork/' + key);
+  if (name === 'ycPut') { const buf = Buffer.from(String(args[1] || ''), 'base64'); if (!buf.length || buf.length > 2e6) throw new Error('File too big.');
+    await obj.save(buf, { contentType: /^(image\/(jpeg|png)|application\/json)$/.test(String(args[2])) ? String(args[2]) : 'application/octet-stream', resumable: false }); return { ok: true, size: buf.length }; }
+  try { const [buf] = await obj.download(); const [m] = await obj.getMetadata(); return { type: m.contentType || '', b64: buf.toString('base64') }; }
+  catch (e) { if (e && e.code === 404) return null; throw e; }
+}
 async function driveRemote(name, args) {
+  if (name === 'ycPut' || name === 'ycGet') return classwork(name, args);
   const KEY = process.env.TL_EXPORT_KEY || '';
   if (name !== 'file') return appsScriptResult('apiExport', [KEY, 'drive', name, args]);
   const id = String(args[0]), hit = DRIVE_FILES.get(id); if (hit && Date.now() - hit.at < 1800000) return hit.v;
@@ -299,6 +311,12 @@ function allowed(fn) {
       console.log('allow list: ' + ALLOW.size + ' functions'); } catch (e) { console.error('allow list failed', e.message); ALLOW = null; return true; } }
   return ALLOW.has(fn);
 }
+/* KESER GIRLS 3.0 (HoS 2026-11-26): the girls' records live in their own Firestore database "keser" (M. Heinemann, choice 1).
+   Only server/keser.js gets that database, and it gets nothing else: no boys' database, no boys' server code. Loaded on the first girls' call. */
+let KDB = null;
+const keserDb = () => KDB || (KDB = new Firestore({ databaseId: 'keser' }));
+function keserIp(req) { const f = String((req.headers && req.headers['x-forwarded-for']) || '').split(',').map(x => x.trim()).filter(Boolean); return f.length ? f[f.length - 1] : String(req.ip || ''); }
+async function keserCall(body, req) { return require('./app/server/keser.js').route(body, keserIp(req), keserDb, process.env.TL_EXPORT_KEY || ''); }
 /* log any very large answer, by name only */
 function noteSize(fn, body) { try { const n = Buffer.byteLength(body); if (n > 4e6) console.warn('large answer', fn, Math.round(n / 1e6) + ' MB'); } catch (e) {} }
 exports.api = onRequest({ region: 'us-east4', cors: true, memory: '4GiB', cpu: 2, timeoutSeconds: 300, secrets: ['TL_EXPORT_KEY'], maxInstances: 50, minInstances: 1 }, async (req, res) => {
@@ -310,6 +328,7 @@ exports.api = onRequest({ region: 'us-east4', cors: true, memory: '4GiB', cpu: 2
     }
     if (req.method !== 'POST') return res.status(200).json({ ok: true, result: 'Tashbar server' });
     const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body && Object.keys(req.body).length ? req.body : JSON.parse((req.rawBody || '{}').toString()));
+    if (body && body.api === 1 && body.keser) return res.status(200).json(await keserCall(body, req));   /* Keser Girls 3.0: the girls' records only, never the boys' code or database */
     if (body && body.api === 1 && body.admin) return res.status(200).json(await admin(String(body.admin), String(body.key || ''), body.a || {}).catch(e => ({ ok: false, error: 'admin step failed: ' + String(e.message || e).slice(0, 300) })));
     const fn = String((body && body.fn) || '');
     if (!body || body.api !== 1 || !/^[a-z][A-Za-z0-9]*$/.test(fn)) return res.status(200).json({ ok: false, error: 'Not an app request.' });

@@ -1,0 +1,184 @@
+<script>
+/* U_G7_LANG_SENT.html: Grade 7 sentences, LANG.SENT.L08 (Round 2, master prompt 5): build a compound-complex sentence with the right joining
+   word and commas (.01, L.7.1b), then sharpen a sentence: a strong verb, no empty words, no "There was" (.02, L.7.3a).
+   Built by https://claude.ai/code/session_0131oV4SPjr9emHwp9PWakdY. Plan: docs/lesson-redesign/plans/G7-LANG.SENT.md.
+   The older versions (.01 in src/CoreDataG2.html, .02 in src/CoreDataG4.html) stay and are replaced here.
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   - L(id, lesson): this unit's new-shape lesson. It replaces any older version of the same id.
+   - HOW(id, {'exact check question text': 'steps'}): "How to do it" boxes for this unit's check questions.
+   Rules for the lesson itself: docs/lesson-redesign/DESIGN.md (Round 2 and 6b Screen layout). No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
+  function P(id, w, h, alt, cap) { return { type: 'photo', id: id, file: id + '.webp', w: w, h: h, alt: alt, cap: cap }; }
+
+  /* .01 Compound-complex (L.7.1b): two clauses that stand plus at least one that leans; the joining word shows the link (and adds, but
+     shows a contrast, so a result, although despite this); a comma before a joining word, and only after an opening leaning clause.
+     Proven order: review (join two sentences so one clause leans, LANG.GRAM.L08.01), I do (simple, compound, complex, compound-complex
+     side by side; a phrase is not a clause; the link words and the comma), we do (Shmuel's three debate notes built into one sentence),
+     you do (the Beacon's debate report: five link and comma mistakes, the big moment). */
+  L('LANG.SENT.L08.01', {
+    band: 'M68', style: 'build', flow: 'explicit', pic: '🏗️',
+    today: 'I can build a compound-complex sentence',
+    bridge: 'LANG.GRAM.L08.01', bridgeName: 'Clause Builder',
+    why: 'One sentence can show how three ideas connect.',
+    hook: { kind: 'puzzle',
+      m: P('w48-g7u1-opener', 1100, 620, 'A friendly school debate: two boys at small podiums while a teacher judges and classmates watch', 'The class debate'),
+      t: '"When the bell rang, Akiva spoke, and Eli answered."',
+      q: 'As written, how many clauses could stand alone?',
+      o: ['two', 'one', 'three'],
+      pay: '"Akiva spoke." "Eli answered." Two stand. One leans. That is a *compound-complex* sentence.' },
+    learn: [
+      { t: '*Independent* clauses stand. *Dependent* clauses lean. Two stand and one leans? It is *compound-complex*.',
+        m: { type: 'table', head: ['Sentence', 'Kind'],
+          rows: [['Akiva spoke.', 'simple: one stands'],
+            ['Akiva spoke, and Eli answered.', 'compound: two stand'],
+            ['When the bell rang, Akiva spoke.', 'complex: one stands, one leans'],
+            ['When the bell rang, Akiva spoke, and Eli answered.', 'compound-complex: two independent clauses and at least one dependent clause']],
+          hi: [[3, 1]] } },
+      { t: 'Careful: a *phrase* has no subject and verb. It is not a clause.',
+        m: { type: 'table', head: ['Sentence', 'Kind'],
+          rows: [['After the debate, we ate.', 'simple: "after the debate" is a phrase, so one clause stands'],
+            ['After we debated, we ate, and Eli left.', 'compound-complex: two stand, one leans']],
+          hi: [[0, 1]] },
+        act: { type: 'cloze', q: 'Count the clauses first: which stand, which lean?', t: '"Although Eli lost, he smiled, and we clapped." It is ___.', o: ['compound-complex', 'complex', 'compound'], a: 'compound-complex',
+          say: 'Pick the kind. Count the clauses first.',
+          how: ['Although makes "Eli lost" lean. Now find the ones that stand.', 'Like this: "When it snowed, we stayed in, and Abba cooked": two stand, one leans.'] } },
+      { t: '*Joining words* (and, but, so) join two clauses that stand. A comma goes before them. *Leaning words* (although, because, when) make a clause lean. A comma comes only where an opening leaning clause ends.',
+        m: { type: 'table', head: ['Word', 'What it does'],
+          rows: [['and', 'joins: one more idea'], ['but', 'joins: a contrast'], ['so', 'joins: a result'], ['although', 'leans: despite this'], ['because', 'leans: a reason']],
+          hi: [[2, 1]] },
+        act: { type: 'dictation', q: 'Listen to the judge\'s note. Build it with both commas.', hear: 'When the timer beeped, Akiva stopped, and Eli began.',
+          w: ['When', 'the', 'timer', 'beeped,', 'Akiva', 'stopped,', 'and', 'Eli', 'began.'], extra: ['beeped', 'and,'],
+          say: 'Listen. Build the note. Put each comma in its place.',
+          how: ['An opening leaning clause ends with a comma.', 'A joining word gets a comma before it, not after. Like this: "Avi ran, and Dov hid."'] } },
+      { t: '*Teach it back*: your chavrusa needs the test.',
+        act: { type: 'write', q: 'Your chavrusa asks: "How do I know a sentence is compound-complex?" Teach him how to check.', what: 'sentence', sentence: false,
+          keys: [{ w: ['two stand', 'two that stand', 'two can stand', 'two independent', 'two full', 'two main', 'two complete', 'two whole', 'two sentences', 'two of them stand', 'two stand alone', 'two can be sentences', 'two are independent', 'two clauses can stand', 'two clauses that can stand', 'two make sense', 'two standing', 'two that can', 'two clauses are complete', 'two are complete', 'two complete thoughts', 'two are sentences'], neg: false, tip: 'Say how many clauses stand alone: two.' },
+            { w: ['lean', 'leans', 'leaning', 'dependent', 'depends', 'cannot stand', 'can\'t stand', 'does not stand', 'doesn\'t stand', 'not stand', 'needs another', 'needs the other', 'cannot be a sentence', 'can\'t be a sentence', 'subordinate', 'not a complete thought', 'not complete', 'incomplete'], neg: false, tip: 'Say what the other clause does: it leans.' }],
+          traps: [{ w: ['two dependent', 'two lean', 'two leaning', 'two that lean', 'two leans', 'one independent', 'one stands', 'one that stands', 'one can stand', 'only one stand', 'three independent', 'three stand', 'no dependent', 'zero dependent', 'no leaning', 'none lean', 'none leans', 'nothing leans', 'without a dependent', 'no subordinate', 'zero leaning', 'without any dependent', 'no clause that leans', 'no clause leans', 'no clause that depends', 'no leaning clause', 'a phrase', 'and phrase'], tip: 'Count again. How many stand alone? How many lean?' }],
+          caps: false, min: 6, max: 35, model: 'Count the clauses. Two stand alone, and at least one leans.',
+          say: 'Write the test for your chavrusa.',
+          how: ['How many clauses stand alone?', 'How many lean? Like this: "When it rained, we sang, and Avi danced."'] } }
+    ],
+    play: [
+      { review: true, type: 'combine',
+        m: P('w48-close-case', 800, 600, 'A boy finishes a short speech to his class, one hand open, while classmates listen', 'Akiva practices'),
+        q: 'Akiva practiced his debate speech. Join his two notes so one clause leans.',
+        a: 'Akiva practiced every night.', b: 'He wanted to win the debate.', o: ['because', 'and', 'but'], j: 'because',
+        say: 'Join them. Pick the word that makes one clause lean.',
+        how: ['And and but keep both clauses standing.', 'Pick the word that tells why. Like this: "Dov ate because he was hungry."'] },
+      { type: 'tiles',
+        m: P('w48-glue-words', 800, 600, 'A boy links paper notes on a corkboard with red string while a friend points to one link', 'Shmuel links his notes'),
+        q: 'Shmuel has three notes: "The debate ended. Eli lost. He smiled." Build them into one compound-complex sentence.',
+        w: ['When the debate ended,', 'Eli lost,', 'but', 'he smiled.'], extra: ['so', 'Eli lost'],
+        say: 'Build the sentence. Pick the right link and commas.',
+        how: ['Start with the leaning clause. A comma ends it.', 'Lost, yet he smiled: a contrast. Like this: "It rained, but we played."'] },
+      { type: 'edit',
+        m: P('read-lit-c68-proved-guessed-board', 1100, 620, 'Boys in their school newsroom at a whiteboard and a table with a laptop', 'Yaakov writes it up'),
+        story: 'Yaakov wrote up the debate for the school paper. It has five mistakes in links and commas.',
+        t: 'When the bell rang the debate began, and Eli spoke. Because Eli was sick, he spoke well, and we clapped. Akiva had proof, but he won when the judges voted. After Akiva won, Eli smiled and, the boys shook hands.',
+        fix: [{ at: 'rang', to: 'rang,', o: ['rang.', 'rung'], why: '"When the bell rang" leans. A comma ends it.', hint: 'Where does the leaning clause end?' },
+          { at: 'Because', to: 'Although', o: ['So', 'And'], why: 'He spoke well despite this: although.', hint: 'Is being sick a reason to speak well?' },
+          { at: 'but', to: 'so', o: ['although', 'because'], why: 'He had proof. Winning is the result.', hint: 'Is winning a contrast, or a result?' },
+          { at: 'smiled', to: 'smiled,', o: ['smiled.', 'smiles'], why: 'Two clauses stand. A comma goes before and.', hint: 'Two clauses stand here. What goes before and?' },
+          { at: 'and,', to: 'and', o: ['and.', 'but,'], why: 'No comma after the joining word.', hint: 'Does a comma go after a joining word?' }],
+        say: 'Find the five mistakes. Fix each link and comma.',
+        how: ['Read each link: more, contrast, result, reason or despite this?', 'Then check commas: after the leaning clause, and before the joining word.'] }
+    ],
+    done: 'Two clauses stand, one leans. The joining word shows the link, with a comma before it.'
+  });
+
+  /* .02 Sharpen the Sentence (L.7.3a): three moves: swap a weak verb (and its how-word) for one strong verb; cut empty words (really,
+     very, just); cut "There was" or "There were" and start with the doer. Proven order: review (cut a double, LANG.USE.L08.01), I do
+     (the three moves, one at a time, on the Beacon's notes), we do (Yoni's archive note: three weak verbs made strong, with hints),
+     you do (Yoni's siyum sentence rewritten with all three moves, the big moment). */
+  var V = ['chanted', 'celebrated', 'went wild', 'cheered', 'roared', 'sang', 'clapped', 'danced', 'shouted', 'yelled', 'burst', 'erupted', 'applauded', 'thundered', 'rejoiced', 'screamed', 'hollered', 'whooped', 'exploded', 'boomed', 'cried', 'sung', 'cheer', 'sing', 'dance', 'shout', 'clap', 'roar'];
+  L('LANG.SENT.L08.02', {
+    band: 'M68', style: 'workshop', flow: 'explicit', pic: '✏️',
+    today: 'I can cut weak words and pick a strong verb',
+    bridge: 'LANG.USE.L08.01', bridgeName: 'Cut the Clutter',
+    why: 'Sharp sentences say more with fewer words.',
+    hook: { kind: 'wouldyou',
+      m: P('read-lit-c68-boiler-room-tea', 1100, 620, 'In the school boiler room, a boy hands a cup of hot tea to the smiling custodian, who holds up a ring of keys', 'Fixing the boiler'),
+      t: '"There was a man who really fixed the boiler."',
+      q: 'Yoni wrote this. Which sentence is sharper?',
+      o: ['A man fixed the boiler', 'There was a man who fixed the boiler'],
+      pay: 'Same idea, fewer words. Start with the doer. Cut *really*.' },
+    learn: [
+      { t: 'Move 1: swap a weak verb for a *strong verb*. One word shows the action.',
+        m: { type: 'table', head: ['Weak', 'Strong verb'],
+          rows: [['went slowly', 'crept'], ['went fast', 'raced'], ['said loudly', 'shouted'], ['made a decision', 'decided']],
+          hi: [[0, 1]] } },
+      { t: 'Move 2: cut *empty words*: really, very, just, kind of. They add length, not meaning.',
+        m: { type: 'table', head: ['Wordy', 'Sharp'],
+          rows: [['The box was really very heavy.', 'The box was heavy.'], ['We just kind of waited.', 'We waited.']],
+          hi: [[0, 1], [1, 1]] } },
+      { t: 'Move 3: cut "There were" or "There was". Start with the *doer*.',
+        m: { type: 'table', head: ['Wordy', 'Sharp'],
+          rows: [['There were two boys who opened the door.', 'Two boys opened the door.'], ['There was a rebbe who helped us.', 'A rebbe helped us.']],
+          hi: [[0, 1], [1, 1]] },
+        act: { type: 'tiles', q: 'Use Moves 2 and 3: "There were three boys who really painted the sukkah."', w: ['Three boys', 'painted', 'the sukkah.'], extra: ['There were', 'who', 'really'],
+          say: 'Build the sharp sentence. Start with the doer.',
+          how: ['Who painted? Start with them.', 'Leave out the empty word and the words before the doer. Like this: "A rebbe helped us."'] } },
+      { who: { q: 'Yoni\'s line: "The crowd made a really loud noise." Who made it sharper?',
+        o: [['Shmuel', 'The crowd made a very, really loud noise.'], ['Nissim', 'The crowd roared.']], a: 1,
+        why: '*Very* made it longer, not sharper. One *strong verb* did it.' } },
+      { t: '*Teach it back*: your chavrusa needs the three moves.',
+        act: { type: 'write', q: 'Your chavrusa wrote: "There was a boy who went really fast." Teach him the three moves.', what: 'sentence', sentence: false,
+          keys: [{ w: ['strong verb', 'stronger verb', 'better verb', 'one verb', 'strong word', 'stronger word', 'better word', 'action word', 'verb', 'raced', 'sprinted', 'dashed', 'rushed', 'zoomed', 'bolted', 'ran', 'swap went', 'change went', 'replace went', 'instead of went'], neg: false, tip: 'Move 1: swap the weak verb for a strong one.' },
+            { w: ['really', 'empty', 'extra word', 'extra words', 'fluff', 'useless', 'not needed', 'unneeded', 'unnecessary', 'filler'], neg: false, tip: 'Move 2: cut the empty word.' },
+            { w: ['there was', 'start with', 'dont start', 'never start', 'doer', 'subject', 'begin with', 'cut there', 'take out there', 'remove there', 'drop there', 'get rid of there', 'who did', 'a boy raced', 'the boy raced', 'a boy ran', 'a boy sprinted', 'a boy dashed', 'a boy rushed', 'a boy zoomed'], neg: false, tip: 'Move 3: cut "There was". Start with the doer.' }],
+          traps: [{ w: ['add really', 'add very', 'keep really', 'use really', 'say very', 'add more words', 'add words', 'keep there was', 'should start with there', 'always start with there', 'start it with there', 'really very', 'keep went', 'went fast the same', 'same verb', 'say a boy went', 'write a boy went', 'say the boy went', 'to a boy went', 'ran fast', 'really is fine', 'really is ok', 'keep it the same', 'keep it in', 'keep it there', 'very fast', 'ran really', 'raced really', 'who ran', 'who raced', 'who sprinted', 'who dashed', 'who rushed', 'who zoomed'], tip: 'Sharper means fewer words. Which words come out?' }],
+          caps: false, min: 8, max: 40, model: 'Cut "There was" and start with the doer. Cut "really." Use one strong verb: "A boy raced."',
+          say: 'Write the three moves for your chavrusa.',
+          how: ['Which words say nothing? Which verb is weak?', 'Like this: "There was a man who talked loudly" becomes "A man shouted."'] } }
+    ],
+    play: [
+      { review: true, type: 'cloze',
+        m: P('read-lit-c68-key-red-string', 1100, 620, 'An old rebbe lays a brass key on a red string on the table while five boys lean in', 'The old key'),
+        q: 'Rabbi Stern lends the boys an old key. Say it just once.', t: 'We must ___ the key by Friday.', o: ['return', 'return back', 'give back again'], a: 'return',
+        say: 'Pick the words that do not say the same thing twice.',
+        how: ['Return already means give back.', 'Like this: "join together" says it twice; "join" says it once.'] },
+      { type: 'edit', mode: 'weak',
+        m: P('core-c45-b4-ch4-archive', 1100, 825, 'Boys watch an archivist open an old, water-stained book in a room of shelves and boxes', 'The archive'),
+        q: 'Yoni\'s archive note has three weak verbs. Make each one strong.',
+        t: 'The archive was quiet and full of dust. Yoni went in without a sound. A heavy box fell to the floor. "Help!" Benny said as he jumped.',
+        fix: [{ at: 'went', to: 'crept', ok: ['tiptoed'], o: ['moved', 'stomped'], why: 'Now you see him sneak in.', hint: 'How does a boy move without a sound?' },
+          { at: 'fell', to: 'crashed', ok: ['thudded'], o: ['floated', 'drifted'], why: 'Now you hear the heavy box land.', hint: 'What sound does a heavy box make?' },
+          { at: 'said', to: 'shouted', ok: ['yelled'], o: ['mumbled', 'hummed'], why: 'Now you hear how scared he is.', hint: 'How loud is a boy who yells Help?' }],
+        say: 'Find the three weak verbs. Make each one strong.',
+        how: ['Find the verbs that tell very little: went, fell, said.', 'Picture the moment. Like this: "ate fast" becomes "gobbled".'] },
+      { type: 'write', what: 'sentence',
+        m: P('core-math-pv0502-today', 1100, 620, 'Two boys look out from a balcony at a huge crowd filling a stadium for a siyum', 'The big siyum'),
+        q: 'Yoni\'s siyum article has one wordy sentence. Write it sharp, with all three moves.',
+        p: ['There was a really huge crowd that made a lot of noise when the siyum ended.'],
+        plan: ['Cut "There was" and start with the doer.', 'Cut the empty word.', 'One strong verb for "made a lot of noise".'],
+        keys: [{ w: ['crowd', 'people', 'everyone', 'audience', 'men', 'boys', 'they', 'thousands', 'hundreds', 'all', 'crowds', 'everybody', 'mass', 'masses', 'fans'], tip: 'Keep who: the crowd.' },
+          { w: V, tip: 'Swap "made a lot of noise" for one strong verb. Show the noise.' },
+          { w: ['ended', 'finished', 'end', 'over', 'done', 'completed', 'concluded', 'closed'], tip: 'Keep when it happened: when the siyum ended.' }],
+        traps: [{ w: ['there was', 'there were', 'there is', 'there are'], tip: 'Cut "There was". Start with the doer: the crowd.' },
+          { w: ['really', 'very', 'super', 'totally', 'extremely', 'kind of'].concat(V.map(function (v) { return 'just ' + v; })), tip: 'Cut the empty word. It adds length, not meaning.' },
+          { w: ['made a lot of noise', 'made noise', 'made a noise', 'made a lot', 'a lot of noise', 'lots of noise', 'loud noise', 'made sound', 'made a sound', 'was loud', 'were loud', 'got loud', 'made a'], tip: 'Swap "made a lot of noise" for one strong verb.' },
+          { w: ['siyum began', 'siyum started', 'siyum begun', 'siyum begins', 'siyum starts', 'start of the siyum', 'beginning of the siyum', 'siyum opened'], tip: 'Keep the meaning: the noise came when the siyum ended.' },
+          { w: V.map(function (v) { return 'siyum ' + v; }).concat(['crowd ended', 'crowd finished', 'crowd was over', 'crowd was done']), tip: 'Read it again. Who made the noise? What ended?' }],
+        caps: true, min: 4, max: 12, model: 'The huge crowd cheered when the siyum ended.',
+        say: 'Write the sentence sharp. Use all three moves.',
+        how: ['Start with the crowd. Pick one verb that shows the noise.', 'Like this: "There was a dog that made a lot of noise" becomes "A dog barked."'] }
+    ],
+    done: 'Three moves: a strong verb, no empty words, start with the doer.'
+  });
+
+  /* How to do it boxes for every check question: 2-3 steps and a worked example on other words; they never name the answer (src/AnswerGuard.html). */
+  HOW('LANG.SENT.L08.01', {
+    '"If the printer works, we will print tonight, but the ink is low." What kind of sentence is it?': 'Find the leaning word. Its clause leans.\nCount the clauses that could stand alone.\nLike this: "When it snowed, we stayed in, and Abba cooked": two stand, one leans.',
+    'What does a compound-complex sentence need?': 'Split the name in two: compound, then complex.\nCompound means clauses that stand. Complex means one that leans.\nPut the two together. Like this: "Since Avi was late, we waited, but Dov left."',
+    '"We practiced for weeks, ___ we won the debate." Which word shows a result?': 'Ask: did the second part happen because of the first?\nA result word joins a cause to what came next.\nLike this: "It rained all day, ___ we stayed in": the rain caused it.' });
+  HOW('LANG.SENT.L08.02', {
+    'Replace the weak verb: "Yoni went slowly through the dark archive."': 'Find the weak verb and the word that tells how.\nPick one verb that shows both at once.\nLike this: "said loudly" becomes shouted.',
+    'Which word is empty in "Gavriel wrote a really long article"?': 'Take out one word at a time.\nIf the meaning stays the same, that word was empty.\nLike this: "a very big box": cut very, and it still says big.',
+    '"There were three boys who swept the shul." Which move sharpens it?': 'Find who did the action.\nStart the sentence with the doer. Cut the words before it.\nLike this: "There was a man who sang" becomes "A man sang."' });
+
+})(window.ONE_BITE, window.TL_DO);
+</script>

@@ -8,8 +8,10 @@
    Every answer lights the Olam Haba cloud as Kodesh (window.tlOH). Progress is saved in the boy's own state as st.chm. v202: answers are recorded as Kodesh evidence (skill LK.QUEST.chumash); the rebbe can set the level (StaffNotes sgChmSetLevel, sgMyDesk chmLv).
    Loaded after TorahPlus, before ClassMode (Photos.js and Speed.js). No "double slash" anywhere in this file. */
 (function(){
-if(typeof render!=='function'||typeof vHub!=='function'||typeof A==='undefined') return;
+if(typeof A==='undefined') return;
 const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* button system step 7: the page's action buttons are the kit's (MAIN = the one thing to do now, QUIET = every other choice), words only */
+const KB=(main,t,a,x)=>window.TLK?(main?TLK.main(t,a,x):TLK.quiet(t,a,x)):'<button class="chm-btn'+(main?' g':'')+'" '+a+'>'+E(t)+'</button>';
 const PAR=[['Bereishis','בְּרֵאשִׁית'],['Noach','נֹחַ'],['Lech Lecha','לֶךְ לְךָ'],['Vayeira','וַיֵּרָא'],['Chayei Sarah','חַיֵּי שָׂרָה'],['Toldos','תּוֹלְדֹת'],['Vayeitzei','וַיֵּצֵא'],['Vayishlach','וַיִּשְׁלַח'],['Vayeishev','וַיֵּשֶׁב'],['Mikeitz','מִקֵּץ'],['Vayigash','וַיִּגַּשׁ'],['Vayechi','וַיְחִי'],
  ['Shemos','שְׁמוֹת'],["Va'eira",'וָאֵרָא'],['Bo','בֹּא'],['Beshalach','בְּשַׁלַּח'],['Yisro','יִתְרוֹ'],['Mishpatim','מִשְׁפָּטִים'],['Terumah','תְּרוּמָה'],['Tetzaveh','תְּצַוֶּה'],['Ki Sisa','כִּי תִשָּׂא'],['Vayakheil','וַיַּקְהֵל'],['Pekudei','פְּקוּדֵי'],
  ['Vayikra','וַיִּקְרָא'],['Tzav','צַו'],['Shemini','שְׁמִינִי'],['Tazria','תַּזְרִיעַ'],['Metzora','מְצֹרָע'],['Acharei Mos','אַחֲרֵי מוֹת'],['Kedoshim','קְדֹשִׁים'],['Emor','אֱמֹר'],['Behar','בְּהַר'],['Bechukosai','בְּחֻקֹּתַי'],
@@ -49,8 +51,8 @@ const C={ cache:{}, busy:null, name:null, lv:1, view:'home', pi:0, wi:-1, q:null
 function S(){ const st=A.st; if(!st) return {lv:1,p:{}}; st.chm=st.chm||{lv:1,p:{}}; st.chm.p=st.chm.p||{}; return st.chm; }
 function PS(n){ const s=S(); s.p[n]=s.p[n]||{k:{},m:[]}; return s.p[n]; }
 function save(){ try{ if(typeof saveStudent==='function') saveStudent(A.st); }catch(e){} }
-function weekParsha(){ try{ const rp=window.tlRP&&window.tlRP(), p=rp&&rp.parsha; if(p&&p.name&&PAR.some(x=>x[0]===p.name)) return p.name; }catch(e){} return null; }
-function rebbeLv(){ try{ const rp=window.tlRP&&window.tlRP(); const v=rp&&Number(rp.chmLv); return v>=1&&v<=8?v:0; }catch(e){ return 0; } }
+function weekParsha(){ try{ const rp=(window.tlRP&&window.tlRP())||window.TL_DESK, p=rp&&rp.parsha; if(p&&p.name&&PAR.some(x=>x[0]===p.name)) return p.name; }catch(e){} return null; }
+function rebbeLv(){ try{ const rp=(window.tlRP&&window.tlRP())||window.TL_DESK; const v=rp&&Number(rp.chmLv); return v>=1&&v<=8?v:0; }catch(e){ return 0; } }
 function mastered(){ const s=S(); return Object.keys(s.p).filter(k=>(s.p[k].m||[]).length).length; }
 
 /* ---------- data ---------- */
@@ -58,7 +60,7 @@ function load(name,cb){ if(C.cache[name]) return cb(C.cache[name]);
  if(window.TL_CHM_DATA&&window.TL_CHM_DATA[name]){ C.cache[name]=prep(window.TL_CHM_DATA[name]); return cb(C.cache[name]); }
  if(C.busy===name) return; C.busy=name;
  run('chmParsha',SRV.token,name).then(r=>{ C.busy=null; try{ C.cache[name]=prep(typeof r==='string'?JSON.parse(r):r); cb(C.cache[name]); }catch(e){ console.error('Chumash',e); fail(); } }).catch(e=>{ C.busy=null; console.error('Chumash',e); fail(); }); }
-function fail(){ const b=document.querySelector('#chm-ov .chm-body'); if(b) b.innerHTML='<div class="chm-msg">The Chumash could not open just now. <button class="chm-btn" data-chm="retry">Try again</button></div>'; }
+function fail(){ const b=document.querySelector('#chm-ov .chm-body'); if(b) b.innerHTML='<div class="chm-msg">The Chumash could not open just now. '+KB(1,'Try again','data-chm="retry"')+'</div>'; }
 function prep(d){
  d.p.forEach((ps,i)=>{ ps.i=i; ps.W=ps.w.map((w,j)=>{ const segs=w[0].split('/'), ms=w[1].split('/'), st=w[3]; const L=d.lex[w[2]]||['','', 'word',0];
    const pre=[], suf=[]; segs.forEach((s,k)=>{ if(k<st) pre.push({s:s,m:ms[k]||'',c:cons(s).charAt(0)}); else if(k>st) suf.push({s:s,m:ms[k]||''}); });
@@ -99,6 +101,9 @@ function wordCard(w){ let rows='';
 function css(){ if(document.getElementById('chm-css')) return; const s=document.createElement('style'); s.id='chm-css'; s.textContent=`
 #chm-ov{position:fixed;inset:0;z-index:9000;background:#fbf6e9;overflow:auto;-webkit-overflow-scrolling:touch;font-family:system-ui,Segoe UI,Arial,sans-serif;color:#2b1d0e}
 body.oh-sky #chm-ov{right:var(--skyw,96px)}
+#chm-ov.chm-sh{position:relative;inset:auto;z-index:auto;background:transparent;overflow:visible;border-radius:18px}
+#chm-ov.chm-sh .chm-top{position:static;border-radius:16px 16px 0 0}
+#chm-ov.chm-sh .chm-body{background:#fbf6e9;border-radius:0 0 16px 16px;padding-bottom:18px;min-height:240px}
 #chm-ov .chm-top{position:sticky;top:0;z-index:2;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:linear-gradient(#6b3d12,#55300d);color:#fff4d6;box-shadow:0 2px 8px #0004}
 #chm-ov .chm-top h2{margin:0;font-size:20px;font-weight:800;flex:1;min-width:160px}
 #chm-ov .chm-top h2 .he{font-family:'Times New Roman',serif;font-size:24px;margin-left:6px}
@@ -110,13 +115,15 @@ body.oh-sky #chm-ov{right:var(--skyw,96px)}
 #chm-ov .chm-hero .nm{font-family:'Times New Roman',serif;font-size:34px;font-weight:700;color:#5a2e06}
 #chm-ov .chm-lv{display:inline-flex;gap:6px;align-items:center;margin-top:6px;font-size:14px}
 #chm-ov .chm-lv b{background:#5a2e06;color:#fff;border-radius:999px;padding:3px 10px}
+#chm-ov .chm-nav{gap:10px}#chm-ov .chm-top .tlk-quiet{flex:none}
 #chm-ov .chm-pl2{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}#chm-ov .chm-hero .tlk-pill{white-space:normal}
 #chm-ov .chm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:10px 0}
-#chm-ov .chm-act{border:2px solid #e3c98f;background:#fff;border-radius:16px;padding:12px;cursor:pointer;text-align:left;font:inherit;color:inherit}
-#chm-ov .chm-act:hover{border-color:#b98a2c}
+#chm-ov .chm-act.tlk{padding:12px 14px;gap:2px;min-height:0;font:inherit;color:#3B2A12}#chm-ov .chm-act.tlk.big{grid-column:1/-1;background:#FFFBEB}#chm-ov .chm-act.tlk .tlk-pill{align-self:flex-start;margin-bottom:4px}#chm-ov .chm-act.tlk .stars{margin-top:6px;letter-spacing:0}
+#chm-ov .chm-act:not(.tlk){border:2px solid #e3c98f;background:#fff;border-radius:16px;padding:12px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+#chm-ov .chm-act:not(.tlk):hover{border-color:#b98a2c}
 #chm-ov .chm-act .ic{font-size:26px}#chm-ov .chm-act .t{font-weight:800;font-size:16px;margin:4px 0}#chm-ov .chm-act .d{font-size:13px;color:#6b5434}
 #chm-ov .chm-act .stars{color:#e0a100;font-size:15px;letter-spacing:2px}
-#chm-ov .chm-act.big{grid-column:1/-1;background:linear-gradient(135deg,#fff3c4,#ffe08a);border-color:#d9a400}
+#chm-ov .chm-act.big:not(.tlk){grid-column:1/-1;background:linear-gradient(135deg,#fff3c4,#ffe08a);border-color:#d9a400}
 #chm-ov h3{margin:16px 0 6px;font-size:17px;color:#5a2e06}
 #chm-ov .chm-hi{display:grid;gap:8px}
 #chm-ov .chm-pl{direction:rtl;text-align:right;font-family:'Times New Roman',serif;font-size:22px;line-height:1.7;background:#fff;border:1px solid #ead7a8;border-radius:12px;padding:8px 12px;cursor:pointer}
@@ -168,15 +175,21 @@ body.oh-sky #chm-ov{right:var(--skyw,96px)}
 `; document.head.appendChild(s);
  try{ if(!document.getElementById('chm-font')){ const l=document.createElement('link'); l.id='chm-font'; l.rel='stylesheet'; l.href='https:'+'/'+'/fonts.googleapis.com/css2?family=Noto+Rashi+Hebrew:wght@400;700&display=swap'; document.head.appendChild(l); } }catch(e){} }
 
+/* ONE DOOR (HoS approval 2026-12-01, docs/ONE-DOOR.md): for a boy in the new shell the page opens as a shell page (its house and Back,
+   on top of Torah Tracks, where its one door is); the old full-screen overlay stays only where there is no shell. */
+function shell(){ return !!(window.SHK&&SHK.page&&SHK.on&&SHK.on()); }
 function open(name){ css(); const s=S(); const rl=rebbeLv(); if(rl&&rl!==s.rlv){ s.lv=rl; s.rlv=rl; C.rebbeNew=true; } if(!rl&&s.rlv){ s.rlv=0; } C.lv=Math.max(1,Math.min(8,s.lv||1)); C.name=name||weekParsha()||s.last||'Bereishis'; s.last=C.name; C.view='home'; C.q=null;
- let ov=document.getElementById('chm-ov'); if(!ov){ ov=document.createElement('div'); ov.id='chm-ov'; document.body.appendChild(ov); ov.addEventListener('click',onClick); ov.addEventListener('change',onChange); }
+ let ov=document.getElementById('chm-ov');
+ if(!ov&&shell()){ SHK.page({id:'chumash',world:'k',title:'Chumash',icon:'📜',back:true,body:'<div id="chm-ov" class="chm-sh"></div>',onClose:()=>{ C.q=null; save(); },onBack:()=>{ if(C.view!=='home'){ C.view='home'; C.q=null; draw(); } else SHK.close('chumash','back'); }});   /* the one Back: to this Parsha first, then to Torah Tracks */ ov=document.getElementById('chm-ov'); if(ov){ ov.addEventListener('click',onClick); ov.addEventListener('change',onChange); } }
+ if(!ov){ ov=document.createElement('div'); ov.id='chm-ov'; document.body.appendChild(ov); ov.addEventListener('click',onClick); ov.addEventListener('change',onChange); }
  try{ if(typeof SND!=='undefined') SND.tap(); }catch(e){}
  draw(); }
-function close(){ const ov=document.getElementById('chm-ov'); if(ov) ov.remove(); C.q=null; save(); try{ render(); }catch(e){} }
+function close(){ const ov=document.getElementById('chm-ov'); if(ov&&ov.classList.contains('chm-sh')&&window.SHK){ SHK.close('chumash'); return; } if(ov) ov.remove(); C.q=null; save(); try{ render(); }catch(e){} }
 function top(){ const opts=SEF.map(s=>'<optgroup label="'+E(s[0])+'">'+PAR.slice(s[2],s[3]).map(p=>'<option value="'+E(p[0])+'"'+(p[0]===C.name?' selected':'')+'>'+E(p[0])+' · '+E(p[1])+'</option>').join('')+'</optgroup>').join('');
- return '<div class="chm-top">'+(window.TLK&&C.view!=='home'?TLK.back('data-chm="home"','',TLK.young(window.TL_MAP&&TL_MAP.grade)):'')+(window.TLK?TLK.home('data-chm="close"','',TLK.young(window.TL_MAP&&TL_MAP.grade)):'<button class="chm-btn x" data-chm="close" aria-label="Home">🏠</button>')+'<h2>Chumash <span class="he">חוּמָשׁ</span></h2>'
+ const sh=!!document.querySelector('#chm-ov.chm-sh');   /* in the shell the page's own house and Back close it; here only Back to this Parsha */
+ return '<div class="chm-top">'+(!sh&&window.TLK&&C.view!=='home'?TLK.back('data-chm="home"','',TLK.young(window.TL_MAP&&TL_MAP.grade)):'')+(sh?'':window.TLK?TLK.home('data-chm="close"','',TLK.young(window.TL_MAP&&TL_MAP.grade)):'<button class="chm-btn x" data-chm="close" aria-label="Home">🏠</button>')+'<h2>Chumash <span class="he">חוּמָשׁ</span></h2>'
   +(C.view!=='home'?(window.TLK?'':'<button class="chm-btn" data-chm="home">⬅ '+E(C.name)+'</button>'):'<select data-chm="par" aria-label="Parsha">'+opts+'</select>')
-  +'<button class="chm-btn" data-chm="levels">Level '+C.lv+(rebbeLv()?' ✓':'')+'</button></div>'; }
+  +KB(0,'Level '+C.lv,'data-chm="levels"','tlk-small')+'</div>'; }
 function draw(){ const ov=document.getElementById('chm-ov'); if(!ov) return;
  ov.innerHTML=top()+'<div class="chm-body"><div class="chm-msg">📜 Opening Parshas '+E(C.name)+'…</div></div>';
  if(C.view==='levels') return drawLevels();
@@ -187,19 +200,21 @@ function draw(){ const ov=document.getElementById('chm-ov'); if(!ov) return;
   else if(C.view==='q') b.innerHTML=qHTML(d);
   else if(C.view==='done') b.innerHTML=doneHTML(d);
   if(C.view!=='q') ov.scrollTop=C.keepScroll?ov.scrollTop:0; C.keepScroll=false; }); }
-function stars(n){ return '<span class="stars">'+'★'.repeat(n||0)+'☆'.repeat(3-(n||0))+'</span>'; }
+function stars(n){ n=n||0; return window.TLK?'<span class="stars">'+TLK.pill(n?'rank':'lock',n?'★'.repeat(n)+'☆'.repeat(3-n):'Not started')+'</span>':'<span class="stars">'+'★'.repeat(n)+'☆'.repeat(3-n)+'</span>'; }
+/* button system: the activity cards are kit tiles (the whole card is the button); their stars are a rank label */
+function ACT(){ return window.TLK?'tlk tlk-tile chm-act':'chm-act'; }
 function homeHTML(d){ const L=LV[C.lv], ps=PS(C.name), wk=weekParsha()===C.name;
  const P=(k,t)=>window.TLK?TLK.pill(k,t):'<b>'+E(t)+'</b>';   /* button system step 5: information is kit pills, flat, never a button */
  let h='<div class="chm-hero"><div class="nm">פָּרָשַׁת '+E(HEBOF(C.name))+'</div><div class="chm-pl2">'+P('subj','Parshas '+C.name)+(wk?P('now','This week\'s Parsha from your rebbe'):'')+P('prog',d.p.length+' pesukim')+'</div>'
   +'<div class="chm-lv">'+P('rank','Level '+C.lv+' · שָׁלָב '+L.h)+' '+E(L.t)+'</div>'
   +(C.rebbeNew?'<div style="margin-top:6px">'+P('now','Your rebbe put you on Level '+C.lv+'!')+'</div>':'')
   +((ps.m||[]).length?'<div style="margin-top:6px">'+P('rank','Mastered at level '+ps.m.join(', '))+'</div>':'')+'</div>';
- h+='<div class="chm-grid"><button class="chm-act big" data-chm="start" data-k="test"><div class="ic">🏆</div><div class="t">Parsha Bechina · Level '+C.lv+'</div><div class="d">10 questions from everything in your level. Get 8 to master Parshas '+E(C.name)+'.</div></button>';
- L.k.forEach(k=>{ const K=KIND[k]; h+='<button class="chm-act" data-chm="'+(k==='read'?'read':'start')+'" data-k="'+k+'"><div class="ic">'+K[0]+'</div><div class="t">'+K[1]+'</div><div class="d">'+E(K[2])+'</div>'+(k!=='read'?stars(ps.k[k]):'')+'</button>'; });
+ h+='<div class="chm-grid"><button type="button" class="'+ACT()+' big" data-chm="start" data-k="test"><div class="ic">🏆</div><div class="t">Parsha Bechina · Level '+C.lv+'</div><div class="d">10 questions from everything in your level. Get 8 to master Parshas '+E(C.name)+'.</div></button>';
+ L.k.forEach(k=>{ const K=KIND[k]; h+='<button type="button" class="'+ACT()+'" data-chm="'+(k==='read'?'read':'start')+'" data-k="'+k+'"><div class="ic">'+K[0]+'</div><div class="t">'+K[1]+'</div><div class="d">'+E(K[2])+'</div>'+(k!=='read'?stars(ps.k[k]):'')+'</button>'; });
  h+='</div>';
  if((d.hi||[]).length){ h+='<h3>⭐ Pesukim to know</h3><div class="chm-hi">'+d.hi.map(i=>'<div class="chm-pl star" data-chm="pas" data-i="'+i+'">'+pasukHTML(d.p[i],{plain:true})+'<span class="rf">'+E(d.p[i].r)+'</span></div>').join('')+'</div>'; }
  const R=rng(d); h+='<h3>📖 Your pesukim ('+R.length+')</h3><div class="chm-pesall">'+R.slice(0,12).map(p=>'<div class="chm-pl" data-chm="pas" data-i="'+p.i+'">'+pasukHTML(p,{plain:true})+'<span class="rf">'+E(p.r)+'</span></div>').join('')+'</div>'
-  +'<div class="chm-nav"><button class="chm-btn" data-chm="all">All '+d.p.length+' pesukim of the Parsha</button></div>';
+  +'<div class="chm-nav">'+KB(0,'All '+d.p.length+' pesukim of the Parsha','data-chm="all"')+'</div>';
  return h; }
 function allHTML(d){ let h='<h3>Parshas '+E(C.name)+' · every pasuk</h3><div class="chm-pesall">'; let per='';
  d.p.forEach(p=>{ const c=p.r.split(':')[0]; if(c!==per){ per=c; h+='<h3>Perek '+E(c)+'</h3>'; } h+='<div class="chm-pl'+((d.hi||[]).includes(p.i)?' star':'')+'" data-chm="pas" data-i="'+p.i+'">'+pasukHTML(p,{plain:true})+'<span class="rf">'+E(p.r)+'</span></div>'; });
@@ -209,15 +224,15 @@ function readHTML(d){ const p=d.p[C.pi]; if(!p) return '';
  h+='<div style="font-size:13px;color:#8a6a3a">'+E(C.name)+' '+E(p.r)+((d.hi||[]).includes(p.i)?' · ⭐ a pasuk to know':'')+'</div>';
  h+='<div class="chm-pas">'+pasukHTML(p,{sel:C.wi})+'</div>';
  if(C.wi>=0&&p.W[C.wi]) h+=wordCard(p.W[C.wi]);
- h+='<div class="chm-nav"><button class="chm-btn" data-chm="en">'+(C.en?'Hide':'Show')+' the English</button>'+(C.lv>=4&&p.ra&&p.ra.length?'<button class="chm-btn" data-chm="ra">'+(C.ra?'Hide':'Show')+' Rashi ('+p.ra.length+')</button>':'')+'</div>';
+ h+='<div class="chm-nav">'+KB(0,(C.en?'Hide':'Show')+' the English','data-chm="en"')+''+(C.lv>=4&&p.ra&&p.ra.length?KB(0,(C.ra?'Hide':'Show')+' Rashi ('+p.ra.length+')','data-chm="ra"'):'')+'</div>';
  if(C.en) h+='<div class="chm-en">'+E(p.e)+'</div>';
  if(C.ra&&C.lv>=4&&p.ra) h+=p.ra.map(r=>'<div class="chm-rashi"><div class="rh'+(C.lv>=5?' rs':'')+'"><b>'+E(r[0])+'.</b> '+E(r[1])+'</div>'+(C.en?'<div class="re"><b>'+E(r[2])+'.</b> '+E(r[3])+'</div>':'')+'</div>').join('');
- h+='<div class="chm-nav"><button class="chm-btn" data-chm="prev"'+(C.pi<=0?' disabled':'')+'>⬅ Previous pasuk</button><button class="chm-btn g" data-chm="next"'+(C.pi>=d.p.length-1?' disabled':'')+'>Next pasuk ➡</button></div>';
+ h+='<div class="chm-nav">'+KB(0,'Previous pasuk','data-chm="prev"'+(C.pi<=0?' disabled':''))+KB(1,'Next pasuk','data-chm="next"'+(C.pi>=d.p.length-1?' disabled':''))+'</div>';
  return h; }
 function drawLevels(){ const ov=document.getElementById('chm-ov'); const b=ov&&ov.querySelector('.chm-body'); if(!b) return;
- const rl=rebbeLv(); if(rl){ b.innerHTML='<div class="chm-done"><div class="big">📖</div><h2>Your rebbe set your level: Level '+rl+' · שָׁלָב '+LV[rl].h+'</h2><p>'+E(LV[rl].t)+'</p><p>When you are ready for the next level, show your rebbe your 🏅 Parsha medals!</p><button class="chm-btn g" data-chm="home">Back</button></div>'; return; }
+ const rl=rebbeLv(); if(rl){ b.innerHTML='<div class="chm-done"><div class="big">📖</div><h2>Your rebbe set your level: Level '+rl+' · שָׁלָב '+LV[rl].h+'</h2><p>'+E(LV[rl].t)+'</p><p>When you are ready for the next level, show your rebbe your 🏅 Parsha medals!</p>'+KB(1,'Back to the Parsha','data-chm="home"')+'</div>'; return; }
  b.innerHTML='<h3>Choose your level</h3><p>Your rebbe can tell you which level is yours. Every level has all the Parshiyos.</p><div class="chm-lvs">'
-  +LV.slice(1).map((L,i)=>'<button class="chm-act'+(i+1===C.lv?' big':'')+'" data-chm="lv" data-n="'+(i+1)+'"><div class="t">Level '+(i+1)+' · שָׁלָב '+L.h+'</div><div class="d">'+E(L.t)+'</div></button>').join('')+'</div>'; }
+  +LV.slice(1).map((L,i)=>'<button type="button" class="'+ACT()+(i+1===C.lv?' big':'')+'" data-chm="lv" data-n="'+(i+1)+'">'+(i+1===C.lv&&window.TLK?TLK.pill('now','Your level'):'')+'<div class="t">Level '+(i+1)+' · שָׁלָב '+L.h+'</div><div class="d">'+E(L.t)+'</div></button>').join('')+'</div>'; }
 
 /* ---------- questions ---------- */
 function mkQ(d,k){ const R=rng(d), all=d.p; const L=LV[C.lv];
@@ -268,7 +283,7 @@ function qHTML(d){ const q=C.q, r=C.round; if(!q) return '';
   h+='<div class="chm-opts">'+q.opts.map((o,i)=>'<button class="chm-opt'+(q.he?' he':'')+(q.sm?' sm':'')+(q.done&&o===q.a?' ok':'')+(q.done&&q.pickN===i&&o!==q.a?' no':'')+'" data-chm="opt" data-n="'+i+'">'+E(o)+'</button>').join('')+'</div>'; }
  h+='<div class="chm-fb '+(q.done?(q.right?'ok':'no'):'')+'">'+(q.done?(q.right?pick(['Yes! ✨','Right! Chazak!','Beautiful! 🌟','You got it!']):'Good try! The answer is: '+E(q.a)):'')+'</div>';
  if(q.done&&q.w&&q.k!=='build') h+=wordCard(q.w);
- if(q.done) h+='<div class="chm-nav" style="justify-content:center"><button class="chm-btn g" data-chm="nextq">Next ➡</button></div>';
+ if(q.done) h+='<div class="chm-nav" style="justify-content:center">'+KB(1,'Next','data-chm="nextq"')+'</div>';
  return h+'</div>'; }
 function answer(ok){ const q=C.q, r=C.round; q.done=true; q.right=!!ok; r.n++; if(ok) r.ok++;
  /* v202: every answer is recorded like any Kodesh answer (staff "This week", reports). The Olam Haba cloud lights from this record (OlamHaba watchEv) */
@@ -285,7 +300,7 @@ function finish(){ const r=C.round, ps=PS(C.name); const st=r.ok>=r.total?3:(r.o
 function doneHTML(d){ const x=C.lastRound||{}; const L=LV[C.lv];
  return '<div class="chm-done"><div class="big">'+(x.mast?'🏅':(x.st>=2?'🌟':'📜'))+'</div><h2>'+(x.mast?'Parshas '+E(C.name)+' — mastered at Level '+C.lv+'!':'You got '+x.ok+' of '+x.total)+'</h2>'
   +(x.k!=='test'?stars(x.st):'')+'<p>'+(x.mast?(C.lv<8?'Ask your rebbe if you are ready for Level '+(C.lv+1)+'.':'You finished the highest level!'):(x.k==='test'&&x.ok<8?'You need 8 to master the Parsha. Practice and try again!':'Keep going!'))+'</p>'
-  +'<div class="chm-nav" style="justify-content:center"><button class="chm-btn g" data-chm="start" data-k="'+E(x.k)+'">Again</button><button class="chm-btn" data-chm="home">Back to Parshas '+E(C.name)+'</button></div></div>'; }
+  +'<div class="chm-nav" style="justify-content:center">'+KB(1,'Try again','data-chm="start" data-k="'+E(x.k)+'"')+KB(0,'Back to Parshas '+C.name,'data-chm="home"')+'</div></div>'; }
 
 /* ---------- clicks ---------- */
 function onChange(e){ const t=e.target; if(t&&t.dataset&&t.dataset.chm==='par'){ C.name=t.value; S().last=C.name; C.view='home'; draw(); } }
@@ -317,8 +332,7 @@ function card(){ const s=S(), wk=weekParsha(), nm=wk||s.last||'Bereishis', m=mas
   +'<div class="t2">'+(wk?'This week\'s Parsha · ':'')+'Every pasuk, every word · Level '+(s.lv||1)+(m?' · 🏅 '+m+' of 54 parshiyos mastered':'')+'</div></div><div class="go">Learn ➡</div></div>'; }
 document.addEventListener('click',e=>{ const c=e.target.closest&&e.target.closest('[data-chmopen]'); if(c){ e.preventDefault(); open(c.dataset.chmopen); } });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.getElementById('chm-ov')) close(); });
-const _vHub=vHub;
-vHub=function(){ const h=_vHub.apply(this,arguments); try{ if(!A.st) return h; css(); const s=card(); const i=h.indexOf('</header>'); return i>=0?h.slice(0,i+9)+s+h.slice(i+9):s+h; }catch(e){ console.error('Chumash',e); return h; } };
+/* (the old hub card is gone: the page's one door is in Torah Tracks, ONE DOOR 2026-12-02) */
 /* v218: questions for the Chavrusa Arena (Parsha duels, challenges, the Class Chidon): n tap questions from one Parsha at a level */
 function quiz(name,lv,n,cb){ try{ load(name,d=>{ const keep=C.lv; C.lv=Math.max(1,Math.min(8,lv||3)); const kinds=LV[C.lv].k.filter(k=>k!=='read'&&k!=='build'); const out=[], seen=new Set();
   const strip=x=>String(x||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
@@ -329,7 +343,7 @@ function quiz(name,lv,n,cb){ try{ load(name,d=>{ const keep=C.lv; C.lv=Math.max(
    const o=q.opts.map(String); const a=o.indexOf(String(q.a)); if(a<0||new Set(o).size!==o.length||o.some(x=>x.length>=160)) continue;
    out.push({q:text.slice(0,290), o:o, pic:pic, a:a, id:'LK.QUEST.chumash'}); }
   C.lv=keep; cb(out); }); }catch(e){ console.error('Chumash quiz',e); cb([]); } }
-window.tlChm={open:open,close:close,quiz:quiz,parshiyos:PAR.map(x=>x[0]),week:weekParsha};
+window.TLPAR=window.tlChm={open:open,close:close,quiz:quiz,parshiyos:PAR.map(x=>x[0]),week:weekParsha};   /* TLPAR: the Parsha engine the shell uses (page, Arena questions, the 54 names, this week); tlChm kept for the old Arena page */
 window.tlChmQ=()=>{ const q=C.q; return q&&q.seq&&q.seq[q.got]?q.seq[q.got].txt:null; };
 window.tlChmRootCover=()=>{ const d=C.cache[C.name]; if(!d) return null; let v=0,s=0,l=0; d.p.forEach(p=>p.W.forEach(w=>{ if(w.kind==='verb'&&w.root){ v++; if(rootMarks(w,true)) s++; if(rootMarks(w,false)) l++; } })); return {verbs:v,strict:s,loose:l}; };
 })();

@@ -1,0 +1,31 @@
+id: F.G1.03
+title: The Ship in the Tub
+grade: 1
+kind: story
+topic: Read with Shmuli
+source: original
+pic: g1-ship-cover.webp
+---
+[pic: g1-ship-p1.webp]
+It is hot! Abba got a big tub.
+===
+[pic: g1-ship-p2.webp]
+Shmuli got a red ship. Hop hid.
+===
+[pic: g1-ship-p3.webp]
+"Can it go in the tub?" said Eli.
+===
+[pic: g1-ship-p4.webp]
+"Yes!" The ship is in. Zip, zip!
+===
+[pic: g1-ship-p5.webp]
+Shmuli set a fish on it. Eli set a duck.
+===
+[pic: g1-ship-p6.webp]
+Then Hop got on the ship! "Hop! No!"
+===
+[pic: g1-ship-p7.webp]
+Hop got wet. Eli got wet. Shmuli got wet!
+===
+[pic: g1-ship-p8.webp]
+Hop had a bath. Then Hop had a nap.

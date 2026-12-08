@@ -42,7 +42,7 @@ function tmCatalog_() {
 }
 
 /* ---- staff ---- */
-function tmCatalog(token) { sgStaff_(token); return { subjects: TM.SUBJ, lessons: tmCatalog_() }; }
+function tmCatalog(token) { sgStaff_(token); return { subjects: TM.SUBJ, lessons: tmCatalog_().map(function (x) { return { id: x.id, name: plLessonLabel_(x.id, x.name), subj: x.subj, level: x.level }; }) }; }   /* D7 item 2: the name, then the skill in plain words */
 function tmList(token) { sgStaff_(token); return tmRead_().map(tmPublic_); }
 function tmStart(token, sids, skill, minutes) { tlGuard_(token, sids);
   var s = sgStaff_(token), who = sgWho_(s);
@@ -78,8 +78,12 @@ function tmExtend(token, id, minutes) {
 function tmMine(token) {
   var sess = msSession_(token); if (!sess || !sess.sid) return null;
   var s = tmRead_().filter(function (x) { return x.sids.indexOf(sess.sid) >= 0; }).pop();
-  if (!s) return null;
+  /* Your Classes & Bucket (ClassesBucket.js): Mon-Thu 1:20-3:30 the afternoon schedule decides, unless a teacher's live class is newer */
+  var yc = typeof ycMine_ === 'function' ? ycMine_(sess.sid, s || null) : undefined;
+  var deco = function (r) { return typeof ycDecorate_ === 'function' ? ycDecorate_(sess.sid, r) : r; };   /* doors taken away from him hold all day */
+  if (yc !== undefined) return deco(yc);
+  if (!s) return deco(null);
   var skills = s.skills || [s.skill], lessons = [];   /* v128 (DECISION 2230): several lessons per class + teacher-made lessons (TCH.*) sent with their questions */
   skills.forEach(function (id) { if (/^TCH\./.test(id) && typeof crLessonBody_ === 'function') { var b = crLessonBody_(id); if (b) lessons.push(b); } });
-  return { id: s.id, skill: s.skill, skills: skills, lessons: lessons, clsName: s.clsName || '', name: s.name, subj: s.subj, by: s.by, until: s.until, now: Date.now() };
+  return deco({ id: s.id, skill: s.skill, skills: skills, lessons: lessons, clsName: s.clsName || '', name: s.name, subj: s.subj, by: s.by, until: s.until, now: Date.now(), note: s.note || '' });   /* note: the teacher's expectation line (Calendar.js clsStart) */
 }

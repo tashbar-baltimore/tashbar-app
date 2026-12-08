@@ -156,6 +156,7 @@ Sent to the Quest page by msQuestTools() (Photos.gs), own eval. Anyone may edit:
 #cn-shop.cw3d .bx{position:relative;background:transparent;box-shadow:none;border-radius:0;width:min(1000px,100%);max-height:none;height:100%;overflow:auto;padding:14px 18px 0;animation:cwIn .7s .25s cubic-bezier(.2,.8,.3,1) both}
 @keyframes cwIn{from{opacity:0;transform:translateY(30px) scale(.97)}to{opacity:1;transform:none}}
 #cn-shop.cw-still .bx{animation:none}
+.lk:has(.tlk-pill){background:none;padding:0}.pr .tlk-pill{font-size:17px;padding:4px 10px}.cn-a .tlk-pill{font-size:22px;padding:6px 12px}.hd .tlk{flex:none}
 #cn-shop .hd{gap:12px}#cn-shop .cw-sign{flex:1;display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#B45309,#92400E);color:#FFFBEB;border-radius:20px;padding:8px 18px;box-shadow:0 6px 0 #78350F,0 14px 24px #78350F55;transform:perspective(700px) rotateX(10deg);transform-origin:bottom}
 #cn-shop .cw-sign h2{color:#FFFBEB;font-size:30px;letter-spacing:.02em;text-shadow:0 2px 0 #78350F}#cn-shop .cw-si{font-size:40px}
 #cn-shop .ib{box-shadow:0 4px 0 #FDBA74,0 8px 16px #0002}#cn-shop .cw-home{padding:0 16px;font-size:20px;color:#7C2D12}
@@ -184,7 +185,6 @@ Sent to the Quest page by msQuestTools() (Photos.gs), own eval. Anyone may edit:
 #cn-shop .cw-ls button{display:flex;align-items:center;gap:10px;text-align:left;border:3px solid #E2E8F0;background:#fff;border-radius:18px;padding:10px 14px;font-family:inherit;cursor:pointer;min-height:60px;box-shadow:0 5px 0 #E2E8F0}
 #cn-shop .cw-ls button .i{font-size:26px}#cn-shop .cw-ls button b{flex:1;font-size:17px;font-weight:900;color:#1E293B}#cn-shop .cw-ls button small{font-weight:900;font-size:13px;border-radius:999px;padding:3px 10px;background:#DCFCE7;color:#166534}
 #cn-shop .cw-ls button.next{border-color:#F97316;box-shadow:0 5px 0 #FDBA74}#cn-shop .cw-ls button.next small{background:#F97316;color:#fff}#cn-shop .cw-ls button.done{background:#F0FDF4}
-body.cn-open #tlmenu{display:none!important}
 @media (max-width:760px){#cn-shop .cw-doors{gap:6px;margin:4px 0 10px}#cn-shop .cw-door{min-height:78px;padding:8px 2px;border-radius:16px;gap:0}#cn-shop .cw-door .i{font-size:30px}#cn-shop .cw-door small{display:none}#cn-shop .cw-door b{font-size:13px;line-height:1.15}#cn-shop .cw3d .wal .words{display:none}}
 @media (max-width:560px){#cn-shop.cw3d .bx{padding:10px 10px 0}#cn-shop .cw-sign{padding:6px 12px;gap:8px}#cn-shop .cw-sign h2{font-size:20px}#cn-shop.cw3d .wal .words{display:none}#cn-shop.cw3d .wal{padding:8px 14px;margin-bottom:8px}#cn-shop.cw3d .wal .am{font-size:34px}#cn-shop.cw3d .wal .lb{font-size:13px}#cn-shop .cw-si{font-size:28px}#cn-shop .cw-home{font-size:16px;padding:0 10px}#cn-shop .cw-panel{padding:12px 10px 0;border-radius:20px}#cn-shop .cw-ways{grid-template-columns:1fr}#cn-shop .grid{padding:12px 8px 20px}}
 
@@ -193,11 +193,13 @@ body.cn-open #tlmenu{display:none!important}
 .tlq .bill{background:#BBF7D0;color:#14532D;border-radius:8px;padding:8px 12px;font-size:20px;box-shadow:inset 0 -3px 0 #0002}
 .tlq .split{display:flex;gap:3px}.tlq .split i{font-style:normal;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:#E5E7EB;color:#94A3B8;border:2px dashed #CBD5E1}
 .tlq .split i.on{background:radial-gradient(circle at 35% 35%,#FEF9C3,#EAB308);color:#3F2D00;border:2px solid #A16207}
-.cn-open #tlcash{display:none!important}
 .tlq .qs{font-weight:800;font-size:15px;margin-top:4px}
 .tlq p{margin:6px 0 0;font-weight:700;font-size:15px}.tlq.mini{padding:6px 12px;margin:0 0 10px}.tlq.mini p{display:none}.tlq.mini .h{font-size:16px}.tlq.mini .row{margin:4px 0 0}.tlq.mini .split i{width:34px;height:34px;font-size:10px}`;
   document.head.appendChild(ocss);
   const $$=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  /* button system (HoS 2026-11-23): canteen buttons and labels come from the kit (TLK), words only; plain fallback when the kit is missing */
+  const KB=(main,t,a,fb,x)=>window.TLK?(main?TLK.main(t,a,x):TLK.quiet(t,a,x)):fb;
+  const KL=(k,t)=>window.TLK?TLK.pill(k,t):$$(t);
   const money=n=>(n<0?'−':'')+'$'+Math.abs(Number(n)||0).toFixed(2);
   const cents=n=>Math.round((Number(n)||0)*100);
   const amt=c=>c<100?c+'¢':money(c/100);
@@ -228,7 +230,7 @@ body.cn-open #tlmenu{display:none!important}
   function trayLines(){ return (O.menu||[]).filter(m=>O.tray[m.id]>0).map(m=>({m,q:O.tray[m.id]})); }
   function trayCents(){ return trayLines().reduce((s,l)=>s+cents(l.m.price)*l.q,0); }
   function oLoad(){ const t=tok(); if(!t) return; call('cnOrderMenu',t).then(r=>{ O.menu=r.menu; O.cash=r.cash; O.pf=r.pf==null?1:r.pf; O.story=r.story||[]; O.order=(r.open||[])[0]||null; O.recent=r.recent||[]; noteStatus(); oDraw(); }).catch(e=>{ O.err=(e&&e.message)||'Could not load the menu.'; oDraw(); }); }
-  function noteStatus(){ const o=O.order, s=o?(o.seen?'seen':o.status):null; if(s&&s!==O.lastStatus&&O.lastStatus){ try{ SND.right(3); }catch(e){} } if(!o&&O.lastStatus){ const r=O.recent[0]; if(r&&r.status==='picked') O.err='😋 The canteen gave you your food. Enjoy! Say a bracha!'; else if(r&&r.status==='cancelled') O.err='↩️ The canteen could not make it. All your money is back.'; O.step='shop'; O.last=null; } O.lastStatus=s; }
+  function noteStatus(){ const o=O.order, s=o?(o.seen?'seen':o.status):null; if(s&&s!==O.lastStatus&&O.lastStatus){ try{ if(!(window.TLK&&TLK.sfx&&TLK.sfx('star'))) SND.right(3); }catch(e){} } if(!o&&O.lastStatus){ const r=O.recent[0]; if(r&&r.status==='picked') O.err='😋 The canteen gave you your food. Enjoy! Say a bracha!'; else if(r&&r.status==='cancelled') O.err='↩️ The canteen could not make it. All your money is back.'; O.step='shop'; O.last=null; } O.lastStatus=s; }
   function oOpen(){ O.cls=inClass(); O.open=true; O.panel='buy'; O.walked=false; document.body.classList.add('cn-open'); O.err=''; O.tray={}; O.cid=null; O.step='shop'; O.tip=Math.floor(Math.random()*TIPS.length); oDraw(); clearInterval(O.poll); if(O.cls) return; oLoad(); K.at=0; fetchInfo(); O.poll=setInterval(()=>{ if(O.open) oLoad(); },15000); }
   function oClose(){ O.open=false; document.body.classList.remove('cn-open'); clearInterval(O.poll); try{ speechSynthesis.cancel(); }catch(e){} const d=document.getElementById('cn-shop'); if(d) d.remove(); K.at=0; try{ if(A.view==='hub') render(); }catch(e){} }
   function wallet(){ const c=cents(O.cash);
@@ -236,17 +238,17 @@ body.cn-open #tlmenu{display:none!important}
   function steps(n){ return `<div class="steps4">${['1 Pick food 👆','2 Pay 💵','3 Get your food 😋'].map((s,i)=>`<span class="${i===n?'on':''}">${s}</span>`).join('')}</div>`; }
   function vShop(){ const have=cents(O.cash), used=trayCents(), left=have-used, L=trayLines();
     let h=steps(0)+`<div class="grid">${O.menu.map(m=>{ const p=cents(m.price), q=O.tray[m.id]||0, lock=!m.out&&p>left, cls=m.out?'out':q?'in':lock?'lock':'';
-      return `<button class="it ${cls}" data-cno="add" data-id="${$$(m.id)}" ${m.out||lock?'aria-disabled="true"':''} aria-label="${$$(m.name)}, ${amt(p)}${m.out?', sold out':lock?', locked':''}">${q?`<span class="n">${q}</span>`:''}${m.pic?`<img src="${$$(m.pic)}" alt="">`:`<span class="em">${$$(m.emoji||'🍪')}</span>`}<span class="nm">${$$(m.name)}</span><span class="pr">${amt(p)}</span>${m.out?'<span class="lk">Sold out</span>':lock&&q?'<span class="lk">No money for one more</span>':lock?`<span class="lk">🔒 Need ${amt(p-left)} more</span>`:''}</button>`; }).join('')}</div>`;
+      return `<button class="it ${cls}" data-cno="add" data-id="${$$(m.id)}" ${m.out||lock?'aria-disabled="true"':''} aria-label="${$$(m.name)}, ${amt(p)}${m.out?', sold out':lock?', locked':''}">${q?`<span class="n">${q}</span>`:''}${m.pic?`<img src="${$$(m.pic)}" alt="">`:`<span class="em">${$$(m.emoji||'🍪')}</span>`}<span class="nm">${$$(m.name)}</span><span class="pr">${KL('money',amt(p))}</span>${m.out?'<span class="lk">'+KL('lock','Sold out')+'</span>':lock&&q?'<span class="lk">'+KL('lock','No money for one more')+'</span>':lock?'<span class="lk">'+KL('lock','Need '+amt(p-left)+' more')+'</span>':''}</button>`; }).join('')}</div>`;
     h+=coach(O.menu.some(m=>!m.out&&cents(m.price)>left)&&!L.length?TIPS[5]:null);
     h+=`<div class="tray"><div class="ti">${L.length?L.map(l=>`<button data-cno="sub" data-id="${$$(l.m.id)}" aria-label="Take out one ${$$(l.m.name)}">${$$(l.m.emoji||'🍪')} ${$$(l.m.name)}${l.q>1?' ×'+l.q:''} ✕</button>`).join(''):'<span class="sm" style="font-size:16px;font-weight:800">👆 Tap the food you want.</span>'}
       ${L.length?`<div class="mathl" style="width:100%">${money(have/100)} <span class="mi">− ${money(used/100)}</span> <span class="eq">= ${money(left/100)} left</span></div>`:''}</div>
-      <button class="go" data-cno="check" ${!L.length||O.busy?'disabled':''}>Next ➜</button></div>`;
+      ${KB(1,'Next','data-cno="check"'+(!L.length||O.busy?' disabled':''),'<button class="go" data-cno="check" '+(!L.length||O.busy?'disabled':'')+'>Next</button>')}</div>`;
     return h; }
   function vCheck(){ const have=cents(O.cash), used=trayCents(), L=trayLines();
     return steps(1)+`<div class="big"><div class="e">${L.map(l=>$$(l.m.emoji||'🍪')).join(' ')}</div><h3>Pay ${money(used/100)}?</h3>
       <div class="list" style="max-width:460px;margin:0 auto;text-align:left">${L.map(l=>`<div><span>${$$(l.m.emoji||'🍪')} ${$$(l.m.name)}${l.q>1?' ×'+l.q:''}</span><span>${money(cents(l.m.price)*l.q/100)}</span></div>`).join('')}
       <div style="border-top:2px dashed #FED7AA;margin-top:6px;padding-top:8px"><span>You have</span><span>${money(have/100)}</span></div><div><span>You pay</span><span style="color:#BE123C">− ${money(used/100)}</span></div><div style="font-size:20px"><span>Left after</span><span style="color:#047857">${money((have-used)/100)}</span></div></div>
-      <div class="yn"><button class="go" data-cno="buy" ${O.busy?'disabled':''}>${O.busy?'Paying…':'✅ Yes, buy it!'}</button><button class="no" data-cno="back">↩ No, go back</button></div>
+      <div class="yn">${KB(1,O.busy?'Paying…':'Buy it','data-cno="buy"'+(O.busy?' disabled':''),'<button class="go" data-cno="buy" '+(O.busy?'disabled':'')+'>'+(O.busy?'Paying…':'Buy it')+'</button>')}${KB(0,'Not now','data-cno="back"','<button class="no" data-cno="back">Not now</button>')}</div>
       <p class="sm">The money comes off your canteen money right now. Then go to the canteen and get your food.</p></div>`+coach(TIPS[3]); }
   function vTrack(){ const o=O.order, done=o.status==='picked', seen=o.seen||o.status==='ready', st=[['🛒',o.paid===false?'I ordered':'I paid'],['👀','The canteen is making it'],['😋','I got my food']], idx=done?3:seen?1:0;
     let h=steps(2);
@@ -254,14 +256,14 @@ body.cn-open #tlmenu{display:none!important}
     h+=`<div class="trk">${st.map((x,i)=>`<div class="${i<idx||(i===0)?'ok':i===idx?'on':''}"><span class="e">${x[0]}</span>${i<idx||i===0?'✓ ':''}${x[1]}</div>`).join('')}</div>`;
     h+=`<p style="font-size:20px;font-weight:900;text-align:center;color:#065F46">${seen?'⏳ The canteen saw your order. It is still being made.':'🚶 Go to the canteen and say your name. They will give you your food.'}</p>
       <div class="list">${o.items.map(i=>`<div><span>${$$(i.emoji||'🍪')} ${$$(i.name)}${i.qty>1?' ×'+i.qty:''}</span><span>${money(cents(i.price)*i.qty/100)}</span></div>`).join('')}<div style="border-top:2px dashed #FED7AA;margin-top:6px;padding-top:8px"><span>${o.paid===false?'You pay at the canteen':'Paid ✓'}</span><span>${money(o.est)}</span></div></div>`;
-    if(o.status==='pending'&&!o.seen&&Date.now()-o.at<110000) h+=`<p style="text-align:center;margin-top:12px"><button class="lnk" data-cno="cancel">Changed my mind: cancel and get my money back</button></p>`;
+    if(o.status==='pending'&&!o.seen&&Date.now()-o.at<110000) h+=`<p style="text-align:center;margin-top:12px">${KB(0,'Cancel and get my money back','data-cno="cancel"','<button class="lnk" data-cno="cancel">Cancel and get my money back</button>')}</p>`;
     return h+coach(['Good habit','After you buy, check your money. Do you know how much you have left?']); }
   function vStory(){ if(O.cash==null&&!O.menu) return '<p class="sm cw-wait">Opening your money story… 📒</p>'; return `<h3 class="cw-h">📒 My money story</h3><div class="story">${O.story.length?'':'<p style="font-weight:800">Nothing yet. When money comes in or goes out, it shows here.</p>'}<div class="list" ${O.story.length?'':'hidden'}>${O.story.map(r=>`<div><span>${$$(r.note||r.kind)}</span><b class="${r.cents>=0?'p':'m'}">${r.cents>=0?'+':'−'}${amt(Math.abs(r.cents))}</b></div>`).join('')}</div><p class="sm">Money comes in when your teachers sign you off (on time, did your work, middos: 20¢ each) and from Canteen Cards in the Tashbar Store. It goes out when you buy.</p></div>`; }
   function oDraw(){
     if(!O.open) return; let d=document.getElementById('cn-shop');
     if(!d){ d=document.createElement('div'); d.id='cn-shop'; d.className='cw3d'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-label','Tashbar Canteen');
       d.innerHTML=cwRoom()+'<div class="cw-stage"><div class="bx"></div></div>'; document.body.appendChild(d); cwLook(d); }
-    let h=`<div class="hd"><div class="cw-sign"><span class="cw-si" aria-hidden="true">🥪</span><h2>Tashbar Canteen</h2></div><button class="ib" data-cno="say" aria-label="Read it to me">🔊</button><button class="ib cw-home" data-cno="close" aria-label="Close the canteen and go home">🏠 Home</button></div>`;
+    let h=`<div class="hd">${window.TLK?TLK.home('data-cno="close"','',TLK.young(window.TL_MAP&&TL_MAP.grade)):'<button class="ib cw-home" data-cno="close" aria-label="Close the canteen and go home">🏠</button>'}<div class="cw-sign"><span class="cw-si" aria-hidden="true">🥪</span><h2>Tashbar Canteen</h2></div>${window.TLK?TLK.tool('🔊','Read it to me','data-cno="say"'):'<button class="ib" data-cno="say" aria-label="Read it to me">🔊</button>'}</div>`;
     if(O.err) h+=`<div class="err" role="alert">${$$(O.err)}</div>`;
     if(O.cls){ h+=`<div class="cw-panel big"><div class="e">🔔</div><h3>The canteen opens after class.</h3><p style="font-weight:800">Come back when class is over.</p></div>`; return cwPut(d,h); }
     h+=wallet()+window.tlQuarterHTML(O.pf,true)+cwDoors();
@@ -305,7 +307,7 @@ body.cn-open #tlmenu{display:none!important}
     return `<h3 class="cw-h">💳 Where canteen money comes from</h3>
       <div class="cw-ways"><div><span class="i">🧑‍🏫</span><b>From your teachers</b><p>Every class they sign you off: on time, did your work, middos. <b>20¢ each.</b></p></div>
       <div><span class="i">🏪</span><b>From the Tashbar Store</b><p>Turn Tashbar cash into canteen money with a <b>Canteen Card</b>.</p></div></div>
-      <p style="text-align:center;margin:14px 0 4px"><button class="go" data-cno="tostore" data-st="open" data-t="canteen">💳 Get a Canteen Card</button></p>
+      <p style="text-align:center;margin:14px 0 4px">${KB(0,'Get a Canteen Card','data-cno="tostore" data-st="open" data-t="canteen"','<button class="go" data-cno="tostore" data-st="open" data-t="canteen">Get a Canteen Card</button>')}</p>
       <p class="sm" style="text-align:center">Canteen money is only for food at the canteen. Tashbar cash is for the Store.</p>`+coach(TIPS[1]); }
   function vLearn(){ const st=(typeof A!=='undefined'&&A.st)||{skills:{}}, sk=st.skills||{}, has=id=>(typeof BANK_ALL!=='undefined'&&BANK_ALL[id])||(typeof GEN!=='undefined'&&GEN[id]);
     const nm=id=>(typeof BANK_ALL!=='undefined'&&BANK_ALL[id]&&BANK_ALL[id].name)||(CREW[id]&&CREW[id].name)||id;
@@ -331,23 +333,23 @@ body.cn-open #tlmenu{display:none!important}
     say(t); }
   document.addEventListener('click',e=>{ const b=e.target.closest('[data-cno]'); if(!b) return; const a=b.dataset.cno;
     if(a==='open') return oOpen(); if(a==='close') return oClose(); if(a==='say') return sayNow();
-    if(a==='door'){ O.panel=b.dataset.p; O.err=''; try{ SND.tap(); }catch(x){} if(O.panel!=='buy'&&!O.menu) oLoad(); oDraw(); const bx=document.querySelector('#cn-shop .bx'), p=document.querySelector('#cn-shop .cw-doors'); if(bx&&p) bx.scrollTop=Math.max(0,p.offsetTop-8); return; }
+    if(a==='door'){ O.panel=b.dataset.p; O.err=''; try{ if(!(window.TLK&&TLK.sfx&&TLK.sfx('enter'))) SND.tap(); }catch(x){} if(O.panel!=='buy'&&!O.menu) oLoad(); oDraw(); const bx=document.querySelector('#cn-shop .bx'), p=document.querySelector('#cn-shop .cw-doors'); if(bx&&p) bx.scrollTop=Math.max(0,p.offsetTop-8); return; }
     if(a==='tostore'){ oClose(); return; }   /* the Store opens from the same tap (data-st="open" data-t="canteen", StoreKid.html) */
     if(a==='lesson'){ const id=b.dataset.id, c=b.dataset.c; oClose(); try{ if(typeof startMission==='function') startMission(c,id,'skill'); }catch(x){ console.error('Canteen lesson',x); } return; }
     if(a==='add'||a==='sub'){ const m=(O.menu||[]).find(x=>x.id===b.dataset.id); if(!m) return;
-      if(a==='add'){ if(m.out) return; if(cents(m.price)>cents(O.cash)-trayCents()){ O.err='🔒 '+m.name+' costs '+amt(cents(m.price))+'. You need '+amt(cents(m.price)-(cents(O.cash)-trayCents()))+' more.'; try{ SND.tap(); }catch(x){} return oDraw(); } }
-      let q=(O.tray[m.id]||0)+(a==='add'?1:-1); q=Math.max(0,Math.min(10,q)); if(m.left!=null) q=Math.min(q,m.left); const up=q>(O.tray[m.id]||0); O.tray[m.id]=q; O.cid=null; O.err=''; try{ SND.tap(); }catch(x){} if(up&&a==='add') cwFly(b); return oDraw(); }
+      if(a==='add'){ if(m.out) return; if(cents(m.price)>cents(O.cash)-trayCents()){ O.err='🔒 '+m.name+' costs '+amt(cents(m.price))+'. You need '+amt(cents(m.price)-(cents(O.cash)-trayCents()))+' more.'; try{ if(!(window.TLK&&TLK.sfx&&TLK.sfx('locked'))) SND.tap(); }catch(x){} return oDraw(); } }
+      let q=(O.tray[m.id]||0)+(a==='add'?1:-1); q=Math.max(0,Math.min(10,q)); if(m.left!=null) q=Math.min(q,m.left); const up=q>(O.tray[m.id]||0); O.tray[m.id]=q; O.cid=null; O.err=''; try{ if(!(window.TLK&&TLK.sfx&&TLK.sfx(up?'place':'pick'))) SND.tap(); }catch(x){} if(up&&a==='add') cwFly(b); return oDraw(); }
     if(a==='check'){ O.step='check'; O.err=''; return oDraw(); } if(a==='back'){ O.step='shop'; return oDraw(); }
     if(a==='buy'){ if(O.busy) return; O.busy=true; O.cid=O.cid||(Date.now().toString(36)+Math.random().toString(36).slice(2,8)); const before=O.cash; oDraw();
       return call('cnOrderPlace',tok(),trayLines().map(l=>({id:l.m.id,qty:l.q})),O.cid).then(r=>{ O.busy=false;
         if(!r.ok&&r.short){ O.err=`Not enough money: this costs ${money(r.total)} and you have ${money(r.cash)}.`; O.cash=r.cash; O.step='shop'; return oDraw(); }
-        O.last={before:r.before!=null?r.before:before,total:r.order.est,after:r.cash}; O.cash=r.cash; O.order=r.order; O.tray={}; O.err=''; O.step='paid'; noteStatus(); try{ SND.right(5); }catch(x){} oDraw(); setTimeout(oLoad,800); }).catch(err=>{ O.busy=false; O.err=(err&&err.message)||'Could not buy. Try again.'; oDraw(); }); }
+        O.last={before:r.before!=null?r.before:before,total:r.order.est,after:r.cash}; O.cash=r.cash; O.order=r.order; O.tray={}; O.err=''; O.step='paid'; noteStatus(); try{ if(!(window.TLK&&TLK.sfx&&TLK.sfx('coin'))) SND.right(5); }catch(x){} oDraw(); setTimeout(oLoad,800); }).catch(err=>{ O.busy=false; O.err=(err&&err.message)||'Could not buy. Try again.'; oDraw(); }); }
     if(a==='cancel'&&O.order){ if(O.busy) return; O.busy=true; O.lastStatus=null; return call('cnOrderCancel',tok(),O.order.id).then(r=>{ O.busy=false; O.order=null; O.last=null; O.step='shop'; O.err=''; if(r&&r.back) O.err='↩️ Cancelled. '+money(r.back)+' is back in your canteen money.'; oLoad(); }).catch(err=>{ O.busy=false; O.err=(err&&err.message)||'Could not cancel.'; oLoad(); }); }
   });
   window.cnOrderButton=function(i){ if(!i||i.cash==null||inClass()) return '';
     const o=i.order; let h='';
-    if(o) h+=`<div class="cn-st ${o.seen?'ready':''}">${o.status==='picked'?'😋 You got your food.':o.seen?'⏳ The canteen is making your food.':'🛒 You paid. Go to the canteen and get your food.'}<button class="cn-ord" data-cno="open" style="padding:8px 14px;font-size:15px;min-height:44px">See it</button></div>`;
-    else if(i.menuN) h+=`<button class="cn-ord" data-cno="open">🍕 Buy food</button>`;
+    if(o) h+=`<div class="cn-st ${o.seen?'ready':''}">${o.status==='picked'?'😋 You got your food.':o.seen?'⏳ The canteen is making your food.':'🛒 You paid. Go to the canteen and get your food.'}${KB(0,'See it','data-cno="open"','<button class="cn-ord" data-cno="open">See it</button>','tlk-small')}</div>`;
+    else if(i.menuN) h+=`${KB(0,'Buy food','data-cno="open"','<button class="cn-ord" data-cno="open">Buy food</button>')}`;
     return h; };
   function cards(){
     try{
@@ -355,7 +357,7 @@ body.cn-open #tlmenu{display:none!important}
       if(Date.now()-K.at>((K.info&&K.info.order)?20000:60000)) fetchInfo();
       const i=K.info, app=document.getElementById('app'); if(!i||!app||app.querySelector('.cn-card')) return;
       let h='';
-      if(i.cash!==null&&i.cash!==undefined) h+=`<div class="cn-card" aria-label="Canteen Cash"><span class="cn-i">🥨</span><div><b>Canteen money</b><small>Spend it on food at the school canteen. It comes from your teachers at sign-off (on time, did your work, middos: 20¢ each) and from Canteen Cards in the Tashbar Store.</small></div><span class="cn-a">${i.cash<0?'−':''}$${Math.abs(i.cash).toFixed(2)}</span>${window.cnOrderButton?cnOrderButton(i):''}${i.pf<1&&window.tlQuarterHTML?'<div style="width:100%">'+window.tlQuarterHTML(i.pf,true)+'</div>':''}</div>`;
+      if(i.cash!==null&&i.cash!==undefined) h+=`<div class="cn-card" aria-label="Canteen Cash"><span class="cn-i">🥨</span><div><b>Canteen money</b><small>Spend it on food at the school canteen. It comes from your teachers at sign-off (on time, did your work, middos: 20¢ each) and from Canteen Cards in the Tashbar Store.</small></div><span class="cn-a">${KL('money',(i.cash<0?'−':'')+'$'+Math.abs(i.cash).toFixed(2))}</span>${window.cnOrderButton?cnOrderButton(i):''}${i.pf<1&&window.tlQuarterHTML?'<div style="width:100%">'+window.tlQuarterHTML(i.pf,true)+'</div>':''}</div>`;
       if(i.crew&&i.crew.assigned){ const st=A.st;
         h+=`<div class="cn-card cn-crew"><span class="cn-i">🧑‍🍳</span><div><b>Canteen Crew course</b><small>${i.crew.isCrew?'You are Canteen Crew! You can be cashier at the canteen.':'Finish all 6 lessons to become Canteen Crew.'}</small></div><span class="cn-a" style="font-size:22px">${i.crew.all.filter(id=>(st.skills[id]&&st.skills[id].m)||i.crew.done.indexOf(id)>=0).length} / 6</span><div class="cn-ls">${i.crew.all.map((id,k)=>{ const d=(st.skills[id]&&st.skills[id].m)||i.crew.done.indexOf(id)>=0; return `<button class="${d?'done':''}" data-act="start" data-id="${id}" data-c="VOC">${d?'✓':k+1}. ${CREW[id].name}</button>`; }).join('')}</div></div>`; }
       if(!h) return;

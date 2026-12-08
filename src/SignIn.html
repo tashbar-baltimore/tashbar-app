@@ -1,0 +1,320 @@
+<script>
+/* SignIn.html: THE ONE SIGN-IN SCREEN (HoS 2026-12-02: "the clean, top layer without 1,000 stuff colliding and clashing ... delete all
+   the old layers"). It replaces five layers that each drew the sign-in again (QuestPage's card, HomePage's honey page, SignInEnergy's
+   night sky, Warp3D's galaxy keypad and its old-card restyle, CalmScreens' cover over the flashing): those four files are deleted.
+   What a boy sees: the royal Gate of the Mountain Kingdom with the lock in its doors (THE GATE below, unchanged from Warp3D.html).
+   The sign-in engine kept from HomePage.html: the 4th number signs in by itself, sign-in in one trip (msSignInFast), staff and
+   parent codes go to their pages, the Tashbar thoughts on the clouds. The page's boot cover (sgQuest_, StaffGrid.js) is lifted here.
+   Same actions as before: data-act pin / del / signin, typing (QuestPage), A.busy / A.err. Sounds only when his sound is on.
+   Joined to the boy page by sgQuest_ (StaffGrid.js). Test: tests/lib/signin.js. No double slash in this file (HtmlService rule). */
+</script>
+<script>window.TL_THOUGHTS=window.TL_THOUGHTS||[["Who is wise? One who learns from every person.", "Pirkei Avos"], ["According to the effort is the reward.", "Pirkei Avos"], ["It is not up to you to finish the work, but you can’t stop trying.", "Pirkei Avos"], ["Don’t say “I’ll learn when I have time.” Maybe you won’t have time.", "Pirkei Avos"], ["One who is too shy to ask can’t learn.", "Pirkei Avos"], ["“I worked hard and I found it” — believe it!", "Chazal"], ["Mistakes are how your brain grows.", "Tashbar thought"], ["Hard means you are learning something new.", "Tashbar thought"], ["Small steps every day add up to big things.", "Tashbar thought"], ["Today, try to beat your own yesterday.", "Tashbar thought"], ["Smart people ask lots of questions.", "Tashbar thought"], ["You don’t have to be great to start. You have to start to be great.", "Tashbar thought"], ["When it gets hard, slow down — don’t give up.", "Tashbar thought"], ["Be proud of how hard you are trying.", "Tashbar thought"], ["Read it again. The second time, it makes more sense.", "Tashbar thought"], ["Help a friend today. Teaching is learning twice.", "Tashbar thought"]];</script>
+<script>
+(function(){
+if(window.__tlSignIn||typeof render!=='function'||typeof A==='undefined') return; window.__tlSignIn=true;
+var SI=window.TL_SIGNIN={};
+var RM=function(){ try{ return matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } };
+var E=function(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+/* sound: the library's warp (TLK.sfx), else a soft rising whoosh for the jump (only when his sound is on) */
+function whoosh(){ try{ if(typeof SND!=='undefined'&&SND.on===false) return; if(window.TLK&&TLK.sfx&&TLK.sfx('warp')) return; var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return; var c=SI.ac||(SI.ac=new AC()); if(c.state==='suspended') c.resume();
+ var n=c.sampleRate*1.6, buf=c.createBuffer(1,n,c.sampleRate), d=buf.getChannelData(0); for(var i=0;i<n;i++) d[i]=(Math.random()*2-1)*(1-i/n);
+ var src=c.createBufferSource(); src.buffer=buf; var bp=c.createBiquadFilter(); bp.type='bandpass'; bp.Q.value=1.4; var g=c.createGain(), t=c.currentTime;
+ bp.frequency.setValueAtTime(220,t); bp.frequency.exponentialRampToValueAtTime(3200,t+1.1); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.18,t+.35); g.gain.exponentialRampToValueAtTime(.001,t+1.55);
+ src.connect(bp); bp.connect(g); g.connect(c.destination); src.start(t); src.stop(t+1.6);
+ var o=c.createOscillator(), og=c.createGain(); o.type='sine'; o.frequency.setValueAtTime(110,t); o.frequency.exponentialRampToValueAtTime(880,t+1.2); og.gain.setValueAtTime(0,t); og.gain.linearRampToValueAtTime(.06,t+.3); og.gain.exponentialRampToValueAtTime(.001,t+1.3); o.connect(og); og.connect(c.destination); o.start(t); o.stop(t+1.35);
+ }catch(e){} }
+/* ---------- THE GATE (Esti 2026-11-29, for every boy: "switch everyone to the bright kingdom gate"; made royal 2026-12-02, the HoS:
+   "much more lavish, much more royal, much more animated, much more interactive. If they open, then you get sucked into the doors
+   straight through the middle of it, brings you to the next place. Stunning art, huge doors, over the top") ----------
+   Behind the sign-in stands the Mountain Kingdom's Gate (docs/WORLD.md), filling the screen: the HD painting with its doors closed
+   (ycw-k-gate-hd-alt, order GATE-1) on top of the same painting with its doors open (ycw-k-gate-hd-open-alt), zoomed so the doorway
+   is huge. It lives: warm light shafts breathe, gold dust drifts up, sunlit clouds (ycw-k-clouds) float at its foot, a gold halo
+   breathes round the doorway, and the scene drifts slowly and follows the pointer a little (parallax: near things move more than far
+   ones). CSS transforms and opacity only; no timer (the pointer is read once per frame, only while it moves). Never catches a tap.
+   Reduce motion: still. Off switch: window.TL_GATE = false. The scene's sizes (--pw picture width, --dt top of the doors) are shared
+   by the painting and the doors (class ycg-v), so the doors sit exactly in the painted doorway. */
+var PH=function(p){ return '-'+((Date.now()%(p*1000))/1000).toFixed(2)+'s'; };   /* one clock for every layer: the doors and the painting drift together, even after a redraw */
+var PX={x:0,y:0}, parRaf=0, parSel='.ycg-land .ycg-par,.ycg-land .ycg-fg,.ycg-land .ycg-dust,.sgd .sgd-gate,.sgd .sgd-ks';
+var parStyle=function(){ return '--px:'+PX.x+';--py:'+PX.y; };
+document.addEventListener('pointermove',function(e){ var b=document.body; if(parRaf||!b||!b.classList.contains('ycg-si')||RM()) return; var x=e.clientX, y=e.clientY;
+ parRaf=requestAnimationFrame(function(){ parRaf=0; PX.x=Math.round((x/Math.max(1,innerWidth)*2-1)*100)/100; PX.y=Math.round((y/Math.max(1,innerHeight)*2-1)*100)/100;
+  var els=document.querySelectorAll(parSel); for(var i=0;i<els.length;i++){ els[i].style.setProperty('--px',PX.x); els[i].style.setProperty('--py',PX.y); } }); },{passive:true});
+function gateScene(){ var sl=function(n,c){ return '<div class="ycg-pic '+c+'">'+[1,2,3].map(function(k){ return '<img src="/pics/'+n+'-'+k+'.webp" alt="" draggable="false" decoding="async">'; }).join('')+'</div>'; }, dust='';
+ for(var k=0;k<22;k++){ var r=(k*37+11)%100, d=11+(k*7)%10; dust+='<i style="left:'+r+'%;--s:'+(3+(k*5)%5)+'px;--dx:'+(((k*13)%9)-4)*6+'px;animation-duration:'+d+'s;animation-delay:-'+((k*1.7)%d).toFixed(1)+'s"></i>'; }
+ return '<div class="ycg-par" style="animation-delay:'+PH(26)+';'+parStyle()+'">'+sl('ycw-k-gate-hd-open-alt','ycg-open')+sl('ycw-k-gate-hd-alt','ycg-shut')+'<div class="ycg-halo"></div></div>'+
+  '<div class="ycg-shafts">'+[0,1,2,3].map(function(k){ return '<i style="--k:'+k+';animation-delay:-'+(k*2.3).toFixed(1)+'s"></i>'; }).join('')+'</div>'+
+  '<div class="ycg-dust" style="'+parStyle()+'">'+dust+'</div>'+
+  '<div class="ycg-fg" style="'+parStyle()+'"><div class="ycg-cl ycg-cl1"></div><div class="ycg-cl ycg-cl2"></div></div>'; }
+function gate(){ var b=document.body; if(!b) return; var si=false; try{ si=window.TL_GATE!==false&&A.view==='signin'&&!A.staffUrl; }catch(e){} var busy=si&&!!A.busy;
+ if(b.classList.contains('ycg-si')!==si) b.classList.toggle('ycg-si',si);
+ if(b.classList.contains('ycg-open')!==busy) b.classList.toggle('ycg-open',busy);
+ var g=document.getElementById('ycg-bg');
+ if(si&&!g){ g=document.createElement('div'); g.id='ycg-bg'; g.className='ycg-v ycg-land'; g.setAttribute('aria-hidden','true'); g.innerHTML=gateScene(); b.insertBefore(g,b.firstChild); }
+ if(!si&&g) g.remove();
+ if(busy){ var t=document.querySelector('.sg5open b'); if(t&&t.textContent!=='The gate is opening…') t.textContent='The gate is opening…'; } }
+SI.gate=gate;
+/* ---------- THE SIGN-IN AT THE GATE'S DOORS (2026-11-30; staff: "the code should be in the massive doors ... you should see the doors
+   unlocking, like a safe ... the doors will swing open"; made royal 2026-12-02, see THE GATE above) ----------
+   The doors are the painting's own doors, cut from it (ycw-k-gate-hd-door-l / -r, from ycw-k-gate-hd-alt), standing exactly in the
+   painted doorway, huge (about three quarters of the screen's height on a Chromebook). The school's name is carved on a stone keystone
+   plaque above them (ycw-k-keystone). The lock is brass set INTO the doors: on the left door "Enter your code" and four tumbler windows,
+   on the right door the keypad (kit buttons: 1-9, Delete, 0 and the gold "Let's go!"); a safe wheel sits on the seam.
+   AS HE TYPES: each number rolls a tumbler and locks a gold gem in it, a ring of gold light runs out across the doors, a shine sweeps the
+   carving, and the light behind the seam grows brighter with every number.
+   THE 4TH NUMBER (A.busy, while the school checks the code, about 1.7 s): the tumblers flash and lock one by one (click, click, click,
+   click), the wheel spins, the two round latch pins pull back (clunk), and the seam blazes.
+   A WRONG CODE: the doors shudder, red light flashes across them, the tumblers shake red and the wheel rattles, with a low thud.
+   THE RIGHT CODE: the page under the doors is already his home. The Gate itself (the painting and the doors) is lifted into one layer
+   on top (#ycg-rush), so nothing cuts: the doors swing INTO the doorway in real 3D, golden light floods out with a many-ray sunburst,
+   and the camera rushes straight through the middle of the doorway into the light, which clears onto his home (about 2 s after the lock has turned,
+   one pass, then the layer is removed). ClassMode's fly-through (ycGate) does not play again after it (window.TL_GATE_RUSH).
+   The unlocking keeps its place if the page redraws (it runs on a clock, not from the start of each drawing). Sounds only when his sound
+   is on (SND). Reduce motion: no spinning, swinging, flying or dust; the doors fade open and the light fades onto his home.
+   Same actions as before: data-act pin / del / signin, typing, the 4th number signs in by itself, A.busy / A.err. The keys keep the
+   class sg5keys (tests/lib/warp3d.js). No cross shapes anywhere (no bars across the seam; the sunburst has 36 even rays).
+   Only on the boy page. There is no other sign-in card: QuestPage.html draws only the staff hand-off (2026-12-02). */
+var HEB=function(){ try{ return new Intl.DateTimeFormat('en-u-ca-hebrew',{day:'numeric',month:'long',year:'numeric'}).format(new Date()); }catch(e){ return ''; } };
+var siOn=function(){ try{ return A.view==='signin'&&!A.staffUrl&&!!window.TLK; }catch(e){ return false; } };
+var LIFT=['You’ve got this!','Every question makes you stronger.','One step at a time, all the way up.','Today is a great day to learn.','Your Rebbeim are proud of you.','Mistakes help you grow.'];
+var LK={n:0,at:0,err:''};   /* n: numbers typed at the last drawing; at: when the unlocking began; err: the last wrong-code message (its thud plays once) */
+var tone=function(f,d,ty,w,v){ try{ if(typeof SND!=='undefined'&&SND.t&&SND.on!==false) SND.t(f,d,ty||'square',w||0,v||.08); }catch(e){} };
+function unlockSounds(){ [0,.18,.36,.54].forEach(function(t,i){ tone(900+i*120,.05,'square',t,.07); }); tone(140,.5,'sawtooth',.75,.05); tone(90,.18,'square',1.45,.12); tone(70,.22,'square',1.6,.1); }
+function openSounds(g){ tone(55,.9,'sawtooth',g,.05); tone(392,.9,'triangle',g+.25,.05); tone(523,.9,'triangle',g+.4,.05); tone(784,1.2,'sine',g+.55,.05);
+ setTimeout(function(){ try{ whoosh(); }catch(e){} },Math.round((g+.45)*1000)); }
+function badSounds(){ tone(110,.25,'sawtooth',0,.09); tone(70,.35,'square',.1,.11); }
+if(typeof vSignin==='function'){ var prevSiShell=vSignin; vSignin=function(){ if(!siOn()) return prevSiShell.apply(this,arguments);
+ var K=window.TLK, h=new Date().getHours(), hi=h<12?'Good morning!':h<17?'Good afternoon!':'Good evening!', d='';
+ try{ d=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}); }catch(e){} var hb=HEB();
+ var T=window.TL_THOUGHTS||[], t=T.length?T[Math.floor(Date.now()/9000)%T.length]:null, n=A.pin.length, day=Math.floor(Date.now()/864e5);
+ var roll=n>LK.n?n-1:-1; LK.n=n;
+ if(A.busy){ if(!LK.at){ LK.at=Date.now(); unlockSounds(); } } else LK.at=0;
+ if(A.err&&A.err!==LK.err) badSounds(); LK.err=A.err||'';
+ var el=A.busy?((Date.now()-LK.at)/1000).toFixed(2):'0';
+ var tumb=[0,1,2,3].map(function(k){ return '<span class="sgd-tb'+(k<n||A.busy?' on':'')+(k===roll?' roll':'')+'" style="--k:'+k+'"><i aria-hidden="true">'+(k<n||A.busy?'◆':'')+'</i></span>'; }).join('');
+ var off=A.busy?' disabled':'';
+ var keys='<div class="sgd-keys sg5keys">'+[1,2,3,4,5,6,7,8,9].map(function(k){ return K.quiet(String(k),'data-act="pin" data-n="'+k+'"'+off,'sgd-key'); }).join('')+
+   K.quiet('Delete','data-act="del" aria-label="Delete"'+off,'sgd-key sgd-del')+K.quiet('0','data-act="pin" data-n="0"'+off,'sgd-key')+
+   K.main('Let’s go!','data-act="signin"'+(n<4||A.busy?' disabled':''),'sgd-key sgd-go signbtn')+'</div>';
+ var fl=PH(14), cloud=function(cls,inner){ return '<div class="sgd-cloud '+cls+'" style="animation-delay:'+fl+'">'+inner+'</div>'; };
+ return '<section class="ycg-v sgd'+(A.busy?' sgd-busy':'')+(A.err?' sgd-bad':'')+'" style="--el:'+el+'s;--n:'+n+'">'+
+  cloud('c1','<b>'+E(hi)+'</b><small>'+E(d)+'</small>')+
+  cloud('c2','<b>'+E(LIFT[day%LIFT.length])+'</b>')+
+  (hb&&/\d/.test(hb)?cloud('c3','<b lang="he">'+E(hb)+'</b><small>Today</small>'):'')+
+  (t?cloud('c4','<div id="hpth"><b>'+E(t[0])+'</b><small>'+E(t[1])+'</small></div>'):'')+
+  cloud('c5','<b>'+E(LIFT[(day+3)%LIFT.length])+'</b>')+
+  '<div class="sgd-ks" style="animation-delay:'+PH(26)+';'+parStyle()+'"><img src="/pics/ycw-k-keystone.webp" alt="" draggable="false">'+
+   '<p class="sgd-name"><span lang="he">תשב״ר</span><b>Tashbar <small>Baltimore</small></b></p></div>'+
+  '<div class="sgd-gate" style="animation-delay:'+PH(26)+';'+parStyle()+'"><div class="sgd-glow" aria-hidden="true"></div><div class="sgd-door">'+
+   '<div class="sgd-leaf sgd-l"><img src="/pics/ycw-k-gate-hd-door-l.webp" alt="" draggable="false"><div class="sgd-plate sgd-pl">'+
+    '<div class="sgd-lockbox sgd-brass'+(A.err?' sgd-shake':'')+'"><h1>Enter your code</h1><div class="sgd-tbs" aria-label="'+n+' of 4 numbers">'+tumb+'</div></div>'+
+    '<p class="sgd-err" role="alert">'+E(A.err||(A.bootErr?'Can’t reach the school. Check the Wi-Fi.':''))+'</p></div></div>'+
+   '<div class="sgd-leaf sgd-r"><img src="/pics/ycw-k-gate-hd-door-r.webp" alt="" draggable="false"><div class="sgd-plate sgd-pr"><div class="sgd-keyplate sgd-brass">'+keys+'</div></div></div>'+
+   '<div class="sgd-seam" aria-hidden="true"></div><div class="sgd-pin p1" aria-hidden="true"></div><div class="sgd-pin p2" aria-hidden="true"></div>'+
+   '<div class="sgd-wheel" aria-hidden="true"><i></i><i></i><i></i><b></b></div>'+
+   (roll>=0&&!A.busy?'<div class="sgd-pulse" aria-hidden="true"></div><div class="sgd-sheen" aria-hidden="true"></div>':'')+
+   (A.err?'<div class="sgd-red" aria-hidden="true"></div>':'')+
+  '</div>'+
+   (A.busy?'<div class="sgd-opening sg5open" role="status"><b>The gate is opening…</b></div>':'')+
+  '</div>'+
+  '<p class="sgd-tip">You can type your code on the keyboard, too.</p>'+
+ '</section>'; }; }
+/* THE RUSH THROUGH THE DOORS: the moment the right code lets him in, before his home is drawn over the doors, the Gate (painting, keystone
+   and doors, mid-unlock) moves into one layer on top of the page, and plays on from exactly where it was. */
+function rush(){ var gt=document.querySelector('#app .sgd .sgd-gate'), bg=document.getElementById('ycg-bg'), now=Date.now(), at=LK.at; LK.at=0;
+ if(!gt||!bg||document.getElementById('ycg-rush')) return;
+ var rm=RM(), el=Math.max(0,(now-at)/1000), go=rm?.15:Math.max(.15,(at+1750-now)/1000);
+ var o=document.createElement('div'); o.id='ycg-rush'; o.className='ycg-v sgd sgd-busy sgd-go'; o.setAttribute('aria-hidden','true'); try{ o.inert=true; }catch(e){}
+ o.style.cssText='--n:4;--el:'+el.toFixed(2)+'s;--go:'+go.toFixed(2)+'s';
+ var cam=document.createElement('div'); cam.className='ycg-cam'; o.appendChild(cam);
+ bg.removeAttribute('id'); bg.classList.add('ycg-rbg'); cam.appendChild(bg);
+ var ks=document.querySelector('#app .sgd .sgd-ks'); if(ks) cam.appendChild(ks); cam.appendChild(gt);
+ o.insertAdjacentHTML('beforeend','<div class="ycg-burst"></div><div class="ycg-flood"></div>');
+ document.body.appendChild(o); window.TL_GATE_RUSH=now; openSounds(go);
+ setTimeout(function(){ try{ o.remove(); }catch(e){} },Math.round((go+(rm?1.3:2.3))*1000)+150); }
+SI.rush=rush;
+(function(){ var _r=render; render=function(){ try{ if(LK.at&&!A.busy&&A.view!=='signin'&&A.st) rush(); }catch(e){}
+ var r=_r.apply(this,arguments); try{ var on=siOn(); if(document.body.classList.contains('sgk-on')!==on) document.body.classList.toggle('sgk-on',on); gate(); }catch(e){} return r; }; })();
+try{ if(siOn()&&!document.querySelector('.sgd')) render(); }catch(e){}   /* the page drew the old card before this file loaded: draw the doors now */
+(function(){ var s=document.createElement('style'); s.id='sgk-css'; s.textContent=''
+/* THE SCENE'S SIZES: --pw the painting's width, --dt the top of the doors. Wide screens: the doorway is about 72% of the screen's height;
+   tall screens (phones): the painting fills the height and the doors fill the width. */
++'.ycg-v{--pw:max(100vw,266.67vh);--dt:17vh}'
++'@media (max-aspect-ratio:4/5){.ycg-v{--pw:max(100vw,177.78vh);--dt:18.92vh}}'
+/* the living painting */
++'html body.ycg-si{background:#F5E6C0!important}'
++'.ycg-land{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#9ED3FF,#E7F5FF 60%,#F5EBD0)}'
++'.ycg-par{position:absolute;left:calc(50vw - var(--pw)/2);top:calc(var(--dt) - var(--pw)*.10643);width:var(--pw);height:calc(var(--pw)*.5625);will-change:transform}'
++'.ycg-par,.sgd-gate,.sgd-ks{translate:calc(var(--px,0)*-8px) calc(var(--py,0)*-6px);transition:translate .8s ease-out;animation:ycgdrift 26s ease-in-out infinite alternate}'
++'@keyframes ycgdrift{from{transform:translate3d(-6px,0,0)}to{transform:translate3d(6px,-4px,0)}}'
++'.ycg-land .ycg-pic{position:absolute;inset:0;display:flex}.ycg-land .ycg-pic img{flex:1 1 0;min-width:0;height:100%;object-fit:fill;margin-right:-1px;user-select:none}'
++'.ycg-halo{position:absolute;left:29%;top:8%;width:42%;height:70%;background:radial-gradient(ellipse at 50% 50%,rgba(255,232,150,.8) 0 34%,rgba(255,214,110,.4) 52%,rgba(255,200,90,0) 70%);opacity:.4;animation:ycgbreathe 5s ease-in-out infinite alternate}'
++'@keyframes ycgbreathe{from{opacity:.3}to{opacity:.85}}'
++'.ycg-shafts{position:absolute;inset:0;overflow:hidden}'
++'.ycg-shafts i{position:absolute;top:-30vh;right:calc(var(--k)*8vw - 10vw);width:13vw;height:180vh;transform-origin:50% 0;transform:rotate(calc(26deg + var(--k)*8deg));background:linear-gradient(90deg,rgba(255,244,200,0),rgba(255,240,190,.38) 50%,rgba(255,244,200,0));opacity:.2;animation:ycgshaft 9s ease-in-out infinite alternate}'
++'@keyframes ycgshaft{from{opacity:.1}to{opacity:.6}}'
++'.ycg-dust,.ycg-fg{position:absolute;inset:0;transition:translate .8s ease-out}.ycg-dust{translate:calc(var(--px,0)*-16px) calc(var(--py,0)*-10px)}.ycg-fg{translate:calc(var(--px,0)*-28px) calc(var(--py,0)*-12px)}'
++'.ycg-dust i{position:absolute;bottom:-4vh;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#FFFBE0 0 30%,#FFD866 55%,rgba(255,200,60,0) 72%);opacity:0;animation:ycgmote linear infinite}'
++'@keyframes ycgmote{0%{opacity:0;transform:translate3d(0,0,0)}12%{opacity:.95}80%{opacity:.7}100%{opacity:0;transform:translate3d(var(--dx),-104vh,0)}}'
++'.ycg-cl{position:absolute;aspect-ratio:451/147;background:url(/pics/ycw-k-clouds.webp) no-repeat 99.2% 1.8%/243.9% 249.7%;animation:ycgcloud 22s ease-in-out infinite alternate}'
++'.ycg-cl1{left:-9vw;bottom:-6vh;width:max(36vw,280px);scale:-1 1}.ycg-cl2{right:-10vw;bottom:-8vh;width:max(42vw,320px);animation-duration:29s;animation-direction:alternate-reverse}'
++'@keyframes ycgcloud{from{transform:translate3d(-2vw,0,0)}to{transform:translate3d(2vw,-1vh,0)}}'
+/* the sign-in: keystone, doors, lock */
++'.sgd{position:fixed;inset:0;z-index:1;overflow:hidden;box-sizing:border-box}'
++'.sgd-ks{position:absolute;z-index:2;left:calc(50vw - var(--pw)*.065);top:calc(var(--dt) - var(--pw)*.057);width:calc(var(--pw)*.13);aspect-ratio:2/1;display:grid;place-items:center;will-change:transform}'
++'.sgd-ks img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;pointer-events:none}'
++'.sgd-name{position:relative;margin:0;display:grid;justify-items:center;line-height:1.05;padding-top:2%}'
++'.sgd-name span{font-family:"Frank Ruhl Libre","Noto Serif Hebrew",serif;font-weight:700;font-size:max(13px,calc(var(--pw)*.0092));color:#7A4E12}'
++'.sgd-name b{font-size:max(17px,calc(var(--pw)*.0122));font-weight:900;color:#3B2405;text-shadow:0 1px 0 rgba(255,250,225,.9);white-space:nowrap}.sgd-name small{font-size:.5em;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7A4E12;vertical-align:.3em}'
++'.sgd-gate{position:absolute;left:calc(50vw - var(--pw)*.1429);top:var(--dt);width:calc(var(--pw)*.287);height:calc(var(--pw)*.27135);z-index:1;perspective:calc(var(--pw)*.45);will-change:transform}'
++'.sgd-door{position:absolute;inset:0;display:flex;transform-style:preserve-3d}'
++'.sgd-leaf{position:relative;flex:239 1 0;min-width:0;height:100%;transform-style:preserve-3d}.sgd-r{flex-grow:241}'
++'.sgd-l{transform-origin:0 50%}.sgd-r{transform-origin:100% 50%}'
++'.sgd-leaf>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;user-select:none;pointer-events:none}'
++'.sgd-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#FFFFFF 0 12%,#FFF4C8 30%,rgba(255,220,120,.85) 55%,rgba(255,200,80,0) 80%);opacity:0}'
++'.sgd-plate{position:absolute;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--pw)*.006);box-sizing:border-box;text-align:center}'
++'.sgd-pl{left:11%;right:8%;top:22%;bottom:12%}.sgd-pr{left:7%;right:10%;top:21%;bottom:6%}'
+/* FORGED INTO THE DOORS (2026-11-30, staff: "the code should be embedded ... something to do with the doors ... natural ... very over the top").
+   The lock is brass hardware fixed to the wood. EXCEPTION TO THE BUTTON SYSTEM (docs/BUTTON-SYSTEM.md): only here, the sign-in keys
+   (kit buttons, same markup) wear brass; approved by the HoS, Rabbi Khaver (relayed by staff, 2026-11-30: "it's approved"). */
++'.sgd-brass{position:relative;box-sizing:border-box;border-radius:14px;background:linear-gradient(150deg,#FBE29A 0%,#E2AE38 22%,#B57A16 48%,#F0C860 66%,#9A6512 100%);border:2px solid #6B4A0E;'
+ +'box-shadow:inset 0 2px 0 rgba(255,250,220,.85),inset 0 -3px 0 rgba(80,50,0,.45),inset 0 0 0 4px rgba(255,230,160,.25),0 6px 0 #5A3A08,0 12px 22px rgba(30,15,0,.55)}'
++'.sgd-brass::before{content:"";position:absolute;inset:6px;border-radius:10px;border:1.5px dashed rgba(90,58,8,.45);pointer-events:none}'
++'.sgd-brass::after{content:"";position:absolute;inset:0;border-radius:14px;pointer-events:none;background:radial-gradient(circle at 10px 10px,#FFF3C4 0 3px,#7A4E12 4px 5px,transparent 6px),radial-gradient(circle at calc(100% - 10px) 10px,#FFF3C4 0 3px,#7A4E12 4px 5px,transparent 6px),radial-gradient(circle at 10px calc(100% - 10px),#FFF3C4 0 3px,#7A4E12 4px 5px,transparent 6px),radial-gradient(circle at calc(100% - 10px) calc(100% - 10px),#FFF3C4 0 3px,#7A4E12 4px 5px,transparent 6px)}'
++'.sgd-lockbox{padding:calc(var(--pw)*.008) calc(var(--pw)*.006);display:grid;justify-items:center;gap:calc(var(--pw)*.004)}'
++'.sgd-lockbox h1{margin:0;font-size:max(15px,calc(var(--pw)*.0105));font-weight:900;line-height:1.15;color:#3B2405;text-shadow:0 1px 0 rgba(255,245,200,.85),0 -1px 0 rgba(60,35,0,.4)}'
++'.sgd-tbs{display:grid;grid-template-columns:repeat(4,auto);gap:calc(var(--pw)*.0025);padding:calc(var(--pw)*.0025);border-radius:10px;background:linear-gradient(180deg,#3A2307,#120800);box-shadow:inset 0 3px 8px rgba(0,0,0,.9),0 1px 0 rgba(255,240,190,.6)}'
++'.sgd-tb{position:relative;width:max(28px,calc(var(--pw)*.0185));height:max(42px,calc(var(--pw)*.028));display:grid;place-items:center;overflow:hidden;border-radius:6px;background:linear-gradient(180deg,#0E0702 0%,#4A2E0E 18%,#D9B86A 50%,#4A2E0E 82%,#0E0702 100%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.6)}'
++'.sgd-tb i{font-style:normal;line-height:1;font-size:max(20px,calc(var(--pw)*.013));color:#2A1503;text-shadow:0 1px 0 rgba(255,240,190,.7)}'
++'.sgd-tb:not(.on) i::before{content:"·";color:rgba(42,21,3,.5)}'
++'.sgd-tb.roll i{animation:sgdroll .45s cubic-bezier(.3,1.4,.5,1)}.sgd-tb.on.roll{animation:sgdlock2 .5s ease-out both}'
++'@keyframes sgdroll{0%{transform:translateY(-120%)}60%{transform:translateY(12%)}100%{transform:translateY(0)}}'
++'@keyframes sgdlock2{0%{filter:brightness(1)}40%{filter:brightness(1.9) drop-shadow(0 0 8px #FFE08A)}100%{filter:brightness(1.15) drop-shadow(0 0 5px #FFE08A)}}'
++'.sgd-busy .sgd-tb{animation:sgdlock3 .4s ease-out both;animation-delay:calc(var(--k)*.18s - var(--el))}'
++'@keyframes sgdlock3{0%{filter:brightness(1)}40%{filter:brightness(1.9) drop-shadow(0 0 8px #FFE08A)}100%{filter:brightness(1.15) drop-shadow(0 0 5px #7BE07B)}}'
++'.sgd-bad .sgd-tb{animation:sgdshake .45s;filter:drop-shadow(0 0 6px #E53935)}'
++'.sgd-err{min-height:1em;margin:0;font-size:13px;font-weight:800;color:#FFF3D0;text-shadow:0 1px 3px #000;background:rgba(120,20,10,.8);border-radius:999px;padding:2px 10px}.sgd-err:empty{background:none;padding:0}'
++'.sgd-keyplate{padding:calc(var(--pw)*.006)}'
++'.sgd-keys{--ks:clamp(40px,calc(var(--pw)*.033),72px);display:grid;grid-template-columns:repeat(3,var(--ks));gap:max(5px,calc(var(--pw)*.004));justify-content:center}'
++'.sgd-keys .tlk.sgd-key{border-radius:50%!important;width:var(--ks)!important;height:var(--ks)!important;min-height:0!important;padding:0!important;margin:0 auto;justify-content:center;font-size:calc(var(--ks)*.44)!important;font-weight:800;white-space:nowrap;'
+ +'background:radial-gradient(circle at 35% 28%,#FFF6CC 0%,#F2C14E 30%,#C98A1A 62%,#7A4E12 100%)!important;color:#3B2405!important;border:2px solid #5A3A08!important;'
+ +'box-shadow:0 4px 0 #4A2E05,0 7px 10px rgba(20,10,0,.55),inset 0 2px 2px rgba(255,250,220,.9),inset 0 -3px 4px rgba(80,45,0,.6)!important;text-shadow:0 1px 0 rgba(255,245,200,.9),0 -1px 0 rgba(60,35,0,.45);transition:transform .07s,box-shadow .07s,filter .2s}'
++'.sgd-keys .tlk.sgd-key:hover{filter:brightness(1.1)}'
++'.sgd-keys .tlk.sgd-key:active{transform:translateY(3px) scale(.96);box-shadow:0 1px 0 #4A2E05,0 2px 4px rgba(20,10,0,.5),inset 0 3px 6px rgba(80,45,0,.7),0 0 16px 4px rgba(255,214,90,.75)!important}'
++'.sgd-keys .tlk.sgd-key:focus-visible{outline:4px solid #FDE047!important;outline-offset:2px}'
++'.sgd-keys .tlk.sgd-del,.sgd-keys .tlk.sgd-go{border-radius:16px!important;font-size:max(10px,calc(var(--ks)*.2))!important;letter-spacing:-.2px}'
++'.sgd-keys .tlk.sgd-go{background:radial-gradient(circle at 35% 28%,#FFFBE0,#FFD866 35%,#E0A21E 75%,#9A6512)!important}.sgd-keys .tlk.sgd-go[disabled]{filter:grayscale(.5) brightness(.85);opacity:.75;cursor:default}'
+/* the seam's light, the latch pins and the safe wheel */
++'.sgd-seam{position:absolute;z-index:2;left:calc(50% - var(--pw)*.003);width:calc(var(--pw)*.006);top:1%;bottom:1%;border-radius:999px;background:linear-gradient(180deg,rgba(255,240,180,0),#FFF6D0 15%,#FFFFFF 50%,#FFF6D0 85%,rgba(255,240,180,0));box-shadow:0 0 calc(var(--pw)*.008) calc(var(--pw)*.003) rgba(255,214,100,.85);opacity:calc(.1 + var(--n)*.2);pointer-events:none}'
++'.sgd-busy .sgd-seam{animation:sgdseam 1.7s ease-in both,sgdblaze 1.1s ease-in-out infinite alternate;animation-delay:calc(0s - var(--el)),calc(1.7s - var(--el))}'
++'@keyframes sgdseam{from{opacity:.9;transform:scaleX(1)}to{opacity:1;transform:scaleX(1.6)}}@keyframes sgdblaze{from{opacity:1;transform:scaleX(1.6)}to{opacity:.75;transform:scaleX(2)}}'
++'.sgd-pin{position:absolute;z-index:3;left:50%;width:calc(var(--pw)*.012);aspect-ratio:1;margin-left:calc(var(--pw)*-.006);border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF6CC,#E0A21E 55%,#7A4E12);box-shadow:0 2px 4px rgba(30,15,0,.55),0 0 0 2px #6B4A0E;pointer-events:none}.sgd-pin.p1{top:20%}.sgd-pin.p2{top:93%}'
++'.sgd-busy .sgd-pin{animation:sgdpin .35s cubic-bezier(.6,0,.4,1) both;animation-delay:calc(1.4s - var(--el))}@keyframes sgdpin{to{transform:translateX(260%) scale(.4);opacity:0}}'
++'.sgd-wheel{position:absolute;left:50%;top:11%;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;z-index:3;pointer-events:none;background:radial-gradient(circle,#FFF3B0 0 9%,#C9921A 10% 15%,transparent 16%),radial-gradient(circle,transparent 0 58%,#E0A21E 59% 70%,#8A5A12 71% 74%,transparent 75%);filter:drop-shadow(0 6px 10px rgba(40,20,0,.55))}'
++'.sgd-wheel i{position:absolute;left:47%;top:2%;width:6%;height:96%;border-radius:6px;background:linear-gradient(90deg,#8A5A12,#F2C14E 50%,#8A5A12)}.sgd-wheel i:nth-child(2){transform:rotate(60deg)}.sgd-wheel i:nth-child(3){transform:rotate(120deg)}'
++'.sgd-wheel b{position:absolute;inset:36%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF6CC,#E0A21E 55%,#7A4E12);box-shadow:0 0 0 3px #6B4A0E}'
++'.sgd-busy .sgd-wheel{animation:sgdspin 1.1s cubic-bezier(.5,0,.3,1) both;animation-delay:calc(.6s - var(--el))}'
++'@keyframes sgdspin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(540deg)}}'
++'.sgd-bad .sgd-wheel{animation:sgdrattle .5s}@keyframes sgdrattle{0%,100%{transform:translate(-50%,-50%) rotate(0)}25%{transform:translate(-50%,-50%) rotate(-14deg)}50%{transform:translate(-50%,-50%) rotate(10deg)}75%{transform:translate(-50%,-50%) rotate(-6deg)}}'
+/* as he types: a ring of gold light runs out across the doors and a shine sweeps the carving */
++'.sgd-pulse{position:absolute;z-index:3;left:50%;top:55%;width:220%;aspect-ratio:1;margin-left:-110%;margin-top:-110%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,230,140,0) 38%,rgba(255,238,170,.9) 46%,rgba(255,214,90,.35) 52%,rgba(255,214,90,0) 60%);opacity:0;animation:sgdpulse .8s cubic-bezier(.2,.7,.3,1) both}'
++'@keyframes sgdpulse{0%{transform:scale(.06);opacity:1}100%{transform:scale(1);opacity:0}}'
++'.sgd-sheen{position:absolute;z-index:3;inset:0;overflow:hidden;pointer-events:none}.sgd-sheen::before{content:"";position:absolute;top:-10%;bottom:-10%;left:-40%;width:30%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,248,215,.6),rgba(255,255,255,0));animation:sgdsheen .8s ease-out both}'
++'@keyframes sgdsheen{to{transform:translateX(480%)}}'
+/* a wrong code: the doors shudder and red light flashes across them */
++'.sgd-red{position:absolute;z-index:3;inset:-6%;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(255,60,40,.6),rgba(220,20,10,.35) 45%,rgba(200,0,0,0) 72%);opacity:0;animation:sgdred .9s ease-out both}'
++'@keyframes sgdred{0%{opacity:0}18%{opacity:1}100%{opacity:0}}'
++'.sgd-bad .sgd-door{animation:sgdslam .55s cubic-bezier(.36,.07,.19,.97) both}'
++'@keyframes sgdslam{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(5px)}30%,50%,70%{transform:translateX(-10px)}40%,60%{transform:translateX(10px)}}'
++'.sgd-shake{animation:sgdshake .4s}@keyframes sgdshake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}'
++'.sgd-opening{position:absolute;z-index:4;left:50%;top:calc(100% + 1vh);transform:translateX(-50%);padding:5px 18px;border-radius:999px;background:linear-gradient(180deg,#FFF6D8,#F2D07A);border:2px solid #A8741A;white-space:nowrap;box-shadow:0 6px 18px rgba(80,50,0,.35);animation:sgdfadein .4s ease-out both;animation-delay:calc(.3s - var(--el))}.sgd-opening b{font-size:17px;color:#3B2405}'
++'@keyframes sgdfadein{from{opacity:0}to{opacity:1}}@keyframes sgdfade{to{opacity:0}}'
+/* THE RUSH (#ycg-rush, one pass): the doors swing into the doorway, light floods out, the camera flies straight through the middle */
++'#ycg-rush{z-index:2147483000;pointer-events:none;animation:sgdfade .65s ease-in both;animation-delay:calc(var(--go) + 1.6s)}'
++'.ycg-cam{position:absolute;inset:0;transform-origin:50vw calc(var(--dt) + var(--pw)*.1357);will-change:transform}'
++'.sgd-go .ycg-cam{animation:ycgdive 1.5s cubic-bezier(.55,0,.85,.3) both;animation-delay:calc(var(--go) + .4s)}@keyframes ycgdive{from{transform:scale(1)}to{transform:scale(9)}}'
++'.sgd-go .ycg-shut,.sgd-go .sgd-plate,.sgd-go .sgd-opening{animation:sgdfade .4s ease-in both;animation-delay:var(--go)}'
++'.sgd-go .sgd-wheel{animation:sgdspin 1.1s cubic-bezier(.5,0,.3,1) both,sgdfade .3s ease-in both;animation-delay:calc(.6s - var(--el)),var(--go)}'
++'.sgd-go .sgd-seam{animation:sgdseam 1.7s ease-in both,sgdfade .3s ease-in both;animation-delay:calc(0s - var(--el)),calc(var(--go) + .2s)}'
++'.sgd-go .sgd-l{animation:sgdinl 1.25s cubic-bezier(.45,0,.2,1) both;animation-delay:var(--go)}.sgd-go .sgd-r{animation:sgdinr 1.25s cubic-bezier(.45,0,.2,1) both;animation-delay:var(--go)}'
++'@keyframes sgdinl{from{transform:rotateY(0)}to{transform:rotateY(82deg)}}@keyframes sgdinr{from{transform:rotateY(0)}to{transform:rotateY(-82deg)}}'
++'.sgd-go .sgd-glow{animation:sgdglow 1.1s ease-out both;animation-delay:var(--go)}@keyframes sgdglow{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1.15)}}'
++'.sgd-go .ycg-halo{animation:ycgbreathe 1s ease-out both;animation-delay:var(--go)}'
++'.ycg-burst{position:absolute;left:calc(50vw - 90vmax);top:calc(var(--dt) + var(--pw)*.1357 - 90vmax);width:180vmax;height:180vmax;border-radius:50%;opacity:0;pointer-events:none;'
+ +'background:repeating-conic-gradient(from 0deg,rgba(255,240,190,.75) 0 3deg,rgba(255,240,190,0) 3deg 10deg);-webkit-mask:radial-gradient(circle,#000 0 6%,rgba(0,0,0,.45) 22%,transparent 44%);mask:radial-gradient(circle,#000 0 6%,rgba(0,0,0,.45) 22%,transparent 44%)}'
++'.sgd-go .ycg-burst{animation:ycgburst 2.2s cubic-bezier(.2,.6,.3,1) both;animation-delay:calc(var(--go) + .15s)}@keyframes ycgburst{0%{opacity:0;transform:scale(.2) rotate(0)}30%{opacity:.85}100%{opacity:.8;transform:scale(1.4) rotate(25deg)}}'
++'.ycg-flood{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(circle at 50vw calc(var(--dt) + var(--pw)*.1357),#FFFFFF 0,#FFF8E1 25%,#FFE9A8 60%,#FFD978 100%)}'
++'.sgd-go .ycg-flood{animation:ycgflood .5s ease-in both;animation-delay:calc(var(--go) + 1.15s)}@keyframes ycgflood{to{opacity:1}}'
+/* the greeting, the dates and inspiring lines float on sunlit clouds (ycw-k-clouds) beside the doors */
++'.sgd-cloud{position:absolute;z-index:2;width:min(300px,calc(50vw - var(--pw)*.1429 - 3vw));aspect-ratio:451/147;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:stretch;padding:4px 38px 0;text-align:center;animation:sgdfloat 7s ease-in-out infinite alternate}'
++'.sgd-cloud::before{content:"";position:absolute;inset:0;z-index:-1;background:url(/pics/ycw-k-clouds.webp) no-repeat 99.2% 1.8%/243.9% 249.7%}.sgd-cloud.c1::before,.sgd-cloud.c2::before,.sgd-cloud.c5::before{scale:-1 1}'
++'.sgd-cloud b{display:block;font-size:clamp(13px,1.2vw,17px);font-weight:800;color:#1E1B4B;line-height:1.2}.sgd-cloud small{display:block;margin-top:2px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#7C5A12}'
++'.sgd-cloud.c1{left:2vw;top:5vh}.sgd-cloud.c2{left:3vw;top:38vh}.sgd-cloud.c5{left:2vw;bottom:9vh}.sgd-cloud.c3{right:2vw;top:5vh}.sgd-cloud.c4{right:2vw;top:36vh}'
++'.sgd-cloud.c4 b{font-size:clamp(12px,1.05vw,15px)}.sgd-cloud #hpth{transition:opacity .6s}.sgd-cloud #hpth.out{opacity:0}'
++'@keyframes sgdfloat{from{transform:translate3d(0,-6px,0)}to{transform:translate3d(0,8px,0)}}'
++'.sgd-busy .sgd-cloud,.sgd-busy .sgd-tip{transition:opacity .6s;opacity:0}'
++'.sgd-tip{position:absolute;left:50%;bottom:1.2vh;transform:translateX(-50%);margin:0;padding:4px 14px;border-radius:999px;background:rgba(255,253,245,.88);font-size:12px;font-weight:700;color:#475569;white-space:nowrap;z-index:2}'
++'.sgd-mu{position:fixed;right:16px;bottom:14px;z-index:3}'
+/* tall screens (phones): two clouds above the keystone, one wide cloud under the doors */
++'@media (max-aspect-ratio:4/5){.sgd-cloud{width:46vw;padding:2px 22px 0;animation:none}.sgd-cloud.c1{left:2vw;top:.8vh}.sgd-cloud.c3{right:2vw;top:.8vh}.sgd-cloud.c2,.sgd-cloud.c5{display:none}'
+ +'.sgd-cloud.c4{left:12vw;right:auto;width:76vw;top:calc(var(--dt) + var(--pw)*.27135 + 2vh)}.sgd-cloud b{font-size:13px}.sgd-cloud small{font-size:10px}.sgd-cloud.c4 b{font-size:13px}'
+ +'.sgd-tip{display:none}.sgd-mu{bottom:10px;right:10px}.ycg-cl1{width:70vw;bottom:-3vh}.ycg-cl2{width:80vw;bottom:-5vh}}'
++'@media (prefers-reduced-motion:reduce){.ycg-par,.sgd-gate,.sgd-ks,.sgd-cloud,.ycg-cl,.ycg-halo,.ycg-shafts i{animation:none!important;transition:none!important}'
+ +'.ycg-dust,.sgd-pulse,.sgd-sheen,.ycg-burst{display:none!important}'
+ +'.sgd-tb i,.sgd-tb.on.roll,.sgd-bad .sgd-tb,.sgd-bad .sgd-wheel,.sgd-bad .sgd-door,.sgd-busy .sgd-wheel,.sgd-busy .sgd-pin,.sgd-busy .sgd-tb,.sgd-busy .sgd-seam,.sgd-go .ycg-cam{animation:none!important}'
+ +'.sgd-go .sgd-l,.sgd-go .sgd-r{animation:sgdfade .6s ease-in both!important;animation-delay:var(--go)!important}'
+ +'.sgd-go .ycg-flood{animation:ycgflood .5s ease-in both!important;animation-delay:calc(var(--go) + .3s)!important}'
+ +'#ycg-rush{animation-delay:calc(var(--go) + .7s)!important;animation-duration:.4s!important}}';
+document.head.appendChild(s); })();
+/* the Tashbar thought on its cloud changes every 9 seconds (the cloud keeps its place; only the words fade) */
+setInterval(function(){ var x=document.getElementById('hpth'), T=window.TL_THOUGHTS||[]; if(!x||!T.length) return; var t=T[Math.floor(Date.now()/9000)%T.length];
+ if(x.dataset.t===t[0]) return; x.dataset.t=t[0]; x.innerHTML='<b>'+E(t[0])+'</b><small>'+E(t[1])+'</small>'; },3000);
+/* the 4th number signs in by itself */
+if(typeof pinKey==='function'){ var prevPinKey5=pinKey; pinKey=function(n){ var r=prevPinKey5.apply(this,arguments);
+ try{ if(A.view==='signin'&&A.pin.length===4&&!A.busy){ var p=A.pin; setTimeout(function(){ if(A.view==='signin'&&A.pin===p&&!A.busy) pinGo(); },420); } }catch(e){} return r; }; }
+/* the page is ready: lift the boot cover (sgQuest_ puts it in <head>; it also lifts itself after 4 s if anything fails) */
+var lift=function(){ try{ document.documentElement.classList.remove('tl-boot'); }catch(e){} };
+if(window.requestAnimationFrame) requestAnimationFrame(function(){ requestAnimationFrame(lift); }); else setTimeout(lift,0);
+})();
+</script>
+<script>/* v162 speed (takeover3, HoS: "no 6-second waits"): sign-in in ONE trip to the server (msSignInFast in Speed.js) instead of three
+   (code check, then msLoad, then ClassMode's tmMine). Same steps as QuestPage's pinGo; the class answer is handed to ClassMode
+   (window.TL_PRE_TM). If the fast call fails for any reason, the old pinGo runs exactly as before. */
+(function(){ if(typeof pinGo!=='function'||typeof run!=='function') return; var oldPinGo=pinGo;
+pinGo=function(){
+ if(!(A.pin.length===4&&!A.busy)) return; A.busy=true; render(); var pin=A.pin;
+ run('msSignInFast',pin).then(function(r){
+  if(!r||!r.ok){ A.busy=false; try{ if(!(window.TLK&&TLK.sfx&&TLK.sfx('wrong'))) SND.wrong(); }catch(x){} A.err='That code didn\u2019t work. Try again.'; A.pin=''; return render(); }
+  SRV.token=r.token; if(r.url) window.TL_APP_URL=r.url;
+  if(r.role==='parent'&&typeof tlToParent==='function') return tlToParent(r.token,r.url);
+  if(r.role==='staff') return toStaff(r.token);
+  if(window.TashbarSound) TashbarSound.signIn('ms',r.token);
+  window.TL_PRE_TM={sid:r.sid,at:Date.now(),ok:!!r.tmOk,r:r.tm||null};
+  window.TL_MAP=(r.map&&r.map.sid===r.sid)?r.map:null;   /* the boy's own map (kmMyMap, KidMap.js), for the map home */
+  return (r.load?Promise.resolve(r.load):run('msLoad',r.token)).then(function(d){
+   SRV.states=d.states||{}; var me=(d.roster||[]).find(function(x){ return x.id===r.sid; })||{id:r.sid,name:r.name};
+   if(!ROSTER.some(function(x){ return x.id===me.id; })) ROSTER.push({id:me.id,name:me.name});
+   A.busy=false; A.pin=''; try{ if(!(window.TLK&&TLK.sfx&&TLK.sfx('welcome'))) SND.win(); }catch(x){} A.st=loadStudent(me); if(A.st.day.d!==today()) A.st.day={d:today(),n:0}; A.session=0; bumpStreak(A.st); A.view='hub'; render(); setTimeout(function(){ window.TLT&&TLT.notes(); },2500);
+  });
+ }).catch(function(e){ A.busy=false; if(A.view!=='signin') { A.err='Can\u2019t reach the school. Check the Wi-Fi and try again.'; A.pin=''; return render(); } A.pin=pin; return oldPinGo(); });
+};
+/* v164: with the app's address already known (it came with sign-in), these open at once instead of asking the server first */
+if(typeof toStaff==='function'){ var oldToStaff=toStaff; toStaff=function(token){ var u=window.TL_APP_URL; if(!u) return oldToStaff(token);
+ try{ sessionStorage.setItem('tl-session',JSON.stringify({role:'staff',sid:null,at:Date.now(),token:token})); }catch(e){}
+ A.busy=false; A.staffUrl=u+'?sg=1'; try{ window.open(u+'?sg=1','_top'); }catch(e){} render(); return Promise.resolve(); }; }
+/* (2026-12-02: the old level-check window is DELETED; the level check is off everywhere, HoS 2026-12-01. Staff set levels.) */
+/* NEW VERSION, SAME BOY (one-door item 7, 2026-12-03): a Chromebook that stays signed in all day takes a new version at a calm moment on
+   his home (web/boot.js keeps tl-resume in this tab for 3 minutes, then reloads). Here he is signed straight back in with that token,
+   the same steps as the sign-in above, with no welcome sound: he sees his home again, never the sign-in. */
+function resume(){ var t=null; try{ t=JSON.parse(sessionStorage.getItem('tl-resume')||'null'); sessionStorage.removeItem('tl-resume'); }catch(e){ return; }
+ if(!t||!t.token||!t.sid||!(Date.now()-t.at<180000)||A.view!=='signin'||A.st) return;
+ SRV.token=t.token; A.busy=true; render();
+ var mp=run('kmMyMap',t.token).then(function(m){ if(m&&m.sid===t.sid) window.TL_MAP=m; },function(){});
+ run('msLoad',t.token).then(function(d){ return mp.then(function(){ return d; }); }).then(function(d){
+  SRV.states=d.states||{}; var me=(d.roster||[]).find(function(x){ return x.id===t.sid; })||{id:t.sid,name:t.name};
+  if(!ROSTER.some(function(x){ return x.id===me.id; })) ROSTER.push({id:me.id,name:me.name});
+  A.busy=false; A.pin=''; A.st=loadStudent(me); if(A.st.day.d!==today()) A.st.day={d:today(),n:0}; A.session=0; A.view='hub'; render(); })
+ .catch(function(){ A.busy=false; SRV.token=null; render(); }); }
+if(window.TL_SIGNIN) TL_SIGNIN.resume=resume;
+setTimeout(resume,0);
+})();
+</script>
