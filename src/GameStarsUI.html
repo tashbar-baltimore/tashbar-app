@@ -113,7 +113,8 @@
     var d = it.d || [], k = d[0], a = String(it.a), P = parts(a), F = P ? famOf(P.base) : null;
     if (k === 'aim' || k === 'recall' || k === 'lit' || k === 'front') {
       var pre = P && P.pre.length ? P.pre.map(function (p) { return '<b>' + esc(p) + '</b>'; }).join(' + ') + ' + ' : '';
-      return '<div class="gs-why"><p>It means <b>' + esc(a) + '</b>.</p><p>' + pre + '<b>' + esc(P ? P.base : a) + '</b> lives in <b>' + esc(F ? F.name : '') + '</b>.</p></div>';
+      var hid = k === 'front' && d[3] !== 'ה' && /(^| )the /.test(a) ? '<p>The vowel under <b>' + esc(d[3]) + '</b> hides a ה: it means <b>the</b>.</p>' : '';
+      return '<div class="gs-why"><p>It means <b>' + esc(a) + '</b>.</p>' + hid + '<p>' + pre + '<b>' + esc(P ? P.base : a) + '</b> lives in <b>' + esc(F ? F.name : '') + '</b>.</p></div>';
     }
     if (k === 'trace') return '<div class="gs-why"><p>In order: <b>' + esc(a.split('|').join(' → ')) + '</b></p></div>';
     if (k === 'find') return '<div class="gs-why"><p>These fit: <b class="gs-he gs-small" lang="he" dir="rtl">' + esc(label(a, it)) + '</b></p></div>';
@@ -127,6 +128,7 @@
   }
   function howTo(it) {
     var d = it.d || [], k = d[0];
+    if (k === 'front' && d[3] !== 'ה' && /(^| )the /.test(String(it.a))) return { steps: ['Look at the first letter: ב in, ל to, מ from.', 'Look under it. A ַ or ָ there hides a ה.', 'The hidden ה means the.', 'Tap the front letter, then the word.'], example: 'בַּיּוֹם: the ַ under ב hides a ה. In + the + day = in the day.' };
     if (k === 'front') return { steps: ['Look at the first letter of the word.', 'Is it a front letter: ו and, ה the, ב in, ל to, מ from?', 'Tap Front letters, then that letter\'s star.', 'Then find the rest of the word in its family.'], example: 'וְיוֹם: ו is and, יוֹם is day. Tap and, then day.' };
     if (k === 'trace') return { steps: ['Read each word on the panel.', 'Say each one in English.', d[3] === 'made' ? 'Which was made first, on the earliest day?' : d[3] === 'steps' ? 'What do you do first?' : 'How do we say it in English?', 'Light them one by one, in that order.'], example: d[3] === 'made' ? 'Light was made on Day 1, before the sky on Day 2.' : 'יוֹם · וְעֵץ: day, and, a tree.' };
     if (k === 'find') return { steps: ['Read the words, one at a time.', 'Ask about each word: does it fit?', 'Light every lamp that fits.', 'Then tap Done.'], example: 'Day 1 holds light, day and night.' };

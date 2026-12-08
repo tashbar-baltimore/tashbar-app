@@ -60,12 +60,10 @@ var GS_BANK = {
     ['find', 'וְלַיְלָה · אוֹר · וּמַיִם · יוֹם · וְעֵץ', '1,3,5', 'every word with the hook ו (and) in front'],
     ['find', 'עֵץ · וְאוֹר · שָׁמַיִם · יוֹם · וְאֶרֶץ', '2,5', 'every word with the hook ו (and) in front'],
     ['find', 'לַיְלָה · מַיִם · וְיוֹם · וְשָׁמַיִם', '3,4', 'every word with the hook ו (and) in front'],
-    ['find', 'אֶרֶץ · וְעֵץ · וּמַיִם · אוֹר · וְיוֹם', '2,3,5', 'every word with the hook ו (and) in front'],
-    ['find', 'וְאֶרֶץ · עֵץ · וְשָׁמַיִם', '1,3', 'every word with the hook ו (and) in front'],
-    ['find', 'לַיְלָה · וְאוֹר · וּמַיִם', '2,3', 'every word with the hook ו (and) in front'],
-    ['find', 'וְעֵץ · יוֹם', '1', 'every word with the hook ו (and) in front'],
     ['find', 'מַיִם · וְיוֹם · אֶרֶץ · וְלַיְלָה · שָׁמַיִם', '2,4', 'every word with the hook ו (and) in front'],
-    ['find', 'וְאוֹר · וְלַיְלָה · עֵץ · שָׁמַיִם', '1,2', 'every word with the hook ו (and) in front']
+    ['trace', 'אֶרֶץ · וּמַיִם', 'land|and|water', 'english'], ['trace', 'שָׁמַיִם · וְעֵץ', 'sky|and|a tree', 'english'],
+    ['trace', 'עֵץ · וְלַיְלָה', 'a tree|and|night', 'english'], ['trace', 'מַיִם · וְאֶרֶץ', 'water|and|land', 'english'],
+    ['trace', 'וּמַיִם', 'find the hook ו in front|say and|say the word after it', 'steps']
   ],
   /* A3 Little letters in front: the, in, to, from (LK.CHU.L02.04), on the seven words */
   A3: [
@@ -76,7 +74,9 @@ var GS_BANK = {
     ['front', 'בַּלַּיְלָה', 'in the night', 'ב', 'night'], ['front', 'בַּשָּׁמַיִם', 'in the sky', 'ב', 'sky'], ['front', 'מֵעֵץ', 'from a tree', 'מ', 'a tree'],
     ['trace', 'וְהָאָרֶץ', 'and|the|land', 'english'], ['trace', 'וְהַשָּׁמַיִם', 'and|the|sky', 'english'], ['trace', 'וְהַמַּיִם', 'and|the|water', 'english'],
     ['find', 'הָאָרֶץ · מֵעֵץ · בַּיּוֹם · הַמַּיִם · לָאוֹר', '1,4', 'every word whose first letter is ה (the)'],
-    ['find', 'בָּאָרֶץ · הַיּוֹם · בַּמַּיִם · מֵעֵץ', '1,3', 'every word whose first letter is ב (in)']
+    ['find', 'בָּאָרֶץ · הַיּוֹם · בַּמַּיִם · מֵעֵץ', '1,3', 'every word whose first letter is ב (in)'],
+    ['find', 'הָעֵץ · לָאוֹר · בַּלַּיְלָה', '2', 'every word whose first letter is ל (to)'],
+    ['find', 'הַשָּׁמַיִם · מֵעֵץ · בָּעֵץ', '2', 'every word whose first letter is מ (from)']
   ],
   /* A4 Word by word (LK.CHU.L02.05): one word of a real phrase lit (only words taught by now); let there be, and there was, and said */
   A4: [
@@ -116,8 +116,8 @@ var GS_BANK = {
   /* B2 His, her, their: the tails (LK.CHU.L03.02). The level asks "Swing to its tail". */
   B2: [
     ['aim', 'לְמִינוֹ', 'his or its', 'tails'], ['aim', 'אֹתוֹ', 'his or its', 'tails'], ['aim', 'מְלַאכְתּוֹ', 'his or its', 'tails'],
-    ['aim', 'אֹתָם', 'them or their', 'tails'], ['aim', 'לָהֶם', 'them or their', 'tails'],
-    ['recall', 'לְמִינוֹ', 'his or its', 'tails'], ['recall', 'אֹתוֹ', 'his or its', 'tails'], ['recall', 'מְלַאכְתּוֹ', 'his or its', 'tails'],
+    ['aim', 'אֹתָם', 'them or their', 'tails'], ['aim', 'לָהֶם', 'them or their', 'tails'], ['aim', 'לְמִינָהּ', 'her or its', 'tails'],
+    ['recall', 'לְמִינָהּ', 'her or its', 'tails'], ['recall', 'לְמִינוֹ', 'his or its', 'tails'], ['recall', 'אֹתוֹ', 'his or its', 'tails'], ['recall', 'מְלַאכְתּוֹ', 'his or its', 'tails'],
     ['recall', 'אֹתָם', 'them or their', 'tails'], ['recall', 'לָהֶם', 'them or their', 'tails'],
     ['find', 'אֹתָם · הַמַּיִם · לָהֶם · שָׁמַיִם', '1,3', 'every word with a them tail (not just many)'],
     ['find', 'מְלַאכְתּוֹ · הַמַּיִם · אֹתָם · שָׁמַיִם', '3', 'every word with a them tail (not just many)'],
@@ -125,6 +125,8 @@ var GS_BANK = {
     ['find', 'לְמִינוֹ · אֹתָם · מְלַאכְתּוֹ · שָׁמַיִם', '1,3', 'every word with a hook tail (his or its)'],
     ['find', 'לָהֶם · מְלַאכְתּוֹ · אֹתוֹ · מַיִם', '2,3', 'every word with a hook tail (his or its)'],
     ['find', 'אֹתוֹ · לְמִינוֹ · אֹתָם', '1,2', 'every word with a hook tail (his or its)'],
+    ['find', 'אֹתָם · לְמִינָהּ · מְלַאכְתּוֹ · אֹתוֹ', '2', 'every word with a dotted ה tail (her or its)'],
+    ['find', 'לְמִינָהּ · מְלַאכְתּוֹ · לָהֶם', '1', 'every word with a dotted ה tail (her or its)'],
     ['count', 'אֹתָם · שָׁמַיִם · לָהֶם · הַמַּיִם', '2', 'How many words have a them tail?'],
     ['count', 'לְמִינוֹ · אֹתָם · מְלַאכְתּוֹ · אֹתוֹ', '3', 'How many words have a hook tail?'],
     ['trace', 'לָהֶם', 'to|them', 'english'], ['trace', 'וְלָהֶם', 'and|to them', 'english']
