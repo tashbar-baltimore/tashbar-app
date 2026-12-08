@@ -974,6 +974,7 @@ body.ob-on{ background:linear-gradient(160deg,#FFF3E4,#EAF0FF) fixed !important;
 .ob-zones{ display:flex; flex-direction:column; gap:14px; }
 .ob-read,.ob-do{ background:rgba(255,255,255,.95); border:1.5px solid #fff; border-radius:24px; box-shadow:0 8px 24px rgba(20,32,58,.08); min-width:0; }
 .ob-read{ padding:20px 22px; display:flex; flex-direction:column; gap:16px; justify-content:center; }
+.ob-zones:not(.ob-big) > .ob-read > .rp{ width:100%; max-width:min(560px,100%,calc(44vh * 1.33)); margin:0 auto; }   /* a real picture on a Try it ("Look at the picture. Then tap the sentence.") fills its panel instead of shrinking to a thumbnail (HoS 2026-12-03) */
 .ob-read > .ob-bigpic{ margin:0; text-align:left; } .ob-read > .obk-streak{ align-self:flex-start; }
 .ob-story{ font-size:calc(var(--fs) * 1.2); line-height:1.55; font-weight:600; } .ob-story b{ font-weight:900; }
 .ob-find{ margin:0; padding-top:14px; border-top:2px solid #E6E9F0; font-size:calc(var(--fs) * 1.2); font-weight:900; line-height:1.3; }
