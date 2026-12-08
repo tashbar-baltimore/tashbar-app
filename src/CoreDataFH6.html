@@ -2,7 +2,7 @@
 /* CoreDataFH6.html: Core Growth job F, Grade 2 CHAPTER BOOKS "Shmuli in Grade 2" (HoS 2026-12-01: "Start grade 2 books the same way.
    Upgraded ... Very enjoyable, very age appropriate, skill appropriate, helpful."). Plan: docs/core-growth/G2-CHAPTER-BOOKS.md.
    Each book is a lesson right after the phonics lesson whose pattern it uses: the lesson here is the engine copy (teach, practice, check);
-   the Round 2 lesson the boy plays is in src/U_G2_READ_BOOKS.html. The books are texts/F/F.G2.01.1-3, F.G2.02.1-3 and F.G2.07.1-3 to F.G2.10.1-3 (three chapters each).
+   the Round 2 lesson the boy plays is in src/U_G2_READ_BOOKS.html. The books are texts/F/F.G2.01.1-3 to F.G2.03.1-3 and F.G2.07.1-3 to F.G2.10.1-3 (three chapters each).
    Every answer below was checked against the exact chapter text. Keep this file under 150 KB. No double slash in this file. */
 (function () {
   var LESSONS = {
@@ -53,6 +53,30 @@
         {q:'Which word has the letters ui?', o:['juice','blue','new']},
         {q:'What was inside the barn?', o:['a new blue wagon','a red tractor','a sack of hay']},
         {q:'Who got the first ride in the wagon?', o:['Pita','Eli','Zeidy']}
+      ]},
+    'READ.LIT.L03.04':{name:'Book: The Bear on the Stairs',
+      teach:[
+        {q:'In pear, what do the letters ear say?', o:['air','eer','ar'], how:'Say p-ear. The ear in pear says air.'},
+        {q:'In chair and stared, which letters say air?', o:['air and are','ch and st','ir and ed'], how:'Say each word slowly. Listen for air.'},
+        {q:'Good readers picture the page. What do you picture for chapter 1?', o:['a dark house with a sound on the stairs','a sunny beach','a busy shul'], how:'Read a page, then close your eyes. What do you see?'}
+      ],
+      practice:[
+        {t:'sort', q:'Which team says air in the word?', bins:[{id:'air',label:'air'},{id:'are',label:'are'},{id:'ear',label:'ear'}], items:[{label:'chair',bin:'air'},{label:'stairs',bin:'air'},{label:'stared',bin:'are'},{label:'care',bin:'are'},{label:'bear',bin:'ear'},{label:'pear',bin:'ear'}], h:'Look for the letters that say air.'},
+        {t:'pairs', q:'Match each word from the book to what it means.', pairs:[['stairs','steps that go up from one floor to the next'],['giant','very, very big'],['slippers','soft shoes you wear in the house']], h:'Think back to the book.'},
+        {t:'order', q:'Put the story in order.', tiles:['Eli hears a creak on the stairs.','A big brown shape comes up.','Shmuli grabs something for the bear.','Abba clicks on the light.'], h:'What happened first? What happened last?'},
+        {t:'spotall', q:'Tap every word that has air, are or ear.', cells:[{label:'chair',ok:true},{label:'stared',ok:true},{label:'bear',ok:true},{label:'Hop',ok:false},{label:'door',ok:false},{label:'pear',ok:true}], h:'Look for the air sound in each word.'},
+        {t:'pairs', q:'Who said it in the book?', pairs:[['Eli','A bear on our stairs!'],['Shmuli','Who is there?'],['Abba','This bear is a surprise.']], h:'Think about who was talking.'},
+        {t:'pairs', q:'Match each question to its answer in the book.', pairs:[['Why could Eli not sleep?','Tomorrow was his birthday.'],['What did Abba have on his feet?','slippers'],['Where was Hop at the end?','on top of the bear']], h:'Think back to the book.'}
+      ],
+      check:[
+        {q:'Why could Eli not sleep?', o:['Tomorrow was his birthday.','He was cold.','He was hungry.']},
+        {q:'What did Abba have on his feet?', o:['slippers','boots','sandals']},
+        {t:'sort', q:'Who did this: Eli or Shmuli?', chk:true, bins:[{id:'e',label:'Eli did this'},{id:'s',label:'Shmuli did this'}], items:[{label:'hid behind a chair',bin:'e'},{label:'hugged the bear',bin:'e'},{label:'grabbed Shmuli\'s arm',bin:'e'},{label:'put on his glasses',bin:'s'},{label:'called "Who is there?"',bin:'s'},{label:'gave the pear to the bear',bin:'s'}], h:'Think of each page.'}
+      ],
+      re:[
+        {q:'Which word has the letters are?', o:['stared','chair','bear']},
+        {q:'Who was on the stairs with the giant bear?', o:['Abba','Zeidy','Dov']},
+        {q:'Where was Hop at the end?', o:['on top of the bear','behind a chair','in the pear']}
       ]},
     'READ.LIT.L03.05':{name:'Book: The Backyard Campout',
       teach:[

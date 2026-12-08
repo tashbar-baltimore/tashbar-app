@@ -1,11 +1,11 @@
 <script>
-/* U_G2_READ_BOOKS.html: Grade 2 chapter books "Shmuli in Grade 2", READ.LIT.L03.02, .03 and .05-.08 (Round 2). Built by https://claude.ai/code/session_011aBuQrM6B2ZgAZp9bEKYLB
+/* U_G2_READ_BOOKS.html: Grade 2 chapter books "Shmuli in Grade 2", READ.LIT.L03.02 to .08 (Round 2). Built by https://claude.ai/code/session_011aBuQrM6B2ZgAZp9bEKYLB
    ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here. Plan: docs/core-growth/G2-CHAPTER-BOOKS.md.
    Each book lesson sits right after the phonics lesson whose pattern the book uses (src/CoreDataF.js rows), and follows master prompt 5:
      review (Try it 1, the pattern from the phonics lesson, in real words from the book), I do (a think-aloud on reading a pattern
      word, a think-aloud on picturing a page), we do (chapter 1 opened in the Reader, a "picture the page" sentence
      tap, chapter 2 opened in the Reader), you do (ONE picture task on the real page picture, chapter 3 alone, find the sentence that proves it, then the big
-     moment: put the story's events in order), check (Show me: a different tap kind in the third question). Hooks: .02 riddle, .03 odd one out, .05 you pick,
+     moment: put the story's events in order), check (Show me: a different tap kind in the third question). Hooks: .02 riddle, .03 odd one out, .04 fact, .05 you pick,
      .06 puzzle, .07 challenge, .08 look closely. Captions and alts never name the answer to a check question.
    The engine copy (teach, practice, check) is in src/CoreDataFH6.html. The cover and page pictures g2-<slug>-*.webp are ordered
    (docs/art-orders/QUEUE.md, G2-BOOKS-1..); until they arrive in art/ the opening shows the emoji.
@@ -126,6 +126,30 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   });
 
   /* .05 The Backyard Campout: silent e in long words (builds on READ.PHON.L03.06 Silent E in Long Words). Checked against F.G2.07.1-3. Hook: you pick. */
+  book('READ.LIT.L03.04', {
+    slug: 'bear', pic: '🧸', texts: ['F.G2.03.1', 'F.G2.03.2', 'F.G2.03.3'], hookKind: 'fact',
+    today: 'I can read a book with air, are and ear',
+    bridge: 'READ.LV.L03.06',
+    why: 'You can read a whole book yourself now, with the air words you know.',
+    coverAlt: 'Two boys in pajamas peek around a door at a big furry brown shape on the dim stairs', coverCap: 'The Bear on the Stairs',
+    hookT: 'A real bear sleeps through the whole winter.', hookQ: 'Where does a real bear sleep?', hookO: ['in a cave', 'in a crib', 'on the stairs'],
+    hookPay: 'In a *cave*! But in this book, a bear is on the stairs.',
+    l0t: 'I see *ear* in bear. Ear says air. I blend: b, ear. Bear!', l0w: ['b', 'ear'], l0hi: 1,
+    l1t: 'I read: "Eli sat up in bed." I stop. I *picture* a boy, wide awake.', l1pic: 'c1p2', l1alt: 'A boy sits up in bed at night and stares at the bedroom door', l1cap: 'Picture page 2',
+    t1page: 3, t1: ev(['Eli tiptoed to Shmuli\'s bed.', 'He gave him a shake.', '"Shmuli! Wake up!"'], 0, 'Eli does not want to make noise. Which sentence shows it?', 'how Eli moves'),
+    t2: look('bear', 'c1p1', 'A boy lies awake in bed at night with a pear by his bed', 'Chapter 1, page 1', ['It was late.', 'Eli was in bed.', 'Tomorrow was his birthday!', 'A pear sat by his bed for a snack.'], 2, 'A picture shows one moment. Which sentence can it not show?', 'what a picture can not show'),
+    l3t: 'Who is on the stairs?',
+    reviewStory: 'Remember the stairs? Build this sentence with air, are and ear words.',
+    dictEx: 'Like this: "p-ear" is pear.',
+    dictHear: 'Eli stared at the bear on the stairs.', dictW: ['Eli', 'stared', 'at', 'the', 'bear', 'on', 'the', 'stairs.'], dictExtra: ['stard', 'bar'],
+    proofQ: 'What did Abba say he had to do? Find the sentence.', proof: 'I had to hide it', proofLook: 'what Abba had to do',
+    proofHow: 'Find the page where the light goes on. What does Abba say he had to do?',
+    tlPic: 'c2p4', tlAlt: 'A boy hides behind an armchair on a dark landing while another boy stands very still', tlCap: 'On the landing',
+    tlQ: 'Put the book in order. Start with the sound.',
+    tlStart: 'A sound in the night', tlEnd: 'The night ends',
+    tl: [['Eli hears a creak on the stairs.'], ['A big brown shape comes up.', 1, 'The boys peek out.'], ['Shmuli grabs something for the bear.', 2, 'He is scared but kind.'], ['Abba clicks on the light.', 3, 'Now they can see.']],
+    done: 'You read a whole *chapter* book with air, are and ear! You pictured it and proved it.'
+  });
   book('READ.LIT.L03.05', {
     slug: 'camp', pic: '⛺', texts: ['F.G2.07.1', 'F.G2.07.2', 'F.G2.07.3'], hookKind: 'wouldyou',
     today: 'I can read a book with silent e words',
@@ -149,6 +173,14 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     tlStart: 'Dov asks about a campout', tlEnd: 'The campout night ends',
     tl: [['Dov asks the boys to a campout.'], ['The tent falls down, flop!', 1, 'It happens while they set up.'], ['Hop thumps to wake Shmuli.', 2, 'It is still dark.'], ['The boys watch the sun come up.', 3, 'It is early morning.']],
     done: 'You read a whole *chapter* book with silent e words! You told the story in order.'
+  });
+  HOW('READ.LIT.L03.04', {
+    'Why could Eli not sleep?': 'Think of the first page. What was tomorrow?\nLike this: "Dani could not sleep. Tomorrow was a trip." The trip is the reason.',
+    'Which word has the letters are?': 'Look at each word. Find a, r, e in a row.\nLike this: "care" has are.',
+    'Who was on the stairs with the giant bear?': 'Think of chapter 3. Who clicked on the light?\nLike this: "Dad flipped the switch." Dad was at the switch.',
+    'Where was Hop at the end?': 'Think of the picture on page 3. Where did Hop sit?\nLike this: "The cat sat on the box." The cat was on the box.',
+    'What did Abba have on his feet?': 'Think of chapter 3. Look at what Abba wore.\nLike this: "Dani had on red socks." Red socks were on his feet.',
+    'Who did this: Eli or Shmuli?': 'Think of each page. Who did it, Eli or Shmuli? Put it in a box.\nLike this: "Dov hid in the box." Put it under Dov.'
   });
   HOW('READ.LIT.L03.05', {
     'What went wrong with the tent?': 'Think of chapter 2. What did the tent do?\nLike this: "The kite fell down. Then it fell again." The kite fell more than once.',
