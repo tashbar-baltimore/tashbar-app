@@ -3,7 +3,7 @@
    src/GameCase.js). Two weeks before Pesach the tzedakah box of Lanternford is gone. Reb Tzvi, the young editor of the Lanternford Herald,
    reads every note, sign and letter in town, and every mistake a boy finds in one is a clue. Seven chapters, seven places: Market Street, the
    Post Office, the Herald, Town Hall, the Print Shop, the Records Room, the Lantern Bridge. He edits, never writes: tap the mistake or Clean
-   (spot), build the fixed word from blocks (type), pick the right fix or the right word (fix, pick), tap every word that needs a capital or, in Q1, the first and last word he says (multi).
+   (spot), build the fixed word from blocks (type), pick the right fix or the right word (fix, pick), tap every word that needs a capital or, in Q1, the first and last word he says (multi), or tap a formal letter's parts in order (order, F1's seal).
    A miss never breaks the story: the right word rings, the fixed line and WHY show for 2 seconds, and that document comes back soon.
    THE WORLD here is a calm placeholder drawn in code (the case board: one pin lights for every clue) until the game kit's 3D world (row G-KIT,
    Look A) is on main; nothing downloaded, no people, no words in the picture. No double slash in this file (HtmlService rule). */
@@ -21,6 +21,7 @@
   function answer(lv, d) {
     var k = d[0], at;
     if (k === 'pick') return String(d[2]);
+    if (k === 'order') return parts(d).join(', ');
     if (k === 'multi') return diffs(d[1], d[2]).join(',');
     at = diffAt(d[1], d[2]); if (at == null) return '';
     if (k === 'spot') return at < 0 ? 'ok' : String(at);
@@ -28,6 +29,7 @@
     if (k === 'fix') return words(d[2])[at];
     return '';
   }
+  function parts(d) { return String(d[2]).split('|'); }
   function whyOf(d) { return String(d[0] === 'fix' || d[0] === 'pick' ? d[4] : d[3]); }
 
   /* ---------- the document on the card ---------- */
@@ -39,6 +41,7 @@
   function show(it) { var o = show0(it); o.tag = review(it) + o.tag; return o; }
   function show0(it) {
     var d = it.d, k = d[0], lv = it.lv;
+    if (k === 'order') return { text: d[1], tag: 'Tap the parts in order', say: d[1] + ' Tap the parts of the letter in order.' };
     if (k === 'spot') return { text: d[1], tag: 'Tap the mistake, or Clean', say: d[1] + '. Tap the mistake. No mistake? Tap Clean.' };
     if (k === 'multi' && lv === 'Q1') return { text: d[1], tag: 'Tap his first word and his last word, then Check', say: d[1] + '. Where do his words start and end? Tap both.' };
     if (k === 'multi') return { text: d[1], tag: 'Tap every word that needs a capital, then Check', say: d[1] + '. Tap every word that needs a capital.' };
@@ -50,8 +53,10 @@
     var ask = lv === 'Q1' && d[2] !== 'Yes' && d[2] !== 'No' ? 'Who is talking?' : ASK[lv] || 'Pick one';
     return { html: esc(d[1]) + '<br>{in}', long: true, tag: ask, say: d[1] + ' ' + ask };
   }
-  function inputFor(it) { var k = it.d[0]; return k === 'spot' ? 'spot' : k === 'multi' ? 'multi' : k === 'type' ? 'blocks' : 'choices'; }
+  function inputFor(it) { var k = it.d[0]; return k === 'spot' ? 'spot' : k === 'multi' ? 'multi' : k === 'order' ? 'order' : k === 'type' ? 'blocks' : 'choices'; }
   function spot(it) { return words(it.d[1]); }
+  /* the seal: the letter's parts, never shown in their right order */
+  function order(it) { var p = parts(it.d), o = shuffle(p); if (o.join('|') === p.join('|')) o.push(o.shift()); return o; }
   function choices(it) { var d = it.d; return shuffle(d[0] === 'fix' ? [answer(it.lv, d)].concat(d[3].split('|')) : [String(d[2])].concat(String(d[3]).split('|'))); }
   var FILL = 'abcdeghilmnorstuy';
   function blocks(it) {
@@ -60,10 +65,11 @@
     var extra = shuffle(FILL.split('').filter(function (c) { return u.indexOf(c) < 0 && u.indexOf(c.toUpperCase()) < 0; })).slice(0, Math.max(2, Math.min(4, 12 - u.length)));
     return shuffle(u.concat(extra)).slice(0, 18);
   }
-  function missSay(it) { return it.d[2] && it.d[0] !== 'pick' ? String(it.d[2]) + ' ' + whyOf(it.d) : whyOf(it.d); }
+  function missSay(it) { return it.d[2] && it.d[0] !== 'pick' && it.d[0] !== 'order' ? String(it.d[2]) + ' ' + whyOf(it.d) : whyOf(it.d); }
   function why(it) {
     var d = it.d, k = d[0], fixed = '';
-    if (k === 'multi') { var at2 = diffs(d[1], d[2]); fixed = words(d[2]).map(function (w, i) { return at2.indexOf(i) >= 0 ? '<mark>' + esc(w) + '</mark>' : esc(w); }).join(' '); }
+    if (k === 'order') fixed = parts(d).map(esc).join('<br>');
+    else if (k === 'multi') { var at2 = diffs(d[1], d[2]); fixed = words(d[2]).map(function (w, i) { return at2.indexOf(i) >= 0 ? '<mark>' + esc(w) + '</mark>' : esc(w); }).join(' '); }
     else if (k !== 'pick') { var at = diffAt(d[1], d[2]); fixed = at >= 0 ? marked(d[2], at) : esc(d[2]); }
     return (fixed ? '<div class="tlg-fixed">' + fixed + '</div>' : '') + '<div>' + esc(whyOf(d)) + '</div>';
   }
@@ -86,7 +92,7 @@
     T2: ['Yes, No and Well at the start get a comma after them.', 'So does a name you talk to: Eli, come here.'],
     X1: ['Does the word end in a silent e? Drop it: hope, hoping.', 'Short vowel and one last consonant? Double it: hop, hopping.', 'A y after a consonant turns into i: happy, happier.'],
     E1: ['Find the extra part.', 'Take it out: does the sentence still work?', 'Put a comma before AND after the extra part.'],
-    F1: ['A letter to a rabbi or a council is formal.', 'Formal: Dear, full words, polite.', 'Friendly: Hey, kids, guys, super.'],
+    F1: ['A letter to a rabbi or a council is formal.', 'Formal: Dear, full words, polite.', 'Friendly: Hey, kids, guys, super.', 'Seal it: Dear, the message, Sincerely, the name.'],
     W1: ['Read the sentence.', 'Which words say something it already says?', 'Those words can go.'],
     W2: ['Read the marked words.', 'Find ONE strong word that means all of them.'],
     P1: ['Cut off, or a sudden change: a dash —', 'Words left out, a pause, or a voice that trails off: dots ...'],
@@ -234,18 +240,21 @@
       x.fillStyle = lit ? '#ffd27a' : '#e9e1cf'; x.fillRect(cx - r * 0.6, ly - r * 1.5, r * 1.2, r * 1.5);
       x.fillStyle = '#2c2c30'; x.beginPath(); x.moveTo(cx - r * 0.85, ly - r * 1.5); x.lineTo(cx, ly - r * 2.2); x.lineTo(cx + r * 0.85, ly - r * 1.5); x.fill(); }
   }
-  function makeStage() {
+  /* a new place (chapter) builds its scene while the old one stays on screen; the old one goes only when the new one is ready, so the
+     world never stands empty between chapters (B6) */
+  function makeStage(old) {
     var my = V; if (!my || !window.TLStage) return;
     my.building = true;
     window.TLStage.make(my.el, { mood: (PLACE[my.ch] || PLACE.c1).mood, reduce: my.reduce, flat: my.flat, ground: (PLACE[my.ch] || PLACE.c1).ground }).then(function (S) {
       if (V !== my) { S.destroy(); return; }
+      if (old && old !== S) old.destroy();
       my.S = S; my.built = my.ch; my.building = false;
       if (S.flat) { S.frame = flatFrame; S.start(); return; }
       build(S); S.start();
       if (my.ch !== my.built) rebuild();
     }, function () { if (V === my) my.building = false; });
   }
-  function rebuild() { if (!V || V.building) return; if (V.S) { V.S.destroy(); V.S = null; } makeStage(); }
+  function rebuild() { if (!V || V.building) return; makeStage(V.S); }
   function repaint() { if (V && V.S && V.S.flat) V.S.paint(); }
   var world = {
     mount: function (el, api) { V = { el: el, t: 0, lit: [], need: 20, n: 0, ch: 'c1', reduce: !!api.reduce, flat: !!api.flat }; makeStage(); },
@@ -311,7 +320,7 @@
     story: { lines: ['Two weeks before Pesach, the tzedakah box of Lanternford is gone.', 'Reb Tzvi, editor of the Herald, reads every note and sign in town.', 'Every mistake you find is a clue. Help him solve the case.'],
       say: 'Two weeks before Pesach, the tzedakah box of Lanternford is gone. Reb Tzvi, editor of the Herald, reads every note and sign in town. Every mistake you find is a clue. Help him solve the case.' },
     answer: answer,
-    inputFor: inputFor, spot: spot, blocks: blocks, choices: choices,
+    inputFor: inputFor, spot: spot, blocks: blocks, choices: choices, order: order,
     show: show, missSay: missSay, howTo: howTo, why: why, mapTop: mapTop,
     world: world
   });

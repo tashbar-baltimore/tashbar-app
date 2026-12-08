@@ -127,7 +127,7 @@ async function page(pg) {
               const S = TLGAME.state(), Rr = S.round; m.items++;
               if ((S.say || '').trim()) m.say++;
               /* B4: the target's size */
-              const q = Q('#tlg .tlg-q'), tiles = [...document.querySelectorAll('#tlg .tlg-keys [data-tlg="c"]')];
+              const q = Q('#tlg .tlg-q'), tiles = [...document.querySelectorAll('#tlg .tlg-keys [data-tlg="c"], #tlg .tlg-keys [data-tlg="o"]')];
               const fsz = e => e ? parseFloat(getComputedStyle(e).fontSize) : 0;
               const words = [...document.querySelectorAll('#tlg .tlg-spot .tlk')], blks = [...document.querySelectorAll('#tlg .tlg-blocks [data-tlg="b"]:not([data-b="ok"]):not([data-b="del"])')];   /* spot, multi and blocks inputs (core, G-E4): the words or blocks he taps */
               const world = !!(TLGAME.isWorld && TLGAME.isWorld()), target = world ? Number(TLGAME.targetPx && TLGAME.targetPx()) || 0 : tiles.length ? Math.min(...tiles.map(fsz)) : words.length ? Math.min(...words.map(fsz)) : blks.length ? Math.min(...blks.map(fsz)) : fsz(q); m.px = Math.min(m.px, target);   /* a world-input game (input: 'world') reports the size of the star or lamp he answers */
@@ -137,6 +137,11 @@ async function page(pg) {
               const ta = performance.now();
               if (world) TLGAME.pick(miss ? right + ' (not this one)' : right);
               else if (Rr.multi) { const ids = miss ? [String((Number(right.split(',')[0]) + 1) % Rr.spot.length)] : right.split(','); ids.forEach(i => { const k = Q('#tlg [data-tlg="m"][data-m="' + i + '"]'); if (k) k.click(); }); const okm = Q('#tlg [data-tlg="m"][data-m="ok"]'); if (okm) okm.click(); }
+              else if (Rr.order) {   /* order input (core, G-E5): tap the tiles in the order of the answer (tiles joined by ', '; a tile may hold a comma itself); a miss taps them as they stand */
+                let rest = right; const seq = [];
+                if (!miss) while (rest && seq.length < Rr.order.length) { const i = Rr.order.findIndex((t, j) => seq.indexOf(j) < 0 && (rest === t || rest.startsWith(t + ', '))); if (i < 0) break; seq.push(i); rest = rest.slice(Rr.order[i].length + 2); }
+                (miss ? Rr.order.map((t, i) => i) : seq).forEach(i => { const k = Q('#tlg [data-tlg="o"][data-o="' + i + '"]'); if (k) k.click(); });
+              }
               else if (Rr.spot) { const w0 = miss ? (right === 'ok' ? '0' : 'ok') : right, k = Q('#tlg [data-tlg="s"][data-s="' + w0 + '"]'); if (k) k.click(); }
               else if (Rr.blocks) { if (miss) { const k0 = Q('#tlg [data-tlg="b"][data-b="0"]'); if (k0) k0.click(); } else for (const ch of right) { const k = Q('#tlg [data-tlg="b"][data-b="' + Rr.blocks.indexOf(ch) + '"]'); if (k) k.click(); } const okb2 = Q('#tlg [data-tlg="b"][data-b="ok"]'); if (okb2) okb2.click(); }
               else if (Rr.choices) { let i = Rr.choices.indexOf(right); if (miss) i = Rr.choices.findIndex(c => String(c) !== right); const k = Q('#tlg [data-tlg="c"][data-c="' + i + '"]'); if (k) k.click(); }

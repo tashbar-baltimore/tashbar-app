@@ -50,6 +50,18 @@ function server() {
       if (right == null || right === '') { f(tag + ' has no right answer'); return; }
       const why = d[0] === 'pick' || d[0] === 'fix' ? d[4] : d[3];
       if (!why || why.length < 10) f(tag + ' has no "why" line for a miss');
+      if (d[0] === 'order') {   /* the seal (F1): the parts of a formal letter, given in their right order; he taps them in that order */
+        const parts = String(d[2] || '').split('|');
+        if (l.id !== 'F1') f(tag + ': only F1 seals letters');
+        if (parts.length < 2 || parts.length > 4) f(tag + ': a seal has 2-4 parts (the core order input)');
+        if (new Set(parts).size !== parts.length) f(tag + ': two parts are the same, so the order is not one answer');
+        parts.forEach(x => { if (!x || x.split(' ').length > 12) f(tag + ': every part has 1-12 words'); });
+        if (!/^Dear .+,$/.test(parts[0])) f(tag + ': a formal letter opens with Dear and the name, with a comma');
+        if (!/^(Sincerely|Respectfully),/.test(parts[parts.length - 1]) && !/^(Sincerely|Respectfully),$/.test(parts[parts.length - 2] || '')) f(tag + ': a formal letter closes with Sincerely or Respectfully, then the name');
+        if (parts.slice(1, -1).some(x => /^(Dear|Sincerely|Respectfully)\b/.test(x) && x !== parts[parts.length - 2])) f(tag + ': only one greeting and one closing');
+        if (String(right) !== parts.join(', ')) f(tag + ': wrong key ' + right);
+        return;
+      }
       const docs = d[0] === 'pick' ? [d[1]] : [d[1], d[2]];
       docs.forEach(t => {
         if (t.split(' ').length > 12) f(tag + ': a document has 12 words or fewer');
@@ -165,6 +177,12 @@ async function page(pg) {
           for (const ch of a.split('')) { const i = R.blocks.indexOf(ch); if (i < 0) { bad('blocks: no block for "' + ch + '" in ' + a); return false; } tap('[data-tlg="b"][data-b="' + i + '"]'); }
           return tap('[data-tlg="b"][data-b="ok"]');
         }
+        if (R.input === 'order') {   /* the seal: the parts in their right order (right), or as the tiles stand (never the right order) */
+          const want = String(R.item.d[2]).split('|'), seq = right ? want.map(x => R.order.indexOf(x)) : R.order.map((x, i) => i);
+          if (seq.some(i => i < 0)) { bad('order: a part is missing from the tiles for ' + JSON.stringify(R.item.d)); return false; }
+          if (!right && R.order.join('|') === want.join('|')) bad('order: the tiles must never stand in the right order');
+          seq.forEach(i => tap('[data-tlg="o"][data-o="' + i + '"]')); return true;
+        }
         if (R.input === 'choices') { const i = right ? R.choices.indexOf(a) : R.choices.findIndex(c => c !== a); if (right && i < 0) bad('the right tile is missing for ' + JSON.stringify(R.item.d)); return tap('[data-tlg="c"][data-c="' + i + '"]'); }
         bad('unknown input ' + R.input); return false;
       };
@@ -217,6 +235,30 @@ async function page(pg) {
             }
             TLGAME.close(); await sleep(120);
           }
+          /* 3b. the seal (F1, the core's order input): the parts never stand in the right order; a miss shows the letter in order with its why;
+             the right order counts. Played until a seal comes up, so the check never depends on the draw. */
+          TLGAME.open('case', { from: 'test', preview: 'staff' }); await waitFor(() => Q('#tlg [data-tlg="old"][data-lv="F1"]'));
+          tap('[data-tlg="old"][data-lv="F1"]');
+          if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'play'))) bad('preview: F1 did not play');
+          else {
+            let seals = 0, g3 = 0;
+            while (seals < 2 && g3++ < 80) {
+              await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && TLGAME.state().screen === 'play'); R = TLGAME.state().round; if (!R) break;
+              if (R.input !== 'order') { give(R, true); await sleep(120); continue; }
+              const tiles = [...document.querySelectorAll('#tlg [data-tlg="o"]:not([data-o="del"])')].map(b => b.innerText.trim());
+              if (tiles.length !== R.order.length || tiles.length < 2 || tiles.length > 4) bad('the seal shows its ' + R.order.length + ' parts as tiles (got ' + tiles.length + ')');
+              if (!/in order/i.test((Q('#tlg .tlg-tag') || {}).textContent || '')) bad('the seal asks him to tap the parts in order');
+              const n0 = R.answers.length; give(R, seals === 1); seals++;
+              if (seals === 1) {
+                await waitFor(() => Q('#tlg .tlg-why div'), 1500);
+                const wy = (Q('#tlg .tlg-why') || {}).innerText || '';
+                if (!/^Dear /.test(wy.trim()) || !/(Sincerely|Respectfully)/.test(wy) || !/name/.test(wy)) bad('a missed seal shows the letter in order and its why (got "' + wy.replace(/\s+/g, ' ').slice(0, 120) + '")');
+                await sleep(2300);
+              } else { await sleep(150); if (!R.answers[n0] || !R.answers[n0].ok) bad('a seal in the right order did not count (' + JSON.stringify(R.item.d).slice(0, 100) + ')'); else out.kinds.order = 1; }
+            }
+            if (seals < 2) bad('F1 never dealt a seal in 80 documents');
+          }
+          TLGAME.close(); await sleep(120);
           /* 4. the story moment (gate 3): chapter 1's test, won, pins Reb Tzvi's clue on the end card */
           TLGAME.open('case', { from: 'test', preview: 'staff' }); await waitFor(() => Q('#tlg [data-tlg="boss"][data-ch="c1"]'));
           if (!tap('[data-tlg="boss"][data-ch="c1"]') || !(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'play'))) bad('preview: the chapter 1 test did not play');

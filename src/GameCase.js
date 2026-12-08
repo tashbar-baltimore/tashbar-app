@@ -506,7 +506,7 @@ var GCF_BANK = {
     ['pick', 'Reb Ephraim, our gabbai, keeps the keys.', 'our gabbai', 'Reb Ephraim|keeps the keys', 'Take out our gabbai and the sentence still works: it is the extra part.']
   ],
   /* F1 Formal Voice (LANG.USE.L07.01): a letter to the Rav or the town council uses formal words; a note to a friend may be friendly. He swaps
-     the one friendly word that does not fit a formal letter, or stamps a line formal or friendly. He never writes a sentence of his own. */
+     the one friendly word that does not fit a formal letter, stamps a line formal or friendly, or seals a letter (its parts in order). He never writes a sentence of his own. */
   F1: [
     ['spot', 'Hey Rabbi Gold,', 'Dear Rabbi Gold,', 'A formal letter opens with Dear, not Hey.'],
     ['spot', 'We are super grateful for your help.', 'We are very grateful for your help.', 'Super is a friendly word. A formal letter says very.'],
@@ -529,7 +529,14 @@ var GCF_BANK = {
     ['pick', 'The council will meet on Tuesday at noon.', 'Formal', 'Friendly', 'Plain, polite, exact: formal.'],
     ['pick', "You won't believe this, but the box is back!", 'Friendly', 'Formal', "You won't believe this: a friendly note."],
     ['pick', 'We respectfully ask the council for its help.', 'Formal', 'Friendly', 'Respectfully ask: formal.'],
-    ['pick', "Thanks so much, you're the best!", 'Friendly', 'Formal', "Thanks so much, you're the best: a friendly note."]
+    ['pick', "Thanks so much, you're the best!", 'Friendly', 'Formal', "Thanks so much, you're the best: a friendly note."],
+    /* the seal: he taps the parts of a formal letter in order (greeting, message, closing, name); the parts are given, he never writes one */
+    ['order', 'Seal the letter to the Rav.', 'Dear Rabbi Gold,|We respectfully ask for the storeroom key.|Sincerely,|Reb Tzvi', 'Dear and the name come first. Then the message, then Sincerely, and the name last.'],
+    ['order', 'Seal the letter to the council.', 'Dear members of the council,|We request a meeting on Tuesday.|Respectfully,|Reb Tzvi', 'Dear and the name come first. Then the message, then Respectfully, and the name last.'],
+    ['order', 'Seal the letter to the clerk.', 'Dear Mr. Weiss,|Please send us the records from last year.|Sincerely, Reb Tzvi', 'Dear and the name come first. Then the message. Sincerely and the name close it.'],
+    ['order', 'Seal the letter to the principal.', 'Dear Rabbi Adler,|Our class would like to visit the Herald.|Sincerely,|Avi and Dov', 'Dear and the name come first. Then the message, then Sincerely, and the names last.'],
+    ['order', 'Seal the letter to the gabbai.', 'Dear Reb Ephraim,|We thank you for keeping the box safe.|Respectfully, the town council', 'Dear and the name come first. Then the message. Respectfully and the name close it.'],
+    ['order', 'Seal the letter to the printer.', 'Dear Mr. Katz,|We received your bill on Monday.|Sincerely,|Reb Tzvi', 'Dear and the name come first. Then the message, then Sincerely, and the name last.']
   ],
   /* W1 Cut the Clutter, the wasted word (LANG.USE.L08.01): pick the word or words that say nothing new (the rest of the sentence already says
      it). Only sentences where exactly one part can go. */
@@ -641,6 +648,8 @@ function gcfAnswer_(d) {
   if (!d || !d.length) return null;
   var k = d[0], at;
   if (k === 'pick') return d[1] == null ? null : String(d[2]);
+  /* order (the seal in F1): the parts in their right order, joined as the core's order input sends them */
+  if (k === 'order') { var parts = String(d[2] == null ? '' : d[2]).split('|'); return parts.length >= 2 && parts.length <= 4 && parts.every(function (x) { return x; }) ? parts.join(', ') : null; }
   if (k === 'multi') {
     var x = gcfWords_(d[1]), y = gcfWords_(d[2]), at2 = [];
     if (x.length !== y.length) return null;
