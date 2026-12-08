@@ -228,8 +228,31 @@ const SHOT = {
     for (let i = 0; i < n; i++) y[i] *= Math.min(1, i / (0.2 * SR)) * (0.6 + 0.4 * Math.sin(TAU * 7 * i / SR)) * Math.min(1, (n - i) / (0.3 * SR)); add(st, y, 0, 1.4, 0);
     add(st, tom(NOTE('A1'), { decay: 0.35 }), 1.55, 0.9, 0); add(st, stoneMono(2), 1.55, 0.4, 0.2); }, { room: 0.85, wet: 0.3 }); },
   /* a soft miss (never "wrong"): a gentle low two-note, a breath down */
-  'game-sfx-soft-miss': () => { seed = 131; return render(1.0, st => { add(st, mallet(NOTE('A3'), { dur: 0.6, decay: 0.25, modes: [[1, 1, 1], [3.0, 0.15, 3]] }), 0, 0.35, -0.1); add(st, mallet(NOTE('F#3'), { dur: 0.7, decay: 0.3, modes: [[1, 1, 1], [3.0, 0.15, 3]] }), 0.12, 0.35, 0.1); }, { room: 0.6, wet: 0.15 }); }
+  'game-sfx-soft-miss': () => { seed = 131; return render(1.0, st => { add(st, mallet(NOTE('A3'), { dur: 0.6, decay: 0.25, modes: [[1, 1, 1], [3.0, 0.15, 3]] }), 0, 0.35, -0.1); add(st, mallet(NOTE('F#3'), { dur: 0.7, decay: 0.3, modes: [[1, 1, 1], [3.0, 0.15, 3]] }), 0.12, 0.35, 0.1); }, { room: 0.6, wet: 0.15 }); },
+  /* ---- world sounds the game designs ask for (ART AND SOUND seat, 2026-12-08) ---- */
+  /* a lever is thrown (The Switch Yard): a short iron clack and a latch click */
+  'game-sfx-lever': () => { seed = 137; return render(0.7, st => { add(st, clank(NOTE('E3'), 0.06), 0, 0.8, -0.1); add(st, clank(NOTE('B4'), 0.025), 0.09, 0.45, 0.15); }, { room: 0.55, wet: 0.12 }); },
+  /* wheels over rail joints (a car rolls in): four soft clicks, in two pairs */
+  'game-sfx-rails': () => { seed = 139; return render(1.3, st => { [0, 0.11, 0.55, 0.66].forEach((t, k) => add(st, clank(NOTE('A3') + (k % 2) * 2, 0.02), t, 0.5 - k * 0.06, -0.4 + k * 0.25)); }, { room: 0.6, wet: 0.15 }); },
+  /* a car couples onto the train: a heavy clank and a short spark fizz */
+  'game-sfx-couple': () => { seed = 149; return render(1.1, st => { add(st, clank(NOTE('C3'), 0.12), 0, 1, 0); add(st, tom(NOTE('C2'), { decay: 0.08 }), 0, 0.5, 0);
+    const n = Math.ceil(0.35 * SR), y = highpass(noise(n), 4000); for (let i = 0; i < n; i++) { const t = i / SR; y[i] *= (0.5 + 0.5 * rnd()) * Math.exp(-t / 0.09); } add(st, onepole(y, 0.6), 0.02, 0.22, 0.3); }, { room: 0.6, wet: 0.14 }); },
+  /* a harbour horn from the shore (The Harbour Pilot, 10 in a row): warm and low, never loud or scary */
+  'game-sfx-horn': () => { seed = 151; return render(2.6, st => { add(st, horn(NOTE('D3'), 1.4), 0, 0.5, -0.1); add(st, horn(NOTE('A3'), 1.4), 0.02, 0.3, 0.1); }, { room: 0.88, wet: 0.35 }); },
+  /* skis carve through a gate (Snowline): a quick snowy swoosh, left to right */
+  'game-sfx-carve': () => { seed = 157; return render(1.0, st => { const n = Math.ceil(0.55 * SR), y = bandpass(noise(n), i => 1200 + 2600 * Math.sin(Math.PI * i / n), 1.4);
+    for (let i = 0; i < n; i++) { const t = i / n; y[i] *= Math.pow(Math.sin(Math.PI * t), 1.4) * (0.8 + 0.2 * rnd()); }
+    for (let i = 0; i < n; i++) { st[0][i] += y[i] * 0.7 * (1 - i / n); st[1][i] += y[i] * 0.7 * (i / n); } }, { room: 0.5, wet: 0.1 }); },
+  /* a page or a note turns over (The Case Files: a clue is found) */
+  'game-sfx-page': () => { seed = 163; return render(0.6, st => { const n = Math.ceil(0.3 * SR), y = bandpass(noise(n), i => 2500 + 2000 * i / n, 0.9);
+    for (let i = 0; i < n; i++) { const t = i / n; y[i] *= Math.sin(Math.PI * t) * (0.4 + 0.6 * Math.abs(Math.sin(TAU * 9 * t))); } add(st, y, 0, 0.6, 0.1); }, { room: 0.4, wet: 0.08 }); },
+  /* a brass click (a telescope or a dial settles on a target: The Star Chart) */
+  'game-sfx-click': () => { seed = 167; return render(0.5, st => { add(st, clank(NOTE('E5'), 0.015), 0, 0.5, 0); add(st, mallet(NOTE('B6'), { dur: 0.3, decay: 0.08, modes: [[1, 1, 1], [2.7, 0.3, 2]] }), 0.005, 0.12, 0); }, { room: 0.5, wet: 0.12 }); }
 };
+/* a metal clank: a noisy strike and a few inharmonic rings (lever, rails, couplings) */
+function clank(m, decay) { const n = Math.ceil(0.4 * SR), y = new Float32Array(n), nz = bandpass(noise(n), mtof(m) * 3, 1.2); const f = mtof(m), modes = [[1, 1], [2.41, 0.5], [3.93, 0.3], [5.6, 0.15]];
+  for (let i = 0; i < n; i++) { const t = i / SR; let s = 0; for (const [r, g] of modes) s += g * Math.sin(TAU * f * r * t); y[i] = (0.6 * s * Math.exp(-t / (decay * 2.5)) + 0.8 * nz[i] * Math.exp(-t / decay)) * Math.min(1, t / 0.001); }
+  return y; }
 function stoneMono(up) { const n = Math.ceil(0.5 * SR), y = new Float32Array(n), nz = lowpass(noise(n), 2500); const f0 = mtof(NOTE('D2') + up);
   let ph = 0; for (let i = 0; i < n; i++) { const t = i / SR; ph += f0 * (1 + 0.8 * Math.exp(-t / 0.02)) / SR; y[i] = 0.9 * Math.sin(TAU * ph) * Math.exp(-t / 0.09) + 0.5 * nz[i] * Math.exp(-t / 0.012); }
   const ring = mallet(NOTE('D5') + up, { dur: 0.5, decay: 0.12, modes: [[1, 1, 1], [2.4, 0.3, 2]] }); for (let i = 0; i < ring.length && i < n; i++) y[i] += 0.12 * ring[i]; return y; }

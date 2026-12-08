@@ -132,7 +132,9 @@ async function page(pg) {
         /* 1. Done -> ONE card, the kit's two buttons, the server's amount */
         await finishCard(mathL5);
         out.cards = offerCards(); const card = Q('#bt-pop');
-        if (out.cards !== 1) bad('finishing a lesson must show exactly one offer card (got ' + out.cards + ')');
+        if (out.cards !== 1) { const b = document.body.classList, I = TLBT.info || {};   /* why not: what the offer code checks (young, calm, busy, where, his offers) */
+          const why = { view: A.view, grade: A.st && A.st.grade, k1: !!(window.K1O && K1O.on && K1O.on()), body: ['k1-home', 'tl-quiet', 'tlk-dark', 'tl-solemn', 'yc-lock', 'tm-on'].filter(c => b.contains(c)), busy: ['#pf-cf', '#cun'].filter(q => Q(q)), open: !!TLBT.open, last: TLBT.last, info: { sid: I.sid, on: I.on, amounts: I.amounts }, offers: (TLBT.offers ? TLBT.offers(mathL5, null) : []).map(o => o.key), calls: calls.slice(-6) };
+          bad('finishing a lesson must show exactly one offer card (got ' + out.cards + '; ' + JSON.stringify(why).slice(0, 400) + ')'); }
         if (card) { const btns = [...card.querySelectorAll('button')], mains = card.querySelectorAll('.tlk-main'), quiets = card.querySelectorAll('.tlk-quiet');
           out.text = card.innerText.replace(/\s+/g, ' ');
           if (btns.length !== 2 || mains.length !== 1 || quiets.length !== 1 || btns.some(b => !b.classList.contains('tlk'))) bad('the card has exactly the kit\'s two buttons (got ' + btns.map(b => b.className + ':' + b.textContent).join(' | ') + ')');
