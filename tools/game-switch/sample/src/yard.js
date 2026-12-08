@@ -14,7 +14,7 @@
   ];
   var TRACKS = ['Noun', 'Verb'], COL = { Noun: '#2f6fd0', Verb: '#e0662f' };
   var WHY = { Noun: 'names a person, place or thing. It is a noun.', Verb: 'tells what someone does. It is a verb.' };
-  var GOAL = 8;
+  var GOAL = 8, FONT = "'Trebuchet MS', system-ui, sans-serif";
   var $ = function (s) { return document.querySelector(s); };
   var reduce = false; try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   function lit(s) { var m = /\*([^*]+)\*/.exec(s); return m ? m[1] : ''; }
@@ -72,7 +72,7 @@
     var sig = new T.Group(); sig.position.set(SW.x - 1.6, 0, SW.z - 1.3); scene.add(sig);
     var pole = S.mesh(new T.CylinderGeometry(0.09, 0.11, 3.2, 10), 'slate', 1, 2); pole.position.y = 1.6; sig.add(pole);
     var head = S.box(0.6, 0.9, 0.4, 'slate', 1); head.position.y = 3.3; sig.add(head);
-    var lampMat = new T.MeshStandardMaterial({ color: '#ffd27a', emissive: '#ffb02e', emissiveIntensity: 1.2, roughness: 0.4 });
+    var lampMat = S.mat('plaster', 1, 1, { tint: '#ffd27a', rough: 0.4 }); lampMat.emissive.set('#ffb02e'); lampMat.emissiveIntensity = 1.2;
     var lamp = new T.Mesh(new T.SphereGeometry(0.17, 16, 10), lampMat); lamp.position.set(0, 3.4, 0.22); sig.add(lamp);
 
     /* the buffer stops and the lever stands, one per track, each with its name plate in its own colour */
@@ -87,9 +87,9 @@
       var base = S.box(0.5, 0.35, 0.5, 'slate', 1); base.position.y = 0.17; lev.add(base);
       var arm = new T.Group(); arm.position.y = 0.35; lev.add(arm);
       var rod = S.mesh(new T.CylinderGeometry(0.05, 0.05, 1.3, 8), 'brass', 1, 1, { metal: 0.6, rough: 0.35 }); rod.position.y = 0.65; arm.add(rod);
-      var knob = new T.Mesh(new T.SphereGeometry(0.13, 12, 8), new T.MeshStandardMaterial({ color: COL[k], roughness: 0.5 })); knob.position.y = 1.32; arm.add(knob);
+      var knob = new T.Mesh(new T.SphereGeometry(0.13, 12, 8), S.mat('plaster', 1, 1, { tint: COL[k], rough: 0.5 })); knob.position.y = 1.32; arm.add(knob);
       arm.rotation.x = -0.5;
-      var pl = S.plate(k, { w: tall ? 2.3 : 2.0, h: tall ? 0.95 : 0.8, ink: COL[k], tex: 'plaster', glow: 0.7 }); pl.position.set(0, 1.75, 0.05); g.add(pl);
+      var pl = S.plate(k, { w: tall ? 2.3 : 2.0, h: tall ? 0.95 : 0.8, ink: COL[k], tex: 'plaster', glow: 0.7, font: FONT }); pl.position.set(0, 1.75, 0.05); g.add(pl);
       LEVER[k] = { g: g, arm: arm, plate: pl, stripe: stripe };
     });
 
@@ -120,7 +120,7 @@
     fx.strokeStyle = '#3a2a14'; for (var h = 0; h < 12; h++) { var an = h / 12 * Math.PI * 2; fx.lineWidth = h % 3 ? 5 : 10; fx.beginPath(); fx.moveTo(128 + Math.sin(an) * 96, 128 - Math.cos(an) * 96); fx.lineTo(128 + Math.sin(an) * 116, 128 - Math.cos(an) * 116); fx.stroke(); }
     var ft = new T.CanvasTexture(fc); ft.colorSpace = T.SRGBColorSpace;
     var face = new T.Mesh(new T.CircleGeometry(1.42, 40), new T.MeshStandardMaterial({ map: ft, emissive: '#fff4d8', emissiveMap: ft, emissiveIntensity: 0.35, roughness: 0.7 })); face.position.z = 0.02; clock.add(face);
-    var handMat = new T.MeshStandardMaterial({ color: '#2a1c0c', roughness: 0.6 });
+    var handMat = S.mat('slate', 1, 1, { tint: '#2a1c0c', rough: 0.6 });
     var hH = new T.Mesh(new T.BoxGeometry(0.12, 0.8, 0.05), handMat); hH.geometry.translate(0, 0.36, 0); hH.position.z = 0.06; clock.add(hH);
     var hM = new T.Mesh(new T.BoxGeometry(0.08, 1.15, 0.05), handMat); hM.geometry.translate(0, 0.52, 0); hM.position.z = 0.08; clock.add(hM);
     hH.rotation.z = -Math.PI * 2 * (7 / 12); hM.rotation.z = -Math.PI * 2 * (50 / 60);
@@ -159,7 +159,7 @@
       var wg = new T.Group(); wg.position.x = 5.6 - si * 2.35; TRAIN.add(wg);
       var deck = S.box(2.05, 0.28, 1.45, 'wood', 1); deck.position.y = 0.72; wg.add(deck);
       [-0.7, 0.7].forEach(function (x) { [-0.62, 0.62].forEach(function (z) { var w = new T.Mesh(wheelGeo, wheelMat); w.scale.set(0.75, 1, 0.75); w.rotation.x = Math.PI / 2; w.position.set(x, 0.38, z); wg.add(w); wheels.push(w); }); });
-      var band = new T.Mesh(new T.BoxGeometry(2.07, 0.12, 1.47), new T.MeshStandardMaterial({ color: '#8a7a62', roughness: 0.8 })); band.position.y = 0.9; wg.add(band);
+      var band = new T.Mesh(new T.BoxGeometry(2.07, 0.12, 1.47), S.mat('plaster', 1, 1, { tint: '#8a7a62', rough: 0.8 })); band.position.y = 0.9; wg.add(band);
       SLOTS.push({ g: wg, band: band, full: false });
     }
 
@@ -172,7 +172,7 @@
       [-0.75, 0.75].forEach(function (x) { [-0.6, 0.6].forEach(function (z) { var w = new T.Mesh(wheelGeo, wheelMat); w.scale.set(0.75, 1, 0.75); w.rotation.x = Math.PI / 2; w.position.set(x, 0.36, z); g.add(w); }); });
       var holder = new T.Group(); holder.position.y = 1.78; g.add(holder);   /* the word stands on the roof and always turns to the boy */
       var pw = tall ? 3.4 : 3.5, ph = tall ? 1.4 : 1.4;
-      var pl = S.plate(word, { w: pw, h: ph, tex: 'plaster', glow: 0.8 }); pl.position.y = ph / 2 + 0.05; holder.add(pl);
+      var pl = S.plate(word, { w: pw, h: ph, tex: 'plaster', glow: 0.8, font: FONT }); pl.position.y = ph / 2 + 0.05; holder.add(pl);
       g.userData = { holder: holder, plate: pl, word: word };
       scene.add(g); return g;
     }
@@ -269,7 +269,7 @@
       var from = c.car.position.clone(), fromR = c.car.rotation.y, to = new T.Vector3(), sc0 = 1;
       slot.g.getWorldPosition(to); to.y = 0.85;
       tween(reduce ? 0.2 : 0.5, function (t) { var e = ease(t); c.car.position.set(from.x + (to.x - from.x) * e, from.y + (to.y - from.y) * e + Math.sin(Math.PI * t) * 3.2, from.z + (to.z - from.z) * e); c.car.rotation.y = fromR * (1 - e); c.car.scale.setScalar(sc0 - 0.12 * e); }, function () {
-        TRAIN.attach(c.car); slot.full = true; slot.band.material.color.set(COL[k]); slot.band.material.emissive = new T.Color(COL[k]); slot.band.material.emissiveIntensity = 0.35;
+        TRAIN.attach(c.car); slot.full = true; slot.band.material.color.set(COL[k]); slot.band.material.emissive.set(COL[k]); slot.band.material.emissiveIntensity = 0.35;
         for (var i = 0; i < 6; i++) puff(new T.Vector3(to.x + (Math.random() - 0.5) * 1.6, 1.0, to.z + 0.8), '#fff7e6', 0.5, 0.8, 0.8);
         TLK.sfx && TLK.sfx('place');
         c.car.userData.holder.visible = true;
@@ -279,14 +279,14 @@
 
     var leaving = false, departed = false;
     function leave() {
-      if (leaving) return; leaving = true; levers(false); card('The morning train is full!', 'It leaves on time. Next: the Market Line.');
+      if (leaving) return; leaving = true; $('#levers').hidden = true; card('The morning train is full!', 'It leaves on time. Next: the Market Line.');
       TLVoice.say('The morning train is full. It leaves on time!', { q: true });
       TLK.sfx && TLK.sfx('done');
       whistle();
       var x0 = TRAIN.position.x;
       setTimeout(function () { tween(4.5, function (t) { TRAIN.position.x = x0 + 40 * easeIn(t); wheels.forEach(function (w) { w.rotation.y = -TRAIN.position.x * 2.2; }); if (Math.random() < 0.4) puff(new T.Vector3(TRAIN.position.x + 9.6 + 1.8, 3.3, -8.4), '#f4f1ea', 0.8, 2.0, 2.4); }, function () {
         departed = true; LOG.secs = +((performance.now() - t0) / 1000).toFixed(1); LOG.best = best;
-        $('#end').hidden = false; $('#end').innerHTML = '<h2>On time!</h2><p>' + GOAL + ' cars on the morning train.<br>' + (GOAL - 0) + ' right' + (LOG.misses ? ', ' + LOG.misses + ' fixed on the way' : '') + '.</p>' + TLK.main('Next train', 'id="again"');
+        $('#top').hidden = true; $('#levers').hidden = true; $('#end').hidden = false; $('#end').innerHTML = '<h2>On time!</h2><p>' + GOAL + ' cars on the morning train.</p>' + TLK.main('Next train', 'id="again"');
         $('#again').onclick = function () { location.reload(); };
       }); }, 900);
     }
