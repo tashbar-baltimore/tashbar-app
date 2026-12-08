@@ -1,0 +1,23 @@
+id: F.G2.05.2
+title: Making Robo-Hop
+grade: 2
+kind: chapter
+book: The Robot Rabbit
+chapter: 2
+topic: Shmuli in Grade 2
+source: original
+pic: g2-robot-cover.webp
+---
+[pic: g2-robot-c2p1.webp]
+They got a basket and two paper cups. They got a tin can and some tape. Dov made a plan on paper.
+===
+[pic: g2-robot-c2p2.webp]
+The tin can was the body. The cups were the long rabbit ears. One cup was brown, just like Hop's ear. They made a pink nose.
+===
+[pic: g2-robot-c2p3.webp]
+Dov put a red button on his back. "Press it, and he will hop," he said. The boys began to grin.
+===
+[pic: g2-robot-c2p4.webp]
+"He needs a name," said Shmuli. "Robo-Hop!" said Dov. They set him in the basket. Hop hid behind the basket. No one saw him.
+--- words
+ears: the parts of the head you hear with
