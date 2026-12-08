@@ -178,7 +178,7 @@
     [-34, -20, -6, 8, 22, 34].forEach(function (x, i) { var t = S.box(4.4, 9 + (i % 3) * 2, 4.4, 'stone', 3); t.position.set(x, (9 + (i % 3) * 2) / 2, 0); cw.add(t); });
     [[-12, 4.5], [14, 5.5]].forEach(function (p) { var dm = S.mesh(new T.SphereGeometry(p[1], 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), 'brass', 2, 1); dm.position.set(p[0], 5, -6); cw.add(dm); });
     /* the Stone Gate: two piers that grow one course stone per right load, the lintel at the end */
-    var gate = new T.Group(); gate.position.set(0, 0, -7); sc.add(gate);
+    var gate = new T.Group(); gate.position.set(0, 0, -5.5); sc.add(gate);
     var CH = 0.42, piers = [];
     for (var i = 0; i < NEED; i++) { var side = i % 2 ? 1 : -1, row = Math.floor(i / 2), st = S.box(1.9, CH - 0.03, 1.6, 'stone', 1.2); st.position.set(side * 2.1, CH / 2 + row * CH, 0); st.visible = false; gate.add(st); piers.push(st); }
     var lintel = S.box(6.2, 0.8, 1.7, 'stone', 1.6); lintel.position.set(0, 10 * CH + 0.4, 0); lintel.visible = false; gate.add(lintel);
@@ -213,7 +213,8 @@
     }
     function frame(dt, t) {
       var aspect = S.camera.aspect || 1.6, far = aspect < 1 ? 15 : 10.5;
-      S.camera.position.set(0, aspect < 1 ? 4.6 : 3.4, far); S.camera.lookAt(0, aspect < 1 ? 2.4 : 1.9, -2.5);
+      var cx = aspect < 1 ? 0 : 3.2;   /* wide screens: the question card sits top left and the pegs right, so the gate and wagon are framed in the open lower middle */
+      S.camera.position.set(cx, aspect < 1 ? 4.6 : 3.0, far); S.camera.lookAt(cx, aspect < 1 ? 2.4 : 2.6, -2.5);
       if (V.lift) { var p = Math.min(1, (t - V.lift.t) / (V.reduce ? 0.05 : 0.7)); load.position.y = 0.83 + p * p * 4.5; load.position.z = -p * 6;
         if (p >= 1) { V.lift = null; load.position.set(0, 0.83, 0); lay(V.b.h, V.b.t, V.b.o); } }
       if (V.drop) { var q = Math.min(1, (t - V.drop.t) / (V.reduce ? 0.05 : 0.45)), s0 = piers[V.drop.i]; if (s0) { s0.visible = true; s0.position.y = CH / 2 + Math.floor(V.drop.i / 2) * CH + (1 - q) * (1 - q) * 1.6; } if (q >= 1) V.drop = null; }
@@ -229,12 +230,14 @@
   }
   function flatFrame(x, w, h) {   /* no 3D or reduce motion: the gate's courses and the wagon's load painted flat */
     var S = V.S, pat = function (id) { try { return x.createPattern(S.tex(id), 'repeat'); } catch (e) { return '#c9a76e'; } };
-    var gx = w / 2, base = h * 0.6, ch = Math.max(8, h * 0.03), sw = Math.max(40, w * 0.07);
+    var gx = w > h ? w * 0.42 : w / 2, base = h * 0.6, ch = Math.max(8, h * 0.03), sw = Math.max(40, w * 0.07);
     x.fillStyle = pat('stone');
     for (var i = 0; i < Math.min(V.laid, NEED); i++) { var side = i % 2 ? 1 : -1, row = Math.floor(i / 2); x.fillRect(gx + side * sw * 1.15 - sw / 2, base - (row + 1) * ch, sw, ch - 2); }
     if (V.laid >= NEED) x.fillRect(gx - sw * 1.75, base - 11 * ch, sw * 3.5, ch * 1.4);
-    var cell = Math.max(2, Math.min(5, w / 260)), bx = w * 0.18, by = h * 0.86, b = V.b, k, j;
-    x.fillStyle = pat('wood'); x.fillRect(bx - 10, by, w * 0.64, cell * 3);
+    var cell = Math.max(2, Math.min(5, w / 260)), bx = w > h ? w * 0.1 : w * 0.18, ww = w > h ? w * 0.48 : w * 0.64, by = h * 0.86, b = V.b, k, j;
+    x.fillStyle = pat('wood'); x.fillRect(bx - 10, by, ww, cell * 4);
+    x.fillStyle = '#5a3a1e'; [bx + ww * 0.1, bx + ww * 0.85].forEach(function (cx) { x.beginPath(); x.arc(cx, by + cell * 6, Math.max(10, cell * 5), 0, Math.PI * 2); x.fill(); });   /* the wagon's wheels */
+    x.strokeStyle = 'rgba(60,40,20,.55)'; x.lineWidth = 2; for (var r = 0; r < Math.min(V.laid, NEED); r++) { var sd = r % 2 ? 1 : -1; x.strokeRect(gx + sd * sw * 1.15 - sw / 2, base - (Math.floor(r / 2) + 1) * ch, sw, ch - 2); }   /* each course stone outlined */
     x.fillStyle = '#e7c27d';
     for (k = 0; k < b.h; k++) x.fillRect(bx + k * (cell * 11), by - cell * 10, cell * 10 - 1, cell * 10 - 1);
     var tx = bx + b.h * cell * 11 + cell * 3; for (k = 0; k < b.t; k++) x.fillRect(tx + k * cell * 2, by - cell * 10, cell - 0.5, cell * 10 - 1);
