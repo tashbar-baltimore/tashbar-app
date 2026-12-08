@@ -32,11 +32,10 @@ try{ if(!document.getElementById('g2r-css')){ const s=document.createElement('st
 .g2rov .g2rbar{display:flex;justify-content:flex-end;padding:6px 10px;background:#FFF6D8}
 .g2rov .g2rx{border:0;border-radius:14px;padding:10px 18px;font:inherit;font-weight:900;font-size:18px;background:#1F2A44;color:#fff;cursor:pointer;min-height:48px}
 .g2rov iframe{flex:1;width:100%;border:0;background:#E8F6FF}`; document.head.appendChild(s); } }catch(e){}
-const _find=window.tlFindLevelCard;
-window.tlFindLevelCard=function(st){ let h=''; try{ h=_find?_find(st):''; }catch(e){}
+(window.TL_SUBJECT||Object)(function(st){ let h='';
   try{ me(); if(st&&A.view==='hub'&&on(st)){ const d=doneMap(st), n=Object.keys(d).length;
     h+='<section class="g2rcard" data-g2rcard="1"><span class="ki" aria-hidden="true">📰</span><span class="kt"><b>2nd Grade Reading</b><small>12 lessons: vowel teams, bossy R, long words, stories, and reading to learn.'+(n?' You finished '+n+' of 12.':'')+'</small></span><button type="button" data-g2r="open">Play</button></section>'; } }catch(e){}
-  return h; };
+  return h; });
 function open(id){ close(true); const st=A&&A.st; const ov=document.createElement('div'); ov.className='g2rov'; ov.id='g2rov';
   ov.innerHTML='<div class="g2rbar"><button class="g2rx" type="button" data-g2r="close" aria-label="Close 2nd Grade Reading">✕ Done</button></div><iframe title="2nd Grade Reading" sandbox="allow-scripts" allow="autoplay"></iframe>';
   document.body.appendChild(ov);

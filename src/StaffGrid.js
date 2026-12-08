@@ -11,7 +11,6 @@ function sgRoute_(e) {
   var p = (e && e.parameter) || {};
   if (p.canteen === '1' || p.so === '1') return null;                 /* canteen kiosk and daily sign-off: unchanged */
   if (p.pl === '1' && p.check === '1') return null;                   /* a boy's placement check: unchanged */
-  if (p.ms === '1' && p.staff === '1' && p.old === '1') return null;  /* old teacher page, only for checking written work */
   if (p.sg === '1') return sgPage_();
   if (p.pp === '1' && typeof ppPage_ === 'function') return ppPage_();   /* Access.js: the parent portal */
   if (p.cp === '1' && typeof cpPage_ === 'function') return cpPage_();   /* Access.js: Curriculum Preview (staff) */

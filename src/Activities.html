@@ -200,7 +200,7 @@ window.tlScrub=scrubText;
 function scrubDom(root){ try{ if(!root) return; const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); let n, k=0; while((n=w.nextNode())&&k<4000){ k++; const v=n.nodeValue, x=scrubText(v); if(x!==v){ n.nodeValue=x; TL_AK.scrubbed=(TL_AK.scrubbed||0)+1; } } }catch(e){} }
 function scrubPlay(){ if(A.view!=='play') return; document.querySelectorAll('.play .qcard, .play .passage, .overlay .ocard').forEach(scrubDom); }
 const _rd=render; render=function(){ const r=_rd.apply(this,arguments); try{ scrubPlay(); }catch(e){} return r; };
-try{ new MutationObserver(()=>{ if(A.view==='play'&&!TL_AK._mq){ TL_AK._mq=1; requestAnimationFrame(()=>{ TL_AK._mq=0; scrubPlay(); }); } }).observe(document.getElementById('app')||document.body,{childList:true,subtree:true,characterData:true}); }catch(e){}
+try{ const fn=()=>{ if(A.view==='play'&&!TL_AK._mq){ TL_AK._mq=1; requestAnimationFrame(()=>{ TL_AK._mq=0; scrubPlay(); }); } }; if(window.TL_WATCH) TL_WATCH(fn); }catch(e){}   /* the one page watcher (SignOutBar.html) */
 /* ---------- taps ---------- */
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-ak]'); if(!b||!A.play||A.view!=='play') return; e.preventDefault(); e.stopPropagation();
   const p=A.play, it=p.items[p.i], s=S(), a=b.dataset.ak; if(p.fb&&(p.fb.ok||it.phase==='check')) return;

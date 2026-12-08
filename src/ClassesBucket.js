@@ -278,7 +278,7 @@ function ycGamesFor_() {
    one he has not mastered). The review line opens the Quick review of his due old lessons (MasteryReview.html's schedule, st.mr). */
 /* GAMES (HoS 2026-12-02, docs/GAME-PLAN.md section 0: "when we talk about independent study, when we talk about what a kid needs to do every
    day, and this is going to be part of the plan"): the standard list also has the math facts game, The Sky Bridges ({t:'game', k:'sky'}),
-   every day until he has built every bridge (src/GameCore.js gcBucketLine_: done = one round today; left out for K-1 and when all are mastered or placed). */
+   every day until he has built every bridge (src/GameCore.js gcBucketLine_: done = one round today; left out for K-1; once every level is done it comes back for one short review round when he has played none in 7 days). */
 YC.AUTO = { core: [{ t: 'subj', k: 'MATH' }, { t: 'game', k: 'sky' }, { t: 'subj', k: 'READ' }, { t: 'subj', k: 'LANG' }, { t: 'review' }],
   addons: [{ t: 'subj', k: 'SCI' }, { t: 'subj', k: 'SOC' }, { t: 'subj', k: 'COMP' }] };
 YC.REVIEW = 'MR.REVIEW';   /* the review line's id: ClassMode.html starts the Quick review for it */
@@ -326,7 +326,8 @@ function ycMasteredToday_(sid, day) {
 function ycReviewDue_(sid, date) {
   var st = {}; try { msStateRowOf_(sid).forEach(function (r) { if (String(r[0]) === sid) st = JSON.parse(r[1]) || {}; }); } catch (e) { return 0; }
   var M = st.mr || {}, p = String(date || '').split('-').map(Number), t = p.length === 3 ? Math.floor(Date.UTC(p[0], p[1] - 1, p[2]) / 864e5) : 0;
-  return Object.keys(M).filter(function (id) { return !/^(SIM|TCH)/.test(id) && Array.isArray(M[id]) && Number(M[id][1]) <= t; }).length;
+  var G = {}; try { Object.keys(GC_GAMES).forEach(function (k) { Object.keys(GC_GAMES[k].masters || {}).forEach(function (id) { G[id] = 1; }); }); } catch (e) {}   /* a skill a game keeps strong is reviewed in the game (master prompt 1.4) */
+  return Object.keys(M).filter(function (id) { return !/^(SIM|TCH)/.test(id) && !G[id] && Array.isArray(M[id]) && Number(M[id][1]) <= t; }).length;
 }
 function ycMasteredEver_(sid) { var st = {}; try { msStateRowOf_(sid).forEach(function (r) { if (String(r[0]) === sid) st = JSON.parse(r[1]) || {}; }); } catch (e) {} try { return sgMastered_(st) || {}; } catch (e) { return {}; } }
 /* his bucket today, resolved: which lesson each line opens, what is done; null = no bucket / nothing he can do */
