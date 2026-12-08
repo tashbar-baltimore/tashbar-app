@@ -324,7 +324,7 @@
     if (he) ws = ws.slice().reverse();
     ws.forEach(function (L) { var mw = maxW / 1.08, w0 = boxW(L.text, P, L.he); L.wrap = false;   /* review 19: a lit lamp grows 8%, so it is fitted at that size */
       if (small() && !L.he && w0 > mw * 0.62 && L.text.indexOf(' ') > 0) { var sp = split2(L.text); L.wrap = true; w0 = Math.max(boxW(sp[0], P, 0), boxW(sp[1], P, 0)); }   /* review 19: a long step wraps onto two lines on a phone instead of running off the screen */
-      L.lh = Math.max(20, Math.min(P, P * mw / w0)); var w = Math.max(w0 * L.lh / P, 56); if (cur.length && (cw + gap + w > maxW || cur.length >= (small() ? 3 : 5) || L.wrap)) { rows.push(cur); cur = []; cw = 0; } cur.push([L, w]); cw += (cur.length > 1 ? gap : 0) + w; });
+      L.lh = Math.max(20, Math.min(P, P * mw / w0)); var w = Math.max(w0 * L.lh / P, 56); L.bw = w; L.bh = L.lh * 1.5 * (L.wrap ? 172 / 96 : 1); if (cur.length && (cw + gap + w > maxW || cur.length >= (small() ? 3 : 5) || L.wrap)) { rows.push(cur); cur = []; cw = 0; } cur.push([L, w]); cw += (cur.length > 1 ? gap : 0) + w; });
     if (cur.length) rows.push(cur); var out = [], sp0 = small() ? 30 : 44, a0 = 24;
     rows.forEach(function (row, r) { var tot = row.reduce(function (a, q) { return a + q[1]; }, 0) + gap * (row.length - 1), x = -tot / 2, alt = a0;
       a0 -= (Math.max.apply(null, row.map(function (q) { return q[0].lh * 1.5 * (q[0].wrap ? 172 / 96 : 1); })) * 1.08 + sp0) / ppd;
@@ -377,13 +377,13 @@
     tg.forEach(function (t) {
       if (t.kind === 'fam') { var F = FAM[t.id]; t.stars.forEach(function (x) { pts.push(BY[x]); }); boxes.push([F.az, nameAlt(F), boxW(skyName(t.id), P), P * 1.5, 0]); }
       else if (t.kind === 'star') { var s0 = BY[t.id]; pts.push(s0); if (!V.hideNames) boxes.push([s0.az, s0.alt, boxW(s0.t, P), P * 1.5, labelBelow(s0) ? P * 1.2 : -P * 1.2]); }
-      else { pts.push(t); var L = (V.lampList || []).filter(function (q) { return q.id === t.id; })[0]; if (L) boxes.push([L.az, L.alt, boxW(L.text, L.lh || P, L.he) + (small() ? 16 : 120), (L.lh || P) * 1.5, (L.lh || P) * 1.1]); } });   /* review 6: lamps keep well clear of the screen's edges */
+      else { pts.push(t); var L = (V.lampList || []).filter(function (q) { return q.id === t.id; })[0]; if (L) boxes.push([L.az, L.alt, (L.bw || boxW(L.text, L.lh || P, L.he)) * 1.08 + (small() ? 16 : 120), (L.bh || (L.lh || P) * 1.5) * 1.08, (L.lh || P) * 1.1 + ((L.bh || 0) - (L.lh || P) * 1.5) / 2]); } });   /* review 6: lamps keep well clear of the screen's edges */
     if (!pts.length) return;
-    var L0 = pts.map(function (q) { return [q.az, q.alt, 40, 40, 0]; }).concat(boxes), F0 = fitAll(L0); if (!F0.fit) F0 = fitAll(L0, 47);   /* when it cannot fit in 70 degrees, up to 94 (the camera check corrects the stretch) */
+    var L0 = pts.map(function (q) { return [q.az, q.alt, 48, 48, 0]; }).concat(boxes), F0 = fitAll(L0); if (!F0.fit) F0 = fitAll(L0, 47);   /* when it cannot fit in 70 degrees, up to 94 (the camera check corrects the stretch) */
     var k = F0.k, cz = F0.cz, ca = F0.ca, R = freeRect();
     var fov = Math.max(10, Math.min(110, 2 * Math.atan((innerHeight / 2) / (k * 180 / Math.PI)) * 180 / Math.PI));
     V.goal = { az: cz, alt: ca, fov: fov, cx: (R.x0 + R.x1) / 2, cy: (R.y0 + R.y1) / 2 };
-    if (V.S && !V.S.flat && V.S.camera && V.T) refine(pts.map(function (q) { return [q.az, q.alt, 40, 40, 0]; }).concat(boxes), R, k);
+    if (V.S && !V.S.flat && V.S.camera && V.T) refine(pts.map(function (q) { return [q.az, q.alt, 48, 48, 0]; }).concat(boxes), R, k);
   }
   /* the 3D camera has perspective: check the fit with a copy of the real camera and correct the zoom and the middle (a few steps) */
   function refine(list, R, k) {
