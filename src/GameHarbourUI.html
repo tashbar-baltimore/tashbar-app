@@ -183,6 +183,8 @@
   function W3(sketch) {
     var Z = null, on = null;   /* Z: the 3D state; on: 'stage' | 'sketch' */
     function lockY(i) { return i * RISE; }
+    function gable(S, w, h, d, id) { var T = S.THREE, sh = new T.Shape(); sh.moveTo(-w / 2, 0); sh.lineTo(w / 2, 0); sh.lineTo(0, h); sh.closePath();   /* a pitched roof, its ridge front to back */
+      var g = new T.ExtrudeGeometry(sh, { depth: d, bevelEnabled: false }); g.translate(0, 0, -d / 2); return S.mesh(g, id, 0.5, 0.5); }
     function build(S) {
       var T = S.THREE, sc = S.scene, i, n = Math.max(8, Math.min(24, (Z.need || 20) + 3));
       S.ground('water', 500, 14).position.y = SEA;
@@ -191,15 +193,19 @@
         var y0 = lockY(i) - DEPTH, z0 = -i * LOCK;
         [-1, 1].forEach(function (sd) {   /* the two walls of the lock, capped in stone, with the quay beyond */
           var wh = DEPTH + 0.9 + (y0 - SEA) + 0.2, wall = S.box(1.4, wh, LOCK, 'granite', 2); wall.position.set(sd * (WIDE / 2 + 0.7), lockY(i) + 0.9 - wh / 2, z0); sc.add(wall);
-          var cap = S.box(1.6, 0.18, LOCK, 'slate', 1.5); cap.position.set(sd * (WIDE / 2 + 0.7), lockY(i) + 0.99, z0); sc.add(cap);
+          var cap = S.box(1.6, 0.18, LOCK, 'granite', 0.7); cap.position.set(sd * (WIDE / 2 + 0.7), lockY(i) + 0.99, z0); sc.add(cap);
           [-LOCK / 4, LOCK / 4].forEach(function (dz) {   /* a lantern on a brass post, two to a wall */
             var post = S.box(0.12, 1.1, 0.12, 'brass', 1); post.position.set(sd * (WIDE / 2 + 1.2), lockY(i) + 1.63, z0 + dz); sc.add(post);
-            var lamp = new T.Mesh(new T.BoxGeometry(0.34, 0.4, 0.34), Z.glow || (Z.glow = new T.MeshStandardMaterial({ color: 0xffe2a0, emissive: 0xffb84a, emissiveIntensity: 0.9 })));
-            lamp.position.set(sd * (WIDE / 2 + 1.2), lockY(i) + 2.38, z0 + dz); sc.add(lamp);
-            var hat = S.mesh(new T.ConeGeometry(0.3, 0.25, 4), 'slate', 1, 1); hat.rotation.y = Math.PI / 4; hat.position.set(sd * (WIDE / 2 + 1.2), lockY(i) + 2.7, z0 + dz); sc.add(hat); });
+            var lx = sd * (WIDE / 2 + 1.2), ly = lockY(i) + 2.38, lamp = new T.Mesh(new T.BoxGeometry(0.24, 0.32, 0.24), Z.glow || (Z.glow = new T.MeshStandardMaterial({ color: 0xffe2a0, emissive: 0xffb84a, emissiveIntensity: 0.9 })));
+            lamp.position.set(lx, ly, z0 + dz); sc.add(lamp);
+            var iron = Z.iron || (Z.iron = new T.MeshStandardMaterial({ color: 0x1f2226, roughness: 0.45, metalness: 0.6 }));   /* an iron frame round the glass */
+            [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (q) { var bar = new T.Mesh(new T.BoxGeometry(0.04, 0.4, 0.04), iron); bar.position.set(lx + q[0] * 0.15, ly, z0 + dz + q[1] * 0.15); sc.add(bar); });
+            var base = new T.Mesh(new T.BoxGeometry(0.36, 0.05, 0.36), iron); base.position.set(lx, ly - 0.21, z0 + dz); sc.add(base);
+            var hat = new T.Mesh(new T.ConeGeometry(0.28, 0.24, 4), Z.iron); hat.rotation.y = Math.PI / 4; hat.position.set(sd * (WIDE / 2 + 1.2), lockY(i) + 2.7, z0 + dz); sc.add(hat); });
           var quay = S.box(9, wh, LOCK, 'granite', 3); quay.position.set(sd * (WIDE / 2 + 1.4 + 4.5), lockY(i) + 0.85 - wh / 2, z0); sc.add(quay);
           if (i % 2 === 0) { var hx = sd * (WIDE / 2 + 7.5), house = S.box(4.2, 3.6, 5, i % 4 ? 'plaster' : 'brick', 1.5); house.position.set(hx, lockY(i) + 0.9 + 1.8, z0 - 1); sc.add(house);
-            var roof = S.mesh(new T.ConeGeometry(3.6, 2, 4), 'roof', 2, 1.5); roof.rotation.y = Math.PI / 4; roof.scale.set(1, 1, 1.25); roof.position.set(hx, lockY(i) + 0.9 + 3.6 + 1, z0 - 1); sc.add(roof);
+            var roof = gable(S, 4.9, 1.8, 5.6, 'roof'); roof.position.set(hx, lockY(i) + 0.9 + 3.6, z0 - 1); sc.add(roof);
+            [-1.2, 1.2].forEach(function (wz) { var win = new T.Mesh(new T.PlaneGeometry(0.8, 1.0), Z.pane || (Z.pane = new T.MeshStandardMaterial({ color: 0x3a4f66, emissive: 0xffb860, emissiveIntensity: 0.35, roughness: 0.3 }))); win.position.set(hx - sd * 2.11, lockY(i) + 0.9 + 2.5, z0 - 1 + wz); win.rotation.y = -sd * Math.PI / 2; sc.add(win); });   /* two lit windows facing the lock */
             var door = S.box(0.9, 1.7, 0.08, 'wood', 1); door.position.set(hx - sd * 2.11, lockY(i) + 0.9 + 0.85, z0 - 1); door.rotation.y = Math.PI / 2; sc.add(door); }
         });
         var floor = S.box(WIDE, 0.3, LOCK, 'sand', 3); floor.position.set(0, y0 - 0.15, z0); sc.add(floor);
@@ -214,11 +220,20 @@
       [5, 10].forEach(function (b) { var mk = S.box(0.7, 0.05, 0.1, 'brass', 0.5); mk.position.set(0.3, b * DEPTH / 10, 0.04); Z.gauge.add(mk); });
       Z.mark = new T.Mesh(new T.ConeGeometry(0.16, 0.36, 3), new T.MeshStandardMaterial({ color: 0xffc83d, emissive: 0x8a5a00, emissiveIntensity: 0.4 })); Z.mark.rotation.z = Math.PI / 2; Z.mark.position.set(0.68, 0, 0.05); Z.gauge.add(Z.mark); sc.add(Z.gauge);   /* a gold arrow at his level */
       /* the boat: a plank hull with a pointed bow, a plaster cabin with a tile roof, and the crates for the shul */
-      Z.boat = new T.Group(); var hull = S.box(1.7, 0.8, 3.4, 'wood', 1.2); hull.position.y = 0.2; Z.boat.add(hull);
-      var bow = S.mesh(new T.ConeGeometry(0.85, 1.3, 4), 'wood', 1, 1); bow.rotation.x = -Math.PI / 2; bow.rotation.y = Math.PI / 4; bow.scale.set(1, 1, 0.6); bow.position.set(0, 0.3, -2.3); Z.boat.add(bow);
-      var cab = S.box(1.2, 0.9, 1.2, 'plaster', 1); cab.position.set(0, 1.05, 0.9); Z.boat.add(cab);
-      var cr = S.mesh(new T.ConeGeometry(1.0, 0.5, 4), 'roof', 1, 1); cr.rotation.y = Math.PI / 4; cr.position.set(0, 1.75, 0.9); Z.boat.add(cr);
-      [[-0.35, -0.6], [0.35, -0.5], [0, -1.2]].forEach(function (c, k) { var crate = S.box(0.55, 0.5, 0.55, 'wood', 0.8); crate.position.set(c[0], 0.85 + (k === 2 ? 0 : 0), c[1]); Z.boat.add(crate); });
+      Z.boat = new T.Group();   /* a wooden canal launch: pointed hull with a red stripe, a wheelhouse with windows and a pitched roof, a funnel, the shul's crates forward, the pilot at the stern */
+      var hs = new T.Shape(); hs.moveTo(-0.85, -1.7); hs.lineTo(0.85, -1.7); hs.lineTo(0.85, 0.9); hs.quadraticCurveTo(0.85, 1.9, 0, 2.6); hs.quadraticCurveTo(-0.85, 1.9, -0.85, 0.9); hs.closePath();
+      var hg = new T.ExtrudeGeometry(hs, { depth: 0.8, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.05, bevelSegments: 2 }); hg.rotateX(-Math.PI / 2);
+      var hull = S.mesh(hg, 'wood', 0.6, 0.6); hull.position.y = -0.2; Z.boat.add(hull);
+      var sg = new T.ExtrudeGeometry(hs, { depth: 0.14, bevelEnabled: false }); sg.rotateX(-Math.PI / 2); var stripe = new T.Mesh(sg, new T.MeshStandardMaterial({ color: 0xb23a2a, roughness: 0.6 })); stripe.scale.set(1.04, 1, 1.03); stripe.position.y = 0.38; Z.boat.add(stripe);
+      var cab = S.box(1.1, 0.9, 1.0, 'plaster', 1); cab.position.set(0, 1.05, 0.9); Z.boat.add(cab);
+      var glass = new T.MeshStandardMaterial({ color: 0x2f4256, roughness: 0.2, metalness: 0.3 });
+      [[0, 1.15, 0.39, 0, 0.8, 0.4], [0.56, 1.15, 0.9, Math.PI / 2, 0.6, 0.4], [-0.56, 1.15, 0.9, -Math.PI / 2, 0.6, 0.4]].forEach(function (w) { var pn = new T.Mesh(new T.PlaneGeometry(w[4], w[5]), glass); pn.position.set(w[0], w[1], w[2]); pn.rotation.y = w[3] + (w[3] ? 0 : Math.PI); Z.boat.add(pn); });
+      var cr = gable(S, 1.4, 0.45, 1.3, 'roof'); cr.position.set(0, 1.5, 0.9); Z.boat.add(cr);
+      var fun = new T.Mesh(new T.CylinderGeometry(0.13, 0.16, 0.8, 16), new T.MeshStandardMaterial({ color: 0x23262b, roughness: 0.5 })); fun.position.set(0.3, 2.0, 1.15); Z.boat.add(fun);
+      var band = new T.Mesh(new T.CylinderGeometry(0.135, 0.135, 0.12, 16), new T.MeshStandardMaterial({ color: 0xc8a24a, metalness: 0.6, roughness: 0.35 })); band.position.set(0.3, 2.25, 1.15); Z.boat.add(band);
+      [[-0.33, -0.5], [0.33, -0.5], [-0.33, -1.15], [0.33, -1.15]].forEach(function (c) { var crate = S.box(0.6, 0.55, 0.6, 'wood', 0.8); crate.position.set(c[0], 0.9, c[1]); Z.boat.add(crate); });
+      var top = S.box(0.6, 0.5, 0.6, 'wood', 0.8); top.position.set(0, 1.42, -0.82); Z.boat.add(top);
+      var pic = new Image(); pic.onload = function () { if (!Z || !Z.boat) return; var boy = S.cutout(pic, 1.15); boy.position.set(-0.45, 0.62, 1.6); Z.boat.add(boy); }; pic.src = '/pics/game-boy-flat.webp';   /* the pilot: the player himself */
       sc.add(Z.boat);
       Z.level = 0; Z.want = 0.15; Z.lock = 0; Z.boatZ = 0; Z.boatY = lockY(0) - DEPTH + 0.15 * DEPTH; Z.open = 0;
       S.onFrame(function (dt, t) {
