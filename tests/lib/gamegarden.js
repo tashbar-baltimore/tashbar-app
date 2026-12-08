@@ -68,6 +68,124 @@ function uiText() {   /* the page's text functions, read in node (src/GameGarden
   return { T, reg: T && { missSay: it => T.why(it.d, it.pick), howTo: it => T.howTo(it.d), order: it => T.order(it.d), skills: [] } };
 }
 
+/* CHAPTER 1 (A1, A3-A10): written at gate 2 and NOT registered (GG1_ in src/GameGarden.js). The same checks as a live level:
+   (a) every answer re-derived by a second, independent function (below, its own facts: hours of the day, the moon's lit part, the sky's
+   brightness, heights, grain sizes, seed weights, where food grows, which metals a magnet pulls); (b) the lesson's own right answers;
+   (c) 2-9 named targets, exactly one right; (d) every practice and check item mapped (or excused by id), every `from` real;
+   (g) SET 3-5 notches never starting on the answer, order tiles never already right and at most 4 to tap; (h) Kodesh words and no
+   Divine Name; and none of these levels is registered yet. */
+const LESSON1 = { A1: 'SCI.SKY.L03.01', A3: 'SCI.SKY.L03.03', A4: 'SCI.SKY.L03.04', A5: 'SCI.LAND.L03.01', A6: 'SCI.LAND.L03.02', A7: 'SCI.PLANT.L03.01', A8: 'SCI.PLANT.L03.02', A9: 'SCI.PLANT.L03.03', A10: 'SCI.MATT.L03.01' };
+const HOUR = { sunrise: 6, 'early morning': 7, morning: 7.5, Shacharis: 7, 'the sun comes up': 6, 'we say Modeh Ani': 6.5, midday: 12, noon: 12, lunchtime: 12.5, Mincha: 15, sunset: 18, evening: 18.3, 'the sun goes down': 18, 'we daven Maariv': 20, Maariv: 20 };
+const ST_HOUR = { early: 7, am: 9.5, noon: 12, pm: 15, late: 18, set: 20 };
+const lit = day => (1 - Math.cos(2 * Math.PI * (day - 1) / 29.5)) / 2;   /* the moon's lit part on a day of the month */
+function second1(id, d, X) {
+  if (id === 'A1') { const h = HOUR[d.k === 'so' ? d.thing : d.q];
+    if (d.k === 'se') { const near = d.notches.map(n => [n, Math.abs(ST_HOUR[n] - h)]).sort((a, b) => a[1] - b[1]); return near[0][1] <= 1 && near[1][1] > near[0][1] + 0.5 ? near[0][0] : null; }
+    if (d.k === 'pk') return h < 10 ? 'east-low' : h <= 14 ? 'high' : 'west-low';
+    if (d.q === 'me') return h < 12 ? 'M' : 'E'; if (d.q === 'ew') return h < 12 ? 'east' : 'west'; if (d.q === 'lh') return Math.abs(h - 12.2) < 2 ? 'top' : 'low'; }
+  if (id === 'A3') { const DAY = { 'Rosh Chodesh': 1, 'Pesach, 15 Nissan': 15, 'Sukkos, 15 Tishrei': 15, 'the 15th day': 15, 'a thin moon': 2, 'a full moon': 15, 'day 3': 3, 'day 10': 10, 'day 20': 20, 'day 26': 26 }, day = DAY[d.k === 'so' ? d.thing : d.q];
+    const shape = x => x < 0.2 ? 'thin' : x > 0.85 ? 'full' : 'half';
+    if (d.k === 'se' && d.dial === 'moon') return d.notches.filter(n => n === shape(lit(day)))[0];
+    if (d.k === 'se') return d.notches.filter(n => Math.abs(Number(n.slice(1)) - day) < 3)[0];
+    if (d.k === 'pk') return shape(lit(day));
+    if (d.q === 'em') return day <= 7 ? 'early' : 'middle'; if (d.q === 'bs') return lit(day + 1) > lit(day) ? 'bigger' : 'smaller'; }
+  if (id === 'A4') { const SKYB = { sun: 1000, lamp: 50, night: 1 }, STAR = 10;   /* the sky's brightness against a star's: a star shows when the sky is darker and no cloud covers it */
+    const sky = { 'a dark, clear night': 'night', 'Motzaei Shabbos': 'night', 'a sunny afternoon': 'sun', 'a cloudy night': 'night+cloud', 'a dark field': 'night', 'a camp at night': 'night', 'a clear sky after dark': 'night', 'a sunny beach': 'sun', 'a bright noon sky': 'sun',
+      'bright street lamps': 'lamp', 'a cloudy sky': 'night+cloud', 'far from city lights': 'night', 'at noon on a sunny day': 'sun', 'on a cloudy afternoon': 'sun+cloud', 'on a dark, clear night': 'night' };
+    const shows = k => { const s = sky[k]; return !!s && SKYB[s.split('+')[0]] < STAR && s.indexOf('cloud') < 0; };
+    if (d.q === 'cn') return shows(d.thing) ? 'C' : 'N';
+    if (d.q === 'st') return { 'the sun': 'Y', 'the North Star': 'Y', 'the moon': 'X', 'a street lamp': 'X' }[d.thing];
+    if (d.q === 'best') return d.opts.filter(shows)[0]; if (d.q === 'noon-stars') return 'hidden'; if (d.q === 'see-stars') return 'night'; if (d.q === 'see-sun') return 'day'; }
+  if (id === 'A5') { const M = { 'a snowy peak': 1800, 'the snowy top': 1800, 'the high peak': 1700, 'a mountain top': 1500, 'a snowy mountain': 1500, 'a long river': 300, 'a valley': 100, 'the valley': 100, 'the lake by the sea': 5, 'the seashore': 0, 'the river mouth': 0, 'the sea': 0 };
+    if (d.q === 'hl') return M[d.thing] > 1000 ? 'H' : 'Lo'; if (d.q === 'du') return M[d.thing] < 1500 ? 'down' : 'up';
+    if (d.q === 'src') return ['melting snow', 'rain', 'small streams'].indexOf(d.thing) >= 0 ? 'yes' : 'no'; if (d.q === 'ms') return ['a river', 'a waterfall'].indexOf(d.thing) >= 0 ? 'M' : 'S';
+    if (d.q === 'spring') return 'sea'; if (d.q === 'flow') return 'high-low';
+    const hs = d.opts.slice().sort((a, b) => M[b] - M[a]); return d.q === 'start' ? hs[0] : d.q === 'end' ? hs[hs.length - 1] : hs[1]; }
+  if (id === 'A6') { const MM = { 'sandy soil': 0.5, 'beach sand': 0.6, 'dry beach sand': 0.6, 'garden soil': 0.05, 'dark garden soil': 0.05, 'soil with old leaves': 0.05, 'clay soil': 0.001, 'a clay pot base': 0.001, 'hard dry clay': 0.001 };   /* grain size in mm */
+    if (d.k === 'pk') { const s = d.opts.slice().sort((a, b) => MM[b] - MM[a]); return { drains: s[0], grainy: s[0], sandbox: s[0], sticky: s[2], slowest: s[2], pots: s[2], crumbly: s[1], seeds: s[1] }[d.q]; }
+    if (d.q === 'ht') return MM[d.thing] < 0.01 ? 'H' : 'T'; if (d.q === 'gn') return /garden|leaves/.test(d.thing) ? 'G' : 'N';
+    if (d.q === 'clay') return /brick|pot|clay/.test(d.thing) ? 'CY' : 'CN'; if (d.q === 'rich') return /leaves|plants|worms/.test(d.thing) ? 'RY' : 'RN'; }
+  if (id === 'A7') { const G = { 'dandelion fluff': [0.001, 0, 0, 0], 'fluffy seeds': [0.001, 0, 0, 0], 'seeds with wings': [0.1, 0, 0, 0], 'a maple wing': [0.1, 0, 0, 0], 'a tiny light seed': [0.01, 0, 0, 0], 'a burr': [0.5, 1, 0, 0], 'burrs with hooks': [0.5, 1, 0, 0],
+      'seeds in a berry': [0.5, 0, 1, 0], 'a cherry pit': [1, 0, 1, 0], 'a coconut': [1500, 0, 0, 1], 'a big coconut': [1500, 0, 0, 1], 'a heavy acorn': [5, 0, 0, 0] };   /* grams, hooks, inside fruit, floats */
+    const how = s => { const g = G[s]; return g[1] ? 'fur' : g[2] ? 'eaten' : g[3] ? 'water' : g[0] < 0.2 ? 'wind' : 'heavy'; };
+    if (d.k === 'pk') return d.q === 'burr-coat' ? 'stick' : how(d.q);
+    if (d.q === 'wa') return how(d.thing) === 'wind' ? 'W' : 'A'; if (d.q === 'cw') return G[d.thing][0] < 0.2 ? 'CW' : 'CN'; if (d.q === 'fs') return ['a coconut', 'a leaf'].indexOf(d.thing) >= 0 ? 'F' : 'S'; }
+  if (id === 'A8') { const yes = { hn: ['water', 'warm soil', 'sunlight'], need: ['water', 'sunlight', 'soil'], ins: ['a tiny baby plant', 'food for the plant', 'a hard coat'], du: ['the root', 'root hairs'] }, bins = { hn: ['Y', 'N'], need: ['NY', 'NN'], ins: ['IY', 'IN'], du: ['D', 'U'] };
+    if (d.k === 'so') return bins[d.q][yes[d.q].indexOf(d.thing) >= 0 ? 0 : 1];
+    return { 'no-water': 'none', first: 'r', wake: 'ww', 'job-root': 'drink', 'job-stem': 'hold', 'job-leaves': 'catch', 'job-water': 'wake', 'job-sunlight': 'feed', 'job-soil': 'roots' }[d.q]; }
+  if (id === 'A9') { const WOODY = ['an apple', 'a pear', 'an orange', 'a peach', 'a plum', 'cherries', 'grapes'], ROOT = ['a carrot', 'a potato', 'a beet', 'an onion'];   /* branches alive all winter; the part we eat under the soil */
+    if (d.k === 'so') { const t = WOODY.indexOf(d.thing) >= 0; return d.q === 'tg' ? (t ? 'T' : 'G') : (t ? 'E' : 'A'); }
+    if (/^word-/.test(d.q)) return { Etz: 'tree', Adamah: 'ground', Pri: 'fruit' }[d.q.slice(5)];
+    return d.q === 'grapes' ? 'vine' : WOODY.indexOf(d.q) >= 0 ? 'tree' : ROOT.indexOf(d.q) >= 0 ? 'under' : 'ground'; }
+  if (id === 'A10') { const FERRO = /clip|nail|steel|safety pin|fridge|locker|cabinet/;   /* iron and steel things (aluminum foil is not iron) */
+    if (d.q === 'pull') return FERRO.test(d.thing) && !/foil/.test(d.thing) ? 'Y' : 'N';
+    if (d.q === 'pp') return d.thing[0] !== d.thing[d.thing.length - 1] ? 'P' : 'A';
+    if (/^made-/.test(d.q)) return { 'a nail': 'steel', 'a block': 'wood', 'a ball': 'rubber' }[d.q.slice(5)];
+    if (d.q === 'pulls-what') return 'fe'; return d.q[0] !== d.q[d.q.length - 1] ? 'snap' : 'push'; }
+  return undefined;
+}
+/* (b) the lesson's own right answers: sort bins, spotall cells, pairs and check choices, mapped to the game's answer ids */
+const BIN1 = { A1: { p2: { M: 'M', E: 'E' }, p6: { E: 'east', W: 'west' } }, A3: { p3: { E: 'early', M: 'middle' }, p5: { G: 'bigger', S: 'smaller' } }, A4: { p1: { C: 'C', N: 'N' }, p7: { Y: 'Y', N: 'X' } },
+  A5: { p2: { H: 'H', L: 'Lo' }, p7: { M: 'M', S: 'S' } }, A6: { p2: { H: 'H', T: 'T' }, p5: { G: 'G', N: 'N' } }, A7: { p2: { W: 'W', A: 'A' }, p7: { F: 'F', S: 'S' } }, A8: { p2: { Y: 'Y', N: 'N' }, p5: { D: 'D', U: 'U' } },
+  A9: { p1: { T: 'T', G: 'G' }, p7: { E: 'E', A: 'A' } }, A10: { p1: { Y: 'Y', N: 'N' }, p7: { P: 'P', A: 'A' } } };
+const CELL1 = { A1: { p5: ['low', 'top'] }, A4: { p4: ['C', 'N'], p6: ['C', 'N'] }, A5: { p4: ['yes', 'no'], p6: ['down', 'up'] }, A6: { p4: ['CY', 'CN'], p7: ['RY', 'RN'] }, A7: { p5: ['CW', 'CN'] },
+  A8: { p4: ['NY', 'NN'], p6: ['IY', 'IN'] }, A9: { p3: ['T', 'G'], p6: ['G', 'T'] }, A10: { p3: ['Y', 'N'], p6: ['Y', 'N'] } };
+const CELLMAP1 = { A1: { 'at sunrise': 'sunrise', 'at sunset': 'sunset', 'early morning': 'early morning', 'at noon': 'noon', 'at lunchtime': 'lunchtime' }, A4: { 'a dark sky': 'a dark, clear night', 'no clouds': 'a dark, clear night' } };
+/* pairs and check choices: [lesson item, the game question it becomes, the game answer the lesson's right answer means] */
+const PAIR1 = { A1: [['p3', 'morning', 'east-low'], ['p3', 'midday', 'high'], ['p3', 'evening', 'west-low'], ['p7', 'Shacharis', 'early'], ['p7', 'Mincha', 'pm'], ['p7', 'Maariv', 'set'], ['c1', 'sunrise', 'east-low'], ['c2', 'sunset', 'west-low'], ['p4', 'sunrise', 'east-low'], ['p4', 'noon', 'high']],
+  A3: [['p2', 'Pesach, 15 Nissan', 'full'], ['p2', 'Sukkos, 15 Tishrei', 'full'], ['p2', 'Rosh Chodesh', 'thin'], ['c1', 'Rosh Chodesh', 'd1'], ['c2', 'the 15th day', 'full'], ['p7', 'Rosh Chodesh', 'thin']],
+  A4: [['c1', 'noon-stars', 'hidden'], ['c2', 'best', 'on a dark, clear night'], ['p3', 'see-stars', 'night'], ['p3', 'see-sun', 'day'], ['p5', 'noon-stars', 'hidden']],
+  A5: [['p5', 'start', 'a snowy mountain'], ['p5', 'middle', 'a long river'], ['p5', 'end', 'the sea'], ['p3', 'start', 'a snowy mountain'], ['p3', 'end', 'the sea'], ['c1', 'flow', 'high-low'], ['c2', 'end', 'the sea']],
+  A6: [['p1', 'grainy', 'sandy soil'], ['p1', 'sticky', 'clay soil'], ['p1', 'crumbly', 'garden soil'], ['p6', 'pots', 'clay soil'], ['p6', 'sandbox', 'sandy soil'], ['p6', 'seeds', 'garden soil'], ['c1', 'sticky', 'clay soil'], ['c2', 'grainy', 'sandy soil']],
+  A7: [['p1', 'dandelion fluff', 'wind'], ['p1', 'a burr', 'fur'], ['p1', 'a coconut', 'water'], ['p6', 'a burr', 'fur'], ['p6', 'a cherry pit', 'eaten'], ['p6', 'a maple wing', 'wind'], ['c1', 'dandelion fluff', 'wind'], ['c2', 'a burr', 'fur']],
+  A8: [['p3', 'job-root', 'drink'], ['p3', 'job-stem', 'hold'], ['p3', 'job-leaves', 'catch'], ['p7', 'job-water', 'wake'], ['p7', 'job-sunlight', 'feed'], ['p7', 'job-soil', 'roots'], ['c1', 'first', 'r'], ['c2', 'wake', 'ww']],
+  A9: [['p2', 'an apple', 'tree'], ['p2', 'grapes', 'vine'], ['p2', 'a carrot', 'under'], ['p5', 'word-Etz', 'tree'], ['p5', 'word-Adamah', 'ground'], ['p5', 'word-Pri', 'fruit'], ['c1', 'an orange', 'tree'], ['c2', 'a potato', 'under']],
+  A10: [['p2', 'N near S', 'snap'], ['p2', 'N near N', 'push'], ['p2', 'S near S', 'push'], ['p5', 'made-a nail', 'steel'], ['p5', 'made-a block', 'wood'], ['p5', 'made-a ball', 'rubber'], ['c1', 'pulls-what', 'fe'], ['c2', 'N near S', 'snap']] };
+function ch1(rt, ev, f) {
+  const C = ev('(function () { return GG1_.levels.map(function (l) { var it = l.bank(); return { id: l.id, skill: l.skill, items: it, ans: it.map(function (d) { return GG1_.answer(l.id, d); }), tg: it.map(function (d) { return GG1_.targets(l.id, d); }), ord: it.map(function (d) { return d.k === "sq" ? GG1_.order(l.id, d) : null; }), tiles: l.tiles }; }); })()');
+  const reg = ev('GC_GAMES.garden.levels.map(function (l) { return l.id; })');
+  const ladder = ev('(function () { plCore_(); return SCI_K8.map(function (x) { return x[0]; }); })()');
+  let n = 0;
+  C.forEach(l => {
+    if (reg.indexOf(l.id) >= 0) f('ch1 ' + l.id + ' is registered before gate 3 (only A2 may be playable)');
+    if (l.skill !== LESSON1[l.id] || ladder.indexOf(l.skill) < 0) f('ch1 ' + l.id + ': skill ' + l.skill + ' is not its rung');
+    if (l.items.length < 24) f('ch1 ' + l.id + ' has ' + l.items.length + ' items (at least 24)');
+    const seen = {};
+    l.items.forEach((d, i) => { n++; const key = l.id + ' ' + JSON.stringify(d), a = l.ans[i];
+      if (seen[key]) f('ch1 item twice: ' + key); seen[key] = 1;
+      if (a == null || a === '') { f('ch1 no answer: ' + key); return; }
+      if (d.k === 'sq') { const t = l.tiles[d.from[0]], want = t.filter((x, j) => j !== d.fixed).join(', ');
+        if (a !== want) f('(a) ch1 ' + key + ' sequence answer is not the lesson\'s order'); if (l.ord[i].join(', ') === a) f('ch1 ' + key + ': the tiles are laid out already in order'); if (l.ord[i].length > 4) f('ch1 ' + key + ': more than 4 tiles to tap');
+        return; }
+      const b = second1(l.id, d); if (String(b) !== String(a)) f('(a) ch1 ' + key + ': the second function says ' + b + ', answer() ' + a);
+      const tg = l.tg[i], vs = tg.map(t => t.v);
+      if (tg.length < 2 || tg.length > 9) f('(c) ch1 ' + key + ' has ' + tg.length + ' targets'); if (new Set(vs).size !== vs.length) f('(c) ch1 ' + key + ' has two targets the same');
+      if (vs.filter(v => v === a).length !== 1) f('(c) ch1 ' + key + ' does not have exactly one right target'); if (tg.some(t => !t.name)) f('(c) ch1 ' + key + ' has a target with no name');
+      if (d.k === 'se' && (d.notches.length < 3 || d.notches.length > 5 || d.start === a || d.notches.indexOf(d.start) < 0)) f('(g) ch1 ' + key + ': 3-5 notches, never starting on the answer');
+      [d.q, d.thing].concat(tg.map(t => t.name)).forEach(s => { if (!s) return; const low = ' ' + String(s).toLowerCase().replace(/[^a-z' ]/g, ' ') + ' ';
+        KODESH_SCAN.forEach(kw => { if (low.indexOf(' ' + kw + ' ') >= 0 && KODESH_OK.indexOf(kw) < 0) f('(h) ch1 "' + kw + '" is not on the Kodesh list: ' + s); }); if (DIVINE.test(s)) f('(h) ch1 a Divine Name in: ' + s); });
+    });
+    /* (b) and (d) */
+    const L = lessonBank(LESSON1[l.id]); if (!L) { f('ch1 ' + l.id + ': its lesson was not found'); return; }
+    const ref = []; L.practice.forEach((x, i) => ref.push(['p' + (i + 1), x])); L.check.forEach((x, i) => ref.push(['c' + (i + 1), x]));
+    const froms = {}; l.items.forEach(d => (d.from || []).forEach(r => { froms[r] = 1; }));
+    Object.keys(froms).forEach(r => { if (!ref.some(x => x[0] === r)) f('(d) ch1 ' + l.id + ' names lesson item ' + r + ', which does not exist'); });
+    ref.forEach(([r]) => { if (!froms[r] && EXCUSED.indexOf(l.id + '.' + r) < 0) f('(d) ch1 ' + l.id + ' lesson item ' + r + ' has no game item'); });
+    const ansOf = d => l.ans[l.items.indexOf(d)], by = r => l.items.filter(d => (d.from || []).indexOf(r) >= 0);
+    ref.forEach(([r, x]) => {
+      if (x.t === 'order' && EXCUSED.indexOf(l.id + '.' + r) < 0) { const its = by(r).filter(d => d.k === 'sq'); if (!its.length) f('(b) ch1 ' + l.id + ' ' + r + ': no SEQUENCE item'); }
+      if (x.t === 'sort' && BIN1[l.id][r]) x.items.forEach(it => { const its = by(r).filter(d => d.k === 'so' && d.thing === it.label); if (!its.length) f('(b) ch1 ' + l.id + ' ' + r + ' "' + it.label + '": no SORT item');
+        its.forEach(d => { if (ansOf(d) !== BIN1[l.id][r][it.bin]) f('(b) ch1 ' + l.id + ' ' + r + ' "' + it.label + '": ' + ansOf(d) + ', the lesson says ' + it.bin); }); });
+      if (x.t === 'spotall' && CELL1[l.id] && CELL1[l.id][r]) x.cells.forEach(c => { const th = (CELLMAP1[l.id] || {})[c.label] || c.label, its = by(r).filter(d => d.k === 'so' && d.thing === th);
+        if (!its.length) { if (!(CELLMAP1[l.id] || {})[c.label]) f('(b) ch1 ' + l.id + ' ' + r + ' "' + c.label + '": no SORT item'); return; }
+        its.forEach(d => { if (ansOf(d) !== CELL1[l.id][r][c.ok ? 0 : 1]) f('(b) ch1 ' + l.id + ' ' + r + ' "' + c.label + '": ' + ansOf(d) + ', the lesson says ' + (c.ok ? 'yes' : 'no')); }); });
+    });
+    (PAIR1[l.id] || []).forEach(([r, q, want]) => { const its = by(r).filter(d => d.q === q && (d.k === 'pk' || d.k === 'se' || d.k === 'so'));
+      if (!its.length) f('(b) ch1 ' + l.id + ' ' + r + ' "' + q + '": no item'); else if (!its.some(d => ansOf(d) === want)) f('(b) ch1 ' + l.id + ' ' + r + ' "' + q + '": no item gives ' + want); });
+  });
+  return n;
+}
+
 function server() {
   const fails = [], oks = [], f = m => fails.push('sky garden: ' + m);
   const rt = createRuntime({ store: { books: {}, props: {} } });
@@ -154,8 +272,11 @@ function server() {
         if (!ok) f('(b) ' + r + ' "' + x.q + '" (' + rightW + '): no PREDICT item gives that answer'); }
     });
   });
+  /* chapter 1, written and not yet registered */
+  const n1 = ch1(rt, ev, f);
   /* (g) the story's spoken lines */
   (T.story || []).forEach(s => { if (words(s) > 6) f('(g) story line "' + s + '" is over 6 words'); });
+  if (!fails.length) oks.push('sky garden chapter 1 (A1, A3-A10, not registered): ' + n1 + ' items, each answer re-derived by a second function, the lessons\' answers mapped, 2-9 named targets with one right');
   if (!fails.length) oks.push('sky garden: ' + n + ' items in ' + G.levels.length + ' level(s) (' + G.levels.map(l => l.id).join(', ') + '), each answer re-derived from the sun\'s geometry and equal on the server and the page; ' + nWorld + ' world items with 2-9 named model targets and one right; every lesson practice and check item mapped; why lines 4 words / 2.0 s; spoken lines 6 words; SET 3-5 notches off the answer; Kodesh list kept; masters empty');
   return { fails, oks };
 }
