@@ -12,7 +12,7 @@ const R = require('path').join(__dirname, '..', '..', 'server') + '/';
 const { createRuntime } = require(R + 'runtime.js'), vm = require('vm'), fs = require('fs'), path = require('path');
 const KINDS = { aim: 4, recall: 4, front: 5, lit: 4, find: 4, trace: 4, count: 5 };   /* count: part 5 = the positions of the words that count (shown on a miss) */
 const FRONT = { 'ו': 'and', 'ה': 'the', 'ב': 'in', 'ל': 'to', 'מ': 'from' };
-const strip = s => String(s).replace(/[֑-ׇ]/g, '').replace(/־/g, ' ');
+const strip = s => String(s).replace(/־/g, ' ').replace(/[֑-ׇ]/g, '');
 /* any form of a Divine Name, with the marks taken off (the substitute forms too: none may appear in a game) */
 const NAME = /יהו(?!ד)|אלהי|אלקי|אלוק|אלוה|שדי|אדנ|צבאו|(^|[^א-ת])יה([^א-ת]|$)|(^|[^א-ת])אל([^א-ת]|$)/;
 

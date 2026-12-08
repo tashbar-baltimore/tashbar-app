@@ -99,7 +99,7 @@
   }
   function show(it) {
     var d = it.d || [], k = d[0], w = String(d[1] || ''), html;
-    if (k === 'lit') { var ws = w.split(' '), n = Number(d[3]); html = ws.map(function (x, i) { return i + 1 === n ? '<mark>' + esc(x) + '</mark>' : esc(x); }).join(' '); }
+    if (k === 'lit') { var ws = w.split(/([ \u05BE])/), n = Number(d[3]), wi = 0; html = ws.map(function (x) { if (x === ' ' || x === '\u05BE') return x; wi++; return wi === n ? '<mark>' + esc(x) + '</mark>' : esc(x); }).join(''); }
     else html = w.indexOf(' · ') >= 0 ? w.split(' · ').map(function (x) { return '<span class="gs-wd">' + esc(x) + '</span>'; }).join(' ') : esc(w);   /* review 12: a word row is spaced words that wrap whole (no dot left hanging at a line's edge) */
     var long = k === 'lit' || k === 'find' || k === 'trace' || k === 'count';
     return { html: '<span class="gs-he' + (long ? ' gs-row' : '') + '" lang="he" dir="rtl">' + html + '</span>', tag: ask(it), say: ask(it) };
