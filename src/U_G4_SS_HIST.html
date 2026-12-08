@@ -49,7 +49,13 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { type: 'sort', story: 'Saba: "Columbus sailed with three ships, across one ocean, then home. Magellan himself died on the way. His crew sailed on, all the way home."', bins: ['Columbus', 'Magellan’s ships'],
         cards: [['1492', 0], ['three ships', 0], ['across one ocean, then home', 0], ['1519', 1], ['five ships', 1], ['all the way around the world', 1]],
         say: 'Sort each card to its explorer.', how: ['Check the years on your timeline.', 'Which trip went all the way around?'],
-        why: { q: 'Why do we say Magellan’s *ships*, not Magellan?', o: ['Magellan died on the way. His crew came home.', 'Magellan stayed home in Spain.', 'The ships sailed with nobody on them.'], a: 'Magellan died on the way. His crew came home.' } }],
+        why: { q: 'Why do we say Magellan’s *ships*, not Magellan?', o: ['Magellan died on the way. His crew came home.', 'Magellan stayed home in Spain.', 'The ships sailed with nobody on them.'], a: 'Magellan died on the way. His crew came home.' } },
+      { type: 'scene3d', model: 'globe', task: 'route',   /* the real round world (KIT-WISHLIST 29): west all the way, and home comes back from the east */
+        story: 'Saba: "Magellan’s ships sailed west from Spain. They never turned back. In 1522, one ship came home."',
+        route: [['spain', 'Magellan’s five ships left *Spain* in 1519.'], ['canary', 'They stopped at the *Canary Islands* for water.'], ['brazil', 'They crossed the ocean to *Brazil*.'],
+          ['strait', 'They found a way past *South America*.'], ['guam', 'They crossed the huge Pacific to *Guam*.'], ['philippines', 'Magellan died in the *Philippines*. His crew sailed on.'],
+          ['cape', 'One ship sailed round the tip of *Africa*.'], ['spain', 'In 1522, one ship came home to *Spain*.']],
+        say: 'Follow Magellan’s ships west around the globe.', how: ['Tap the right arrow. The globe spins, and west comes to you.', 'Find the next stop. Tap its dot.'] }],
     done: 'In *1492*, Columbus sailed west. Spain forced the Jews out.' });
 
   /* ---------- .02 The Drive to Boston (mission: the family drive to Cousin Dovi's chasuna) ---------- */
@@ -81,7 +87,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           ['The 13 colonies say: we are free!', 2, 'Read again: this happened in 1776.'], ['The colonies become the first 13 states', 3, 'Read again: "then" they became states.']],
         say: 'Put Tatty’s events in time order.', how: ['Find the time words: before, earlier, then.', 'Earlier means further back in time.', 'Like this: "We ate. Before that, we washed." Washing came first.'],
         why: { q: 'How did you know Jamestown came first?', o: ['Tatty said "even earlier"', 'It has the longest name', 'Virginia is a big state'], a: 'Tatty said "even earlier"' } },
-      { type: 'findall', m: { type: 'scene', e: '🚗🚙🚐', t: 'License plates on the highway' }, story: 'On the highway, Shmuel reads license plates from many states. Some were colonies once. Others joined much later, far to the west.',
+      { type: 'findall', m: { type: 'photo', id: 'ss-hist-license-plates-highway', file: 'ss-hist-license-plates-highway.webp', w: 1100, h: 620, alt: 'From the back seat of a car on an autumn highway, a boy points ahead at the cars in front while his father drives', cap: 'License plates on the highway' }, story: 'On the highway, Shmuel reads license plates from many states. Some were colonies once. Others joined much later, far to the west.',
         q: 'Which plates are from states that were colonies?', grid: ['Virginia', 'Texas', 'Maryland', 'Ohio', 'New York', 'California', 'Massachusetts', 'Arizona'],
         find: ['Virginia', 'Maryland', 'New York', 'Massachusetts'], findSay: 'state that was a colony',
         say: 'Tap every state that was one of the 13 colonies.', how: ['Picture your drive map, along the east coast.', 'A state far from the Atlantic was not one.', 'Like this: Georgia, on the coast, was one.'],
