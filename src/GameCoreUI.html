@@ -415,7 +415,8 @@
     if (!S.closeAfter && gw && typeof gw.finale === 'function' && R.stones >= R.need) { try { hold = Math.max(0, Math.min(2000, Number(gw.finale({ stones: R.stones, need: R.need, mode: R.mode, lv: R.lv }, S.api)) || 0)); } catch (e) { hold = 0; } }
     var t0 = Date.now(), after = function (fn) { var left = hold - (Date.now() - t0); if (left > 0) setTimeout(function () { if (S === me) fn(); }, left); else fn(); };
     if (!hold) paint(top(GAMES[S.id].name) + '<div class="tlg-panel"><h2>Saving your ' + w('level') + '…</h2></div>');
-    else after(function () { if (S.screen === 'saving') paint(top(GAMES[S.id].name) + '<div class="tlg-panel"><h2>Saving your ' + w('level') + '…</h2></div>'); });
+    else { try { var pp = document.querySelector('#tlg .tlg-top .tlk-prog'); if (pp) pp.textContent = w('Units') + ' ' + R.stones + ' of ' + R.need; } catch (e) {}   /* the bar shows the goal reached during the finale */
+      after(function () { if (S.screen === 'saving') paint(top(GAMES[S.id].name) + '<div class="tlg-panel"><h2>Saving your ' + w('level') + '…</h2></div>'); }); }
     var payload = { id: R.id, mode: R.mode, lv: R.lv, push: !!S.push, answers: R.answers.map(function (a) { return { lv: a.lv, d: a.d, g: a.g, ms: a.ms, h: a.h }; }) };
     (S.preview ? Promise.resolve(previewResult(R)) : call('gcSave', tok(), st().id, S.id, payload)).then(function (res) { if (S === me) after(function () { saved(res); }); }).catch(function (e) {
       if (S !== me) return; if (S.closeAfter) { S.closeAfter = false; S.round = null; S.screen = 'closing'; return close(); }
