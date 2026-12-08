@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Switch Yard (sample)</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#e9d7b4;font-family:'Trebuchet MS',system-ui,sans-serif;color:#2a1a08}
+#stage{position:fixed;inset:0}
+#top{position:fixed;left:0;right:0;top:0;display:flex;flex-direction:column;align-items:center;pointer-events:none;padding:10px 12px 0;box-sizing:border-box}
+#pills{display:flex;gap:8px;min-height:30px}
+#card{margin-top:8px;background:rgba(255,255,255,.93);border-radius:22px;box-shadow:0 10px 34px rgba(40,24,6,.28);padding:12px 26px;max-width:min(640px,92vw);text-align:center;box-sizing:border-box}
+#card .q{font-size:clamp(28px,5.6vh,46px);font-weight:700;line-height:1.25}
+#card .why{font-size:clamp(17px,2.6vh,22px);margin-top:4px;color:#3a2a14}
+#levers{position:fixed;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));height:80px}
+#levers .lv{position:absolute;bottom:0;border-top:8px solid var(--c);border-radius:18px;background:rgba(255,255,255,.35);padding:4px;transition:opacity .2s}
+#levers .lv .tlk{min-width:min(150px,40vw);font-size:26px}
+#levers .lv.dim{opacity:.45}#levers .lv.off{opacity:.55}#levers .lv.right{outline:4px solid var(--c);outline-offset:2px}
+#go,#end{position:fixed;left:50%;top:58%;transform:translate(-50%,-50%);text-align:center}
+#end{background:rgba(255,255,255,.95);border-radius:24px;padding:20px 34px;box-shadow:0 12px 40px rgba(40,24,6,.3)}
+#end h2{margin:0 0 6px;font-size:34px}#end p{font-size:20px;margin:0 0 14px}
+#flatnote{position:fixed;inset:auto 16px 40% 16px;text-align:center;font-size:20px}
+</style></head><body>
+__KIT__
+<div id="stage"></div>
+<div id="top"><div id="pills"><span id="prog"></span><span id="streak"></span></div><div id="card"></div></div>
+<div id="levers"></div>
+<div id="go" hidden></div><div id="end" hidden></div>
+<div id="flatnote" hidden>This computer shows the flat yard (the game's own flat version).</div>
+<script src="yard.js"></script>
+</body></html>
