@@ -432,7 +432,8 @@ async function page(pg) {
           const BA = d => (d[0] % 2) ? String((d[0] % 10) * 10 + (d[1] % 10)) : 'a, b, c, d';
           TLGAME.register({ id: 'buildtest', name: 'Build test', answer: (lv, d) => BA(d), inputFor: it => (it.d[0] % 2) ? 'build' : 'order',
             build: () => [{ name: 'Beams', place: 'tens', value: 10 }, { name: 'Blocks', place: 'ones', value: 1 }], order: () => ['c', 'a', 'd', 'b'],
-            show: it => ({ html: 'Load {in}', say: 'build' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+            show: it => ({ html: 'Load {in}', say: 'build' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: { pick: p => oPicks.push(p) } });
+          let oPicks = [], oPickDone = false;
           TLGAME.open('buildtest', { from: 'test' });
           if (!(await waitFor(() => Q('#tlg [data-tlg="play"]')))) bad('build: the map did not open');
           else {
@@ -461,14 +462,21 @@ async function page(pg) {
               } else if (R5.order) {
                 oSeen = true;
                 if (document.querySelectorAll('#tlg .tlg-pad [data-tlg="o"]').length !== 5) { bad('order: four tiles and Undo'); break; }
+                if (TLGAME.isWorld() || !TLGAME.isLive()) bad('order: a game with no world input and no liveGate is not a world game and takes answers at once');
+                oPicks = [];
                 key('2'); tap('[data-o="2"]'); tap('[data-o="del"]');
                 if (TLGAME.state().round.typed !== 'a') bad('order: Undo takes the last tap back (got ' + TLGAME.state().round.typed + ')');
                 if (/</.test(Q('#tlg [data-o="1"]').textContent) || !Q('#tlg [data-o="1"] .tlg-turn')) bad('order: a tapped tile shows its turn as a number, never as markup text');
                 tap('[data-o="3"]'); key('1'); tap('[data-o="2"]');
+                if (!oPickDone) { oPickDone = true;   /* every tap (and Undo) tells the scene, so it can play that step on the model */
+                  const got = oPicks.map(p => [p.i, p.tile, p.undo, p.at, p.picked.join(''), p.n].join(':')).join(' ');
+                  const want = '1:a:false:0:1:4 2:d:false:1:12:4 2:d:true:1:1:4 3:b:false:1:13:4 0:c:false:2:130:4 2:d:false:3:1302:4';
+                  if (got !== want || oPicks.some(p => !p.item || p.item.a !== 'a, b, c, d')) bad('order: each tap calls world.pick({ i, tile, undo, at, picked, n, item }) (got "' + got + '", want "' + want + '")'); }
               } else { bad('build: inputFor must choose build or order'); break; }
               await sleep(300);
             }
             if (!bSeen || !oSeen) bad('build: one round must use both build and order');
+            if (oSeen && !oPickDone) bad('order: the world pick hook was never checked');
             if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000))) bad('build: right loads and right orders must end the round');
           }
           TLGAME.close(); await sleep(100);
@@ -496,6 +504,9 @@ async function page(pg) {
               const ri = ['n', 'e', 's'].indexOf(R6.item.a);
               if (!wMiss) {
                 wMiss = true;
+                if (!TLGAME.isWorld() || !TLGAME.isLive() || Q('#tlg .tlg-pad[inert]')) bad('world: with no liveGate a world game is live at once (isWorld true, isLive true, keys not inert)');
+                if (TLGAME.targetPx() !== 0) bad('world: targetPx() is 0 until the world reports a size (got ' + TLGAME.targetPx() + ')');
+                wApi.px(44); if (TLGAME.targetPx() !== 44) bad('world: api.px(44) makes targetPx() 44 (got ' + TLGAME.targetPx() + ')');
                 if (wApi.answer('x') !== false || TLGAME.state().round.lock) bad('world: a value that is not lit is ignored');
                 const wrong = ['n', 'e', 's'][(ri + 1) % 3]; wApi.answer(wrong);
                 if (!(await waitFor(() => Q('#tlg .tlg-typed'), 1500)) || !/^You picked/.test(Q('#tlg .tlg-typed').textContent) || Q('#tlg .tlg-typed s').textContent !== WN[wrong] || !Q('#tlg .tlg-c-right [data-wt="' + ri + '"]')) bad('world: a miss says "You picked" with the target\'s name and marks the right one');
@@ -512,6 +523,56 @@ async function page(pg) {
             }
             if (!wKeys) bad('world: the keys were never tried');
             if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000))) bad('world: right landings (scene taps and keys) must end the round');
+          }
+          TLGAME.close(); await sleep(100);
+          /* 3b5b. THE KEY GATE and the page-check hooks (G-E7, docs/games/CORE-API.md): a game with liveGate: true takes no answer (scene tap,
+             api.answer, the keys 1-9, Enter, Tab, its key buttons, TLGAME.pick) until the world calls api.live(), api.live(ms) runs out, or the
+             core's own 3 s fallback; then one lands. targetPx() asks world.px(api); pick(v) lands a lit target (an unlit value lands a miss) */
+          let gApi = null, gFocus = [], gItems = 0;
+          TLGAME.register({ id: 'gatetest', name: 'Gate test', answer: (lv, d) => WA(d), inputFor: () => 'world', liveGate: true,
+            targets: () => ['n', 'e', 's'].map(v => ({ v, name: WN[v] })),
+            show: () => ({ text: 'Land on the beacon', pre: 'Land on the beacon', say: 'gate' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }),
+            world: { item: (it, api) => { gApi = api; gItems++; }, focus: f => { gFocus.push(f.v); }, px: () => 52 } });
+          TLGAME.open('gatetest', { from: 'test' });
+          if (!(await waitFor(() => Q('#tlg [data-tlg="play"]')))) bad('gate: the map did not open');
+          else {
+            tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play' && TLGAME.state().round && TLGAME.state().round.item);
+            const key7 = k => document.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }));
+            const n0 = () => TLGAME.state().round.answers.length;
+            const shutNow = what => {   /* everything he could do is ignored while the gate is shut */
+              const R7 = TLGAME.state().round, a = R7.item.a, ri = ['n', 'e', 's'].indexOf(a), was = n0(); gFocus = [];
+              if (TLGAME.isLive()) bad('gate (' + what + '): the gate must be shut when the item is drawn');
+              if (!Q('#tlg .tlg-pad[inert]')) bad('gate (' + what + '): the keys are inert while the gate is shut');
+              if (gApi.answer(a) !== false) bad('gate (' + what + '): api.answer must refuse while the gate is shut');
+              if (TLGAME.pick(a) !== false) bad('gate (' + what + '): TLGAME.pick must refuse while the gate is shut');
+              if (key7(String(ri + 1)) !== false || key7('Enter') !== false || key7('Tab') !== false) bad('gate (' + what + '): the keys 1-9, Enter and Tab are swallowed while the gate is shut');
+              const b = Q('#tlg [data-wt="' + ri + '"]'); if (b) b.click();
+              if (n0() !== was || R7.lock || gFocus.length) bad('gate (' + what + '): an answer landed or a key aimed before the targets showed');
+            };
+            /* item 1: shut, then api.live() opens it at once and the right answer lands */
+            shutNow('api.live');
+            if (!TLGAME.isWorld()) bad('gate: isWorld() is true for a world game');
+            if (TLGAME.targetPx() !== 52) bad('gate: targetPx() asks world.px (got ' + TLGAME.targetPx() + ')');
+            gApi.live();
+            if (!TLGAME.isLive() || Q('#tlg .tlg-pad[inert]')) bad('gate: api.live() opens the gate and the keys at once');
+            { const was = n0(), it1 = TLGAME.state().round.item; if (TLGAME.pick(it1.a) !== true || n0() !== was + 1 || !TLGAME.state().round.answers[was].ok) bad('gate: after api.live() his answer lands'); }
+            /* item 2: the world says nothing, the core's fallback opens the gate after 3 s (never shut for good) */
+            await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && gItems >= 2, 3000);
+            shutNow('fallback');
+            await sleep(2500); if (TLGAME.isLive()) bad('gate: the fallback waits 3 s, not less');
+            if (!(await waitFor(() => TLGAME.isLive(), 1500))) bad('gate: the core opens the gate by itself 3 s after the item is drawn');
+            { const was = n0(); key7(String(['n', 'e', 's'].indexOf(TLGAME.state().round.item.a) + 1)); document.activeElement.click(); if (n0() !== was + 1) bad('gate: after the fallback a key lands his answer'); }
+            /* item 3: api.live(600), a lead the world passes; and an unlit pick lands a miss */
+            await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && gItems >= 3, 3000);
+            shutNow('api.live(ms)'); gApi.live(600);
+            await sleep(300); if (TLGAME.isLive()) bad('gate: api.live(600) keeps the gate shut for 600 ms');
+            if (!(await waitFor(() => TLGAME.isLive(), 1200))) bad('gate: api.live(600) opens the gate after 600 ms');
+            { const was = n0(), a3 = TLGAME.state().round.item.a; if (TLGAME.pick(a3 + ' (not this one)') !== true || n0() !== was + 1 || TLGAME.state().round.answers[was].ok) bad('gate: TLGAME.pick of a value that is not lit lands a miss'); }
+            await sleep(2400);
+            /* the rest of the round: live, then the right landing */
+            let g7 = 0; while (TLGAME.state() && TLGAME.state().round && g7++ < 60) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R7 = TLGAME.state().round; if (!R7) break; gApi.live(); gApi.answer(R7.item.a); await sleep(300); }
+            if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000))) bad('gate: right landings after api.live() must end the round');
+            if (TLGAME.isLive()) bad('gate: isLive() is false when no item is on screen');
           }
           TLGAME.close(); await sleep(100);
           /* 3b6. FILL, STEP, SLIDE and CENTS (G-E1X, docs/games/CORE-API.md): fill and step set a value step by step (four step keys, the arrow

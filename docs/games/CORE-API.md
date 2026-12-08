@@ -73,11 +73,20 @@ TLGAME.register({
      last one off, Enter checks; a miss says "You built 3 hundreds, 0 tens, 7 ones"; each change calls world.build({ i, n, item }).
      order (G-E5): order(item) gives 2-4 tiles; he taps them in order (or the keys 1-4), each tapped tile shows its turn, Undo or Backspace
      takes the last back, the last tap answers; the answer is the tiles joined with ', ' (e.g. '239, 352, 407, 861'). words.undo names Undo.
+     Each tap (and each Undo) calls world.pick({ i, tile, undo, at, picked, n, item }) (G-E7, 2026-12-08): i is the tile's index in order(item),
+     at his turn (0 first), picked the indices tapped so far, n how many tiles; so the scene can play that step on the model (or take it back).
      world (G-E6, 2026-12-08): the game's own scene is the input. targets(item) gives the lit targets, ['value', ...] or
      [{ v: 'value', name: 'the Atlantic Ocean' }, ...] (up to 9); the scene draws them and, on a tap, calls api.answer(value) (true when the
      value is lit; anything else is ignored). The core still shows the question card, How to do it and read-aloud. The keys 1-9 and Tab put
      the keyboard on a target (off-screen keys that show when focused; the scene hears world.focus({ i, v, name, item }) and shows where it
      is) and Enter lands. A miss says "You picked <name>" and marks the right one. words.land names the keys' group for screen readers.
+     The scene reports the size of its smallest live target in px for the B4 check: world.px(api) returning a number, or api.px(n) whenever
+     it changes (G-E7, 2026-12-08); TLGAME.targetPx() reads it (0 when the world never said, which fails B4).
+     THE KEY GATE (G-E7, 2026-12-08; B5: no answer lands before the targets are shown): register liveGate: true and, at each item, every
+     answer input (the keys 1-9, Enter, Tab, the key buttons, api.answer, a tap in the scene, TLGAME.pick) is inert until the world calls
+     api.live() (the targets are on screen now) or api.live(ms) (they will be in ms, at most 8000). If the world says nothing, the core opens
+     the gate 3 s after the item is drawn, so it never stays shut. His clock starts when the gate opens. Works for every input; without
+     liveGate nothing changes.
      fill and step (G-E1X): fill(item) or step(item) gives { min, max, step, start, big, marks: [{ at, label }], count }: a tall gauge (fill)
      or a long line (step) from min to max in steps (at most 1000); four step keys (- big, - 1, + 1, + big, labelled in the item's own step,
      e.g. "+ 0.01") and the arrow keys (PageUp and PageDown for big) move it, Enter or Check answers; only the marks the game gives are
@@ -96,10 +105,10 @@ TLGAME.register({
   howTo: function (item) { return { steps: ['...', '...'], example: '...', pic: '' }; },   /* every item has a How to do it box */
   why: function (item) { return svgOrHtml; },   /* the picture shown for 2 s after a miss (array, number line, map) */
   world: {
-    mount: function (el, api) {},  /* build your 3D world in el; api: { flat, reduce, sfx(name), say(text), sound(id, { vol, rate }), music(id) } */
+    mount: function (el, api) {},  /* build your 3D world in el; api: { flat, reduce, sfx(name), say(text), sound(id, { vol, rate }), music(id), answer(v), live(ms), px(n) } */
     /* sound(id): a kit world sound or jingle (docs/games/ART-KIT.md), e.g. api.sound('game-sfx-stone-2', { rate: 1 + 0.03 * streak }); music(id): one kit loop ('' stops it).
        The core already plays the map, round and chapter-test music and the start, chapter and mastery jingles; register({ music: { map, play, boss } }) picks other kit loops. */
-    item: function (item) {},      /* a new item is up */
+    item: function (item) {},      /* a new item is up (with liveGate: call api.live() once its targets are on screen) */
     answer: function (res) {},     /* res: { ok, item, ms, streak, stones, need, n (answers so far) } - make the world react within 100 ms */
     roundEnd: function (sum) {},   /* sum: { right, of, stars, medianMs, best, newBest, cents, qualified, mastered } */
     finale: function (o, api) { return 1600; },   /* optional: the goal was just reached (o: { stones, need, mode, lv }); play your big moment (a door swings open) and return how many ms to show it, at most 2000. The round is saved meanwhile; the end card waits for it. Not called when he closes mid-round. */
@@ -114,6 +123,7 @@ TLGAME.register({
 });
 TLGAME.open('sky', { from: 'lesson' | 'bucket' | 'pavilion' });
 ```
+For the page checks (`tests/lib/gamecheck.js`) and test drivers (G-E7, 2026-12-08): `TLGAME.isWorld()` is true when the item on screen answers in the scene (input 'world'); `TLGAME.targetPx()` is the smallest live target's size in px (see world above); `TLGAME.pick(v)` lands the lit target whose value is v as if he tapped it (a value that is not lit lands a lit target that is not the answer, so a driver can miss on purpose; false while the key gate is shut); `TLGAME.isLive()` is true while an item on screen takes answers (the gate is open). The check waits for `isLive()` before it answers.
 The core draws the answer pad or tiles (button kit only), the question card, the How to do it button, the round's end card and the chapter map; your world draws everything behind them.
 
 ## The Game Duel (row G-E8): your game in the Chavrusa Arena

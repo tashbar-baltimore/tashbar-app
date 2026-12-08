@@ -124,7 +124,8 @@ async function page(pg) {
             if (!Q('#tlg canvas')) bad('B6 the world draws nothing (no canvas) on level ' + lv);
             let n = 0, f0 = 0, t0 = performance.now(); const tick = () => { f0++; if (TLGAME.state() && TLGAME.state().round) requestAnimationFrame(tick); }; requestAnimationFrame(tick);
             while (TLGAME.state() && TLGAME.state().round && n < 6) {
-              const S = TLGAME.state(), Rr = S.round; m.items++;
+              if (TLGAME.isLive) await waitFor(() => !TLGAME.state() || !TLGAME.state().round || TLGAME.isLive(), 9000);   /* a game with the key gate (liveGate) takes answers once its targets show */
+              const S = TLGAME.state(), Rr = S.round; if (!Rr) break; m.items++;
               if ((S.say || '').trim()) m.say++;
               /* B4: the target's size */
               const q = Q('#tlg .tlg-q'), tiles = [...document.querySelectorAll('#tlg .tlg-keys [data-tlg="c"]')];
