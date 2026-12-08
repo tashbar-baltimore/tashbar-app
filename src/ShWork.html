@@ -124,7 +124,7 @@ try{ if(typeof saveStudent==='function'&&!W._ss){ W._ss=saveStudent; saveStudent
   if(cb) return cb.apply(this,arguments); }); }; } }catch(e){}
 
 /* ---------- the look ---------- */
-function css(){ if(document.getElementById('shw-css')) return; const s=document.createElement('style'); s.id='shw-css'; s.textContent=`
+function css(){ if(document.getElementById('shw-trail-css')) return; const s=document.createElement('style'); s.id='shw-trail-css'; s.textContent=`
 .shw-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:980px;margin:0 auto}
 .shw-wrap>*,.shw-big>div,.shw-side>*{min-width:0}
 .shw-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
@@ -171,6 +171,16 @@ function css(){ if(document.getElementById('shw-css')) return; const s=document.
 .shw-hero h2{font-size:clamp(30px,3.4vw,44px)!important;margin:6px 0 6px!important}
 .shw-hero .shw-learn{font-size:19px;line-height:1.35}
 .shw-hero .shw-act{margin-top:16px}
+.shw-way{margin:0 0 12px;border:1px solid #557084;border-radius:17px;overflow:hidden;background:#142736;color:#fff}
+.shw-way-scene{min-height:clamp(120px,22vh,192px);box-sizing:border-box;display:flex;align-items:flex-end;padding:clamp(14px,3vw,26px);background:#223a4b linear-gradient(90deg,rgba(11,27,37,.94),rgba(11,27,37,.80) 35%,rgba(11,27,37,.1) 77%);background-image:linear-gradient(90deg,rgba(11,27,37,.94),rgba(11,27,37,.80) 35%,rgba(11,27,37,.12) 77%),url('/pics/ycw-k-trail-3.webp');background-position:center,center 52%;background-size:cover}
+.shw-way-scene p{margin:0;color:#eef7ff;font:600 clamp(13px,2vw,16px)/1.3 system-ui;text-shadow:0 1px 3px #071927}
+.shw-way-scene h2{margin:0 0 5px;color:#fff;font:800 clamp(22px,4vw,39px)/1.1 Georgia,serif}
+.shw-way .shw-tabs{display:flex;flex-wrap:nowrap;gap:6px;padding:7px}
+.shw-way .shw-tabs button{flex:1 1 0;min-width:0;min-height:44px;white-space:normal;line-height:1.16;font-size:clamp(12px,1.75vw,15px);padding:5px;border-radius:9px;box-shadow:none;background:#eaf4f8;color:#142736}
+#shk-shw-lessons .shw-way .shw-tabs button[aria-selected="true"]{background:#ffe8ab!important;color:#352600!important;outline:2px solid #a76c18;outline-offset:-2px}
+#shw-way-content .shp-h{box-sizing:border-box;width:fit-content;max-width:100%;margin:10px 0 8px;padding:5px 10px;background:#f7f4ea;color:#172638;border:1px solid #e0d7be;border-radius:9px;text-shadow:none}
+.shw-way .shw-tabs button:focus-visible{outline:3px solid #151652;outline-offset:-4px}
+@media(max-width:600px){.shw-way-scene{min-height:107px;background-image:linear-gradient(90deg,rgba(11,27,37,.94),rgba(11,27,37,.70) 68%,rgba(11,27,37,.20)),url('/pics/ycw-k-trail-3.webp')}}
 .shw-tabs{display:flex;flex-wrap:wrap;gap:8px}.shw-wrap>.shw-tabs{margin:0 0 12px;justify-content:flex-start}.shw-tabs .tlk{box-shadow:0 3px 12px rgba(15,12,40,.32)}.shw-tabs .tlk[aria-pressed="true"]{outline:3px solid #E9C46A;outline-offset:1px}
 .shw-side{position:sticky;top:76px;display:grid;gap:12px}
 .shw-gmeta{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;color:#5B21B6;margin:0 0 4px}.shw-gmeta .shw-mini{width:30px;height:30px;object-fit:contain}.shw-gmeta b{color:#B45309}
@@ -345,16 +355,31 @@ function treeHTML(w){ const c=w.c||{}, sk=c.skills||[], S=c.strands||{}, br=[], 
    My subjects = change the subject on the Trail, More to learn (the level panels); Skill tree = his level's skills by branch, for any subject.
    The round Back returns to Learn; the house goes home. */
 const LP={t:'all',k:''};
-function lpTabs(){ const T=[['all','All lessons'],['subj','My subjects']].concat(k2(worlds())?[]:[['tree','Skill tree']]); if(!T.some(x=>x[0]===LP.t)) LP.t='all';
- return `<div class="shw-tabs" role="tablist" aria-label="My lessons">${T.map(x=>L().quiet(x[1],'data-shw="lt" data-t="'+x[0]+'" role="tab" aria-selected="'+(LP.t===x[0])+'" aria-pressed="'+(LP.t===x[0])+'"','tlk-small')).join('')}</div>`; }
+function wayOn(){ return !!(K.studentWorld&&K.studentWorld()); }
+function lpTabs(){ const way=wayOn(), T=[['all',way?'Find a lesson':'All lessons'],['subj',way?'Browse subjects':'My subjects']].concat(k2(worlds())?[]:[['tree','Skill tree']]); if(!T.some(x=>x[0]===LP.t)) LP.t='all';
+ return `<div class="shw-tabs" role="tablist" aria-label="My lessons">${T.map(x=>{
+   const on=LP.t===x[0], attrs='data-shw="lt" data-t="'+x[0]+'" role="tab" aria-selected="'+on+'"';
+   return L().quiet(x[1],attrs+(way?' id="shw-way-'+x[0]+'" aria-controls="shw-way-content" tabindex="'+(on?0:-1)+'"':' aria-pressed="'+on+'"'),'tlk-small');
+ }).join('')}</div>`; }
+function wayTab(t){ LP.t=t; lpRedraw(); const b=document.getElementById('shw-way-'+LP.t); if(b) b.focus({preventScroll:true}); }
+document.addEventListener('keydown',e=>{
+ const tab=e.target.closest&&e.target.closest('.shw-way [role="tab"]');
+ if(!tab||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
+ const tabs=Array.from(tab.parentElement.querySelectorAll('[role="tab"]')), i=tabs.indexOf(tab);
+ if(i<0) return;
+ e.preventDefault();
+ const j=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
+ wayTab(tabs[j].dataset.t);
+});
 function lpTree(){ const ws=worlds(); if(!ws.length) return `<section class="shk-card shw-card"><p>Your map is almost ready. Your rebbe or teacher sets your levels.</p></section>`;
  const w=ws.find(x=>x.k===LP.k)||curWorld(ws); LP.k=w.k;
  const chips=ws.length>1?`<div class="shw-tabs">${ws.map(x=>L().quiet(x.name,'data-shw="tw" data-k="'+E(x.k)+'" aria-pressed="'+(x.k===w.k)+'"','tlk-small')).join('')}</div>`:'';
  return chips+treeHTML(w); }
-function lessonsPageHTML(fresh){ const t=LP.t, body=t==='subj'?subjectsHTML():t==='tree'?lpTree():`<div id="shp-lb">${window.SHPR&&typeof SHPR.lessonsHTML==='function'?SHPR.lessonsHTML(fresh):''}</div>`;
- return `<div class="shw-wrap">${lpTabs()}${body}</div>`; }
+function lessonsPageHTML(fresh){ const tabs=lpTabs(), t=LP.t, body=t==='subj'?subjectsHTML():t==='tree'?lpTree():`<div id="shp-lb">${window.SHPR&&typeof SHPR.lessonsHTML==='function'?SHPR.lessonsHTML(fresh):''}</div>`;
+ if(wayOn()) return `<div class="shw-wrap"><div class="shw-way"><div class="shw-way-scene"><div><h2>Find your next lesson</h2><p>Pick up where you left off or browse available lessons.</p></div></div>${tabs}</div><div id="shw-way-content" role="tabpanel" aria-labelledby="shw-way-${t}">${body}</div></div>`;
+ return `<div class="shw-wrap">${tabs}${body}</div>`; }
 function openLessons(t){ css(); LP.t=t||'all'; LP.k='';
- K.page({id:'shw-lessons',world:'k',scene:'ycw-k-library',title:'My lessons',icon:K.has&&K.has('ycw-ic-lessons')?'ycw-ic-lessons':'📚',back:true,body:lessonsPageHTML(true),onBack:()=>K.close('shw-lessons','back'),onClose:how=>{ if(how==='home') K.closeAll(); }}); }
+ K.page({id:'shw-lessons',world:'k',scene:wayOn()?'ycw-k-trail':'ycw-k-library',title:'My lessons',icon:K.has&&K.has('ycw-ic-lessons')?'ycw-ic-lessons':'📚',back:true,body:lessonsPageHTML(true),onBack:()=>K.close('shw-lessons','back'),onClose:how=>{ if(how==='home') K.closeAll(); }}); }
 function lpRedraw(){ if(K.open.indexOf('shw-lessons')>=0) K.body('shw-lessons',lessonsPageHTML(false)); }
 function treeSheet(id,s){ const n=nm(id), w=curWorld(worlds()), real=realLevel(n);
  const status=s==='d'?pill('prog','Mastered'):s==='k'?pill('prog','You know it · skipped'):s==='now'?pill('now','Your goal now'):s==='s'?pill('lock','Coming soon'):pill('lock','Locked');
@@ -432,7 +457,7 @@ document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.tar
   if(done(id)||(w&&id===w.now)){ stopSay(); return K.openLesson(id); } return lockMsg(b,id); }
  if(a==='say') return say(b.getAttribute('data-text')||'');
  if(a==='lessons') return openLessons();
- if(a==='lt'){ LP.t=b.getAttribute('data-t')||'all'; return lpRedraw(); }
+ if(a==='lt'){ const t=b.getAttribute('data-t')||'all'; if(wayOn()) return wayTab(t); LP.t=t; return lpRedraw(); }
  if(a==='tw'){ LP.k=b.getAttribute('data-k')||''; return lpRedraw(); }
  if(a==='world'){ W.world=b.getAttribute('data-k'); K.close('shw-lessons','back'); if(K.open.indexOf('map')>=0){ K.body('map',mapHTML()); scrollToNow(); } else K.go('map'); return; }
  if(a==='tn') return treeSheet(id,b.getAttribute('data-st'));
