@@ -19,6 +19,65 @@
   function tok() { try { return (typeof SRV !== 'undefined' && SRV && SRV.token) || ''; } catch (e) { return ''; } }
   function sfx(n) { try { if (K() && K().sfx) K().sfx(n); } catch (e) {} }
   function say(t) { try { if (W.TLWorld && TLWorld.say) TLWorld.say('', t, { force: true }); else { var u = new SpeechSynthesisUtterance(t); speechSynthesis.cancel(); speechSynthesis.speak(u); } } catch (e) {} }
+  /* THE GAME SOUNDS (ART AND SOUND seat, docs/games/ART-KIT.md): the kit's music, jingles and world sounds for every game, one line each.
+     A game calls api.sound('game-sfx-gate') or api.music('game-music-boss'); the core already plays the right music on the map, in a round
+     and in a chapter test, a jingle when a round starts, a chapter test is passed or a level is mastered, and stops it all when he leaves.
+     Rules: sound off (TLK) = nothing; music only when the school's music is on and his own music is not playing (his choice wins);
+     music quietly under the answer sounds (gain 0.3, 1 s fade in), lower while a line is being read aloud (the voice comes first, B5);
+     the .ogg loops with no gap (Web Audio), the .mp3 where ogg cannot play; nothing on staff screens (TLK.sfxOn is false there).
+     Every id is written out here so the site build ships its file (tools/art-use.js). */
+  var GS_IDS = ['game-music-kingdom', 'game-music-play', 'game-music-boss', 'game-music-city', 'game-jingle-start', 'game-jingle-chapter', 'game-jingle-summit',
+    'game-sfx-stone-1', 'game-sfx-stone-2', 'game-sfx-stone-3', 'game-sfx-step', 'game-sfx-wind', 'game-sfx-water', 'game-sfx-rise', 'game-sfx-sparkle',
+    'game-sfx-glide', 'game-sfx-crystal', 'game-sfx-fog', 'game-sfx-gate', 'game-sfx-soft-miss'];
+  var GS = { ctx: null, buf: {}, wait: {}, mus: null, musId: '', want: '', gain: 0.3, played: [] };   /* want: the loop this screen asks for (it starts when sound and music allow) */
+  function gsOn() { try { return !K() || !K().sfxOn || K().sfxOn('done') !== false; } catch (e) { return true; } }
+  function gsMusicOk() {
+    if (!gsOn()) return false;
+    try { if (typeof MU !== 'undefined' && MU) { if (MU.info && MU.info.off) return false; if (MU.audio && !MU.paused) return false; } } catch (e) {}
+    return true;
+  }
+  function gsCtx() { try { if (!GS.ctx) { var AC = W.AudioContext || W.webkitAudioContext; if (!AC) return null; GS.ctx = new AC(); } if (GS.ctx.state === 'suspended') GS.ctx.resume(); return GS.ctx; } catch (e) { return null; } }
+  function gsUrl(id) { var ogg = false; try { var a = document.createElement('audio'); ogg = !!(a.canPlayType && a.canPlayType('audio/ogg; codecs="vorbis"')); } catch (e) {} return '/sounds/' + id + (ogg ? '.ogg' : '.mp3'); }
+  function gsLoad(id) {
+    if (GS.buf[id]) return Promise.resolve(GS.buf[id]); if (GS.wait[id]) return GS.wait[id];
+    var c = gsCtx(); if (!c || GS_IDS.indexOf(id) < 0 || !W.fetch) return Promise.resolve(null);
+    GS.wait[id] = fetch(gsUrl(id)).then(function (r) { return r.ok ? r.arrayBuffer() : null; }).then(function (a) {
+      return a ? new Promise(function (ok) { c.decodeAudioData(a, ok, function () { ok(null); }); }) : null;
+    }).then(function (b) { GS.buf[id] = b; delete GS.wait[id]; return b; }).catch(function () { delete GS.wait[id]; return null; });
+    return GS.wait[id];
+  }
+  function gsPreload(ids) { (ids || GS_IDS).forEach(function (id) { if (id.indexOf('game-music') < 0) gsLoad(id); }); }
+  function gsSound(id, o) {   /* o: { vol 0-1 (0.7), rate (1: a streak may step it up, e.g. 1 + 0.03 * streak) } */
+    o = o || {}; if (!gsOn() || !S) return false;
+    var c = gsCtx(), b = GS.buf[id]; if (!c) return false;
+    if (!b) { gsLoad(id); return false; }   /* the first call loads it; the core preloads every world sound when a game opens */
+    GS.played.push(id); if (GS.played.length > 40) GS.played.shift();
+    try { var s = c.createBufferSource(), g = c.createGain(); s.buffer = b; s.playbackRate.value = o.rate || 1; g.gain.value = o.vol == null ? 0.7 : o.vol; s.connect(g); g.connect(c.destination); s.start(); return true; } catch (e) { return false; }
+  }
+  function gsMusicStop(ms) {
+    var m = GS.mus; GS.mus = null; GS.musId = ''; if (!m) return;
+    try { var c = GS.ctx, t = c.currentTime; m.g.gain.cancelScheduledValues(t); m.g.gain.setValueAtTime(m.g.gain.value, t); m.g.gain.linearRampToValueAtTime(0, t + (ms == null ? 600 : ms) / 1000); m.s.stop(t + (ms == null ? 600 : ms) / 1000 + 0.05); } catch (e) {}
+  }
+  function gsMusic(id) {   /* one loop at a time; the same id again keeps it playing; '' stops it */
+    GS.want = id || ''; if (!id) return gsMusicStop();
+    if (GS.musId === id) return; gsMusicStop(); GS.want = id; if (!gsMusicOk() || !S) return;
+    GS.musId = id;
+    gsLoad(id).then(function (b) {
+      if (!b || GS.musId !== id || !S || !gsMusicOk()) return;
+      try { var c = gsCtx(), s = c.createBufferSource(), g = c.createGain(), t = c.currentTime; s.buffer = b; s.loop = true;
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(GS.gain, t + 1); s.connect(g); g.connect(c.destination); s.start(t); GS.mus = { s: s, g: g, id: id }; } catch (e) {}
+    });
+  }
+  function gsPick(k) { var m = S && GAMES[S.id] && GAMES[S.id].music; return (m && m[k]) || { map: 'game-music-kingdom', play: 'game-music-play', boss: 'game-music-boss' }[k]; }   /* register({ music: { map, play, boss } }) may choose other kit loops, e.g. map: 'game-music-city' */
+  function gsJingle(id) { GS.jingle = id; if (!gsOn() || !S) return; gsLoad(id).then(function (b) { if (b && S) gsSound(id, { vol: 0.6 }); }); }
+  setInterval(function () {   /* keep the music under the voice and off when sound is turned off */
+    var m = GS.mus;
+    if (!m) { if (GS.want && !GS.musId && S && gsMusicOk()) gsMusic(GS.want); return; }   /* sound or music turned back on: the screen's loop comes back */
+    if (!gsMusicOk()) { var w0 = GS.want; gsMusicStop(300); GS.want = w0; return; }
+    var talking = false; try { talking = !!(W.speechSynthesis && speechSynthesis.speaking); } catch (e) {}
+    try { var want = talking ? GS.gain * 0.35 : GS.gain, c = GS.ctx; if (Math.abs(m.g.gain.value - want) > 0.01) m.g.gain.setTargetAtTime(want, c.currentTime, 0.15); } catch (e) {}
+  }, 250);
+
   function money(c) { c = Number(c) || 0; return '$' + (c / 100).toFixed(2); }
   function call(fn) { var a = [].slice.call(arguments, 1); return new Promise(function (ok, no) { try { google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn].apply(null, a); } catch (e) { no(e); } }); }
   function rnd(n) { try { var u = new Uint32Array(1); crypto.getRandomValues(u); return u[0] % n; } catch (e) { return Math.floor(Math.random() * n); } }
@@ -118,13 +177,13 @@
   /* ---------- screens ---------- */
   function intro() {
     var g = GAMES[S.id], st0 = g.story || {};
-    S.screen = 'intro'; S.say = st0.say || '';
+    S.screen = 'intro'; gsMusic(gsPick('map')); S.say = st0.say || '';
     paint(top(g.name) + '<div class="tlg-panel"><h2>' + esc(g.name) + '</h2>' + (st0.lines || []).map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') +
       (S.view.placed ? '' : '<p style="font-size:16px;color:#617088">First, a quick check finds where you start. No money for this part.</p>') + '<div class="tlg-acts">' + K().main(S.view.placed ? 'Go to my ' + w('trail') : 'Find my ' + w('level'), 'data-tlg="go"') + '</div></div>');
     world('scene', { kind: 'intro' });
   }
   function map(note) {
-    S.screen = 'map'; var v = S.view, g = GAMES[S.id], cur = lvOf(v.cur);
+    S.screen = 'map'; gsMusic(gsPick('map')); var v = S.view, g = GAMES[S.id], cur = lvOf(v.cur);
     var chs = (v.chapters || []).map(function (c) {
       var ls = v.levels.filter(function (l) { return l.ch === c.id; }), all = ls.length && ls.every(done), won = v.boss && v.boss[c.id];
       return '<div class="tlg-ch"><b>' + esc(c.name) + '</b>' + (won ? ' ' + K().pill('prog', 'You passed the chapter test!') : '') + '<div class="tlg-stones">' +
@@ -155,6 +214,7 @@
       var R = S.round = { id: r0.id, mode: mode, lv: mode === 'boss' ? lvId : (cur && cur.id), answers: [], due: [], stones: 0, streak: 0, best: 0, onLv: 0,
         need: mode === 'place' ? 0 : (S.push ? 30 : 20), started: Date.now(), helped: false, last: '' };
       if (mode === 'place') { R.plan = v.levels.map(function (l) { return l.id; }); R.pi = 0; R.pn = 0; R.pfail = false; }
+      gsJingle('game-jingle-start'); gsMusic(gsPick(mode === 'boss' ? 'boss' : 'play'));
       world('roundStart', { mode: mode, need: R.need, level: cur, ch: mode === 'boss' ? lvId : (cur && cur.ch) });
       nextItem();
     }).catch(function () { if (S) paint(top(GAMES[S.id].name) + '<div class="tlg-panel"><h2>The round could not start</h2><p>Check the internet and try again.</p><div class="tlg-acts">' + K().main(K().WORDS.tryAgain, 'data-tlg="map"') + '</div></div>'); });
@@ -383,6 +443,7 @@
     world('roundEnd', sum);
     var extra = hook('endLines', sum); if (extra && extra.length) lines = lines.concat(extra.filter(Boolean).map(String));
     sfx(mastered || res.bossWon ? 'mastered' : res.newBest ? 'best' : 'done');
+    gsMusic(gsPick('map')); if (mastered) gsJingle('game-jingle-summit'); else if (res.bossWon) gsJingle('game-jingle-chapter');
     S.screen = 'end'; S.round = null; S.say = head + ' ' + lines.join(' ');
     paint(top(GAMES[S.id].name, moneyPill()) + '<div class="tlg-panel"><h2>' + esc(head) + '</h2>' +
       '<div class="tlg-stars" aria-label="' + stars.filter(Boolean).length + ' of 3 stars">' + stars.map(function (x) { return '<span class="' + (x ? '' : 'off') + '">★</span>'; }).join('') + '</div>' +
@@ -407,7 +468,7 @@
     try { var gw = GAMES[S.id].world; if (gw && gw.destroy) gw.destroy(S.api); } catch (e) {}
     document.removeEventListener('keydown', onKey, true);
     var r = el(); if (r) r.remove(); document.body.classList.remove('tlg-on');
-    var back = S && S.onClose; S = null; sfx('close');
+    gsMusicStop(400); GS.want = ''; var back = S && S.onClose; S = null; sfx('close');
     try { if (back) back(); } catch (e) {}
   }
   function onKey(e) {
@@ -464,7 +525,8 @@
       r.innerHTML = '<div class="tlg-world"></div><div class="tlg-ui"></div>'; document.body.appendChild(r); document.body.classList.add('tlg-on');
       r.addEventListener('click', onClick); document.addEventListener('keydown', onKey, true);
       S = { id: id, from: opts.from || '', onClose: opts.onClose, opened: Date.now(), push: false, screen: 'load', view: null, preview: !!opts.preview,
-        api: { flat: reduce(), reduce: reduce(), sfx: sfx, say: say, setFlat: function (f) { if (S) S.api.flat = !!f; } } };
+        api: { flat: reduce(), reduce: reduce(), sfx: sfx, say: say, sound: gsSound, music: gsMusic, setFlat: function (f) { if (S) S.api.flat = !!f; } } };
+      gsCtx(); gsPreload();   /* he just tapped to open the game: the audio may start now */
       world('mount', r.querySelector('.tlg-world'));
       paint(top(GAMES[id].name) + '<div class="tlg-panel"><h2>' + esc(GAMES[id].name) + '</h2><p>Getting your ' + w('trail') + ' ready…</p></div>');
       sfx('open');
@@ -497,6 +559,7 @@
   }
   setInterval(lessonDoor, 700);
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-tlgdoor]'); if (!b) return; e.preventDefault(); W.TLGAME.open(b.getAttribute('data-tlgdoor'), { from: 'lesson' }); });
+  W.TLGAME.sounds = function () { return { want: GS.want, music: GS.musId, jingle: GS.jingle || '', played: GS.played.slice(), loading: Object.keys(GS.wait).concat(Object.keys(GS.buf)) }; };   /* for the checks (tests/lib/games.js) */
   W.TLGAME.gameFor = gameFor;   /* which game practises this lesson ('' for none) */
   /* THE GAME IS THE PRACTICE (master prompt 1.4): a skill a game masters (its register({skills}), the same lesson ids as the server's
      GC_GAMES masters) is kept strong inside the game (the core's item picker brings mastered levels back), so the Daily Mix and the Quick
