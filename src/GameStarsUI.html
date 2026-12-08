@@ -609,6 +609,7 @@
           document.head.appendChild(st); }
         var me = V;
         me.goFlat = function () { if (V !== me || !me.S || me.S.flat) return; W.TLSTARS_slow = true; me.S.destroy(); me.S = null; me.sp = null; mk(true); };
+        V.stripIv = setInterval(function () { if (V && V.S && V.S.flat) drawStrip(0); }, 250);   /* the flat version paints only on a change: the strip still steps aside when a card (end, How to do it) reaches over it */
         function mk(flat) { return W.TLStage.make(el, { mood: 'night', ground: 'slate', reduce: me.reduce, flat: flat, fov: 60, onSlow: function () { me.goFlat(); } }).then(function (S) {   /* B7: a slow machine moves to the flat version */
           if (V !== me) { S.destroy(); return; } V.S = S;
           if (S.flat) { S.frame = flatFrame; S.start(); if (V.it) startItem(V.it); return; }
@@ -650,7 +651,7 @@
       roundEnd: function (s) { if (!V) return; V.endOn = true; V.it = null; V.mode = ''; V.lampList = []; V.sel = {}; V.seq = []; syncLamps(); V.dawnOn = !!(s && s.stones >= (s.need || 20)); if (V.dawnOn) V.gateT = performance.now() / 1000; V.fl = field(V.lv); var bz = ROAD[Math.min(ROAD.length - 1, V.bends || 0)].az; V.goal = { az: small() ? bz : -6, alt: 23, fov: 60, cx: innerWidth / 2, cy: innerHeight * 0.5 };   /* review 2: the lit chart above, the road and the travellers' lantern along the bottom, only the wall's cap */ built(); repaintFlat(); },
       key: function (e) { key(e); },
       targetPx: function () { return V && V.it ? px() : 0; },
-      destroy: function () { if (!V) return; try { V.el.removeEventListener('pointerup', tap); document.removeEventListener('pointerup', tapUi, true); } catch (e) {} if (V.S) V.S.destroy(); try { if (W.TLVoice) TLVoice.cancel(); } catch (e) {} var b = document.getElementById('gs-built'); if (b) b.remove(); if (V.strip) V.strip.remove(); V = null; }
+      destroy: function () { if (!V) return; clearInterval(V.stripIv); try { V.el.removeEventListener('pointerup', tap); document.removeEventListener('pointerup', tapUi, true); } catch (e) {} if (V.S) V.S.destroy(); try { if (W.TLVoice) TLVoice.cancel(); } catch (e) {} var b = document.getElementById('gs-built'); if (b) b.remove(); if (V.strip) V.strip.remove(); V = null; }
     }
   });
   /* the core's interface layer lies over the world (pointer events pass through its empty parts): a tap there is a tap on the sky */
