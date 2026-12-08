@@ -233,7 +233,7 @@
       var band = new T.Mesh(new T.CylinderGeometry(0.135, 0.135, 0.12, 16), new T.MeshStandardMaterial({ color: 0xc8a24a, metalness: 0.6, roughness: 0.35 })); band.position.set(0.3, 2.25, 1.15); Z.boat.add(band);
       [[-0.33, -0.5], [0.33, -0.5], [-0.33, -1.15], [0.33, -1.15]].forEach(function (c) { var crate = S.box(0.6, 0.55, 0.6, 'wood', 0.8); crate.position.set(c[0], 0.9, c[1]); Z.boat.add(crate); });
       var top = S.box(0.6, 0.5, 0.6, 'wood', 0.8); top.position.set(0, 1.42, -0.82); Z.boat.add(top);
-      var pic = new Image(); pic.onload = function () { if (!Z || !Z.boat) return; var boy = S.cutout(pic, 1.15); boy.position.set(-0.45, 0.62, 1.6); Z.boat.add(boy); }; pic.src = '/pics/game-boy-flat.webp';   /* the pilot: the player himself */
+      var pic = new Image(); pic.onload = function () { if (!Z || !Z.boat) return; var boy = S.cutout(pic, 1.35); boy.position.set(0.42, 0.62, -1.95); Z.boat.add(boy); }; pic.src = '/pics/game-boy-flat.webp';   /* the pilot: the player himself */
       sc.add(Z.boat);
       Z.level = 0; Z.want = 0.15; Z.lock = 0; Z.boatZ = 0; Z.boatY = lockY(0) - DEPTH + 0.15 * DEPTH; Z.open = 0;
       S.onFrame(function (dt, t) {
