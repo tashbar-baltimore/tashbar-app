@@ -8,7 +8,8 @@
        height on screen is measured (B4);
      - with no three.js (no WebGL, or the file cannot be reached) the stage gives the flat version, never an error;
      - destroy() leaves nothing behind;
-     - a painted model (art/models) loads through stage.model with three.js's GLTFLoader from web/vendor/three, wearing its paintings.
+     - a painted model (art/models) loads through stage.model with three.js's GLTFLoader from web/vendor/three, wearing its paintings;
+     - every texture id names its real painting (TLStage.FILES), and that file is in art/pics.
    Returns { fails, oks }. */
 const fs = require('fs'), path = require('path');
 const VENDOR = path.join(__dirname, '..', '..', 'web', 'vendor', 'three');
@@ -105,6 +106,9 @@ async function page(pg) {
       if (md.none !== null && !md.err) f('stage.model of a missing id must give null');
       if (!md.err && md.meshes) oks.push('game kit world: painted models load through stage.model (game-stone-2: ' + md.meshes + ' painted parts); a missing one gives null');
     }
+    const files = await pg.evaluate(() => ({ tex: window.TLStage ? TLStage.TEX : [], files: (window.TLStage && TLStage.FILES) || {} }));
+    files.tex.forEach(id => { const n = files.files[id]; if (!n) f('texture "' + id + '" has no real painting in TLStage.FILES');
+      else if (!fs.existsSync(path.join(__dirname, '..', '..', 'art', 'pics', n))) f('texture "' + id + '": its painting art/pics/' + n + ' is missing'); });
     if (!r.three) oks.push('game kit world: three.js could not start here (no WebGL): only the flat version was checked');
     oks.push('game kit voice and director: one voice at a time, questions first, 3 s lead; runs of 6-8 pieces, none twice in a row, calm after hard, never the same order twice');
     oks.push('game kit world: ' + Object.keys(r.seams).length + ' painted textures tile with no seam; stages in every mood ' + JSON.stringify(r.moods) + ' with no plain shape, within the budget');
