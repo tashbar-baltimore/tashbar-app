@@ -11,7 +11,8 @@
        gc:<sid>:<day>:<game>:<round>:<n>), so a resent round pays nothing more;
      - MASTERY (HoS DECISION 2026-12-02): a level is mastered when a round on it is 90%+ right (at least GC.MIN_Q answers on it) at the game's
        target speed on two different days; a skill is mastered when all its levels (game.masters) are mastered or placed. The page then marks
-       that lesson mastered in his saved state (only GAME skills are listed in masters);
+       that lesson mastered in his saved state (only GAME skills are listed in masters; a BOTH skill goes in the game's practices list instead,
+       which never masters anything here: the lesson's check decides, and src/DailyPlan.js tdlPracticeFor_ puts the game on his list as practice);
      - EVIDENCE: every answer is an evidence row (phase 'game') under its level's skill, the same tab lessons write, for his teacher and the
        gap map.
    Calls (boys; staff may look): gcMine(token, sid, game), gcStart(token, sid, game) -> a single-use round id, gcSave(token, sid, game, round). Kindergarten and Grade 1 boys: { ok:false, why:'k1' }. */
