@@ -72,6 +72,7 @@ body.hb-on #cpF{z-index:2147483646!important}
 #hub .h-row:hover .h-step{background:#fff}
 #hub .h-sk b{font-weight:600;display:inline}
 #hub .h-sk small{display:block;color:var(--mut);font-size:13px}
+#hub .h-gl{display:block;margin-top:3px;font-size:12.5px;font-weight:700;color:#1d5f8a}
 #hub .h-nos{font-size:11.5px;font-weight:700;color:#8a5a00;background:#fff1cc;border-radius:999px;padding:1px 8px;margin-left:6px;white-space:nowrap}
 #hub .h-st{display:inline-flex;align-items:center;font-size:13px;color:var(--mut);white-space:nowrap}
 #hub .h-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
@@ -217,7 +218,9 @@ body.hb-play #cpBack{display:none!important}
  function head(path,title,lead,facts,jump){ return '<div class="h-ph"><div class="h-w"><div class="h-path">'+esc(path)+'</div><h1>'+esc(title)+'</h1>'+(lead?'<p class="h-lead">'+esc(lead)+'</p>':'')+(facts?'<div class="h-facts">'+facts+'</div>':'<div style="height:18px"></div>')+(jump||'')+'</div></div>'; }
  function factsOf(c){ return [[c.built,'skills a boy can play'],[c.r2,'new lessons'],[c.gm,'game lessons'],[c.ob+c.pr,'older or practice'],[c.pl,'not built yet'],[c.blank,'skills not written yet']].filter(function(x,i){ return i<2||x[0]; }).map(function(x){ return '<div><b>'+x[0]+'</b>'+x[1]+'</div>'; }).join(''); }
  function key(){ return '<div class="h-key">'+ORDER.map(function(k){ return '<span><i class="h-dot" style="background:'+DOT[k]+'"></i>'+ST[k][0]+'</span>'; }).join('')+'</div>'; }
- function row(x,where){ return '<button class="h-row" data-sk="'+esc(x.id)+'"><span class="h-step">'+x.step+'</span><span class="h-sk">'+(x.sk?'<b>'+esc(x.sk)+'</b>':'<b>'+esc(x.n)+'</b><span class="h-nos">skill not written yet</span>')+'<small>'+(where?esc(pathOf(x))+' · ':'')+esc(strand(x))+(x.sk&&x.n!==x.sk?' · lesson “'+esc(x.n)+'”':'')+'</small></span><span class="h-st"><i class="h-dot" style="background:'+DOT[x.st]+'"></i>'+ST[x.st][0]+'</span></button>'; }
+ /* the games on this rung (master prompt 1.5): the lesson teaches it, then these game levels practise it (GameCore.js gcLadder) */
+ function glLine(id){ var a=(H.gl||{})[id]; if(!a||!a.length) return ''; return '<span class="h-gl" data-gl="'+esc(id)+'">Practise: '+a.map(function(e){ return esc(e.name)+' ('+esc(e.lv.join(', '))+')'+(e.m?'':'; the lesson decides mastery'); }).join('; ')+'</span>'; }
+ function row(x,where){ return '<button class="h-row" data-sk="'+esc(x.id)+'"><span class="h-step">'+x.step+'</span><span class="h-sk">'+(x.sk?'<b>'+esc(x.sk)+'</b>':'<b>'+esc(x.n)+'</b><span class="h-nos">skill not written yet</span>')+'<small>'+(where?esc(pathOf(x))+' · ':'')+esc(strand(x))+(x.sk&&x.n!==x.sk?' · lesson “'+esc(x.n)+'”':'')+'</small>'+glLine(x.id)+'</span><span class="h-st"><i class="h-dot" style="background:'+DOT[x.st]+'"></i>'+ST[x.st][0]+'</span></button>'; }
  function ladder(list){ var g={}; list.forEach(function(x){ (g[x.L]=g[x.L]||[]).push(x); }); var Ls=Object.keys(g).map(Number).sort(function(a,b){ return (a||99)-(b||99); });
   return Ls.map(function(L){ var c=tally(g[L]); return '<section class="h-lvl" id="hb-lv-'+L+'"><div class="h-lvlh"><h3>'+esc(lvName(list[0].s,L))+'</h3>'+meter(c)+'<small>'+c.n+' skills'+(c.pl?' · '+c.pl+' not built':'')+'</small></div>'+g[L].map(function(x){ return row(x); }).join('')+'</section>'; }).join(''); }
  function ladderPage(path,title,lead,list){ if(!list.length) return start(); var c=tally(list), Ls=uniq(list.map(function(x){ return x.L; })).sort(function(a,b){ return (a||99)-(b||99); });
@@ -349,6 +352,7 @@ body.hb-play #cpBack{display:none!important}
  function syncBody(){ try{ var on=$('hub').style.display!=='none'; document.body.classList.toggle('hb-on',on); if(on&&$('cpBack')) $('cpBack').textContent='← Back to staff view'; }catch(e){} }
  try{ new MutationObserver(syncBody).observe($('hub'),{attributes:true,attributeFilter:['style']}); }catch(e){}
  function open(){ $('hub').style.display='flex'; if(H.data) return; var s=sess(); if(!s||s.role!=='staff'||!s.token) return denied();
+  call('gcLadder',s.token).then(function(r){ H.gl=r||{}; if(H.all.length) page(); }).catch(function(){});
   if(LITE){ H.data={}; lite(s.token,0); return; }
   call('hubData',s.token).then(function(r){ H.data=r||{}; $('hbWho').textContent='Staff · '+((r&&r.name)||''); boot(0); }).catch(function(e){ denied(e); }); }
  function lite(t,n){ call('hubCatalog',t).then(function(r){ if(r&&r.cat){ try{ unpackCat(r.cat); page(); if(H.warm&&window.TL_PORTAL) TL_PORTAL.unwarm(); return; }catch(e){} }

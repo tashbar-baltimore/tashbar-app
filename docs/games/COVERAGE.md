@@ -24,6 +24,7 @@ No other game is registered in `GC_GAMES` yet. My Kingdom has 8 more regions wai
 | Door | Sky Bridges | Every future game | Notes |
 |---|---|---|---|
 | Today's list | LIVE (#1272) | automatic | A MATH/READ/LANG line whose next step is in a game's `masters` IS the game (`src/DailyPlan.js:79`). Other subjects (KODESH, KNOW) need the same when they get games. |
+| Staff skill ladder | LIVE: each game level shows on its rung ("Practise: The Sky Bridges (Times 3, Times 4, Times 6)") | automatic | `gcLadder` (src/GameCore.js) from each level's `skill`; drawn in `src/StaffHub.html` `glLine`. |
 | Game Pavilion | LIVE (#1274) | automatic | Every `TLGAME.list()` game is a tile (`src/ShCity.html`). |
 | Lesson Done screen | LIVE for MATH.OPS L03-L06, grade 2+ | automatic | The core offers "Practice game: <name>" on the Done screen of any lesson a game `covers` (`src/GameCoreUI.html`, `TLGAME.gameFor`). |
 | Independent Study, standard list | LIVE: the autopilot list includes `sky` (`src/ClassesBucket.js:274`) | automatic | The boy's card names the game's subject ("Math game", `src/ClassMode.html:307`, #1280). |
