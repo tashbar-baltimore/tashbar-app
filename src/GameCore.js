@@ -58,7 +58,7 @@ function gcRight_(G, lvId, d) {   /* the one right answer, or null when d is not
   return a == null ? null : String(a);
 }
 /* the same number: "0.75" and ".75", "-3" and "−3" (the page uses the same rule); anything else must match exactly */
-function gcSame_(g, right) { g = String(g == null ? '' : g).replace(/\u2212/g, '-').trim(); right = String(right); if (g === right) return true;
+function gcSame_(g, right) { g = String(g == null ? '' : g).replace(/\u2212/g, '-').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').trim(); right = String(right).replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"'); if (g === right) return true;   /* curly and straight quotes and apostrophes are the same (G-E4) */
   var num = /^-?(\d+\.?\d*|\.\d+)$/; if (!num.test(g) || !num.test(right)) return false; return Math.abs(Number(g) - Number(right)) < 1e-9; }
 function gcDone_(s) { return s === 'mastered' || s === 'placed' || s === 'built'; }   /* built = one strong day: the next level opens; mastered needs a second day */
 function gcCur_(G, st) { for (var i = 0; i < G.levels.length; i++) { var x = st.lv[G.levels[i].id]; if (!x || !gcDone_(x.s)) return G.levels[i].id; } return ''; }
