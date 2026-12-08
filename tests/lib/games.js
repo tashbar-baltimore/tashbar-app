@@ -399,7 +399,34 @@ async function page(pg) {
             if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000))) bad('inputs: right spots and right blocks (a curly apostrophe too) must end the round');
           }
           TLGAME.close(); await sleep(100);
-          /* 3b4. BUILD and ORDER (G-E5, docs/games/CORE-API.md): build: one row of pegs 0-9 per place (tallies, never a numeral of what
+          /* 3b4. MULTI (G-E4, docs/games/CORE-API.md): he taps every word that needs a fix (a second tap lets it go), then Check; the answer is
+             the indices joined by ','; a miss shows what he picked and rings every right word */
+          TLGAME.register({ id: 'multitest', name: 'Multi test', answer: () => '0,2', inputFor: () => 'multi', spot: () => ['the', 'old', 'mill'],
+            show: () => ({ text: 'the old mill', say: 'multi' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+          TLGAME.open('multitest', { from: 'test' });
+          if (!(await waitFor(() => Q('#tlg [data-tlg="play"]')))) bad('multi: the map did not open');
+          else {
+            tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+            let missed = false, g5 = 0;
+            while (TLGAME.state() && TLGAME.state().round && g5++ < 80) {
+              await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R5 = TLGAME.state().round; if (!R5) break;
+              const ws = document.querySelectorAll('#tlg .tlg-spot [data-tlg="m"]');
+              if (ws.length !== 3 || !Q('#tlg .tlg-pad [data-m="ok"]') || Q('#tlg [data-tlg="s"][data-s="ok"]')) { bad('multi: shows the 3 words as tap targets and a Check key, no Clean key'); break; }
+              if (!missed) {
+                missed = true; tap('[data-tlg="m"][data-m="0"]'); tap('[data-tlg="m"][data-m="1"]'); tap('[data-tlg="m"][data-m="1"]');
+                if (Q('#tlg [data-m="1"]').getAttribute('aria-pressed') !== 'false' || Q('#tlg [data-m="0"]').getAttribute('aria-pressed') !== 'true') bad('multi: a tap marks a word, a second tap lets it go');
+                tap('[data-tlg="m"][data-m="ok"]');
+                if (!(await waitFor(() => Q('#tlg .tlg-typed'), 1500)) || Q('#tlg .tlg-typed s').textContent !== 'the' || document.querySelectorAll('#tlg .tlg-spot .tlg-c-right').length !== 2) bad('multi: a miss shows what he picked and rings every right word');
+                await sleep(2400); continue;
+              }
+              tap('[data-tlg="m"][data-m="2"]'); tap('[data-tlg="m"][data-m="0"]');
+              if (g5 % 2) document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); else tap('[data-tlg="m"][data-m="ok"]');
+              await sleep(300);
+            }
+            if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000))) bad('multi: right picks (in any order, Check or Enter) must end the round');
+          }
+          TLGAME.close(); await sleep(100);
+          /* 3b5. BUILD and ORDER (G-E5, docs/games/CORE-API.md): build: one row of pegs 0-9 per place (tallies, never a numeral of what
              he built), one tap sets the place, then Check; the keys 1-4 add one, Shift takes one off; a miss says "You built" with his count by place.
              order: he taps the tiles in order (or the keys 1-4), Undo takes the last back, the last tap answers */
           const BA = d => (d[0] % 2) ? String((d[0] % 10) * 10 + (d[1] % 10)) : 'a, b, c, d';

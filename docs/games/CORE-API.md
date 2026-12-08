@@ -56,10 +56,13 @@ TLGAME.register({
   /* input: the core draws a number pad; input: 'choices' draws 2-4 big key tiles instead (G-E1W, 2026-12-03): choices(item) gives the words
      (the right one is always kept on the ring), a tap or the keys 1-4 is the answer, a miss says "You picked ..." and marks the right tile */
   input: 'choices', choices: function (item) { return ['were', 'where', 'wear']; },
+  keys: 'big',   /* optional (G-E4): the key tiles at 48 px (40 px on a phone), the B4 size; keep each tile's words short */
   show: function (item) { return { text: '7 × 8', say: '7 times 8' }; },   /* or { html: 'We {in} late.', say, long: true (a sentence: smaller, wraps), tag: 'Twin lock' }; html is the game's own escaped markup, {in} is where the answer goes */
   missSay: function (item) { return 'We were late.'; },   /* optional: what read-aloud says after a miss (default: "<say> is <answer>.") */
   words: { level: 'door', Level: 'Door', levels: 'doors', unit: 'lock', units: 'locks', Units: 'Locks', item: 'word', trail: 'tower', build: 'Open', builds: 'opens', built: 'opened', crossed: 'Door open!', higher: 'The tower wakes up!', rule: 'Each right key turns a lock. 20 locks open the door.', test: 'tower test', Test: 'Tower test', round: 'climb' },   /* optional: the game's own words on the core's screens (default: The Sky Bridges' bridge, stone, fact, trail; test/Test name the chapter test, default 'chapter test'; round names one play, default 'round': 'Next round', 'One more round') */
-  /* inputs per item (G-E4, 2026-12-03): inputFor(item) returns 'pad' | 'choices' | 'spot' | 'blocks' | 'build' | 'order' | 'world'.
+  /* inputs per item (G-E4, 2026-12-03): inputFor(item) returns 'pad' | 'choices' | 'spot' | 'multi' | 'blocks' | 'build' | 'order' | 'world'.
+     multi: like spot (spot(item) gives the words), but he taps EVERY word that needs a fix (a second tap lets it go) and presses Check (or
+     Enter); the answer is the tapped indices in order joined by ',' ('0,2'); a miss shows what he picked and rings every right word; no Clean key.
      spot: spot(item) gives the document's words; each word is a big tap target (40 px+) and a Clean key sits below; the answer is the word's
      index as a string, or 'ok' for Clean; a miss names the word he tapped and rings the right one. words.clean names the Clean key.
      blocks: blocks(item) gives up to 18 letter or mark blocks; he builds the answer (keyboard letters work too) and presses Check; the page
