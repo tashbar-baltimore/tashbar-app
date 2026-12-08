@@ -56,14 +56,14 @@ var GS_BANK = {
     ['front', 'וּמַיִם', 'and water', 'ו', 'water'],
     ['trace', 'יוֹם · וְעֵץ', 'day|and|a tree', 'english'], ['trace', 'לַיְלָה · וְאֶרֶץ', 'night|and|land', 'english'],
     ['trace', 'עֵץ · וּמַיִם', 'a tree|and|water', 'english'],
-    ['trace', 'וְעֵץ', 'find the hook ו in front|say and|say the word after it', 'steps'],
+    ['trace', 'וְעֵץ', 'find the hook letter in front|say and|say the word after it', 'steps'],
     ['find', 'וְלַיְלָה · אוֹר · וּמַיִם · יוֹם · וְעֵץ', '1,3,5', 'every word with the hook ו (and) in front'],
     ['find', 'עֵץ · וְאוֹר · שָׁמַיִם · יוֹם · וְאֶרֶץ', '2,5', 'every word with the hook ו (and) in front'],
     ['find', 'לַיְלָה · מַיִם · וְיוֹם · וְשָׁמַיִם', '3,4', 'every word with the hook ו (and) in front'],
     ['find', 'מַיִם · וְיוֹם · אֶרֶץ · וְלַיְלָה · שָׁמַיִם', '2,4', 'every word with the hook ו (and) in front'],
     ['trace', 'אֶרֶץ · וּמַיִם', 'land|and|water', 'english'], ['trace', 'שָׁמַיִם · וְעֵץ', 'sky|and|a tree', 'english'],
     ['trace', 'עֵץ · וְלַיְלָה', 'a tree|and|night', 'english'], ['trace', 'מַיִם · וְאֶרֶץ', 'water|and|land', 'english'],
-    ['trace', 'וּמַיִם', 'find the hook ו in front|say and|say the word after it', 'steps']
+    ['trace', 'וּמַיִם', 'find the hook letter in front|say and|say the word after it', 'steps']
   ],
   /* A3 Little letters in front: the, in, to, from (LK.CHU.L02.04), on the seven words */
   A3: [
