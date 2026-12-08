@@ -161,6 +161,10 @@
     (V.proc || []).concat(V.roof || []).forEach(function (o) { o.visible = false; }); }
   function glowCanvas(n, rgb, core) { var c = document.createElement('canvas'); c.width = c.height = n; var x = c.getContext('2d'), g = x.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2);
     g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(core || 0.12, 'rgba(' + rgb + ',0.95)'); g.addColorStop(0.4, 'rgba(' + rgb + ',0.28)'); g.addColorStop(1, 'rgba(' + rgb + ',0)'); x.fillStyle = g; x.fillRect(0, 0, n, n); return c; }
+  function starCanvas() { var n = 128, c = document.createElement('canvas'); c.width = c.height = n; var x = c.getContext('2d'), h = n / 2, g = x.createRadialGradient(h, h, 0, h, h, h);   /* review 20: a star is a crisp point in a soft halo with a fine four-point glint, not a fuzzy ball */
+    g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.07, 'rgba(255,255,255,1)'); g.addColorStop(0.14, 'rgba(255,236,180,0.8)'); g.addColorStop(0.36, 'rgba(255,236,180,0.16)'); g.addColorStop(1, 'rgba(255,236,180,0)'); x.fillStyle = g; x.fillRect(0, 0, n, n);
+    [[1, 0], [0, 1]].forEach(function (d) { var lg = x.createLinearGradient(h - d[0] * h, h - d[1] * h, h + d[0] * h, h + d[1] * h); lg.addColorStop(0, 'rgba(255,240,200,0)'); lg.addColorStop(0.5, 'rgba(255,250,230,0.85)'); lg.addColorStop(1, 'rgba(255,240,200,0)'); x.fillStyle = lg; if (d[0]) x.fillRect(4, h - 1.2, n - 8, 2.4); else x.fillRect(h - 1.2, 4, 2.4, n - 8); });
+    return c; }
   function ringCanvas() { var c = document.createElement('canvas'); c.width = c.height = 128; var x = c.getContext('2d'); var hg = x.createRadialGradient(64, 64, 30, 64, 64, 62); hg.addColorStop(0, 'rgba(255,214,120,0)'); hg.addColorStop(0.6, 'rgba(255,214,120,0.32)'); hg.addColorStop(1, 'rgba(255,214,120,0)'); x.fillStyle = hg; x.fillRect(0, 0, 128, 128);
     x.strokeStyle = 'rgba(255,224,150,0.85)'; x.lineWidth = 2.5; x.beginPath(); x.arc(64, 64, 46, 0, 7); x.stroke();
     [0, 1, 2, 3].forEach(function (i) { var a = i * Math.PI / 2, gx = 64 + Math.cos(a) * 56, gy = 64 + Math.sin(a) * 56, gl = x.createRadialGradient(gx, gy, 0, gx, gy, 7); gl.addColorStop(0, 'rgba(255,248,220,1)'); gl.addColorStop(1, 'rgba(255,220,140,0)'); x.fillStyle = gl; x.beginPath(); x.arc(gx, gy, 7, 0, 7); x.fill(); });   /* review 15: a soft gold halo with four glints, not a donut */
@@ -247,7 +251,7 @@
     var mtex = texOf(T, mcv); mtex.wrapS = T.RepeatWrapping; mtex.repeat.set(5, 1);
     V.mist = new T.Mesh(new T.PlaneGeometry(2400, 70), new T.MeshBasicMaterial({ map: mtex, transparent: true, opacity: 0, depthWrite: false, fog: false })); V.mist.position.copy(dir(0, 7, T).multiplyScalar(300).add(V.eye)); V.mist.lookAt(V.eye); V.mist.renderOrder = 6; sc.add(V.mist);
     /* the chart: every star at its place, its English name, and its family's lines */
-    var starT = texOf(T, glowCanvas(64, '255,236,180')), ringT = texOf(T, ringCanvas()); V.sp = {}; V.fams = {};
+    var starT = texOf(T, starCanvas()), ringT = texOf(T, ringCanvas()); V.sp = {}; V.fams = {};
     STARS.forEach(function (s) {
       var p = dir(s.az, s.alt, T).multiplyScalar(RS).add(V.eye);
       var g = new T.Sprite(new T.SpriteMaterial({ map: starT, transparent: true, depthWrite: false, fog: false, blending: T.AdditiveBlending })); g.position.copy(p); sc.add(g);
@@ -646,7 +650,8 @@
     STARS.forEach(function (s) { if (!up(s, lv)) return; var q = P(s.az, s.alt), X = q[0], Y = q[1]; if (X < -80 || X > w + 80 || Y > hz) return;
       var o = V.sp2[s.t] || {}, tgt = !!on[s.t] || (V.mode === 'fam' && on[s.f]), r = (V.mode === 'lamps' ? (o.lit ? 5 : 3) : o.lit ? (tgt ? 10 : 7) : tgt ? 8 : 4) * dpr, rc = r * 3 / dpr; if (V.endOn || Y / dpr < 74 + rc * 0.5) return; if (card && X / dpr > card.left - rc && X / dpr < card.right + rc && Y / dpr > card.top - rc && Y / dpr < card.bottom + rc) return;   /* review 9: no glow half under a card (flat) */
       var gr = x.createRadialGradient(X, Y, 0, X, Y, r * 3);
-      gr.addColorStop(0, '#fff'); gr.addColorStop(0.3, o.lit ? 'rgba(255,215,106,.95)' : 'rgba(220,230,255,.85)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.beginPath(); x.arc(X, Y, r * 3, 0, 7); x.fill();
+      var cl0 = o.lit ? '255,215,106' : '220,230,255'; gr.addColorStop(0, '#fff'); gr.addColorStop(0.1, '#fff'); gr.addColorStop(0.2, 'rgba(' + cl0 + ',.85)'); gr.addColorStop(0.45, 'rgba(' + cl0 + ',.22)'); gr.addColorStop(1, 'rgba(' + cl0 + ',0)'); x.fillStyle = gr; x.beginPath(); x.arc(X, Y, r * 3, 0, 7); x.fill();   /* review 20: a crisp point in a soft halo, not a flat blob */
+      if (r * 3 > 14 * dpr) { x.strokeStyle = 'rgba(' + cl0 + ',.45)'; x.lineWidth = 1.2 * dpr; x.beginPath(); x.moveTo(X - r * 2.6, Y); x.lineTo(X + r * 2.6, Y); x.moveTo(X, Y - r * 2.6); x.lineTo(X, Y + r * 2.6); x.stroke(); }   /* a fine four-point glint on the bigger stars */
       if (V.tg0 && V.tg0.id === s.t) { x.strokeStyle = '#ffd66e'; x.lineWidth = 4 * dpr; x.beginPath(); x.arc(X, Y, r * 3.4, 0, 7); x.stroke(); }
       var shown0 = V.mode === 'shown' && V.light && V.light.indexOf(s.t) >= 0, named = shown0 || (V.mode === 'shown' && s.f === V.zoom) || (V.mode === 'star' && inZ(s) && !V.hideNames) || (V.mode === 'trace' && V.fl.indexOf(s.f) >= 0) || (o.lit && V.mode !== 'fam' && V.mode !== 'shown'); if (V.mode === 'lamps') named = false;   /* review 5: no star name over the lamps */
       var n = ((V.mode === 'star' || V.mode === 'trace') && tgt) || shown0 ? px() : 24, c0 = scr(s.az, s.alt), rq0 = tgt ? 18 : 10; taken.push([c0[0] - rq0, c0[0] + rq0, c0[1] - rq0, c0[1] + rq0]);   /* review 19: no name on a star's glow */
