@@ -12,7 +12,7 @@
    - FULL, in the Curriculum Preview page: every lesson is loaded; it saves a fresh list when the lessons changed
      (hubSaveCatalog), and runs what the portal asked for (?play=kind:id), then hands back (TL_PORTAL.closePlay).
    Classes start with h- and #hub resets every inherited style, because the student page around it styles common class names. */
-body.hb-on #pkBar,body.hb-on #tlcash{display:none!important}
+body.hb-on #pkBar{display:none!important}
 body.hb-on #cpF{z-index:2147483646!important}
 #cpBack{left:16px!important;top:12px!important;transform:none!important;z-index:2147483644!important}
 #hub{--ink:#14213d;--mut:#5a6478;--line:#e3e7f0;--soft:#f4f6fb;--navy:#14213d;--gold:#f2b84b;--pri:#2448c9;
@@ -72,6 +72,7 @@ body.hb-on #cpF{z-index:2147483646!important}
 #hub .h-row:hover .h-step{background:#fff}
 #hub .h-sk b{font-weight:600;display:inline}
 #hub .h-sk small{display:block;color:var(--mut);font-size:13px}
+#hub .h-gl{display:block;margin-top:3px;font-size:12.5px;font-weight:700;color:#1d5f8a}
 #hub .h-nos{font-size:11.5px;font-weight:700;color:#8a5a00;background:#fff1cc;border-radius:999px;padding:1px 8px;margin-left:6px;white-space:nowrap}
 #hub .h-st{display:inline-flex;align-items:center;font-size:13px;color:var(--mut);white-space:nowrap}
 #hub .h-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
@@ -135,8 +136,9 @@ body.hb-play #cpBack{display:none!important}
  var ST={r2:['New lesson','Finished in the new shape (Round 2)'],nf:['New shape, Round 1','To be redone by the Round 2 rules'],gm:['Game lesson','Taught by a full game lesson'],ob:['Older lesson','A lesson in the old shape'],pr:['Practice only','Questions and Teacher Time, no full lesson yet'],pl:['Not built yet','Planned, no lesson yet']};
  var ORDER=['r2','nf','gm','ob','pr','pl'], DOT={r2:'#1f8a4c',nf:'#2bb3a3',gm:'#5b6cf0',ob:'#d99a00',pr:'#9aa3b5',pl:'#d64545'};
  /* stand-alone games: [group, name, what, for whom, how it opens (tried in order), arguments]. A game that teaches one skill lives on that skill's ladder. */
- var GAMES=[['Kodesh games','Kodesh Quest','51 Kodesh games and the Island Lessons: Kriyah, Chumash, Parsha and more.','K–8',['tlKinderKriyah']],['Kodesh games','Torah Tracks','36 Kodesh lessons on three tracks, with a passport he stamps.','K–8, three bands',['tlTT.passport']],['Kodesh games','Taryag Quest','The 613 mitzvos across 14 worlds.','All grades',['TL_TRY_OPEN']],['Kodesh games','Chumash & Timeline Lab','Six hands-on labs: build the pasuk, the timeline, the map.','Grade 3 and up',['CLAB.openLab']],['Kodesh games','Chumash by Parsha','The Chumash page of the week, pasuk by pasuk.','All grades',['tlChm.open']],
-  ['Play together','Chavrusa Arena','Duels with a friend by code, or pass-and-play on one screen.','All grades',['SHK.go'],['arena']],['Review games','Mistake Detective','Six cases: find the mistake and fix it.','All grades',['TL_MD.open']],['Review games','Daily Mix','A mixed review of skills he already knows.','All grades',['TLREVIEW.startMix']],['Workbooks','Block Builders workbook','The family workbook for carrying and borrowing, with a pen.','Math levels 2–4',['BBX.openBook']],
+ var GAMES=[['Kodesh games','Kodesh Quest','51 Kodesh games and the Island Lessons: Kriyah, Chumash, Parsha and more.','K–8',['SHK.go'],['kq']],['Kodesh games','Torah Tracks','36 Kodesh lessons on three tracks, with a passport he stamps.','K–8, three bands',['tlTT.passport']],['Kodesh games','Taryag Quest','The 613 mitzvos across 14 worlds.','All grades',['TL_TRY_OPEN']],['Kodesh games','Chumash & Timeline Lab','Six hands-on labs: build the pasuk, the timeline, the map.','Grade 3 and up',['SHK.go'],['chumashlab']],['Kodesh games','Chumash by Parsha','The Chumash page of the week, pasuk by pasuk.','All grades',['tlChm.open']],
+  ['Practice games','The Sky Bridges','Math facts from adding to dividing, in six chapters. Here every bridge and chapter test is open.','Grade 2 and up',['TL_CP.game'],['sky']],
+  ['Play together','Chavrusa Arena','Duels with a friend by code, or pass-and-play on one screen.','All grades',['SHK.go'],['arena']],['Review games','Mistake Detective','Six cases: find the mistake and fix it.','All grades',['TL_MD.open']],['Review games','Daily Mix','A mixed review of skills he already knows.','All grades',['TL_SPACED.play']],['Workbooks','Block Builders workbook','The family workbook for carrying and borrowing, with a pen.','Math levels 2–4',['SHK.go'],['blockbuilders']],
   ['Free time','The Golden City','Free time: the city in the clouds with the Game Pavilion, the Store and the Canteen.','Grade 2 and up',['SHK.go'],['city']],['Free time','Game Pavilion','The free-time games place in the Golden City.','All grades',['SHK.go'],['games']],['Free time','Joke Jar','Clean jokes to crack between lessons.','All grades',['tlJokeJarShow']],['Free time','Music player','Learning songs and calm music.','All grades',['TL_EM.player','TashbarMusic.play']]];
  var PACKS=['KL','KR','KK','KSC','KWR','KEL','G1M','G1R','G1S','G1W','G2M','G2R','G2S','G2W','G3M','G3R','G3S','G3W','G4M','G5M','G6M','ALGA'];
  var READL={PA:1,PHON:1,FLU:1,LV:1,VOC:1,COMP:1,LIT:1};
@@ -216,7 +218,9 @@ body.hb-play #cpBack{display:none!important}
  function head(path,title,lead,facts,jump){ return '<div class="h-ph"><div class="h-w"><div class="h-path">'+esc(path)+'</div><h1>'+esc(title)+'</h1>'+(lead?'<p class="h-lead">'+esc(lead)+'</p>':'')+(facts?'<div class="h-facts">'+facts+'</div>':'<div style="height:18px"></div>')+(jump||'')+'</div></div>'; }
  function factsOf(c){ return [[c.built,'skills a boy can play'],[c.r2,'new lessons'],[c.gm,'game lessons'],[c.ob+c.pr,'older or practice'],[c.pl,'not built yet'],[c.blank,'skills not written yet']].filter(function(x,i){ return i<2||x[0]; }).map(function(x){ return '<div><b>'+x[0]+'</b>'+x[1]+'</div>'; }).join(''); }
  function key(){ return '<div class="h-key">'+ORDER.map(function(k){ return '<span><i class="h-dot" style="background:'+DOT[k]+'"></i>'+ST[k][0]+'</span>'; }).join('')+'</div>'; }
- function row(x,where){ return '<button class="h-row" data-sk="'+esc(x.id)+'"><span class="h-step">'+x.step+'</span><span class="h-sk">'+(x.sk?'<b>'+esc(x.sk)+'</b>':'<b>'+esc(x.n)+'</b><span class="h-nos">skill not written yet</span>')+'<small>'+(where?esc(pathOf(x))+' · ':'')+esc(strand(x))+(x.sk&&x.n!==x.sk?' · lesson “'+esc(x.n)+'”':'')+'</small></span><span class="h-st"><i class="h-dot" style="background:'+DOT[x.st]+'"></i>'+ST[x.st][0]+'</span></button>'; }
+ /* the games on this rung (master prompt 1.5): the lesson teaches it, then these game levels practise it (GameCore.js gcLadder) */
+ function glLine(id){ var a=(H.gl||{})[id]; if(!a||!a.length) return ''; return '<span class="h-gl" data-gl="'+esc(id)+'">Practise: '+a.map(function(e){ return esc(e.name)+' ('+esc(e.lv.join(', '))+')'+(e.m?'':'; the lesson decides mastery'); }).join('; ')+'</span>'; }
+ function row(x,where){ return '<button class="h-row" data-sk="'+esc(x.id)+'"><span class="h-step">'+x.step+'</span><span class="h-sk">'+(x.sk?'<b>'+esc(x.sk)+'</b>':'<b>'+esc(x.n)+'</b><span class="h-nos">skill not written yet</span>')+'<small>'+(where?esc(pathOf(x))+' · ':'')+esc(strand(x))+(x.sk&&x.n!==x.sk?' · lesson “'+esc(x.n)+'”':'')+'</small>'+glLine(x.id)+'</span><span class="h-st"><i class="h-dot" style="background:'+DOT[x.st]+'"></i>'+ST[x.st][0]+'</span></button>'; }
  function ladder(list){ var g={}; list.forEach(function(x){ (g[x.L]=g[x.L]||[]).push(x); }); var Ls=Object.keys(g).map(Number).sort(function(a,b){ return (a||99)-(b||99); });
   return Ls.map(function(L){ var c=tally(g[L]); return '<section class="h-lvl" id="hb-lv-'+L+'"><div class="h-lvlh"><h3>'+esc(lvName(list[0].s,L))+'</h3>'+meter(c)+'<small>'+c.n+' skills'+(c.pl?' · '+c.pl+' not built':'')+'</small></div>'+g[L].map(function(x){ return row(x); }).join('')+'</section>'; }).join(''); }
  function ladderPage(path,title,lead,list){ if(!list.length) return start(); var c=tally(list), Ls=uniq(list.map(function(x){ return x.L; })).sort(function(a,b){ return (a||99)-(b||99); });
@@ -286,7 +290,7 @@ body.hb-play #cpBack{display:none!important}
   try{ window.TL_CP.asKid(); var before=lastKids(); var ctx=name.split('.').slice(0,-1).join('.'); resolve(name).apply(ctx?resolve(ctx):window,g[5]||[]); watch(before); }
   catch(e){ alert('Could not open it here: '+e.message); try{ window.TL_CP.staff(); }catch(x){} } }
  /* a game opens as its own layer; before the next one opens, the last one's layers close; when a layer closes itself, the hub comes back */
- function layers(){ var out=[]; [].forEach.call(document.body.querySelectorAll('body > *, body > * > *'),function(e){ if(/^(hub|cp|cpBack|cpF|pkBar|tlcash|tlms-fx)$/.test(e.id)) return; try{ var cs=getComputedStyle(e); if(cs.position==='fixed'&&cs.display!=='none'&&cs.visibility!=='hidden'&&e.offsetWidth>200&&(parseInt(cs.zIndex)||0)>=100) out.push(e); }catch(x){} }); return out; }
+ function layers(){ var out=[]; [].forEach.call(document.body.querySelectorAll('body > *, body > * > *'),function(e){ if(/^(hub|cp|cpBack|cpF|pkBar|tlms-fx)$/.test(e.id)) return; try{ var cs=getComputedStyle(e); if(cs.position==='fixed'&&cs.display!=='none'&&cs.visibility!=='hidden'&&e.offsetWidth>200&&(parseInt(cs.zIndex)||0)>=100) out.push(e); }catch(x){} }); return out; }
  function lastKids(){ (H.left||[]).forEach(function(e){ try{ if(document.body.contains(e)) e.style.display='none'; }catch(x){} }); H.left=[]; return layers(); }
  function backOn(){ var k=$('cpBack'), hub=$('hub'); if(k&&hub&&hub.style.display==='none'){ k.style.display='block'; k.textContent='← Back'; } }
  function watch(before){ setTimeout(backOn,300); setTimeout(backOn,1200); setTimeout(function(){ var added=layers().filter(function(e){ return before.indexOf(e)<0; }); H.left=added; if(!added.length) return;
@@ -348,6 +352,7 @@ body.hb-play #cpBack{display:none!important}
  function syncBody(){ try{ var on=$('hub').style.display!=='none'; document.body.classList.toggle('hb-on',on); if(on&&$('cpBack')) $('cpBack').textContent='← Back to staff view'; }catch(e){} }
  try{ new MutationObserver(syncBody).observe($('hub'),{attributes:true,attributeFilter:['style']}); }catch(e){}
  function open(){ $('hub').style.display='flex'; if(H.data) return; var s=sess(); if(!s||s.role!=='staff'||!s.token) return denied();
+  call('gcLadder',s.token).then(function(r){ H.gl=r||{}; if(H.all.length) page(); }).catch(function(){});
   if(LITE){ H.data={}; lite(s.token,0); return; }
   call('hubData',s.token).then(function(r){ H.data=r||{}; $('hbWho').textContent='Staff · '+((r&&r.name)||''); boot(0); }).catch(function(e){ denied(e); }); }
  function lite(t,n){ call('hubCatalog',t).then(function(r){ if(r&&r.cat){ try{ unpackCat(r.cat); page(); if(H.warm&&window.TL_PORTAL) TL_PORTAL.unwarm(); return; }catch(e){} }

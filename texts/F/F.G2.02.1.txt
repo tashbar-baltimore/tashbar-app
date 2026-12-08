@@ -1,0 +1,23 @@
+id: F.G2.02.1
+title: Clue One
+grade: 2
+kind: chapter
+book: The Blue Clues
+chapter: 1
+topic: Shmuli in Grade 2
+source: original
+pic: g2-clue-cover.webp
+---
+[pic: g2-clue-c1p1.webp]
+It was Tuesday at Zeidy's farm. Shmuli and Eli sat down to eat. Under each plate was a blue card.
+===
+[pic: g2-clue-c1p2.webp]
+Shmuli held up his card. "Clue one. Look where the fruit grows." "A clue hunt!" said Eli.
+===
+[pic: g2-clue-c1p3.webp]
+They ran to the fruit trees. A blue card hung on a branch. Eli grabbed it. "Clue two," said Shmuli. "Look where Pita eats."
+===
+[pic: g2-clue-c1p4.webp]
+They ran to Pita's pen. Pita was chewing on something. Something blue! "Oh no," said Eli. "Pita is eating clue three!"
+--- words
+clue: a hint that helps you find something

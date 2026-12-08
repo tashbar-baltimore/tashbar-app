@@ -10,9 +10,6 @@
       (register sound, coins flying to the bank, count-up) whenever the bank balance goes up. Display only: the server sets every amount.
    SWITCH: window.HOME_PLUS_LIVE = true -> new home for every boy; false -> TEST- boys only. FX: window.HP_FX = true/false.
    No "double slash" anywhere in this file: HtmlService cuts it (ContentPacks rule 0).
-   v157 FIX (takeover3, 2026-11-13): the sign-in page (HomePage.html) already has <style id="hp-css"> and a .hp rule (white, centered,
-   100vw grid). So this file's styles never loaded (css() saw that id and stopped) and the home showed as plain boxes since v148.
-   Now: our style id is hpl-css, and .hp.hp2 undoes the sign-in .hp rule. Do not reuse ids or class names from HomePage.html.
    v198 (takeover4, HoS 2026-11-15): SKY VAULT money show on every right answer: money falls from a vault at the top into the bank, bigger with the streak.
    v158: + takeover4 money show v2 and sweep fixes (HQ HANDOFF 1535Z, sha 991396c3) with the v157 fix merged in.
    2026-11-19 SWIPE TRAIL (moshe@ session): the same tap splash now also follows the finger (or a held mouse button) as it moves,
@@ -53,12 +50,8 @@ const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','
 const HP=window.HP=window.HP||{open:null,tab:'map'};
 const SLASH2='/'+'/';
 /* (2026-12-02, ONE DOOR: the old home makeover is deleted: what's new, the adventures, the plan, the treasure-chest pop-up and the home
-   drawers. The shell is the home. Kept here: the effects switch above, the sign-in logo below and the FX further down.) */
-function css(){ if(document.getElementById('hpl-css')) return; const s=document.createElement('style'); s.id='hpl-css'; s.textContent=`
-.hpbrand{display:flex;justify-content:center;margin:4px 0 6px}.hpbrand span{display:inline-block!important;width:auto!important;background:#fff;border-radius:26px;padding:8px 20px;box-shadow:0 18px 40px rgba(10,8,40,.45),0 0 0 3px rgba(253,224,71,.55)}.hpbrand img{display:block!important;height:min(104px,13vh)!important;width:auto!important;max-width:78vw!important;object-fit:contain}
-`; document.head.appendChild(s); }
-/* v154: the sign-in screen shows the Tashbar honey logo instead of the plain "T" badge (brand() is the page's own function) */
-try{ if(typeof brand==='function'&&!HP._brand){ HP._brand=brand; brand=function(){ try{ css(); if(window.TL_LOGO) return '<div class="hpbrand"><span><img src="'+window.TL_LOGO+'" alt="Tashbar: learning that tastes sweet"></span></div>'; }catch(e){} return HP._brand.apply(this,arguments); }; if(A.view==='signin'&&!A.overlay) render(); } }catch(e){}
+   drawers. The shell is the home. Kept here: the effects switch above and the FX below. The sign-in logo, the
+   honeycomb mission card and the old top-bar rules went with the old sign-in and home.) */
 /* ---------- FX ---------- */
 function fxcss(){ if(document.getElementById('hpfx-css')) return; const s=document.createElement('style'); s.id='hpfx-css';
  const ns='http:'+SLASH2+'www.w3.org/2000/svg';
@@ -68,8 +61,7 @@ function fxcss(){ if(document.getElementById('hpfx-css')) return; const s=docume
  s.textContent=`body.hpfx{cursor:${u(arrow)},auto}
 body.hpfx button,body.hpfx a,body.hpfx [data-act],body.hpfx [role=button],body.hpfx label,body.hpfx .opt,body.hpfx .node,body.hpfx .tile{cursor:${u(hand)},pointer}
 body.hpfx input,body.hpfx textarea{cursor:text}
-#tlclock{width:78px!important;height:78px!important;border-radius:20px!important;z-index:40!important;opacity:.95}#tlclock svg{width:66px!important;height:66px!important}#tlclock .tlc-d b{font-size:22px!important}#tlclock .tlc-w{font-size:12px!important}#tlclock.big{width:252px!important;height:136px!important;z-index:9600!important}#tlclock.big svg{width:108px!important;height:108px!important}
-body.hp-modal #tlclock:not(.big),body.hp-modal #mupill{display:none!important}
+body.hp-modal #mupill{display:none!important}
 .hpsplash{position:fixed;z-index:2147483200;pointer-events:none;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:3px solid var(--c,#6D3CE8)}
 .hpdot{position:fixed;z-index:2147483200;pointer-events:none;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--c,#FDE047)}
 .hpem{position:fixed;z-index:2147483200;pointer-events:none;line-height:1;width:20px;height:20px;margin:-10px 0 0 -10px;text-align:center}
@@ -83,15 +75,9 @@ body.hp-modal #tlclock:not(.big),body.hp-modal #mupill{display:none!important}
 #hpjar{position:fixed;right:18px;top:96px;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;width:84px;height:92px;border-radius:24px;background:linear-gradient(180deg,#FFFBEB,#FEF3C7);box-shadow:0 10px 24px rgba(180,83,9,.3),inset 0 0 0 3px #FCD34D;pointer-events:none}
 #hpjar .jj{font-size:34px;line-height:1}#hpjar b{font:900 24px var(--display,system-ui);color:#92400E;line-height:1.1}#hpjar small{font-size:11px;font-weight:800;color:#B45309;letter-spacing:.06em;text-transform:uppercase}
 #hpjar .hpjart{position:absolute;top:-6px;right:-8px;font-style:normal;font-weight:900;font-size:16px;color:#EA580C;background:#fff;border-radius:999px;padding:2px 8px;box-shadow:0 4px 10px rgba(0,0,0,.2)}
-.hp2 .hpbar .wallet{flex-wrap:wrap;justify-content:flex-end;row-gap:0}.hp2 .hpbar .wallet .hptoday{flex-basis:100%;text-align:right;font-size:12px;font-weight:900;color:#78350F;margin-top:-2px}
 @media (max-width:700px){#hpjar{top:auto;bottom:110px;width:70px;height:78px}.hpbanner b{font-size:40px}.hpbanner span{font-size:34px}}
 @keyframes hpglow{0%{transform:scale(1)}15%{transform:scale(1.18) rotate(-2deg);box-shadow:0 0 0 8px rgba(253,224,71,.8),0 0 60px rgba(253,224,71,.9)}40%{transform:scale(1.08) rotate(1deg)}100%{transform:scale(1)}}`;
- s.textContent+=`
-.hpmission{background-image:${honeycomb(ns)},linear-gradient(135deg,#312E81 0%,#4F46E5 45%,#7C3AED 75%,#C026D3 100%)!important;background-size:84px 48px,auto!important}`;
  document.head.appendChild(s); }
-/* v154 brand: a faint honeycomb texture on the mission card (honey = sweet learning, used as an accent) */
-function honeycomb(ns){ const svg=`<svg xmlns='${ns}' width='84' height='48' viewBox='0 0 84 48'><path d='M14 0l14 8v16l-14 8L0 24V8zM56 0l14 8v16l-14 8-14-8V8zM35 24l14 8v16M35 24L21 32v16M77 24l7 4M77 24l-14 8v16' fill='none' stroke='%23FDE68A' stroke-opacity='.10' stroke-width='1.5'/></svg>`;
- return 'url("data:image/svg+xml;utf8,'+svg.replace(/"/g,"'").replace(/#/g,'%23').replace(/</g,'%3C').replace(/>/g,'%3E')+'")'; }
 const COLS=['#6D3CE8','#EC4899','#F59E0B','#10B981','#3B82F6','#EF4444'];
 let ci=0;
 /* trail=true: a lighter copy of the same splash (smaller ring, 3 dots) for the swipe trail; LIVE counts trail pieces on screen */
@@ -223,7 +209,7 @@ function rmo(){ return typeof RM!=='undefined'&&RM; }
 function tone(f,w,d,vol,type){ const c=ac(); if(!c) return; const t=c.currentTime+w, o=c.createOscillator(), g=c.createGain(); o.type=type||'triangle'; o.frequency.value=f; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol||.12,t+.01); g.gain.exponentialRampToValueAtTime(.0008,t+d); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+d+.05); }
 function cascade(n){ if(LX('combo')) return; for(let k=0;k<n;k++){ tone(1400+k*60,k*.055,.18,.07,'square'); tone(2100+k*80,k*.055+.02,.14,.05,'sine'); } }
 function fanfare(){ if(LX('level')) return; [[523,0],[659,.12],[784,.24],[1047,.36],[1319,.52]].forEach(([f,w])=>{ tone(f,w,.5,.13,'triangle'); tone(f/2,w,.5,.07,'sawtooth'); }); tone(1568,.7,1.2,.12,'triangle'); tone(2093,.72,1.3,.09,'sine'); }
-function hpBankEl(){ const ms=document.getElementById('tlms'); if(ms&&ms.classList.contains('on')) return ms; const p=document.getElementById('tlcash'); if(p&&getComputedStyle(p).display!=='none') return p; return document.getElementById('wallet'); }   /* money badge (StoreKid) replaces the home bar: coins fly to it */
+function hpBankEl(){ const ms=document.getElementById('tlms'); if(ms&&ms.classList.contains('on')) return ms; const p=[...document.querySelectorAll('.shk-cash')].find(e=>e.getBoundingClientRect().width>0); if(p) return p; return document.getElementById('wallet'); }   /* the shell's money in the top bar: coins fly to it */
 function rain(n,emoji){ if(rmo()) return; const w=hpBankEl(); const r=w?w.getBoundingClientRect():{left:innerWidth-120,top:20,width:80,height:40};
  for(let k=0;k<n;k++){ const e=document.createElement('i'); e.className='hpcoin'; e.textContent=emoji&&k%3===0?emoji:(window.TL_CASH_EMOJI?TL_CASH_EMOJI():'🪙'); const x=Math.random()*innerWidth; e.style.left=x+'px'; e.style.top='-50px'; e.style.fontSize=(26+Math.random()*18)+'px'; document.body.appendChild(e);
   const fall=innerHeight*(.45+Math.random()*.35), tx=r.left+r.width/2-x, ty=r.top+r.height/2+50;
@@ -233,7 +219,7 @@ function fountain(n){ if(rmo()) return; const w=hpBankEl(); const r=w?w.getBound
   const a=-Math.PI/2+(Math.random()-.5)*1.6, v=160+Math.random()*160, px=Math.cos(a)*v, py=Math.sin(a)*v;
   e.animate([{transform:'translate(0,0) scale(.5)',opacity:0},{transform:`translate(${px}px,${py}px) scale(1.25) rotate(200deg)`,opacity:1,offset:.4},{transform:`translate(${r.left+r.width/2-fx}px,${r.top+r.height/2-fy}px) scale(.45) rotate(540deg)`,opacity:.9}],{duration:1100+Math.random()*400,delay:k*35,easing:'cubic-bezier(.3,.6,.4,1)',fill:'forwards'}).onfinish=()=>e.remove(); } }
 function flash(col){ if(rmo()) return; const f=document.createElement('div'); f.className='hpflash'; f.style.setProperty('--fc',col||'rgba(253,224,71,.55)'); document.body.appendChild(f); f.animate([{opacity:0},{opacity:1,offset:.2},{opacity:0}],{duration:900,easing:'ease-out'}).onfinish=()=>f.remove(); }
-function banner(text){ const b=document.createElement('div'); b.className='hpbanner'; b.innerHTML=`<span>💰</span><b>${E(text)}</b><span>💰</span>`; document.body.appendChild(b);
+function banner(text){ const b=document.createElement('div'); b.className='hpbanner'; b.innerHTML=`<span>💰</span><b>${E(text)}</b><span>💰</span>`; document.body.appendChild(b); LX('swish');
  b.animate([{transform:'translate(-50%,-200%) rotate(-6deg) scale(.6)',opacity:0},{transform:'translate(-50%,0) rotate(-3deg) scale(1.1)',opacity:1,offset:.18},{transform:'translate(-50%,0) rotate(-3deg) scale(1)',opacity:1,offset:.8},{transform:'translate(-50%,-160%) rotate(-3deg) scale(.9)',opacity:0}],{duration:rmo()?600:2800,easing:'cubic-bezier(.2,.8,.3,1.2)'}).onfinish=()=>b.remove(); }
 function shake(){ if(rmo()) return; const el=document.getElementById('app'); if(el) el.animate([{transform:'translate(0,0)'},{transform:'translate(-6px,2px)'},{transform:'translate(5px,-3px)'},{transform:'translate(-4px,1px)'},{transform:'translate(0,0)'}],{duration:420}); }
 function bankTo(from,to,dur,slot){ const b=document.getElementById('bal'); if(!b||A.view==='result') return; const my=HP.cc=(HP.cc||0)+1, t0=performance.now();
@@ -261,7 +247,7 @@ function jar(){ let j=document.getElementById('hpjar'); const on=window.HP_FX&&A
 let lastBal=null, lastId=null;
 setInterval(()=>{ try{ if(!window.HP_FX||!A.st){ lastBal=null; return; } const id=A.st.id, bal=Number(A.st.balance)||0;
  if(id!==lastId){ lastId=id; lastBal=bal; return; }
- if(lastBal!==null&&bal>lastBal+.004&&isFinite(bal)&&!(window.tlCalm&&window.tlCalm())){ if(fxUserOff()){ try{ if(window.TLMS&&TLMS.ching) TLMS.ching(); }catch(x){} } else chaChing(lastBal,bal); } lastBal=bal;   /* effects off: the ching only, the number goes up */   /* in a lesson the money counter does it (MoneyShow) */ }catch(e){} },600);
+ if(lastBal!==null&&bal>lastBal+.004&&isFinite(bal)&&!(window.tlCalm&&window.tlCalm())){ if(fxUserOff()){ try{ if(window.TLMS&&TLMS.ching) TLMS.ching(); }catch(x){} } else if(A.view==='result') chaSound(); else chaChing(lastBal,bal); }   /* the lesson's result screen prints the paycheck itself: the ching only, no big +$ show over it (one result screen, 2026-12-02) */ lastBal=bal;   /* effects off: the ching only, the number goes up */   /* in a lesson the money counter does it (MoneyShow) */ }catch(e){} },600);
 /* every right answer: the SKY VAULT show (v198, below); the honey jar still counts the coins */
 const _p3=window.p3Ans;
 window.p3Ans=function(p,it,ok){ try{ if(window.HP_FX&&ok&&!(window.tlCalm&&window.tlCalm())&&!fxUserOff()){ jar(); skyVault(p,!!(p&&p.tries===1)); } }catch(e){}   /* COINS OFF THE LESSON (OneBite.html): no vault or jar on a lesson */
@@ -295,9 +281,9 @@ function svCss(){ if(document.getElementById('sv-css')) return; const s=document
 .svplus{font:900 26px var(--display,system-ui),system-ui,sans-serif;color:#15803D;background:#fff;border:3px solid #22C55E;border-radius:999px;padding:4px 14px;box-shadow:0 6px 16px rgba(0,0,0,.2);white-space:nowrap}
 .svbolt{width:14px;height:100vh;background:linear-gradient(180deg,transparent,#FDE047 20%,#fff 50%,#FDE047 80%,transparent);filter:blur(1px) drop-shadow(0 0 12px #FACC15)}
 .svstar{font-size:18px}
-#tlcash.svgulp{animation:svgulp .55s cubic-bezier(.3,1.6,.5,1)}@keyframes svgulp{0%{transform:scale(1)}30%{transform:scale(1.35,0.8)}60%{transform:scale(.9,1.15)}100%{transform:scale(1)}}`; document.head.appendChild(s); }
+.shk-cash.svgulp{animation:svgulp .55s cubic-bezier(.3,1.6,.5,1)}@keyframes svgulp{0%{transform:scale(1)}30%{transform:scale(1.35,0.8)}60%{transform:scale(.9,1.15)}100%{transform:scale(1)}}`; document.head.appendChild(s); }
 function svW(){ const sky=document.body.classList.contains('oh-sky')?(parseFloat(getComputedStyle(document.body).getPropertyValue('--skyw'))||96):0; return innerWidth-sky; }
-function svBank(){ try{ if(window.TLMS&&TLMS.bank){ const b=TLMS.bank(); if(b) return b; } }catch(e){} const p=document.getElementById('tlcash');   /* 2026-11-23: the lesson money meter (MoneyShow.html) is the bank during a lesson */ const el=(p&&getComputedStyle(p).display!=='none')?p:(document.getElementById('hpjar')||document.getElementById('wallet')); if(!el) return [24,innerHeight-30,null]; const r=el.getBoundingClientRect(); return [r.left+r.width/2,r.top+r.height/2,el]; }
+function svBank(){ try{ if(window.TLMS&&TLMS.bank){ const b=TLMS.bank(); if(b) return b; } }catch(e){} const p=[...document.querySelectorAll('.shk-cash')].find(e=>e.getBoundingClientRect().width>0);   /* 2026-11-23: the lesson money meter (MoneyShow.html) is the bank during a lesson; else the shell's money in the top bar */ const el=p?p:(document.getElementById('hpjar')||document.getElementById('wallet')); if(!el) return [24,innerHeight-30,null]; const r=el.getBoundingClientRect(); return [r.left+r.width/2,r.top+r.height/2,el]; }
 function svEl(cls,html,x,y){ const e=document.createElement('div'); e.className='svx '+cls; e.innerHTML=html||''; e.style.transform=`translate(${x}px,${y}px)`; document.body.appendChild(e); return e; }
 function svCenter(e){ return [e.offsetWidth/2,e.offsetHeight/2]; }
 /* sounds (made here; quiet when sound is off) */

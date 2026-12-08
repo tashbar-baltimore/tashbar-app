@@ -63,15 +63,32 @@ async function call(fn, args) {
      stored in this (public) repository. TO CLOSE ACCESS: set ALEPH_OPEN to false and publish: the pages are removed from the site (_drop.json,
      read by web/deploy_add.py). No checkout (no key yet): nothing changes on the site. */
   const ALEPH_OPEN = true;
+  /* pages deleted from the app stay on the live site until named here (web/deploy_add.py keeps every live file it is not told to drop) */
+  const DROP = ['/pages/pf/', '/pages/pfstaff/'];   /* the old Pathfinder page and report (deleted 2026-12-02) */
   try { const CA = process.env.CODE_ALEPH_DIR;
-    if (!ALEPH_OPEN) { fs.writeFileSync(path.join(OUT, '_drop.json'), JSON.stringify(['/explore/aleph/'])); console.log('Code Aleph reader: closed (its pages are removed)'); }
-    else if (CA && fs.existsSync(path.join(CA, 'books'))) { const r = require('../tools/aleph-reader.js').build(CA, path.join(OUT, 'explore', 'aleph')); console.log('Code Aleph reader: ' + r.pages + ' pages at /explore/aleph/'); }
+    if (!ALEPH_OPEN) { DROP.push('/explore/aleph/', '/read/code-aleph/'); console.log('Code Aleph reader: closed (its pages are removed)'); }
+    else if (CA && fs.existsSync(path.join(CA, 'books'))) {
+      const n = require('../tools/student-aleph.js').build(CA, path.join(OUT, 'read', 'code-aleph'));
+      console.log('Code Aleph student reader: ' + n + ' chapters at /read/code-aleph/');
+      const r = require('../tools/aleph-reader.js').build(CA, path.join(OUT, 'explore', 'aleph'));
+      console.log('Code Aleph reader: ' + r.pages + ' pages at /explore/aleph/');
+    }
     else console.log('Code Aleph reader: no checkout of code-aleph (no key yet), skipped');
   } catch (e) { console.warn('Code Aleph reader skipped: ' + e.message); }
+  { const n = require('../tools/student-aleph.js').buildShelf(path.join(OUT, 'read', 'library'), fs.existsSync(path.join(OUT, 'read', 'code-aleph', 'index.html')));
+    console.log('Tashbar student shelves: ' + n + ' books'); }
+  /* THE LIBRARY (HoS 2026-12-03: "all the things that were created that can have a dual usage and can be identified independently ...
+     put in a library by itself"): /explore/library/, every book and story, lesson, plan, picture, sound, teacher guide and game, each to
+     open on its own. Built by tools/library.js after the pictures and the Code Aleph reader (it links what they serve). */
+  try { const CA = process.env.CODE_ALEPH_DIR, withAleph = fs.existsSync(path.join(OUT, 'explore', 'aleph', 'index.html')) ? CA : '';
+    const r = require('../tools/library.js').build(path.join(OUT, 'explore', 'library'), OUT, withAleph);
+    console.log('library: ' + r.books + ' books and stories, ' + r.plans + ' plans, ' + r.guides + ' teacher guides, ' + r.sounds + ' sounds, ' + r.pics + ' pictures at /explore/library/');
+  } catch (e) { console.warn('library skipped: ' + e.message); }
+  fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(path.join(OUT, '_drop.json'), JSON.stringify(DROP));
   /* ALL PAGES ON FIREBASE (HoS 2026-11-19): the pages the Apps Script link still drew (canteen, sign-off, placement check, parents,
      Curriculum Preview, Spark Path, Pathfinder) are drawn once here and served as fast files at /pages/<kind>/ (apiPageHtml,
      FireBridge.js). boot.js and FireLinks.html send links there. A page that does not draw is skipped: its old link keeps working. */
-  const PAGES = ['canteen', 'so', 'pl', 'pp', 'cp', 'spark', 'pf', 'pfstaff'], made = [];
+  const PAGES = ['canteen', 'so', 'pl', 'pp', 'cp', 'spark'], made = [];
   for (const k of PAGES) { try { let h = await call('apiPageHtml', [k]); if (typeof h !== 'string' || h.indexOf('TL_FIRE_ON') < 0) throw new Error('no page');
       const hi = h.search(/<head[^>]*>/i); const add = '<meta name="viewport" content="width=device-width, initial-scale=1">' + (/<title>/i.test(h) ? '' : '<title>Tashbar Learning</title>');
       if (hi >= 0) { const j = h.indexOf('>', hi) + 1; h = h.slice(0, j) + add + h.slice(j); }

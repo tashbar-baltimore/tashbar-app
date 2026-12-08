@@ -7,6 +7,11 @@
    Restores the page afterwards. */
 module.exports.page = async function (pg) {
   const fails = [], oks = [];
+  /* DELETED, NOT HIDDEN (HoS 2026-12-02: "delete all the old cycles, all the old ideas ... so that they don't keep on popping up"): none of
+     the old boxes or old ideas may come back into the boys' code */
+  { const fs = require('fs'), gone = /function (welcome|vHub|journeyHTML|p3Full|p3LevelUp|p3QuestParty|p3Mystery|p3Replay|p3Shabbos|p3Quest|breakCard|tlFindLevel|guideTag|morning)\(/;
+    ['Guides', 'TalkRebbe', 'DailyPath', 'PathfinderGo'].forEach(f => { if (fs.existsSync('src/' + f + '.html')) fails.push('new shell kit: the deleted old file src/' + f + '.html is back'); });
+    fs.readdirSync('src').filter(f => /\.html$/.test(f)).forEach(f => { const m = gone.exec(fs.readFileSync('src/' + f, 'utf8')); if (m) fails.push('new shell kit: the deleted old box or idea "' + m[1] + '" is back in src/' + f); }); }
   /* every shell file's styling has its own name (2026-12-02: ShProfile and ShPlaces both used "shp-css", so whichever page opened second had no styling at all) */
   { const fs = require('fs'), seen = {};
     fs.readdirSync('src').filter(f => /^(Sh[A-Za-z]*|ShellKit|ChumashPage|Portal[A-Za-z]*)\.html$/.test(f)).forEach(f => { const t = fs.readFileSync('src/' + f, 'utf8'), re = /s\.id='([a-z0-9-]+-css)'/g; let m; const mine = new Set();
@@ -32,12 +37,18 @@ module.exports.page = async function (pg) {
     if (pp) { const x = pp.querySelectorAll('.tlk-x'); o.xs = x.length; const r = x[0] && x[0].getBoundingClientRect(), c = pp.querySelector('.shk-card').getBoundingClientRect(); o.xTR = !!(r && r.left > c.left + c.width / 2 && r.top < c.top + 80); o.popKit = onlyKit(pp); }
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); await sleep(30); o.escClosed = !document.getElementById('shk-zz-pop') && closed === 'x';
     K.pop({ id: 'zz-pop', title: 'Again' }); const sc = document.querySelector('#shk-zz-pop .shk-scrim'); sc && sc.click(); await sleep(30); o.outClosed = !document.getElementById('shk-zz-pop');
-    let opened = 0; K.fly('c', () => { opened++; }, { force: true }); o.flyOpenedFirst = opened === 1; await sleep(80);
-    const f = document.querySelector('.shk-fly'); o.flyShown = !!f; f && f.click(); await sleep(500); o.flyGone = !document.querySelector('.shk-fly');
+    document.querySelectorAll('.shk-fly').forEach(x => x.remove());   /* a landing flight left by an earlier test on the same page */
+    let opened = 0; K.fly('c', () => { opened++; }, { force: true, full: true }); o.flyOpenedFirst = opened === 1; await sleep(80);
+    const f = document.querySelector('.shk-fly'); o.flyShown = !!f; f && f.click(); await sleep(500); o.flyGone = !!f && !document.body.contains(f);   /* the flight he tapped is gone */
+    /* FAST MOVES: once he has flown into a world today, the next move there has no flight; the new page fades in and takes taps at once */
+    try { localStorage.setItem('shk-flown-c-' + new Date().toDateString(), '1'); } catch (e) {}
+    K.page({ id: 'zz-fast', world: 'c', title: 'Fast' }); K.fly('c', () => {}, { force: true }); await sleep(30);
+    o.fastNoFly = !document.querySelector('.shk-fly'); const fp = document.getElementById('shk-zz-fast'); o.fastFade = !!fp && fp.classList.contains('shk-in'); K.close('zz-fast');
     o.workDone = typeof K.workDone === 'function' && [true, false, null].includes(K.workDone()); K.unplace('zz-test'); o.unlisted = !K.places().some(d => d.id === 'zz-test'); o.left = K.open.length;
     return o;
   });
   const chk = (c, m) => { if (!c) fails.push('new shell kit: ' + m + ' (got ' + JSON.stringify(o) + ')'); };
+  chk(o.fastNoFly && o.fastFade, 'a second move into a world the same day has no 2-second flight; the page fades in at once');
   chk(o.kit, 'window.SHK is missing (src/ShellKit.html did not load)');
   if (o.kit) {
     chk(o.tile && o.listed, "a place's tile is the kit's tlk-tile with its door (data-shdoor) and is listed");

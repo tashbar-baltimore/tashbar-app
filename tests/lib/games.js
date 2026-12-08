@@ -41,6 +41,13 @@ function server() {
   const store = { books: {}, props: { SCHOOL_STAGING_DATABASE_ID: BOOK } };
   const rt = createRuntime({ store });
   if (rt.loadErrors.length) return { fails: rt.loadErrors.map(e => 'server file failed to load: ' + e), oks: [] };
+  { /* THE GAME SOUNDS (docs/games/ART-KIT.md): every sound the core names is in the art library (.ogg and .mp3) with a catalog row */
+    const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..', '..'), core = fs.readFileSync(path.join(root, 'src', 'GameCoreUI.html'), 'utf8');
+    const m = /var GS_IDS = \[([^\]]+)\]/.exec(core), ids = m ? (m[1].match(/'([a-z0-9-]+)'/g) || []).map(x => x.slice(1, -1)) : [], cat = fs.readFileSync(path.join(root, 'art', 'CATALOG.md'), 'utf8');
+    if (ids.length < 20) f('the game core must list the kit sounds in GS_IDS (found ' + ids.length + ')');
+    ids.forEach(id => { ['ogg', 'mp3'].forEach(x => { if (!fs.existsSync(path.join(root, 'art', 'sounds', id + '.' + x))) f('sound ' + id + '.' + x + ' is named by the game core but missing from art/sounds'); }); if (cat.indexOf(id) < 0) f('sound ' + id + ' has no catalog row'); });
+    if (ids.length >= 20) oks.push('games: the core\'s ' + ids.length + ' kit sounds are all in the art library');
+  }
   const ev = s => JSON.parse(vm.runInContext('JSON.stringify(' + s + ')', rt.ctx));
   const res = (fn, ...a) => { try { return rt.call(fn, a); } catch (e) { return { error: String(e && e.message || e) }; } };
   const TABLES = ev('TABLES'), bk = store.books[BOOK] = { tabs: {}, order: [] };
@@ -61,6 +68,10 @@ function server() {
   if (JSON.stringify(rules) !== JSON.stringify([10, 100, 300, 2500, 400])) f('the game money must be 10c / $1 per 10 in a row / $3 best / $25 a day / 0.4 s (HoS 2026-12-02), got ' + JSON.stringify(rules));
 
   /* 1. every item has one right answer, and only items of a level are accepted */
+  /* the page's skills (GameSkyUI.html register({skills}), used to keep these skills out of plain review) are exactly the server's masters */
+  { const ui = require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'src', 'GameSkyUI.html'), 'utf8'), m = /skills: \[([^\]]*)\]/.exec(ui), page = m ? (m[1].match(/'[^']+'/g) || []).map(x => x.slice(1, -1)).sort() : [];
+    const srv = ev('Object.keys(GC_GAMES.sky.masters)').sort();
+    if (JSON.stringify(page) !== JSON.stringify(srv)) fails.push('games: The Sky Bridges page skills ' + JSON.stringify(page) + ' must be exactly its server masters ' + JSON.stringify(srv)); }
   const check = ev(`(function(){ var G = GC_GAMES.sky, bad = [], n = 0;
     G.levels.forEach(function (lv) { lv.items().forEach(function (d) { n++; var a = gcRight_(G, lv.id, d), op = lv.op, x = d[0], y = d[1];
       var want = op === '+' ? x + y : op === '+?' ? y - x : op === '-' ? x - y : op === '×' ? x * y : x / y;
@@ -74,6 +85,15 @@ function server() {
   const k1 = res('gcMine', B.token, 'TESTGC02', 'sky'); if (!k1 || k1.ok !== false || k1.why !== 'k1') f('a Grade 1 boy must be refused (got ' + JSON.stringify(k1).slice(0, 120) + ')');
   const m0 = res('gcMine', A.token, SID, 'sky');
   if (!m0 || !m0.ok || m0.cur !== 'A1' || m0.placed || m0.levels.length !== 20 || m0.target !== 3000) f('a new Grade 4 boy: cur A1, not placed, 20 bridges, 3 s target (got ' + JSON.stringify(m0 && { cur: m0.cur, placed: m0.placed, n: m0.levels && m0.levels.length, t: m0.target, e: m0.error }) + ')');
+  /* 2b. the staff preview (Curriculum Preview, Games): every level open, staff only, nothing saved */
+  const pv = res('gcPreview', 'gc-staff', 'sky', 7), pk = res('gcPreview', A.token, 'sky', 5);
+  if (!pv || !pv.ok || !pv.preview || !pv.placed || pv.levels.some(l => l.state !== 'open') || pv.cents || (pv.today && pv.today.cents) || pv.target !== ev('gcTarget_(GC_GAMES.sky, 7)')) f('the staff preview opens every level for the grade asked (got ' + JSON.stringify(pv && { ok: pv.ok, e: pv.error, s: (pv.levels || []).map(l => l.state).slice(0, 3), t: pv.target }) + ')');
+  if (!pk || !pk.error) f('the staff preview is for staff only: a boy is refused');
+  /* 2c. the games on the skill ladder (master prompt 1.5): staff only, every level on the rung of its skill, in order */
+  const gl = res('gcLadder', 'gc-staff'), glk = res('gcLadder', A.token);
+  if (!gl || !gl['MATH.OPS.L04.05'] || gl['MATH.OPS.L04.05'][0].g !== 'sky' || !gl['MATH.OPS.L04.05'][0].m || gl['MATH.OPS.L04.05'][0].lv.join('|') !== 'Times 3|Times 4|Times 6'
+    || !gl['MATH.OPS.L04.02'] || gl['MATH.OPS.L04.02'][0].m || (gl['MATH.OPS.L03.03'] || [{ lv: [] }])[0].lv.length !== 8) f('the ladder lists each game level on its rung, masters marked, division practice only (got ' + JSON.stringify(gl).slice(0, 300) + ')');
+  if (!glk || !glk.error) f('the games ladder is for staff only: a boy is refused');
   const other = res('gcMine', A.token, 'TESTGC02', 'sky'); if (!other || !other.error) f('a boy may not read another boy\'s game');
 
   /* the made-up clock: each round starts with a server round id, then 10 minutes pass before it is saved */
@@ -112,6 +132,9 @@ function server() {
   const r3 = res('gcSave', A.token, SID, 'sky', round('S1', 20, 200)); if (!r3 || r3.cents !== 0) f('answers under 0.4 s must pay nothing, streaks included (got ' + JSON.stringify(r3 && r3.cents) + ')');
   const r4 = res('gcSave', A.token, SID, 'sky', round('A1', 12, 1500)); if (!r4 || r4.cents !== 0) f('a level far below his own must pay nothing (got ' + JSON.stringify(r4 && r4.cents) + ')');
   const sid0 = start(); const r5 = res('gcSave', 'gc-staff', SID, 'sky', round('S1', 12, 1500, 'play', sid0)); if (!r5 || r5.cents !== 0 || !r5.look) f('a staff member on his page changes nothing (got ' + JSON.stringify(r5 && (r5.cents != null ? r5.cents : r5.error)) + ')');
+  { const same = (g, r) => vm.runInContext('gcSame_(' + JSON.stringify(g) + ', ' + JSON.stringify(r) + ')', rt.ctx);   /* pad with minus and point keys (core 2026-12-03) */
+    [['.75', '0.75'], ['0.75', '0.75'], ['-3', '-3'], ['\u22123', '-3'], ['470', '470'], ['7.0', '7']].forEach(p => { if (!same(p[0], p[1])) f('the same number typed another way must count as right: ' + p[0] + ' for ' + p[1]); });
+    [['', '0'], ['-', '0'], ['.', '0'], ['3', '-3'], ['0.7', '0.75'], ['7a', '7'], ['1e1', '10']].forEach(p => { if (same(p[0], p[1])) f('a different answer must not count as right: ' + JSON.stringify(p[0]) + ' for ' + p[1]); }); }
   const fake = res('gcSave', A.token, SID, 'sky', { id: start(), mode: 'play', lv: 'S1', answers: [{ lv: 'S1', d: [3, 9], g: '-6', ms: 1500 }, { lv: 'S1', d: [99, 1], g: '98', ms: 1500 }] });
   if (!fake || fake.cents !== 0 || fake.bad !== 2) f('made-up items must be refused and pay nothing (got ' + JSON.stringify(fake && { c: fake.cents, bad: fake.bad }) + ')');
 
@@ -155,6 +178,18 @@ function server() {
   const cb = []; for (let i = 0; i < 14; i++) cb.push(ans('A3', items('A3')[i % 11], 1500)); for (let i = 0; i < 4; i++) cb.push(ans('A2', items('A2')[i + 2], 1400));
   const c3 = res('gcSave', C.token, 'TESTGC03', 'sky', { id: startC(), mode: 'play', lv: 'A3', answers: cb });
   if (!c3 || !(c3.mastered || []).includes('A2')) f('4 review facts on a built bridge, all right at speed on a later day, master it (got ' + JSON.stringify(c3 && c3.mastered) + ')');
+  setDay('2026-12-12');
+  const cw = []; for (let i = 0; i < 14; i++) cw.push(ans('A4', items('A4')[i % 11], 1500, i < 4)); for (let i = 0; i < 4; i++) cw.push(ans('A3', items('A3')[i + 2], 1400));
+  const c4 = res('gcSave', C.token, 'TESTGC03', 'sky', { id: startC(), mode: 'play', lv: 'A4', answers: cw });
+  if (!c4 || (c4.mastered || []).includes('A3')) f('review facts count only inside a real round (90%+ right): a weak round must not master a built bridge (got ' + JSON.stringify(c4 && { m: c4.mastered, e: c4.error }) + ')');
+  const bl = ev("JSON.stringify((function(){var st=gcState_('TESTGC03','sky');GC_GAMES.sky.levels.forEach(function(l){st.lv[l.id]={s:'mastered',q:[]};});st.lv.D2={s:'built',q:['2026-12-12']};gcPutState_('TESTGC03','sky',st);return gcBucketLine_('TESTGC03','sky','2026-12-12');})())");
+  if (!bl || bl === 'null' || bl.indexOf('All dividing') < 0) f('a built bridge still waiting for its second day keeps the game on Independent Study (got ' + bl + ')');
+  /* the game is the review: every bridge mastered, he comes back for one round when he played none in 7 days, and not before */
+  const rv = (d) => ev("JSON.stringify(gcBucketLine_('TESTGC04','sky','" + d + "'))");
+  ev("(function(){var st=gcState_('TESTGC04','sky');GC_GAMES.sky.levels.forEach(function(l){st.lv[l.id]={s:'mastered',q:[]};});st.days={'2026-12-12':{r:1,f:1}};gcPutState_('TESTGC04','sky',st);return 1;})()");
+  if (rv('2026-12-12').indexOf('short review round') < 0 || rv('2026-12-12').indexOf('"done":true') < 0) f('the day he played, the review line shows done (got ' + rv('2026-12-12') + ')');
+  if (rv('2026-12-15') !== 'null') f('every bridge mastered and a round 3 days ago: no game line yet (got ' + rv('2026-12-15') + ')');
+  const r19 = rv('2026-12-19'); if (r19.indexOf('short review round') < 0 || r19.indexOf('"done":false') < 0 || r19.indexOf('"review":true') < 0) f('every bridge mastered and no round in 7 days: the game comes back on his list for one review round (got ' + r19 + ')');
 
   /* 8. the $25 cap: many rounds in one day never pass it */
   setDay('2026-12-07');
@@ -164,6 +199,14 @@ function server() {
   /* 9. evidence rows under the skill, phase game */
   const evRows = bk.tabs.MS_Evidence ? bk.tabs.MS_Evidence.rows.filter(r => r[1] === SID && r[3] === 'game') : [];
   if (evRows.length < 100 || !evRows.some(r => r[2] === 'MATH.OPS.L03.03')) f('every answer must be an evidence row under its skill, phase game (got ' + evRows.length + ')');
+
+  /* 9b. skillOf (G-E3): a game's skillOf(levelId, item) decides the evidence skill; without it (The Sky Bridges above) the level's skill */
+  vm.runInContext('GC_GAMES.sotest = { name: "SkillOf test", levels: [{ id: "Q1", ch: "c1", skill: "TEST.LEVEL.L01.01", items: function () { var o = []; for (var i = 1; i <= 20; i++) o.push([i, i % 2]); return o; } }], chapters: [{ id: "c1", name: "C" }], answer: function (lv, d) { return d[1]; }, target: function () { return 3000; }, masters: {}, skillOf: function (lv, d) { return d[1] ? "TEST.ODD.L01.01" : null; } };', rt.ctx);
+  { const so = []; for (let i = 1; i <= 12; i++) so.push({ lv: 'Q1', d: [i, i % 2], g: String(i % 2), ms: 1500 });
+    const sid0 = res('gcStart', A.token, SID, 'sotest'); tick(600000); res('gcSave', A.token, SID, 'sotest', { id: sid0 && sid0.id, mode: 'play', lv: 'Q1', answers: so });
+    const sr = (bk.tabs.MS_Evidence ? bk.tabs.MS_Evidence.rows : []).filter(r => r[1] === SID && r[3] === 'game' && /^sotest /.test(r[4]));
+    if (sr.length !== 12 || sr.filter(r => r[2] === 'TEST.ODD.L01.01').length !== 6 || sr.filter(r => r[2] === 'TEST.LEVEL.L01.01').length !== 6) f('skillOf decides the evidence skill, and nothing from it falls back to the level\'s skill (got ' + JSON.stringify(sr.map(r => r[2])) + ')'); }
+  vm.runInContext('delete GC_GAMES.sotest;', rt.ctx);
 
   /* 10. every How to do it box and every picture of why says only true things, and the steps end on the answer */
   tipsTrue().forEach(f);
@@ -191,6 +234,8 @@ async function page(pg) {
       const chain = (okf, nof) => new Proxy({}, { get(_, k) { if (k === 'withSuccessHandler') return f => chain(f, nof); if (k === 'withFailureHandler') return f => chain(okf, f); if (k === 'withUserObject') return () => chain(okf, nof);
         return (...a) => setTimeout(() => {
           if (k === 'gcMine') return okf && okf(JSON.parse(JSON.stringify(V)));
+          if (k === 'gcPreview') { out.pv = a; const P = JSON.parse(JSON.stringify(V0)); P.levels.forEach(l => { l.state = 'open'; }); P.placed = true; P.preview = true; P.cur = P.levels[0].id; P.today = { cents: 0, cap: 2500, rounds: 0, ms: 0 }; return okf && okf(P); }
+          if (k === 'gcStart') out.starts = (out.starts || 0) + 1;
           if (k === 'gcStart') return okf && okf({ ok: true, id: 'rtest' + Math.random().toString(36).slice(2, 10) });
           if (k === 'gcSave') { const R = a[3]; out.saves.push(R);
             if (R.mode === 'place') { setState('A1', 'placed'); V.cur = 'A2'; V.placed = true; return okf && okf({ ok: true, paid: [], cents: 0, placedNow: ['A1'], cur: 'A2', levels: V.levels, today: V.today, boss: {}, masteredSkills: [] }); }
@@ -215,6 +260,7 @@ async function page(pg) {
         tap('[data-tlg="go"]'); await waitFor(() => TLGAME.state() && TLGAME.state().round);
         for (let i = 0; i < 4; i++) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && TLGAME.state().screen === 'play'); const R = TLGAME.state().round; if (!R) break; await sleep(480); typeAns(R.item.lv === 'A1' ? R.item.a : (Number(R.item.a) + 1)); await sleep(R.item.lv === 'A1' ? 400 : 2400); }
         if (!(await waitFor(() => Q('#tlg [data-tlg="play"]'), 6000))) bad('after placement the trail map with its Build button must show');
+        if (TLGAME.sounds().want !== 'game-music-kingdom') bad('sounds: the map plays the Kingdom music (docs/games/ART-KIT.md; got "' + TLGAME.sounds().want + '")');
         const pl = out.saves.find(x => x.mode === 'place'); if (!pl || pl.answers.length !== 4) bad('placement must save its 4 answers (got ' + JSON.stringify(pl && pl.answers.length) + ')');
         if (!/Doubles/.test((Q('#tlg [data-tlg="play"]') || {}).textContent || '')) bad('the map must offer the next bridge, Doubles');
         if (golds() !== 1) bad('the trail map has exactly one gold button (got ' + golds() + ')');
@@ -222,6 +268,7 @@ async function page(pg) {
         tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
         fits('#tlg .tlg-pad', 'the number pad'); fits('#tlg .tlg-card', 'the question card');
         if (golds() !== 1) bad('the play screen has exactly one gold button, Check (got ' + golds() + ')');
+        { const so = TLGAME.sounds(); if (so.want !== 'game-music-play' || so.jingle !== 'game-jingle-start') bad('sounds: a round plays the round music and the start jingle (got ' + JSON.stringify(so) + ')'); }
         if (document.documentElement.scrollWidth > innerWidth + 1) bad('the game makes the page scroll sideways');
         tap('[data-tlg="how"]'); await waitFor(() => Q('#tlg .tlg-steps'));
         const steps = document.querySelectorAll('#tlg .tlg-steps li').length; if (steps < 2 || !Q('#tlg .tlg-ex')) bad('How to do it must give 2-3 steps and a worked example (got ' + steps + ' steps)');
@@ -239,6 +286,7 @@ async function page(pg) {
         if (!/\$2\.00/.test(end) || !/★/.test(end)) bad('the end card shows the stars and the server\'s money ($2.00) (got "' + out.end + '")');
         if (golds() !== 1) bad('the end card has exactly one gold button (got ' + golds() + ')');
         tap('[data-tlg="close"]'); await sleep(100); if (Q('#tlg')) bad('Close must close the game');
+        if (TLGAME.sounds().want || TLGAME.sounds().music) bad('sounds: closing the game stops its music (got ' + JSON.stringify(TLGAME.sounds()) + ')');
         /* 3b. the optional hooks a game may give (docs/games/CORE-API.md): mapTop on the map, hud on the play bar, endLines on the end card */
         if (innerWidth > 1000) {
           TLGAME.register({ id: 'hooktest', name: 'Hook test', answer: (lv, d) => d[0] + d[1], show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }),
@@ -253,11 +301,218 @@ async function page(pg) {
             if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000)) || !/Hook line 20 of 20/.test((Q('#tlg .tlg-panel') || {}).innerText || '')) bad('hooks: endLines must add its lines to the end card');
           }
           TLGAME.close(); await sleep(100);
+          /* 3b1. reviewOk (G-E3): a game decides which earlier levels mix in as review and as the easier items after two misses */
+          { const keep = JSON.stringify({ lv: V.levels, cur: V.cur, placed: V.placed });
+            V.levels.forEach((l, i) => { l.state = i < 5 ? 'mastered' : 'new'; }); V.cur = 'A6'; V.placed = true;
+            TLGAME.register({ id: 'reviewtest', name: 'Review test', answer: (lv, d) => d[0] + d[1], reviewOk: (cur, o) => cur.id === 'A6' && o.id === 'A4', show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+            TLGAME.open('reviewtest', { from: 'test' }); const lvs = [];
+            if (!(await waitFor(() => Q('#tlg [data-tlg="play"]')))) bad('reviewOk: the map did not open');
+            else { tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+              let g4 = 0; while (TLGAME.state() && TLGAME.state().round && g4++ < 60) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R4 = TLGAME.state().round; if (!R4) break;
+                lvs.push(R4.item.lv); typeAns(g4 <= 2 ? '99' : R4.item.a); await sleep(g4 <= 2 ? 2300 : 300); } }
+            if (lvs.some(x => x !== 'A6' && x !== 'A4') || lvs.indexOf('A4') < 0) bad('reviewOk: only the levels it allows mix in, and the easy items after two misses come from them (got ' + lvs.join(',') + ')');
+            TLGAME.close(); await sleep(100);
+            /* follow (G-E3): after a right answer, the item the game names comes next, marked follow; after a miss, no follow */
+            TLGAME.register({ id: 'followtest', name: 'Follow test', answer: (lv, d) => d[0] + d[1], follow: it => it.d[0] === 3 ? [4, 4] : [3, 3], show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+            V.levels.forEach(l => { l.state = 'new'; }); V.cur = 'A2';
+            TLGAME.open('followtest', { from: 'test' }); const fl = [];
+            if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+              for (let g5 = 0; g5 < 6; g5++) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R5 = TLGAME.state().round; if (!R5) break; fl.push([R5.item.d.join(), !!R5.item.follow]); typeAns(R5.item.a); await sleep(300); } }
+            if (fl.length < 6 || fl[1][0] !== (fl[0][0] === '3,3' ? '4,4' : '3,3') || !fl[1][1] || fl[0][1]) bad('follow: after a right answer the item the game names comes next, marked follow (got ' + JSON.stringify(fl) + ')');
+            TLGAME.close(); await sleep(100); const k0 = JSON.parse(keep); V.levels = k0.lv; V.cur = k0.cur; V.placed = k0.placed; }
+          /* 3b2. CHOICES and a game's own words (G-E1W, docs/games/CORE-API.md): big key tiles instead of the pad, a tap (or the key 1-4) is the
+             answer, a miss names his pick and marks the right tile; the core's screens use the game's words (door, lock), never "bridge" */
+          TLGAME.register({ id: 'choicetest', name: 'Choice test', input: 'choices', answer: (lv, d) => d[0] + d[1], choices: it => [String(it.a), String(Number(it.a) + 1), String(Number(it.a) + 2)],
+            words: { level: 'door', Level: 'Door', levels: 'doors', unit: 'lock', units: 'locks', Units: 'Locks', item: 'word', trail: 'tower', build: 'Open', builds: 'opens', built: 'opened', crossed: 'Door open!', higher: 'The tower wakes up!', rule: 'Each right key turns a lock. 20 locks open the door.' },
+            show: it => ({ html: 'Pick: <b>' + it.d[0] + '</b> and ' + it.d[1] + ' make {in}', say: 'pick', long: true, tag: 'Twin lock' }), missSay: it => 'Choice miss ' + it.a, howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+          TLGAME.open('choicetest', { from: 'test' });
+          if (!(await waitFor(() => Q('#tlg [data-tlg="play"]')))) bad('choices: the map did not open');
+          else {
+            const mapTxt = Q('#tlg .tlg-panel').innerText;
+            if (!/^Open: /.test(Q('#tlg [data-tlg="play"]').textContent.trim()) || /bridge|stone/i.test(mapTxt) || !/20 locks open the door/.test(mapTxt)) bad('choices: the map must use the game\'s own words (got "' + mapTxt.replace(/\s+/g, ' ').slice(0, 160) + '")');
+            tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+            const tiles = document.querySelectorAll('#tlg .tlg-keys [data-tlg="c"]').length;
+            if (tiles !== 3 || Q('#tlg [data-tlg="k"]')) bad('choices: the play screen shows the 3 key tiles and no number pad (got ' + tiles + ' tiles)');
+            if (!Q('#tlg .tlg-q.long b') || !Q('#tlg .tlg-tag') || !/Locks 0 of 20/.test(Q('#tlg .tlg-top').innerText)) bad('choices: the card draws the game\'s html, its tag, and "Locks 0 of 20"');
+            fits('#tlg .tlg-keys', 'the key tiles');
+            { const kb = Q('#tlg .tlg-keys').getBoundingClientRect(), cb = Q('#tlg .tlg-card').getBoundingClientRect(); if (kb.left < cb.right - 1 && kb.top < cb.bottom - 1 && kb.bottom > cb.top + 1) bad('choices: the key tiles must not cover the question card'); }
+            let Rc = TLGAME.state().round, wrongI = Rc.choices.indexOf(String(Number(Rc.item.a) + 1));
+            tap('[data-tlg="c"][data-c="' + wrongI + '"]');
+            if (!(await waitFor(() => Q('#tlg .tlg-typed'), 1500)) || !/^You picked/.test(Q('#tlg .tlg-typed').textContent) || !Q('#tlg .tlg-c-right') || TLGAME.state().say !== 'Choice miss ' + Rc.item.a) bad('choices: a miss says "You picked", marks the right tile and reads the game\'s missSay');
+            await sleep(2400);
+            let g3 = 0; while (TLGAME.state() && TLGAME.state().round && g3++ < 60) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R3 = TLGAME.state().round; if (!R3) break;
+              const i3 = R3.choices.indexOf(String(R3.item.a)); if (g3 % 2) document.dispatchEvent(new KeyboardEvent('keydown', { key: String(i3 + 1), bubbles: true })); else tap('[data-tlg="c"][data-c="' + i3 + '"]'); await sleep(300); }
+            if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000))) bad('choices: 20 right keys (taps and the keys 1-4) must end the round');
+            else { const et = Q('#tlg .tlg-panel').innerText; if (/bridge|stone/i.test(et) || !/Door open!|Door opened/.test(et)) bad('choices: the end card uses the game\'s words (got "' + et.replace(/\s+/g, ' ').slice(0, 160) + '")'); }
+          }
+          TLGAME.close(); await sleep(100);
+          /* 3b3. SPOT and BLOCKS (G-E4, docs/games/CORE-API.md): inputFor(item) picks the input per item. spot: every word of the document is a
+             big tap target plus a Clean key, the answer is the word's index or 'ok', a miss names the word he tapped and marks the right one;
+             blocks: he builds the answer from letter blocks (or the keyboard) and presses Check; a curly apostrophe counts as a straight one */
+          const ANS = it => (it.d[0] % 2) ? "can't" : ((it.d[0] + it.d[1]) % 4 === 3 ? 'ok' : String((it.d[0] + it.d[1]) % 4));
+          TLGAME.register({ id: 'inputtest', name: 'Input test', answer: (lv, d) => ANS({ d }), inputFor: it => (it.d[0] % 2) ? 'blocks' : 'spot',
+            spot: () => ['We', 'saw', 'dovid', 'today.'], blocks: () => ['c', 'a', 'n', "'", 't', 'x'],
+            show: it => ({ html: (it.d[0] % 2) ? 'We {in} go.' : 'Find it', say: 'input', long: true }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+          TLGAME.open('inputtest', { from: 'test' });
+          if (!(await waitFor(() => Q('#tlg [data-tlg="play"]')))) bad('inputs: the map did not open');
+          else {
+            tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+            let spotMiss = false, blocksSeen = false, spotSeen = false, g4 = 0;
+            while (TLGAME.state() && TLGAME.state().round && g4++ < 80) {
+              await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R4 = TLGAME.state().round; if (!R4) break;
+              if (R4.spot) {
+                spotSeen = true;
+                const words = document.querySelectorAll('#tlg .tlg-spot [data-tlg="s"]');
+                if (words.length !== 4 || !Q('#tlg .tlg-pad [data-s="ok"]') || Q('#tlg [data-tlg="k"]')) { bad('inputs: spot shows the 4 words as tap targets, a Clean key and no number pad'); break; }
+                if (parseFloat(getComputedStyle(words[0]).fontSize) < 40) bad('inputs: spot words must be at least 40 px (B4)');
+                if (!spotMiss) {
+                  spotMiss = true; const wrong = R4.item.a === '0' ? '1' : '0';
+                  tap('[data-tlg="s"][data-s="' + wrong + '"]');
+                  if (!(await waitFor(() => Q('#tlg .tlg-typed'), 1500)) || Q('#tlg .tlg-typed s').textContent !== ['We', 'saw', 'dovid', 'today.'][Number(wrong)] || !Q('#tlg .tlg-c-right')) bad('inputs: a spot miss names the word he tapped and marks the right one');
+                  await sleep(2400); continue;
+                }
+                tap('[data-tlg="s"][data-s="' + R4.item.a + '"]');
+              } else if (R4.blocks) {
+                blocksSeen = true;
+                if (document.querySelectorAll('#tlg .tlg-blocks [data-tlg="b"]').length !== 8) { bad('inputs: blocks shows 6 blocks, delete and Check'); break; }
+                tap('[data-tlg="b"][data-b="5"]'); tap('[data-tlg="b"][data-b="del"]');
+                ['0', '1', '2'].forEach(b => tap('[data-tlg="b"][data-b="' + b + '"]'));
+                document.dispatchEvent(new KeyboardEvent('keydown', { key: '’', bubbles: true })); document.dispatchEvent(new KeyboardEvent('keydown', { key: 't', bubbles: true }));
+                if (TLGAME.state().round.typed !== 'can’t') bad('inputs: blocks and keys build the answer (got ' + TLGAME.state().round.typed + ')');
+                tap('[data-tlg="b"][data-b="ok"]');
+              } else { bad('inputs: inputFor must choose spot or blocks'); break; }
+              await sleep(300);
+            }
+            if (!spotSeen || !blocksSeen) bad('inputs: one round must use both spot and blocks');
+            if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000))) bad('inputs: right spots and right blocks (a curly apostrophe too) must end the round');
+          }
+          TLGAME.close(); await sleep(100);
+          /* 3b4. BUILD and ORDER (G-E5, docs/games/CORE-API.md): build: one row of pegs 0-9 per place (tallies, never a numeral of what
+             he built), one tap sets the place, then Check; the keys 1-4 add one, Shift takes one off; a miss says "You built" with his count by place.
+             order: he taps the tiles in order (or the keys 1-4), Undo takes the last back, the last tap answers */
+          const BA = d => (d[0] % 2) ? String((d[0] % 10) * 10 + (d[1] % 10)) : 'a, b, c, d';
+          TLGAME.register({ id: 'buildtest', name: 'Build test', answer: (lv, d) => BA(d), inputFor: it => (it.d[0] % 2) ? 'build' : 'order',
+            build: () => [{ name: 'Beams', place: 'tens', value: 10 }, { name: 'Blocks', place: 'ones', value: 1 }], order: () => ['c', 'a', 'd', 'b'],
+            show: it => ({ html: 'Load {in}', say: 'build' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+          TLGAME.open('buildtest', { from: 'test' });
+          if (!(await waitFor(() => Q('#tlg [data-tlg="play"]')))) bad('build: the map did not open');
+          else {
+            tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+            let bMiss = false, bSeen = false, oSeen = false, g5 = 0;
+            const key = (k, sh) => document.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: /^\d$/.test(k) ? 'Digit' + k : '', shiftKey: !!sh, bubbles: true }));
+            while (TLGAME.state() && TLGAME.state().round && g5++ < 80) {
+              await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R5 = TLGAME.state().round; if (!R5) break;
+              if (R5.build) {
+                bSeen = true; const a = Number(R5.item.a), t = Math.floor(a / 10), o = a % 10;
+                if (document.querySelectorAll('#tlg .tlg-build [data-tlg="bd"]').length !== 21) { bad('build: two rows of 10 pegs and one Check'); break; }
+                if (/\d/.test(Q('#tlg .tlg-pegs').textContent)) bad('build: the pegs show no numerals'); if (document.querySelector('#tlg .tlg-pegs [title]')) bad('build: no peg has a title (it would show a numeral on hover)'); if (!document.querySelector('#tlg .tlg-pegs .tlk-quiet svg')) bad('build: the pegs are quiet keys with a tally picture');
+                if (!bMiss) {
+                  bMiss = true; tap('[data-bd="1"][data-bn="1"]'); key('1'); key('1'); key('1', true);
+                  if ((Q('#tlg-in').textContent || '') !== '') bad('build: the number he built must never show while he builds');
+                  if (TLGAME.state().round.typed !== '11') bad('build: + and the keys build the number (got ' + TLGAME.state().round.typed + ')');
+                  if (a === 11) { tap('[data-bd="1"][data-bn="2"]'); }
+                  tap('[data-bd="ok"]');
+                  if (!(await waitFor(() => Q('#tlg .tlg-typed'), 1500)) || !/You built/.test(Q('#tlg .tlg-typed').textContent) || !/tens/.test(Q('#tlg .tlg-typed s').textContent)) bad('build: a miss says what he built by place');
+                  await sleep(2400); continue;
+                }
+                for (let n = 0; n < t; n++) key('1'); tap('[data-bd="1"][data-bn="' + o + '"]');
+                if (!Q('#tlg [data-bd="1"][data-bn="' + o + '"][aria-pressed="true"]')) bad('build: the peg he tapped shows pressed');
+                if (TLGAME.state().round.typed !== String(a)) bad('build: built ' + TLGAME.state().round.typed + ' for ' + a);
+                if (g5 % 2) key('Enter'); else tap('[data-bd="ok"]');
+              } else if (R5.order) {
+                oSeen = true;
+                if (document.querySelectorAll('#tlg .tlg-pad [data-tlg="o"]').length !== 5) { bad('order: four tiles and Undo'); break; }
+                key('2'); tap('[data-o="2"]'); tap('[data-o="del"]');
+                if (TLGAME.state().round.typed !== 'a') bad('order: Undo takes the last tap back (got ' + TLGAME.state().round.typed + ')');
+                tap('[data-o="3"]'); key('1'); tap('[data-o="2"]');
+              } else { bad('build: inputFor must choose build or order'); break; }
+              await sleep(300);
+            }
+            if (!bSeen || !oSeen) bad('build: one round must use both build and order');
+            if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000))) bad('build: right loads and right orders must end the round');
+          }
+          TLGAME.close(); await sleep(100);
+        }
+        /* 3c. THE SKY BRIDGES GROWS (G-E1G): the trail map and Reb Ezra's chapter moment on the map; the River Gorge (3 in a row lifts the
+           stones high and dry) and the High Falls (a gust at stone 6: 5 in a row ties the anchor ropes) react to his answers and report on the
+           end card; "Next time" ends a visit */
+        if (innerWidth > 1000) {
+          const into = ch => { const ids = V.levels.map(l => l.id), first = V.levels.find(l => l.ch === ch); V.levels.forEach(l => { if (ids.indexOf(l.id) < ids.indexOf(first.id)) l.state = 'mastered'; }); V.cur = first.id; V.placed = true; return first; };
+          const round = async (wrongAt) => { let g3 = 0, k = 0, pills = []; while (TLGAME.state() && TLGAME.state().round && g3++ < 60) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && TLGAME.state().screen === 'play');
+              const R3 = TLGAME.state().round; if (!R3) break; pills.push(([...document.querySelectorAll('#tlg .tlg-top .tlk-pill')].map(e => e.textContent).join('|'))); typeAns(wrongAt.indexOf(k++) >= 0 ? Number(R3.item.a) + 1 : R3.item.a); await sleep(wrongAt.indexOf(k - 1) >= 0 ? 2400 : 300); }
+            await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000); return { pills, end: (Q('#tlg .tlg-panel') || {}).innerText || '' }; };
+          try { localStorage.removeItem('tlg-sky-seen-TEST-GC9'); } catch (e) {}
+          const lvR = into('c2'); TLGAME.open('sky', { from: 'test' });
+          if (!(await waitFor(() => Q('#tlg [data-tlg="play"]')))) bad('grows: the map did not open');
+          else {
+            if (!Q('#tlg svg.sky-trail[aria-label*="gorges built"]')) bad('grows: the trail map must show at the top of the map');
+            if (!Q('#tlg .sky-moment') || !/River Gorge/.test(Q('#tlg .sky-moment').innerText) || !/Reb Ezra says/.test(TLGAME.state().say)) bad('grows: the first visit to the River Gorge shows Reb Ezra\'s chapter moment and reads it aloud');
+            if (!/Keep every stone dry/.test(Q('#tlg .tlg-panel').innerText)) bad('grows: the map names the chapter\'s goal');
+            tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+            TLGAME.state().opened = Date.now() - 9 * 60000;
+            const r1 = await round([4]);
+            if (!r1.pills.some(p => /High and dry: 3/.test(p))) bad('grows: the River Gorge counts the stones lifted by 3 in a row (pills ' + JSON.stringify(r1.pills.slice(0, 6)) + ')');
+            if (!/a perfect crossing/.test(r1.end)) bad('grows: every stone of a run of 3 or more is lifted, so one early miss and then right answers end in a perfect crossing (got "' + r1.end.replace(/\s+/g, ' ').slice(0, 200) + '")');
+            if (!/Next time: /.test(r1.end)) bad('grows: after 8 minutes the end card says what comes next time');
+            tap('[data-tlg="map"]'); await waitFor(() => Q('#tlg [data-tlg="play"]'));
+            if (Q('#tlg .sky-moment')) bad('grows: the chapter moment shows once, not after every round');
+            TLGAME.close(); await sleep(100);
+          }
+          into('c4'); TLGAME.open('sky', { from: 'test' });
+          if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) {
+            if (!/High Falls/.test((Q('#tlg .sky-moment') || {}).innerText || '')) bad('grows: reaching the High Falls shows its chapter moment');
+            tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+            const r2 = await round([]);
+            if (!r2.pills.some(p => /Wind! Steady 2 of 5/.test(p))) bad('grows: the High Falls gust at stone 6 counts his run to 5 (pills ' + JSON.stringify(r2.pills.slice(5, 10)) + ')');
+            if (!/Every gust anchored/.test(r2.end)) bad('grows: 20 right in a row anchors every gust (got "' + r2.end.replace(/\s+/g, ' ').slice(0, 200) + '")');
+            TLGAME.close(); await sleep(100);
+          } else bad('grows: the map did not open for the High Falls');
+        }
+        /* 3d. the My Kingdom door (row G-META, src/GameKingdomUI.html): a quiet button on the map when the Kingdom page is loaded; it opens the
+           Kingdom from this game, and the map keeps one gold button */
+        if (innerWidth > 1000) {
+          const KD = window.TLKINGDOM, opened = []; window.TLKINGDOM = { open: o => { opened.push(o); return true; } };
+          try {
+            TLGAME.open('sky', { from: 'test' });
+            if (!(await waitFor(() => Q('#tlg [data-tlg="kingdom"].tlk-quiet')))) bad('kingdom door: the map must offer the quiet My Kingdom button');
+            else { if (golds() !== 1) bad('kingdom door: the map keeps exactly one gold button (got ' + golds() + ')'); tap('[data-tlg="kingdom"]'); if (opened.length !== 1 || opened[0].from !== 'sky') bad('kingdom door: My Kingdom opens the Kingdom from this game (got ' + JSON.stringify(opened) + ')'); }
+            TLGAME.close(); await sleep(100);
+          } finally { window.TLKINGDOM = KD; }
+        }
+        /* 3e. the staff preview (Curriculum Preview, Games, 2026-12-02 "unlock all the features ... so that I can go in there, I can play"):
+           every level and chapter test open, a round plays to the end, and nothing is sent to gcStart or gcSave */
+        if (innerWidth > 1000) {
+          const n0 = out.saves.length, s0n = out.starts || 0;
+          try {
+            TLGAME.open('sky', { from: 'preview', preview: 'staff-tok', grade: 6 });
+            if (!(await waitFor(() => Q('#tlg .tlg-prev')))) bad('preview: the map must say it is a staff preview (screen ' + (TLGAME.state() && TLGAME.state().screen) + ': ' + ((Q('#tlg') || {}).textContent || 'no game').slice(0, 120) + ')');
+            else {
+              const nl = V0.levels.length, plays = document.querySelectorAll('#tlg [data-tlg="old"]').length, tests = document.querySelectorAll('#tlg [data-tlg="boss"]').length;
+              if (plays !== nl || tests !== (V0.chapters || []).length) bad('preview: every bridge and every chapter test must be open (got ' + plays + ' of ' + nl + ' bridges, ' + tests + ' tests)');
+              if (golds() !== 1) bad('preview: the map keeps exactly one gold button (got ' + golds() + ')');
+              if (!out.pv || out.pv[0] !== 'staff-tok' || out.pv[2] !== 6) bad('preview: the game is read with the staff token and the grade asked (got ' + JSON.stringify(out.pv) + ')');
+              const last = V0.levels[V0.levels.length - 1].id; tap('[data-tlg="old"][data-lv="' + last + '"]');
+              if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'play'))) bad('preview: a bridge of the last chapter must play');
+              else {
+                let g5 = 0; while (TLGAME.state() && TLGAME.state().round && g5++ < 60) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R5 = TLGAME.state().round; if (!R5) break; typeAns(R5.item.a); await sleep(330); }
+                if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000))) bad('preview: the round must reach its end card');
+                else if (!/Staff preview: nothing was saved/.test(Q('#tlg').textContent)) bad('preview: the end card must say nothing was saved');
+              }
+              if (out.saves.length !== n0 || (out.starts || 0) !== s0n) bad('preview: nothing may be sent to gcStart or gcSave (got ' + ((out.starts || 0) - s0n) + ' starts, ' + (out.saves.length - n0) + ' saves)');
+            }
+            TLGAME.close(); await sleep(100);
+          } catch (e) { bad('preview: ' + e.message); }
         }
         /* 4. the door at the end of a math lesson, and none for a K-1 boy */
         const app = Q('#app'); const foot = document.createElement('footer'); foot.className = 'ob-foot'; app.appendChild(foot);
         A.res = { id: 'MATH.OPS.L03.03', outcome: 'mastered' }; A.view = 'result'; await sleep(900);
         if (!foot.querySelector('[data-tlgdoor="sky"].tlk-quiet')) bad('a finished math facts lesson must offer the quiet "Practice game: The Sky Bridges" button');
+        foot.innerHTML = ''; A.res = { id: 'READ.FLU.L05.03', outcome: 'mastered' }; await sleep(900);
+        if (foot.querySelector('[data-tlgdoor]')) bad('a lesson no game covers must not offer a practice game');
+        if (TLGAME.gameFor('MATH.OPS.L04.04') !== 'sky' || TLGAME.gameFor('READ.FLU.L05.03') !== '') bad('the core names the game that practises a lesson (TLGAME.gameFor; master prompt 1.4)');
+        if (!TLGAME.practises('MATH.OPS.L04.04') || TLGAME.practises('MATH.OPS.L04.02') || TLGAME.practises('READ.FLU.L05.03')) bad('TLGAME.practises names exactly the skills a game masters');
+        if (window.TLREVIEW) { const d0 = Math.floor(Date.now() / 864e5) - 1, fake = { skills: { 'MATH.OPS.L04.04': { m: 1 }, 'MATH.OPS.L03.01': { m: 1 } }, rv: { 'MATH.OPS.L04.04': [1, d0, 1], 'MATH.OPS.L03.01': [1, d0, 1] } };
+          const dd = TLREVIEW.due(fake); if (dd.indexOf('MATH.OPS.L04.04') >= 0 || dd.indexOf('MATH.OPS.L03.01') < 0) bad('the Daily Mix leaves out a skill a game keeps strong and keeps the others (got ' + JSON.stringify(dd) + ')'); }
         foot.remove(); A.view = 'hub'; A.res = null;
         A.st.grade = 1; if (TLGAME.open('sky')) { bad('a Grade 1 boy must not get The Sky Bridges'); TLGAME.close(); }
       } catch (e) { bad('crashed: ' + String(e && e.stack || e).slice(0, 300)); }
@@ -266,7 +521,7 @@ async function page(pg) {
     }, view);
     r.bad.forEach(m => fails.push(at + m));
   }
-  if (!fails.length) oks.push('games page: The Sky Bridges opens with its story, places him, plays a round (miss picture, How to do it, 20 stones), shows the server\'s money, the lesson door, no K-1 (1366 and 390 px)');
+  if (!fails.length) oks.push('games page: The Sky Bridges opens with its story, places him, plays a round (miss picture, How to do it, 20 stones), shows the server\'s money, the lesson door, no K-1 (1366 and 390 px); the core hooks work; choices (key tiles, keys 1-4) and a game\'s own words work; the quiet My Kingdom door; it grows: trail map, Reb Ezra\'s chapter moment once, the River Gorge and High Falls twists, Next time');
   return { fails, oks };
 }
 

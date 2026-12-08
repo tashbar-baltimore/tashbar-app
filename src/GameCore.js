@@ -16,7 +16,7 @@
        gap map.
    Calls (boys; staff may look): gcMine(token, sid, game), gcStart(token, sid, game) -> a single-use round id, gcSave(token, sid, game, round). Kindergarten and Grade 1 boys: { ok:false, why:'k1' }. */
 var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
-var GC = { TAB: 'MS_Games', H: ['sid', 'game', 'json', 'updated'], CAP_CENTS: 2500, FAST_MS: 400, MIN_Q: 12, ACC: 0.9, MAX_ANS: 40, KEEP_DAYS: 21, OPEN: 5, MISS: 8, MIN_GAP_MS: 650 };
+var GC = { TAB: 'MS_Games', H: ['sid', 'game', 'json', 'updated'], CAP_CENTS: 2500, FAST_MS: 400, MIN_Q: 12, ACC: 0.9, MAX_ANS: 40, KEEP_DAYS: 21, ROUND_ACC: 0.8, REVIEW_GAP: 7, OPEN: 5, MISS: 8, MIN_GAP_MS: 650 };
 
 function gcDay_() { return moneyDay_(); }   /* tests replace this with the day of their made-up clock */
 function gcNow_() { return Date.now(); }    /* and this with their made-up clock in ms */
@@ -57,9 +57,15 @@ function gcRight_(G, lvId, d) {   /* the one right answer, or null when d is not
   var a = null; try { a = G.answer(lvId, d); } catch (e) { a = null; }
   return a == null ? null : String(a);
 }
+/* the same number: "0.75" and ".75", "-3" and "−3" (the page uses the same rule); anything else must match exactly */
+function gcSame_(g, right) { g = String(g == null ? '' : g).replace(/\u2212/g, '-').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').trim(); right = String(right).replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"'); if (g === right) return true;   /* curly and straight quotes and apostrophes are the same (G-E4) */
+  var num = /^-?(\d+\.?\d*|\.\d+)$/; if (!num.test(g) || !num.test(right)) return false; return Math.abs(Number(g) - Number(right)) < 1e-9; }
 function gcDone_(s) { return s === 'mastered' || s === 'placed' || s === 'built'; }   /* built = one strong day: the next level opens; mastered needs a second day */
 function gcCur_(G, st) { for (var i = 0; i < G.levels.length; i++) { var x = st.lv[G.levels[i].id]; if (!x || !gcDone_(x.s)) return G.levels[i].id; } return ''; }
 function gcIdx_(G, id) { for (var i = 0; i < G.levels.length; i++) if (G.levels[i].id === id) return i; return -1; }
+/* the skill an answer is evidence for: the game's optional skillOf(levelId, item) (a level whose items practise several rungs, e.g. a
+   sorting game), else the level's own skill. A hook that throws or gives nothing falls back to the level's skill. */
+function gcSkillOf_(G, lv, d) { var s = null; if (typeof G.skillOf === 'function') { try { s = G.skillOf(lv.id, d); } catch (e) { s = null; } } return s ? String(s) : String(lv.skill || ''); }
 function gcMasteredSkills_(G, st) {
   var M = G.masters || {};
   return Object.keys(M).filter(function (sk) { return M[sk].length && M[sk].every(function (id) { var x = st.lv[id]; return x && x.s === 'mastered'; });   /* placed alone never masters a lesson */ });
@@ -94,6 +100,19 @@ function gcMine(token, sid, game) {
   var G = gcGame_(game); G.id = String(game);
   if (gcYoung_(sid)) return { ok: false, why: 'k1' };
   return gcView_(G, gcState_(sid, G.id), sid, gcGrade_(sid), gcDay_());
+}
+
+/* STAFF PREVIEW (2026-12-02: "unlock all the features ... so that I can go in there, I can play ... people to test them"): the Curriculum Preview
+   (?cp=1, src/CurriculumPreview.html) opens a game with EVERY level and chapter test open, for a made-up boy of the grade asked (default 5).
+   Staff session only; read-only: no state, no money, no evidence (the preview page never calls gcStart or gcSave). */
+function gcPreview(token, game, grade) {
+  sgStaff_(token);
+  var G = gcGame_(game); G.id = String(game);
+  var g = Number(grade); if (!(g >= 2 && g <= 8)) g = 5;
+  var v = gcView_(G, { lv: {}, days: {}, boss: {} }, '', g, gcDay_());
+  v.levels.forEach(function (l) { l.state = 'open'; });
+  v.cur = G.levels[0].id; v.placed = true; v.preview = true; v.today = { cents: 0, cap: GC.CAP_CENTS, rounds: 0, ms: 0 }; v.masteredSkills = [];
+  return v;
 }
 
 /* A round starts with a single-use round id from the server (review 2026-12-02: a page-made id could be resent or invented to be paid again).
@@ -153,11 +172,11 @@ function gcSave(token, sid, game, round) {
     answers.forEach(function (a, i) {
       a = a || {}; var lvId = String(a.lv || ''), right = gcRight_(G, lvId, a.d);
       if (right == null || (mode === 'boss' && chOf(lvId) !== bossCh)) { bad++; streak = 0; return; }
-      var ms = Math.max(0, Math.min(600000, Math.round(Number(a.ms) || 0))), ok = String(a.g == null ? '' : a.g).trim() === right;
+      var ms = Math.max(0, Math.min(600000, Math.round(Number(a.ms) || 0))), ok = gcSame_(a.g, right);
       var lv = G.levels[gcIdx_(G, lvId)], s = stats[lvId] = stats[lvId] || { n: 0, ok: 0, ms: [], allFast: true };
       var helped = !!a.h; s.n++; if (ok && !helped && ms >= GC.FAST_MS) s.ms.push(ms); if (ok && !helped) s.ok++;   /* after How to do it: practice, not proof (no pay, no strong-round count) */
       if (ok && ms <= target && ms >= GC.FAST_MS) s.good = (s.good || 0) + 1;   /* placement counts right answers at speed (not slower than the goal, not too fast to be real) */
-      ev.push([new Date(), sid, String(lv.skill || '').slice(0, 40), 'game', (G.id + ' ' + lvId + ' ' + JSON.stringify(a.d)).slice(0, 120), ok ? 1 : 0, a.h ? 0 : 1, 1, a.h ? 1 : 0, Math.round(ms / 1000)]);
+      ev.push([new Date(), sid, String(gcSkillOf_(G, lv, a.d) || '').slice(0, 40), 'game', (G.id + ' ' + lvId + ' ' + JSON.stringify(a.d)).slice(0, 120), ok ? 1 : 0, a.h ? 0 : 1, 1, a.h ? 1 : 0, Math.round(ms / 1000)]);
       /* the facts he missed come back in later rounds (kept per level, at most GC.MISS) until he gets them right */
       var xl = st.lv[lvId] = st.lv[lvId] || {}, key = JSON.stringify(a.d); xl.miss = (xl.miss || []).filter(function (m) { return JSON.stringify(m) !== key; });
       if (!ok) { xl.miss.push(a.d); if (xl.miss.length > GC.MISS) xl.miss.shift(); }
@@ -201,7 +220,8 @@ function gcSave(token, sid, game, round) {
         if (!x1.s) x1.s = 'working';
       }
     }
-    if (mode === 'play') {
+    var rn = 0, rok = 0; Object.keys(stats).forEach(function (id) { rn += stats[id].n; rok += stats[id].ok; });
+    if (mode === 'play' && rn >= GC.MIN_Q && rok / rn >= GC.ACC) {   /* review counts only inside a real round: 12+ answers, 90%+ right (review 2026-12-02) */
       Object.keys(stats).forEach(function (id) {
         var sx = stats[id], xl = st.lv[id]; if (!xl || xl.s !== 'built' || id === String(round.lv || '')) return;
         if (sx.n >= 4 && sx.ok === sx.n && sx.ms.length === sx.n && gcMedian_(sx.ms) <= target) {   /* review facts in a later round: a second strong day for that bridge */
@@ -221,6 +241,7 @@ function gcSave(token, sid, game, round) {
     }
     var d = st.days[day] = st.days[day] || { r: 0, ms: 0 };
     if (mode !== 'place') d.r++;
+    if (mode !== 'place' && rn >= GC.MIN_Q && rok / rn >= GC.ROUND_ACC) d.f = (d.f || 0) + 1;   /* a FULL round (12+ answers, 80%+ right): covers one thing on today's list (DailyPlan.js) */
     d.ms += answers.reduce(function (a, x) { return a + Math.min(60000, Math.max(0, Number(x && x.ms) || 0)); }, 0);
     gcPutState_(sid, G.id, st);
     if (ev.length) { var es = msTab_('evidence'); es.getRange(es.getLastRow() + 1, 1, ev.length, ev[0].length).setValues(ev); }
@@ -233,12 +254,31 @@ function gcSave(token, sid, game, round) {
 }
 
 /* ---------- Independent Study (src/ClassesBucket.js): his game line for today ----------
-   { t:'game', k:'GAME', name, skill:'GAME.<id>', lesson, done } ; done = he played one round of it today; null for a K-1 boy and when he
-   has built every level (nothing left to practise). ClassMode.html opens TLGAME for skill ids that start with GAME. */
+   { t:'game', k:'GAME', name, skill:'GAME.<id>', lesson, done } ; done = he played one round of it today; null for a K-1 boy and when every
+   level is mastered or placed (a built level still waiting for its second day keeps the line). ClassMode.html opens TLGAME for skill ids that start with GAME. */
+/* THE GAMES ON THE SKILL LADDER (master prompt 1.5, section 1c): for each ladder rung (skill id), the game levels that practise it,
+   in the game's order: { skill: [{ g: game id, name, m: true when the game can master the rung, lv: [level names] }] }. Staff only, read-only, no money. */
+function gcLadder(token) { sgStaff_(token); return gcLadder_(); }
+function gcLadder_() {
+  var o = {};
+  Object.keys(GC_GAMES).forEach(function (k) { var G = GC_GAMES[k], M = G.masters || {};
+    (G.levels || []).forEach(function (l) { if (!l.skill) return; var a = o[l.skill] = o[l.skill] || [], e = null;
+      a.forEach(function (x) { if (x.g === k) e = x; });
+      if (!e) { e = { g: k, name: String(G.name || k), m: Object.prototype.hasOwnProperty.call(M, l.skill), lv: [] }; a.push(e); }
+      e.lv.push(String(l.name || l.id)); }); });
+  return o;
+}
 function gcBucketLine_(sid, game, day) {
   var G = GC_GAMES[String(game || '')]; if (!G) return null; G.id = String(game);
   if (gcYoung_(sid)) return null;
-  var st = gcState_(sid, G.id), cur = gcCur_(G, st); if (!cur) return null;
-  var lv = G.levels[gcIdx_(G, cur)], d = st.days[day || gcDay_()] || {};
-  return { t: 'game', k: 'GAME', name: G.name, skill: 'GAME.' + G.id, lesson: G.name + ': ' + (st.placed ? lv.name : 'find your bridge'), done: (d.r || 0) >= 1 };
+  var st = gcState_(sid, G.id), cur = gcCur_(G, st);
+  if (!cur) G.levels.some(function (l) { var x = st.lv[l.id]; if (x && x.s === 'built') { cur = l.id; return true; } return false; });   /* every bridge built, one still waits for its second day */
+  day = day || gcDay_(); var d = st.days[day] || {};
+  if (!cur) {   /* THE GAME IS THE REVIEW (master prompt 1.4): every level done, so he comes back for one round when he has played none in GC.REVIEW_GAP days */
+    var from = moneyShift_(day, -GC.REVIEW_GAP), recent = Object.keys(st.days).some(function (k) { var x = st.days[k] || {}; return k < day && k > from && (x.r || 0) >= 1; });
+    if (recent || !G.levels.length) return null;
+    return { t: 'game', k: 'GAME', name: G.name, subj: G.subj || '', skill: 'GAME.' + G.id, review: true, lesson: G.name + ': a short review round', done: (d.r || 0) >= 1 };
+  }
+  var lv = G.levels[gcIdx_(G, cur)];
+  return { t: 'game', k: 'GAME', name: G.name, subj: G.subj || '', skill: 'GAME.' + G.id, lesson: G.name + ': ' + (st.placed ? lv.name : 'find your bridge'), done: (d.r || 0) >= 1 };
 }

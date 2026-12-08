@@ -13209,7 +13209,7 @@ window.TLSS13=6;
 })();
 /* ---------- Social Studies subject wiring (builder, 2026-11-12; copied from Life and Money v76 / Computing v64) ----------
    Subject code SS (the team's skill IDs are SS.<STRAND>.Lnn.nn). World "Explorer Trail" 🗺️ (no world name in the LOG; builder's pick).
-   Same pattern as LifeMore (no QuestPage edits): adds SS to CURR/WORLD/WCOL/WG, a home panel (.sspanel) through tlFindLevelCard,
+   Same pattern as LifeMore (no QuestPage edits): adds SS to CURR/WORLD/WCOL/WG, a home panel (.sspanel) through TL_SUBJECT,
    next lesson open and the rest locked in order, re-teach wiring, and plays with the page's own startMission('SS', id).
    CHANGE 2235 asks: the 🔊 button must also read the teach/re explanation ("how") and the How to do it box on Levels 1-2.
    Done here for SS only: the teach box keeps the explanation on screen and gets a 🔊 that reads explanation + steps;
@@ -13262,8 +13262,7 @@ function panel(st){
  const nodes=show.map(id=>{ const s=done(st,id)?'done':id===next?'now':ORDER.indexOf(id)<f?'open':'locked'; return `<button class="ssnode ${s}" type="button" ${s==='locked'?'disabled':`data-ss="go" data-id="${id}"`} aria-label="${E(S[id].name)}${s==='done'?', mastered':s==='now'?', next':s==='open'?', open':', locked'}">${s==='done'?'✅':s==='now'?'▶':s==='open'?'📖':'🔒'} ${E(S[id].name)}</button>`; }).join('');
  return `<section class="sspanel"><div class="sh"><span class="si" aria-hidden="true">🗺️</span><div><b>Explorer Trail</b><small>Social Studies: maps, communities, history and government</small></div></div><div class="sb"><p class="lv">Social Studies Level ${lvl(at)}</p><div class="snodes">${nodes}</div><p class="mu">${next?`Next: <b>${E(S[next].name)}</b>`:'You finished every Social Studies lesson so far. More are coming!'}</p></div></section>`;
 }
-const _find=window.tlFindLevelCard;
-window.tlFindLevelCard=function(st){ let h=''; try{ h=_find?_find(st):''; }catch(e){} try{ h+=panel(st); }catch(e){ console.error('SocialMore panel',e); } return h; };
+(window.TL_SUBJECT||Object)(function(st){ let h=''; try{ h+=panel(st); }catch(e){ console.error('SocialMore panel',e); } return h; });
 document.addEventListener('click',function(e){
  const b=e.target.closest&&e.target.closest('[data-ss]'); if(!b) return;
  e.preventDefault(); e.stopPropagation();

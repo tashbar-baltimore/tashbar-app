@@ -56,6 +56,8 @@ function staticChecks() {
   try { const np = require('./lib/nopics.js')(); np.fails.forEach(fail); np.oks.forEach(ok); } catch (e) { fail('no-screenshots check crashed: ' + String(e).slice(0, 200)); }
   /* ONE DOOR (HoS approval 2026-12-01, docs/ONE-DOOR.md): doors into the old screens may only go down (tests/onedoor-baseline.json) */
   try { const od = require('./lib/onedoor.js')(); od.fails.forEach(fail); od.oks.forEach(ok); } catch (e) { fail('one door check crashed: ' + String(e).slice(0, 200)); }
+  /* DELETED, NOT HIDDEN (HoS 2026-12-02): old files and routes the cleanup deleted may not come back (tests/lib/deleted.js) */
+  try { const dl = require('./lib/deleted.js')(); dl.fails.forEach(fail); dl.oks.forEach(ok); } catch (e) { fail('deleted-for-good check crashed: ' + String(e).slice(0, 200)); }
   /* ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): every src/U_*.html must be named in TL_UNIT_FILES, or it would silently not load */
   { const uj = fs.readFileSync(path.join(B.SRC, 'Units.js'), 'utf8'), named = new Set((uj.match(/'U_[A-Z0-9_]+'/g) || []).map(x => x.slice(1, -1)));
     const uf = files.filter(f => /^U_.*\.html$/.test(f)).map(f => f.replace(/\.html$/, '')), miss = uf.filter(n => !named.has(n));
@@ -246,8 +248,10 @@ async function kidTests(browser) {
   /* QUALITY GATE + K-1 GAMES ONLY (HoS 2026-11-22: "we need guardrails"): new lessons must meet the quality rules, listed ones may not get worse */
   try { const q = await require('./lib/obquality.js')(pg); q.fails.forEach(fail); q.oks.forEach(ok); Object.assign(report.counts, q.counts); } catch (e) { fail('quality gate crashed: ' + String(e).slice(0, 200)); }
   try { const k = await require('./lib/k1home.js')(pg); k.fails.forEach(fail); k.oks.forEach(ok); } catch (e) { fail('K-1 games-only check crashed: ' + String(e).slice(0, 200)); }
-  try { const w = await require('./lib/warp3d.js')(pg); w.fails.forEach(fail); w.oks.forEach(ok); } catch (e) { fail('3D sign-in/home check crashed: ' + String(e).slice(0, 200)); }
+  try { const w = await require('./lib/signin.js')(pg); w.fails.forEach(fail); w.oks.forEach(ok); } catch (e) { fail('sign-in check crashed: ' + String(e).slice(0, 200)); }
   try { const gm = await require('./lib/games.js').page(pg); gm.fails.forEach(fail); gm.oks.forEach(ok); } catch (e) { fail('games page check crashed: ' + String(e).slice(0, 200)); }
+  try { const gt = await require('./lib/gametower.js').page(pg); gt.fails.forEach(fail); gt.oks.forEach(ok); } catch (e) { fail('word tower page check crashed: ' + String(e).slice(0, 200)); }   /* THE WORD TOWER (Games G-E1W) */
+  try { const gk = await require('./lib/kingdom.js').page(pg); gk.fails.forEach(fail); gk.oks.forEach(ok); } catch (e) { fail('kingdom page check crashed: ' + String(e).slice(0, 200)); }   /* MY KINGDOM (Games G-META) */
   /* BLOCK BUILDERS workbook (tests/lib/blockbuilders.js, HoS 2026-11-22) */
   try { const bb = await require('./lib/blockbuilders.js')(pg); bb.fails.forEach(fail); bb.oks.forEach(ok); Object.assign(report.counts, bb.counts); }
   catch (e) { fail('Block Builders test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
@@ -317,12 +321,15 @@ async function staffTests(browser) {
   catch (e) { fail('Keser records test crashed: ' + String(e && e.stack || e).slice(0, 300)); }   /* Keser Girls 3.0 piece 1 */
   try { const c = await require('./lib/canteen.js')(); c.fails.forEach(fail); if (!c.fails.length) ok('canteen on the Firebase engine: sell, same sale charged once, crew cashier, two kiosks at once, last sale, undo'); report.timings.canteenSaleMs = c.ms.sale; }
   catch (e) { fail('canteen test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
+  try { const w = await require('./lib/writtenwork.js')(); w.fails.forEach(fail); if (!w.fails.length) ok('written work in the staff portal: a teacher sees what he handed in and approves it; a boy cannot'); }
+  catch (e) { fail('written work test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   try { const sl = await require('./lib/saveload.js')(); sl.fails.forEach(fail); sl.oks.forEach(ok); }   /* a class saving lessons at once: no "busy" (MS_State/MS_Evidence row-merge) */
   catch (e) { fail('class saving test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   try { const cs = require('./lib/core.js').server(); cs.fails.forEach(fail); cs.oks.forEach(ok); } catch (e) { fail('core skills check crashed: ' + String(e).slice(0, 200)); }   /* CORE GROWTH: the one way to add a skill (src/CoreSkills.js) */
   try { const si = require('./lib/sciindex.js').server(); si.fails.forEach(fail); si.oks.forEach(ok); } catch (e) { fail('science index check crashed: ' + String(e).slice(0, 200)); }   /* issue #391: index names = real Science lessons; planned topics kept */
   try { const k = require('./lib/kidmap.js')(); k.fails.forEach(fail); if (!k.fails.length) ok("boy's own map (kmMyMap): rides with sign-in, only his own data, goal now, unit, Kodesh, growth; staff and bad tokens refused"); report.timings.kidMapMs = k.ms.map; report.timings.kidSignInWithMapMs = k.ms.signIn; }
   catch (e) { fail('kid map test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
+  try { const gp = await require('./lib/gapmap.js').page(browser); gp.fails.forEach(fail); gp.oks.forEach(ok); } catch (e) { fail('gap map page test crashed: ' + String(e).slice(0, 300)); }   /* Games G-GAPMAP: the teacher's gap map (src/PortalGapMap.html) */
   try { const sp = await require('./lib/staffportal.js')(browser); sp.fails.forEach(fail); sp.oks.forEach(ok); } catch (e) { fail('staff portal test crashed: ' + String(e).slice(0, 300)); }   /* ONE DOOR: every portal tool opens its own page (the classic staff screen and its tests, staffcard.js and stafflook.js, are deleted) */
   try { const d = require('./lib/dailyplan.js').server(); d.fails.forEach(fail); d.oks.forEach(ok); }
   catch (e) { fail("today's list test crashed: " + String(e && e.stack || e).slice(0, 300)); }
@@ -335,6 +342,9 @@ async function staffTests(browser) {
   /* BONUS TESTS (HoS 2026-12-01, src/BonusTests.js): $5 for taking a Level Check or a unit check, paid once by the server */
   try { const bt = require('./lib/bonustests.js').server(); bt.fails.forEach(fail); bt.oks.forEach(ok); } catch (e) { fail('bonus tests (server) crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   try { const gm = require('./lib/games.js').server(); gm.fails.forEach(fail); gm.oks.forEach(ok); } catch (e) { fail('games (server) crashed: ' + String(e && e.stack || e).slice(0, 300)); }
+  try { const gt = require('./lib/gametower.js').server(); gt.fails.forEach(fail); gt.oks.forEach(ok); } catch (e) { fail('word tower (server) crashed: ' + String(e && e.stack || e).slice(0, 300)); }
+  try { const gg = require('./lib/gapmap.js').server(); gg.fails.forEach(fail); gg.oks.forEach(ok); } catch (e) { fail('gap map (server) crashed: ' + String(e && e.stack || e).slice(0, 300)); }   /* Games G-GAPMAP (src/GameGapMap.js) */
+  try { const gk = require('./lib/kingdom.js').server(); gk.fails.forEach(fail); gk.oks.forEach(ok); } catch (e) { fail('kingdom (server) crashed: ' + String(e && e.stack || e).slice(0, 300)); }   /* MY KINGDOM (Games G-META) */
   await browser.close();
   const bp = path.join(__dirname, 'baseline.json'); const base = fs.existsSync(bp) ? JSON.parse(fs.readFileSync(bp, 'utf8')) : null;
   if (process.env.UPDATE || !base) { fs.writeFileSync(bp, JSON.stringify({ checkAnswersNeverTaught: report.counts.checkAnswersNeverTaught, lessons: report.counts.lessons }, null, 1) + '\n'); console.log('baseline written'); }

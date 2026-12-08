@@ -16,7 +16,7 @@
 (function(){
 if(window.K1O) return;
 const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const K1O=window.K1O={sid:null,grade:null,subj:'MATH',said:''};
+const K1O=window.K1O={sid:null,grade:null,subj:'MATH',said:'',PEEK:3};   /* PEEK: how many locked games show as a soft peek after his open game */
 function ls(k,v){ try{ if(v===undefined) return localStorage.getItem(k); if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v); }catch(e){} return null; }
 try{ const q=String(location.search||''); if(/[?&]k1=1\b/.test(q)) ls('tl-k1only','1'); if(/[?&]k1=0\b/.test(q)) ls('tl-k1only','0'); }catch(e){}
 function st(){ return (typeof A!=='undefined'&&A&&A.st)||null; }
@@ -52,14 +52,21 @@ function nameOf(p,id){ try{ const l=window[p.g].list().find(x=>x[0]===id); const
 function shelf(){ const S=subjects(); if(!S.find(s=>s.k===K1O.subj)) K1O.subj=S.length?S[0].k:'MATH';
   const p=S.find(s=>s.k===K1O.subj), ids=p?list(p):[];
   let nx=ids.findIndex(id=>!passed(p,id)); if(nx<0) nx=ids.length?0:-1;
+  try{ const sn=K1O.nxSeen||(K1O.nxSeen={}), was=sn[K1O.subj]; sn[K1O.subj]=nx; if(was!=null&&nx>was&&window.TLK&&TLK.sfx) setTimeout(()=>{ try{ TLK.sfx('unlock'); }catch(e){} },400); }catch(e){}   /* a new game just opened on his path */
   const name=E((st()||{}).name||''), first=name.split(' ')[0];
   let h='<div class="k1-top"><button class="k1-say" data-k1="say" aria-label="Hear it">🔊</button><div class="k1-hi">'+(first?'Hi, '+first+'!':'Let\'s play!')+'</div>'+
     '<button class="k1-out" data-act="signout" aria-label="Sign out">👋 Bye</button></div>';
   if(S.length>1) h+='<div class="k1-subj" role="tablist">'+S.map(s=>'<button role="tab" class="k1-s'+(s.k===K1O.subj?' on':'')+'" data-k1="subj" data-s="'+s.k+'" aria-label="'+E(s.n)+'"><span class="i">'+E(s.i)+'</span><span class="n">'+E(s.n)+'</span></button>').join('')+'</div>';
   if(nx>=0){ const id=ids[nx]; h+='<button class="k1-play" data-k1="play" data-id="'+E(id)+'" aria-label="Play: '+E(nameOf(p,id))+'"><span class="pic">'+E(picOf(p,id))+'</span><span class="go">▶ PLAY</span></button>'; }
-  h+='<div class="k1-path">'+ids.map((id,n)=>{ const d=passed(p,id), open=d||n===nx||n===0, lock=!open;
-    return '<button class="k1-t'+(d?' done':'')+(n===nx?' now':'')+(lock?' lock':'')+'" data-k1="'+(lock?'locked':'play')+'" data-id="'+E(id)+'" aria-label="'+E(nameOf(p,id))+(d?', done':lock?', locked':'')+'"'+(lock?' aria-disabled="true"':'')+'>'+
-      '<span class="pic">'+E(lock?'🔒':picOf(p,id))+'</span><span class="num">'+(window.TLK?TLK.pill(n===nx?'now':lock?'lock':'prog',String(n+1)):(n+1))+'</span>'+(d?'<span class="star">⭐</span>':'')+'</button>'; }).join('')+'</div>';
+  /* HoS 2026-12-03: no padlock wall. He sees every game he has opened, the open game, the next few as a soft peek of their real picture
+     (still locked: a small lock badge, a tap only says to play the game before it), then one friendly card with how many more games wait. */
+  const tile=(id,n)=>{ const d=passed(p,id), open=d||n===nx||n===0, lock=!open;
+    return '<button class="k1-t'+(d?' done':'')+(n===nx?' now':'')+(lock?' lock peek':'')+'" data-k1="'+(lock?'locked':'play')+'" data-id="'+E(id)+'" aria-label="'+E(nameOf(p,id))+(d?', done':lock?', locked':'')+'"'+(lock?' aria-disabled="true"':'')+'>'+
+      '<span class="pic">'+E(picOf(p,id))+'</span><span class="num">'+(window.TLK?TLK.pill(n===nx?'now':lock?'lock':'prog',String(n+1)):(n+1))+'</span>'+(d?'<span class="star">⭐</span>':'')+(lock?'<span class="badge" aria-hidden="true">🔒</span>':'')+'</button>'; };
+  let last=-1; ids.forEach((id,n)=>{ if(passed(p,id)||n===nx||n===0) last=n; });
+  const shown=Math.min(ids.length,last+1+K1O.PEEK), more=ids.length-shown;
+  h+='<div class="k1-path">'+ids.slice(0,shown).map(tile).join('')+
+    (more>0?'<div class="k1-more" data-n="'+more+'"><span class="i" aria-hidden="true">🎁</span><span class="t">'+more+' more game'+(more===1?'':'s')+'</span></div>':'')+'</div>';
   return h; }
 
 function paint(){ const k=on(), body=document.body; if(!body) return; body.classList.toggle('k1-mode',k);
@@ -142,7 +149,7 @@ function shield(ovId,id){ const ov=document.getElementById(ovId), f=ov&&ov.query
     c.querySelector('.k1-again').onclick=()=>{ try{ const x=ov.querySelector('button'); if(x) x.click(); }catch(e){} try{ ov.remove(); }catch(e){} setTimeout(()=>play(id),50); }; },25000);
   c._t=[t1,t2]; }
 function unshield(ovId){ const ov=document.getElementById(ovId), c=ov&&ov.querySelector('.k1-wait'); if(!c) return; (c._t||[]).forEach(clearTimeout);
-  setTimeout(()=>{ c.classList.add('k1-gone'); setTimeout(()=>{ try{ c.remove(); }catch(e){} },300); },600); }
+  setTimeout(()=>{ c.classList.add('k1-gone'); if(!c._b){ c._b=1; try{ if(window.TLK&&TLK.sfx) TLK.sfx('boing'); }catch(e){} } setTimeout(()=>{ try{ c.remove(); }catch(e){} },300); },600); }
 K1O.shown=ovId=>{ const ov=document.getElementById(ovId); return !!(ov&&!ov.querySelector('.k1-wait')); };
 function play(id){ const p=subjects().find(x=>x.k===K1O.subj); if(!p||!window[p.g]||typeof window[p.g].open!=='function') return;
   try{ if(window.TLK&&TLK.sfx&&TLK.sfx('enter')){} else if(typeof SND!=='undefined'&&SND.tap) SND.tap(); }catch(e){}   /* opening a game: the library's enter sound, else the old tap */
@@ -161,8 +168,7 @@ document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.tar
    added only once per function (marked __k1). */
 function hook(){
   const r0=window.render; if(typeof r0==='function'&&!r0.__k1){ const w=function(){ const r=r0.apply(this,arguments); try{ paint(); }catch(e){} return r; }; w.__k1=1; window.render=w; try{ render=w; }catch(e){} }
-  const l0=window.tlLevelCheckFor; if(typeof l0==='function'&&!l0.__k1){ const w=function(){ if(on()) return null; return l0.apply(this,arguments); }; w.__k1=1; window.tlLevelCheckFor=w; }
-  const f0=window.tlFindLevelCard; if(typeof f0==='function'&&!f0.__k1){ const w=function(){ if(on()) return ''; return f0.apply(this,arguments); }; w.__k1=1; window.tlFindLevelCard=w; } }
+  const l0=window.tlLevelCheckFor; if(typeof l0==='function'&&!l0.__k1){ const w=function(){ if(on()) return null; return l0.apply(this,arguments); }; w.__k1=1; window.tlLevelCheckFor=w; } }   /* the subject panels: SHK.subjects gives none while he is on his game path */
 hook(); K1O.hook=hook;
 const keepTick=()=>{ try{ if(!document.body||!document.body.classList.contains('k1-mode')||typeof A==='undefined') return;
   if(A.overlay&&A.view==='hub'){ A.overlay=null; render(); return; }
@@ -206,11 +212,14 @@ body.k1-home{ overflow:hidden !important; background:#FFF4D6 !important; }
 .k1-t.done{ background:#F0FFF5; border-color:#9BE3B7; }
 .k1-t.now{ border-color:#FFC940; box-shadow:0 0 0 6px rgba(255,201,64,.55),0 7px 0 rgba(0,0,0,.1); }
 .k1-t:active{ transform:scale(.95); }
-.k1-t.lock{ background:rgba(255,255,255,.55); border-color:rgba(255,255,255,.7); box-shadow:none; } .k1-t.lock .pic{ font-size:clamp(40px,5vw,60px); opacity:.6; }
+.k1-t.lock{ background:rgba(255,255,255,.6); border-color:rgba(255,255,255,.75); box-shadow:none; } .k1-t.lock .pic{ filter:blur(2.5px) saturate(.7); opacity:.6; }
+.k1-t .badge{ position:absolute; right:8px; bottom:6px; font-size:26px; line-height:1; opacity:.75; }
+.k1-more{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; aspect-ratio:1; border-radius:30px; border:5px dashed rgba(255,255,255,.9); background:rgba(255,255,255,.35); color:#2B2350; text-align:center; padding:8px; box-sizing:border-box; }
+.k1-more .i{ font-size:clamp(44px,6vw,70px); line-height:1; } .k1-more .t{ font-size:clamp(20px,2.4vw,28px); font-weight:700; line-height:1.15; }
 .k1-no{ animation:k1no .4s; } @keyframes k1no{ 25%{ transform:translateX(-8px); } 75%{ transform:translateX(8px); } }
 @media (max-width:600px){ .k1-s{ flex-direction:column; gap:2px; height:96px; min-width:0; } .k1-s .i{ font-size:40px; } .k1-s .n{ font-size:18px; }
  .k1-play{ height:150px; gap:14px; } .k1-play .pic{ font-size:80px; } .k1-play .go{ font-size:44px; } .k1-hi{ font-size:28px; } .k1-say{ width:64px; height:64px; } .k1-out{ min-width:84px; height:56px; font-size:18px; }
- .k1-path{ grid-template-columns:repeat(3,1fr); } .k1-t .pic{ font-size:60px; } }
+ .k1-path{ grid-template-columns:repeat(3,1fr); } .k1-t .pic{ font-size:60px; } .k1-t .badge{ font-size:20px; right:6px; bottom:4px; } .k1-more{ grid-column:1/-1; aspect-ratio:auto; flex-direction:row; height:96px; gap:14px; } .k1-more .t{ font-size:24px; } }
 body.k1-mode #kpr, body.k1-mode #jj-card, body.k1-mode #jj-ctl, body.k1-mode #tlstore, body.k1-mode #gz-root, body.k1-mode .gm-sheet, body.k1-mode #gm-room{ display:none !important; }
 .ob-K1 .ob-why, .ob-K1 .ob-meta, .ob-K1 .obk-how{ display:none !important; }
 body.ob-on.ob-b-K1 .wrap{ max-width:none !important; }

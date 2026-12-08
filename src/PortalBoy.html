@@ -5,7 +5,7 @@
    Every one opens here, on his page, and nowhere else:
    - His map: each subject and each Kodesh track, his level, his goal now, steps done in his unit (sgBoy cells, sgKodeshMap).
    - Picked lessons: what was picked for him and whether he did it; Un-pick (sgDesk, sgPick undo).
-   - His work: his written work and his Pathfinder report (their own pages).
+   - His work: his written work (its own page) and his Pathfinder report (drawn here: the old Pathfinder page is deleted).
    - (The printable report for his parents and for a new school lives in Teachers › Track progress › Report cards: src/PortalReportCard.html.)
    - Parents: link a parent who is already in the school, or remove one from him (slLinkParent, slUnlinkParent).
    - Notes: delete a note (tap twice) (sgNoteDelete). Sign-in code: type a code of your own (sgSetCode).
@@ -16,12 +16,12 @@
 (function wait(){
 if(!window.TL_PORTAL||!TL_PORTAL.boy) return setTimeout(wait,60);
 var K=TL_PORTAL.kit, esc=K.esc, call=K.call, tok=K.tok, me=K.me, toast=K.toast, render=K.render, card=K.card, P=K.P;
-var X={sid:null,km:null,desk:null,wk:null,rep:null,del:null,money:null,lbl:null};
+var X={sid:null,km:null,desk:null,wk:null,rep:null,del:null,money:null,lbl:null,pf:null,wr:null};
 var NAMES={ KRI:'Kriyah', CHU:'Chumash', RAS:'Rashi', MSH:'Mishnayos', GEM:'Gemara', NAV:'Navi', MATH:'Math', READ:'Reading', WRIT:'Writing', SCI:'Science', SS:'Social Studies', COMP:'Computer Town', ARTS:'Thinking & Arts', NUC:'Journey Into the Atom', SPARK:'Spark Path', VOC:'Trades Co', LIFE:'Life & Money', FF:'Fact Finders', LSH:'Lashon Hakodesh', HAL:'Halacha', TEF:'Tefillah', YT:'Yomim Tovim', MID:'Middos', PAR:'Parsha', CHEM:'Chemdas', TRY:'Taryag Quest', HM:'Hashem Moments', SIM:'B\u2019Simcha' };
 var TRK=[['KRI','Kriyah'],['CHU','Chumash'],['RAS','Rashi'],['MSH','Mishnayos'],['GEM','Gemara']];
 function lname(id){ var L=(P.pc||[]).filter(function(x){ return x[0]===id; })[0]; return L?L[1]:((X.km&&X.km.names&&X.km.names[id])||id); }
 function loadLbl(sid){ call('lblPlanStaff',tok(),sid).then(function(r){ if(X.sid!==sid) return; X.lbl=r||{}; if(P.view==='boy') render(); }).catch(function(e){ if(X.sid===sid){ X.lbl={err:String(e&&e.message||e)}; if(P.view==='boy') render(); } }); }
-function load(sid){ X.sid=sid; X.desk=null; X.rep=null; X.del=null; X.money=null; X.lbl=null; var t=tok(); loadLbl(sid);
+function load(sid){ X.sid=sid; X.pf=null; X.wr=null; X.desk=null; X.rep=null; X.del=null; X.money=null; X.lbl=null; var t=tok(); loadLbl(sid);
  if(me().head) call('sgMoney',t,sid).then(function(r){ X.money=r||{}; if(P.view==='boy') render(); }).catch(function(){ X.money={err:1}; });
  if(!X.km) call('sgKodeshMap',t).then(function(r){ X.km=r||{boys:{}}; if(P.view==='boy') render(); }).catch(function(){ X.km={boys:{}}; });
  call('sgDesk',t).then(function(r){ X.desk=r||{picks:[]}; if(P.view==='boy') render(); }).catch(function(){ X.desk={picks:[]}; });
@@ -39,9 +39,66 @@ function picksCard(b){ if(!X.desk) return card('Picked lessons','<p class="p-sma
  var L=(X.desk.picks||[]).filter(function(p){ return p.sid===b.sid; });
  return card('Picked lessons',L.length?'<div class="p-list">'+L.map(function(p){ return '<div class="p-li"><b>'+esc(lname(p.id))+'</b><small>'+(p.done?'Done ✅':'Not done yet')+(p.by?' · picked by '+esc(p.by):'')+'</small>'+(p.done?'':'<div class="p-acts"><button class="p-btn p-light" data-pb="unpick" data-id="'+esc(p.id)+'">Un-pick</button></div>')+'</div>'; }).join('')+'</div>'
   :'<p class="p-small2">Nothing picked for him. Pin a lesson below.</p>'); }
-/* ---- his written work and Pathfinder report (their own pages) ---- */
-function appUrl(){ var d=me(); return d.appUrl||''; }
-function workCard(b){ var u=appUrl(); return card('His work',u?'<div class="p-acts"><button class="p-btn p-light" data-pb="written">His written work</button><button class="p-btn p-light" data-pb="pf">His Pathfinder report</button></div>':'<p class="p-small2">Opening…</p>'); }
+/* ---- his Pathfinder report (row 27, 74): drawn here; the old Pathfinder page (?pf=1&report=) is deleted (HoS 2026-12-02) ---- */
+var PFS={READ:'Reading',MATH:'Math',LANG:'Language Arts',MAZE:'Silent reading (maze)',LR:'Listening and reading',COMP:'Computing',LIFE:'Life and Money',HELP:'What helps me',ABOUT:'About me',WRIT:'Writing: sentence tiles'};
+var PFST={active:'in progress',core:'core done',complete:'complete',closed:'closed'}, PFG={solid:'Solid',working:'Working on it',not:'Not yet'};
+function pfDetail(d){ if(!d||!d.kind) return '';
+ if(d.kind==='maze') return 'Score '+esc(d.score)+' · '+esc(d.correct)+' right, '+esc(d.incorrect)+' wrong (wrong kind of word '+esc(d.syntax)+', wrong meaning '+esc(d.meaning)+') · reached '+esc(d.last)+' of '+esc(d.total);
+ if(d.kind==='lr') return 'Listening '+esc(d.listen)+' of 5 · Reading '+esc(d.read)+' of 5 (grade '+esc(d.grade)+')';
+ if(d.kind==='computing'||d.kind==='money') return esc(d.right)+' of '+esc(d.asked)+' right'+(d.typing&&!d.typing.skipped?' · typing '+esc(d.typing.wpm)+' WPM':'');
+ if(d.kind==='whm') return 'Hints needed: '+esc(d.hints_needed)+' · what unlocked it: '+esc(d.unlocked_by);
+ if(d.kind==='tiles') return esc(d.right)+' of '+esc(d.of)+' sentences right';
+ if(d.kind==='about'){ var A=d.answers||{}; return 'Likes: '+esc((A.interests||[]).join(', ')||'—')+' · wants to get better at: '+esc((A.better||[]).join(', ')||'—'); }
+ return ''; }
+function pfResult(x,R,s){ var nm=function(id){ return (R.names&&R.names[id])||id; }, cd=R.codes||{}, ef=(s.effort||{})[x.subject], L=[];
+ if(x.range) L.push('Likely range: Level '+esc(x.range.levelLo)+(x.range.levelHi!==x.range.levelLo?' to '+esc(x.range.levelHi):''));
+ if(x.start) L.push('Starts at: '+esc(nm(x.start)));
+ if(x.subject==='READ'||x.subject==='MATH') L.push(x.applied?'Placement applied':x.status==='retake'?'Not applied: too many rapid guesses, retake':x.status==='ceiling'?'Not applied: above the questions so far':'Not applied');
+ if(x.used) L.push(esc(x.used)+' questions scored');
+ if(ef) L.push('Effort: '+esc(ef.tries)+' real tries, '+esc(ef.dkn)+' “I don’t know yet”, '+esc(ef.rapid)+' too fast');
+ var det=pfDetail(x.detail); if(det) L.push(det);
+ var st=Object.keys(x.strands||{}).map(function(k){ var S=x.strands[k], SN=(R.strandNames||{})[x.subject]||{}; return esc(SN[k]||k)+' '+esc(S.right)+'/'+esc(S.n)+' (Level '+esc(S.level)+')'; });
+ var er=Object.keys(x.errors||{}).sort(function(a,b){ return x.errors[b]-x.errors[a]; }).map(function(c){ return esc(cd[c]||c)+' ×'+esc(x.errors[c]); });
+ var gr={solid:[],working:[],not:[]}; (x.skills||[]).forEach(function(k){ if(gr[k[1]]) gr[k[1]].push(esc(nm(k[0]))); });
+ return '<div class="p-li"><b>'+esc(PFS[x.subject]||x.subject)+(x.level?' · Level '+esc(x.level)+(x.status==='ceiling'?'+':''):'')+(x.confidence?' · '+esc(x.confidence)+' confidence':'')+'</b>'
+  +'<small>'+L.join(' · ')+'</small>'
+  +(x.gaps&&x.gaps.length&&x.subject!=='LANG'?'<small>Gap fillers first: '+x.gaps.map(function(g){ return esc(nm(g)); }).join(', ')+'</small>':'')
+  +(st.length?'<small>Strands: '+st.join(' · ')+'</small>':'')
+  +(er.length?'<small>Mistake patterns: '+er.join(' · ')+'</small>':'')
+  +['not','working','solid'].map(function(g){ return gr[g].length?'<small>'+PFG[g]+': '+gr[g].join(', ')+'</small>':''; }).join('')
+  +(x.flags||[]).map(function(f){ return '<small>⚠ '+esc(f)+'</small>'; }).join('')+'</div>'; }
+function pfHTML(){ var R=X.pf; if(!R) return ''; if(R.busy&&!R.sessions) return '<p class="p-small2">Loading his Pathfinder report…</p>'; if(R.err&&!R.sessions) return '<p class="p-small2">'+esc(R.err)+'</p>';
+ var h='', S=(R.sessions||[]).slice().reverse(), last=(R.sessions||[])[(R.sessions||[]).length-1];
+ if(!S.length) h+='<p class="p-small2">No Pathfinder yet.</p>';
+ S.forEach(function(s,i){ var res=(R.results||[]).filter(function(x){ return x.session===s.id; });
+  h+='<h4 style="margin:12px 0 4px">'+(i===0?'Latest':'Earlier')+' Pathfinder · '+esc(new Date(s.created).toLocaleDateString())+' · '+esc(PFST[s.status]||s.status)+(s.kind==='retake'?' · retake':'')+'</h4>'
+   +((s.flags||[]).filter(function(f){ return f.alert||f.unreliable||/retake|restarted|confirmation/.test(f.action); }).map(function(f){ return '<p class="p-small2">'+esc(new Date(f.at).toLocaleDateString())+' · '+esc(f.action)+(f.why?' — '+esc(f.why):'')+' · '+esc(f.by)+'</p>'; }).join(''))
+   +(res.length?'<div class="p-list">'+res.map(function(x){ return pfResult(x,R,s); }).join('')+'</div>':'<p class="p-small2">No results yet.</p>'); });
+ if(R.levelChecks&&R.levelChecks.length) h+='<h4 style="margin:12px 0 4px">Level checks</h4><div class="p-list">'+R.levelChecks.map(function(c){ return '<div class="p-li"><b>'+(c.subject==='READ'?'Reading':'Math')+' · Level '+esc(c.level)+' · '+esc(c.right)+' of '+esc(c.of)+' right</b><small>'+esc(new Date(c.at).toLocaleDateString())+' · already knows: '+(c.known&&c.known.length?c.known.map(function(k){ return esc(k[1]); }).join(', '):'none')+'</small></div>'; }).join('')+'</div>';
+ var fam=(R.notes||[]).filter(function(n){ return n.kind==='about-family'; });
+ h+='<h4 style="margin:12px 0 4px">Family note (never shown to him)</h4>'+fam.map(function(n){ return '<p class="p-small2">'+esc(new Date(n.at).toLocaleDateString())+' · '+esc(n.by)+': '+esc(n.text)+'</p>'; }).join('')
+  +'<label class="p-f"><span>'+esc(R.aboutFamilyAsk||'Anything we should know about his learning history?')+'</span><textarea class="p-in" id="tpPfFam" maxlength="2000" rows="3"></textarea></label><div class="p-acts"><button class="p-btn p-light" data-pb="pffam">Save the note</button></div>'
+  +'<label class="p-f" style="margin-top:10px"><span>Reason (optional)</span><input class="p-in" id="tpPfWhy" maxlength="200" placeholder="e.g. Was sick that morning"></label>'
+  +'<div class="p-acts"><button class="p-btn p-light" data-pb="pfretake"'+(R.busy?' disabled':'')+'>Start a retake</button><button class="p-btn p-light" data-pb="pfunrel"'+(R.busy?' disabled':'')+'>Mark the last one unreliable and retake</button>'
+  +(last&&(last.flags||[]).some(function(f){ return f.alert&&!f.seen; })?'<button class="p-btn" data-pb="pfseen"'+(R.busy?' disabled':'')+'>I saw the alert</button>':'')+'</div>'
+  +(R.err?'<p class="p-small2">'+esc(R.err)+'</p>':'');
+ return h; }
+function pfRun(p){ var sid=X.sid; X.pf=Object.assign({},X.pf||{},{busy:true,err:''}); render();
+ p.then(function(r){ if(X.sid!==sid) return; X.pf=r||{sessions:[]}; render(); }).catch(function(e){ if(X.sid!==sid) return; X.pf=Object.assign({},X.pf,{busy:false,err:String(e&&e.message||e)}); render(); }); }
+/* ---- his written work (its own page) and his Pathfinder report (here) ---- */
+function workCard(b){ return card('His work','<div class="p-acts"><button class="p-btn p-light" data-pb="written">'+(X.wr?'Hide his written work':'His written work')+'</button><button class="p-btn p-light" data-pb="pf">'+(X.pf?'Hide his Pathfinder report':'His Pathfinder report')+'</button></div>'+wrHTML()+pfHTML()); }
+/* ---- his written work (one-door item 8, 2026-12-03; was the old teacher page): what he wrote on a lesson's check. Approve it when you have read it. ---- */
+var WR_ST={pending:'Waiting for you',revise:'Sent back to fix',approved:'Approved'};
+function wrHTML(){ var R=X.wr; if(!R) return ''; if(R.busy&&!R.pieces) return '<p class="p-small2">Loading his written work…</p>'; if(R.err&&!R.pieces) return '<p class="p-small2">'+esc(R.err)+'</p>';
+ var L=R.pieces||[]; if(!L.length) return '<p class="p-small2">Nothing handed in yet.</p>';
+ return L.map(function(w){
+  return '<div class="p-li"><b>'+esc(w.id)+'</b> <span class="p-chip">'+esc(WR_ST[w.status]||w.status)+(w.rev?' · revised '+w.rev+'×':'')+'</span> <small>'+(w.at?esc(new Date(w.at).toLocaleDateString()):'')+'</small>'
+   +'<blockquote style="white-space:pre-wrap;margin:8px 0;padding:8px 12px;border-left:4px solid var(--line);background:#f7f8fb">'+esc(w.text)+'</blockquote>'
+   +(w.status==='revise'&&w.note?'<p class="p-small2">Note: '+esc(w.note)+'</p>':'')
+   +(w.status==='pending'?'<div class="p-acts"><button class="p-btn" data-pb="wrok" data-id="'+esc(w.id)+'">Approve</button></div>':'')
+   +'</div>'; }).join(''); }
+function wrLoad(){ var sid=X.sid; X.wr=Object.assign({},X.wr||{},{busy:true,err:''}); render();
+ call('msWritingList',tok(),sid).then(function(r){ if(X.sid!==sid) return; X.wr={pieces:(r&&r.pieces)||[]}; render(); }).catch(function(e){ if(X.sid!==sid) return; X.wr={err:String(e&&e.message||e)}; render(); }); }
 /* ---- parents: link and remove ---- */
 function parentsCard(b){ var i=b.info||{}, can=i.can&&i.can.parents, L=i.parents||[], O=i.otherParents||[];
  return card('Parents',(L.length?L.map(function(p){ return '<div class="p-li"><b>'+esc(p.title||p.name)+'</b><small>'+esc([p.phone,p.email].filter(Boolean).join(' · '))+'</small>'+(can?'<div class="p-acts"><button class="p-btn p-light" data-pb="unlink" data-id="'+esc(p.id)+'">Remove from him</button></div>':'')+'</div>'; }).join(''):'<p class="p-small2">No parent linked yet.</p>')
@@ -78,8 +135,14 @@ TL_PORTAL.boy({
   return o; },
  click:function(btn,d){ if(!d.pb) return false; var b=P.boy, t=tok(), a=d.pb;
   if(a==='unpick'){ btn.disabled=true; call('sgPick',t,[b.sid],d.id,'',true).then(function(){ toast('Un-picked.'); load(b.sid); }).catch(function(e){ toast(String(e)); btn.disabled=false; }); return true; }
-  if(a==='written'){ window.open(appUrl()+'?ms=1&staff=1&old=1','_blank'); return true; }
-  if(a==='pf'){ window.open(appUrl()+'?pf=1&report='+encodeURIComponent(b.sid),'_blank'); return true; }
+  if(a==='written'){ if(X.wr){ X.wr=null; render(); return true; } wrLoad(); return true; }
+  if(a==='wrok'){ btn.disabled=true;
+   call('msWritingMark',t,b.sid,d.id,'approve').then(function(){ toast('Approved.'); wrLoad(); }).catch(function(e){ toast(String(e&&e.message||e)); btn.disabled=false; }); return true; }
+  if(a==='pf'){ if(X.pf){ X.pf=null; render(); return true; } pfRun(call('pfReport',t,b.sid)); return true; }
+  if(a==='pfretake'||a==='pfunrel'){ if(!confirm(a==='pfretake'?'Start a new Pathfinder for him? The old one is kept.':'Mark his last Pathfinder unreliable and start a new one? The old one is kept.')) return true;
+   pfRun(call('pfRetake',t,b.sid,(document.getElementById('tpPfWhy')||{}).value||'',a==='pfunrel')); return true; }
+  if(a==='pfseen'){ pfRun(call('pfSeenAlert',t,b.sid).then(function(){ return call('pfReport',t,b.sid); })); return true; }
+  if(a==='pffam'){ var tx=String((document.getElementById('tpPfFam')||{}).value||''); if(!tx.trim()){ toast('Type the note first.'); return true; } pfRun(call('pfAboutFamily',t,b.sid,tx)); return true; }
   if(a==='unlink'){ btn.disabled=true; call('slUnlinkParent',t,b.sid,d.id).then(function(){ toast('Removed from him.'); K.openBoy(b.sid); }).catch(function(e){ toast(String(e)); btn.disabled=false; }); return true; }
   if(a==='link'){ var pid=(document.getElementById('tpLinkP')||{}).value; if(!pid){ toast('Pick a parent first.'); return true; } btn.disabled=true; call('slLinkParent',t,b.sid,pid).then(function(){ toast('Linked.'); K.openBoy(b.sid); }).catch(function(e){ toast(String(e)); btn.disabled=false; }); return true; }
   if(a==='del'){ if(X.del!==d.id){ X.del=d.id; render(); return true; } btn.disabled=true; call('sgNoteDelete',t,d.id).then(function(){ X.del=null; toast('Deleted.'); K.openBoy(b.sid); }).catch(function(e){ toast(String(e)); btn.disabled=false; }); return true; }

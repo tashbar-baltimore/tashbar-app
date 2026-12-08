@@ -10,7 +10,7 @@ Two parts per skill (same shapes as ScienceMore + the Writing re-teach shape):
             re = Re-teach 1 a new way, Re-teach 2 a simpler step, Re-teach 3 the skill underneath (named, with its level).
   L['ID'] = the textbook lesson page shown BEFORE the items: opener, Big Question, story, guess, Words to Know (flip cards),
             Did You Know, virtual lab, quick check, Niflaos HaBorei box.
-No QuestPage edits: adds ELEC to CURR/WORLD/WCOL/WG, puts a "Journey Into the Atom" panel on the home screen (through tlFindLevelCard,
+No QuestPage edits: adds ELEC to CURR/WORLD/WCOL/WG, puts a "Journey Into the Atom" panel on the home screen (through TL_SUBJECT,
 the same hook ScienceMore uses) and plays items with the page's own startMission('ELEC', id). Own click attribute data-elec, own overlay #elec-ov.
 Read-aloud: the speaker reads q only, so every q says its choices aloud. Content rules: no images of women or girls, boys' names, kosher,
 no magic, no dating or ages of anything, no weapon detail. Every Torah source is marked STAFF VERIFY in the proof doc. ===== */
@@ -2811,8 +2811,7 @@ function elecPanel(st){
  const nodes=show.map(id=>{ const s=done(st,id)?'done':id===next?'now':'locked'; return `<button class="elnode ${s}" type="button" ${s==='locked'?'disabled':`data-elec="open" data-id="${id}"`} aria-label="${E(BANK_ALL[id].name)}${s==='done'?', mastered':s==='now'?', play now':', locked'}">${s==='done'?'✓':s==='now'?'▶':'🔒'} ${E(BANK_ALL[id].name)}</button>`; }).join('');
  return `<section class="elpanel">${head}<div class="sb"><p class="land">${land[3]} Land: ${E(land[2])}</p><div class="snodes">${nodes}</div><p class="elmuted">${next?`Next: <b>${E(BANK_ALL[next].name)}</b>. Each lesson starts with a picture page and a lab.`:'<b>You finished every lesson ready so far!</b> The next land opens soon.'}</p></div></section>`;
 }
-const _find=window.tlFindLevelCard;
-window.tlFindLevelCard=function(st){ let h=''; try{ h=_find?_find(st):''; }catch(e){} try{ h+=elecPanel(st); }catch(e){ console.error('ElectivesMore panel',e); } return h; };
+(window.TL_SUBJECT||Object)(function(st){ let h=''; try{ h+=elecPanel(st); }catch(e){ console.error('ElectivesMore panel',e); } return h; });
 
 /* ---------- 7. The textbook lesson page ---------- */
 let OPEN=null, LAB=null;
@@ -43480,8 +43479,7 @@ function panel(st){
  const left=ROWS.some(r=>mine(st,r[3]).some(id=>!done(st,id)));
  return `<section class="elpanel arpanel"><div class="sh"><span class="si" aria-hidden="true">🎨</span><div><b>Thinking &amp; Arts</b><small>Electives: Logic, Speaking, Art, Music, Photography, Piano, Sewing, Fix-It, Knots and Music Maker</small></div></div><div class="sb">${ROWS.map(r=>row(st,r)).join('')}<p class="elmuted">${left?'Pick any row. Each row opens its next lesson when you finish the one before.':'<b>You finished every Thinking &amp; Arts lesson ready so far!</b>'}</p></div></section>`;
 }
-const _find=window.tlFindLevelCard;
-window.tlFindLevelCard=function(st){ let h=''; try{ h=_find?_find(st):''; }catch(e){} try{ h+=panel(st); }catch(e){ console.error('Thinking and Arts panel',e); } return h; };
+(window.TL_SUBJECT||Object)(function(st){ let h=''; try{ h+=panel(st); }catch(e){ console.error('Thinking and Arts panel',e); } return h; });
 document.addEventListener('click',function(e){
  const b=e.target.closest&&e.target.closest('[data-arts]'); if(!b) return;
  e.preventDefault(); e.stopPropagation();

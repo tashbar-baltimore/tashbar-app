@@ -32,18 +32,18 @@ jobs:
             elif ! grep -Eqv '^(web|tools|docs|art)/' <<<"$files"; then lane=quick; fi
           fi
           echo "lane: $lane"; echo "lane=$lane" >> "$GITHUB_OUTPUT"
-  # The kit runs in 2 parts, each on its own machine at the same time. Every part runs every check; the lessons that are
+  # The kit runs in 3 parts, each on its own machine at the same time (2 parts reached the 60-minute limit, 2026-12-03). Every part runs every check; the lessons that are
   # played start to finish (the sampled lessons and every One Bite bite) are shared out between the parts (PART in tests/run.js).
   kit:
-    name: test kit part ${{ matrix.part }} of 2
+    name: test kit part ${{ matrix.part }} of 3
     needs: scope
     if: needs.scope.outputs.lane == 'full'
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2]
+        part: [1, 2, 3]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -53,7 +53,7 @@ jobs:
       - name: Run the test kit (pretend server, made-up kids only)
         run: node tests/run.js
         env:
-          PART: ${{ matrix.part }}/2
+          PART: ${{ matrix.part }}/3
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'test-report-part-${{ matrix.part }}', path: tests/out/ }

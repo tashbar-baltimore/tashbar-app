@@ -73,16 +73,18 @@ const run = (pg, M0) => pg.evaluate(async ({ OBID, QUIETID, M0 }) => {
     boy(null, 'on', true); await home(); if (window.tlEffectsOff()) bad('a boy with no choice saved must have his effects on');
     const onHome = await poke(); if (!onHome) bad('effects on: taps, a swipe and a firework on his home showed no effect at all (this test could not see one, so it proves nothing)');
     out.notes.push('home on: ' + onHome + ' effect pieces'); if (!trailsOn()) bad('effects on, in Chanukah: the olive oil is not on (this test could not see it, so it proves nothing)');
-    /* 1. OFF, from the corner menu beside Sound */
-    const mb = document.querySelector('#tlmenu [data-item="effects"]');
-    if (!mb) bad('the corner menu has no Effects button beside Sound');
-    else { const snd = document.querySelector('#tlmenu [data-item="sound"]'); if (!snd || Math.abs(mb.getBoundingClientRect().width - snd.getBoundingClientRect().width) > 1 && document.getElementById('tlmenu').classList.contains('open')) bad('the Effects button is not the same size as the Sound button');
-      if (mb.getAttribute('aria-label') !== 'Effects on') bad('the corner menu Effects button says "' + mb.getAttribute('aria-label') + '" while his effects are on');
+    /* 1. OFF, from Me › Settings (the switch's one home; the old corner menu is deleted, 2026-12-02) */
+    const fxBtn = async () => { try { SHK.closeAll(); SHK.go('profile'); } catch (e) {} await sleep(1400); const sb = document.querySelector('#shk-profile [data-shp="set"]'); if (sb) sb.click(); await sleep(400); return document.querySelector('#shk-profile-set [data-shp="fx"]'); };
+    const fxSaid = () => ((document.querySelector('#shk-profile-set .shp-set:has([data-shp="fx"])') || {}).textContent || '');
+    const mb = await fxBtn();
+    if (!mb) bad('Me › Settings has no Effects switch');
+    else { if (!/On/.test(fxSaid()) || !/Turn off/.test(mb.textContent)) bad('Me › Settings Effects says "' + fxSaid().trim() + '" while his effects are on');
       const n0 = calls.length; mb.click(); await sleep(500);
-      if (!window.tlEffectsOff() || A.st.fx !== 'off') bad('the corner menu Effects button did not turn his effects off');
-      if (mb.getAttribute('aria-label') !== 'Effects off') bad('the corner menu Effects button does not say "Effects off" after he turned them off');
+      if (!window.tlEffectsOff() || A.st.fx !== 'off') bad('the Effects switch in Me › Settings did not turn his effects off');
+      if (!/Off/.test(fxSaid())) bad('the Effects switch in Me › Settings does not say "Off" after he turned them off');
       const sv = calls.slice(n0).filter(c => c[0] === 'msSave'); if (!sv.some(c => c[1][2] && c[1][2].fx === 'off')) bad('turning effects off did not save fx:"off" on his record (msSave)');
       out.saved = (sv.filter(c => c[1][2] && c[1][2].fx === 'off').pop() || [])[1]; }
+    try { SHK.closeAll(); } catch (e) {} await home();
     clean(); const offHome = await poke(); if (offHome) bad('effects off: ' + offHome + ' effect piece(s) showed on his home (' + shown().map(e => e.className || e.id).slice(0, 4).join(', ') + ')');
     if (trailsOn()) bad('effects off: the olive oil or jelly trail is still on, on his home');
     if (!document.body.classList.contains('tl-fx-off')) bad('effects off: the page is not marked tl-fx-off (the safety net that hides every effect layer)');
@@ -107,7 +109,7 @@ const run = (pg, M0) => pg.evaluate(async ({ OBID, QUIETID, M0 }) => {
     /* 3. kept: read back from his saved record, as a reload does */
     if (out.saved) { const st = out.saved[2]; A.play = null; A.view = 'hub'; SRV.states[st.id] = JSON.parse(JSON.stringify(st)); A.st = loadStudent({ id: st.id, name: 'Made-up Boy A' }); render(); await sleep(900);
       if (!window.tlEffectsOff()) bad('after a reload (his saved record read back) his effects are on again');
-      const mb2 = document.querySelector('#tlmenu [data-item="effects"]'); if (!mb2 || mb2.getAttribute('aria-label') !== 'Effects off') bad('after a reload the corner menu does not say "Effects off"');
+      const mb2 = await fxBtn(); if (!mb2 || !/Off/.test(fxSaid())) bad('after a reload Me › Settings does not say Effects "Off"'); try { SHK.closeAll(); } catch (e) {} await home();
       clean(); const again = await poke(); if (again) bad('after a reload ' + again + ' effect piece(s) showed on his home'); }
     /* 2. ON in a lesson, turned back on with the lesson's own switch */
     p = await lesson(OBID);

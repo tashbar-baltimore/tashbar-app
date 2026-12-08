@@ -32,11 +32,10 @@ try{ if(!document.getElementById('g2m-css')){ const s=document.createElement('st
 .g2mov .g2mbar{display:flex;justify-content:flex-end;padding:6px 10px;background:#FFF6D8}
 .g2mov .g2mx{border:0;border-radius:14px;padding:10px 18px;font:inherit;font-weight:900;font-size:18px;background:#1F2A44;color:#fff;cursor:pointer;min-height:48px}
 .g2mov iframe{flex:1;width:100%;border:0;background:#E8F6FF}`; document.head.appendChild(s); } }catch(e){}
-const _find=window.tlFindLevelCard;
-window.tlFindLevelCard=function(st){ let h=''; try{ h=_find?_find(st):''; }catch(e){}
+(window.TL_SUBJECT||Object)(function(st){ let h='';
   try{ me(); if(st&&A.view==='hub'&&on(st)){ const d=doneMap(st), n=Object.keys(d).length;
     h+='<section class="g2mcard" data-g2mcard="1"><span class="ki" aria-hidden="true">✖️</span><span class="kt"><b>2nd Grade Math</b><small>19 lessons: numbers to 1,000, regrouping, arrays, money, time, graphs and shapes.'+(n?' You finished '+n+' of 19.':'')+'</small></span><button type="button" data-g2m="open">Play</button></section>'; } }catch(e){}
-  return h; };
+  return h; });
 function open(id){ close(true); const st=A&&A.st; const ov=document.createElement('div'); ov.className='g2mov'; ov.id='g2mov';
   ov.innerHTML='<div class="g2mbar"><button class="g2mx" type="button" data-g2m="close" aria-label="Close 2nd Grade Math">✕ Done</button></div><iframe title="2nd Grade Math" sandbox="allow-scripts" allow="autoplay"></iframe>';
   document.body.appendChild(ov);
