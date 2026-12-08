@@ -29,6 +29,8 @@
   var SHORT = { tree: 'the tree', fence: 'the fence', boy: 'the boy', cart: 'the cart', window: 'the glass', air: 'open air' };
   var TILES = { p1: ['long in the morning', 'short at midday', 'long in the evening'], c3: ['long shadow', 'shorter shadow', 'shortest at noon', 'long again'] };
   var SHOWN = { p1: [1, 2, 0], c3: [2, 0, 3, 1] };   /* the order the tiles are laid out in (never already right) */
+  /* SEQUENCE: each tile is one moment of the day on the model; a tap (world.pick, #1385) slides the sun there and the stick's shadow follows */
+  var STEP = { 'long in the morning': 'early', 'short at midday': 'noon', 'long in the evening': 'late', 'long shadow': 'early', 'shorter shadow': 'am', 'shortest at noon': 'noon', 'long again': 'late' };
   var SPOT_NAME = { away: 'behind the stick, away from the sun', front: 'in front, toward the sun', side: 'off to the side, in the sun' };
   var SL_TIME = { early: 'Early morning', late: 'Late evening', midday: 'Midday', lunch: 'Lunchtime' };
   function lenOf(n) { return LEN[SHADOW[n]]; }
@@ -397,7 +399,7 @@
     var r = ob === 'boy' ? 1.1 : ob === 'tree' ? 2.2 : ob === 'post' ? 1.3 : 1.9; k.rim.scale.set(r * 2, r * (ob === 'fence' || ob === 'window' || ob === 'cart' ? 1.3 : 2), 1); k.rim.position.set(o.x, 0.27, o.z); k.rim.rotation.set(-Math.PI / 2, 0, 0); k.rim.visible = true; k.rim.material.opacity = 0.95; }
 
   function setup(d) {
-    clearTargets(); G.run = null; G.item = d; G.binSt = {}; hideShades(); G.aim = -1;
+    clearTargets(); G.run = null; G.step = null; G.item = d; G.binSt = {}; hideShades(); G.aim = -1;
     var ob = d.ob || 'post', k = G.k;
     k.boy.visible = ob === 'boy'; if (k.boyShade) k.boyShade.visible = ob === 'boy';   /* the boy only when he is asked about */
     k.tree.visible = !(d.k === 'sb' && ob !== 'tree'); if (k.treeShade) k.treeShade.visible = k.tree.visible; k.bed.visible = k.tree.visible;   /* SORT another thing: the tree steps out of the picture */
@@ -416,8 +418,9 @@
     var line = speak(d), V = W.TLVoice; G.spoke = line;
     if (V && line) { V.say(line, { q: true }); G.liveAt = (V.answerAt(line) - (now() / 1000)) * 1000 + now(); }
     else G.liveAt = now() + 3000;
+    G.api.live(Math.min(8000, Math.max(0, G.liveAt - now())));   /* the key gate (#1385): the core holds every answer until the targets fade in (goLive opens it then) */
   }
-  function goLive() { G.live = true; G.dir.mark('targets'); try { if (G.api.live) G.api.live(); } catch (e) {} if (G.tg.length || G.binsOn) G.api.sound('game-sfx-sparkle', { vol: 0.25 }); }
+  function goLive() { G.live = true; G.dir.mark('targets'); G.api.live(); G.api.px(targetPx()); if (G.tg.length || G.binsOn) G.api.sound('game-sfx-sparkle', { vol: 0.25 }); }
 
   /* ---------- the run: the truth plays out (within 100 ms of his tap) ----------
      The core moves to the next question 260 ms after a right answer and 2.2 s after a miss, and a world cannot hold that card.
@@ -427,7 +430,9 @@
   function runFor(d, pick, ok) {
     var right = answer('A2', d), station = d.k === 'st' ? (ok ? pick : right) : d.k === 'sb' ? sbSun(d.ob) : d.k === 'sq' ? 'late' : d.sun;
     var r = { t0: now(), ok: ok, pick: pick, d: d, station: station, dur: G.api.reduce ? 200 : ok ? 700 : (d.k === 'sq' ? 1500 : 1250) };
-    if (d.k === 'st' || d.k === 'sq') sunTo(station, ok ? 600 : (d.k === 'sq' ? 1500 : 900));
+    if (d.k === 'st') sunTo(station, ok ? 600 : 900);
+    if (d.k === 'sq') { if (ok) sunTo('late', 300); else { G.sunA = SUN.early; sunTo('late', 1500); } }   /* right: his taps already played the day; a miss replays the true day, morning to evening */
+    G.step = null;
     G.tg.forEach(function (t) { t.state = t.v === pick ? (ok ? 'right' : 'mine') : (ok ? 'off' : 'gone'); });   /* a miss: only his pick (grey, "You") and the truth stay */
     G.binSt = {}; targetsOf(d).forEach(function (t) { G.binSt[t.v] = t.v === pick ? (ok ? 'right' : 'mine') : (!ok && t.v === right ? 'truth' : 'off'); });
     G.run = r; G.dir.mark('run');
@@ -463,7 +468,7 @@
     k.halo.scale.setScalar(1.9 + Math.sin(time * 1.7) * 0.08);
     if (!G.api.reduce) { k.crown.rotation.z = Math.sin(time * 0.9) * 0.02; k.sky.forEach(function (s, i) { s.position.x += dt * (0.6 + i * 0.15); if (s.position.x > 260) s.position.x = -260; }); }
     k.buds.forEach(function (b) { b.open += ((b.want ? 1 : 0) - b.open) * Math.min(1, dt * 4); var s = 0.001 + 0.5 * b.open; b.fl.scale.set(s, s, 1); b.bud.material.opacity = 1 - b.open; });
-    if (!G.live && G.liveAt && t >= G.liveAt && (G.tg.length || G.binsOn)) goLive();
+    if (!G.live && G.liveAt && t >= G.liveAt && (G.tg.length || G.binsOn || (G.item && G.item.k === 'sq'))) goLive();   /* SEQUENCE: the order tiles open with the line too */
     var minPx = (G.el.clientWidth < 700 ? 52 : 64);
     G.tg.forEach(function (tg, i) {
       var want = G.live || G.run ? 1 : 0, st = tg.state; tg.a += (want - tg.a) * Math.min(1, dt * 6);
@@ -480,6 +485,7 @@
       if (d.k === 'sq' || d.k === 'st') { SUN._fly = G.sunA; drawShade('post', '_fly', 1, d.k === 'st' ? Math.min(1, f * 1.5) : 0); delete SUN._fly; }   /* the shadow follows the sun as it slides */
       else if (d.k === 'sb' && !BLOCKS[ob] && ob !== 'air' && ob !== 'window') hideShades();
       else drawShade(d.k === 'sp' ? 'post' : ob, r.station, f, Math.min(1, f * 1.5)); }
+    else if (G.step && G.item && G.item.k === 'sq') { SUN._fly = G.sunA; drawShade('post', '_fly', 1, 0); delete SUN._fly; }   /* his taps so far: the shadow at the sun's place */
     else if (G.idle) drawShade('post', 'am', 1, 0);
   }
   var _v = null, _lv = null;
@@ -562,7 +568,7 @@
     /* the arc seen from above, its beads, the sun */
     x.save(); x.lineCap = 'round'; x.strokeStyle = pat('brass', 0.5); x.lineWidth = 0.26 * sc; x.beginPath(); for (var a = 0; a <= 180; a += 4) { var pa = sunPos('noon'); var ar = rad(a), q0 = P(-Math.cos(ar) * ARC_R, ARC_Z - Math.sin(ar) * Math.sin(rad(TILT)) * ARC_R); void pa; if (a) x.lineTo(q0[0], q0[1]); else x.moveTo(q0[0], q0[1]); } x.stroke(); x.restore();
     Object.keys(SUN).forEach(function (n) { var p = sunPos(n); circ(p.x, p.z, 0.2, pat('brass', 0.3)); });
-    var sunN = G.run && SUN[G.run.station] != null ? G.run.station : d ? (d.k === 'st' ? d.start : d.k === 'sb' ? sbSun(d.ob) : d.k === 'sq' ? 'early' : d.sun || 'am') : 'am';
+    var sunN = G.run && SUN[G.run.station] != null ? G.run.station : G.step && d && d.k === 'sq' ? G.step : d ? (d.k === 'st' ? d.start : d.k === 'sb' ? sbSun(d.ob) : d.k === 'sq' ? 'early' : d.sun || 'am') : 'am';
     var spn = sunPos(sunN === 'none' ? 'noon' : sunN), sq = P(spn.x, spn.z), sunC = G.sunC || (G.sunC = PAINT.sun()), glowC = G.glowC || (G.glowC = PAINT.glow()), rs = 0.55 * sc;
     x.drawImage(glowC, sq[0] - rs * 3, sq[1] - rs * 3, rs * 6, rs * 6); x.save(); x.beginPath(); x.arc(sq[0], sq[1], rs, 0, 6.3); x.clip(); x.drawImage(sunC, sq[0] - rs, sq[1] - rs, rs * 2, rs * 2); x.restore();
     if (sunN === 'none') { var clC = G.clC || (G.clC = PAINT.cloud()); x.drawImage(clC, sq[0] - 4 * sc, sq[1] - 2 * sc, 8 * sc, 4 * sc); }
@@ -575,6 +581,7 @@
       if (rd.k === 'sb' && (rob === 'window' || rob === 'air')) { var s1 = shOf(rob === 'air' ? 'fence' : rob, sbSun(rob)), o1 = OBJ[rob], q1 = P(o1.x, o1.z); x.save(); x.globalAlpha = f; x.translate(q1[0], q1[1]); x.rotate(Math.atan2(s1.z, s1.x)); x.drawImage(G.patchC || (G.patchC = PAINT.patch()), 0, -(rob === 'air' ? 0.56 : o1.w * 0.9) * sc / 2, s1.len * sc, (rob === 'air' ? 0.56 : o1.w * 0.9) * sc); x.restore(); }
       if (!G.run.ok && rd.k !== 'sb' && rd.k !== 'sq' && SUN[st] != null && f > 0.5) { var so = shOf(rob, st); if (so.len) { var oo = OBJ[rob], qo = P(oo.x, oo.z); x.save(); x.globalAlpha = Math.min(1, (f - 0.5) * 3); x.translate(qo[0], qo[1]); x.rotate(Math.atan2(so.z, so.x)); x.drawImage(shapeCanvas(oo.sh, 'o'), -0.05 * sc, -(oo.w * 1.12 + 0.1) * sc / 2, (so.len * 1.04 + 0.1) * sc, (oo.w * 1.12 + 0.1) * sc); x.restore(); } } }
     else if (!d) lay('post', shOf('post', 'am'), false, 0.88);
+    else if (d.k === 'sq' && G.step) lay('post', shOf('post', G.step), false, 0.88);
     /* the things, from above (the boy stands as the library's own picture of him) */
     var o = OBJ;
     circ(o.post.x, o.post.z, 0.85, pat('stone', 0.25)); circ(o.post.x, o.post.z, 0.2, pat('brass', 0.3));
@@ -635,7 +642,7 @@
     /* a right answer's shadow sweep (0.7 s, landing on his ghost, with the chime) finishes over the start of the next item; then the model is set */
     var rr = G.run, wait = rr && rr.ok && !G.stage.flat ? Math.min(520, Math.max(0, rr.t0 + rr.dur + 40 - now())) : 0;
     if (!wait) G.run = null;
-    if (G.stage.flat) { G.run = null; flatSetup(d); G.stage.paint(); binsState(); var h0 = holdMs(); setTimeout(function () { if (!G || G.item !== d) return; speakAndShow(d); setTimeout(function () { if (G && G.item === d) { G.live = true; G.stage.paint(); binsState(); } }, Math.max(0, G.liveAt - now())); }, h0); return; }
+    if (G.stage.flat) { G.run = null; flatSetup(d); G.stage.paint(); binsState(); var h0 = holdMs(); setTimeout(function () { if (!G || G.item !== d) return; speakAndShow(d); setTimeout(function () { if (G && G.item === d) { G.live = true; G.api.live(); G.stage.paint(); G.api.px(targetPx()); binsState(); } }, Math.max(0, G.liveAt - now())); }, h0); return; }
     if (wait) setTimeout(function () { if (G && G.item === d && G.stage && !G.stage.flat) setup(d); }, wait); else setup(d);
     /* the world holds the next voice about 0.8 s after a right answer (the chime and the ink); after a miss it starts at once */
     var hold = holdMs(); setTimeout(function () { if (!G || G.item !== d) return; speakAndShow(d); }, hold);
@@ -654,6 +661,12 @@
     if (!res.ok && W.TLVoice) setTimeout(function () { if (G) W.TLVoice.say(why(d, pick), { q: true }); }, 100);   /* the why line, from 0.1 s, at most 4 words (about 2 s): it ends before the core's 2.2 s advance */
   }
 
+  /* SEQUENCE (#1385): a tap plays that tile's moment on the model; Undo goes back to the last tile still picked (or the start, the early sun, no shadow) */
+  function stepIn(p) {
+    if (!G || !G.item || G.item.k !== 'sq' || G.run) return; var d = G.item, last = p.picked.length ? orderOf(d)[p.picked[p.picked.length - 1]] : null, st = last ? STEP[last] : null;
+    G.step = st || null; if (G.stage && G.stage.flat) { flatLoop(); return; }
+    sunTo(st || 'early', p.undo ? 400 : 600);
+  }
   TLGAME.register({
     id: 'garden',
     name: 'The Sky Garden',
@@ -664,6 +677,7 @@
     words: { level: 'page', Level: 'Page', levels: 'pages', unit: 'line', units: 'lines', Units: 'Lines', item: 'prediction', trail: 'almanac', build: 'Prove', builds: 'proves', built: 'proved',
       crossed: 'Page proved!', higher: 'The garden wakes up!', rule: 'Each right prediction writes one line in the almanac. 20 lines prove the page.', test: 'garden test', Test: 'Garden test', round: 'page', land: 'Tap your prediction' },
     answer: answer,
+    liveGate: true,   /* the key gate (#1385): no answer lands before the targets have faded in; goLive calls api.live() */
     inputFor: function (it) { return it && it.d && it.d.k === 'sq' ? 'order' : 'world'; },
     targets: function (it) { return targetsOf(it.d); },
     order: function (it) { return orderOf(it.d); },
@@ -679,7 +693,8 @@
       scene: function (s) { if (!G) return; G.idle = true; G.item = null; binsHide(); if (G.stage && !G.stage.flat) { clearTargets(); G.run = null; hideShades(); glide(fitFrame(null), 1200); sunTo('am', 1200); } },
       roundStart: function () { if (G) { G.idle = false; G.lines = 0; G.proven = []; G.inkT = 0; almDraw(); wake(0); G.dir.run(); } },
       roundEnd: function () { if (!G || !G.stage || G.stage.flat) { binsHide(); return; } clearTargets(); hideShades(); G.idle = true; glide(fitFrame(null), 1400); sunTo('am', 1400); G.api.sound('game-sfx-rise', { vol: 0.4 }); },
-      targetPx: function () { return targetPx(); },
+      px: function () { return targetPx(); },   /* B4: the smallest live target, read by TLGAME.targetPx() */
+      pick: stepIn,
       destroy: function () { if (!G) return; try { G.el.removeEventListener('pointerdown', onTap); } catch (e) {} try { if (G.stage) G.stage.destroy(); } catch (e) {} try { if (W.TLVoice) W.TLVoice.cancel(); } catch (e) {} try { if (G.bins) G.bins.remove(); if (G.alm) G.alm.remove(); (G.ew || []).concat(G.you ? [G.you] : []).forEach(function (e) { e.remove(); }); } catch (e) {} document.documentElement.classList.remove('tlgg-on'); G = null; }
     }
   });

@@ -93,19 +93,27 @@ const PLAN = [
     const items = [];
     const push = (d) => pg.evaluate((d) => { const R = TLGAME.state().round, a = TLGARDEN_TEXT.answer('A2', d); R.due.unshift({ at: 0, item: { lv: 'A2', d: d, a: a, op: '' } }); }, d);
     const answerNow = (ok) => pg.evaluate(([ok]) => { const R = TLGAME.state().round, right = String(R.item.a);
-      if (R.input === 'order') { const tiles = R.order.slice(); right.split(', ').forEach(w0 => { document.querySelector('#tlg [data-tlg="o"][data-o="' + tiles.indexOf(w0) + '"]').click(); }); return right; }
+      if (R.input === 'order') return right;   /* the order tiles are tapped one at a time below (tapOrder), a picture after each step */
       return ok ? right : R.world.map(t => t.v).find(x => x !== right); }, [ok]);
     /* a warm-up item (the core's own first pick), answered right; the plan starts after it */
-    await pg.waitForFunction(() => { const g = TLGARDEN.state(), R = TLGAME.state().round; return R && R.item && !R.lock && (R.input === 'order' || (g && g.live)); }, null, { timeout: 20000 }).catch(() => {});
+    await pg.waitForFunction(() => { const g = TLGARDEN.state(), R = TLGAME.state().round; return R && R.item && !R.lock && TLGAME.isLive() && (R.input === 'order' || (g && g.live)); }, null, { timeout: 20000 }).catch(() => {});
     await push(PLAN[0].d);
-    { const v = await answerNow(true); if (await pg.evaluate(() => TLGAME.state().round.input !== 'order')) await pg.evaluate((v) => TLGAME.state().api.answer(v), v); }
+    /* SEQUENCE (#1385): each tile is tapped as a boy would; world.pick plays that step on the model. With tag, a picture after each step and one after an Undo */
+    const tapOrder = async (right, tag) => { const tiles = await pg.evaluate(() => TLGAME.state().round.order.slice()), seq = right.split(', ');
+      const tap = (o) => pg.evaluate((o) => document.querySelector('#tlg [data-tlg="o"][data-o="' + o + '"]').click(), String(o));
+      for (let j = 0; j < seq.length; j++) {
+        await tap(tiles.indexOf(seq[j]));
+        if (tag && j < seq.length - 1) { await pg.waitForTimeout(900); const st = await pg.evaluate(() => [TLGARDEN.state().step, Math.round(TLGARDEN.state().sunA)]); console.log(name, 'step', j + 1, JSON.stringify(st)); shots.push(await shot(tag + '-step' + (j + 1)));
+          if (j === 1) { await tap('del'); await pg.waitForTimeout(700); const su = await pg.evaluate(() => [TLGARDEN.state().step, Math.round(TLGARDEN.state().sunA)]); console.log(name, 'undo', JSON.stringify(su)); shots.push(await shot(tag + '-undo')); await tap(tiles.indexOf(seq[j])); await pg.waitForTimeout(700); } }
+      } };
+    { await pg.waitForFunction(() => TLGAME.isLive(), null, { timeout: 12000 }).catch(() => {}); const v = await answerNow(true); if (await pg.evaluate(() => TLGAME.state().round.input !== 'order')) await pg.evaluate((v) => TLGAME.state().api.answer(v), v); else await tapOrder(v, null); }
     for (let i = 0; i < Math.min(PLAN.length, Number(process.env.N || PLAN.length)); i++) {
       const p = PLAN[i], t0 = Date.now();
       await pg.waitForFunction((d) => { const R = TLGAME.state().round; return R && JSON.stringify(R.item.d) === JSON.stringify(d) && !R.lock; }, p.d, { timeout: 15000 }).catch(() => {});
       await pg.waitForTimeout(1300);
       shots.push(await shot(String(i + 1).padStart(2, '0') + '-' + p.tag + '-a-setup'));
       /* wait for the targets to come alive (B5: max(3 s, the line) after the voice starts) */
-      const live = await pg.waitForFunction(() => { const g = TLGARDEN.state(); return g && (g.live || TLGAME.state().round.input === 'order'); }, null, { timeout: 12000 }).then(() => true).catch(() => false);
+      const live = await pg.waitForFunction(() => { const g = TLGARDEN.state(); return g && TLGAME.isLive() && (g.live || TLGAME.state().round.input === 'order'); }, null, { timeout: 12000 }).then(() => true).catch(() => false);
       await pg.waitForTimeout(700);
       const info = await pg.evaluate(() => { const g = TLGARDEN.state(), log = window.TLVoice ? TLVoice.log() : [], last = log.filter(l => l.q).slice(-1)[0];
         return { fit: TLGARDEN.fit(), cross: TLGARDEN.cross(), sort: TLGARDEN.sort(), labels: TLGARDEN.labels(), px: TLGARDEN.targetPx(), spoke: g.spoke, voiceAt: last ? last.t : null, liveAt: g.liveAt ? (g.liveAt - performance.now()) / 1000 : null, stats: g.stage && g.stage.stats ? g.stage.stats() : null, card: (document.querySelector('#tlg .tlg-q') || {}).innerText }; });
@@ -114,7 +122,8 @@ const PLAN = [
       if (i < PLAN.length - 1) await push(PLAN[i + 1].d);   /* the next planned item waits on the core's list before he answers (the core asks 260 ms after) */
       if (i === 0) console.log(name, 'card', JSON.stringify(await pg.evaluate(() => [...document.querySelectorAll('#tlg .tlg-ui > *')].map(e => [e.className, Math.round(e.getBoundingClientRect().left), Math.round(e.getBoundingClientRect().width), getComputedStyle(e).position]).concat([['scroll', document.querySelector('#tlg').scrollLeft, document.querySelector('#tlg .tlg-ui').scrollLeft, document.scrollingElement.scrollLeft]]))));
       const ans = await answerNow(p.ok);
-      if (await pg.evaluate(() => TLGAME.state().round.input !== 'order')) {
+      if (await pg.evaluate(() => TLGAME.state().round.input === 'order')) await tapOrder(ans, String(i + 1).padStart(2, '0') + '-' + p.tag);
+      else {
         /* find the target's place on screen and click it there, as a boy would */
         const xy = await pg.evaluate((v) => { const g = TLGARDEN.state(), bt = g.bins && g.binsOn ? g.bins.querySelector('[data-gv="' + v + '"]') : null; if (bt) { const r = bt.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; } const t = g.tg.find(x => x.v === v); if (!t || !g.stage.THREE) return null; const p = t.hit.getWorldPosition(new g.stage.THREE.Vector3()).project(g.stage.camera); const r = g.el.getBoundingClientRect(); return [r.left + (p.x + 1) / 2 * r.width, r.top + (1 - p.y) / 2 * r.height]; }, ans);
         if (xy) await pg.mouse.click(xy[0], xy[1]); else await pg.evaluate((v) => TLGAME.state().api.answer(v), ans);
