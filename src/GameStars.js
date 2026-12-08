@@ -10,7 +10,7 @@
      lit   [lit, phrase, RIGHT meaning, n]                       word n (from 1, right to left) of the phrase is lit: its meaning
      find  [find, words, RIGHT "n,m", what to find]              light every word (from 1, right to left) that fits
      trace [trace, words, RIGHT "a|b|c", made|english|steps]    light the pieces in order: the order made, English order, or the steps (step-ring)
-     count [count, words, RIGHT number, the question]               the number pad on the brass panel (a type check)
+     count [count, words, RIGHT number, the question, the positions that count]               the number pad on the brass panel (a type check)
      recall [recall, word, RIGHT meaning, family]                as aim, but the family's stars show no words: he knows the place
    Every meaning is the rung's own lesson's (src/OneBiteDataKodesh.html, LK.CHU.L02.02-L02.05). lit and trace answers are phrase lamps
    (a row of English lamps under the panel for that phrase only), not stars of the fixed sky. */
@@ -127,8 +127,8 @@ var GS_BANK = {
     ['find', 'אֹתוֹ · לְמִינוֹ · אֹתָם', '1,2', 'every word with a hook tail (his or its)'],
     ['find', 'אֹתָם · לְמִינָהּ · מְלַאכְתּוֹ · אֹתוֹ', '2', 'every word with a dotted ה tail (her or its)'],
     ['find', 'לְמִינָהּ · מְלַאכְתּוֹ · לָהֶם', '1', 'every word with a dotted ה tail (her or its)'],
-    ['count', 'אֹתָם · שָׁמַיִם · לָהֶם · הַמַּיִם', '2', 'How many words have a them tail?'],
-    ['count', 'לְמִינוֹ · אֹתָם · מְלַאכְתּוֹ · אֹתוֹ', '3', 'How many words have a hook tail?'],
+    ['count', 'אֹתָם · שָׁמַיִם · לָהֶם · הַמַּיִם', '2', 'How many words have a them tail?', '1,3'],
+    ['count', 'לְמִינוֹ · אֹתָם · מְלַאכְתּוֹ · אֹתוֹ', '3', 'How many words have a hook tail?', '1,3,4'],
     ['trace', 'לָהֶם', 'to|them', 'english'], ['trace', 'וְלָהֶם', 'and|to them', 'english']
   ],
   /* B3 Future form, past meaning: the flip (LK.CHU.L03.03). The level asks "Turn the ring to its time" (the brass time-ring). */
@@ -139,10 +139,10 @@ var GS_BANK = {
     ['recall', 'וַיֹּאמֶר', 'it happened', 'times'], ['recall', 'וַתּוֹצֵא', 'it happened', 'times'], ['recall', 'וַיַּרְא', 'it happened', 'times'],
     ['recall', 'וַיִּקְרָא', 'it happened', 'times'], ['recall', 'וַיְהִי', 'it happened', 'times'],
     ['recall', 'יְהִי', 'let it be', 'times'], ['recall', 'תּוֹצֵא', 'let it be', 'times'],
-    ['count', 'וַיַּרְא · יְהִי · וַיִּקְרָא · תּוֹצֵא', '2', 'How many words have the flip (it happened)?'],
+    ['count', 'וַיַּרְא · יְהִי · וַיִּקְרָא · תּוֹצֵא', '2', 'How many words have the flip (it happened)?', '1,3'],
     ['find', 'יְהִי · וַיַּרְא · תּוֹצֵא · וַיֹּאמֶר', '2,4', 'every word with the flip (it happened)'],
     ['find', 'וַיִּקְרָא · תּוֹצֵא · וַיְהִי · יְהִי', '1,3', 'every word with the flip (it happened)'],
-    ['count', 'יְהִי · וַתּוֹצֵא · וַיֹּאמֶר · תּוֹצֵא', '2', 'How many words have the flip (it happened)?'],
+    ['count', 'יְהִי · וַתּוֹצֵא · וַיֹּאמֶר · תּוֹצֵא', '2', 'How many words have the flip (it happened)?', '2,3'],
     ['trace', 'וַתּוֹצֵא', 'and|it brought out', 'english'], ['trace', 'וַיַּרְא', 'and|He saw', 'english']
   ],
   /* B4 Chumash words 100 (LK.CHU.L03.07): fruit, seed, one, and the sky words again */
@@ -183,7 +183,7 @@ var GS_BANK = {
     ['recall', 'אֲבִיכֶם', 'your (all of you)', 'tails'], ['recall', 'אֲבִיהֶם', 'them or their', 'tails'],
     ['find', 'אָחִי · אָחִינוּ · בְנִי · אֲחִיכֶם', '1,3', 'every word with the my tail'],
     ['find', 'אֲבִיכֶם · אָבִינוּ · אֲבִיהֶם · אָחִינוּ', '2,4', 'every word with the our tail'],
-    ['count', 'אֲחִיכֶם · אָבִיךָ · אֲבִיכֶם · אָבִי', '2', 'How many words have the tail that means "your, all of you"?']
+    ['count', 'אֲחִיכֶם · אָבִיךָ · אֲבִיכֶם · אָבִי', '2', 'How many words have the tail that means "your, all of you"?', '1,3']
   ],
   /* C2 Who is doing it (LK.CHU.L04.03): past shows who at the end, future at the front. The level asks "Who is doing it?" (the who-lens first). */
   C2: [
@@ -194,8 +194,8 @@ var GS_BANK = {
     ['recall', 'תִּתֶּן', 'you will', 'doers'], ['recall', 'נֵלְכָה', 'we will', 'doers'],
     ['find', 'תֵּלֵךְ · שַׂמְתִּי · יִרְאֶה · עָשִׂיתִי', '2,4', 'every word with the I-did ending'],
     ['find', 'שָׁמָעְנוּ · נֵלְכָה · רָאִינוּ · יִהְיֶה', '1,3', 'every word with the we-did ending'],
-    ['count', 'יִרְאֶה · תִּתֶּן · יִהְיֶה · אֲעַשְּׂרֶנּוּ', '2', 'How many words say he or it will?'],
-    ['count', 'עָשִׂיתִי · תֵּלֵךְ · אֶעֱזׇבְךָ · נֵלְכָה', '1', 'How many words say I will?']
+    ['count', 'יִרְאֶה · תִּתֶּן · יִהְיֶה · אֲעַשְּׂרֶנּוּ', '2', 'How many words say he or it will?', '1,3'],
+    ['count', 'עָשִׂיתִי · תֵּלֵךְ · אֶעֱזׇבְךָ · נֵלְכָה', '1', 'How many words say I will?', '3']
   ],
   /* C3 Familiar words alone (LK.CHU.L04.04): the road to Charan and the seventh day. No little pictures on the stars from here on. */
   C3: [

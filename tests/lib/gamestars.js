@@ -10,7 +10,7 @@
    Returns { fails, oks }. */
 const R = require('path').join(__dirname, '..', '..', 'server') + '/';
 const { createRuntime } = require(R + 'runtime.js'), vm = require('vm'), fs = require('fs'), path = require('path');
-const KINDS = { aim: 4, recall: 4, front: 5, lit: 4, find: 4, trace: 4, count: 4 };
+const KINDS = { aim: 4, recall: 4, front: 5, lit: 4, find: 4, trace: 4, count: 5 };   /* count: part 5 = the positions of the words that count (shown on a miss) */
 const FRONT = { 'ו': 'and', 'ה': 'the', 'ב': 'in', 'ל': 'to', 'מ': 'from' };
 const strip = s => String(s).replace(/[֑-ׇ]/g, '').replace(/־/g, ' ');
 /* any form of a Divine Name, with the marks taken off (the substitute forms too: none may appear in a game) */
@@ -73,6 +73,7 @@ function server() {
     ws.forEach(w => { if (!AIMS[w] && !AIMS[w.slice(1)]) bad.push(l.id + ' ' + d[1] + ': the word ' + w + ' has no aim in the game, so the test cannot check it'); });   /* a word aimed only elsewhere (water, sky) is not in this family */
     const want = d[0] === 'count' ? String(pos.length) : pos.join(',');
     if (want !== d[2]) bad.push(l.id + ' ' + JSON.stringify(d) + ': the right answer is ' + want);
+    if (d[0] === 'count' && (d[4] || '') !== (pos.join(',') || '0')) bad.push(l.id + ' ' + JSON.stringify(d) + ': part 5 must list the words that count: ' + (pos.join(',') || '0'));
   }));
   /* a trace in the order made: each piece's day comes after the one before (The Beginning first) */
   const DAYN = m => { const k = home[m]; return /^d\d$/.test(k || '') ? +k.charAt(1) : -1; };

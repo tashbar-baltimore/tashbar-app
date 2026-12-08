@@ -123,12 +123,15 @@
     }
     if (k === 'trace') return '<div class="gs-why"><p>In order: <b>' + esc(a.split('|').join(' → ')) + '</b></p></div>';
     if (k === 'find') { var w0 = words(d); return '<div class="gs-why"><p>These fit: <b class="gs-he gs-small" lang="he" dir="rtl">' + esc(a.split(',').map(function (i) { return w0[Number(i) - 1] || ''; }).join('  ·  ')) + '</b></p></div>'; }
+    if (k === 'count') { var w1 = words(d), ix1 = String(d[4] || '0') === '0' ? [] : String(d[4]).split(',');   /* review 4: show which words counted */
+      return '<div class="gs-why"><p>' + (ix1.length ? 'These fit: <b class="gs-he gs-small" lang="he" dir="rtl">' + esc(ix1.map(function (i) { return w1[Number(i) - 1] || ''; }).join('  ·  ')) + '</b>' : 'None of them fit.') + '</p><p>That makes <b>' + esc(a) + '</b>.</p></div>'; }
     return '<div class="gs-why"><p>The answer is <b>' + esc(a) + '</b>.</p></div>';
   }
   function missSay(it) {
     var d = it.d || [], k = d[0], a = String(it.a), P = parts(a), F = P ? famOf(P.base) : null;
     if (k === 'trace') return 'The order is ' + a.split('|').join(', then ') + '.';
     if (k === 'find') return 'Look again at each word.';
+    if (k === 'count') return a === '1' ? 'Only 1 word fits.' : a === '0' ? 'None of them fit.' : a + ' words fit.';
     return 'It means ' + a + '.' + (F ? ' ' + (P.base) + ' lives in ' + F.name + '.' : '');
   }
   function howTo(it) {
