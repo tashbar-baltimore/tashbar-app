@@ -17,7 +17,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     style: 'levels',
     band: 'E45',
     pic: '💬',
-    today: 'Commas and quotation marks with a speaker tag',
+    today: 'I can use commas and quotation marks with a speaker tag',
     hook: {
       kind: 'notice', pic: '💬',
       m: pic('lang-mech-l0502-hook', 'core-c45-b5-ch4.webp', 'Reb Shimon and the boys sing and talk at the Friday night meal in the lighthouse', 'Friday night meal. On Sunday, Tzvi Hirsch wrote it down.', 1100, 825),
@@ -26,7 +26,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       pay: 'Was it "Who knows Dovid?" or "Who knows?" *Quotation marks* show the exact words.'
     },
     learn: [
-      { t: 'A *speaker tag* tells who is talking: Reb Shimon said.',
+      { t: 'A *speaker tag* tells who is talking: “Reb Shimon said.”',
         m: pic('lang-mech-l0502-tag', 'core-c45-b5-ch8.webp', 'Reb Shimon talks with his hands while the boys listen', 'Reb Shimon said, "Here is a hard one."') },
       { t: 'Tag first? Put a *comma* right after the tag.', m: { type: 'tiles', w: ['Reb Shimon said,', '"Here is a hard one."'], hi: [0] } },
       { t: 'Tag after? End his words with a comma *inside* the marks.',
@@ -48,7 +48,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Put each tag-after line next to its tag-first line.',
         how: ['Each row has two cards that look alike. Check the marks.', 'A question mark needs no comma.'],
         why: { q: 'Why is the comma inside after "hint"?', o: ['Commas go inside the closing marks.', 'Commas always go after said.', 'It ends the whole sentence.', 'Dovid is asking.'], a: 'Commas go inside the closing marks.' } },
-      { type: 'edit', q: 'Tzvi Hirsch\'s page',
+      { type: 'edit', q: 'Here is Tzvi Hirsch\'s page.',
         t: 'Reb Shimon asked "Who built the ark?" "Is it Noach?," Nosson asked. "I think so." Dovid said. "Yes, it is", Reb Shimon said.',
         fix: [
           { at: 'asked', n: 0, to: 'asked,', o: ['asked.', 'asked?'], why: 'A tag that comes first gets a comma.', hint: 'Look at the end of the tag.' },
@@ -66,28 +66,28 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     style: 'teachback',
     band: 'E45',
     pic: '🔠',
-    today: 'Capitals for titles, names and places',
+    today: 'I can use capitals for titles, names and places',
     hook: {
       kind: 'wouldyou', pic: '📚',
       m: pic('lang-mech-l0503-hook', 'core-t-cover-e45.webp', 'A boy on a library ladder reaches for a book', 'The shul library', 1100, 825),
       t: 'Avraham Chaim helps in the shul library. Three boys wrote a card for one book.',
       q: 'Which card goes on the shelf?',
       o: ['The Missing Esrog', 'The missing Esrog', 'the Missing Esrog'],
-      pay: '*The Missing Esrog*: the first word and every big word get capitals.'
+      pay: 'In *The Missing Esrog*, the first word and every big word get capitals.'
     },
     learn: [
-      { t: 'A *title* starts with a capital. Big words get one too: Trip, Farm.', m: { type: 'tiles', w: ['A', 'Trip', 'to', 'the', 'Farm'], hi: [0, 1, 4] } },
-      { t: 'These *short words* stay small: a, an, the, and. Also of, to, in, on, at, for. Only in the middle!',
+      { t: 'A *title* starts with a capital. Big words get one too, like “Trip” and “Farm.”', m: { type: 'tiles', w: ['A', 'Trip', 'to', 'the', 'Farm'], hi: [0, 1, 4] } },
+      { t: 'These *short words* stay small: a, an, the, and. Also of, to, in, on, at, for. They stay small only in the middle!',
         act: { type: 'findall', story: 'Another book title: shabbos at the lighthouse', grid: ['shabbos', 'at', 'the', 'lighthouse'], find: ['shabbos', 'lighthouse'], findSay: 'word that needs a capital',
           say: 'Tap each word that needs a capital.', how: ['Is it the first word? It gets a capital.', 'Is it a big word? It gets a capital.', 'Short words in the middle stay small.'] } },
       { t: '*Exact names* get capitals: Rabbi Toledano, Baltimore. *Plain words* stay small: our rabbi, a city.',
         m: { type: 'organizer', shape: 'compare', cols: ['Plain word: small', 'Exact name: capital'], rows: ['🧑 a teacher', '🩺 a doctor'], cards: ['our teacher', 'Mr. Bloom', 'the doctor', 'Dr. Stern'] } },
-      { t: 'Lake alone is a *plain place word*. Now look at this lake.',
-        act: { type: 'cloze', t: 'We went fishing at ___ Roland.', o: ['Lake', 'lake'], a: 'Lake', say: 'Put the right word in the gap.', how: ['Is lake part of a place name here?'] } }
+      { t: '“Lake” alone is a *plain place word*. Now look at this lake.',
+        act: { type: 'cloze', t: 'We went fishing at ___ Roland.', o: ['Lake', 'lake'], a: 'Lake', say: 'Put the right word in the gap.', how: ['Is “lake” part of a place name here?'] } }
     ],
     play: [
       { type: 'write', m: pic('lang-mech-l0503-t2', 'core-c45-b2-cover.webp', 'A book cover: two boys on a mountain rock at dawn', 'A new book for the library'),
-        q: 'Avraham Chaim made a card for a new book. He wrote: Lost On The Ridge Trail. Tell him what to fix, and why.',
+        q: 'Avraham Chaim made a card for a new book. He wrote “Lost On The Ridge Trail.” Tell him what to fix, and why.',
         keys: [{ w: ['on'], tip: 'Name the two words to fix: On and The.', neg: false },
           { w: ['small', 'lowercase', 'lower case', 'little letter', 'little letters', 'no capital', 'not capital', 'not a capital', 'without a capital', 'not get a capital', 'no capitals', 'not capitals', 'take away the capital', 'take off the capital', 'remove the capital', 'take out the capital'], tip: 'Tell him how On and The should look.' },
           { w: ['short', 'tiny', 'little word', 'small word', 'middle', 'list', 'not important', 'unimportant', 'not big', 'not the first', 'not first'], tip: 'Tell him why: what kind of words are they?' }],
@@ -99,18 +99,18 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         hear: 'Rabbi Toledano said, "Read The Missing Esrog."', w: ['Rabbi', 'Toledano', 'said,', '"Read', 'The', 'Missing', 'Esrog."'], extra: ['rabbi', 'the', 'esrog."'],
         say: 'Build what Rabbi Toledano said.',
         how: ['His name and the book title need capitals.', 'Check the comma and the marks too.'],
-        why: { q: 'Why does The get a capital in the middle?', o: ['It is the first word of the title.', 'It is a short word.', 'It ends his words.', 'It comes after a comma.'], a: 'It is the first word of the title.' } },
-      { type: 'edit', q: 'A shelf card',
+        why: { q: 'Why does “The” get a capital in the middle?', o: ['It is the first word of the title.', 'It is a short word.', 'It ends his words.', 'It comes after a comma.'], a: 'It is the first word of the title.' } },
+      { type: 'edit', q: 'Avraham Chaim wrote two titles on a shelf card.',
         t: 'Shelf two: the Map In zeidy\'s attic. Lost on the Ridge trail.',
         fix: [
           { at: 'the', n: 0, to: 'The', o: ['A'], why: 'The first word of a title gets a capital.', hint: 'Which word starts this title?' },
-          { at: 'In', to: 'in', o: ['on'], why: 'In is a short word in the middle. It stays small.', hint: 'Is it on the short-word list?' },
+          { at: 'In', to: 'in', o: ['on'], why: '“In” is a short word in the middle. It stays small.', hint: 'Is it on the short-word list?' },
           { at: 'zeidy\'s', to: 'Zeidy\'s', o: ['Zeidy'], why: 'Zeidy\'s is a name. It gets a capital.', hint: 'Keep the s. Think about the capital.' },
-          { at: 'attic', to: 'Attic', o: ['Attics'], why: 'Attic is a big word in the title.', hint: 'Big word or short word?' },
-          { at: 'trail', to: 'Trail', o: ['Trails'], why: 'Trail is a big word in the title.', hint: 'Big word or short word?' }],
+          { at: 'attic', to: 'Attic', o: ['Attics'], why: '“Attic” is a big word in the title.', hint: 'Big word or short word?' },
+          { at: 'trail', to: 'Trail', o: ['Trails'], why: '“Trail” is a big word in the title.', hint: 'Big word or short word?' }],
         say: 'Fix the five capital mistakes on the shelf card.',
         how: ['Find where each title starts.', 'Ask each word: first, big, short or a name?'],
-        why: { q: 'Why does "on" stay small in Lost on the Ridge Trail?', o: ['It is a short word in the middle.', 'It is a name.', 'It is the first word.', 'It is a big word.'], a: 'It is a short word in the middle.' } }
+        why: { q: 'Why does "on" stay small in “Lost on the Ridge Trail”?', o: ['It is a short word in the middle.', 'It is a name.', 'It is the first word.', 'It is a big word.'], a: 'It is a short word in the middle.' } }
     ],
     done: 'Titles: the first word and big words get capitals. Short words in the middle stay small. *Exact names* get capitals too.'
   });
@@ -118,7 +118,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   /* "How to do it" boxes for the check questions (src/CoreDataG5.html, texts as fixed in this pull request). Each shows the way, never the answer. */
   HOW('LANG.MECH.L05.02', {
     'Moshe said___ "The sukkah is ready." Which mark fills the gap?': 'Find the speaker tag. Is it before or after his words?\nSay it out loud. Where does your voice pause?\nThat pause gets a mark.',
-    'Shmuel\'s words: We are late. His tag: Shmuel said. The tag comes after. Where does the comma go?': 'Picture it: his words first, then Shmuel said.\nHis words end with a comma, not a period.\nDoes that comma sit inside or outside the marks?',
+    'Shmuel\'s words: We are late. His tag: Shmuel said. The tag comes after. Where does the comma go?': 'Picture it: his words first, then “Shmuel said.”\nHis words end with a comma, not a period.\nDoes that comma sit inside or outside the marks?',
     '"Where is my siddur___" Eli asked. Which mark fills the gap?': 'Read his words. Is Eli telling or asking?\nHis own end mark stays inside the marks.\nDoes it need a comma too?',
     'Which is right?': 'Find the tag. Is it first or after?\nLook at the mark at the end of his words.\nIs it inside or outside the closing marks?',
     'The tag comes first. Where does the comma go?': 'Say it out loud: first who talks, then his words.\nWhere did your voice pause?',
@@ -130,7 +130,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     'Which one needs a capital?': 'Does it name just one exact thing?\nThen it gets a capital.',
     'Which title is right?': 'The first word gets a capital.\nMost words get capitals.\nWords on the short-word list stay small in the middle.',
     'Which needs a capital?': 'Does it name just one exact place?\nThen it gets a capital.',
-    'Which is right?': 'Find the name in each sentence.\nIs a word like Mr. right before it?\nCheck the plain words too.'
+    'Which is right?': 'Find the name in each sentence.\nIs a word like “Mr.” right before it?\nCheck the plain words too.'
   });
 })(window.ONE_BITE, window.TL_DO);
 </script>
