@@ -100,7 +100,7 @@
   function show(it) {
     var d = it.d || [], k = d[0], w = String(d[1] || ''), html;
     if (k === 'lit') { var ws = w.split(' '), n = Number(d[3]); html = ws.map(function (x, i) { return i + 1 === n ? '<mark>' + esc(x) + '</mark>' : esc(x); }).join(' '); }
-    else html = esc(w);
+    else html = esc(w).replace(/ · /g, '\u00a0· ');   /* review 5: a line never starts with the dot */
     var long = k === 'lit' || k === 'find' || k === 'trace' || k === 'count';
     return { html: '<span class="gs-he' + (long ? ' gs-row' : '') + '" lang="he" dir="rtl">' + html + '</span>', tag: ask(it), say: ask(it) };
   }
@@ -270,7 +270,7 @@
     V.hideNames = k === 'recall'; V.fl = field(V.lv);
     if (k === 'trace') {
       var ps = a.split('|');
-      if (ps.every(function (p) { return BY[p] && up(BY[p], V.lv); })) { V.mode = 'trace'; V.need = ps.length; var fs = {}; ps.forEach(function (p) { fs[BY[p].f] = 1; }); V.fl = Object.keys(fs); }
+      if (d[3] === 'made' && ps.every(function (p) { return BY[p] && up(BY[p], V.lv); })) { V.mode = 'trace';   /* review 5: only the made-order trace is a path across the sky (day after day); a phrase in English order is a row of lamps, every name in clear space */ V.need = ps.length; var fs = {}; ps.forEach(function (p) { fs[BY[p].f] = 1; }); V.fl = Object.keys(fs); }
       else { V.mode = 'lamps'; V.need = ps.length; var uniq = ps.filter(function (p, i) { return ps.indexOf(p) === i; }), extra = STARS.filter(function (s) { return up(s, V.lv) && uniq.indexOf(s.t) < 0 && s.t.length < 16; }).map(function (s) { return s.t; });
         lampRow(shuffle(uniq.concat(shuffle(extra).slice(0, d[3] === 'steps' ? 0 : Math.max(1, 4 - uniq.length)))).map(function (t) { return { id: t, text: t }; }), false); }
     } else if (k === 'find') { V.mode = 'lamps'; var ws = words(d); lampRow(ws.map(function (wd, i) { return { id: String(i + 1), text: wd, he: true }; }).reverse().concat([{ id: 'done', text: 'Done ✓', done: true }]), true); }
@@ -281,6 +281,7 @@
       var cs = {}; all.concat(needF).forEach(function (f) { cs[f] = center(f, V.lv); });
       var near = all.filter(function (f) { return needF.indexOf(f) < 0; }).sort(function (p, q) { function dd(f) { return Math.min.apply(null, needF.map(function (n) { return Math.hypot((cs[f].az - cs[n].az) * Math.cos(D2R(cs[n].alt)), cs[f].alt - cs[n].alt); })); } return dd(p) - dd(q); });
       var pickF = needF.slice(); near.forEach(function (f) { if (pickF.length < 4 && famsFit(pickF.concat([f]), V.lv)) pickF.push(f); });
+      if (pickF.length < 3) near.forEach(function (f) { if (pickF.length < 3 && pickF.indexOf(f) < 0 && famsFit(pickF.concat([f]), V.lv, 47)) pickF.push(f); });   /* review 5: two families is a coin toss: a third with the wider view when it fits */
       if (pickF.length === needF.length && near.length) { var f2 = near.filter(function (f) { return famsFit(needF.concat([f]), V.lv, 47); })[0]; pickF.push(f2 || near[0]); }   /* always at least one other family to choose from: the nearest that still fits */
       V.fl = pickF;
       if (needF.length === 1 && SOLO[V.lv] === needF[0]) { V.fl = [needF[0]]; V.mode = 'star'; V.zoom = needF[0]; V.extra = []; }   /* review 4: on a one-family night (roots, tails, times, doers) the family tap decides nothing, so he goes straight to its stars */
@@ -306,6 +307,14 @@
       var g = new T.Sprite(new T.SpriteMaterial({ map: texOf(T, glowCanvas(64, L.done ? '140,230,160' : '255,190,90', 0.18)), transparent: true, depthWrite: false, fog: false, blending: T.AdditiveBlending })); g.position.copy(p); sc.add(g);
       var lc = labelCanvas(L.text, { he: !!L.he, bg: L.done ? 'rgba(20,70,40,0.75)' : 'rgba(70,44,10,0.72)', line: 'rgba(255,210,122,0.7)' }), lb = new T.Sprite(new T.SpriteMaterial({ map: texOf(T, lc), transparent: true, depthWrite: false, fog: false })); lb.position.copy(p); lb.userData.ar = lc.width / lc.height; lb.userData.lines = 1; sc.add(lb);
       V.lamps.push({ L: L, g: g, lb: lb, p: p }); });
+  }
+  /* review 5: the travellers' story moves on screen at the 5th, 10th and 15th star (a button-kit pill over the road strip for a few seconds) */
+  var TALE = { 5: 'Reb Tuvia: The travellers can see the road now!', 10: 'Reb Tuvia: Halfway! They rest at the inn.', 15: 'Reb Tuvia: The city lights are near. Five more!' };
+  function tale(n) {
+    if (!V || !TALE[n] || V.taleAt === n || !W.TLK) return; V.taleAt = n; var el = document.getElementById('gs-tale');
+    if (!el) { el = document.createElement('div'); el.id = 'gs-tale'; el.setAttribute('aria-live', 'polite'); el.style.cssText = 'position:absolute;left:0;right:0;text-align:center;pointer-events:none;z-index:2;transition:opacity .4s'; V.el.appendChild(el); }
+    el.style.bottom = Math.round(stripH() * 0.28) + 'px'; el.innerHTML = TLK.pill('now', TALE[n]); el.style.opacity = '1';
+    clearTimeout(V.taleT); V.taleT = setTimeout(function () { el.style.opacity = '0'; }, 3200);
   }
   /* the built answer so far, under the panel ("and ...", "light → sky → ...", the lamps he lit) */
   function built() {
@@ -461,7 +470,7 @@
       o.g.scale.set(size * wpp, size * wpp, 1); o.g.material.opacity = isUp ? (dm ? 0.45 : 1) : 0.3;
       o.g.material.color.set(dm ? '#ff8f80' : o.lit ? '#ffd76a' : '#e6ecff');
       var rs = (focus || shown0 ? 70 : fl ? 50 + fl * 60 : 0); o.ring.material.opacity = focus || shown0 ? 0.9 : fl * 0.9; o.ring.scale.set(rs * wpp, rs * wpp, 1);
-      var shownS = shown0, named = isUp && !under(o) && !(V.mode === 'star' && !inZ(s)) && (shownS || (V.mode === 'shown' && s.f === V.zoom) || (V.mode === 'star' && inZ(s) && !V.hideNames) || V.mode === 'trace' && inF || (o.lit && V.mode !== 'fam') || (fl > 0 && !V.hideNames) || (dm > 0));
+      var shownS = shown0, named = isUp && V.mode !== 'lamps' && !under(o) && !(V.mode === 'star' && !inZ(s)) && (shownS || (V.mode === 'shown' && s.f === V.zoom) || (V.mode === 'star' && inZ(s) && !V.hideNames) || V.mode === 'trace' && inF || (o.lit && V.mode !== 'fam') || (fl > 0 && !V.hideNames) || (dm > 0));
       var lh = ((V.mode === 'star' || V.mode === 'trace') && tgt) || shownS ? P : 26, q = named && scr(s.az, s.alt);
       o.lb.visible = false; o.lb.scale.set(lh * wpp * o.lb.userData.ar * 1.5, lh * wpp * 1.5, 1);
       if (q) cands.push({ k: key, o: o, x: q[0], y: q[1], w: lh * 1.5 * o.lb.userData.ar, h: lh * 1.5, g: lh * 0.375, below: labelBelow(s), pri: shownS || (tgt && V.mode !== 'fam') ? 3 : o.lit && V.it ? 2 : 1 });
@@ -561,7 +570,7 @@
       var o = V.sp2[s.t] || {}, tgt = !!on[s.t] || (V.mode === 'fam' && on[s.f]), r = (o.lit ? 10 : tgt ? 8 : 4) * dpr, gr = x.createRadialGradient(X, Y, 0, X, Y, r * 3);
       gr.addColorStop(0, '#fff'); gr.addColorStop(0.3, o.lit ? 'rgba(255,215,106,.95)' : 'rgba(220,230,255,.85)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.beginPath(); x.arc(X, Y, r * 3, 0, 7); x.fill();
       if (V.tg0 && V.tg0.id === s.t) { x.strokeStyle = '#ffd66e'; x.lineWidth = 4 * dpr; x.beginPath(); x.arc(X, Y, r * 3.4, 0, 7); x.stroke(); }
-      var shown0 = V.mode === 'shown' && V.light && V.light.indexOf(s.t) >= 0, named = shown0 || (V.mode === 'shown' && s.f === V.zoom) || (V.mode === 'star' && inZ(s) && !V.hideNames) || (V.mode === 'trace' && V.fl.indexOf(s.f) >= 0) || (o.lit && V.mode !== 'fam');
+      var shown0 = V.mode === 'shown' && V.light && V.light.indexOf(s.t) >= 0, named = shown0 || (V.mode === 'shown' && s.f === V.zoom) || (V.mode === 'star' && inZ(s) && !V.hideNames) || (V.mode === 'trace' && V.fl.indexOf(s.f) >= 0) || (o.lit && V.mode !== 'fam'); if (V.mode === 'lamps') named = false;   /* review 5: no star name over the lamps */
       var n = ((V.mode === 'star' || V.mode === 'trace') && tgt) || shown0 ? px() : 24, c0 = scr(s.az, s.alt); taken.push([c0[0] - 6, c0[0] + 6, c0[1] - 6, c0[1] + 6]);
       if (named) cands.push({ k: s.t, n: n, x: c0[0], y: c0[1], w: boxW(s.t, n), h: n * 1.5, g: n * 0.375, below: labelBelow(s), pri: shown0 || (tgt && V.mode !== 'fam') ? 3 : o.lit && V.it ? 2 : 1 }); });
     Object.keys(FAM).forEach(function (fk) { if (V.fl.indexOf(fk) < 0 || !(V.mode === 'fam' || V.mode === 'trace')) return; var F = FAM[fk], q = scr(F.az, nameAlt(F)).slice(), n = V.mode === 'fam' ? px() : 22, bw = boxW(skyName(fk), n), foc = V.mode === 'fam' && V.tg0 && V.tg0.id === fk; q[0] = Math.max(6 + bw / 2, Math.min(innerWidth - 6 - bw / 2, q[0]));
@@ -621,7 +630,7 @@
         el.addEventListener('pointerup', tap); document.addEventListener('pointerup', tapUi, true);
       },
       scene: function (o) { if (!V) return; V.endOn = false; if (o.kind === 'map' || o.kind === 'intro') { V.it = null; V.mode = ''; if (o.kind === 'map') { V.lv = o.level && o.level.id ? String(o.level.id).slice(0, 2) : 'C3'; V.sp2 = {}; STARS.forEach(function (x) { var on = !!MAPDONE[x.join]; if (V.sp && V.sp[x.t]) V.sp[x.t].lit = on ? 1 : 0; if (on) V.sp2[x.t] = { lit: 1 }; }); lines(); } V.lampList = []; V.sel = {}; V.seq = []; syncLamps(); V.dawnOn = false; V.fl = field(V.lv); V.goal = { az: -6, alt: 22, fov: 66, cx: innerWidth / 2, cy: innerHeight * 0.55 }; built(); repaintFlat(); } },
-      roundStart: function (o) { if (!V) return; V.endOn = false; V.lv = String((o.level && o.level.id) || o.lv || V.lv).slice(0, 2); V.first = true; V.dawnOn = false; V.bends = 0; V.innT = 0; V.gateT = 0; Object.keys(V.sp || {}).forEach(function (k) { V.sp[k].lit = 0; }); V.sp2 = {}; lines(); },
+      roundStart: function (o) { if (!V) return; V.endOn = false; V.lv = String((o.level && o.level.id) || o.lv || V.lv).slice(0, 2); V.first = true; V.dawnOn = false; V.bends = 0; V.innT = 0; V.gateT = 0; V.taleAt = 0; var tl0 = document.getElementById('gs-tale'); if (tl0) tl0.style.opacity = '0'; Object.keys(V.sp || {}).forEach(function (k) { V.sp[k].lit = 0; }); V.sp2 = {}; lines(); },
       item: function (it) {
         if (!V) return; startItem(it); if (V.sp) lines();
         var q = ask(it); if (V.first) { q = 'Tonight, the road to Yerushalayim. ' + q; V.first = false; }
@@ -632,7 +641,7 @@
         var P0 = parts(a), light = k === 'trace' ? a.split('|') : P0 ? P0.pre.concat([P0.base]) : []; V.light = light;
         if (r.ok) {
           light.forEach(function (x) { var o = V.sp && V.sp[x]; if (o) { o.lit = 1; o.flare = now; } V.sp2[x] = { lit: 1 }; });
-          V.bends = Math.min(ROAD.length, (r.stones || V.bends + 1)); if (V.bends >= 10 && !V.innT) V.innT = performance.now() / 1000; setTimeout(function () { if (V) lines(); }, 120); V.mode = ''; V.tg0 = null;
+          V.bends = Math.min(ROAD.length, (r.stones || V.bends + 1)); if (V.bends >= 10 && !V.innT) V.innT = performance.now() / 1000; tale(V.bends); setTimeout(function () { if (V) lines(); }, 120); V.mode = ''; V.tg0 = null;
           var s0 = BY[light[light.length - 1]], it0 = V.it;
           setTimeout(function () { if (!V || V.it !== it0) return;   /* the camera moves just after the first frame, so the answer shows at once (B3) */
             V.holdTo = performance.now() + 450;   /* review 3: the camera stays still on the star he lit (no swing into an empty sky) */
