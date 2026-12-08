@@ -3,7 +3,8 @@
    Three places, rebuilt fresh with every function the old screens had (GameMap more/me tabs, TorahTracks, TaryagQuest map, TorahPlus):
    - profile  (his room, Mountain Kingdom): his picture (16 to pick, saved with saveStudent, shown on the page, the home tile and the Arena),
      settings (Sound, Effects, Music, Sign out), a level row per subject, Find my levels, the button tour, recently finished, his badges and rank,
-     his bank, what he bought and his things (stInfo), and the doors: All my lessons, Skill tree, My week (each with the round Back to My profile),
+     his bank, what he bought and his things (stInfo), and the door My week (with the round Back to My profile). All my lessons (the search and filters)
+     is the "All lessons" part of My lessons on Learn (ShWork.html draws that page; SHPR.lessonsHTML gives it this list, 2026-12-03),
      the Trophy Hall, his passport and the Store.
    - trophies (the Trophy Hall): rank, XP, the rank ladder, the 8 badges with what each asks and how close he is, this week vs last week,
      days in a row, bosses beaten, Arena trophies (arMyStats).
@@ -166,7 +167,7 @@ function profileHTML(){ const s=st()||{}, nm0=String(s.name||'').trim(), ws=worl
  const k2=young2();
  /* ONE ROUTE TO EACH THING (HoS 2026-12-01, docs/SHELL-ROUTES-AUDIT.md): My profile keeps only HIS things: his picture and settings, his
     levels, the Trophy Hall (ranks, badges, trophies: it lives here now, not on the home), My week, and his stuff. Everything else has one
-    home of its own: All my lessons, Skill tree and Find my levels on My map; Torah Tracks and the button tour on the home; the bank in
+    home of its own: All my lessons and the Skill tree in My lessons on Learn; Torah Tracks and the button tour on the home; the bank in
     My money; the Store in the Golden City; Sign out on the home. */
  /* CLEAR (HoS 2026-12-02): his doors are picture stones on the ledge at the bottom; his settings are behind one ⚙️ Settings door */
  const tags=[{icon:IC('ycw-ic-trophy'),label:'Trophy Hall',attrs:'data-shp="go" data-k="trophies"'}];
@@ -208,35 +209,18 @@ function weekHTML(){ const ws=worlds(), n=steps(), R=rankOf(n), wk=weekCounts(),
  /* ONE DOOR (docs/ONE-DOOR.md): his rank, badges and days in a row live in the Trophy Hall only; My week is what he learned this week */
  return card(`<p class="shp-cheer">${esc(cheer)}</p><div class="shp-four" style="margin-top:10px">${box('prog','This week',wk.w)}${box('prog','Last week',wk.p)}</div>`)
  +card(sec('What I learned this week')+`<div class="shp-learned">${L.length?L.map(id=>{ const x=nm(id), W=WORLDS[subjOf(id)]; return `<div class="shp-li">${W?pill('subj',W[1]):''}<b>${esc(x[0])}${x[1]?`<small>${/ Level \d+$/.test(x[1])?esc(x[1]):'I learned: '+esc(x[1])}</small>`:''}</b></div>`; }).join(''):'<p class="shp-none">Nothing yet this week. Clear a level and it shows up here!</p>'}</div>`); }
-/* ---- Skill tree ---- */
-const TR={k:''};
-function treeHTML(){ const ws=worlds(); if(!ws.length) return card('<p class="shp-none">Your map is almost ready. Your rebbe or teacher sets your levels.</p>');
- const w=ws.find(x=>x.k===TR.k)||ws[0]; TR.k=w.k; const S=srvMast();
- const chips=`<div class="shp-chips">${ws.map(x=>Q().quiet(x.name,`data-shp="treew" data-k="${esc(x.k)}" aria-pressed="${x.k===w.k}"`,'tlk-small')).join('')}</div>`;
- const br=[], idx={}; w.skills.forEach(x=>{ const s=w.isK?'K':(String(x[0]).split('.')[1]||''); if(!(s in idx)){ idx[s]=br.length; br.push({name:w.isK?(w.name+' Level '+w.level):(w.strands[s]||s),items:[]}); } br[idx[s]].items.push(x); });
- const built=w.skills.filter(x=>x[1]), nd=built.filter(x=>done(x[0],S)).length, pc=built.length?Math.round(100*nd/built.length):0;
- let h=card(chips+`<h2 class="shp-h" style="margin-top:12px">${esc(w.name)} ${pill('rank','Level '+w.level)}</h2><span class="shp-bar" role="img" aria-label="${nd} of ${built.length} skills done"><i style="width:${pc}%"></i></span><p class="shp-none">${nd} of ${built.length} skills done${nd===built.length&&built.length?' · Level complete!':''}</p>`);
- br.forEach(b=>{ const bb=b.items.filter(x=>x[1]), bd=bb.filter(x=>done(x[0],S)).length, here=b.items.some(x=>x[0]===w.now);
-  h+=card(sec(esc(b.name),(here?pill('now','You are here'):'')+(bb.length&&bd===bb.length?pill('prog','Complete'):pill('prog',bd+' of '+bb.length)))+`<div class="shp-nodes">${b.items.map(x=>{ const id=x[0], n=nm(id), s=nodeSt(w,x,S);
-   const p=s==='d'?pill('prog','✓ Done'):s==='k'?pill('prog','You know it'):s==='now'?pill('now','Your goal now'):s==='s'?pill('lock','Soon'):pill('lock','Locked');
-   return `<button type="button" class="tlk tlk-tile shk-tile shp-node" data-shp="node" data-id="${esc(id)}" data-st="${s}"><span class="shp-in"><b>${esc(n[0])}</b>${n[1]&&!/ Level \d+$/.test(n[1])?`<small>${esc(n[1])}</small>`:''}${p}</span></button>`; }).join('')}</div>`); });
- return h; }
 function nodeSt(w,x,S){ const id=x[0]; return !x[1]?'s':mast(id,S)?'d':known(id,S)?'k':id===w.now?'now':'u'; }
-function nodeSheet(id,s){ const n=nm(id), can=s==='d'||s==='k'||s==='now';
- const line=s==='d'?pill('prog','✓ Mastered'):s==='k'?pill('prog','You know it: skipped'):s==='now'?pill('now','Your goal now'):s==='s'?pill('lock','Coming soon'):pill('lock','Locked: clear the steps before it first');
- K.pop({id:'profile-node',world:'k',title:n[0],icon:IC('ycw-ic-skills'),body:`<div class="shp-pv">${n[1]?`<p><b>${/ Level \d+$/.test(n[1])?esc(n[1]):'You learn: '+esc(n[1])}</b></p>`:''}<p>${line}</p>${can?`<div class="shp-row">${Q().main(s==='now'?'Start':'Play it again',`data-shp="play" data-id="${esc(id)}"`)}</div>`:''}</div>`}); }
-/* ---- All my lessons ---- */
+/* ---- All my lessons: the "All lessons" part of My lessons (ShWork.html, the one door on Learn, 2026-12-03) ---- */
 const LB={f:'all',q:''};
 const LF=[['all','All'],['kod','Kodesh'],['gen','General'],['prog','Started'],['new','New'],['done','Done']];
 function lessonsHTML(){ const ws=worlds(), S=srvMast(), sk=(st()&&st().skills)||{};
  const mr=window.tlMastery&&typeof tlMastery.due==='function'?(()=>{ try{ return tlMastery.due().length; }catch(e){ return 0; } })():0;
  let h=card(`<div class="shp-find"><span aria-hidden="true">🔎</span><input id="shp-q" type="search" autocomplete="off" placeholder="Find a lesson…" value="${esc(LB.q)}" aria-label="Find a lesson"></div><div class="shp-chips" style="margin-top:10px">${LF.map(f=>Q().quiet(f[1],`data-shp="lf" data-f="${f[0]}" aria-pressed="${LB.f===f[0]}"`,'tlk-small')).join('')}</div>`);
  const top=[];
- if(mr&&typeof window.tlMasteryQuick==='function') top.push(tileB('🔁','Keep it strong',mr+' skill'+(mr===1?' is':'s are')+' ready for a quick review','data-shp="mr"',pill('now','About 5 minutes')));
+ if(mr&&typeof K.round==='function') top.push(tileB('🔁','Keep it strong',mr+' skill'+(mr===1?' is':'s are')+' ready for a quick review','data-shp="mr"',pill('now','About 5 minutes')));
  const started=Object.keys(sk).filter(id=>sk[id]&&!sk[id].m&&typeof BANK_ALL!=='undefined'&&BANK_ALL[id]).sort((a,b)=>(Number(sk[b].at)||0)-(Number(sk[a].at)||0)).slice(0,3);
  started.forEach(id=>top.push(tileB('⏯️',nm(id)[0],'Pick up where you left off',`data-shp="play" data-id="${esc(id)}"`,pill('now','Started'))));
- top.push(tileB(IC('ycw-ic-library'),'My bookshelf','Your books in the Library Tower','data-shp="go" data-k="library"'));
- if(!LB.q&&LB.f==='all') h+=sec('Pick up where you left off')+`<div class="shp-tiles">${top.join('')}</div>`;
+ if(!LB.q&&LB.f==='all'&&top.length) h+=sec('Pick up where you left off')+`<div class="shp-tiles">${top.join('')}</div>`;   /* one door: My Library and Torah Tracks are stones on Learn, not tiles here */
  const q=LB.q.toLowerCase(); let any=false;
  ws.forEach(w=>{ if(LB.f==='kod'&&!w.isK) return; if(LB.f==='gen'&&w.isK) return;
   const rows=w.skills.filter(x=>x[1]).filter(x=>{ const id=x[0], s=nodeSt(w,x,S), n=nm(id);
@@ -246,8 +230,8 @@ function lessonsHTML(){ const ws=worlds(), S=srvMast(), sk=(st()&&st().skills)||
   h+=sec(esc(w.icon+' '+w.name),pill('rank','Level '+w.level))+`<div class="shp-nodes">${rows.map(x=>{ const id=x[0], n=nm(id), s=nodeSt(w,x,S), can=s==='d'||s==='k'||s==='now';
    return `<button type="button" class="tlk tlk-tile shk-tile shp-node" data-shp="${can?'play':'locked'}" data-id="${esc(id)}"><span class="shp-in"><b>${esc(n[0])}</b>${n[1]&&!/ Level \d+$/.test(n[1])?`<small>${esc(n[1])}</small>`:''}${s==='d'||s==='k'?pill('prog','✓ Done'):s==='now'?pill('now','Next'):pill('lock','Locked')}</span></button>`; }).join('')}</div>`; });
  if(!any) h+=card('<p class="shp-none">'+(ws.length?'Nothing here. Try another word or filter.':'Your map is almost ready. Your rebbe or teacher sets your levels.')+'</p>');
- h+=sec('Torah Tracks and Taryag Quest')+`<div class="shp-tiles">${tileB(IC('ycw-ic-passport'),'My Torah passport','Every land, every station, every stamp','data-shp="go" data-k="passport"')}</div>`;
  return h; }
+function lbRedraw(){ const el=document.getElementById('shp-lb'); if(el) el.innerHTML=lessonsHTML(); }
 /* ===================================================================== THE TROPHY HALL */
 function trophiesHTML(){ const ws=worlds(), s=st()||{}, n=steps(), R=rankOf(n), wk=weekCounts(), B=badges(), earned=B.filter(earnedB).length;
  const hero=card(`<div class="shp-hero"><span class="shp-medal" aria-hidden="true">${R.r[1]}</span><div><h2>${R.r[2]}</h2><div class="shp-pills">${pill('prog',n+' step'+(n===1?'':'s')+' mastered')}${pill('rank',((s.streak&&s.streak.n)||0)+' days in a row')}${R.nx?pill('prog',(R.nx[0]-n)+' steps to '+R.nx[2]):pill('rank','Top rank!')}</div><div class="shp-ladder">${RANKS.map(r=>`<span class="${n>=r[0]?'got':''}${r===R.r?' cur':''}" title="${r[2]}: ${r[0]} steps">${r[1]}</span>`).join('')}</div></div></div>`);
@@ -381,12 +365,8 @@ document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.tar
  if(a==='bank') return openBank();
  if(a==='shop') return openStore(b.getAttribute('data-t'));
  if(a==='go') return goPlace(b.getAttribute('data-k'));
- if(a==='lessons'){ LB.f='all'; LB.q=''; return inner('profile-lessons','All my lessons',IC('ycw-ic-lessons'),lessonsHTML(),'ycw-k-library'); }
- if(a==='lf'){ LB.f=b.getAttribute('data-f')||'all'; K.body('profile-lessons',lessonsHTML()); return; }
- if(a==='mr'){ K.closeAll(); try{ window.tlMasteryQuick(); }catch(x){ console.error('review',x); } return; }
- if(a==='tree'){ return inner('profile-tree','Skill tree',IC('ycw-ic-skills'),treeHTML()); }
- if(a==='treew'){ TR.k=b.getAttribute('data-k')||''; K.body('profile-tree',treeHTML()); return; }
- if(a==='node') return nodeSheet(id,b.getAttribute('data-st'));
+ if(a==='lf'){ LB.f=b.getAttribute('data-f')||'all'; lbRedraw(); return; }
+ if(a==='mr'){ const r=window.tlMastery&&tlMastery.round(); if(r) K.round(r); else K.pop({id:'profile-fresh',world:'k',title:'All your skills are fresh!',icon:'⚡',body:'<p>Nothing needs a review right now. Learn something new, and it will come back here to stay strong.</p>'}); return; }
  if(a==='week') return inner('profile-week','My week',IC('ycw-ic-week'),weekHTML(),'ycw-k-summit');
  if(a==='play'){ if(id) K.openLesson(id); return; }
  if(a==='locked'){ K.pop({id:'profile-node',world:'k',title:nm(id)[0],icon:IC('ycb-ic-lock'),body:`<p>${pill('lock','Locked')} Clear the lessons before it first. Your next one is on My map.</p>`}); return; }
@@ -399,7 +379,7 @@ document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.tar
  if(a==='dav') return dav(b.getAttribute('data-d'));
  if(a==='scroll'){ css(); K.pop({id:'passport-scroll',world:'k',title:'My Torah scroll',icon:'📜',body:scrollHTML()}); return; }
  if(a==='chm') return openChumash(b.getAttribute('data-p')); });
-document.addEventListener('input',e=>{ const t=e.target; if(!t||t.id!=='shp-q') return; LB.q=String(t.value||''); const pos=t.selectionStart; K.body('profile-lessons',lessonsHTML()); const n=document.getElementById('shp-q'); if(n){ n.focus(); try{ n.setSelectionRange(pos,pos); }catch(x){} } });
+document.addEventListener('input',e=>{ const t=e.target; if(!t||t.id!=='shp-q') return; LB.q=String(t.value||''); const pos=t.selectionStart; lbRedraw(); const n=document.getElementById('shp-q'); if(n){ n.focus(); try{ n.setSelectionRange(pos,pos); }catch(x){} } });
 /* ===================================================================== THE PLACES */
 K.place({id:'profile',name:'Me',world:'k',get icon(){ return av()||IC('ycw-ic-profile'); },scene:'ycw-k-room',door:'profile',order:60,
  sub:()=>'Badges, levels, my stuff',pill:()=>pill('rank','Rank: '+rankOf(steps()).r[2]),show:()=>K.on(),open:()=>openProfile()});
@@ -408,6 +388,7 @@ K.place({id:'trophies',name:'Trophy Hall',world:'k',get icon(){ return IC('ycw-i
 K.place({id:'passport',name:'Torah Tracks',world:'k',get icon(){ return IC('ycw-ic-passport'); },scene:'ycw-k-library',door:'torah',order:64,
  sub:()=>'My passport, Taryag Quest, Torah Plus',show:()=>K.on(),open:()=>openPassport(false)});
 /* for the home and others: his picture (the same one on the page, the home tile and the Arena) */
-window.SHPR={av,avHTML,AVS,profile:openProfile,trophies:openTrophies,passport:openPassport};
+window.SHPR={av,avHTML,AVS,profile:openProfile,trophies:openTrophies,passport:openPassport,
+ lessonsHTML:fresh=>{ css(); if(fresh){ LB.f='all'; LB.q=''; } return lessonsHTML(); }};   /* My lessons on Learn (ShWork.html) draws this list in its "All lessons" part, inside <div id="shp-lb"> */
 })();
 </script>

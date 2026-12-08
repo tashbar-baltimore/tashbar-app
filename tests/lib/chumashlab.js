@@ -20,7 +20,6 @@ module.exports = async function (pg) {
     if (missing.length || unused.length) fails.push('Chumash Lab: timeline pictures missing from art/pics: ' + missing.join(', ') + '; in art/pics but unused: ' + unused.join(', '));
     else oks.push('Chumash Lab: all ' + named.length + ' timeline pictures are in the art library'); }
   const vp = pg.viewportSize();
-  try { const km = require('./kidmap.js')(); await pg.evaluate(M => { window.__clKM = M; }, km.map); } catch (e) {}
   const r = await pg.evaluate(async () => {
     const out = { bad: [], played: {}, noHow: 0, nonKit: [], money: 0, wide: [] }; const sleep = ms => new Promise(r => setTimeout(r, ms));
     const X = window.CLAB, D = window.CLAB_DATA; if (!X || !D) { out.bad.push('the lab did not load (CLAB / CLAB_DATA missing)'); return out; }
@@ -34,13 +33,13 @@ module.exports = async function (pg) {
     /* the boy */
     SRV.token = 't'; A.overlay = null; A.play = null; A.st = loadStudent({ id: 'TEST-CL1', name: 'Test Kid' }); A.view = 'hub'; render(); await sleep(30);
     try { localStorage.removeItem('clab:TEST-CL1'); } catch (e) {}
-    X.openLab(); await sleep(30); const root = document.getElementById('clab');
+    const OPEN = w => { const h = document.getElementById('shk-clab') && window.__clH ? window.__clH : (window.__clH = SHK.host({ id: 'clab', world: 'c', title: 'Chumash & Timeline Lab', onClose: () => X.close() })); X.mount(h, w); }; SHK.closeAll(); OPEN(); await sleep(30); const root = document.getElementById('clab');
     if (!root) { out.bad.push('the lab did not open'); return out; }
     const scan = () => { const b = root.querySelector('.clab-body'); if (root.querySelector('.fbx') && !/How to do it/.test(root.innerHTML)) out.noHow++;
       [...root.querySelectorAll('button')].forEach(x => { if (!x.classList.contains('tlk') && !x.classList.contains('tw') && !x.classList.contains('gap')) out.nonKit.push(x.outerHTML.slice(0, 80)); });
       if (/\bgems?\b|\bpoints\b(?! to)|\$\d|My money|T\$/i.test(root.innerText)) out.money++;
-      if (b && b.scrollWidth > b.clientWidth + 2) out.wide.push((root.querySelector('.clab-top h1') || {}).textContent); };
-    scan(); out.hub = { tiles: root.querySelectorAll('[data-lab]').length, house: !!root.querySelector('.clab-top .tlk-home'), x: !!root.querySelector('.clab-top .tlk-x') };
+      if (b && b.scrollWidth > b.clientWidth + 2) out.wide.push((document.querySelector('#shk-clab .shk-plaque h1') || {}).textContent); };
+    scan(); out.hub = { tiles: root.querySelectorAll('[data-lab]').length, house: !!document.querySelector('#shk-clab .shk-top [data-shk="home"]'), clock: !!document.querySelector('#shk-clab .shk-top .shk-clock'), x: !!document.querySelector('#clab .tlk-x') };
     /* 3. builders */
     const G = X.groups(); let nq = 0;
     for (let t = 0; t < 300; t++) { try {
@@ -88,16 +87,16 @@ module.exports = async function (pg) {
     click('.qbox [data-a=go]'); await sleep(10); await runAll('Shorashim quiz', 40); out.played.sh = P().done.sh.indexOf(0) >= 0;
     click('.qbox [data-a=bk]'); await sleep(10);
     /* Prefix & Suffix unit 1 */
-    X.openLab('ps'); await sleep(10); scan(); root.querySelector('[data-u="0"]').click(); await sleep(10); scan();
+    OPEN('ps'); await sleep(10); scan(); root.querySelector('[data-u="0"]').click(); await sleep(10); scan();
     root.querySelector('[data-s=practice]').click(); await sleep(10); await runAll('Prefix & Suffix practice', 80);
     click('.qbox [data-a=go]'); await sleep(10); await runAll('Prefix & Suffix quiz', 40); out.played.ps = P().done.ps.indexOf(0) >= 0;
     /* Stop Signs unit 1 and unit 6 practice (breaking up pesukim) */
-    X.openLab('tr'); await sleep(10); scan(); root.querySelector('[data-u="0"]').click(); await sleep(10); scan();
+    OPEN('tr'); await sleep(10); scan(); root.querySelector('[data-u="0"]').click(); await sleep(10); scan();
     root.querySelector('[data-s=quiz]').click(); await sleep(10); await runAll('Stop Signs quiz', 40); out.played.tr = P().done.tr.indexOf(0) >= 0;
-    X.openLab('tr'); await sleep(10); P().done.tr = [0, 1, 2, 3, 4]; X.save(); X.openLab('tr'); await sleep(10); root.querySelector('[data-u="5"]').click(); await sleep(10);
+    OPEN('tr'); await sleep(10); P().done.tr = [0, 1, 2, 3, 4]; X.save(); OPEN('tr'); await sleep(10); root.querySelector('[data-u="5"]').click(); await sleep(10);
     root.querySelector('[data-s=practice]').click(); await sleep(10); await runAll('Break up the pasuk', 40); out.played.trBreak = !!(P().steps.tr5 && P().steps.tr5.practice);
     /* Workshop pasuk 1 */
-    X.openLab('pw'); await sleep(10); scan(); root.querySelector('[data-u="0"]').click(); await sleep(10); scan();
+    OPEN('pw'); await sleep(10); scan(); root.querySelector('[data-u="0"]').click(); await sleep(10); scan();
     click('[data-a=show]'); await sleep(5); click('[data-a=go2]'); await sleep(5);
     for (let i = 0; i < 80 && !root.querySelector('[data-a=fin]'); i++) { scan(); const w = X.curW; if (!w) { out.bad.push('Workshop: no word to answer (' + (root.querySelector('.askw') || {}).innerHTML + ')'.slice(0, 200)); break; }
       if (w.chunk != null) { const b = [...root.querySelectorAll('.askw .clab-opt')].find(b => b.textContent === w.right); if (!b) { out.bad.push('Workshop: the part\'s English was not among the choices'); break; } b.click(); }
@@ -107,7 +106,7 @@ module.exports = async function (pg) {
     click('[data-a=fin]'); await sleep(5); out.played.pw = P().done.pw.indexOf(0) >= 0;
     /* Timeline, English and Hebrew */
     for (const lang of ['en', 'he']) {
-      X.openLab('tl'); await sleep(10); scan(); click('[data-lang=' + lang + ']'); await sleep(10); out['tlTitle_' + lang] = (root.querySelector('.clab-card h2') || {}).textContent;
+      OPEN('tl'); await sleep(10); scan(); click('[data-lang=' + lang + ']'); await sleep(10); out['tlTitle_' + lang] = (root.querySelector('.clab-card h2') || {}).textContent;
       click('[data-k=l1][data-m=q]'); await sleep(10); let n = 0;
       for (; n < 60; n++) { scan(); const nx = root.querySelector('[data-a=nx]'); if (nx) { nx.click(); await sleep(5); continue; } const q = X.curTl; if (!root.querySelector('.numpad,.clab-opts') || !q) break;
         if (q.t === 'pick') click(root.querySelector('.clab-opt[data-i="' + q.ans + '"]'));
@@ -116,34 +115,31 @@ module.exports = async function (pg) {
         await sleep(5); if (!root.querySelector('[data-a=nx]')) { out.bad.push('Timeline (' + lang + '): a right answer was not accepted (' + q.part + ')'); break; } }
       out.played['tl_' + lang] = !!P().tl.done.l1 && !!root.querySelector('[data-a=hm]'); P().tl.done = {}; X.save(); }
     /* Timeline game */
-    X.openLab('tl'); await sleep(10); click('[data-lang=en]'); await sleep(5); click('[data-k=l1][data-m=g]'); await sleep(10); scan();
+    OPEN('tl'); await sleep(10); click('[data-lang=en]'); await sleep(5); click('[data-k=l1][data-m=g]'); await sleep(10); scan();
     for (let i = 0; i < 60 && X.game && !X.game.done; i++) { const want = X.game.items[X.game.next]; const b = [...root.querySelectorAll('.gpool .clab-opt')].find(b => X.game.items[+b.dataset.i] === want); if (!b) break; b.click(); await sleep(3); }
     out.played.game = !!(X.game && X.game.done && X.game.miss === 0); scan();
-    out.runX = !!root.querySelector('.clab-top .tlk-x');
-    X.close(); await sleep(10);
-    /* 6. the door */
-    const km = window.__clKM; if (km) { const show = async (id, g) => { const M = JSON.parse(JSON.stringify(km)); M.sid = id; M.grade = g; window.TL_MAP = M; A.overlay = null; A.play = null; A.st = loadStudent({ id, name: 'Made-up Boy' }); A.view = 'hub'; GM.sid = ''; GM.tab = 'home'; GM.sig = ''; render(); await sleep(900); return !!document.getElementById('clab-door'); };
-      out.door = { g5: await show('MADEUP-G5', 5), test: await show('TEST-CL2', 1), g1: await show('MADEUP-G1', 1) };
-      const d = document.getElementById('clab-door'); window.TL_MAP = null; A.st = loadStudent({ id: 'TEST-01', name: 'Test Kid' }); render(); }
+    document.querySelector('#shk-clab [data-shk="back"]').click(); await sleep(10); out.runX = !!root.querySelector('.clab-modal'); const st = root.querySelector('.clab-modal [data-m="stay"]'); if (st) st.click();
+    SHK.close('clab'); await sleep(10); out.closed = !document.getElementById('clab') && !X.open;
+    /* 6. the door: the Workshop's Chumash Lab tag (grade 3 and up, TEST- boys) is checked in tests/lib/shell-city.js */
     return out; });
   const d = r.data || {};
   r.bad.forEach(b => fails.push('Chumash Lab: ' + b));
   if (d.sh !== 200 || d.units !== 12 || d.tunits !== 6 || d.work !== 7 || !(d.ml > 150) || !(d.pes > 300)) fails.push('Chumash Lab: data incomplete ' + JSON.stringify(d));
-  if (!r.hub || r.hub.tiles !== 6 || !r.hub.house || r.hub.x) fails.push('Chumash Lab: the lab home must show 6 labs and the house top left (got ' + JSON.stringify(r.hub) + ')');
-  if (!r.runX) fails.push('Chumash Lab: a question screen must have the lesson X top left');
+  if (!r.hub || r.hub.tiles !== 6 || !r.hub.house || !r.hub.clock || r.hub.x) fails.push('Chumash Lab: the lab home must show 6 labs in a shell page (the house top left, the clock and money on top) (got ' + JSON.stringify(r.hub) + ')');
+  if (!r.runX || !r.closed) fails.push('Chumash Lab: on a question screen Back must ask first (the lesson\'s own question), and closing the page closes the lab (got ' + JSON.stringify([r.runX, r.closed]) + ')');
   const pl = r.played || {}, want = ['shPractice', 'sh', 'ps', 'tr', 'trBreak', 'pw', 'tl_en', 'tl_he', 'game'], miss = want.filter(k => !pl[k]);
   if (miss.length) fails.push('Chumash Lab: did not play to the end by taps: ' + miss.join(', '));
   if (r.noHow) fails.push('Chumash Lab: ' + r.noHow + ' question screen(s) with no "How to do it" box');
   if (r.nonKit && r.nonKit.length) fails.push('Chumash Lab: buttons not from the button system: ' + [...new Set(r.nonKit)].slice(0, 3).join(' | '));
   if (r.money) fails.push('Chumash Lab: money, points or gems appear on ' + r.money + ' screen(s)');
-  if (r.door && (!r.door.g5 || !r.door.test || r.door.g1)) fails.push('Chumash Lab door: must show for a grade 5 boy and a TEST- boy and never for a grade 1 boy (got ' + JSON.stringify(r.door) + ')');
   if (!/Timeline/.test(r.tlTitle_en || '') || !/צִיר/.test(r.tlTitle_he || '')) fails.push('Chumash Lab: the Timeline must switch between English and Hebrew (got "' + r.tlTitle_en + '" / "' + r.tlTitle_he + '")');
-  if (!fails.length) oks.push('Chumash Lab: ' + r.builders + ' questions well formed; played by taps: Shorashim group 1, Prefix & Suffix unit 1, Stop Signs unit 1 and breaking up pesukim, a Workshop pasuk, Timeline Level 1 in English and Hebrew, the Timeline Game; How to do it on every question; kit buttons only; no money; door for grade 3+ and TEST- boys only');
+  if (!fails.length) oks.push('Chumash Lab: ' + r.builders + ' questions well formed; played by taps: Shorashim group 1, Prefix & Suffix unit 1, Stop Signs unit 1 and breaking up pesukim, a Workshop pasuk, Timeline Level 1 in English and Hebrew, the Timeline Game; How to do it on every question; kit buttons only; no money (the shell page shows the clock and his money on top); Back asks first in a lesson');
   /* 390 px: no sideways scroll on any screen played above */
   await pg.setViewportSize({ width: 390, height: 800 });
   const w = await pg.evaluate(async () => { const sleep = ms => new Promise(r => setTimeout(r, ms)), out = []; const X = window.CLAB; if (!X) return out;
-    for (const k of ['', 'sh', 'ps', 'tr', 'pw', 'tl']) { X.openLab(k); await sleep(20); const b = document.querySelector('#clab .clab-body'); if (b && b.scrollWidth > b.clientWidth + 2) out.push(k || 'hub'); }
-    X.close(); return out; });
+    const OPEN = w => { const h = document.getElementById('shk-clab') && window.__clH ? window.__clH : (window.__clH = SHK.host({ id: 'clab', world: 'c', title: 'Chumash & Timeline Lab', onClose: () => X.close() })); X.mount(h, w); };
+    for (const k of ['', 'sh', 'ps', 'tr', 'pw', 'tl']) { OPEN(k); await sleep(20); const b = document.querySelector('#clab .clab-body'); if (b && b.scrollWidth > b.clientWidth + 2) out.push(k || 'hub'); }
+    SHK.close('clab'); return out; });
   if (w.length || (r.wide || []).length) fails.push('Chumash Lab: sideways scroll at 390 px on: ' + w.concat(r.wide || []).join(', ')); else oks.push('Chumash Lab: no sideways scroll at 390 px');
   await pg.setViewportSize(vp);
   return { fails, oks };
