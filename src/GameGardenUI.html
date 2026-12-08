@@ -311,8 +311,8 @@
      per part, each with the same soft contact shade as the court's things (only the run draws a sun shadow). If a model fails to load, the
      code-built boy stays and the meadow stays open. The apple tree keeps its code-built crown (the library has no fruit tree yet). */
   var BOY_ID = 'game-boy', PINE_ID = 'game-pine-2';
-  var PINES = [[-16, -14, 2.3], [-20, -19, 2.0], [-14, -24, 2.6], [-23, -11, 1.9], [16, -15, 2.2], [21, -20, 2.5], [15, -25, 2.0], [24, -10, 2.4],
-    [-9, -40, 2.6], [7, -44, 2.3], [-28, -31, 2.5], [29, -33, 2.2], [-40, -22, 2.4], [40, -24, 2.6], [-36, -44, 2.8], [37, -47, 2.5]];   /* all south of the court and off to the sides: never in front of it, never behind the arc's middle */
+  var PINES = [[-17, -4, 2.3], [-20, -9, 2.0], [-18, -14, 2.6], [-23, -3, 1.9], [-22, -17, 2.4], [17, -5, 2.2], [20, -10, 2.5], [18, -15, 2.0], [23, -4, 2.4], [22, -18, 2.3],
+    [-32, -22, 2.6], [33, -24, 2.5], [-29, -9, 2.8], [30, -11, 2.4]];   /* in two groves beside the court (|x| 17+): never in front of it, never behind the arc, the card or a zoomed thing */
   function kitModels(S, k) { var T = S.THREE; if (!S.model) return;
     S.model(BOY_ID).then(function (m) { if (!m || !G || G.k !== k) return; var bb = new T.Box3().setFromObject(m), hgt = bb.max.y - bb.min.y || 1.4;
       m.scale.setScalar(OBJ.boy.h / hgt); m.position.y = -bb.min.y * OBJ.boy.h / hgt; m.traverse(function (q) { if (q.isMesh) q.castShadow = q.receiveShadow = false; });
@@ -581,7 +581,7 @@
      and the run a short cross-fade to the result (design section 12) */
   function flatDraw(x, w, h) {
     var d = G.item, dpr = Math.min(W.devicePixelRatio || 1, 2), S = G.stage, wr = winRect(d), ph = w < h;
-    if (G.skyIm) { var sh0 = h * 0.6, sw = G.skyIm.width; x.drawImage(G.skyIm, 0, 0, sw, Math.min(G.skyIm.height, sw * sh0 / w), 0, 0, w, sh0); }   /* the painted day sky over the kit's stand-in (#1383) */
+    if (G.skyIm) { var sh0 = h * 0.6, sw = G.skyIm.width, sH = G.skyIm.height, cut = Math.min(sH, sw * sh0 / w); x.drawImage(G.skyIm, 0, sH - cut, sw, cut, 0, 0, w, sh0); }   /* the painted day sky over the kit's stand-in (#1383): its lower part, pale at the horizon */
     var L = wr.l * dpr, R = wr.r * dpr, Tp = wr.t * dpr, B = wr.b * dpr, sc = Math.min((R - L) / 23, (B - Tp) / 23), cx = (L + R) / 2, cy = (Tp + B) / 2 + 1.0 * sc, ox = 0, oz = 0;
     if (d && d.k === 'sb') {   /* SORT the thing: the panel zooms onto the asked thing and where its light or shadow lands */
       var kp = keyPts(d), mx = 1e9, Mx = -1e9, mz = 1e9, Mz = -1e9; kp.forEach(function (q) { mx = Math.min(mx, q[0]); Mx = Math.max(Mx, q[0]); mz = Math.min(mz, q[2]); Mz = Math.max(Mz, q[2]); });
