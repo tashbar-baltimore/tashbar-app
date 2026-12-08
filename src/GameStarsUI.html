@@ -398,7 +398,7 @@
     if (t - (V.reAim || 0) > 0.5) { V.reAim = t; frameView(); placeNames(); V.card = cardRect(); }
     var wpp = 2 * RS * Math.tan(D2R(cam.fov / 2)) / ch, lv = V.lv, P = px(), tg = targets(), on = {}, card = V.card;
     tg.forEach(function (x) { on[x.id] = x; });
-    var cands = [], taken = card ? [[card.left, card.right, card.top, card.bottom]] : [];
+    var cands = [], taken = [[0, innerWidth, 0, 70]].concat(card ? [[card.left, card.right, card.top, card.bottom]] : []);   /* the top bar's pills too */
     var under = function (o) { if (!card) return false; var p = scr(o.s ? o.s.az : o.L.az, o.s ? o.s.alt : o.L.alt); return p && p[0] > card.left - 20 && p[0] < card.right + 20 && p[1] > card.top - 10 && p[1] < card.bottom + 70; };
     Object.keys(V.sp).forEach(function (key) {
       var o = V.sp[key], s = o.s, isUp = up(s, lv), inF = V.fl && V.fl.indexOf(s.f) >= 0, tgt = !!on[key] || (V.mode === 'fam' && on[s.f]);
@@ -491,7 +491,7 @@
     x.save(); x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
     Object.keys(FAM).forEach(function (fk) { if (V.fl.indexOf(fk) < 0) return; var o = FAM[fk].stars.filter(function (t) { return up(BY[t], lv); }); if (o.length < 2) return; x.strokeStyle = 'rgba(143,166,232,0.4)'; x.lineWidth = 1.5 * dpr; x.beginPath(); o.forEach(function (t, j) { var q = P(BY[t].az, BY[t].alt); if (j) x.lineTo(q[0], q[1]); else x.moveTo(q[0], q[1]); }); x.stroke(); });
     var font = function (n, he) { return '700 ' + Math.round(n * dpr) + 'px ' + (he ? "'Noto Serif Hebrew','Frank Ruhl Libre',serif" : "'Fredoka',sans-serif"); };
-    var card = cardRect(), cands = [], taken = card ? [[card.left, card.right, card.top, card.bottom]] : [];
+    var card = cardRect(), cands = [], taken = [[0, innerWidth, 0, 70]].concat(card ? [[card.left, card.right, card.top, card.bottom]] : []);   /* the top bar's pills too */
     var pill = function (X, Y, bw, bh, bg, line) { var r = bh * 0.31, l = X - bw / 2, t0 = Y - bh / 2; x.fillStyle = bg; x.beginPath(); x.moveTo(l + r, t0); x.arcTo(l + bw, t0, l + bw, t0 + bh, r); x.arcTo(l + bw, t0 + bh, l, t0 + bh, r); x.arcTo(l, t0 + bh, l, t0, r); x.arcTo(l, t0, l + bw, t0, r); x.fill(); if (line) { x.strokeStyle = line; x.lineWidth = 4 * dpr; x.stroke(); } };
     var text = function (t, X, Y, n, ink, he) { x.font = font(n, he); x.lineWidth = 6 * dpr; x.strokeStyle = 'rgba(8,10,24,.92)'; x.strokeText(t, X, Y); x.fillStyle = ink; x.fillText(t, X, Y); };
     STARS.forEach(function (s) { if (!up(s, lv)) return; var q = P(s.az, s.alt), X = q[0], Y = q[1]; if (X < -80 || X > w + 80 || Y > hz) return;
