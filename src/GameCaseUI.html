@@ -174,14 +174,18 @@
     var halo = document.createElement('canvas'); halo.width = halo.height = 64; var hx = halo.getContext('2d'), g = hx.createRadialGradient(32, 32, 0, 32, 32, 32), rgb = LIT[V.ch] || '255,206,120';
     g.addColorStop(0, 'rgba(' + rgb + ',1)'); g.addColorStop(0.4, 'rgba(' + rgb + ',.5)'); g.addColorStop(1, 'rgba(' + rgb + ',0)'); hx.fillStyle = g; hx.fillRect(0, 0, 64, 64);
     var ht = new T.CanvasTexture(halo); ht.colorSpace = T.SRGBColorSpace;
+    /* speed (B7): the 20 glass lamps are ONE instanced mesh, lit by colour (warm when lit, pale when not); a dark lamp's halo and pool are
+       hidden, so a lantern costs nothing to draw until its clue is found */
     V.lamps = []; var posts = [], glassG = new T.BoxGeometry(0.36, 0.5, 0.36), poolG = new T.PlaneGeometry(5, 5);
+    var glass = new T.InstancedMesh(glassG, new T.MeshBasicMaterial({ map: S.mat('plaster', 1, 1, { rough: 0.3, tint: '#f3e2b8' }).map }), V.need), gd = new T.Object3D();
+    glass.name = 'lantern-glass'; sc.add(glass); V.glass = glass; V.cOff = new T.Color('#d9cfb8'); V.cOn = new T.Color('#ffc65a'); V.cTmp = new T.Color();
     for (i = 0; i < V.need; i++) {
       var at = lampAt(i), y0 = pl.bridge ? 0.6 : 0;
       posts.push([at.x, y0, at.z]);
-      var gm = S.mat('plaster', 1, 1, { rough: 0.3, tint: '#f3e2b8' }); gm.emissive = new T.Color('#ffae3d'); gm.emissiveIntensity = 0;
-      var lamp = new T.Mesh(glassG, gm); lamp.position.set(at.x, y0 + 2.55, at.z); sc.add(lamp);
-      var glowS = new T.Sprite(new T.SpriteMaterial({ map: ht, transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: 0, fog: false })); glowS.scale.set(2.6, 2.6, 1); glowS.position.set(at.x, y0 + 2.55, at.z); sc.add(glowS);
-      var pool = new T.Mesh(poolG, new T.MeshBasicMaterial({ map: ht, transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: 0 })); pool.rotation.x = -Math.PI / 2; pool.position.set(at.x * 0.8, y0 + 0.05, at.z); sc.add(pool);
+      gd.position.set(at.x, y0 + 2.55, at.z); gd.updateMatrix(); glass.setMatrixAt(i, gd.matrix); glass.setColorAt(i, V.cOff);
+      var lamp = null;
+      var glowS = new T.Sprite(new T.SpriteMaterial({ map: ht, transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: 0, fog: false })); glowS.scale.set(2.6, 2.6, 1); glowS.position.set(at.x, y0 + 2.55, at.z); glowS.visible = false; sc.add(glowS);
+      var pool = new T.Mesh(poolG, new T.MeshBasicMaterial({ map: ht, transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: 0 })); pool.rotation.x = -Math.PI / 2; pool.position.set(at.x * 0.8, y0 + 0.05, at.z); pool.visible = false; sc.add(pool);
       V.lamps.push({ lamp: lamp, glow: glowS, pool: pool, on: V.lit[i] != null });
     }
     var LP = [['slate', [0.11, 2.3, 0.11], 1.15, { tint: '#2c2c30', rough: 0.6 }], ['brass', [0.44, 0.07, 0.44], 2.27, { metal: 0.6, rough: 0.4 }], ['brass', [0.5, 0.06, 0.5], 2.83, { metal: 0.6, rough: 0.4 }],
@@ -206,7 +210,8 @@
         L.pool.material.opacity = L.glow.material.opacity * (V.allT != null ? 1 : 0.8);
         var pulse = V.allT != null && !V.reduce ? 1 + 0.18 * Math.max(0, Math.sin((t - V.allT) * 3 - k * 0.35)) : 1;   /* a won round: a warm wave runs down the street */
         L.glow.scale.set(2.6 * pulse, 2.6 * pulse, 1);
-        L.lamp.material.emissiveIntensity = (bright ? 1.6 : flick * 1.6);
+        L.glow.visible = L.pool.visible = L.glow.material.opacity > 0.01;
+        var lit = Math.min(1, bright ? 1 : flick); if (L.c !== lit) { L.c = lit; V.glass.setColorAt(k, V.cTmp.copy(V.cOff).lerp(V.cOn, lit)); V.glass.instanceColor.needsUpdate = true; }
       });
     });
   }
@@ -245,7 +250,8 @@
   function makeStage(old) {
     var my = V; if (!my || !window.TLStage) return;
     my.building = true;
-    window.TLStage.make(my.el, { mood: (PLACE[my.ch] || PLACE.c1).mood, reduce: my.reduce, flat: my.flat, ground: (PLACE[my.ch] || PLACE.c1).ground }).then(function (S) {
+    window.TLStage.make(my.el, { mood: (PLACE[my.ch] || PLACE.c1).mood, reduce: my.reduce, flat: my.flat, ground: (PLACE[my.ch] || PLACE.c1).ground,
+      onSlow: function () { if (V === my && !my.flat) { my.flat = true; rebuild(); } } }).then(function (S) {   /* a machine too slow for the street even without shadows gets the flat street (B7) */
       if (V !== my) { S.destroy(); return; }
       if (old && old !== S) old.destroy();
       my.S = S; my.built = my.ch; my.building = false;
