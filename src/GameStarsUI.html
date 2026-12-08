@@ -424,6 +424,12 @@
     x.fillStyle = '#2b3147'; x.fillRect(gx, gy, gw * 0.3, h - gy); x.fillRect(gx + gw * 0.7, gy, gw * 0.3, h - gy); x.fillRect(gx, gy + h * 0.12, gw, h * 0.16);
     x.fillStyle = open ? 'rgba(255,214,140,0.95)' : 'rgba(255,190,110,0.45)'; x.beginPath(); x.moveTo(gx + gw * 0.3, h); x.lineTo(gx + gw * 0.3, gy + h * 0.38); x.quadraticCurveTo(gx + gw * 0.5, gy + h * 0.2, gx + gw * 0.7, gy + h * 0.38); x.lineTo(gx + gw * 0.7, h); x.fill();
     x.fillStyle = '#2b3147'; for (i = 0; i < 3; i++) { x.fillRect(gx + i * gw * 0.36, gy - 6, gw * 0.24, 6); }
+    var iq = pt(Math.min(10, N - 1)), ix = iq[0] - 10, iy = iq[1] - 8, lit = n >= 10, tn = performance.now() / 1000;   /* the inn halfway (stars 10 and 20 are the travellers' moments): dark until the 10th star, then its windows light and a warm ring opens */
+    if (lit && V.innT && tn - V.innT < 2.4) { var ir = (tn - V.innT) / 2.4; x.strokeStyle = 'rgba(255,214,140,' + (0.8 * (1 - ir)).toFixed(3) + ')'; x.lineWidth = 2.5; x.beginPath(); x.arc(ix + 10, iy - 8, 8 + ir * 34, 0, 7); x.stroke(); }
+    x.fillStyle = '#2b3147'; x.fillRect(ix, iy - 14, 20, 14); x.beginPath(); x.moveTo(ix - 3, iy - 13); x.lineTo(ix + 10, iy - 23); x.lineTo(ix + 23, iy - 13); x.fill(); x.fillRect(ix + 14, iy - 24, 3, 6);
+    x.fillStyle = lit ? '#ffd98a' : 'rgba(255,190,110,0.18)'; x.fillRect(ix + 3, iy - 10, 4, 4); x.fillRect(ix + 13, iy - 10, 4, 4); x.fillRect(ix + 8, iy - 7, 4, 7);
+    if (lit) { var ig = x.createRadialGradient(ix + 10, iy - 6, 0, ix + 10, iy - 6, 22); ig.addColorStop(0, 'rgba(255,200,110,0.35)'); ig.addColorStop(1, 'rgba(255,200,110,0)'); x.fillStyle = ig; x.beginPath(); x.arc(ix + 10, iy - 6, 22, 0, 7); x.fill(); }
+    if (open && V.gateT && tn - V.gateT < 3) { var gr = (tn - V.gateT) / 3; x.strokeStyle = 'rgba(255,224,160,' + (0.85 * (1 - gr)).toFixed(3) + ')'; x.lineWidth = 3; x.beginPath(); x.arc(gx + gw * 0.5, h * 0.6, 10 + gr * 60, 0, 7); x.stroke(); }
     t = performance.now() / 1000; var tgtI = Math.min(n, N - 1), k = V.reduce || (V.S && V.S.flat) || !V.stripT ? 1 : Math.min(1, (t - V.stripT) * 2.2); V.stripT = t;   /* its own clock: the flat version's stage clock stands still */ V.stripI = V.stripI == null ? tgtI : V.stripI + (tgtI - V.stripI) * k;
     var a = Math.floor(V.stripI), f = V.stripI - a, pa = pt(a), pb = pt(Math.min(N - 1, a + 1)), lx = pa[0] + (pb[0] - pa[0]) * f, ly = pa[1] + (pb[1] - pa[1]) * f, walk = Math.abs(tgtI - V.stripI) > 0.02 ? Math.sin((t || 0) * 14) * 1.5 : 0;
     var lg = x.createRadialGradient(lx + 7, ly - 14, 0, lx + 7, ly - 14, 18); lg.addColorStop(0, 'rgba(255,236,180,1)'); lg.addColorStop(0.25, 'rgba(255,180,80,0.85)'); lg.addColorStop(1, 'rgba(255,170,70,0)'); x.fillStyle = lg; x.beginPath(); x.arc(lx + 7, ly - 14, 18, 0, 7); x.fill();
@@ -612,7 +618,7 @@
         el.addEventListener('pointerup', tap); document.addEventListener('pointerup', tapUi, true);
       },
       scene: function (o) { if (!V) return; V.endOn = false; if (o.kind === 'map' || o.kind === 'intro') { V.it = null; V.mode = ''; if (o.kind === 'map') { V.lv = o.level && o.level.id ? String(o.level.id).slice(0, 2) : 'C3'; V.sp2 = {}; STARS.forEach(function (x) { var on = !!MAPDONE[x.join]; if (V.sp && V.sp[x.t]) V.sp[x.t].lit = on ? 1 : 0; if (on) V.sp2[x.t] = { lit: 1 }; }); lines(); } V.lampList = []; V.sel = {}; V.seq = []; syncLamps(); V.dawnOn = false; V.fl = field(V.lv); V.goal = { az: -6, alt: 22, fov: 66, cx: innerWidth / 2, cy: innerHeight * 0.55 }; built(); repaintFlat(); } },
-      roundStart: function (o) { if (!V) return; V.endOn = false; V.lv = String((o.level && o.level.id) || o.lv || V.lv).slice(0, 2); V.first = true; V.dawnOn = false; V.bends = 0; Object.keys(V.sp || {}).forEach(function (k) { V.sp[k].lit = 0; }); V.sp2 = {}; lines(); },
+      roundStart: function (o) { if (!V) return; V.endOn = false; V.lv = String((o.level && o.level.id) || o.lv || V.lv).slice(0, 2); V.first = true; V.dawnOn = false; V.bends = 0; V.innT = 0; V.gateT = 0; Object.keys(V.sp || {}).forEach(function (k) { V.sp[k].lit = 0; }); V.sp2 = {}; lines(); },
       item: function (it) {
         if (!V) return; startItem(it); if (V.sp) lines();
         var q = ask(it); if (V.first) { q = 'Tonight, the road to Yerushalayim. ' + q; V.first = false; }
@@ -623,7 +629,7 @@
         var P0 = parts(a), light = k === 'trace' ? a.split('|') : P0 ? P0.pre.concat([P0.base]) : []; V.light = light;
         if (r.ok) {
           light.forEach(function (x) { var o = V.sp && V.sp[x]; if (o) { o.lit = 1; o.flare = now; } V.sp2[x] = { lit: 1 }; });
-          V.bends = Math.min(ROAD.length, (r.stones || V.bends + 1)); setTimeout(function () { if (V) lines(); }, 120); V.mode = ''; V.tg0 = null;
+          V.bends = Math.min(ROAD.length, (r.stones || V.bends + 1)); if (V.bends >= 10 && !V.innT) V.innT = performance.now() / 1000; setTimeout(function () { if (V) lines(); }, 120); V.mode = ''; V.tg0 = null;
           var s0 = BY[light[light.length - 1]], it0 = V.it;
           setTimeout(function () { if (!V || V.it !== it0) return;   /* the camera moves just after the first frame, so the answer shows at once (B3) */
             V.holdTo = performance.now() + 450;   /* review 3: the camera stays still on the star he lit (no swing into an empty sky) */
@@ -641,7 +647,7 @@
         }
         V.pre = []; V.seq = []; built(); repaintFlat();
       },
-      roundEnd: function (s) { if (!V) return; V.endOn = true; V.it = null; V.mode = ''; V.lampList = []; V.sel = {}; V.seq = []; syncLamps(); V.dawnOn = !!(s && s.stones >= (s.need || 20)); V.fl = field(V.lv); var bz = ROAD[Math.min(ROAD.length - 1, V.bends || 0)].az; V.goal = { az: small() ? bz : -6, alt: 23, fov: 60, cx: innerWidth / 2, cy: innerHeight * 0.5 };   /* review 2: the lit chart above, the road and the travellers' lantern along the bottom, only the wall's cap */ built(); repaintFlat(); },
+      roundEnd: function (s) { if (!V) return; V.endOn = true; V.it = null; V.mode = ''; V.lampList = []; V.sel = {}; V.seq = []; syncLamps(); V.dawnOn = !!(s && s.stones >= (s.need || 20)); if (V.dawnOn) V.gateT = performance.now() / 1000; V.fl = field(V.lv); var bz = ROAD[Math.min(ROAD.length - 1, V.bends || 0)].az; V.goal = { az: small() ? bz : -6, alt: 23, fov: 60, cx: innerWidth / 2, cy: innerHeight * 0.5 };   /* review 2: the lit chart above, the road and the travellers' lantern along the bottom, only the wall's cap */ built(); repaintFlat(); },
       key: function (e) { key(e); },
       targetPx: function () { return V && V.it ? px() : 0; },
       destroy: function () { if (!V) return; try { V.el.removeEventListener('pointerup', tap); document.removeEventListener('pointerup', tapUi, true); } catch (e) {} if (V.S) V.S.destroy(); try { if (W.TLVoice) TLVoice.cancel(); } catch (e) {} var b = document.getElementById('gs-built'); if (b) b.remove(); if (V.strip) V.strip.remove(); V = null; }
