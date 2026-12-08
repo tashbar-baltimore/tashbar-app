@@ -125,31 +125,33 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     'Who did this: Pita or Eli?': 'Think of each page. Who did it, Pita or Eli? Put it in a box.\nLike this: "Dov hid in the box." Put it under Dov.'
   });
 
-  /* .05 The Backyard Campout: silent e in long words (builds on READ.PHON.L03.06 Silent E in Long Words). Checked against F.G2.07.1-3. Hook: you pick. */
+  /* .04 The Bear on the Stairs: air, are and ear (builds on READ.LV.L03.06 Chair, Share, Bear). Checked against F.G2.03.1-3. Hook: fact. */
   book('READ.LIT.L03.04', {
-    slug: 'bear', pic: '🧸', texts: ['F.G2.03.1', 'F.G2.03.2', 'F.G2.03.3'], hookKind: 'fact',
+    slug: 'bear', pic: '🐻', texts: ['F.G2.03.1', 'F.G2.03.2', 'F.G2.03.3'], hookKind: 'fact',
     today: 'I can read a book with air, are and ear',
     bridge: 'READ.LV.L03.06',
     why: 'You can read a whole book yourself now, with the air words you know.',
     coverAlt: 'Two boys in pajamas peek around a door at a big furry brown shape on the dim stairs', coverCap: 'The Bear on the Stairs',
-    hookT: 'A real bear sleeps through the whole winter.', hookQ: 'Where does a real bear sleep?', hookO: ['in a cave', 'in a crib', 'on the stairs'],
-    hookPay: 'In a *cave*! But in this book, a bear is on the stairs.',
+    hookT: 'Real bears sleep all winter in a den.', hookQ: 'Where does a real bear sleep?', hookO: ['in a den', 'in a crib', 'on the stairs'],
+    hookPay: 'In a *den*! But this bear is on the stairs!',
     l0t: 'I see *ear* in bear. Ear says air. I blend: b, ear. Bear!', l0w: ['b', 'ear'], l0hi: 1,
     l1t: 'I read: "Eli sat up in bed." I stop. I *picture* a boy, wide awake.', l1pic: 'c1p2', l1alt: 'A boy sits up in bed at night and stares at the bedroom door', l1cap: 'Picture page 2',
     t1page: 3, t1: ev(['Eli tiptoed to Shmuli\'s bed.', 'He gave him a shake.', '"Shmuli! Wake up!"'], 0, 'Eli does not want to make noise. Which sentence shows it?', 'how Eli moves'),
-    t2: look('bear', 'c1p1', 'A boy lies awake in bed at night with a pear by his bed', 'Chapter 1, page 1', ['It was late.', 'Eli was in bed.', 'Tomorrow was his birthday!', 'A pear sat by his bed for a snack.'], 2, 'A picture shows one moment. Which sentence can it not show?', 'what a picture can not show'),
+    t2: look('bear', 'c1p1', 'Two boys in beds at night. One sleeps. One sits up and smiles. A pear is on the table.', 'Chapter 1, page 1', ['It was late.', 'Eli was in bed.', 'Tomorrow was his birthday!', 'A pear sat by his bed for a snack.'], 2, 'A picture shows one moment. Which sentence can it not show?', 'what a picture can not show'),
     l3t: 'Who is on the stairs?',
-    reviewStory: 'Remember the stairs? Build this sentence with air, are and ear words.',
+    reviewStory: 'Remember the stairs? Build this sentence. Hear air, are and ear.',
     dictEx: 'Like this: "p-ear" is pear.',
     dictHear: 'Eli stared at the bear on the stairs.', dictW: ['Eli', 'stared', 'at', 'the', 'bear', 'on', 'the', 'stairs.'], dictExtra: ['stard', 'bar'],
     proofQ: 'What did Abba say he had to do? Find the sentence.', proof: 'I had to hide it', proofLook: 'what Abba had to do',
-    proofHow: 'Find the page where the light goes on. What does Abba say he had to do?',
-    tlPic: 'c2p4', tlAlt: 'A boy hides behind an armchair on a dark landing while another boy stands very still', tlCap: 'On the landing',
+    proofHow: 'Find the page where Abba says "Shh!" What did he have to do?',
+    tlPic: 'c2p4', tlAlt: 'A boy holds a pear at the top of the stairs. Another boy hides behind a chair.', tlCap: 'On the landing',
     tlQ: 'Put the book in order. Start with the sound.',
-    tlStart: 'A sound in the night', tlEnd: 'The night ends',
-    tl: [['Eli hears a creak on the stairs.'], ['A big brown shape comes up.', 1, 'The boys peek out.'], ['Shmuli grabs something for the bear.', 2, 'He is scared but kind.'], ['Abba clicks on the light.', 3, 'Now they can see.']],
-    done: 'You read a whole *chapter* book with air, are and ear! You pictured it and proved it.'
+    tlStart: 'A sound in the night', tlEnd: 'They see who it is',
+    tl: [['Eli hears a creak on the stairs.'], ['A big brown shape comes up.', 1, 'The boys peek out.'], ['Shmuli grabs something for the bear.', 2, 'He is scared but kind.'], ['The light goes on. It is Abba!', 3, 'Now they can see.']],
+    done: 'You read a whole *chapter* book! You found air, are and ear.'
   });
+
+  /* .05 The Backyard Campout: silent e in long words (builds on READ.PHON.L03.06 Silent E in Long Words). Checked against F.G2.07.1-3. Hook: you pick. */
   book('READ.LIT.L03.05', {
     slug: 'camp', pic: '⛺', texts: ['F.G2.07.1', 'F.G2.07.2', 'F.G2.07.3'], hookKind: 'wouldyou',
     today: 'I can read a book with silent e words',
@@ -175,10 +177,10 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     done: 'You read a whole *chapter* book with silent e words! You told the story in order.'
   });
   HOW('READ.LIT.L03.04', {
-    'Why could Eli not sleep?': 'Think of the first page. What was tomorrow?\nLike this: "Dani could not sleep. Tomorrow was a trip." The trip is the reason.',
+    'Why could Eli not sleep?': 'Think of the first page. What was tomorrow?\nLike this: "Dani could not sleep. He had a trip the next day." The trip is the reason.',
     'Which word has the letters are?': 'Look at each word. Find a, r, e in a row.\nLike this: "care" has are.',
-    'Who was on the stairs with the giant bear?': 'Think of chapter 3. Who clicked on the light?\nLike this: "Dad flipped the switch." Dad was at the switch.',
-    'Where was Hop at the end?': 'Think of the picture on page 3. Where did Hop sit?\nLike this: "The cat sat on the box." The cat was on the box.',
+    'Who was on the stairs with the giant bear?': 'Think of chapter 3. Who stood there when the light went on?\nLike this: "Dad flipped the switch." Dad was at the switch.',
+    'Where was Hop at the end?': 'Think of chapter 3, page 3. Where did Hop sit?\nLike this: "The cat sat on the box." The cat was on the box.',
     'What did Abba have on his feet?': 'Think of chapter 3. Look at what Abba wore.\nLike this: "Dani had on red socks." Red socks were on his feet.',
     'Who did this: Eli or Shmuli?': 'Think of each page. Who did it, Eli or Shmuli? Put it in a box.\nLike this: "Dov hid in the box." Put it under Dov.'
   });
