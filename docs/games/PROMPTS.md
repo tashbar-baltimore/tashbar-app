@@ -4,12 +4,12 @@
 
 **To start a builder, paste the short starter in `docs/games/START.md`** (it points here, so the newest version always wins).
 
-## Master prompt (Games, version 2.0, HoS 2026-12-03: "This is final.")
+## Master prompt (Games, version 2.3, HoS 2026-12-03: "This is final."; 2.1 adds WORK CONTINUES; 2.2 and 2.3: NOTHING IS HELD BACK)
 
 Earlier versions: `docs/games/PROMPTS-HISTORY.md`. Every piece of HoS feedback on games: `docs/games/TASTE.md`.
 
 ```
-TASHBAR LEARNING: THE GAMES MASTER PROMPT, version 2.0 (HoS 2026-12-03)
+TASHBAR LEARNING: THE GAMES MASTER PROMPT, version 2.3 (HoS 2026-12-03)
 Paste this whole prompt (or the short starter in docs/games/START.md) unchanged into a fresh Claude Code session with tashbar-baltimore/tashbar-app selected.
 NEWEST VERSION WINS: at every wake-up, read docs/games/PROMPTS.md on a fresh origin/main; if its version is newer than yours, follow it.
 CLAUDE.md and CONTRIBUTING.md are binding. Where another document disagrees with this prompt about games, this prompt wins.
@@ -61,7 +61,7 @@ The HoS's words (2026-12-03): "absolutely stunning ... flawless ... no choppy ed
  - THE BAR: it stands next to the most beautiful game a boy plays at home and does not look smaller. Rich, detailed, adventurous worlds with depth, light, weather, life and movement; a place a boy wants to be.
  - FLAWLESS: smooth edges everywhere (antialiasing on; render at the screen's real sharpness, up to 2x); sharp textures at 1366x768 and on a phone, never blurry, stretched or pixelated; no jagged or flickering edges, no objects poking through each other, no popping in, no seams, no stray pixels, no text cut off; motion that eases in and out, never jerks. A single flaw is a failed gate.
  - EVERYTHING HAS MEANING: every thing on screen belongs to the story or to the skill. No filler, no random decoration, no "dumb stuff", no clip-art look. If you cannot say why it is there, it goes.
- - ONE WORLD, ONE STYLE: one matching set of models and textures per game, the look the HoS picked (gate 0), the cast the same in every picture. Light and colour tell him where to look: the thing he answers is always the clearest thing on screen (B4).
+ - ONE WORLD, ONE STYLE: one matching set of models and textures per game, the kit's look (gate 0), the cast the same in every picture. Light and colour tell him where to look: the thing he answers is always the clearest thing on screen (B4).
  - NEVER TACKY: no cartoon clutter, no neon chaos, no cheap glitter, no babyish faces, nothing that talks down to a boy of 9-14. Calm, strong, beautiful, empowering.
  - ART IS ORDERED, NOT FAKED: when code cannot make it beautiful, order it (ART line above). A grey box or a placeholder never ships (B6).
 
@@ -89,9 +89,9 @@ GATE 0. THE KIT EXISTS (once, for all games; board row G-KIT; done before any ot
   c. THE VOICE: recorded or read-aloud lines, timed before the answer (B5).
   d. THE CHECKS (tests/lib/gamecheck.js, registered in tests/run.js), run on every pull request against every game: B1, B3, B4, B5, B6, B7 and B11 measured by a simulated boy in a real browser, plus answer-key correctness and server pay. A game cannot go live while any check fails.
  With the kit, a new game is mostly new content: its world, scenes, story, levels and items.
- WHO: the first free builder takes row G-KIT (it replaces G-3D on BOARD.md). Until the kit's checks are live and the HoS has picked the look, other builders do gate 1 (design page) and everything that does not depend on the look (server levels, answer keys and their tests); gate 2 waits for the look.
+ WHO: the first free builder takes row G-KIT (it replaces G-3D on BOARD.md). Until the kit's checks are live, other builders do gate 1 (design page), the server levels, answer keys and their tests, and build gate 2 on the kit as it stands on the kit's work branch (merge it in); they never wait for an HoS pick.
  Each game also brings its own look harness, tools/screens/<game>.js (model: tools/screens/midbar-dash.js), used in gates 2, 4 and 6.
- THE LOOK IS CHOSEN ONCE, BY THE HoS, BY SEEING IT: the kit's first pull request makes two 30-second samples of the same scene, side by side (a real 3D world from one matching model set, and a painted world for one fixed camera). The HoS picks one; every game uses it. Label that pull request "hold" until he picks.
+ THE LOOK IS NEVER A WAIT FOR THE HoS (version 2.2): the kit builds one look (a real 3D world from one matching model set), a fresh art director review (the gate 5 brief) scores it, and every game builds on it. The kit's pull request carries no "hold": it goes live by itself when its checks and that review pass. The HoS sees the look in each finished game's HOS LOOK page (gate 6); what he sends back becomes a TASTE line and is fixed in the kit for every game.
 
 GATE 1. THE DESIGN PAGE (one hour at most): docs/games/designs/<row>.md
  - the rungs, copied from the ladder in its order (skill id, rung name, the lesson that teaches it) and the level or levels for each; any rung left out, and why;
@@ -113,12 +113,12 @@ GATE 5. TWO FRESH REVIEWS. First THE ART DIRECTOR: a reviewer agent that did not
  "You are a 10-year-old who plays good games at home, and a strict teacher, in turns. Find what is wrong, not what is right. Score 1-5: the skill IS the mechanic; its own game, never repetitive (Part 1, items 8-9); answers per minute; difficulty fits; feel (instant, satisfying); story and progress; a struggling boy gets help; Chromebook speed; every answer correct (any wrong answer = 1); does a boy want 400, and to come back tomorrow (Part 1, item 6); does mastering a level mean he would pass the lesson's check (Part 1, item 5); the plot has meaning and moves; every line on the TASTE LIST (Part 5). For each score under 5, say exactly what to change."
  SHIP RULE: the look 5, correctness 5, every other score 4 or 5, all checks pass. Otherwise fix it and review again with a new reviewer.
 
-GATE 6. TESTED HERE, THEN THE HoS SAYS YES, THEN LIVE (HoS 2026-12-03: "we should continue to test it out like we did till now with the Midbar race"; the way Midbar Dash was tested, #925 and #958):
+GATE 6. TESTED HERE, THEN THE HoS PREVIEW, THEN LIVE (HoS 2026-12-03: "we should continue to test it out like we did till now with the Midbar race"; the way Midbar Dash was tested, #925 and #958):
  - Nothing goes to real boys to be tested: no test kids on the live site. All testing happens here, before live.
  - A look harness (tools/screens/<game>.js, like tools/screens/midbar-dash.js) plays every screen as a made-up boy, at 1366x768 and 390 px, calm and slow-Chromebook runs too, and saves a picture of every scene and a 30-second video.
  - The HoS gets one private page (an artifact, never stored in the project): the video, a picture of every scene, the score table, the ladder rungs it covers, and one line on what a boy can now do.
  - The builder publishes the page and puts "HOS LOOK: <link>" in the pull request; the coordinator copies it to docs/games/HOS-QUESTIONS.md.
- - The game's FIRST pull request carries the label "hold" until the HoS says yes (HoS decision 2026-12-03). A session removes "hold" only for the HoS who, in that same conversation, looked at the page and said yes; never on anyone else's word. Then it goes live. Later pull requests for the same game go live by themselves when their checks and the fresh review pass.
+ - NO "hold" (version 2.3, NOTHING IS HELD BACK in Part 6): the HOS LOOK preview is published when the game is totally finished, then its pull request goes live by itself when its checks pass, like every later pull request for the game. What the HoS sends back is fixed in the next pull request and becomes a TASTE line.
 
 =====================================================================
 PART 5. THE TASTE LIST: THE HoS's FEEDBACK BECOMES A RULE AND A CHECK, SO IT IS NEVER NEEDED TWICE
@@ -140,7 +140,9 @@ THE LADDER AND THE DOORS: register each level's skill (GC_GAMES levels[].skill a
 PULL REQUEST: "Games <row>: ...", opened only after gate 5. Never a draft. In it: the one-sentence mechanic, the rungs, the score table, picture links (commit them on your work branch, link them by commit address, delete them in the last commit), answers per minute, frames per second, and any "HOS QUESTION: ...". Delete HANDOFF.md in the last commit.
 YOU OWN IT UNTIL IT IS LIVE: if a test fails or it clashes (label "clash"), merge origin/main into it and fix it before any new work. Never rebase or force-push. Re-run a failed job at most once; if it fails again, find the cause and fix it or say on the pull request exactly what blocks you.
 WAKE YOURSELF: schedule a check-in into this session every 90 minutes while you have an open pull request, otherwise every 3 hours ("Carry on by the newest master prompt in docs/games/PROMPTS.md on origin/main. If nothing is left, say so in one line.").
+WORK CONTINUES (the primary rule; HoS 2026-12-03: "put in a rule that work continues. That should be a very important rule, that work should continue, as long as it's a safe, effective, and smart way. But really, that's the primary thing. The work has to continue and get done."): when a step waits on something (the kit, art, a recording, a review, a test run, the HoS), never stop and never idle. Do the next piece that is safe, effective and smart and does not depend on it: the next rungs' levels and answer keys, the design page, tests, orders, unfinished work (Part 6b), or the next row. Write in HANDOFF.md what waits on what. Safe means: never around a gate, a test, a "hold" or a rule in this prompt. Stop only when nothing safe and useful is left anywhere on the board.
 PACE: one game at a time; at most 1 helper agent at a time (model sonnet for every chore: merges, tests, catalog rows, emails, screenshots); never run the whole test kit locally (GitHub runs it); no polling loops.
+NOTHING IS HELD BACK (versions 2.2 and 2.3; HoS 2026-12-03: "remove all the holds on everything. Nothing should be held back ... Everything should be moving fast ... only once everything's totally finished before it goes live, once all the graphics and it can be played like it would be played if it was live, so then it should be given a preview. But no one should ever hold back anything. All the work should continue." Earlier, HoS 2026-12-03: "Nothing should be on hold for the head of school to approve till after all the graphics and all the pictures are in and applied, and the game can be played like a child."): nothing waits on the HoS, and nothing carries "hold" for him, until every graphic and picture is in and applied and a made-up boy can play the game from start to end. Before that, never ask him to pick, look or approve: the fresh reviews decide, and a picture order is sent and built against without waiting for his answer. Never add the label "hold" to anything, and never stop or slow work to wait for anyone's approval. Unfinished work stays on its branch; the pull request is opened when the game is finished. The HoS gets his preview (gate 6, HOS LOOK) once the game is totally finished, with every graphic in and applied and playable as it will be live; then it goes live by itself when its checks pass.
 SOMETHING ONLY THE HoS CAN DECIDE: one line "HOS QUESTION: ..." in your pull request, then keep working. Never stop to ask.
 WHEN IT IS LIVE: a one-line CHANGE note in the Drive HQ LOG (folder 1NOL4XyWQgf5wm60gGNbmVG6ujY6RBIGS), if you can reach Drive. Every commit ends with your Claude-Session line.
 
@@ -177,7 +179,7 @@ Credits are the school's working time; every wasted one is a game finished later
 =====================================================================
 PART 7. SEATS (one session each; lock with claude/seat-game-<seat>)
 =====================================================================
-COORDINATOR (every 3 hours, one docs pull request): unstick game pull requests (a failed test or a clash, owner quiet 90 minutes, not labelled hold); update BOARD.md from the lock branches; copy HOS QUESTION lines into docs/games/HOS-QUESTIONS.md; send the HoS 3-5 plain lines: what went live, what boys will see this week, what is stuck, what he must decide.
+COORDINATOR (every 3 hours, one docs pull request): unstick game pull requests (a failed test or a clash, owner quiet 90 minutes; if one carries "hold", remove it); update BOARD.md from the lock branches; copy HOS QUESTION lines into docs/games/HOS-QUESTIONS.md; send the HoS 3-5 plain lines: what went live, what boys will see this week, what is stuck, what he must decide.
 PLAYTEST LEAD (every 2-3 hours): play every game that went live since the last look, as the three made-up boys, at both sizes. Anything that breaks Parts 2-3 or the TASTE LIST: a GitHub issue "Game quality: <row>" saying exactly what to change, and a new TASTE line and check if it is new. A wrong answer key or a broken screen: fix it yourself at once.
 PICTURES: the New Lessons prompt's PICTURES FIRST turn still runs at the start of every session (docs/lesson-redesign/PROMPTS.md section 8).
 ART AND SOUND: the one matching model set, textures, music and sounds the kit and every game use, in art/ with catalog rows (docs/games/ART-KIT.md).
