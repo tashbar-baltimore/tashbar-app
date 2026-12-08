@@ -18,3 +18,4 @@ The games coordinator copies every "HOS QUESTION:" line from game pull requests 
 | 2026-12-03 | #925 (Midbar Dash, on hold) | The recordings (272 clips, list emailed 2026-12-03): when can they be made, or may another rebbe with the same havara record them? Worlds 1-4 stay "Coming soon" until then. | |
 | 2026-12-03 | #925 (Midbar Dash, on hold) | Midbar Dash is a painted 2D world. Does it keep its look whatever the shared game look (G-KIT, Look A) is? | |
 | 2026-12-03 | #925 (Midbar Dash, on hold) | Chumash words: World 6 of Midbar Dash, or The Star Chart (row G-K2)? | |
+| 2026-12-08 | #1355 (the Game Duel) | HOS LOOK: https://claude.ai/artifact/9N2s2XbzjP28QmW4gZ6E5p (the preview; it goes live by itself when its checks pass, prompt 2.3). Anything you send back is fixed in a next pull request. | |
