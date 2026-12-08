@@ -271,7 +271,12 @@
     if (V.S && V.S.flat) repaintFlat();
   }
   /* a little row of lamps in the sky, just below the six days (right to left for Hebrew words: the first word on the right) */
-  function lampRow(list, he) { var n = list.length, sp = small() ? (he ? 13 : 10) : (he ? 12 : 10); V.lampList = list.map(function (L, i) { L.az = -2 + (i - (n - 1) / 2) * sp; L.alt = 22; return L; }); }
+  /* review 2: the lamps wrap into rows (3 a row on a phone, 5 on a Chromebook) in reading order, and Done sits on its own line below */
+  function lampRow(list, he) {
+    var sp = small() ? (he ? 13 : 10) : (he ? 12 : 10), per = small() ? 3 : 5, dn = list.filter(function (L) { return L.done; }), ws = list.filter(function (L) { return !L.done; });
+    if (he) ws = ws.slice().reverse(); var rows = Math.ceil(ws.length / per), out = [];
+    for (var r = 0; r < rows; r++) { var row = ws.slice(r * per, r * per + per), m = row.length; row.forEach(function (L, j) { L.az = -2 + ((he ? m - 1 - j : j) - (m - 1) / 2) * sp; L.alt = 24 - r * 8; out.push(L); }); }
+    dn.forEach(function (L) { L.az = -2; L.alt = 24 - rows * 8; out.push(L); }); V.lampList = out; }
   function syncLamps() {
     if (!V || !V.T || !V.S || V.S.flat) return; var T = V.T, sc = V.S.scene;
     (V.lamps || []).forEach(function (o) { sc.remove(o.g); sc.remove(o.lb); o.g.material.map.dispose(); o.g.material.dispose(); o.lb.material.map.dispose(); o.lb.material.dispose(); }); V.lamps = [];
@@ -299,7 +304,9 @@
     r.w = Math.max(80, r.x1 - r.x0); r.h = Math.max(80, r.y1 - r.y0); return r;
   }
   function frameView() {
-    if (!V) return; var tg = targets(), P = px(), pts = [], boxes = [];   /* pts: places in the sky; boxes: names [az, alt, w px, h px, dy px] */
+    if (!V) return; var wait = (V.holdTo || 0) - performance.now();   /* review 2: a right answer holds the lit star in view a moment before the next move */
+    if (wait > 0) { if (!V.holdT) V.holdT = setTimeout(function () { if (V) { V.holdT = 0; frameView(); repaintFlat(); } }, wait + 10); return; }
+    var tg = targets(), P = px(), pts = [], boxes = [];   /* pts: places in the sky; boxes: names [az, alt, w px, h px, dy px] */
     tg.forEach(function (t) {
       if (t.kind === 'fam') { var F = FAM[t.id]; t.stars.forEach(function (x) { pts.push(BY[x]); }); boxes.push([F.az, nameAlt(F), boxW(skyName(t.id), P), P * 1.5, 0]); }
       else if (t.kind === 'star') { var s0 = BY[t.id]; pts.push(s0); if (!V.hideNames) boxes.push([s0.az, s0.alt, boxW(s0.t, P), P * 1.5, labelBelow(s0) ? P * 1.2 : -P * 1.2]); }
@@ -393,7 +400,7 @@
       o.g.scale.set(size * wpp, size * wpp, 1); o.g.material.opacity = isUp ? (dm ? 0.45 : 1) : 0.3;
       o.g.material.color.set(dm ? '#ff8f80' : o.lit ? '#ffd76a' : '#e6ecff');
       var rs = (focus || shown0 ? 70 : fl ? 50 + fl * 60 : 0); o.ring.material.opacity = focus || shown0 ? 0.9 : fl * 0.9; o.ring.scale.set(rs * wpp, rs * wpp, 1);
-      var shownS = shown0, named = isUp && !under(o) && !(V.mode === 'star' && s.f !== V.zoom) && (shownS || (V.mode === 'star' && s.f === V.zoom && !V.hideNames) || V.mode === 'trace' && inF || (o.lit && V.mode !== 'fam') || (fl > 0 && !V.hideNames) || (dm > 0));
+      var shownS = shown0, named = isUp && !under(o) && !(V.mode === 'star' && s.f !== V.zoom) && (shownS || (V.mode === 'shown' && s.f === V.zoom) || (V.mode === 'star' && s.f === V.zoom && !V.hideNames) || V.mode === 'trace' && inF || (o.lit && V.mode !== 'fam') || (fl > 0 && !V.hideNames) || (dm > 0));
       var lh = ((V.mode === 'star' || V.mode === 'trace') && tgt) || shownS ? P : 26, q = named && scr(s.az, s.alt);
       o.lb.visible = false; o.lb.scale.set(lh * wpp * o.lb.userData.ar * 1.5, lh * wpp * 1.5, 1);
       if (q) cands.push({ k: key, o: o, x: q[0], y: q[1], w: lh * 1.5 * o.lb.userData.ar, h: lh * 1.5, g: lh * 0.375, below: labelBelow(s), pri: shownS || (tgt && V.mode !== 'fam') ? 3 : o.lit ? 2 : 1 });
@@ -484,7 +491,7 @@
       var o = V.sp2[s.t] || {}, tgt = !!on[s.t] || (V.mode === 'fam' && on[s.f]), r = (o.lit ? 10 : tgt ? 8 : 4) * dpr, gr = x.createRadialGradient(X, Y, 0, X, Y, r * 3);
       gr.addColorStop(0, '#fff'); gr.addColorStop(0.3, o.lit ? 'rgba(255,215,106,.95)' : 'rgba(220,230,255,.85)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.beginPath(); x.arc(X, Y, r * 3, 0, 7); x.fill();
       if (V.tg0 && V.tg0.id === s.t) { x.strokeStyle = '#ffd66e'; x.lineWidth = 4 * dpr; x.beginPath(); x.arc(X, Y, r * 3.4, 0, 7); x.stroke(); }
-      var shown0 = V.mode === 'shown' && V.light && V.light.indexOf(s.t) >= 0, named = shown0 || (V.mode === 'star' && s.f === V.zoom && !V.hideNames) || (V.mode === 'trace' && V.fl.indexOf(s.f) >= 0) || (o.lit && V.mode !== 'fam');
+      var shown0 = V.mode === 'shown' && V.light && V.light.indexOf(s.t) >= 0, named = shown0 || (V.mode === 'shown' && s.f === V.zoom) || (V.mode === 'star' && s.f === V.zoom && !V.hideNames) || (V.mode === 'trace' && V.fl.indexOf(s.f) >= 0) || (o.lit && V.mode !== 'fam');
       var n = ((V.mode === 'star' || V.mode === 'trace') && tgt) || shown0 ? px() : 24, c0 = scr(s.az, s.alt); taken.push([c0[0] - 6, c0[0] + 6, c0[1] - 6, c0[1] + 6]);
       if (named) cands.push({ k: s.t, n: n, x: c0[0], y: c0[1], w: boxW(s.t, n), h: n * 1.5, g: n * 0.375, below: labelBelow(s), pri: shown0 || (tgt && V.mode !== 'fam') ? 3 : o.lit ? 2 : 1 }); });
     Object.keys(FAM).forEach(function (fk) { if (V.fl.indexOf(fk) < 0 || !(V.mode === 'fam' || V.mode === 'trace')) return; var F = FAM[fk], q = scr(F.az, nameAlt(F)), n = V.mode === 'fam' ? px() : 22, bw = boxW(skyName(fk), n), foc = V.mode === 'fam' && V.tg0 && V.tg0.id === fk;
@@ -550,7 +557,9 @@
         if (r.ok) {
           light.forEach(function (x) { var o = V.sp && V.sp[x]; if (o) { o.lit = 1; o.flare = now; } V.sp2[x] = { lit: 1 }; });
           V.bends = Math.min(ROAD.length, (r.stones || V.bends + 1)); setTimeout(function () { if (V) lines(); }, 120); V.mode = ''; V.tg0 = null;
-          var s0 = BY[light[light.length - 1]]; if (s0 && k !== 'trace') { V.zoom = s0.f; V.mode = 'star'; frameView(); V.mode = ''; }
+          var s0 = BY[light[light.length - 1]]; if (s0 && k !== 'trace') { V.zoom = s0.f; V.mode = 'star'; frameView(); V.mode = ''; } V.holdTo = performance.now() + 450;
+        } else if (V.mode === 'lamps') {   /* review 2: a miss among the lamps lights the right ones gold */
+          V.sel = {}; (k === 'find' ? a.split(',') : k === 'count' ? [a] : []).forEach(function (x) { V.sel[x] = 1; }); V.seq = k === 'find' || k === 'count' ? [] : a.split('|'); V.pre = []; built(); repaintFlat(); return;
         } else {
           var pp = parts(picked); (pp ? pp.pre.concat([pp.base]) : picked.split('|')).forEach(function (x) { var o = V.sp && V.sp[x]; if (o) o.dim = now; });
           light.forEach(function (x) { var o = V.sp && V.sp[x]; if (o) o.flare = now + 0.3; });
