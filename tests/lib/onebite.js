@@ -103,6 +103,14 @@ function obkStep(wrong) {
       if (s.step === 2 || s.step === 4) { if (!s.rec) return tap('go'); s.t0 = Date.now() - 20000; return tap('stop'); }
       if (s.step === 3) { if (!Object.keys(s.hard).length) return tap('word', 0); const k = Object.keys(s.hard).find(x => s.hard[x] && !s.prac[x]); return k != null ? tap('vsay', k) : tap('next'); }
       return 'voice is finished'; }
+    /* scoop (src/CoreKitActs.html, KIT-WISHLIST line 36): each tap place to the model's mark (a "(/)" place left as he has it, never a long stop), then each
+       strong word, then Check. A wrong try: one short pause that splits a scoop (or, with no such place, the first long stop left out), then Check */
+    case 'scoop': { const M = OBK.types.scoop.model(d), G = M.g, comma = i => /[,;:]["'\u201D\u2019)]*$/.test(M.w[i]);
+      if (w) { const sp = G.findIndex((m, i) => m === 0 && !comma(i)), at = sp >= 0 ? sp : G.indexOf(2);
+        if (at >= 0) { if (s.g[at] === 1) return check(); if (!s.g.some(x => x > 0)) return tap('gap', at); } }
+      for (let i = 0; i < G.length; i++) { const want = G[i] === 3 ? (s.g[i] === 1 ? 1 : 0) : G[i]; if (s.g[i] !== want && !(G[i] === 0 && s.g[i] === 1 && comma(i))) return tap('gap', i); }
+      for (let i = 0; i < M.w.length; i++) if (!!s.st[i] !== !!M.st[i]) return tap('word', i);
+      return check(); }
     case 'fbar': { const B = d.x ? [d.x, d.y] : d.eq ? [[d.eq[0] * d.d / d.eq[1], d.d]] : [[d.a, d.d || d.cut]], rel = () => { const v = d.x[0] * d.y[1] - d.y[0] * d.x[1]; return v > 0 ? 'gt' : v < 0 ? 'lt' : 'eq'; };
       if (d.cut && s.n[0] !== d.cut) return tap('cut', s.n[0] < d.cut ? 1 : -1);
       for (let b = 0; b < B.length; b++) { const c = Object.keys(s.sh[b]).length; if (B[b][0] && c < B[b][0]) return tap('part', d.shape === 'pie' ? c : b + ':' + c); }

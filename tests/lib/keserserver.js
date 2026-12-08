@@ -128,22 +128,81 @@ module.exports = async function keserServer() {
       t(!((await call('girls', [ST])).result || []).some(g => g.id === su2.result.me.id), 'a removed girl is off the list');
       /* gems and house points (keser/GEMS.md, M. Heinemann 2026-11-30) */
       { const T = si.result.token; let r = await call('saveSteps', [T, [{ sid: 'g1', lesson: 'L.A', step: 'q', q: 'x', right: true }, { sid: 'g2', lesson: 'L.A', step: 'q', q: 'x', right: false }, { sid: 'g3', lesson: 'L.A', step: 'end', done: true }]]);
-        t(r.ok && r.result.gems === 11, 'a right answer pays 1 gem, a wrong one none, a finished lesson 10 (got ' + (r.result && r.result.gems) + ')');
+        t(r.ok && r.result.gems === 11 + 5 && r.result.badges.join() === 'First Step', 'a right answer pays 1 gem, a wrong one none, a finished lesson 10, and her first lesson earns the First Step badge (5) (got ' + (r.result && r.result.gems) + ')');
         r = await call('saveSteps', [T, [{ sid: 'g1', lesson: 'L.A', step: 'q', q: 'x', right: true }, { sid: 'g3', lesson: 'L.A', step: 'end', done: true }]]); t(r.ok && r.result.gems === 0, 'the same steps sent again pay nothing');
         r = await call('saveSteps', [T, [{ sid: 'g4', lesson: 'L.A', step: 'end', done: true }]]); t(r.ok && r.result.gems === 0, 'finishing the same lesson again pays nothing');
-        r = await call('saveSteps', [T, [{ sid: 'g5', lesson: 'L.B', step: 'end', done: true }, { sid: 'g6', lesson: 'L.C', step: 'end', done: true }]]); t(r.ok && r.result.gems === 30, 'the third lesson in one day pays the daily goal (10 + 10 + 10 extra)');
-        const my = await call('myGems', [T]); t(my.ok && my.result.gems === 41 && my.result.house === 'malchus' && my.result.toNext === 959 && my.result.houses.malchus === 0, 'myGems: her gems, her house, how many to her next house point');
+        r = await call('saveSteps', [T, [{ sid: 'g5', lesson: 'L.B', step: 'end', done: true }, { sid: 'g6', lesson: 'L.C', step: 'end', done: true }]]); t(r.ok && r.result.gems === 30 + 5 && r.result.badges.join() === 'Goal Getter', 'the third lesson in one day pays the daily goal (10 + 10 + 10 extra) and the Goal Getter badge (5)');
+        const my = await call('myGems', [T]); t(my.ok && my.result.gems === 51 && my.result.house === 'malchus' && my.result.toNext === 949 && my.result.houses.malchus === 0, 'myGems: her gems, her house, how many to her next house point');
         t(/girls only/.test(err(await call('myGems', [ST]))), 'staff cannot call myGems');
         db.docs.get('girls/' + su.result.me.id).gems = 2950; const m2 = await call('myGems', [T]); t(m2.result.houses.malchus === 2 && m2.result.toNext === 50, 'every 1,000 of her gems is a point for her house');
         const ed = await call('editGirl', [ST, su.result.me.id, { house: 'kehuna' }]); t(ed.ok && ed.result.house === 'kehuna' && (await call('myGems', [T])).result.houses.kehuna === 2, 'a teacher can change her house, and her points move with her');
         t(/Pick a house/.test(err(await call('editGirl', [ST, su.result.me.id, { house: 'not-a-house' }]))), 'only the three Keser houses');
         { const hb = await call('houses', []); t(hb.ok && hb.result.houses.kehuna === 2 && hb.result.perPoint === 1000 && Object.keys(hb.result).sort().join() === 'houses,perPoint' && Object.keys(hb.result.houses).sort().join() === 'kehuna,malchus,torah', 'the classroom board call gives only the three houses\' points, with no sign-in and no names'); }
+        /* the teachers' House Points app (M. Heinemann 2026-12-01): every teacher; +1, +5, +10; Undo; it adds onto the girls' boards */
+        { const base = (await call('houses', [])).result.houses;
+          let r = await call('addPoints', [T2, 'torah', 5]); t(r.ok && r.result.houses.torah === base.torah + 5 && r.result.list[0].n === 5 && r.result.list[0].name === 'Mrs. Made-up Teacher' && r.result.list[0].mine && r.result.list[0].canUndo, 'House Points app: a teacher adds +5 to a house; it shows in her list with her name');
+          t((await call('houses', [])).result.houses.torah === base.torah + 5 && (await call('myGems', [T])).result.houses.torah === base.torah + 5, 'House Points app: the points go straight onto the classroom board and the girls\' House Points');
+          await call('addPoints', [ST, 'kehuna', 10]); await call('addPoints', [T2, 'malchus', 1]);
+          const tp = await call('teacherPoints', [T2]); t(tp.ok && tp.result.houses.kehuna === base.kehuna + 10 && tp.result.houses.malchus === base.malchus + 1 && tp.result.list.length === 3 && tp.result.list[0].house === 'malchus' && tp.result.steps.join() === '1,5,10', 'House Points app: every teacher sees the three totals and the latest addings, newest first');
+          t(tp.result.today && tp.result.today.total === 6 && tp.result.today.torah === 5 && tp.result.today.malchus === 1 && tp.result.today.kehuna === 0, 'House Points app: a teacher sees what she gave today (her own only, not the lead\'s 10): ' + JSON.stringify(tp.result.today));
+          const leads = tp.result.list.find(x => x.house === 'kehuna'); t(leads && !leads.mine && !leads.canUndo, 'House Points app: a teacher cannot undo another teacher\'s points');
+          t(/Only the teacher who added it/.test(err(await call('undoPoints', [T2, leads.id]))), 'House Points app: the server refuses undoing someone else\'s points (not the lead)');
+          for (const [h, n] of [['torah', 3], ['torah', -5], ['torah', 1000], ['torah', '5x'], ['gryffin', 5], ['', 1]]) t(!(await call('addPoints', [T2, h, n])).ok, 'House Points app: refused: ' + JSON.stringify([h, n]));
+          const mine = tp.result.list.find(x => x.house === 'malchus'); r = await call('undoPoints', [T2, mine.id]);
+          t(r.ok && r.result.houses.malchus === base.malchus && r.result.list.find(x => x.id === mine.id).undone, 'House Points app: Undo takes her points back off the house');
+          t(r.result.today && r.result.today.total === 5 && r.result.today.malchus === 0, 'House Points app: undone points come off what she gave today');
+          t(/already undone/.test(err(await call('undoPoints', [T2, mine.id]))), 'House Points app: the same points cannot be undone twice');
+          const tid = tp.result.list.find(x => x.house === 'torah').id; t((await call('undoPoints', [ST, tid])).ok && (await call('houses', [])).result.houses.torah === base.torah, 'House Points app: the lead can undo any teacher\'s points');
+          for (const [fn, args] of [['teacherPoints', [T]], ['addPoints', [T, 'torah', 10]], ['undoPoints', [T, leads.id]]]) t(/staff only/.test(err(await call(fn, args))), 'House Points app: a girl\'s session is refused on ' + fn);
+          t(!(await call('addPoints', ['x'.repeat(43), 'torah', 10])).ok && !(await call('addPoints', [undefined, 'torah', 10])).ok, 'House Points app: no points without a staff sign-in');
+          db.docs.set('pointcount/' + st2.result.staff.id + '_' + new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }), { n: 300 });
+          t(/a lot of points/.test(err(await call('addPoints', [T2, 'torah', 1]))), 'House Points app: 300 addings a day per teacher at most');
+          t(!JSON.stringify(tp.result).match(/gems|code/i), 'House Points app: no girl\'s gems or any code on the teachers\' screen');
+          await call('undoPoints', [ST, leads.id]); }
         /* streaks and the treasure chest, by the day (Shabbos does not break a streak) */
-        const P = K.payFor, st = (d, n, goal) => ({ [d]: { n: n || 1, goal: !!goal } });
+        const ALL = {}; K.BADGES.forEach(b => { ALL[b.id] = 1; });   /* every badge already earned, so these check only the streak and chest gems */
+        const P = (g, f, d) => K.payFor(Object.assign({ badges: ALL }, g), f, d), st = (d, n, goal) => ({ [d]: { n: n || 1, goal: !!goal } });
         t(P({ days: Object.assign(st('2026-11-29'), st('2026-11-30')) }, [{ right: true }], '2026-12-01').gems === 1 + 10, 'a third school day in a row pays the 3-day streak');
         t(P({ days: Object.assign(st('2026-11-26'), st('2026-11-27'), st('2026-11-29'), st('2026-11-30')) }, [{ right: true }], '2026-12-01').gems === 1 + 25, 'a fifth school day in a row pays the 5-day streak (Shabbos skipped)');
         t(P({ days: Object.assign(st('2026-11-29'), st('2026-11-30')) }, [{ right: true }], '2026-12-02').gems === 1, 'a missed school day breaks the streak');
         t(P({ days: Object.assign(st('2026-11-29', 3, 1), st('2026-11-30', 3, 1), st('2026-12-01', 3, 1), st('2026-12-02', 2)) }, [{ done: true, lesson: 'Z' }], '2026-12-02').gems === 10 + 10 + 50, 'the daily goal on a fourth day of the week opens the treasure chest (50)');
+        /* THE CROWN & TROPHY ROOM (M. Heinemann 2026-12-01): badges by the day, each once; levels and trophies by her gems */
+        let q = K.payFor({ days: Object.assign(st('2026-11-29'), st('2026-11-30')), badges: { first: 1 }, rights: 99, fin: { a: 1 } }, [{ right: true }], '2026-12-01');
+        t(q.gems === 1 + 10 + 5 + 5 && q.newBadges.join() === 'Sharp Eyes,On a Roll' && q.rights === 100 && q.best === 3, 'her 100th right answer and a 3-day streak earn Sharp Eyes and On a Roll (5 + 5) (got ' + q.gems + ' ' + q.newBadges + ')');
+        q = K.payFor(Object.assign({ days: Object.assign(st('2026-11-29'), st('2026-11-30')) }, q), [{ right: true }], '2026-12-01');
+        t(q.newBadges.length === 0, 'a badge is earned only once');
+        db.docs.get('girls/' + su.result.me.id).gems = 51;   /* an earlier check set 2,950 */
+        const R = await call('myRoom', [T]); const rm = R.result || {};
+        t(R.ok && rm.gems === 51 && rm.level.name === 'Pearl' && rm.level.next.name === 'Amethyst' && rm.level.next.at === 100, 'myRoom: her gems and jewel level (Pearl, next Amethyst at 100) (got ' + JSON.stringify([R.error, rm.gems, rm.level]) + ')');
+        t(rm.badges && rm.badges.length === 12 && rm.badges.filter(b => b.earned).map(b => b.id).join() === 'first,goal' && rm.badges.find(b => b.id === 'lessons10').have === 3, 'myRoom: twelve badges, the ones she earned, and how close she is (3 of 10 lessons)');
+        t(rm.trophies && rm.trophies.length === 7 && !rm.trophies.some(x => x.earned) && rm.streak.now === 1 && rm.lessons === 3 && rm.rights === 1, 'myRoom: seven trophies (none yet), 1 day in a row, 3 lessons, 1 right answer (got ' + JSON.stringify([rm.streak, rm.lessons, rm.rights, (rm.trophies || []).length]) + ')');
+        t(/girls only/.test(err(await call('myRoom', [ST]))), 'staff cannot call myRoom');
+        const gid = su.result.me.id, gdoc = db.docs.get('girls/' + gid), keepG = gdoc.gems; gdoc.gems = 1600;
+        const R2 = (await call('myRoom', [T])).result; t(R2.level.name === 'Ruby' && R2.trophies.filter(x => x.earned).map(x => x.name).join() === 'Amethyst Trophy,Sapphire Trophy,Emerald Trophy,Ruby Trophy', 'at 1,600 gems she is Ruby and has the Amethyst, Sapphire, Emerald and Ruby trophies');
+        gdoc.gems = 95; r = await call('saveSteps', [T, Array.from({ length: 5 }, (_, i) => ({ sid: 'lv' + i, lesson: 'L.A', step: 'q', q: 'x', right: true }))]);
+        t(r.ok && r.result.level === 'Amethyst', 'crossing 100 gems tells her she reached the Amethyst level');
+        gdoc.gems = keepG;
+        const rl = ['Rashi-Lookalikes', 'Rashi-Final-letters', 'Rashi-Letter-match', 'Rashi-Memory', 'Rashi-Word-match', 'Rashi-Odd-one-out', 'Rashi-Name-tags'];
+        await call('saveSteps', [T, rl.map((l, i) => ({ sid: 'rl' + i, lesson: l, step: 'end', done: true }))]);
+        t((await call('myRoom', [T])).result.trophies.find(x => x.id === 'lab-rashi').earned, 'finishing every Rashi Lab game earns the Rashi Reader trophy');
+        /* a girl from before the room: her right answers are counted once from her saved steps */
+        const old = db.docs.get('girls/' + gid); delete old.rights; const R3 = (await call('myRoom', [T])).result; t(R3.rights === 6, 'a girl from before the room gets her right answers counted from her saved steps (got ' + R3.rights + ')');
+        /* HER GEM SHOP (M. Heinemann 2026-12-02): she spends gems on her room; house points and her level still count every gem she earned */
+        const sg = db.docs.get('girls/' + gid), keep2 = sg.gems; sg.gems = 1100; delete sg.spent; delete sg.owned; delete sg.placed;
+        const hp0 = (await call('houses', [])).result.houses[sg.house];
+        let rr = (await call('myRoom', [T])).result.room; t(rr && rr.spend === 1100 && rr.placed.bed === 'bed-simple' && rr.owned.indexOf('bed-canopy') < 0 && rr.shop.every(x => typeof x.price === 'number'), 'shop: she starts with her room\'s free things and 1,100 gems to spend');
+        let b1 = await call('buyItem', [T, 'bed-canopy']); t(b1.ok && b1.result.spend === 500 && b1.result.placed.bed === 'bed-canopy' && b1.result.owned.indexOf('bed-canopy') >= 0, 'shop: buying the canopy bed (600) leaves 500 to spend and puts it in her room (got ' + JSON.stringify([b1.error, b1.result && b1.result.spend]) + ')');
+        t(/already have/.test(err(await call('buyItem', [T, 'bed-canopy']))), 'shop: she cannot buy the same thing twice');
+        t((await call('buyItem', [T, 'wall-gold'])).ok && (await call('myRoom', [T])).result.room.spend === 50, 'shop: royal gold (450) leaves 50');
+        t(/need 100 more gems/.test(err(await call('buyItem', [T, 'extra-fish']))), 'shop: not enough gems is refused and tells her how many more');
+        t((await call('myGems', [T])).result.gems === 1100 && (await call('myGems', [T])).result.spend === 50 && (await call('myRoom', [T])).result.level.name === 'Emerald', 'shop: spending never lowers her gems earned or her level');
+        t((await call('houses', [])).result.houses[sg.house] === hp0, 'shop: spending never takes points off her house');
+        t((await call('placeItem', [T, 'bed-simple'])).result.placed.bed === 'bed-simple' && (await call('placeItem', [T, 'bed-canopy'])).result.placed.bed === 'bed-canopy', 'shop: she can switch back and forth among what she owns, free');
+        t(/Buy it/.test(err(await call('placeItem', [T, 'lamp-chandelier']))) && /not in the shop/.test(err(await call('buyItem', [T, 'gold-car']))) && /not in the shop/.test(err(await call('buyItem', [T, { id: 'x' }]))), 'shop: she cannot put up what she has not bought, or buy what is not in the shop');
+        t(/girls only/.test(err(await call('buyItem', [ST, 'rug-round']))), 'shop: staff cannot buy');
+        const fr = (await call('placeItem', [T, 'chair-wood'])).result; t(fr && fr.placed.chair === 'chair-wood' && fr.owned.indexOf('frame-rainbow') >= 0 && fr.spend === 50 && (await call('myRoom', [T])).result.room.placed.rug === 'rug-none', 'shop: the free wooden chair goes up for nothing; the free rainbow picture is hers; her room still starts with a bare floor');
+        t(/already have/.test(err(await call('buyItem', [T, 'plant-small']))), 'shop: a free thing is never bought');
+        sg.gems = keep2;
       }
       for (let i = 0; i < 10; i++) await call('signUp', [{ first: 'Made', last: 'Up' + 'abcdefghij'[i], grade: '2', code: '10' + (10 + i), house: 'kehuna' }], '10.41.0.1');
       t(/Too many tries/.test(err(await call('signUp', [{ first: 'Made', last: 'Upk', grade: '2', code: '1099', house: 'malchus' }], '10.41.0.1'))), 'one device can make only 10 sign-ups in ten minutes');

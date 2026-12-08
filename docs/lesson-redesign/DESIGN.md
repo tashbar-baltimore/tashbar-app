@@ -31,7 +31,7 @@ At least 2 screens where he builds, solves, places, writes or explains. Judging 
 Colorful and informative, never decoration: a model he works with, a scene, a diagram, a map, a timeline.
 - Reuse `art/` first.
 - Draw diagrams, number lines, bar models, maps and fraction bars in code, and add them to `art/` with a catalog row.
-- Order the rest in `docs/art-orders/QUEUE.md`; the art desk sends the orders.
+- Order the rest in `docs/art-orders/<row>.md` (one file per unit; QUEUE.md holds older lines).
 
 ### 5. Lesson styles (`style:` on the lesson; the gate needs it; 9 styles)
 | style | What happens |
@@ -147,6 +147,8 @@ B['MATH.OPS.L03.01'] = { band:'B23', pic:'🧱',
 - Grades 4–5 (E45): 2+ activities with "tap the reason" (`why:{...}`).
 - Grades 6–8 (M68): one card is teach-it-back ("Tell your chavrusa the 3 steps").
 - Lessons still in the old shape keep playing the old way until they are redone.
+- **Quiet mode (HoS 2026-12-01, issue #469):** a solemn lesson adds `quiet:true` (now: the Holocaust lessons `SS.JHIST.L08.04` and `SS.JHIST.L09.01`, the Crusades `SS.HIST.L08.01`). It plays with no coins, streak banners, confetti, FIRST TRY!, sky shows or music; the green check and the right sound stay, and the server still pays. A rebuild of such a lesson keeps `quiet:true` (`tests/lib/quietmode.js` fails without it).
+- **Solemn (HoS 2026-12-01: "The Holocaust lesson should move everything off the screen and should go into like a darker mode, and a quiet mode"):** `solemn:true` (now the Holocaust lessons `SS.JHIST.L08.04` and `SS.JHIST.L09.01`; the Crusades lesson stays quiet only) is quiet mode plus a calm dark look for the whole lesson and its Done screen, and no money on the screen at all (no money meter, no "YOU EARNED" box; the server still pays). The dark look is made by the player (`solemnPaint` in `src/OneBite.html`, the kit's `body.tlk-dark` hook), so a lesson needs no colors of its own. A rebuild keeps `solemn:true` (`tests/lib/quietmode.js` fails without it).
 
 ## The new quality gate (`tests/lib/obquality.js`)
 For a new-shape lesson (has `hook`, `learn`, `play`), the build fails unless:

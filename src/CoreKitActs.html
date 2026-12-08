@@ -116,6 +116,10 @@
    share     {type:'share', n:157, groups:6, money:true, group:'grandson', ask:'both'}   (KIT-WISHLIST 25)
              he shares place-value pieces (or $100/$10/$1 bills) into 2-9 equal boxes: One to each, round by round; a place that cannot go around
              is traded for ten of the next place; the ones left are the remainder; then he types each share and what is left. Details at T.share below.
+   scoop     {type:'scoop', text:'Night after night, the little lights (/) changed places. LONG He realized / they were *moons*, circling around Jupiter!'}   (KIT-WISHLIST 36)
+             he marks how a passage is read: taps between words for a short pause or a long stop, taps the strong word, hears it read HIS way
+             (and the reader's way after a miss). " / " a pause he must mark, LONG (two slashes) the long stop after every . ! ?, " (/) " either way,
+             *word* strong. Check names the first problem: a pause that splits a scoop, a long stop that is missing or not at a sentence end. Details at T.scoop below.
    No double slash in this file (HtmlService rule). */
 (function () {
   var W = window;
@@ -315,7 +319,7 @@
   /* The Reader is a full screen of its own. The kit's tap opens it; when it closes, the activity goes on through the lesson player's
      own tap (window.OB.kitTap), so the lesson counts it like any other activity. reader:true = only inside a One Bite lesson (not in a
      unit check or a K-1 game, which refuse these two kinds). */
-  var TXT = /^[A-Z][A-Z0-9]*\.[A-Z0-9]+\.\d\d$/;
+  var TXT = /^[A-Z][A-Z0-9]*(\.[A-Z0-9]+){1,3}$/;   /* the same shape as the text loader (CoreKit.html TID): chapter ids like C23.B2.01 are allowed */
   function play() { try { return typeof A !== 'undefined' && A && A.play; } catch (e) { return null; } }
   function back(a, s) { setTimeout(function () { try { var p = play(); if (p && p.ob && p.ob.kit && p.ob.kit.s === s && W.OB && W.OB.kitTap) W.OB.kitTap(a, '', null); } catch (e) {} }, 0); }   /* only to the same activity that opened the book */
   function book(d, s, btn) {   /* the question (q) and any message are already on the lesson screen, so the card is just the book and its button */
@@ -1741,6 +1745,7 @@
       w.querySelectorAll('.cko-wd').forEach(function (el) { var r = el.getBoundingClientRect(); h += '<line x1="' + (r.left + r.width / 2 - R.left).toFixed(1) + '" y1="' + (r.top + r.height / 2 - R.top).toFixed(1) + '" x2="' + cx + '" y2="' + cy + '"/>'; });
       sv.setAttribute('viewBox', '0 0 ' + R.width.toFixed(1) + ' ' + R.height.toFixed(1)); sv.innerHTML = h; }); } catch (e) {} }
   var orgResize = false;
+  var orgLift = 0;
   function orgSoon() { setTimeout(orgLines, 0); setTimeout(orgLines, 250); if (!orgResize) { orgResize = true; try { W.addEventListener('resize', function () { setTimeout(orgLines, 60); }); } catch (e) {} } }
   T.organizer = { check: true,
     err: function (d) { var sh = d.shape, n = orgN(d);
@@ -1817,7 +1822,8 @@
       if (left && !s.ok && !s.over) pool = '<div class="cko-poolw"><p class="obk-note" aria-live="polite">' + (s.sel >= 0 ? 'Now tap its box.' : T.organizer.ready(d, s) ? 'Every box is full. Tap Check.' : 'Tap a card:') + '</p><div class="cka-cards cko-pool">' + s.pool.map(function (t, j) {
         return '<button type="button" class="cka-card' + (s.used[j] ? ' gone' : '') + (s.sel === j ? ' sel' : '') + (hot['c' + j] ? ' obk-pulse' : '') + '" data-obk="card" data-k="' + j + '" data-obk-drag="card" aria-pressed="' + (s.sel === j) + '"' + (s.used[j] ? ' disabled aria-hidden="true"' : '') + '>' + E(t) + '</button>'; }).join('') + '</div></div>';
       return pool + '<div class="cko' + (s.ok ? ' lit' : '') + '">' + (s.lastMiss && !s.ok ? '<p class="cko-miss" role="status">' + E(s.lastMiss) + '</p>' : '') + h + '</div>'; },   /* phone: the miss line sits right above the chart, never under the Check bar */
-    mount: function (root) { orgSoon(); try { var ft = document.querySelector('.ob-foot'), pw = (root || document).querySelector('.cko-poolw'); if (pw) pw.style.bottom = (ft && getComputedStyle(ft).position === 'fixed' ? ft.offsetHeight : 0) + 'px'; } catch (e) {} },   /* phone: the cards sit under the chart and stick just above the Check bar, so the boxes show first and the cards never hide */
+    mount: function (root) { orgSoon(); try { var ft = document.querySelector('.ob-foot'), pw = (root || document).querySelector('.cko-poolw'); if (pw) pw.style.bottom = (ft && getComputedStyle(ft).position === 'fixed' ? ft.offsetHeight : 0) + 'px';
+      if (pw && ft && !orgLift) { orgLift = 1; setTimeout(function () { orgLift = 0; try { if (!document.body.contains(pw) || W.innerWidth > 640) return; var ov = pw.getBoundingClientRect().bottom - ft.getBoundingClientRect().top; if (ov > 2) W.scrollBy(0, ov + 6); } catch (e) {} }, 400); } } catch (e) {} },   /* KIT-WISHLIST 34: on a phone a tall card tray that opens under the Check bar is lifted above it */   /* phone: the cards sit under the chart and stick just above the Check bar, so the boxes show first and the cards never hide */
     tap: function (d, s, act, k, drop) { s.wrong = {}; var sh = orgShown(d);
       var put = function (j, i) { if (!(i >= 0 && i < orgN(d)) || sh[i] || s.used[j]) return; var old = s.at[i]; if (old >= 0) delete s.used[old]; s.at[i] = j; s.used[j] = 1; s.sel = -1; s.last = i; s.hintLeft = 0; s.lastMiss = ''; };
       if (act === 'card') { var j = +k; if (s.used[j]) return; if (drop) { if (drop.a === 'slot') put(j, +drop.k); return; } s.sel = s.sel === j ? -1 : j; if (s.sel === j) speakIt(s.pool[j]); return; }
@@ -4029,9 +4035,178 @@ T.coins={ check:true,
     '.cksh-left{margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;min-height:40px;padding:4px 12px;border-radius:14px;background:#FFF8E6;border:2px solid #E0AE4F;font-weight:800;font-size:17px;color:#6B5A33}.cksh-left b{color:#1F2A44}' +
     '.cksh-ask{display:flex;gap:6px 22px;justify-content:center;flex-wrap:wrap}.cksh-ans{margin:0;font-weight:800;font-size:20px;color:#1F2A44;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}' +
     '.cksh-f{all:unset;box-sizing:border-box;min-width:64px;min-height:44px;padding:2px 10px;border-radius:10px;background:#FFF8E6;border:3px solid #E4DED2;text-align:center;font-weight:900;font-size:22px;line-height:36px;cursor:pointer}.cksh-f.cur{border-color:#E0AE4F;box-shadow:0 0 0 3px rgba(224,174,79,.3)}.cksh-f.empty{color:#B8A27A}.cksh.lit .cksh-f{border-color:#3FA36B;background:#E7F6EC}' +
-    '@media (max-width:640px){.cksh-why{display:block}.cksh-tb{padding:4px 8px 6px;gap:4px}.obk .cksh-row .obk-btn{min-height:44px}.cksh-gs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.cksh-g{min-height:64px;padding:4px 6px}.cksh-gn{font-size:13px}.obk .cksh-pile{padding:4px 8px;gap:6px;justify-content:flex-start}.cksh-n{font-size:15px}.cksh-n b{font-size:19px}.obk .cksh-deal,.obk .cksh-tr{padding:4px 8px;font-size:15px}.cksh-a.x,.cksh-more,.cksh-w{display:none}.cksh-ws{display:inline;font-size:14px}.cksh-art{flex:none;overflow:visible}.cksh-keys{gap:4px;max-width:310px}.cksh-keys .cka-bm-k{width:46px;min-width:46px;flex:none}}' +
+    '@media (max-width:640px){.cksh-why{display:block}.cksh-tb{padding:4px 8px 6px;gap:4px}.obk .cksh-row .obk-btn{min-height:46px}.cksh-gs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.cksh-g{min-height:64px;padding:4px 6px}.cksh-gn{font-size:13px}.obk .cksh-pile{padding:4px 8px;gap:6px;justify-content:flex-start}.cksh-n{font-size:15px}.cksh-n b{font-size:19px}.obk .cksh-deal,.obk .cksh-tr{padding:4px 8px;font-size:15px}.cksh-a.x,.cksh-more,.cksh-w{display:none}.cksh-ws{display:inline;font-size:14px}.cksh-art{flex:none;overflow:visible}.cksh-keys{gap:4px;max-width:310px}.cksh-keys .cka-bm-k{width:46px;min-width:46px;flex:none}}' +
     '@container (max-width:290px){.cksh-w{display:inline}.cksh-ws{display:none}.cksh-row{flex-wrap:wrap;gap:6px}.obk .cksh-pile{flex:1 1 100%;justify-content:flex-start}.obk .cksh-deal,.obk .cksh-tr{flex:1 1 0;min-width:0}.cksh-gs{grid-template-columns:repeat(3,minmax(0,1fr))}.cksh-hd .cksh-h{font-size:13px}.cksh-keys{gap:4px;max-width:310px}.cksh-keys .cka-bm-k{width:46px;min-width:46px;flex:none}}';
 
+  /* ---------- scoop: he marks how a passage is read: short pauses, long stops and the strong word, then hears it read HIS way (KIT-WISHLIST line 36, kit-1, 2026-12-01) ----------
+     {type:'scoop', text:'Night after night, the little lights (/) changed places. LONG He realized / they were *moons*, circling around Jupiter!', q, say, how, why}
+            (LONG here stands for the long-stop mark, two slashes with no space between; in a file that may hold no double slash, such as
+            src/U_*.html, write it as a backslash-escaped pair: places. \/\/ He  - the string is the same.)
+     text   the passage as the model reader reads it, 3 to 40 words of plain English (an exact line from the lesson's book), ending with . ! or ?
+            " / "   a short pause the reader makes (a scoop break): he must mark it.
+            LONG    a long stop (two slashes, a space on each side): goes after every . ! or ? inside the text, and nowhere else (the text's own end needs no mark).
+            " (/) " a fair place either way: a short pause there is right, and so is none.
+            *word*  a strong word (stress): 0 to 3 in all, at most one in a scoop. With none, the words are not tappable (pauses only).
+            Every scoop (the words between two marks or after a comma) is 8 words or fewer, and the text has at least one short pause or long stop.
+     The boy sees the words with a tap place between every two words. Tapping a place goes: no pause, short pause, long stop, no pause.
+     Tapping a word makes it strong (bold, underlined) or plain again. "Hear it my way" reads his marking aloud: the words in his scoops,
+     a short silence at each short pause, a longer one at each long stop, a strong scoop a little slower and higher. With no speech the scoops still light up
+     one by one, with the same pauses. "Hear the reader" (the model) opens after his first miss, on a learn card, and on the finished screen.
+     CHECK, the rule (fair to a boy who reads well in more than one way):
+       1. every . ! ? inside the text has a long stop after it ("A period ends the sentence ...");
+       2. a long stop anywhere else is wrong ("'night,' does not end a sentence ...");
+       3. every " / " of the model is there as a short pause ("'He realized they were moons' is two scoops ...");
+       4. a short pause where the model has none splits a scoop and is wrong ("Your pause splits 'the old key'. Keep it together."),
+          EXCEPT right after a comma, semicolon or colon (a pause there is always fair) or at a (/);
+       5. every strong word of the model is strong; at most one strong word in a scoop; at most one strong word more than the model's.
+     A miss names the FIRST problem from the start of the text, in kid words, and marks its place (red outline); the reader opens as the
+     nudge; after a second miss the player shows the model's marks (master prompt 5, section 5). On a learn card the next place to fix glows.
+     No double slash in code here (HtmlService rule): the long stop is built from two single slashes. */
+  var SC = { gen: 0, lt: 0, safe: 0, watch: 0 }, SC_SL = String.fromCharCode(47), SC_LONG = SC_SL + SC_SL, SC_OPT = '(' + SC_SL + ')';
+  var SC_END = /[.!?]["'\u201D\u2019)]*$/, SC_COMMA = /[,;:]["'\u201D\u2019)]*$/;
+  function scParse(text) {   /* {w: words as shown, st: strong, g: the mark after each word but the last (0 none, 1 short, 2 long, 3 either way), err} */
+    var out = { w: [], st: [], g: [], err: '' }, toks = S(text).trim().split(/\s+/), last = null;
+    for (var i = 0; i < toks.length; i++) { var t = toks[i], mk = t === SC_SL ? 1 : t === SC_LONG ? 2 : t === SC_OPT ? 3 : 0;
+      if (mk) { if (!out.w.length) { out.err = 'a mark goes between words, never first'; return out; } if (last === 'mark') { out.err = 'two marks in a row'; return out; }
+        out.g[out.w.length - 1] = mk; last = 'mark'; continue; }
+      var star = /^\*[^*]+\*[^A-Za-z0-9*]*$/.test(t), w = star ? t.replace(/\*/g, '') : t;
+      if (!star && t.indexOf('*') >= 0) { out.err = 'a strong word is written *word* (one star on each side): "' + t + '"'; return out; }
+      if (w.indexOf(SC_SL) >= 0) { out.err = 'unknown mark "' + t + '": use " / ", " ' + SC_LONG + ' " or " ' + SC_OPT + ' " with a space on each side'; return out; }
+      if (!/[A-Za-z]/.test(w)) { out.err = /\d/.test(w) ? 'write numbers as words (the reader says them wrong): "' + t + '"' : 'unknown mark "' + t + '": use " / ", " ' + SC_LONG + ' " or " ' + SC_OPT + ' "'; return out; }
+      if (/\d/.test(w)) { out.err = 'write numbers as words (the reader says them wrong): "' + t + '"'; return out; }
+      if (out.w.length && out.g[out.w.length - 1] == null) out.g[out.w.length - 1] = 0;
+      out.w.push(w); out.st.push(star); last = 'word'; }
+    if (last === 'mark') out.err = 'a mark goes between words, never last';
+    return out; }
+  function scModel(d) { if (d.__sc && d.__sc.t === d.text) return d.__sc.m; var m = scParse(d.text); try { Object.defineProperty(d, '__sc', { value: { t: d.text, m: m }, enumerable: false, configurable: true, writable: true }); } catch (e) {} return m; }
+  function scCut(M, i) { return M.g[i] > 0 || SC_COMMA.test(M.w[i]); }   /* a scoop ends after word i */
+  function scScoops(M) { var o = [], a = 0; for (var i = 0; i < M.w.length; i++) if (i === M.w.length - 1 || scCut(M, i)) { o.push([a, i]); a = i + 1; } return o; }
+  function scScoopOf(M, i) { var sc = scScoops(M); for (var k = 0; k < sc.length; k++) if (i >= sc[k][0] && i <= sc[k][1]) return sc[k]; return [i, i]; }
+  function scSay(M, a, b) { var w = M.w.slice(a, b + 1).join(' '); return w.replace(/^["'\u201C\u2018(]+/, '').replace(/[,;:.!?"'\u201D\u2019)]+$/, ''); }
+  function scEndName(w) { var c = (/[.!?]/.exec(w.replace(/["'\u201D\u2019)]+$/, '').slice(-1)) || ['.'])[0]; return c === '?' ? 'A question mark' : c === '!' ? 'An exclamation mark' : 'A period'; }
+  function scWant(M, s, i) { var m = M.g[i]; return m === 3 ? (s.g[i] === 2 ? 0 : s.g[i]) : m; }   /* the right mark for place i, keeping his choice at a (/) */
+  function scFind(d, s) {   /* the first problem from the start: {msg, gap} or {msg, words:[a, b]} or null */
+    var M = scModel(d), i;
+    for (i = 0; i < M.g.length; i++) { var m = M.g[i], b = s.g[i], w = M.w[i];
+      if (m === 2 && b !== 2) return { gap: i, msg: scEndName(w) + ' ends the sentence after "' + scSay(M, i, i) + '". ' + (b === 1 ? 'Make that pause a long stop (' + SC_LONG + ').' : 'Put a long stop (' + SC_LONG + ') there.') };
+      if (m !== 2 && b === 2) return { gap: i, msg: '"' + scSay(M, i, i) + '" does not end a sentence. A long stop (' + SC_LONG + ') goes only at . ! or ?' };
+      if (m === 1 && b === 0) { var A = scScoopOf(M, i)[0], Z = scScoopOf(M, i + 1)[1]; return { words: [A, Z], gap: i, msg: '"' + scSay(M, A, Z) + '" is two scoops. Find the pause between them.' }; }
+      if (m === 0 && b === 1 && !SC_COMMA.test(w)) { var P = scScoopOf(M, i); return { gap: i, msg: 'Your pause splits "' + scSay(M, P[0], P[1]) + '". Keep it together.' }; } }
+    var sc = scScoops(M);
+    for (i = 0; i < M.w.length; i++) if (M.st[i] && !s.st[i]) { var Q = [i, i]; while (Q[0] > 0 && !(M.g[Q[0] - 1] === 1 || M.g[Q[0] - 1] === 2)) Q[0]--; while (Q[1] < M.g.length && !(M.g[Q[1]] === 1 || M.g[Q[1]] === 2)) Q[1]++;   /* the part between two marks he must make: a (/) never narrows it to the answer */
+      return { words: Q, msg: 'Which word in "' + scSay(M, Q[0], Q[1]) + '" matters most? Tap it to make it strong.' }; }
+    for (var k = 0; k < sc.length; k++) { var n = 0; for (i = sc[k][0]; i <= sc[k][1]; i++) if (s.st[i]) n++;
+      if (n > 1) return { words: sc[k], msg: '"' + scSay(M, sc[k][0], sc[k][1]) + '" has ' + n + ' strong words. Keep just one.' }; }
+    var extra = []; for (i = 0; i < M.w.length; i++) if (s.st[i] && !M.st[i]) extra.push(i);
+    if (extra.length > 1) return { word: extra[extra.length - 1], words: [extra[extra.length - 1], extra[extra.length - 1]], msg: 'Too many strong words. "' + scSay(M, extra[extra.length - 1], extra[extra.length - 1]) + '" can be plain: tap it again.' };
+    return null; }
+  function scNext(d, s) {   /* the next control to fix, for the glow on a learn card: {a:'gap'|'word', k} */
+    var M = scModel(d), i; for (i = 0; i < M.g.length; i++) if (s.g[i] !== scWant(M, s, i) && !(M.g[i] === 0 && s.g[i] === 1 && SC_COMMA.test(M.w[i]))) return { a: 'gap', k: i };
+    for (i = 0; i < M.w.length; i++) if (M.st[i] !== !!s.st[i]) return { a: 'word', k: i }; return null; }
+  function scChunks(M, g, st) { var o = [], a = 0; for (var i = 0; i < M.w.length; i++) { var p = i < M.g.length ? (g[i] === 3 ? 0 : g[i] || 0) : 2;
+      if (p || i === M.w.length - 1) { var strong = false; for (var j = a; j <= i; j++) if (st[j]) strong = true; o.push({ a: a, b: i, p: p, strong: strong }); a = i + 1; } } return o; }
+  function scLight(a, b) { try { Array.prototype.forEach.call(document.querySelectorAll('.cksc-w'), function (el) { var i = +el.getAttribute('data-i'); el.classList.toggle('lit', i >= a && i <= b); }); } catch (e) {} }
+  function scStop() { SC.gen++; clearTimeout(SC.lt); clearTimeout(SC.safe); try { if (W.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} scLight(-1, -2); }
+  function scWatch() { clearInterval(SC.watch); SC.watch = setInterval(function () { if (document.querySelector('.cksc')) return; clearInterval(SC.watch); scStop(); }, 400); }   /* the screen is gone: the reader stops */
+  function scRefresh() { try { var b = document.querySelector('[data-obk="sctick"]'); if (b) b.click(); } catch (e) {} }
+  function scPlay(M, g, st, done) { scStop(); scWatch(); var gen = SC.gen, ch = scChunks(M, g, st), k = 0, has = false; try { has = !!(W.speechSynthesis && W.SpeechSynthesisUtterance); } catch (e) {}
+    var next = function () { if (gen !== SC.gen) return; if (!document.querySelector('.cksc')) { scStop(); return; } if (k >= ch.length) { scLight(-1, -2); if (done) done(); return; }
+      var c = ch[k++], once = false, n = c.b - c.a + 1;
+      var after = function () { if (once || gen !== SC.gen) return; once = true; clearTimeout(SC.safe); SC.lt = setTimeout(next, k >= ch.length ? 0 : c.p === 2 ? 850 : 380); };
+      scLight(c.a, c.b);
+      if (has) { try { var u = new SpeechSynthesisUtterance(M.w.slice(c.a, c.b + 1).join(' ')); u.rate = c.strong ? 0.78 : 0.88; u.pitch = c.strong ? 1.15 : 1; u.onend = after; u.onerror = after; speechSynthesis.speak(u); } catch (e) { has = false; } }
+      SC.safe = setTimeout(after, (has ? 1400 : 250) + n * (has ? 520 : 330)); };   /* no voice, or one that never says "finished": the scoops still light up in his rhythm */
+    next(); }
+  T.scoop = { check: true,
+    model: function (d) { return scModel(d); },   /* the parsed model: w (words), st (strong), g (marks: 0 none, 1 short, 2 long, 3 either way); for the tests */
+    err: function (d) {
+      if (typeof d.text !== 'string' || !d.text.trim()) return 'text must be the passage with its marks (" / ", " ' + SC_LONG + ' ", " ' + SC_OPT + ' ", *strong*)';
+      if (d.he || /[\u0590-\u05FF]/.test(d.text)) return 'text has Hebrew letters: the computer voice cannot read them';
+      if (/[^\x00-\x7F\u2018\u2019\u201C\u201D]/.test(d.text)) return 'text must be plain English letters (no accents, dashes or emoji): the reader says them wrong';
+      if (/\bbites?\b/i.test(S(d.text) + ' ' + S(d.q) + ' ' + S(d.say) + ' ' + S(isArr(d.how) ? d.how.join(' ') : d.how))) return 'never the word "bite" where a boy sees it';
+      var M = scParse(d.text); if (M.err) return M.err;
+      if (M.w.length < 3 || M.w.length > 40) return 'text must be 3 to 40 words';
+      if (M.w.some(function (w) { return w.length > 24; })) return 'a word is too long';
+      if (!SC_END.test(M.w[M.w.length - 1])) return 'text must end with . ! or ? (a whole sentence)';
+      for (var i = 0; i < M.g.length; i++) { var end = SC_END.test(M.w[i]);
+        if (end && M.g[i] !== 2) return 'a long stop (" ' + SC_LONG + ' ") must follow "' + M.w[i] + '": every . ! ? inside the text gets one';
+        if (!end && M.g[i] === 2) return 'a long stop (" ' + SC_LONG + ' ") goes only after . ! or ?, not after "' + M.w[i] + '"'; }
+      if (!M.g.some(function (x) { return x === 1 || x === 2; })) return 'mark at least one pause (" / ") or long stop (" ' + SC_LONG + ' "): there must be something to mark';
+      var sc = scScoops(M); for (var k = 0; k < sc.length; k++) { if (sc[k][1] - sc[k][0] + 1 > 8) return 'a scoop is 8 words or fewer: "' + M.w.slice(sc[k][0], sc[k][1] + 1).join(' ') + '"';
+        var n = 0; for (i = sc[k][0]; i <= sc[k][1]; i++) if (M.st[i]) n++; if (n > 1) return 'at most one *strong* word in a scoop'; }
+      if (M.st.filter(Boolean).length > 3) return 'at most 3 *strong* words';
+      return ''; },
+    init: function (d, c) { scStop(); var M = scModel(d), g = [], st = []; for (var i = 0; i < M.w.length; i++) { st.push(false); if (i < M.g.length) g.push(0); }
+      return { g: g, st: st, play: '', bad: null, badMsg: '', gd: !!(c && c.guided) }; },
+    say: function (d) { return scModel(d).st.some(Boolean) ? 'Tap between words to mark the pauses. Tap the strong word.' : 'Tap between words to mark the pauses.'; },
+    how: function (d) { return 'Put a long stop (' + SC_LONG + ') after each period. Put a short pause (/) between scoops. Never split a scoop.' + (scModel(d).st.some(Boolean) ? ' Tap the word that matters most.' : ''); },
+    label: function (d) { return 'Mark the reading: ' + scModel(d).w.slice(0, 4).join(' ') + ' ...'; },
+    view: function (d, s, c) { c = c || {}; var M = scModel(d), done = !!(s.over || s.ok), canSt = M.st.some(Boolean), nx = c.hint && !done ? scNext(d, s) : null, bad = done ? null : s.bad, h = '<div class="cksc' + (done ? ' lit' : '') + '">';
+      var key = '<span class="cksc-key" aria-label="How to mark: tap between two words for a short pause, tap again for a long stop' + (canSt ? ', tap a word to make it strong' : '') + '."><i>Key:</i><span><b class="cksc-k1">/</b> short pause</span><span><b class="cksc-k2">' + SC_LONG + '</b> long stop</span>' + (canSt ? '<span><b class="cksc-k3">word</b> strong</span>' : '') + '</span>';
+      h += '<div class="cksc-text" role="group" aria-label="The reading">';
+      for (var i = 0; i < M.w.length; i++) { var bw = bad && ((bad.words && i >= bad.words[0] && i <= bad.words[1]) || bad.word === i), pw = nx && nx.a === 'word' && nx.k === i;
+        h += '<span class="cksc-u">';
+        if (canSt) h += '<button type="button" class="cksc-w' + (s.st[i] ? ' on' : '') + (bw ? ' bad' : '') + (pw ? ' obk-pulse' : '') + '" data-obk="word" data-k="' + i + '" data-i="' + i + '" aria-pressed="' + !!s.st[i] + '"' + (done ? ' disabled' : '') + '>' + E(M.w[i]) + '</button>';
+        else h += '<span class="cksc-w plain' + (bw ? ' bad' : '') + '" data-i="' + i + '">' + E(M.w[i]) + '</span>';
+        if (i < M.g.length) { var v = s.g[i] || 0, bg = bad && bad.gap === i && !bad.words, pg = nx && nx.a === 'gap' && nx.k === i;
+          h += '<button type="button" class="cksc-g g' + v + (bg ? ' bad' : '') + (pg ? ' obk-pulse' : '') + '" data-obk="gap" data-k="' + i + '" aria-label="After ' + E(M.w[i]) + ': ' + ['no pause', 'short pause', 'long stop'][v] + '"' + (done ? ' disabled' : '') + '><span aria-hidden="true">' + (v === 1 ? '/' : v === 2 ? SC_LONG : '') + '</span></button>'; }
+        h += '</span>'; }
+      h += '</div>';
+      if (s.badMsg && !done) h += '<p class="cksc-why' + (s.msg ? ' dup' : '') + '" role="status">' + E(s.badMsg) + '</p>';
+      if (done && s.solved) h += '<p class="cksc-note">These are the reader\'s marks. Hear them, then hear yours.</p>';
+      var model = done || s.gd || s.misses > 0 || s.mis0;
+      h += '<div class="cksc-bar">' + key + '<button type="button" class="obk-btn' + (s.play === 'mine' ? '' : ' obk-pri') + '" data-obk="mine"' + (s.play === 'mine' ? ' aria-busy="true"' : '') + '>🔊 ' + (s.play === 'mine' ? 'Listening ...' : 'Hear it my way') + '</button>' +
+        (model ? '<button type="button" class="obk-btn" data-obk="model"' + (s.play === 'model' ? ' aria-busy="true"' : '') + '>🔊 ' + (s.play === 'model' ? 'Listening ...' : 'Hear the reader') + '</button>' : '') + '</div>';
+      return h + '</div><button type="button" class="cksc-tick" data-obk="sctick" hidden aria-hidden="true" tabindex="-1"></button>'; },
+    overTaps: ['mine', 'model', 'sctick'],   /* still work on the finished screen (src/OneBite.html kitTap) */
+    tap: function (d, s, a, k) { var M = scModel(d), i = +k;
+      if (a === 'sctick') return;
+      if (a === 'mine' || a === 'model') { if (a === 'model' && !(s.over || s.ok || s.gd || s.misses > 0 || s.mis0)) return;
+        var who = a; s.play = who; scPlay(M, a === 'mine' ? s.g : M.g.map(function (x) { return x === 3 ? 0 : x; }), a === 'mine' ? s.st : M.st, function () { if (s.play === who) s.play = ''; scRefresh(); }); return; }
+      if (s.over || s.ok) return;
+      if (a === 'gap') { if (!(i >= 0 && i < M.g.length)) return; scStop(); s.play = ''; s.g[i] = ((s.g[i] || 0) + 1) % 3; s.bad = null; s.badMsg = ''; return; }
+      if (a === 'word') { if (!(i >= 0 && i < M.w.length) || !M.st.some(Boolean)) return; scStop(); s.play = ''; s.st[i] = !s.st[i]; s.bad = null; s.badMsg = ''; return; } },
+    ready: function (d, s) { return s.g.some(function (x) { return x > 0; }) || s.st.some(Boolean); },
+    judge: function (d, s) { scStop(); s.play = ''; var f = scFind(d, s); if (!f) { s.bad = null; s.badMsg = ''; return { ok: true }; } s.bad = f; s.badMsg = f.msg; s.mis0 = 1; return { ok: false, msg: f.msg }; },
+    solve: function (d, s) { var M = scModel(d); scStop(); s.play = ''; s.g = M.g.map(function (x) { return x === 3 ? 0 : x; }); s.st = M.st.slice(); s.bad = null; s.badMsg = ''; },
+    mount: function (root, d, s) { if (!s.badMsg || s.over || !W.scrollBy) return; var go = function () { var k = root && root.querySelector && root.querySelector('.cksc'), el = k && k.querySelector('.bad'); if (!el || !el.isConnected) return;
+        var f = document.querySelector('.ob-foot'), lim = W.innerHeight - (f && f.offsetHeight < W.innerHeight / 2 ? f.offsetHeight : 0), r = el.getBoundingClientRect(), wy = k.querySelector('.cksc-why'), top = r.top, bot = r.bottom;
+        if (wy && W.getComputedStyle(wy).display !== 'none') { var wr = wy.getBoundingClientRect(); top = Math.min(top, wr.top); bot = Math.max(bot, wr.bottom); }   /* on a phone the reason sits under the words: both in view */
+        var up = 0; if (bot > lim - 8) up = bot - (lim - 8); if (top - up < 8) up = top - 8;
+        if (up > 4 || up < -4) W.scrollBy(0, Math.round(up)); };   /* after a miss the marked place and its reason are where he is looking, above the Check bar */
+      go(); setTimeout(go, 150); }
+  };
+  CSS += '.cksc{width:100%;max-width:1100px;margin:0 auto;display:grid;gap:10px}' +
+    '.cksc-key{margin:0 6px 0 0;display:inline-flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;font-weight:800;font-size:15px;color:#4B5B78}.cksc-key span{display:inline-flex;align-items:center;gap:6px}' +
+    '.cksc-key b{display:inline;font-size:19px;font-weight:900}.cksc-key i{font-style:normal;font-weight:900;color:#6B5A33}.cksc-k1{color:#2A55B0}.cksc-k2{color:#B4441C}.cksc-k3{color:#1F2A44;text-decoration:underline 3px #E0AE4F;text-underline-offset:3px}' +
+    '.cksc-text{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;row-gap:6px;padding:10px 12px;border-radius:16px;background:#FFFDF6;border:3px solid #F0D58A;font-weight:800;font-size:24px;line-height:1.2;color:#1F2A44}' +
+    '.cksc-u{display:inline-flex;align-items:center}' +
+    '.cksc-w{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:46px;min-width:46px;padding:0 4px;border-radius:8px;border-bottom:4px solid transparent;cursor:pointer;white-space:nowrap;transition:background .15s}' +
+    '.cksc-w.plain{cursor:default}.cksc-w:focus-visible,.cksc-g:focus-visible{outline:3px solid #E0AE4F;outline-offset:1px}' +
+    '.cksc-w.on{color:#9A3412;font-weight:900;border-bottom-color:#E0AE4F;background:#FFF1C9}.cksc-w.lit{background:#FFE08A}.cksc-w.bad,.cksc-g.bad{outline:3px dashed #D9534F;outline-offset:1px}' +
+    '.cksc-g{all:unset;box-sizing:border-box;flex:none;display:inline-grid;place-items:center;width:46px;min-width:46px;height:46px;margin:0 1px;border-radius:10px;cursor:pointer;font-weight:900;font-size:24px;line-height:1}' +
+    '.cksc-g.g0{border:2px dashed #E8DDC4}.cksc-g.g0 span{display:block;width:6px;height:6px;border-radius:50%;background:#B9AE95}.cksc-g.g0:hover{background:#F6F1E4}' +
+    '.cksc-g.g1{color:#2A55B0;background:#EAF1FF;border:2px solid #9DB7E8}.cksc-g.g2{color:#B4441C;background:#FFE7E0;border:2px solid #E8A08C;letter-spacing:-2px}' +
+    '.cksc-g[disabled],.cksc-w[disabled]{cursor:default}.cksc.lit .cksc-text{border-color:#3FA36B;background:#F2FBF5}.cksc.lit .cksc-g.g0{border-color:transparent}' +
+    '.cksc-why{margin:0;padding:6px 10px;border-radius:12px;background:#FFF3E8;border:2px solid #F0B27A;color:#8A3B12;font-weight:800;font-size:16px;text-align:center}.cksc-why.dup{display:none}' +
+    '.cksc-note{margin:0;text-align:center;font-weight:800;font-size:16px;color:#4B5B78}' +
+    '.cksc-bar{display:flex;flex-wrap:wrap;gap:8px 10px;justify-content:center;align-items:center}' +
+    '.ob-zones:has(.obk-scoop) > .ob-read .rp{max-width:min(100%,calc(18vh * 1.1));margin:0 auto}.ob-zones:has(.obk-scoop) > .ob-read .rp figcaption{font-size:13px;margin-top:2px}' +   /* the reading band stays small: on a Chromebook the marks and Check fit the screen, on a phone the passage comes sooner */
+    '@media (max-width:640px){.cksc{gap:8px}.cksc-text{font-size:20px;padding:6px 6px;row-gap:2px}.cksc-w{padding:0 2px}.cksc-g{font-size:21px;margin:0}.cksc-key{font-size:14px;gap:2px 10px}.cksc-why.dup{display:block}.cksc-bar .obk-btn{padding:6px 12px;font-size:17px}}';
+
+  /* sounds (HoS 2026-12-01: "sound effects literally everywhere"): the player already plays right and "not yet" when a tap ends an activity
+     ('ok', 'miss', 'bump'). Every other tap inside these kinds gets one soft library sound (TLK.sfx): a gentle "not yet" when the tap left
+     him a note to fix, a snap for a drop, a tick for keys and turns, a click for a pick. Listening and reading buttons stay silent. */
+  var SFX_QUIET = /^(hear|vsay|readme|mine|self|stop|raw|go|next)/, SFX_TICK = /^(key|dot|down|at|pt|turn|zoom|mv|vtick|lw)$/;
+  function ckaSfx(n) { try { return !!(W.TLK && W.TLK.sfx && W.TLK.sfx(n)); } catch (e) { return false; } }
+  Object.keys(T).forEach(function (k) { var t = T[k]; if (!t || typeof t.tap !== 'function' || t.tap.__sfx) return; var tap0 = t.tap;
+    t.tap = function (d, s, a, kk, drop) { var was = s && s.over, m0 = s && s.msg, r = tap0.apply(this, arguments);
+      try { if (!was && r == null && s && !s.over && !SFX_QUIET.test(String(a || ''))) {
+        if (s.msg && s.msg !== m0) ckaSfx('wrong'); else if (drop) ckaSfx('snap'); else if (a === 'rnd') ckaSfx('dice') || ckaSfx('select');
+        else if (a === 'open' || a === 'deal') ckaSfx('flip'); else if (a === 'clear' || a === 'rm' || a === 'back' || a === 'out') ckaSfx('pop');
+        else ckaSfx(SFX_TICK.test(String(a || '')) ? 'tick' : 'select'); } } catch (e) {}
+      return r; };
+    t.tap.__sfx = 1; });
   W.TLCORE = W.TLCORE || {}; W.TLCORE.acts = T;
   /* join the kit as soon as it exists (OneBiteKit.html loads right after the core files).
      Gap A6 (2026-11-26): the parts loader (Speed.js) HOLDS every timer a piece starts until all pieces have run, then replays a boy's

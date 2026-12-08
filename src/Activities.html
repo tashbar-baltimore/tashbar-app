@@ -180,7 +180,7 @@ vPlay=function(){ let h=_vp.apply(this,arguments); try{
   /* 7. STUCK PATH (v170): 3rd miss on an item shows the skill's memory-peg card (peg:{kind,show,say}, Kodesh Quest v7 shape); 5th miss offers "Talk to my Rebbe". */
   if(p.fb&&!p.fb.ok&&it.phase!=='check'){ const sk=(typeof BANK_ALL!=='undefined'&&BANK_ALL[it.skill||p.id])||{};
     if(p.tries>=3&&sk.peg&&(sk.peg.show||sk.peg.say)) after+=`<div class="akpeg" role="note"><b>🧠 Remember it this way${sk.peg.kind?' · '+E(sk.peg.kind):''}</b>${sk.peg.show?`<div class="ps">${E(sk.peg.show)}</div>`:''}${sk.peg.say?`<div>${E(sk.peg.say)}</div>`:''}</div>`;
-    if(p.tries>=5&&typeof window.tlTalkRebbe==='function') after+=`<div class="akstuck"><span>Still stuck? That's OK. Your rebbe or teacher can help.</span><button type="button" class="go" data-ak="rebbe">✉️ Talk to my Rebbe</button></div>`; }
+    if(p.tries>=5&&window.SHP&&window.SHK&&SHK.on()) after+=`<div class="akstuck"><span>Still stuck? That's OK. Your rebbe or teacher can help.</span><button type="button" class="go" data-ak="rebbe">✉️ Talk to my Rebbe</button></div>`; }
   if(p.fb&&p.fb.ok&&it.why&&/^(5-6|7-8)$/.test(band(it.skill||p.id))) after+=`<div class="akwhy" role="note"><b>✅ Correct! Why?</b>${E(it.why)}${it.chav||true?`<div class="chav">🗣️ ${E(it.chav||'Explain it to your chavrusa in your own words.')}</div>`:''}</div>`;
   if(before){ const q=h.indexOf('<div class="qrow">'); h=h.slice(0,q)+before+h.slice(q); return h.slice(0,cut+before.length)+after+h.slice(cut+before.length); }
   return h.slice(0,cut)+after+h.slice(cut);
@@ -199,11 +199,8 @@ function scrubText(t){ if(!t||!/[\u{1F300}-\u{1FAFF}☀-➿]/u.test(t)) return t
 window.tlScrub=scrubText;
 function scrubDom(root){ try{ if(!root) return; const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); let n, k=0; while((n=w.nextNode())&&k<4000){ k++; const v=n.nodeValue, x=scrubText(v); if(x!==v){ n.nodeValue=x; TL_AK.scrubbed=(TL_AK.scrubbed||0)+1; } } }catch(e){} }
 function scrubPlay(){ if(A.view!=='play') return; document.querySelectorAll('.play .qcard, .play .passage, .overlay .ocard').forEach(scrubDom); }
-/* keep a note the boy is writing (Talk to my Rebbe) when the lesson screen redraws behind it */
-document.addEventListener('input',e=>{ if(e.target&&e.target.id==='tr-text') TL_AK.trText=e.target.value; });
-function keepNote(){ const ta=document.getElementById('tr-text'); if(!ta){ TL_AK.trText=''; return; } if(!ta.value&&TL_AK.trText){ ta.value=TL_AK.trText; ta.dispatchEvent(new Event('input')); } }
-const _rd=render; render=function(){ const r=_rd.apply(this,arguments); try{ scrubPlay(); keepNote(); }catch(e){} return r; };
-try{ new MutationObserver(()=>{ if(A.view==='play'&&!TL_AK._mq){ TL_AK._mq=1; requestAnimationFrame(()=>{ TL_AK._mq=0; scrubPlay(); }); } }).observe(document.getElementById('app')||document.body,{childList:true,subtree:true,characterData:true}); }catch(e){}
+const _rd=render; render=function(){ const r=_rd.apply(this,arguments); try{ scrubPlay(); }catch(e){} return r; };
+try{ const fn=()=>{ if(A.view==='play'&&!TL_AK._mq){ TL_AK._mq=1; requestAnimationFrame(()=>{ TL_AK._mq=0; scrubPlay(); }); } }; if(window.TL_WATCH) TL_WATCH(fn); }catch(e){}   /* the one page watcher (SignOutBar.html) */
 /* ---------- taps ---------- */
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-ak]'); if(!b||!A.play||A.view!=='play') return; e.preventDefault(); e.stopPropagation();
   const p=A.play, it=p.items[p.i], s=S(), a=b.dataset.ak; if(p.fb&&(p.fb.ok||it.phase==='check')) return;
@@ -213,7 +210,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closes
   else if(a==='right'){ if(s.sel===null) return; const k=+b.dataset.k; Object.keys(s.link).forEach(l=>{ if(s.link[l]===k) delete s.link[l]; }); s.link[s.sel]=k; s.sel=null; }
   else if(a==='spot'){ const i=+b.dataset.i; if(s.on[i]) delete s.on[i]; else s.on[i]=1; }
   else if(a==='reset'){ p.ak=null; }
-  else if(a==='rebbe'){ try{ const nm=skillName(p.id); window.tlTalkRebbe(); setTimeout(()=>{ const ta=document.getElementById('tr-text'); if(ta&&!ta.value){ ta.value='I am stuck on a lesson: '+nm+'. Can you help me?'; TL_AK.trText=ta.value; ta.dispatchEvent(new Event('input')); } },80); }catch(x){} return; }
+  else if(a==='rebbe'){ try{ const nm=skillName(p.id); SHP.talk('I am stuck on a lesson: '+nm+'. Can you help me?');   /* the new Talk to my Rebbe page (the old box is deleted) */ }catch(x){} return; }
   else if(a==='check'){ let ans='';
     if(it.t==='sort') ans=it._items.slice().sort((x,y)=>x.i-y.i).map(x=>s.place[x.i]||'').join('|');
     if(it.t==='pairs') ans=it._left.slice().sort((x,y)=>x.k-y.k).map(x=>s.link[x.k]===undefined?'':s.link[x.k]).join('|');
@@ -547,7 +544,7 @@ function themeCss(){ if(document.getElementById('tb-th-css')) return; const s=do
 @keyframes tbwob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-1.5deg)}}
 @media (prefers-reduced-motion:reduce){#tchb .pick button{animation:none}}`; document.head.appendChild(s); }
 /* sounds (small, made here; respect the sound switch) */
-let ACX=null; function fx(k){ try{ if(!soundOn()) return; ACX=ACX||new (window.AudioContext||window.webkitAudioContext)(); const c=ACX, t=c.currentTime;
+let ACX=null; function fx(k){ try{ if(!soundOn()) return; if(window.TLK&&TLK.sfx&&TLK.sfx({pop:'pop',ding:'right',boing:'wrong',tada:'done',drum:'thunk',flip:'flip'}[k]||k)) return; if(k==='flip') k='pop'; ACX=ACX||new (window.AudioContext||window.webkitAudioContext)(); const c=ACX, t=c.currentTime;
  const T=(f,w,d,v,ty)=>{ const o=c.createOscillator(), g=c.createGain(); o.type=ty||'sine'; o.frequency.setValueAtTime(f,t+w); g.gain.setValueAtTime(0,t+w); g.gain.linearRampToValueAtTime(v,t+w+.01); g.gain.exponentialRampToValueAtTime(.0008,t+w+d); o.connect(g); g.connect(c.destination); o.start(t+w); o.stop(t+w+d+.05); return o; };
  if(k==='pop') T(900,0,.08,.04,'triangle'); else if(k==='ding'){ T(1047,0,.3,.08); T(1568,.09,.4,.07); } else if(k==='boing'){ const o=T(300,0,.35,.08,'square'); o.frequency.exponentialRampToValueAtTime(120,t+.3); } else if(k==='tada'){ [523,659,784,1047].forEach((f,i)=>T(f,i*.08,.35,.07,'triangle')); } else if(k==='drum'){ T(110,0,.15,.2,'sine'); T(90,.12,.15,.2,'sine'); T(2400,.28,.25,.04,'square'); } }catch(e){} }
 /* the teacher: a friendly drawn rebbe-teacher (kippah, glasses, white shirt, dark vest); no real person */
@@ -924,7 +921,7 @@ function speedScene(s,W){ let j=0, got=0;
   const it=s.items[j]; W.innerHTML=''; const list=[{html:`<span class="lab big2">⚡ LIGHTNING ROUND ${j+1}/${s.items.length}</span>`,say:j?PICK(['Next!','Go!','Quick!','Another!']):PICK(['Lightning round! Answer fast!','Speed round! Three quick ones. Go!','Lightning round! How fast are you?'])},L(it.q,'q')];
   if(it.pic) list.push({html:`<div class="pic ln">${E(it.pic)}</div>`,say:''});
   write(list,()=>{ if(!TB.el||TB.S[TB.i]!==s) return; W.insertAdjacentHTML('beforeend',`<div class="spbar"><i></i></div><div class="opts speed">${it.o.map(x=>`<button type="button" data-tbq="${E(x)}">${E(x)}</button>`).join('')}</div>`);
-   let done=false; const fin=v=>{ if(done) return; done=true; clearTimeout(TB.mt); const ok=v===it.a; if(ok){ got++; fx('ding'); } else fx('boing');
+   let done=false; const fin=v=>{ if(done) return; done=true; clearTimeout(TB.mt); const ok=v===it.a; if(v==null) try{ if(window.TLK&&TLK.sfx) TLK.sfx('bell'); }catch(e){} if(ok){ got++; fx('ding'); } else fx('boing');
     W.querySelectorAll('[data-tbq]').forEach(b=>{ b.disabled=true; if(b.dataset.tbq===it.a) b.classList.add('ok'); else if(b.dataset.tbq===v) b.classList.add('no'); });
     W.insertAdjacentHTML('beforeend',`<div class="ln on ${ok?'good':'warm'}">${ok?E(say1('yes')):(v==null?'⏰ Time! ':'')+'The answer: '+E(it.a)}</div>`); j++; TB.mt=setTimeout(one,ok?900:1700); };
    TB.spd=fin; TB.mt=setTimeout(()=>fin(null),9000); }); };
@@ -1219,7 +1216,7 @@ function trickS(){ const d=Q.d, s=stage(), ex=d.ex; const st=(ex&&ex.steps||[]).
  (ex?`<div class="tq-sub" style="margin-top:4px">👀 Watch it work. Tap each card:</div>${picHTML(ex)}<div class="tq-q" style="font-size:23px">${T(ex.q)}</div><div class="tq-steps">${st.map((t,i)=>`<button type="button" class="tq-card tq-shut" data-qf="${i}" ${i?'disabled':''}><span class="tq-n">${i+1}</span><span>${i?'🔒 Tap the card above first':'👆 Tap to see step 1'}</span></button>`).join('')}</div><div class="tq-fa"></div>`:'')+
  `<div class="tq-row"><button type="button" class="tq-go" data-qh="next" ${ex&&st.length?'style="visibility:hidden"':''}>${Q.S.length>3?'Game time! ▶':'Next ▶'}</button></div>`;
  Q.say=d.rule; qsay(d.rule);
- Q.flip=(i,b)=>{ b.classList.remove('tq-shut'); b.classList.add('tq-open'); b.disabled=true; b.innerHTML=`<span class="tq-n">${i+1}</span><span>${T(st[i])}</span>`; sfx('pop'); qsay(st[i]);
+ Q.flip=(i,b)=>{ b.classList.remove('tq-shut'); b.classList.add('tq-open'); b.disabled=true; b.innerHTML=`<span class="tq-n">${i+1}</span><span>${T(st[i])}</span>`; sfx('flip'); qsay(st[i]);
   const nx=s.querySelector(`[data-qf="${i+1}"]`); if(nx){ nx.disabled=false; nx.querySelector('span:last-child').textContent='👆 Tap to see step '+(i+2); nx.focus(); }
   else { const fa=s.querySelector('.tq-fa'); if(ex.a) fa.innerHTML=`<div class="tq-ans">✅ ${D(ex.a)}</div>`; const g=s.querySelector('[data-qh="next"]'); g.style.visibility='visible'; g.focus(); } };
  if(!ex||!st.length){ const g=s.querySelector('[data-qh="next"]'); if(g) g.focus(); } }
@@ -1239,8 +1236,9 @@ const GAME={
  light(){ const P=SHUF(Q.d.pool).slice(0,5), s=stage(); let r=0, got=0, fire=0;
   const R=P.map(it=>{ const OO=OPT(it), right=OO.right, wrongs=OO.o.filter(x=>x!==right); const show=Math.random()<.5||!wrongs.length; return {it,cand:show?right:rnd(wrongs),truth:show}; });
   const draw=()=>{ const x=R[r]; s.innerHTML=gameHead('light',`Round ${r+1} of ${R.length}. Is this the right answer? Be quick!`)+`<div class="tq-clock" style="--t:6s"><b></b></div>${picHTML(x.it)}<div class="tq-q" style="font-size:23px">${T(x.it.q)}</div><div class="tq-rule" style="font-size:24px">${D(x.cand)}</div><div class="tq-big2"><button type="button" class="tq-yes" data-ql="1">✔ YES</button><button type="button" class="tq-nope" data-ql="0">✘ NO</button></div><div class="tq-row"><span class="tq-fire">${fire>1?'🔥 x'+fire:''}</span><span class="tq-score">⭐ ${got}</span></div>`;
+   try{ if(window.TLK&&!(window.speechSynthesis&&speechSynthesis.speaking)){ if(r===0&&TLK.readyGo) TLK.readyGo(); else if(r===R.length-1&&TLK.sfx) TLK.sfx('finalRound'); } }catch(e){}
    const my=Q.tok; Q.tm=setTimeout(()=>{ if(Q.tok===my&&Q.el) Q.lt(null); },6000); };
-  Q.lt=(v)=>{ clearTimeout(Q.tm); const x=R[r]; const ok=v!=null&&((v==='1')===x.truth); if(ok){ got++; fire++; sfx('ding'); } else { fire=0; sfx('boing'); }
+  Q.lt=(v)=>{ clearTimeout(Q.tm); const x=R[r]; const ok=v!=null&&((v==='1')===x.truth); if(v==null) try{ if(window.TLK&&TLK.sfx) TLK.sfx('bell'); }catch(e){} if(ok){ got++; fire++; sfx('ding'); } else { fire=0; sfx('boing'); }
    const fb=document.createElement('div'); fb.className=ok?'tq-boom':'tq-miss'; fb.style.fontSize='26px'; fb.innerHTML=ok?'✔ Right!':(v==null?'⏰ Too slow! ':'✘ Oops! ')+`Answer: ${D(OPT(x.it).right)}`; s.querySelectorAll('[data-ql]').forEach(b=>b.disabled=true); const cl=s.querySelector('.tq-clock'); if(cl) cl.remove(); s.querySelector('.tq-big2').after(fb);
    const my=++Q.tok; setTimeout(()=>{ if(Q.tok!==my||!Q.el) return; r++; if(r<R.length) draw(); else { Q.score+=got; s.innerHTML=gameHead('light')+`<div class="tq-boom">${got}/${R.length} ${got===R.length?'PERFECT! 🔥':got>=3?'Sharp! ⚡':'Good warm-up!'}</div>`+doneRow(''); sfx('tada'); s.querySelector('[data-qh="next"]').focus(); } },ok?900:1800); };
   draw(); },
@@ -1261,7 +1259,8 @@ const GAME={
    else { sfx('boing'); b.classList.add('tq-no'); b.disabled=true; } }; },
  clock(){ const P=SHUF(Q.d.pool).slice(0,3), s=stage(); let r=0, got=0;
   const draw=()=>{ const it=P[r], OO=OPT(it), right=OO.right, o=OO.o; s.innerHTML=gameHead('clock',`Question ${r+1} of ${P.length}. Answer before the bar runs out!`)+`<div class="tq-clock" style="--t:12s"><b></b></div>${picHTML(it)}<div class="tq-q" style="font-size:23px">${T(it.q)}</div>${opsHTML(o,'data-qk')}<div class="tq-row"><span class="tq-score">⭐ ${got}</span></div>`;
-   Q.ck=(i,b)=>{ clearTimeout(Q.tm); const ok=i!=null&&o[i]===right; if(ok){ got++; sfx('ding'); } else sfx('boing'); s.querySelectorAll('[data-qk]').forEach((x,k)=>{ x.disabled=true; if(o[k]===right) x.classList.add('tq-ok'); else if(x===b) x.classList.add('tq-no'); else x.classList.add('tq-dim'); }); const cl=s.querySelector('.tq-clock'); if(cl) cl.remove();
+   try{ if(window.TLK&&!(window.speechSynthesis&&speechSynthesis.speaking)){ if(r===0&&TLK.readyGo) TLK.readyGo(); else if(r===P.length-1&&TLK.sfx) TLK.sfx('finalRound'); } }catch(e){}
+   Q.ck=(i,b)=>{ clearTimeout(Q.tm); const ok=i!=null&&o[i]===right; if(i==null) try{ if(window.TLK&&TLK.sfx){ TLK.sfx('bell'); setTimeout(()=>{ try{ TLK.sfx('timeOver'); }catch(e){} },450); } }catch(e){} if(ok){ got++; sfx('ding'); } else sfx('boing'); s.querySelectorAll('[data-qk]').forEach((x,k)=>{ x.disabled=true; if(o[k]===right) x.classList.add('tq-ok'); else if(x===b) x.classList.add('tq-no'); else x.classList.add('tq-dim'); }); const cl=s.querySelector('.tq-clock'); if(cl) cl.remove();
     const my=++Q.tok; setTimeout(()=>{ if(Q.tok!==my||!Q.el) return; r++; if(r<P.length) draw(); else { Q.score+=got; s.innerHTML=gameHead('clock')+`<div class="tq-boom">${got}/${P.length} ${got===P.length?'Lightning fast! ⚡':'Nice work!'}</div>`+doneRow(''); sfx('tada'); s.querySelector('[data-qh="next"]').focus(); } },ok?900:1700); };
    const my=Q.tok; Q.tm=setTimeout(()=>{ if(Q.tok===my&&Q.el) Q.ck(null,null); },12000); };
   draw(); },

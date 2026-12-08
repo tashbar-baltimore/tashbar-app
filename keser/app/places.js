@@ -25,13 +25,16 @@ export function gematriaCard() {
       x.fillStyle = '#F6E3B0'; x.font = '700 30px system-ui,sans-serif'; x.fillText(String(v), cx, cy + 50); });
     return c.toDataURL('image/png'); } catch (e) { return '/pics/keser-logo-mark.webp'; }
 }
+/* M. Heinemann 2026-12-01: her Rashi Script Lab as its own place, רש״י, next to חומש: Keser gold, her picture (picture order 9: a carved
+   shtender with an open scroll, a lamp and a quill); it opens her Rashi Lab (rashi/). No girl stands beside it (the four uniform pictures are in use). */
 export const PLACES = [
   { id: 'kodesh',   name: 'חומש', lang: 'he', label: 'Chumash', color: '#6E1428', hex: 0x8e1f35, note: 0, house: 'Keser Torah', girl: '/pics/keser-cast-ayelet-uniform.webp', portrait: true, art: '/pics/keser-place-chumash.webp', lab: 'hub', labName: 'Chumash Lab' },
+  { id: 'rashi',    name: 'רש״י', lang: 'he', label: 'Rashi', color: '#8A6420', hex: 0xd4aa50, note: 2, house: '', girl: null, art: '/pics/keser-place-rashi.webp', lab: 'rashi', labName: 'Rashi Lab' },
   { id: 'yedios',   name: 'ידיעות כלליות', lang: 'he', label: 'Yedios Klalios', color: '#1E3F8F', hex: 0x2f5fd0, note: 4, house: 'Keser Malchus', girl: '/pics/keser-cast-rivky-uniform.webp', portrait: true, art: '/pics/keser-place-yomtov.webp', lab: null, labName: 'Coming soon' },
   { id: 'gematria', name: 'גימטריא', lang: 'he', label: 'Gematria', color: '#4B2A85', hex: 0x7a44aa, note: 9, house: '', girl: '/pics/keser-cast-shira-uniform.webp', portrait: true, art: '/pics/keser-place-gematria.webp', lab: 'gematria', labName: 'Gematria Lab' },
   { id: 'timeline', name: 'Timeline', color: '#155E3C', hex: 0x1f8f5c, note: 7, house: 'Keser Kehuna', girl: '/pics/keser-cast-malka-uniform.webp', portrait: true, art: '/pics/keser-place-timeline-path.webp', lab: 'tl', labName: 'Which came first?' },
 ];
-export const DEMO = { kodesh: 0.85, yedios: 0, timeline: 0, gematria: 0 };
+export const DEMO = { kodesh: 0.85, rashi: 0, yedios: 0, timeline: 0, gematria: 0 };
 PLACES.forEach(p => { if (p.id === 'gematria' && !p.art) p.art = gematriaCard(); });
 export function readProgress(search, store) {
   let raw = {};

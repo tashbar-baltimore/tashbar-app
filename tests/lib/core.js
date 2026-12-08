@@ -140,8 +140,30 @@ async function page(pg, rep) {
       if (!o.askRes.proof || !o.askRes.proof.right || o.askRes.proof.tries !== 2) fail(at + 'the proof result must say right after 2 tries (' + JSON.stringify(o.askRes.proof) + ')');
       if (!/b-K1/.test(o.k1) || !o.k1home) fail(at + 'a K boy gets the big K1 type and the K-3 Home button (' + o.k1 + ')');
     }
+    /* a real book (HoS 2026-12-01: "as close to real reading as can get"): every screen page of a long chapter fits without scrolling, every sentence shows once, in order, and the page turning over is a dead copy */
+    for (const vp of [{ width: 1366, height: 768 }, { width: 390, height: 844 }]) {
+      await pg.setViewportSize(vp);
+      const bk = await pg.evaluate(async () => {
+        const Q = s => document.querySelector(s), out = { seen: [], over: [], live: 0, pages: 0 }, wait = ms => new Promise(r => setTimeout(r, ms));
+        if (!A.st) A.st = loadStudent({ id: 'TEST-01', name: 'Test Kid' });
+        const pr = TLCORE.reader.open('C45.B5.08', { grade: 5, page: 0 }); for (let i = 0; i < 100 && !Q('#crd .crd-cover'); i++) await wait(30);
+        if (!Q('#crd .crd-cover')) return { err: 'no cover' };
+        Q('#crd [data-crd=start]').click(); await wait(40); out.live = Math.max(out.live, document.querySelectorAll('#crd .crd-flip .crd-s, #crd .crd-flip [data-crd], #crd .crd-flip [data-crds]').length); await wait(700);
+        for (let k = 0; k < 80 && TLCORE.reader.state() && TLCORE.reader.state().view === 'page'; k++) {
+          const m = Q('#crd .crd-main'); out.pages++; if (m.scrollHeight > m.clientHeight + 1) out.over.push(out.pages + ': ' + (m.scrollHeight - m.clientHeight) + 'px');
+          document.querySelectorAll('#crd .crd-main > .crd-page .crd-s').forEach(x => out.seen.push(+x.getAttribute('data-crds')));
+          Q('#crd [data-crd=next]').click(); await wait(40); out.live = Math.max(out.live, document.querySelectorAll('#crd .crd-flip .crd-s, #crd .crd-flip [data-crd], #crd .crd-flip [data-crds]').length); await wait(650); }
+        TLCORE.reader.close(); await pr; try { out.total = TLCORE.textSentences(await TLCORE.text('C45.B5.08')).length; } catch (e) { out.total = -1; } return out; });
+      const at = vp.width + 'px: ';
+      if (bk.err) { fail(at + 'the Reader did not open Chapter 8 of Shabbos at the Lighthouse (' + bk.err + ')'); continue; }
+      const inOrder = bk.seen.every((x, i) => x === i) && bk.seen.length === bk.total;
+      if (!inOrder || !bk.seen.length) fail(at + 'every sentence of a long chapter must show once, in order, across its screen pages (got ' + bk.seen.length + ' of ' + bk.total + ' sentences, all once and in order: ' + inOrder + ')');
+      if (bk.over.length) fail(at + 'a screen page of a long chapter must fit without scrolling: ' + bk.over.join(', '));
+      if (bk.live) fail(at + 'the page turning over must be a dead copy (no live sentence, button or proof spot in it): found ' + bk.live);
+      if (bk.pages < 6) fail(at + 'Chapter 8 must be cut into screen pages (got ' + bk.pages + ')');
+    }
     await pg.setViewportSize({ width: 1366, height: 768 });
-    if (!fails.length) oks.push('Reader: cover, pages, tap a word for its meaning, Back from Grade 3, chapter done and kept, tap the sentence that proves it (miss names the step, no early answer), K-1 band; button system only, no sideways scroll at 1366 and 390');
+    if (!fails.length) oks.push('Reader: cover, pages that fit the screen (a long chapter: every sentence once, in order, nothing scrolls, the turning page is a dead copy), tap a word for its meaning, Back from Grade 3, chapter done and kept, tap the sentence that proves it (miss names the step, no early answer), K-1 band; button system only, no sideways scroll at 1366 and 390');
   }
   try { const k1 = await require('./corek1.js')(pg); k1.fails.forEach(f => fails.push(f)); k1.oks.forEach(o => oks.push(o)); } catch (e) { fail('K-1 games crashed: ' + String(e).slice(0, 200)); }
   try { const ks = await require('./corestory.js')(pg); ks.fails.forEach(f => fails.push(f)); ks.oks.forEach(o => oks.push(o)); } catch (e) { fail('K-1 listen-along story test crashed: ' + String(e).slice(0, 200)); }   /* job F helper: the story piece (CoreK1.html) and CoreDataFH3 */
@@ -152,6 +174,7 @@ async function page(pg, rep) {
   try { for (const [w, h] of [[360, 740], [390, 844], [1366, 768]]) { await pg.setViewportSize({ width: w, height: h }); const ba = await require('./balance.js')(pg); ba.fails.forEach(f => fails.push((w < 600 ? w + 'px: ' : '') + f)); if (w > 600) ba.oks.forEach(o => oks.push(o)); } } catch (e) { fail('balance crashed: ' + String(e).slice(0, 200)); }   /* KIT-WISHLIST line 12, kit-2 */
   try { for (const [w, h] of [[360, 740], [390, 844], [1366, 768]]) { await pg.setViewportSize({ width: w, height: h }); const ln = await require('./lines.js')(pg); ln.fails.forEach(f => fails.push((w < 600 ? w + 'px: ' : '') + f)); if (w > 600) ln.oks.forEach(o => oks.push(o)); } } catch (e) { fail('lines crashed: ' + String(e).slice(0, 200)); }   /* KIT-WISHLIST line 18, kit-2 */
   try { for (const [w, h] of [[360, 740], [390, 844], [1366, 768]]) { await pg.setViewportSize({ width: w, height: h }); const sh = await require('./share.js')(pg); sh.fails.forEach(f => fails.push((w < 600 ? w + 'px: ' : '') + f)); if (w > 600) sh.oks.forEach(o => oks.push(o)); } } catch (e) { fail('share crashed: ' + String(e).slice(0, 200)); }   /* KIT-WISHLIST line 25, kit-4 */
+  try { for (const [w, h] of [[360, 740], [390, 844], [1366, 768]]) { await pg.setViewportSize({ width: w, height: h }); const sc = await require('./scoop.js')(pg); sc.fails.forEach(f => fails.push((w < 600 ? w + 'px: ' : '') + f)); if (w > 600) sc.oks.forEach(o => oks.push(o)); } } catch (e) { fail('scoop crashed: ' + String(e).slice(0, 200)); }   /* KIT-WISHLIST line 36, kit-1 */
   try { for (const [w, h] of [[360, 740], [390, 844], [1366, 768]]) { await pg.setViewportSize({ width: w, height: h }); const ma = await require('./mapatlantic.js')(pg); ma.fails.forEach(f => fails.push((w < 600 ? w + 'px: ' : '') + f)); if (w > 600) ma.oks.forEach(o => oks.push(o)); } } catch (e) { fail('map atlantic crashed: ' + String(e).slice(0, 200)); }   /* KIT-WISHLIST line 28, kit-4 */
   await pg.setViewportSize({ width: 390, height: 844 });
   try { const ca = await require('./coreacts.js')(pg); ca.fails.forEach(f => fails.push('390px: ' + f)); } catch (e) { fail('new activity kinds (390 px) crashed: ' + String(e).slice(0, 200)); }
@@ -192,8 +215,12 @@ async function page(pg, rep) {
   try { const rk = await require('./corereadkinds.js')(pg); rk.fails.forEach(f => fails.push(f)); rk.oks.forEach(o => oks.push(o)); } catch (e) { fail('read and proof kinds crashed: ' + String(e).slice(0, 200)); }
   try { const sm = await require('./showmefirst.js')(pg); sm.fails.forEach(f => fails.push(f)); sm.oks.forEach(o => oks.push(o)); } catch (e) { fail('Show me first crashed: ' + String(e).slice(0, 200)); }
   try { const cs = await require('./calmshow.js')(pg); cs.fails.forEach(f => fails.push(f)); cs.oks.forEach(o => oks.push(o)); } catch (e) { fail('Calm celebrations crashed: ' + String(e).slice(0, 200)); }
+  try { const cc = await require('./calmcoins.js')(pg); cc.fails.forEach(f => fails.push(f)); cc.oks.forEach(o => oks.push(o)); } catch (e) { fail('Coins off the lesson crashed: ' + String(e).slice(0, 200)); }   /* HoS 2026-12-01 */
+  try { const qm = await require('./quietmode.js')(pg); qm.fails.forEach(f => fails.push(f)); qm.oks.forEach(o => oks.push(o)); } catch (e) { fail('Quiet mode crashed: ' + String(e).slice(0, 200)); }   /* issue #469 */
+  try { const bo = await require('./bonustests.js').page(pg); bo.fails.forEach(f => fails.push(f)); bo.oks.forEach(o => oks.push(o)); } catch (e) { fail('Bonus offer crashed: ' + String(e).slice(0, 200)); }   /* HoS 2026-12-01: the bonus offer after a lesson (src/BonusOffer.html) */
   try { const hf = await require('./howfold.js')(pg); hf.fails.forEach(f => fails.push(f)); hf.oks.forEach(o => oks.push(o)); } catch (e) { fail('Phone How to do it fold crashed: ' + String(e).slice(0, 200)); }
   try { const sz = pg.viewportSize(); for (const [w, h] of [[390, 844], [1366, 768]]) { await pg.setViewportSize({ width: w, height: h }); const gl = await require('./scene3dglobe.js')(pg); gl.fails.forEach(f => fails.push((w < 600 ? '390px: ' : '') + f)); if (w > 600) gl.oks.forEach(o => oks.push(o)); } if (sz) await pg.setViewportSize(sz); } catch (e) { fail('scene3d globe crashed: ' + String(e).slice(0, 200)); }   /* KIT-WISHLIST line 29, kit-2 */
+  try { const ef = await require('./effects.js')(pg); ef.fails.forEach(f => fails.push(f)); ef.oks.forEach(o => oks.push(o)); } catch (e) { fail('Effects switch crashed: ' + String(e).slice(0, 200)); }   /* HoS 2026-12-01 */
   if (!fails.length) oks.push('core skills (page): ' + got.mine.length + ' core lesson(s) loaded, no clash' + (notYet.length ? '; listed, no lesson yet (hidden from boys): ' + notYet.length : ''));
   return { fails, oks };
 }

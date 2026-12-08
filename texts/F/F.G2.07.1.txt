@@ -1,0 +1,27 @@
+id: F.G2.07.1
+title: The Big Invite
+grade: 2
+kind: chapter
+book: The Backyard Campout
+chapter: 1
+topic: Shmuli in Grade 2
+source: original
+pic: g2-camp-cover.webp
+---
+[pic: g2-camp-c1p1.webp]
+On Sunday, Dov came over with a big smile. "I have a plan for you," he said. "A campout in my backyard!"
+===
+[pic: g2-camp-c1p2.webp]
+"A real campout?" said Shmuli. "With a tent?" "Yes," said Dov. "And we will get up to see the sunrise!"
+===
+[pic: g2-camp-c1p3.webp]
+Shmuli ran inside to pack. He got his flashlight and his sleeping bag. Eli got his blanket. "Can I come too?" he asked.
+===
+[pic: g2-camp-c1p4.webp]
+"Yes," said Dov. "Bring Hop!" Abba gave them a box of homemade cupcakes. "For the campsite," he said with a wink.
+--- words
+campout: a night of sleeping in a tent outside
+sunrise: the time in the morning when the sun comes up
+campsite: the place where you set up your tent
+homemade: made at home, not bought in a store
+flashlight: a small lamp you hold in your hand

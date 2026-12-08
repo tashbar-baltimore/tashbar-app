@@ -56,7 +56,7 @@
      writemake    outside writing and language units (WRIT., LANG.), "write" does not count as real making: 2 other real making screens are needed
    and, across its set:
      realpic      the opening (hook) shows a real picture from the art library (an m with a file, or a TL_PIC_MAP entry for the lesson), or
-                  the lesson is named in docs/art-orders/QUEUE.md (the picture is ordered); an emoji alone is not a picture
+                  the lesson is named in a docs/art-orders/*.md order file (the picture is ordered); an emoji alone is not a picture
      wordy        a text block a boy reads (the hook, a learn card, a Try it reading panel) longer than his grade allows: K-1 12 words,
                   Grades 2-3 20, 4-5 30, 6-8 40 (HoS 2026-11-30: "exceedingly simple for kids to understand and beautiful to look at")
      short        a sentence in those blocks longer than K-1 6 words, Grades 2-3 8 words (4-8 keep the 10-word limit)
@@ -72,7 +72,7 @@
      slotcap      at most 2 "put a card in a slot" screens (R2_SLOT: organizer, storymap, sort, match, tiles, order, cloze, evidence,
                   findall, parts) in the whole lesson (learn and Try it)
      panel        every Try it reading panel holds real content: a story or question of 8+ words, or a picture model (m)
-     realpic      (tightened) the real picture must be on the OPENING: the hook's m with a file, or TL_PIC_MAP 'ID|*', or an order in QUEUE.md
+     realpic      (tightened) the real picture must be on the OPENING: the hook's m with a file, or TL_PIC_MAP 'ID|*', or an order in docs/art-orders/*.md
    VERSION 4.7 (HoS 2026-12-01: "the old repetition, fall into the same easy habit ... must be fixed"). Round 2 lessons are ALSO checked by:
      shortedit    an edit with 1-2 fixes is not a big moment: a lesson whose only big Try it is such a short edit fails
      flow         (KIT-WISHLIST 31) a lesson's flow (the order of its steps, master prompt A4c) is a recipe name or a list of steps that starts
@@ -83,10 +83,12 @@
                   an activity kind that is already in more than a third of all Round 2 lessons (write is free in WRIT. and LANG. units,
                   where writing is the skill), a guess-button opening while more than a third of all openings have buttons, or a
                   "Who's right?" card while more than a quarter of all lessons have one. The shares are counted every run, so a kind comes
-                  back once it is used less. Lessons already live are excused (they are counted, never blamed).
+                  back once it is used less. Lessons already live are excused (they are counted, never blamed): a lesson whose kinds, opening
+                  buttons and Who's right? are the same as on main is never blamed for it, even when main's shares moved while the test ran.
    These rules began on 2026-11-30. Round 2 lessons already live then that broke them are listed once in tests/quality-v43-before.json:
    a lesson there is excused only from the rules listed for it; that list may only shrink (fix a lesson, take it off). Never add to it.
-   Lessons keep going live while a test runs, so the gate ALSO loads what is live on main right now (liveV43) and excuses a lesson from a 4.3
+   Lessons keep going live while a test runs, so the gate ALSO loads main (liveV43; on GitHub, the main this pull request was merged onto when
+   its test began, so the two sides differ only by this pull request) and excuses a lesson from a 4.3
    rule it already breaks there: a pull request is blamed only for what it adds or changes. The list is the fallback when main cannot be read.
    SCREEN LAYOUT (HoS 2026-11-29: "every time I look at a page, I'm not going to wonder, what do they want from me here?"; DESIGN.md,
    "Screen layout"). Round 2 lessons are ALSO checked by:
@@ -121,7 +123,12 @@ async function liveV43(scan, v5) {
   let br = null;
   try {
     const shallow = String(cp.execSync('git rev-parse --is-shallow-repository', { cwd: R })).trim() === 'true';   /* never make a full clone shallow */
-    cp.execSync('git fetch -q ' + (shallow ? '--depth=1 ' : '') + 'origin main', { cwd: R, stdio: 'ignore', timeout: 120000 });
+    /* on GitHub a pull request is tested as a merge commit whose first parent is main as it was when the test began: compare with THAT main,
+       not with main a half hour later (lessons that went live meanwhile were blamed for rules this pull request never touched) */
+    let base = 'main';
+    try { const ps = [...String(cp.execSync('git cat-file -p HEAD', { cwd: R })).matchAll(/^parent ([0-9a-f]{40})$/mg)].map(m => m[1]); if (process.env.GITHUB_ACTIONS && ps.length === 2) base = ps[0]; } catch (e) {}
+    try { cp.execSync('git fetch -q ' + (shallow ? '--depth=1 ' : '') + 'origin ' + base, { cwd: R, stdio: 'ignore', timeout: 120000 }); }
+    catch (e) { cp.execSync('git fetch -q ' + (shallow ? '--depth=1 ' : '') + 'origin main', { cwd: R, stdio: 'ignore', timeout: 120000 }); }
     cp.execSync('git worktree add -q --detach ' + JSON.stringify(wt) + ' FETCH_HEAD', { cwd: R, stdio: 'ignore' });
     try { fs.symlinkSync(path.join(R, 'node_modules'), path.join(wt, 'node_modules')); } catch (e) {}
     const { chromium } = require('playwright'), B = require(path.join(wt, 'tests/lib/build.js')), FAKE = require(path.join(wt, 'tools/audit/fake.js'));
@@ -131,7 +138,8 @@ async function liveV43(scan, v5) {
     await p.goto('http://app.test/');
     await p.waitForFunction(() => window.TLT && typeof BANK_ALL !== 'undefined' && Object.keys(BANK_ALL).length > 500, null, { timeout: 180000 });
     await p.waitForTimeout(8000);
-    return (await p.evaluate(scan, v5)).res;
+    const res = (await p.evaluate(scan, v5)).res; res.__sig = await p.evaluate(() => { const o = {}; Object.keys(window.ONE_BITE || {}).forEach(id => { try { const b = ONE_BITE[id], ty = x => x && x.type; o[id] = JSON.stringify([[...new Set((b.learn || []).filter(c => c && c.act).map(c => c.act.type).concat((b.play || []).map(ty)).filter(Boolean))].sort(), !!(b.hook && Array.isArray(b.hook.o) && b.hook.o.length), (b.learn || []).some(c => c && c.who)]); } catch (e) {} }); return o; });   /* what 'overused' counts for each lesson on main (its kinds, a guess-button opening, a Who's right? card), so a lesson that adds none is never blamed */
+    return res;
   } catch (e) { return null; }
   finally { try { if (br) await br.close(); } catch (e) {} try { cp.execSync('git worktree remove --force ' + JSON.stringify(wt), { cwd: R, stdio: 'ignore' }); } catch (e) {} }
 }
@@ -143,7 +151,7 @@ module.exports = async function (pg) {
     const MIS = /mistake|wrong|flipped|forgot|dropped|oops|mixed up|look-?alike|sneaky|tricky|trap|not right|is it right|which (one )?is right|right or|fix it|find the error|silly|❌|✗|✘/i;
     const res = {}, sent = t => S(t).replace(/\*/g, '').split(/(?<=[.!?]["”']?)\s+/).filter(x => x.trim()), maxW = t => Math.max(0, ...sent(t).map(words));
     const KINDS = (window.OB && OB.HOOKS) || {}, nfSets = {}, r2Sets = {}, r2Info = {};
-    const R2_REAL = ['blocks', 'tenframe', 'trace', 'combine', 'dictation', 'map', 'parts', 'storymap', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'barmodel', 'scene3d', 'write', 'balance', 'lines', 'numberline', 'longdiv'];
+    const R2_REAL = ['blocks', 'tenframe', 'trace', 'combine', 'dictation', 'map', 'parts', 'storymap', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'barmodel', 'scene3d', 'write', 'balance', 'lines', 'numberline', 'longdiv', 'scoop'];
     const R2_CAPPED = ['hop', 'order', 'tiles'], GIMMICK = /\b(codes?|secrets?|missions?|detectives?|experts?)\b/gi;
     const KIDWORDS = /\b(tri|quad|quadri|penta|hexa|hepta|octa|gon|gons|identify|determine|categori[sz]e|classify|analy[sz]e|evaluate|interpret|demonstrate)\b/i;
     const seenText = o => JSON.stringify(o, (k, v) => /^(type|kind|style|band|id|src|img|pic|art|a|ans|key|land)$/.test(k) ? undefined : v);
@@ -190,7 +198,7 @@ const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color
         if (blocks.some(x => maxW(x) > capS)) v.push('short');
         const pm = (typeof TL_PIC_MAP !== 'undefined' && TL_PIC_MAP) || window.TL_PIC_MAP || {}, hasFile = o => /"file":"[^"]+\.(webp|png|jpe?g|svg)"/.test(JSON.stringify(o));
         if (!hasFile(h) && !pm[id + '|*']) v.push('realpic');   /* version 4.4: on the opening itself (a picture on another screen does not count) */
-        const R2_BIG = ['blocks', 'tenframe', 'map', 'timeline', 'label', 'graph', 'fbar', 'barmodel', 'scene3d', 'area', 'sequence', 'coins', 'clock', 'balance', 'lines', 'polygon', 'partition', 'ruler', 'numberline', 'protractor', 'voice', 'edit', 'trace', 'combine'];
+        const R2_BIG = ['blocks', 'tenframe', 'map', 'timeline', 'label', 'graph', 'fbar', 'barmodel', 'scene3d', 'area', 'sequence', 'coins', 'clock', 'balance', 'lines', 'polygon', 'partition', 'ruler', 'numberline', 'protractor', 'voice', 'edit', 'trace', 'combine', 'scoop'];
         const R2_SLOT = ['organizer', 'storymap', 'sort', 'match', 'tiles', 'order', 'cloze', 'evidence', 'findall', 'parts'];
         if (!Y.some(a => a && R2_BIG.indexOf(a.type) >= 0)) v.push('bigmoment');
         { const bigs = Y.filter(a => a && R2_BIG.indexOf(a.type) >= 0); if (bigs.length && bigs.every(a => a.type === 'edit' && (a.fix || []).length < 3)) v.push('shortedit'); }   /* version 4.7 */
@@ -273,10 +281,15 @@ const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color
     b43 = { note: 'Round 2 lessons already live on 2026-11-30 that broke the version 4.3 and 4.4 rules (tests/lib/obquality.js). Each is excused only from the rules listed for it. This list may only shrink: fix a lesson, take it off. Never add to it.', frozen: Object.keys(first).length, lessons: first };
     fs.writeFileSync(F43, JSON.stringify(b43, null, 1) + '\n'); out.oks.push('version 4.3 list written (' + b43.frozen + ' lessons)'); }
   const ex43 = (b43 && b43.lessons) || {};
-  let queue = ''; try { queue = fs.readFileSync(path.join(__dirname, '..', '..', 'docs', 'art-orders', 'QUEUE.md'), 'utf8'); } catch (e) {}
+  /* picture orders: every docs/art-orders/*.md (one file per unit, so picture pull requests never clash; QUEUE.md keeps the older lines) */
+  let queue = ''; try { const D = path.join(__dirname, '..', '..', 'docs', 'art-orders'); queue = fs.readdirSync(D).filter(f => /\.md$/i.test(f)).sort().map(f => fs.readFileSync(path.join(D, f), 'utf8')).join('\n'); } catch (e) {}
   Object.keys(now).forEach(id => { if (queue.indexOf(id) >= 0) now[id] = now[id].filter(c => c !== 'realpic'); if (!now[id].length) delete now[id]; });
   if (b43 && Object.keys(ex43).length > (Number(b43.frozen) || 0)) bad.push('tests/quality-v43-before.json lists more lessons than its frozen ' + b43.frozen + ': lessons may only come OFF that list');
   const live = Object.keys(now).some(id => now[id].some(c => V43.indexOf(c) >= 0)) ? await liveV43(SCAN, V5) : null;   /* only when there is something to excuse */
+  /* 'overused' counts shares over the whole program, and main keeps moving while a test runs: a share that drops on main between this branch's
+     merge and the test would blame lessons this pull request never touched. A lesson that uses the same kinds, opening buttons and Who's right? as on main (a new flow, a text fix) is never blamed for it. */
+  if (live && live.__sig) { const mine = await pg.evaluate(() => { const o = {}; Object.keys(window.ONE_BITE || {}).forEach(id => { try { const b = ONE_BITE[id], ty = x => x && x.type; o[id] = JSON.stringify([[...new Set((b.learn || []).filter(c => c && c.act).map(c => c.act.type).concat((b.play || []).map(ty)).filter(Boolean))].sort(), !!(b.hook && Array.isArray(b.hook.o) && b.hook.o.length), (b.learn || []).some(c => c && c.who)]); } catch (e) {} }); return o; });
+    Object.keys(now).forEach(id => { if (live.__sig[id] != null && live.__sig[id] === mine[id]) now[id] = now[id].filter(c => c !== 'overused'); if (!now[id].length) delete now[id]; }); }
   Object.keys(now).forEach(id => { now[id] = now[id].filter(c => !(V43.indexOf(c) >= 0 && ((ex43[id] && ex43[id].indexOf(c) >= 0) || (live && live[id] && live[id].indexOf(c) >= 0)))); if (!now[id].length) delete now[id]; });
   if (!live) Object.keys(now).forEach(id => { now[id] = now[id].filter(c => V47.indexOf(c) < 0); if (!now[id].length) delete now[id]; });   /* 4.7 rules only when main can be read (they excuse what is live) */
   if (live) out.oks.push('version 4.3 rules: lessons already live on main are excused from the 4.3 rules they already break there (only new or changed lessons are held to them)');

@@ -12,10 +12,10 @@
    4. A 4th, longer gap: 3 days, 11, 28, then 60 days (a skill that passed the old 3rd review just finishes, as before).
    5. Same state format (st.rv), same rule: never pays, never changes mastery or money. One question at a time is
       answered first-try (check style); a miss shows the right answer and its How-to box, and the skill returns tomorrow.
-   v2.1 (cloud builder 1): the result screen of a Daily Mix says what happened ("6 of 7 right", which skills are strong, which
-   need a fix) instead of the generic replay line, and every missed skill gets a "Fix it now" button that opens that skill's
-   60-second Quick Hit lesson (block 9q) right there. Still never pays, so the round has no "get paid" intro card and no
-   flying-coin "+$1" effects while answering (those effects are decoration only, but they would tell him he earned money).
+   ONE DOOR (2026-12-03): this file is the ENGINE only (window.TL_SPACED: due, plan, round, after). The Daily Mix's one door is the Game
+   Pavilion (ShCity.html); the round plays in the lesson frame and lands on one shell page with what happened (SHK.round, ShellKit.html):
+   "6 of 7 right", the skills still strong, and a quiet "Practice" button for each skill to fix. Still never pays: no flying-coin effects.
+   Deleted: the old card (also scraped into My learning), the old start, the old result-screen rewrite and its "Fix it now" buttons (TLREVIEW).
    No slash-slash in this file (HtmlService rule). ===== */
 (function(){
 const DAY=864e5, GAP=[3,11,28,60], MAXSK=6, MAXQ=8;
@@ -25,8 +25,9 @@ function nameOf(id){ try{ return (BANK_ALL[id]&&BANK_ALL[id].name)||(typeof skil
 const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function ensure(st){ if(!st) return {}; st.rv=st.rv||{}; const sk=st.skills||{};
  Object.keys(sk).forEach(id=>{ const s=sk[id]; if(s&&s.m&&st.rv[id]===undefined) st.rv[id]=[0,dayNo(s.at||Date.now())+GAP[0],0]; }); return st.rv; }
+const byGame=id=>{ try{ return !!(window.TLGAME&&TLGAME.practises&&TLGAME.practises(id)); }catch(e){ return false; } };   /* the game is the practice (master prompt 1.4): a skill a game keeps strong is not in the Daily Mix */
 function due(st){ const rv=ensure(st), d=dayNo(Date.now());
- return Object.keys(rv).filter(id=>Array.isArray(rv[id])&&rv[id][1]<=d&&st.skills[id]&&st.skills[id].m&&typeof CURR!=='undefined'&&CURR[subjOf(id)])
+ return Object.keys(rv).filter(id=>Array.isArray(rv[id])&&rv[id][1]<=d&&st.skills[id]&&st.skills[id].m&&typeof CURR!=='undefined'&&CURR[subjOf(id)]&&!byGame(id))
   .sort((a,b)=>(rv[b][2]-rv[a][2])||(rv[a][1]-rv[b][1])).slice(0,MAXSK); }
 const shuffle=a=>{ const b=a.slice(); for(let i=b.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]]; } return b; };
 const keyQ=it=>String(it&&it.q)+'|'+String(it&&it.pic||'');
@@ -45,52 +46,19 @@ function plan(st){ const ids=due(st); if(!ids.length) return null; const rv=st.r
  let total=0; ids.forEach(id=>{ const n=(rv[id][2]||ids.length<=3)?2:1; const items=freshFor(id,n); if(items.length){ groups.push(items); total+=items.length; } });
  if(!groups.length) return null; let items=interleave(groups); if(items.length>MAXQ) items=items.slice(0,MAXQ);
  const used=[...new Set(items.map(x=>x.skill))]; return {ids:used,items}; }
-function card(st){ const ids=due(st); if(!ids.length) return ''; const again=ids.filter(id=>st.rv[id][2]);
- const q=Math.min(MAXQ,ids.reduce((s,id)=>s+((st.rv[id][2]||ids.length<=3)?2:1),0));
- return `<section class="rvcard"><div class="rvh"><span class="rvi" aria-hidden="true">🔀</span><div><b>Daily Mix</b><small>${q} quick questions from ${ids.length} skill${ids.length>1?'s':''} you already know. Keep them strong!</small></div></div><div class="rvb"><button type="button" class="rvbtn go" data-rvmix="1">▶ Start the Daily Mix</button><div class="rvlist">${ids.map(id=>`<span class="rvchip${st.rv[id][2]?' again':''}">${st.rv[id][2]?'🛠 ':''}${E(nameOf(id))}</span>`).join('')}</div>${again.length?'<small class="rvnote">🛠 = missed last time: 2 questions today.</small>':''}</div></section>`; }
-function startMix(){ try{ const st=A.st, pl=plan(st); if(!pl) return;
-  const first=pl.items[0].skill; startMission(subjOf(first),first,'skill'); const p=A.play; if(!p) return;
-  fxOff(); p.items=pl.items; p.i=0; p.kind='review'; p.replay=true; p.mix=pl.ids; p.title='Daily Mix'; A.overlay=null; render();
- }catch(e){ console.error('Daily Mix start',e); } }
-function start(id){ try{
-  const c=subjOf(id); startMission(c,id,'skill'); const p=A.play; if(!p) return; const it=freshFor(id,2); if(!it.length) return;
-  fxOff(); p.items=it; p.i=0; p.kind='review'; p.replay=true; p.title='Quick review: '+p.title; A.overlay=null; render();
- }catch(e){ console.error('Review start',e); } }
+/* the Daily Mix as a round for SHK.round (null when nothing is due) */
+function round(){ try{ const st=A.st, pl=plan(st); if(!pl) return null; return {kind:'review',title:'Daily Mix',icon:'🔀',c:subjOf(pl.items[0].skill),ids:pl.ids,items:pl.items}; }catch(e){ console.error('Daily Mix',e); return null; } }
+/* a 2-question warm-up on one skill (Adapt.html "Warm up now") */
+function start(id){ try{ const it=freshFor(id,2); if(!it.length||!window.SHK||!SHK.round) return; SHK.round({kind:'review',title:'Warm up: '+nameOf(id),icon:'🧱',c:subjOf(id),ids:[id],items:it}); }catch(e){ console.error('Review start',e); } }
+function play(){ const r=round(); if(r&&window.SHK&&SHK.round) SHK.round(r); }   /* the staff Games list */
 function after(st,id,ok){ const rv=ensure(st), r=rv[id]; if(!Array.isArray(r)) return; const d=dayNo(Date.now());
  if(ok){ const s=r[0]+1; rv[id]=s>=GAP.length?1:[s,d+GAP[s],0]; } else rv[id]=[r[0],d+1,1]; }
 const _f=window.finish;
-if(typeof _f==='function') window.finish=function(){ try{ const p=A.play; if(p&&p.kind==='review'){ const res=p.results.filter(r=>r&&r.phase==='check');
-   const ids=p.mix||[p.id], out={}; ids.forEach(id=>{ const mine=res.filter(r=>(r.skill||p.id)===id); if(mine.length){ const ok=mine.every(r=>r.ok); out[id]=ok; after(A.st,id,ok); } });
-   p.rvOut=out; p.rvRight=res.filter(r=>r.ok).length; p.rvTotal=res.length; fxBack(); } }catch(e){ console.error('Review finish',e); } return _f.apply(this,arguments); };
-function fixNow(id){ try{ let items=[]; try{ items=buildMission(id)||[]; }catch(e){}
-  const p={id,items,kind:'skill',i:0,c:subjOf(id),title:nameOf(id)};
-  if(window.TL_QH&&typeof TL_QH.open==='function'&&TL_QH.open(p,false)) return; start(id); }catch(e){ console.error('Daily Mix fix',e); } }
-/* a review never pays: no flying coins or "+$1" while answering (the HP_FX money effects are off from start to finish) */
-let FXKEEP; function fxOff(){ if(FXKEEP===undefined){ FXKEEP=window.HP_FX; window.HP_FX=false; } }
-function fxBack(){ if(FXKEEP!==undefined){ window.HP_FX=FXKEEP; FXKEEP=undefined; } }
-const _vr=window.vResult;
-if(typeof _vr==='function') window.vResult=function(){ let h=_vr.apply(this,arguments); try{ const p=A.play; if(!(A.res&&p&&p.kind==='review'&&p.rvOut)) return h;
-  const ids=Object.keys(p.rvOut), bad=ids.filter(id=>!p.rvOut[id]), good=ids.filter(id=>p.rvOut[id]);
-  const stamp=bad.length?(good.length?'Strong work!':'Let’s fix these'):'All strong!';
-  const msg=`${p.rvRight} of ${p.rvTotal} right.`+(good.length?` Still strong: ${good.map(id=>E(nameOf(id))).join(', ')}.`:'')+(bad.length?' These come back tomorrow. Fix them now in one minute each:':' See you at the next Daily Mix!');
-  const fix=bad.length?`<div class="rvfix">${bad.map(id=>`<button type="button" class="rvbtn again" data-rvfix="${E(id)}">🛠 Fix it now: ${E(nameOf(id))}</button>`).join('')}</div>`:'';
-  h=h.replace(/(<div class="stamp[^"]*" id="stamp">)[^<]*(<\/div>)/,(m,a,b)=>a+stamp+b).replace(/<p class="msg">[^<]*<\/p>/,()=>'<p class="msg">'+msg+'</p>'+fix);
- }catch(e){ console.error('Daily Mix result',e); } return h; };
-const _find=window.tlFindLevelCard;
-window.tlFindLevelCard=function(st){ let h=''; try{ if(!(A.view==='play'&&A.play&&A.play.kind==='review')) fxBack(); }catch(e){} try{ h=card(st); }catch(e){ console.error('Review card',e); } try{ h+=_find?_find(st):''; }catch(e){} return h; };
-document.addEventListener('click',function(e){ const m=e.target.closest&&e.target.closest('[data-rvmix]'); if(m){ e.preventDefault(); e.stopPropagation(); return startMix(); }
- const fx=e.target.closest&&e.target.closest('[data-rvfix]'); if(fx){ e.preventDefault(); e.stopPropagation(); return fixNow(fx.getAttribute('data-rvfix')); }
- const b=e.target.closest&&e.target.closest('[data-rv]'); if(!b) return; e.preventDefault(); e.stopPropagation(); start(b.getAttribute('data-rv')); },true);
-try{ if(!document.getElementById('tl-rv-css')){ const s=document.createElement('style'); s.id='tl-rv-css'; s.textContent=`
-.rvcard{margin:14px 0;border-radius:22px;background:#fff;border:2px solid #7C3AED;box-shadow:0 10px 28px rgba(76,29,149,.14);overflow:hidden}
-.rvh{display:flex;align-items:center;gap:12px;padding:12px 16px;background:linear-gradient(135deg,#6D28D9,#A855F7);color:#fff}.rvh b{font-size:20px}.rvh small{display:block;opacity:.92}
-.rvi{width:52px;height:52px;display:grid;place-items:center;border-radius:16px;background:rgba(255,255,255,.18);font-size:30px;flex:none}
-.rvb{display:flex;flex-direction:column;gap:10px;padding:12px 16px}
-.rvbtn{border:0;border-radius:14px;padding:12px 16px;min-height:52px;font-weight:800;font-size:18px;font-family:inherit;background:#6D28D9;color:#fff;cursor:pointer;align-self:flex-start}
-.rvbtn:hover{filter:brightness(1.08)}
-.rvlist{display:flex;flex-wrap:wrap;gap:8px}.rvchip{border-radius:999px;padding:6px 12px;background:#EDE9FE;color:#4C1D95;font-weight:700;font-size:14px}.rvchip.again{background:#FFEDD5;color:#9A3412}
-.rvnote{color:#9A3412;font-weight:600}.rvfix{display:flex;flex-direction:column;gap:10px;margin:14px auto 0;max-width:520px}.rvfix .rvbtn{align-self:stretch;background:#B54708}`; document.head.appendChild(s); } }catch(e){}
-window.TLREVIEW={due,ensure,after,start,startMix,plan,fixNow,v:2.1};
+if(typeof _f==='function') window.finish=function(){ let out=null; const p=A.play; try{ if(p&&p.kind==='review'){ const res=p.results.filter(r=>r&&r.phase==='check');
+   const ids=p.mix||[p.id], strong=[], again=[]; ids.forEach(id=>{ const mine=res.filter(r=>(r.skill||p.id)===id); if(mine.length){ const ok=mine.every(r=>r.ok); (ok?strong:again).push(id); after(A.st,id,ok); } });
+   out={right:res.filter(r=>r.ok).length,total:res.length,strong,again}; } }catch(e){ console.error('Review finish',e); }
+ const r=_f.apply(this,arguments); try{ if(out&&typeof p.onDone==='function') p.onDone(out); }catch(e){ console.error('Review done',e); } return r; };
+window.TL_SPACED={due,ensure,after,plan,round,start,play,v:3};
 })();
 /* ===== MISTAKE DETECTIVE v1 (cloud builder 1, 2026-11-17; HoS: "be ambitious, be creative", raise skill building).
    Error analysis game. Uses the 1,374 Teacher Time "oops" cases already in TL_TEACH (q, wrong, right, why).
@@ -101,7 +69,7 @@ window.TLREVIEW={due,ensure,after,start,startMix,plan,fixNow,v:2.1};
    Then a big SOLVED stamp and the full answer with its why. Ranks at the end: Rookie, Detective, Inspector, Chief Inspector.
    Pays nothing, saves nothing on the server, never touches mastery, money or st. Best score per device in localStorage only.
    v339: bright look (HoS 2026-11-17: no dark backgrounds).
-   Home card through tlFindLevelCard; on the HomePlus home it is the Play & learn tile 'Mistake Detective' (one tap opens the game). Off switch: window.TL_MD_OFF=1. No slash-slash (HtmlService). ===== */
+   Home card through TL_SUBJECT; on the HomePlus home it is the Play & learn tile 'Mistake Detective' (one tap opens the game). Off switch: window.TL_MD_OFF=1. No slash-slash (HtmlService). ===== */
 (function(){
 if(window.TL_MD) return;
 const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -138,8 +106,10 @@ function build(){ const p=pool(); if(p.length<3) return null; const seen=new Set
  return list; }
 /* ---------- sound (tiny WebAudio, no files) ---------- */
 let AC=null; function tone(f,d,type,vol,when){ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const t=AC.currentTime+(when||0); const o=AC.createOscillator(), g=AC.createGain(); o.type=type||'sine'; o.frequency.setValueAtTime(f,t); g.gain.setValueAtTime(vol||.12,t); g.gain.exponentialRampToValueAtTime(.0001,t+d); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+d); }catch(e){} }
-const SND={ ok:()=>{ tone(660,.12,'triangle'); tone(990,.18,'triangle',.12,.1); }, no:()=>{ tone(196,.25,'sawtooth',.06); }, stamp:()=>{ tone(90,.25,'square',.15); tone(60,.3,'sine',.2,.02); }, tick:()=>tone(1200,.04,'square',.04),
- fanfare:()=>{ [523,659,784,1047].forEach((f,i)=>tone(f,.25,'triangle',.12,i*.12)); } };
+/* the shared sound library first (TLK.sfx); the tones are the fallback while it loads */
+function lib(n){ try{ return !!(window.TLK&&TLK.sfx&&TLK.sfx(n)); }catch(e){ return false; } }
+const SND={ ok:()=>{ if(lib('right')) return; tone(660,.12,'triangle'); tone(990,.18,'triangle',.12,.1); }, no:()=>{ if(lib('wrong')) return; tone(196,.25,'sawtooth',.06); }, stamp:()=>{ if(lib('thunk')) return; tone(90,.25,'square',.15); tone(60,.3,'sine',.2,.02); }, tick:()=>{ if(lib('tick')) return; tone(1200,.04,'square',.04); },
+ fanfare:()=>{ if(lib('done')) return; [523,659,784,1047].forEach((f,i)=>tone(f,.25,'triangle',.12,i*.12)); } };
 function say(t){ try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(String(t).replace(/[^\w\s.,!?'$%:;\-()]/g,' ')); u.rate=.95; speechSynthesis.speak(u); }catch(e){} }
 const RM=(()=>{ try{ return matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } })();
 /* ---------- best score, this device only ---------- */
@@ -192,7 +162,7 @@ function closed(lastOk){ const c=G.list[G.i]; G.solved++; SND.stamp(); const d=e
  <div class="mdtruth"><div><small>Right answer</small><b>${E(c.right)}</b></div>${c.trap?'':`<div class="mdx-wrong"><small>The mistake</small><s>${E(c.wrong)}</s></div>`}<div class="mdwhy">💡 ${E(c.why)}</div></div>
  ${GO(G.i+1<G.list.length?'Next case':'See my rank','data-md="next"')}</div>`); scrollEnd(); setTimeout(focusGo,300); }
 function rankOf(p,max){ const s=Math.round(p*18/Math.max(1,max)); for(const r of RANKS) if(s>=r[0]) return r; return RANKS[RANKS.length-1]; }
-function end(){ const max=G.list.reduce((s,c)=>s+3,0), r=rankOf(G.pts,max), best=getBest(), nb=G.pts>best; if(nb) setBest(G.pts); SND.fanfare();
+function end(){ const max=G.list.reduce((s,c)=>s+3,0), r=rankOf(G.pts,max), best=getBest(), nb=G.pts>best; if(nb) setBest(G.pts); SND.fanfare(); if(nb&&best) setTimeout(function(){ lib('best'); },900);
  el().innerHTML=`<div class="mdwrap mdend">${top()}<div class="mdhero"><div class="mdbadge${RM?'':' pop'}">${r[2]}</div><h1>${E(r[1])}!</h1>
  <p class="mdbig mdpl">${PL('rank','⭐ '+G.pts+' of '+max+' points')}${PL('prog',G.solved+' case'+(G.solved===1?'':'s')+' closed')}</p>${nb&&best?'<p class="mdbest">'+PL('rank','🎉 New best!')+'</p>':''}
  <p class="mdtip">Detectives learn the most from mistakes. Every clue you read today makes the right answer stick.</p>
@@ -213,8 +183,7 @@ document.addEventListener('keydown',function(e){ const d=document.getElementById
  else if(e.key==='Enter'){ const g=d.querySelector('.mdgo,#mdx .tlk-main'); if(g&&document.activeElement!==g){ e.preventDefault(); g.click(); } } },true);
 function card(st){ if(window.TL_MD_OFF) return ''; let n=0; try{ n=pool().length; }catch(e){ return ''; } if(n<3) return ''; const best=getBest();
  return `<section class="mdcard"><div class="mdch"><span class="mdci" aria-hidden="true">🕵️</span><div><b>Mistake Detective</b><small>Spot it. Fix it. Prove it. ${ROUND} cases from your lessons.</small></div></div><div class="mdcb">${window.TLK?TLK.quiet('Start a case','data-mdopen="1"'):'<button type="button" class="mdcbtn" data-mdopen="1">Start a case</button>'}${best?PL('rank','Best: ⭐ '+best):''}</div></section>`; }
-const _find=window.tlFindLevelCard;
-window.tlFindLevelCard=function(st){ let h=''; try{ h=_find?_find(st):''; }catch(e){} try{ h+=card(st); }catch(e){ console.error('Mistake Detective card',e); } return h; };
+(window.TL_SUBJECT||Object)(function(st){ let h=''; try{ h+=card(st); }catch(e){ console.error('Mistake Detective card',e); } return h; });
 try{ if(!document.getElementById('tl-md-css')){ const s=document.createElement('style'); s.id='tl-md-css'; s.textContent=`
 .mdcard{margin:14px 0;border-radius:22px;background:#fff;border:2px solid #0F766E;box-shadow:0 10px 28px rgba(15,118,110,.16);overflow:hidden}
 .mdch{display:flex;align-items:center;gap:12px;padding:12px 16px;background:linear-gradient(135deg,#14B8A6,#0EA5E9);color:#fff}.mdch b{font-size:20px}.mdch small{display:block;opacity:.92}

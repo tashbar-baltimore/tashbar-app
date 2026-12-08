@@ -1,11 +1,11 @@
 /* A WRITE IS NEVER RIGHT ON ITS OWN (gap A3a, HoS 2026-11-25: "really writes").
    Before: checkAnswer said `if(it.t==='write') return true;`, and 160+ writing boxes had min:0, so a blank box counted as right.
-   Now, on the boy page (QuestPage.html) and the older page (MiddleSchoolPage.html):
+   Now, on the boy page (QuestPage.html; the older teacher page MiddleSchoolPage.html is deleted, 2026-12-03):
      - a practice write must not be blank and must meet its own min;
      - the graded check piece needs at least the grade minimum: Grades 2-5 (levels 3-6) 25 words, Grades 6-8 (levels 7-9+) 35;
      - K-1 (levels 1-2) is picture/oral and stays as it was.
    The Writing Workshop (CoreWrite.html) refuses a task whose min is below its grade minimum.
-     source(): both pages' checkAnswer + wrPrep, run as written, on blank, too-short and long-enough pieces.
+     source(): the page's checkAnswer + wrPrep, run as written, on blank, too-short and long-enough pieces.
      page(pg): the same on the live boy page with real lessons, every graded check piece's minimum, and the Workshop rule. */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const SRC = path.join(__dirname, '..', '..', 'src');
@@ -37,7 +37,7 @@ function cases(checkAnswer, wrPrep, where, fails) {
 
 function source() {
   const fails = [], oks = [];
-  for (const f of ['QuestPage.html', 'MiddleSchoolPage.html']) {
+  for (const f of ['QuestPage.html']) {
     const s = fs.readFileSync(path.join(SRC, f), 'utf8');
     if (/t===['"]write['"]\)\s*return true/.test(s)) fails.push('writing: ' + f + ' still counts every write as right');
     const ca = fnText(s, 'checkAnswer'), wp = fnText(s, 'wrPrep');
@@ -56,10 +56,11 @@ async function page(pg) {
   const r = await pg.evaluate(() => {
     const W = n => new Array(n).fill('word').join(' '), o = { bad: [], checks: 0, tried: 0 };
     const writes = id => { try { return buildMission(id).filter(x => x.t === 'write'); } catch (e) { return []; } };
-    /* real lessons: a Grade 4 practice write (min 0) and graded check pieces */
+    /* real lessons: a Grade 4 practice write (its own min: 3 details + an umbrella sentence) and graded check pieces */
     const pr = writes('WRIT.PARA.L05.06').filter(x => x.phase === 'practice')[0];
     if (!pr) o.bad.push('no practice write found in WRIT.PARA.L05.06');
-    else { o.tried++; if (checkAnswer(pr, '')) o.bad.push('WRIT.PARA.L05.06: a blank practice write passed'); if (!checkAnswer(pr, 'Our Shabbos table is long. Ima sets it. We sing.')) o.bad.push('WRIT.PARA.L05.06: a real practice answer did not pass'); }
+    else { o.tried++; if (checkAnswer(pr, '')) o.bad.push('WRIT.PARA.L05.06: a blank practice write passed'); if (checkAnswer(pr, 'Our Shabbos table is long.')) o.bad.push('WRIT.PARA.L05.06: one short sentence passed a box that asks for 3 details and an umbrella sentence');
+      if (!checkAnswer(pr, 'Ima sets the table. Abba makes Kiddush. We sing zemiros. Our Shabbos table is full and happy.')) o.bad.push('WRIT.PARA.L05.06: a real practice answer did not pass'); }
     const ck = writes('WRIT.PARA.L05.01').filter(x => x.phase === 'check')[0];
     if (!ck) o.bad.push('no check write found in WRIT.PARA.L05.01');
     else { o.tried++; if (checkAnswer(ck, '')) o.bad.push('WRIT.PARA.L05.01: a blank piece passed'); if (checkAnswer(ck, W(24))) o.bad.push('WRIT.PARA.L05.01: a 24-word piece passed'); if (!checkAnswer(ck, W(ck.min))) o.bad.push('WRIT.PARA.L05.01: a piece of ' + ck.min + ' words did not pass'); }
