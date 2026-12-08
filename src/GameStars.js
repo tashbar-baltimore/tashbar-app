@@ -213,7 +213,7 @@ var GS_BANK = {
   function bank(id) { return function () { return GS_BANK[id].map(function (d) { return d.slice(); }); }; }
   var L = [
     { id: 'A1', ask: 'Where does it live?', ch: 's1', op: 'star', skill: 'LK.CHU.L02.02', name: 'First words' },
-    { id: 'A2', ask: 'Where does it live?', ch: 's1', op: 'star', skill: 'LK.CHU.L02.03', name: 'The ו in front' },
+    { id: 'A2', ask: 'Where does it live?', ch: 's1', op: 'star', skill: 'LK.CHU.L02.03', name: 'The hook letter in front' },
     { id: 'A3', ask: 'Where does it live?', ch: 's1', op: 'star', skill: 'LK.CHU.L02.04', name: 'Little letters in front' },
     { id: 'A4', ask: 'Where does it live?', ch: 's1', op: 'star', skill: 'LK.CHU.L02.05', name: 'Word by word' },
     { id: 'B1', ask: 'Swing to its root', ch: 's2', op: 'star', skill: 'LK.CHU.L03.01', name: 'Root to meaning' },
