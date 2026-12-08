@@ -19,6 +19,17 @@ DECIDED:
 - No pull request until gate 5; its first pull request carries "hold" until the HoS says yes (gate 6).
 
 OPEN:
+- 2026-12-08 11:55: THE KIT IS LIVE (#1322 merged; Look A, real 3D with painted textures; docs/games/ART-KIT.md). Gate 2 can start now. PLAN (do in this order):
+  1. Merge origin/main into this branch (brings the kit: src/GameKitStage.html TLStage, src/GameKitPlay.html, tests/lib/gamekit.js).
+  2. Harbour models in code with tools/game-art/models.js (new ids, catalog rows; never rename old ones): lock chamber walls (game-tex-granite / sandstone),
+     lock gates (planks), the tide gauge post (planks + painted marks), the boat (planks hull, plaster cabin, rooftile roof), quay houses (plaster/brick/rooftile),
+     bollards and rope; water = game-tex-water on a plane, rising with world.line({ k, n }) (the fill input). Reuse game-lantern-2 and game-stone-2 where they fit.
+  3. The scene = scene 1 "The lock steps" (design page): camera fixed by the kit's director; the water level follows his fill; a right answer opens the gate
+     and the boat rises one lock (game-sfx-water); a miss shows the gauge's right mark (the core's why picture) for 2 s.
+  4. Voice and sound: the kit's voice (question spoken 3 s before Check is live), music loop from ART-KIT.md.
+  5. Run the kit checks (tests/lib/gamekit.js: B1, B3-B7) and harbourPage; look at it at 1366x768 and 390 px, CPU 4x slow too.
+  6. Fresh reviewer with the gate 5 briefs (art director + player/teacher); every score 4-5 -> pictures become the APPROVED PICTURES (link by commit on the design page).
+- The four moves are wired (fill, cents, slide, step) and their core pull request is #1361 (branch claude/work-game-core-harbour-inputs, merged into this branch).
 - 2026-12-08 11:40: The Harbour's levels use the moves now (src/GameHarbourUI.html inputFor + fill/cents/slide/step; the Storm Crossing and the placement check stay typed). tests/lib/games.js harbourPage plays every round with its own move, and checks every item of every level can be answered with its move. This branch has the core inputs merged in from claude/work-game-core-harbour-inputs (#1361): when #1361 is live, merge main. Next (no kit needed): see the moves in the harbour at both sizes; then gate 2 when the kit #1322 is live.
 - 2026-12-08 10:10: the four Harbour inputs (fill, step, slide, cents) are built in the core as their own pull request #1361 (branch claude/work-game-core-harbour-inputs), with tests (tests/lib/games.js 3b5). When it is live, wire GameHarbour's levels to them: inputFor(item) D1/D2 fill, D3 cents, K1-K5 slide, I1-I2 step; the Storm Crossing stays typed. Still waiting for the kit #1322 for gate 2 (the look).
 - 2026-12-08 06:30: TAKEN OVER by https://claude.ai/code/session_01F5TiU3fH14MFwm4YvHdszC (lock claude/claim-game-G-E1X). The kit #1322 has no hold since 2026-12-03 13:53 and its tests run now (owner active 06:13). Next: when it is live, gate 2.
