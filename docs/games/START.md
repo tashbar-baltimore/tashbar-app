@@ -26,6 +26,6 @@ The games master prompt is now version 2.0 (docs/games/PROMPTS.md on origin/main
 2. Find which gate your game has really passed (Part 4) and carry on from there. Do not throw away work: keep what meets the new rules and fix what does not.
 3. Check your game against the new rules: only skills a game truly helps (Part 1, item 1); levels in the ladder's order (item 4, B11); the look (Part 2b); 400 not 40 (item 6); the TASTE LIST (docs/games/TASTE.md).
 4. Gate 2 (the 30-second sample) waits until the HoS has picked the look (G-KIT). Until then, do the design page and everything that does not depend on the look.
-5. Your game's first pull request carries the label "hold" until the HoS says yes (gate 6).
+5. Nothing is ever held back: never add the label "hold". When your game is totally finished, the HoS gets its preview (gate 6, HOS LOOK); then its pull request goes live by itself when its checks pass.
 Reply in 3 plain lines: your row, the gate you have reached, and your next step.
 ```

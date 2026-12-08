@@ -56,7 +56,7 @@ function opts(q,attr,picked,hide){ const LT='ABCDEF';
  return `<div class="cy-ops">${q.o.map((o,k)=>{ const gone=hide&&hide.indexOf(k)>=0; if(gone) return `<div class="cy-opi cy-gone"><span class="cy-lt">${LT[k]}</span><span>${E(o)}</span>${P('lock','Not this one')}</div>`;
   return Q(LT[k]+'   '+o,`data-cy="${attr}" data-k="${k}"${picked?' disabled':''}`,'tlk-wide cy-op'); }).join('')}</div>`; }
 function splitQ(t){ t=String(t||''); const k=t.indexOf('  🗣️ '); if(k<0) return E(t); return E(t.slice(0,k))+`<div class="cy-claim">${E(t.slice(k+2))}</div>`; }
-function qCard(q,i,n,label,body){ return card(`<div class="cy-qh">${P('prog','Question '+(i+1)+' of '+n)}${label?P('subj',label):''}</div><div class="cy-qt">${splitQ(q.q)}</div>${q.pic?`<div class="cy-pic">${E(q.pic)}</div>`:''}${body}`,'cy-q'); }
+function qCard(q,i,n,label,body){ return card(`<div class="cy-qh">${P('prog','Question '+(i+1)+' of '+n)}${label?P('subj',label):''}</div><div class="cy-qt${String(q.q).length<=14?' cy-qbig':''}">${splitQ(q.q)}</div>${q.pic?`<div class="cy-pic">${E(q.pic)}</div>`:''}${body}`,'cy-q'); }
 
 /* ================= THE CHAVRUSA ARENA ================= */
 const SUBJ=[['LK','Kodesh','📜'],['HEB','Lashon Hakodesh','א'],['MATH','Math','➗'],['READ','Reading','📖'],['WRIT','Writing','✏️'],['LANG','Language','🔤'],['SCI','Science','🔬'],['SOC','Social Studies','🌎'],['SS','Social Studies','🌎'],['COMP','Computing','💻'],['ELEC','Electives','⚛️'],['LIFE','Life Skills','🧭'],['ART','Arts','🎨'],['FF','Fact Finders','🔎']];
@@ -132,6 +132,7 @@ function cfListH(){ const Lc=R.cfl; let h='';
  return h+`<div class="cy-row">${Q('Take a challenge by code','data-cy="cfjoin"')}</div>`; }
 const SUBCOL=['#FF8A8A','#6DB8F2','#F6C35B','#6CCB8E','#B48CF0','#F28BB0','#4CC9C0','#FFA36B','#8D9BEA','#E38C7E','#5BC0A8','#C08DE0'];
 function subjH(){ const S=skillsBy(); let k=0, h='';
+ if(R.mode==='live'&&R.gl&&R.gl.length) h+=tile('🎮','Games','Duel on a level you reached',`data-cy="subj" data-k="GAMES" style="--cy-c:#4CC9C0"`);
  if(window.TLPAR&&window.TLPAR.quiz) h+=tile('📜','Parsha','All 54 parshiyos',`data-cy="subj" data-k="PAR" style="--cy-c:#F6C35B"`);
  SUBJ.filter(x=>S[x[0]]&&S[x[0]].length).filter((x,i,a)=>a.findIndex(y=>y[1]===x[1])===i).forEach(x=>{ h+=tile(x[2],x[1],S[x[0]].length+' topics',`data-cy="subj" data-k="${x[0]}" style="--cy-c:${SUBCOL[(k++)%SUBCOL.length]}"`); });
  return card(`<h2>${R.mode==='pp'?'Shtender duel: pick':R.mode==='cf'?'Your challenge: pick':'Pick'} a subject</h2>`,'cy-head')+`<div class="shk-tiles cy-subj">${h}</div>`; }
@@ -140,7 +141,18 @@ function toggles(){ return `<div class="cy-tog">${Q('Makshan mode','data-cy="mk"
  +(R.mode==='live'?`<div class="cy-tog">${Q('Lightning Round','data-cy="lt"','tlk-small')}${P(R.lt?'now':'lock',R.lt?'On':'Off')}<span class="cy-sm">20 questions, 75 seconds. Answer as many right as you can!</span></div>`:''); }
 function topicList(){ const f=String(R.filt||'').toLowerCase(), Lt=topicIds().filter(id=>!f||skillName(id).toLowerCase().indexOf(f)>=0).sort((a,b)=>(mastered(b)-mastered(a))||a.localeCompare(b)).slice(0,120);
  return Lt.map(id=>Q((mastered(id)?'✓ ':'')+skillName(id),`data-cy="topic" data-id="${E(id)}"`,'tlk-wide cy-left')).join('')||'<p class="cy-sm">No topics match.</p>'; }
-function topicH(){ if(R.subj==='PAR') return parH(); const S=SUBJ.find(x=>x[0]===R.subj)||['','',''], mine=topicIds().filter(mastered);
+/* THE GAME DUEL (row G-E8, docs/games/designs/G-E8.md): the levels he reached in each game he played (server: arGameLevels), in the game's
+   order; the SERVER deals the duel (arGameOpen) and checks his chavrusa reached the level too. Classic or Lightning only (no Makshan). */
+function gameH(){ const G=R.gl||[];
+ return card(`<h2>🎮 Games: pick a level</h2><p class="cy-sm">You and your chavrusa race on a level you both reached. Your level now is on top.</p>${(R.mode==='live'?`<div class="cy-tog">${Q('Lightning Round','data-cy="lt"','tlk-small')}${P(R.lt?'now':'lock',R.lt?'On':'Off')}<span class="cy-sm">20 questions, 75 seconds. Answer as many right as you can!</span></div>`:'')}`,'cy-head')
+  +(G.length>1?`<div class="cy-row">${G.map(g=>Q(g.name,`data-cy="gjump" data-g="${E(g.id)}"`,'tlk-small')).join('')}</div>`:'')
+  +G.map(g=>{ const now=g.levels.filter(l=>l.now), rest=g.levels.filter(l=>!l.now).reverse(), all=!!(R.glAll&&R.glAll[g.id]), show=now.concat(all?rest:rest.slice(0,5));
+   return card(`<h3 id="cy-g-${E(g.id)}">${E(g.name)}</h3><div class="cy-list">${show.map(l=>Q((l.now?'Now: ':'✓ ')+l.name,`data-cy="glv" data-g="${E(g.id)}" data-l="${E(l.id)}"`,'tlk-wide cy-left')).join('')}</div>${rest.length>5&&!all?`<div class="cy-row">${Q('Show all '+g.levels.length+' levels',`data-cy="gall" data-g="${E(g.id)}"`,'tlk-small')}</div>`:''}`); }).join('')
+  +(G.length?'':card('<p class="cy-sm">Play a game first. Then you can duel on it!</p>')); }
+function gameGo(g,lv,again){ if(R.busy) return; R.busy=true; R.mk=false; R.tried={}; R.seenCh={}; const LT=!!R.lt;
+ if(!again) R.last={subj:'GAMES',game:g,lv,lt:LT,label:''}; Object.assign(R,{reveal:0,stk:0,lead:0,prevThem:0,shookFx:0,subj:'GAMES'});
+ C('arGameOpen',{game:g,lv,mode:LT?'lightning':'classic',av:R.av}).then(v=>{ R.busy=false; R.m=v; R.v='wait'; aDraw(); startPoll(); }).catch(err=>{ R.busy=false; R.err=msg(err); aDraw(); }); }
+function topicH(){ if(R.subj==='PAR') return parH(); if(R.subj==='GAMES') return gameH(); const S=SUBJ.find(x=>x[0]===R.subj)||['','',''], mine=topicIds().filter(mastered);
  return card(`<h2>${S[2]} ${E(S[1])}: pick a topic</h2>${mine.length>=2?`<div class="cy-row">${M('Mix of everything I mastered','data-cy="mix"')}${P('prog',mine.length+' topics')}</div>`:''}${toggles()}`,'cy-head')
   +card(`<label class="cy-find"><span aria-hidden="true">🔎</span><input class="cy-srch" type="search" autocomplete="off" placeholder="Find a topic…" aria-label="Find a topic" value="${E(R.filt)}"></label><div class="cy-list cy-tlist">${topicList()}</div>`); }
 function parH(){ const T=window.TLPAR, wk=T.week&&T.week(), lv=R.plv||((me().chm&&me().chm.lv)||3);
@@ -249,7 +261,7 @@ function cheersIn(Lc){ (Lc||[]).forEach(c=>{ if(R.seenCh[c.id]) return; R.seenCh
 function aAct(a,b){ R.err='';
 
  if(a==='home'){ stopAll(); R.cf=null; R.g=null; R.m=null; R.pp=null; R.v='home'; aDraw(); loadStats(); cfLoad(); return; }
- if(a==='new'){ R.mode='live'; R.v='subj'; return aDraw(); }
+ if(a==='new'){ R.mode='live'; R.v='subj'; R.gl=null; C('arGameLevels').then(x=>{ R.gl=(x&&x.games)||[]; if(R.v==='subj'&&R.mode==='live') aDraw(); }).catch(()=>{ R.gl=[]; }); return aDraw(); }
  if(a==='ppnew'){ R.mode='pp'; R.pp={step:'names',n:[first()==='You'?'Player 1':first(),'']}; R.v='pp'; return aDraw(); }
  if(a==='ppgo'){ const n=(document.getElementById('cy-p2')||{}).value||''; R.pp.n[1]=n.trim().slice(0,24)||'Player 2'; R.v='subj'; return aDraw(); }
  if(a==='join'){ R.mode='live'; R.code=''; R.v='join'; return aDraw(); }
@@ -266,6 +278,9 @@ function aAct(a,b){ R.err='';
  if(a==='ptopic'){ if(R.busy) return; R.busy=true; const nm=b.dataset.p, lv=R.plv||((me().chm&&me().chm.lv)||3); R.lastPar=[nm,lv]; R.lastIds=null; b.disabled=true;
   let done=false; const to=setTimeout(()=>{ if(done) return; done=true; R.busy=false; R.err='The Parsha could not open just now. Try again.'; aDraw(); },20000);
   window.TLPAR.quiz(nm,lv,10,qs=>{ if(done) return; done=true; clearTimeout(to); R.busy=false; R.subj='PAR'; goWith(qs,'Parshas '+nm+' (Level '+lv+')'); }); return; }
+ if(a==='glv') return gameGo(b.dataset.g,b.dataset.l);
+ if(a==='gall'){ R.glAll=Object.assign({},R.glAll,{[b.dataset.g]:1}); return aDraw(); }
+ if(a==='gjump'){ const h=document.getElementById('cy-g-'+b.dataset.g); if(h&&h.scrollIntoView) h.scrollIntoView({behavior:RM()?'auto':'smooth',block:'start'}); return; }
  if(a==='topic'||a==='mix'){ const ids=a==='mix'?topicIds().filter(mastered):[b.dataset.id]; R.lastIds=ids; R.lastPar=null; const S=SUBJ.find(x=>x[0]===R.subj)||['','',''];
   return goWith(build(ids,10),a==='mix'?S[1]+': mix of what I mastered':skillName(ids[0])); }
  if(a==='key'){ const k=b.dataset.k, n=R.mode==='cfjoin'?5:4;
@@ -289,6 +304,7 @@ function aAct(a,b){ R.err='';
  if(a==='shake'){ if(R.busy||!R.m) return; R.busy=true; C('arShake',R.m.code).then(r=>{ R.busy=false; if(r&&r.view) R.m=Object.assign(R.m,r.view); else { R.m.shake=Object.assign({},R.m.shake,{me:true}); } FX.ding(); if(r&&r.done&&!R.shookFx){ R.shookFx=1; confetti('arena',50); FX.fan(); loadStats(); } else if(!R.poll) startPoll(); aDraw(); }).catch(err=>{ R.busy=false; R.err=msg(err); aDraw(); }); return; }
  if(a==='taught'){ if(R.busy||!R.m) return; R.busy=true; C('arTeach',R.m.code).then(()=>{ R.busy=false; R.m.taught=true; aDraw(); }).catch(err=>{ R.busy=false; R.err=msg(err); aDraw(); }); return; }
  if(a==='rematch'){ const Ls=R.last; if(!Ls||R.busy) return; stopAll(); R.m=null; R.mode='live'; R.subj=Ls.subj; R.mk=Ls.mk; R.lt=!!Ls.lt;
+  if(Ls.game) return gameGo(Ls.game,Ls.lv,true);
   if(Ls.par&&window.TLPAR&&window.TLPAR.quiz){ R.busy=true; window.TLPAR.quiz(Ls.par[0],Ls.par[1],10,qs=>{ R.busy=false; goWith(qs,Ls.label.replace(/ · Makshan$/,''),true); }); return; }
   if(Ls.ids&&Ls.ids.length) goWith(build(Ls.ids,10),Ls.label.replace(/ · Makshan$/,''),true); return; }
  if(a==='cfans'){ const c=R.cf; if(!c) return; const i=c.i; if(c.picked[i]||R.busy) return; const k=+b.dataset.k; R.busy=true; c.picked[i]={c:k,pending:true}; b.disabled=true;
@@ -316,11 +332,28 @@ function gDraw(){ const back=G.v!=='menu'; view('games',GDEF,back,`<div class="c
 function lgList(){ try{ return (window.TLGAME&&typeof TLGAME.list==='function')?TLGAME.list():[]; }catch(e){ return []; } }
 function lgTiles(){ return lgList().map(g=>tile(g.icon||'🎮',g.name,g.blurb||'','data-cy="lg" data-id="'+E(g.id)+'"',g.subj?P('subj',g.subj):'')).join(''); }
 function mixTile(){ const d=mixDue(); if(!d.length) return ''; return tile('🔀','Daily Mix',d.length+' skill'+(d.length===1?'':'s')+' you already know: keep them strong','data-cy="mix"',P('now','Today'));}
+function pavilionWorld(){ return !!(K.studentWorld&&K.studentWorld()); }
+function pavilionArrival(oldChoices){
+ const contents=document.createElement('template');
+ contents.innerHTML=oldChoices;
+ const grid=contents.content.querySelector('.cy-menu');
+ if(!grid) return oldChoices;
+ const ext=grid.querySelector('[data-cy="tg"]');
+ if(ext) ext.remove();
+ const more=contents.content.querySelector('.cy-row');
+ return `<section class="cy-pavilion-world" aria-label="Game Pavilion">
+ <div class="cy-pavilion-plaque"><h2>Play and learn</h2><p>Choose a game to begin.</p></div>
+ <div class="cy-pavilion-space" aria-hidden="true"></div>
+ <section class="cy-pavilion-choices" aria-label="Game choices"><h3>From Tashbar</h3>${grid.outerHTML}
+ ${more?more.outerHTML:''}${ext?`<div class="cy-pavilion-other"><h3>From TorahGames.org</h3>${ext.outerHTML}</div>`:''}</section>
+ </section>`;
+}
 function menuH(){
  const best=mdBest();
- return card(`<div class="cy-hero"><div class="cy-medal" aria-hidden="true">🎪</div><div class="cy-grow"><h2>Play and learn</h2><p>Every right answer still counts.</p></div></div>`,'cy-glow')
+ const original=card(`<div class="cy-hero"><div class="cy-medal" aria-hidden="true">🎪</div><div class="cy-grow"><h2>Play and learn</h2><p>Every right answer still counts.</p></div></div>`,'cy-glow')
   +`<div class="shk-tiles cy-menu">${lgTiles()}${mdOk()?tile(icon('ycw-ic-detective','🕵️'),'Mistake Detective','Spot it. Fix it. Prove it. 6 cases from your lessons.','data-cy="md"',best?P('rank','Your best: ⭐ '+best):''):''}${kqOk()?tile(icon('ycw-ic-kodesh','📜'),'Kodesh Quest','Games at every Kodesh level: letters, brachos, pesukim, the parsha and more','data-cy="kq"',P('subj','Kodesh')):''}${tgOk()?tile('🎮','Torah Games','Chumash, Gemara, nekudos and more from TorahGames.org','data-cy="tg"',P('subj','Kodesh')):''}${mixTile()}${typeof window.tlJokeBook==='function'?tile('😂','My Joke Book','Every joke you cracked after a lesson','data-cy="jokes"'):''}</div>`
-  +(kqOk()?`<div class="cy-row">${Q('Kodesh Quest: only the Kodesh lands','data-cy="kqk"')}</div>`:''); }
+  +(kqOk()?`<div class="cy-row">${Q('Kodesh Quest: only the Kodesh lands','data-cy="kqk"')}</div>`:'');
+ return pavilionWorld()?pavilionArrival(original):original; }
 /* TORAH GAMES (2026-11-30): the free games of TorahGames.org (Rabbi Shmuel Kaufmann, Montreal), linked, not copied. Each one plays in a
    sealed frame (sandbox: scripts and its own saved progress only; it can never take the Chromebook to another site or open a window, so the
    site's outside links cannot be reached from here). Left out until a person decides: Alef Beis Game (its start picture shows a girl,
@@ -448,6 +481,27 @@ document.addEventListener('keydown',e=>{ const open=K.open, top=open[open.length
 .cy-tin{align-self:stretch;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 16px 16px;min-height:118px;box-sizing:border-box}
 .cy-tin .shk-ic{width:56px;height:56px;object-fit:contain;font-size:40px;line-height:56px}.cy-tin b{font-size:19px}.cy-tin small{font-size:16px;opacity:.85}.cy-tin .cy-pills{margin:2px 0 0}
 .cy-menu{grid-template-columns:repeat(3,1fr)}
+#shk-games:has(.cy-pavilion-world) .shk-veil{opacity:.28}
+#shk-games:has(.cy-pavilion-world)::before{content:"";position:fixed;inset:0;pointer-events:none;background:url("/pics/ycw-c-pavilion-1.webp") left center/33.334% 100% no-repeat,url("/pics/ycw-c-pavilion-2.webp") center/33.334% 100% no-repeat,url("/pics/ycw-c-pavilion-3.webp") right center/33.334% 100% no-repeat;z-index:0}
+#shk-games:has(.cy-pavilion-world)>.shk-bg{z-index:-1}
+#shk-games:has(.cy-pavilion-world)>.shk-top,#shk-games:has(.cy-pavilion-world)>.shk-body{position:relative;z-index:1}
+.cy-pav:has(.cy-pavilion-world){width:min(1040px,100%);max-width:none;margin-inline:auto}
+.cy-pavilion-world{position:relative;padding:8px 8px 18px;overflow-wrap:anywhere}
+.cy-pavilion-plaque,.cy-pavilion-choices{background:#fffaf0;color:#382814;border:1px solid #9d7137;border-radius:16px;box-shadow:0 3px 16px #36210c42}
+.cy-pavilion-plaque{width:max-content;max-width:100%;padding:10px 15px;box-sizing:border-box}
+.cy-pavilion-plaque h2,.cy-pavilion-plaque p{margin:0}.cy-pavilion-plaque p{margin-top:3px}
+.cy-pavilion-space{height:clamp(90px,27vh,260px)}
+.cy-pavilion-choices{padding:10px 12px}
+.cy-pavilion-choices h3{margin:2px 0 7px;font-size:1.05em}
+.cy-pavilion-choices .cy-menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:8px}
+#shk-games .cy-pavilion-choices .cy-menu>.cy-tile{grid-column:auto}
+#shk-games .cy-pavilion-choices .cy-tile{min-height:46px;width:100%;text-align:left}
+.cy-pavilion-choices .cy-tin{display:flex;flex-direction:row;align-items:center;gap:8px;min-height:0;padding:0}.cy-pavilion-choices .cy-tin .shk-ic{width:28px;height:28px;line-height:28px;font-size:22px;object-fit:contain}
+.cy-pavilion-choices .cy-tin small,.cy-pavilion-choices .cy-tin .cy-pills{display:none}
+.cy-pavilion-other{margin-top:10px;padding-top:8px;border-top:1px solid #bd9c72}
+.cy-pavilion-other .cy-tile{width:auto}
+.cy-pavilion-world button:focus-visible{outline:3px solid #102b65;outline-offset:2px}
+
 .cy-tgh{margin:18px 4px 8px;font-size:20px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.5)}.cy-tg{grid-template-columns:repeat(4,1fr)}.cy-tg>.cy-tile:first-child:nth-last-child(5){grid-column:auto}
 .tgov{position:fixed;inset:0;z-index:2147483300;background:#0F172A;display:flex;flex-direction:column}
 .tgov .tgbar{display:flex;align-items:center;gap:12px;padding:8px 12px 8px 18px;color:#fff;min-height:60px;box-sizing:border-box}.tgov .tgbar b{font-size:20px}.tgov .tgbar small{opacity:.7;flex:1}
@@ -470,11 +524,11 @@ document.addEventListener('keydown',e=>{ const open=K.open, top=open[open.length
 .cy-av{font-size:38px;line-height:1}.cy-nm{font-weight:800;font-size:17px;overflow-wrap:anywhere}.cy-sc{font-size:46px;font-weight:900;line-height:1.1;color:#1E1B4B}
 .cy-vs{font-size:28px;font-weight:900;color:#C7881B}.cy-vsbig{font-size:46px}
 .cy-lights{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:6px 0}.cy-lights i{width:12px;height:12px;border-radius:50%;background:rgba(30,27,75,.15)}
-.cy-lights i.on{background:#22C55E}.cy-lights i.no{background:#F87171}.cy-lights i.did{background:#F2B84B}
+.cy-lights i.on{background:#22C55E}@media (max-width:420px){.cy-lights{gap:2px;flex-wrap:nowrap}.cy-lights i{width:10px;height:10px}}.cy-lights i.no{background:#F87171}.cy-lights i.did{background:#F2B84B}
 .cy-count{display:grid;place-items:center;min-height:140px}.cy-count b{font-size:110px;font-weight:900;color:#E3A43A;text-shadow:0 6px 0 #fff,0 10px 30px rgba(170,110,10,.35)}
 .cy-pop{animation:cy-pop .5s cubic-bezier(.2,1.6,.4,1) both}@keyframes cy-pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
 .cy-fuse{position:relative;height:28px;border-radius:14px;background:rgba(30,27,75,.12);overflow:hidden}.cy-fuse i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#F59E0B,#FCD34D);transition:width .25s linear}.cy-fuse.hot i{background:linear-gradient(90deg,#EF4444,#F59E0B)}.cy-fuse b{position:relative;display:block;text-align:center;line-height:28px;font-weight:900}
-.cy-qh{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.cy-qt{font-size:clamp(20px,2.4vw,26px);font-weight:800;line-height:1.35;margin:4px 0 12px}
+.cy-qh{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.cy-qt{font-size:clamp(20px,2.4vw,26px);font-weight:800;line-height:1.35;margin:4px 0 12px}.cy-qt.cy-qbig{font-size:clamp(40px,5vw,56px);line-height:1.15;text-align:center;letter-spacing:.02em}
 .cy-pic{font-size:34px;text-align:center;margin:6px 0}
 .cy-claim{margin-top:10px;padding:12px 14px;border-radius:16px;background:#FFF3D6;border:2px dashed #F2A10F;font-size:.85em}
 .cy-ops{display:grid;gap:10px}.tlk.tlk-quiet.cy-op{justify-content:flex-start;text-align:left;min-height:60px;white-space:pre-wrap}
@@ -500,12 +554,12 @@ document.addEventListener('keydown',e=>{ const open=K.open, top=open[open.length
 .cy-stamp{display:inline-block;transform:rotate(-8deg);font-size:40px;font-weight:900;letter-spacing:.1em;color:#16A34A;border:5px solid #16A34A;border-radius:12px;padding:2px 16px;margin:6px 0 10px}
 .cy-stampgo{animation:cy-stamp .45s cubic-bezier(.2,1.6,.4,1) both}@keyframes cy-stamp{from{transform:rotate(-8deg) scale(2.2);opacity:0}to{transform:rotate(-8deg) scale(1);opacity:1}}
 .cy-truth{display:grid;gap:8px;font-size:17px}.cy-truth small{display:block;font-size:16px;opacity:.75}.cy-truth b{font-size:20px}.cy-why{padding:10px 12px;border-radius:12px;background:#FFFBEB}
-.cy-banner{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:5;padding:12px 26px;border-radius:999px;font-size:22px;font-weight:900;background:#fff;color:#1E1B4B;box-shadow:0 10px 30px rgba(30,27,75,.25);animation:cy-ban 1.5s ease both;pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.cy-banner{position:fixed;top:78px;left:50%;transform:translateX(-50%);z-index:5;padding:12px 26px;border-radius:999px;font-size:22px;font-weight:900;background:#fff;color:#1E1B4B;box-shadow:0 10px 30px rgba(30,27,75,.25);animation:cy-ban 1.5s ease both;pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
 .cy-b-ok{background:#DCFCE7;color:#14532D}.cy-b-no{background:#FEF3C7;color:#78350F}.cy-b-pink{background:#FFE4EC;color:#9D174D}
 @keyframes cy-ban{0%{opacity:0;transform:translate(-50%,16px) scale(.9)}15%,80%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-8px)}}
 .cy-conf{position:fixed;top:-12px;width:10px;height:14px;border-radius:2px;z-index:4;pointer-events:none;animation:cy-fall 2.6s linear both}
 @keyframes cy-fall{to{transform:translate3d(0,105vh,0) rotate(540deg)}}
-@media (max-width:600px){.cy-menu,.cy-tg{grid-template-columns:1fr 1fr}.cy-hero{gap:12px}.cy-medal{width:60px;height:60px;font-size:34px}.cy-code b{width:52px;height:66px;font-size:36px}.cy-sc{font-size:36px}.cy-board{gap:6px}.cy-pod{padding:12px 6px}.cy-vs{font-size:20px}.cy-count b{font-size:84px}.cy-pw{grid-template-columns:1fr}.cy-pwi{grid-template-columns:auto auto 1fr;justify-items:start;align-items:center;text-align:left}.cy-banner{font-size:18px;bottom:20px}}
+@media (max-width:600px){.cy-menu,.cy-tg{grid-template-columns:1fr 1fr}.cy-hero{gap:12px}.cy-medal{width:60px;height:60px;font-size:34px}.cy-code b{width:52px;height:66px;font-size:36px}.cy-sc{font-size:36px}.cy-board{gap:6px}.cy-pod{padding:12px 6px}.cy-vs{font-size:20px}.cy-count b{font-size:84px}.cy-pw{grid-template-columns:1fr}.cy-pwi{grid-template-columns:auto auto 1fr;justify-items:start;align-items:center;text-align:left}.cy-banner{font-size:18px;top:112px}}
 @media (prefers-reduced-motion:reduce){.cy-medal,.cy-crown,.cy-pop,.cy-stampgo,.cy-banner{animation:none!important}.cy-bar i,.cy-fuse i{transition:none}}`; document.head.appendChild(s); })();
 window.SHC={arena:R,md:G,bbOk,clOk,build,skillsBy};
 })();

@@ -8,6 +8,8 @@
    The floating "Sign out" button and the corner menu are deleted: Sign out is on his home and in Me. */
 (function(){
  var IDLE=5*60000, last=Date.now();
+ /* The student Library forwards only foreground, trusted iframe user activity. */
+ document.addEventListener('tashbar-reader-active',function(){ last=Date.now(); });
  ['pointerdown','keydown','touchstart','wheel'].forEach(function(ev){ document.addEventListener(ev,function(){ last=Date.now(); },{passive:true,capture:true}); });
  function signedIn(){ try{ return typeof A!=='undefined'&&A&&A.view!=='signin'&&!!A.st; }catch(e){ return false; } }
  /* Head of School 2026-11-11: any Sign out saves the boy's work first (state + answers not yet sent), then signs out to the home keypad. */

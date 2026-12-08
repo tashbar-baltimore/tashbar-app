@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* GAMES SPRINT, ART AND SOUND seat: the shared 3D models of the game worlds, drawn in code (docs/games/ART-KIT.md).
    Run:  node tools/game-art/models.js [only-id ...]      writes art/models/<id>.glb
-   Low-poly, flat-shaded, colours in the vertices (no textures: tiny files, fast on a slow Chromebook). One unit = one metre.
+   Low-poly, flat-shaded, colours in the vertices; the *-2 models also wear the painted library textures (art/pics/game-tex-*.webp, by uri, so the files stay tiny). One unit = one metre.
    Every model stands on y = 0, faces +z, and is made of named parts (nodes) so a game can move them (the eagle's wings, a boy's arms).
    The Mountain Kingdom palette (docs/WORLD.md): sky blue, meadow green, warm stone, sunrise gold, waterfall white.
    Picture rules (docs/HANDOFF-PICS.md): boys and men only, modest frum dress (kippah, long sleeves, tzitzis); no text; no other
@@ -22,11 +22,12 @@ const C = {
 
 /* ---------- geometry: every builder returns { p:[x,y,z...], c:[r,g,b...] } as flat triangles (non-indexed, flat shaded) ---------- */
 let rs = 7; const rnd = () => { rs = (rs * 16807) % 2147483647; return (rs - 1) / 2147483646; };
-function G() { return { p: [], c: [] }; }
-function tri(g, a, b, c, colr) { g.p.push(...a, ...b, ...c); for (let i = 0; i < 3; i++) g.c.push(...colr); }
+function G() { return { p: [], c: [], x: [] }; }   /* x: one painted-texture tag per triangle (null = vertex colour only) */
+function tri(g, a, b, c, colr) { g.p.push(...a, ...b, ...c); for (let i = 0; i < 3; i++) g.c.push(...colr); g.x.push(null); }
 function quad(g, a, b, c, d, colr) { tri(g, a, b, c, colr); tri(g, a, c, d, colr); }
-function merge(...gs) { const g = G(); for (const x of gs) { g.p.push(...x.p); g.c.push(...x.c); } return g; }
-function xf(g, f) { const o = G(); for (let i = 0; i < g.p.length; i += 3) o.p.push(...f([g.p[i], g.p[i + 1], g.p[i + 2]])); o.c = g.c.slice(); return o; }
+const tags = g => g.x && g.x.length === g.p.length / 9 ? g.x : new Array(g.p.length / 9).fill(null);
+function merge(...gs) { const g = G(); for (const x of gs) { g.p.push(...x.p); g.c.push(...x.c); g.x.push(...tags(x)); } return g; }
+function xf(g, f) { const o = G(); for (let i = 0; i < g.p.length; i += 3) o.p.push(...f([g.p[i], g.p[i + 1], g.p[i + 2]])); o.c = g.c.slice(); o.x = tags(g).slice(); return o; }
 const move = (g, x, y, z) => xf(g, v => [v[0] + x, v[1] + y, v[2] + z]);
 const scale = (g, x, y, z) => xf(g, v => [v[0] * x, v[1] * (y == null ? x : y), v[2] * (z == null ? x : z)]);
 const rotY = (g, a) => xf(g, v => [v[0] * Math.cos(a) + v[2] * Math.sin(a), v[1], -v[0] * Math.sin(a) + v[2] * Math.cos(a)]);
@@ -67,7 +68,15 @@ function ico(r, sub, hx, jit, sq, soft) { const t = (1 + Math.sqrt(5)) / 2; let 
   return g; }
 function nrm(v) { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; }
 const sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-function recolor(g, f) { const o = { p: g.p.slice(), c: g.c.slice() }; for (let i = 0; i < o.c.length; i += 9) { const y = (o.p[i + 1] + o.p[i + 4] + o.p[i + 7]) / 3, nc = f(y, [o.c[i], o.c[i + 1], o.c[i + 2]]); if (nc) for (let k = 0; k < 3; k++) o.c.splice(i + k * 3, 3, ...nc); } return o; }
+function recolor(g, f) { const o = { p: g.p.slice(), c: g.c.slice(), x: tags(g).slice() }; for (let i = 0; i < o.c.length; i += 9) { const y = (o.p[i + 1] + o.p[i + 4] + o.p[i + 7]) / 3, nc = f(y, [o.c[i], o.c[i + 1], o.c[i + 2]]); if (nc) for (let k = 0; k < 3; k++) o.c.splice(i + k * 3, 3, ...nc); } return o; }
+/* PAINTED (Look A, HoS 2026-12-03; docs/games/ART-KIT.md): tex(g, id, tile) wears the library texture art/pics/<id>.webp on every triangle,
+   one tile per `tile` metres (box projection, so it never stretches); the vertex colour keeps only the baked light (grey, 0.55-1), so the
+   painting shows its own colours. retag(g, f) picks a texture per triangle from its height and normal (snow on a peak's top). */
+function tex(g, id, tile, tint) {   /* tint: an sRGB hex the painting is multiplied by (darker pine needles) */ const o = { p: g.p.slice(), c: g.c.slice(), x: new Array(g.p.length / 9).fill({ id, tile: tile || 2 }) };
+  let top = 0; for (let i = 0; i < o.c.length; i += 3) top = Math.max(top, o.c[i] + o.c[i + 1] + o.c[i + 2]);
+  for (let i = 0; i < o.c.length; i += 3) { const k = Math.max(0.55, Math.min(1, (o.c[i] + o.c[i + 1] + o.c[i + 2]) / (top || 1))); const tn = tint ? col(tint) : [1, 1, 1]; o.c[i] = k * tn[0]; o.c[i + 1] = k * tn[1]; o.c[i + 2] = k * tn[2]; }
+  return o; }
+function retag(g, f) { const o = { p: g.p.slice(), c: g.c.slice(), x: tags(g).slice() }; for (let t = 0; t < o.x.length; t++) { const i = t * 9, y = (o.p[i + 1] + o.p[i + 4] + o.p[i + 7]) / 3; const n = f(y, o.x[t]); if (n !== undefined) o.x[t] = n; } return o; }
 
 /* ---------- the models: { parts: [{ name, g, t:[x,y,z] (pivot), children? }] } ---------- */
 const P = (name, g, t, children) => ({ name, g, t: t || [0, 0, 0], children: children || [] });
@@ -108,6 +117,32 @@ const MODELS = {
       move(rotX(cyl(0.05, 0.05, 0.015, 8, C.goldDeep, { open: true }), Math.PI / 2), 0, 2.25, 0)))] }),
   /* a crystal (a found piece, a key) */
   'game-crystal': () => ({ parts: [P('crystal', merge(cyl(0.18, 0.26, 0.35, 6, C.crystalDeep), cyl(0.26, 0, 0.6, 6, C.crystal, { y0: 0.35 })))] }),
+  /* ---- PAINTED versions (Look A, HoS 2026-12-03): the same shapes wearing the GAME-TEX-1 paintings (art/pics/game-tex-*.webp, loaded
+     by the model itself: three.js GLTFLoader fetches ../pics/<id>.webp next to /models/). New ids; the flat-coloured files above never change. ---- */
+  'game-stone-2': () => ({ parts: [P('stone', tex(slab(1.2, 0.35, 1.0, 0.06, C.stone), 'game-tex-goldstone', 3))] }),
+  'game-plank-2': () => ({ parts: [P('plank', tex(merge(slab(1.3, 0.12, 0.34, 0.025, C.wood), box(-0.6, -0.08, -0.17, -0.5, 0, 0.17, C.woodDark), box(0.5, -0.08, -0.17, 0.6, 0, 0.17, C.woodDark)), 'game-tex-planks', 1.4))] }),
+  'game-pine-2': () => ({ parts: [P('pine', merge(tex(cyl(0.12, 0.09, 0.6, 6, C.trunk), 'game-tex-bark', 0.8), tex(merge(cyl(0.85, 0, 1.3, 7, C.pine, { y0: 0.45 }), cyl(0.68, 0, 1.1, 7, C.pineLight, { y0: 1.05 }), cyl(0.48, 0, 0.9, 7, C.pine, { y0: 1.6 })), 'game-tex-meadow', 1.2, '#7fae86')))] }),
+  'game-rock-2': () => { rs = 19; return { parts: [P('rock', tex(move(ico(0.55, 1, C.rock, 0.18, 0.7), 0, 0.3, 0), 'game-tex-granite', 1.5))] }; },
+  'game-peak-2': () => { rs = 41; const m = tex(xf(ico(4, 1, C.rock, 0.12, 1), v => [v[0], Math.max(0, v[1] * 1.6 + 1.2), v[2]]), 'game-tex-granite', 4);
+    return { parts: [P('peak', retag(m, y => y > 5.0 ? { id: 'game-tex-snow', tile: 4 } : y < 1.4 ? { id: 'game-tex-meadow', tile: 4 } : undefined))] }; },
+  'game-island-2': () => { rs = 53; const top = xf(cyl(2.4, 2.4, 0.4, 9, C.meadow), v => [v[0] * (1 + 0.06 * rnd()), v[1], v[2]]);
+    const under = xf(cyl(2.3, 0.2, 2.2, 9, C.stoneDark), v => [v[0], -v[1], v[2]]);
+    return { parts: [P('island', merge(tex(under, 'game-tex-canyon', 3), retag(tex(top, 'game-tex-trail', 3), (y) => y > 0.39 ? { id: 'game-tex-meadow', tile: 4 } : undefined)))] }; },
+  'game-gate-2': () => ({ parts: [P('gate', merge(tex(merge(box(-2.2, 0, -0.5, -0.9, 3.4, 0.5, C.stone), box(0.9, 0, -0.5, 2.2, 3.4, 0.5, C.stone), box(-0.9, 2.6, -0.45, 0.9, 3.4, 0.45, C.stoneLight),
+      box(-2.3, -0.01, -0.6, 2.3, 0.3, 0.6, C.stoneDark), box(-2.25, 3.4, -0.55, 2.25, 3.62, 0.55, C.stoneDark)), 'game-tex-goldstone', 2.2), tex(merge(box(-0.9, 2.95, 0.451, 0.9, 3.1, 0.47, C.gold), box(-0.9, 2.95, -0.47, 0.9, 3.1, -0.451, C.gold)), 'game-tex-brass', 1)))] }),
+  'game-lantern-2': () => ({ parts: [P('lantern', merge(tex(cyl(0.06, 0.05, 1.6, 6, C.woodDark), 'game-tex-planks', 0.8), tex(merge(box(-0.17, 1.6, -0.17, 0.17, 1.64, 0.17, C.goldDeep),
+      box(-0.17, 1.64, -0.17, -0.13, 1.98, -0.13, C.goldDeep), box(0.13, 1.64, -0.17, 0.17, 1.98, -0.13, C.goldDeep), box(-0.17, 1.64, 0.13, -0.13, 1.98, 0.17, C.goldDeep), box(0.13, 1.64, 0.13, 0.17, 1.98, 0.17, C.goldDeep),
+      cyl(0.24, 0, 0.16, 4, C.goldDeep, { y0: 1.98 }), box(-0.015, 2.14, -0.015, 0.015, 2.2, 0.015, C.goldDeep), move(rotX(cyl(0.05, 0.05, 0.015, 8, C.goldDeep, { open: true }), Math.PI / 2), 0, 2.25, 0)), 'game-tex-brass', 0.5),
+      move(ico(0.11, 1, C.lantern, 0, 1.3, true), 0, 1.81, 0)))] }),
+  /* winter (Snowline, the peaks): a pine with snow on each tier, and a peak mostly under snow */
+  'game-pine-snow-2': () => { const T = [[0.85, 1.3, 0.45], [0.68, 1.1, 1.05], [0.48, 0.9, 1.6]];
+    const needles = tex(merge(...T.map(([r, h, y0]) => cyl(r, 0, h, 7, C.pine, { y0 }))), 'game-tex-meadow', 1.2, '#7fae86');
+    const R = ([r, h, y0], y) => r * (1 - (y - y0) / h) * 1.03;   /* the tier's radius at height y, a hair outside so the snow sits on it */
+    const caps = tex(merge(...T.map((t, i) => { const top = i < 2 ? T[i + 1][2] + 0.04 : t[2] + t[1], a = t[2] + (top - t[2]) * (i < 2 ? 0.35 : 0.55);
+      return cyl(R(t, a), i < 2 ? R(t, top) : 0, top - a, 7, C.snow, { y0: a, open: true }); })), 'game-tex-snow', 1.2);   /* snow on the part of each tier he sees */
+    return { parts: [P('pine', merge(tex(cyl(0.12, 0.09, 0.6, 6, C.trunk), 'game-tex-bark', 0.8), needles, caps))] }; },
+  'game-peak-snow-2': () => { rs = 41; const m = tex(xf(ico(4, 1, C.rock, 0.12, 1), v => [v[0], Math.max(0, v[1] * 1.6 + 1.2), v[2]]), 'game-tex-granite', 4);
+    return { parts: [P('peak', retag(m, y => y > 2.6 ? { id: 'game-tex-snow', tile: 2 } : undefined))] }; },
   /* the boy (him, the player): 1.4 m, a kippah, a white long-sleeved shirt, tzitzis strings, dark trousers. Parts: head, armL, armR, legL, legR */
   'game-boy': () => person({ h: 1.0, shirt: C.shirt, pants: C.pants, kippah: true }),
   /* the guide (a rebbe): 1.8 m, a black hat, a beard, a dark suit, white shirt */
@@ -134,27 +169,42 @@ function person(o) { const s = o.h;   /* s scales a 1.4 m boy */
   return { parts: [P('body', sc(torso), [0, 0.6 * s, 0], [P('head', sc(head), [0, 0.47 * s, 0]), P('armL', sc(arm()), [0.255 * s, 0.44 * s, 0]), P('armR', sc(arm()), [-0.255 * s, 0.44 * s, 0]),
     P('legL', sc(leg()), [0.09 * s, 0, 0]), P('legR', sc(leg()), [-0.09 * s, 0, 0])])] }; }
 
-/* ---------- GLB writer (glTF 2.0, one material with vertex colours, flat normals) ---------- */
+/* ---------- GLB writer (glTF 2.0, vertex colours, flat normals; a painted part gets its own material, UVs and the library texture by uri) ---------- */
 function glb(model) {
   const nodes = [], meshes = [], accessors = [], views = [], chunks = []; let off = 0;
   const pushBuf = (arr, target) => { const b = Buffer.from(arr.buffer, arr.byteOffset, arr.byteLength); const pad = (4 - (b.length % 4)) % 4; views.push({ buffer: 0, byteOffset: off, byteLength: b.length, target });
     chunks.push(b, Buffer.alloc(pad)); off += b.length + pad; return views.length - 1; };
-  function addPart(part) {
-    const g = part.g, n = g.p.length / 3, pos = new Float32Array(g.p), nor = new Float32Array(g.p.length), colr = new Float32Array(n * 4);
+  const mats = [{ name: 'kingdom', pbrMetallicRoughness: { baseColorFactor: [1, 1, 1, 1], metallicFactor: 0, roughnessFactor: 0.85 } }], images = [], textures = [], matOf = {};
+  const material = t => { if (!t) return 0; if (matOf[t.id] == null) { images.push({ uri: '../pics/' + t.id + '.webp', mimeType: 'image/webp' });
+      textures.push({ sampler: 0, source: images.length - 1, extensions: { EXT_texture_webp: { source: images.length - 1 } } });
+      mats.push({ name: t.id, pbrMetallicRoughness: { baseColorTexture: { index: textures.length - 1 }, baseColorFactor: [1, 1, 1, 1], metallicFactor: t.id === 'game-tex-brass' ? 0.6 : 0, roughnessFactor: t.id === 'game-tex-brass' ? 0.45 : 0.9 } });
+      matOf[t.id] = mats.length - 1; } return matOf[t.id]; };
+  function prim(g, ts) {   /* the triangles ts of g as one primitive (one material) */
+    const n = ts.length * 3, pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), colr = new Float32Array(n * 4), t0 = g.x[ts[0]], uv = t0 ? new Float32Array(n * 2) : null;
     const mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity];
-    for (let i = 0; i < n; i++) { for (let k = 0; k < 3; k++) { mn[k] = Math.min(mn[k], pos[i * 3 + k]); mx[k] = Math.max(mx[k], pos[i * 3 + k]); } colr.set([g.c[i * 3], g.c[i * 3 + 1], g.c[i * 3 + 2], 1], i * 4); }
-    for (let i = 0; i < n; i += 3) { const a = [pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]], b = [pos[i * 3 + 3], pos[i * 3 + 4], pos[i * 3 + 5]], c = [pos[i * 3 + 6], pos[i * 3 + 7], pos[i * 3 + 8]];
-      const nv = nrm(cross(sub3(b, a), sub3(c, a))); for (let k = 0; k < 3; k++) nor.set(nv, (i + k) * 3); }
+    ts.forEach((t, j) => { for (let k = 0; k < 9; k++) pos[j * 9 + k] = g.p[t * 9 + k];
+      const P3 = k => [pos[j * 9 + k * 3], pos[j * 9 + k * 3 + 1], pos[j * 9 + k * 3 + 2]], A = P3(0), B = P3(1), Cc = P3(2), nv = nrm(cross(sub3(B, A), sub3(Cc, A)));   /* from the stored 32-bit positions, as before */
+      const ax = Math.abs(nv[0]) >= Math.abs(nv[1]) && Math.abs(nv[0]) >= Math.abs(nv[2]) ? 0 : Math.abs(nv[1]) >= Math.abs(nv[2]) ? 1 : 2;
+      [A, B, Cc].forEach((v, k) => { const i = j * 3 + k; nor.set(nv, i * 3); colr.set([g.c[t * 9 + k * 3], g.c[t * 9 + k * 3 + 1], g.c[t * 9 + k * 3 + 2], 1], i * 4);
+        for (let q = 0; q < 3; q++) { mn[q] = Math.min(mn[q], pos[i * 3 + q]); mx[q] = Math.max(mx[q], pos[i * 3 + q]); }   /* from the stored 32-bit value, as before */
+        if (uv) { const tl = t0.tile, u = ax === 0 ? v[2] : v[0], w = ax === 1 ? v[2] : v[1]; uv.set([u / tl, -w / tl], i * 2); } }); });
+    const pv = pushBuf(pos, 34962), nv = pushBuf(nor, 34962), cv = pushBuf(colr, 34962);
+    accessors.push({ bufferView: pv, componentType: 5126, count: n, type: 'VEC3', min: mn, max: mx }, { bufferView: nv, componentType: 5126, count: n, type: 'VEC3' }, { bufferView: cv, componentType: 5126, count: n, type: 'VEC4' });
+    const at = { POSITION: accessors.length - 3, NORMAL: accessors.length - 2, COLOR_0: accessors.length - 1 };
+    if (uv) { accessors.push({ bufferView: pushBuf(uv, 34962), componentType: 5126, count: n, type: 'VEC2' }); at.TEXCOORD_0 = accessors.length - 1; }
+    return { attributes: at, material: material(t0) }; }
+  function addPart(part) {
+    const g = part.g, nt = g.p.length / 9, x = tags(g); g.x = x; const groups = new Map();
+    for (let t = 0; t < nt; t++) { const k = x[t] ? x[t].id + '@' + x[t].tile : ''; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(t); }
     let mesh;
-    if (n) { const pv = pushBuf(pos, 34962), nv = pushBuf(nor, 34962), cv = pushBuf(colr, 34962);
-      accessors.push({ bufferView: pv, componentType: 5126, count: n, type: 'VEC3', min: mn, max: mx }, { bufferView: nv, componentType: 5126, count: n, type: 'VEC3' }, { bufferView: cv, componentType: 5126, count: n, type: 'VEC4' });
-      const a = accessors.length; meshes.push({ name: part.name, primitives: [{ attributes: { POSITION: a - 3, NORMAL: a - 2, COLOR_0: a - 1 }, material: 0 }] }); mesh = meshes.length - 1; }
+    if (nt) { meshes.push({ name: part.name, primitives: [...groups.values()].map(ts => prim(g, ts)) }); mesh = meshes.length - 1; }
     const node = { name: part.name, translation: part.t }; if (mesh != null) node.mesh = mesh; nodes.push(node); const idx = nodes.length - 1;
     if (part.children.length) node.children = part.children.map(addPart);
     return idx; }
   const roots = model.parts.map(addPart);
   const json = { asset: { version: '2.0', generator: 'Tashbar tools/game-art/models.js' }, scene: 0, scenes: [{ nodes: roots }], nodes, meshes, accessors, bufferViews: views,
-    materials: [{ name: 'kingdom', pbrMetallicRoughness: { baseColorFactor: [1, 1, 1, 1], metallicFactor: 0, roughnessFactor: 0.85 } }], buffers: [{ byteLength: off }] };
+    materials: mats, buffers: [{ byteLength: off }] };
+  if (images.length) Object.assign(json, { images, textures, samplers: [{ magFilter: 9729, minFilter: 9987, wrapS: 10497, wrapT: 10497 }], extensionsUsed: ['EXT_texture_webp'] });
   let js = Buffer.from(JSON.stringify(json)); js = Buffer.concat([js, Buffer.alloc((4 - js.length % 4) % 4, 0x20)]);
   const bin = Buffer.concat(chunks), total = 12 + 8 + js.length + 8 + bin.length, h = Buffer.alloc(12);
   h.writeUInt32LE(0x46546C67, 0); h.writeUInt32LE(2, 4); h.writeUInt32LE(total, 8);
