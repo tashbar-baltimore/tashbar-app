@@ -19,7 +19,7 @@ DONE
 NEXT
 1. DONE: the core's 'world' input is live (#1362, merged 2026-12-08): inputFor 'world' + targets(item) + api.answer(value); world.focus for the keys. The page (src/GameMapsUI.html) uses it.
 2. DONE, LIVE (#1373 merged 2026-12-08): src/MapData.html (window.TLMAPDATA: G and MAPS moved unchanged from src/CoreKitActs.html, loaded before it; plus world = 85 Natural Earth outlines: 7 continents, 5 oceans, the rungs' countries, 50 states, ids as GM_PLACES; tools/mapdata-ne.js rebuilds it and checks points). britain = the Great Britain island (no England outline at 110m); Maryland's bay stays with GM_MD.
-3. The server is complete. What is left is the page (src/GameMapsUI.html: scenes, the world input, the glider) and gate 2, which wait on the core's 'world' input (NEXT 1) and the kit (G-KIT, NEXT 4). Until then: the shared map data file (NEXT 2), and art orders for the scenes (design section 10) if not yet ordered.
+3. IN PROGRESS (2026-12-08): the page src/GameMapsUI.html is built and wired (Photos.js, Speed.js, GameKingdom.js region 'maps'): the Flight School valley on TLStage (five buildings, keymap layout for A3, brass compass arrows with N/E/S/W plates, lit rings, the glider, raycast taps, a flat 2D version). Look harness: scratchpad maplook.js (LV=A1). EXACT NEXT STEP: on phone the valley is too far away (raise the camera less, bring it closer); check the glider in a 'fly' frame, the A3 keymap and the flat version; then add tools/screens/maps.js and a page part in tests/lib/gamemaps.js; then gate 2 (fresh reviewer, gate 5 briefs).
 4. Gate 2 (the 30-second sample) waits for the kit (G-KIT) to be live.
 
 DECIDED

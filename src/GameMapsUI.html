@@ -1,0 +1,282 @@
+<script>
+/* GameMapsUI.html: THE MAP TOWER, the boy's page of the maps and timelines game (Games Sprint row G-E6, design docs/games/designs/G-E6.md;
+   server side src/GameMaps.js, the same item shape [op, prompt, RIGHT, targets, extra]). He flies Reb Gedalya's glider: every answer IS
+   a flight. He taps the way to fly (the compass arrows), the place to land (a lit building, a coloured field) or the card to hang.
+   Gate 2 sample: Flight School, the valley (chapter 1: A1 Four ways, A2 Go around, A3 Read the key). Other item kinds land on a ring of
+   plates until their own scenes are built (gate 3).
+   The input is the core's 'world' (docs/games/CORE-API.md): targets(item) gives the lit targets, the scene draws them and calls
+   api.answer(value) on a tap; the keys 1-9, Tab and Enter work too (the core's off-screen keys; world.focus shows which one).
+   The world is the game kit's stage (src/GameKitStage.html, TLStage), painted textures only; the flat version paints the same valley
+   from above. No double slash in this file (HtmlService rule). */
+(function () {
+  if (!window.TLGAME || !window.TLGAME.register) return;
+  var W = window;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var LOG = []; W.GMAPS = { log: LOG };   /* the look harness reads this (tools/screens/maps.js) */
+  function note(k, o) { var e = o || {}; e.k = k; e.t = W.performance ? performance.now() : Date.now(); LOG.push(e); if (LOG.length > 400) LOG.shift(); }
+
+  /* ---------- the data the page needs (the same ids as src/GameMaps.js) ---------- */
+  var VALLEY = { school: [0, 0], shul: [0, 2], house: [2, 0], store: [0, -2], park: [-2, 0] };   /* GM_VALLEY: x east, y north */
+  var KEYMAP = { park: [-2, 0, 'green'], road: [0, 0, 'black'], lake: [2, 0, 'blue'], hospital: [0, 2, 'cross'] };   /* GM_KEYMAP */
+  var DIRS = { N: 'north', E: 'east', S: 'south', W: 'west', NE: 'north-east', SE: 'south-east', SW: 'south-west', NW: 'north-west' };
+  var NAMES = { school: 'the school', shul: 'the shul', house: 'the house', store: 'the store', park: 'the park', road: 'the road', lake: 'the lake', hospital: 'the hospital' };
+  function op(it) { return it && it.d ? String(it.d[0]) : ''; }
+  function right(it) { return it && it.d ? String(it.d[2]) : ''; }
+  function lit(it) { return it && it.d ? String(it.d[3] || '').split('|').filter(Boolean) : []; }
+  function slotCards(it) { var x = String(it.d[4] || ''), i = x.indexOf(':'); return i > 0 ? x.slice(i + 1) : ''; }
+  function nameOf(it, v) {
+    var o = op(it);
+    if (o === 'head') return DIRS[v] || v;
+    if (o === 'slot') return 'gap ' + (Number(v) + 1);
+    if (NAMES[v]) return NAMES[v];
+    return String(v).replace(/^lat(\d+)$/, '$1 degrees latitude').replace(/^lon(\d+)$/, '$1 degrees longitude');
+  }
+  function layoutOf(it) { var o = op(it), t = lit(it); if (o === 'head') return 'valley';
+    if (t.length && t.every(function (v) { return KEYMAP[v]; }) && (o === 'key' || o === 'rel')) return 'keymap';
+    if (t.length && t.every(function (v) { return VALLEY[v]; })) return 'valley'; return 'ring'; }
+
+  /* ---------- the core's hooks ---------- */
+  function answer(lv, d) { return d && d.length === 5 && d[2] != null && String(d[3]).split('|').indexOf(String(d[2])) >= 0 ? String(d[2]) : null; }
+  function inputFor(it) { var o = op(it); return o === 'scale' ? 'pad' : o === 'word' ? 'choices' : 'world'; }
+  function choices(it) { return lit(it); }
+  function targets(it) { return lit(it).slice(0, 9).map(function (v) { return { v: v, name: nameOf(it, v) }; }); }
+  function show(it) { var p = String(it.d[1] || ''); return { html: esc(p) + (op(it) === 'scale' ? ' {in}' : ''), say: p, long: p.length > 34 }; }   /* a world answer has no blank: he answers by flying */
+  function missSay(it) { return 'The answer is ' + nameOf(it, right(it)) + '.'; }
+  var HOW = {
+    head: { steps: ['North is at the top. South is at the bottom.', 'East is on the right. West is on the left.', 'Tap the arrow that points that way.'], example: 'Fly east: tap the arrow on the right, E.' },
+    rel: { steps: ['Find where you start.', 'Look the way the card says.', 'Land on the first place you reach.'], example: 'North of the school: look up from the school. The shul is there.' },
+    key: { steps: ['Read the key card in the corner.', 'Find the colour or sign it gives.', 'Land on that place.'], example: 'Blue means a lake. Find the blue place. Land there.' },
+    slot: { steps: ['Read the card.', 'Find where it goes in the order.', 'Hang it in that gap.'], example: 'North first, then east: east goes in gap 2.' },
+    wheel: { steps: ['Say the order out loud.', 'Find the one the card asks for.', 'Land on it.'], example: 'The day after Sunday is Monday.' }
+  };
+  function howTo(it) { var h = HOW[op(it)] || { steps: ['Read the card.', 'Find the place or the year it asks for.', 'Land on it.'], example: '' }; return { steps: h.steps, example: h.example, pic: whySvg(it) }; }
+  function whySvg(it) {   /* the valley from above, north up, with the right one marked (shown 2 s after a miss, and in How to do it) */
+    var L = layoutOf(it), r = right(it), o = op(it), h = '<svg viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="' + esc('The map from above, north at the top. The answer: ' + nameOf(it, r)) + '">' +
+      '<rect width="220" height="220" rx="14" fill="#e9f0d8"/>';
+    var arrow = function (d, x, y, rot, on) { return '<g transform="translate(' + x + ' ' + y + ') rotate(' + rot + ')"><path d="M0 -16 L11 4 L4 4 L4 14 L-4 14 L-4 4 L-11 4 Z" fill="' + (on ? '#d98a1a' : '#9a8f78') + '" stroke="#5a3a1e" stroke-width="1.5"/></g>' +
+      '<text x="' + (x + (d === 'E' ? 18 : d === 'W' ? -18 : 0)) + '" y="' + (y + (d === 'N' ? -20 : d === 'S' ? 30 : 5)) + '" text-anchor="middle" font-size="15" font-weight="800" fill="#2a1606">' + d + '</text>'; };
+    h += arrow('N', 110, 34, 0, o === 'head' && r === 'N') + arrow('E', 186, 110, 90, o === 'head' && r === 'E') + arrow('S', 110, 186, 180, o === 'head' && r === 'S') + arrow('W', 34, 110, 270, o === 'head' && r === 'W');
+    var spots = L === 'keymap' ? KEYMAP : VALLEY, col = { green: '#7fb069', black: '#3b3b3b', blue: '#4f8fc6', cross: '#f4f1ea' };
+    Object.keys(spots).forEach(function (k) { var p = spots[k], x = 110 + p[0] * 28, y = 110 - p[1] * 28, on = k === r && o !== 'head';
+      h += '<rect x="' + (x - 13) + '" y="' + (y - 13) + '" width="26" height="26" rx="5" fill="' + (L === 'keymap' ? col[p[2]] : '#f4ead2') + '" stroke="' + (on ? '#d98a1a' : '#8a7a5a') + '" stroke-width="' + (on ? 4 : 1.5) + '"/>';
+      if (L === 'keymap' && p[2] === 'cross') h += '<path d="M' + (x - 2) + ' ' + (y - 8) + 'h4v6h6v4h-6v6h-4v-6h-6v-4h6z" fill="#c0392b"/>';
+      if (L !== 'keymap') h += '<text x="' + x + '" y="' + (y + 24) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#2a1606">' + esc(k) + '</text>'; });
+    return h + '</svg>';
+  }
+  function why(it) { return layoutOf(it) === 'ring' ? '' : whySvg(it); }
+
+  /* ---------- the world: the valley on the kit's stage ---------- */
+  var V = null, G = 9;   /* one valley step = 9 world units; x east, -z north (north is away from the camera, so up the screen) */
+  function wpos(p) { return [p[0] * G, -p[1] * G]; }
+  var ARROW = { N: [0, -1], E: [1, 0], S: [0, 1], W: [-1, 0] };
+  function scene3d(S) {
+    var T = S.THREE, sc = S.scene, picks = [], spotObj = {}, arrows = {}, plates = {}, rings = {}, ringPlates = [];
+    S.ground('meadow', 240, 7);
+    /* far hills and peaks all round: the valley sits in a bowl */
+    [[-70, -80, 40, 12], [10, -105, 55, 16], [85, -70, 38, 11], [-100, 10, 34, 9], [100, 20, 36, 10], [0, 95, 60, 8]].forEach(function (h) {
+      var m = S.mesh(new T.SphereGeometry(h[2], 32, 12, 0, Math.PI * 2, 0, Math.PI / 2), 'meadow', 6, 2, { noShadow: true }); m.scale.y = h[3] / h[2]; m.position.set(h[0], 0, h[1]); sc.add(m); });
+    [[-40, -120, 2.4], [30, -130, 3], [70, -115, 2.2]].forEach(function (p) { S.model('game-peak-snow-2').then(function (o) { if (!o) return; o.scale.setScalar(p[2] * 6); o.position.set(p[0], 0, p[1]); sc.add(o); }); });
+    /* the roads: a cross from the school to each place */
+    var road = function (x, z, w, d) { var m = S.mesh(new T.PlaneGeometry(w, d), 'trail', Math.max(1, w / 4), Math.max(1, d / 4), { noShadow: true }); m.rotation.x = -Math.PI / 2; m.position.set(x, 0.02, z); sc.add(m); return m; };
+    var valleyRoads = [road(0, 0, 3, 2 * G * 2 + 6), road(0, 0, 2 * G * 2 + 6, 3)];
+    /* the five valley places, each its own shape (never only a colour) */
+    function roofOn(g, w, d, y) { var r = S.mesh(new T.CylinderGeometry(0.01, w * 0.75, 1.6, 4, 1), 'roof', 2, 1); r.rotation.y = Math.PI / 4; r.scale.z = d / w; r.position.y = y + 0.8; g.add(r); }
+    function building(kind) {
+      var g = new T.Group();
+      if (kind === 'school') { var b = S.box(6, 3, 4.2, 'plaster', 2); b.position.y = 1.5; g.add(b); roofOn(g, 6, 4.2, 3); var bt = S.box(1.3, 1.6, 1.3, 'plaster', 1); bt.position.set(0, 4.3, 0); g.add(bt); var bl = S.mesh(new T.ConeGeometry(1, 1.2, 4), 'roof', 1, 1); bl.position.set(0, 5.7, 0); bl.rotation.y = Math.PI / 4; g.add(bl); }
+      else if (kind === 'shul') { var s = S.box(5.4, 3.8, 4.6, 'stone', 2); s.position.y = 1.9; g.add(s); var dm = S.mesh(new T.SphereGeometry(1.7, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), 'brass', 2, 1); dm.position.y = 3.8; g.add(dm);
+        [-1.6, 0, 1.6].forEach(function (x) { var w = S.box(0.8, 1.6, 0.1, 'slate', 1); w.position.set(x, 2.1, 2.33); g.add(w); }); var st = S.box(3, 0.4, 1.2, 'stone', 1); st.position.set(0, 0.2, 2.9); g.add(st); }
+      else if (kind === 'house') { var hb = S.box(4.4, 2.8, 3.6, 'brick', 2); hb.position.y = 1.4; g.add(hb); roofOn(g, 4.4, 3.6, 2.8); var ch = S.box(0.6, 1.4, 0.6, 'brick', 1); ch.position.set(1.2, 3.6, -0.6); g.add(ch); var dr = S.box(0.9, 1.6, 0.1, 'wood', 1); dr.position.set(0, 0.8, 1.83); g.add(dr); }
+      else if (kind === 'store') { var sb = S.box(5, 2.6, 3.6, 'wood', 2); sb.position.y = 1.3; g.add(sb); var aw = S.box(5.4, 0.12, 1.6, 'plaster', 2); aw.position.set(0, 2.3, 2.4); aw.rotation.x = 0.28; g.add(aw);
+        [-2.4, 2.4].forEach(function (x) { var p = S.box(0.16, 2.2, 0.16, 'wood', 1); p.position.set(x, 1.1, 3.1); g.add(p); }); var tp = S.box(5.2, 0.3, 3.8, 'slate', 2); tp.position.y = 2.75; g.add(tp);
+        [-1.2, 0.2, 1.4].forEach(function (x, i) { var cr = S.box(0.8, 0.6, 0.6, 'wood', 1); cr.position.set(x, 0.3, 2.6 + (i % 2) * 0.3); g.add(cr); }); }
+      else if (kind === 'park') { var pd = S.mesh(new T.CylinderGeometry(4.6, 4.8, 0.3, 32), 'meadow', 3, 3); pd.position.y = 0.15; g.add(pd); var pond = S.mesh(new T.CircleGeometry(1.6, 28), 'water', 1, 1, { noShadow: true }); pond.rotation.x = -Math.PI / 2; pond.position.set(1.4, 0.32, 1.2); g.add(pond);
+        [[-2, -1.6, 1], [-0.6, -2.6, 1.2], [-2.6, 1, 0.9], [2.4, -1.8, 1.1]].forEach(function (p) { S.model('game-pine-2').then(function (o) { if (!o) return; o.scale.setScalar(p[2] * 1.4); o.position.set(p[0], 0.3, p[1]); g.add(o); }); });
+        var bench = S.box(1.6, 0.16, 0.5, 'wood', 1); bench.position.set(0.2, 0.75, 2.6); g.add(bench); }
+      return g;
+    }
+    Object.keys(VALLEY).forEach(function (k) { var g = building(k), p = wpos(VALLEY[k]); g.position.set(p[0], 0, p[1]); g.userData.v = k; sc.add(g); spotObj[k] = g; picks.push(g); });
+    /* the key map (A3): four fields of colour and sign on the same valley floor, shown in place of the valley's buildings */
+    var keyObj = {};
+    (function () {
+      var park = new T.Group(); var pf = S.mesh(new T.BoxGeometry(7, 0.3, 7), 'meadow', 2, 2); pf.position.y = 0.15; park.add(pf);
+      [[-2, -2], [2, -1.5], [-1.5, 2.2], [2.2, 2]].forEach(function (p) { S.model('game-pine-2').then(function (o) { if (!o) return; o.scale.setScalar(1.3); o.position.set(p[0], 0.3, p[1]); park.add(o); }); });
+      var rd = new T.Group(); var rm = S.mesh(new T.BoxGeometry(3.4, 0.16, 26), 'slate', 1, 6); rm.position.y = 0.08; rd.add(rm);
+      for (var i = -5; i <= 5; i++) { var dash = S.box(0.26, 0.04, 1.2, 'plaster', 1); dash.position.set(0, 0.18, i * 2.4); rd.add(dash); }
+      var lake = new T.Group(); var lw = S.mesh(new T.CylinderGeometry(4, 4, 0.12, 40), 'water', 2, 2, { noShadow: true }); lw.position.y = 0.06; lake.add(lw);
+      var lr = S.mesh(new T.TorusGeometry(4.05, 0.22, 8, 40), 'sand', 4, 1); lr.rotation.x = Math.PI / 2; lr.position.y = 0.1; lake.add(lr);
+      var hos = new T.Group(); var hb = S.box(5.6, 3.4, 4, 'plaster', 2); hb.position.y = 1.7; hos.add(hb); var cr = S.plate('+', { w: 2.2, h: 2.2, ink: '#b8322a', tex: 'plaster', glow: 0.5 }); cr.rotation.x = -Math.PI / 2; cr.position.set(0, 3.42, 0); hos.add(cr);
+      [[park, 'park'], [rd, 'road'], [lake, 'lake'], [hos, 'hospital']].forEach(function (e) { var p = wpos(KEYMAP[e[1]]); e[0].position.set(p[0], 0, p[1]); e[0].userData.v = e[1]; e[0].visible = false; sc.add(e[0]); keyObj[e[1]] = e[0]; picks.push(e[0]); });
+    })();
+    /* the compass: four brass arrows at the valley's edge, N at the top of the screen; letters painted on plates (drawn in code) */
+    Object.keys(ARROW).forEach(function (d) {
+      var g = new T.Group(), a = ARROW[d], r = 3.25 * G;
+      var shaft = S.box(1.1, 0.4, 3.4, 'brass', 1); shaft.position.z = 1.0; g.add(shaft);
+      var head = S.mesh(new T.ConeGeometry(1.8, 2.6, 4), 'brass', 1, 1); head.rotation.x = -Math.PI / 2; head.rotation.y = Math.PI / 4; head.position.z = -1.6; head.scale.set(1, 1, 0.35); g.add(head);
+      g.scale.setScalar(1.6); g.position.set(a[0] * r, 0.35, a[1] * r); g.rotation.y = Math.atan2(-a[0], -a[1]);
+      var pl = S.plate(d, { w: 4.2, h: 4.2, tex: 'plaster' }); pl.position.set(a[0] * (r + 5.5), 3.2, a[1] * (r + 5.5)); pl.userData.v = d; sc.add(pl); plates['dir' + d] = pl; picks.push(pl);
+      g.userData.v = d; sc.add(g); arrows[d] = g; picks.push(g);
+    });
+    /* the lit rings: a glowing brass ring round each lit place, its name on a plate above (not for the key map: there the key is the skill) */
+    function ringFor(k, obj, label) {
+      var rg = new T.Group(), t = S.mesh(new T.TorusGeometry(4.6, 0.28, 10, 48), 'brass', 6, 1); t.material.emissive = new T.Color('#ffb347'); t.material.emissiveIntensity = 0.55; t.rotation.x = Math.PI / 2; t.position.y = 0.3; rg.add(t);
+      if (label) { var pl = S.plate(label, { w: 5.2, h: 1.5, tex: 'plaster' }); pl.position.set(0, 7.2, 0); rg.add(pl); plates[k] = pl; }
+      rg.position.copy(obj.position); rg.visible = false; rg.userData.v = k; rg.userData.ring = t; sc.add(rg); rings[k] = rg; picks.push(rg); return rg;
+    }
+    Object.keys(VALLEY).forEach(function (k) { ringFor(k, spotObj[k], k); });
+    Object.keys(KEYMAP).forEach(function (k) { ringFor('key:' + k, keyObj[k], ''); rings['key:' + k].userData.v = k; });
+    /* the ring of plates (kinds whose own scenes come at gate 3): cards in an arc in front of the glider */
+    function setRing(list) { ringPlates.forEach(function (p) { sc.remove(p); }); ringPlates = [];
+      var n = list.length; list.forEach(function (e, i) { var pl = S.plate(e.name, { w: 6, h: 1.8, tex: 'plaster' }), a = (n === 1 ? 0 : (i / (n - 1) - 0.5)) * 1.6;
+        pl.position.set(Math.sin(a) * 15, 4 + (i % 2) * 1.2, -Math.cos(a) * 15 + 4); pl.rotation.y = -a; pl.userData.v = e.v; sc.add(pl); ringPlates.push(pl); picks.push(pl); }); }
+    /* the glider: a wooden frame with canvas wings (Reb Gedalya's), built in code from painted wood and canvas */
+    var gl = new T.Group();
+    var body = S.box(0.7, 0.6, 4.2, 'wood', 1); gl.add(body);
+    var wing = S.box(9, 0.12, 1.7, 'plaster', 3); wing.position.set(0, 0.4, -0.2); gl.add(wing);
+    [-4.4, -1.5, 1.5, 4.4].forEach(function (x) { var rib = S.box(0.1, 0.16, 1.8, 'wood', 1); rib.position.set(x, 0.48, -0.2); gl.add(rib); });
+    var tail = S.box(3, 0.1, 0.9, 'plaster', 1); tail.position.set(0, 0.3, 2); gl.add(tail); var fin = S.box(0.1, 1, 0.9, 'plaster', 1); fin.position.set(0, 0.8, 2.1); gl.add(fin);
+    var nose = S.mesh(new T.ConeGeometry(0.42, 0.9, 12), 'brass', 1, 1); nose.rotation.x = -Math.PI / 2; nose.position.z = -2.5; gl.add(nose);
+    sc.add(gl);
+    gl.scale.setScalar(1.5); var home = new T.Vector3(0, 9, 9), flight = null, ray = new T.Raycaster(), mouse = new T.Vector2();
+    gl.position.copy(home);
+    function aim(v) {   /* where the glider flies for a value */
+      if (ARROW[v]) { var a = ARROW[v]; return new T.Vector3(a[0] * 3 * G, 9, a[1] * 3 * G); }
+      var o = spotObj[v] && spotObj[v].visible ? spotObj[v] : keyObj[v] && keyObj[v].visible ? keyObj[v] : null; if (o) return new T.Vector3(o.position.x, 3.5, o.position.z + 1);
+      for (var i = 0; i < ringPlates.length; i++) if (ringPlates[i].userData.v === v) return ringPlates[i].position.clone().setY(ringPlates[i].position.y - 1);
+      return home.clone();
+    }
+    function pickAt(cx, cy) { var r = S.canvas.getBoundingClientRect(); mouse.x = (cx - r.left) / r.width * 2 - 1; mouse.y = -(cy - r.top) / r.height * 2 + 1; ray.setFromCamera(mouse, S.camera);
+      var hits = ray.intersectObjects(picks.filter(function (p) { return p.visible; }), true);
+      for (var i = 0; i < hits.length; i++) { var o = hits[i].object; while (o && o.userData.v == null) o = o.parent; if (o && V && V.lit.indexOf(String(o.userData.v)) >= 0) return String(o.userData.v); }
+      return null; }
+    S.canvas.addEventListener('pointerdown', function (e) { var v = pickAt(e.clientX, e.clientY); if (v && V && V.api) { note('tap', { v: v }); V.api.answer(v); } });
+    S.canvas.style.touchAction = 'manipulation';
+    function frame(dt, t) {
+      var aspect = S.camera.aspect || 1.6, ph = aspect < 1;
+      var cx = 0, cz = ph ? 58 : 46, cy = ph ? 118 : 64;   /* the whole valley and its four arrows in view, below the question card */
+      S.camera.position.set(cx, cy, cz); S.camera.lookAt(cx, 0, ph ? -12 : -14);
+      if (flight) { var p = Math.min(1, (t - flight.t) / (V.reduce ? 0.05 : flight.dur)), e = p * p * (3 - 2 * p);
+        gl.position.lerpVectors(flight.a, flight.b, e); gl.position.y += Math.sin(p * Math.PI) * 2.5;
+        var dx = flight.b.x - flight.a.x, dz = flight.b.z - flight.a.z; if (Math.abs(dx) + Math.abs(dz) > 0.1) gl.rotation.y = Math.atan2(-dx, -dz);
+        gl.rotation.z = Math.sin(p * Math.PI) * (dx > 0 ? -0.25 : dx < 0 ? 0.25 : 0);
+        if (p >= 1) { if (flight.back) flight = null; else flight = { a: gl.position.clone(), b: home.clone(), t: t + 0.7, dur: 1.2, back: true }; } }
+      else if (!V.reduce) { gl.position.y = home.y + Math.sin(t * 1.4) * 0.25; gl.rotation.z = Math.sin(t * 0.9) * 0.05; }
+      var pulse = 1 + Math.sin(t * 4) * 0.05;
+      Object.keys(rings).forEach(function (k) { var rg = rings[k]; if (!rg.visible) return; var f = V.focus === rg.userData.v; rg.scale.setScalar(f ? 1.18 : pulse); rg.userData.ring.material.emissiveIntensity = f ? 1.2 : 0.55; });
+      Object.keys(arrows).forEach(function (d) { var ag = arrows[d], f = V.focus === d; ag.scale.setScalar(ag.userData.on ? (f ? 2 : 1.6) : 1.3); });
+      Object.keys(plates).forEach(function (k) { var pl = plates[k]; pl.quaternion.copy(S.camera.quaternion); });   /* name plates face him */
+      ringPlates.forEach(function (pl) { pl.scale.setScalar(V.focus === pl.userData.v ? 1.12 : 1); pl.quaternion.copy(S.camera.quaternion); });
+      S.follow(new T.Vector3(cx * 0.3, 0, -4));
+    }
+    S.onFrame(frame);
+    return {
+      item: function (it) {
+        var L = layoutOf(it), t = lit(it), o = op(it);
+        Object.keys(spotObj).forEach(function (k) { spotObj[k].visible = L !== 'keymap'; });
+        valleyRoads.forEach(function (r) { r.visible = L !== 'keymap'; });
+        Object.keys(keyObj).forEach(function (k) { keyObj[k].visible = L === 'keymap'; });
+        Object.keys(rings).forEach(function (k) { var v = rings[k].userData.v, isKey = k.indexOf('key:') === 0; rings[k].visible = o !== 'head' && t.indexOf(v) >= 0 && (isKey ? L === 'keymap' : L === 'valley'); });
+        Object.keys(arrows).forEach(function (d) { arrows[d].userData.on = o === 'head' && t.indexOf(d) >= 0; arrows[d].visible = L !== 'ring'; plates['dir' + d].visible = L !== 'ring'; });
+        setRing(L === 'ring' ? targets(it) : []);
+        if (V.keyCard) V.keyCard.style.display = L === 'keymap' ? '' : 'none';
+      },
+      fly: function (v) { flight = { a: gl.position.clone(), b: aim(v), t: S.time || 0, dur: 1.1 }; }
+    };
+  }
+
+  /* ---------- the flat version (no 3D, or reduce motion): the same valley from above ---------- */
+  function flatFrame(x, w, h) {
+    var S = V.S, it = V.it, L = it ? layoutOf(it) : 'valley', o = op(it), boxes = [];
+    var pat = function (id, c) { try { return x.createPattern(S.tex(id), 'repeat'); } catch (e) { return c; } };
+    x.fillStyle = pat('meadow', '#9cc47a'); x.fillRect(0, 0, w, h);
+    var ph = h > w, cx = ph ? w / 2 : w * 0.62, cy = ph ? h * 0.56 : h * 0.55, u = Math.min(w * (ph ? 0.2 : 0.11), h * (ph ? 0.12 : 0.17));
+    var at = function (p) { return [cx + p[0] * u, cy - p[1] * u]; };
+    var mark = function (v, X, Y, s) { boxes.push({ v: v, x: X - s / 2, y: Y - s / 2, s: s }); var on = V.lit.indexOf(v) >= 0, f = V.focus === v;
+      if (on) { x.strokeStyle = f ? '#ff8a00' : '#e0a030'; x.lineWidth = f ? 7 : 5; x.beginPath(); x.arc(X, Y, s * 0.72, 0, Math.PI * 2); x.stroke(); } };
+    if (L === 'ring') { var ts = targets(it), n = ts.length; ts.forEach(function (e, i) { var bw = Math.min(w * 0.8, 360), bh = Math.max(48, h / (n + 3)), X = w / 2, Y = h * 0.3 + i * (bh + 8);
+        x.fillStyle = pat('plaster', '#f4ead2'); x.fillRect(X - bw / 2, Y, bw, bh); x.strokeStyle = V.focus === e.v ? '#ff8a00' : '#7a5a2a'; x.lineWidth = 4; x.strokeRect(X - bw / 2, Y, bw, bh);
+        x.fillStyle = '#2a1606'; x.font = '700 ' + Math.round(bh * 0.45) + 'px Trebuchet MS,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(e.name, X, Y + bh / 2);
+        boxes.push({ v: e.v, x: X - bw / 2, y: Y, s: bw, sh: bh }); }); V.boxes = boxes; return; }
+    x.fillStyle = pat('trail', '#c9a878'); if (L === 'valley') { x.fillRect(cx - u * 2.3, cy - u * 0.12, u * 4.6, u * 0.24); x.fillRect(cx - u * 0.12, cy - u * 2.3, u * 0.24, u * 4.6); }
+    var spots = L === 'keymap' ? KEYMAP : VALLEY, fill = { green: pat('meadow', '#6fa35a'), black: pat('slate', '#3b3b3b'), blue: pat('water', '#4f8fc6'), cross: pat('plaster', '#f4f1ea') };
+    var bfill = { school: pat('plaster', '#efe3c8'), shul: pat('stone', '#d7c39a'), house: pat('brick', '#b86a4a'), store: pat('wood', '#a8774a'), park: pat('meadow', '#6fa35a') };
+    Object.keys(spots).forEach(function (k) { var p = at(spots[k]), s = u * 0.8;
+      x.fillStyle = L === 'keymap' ? fill[spots[k][2]] : bfill[k]; x.fillRect(p[0] - s / 2, p[1] - s / 2, s, s); x.strokeStyle = '#5a3a1e'; x.lineWidth = 2; x.strokeRect(p[0] - s / 2, p[1] - s / 2, s, s);
+      if (L === 'keymap' && spots[k][2] === 'cross') { x.fillStyle = '#b8322a'; x.fillRect(p[0] - s * 0.08, p[1] - s * 0.3, s * 0.16, s * 0.6); x.fillRect(p[0] - s * 0.3, p[1] - s * 0.08, s * 0.6, s * 0.16); }
+      if (L === 'valley') { x.fillStyle = '#2a1606'; x.font = '700 ' + Math.max(15, Math.round(u * 0.22)) + 'px Trebuchet MS,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'top'; x.fillText(k, p[0], p[1] + s / 2 + 4); }
+      if (o !== 'head') mark(k, p[0], p[1], s); });
+    Object.keys(ARROW).forEach(function (d) { var a = ARROW[d], X = cx + a[0] * u * 2.9, Y = cy + a[1] * u * 2.9, on = o === 'head' && V.lit.indexOf(d) >= 0, f = V.focus === d;
+      x.save(); x.translate(X, Y); x.rotate(Math.atan2(a[0], -a[1])); x.fillStyle = on ? (f ? '#ff8a00' : '#d9a441') : '#a99c80'; x.beginPath(); x.moveTo(0, -u * 0.45); x.lineTo(u * 0.32, 0); x.lineTo(u * 0.12, 0); x.lineTo(u * 0.12, u * 0.35); x.lineTo(-u * 0.12, u * 0.35); x.lineTo(-u * 0.12, 0); x.lineTo(-u * 0.32, 0); x.closePath(); x.fill(); x.strokeStyle = '#5a3a1e'; x.lineWidth = 2; x.stroke(); x.restore();
+      x.fillStyle = '#2a1606'; x.font = '800 ' + Math.max(20, Math.round(u * 0.3)) + 'px Trebuchet MS,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(d, X + a[0] * u * 0.62, Y + a[1] * u * 0.62);
+      if (o === 'head') boxes.push({ v: d, x: X - u * 0.5, y: Y - u * 0.5, s: u }); });
+    V.boxes = boxes;
+  }
+
+  /* ---------- the key card (A3): which colour or sign means what, drawn in code, in the corner of the scene ---------- */
+  function keyCard() { var d = document.createElement('div'); d.className = 'tlm-key'; d.setAttribute('role', 'img'); d.setAttribute('aria-label', 'Map key: green is a park, black is a road, blue is a lake, a plus sign is a hospital');
+    var row = function (sw, word) { return '<div class="tlm-kr"><span class="tlm-sw" style="' + sw + '"></span>' + word + '</div>'; };
+    d.innerHTML = '<div class="tlm-kt">Key</div>' + row('background:#6fa35a', 'park') + row('background:#3b3b3b', 'road') + row('background:#4f8fc6', 'lake') + '<div class="tlm-kr"><span class="tlm-sw" style="background:#f4f1ea;color:#b8322a;text-align:center;font-weight:900;line-height:20px">+</span>hospital</div>';
+    d.style.display = 'none'; return d; }
+
+  function makeStage(el) {
+    var my = V; if (!my || !W.TLStage) return;
+    W.TLStage.make(el, { mood: 'day', reduce: my.reduce, flat: my.flat, onSlow: function () { if (V === my && V.S && !V.S.flat) { V.flat = true; var old = V.S; V.S = null; V.w = null; old.destroy(); makeStage(el); } } }).then(function (S) {
+      if (V !== my) { S.destroy(); return; }
+      my.S = S;
+      if (S.flat) { S.frame = flatFrame; S.start(); return; }
+      my.w = scene3d(S); if (my.it) my.w.item(my.it); S.start();
+    }, function () {});
+  }
+  function repaint() { if (V && V.S && V.S.flat) V.S.paint(); }
+  function flatTap(e) { if (!V || !V.S || !V.S.flat || !V.boxes) return; var r = V.el.getBoundingClientRect(), X = e.clientX - r.left, Y = e.clientY - r.top;
+    for (var i = 0; i < V.boxes.length; i++) { var b = V.boxes[i]; if (X >= b.x && X <= b.x + b.s && Y >= b.y && Y <= b.y + (b.sh || b.s) && V.lit.indexOf(b.v) >= 0) { note('tap', { v: b.v }); V.api.answer(b.v); return; } } }
+  var world = {
+    mount: function (el, api) { V = { el: el, api: api, reduce: !!api.reduce, flat: !!api.flat, lit: [], focus: null, it: null };
+      V.keyCard = keyCard(); el.appendChild(V.keyCard); el.addEventListener('pointerdown', flatTap); makeStage(el); note('mount', { flat: V.flat }); },
+    item: function (it) { if (!V) return; V.it = it; V.lit = lit(it); V.focus = null; if (V.w) V.w.item(it); if (V.keyCard) V.keyCard.style.display = layoutOf(it) === 'keymap' ? '' : 'none'; repaint(); note('item', { op: op(it), lit: V.lit.join('|') }); },
+    focus: function (o) { if (!V) return; V.focus = o && o.v != null ? String(o.v) : null; repaint(); },
+    answer: function (r) { if (!V) return; note('answer', { ok: !!r.ok });
+      if (r.ok) { var v = right(r.item); if (V.w) V.w.fly(v); try { V.api.sound && V.api.sound('game-sfx-glide', { vol: 0.8 }); } catch (e) {} }
+      else { try { V.api.sound && V.api.sound('game-sfx-soft-miss', { vol: 0.6 }); } catch (e) {} }
+      repaint(); },
+    roundEnd: function () { note('end'); repaint(); },
+    destroy: function () { if (V) { try { V.el.removeEventListener('pointerdown', flatTap); } catch (e) {} if (V.S) V.S.destroy(); if (V.keyCard && V.keyCard.parentNode) V.keyCard.parentNode.removeChild(V.keyCard); } V = null; }
+  };
+
+  /* ---------- the Map Tower on his map screen: one lit floor per chapter mastered, Reb Gedalya at the door ---------- */
+  function mapTop(v) {
+    var ls = (v && v.levels) || [], chs = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8'], done = 0;
+    chs.forEach(function (c) { var mine = ls.filter(function (l) { return l.ch === c; }); if (mine.length && mine.every(function (l) { return l.state === 'mastered' || l.state === 'placed'; })) done++; });
+    var h = '', i; for (i = 0; i < 8; i++) { var y = 150 - (i + 1) * 15, wv = 86 - i * 4, on = i < done;
+      h += '<rect x="' + (190 - wv / 2) + '" y="' + y + '" width="' + wv + '" height="14" rx="2" fill="' + (on ? '#f2c66d' : '#e6dccb') + '" stroke="' + (on ? '#8a6a3a' : '#a89c84') + '"' + (on ? '' : ' stroke-dasharray="4 3"') + '/>'; }
+    h += '<path d="M156 30 Q190 4 224 30 Z" fill="' + (done >= 8 ? '#f2c66d' : '#d8cdb8') + '" stroke="#8a6a3a"/>';
+    var line = done >= 8 ? 'Every floor of the Map Tower is lit!' : done ? done + ' of 8 floors lit. Fly on!' : 'Reb Gedalya is waiting at the Tower. Climb into the glider!';
+    return { html: '<div class="tlm-top"><svg viewBox="0 0 380 160" width="100%" style="max-width:380px;display:block;margin:0 auto" role="img" aria-label="' + esc(line) + '"><rect x="0" y="150" width="380" height="10" fill="#b9d18f"/>' + h + '</svg><p class="tlm-story">' + esc(line) + '</p></div>', say: line };
+  }
+  function endLines(sum) { var o = [];
+    o.push(sum.mode === 'boss' ? (sum.bossWon ? 'A floor of the Map Tower lights up!' : 'Fly the test again to light the floor.') : sum.right + ' good landings.');
+    return o; }
+
+  W.TLGAME.register({
+    id: 'maps',
+    name: 'The Map Tower',
+    subj: 'Social Studies', icon: '🧭', blurb: 'Maps and timelines: fly the glider to the right place and the right year',
+    skills: ['SS.GEO.L02.01', 'SS.GEO.L02.02', 'SS.GEO.L03.01', 'SS.GEO.L03.02', 'SS.GEO.L03.03', 'SS.GEO.L04.01', 'SS.GEO.L04.02', 'SS.GEO.L05.01', 'SS.GEO.L05.02', 'SS.GEO.L07.01'],
+    covers: /^SS\.(GEO|HIST|JHIST)\./,
+    words: { level: 'flight', Level: 'Flight', levels: 'flights', unit: 'landing', units: 'landings', Units: 'Landings', item: 'card', trail: 'tower', build: 'Fly', builds: 'flies', built: 'flown',
+      crossed: 'Flight done!', higher: 'The Tower lights up!', rule: 'Each right landing lights a lamp. 20 lamps finish the flight.', land: 'Places to land' },
+    story: { lines: ['Reb Gedalya keeps the Map Tower.', 'Its glider flies to any place and any year.', 'Read the card. Fly. Land on the right one.'],
+      say: 'Reb Gedalya keeps the Map Tower. Its glider flies to any place and any year. Read the card. Fly. Land on the right one.' },
+    answer: answer,
+    inputFor: inputFor, targets: targets, choices: choices,
+    show: show, missSay: missSay, howTo: howTo, why: why,
+    endLines: endLines, mapTop: mapTop,
+    keys: 'big',
+    world: world
+  });
+  try { var st = document.createElement('style'); st.textContent = '#tlg .tlm-story{text-align:center;font-weight:600;margin:4px 0 10px}' +
+    '.tlm-key{position:absolute;right:12px;bottom:12px;background:#fbf4e4;border:3px solid #7a5a2a;border-radius:12px;padding:8px 12px;font:700 18px Trebuchet MS,sans-serif;color:#2a1606;z-index:2;box-shadow:0 4px 12px rgba(0,0,0,.25)}' +
+    '.tlm-kt{font-size:15px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}.tlm-kr{display:flex;align-items:center;gap:8px;margin:4px 0}.tlm-sw{display:inline-block;width:24px;height:24px;border-radius:5px;border:2px solid #5a3a1e}';
+    document.head.appendChild(st); } catch (e) {}
+})();
+</script>
