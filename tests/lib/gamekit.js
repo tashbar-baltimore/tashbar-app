@@ -86,6 +86,15 @@ async function page(pg) {
       return { bad };
     });
     v.bad.forEach(f);
+    if (r.three) {   /* shine: metals get a painted room to reflect; without it, none; destroy frees it */
+      const sh = await pg.evaluate(async () => { const el = document.createElement('div'); el.style.cssText = 'position:fixed;left:0;top:0;width:200px;height:150px'; document.body.appendChild(el);
+        const a = await TLStage.make(el, { mood: 'gold', shine: true }), b = await TLStage.make(el, { mood: 'gold' });
+        const out = { a: !!(a.scene && a.scene.environment), b: !!(b.scene && b.scene.environment), sun: !!(a.sun && a.sun.shadow) }; a.destroy(); out.freed = !a.envTarget; b.destroy(); el.remove(); return out; });
+      if (!sh.a || sh.b) f('shine: a stage made with shine must have a room to reflect, and one without must not (got ' + JSON.stringify(sh) + ')');
+      if (!sh.sun) f('stage.sun must be the sun (for indoor shadow boxes)');
+      if (!sh.freed) f('shine: destroy() must free the reflection room');
+      else oks.push('game kit world: shine gives metals a room to reflect; stage.sun is there; destroy frees it');
+    }
     const files = await pg.evaluate(() => ({ tex: window.TLStage ? TLStage.TEX : [], files: (window.TLStage && TLStage.FILES) || {} }));
     files.tex.forEach(id => { const n = files.files[id]; if (!n) f('texture "' + id + '" has no real painting in TLStage.FILES');
       else if (!fs.existsSync(path.join(__dirname, '..', '..', 'art', 'pics', n))) f('texture "' + id + '": its painting art/pics/' + n + ' is missing'); });
