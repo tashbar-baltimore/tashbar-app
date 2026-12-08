@@ -98,6 +98,7 @@
       '#tlg .tlg-top .tlk-x{position:absolute;top:10px;right:12px}',
       '#tlg .tlg-say{position:absolute;top:10px;left:12px}',
       '#tlg .tlg-card{margin-top:clamp(8px,4vh,40px);background:rgba(255,255,255,.93);border-radius:24px;box-shadow:0 12px 40px rgba(20,40,80,.25);padding:16px 28px;min-width:min(420px,88vw);max-width:92vw;text-align:center;box-sizing:border-box;transition:transform .12s ease}',
+      '#tlg .tlg-ui.tlg-fin #tlg-card,#tlg .tlg-ui.tlg-fin .tlg-pad{opacity:0;transition:opacity .25s;pointer-events:none}' +
       '#tlg .tlg-q{font-size:min(clamp(44px,8vh,76px),11vw);font-weight:700;letter-spacing:1px;line-height:1.1;white-space:nowrap}',
       '#tlg .tlg-q .tlg-in{display:inline-block;min-width:1.6em;border-bottom:5px solid #e8b53a;color:#1d5fa8}#tlg .tlg-q .tlg-in.fix{color:#1f8a4c;border-color:#1f8a4c}#tlg .tlg-typed{font-size:17px;color:#7a6a6a}#tlg .tlg-typed s{color:#b33a3a}',
       '#tlg .tlg-sub{font-size:17px;color:#55657c;margin-top:4px;min-height:22px}',
@@ -177,7 +178,7 @@
       (k ? k.pill('now', title) : '') + (extra || '') + (k ? k.x('data-tlg="close"', '', 'Close the game') : '') + '</div>';
   }
   function moneyPill() { var t = S.view.today || {}; return K() ? K().pill('money', 'Games today ' + money(t.cents) + ' of ' + money(t.cap)) : ''; }
-  function paint(html) { var u = ui(); if (u) u.innerHTML = html; }
+  function paint(html) { var u = ui(); if (u) { u.classList.remove('tlg-fin'); u.innerHTML = html; } }
 
   /* ---------- screens ---------- */
   function intro() {
@@ -416,7 +417,9 @@
     if (!S.closeAfter && gw && typeof gw.finale === 'function' && R.stones >= R.need) { try { hold = Math.max(0, Math.min(2000, Number(gw.finale({ stones: R.stones, need: R.need, mode: R.mode, lv: R.lv }, S.api)) || 0)); } catch (e) { hold = 0; } }
     var t0 = Date.now(), after = function (fn) { var left = hold - (Date.now() - t0); if (left > 0) setTimeout(function () { if (S === me) fn(); }, left); else fn(); };
     if (!hold) paint(top(GAMES[S.id].name) + '<div class="tlg-panel"><h2>Saving your ' + w('level') + '…</h2></div>');
-    else { try { var pp = document.querySelector('#tlg .tlg-top .tlk-prog'); if (pp) pp.textContent = w('Units') + ' ' + R.stones + ' of ' + R.need; } catch (e) {}   /* the bar shows the goal reached during the finale */
+    else { try { var pp = document.querySelector('#tlg .tlg-top .tlk-prog'); if (pp) pp.textContent = w('Units') + ' ' + R.stones + ' of ' + R.need;
+        var pn = document.querySelector('#tlg .tlg-top .tlk-now'); if (pn && R.streak >= 3) pn.textContent = R.streak + ' in a row';
+        var u0 = ui(); if (u0) u0.classList.add('tlg-fin'); } catch (e) {}   /* the finale: the bar shows the goal reached; the card and tiles step aside so the world's moment shows */
       after(function () { if (S.screen === 'saving') paint(top(GAMES[S.id].name) + '<div class="tlg-panel"><h2>Saving your ' + w('level') + '…</h2></div>'); }); }
     var payload = { id: R.id, mode: R.mode, lv: R.lv, push: !!S.push, answers: R.answers.map(function (a) { return { lv: a.lv, d: a.d, g: a.g, ms: a.ms, h: a.h }; }) };
     (S.preview ? Promise.resolve(previewResult(R)) : call('gcSave', tok(), st().id, S.id, payload)).then(function (res) { if (S === me) after(function () { saved(res); }); }).catch(function (e) {
