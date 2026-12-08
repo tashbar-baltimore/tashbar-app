@@ -26,6 +26,7 @@ const THREE = path.join(ROOT, 'web', 'vendor', 'three');
     await pg.route('**/*', r => { const u = r.request().url(); if (u === 'http://app.test/') return r.fulfill({ contentType: 'text/html', body: K.page });
       if (/\/pics\/[\w-]+\.webp$/.test(u)) { const f = path.join(__dirname, '..', '..', 'art', 'pics', path.basename(new URL(u).pathname)); if (fs.existsSync(f)) return r.fulfill({ contentType: 'image/webp', body: fs.readFileSync(f) }); }   /* the ordered pictures, from the art library */
       if (/\/vendor\/three\//.test(u)) { const f = path.join(THREE, path.basename(new URL(u).pathname)); if (fs.existsSync(f)) return r.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(f, 'utf8') }); }
+      if (/^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(u)) return r.continue();   /* the game's lettering fonts, as on the live site */
       return r.abort(); });
     await pg.goto('http://app.test/'); await pg.waitForFunction(() => window.TLT && typeof BANK_ALL !== 'undefined' && Object.keys(BANK_ALL).length > 500 && window.TLGAME, null, { timeout: 240000 }); await pg.waitForTimeout(6000);
     if (how === 'normal') await pg.evaluate(() => { window.TLSTARS_keep3d = true; });   /* the headless browser draws 3D in software (slow); the normal run stands for a real Chromebook with a graphics chip, so it keeps 3D. The slow run tests the move to flat. */
