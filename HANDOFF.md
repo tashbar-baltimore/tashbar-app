@@ -1,4 +1,4 @@
-ROW: G-K2 · WORK BRANCH: claude/work-game-G-K2-1 · GATE REACHED: 1 (gate 2 review 6 REJECT 2026-12-08: code fixes in; next review only once the ordered art is in)
+ROW: G-K2 · WORK BRANCH: claude/work-game-G-K2-1 · GATE REACHED: 1 (gate 2 review 6 REJECT 2026-12-08; the ordered art is IN and wired 2026-12-08; next: look pictures, then review 7)
 
 DONE
 - Claimed G-K2 (lock claude/claim-game-G-K2, session https://claude.ai/code/session_012aQwkz9B1hYghUaQ3RKNTm).
@@ -33,6 +33,7 @@ NEXT
   Decided: no review 7 until the G-K2 art is in (reviews 5 and 6 both said the look cannot reach 5 without it; a review costs about 155k tokens). Still open in code: one lamp style at both sizes; 3 families on the A1 phone; Reb Tuvia's face for his lines (art); for G-KIT (core): end card cuts off Next round on the phone, card left of centre on the Chromebook, end-card stars order.
 - 2026-12-08 11:10 UTC: G-KIT #1322 is LIVE (part 2 flaked once on a lesson pet check, passed on its one re-run). Merged main into this branch (5920fe4); gamecheck 0 fails, stars px 48/40, 30-34 answers a minute. Drive HQ LOG CHANGE note written.
 - 2026-12-08 11:12 UTC: end card shortened (both buttons on a phone's screen, checked). Waiting for the G-K2 art; a check-in at 13:13 UTC looks at the inbox (at most 3 empty check-ins). EXACT NEXT STEP when the art lands: check each picture against its order, add to art/ with catalog rows, use it in the scene, run tools/screens/star-chart.js, then review 7.
+- 2026-12-08 13:30 UTC: the G-K2 art arrived (Gmail reply of 2026-12-03). Checked against the order and the picture rules; in art/ (pics .webp + originals .jpg; backgrounds cut out) with catalog rows; docs/art-orders/G-K2.md DONE. Wired: painted city on the horizon (3D: a bent plane that hides the code-drawn town once it loads; flat: drawn in place of the hills and roofline); the travellers picture walks the road strip with its lantern glow; Reb Tuvia stands beside his story lines (5/10/15). tools/screens/star-chart.js serves /pics/ from art/pics. EXACT NEXT STEP: look at the pictures (normal, both sizes), fix, run the full set, then review 7 (fresh reviewer, gate 5 briefs).
 
 DECIDED
 - Game id `stars`, The Star Chart, guide Reb Tuvia, island The Study Hall (observatory on the Study Hall roof). Look A (HoS).
@@ -43,7 +44,7 @@ DECIDED
 - Kodesh: phrases only from Bereishis 1:13, 1:15, 1:19, 1:23, 1:30, 2:1, 2:6; other items are rows of single words that never repeat a word pair from a pasuk with a Name.
 
 OPEN
-- Waits on art: the observatory roof, brass scope, brass panel, Reb Tuvia, travellers and gate (G-K2-1, -2, -3); not yet in the inbox 2026-12-08. Still to build without it: count misses show which words counted; a travellers' moment at stars 10 and 20.
+- Art in (2026-12-08): Reb Tuvia, travellers, city skyline (G-K2-1..3). The roof, scope and gate stay code-drawn. Still to build without it: count misses show which words counted; a travellers' moment at stars 10 and 20.
 - HOS QUESTION (for the pull request): Hebrew read-aloud from Ashkenazi recordings (G-K3 list), or no read-aloud of the Hebrew word until they exist?
 - Kit B11 ladder check must read LK ladders from the curriculum index (Placement.js has none): tell G-KIT.
 - For the lesson track (not this game): the L02.02 lesson spells לָיְלָה and שָׁמָיִם (pausal forms); the game uses לַיְלָה and שָׁמַיִם.
