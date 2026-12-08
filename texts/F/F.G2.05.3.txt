@@ -1,0 +1,24 @@
+id: F.G2.05.3
+title: Show and Tell
+grade: 2
+kind: chapter
+book: The Robot Rabbit
+chapter: 3
+topic: Shmuli in Grade 2
+source: original
+pic: g2-robot-cover.webp
+---
+[pic: g2-robot-c3p1.webp]
+The next day, Shmuli held up the basket. "This is Robo-Hop," he said. "He is a robot rabbit." The class was silent.
+===
+[pic: g2-robot-c3p2.webp]
+Shmuli pressed the red button. Nothing! Then the basket began to shake. "He can hop!" said Dov. Rabbi Gold's eyes got big.
+===
+[pic: g2-robot-c3p3.webp]
+Out of the basket hopped ... the real Hop! Robo-Hop fell on the rug. Clank! "Hop!" said Shmuli. "You came to class!"
+===
+[pic: g2-robot-c3p4.webp]
+All the boys clapped. Rabbi Gold smiled. "Hop can stay for the day," he said. "But next time, bring the robot!"
+--- words
+robot: a machine that can move by itself
+silent: with no sound at all

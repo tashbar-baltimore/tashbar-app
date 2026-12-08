@@ -1,0 +1,6 @@
+{
+  "name": "tashbar-game-kit",
+  "private": true,
+  "description": "The Game Kit (docs/games/PROMPTS.md Part 4, gate 0). Build tools only; nothing here is served.",
+  "devDependencies": { "esbuild": "0.20.2", "three": "0.160.0" }
+}
