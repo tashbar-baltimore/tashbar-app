@@ -172,7 +172,8 @@ var GM_BANK = (function () {
   var NAME = { N: 'north', E: 'east', S: 'south', W: 'west' };
   function slots(list, prompt) {   /* one item per card: hang it in its gap, the others already hung */
     var L = GM_LISTS[list], gaps = L.map(function (x, i) { return String(i); }).join('|');
-    return L.map(function (card, i) { return it('slot', prompt + ' Hang: ' + card + '.', String(i), gaps, list + ':' + card); });
+    return L.map(function (card, i) { return it('slot', prompt + ' Hang: ' + card + '.', String(i), gaps, list + ':' + card); })
+      .filter(function (x) { return prompt.toLowerCase().indexOf(x[4].split(':')[1].toLowerCase()) < 0; });   /* never a card the prompt itself names (it would give its own answer) */
   }
 
   /* A1 Four ways (SS.GEO.L02.01): north is up, south down, east right, west left; the sun rises in the east and sets in the west. */
@@ -181,8 +182,8 @@ var GM_BANK = (function () {
     it('head', 'Fly to the top of the map. Which way is that?', 'N', D4), it('head', 'Fly to the bottom of the map. Which way is that?', 'S', D4),
     it('head', 'Fly to the right side of the map. Which way is that?', 'E', D4), it('head', 'Fly to the left side of the map. Which way is that?', 'W', D4),
     it('head', 'It is morning. Fly toward the rising sun.', 'E', D4), it('head', 'It is evening. Fly toward the setting sun.', 'W', D4),
-    it('head', 'A sign points right. Fly that way.', 'E', D4), it('head', 'A sign points left. Fly that way.', 'W', D4),
-    it('head', 'A sign points up. Fly that way.', 'N', D4), it('head', 'A sign points down. Fly that way.', 'S', D4)
+    it('head', 'A road sign points right on the map. Fly that way.', 'E', D4), it('head', 'A road sign points left on the map. Fly that way.', 'W', D4),
+    it('head', 'A road sign points up the map. Fly that way.', 'N', D4), it('head', 'A road sign points down the map. Fly that way.', 'S', D4)
   ];
   ['shul', 'house', 'store', 'park'].forEach(function (s) {
     var d = dirOf('school', s);
@@ -197,17 +198,17 @@ var GM_BANK = (function () {
     B.A2.push(it('head', 'You face ' + NAME[f] + '. Turn right. Which way now?', RING[(i + 1) % 4], D4));
     B.A2.push(it('head', 'You face ' + NAME[f] + '. Turn left. Which way now?', RING[(i + 3) % 4], D4));
     B.A2.push(it('head', 'You face ' + NAME[f] + '. Turn all the way around. Which way now?', RING[(i + 2) % 4], D4));
+    B.A2.push(it('head', 'You face ' + NAME[f] + '. Turn left, then left again. Which way now?', RING[(i + 2) % 4], D4));
   });
   B.A2 = B.A2.concat(slots('around', 'Go around the compass, north first.'));
 
   /* A3 Read the key (SS.GEO.L02.02): the key tells what each colour and sign means. */
   var K = 'park|road|lake|hospital';
   B.A3 = [
-    it('key', 'Blue means a lake. Land on the lake.', 'lake', K), it('key', 'Green means a park. Land on the park.', 'park', K),
-    it('key', 'Black means a road. Land on the road.', 'road', K), it('key', 'The key shows + for a hospital. Land on the hospital.', 'hospital', K),
+    it('key', 'Use the key. Land on the lake.', 'lake', K), it('key', 'Use the key. Land on the park.', 'park', K),
+    it('key', 'Use the key. Land on the road.', 'road', K), it('key', 'Use the key. Land on the hospital.', 'hospital', K),
     it('key', 'Read the key. Land on what blue shows.', 'lake', K), it('key', 'Read the key. Land on what green shows.', 'park', K),
     it('key', 'Read the key. Land on what black shows.', 'road', K), it('key', 'Read the key. Land on what + shows.', 'hospital', K),
-    it('key', 'The key shows a tiny tree for a park. Land on the park.', 'park', K),
     it('rel', 'Land on what is between the park and the lake.', 'road', K),
     it('rel', 'Land on what is next to the road, on its left.', 'park', K),
     it('rel', 'Land on what is next to the road, on its right.', 'lake', K),
