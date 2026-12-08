@@ -6,7 +6,7 @@ The shared look and sound of every game world (`docs/games/PROMPTS.md` section 8
 The HoS picked **Look A, a real 3D world with painted surfaces** (`docs/games/ART-BIBLE.md`, G-KIT). Nothing drawn in code is ever seen as a plain coloured shape: every 3D shape wears a painted, seamless texture. So:
 - **The 20 painted textures are here (GAME-TEX-1, live 2026-12-08, #1353):** `art/pics/game-tex-<name>.webp`, 1024 px, seamless: meadow, trail, sand, snow, water, gravel, goldstone, cobble, brick, planks, rooftile, slate, plaster, sandstone, granite, canyon, bark, ice, rope (a 1024 x 128 strip, tiles along its length), brass. Load them by id (`/pics/game-tex-meadow.webp`), `RepeatWrapping`, about one tile per 4 x 4 m, `colorSpace = SRGBColorSpace`. **Still on order:** the 4 skies (`game-sky-day/gold/dusk/night-1`, `-2`) and the 2 far layers (`game-far-peaks-1/-2`, `game-far-mesas-1/-2`); until they come the kit keeps its painted stand-ins for those.
 - **The kit's stand-in names and the real files** (G-KIT's `TLStage.TEX` in `src/GameKitStage.html`): sand = `game-tex-sand`, stone = `game-tex-goldstone`, brick = `game-tex-brick`, wood = `game-tex-planks`, rock = `game-tex-canyon`, granite = `game-tex-granite`, meadow = `game-tex-meadow`, trail = `game-tex-trail`, water = `game-tex-water`, plaster = `game-tex-plaster`, slate = `game-tex-slate`, brass = `game-tex-brass`, snow = `game-tex-snow`, roof = `game-tex-rooftile`. New in the library with no stand-in yet: gravel, cobble, sandstone, bark, ice, rope. The kit swaps each stand-in for its file (falling back to the painted stand-in only if the file fails to load), so no game changes a line.
-- **The flat-coloured models below** (`game-stone`, `game-rock`, `game-pine` ...) do not meet Look A as they are. Use their shapes with a painted texture on top, or wait for the textured versions (new ids `game-*-2`, never a replaced file) that this seat makes when GAME-TEX-1 arrives.
+- **The painted models (Look A, 2026-12-08):** use the `-2` ids below (`game-stone-2`, `game-plank-2`, `game-pine-2`, `game-rock-2`, `game-peak-2`, `game-island-2`, `game-gate-2`, `game-lantern-2`). They are the same shapes wearing the painted textures, and the model loads its own paintings: three.js `GLTFLoader` fetches `../pics/game-tex-*.webp` next to `/models/`, so a game writes no texture code. The flat-coloured originals (`game-stone`, `game-rock` ...) stay in the library unchanged but do not meet Look A; never use them in a new game. The eagle, cloud and crystal keep their colours for now (no matching painting), and the boy and guide wait for the real 3D characters (GAME-3D-1).
 - **Every texture is checked on arrival** (all 20 of GAME-TEX-1 passed on 2026-12-08: seam scores 0.14-1.12): `node tools/game-art/tile-check.js <file> [--x-only] [--out tiled.png]` (seam score under 1.5, and look at it tiled 3 x 3).
 
 ## Music loops (`art/sounds/`, `.ogg` and `.mp3`)
@@ -69,6 +69,17 @@ The player and the guide are the same in every game (`PROMPTS.md` section 3i). R
 - The real characters will be new library files with their own ids; one line in each game's loader switches to them.
 
 Models are made by `node tools/game-art/models.js` (then the flat pictures are drawn from them). The same rule: never replace or rename a library file; a changed model gets a new id and a catalog row.
+
+| Painted model | Paintings it wears |
+|---|---|
+| `game-stone-2` | goldstone (one tile per 3 m: one big stone) |
+| `game-plank-2` | planks |
+| `game-pine-2` | bark (trunk), meadow tinted pine green (needles) |
+| `game-rock-2` | granite |
+| `game-peak-2` | granite, snow on the top, meadow at the foot |
+| `game-island-2` | meadow on top, trail on the rim, canyon rock below |
+| `game-gate-2` | goldstone, brass band on the lintel |
+| `game-lantern-2` | planks (post), brass (frame and roof); the glowing core keeps its warm colour |
 
 ## Playing them in a game (the game core does it, 2026-12-03)
 The core (`src/GameCoreUI.html`) plays the kit for every game with no code in the game:
