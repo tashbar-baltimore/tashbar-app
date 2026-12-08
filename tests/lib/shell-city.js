@@ -26,6 +26,8 @@ module.exports.page = async function (pg, map) {
       arCfList: () => ({ open: [{ code: '54321', byName: 'Made-up Dovid', label: 'Made-up topic' }], mine: [{ code: '12345', label: 'Made-up topic', score: 8, n: 10, by: [{ name: 'Made-up Eli', sc: 9, beat: true }] }] }),
       arOpen: (t, p) => ({ code: '4821', label: p.label, n: p.qs.length, me: { name: 'Made-up Boy', done: 0, score: 0 }, state: 'wait', qs: p.qs, mode: p.mode, host: true, now: Date.now() }),
       arJoin: (t, code, av) => ({ code, label: 'Made-up topic', n: 3, me: { name: 'Made-up Boy', done: 0, score: 0, av }, them: { name: 'Made-up Chaim', done: 0, score: 0 }, state: 'go', start: Date.now() + 60000, now: Date.now(), qs: qs(3), mode: 'classic' }),
+      arGameLevels: () => ({ ok: true, games: [{ id: 'sky', name: 'The Sky Bridges', levels: [{ id: 'M6', name: 'Times 6', now: false }, { id: 'M7', name: 'Times 7', now: true }] }] }),
+      arGameOpen: (t, p) => ({ code: '4822', label: 'The Sky Bridges: Times 7', n: 10, me: { name: 'Made-up Boy', done: 0, score: 0 }, state: 'wait', qs: qs(10), mode: p.mode, host: true, now: Date.now(), game: { id: p.game, lv: p.lv } }),
       arPoll: () => POLL,
       arAnswer: (t, code, i, c) => ({ ok: c === 0, right: 0, view: { me: { name: 'Made-up Boy', done: i + 1, score: c === 0 ? 1 : 0, pu: { split: 1 } }, them: { name: 'Made-up Chaim', done: i, score: 0 } } }),
       arPower: (t, code, k, i) => ({ ok: true, view: { me: { name: 'Made-up Boy', done: i, score: 0, pu: { [k]: 1, hide: { [i]: [1] } } } } }),
@@ -82,6 +84,13 @@ module.exports.page = async function (pg, map) {
       click('arena', '[data-cy="topic"]'); await until(() => window.SHC.arena.v === 'wait');
       const op = calls('arOpen')[0]; o.open = !!(op && op[1] && op[1].subject === 'READ' && Array.isArray(op[1].qs) && op[1].qs.length >= 5 && op[1].mode === 'classic' && op[1].av && op[1].qs.every(q => q.o && q.o.length >= 2 && q.a >= 0));
       screen('arena', 'arena wait', true); o.code = /4821/.test(pageOf('arena').textContent.replace(/\s/g, ''));
+      click('arena', '[data-cy="home"]'); await sleep(40);
+      /* THE GAME DUEL (G-E8): a Games tile, his reached levels, the server deals the duel (arGameOpen with game and level only) */
+      click('arena', '[data-cy="new"]'); await until(() => !!pageOf('arena').querySelector('[data-cy="subj"][data-k="GAMES"]'));
+      click('arena', '[data-cy="subj"][data-k="GAMES"]'); await sleep(40); screen('arena', 'arena game levels', true);
+      o.gameLevels = /Times 7/.test(pageOf('arena').textContent) && /Now: Times 7/.test(pageOf('arena').textContent) && !pageOf('arena').querySelector('[data-cy="mk"]');
+      click('arena', '[data-cy="glv"][data-l="M7"]'); await until(() => calls('arGameOpen').length && window.SHC.arena.v === 'wait');
+      const go1 = calls('arGameOpen')[0]; o.gameOpen = !!(go1 && go1[1].game === 'sky' && go1[1].lv === 'M7' && go1[1].mode === 'classic' && !go1[1].qs) && calls('arOpen').length === 1;
       click('arena', '[data-cy="home"]'); await sleep(40);
       click('arena', '[data-cy="new"]'); click('arena', '[data-cy="subj"][data-k="READ"]'); await sleep(30); click('arena', '[data-cy="lt"]'); click('arena', '[data-cy="mk"]'); await sleep(30); click('arena', '[data-cy="topic"]');
       await until(() => calls('arOpen').length === 2 && window.SHC.arena.v === 'wait'); const op2 = calls('arOpen')[1];
@@ -206,6 +215,8 @@ module.exports.page = async function (pg, map) {
   chk(o.siyum !== false, 'the Parsha Siyum chart opens');
   chk(o.par && o.search, 'the subjects include Parsha; the topic search filters');
   chk(o.open && o.code, 'Start a showdown sends arOpen with his subject and its questions, and shows the code');
+  chk(o.gameLevels, 'Game Duel: a Games tile shows the levels he reached (his current one marked Now), with no Makshan switch');
+  chk(o.gameOpen, 'Game Duel: picking Times 7 asks the server to deal it (arGameOpen with the game and level only, no questions from the page)');
   chk(o.lightning, 'Lightning and Makshan reach arOpen (mode lightning, Makshan questions)');
   chk(o.fuse && o.cheerTools, 'a Lightning duel shows the fuse; the six cheers are kit tools');
   chk(o.power && o.cheer, 'power-ups (arPower) and cheers (arCheer) go to the server with the code');
