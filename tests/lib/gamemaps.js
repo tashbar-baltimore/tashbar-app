@@ -38,6 +38,11 @@ function server() {
   const V = ev('GM_VALLEY'), K = ev('GM_KEYMAP'), LI = ev('GM_LISTS'), DAYS = ev('GM_DAYS'), MONTHS = ev('GM_MONTHS');
   const OPS = ['head', 'rel', 'key', 'wheel', 'slot', 'word', 'place', 'landform', 'year', 'scale', 'deliver', 'grid', 'compare'], bad = [];
   const MD = ev('GM_MD'), YRS = ev('GM_YEARS'), DEEDS = ev('GM_DEEDS'), LLP = ev('GM_LL');
+  const ME = ev('GM_ME');
+  /* the 8-way compass from a to b on the chapter 6 map: kept only when within 15 degrees of one of the 8 ways */
+  const meWay = (a, b) => { if (!ME[a] || !ME[b]) return ''; const ang = Math.atan2(ME[b][1] - ME[a][1], ME[b][0] - ME[a][0]) * 180 / Math.PI, sec = Math.round(ang / 45);
+    return Math.abs(ang - 45 * sec) > 15 ? '' : ['E', 'NE', 'N', 'NW', 'W', 'SW', 'S', 'SE'][((sec % 8) + 8) % 8]; };
+  const meId = nm => nm === 'Mitzrayim' ? 'egypt' : byName(nm).filter(k => ME[k])[0];
   const yrHas = (y, name) => (YRS[y] || []).indexOf(name) >= 0;
   /* a grid line or crossing: lat<deg> (east to west), lon<deg> (north to south), <lat>N<lon>W */
   const gline = t => { let m = /^(lat|lon)(\d+)$/.exec(t); if (m) return { k: m[1], v: +m[2] }; m = /^(\d+)N(\d+)W$/.exec(t); return m ? { k: 'x', lat: +m[1], lon: +m[2] } : null; };
@@ -111,7 +116,7 @@ function server() {
         if ((m = /Land on the one that is an? (continent|ocean)\./.exec(p)) && T.filter(t => P[t].k === m[1]).join() !== d[2]) bad.push(key + ': not the one ' + m[1]);
       }
       if (d[0] === 'landform' && (T.some(t => LF.indexOf(t) < 0) || ((m = /^Land on the (\w+)\.$/.exec(p)) && m[1] !== d[2]))) bad.push(key + ': not that landform on the coast');
-      if (d[0] === 'year' && T.every(t => /^\d{4}$/.test(t)) && /\b(first|earlier|later)\b/.test(p)) {
+      if (d[0] === 'year' && T.every(t => /^\d{1,4}$/.test(t)) && /\b(first|earlier|later)\b/.test(p)) {
         const ys = T.map(Number), want = /later/.test(p) ? Math.max(...ys) : Math.min(...ys);
         if (String(want) !== d[2]) bad.push(key + ': not the ' + (/later/.test(p) ? 'later' : 'earlier') + ' year');
       }
@@ -127,7 +132,7 @@ function server() {
       if (d[0] === 'deliver') {
         const deed = DEEDS[d[4]], fit = deed ? T.filter(t => deed.indexOf(t) >= 0) : [];
         if (fit.length !== 1 || fit[0] !== d[2]) bad.push(key + ': exactly one lit target must fit the traveller');
-        if (T.some(t => !P[t] && !/^\d{4}$|^today$/.test(t))) bad.push(key + ': a target that is not a place or a year');
+        if (T.some(t => !P[t] && !/^\d{1,4}$|^today$/.test(t))) bad.push(key + ': a target that is not a place or a year');
       }
       if (d[0] === 'year' && /^Land on the year /.test(p) && !/\b(first|earlier|later)\b/.test(p)) {
         const EVN = { 'the British attacked Fort McHenry': 'Fort McHenry is attacked', 'the B&O Railroad began': 'the B&O Railroad begins', 'Rabbi Avraham Rice came to Baltimore': 'Rabbi Avraham Rice arrives',
@@ -139,7 +144,8 @@ function server() {
           'the colonies said they were free': 'the Declaration of Independence', 'the war with Britain ended': 'the war ends',
           'Francis Salvador was killed': 'Francis Salvador is killed', 'the Hebrew Sunday School started': 'the Hebrew Sunday School',
           'of the home for orphans': 'a home for orphans', 'of the Jewish foster home': 'a Jewish foster home', 'of the Louisiana Purchase': 'the Louisiana Purchase',
-          'the Civil War began': 'the Civil War begins', 'slavery ended in all of the United States': 'the 13th Amendment ends slavery' };
+          'the Civil War began': 'the Civil War begins', 'slavery ended in all of the United States': 'the 13th Amendment ends slavery',
+          'the second Beis Hamikdash was destroyed': 'the second Beis Hamikdash is destroyed' };
         const ph = p.replace(/^Land on the year /, '').replace(/\.$/, ''), name = EVN[ph];
         if (!name) bad.push(key + ': a year item whose event the check does not know'); else if (!yrHas(d[2], name)) bad.push(key + ': not that event\'s year');
       }
@@ -153,6 +159,16 @@ function server() {
           const hits = zero ? T.filter(t => t === zero) : T.filter(t => gline(t).k === want);
           if (!want && !zero) bad.push(key + ': a grid item the check does not know'); else if (hits.length !== 1 || hits[0] !== d[2]) bad.push(key + ': not exactly one lit line of that kind');
         }
+      }
+      if (d[0] === 'head' && (m = /^(?:Fly|Follow the \w+(?: \w+)? River) from (.+?) to (.+?)\. Which way(?: does it flow)?\?$/.exec(p)) && !MD[mdId(m[1])]) {
+        const a = meId(m[1]), b = meId(m[2]);
+        if (!a || !b || !meWay(a, b) || meWay(a, b) !== d[2]) bad.push(key + ': not the chapter 6 map\'s way (' + a + ' to ' + b + ')');
+        if (d[3] !== 'N|NE|E|SE|S|SW|W|NW' && d[3] !== 'N|E|S|W') bad.push(key + ': a heading lights the compass');
+      }
+      if (d[0] === 'place' && (m = /^Land on the (?:country|sea|land) (north|northeast|east|southeast|south|southwest|west|northwest) of (.+?)\.$/.exec(p))) {
+        const W8 = { north: 'N', northeast: 'NE', east: 'E', southeast: 'SE', south: 'S', southwest: 'SW', west: 'W', northwest: 'NW' }[m[1]];
+        const from = meId(m[2]), hits = T.filter(t => meWay(from, t) === W8);
+        if (from && (T.some(t => !ME[t]) || hits.length !== 1 || hits[0] !== d[2])) bad.push(key + ': not exactly one lit place that way on the chapter 6 map');
       }
       if (d[0] === 'compare') {
         const lat = t => { const g = gline(t); return g && g.k === 'lat' ? g.v : LLP[t] ? LLP[t][0] : NaN; };

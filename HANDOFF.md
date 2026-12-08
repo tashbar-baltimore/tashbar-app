@@ -1,4 +1,4 @@
-ROW: G-E6 · WORK BRANCH: claude/work-game-G-E6-1 · GATE REACHED: 1 passed; server for chapters 1-5 built (gate 3 work that does not wait for the look)
+ROW: G-E6 · WORK BRANCH: claude/work-game-G-E6-1 · GATE REACHED: 1 passed; server for chapters 1-6 built (gate 3 work that does not wait for the look)
 
 DONE
 - Row claimed (lock claude/claim-game-G-E6, session https://claude.ai/code/session_015qUdtiwmiKCRasRRzBriUM). Taken over 2026-12-08 (quiet 5 days) by https://claude.ai/code/session_01Ub8m787SQukuA7a6e5vY2g.
@@ -12,11 +12,12 @@ DONE
 
 - The bank (design section 1): src/GameMapsBank.js (GM_PACKBANK) lists all 270 pack questions (teach, practice, check, re) of the 18 rungs in chapters 1-4, each with its form: 205 landings ("<level> <item kind>"), 14 word cards (GEO rungs only), 51 "lesson only: <reason>". Every GEO rung has at most 1 lesson-only question. To make that true, A3 gained the tiny-tree key item, B5 gained two (Eretz Yisroel or Antarctica, New York's continent), and A4's three word cards became wheel landings (a HIST rung gets no word cards). The test (tests/lib/gamemaps.js, part 1b) reads the pack's SSB tables and fails on a pack question missing from the bank, bank text not in the pack, a form that is not a real level of that rung or an earlier one with that item kind, a word card on a HIST, JHIST or COMM rung, or more than 2 lesson-only questions on a GEO rung. Checked by planting 6 wrong entries (all caught).
 - Server, chapter 5 (The Hall of Travellers: E1 The road to 1776, E2 July 4, 1776, E3 Patriots, E4 Jewish Philadelphia, E5 A growing nation; 83 more items, 458 in 26 levels), from the pack questions of SS.HIST.L06.01-03, SS.JHIST.L06.01-02, with their 75 bank rows in src/GameMapsBank.js. New data: Philadelphia, South Carolina, Poland, the Louisiana Territory, the Union and the Confederacy in GM_PLACES; the years 1765-1865 in GM_YEARS; travellers (Jefferson, Washington, Haym Salomon, Francis Salvador, Rebecca Gratz, Lewis and Clark) in GM_DEEDS; lists revolution, gratz, nation. Checked by planting 5 wrong answers (all caught).
+- Server, chapter 6 (The Ancient Wing: F1 The neighbors, F2 The waters of Eretz Yisroel (both master SS.GEO.L07.01), F3 Along the Nile, F4 The empires in order, F5 Greece, F6 Rome, F7 Yavneh to Bavel; 115 more items, 573 in 33 levels), with their 90 bank rows (GEO.L07.01: 2 lesson only). New data: GM_ME (Middle East positions; 8-way headings and "the country north of Eretz Yisroel" are re-derived and must sit within 15 degrees of one way), the neighbours, waters, empires and yeshiva cities in GM_PLACES, the year 70, travellers from the Pharaohs to the Amoraim, lists exile, empires, chanukah, mishnah (in order, no years). Checked by planting 6 wrong answers (all caught).
 
 NEXT
 1. Work that does not wait for the look (master prompt Part 4, gate 0 WHO): the core's input 'world' as its own small pull request (design section 6, "Inputs"; model: the spot/blocks inputs on claude/work-game-core-inputs-1, #1311), with tests.
 2. The shared map data file: move the MAPS outlines out of src/CoreKitActs.html into one file both lessons and the game read (no copy); add Natural Earth continents, oceans and the countries listed in design section 6, plus the US state outlines, with a catalog row for the source and licence.
-3. Chapter 6 server levels (design table rows 23-28: F1-F6, GEO.L07.01 to HIST.L07.04; F1 and F2 are GEO and master their rung, so their word cards and the 2-lesson-only cap apply) and then chapter 7 (rows 29-34, G1-G6) in src/GameMaps.js, the same way as chapters 4 and 5, with their pack questions in src/GameMapsBank.js (scratchpad recipe: node bankx-style extraction of the SSB tables; o[0] is right, t:'order' tiles are in order). Distractors only from the level's own rung or earlier (design section 1).
+3. Chapter 7 server levels (design table rows 29-34: G1-G6, JHIST.L08.01 to HIST.L08.03; skip the Holocaust rungs JHIST.L08.04 and L09.01, design section 1) and then chapter 8 (rows 35-37: H1-H3) in src/GameMaps.js, the same way as chapters 5 and 6, with their pack questions in src/GameMapsBank.js. Distractors only from the level's own rung or earlier.
 4. Gate 2 (the 30-second sample) waits for the kit (G-KIT) to be live.
 
 DECIDED
@@ -31,6 +32,7 @@ DECIDED
 - A2 'Go around' stays on 4 directions (N, E, S, W): the rung (Grade 1) teaches only four, so the design's 'NE, SE, SW, NW from A2' is dropped (design page section 6 updated).
 
 OPEN
+- Chapter 6-8 texts touch Jewish history (the Churban, the Mishnah, Chanukah): the game's pull request says "REBBE: review after live" (CLAUDE.md: Kodesh is reviewed by a rebbe after it is live).
 - NEVER merge src/GameMaps.js before its page (src/GameMapsUI.html): src/DailyPlan.js puts a game that masters a boy's next lesson on his list by itself, so a server-only game would send boys to a game with no page. It goes live only in the game's own pull request (gate 5).
 - Gate 2 waits for the kit (G-KIT) to be live.
 

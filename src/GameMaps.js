@@ -37,7 +37,11 @@ var GM_LISTS = {
   pilgrims: ['sail on the Mayflower, 1620', 'a hard, cold winter', 'Squanto teaches corn in the spring', 'the harvest feast, 1621'],
   revolution: ['the Stamp Act, 1765', 'the Boston Tea Party, 1773', 'fighting begins, 1775', 'the Declaration of Independence, 1776'],
   gratz: ['a home for orphans, 1815', 'the Hebrew Sunday School, 1838', 'a Jewish foster home, 1855'],
-  nation: ['the Louisiana Purchase, 1803', 'the Civil War begins, 1861', 'the 13th Amendment ends slavery, 1865']
+  nation: ['the Louisiana Purchase, 1803', 'the Civil War begins, 1861', 'the 13th Amendment ends slavery, 1865'],
+  exile: ['Bavel destroys the first Beis Hamikdash', 'Persia conquers Bavel', 'Koresh lets the Jews return'],
+  empires: ['Bavel', 'Persia', 'Greece'],
+  chanukah: ['Antiochus bans the Torah', 'the Chashmonaim fight back', 'the Beis Hamikdash is rededicated'],
+  mishnah: ['Torah learning continues at Yavneh', 'Rabbi Yehuda HaNasi writes down the Mishnah', 'the Gemara is completed in Bavel']
 };
 /* Every place he can land on in the world scenes: id -> { n: its name, k: kind, in: what it is in }. The page draws the same ids (with their
    outlines and points, design section 6); the test re-derives "which continent / which country" answers from in. */
@@ -78,11 +82,25 @@ var GM_PLACES = {
   /* chapter 5, The Hall of Travellers: the Revolution, the Jews of the Revolution, Philadelphia, a growing nation */
   philadelphia: { n: 'Philadelphia', k: 'city', in: 'pennsylvania' }, southcarolina: { n: 'South Carolina', k: 'state', in: 'america' },
   poland: { n: 'Poland', k: 'country', in: 'eu' }, louisiana: { n: 'the Louisiana Territory', k: 'region', in: 'america' },
-  union: { n: 'the Union (the North)', k: 'side', in: 'america' }, confederacy: { n: 'the Confederacy (the South)', k: 'side', in: 'america' }
+  union: { n: 'the Union (the North)', k: 'side', in: 'america' }, confederacy: { n: 'the Confederacy (the South)', k: 'side', in: 'america' },
+  /* chapter 6, The Ancient Wing: Eretz Yisroel's neighbours and waters, and the old empires */
+  lebanon: { n: 'Lebanon', k: 'country', in: 'as' }, syria: { n: 'Syria', k: 'country', in: 'as' }, jordan: { n: 'Jordan', k: 'country', in: 'as' },
+  egypt: { n: 'Mitzrayim (Egypt)', k: 'country', in: 'af' }, iraq: { n: 'Iraq', k: 'country', in: 'as' }, iran: { n: 'Iran', k: 'country', in: 'as' },
+  italy: { n: 'Italy', k: 'country', in: 'eu' }, cairo: { n: 'Cairo', k: 'city', in: 'egypt' },
+  med: { n: 'the Mediterranean Sea', k: 'sea' }, deadsea: { n: 'the Dead Sea', k: 'sea', in: 'eretz' }, redsea: { n: 'the Red Sea', k: 'sea' },
+  kinneret: { n: 'the Kinneret', k: 'lake', in: 'eretz' }, jordanriver: { n: 'the Jordan River', k: 'river', in: 'eretz' }, hermon: { n: 'Mount Hermon', k: 'mountain', in: 'eretz' },
+  nile: { n: 'the Nile', k: 'river', in: 'egypt' }, twinrivers: { n: 'the Tigris and the Euphrates', k: 'river', in: 'iraq' }, pyramids: { n: 'the pyramids', k: 'spot', in: 'egypt' },
+  bavel: { n: 'Bavel', k: 'empire', in: 'as' }, persia: { n: 'Persia', k: 'empire', in: 'as' }, greece: { n: 'Greece', k: 'empire', in: 'eu' }, rome: { n: 'Rome', k: 'empire', in: 'eu' },
+  athens: { n: 'Athens', k: 'city', in: 'greece' }, kosel: { n: 'the Kosel', k: 'spot', in: 'yerushalayim' }, yavneh: { n: 'Yavneh', k: 'town', in: 'eretz' },
+  sura: { n: 'Sura', k: 'city', in: 'bavel' }, pumbedisa: { n: 'Pumbedisa', k: 'city', in: 'bavel' }
 };
+/* Where the Middle East places sit on the chapter 6 map, [east, north] in degrees (rounded, placed so each way is clear): 8-way heading and
+   "the country north of ..." answers are re-derived from these (the way must be within 15 degrees of one of the 8). */
+var GM_ME = { eretz: [35.0, 31.5], lebanon: [35.5, 33.9], syria: [38.5, 35.0], jordan: [36.5, 31.2], egypt: [30.5, 26.5], med: [31.5, 32.0],
+  redsea: [36.0, 22.0], deadsea: [35.5, 31.5], kinneret: [35.6, 32.8], hermon: [35.7, 33.4], bavel: [44.4, 32.5] };
 /* Latitude and longitude of the places compare items use, [north, east] in degrees (rounded): compare answers are re-derived from these. */
 var GM_LL = { baltimore: [39.3, -76.6], yerushalayim: [31.8, 35.2], london: [51.5, -0.1], recife: [-8.1, -34.9], plymouth: [42.0, -70.7],
-  jamestown: [37.2, -76.8], melbourne: [-37.8, 145.0], newyork: [40.7, -74.0] };
+  jamestown: [37.2, -76.8], melbourne: [-37.8, 145.0], newyork: [40.7, -74.0], cairo: [30.0, 31.2], hermon: [33.4, 35.7], redsea: [22.0, 38.0] };
 /* Where the Maryland spots are, [east, north] (longitude and latitude, rounded): direction items are re-derived from these by the test. */
 var GM_MD = { maryland: [-76.8, 39.0], baltimore: [-76.61, 39.29], annapolis: [-76.49, 38.98], oceancity: [-75.08, 38.34], frederick: [-77.41, 39.41],
   westernmd: [-78.76, 39.65], easternshore: [-75.9, 38.6], chesapeake: [-76.35, 38.75], pennsylvania: [-77.5, 40.9] };
@@ -93,7 +111,7 @@ var GM_YEARS = { 1492: ['Columbus sails west', 'Jews forced out of Spain'], 1519
   1863: ['Thanksgiving becomes a national holiday'], 1933: ['Ner Israel begins'],
   1765: ['the Stamp Act'], 1773: ['the Boston Tea Party'], 1775: ['fighting begins'], 1776: ['the Declaration of Independence', 'Francis Salvador is killed'],
   1783: ['the war ends'], 1803: ['the Louisiana Purchase'], 1815: ['a home for orphans'], 1838: ['the Hebrew Sunday School'], 1855: ['a Jewish foster home'],
-  1861: ['the Civil War begins'], 1865: ['the 13th Amendment ends slavery'] };
+  1861: ['the Civil War begins'], 1865: ['the 13th Amendment ends slavery'], 70: ['the second Beis Hamikdash is destroyed'] };
 /* Travellers (deliver items): each one's place and year, the pack's own pairing. A deliver item lights exactly one target that fits him. */
 var GM_DEEDS = { 'Francis Scott Key': ['fortmchenry', '1814'], 'the first B&O train': ['bostation', '1827'], 'Rabbi Avraham Rice': ['baltimore', '1840'],
   'the builders of the Lloyd Street Synagogue': ['lloydst', '1845'], 'the first Ner Israel bochurim': ['nerisrael', '1933'],
@@ -102,14 +120,20 @@ var GM_DEEDS = { 'Francis Scott Key': ['fortmchenry', '1814'], 'the first B&O tr
   'the Pilgrims': ['plymouth', '1620'], 'Squanto': ['plymouth'], 'Abraham Lincoln': ['1863', '1861', '1865', 'union'],
   'the colonists of Boston': ['boston', '1773'], 'Thomas Jefferson': ['1776', 'philadelphia'], 'George Washington': ['1775', '1783'],
   'the signers of the Declaration': ['philadelphia', '1776'], 'Haym Salomon': ['poland', 'newyork', 'philadelphia'],
-  'Francis Salvador': ['southcarolina', '1776'], 'Rebecca Gratz': ['philadelphia', '1815', '1838', '1855'], 'Lewis and Clark': ['louisiana', 'pacific'] };
+  'Francis Salvador': ['southcarolina', '1776'], 'Rebecca Gratz': ['philadelphia', '1815', '1838', '1855'], 'Lewis and Clark': ['louisiana', 'pacific'],
+  'the Pharaohs': ['pyramids', 'egypt', 'nile'], 'the farmers of Mitzrayim': ['nile', 'egypt', 'af'], 'the Rosetta Stone': ['egypt'],
+  'today\'s visitors to Egypt': ['pyramids'], 'Nevuchadnetzar': ['bavel', 'iraq'], 'Koresh': ['persia', 'iran'], 'the Jews who returned': ['eretz'],
+  'the exiles of the first Churban': ['bavel'], 'Mordechai and Esther': ['persia'], 'Alexander the Great': ['greece'], 'the Chashmonaim': ['yerushalayim'],
+  'Antiochus': ['greece'], 'the citizens of Athens': ['athens'], 'the first Olympic runners': ['greece'], 'Titus': ['rome', 'yerushalayim', '70'],
+  'the Arch of Titus': ['rome'], 'Jews who daven at the Kosel': ['yerushalayim', 'kosel'], 'Rabban Yochanan ben Zakkai': ['yavneh'],
+  'Rabbi Yehuda HaNasi': ['eretz'], 'the Amoraim': ['bavel', 'sura', 'pumbedisa'] };
 /* The coast scene (SS.GEO.L03.02): exactly one of each landform and water. */
 var GM_LANDFORMS = ['mountain', 'valley', 'island', 'peninsula', 'river', 'lake', 'bay', 'ocean'];
 var GM_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Shabbos'];
 var GM_MONTHS = ['Tishrei', 'Cheshvan', 'Kislev', 'Teves', 'Shevat', 'Adar', 'Nissan', 'Iyar', 'Sivan', 'Tammuz', 'Av', 'Elul'];
 
 var GM_BANK = (function () {
-  var D4 = 'N|E|S|W', B = {};
+  var D4 = 'N|E|S|W', D8 = 'N|NE|E|SE|S|SW|W|NW', B = {};
   function it(op, prompt, right, targets, extra) { return [op, prompt, right, targets, extra || '']; }
   function dirOf(a, b) {   /* the one compass way from spot a to spot b on the valley, or '' when it is not straight N, E, S or W */
     var dx = GM_VALLEY[b][0] - GM_VALLEY[a][0], dy = GM_VALLEY[b][1] - GM_VALLEY[a][1];
@@ -556,6 +580,119 @@ var GM_BANK = (function () {
     it('deliver', 'Fly Lewis and Clark to the land they explored.', 'louisiana', 'louisiana|newengland|eastcoast', 'Lewis and Clark'),
     it('deliver', 'Fly Lewis and Clark to the ocean they reached.', 'pacific', 'pacific|atlantic|indian', 'Lewis and Clark')
   ]);
+  /* F1 The neighbors (SS.GEO.L07.01): 8 ways from Eretz Yisroel (GM_ME), the three continents. One word card (how many continents meet). */
+  B.F1 = [
+    it('head', 'Fly from Eretz Yisroel to Lebanon. Which way?', 'N', D8), it('head', 'Fly from Eretz Yisroel to Jordan. Which way?', 'E', D8),
+    it('head', 'Fly from Eretz Yisroel to Mitzrayim. Which way?', 'SW', D8), it('head', 'Fly from Eretz Yisroel to Syria. Which way?', 'NE', D8),
+    it('head', 'Fly from Eretz Yisroel to the Mediterranean Sea. Which way?', 'W', D8), it('head', 'Fly from Eretz Yisroel to the Red Sea. Which way?', 'S', D8),
+    it('place', 'Land on the country north of Eretz Yisroel.', 'lebanon', 'lebanon|egypt|jordan'),
+    it('place', 'Land on the country east of Eretz Yisroel.', 'jordan', 'jordan|lebanon|egypt'),
+    it('place', 'Land on the country southwest of Eretz Yisroel.', 'egypt', 'egypt|syria|lebanon'),
+    it('place', 'Land on the country northeast of Eretz Yisroel.', 'syria', 'syria|egypt|jordan'),
+    it('place', 'Land on the sea west of Eretz Yisroel.', 'med', 'med|deadsea|redsea'),
+    it('place', 'Land on the land where Asia, Africa and Europe meet.', 'eretz', 'eretz|america|au'),
+    it('place', 'Land on Asia.', 'as', 'as|af|eu'), it('place', 'Land on Africa.', 'af', 'af|as|eu'), it('place', 'Land on Europe.', 'eu', 'eu|af|as'),
+    it('compare', 'Land on the one farther north: Yerushalayim or Recife.', 'yerushalayim', 'yerushalayim|recife'),
+    it('compare', 'Land on the city closer to the equator: Cairo or London.', 'cairo', 'cairo|london'),
+    it('word', 'How many continents meet at Eretz Yisroel?', '3', '3|7|1')
+  ];
+  /* F2 The waters of Eretz Yisroel (SS.GEO.L07.01) */
+  B.F2 = [
+    it('place', 'Land on the lowest place on land on earth.', 'deadsea', 'deadsea|kinneret|hermon'),
+    it('place', 'Land on the sea so salty that people float in it.', 'deadsea', 'deadsea|kinneret|jordanriver'),
+    it('place', 'Land on the freshwater lake.', 'kinneret', 'kinneret|deadsea|med'),
+    it('place', 'Land on the river that flows from the Kinneret to the Dead Sea.', 'jordanriver', 'jordanriver|deadsea|kinneret'),
+    it('place', 'Land on the sea where the Jordan River ends.', 'deadsea', 'deadsea|med|redsea'),
+    it('place', 'Land on the tall mountain in the north.', 'hermon', 'hermon|deadsea|kinneret'),
+    it('place', 'Land on the Dead Sea.', 'deadsea', 'deadsea|kinneret|redsea'), it('place', 'Land on the Kinneret.', 'kinneret', 'kinneret|deadsea|med'),
+    it('place', 'Land on the Mediterranean Sea.', 'med', 'med|redsea|deadsea'), it('place', 'Land on the Red Sea.', 'redsea', 'redsea|med|kinneret'),
+    it('place', 'Land on the Jordan River.', 'jordanriver', 'jordanriver|kinneret|deadsea'),
+    it('head', 'Fly from the Kinneret to the Dead Sea. Which way?', 'S', D8), it('head', 'Fly from the Dead Sea to the Kinneret. Which way?', 'N', D8),
+    it('head', 'Fly from the Dead Sea to the Mediterranean Sea. Which way?', 'W', D8), it('head', 'Fly from Mount Hermon to the Kinneret. Which way?', 'S', D8),
+    it('head', 'Follow the Jordan River from the Kinneret to the Dead Sea. Which way does it flow?', 'S', D8),
+    it('compare', 'Land on the one farther north: Mount Hermon or the Red Sea.', 'hermon', 'hermon|redsea')
+  ];
+  /* F3 Along the Nile (SS.HIST.L07.01, evidence only) */
+  B.F3 = [
+    it('place', 'Land on the river Mitzrayim grew along.', 'nile', 'nile|jordanriver'),
+    it('place', 'Mitzrayim\'s farmers needed the river\'s flood. Land on that river.', 'nile', 'nile|jordanriver|kinneret'),
+    it('place', 'Land on where most people in ancient Mitzrayim lived.', 'nile', 'nile|pyramids'),
+    it('place', 'Land on the continent Mitzrayim is on.', 'af', 'af|eu|sa'),
+    it('place', 'Land on Mitzrayim, called Egypt today.', 'egypt', 'egypt|lebanon|jordan'),
+    it('place', 'Land on the tombs built for the Pharaohs.', 'pyramids', 'pyramids|kinneret|hermon'),
+    it('place', 'Land on the sea north of Mitzrayim.', 'med', 'med|redsea|deadsea'),
+    it('place', 'Land on the land northeast of Mitzrayim.', 'eretz', 'eretz|med|redsea'),
+    it('place', 'Land on the sea southeast of Mitzrayim.', 'redsea', 'redsea|med|deadsea'),
+    it('place', 'Land on the Nile.', 'nile', 'nile|jordanriver|redsea'),
+    it('deliver', 'Fly the Pharaohs to their tombs.', 'pyramids', 'pyramids|hermon|kinneret', 'the Pharaohs'),
+    it('deliver', 'Fly the Pharaohs to the land they ruled.', 'egypt', 'egypt|lebanon|syria', 'the Pharaohs'),
+    it('deliver', 'Fly the farmers of Mitzrayim to the river that gave them rich mud.', 'nile', 'nile|jordanriver|deadsea', 'the farmers of Mitzrayim'),
+    it('deliver', 'Fly the farmers of Mitzrayim to their continent.', 'af', 'af|eu|as', 'the farmers of Mitzrayim'),
+    it('deliver', 'Fly the Rosetta Stone to the land whose writing it helped us read.', 'egypt', 'egypt|lebanon|jordan', 'the Rosetta Stone'),
+    it('deliver', 'Fly today\'s visitors to Egypt to what they come to see.', 'pyramids', 'pyramids|hermon|deadsea', 'today\'s visitors to Egypt')
+  ];
+  /* F4 The empires in order (SS.HIST.L07.02, evidence only) */
+  B.F4 = slots('exile', 'Bavel and Persia, in order.').concat([
+    it('place', 'Land on the country where Bavel was.', 'iraq', 'iraq|iran|egypt'),
+    it('place', 'Land on the country that was Persia.', 'iran', 'iran|iraq|egypt'),
+    it('place', 'Land on the two rivers Bavel was between.', 'twinrivers', 'twinrivers|nile|jordanriver'),
+    it('place', 'Land on the empire that came first.', 'bavel', 'bavel|persia'),
+    it('place', 'Land on the empire that conquered Bavel.', 'persia', 'persia|egypt'),
+    it('place', 'Land on the land the Jews returned to.', 'eretz', 'eretz|bavel|egypt'), it('place', 'Land on Bavel.', 'bavel', 'bavel|persia|egypt'),
+    it('head', 'Fly from Eretz Yisroel to Bavel. Which way?', 'E', D8),
+    it('deliver', 'Fly Nevuchadnetzar to the empire he ruled.', 'bavel', 'bavel|persia|egypt', 'Nevuchadnetzar'),
+    it('deliver', 'Fly Koresh to the empire he ruled.', 'persia', 'persia|bavel|egypt', 'Koresh'),
+    it('deliver', 'Fly the Jews who returned to their land.', 'eretz', 'eretz|bavel|persia', 'the Jews who returned'),
+    it('deliver', 'Fly the exiles of the first Churban to the land of their exile.', 'bavel', 'bavel|egypt|eretz', 'the exiles of the first Churban'),
+    it('deliver', 'Fly Mordechai and Esther to the empire of the Purim story.', 'persia', 'persia|bavel|egypt', 'Mordechai and Esther')
+  ]);
+  /* F5 Greece (SS.HIST.L07.03, evidence only) */
+  B.F5 = slots('empires', 'The empires so far, in order.').concat(slots('chanukah', 'The Chanukah story, in order.')).concat([
+    it('deliver', 'Fly Alexander the Great to the empire he built.', 'greece', 'greece|persia|bavel', 'Alexander the Great'),
+    it('deliver', 'Fly the Chashmonaim to the city where they rededicated the Beis Hamikdash.', 'yerushalayim', 'yerushalayim|athens|bavel', 'the Chashmonaim'),
+    it('deliver', 'Fly Antiochus to the empire whose king he was.', 'greece', 'greece|persia|egypt', 'Antiochus'),
+    it('deliver', 'Fly the citizens of Athens to their city.', 'athens', 'athens|bavel|cairo', 'the citizens of Athens'),
+    it('deliver', 'Fly the first Olympic runners to their land.', 'greece', 'greece|egypt|persia', 'the first Olympic runners'),
+    it('place', 'Land on the empire that came right after Persia.', 'greece', 'greece|bavel'),
+    it('place', 'Land on the empire that ruled Eretz Yisroel in the Chanukah story.', 'greece', 'greece|bavel|persia'),
+    it('place', 'Land on Athens, the city of democracy.', 'athens', 'athens|yerushalayim|cairo'),
+    it('place', 'Land on Greece.', 'greece', 'greece|egypt|iraq'),
+    it('place', 'Land on the sea between Greece and Eretz Yisroel.', 'med', 'med|redsea|deadsea')
+  ]);
+  /* F6 Rome (SS.HIST.L07.04, evidence only) */
+  B.F6 = [
+    it('year', 'Land on the year the second Beis Hamikdash was destroyed.', '70', '70|1492|1776'),
+    it('year', 'Land on the year that came first.', '70', '70|1492'), it('year', 'Land on the later year.', '1776', '1776|70'),
+    it('place', 'Land on the Kosel.', 'kosel', 'kosel|pyramids|hermon'),
+    it('place', 'Land on the wall that still stands from the Har Habayis.', 'kosel', 'kosel|pyramids'),
+    it('place', 'Land on the empire that destroyed the second Beis Hamikdash.', 'rome', 'rome|bavel|persia'),
+    it('place', 'Land on the empire that destroyed the first Beis Hamikdash.', 'bavel', 'bavel|rome'),
+    it('place', 'Land on the last empire in our order.', 'rome', 'rome|greece|persia'),
+    it('place', 'Rome is in Italy. Land on Italy.', 'italy', 'italy|greece|egypt'),
+    it('place', 'Land on the continent where Rome was.', 'eu', 'eu|af|as'),
+    it('deliver', 'Fly Titus to the empire he fought for.', 'rome', 'rome|greece|bavel', 'Titus'),
+    it('deliver', 'Fly Titus to the year of the Churban.', '70', '70|1492|1776', 'Titus'),
+    it('deliver', 'Fly the Arch of Titus to its city.', 'rome', 'rome|athens|bavel', 'the Arch of Titus'),
+    it('deliver', 'Fly Jews who daven at the Kosel to their city.', 'yerushalayim', 'yerushalayim|athens|cairo', 'Jews who daven at the Kosel'),
+    it('deliver', 'Fly Nevuchadnetzar to the empire he ruled.', 'bavel', 'bavel|rome|greece', 'Nevuchadnetzar'),
+    it('deliver', 'Fly the Chashmonaim to their city.', 'yerushalayim', 'yerushalayim|rome|athens', 'the Chashmonaim')
+  ];
+  /* F7 Yavneh to Bavel (SS.JHIST.L07.01, evidence only) */
+  B.F7 = slots('mishnah', 'Torah learning after the Churban, in order.').concat([
+    it('place', 'Land on where Torah learning continued after the Churban.', 'yavneh', 'yavneh|rome|athens'),
+    it('place', 'Land on the land where the Talmud Bavli was completed.', 'bavel', 'bavel|greece|egypt'),
+    it('place', 'Land on Sura, a city in Bavel with a great yeshiva.', 'sura', 'sura|athens|plymouth'),
+    it('place', 'Land on Pumbedisa, a yeshiva city.', 'pumbedisa', 'pumbedisa|athens|rome'),
+    it('place', 'Land on the land of Pumbedisa\'s yeshiva.', 'bavel', 'bavel|rome|greece'),
+    it('place', 'Yavneh is in Eretz Yisroel. Land on its continent.', 'as', 'as|eu|af'),
+    it('place', 'Sura is in Bavel. Land on its continent.', 'as', 'as|eu|af'),
+    it('head', 'Fly from Eretz Yisroel to Bavel. Which way?', 'E', D8),
+    it('deliver', 'Fly Rabban Yochanan ben Zakkai to the town he asked for.', 'yavneh', 'yavneh|rome|athens', 'Rabban Yochanan ben Zakkai'),
+    it('deliver', 'Fly Rabbi Yehuda HaNasi to the land where he wrote down the Mishnah.', 'eretz', 'eretz|bavel|greece', 'Rabbi Yehuda HaNasi'),
+    it('deliver', 'Fly the Amoraim to the land where they learned the Mishnah deeply.', 'bavel', 'bavel|rome|egypt', 'the Amoraim'),
+    it('deliver', 'Fly the Amoraim to their yeshiva city.', 'sura', 'sura|athens|plymouth', 'the Amoraim'),
+    it('deliver', 'Fly Titus to the empire he came from.', 'rome', 'rome|persia|greece', 'Titus')
+  ]);
   return B;
 })();
 
@@ -587,16 +724,23 @@ var GM_BANK = (function () {
     { id: 'E2', ch: 'm5', op: 'deliver', skill: 'SS.HIST.L06.02', name: 'July 4, 1776' },
     { id: 'E3', ch: 'm5', op: 'deliver', skill: 'SS.JHIST.L06.01', name: 'Patriots' },
     { id: 'E4', ch: 'm5', op: 'slot', skill: 'SS.JHIST.L06.02', name: 'Jewish Philadelphia' },
-    { id: 'E5', ch: 'm5', op: 'deliver', skill: 'SS.HIST.L06.03', name: 'A growing nation' }
+    { id: 'E5', ch: 'm5', op: 'deliver', skill: 'SS.HIST.L06.03', name: 'A growing nation' },
+    { id: 'F1', ch: 'm6', op: 'head', skill: 'SS.GEO.L07.01', name: 'The neighbors' },
+    { id: 'F2', ch: 'm6', op: 'place', skill: 'SS.GEO.L07.01', name: 'The waters of Eretz Yisroel' },
+    { id: 'F3', ch: 'm6', op: 'place', skill: 'SS.HIST.L07.01', name: 'Along the Nile' },
+    { id: 'F4', ch: 'm6', op: 'slot', skill: 'SS.HIST.L07.02', name: 'The empires in order' },
+    { id: 'F5', ch: 'm6', op: 'slot', skill: 'SS.HIST.L07.03', name: 'Greece' },
+    { id: 'F6', ch: 'm6', op: 'deliver', skill: 'SS.HIST.L07.04', name: 'Rome' },
+    { id: 'F7', ch: 'm6', op: 'slot', skill: 'SS.JHIST.L07.01', name: 'Yavneh to Bavel' }
   ];
   L.forEach(function (x) { x.items = bank(x.id); });
   GC_GAMES.maps = {
     id: 'maps',
     name: 'The Map Tower',
     levels: L,
-    chapters: [{ id: 'm1', name: 'Flight School' }, { id: 'm2', name: 'The Globe Hall' }, { id: 'm3', name: 'The Bay Room' }, { id: 'm4', name: 'The American Wing' }, { id: 'm5', name: 'The Hall of Travellers' }],
+    chapters: [{ id: 'm1', name: 'Flight School' }, { id: 'm2', name: 'The Globe Hall' }, { id: 'm3', name: 'The Bay Room' }, { id: 'm4', name: 'The American Wing' }, { id: 'm5', name: 'The Hall of Travellers' }, { id: 'm6', name: 'The Ancient Wing' }],
     answer: function (lv, d) { return d && d.length === 5 && d[2] != null && String(d[3]).split('|').indexOf(String(d[2])) >= 0 ? String(d[2]) : null; },
     target: function (grade) { return grade != null && grade <= 3 ? 8000 : grade != null && grade <= 5 ? 7000 : 6000; },
-    masters: { 'SS.GEO.L02.01': ['A1', 'A2'], 'SS.GEO.L02.02': ['A3'], 'SS.GEO.L03.01': ['B1', 'B2'], 'SS.GEO.L03.02': ['B3'], 'SS.GEO.L03.03': ['B4'], 'SS.GEO.L04.01': ['C1'], 'SS.GEO.L04.02': ['C2'], 'SS.GEO.L05.01': ['D1'], 'SS.GEO.L05.02': ['D2', 'D3'] }
+    masters: { 'SS.GEO.L02.01': ['A1', 'A2'], 'SS.GEO.L02.02': ['A3'], 'SS.GEO.L03.01': ['B1', 'B2'], 'SS.GEO.L03.02': ['B3'], 'SS.GEO.L03.03': ['B4'], 'SS.GEO.L04.01': ['C1'], 'SS.GEO.L04.02': ['C2'], 'SS.GEO.L05.01': ['D1'], 'SS.GEO.L05.02': ['D2', 'D3'], 'SS.GEO.L07.01': ['F1', 'F2'] }
   };
 })();
