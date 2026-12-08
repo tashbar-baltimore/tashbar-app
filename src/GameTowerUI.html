@@ -32,7 +32,7 @@
   var PM = { 'un-': 'not, or undo', 're-': 'again', 'dis-': 'not, or the opposite', 'mis-': 'wrong or badly', 'pre-': 'before', 'non-': 'not or without', 'over-': 'too much',
     '-ful': 'full of', '-less': 'without', '-er': 'a person who', '-ly': 'in a ... way', '-able': 'can be', '-ness': 'being, or how it feels', 'no part': 'the plain word, with nothing added' };
   var EM = { '-s': 'now, or more than one', '-ed': 'it already happened', '-ing': 'it is happening right now' };
-  var EV = { '-s': 'one person does it', '-ed': 'it already happened', '-ing': 'it is happening right now' };   /* in a sentence the word is a doing word: -s is one person, never more than one */
+  var EV = { '-s': 'one person does it, now', '-ed': 'it already happened', '-ing': 'it is happening right now' };   /* in a sentence the word is a doing word: -s is one person, never more than one */
   function joined(d) { if (d[2] === 'no part') return d[1]; var p = d[2].replace('-', ''); return d[5] === 'suf' ? d[1] + p : p + d[1]; }
   function partOf(d, p) { if (p === 'no part') return d[1]; return d[5] === 'suf' ? d[1] + ' + ' + p : p + ' + ' + d[1]; }
   function fill(s, w) { return s.replace('_', w); }
@@ -433,7 +433,7 @@
      fades open). A slow Chromebook or no 3D: the canvas room above takes over by itself, and drops to the flat door if it is slow too. Only the Gate Hall (t1) for now. */
   var H = null;
   var HALL3D = {   /* each room in 3D: its wall, floor and how big the wall pattern repeats; colours come from ROOM */
-    t1: { wall: 'stone', wk: 4, wt: '#c8a27a', floor: 'stone', ft: '#a08468' }, t2: { wall: 'plaster', wk: 6, floor: 'wood' }, t3: { wall: 'brick', wk: 4, floor: 'slate' },
+    t1: { wall: 'granite', wk: 5, wt: '#e0c49c', floor: 'wood', ft: '#a8825e' }, t2: { wall: 'plaster', wk: 6, floor: 'wood' }, t3: { wall: 'brick', wk: 4, floor: 'slate' },
     t4: { wall: 'plaster', wk: 6, floor: 'wood' }, t5: { wall: 'brick', wk: 4, floor: 'granite' }, t6: { wall: 'plaster', wk: 6, floor: 'wood' },
     t7: { wall: 'granite', wk: 6, floor: 'slate' }, t8: { wall: 'stone', wk: 7, floor: 'wood' }, t9: { wall: 'stone', wk: 7, floor: 'wood' } };
   function hallWant() { return !!(V && !V.flat && !V.no3d && window.TLStage && HALL3D[V.ch]); }   /* no3d: the 3D hall was slow here, so the canvas room takes over (it has its own slow check, down to the flat door) */
@@ -443,6 +443,7 @@
     if (!C || !C.parentNode) return;
     var host = C.parentNode, el = document.createElement('div'), h = { el: el, ch: V.ch, S: null, ready: false, key: null, lit: [], open: -1, miss: -1, sp: [] };
     el.setAttribute('aria-hidden', 'true'); el.style.cssText = 'position:absolute;inset:0;pointer-events:none'; host.appendChild(el); H = h;
+    var vg = document.createElement('div'); vg.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 55%,rgba(0,0,0,0) 55%,rgba(20,12,4,.38) 100%)'; el.appendChild(vg);   /* a soft vignette: the eye goes to the door */
     window.TLStage.make(el, { mood: 'day', shine: true, reduce: V.reduce, onSlow: function () { if (V) V.no3d = true; hallDrop(); } }).then(function (S) {
       if (H !== h) { try { S.destroy(); } catch (e) {} return; }
       if (S.flat) { S.destroy(); hallDrop(); return; }
@@ -466,7 +467,7 @@
     var skirt = S.box(80, 0.42, 0.5, 'stone', 3); skirt.material.color.set('#8a6e52'); skirt.castShadow = false; skirt.receiveShadow = false; sc.add(skirt); h.skirt = skirt;
     var frame = S.mesh(new T3.TorusGeometry(1.2, 0.13, 14, 72), 'granite', 6, 1, { tint: '#8a7a68' }); sc.add(frame); h.frame = frame;
     var tun = S.mesh(new T3.CylinderGeometry(1.08, 1.08, 7, 40, 1, true), 'stone', 3, 2, { side: T3.BackSide, noShadow: true, tint: '#8a7258' }); tun.rotation.x = Math.PI / 2; sc.add(tun); h.tun = tun;
-    var steps = new T3.Group(); for (var si = 0; si < 6; si++) { var st = S.box(1.5, 0.18, 0.7, 'stone', 2); st.material.color.set('#e2c49a'); st.position.set(0, -0.9 + si * 0.18, -si * 0.7); steps.add(st); } sc.add(steps); h.steps = steps;
+    var steps = new T3.Group(); for (var si = 0; si < 6; si++) { var st = S.box(1.5, 0.18, 0.7, 'stone', 2); st.material.color.set('#f4d6a8'); st.position.set(0, -0.9 + si * 0.18, -si * 0.7); steps.add(st); } sc.add(steps); h.steps = steps;
     var endM = new T3.Mesh(new T3.CircleGeometry(1.1, 40), new T3.MeshBasicMaterial({ color: '#fff0c8' })); sc.add(endM); h.endM = endM;
     if (wallM.material && wallM.material.color) wallM.material.color.set(R3.wt || RM.wall[1]);
     var door = new T3.Group(), hinge = new T3.Group(); hinge.add(door); sc.add(hinge); h.door = door; h.hinge = hinge;
@@ -476,7 +477,7 @@
     var hole = S.mesh(new T3.CylinderGeometry(0.09, 0.09, 0.4, 20), 'slate', 1, 1, { tint: '#1b1712' }); hole.rotation.x = Math.PI / 2; hole.position.set(0, 0.05, 0.02); door.add(hole);
     var slot = S.mesh(new T3.BoxGeometry(0.07, 0.22, 0.4), 'slate', 1, 1, { tint: '#1b1712' }); slot.position.set(0, -0.08, 0.02); door.add(slot);
     var backRim = S.mesh(new T3.TorusGeometry(0.9, 0.07, 10, 56), 'brass', 4, 1, { rough: 0.32, metal: 0.85, tint: '#ead2a0' }); backRim.position.z = -0.19; door.add(backRim);
-    var bar = S.mesh(new T3.BoxGeometry(1.5, 0.16, 0.1), 'brass', 3, 1, { rough: 0.35, metal: 0.85, tint: '#d8bc8c' }); bar.position.z = -0.2; door.add(bar);
+    
     var pl = new T3.PointLight('#ffcf80', 0, 9, 1.6); sc.add(pl); h.pl = pl;
     h.tum = [];
     for (var i = 0; i < 20; i++) { var a = Math.PI / 2 - i / 20 * Math.PI * 2, t = S.mesh(new T3.SphereGeometry(0.075, 16, 10), 'brass', 1, 1, { rough: 0.3, metal: 0.85, tint: '#b89a68' });
@@ -488,8 +489,9 @@
     h.halo = h.tum.map(function (m) { var hs = new T3.Sprite(new T3.SpriteMaterial({ map: gt, transparent: true, depthWrite: false, opacity: 0 })); hs.position.copy(m.position); hs.position.z = 0.3; hs.scale.set(0.34, 0.34, 1); door.add(hs); return hs; });
     h.lamps = [-1, 1].map(function (sd) { var post = S.mesh(new T3.CylinderGeometry(0.12, 0.16, 2.6, 16), 'brass', 1, 2, { rough: 0.32, metal: 0.85, tint: '#d8bc8c' }); post.position.set(0, 1.3, 0); var cap = S.mesh(new T3.CylinderGeometry(0.3, 0.2, 0.42, 16), 'brass', 1, 1, { rough: 0.32, metal: 0.85, tint: '#fff0cc' }); cap.position.y = 2.8;
       var g = new T3.Sprite(new T3.SpriteMaterial({ map: gt, transparent: true, depthWrite: false, opacity: 0.85 })); g.position.y = 2.85; g.scale.set(1.5, 1.5, 1);
-      var grp = new T3.Group(); grp.add(post); grp.add(cap); grp.add(g); grp.userData.side = sd; sc.add(grp);
-      if (S.model) S.model('game-lantern-2').then(function (o) { if (!o || H !== h) return; grp.remove(post); grp.remove(cap); o.scale.set(1.7, 1.25, 1.7); grp.add(o); g.position.y = 2.45; var fl = new T3.Sprite(new T3.SpriteMaterial({ map: flameT(T3), transparent: true, depthWrite: false })); fl.position.set(0, 2.42, 0.16); fl.scale.set(0.16, 0.3, 1); grp.add(fl); grp.userData.flame = fl; }, function () {});   /* the painted lantern from the library; the brass post stays if it cannot load */
+      var pool = new T3.Sprite(new T3.SpriteMaterial({ map: gt, transparent: true, depthWrite: false, opacity: 0.5 })); pool.position.set(0, 2.4, -1.1); pool.scale.set(3.4, 3.4, 1);
+      var grp = new T3.Group(); grp.add(post); grp.add(cap); grp.add(g); grp.add(pool); grp.userData.side = sd; sc.add(grp);
+      if (S.model) S.model('game-lantern-2').then(function (o) { if (!o || H !== h) return; grp.remove(post); grp.remove(cap); o.scale.set(1.7, 1.25, 1.7); grp.add(o); g.position.y = 2.45; var fl = new T3.Sprite(new T3.SpriteMaterial({ map: flameT(T3), transparent: true, depthWrite: false })); fl.position.set(0, 2.42, 0.3); fl.scale.set(0.22, 0.42, 1); grp.add(fl); grp.userData.flame = fl; }, function () {});   /* the painted lantern from the library; the brass post stays if it cannot load */
       return grp; });
     var key = new T3.Group(), bow = S.mesh(new T3.TorusGeometry(0.16, 0.05, 10, 28), 'brass', 1, 1, { rough: 0.32, metal: 0.85, tint: '#fff3d0' });
     var shaft = S.mesh(new T3.CylinderGeometry(0.035, 0.035, 0.62, 12), 'brass', 1, 1, { rough: 0.32, metal: 0.85, tint: '#fff3d0' }); shaft.rotation.z = Math.PI / 2; shaft.position.x = 0.46;
@@ -499,17 +501,18 @@
     var pts = new T3.Points(pc, new T3.PointsMaterial({ map: gt, size: 0.22, transparent: true, depthWrite: false, opacity: 0 })); sc.add(pts); h.pts = pts; h.sp = [];
     h.place = function () { var w = Math.max(320, h.el.clientWidth), hh = Math.max(320, h.el.clientHeight), th = Math.tan(cam.fov * Math.PI / 360) * d, ar = w / hh;
       var nx = DX() / V.w * 2 - 1, ny = 1 - DY() / V.h * 2, r = DR() / (hh / 2) * th;
+      if (!wide()) { r *= 0.88; ny += 0.05; }   /* a phone: the door a little smaller and higher, clear of the tiles */
       h.r = r; h.cx = nx * th * ar; h.cy = 2.2 + ny * th; h.th = th; h.ar = ar;
       hinge.position.set(h.cx - r, h.cy, 0); door.position.set(r, 0, 0); door.scale.set(r, r, r * 0.6);
       rim.position.set(h.cx, h.cy, 0.02); rim.scale.set(r, r, r);
       if (h.wallR !== r) { if (wallM.geometry) wallM.geometry.dispose(); wallM.geometry = h.wallGeo(r); h.wallR = r; } wallM.position.set(h.cx, h.cy, -1.2);
-      frame.position.set(h.cx, h.cy, -0.55); frame.scale.set(r, r, r);
+      frame.position.set(h.cx, h.cy, -0.08); frame.scale.set(r, r, r);
       tun.position.set(h.cx, h.cy, -4.6); tun.scale.set(r, 1, r); endM.position.set(h.cx, h.cy, -8); endM.scale.set(r, r, 1);
       steps.position.set(h.cx, h.cy, -1.6); steps.scale.set(r, r, r); pl.position.set(h.cx, h.cy + r * 0.4, -3.2);
       if (S.sun) { S.sun.shadow.bias = -0.002; S.sun.shadow.normalBias = 0.03; var shc = S.sun.shadow.camera; shc.left = -9; shc.right = 9; shc.top = 9; shc.bottom = -9; shc.updateProjectionMatrix(); S.sun.target.position.set(h.cx, h.cy, 0); }
       light.position.set(h.cx, h.cy, -2.2); light.scale.set(r * 3.2, r * 3.2, 1);
       floor.position.y = h.cy - r * 1.18; skirt.position.set(0, floor.position.y + 0.22, -0.48);
-      var lx = Math.min(r * 1.75, h.th * h.ar * 0.84); h.lamps.forEach(function (g) { g.visible = lx > r * 1.3; g.position.set(h.cx + g.userData.side * lx, floor.position.y, 0.3); g.scale.setScalar(Math.max(0.45, r * 0.62)); });
+      var lx = Math.min(r * 1.75, h.th * h.ar * 0.7); h.lamps.forEach(function (g) { g.visible = lx > r * 1.3; g.position.set(h.cx + g.userData.side * lx, floor.position.y, 0.3); g.scale.setScalar(Math.max(0.45, r * 0.62)); });
       key.scale.setScalar(r * 0.95); };
     h.place(); window.addEventListener('resize', h.place); h.unplace = function () { window.removeEventListener('resize', h.place); };
     S.onFrame(function (dt, t) { hallFrame(h, dt, t); });
@@ -520,22 +523,22 @@
     var S = h.S, k = h.key, key = h.keyM;
     var lean = V.reduce ? 0 : Math.sin(t * 0.35) * 0.06; S.camera.position.x = lean; S.camera.lookAt(lean * 0.4, 2.2, 0);
     h.tum.forEach(function (m, i) { var on = h.lit[i], v = on ? Math.max(0, Math.min(1, (t - on) * 5)) : 0; m.material.emissiveIntensity = v * 1.4; h.halo[i].material.opacity = v * 0.9; });
-    h.lamps.forEach(function (g, i) { var fl = g.userData.flame; if (fl) { var f = V.reduce ? 1 : 1 + Math.sin(t * 13 + i * 2) * 0.06 + Math.sin(t * 7.3 + i) * 0.05; fl.scale.set(0.16 * f, 0.3 * (2 - f), 1); } });
-    if (k) { var age = t - k.t, fly = V.reduce ? 0.01 : 0.42, from = hallScreen(h, V.w * (wide() ? 0.86 : 0.5), wide() ? V.h * 0.55 : V.h * 0.86);
+    h.lamps.forEach(function (g, i) { var fl = g.userData.flame; if (fl) { var f = V.reduce ? 1 : 1 + Math.sin(t * 13 + i * 2) * 0.06 + Math.sin(t * 7.3 + i) * 0.05; fl.scale.set(0.22 * f, 0.42 * (2 - f), 1); } });
+    if (k) { var age = t - k.t, fly = V.reduce ? 0.01 : 0.3, from = hallScreen(h, V.w * (wide() ? 0.86 : 0.5), wide() ? V.h * 0.55 : V.h * 0.86);
       /* the key flies from the tiles, tip first, and goes INTO the keyhole at a slant (so its bow faces the boy), then turns a clear quarter turn */
-      var ks = h.r * 0.95, yaw = Math.PI / 2 + 0.6, dx = Math.cos(yaw), dz = -Math.sin(yaw), deep = k.ok ? 0.5 : 0.8, hz = h.r * 0.11;
+      var ks = h.r * 0.95, yaw = Math.PI / 2 + 1.0, dx = Math.cos(yaw), dz = -Math.sin(yaw), deep = k.ok ? 0.5 : 0.8, hz = h.r * 0.11;
       var to = { x: h.cx - dx * deep * ks, y: h.cy + h.r * 0.05, z: hz - dz * deep * ks }, p = Math.min(1, age / fly), e = 1 - Math.pow(1 - p, 3);
       key.visible = true; key.rotation.order = 'YXZ';
       key.position.set(from.x + (to.x - from.x) * e, from.y + (to.y - from.y) * e + Math.sin(Math.PI * e) * h.r * 0.45, to.z + (1 - e) * 1.4);
       key.rotation.set(0, Math.PI + (yaw - Math.PI) * e, 0);
-      if (k.ok) { if (age > fly) key.rotation.x = Math.min(1, (age - fly) / 0.18) * Math.PI / 2; if (age > 1.05) key.visible = false; }
+      if (k.ok) { if (age > fly) key.rotation.x = Math.min(1, (age - fly) / 0.16) * Math.PI / 2; if (age > fly + 0.45) key.visible = false; }
       else { var back = age > fly + 0.45 ? Math.min(1, (age - fly - 0.45) / 0.45) : 0; if (age > fly) key.rotation.x = Math.sin((age - fly) * 38) * 0.35 * (1 - back);
         key.position.x += back * h.r * 0.9; key.position.y -= back * h.r * 0.5; key.position.z += back * 0.6; if (age > fly + 0.95) key.visible = false; }
-      if (k.plate) { k.plate.position.copy(key.position); k.plate.position.y -= h.r * 0.3; k.plate.position.x += h.r * 0.2; k.plate.position.z += 0.3; var pv = key.visible && h.open < 0; k.plate.visible = pv; k.plate.material.opacity = pv ? 1 : 0; }
+      if (k.plate) { if (age < fly) { k.plate.position.copy(key.position); k.plate.position.y -= h.r * 0.3; k.plate.position.z += 0.3; } else k.plate.position.set(h.cx, h.cy - h.r * 0.36, h.r * 0.2 + 0.3);   /* in the lock: the word sits under the keyhole, inside the studs */ var pv = key.visible && h.open < 0; k.plate.visible = pv; k.plate.material.opacity = pv ? 1 : 0; }
       if (age > 1.5) { dropPlate(h, k); h.key = null; } }
-    if (h.open >= 0 && h.key) dropPlate(h, h.key);   /* the door swings: the word plate steps aside first */
+    if (h.open >= 0 && h.key) { dropPlate(h, h.key); h.keyM.visible = false; h.key = null; }   /* the door swings: the word plate steps aside first */
     if (h.open >= 0) { var oa = Math.min(1, (t - h.open) / (V.reduce ? 0.01 : 1.1)), eo = 1 - Math.pow(1 - oa, 3);
-      h.hinge.rotation.y = V.reduce ? 0 : -eo * 1.35; h.light.material.opacity = eo; h.pl.intensity = eo * 6; if (V.reduce) h.door.visible = oa < 1; }
+      h.hinge.rotation.y = V.reduce ? 0 : eo * 1.4; h.halo.forEach(function (hs) { hs.material.opacity *= 1 - eo; }); h.light.material.opacity = eo; h.pl.intensity = eo * 10; if (V.reduce) h.door.visible = oa < 1; }
     else { h.hinge.rotation.y = 0; h.light.material.opacity = 0; h.pl.intensity = 0; h.door.visible = true; }
     var pos = h.pts.geometry.attributes.position, alive = 0;
     h.sp = h.sp.filter(function (p) { p.life -= dt; return p.life > 0; });
@@ -552,7 +555,7 @@
   }
   function hallAnswer(r, api) {
     var h = H; if (!h || !h.ready) return; var t = h.S.time, plate = null;
-    try { var w = keyWord(r); if (w) { plate = h.S.plate(w, { w: 1.7, h: 0.5, tex: 'plaster' }); plate.material.transparent = true; plate.scale.setScalar(h.r * 0.62); h.S.scene.add(plate); } } catch (e) { plate = null; }
+    try { var w = keyWord(r); if (w) { plate = h.S.plate(w, { w: 1.7, h: 0.5, tex: 'plaster' }); plate.material.transparent = true; plate.scale.setScalar(h.r * 0.5); h.S.scene.add(plate); } } catch (e) { plate = null; }
     if (h.key) dropPlate(h, h.key);   /* a quick boy: the last key's plate goes before the new one comes */
     h.key = { t: t, ok: !!r.ok, plate: plate };
     if (r.ok) { var i = V.mode === 'place' ? Math.min(V.need - 1, V.turned - 1) : Math.max(0, (r.stones || 1) - 1); h.lit[i] = t + (V.reduce ? 0 : 0.3);
@@ -587,7 +590,7 @@
       },
       scene: function (o) { if (!V) return; V.mode = o.kind; V.ch = (o.level && o.level.ch) || V.ch; if (o.kind === 'map' || o.kind === 'intro') { V.lit = []; V.turned = 0; V.open = -1; V.key = null; if (H) { H.lit = []; H.open = -1; H.key = null; } } hallSync(); },
       roundStart: function (o) { if (!V) return; V.need = o.mode === 'place' ? 12 : (o.need || 20); V.lit = []; V.turned = 0; V.open = -1; V.opening = false; V.key = null; V.mode = o.mode; V.streak = 0; V.ch = o.ch || (o.level && o.level.ch) || V.ch; twistStart({ ch: V.ch, mode: o.mode }); hallSync(); if (H) { H.lit = []; H.open = -1; H.key = null; } },
-      item: function () {},   /* the room stays the round's own room, even for a review lock from an earlier door */
+      item: function () { if (H && H.ready && H.key) dropPlate(H, H.key); },   /* the last word's plate never sits beside the next sentence. The room stays the round's own room, even for a review lock from an earlier door */
       answer: function (r, api) {
         if (!V) return;
         V.key = { t: V.t, ok: !!r.ok, word: keyWord(r) }; V.streak = r.ok ? (r.streak || 0) : 0;
@@ -600,7 +603,7 @@
         twistAnswer(r); hallAnswer(r, api);
       },
       finale: function (o, api) {   /* the 20th lock turns: the door swings open before the end card */
-        if (!V) return 0; doorOpen(api); return V.reduce ? 900 : 1700;
+        if (!V) return 0; doorOpen(api); return V.reduce ? 900 : 2000;
       },
       roundEnd: function (s, api) {
         if (!V) return;
