@@ -72,7 +72,7 @@
   function famsUp(lv) { return Object.keys(FAM).filter(function (k) { return FAM[k].stars.some(function (t) { return up(BY[t], lv); }); }); }
   function rnd(n) { return Math.floor(Math.random() * n); }
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = rnd(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  function words(d) { return String(d[1] || '').split(' · '); }
+  function words(d) { return String(d[1] || '').split(/\s*·\s*|\s+/).filter(Boolean); }   /* a row of single words (dots) or a phrase (spaces): the same split as the star chart check */
   /* review 2: the end card names the next night (the same names as src/GameStars.js) */
   var MAPDONE = {};
   var LVNAME = { A1: 'First words', A2: 'The hook letter in front', A3: 'Little letters in front', A4: 'Word by word', B1: 'Root to meaning', B2: 'His, her, their', B3: 'The flip', B4: 'Chumash words 100', B5: 'Chumash words 100: the long night', C1: 'All the endings', C2: 'Who is doing it', C3: 'Words alone' };
@@ -259,7 +259,7 @@
   function field(lv) { var f = FIELD[String(lv).charAt(0)] || FIELD.A; return f.filter(function (k) { return FAM[k].stars.some(function (t) { return up(BY[t], lv); }); }); }
 
   function startItem(it) {
-    V.it = it; V.lv = lvOf(it) || V.lv; V.pre = []; V.seq = []; V.sel = {}; V.focus = 0; V.zoom = null; V.extra = []; V.lampList = []; V.missAt = -9;
+    V.it = it; V.lv = lvOf(it) || V.lv; V.pre = []; V.seq = []; V.sel = {}; V.focus = 0; V.zoom = null; V.extra = []; V.lampList = []; V.missAt = -9; V.holdTo = 0; if (V.holdT) { clearTimeout(V.holdT); V.holdT = 0; }   /* a new question frames at once: its targets are never drawn in the old view */
     var d = it.d || [], k = d[0], a = String(it.a), ps0 = a.split('|'); V.dupOk = ps0.some(function (p, i) { return ps0.indexOf(p) !== i; });
     V.hideNames = k === 'recall'; V.fl = field(V.lv);
     if (k === 'trace') {
