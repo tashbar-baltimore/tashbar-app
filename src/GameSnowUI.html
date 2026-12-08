@@ -132,11 +132,11 @@
   var SLOPE = {
     c1: { goal: 'Mark the slope: 20 poles.', say: ['The road to Pinewood Hollow is buried in snow.', 'Mark the safe line, pole by pole. The sleds will follow you.'] },
     c2: { goal: '5 clean in a row lights the trail lanterns.', say: ['Into the pines! Listen to every sound.', 'Five clean gates in a row light the lanterns.'] },
-    c3: { goal: 'Pole the ridge line: every fork right.', say: ['Up on the ridge the trail splits.', 'Listen to every sound. Pick the right fork.'] },
-    c4: { goal: 'Pole a safe line across the ice.', say: ['The lake is frozen, but not everywhere.', 'The right gate is on solid ice. Pole the safe line across.'] },
+    c3: { goal: 'Mark the ridge: 20 poles.', say: ['Up on the ridge, the wind blows hard.', 'Listen to every sound. Each right gate plants a pole.'] },
+    c4: { goal: 'Mark the line around the lake.', say: ['The trail goes around a frozen lake.', 'Look for the e at the end. It makes the vowel say its name.'] },
     c5: { goal: 'Five clean in a row: tuck for speed.', say: ['The glacier is long and fast.', 'Five in a row and you tuck for speed.'] },
     c6: { goal: 'Pole the line along the fence.', say: ['The snow fence holds back the drifts.', 'Ski the right gate. The sleds follow your line.'] },
-    c7: { goal: 'Pole a line through the moguls.', say: ['Moguls! Bump after bump.', 'Read each word all the way to the end. The right gate is the smooth line.'] },
+    c7: { goal: 'Mark the bumpy slope.', say: ['Bumps! Up and down, up and down.', 'Read each word all the way to the end.'] },
     c8: { goal: 'Bring the sleds home.', say: ['It is getting dark. The lanterns are lit.', 'Bring the sleds home before night.'] },
     c9: { goal: 'Pole the icefall for the doctor.', say: ['Chanukah is here, and a boy in Pinewood Hollow is sick. The doctor must come over the high pass.', 'Mark him a safe line down the icefall, gate by gate.'] },
     c10: { goal: 'Pole the high traverse.', say: ['The high traverse is narrow.', 'Steady now. Read each word all the way through.'] },
@@ -155,7 +155,7 @@
   function narrow() { return (window.innerWidth || 1000) < 560; }
   function hud(R) {
     if (!T || !window.TLK || R.mode === 'place') return '';
-    if (R.mode === 'boss') { var ans = R.answers || [], ok = ans.filter(function (a) { return a && a.ok; }).length; return TLK.pill('rank', narrow() ? ok + ' of ' + ans.length + ' right' : 'Race run: ' + ok + ' of ' + ans.length + ' right (pass: 9 of 10)'); }
+    if (R.mode === 'boss') { var ans = R.answers || [], ok = ans.filter(function (a) { return a && a.ok; }).length; if (!ans.length) return TLK.pill('rank', narrow() ? 'Pass: 9 of 10' : 'Race run: get 9 of 10 right'); return TLK.pill('rank', narrow() ? ok + ' of ' + ans.length + ' right' : 'Race run: ' + ok + ' of ' + ans.length + ' right (pass: 9 of 10)'); }
     if (T.ch === 'c2') return TLK.pill('rank', T.lit ? 'Lanterns lit!' : (narrow() ? '🏮 ' : 'Lanterns: ') + Math.min(R.streak || 0, 5) + ' of 5');
     if (T.ch === 'c5') return TLK.pill('rank', T.tuck ? 'Tuck!' : (narrow() ? '⛷️ ' : 'Tuck: ') + Math.min(R.streak || 0, 5) + ' of 5');
     return '';
