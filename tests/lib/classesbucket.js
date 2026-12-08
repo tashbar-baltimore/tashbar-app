@@ -228,7 +228,8 @@ module.exports = function () {
   chk(!keysOf(r && r.bucket.core).concat(keysOf(r && r.bucket.addons)).some(k => /^K:|ELEC|VOC/.test(k)), 'the standard list never holds Kodesh, Electives or Trades');
   chk(!keysOf(r && r.bucket.core).includes('REVIEW'), 'no review line when nothing is due');
   const day = Math.floor(Date.UTC(2026, 10, 30) / 864e5), row = bk.tabs.MS_State.rows.find(x => x[0] === 'TEST-YC04');
-  row[1] = JSON.stringify({ id: 'TEST-YC04', skills: {}, mr: { [built[0]]: [1, day - 1, ''], [built[1]]: [0, day, ''], [built[2]]: [2, day + 5, ''] } });
+  const free = JSON.parse(vm.runInContext('JSON.stringify(plBuilt_().filter(function (id) { return !Object.keys(GC_GAMES).some(function (k) { return (GC_GAMES[k].masters || {})[id]; }); }).slice(0, 3))', rt.ctx));   /* lessons no game keeps strong (a game's own skills are reviewed in the game) */
+  row[1] = JSON.stringify({ id: 'TEST-YC04', skills: {}, mr: { [free[0]]: [1, day - 1, ''], [free[1]]: [0, day, ''], [free[2]]: [2, day + 5, ''] } });
   r = mine('TEST-YC04'); const rv = r && r.bucket.core.find(x => x.t === 'review');
   chk(rv && rv.skill === 'MR.REVIEW' && /^2 old lessons/.test(rv.lesson) && r.skills.indexOf('MR.REVIEW') >= 0, 'two old lessons due: a Quick review line (got ' + JSON.stringify(rv) + ')');
   /* the game is the practice (master prompt 1.4): an old lesson a game keeps strong (The Sky Bridges masters MATH.OPS.L04.04) is reviewed in the game, not counted here */

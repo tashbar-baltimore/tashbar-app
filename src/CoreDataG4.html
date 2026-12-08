@@ -57,9 +57,8 @@
     hook: { kind: 'wouldyou', pic: '🍲', m: { type: 'scene', e: '🍲  🍲', t: 'Soup 1: a good soup. Soup 2: a steaming soup.' }, t: 'Two soups. Which one can you almost taste?',
       q: 'Which soup do you want?', o: ['Soup 1: a good soup', 'Soup 2: a steaming soup'], pay: 'Both are fine! But *steaming* lets you see it and taste it: a *strong word*.' },
     learn: [
-      { t: '*Steaming* is a strong word. You can see the steam!', act: { type: 'label', photo: 'kettle-with-steam',
-          spots: [{ x: 20, y: 45, lx: 20, ly: 88, name: 'steaming', tell: 'Hot water makes *steam*. Steaming!' }, { x: 93, y: 30, lx: 75, ly: 8, name: 'shiny', tell: 'It shines like a new coin.' }], extra: ['crunchy'],
-          say: 'Label the kettle with strong words.', how: 'Look at the picture. Which word can you *see* there?' } },
+      { t: '*Steaming* is a strong word. You can see the steam!', m: { type: 'photo', id: 'kettle-with-steam' }, act: { type: 'edit', t: 'Ima put the hot kettle on the table.', fix: [{ at: 'hot', to: 'steaming', o: ['nice', 'big'], why: 'Steaming lets you *see* it is hot.' }],
+          say: 'Tap the weak word. Make it strong.', how: 'Which word is plain? Pick a word you can *see* in the picture.' } },
       { who: { q: 'Bubby\'s blanket is ___.', o: [['Mendy', 'cozy'], ['Yaakov', 'delicious']], a: 0, why: 'Delicious is strong, but a blanket is not food! It must *make sense*.' } },
       { t: 'Act out each *strong* word.', m: { type: 'move', t: 'A towering tree: reach up high! Freezing: hug and shiver! Run in place swiftly!' } } ],
     play: [
