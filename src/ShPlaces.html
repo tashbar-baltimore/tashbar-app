@@ -24,7 +24,13 @@ const cents=n=>Math.round((Number(n)||0)*100);
 const money=n=>(n<0?'−':'')+'$'+Math.abs(Number(n)||0).toFixed(2);
 const amt=c=>c<100?c+'¢':money(c/100);
 function css(){ if(document.getElementById('shp-css')) return; const s=document.createElement('style'); s.id='shp-css'; s.textContent=`
+.shp-world-library{min-height:176px;margin:8px auto 9px;border-radius:18px;border:1px solid #edcc88;display:flex;align-items:end;padding:16px 20px;color:#fff;background:#343052 linear-gradient(100deg,#2e2348f5,#2e2348bd 44%,#2e234814 86%);background-image:linear-gradient(100deg,#2e2348f5,#2e2348bd 44%,#2e234814 86%),url('/pics/ycw-k-library-2.webp');background-position:center,center 43%;background-size:cover;box-shadow:0 5px 18px #25204c50}
+.shp-world-library h2,.shp-world-library p{margin:3px 0;color:#fff}
+.shp-world-library h2{font-size:clamp(23px,4vw,34px)}
 .shp-card{margin:0 0 14px}
+.shp-reader-host .shk-body{padding:0;max-width:none;width:100%}
+.shp-reader-error{padding:12px 16px;background:#fffcf5;color:#1b2840}
+.shp-reader-frame{display:block;width:100%;height:100%;min-height:0;border:0;background:#fffcf5}
 .shp-card h3{margin:0 0 8px;font-size:21px;font-weight:900}
 .shp-card p{margin:6px 0;font-size:17px;line-height:1.45}
 .shp-sm{font-size:16px!important;opacity:.85}
@@ -247,14 +253,89 @@ S.place({id:'crew',name:'Canteen orders',world:'k',icon:'ycb-ic-canteen',emoji:'
  open:()=>{ if(!S.on()) return; css(); CR.d=null; S.page({id:'crew',world:'c',scene:'ycw-c-canteen',title:'Canteen orders',icon:'ycb-ic-canteen',body:crewHTML()}); crewLoad(); }});
 
 /* ======================= THE LIBRARY TOWER: My Library (kingdom; door library) ======================= */
-const LB={d:null,sid:null,busy:false,tab:0};
+const LB={d:null,sid:null,busy:false,tab:0,reader:null,key:null,keyOwner:null,bookmarks:null};
+const LB_SHELF='/read/library/';
+function lbValidPath(p){ return typeof p==='string'&&(/^\/read\/code-aleph\/(?:book-2\/)?ch(?:0[1-9]|[1-3][0-9]|40)(?:-p(?:[2-9]|1[0-9]))?\.html$/.test(p)||/^\/read\/library\/story[1-7]-p[1-9]\.html$/.test(p)); }
+const lbBookId=p=>p.startsWith('/read/code-aleph/book-2/')?'aleph2':p.startsWith('/read/code-aleph/')?'aleph':(/story[1-7]/.exec(p)||[])[0];
+async function lbPrepare(){
+ const owner=sid(); if(!owner||LB.keyOwner===owner) return;
+ LB.keyOwner=owner; LB.key=null; LB.bookmarks=null;
+ try{
+  const sKey='tashbar.books.browser-salt.v1'; let salt=localStorage.getItem(sKey);
+  if(!salt){ salt=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join(''); localStorage.setItem(sKey,salt); }
+  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+'\n'+owner));
+  if(sid()!==owner||LB.keyOwner!==owner)return;
+  LB.key='tashbar.books.v1.'+Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
+  const saved=JSON.parse(localStorage.getItem(LB.key)||'null');
+  if(saved&&saved.paths&&typeof saved.paths==='object'){
+   const paths={};
+   for(const book of ['aleph','aleph2','story1','story2','story3','story4','story5','story6','story7']){const p=saved.paths[book];if(lbValidPath(p)&&lbBookId(p)===book)paths[book]=p;}
+   LB.bookmarks={paths,last:lbValidPath(saved.last)?saved.last:''};
+  }
+ }catch(e){}
+ if(isOpen('library')&&!isOpen('student-reader'))lbDraw();
+}
+function lbMessage(e){
+ const r=LB.reader, m=e.data;
+ if(!r||!r.frame.isConnected||e.origin!==location.origin||e.source!==r.frame.contentWindow||m?.channel!=='tashbar-books-v1'||sid()!==r.owner)return;
+ let path; try{path=r.frame.contentWindow.location.pathname;}catch(e){return;}
+ if(path!==LB_SHELF&&path!=='/read/code-aleph/'&&path!=='/read/code-aleph/book-2/'&&!lbValidPath(path))return;
+ const reply=message=>r.frame.contentWindow.postMessage({channel:'tashbar-books-v1',...message},location.origin);
+ if(m.type==='ready'){clearTimeout(r.timeout);return;}
+ if(!r.frame.getClientRects().length)return; /* the classroom door is shut: ignore activity and bookmarks from the hidden reader */
+ if(m.type==='activity'){if(document.visibilityState==='visible')document.dispatchEvent(new Event('tashbar-reader-active'));return;}
+ if(m.type==='shelf'){reply({type:'shelf',paths:LB.bookmarks?.paths||{}});return;}
+ if(m.type==='appearance-get'||m.type==='appearance-set'){
+  if(!lbValidPath(path)||!LB.key||LB.keyOwner!==r.owner)return;
+  const key=LB.key+'.appearance';
+  const clean=v=>({type:['book','clear','wide'].includes(v?.type)?v.type:'book',size:['small','medium','standard','large','largest'].includes(v?.size)?v.size:'standard',paper:['warm','white','night'].includes(v?.paper)?v.paper:'warm'});
+  try{
+   if(m.type==='appearance-set')localStorage.setItem(key,JSON.stringify(clean(m.prefs)));
+   else reply({type:'appearance',prefs:clean(JSON.parse(localStorage.getItem(key)||'null'))});
+  }catch(e){}
+  return;
+ }
+ if(!['page','bookmark'].includes(m.type)||!lbValidPath(m.path))return;
+ if(path!==m.path)return;
+ let saved=false;
+ if(LB.key&&LB.keyOwner===r.owner){
+  const next={paths:Object.assign({},LB.bookmarks?.paths,{[lbBookId(m.path)]:m.path}),last:m.path};
+  try{localStorage.setItem(LB.key,JSON.stringify(next));LB.bookmarks=next;saved=true;}catch(e){}
+ }
+ if(m.type==='bookmark')reply({type:'bookmark',saved});
+}
+window.addEventListener('message',lbMessage);
+document.addEventListener('click',e=>{
+ if(LB.reader&&e.target?.closest?.('[data-act="signout"]'))S.closeAll();
+},true);
+function lbRead(resume){
+ const owner=sid(); if(!owner||!isOpen('library')||isOpen('student-reader'))return;
+ const uri=resume&&LB.keyOwner===owner&&lbValidPath(LB.bookmarks?.last)?LB.bookmarks.last:LB_SHELF;
+ const opener=document.activeElement;
+ let timeout; const host=S.host({id:'student-reader',world:'k',scene:'ycw-k-library',title:'Tashbar Library',icon:'ycw-ic-library',
+  cls:'shp-reader-host',onClose:()=>{ clearTimeout(timeout); LB.reader=null; if(isOpen('library')){lbDraw(); document.querySelector('#shk-library [data-shp="'+(opener?.dataset.shp==='lb-resume'?'lb-resume':'lb-aleph')+'"]')?.focus();} }});
+ const f=document.createElement('iframe');
+ f.title='Read a book from the Tashbar Library'; f.className='shp-reader-frame'; f.src=uri;
+ const banner=document.createElement('aside');
+ banner.setAttribute('role','status'); banner.className='shp-reader-error'; banner.hidden=true;
+ banner.innerHTML='<p>This book did not open. Go back and choose a book again.</p>'+K().quiet('Back to Library','data-shp="lb-back"');
+ timeout=setTimeout(()=>{ if(f.isConnected)banner.hidden=false; },10000);
+ LB.reader={frame:f,owner,timeout}; host.body.appendChild(banner); host.body.appendChild(f);
+}
 function lbLoad(force){ const id=sid(); if(!id||!S.on()) return; if(LB.sid!==id){ LB.sid=id; LB.d=null; } if(LB.busy||(LB.d&&!force)) return; LB.busy=true;
  S.call('libMyLibrary').then(r=>{ LB.busy=false; if(sid()!==LB.sid) return; LB.d=r||{off:true}; if(isOpen('library')) lbDraw(); }).catch(()=>{ LB.busy=false; if(isOpen('library')){ LB.d=LB.d||{err:1}; lbDraw(); } }); }
 function dayName(iso){ try{ const d=new Date(iso+'T12:00:00'), t=new Date(); t.setHours(12,0,0,0); const n=Math.round((d-t)/864e5); if(n===0) return 'today'; if(n===1) return 'tomorrow'; if(n<0) return 'already'; if(n<7) return d.toLocaleDateString([], {weekday:'long'}); return d.toLocaleDateString([], {month:'short',day:'numeric'}); }catch(e){ return iso; } }
-function lbBody(){ const d=LB.d;
- if(!d) return card('<p>Opening your Library…</p>');
- if(d.err) return card('<p>Your Library could not open. Try again in a moment.</p>');
- if(!d.on) return card('<p>Your Library is not open yet.</p>');
+/* The illustration follows My Day, while reading for pleasure opens on the independent student shelves. */
+function lbWorld(){
+ if(!S.studentWorld||!S.studentWorld()) return '';
+ return '<section class="shp-world-library"><div><p>My Library</p><h2>Find your next story</h2><p>Browse the shelves for fun. Your rebbe’s picks are under For me.</p></div></section>';
+}
+function lbBook(){ const resume=LB.keyOwner===sid()&&lbValidPath(LB.bookmarks?.last);
+ return card(`<h3>Read for fun</h3><p>Choose a Tashbar book. Nothing is due.</p><div class="shp-row">${K().quiet('Take a book out','data-shp="lb-aleph"')}${resume?K().quiet('Continue reading','data-shp="lb-resume"'):''}</div>`); }
+function lbBody(){ const d=LB.d, book=lbWorld()+lbBook();
+ if(!d) return book+card('<p>Opening your Library…</p>');
+ if(d.err) return book+card('<p>Your other shelves could not open. Try again in a moment.</p>');
+ if(!d.on) return book;
  const pk={}; (d.picks||[]).forEach(p=>{ pk[p[0]]=p; });
  const tabs=[{name:'For me',icon:'📌'}].concat(d.shelves||[]); if(LB.tab>=tabs.length) LB.tab=0;
  let h=`<div class="shp-tabs" role="tablist" aria-label="My shelves">${tabs.map((s,i)=>i===LB.tab?K().pill('subj',s.icon+' '+s.name):K().quiet(s.icon+' '+s.name,'data-shp="lb-tab" data-i="'+i+'" role="tab"','tlk-small')).join('')}</div>`;
@@ -266,14 +347,14 @@ function lbBody(){ const d=LB.d;
   groups.forEach(g=>{ const bs=books.filter(b=>b[2]===g[0]); if(!bs.length) return;
    h+=card(`<div class="shp-shelf"><h3>${g[1]}<small>${g[2]}</small></h3><div class="shp-books">${bs.map(b=>{ const m=mastered(b[0]), n=b[0]===nextId;
     return `<button type="button" class="tlk tlk-tile" data-shp="lesson" data-id="${E(b[0])}" aria-label="${E(b[1])}${m?', mastered':''}${n?', your next book':''}${pk[b[0]]?', picked for you':''}"><span class="shp-bk" aria-hidden="true">${m?'📙':n?'📘':'📗'}${pk[b[0]]?'📌':''}</span><b>${E(b[1])}</b>${m?K().pill('rank','Mastered'):n?K().pill('now','Next'):''}</button>`; }).join('')}</div></div>`); }); }
- return h; }
+ return book+h; }
 function lbDraw(){ if(isOpen('library')) S.body('library',lbBody()); }
 function lbTitle(){ const s=st(), first=String((s&&s.name)||'').split(' ')[0]; return first?first+'’s Library':'My Library'; }
 S.place({id:'library',name:'My Library',world:'k',icon:'ycw-ic-library',scene:'ycw-k-library',door:'library',order:64,
- show:()=>{ if(!S.on()) return false; lbLoad(); return !(LB.d&&LB.d.off); },
+ show:()=>{ if(!S.on()) return false; lbLoad(); return true; },
  sub:()=>{ const d=LB.d; const n=d&&d.on?(d.picks||[]).filter(p=>!mastered(p[0])).length:0; return n?n+' book'+(n===1?'':'s')+' picked for you':'Choose a book from your shelves'; },
  pill:()=>'',
- open:()=>{ if(!S.on()) return; css(); LB.tab=0; S.page({id:'library',world:'k',scene:'ycw-k-library',title:lbTitle(),icon:'ycw-ic-library',body:lbBody()}); lbLoad(true); }});
+ open:()=>{ if(!S.on()) return; css(); LB.tab=0; S.page({id:'library',world:'k',scene:'ycw-k-library',title:lbTitle(),icon:'ycw-ic-library',body:lbBody()}); lbPrepare(); lbLoad(true); }});
 
 /* ======================= THE OLAM HABA SKY (city; door olamhaba) =======================
    His cloud of light as it is today (st.ohb, filled by src/OlamHaba.html as he learns). Words only: NEVER a number. */
@@ -382,6 +463,8 @@ document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.tar
  if(a.indexOf('cn-')===0) return cnClick(a,b);
  if(a.indexOf('tr-')===0) return trClick(a);
  if(a==='lesson'){ const id=b.dataset.id; tap(); return S.openLesson(id); }
+ if(a==='lb-back'){S.close('student-reader','back');return;}
+ if(a==='lb-aleph'||a==='lb-resume'){lbRead(a==='lb-resume');return;}
  if(a==='lb-tab'){ LB.tab=+b.dataset.i||0; tap('tab'); return lbDraw(); }
  if(a==='oh-go') return S.close('olamhaba','home');
  if(a==='mu-mood'&&mu()){ const m=muPrefs(); m.mood=b.dataset.m; try{ if(m.mood==='off') muStop(); else muPlay(false); }catch(x){} try{ if(A.st) saveStudent(A.st); }catch(x){} return muDraw(); }

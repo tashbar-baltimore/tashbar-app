@@ -10,7 +10,7 @@
    Server: stInfo and stBuy (src/Store.js) through SHK.call; his goal and what he wears save with saveStudent (msSave). THE SERVER SETS
    EVERY AMOUNT: this file shows the balance, prices and rows the server sends and never sets a price, a reward or a balance.
    THE MONEY ENGINE (moved here from StoreKid.html so the old file can be deleted): the store items' effects (tap blasts, trails, app colors,
-   buddies, sounds, fireworks, the confetti cannon; window.TL_STORE_FX, tlTapStyle, tlStoreTrailOn), the money badge (#tlcash), and Thursday/Friday
+   buddies, sounds, fireworks, the confetti cannon; window.TL_STORE_FX, tlTapStyle, tlStoreTrailOn), and Thursday/Friday
    payday (the paycheck pop-up after a lesson is deleted: My money shows his latest deposit). While StoreKid.html is still loaded it keeps doing these, so the engine here switches
    itself on only when StoreKid is gone (no double receipts, no double trails). SHM.fx holds the same tables either way.
    Grade 2 and up only (SHK.on()); never anything for a Kindergarten or Grade 1 boy. Nothing is drawn by script at rest: no timers that
@@ -122,11 +122,6 @@ const item=id=>M.info?(M.info.items||[]).find(x=>x.id===id):null;
 @keyframes shm-fall{to{transform:translateY(260px) rotate(200deg);opacity:0}}
 .shm-acts{display:flex;justify-content:center;margin-top:14px}
 .shm-fly{position:fixed;z-index:2147483400;pointer-events:none;font-size:30px;will-change:transform}
-#tlcash.shm-badge{position:fixed;left:16px;bottom:16px;z-index:2147483300;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 14px;border-radius:14px;background:rgba(255,255,255,.94);border:1px solid #D1FAE5;pointer-events:none}
-#tlcash.shm-badge .l{font:800 10px/1.2 system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#6B7280}
-#tlcash.shm-badge .tlk-pill{font-size:19px;padding:4px 12px}#tlcash.shm-badge .t{font:800 12px/1.2 system-ui,sans-serif;color:#059669}
-#tlcash.shm-badge.bump .tlk-pill{animation:shm-bump .5s}@keyframes shm-bump{40%{transform:scale(1.2)}}
-body:has(#shk-bank) #tlcash.shm-badge,body:has(#shk-store) #tlcash.shm-badge,body.gm-on #tlcash.shm-badge{display:none}
 .sttr{position:fixed;z-index:2147483198;pointer-events:none;border-radius:50%}
 .stem{position:fixed;z-index:2147483198;pointer-events:none;line-height:1}
 .stpop{position:fixed;z-index:10006;pointer-events:none;font-size:46px}
@@ -141,7 +136,7 @@ body.st-theme-gold{background:linear-gradient(160deg,#FEF3C7,#E9C46A 50%,#B08968
 @media (max-width:600px){.shm-hero{grid-template-columns:auto 1fr}.shm-hero .shm-side{grid-column:1/-1;align-items:flex-start;text-align:left}.shm-coin{width:72px;height:72px;font-size:46px}
  .shm-rows .r{grid-template-columns:1fr auto;gap:2px 10px}.shm-rows .r small{grid-column:1/-1}.shm-rows .r em{grid-column:2}
  .shm .shk-tiles{grid-template-columns:1fr 1fr}.shm .tlk.tlk-tile.shk-tile{padding:12px}.shm-grid{grid-template-columns:1fr}.shm-week{gap:4px}.shm-club{grid-template-columns:1fr}
- .shm .shk-top .tlk-pill{font-size:16px;padding:6px 10px}.shm .shk-top:has(.tlk-back)>.tlk-pill{display:none}.shm .shk-top:has(.tlk-back){flex-wrap:wrap;row-gap:8px}.shm .shk-top:has(.tlk-back) .shk-plaque{min-width:auto;flex:0 0 auto}.shm .shk-top .shk-plaque img{width:30px;height:30px}#tlcash.shm-badge{left:10px;bottom:10px}}
+ .shm .shk-top .tlk-pill{font-size:16px;padding:6px 10px}.shm .shk-top:has(.tlk-back)>.tlk-pill{display:none}.shm .shk-top:has(.tlk-back){flex-wrap:wrap;row-gap:8px}.shm .shk-top:has(.tlk-back) .shk-plaque{min-width:auto;flex:0 0 auto}.shm .shk-top .shk-plaque img{width:30px;height:30px}}
 @media (prefers-reduced-motion:reduce){.shm-coin img,.shm-coin span,.shm-shine,.shm-item,.shm-item .em,.shm-sky span,.shm-week i,.shm-rain i,.stpet,.st-frame-fire,.st-frame-rainbow{animation:none!important}.shm-stamp{animation-duration:.01s!important;animation-delay:0s!important}}`; document.head.appendChild(s); })();
 
 /* ---------- sounds (made here, no files; off when his sound is off) ---------- */
@@ -484,7 +479,7 @@ function buy(id){ const x=id==='gift'?item('gift'):item(id); if(!x||M.busy) retu
   const done={wear:['It’s yours!','Your new '+x.name.toLowerCase()+' is on.'],keep:['It’s yours!',x.id==='star-named'?'Look up! Your star is in the Tashbar sky (My stuff tab).':'Look for it on your home page.'],
    prize:['Your prize is on its way!','A rebbe or teacher will hand it to you. You can see it in My stuff.'],card:['Canteen money added!','It is in your canteen money'+(r.cash!=null?' (now '+$(r.cash)+')':'')+'. Buy food at the canteen!'],
    donate:['Thank you for giving!','You gave '+$(x.cents/100)+' back to Tashbar. That is real tzedakah.'],gift:['Gift sent!','Your friend got '+$(M.gift.amt)+' from you. What a good friend!']}[x.kind]||['Done!',''];
-  M.ask={id:x.id,done:true,emoji:x.emoji,title:done[0],text:done[1]}; drawStore(); spendShow(x,from>r.balance); badge();
+  M.ask={id:x.id,done:true,emoji:x.emoji,title:done[0],text:done[1]}; drawStore(); spendShow(x,from>r.balance);
   load(true).then(drawStore);
  }).catch(e=>{ M.busy=false; M.ask=null; M.err=msg(e); drawStore(); }); }
 function center(el){ const r=el?el.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0}; return [r.left+r.width/2,r.top+r.height/2]; }
@@ -526,11 +521,7 @@ function weekly(){ try{ const I=M.info, s=ST(); if(!I||!I.week||A.view!=='hub'||
 function paydayShow(){ M.payday=true; openBank('week'); try{ hooray(); setTimeout(register,500); setTimeout(confettiBurst,600); }catch(e){} }
 
 /* ================= THE MONEY ENGINE: on only when StoreKid.html is gone (it does all of this while it is still loaded) ================= */
-function badge(){ if(!M.engine) return; let p=document.getElementById('tlcash');
- if(!A.st||!A.view||A.view==='login'||k1()){ if(p) p.remove(); return; }
- if(!p){ p=document.createElement('div'); p.id='tlcash'; p.className='shm-badge'; p.setAttribute('role','status'); p.setAttribute('aria-label',X().WORDS.money); document.body.appendChild(p); }
- p.classList.add('shm-badge'); const b=bal(), s=sums(), h=`<small class="l">${X().WORDS.money}</small>${P('money',$(b))}<small class="t">+${$(s.today)} today</small>`;
- if(p.dataset.h!==h){ const up=M.shown!=null&&b>M.shown+.004; p.dataset.h=h; p.innerHTML=h; if(up){ p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump'); } } M.shown=b; }
+/* (2026-12-03, ONE DOOR: the floating "MY MONEY" box #tlcash is DELETED; his money is in the shell's top bar on every page and in every lesson's top bar) */
 function themeClass(){ const w=ST().wear||{}; return w.theme?'st-'+w.theme:''; }
 function dressHome(){ try{ ['space','ocean','gold'].forEach(t=>document.body.classList.toggle('st-theme-'+t,M.engine&&(ST().wear||{}).theme==='theme-'+t&&A.view==='hub'&&!!A.st)); }catch(e){} }
 /* his name as the home shows it, with what he wears: crown, buddy, frame, title (for the new home) */
@@ -562,9 +553,9 @@ function install(){ if(M.engine||window.TLSTORE) return false; M.engine=true;
  const _r=render;
  render=function(){ let out; try{ out=_r.apply(this,arguments); } finally { try{
   if(A.st&&A.view==='hub'&&!k1()){ if(!M.info||Date.now()-M.at>60000) load().then(weekly); else weekly(); }
-  colors(); dressHome(); badge();
+  colors(); dressHome();
  }catch(e){ console.error('ShMoney',e); } } return out; };
- try{ colors(); badge(); }catch(e){}
+ try{ colors(); }catch(e){}
  return true; }
 
 /* ================= THE TWO PLACES ================= */
@@ -573,7 +564,7 @@ const BANK={ id:'bank', name:'My money', world:'k', get icon(){ return K.has('yc
 const STORE={ id:'store', name:'Store', world:'c', get icon(){ return K.has('ycb-ic-store')?'ycb-ic-store':'🛍️'; }, scene:'ycw-c-market', door:'store', order:31,
  sub:()=>'The Grand Market', pill:()=>{ const x=goalItem(); return x&&bal()>=x.cents/100?P('now','You can buy your goal!'):P('money',$(bal())); }, show:()=>K.on(), open:()=>openStore(M.tab||'fun') };
 K.place(BANK); K.place(STORE);
-Object.assign(M,{ load, openBank, openStore, drawStore, weekly, paydayShow, install, badge, nameHTML, goalLine, cannonHTML, themeClass, colors, pvRun });
+Object.assign(M,{ load, openBank, openStore, drawStore, weekly, paydayShow, install, nameHTML, goalLine, cannonHTML, themeClass, colors, pvRun });
 /* StoreKid.html loads before this file; when it is gone, the engine here takes over by itself */
 install();
 })();
