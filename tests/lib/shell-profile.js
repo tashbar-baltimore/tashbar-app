@@ -5,7 +5,7 @@
      that live elsewhere (one route to each thing, HoS 2026-12-01, docs/SHELL-ROUTES-AUDIT.md);
    - Change opens 16 pictures; the one he taps is kept in his state, saved to the server (msSave), given to the Arena (arAv), and shows on the page
      and on his home tile;
-   - All my lessons (from My map) and My week (from My profile) have the round Back, and it returns to where he came from; My profile has none;
+   - All my lessons (the "All lessons" part of My lessons, from My map; 2026-12-03) and My week (from My profile) have the round Back, and it returns to where he came from; My profile has none;
    and more: every place has only kit buttons, one house top left (a page) or one round x top right (a pop-up), at most one main button;
    the right server calls with the right arguments (stInfo, arMyStats, sgMyDesk, msSave); every lesson opens through SHK.openLesson;
    K-1 boys see none of it. Restores the page at the end. */
@@ -49,7 +49,7 @@ module.exports.page = async function (pg, map) {
       if (pe) { P.title = (pe.querySelector('.shk-plaque h1') || {}).textContent || ''; P.levels = pe.querySelectorAll('.shp-lv').length; P.badges = pe.querySelectorAll('.shp-badges .shp-b').length;
         P.troph = !!pe.querySelector('.shk-ltags .tlk-tile[data-shp=go][data-k=trophies]'); P.week = !!pe.querySelector('.shk-ltags .tlk-tile[data-shp=week]'); P.tiles = pe.querySelectorAll('.shk-ltags .tlk-tile:not([data-shp=set])').length; P.set = !!pe.querySelector('.shk-ltags .tlk-tile[data-shp=set]'); P.inside = K.inside('profile').map(d => d.id).filter(id => pe.querySelector('.shk-ltags [data-shgo="' + id + '"]')).length; P.insideWant = K.inside('profile').length;
         /* one route to each thing (HoS 2026-12-01, docs/SHELL-ROUTES-AUDIT.md): no copies of what lives elsewhere */
-        P.copies = pe.querySelectorAll('[data-shp=out],[data-shp=lessons],[data-shp=tree],[data-shp=tour],[data-shp=bank],[data-shp=check],[data-k=passport],.tlk-tile[data-shp=shop]').length + (/My bank|My badges/.test(pe.textContent) ? 1 : 0);
+        P.copies = pe.querySelectorAll('[data-shp=out],[data-shp=lessons],[data-shw=lessons],[data-shp=tree],[data-shp=tour],[data-shp=bank],[data-shp=check],[data-k=passport],.tlk-tile[data-shp=shop]').length + (/My bank|My badges/.test(pe.textContent) ? 1 : 0);
         await sleep(80); P.stInfo = calls.some(c => c[0] === 'stInfo' && c[1][0] === 't'); P.school = calls.some(c => c[0] === 'sbMySchool' && c[1][0] === 't') && /Made-up Homeschool/.test($('#shk-profile').textContent) && /My homeschool pod/.test($('#shk-profile').textContent); P.bought = /Made-up ball/.test($('#shk-profile').textContent) && /Gold trail/.test($('#shk-profile').textContent);
         await tap('#shk-profile [data-shp=pick]'); const pk = $$('#shk-profile-pick [data-shp=avk]'); P.pick = pk.length; P.pickLook = look('profile-pick');
         const n0 = calls.filter(c => c[0] === 'msSave').length; if (pk[2]) await tap(pk[2], 80);
@@ -61,17 +61,16 @@ module.exports.page = async function (pg, map) {
           P.fxOff = !!A.st && A.st.fx === 'off' && /Effects\s*Off/.test(($('#shk-profile-set') || {}).textContent || '') && calls.slice(m0).some(c => c[0] === 'msSave' && c[1][2] && c[1][2].fx === 'off');
           await tap('#shk-profile-set [data-shp=fx]', 120); P.fxOn = !!A.st && A.st.fx !== 'off' && /Effects\s*On/.test(($('#shk-profile-set') || {}).textContent || ''); if (fx0 !== undefined) A.st.fx = fx0; }
         await tap('#shk-profile-set [data-shp=sound]', 100); await tap('#shk-profile-set [data-shp=music]'); P.menu = menu.concat(gone.filter(x => x === 'music')).join(',');   /* one door: Music opens the new Music place, never the old panel */
-        /* the inner pages: Back returns to the page he came from (My week from My profile; All my lessons from My map), the house goes home */
+        /* the inner pages: Back returns to the page he came from (My week from My profile; My lessons, with All lessons, from My map), the house goes home */
         P.inner = {};
-        const from = k => k === 'lessons' ? 'map' : 'profile';
-        for (const [k, id] of [['lessons', 'profile-lessons'], ['week', 'profile-week']]) {
+        const from = k => k === 'lessons' ? 'map' : 'profile', door = k => k === 'lessons' ? '[data-shw=lessons]' : '[data-shp=' + k + ']';
+        for (const [k, id] of [['lessons', 'shw-lessons'], ['week', 'profile-week']]) {
           K.closeAll(); keep.go(from(k)); await sleep(150);
-          await tap('#shk-' + from(k) + ' [data-shp=' + k + ']', 60); const r = look(id); const el = $('#shk-' + id); r.text = el ? el.textContent.slice(0, 4000) : '';
-          if (k === 'lessons' && el) { const f = el.querySelector('[data-shp=lf][data-f=done]'); if (f) await tap(f); r.done = $$('#shk-profile-lessons .shp-node').length; const q = $('#shp-q'); if (q) { q.value = 'zzzz-nothing'; q.dispatchEvent(new Event('input', { bubbles: true })); await sleep(30); r.none = $$('#shk-profile-lessons .shp-node').length; }
-            const f2 = $('#shk-profile-lessons [data-shp=lf][data-f=all]'); if (f2) await tap(f2); const q2 = $('#shp-q'); if (q2) { q2.value = ''; q2.dispatchEvent(new Event('input', { bubbles: true })); await sleep(30); } const pl = $('#shk-profile-lessons [data-shp=play][data-id]'); r.playId = pl && pl.getAttribute('data-id'); if (pl) { await tap(pl); r.played = lessons[lessons.length - 1]; } }
-          if (k === 'tree' && el) { r.nodes = el.querySelectorAll('.shp-node').length; const nn = el.querySelector('.shp-node[data-st=now]'); r.nowId = nn && nn.getAttribute('data-id'); if (nn) { await tap(nn); r.sheet = look('profile-node'); await tap('#shk-profile-node [data-shp=play]'); r.played = lessons[lessons.length - 1]; } }
+          await tap('#shk-' + from(k) + ' ' + door(k), 60); const r = look(id); const el = $('#shk-' + id); r.text = el ? el.textContent.slice(0, 4000) : '';
+          if (k === 'lessons' && el) { const f = el.querySelector('[data-shp=lf][data-f=done]'); if (f) await tap(f); r.done = $$('#shk-shw-lessons .shp-node').length; const q = $('#shp-q'); if (q) { q.value = 'zzzz-nothing'; q.dispatchEvent(new Event('input', { bubbles: true })); await sleep(30); r.none = $$('#shk-shw-lessons .shp-node').length; }
+            const f2 = $('#shk-shw-lessons [data-shp=lf][data-f=all]'); if (f2) await tap(f2); const q2 = $('#shp-q'); if (q2) { q2.value = ''; q2.dispatchEvent(new Event('input', { bubbles: true })); await sleep(30); } const pl = $('#shk-shw-lessons [data-shp=play][data-id]'); r.playId = pl && pl.getAttribute('data-id'); if (pl) { await tap(pl); r.played = lessons[lessons.length - 1]; } }
           if (k === 'week' && el) { r.cheer = !!el.querySelector('.shp-cheer'); r.xp = /XP|Bosses beaten|My badges/.test(el.textContent); r.boxes = el.querySelectorAll('.tlk-box').length; }
-          if (!$('#shk-' + id)) { K.closeAll(); keep.go(from(k)); await sleep(150); await tap('#shk-' + from(k) + ' [data-shp=' + k + ']', 60); }
+          if (!$('#shk-' + id)) { K.closeAll(); keep.go(from(k)); await sleep(150); await tap('#shk-' + from(k) + ' ' + door(k), 60); }
           const bk = $('#shk-' + id + ' .tlk-back'); r.hasBack = !!bk; if (bk) await tap(bk, 60); r.backTo = !$('#shk-' + id) && !!$('#shk-' + from(k));
           P.inner[k] = r; }
         P.noBack = $$('#shk-profile .shk-top .tlk-back').length === 0;
@@ -125,7 +124,7 @@ module.exports.page = async function (pg, map) {
   chk(P.pick === 16 && popOk(P.pickLook) && P.av && P.av === P.want && P.pickGone && P.big === P.av && P.saved && P.arena === P.av && P.onTile === P.av, 'his picture: Change opens 16 pictures (a pop-up with one x); the one he taps is kept, saved (msSave), given to the Arena and shows on the page and his home tile', P);
   chk(P.fxOff && P.fxOn, 'My settings: Effects turns off (saved on his record) and back on', JSON.stringify({ off: P.fxOff, on: P.fxOn }));
   chk(/sound:false|sound:true/.test(P.menu || '') && /music/.test(P.menu || ''), 'My settings: Sound does its job and Music opens the Music place (never the old panel)', P.menu);
-  for (const k of ['lessons', 'week']) { const r = (P.inner || {})[k] || {}; chk(pageOk(r) && r.backs === 1 && r.hasBack && r.backTo, (k === 'lessons' ? 'All my lessons (from My map)' : 'My week (from My profile)') + ' has the round Back and the house, only kit buttons, and Back returns to where he came from', r); }
+  for (const k of ['lessons', 'week']) { const r = (P.inner || {})[k] || {}; chk(pageOk(r) && r.backs === 1 && r.hasBack && r.backTo, (k === 'lessons' ? 'My lessons, with All lessons (from My map)' : 'My week (from My profile)') + ' has the round Back and the house, only kit buttons, and Back returns to where he came from', r); }
   { const L = (P.inner || {}).lessons || {}, W = (P.inner || {}).week || {};
     chk(L.done > 0 && L.none === 0 && L.playId && L.played === L.playId, 'All my lessons: the filters and the search work, and a lesson opens through SHK.openLesson', L);
     chk(W.cheer && !W.xp && W.boxes === 2, 'My week: this week vs last week and what he learned; no XP, bosses or badges (one door: the rank lives in the Trophy Hall)', W); }
