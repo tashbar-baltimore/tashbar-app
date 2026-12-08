@@ -335,6 +335,8 @@
       hg.position.set(-pw / 2, 0, 0); hg.userData.keep = true; q.g.add(hg); q.hinge = hg; });
     if (V && V.ch === 'c9') { var im = new T.MeshStandardMaterial({ color: '#a9d4f0', roughness: 0.2, emissive: '#3d7fb0', emissiveIntensity: 0.25 }); P3.gates.forEach(function (q) {   /* the Icefall: an ice wall past the gates; the right gate cuts a step down through it */
       var sw = spacing(), ld = new T.Mesh(new T.BoxGeometry(sw, 0.9, 1.6), im); ld.position.set(0, 0.45, -2.2); ld.castShadow = ld.receiveShadow = true; ld.userData.keep = ld.userData.own = true; q.g.add(ld); q.ledge = ld; }); }
+    if (V && V.ch === 'c11') { var cm = new T.MeshStandardMaterial({ color: '#f6f9ff', roughness: 0.95 }); P3.gates.forEach(function (q) {   /* the Cornice: a lip of snow past the gates; it holds only under the right gate */
+      var cn = new T.Mesh(new T.CylinderGeometry(0.55, 0.55, spacing() * 0.96, 12, 1, false, 0, Math.PI), cm); cn.rotation.z = Math.PI / 2; cn.position.set(0, 0.05, -2.2); cn.castShadow = cn.receiveShadow = true; cn.userData.keep = cn.userData.own = true; q.g.add(cn); q.lip = cn; }); }
     P3.come = performance.now(); P3.state = 'come'; P3.litOnce = false;
   }
   function clearGates() { if (!P3) return; P3.gates.forEach(function (q) { P3.st.scene.remove(q.g); q.g.traverse(function (o) { if (o.isSprite) { o.material.map.dispose(); o.material.dispose(); } else if (o.geometry) { o.geometry.dispose(); if (o.userData.own) o.material.dispose(); } }); });   /* a sprite's shape is shared by three.js: free only its own paint */ P3.gates = []; }
@@ -359,7 +361,7 @@
     P3.rows = P3.rows.filter(function (r) { r.position.z += dz; if (r.position.z > 14) { st.scene.remove(r); return false; } return true; });   /* rows past him leave; shapes and materials are shared, nothing to free */
     P3.travel += dz; while (P3.travel >= RD) { P3.travel -= RD; P3.addRow(-FAR + P3.travel); }
     P3.poles.forEach(function (p) { p.position.z += dz; });
-    P3.gates.forEach(function (q) { if (q.hinge && q.hinge.userData.open) q.hinge.rotation.y += (-1.7 - q.hinge.rotation.y) * Math.min(1, dt * 5); if (q.ledge && q.ledge.userData.cut) q.ledge.position.y += (-0.42 - q.ledge.position.y) * Math.min(1, dt * 6); });   /* the fence door swings open */
+    P3.gates.forEach(function (q) { if (q.hinge && q.hinge.userData.open) q.hinge.rotation.y += (-1.7 - q.hinge.rotation.y) * Math.min(1, dt * 5); if (q.ledge && q.ledge.userData.cut) q.ledge.position.y += (-0.42 - q.ledge.position.y) * Math.min(1, dt * 6); if (q.lip && q.lip.userData.fall) { q.lip.position.y -= dt * 2.5; q.lip.rotation.x += dt * 1.5; if (q.lip.position.y < -1.2) q.lip.visible = false; } });   /* the fence door swings open */
     if (P3.state === 'come') { var f = V.reduce ? 1 : Math.min(1, (performance.now() - P3.come) / 2500), e = 1 - Math.pow(1 - f, 3);   /* on the clock, not the frame count: the gates are close and big within 2.5 s on any machine */
       var lit = Math.max(0, Math.min(1, (e - 0.6) / 0.3)); P3.gates.forEach(function (q) { q.g.position.z = -70 + 64 * e; if (q.lamp) { q.plate.material.emissiveIntensity = 0.03 + 0.72 * lit; q.plate.material.color.setRGB(0.16 + 0.84 * lit, 0.2 + 0.8 * lit, 0.31 + 0.69 * lit); q.lamp.material.opacity = 0.95 * lit; } });
       if (lit > 0 && !P3.litOnce && P3.gates.some(function (q) { return q.lamp; })) { P3.litOnce = true; try { SNOW.light(); } catch (er) {} } if (f >= 1) P3.state = 'wait'; }
@@ -377,7 +379,8 @@
     if (!P3) return; var R = (window.TLGAME.state() || {}).round, picked = R ? String(R.typed) : '', a = String(r.item.a), qp = P3.gates.filter(function (q) { return q.c === picked; })[0], qa = P3.gates.filter(function (q) { return q.c === a; })[0];
     P3.tx = qp ? (r.ok ? qp.x : qp.x * 0.35) : 0; P3.glow = null;   /* a miss only leans toward his gate, so the glowing right gate stays in view */
     if (qa && qa.bridge) qa.bridge.visible = true;
-    if (qa && qa.ledge) qa.ledge.userData.cut = true;   /* the Icefall: the step is cut */
+    if (qa && qa.ledge) qa.ledge.userData.cut = true;
+    P3.gates.forEach(function (q) { if (q.lip && q !== qa) q.lip.userData.fall = true; });   /* the Cornice: every lip but the right one breaks off */   /* the Icefall: the step is cut */
     if (qa && qa.hinge) qa.hinge.userData.open = true; if (!r.ok && qp && qp.hinge) { var dr = new P3.st.THREE.Mesh(new P3.st.THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), new P3.st.THREE.MeshStandardMaterial({ color: '#f4f8ff', roughness: 1 })); dr.scale.set(1.1, 0.7, 0.8); dr.position.set(0, 0, 0.5); dr.userData.keep = dr.userData.own = true; qp.g.add(dr); }   /* the fence: the right door opens; his wrong line is a soft drift */   /* the Frozen Lake: the ice bridge forms under the right gate */
     if (r.ok) { P3.state = 'pass'; spray3d(P3.tx); plant3d(P3.tx); }
     else { P3.state = 'wait'; if (qa) { qa.plate.scale.set(1.15, 1.15, 1); P3.glow = qa.plate; } P3.gates.forEach(function (q) { if (q !== qa) q.g.children.forEach(function (o) { if (!o.userData.keep) o.visible = q === qp; }); });   /* the moguls stay: they belong to the slope, not to a gate */ setTimeout(function () { if (P3 && P3.state === 'wait') P3.state = 'pass'; }, 1700); }
