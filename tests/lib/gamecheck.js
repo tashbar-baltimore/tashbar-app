@@ -78,7 +78,7 @@ function server() {
      B1  at most 3 s with no question on screen after an answer (dead time), and the answers a minute a boy who thinks 1.5 s would reach
          (12 for letter, word and fact games; 4 for a game that registers pace: 'build');
      B3  every answer changes the screen within 100 ms (sound and motion at once), and a miss shows its why for 2 s (nothing new for 1.8 s);
-     B4  the thing he answers is big: the question's text (or, in a choices game, the key tiles) at least 48 px at 1366x768, 40 px on a phone;
+     B4  the thing he answers is big: the question's text (in a choices game, the key tiles; in a world-input game (TLGAME.isWorld()), the star or lamp he answers, from TLGAME.targetPx()) at least 48 px at 1366x768, 40 px on a phone;
      B5  a spoken line for every item (read-aloud has words to say before he answers);
      B6  nothing unfinished: no page error, no "TODO", "undefined", "NaN", "null" or "[object" text, and the world draws something (a canvas);
      B7  frames a second while playing, with the CPU slowed 4 times (measured and reported; a gate once the kit's world is in: CI machines
@@ -129,12 +129,13 @@ async function page(pg) {
               /* B4: the target's size */
               const q = Q('#tlg .tlg-q'), tiles = [...document.querySelectorAll('#tlg .tlg-keys [data-tlg="c"]')];
               const fsz = e => e ? parseFloat(getComputedStyle(e).fontSize) : 0;
-              const target = tiles.length ? Math.min(...tiles.map(fsz)) : fsz(q); m.px = Math.min(m.px, target);
+              const world = !!(TLGAME.isWorld && TLGAME.isWorld()), target = world ? Number(TLGAME.targetPx && TLGAME.targetPx()) || 0 : tiles.length ? Math.min(...tiles.map(fsz)) : fsz(q); m.px = Math.min(m.px, target);   /* a world-input game (input: 'world') reports the size of the star or lamp he answers */
               await sleep(wide ? 300 : 120);
               const miss = n === 1, right = String(Rr.item.a);
               let mut = 0; const mo = new MutationObserver(() => { if (!mut) mut = performance.now(); }); mo.observe(Q('#tlg'), { subtree: true, childList: true, attributes: true, characterData: true });
               const ta = performance.now();
-              if (Rr.choices) { let i = Rr.choices.indexOf(right); if (miss) i = Rr.choices.findIndex(c => String(c) !== right); const k = Q('#tlg [data-tlg="c"][data-c="' + i + '"]'); if (k) k.click(); }
+              if (world) TLGAME.pick(miss ? right + ' (not this one)' : right);
+              else if (Rr.choices) { let i = Rr.choices.indexOf(right); if (miss) i = Rr.choices.findIndex(c => String(c) !== right); const k = Q('#tlg [data-tlg="c"][data-c="' + i + '"]'); if (k) k.click(); }
               else { const ans = miss ? (isNaN(Number(right)) ? right + 'x' : String(Number(right) + 1)) : right; for (const ch of ans) { const k = Q('#tlg [data-tlg="k"][data-k="' + ch + '"]'); if (k) k.click(); } const okb = Q('#tlg [data-tlg="k"][data-k="ok"]'); if (okb) okb.click(); }
               await sleep(120); mo.disconnect(); m.fb = Math.max(m.fb, mut ? mut - ta : 999);
               const prevIt = Rr.item;   /* the same item can come back (a missed one does), so wait for a NEW item object, not a different one */

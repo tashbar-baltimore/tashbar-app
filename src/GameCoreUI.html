@@ -28,7 +28,8 @@
      Every id is written out here so the site build ships its file (tools/art-use.js). */
   var GS_IDS = ['game-music-kingdom', 'game-music-play', 'game-music-boss', 'game-music-city', 'game-jingle-start', 'game-jingle-chapter', 'game-jingle-summit',
     'game-sfx-stone-1', 'game-sfx-stone-2', 'game-sfx-stone-3', 'game-sfx-step', 'game-sfx-wind', 'game-sfx-water', 'game-sfx-rise', 'game-sfx-sparkle',
-    'game-sfx-glide', 'game-sfx-crystal', 'game-sfx-fog', 'game-sfx-gate', 'game-sfx-soft-miss'];
+    'game-sfx-glide', 'game-sfx-crystal', 'game-sfx-fog', 'game-sfx-gate', 'game-sfx-soft-miss',
+    'game-sfx-lever', 'game-sfx-rails', 'game-sfx-couple', 'game-sfx-horn', 'game-sfx-carve', 'game-sfx-page', 'game-sfx-click'];
   var GS = { ctx: null, buf: {}, wait: {}, mus: null, musId: '', want: '', gain: 0.3, played: [] };   /* want: the loop this screen asks for (it starts when sound and music allow) */
   function gsOn() { try { return !K() || !K().sfxOn || K().sfxOn('done') !== false; } catch (e) { return true; } }
   function gsMusicOk() {
@@ -114,9 +115,10 @@
       '#tlg .tlg-keys.tlg-big{grid-template-columns:repeat(2,minmax(150px,240px))}#tlg .tlg-keys.tlg-big.tlg-big1{grid-template-columns:minmax(260px,440px)}#tlg .tlg-keys.tlg-big .tlk{font-size:clamp(40px,6.4vh,54px);min-height:clamp(72px,10.5vh,92px);font-weight:800;white-space:nowrap}',   /* register({bigKeys:true}): short answers at reading size (B4: 48 px at 1366x768, 40 px on a phone) */
       '#tlg .tlg-build{display:flex;flex-direction:column;gap:8px;grid-template-columns:none}#tlg .tlg-brow{display:flex;align-items:center;gap:8px}#tlg .tlg-blab{min-width:84px;font-weight:800;font-size:18px;line-height:1.1;text-align:right}#tlg .tlg-blab small{display:block;font-size:13px;font-weight:700;opacity:.7}',
       '#tlg .tlg-pegs{display:grid;grid-template-columns:repeat(10,44px);gap:4px}#tlg .tlg-pegs .tlk{min-width:0;min-height:44px;padding:0;justify-content:center}#tlg .tlg-pegs .tlk[aria-pressed=true]{box-shadow:0 0 0 3px #1f8a4c}#tlg .tlg-bgo{display:flex;justify-content:center}#tlg .tlg-c-in{opacity:.55}#tlg .tlg-turn{display:inline-block;min-width:1.4em;border-radius:50%;background:#1f8a4c;color:#fff;font-size:.8em}',
+      '#tlg .tlg-wkeys{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}#tlg .tlg-wkeys:focus-within{position:static;width:auto;height:auto;overflow:visible}',
       '#tlg .tlg-c-off>.tlk{opacity:1;color:#9aa3b2;background:#eef1f5;box-shadow:none}#tlg .tlg-c-right{border-radius:18px;box-shadow:0 0 0 4px #1f8a4c}',
       '#tlg .tlg-spot{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;max-width:900px}#tlg .tlg-spot .tlk{font-size:clamp(40px,6.4vh,52px);font-weight:700;min-height:0;padding:2px 10px;line-height:1.2;white-space:nowrap}',
-      '#tlg .tlg-spot .tlk.tlg-c-right{border-radius:14px;box-shadow:0 0 0 4px #1f8a4c}#tlg .tlg-blocks{grid-template-columns:repeat(6,minmax(52px,74px))}#tlg .tlg-blocks .tlk{font-size:clamp(26px,4vh,34px);text-transform:none}#tlg .tlg-blocks .tlk-main{grid-column:span 2;font-size:22px}',
+      '#tlg .tlg-spot .tlk.tlg-c-right{border-radius:14px;box-shadow:0 0 0 4px #1f8a4c}#tlg .tlg-blocks{grid-template-columns:repeat(6,minmax(52px,74px))}#tlg .tlg-blocks .tlk{font-size:clamp(40px,6vh,48px);text-transform:none;padding:0}#tlg .tlg-blocks .tlk-main{grid-column:span 2;font-size:22px}',
       '#tlg .tlg-q.long{font-size:clamp(22px,3.6vh,32px);white-space:normal;line-height:1.35;letter-spacing:0;font-weight:600;max-width:640px}#tlg .tlg-q.long .tlg-in{min-width:3em}#tlg .tlg-q mark{background:#ffe9a8;color:inherit;border-radius:6px;padding:0 4px}',
       '#tlg .tlg-tag{font-size:15px;font-weight:700;letter-spacing:1px;color:#8a5a12;text-transform:uppercase;margin-bottom:2px}',
       '#tlg .tlg-panel{margin:auto;background:rgba(255,255,255,.96);border-radius:26px;box-shadow:0 16px 50px rgba(20,40,80,.3);padding:22px 26px;width:min(560px,92vw);max-height:86vh;overflow:auto;box-sizing:border-box;text-align:center}',
@@ -146,9 +148,10 @@
   function idxOf(id) { for (var i = 0; i < S.view.levels.length; i++) if (S.view.levels[i].id === id) return i; return -1; }
   function done(l) { return l && (l.state === 'mastered' || l.state === 'placed' || l.state === 'built'); }
   /* A GAME'S OWN WORDS (G-E1W, 2026-12-03): the core's screens name the game's things through w(); a game gives words: { level, Level, levels,
-     unit, units, Units, item, trail, build, builds, built, crossed, higher, rule, picked } (the defaults are The Sky Bridges' words) */
+     unit, units, Units, item, trail, build, builds, built, crossed, higher, rule, picked, test, Test, round } (the defaults are The Sky Bridges' words) */
   var WD = { level: 'bridge', Level: 'Bridge', levels: 'bridges', unit: 'stone', units: 'stones', Units: 'Stones', item: 'fact', trail: 'trail', build: 'Build', builds: 'builds', built: 'built',
-    crossed: 'Bridge crossed!', higher: 'The trail goes higher!', rule: 'Each right answer puts down a stone. 20 stones build the bridge.', picked: '' };
+    crossed: 'Bridge crossed!', higher: 'The trail goes higher!', rule: 'Each right answer puts down a stone. 20 stones build the bridge.', picked: '',
+    test: 'chapter test', Test: 'Chapter test', round: 'round' };
   function w(k) { var g = S && GAMES[S.id], o = g && g.words; return o && o[k] != null ? String(o[k]) : WD[k]; }
   function choicy() { var g = S && GAMES[S.id]; return !!(g && g.input === 'choices' && typeof g.choices === 'function'); }
   /* INPUTS (G-E4, 2026-12-03): a game may choose the answer input per item with inputFor(item): 'pad' (numbers), 'choices' (2-4 tiles),
@@ -156,8 +159,11 @@
      or 'blocks' (letter blocks he builds the answer from, then Check; blocks(item) gives the blocks; letters typed on a keyboard work too)
      (G-E5, 2026-12-03) or 'build' (he builds the number with + and - per place, no numerals shown; build(item) gives up to 4 places
      [{ name: 'Slabs', place: 'hundreds', value: 100 }, ...], biggest first; the answer is the number he built; keys 1-4 add one, Shift takes one off)
-     or 'order' (he taps the 2-4 tiles of order(item) in order; the answer is the tiles joined with ', '; Backspace or the Undo key takes the last back) */
-  function inputOf(it) { var g = S && GAMES[S.id]; if (g && typeof g.inputFor === 'function') { try { var m = g.inputFor(it); if (m === 'spot' || m === 'blocks' || m === 'choices' || m === 'pad' || m === 'build' || m === 'order') return m; } catch (e) {} } return choicy() ? 'choices' : 'pad'; }
+     or 'order' (he taps the 2-4 tiles of order(item) in order; the answer is the tiles joined with ', '; Backspace or the Undo key takes the last back)
+     (G-E6, 2026-12-08) or 'world' (the game's own scene draws the lit targets and he taps one there: the scene calls api.answer(value); targets(item)
+     gives the lit targets, ['value', ...] or [{ v: 'value', name: 'what it is called' }, ...]; the keys 1-9 and Tab step through them (the scene hears
+     world.focus({ i, v, name, item })) and Enter lands; a value that is not lit is ignored; a miss says "You picked <name>") */
+  function inputOf(it) { var g = S && GAMES[S.id]; if (g && typeof g.inputFor === 'function') { try { var m = g.inputFor(it); if (m === 'spot' || m === 'blocks' || m === 'choices' || m === 'pad' || m === 'build' || m === 'order' || m === 'world') return m; } catch (e) {} } return choicy() ? 'choices' : 'pad'; }
   function rightOf(lv, d) { var g = GAMES[S.id]; return String(g.answer(lvOf(lv), d)); }
   /* optional hooks a game may give (docs/games/CORE-API.md): mapTop(view) -> html or {html, say} at the top of the map screen; hud(round) ->
      html (button-kit pills) on the play screen's top bar; endLines(sum) -> plain lines on the round's end card. A hook that throws is skipped. */
@@ -187,15 +193,15 @@
     S.screen = 'map'; gsMusic(gsPick('map')); var v = S.view, g = GAMES[S.id], cur = lvOf(v.cur);
     var chs = (v.chapters || []).map(function (c) {
       var ls = v.levels.filter(function (l) { return l.ch === c.id; }), all = ls.length && ls.every(done), won = v.boss && v.boss[c.id];
-      return '<div class="tlg-ch"><b>' + esc(c.name) + '</b>' + (won ? ' ' + K().pill('prog', 'You passed the chapter test!') : '') + '<div class="tlg-stones">' +
+      return '<div class="tlg-ch"><b>' + esc(c.name) + '</b>' + (won ? ' ' + K().pill('prog', 'You passed the ' + w('test') + '!') : '') + '<div class="tlg-stones">' +
         ls.map(function (l) { var s0 = l.id === v.cur ? 'working' : l.state; return '<span class="tlg-st ' + esc(s0) + '">' + esc(l.name) + (l.best ? ' · best ' + (l.best / 1000).toFixed(1) + ' seconds' : '') + '</span>'; }).join('') + '</div>' +
-        (S.preview ? '<div class="tlg-acts">' + ls.map(function (l) { return K().quiet('Play: ' + l.name, 'data-tlg="old" data-lv="' + esc(l.id) + '"'); }).join('') + K().quiet('Chapter test: ' + c.name, 'data-tlg="boss" data-ch="' + esc(c.id) + '"') + '</div>' : '') +
-        (!S.preview && all && (!won || ls.some(function (l) { return l.state === 'placed' || l.state === 'built'; })) ? '<div class="tlg-acts">' + K().quiet('Chapter test: ' + c.name, 'data-tlg="boss" data-ch="' + esc(c.id) + '"') + '</div>' : '') + '</div>';
+        (S.preview ? '<div class="tlg-acts">' + ls.map(function (l) { return K().quiet('Play: ' + l.name, 'data-tlg="old" data-lv="' + esc(l.id) + '"'); }).join('') + K().quiet(w('Test') + ': ' + c.name, 'data-tlg="boss" data-ch="' + esc(c.id) + '"') + '</div>' : '') +
+        (!S.preview && all && (!won || ls.some(function (l) { return l.state === 'placed' || l.state === 'built'; })) ? '<div class="tlg-acts">' + K().quiet(w('Test') + ': ' + c.name, 'data-tlg="boss" data-ch="' + esc(c.id) + '"') + '</div>' : '') + '</div>';
     }).join('');
     var main = cur ? K().main(w('build') + ': ' + cur.name, 'data-tlg="play"') : '';
     var old = v.levels.filter(function (l) { return l.state === 'placed' || l.state === 'built'; })[0] || v.levels.filter(function (l) { return l.state === 'mastered'; }).sort(function (a, b) { return (b.best || 9e9) - (a.best || 9e9); })[0];   /* a placed or built bridge first (one more strong day masters it), else his slowest mastered one */
     var again = S.preview ? K().quiet('Try the placement check', 'data-tlg="replace"') : cur && cur.ch === ((v.chapters || [])[0] || {}).id && v.placed ? K().quiet('Find my ' + w('level') + ' again', 'data-tlg="replace"') : '';
-    var oldBtn = S.preview ? '' : old ? K().quiet('Practise an old ' + w('level') + ': ' + old.name, 'data-tlg="old" data-lv="' + esc(old.id) + '"') : '';
+    var oldBtn = S.preview ? '' : old ? K().quiet('Practice an old ' + w('level') + ': ' + old.name, 'data-tlg="old" data-lv="' + esc(old.id) + '"') : '';
     var mt = hook('mapTop', v), mtHtml = mt && typeof mt === 'object' ? mt.html || '' : mt || '', mtSay = mt && typeof mt === 'object' ? mt.say || '' : '';
     S.say = (mtSay ? mtSay + ' ' : '') + (cur ? 'Your next ' + w('level') + ' is ' + cur.name + '.' : 'You ' + w('built') + ' every ' + w('level') + '!');
     paint(top(g.name, moneyPill()) + '<div class="tlg-panel">' + (S.preview ? '<p class="tlg-prev"><b>Staff preview:</b> every ' + w('level') + ' and chapter test is open. Nothing is saved and no money is paid.</p>' : '') + mtHtml + (note ? '<p><b>' + esc(note) + '</b></p>' : '') +
@@ -247,7 +253,8 @@
   }
   function nextItem() {
     var R = S.round; R.item = chooseItem(); if (R.item.lv === R.lv) R.onLv++; R.last = JSON.stringify([R.item.lv, R.item.d]); R.typed = ''; R.helped = false; R.t0 = now(); R.lock = false;
-    R.input = inputOf(R.item); R.spot = null; R.blocks = null; R.build = null; R.order = null; R.shown = '';
+    R.input = inputOf(R.item); R.spot = null; R.blocks = null; R.build = null; R.order = null; R.world = null; R.aim = null; R.shown = '';
+    if (R.input === 'world') { try { R.world = (GAMES[S.id].targets(R.item) || []).slice(0, 9).map(function (t) { return t && typeof t === 'object' ? { v: String(t.v), name: String(t.name != null ? t.name : t.v) } : { v: String(t), name: String(t) }; }); } catch (e) { R.world = []; } }
     if (R.input === 'build') { try { R.build = (GAMES[S.id].build(R.item) || []).slice(0, 4).map(function (p) { return { name: String(p.name || ''), place: String(p.place || ''), value: Number(p.value) || 1, n: 0 }; }); } catch (e) { R.build = []; } }
     if (R.input === 'order') { try { R.order = (GAMES[S.id].order(R.item) || []).map(String).slice(0, 4); } catch (e) { R.order = []; } R.picked = []; }
     if (R.input === 'spot') { try { R.spot = (GAMES[S.id].spot(R.item) || []).map(String); } catch (e) { R.spot = []; } }
@@ -259,7 +266,7 @@
   function show(it) { var g = GAMES[S.id]; return g.show ? g.show(it) : { text: it.d.join(' ' + it.op + ' '), say: '' }; }
   function drawPlay(extra, fix) {
     var R = S.round, g = GAMES[S.id], it = R.item, sh = show(it), k = K();
-    var title = R.mode === 'place' ? 'Finding your ' + w('level') : R.mode === 'boss' ? 'Chapter test' : (lvOf(R.lv) || {}).name || g.name;
+    var title = R.mode === 'place' ? 'Finding your ' + w('level') : R.mode === 'boss' ? w('Test') : (lvOf(R.lv) || {}).name || g.name;
     var prog = R.mode === 'place' ? k.pill('prog', w('Level') + ' ' + (R.pi + 1) + ' of ' + R.plan.length) : k.pill('prog', w('Units') + ' ' + R.stones + ' of ' + R.need);
     var pace = '';
     if (R.mode !== 'place' && R.answers.length >= 5) {
@@ -277,13 +284,16 @@
       keys += '<div class="tlg-bgo">' + k.main(k.WORDS.check, 'data-tlg="bd" data-bd="ok"') + '</div>';
       pad = '<div class="tlg-pad tlg-build" role="group" aria-label="Build it">' + keys + '</div>';
     } else if (R.order) {   /* ORDER (G-E5): he taps the tiles in order; each tapped tile shows its turn; four taps (or all of them) answer */
-      R.order.forEach(function (c, i) { var at = R.picked.indexOf(i); keys += '<div class="tlg-c' + (at >= 0 ? ' tlg-c-in' : '') + '">' + k.quiet((at >= 0 ? '<b class="tlg-turn">' + (at + 1) + '</b> ' : '') + esc(c), 'data-tlg="o" data-o="' + i + '" aria-keyshortcuts="' + (i + 1) + '"' + (at >= 0 ? ' disabled' : '')) + '</div>'; });
+      R.order.forEach(function (c, i) { var at = R.picked.indexOf(i); keys += '<div class="tlg-c' + (at >= 0 ? ' tlg-c-in' : '') + '">' + k.quiet('\u0001' + c, 'data-tlg="o" data-o="' + i + '" aria-keyshortcuts="' + (i + 1) + '"' + (at >= 0 ? ' disabled' : '')).replace('\u0001', at >= 0 ? '<b class="tlg-turn">' + (at + 1) + '</b> ' : '') + '</div>'; });   /* the kit escapes a label, so his turn goes in after */
       keys += '<div class="tlg-c">' + k.quiet(w('undo') || 'Undo', 'data-tlg="o" data-o="del"') + '</div>';
       pad = '<div class="tlg-pad tlg-keys" role="group" aria-label="Tap them in order">' + keys + '</div>';
     } else if (R.blocks) {   /* BLOCKS (G-E4): he builds the answer block by block, then Check */
       R.blocks.forEach(function (b, i) { keys += k.quiet(b, 'data-tlg="b" data-b="' + i + '"'); });
       keys += k.quiet('⌫', 'data-tlg="b" data-b="del" aria-label="Delete"') + k.main(k.WORDS.check, 'data-tlg="b" data-b="ok"');
       pad = '<div class="tlg-pad tlg-blocks" role="group" aria-label="Letter blocks">' + keys + '</div>';
+    } else if (R.world) {   /* WORLD (G-E6): the scene is the input; these keys are for the keyboard and screen readers only (off screen until focused) */
+      R.world.forEach(function (t, i) { keys += '<div class="tlg-c' + (fix ? (t.v === String(it.a) ? ' tlg-c-right' : ' tlg-c-off') : '') + '">' + k.quiet(t.name, 'data-tlg="wt" data-wt="' + i + '" aria-keyshortcuts="' + (i + 1) + '"') + '</div>'; });
+      pad = '<div class="tlg-pad tlg-keys tlg-long tlg-wkeys" role="group" aria-label="' + esc(w('land') || 'Land on it') + '">' + keys + '</div>';
     } else if (R.choices) {   /* CHOICES (G-E1W): 2-4 big tiles from the button kit; a tap (or the keys 1-4) is the answer; no Check */
       var longC = R.choices.some(function (c) { return c.length > 14; });
       R.choices.forEach(function (c, i) { var st0 = fix ? (c === String(it.a) ? ' tlg-c-right' : ' tlg-c-off') : ''; keys += '<div class="tlg-c' + st0 + '">' + k.quiet(c, 'data-tlg="c" data-c="' + i + '" aria-keyshortcuts="' + (i + 1) + '"') + '</div>'; });
@@ -348,9 +358,18 @@
   function orderIt(i) {
     var R = S.round; if (!R || R.lock || S.screen !== 'play' || !R.order) return;
     if (i === 'del') R.picked.pop(); else { i = Number(i); if (R.order[i] == null || R.picked.indexOf(i) >= 0) return; R.picked.push(i); }
-    R.typed = R.picked.map(function (j) { return R.order[j]; }).join(', '); sfx('type');
+    R.typed = R.picked.map(function (j) { return R.order[j]; }).join(', '); R.shown = R.picked.map(function (j) { return R.order[j]; }).join(' → '); sfx('type');
     if (R.picked.length === R.order.length) return submit();
     drawPlay();
+  }
+  function land(i) {   /* WORLD: he landed on lit target i (a tap in the scene, a key, or Enter) */
+    var R = S && S.round; if (!R || R.lock || S.screen !== 'play' || !R.world || !R.world[i]) return;
+    R.typed = R.world[i].v; R.shown = R.world[i].name; submit();
+  }
+  function aim(i) {   /* WORLD: the keys 1-9 and Tab put the keyboard on lit target i; the scene shows where it is */
+    var R = S && S.round; if (!R || R.lock || !R.world || !R.world[i]) return; R.aim = i;
+    var b = document.querySelector('#tlg [data-tlg="wt"][data-wt="' + i + '"]'); if (b && document.activeElement !== b) b.focus();
+    world('focus', { i: i, v: R.world[i].v, name: R.world[i].name, item: R.item });
   }
   function choose(i) {
     var R = S.round; if (!R || R.lock || S.screen !== 'play' || !R.choices || R.choices[i] == null) return;
@@ -375,7 +394,7 @@
       var n = R.answers.length; if (R.mode !== 'place') R.due.push({ at: n + 3, item: it }, { at: n + 8, item: it });   /* a miss comes back 3 and 8 answers later */
       world('answer', { ok: false, item: it, ms: ms, streak: 0, stones: R.stones, need: R.need, n: R.answers.length });
       var g = GAMES[S.id], pic = ''; try { pic = g.why ? g.why(it) : ''; } catch (e) { pic = ''; }
-      drawPlay('<div class="tlg-typed">' + esc(w('picked') || (R.build ? 'You built' : R.choices || R.spot || R.order ? 'You picked' : 'You typed')) + ' <s>' + esc(R.shown || R.typed) + '</s></div><div class="tlg-why">' + pic + '</div>', true);
+      drawPlay('<div class="tlg-typed">' + esc(w('picked') || (R.build ? 'You built' : R.choices || R.spot || R.order || R.world ? 'You picked' : 'You typed')) + ' <s>' + esc(R.shown || R.typed) + '</s></div><div class="tlg-why">' + pic + '</div>', true);
       var ms0 = null; try { ms0 = g.missSay ? g.missSay(it) : null; } catch (e) { ms0 = null; }
       S.say = ms0 || show(it).say + ' is ' + it.a + '.';
       R.timer = setTimeout(after, 2200);
@@ -430,7 +449,7 @@
     var stars = [acc >= 0.9, med && med <= tgt, !R.answers.some(function (a) { return a.h; })];
     var lv = lvOf(R.lv), mastered = (res.mastered || []).indexOf(R.lv) >= 0, others = (res.mastered || []).filter(function (id) { return id !== R.lv; }).map(function (id) { return (lvOf(id) || {}).name || id; }), k = K();
     var boss = R.mode === 'boss', nt = res.note || {}, goal = ((nt.target || S.view.target) / 1000).toFixed(1);
-    var head = boss ? (res.bossWon ? 'You passed the chapter test!' : 'Chapter test: not yet') : mastered || (others.length && !res.built) ? w('Level') + ' ' + w('built') + ' for good!' : res.built ? w('Level') + ' ' + w('built') + '!' : R.stones >= R.need ? w('crossed') : 'Good work!';
+    var head = boss ? (res.bossWon ? 'You passed the ' + w('test') + '!' : w('Test') + ': not yet') : mastered || (others.length && !res.built) ? w('Level') + ' ' + w('built') + ' for good!' : res.built ? w('Level') + ' ' + w('built') + '!' : R.stones >= R.need ? w('crossed') : 'Good work!';
     var lines = [];
     if (boss) lines.push(res.bossWon ? 'Every ' + w('level') + ' in this chapter is yours.' : 'You got ' + oks.length + ' of ' + R.answers.length + '. Pass with 9 out of 10 right, at ' + goal + ' seconds a ' + w('item') + '.');
     else if (mastered) lines.push('You mastered ' + (lv ? lv.name : 'this ' + w('level')) + '. ' + w('higher'));
@@ -455,7 +474,7 @@
       '<div class="tlg-stats">' + k.box('prog', 'Right', oks.length + ' of ' + R.answers.length) + (med ? k.box('rank', 'Speed', (med / 1000).toFixed(1) + ' seconds a ' + w('item')) : '') + k.box('money', 'Earned', money(res.cents)) + '</div>' +
       lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') +
       '<p style="font-size:14px;color:#617088">Get a star for: 9 out of 10 right. Fast enough. No help.</p>' +
-      '<div class="tlg-acts">' + (enough ? k.main('Back to my list', 'data-tlg="close"') + (S.view.cur ? k.quiet('One more round', 'data-tlg="play"') : '') : (S.view.cur ? k.main('Next round', 'data-tlg="play"') : '') + k.quiet('My ' + w('trail'), 'data-tlg="map"')) + (mastered || res.bossWon ? kingdomBtn('See it in my Kingdom') : '') + '</div></div>');
+      '<div class="tlg-acts">' + (enough ? k.main('Back to my list', 'data-tlg="close"') + (S.view.cur ? k.quiet('One more ' + w('round'), 'data-tlg="play"') : '') : (S.view.cur ? k.main('Next ' + w('round'), 'data-tlg="play"') : '') + k.quiet('My ' + w('trail'), 'data-tlg="map"')) + (mastered || res.bossWon ? kingdomBtn('See it in my Kingdom') : '') + '</div></div>');
   }
   function how() {
     var R = S.round; if (!R || S.screen !== 'play') return; R.helped = true;
@@ -488,6 +507,9 @@
       else if (e.key === 'Enter') { e.preventDefault(); buildIt('ok'); } return; }
     if (S.round && S.round.order) { if (/^[1-4]$/.test(e.key)) { e.preventDefault(); orderIt(Number(e.key) - 1); } else if (e.key === 'Backspace') { e.preventDefault(); orderIt('del'); } return; }
     if (S.round && S.round.choices) { if (/^[1-4]$/.test(e.key)) { e.preventDefault(); choose(Number(e.key) - 1); } return; }
+    if (S.round && S.round.world) { var WR = S.round, wn = WR.world.length;
+      if (/^[1-9]$/.test(e.key) && Number(e.key) <= wn) { e.preventDefault(); aim(Number(e.key) - 1); }
+      return; }   /* Tab moves the focus through the lit targets' keys (focusin tells the scene) and Enter on one lands, as on any button */
     if (/^[0-9]$/.test(e.key)) { e.preventDefault(); type(e.key); }
     else if (e.key === '-' && padOf().neg) { e.preventDefault(); type('neg'); }
     else if (e.key === '.' && padOf().dot) { e.preventDefault(); type('dot'); }
@@ -499,6 +521,7 @@
     var a = b.getAttribute('data-tlg');
     if (a === 'k') return type(b.getAttribute('data-k'));
     if (a === 'c') return choose(Number(b.getAttribute('data-c')));
+    if (a === 'wt') return land(Number(b.getAttribute('data-wt')));
     if (a === 's') return spotIt(b.getAttribute('data-s'));
     if (a === 'b') return block(b.getAttribute('data-b'));
     if (a === 'bd') return buildIt(b.getAttribute('data-bd'), Number(b.getAttribute('data-bn')));
@@ -529,8 +552,10 @@
       var r = document.createElement('div'); r.id = 'tlg'; r.setAttribute('role', 'dialog'); r.setAttribute('aria-label', GAMES[id].name);
       r.innerHTML = '<div class="tlg-world"></div><div class="tlg-ui"></div>'; document.body.appendChild(r); document.body.classList.add('tlg-on');
       r.addEventListener('click', onClick); document.addEventListener('keydown', onKey, true);
+      r.addEventListener('focusin', function (e) { var b = e.target && e.target.closest && e.target.closest('[data-tlg="wt"]'); if (b && S && S.round && S.round.aim !== Number(b.getAttribute('data-wt'))) aim(Number(b.getAttribute('data-wt'))); });
       S = { id: id, from: opts.from || '', onClose: opts.onClose, opened: Date.now(), push: false, screen: 'load', view: null, preview: !!opts.preview,
-        api: { flat: reduce(), reduce: reduce(), sfx: sfx, say: say, sound: gsSound, music: gsMusic, setFlat: function (f) { if (S) S.api.flat = !!f; } } };
+        api: { flat: reduce(), reduce: reduce(), sfx: sfx, say: say, sound: gsSound, music: gsMusic, setFlat: function (f) { if (S) S.api.flat = !!f; },
+          answer: function (v) { var R = S && S.round; if (!R || !R.world) return false; for (var i = 0; i < R.world.length; i++) if (R.world[i].v === String(v)) { land(i); return true; } return false; } } };
       gsCtx(); gsPreload();   /* he just tapped to open the game: the audio may start now */
       world('mount', r.querySelector('.tlg-world'));
       paint(top(GAMES[id].name) + '<div class="tlg-panel"><h2>' + esc(GAMES[id].name) + '</h2><p>Getting your ' + w('trail') + ' ready…</p></div>');
@@ -538,12 +563,14 @@
       (opts.preview ? call('gcPreview', opts.preview, id, opts.grade || 5) : call('gcMine', tok(), s0.id, id)).then(function (v) {   /* opts.preview: a staff token from the Curriculum Preview */
         if (!S) return;
         if (!v || !v.ok) { close(); return; }
-        S.view = v; if (v.placed) map(); else intro();   /* the story opens his first visit; after that he lands on his trail */
+        S.view = v; var rl = v.placed && opts.skill ? rungLevel(v, opts.skill) : '';
+        if (rl) startRound('play', rl); else if (v.placed) map(); else intro();   /* the story opens his first visit; after that he lands on his trail; from a lesson he plays that rung's level at once */
       }).catch(function () { if (!S) return; paint(top(GAMES[id].name) + '<div class="tlg-panel"><h2>The game could not open</h2><p>Check the internet and try again.</p><div class="tlg-acts">' + K().main(K().WORDS.close, 'data-tlg="close"') + '</div></div>'); });
       return true;
     },
     close: function () { if (S) close(); },
-    state: function () { return S; }
+    state: function () { return S; },
+    rungLevel: rungLevel
   };
 
   /* THE DOOR AT THE END OF A LESSON, FOR EVERY GAME (master prompt 1.4: "a lesson teaches, a game practises"; docs/GAME-PLAN.md section 2):
@@ -553,17 +580,24 @@
   var OKS = { mastered: 1, replayok: 1, bosswin: 1 };
   function covers(g, id) { var c = g && g.covers; if (!c) return false; if (c instanceof RegExp) return c.test(id); return Array.isArray(c) && c.indexOf(id) >= 0; }
   function gameFor(id) { var k = Object.keys(GAMES).filter(function (k) { return covers(GAMES[k], id); })[0]; return k || ''; }
+  /* THE RUNG'S OWN LEVEL (master prompt 1.5, section 1c): from a lesson, the game opens at a level for that lesson's skill that he may play now:
+     the one he is working on, else one he has built, mastered or was placed past (practice); a level he has not reached opens his trail instead. */
+  function rungLevel(v, skill) {
+    var ls = (v.levels || []).filter(function (l) { return l.skill === skill; }), pick = '';
+    ['working', 'built', 'mastered', 'placed'].some(function (s) { return ls.some(function (l) { if (l.state === s && l.id) { pick = l.id; return true; } return false; }); });
+    return pick;
+  }
   function lessonDoor() {
     try {
       if (typeof A === 'undefined' || !A || A.view !== 'result' || !A.res || !OKS[A.res.outcome] || document.getElementById('tlg')) return;
       var id = String(A.res.id || (A.play && A.play.id) || ''), k = gameFor(id); if (!k) return;
       var b = document.body.classList; if (b.contains('tl-quiet') || b.contains('tlk-dark') || young()) return;
       var foot = document.querySelector('#app .ob-foot'); if (!foot || foot.querySelector('[data-tlgdoor]') || !W.TLK) return;
-      foot.insertAdjacentHTML('afterbegin', TLK.quiet('Practice game: ' + GAMES[k].name, 'data-tlgdoor="' + esc(k) + '"'));
+      foot.insertAdjacentHTML('afterbegin', TLK.quiet('Practice game: ' + GAMES[k].name, 'data-tlgdoor="' + esc(k) + '" data-skill="' + esc(id) + '"'));
     } catch (e) {}
   }
   setInterval(lessonDoor, 700);
-  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-tlgdoor]'); if (!b) return; e.preventDefault(); W.TLGAME.open(b.getAttribute('data-tlgdoor'), { from: 'lesson' }); });
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-tlgdoor]'); if (!b) return; e.preventDefault(); W.TLGAME.open(b.getAttribute('data-tlgdoor'), { from: 'lesson', skill: b.getAttribute('data-skill') || '' }); });
   W.TLGAME.sounds = function () { return { want: GS.want, music: GS.musId, jingle: GS.jingle || '', played: GS.played.slice(), loading: Object.keys(GS.wait).concat(Object.keys(GS.buf)) }; };   /* for the checks (tests/lib/games.js) */
   W.TLGAME.gameFor = gameFor;   /* which game practises this lesson ('' for none) */
   /* THE GAME IS THE PRACTICE (master prompt 1.4): a skill a game masters (its register({skills}), the same lesson ids as the server's

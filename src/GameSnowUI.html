@@ -235,7 +235,7 @@
     var T = st.THREE, sc = st.scene, cam = st.camera, rnd0 = 7;
     function rr() { rnd0 = (rnd0 * 16807) % 2147483647; return rnd0 / 2147483647; }
     P3 = { st: st, mood: mood, gates: [], poles: [], spray: [], speed: 0, cx: 0, tx: 0, t: 0 };
-    var g = st.ground('snow', 600, 8); P3.ground = g;
+    var g = st.ground('snow', 600, 20); P3.ground = g; if (g.material.map) { g.material.map.center.set(0.5, 0.5); g.material.map.rotation = Math.PI / 2; }   /* the groomed lines run down the slope, wide apart (one tile = 20 m), never stripes across it */
     if (sc.fog && mood !== 'night') sc.fog.color.set(mood === 'day' ? '#dde7f2' : mood === 'gold' ? '#ece6e4' : '#c9c6dc');   /* cold mountain air: far peaks read as snow, not sand */
     sc.traverse(function (o) { if (o.isHemisphereLight) { o.groundColor.set(mood === 'night' ? '#4a5470' : '#9aa8c0'); if (mood === 'gold') o.color.set('#c4d2ea'); if (mood === 'dusk') o.color.set('#a9b8d8'); } if (o.isDirectionalLight && mood === 'gold') o.color.set('#ffe9cc'); if (o.isDirectionalLight && mood === 'dusk') o.color.set('#ffd2b8'); });   /* dusk: the sky stays warm, the snow stays pale blue (never purple) */   /* snow throws back cool light, not brown earth; low sun warms it a little, never to sand */
     if (mood === 'gold' && g.material && g.material.color) g.material.color.set('#e4ecf8');
@@ -338,7 +338,7 @@
   function tick3d(dt) {
     if (!P3) return; var st = P3.st, cam = st.camera, k = V.reduce ? 0.5 : 1; P3.t += dt; frameView(cam, st.canvas);
     var tk = T && T.tuck ? 1.3 : 1, want = (P3.state === 'pass' ? 26 : P3.state === 'come' ? 14 : 7) * tk;   /* in a tuck he runs faster */   /* while he chooses he still glides: the snow and trees keep coming */ P3.speed += (want - P3.speed) * Math.min(1, dt * 3);
-    var dz = P3.speed * dt * k; if (P3.ground.material.map) P3.ground.material.map.offset.y += dz / 8;   /* the snow slides under him: one texture tile is 8 world units */
+    var dz = P3.speed * dt * k; if (P3.ground.material.map) P3.ground.material.map.offset.x -= dz / 20;   /* the snow slides under him (the texture is turned a quarter, so down the slope is its x): one tile is 20 world units */
     P3.rows = P3.rows.filter(function (r) { r.position.z += dz; if (r.position.z > 14) { st.scene.remove(r); return false; } return true; });   /* rows past him leave; shapes and materials are shared, nothing to free */
     P3.travel += dz; while (P3.travel >= RD) { P3.travel -= RD; P3.addRow(-FAR + P3.travel); }
     P3.poles.forEach(function (p) { p.position.z += dz; });
