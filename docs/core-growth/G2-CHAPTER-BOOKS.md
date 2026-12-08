@@ -34,7 +34,7 @@ The Grade 2 path runs: syllables (READ.PHON.L03.04-.06), then vowel teams (READ.
 
 | Path | Book | Texts | Right after | Pattern | Status |
 |---|---|---|---|---|---|
-| 1 | The Robot Rabbit | F.G2.05.1-3 | READ.PHON.L03.04 Open Door, Closed Door | ro-bot, rab-bit, bas-ket, si-lent | written, reviewed, pictures ordered |
+| 1 | The Robot Rabbit | F.G2.05.1-3 | READ.PHON.L03.04 Open Door, Closed Door | ro-bot, rab-bit, bas-ket, si-lent | written, reviewed, 13 pictures in; lesson READ.LIT.L03.09 goes live with them (2026-12-08) |
 | 2 | The Lemon Wagon | F.G2.06.1-3 | READ.PHON.L03.05 Slide the Line | lem-on, wag-on, sev-en, mel-on, vis-it | written, reviewed, pictures ordered |
 | 3 | The Backyard Campout | F.G2.07.1-3 | READ.PHON.L03.06 Silent E in Long Words | campout, sunrise, inside, homemade, cupcake | written, reviewed, pictures ordered |
 | 4 | Shaul Can Draw | F.G2.01.1-3 | READ.LV.L03.03 Saw, Haul, Ball | aw, au, al | written, reviewed, 13 pictures in; lesson READ.LIT.L03.02 goes live with them (2026-12-02) |

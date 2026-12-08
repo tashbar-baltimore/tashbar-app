@@ -17,9 +17,16 @@ function named(text, f) { if (text.includes(f)) return true; if (!f.includes('-'
   const base = bare.replace(/-\d+$/, ''); return base !== bare && base.includes('-') && text.includes(base); }
 function used(dirs) { const text = textOf(dirs), out = {};
   for (const k of KINDS) { const d = path.join(ART, k); out[k] = fs.existsSync(d) ? fs.readdirSync(d).filter(f => !f.startsWith('.') && !f.endsWith('.md') && named(text, f)) : []; }
+  for (const f of glbPics(out.models)) if (out.pics.indexOf(f) < 0) out.pics.push(f);
+  return out; }
+/* A painted model (Look A, docs/games/ART-KIT.md: game-stone-2 ...) names its textures INSIDE the .glb (images[].uri '../pics/game-tex-*.webp'),
+   not in the app's files: a used model brings the pictures it wears, or the site would serve the model with its paintings missing. */
+function glbPics(models) { const out = [];
+  for (const m of models || []) { if (!/\.glb$/.test(m)) continue; try { const b = fs.readFileSync(path.join(ART, 'models', m)), j = JSON.parse(b.slice(20, 20 + b.readUInt32LE(12)).toString());
+      for (const im of j.images || []) { const x = /^\.\.\/pics\/([A-Za-z0-9_.-]+)$/.exec(im.uri || ''); if (x && fs.existsSync(path.join(ART, 'pics', x[1])) && out.indexOf(x[1]) < 0) out.push(x[1]); } } catch (e) {} }
   return out; }
 function copyUsed(dirs, out) { const u = used(dirs), n = {};
   for (const k of KINDS) { n[k] = u[k].length; if (!u[k].length) continue; fs.mkdirSync(path.join(out, k), { recursive: true });
     for (const f of u[k]) fs.copyFileSync(path.join(ART, k, f), path.join(out, k, f)); }
   return n; }
-module.exports = { used, copyUsed, named };
+module.exports = { used, copyUsed, named, glbPics };
