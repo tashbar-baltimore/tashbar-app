@@ -316,9 +316,13 @@
       var grp = new T.Group(), x = (i - (n - 1) / 2) * gap;
       var plate = st.plate(String(c), { w: w, h: w * 0.5, tex: 'plaster', font: "'Inter','Trebuchet MS',sans-serif" }); plate.position.y = 2.3; grp.add(plate);
       [-1, 1].forEach(function (s0) { var pole = st.mesh(new T.CylinderGeometry(0.08, 0.08, 3.4, 6), 'brass', 1, 4, { tint: i % 2 ? '#d84a3a' : '#3a6fd8' }); pole.position.set(s0 * (w / 2 + 0.1), 1.7, 0); grp.add(pole); });
-      var lamp = null; if (T && T.ch === 'c8') { plate.material.emissiveIntensity = 0.03; plate.material.color.set('#2a3350'); lamp = new st.THREE.Sprite(new st.THREE.SpriteMaterial({ map: new st.THREE.CanvasTexture(glow()), color: '#ffcf7a', transparent: true, depthWrite: false, blending: st.THREE.AdditiveBlending, opacity: 0 })); lamp.position.set(0, 3.9, 0); lamp.scale.set(2.2, 2.2, 1); grp.add(lamp); }   /* the Night Bowl: the gate is dark until he comes near, then its lantern lights it */
+      var lamp = null; if (V && V.ch === 'c8') { plate.material.emissiveIntensity = 0.03; plate.material.color.set('#2a3350'); lamp = new st.THREE.Sprite(new st.THREE.SpriteMaterial({ map: new st.THREE.CanvasTexture(glow()), color: '#ffcf7a', transparent: true, depthWrite: false, blending: st.THREE.AdditiveBlending, opacity: 0 })); lamp.position.set(0, 3.9, 0); lamp.scale.set(2.2, 2.2, 1); grp.add(lamp); }   /* the Night Bowl: the gate is dark until he comes near, then its lantern lights it */
       grp.position.set(x, 0, -70); st.scene.add(grp); P3.gates.push({ g: grp, plate: plate, c: String(c), x: x, lamp: lamp });
     });
+    var it0 = R && R.item, bl = it0 && kind(it0) === 'read' ? (String(right(it0)).toLowerCase().match(/^[^aeiouy]+/) || [''])[0] : '';
+    if (V && V.ch === 'c3' && bl.length >= 2 && P3.gates.length) {   /* the Ridge: the trail forks, and the fork sign shows the blend he listens for */
+      var q0 = P3.gates[0], sg = new T.Group(), sp = st.plate(bl + '-', { w: 1.6, h: 0.9, tex: 'wood', font: "'Inter','Trebuchet MS',sans-serif" }); sp.position.y = 4.3; sg.add(sp);
+      sg.position.set(-q0.x, 0, 0.2); q0.g.add(sg); }   /* high over the middle of the fork, where every gate starts */
     P3.come = performance.now(); P3.state = 'come'; P3.litOnce = false;
   }
   function clearGates() { if (!P3) return; P3.gates.forEach(function (q) { P3.st.scene.remove(q.g); q.g.traverse(function (o) { if (o.isSprite) { o.material.map.dispose(); o.material.dispose(); } else if (o.geometry) o.geometry.dispose(); }); });   /* a sprite's shape is shared by three.js: free only its own paint */ P3.gates = []; }
