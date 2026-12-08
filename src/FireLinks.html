@@ -1,6 +1,6 @@
 <script>
 /* EVERYTHING ON FIREBASE (Head of School 2026-11-17), on the web.app student and staff pages only. The parent page, Curriculum
-   Preview, sign-off, canteen kiosk, placement and Pathfinder report are still drawn by the Apps Script link, a different site that
+   Preview, sign-off, canteen kiosk and placement are still drawn by the Apps Script link, a different site that
    cannot see the web.app sign-in. When a link to one of them is tapped, ask the server for a one-time code (tlHandoff: 2 minutes,
    works once), and open the page with it (&tlh=). The page trades it back (FireBridgeUI.html). The sign-in never goes in a link.
    Links that already carry a code (the Pathfinder card's &h=) and pages inside a frame are left alone.
@@ -9,14 +9,14 @@
 (function(){
  var HOSTS=['tashbar-learning-live.web.app','tashbar-learning-live.firebaseapp.com']; if(HOSTS.indexOf(location.host)<0||window.TL_FIRELINKS) return; window.TL_FIRELINKS=1;
  var EXEC='https:'+'/'+'/script.google.com/macros/s/AKfycbwcTw8upBIAN3n1D36TON-3u6_VQdo-6zLYJT_bMa11yeFwN9IhL_saGDciQP5QK70pEw/exec';
- var RX=/[?&](pp|cp|so|canteen|pf|check)=1(&|$)/, KID=/[?&](pf=1|check=1)(&|$)/;
+ var RX=/[?&](pp|cp|so|canteen|check)=1(&|$)/, KID=/[?&](check=1)(&|$)/;   /* pf=1: the Pathfinder page was deleted 2026-12-02 */
  function sess(){ try{ return JSON.parse(sessionStorage.getItem('tl-session')||'null'); }catch(e){ return null; } }
  function kidTok(){ try{ return typeof SRV!=='undefined'&&SRV&&SRV.token||null; }catch(e){ return null; } }
  function tokFor(q){ var s=sess(), k=kidTok(); if(KID.test(q)&&!/[?&](report|rebbe)=/.test(q)) return k||(s&&s.token)||null; return (s&&s.token)||k||null; }
  function ours(u){ try{ var x=new URL(String(u),location.href); if(!(x.origin===location.origin||x.href.indexOf(EXEC)===0)) return null;
    if(!RX.test(x.search)||/[?&](h|tlh|old)=/.test(x.search)) return null; return x; }catch(e){ return null; } }
  function kindOf(q){ if(/[?&]old=1(&|$)/.test(q)) return ''; if(/[?&]canteen=1(&|$)/.test(q)) return 'canteen'; if(/[?&]so=1(&|$)/.test(q)) return 'so'; if(/[?&]pp=1(&|$)/.test(q)) return 'pp'; if(/[?&]cp=1(&|$)/.test(q)) return 'cp';
-  if(/[?&]pl=1(&|$)/.test(q)&&/[?&]check=1(&|$)/.test(q)) return 'pl'; if(/[?&]pf=1(&|$)/.test(q)) return /[?&](report|rebbe)=/.test(q)?'pfstaff':'pf'; return ''; }
+  if(/[?&]pl=1(&|$)/.test(q)&&/[?&]check=1(&|$)/.test(q)) return 'pl'; return ''; }
  var realOpen=window.open;
  function go(x,target){ var q=x.search, t=tokFor(q), back=/[?&]back=/.test(q)?'':'&back='+encodeURIComponent(location.origin+'/');
   var w=(target==='_blank')?realOpen.call(window,'about:blank','_blank'):null;

@@ -15,6 +15,8 @@ if(!window.SHK||typeof A==='undefined') return;
 if(!window.SH_LIVE) window.SH_LIVE='on';   /* Esti 2026-11-28: "everything should go live as it's made" */
 const K=()=>window.TLK, esc=SHK.esc;
 function live(){ if(!SHK.on()) return false; const v=window.SH_LIVE; if(v==='on') return true; if(v==='test') return /^TEST-/i.test(String((A.st&&A.st.id)||'')); return false; }
+/* Visual/navigation rollout for students already entitled to the current shell, independent of lesson access. */
+const worldOn=SHK.studentWorld=()=>live()&&window.SH_WORLD_UI!=='off';
 function locked(){ const b=document.body.classList; return b.contains('tm-on')||b.contains('yc-lock'); }
 function state(){ try{ return window.GM_STATE?GM_STATE():null; }catch(e){ return null; } }
 /* today's work, from the map (the same plan the map's home uses) */
@@ -28,7 +30,7 @@ function today(){ const S=state(); if(!S) return {line:'',next:'',open:false}; c
 SHK.place({id:'city',emoji:'🏰',name:'The Golden City',world:'c',icon:'ycw-ic-calm',scene:'ycw-c-square',order:90,home:true,open:()=>{
  const T=today(), Q=K(), tiles=SHK.places('c').filter(d=>!d.home).map(d=>SHK.tile(d.id)).join('');
  SHK.page({id:'city',world:'c',scene:'ycw-c-square',title:'The Golden City',icon:'ycw-ic-calm',
-  body:SHK.ledge({note:T.open?'Your work is done. Enjoy!':'Games open after your work. The Store and the Canteen are open.',tags:SHK.places('c').filter(d=>!d.home).map(d=>SHK.placeTag(d.id))})}); }});
+  body:SHK.ledge({note:worldOn()?'Choose what you want to open.':T.open?'Your work is done. Enjoy!':'Games open after your work. The Store and the Canteen are open.',tags:SHK.places('c').filter(d=>!d.home).map(d=>SHK.placeTag(d.id))})}); }});
 function css(){ if(document.getElementById('sh-home-css')) return; const s=document.createElement('style'); s.id='sh-home-css'; s.textContent=`
 #sh-home{position:fixed;inset:0;z-index:40;overflow-y:auto;overflow-x:hidden;color:#1E1B4B}
 #sh-home .sh-ui{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:16px 16px 40px;box-sizing:border-box}
@@ -36,47 +38,171 @@ function css(){ if(document.getElementById('sh-home-css')) return; const s=docum
 #sh-home .sh-top .shk-plaque{flex:1 1 auto;max-width:640px;padding:6px 44px}
 #sh-home .sh-top .shk-plaque p{margin:4px 0 0;font-size:16px}
 #sh-home .sh-me{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-#sh-home .sh-now{min-height:150px;width:100%;flex-direction:row;align-items:center;gap:18px;margin:0 0 6px}
-#sh-home .sh-now .shk-ic{width:96px;height:96px;flex:0 0 96px}
-#sh-home .sh-now b{font-size:26px}#sh-home .sh-now small{font-size:17px}
-#sh-home .sh-txt{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
-#sh-home h2.sh-h{display:inline-block;margin:20px 0 10px;padding:4px 14px;border-radius:999px;background:rgba(255,253,245,.88);font-size:19px;font-weight:900;color:#1E1B4B;box-shadow:0 4px 14px rgba(30,27,75,.12)}
-#sh-home .sh-city{width:100%;min-height:120px;flex-direction:row;align-items:center;gap:16px;margin-top:18px}
-#sh-home .sh-city .shk-ic{width:80px;height:80px;flex:0 0 80px}
-.sh-line{margin:0 0 14px}
+#sh-home .sh-ui{padding-bottom:190px}
+#sh-home .sh-day{background:rgba(255,253,245,.94);border-radius:28px;padding:18px 22px 20px;margin:0 0 16px;box-shadow:0 14px 40px rgba(30,27,75,.18),0 0 0 3px rgba(233,196,106,.55)}
+#sh-home .sh-dhead{margin:0 0 10px;font-weight:900;font-size:18px;color:#6D28D9;letter-spacing:.02em}
+#sh-home .sh-stones{display:flex;align-items:flex-start;gap:0;margin:0 0 14px;overflow-x:auto;padding:10px 4px 4px}
+#sh-home .sh-stone{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:4px;width:74px;text-align:center}
+#sh-home .sh-stone i{font-style:normal;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;font-size:26px;font-weight:900;background:#EDE9FE;color:#4C1D95;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
+#sh-home .sh-stone small{font-size:13px;font-weight:800;color:#3B2F6B;line-height:1.15;max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sh-home .sh-stone.s-done i{background:linear-gradient(#34D399,#059669);color:#fff}
+#sh-home .sh-stone.s-now i{width:62px;height:62px;margin-top:-4px;background:linear-gradient(#FDE68A,#F59E0B);color:#1E1B4B;box-shadow:0 0 0 4px #fff,0 0 0 7px #F59E0B,0 8px 20px rgba(245,158,11,.45);animation:shPulse 1.8s ease-in-out infinite}
+#sh-home .sh-stone.s-wait i{opacity:.55}
+#sh-home .sh-path{flex:1 0 14px;max-width:60px;height:6px;margin-top:25px;border-radius:3px;background:repeating-linear-gradient(90deg,#C4B5FD 0 8px,transparent 8px 14px)}
+@keyframes shPulse{50%{transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){#sh-home .sh-stone.s-now i{animation:none}}
+#sh-home .sh-pilot-choices{margin:-2px 0 16px;padding:13px 16px;background:rgba(255,253,245,.94);border-radius:18px;display:flex;flex-wrap:wrap;gap:8px}
+#sh-home .sh-pilot-choices .tlk-quiet{flex:1 1 auto;text-wrap:wrap}
+#sh-home .sh-pilot .sh-dhead small{color:#3B2F6B}
+#sh-home .sh-pilot summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:800;color:#3B2F6B}
+#sh-home .sh-pilot summary::before{content:'›';display:inline-block;margin-right:.6em}
+#sh-home .sh-pilot details[open] summary::before{transform:rotate(90deg)}
+#sh-home .sh-pilot details{margin-top:8px}
+@media(max-width:600px){#sh-home .sh-pilot-choices .tlk-quiet{flex:1 0 100%}}
+@media(max-width:600px),(max-height:540px){
+ #sh-home .sh-ui:has(.sh-pilot){padding-bottom:20px}
+ #sh-home .sh-pilot-secondary>.shk-ledge{position:relative!important;inset:auto!important;transform:none!important;margin:0 auto;width:100%;max-width:100%}
+}
+#sh-home.sh-student-world .sh-ui{max-width:1030px;padding:16px 22px 24px}
+#sh-home.sh-student-world .sh-top{margin:0 0 12px}
+#sh-home .sh-world-surface,#sh-home .sh-pilot{background:#fffdf5f7;border:1px solid #eece86;border-radius:19px;padding:14px 18px;box-shadow:0 6px 28px #25204d50}
+#sh-home .sh-pilot{margin-bottom:10px}
+#sh-home .sh-world-surface h2{margin:0 0 7px;font-size:20px}
+#sh-home .sh-world-primary,#sh-home .sh-world-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#sh-home .sh-world-groups{grid-template-columns:repeat(3,minmax(0,1fr));padding:6px 0}
+#sh-home .sh-world-groups h3{margin:0;font-size:14px}
+#sh-home .sh-world-groups button{display:block;width:100%;margin:2px 0;text-align:left;border-color:transparent}
+#sh-home .sh-world-door{box-sizing:border-box;min-height:44px;min-width:44px;padding:8px 10px;text-align:left;background:#f9f6eb;color:#2b234c;border:1px solid #c8ba9e;border-radius:11px;cursor:pointer;font:700 14px system-ui,sans-serif;line-height:1.25}
+#sh-home .sh-world-door small{display:block;margin-top:2px;color:#554669;font-size:12px;font-weight:500}
+#sh-home .sh-world-door:focus-visible,#sh-home .sh-world-directory summary:focus-visible{outline:3px solid #814814;outline-offset:2px}
+#sh-home .sh-world-directory{margin:4px 0 0}
+#sh-home .sh-world-directory summary{cursor:pointer;min-height:44px;align-content:center;color:#362955;font:800 14px system-ui,sans-serif}
+#sh-home .sh-world-utilities{display:flex;flex-wrap:wrap;gap:5px;padding-top:4px;border-top:1px solid #d9cdb5}
+#sh-home .sh-world-utilities button{font-size:12px;padding:4px 9px}
+#sh-home .sh-world-checklist{list-style:none;padding:0;margin:0;font-size:14px}
+#sh-home .sh-world-checklist li.sh-stone{display:flex;flex-direction:row;align-items:baseline;text-align:left;width:auto;gap:10px;padding:7px 0;border-top:1px solid #decfb8}
+#sh-home .sh-world-plan-title{margin:9px 0 4px;font-weight:800}
+#sh-home .sh-world-status{min-width:74px;font-weight:800;color:#51416d}
+#sh-home .sh-world-note{margin-top:8px}
+body:has(#sh-home.sh-student-world):not(:has(.shk-page,.shk-pop)) canvas[data-oil-layer]{visibility:hidden}
+@media(max-width:660px){#sh-home.sh-student-world .sh-ui{padding-inline:12px}#sh-home .sh-world-primary,#sh-home .sh-world-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:400px){#sh-home .sh-world-groups{grid-template-columns:1fr}}
+#sh-home .sh-daynow{display:flex;align-items:center;gap:16px}
+#sh-home .sh-daynow img,#sh-home .sh-daynow .shw-emo{width:72px;height:72px;flex:0 0 72px;font-size:52px;display:grid;place-items:center}
+#sh-home .sh-dtx{flex:1 1 auto;min-width:0}
+#sh-home .sh-dtx small{font-size:16px;font-weight:800;color:#6D28D9}
+#sh-home .sh-dtx h2{margin:2px 0 0;font-size:28px;line-height:1.15;font-weight:900;color:#1E1B4B}
+#sh-home .sh-go .tlk-main{font-size:24px;padding:16px 40px}
+#sh-home .sh-picks{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0;padding-top:12px;border-top:2px dashed #E9D5FF}
+#sh-home .sh-picks small{font-weight:800;color:#3B2F6B;font-size:15px}
+#sh-home .sh-pick{min-height:44px;padding:8px 14px;border-radius:999px;font-weight:800;font-size:15px}
+#sh-home .sh-dline{margin:6px 0 0;font-size:17px;font-weight:700;color:#3B2F6B;line-height:1.4}
+#sh-home .sh-chest{margin:10px 0 0;font-weight:700;font-size:15px;color:#3B2F6B}
 #sh-home .sh-vort{margin:6px 0 0;font-size:15px;font-weight:700;color:#3B2F6B}#sh-home .sh-vort small{font-weight:600;opacity:.8}
 #sh-home .sh-name{white-space:nowrap}#sh-home .sh-goal{margin:6px 0 0;font-size:16px;font-weight:700}
 #sh-home .sh-goal .shm-goal{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
 #sh-home.sh-st-theme-space .sh-top .shk-plaque{box-shadow:0 0 0 3px rgba(129,140,248,.85),0 10px 30px rgba(79,70,229,.35)}
 #sh-home.sh-st-theme-ocean .sh-top .shk-plaque{box-shadow:0 0 0 3px rgba(56,189,248,.85),0 10px 30px rgba(3,105,161,.3)}
 #sh-home.sh-st-theme-gold .sh-top .shk-plaque{box-shadow:0 0 0 3px rgba(233,196,106,.95),0 10px 30px rgba(176,137,104,.35)}
-body:has(.shk-page) #tl-tourhint,body:has(.shk-pop) #tl-tourhint{display:none!important}.sh-line .tlk-pill{white-space:normal;max-width:100%;box-sizing:border-box}
-@media (max-width:600px){#sh-home .sh-me{width:100%;flex-wrap:wrap;gap:6px;justify-content:flex-start}#sh-home .sh-me .tlk-small{margin-left:auto;white-space:nowrap}#sh-home .sh-top .shk-plaque h1{font-size:20px}#sh-home .sh-now{min-height:120px}#sh-home .sh-now .shk-ic{width:64px;height:64px;flex-basis:64px}#sh-home .sh-now b{font-size:21px}#sh-home .sh-top{padding-right:52px}}`;
+body:has(.shk-page) #tl-tourhint,body:has(.shk-pop) #tl-tourhint{display:none!important}
+@media (max-width:600px){#sh-home .sh-me{flex-wrap:nowrap!important;justify-content:space-between!important}#sh-home .sh-me .shk-chips{margin-left:0!important}#sh-home .sh-ui{padding-bottom:150px}body:not(#shk-z) #sh-home .shk-ledge .shk-ltags{grid-template-columns:repeat(auto-fit,minmax(58px,1fr))!important;gap:6px 4px!important}#sh-home .sh-day{padding:14px 14px 16px;border-radius:22px}#sh-home .sh-daynow{flex-wrap:wrap;gap:10px}#sh-home .sh-daynow img,#sh-home .sh-daynow .shw-emo{width:52px;height:52px;flex-basis:52px;font-size:38px}#sh-home .sh-dtx{flex-basis:calc(100% - 64px)}#sh-home .sh-dtx h2{font-size:22px}#sh-home .sh-go{width:100%;display:flex;justify-content:center}#sh-home .sh-go .tlk-main{width:auto;min-width:200px}#sh-home .sh-stone{width:60px}#sh-home .sh-stone i{width:46px;height:46px;font-size:22px}#sh-home .sh-stone.s-now i{width:52px;height:52px}#sh-home .sh-path{margin-top:21px}#sh-home .sh-me{width:100%;flex-wrap:wrap;gap:6px;justify-content:flex-start}#sh-home .sh-me .tlk-small{margin-left:auto;white-space:nowrap}#sh-home .sh-top .shk-plaque h1{font-size:20px}#sh-home .sh-top{padding-right:52px}}`;
  document.head.appendChild(s); }
 function hello(){ const nm0=String((A.st&&A.st.name)||'').trim().split(/\s+/)[0]||'', h=new Date().getHours(); return (h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(nm0?', '+nm0:'')+'!'; }
 /* his name dressed in what he bought (crown, buddy, frame, title: SHM.nameHTML, issue #648), his savings goal, his confetti cannon, his home theme */
 const SM=()=>window.SHM||{}, fnOf=f=>{ try{ return typeof f==='function'?f():''; }catch(e){ return ''; } };
+/* the thought for today: a short one shows as it is; a long one waits behind a quiet button so the greeting stays one short line (HoS 2026-12-03) and opens in place, never as a pop-up */
+let vortOpen=false;
+function vortHTML(v){ if(!v||!v.text) return ''; const t=`✨ ${esc(v.text)}${v.src?` <small>${esc(v.src)}</small>`:''}`;
+ if(vortOpen||String(v.text).split(/\s+/).length<=10) return `<p class="sh-vort">${t}</p>`;
+ return `<p class="sh-vort">${K().quiet('✨ A thought for today','data-shv="1"','tlk-small')}</p>`; }
+document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.target.closest('[data-shv]'); if(!b) return; e.preventDefault(); vortOpen=true; const p=b.closest('.sh-vort'); if(p) p.outerHTML=vortHTML(fnOf(window.GM_VORT)); });
 function helloHTML(){ const nm0=String((A.st&&A.st.name)||'').trim().split(/\s+/)[0]||'', h=new Date().getHours(), g=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
  const dressed=nm0&&typeof SM().nameHTML==='function'?fnOf(()=>SM().nameHTML(nm0)):''; return dressed?`${esc(g)}, <span class="sh-name">${dressed}</span>!`:esc(hello()); }
-function homeHTML(){ const Q=K(), T=today(), kp=SHK.places('k').filter(d=>d.id!=='work'), work=SHK.places('k').find(d=>d.id==='work');
- /* THE GLASS LEDGE (Esti 2026-11-29): the Great Terrace stays open; his work glows on the ledge, every place is a stone tag, the Golden City last */
- const led=SHK.ledge({main:work?{icon:work.icon,emoji:work.emoji,cls:'sh-now',attrs:'data-shgo="work"',sub:work.name,name:T.next||"Today's work",pill:T.open?Q.pill('prog','Done for today'):Q.pill('now','Do this now'),go:T.open?'':'Start',goAttrs:(id=>id?`data-shnow="${esc(id)}"`:'data-shgo="work"')((SHK.workNow&&SHK.workNow())||T.id)}:null,
-  tags:kp.map(d=>SHK.placeTag(d.id)).concat([{icon:'ycw-ic-calm',emoji:'🏰',label:'Free time',attrs:'data-shgo="city"',cls:'sh-city',badge:T.open?Q.pill('now','Open!'):''}])});
+/* THE HOME IS HIS WHOLE DAY (HoS 2026-12-02: "insane simplicity, insane clarity"; My work is merged in here): a row of stones for today
+   (done, now, next, the Game Pavilion last), the lesson he does now with the ONE gold Start, his rebbe's picked lessons as small stones,
+   then four doors: Learn, Money, Me, Play (+ "From my rebbe" when there is a note). The clock and his money sit top right on every page. */
+const DOOR={map:'Learn',bank:'Money',profile:'Me'};
+function stone(x){ return `<span class="sh-stone s-${x.st}" title="${esc(x.t||'')}"><i aria-hidden="true">${x.st==='done'?'✓':esc(x.ic||'⭐')}</i><small>${esc(x.st==='now'?'Now':x.t||'')}</small></span>`; }
+/* Keep one actual recommendation and the same Start action. Other destinations keep their real doors. */
+function worldDoor(id,label,sub,primary){
+ if(!SHK.shown(id)) return '';
+ const t=SHK.placeTag(id);
+ return t?'<button class="tlk tlk-tile sh-world-door'+(primary?' shk-tile':'')+'" type="button" '+t.attrs+'><b>'+esc(label||t.label)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</button>':'';
+}
+function worldLinks(Q){
+ const groups=[['Learn & build',['library','passport','workshop','blockbuilders','chumashlab']],
+  ['Play & explore',['games','kq','arena','olamhaba']],
+  ['Everyday tools',['canteen','store']]];
+ const directory=groups.map(([name,ids])=>{const doors=ids.map(id=>worldDoor(id)).join('');return doors?'<section><h3>'+esc(name)+'</h3>'+doors+'</section>':'';}).join('');
+ return '<section class="sh-world-surface" aria-label="Student destinations"><h2>Go somewhere</h2><nav class="sh-world-primary" aria-label="Other ways to learn">'+
+ worldDoor('map','Learn','Choose a lesson or a book',true)+worldDoor('bank','Money','See what you have',true)+worldDoor('profile','Me','Your profile',true)+worldDoor('city','Play','Visit the Golden City',true)+
+ '</nav><details class="sh-world-directory"><summary>All tools</summary><div class="sh-world-groups">'+directory+
+ (SHK.shown('map')?Q.quiet('Find a lesson','data-shpilot="lessons"','sh-world-door'):'')+(SHK.shown('map')&&typeof SHK.trail==='function'?Q.quiet('Explore skills','data-shpilot="practice"','sh-world-door'):'')+
+ '</div></details><nav class="sh-world-utilities" aria-label="Student utilities">'+['music','talk'].map(id=>worldDoor(id)).join('')+'</nav></section>';
+}
+function pilotDay(Q,D){
+ const now=D.now&&D.now.id?D.now:null, progress=D.stones.length?(D.open?'Today’s plan is done':D.done+' of '+D.total+' done'):'';
+ const current=now?'<div class="sh-daynow">'+(D.badge||'')+'<div class="sh-dtx"><small>'+esc(D.open?'Keep learning':now.subj||'Recommended lesson')+'</small><h2>'+esc(now.name)+'</h2></div><span class="sh-go">'+Q.main('Start','data-shnow="'+esc(now.id)+'"')+'</span></div>':
+  '<p class="sh-dline">No lesson is recommended yet. You can choose one below.</p>';
+ const rows=D.stones.map(x=>'<li class="sh-stone"><span class="sh-world-status">'+({done:'Done',now:'Up next',next:'Later',wait:'Not ready'}[x.st]||'')+'</span><span>'+esc(x.t||'Activity')+'</span></li>');
+ const picks=D.picks.length?'<div class="sh-picks"><small>From '+esc(D.picks[0].by)+'</small>'+D.picks.map(p=>'<button type="button" class="tlk tlk-quiet sh-world-door" data-shnow="'+esc(p.id)+'">'+esc(p.name)+'</button>').join('')+'</div>':'';
+ const head=rows.length?'<p class="sh-world-plan-title">'+esc(D.list?'Required today':'Today’s plan')+(progress?' · '+esc(progress):'')+'</p>':'';
+ const checklist=head+(rows.length?'<ul class="sh-world-checklist">'+rows.slice(0,2).join('')+'</ul>':'');
+ const details=rows.length>2||picks?'<details class="sh-day-details"><summary>'+esc(rows.length>2?'See the full plan':'Teacher picks')+'</summary>'+(rows.length>2?'<ul class="sh-world-checklist">'+rows.slice(2).join('')+'</ul>':'')+picks+'</details>':'';
+ return '<section class="sh-day sh-pilot" aria-label="My day"><p class="sh-dhead">My Day</p>'+current+checklist+details+'</section>'+worldLinks(Q)+
+  (D.notes?'<button class="tlk tlk-quiet sh-world-door sh-world-note" type="button" data-shrebbe="1">From my rebbe ('+Number(D.notes)+')</button>':'')+
+  ((typeof SHK.crewCard==='function'&&SHK.crewCard())||'');
+}
+function dayHTML(Q,T){ const D=typeof SHK.day==='function'?SHK.day():null; if(!D) return '';
+ if(worldOn()) return pilotDay(Q,D);
+ const pav='';   /* EVERYTHING IS LEARNING (school 2026-12-02): no "Games" reward stone at the end of his day */
+ const stones=D.stones.length?`<div class="sh-stones" aria-label="${esc(T.line||'')}">${D.stones.map(stone).join('<b class="sh-path" aria-hidden="true"></b>')}${pav}</div>`:'';
+ const head=!D.stones.length?(D.now&&D.open?'Every subject is cleared!':''):D.open?'All done today! 🎉':`${D.done} of ${D.total} done`;   /* no map yet: no head line */
+ const now=D.now?`<div class="sh-daynow">${D.badge||''}<div class="sh-dtx"><small>${esc(D.open?'Keep climbing · '+D.now.subj:D.now.subj)}</small><h2>${esc(D.now.name)}</h2></div><span class="sh-go">${Q.main('Start','data-shnow="'+esc(D.now.id)+'"')}</span></div>`
+  :`<div class="sh-daynow"><div class="sh-dtx"><h2>${D.stones.length?'Your rebbe opens your next unit.':'Your map is almost ready!'}</h2>${D.stones.length?'':'<p class="sh-dline">Your rebbe or teacher is getting your lessons ready. Until then, tap Learn to pick a subject, or read the jokes in the Golden City.</p>'}</div></div>`;
+ const picks=D.picks.length?`<div class="sh-picks"><small>📌 From ${esc(D.picks[0].by)}</small>${D.picks.map(p=>`<button type="button" class="tlk tlk-tile sh-pick" data-shnow="${esc(p.id)}">${esc(p.name)}</button>`).join('')}</div>`:'';
+ const chest=D.chest?`<p class="sh-chest">🎁 Treasure chest: ${D.chest.days} of ${D.chest.need} days this week${D.chest.paid?' · Opened!':''}</p>`:'';
+ const crew=(typeof SHK.crewCard==='function'&&SHK.crewCard())||'';
+ return `<section class="sh-day" aria-label="My day">${head?`<p class="sh-dhead">${esc(head)}</p>`:''}${stones}${now}${picks}${chest}</section>${crew}`; }
+function homeHTML(){ const Q=K(), T=today(), D=typeof SHK.day==='function'?SHK.day():null;
+ const door=id=>{ const t=SHK.placeTag(id); if(t&&DOOR[id]) t.label=DOOR[id]; return t; };
+ const tags=SHK.places('k').map(d=>door(d.id)).concat([{icon:'ycw-ic-calm',emoji:'🏰',label:'Play',attrs:'data-shgo="city"',badge:T.open&&D&&D.stones.length?Q.pill('now','Open!'):''}]);
+ if(D&&D.notes) tags.push({emoji:'💌',icon:SHK.has&&SHK.has('ycw-ic-talk')?'ycw-ic-talk':'💌',label:'From my rebbe',attrs:'data-shrebbe="1"',badge:Q.pill('now',String(D.notes))});
  const L=SHK.landed, ln=L&&L.id?(()=>{ try{ const S=state(); return (S&&S.name&&S.name(L.id))||(typeof BANK_ALL!=='undefined'&&BANK_ALL[L.id]&&BANK_ALL[L.id].name)||''; }catch(e){ return ''; } })():'';
- return `<div class="sh-top"><div class="shk-plaque"><div><h1>${helloHTML()}</h1><p>${ln?Q.pill('rank','Just finished: '+ln+' ✓')+' ':''}${T.line?Q.pill('prog',T.line):''}</p>${(g=>g?`<p class="sh-goal">${g}</p>`:'')(fnOf(SM().goalLine))}${(v=>v&&v.text?`<p class="sh-vort">✨ ${esc(v.text)}${v.src?` <small>${esc(v.src)}</small>`:''}</p>`:'')(fnOf(window.GM_VORT))}</div></div><div class="sh-me">${SHK.clock()}${SHK.cash()}${fnOf(SM().cannonHTML)}${Q.quiet('Sign out','data-gm="pfout"','tlk-small')}</div></div>
- ${led}`; }
+ return `<div class="sh-top"><div class="shk-plaque"><div><h1>${helloHTML()}</h1>${ln?`<p>${Q.pill('rank','Just finished: '+ln+' ✓')}</p>`:''}${(g=>g?`<p class="sh-goal">${g}</p>`:'')(fnOf(SM().goalLine))}${vortHTML(fnOf(window.GM_VORT))}</div></div><div class="sh-me">${SHK.chips()}${fnOf(SM().cannonHTML)}${Q.quiet('Sign out','data-gm="pfout"','tlk-small')}</div></div>
+ ${dayHTML(Q,T)}${worldOn()?'':SHK.ledge({tags,max:8})}`; }
 let sig='';
-function want(){ return live()&&!locked()&&A.view==='hub'&&!A.overlay&&window.GM&&GM.tab==='home'&&document.body.classList.contains('gm-on')&&!!K(); }
-window.SH_SYNC=function(){ let el=document.getElementById('sh-home');
+function want(){ return live()&&!locked()&&A.view==='hub'&&!A.overlay&&document.body.classList.contains('gm-on')&&!!K(); }
+window.SH_SYNC=function(){ try{ document.body.classList.toggle('shk-boy',SHK.on()); }catch(e){}   /* ONE DOOR: a boy in the new shell (grade 2 and up) */
+ let el=document.getElementById('sh-home');
  if(!want()){ if(el){ el.remove(); sig=''; SHK.mark&&SHK.mark(); } return; }
  css(); const html=homeHTML();
  if(!el){ el=document.createElement('div'); el.id='sh-home'; el.className='shk-w-k'; el.setAttribute('role','main'); el.setAttribute('aria-label','My home');
-  el.innerHTML=SHK.scene('ycw-k-terrace','k')+'<div class="sh-ui"></div>'; document.body.appendChild(el); sig=''; SHK.mark&&SHK.mark(); }
+  el.innerHTML=SHK.scene('ycw-k-terrace','k',{drift:true})+'<div class="sh-ui"></div>'; document.body.appendChild(el); sig=''; SHK.mark&&SHK.mark(); }
+ el.classList.toggle('sh-student-world',worldOn());
+ el.querySelector('.sh-ui').toggleAttribute('data-no-oil',worldOn());
  const th=fnOf(SM().themeClass); ['st-theme-space','st-theme-ocean','st-theme-gold'].forEach(c=>el.classList.toggle('sh-'+c,th===c));
- if(html!==sig){ sig=html; el.querySelector('.sh-ui').innerHTML=html; } };
-/* ONE START (HoS 2026-12-01, docs/SHELL-ROUTES-AUDIT.md): the home's Start opens today's lesson at once (the same one My work shows under
-   "Do this now"), through the shell's one way into a lesson. The tile itself still opens My work. */
-document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.target.closest('#sh-home [data-shnow]'); if(!b) return; e.preventDefault(); SHK.openLesson(b.getAttribute('data-shnow')); });
+ if(html!==sig){ const ui=el.querySelector('.sh-ui'), active=document.activeElement;
+  const sels=['.sh-day-details','.sh-world-directory'], opened=sels.filter(x=>ui.querySelector(x+'[open]'));
+  const attr=ui.contains(active)&&['data-shgo','data-shpilot','data-shnow','data-shrebbe'].find(x=>active.hasAttribute(x));
+  const key=attr&&active.getAttribute(attr), region=attr&&active.closest('.sh-world-primary,.sh-world-utilities,.sh-world-directory,.sh-day'), cls=region&&region.className.split(' ')[0];
+  const summary=ui.contains(active)&&active.tagName==='SUMMARY'&&sels.find(x=>active.parentNode.matches(x)), top=el.scrollTop;
+  sig=html; ui.innerHTML=html; opened.forEach(x=>{const d=ui.querySelector(x); if(d) d.open=true;});
+  const root=cls&&ui.querySelector('.'+cls)||ui, match=summary?ui.querySelector(summary+' summary'):attr&&[...root.querySelectorAll('['+attr+']')].find(x=>x.getAttribute(attr)===key);
+  if(match) match.focus({preventScroll:true}); el.scrollTop=top; } dayAsk(); };
+/* ONE START: the home's Start (and a picked lesson) opens that lesson at once, through the shell's one way into a lesson */
+document.addEventListener('click',e=>{ const t=e.target&&e.target.closest; if(!t) return; const b=e.target.closest('#sh-home [data-shnow]'); if(b){ e.preventDefault(); SHK.openLesson(b.getAttribute('data-shnow')); return; }
+ const pilot=e.target.closest('#sh-home [data-shpilot]');
+ if(pilot&&worldOn()&&!locked()&&want()&&SHK.shown('map')){ e.preventDefault();
+  if(pilot.dataset.shpilot==='practice'&&typeof SHK.trail==='function'){ SHK.trail('','tree'); return; }
+  if(pilot.dataset.shpilot==='lessons'){
+   /* Use the actual registered Learn screen and its canonical My lessons control, including no-map fallback. */
+   if(SHK.go('map')){ const lessons=document.querySelector('#shk-map [data-shw="lessons"]'); if(lessons&&!lessons.disabled) lessons.click(); } return;
+  }
+ }
+ if(e.target.closest('#sh-home [data-shrebbe]')){ e.preventDefault(); try{ if(typeof SND!=='undefined'&&SND.tap) SND.tap(); }catch(x){} if(SHK.openRebbe) SHK.openRebbe(); } });
+/* his list, his rebbe's desk and the school goal: asked once when the home first shows, then every few minutes while it is open */
+let dayAt=0; function dayAsk(){ if(!SHK.refreshDay||Date.now()-dayAt<180000) return; dayAt=Date.now(); SHK.refreshDay().catch(()=>{}); }
 try{ window.SH_SYNC(); }catch(e){}
 })();
 </script>

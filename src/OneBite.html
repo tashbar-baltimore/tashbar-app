@@ -265,7 +265,7 @@ function vDone(){ const r=A.res, ob=OB.res||{}, b=ob.bite||{}, ok=r.outcome==='m
   else if(r.outcome==='retry'){ icon='💪'; title='Almost there!'; line=r.right+' of 3 on your own. A short practice round, then try the last 3 again.'; btn='<button type="button" class="'+GOC()+'" data-act="retry">Practice round</button>'; }
   else if(r.outcome==='checkin'){ icon='🤝'; title='Let\'s team up'; line='This one is tricky. Your rebbe or teacher will sit with you on it. Pick another bite for now.'; btn='<button type="button" class="'+GOC()+'" data-act="tohub">Back to my map</button>'; }
   else { icon='👍'; title='Good practice'; line='Practice keeps it strong.'; btn='<button type="button" class="'+GOC()+'" data-act="tohub">Back to my map</button>'; }
-  const qz=ok&&(b.quiet===true||b.solemn===true), sol=ok&&b.solemn===true; if(qz){ icon=b.pic||'🕯️'; title='Lesson complete'; }   /* quiet mode: a calm end, no LEVEL CLEAR!, no stars, no party */
+  const qz=ok&&(b.quiet===true||b.solemn===true), sol=ok&&b.solemn===true; if(qz){ icon=b.pic||'🕯️'; title='Lesson complete'; btn=btn.replace('>Next level</button>','>Next lesson</button>'); }   /* quiet mode: a calm end, no LEVEL CLEAR!, no stars, no party, no "Next level" (a game word) */
   const party=ok&&b.band==='K1'&&!qz?'<div class="ob-party" aria-hidden="true">'+['⭐','🎉','🌟','✨','🎈','⭐','🌟','🎉'].map((x,i)=>'<i style="--i:'+i+'">'+x+'</i>').join('')+'</div>':'';
   const stars=ok&&r.stars&&!qz?'<div class="ob-stars" aria-label="'+r.stars+' stars">'+'⭐'.repeat(r.stars)+'</div>':'';
   if(ok&&b.nf&&b.done) line=K(b.done);
@@ -335,32 +335,38 @@ setInterval(()=>{ try{ if(A.st) calmHooks(); }catch(e){} },1500);
    lesson, and checks the box against every block of the lesson and every word, picture and button on the screen. No empty spot (a narrow
    phone, a full screen): nothing shows and the sound still plays. The pieces stay inside the box (the animation scales, it never travels).
    Not in a quiet lesson, and not with his effects off. tests/lib/effects.js and tests/lib/calmcoins.js check it at 1366 x 768 and 390 x 844. */
-const PERCH_NO='#app .ob-main > *, #app .ob-foot, #app .qcard, #app .opts, #app .play .fb, .lf-card, #app button, #app input, #app textarea, #app img, #app svg, #app canvas, #app .ob-dots, #app .ob-stepname, #tlms, #tlmenu, .tl-back, .tl-out, #ohsky, .stpop:not(.stperch)';
+const PERCH_NO='#app .ob-main > *, #app .ob-foot, #app .qcard, #app .opts, #app .play .fb, .lf-card, #app button, #app input, #app textarea, #app img, #app svg, #app canvas, #app .ob-dots, #app .ob-stepname, #tlms, .tl-back, #ohsky, .stpop:not(.stperch)';
 function perchBoxes(){ const out=[], seen=new Set(), push=el=>{ if(seen.has(el)||!el.isConnected) return; seen.add(el); const cs=getComputedStyle(el); if(cs.visibility==='hidden'||cs.display==='none'||+cs.opacity<.05) return;
     const r=el.getBoundingClientRect(); if(r.width>1&&r.height>1) out.push(r); };
   document.querySelectorAll(PERCH_NO).forEach(push);
   const tw=document.createTreeWalker(document.getElementById('app')||document.body,NodeFilter.SHOW_TEXT); let n, k=0;   /* every word on the screen */
-  while((n=tw.nextNode())&&k++<6000){ if(!/\S/.test(n.nodeValue)) continue; const el=n.parentElement; if(!el) continue; const rg=document.createRange(); rg.selectNodeContents(n); const r=rg.getBoundingClientRect(); if(r.width>1&&r.height>1) out.push(r); }
+  while((n=tw.nextNode())&&k++<6000){ if(!/\S/.test(n.nodeValue)) continue; const el=n.parentElement; if(!el||el.closest('.stperch')) continue; const rg=document.createRange(); rg.selectNodeContents(n); const r=rg.getBoundingClientRect(); if(r.width>1&&r.height>1) out.push(r); }
   return out; }
 function perchSpot(sz){ try{ const W=document.documentElement.clientWidth, H=innerHeight, pad=6, B=perchBoxes(), free=(x,y)=>!B.some(r=>x<r.right+pad&&r.left-pad<x+sz&&y<r.bottom+pad&&r.top-pad<y+sz);
     const hd=document.querySelector('#app .ob-head, #app .phero'), hb=hd?Math.min(H,hd.getBoundingClientRect().bottom):0;
-    for(let y=8;y+sz<=hb;y+=4) for(let x=W-sz-8;x>=8;x-=6) if(free(x,y)) return {x,y};   /* the top bar first, from the right; only where the whole box fits INSIDE the bar (a box that hangs below it lands on the lesson as soon as the lesson scrolls under the bar) */
+    for(let y=8;y+sz<=hb;y+=4) for(let x=W-sz-8;x>=8;x-=6) if(free(x,y)) return {x,y,bar:hd};   /* the top bar first, from the right; only where the whole box fits INSIDE the bar (a box that hangs below it lands on the lesson as soon as the lesson scrolls under the bar) */
     for(let y=hb+8;y+sz<=H-8;y+=8){ for(let x=8;x+sz<=W-8;x+=8) if(free(x,y)) return {x,y}; }   /* then the empty sides and corners */
   }catch(e){} return null; }
-function perchGuard(els){ const t0=Date.now(), pad=2; const tick=()=>{ els=els.filter(e=>e.isConnected); if(!els.length||Date.now()-t0>2500) return;   /* the screen moved under it (a scroll, the next screen): it goes at once */
+function perchGuard(els){ const t0=Date.now(), pad=2;
+  const gone=()=>{ els.forEach(e=>e.remove()); removeEventListener('scroll',gone,true); }; addEventListener('scroll',gone,true); setTimeout(()=>removeEventListener('scroll',gone,true),2600);   /* a scroll moves the lesson under it: it goes at once, not on the next check (tests/lib/calmcoins.js caught it in between) */
+  const tick=()=>{ els=els.filter(e=>e.isConnected); if(!els.length||Date.now()-t0>2500) return;   /* the screen moved under it (a scroll, the next screen): it goes at once */
     let B=null; try{ B=perchBoxes(); }catch(e){ B=[]; } if(!tlCalm()||els.some(e=>{ const r=e.getBoundingClientRect(); return B.some(b=>r.left<b.right+pad&&b.left-pad<r.right&&r.top<b.bottom+pad&&b.top-pad<r.bottom); })){ els.forEach(e=>e.remove()); return; }
     setTimeout(tick,30); }; setTimeout(tick,30); }
+/* a spot in the top bar: the piece goes INSIDE the bar and moves with it, so when the page scrolls (the bar scrolls away or sticks) it never
+   sits over the lesson for even a moment (a fixed piece stayed put while the lesson slid under it; 'Coins off the lesson' caught it) */
+function perchPut(e,at,css){ const h=at.bar&&at.bar.isConnected&&getComputedStyle(at.bar).position!=='static'?at.bar:null, b=h?h.getBoundingClientRect():null;
+  const dx=b?b.left+h.clientLeft:0, dy=b?b.top+h.clientTop:0, m=/left:([-\d.]+)px;top:([-\d.]+)px;/.exec(css);
+  e.style.cssText=(m?css.replace(m[0],'left:'+(+m[1]-dx)+'px;top:'+(+m[2]-dy)+'px;'):css)+(h?';position:absolute;z-index:6':'');
+  (h||document.body).appendChild(e); }
 function perchOk(){ try{ return tlCalm()&&!tlQuiet()&&!fxUserOff()&&!(typeof RM!=='undefined'&&RM); }catch(e){ return false; } }
 function perchPet(emoji){ if(!perchOk()) return null; const sz=innerWidth<600?44:56, at=perchSpot(sz+8); if(!at) return null;
   const e=document.createElement('i'); e.className='stpop stperch'; e.textContent=emoji; e.setAttribute('aria-hidden','true');
-  e.style.cssText='left:'+(at.x+4)+'px;top:'+(at.y+4)+'px;width:'+sz+'px;height:'+sz+'px;font-size:'+Math.round(sz*.78)+'px;line-height:'+sz+'px;text-align:center;font-style:normal';
-  document.body.appendChild(e); e.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1.12) rotate(-8deg)',opacity:1,offset:.35},{transform:'scale(1)',opacity:1,offset:.8},{transform:'scale(.9)',opacity:0}],{duration:1400,easing:'ease-out'}).onfinish=()=>e.remove();
+  perchPut(e,at,'left:'+(at.x+4)+'px;top:'+(at.y+4)+'px;width:'+sz+'px;height:'+sz+'px;font-size:'+Math.round(sz*.78)+'px;line-height:'+sz+'px;text-align:center;font-style:normal'); e.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1.12) rotate(-8deg)',opacity:1,offset:.35},{transform:'scale(1)',opacity:1,offset:.8},{transform:'scale(.9)',opacity:0}],{duration:1400,easing:'ease-out'}).onfinish=()=>e.remove();
   perchGuard([e]); return e; }
 function perchBurst(cols){ if(!perchOk()) return null; const sz=innerWidth<600?56:72, at=perchSpot(sz); if(!at) return null; cols=(cols&&cols.length)?cols:['#F43F5E','#FDE047','#38BDF8','#A3E635','#F472B6'];
   const cx=at.x+sz/2, cy=at.y+sz/2, R=sz/2-6, all=[];
   for(let k=0;k<12;k++){ const d=document.createElement('i'), a=k/12*Math.PI*2; d.className='stpop stperch'; d.setAttribute('aria-hidden','true');
-    d.style.cssText='left:'+(cx-3)+'px;top:'+(cy-3)+'px;width:6px;height:6px;border-radius:50%;font-size:0;background:#fff;box-shadow:0 0 5px 2px '+cols[k%cols.length];
-    document.body.appendChild(d); all.push(d);
+    perchPut(d,at,'left:'+(cx-3)+'px;top:'+(cy-3)+'px;width:6px;height:6px;border-radius:50%;font-size:0;background:#fff;box-shadow:0 0 5px 2px '+cols[k%cols.length]); all.push(d);
     d.animate([{transform:'translate(0,0) scale(1.2)',opacity:1},{transform:'translate('+(Math.cos(a)*R).toFixed(1)+'px,'+(Math.sin(a)*R).toFixed(1)+'px) scale(.3)',opacity:0}],{duration:700+(k%3)*120,delay:(k%3)*90,easing:'ease-out',fill:'both'}).onfinish=()=>d.remove(); }
   perchGuard(all); return all; }
 window.tlPerch={spot:perchSpot,pet:perchPet,burst:perchBurst,boxes:perchBoxes};
@@ -397,7 +403,7 @@ function quietSync(){ solemnSync(); const q=tlQuiet(); if(q===QZ.on) return; QZ.
 OB.quietSync=quietSync; setInterval(()=>{ try{ quietSync(); }catch(e){} },250);
 
 /* ---------- SOLEMN (HoS 2026-12-01: "The Holocaust lesson should move everything off the screen and should go into like a darker mode, and a quiet mode") ----------
-   A lesson turns it on with solemn:true in its ONE_BITE entry (today only SS.JHIST.L08.04, the Holocaust; the Crusades lesson stays quiet only).
+   A lesson turns it on with solemn:true in its ONE_BITE entry (today the two Holocaust lessons, SS.JHIST.L08.04 in Grade 7 and SS.JHIST.L09.01 in Grade 8; the Crusades lesson stays quiet only).
    A solemn lesson is a quiet lesson (everything above) AND, while it or its Done screen is on the screen:
    1. A calm dark look: a dark slate page, soft light words, muted colors. The buttons keep the button kit and change color only through its
       one theme hook (body.tlk-dark, src/UiKit.html). Everything else in the lesson (panels, cards, tiles, the check questions) is darkened by
@@ -415,7 +421,17 @@ const SL_CSS='html body.tl-solemn,html body.tl-solemn.ob-on,html body.tl-solemn.
   'body.tl-solemn #tlms,body.tl-solemn .obm-chip,body.tl-solemn .tlms-slot,body.tl-solemn .ob-earn,body.tl-solemn .obm-coin,body.tl-solemn .ob-party,body.tl-solemn .ob-stars{ display:none !important; }'+
   'body.tl-solemn .ob-dots::before{ background:#3A4252; } body.tl-solemn .ob-find::before{ background:#3A4252; color:#E5E7EB; }'+
   'body.tl-solemn .ob-dots li.done i{ background:#5E9C80 !important; box-shadow:0 0 0 1px #5E9C80 !important; } body.tl-solemn .ob-dots li.now i{ background:#B9845F !important; box-shadow:0 0 0 3px rgba(185,132,95,.3) !important; }'+
-  'body.tl-solemn #app *{ transition:none !important; -webkit-text-fill-color:currentcolor !important; }';
+  'body.tl-solemn #app *{ transition:none !important; -webkit-text-fill-color:currentcolor !important; }'+
+  /* Show me, calm too (independent review 2026-12-01): no gold band, no orange-teal stripe, no rainbow of answer letters and edges */
+  'body.tl-solemn .ob-steps .rp{ max-width:220px; margin:8px auto 0; }'+   /* a picture in a Watch me step stays small, so the step's own words stay on the screen */
+  'body.tl-solemn .ob-qtag{ background:#1F2530 !important; color:#CBD5E1 !important; border-color:#3A4252 !important; box-shadow:none !important; }'+
+  'body.tl-solemn .qcard::before,body.tl-solemn .qcard::after{ background:#3A4252 !important; background-image:none !important; }'+
+  'html body.tl-solemn .qcard .opts .opt{ border-color:#3A4252 !important; box-shadow:0 4px 0 #2A303B !important; }'+
+  'html body.tl-solemn .opt .k{ background:#3A4252 !important; color:#E5E7EB !important; box-shadow:none !important; }'+
+  /* a phone: the whole question and its three answers fit on the screen */
+  'html body.tl-solemn .qcard .opts .opt{ min-height:54px !important; padding:10px 14px !important; font-size:19px !important; } html body.tl-solemn .opt .k{ width:36px !important; height:36px !important; font-size:18px !important; }'+
+  '@media (max-width:560px){ body.tl-solemn .qcard .tlpic{ max-height:72px !important; } body.tl-solemn .qcard .tlpic svg,body.tl-solemn .qcard .tlpic img{ max-height:72px !important; width:auto !important; }'+
+  ' body.tl-solemn .obk-order .cka-oslot{ min-height:46px !important; } body.tl-solemn .obk-order .cka-card{ flex:1 1 40% !important; max-width:calc(50% - 6px) !important; } }';   /* the timeline: its cards two to a row, above the Check bar */
 function slRGB(t){ const m=/rgba?\(([^)]+)\)/.exec(t||''); if(!m) return null; const v=m[1].split(/[\s,\/]+/).filter(Boolean).map(Number); return {r:v[0],g:v[1],b:v[2],a:v.length>3?v[3]:1}; }
 function slHSL(c){ const r=c.r/255,g=c.g/255,b=c.b/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2; let h=0,s=0;
   if(mx!==mn){ const d=mx-mn; s=l>.5?d/(2-mx-mn):d/(mx+mn); h=(mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4)*60; } return [h,s,l]; }
@@ -497,7 +513,7 @@ function dress(p){ const app=document.getElementById('app'), play=app&&app.query
   [...app.children].forEach(ch=>{ if(ch!==play&&!ch.classList.contains('overlay')&&!ch.querySelector('.overlay')) ch.remove(); });
   const d=curDot(p), it=p.items[p.i]||{};
   const old=play.querySelector('.ob-head'); if(old) old.remove();
-  const nf=p.ob.bite.nf, tag=(nf?{2:'🎮 TRY IT',3:'⭐ SHOW ME'}:{0:'READY CHECK',2:'🤝 DO IT WITH ME',3:'✋ YOUR TURN',4:'⭐ SHOW ME'})[d]||'', showMe=nf?d===3:d===4;
+  const nf=p.ob.bite.nf, tag=((nf?{2:'🎮 TRY IT',3:'⭐ SHOW ME'}:{0:'READY CHECK',2:'🤝 DO IT WITH ME',3:'✋ YOUR TURN',4:'⭐ SHOW ME'})[d]||'').replace(/^[^A-Z]+/,tlSolemn()?'':'$&'), showMe=nf?d===3:d===4;
   play.insertAdjacentHTML('afterbegin',head(d,p.ob.bite.title,strip(it.q))+'<div class="ob-tag ob-qtag">'+tag+(showMe?' · one try each':'')+'</div>');
   play.classList.add('ob-play','ob-'+p.ob.bite.band);
   try{ bookTurn(p,'q:'+p.i,d,play.querySelector('.stage')); }catch(e){}
@@ -842,7 +858,7 @@ body.ob-on .wrap{ max-width:760px; margin:0 auto; padding:0 !important; backgrou
 .ob-K1{ --fs:26px; --tap:76px; } .ob-B23{ --fs:22px; --tap:64px; } .ob-E45{ --fs:20px; --tap:58px; } .ob-M68{ --fs:18px; --tap:54px; --acc:#3B6FD8; }
 .ob-head{ position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:8px; padding:10px 12px; background:rgba(246,243,236,.96); border-bottom:1px solid var(--line,#E4DED2); }
 .ob-x.tlk,.ob-say.tlk,.ob-aa.tlk,.ob-fx.tlk{ flex:none; } .ob-fx.tlk svg{ display:block; }
-body.ob-on > i.stpop.stperch{ display:block !important; } .ob-aa.tlk{ font-family:Verdana,Tahoma,sans-serif; font-size:17px; font-weight:800; }
+body.ob-on > i.stpop.stperch,html body.ob-on #app .ob-head > i.stpop.stperch{ display:block !important; } #app .ob-head > i.stpop.stperch{ pointer-events:none; } .ob-aa.tlk{ font-family:Verdana,Tahoma,sans-serif; font-size:17px; font-weight:800; }
 .ob-x:not(.tlk),.ob-say:not(.tlk),.ob-aa:not(.tlk){ flex:none; width:48px; height:48px; border-radius:50%; border:2px solid var(--line,#E4DED2); background:#fff; font-size:20px; color:#1F2A44; cursor:pointer; font-weight:800; }
 .ob-aa{ font-family:Verdana,Tahoma,sans-serif; font-size:17px; }
 .ob-mid{ flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; gap:4px; } .ob-stepname{ font-size:13px; font-weight:900; color:#5B6478; letter-spacing:.04em; }

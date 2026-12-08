@@ -1,7 +1,7 @@
 <script>
 /* CHUMASH & TIMELINE LAB (its own curriculum, kept apart from the map, the lessons and the money).
    Adapted for the boys from the Chumash Learning Lab and the Timeline Lab (Hebrew and English), 2026-11-26.
-   What a boy gets (grade 3 and up, and TEST- boys): one door on his home, "Chumash & Timeline Lab". Inside, six labs:
+   What a boy gets (grade 3 and up, and TEST- boys): one door, "Chumash & Timeline Lab" in the Workshop of the Golden City. Inside, six labs:
      Shorashim, Milim, Prefixes & Suffixes, Stop Signs (trop), Pasuk Workshop, and the Timeline (English or Hebrew).
    Every unit opens with its lesson, then hands-on practice, a game and a quiz. Every question has a "How to do it" box.
    Taken out on purpose: the old sign-in, the teacher codes and teacher view, gems, points, levels, the shop, stickers and chests.
@@ -28,7 +28,6 @@
  function me(){ try{ if(typeof A!=='undefined'&&A&&A.st) return {id:String(A.st.id||''),name:String(A.st.name||'')}; }catch(e){} return {id:'',name:''}; }
  function grade(){ try{ const M=window.TL_MAP||(typeof TL_MAP!=='undefined'?TL_MAP:null); if(M&&M.grade!=null&&M.grade!=='') return Number(M.grade); }catch(e){} return null; }
  const young=()=>{const g=grade();return T()?T().young(g):false;};
- function eligible(){ const live=window.CLAB_LIVE; if(live==='off') return false; const id=me().id; if(!id) return false; if(/^TEST/.test(id)) return true; if(live==='test') return false; const g=grade(); return g!=null&&!isNaN(g)&&g>=3; }
 
  /* ---------------- progress (on this Chromebook, for this boy) ---------------- */
  let P=null;
@@ -43,12 +42,8 @@
  function css(){ if(document.getElementById('clab-css')) return;
   try{ if(!document.getElementById('clab-font')){ const l=document.createElement('link'); l.id='clab-font'; l.rel='stylesheet'; l.href='https:'+'/'+'/fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@500;700&family=Frank+Ruhl+Libre:wght@500;700&display=swap'; document.head.appendChild(l); } }catch(e){}   /* Hebrew with nikud and trop (same way as ChumashPage.html) */
   const s=document.createElement('style'); s.id='clab-css'; s.textContent=`
-#clab{position:fixed;inset:0;z-index:900;background:#F6F4FF;color:#1E1B4B;font-family:'Nunito',system-ui,sans-serif;display:flex;flex-direction:column}
+#clab{position:relative;flex:1 1 auto;min-height:0;color:#1E1B4B;font-family:'Nunito',system-ui,sans-serif;display:flex;flex-direction:column}
 #clab *{box-sizing:border-box}
-#clab .clab-top{position:relative;display:flex;align-items:center;gap:10px;min-height:68px;padding:12px 16px;background:#fff;border-bottom:1.5px solid #E6E1FA}
-#clab .clab-top .tlk-at-tl{position:static}
-#clab .clab-top h1{flex:1;min-width:0;margin:0;font:800 20px/1.2 'Fredoka','Nunito',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#clab .clab-top h1 small{display:block;font:700 13px 'Nunito',sans-serif;color:#4B4778}
 #clab .clab-body{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:18px 16px 60px}
 #clab .clab-wrap{max-width:900px;margin:0 auto;display:grid;gap:16px}
 #clab .clab-card{background:#fff;border:1.5px solid #E6E1FA;border-radius:20px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0}
@@ -178,27 +173,22 @@
 #clab .dir-rtl{direction:rtl;text-align:right}
 #clab .clab-modal{position:fixed;inset:0;z-index:950;background:rgba(20,10,35,.5);display:grid;place-items:center;padding:16px}
 #clab .clab-modal .clab-card{max-width:420px;width:100%;position:relative}
-#clab-door{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:60;flex-direction:row!important;align-items:center!important;gap:10px;padding:10px 18px 10px 12px!important;min-height:56px;border-radius:18px!important;font-weight:800;font-size:17px;max-width:calc(100% - 32px)}
-#clab-door .i{font-size:28px;line-height:1}
-@media (max-width:560px){#clab .clab-opts{grid-template-columns:1fr}#clab .mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}#clab .clab-card{padding:14px}#clab .clab-top h1{font-size:17px}}
+@media (max-width:560px){#clab .clab-opts{grid-template-columns:1fr}#clab .mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}#clab .clab-card{padding:14px}}
 @media (prefers-reduced-motion:reduce){#clab *{transition:none!important}}
 `; document.head.appendChild(s); }
 
- /* ---------------- the frame: top bar (out buttons on the left) and a body ---------------- */
- let root=null, NAV=null;
- function frame(title,sub,nav,body,right){
-  /* nav: 'hub' = the house only (closes the lab); 'page' = Back + house; 'run' = the lesson X (asks first) */
-  NAV=nav; const y=young(); const Q=T();
-  const left=nav==='run'?Q.x('data-c="quit"','',T().WORDS.leaveLesson):nav==='page'?Q.back('data-c="back"','',y)+Q.home('data-c="close"','',y):Q.home('data-c="close"','',y);
-  root.innerHTML=`<div class="clab-top">${left}<h1 dir="auto">${E(title)}${sub?`<small>${sub}</small>`:''}</h1>${right||''}</div><div class="clab-body"><div class="clab-wrap">${body}</div></div>`;
+ /* ---------------- the frame: the shell's top (one-door cleanup, 2026-12-03) and a body ----------------
+    The house, Back, the plaque, the clock and his money come from SHK.host (ShCity.html, place 'chumashlab'). The Lab names the page and
+    says what Back does. nav: 'hub' = Back leaves the Lab; 'page' = Back goes one step back; 'run' = Back asks first (the lesson's own question). */
+ let root=null, NAV=null, HOST=null;
+ const plain=h=>{ const d=document.createElement('div'); d.innerHTML=String(h||''); return (d.textContent||'').trim(); };
+ function frame(title,sub,nav,body){
+  NAV=nav; if(HOST){ HOST.title(title,plain(sub)); HOST.back(nav==='run'?()=>{ snd('tap'); askLeave(); }:nav==='page'?()=>{ snd('tap'); (BACK||hub)(); }:null); }
+  root.innerHTML=`<div class="clab-body"><div class="clab-wrap">${body}</div></div>`;
   root.querySelector('.clab-body').scrollTop=0;
  }
  const bodyEl=()=>root.querySelector('.clab-wrap');
  let BACK=null, QUIT=null;
- function onTop(e){ const b=e.target.closest('[data-c]'); if(!b||!root.contains(b)) return; const c=b.dataset.c;
-  if(c==='close'){ snd('tap'); X.close(); }
-  else if(c==='back'){ snd('tap'); (BACK||hub)(); }
-  else if(c==='quit'){ snd('tap'); askLeave(); } }
  function askLeave(){ const m=document.createElement('div'); m.className='clab-modal'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true');
   m.innerHTML=`<div class="clab-card">${T().ask({title:T().WORDS.leaveLesson,text:'What you finished stays done.',yes:T().WORDS.keepLearning,yesAttrs:'data-m="stay"',no:T().WORDS.leave,noAttrs:'data-m="leave"'})}</div>`;
   root.appendChild(m); m.addEventListener('click',e=>{ const b=e.target.closest('[data-m]'); if(e.target===m||(b&&b.dataset.m==='stay')){ m.remove(); return; } if(b&&b.dataset.m==='leave'){ m.remove(); clearTimers(); (QUIT||BACK||hub)(); } }); }
@@ -901,25 +891,20 @@
     G.next++; G.row=0; b.remove(); B.querySelectorAll('.glow').forEach(o=>o.classList.remove('glow')); snd('right');
     B.querySelector('.track .slot').insertAdjacentHTML('beforebegin',`<div class="tcard">${imgHTML(it.pic,nameOf(it.key),'')}<div class="tn">${nm(it.key)}</div><div class="ty">${E(it.year)}</div></div>`);
     const tr=B.querySelector('.track'); tr.scrollLeft=HEB()?-tr.scrollWidth:tr.scrollWidth; st(); gfb(L2(pick(['Yes!','Right!','Great!','Keep going!']),pick(['כֵּן!','נָכוֹן!','יָפֶה!','הָלְאָה!'])),true);
-    if(G.next===G.items.length){ G.done=true; clearInterval(G.iv); const secs=Math.round((Date.now()-G.t0)/1000), best=P.tl.best[k], isBest=!best||secs<best; if(isBest){ P.tl.best[k]=secs; save(); } snd('win');
+    if(G.next===G.items.length){ G.done=true; clearInterval(G.iv); const secs=Math.round((Date.now()-G.t0)/1000), best=P.tl.best[k], isBest=!best||secs<best; if(isBest){ P.tl.best[k]=secs; save(); } snd('win'); if(isBest&&best) setTimeout(()=>{ try{ if(window.TLK&&TLK.sfx) TLK.sfx('best'); }catch(e){} },900);
      B.querySelector('.track .slot').remove(); gfb('',true);
      B.querySelector('.gpool').outerHTML=`<div class="clab-fb good"><b style="font-size:20px">${E(u('gdone'))}</b><span>⏱ ${mmss(secs)} · ✗ ${G.miss} · ${G.hints} ${L2('hints','רְמָזִים')}${isBest?' · '+L2('New best time!','שִׂיא חָדָשׁ!'):''}</span></div><div class="clab-row clab-center">${T().main(u('again'),'data-a="ga"')}${T().quiet(L2('Pick a level','בְּחַר רָמָה'),'data-a="gh2"')}</div>`;
      B.querySelector('[data-a=ga]').onclick=()=>tlGame(k); B.querySelector('[data-a=gh2]').onclick=tlHome; } }
    else { G.miss++; G.row++; st(); snd('wrong'); b.classList.add('wrong'); later(()=>b.classList.remove('wrong'),400); gfb(u('gwrong'),false); if(G.row>=3){ glow(); gfb(u('gglow'),false); } } }); }
  for(const Lv of Object.values(LEVELS)) Lv.build=()=>buildFrom(Lv);
 
- /* ================= open / close, and the door on the home ================= */
- X.openLab=function(where){ if(!D()){ return; } css(); load(); groups();
-  if(!root){ root=document.createElement('div'); root.id='clab'; root.setAttribute('role','dialog'); root.setAttribute('aria-modal','true'); root.setAttribute('aria-label','Chumash and Timeline Lab'); root.addEventListener('click',onTop); }
-  document.body.appendChild(root); X.open=true; document.body.classList.add('clab-open'); door();
+ /* ================= open / close (the one door: the Workshop in the Golden City, ShCity.html place 'chumashlab') =================
+    mount(h, where): the Lab inside a shell host page (h = SHK.host(...)); the host's onClose calls X.close(). The floating door on the old home is deleted. */
+ X.mount=function(h,where){ if(!D()||!h) return; css(); load(); groups(); HOST=h;
+  if(!root){ root=document.createElement('div'); root.id='clab'; }
+  h.body.appendChild(root); X.open=true;
   if(where==='tl') tlHome(); else if(where==='ps') psLab(); else if(where==='tr') trLab(); else if(where==='pw') pwLab(); else if(where==='sh'||where==='ml') listLab(where); else hub(); };
- X.close=function(){ clearTimers(); if(root&&root.parentNode) root.parentNode.removeChild(root); X.open=false; document.body.classList.remove('clab-open'); door(); };
+ X.close=function(){ clearTimers(); if(root&&root.parentNode) root.parentNode.removeChild(root); X.open=false; HOST=null; };
  X.hub=()=>hub(); X.tlHome=()=>tlHome(); X.prog=()=>P; X.save=()=>save(); X.LEVELS=LEVELS; X.CARDS=CARDS; X.PICS=PICS; X.trQ=trQ; X.breakQ=breakQ; X.listQ=listQ; X.psQ=psQ; X.groups=()=>{ groups(); return {SHG,MLG}; };
- function door(){ try{ const on=!X.open&&!!D()&&typeof A!=='undefined'&&A&&A.view==='hub'&&document.body.classList.contains('gm-on')&&typeof GM!=='undefined'&&GM&&GM.tab==='home'&&eligible();
-   let d=document.getElementById('clab-door');
-   if(on&&!d&&T()){ css(); d=document.createElement('button'); d.type='button'; d.id='clab-door'; d.className='tlk tlk-tile'; d.setAttribute('aria-label','Open the Chumash and Timeline Lab'); d.innerHTML='<span class="i" aria-hidden="true">📜</span><span>Chumash & Timeline Lab</span>'; d.addEventListener('click',()=>{ snd('tap'); X.openLab(); }); document.body.appendChild(d); }
-   else if(!on&&d) d.remove(); }catch(e){} }
- X.door=door;
- setInterval(door,800);
 })();
 </script>

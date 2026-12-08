@@ -52,7 +52,7 @@ function cnStaffAll_() {
       role: String(r[5] || 'teacher').toLowerCase(), am: String(r[6] || ''), pm: String(r[7] || '') };
   }).filter(function (s) { return s.id; });
 }
-/* Used by msSignInCode / msSignIn so a staff session knows WHO signed in. */
+/* Used by msSignInCode so a staff session knows WHO signed in. */
 function cnStaffInfo_(code) {
   code = String(code || '');
   var s = cnStaffAll_().filter(function (x) { return x.active && msHash_(x.salt, code) === x.hash; })[0];

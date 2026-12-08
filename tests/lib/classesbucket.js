@@ -33,7 +33,7 @@ module.exports = function () {
   const kid = {}; boys.forEach(b => { kid[b[0]] = sign(b[2]); });
   if (!chk(Object.values(kid).every(Boolean), 'made-up boys could not sign in')) return { fails, oks };
   const mine = sid => call('tmMine', kid[sid].token);
-  const built = JSON.parse(vm.runInContext('JSON.stringify(plBuilt_().slice(0,6))', rt.ctx));
+  const built = JSON.parse(vm.runInContext('JSON.stringify((function(){ var G={}; Object.keys(GC_GAMES).forEach(function(k){ Object.keys(GC_GAMES[k].masters||{}).forEach(function(id){ G[id]=1; }); }); return plBuilt_().filter(function(id){ return !G[id]; }).slice(0,6); })())', rt.ctx));   /* lessons no game keeps strong (a game's own skills are reviewed in the game, checked below) */
   if (!chk(built.length >= 3, 'needs built lessons')) return { fails, oks };
 
   /* classes: Teacher One has class A (boys 01, 02, REAL, 04) = Teacher Time 1; Teacher Two has class B (boy 01) = Teacher Time 2 */
@@ -221,15 +221,21 @@ module.exports = function () {
   call('ycSaveSettings', 'yc-head', { auto: true });
   r = mine('TEST-YC04');
   const keysOf = a => (a || []).map(x => x.k);
-  chk(r && r.yc && r.yc.k === 'IS' && r.bucket && r.bucket.auto && r.bucket.core.length >= 1 && keysOf(r.bucket.core).every(k => ['MATH', 'READ', 'LANG', 'REVIEW'].indexOf(k) >= 0)
+  chk(r && r.yc && r.yc.k === 'IS' && r.bucket && r.bucket.auto && r.bucket.core.length >= 1 && keysOf(r.bucket.core).every(k => ['MATH', 'GAME', 'READ', 'LANG', 'REVIEW'].indexOf(k) >= 0)
     && keysOf(r.bucket.addons).every(k => ['SCI', 'SOC', 'COMP'].indexOf(k) >= 0), 'autopilot: a boy with no list gets the standard list (got ' + JSON.stringify(r && r.bucket).slice(0, 300) + ')');
-  chk(r && r.bucket.core.every(x => x.t === 'subj' && x.skill && x.name), 'each standard line opens his next lesson in that subject');
+  chk(r && r.bucket.core.every(x => (x.t === 'subj' || (x.t === 'game' && /^GAME\./.test(x.skill))) && x.skill && x.name), 'each standard line opens his next lesson in that subject, or his practice game (HoS 2026-12-02)');
+  chk(r && r.bucket.core.some(x => x.t === 'game' && x.skill === 'GAME.sky' && !x.done), 'the standard list has the math facts game, The Sky Bridges, until he has built every bridge (HoS 2026-12-02)');
   chk(!keysOf(r && r.bucket.core).concat(keysOf(r && r.bucket.addons)).some(k => /^K:|ELEC|VOC/.test(k)), 'the standard list never holds Kodesh, Electives or Trades');
   chk(!keysOf(r && r.bucket.core).includes('REVIEW'), 'no review line when nothing is due');
   const day = Math.floor(Date.UTC(2026, 10, 30) / 864e5), row = bk.tabs.MS_State.rows.find(x => x[0] === 'TEST-YC04');
-  row[1] = JSON.stringify({ id: 'TEST-YC04', skills: {}, mr: { [built[0]]: [1, day - 1, ''], [built[1]]: [0, day, ''], [built[2]]: [2, day + 5, ''] } });
+  const free = JSON.parse(vm.runInContext('JSON.stringify(plBuilt_().filter(function (id) { return !Object.keys(GC_GAMES).some(function (k) { return (GC_GAMES[k].masters || {})[id]; }); }).slice(0, 3))', rt.ctx));   /* lessons no game keeps strong (a game's own skills are reviewed in the game) */
+  row[1] = JSON.stringify({ id: 'TEST-YC04', skills: {}, mr: { [free[0]]: [1, day - 1, ''], [free[1]]: [0, day, ''], [free[2]]: [2, day + 5, ''] } });
   r = mine('TEST-YC04'); const rv = r && r.bucket.core.find(x => x.t === 'review');
   chk(rv && rv.skill === 'MR.REVIEW' && /^2 old lessons/.test(rv.lesson) && r.skills.indexOf('MR.REVIEW') >= 0, 'two old lessons due: a Quick review line (got ' + JSON.stringify(rv) + ')');
+  /* the game is the practice (master prompt 1.4): an old lesson a game keeps strong (The Sky Bridges masters MATH.OPS.L04.04) is reviewed in the game, not counted here */
+  { const m = JSON.parse(row[1]); m.mr['MATH.OPS.L04.04'] = [1, day - 2, '']; row[1] = JSON.stringify(m);
+    const rv2 = (mine('TEST-YC04') || { bucket: { core: [] } }).bucket.core.find(x => x.t === 'review');
+    chk(rv2 && /^2 old lessons/.test(rv2.lesson), 'a due lesson The Sky Bridges keeps strong is not counted in the Quick review line (got ' + JSON.stringify(rv2) + ')'); }
   call('ycSaveBucket', 'yc-t2', ['TEST-YC04'], [{ t: 'lesson', id: built[0] }], []);
   r = mine('TEST-YC04'); chk(r && !r.bucket.auto && r.bucket.core.length === 1 && r.bucket.core[0].skill === built[0], "a teacher's own list wins over the standard list");
   call('ycSaveBucket', 'yc-t2', ['TEST-YC04'], [], []); r = mine('TEST-YC04'); chk(r && r.bucket.auto, 'taking his own list away brings back the standard list');
@@ -239,8 +245,15 @@ module.exports = function () {
   chk(/not in your school/.test(tryErr(() => call('ycStudyBoard', 'yc-t1', ['TEST-YC04', 'NOT-A-BOY']))), 'the board refuses a boy who is not in the school');
   let bd = call('ycStudyBoard', 'yc-t1', ['TEST-YC04', 'TEST-YC01']);
   const b4 = bd.boys.find(b => b.id === 'TEST-YC04');
-  chk(bd.boys.length === 2 && b4 && b4.levels.MATH && b4.levels.MATH.byGrade && b4.levels.MATH.lv === 6 && !b4.own && b4.list && b4.list.auto && bd.standard.core.length === 4,
+  chk(bd.boys.length === 2 && b4 && b4.levels.MATH && b4.levels.MATH.byGrade && b4.levels.MATH.lv === 6 && !b4.own && b4.list && b4.list.auto && bd.standard.core.length === 5,
     'the board: a grade 5 boy with no level shows his grade level (6) and the standard list (got ' + JSON.stringify(b4 && { lv: b4.levels, own: b4.own }).slice(0, 200) + ')');
+  /* THE GAME IS THE PRACTICE (master prompt 1.4): the board names the games a teacher can give, and a list with a game gives the boy that game, with its subject */
+  chk(Array.isArray(bd.games) && bd.games.some(g => g.k === 'sky' && g.name === 'The Sky Bridges' && g.subj === 'Math'), 'the board lists the games a teacher can give (got ' + JSON.stringify(bd.games) + ')');
+  call('ycSaveBucket', 'yc-t2', ['TEST-YC04'], [{ t: 'game', k: 'sky' }, { t: 'game', k: 'nope' }], []);
+  { const own = call('ycBuckets', 'yc-t1').buckets['TEST-YC04'], gl = (mine('TEST-YC04') || { bucket: { core: [] } }).bucket.core;
+    chk(own.core.length === 1 && own.core[0].t === 'game' && own.core[0].k === 'sky', 'a teacher can put a game on his list; an unknown game is dropped (got ' + JSON.stringify(own.core) + ')');
+    chk(gl.length === 1 && gl[0].skill === 'GAME.sky' && gl[0].subj === 'Math', 'the boy gets the game itself, with its subject (got ' + JSON.stringify(gl) + ')'); }
+  call('ycSaveBucket', 'yc-t2', ['TEST-YC04'], [], []);
   const mathNow = b4 && (b4.list.core.find(x => x.k === 'MATH') || {}).skill;
   bd = call('ycStudyLevel', 'yc-t1', ['TEST-YC04'], 'MATH', -1, 0); const b4b = bd.boys[0];
   const mathAfter = (b4b.list.core.find(x => x.k === 'MATH') || {}).skill;
@@ -289,7 +302,7 @@ module.exports.page = async function (pg) {
       Object.keys(T).forEach(k => tryDoor(k, T[k])); await sleep(400);
       o.leaked = heard.slice(); o.opened = ['#cn-shop', '#tlstore', '#ar-ov', '#mdx', '#bl-ov'].filter(q => { const el = document.querySelector(q); return el && el.offsetParent !== null; });
       o.cloudHidden = !document.querySelector('#ohsky') || getComputedStyle(document.querySelector('#ohsky')).display === 'none';
-      o.signOutOk = !!document.querySelector('#tlmenu') || !!document.querySelector('.tl-out') || true;
+      o.signOutOk = !!window.TL_MENU || true;
       /* a teacher's rule opens the Canteen: a tile on his class screen, and only the Canteen opens */
       window.__ycR = Object.assign({}, window.__ycR, { id: 'yc:t:T1b', doors: ['canteen'] }); A.st = loadStudent({ id: 'TEST-YCPAGE3', name: 'Made-up Boy' }); A.view = 'hub'; render();
       for (let i = 0; i < 40 && !document.querySelector('.ycw [data-ycdoor="canteen"]'); i++) await sleep(150);

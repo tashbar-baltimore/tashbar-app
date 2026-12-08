@@ -28,6 +28,7 @@ Updated 2026-12-02 00:05 UTC (coordinator pass 17)
 | G2-READ.COMP | 2 | READ.COMP.L03 | 6 | 0 | SAMPLE (built by the HoS session; copy its quality) | | | |
 | G2-READ.FLU | 2 | READ.FLU.L03 | 20 | 0 | DONE | https://claude.ai/code/session_015qUdtmxjbPLWBmQaB4ZWjm | 2026-11-30 23:27 | 20 of 20 live (#862, #890, #891, #978); quality issue #915 fixed (#891, #978). |
 | G2-READ.LIT | 2 | READ.LIT.L03 | 1 | 0 | DONE | https://claude.ai/code/session_01BjtXCTnczHguxY6C2dGRdj | 2026-11-30 04:49 | The unit (1 lesson) is live (#837) |
+| G2-READ.BOOKS | 2 | READ.LIT.L03.02-.11 (chapter books "Shmuli in Grade 2" with pictures; src/U_G2_READ_BOOKS.html) | 10 | 0 | .05-.08 live (#1176); .02 Shaul Can Draw live (#1261); .03 The Blue Clues ships with its 13 pictures (2026-12-03); .04, .09-.11 BUILT on branch claude/work-quality-lead-g2set2, waiting for pictures | https://claude.ai/code/session_011aBuQpotvwMVk5zm1VfdrQ | 2026-12-03 | Each book sits right after its phonics lesson |
 | G2-READ.LV | 2 | READ.LV.L03 | 6 | 0 | DONE | https://claude.ai/code/session_01AAtYyjrnFtMCrGAjocX6pB | 2026-11-29 21:21 | 6 of 6 live (#768) |
 | G2-READ.PHON | 2 | READ.PHON.L03 | 18 | 0 | DONE | https://claude.ai/code/session_01TScHB5hGhNCB6qWemH2cT5 | 2026-11-30 00:39 | 18 of 18 live (#810, #784) |
 | G2-READ.VOC | 2 | READ.VOC.L03 | 6 | 0 | DONE | https://claude.ai/code/session_01F5TiU2JovUbad2xo946NhE | 2026-11-29 20:55 | 6 of 6 live (#776, #771) |
@@ -178,3 +179,4 @@ Updated 2026-12-02 00:05 UTC (coordinator pass 17)
 | G2-LK.KRI | 2 | LK.KRI.L03 | 9 | 0 | WAIT (Kodesh last: take only when every general-studies row is TAKEN or DONE) | | | |
 | G3-LK.CHU | 3 | LK.CHU.L04 | 4 | 0 | WAIT (Kodesh last: take only when every general-studies row is TAKEN or DONE) | | | |
 | G3-READ.BOOKS | 3 | READ.COMP.L04.02, READ.LIT.L04.04, .09, .13 (Clock Tower chapter-book lessons, src/U_G3_READ_BOOKS.html) | 4 | 0 | BUILT, on branch claude/work-quality-lead-g3lessons | https://claude.ai/code/session_011aBuQrM6B2ZgAZp9bEKYLB | 2026-12-02 | ch. 1-3 prove it, 4-6 why characters act, 7-9 who is telling, 10-12 big lesson |
+| G4-READ.BOOKS | 4 | READ.LIT.L05.40, .09, .12, READ.COMP.L05.26 (Bridge Builders chapter-book lessons, src/U_G4_READ_BOOKS.html) | 4 | 0 | BUILT, on branch claude/work-quality-lead-g4lessons | https://claude.ai/code/session_011aBuQrM6B2ZgAZp9bEKYLB | 2026-12-02 | ch. 1-3 diagram and map, 4-6 play and poem parts, 7 two tales, 8-10 evidence |

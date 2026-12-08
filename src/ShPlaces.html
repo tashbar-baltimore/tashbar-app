@@ -6,7 +6,7 @@
    Music panel, TalkRebbe). Buttons come only from the button kit (window.TLK); every place is a full page with the house top left.
    The server sets every money amount: this file only shows what the server sends (the canteen's cart line adds up the prices the
    server sent, as a money lesson; the server checks and charges). Nothing here pays, saves mastery or changes money.
-   Attributes are data-shp="..." (never the old data-cno / data-bl / data-tr / data-act), so the old screens never hear these taps.
+   Attributes are data-shp="..." (never an old screen's own attributes), so no old code hears these taps.
    Grade 2 and up only (SHK.on()); K-1 boys keep their games and see none of this. */
 (function(){
 if(!window.SHK||window.SHP) return;
@@ -24,7 +24,13 @@ const cents=n=>Math.round((Number(n)||0)*100);
 const money=n=>(n<0?'−':'')+'$'+Math.abs(Number(n)||0).toFixed(2);
 const amt=c=>c<100?c+'¢':money(c/100);
 function css(){ if(document.getElementById('shp-css')) return; const s=document.createElement('style'); s.id='shp-css'; s.textContent=`
+.shp-world-library{min-height:176px;margin:8px auto 9px;border-radius:18px;border:1px solid #edcc88;display:flex;align-items:end;padding:16px 20px;color:#fff;background:#343052 linear-gradient(100deg,#2e2348f5,#2e2348bd 44%,#2e234814 86%);background-image:linear-gradient(100deg,#2e2348f5,#2e2348bd 44%,#2e234814 86%),url('/pics/ycw-k-library-2.webp');background-position:center,center 43%;background-size:cover;box-shadow:0 5px 18px #25204c50}
+.shp-world-library h2,.shp-world-library p{margin:3px 0;color:#fff}
+.shp-world-library h2{font-size:clamp(23px,4vw,34px)}
 .shp-card{margin:0 0 14px}
+.shp-reader-host .shk-body{padding:0;max-width:none;width:100%}
+.shp-reader-error{padding:12px 16px;background:#fffcf5;color:#1b2840}
+.shp-reader-frame{display:block;width:100%;height:100%;min-height:0;border:0;background:#fffcf5}
 .shp-card h3{margin:0 0 8px;font-size:21px;font-weight:900}
 .shp-card p{margin:6px 0;font-size:17px;line-height:1.45}
 .shp-sm{font-size:16px!important;opacity:.85}
@@ -35,6 +41,7 @@ function css(){ if(document.getElementById('shp-css')) return; const s=document.
 .shp-grid .tlk-tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;min-height:96px}
 .shp-grid .tlk-tile b{font-size:18px;white-space:normal;line-height:1.2}.shp-grid .tlk-tile small{white-space:normal}.shp-grid .tlk-tile small{font-size:16px;opacity:.85}
 .shp-em{font-size:40px;line-height:48px;height:48px}.shp-grid .tlk-tile img.shp-em{width:48px;object-fit:contain}
+#shk-music .shp-grid .tlk-tile .shp-em{font-size:52px!important;line-height:60px!important;height:60px!important}
 .shp-tiles4{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:0 0 14px}
 .shp-tiles4 .tlk-tile{display:flex;flex-direction:column;align-items:center!important;justify-content:center;gap:4px;text-align:center;min-height:112px}
 .shp-tiles4 .tlk-tile b{font-size:18px;white-space:normal;line-height:1.15}.shp-tiles4 .tlk-tile small{font-size:16px;opacity:.85}
@@ -221,7 +228,7 @@ S.place({id:'canteen',name:'Canteen',world:'c',icon:'ycb-ic-canteen',scene:'ycw-
 
 /* ================= THE CANTEEN CREW AT WORK (HoS approval 2026-12-01: "these boys ... can access the canteen orders and working there ...
    as part of their curriculum, learning how to run the canteen ... orders can only be delivered during this time").
-   Only a boy on the Canteen Crew sees it, in My work (SHK.crewCard). The orders open only during canteen hours (the server checks):
+   Only a boy on the Canteen Crew sees it, on the home under his day (SHK.crewCard). The orders open only during canteen hours (the server checks):
    he moves each one along, Ready, then Handed over. No money here: orders were paid when placed; cancelling stays with staff. */
 const CR={d:null,busy:false,msg:''};
 function crewOn2(){ const i=CN.info; return !!(i&&i.crew&&i.crew.isCrew); }
@@ -236,7 +243,7 @@ function crewHTML(){ const d=CR.d, Q=K();
  const L=d.orders||[];
  return card(`<h3>Orders now ${Q.pill('prog',L.length+' open')}</h3>${L.length?L.map(row).join(''):'<p>No orders right now.</p>'}<div style="margin-top:10px">${Q.quiet('Check for new orders','data-crew="refresh"','tlk-small')}</div>`)
   +((d.done||[]).length?card(`<h3>Handed over today</h3>${d.done.map(o=>`<div class="shp-crew dn"><div><b>${E(o.name)}</b><span>${E(o.items)}</span></div>${Q.pill('prog','Handed over')}</div>`).join('')}`):''); }
-function crewDraw(){ if(isOpen('crew')) S.body('crew',crewHTML()); if(typeof S.redrawWork==='function') S.redrawWork(); }
+function crewDraw(){ if(isOpen('crew')) S.body('crew',crewHTML()); if(typeof window.SH_SYNC==='function') window.SH_SYNC(); }
 document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.target.closest('[data-crew]'); if(!b) return; e.preventDefault(); const a=b.dataset.crew;
  if(a==='refresh'){ tap(); crewLoad(); return; }
  if(CR.busy) return; CR.busy=true; b.disabled=true; tap();
@@ -246,14 +253,89 @@ S.place({id:'crew',name:'Canteen orders',world:'k',icon:'ycb-ic-canteen',emoji:'
  open:()=>{ if(!S.on()) return; css(); CR.d=null; S.page({id:'crew',world:'c',scene:'ycw-c-canteen',title:'Canteen orders',icon:'ycb-ic-canteen',body:crewHTML()}); crewLoad(); }});
 
 /* ======================= THE LIBRARY TOWER: My Library (kingdom; door library) ======================= */
-const LB={d:null,sid:null,busy:false,tab:0};
+const LB={d:null,sid:null,busy:false,tab:0,reader:null,key:null,keyOwner:null,bookmarks:null};
+const LB_SHELF='/read/library/';
+function lbValidPath(p){ return typeof p==='string'&&(/^\/read\/code-aleph\/(?:book-2\/)?ch(?:0[1-9]|[1-3][0-9]|40)(?:-p(?:[2-9]|1[0-9]))?\.html$/.test(p)||/^\/read\/library\/story[1-7]-p[1-9]\.html$/.test(p)); }
+const lbBookId=p=>p.startsWith('/read/code-aleph/book-2/')?'aleph2':p.startsWith('/read/code-aleph/')?'aleph':(/story[1-7]/.exec(p)||[])[0];
+async function lbPrepare(){
+ const owner=sid(); if(!owner||LB.keyOwner===owner) return;
+ LB.keyOwner=owner; LB.key=null; LB.bookmarks=null;
+ try{
+  const sKey='tashbar.books.browser-salt.v1'; let salt=localStorage.getItem(sKey);
+  if(!salt){ salt=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join(''); localStorage.setItem(sKey,salt); }
+  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+'\n'+owner));
+  if(sid()!==owner||LB.keyOwner!==owner)return;
+  LB.key='tashbar.books.v1.'+Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
+  const saved=JSON.parse(localStorage.getItem(LB.key)||'null');
+  if(saved&&saved.paths&&typeof saved.paths==='object'){
+   const paths={};
+   for(const book of ['aleph','aleph2','story1','story2','story3','story4','story5','story6','story7']){const p=saved.paths[book];if(lbValidPath(p)&&lbBookId(p)===book)paths[book]=p;}
+   LB.bookmarks={paths,last:lbValidPath(saved.last)?saved.last:''};
+  }
+ }catch(e){}
+ if(isOpen('library')&&!isOpen('student-reader'))lbDraw();
+}
+function lbMessage(e){
+ const r=LB.reader, m=e.data;
+ if(!r||!r.frame.isConnected||e.origin!==location.origin||e.source!==r.frame.contentWindow||m?.channel!=='tashbar-books-v1'||sid()!==r.owner)return;
+ let path; try{path=r.frame.contentWindow.location.pathname;}catch(e){return;}
+ if(path!==LB_SHELF&&path!=='/read/code-aleph/'&&path!=='/read/code-aleph/book-2/'&&!lbValidPath(path))return;
+ const reply=message=>r.frame.contentWindow.postMessage({channel:'tashbar-books-v1',...message},location.origin);
+ if(m.type==='ready'){clearTimeout(r.timeout);return;}
+ if(!r.frame.getClientRects().length)return; /* the classroom door is shut: ignore activity and bookmarks from the hidden reader */
+ if(m.type==='activity'){if(document.visibilityState==='visible')document.dispatchEvent(new Event('tashbar-reader-active'));return;}
+ if(m.type==='shelf'){reply({type:'shelf',paths:LB.bookmarks?.paths||{}});return;}
+ if(m.type==='appearance-get'||m.type==='appearance-set'){
+  if(!lbValidPath(path)||!LB.key||LB.keyOwner!==r.owner)return;
+  const key=LB.key+'.appearance';
+  const clean=v=>({type:['book','clear','wide'].includes(v?.type)?v.type:'book',size:['small','medium','standard','large','largest'].includes(v?.size)?v.size:'standard',paper:['warm','white','night'].includes(v?.paper)?v.paper:'warm'});
+  try{
+   if(m.type==='appearance-set')localStorage.setItem(key,JSON.stringify(clean(m.prefs)));
+   else reply({type:'appearance',prefs:clean(JSON.parse(localStorage.getItem(key)||'null'))});
+  }catch(e){}
+  return;
+ }
+ if(!['page','bookmark'].includes(m.type)||!lbValidPath(m.path))return;
+ if(path!==m.path)return;
+ let saved=false;
+ if(LB.key&&LB.keyOwner===r.owner){
+  const next={paths:Object.assign({},LB.bookmarks?.paths,{[lbBookId(m.path)]:m.path}),last:m.path};
+  try{localStorage.setItem(LB.key,JSON.stringify(next));LB.bookmarks=next;saved=true;}catch(e){}
+ }
+ if(m.type==='bookmark')reply({type:'bookmark',saved});
+}
+window.addEventListener('message',lbMessage);
+document.addEventListener('click',e=>{
+ if(LB.reader&&e.target?.closest?.('[data-act="signout"]'))S.closeAll();
+},true);
+function lbRead(resume){
+ const owner=sid(); if(!owner||!isOpen('library')||isOpen('student-reader'))return;
+ const uri=resume&&LB.keyOwner===owner&&lbValidPath(LB.bookmarks?.last)?LB.bookmarks.last:LB_SHELF;
+ const opener=document.activeElement;
+ let timeout; const host=S.host({id:'student-reader',world:'k',scene:'ycw-k-library',title:'Tashbar Library',icon:'ycw-ic-library',
+  cls:'shp-reader-host',onClose:()=>{ clearTimeout(timeout); LB.reader=null; if(isOpen('library')){lbDraw(); document.querySelector('#shk-library [data-shp="'+(opener?.dataset.shp==='lb-resume'?'lb-resume':'lb-aleph')+'"]')?.focus();} }});
+ const f=document.createElement('iframe');
+ f.title='Read a book from the Tashbar Library'; f.className='shp-reader-frame'; f.src=uri;
+ const banner=document.createElement('aside');
+ banner.setAttribute('role','status'); banner.className='shp-reader-error'; banner.hidden=true;
+ banner.innerHTML='<p>This book did not open. Go back and choose a book again.</p>'+K().quiet('Back to Library','data-shp="lb-back"');
+ timeout=setTimeout(()=>{ if(f.isConnected)banner.hidden=false; },10000);
+ LB.reader={frame:f,owner,timeout}; host.body.appendChild(banner); host.body.appendChild(f);
+}
 function lbLoad(force){ const id=sid(); if(!id||!S.on()) return; if(LB.sid!==id){ LB.sid=id; LB.d=null; } if(LB.busy||(LB.d&&!force)) return; LB.busy=true;
  S.call('libMyLibrary').then(r=>{ LB.busy=false; if(sid()!==LB.sid) return; LB.d=r||{off:true}; if(isOpen('library')) lbDraw(); }).catch(()=>{ LB.busy=false; if(isOpen('library')){ LB.d=LB.d||{err:1}; lbDraw(); } }); }
 function dayName(iso){ try{ const d=new Date(iso+'T12:00:00'), t=new Date(); t.setHours(12,0,0,0); const n=Math.round((d-t)/864e5); if(n===0) return 'today'; if(n===1) return 'tomorrow'; if(n<0) return 'already'; if(n<7) return d.toLocaleDateString([], {weekday:'long'}); return d.toLocaleDateString([], {month:'short',day:'numeric'}); }catch(e){ return iso; } }
-function lbBody(){ const d=LB.d;
- if(!d) return card('<p>Opening your Library…</p>');
- if(d.err) return card('<p>Your Library could not open. Try again in a moment.</p>');
- if(!d.on) return card('<p>Your Library is not open yet.</p>');
+/* The illustration follows My Day, while reading for pleasure opens on the independent student shelves. */
+function lbWorld(){
+ if(!S.studentWorld||!S.studentWorld()) return '';
+ return '<section class="shp-world-library"><div><p>My Library</p><h2>Find your next story</h2><p>Browse the shelves for fun. Your rebbe’s picks are under For me.</p></div></section>';
+}
+function lbBook(){ const resume=LB.keyOwner===sid()&&lbValidPath(LB.bookmarks?.last);
+ return card(`<h3>Read for fun</h3><p>Choose a Tashbar book. Nothing is due.</p><div class="shp-row">${K().quiet('Take a book out','data-shp="lb-aleph"')}${resume?K().quiet('Continue reading','data-shp="lb-resume"'):''}</div>`); }
+function lbBody(){ const d=LB.d, book=lbWorld()+lbBook();
+ if(!d) return book+card('<p>Opening your Library…</p>');
+ if(d.err) return book+card('<p>Your other shelves could not open. Try again in a moment.</p>');
+ if(!d.on) return book;
  const pk={}; (d.picks||[]).forEach(p=>{ pk[p[0]]=p; });
  const tabs=[{name:'For me',icon:'📌'}].concat(d.shelves||[]); if(LB.tab>=tabs.length) LB.tab=0;
  let h=`<div class="shp-tabs" role="tablist" aria-label="My shelves">${tabs.map((s,i)=>i===LB.tab?K().pill('subj',s.icon+' '+s.name):K().quiet(s.icon+' '+s.name,'data-shp="lb-tab" data-i="'+i+'" role="tab"','tlk-small')).join('')}</div>`;
@@ -265,14 +347,14 @@ function lbBody(){ const d=LB.d;
   groups.forEach(g=>{ const bs=books.filter(b=>b[2]===g[0]); if(!bs.length) return;
    h+=card(`<div class="shp-shelf"><h3>${g[1]}<small>${g[2]}</small></h3><div class="shp-books">${bs.map(b=>{ const m=mastered(b[0]), n=b[0]===nextId;
     return `<button type="button" class="tlk tlk-tile" data-shp="lesson" data-id="${E(b[0])}" aria-label="${E(b[1])}${m?', mastered':''}${n?', your next book':''}${pk[b[0]]?', picked for you':''}"><span class="shp-bk" aria-hidden="true">${m?'📙':n?'📘':'📗'}${pk[b[0]]?'📌':''}</span><b>${E(b[1])}</b>${m?K().pill('rank','Mastered'):n?K().pill('now','Next'):''}</button>`; }).join('')}</div></div>`); }); }
- return h; }
+ return book+h; }
 function lbDraw(){ if(isOpen('library')) S.body('library',lbBody()); }
 function lbTitle(){ const s=st(), first=String((s&&s.name)||'').split(' ')[0]; return first?first+'’s Library':'My Library'; }
 S.place({id:'library',name:'My Library',world:'k',icon:'ycw-ic-library',scene:'ycw-k-library',door:'library',order:64,
- show:()=>{ if(!S.on()) return false; lbLoad(); return !(LB.d&&LB.d.off); },
+ show:()=>{ if(!S.on()) return false; lbLoad(); return true; },
  sub:()=>{ const d=LB.d; const n=d&&d.on?(d.picks||[]).filter(p=>!mastered(p[0])).length:0; return n?n+' book'+(n===1?'':'s')+' picked for you':'Choose a book from your shelves'; },
  pill:()=>'',
- open:()=>{ if(!S.on()) return; css(); LB.tab=0; S.page({id:'library',world:'k',scene:'ycw-k-library',title:lbTitle(),icon:'ycw-ic-library',body:lbBody()}); lbLoad(true); }});
+ open:()=>{ if(!S.on()) return; css(); LB.tab=0; S.page({id:'library',world:'k',scene:'ycw-k-library',title:lbTitle(),icon:'ycw-ic-library',body:lbBody()}); lbPrepare(); lbLoad(true); }});
 
 /* ======================= THE OLAM HABA SKY (city; door olamhaba) =======================
    His cloud of light as it is today (st.ohb, filled by src/OlamHaba.html as he learns). Words only: NEVER a number. */
@@ -315,10 +397,8 @@ const MU_=()=>(window.TashbarMusic&&TashbarMusic.state)||null;
 const mu=()=>typeof muPlay==='function'&&typeof muPrefs==='function'&&!!MU_();
 function muInfo(){ const M=MU_(); if(!mu()||M.info) return Promise.resolve(); return S.call('msMusicInfo').then(i=>{ M.info=i||{tracks:[]}; }).catch(()=>{}); }
 /* the kinds of music the engine plays (the same keys as MU_MOODS in src/Music.html, which is private to that file) */
-const MOODS=[['mix','🎉','Happy Mix','Everything, shuffled: happy, EDM, trance, techno'],['edm','💥','EDM Drops','Big build-ups, bigger drops'],['trance','🌌','Trance','Soaring, high-energy 138'],
- ['techno','⚡','Techno','Pounding 128 beats'],['dnb','🏎️','Drum & Bass','Super fast 174'],['happy','😄','Happy Day','Bouncy, cheerful, smiley'],['parade','🎺','Parade','Marching band power'],
- ['swing','🎷','Swing Time','Jazzy, toe-tapping'],['sunny','🏝️','Sunny Island','Steel drums, banjo, sunshine'],['hero','🚀','Hero Quest','Big, brave adventure'],['arcade','🕹️','Arcade','Beeps, bleeps and beats'],
- ['game','🎮','Game tunes','Fun and bouncy'],['energy','🎻','Energy','Lively orchestra'],['focus','🎹','Focus','Calm and steady']];
+/* FOUR MOODS (HoS 2026-12-02: "insane simplicity"): Calm, Happy, Energy, and Quiet (the off tile). Keys are the engine's (src/Music.html muFour). */
+const MOODS=[['focus','🌙','Calm','Soft and steady, for thinking'],['mix','😄','Happy','Bouncy and cheerful'],['power','⚡','Energy','Big beats, fast and strong']];
 function muMoods(){ return MOODS; }
 function muCount(k){ try{ return muTracks(k).length; }catch(e){ return 0; } }
 function muNow(){ if(!mu()) return ''; const MU=MU_(); if(MU.loading) return card(`<div class="shp-row"><span class="shp-eq" aria-hidden="true"><i></i><i></i><i></i></span><b>Getting the music ready…</b></div>`);
@@ -327,7 +407,7 @@ function muBody(){ if(!mu()) return card('<p>Music is not ready on this computer
  const MU=MU_(), m=muPrefs(), off=MU.info&&MU.info.off, wait=!MU.info;
  const tile=(k,ic,name,sub,dis)=>`<button type="button" class="tlk tlk-tile" data-shp="mu-mood" data-m="${E(k)}" aria-pressed="${m.mood===k}"${dis?' disabled':''}><span class="shp-em" aria-hidden="true">${ic}</span><b>${E(name)}</b><small>${E(sub)}</small>${m.mood===k?K().pill('now',k==='off'?'On now':'Playing'):''}</button>`;
  return (off?card(`<p>${K().pill('lock','Your teacher turned music off for the school right now.')} Sound effects still work.</p>`):'')
-  +card(`<p>${wait?'Getting the songs ready…':'Pick a kind of music. It keeps playing new songs of that kind.'}</p><div class="shp-grid">${tile('off','🔇','No music','Quiet. Game sounds stay on.',false)}${muMoods().map(r=>{ const n=muCount(r[0]); return tile(r[0],r[1],r[2],r[3]+(n?' · '+n+' songs':''),off||wait); }).join('')}</div>`)
+  +card(`<p>${wait?'Getting the songs ready…':'Pick your music.'}</p><div class="shp-grid">${muMoods().map(r=>{ const n=muCount(r[0]); return tile(r[0],r[1],r[2],r[3],off||wait||!n); }).join('')}${tile('off','🤫','Quiet','No music. Game sounds stay on.',false)}</div>`)
   +card(`<label class="shp-vol"><span aria-hidden="true">🔈</span><input type="range" min="0" max="100" value="${Math.round((m.vol==null?.6:m.vol)*100)}" aria-label="Volume" data-shp="mu-vol"><span aria-hidden="true">🔊</span></label><p class="shp-sm">🎧 Please use headphones, so the music is just for you.</p>`)
   +`<div id="shp-munow">${muNow()}</div>`; }
 function muDraw(){ if(isOpen('music')) S.body('music',muBody()); }
@@ -383,6 +463,8 @@ document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.tar
  if(a.indexOf('cn-')===0) return cnClick(a,b);
  if(a.indexOf('tr-')===0) return trClick(a);
  if(a==='lesson'){ const id=b.dataset.id; tap(); return S.openLesson(id); }
+ if(a==='lb-back'){S.close('student-reader','back');return;}
+ if(a==='lb-aleph'||a==='lb-resume'){lbRead(a==='lb-resume');return;}
  if(a==='lb-tab'){ LB.tab=+b.dataset.i||0; tap('tab'); return lbDraw(); }
  if(a==='oh-go') return S.close('olamhaba','home');
  if(a==='mu-mood'&&mu()){ const m=muPrefs(); m.mood=b.dataset.m; try{ if(m.mood==='off') muStop(); else muPlay(false); }catch(x){} try{ if(A.st) saveStudent(A.st); }catch(x){} return muDraw(); }

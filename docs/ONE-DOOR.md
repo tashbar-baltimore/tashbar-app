@@ -34,7 +34,7 @@ HOME:  ★ Start  (today's lesson: the ONLY gold Start)
  Me:          my picture, ONE scoreboard (money and my rank: badges live inside the rank), My week, My stuff,
               settings (sound, finger effects, music), Talk to my Rebbe, notes from home, Olam Haba (no counter)
  Free time:   flies him up to THE GOLDEN CITY (HoS approval 2026-12-01: "don't make the student experience boring"):
-              the Game Pavilion (Mistake Detective, Kodesh Quest, Joke Book; opens after his work), the Store, the Canteen
+              the Game Pavilion (every learning game on the game core, Mistake Detective, Kodesh Quest, Joke Book; open all day), the Store, the Canteen
 ```
 - Clean and easy, never boring: the pictures, the flights, the petals behind the cards and the Golden City stay; what goes is the second and third door to the same thing.
 - Scoreboards: **money and one rank**. XP, the bosses-beaten count, the stamps and mitzvos counters and the Olam Haba pearls stop being shown as scores (the learning and the progress behind them stay).
@@ -57,5 +57,5 @@ TODAY (the front page): my class now, boys who need me, work waiting to be check
 1. This page, the feature lists and the counting test.
 2. Staff: the Today front page; the Classic button and the words about the app removed.
 3. Boys: the home with one Start and four doors; one money history; one scoreboard.
-4. Staff sections rebuilt one by one, until 0 tools open the classic screen; then the classic staff screen is deleted.
+4. Staff sections rebuilt one by one, until 0 tools open the classic screen; then the classic staff screen is deleted. **Done 2026-12-02** (StaffScreen.html keeps only sign-in and the staff data; `tests/lib/staffportal.js` opens every portal tool).
 5. Boys: the inner doors rebuilt (level checks, Chumash page, Daily Mix, Kinder Kriyah, Block Builders, Chumash Lab, the tour), the old layers switched off, then the old files deleted.
