@@ -1,4 +1,4 @@
-ROW: G-K2 · WORK BRANCH: claude/work-game-G-K2-1 · GATE REACHED: 1 (gate 2 review 4 REJECT: Kodesh and the fixable points fixed 2026-12-08; review 5 next)
+ROW: G-K2 · WORK BRANCH: claude/work-game-G-K2-1 · GATE REACHED: 1 (gate 2 review 5 REJECT 2026-12-08: fixes in, rv14 pictures, then review 6)
 
 DONE
 - Claimed G-K2 (lock claude/claim-game-G-K2, session https://claude.ai/code/session_012aQwkz9B1hYghUaQ3RKNTm).
@@ -27,6 +27,8 @@ NEXT
 - 2026-12-08: review 4 REJECT (look 2, repetitive 2, taste 2; correct 5, Chromebook 5; KODESH FAIL: a find miss showed the Chumash words struck through in red). Fixed: KODESH first (6f018c0: 'You picked' names lamps in English; new check in tests/lib/gamestars.js that label() never returns Hebrew, fails 41 on the old code); long step lamps shrink to fit; front-letter misses frame all answer stars and name only them; why teaches 'front letter first'; one-family nights (B1, B2, B3, C1, C2) skip the family tap; road strip hides under cards, bigger; moon climbs; meteor shower at 10 and 15. Open: the look needs the ordered art (Reb Tuvia, skyline, travellers; no reply yet) and a richer world.
 - 2026-12-08: rv12 pictures (after the review 4 fixes) clean: no page errors at both sizes; gamecheck 0 fails. Merged main again (57747b2): the core's new spot/blocks/build/order inputs now sit beside the world input (hand-merged in drawPlay, the miss line and onKey); game-check baseline lost 7 Word Tower lines main fixed (same fix pushed to G-KIT #1322 as 500d73a).
 - 2026-12-08: count misses show which words counted (count rows have a 5th part, checked by the test); an inn halfway lights at the 10th star, a warm ring at the gate at the 20th; flat version's road strip steps aside for the end card (it hid 'My star chart' on the phone). rv13 full set (149 pictures, no page errors). Review 5 sent.
+- 2026-12-08: review 5 REJECT (look 2, repetitive 2, story 2, 400/tomorrow 2, plot 2, taste 2, difficulty 3, feel 3; correct 5; Chromebook 5; Kodesh PASS). Fixed: a miss names each piece's own family; never the same word or meaning twice in a row (core: optional sameAs); English-order traces are lamp rows (names piled up in the sky); no star names over lamps; a Hebrew row never breaks before its dot; 'a tail that means them'; Reb Tuvia's story lines at the 5th, 10th and 15th star; a front-letter word offers its two families only (a forced third put Day 1 off the phone). Tried and dropped: a third family at the wide view on the phone (taps missed off screen).
+  Still open from review 5: the world (scenes; mostly waits on the art); end-card stars gold-grey-gold (core, shared by every game: tell G-KIT); A1 phone offers 2 families; A2 front step offers 'and' beside day/sky (only ו is taught by then); card left of centre on the Chromebook (core layout).
 
 DECIDED
 - Game id `stars`, The Star Chart, guide Reb Tuvia, island The Study Hall (observatory on the Study Hall roof). Look A (HoS).
