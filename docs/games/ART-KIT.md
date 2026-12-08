@@ -70,5 +70,13 @@ The player and the guide are the same in every game (`PROMPTS.md` section 3i). R
 
 Models are made by `node tools/game-art/models.js` (then the flat pictures are drawn from them). The same rule: never replace or rename a library file; a changed model gets a new id and a catalog row.
 
+## Playing them in a game (the game core does it, 2026-12-03)
+The core (`src/GameCoreUI.html`) plays the kit for every game with no code in the game:
+- **Music:** `game-music-kingdom` on the story and the map, `game-music-play` in a round, `game-music-boss` in a chapter test; back to the map music at the round's end; stopped when he leaves. A game picks other loops with `register({ music: { map: 'game-music-city' } })`.
+- **Jingles:** `game-jingle-start` when a round starts, `game-jingle-chapter` when he passes a chapter test, `game-jingle-summit` when a level is mastered.
+- **World sounds, one line in the game's world:** `api.sound('game-sfx-gate')`, or `api.sound('game-sfx-stone-1', { rate: 1 + 0.03 * streak })` to step the pitch up with a streak. The core loads every world sound when the game opens, so the first one plays at once (B3).
+- **Rules it keeps:** sound off = silence; music only when the school's music is on and his own music is not playing (his choice wins); music quietly (0.3) under the answer sounds, dipping while a line is read aloud (B5); the `.ogg` loops with no gap; never on staff screens.
+- A new sound id must be added to `GS_IDS` in the core (that list is also how the site build knows to ship the file).
+
 ## Coming next from this seat
-When GAME-TEX-1 arrives: check each texture, add it to `art/`, then textured versions of the world models (`game-*-2`). Then the sound and music hooks in the game core, and more of the world: a waterfall, a rope bridge, the Golden City pieces, and more of the cast.
+When GAME-TEX-1 arrives: check each texture, add it to `art/`, then textured versions of the world models (`game-*-2`). Then more of the world: a waterfall, a rope bridge, the Golden City pieces, and more of the cast.
