@@ -8,6 +8,7 @@
    - One sun, one direction, real shadows (Art Bible 1.5); a sky dome painted for the mood (day, gold, dusk, night with stars);
      far, middle and near depths are the game's to place.
    - Cut-outs (people, animals) always face the camera; their see-through edges are bled so they never get a dark rim.
+   - Painted models: stage.model('game-lantern-2') gives the library model (art/models), loaded with three.js's GLTFLoader from our own site.
    - Answer plates: big text painted on a plate, sized in screen pixels (B4: 48 px; the kit's own rule 60 px for 2.5 s), measured
      every frame by stage.px(plate).
    - Smooth (B7): frames are counted; on a slow machine the stage first drops to 1 pixel per pixel and no shadows, then tells the
@@ -18,6 +19,16 @@
 (function () {
   var W = window; if (W.TLStage) return;
   var SRC = '/vendor/three/three.module.min.js', loading = null;
+  /* the painted models (art/models/<id>.glb, docs/games/ART-KIT.md): three.js's own GLTFLoader, from our own site, loaded the first
+     time a game asks for a model; each model file is fetched once a page and cloned for every use */
+  var GLTF = '/vendor/three/GLTFLoader.js', gltfMod = null, models = {};
+  function loadModel(id) {
+    if (!/^[a-z0-9-]+$/.test(id || '')) return Promise.resolve(null);
+    if (!gltfMod) { gltfMod = (0, eval)('import(' + JSON.stringify(GLTF) + ')'); gltfMod.catch(function () { gltfMod = null; }); }
+    if (!models[id]) { models[id] = gltfMod.then(function (m) { return new Promise(function (res) { new m.GLTFLoader().load('/models/' + id + '.glb', function (g) { res(g.scene); }, null, function () { res(null); }); }); }, function () { return null; });
+      models[id].then(function (sc) { if (!sc) delete models[id]; }); }
+    return models[id];
+  }
   function ready() {
     if (loading) return loading;   /* a failed load is not kept: the next game tries again */
     loading = new Promise(function (res) {
@@ -138,6 +149,9 @@
         var m = new T.MeshStandardMaterial({ map: t, roughness: o.rough == null ? 0.92 : o.rough, metalness: o.metal || 0, side: o.side || T.FrontSide }); if (o.tint) m.color.set(o.tint); mats.push(m); return m; };
       S.mesh = function (geo, id, rx, ry, o) { var m = new T.Mesh(geo, S.mat(id, rx, ry, o)); m.castShadow = !(o && o.noShadow); m.receiveShadow = true; return m; };
       S.box = function (w, h, d, id, scale) { var k = scale || 2; return S.mesh(new T.BoxGeometry(w, h, d), id, Math.max(1, w / k), Math.max(1, h / k)); };
+      /* a painted model by its library id: a Promise of a fresh copy that casts and takes shadows, or null if it cannot load
+         (the game keeps what it drew in code) */
+      S.model = function (id) { return loadModel(id).then(function (sc) { if (!sc || !alive) return null; var o = sc.clone(true); o.traverse(function (k) { if (k.isMesh) { k.castShadow = true; k.receiveShadow = true; } }); return o; }); };
       S.ground = function (id, size, k) { var g = new T.PlaneGeometry(size, size, 1, 1), m = S.mesh(g, id, size / (k || 6), size / (k || 6), { noShadow: true }); m.rotation.x = -Math.PI / 2; m.receiveShadow = true; scene.add(m); return m; };
       /* the sky dome and the sun (one light, one direction, for the whole scene) */
       var skyT = new T.CanvasTexture(skyCanvas(mood)); skyT.colorSpace = T.SRGBColorSpace;
