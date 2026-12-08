@@ -30,9 +30,9 @@ async function play(browser, tag, vp, slow) {
     await wait(120);
   }
   await wait(1200); await pg.screenshot({ path: path.join(OUT, tag + '-5-end.png') });
-  const r = await pg.evaluate(() => ({ log: window.SWITCH_LOG, stats: window.SWITCH_STAGE.stats(), voice: TLVoice.log().length }));
+  const r = await pg.evaluate(() => ({ ts: window.SWITCH_LOG.answers.map((a) => a.t + '/' + a.ms), log: window.SWITCH_LOG, stats: window.SWITCH_STAGE.stats(), voice: TLVoice.log().length }));
   const pl = r.log.plates.filter((x) => x > 0); r.plateMin = Math.min.apply(null, pl); r.plateMed = pl.sort((a, b) => a - b)[pl.length >> 1];
-  console.log(tag, JSON.stringify({ secs: r.log.secs, answers: r.log.answers.length, misses: r.log.misses, perMin: r.log.secs ? +(r.log.answers.length / r.log.secs * 60).toFixed(1) : 0,
+  console.log(tag, r.ts.join(' '), JSON.stringify({ secs: r.log.secs, answers: r.log.answers.length, misses: r.log.misses, perMin: r.log.secs ? +(r.log.answers.length / r.log.secs * 60).toFixed(1) : 0,
     fps: r.stats.fps, calls: r.stats.calls, tris: r.stats.tris, plain: (r.stats.plain || []).length, plateMinPx: r.plateMin, plateMedPx: r.plateMed, voiceLines: r.voice, errors: errs.slice(0, 5) }));
   await ctx.close();
 }

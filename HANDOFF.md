@@ -9,10 +9,13 @@ DONE (latest commit 9ec3c1d99):
 - Playtest (made-up boys, scratchpad pictures only): Gr3 14.7-15.3/min, Gr5 17.6, Gr7 26.2-26.9, all 60 fps; CPU x4 Gr5 18.5/min at 59.6 fps
 
 NEXT (2026-12-08, session_01884AzDCJ5B9GPii6xxVoSR took the row over): gate 2. The kit (PR #1322) is merged into this branch.
-- Sample: tools/game-switch/sample (The Morning Line, level N2 Noun or Verb, a short train of 8 cars) on TLStage + TLVoice + TLK only; Reb Yona = art game-guide-flat.
+- Sample: tools/game-switch/sample (The Morning Line, level N2, 8 cars, two trains) on TLStage + TLVoice + TLK only.
   Build: node tools/game-switch/sample/build.js /tmp/sw ; look: node tools/screens/switch.js /tmp/sw /tmp/shots (PEEK=1 FAST=1 for one quick picture a size).
-- Then a fresh reviewer scores it with the gate 5 briefs (art director + player/teacher); fix until every score is 4-5; record APPROVED PICTURES by commit address on the design page.
-- Gate 3: move the scene into src/GameSwitchUI.html (its 2D canvas stays the flat version).
+- Gate 2 review 1 (fresh reviewer, 2026-12-08): FAILED. Look 2; correctness 5 (all 32 N2 items checked); mechanic 4; its own game 2; answers/min 3; difficulty 3; feel 3; story 2; help 3; speed 3 (unproven, no GPU here); wants 400: 2; mastery = check 3; plot 2.
+  Fixed since: the yard runs away from the boy and each track leads into its own train (Naming train, Action train): no hop back over the yard; shuffled cars (never 3 of a track in a row, never strict back-and-forth); levers say Naming word / Action word; WHY names the doer ("barked ... tells what the dog did"); the voice reads only the sentence; coupled cars hide their plates (no pile-up); one card at the end; the clock on the platform where he sees it; city instanced (draw calls 226 -> 163); tiles never overlap on a phone; something new: a toot on a 3 streak, "Halfway!" at 4.
+  Still open from review 1: painted art (GAME-E3-1 order + GAME-TEX-1 surfaces + GAME-E5-1 item 6 far city); the check's own task ("which word is the action?" in a whole sentence: a gate 3 car kind, the sentence's words as 2-3 coupled cars, he sends the action word down the Action track); fast readers wait for the 3 s voice lead (B5 rule, kept).
+- Then review 2 (a new fresh reviewer); fix until every score is 4-5; record APPROVED PICTURES by commit address on the design page.
+- Gate 3: move the scene into src/GameSwitchUI.html (its 2D canvas stays the flat version); level-specific lever words (TR in GameSwitchUI).
 
 DECIDED: train-yard sort (lever = the word's job); 5 platforms = 5 stretches of the ladder (Morning K-1, Market Gr1, Freight Gr2, Junction Gr3, Clock Gr3); own guide Reb Yona the stationmaster; brachos out (G-K1 on hold); masters empty (BOTH) until the HoS answers.
 

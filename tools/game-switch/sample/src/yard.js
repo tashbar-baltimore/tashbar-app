@@ -264,7 +264,7 @@
           if (done === GOAL / 2) { TLVoice.say('Halfway! The trains are filling up.'); news('halfway'); }
           if (done >= GOAL) setTimeout(leave, 400);
         });
-        cur = null; if (sent < GOAL) setTimeout(next, reduce ? 300 : 500);   /* the next car is already rolling in */
+        cur = null; if (sent < GOAL) setTimeout(next, reduce ? 300 : 150);   /* the next car is already rolling in */
       } else {
         streak = 0; LOG.misses++; TLK.sfx('wrong');
         var Rw = routeTo(k, Z0 + 1.2), Rr = TRAIN[c.right], uw = uOf(Rw, c.car.position);
