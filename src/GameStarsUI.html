@@ -446,12 +446,15 @@
     var x = c.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, w, h); 
     var cy1 = pic('city-skyline'); if (cy1 && !V.cityC) V.cityC = fadeTop(cy1);
     var N = ROAD.length, n = V.bends || 0, tn = performance.now() / 1000, open = V.dawnOn, cl = 0, cw2 = w, i, q;
+    var sTop = innerHeight - h - 6, blk = V.it && targets().some(function (t1) { var p1; if (t1.kind === 'fam') { var F2 = FAM[t1.id], o2 = (V.nameOff || {})[t1.id]; p1 = scr(F2.az, nameAlt(F2)); if (p1 && o2) p1 = [p1[0] + o2[0], p1[1] + o2[1]]; } else p1 = scr(t1.az, t1.alt); return p1 && p1[1] > sTop - 24; });   /* review 7: something he must tap is down here: the strip fades so it shows */
+    V.stripA = V.stripA == null ? 1 : V.stripA + ((blk ? 0.22 : 1) - V.stripA) * 0.25; x.globalAlpha = V.stripA;
     if (V.cityC) { var hp = Math.max(h * 1.7, (w + 40) / 4.4), wp = hp * 4.4; cl = (w - wp) / 2; cw2 = wp; x.drawImage(V.cityC, cl, h - hp, wp, hp); x.globalCompositeOperation = 'destination-in'; var tf = x.createLinearGradient(0, 0, 0, h * 0.45); tf.addColorStop(0, 'rgba(0,0,0,0)'); tf.addColorStop(1, 'rgba(0,0,0,1)'); x.fillStyle = tf; x.fillRect(0, 0, w, h); x.globalCompositeOperation = 'source-over';   /* review 7: the painted city IS the road strip, always in sight while he plays */
       var gg = x.createLinearGradient(0, h * 0.72, 0, h); gg.addColorStop(0, 'rgba(10,16,38,0)'); gg.addColorStop(1, 'rgba(10,16,38,0.85)'); x.fillStyle = gg; x.fillRect(0, h * 0.72, w, h * 0.28); }
     else {
     var g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, 'rgba(8,14,40,0)'); g.addColorStop(0.35, 'rgba(10,18,48,0.88)'); g.addColorStop(1, 'rgba(14,24,58,0.97)'); x.fillStyle = g; x.fillRect(0, 0, w, h);
     x.fillStyle = '#1b2533'; x.beginPath(); x.moveTo(0, h); for (var hx = 0; hx <= w; hx += 12) x.lineTo(hx, h * 0.42 + 6 * Math.sin(hx / 70) + 4 * Math.sin(hx / 23)); x.lineTo(w, h); x.fill();
     }
+    x.globalAlpha = 1;
     var tvw = (small() ? 38 : 60) * 600 / 381, x0 = Math.max(tvw + 6, cl + cw2 * 0.06), x1 = V.cityC ? Math.min(w - 24, cl + cw2 * 0.93) : w - 40, pt = function (k0) { return [x0 + (x1 - x0) * k0 / (N - 1), h * 0.88 + Math.sin(k0 * 0.9) * h * 0.035]; };
     x.lineCap = 'round'; x.lineJoin = 'round';
     x.strokeStyle = 'rgba(255,214,140,0.2)'; x.lineWidth = 3; x.beginPath(); for (i = 0; i < N; i++) { q = pt(i); if (i) x.lineTo(q[0], q[1]); else x.moveTo(q[0], q[1]); } x.stroke();
