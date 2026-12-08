@@ -119,7 +119,7 @@
       var hid = k === 'front' && d[3] !== 'ה' && /(^| )the /.test(a) ? '<p>The vowel under <b>' + esc(d[3]) + '</b> hides a ה: it means <b>the</b>.</p>' : '';
       var frN = P && P.pre.length ? ((famOf(P.pre[0]) || {}).name || 'Front letters') : '', fn = F ? F.name : '';   /* review 5: each piece in its own family (and is never in Day 1) */
       var tail = P && P.pre.length ? '<p>Tap ' + P.pre.map(function (p) { return '<b>' + esc(p) + '</b>'; }).join(', then ') + ' in <b>' + esc(frN) + '</b>, then <b>' + esc(P.base) + '</b> in <b>' + esc(fn) + '</b>.</p>'   /* review 6: the order and the families in one line (the why is at most 3 lines) */
-        : '<p><b>' + esc(a.charAt(0).toUpperCase() + a.slice(1)) + '</b> lives in <b>' + esc(fn) + '</b>.</p>';   /* review 18: a line starts with a capital */
+        : '<p>Its star is in <b>' + esc(fn) + '</b>' + (/^Day [0-9]/.test(fn) ? ', the day it was made or named' : '') + '.</p>';   /* review 21: never "Day lives in Day 1" under יוֹם שְׁלִישִׁי */
       return '<div class="gs-why"><p>It means <b>' + esc(a) + '</b>.</p>' + hid + tail + '</div>';
     }
     if (k === 'trace') return '<div class="gs-why"><p>In order: <b>' + esc(a.split('|').join(' → ')) + '</b></p></div>';
@@ -133,7 +133,7 @@
     if (k === 'trace') return 'The order is ' + a.split('|').join(', then ') + '.';
     if (k === 'find') return 'Look again at each word.';
     if (k === 'count') return a === '1' ? 'Only 1 word fits.' : a === '0' ? 'None of them fit.' : a + ' words fit.';
-    return 'It means ' + a + '.' + (F ? ' ' + (P.base) + ' lives in ' + F.name + '.' : '') + (P && P.pre.length && famOf(P.pre[0]) ? ' ' + P.pre.join(' and ') + (P.pre.length > 1 ? ' live' : ' lives') + ' in ' + famOf(P.pre[0]).name + '.' : '');
+    return 'It means ' + a + '.' + (F ? ' Its star is in ' + F.name + (/^Day [0-9]/.test(F.name) ? ', the day it was made or named' : '') + '.' : '') + (P && P.pre.length && famOf(P.pre[0]) ? ' ' + P.pre.join(' and ') + (P.pre.length > 1 ? ' live' : ' lives') + ' in ' + famOf(P.pre[0]).name + '.' : '');
   }
   function howTo(it) {
     var d = it.d || [], k = d[0];
@@ -352,7 +352,7 @@
     if (!V || !taleOf(n) || V.taleAt === n || !W.TLK) return; V.taleAt = n; var el = document.getElementById('gs-tale');
     if (!el) { el = document.createElement('div'); el.id = 'gs-tale'; el.setAttribute('aria-live', 'polite'); el.style.cssText = 'position:absolute;left:0;right:0;text-align:center;pointer-events:none;z-index:2;transition:opacity .4s'; V.el.appendChild(el); }
     var low = small() && !!(V.it || V.pendIt) || small() && targets().some(function (t1) { var p1; if (t1.kind === 'fam') { var F3 = FAM[t1.id], o3 = (V.nameOff || {})[t1.id]; p1 = scr(F3.az, nameAlt(F3)); if (p1 && o3) p1 = [p1[0] + o3[0], p1[1] + o3[1]]; } else p1 = scr(t1.az, t1.alt); return p1 && p1[1] > innerHeight - stripH() - 90; });   /* review 14: a family's name counts where it is drawn */
-    el.style.bottom = Math.round(small() && !low ? stripH() + 6 : stripH() * 0.28) + 'px';   /* review 16 (own look): on a phone, in play, the line sits over the strip (it fades in 3 s); anywhere higher it covered names he must read */ el.style.textAlign = small() ? 'center' : (V.stripLX || 0) < innerWidth / 2 ? 'right' : 'left'; el.style.padding = small() ? '0 8px' : '0 28px';   /* review 7: on the far side from the travellers */
+    el.style.bottom = Math.round(small() && !low ? stripH() + 6 : stripH() * 0.28) + 'px';   /* review 16 (own look): on a phone, in play, the line sits over the strip (it fades in 3 s); anywhere higher it covered names he must read */ el.style.textAlign = small() && !low ? 'center' : (V.stripLX || 0) < innerWidth / 2 ? 'right' : 'left'; el.style.padding = small() ? '0 8px' : '0 28px';   /* review 21: over the phone's strip too, on the side away from the travellers */   /* review 7: on the far side from the travellers */
     if (small() && V.mode === 'lamps') { el.style.opacity = '0'; return; }   /* review 17: on a phone the lamps and Done fill the space down to the road: no line over them */
     var rt = pic('reb-tuvia'), D = small() ? 48 : 64, sc0 = D / 300; el.innerHTML = (rt ? '<span aria-hidden="true" style="display:inline-block;vertical-align:middle;width:' + D + 'px;height:' + D + 'px;border-radius:50%;margin-right:8px;background:#1b2540 url(' + rt.src + ') no-repeat;background-size:' + Math.round(560 * sc0) + 'px ' + Math.round(1002 * sc0) + 'px;background-position:' + Math.round(-110 * sc0) + 'px ' + Math.round(-2 * sc0) + 'px;box-shadow:0 0 0 2px rgba(255,214,140,.85),0 0 14px rgba(255,200,110,.5)"></span>' : '') + '<span style="display:inline-block;vertical-align:middle">' + TLK.pill('now', taleOf(n)) + '</span>'; el.style.opacity = '1';   /* review 8: Reb Tuvia's face beside his line (the travellers are a picture of their own) */
     clearTimeout(V.taleT); V.taleT = setTimeout(function () { el.style.opacity = '0'; }, 3200);
@@ -755,7 +755,7 @@
             else if (s1) { V.zoom = s1.f; V.mode = 'star'; frameView(); V.goal.fov = Math.max(V.goal.fov, 36); V.mode = 'shown'; }
             repaintFlat(); }, 40);
         }
-        V.pre = []; V.seq = []; built(); repaintFlat();
+        V.pre = []; V.seq = []; built(); if (r.ok && V.mode === 'lamps' && k === 'trace') V.seq = a.split('|'); repaintFlat();   /* review 21: a right order row stays lit, numbered 1, 2, 3, while it is held */
       },
       roundEnd: function (s) { if (!V) return; V.pendIt = null; V.endOn = true; V.it = null; V.mode = ''; V.lampList = []; V.sel = {}; V.seq = []; syncLamps(); V.dawnOn = !!(s && s.stones >= (s.need || 20)); if (V.dawnOn) V.gateT = performance.now() / 1000; V.fl = field(V.lv); var bz = ROAD[Math.min(ROAD.length - 1, V.bends || 0)].az; V.goal = { az: small() ? bz : -6, alt: 23, fov: 60, cx: innerWidth / 2, cy: innerHeight * 0.5 };   /* review 2: the lit chart above, the road and the travellers' lantern along the bottom, only the wall's cap */ built(); repaintFlat(); },
       key: function (e) { key(e); },
