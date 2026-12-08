@@ -140,6 +140,7 @@ var GM_BANK = (function () {
     it('key', 'Black means a road. Land on the road.', 'road', K), it('key', 'The key shows + for a hospital. Land on the hospital.', 'hospital', K),
     it('key', 'Read the key. Land on what blue shows.', 'lake', K), it('key', 'Read the key. Land on what green shows.', 'park', K),
     it('key', 'Read the key. Land on what black shows.', 'road', K), it('key', 'Read the key. Land on what + shows.', 'hospital', K),
+    it('key', 'The key shows a tiny tree for a park. Land on the park.', 'park', K),
     it('rel', 'Land on what is between the park and the lake.', 'road', K),
     it('rel', 'Land on what is next to the road, on its left.', 'park', K),
     it('rel', 'Land on what is next to the road, on its right.', 'lake', K),
@@ -160,10 +161,10 @@ var GM_BANK = (function () {
     it('wheel', 'Land on the month of Rosh Hashanah.', 'Tishrei', M),
     it('wheel', 'Land on the month of Pesach.', 'Nissan', M),
     it('wheel', 'Land on the month that starts the Jewish year.', 'Tishrei', M),
-    it('word', 'How many days are in a week?', 'seven', 'seven|five|ten'),
-    it('word', 'Your birthday is in 7 days. How long is that?', 'one week', 'one week|one month|one year'),
-    it('word', 'The Jewish day starts at night. When does Shabbos start?', 'Friday at sunset', 'Friday at sunset|Shabbos morning')
-  ];
+    it('wheel', 'Count the days of the week to the seventh day. Land on it.', 'Shabbos', W),
+    it('wheel', 'Today is Sunday. Your birthday is in 7 days. Land on its day.', 'Sunday', W),
+    it('wheel', 'The Jewish day starts at night. Land on the day when Shabbos starts at sunset.', 'Friday', W)
+  ];   /* a HIST rung: no word cards (design section 1); the week's facts are landings on the wheel */
   GM_DAYS.forEach(function (d, i) {
     B.A4.push(it('wheel', 'Land on the day after ' + d + '.', GM_DAYS[(i + 1) % 7], W));
     B.A4.push(it('wheel', 'Land on the day before ' + d + '.', GM_DAYS[(i + 6) % 7], W));
@@ -239,7 +240,9 @@ var GM_BANK = (function () {
     it('place', 'Toronto is a Jewish community. Land on its continent.', 'na', 'na|eu|as'),
     it('place', 'Yerushalayim is in Eretz Yisroel. Land on its continent.', 'as', 'as|eu|na'),
     it('place', 'London is a Jewish community. Land on its continent.', 'eu', 'eu|na|au'),
-    it('place', 'England or Antarctica: land on the one with a big Jewish community.', 'england', 'england|an')
+    it('place', 'England or Antarctica: land on the one with a big Jewish community.', 'england', 'england|an'),
+    it('place', 'Eretz Yisroel or Antarctica: land on the one where many Jews live.', 'eretz', 'eretz|an'),
+    it('place', 'New York is a Jewish community. Land on its continent.', 'na', 'na|eu|as')
   ].concat(CITY.map(function (c, i) {
     var o = [CITY[(i + 2) % 6], CITY[(i + 4) % 6]];   /* two cities on other continents (never Yerushalayim and Bnei Brak together) */
     return it('place', 'Land on ' + GM_PLACES[c].n + '.', c, [c, o[0], o[1]].join('|'));

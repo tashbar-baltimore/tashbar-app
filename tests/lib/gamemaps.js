@@ -11,6 +11,19 @@
 const R = require('path').join(__dirname, '..', '..', 'server') + '/';
 const { createRuntime } = require(R + 'runtime.js'), vm = require('vm');
 
+/* every pack question of packs/SocialMore.html by skill (teach, practice, check, re), read from its SSB tables the way a person would see them */
+function packQs() {
+  const h = require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'packs', 'SocialMore.html'), 'utf8'), all = {}, out = {};
+  const re = /const (SSB\w*)=\{/g; let m;
+  while ((m = re.exec(h))) {
+    let i = m.index + m[0].length - 1, d = 0, j = i;
+    for (; j < h.length; j++) { const c = h[j]; if (c === '"') { j++; while (h[j] !== '"') { if (h[j] === '\\') j++; j++; } continue; } if (c === '{') d++; else if (c === '}') { d--; if (!d) break; } }
+    try { Object.assign(all, JSON.parse(h.slice(i, j + 1))); } catch (e) { /* a table that is not plain JSON is skipped */ }
+  }
+  Object.keys(all).forEach(k => { const s = all[k]; out[k] = [].concat(s.teach || [], s.practice || [], s.check || [], s.re || []).map(q => q.q); });
+  return out;
+}
+
 function server() {
   const fails = [], oks = [], f = m => fails.push('map tower (server): ' + m), BOOK = 'SELFTEST_GM1';
   const store = { books: {}, props: { SCHOOL_STAGING_DATABASE_ID: BOOK } };
@@ -82,6 +95,8 @@ function server() {
         if ((m = /day after (\w+)\./.exec(p)) && DAYS[(DAYS.indexOf(m[1]) + 1) % 7] !== d[2]) bad.push(key + ': not the day after');
         if ((m = /day before (\w+)\./.exec(p)) && DAYS[(DAYS.indexOf(m[1]) + 6) % 7] !== d[2]) bad.push(key + ': not the day before');
         if (/seventh day/.test(p) && d[2] !== 'Shabbos') bad.push(key + ': the seventh day is Shabbos');
+        if ((m = /^Today is (\w+)\. .* in 7 days\./.exec(p)) && m[1] !== d[2]) bad.push(key + ': 7 days on is the same day of the week');
+        if (/when Shabbos starts/.test(p) && d[2] !== 'Friday') bad.push(key + ': Shabbos starts on Friday at sunset');
         if (/(Rosh Hashanah|starts the Jewish year)/.test(p) && d[2] !== 'Tishrei') bad.push(key + ': Tishrei');
         if (/Pesach/.test(p) && d[2] !== 'Nissan') bad.push(key + ': Nissan');
         if (/day of the week/.test(p) ? T.join('|') !== DAYS.join('|') : /month/.test(p) && T.join('|') !== MONTHS.join('|')) bad.push(key + ': the wheel must light all its days or months');
@@ -153,6 +168,35 @@ function server() {
     if ((k !== 'pilgrims' && ys.some(y => !y)) || ys.filter(y => y).some((y, i, a) => i && y < a[i - 1]) || ys.some((y, i) => i && y && y === ys[i - 1])) bad.push('list ' + k + ': its cards must end in their year, oldest first');
     LI[k].forEach(c => { const y = /^(.*), (\d{4})$/.exec(c); if (y && !yrHas(y[2], y[1])) bad.push('list ' + k + ': "' + c + '" is not GM_YEARS ' + y[2]); }); });
   if (bad.length) f(bad.slice(0, 8).join('; '));
+  /* 1b. the bank (src/GameMapsBank.js, design section 1): every pack question of a rung the game has a level for, each with a real form */
+  {
+    const BANK = ev('typeof GM_PACKBANK === "object" ? GM_PACKBANK : null'), PK = packQs(), bb = [];
+    const ORD = ev('SS_K12.map(function (r) { return r[0]; })'), opsOf = {};
+    L.forEach(l => { opsOf[l.id] = {}; l.items.forEach(d => { opsOf[l.id][d[0]] = 1; }); });
+    if (!BANK) bb.push('GM_PACKBANK (src/GameMapsBank.js) is missing');
+    else {
+      const rungs = [...new Set(L.map(l => l.skill))];
+      rungs.forEach(k => {
+        const want = PK[k] || [], got = (BANK[k] || []).map(e => e[0]);
+        if (!want.length) bb.push(k + ': no pack questions found');
+        want.filter(q => got.indexOf(q) < 0).forEach(q => bb.push(k + ': pack question missing from the bank: "' + q.slice(0, 60) + '"'));
+        got.filter(q => want.indexOf(q) < 0).forEach(q => bb.push(k + ': bank text not in the pack: "' + q.slice(0, 60) + '"'));
+      });
+      Object.keys(BANK).forEach(k => {
+        if (rungs.indexOf(k) < 0) bb.push(k + ': in the bank but the game has no level for it');
+        let lo = 0;
+        BANK[k].forEach(e => {
+          const fm = e[1], m2 = /^([A-H]\d) (\w+)$/.exec(fm || '');
+          if (/^lesson only: \S/.test(fm)) { lo++; return; }
+          const lv = m2 && L.find(l => l.id === m2[1]);
+          if (!lv || !opsOf[lv.id][m2[2]] || ORD.indexOf(lv.skill) < 0 || ORD.indexOf(lv.skill) > ORD.indexOf(k)) bb.push(k + ': "' + fm + '" is not a level of this rung or an earlier one with that item kind');
+          else if (m2[2] === 'word' && !/^SS\.GEO\./.test(k)) bb.push(k + ': a HIST, JHIST or COMM rung gets no word cards ("' + e[0].slice(0, 40) + '")');
+        });
+        if (/^SS\.GEO\./.test(k) && lo > 2) bb.push(k + ': ' + lo + ' lesson-only questions (a GEO rung that masters may have at most 2)');
+      });
+    }
+    if (bb.length) f('bank: ' + bb.slice(0, 8).join('; '));
+  }
   if (ev('gcRight_(GC_GAMES.maps, "A1", ["head", "Fly up.", "N", "N|E|S|W", ""])') !== null || ev('gcRight_(GC_GAMES.maps, "A1", ' + JSON.stringify(L.find(l => l.id === 'A3').items[0]) + ')') !== null) f('an item that is not in its level must be refused');
 
   /* 2. the ladder: levels in SS_K12 order, none from a skill the ladder does not have; masters only GEO */
