@@ -20,7 +20,7 @@ DECIDED:
 
 OPEN:
 - 2026-12-08 11:55: THE KIT IS LIVE (#1322 merged; Look A, real 3D with painted textures; docs/games/ART-KIT.md). Gate 2 can start now. PLAN (do in this order):
-  1. Merge origin/main into this branch (brings the kit: src/GameKitStage.html TLStage, src/GameKitPlay.html, tests/lib/gamekit.js).
+  1. DONE 2026-12-08 12:10: main (with the kit) is merged in; the games page and harbour checks pass.
   2. Harbour models in code with tools/game-art/models.js (new ids, catalog rows; never rename old ones): lock chamber walls (game-tex-granite / sandstone),
      lock gates (planks), the tide gauge post (planks + painted marks), the boat (planks hull, plaster cabin, rooftile roof), quay houses (plaster/brick/rooftile),
      bollards and rope; water = game-tex-water on a plane, rising with world.line({ k, n }) (the fill input). Reuse game-lantern-2 and game-stone-2 where they fit.
