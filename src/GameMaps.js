@@ -5,11 +5,13 @@
    ONE ITEM SHAPE for every kind: [op, prompt, RIGHT, targets, extra]
      op       head (a compass arrow) | place (a continent, ocean, country, city, line or pole; GM_PLACES) | landform (the coast scene) |
               year (a year or event on the river) | rel (a spot on a map, found by direction or by what is next to it) | key (a spot on the key map) |
-              wheel (a day or a month on the year wheel) | slot (a gap in an order list) | word (a card: a meaning with no place or year)
+              wheel (a day or a month on the year wheel) | slot (a gap in an order list) | word (a card: a meaning with no place or year) |
+              scale (miles from the map's scale, typed on the number pad; the other targets are the two usual mistakes) |
+              deliver (a traveller with a name tag, flown to his place or year; GM_DEEDS)
      prompt   what he reads and hears
      RIGHT    the one right target id (answer())
      targets  every target lit for this item, '|' between them; RIGHT is always one of them, never twice
-     extra    slot: the list id and the card (list:card); else ''
+     extra    slot: the list id and the card (list:card); deliver: the traveller's name; else ''
    The valley maps and lists below are the one copy of their data: the page draws the same ids (a test checks that every spot an item uses is on
    its map and that every direction item matches the map's own positions).
    masters: only GEO rungs (GAME rows in docs/GAME-PLAN.md section 3). HIST, JHIST and COMM rungs are BOTH or lesson rows: evidence only. */
@@ -25,7 +27,9 @@ var GM_LISTS = {
   erev: ['clean the house', 'light candles', 'make Kiddush'],
   moshe: ['he was born', 'his first bike', 'his first day of school', 'his first Chumash'],
   shabbos: ['light candles', 'Kiddush', 'Havdalah'],
-  yomtov: ['Rosh Hashanah', 'Chanukah', 'Pesach']
+  yomtov: ['Rosh Hashanah', 'Chanukah', 'Pesach'],
+  baltimore: ['Fort McHenry is attacked, 1814', 'the B&O Railroad begins, 1827', 'ships still come to the harbor, today'],
+  jbalt: ['Rabbi Avraham Rice arrives, 1840', 'the Lloyd Street Synagogue is built, 1845', 'Ner Israel begins, 1933']
 };
 /* Every place he can land on in the world scenes: id -> { n: its name, k: kind, in: what it is in }. The page draws the same ids (with their
    outlines and points, design section 6); the test re-derives "which continent / which country" answers from in. */
@@ -40,8 +44,27 @@ var GM_PLACES = {
   montreal: { n: 'Montreal', k: 'city', in: 'canada' }, newyork: { n: 'New York', k: 'city', in: 'america' }, melbourne: { n: 'Melbourne', k: 'city', in: 'au' },
   yerushalayim: { n: 'Yerushalayim', k: 'city', in: 'eretz' }, bneibrak: { n: 'Bnei Brak', k: 'city', in: 'eretz' },
   equator: { n: 'the equator', k: 'line' }, northpole: { n: 'the North Pole', k: 'pole' }, southpole: { n: 'the South Pole', k: 'pole' },
-  globe: { n: 'the globe', k: 'desk' }, map: { n: 'the folded map', k: 'desk' }
+  globe: { n: 'the globe', k: 'desk' }, map: { n: 'the folded map', k: 'desk' },
+  /* chapter 3, The Bay Room: Maryland from the air, its neighbours, and Baltimore's own spots */
+  maryland: { n: 'Maryland', k: 'state', in: 'america' }, pennsylvania: { n: 'Pennsylvania', k: 'state', in: 'america' },
+  virginia: { n: 'Virginia', k: 'state', in: 'america' }, florida: { n: 'Florida', k: 'state', in: 'america' }, texas: { n: 'Texas', k: 'state', in: 'america' },
+  baltimore: { n: 'Baltimore', k: 'city', in: 'maryland' }, annapolis: { n: 'Annapolis', k: 'city', in: 'maryland' },
+  oceancity: { n: 'Ocean City', k: 'city', in: 'maryland' }, frederick: { n: 'Frederick', k: 'city', in: 'maryland' },
+  chesapeake: { n: 'the Chesapeake Bay', k: 'bay', in: 'maryland' }, easternshore: { n: 'the Eastern Shore', k: 'region', in: 'maryland' },
+  westernmd: { n: 'Western Maryland', k: 'region', in: 'maryland' },
+  harbor: { n: 'the harbor', k: 'spot', in: 'baltimore' }, fortmchenry: { n: 'Fort McHenry', k: 'spot', in: 'baltimore' },
+  bostation: { n: 'the B&O station', k: 'spot', in: 'baltimore' }, lloydst: { n: 'the Lloyd Street Synagogue', k: 'spot', in: 'baltimore' },
+  nerisrael: { n: 'Ner Israel', k: 'spot', in: 'baltimore' },
+  scale: { n: 'the scale', k: 'helper' }, key: { n: 'the key', k: 'helper' }, compass: { n: 'the compass rose', k: 'helper' }
 };
+/* Where the Maryland spots are, [east, north] (longitude and latitude, rounded): direction items are re-derived from these by the test. */
+var GM_MD = { maryland: [-76.8, 39.0], baltimore: [-76.61, 39.29], annapolis: [-76.49, 38.98], oceancity: [-75.08, 38.34], frederick: [-77.41, 39.41],
+  westernmd: [-78.76, 39.65], easternshore: [-75.9, 38.6], chesapeake: [-76.35, 38.75], pennsylvania: [-77.5, 40.9] };
+/* Baltimore's years (SS.HIST.L04.01, SS.JHIST.L04.01: the pack's own years); the order lists below are built from them, oldest first. */
+var GM_YEARS = { 1814: 'Fort McHenry is attacked', 1827: 'the B&O Railroad begins', 1840: 'Rabbi Avraham Rice arrives', 1845: 'the Lloyd Street Synagogue is built', 1933: 'Ner Israel begins' };
+/* Travellers (deliver items): each one's place and year, the pack's own pairing. A deliver item lights exactly one target that fits him. */
+var GM_DEEDS = { 'Francis Scott Key': ['fortmchenry', '1814'], 'the first B&O train': ['bostation', '1827'], 'Rabbi Avraham Rice': ['baltimore', '1840'],
+  'the builders of the Lloyd Street Synagogue': ['lloydst', '1845'], 'the first Ner Israel bochurim': ['nerisrael', '1933'] };
 /* The coast scene (SS.GEO.L03.02): exactly one of each landform and water. */
 var GM_LANDFORMS = ['mountain', 'valley', 'island', 'peninsula', 'river', 'lake', 'bay', 'ocean'];
 var GM_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Shabbos'];
@@ -206,6 +229,85 @@ var GM_BANK = (function () {
     it('year', 'Land on the newest thing on Moshe\'s timeline.', 'his first Chumash', GM_LISTS.moshe.join('|')),
     it('rel', 'On a timeline, land on the side where the first thing goes.', 'left', 'left|right')
   ]);
+
+  /* C1 Maryland from the air (SS.GEO.L04.01): the capital, the biggest city, the bay that splits it, the Eastern Shore, the mountains in the west,
+     the ocean on its east coast, the state to its north; which way to drive. One word card (the rockfish). */
+  var MDC = 'annapolis|baltimore|oceancity', MDR = 'chesapeake|easternshore|westernmd';
+  B.C1 = [
+    it('place', 'Land on Maryland\'s capital, where its leaders work.', 'annapolis', MDC),
+    it('place', 'Land on the city where Maryland\'s state leaders work.', 'annapolis', 'annapolis|baltimore|frederick'),
+    it('place', 'Land on Maryland\'s biggest city.', 'baltimore', 'baltimore|annapolis|frederick'),
+    it('place', 'Land on the beach town by the ocean.', 'oceancity', 'oceancity|frederick|baltimore'),
+    it('place', 'Land on the bay that splits Maryland in two.', 'chesapeake', MDR),
+    it('place', 'Land on the land east of the Chesapeake Bay.', 'easternshore', MDR),
+    it('place', 'Land where Maryland\'s mountains are.', 'westernmd', MDR),
+    it('place', 'You want to see mountains in Maryland. Land where you go.', 'westernmd', 'westernmd|easternshore|chesapeake'),
+    it('place', 'Land on the water where Maryland\'s rockfish are caught.', 'chesapeake', 'chesapeake|westernmd|easternshore'),
+    it('place', 'Land on the ocean that touches Maryland\'s east coast.', 'atlantic', 'atlantic|pacific|arctic'),
+    it('place', 'Land on the state just north of Maryland.', 'pennsylvania', 'pennsylvania|florida|texas'),
+    it('head', 'Drive from Baltimore to the beach at Ocean City. Which way?', 'E', D4),
+    it('head', 'From Baltimore, which way are Maryland\'s mountains?', 'W', D4),
+    it('head', 'From the Chesapeake Bay, which way is the Eastern Shore?', 'E', D4),
+    it('head', 'From the Eastern Shore, which way is the Chesapeake Bay?', 'W', D4),
+    it('head', 'From Maryland, which way is Pennsylvania?', 'N', D4),
+    it('head', 'From Annapolis, which way is Baltimore?', 'N', D4),
+    it('rel', 'On a map, land on the side that is east.', 'right', 'right|left'),
+    it('word', 'Which fish is Maryland famous for?', 'the rockfish', 'the rockfish|the polar bear|the camel')
+  ];
+  /* C2 How far? (SS.GEO.L04.02): miles = inches x miles per inch, typed on the pad; the fuel tank fills to his number. The other targets are the
+     two mistakes boys make (adding, or just the inches); a miss shows which one he made. Push mode (two steps): hours = miles / miles per hour (the mistakes: the miles, or the speed). */
+  function far(per, inches, place) {
+    return it('scale', '1 inch = ' + per + ' miles. ' + place + ' is ' + inches + (inches === 1 ? ' inch' : ' inches') + ' away. How many miles?',
+      String(per * inches), [per * inches, per + inches, inches].map(String).join('|'));
+  }
+  function hours(per, inches, mph) {
+    var miles = per * inches;
+    return it('scale', '1 inch = ' + per + ' miles. The trip is ' + inches + ' inches. Abba drives ' + mph + ' miles an hour. How many hours?',
+      String(miles / mph), [miles / mph, miles, mph].map(String).join('|'));
+  }
+  B.C2 = [far(10, 4, 'The next town'), far(5, 3, 'The park'), far(100, 4, 'Boston'), far(20, 1, 'The lake'), far(10, 6, 'The farm'),
+    far(2, 5, 'The store'), far(50, 3, 'Ocean City'), far(10, 2, 'School'), far(25, 2, 'Annapolis'), far(10, 7, 'The bridge'),
+    far(5, 6, 'The beach'), far(100, 2, 'Philadelphia'), far(50, 4, 'The mountains'), far(20, 3, 'The harbor'), far(2, 9, 'The shul'),
+    hours(50, 2, 50), hours(50, 4, 50), hours(100, 2, 50),
+    it('rel', 'Land on the map helper that tells how far one inch really is.', 'scale', 'scale|key|compass'),
+    it('rel', 'Land on the map helper that tells what the colors mean.', 'key', 'key|scale'),
+    it('word', 'Which tool helps you measure inches on a map?', 'a ruler', 'a ruler|a spoon|a clock')
+  ];
+  /* C3 Baltimore's years (SS.HIST.L04.01, evidence only): the order, the years, the places and who went where; the "why" stays with the lesson. */
+  var BS = 'harbor|fortmchenry|bostation';
+  B.C3 = slots('baltimore', 'Baltimore\'s story, oldest first.').concat([
+    it('year', 'Land on the year the British attacked Fort McHenry.', '1814', '1814|1914|2014'),
+    it('year', 'Land on the year the B&O Railroad began.', '1827', '1827|1814|2014'),
+    it('year', 'Land on the year that came first.', '1814', '1814|1827'),
+    it('year', 'Land on the later year.', '1827', '1827|1814'),
+    it('year', 'Ships still come to the harbor. Land on when.', 'today', '1814|1827|today'),
+    it('deliver', 'Fly Francis Scott Key to the fort where he wrote the Star-Spangled Banner.', 'fortmchenry', BS, 'Francis Scott Key'),
+    it('deliver', 'Fly Francis Scott Key to the year he saw the flag over the fort.', '1814', '1814|1827|today', 'Francis Scott Key'),
+    it('deliver', 'Fly the first B&O train to the year it ran.', '1827', '1814|1827|today', 'the first B&O train'),
+    it('deliver', 'Fly the first B&O train to its station.', 'bostation', BS, 'the first B&O train'),
+    it('place', 'Land on the place where ships load and unload.', 'harbor', BS),
+    it('place', 'Your class visits a fort that guarded the harbor. Land on it.', 'fortmchenry', BS),
+    it('place', 'Land on where trains took goods from the ships.', 'bostation', BS),
+    it('place', 'Land on the city where Fort McHenry stands.', 'baltimore', 'baltimore|oceancity|frederick'),
+    it('place', 'Ships made this city grow into a busy port. Land on it.', 'baltimore', 'baltimore|frederick|westernmd')
+  ]);
+  /* C4 Baltimore's shuls and yeshivos (SS.JHIST.L04.01, evidence only) */
+  var JS = 'lloydst|nerisrael|fortmchenry';
+  B.C4 = slots('jbalt', 'Baltimore\'s Jewish story, oldest first.').concat([
+    it('year', 'Land on the year Rabbi Avraham Rice came to Baltimore.', '1840', '1840|1940|2040'),
+    it('year', 'Land on the year the Lloyd Street Synagogue was built.', '1845', '1845|1745|1945'),
+    it('year', 'Land on the year Ner Israel began.', '1933', '1933|1845|1840'),
+    it('year', 'The Lloyd Street Synagogue, or Ner Israel? Land on the year that came first.', '1845', '1845|1933'),
+    it('year', 'Land on the later year.', '1933', '1933|1840'),
+    it('deliver', 'Fly Rabbi Avraham Rice to the year he came to Baltimore.', '1840', '1840|1845|1933', 'Rabbi Avraham Rice'),
+    it('deliver', 'Fly Rabbi Avraham Rice to the city where he taught people to keep Shabbos.', 'baltimore', 'baltimore|annapolis|oceancity', 'Rabbi Avraham Rice'),
+    it('deliver', 'Fly the first Ner Israel bochurim to their yeshiva.', 'nerisrael', JS, 'the first Ner Israel bochurim'),
+    it('deliver', 'Fly the builders of the Lloyd Street Synagogue to their year.', '1845', '1840|1845|1933', 'the builders of the Lloyd Street Synagogue'),
+    it('place', 'Land on the oldest shul building in Maryland.', 'lloydst', JS),
+    it('place', 'Your family visits the old shul on Lloyd Street. Land on it.', 'lloydst', 'lloydst|nerisrael|bostation'),
+    it('place', 'Land on the yeshiva that began in 1933.', 'nerisrael', JS),
+    it('place', 'The Lloyd Street Synagogue is the oldest shul building in a state. Land on that state.', 'maryland', 'maryland|texas|florida')
+  ]);
   return B;
 })();
 
@@ -221,16 +323,20 @@ var GM_BANK = (function () {
     { id: 'B3', ch: 'm2', op: 'landform', skill: 'SS.GEO.L03.02', name: 'Islands, rivers and mountains' },
     { id: 'B4', ch: 'm2', op: 'place', skill: 'SS.GEO.L03.03', name: 'Globe, map and equator' },
     { id: 'B5', ch: 'm2', op: 'place', skill: 'SS.COMM.L03.01', name: 'Kehillos around the world' },
-    { id: 'B6', ch: 'm2', op: 'slot', skill: 'SS.HIST.L03.01', name: 'Earlier and later' }
+    { id: 'B6', ch: 'm2', op: 'slot', skill: 'SS.HIST.L03.01', name: 'Earlier and later' },
+    { id: 'C1', ch: 'm3', op: 'place', skill: 'SS.GEO.L04.01', name: 'Maryland from the air' },
+    { id: 'C2', ch: 'm3', op: 'scale', skill: 'SS.GEO.L04.02', name: 'How far?' },
+    { id: 'C3', ch: 'm3', op: 'slot', skill: 'SS.HIST.L04.01', name: 'Baltimore\'s years' },
+    { id: 'C4', ch: 'm3', op: 'slot', skill: 'SS.JHIST.L04.01', name: 'Baltimore\'s shuls and yeshivos' }
   ];
   L.forEach(function (x) { x.items = bank(x.id); });
   GC_GAMES.maps = {
     id: 'maps',
     name: 'The Map Tower',
     levels: L,
-    chapters: [{ id: 'm1', name: 'Flight School' }, { id: 'm2', name: 'The Globe Hall' }],
+    chapters: [{ id: 'm1', name: 'Flight School' }, { id: 'm2', name: 'The Globe Hall' }, { id: 'm3', name: 'The Bay Room' }],
     answer: function (lv, d) { return d && d.length === 5 && d[2] != null && String(d[3]).split('|').indexOf(String(d[2])) >= 0 ? String(d[2]) : null; },
     target: function (grade) { return grade != null && grade <= 3 ? 8000 : grade != null && grade <= 5 ? 7000 : 6000; },
-    masters: { 'SS.GEO.L02.01': ['A1', 'A2'], 'SS.GEO.L02.02': ['A3'], 'SS.GEO.L03.01': ['B1', 'B2'], 'SS.GEO.L03.02': ['B3'], 'SS.GEO.L03.03': ['B4'] }
+    masters: { 'SS.GEO.L02.01': ['A1', 'A2'], 'SS.GEO.L02.02': ['A3'], 'SS.GEO.L03.01': ['B1', 'B2'], 'SS.GEO.L03.02': ['B3'], 'SS.GEO.L03.03': ['B4'], 'SS.GEO.L04.01': ['C1'], 'SS.GEO.L04.02': ['C2'] }
   };
 })();

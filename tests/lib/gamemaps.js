@@ -23,7 +23,12 @@ function server() {
   /* 1. the item shape, one right target, the server agrees */
   const L = ev('GC_GAMES.maps.levels.map(function (l) { return { id: l.id, op: l.op, ch: l.ch, skill: l.skill, items: l.items() }; })');
   const V = ev('GM_VALLEY'), K = ev('GM_KEYMAP'), LI = ev('GM_LISTS'), DAYS = ev('GM_DAYS'), MONTHS = ev('GM_MONTHS');
-  const OPS = ['head', 'rel', 'key', 'wheel', 'slot', 'word', 'place', 'landform', 'year'], bad = [];
+  const OPS = ['head', 'rel', 'key', 'wheel', 'slot', 'word', 'place', 'landform', 'year', 'scale', 'deliver'], bad = [];
+  const MD = ev('GM_MD'), YRS = ev('GM_YEARS'), DEEDS = ev('GM_DEEDS');
+  /* the one compass way from a to b on Maryland's map: the bigger move wins, and it must be at least 1.5 times the other (else no clear way) */
+  const mdWay = (a, b) => { const dx = MD[b][0] - MD[a][0], dy = MD[b][1] - MD[a][1];
+    return Math.abs(dx) >= 1.5 * Math.abs(dy) ? (dx > 0 ? 'E' : 'W') : Math.abs(dy) >= 1.5 * Math.abs(dx) ? (dy > 0 ? 'N' : 'S') : ''; };
+  const mdId = nm => Object.keys(MD).filter(k => P[k] && (P[k].n === nm || P[k].n === 'the ' + nm || (nm === 'Maryland\'s mountains' && k === 'westernmd')))[0];
   const P = ev('GM_PLACES'), LF = ev('GM_LANDFORMS');
   const contOf = id => { let x = id; for (let i = 0; i < 4 && P[x] && P[x].k !== 'continent'; i++) x = P[x].in; return x; };
   const byName = nm => Object.keys(P).filter(k => P[k].n === nm || P[k].n === 'the ' + nm);
@@ -88,14 +93,36 @@ function server() {
         if ((m = /Land on the one that is an? (continent|ocean)\./.exec(p)) && T.filter(t => P[t].k === m[1]).join() !== d[2]) bad.push(key + ': not the one ' + m[1]);
       }
       if (d[0] === 'landform' && (T.some(t => LF.indexOf(t) < 0) || ((m = /^Land on the (\w+)\.$/.exec(p)) && m[1] !== d[2]))) bad.push(key + ': not that landform on the coast');
-      if (d[0] === 'year' && T.every(t => /^\d{4}$/.test(t))) {
+      if (d[0] === 'year' && T.every(t => /^\d{4}$/.test(t)) && /\b(first|earlier|later)\b/.test(p)) {
         const ys = T.map(Number), want = /later/.test(p) ? Math.max(...ys) : Math.min(...ys);
         if (String(want) !== d[2]) bad.push(key + ': not the ' + (/later/.test(p) ? 'later' : 'earlier') + ' year');
+      }
+      if (d[0] === 'head' && (m = /^(?:From|Drive from) (.+?)(?: to the beach at (.+?))?, which way (?:is|are) (.+?)\?$|^Drive from (.+?) to the beach at (.+?)\. Which way\?$/.exec(p))) {
+        const a = mdId(m[1] || m[4]), b = mdId(m[3] || m[5]);
+        if (!a || !b || mdWay(a, b) !== d[2]) bad.push(key + ': not Maryland\'s own way (' + a + ' to ' + b + ')');
+      }
+      if (d[0] === 'scale') {
+        const s1 = /^1 inch = (\d+) miles\. .*? is (\d+) inch(?:es)? away\. How many miles\?$/.exec(p), s2 = /^1 inch = (\d+) miles\. The trip is (\d+) inches\. Abba drives (\d+) miles an hour\. How many hours\?$/.exec(p);
+        const want = s1 ? s1[1] * s1[2] : s2 ? s2[1] * s2[2] / s2[3] : NaN;
+        if (!(want > 0) || want % 1 || String(want) !== d[2]) bad.push(key + ': not the scale\'s miles or hours (whole numbers only)');
+      }
+      if (d[0] === 'deliver') {
+        const deed = DEEDS[d[4]], fit = deed ? T.filter(t => deed.indexOf(t) >= 0) : [];
+        if (fit.length !== 1 || fit[0] !== d[2]) bad.push(key + ': exactly one lit target must fit the traveller');
+        if (T.some(t => !P[t] && !/^\d{4}$|^today$/.test(t))) bad.push(key + ': a target that is not a place or a year');
+      }
+      if (d[0] === 'year' && (m = /the year (?:the British attacked Fort McHenry|the B&O Railroad began|Rabbi Avraham Rice came to Baltimore|the Lloyd Street Synagogue was built|Ner Israel began)\./.exec(p))) {
+        const ev2 = { 'the British attacked Fort McHenry': 'Fort McHenry is attacked', 'the B&O Railroad began': 'the B&O Railroad begins', 'Rabbi Avraham Rice came to Baltimore': 'Rabbi Avraham Rice arrives', 'the Lloyd Street Synagogue was built': 'the Lloyd Street Synagogue is built', 'Ner Israel began': 'Ner Israel begins' };
+        const name = ev2[m[0].replace(/^the year /, '').replace(/\.$/, '')];
+        if (YRS[d[2]] !== name) bad.push(key + ': not that event\'s year');
       }
       if (/[ӀЀ-ӿ]/.test(p) || /\bbite\b/i.test(p)) bad.push(key + ': stray letters or a word we never use');
     });
     if (Object.keys(words).length > 3 || nw * 6 > l.items.length) bad.push(l.id + ': too many word cards (' + nw + ' of ' + l.items.length + ')');
   });
+  ['baltimore', 'jbalt'].forEach(k => { const ys = LI[k].map(c => (/(\d{4}|today)$/.exec(c) || [])[1]).map(y => y === 'today' ? 9999 : +y);
+    if (ys.some(y => !y) || ys.some((y, i) => i && y <= ys[i - 1])) bad.push('list ' + k + ': its cards must end in their year, oldest first');
+    LI[k].forEach(c => { const y = /(\d{4})$/.exec(c); if (y && (!YRS[y[1]] || c.indexOf(YRS[y[1]]) !== 0)) bad.push('list ' + k + ': "' + c + '" is not GM_YEARS ' + (y && y[1])); }); });
   if (bad.length) f(bad.slice(0, 8).join('; '));
   if (ev('gcRight_(GC_GAMES.maps, "A1", ["head", "Fly up.", "N", "N|E|S|W", ""])') !== null || ev('gcRight_(GC_GAMES.maps, "A1", ' + JSON.stringify(L.find(l => l.id === 'A3').items[0]) + ')') !== null) f('an item that is not in its level must be refused');
 
