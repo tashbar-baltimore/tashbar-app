@@ -8,6 +8,7 @@
        height on screen is measured (B4);
      - with no three.js (no WebGL, or the file cannot be reached) the stage gives the flat version, never an error;
      - destroy() leaves nothing behind;
+     - a painted model (art/models) loads through stage.model with three.js's GLTFLoader from web/vendor/three, wearing its paintings;
      - every texture id names its real painting (TLStage.FILES), and that file is in art/pics.
    Returns { fails, oks }. */
 const fs = require('fs'), path = require('path');
@@ -86,6 +87,25 @@ async function page(pg) {
       return { bad };
     });
     v.bad.forEach(f);
+    if (r.three) {   /* a painted model loads through the kit, wearing its paintings; a missing one gives null, never an error */
+      if (!fs.existsSync(path.join(VENDOR, 'GLTFLoader.js')) || !fs.existsSync(path.join(VENDOR, 'BufferGeometryUtils.js'))) f('web/vendor/three/GLTFLoader.js and BufferGeometryUtils.js must be in the project');
+      const ART = path.join(__dirname, '..', '..', 'art'), lib = r2 => { const u = new URL(r2.request().url()), m = /^\/(models|pics)\/([a-z0-9-]+\.(glb|webp))$/.exec(u.pathname), file = m && path.join(ART, m[1], m[2]);
+        return file && fs.existsSync(file) ? r2.fulfill({ contentType: m[3] === 'glb' ? 'model/gltf-binary' : 'image/webp', body: fs.readFileSync(file) }) : r2.abort(); };
+      await pg.route(/\/(models|pics)\//, lib);
+      const md = await pg.evaluate(async () => {
+        const el = document.createElement('div'); el.style.cssText = 'position:fixed;left:0;top:0;width:320px;height:240px'; document.body.appendChild(el);
+        const S = await TLStage.make(el, { mood: 'day' }); const out = {};
+        try { const o = await S.model('game-stone-2'), none = await S.model('no-such-model');
+          let meshes = 0, painted = 0; if (o) o.traverse(k => { if (k.isMesh) { meshes++; if (k.material && k.material.map) painted++; } });
+          out.meshes = meshes; out.painted = painted; out.none = none; } catch (e) { out.err = String(e).slice(0, 200); }
+        S.destroy(); el.remove(); return out; });
+      await pg.unroute(/\/(models|pics)\//, lib);
+      if (md.err) f('stage.model crashed: ' + md.err);
+      else if (!md.meshes) f('stage.model("game-stone-2") gave no model');
+      else if (md.painted < md.meshes) f('stage.model("game-stone-2"): ' + (md.meshes - md.painted) + ' of ' + md.meshes + ' parts wear no painting');
+      if (md.none !== null && !md.err) f('stage.model of a missing id must give null');
+      if (!md.err && md.meshes) oks.push('game kit world: painted models load through stage.model (game-stone-2: ' + md.meshes + ' painted parts); a missing one gives null');
+    }
     if (r.three) {   /* shine: metals get a painted room to reflect; without it, none; destroy frees it */
       const sh = await pg.evaluate(async () => { const el = document.createElement('div'); el.style.cssText = 'position:fixed;left:0;top:0;width:200px;height:150px'; document.body.appendChild(el);
         const a = await TLStage.make(el, { mood: 'gold', shine: true }), b = await TLStage.make(el, { mood: 'gold' });

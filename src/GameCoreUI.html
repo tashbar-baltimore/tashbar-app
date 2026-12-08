@@ -113,7 +113,7 @@
       '#tlg .tlg-help{margin-top:10px}',
       '#tlg .tlg-keys:not(.tlg-long)>.tlg-c:nth-child(odd):last-child{grid-column:1 / -1;justify-self:center;width:calc(50% - 5px)}' +
       '#tlg .tlg-keys{grid-template-columns:repeat(2,minmax(110px,150px))}#tlg .tlg-keys.tlg-long{grid-template-columns:minmax(200px,300px)}',
-      '#tlg .tlg-keys .tlk{font-size:clamp(20px,3.2vh,28px);white-space:normal;line-height:1.15;min-height:clamp(56px,9vh,74px)}#tlg .tlg-c{display:flex}#tlg .tlg-c>.tlk{flex:1}',
+      '#tlg .tlg-keys .tlk{font-size:clamp(20px,3.2vh,28px);white-space:normal;line-height:1.15;min-height:clamp(56px,9vh,74px)}#tlg .tlg-keys.tlg-big .tlk{font-size:clamp(40px,6.4vh,48px);line-height:1.05}#tlg .tlg-keys.tlg-big.tlg-long{grid-template-columns:minmax(240px,440px)}#tlg .tlg-c{display:flex}#tlg .tlg-c>.tlk{flex:1}',
       '#tlg .tlg-build{display:flex;flex-direction:column;gap:8px;grid-template-columns:none}#tlg .tlg-brow{display:flex;align-items:center;gap:8px}#tlg .tlg-blab{min-width:84px;font-weight:800;font-size:18px;line-height:1.1;text-align:right}#tlg .tlg-blab small{display:block;font-size:13px;font-weight:700;opacity:.7}',
       '#tlg .tlg-pegs{display:grid;grid-template-columns:repeat(10,44px);gap:4px}#tlg .tlg-pegs .tlk{min-width:0;min-height:44px;padding:0;justify-content:center}#tlg .tlg-pegs .tlk[aria-pressed=true]{box-shadow:0 0 0 3px #1f8a4c}#tlg .tlg-bgo{display:flex;justify-content:center}#tlg .tlg-c-in{opacity:.55}#tlg .tlg-turn{display:inline-block;min-width:1.4em;border-radius:50%;background:#1f8a4c;color:#fff;font-size:.8em}',
       '#tlg .tlg-line,#tlg .tlg-slide,#tlg .tlg-cents{display:flex;flex-direction:column;align-items:center;gap:10px;grid-template-columns:none}#tlg .tlg-lsvg{width:min(640px,88vw);height:auto}#tlg .tlg-lsvg.tall{width:auto;height:min(300px,36vh)}#tlg .tlg-lkeys{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#tlg .tlg-lkeys .tlk{flex:0 0 auto;width:auto;min-width:64px;min-height:48px;font-size:20px}',
@@ -123,7 +123,7 @@
       '#tlg .tlg-wkeys{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}#tlg .tlg-wkeys:focus-within{position:static;width:auto;height:auto;overflow:visible}',
       '#tlg .tlg-c-off>.tlk{opacity:1;color:#9aa3b2;background:#eef1f5;box-shadow:none}#tlg .tlg-c-right{border-radius:18px;box-shadow:0 0 0 4px #1f8a4c}',
       '#tlg .tlg-spot{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;max-width:900px}#tlg .tlg-spot .tlk{font-size:clamp(40px,6.4vh,52px);font-weight:700;min-height:0;padding:2px 10px;line-height:1.2;white-space:nowrap}',
-      '#tlg .tlg-spot .tlk.tlg-c-right{border-radius:14px;box-shadow:0 0 0 4px #1f8a4c}#tlg .tlg-blocks{grid-template-columns:repeat(6,minmax(52px,74px))}#tlg .tlg-blocks .tlk{font-size:clamp(40px,6vh,48px);text-transform:none;padding:0}#tlg .tlg-blocks .tlk-main{grid-column:span 2;font-size:22px}',
+      '#tlg .tlg-spot .tlk[aria-pressed="true"]{border-radius:14px;box-shadow:0 0 0 4px #2f6fb5}#tlg .tlg-spot .tlk.tlg-c-right{border-radius:14px;box-shadow:0 0 0 4px #1f8a4c}#tlg .tlg-blocks{grid-template-columns:repeat(6,minmax(52px,74px))}#tlg .tlg-blocks .tlk{font-size:clamp(40px,6.4vh,48px);text-transform:none;padding:0}#tlg .tlg-blocks .tlk-main{grid-column:span 2;font-size:22px}',
       '#tlg .tlg-q.long{font-size:clamp(22px,3.6vh,32px);white-space:normal;line-height:1.35;letter-spacing:0;font-weight:600;max-width:640px}#tlg .tlg-q.long .tlg-in{min-width:3em}#tlg .tlg-q mark{background:#ffe9a8;color:inherit;border-radius:6px;padding:0 4px}',
       '#tlg .tlg-tag{font-size:15px;font-weight:700;letter-spacing:1px;color:#8a5a12;text-transform:uppercase;margin-bottom:2px}',
       '#tlg .tlg-panel{margin:auto;background:rgba(255,255,255,.96);border-radius:26px;box-shadow:0 16px 50px rgba(20,40,80,.3);padding:22px 26px;width:min(560px,92vw);max-height:86vh;overflow:auto;box-sizing:border-box;text-align:center}',
@@ -175,7 +175,7 @@
      tiles always spell the answer; the arrow keys slide it) or 'cents' (he lays out coins: cents(item) gives { pre: '$7 and', coins: [{ name,
      value, pic }], max }; the tray shows only the cents he laid out; the answer is that number of cents; keys 1-4 add a coin, Backspace takes the
      last back) */
-  function inputOf(it) { var g = S && GAMES[S.id]; if (g && typeof g.inputFor === 'function') { try { var m = g.inputFor(it); if (m === 'spot' || m === 'blocks' || m === 'choices' || m === 'pad' || m === 'build' || m === 'order' || m === 'world' || m === 'fill' || m === 'step' || m === 'slide' || m === 'cents') return m; } catch (e) {} } return choicy() ? 'choices' : 'pad'; }
+  function inputOf(it) { var g = S && GAMES[S.id]; if (g && typeof g.inputFor === 'function') { try { var m = g.inputFor(it); if (m === 'spot' || m === 'multi' || m === 'blocks' || m === 'choices' || m === 'pad' || m === 'build' || m === 'order' || m === 'world' || m === 'fill' || m === 'step' || m === 'slide' || m === 'cents') return m; } catch (e) {} } return choicy() ? 'choices' : 'pad'; }
   function rightOf(lv, d) { var g = GAMES[S.id]; return String(g.answer(lvOf(lv), d)); }
   /* optional hooks a game may give (docs/games/CORE-API.md): mapTop(view) -> html or {html, say} at the top of the map screen; hud(round) ->
      html (button-kit pills) on the play screen's top bar; endLines(sum) -> plain lines on the round's end card. A hook that throws is skipped. */
@@ -184,6 +184,26 @@
      something; it shows only when the Kingdom page is loaded */
   function kingdomBtn(label) { return W.TLKINGDOM && W.TLKINGDOM.open ? K().quiet(label, 'data-tlg="kingdom"') : ''; }
   function world(fn, a) { try { var gw = GAMES[S.id].world; if (gw && gw[fn]) gw[fn](a, S.api); } catch (e) { try { console.error('TLGAME world', fn, e); } catch (x) {} } }
+  /* THE KEY GATE (B5: no answer lands before the targets are shown; G-E7, 2026-12-08). A game that registers liveGate: true keeps every answer
+     input of an item (the keys 1-9, Enter, Tab, its key buttons, a tap in the scene, api.answer) inert until the world calls api.live() (the
+     targets are on screen now) or api.live(ms) (they will be in ms; at most LIVE_MAX). The core's own fallback opens the gate LIVE_MS after the
+     item is drawn if the world says nothing, so the gate never stays shut. His clock starts when the gate opens. Games without liveGate: no gate. */
+  var LIVE_MS = 3000, LIVE_MAX = 8000;
+  function gateItem(R) {
+    clearTimeout(R.gateT); R.shut = false; var g = GAMES[S.id];
+    if (!g || !g.liveGate) return;
+    R.shut = true; R.gateT = setTimeout(function () { liveNow(R); }, LIVE_MS);
+  }
+  function liveNow(R) {
+    if (!S || S.round !== R || !R.shut) return;
+    clearTimeout(R.gateT); R.shut = false; R.t0 = now();
+    var p = document.querySelector('#tlg .tlg-pad'); if (p) { p.removeAttribute('inert'); p.removeAttribute('aria-disabled'); }
+  }
+  function liveCall(ms) {
+    var R = S && S.round; if (!R || !R.shut) return false; ms = Number(ms);
+    if (ms > 0) { clearTimeout(R.gateT); R.gateT = setTimeout(function () { liveNow(R); }, Math.min(LIVE_MAX, ms)); return true; }
+    liveNow(R); return true;
+  }
 
   function top(title, extra) {
     var k = K();
@@ -270,12 +290,13 @@
     if (R.input === 'slide') { try { R.slide = slideOf(GAMES[S.id].slide(R.item) || {}); } catch (e) { R.slide = null; } if (R.slide) R.typed = slideVal(R.slide); }
     if (R.input === 'cents') { try { R.coins = coinsOf(GAMES[S.id].cents(R.item) || {}); } catch (e) { R.coins = null; } }
     if (R.input === 'world') { try { R.world = (GAMES[S.id].targets(R.item) || []).slice(0, 9).map(function (t) { return t && typeof t === 'object' ? { v: String(t.v), name: String(t.name != null ? t.name : t.v) } : { v: String(t), name: String(t) }; }); } catch (e) { R.world = []; } }
+    R.multi = null; if (R.input === 'multi') R.multi = [];
     if (R.input === 'build') { try { R.build = (GAMES[S.id].build(R.item) || []).slice(0, 4).map(function (p) { return { name: String(p.name || ''), place: String(p.place || ''), value: Number(p.value) || 1, n: 0 }; }); } catch (e) { R.build = []; } }
     if (R.input === 'order') { try { R.order = (GAMES[S.id].order(R.item) || []).map(String).slice(0, 4); } catch (e) { R.order = []; } R.picked = []; }
-    if (R.input === 'spot') { try { R.spot = (GAMES[S.id].spot(R.item) || []).map(String); } catch (e) { R.spot = []; } }
+    if (R.input === 'spot' || R.input === 'multi') { try { R.spot = (GAMES[S.id].spot(R.item) || []).map(String); } catch (e) { R.spot = []; } }
     if (R.input === 'blocks') { try { R.blocks = (GAMES[S.id].blocks(R.item) || []).map(String).slice(0, 18); } catch (e) { R.blocks = []; } }
     R.choices = null; if (R.input === 'choices' && typeof GAMES[S.id].choices === 'function') { try { R.choices = (GAMES[S.id].choices(R.item) || []).map(String).slice(0, 4); } catch (e) { R.choices = []; } if (R.choices.indexOf(String(R.item.a)) < 0) { R.choices = R.choices.slice(0, 3); R.choices.splice(rnd(R.choices.length + 1), 0, String(R.item.a)); } }   /* the right key is always on the ring */
-    S.screen = 'play'; drawPlay(); world('item', R.item);
+    gateItem(R); S.screen = 'play'; drawPlay(); world('item', R.item);
     try { requestAnimationFrame(function () { requestAnimationFrame(function () { if (S && S.round === R && !R.typed) R.t0 = now(); }); }); } catch (e) {}   /* his clock starts when the fact is really on screen (playtest #1252) */
   }
   function show(it) { var g = GAMES[S.id]; return g.show ? g.show(it) : { text: it.d.join(' ' + it.op + ' '), say: '' }; }
@@ -289,7 +310,12 @@
       if (acc >= 0.8) { var med = median(oks.map(function (a) { return a.ms; }).filter(function (x) { return x >= 400; })); pace = k.pill('rank', (med / 1000).toFixed(1) + ' seconds a ' + w('item') + ((lvOf(R.lv) || {}).best ? ' · your best ' + ((lvOf(R.lv).best) / 1000).toFixed(1) : '')); }
     }
     var keys = '', pad, spotQ = '';
-    if (R.spot) {   /* SPOT (G-E4): every word is a big tap target in the card; the Clean key says the document has no mistake */
+    if (R.multi) {   /* MULTI (G-E4): he taps every word that needs a fix (a tap again lets it go), then Check; the answer is the indices joined by ',' */
+      var want = fix ? String(it.a).split(',') : [];
+      R.spot.forEach(function (wd, i) { spotQ += k.quiet(wd, 'data-tlg="m" data-m="' + i + '" aria-pressed="' + (R.multi.indexOf(i) >= 0 ? 'true' : 'false') + '"', fix && want.indexOf(String(i)) >= 0 ? 'tlg-c-right' : ''); });
+      spotQ = '<div class="tlg-spot" role="group" aria-label="Tap every word that needs a fix">' + spotQ + '</div>';
+      pad = '<div class="tlg-pad tlg-keys tlg-long" role="group">' + k.main(k.WORDS.check, 'data-tlg="m" data-m="ok"') + '</div>';
+    } else if (R.spot) {   /* SPOT (G-E4): every word is a big tap target in the card; the Clean key says the document has no mistake */
       R.spot.forEach(function (wd, i) { spotQ += k.quiet(wd, 'data-tlg="s" data-s="' + i + '"', fix && String(i) === String(it.a) ? 'tlg-c-right' : ''); });
       spotQ = '<div class="tlg-spot" role="group" aria-label="Tap the mistake">' + spotQ + '</div>';
       pad = '<div class="tlg-pad tlg-keys tlg-long" role="group"><div class="tlg-c' + (fix ? (String(it.a) === 'ok' ? ' tlg-c-right' : ' tlg-c-off') : '') + '">' + k.quiet(w('clean') || 'Clean: no mistake', 'data-tlg="s" data-s="ok"') + '</div></div>';
@@ -324,7 +350,7 @@
     } else if (R.choices) {   /* CHOICES (G-E1W): 2-4 big tiles from the button kit; a tap (or the keys 1-4) is the answer; no Check */
       var longC = R.choices.some(function (c) { return c.length > 14; });
       R.choices.forEach(function (c, i) { var st0 = fix ? (c === String(it.a) ? ' tlg-c-right' : ' tlg-c-off') : ''; keys += '<div class="tlg-c' + st0 + '">' + k.quiet(c, 'data-tlg="c" data-c="' + i + '" aria-keyshortcuts="' + (i + 1) + '"') + '</div>'; });
-      pad = '<div class="tlg-pad tlg-keys' + (longC ? ' tlg-long' : '') + '" role="group" aria-label="Choose one">' + keys + '</div>';
+      pad = '<div class="tlg-pad tlg-keys' + (longC ? ' tlg-long' : '') + (g.keys === 'big' ? ' tlg-big' : '') + '" role="group" aria-label="Choose one">' + keys + '</div>';   /* keys: 'big' (G-E4): tiles at 48 px (40 on a phone), B4 */
     } else {
       ['1', '2', '3', '4', '5', '6', '7', '8', '9'].forEach(function (d) { keys += k.quiet(d, 'data-tlg="k" data-k="' + d + '"'); });
       keys += k.quiet('⌫', 'data-tlg="k" data-k="del" aria-label="Delete"') + k.quiet('0', 'data-tlg="k" data-k="0"') + k.main(k.WORDS.check, 'data-tlg="k" data-k="ok"');
@@ -340,6 +366,7 @@
       '<div class="tlg-card" id="tlg-card">' + (sh.tag ? '<div class="tlg-tag">' + esc(sh.tag) + '</div>' : '') + '<div class="tlg-q' + (sh.long ? ' long' : '') + '">' + q + '</div>' +
       '<div class="tlg-sub" id="tlg-sub">' + (extra || '') + '</div>' + (extra ? '' : '<div class="tlg-help">' + k.quiet('How to do it', 'data-tlg="how"') + '</div>') + '</div>' +
       pad);
+    if (R.shut) { var p0 = document.querySelector('#tlg .tlg-pad'); if (p0) { p0.setAttribute('inert', ''); p0.setAttribute('aria-disabled', 'true'); } }   /* the key gate: no key or Tab reaches the keys yet */
   }
   function padOf() { var g = GAMES[S && S.id] || {}; return g.pad || {}; }
   /* the same number: "0.75" and ".75", "-3" and "−3" (the server re-checks with the same rule, gcSame_) */
@@ -360,6 +387,12 @@
   function spotIt(i) {
     var R = S.round; if (!R || R.lock || S.screen !== 'play' || !R.spot) return;
     R.typed = String(i); R.shown = i === 'ok' ? (w('clean') || 'Clean') : (R.spot[Number(i)] || ''); submit();
+  }
+  function multiIt(i) {
+    var R = S.round; if (!R || R.lock || S.screen !== 'play' || !R.multi) return;
+    if (i === 'ok') { if (!R.multi.length) return; var sel = R.multi.slice().sort(function (a, b) { return a - b; }); R.typed = sel.join(','); R.shown = sel.map(function (j) { return R.spot[j]; }).join(' '); return submit(); }
+    var n = Number(i), at = R.multi.indexOf(n); if (at >= 0) R.multi.splice(at, 1); else R.multi.push(n);
+    var b = document.querySelector('#tlg [data-tlg="m"][data-m="' + n + '"]'); if (b) b.setAttribute('aria-pressed', at >= 0 ? 'false' : 'true'); sfx('type');
   }
   function block(i) {
     var R = S.round; if (!R || R.lock || S.screen !== 'play' || !R.blocks) return;
@@ -442,18 +475,20 @@
     R.typed = String(centsOf(C)); var el = document.querySelector('#tlg .tlg-tray'); if (el) el.outerHTML = coinTray(C); sfx('type'); world('cents', { cents: centsOf(C), item: R.item });
   }
   function orderIt(i) {
-    var R = S.round; if (!R || R.lock || S.screen !== 'play' || !R.order) return;
-    if (i === 'del') R.picked.pop(); else { i = Number(i); if (R.order[i] == null || R.picked.indexOf(i) >= 0) return; R.picked.push(i); }
+    var R = S.round; if (!R || R.lock || R.shut || S.screen !== 'play' || !R.order) return;
+    var undo = i === 'del', j0;
+    if (undo) { if (!R.picked.length) return; j0 = R.picked.pop(); } else { i = Number(i); if (R.order[i] == null || R.picked.indexOf(i) >= 0) return; R.picked.push(i); j0 = i; }
     R.typed = R.picked.map(function (j) { return R.order[j]; }).join(', '); R.shown = R.picked.map(function (j) { return R.order[j]; }).join(' → '); sfx('type');
+    world('pick', { i: j0, tile: R.order[j0], undo: undo, at: undo ? R.picked.length : R.picked.length - 1, picked: R.picked.slice(), n: R.order.length, item: R.item });   /* the scene plays that step on the model (Undo takes it back) */
     if (R.picked.length === R.order.length) return submit();
     drawPlay();
   }
   function land(i) {   /* WORLD: he landed on lit target i (a tap in the scene, a key, or Enter) */
-    var R = S && S.round; if (!R || R.lock || S.screen !== 'play' || !R.world || !R.world[i]) return;
+    var R = S && S.round; if (!R || R.lock || R.shut || S.screen !== 'play' || !R.world || !R.world[i]) return;
     R.typed = R.world[i].v; R.shown = R.world[i].name; submit();
   }
   function aim(i) {   /* WORLD: the keys 1-9 and Tab put the keyboard on lit target i; the scene shows where it is */
-    var R = S && S.round; if (!R || R.lock || !R.world || !R.world[i]) return; R.aim = i;
+    var R = S && S.round; if (!R || R.lock || R.shut || !R.world || !R.world[i]) return; R.aim = i;
     var b = document.querySelector('#tlg [data-tlg="wt"][data-wt="' + i + '"]'); if (b && document.activeElement !== b) b.focus();
     world('focus', { i: i, v: R.world[i].v, name: R.world[i].name, item: R.item });
   }
@@ -499,7 +534,7 @@
     nextItem();
   }
   function endRound() {
-    var R = S.round; S.screen = 'saving'; R.lock = true; clearTimeout(R.timer);
+    var R = S.round; S.screen = 'saving'; R.lock = true; clearTimeout(R.timer); clearTimeout(R.gateT);
     var gw = GAMES[S.id].world, hold = 0, me = S;   /* finale: the world's own moment when the goal is reached (a door swings open), at most 2 s; the save runs meanwhile */
     if (!S.closeAfter && gw && typeof gw.finale === 'function' && R.stones >= R.need) { try { hold = Math.max(0, Math.min(2000, Number(gw.finale({ stones: R.stones, need: R.need, mode: R.mode, lv: R.lv }, S.api)) || 0)); } catch (e) { hold = 0; } }
     var t0 = Date.now(), after = function (fn) { var left = hold - (Date.now() - t0); if (left > 0) setTimeout(function () { if (S === me) fn(); }, left); else fn(); };
@@ -583,6 +618,7 @@
     if (S.screen === 'saving') { S.closeAfter = true; return; }   /* saving: the game closes itself when the save comes back */
     if (S && S.round && S.round.answers.length && (S.screen === 'play' || S.screen === 'how')) { S.closeAfter = true; return endRound(); }   /* never throw away answers he already gave */
     try { var gw = GAMES[S.id].world; if (gw && gw.destroy) gw.destroy(S.api); } catch (e) {}
+    if (S.round) clearTimeout(S.round.gateT);
     document.removeEventListener('keydown', onKey, true);
     var r = el(); if (r) r.remove(); document.body.classList.remove('tlg-on');
     gsMusicStop(400); GS.want = ''; var back = S && S.onClose; S = null; sfx('close');
@@ -592,7 +628,9 @@
     if (!S) return;
     if (e.key === 'Escape') { e.preventDefault(); return close(); }
     if (S.screen !== 'play') return;
+    if (S.round && S.round.shut) { if (!e.ctrlKey && !e.metaKey && !e.altKey) e.preventDefault(); return; }   /* the key gate: no key (1-9, Enter, Tab, letters) answers before the targets show */
     if (S.round && S.round.blocks) { if (e.key === 'Enter') { e.preventDefault(); block('ok'); } else if (e.key === 'Backspace') { e.preventDefault(); block('del'); } else if (e.key.length === 1 && /[A-Za-z'\u2019.,!?\-\u2014]/.test(e.key)) { e.preventDefault(); block(e.key); } return; }
+    if (S.round && S.round.multi) { if (e.key === 'Enter') { e.preventDefault(); multiIt('ok'); } return; }
     if (S.round && S.round.spot) return;
     if (S.round && S.round.build) { var bi = /^Digit[1-4]$/.test(e.code || '') ? Number(e.code.slice(5)) - 1 : /^[1-4]$/.test(e.key) ? Number(e.key) - 1 : -1;
       if (bi >= 0) { e.preventDefault(); buildIt(bi, S.round.build[bi] ? S.round.build[bi].n + (e.shiftKey ? -1 : 1) : 0); }
@@ -613,14 +651,17 @@
     else if (e.key === 'Backspace') { e.preventDefault(); type('del'); }
     else if (e.key === 'Enter') { e.preventDefault(); type('ok'); }
   }
+  var GATED = { k: 1, c: 1, wt: 1, s: 1, b: 1, m: 1, bd: 1, o: 1, ln: 1, sl: 1, cn: 1 };
   function onClick(e) {
     var b = e.target.closest && e.target.closest('[data-tlg]'); if (!b || !S) return;
     var a = b.getAttribute('data-tlg');
+    if (S.round && S.round.shut && S.screen === 'play' && GATED[a]) return;   /* the key gate: the key buttons are inert until the targets show */
     if (a === 'k') return type(b.getAttribute('data-k'));
     if (a === 'c') return choose(Number(b.getAttribute('data-c')));
     if (a === 'wt') return land(Number(b.getAttribute('data-wt')));
     if (a === 's') return spotIt(b.getAttribute('data-s'));
     if (a === 'b') return block(b.getAttribute('data-b'));
+    if (a === 'm') return multiIt(b.getAttribute('data-m'));
     if (a === 'bd') return buildIt(b.getAttribute('data-bd'), Number(b.getAttribute('data-bn')));
     if (a === 'o') return orderIt(b.getAttribute('data-o'));
     if (a === 'ln') { var lv0 = b.getAttribute('data-ln'); return lineIt(lv0 === 'ok' ? 'ok' : Number(lv0)); }
@@ -655,7 +696,9 @@
       r.addEventListener('focusin', function (e) { var b = e.target && e.target.closest && e.target.closest('[data-tlg="wt"]'); if (b && S && S.round && S.round.aim !== Number(b.getAttribute('data-wt'))) aim(Number(b.getAttribute('data-wt'))); });
       S = { id: id, from: opts.from || '', onClose: opts.onClose, opened: Date.now(), push: false, screen: 'load', view: null, preview: !!opts.preview,
         api: { flat: reduce(), reduce: reduce(), sfx: sfx, say: say, sound: gsSound, music: gsMusic, setFlat: function (f) { if (S) S.api.flat = !!f; },
-          answer: function (v) { var R = S && S.round; if (!R || !R.world) return false; for (var i = 0; i < R.world.length; i++) if (R.world[i].v === String(v)) { land(i); return true; } return false; } } };
+          answer: function (v) { var R = S && S.round; if (!R || !R.world || R.shut) return false; for (var i = 0; i < R.world.length; i++) if (R.world[i].v === String(v)) { land(i); return true; } return false; },
+          live: liveCall,   /* the key gate (liveGate: true): api.live() the targets are shown now; api.live(ms) they will be in ms */
+          px: function (n) { if (S) S.wpx = Number(n) > 0 ? Number(n) : 0; } } };   /* a world-input scene reports the size of its smallest live target (B4) */
       gsCtx(); gsPreload();   /* he just tapped to open the game: the audio may start now */
       world('mount', r.querySelector('.tlg-world'));
       paint(top(GAMES[id].name) + '<div class="tlg-panel"><h2>' + esc(GAMES[id].name) + '</h2><p>Getting your ' + w('trail') + ' ready…</p></div>');
@@ -670,6 +713,19 @@
     },
     close: function () { if (S) close(); },
     state: function () { return S; },
+    /* for the page checks (tests/lib/gamecheck.js) and test drivers, input: 'world' (docs/games/CORE-API.md):
+       isWorld() the item on screen (else the game) answers in the scene; targetPx() the smallest live target in px, from world.px(api) or the
+       last api.px(n), 0 when the world never said; pick(v) lands the lit target whose value is v as if he tapped it (a value that is not lit
+       lands a lit target that is not the answer, so a driver can miss on purpose), false while the key gate is shut; isLive() the gate is open */
+    isWorld: function () { if (!S) return false; var R = S.round; if (R && R.item && (S.screen === 'play' || S.screen === 'how')) return !!R.world; var g = GAMES[S.id]; return !!(g && g.input === 'world'); },
+    targetPx: function () { if (!S) return 0; var gw = GAMES[S.id].world, n = 0; if (gw && typeof gw.px === 'function') { try { n = Number(gw.px(S.api)) || 0; } catch (e) { n = 0; } } return n > 0 ? n : (S.wpx || 0); },
+    pick: function (v) {
+      var R = S && S.round; if (!R || !R.world || R.lock || R.shut || S.screen !== 'play') return false; v = String(v);
+      for (var i = 0; i < R.world.length; i++) if (R.world[i].v === v) { land(i); return true; }
+      for (var j = 0; j < R.world.length; j++) if (!same(R.world[j].v, R.item.a)) { land(j); return true; }
+      return false;
+    },
+    isLive: function () { var R = S && S.round; return !!(R && R.item && !R.shut && !R.lock && S.screen === 'play'); },
     rungLevel: rungLevel
   };
 
