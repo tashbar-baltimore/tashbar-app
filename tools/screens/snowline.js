@@ -36,7 +36,7 @@ function setup(o) {
     await pg.route('**/vendor/three/**', r => { const f = path.join(__dirname, '..', '..', 'web', 'vendor', 'three', path.basename(new URL(r.request().url()).pathname)); return fs.existsSync(f) ? r.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(f) }) : r.abort(); });   /* the kit's three.js, as the site serves it */
     const shot = async (n) => { await pg.waitForTimeout(450); const f = path.join(OUT, nm + '-' + n + '.png'); await pg.screenshot({ path: f }); lines.push(nm + ' ' + n); };
     const ready = () => pg.waitForFunction(() => TLGAME.state() && TLGAME.state().screen === 'play' && TLGAME.state().round && !TLGAME.state().round.lock, null, { timeout: 8000 });
-    const pick = ok => pg.evaluate(ok => { const R = TLGAME.state().round, c = ok ? String(R.item.a) : R.choices.filter(x => x !== String(R.item.a))[0]; document.querySelector('#tlg [data-tlg="c"][data-c="' + R.choices.indexOf(c) + '"]').click(); }, ok);
+    const pick = ok => pg.evaluate(ok => { const R = TLGAME.state().round, vs = (R.world || []).map(x => x.v), c = ok ? String(R.item.a) : vs.filter(x => x !== String(R.item.a))[0]; document.querySelector('#tlg [data-tlg="wt"][data-wt="' + vs.indexOf(c) + '"]').click(); }, ok);
     const open = async (preview) => { await pg.evaluate(() => { try { TLGAME.close(); } catch (e) {} }); await pg.waitForTimeout(150); await pg.evaluate(p => TLGAME.open('snow', p ? { from: 'look', preview: 'staff' } : { from: 'look' }), preview); };
     /* 1. the story (a boy's first visit), then his map */
     if (!ONLY.length || ONLY.includes('map')) {

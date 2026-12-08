@@ -151,8 +151,8 @@ async function page(pg) {
           return orig.withSuccessHandler(okf).withFailureHandler(nof)[k](...a); }, 20); } });
       window.google.script.run = chain(null, null);
       const tap = sel => { const b = Q('#tlg ' + sel); if (!b) return false; b.click(); return true; };
-      const pick = (word) => { const R = TLGAME.state().round, i = R.choices.indexOf(String(word)); return tap('[data-tlg="c"][data-c="' + i + '"]'); };
-      const wrongOf = R => R.choices.filter(c => c !== String(R.item.a))[0];
+      const pick = (word) => { const R = TLGAME.state().round, i = (R.world || []).map(x => x.v).indexOf(String(word)); return tap('[data-tlg="wt"][data-wt="' + i + '"]'); };   /* the gates are the answer (WORLD input); the off-screen keys land the same way a tap on a gate does */
+      const W = R => (R.world || []).map(x => x.v), wrongOf = R => W(R).filter(c => c !== String(R.item.a))[0];
       const golds = () => document.querySelectorAll('#tlg .tlk-main').length;
       const waitFor = async (fn, ms) => { const t = Date.now(); while (Date.now() - t < (ms || 4000)) { if (fn()) return true; await sleep(40); } return false; };
       const ready = () => waitFor(() => TLGAME.state() && TLGAME.state().round && !TLGAME.state().round.lock && TLGAME.state().screen === 'play');
@@ -175,7 +175,7 @@ async function page(pg) {
         tap('[data-tlg="play"]'); await ready();
         let R = TLGAME.state().round;
         if (!out.said.length) bad('the voice must say the first gate as it comes (it is a listening game)');
-        if (R.choices.length < 2 || R.choices.length > 3 || Q('#tlg [data-tlg="k"]')) bad('a gate shows 2 or 3 gate tiles and no number pad');
+        if (W(R).length < 2 || W(R).length > 3 || Q('#tlg [data-tlg="k"]') || Q('#tlg [data-tlg="c"]')) bad('a gate shows 2 or 3 gates in the world (WORLD input), no tiles and no number pad');
         if (hidden(R.item)) bad('a listening gate must not print the word he has to find');
         if (document.documentElement.scrollWidth > innerWidth + 1) bad('the game makes the page scroll sideways');
         tap('[data-tlg="how"]'); await waitFor(() => Q('#tlg .tlg-steps'));
@@ -190,7 +190,7 @@ async function page(pg) {
           if (!(await ready())) break; R = TLGAME.state().round; if (!R) break;
           if (last) out.gaps.push(performance.now() - last);
           if (JSON.stringify(R.item.d) === JSON.stringify(missed.d)) seenMiss++;
-          if (R.choices.indexOf(String(R.item.a)) < 0) bad('the right gate is missing for ' + JSON.stringify(R.item.d));
+          if (W(R).indexOf(String(R.item.a)) < 0) bad('the right gate is missing for ' + JSON.stringify(R.item.d));
           if (hidden(R.item)) bad('a listening gate prints its word: ' + JSON.stringify(R.item.d));
           pick(R.item.a); last = performance.now(); await sleep(60);
         }

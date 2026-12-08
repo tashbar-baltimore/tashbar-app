@@ -7,7 +7,7 @@
    d[AT[kind]], the same table as the server's GS_AT. A miss never breaks the story: he slides softly past, the right gate shows WHY (the
    sounds under the letters) for 2 seconds, the voice says it, and the item comes back soon (the core).
    THE WORLD is the kit's (row G-KIT, Look A, src/GameKitStage.html): a real 3D snow slope with painted surfaces, pines, far peaks, and
-   the gates of each item as answer plates between two poles, in the same order as the core's gate tiles. The gates glide up the slope and
+   the gates of each item as answer plates between two poles; the gates ARE the answer (the core's WORLD input: a tap on a gate, or the keys 1-3 and Enter). The gates glide up the slope and
    wait; a right tile carves him through its gate (snow spray, a blue marker pole planted), a miss slides him softly past while the right
    gate glows. The voice (TLVoice, one queue) says every gate first. With no 3D (no WebGL, a slow Chromebook, the kit not there) a 2D slope
    painted with the kit's snow texture runs instead. The skier's own picture, the director's set pieces and the slope scenes come next. English phonics only, never kriyah.
@@ -189,24 +189,24 @@
     for (var n = 0; n < (V.poles || 0) && n < 8; n++) { var q = n / 8, py = h * (0.98 - q * 0.36), k = 1 - q * 0.8, px = w * 0.5 + ((n % 2) ? 1 : -1) * w * 0.07 * k;   /* his poles behind him, smaller with distance, below the gates */
       X.fillStyle = 'rgba(40,60,90,.25)'; X.fillRect(px - 1, py - 1, 14 * k, 3 * k); X.fillStyle = '#3a6fd8'; X.fillRect(px, py - 30 * k, 3 * k, 30 * k); X.fillStyle = '#d84a3a'; X.fillRect(px + 3 * k, py - 30 * k, 11 * k, 7 * k); }
     if (!V.skier) { V.skier = new Image(); V.skier.src = '/pics/snow-skier-back.webp'; }   /* the same skier as the 3D slope, from behind */
-    if (V.skier.complete && V.skier.naturalWidth && !V.sled) { var sh = Math.min(h * 0.22, 190), sw = sh * V.skier.naturalWidth / V.skier.naturalHeight, sx = (w / h > 1.2 ? w * 0.36 : w * 0.5), fy = h * (w / h > 1.2 ? 0.97 : 0.76), sy = fy - (V.reduce ? 0 : Math.abs(Math.sin(V.t * 4.5)) * 2);   /* phone: above the tiles */
+    if (V.skier.complete && V.skier.naturalWidth && !V.sled) { var sh = Math.min(h * 0.22, 190), sw = sh * V.skier.naturalWidth / V.skier.naturalHeight, sx = w * 0.5, fy = h * (w / h > 1.2 ? 0.97 : 0.76), sy = fy - (V.reduce ? 0 : Math.abs(Math.sin(V.t * 4.5)) * 2);   /* phone: above the tiles */
       X.fillStyle = 'rgba(30,42,70,.18)'; X.beginPath(); X.ellipse(sx, fy, sw * 0.45, sh * 0.05, 0, 0, Math.PI * 2); X.fill(); X.drawImage(V.skier, sx - sw / 2, sy - sh, sw, sh); }
     if (V.gate && V.gate.words.length) {   /* the gates, with their words, coming up the flat slope */
       var gw = V.gate.words, wide = w / h > 1.2, e = V.reduce ? 1 : Math.min(1, (V.t - V.gate.t) / 1.2), gy = h * (0.42 + 0.14 * e), sz = Math.round(Math.min(46, h * 0.06) * (0.5 + 0.5 * e));
-      X.font = '800 ' + sz + 'px Inter, system-ui, sans-serif'; var room = w * (wide ? 0.15 : 0.3) - 12, most = Math.max.apply(null, gw.map(function (q) { return X.measureText(q).width; }));
+      X.font = '800 ' + sz + 'px Inter, system-ui, sans-serif'; var room = w * (wide ? 0.19 : 0.3) - 12, most = Math.max.apply(null, gw.map(function (q) { return X.measureText(q).width; }));
       if (most + sz > room) { sz = Math.max(12, Math.floor(sz * room / (most + sz))); X.font = '800 ' + sz + 'px Inter, system-ui, sans-serif'; }   /* every word fits its own gate, even on a phone */
       X.textAlign = 'center'; X.textBaseline = 'middle';
       V.hit2d = { w: w, r: [] };
-      var ch2 = V.ch, done = V.gate.ok != null && V.gate.ok >= 0, gxs = gw.map(function (q, i) { return wide ? w * (0.36 + (i - (gw.length - 1) / 2) * 0.16 * (0.6 + 0.4 * e)) : w * (0.5 + (i - (gw.length - 1) / 2) * 0.3); }), half = (gxs.length > 1 ? Math.abs(gxs[1] - gxs[0]) : w * 0.2) / 2, ty = gy + sz * 1.5 * 0.5;   /* the chapter twists, drawn flat under the signs */
+      var ch2 = V.ch, done = V.gate.ok != null && V.gate.ok >= 0, gxs = gw.map(function (q, i) { return wide ? w * (0.5 + (i - (gw.length - 1) / 2) * 0.2 * (0.6 + 0.4 * e)) : w * (0.5 + (i - (gw.length - 1) / 2) * 0.3); }), half = (gxs.length > 1 ? Math.abs(gxs[1] - gxs[0]) : w * 0.2) / 2, ty = gy + sz * 1.5 * 0.5;   /* the chapter twists, drawn flat under the signs */
       if (ch2 === 'c4') { X.fillStyle = '#2f74a8'; X.fillRect(gxs[0] - half, ty + sz * 0.9, gxs[gxs.length - 1] - gxs[0] + half * 2, sz * 0.8); if (done) { X.fillStyle = '#d8ecfa'; X.fillRect(gxs[V.gate.ok] - half * 0.6, ty + sz * 0.8, half * 1.2, sz); } }
       if (ch2 === 'c9') { X.fillStyle = '#a9d4f0'; gxs.forEach(function (x, i) { var cut = done && i === V.gate.ok; X.fillRect(x - half, ty + sz * (cut ? 1.5 : 0.9), half * 2, sz * (cut ? 0.3 : 0.9)); }); }
       if (ch2 === 'c11') { gxs.forEach(function (x, i) { if (done && i !== V.gate.ok) return; X.fillStyle = 'rgba(70,100,150,.28)'; X.beginPath(); X.ellipse(x, ty + sz * 1.3, half * 0.95, sz * 0.22, 0, 0, Math.PI * 2); X.fill(); }); X.fillStyle = '#ffffff'; X.strokeStyle = '#9fb6d2'; X.lineWidth = 2.5; gxs.forEach(function (x, i) { if (done && i !== V.gate.ok) return; X.beginPath(); X.ellipse(x, ty + sz * 1.2, half * 0.95, sz * 0.4, 0, Math.PI, 0); X.fill(); X.stroke(); }); }
       if (ch2 === 'c6') { X.fillStyle = '#8a5a32'; gxs.forEach(function (x, i) { if (done && i === V.gate.ok) return; X.fillRect(x - half * 0.7, ty + sz * 0.4, half * 1.4, sz * 0.18); X.fillRect(x - half * 0.7, ty + sz * 0.9, half * 1.4, sz * 0.18); }); }
       if (ch2 === 'c3' && V.it && kind(V.it) === 'read') { var bl2 = (String(right(V.it)).toLowerCase().match(/^[^aeiouy]+/) || [''])[0]; if (bl2.length >= 2) { var fx = (gxs[0] + gxs[gxs.length - 1]) / 2, fy2 = gy - sz * 1.9; X.fillStyle = '#9a6a3a'; X.fillRect(fx - sz * 1.3, fy2 - sz * 0.55, sz * 2.6, sz * 1.1); X.fillStyle = '#fff6e0'; X.fillText(bl2 + '-', fx, fy2 + 1); } }
-      gw.forEach(function (word, i) { var gx = wide ? w * (0.36 + (i - (gw.length - 1) / 2) * 0.16 * (0.6 + 0.4 * e)) : w * (0.5 + (i - (gw.length - 1) / 2) * 0.3), bw = Math.min(room, Math.max(X.measureText(word).width + sz, sz * 2.4)), bh = sz * 1.5;
+      gw.forEach(function (word, i) { var gx = wide ? w * (0.5 + (i - (gw.length - 1) / 2) * 0.2 * (0.6 + 0.4 * e)) : w * (0.5 + (i - (gw.length - 1) / 2) * 0.3), bw = Math.min(room, Math.max(X.measureText(word).width + sz, sz * 2.4)), bh = sz * 1.5;
         X.fillStyle = i % 2 ? '#c0392b' : '#3a6fd8'; X.fillRect(gx - bw / 2 - 4, gy - bh / 2, 5, bh * 1.9); X.fillRect(gx + bw / 2 - 1, gy - bh / 2, 5, bh * 1.9);
         var dark = V.ch === 'c8' && e < 0.8;   /* the Night Bowl: a gate is dark until he comes near */ if (V.ch === 'c8' && !dark) { var lg = X.createRadialGradient(gx, gy, 0, gx, gy, bw * 0.9); lg.addColorStop(0, 'rgba(255,214,140,.55)'); lg.addColorStop(1, 'rgba(255,190,90,0)'); X.fillStyle = lg; X.beginPath(); X.arc(gx, gy, bw * 0.9, 0, Math.PI * 2); X.fill(); }   /* a soft lantern glow round the lit gate */
-        X.fillStyle = dark ? '#3a4260' : V.gate.ok === i ? '#ffe08a' : '#fbf3e2'; X.strokeStyle = '#8a6a3a'; X.lineWidth = 3; X.fillRect(gx - bw / 2, gy - bh / 2, bw, bh); X.strokeRect(gx - bw / 2, gy - bh / 2, bw, bh);
+        X.fillStyle = dark ? '#3a4260' : V.gate.ok === i ? '#ffe08a' : '#fbf3e2'; X.strokeStyle = V.gate.aim === i ? '#e0a800' : '#8a6a3a'; X.lineWidth = V.gate.aim === i ? 6 : 3; X.fillRect(gx - bw / 2, gy - bh / 2, bw, bh); X.strokeRect(gx - bw / 2, gy - bh / 2, bw, bh);
         X.fillStyle = dark ? '#5a6488' : '#1e1b4b'; X.fillText(word, gx, gy + 1); V.hit2d.r[i] = [gx - bw / 2 - 6, gy - bh / 2, gx + bw / 2 + 6, gy + bh * 1.4]; });
     }
     V.raf = requestAnimationFrame(frame);
@@ -219,7 +219,7 @@
   }
   function flat2d() { if (!V || C) return; C = document.createElement('canvas'); C.setAttribute('aria-hidden', 'true'); V.el.appendChild(C); X = C.getContext('2d');
     C.addEventListener('pointerdown', function (e) { var H = V && V.gate && V.hit2d; if (!H || !C) return; var r = C.getBoundingClientRect(), k = H.w / r.width, x = (e.clientX - r.left) * k, y = (e.clientY - r.top) * k;   /* the flat slope: a tap on a gate picks it too */
-      H.r.forEach(function (q, i) { if (q && x >= q[0] && x <= q[2] && y >= q[1] && y <= q[3]) { var b = document.querySelector('#tlg [data-tlg="c"][data-c="' + i + '"]'); if (b && !b.disabled) b.click(); } }); }); size(); window.addEventListener('resize', size); V.raf = requestAnimationFrame(frame); }
+      H.r.forEach(function (q, i) { if (q && x >= q[0] && x <= q[2] && y >= q[1] && y <= q[3]) { land(V.gate.words[i]); } }); }); size(); window.addEventListener('resize', size); V.raf = requestAnimationFrame(frame); }
   function unflat() { if (V && V.raf) cancelAnimationFrame(V.raf); window.removeEventListener('resize', size); if (C) C.remove(); C = null; X = null; }
 
   /* ---------- the 3D slope on the kit's stage ---------- */
@@ -244,6 +244,8 @@
     seq = [own].concat(seq); return seq.filter(function (p, i) { return !i || p !== seq[i - 1]; });
   }
   function toPiece(id, now) { if (!P3 || (P3.piece === id && !now)) return; P3.piece = id; if (now && P3.fill) P3.fill(); try { if (V.dir) V.dir.mark(id); } catch (e) {} }
+  function gateWords() { var R = (window.TLGAME.state() || {}).round || {}; return (R.world || []).map(function (t) { return t.v; }); }   /* the gates are the answer (the core's WORLD input): no tiles, no word shown twice */
+  function land(v) { try { if (V && V.api && V.api.answer) V.api.answer(v); } catch (e) {} }
   function drop3d() { if (P3) { try { P3.st.destroy(); } catch (e) {} P3 = null; } }
   function build3d(st, mood) {
     var T = st.THREE, sc = st.scene, cam = st.camera, rnd0 = 7;
@@ -316,15 +318,15 @@
       var r = st.canvas.getBoundingClientRect(); ptr.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ptr, cam);
       var hit = ray.intersectObjects(P3.gates.map(function (q) { return q.g; }), true)[0]; if (!hit) return;
       var i = -1; P3.gates.forEach(function (q, j) { var o = hit.object; while (o) { if (o === q.g) i = j; o = o.parent; } }); if (i < 0) return;
-      var b = document.querySelector('#tlg [data-tlg="c"][data-c="' + i + '"]'); if (b && !b.disabled) b.click(); });   /* a new mood rebuilds the world after the item came: its gates come now, never a slope with nothing to carve through */
+      land(P3.gates[i].c); });   /* a new mood rebuilds the world after the item came: its gates come now, never a slope with nothing to carve through */
   }
-  function spacing() { var st = P3.st, cam = st.camera, wide = cam.aspect > 1.2, half = Math.tan(cam.fov * Math.PI / 360) * 15 * cam.aspect * (wide ? 0.58 : 0.86); return Math.max(1.8, Math.min(4.2, half * 0.6)); }
-  /* the slope's centre sits in the free part of the screen: left of the gate tiles on a wide screen, and below the question card */
-  function frameView(cam, cv) { var w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; var wide = w / h > 1.2, ox = wide ? Math.round(w * 0.14) : 0, oy = -Math.round(h * (wide ? 0.1 : 0.04));
+  function spacing() { var st = P3.st, cam = st.camera, wide = cam.aspect > 1.2, half = Math.tan(cam.fov * Math.PI / 360) * 15 * cam.aspect * (wide ? 0.75 : 0.86); return Math.max(1.8, Math.min(4.2, half * 0.6)); }
+  /* the slope sits below the question card, in the middle (the gates are the answer: no tile panel takes a side) */
+  function frameView(cam, cv) { var w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; var wide = w / h > 1.2, ox = 0, oy = -Math.round(h * (wide ? 0.1 : 0.04));
     if (!cam.view || cam.view.fullWidth !== w || cam.view.fullHeight !== h || cam.view.offsetX !== ox || cam.view.offsetY !== oy) cam.setViewOffset(w, h, ox, oy, w, h); }
   function gates3d(it) {
-    if (!P3) return; var st = P3.st, T = st.THREE, R = (window.TLGAME.state() || {}).round, ch = (R && R.choices) || [];
-    clearGates(); P3.tx = 0;   /* he steers back to the middle as the new gates come, so none hides under the tiles */
+    if (!P3) return; var st = P3.st, T = st.THREE, R = (window.TLGAME.state() || {}).round, ch = gateWords();
+    clearGates(); P3.tx = 0;   /* he steers back to the middle as the new gates come */
     var gap = spacing(), w = Math.min(3.4, gap * (P3.st.camera.aspect > 1.2 ? 0.9 : 0.66)), n = ch.length, most = Math.max.apply(null, ch.map(function (c) { return String(c).length; }).concat([1])), ph = w * Math.max(0.38, Math.min(0.5, 2.1 / most));   /* every sign the same height, made for the longest word: one letter size on all of them */   /* portrait: narrower plates, a gap between gates and to the screen edge */
     ch.forEach(function (c, i) {
       var grp = new T.Group(), x = (i - (n - 1) / 2) * gap;
@@ -450,7 +452,7 @@
     story: { lines: ['Pinewood Hollow is snowed in, a week before Chanukah.', 'Reb Nosson, the patrol chief, needs a fast skier to mark the safe line for the sleds. Listen, and carve through the right gate.'],
       say: 'Pinewood Hollow is snowed in, a week before Chanukah. Reb Nosson, the patrol chief, needs a fast skier to mark the safe line for the sleds. Listen, and carve through the right gate.' },
     answer: function (lv, d) { var k = d && AT[d[0]]; return k == null ? '' : String(d[k]); },
-    choices: choices,
+    choices: choices, inputFor: function () { return 'world'; }, targets: function (it) { return choices(it); },
     show: show,
     missSay: missSay,
     howTo: howTo,
@@ -459,13 +461,14 @@
     hud: hud,
     endLines: endLines,
     world: {
-      mount: function (el, api) { css(); V = { t: 0, w: 1, h: 1, poles: 0, ch: '', el: el, reduce: !!api.reduce, flat: !!api.flat }; make3d(); },
+      mount: function (el, api) { css(); V = { t: 0, w: 1, h: 1, poles: 0, ch: '', el: el, api: api, reduce: !!api.reduce, flat: !!api.flat }; make3d(); },
       scene: function (o) { if (!V) return; var ch = (o.level && o.level.ch) || V.ch; if (o.kind === 'map' || o.kind === 'intro') { V.poles = 0; V.gate = null; if (P3) clearGates(); } V.sled = o.kind === 'map' || o.kind === 'intro'; if (P3 && P3.sled) P3.sled.visible = V.sled; if (P3 && P3.nosson) P3.nosson.visible = V.sled; if (P3 && P3.rider) P3.rider.grp.visible = !V.sled;
         if (ch !== V.ch) { V.ch = ch; if (P3 && P3.mood !== moodOf(ch)) { drop3d(); make3d(); } } },
       roundStart: function (o) { if (!V) return; V.poles = 0; V.sled = false; if (P3 && P3.sled) P3.sled.visible = false; if (P3 && P3.nosson) P3.nosson.visible = false; if (P3 && P3.rider) P3.rider.grp.visible = true; var ch = o.ch || (o.level && o.level.ch) || V.ch; if (ch !== V.ch) { V.ch = ch; if (P3 && P3.mood !== moodOf(ch)) { drop3d(); make3d(); } }
         T = { ch: V.ch, mode: o.mode, best: 0, lit: false, tuck: false }; if (window.TLVoice) try { TLVoice.start(); } catch (e) {}
         V.plan = plan(V.ch); V.gatesSeen = 0; toPiece(V.plan[0], true); SNOW.wind(true); },
-      item: function (it, api) { V.it = it; sayGate(it, api); if (V && V.plan) { toPiece(V.plan[Math.floor(V.gatesSeen / 3) % V.plan.length]); V.gatesSeen++; } V.gate = { words: (((window.TLGAME.state() || {}).round || {}).choices || []).slice(), t: V.t, ok: -1 }; gates3d(it); },   /* the voice leads every gate: he hears it first (design section 7) */
+      focus: function (o) { if (!V || !o) return; if (V.gate) V.gate.aim = o.i; if (P3) P3.gates.forEach(function (q, j) { var k = j === o.i ? 1.15 : 1; q.plate.scale.set(k, k, 1); }); },   /* the keyboard is on gate i: that sign steps forward */
+      item: function (it, api) { V.it = it; sayGate(it, api); if (V && V.plan) { toPiece(V.plan[Math.floor(V.gatesSeen / 3) % V.plan.length]); V.gatesSeen++; } V.gate = { words: gateWords(), t: V.t, ok: -1 }; gates3d(it); },   /* the voice leads every gate: he hears it first (design section 7) */
       answer: function (r) {
         if (!V) return;
         var was = T ? { lit: T.lit, tuck: T.tuck } : {};

@@ -90,3 +90,4 @@ RUN
   13 light vs chapter title (Night Flight F1 in daylight).
   14 skier pose frozen; lean and plant poles.
   15 phone run-middle HUD "0.0 seconds a gate"; end card 0.6 vs New best 4.2.
+- 2026-12-08 review fix 5 DONE: Snowline uses the core's WORLD input (inputFor 'world', targets = the gates): no tile panel, no word shown twice; tap a gate (3D raycast or flat hit box) calls api.answer; keys 1-3/Tab focus a gate (world.focus: the sign steps forward / gold outline) and Enter lands. Slope recentred (no tile panel), gates spread wider. tests/lib/gamesnow.js picks through the WORLD keys and now also checks that no tiles show. Also: one letter size on every sign, softer night lamps, lantern posts clear of the gates, a wobble on a miss, poles planted at the gate. Art order SNOW-PICS-2 sent 2026-12-08 (peaks, pines, boulder, ice wall, cornice, lake ice, sign): when it arrives, swap the code shapes for them (review fixes 1, 2, 4).
