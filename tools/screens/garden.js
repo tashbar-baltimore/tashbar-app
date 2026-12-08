@@ -48,7 +48,14 @@ const PLAN = [
   { d: { k: 'sb', ob: 'window', sun: 'am', from: ['p4', 'p7'] }, ok: true, tag: 'sort-window' },
   { d: { k: 'sp', ob: 'post', sun: 'am', opts: ['front', 'away', 'side'], from: ['p5'] }, ok: true, tag: 'spot-am' },
   { d: { k: 'pr', ob: 'boy', sun: 'late', opts: ['long-w', 'short', 'long-e'], from: ['p6', 'c2'] }, ok: true, tag: 'predict-boy-late' },
-  { d: { k: 'sq', ob: 'post', from: ['p1'] }, ok: true, tag: 'sequence' }
+  { d: { k: 'sq', ob: 'post', from: ['p1'] }, ok: true, tag: 'sequence' },
+  /* the reviewer's six extra items (gate-2 review): the hidden sun, a SET miss, SET long-west, the open air (a miss), the tree under cloud, the cart */
+  { d: { k: 'pr', ob: 'post', sun: 'none', opts: ['long-w', 'short', 'none'], from: ['p3'] }, ok: true, tag: 'none-post' },
+  { d: { k: 'st', ob: 'post', want: 'longest', notches: ['noon', 'pm', 'late'], start: 'pm', from: ['c2', 'p3'] }, ok: false, tag: 'set-longest-late-miss' },
+  { d: { k: 'st', ob: 'post', want: 'long-w', notches: ['early', 'noon', 'late'], start: 'noon', from: ['p6'] }, ok: true, tag: 'set-longw' },
+  { d: { k: 'sb', ob: 'air', sun: 'am', from: ['p4', 'p7'] }, ok: false, tag: 'sort-air-miss' },
+  { d: { k: 'pr', ob: 'tree', sun: 'none', opts: ['none', 'short', 'long-e'], from: ['p3'] }, ok: true, tag: 'none-tree' },
+  { d: { k: 'sb', ob: 'cart', sun: 'am', from: ['p7'] }, ok: true, tag: 'sort-cart' }
 ];
 
 (async () => {
@@ -101,7 +108,7 @@ const PLAN = [
       const live = await pg.waitForFunction(() => { const g = TLGARDEN.state(); return g && (g.live || TLGAME.state().round.input === 'order'); }, null, { timeout: 12000 }).then(() => true).catch(() => false);
       await pg.waitForTimeout(700);
       const info = await pg.evaluate(() => { const g = TLGARDEN.state(), log = window.TLVoice ? TLVoice.log() : [], last = log.filter(l => l.q).slice(-1)[0];
-        return { px: TLGARDEN.targetPx(), spoke: g.spoke, voiceAt: last ? last.t : null, liveAt: g.liveAt ? (g.liveAt - performance.now()) / 1000 : null, stats: g.stage && g.stage.stats ? g.stage.stats() : null, card: (document.querySelector('#tlg .tlg-q') || {}).innerText }; });
+        return { fit: TLGARDEN.fit(), px: TLGARDEN.targetPx(), spoke: g.spoke, voiceAt: last ? last.t : null, liveAt: g.liveAt ? (g.liveAt - performance.now()) / 1000 : null, stats: g.stage && g.stage.stats ? g.stage.stats() : null, card: (document.querySelector('#tlg .tlg-q') || {}).innerText }; });
       shots.push(await shot(String(i + 1).padStart(2, '0') + '-' + p.tag + '-b-targets'));
       /* answer: a tap ON the model where the target is (or the order tiles) */
       if (i < PLAN.length - 1) await push(PLAN[i + 1].d);   /* the next planned item waits on the core's list before he answers (the core asks 260 ms after) */
@@ -109,7 +116,7 @@ const PLAN = [
       const ans = await answerNow(p.ok);
       if (await pg.evaluate(() => TLGAME.state().round.input !== 'order')) {
         /* find the target's place on screen and click it there, as a boy would */
-        const xy = await pg.evaluate((v) => { const g = TLGARDEN.state(), t = g.tg.find(x => x.v === v); if (!t || !g.stage.THREE) return null; const p = t.hit.getWorldPosition(new g.stage.THREE.Vector3()).project(g.stage.camera); const r = g.el.getBoundingClientRect(); return [r.left + (p.x + 1) / 2 * r.width, r.top + (1 - p.y) / 2 * r.height]; }, ans);
+        const xy = await pg.evaluate((v) => { const g = TLGARDEN.state(), bt = g.bins && g.binsOn ? g.bins.querySelector('[data-gv="' + v + '"]') : null; if (bt) { const r = bt.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; } const t = g.tg.find(x => x.v === v); if (!t || !g.stage.THREE) return null; const p = t.hit.getWorldPosition(new g.stage.THREE.Vector3()).project(g.stage.camera); const r = g.el.getBoundingClientRect(); return [r.left + (p.x + 1) / 2 * r.width, r.top + (1 - p.y) / 2 * r.height]; }, ans);
         if (xy) await pg.mouse.click(xy[0], xy[1]); else await pg.evaluate((v) => TLGAME.state().api.answer(v), ans);
       }
       const landed = await pg.waitForFunction(() => TLGAME.state().round.lock, null, { timeout: 2000 }).then(() => true).catch(() => false);
@@ -125,5 +132,7 @@ const PLAN = [
   }
   await browser.close();
   fs.writeFileSync(path.join(outDir, 'report.json'), JSON.stringify(report, null, 1));
-  for (const n of Object.keys(report)) { const r = report[n]; console.log(n, 'errors:', r.errs.length, r.errs.slice(0, 5)); r.items.forEach(x => console.log(' ', x.tag, 'live', x.live, 'landed', x.landed, 'px', x.px, 'spoke', JSON.stringify(x.spoke), 'fps', x.stats && x.stats.fps, 'calls', x.stats && x.stats.calls, 'tris', x.stats && x.stats.tris, 'plain', x.stats && x.stats.plain && x.stats.plain.length)); }
+  let unfit = 0; for (const n of Object.keys(report)) report[n].items.forEach(x => { if (x.fit && !x.fit.ok) unfit++; });
+  console.log(unfit ? 'FIT FAIL: ' + unfit + ' item(s) have the sun, the thing or a target outside the space between the card and the bins' : 'FIT ok: every item fits between the card and the bins');
+  for (const n of Object.keys(report)) { const r = report[n]; console.log(n, 'errors:', r.errs.length, r.errs.slice(0, 5)); r.items.forEach(x => console.log(' ', x.tag, 'live', x.live, 'landed', x.landed, 'FIT', x.fit && x.fit.ok, x.fit && !x.fit.ok ? JSON.stringify(x.fit) : '', 'px', x.px, 'spoke', JSON.stringify(x.spoke), 'fps', x.stats && x.stats.fps, 'calls', x.stats && x.stats.calls, 'tris', x.stats && x.stats.tris, 'plain', x.stats && x.stats.plain && x.stats.plain.length)); }
 })();
