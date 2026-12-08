@@ -68,10 +68,10 @@ function server() {
   if (JSON.stringify(rules) !== JSON.stringify([10, 100, 300, 2500, 400])) f('the game money must be 10c / $1 per 10 in a row / $3 best / $25 a day / 0.4 s (HoS 2026-12-02), got ' + JSON.stringify(rules));
 
   /* 1. every item has one right answer, and only items of a level are accepted */
-  /* the page's skills (GameSkyUI.html register({skills}), used to keep these skills out of plain review) are exactly the server's masters */
+  /* the page's skills (GameSkyUI.html register({skills}), used to keep these skills out of plain review) are exactly the server's masters keys plus practices */
   { const ui = require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'src', 'GameSkyUI.html'), 'utf8'), m = /skills: \[([^\]]*)\]/.exec(ui), page = m ? (m[1].match(/'[^']+'/g) || []).map(x => x.slice(1, -1)).sort() : [];
-    const srv = ev('Object.keys(GC_GAMES.sky.masters)').sort();
-    if (JSON.stringify(page) !== JSON.stringify(srv)) fails.push('games: The Sky Bridges page skills ' + JSON.stringify(page) + ' must be exactly its server masters ' + JSON.stringify(srv)); }
+    const srv = ev('Object.keys(GC_GAMES.sky.masters).concat(GC_GAMES.sky.practices || [])').sort();
+    if (JSON.stringify(page) !== JSON.stringify(srv)) fails.push('games: The Sky Bridges page skills ' + JSON.stringify(page) + ' must be exactly its server masters keys plus practices ' + JSON.stringify(srv)); }
   const check = ev(`(function(){ var G = GC_GAMES.sky, bad = [], n = 0;
     G.levels.forEach(function (lv) { lv.items().forEach(function (d) { n++; var a = gcRight_(G, lv.id, d), op = lv.op, x = d[0], y = d[1];
       var want = op === '+' ? x + y : op === '+?' ? y - x : op === '-' ? x - y : op === '×' ? x * y : x / y;
