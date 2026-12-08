@@ -1,16 +1,6 @@
 {
  "note": "Live games that broke a game check on the day the checks began (2026-12-03, G-KIT). This list may only shrink: fix a line and take it out; never add one.",
- "games": {
-  "tower": [
-   "B11 L1 (READ.PHON.L02.04) comes after T1 (READ.FLU.L02.01), a later rung",
-   "B11 S1 (READ.VOC.L05.01) comes after V3 (READ.VOC.L08.02), a later rung",
-   "B11 S2 (READ.VOC.L05.01) comes after V3 (READ.VOC.L08.02), a later rung",
-   "B11 S3 (READ.VOC.L05.01) comes after V3 (READ.VOC.L08.02), a later rung",
-   "B11 R1 (READ.VOC.L06.01) comes after V3 (READ.VOC.L08.02), a later rung",
-   "B11 R2 (READ.VOC.L06.01) comes after V3 (READ.VOC.L08.02), a later rung",
-   "B11 R3 (READ.VOC.L06.01) comes after V3 (READ.VOC.L08.02), a later rung"
-  ]
- },
+ "games": {},
  "page": {
   "tower": {
    "1366px": [
