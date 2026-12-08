@@ -113,6 +113,7 @@
       '#tlg .tlg-keys .tlk{font-size:clamp(20px,3.2vh,28px);white-space:normal;line-height:1.15;min-height:clamp(56px,9vh,74px)}#tlg .tlg-c{display:flex}#tlg .tlg-c>.tlk{flex:1}',
       '#tlg .tlg-build{display:flex;flex-direction:column;gap:8px;grid-template-columns:none}#tlg .tlg-brow{display:flex;align-items:center;gap:8px}#tlg .tlg-blab{min-width:84px;font-weight:800;font-size:18px;line-height:1.1;text-align:right}#tlg .tlg-blab small{display:block;font-size:13px;font-weight:700;opacity:.7}',
       '#tlg .tlg-pegs{display:grid;grid-template-columns:repeat(10,44px);gap:4px}#tlg .tlg-pegs .tlk{min-width:0;min-height:44px;padding:0;justify-content:center}#tlg .tlg-pegs .tlk[aria-pressed=true]{box-shadow:0 0 0 3px #1f8a4c}#tlg .tlg-bgo{display:flex;justify-content:center}#tlg .tlg-c-in{opacity:.55}#tlg .tlg-turn{display:inline-block;min-width:1.4em;border-radius:50%;background:#1f8a4c;color:#fff;font-size:.8em}',
+      '#tlg .tlg-wkeys{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}#tlg .tlg-wkeys:focus-within{position:static;width:auto;height:auto;overflow:visible}',
       '#tlg .tlg-c-off>.tlk{opacity:1;color:#9aa3b2;background:#eef1f5;box-shadow:none}#tlg .tlg-c-right{border-radius:18px;box-shadow:0 0 0 4px #1f8a4c}',
       '#tlg .tlg-spot{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;max-width:900px}#tlg .tlg-spot .tlk{font-size:clamp(40px,6.4vh,52px);font-weight:700;min-height:0;padding:2px 10px;line-height:1.2;white-space:nowrap}',
       '#tlg .tlg-spot .tlk.tlg-c-right{border-radius:14px;box-shadow:0 0 0 4px #1f8a4c}#tlg .tlg-blocks{grid-template-columns:repeat(6,minmax(52px,74px))}#tlg .tlg-blocks .tlk{font-size:clamp(40px,6vh,48px);text-transform:none;padding:0}#tlg .tlg-blocks .tlk-main{grid-column:span 2;font-size:22px}',
@@ -155,8 +156,11 @@
      or 'blocks' (letter blocks he builds the answer from, then Check; blocks(item) gives the blocks; letters typed on a keyboard work too)
      (G-E5, 2026-12-03) or 'build' (he builds the number with + and - per place, no numerals shown; build(item) gives up to 4 places
      [{ name: 'Slabs', place: 'hundreds', value: 100 }, ...], biggest first; the answer is the number he built; keys 1-4 add one, Shift takes one off)
-     or 'order' (he taps the 2-4 tiles of order(item) in order; the answer is the tiles joined with ', '; Backspace or the Undo key takes the last back) */
-  function inputOf(it) { var g = S && GAMES[S.id]; if (g && typeof g.inputFor === 'function') { try { var m = g.inputFor(it); if (m === 'spot' || m === 'blocks' || m === 'choices' || m === 'pad' || m === 'build' || m === 'order') return m; } catch (e) {} } return choicy() ? 'choices' : 'pad'; }
+     or 'order' (he taps the 2-4 tiles of order(item) in order; the answer is the tiles joined with ', '; Backspace or the Undo key takes the last back)
+     (G-E6, 2026-12-08) or 'world' (the game's own scene draws the lit targets and he taps one there: the scene calls api.answer(value); targets(item)
+     gives the lit targets, ['value', ...] or [{ v: 'value', name: 'what it is called' }, ...]; the keys 1-9 and Tab step through them (the scene hears
+     world.focus({ i, v, name, item })) and Enter lands; a value that is not lit is ignored; a miss says "You picked <name>") */
+  function inputOf(it) { var g = S && GAMES[S.id]; if (g && typeof g.inputFor === 'function') { try { var m = g.inputFor(it); if (m === 'spot' || m === 'blocks' || m === 'choices' || m === 'pad' || m === 'build' || m === 'order' || m === 'world') return m; } catch (e) {} } return choicy() ? 'choices' : 'pad'; }
   function rightOf(lv, d) { var g = GAMES[S.id]; return String(g.answer(lvOf(lv), d)); }
   /* optional hooks a game may give (docs/games/CORE-API.md): mapTop(view) -> html or {html, say} at the top of the map screen; hud(round) ->
      html (button-kit pills) on the play screen's top bar; endLines(sum) -> plain lines on the round's end card. A hook that throws is skipped. */
@@ -246,7 +250,8 @@
   }
   function nextItem() {
     var R = S.round; R.item = chooseItem(); if (R.item.lv === R.lv) R.onLv++; R.last = JSON.stringify([R.item.lv, R.item.d]); R.typed = ''; R.helped = false; R.t0 = now(); R.lock = false;
-    R.input = inputOf(R.item); R.spot = null; R.blocks = null; R.build = null; R.order = null; R.shown = '';
+    R.input = inputOf(R.item); R.spot = null; R.blocks = null; R.build = null; R.order = null; R.world = null; R.aim = null; R.shown = '';
+    if (R.input === 'world') { try { R.world = (GAMES[S.id].targets(R.item) || []).slice(0, 9).map(function (t) { return t && typeof t === 'object' ? { v: String(t.v), name: String(t.name != null ? t.name : t.v) } : { v: String(t), name: String(t) }; }); } catch (e) { R.world = []; } }
     if (R.input === 'build') { try { R.build = (GAMES[S.id].build(R.item) || []).slice(0, 4).map(function (p) { return { name: String(p.name || ''), place: String(p.place || ''), value: Number(p.value) || 1, n: 0 }; }); } catch (e) { R.build = []; } }
     if (R.input === 'order') { try { R.order = (GAMES[S.id].order(R.item) || []).map(String).slice(0, 4); } catch (e) { R.order = []; } R.picked = []; }
     if (R.input === 'spot') { try { R.spot = (GAMES[S.id].spot(R.item) || []).map(String); } catch (e) { R.spot = []; } }
@@ -283,6 +288,9 @@
       R.blocks.forEach(function (b, i) { keys += k.quiet(b, 'data-tlg="b" data-b="' + i + '"'); });
       keys += k.quiet('⌫', 'data-tlg="b" data-b="del" aria-label="Delete"') + k.main(k.WORDS.check, 'data-tlg="b" data-b="ok"');
       pad = '<div class="tlg-pad tlg-blocks" role="group" aria-label="Letter blocks">' + keys + '</div>';
+    } else if (R.world) {   /* WORLD (G-E6): the scene is the input; these keys are for the keyboard and screen readers only (off screen until focused) */
+      R.world.forEach(function (t, i) { keys += '<div class="tlg-c' + (fix ? (t.v === String(it.a) ? ' tlg-c-right' : ' tlg-c-off') : '') + '">' + k.quiet(t.name, 'data-tlg="wt" data-wt="' + i + '" aria-keyshortcuts="' + (i + 1) + '"') + '</div>'; });
+      pad = '<div class="tlg-pad tlg-keys tlg-long tlg-wkeys" role="group" aria-label="' + esc(w('land') || 'Land on it') + '">' + keys + '</div>';
     } else if (R.choices) {   /* CHOICES (G-E1W): 2-4 big tiles from the button kit; a tap (or the keys 1-4) is the answer; no Check */
       var longC = R.choices.some(function (c) { return c.length > 14; });
       R.choices.forEach(function (c, i) { var st0 = fix ? (c === String(it.a) ? ' tlg-c-right' : ' tlg-c-off') : ''; keys += '<div class="tlg-c' + st0 + '">' + k.quiet(c, 'data-tlg="c" data-c="' + i + '" aria-keyshortcuts="' + (i + 1) + '"') + '</div>'; });
@@ -351,6 +359,15 @@
     if (R.picked.length === R.order.length) return submit();
     drawPlay();
   }
+  function land(i) {   /* WORLD: he landed on lit target i (a tap in the scene, a key, or Enter) */
+    var R = S && S.round; if (!R || R.lock || S.screen !== 'play' || !R.world || !R.world[i]) return;
+    R.typed = R.world[i].v; R.shown = R.world[i].name; submit();
+  }
+  function aim(i) {   /* WORLD: the keys 1-9 and Tab put the keyboard on lit target i; the scene shows where it is */
+    var R = S && S.round; if (!R || R.lock || !R.world || !R.world[i]) return; R.aim = i;
+    var b = document.querySelector('#tlg [data-tlg="wt"][data-wt="' + i + '"]'); if (b && document.activeElement !== b) b.focus();
+    world('focus', { i: i, v: R.world[i].v, name: R.world[i].name, item: R.item });
+  }
   function choose(i) {
     var R = S.round; if (!R || R.lock || S.screen !== 'play' || !R.choices || R.choices[i] == null) return;
     R.typed = R.choices[i]; var b = document.querySelector('#tlg [data-tlg="c"][data-c="' + i + '"]'); if (b) b.setAttribute('aria-pressed', 'true');
@@ -374,7 +391,7 @@
       var n = R.answers.length; if (R.mode !== 'place') R.due.push({ at: n + 3, item: it }, { at: n + 8, item: it });   /* a miss comes back 3 and 8 answers later */
       world('answer', { ok: false, item: it, ms: ms, streak: 0, stones: R.stones, need: R.need, n: R.answers.length });
       var g = GAMES[S.id], pic = ''; try { pic = g.why ? g.why(it) : ''; } catch (e) { pic = ''; }
-      drawPlay('<div class="tlg-typed">' + esc(w('picked') || (R.build ? 'You built' : R.choices || R.spot || R.order ? 'You picked' : 'You typed')) + ' <s>' + esc(R.shown || R.typed) + '</s></div><div class="tlg-why">' + pic + '</div>', true);
+      drawPlay('<div class="tlg-typed">' + esc(w('picked') || (R.build ? 'You built' : R.choices || R.spot || R.order || R.world ? 'You picked' : 'You typed')) + ' <s>' + esc(R.shown || R.typed) + '</s></div><div class="tlg-why">' + pic + '</div>', true);
       var ms0 = null; try { ms0 = g.missSay ? g.missSay(it) : null; } catch (e) { ms0 = null; }
       S.say = ms0 || show(it).say + ' is ' + it.a + '.';
       R.timer = setTimeout(after, 2200);
@@ -487,6 +504,9 @@
       else if (e.key === 'Enter') { e.preventDefault(); buildIt('ok'); } return; }
     if (S.round && S.round.order) { if (/^[1-4]$/.test(e.key)) { e.preventDefault(); orderIt(Number(e.key) - 1); } else if (e.key === 'Backspace') { e.preventDefault(); orderIt('del'); } return; }
     if (S.round && S.round.choices) { if (/^[1-4]$/.test(e.key)) { e.preventDefault(); choose(Number(e.key) - 1); } return; }
+    if (S.round && S.round.world) { var WR = S.round, wn = WR.world.length;
+      if (/^[1-9]$/.test(e.key) && Number(e.key) <= wn) { e.preventDefault(); aim(Number(e.key) - 1); }
+      return; }   /* Tab moves the focus through the lit targets' keys (focusin tells the scene) and Enter on one lands, as on any button */
     if (/^[0-9]$/.test(e.key)) { e.preventDefault(); type(e.key); }
     else if (e.key === '-' && padOf().neg) { e.preventDefault(); type('neg'); }
     else if (e.key === '.' && padOf().dot) { e.preventDefault(); type('dot'); }
@@ -498,6 +518,7 @@
     var a = b.getAttribute('data-tlg');
     if (a === 'k') return type(b.getAttribute('data-k'));
     if (a === 'c') return choose(Number(b.getAttribute('data-c')));
+    if (a === 'wt') return land(Number(b.getAttribute('data-wt')));
     if (a === 's') return spotIt(b.getAttribute('data-s'));
     if (a === 'b') return block(b.getAttribute('data-b'));
     if (a === 'bd') return buildIt(b.getAttribute('data-bd'), Number(b.getAttribute('data-bn')));
@@ -528,8 +549,10 @@
       var r = document.createElement('div'); r.id = 'tlg'; r.setAttribute('role', 'dialog'); r.setAttribute('aria-label', GAMES[id].name);
       r.innerHTML = '<div class="tlg-world"></div><div class="tlg-ui"></div>'; document.body.appendChild(r); document.body.classList.add('tlg-on');
       r.addEventListener('click', onClick); document.addEventListener('keydown', onKey, true);
+      r.addEventListener('focusin', function (e) { var b = e.target && e.target.closest && e.target.closest('[data-tlg="wt"]'); if (b && S && S.round && S.round.aim !== Number(b.getAttribute('data-wt'))) aim(Number(b.getAttribute('data-wt'))); });
       S = { id: id, from: opts.from || '', onClose: opts.onClose, opened: Date.now(), push: false, screen: 'load', view: null, preview: !!opts.preview,
-        api: { flat: reduce(), reduce: reduce(), sfx: sfx, say: say, sound: gsSound, music: gsMusic, setFlat: function (f) { if (S) S.api.flat = !!f; } } };
+        api: { flat: reduce(), reduce: reduce(), sfx: sfx, say: say, sound: gsSound, music: gsMusic, setFlat: function (f) { if (S) S.api.flat = !!f; },
+          answer: function (v) { var R = S && S.round; if (!R || !R.world) return false; for (var i = 0; i < R.world.length; i++) if (R.world[i].v === String(v)) { land(i); return true; } return false; } } };
       gsCtx(); gsPreload();   /* he just tapped to open the game: the audio may start now */
       world('mount', r.querySelector('.tlg-world'));
       paint(top(GAMES[id].name) + '<div class="tlg-panel"><h2>' + esc(GAMES[id].name) + '</h2><p>Getting your ' + w('trail') + ' ready…</p></div>');
