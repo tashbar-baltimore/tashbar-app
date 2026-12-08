@@ -13,25 +13,25 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   var PLAN = 'read-lit-c68-archive-plan';
 
   /* ===== Chapter 1: The Key on the Red String (style case: every screen adds a clue, the room is read at the end) ===== */
-  L('READ.LIT.L07.30', { style: 'case', band: 'M68', pic: '🗝️', today: 'Read chapter 1 and prove what the room shows',
+  L('READ.LIT.L07.30', { style: 'case', band: 'M68', pic: '🗝️', today: 'I can read chapter 1 and prove what the room shows',
     why: 'A careful reader proves what happened before he says it.',
-    hook: { kind: 'mystery', t: 'A room locked for years. A clean path through the dust.',
+    hook: { kind: 'mystery', t: 'A room was locked for years. Yet a clean path runs through the dust.',
       m: { type: 'photo', id: 'w48-g6u1-opener', file: 'w48-g6u1-opener.webp', w: 1100, h: 620, alt: 'Five boys around a newsroom table covered in papers and photos' },
       q: 'Who has been walking there?', pay: 'The room cannot talk. Its *clues* can.' },
     learn: [
-      { t: 'Read *chapter 1*. Watch what the room shows.', act: { type: 'read', text: 'C68.W1.01', say: 'Read chapter 1 of The Beacon and the Locked Archive.',
+      { t: 'Read *chapter 1*. Watch what the room shows.', act: { type: 'read', text: 'C68.W1.01', say: 'Read chapter 1 of "The Beacon and the Locked Archive."',
           how: ['Read every page.', 'Slow down when Gavriel holds the flashlight low.'] } },
       { t: 'Three kinds of ideas: said, *inferred*, or not supported.', m: { type: 'tiles', w: ['Said outright: point to the words', 'Inferred: a clue plus what I know', 'Not supported: no words, no clue'], hi: [1] } },
       { t: 'A *clue* plus what you know makes an *inference*.', act: { type: 'dictation', hear: 'A clue plus what I know makes an inference.',
           w: ['A clue', 'plus what I know', 'makes', 'an inference.'], extra: ['a guess.'],
           say: 'Build the rule. Then tell your chavrusa an example.', how: ['Listen to the whole sentence first.', 'Like this: muddy boots plus "rain makes mud" = he was outside.'] } }],
     play: [
-      { type: 'findall', q: 'Chapter 1. Which ideas are inferred? Each comes from a clue.',
+      { type: 'findall', q: 'Chapter 1: which ideas are inferred from a clue?',
         grid: ['The top drawer was empty.', 'Someone sat in the chair by the window.', 'Mr. Gross hid the files.', 'Benny does not feel he belongs yet.', 'The lock was stiff.', 'Someone took the papers on purpose.'],
         find: ['Someone sat in the chair by the window.', 'Benny does not feel he belongs yet.', 'Someone took the papers on purpose.'], findSay: 'idea that is inferred',
         say: 'Tap every idea that is inferred.',
-        how: ['Can you point to the exact words? Then it is not this kind.', 'Is there a clue behind it? Tap it.', 'No words and no clue? Leave it.'] },
-      { type: 'label', photo: PLAN, q: 'Gavriel holds the flashlight low. Every clue in the dust shows up.',
+        how: ['If you can point to the exact words, it is said, not inferred.', 'Is there a clue behind it? Tap it.', 'No words and no clue? Leave it.'] },
+      { type: 'label', photo: PLAN, q: 'Gavriel holds the flashlight low. Every clue in the dust shows up. Put each inference on its clue.',
         spots: [
           { x: 4, y: 55, lx: 14, ly: 72, name: 'whoever came had a key', tell: 'The door was locked. Someone opened it.', hint: 'Which clue is on the door?' },
           { x: 30, y: 46, lx: 24, ly: 30, name: 'someone walks here often', tell: 'Only feet wear a strip clean like that.', hint: 'Look for the clean strip in the dust.' },
@@ -41,25 +41,25 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         extra: ['the custodian swept'],
         say: 'Put each inference on the clue that proves it.',
         how: ['Pick a label. Ask: which clue in the room shows this?', 'Like this: a wet umbrella by the door means someone came in from rain.'] },
-      { type: 'combine', q: 'Chapter 1: "The dust was thin, almost gone."',
+      { type: 'combine', q: 'Chapter 1: "The dust was thin, almost gone." Join the inference to its clue.',
         a: 'Someone has walked to the cabinet many times.', b: 'The dust on the path is almost gone.', o: ['because', 'but', 'or'], j: 'because',
         say: 'Join the inference and the clue that proves it.', how: ['Which part is what you think? Which part is what you see?', 'Like this: "He was outside, because his boots are muddy."'] }],
-    done: 'Clue plus what you know: an *inference*. Then prove it.' });
+    done: 'A clue plus what you know makes an *inference*. Then prove it.' });
 
   /* ===== Chapter 2: Proved and Guessed (style workshop: he builds Akiva's board and fixes Eli's lines) ===== */
-  L('READ.LIT.L07.31', { style: 'workshop', band: 'M68', pic: '📋', today: 'Read chapter 2 and sort the proved from the guessed',
+  L('READ.LIT.L07.31', { style: 'workshop', band: 'M68', pic: '📋', today: 'I can read chapter 2 and sort what is proved from what is guessed',
     why: 'A fair reporter prints only what he can prove.',
     hook: { kind: 'story', t: 'Eli wants to write a man\'s name. Akiva takes the marker.',
       m: { type: 'photo', id: 'w48-qualify-claim', file: 'w48-qualify-claim.webp', w: 800, h: 600, alt: 'A boy draws a long arrow and a shorter careful arrow on a whiteboard while two friends watch' },
       q: 'Why would Akiva stop him?', pay: 'A name next to *stole* follows a man for years.' },
     learn: [
-      { t: 'Read *chapter 2*. Watch Akiva\'s board grow.', act: { type: 'read', text: 'C68.W1.02', say: 'Read chapter 2 of The Beacon and the Locked Archive.',
+      { t: 'Read *chapter 2*. Watch Akiva\'s board grow.', act: { type: 'read', text: 'C68.W1.02', say: 'Read chapter 2 of "The Beacon and the Locked Archive."',
           how: ['Read every page.', 'Each time someone writes on the board, stop and look.'] } },
       { t: '*Proved*: someone we trust saw it. *Guessed*: only an idea.', m: { type: 'organizer', shape: 'compare', cols: ['PROVED', 'GUESSED'], rows: ['The room', 'The people'],
           cards: ['The drawer is empty.', 'Someone stole the files.', 'Mr. Gross went down with us.', 'Someone is hiding the history.'] } },
       { t: 'Only what was *seen* goes on PROVED.', act: { type: 'evidence', q: 'Three lines Eli wants on the board. Which one did the boys see?',
           p: ['"Someone stole the files."', '"The door was locked when we came."', '"Someone has a second key."'], a: 1, look: 'something the boys saw',
-          say: 'Tap the proved line. Then tell your chavrusa why.', how: ['Ask: did the boys see this with their own eyes?', 'An idea, however likely, is not seen.'] } }],
+          say: 'Tap the proved line. Then tell your chavrusa why.', how: ['Ask: did the boys see this with their own eyes?', 'An idea is not seen, even if it is likely.'] } }],
     play: [
       { type: 'dictation', q: 'Akiva\'s rule for the board. Listen, then build it.', hear: 'Nothing goes on PROVED unless someone we trust saw it.',
         w: ['Nothing goes', 'on PROVED', 'unless', 'someone we trust', 'saw it.'], extra: ['thinks so.'],
@@ -78,19 +78,19 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     done: '*Proved*: someone we trust saw it. Everything else waits.' });
 
   /* ===== Chapter 3: The Light After Minchah (style teachback: he explains each inference) ===== */
-  L('READ.LIT.L07.32', { style: 'teachback', band: 'M68', pic: '💡', today: 'Read chapter 3 and explain each inference, step by step',
+  L('READ.LIT.L07.32', { style: 'teachback', band: 'M68', pic: '💡', today: 'I can read chapter 3 and explain each inference, step by step',
     why: 'An inference you can explain is one others can check.',
     hook: { kind: 'puzzle', t: 'Mr. Dahan has a key for every door.',
       m: { type: 'photo', id: 'old-keys-on-ring-wide', file: 'old-keys-on-ring-wide.webp', w: 1100, h: 731, alt: 'A bunch of old metal keys on a ring, lying on a table' },
       q: 'So why can he not open the archive?', pay: 'The lock is *old brass*. His keys are all new.' },
     learn: [
-      { t: 'Read *chapter 3*. Find each clue Yoni and Gavriel bring.', act: { type: 'read', text: 'C68.W1.03', say: 'Read chapter 3 of The Beacon and the Locked Archive.',
+      { t: 'Read *chapter 3*. Find each clue Yoni and Gavriel bring.', act: { type: 'read', text: 'C68.W1.03', say: 'Read chapter 3 of "The Beacon and the Locked Archive."',
           how: ['Read every page.', 'Stop at the old photo. Read the white words under it.'] } },
       { t: 'Every inference has *three parts*.', m: { type: 'tiles', w: ['The clue: in the text', 'What I know: from life', 'The inference: what it means'], hi: [2] } },
       { t: 'Join the clue and what it *means*.', act: { type: 'combine', a: 'Mr. Dahan\'s keys do not fit the old lock.', b: 'He is not the visitor.', o: ['so', 'but', 'because'], j: 'so',
           say: 'Join them, then tell your chavrusa why.', how: ['The second part comes from the first.', 'Like this: "It rained, so the ground is wet."'] } }],
     play: [
-      { type: 'match', q: 'Mr. Dahan: "On Tuesdays and Thursdays, the light is on."',
+      { type: 'match', q: 'Mr. Dahan: "On Tuesdays and Thursdays, the light is on." Which part of the inference is each line?',
         pairs: [['The light shows on Tuesdays and Thursdays.', 'the clue'], ['People with a habit come on the same days.', 'what I know'], ['Someone comes at least on those two days.', 'the inference']],
         say: 'Match each line to its part of the inference.',
         how: ['The clue is in the chapter. Mr. Dahan said it.', 'What I know is true about people anywhere.', 'The inference joins the two.'] },
@@ -101,19 +101,19 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { type: 'timeline', start: 'After Minchah', end: 'The week is over', cards: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'],
         story: 'Mr. Dahan: "On Mondays and Wednesdays I have a second job, and I leave right after Minchah."',
         events: [['A thin yellow line under the archive door.', 1, 'Which is the first light day he named?'], ['Mr. Dahan leaves for his second job.', 0, 'Which is the first of his job days?'],
-          ['The light again, then it goes off.', 3, 'Which is the second light day?'], ['Again he leaves right after Minchah.', 2, 'His second job day.']],
+          ['The light again, then it goes off.', 3, 'Which is the second light day?'], ['Again he leaves right after Minchah.', 2, 'Which is his second job day?']],
         say: 'Put what Mr. Dahan sees on each day of his week.',
         how: ['Find the days he names for the light.', 'Find the days he leaves after Minchah.', 'Then ask: on his job days, could anyone see the light?'] }],
-    done: 'Clue, plus what I know, *so* my inference. Say all three.' });
+    done: 'Say all three: the clue, what I know, *so* my inference.' });
 
   /* ===== Chapter 4: A Stakeout with Gemaras (style story: the stakeout, then every clue read again) ===== */
-  L('READ.LIT.L07.33', { style: 'story', band: 'M68', pic: '🔦', today: 'Read chapter 4 and prove the answer to the mystery',
+  L('READ.LIT.L07.33', { style: 'story', band: 'M68', pic: '🔦', today: 'I can read chapter 4 and prove the answer to the mystery',
     why: 'The best answer fits every clue from every chapter.',
     hook: { kind: 'predict', t: 'Thursday after Minchah. Five boys learn by a glass door.',
       m: { type: 'photo', id: 'w48-check-source', file: 'w48-check-source.webp', w: 800, h: 600, alt: 'A boy compares two open books and a printed page with a magnifying glass while a friend looks on' },
       q: 'Who will come down the stairs?', pay: 'Listen for the *tap, tap* on the stairs. Read and see.' },
     learn: [
-      { t: 'Read *chapter 4*, the stakeout.', act: { type: 'read', text: 'C68.W1.04', say: 'Read chapter 4 of The Beacon and the Locked Archive.',
+      { t: 'Read *chapter 4*, the stakeout.', act: { type: 'read', text: 'C68.W1.04', say: 'Read chapter 4 of "The Beacon and the Locked Archive."',
           how: ['Read every page.', 'Listen with Gavriel: what sound comes between the steps?'] } },
       { t: 'Every clue from every chapter points *one way*.', m: { type: 'organizer', shape: 'web', center: 'Reb Feivel',
           cards: ['a peppermint wrapper by the chair', 'a light on Tuesdays and Thursdays', 'his father\'s key on a red string'] } },
@@ -121,14 +121,14 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           p: ['"Nu," said Reb Feivel. "The reporters."', '"You found my wrapper, didn\'t you, new boy?"', 'He reached into his pocket and held out a peppermint.'], a: 1, look: 'the wrapper, in his own words',
           say: 'Tap the proof. Then tell your chavrusa why it wins.', how: ['Which line names the wrapper itself?', 'Holding a peppermint now is a clue, not proof.'] } }],
     play: [
-      { type: 'combine', q: 'Chapter 3 showed the founder\'s key on a string. Chapter 4 shows a red string.',
+      { type: 'combine', q: 'Chapter 3 showed the founder\'s key on a string. Chapter 4 shows a red string. Join the answer to its proof.',
         a: 'Reb Feivel opened the old brass lock.', b: 'He has his father\'s key.', o: ['because', 'but', 'or'], j: 'because',
         say: 'Join the answer and the clue that proves it.', how: ['Which part is the answer? Which part is the proof?', 'Like this: "The floor is wet because it rained."'] },
       { type: 'findall', q: 'Reb Feivel: "Every page. Some here. Most at my house." Which ideas are not supported?',
         grid: ['Reb Feivel is eighty-eight.', 'Reb Feivel has come down here many times.', 'Reb Feivel will print the ledger in The Beacon.', 'Most papers are at his house.', 'Mr. Gross knew all along.', 'Reb Feivel is glad the boys came.'],
         find: ['Reb Feivel will print the ledger in The Beacon.', 'Mr. Gross knew all along.'], findSay: 'idea with no words and no clue',
         say: 'Tap every idea that is not supported.',
-        how: ['Can you point to the words? Leave it.', 'Is there a clue, like his smile or the path? Leave it.', 'No words and no clue at all? Tap it.'] },
+        how: ['If you can point to the words, leave it.', 'If there is a clue, like his smile or the path, leave it.', 'If there are no words and no clue, tap it.'] },
       { type: 'label', photo: PLAN, q: 'Back to the room from chapter 1. Each line from chapter 4 explains one clue.',
         spots: [
           { x: 4, y: 55, lx: 14, ly: 72, name: 'a faded red string from his pocket', tell: 'His father\'s key opened this lock.', hint: 'What did the key on the string open?' },
