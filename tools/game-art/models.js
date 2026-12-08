@@ -134,6 +134,15 @@ const MODELS = {
       box(-0.17, 1.64, -0.17, -0.13, 1.98, -0.13, C.goldDeep), box(0.13, 1.64, -0.17, 0.17, 1.98, -0.13, C.goldDeep), box(-0.17, 1.64, 0.13, -0.13, 1.98, 0.17, C.goldDeep), box(0.13, 1.64, 0.13, 0.17, 1.98, 0.17, C.goldDeep),
       cyl(0.24, 0, 0.16, 4, C.goldDeep, { y0: 1.98 }), box(-0.015, 2.14, -0.015, 0.015, 2.2, 0.015, C.goldDeep), move(rotX(cyl(0.05, 0.05, 0.015, 8, C.goldDeep, { open: true }), Math.PI / 2), 0, 2.25, 0)), 'game-tex-brass', 0.5),
       move(ico(0.11, 1, C.lantern, 0, 1.3, true), 0, 1.81, 0)))] }),
+  /* winter (Snowline, the peaks): a pine with snow on each tier, and a peak mostly under snow */
+  'game-pine-snow-2': () => { const T = [[0.85, 1.3, 0.45], [0.68, 1.1, 1.05], [0.48, 0.9, 1.6]];
+    const needles = tex(merge(...T.map(([r, h, y0]) => cyl(r, 0, h, 7, C.pine, { y0 }))), 'game-tex-meadow', 1.2, '#7fae86');
+    const R = ([r, h, y0], y) => r * (1 - (y - y0) / h) * 1.03;   /* the tier's radius at height y, a hair outside so the snow sits on it */
+    const caps = tex(merge(...T.map((t, i) => { const top = i < 2 ? T[i + 1][2] + 0.04 : t[2] + t[1], a = t[2] + (top - t[2]) * (i < 2 ? 0.35 : 0.55);
+      return cyl(R(t, a), i < 2 ? R(t, top) : 0, top - a, 7, C.snow, { y0: a, open: true }); })), 'game-tex-snow', 1.2);   /* snow on the part of each tier he sees */
+    return { parts: [P('pine', merge(tex(cyl(0.12, 0.09, 0.6, 6, C.trunk), 'game-tex-bark', 0.8), needles, caps))] }; },
+  'game-peak-snow-2': () => { rs = 41; const m = tex(xf(ico(4, 1, C.rock, 0.12, 1), v => [v[0], Math.max(0, v[1] * 1.6 + 1.2), v[2]]), 'game-tex-granite', 4);
+    return { parts: [P('peak', retag(m, y => y > 2.6 ? { id: 'game-tex-snow', tile: 2 } : undefined))] }; },
   /* the boy (him, the player): 1.4 m, a kippah, a white long-sleeved shirt, tzitzis strings, dark trousers. Parts: head, armL, armR, legL, legR */
   'game-boy': () => person({ h: 1.0, shirt: C.shirt, pants: C.pants, kippah: true }),
   /* the guide (a rebbe): 1.8 m, a black hat, a beard, a dark suit, white shirt */

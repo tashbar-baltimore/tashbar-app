@@ -447,7 +447,7 @@
     id: 'snow',
     name: 'Snowline',
     subj: 'Reading', icon: '⛷️', covers: SKILLS, skills: SKILLS, blurb: 'Sounds and words: hear it, carve through the right gate',
-    input: 'choices', bigKeys: true,   /* the gates are one word or a number: tiles at reading size (B4) */
+    input: 'choices',   /* the fallback; inputFor below makes the gates themselves the answer (WORLD) */
     words: { level: 'run', Level: 'Run', levels: 'runs', unit: 'pole', units: 'poles', Units: 'Poles', item: 'gate', trail: 'mountain', build: 'Mark', builds: 'marks', built: 'marked',
       crossed: 'Run marked!', higher: 'The sleds start up!', rule: 'Each right gate plants a pole. 20 poles mark the run.', picked: 'You carved', test: 'race run', Test: 'Race run', round: 'run' },
     story: { lines: ['Pinewood Hollow is snowed in, a week before Chanukah.', 'Reb Nosson, the patrol chief, needs a fast skier to mark the safe line for the sleds. Listen, and carve through the right gate.'],
