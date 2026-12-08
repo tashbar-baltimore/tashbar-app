@@ -108,7 +108,7 @@
   function label(c, it) {
     var d = (it && it.d) || [], k = d[0];
     if (k === 'trace') return String(c).split('|').join(' → ');
-    if (k === 'find') { var w = words(d); return String(c) === '' ? 'nothing' : String(c).split(',').map(function (i) { return w[Number(i) - 1] || ''; }).join('  ·  '); }
+    if (k === 'find') { var w = words(d); return String(c) === '' ? 'no lamps (tap each word that fits, then Done)' : String(c).split(',').map(function (i) { return w[Number(i) - 1] || ''; }).join('  ·  '); }
     return String(c);
   }
   function famOf(t) { var s = BY[t]; return s ? FAM[s.f] : null; }
