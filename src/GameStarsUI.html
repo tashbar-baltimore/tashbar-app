@@ -587,7 +587,7 @@
         if (r1() < 0.15) { x.fillStyle = '#8a6a2a'; x.beginPath(); x.ellipse(bx + bw / 2, hz - bh + 14 * dpr, bw * 0.3, bw * 0.24, 0, Math.PI, 0); x.fill(); }
         x.fillStyle = 'rgba(255,190,110,0.85)'; for (var wn = 0; wn < 2; wn++) x.fillRect(bx + (0.2 + r1() * 0.6) * bw, hz - bh + (22 + r1() * 10) * dpr, 3 * dpr, 4 * dpr); bx += bw; }
       }
-      ROAD.forEach(function (b, j) { var q = P(b.az, -3.4 + (b.d - 120) / 140 * 3.4); x.fillStyle = j < (V.bends || 0) ? 'rgba(255,214,140,0.95)' : 'rgba(255,214,140,0.3)'; x.beginPath(); x.arc(q[0], q[1], (j === (V.bends || 0) ? 6 : 2.5) * dpr, 0, 7); x.fill(); });
+      if (!V.cityC) ROAD.forEach(function (b, j) { var q = P(b.az, -3.4 + (b.d - 120) / 140 * 3.4); x.fillStyle = j < (V.bends || 0) ? 'rgba(255,214,140,0.95)' : 'rgba(255,214,140,0.3)'; x.beginPath(); x.arc(q[0], q[1], (j === (V.bends || 0) ? 6 : 2.5) * dpr, 0, 7); x.fill(); });
       var pat = x.createPattern(V.S.tex('stone'), 'repeat'), py = P(V.goal.az, -6)[1]; x.fillStyle = pat; x.fillRect(0, py, w, h - py); x.fillStyle = 'rgba(10,14,34,0.5)'; x.fillRect(0, py, w, h - py); x.fillStyle = 'rgba(255,255,255,0.16)'; x.fillRect(0, py, w, 3 * dpr); }
     x.save(); x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
     Object.keys(FAM).forEach(function (fk) { if (V.fl.indexOf(fk) < 0) return; var o = FAM[fk].stars.filter(function (t) { return up(BY[t], lv); }); if (o.length < 2) return; x.strokeStyle = 'rgba(143,166,232,0.4)'; x.lineWidth = 1.5 * dpr; x.beginPath(); o.forEach(function (t, j) { var q = P(BY[t].az, BY[t].alt); if (j) x.lineTo(q[0], q[1]); else x.moveTo(q[0], q[1]); }); x.stroke(); });
