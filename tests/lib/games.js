@@ -258,10 +258,12 @@ async function page(pg) {
         if (!Q('#tlg canvas')) bad('the 3D world (a canvas) is missing');
         /* 2. placement: A1 right twice, then A2 wrong -> his trail starts at A2 */
         tap('[data-tlg="go"]'); await waitFor(() => TLGAME.state() && TLGAME.state().round);
-        for (let i = 0; i < 4; i++) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && TLGAME.state().screen === 'play'); const R = TLGAME.state().round; if (!R) break; await sleep(480); typeAns(R.item.lv === 'A1' ? R.item.a : (Number(R.item.a) + 1)); await sleep(R.item.lv === 'A1' ? 400 : 2400); }
-        if (!(await waitFor(() => Q('#tlg [data-tlg="play"]'), 6000))) bad('after placement the trail map with its Build button must show');
+        /* placement counts a right answer only at speed, so on a slow test machine it may ask more than 4: answer until it ends (at most 12), each item only once it is really open */
+        let placeN = 0;
+        for (let i = 0; i < 12; i++) { if (!(await waitFor(() => TLGAME.state().screen !== 'play' || (TLGAME.state().round && !TLGAME.state().round.lock && TLGAME.state().round.item), 15000))) break; const R = TLGAME.state().round; if (TLGAME.state().screen !== 'play' || !R || R.mode !== 'place') break; await sleep(480); typeAns(R.item.lv === 'A1' ? R.item.a : (Number(R.item.a) + 1)); placeN++; await waitFor(() => TLGAME.state().screen !== 'play' || !TLGAME.state().round || TLGAME.state().round.answers.length >= placeN, 15000); await sleep(R.item.lv === 'A1' ? 400 : 2400); }
+        if (!(await waitFor(() => Q('#tlg [data-tlg="play"]'), 20000))) bad('after placement the trail map with its Build button must show');
         if (TLGAME.sounds().want !== 'game-music-kingdom') bad('sounds: the map plays the Kingdom music (docs/games/ART-KIT.md; got "' + TLGAME.sounds().want + '")');
-        const pl = out.saves.find(x => x.mode === 'place'); if (!pl || pl.answers.length !== 4) bad('placement must save its 4 answers (got ' + JSON.stringify(pl && pl.answers.length) + ')');
+        const pl = out.saves.find(x => x.mode === 'place'); if (!pl || placeN < 4 || pl.answers.length !== placeN) bad('placement must save every answer he gave, at least 4 (gave ' + placeN + ', saved ' + JSON.stringify(pl && pl.answers.length) + ')');
         if (!/Doubles/.test((Q('#tlg [data-tlg="play"]') || {}).textContent || '')) bad('the map must offer the next bridge, Doubles');
         if (golds() !== 1) bad('the trail map has exactly one gold button (got ' + golds() + ')');
         /* 3. a round: one miss (picture of why), How to do it, then 20 stones */
@@ -424,6 +426,7 @@ async function page(pg) {
                 if (document.querySelectorAll('#tlg .tlg-pad [data-tlg="o"]').length !== 5) { bad('order: four tiles and Undo'); break; }
                 key('2'); tap('[data-o="2"]'); tap('[data-o="del"]');
                 if (TLGAME.state().round.typed !== 'a') bad('order: Undo takes the last tap back (got ' + TLGAME.state().round.typed + ')');
+                if (/</.test(Q('#tlg [data-o="1"]').textContent) || !Q('#tlg [data-o="1"] .tlg-turn')) bad('order: a tapped tile shows its turn as a number, never as markup text');
                 tap('[data-o="3"]'); key('1'); tap('[data-o="2"]');
               } else { bad('build: inputFor must choose build or order'); break; }
               await sleep(300);
@@ -507,6 +510,10 @@ async function page(pg) {
         const app = Q('#app'); const foot = document.createElement('footer'); foot.className = 'ob-foot'; app.appendChild(foot);
         A.res = { id: 'MATH.OPS.L03.03', outcome: 'mastered' }; A.view = 'result'; await sleep(900);
         if (!foot.querySelector('[data-tlgdoor="sky"].tlk-quiet')) bad('a finished math facts lesson must offer the quiet "Practice game: The Sky Bridges" button');
+        if (!foot.querySelector('[data-tlgdoor="sky"][data-skill="MATH.OPS.L03.03"]')) bad('the lesson door carries the lesson\'s skill, so the game opens that rung (master prompt 1.5)');
+        { const rv = { levels: [{ id: 'A1', skill: 'MATH.OPS.L03.03', state: 'mastered' }, { id: 'A2', skill: 'MATH.OPS.L03.03', state: 'working' }, { id: 'M1', skill: 'MATH.OPS.L04.04', state: 'new' }, { id: 'M4', skill: 'MATH.OPS.L04.05', state: 'new' }] };
+          if (TLGAME.rungLevel(rv, 'MATH.OPS.L03.03') !== 'A2' || TLGAME.rungLevel(rv, 'MATH.OPS.L04.04') !== '' || TLGAME.rungLevel({ levels: [rv.levels[0]] }, 'MATH.OPS.L03.03') !== 'A1')
+            bad('from a lesson the game opens that rung\'s level he may play: the one he works on, else one he finished; never one he has not reached'); }
         foot.innerHTML = ''; A.res = { id: 'READ.FLU.L05.03', outcome: 'mastered' }; await sleep(900);
         if (foot.querySelector('[data-tlgdoor]')) bad('a lesson no game covers must not offer a practice game');
         if (TLGAME.gameFor('MATH.OPS.L04.04') !== 'sky' || TLGAME.gameFor('READ.FLU.L05.03') !== '') bad('the core names the game that practises a lesson (TLGAME.gameFor; master prompt 1.4)');
