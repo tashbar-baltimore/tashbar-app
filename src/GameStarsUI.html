@@ -567,16 +567,21 @@
         if (r.ok) {
           light.forEach(function (x) { var o = V.sp && V.sp[x]; if (o) { o.lit = 1; o.flare = now; } V.sp2[x] = { lit: 1 }; });
           V.bends = Math.min(ROAD.length, (r.stones || V.bends + 1)); setTimeout(function () { if (V) lines(); }, 120); V.mode = ''; V.tg0 = null;
-          var s0 = BY[light[light.length - 1]]; if (s0 && k !== 'trace') { V.zoom = s0.f; V.mode = 'star'; frameView(); V.mode = ''; } V.holdTo = performance.now() + 450;
-          if (V.bends && V.bends % 5 === 0 && V.bends < ROAD.length - 1 && !V.reduce) { var rb = ROAD[V.bends]; V.goal = { az: rb.az, alt: 16, fov: 50, cx: innerWidth / 2, cy: innerHeight / 2 }; V.holdTo = performance.now() + 1100; }   /* review 2: every fifth star, the camera dips to the road: the lantern moves on */
+          var s0 = BY[light[light.length - 1]], it0 = V.it;
+          setTimeout(function () { if (!V || V.it !== it0) return;   /* the camera moves just after the first frame, so the answer shows at once (B3) */
+            if (s0 && k !== 'trace') { V.zoom = s0.f; V.mode = 'star'; frameView(); V.mode = ''; } V.holdTo = performance.now() + 450;
+            if (V.bends && V.bends % 5 === 0 && V.bends < ROAD.length - 1 && !V.reduce) { var rb = ROAD[V.bends]; V.goal = { az: rb.az, alt: 16, fov: 50, cx: innerWidth / 2, cy: innerHeight / 2 }; V.holdTo = performance.now() + 1100; }   /* review 2: every fifth star, the camera dips to the road: the lantern moves on */
+            repaintFlat(); }, 40);
         } else if (V.mode === 'lamps') {   /* review 2: a miss among the lamps lights the right ones gold */
           V.sel = {}; (k === 'find' ? a.split(',') : k === 'count' ? [a] : []).forEach(function (x) { V.sel[x] = 1; }); V.seq = k === 'find' || k === 'count' ? [] : a.split('|'); V.pre = []; built(); repaintFlat(); return;
         } else {
           var pp = parts(picked); (pp ? pp.pre.concat([pp.base]) : picked.split('|')).forEach(function (x) { var o = V.sp && V.sp[x]; if (o) o.dim = now; });
           light.forEach(function (x) { var o = V.sp && V.sp[x]; if (o) o.flare = now + 0.3; });
-          var s1 = BY[light[light.length - 1]]; V.hideNames = false;
-          if (k === 'trace' && light.every(function (x) { return BY[x]; })) { V.mode = 'trace'; V.fl = light.map(function (x) { return BY[x].f; }).filter(function (f, i, a) { return a.indexOf(f) === i; }); frameView(); V.mode = 'shown'; }
-          else if (s1) { V.zoom = s1.f; V.mode = 'star'; frameView(); V.goal.fov = Math.max(V.goal.fov, 36); V.mode = 'shown'; }
+          var s1 = BY[light[light.length - 1]], it1 = V.it; V.hideNames = false;
+          setTimeout(function () { if (!V || V.it !== it1) return;
+            if (k === 'trace' && light.every(function (x) { return BY[x]; })) { V.mode = 'trace'; V.fl = light.map(function (x) { return BY[x].f; }).filter(function (f, i, a) { return a.indexOf(f) === i; }); frameView(); V.mode = 'shown'; }
+            else if (s1) { V.zoom = s1.f; V.mode = 'star'; frameView(); V.goal.fov = Math.max(V.goal.fov, 36); V.mode = 'shown'; }
+            repaintFlat(); }, 40);
         }
         V.pre = []; V.seq = []; built(); repaintFlat();
       },
