@@ -4,10 +4,10 @@
 
 > **GAMES SPRINT (HoS 2026-12-02): for the next one to two weeks every builder session runs `docs/games/PROMPTS.md` instead of this prompt.** A session in the middle of a lesson batch finishes that batch (reviewed, seen, pull request open) and then switches.
 
-## Master prompt (version 5.2, HoS 2026-12-02)
+## Master prompt (version 5.3, HoS 2026-12-03)
 
 ```
-TASHBAR LEARNING: THE MASTER PROMPT, version 5.2 (HoS 2026-12-02)
+TASHBAR LEARNING: THE MASTER PROMPT, version 5.3 (HoS 2026-12-03)
 Paste this whole prompt, unchanged, into a fresh Claude session with tashbar-baltimore/tashbar-app selected. Run 6 to 8 accounts at a time, started a little apart.
 ART: picture orders go by email to the HoS's image account: (the HoS's own copy has the address here; never write it in the repository, which is public). Finished pictures come back to the Google Drive folder "Tashbar Art Inbox" (https://drive.google.com/drive/folders/1LnxEEeQjSyH_akldye9PqOqn3DpsOq6W); no account owns it.
 NEWEST VERSION WINS: at every wake-up, read docs/lesson-redesign/PROMPTS.md on a fresh origin/main. If its master prompt is newer than this one, follow it instead (the ART line above still holds).
@@ -41,7 +41,7 @@ The order (flow:'explicit'):
  a. REVIEW: Try it 1, marked review:true. A quick task on the BUILDS ON skill.
  b. I DO: the learn cards. One worked example shown step by step, with a picture or model, in short lines.
  c. WE DO: the next Try it. The same kind of problem with help showing, one step at a time.
- d. YOU DO: the last Try its, one of them the BIG MOMENT. He solves a whole real problem with the real tool for this skill (blocks, bar model, number line, map, timeline, labels on a real picture, a note he edits, a graph he makes). Help hidden until he asks.
+ d. YOU DO: the last Try its, one of them the BIG MOMENT. He solves a whole real problem with the real tool for this skill (blocks, bar model, number line, map, timeline, a note he edits, a graph he makes). Help hidden until he asks.
  e. CHECK: Show me (the 3 check questions), then DONE with his SKILL line.
 Grades 6-8 (HoS: "keep it a little bit fun, different, spontaneous for 6 to 8"): in up to half the lessons of a unit you may open with a puzzle or a real case he tries FIRST, before the teaching (flow 'discover', 'case' or 'mission'). It still has a review:true Try it and the I do / we do / you do inside it.
 Inside that order:
@@ -49,6 +49,7 @@ Inside that order:
 - Practice looks like the real skill. If a screen would look the same for a different skill, it is the wrong screen.
 - No busy work: no sorting, matching or tapping just to fill a screen; no "find the mistake" unless that mistake is the heart of the skill; no wrapper story bigger than the skill; no song or chant unless a fact truly needs memorizing.
 - Fewer screens, more learning: usually 6-8 screens plus the check.
+- Pictures make him THINK, never just tap (HoS 2026-12-03, version 5.3: "What are we accomplishing? ... Are we falling into repetitive patterns again?"). At most ONE picture task per lesson, and it asks about what he READ: "Look at his face. Which sentence matches it?", "Look at the card. Which sentence tells why it looks like this?", "Which sentence can the picture not show?". A label task only when every label is a word he must read and understand to place it (a new key word, a part he just learned); never labels he can place by looks alone (a character's name, a thing anyone can spot), never a decoy that is simply not in the picture, and never the same picture task in every lesson of a unit. Finding the sentence that proves it beats tapping things in a picture. Before a pull request, ask of every task: "What does he have to THINK to do this?" If the answer is "nothing", cut it.
 - Variety lives in the CONTENT: a different real setting, names, tool and problem from the lesson before. The ORDER stays the same: boys who find learning hard learn best with a routine they know.
 
 5. FOR THE BOY WHO FINDS LEARNING HARD (every lesson, every grade)
