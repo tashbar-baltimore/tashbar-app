@@ -179,7 +179,7 @@
     var cw = new T.Group(); cw.position.set(20, 12, -132); sc.add(cw);
     cw.add((function () { var m = S.box(70, 5, 2, 'stone', 3); m.position.y = 2.5; return m; })());
     [-34, -20, -6, 8, 22, 34].forEach(function (x, i) { var t = S.box(4.4, 9 + (i % 3) * 2, 4.4, 'stone', 3); t.position.set(x, (9 + (i % 3) * 2) / 2, 0); cw.add(t); });
-    [[-12, 4.5], [14, 5.5]].forEach(function (p) { var dm = S.mesh(new T.SphereGeometry(p[1], 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), 'brass', 2, 1); dm.position.set(p[0], 5, -6); cw.add(dm); });
+    for (var cx0 = -34; cx0 <= 34; cx0 += 2.6) { var cr = S.box(1.3, 1.4, 2, 'stone', 0.5); cr.position.set(cx0, 5.7, 0); cw.add(cr); }   /* battlements along the wall top */
     /* the Stone Gate: two piers that grow one course stone per right load, the lintel at the end */
     var gate = new T.Group(); gate.position.set(0, 0, -5.5); sc.add(gate);
     var CH = 0.42, piers = [];
@@ -188,14 +188,14 @@
     var scaff = S.box(0.16, 5.4, 0.16, 'wood', 1); scaff.position.set(-3.6, 2.7, 1); gate.add(scaff); var sc2 = scaff.clone(); sc2.position.x = 3.6; gate.add(sc2);
     var plank = S.box(7.6, 0.14, 0.8, 'wood', 2); plank.position.set(0, 4.3, 1.3); gate.add(plank);
     /* the treadwheel hoist beside the gate: a mast, a boom and a hook */
-    var mast = S.box(0.3, 7, 0.3, 'wood', 1); mast.position.set(5.6, 3.5, -4.5); sc.add(mast);
-    var boom = S.box(5.2, 0.24, 0.24, 'wood', 2); boom.position.set(3.4, 6.9, -4.5); boom.rotation.z = -0.12; sc.add(boom);
-    var wheel = S.mesh(new T.TorusGeometry(1.4, 0.12, 8, 28), 'wood', 4, 1); wheel.position.set(6.6, 1.5, -4.5); wheel.rotation.y = Math.PI / 2; sc.add(wheel);
-    var rope = S.mesh(new T.CylinderGeometry(0.035, 0.035, 1, 6), 'wood', 1, 4); rope.position.set(1.2, 5, -4.5); sc.add(rope);
+    var mast = S.box(0.3, 7, 0.3, 'wood', 1); mast.position.set(-5.4, 3.5, -4.5); sc.add(mast);
+    var boom = S.box(5.2, 0.24, 0.24, 'wood', 2); boom.position.set(-3.2, 6.9, -4.5); boom.rotation.z = 0.12; sc.add(boom);
+    var wheel = S.mesh(new T.TorusGeometry(1.4, 0.12, 8, 28), 'wood', 4, 1); wheel.position.set(-6.4, 1.5, -4.5); wheel.rotation.y = Math.PI / 2; sc.add(wheel);
+    var rope = S.mesh(new T.CylinderGeometry(0.035, 0.035, 1, 6), 'wood', 1, 4); rope.position.set(-1.0, 5, -4.5); sc.add(rope);
     /* the dispatch awning (canvas over the table) */
-    var aw = S.box(4.2, 0.08, 2.6, 'plaster', 2); aw.position.set(-6.2, 2.7, -1); aw.rotation.z = 0.1; sc.add(aw);
-    [[-8.2, -2.2], [-4.2, -2.2], [-8.2, 0.2], [-4.2, 0.2]].forEach(function (p) { var po = S.box(0.14, 2.8, 0.14, 'wood', 1); po.position.set(p[0], 1.4, p[1]); sc.add(po); });
-    var table = S.box(2.6, 0.12, 1.2, 'wood', 1.5); table.position.set(-6.2, 1, -1); sc.add(table);
+    var aw = S.box(4.2, 0.08, 2.6, 'plaster', 2); aw.position.set(7.4, 2.7, -1); aw.rotation.z = 0.1; sc.add(aw);
+    [[5.4, -2.2], [9.4, -2.2], [5.4, 0.2], [9.4, 0.2]].forEach(function (p) { var po = S.box(0.14, 2.8, 0.14, 'wood', 1); po.position.set(p[0], 1.4, p[1]); sc.add(po); });
+    var table = S.box(2.6, 0.12, 1.2, 'wood', 1.5); table.position.set(7.4, 1, -1); sc.add(table);
     /* the wagon he loads */
     var wagon = new T.Group(); wagon.position.set(0, 0, 2.2); sc.add(wagon);
     var bed = S.box(5.6, 0.22, 1.8, 'wood', 2); bed.position.y = 0.72; wagon.add(bed);
@@ -204,19 +204,19 @@
     /* every piece is made of small blocks: one instanced batch (a slab = 100, a beam = 10, a block = 1) */
     var bm = S.mesh(new T.BoxGeometry(u * 0.92, u * 0.92, u * 0.92), 'stone', 0.25, 0.25), blocks = new T.InstancedMesh(bm.geometry, bm.material, MAXB + 20);
     blocks.castShadow = true; blocks.receiveShadow = true; blocks.count = 0; blocks.frustumCulled = false; load.add(blocks);
-    var dummy = new T.Object3D();
+    var dummy = new T.Object3D(), FACE = new T.Color(1, 1, 1), EDGE = new T.Color(0.55, 0.45, 0.35);
     function lay(h, t, o) {
-      var n = 0, x0 = -2.55, put = function (x, y, z) { if (n >= MAXB + 20) return; dummy.position.set(x, y, z); dummy.updateMatrix(); blocks.setMatrixAt(n++, dummy.matrix); }, i, j, k;
-      for (i = 0; i < h; i++) for (j = 0; j < 10; j++) for (k = 0; k < 10; k++) put(x0 + i * 0.16 + k * u, u / 2 + j * u, 0.55 - i * 0.12);   /* slabs stand on edge, 10 x 10 face to him, fanned so each shows */
-      var xb = x0 + (h ? 1.15 + h * 0.16 : 0);
-      for (i = 0; i < t; i++) for (j = 0; j < 10; j++) put(xb + i * 0.16, u / 2 + j * u, 0.55);                                                  /* beams stand as poles of 10 */
+      var n = 0, x0 = -2.6, sp = h ? Math.min(1.14, 3.4 / h) : 0, put = function (x, y, z, e) { if (n >= MAXB + 20) return; dummy.position.set(x, y, z); dummy.updateMatrix(); blocks.setMatrixAt(n, dummy.matrix); blocks.setColorAt(n++, e ? EDGE : FACE); }, i, j, k;
+      for (i = 0; i < h; i++) for (j = 0; j < 10; j++) for (k = 0; k < 10; k++) put(x0 + i * sp + k * u, u / 2 + j * u, 0.55 - (sp < 1.1 ? i * 0.12 : 0), j === 0 || j === 9 || k === 0 || k === 9);   /* slabs stand on edge, 10 x 10 face to him, side by side (fanned when many), a darker rim on each */
+      var xb = x0 + (h ? (h - 1) * sp + 1.2 : 0);
+      for (i = 0; i < t; i++) for (j = 0; j < 10; j++) put(xb + i * 0.16, u / 2 + j * u, 0.55, j === 0 || j === 9);                                                  /* beams stand as poles of 10 */
       var xo = xb + (t ? t * 0.16 + 0.12 : 0);
       for (i = 0; i < o; i++) put(xo + i * 0.16, u / 2, 0.55);                                                                                  /* blocks in one row */
-      blocks.count = n; blocks.instanceMatrix.needsUpdate = true;
+      blocks.count = n; blocks.instanceMatrix.needsUpdate = true; if (blocks.instanceColor) blocks.instanceColor.needsUpdate = true;
     }
     function frame(dt, t) {
-      var aspect = S.camera.aspect || 1.6, far = aspect < 1 ? 15 : 10.5;
-      var cx = aspect < 1 ? 0 : 3.2;   /* wide screens: the question card sits top left and the pegs right, so the gate and wagon are framed in the open lower middle */
+      var aspect = S.camera.aspect || 1.6, far = aspect < 1 ? 15 : 12.5;
+      var cx = aspect < 1 ? 0 : 2.4;   /* wide screens: the question card sits top left and the pegs right, so the gate and wagon are framed in the open lower middle */
       S.camera.position.set(cx, aspect < 1 ? 4.6 : 3.0, far); S.camera.lookAt(cx, aspect < 1 ? 2.4 : 2.6, -2.5);
       if (V.lift) { var p = Math.min(1, (t - V.lift.t) / (V.reduce ? 0.05 : 0.7)); load.position.y = 0.83 + p * p * 4.5; load.position.z = -p * 6;
         if (p >= 1) { V.lift = null; load.position.set(0, 0.83, 0); lay(V.b.h, V.b.t, V.b.o); } }
@@ -234,11 +234,16 @@
   function flatFrame(x, w, h) {   /* no 3D or reduce motion: the gate's courses and the wagon's load painted flat */
     var S = V.S, pat = function (id) { try { return x.createPattern(S.tex(id), 'repeat'); } catch (e) { return '#c9a76e'; } };
     var gx = w > h ? w * 0.42 : w / 2, base = h * 0.6, ch = Math.max(8, h * 0.03), sw = Math.max(40, w * 0.07);
+    var hz = h * 0.6;   /* the far hills and the city wall with battlements on the horizon */
+    x.fillStyle = '#86b25e'; [[0.12, 0.2, 0.09], [0.5, 0.26, 0.12], [0.88, 0.2, 0.08]].forEach(function (e) { x.beginPath(); x.ellipse(w * e[0], hz, w * e[1], h * e[2], 0, Math.PI, 0); x.fill(); });
+    x.fillStyle = '#cdb48a'; var wx = w > h ? w * 0.06 : w * 0.52, wy = hz - h * 0.1, wl = w > h ? w * 0.36 : w * 0.3; x.fillRect(wx, wy, wl, h * 0.035); for (var c = 0; c < wl; c += w * 0.016) x.fillRect(wx + c, wy - h * 0.012, w * 0.009, h * 0.012);
+    [0, 0.33, 0.66, 0.95].forEach(function (f) { x.fillRect(wx + wl * f - w * 0.008, wy - h * 0.03, w * 0.022, h * 0.065); });
     x.fillStyle = pat('stone');
     for (var i = 0; i < Math.min(V.laid, NEED); i++) { var side = i % 2 ? 1 : -1, row = Math.floor(i / 2); x.fillRect(gx + side * sw * 1.15 - sw / 2, base - (row + 1) * ch, sw, ch - 2); }
     if (V.laid >= NEED) x.fillRect(gx - sw * 1.75, base - 11 * ch, sw * 3.5, ch * 1.4);
     var cell = Math.max(2, Math.min(5, w / 260)), bx = w > h ? w * 0.1 : w * 0.18, ww = w > h ? w * 0.48 : w * 0.64, by = h * 0.86, b = V.b, k, j;
     x.fillStyle = pat('wood'); x.fillRect(bx - 10, by, ww, cell * 4);
+    x.fillStyle = 'rgba(70,45,20,.55)'; x.fillRect(bx - 10, by + cell * 4, ww, cell * 2); x.fillRect(bx - 10, by - cell * 3, cell * 2, cell * 7); x.fillRect(bx + ww - 10 - cell * 2, by - cell * 3, cell * 2, cell * 7);   /* the wagon's sideboard and end posts */
     x.fillStyle = '#5a3a1e'; [bx + ww * 0.1, bx + ww * 0.85].forEach(function (cx) { x.beginPath(); x.arc(cx, by + cell * 6, Math.max(10, cell * 5), 0, Math.PI * 2); x.fill(); });   /* the wagon's wheels */
     x.strokeStyle = 'rgba(60,40,20,.55)'; x.lineWidth = 2; for (var r = 0; r < Math.min(V.laid, NEED); r++) { var sd = r % 2 ? 1 : -1; x.strokeRect(gx + sd * sw * 1.15 - sw / 2, base - (Math.floor(r / 2) + 1) * ch, sw, ch - 2); }   /* each course stone outlined */
     x.fillStyle = '#e7c27d';
@@ -287,7 +292,7 @@
     var won = v && v.boss && Object.keys(v.boss).some(function (k) { return v.boss[k]; }), W = 380, H = 150, i, h = '';
     var per = Math.round(done / all * 20); if (won) per = 20;
     for (i = 0; i < 20; i++) { var side = i % 2 ? 1 : -1, row = Math.floor(i / 2), x0 = 190 + side * 44 - 20, y0 = 128 - (row + 1) * 10;
-      h += '<rect x="' + x0 + '" y="' + y0 + '" width="40" height="9" rx="1.5" fill="' + (i < per ? '#d9c39a' : '#f3eee4') + '" stroke="' + (i < per ? '#8a6a3a' : '#d6cfc0') + '"/>'; }
+      h += '<rect x="' + x0 + '" y="' + y0 + '" width="40" height="9" rx="1.5" fill="' + (i < per ? '#d9c39a' : '#e6dccb') + '" stroke="' + (i < per ? '#8a6a3a' : '#a89c84') + '" stroke-dasharray="' + (i < per ? 'none' : '4 3') + '"/>'; }
     if (per >= 20) h += '<rect x="138" y="14" width="104" height="14" rx="2" fill="#d9c39a" stroke="#8a6a3a"/>';
     var line = won ? 'The Stone Gate stands! The families can walk in.' : done ? done + ' of ' + all + ' jobs done. The gate is rising.' : 'The gate starts with you. Send Reb Avraham a load!';
     return { html: '<div class="tly-top"><svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="max-width:380px;display:block;margin:0 auto" role="img" aria-label="' + esc(line) + '">' +
