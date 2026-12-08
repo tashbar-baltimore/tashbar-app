@@ -316,7 +316,7 @@
   /* a little row of lamps in the sky, just below the six days (right to left for Hebrew words: the first word on the right) */
   /* review 2: the lamps wrap into rows (3 a row on a phone, 5 on a Chromebook) in reading order, and Done sits on its own line below */
   function lampRow(list, he) {   /* review 2-3: lamps pack into rows by the real width of their names (reading order; Done alone below), so no two names touch */
-    var P = px(), ppd = innerHeight / 55, maxW = innerWidth - (small() ? 40 : 200), gap = 28, dn = list.filter(function (L) { return L.done; }), ws = list.filter(function (L) { return !L.done; }), rows = [], cur = [], cw = 0;
+    var P = px(), ppd = innerHeight / 55, maxW = innerWidth - (small() ? 40 : 200), gap = small() ? 46 : 28,   /* review 14: phone lamps keep a clear gap even when the view zooms out to fit */ dn = list.filter(function (L) { return L.done; }), ws = list.filter(function (L) { return !L.done; }), rows = [], cur = [], cw = 0;
     if (he) ws = ws.slice().reverse();
     ws.forEach(function (L) { var w0 = boxW(L.text, P, L.he); L.lh = Math.max(22, Math.min(P, P * maxW / w0)); var w = Math.max(boxW(L.text, L.lh, L.he), 56);   /* review 4: a long step shrinks to fit the screen */ if (cur.length && (cw + gap + w > maxW || cur.length >= (small() ? 3 : 5))) { rows.push(cur); cur = []; cw = 0; } cur.push([L, w]); cw += (cur.length > 1 ? gap : 0) + w; });
     if (cur.length) rows.push(cur); var out = [], dy = (P * 1.5 + 44) / ppd;
@@ -339,7 +339,7 @@
   function tale(n) {
     if (!V || !taleOf(n) || V.taleAt === n || !W.TLK) return; V.taleAt = n; var el = document.getElementById('gs-tale');
     if (!el) { el = document.createElement('div'); el.id = 'gs-tale'; el.setAttribute('aria-live', 'polite'); el.style.cssText = 'position:absolute;left:0;right:0;text-align:center;pointer-events:none;z-index:2;transition:opacity .4s'; V.el.appendChild(el); }
-    var low = small() && targets().some(function (t1) { var p1 = scr(t1.az, t1.alt); return p1 && p1[1] > innerHeight - stripH() - 90; });
+    var low = small() && (V.mode === 'lamps' || V.lampList.length > 0) || small() && targets().some(function (t1) { var p1 = scr(t1.az, t1.alt); return p1 && p1[1] > innerHeight - stripH() - 90; });
     el.style.bottom = Math.round(small() && !low ? stripH() + 6 : stripH() * 0.28) + 'px';   /* review 12: on a phone the line sits above the strip, never over the travellers; review 13: but over the strip when something he must tap is down there */ el.style.textAlign = small() ? 'center' : (V.stripLX || 0) < innerWidth / 2 ? 'right' : 'left'; el.style.padding = small() ? '0 8px' : '0 28px';   /* review 7: on the far side from the travellers */
     var rt = pic('reb-tuvia'), D = small() ? 48 : 64, sc0 = D / 300; el.innerHTML = (rt ? '<span aria-hidden="true" style="display:inline-block;vertical-align:middle;width:' + D + 'px;height:' + D + 'px;border-radius:50%;margin-right:8px;background:#1b2540 url(' + rt.src + ') no-repeat;background-size:' + Math.round(560 * sc0) + 'px ' + Math.round(1002 * sc0) + 'px;background-position:' + Math.round(-110 * sc0) + 'px ' + Math.round(-2 * sc0) + 'px;box-shadow:0 0 0 2px rgba(255,214,140,.85),0 0 14px rgba(255,200,110,.5)"></span>' : '') + '<span style="display:inline-block;vertical-align:middle">' + TLK.pill('now', taleOf(n)) + '</span>'; el.style.opacity = '1';   /* review 8: Reb Tuvia's face beside his line (the travellers are a picture of their own) */
     clearTimeout(V.taleT); V.taleT = setTimeout(function () { el.style.opacity = '0'; }, 3200);
