@@ -411,10 +411,14 @@
   }
   function endRound() {
     var R = S.round; S.screen = 'saving'; R.lock = true; clearTimeout(R.timer);
-    paint(top(GAMES[S.id].name) + '<div class="tlg-panel"><h2>Saving your ' + w('level') + '…</h2></div>');
+    var gw = GAMES[S.id].world, hold = 0, me = S;   /* finale: the world's own moment when the goal is reached (a door swings open), at most 2 s; the save runs meanwhile */
+    if (!S.closeAfter && gw && typeof gw.finale === 'function' && R.stones >= R.need) { try { hold = Math.max(0, Math.min(2000, Number(gw.finale({ stones: R.stones, need: R.need, mode: R.mode, lv: R.lv }, S.api)) || 0)); } catch (e) { hold = 0; } }
+    var t0 = Date.now(), after = function (fn) { var left = hold - (Date.now() - t0); if (left > 0) setTimeout(function () { if (S === me) fn(); }, left); else fn(); };
+    if (!hold) paint(top(GAMES[S.id].name) + '<div class="tlg-panel"><h2>Saving your ' + w('level') + '…</h2></div>');
+    else after(function () { if (S.screen === 'saving') paint(top(GAMES[S.id].name) + '<div class="tlg-panel"><h2>Saving your ' + w('level') + '…</h2></div>'); });
     var payload = { id: R.id, mode: R.mode, lv: R.lv, push: !!S.push, answers: R.answers.map(function (a) { return { lv: a.lv, d: a.d, g: a.g, ms: a.ms, h: a.h }; }) };
-    (S.preview ? Promise.resolve(previewResult(R)) : call('gcSave', tok(), st().id, S.id, payload)).then(function (res) { if (S) saved(res); }).catch(function (e) {
-      if (!S) return; if (S.closeAfter) { S.closeAfter = false; S.round = null; S.screen = 'closing'; return close(); }
+    (S.preview ? Promise.resolve(previewResult(R)) : call('gcSave', tok(), st().id, S.id, payload)).then(function (res) { if (S === me) after(function () { saved(res); }); }).catch(function (e) {
+      if (S !== me) return; if (S.closeAfter) { S.closeAfter = false; S.round = null; S.screen = 'closing'; return close(); }
       S.screen = 'error';
       paint(top(GAMES[S.id].name) + '<div class="tlg-panel"><h2>We could not save that round</h2><p>Your answers are still here. Check the internet and try again.</p><div class="tlg-acts">' + K().main(K().WORDS.tryAgain, 'data-tlg="retry"') + '</div></div>');
     });
@@ -484,7 +488,7 @@
   /* ---------- open and close ---------- */
   function close() {
     if (!S) return;
-    if (S.screen === 'saving') return;   /* saving: the game closes itself when the save comes back */
+    if (S.screen === 'saving') { S.closeAfter = true; return; }   /* saving: the game closes itself when the save comes back */
     if (S && S.round && S.round.answers.length && (S.screen === 'play' || S.screen === 'how')) { S.closeAfter = true; return endRound(); }   /* never throw away answers he already gave */
     try { var gw = GAMES[S.id].world; if (gw && gw.destroy) gw.destroy(S.api); } catch (e) {}
     document.removeEventListener('keydown', onKey, true);
