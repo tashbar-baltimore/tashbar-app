@@ -115,7 +115,7 @@
       '#tlg .tlg-pegs{display:grid;grid-template-columns:repeat(10,44px);gap:4px}#tlg .tlg-pegs .tlk{min-width:0;min-height:44px;padding:0;justify-content:center}#tlg .tlg-pegs .tlk[aria-pressed=true]{box-shadow:0 0 0 3px #1f8a4c}#tlg .tlg-bgo{display:flex;justify-content:center}#tlg .tlg-c-in{opacity:.55}#tlg .tlg-turn{display:inline-block;min-width:1.4em;border-radius:50%;background:#1f8a4c;color:#fff;font-size:.8em}',
       '#tlg .tlg-c-off{opacity:.4}#tlg .tlg-c-right{border-radius:18px;box-shadow:0 0 0 4px #1f8a4c}',
       '#tlg .tlg-spot{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;max-width:900px}#tlg .tlg-spot .tlk{font-size:clamp(40px,6.4vh,52px);font-weight:700;min-height:0;padding:2px 10px;line-height:1.2;white-space:nowrap}',
-      '#tlg .tlg-spot .tlk.tlg-c-right{border-radius:14px;box-shadow:0 0 0 4px #1f8a4c}#tlg .tlg-blocks{grid-template-columns:repeat(6,minmax(52px,74px))}#tlg .tlg-blocks .tlk{font-size:clamp(26px,4vh,34px);text-transform:none}#tlg .tlg-blocks .tlk-main{grid-column:span 2;font-size:22px}',
+      '#tlg .tlg-spot .tlk.tlg-c-right{border-radius:14px;box-shadow:0 0 0 4px #1f8a4c}#tlg .tlg-blocks{grid-template-columns:repeat(6,minmax(52px,74px))}#tlg .tlg-blocks .tlk{font-size:clamp(40px,6vh,48px);text-transform:none;padding:0}#tlg .tlg-blocks .tlk-main{grid-column:span 2;font-size:22px}',
       '#tlg .tlg-q.long{font-size:clamp(22px,3.6vh,32px);white-space:normal;line-height:1.35;letter-spacing:0;font-weight:600;max-width:640px}#tlg .tlg-q.long .tlg-in{min-width:3em}#tlg .tlg-q mark{background:#ffe9a8;color:inherit;border-radius:6px;padding:0 4px}',
       '#tlg .tlg-tag{font-size:15px;font-weight:700;letter-spacing:1px;color:#8a5a12;text-transform:uppercase;margin-bottom:2px}',
       '#tlg .tlg-panel{margin:auto;background:rgba(255,255,255,.96);border-radius:26px;box-shadow:0 16px 50px rgba(20,40,80,.3);padding:22px 26px;width:min(560px,92vw);max-height:86vh;overflow:auto;box-sizing:border-box;text-align:center}',
@@ -276,7 +276,7 @@
       keys += '<div class="tlg-bgo">' + k.main(k.WORDS.check, 'data-tlg="bd" data-bd="ok"') + '</div>';
       pad = '<div class="tlg-pad tlg-build" role="group" aria-label="Build it">' + keys + '</div>';
     } else if (R.order) {   /* ORDER (G-E5): he taps the tiles in order; each tapped tile shows its turn; four taps (or all of them) answer */
-      R.order.forEach(function (c, i) { var at = R.picked.indexOf(i); keys += '<div class="tlg-c' + (at >= 0 ? ' tlg-c-in' : '') + '">' + k.quiet((at >= 0 ? '<b class="tlg-turn">' + (at + 1) + '</b> ' : '') + esc(c), 'data-tlg="o" data-o="' + i + '" aria-keyshortcuts="' + (i + 1) + '"' + (at >= 0 ? ' disabled' : '')) + '</div>'; });
+      R.order.forEach(function (c, i) { var at = R.picked.indexOf(i); keys += '<div class="tlg-c' + (at >= 0 ? ' tlg-c-in' : '') + '">' + k.quiet('\u0001' + c, 'data-tlg="o" data-o="' + i + '" aria-keyshortcuts="' + (i + 1) + '"' + (at >= 0 ? ' disabled' : '')).replace('\u0001', at >= 0 ? '<b class="tlg-turn">' + (at + 1) + '</b> ' : '') + '</div>'; });   /* the kit escapes a label, so his turn goes in after */
       keys += '<div class="tlg-c">' + k.quiet(w('undo') || 'Undo', 'data-tlg="o" data-o="del"') + '</div>';
       pad = '<div class="tlg-pad tlg-keys" role="group" aria-label="Tap them in order">' + keys + '</div>';
     } else if (R.blocks) {   /* BLOCKS (G-E4): he builds the answer block by block, then Check */
@@ -347,7 +347,7 @@
   function orderIt(i) {
     var R = S.round; if (!R || R.lock || S.screen !== 'play' || !R.order) return;
     if (i === 'del') R.picked.pop(); else { i = Number(i); if (R.order[i] == null || R.picked.indexOf(i) >= 0) return; R.picked.push(i); }
-    R.typed = R.picked.map(function (j) { return R.order[j]; }).join(', '); sfx('type');
+    R.typed = R.picked.map(function (j) { return R.order[j]; }).join(', '); R.shown = R.picked.map(function (j) { return R.order[j]; }).join(' → '); sfx('type');
     if (R.picked.length === R.order.length) return submit();
     drawPlay();
   }
