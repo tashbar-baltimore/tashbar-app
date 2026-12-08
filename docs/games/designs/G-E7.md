@@ -399,7 +399,7 @@ A round is 14 items (the core's minimum is 12; 80% for a star round). Example: A
 | 18 | Tested here; first version waits for the HoS | gate 6: the look harness `tools/screens/garden.js`, the HoS page, `hold` on the first pull request |
 | 19 | Kriyah on its own track | not touched (no Hebrew reading here) |
 | 20 (kit branch) | The question's sound starts 3 s before he must answer | targets fade in 3 s after the voice starts (TLVoice `lead`), measured by the check |
-| 21 (kit branch) | Never two voices at once | one TLVoice queue; the next question waits for the run's chime |
+| 21 (kit branch) | Never two voices at once | one TLVoice queue for every spoken line (Reb Binyomin, a visitor, the question); the run's chime and sounds are never a voice |
 | 22 (kit branch) | No plain shape ever seen | every model in code wears a painted texture; the sun is a painted glow sprite; water is the painted water texture |
 | 23 (kit branch) | Not repetitive: different scenes chained | the director chains 6-8 of 18 scenes; each rung staged in 4+ scenes |
 | 24 (kit branch) | Look A | the whole garden is one textured 3D terrain and model set |
