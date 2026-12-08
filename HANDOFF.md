@@ -1,5 +1,7 @@
 ROW: G-E5 · WORK BRANCH: claude/work-game-G-E5-1 · GATE REACHED: 1 (design page passed gate 1 on fresh review 9, 2026-12-03). Gate 2 IN PROGRESS: Quarry Wagons sample, reviews 1-7 FAILED (look 2, 2, 2, 3, 3, 3, 3; answers 5), every point fixed. WAITING: art order GAME-E5-1 and the HOS QUESTION in PR #1331 (may gate 2 pass at look 3+ until the art arrives?). Review 8 when either comes
 
+TAKEN OVER 2026-12-08 06:25 UTC by https://claude.ai/code/session_018i8rBwsWAi9adgUSk9rCZy (quiet 5 days). Art order GAME-E5-1 was never sent: SENT 2026-12-08 06:30 UTC (Gmail thread 1a25454c5aacf7fd; marked SENT in PR #1344). Kit PR #1322 is in its tests (no hold) as of 06:30.
+
 DONE
 - Claimed G-E5 (lock claude/claim-game-G-E5, 2026-12-03 06:02 UTC).
 - Design page docs/games/designs/G-E5.md: The Builders' Yard (game id `yard`, the My Kingdom island already named for G-E5).
@@ -9,6 +11,7 @@ DONE
 - Gate 2 sample (scene 1, Quarry Wagons): tools/game-yard/sample (three.js 0.160 + esbuild, code-painted seamless textures, one sun upper right, three depths: yard / new quarter / hills and the old city's towers). Five orders; three steppers (slabs/beams/blocks, pips no numerals) and Check; a miss glows the wrong places, shows 'h hundreds / t tens / o ones' pills with the wrong ones marked, says it, then builds the right load in front of him; a right load rolls under the treadwheel hoist and a course stone settles on the gate. Look harness tools/screens/yard.js: 0 errors at 1366x768 and 390x844, 86-162 draw calls, ~14k triangles.
 
 NEXT
+0. (2026-12-08) Check the Art Inbox for game-e5-* and game-tex-* files at each check-in. When GAME-E5-1 arrives: check each item against its order line (docs/art-orders/GAME-ART.md), add to art/ with catalog rows, put the figures and the mule in the Quarry Wagons sample, then review 8 (fresh reviewer, gate 5 briefs). When #1322 is live: merge main and move the sample onto the kit (director, world, voice).
 1. Fresh reviewer scores the sample (gate 5 art-director + player briefs); fix until every score is 4-5; record APPROVED PICTURES by commit address here.
 2. When G-KIT lands: the core inputs build (counting pegs), tag (hook tags), order (tap four in order) as one small core pull request with tests; free pad for the slip.
 2. Wait for G-KIT (the director, the world, the voice, gamecheck.js) before gate 2: the 30-second sample is the Quarry Wagons scene (design page, scene 1).
