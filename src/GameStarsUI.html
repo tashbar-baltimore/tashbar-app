@@ -454,6 +454,9 @@
     cands.forEach(function (c) { var r = lay[c.k]; if (!r) return; var b = r.b, px0 = Math.max(b[0] + 6, Math.min(b[1] - 6, c.x)), py0 = c.y < b[2] ? b[2] : c.y > b[3] ? b[3] : (b[2] + b[3]) / 2, d = Math.hypot(px0 - c.x, py0 - c.y); if (d < 30) return;
       var ux = (px0 - c.x) / d, uy = (py0 - c.y) / d; x.beginPath(); x.moveTo((c.x + ux * 9) * k, (c.y + uy * 9) * k); x.lineTo((px0 - ux * 3) * k, (py0 - uy * 3) * k); x.stroke(); });
     x.restore(); }
+  function lineTaken(taken, lv) {   /* review 22: a name plate never covers a chart line (points along each line of the families in view count as taken) */
+    if (V.mode === 'lamps' || V.endOn) return; (V.fl || []).forEach(function (fk) { var on = FAM[fk].stars.filter(function (t) { return up(BY[t], lv); }).map(function (t) { return scr(BY[t].az, BY[t].alt); });
+      for (var i = 1; i < on.length; i++) { var a = on[i - 1], b = on[i]; if (!a || !b) continue; var n = Math.floor(Math.hypot(b[0] - a[0], b[1] - a[1]) / 14); for (var j = 2; j < n - 1; j++) { var x0 = a[0] + (b[0] - a[0]) * j / n, y0 = a[1] + (b[1] - a[1]) * j / n; taken.push([x0 - 3, x0 + 3, y0 - 3, y0 + 3]); } } }); }
   function layLabels(list, taken) {
     var W = innerWidth, H = innerHeight - stripH(), out = {};
     list.sort(function (a, b) { return b.pri - a.pri; }).forEach(function (c) {
@@ -551,7 +554,7 @@
         f.name.center.set(0.5 - ndx / (2 * nw), 0.5 - upv / (2 * nh)); V.nameOff[fk] = [ndx, -upv]; taken.push([nq[0] - nw + ndx, nq[0] + nw + ndx, nq[1] - nh - upv, nq[1] + nh - upv]); nb3.push(taken[taken.length - 1]); }   /* review 3: a family name never runs off the screen's edge */
       var inFl = !!(V.fl && V.fl.indexOf(fk) >= 0); var lnOk = !V.endOn && V.mode !== 'lamps' && FAM[fk].stars.every(function (t) { if (!up(BY[t], lv)) return true; var q = scr(BY[t].az, BY[t].alt); return q && q[0] > 4 && q[0] < innerWidth - 4 && q[1] > 76 && q[1] < innerHeight - stripH() && !(card && q[0] > card.left - 6 && q[0] < card.right + 6 && q[1] > card.top - 6 && q[1] < card.bottom + 6); }); f.line.visible = lnOk; if (f.bright) f.bright.visible = lnOk;   /* review 20: a chart line only when all its stars are in the open sky (none across the top bar, the card or the edges) */ f.line.material.opacity = inFl ? 0.3 : 0.1; });   /* review 15: no chart lines behind a row of lamps */   /* review 11: the whole chart shows faintly; the families in play brighter */
     if (V.endOn) Object.keys(V.sp).forEach(function (key) { var o = V.sp[key]; o.g.material.opacity = 0; o.ring.material.opacity = 0; });   /* review 10: no star glow behind the end screen (nothing shows through the end card) */
-    cands.forEach(function (c) { taken.push([c.x - 11, c.x + 11, c.y - 11, c.y + 11]); }); if (V.endOn) cands = []; var lay = layLabels(cands, taken); V.labBox = {}; Object.keys(lay).forEach(function (k) { V.labBox[k] = lay[k].b; });
+    lineTaken(taken, lv); cands.forEach(function (c) { taken.push([c.x - 11, c.x + 11, c.y - 11, c.y + 11]); }); if (V.endOn) cands = []; var lay = layLabels(cands, taken); V.labBox = {}; Object.keys(lay).forEach(function (k) { V.labBox[k] = lay[k].b; });
     var lc0 = V.leadC; if (!lc0) { lc0 = V.leadC = document.createElement('canvas'); lc0.setAttribute('aria-hidden', 'true'); lc0.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:1'; V.el.appendChild(lc0); }
     var ldp = Math.min(2, W.devicePixelRatio || 1); if (lc0.width !== Math.round(innerWidth * ldp) || lc0.height !== Math.round(innerHeight * ldp)) { lc0.width = Math.round(innerWidth * ldp); lc0.height = Math.round(innerHeight * ldp); } var lx0 = lc0.getContext('2d'); lx0.clearRect(0, 0, lc0.width, lc0.height); leads(lx0, cands, lay, ldp); ordNums(lx0, function (L) { var q = scr(L.az, L.alt); return q ? [q[0] * ldp, q[1] * ldp] : null; }, ldp);
     cands.forEach(function (c) { var r = lay[c.k]; if (!r) return; c.o.lb.visible = true; c.o.lb.center.set(0.5 - r.dx / c.w, r.bl ? 1 + c.g / c.h + r.lift : -c.g / c.h - r.lift); });
@@ -667,7 +670,7 @@
       if (!tryQ(taken.slice(1))) tryQ(nbF);   /* review 13: never on another name */
       q[0] += dq; q[1] -= uq; V.nameOff[fk] = [q[0] - qx0, -uq];   /* review 8: the flat version keeps names apart too */
       taken.push([q[0] - bw / 2, q[0] + bw / 2, q[1] - n * 0.75, q[1] + n * 0.75]); nbF.push(taken[taken.length - 1]); V.nameC = V.nameC || {}; var ncv = V.nameC[fk] || (V.nameC[fk] = labelCanvas(skyName(fk), { plain: true })), nsk = n * 0.8 * dpr / 64; x.globalAlpha = foc ? 1 : 0.92; x.drawImage(ncv, q[0] * dpr - ncv.width * nsk / 2, q[1] * dpr - ncv.height * nsk / 2, ncv.width * nsk, ncv.height * nsk); x.globalAlpha = 1; });   /* review 14: drawn once, then copied (live text shadows were slow on a phone) */   /* review 14: chart lettering in the flat version too */
-    if (V.endOn) cands = []; var lay = layLabels(cands, taken); V.labBox = {}; Object.keys(lay).forEach(function (k) { V.labBox[k] = lay[k].b; });
+    lineTaken(taken, V.lv); if (V.endOn) cands = []; var lay = layLabels(cands, taken); V.labBox = {}; Object.keys(lay).forEach(function (k) { V.labBox[k] = lay[k].b; });
     leads(x, cands, lay, dpr);
     cands.forEach(function (c) { var r = lay[c.k]; if (!r) return; var cx = (r.b[0] + r.b[1]) / 2 * dpr, cy = (r.b[2] + r.b[3]) / 2 * dpr; pill(cx, cy, c.w * dpr, c.h * dpr, 'rgba(10,14,34,0.88)', 'rgba(255,214,140,0.6)'); text(c.k, cx, cy, c.n, '#ffe2a6'); });
     x.globalAlpha = V.pendIt ? Math.max(0, Math.min(1, ((V.okAt || 0) + 270 - performance.now()) / 200)) : 1;
