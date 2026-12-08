@@ -334,7 +334,7 @@
   function tale(n) {
     if (!V || !TALE[n] || V.taleAt === n || !W.TLK) return; V.taleAt = n; var el = document.getElementById('gs-tale');
     if (!el) { el = document.createElement('div'); el.id = 'gs-tale'; el.setAttribute('aria-live', 'polite'); el.style.cssText = 'position:absolute;left:0;right:0;text-align:center;pointer-events:none;z-index:2;transition:opacity .4s'; V.el.appendChild(el); }
-    el.style.bottom = Math.round(stripH() * 0.28) + 'px'; var rt = pic('reb-tuvia'), rh = small() ? 64 : 92; el.innerHTML = (rt ? '<img src="' + rt.src + '" alt="" style="height:' + rh + 'px;width:auto;vertical-align:bottom;margin-right:8px;filter:drop-shadow(0 0 10px rgba(255,214,140,.45))">' : '') + '<span style="display:inline-block;vertical-align:middle;margin-bottom:' + Math.round(rh * 0.3) + 'px">' + TLK.pill('now', TALE[n]) + '</span>';   /* Reb Tuvia, the star-keeper, tells his line */ el.style.opacity = '1';
+    el.style.bottom = Math.round(stripH() * 0.28) + 'px'; el.style.textAlign = small() ? 'center' : (V.stripLX || 0) < innerWidth / 2 ? 'right' : 'left'; el.style.padding = '0 28px';   /* review 7: on the far side from the travellers */ var rt = pic('reb-tuvia'), rh = small() ? 64 : 92; el.innerHTML = (rt ? '<img src="' + rt.src + '" alt="" style="height:' + rh + 'px;width:auto;vertical-align:bottom;margin-right:8px;filter:drop-shadow(0 0 10px rgba(255,214,140,.45))">' : '') + '<span style="display:inline-block;vertical-align:middle;margin-bottom:' + Math.round(rh * 0.3) + 'px">' + TLK.pill('now', TALE[n]) + '</span>';   /* Reb Tuvia, the star-keeper, tells his line */ el.style.opacity = '1';
     clearTimeout(V.taleT); V.taleT = setTimeout(function () { el.style.opacity = '0'; }, 3200);
   }
   /* the built answer so far, under the panel ("and ...", "light → sky → ...", the lamps he lit) */
@@ -446,7 +446,7 @@
     var x = c.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, w, h); 
     var cy1 = pic('city-skyline'); if (cy1 && !V.cityC) V.cityC = fadeTop(cy1);
     var N = ROAD.length, n = V.bends || 0, tn = performance.now() / 1000, open = V.dawnOn, cl = 0, cw2 = w, i, q;
-    if (V.cityC) { var hp = h * 1.7, wp = Math.min(w + 40, hp * 4 * 1.1); cl = (w - wp) / 2; cw2 = wp; x.drawImage(V.cityC, cl, h - hp, wp, hp);   /* review 7: the painted city IS the road strip, always in sight while he plays */
+    if (V.cityC) { var hp = Math.max(h * 1.7, (w + 40) / 4.4), wp = hp * 4.4; cl = (w - wp) / 2; cw2 = wp; x.drawImage(V.cityC, cl, h - hp, wp, hp); x.globalCompositeOperation = 'destination-in'; var tf = x.createLinearGradient(0, 0, 0, h * 0.45); tf.addColorStop(0, 'rgba(0,0,0,0)'); tf.addColorStop(1, 'rgba(0,0,0,1)'); x.fillStyle = tf; x.fillRect(0, 0, w, h); x.globalCompositeOperation = 'source-over';   /* review 7: the painted city IS the road strip, always in sight while he plays */
       var gg = x.createLinearGradient(0, h * 0.72, 0, h); gg.addColorStop(0, 'rgba(10,16,38,0)'); gg.addColorStop(1, 'rgba(10,16,38,0.85)'); x.fillStyle = gg; x.fillRect(0, h * 0.72, w, h * 0.28); }
     else {
     var g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, 'rgba(8,14,40,0)'); g.addColorStop(0.35, 'rgba(10,18,48,0.88)'); g.addColorStop(1, 'rgba(14,24,58,0.97)'); x.fillStyle = g; x.fillRect(0, 0, w, h);
@@ -465,7 +465,7 @@
     if (open && V.gateT && tn - V.gateT < 3) { var gr = (tn - V.gateT) / 3; x.strokeStyle = 'rgba(255,224,160,' + (0.85 * (1 - gr)).toFixed(3) + ')'; x.lineWidth = 3; x.beginPath(); x.arc(gq[0], gq[1] - h * 0.3, 10 + gr * 60, 0, 7); x.stroke(); }
     t = performance.now() / 1000; var tgtI = Math.min(n, N - 1), k = V.reduce || (V.S && V.S.flat) || !V.stripT ? 1 : Math.min(1, (t - V.stripT) * 2.2); V.stripT = t;   /* its own clock: the flat version's stage clock stands still */ V.stripI = V.stripI == null ? tgtI : V.stripI + (tgtI - V.stripI) * k;
     var a = Math.floor(V.stripI), f = V.stripI - a, pa = pt(a), pb = pt(Math.min(N - 1, a + 1)), lx = pa[0] + (pb[0] - pa[0]) * f, ly = pa[1] + (pb[1] - pa[1]) * f, walk = Math.abs(tgtI - V.stripI) > 0.02 ? Math.sin((t || 0) * 14) * 1.5 : 0;
-    var tv = pic('travellers');
+    V.stripLX = lx; var tv = pic('travellers');
     if (tv) { var th = small() ? 38 : 60, tw = th * tv.width / tv.height, bob = walk ? Math.abs(walk) * 0.6 : 0, tx = lx + 8 - tw * 0.96, ty = ly + 2 - th - bob, gx0 = tx + tw * 0.958, gy0 = ty + th * 0.42;   /* the ordered picture: Reb Tuvia with his lantern, two boys and the donkey, feet on the road */
       var tg0 = x.createRadialGradient(gx0, gy0, 0, gx0, gy0, th * 0.55); tg0.addColorStop(0, 'rgba(255,236,180,0.9)'); tg0.addColorStop(0.3, 'rgba(255,180,80,0.5)'); tg0.addColorStop(1, 'rgba(255,170,70,0)'); x.fillStyle = tg0; x.beginPath(); x.arc(gx0, gy0, th * 0.55, 0, 7); x.fill();
       x.drawImage(tv, tx, ty, tw, th); return; }
@@ -495,7 +495,7 @@
       var o = V.sp[key], s = o.s, isUp = up(s, lv), inF = V.fl && V.fl.indexOf(s.f) >= 0, tgt = !!on[key] || (V.mode === 'fam' && on[s.f]);
       var fl = Math.max(0, 1 - (t - o.flare) / 0.9), dm = Math.max(0, 1 - (t - o.dim) / 1.8), tw = 0.88 + 0.12 * Math.sin(t * 2.1 + s.az), focus = V.mode !== 'fam' && V.tg0 && V.tg0.id === key, shown0 = V.mode === 'shown' && V.light && V.light.indexOf(key) >= 0;
       var size = (isUp ? (o.lit || shown0 ? 46 * (shown0 ? 1 + 0.15 * Math.sin(t * 7) : 1) : tgt ? (V.mode === 'fam' ? 26 : 40) : inF ? 20 : 12) : 6) * (1 + fl * 2.2) * tw;   /* review 6: a right answer flares big */
-      o.g.scale.set(size * wpp, size * wpp, 1); o.g.material.opacity = isUp ? (dm ? 0.45 : 1) : 0.3;
+      o.g.scale.set(size * wpp, size * wpp, 1); o.g.material.opacity = isUp ? (dm ? 0.45 : 1) : 0.3; if (card) { var gp = scr(s.az, s.alt), gr0 = size / 2; if (gp && gp[0] > card.left - gr0 && gp[0] < card.right + gr0 && gp[1] > card.top - gr0 && gp[1] < card.bottom + gr0) o.g.material.opacity = 0; }   /* review 7: no glow half under a card */
       o.g.material.color.set(dm ? '#ff8f80' : o.lit ? '#ffd76a' : '#e6ecff');
       var rs = (focus || shown0 ? 70 : fl ? 56 + fl * 80 : 0); o.ring.material.opacity = focus || shown0 ? 0.9 : fl * 0.9; o.ring.scale.set(rs * wpp, rs * wpp, 1);
       var shownS = shown0, named = isUp && V.mode !== 'lamps' && !under(o) && !(V.mode === 'star' && !inZ(s)) && (shownS || (V.mode === 'shown' && s.f === V.zoom) || (V.mode === 'star' && inZ(s) && !V.hideNames) || V.mode === 'trace' && inF || (o.lit && V.mode !== 'fam' && V.mode !== 'shown') || (fl > 0 && !V.hideNames) || (dm > 0));
