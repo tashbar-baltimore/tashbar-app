@@ -1,0 +1,235 @@
+<script>
+/* U_G6_READ_COMP.html: Grade 6 reading comprehension, READ.COMP.L07 (Round 2): cite evidence; said or hinted; clue + what I know; the best quote; close reading.
+   Built by https://claude.ai/code/session_01884AzDCJ5B9GPii6xxVoSR. Plan: docs/lesson-redesign/plans/G6-READ.COMP.md.
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   The check questions have fixed text, so their "How to do it" steps are keyed by it. packs load after this file and may assign whole
+   TL_DO entries, so each entry here is a property whose setter keeps these steps (as in U_G4_SS_GEO.html). No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function KEEP(id, how) { var add = function (v) { if (!v || typeof v !== 'object') return; if (v.q) for (var k in v.q) if (!(k in how.q)) how.q[k] = v.q[k]; if (!how.f && typeof v.f === 'function') how.f = v.f; };
+    add(D[id]); try { Object.defineProperty(D, id, { get: function () { return how; }, set: add, enumerable: true, configurable: true }); } catch (e) { D[id] = how; } }
+
+  /* ---------- READ.COMP.L07.01 Prove It (case: Dovid and Saba's new aron kodesh) ---------- */
+  var ARON = 'Paragraph 1: Saba carved a new aron kodesh. Paragraph 2: He carved every evening for eight months. Paragraph 3: The shul made a kiddush.';
+  L('READ.COMP.L07.01', { flow: 'case', style: 'case', band: 'M68', pic: '🔍', today: 'Prove a claim with the exact sentence',
+    why: 'A claim with no proof is only a guess.',
+    hook: { kind: 'mystery', pic: '🔍',
+      m: { type: 'photo', id: 'old-shul-interior-wooden-benches', file: 'old-shul-interior-wooden-benches.webp', w: 1024, h: 561, alt: 'Inside an old shul: rows of wooden benches, white pillars and a balcony all around', cap: 'The shul gets a new aron kodesh' },
+      t: 'Dovid claims: "Saba’s new aron kodesh took huge effort." Shmuel asks, "Says who?"',
+      q: 'What will win the argument?', o: ['The exact sentence from the article', 'Saying it louder', 'Asking the whole class'],
+      pay: 'The *exact sentence* that proves it. That is *evidence*.' },
+    learn: [
+      { t: 'A *claim* is what you say is true. *Evidence* proves it.',
+        m: { type: 'tiles', w: ['Claim: what you say is true', 'Evidence: the exact sentence that proves it'] } },
+      { t: 'Some claims have *two parts*. The best sentence proves both.',
+        act: { type: 'evidence', q: 'Claim: the bike ride was long AND hard. Tap the one sentence that proves both parts.',
+          p: ['We rode to the lake on Sunday.', 'The ride took four hours of steep hills.', 'The ride was long.', 'We ate pizza at the lake.'], a: 1, look: 'long and hard, in one sentence',
+          say: 'Tap the sentence that proves both parts.', how: ['Long: look for how much time.', 'Hard: look for what made it tough.'] } },
+      { t: '*Teach it back* to your chavrusa: claim, then proof.',
+        act: { type: 'combine', story: ARON,
+          a: 'The aron kodesh took great effort.', b: 'Saba carved every evening for eight months.', o: ['because', 'but', 'so'], j: 'because',
+          r: 'The aron kodesh took great effort, because Saba carved every evening for eight months.',
+          say: 'Join the claim to its proof.', how: ['Which part is the claim? Which is the proof?', 'Pick the word that gives a reason.'] } }],
+    play: [
+      { type: 'storymap', story: 'Three claims about the new yeshiva building. Three sentences from the article prove them. One sentence proves nothing.',
+        slots: ['The building is big', 'It went up fast', 'The town helped build it'],
+        cards: ['It has room for 600 boys.', 'It was built in just five months.', 'Families gave money and carried bricks.'], extra: ['The front door is painted blue.'],
+        say: 'Put each sentence under the claim it proves.', how: ['Read the claim. What would prove it?', 'Size, speed, or help?'],
+        why: { q: 'Why is "The front door is painted blue" no evidence?', o: ['It proves none of the claims', 'It is too short', 'It is not in the article'], a: 'It proves none of the claims' } },
+      { type: 'edit', story: ARON + ' Dovid wrote his proof. Two parts are wrong.',
+        t: 'Paragraph 1 says Saba carved for six months.',
+        fix: [{ at: '1', to: '2', o: ['3'], why: 'How long Saba carved is in paragraph 2.' },
+          { at: 'six', to: 'eight', o: ['three', 'ten'], why: 'Evidence copies the exact words of the text.' }],
+        say: 'Fix the place and the words in Dovid’s proof.', how: ['Find the sentence in the text first.', 'Then check each word against it.'],
+        why: { q: 'Why must evidence use the exact words?', o: ['So anyone can check it in the text', 'So it sounds longer', 'So nobody can read it'], a: 'So anyone can check it in the text' } },
+      { type: 'write', story: 'Paragraph 1: The town built a footbridge over the river. Paragraph 2: Boys used to walk an hour around. Paragraph 3: Now the walk takes ten minutes.',
+        q: 'Claim: the bridge saves the boys time. Write the claim, then the exact proof.', what: 'answer',
+        keys: [{ w: ['save', 'saves', 'saved', 'faster', 'quicker', 'shorter', 'less time'], tip: 'Start with the claim: what does the bridge do?' },
+          { w: ['ten minutes', '10 minutes', 'an hour', 'one hour', 'hour'], tip: 'Add the proof: the times in the text.' }],
+        traps: [{ w: ['I think', 'probably', 'maybe'], soft: true, tip: 'Evidence is from the text, not a guess.' }], min: 8, max: 35,
+        model: 'The bridge saves time: "Now the walk takes ten minutes."',
+        say: 'Write the claim, then the exact proof.', how: ['Say the claim in your own words.', 'Then give the times from the text.'] }],
+    done: 'A *claim* needs *evidence*: the exact sentence, from the text.' });
+
+  /* ---------- READ.COMP.L07.05 Said or Hinted? (discover: Ari waits for Zeidy) ---------- */
+  var ARI = 'Ari looked out the window ten times. He set two plates by Zeidy’s chair. When a taxi stopped outside, he raced out in his socks.';
+  L('READ.COMP.L07.05', { flow: 'discover', style: 'discover', band: 'M68', pic: '🪟', today: 'Tell what is said outright from what is hinted',
+    why: 'The best part of a story is often what it never says.',
+    hook: { kind: 'secret', pic: '🪟',
+      m: { type: 'photo', id: 'empty-armchair-by-window', file: 'empty-armchair-by-window.webp', w: 896, h: 960, alt: 'An empty wooden armchair by a sunny window', cap: 'Ari’s seat by the window' },
+      t: 'Nobody in the story says Ari is excited. You know it anyway.',
+      q: 'How can you know what nobody says?',
+      pay: 'You *infer* it from *clues* the author leaves.' },
+    learn: [
+      { t: 'Some facts are *said outright*. Others you *infer* from clues. Tell your chavrusa which is which.',
+        m: { type: 'tiles', w: ['Said outright: the words are in the text', 'Inferred: clues hint it', 'Not supported: nothing in the text shows it'] } },
+      { t: 'Sort each line by how the text shows it.',
+        act: { type: 'sort', story: ARI, bins: ['Said outright', 'Inferred', 'Not supported'],
+          cards: [['Ari set two plates by Zeidy’s chair', 0], ['Ari raced out in his socks', 0], ['Ari was waiting for Zeidy', 1], ['Ari was excited', 1], ['Ari was angry at the taxi', 2], ['Ari has a pet dog', 2]],
+          say: 'Sort each line: *said*, *inferred*, or *not supported*.', how: ['Said: find the same words in the text.', 'A hint means inferred. No clue means not supported.'] } },
+      { who: { q: 'Ari raced out in his socks. Who reads it right?',
+          o: [['Eli', 'The text says Ari was excited.'], ['Nachum', 'The socks hint Ari was excited.']], a: 1,
+          why: 'Nobody *says* excited. The *socks* hint it.' } }],
+    play: [
+      { type: 'edit', story: ARI + ' Gedalia labeled two lines. Two labels are wrong.',
+        t: 'Inferred: Ari set two plates. Said: Ari was waiting for Zeidy.',
+        fix: [{ at: 'Inferred:', to: 'Said:', o: ['Not supported:'], why: 'The text says it, word for word.' },
+          { at: 'Said:', to: 'Inferred:', o: ['Not supported:'], why: 'No words say it. The plates and the taxi hint it.' }],
+        say: 'Fix the two swapped labels in Gedalia’s notes.', how: ['Look for each line’s words in the text.', 'Found word for word? Then it is said.'],
+        why: { q: 'How do you know "Ari was waiting for Zeidy" is inferred?', o: ['Clues hint it, but no words say it', 'The text says it word for word', 'Nothing in the text shows it'], a: 'Clues hint it, but no words say it' } },
+      { type: 'organizer', shape: 'compare', story: 'Benny ironed his shirt twice. He polished his shoes until they shone. He practiced his speech in the mirror three times.',
+        cols: ['Said outright', 'Inferred'], rows: ['About his clothes', 'About his speech'],
+        cards: ['He ironed his shirt twice.', 'He wants to look his best.', 'He practiced in the mirror.', 'He is nervous about the speech.'],
+        extra: ['He hates giving speeches.'], tell: { 'He hates giving speeches.': 'Nothing in the text shows that. It is not supported.' },
+        say: 'Put each line in its box.', how: ['Read the row: clothes, or speech?', 'Then: is it said, or hinted?'],
+        why: { q: 'Why is "He hates giving speeches" not supported?', o: ['No clue in the text shows it', 'It is said outright', 'It is a clue'], a: 'No clue in the text shows it' } },
+      { type: 'combine', story: 'Benny practiced his speech in the mirror three times before Shabbos.',
+        a: 'Benny practiced his speech three times.', b: 'he wants it to go well.', o: ['This hints that', 'The text says that', 'But'], j: 'This hints that',
+        r: 'Benny practiced his speech three times. This hints that he wants it to go well.',
+        say: 'Join the clue to what it hints.', how: ['Is the second part in the text, word for word?', 'If not, the clue only hints it.'],
+        why: { q: 'Why not "The text says that"?', o: ['Those words are not in the text', 'The text has no clues', 'Benny never practiced'], a: 'Those words are not in the text' } }],
+    done: '*Said outright*: the words are there. *Inferred*: clues hint it.' });
+
+  /* ---------- READ.COMP.L07.06 Clue + What I Know (workshop: Avi's cold cocoa) ---------- */
+var AVI = 'Avi walked past Ima\'s kugel without a word. His cocoa sat full and cold. His rebbe\'s note said, "Know the mishnah by Thursday." Through the door, Eli heard him reread one line.';
+  L('READ.COMP.L07.06', { style: 'workshop', flow: 'workshop', band: 'M68', pic: '☕', today: 'Build an inference: a clue plus what you know',
+    why: 'Good readers figure out what the author leaves unsaid.',
+    hook: { kind: 'predict', pic: '☕',
+      m: { type: 'photo', id: 'hot-cocoa-glass-mug', file: 'hot-cocoa-glass-mug.webp', w: 1100, h: 733, alt: 'A glass mug of cocoa with pieces of chocolate next to it', cap: 'Avi’s cocoa, still full' },
+      t: 'Avi’s cocoa sits on the table. It is full, and it is cold.',
+      q: 'What do you predict about Avi?',
+      pay: 'A *clue* plus *what you know* gives an *inference*.' },
+    learn: [
+      { t: 'An *inference* is a clue plus what I know. Teach it back to a chavrusa.',
+        m: { type: 'tiles', w: ['Clue: from the text', 'What I know: from my life', 'Inference: what I figure out'] } },
+      { t: 'Every inference rests on a *clue* in the text.',
+        act: { type: 'evidence', q: 'Inference: Avi was just outside in the rain. Tap the clue that shows it.',
+          p: ['Avi’s boots are muddy, and his jacket drips.', 'Avi has two brothers.', 'Avi likes cocoa.', 'It is a Tuesday.'], a: 0, look: 'a clue about outside and rain',
+          say: 'Tap the clue that leads to the inference.', how: ['Picture a boy who just came in from the rain.', 'Find the line that shows that boy.', 'Like this: "wet hair" shows rain; "blue hat" does not.'] } }],
+    play: [
+      { type: 'storymap', story: AVI,
+        slots: ['The clue', 'What I know', 'The inference'],
+        cards: ['His cocoa sat full and cold.', 'Upset boys often skip treats.', 'Avi is upset about something.'], extra: ['Avi does not like cocoa.'],
+        say: 'Put each part of the inference in its box.', how: ['The clue is a line from the story.', 'What I know is true for any boy.', 'Like this: clue "wet hair", I know "rain makes hair wet", so "he was outside".'],
+        why: { q: 'Why is "Avi does not like cocoa" weak?', o: ['It does not fit every clue', 'It is said in the story', 'It is what I know'], a: 'It does not fit every clue' } },
+      { type: 'edit', story: AVI,
+        t: 'Avi skipped the kugel because he was full. He left his cocoa because he hates cocoa. He reread one line because he was bored.',
+        fix: [{ at: 'full', to: 'worried', o: ['hungry', 'excited'], why: 'A hungry boy eats. An excited boy talks. Avi said nothing.' },
+          { at: 'hates', to: 'had his mind on the mishnah', o: ['spilled', 'wanted more'], why: 'The cup is full. He did not spill or finish it.' },
+          { at: 'bored', to: 'practicing for Thursday', o: ['done', 'lost his book'], why: 'The note says Thursday. He keeps reading, so he is not done.' }],
+        say: 'Fix Mendy\'s three inferences so each fits the clues.', how: ['Read one inference.', 'Test it against the clues in the story.', 'Like this: "he was done" fails, because he keeps rereading.'],
+        why: { q: 'What makes an inference strong?', o: ['It fits the clues', 'It is about food', 'It is the first idea'], a: 'It fits the clues' } },
+      { type: 'combine', story: AVI,
+        a: 'Avi is worried about Thursday', b: 'of his rebbe\'s note.', o: ['because', 'but', 'or'], j: 'because',
+        r: 'Avi is worried about Thursday because of his rebbe\'s note.',
+        say: 'Join the inference to its clue.', how: ['Find the part you figured out.', 'Find the part the story told you.', 'Like this: Dovi is late because of the snow.'],
+        why: { q: 'Which part is the clue from the story?', o: ['His rebbe\'s note', 'Avi is worried about Thursday', 'Worried boys often read'], a: 'His rebbe\'s note' } }],
+    done: '*Clue* + *what I know* = *inference*. A strong one fits every clue.' });
+
+  /* ---------- READ.COMP.L07.07 The Best Quote (levels: Gavriel and the puzzle; Menachem and the bench) ---------- */
+  var GAV = 'Gavriel helped little Shlomo with a 500-piece puzzle. Shlomo dropped a box of pieces. Gavriel calmly picked them up. For an hour, Gavriel tried each piece slowly until it fit. He checked each piece twice.';
+  var BENCH = 'The broken bench stood by the shul door. Menachem worked from Maariv until midnight and told no one. When the gabbai thanked him, he said, "It was nothing."';
+  L('READ.COMP.L07.07', { flow: 'levels', style: 'levels', band: 'M68', pic: '🧩', today: 'Pick the quote that proves the whole claim',
+    why: 'Half a proof leaves half a claim unproven.',
+    hook: { kind: 'compare', pic: '🧩',
+      m: { type: 'photo', id: 'empty-classroom-desks', file: 'empty-classroom-desks.webp', w: 1100, h: 785, alt: 'An empty classroom with rows of desks and chairs facing the board', cap: 'The classroom where Gavriel and Shlomo did the puzzle' },
+      t: 'Claim: Gavriel is careful AND patient. Some quotes prove more.',
+      q: 'Which quote proves more of the claim?', o: ['He tried each piece slowly for an hour', 'He checked each piece twice'],
+      pay: 'Slowly for an hour shows *both* parts. The best quote proves the *whole claim*.' },
+    learn: [
+      { t: 'A claim can have *two parts*. The best quote proves both.',
+        m: { type: 'tiles', w: ['The whole claim: proves both parts', 'Half the claim: proves one part', 'Off the claim: proves neither part'] } },
+      { t: 'Sort each *quote* by how much it proves.',
+        act: { type: 'sort', story: GAV + ' Claim: Gavriel is careful AND patient.', bins: ['The whole claim', 'Half the claim', 'Off the claim'],
+          cards: [['For an hour, Gavriel tried each piece slowly until it fit.', 0], ['Gavriel calmly picked them up.', 1], ['He checked each piece twice.', 1], ['Gavriel helped little Shlomo with a puzzle.', 2]],
+          say: 'Sort each quote: whole, half, or off the claim.', how: ['Check the quote for careful. Then for patient.', 'Both parts means the whole claim.'] } },
+      { t: '*Teach it back* to your chavrusa: both parts, one quote.',
+        act: { type: 'combine', story: GAV,
+          a: 'Gavriel is careful and patient.', b: 'for an hour, he tried each piece slowly until it fit.', o: ['because', 'but', 'so'], j: 'because',
+          r: 'Gavriel is careful and patient, because for an hour, he tried each piece slowly until it fit.',
+          say: 'Join the claim to its best quote.', how: ['Which part is the claim?', 'Pick the word that gives the proof.'] } }],
+    play: [
+      { type: 'edit', story: GAV + ' Yanky picked a quote for the claim: careful AND patient.',
+        t: 'Gavriel calmly picked them up. This proves all of the claim.',
+        fix: [{ at: 'all', to: 'half', o: ['none'], why: 'Calmly shows patient. It does not show careful.' }],
+        say: 'Fix how much Yanky says his quote proves.', how: ['Check the quote for each part of the claim.', 'One part, or both?'],
+        why: { q: 'Which part of the claim does it miss?', o: ['careful', 'patient', 'neither'], a: 'careful' } },
+      { type: 'write', story: BENCH, q: 'Claim: Menachem is hardworking AND humble. Write the claim, then the quote that proves both.', what: 'answer',
+        keys: [{ w: ['hardworking', 'hard working', 'works hard', 'worked hard'], tip: 'Start with the claim.' },
+          { w: ['humble'], tip: 'Name both parts of the claim.' }, { w: ['midnight', 'no one'], tip: 'Add the one quote that proves both parts.' }],
+        min: 8, max: 40, model: 'Menachem is hardworking and humble: "Menachem worked from Maariv until midnight and told no one."',
+        say: 'Write the claim, then the quote that proves it.', how: ['Name both parts of the claim.', 'Then copy the words that prove them.'] },
+      { type: 'storymap', story: BENCH + ' Claim: Menachem is hardworking AND humble.', slots: ['The whole claim', 'Half the claim', 'Off the claim'],
+        cards: ['Menachem worked from Maariv until midnight and told no one.', 'When the gabbai thanked him, he said, "It was nothing."', 'The broken bench stood by the shul door.'], extra: ['Menachem is the gabbai.'],
+        say: 'Put each quote in its box.', how: ['Check each quote for hardworking. Then for humble.', 'Check every card against the text.'],
+        why: { q: 'Why is "It was nothing" only half?', o: ['It shows humble, not hardworking', 'It shows hardworking, not humble', 'It shows neither'], a: 'It shows humble, not hardworking' } }],
+    done: 'The best *quote* proves the *whole claim*, every part of it.' });
+
+  /* ---------- READ.COMP.L07.08 Read It Again, Closer (immersive: Tatty gives Dovi the old siddur) ---------- */
+  var SIDDUR = 'Rain tapped the window. Tatty took the old siddur from the shelf. He wiped the cover slowly with his sleeve. He put it in Dovi’s hands and kept his own hand on top. "It was my Zeidy’s," he said. "Now it davens with you."';
+  L('READ.COMP.L07.08', { flow: 'immersive', style: 'immersive', band: 'M68', pic: '📖', today: 'Reread one part closely to find what it shows',
+    why: 'A second read catches what a quick read missed.',
+    hook: { kind: 'notice', pic: '📖',
+      m: { type: 'photo', id: 'raindrops-on-window-glass', file: 'raindrops-on-window-glass.webp', w: 1100, h: 733, alt: 'Raindrops running down a window on a rainy day', cap: 'Rain on the window, the night Tatty gave Dovi a gift' },
+      t: 'Tatty kept his hand on top of Dovi’s hand.',
+      q: 'Why do you think the author told us that?',
+      pay: 'Look closely: a small *detail* can show a big *feeling*.' },
+    learn: [
+      { t: '*Close reading* means rereading slowly. Teach it back to your chavrusa.',
+        m: { type: 'tiles', w: ['Sets the scene: time, place, weather', 'Shows a feeling: without saying it', 'Means more: than the words alone'] } },
+      { t: 'Some details show a *feeling* without naming it.',
+        act: { type: 'findall', story: SIDDUR,
+          grid: ['Rain tapped the window.', 'He wiped the cover slowly with his sleeve.', 'Tatty took the old siddur from the shelf.', 'He kept his own hand on top.'],
+          find: ['He wiped the cover slowly with his sleeve.', 'He kept his own hand on top.'], findSay: 'detail that shows a feeling',
+          say: 'Tap every detail that shows a feeling without naming it.', how: ['Ask: does it name a feeling, or show one?', 'Slow, careful hands often show a feeling.'] } },
+      { who: { q: '"Now it davens with you." Who reads it more closely?',
+          o: [['Eli', 'It is only about the old siddur.'], ['Shaya', 'Dovi now carries on Zeidy’s davening.']], a: 1,
+          why: 'A *second read* shows it *means more* than it says.' } }],
+    play: [
+      { type: 'organizer', shape: 'compare', story: SIDDUR, cols: ['Sets the scene', 'Shows a feeling', 'Means more'], rows: ['From the story'],
+        cards: ['Rain tapped the window.', 'He kept his own hand on top.', '"Now it davens with you."'], extra: ['Dovi has a math test.', 'The shelf is made of oak.'],
+        tell: { 'Dovi has a math test.': 'The story never says that.', 'The shelf is made of oak.': 'The story never says that.' },
+        say: 'Put each line under the job it does.', how: ['Time, place, weather: the scene.', 'A gesture: a feeling. A line with a second meaning: more.'],
+        why: { q: 'Why does the author not just write "Tatty felt emotional"?', o: ['Showing lets the reader feel it too', 'The author forgot the word', 'Feelings are not allowed in stories'], a: 'Showing lets the reader feel it too' } },
+      { type: 'combine', story: SIDDUR,
+        a: 'Tatty wiped the cover slowly with his sleeve', b: 'the siddur is precious to him.', o: ['because', 'but', 'or'], j: 'because',
+        r: 'Tatty wiped the cover slowly with his sleeve because the siddur is precious to him.',
+        say: 'Join the detail to what it shows.', how: ['Why would someone wipe a cover slowly?', 'Pick the word that gives the reason.'],
+        why: { q: 'Is "the siddur is precious to him" said outright?', o: ['No, the detail shows it', 'Yes, word for word', 'It is not in the story at all'], a: 'No, the detail shows it' } },
+      { type: 'edit', story: SIDDUR + ' Shaya wrote two notes. Two words are wrong.',
+        t: 'The rain sets a feeling. The hand on top shows the scene.',
+        fix: [{ at: 'feeling.', to: 'scene.', o: ['meaning.'], why: 'Rain tells the weather: it sets the scene.' },
+          { at: 'scene.', to: 'feeling.', o: ['weather.'], why: 'A hand held on top shows love without saying it.' }],
+        say: 'Fix the two swapped words in Shaya’s notes.', how: ['Which line tells the weather?', 'Which line shows how Tatty feels?'],
+        why: { q: 'What did the second read add?', o: ['How Tatty feels, which no line names', 'The color of the siddur', 'The day of the week'], a: 'How Tatty feels, which no line names' } }],
+    done: 'Read it *again, closer*. Small details show big *feelings*.' });
+
+  KEEP('READ.COMP.L07.01', { q: {
+      "Subway passage, on your own. Claim: the first subway changed where New Yorkers could live. Best evidence?": "Read the claim. Ask: what would prove it?\nLike this: \"The bridge saves time\" is proved by \"Now the walk takes ten minutes.\"\nTest each sentence: does it show a change?",
+      "Hike passage, on your own. Claim: the hike was long AND hard. Which ONE sentence proves both parts?": "The claim has two parts. Test each sentence for both.\nLike this: \"four hours of steep hills\" shows long (hours) and hard (steep).\nWhich sentence passes both tests?",
+      "Shul passage, on your own. Claim: the new sefer Torah took great effort to make. Best evidence?": "Test each sentence: does it show the work of making it?\nLike this: \"Saba carved every evening for eight months\" shows the work on the aron.\nWhich sentence shows the work on the sefer Torah?"
+  } });
+  KEEP('READ.COMP.L07.05', { q: {
+      "Passage: \"Rivky's brother Moshe had read the same page of his sefer four times. He had set out the good cups on the table, the ones with the gold rims. Every time a car door slammed outside, his head came up. When the Golds' van finally turned into the driveway, the sefer was face-down on the couch and Moshe was already on the porch, waving with both arms.\" \"Moshe set out the good cups.\" What is this?": "Test 1: are these exact words in the passage?\nTest 2: if not, does a clue hint it? If neither, it is not supported.\nLike this: \"Ari was excited\" is not in Ari’s story, but his socks hint it.",
+      "Passage: \"Rivky's brother Moshe had read the same page of his sefer four times. He had set out the good cups on the table, the ones with the gold rims. Every time a car door slammed outside, his head came up. When the Golds' van finally turned into the driveway, the sefer was face-down on the couch and Moshe was already on the porch, waving with both arms.\" \"Moshe had been waiting a long time.\" What is this?": "Test 1: are these exact words in the passage?\nTest 2: if not, does a clue hint it? If neither, it is not supported.\nLike this: \"Ari has a pet dog\" passes neither test.",
+      "Passage: \"Rivky's brother Moshe had read the same page of his sefer four times. He had set out the good cups on the table, the ones with the gold rims. Every time a car door slammed outside, his head came up. When the Golds' van finally turned into the driveway, the sefer was face-down on the couch and Moshe was already on the porch, waving with both arms.\" \"Moshe was angry at Rivky.\" What is this?": "Test 1: are these exact words in the passage?\nTest 2: if not, does a clue hint it? If neither, it is not supported.\nLike this: \"Ari set two plates\" is in Ari’s story word for word."
+  } });
+  KEEP('READ.COMP.L07.06', { q: {
+      "Passage: \"On Sunday, Shimmy's little brother told everyone that Shimmy had a cold. Every afternoon this week, Shimmy has come home from yeshiva, walked past the kitchen without a word, and gone straight to his room. His supper sits on the table, hardly touched. Tonight his father found him at his desk, still in his coat, staring at a math test with a red 54 at the top. He was not coughing.\" Explanation: \"The red 54 is on his test. A low mark can make a boy ashamed. So Shimmy is upset.\" Which part is \"A low mark can make a boy ashamed\"?": "Ask: is it in the text, from my own life, or what I figure out?\nLike this: \"Avi’s boots are muddy\" is in the text: a clue.\nWhere does this part come from?",
+      "Passage: \"On Sunday, Shimmy's little brother told everyone that Shimmy had a cold. Every afternoon this week, Shimmy has come home from yeshiva, walked past the kitchen without a word, and gone straight to his room. His supper sits on the table, hardly touched. Tonight his father found him at his desk, still in his coat, staring at a math test with a red 54 at the top. He was not coughing.\" Explanation: \"He was not coughing, and a boy with a cold coughs, so the cold is not the reason.\" Which part is \"He was not coughing\"?": "Ask: is it in the text, from my own life, or what I figure out?\nLike this: \"Mud comes from outside\" is from my own life.\nWhere does this part come from?",
+      "Passage: \"On Sunday, Shimmy's little brother told everyone that Shimmy had a cold. Every afternoon this week, Shimmy has come home from yeshiva, walked past the kitchen without a word, and gone straight to his room. His supper sits on the table, hardly touched. Tonight his father found him at his desk, still in his coat, staring at a math test with a red 54 at the top. He was not coughing.\" \"Shimmy is still sick with his cold.\" Why is this the weaker inference?": "Test the inference against each clue, one at a time.\nLike this: \"Avi was outside\" fits the muddy boots and the wet jacket.\nNow test this one against each clue."
+  } });
+  KEEP('READ.COMP.L07.07', { q: {
+      "Passage: \"Pinny stayed after Maariv to stack the chairs. He found Mr. Rubinstein's wallet under the last bench, full of money. He did not take one dollar. He ran down the block in the rain to Mr. Rubinstein's house, rang the bell twice, and held it out with both hands. 'You dropped this,' he said, 'I think.' He gave it back without a word about himself, and forgot to tell anyone.\" Claim: Pinny is honest AND humble. How much of the claim does \"He did not take one dollar\" prove?": "Check the quote for honest. Then check it for humble.\nLike this: \"For an hour, he tried each piece slowly\" shows careful AND patient.\nCount the parts this quote proves.",
+      "Passage: \"Pinny stayed after Maariv to stack the chairs. He found Mr. Rubinstein's wallet under the last bench, full of money. He did not take one dollar. He ran down the block in the rain to Mr. Rubinstein's house, rang the bell twice, and held it out with both hands. 'You dropped this,' he said, 'I think.' He gave it back without a word about himself, and forgot to tell anyone.\" Claim: Pinny is honest AND humble. As proof, \"He found Mr. Rubinstein's wallet under the last bench, full of money\" is...": "Check the quote for honest. Then check it for humble.\nLike this: \"He checked each piece twice\" shows careful, but not patient.\nCount the parts this quote proves.",
+      "Passage: \"Pinny stayed after Maariv to stack the chairs. He found Mr. Rubinstein's wallet under the last bench, full of money. He did not take one dollar. He ran down the block in the rain to Mr. Rubinstein's house, rang the bell twice, and held it out with both hands. 'You dropped this,' he said, 'I think.' He gave it back without a word about himself, and forgot to tell anyone.\" Claim: Pinny is honest AND humble. \"He gave it back without a word about himself, and forgot to tell anyone\" proves...": "Check the quote for honest. Then check it for humble.\nLike this: \"He helped little Shlomo\" shows neither careful nor patient.\nCount the parts this quote proves."
+  } });
+  KEEP('READ.COMP.L07.08', { q: {
+      "Passage: \"Zeidy took the old watch out of the drawer, wound it slowly, and held it to his ear. For a long moment he said nothing. Then he put it in Yossi's hand and closed the boy's fingers around it, one at a time. 'It still runs,' he said. 'It only needs someone to wind it.'\" What does \"For a long moment he said nothing\" do?": "Ask: does it set the scene, show a feeling, or mean more?\nLike this: \"Rain tapped the window\" tells the weather: it sets the scene.\nWhich job does this line do?",
+      "Passage: \"Zeidy took the old watch out of the drawer, wound it slowly, and held it to his ear. For a long moment he said nothing. Then he put it in Yossi's hand and closed the boy's fingers around it, one at a time. 'It still runs,' he said. 'It only needs someone to wind it.'\" On a second read, \"It only needs someone to wind it\"...": "Ask: does it set the scene, show a feeling, or mean more?\nLike this: \"He wiped the cover slowly\" shows a feeling.\nWhich job does this line do?",
+      "Passage: \"Zeidy took the old watch out of the drawer, wound it slowly, and held it to his ear. For a long moment he said nothing. Then he put it in Yossi's hand and closed the boy's fingers around it, one at a time. 'It still runs,' he said. 'It only needs someone to wind it.'\" What does \"closed the boy's fingers around it, one at a time\" do?": "Ask: does it set the scene, show a feeling, or mean more?\nLike this: \"Now it davens with you\" means more than its words.\nWhich job does this line do?"
+  } });
+
+})(window.ONE_BITE, window.TL_DO);
+</script>

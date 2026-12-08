@@ -9,11 +9,17 @@ const ROOT = path.join(__dirname, '..'), ART = path.join(ROOT, 'art'), KINDS = [
 function textOf(dirs) { let all = ''; (function walk(ds) { for (const d of ds) { if (!fs.existsSync(d)) continue;
   for (const f of fs.readdirSync(d)) { const p = path.join(d, f), s = fs.statSync(p); if (s.isDirectory()) { if (f !== 'node_modules' && f !== 'dist') walk([p]); }
     else if (/\.(html|js|css|json|txt|md)$/.test(f)) all += fs.readFileSync(p, 'utf8') + '\n'; } } })(dirs.map(d => path.isAbsolute(d) ? d : path.join(ROOT, d))); return all; }
+/* Esti 2026-11-29 ("nothing looks new"): the world's pictures were never on the site. The code builds their names in pieces
+   ('/pics/'+n+'.webp', 'ycw-k-gate-'+n+'.webp'), so the full file name never appears. A hyphenated name now counts as used when its
+   name without the ending (ycw-ic-bank) or, for a slice, without the -1/-2/-3 (ycw-k-gate) appears in the app's files. */
+function named(text, f) { if (text.includes(f)) return true; if (!f.includes('-')) return false;
+  const bare = f.replace(/\.[A-Za-z0-9]+$/, ''); if (text.includes(bare)) return true;
+  const base = bare.replace(/-\d+$/, ''); return base !== bare && base.includes('-') && text.includes(base); }
 function used(dirs) { const text = textOf(dirs), out = {};
-  for (const k of KINDS) { const d = path.join(ART, k); out[k] = fs.existsSync(d) ? fs.readdirSync(d).filter(f => !f.startsWith('.') && !f.endsWith('.md') && text.includes(f)) : []; }
+  for (const k of KINDS) { const d = path.join(ART, k); out[k] = fs.existsSync(d) ? fs.readdirSync(d).filter(f => !f.startsWith('.') && !f.endsWith('.md') && named(text, f)) : []; }
   return out; }
 function copyUsed(dirs, out) { const u = used(dirs), n = {};
   for (const k of KINDS) { n[k] = u[k].length; if (!u[k].length) continue; fs.mkdirSync(path.join(out, k), { recursive: true });
     for (const f of u[k]) fs.copyFileSync(path.join(ART, k, f), path.join(out, k, f)); }
   return n; }
-module.exports = { used, copyUsed };
+module.exports = { used, copyUsed, named };

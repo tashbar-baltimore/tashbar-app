@@ -1,0 +1,175 @@
+<script>
+/* U_G6_LANG_GRAM.html: Grade 6 pronouns, LANG.GRAM.L07 (Round 2): I or me and clear pronouns (.01), intensive and reflexive -self pronouns (.02), staying in one person and number (.03).
+   Built by https://claude.ai/code/session_01Ranvkmy5psGMsrkjXpFFHv. Plan: docs/lesson-redesign/plans/G6-LANG.GRAM.md.
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   - L(id, lesson): this unit's new-shape lesson. It replaces any older version of the same id.
+   - HOW(id, {'exact check question text': 'steps'}): "How to do it" boxes for this unit's check questions.
+   Rules for the lesson itself: docs/lesson-redesign/DESIGN.md (Round 2 and 6b Screen layout). No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
+
+  /* .01 Pronoun precision (L.6.1a, L.6.1d): I or me with a second person, and no unclear he. Gavriel's thank-you letter to Zeidy. */
+  L('LANG.GRAM.L07.01', {
+    band: 'M68', style: 'workshop', pic: '✉️',
+    today: 'Pick I or me, and never leave he unclear',
+    why: 'A letter to Zeidy should sound right and be clear.',
+    hook: { kind: 'puzzle', pic: '✉️',
+      t: 'Gavriel\'s letter starts: "Moshe and me went fishing with Zeidy."',
+      q: 'Is "me" right here?',
+      o: ['Yes, it sounds fine', 'No, it should be I'],
+      pay: 'Hide *Moshe and*: "me went" sounds wrong. Use *I*.' },
+    learn: [
+      { t: 'The *cover-up test*: hide the other name. Read the pronoun alone.',
+        act: { type: 'dictation', q: 'Listen to the line about Chaim. Then hide Chaim and read it.', hear: 'Abba drove Chaim and me to shul.',
+          w: ['Abba', 'drove', 'Chaim', 'and', 'me', 'to', 'shul.'], extra: ['I'],
+          say: 'Listen. Build the line, then try the cover-up test.',
+          how: ['Hide Chaim and read it: Abba drove ___ to shul.', 'Like this: "Rebbi called Dov and me" becomes "Rebbi called me".'] } },
+      { who: { q: '"Eli told Dov he won the race." Who won?',
+        o: [['Yehuda', 'Eli won'], ['Ari', 'We cannot tell']], a: 1,
+        why: '*He* could be Eli or Dov. Use the *name*.' } },
+      { t: '*Teach it back*: tell a friend the cover-up test.',
+        m: { type: 'tiles', w: ['Hide the other name', 'Read the pronoun alone', 'Does it sound right?'], hi: [0] },
+        act: { type: 'write', q: 'Your friend wrote "Dov and me ate." Teach him the cover-up test.', what: 'sentence', sentence: false,
+          keys: [{ w: ['hide', 'cover', 'take', 'remove', 'drop', 'without', 'leave', 'cross'], neg: false, tip: 'Say what to do with the other name first.' }, { w: ['alone', 'sound', 'sounds', 'right', 'wrong', 'listen', 'hear', 'check'], neg: false, tip: 'Then say what to check: does it sound right alone?' }],
+          caps: false, min: 4, max: 30, model: 'Hide Dov and read it alone: me ate sounds wrong, so use I.',
+          say: 'Write the test for a friend in your own words.',
+          how: ['First: what do you do with the other name?', 'Then: what do you listen for? Like this: "Hide Avi: me went sounds wrong."'] } }
+    ],
+    play: [
+      { type: 'sort', q: 'Gavriel\'s notes for his next letter. Can a reader tell who each pronoun means?', bins: ['Clear', 'Unclear: who?'],
+        cards: [['Moshe told Abba that he was tired.', 1], ['Zeidy handed Moshe his rod.', 1], ['Moshe was cold, so he wore a coat.', 0], ['Zeidy baited the hook, then cast it.', 0]],
+        say: 'Sort each line: clear, or unclear who it means.',
+        how: ['Find the pronoun. Count the people or things it could mean.', 'Like this: "Dov met Eli; he waved." Two people: unclear.'] },
+      { type: 'write', q: 'Gavriel wrote: "Shimon gave Ari his hat." Whose hat? Rewrite it so the reader knows.', what: 'sentence', sentence: false,
+        keys: [{ w: ["shimon's", "ari's", 'own', 'gave it', 'took off'], neg: false, tip: 'Say whose hat it is: Shimon\'s or Ari\'s.' }],
+        traps: [{ w: ['ari his hat'], tip: 'His could still mean either boy. Use a name.' }],
+        caps: true, min: 4, max: 16, model: 'Shimon gave his own hat to Ari.',
+        say: 'Write the line again so we know whose hat it is.',
+        how: ['Swap his for a name: Shimon\'s or Ari\'s.', 'Like this: "Avi lent Dov his pen" becomes "Avi lent Dov Avi\'s pen", or "his own pen".'] },
+      { type: 'edit', q: 'Gavriel\'s letter to Zeidy has three pronoun mistakes. Fix them.',
+        t: 'Dear Zeidy, Moshe and me loved the trip. You took Moshe and I to the lake. Moshe watched Abba while he caught a fish. Abba held it up!',
+        fix: [{ at: 'me', to: 'I', o: ['myself', 'us'], why: 'Hide Moshe: I loved the trip.' },
+          { at: 'I', to: 'me', o: ['myself', 'he'], why: 'Hide Moshe: you took me.' },
+          { at: 'he', to: 'Abba', o: ['him', 'they'], why: 'He could mean Moshe or Abba. Abba held up the fish.' }],
+        say: 'Find each pronoun mistake in the letter. Pick the fix.',
+        how: ['Use the cover-up test on each I and me.', 'For he: count who it could mean. Two? Use a name.'] }
+    ],
+    done: 'Before you mail a letter, hide the other name and read it.'
+  });
+
+  /* .02 Myself for emphasis (L.6.1b): intensive pronouns, reflexive pronouns, and never myself for I or me. Avi's Purim newsletter note. */
+  L('LANG.GRAM.L07.02', {
+    band: 'M68', style: 'discover', pic: '🎭',
+    today: 'Use myself and himself for emphasis, the right way',
+    why: 'The right -self word makes your writing sound sharp.',
+    hook: { kind: 'notice', pic: '🔧',
+      t: 'Line A: "The menahel fixed the sink." Line B: "The menahel himself fixed the sink."',
+      q: 'What does "himself" add to line B?',
+      pay: 'It adds *emphasis*: the menahel, no one else! That is an *intensive* pronoun.' },
+    learn: [
+      { t: '*Intensive*: adds emphasis. Take it out, and the sentence still works.',
+        act: { type: 'sort', q: 'Four lines from Avi\'s Purim notes', bins: ['Intensive: take it out, still works', 'Reflexive: take it out, it breaks'],
+          cards: [['The rav himself read the Megillah.', 0], ['Avi hurt himself on the stairs.', 1], ['I myself counted the bags.', 0], ['Avi blamed himself for the mess.', 1]],
+          say: 'Take out the -self word. Then sort the line.',
+          how: ['Read the line without the -self word.', 'Like this: "Dov cut himself" breaks: "Dov cut." Reflexive.'] } },
+      { t: '*Reflexive*: the action comes back to the doer. *Teach it back* to a friend.',
+        m: { type: 'tiles', w: ['Avi hurt', 'himself', '(Avi hurt Avi)'], hi: [1] },
+        act: { type: 'write', q: 'Your friend asks how to tell intensive from reflexive. Teach him the take-out test.', what: 'sentence', sentence: false,
+          keys: [{ w: ['take', 'remove', 'drop', 'out', 'without', 'leave', 'cross'], neg: false, tip: 'Say what to do with the -self word.' }, { w: ['works', 'work', 'breaks', 'break', 'broken', 'sense', 'fine', 'complete', 'still', 'missing'], neg: false, tip: 'Say what to check after: does it still work?' }],
+          caps: false, min: 5, max: 30, model: 'Take out the -self word. If it still works, it is intensive; if it breaks, reflexive.',
+          say: 'Write the take-out test for a friend.',
+          how: ['First: what do you do with the -self word?', 'Then: what do you check? Like this: "Read it again and listen."'] } },
+      { t: '*Myself* needs an *I* earlier in the same sentence.',
+        act: { type: 'dictation', q: 'Listen to Shmuel\'s note. Then hide Shmuel and read it.', hear: 'Shmuel and I fixed the bike.',
+          w: ['Shmuel', 'and', 'I', 'fixed', 'the', 'bike.'], extra: ['myself'],
+          say: 'Listen. Build the note with the right word.',
+          how: ['Hide Shmuel. Which word sounds right alone?', 'Like this: "Dov and I ran", not "Dov and myself ran".'] } }
+    ],
+    play: [
+      { type: 'tiles', q: 'No movers helped: the boys did it all. Build Avi\'s line, -self word right after the boys.',
+        w: ['The boys', 'themselves', 'carried', 'every box', 'up the stairs.'], extra: ['theirselves', 'themself'],
+        say: 'Build the line that shows the boys did it.',
+        how: ['Put the -self word right after the name.', 'Like this: "The rav himself came."'] },
+      { type: 'write', q: 'The rav gave out every bag, no one else. Add emphasis: "The rav gave out the bags."', what: 'sentence', start: 'The rav',
+        keys: [{ w: ['himself'], neg: false, tip: 'Add the -self word that stresses the rav.' }],
+        traps: [{ w: ['hisself', 'myself', 'themselves', 'yourself'], tip: 'The rav is one man. Which -self word fits him?' }, { w: ['gave himself'], tip: 'That means the rav got the bags. Put himself right after the rav.' }],
+        caps: true, min: 4, max: 12, model: 'The rav himself gave out the bags.',
+        say: 'Write the line again with a -self word for emphasis.',
+        how: ['Put the -self word right after the name.', 'Like this: "The menahel himself opened the door."'] },
+      { type: 'edit', q: 'Avi\'s whole Purim newsletter. Three -self words are wrong.',
+        t: 'Benny and myself packed bags. The boys gave themselves extras. The rav himself handed them out. The twins served theirselves cake. Abba hurt hisself lifting boxes. I myself wrote the poem.',
+        fix: [{ at: 'myself', n: 0, to: 'I', o: ['me', 'himself'], why: 'No I came first. Benny and I packed bags.' },
+          { at: 'theirselves', to: 'themselves', o: ['themself', 'theirself'], why: 'Theirselves is not a word. Use themselves.' },
+          { at: 'hisself', to: 'himself', o: ['hiself', 'themself'], why: 'Hisself is not a word. Use himself.' }],
+        say: 'Check every -self word. Fix only the wrong ones.',
+        how: ['For each -self word: intensive, reflexive, or wrong?', 'Like this: "Dov gave himself a break" is reflexive and right.'] }
+    ],
+    done: 'Myself only after I. Himself to stress who did it.'
+  });
+
+  /* .03 Stay in person (L.6.1c): fix shifts in pronoun person and number. A guide for new boys in the class. */
+  L('LANG.GRAM.L07.03', {
+    band: 'M68', style: 'mission', pic: '📘',
+    today: 'Keep pronouns in the same person and number',
+    why: 'A guide for new boys must not switch who it talks about.',
+    hook: { kind: 'whatswrong', pic: '📘',
+      t: 'The guide: "If a boy needs a pen, you ask."',
+      q: 'What sounds wrong?',
+      o: ['It switches from a boy to you', 'Nothing, it is fine'],
+      pay: 'It *shifts person*: a boy, then you. Stay in one *person*.' },
+    learn: [
+      { t: '*Person*: I and we are first. You is second. He and they are third.',
+        m: { type: 'tiles', w: ['I, we: first', 'you: second', 'he, they: third'], hi: [2] } },
+      { t: '*Number*: one boy gets *his*. Many boys get *their*.',
+        act: { type: 'cloze', q: 'Every student is one boy.', t: 'Every student packed ___ own lunch.', o: ['his', 'their', 'your'], a: 'his',
+          say: 'Pick the word that fits one student.',
+          how: ['Every and each mean one at a time.', 'Like this: "Each rebbi read his list."'] } },
+      { t: '*Teach it back*: pick one person, then stay in it.',
+        act: { type: 'write', q: 'Your friend wrote "If a boy is hungry, you eat." Teach him how to fix it.', what: 'sentence', sentence: false,
+          keys: [{ w: ['same', 'stay', 'one', 'switch', 'switches', 'shift', 'shifts', 'change', 'match', 'keep', 'fix'], neg: false, tip: 'Say what must stay the same.' }, { w: ['he', 'him', 'his', 'third', 'boy'], neg: false, tip: 'Say which word fits a boy.' }],
+          traps: [{ w: ['to you', 'use you', 'with you'], tip: 'The sentence starts with a boy. You is a switch.' }],
+          caps: false, min: 4, max: 30, model: 'It starts with a boy, so stay in third person: he eats.',
+          say: 'Write the test for a friend in your own words.',
+          how: ['First: who does the sentence start with?', 'Then: which word stays with him? Like this: "A boy who is tired should rest: he rests."'] } }
+    ],
+    play: [
+      { type: 'edit', q: 'Fix the guide for new boys: four shifts.',
+        t: 'If a boy is late, you should knock. Each boy keeps their siddur on the shelf. When a boy davens, we face the front. Every boy puts away their tefillin.',
+        fix: [{ at: 'you', n: 0, to: 'he', o: ['they', 'we'], why: 'It starts with a boy: stay in third person.' },
+          { at: 'their', n: 0, to: 'his', o: ['your', 'our'], why: 'Each boy is one: his.' },
+          { at: 'we', to: 'he', o: ['they', 'you'], why: 'A boy davens, so he faces the front.' },
+          { at: 'their', n: 1, to: 'his', o: ['your', 'our'], why: 'Every boy is one at a time: his.' }],
+        say: 'Find every shift in the guide. Pick the fix.',
+        how: ['Look at who each sentence starts with.', 'Like this: "If a boy is hungry, he eats." Same person.'] },
+      { type: 'write', q: 'Write one more rule for the guide. Start with "Every boy" and stay in third person.', what: 'sentence', start: 'Every boy',
+        keys: [{ w: ['must', 'should', 'brings', 'keeps', 'wears', 'says', 'comes', 'puts', 'needs', 'has', 'may', 'can', 'will', 'gets', 'washes', 'cleans', 'helps', 'sits', 'stands', 'his', 'he', 'answers', 'listens', 'waits', 'davens', 'learns', 'eats', 'goes', 'reads', 'is', 'arrives', 'leaves', 'stays', 'writes', 'hangs'], neg: false, tip: 'Tell what every boy does.' }],
+        traps: [{ w: ['you', 'your', 'their', 'they', 'them'], tip: 'Every boy is one boy, third person. Use he or his.' }, { w: ['we', 'us', 'our', 'my', 'me'], tip: 'That shifts to first person. Stay with every boy: he, his.' }],
+        caps: true, min: 3, max: 18, model: 'Every boy brings his own siddur to shul.',
+        say: 'Write a rule for every boy, staying in one person.',
+        how: ['Every boy is one boy: he, his.', 'Like this: "Every boy hangs up his coat."'] },
+      { type: 'evidence', q: 'Yaakov added four rules to the guide. Only one shifts person. Find it.',
+        p: ['Every boy brings his own siddur.', 'Each boy hangs his coat on a hook.', 'If a boy needs a pencil, you raise your hand.', 'A boy who finishes early may read.'], a: 2,
+        say: 'Tap the rule that shifts person.',
+        how: ['Who does each rule start with? Who does it end with?', 'Like this: "If a boy is cold, you wear a coat" switches to you.'] }
+    ],
+    done: 'Pick one person at the start of a guide, and stay there.'
+  });
+
+  /* How to do it boxes for every check question: they show the way and never name the answer (src/AnswerGuard.html). */
+  HOW('LANG.GRAM.L07.01', {
+    'Miriam and ___ finished the puzzle. I, or me?': 'Hide the other name: \"___ finished the puzzle.\"\nRead it with each choice. Which sounds right alone?\nLike this: \"Dov and ___ ran\" becomes \"___ ran\".',
+    'The rebbe smiled at Avi and ___. Him, or he?': 'Hide Avi: \"The rebbe smiled at ___.\"\nRead it with each choice. Which sounds right alone?\nLike this: \"Abba called Dov and ___\" becomes \"Abba called ___\".',
+    'Which sentence about the dog is clear?': 'Find it in each sentence. Ask: could it mean the dog or the cat?\nA sentence where the reader can tell who is clear.\nLike this: \"Avi saw Dov when he came\": he could be either boy.' });
+  HOW('LANG.GRAM.L07.02', {
+    '"Zeidy himself baked the challah." What kind of pronoun is "himself"?': 'Take himself out: \"Zeidy baked the challah.\"\nDoes the sentence still work? If yes, the word only adds emphasis.\nLike this: \"Dov cut himself\" breaks without it: the action comes back to Dov.',
+    'How can you test whether a -self pronoun is intensive?': 'Try removing the -self word.\nRead the sentence again. Which test uses that?\nLike this: \"The rav himself came\" and \"The rav came\".',
+    'What is wrong with "Benny and myself took the photos"?': 'Hide Benny: \"___ took the photos.\"\nRead what is left. Does \"myself took the photos\" work?\nLike this: \"Dov and myself ran\" sounds wrong as \"myself ran\".' });
+  HOW('LANG.GRAM.L07.03', {
+    '"If a player practices, you get better." What is the problem?': 'Who does the first part talk about? Who does the second part talk about?\nAre they the same person, or does it switch?\nLike this: \"When a boy reads, you learn\" switches from a boy to you.',
+    '"Each boy brought ___ camera." Which word keeps the number right?': 'Each boy means one boy at a time.\nPick the word that fits one boy.\nLike this: \"Every rebbi read ___ list\": one rebbi.',
+    '"If a boy studies, ___ will remember more." Which word fixes the shift?': 'The sentence starts with a boy: one person, talked about.\nPick the word that stays with that same person.\nLike this: \"If a player runs, ___ gets tired\": stay with the player.' });
+
+})(window.ONE_BITE, window.TL_DO);
+</script>

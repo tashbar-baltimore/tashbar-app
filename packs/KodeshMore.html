@@ -14025,7 +14025,7 @@ try{ Object.keys(BANK_ALL).filter(function(id){ return /^HEB\..*\.L0[67]\./.test
 /* ---------- Kodesh subject wiring (takeover builder, v88, 2026-11-12) ----------
    07 KODESH BUILD PROMPT v1 Part 1 + DECISIONS 2355 (own subject), 2358 (Kriyah IDs, option A), HoS 0850 ("rebbe approves").
    Limudei Kodesh is its own subject 'LK': only LK.* skills, never inside a General Studies subject.
-   A navy-and-gold Kodesh panel sits FIRST on the boy home (through tlFindLevelCard), one row per track
+   A navy-and-gold Kodesh panel sits FIRST on the boy home (through TL_SUBJECT), one row per track
    (Kriyah, Chumash, Rashi, Mishnayos, Gemara). In each track the lessons open in teaching order (the next one open, later ones locked).
    SWITCH: window.KODESH_LIVE = true -> every boy; false -> TEST- boys only.
    Lashon Hakodesh (HEB, batches 29-30, 2026-11-12): DECISION 0135 #9 makes Lashon Hakodesh L1-9 the HEB ladder, so its lessons
@@ -14098,8 +14098,7 @@ function panel(st){
  return `<section class="lkpanel"><div class="sh"><span class="si" aria-hidden="true">📜</span><div><b>Limudei Kodesh</b><span class="he" lang="he">לימודי קודש</span><small>Kriyah, Brachos and Yom Tov, Chumash, Rashi, Mishnayos and Gemara, one step at a time, with Kodesh Quest games at every step 🎮</small></div></div><div class="sb">${TRACKS.map(t=>row(st,t)).join('')}${typeof window.tlKinderKriyah==='function'?'<button type="button" class="lkqall" data-kk="all">🎮 All Kodesh Quest games</button>':''}</div></section>`;
 }
 window.lkPanel=panel;
-const _find=window.tlFindLevelCard;
-window.tlFindLevelCard=function(st){ let h=''; try{ h=panel(st); }catch(e){ console.error('KodeshMore panel',e); } try{ h+=_find?_find(st):''; }catch(e){} return h; };
+(window.TL_SUBJECT||Object)(function(st){ let h=''; try{ h=panel(st); }catch(e){ console.error('KodeshMore panel',e); } return h; }, true);
 document.addEventListener('click',function(e){
  const b=e.target.closest&&e.target.closest('[data-lk]'); if(!b) return;
  e.preventDefault(); e.stopPropagation();
@@ -14172,7 +14171,7 @@ body.lk-heb .tlpic.tl-has-focus{font-size:clamp(30px,min(4.6vw,6vh),52px)!import
 .tlpic .tl-focus{display:block;margin:.35em auto 0;padding:.05em .45em;font-weight:800;background:#FEF3C7;border:2px solid #E0AE4F;border-radius:12px;width:fit-content;max-width:100%}`; document.head.appendChild(s); } }catch(e){}
 let q=0;
 function esc(t){ return String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
-function fix(){ q=0; try{ document.querySelectorAll('.tlpic').forEach(el=>{ if(el.dataset.tlFocus) return; const t=el.textContent||''; const k=t.lastIndexOf('\n'); if(k<1||k>=t.length-1||el.children.length) return; el.dataset.tlFocus='1'; el.classList.add('tl-has-focus'); el.innerHTML=esc(t.slice(0,k))+'<span class="tl-focus">'+esc(t.slice(k+1))+'</span>'; }); }catch(e){} }
+function fix(){ q=0; try{ document.querySelectorAll('.tlpic').forEach(el=>{ if(el.dataset.tlFocus||el.classList.contains('tlpic-long')) return; const t=el.textContent||''; const k=t.lastIndexOf('\n'); if(k<1||k>=t.length-1||el.children.length||!/\p{L}/u.test(t)) return; el.dataset.tlFocus='1'; el.classList.add('tl-has-focus'); el.innerHTML=esc(t.slice(0,k))+'<span class="tl-focus">'+esc(t.slice(k+1))+'</span>'; }); }catch(e){} }
 try{ new MutationObserver(()=>{ if(!q){ q=1; requestAnimationFrame(fix); } }).observe(document.body,{childList:true,subtree:true}); }catch(e){}
 fix();
 })();

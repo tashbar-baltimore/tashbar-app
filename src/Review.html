@@ -12,10 +12,10 @@
    4. A 4th, longer gap: 3 days, 11, 28, then 60 days (a skill that passed the old 3rd review just finishes, as before).
    5. Same state format (st.rv), same rule: never pays, never changes mastery or money. One question at a time is
       answered first-try (check style); a miss shows the right answer and its How-to box, and the skill returns tomorrow.
-   v2.1 (cloud builder 1): the result screen of a Daily Mix says what happened ("6 of 7 right", which skills are strong, which
-   need a fix) instead of the generic replay line, and every missed skill gets a "Fix it now" button that opens that skill's
-   60-second Quick Hit lesson (block 9q) right there. Still never pays, so the round has no "get paid" intro card and no
-   flying-coin "+$1" effects while answering (those effects are decoration only, but they would tell him he earned money).
+   ONE DOOR (2026-12-03): this file is the ENGINE only (window.TL_SPACED: due, plan, round, after). The Daily Mix's one door is the Game
+   Pavilion (ShCity.html); the round plays in the lesson frame and lands on one shell page with what happened (SHK.round, ShellKit.html):
+   "6 of 7 right", the skills still strong, and a quiet "Practice" button for each skill to fix. Still never pays: no flying-coin effects.
+   Deleted: the old card (also scraped into My learning), the old start, the old result-screen rewrite and its "Fix it now" buttons (TLREVIEW).
    No slash-slash in this file (HtmlService rule). ===== */
 (function(){
 const DAY=864e5, GAP=[3,11,28,60], MAXSK=6, MAXQ=8;
@@ -25,8 +25,9 @@ function nameOf(id){ try{ return (BANK_ALL[id]&&BANK_ALL[id].name)||(typeof skil
 const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function ensure(st){ if(!st) return {}; st.rv=st.rv||{}; const sk=st.skills||{};
  Object.keys(sk).forEach(id=>{ const s=sk[id]; if(s&&s.m&&st.rv[id]===undefined) st.rv[id]=[0,dayNo(s.at||Date.now())+GAP[0],0]; }); return st.rv; }
+const byGame=id=>{ try{ return !!(window.TLGAME&&TLGAME.practises&&TLGAME.practises(id)); }catch(e){ return false; } };   /* the game is the practice (master prompt 1.4): a skill a game keeps strong is not in the Daily Mix */
 function due(st){ const rv=ensure(st), d=dayNo(Date.now());
- return Object.keys(rv).filter(id=>Array.isArray(rv[id])&&rv[id][1]<=d&&st.skills[id]&&st.skills[id].m&&typeof CURR!=='undefined'&&CURR[subjOf(id)])
+ return Object.keys(rv).filter(id=>Array.isArray(rv[id])&&rv[id][1]<=d&&st.skills[id]&&st.skills[id].m&&typeof CURR!=='undefined'&&CURR[subjOf(id)]&&!byGame(id))
   .sort((a,b)=>(rv[b][2]-rv[a][2])||(rv[a][1]-rv[b][1])).slice(0,MAXSK); }
 const shuffle=a=>{ const b=a.slice(); for(let i=b.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]]; } return b; };
 const keyQ=it=>String(it&&it.q)+'|'+String(it&&it.pic||'');
@@ -45,52 +46,19 @@ function plan(st){ const ids=due(st); if(!ids.length) return null; const rv=st.r
  let total=0; ids.forEach(id=>{ const n=(rv[id][2]||ids.length<=3)?2:1; const items=freshFor(id,n); if(items.length){ groups.push(items); total+=items.length; } });
  if(!groups.length) return null; let items=interleave(groups); if(items.length>MAXQ) items=items.slice(0,MAXQ);
  const used=[...new Set(items.map(x=>x.skill))]; return {ids:used,items}; }
-function card(st){ const ids=due(st); if(!ids.length) return ''; const again=ids.filter(id=>st.rv[id][2]);
- const q=Math.min(MAXQ,ids.reduce((s,id)=>s+((st.rv[id][2]||ids.length<=3)?2:1),0));
- return `<section class="rvcard"><div class="rvh"><span class="rvi" aria-hidden="true">🔀</span><div><b>Daily Mix</b><small>${q} quick questions from ${ids.length} skill${ids.length>1?'s':''} you already know. Keep them strong!</small></div></div><div class="rvb"><button type="button" class="rvbtn go" data-rvmix="1">▶ Start the Daily Mix</button><div class="rvlist">${ids.map(id=>`<span class="rvchip${st.rv[id][2]?' again':''}">${st.rv[id][2]?'🛠 ':''}${E(nameOf(id))}</span>`).join('')}</div>${again.length?'<small class="rvnote">🛠 = missed last time: 2 questions today.</small>':''}</div></section>`; }
-function startMix(){ try{ const st=A.st, pl=plan(st); if(!pl) return;
-  const first=pl.items[0].skill; startMission(subjOf(first),first,'skill'); const p=A.play; if(!p) return;
-  fxOff(); p.items=pl.items; p.i=0; p.kind='review'; p.replay=true; p.mix=pl.ids; p.title='Daily Mix'; A.overlay=null; render();
- }catch(e){ console.error('Daily Mix start',e); } }
-function start(id){ try{
-  const c=subjOf(id); startMission(c,id,'skill'); const p=A.play; if(!p) return; const it=freshFor(id,2); if(!it.length) return;
-  fxOff(); p.items=it; p.i=0; p.kind='review'; p.replay=true; p.title='Quick review: '+p.title; A.overlay=null; render();
- }catch(e){ console.error('Review start',e); } }
+/* the Daily Mix as a round for SHK.round (null when nothing is due) */
+function round(){ try{ const st=A.st, pl=plan(st); if(!pl) return null; return {kind:'review',title:'Daily Mix',icon:'🔀',c:subjOf(pl.items[0].skill),ids:pl.ids,items:pl.items}; }catch(e){ console.error('Daily Mix',e); return null; } }
+/* a 2-question warm-up on one skill (Adapt.html "Warm up now") */
+function start(id){ try{ const it=freshFor(id,2); if(!it.length||!window.SHK||!SHK.round) return; SHK.round({kind:'review',title:'Warm up: '+nameOf(id),icon:'🧱',c:subjOf(id),ids:[id],items:it}); }catch(e){ console.error('Review start',e); } }
+function play(){ const r=round(); if(r&&window.SHK&&SHK.round) SHK.round(r); }   /* the staff Games list */
 function after(st,id,ok){ const rv=ensure(st), r=rv[id]; if(!Array.isArray(r)) return; const d=dayNo(Date.now());
  if(ok){ const s=r[0]+1; rv[id]=s>=GAP.length?1:[s,d+GAP[s],0]; } else rv[id]=[r[0],d+1,1]; }
 const _f=window.finish;
-if(typeof _f==='function') window.finish=function(){ try{ const p=A.play; if(p&&p.kind==='review'){ const res=p.results.filter(r=>r&&r.phase==='check');
-   const ids=p.mix||[p.id], out={}; ids.forEach(id=>{ const mine=res.filter(r=>(r.skill||p.id)===id); if(mine.length){ const ok=mine.every(r=>r.ok); out[id]=ok; after(A.st,id,ok); } });
-   p.rvOut=out; p.rvRight=res.filter(r=>r.ok).length; p.rvTotal=res.length; fxBack(); } }catch(e){ console.error('Review finish',e); } return _f.apply(this,arguments); };
-function fixNow(id){ try{ let items=[]; try{ items=buildMission(id)||[]; }catch(e){}
-  const p={id,items,kind:'skill',i:0,c:subjOf(id),title:nameOf(id)};
-  if(window.TL_QH&&typeof TL_QH.open==='function'&&TL_QH.open(p,false)) return; start(id); }catch(e){ console.error('Daily Mix fix',e); } }
-/* a review never pays: no flying coins or "+$1" while answering (the HP_FX money effects are off from start to finish) */
-let FXKEEP; function fxOff(){ if(FXKEEP===undefined){ FXKEEP=window.HP_FX; window.HP_FX=false; } }
-function fxBack(){ if(FXKEEP!==undefined){ window.HP_FX=FXKEEP; FXKEEP=undefined; } }
-const _vr=window.vResult;
-if(typeof _vr==='function') window.vResult=function(){ let h=_vr.apply(this,arguments); try{ const p=A.play; if(!(A.res&&p&&p.kind==='review'&&p.rvOut)) return h;
-  const ids=Object.keys(p.rvOut), bad=ids.filter(id=>!p.rvOut[id]), good=ids.filter(id=>p.rvOut[id]);
-  const stamp=bad.length?(good.length?'Strong work!':'Let’s fix these'):'All strong!';
-  const msg=`${p.rvRight} of ${p.rvTotal} right.`+(good.length?` Still strong: ${good.map(id=>E(nameOf(id))).join(', ')}.`:'')+(bad.length?' These come back tomorrow. Fix them now in one minute each:':' See you at the next Daily Mix!');
-  const fix=bad.length?`<div class="rvfix">${bad.map(id=>`<button type="button" class="rvbtn again" data-rvfix="${E(id)}">🛠 Fix it now: ${E(nameOf(id))}</button>`).join('')}</div>`:'';
-  h=h.replace(/(<div class="stamp[^"]*" id="stamp">)[^<]*(<\/div>)/,(m,a,b)=>a+stamp+b).replace(/<p class="msg">[^<]*<\/p>/,()=>'<p class="msg">'+msg+'</p>'+fix);
- }catch(e){ console.error('Daily Mix result',e); } return h; };
-const _find=window.tlFindLevelCard;
-window.tlFindLevelCard=function(st){ let h=''; try{ if(!(A.view==='play'&&A.play&&A.play.kind==='review')) fxBack(); }catch(e){} try{ h=card(st); }catch(e){ console.error('Review card',e); } try{ h+=_find?_find(st):''; }catch(e){} return h; };
-document.addEventListener('click',function(e){ const m=e.target.closest&&e.target.closest('[data-rvmix]'); if(m){ e.preventDefault(); e.stopPropagation(); return startMix(); }
- const fx=e.target.closest&&e.target.closest('[data-rvfix]'); if(fx){ e.preventDefault(); e.stopPropagation(); return fixNow(fx.getAttribute('data-rvfix')); }
- const b=e.target.closest&&e.target.closest('[data-rv]'); if(!b) return; e.preventDefault(); e.stopPropagation(); start(b.getAttribute('data-rv')); },true);
-try{ if(!document.getElementById('tl-rv-css')){ const s=document.createElement('style'); s.id='tl-rv-css'; s.textContent=`
-.rvcard{margin:14px 0;border-radius:22px;background:#fff;border:2px solid #7C3AED;box-shadow:0 10px 28px rgba(76,29,149,.14);overflow:hidden}
-.rvh{display:flex;align-items:center;gap:12px;padding:12px 16px;background:linear-gradient(135deg,#6D28D9,#A855F7);color:#fff}.rvh b{font-size:20px}.rvh small{display:block;opacity:.92}
-.rvi{width:52px;height:52px;display:grid;place-items:center;border-radius:16px;background:rgba(255,255,255,.18);font-size:30px;flex:none}
-.rvb{display:flex;flex-direction:column;gap:10px;padding:12px 16px}
-.rvbtn{border:0;border-radius:14px;padding:12px 16px;min-height:52px;font-weight:800;font-size:18px;font-family:inherit;background:#6D28D9;color:#fff;cursor:pointer;align-self:flex-start}
-.rvbtn:hover{filter:brightness(1.08)}
-.rvlist{display:flex;flex-wrap:wrap;gap:8px}.rvchip{border-radius:999px;padding:6px 12px;background:#EDE9FE;color:#4C1D95;font-weight:700;font-size:14px}.rvchip.again{background:#FFEDD5;color:#9A3412}
-.rvnote{color:#9A3412;font-weight:600}.rvfix{display:flex;flex-direction:column;gap:10px;margin:14px auto 0;max-width:520px}.rvfix .rvbtn{align-self:stretch;background:#B54708}`; document.head.appendChild(s); } }catch(e){}
-window.TLREVIEW={due,ensure,after,start,startMix,plan,fixNow,v:2.1};
+if(typeof _f==='function') window.finish=function(){ let out=null; const p=A.play; try{ if(p&&p.kind==='review'){ const res=p.results.filter(r=>r&&r.phase==='check');
+   const ids=p.mix||[p.id], strong=[], again=[]; ids.forEach(id=>{ const mine=res.filter(r=>(r.skill||p.id)===id); if(mine.length){ const ok=mine.every(r=>r.ok); (ok?strong:again).push(id); after(A.st,id,ok); } });
+   out={right:res.filter(r=>r.ok).length,total:res.length,strong,again}; } }catch(e){ console.error('Review finish',e); }
+ const r=_f.apply(this,arguments); try{ if(out&&typeof p.onDone==='function') p.onDone(out); }catch(e){ console.error('Review done',e); } return r; };
+window.TL_SPACED={due,ensure,after,plan,round,start,play,v:3};
 })();
 /* ===== MISTAKE DETECTIVE v1 (cloud builder 1, 2026-11-17; HoS: "be ambitious, be creative", raise skill building).
    Error analysis game. Uses the 1,374 Teacher Time "oops" cases already in TL_TEACH (q, wrong, right, why).
@@ -101,7 +69,7 @@ window.TLREVIEW={due,ensure,after,start,startMix,plan,fixNow,v:2.1};
    Then a big SOLVED stamp and the full answer with its why. Ranks at the end: Rookie, Detective, Inspector, Chief Inspector.
    Pays nothing, saves nothing on the server, never touches mastery, money or st. Best score per device in localStorage only.
    v339: bright look (HoS 2026-11-17: no dark backgrounds).
-   Home card through tlFindLevelCard; on the HomePlus home it is the Play & learn tile 'Mistake Detective' (one tap opens the game). Off switch: window.TL_MD_OFF=1. No slash-slash (HtmlService). ===== */
+   Home card through TL_SUBJECT; on the HomePlus home it is the Play & learn tile 'Mistake Detective' (one tap opens the game). Off switch: window.TL_MD_OFF=1. No slash-slash (HtmlService). ===== */
 (function(){
 if(window.TL_MD) return;
 const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -138,8 +106,10 @@ function build(){ const p=pool(); if(p.length<3) return null; const seen=new Set
  return list; }
 /* ---------- sound (tiny WebAudio, no files) ---------- */
 let AC=null; function tone(f,d,type,vol,when){ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const t=AC.currentTime+(when||0); const o=AC.createOscillator(), g=AC.createGain(); o.type=type||'sine'; o.frequency.setValueAtTime(f,t); g.gain.setValueAtTime(vol||.12,t); g.gain.exponentialRampToValueAtTime(.0001,t+d); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+d); }catch(e){} }
-const SND={ ok:()=>{ tone(660,.12,'triangle'); tone(990,.18,'triangle',.12,.1); }, no:()=>{ tone(196,.25,'sawtooth',.06); }, stamp:()=>{ tone(90,.25,'square',.15); tone(60,.3,'sine',.2,.02); }, tick:()=>tone(1200,.04,'square',.04),
- fanfare:()=>{ [523,659,784,1047].forEach((f,i)=>tone(f,.25,'triangle',.12,i*.12)); } };
+/* the shared sound library first (TLK.sfx); the tones are the fallback while it loads */
+function lib(n){ try{ return !!(window.TLK&&TLK.sfx&&TLK.sfx(n)); }catch(e){ return false; } }
+const SND={ ok:()=>{ if(lib('right')) return; tone(660,.12,'triangle'); tone(990,.18,'triangle',.12,.1); }, no:()=>{ if(lib('wrong')) return; tone(196,.25,'sawtooth',.06); }, stamp:()=>{ if(lib('thunk')) return; tone(90,.25,'square',.15); tone(60,.3,'sine',.2,.02); }, tick:()=>{ if(lib('tick')) return; tone(1200,.04,'square',.04); },
+ fanfare:()=>{ if(lib('done')) return; [523,659,784,1047].forEach((f,i)=>tone(f,.25,'triangle',.12,i*.12)); } };
 function say(t){ try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(String(t).replace(/[^\w\s.,!?'$%:;\-()]/g,' ')); u.rate=.95; speechSynthesis.speak(u); }catch(e){} }
 const RM=(()=>{ try{ return matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } })();
 /* ---------- best score, this device only ---------- */
@@ -151,24 +121,27 @@ const G={};
 function el(){ let d=document.getElementById('mdx'); if(!d){ d=document.createElement('div'); d.id='mdx'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-label','Mistake Detective'); document.body.appendChild(d); } return d; }
 function open(){ if(window.TL_MD_OFF) return; const list=build(); if(!list){ return; } G.list=list; G.i=0; G.pts=0; G.solved=0; G.step=0; G.lock=false; el().className='on'; intro(); }
 function close(){ const d=document.getElementById('mdx'); if(d){ d.className=''; d.innerHTML=''; } try{ speechSynthesis.cancel(); }catch(e){} }
+/* button system (HoS 2026-11-23): information is kit labels (rank violet for points, progress blue for cases, do-this-now yellow for the step), buttons are kit buttons, words only */
+function PL(k,t){ return window.TLK?TLK.pill(k,t):'<span class="mdpts">'+E(t)+'</span>'; }
+function GO(t,a){ return window.TLK?TLK.main(t,a):'<button type="button" class="mdgo" '+a+'>'+E(t)+'</button>'; }
 function top(){ const n=G.list.length; let dots=''; for(let i=0;i<n;i++) dots+=`<i class="mddot${i<G.i?' done':''}${i===G.i?' cur':''}"></i>`;
- return `<div class="mdtop">${window.TLK?TLK.x('data-md="close"',''):'<button type="button" class="mdx-close" data-md="close" aria-label="Close">✕</button>'}<div class="mdtitle">🕵️ MISTAKE DETECTIVE</div><div class="mdpts" aria-label="Points">⭐ ${G.pts}</div></div><div class="mddots">${dots}</div>`; }
+ return `<div class="mdtop">${window.TLK?TLK.x('data-md="close"',''):'<button type="button" class="mdx-close" data-md="close" aria-label="Close">✕</button>'}<div class="mdtitle">🕵️ MISTAKE DETECTIVE</div><span class="mdptw" aria-label="Points">${PL('rank','⭐ '+G.pts+' point'+(G.pts===1?'':'s'))}</span></div><div class="mddots">${dots}${G.i<n?`<span class="mdcn">${PL('prog','Case '+(G.i+1)+' of '+n)}</span>`:''}</div>`; }
 function intro(){ const best=getBest(); el().innerHTML=`<div class="mdwrap mdintro">${top()}
  <div class="mdhero"><div class="mdglass" aria-hidden="true">🔍</div><h1>Can you catch the mistake?</h1>
  <p class="mdbig">${G.list.length} cases from lessons <b>you</b> learned.</p>
  <div class="mdsteps"><div><b>1</b><span>SPOT IT</span><small>Is he right?</small></div><div><b>2</b><span>FIX IT</span><small>What is right?</small></div><div><b>3</b><span>PROVE IT</span><small>Why?</small></div></div>
  <p class="mdwarn">Careful, detective: some answers are <b>right</b>. Don't get tricked!</p>
- ${best?`<p class="mdbest">Your best: ⭐ ${best}</p>`:''}
- <button type="button" class="mdgo" data-md="start">Open case #1 ▶</button></div></div>`; focusGo(); }
-function caseHead(c){ return `<div class="mdcase${RM?'':' mdin'}"><div class="mdfile"><span class="mdno">CASE #${G.i+1}</span><span class="mdtopic">${E(nameOf(c.id))}</span></div>
- <div class="mdq"><small>The question</small><div class="mdqt">${E(c.q)}</div><button type="button" class="mdspk" data-md="say" aria-label="Read it to me">🔊</button></div>
+ ${best?`<p class="mdbest">${PL('rank','Your best: ⭐ '+best)}</p>`:''}
+ ${GO('Open case #1','data-md="start"')}</div></div>`; focusGo(); }
+function caseHead(c){ return `<div class="mdcase${RM?'':' mdin'}"><div class="mdfile">${PL('prog','Case #'+(G.i+1))}${PL('subj',nameOf(c.id))}</div>
+ <div class="mdq"><small>The question</small><div class="mdqt">${E(c.q)}</div>${window.TLK?'<span class="mdspkw">'+TLK.tool('🔊','Read it to me','data-md="say"')+'</span>':'<button type="button" class="mdspk" data-md="say" aria-label="Read it to me">🔊</button>'}</div>
  <div class="mdans"><div class="mdface" aria-hidden="true">🧒</div><div><small>${E(c.who)} answered:</small><div class="mdshown">“${E(c.shown)}”</div></div></div>`; }
 function step1(){ const c=G.list[G.i]; G.step=1; G.lock=false; el().innerHTML=`<div class="mdwrap">${top()}${caseHead(c)}
- <div class="mdprompt"><span class="mdstep">1 · SPOT IT</span> Is ${E(c.who)} right?</div>
+ <div class="mdprompt">${PL('now','Step 1 · Spot it')} Is ${E(c.who)} right?</div>
  <div class="mdbtns two"><button type="button" class="mdb mdok" data-md="s1" data-v="1"><b>1</b> 👍 He is right</button><button type="button" class="mdb mdnob" data-md="s1" data-v="0"><b>2</b> 👎 He made a mistake</button></div><div class="mdfb" aria-live="polite"></div></div></div>`; }
 function opts(arr,kind){ return `<div class="mdbtns">${arr.map((t,i)=>`<button type="button" class="mdb opt" data-md="${kind}" data-i="${i}"><b>${i+1}</b> ${E(t)}</button>`).join('')}</div>`; }
-function step2(){ const c=G.list[G.i]; G.step=2; G.lock=false; const box=el().querySelector('.mdnext'); el().querySelector('.mdcase').insertAdjacentHTML('beforeend',`<div class="mdnext"><div class="mdprompt"><span class="mdstep">2 · FIX IT</span> What is the right answer?</div>${opts(c.fix,'s2')}<div class="mdfb" aria-live="polite"></div></div>`); if(box) box.remove(); scrollEnd(); }
-function step3(){ const c=G.list[G.i]; G.step=3; G.lock=false; el().querySelector('.mdcase').insertAdjacentHTML('beforeend',`<div class="mdnext"><div class="mdprompt"><span class="mdstep">3 · PROVE IT</span> Which clue cracks the case?</div>${opts(c.whys,'s3')}<div class="mdfb" aria-live="polite"></div></div>`); scrollEnd(); }
+function step2(){ const c=G.list[G.i]; G.step=2; G.lock=false; const box=el().querySelector('.mdnext'); el().querySelector('.mdcase').insertAdjacentHTML('beforeend',`<div class="mdnext"><div class="mdprompt">${PL('now','Step 2 · Fix it')} What is the right answer?</div>${opts(c.fix,'s2')}<div class="mdfb" aria-live="polite"></div></div>`); if(box) box.remove(); scrollEnd(); }
+function step3(){ const c=G.list[G.i]; G.step=3; G.lock=false; el().querySelector('.mdcase').insertAdjacentHTML('beforeend',`<div class="mdnext"><div class="mdprompt">${PL('now','Step 3 · Prove it')} Which clue cracks the case?</div>${opts(c.whys,'s3')}<div class="mdfb" aria-live="polite"></div></div>`); scrollEnd(); }
 function scrollEnd(){ try{ const w=el().querySelector('.mdwrap'); w.scrollTo({top:w.scrollHeight,behavior:RM?'auto':'smooth'}); }catch(e){} }
 function lockBtns(scope,good,bad){ scope.querySelectorAll('.mdb').forEach(b=>{ b.disabled=true; }); if(good) good.classList.add('mdright'); if(bad&&bad!==good) bad.classList.add('mdwrong'); }
 function lastScope(){ const n=el().querySelectorAll('.mdnext'); return n.length?n[n.length-1]:el().querySelector('.mdwrap'); }
@@ -187,15 +160,15 @@ function answer(kind,btn){ if(G.lock) return; G.lock=true; const c=G.list[G.i], 
 function closed(lastOk){ const c=G.list[G.i]; G.solved++; SND.stamp(); const d=el();
  d.querySelector('.mdcase').insertAdjacentHTML('beforeend',`<div class="mdnext mdsolved"><div class="mdstamp${RM?'':' go'}" aria-hidden="true">SOLVED</div>
  <div class="mdtruth"><div><small>Right answer</small><b>${E(c.right)}</b></div>${c.trap?'':`<div class="mdx-wrong"><small>The mistake</small><s>${E(c.wrong)}</s></div>`}<div class="mdwhy">💡 ${E(c.why)}</div></div>
- <button type="button" class="mdgo" data-md="next">${G.i+1<G.list.length?'Next case ▶':'See my rank ▶'}</button></div>`); scrollEnd(); setTimeout(focusGo,300); }
+ ${GO(G.i+1<G.list.length?'Next case':'See my rank','data-md="next"')}</div>`); scrollEnd(); setTimeout(focusGo,300); }
 function rankOf(p,max){ const s=Math.round(p*18/Math.max(1,max)); for(const r of RANKS) if(s>=r[0]) return r; return RANKS[RANKS.length-1]; }
-function end(){ const max=G.list.reduce((s,c)=>s+3,0), r=rankOf(G.pts,max), best=getBest(), nb=G.pts>best; if(nb) setBest(G.pts); SND.fanfare();
+function end(){ const max=G.list.reduce((s,c)=>s+3,0), r=rankOf(G.pts,max), best=getBest(), nb=G.pts>best; if(nb) setBest(G.pts); SND.fanfare(); if(nb&&best) setTimeout(function(){ lib('best'); },900);
  el().innerHTML=`<div class="mdwrap mdend">${top()}<div class="mdhero"><div class="mdbadge${RM?'':' pop'}">${r[2]}</div><h1>${E(r[1])}!</h1>
- <p class="mdbig">⭐ ${G.pts} of ${max} · ${G.solved} cases closed</p>${nb&&best?'<p class="mdbest">🎉 New best!</p>':''}
+ <p class="mdbig mdpl">${PL('rank','⭐ '+G.pts+' of '+max+' points')}${PL('prog',G.solved+' case'+(G.solved===1?'':'s')+' closed')}</p>${nb&&best?'<p class="mdbest">'+PL('rank','🎉 New best!')+'</p>':''}
  <p class="mdtip">Detectives learn the most from mistakes. Every clue you read today makes the right answer stick.</p>
  ${window.TLK?`<div class="mdkit">${TLK.main('New cases','data-md="again"')}${TLK.quiet('Done','data-md="close"')}</div>`:'<div class="mdbtns two"><button type="button" class="mdgo" data-md="again">New cases</button><button type="button" class="mdgo mdalt" data-md="close">Done</button></div>'}</div></div>`; if(!RM) confetti(); focusGo(); }
 function confetti(){ const d=el(); for(let i=0;i<60;i++){ const p=document.createElement('i'); p.className='mdcf'; p.style.left=(Math.random()*100)+'vw'; p.style.background=['#FACC15','#F43F5E','#22C55E','#3B82F6','#A855F7','#FB923C'][i%6]; p.style.animationDelay=(Math.random()*.6)+'s'; p.style.animationDuration=(1.6+Math.random()*1.4)+'s'; d.appendChild(p); setTimeout(()=>p.remove(),3500); } }
-function focusGo(){ try{ const b=el().querySelector('.mdgo,.mdkit .tlk-main'); if(b) b.focus({preventScroll:true}); }catch(e){} }
+function focusGo(){ try{ const b=el().querySelector('.mdgo,#mdx .tlk-main'); if(b) b.focus({preventScroll:true}); }catch(e){} }
 document.addEventListener('click',function(e){ const tile=e.target.closest&&e.target.closest('[data-hp="open"][data-k="mdcard"]'); if(tile&&!window.TL_MD_OFF){ e.preventDefault(); e.stopPropagation(); return open(); }
  const t=e.target.closest&&e.target.closest('[data-md],[data-mdopen]'); if(!t) return;
  if(t.hasAttribute('data-mdopen')){ e.preventDefault(); e.stopPropagation(); return open(); }
@@ -207,11 +180,10 @@ document.addEventListener('click',function(e){ const tile=e.target.closest&&e.ta
 document.addEventListener('keydown',function(e){ const d=document.getElementById('mdx'); if(!d||d.className!=='on') return;
  if(e.key==='Escape'){ e.preventDefault(); return close(); }
  const n=parseInt(e.key,10); if(n>=1&&n<=4&&!G.lock){ const sc=lastScope(); const bs=[...sc.querySelectorAll('.mdb:not([disabled])')]; if(bs[n-1]){ e.preventDefault(); bs[n-1].click(); } }
- else if(e.key==='Enter'){ const g=d.querySelector('.mdgo,.mdkit .tlk-main'); if(g&&document.activeElement!==g){ e.preventDefault(); g.click(); } } },true);
+ else if(e.key==='Enter'){ const g=d.querySelector('.mdgo,#mdx .tlk-main'); if(g&&document.activeElement!==g){ e.preventDefault(); g.click(); } } },true);
 function card(st){ if(window.TL_MD_OFF) return ''; let n=0; try{ n=pool().length; }catch(e){ return ''; } if(n<3) return ''; const best=getBest();
- return `<section class="mdcard"><div class="mdch"><span class="mdci" aria-hidden="true">🕵️</span><div><b>Mistake Detective</b><small>Spot it. Fix it. Prove it. ${ROUND} cases from your lessons.</small></div></div><div class="mdcb"><button type="button" class="mdcbtn" data-mdopen="1">🔍 Start a case</button>${best?`<span class="mdcbest">Best: ⭐ ${best}</span>`:''}</div></section>`; }
-const _find=window.tlFindLevelCard;
-window.tlFindLevelCard=function(st){ let h=''; try{ h=_find?_find(st):''; }catch(e){} try{ h+=card(st); }catch(e){ console.error('Mistake Detective card',e); } return h; };
+ return `<section class="mdcard"><div class="mdch"><span class="mdci" aria-hidden="true">🕵️</span><div><b>Mistake Detective</b><small>Spot it. Fix it. Prove it. ${ROUND} cases from your lessons.</small></div></div><div class="mdcb">${window.TLK?TLK.quiet('Start a case','data-mdopen="1"'):'<button type="button" class="mdcbtn" data-mdopen="1">Start a case</button>'}${best?PL('rank','Best: ⭐ '+best):''}</div></section>`; }
+(window.TL_SUBJECT||Object)(function(st){ let h=''; try{ h+=card(st); }catch(e){ console.error('Mistake Detective card',e); } return h; });
 try{ if(!document.getElementById('tl-md-css')){ const s=document.createElement('style'); s.id='tl-md-css'; s.textContent=`
 .mdcard{margin:14px 0;border-radius:22px;background:#fff;border:2px solid #0F766E;box-shadow:0 10px 28px rgba(15,118,110,.16);overflow:hidden}
 .mdch{display:flex;align-items:center;gap:12px;padding:12px 16px;background:linear-gradient(135deg,#14B8A6,#0EA5E9);color:#fff}.mdch b{font-size:20px}.mdch small{display:block;opacity:.92}
@@ -222,7 +194,8 @@ try{ if(!document.getElementById('tl-md-css')){ const s=document.createElement('
 #mdx .mdtop{display:flex;align-items:center;gap:12px}.mdtitle{flex:1;font-weight:900;letter-spacing:.08em;font-size:clamp(18px,3.2vw,26px);color:#0F766E;text-shadow:0 2px 0 #CCFBF1}
 .mdpts{font-weight:900;font-size:clamp(20px,3.4vw,28px);background:#FACC15;color:#1F2937;border-radius:999px;padding:4px 16px}
 .mdx-close{border:0;background:#fff;box-shadow:0 2px 8px rgba(15,23,42,.12);color:#0F172A;font-size:22px;width:46px;height:46px;border-radius:14px;cursor:pointer}
-.mddots{display:flex;gap:8px;justify-content:center;margin:10px 0 14px}.mddot{width:16px;height:16px;border-radius:50%;background:#CBD5E1}.mddot.done{background:#22C55E}.mddot.cur{background:#F59E0B;box-shadow:0 0 0 4px rgba(245,158,11,.25)}
+.mddots{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:10px 0 14px}.mddot{width:16px;height:16px;border-radius:50%;background:var(--tlk-lock-bg,#E2E8F0);box-shadow:inset 0 0 0 1.5px #CBD5E1}.mddot.done{background:var(--tlk-prog-fg,#075985);box-shadow:none}.mddot.cur{background:var(--tlk-now-bg,#FEF3C7);box-shadow:inset 0 0 0 3px var(--tlk-now-fg,#92400E)}.mdcn{margin-left:6px}
+#mdx .tlk-pill{font-size:16px}#mdx .mdtop .tlk-pill{font-size:18px;padding:6px 12px}.mdpl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.mdpl .tlk-pill{font-size:20px;padding:6px 14px}.mdprompt .tlk-pill{margin-right:8px;vertical-align:middle}#mdx .tlk-main{margin:8px}#mdx .mdsolved .tlk-main,#mdx .mdhero>.tlk-main{min-width:200px}
 .mdhero{text-align:center;padding:10px 0}.mdhero h1{font-size:clamp(30px,6vw,54px);margin:6px 0;line-height:1.1;color:#0F172A}
 .mdglass{font-size:clamp(70px,13vw,120px);display:inline-block;animation:mdsweep 2.6s ease-in-out infinite}
 @keyframes mdsweep{0%,100%{transform:translateX(-30px) rotate(-12deg)}50%{transform:translateX(30px) rotate(12deg)}}
@@ -234,8 +207,8 @@ try{ if(!document.getElementById('tl-md-css')){ const s=document.createElement('
 .mdcase{background:#FFFBEB;color:#1F2937;border-radius:24px;padding:16px;box-shadow:0 14px 36px rgba(15,23,42,.14);position:relative;border:3px solid #FDE68A}
 .mdcase.mdin{animation:mdslide .45s cubic-bezier(.2,.9,.3,1.2)}@keyframes mdslide{from{transform:translateY(40px) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}
 .mdfile{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.mdno{background:#B91C1C;color:#fff;font-weight:900;letter-spacing:.1em;border-radius:8px;padding:4px 12px;font-size:18px}.mdtopic{font-weight:800;color:#78350F;font-size:17px}
-.mdq{position:relative;background:#fff;border:2px dashed #D97706;border-radius:16px;padding:12px 56px 12px 14px}.mdq small,.mdans small,.mdtruth small{display:block;font-weight:800;color:#92400E;font-size:15px;text-transform:uppercase;letter-spacing:.06em}
-.mdqt{font-size:clamp(22px,3.6vw,32px);font-weight:800;line-height:1.25;margin-top:4px}.mdspk{position:absolute;right:8px;top:8px;border:0;background:#FEF3C7;border-radius:12px;width:42px;height:42px;font-size:22px;cursor:pointer}
+.mdq{position:relative;background:#fff;border:2px dashed #D97706;border-radius:16px;padding:12px 64px 12px 14px}.mdq small,.mdans small,.mdtruth small{display:block;font-weight:800;color:#92400E;font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.mdspkw .tlk-tool{position:absolute;right:8px;top:8px}.mdqt{font-size:clamp(22px,3.6vw,32px);font-weight:800;line-height:1.25;margin-top:4px}.mdspk{position:absolute;right:8px;top:8px;border:0;background:#FEF3C7;border-radius:12px;width:42px;height:42px;font-size:22px;cursor:pointer}
 .mdans{display:flex;gap:12px;align-items:center;margin:12px 0;background:#EFF6FF;border-radius:16px;padding:10px 14px}.mdface{font-size:44px}.mdshown{font-size:clamp(22px,3.6vw,32px);font-weight:900;color:#1E3A8A}
 .mdprompt{font-size:clamp(21px,3.4vw,28px);font-weight:900;margin:14px 0 8px;color:#111827}.mdstep{display:inline-block;background:#0F766E;color:#fff;border-radius:10px;padding:2px 10px;font-size:.7em;letter-spacing:.08em;margin-right:8px;vertical-align:middle}
 .mdkit{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px}   /* the end buttons are the kit's (button system step 5): New cases = MAIN, Done = QUIET, words only */

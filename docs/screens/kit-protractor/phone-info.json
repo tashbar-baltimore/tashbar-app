@@ -1,0 +1,217 @@
+{
+ "info": [
+  [
+   "open",
+   true
+  ],
+  [
+   "to measure",
+   "learn 0"
+  ],
+  [
+   "",
+   {
+    "stage": "learn",
+    "typed": "",
+    "ok": false,
+    "msg": "",
+    "ans": {
+     "top": 627,
+     "bottom": 664,
+     "seen": true
+    },
+    "move": null,
+    "check": {
+     "top": 778,
+     "bottom": 830,
+     "seen": false
+    },
+    "footTop": 763,
+    "scrollX": false
+   }
+  ],
+  [
+   "130",
+   "ok"
+  ],
+  [
+   "",
+   {
+    "stage": "learn",
+    "typed": "130",
+    "ok": false,
+    "msg": "",
+    "ans": {
+     "top": 414,
+     "bottom": 451,
+     "seen": true
+    },
+    "move": null,
+    "check": {
+     "top": 778,
+     "bottom": 830,
+     "seen": false
+    },
+    "footTop": 763,
+    "scrollX": false
+   }
+  ],
+  [
+   "check 130",
+   "ok"
+  ],
+  [
+   "",
+   {
+    "stage": "learn",
+    "typed": "",
+    "ok": false,
+    "msg": "Look: that is the other row. Count up from the 0 on the black ray.",
+    "ans": {
+     "top": 451,
+     "bottom": 488,
+     "seen": true
+    },
+    "move": null,
+    "check": {
+     "top": 778,
+     "bottom": 830,
+     "seen": false
+    },
+    "footTop": 763,
+    "scrollX": false
+   }
+  ],
+  [
+   "50",
+   "ok"
+  ],
+  [
+   "check",
+   "ok"
+  ],
+  [
+   "",
+   {
+    "stage": "learn",
+    "typed": "50",
+    "ok": true,
+    "msg": "",
+    "ans": {
+     "top": 184,
+     "bottom": 221,
+     "seen": true
+    },
+    "move": null,
+    "check": null,
+    "footTop": 763,
+    "scrollX": false
+   }
+  ],
+  [
+   "to draw",
+   "your 1"
+  ],
+  [
+   "",
+   {
+    "stage": "your",
+    "ray": 90,
+    "ok": false,
+    "msg": "",
+    "ans": null,
+    "move": {
+     "top": 669,
+     "bottom": 727,
+     "seen": true
+    },
+    "check": {
+     "top": 778,
+     "bottom": 830,
+     "seen": false
+    },
+    "footTop": 763,
+    "scrollX": false
+   }
+  ],
+  [
+   "down to 50",
+   "ok"
+  ],
+  [
+   "check",
+   "ok"
+  ],
+  [
+   "",
+   {
+    "stage": "your",
+    "ray": 50,
+    "ok": false,
+    "msg": "Look: that is the other row. Count up from the 0 on the black ray.",
+    "ans": null,
+    "move": {
+     "top": 657,
+     "bottom": 715,
+     "seen": true
+    },
+    "check": {
+     "top": 778,
+     "bottom": 830,
+     "seen": false
+    },
+    "footTop": 763,
+    "scrollX": false
+   }
+  ],
+  [
+   "up to 130",
+   "ok"
+  ],
+  [
+   "",
+   {
+    "stage": "your",
+    "ray": 130,
+    "ok": false,
+    "msg": "",
+    "ans": null,
+    "move": {
+     "top": 619,
+     "bottom": 677,
+     "seen": true
+    },
+    "check": {
+     "top": 778,
+     "bottom": 830,
+     "seen": false
+    },
+    "footTop": 763,
+    "scrollX": false
+   }
+  ],
+  [
+   "check",
+   "ok"
+  ],
+  [
+   "",
+   {
+    "stage": "your",
+    "ray": 130,
+    "ok": true,
+    "msg": "",
+    "ans": null,
+    "move": {
+     "top": 463,
+     "bottom": 521,
+     "seen": true
+    },
+    "check": null,
+    "footTop": 763,
+    "scrollX": false
+   }
+  ]
+ ],
+ "errs": []
+}

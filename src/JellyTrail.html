@@ -948,7 +948,7 @@ const ID = 'hol-jelly';
 function signedIn() { try { return typeof A !== 'undefined' && A && A.st && A.view !== 'signin'; } catch (e) { return false; } }
 function wear() { try { return (A.st && A.st.store && A.st.store.wear) || {}; } catch (e) { return {}; } }
 /* on while he wears it as his trail; a tap blast he wears separately wins the tap (the store's matching-sets rule) */
-window.tlJellyOn = function () { return window.TL_JELLY_OFF !== true && signedIn() && wear().trail === ID; };
+window.tlJellyOn = function () { return window.TL_JELLY_OFF !== true && !(typeof window.tlFxOff === 'function' && window.tlFxOff()) && signedIn() && wear().trail === ID; };
 window.tlJellyTapOn = function () { return window.tlJellyOn() && !wear().tap; };
 
 /* LIGHT BENDING (the olive oil's way, OilTrail.html): on every page of the boy's home (#gm) a half-size snapshot of the screen is taken
@@ -958,7 +958,8 @@ let h2c = null, snap = null, snapSig = '', snapTimer = 0, snapping = false, last
 ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(t => addEventListener(t, () => { lastInput = performance.now(); }, { capture: true, passive: true }));
 addEventListener('scroll', () => { scrolls++; }, { capture: true, passive: true });
 const gmObs = typeof MutationObserver === 'function' ? new MutationObserver(() => { gmChanges++; }) : null;
-function onHome() { try { const gm = document.getElementById('gm'); return A.view === 'hub' && !!gm && document.body.classList.contains('gm-on') && getComputedStyle(gm).display !== 'none' && !A.overlay; } catch (e) { return false; } }
+/* the new look (body.shk-on) covers #gm with its own home: no snapshot of the hidden old map (Chromebook speed, 2026-11-30) */
+function onHome() { try { const gm = document.getElementById('gm'); return A.view === 'hub' && !!gm && document.body.classList.contains('gm-on') && !document.body.classList.contains('shk-on') && getComputedStyle(gm).display !== 'none' && !A.overlay; } catch (e) { return false; } }
 function loadH2c() {
   if (window.html2canvas) return Promise.resolve(window.html2canvas);
   if (!h2c) h2c = new Promise((ok, no) => { const s = document.createElement('script'); s.src = VENDOR; s.async = true; s.onload = () => window.html2canvas ? ok(window.html2canvas) : no(new Error('no html2canvas')); s.onerror = no; document.head.appendChild(s); });

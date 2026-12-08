@@ -186,8 +186,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-say]'); if
 /* ---------- sound ---------- */
 let AC=null;
 function tone(f=880,d=.22,type='sine',vol=.15){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const o=AC.createOscillator(),g=AC.createGain(); o.type=type;o.frequency.value=f; g.gain.value=vol; o.connect(g);g.connect(AC.destination); o.start(); g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d); o.stop(AC.currentTime+d);}catch(e){}}
-const yay=()=>{tone(660,.12);setTimeout(()=>tone(990,.18),110);};
-const nope=()=>tone(220,.2,'triangle',.1);
+/* the shared sound library first (TLK.sfx); the tones are the fallback while it loads */
+const lib=(n,o)=>{try{return !!(window.TLK&&TLK.sfx&&TLK.sfx(n,o));}catch(e){return false;}};
+const yay=()=>{if(lib('right')) return; tone(660,.12);setTimeout(()=>tone(990,.18),110);};
+const nope=()=>{if(lib('wrong')) return; tone(220,.2,'triangle',.1);};
 
 /* ---------- circuit engine ---------- */
 const COND={wire:1,bulb:1,swClosed:1,led:1,res470:1,res1M:1,coin:1,foil:1,clip:1,nail:1,
@@ -556,7 +558,7 @@ function showMap(){
   html+=`<button class="stop boss ${bossOpen&&!bd?'next':''}" data-lv="boss" ${bossOpen?'':'disabled'}>${bulbNode(bd?'done':bossOpen?'next':'locked')}<div style="min-width:0"><div class="num">Boss</div><h3>${BOSS.name}</h3><p>${BOSS.sub}</p></div><span class="meta">${bd?'<span class="tag done">Won</span>':bossOpen?'<span class="tag next">Start</span>':'<span class="tag">Locked</span>'}</span></button></div>`;
   html+=staffPanel();
   app.innerHTML=html;
-  app.querySelectorAll('.stop').forEach(b=>b.onclick=()=>{const v=b.dataset.lv; v==='boss'?startBoss():startLevel(+v);});
+  app.querySelectorAll('.stop').forEach(b=>b.onclick=()=>{const v=b.dataset.lv; lib('enter'); v==='boss'?startBoss():startLevel(+v);});
   const ua=$('#unlockAll'); if(ua){ua.checked=!!S.unlockAll; ua.onchange=()=>{S.unlockAll=ua.checked;save();showMap();};}
   const rs=$('#resetAll'); if(rs) rs.onclick=()=>{ if(rs.dataset.armed){S={done:{},cash:0,unlockAll:false};save();showMap();} else {rs.dataset.armed=1; rs.textContent='Tap again to erase progress on this device';} };
   window.scrollTo(0,0);
@@ -749,7 +751,7 @@ function renderDone(){
   }
   const n=R.results.filter(Boolean).length, pass=n===3, L=R.L;
   let paid=false;
-  if(pass&&!S.done[L.id]){S.done[L.id]=true;S.cash+=20;paid=true;save();burst();}
+  if(pass&&!S.done[L.id]){S.done[L.id]=true;S.cash+=20;paid=true;save();burst(); setTimeout(()=>lib('unlock'),900);}
   spPost({done:L.id,pass});
   updCash();
   const nextI=R.i+1<LEVELS.length?R.i+1:null;
@@ -785,12 +787,13 @@ const ITEMS={
   const c=Object.assign({},it.c); const isCheck=R.phase==='check';
   const draw=()=>{ const st=evalC(c);
     el.innerHTML=`<div class="say">${sayBtn(it.q)}<p class="q">${it.q}</p></div><div class="art">${circ(c,{edit:it.edit})}</div><p class="hinttap">Tap a dashed box to change that part. Then press Test it.</p><div class="row end"><button class="btn" id="test">Test it</button></div>`;
-    el.querySelectorAll('[data-slot]').forEach(g=>{const f=()=>{const s=g.dataset.slot, list=it.edit[s]; c[s]=list[(list.indexOf(c[s])+1)%list.length]; tone(520,.05,'square',.05); draw(); const n=el.querySelector(`[data-slot="${s}"]`); n&&n.focus();};
+    el.querySelectorAll('[data-slot]').forEach(g=>{const f=()=>{const s=g.dataset.slot, list=it.edit[s]; c[s]=list[(list.indexOf(c[s])+1)%list.length]; lib('snap')||tone(520,.05,'square',.05); draw(); const n=el.querySelector(`[data-slot="${s}"]`); n&&n.focus();};
       g.addEventListener('click',f); g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f();}});});
     $('#test').onclick=()=>{ const s=evalC(c); const hasGap=[c.top,c.right,c.bottom].includes('gap');
       const ok= it.goal==='lit'? s==='lit' : (s==='open'&&!hasGap);
       const why= s==='short'?'That made a short circuit. It gets hot!': s==='burnt'?'The LED popped. It needs a resistor.': s==='dim'?'Too much resistance: the flow is too small to light it.': s==='open'&&it.goal==='lit'?'The loop is still open somewhere.':'';
       if(!ok&&why&&!isCheck){ $('#fb').innerHTML=''; }
+      if(s==='lit') lib('zap');
       const fin=done(ok, why);
       if(!ok&&why&&!isCheck){ $('#fb').insertAdjacentHTML('afterbegin',`<div class="fb info">${why}</div>`); }
       if(fin||isCheck){ el.querySelectorAll('[data-slot]').forEach(g=>{g.style.pointerEvents='none';g.removeAttribute('tabindex');}); $('#test').disabled=true; }
@@ -816,7 +819,7 @@ const ITEMS={
     document.getElementById('gg').style.fill=`color-mix(in srgb, var(--glow) ${Math.round(b*100)}%, var(--glass))`;
     if(b>.7&&!fin) held+=dt; else if(!fin) held=Math.max(0,held-dt*.5);
     $('#gbar').style.width=Math.min(100,held/it.secs*100)+'%'; $('#gtxt').textContent=`Bright time: ${Math.min(held,it.secs).toFixed(1)} of ${it.secs} seconds`;
-    if(held>=it.secs&&!fin){fin=true; btn.disabled=true; done(true,'You made electricity with motion, just like a power plant.');}
+    if(held>=it.secs&&!fin){fin=true; btn.disabled=true; lib('zap'); done(true,'You made electricity with motion, just like a power plant.');}
     GEN=requestAnimationFrame(loop); };
   stopGen(); GEN=requestAnimationFrame(loop);
  },
@@ -824,7 +827,7 @@ const ITEMS={
   const outs={series:{A:0,B:0},parallel:{A:0,B:0}}; const isCheck=R.phase==='check';
   el.innerHTML=`<div class="say">${sayBtn(it.q)}<p class="q">${it.q}</p></div><div class="art two" id="sps"></div><p class="hinttap">Tap a bulb to unscrew it. Tap again to screw it back in.</p><div class="opts">${it.opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div>`;
   const draw=()=>{ $('#sps').innerHTML=spSvg('series',outs.series)+spSvg('parallel',outs.parallel);
-    $('#sps').querySelectorAll('svg').forEach((s,si)=>{const mode=si?'parallel':'series'; s.querySelectorAll('[data-bulb]').forEach(b=>{const f=()=>{outs[mode][b.dataset.bulb]^=1; tone(400,.05,'square',.05); draw();}; b.addEventListener('click',f); b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f();}});});});
+    $('#sps').querySelectorAll('svg').forEach((s,si)=>{const mode=si?'parallel':'series'; s.querySelectorAll('[data-bulb]').forEach(b=>{const f=()=>{outs[mode][b.dataset.bulb]^=1; lib(outs[mode][b.dataset.bulb]?'toggleOn':'toggleOff')||tone(400,.05,'square',.05); draw();}; b.addEventListener('click',f); b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f();}});});});
   };
   draw();
   el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===it.a; b.classList.add(ok?'right':'wrong'); const fin=done(ok,isCheck&&!ok?'The answer: '+it.opts[it.a]+'.':''); if(fin||isCheck) el.querySelectorAll('.opt').forEach(x=>x.disabled=true); if(isCheck&&!ok) el.querySelector(`.opt[data-i="${it.a}"]`).classList.add('right');});
@@ -843,7 +846,7 @@ const ITEMS={
    <div class="row" style="justify-content:center"><span class="dial" role="group" aria-label="Meter dial"><button class="btn alt small keep" data-m="off">Off</button><button class="btn alt small keep" data-m="V">V (volts)</button><button class="btn alt small keep" data-m="beep">Beep</button></span><button class="btn small keep" id="touch">Touch the probes</button></div><div id="mnote"></div>
    <div class="opts">${it.opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div>`;
   const setM=m=>{mode=m; reading=''; el.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===mode)); $('#mnote').innerHTML=''; draw(false);};
-  el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{tone(300,.04,'square',.05);setM(b.dataset.m);});
+  el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{lib('select')||tone(300,.04,'square',.05);setM(b.dataset.m);});
   $('#touch').onclick=()=>{ let note='';
     if(mode==='off'){reading='';note='The meter is off. Turn the dial first.';}
     else if(T.kind==='bat'){ if(mode==='V'){reading=T.v;} else {reading='—'; note='Beep mode is only for parts with no battery in them. Use V for batteries.';} }
@@ -859,7 +862,7 @@ const ITEMS={
    <div class="row" style="justify-content:center"><span class="dial"><button class="btn alt small keep" data-m="off">Off</button><button class="btn alt small keep" data-m="V">V (volts)</button><button class="btn alt small keep" data-m="beep">Beep</button></span></div>
    <div class="opts">${[0,1,2,3].map(i=>`<div class="card" style="padding:12px;gap:8px"><svg viewBox="0 0 200 40" aria-hidden="true"><path d="M20 20 H180" stroke="#2D5BA5" stroke-width="12" stroke-linecap="round"/><path d="M6 20 H20 M180 20 H194" class="w"/></svg><div class="row"><b>Wire ${L[i]}</b><span class="mono" id="r${i}" style="margin-left:auto">—</span></div><button class="btn alt small keep" data-t="${i}">Test wire ${L[i]}</button></div>`).join('')}</div>
    <p class="q" style="margin:0">Which wire is broken?</p><div class="opts">${[0,1,2,3].map(i=>`<button class="opt" data-i="${i}">Wire ${L[i]}</button>`).join('')}</div>`;
-  el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m; el.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b)); tone(300,.04,'square',.05);});
+  el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m; el.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b)); lib('select')||tone(300,.04,'square',.05);});
   el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const i=+b.dataset.t, r=$('#r'+i);
     if(mode!=='beep'){ r.textContent= mode==='V'?'0.00 V':'off'; $('#fb').innerHTML=`<div class="fb info">Set the dial to Beep to check a wire.</div>`; return; }
     $('#fb').innerHTML=''; if(i===it.broken){ r.textContent='OL · no beep'; } else { r.textContent='beep ✓'; tone(2400,.3,'square',.08);} });
@@ -878,7 +881,7 @@ function burst(){
   const cols=['#FFC21A','#B5602A','#2D61D4','#1E8C57'];
   const P=[...Array(90)].map(()=>({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*12,vy:Math.random()*-11-3,s:Math.random()*5+3,c:cols[Math.floor(Math.random()*4)],l:1}));
   let f=0; const step=()=>{ x.clearRect(0,0,cv.width,cv.height); P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.l-=.012; x.globalAlpha=Math.max(0,p.l); x.fillStyle=p.c; x.fillRect(p.x,p.y,p.s,p.s*1.6);}); if(++f<110) requestAnimationFrame(step); else x.clearRect(0,0,cv.width,cv.height); };
-  step(); yay(); setTimeout(()=>tone(1320,.25),260);
+  step(); if(!lib('done')){ yay(); setTimeout(()=>tone(1320,.25),260); }
 }
 
 showMap();

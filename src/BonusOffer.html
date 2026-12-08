@@ -1,0 +1,157 @@
+<script>
+/* BonusOffer.html: BONUS TESTS, the boy's side (HoS DECISION 2026-12-01). The money is set and paid by the server: src/BonusTests.js.
+   HoS: "Just jump right into the lesson, right into a hook, and then right into learning, and then right into earning money ...
+   we can have a bonus pop up. Hey, earn yourself an extra $2, $5, $10 ... to take this test ... You want it or you want to skip it?"
+   WHEN: only after a SUCCESS moment, never before a lesson: a lesson's Done screen (One Bite and the core lessons, A.view 'result' with a
+   good outcome), or, when he left the Done screen before the offer showed, the "Just finished" landing on his home (ShellKit SHK.landed).
+   WHAT: ONE calm card at most per Done screen, never two: "Bonus round! Take a quick Level Check and earn an extra $5." with the kit's
+   question buttons (TLK.ask: main "Take it", quiet "Skip"). The offer, best first (the one about the lesson he just finished wins):
+     - the Level Check of the Math / Reading level he is in now (TL_MAP.lc, 1 = waiting), once he has finished a lesson in that level;
+     - the unit check of a unit whose lessons he has all finished and has never taken (TLCORE.units, his unit results).
+   The amount on the card comes from the server (btMine .amounts), never from this file; a test the server already paid is never offered.
+   Skip: nothing lost; the same offer may come back after a later lesson, at most once a day (remembered per boy per day on this device).
+   Take it: the existing engines: the Level Check (PathfinderCard.html tlLevelCheckTake) or TLCORE.units.check(u). When it ends he sees
+   the bonus the server paid (its reply), his balance goes up the app's normal way (MoneyShow's cash-in), and he is back where he was.
+   NEVER: for a Kindergarten or Grade 1 boy (games only, no pop-ups: K1Only.html), after a quiet or solemn lesson (quiet mode), in a class
+   lock or the timer, or on top of another check. No double slash in this file. */
+(function () {
+  if (window.TLBT) return;
+  var W = window, BT = W.TLBT = { info: null, last: null, open: null, seen: null, landSeen: {} };
+  var OKS = { mastered: 1, replayok: 1, bosswin: 1 }, NAME = { MATH: 'Math', READ: 'Reading' };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function K() { return W.TLK || null; }
+  function tok() { try { return (typeof SRV !== 'undefined' && SRV && SRV.token) || ''; } catch (e) { return ''; } }
+  function st() { try { return (typeof A !== 'undefined' && A && A.st) || null; } catch (e) { return null; } }
+  function sid() { var s = st(); return (s && s.id) || ''; }
+  function money(c) { c = Number(c) || 0; return '$' + (c % 100 ? (c / 100).toFixed(2) : String(c / 100)); }
+  function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; }
+  function mastered(id) { try { var s = st().skills[id]; return !!(s && s.m); } catch (e) { return false; } }
+  function levelOf(id) { var m = /^(MATH|READ)\.[A-Z]+\.L(\d\d)\./.exec(String(id || '')); return m ? { k: m[1], L: Number(m[2]) } : null; }
+  function call(fn) { var a = [].slice.call(arguments, 1); return new Promise(function (ok, no) { try { google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn].apply(null, a); } catch (e) { no(e); } }); }
+  /* K-1: games only, no pop-ups. Quiet mode, a class lock or the timer: no offer. */
+  function young() { try { if (W.K1O && K1O.on && K1O.on()) return true; } catch (e) {} var b = document.body.classList; if (b.contains('k1-home')) return true;
+    var g = st() && st().grade; return g != null && g !== '' && Number(g) <= 1; }
+  function calmNow(id) { var b = document.body.classList; if (b.contains('tl-quiet') || b.contains('tlk-dark') || b.contains('tl-solemn') || b.contains('yc-lock') || b.contains('tm-on')) return true;
+    try { return !!(W.OB && OB.quietId && id && OB.quietId(id)); } catch (e) { return false; } }
+  function busy() { return !!document.querySelector('#bt-pop,#pf-cf,#cun') || !!BT.open; }
+
+  /* his amounts, what is already paid and the server's own offers (btMine); refreshed after every lesson he finishes */
+  BT.load = function () { var t = tok(), who = sid(); if (!t || !who) return Promise.resolve(null);
+    return call('btMine', t).then(function (r) { if (r && r.ok && sid() === who) { r.sid = who; BT.info = r; } return BT.info; }).catch(function () { return BT.info; }); };
+
+  function skipKey(o) { return 'tl-bt-skip:' + sid() + ':' + o.key; }
+  function skipped(o) { return ls(skipKey(o)) === today(); }
+  function unitsLive() { var v = W.CU_LIVE; return v === 'on' || (v === 'test' && /^TEST-/.test(sid())); }
+  /* every offer he has now, best first for the lesson he just finished (lastId). mine = his unit results (TLCORE.units.mine) */
+  BT.offers = function (lastId, mine) {
+    var I = BT.info; if (!I || I.sid !== sid() || !I.on || young()) return [];
+    var paid = {}; (I.paid || []).forEach(function (k) { paid[k] = 1; });
+    var out = [], have = {}, add = function (o) { if (have[o.key] || paid[o.key]) return; have[o.key] = 1; out.push(o); };
+    var map = W.TL_MAP, lc = map && map.sid === sid() && map.lc, ac = I.amounts || {};
+    /* Level Checks: the level he is in now, check waiting, one lesson there finished */
+    if (ac.LEVEL_CHECK > 0) {
+      if (lc) ['MATH', 'READ'].forEach(function (k) { var L = map.subjects && map.subjects[k] && Number(map.subjects[k].level); if (!L || !lc[k] || lc[k][L - 1] !== 1) return;
+        var done = Object.keys((st() && st().skills) || {}).some(function (id) { var l = levelOf(id); return l && l.k === k && l.L === L && mastered(id); });
+        if (done) add({ kind: 'LEVEL_CHECK', k: k, L: L, cents: ac.LEVEL_CHECK, key: 'LEVEL_CHECK:' + k + L }); });
+      (I.offers || []).forEach(function (o) { if (o.kind === 'LEVEL_CHECK' && !(lc && lc[o.subject] && lc[o.subject][o.level - 1] === 2)) add({ kind: 'LEVEL_CHECK', k: o.subject, L: o.level, cents: o.cents, key: 'LEVEL_CHECK:' + o.subject + o.level }); });
+    }
+    /* unit checks: every lesson finished, never taken */
+    var U = W.TLCORE && TLCORE.units;
+    if (ac.UNIT_CHECK > 0 && U && U.byId && unitsLive() && mine) {
+      var known = (lc && lc.known) || [];
+      var took = function (id) { var r = mine[id]; return !!(r && (r.passed || r.tries > 0)); };
+      (U.list || []).forEach(function (u) { if (took(u.id) || !(Number(u.grade) >= 2)) return; var sh = (mine[u.id] && mine[u.id].shown) || [];
+        if (u.skills.every(function (id) { return mastered(id) || sh.indexOf(id) >= 0 || known.indexOf(id) >= 0; })) add({ kind: 'UNIT_CHECK', unit: u.id, title: u.title, cents: ac.UNIT_CHECK, key: 'UNIT_CHECK:' + u.id }); });
+      (I.offers || []).forEach(function (o) { if (o.kind === 'UNIT_CHECK' && U.byId[o.unit] && !took(o.unit)) add({ kind: 'UNIT_CHECK', unit: o.unit, title: U.byId[o.unit].title, cents: o.cents, key: 'UNIT_CHECK:' + o.unit }); });
+    }
+    var l = levelOf(lastId), rel = function (o) { return o.kind === 'LEVEL_CHECK' ? (l && l.k === o.k && l.L === o.L ? 0 : 1) : (U && U.byId[o.unit] && U.byId[o.unit].skills.indexOf(lastId) >= 0 ? 0 : 1); };
+    return out.map(function (o, i) { return [rel(o), o.kind === 'LEVEL_CHECK' ? 0 : 1, i, o]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; }).map(function (x) { return x[3]; });
+  };
+  BT.pick = function (lastId, mine) { var o = BT.offers(lastId, mine).filter(function (x) { return !skipped(x); }); return o[0] || null; };
+
+  /* ---------- the card ---------- */
+  function css() { if (document.getElementById('bt-css')) return; var s = document.createElement('style'); s.id = 'bt-css'; s.textContent =
+    '#bt-pop{position:fixed;inset:0;z-index:2147483640;display:grid;place-items:center;padding:16px;background:rgba(20,18,50,.45);overflow-y:auto;font:600 18px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1E1B4B}' +
+    '#bt-pop .bt-card{position:relative;width:min(460px,100%);box-sizing:border-box;background:var(--tlk-white,#fff);border-radius:24px;padding:22px 20px 18px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.25)}' +
+    '#bt-pop .tlk-ask{display:grid;gap:12px;justify-items:center}#bt-pop .tlk-actions{display:grid;gap:10px;width:100%}#bt-pop .tlk-actions .tlk{width:100%}' +
+    '#bt-pop .bt-note{margin:10px 0 0;font-size:15px;font-weight:600;color:#5d6779}#bt-pop .bt-tags{margin:0 0 6px}#bt-pop .bt-tags .tlk-pill{margin:2px}#bt-pop h2{font-size:26px}' +
+    '#bt-pop .bt-big{font-size:52px;line-height:1}#bt-pop .bt-end{display:grid;gap:10px;justify-items:center}#bt-pop .bt-end p{margin:0}#bt-pop .bt-end .tlk{width:100%}' +
+    '@media (max-width:480px){#bt-pop .bt-card{padding:18px 14px 14px}#bt-pop h2{font-size:23px}}';
+    (document.head || document.documentElement).appendChild(s); }
+  function box(html) { close(); css(); var o = document.createElement('div'); o.id = 'bt-pop'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Bonus round');
+    o.innerHTML = '<div class="bt-card">' + html + '</div>'; document.documentElement.appendChild(o);
+    var f = o.querySelector('.tlk-main'); if (f) try { f.focus({ preventScroll: true }); } catch (e) {} return o; }
+  function close() { var o = document.getElementById('bt-pop'); if (o) o.remove(); }
+  function what(o) { return o.kind === 'LEVEL_CHECK' ? 'a quick Level Check' : 'a quick unit check'; }
+  function tag(o) { var k = K(); return o.kind === 'LEVEL_CHECK' ? k.pill('subj', NAME[o.k] + ' · Level ' + o.L) : k.pill('subj', o.title || o.unit); }
+  BT.show = function (o) {
+    var k = K(); if (!k || !o) return false; BT.open = o;
+    try { if (k.sfx) k.sfx('open'); } catch (e) {}
+    var el = box('<div class="bt-tags">' + tag(o) + '</div>' + k.ask({ icon: '🎁', title: 'Bonus round!', text: 'Take ' + what(o) + ' and earn an extra ' + money(o.cents) + '.', yes: 'Take it', no: 'Skip', yesAttrs: 'data-bt="take"', noAttrs: 'data-bt="skip"' }) +
+      '<p class="bt-note">Any score earns it. It is for taking it.</p>');
+    el.addEventListener('click', function (e) { var t = e.target.closest('[data-bt]'); if (!t) return; var a = t.getAttribute('data-bt');
+      if (a === 'skip') { ls(skipKey(o), today()); BT.open = null; close(); }
+      else if (a === 'take') take(o); });
+    return true;
+  };
+  function end(o, r) {
+    var k = K(); BT.open = null; close(); if (!r || !k) { BT.load(); return; }
+    var c = Number(r.bonus) || 0;
+    if (r.balance != null && st() && Number(r.balance) >= 0) st().balance = Number(r.balance);   /* the server's balance: MoneyShow cashes it in the normal way */
+    var line = o.kind === 'LEVEL_CHECK' ? (r.of ? r.right + ' of ' + r.of + ' right. ' : '') + ((r.known && r.known.length) ? 'You skip ' + r.known.length + ' skill' + (r.known.length > 1 ? 's' : '') + ' you already know.' : 'Now you know where you stand.')
+      : (r.right != null ? r.right + ' of ' + r.total + ' right. ' : '') + (r.passed ? 'Unit cleared!' : 'Good work taking it.');
+    var el = box('<div class="bt-end"><div class="bt-big" aria-hidden="true">' + (c ? '🎁' : '✓') + '</div><h2 style="margin:0">' + (c ? 'Bonus earned!' : 'Check saved') + '</h2>' +
+      (c ? '<div>' + k.pill('money', '+ $' + (c / 100).toFixed(2)) + '</div>' : '') + '<p>' + esc(line) + '</p>' + k.main('Next', 'data-bt="ok"') + '</div>');
+    try { if (c && k.sfx) k.sfx('money'); } catch (e) {}
+    el.addEventListener('click', function (e) { if (e.target.closest('[data-bt="ok"]')) close(); });
+    BT.load();
+  }
+  function take(o) {
+    BT.open = o; close();
+    if (o.kind === 'LEVEL_CHECK') {
+      if (typeof W.tlLevelCheckTake !== 'function') { BT.open = null; return; }
+      return W.tlLevelCheckTake(o.k, o.L, function (r) { end(o, r && !r.already ? r : null); });
+    }
+    var U = W.TLCORE && TLCORE.units; if (!U || !U.check) { BT.open = null; return; }
+    var saved = null, got = function (e) { var d = e && e.detail; if (d && d.unit === o.unit && d.kind === 'check') saved = d.r || {}; };
+    W.addEventListener('tl-cu-saved', got);
+    U.check(o.unit).then(function (res) {
+      if (!res || !res.done) { W.removeEventListener('tl-cu-saved', got); BT.open = null; BT.load(); return; }   /* closed before the end: nothing saved, nothing lost */
+      var t0 = Date.now();
+      (function wait() { if (!saved && Date.now() - t0 < 12000) return setTimeout(wait, 250); W.removeEventListener('tl-cu-saved', got);
+        var row = (saved && saved.row) || {}; end(o, { bonus: saved ? saved.bonus : 0, balance: saved ? saved.balance : null, right: row.right, total: row.total, passed: res.passed }); })();
+    }).catch(function () { W.removeEventListener('tl-cu-saved', got); BT.open = null; });
+  }
+
+  /* ---------- when: a lesson's Done screen, or the "Just finished" landing if the Done screen went by first ---------- */
+  function decide(lastId, where) {
+    var who = sid(), U = W.TLCORE && TLCORE.units;
+    return Promise.all([BT.load(), U && U.mine && unitsLive() ? U.mine().catch(function () { return null; }) : Promise.resolve(null)]).then(function (x) {
+      if (sid() !== who || busy() || young() || calmNow(lastId) || !where()) return null;
+      var o = BT.pick(lastId, x[1] || null); if (o) BT.show(o); return o; });
+  }
+  BT.decide = decide;
+  function tick() {
+    try {
+      if (typeof A === 'undefined' || !A || !A.st || !tok()) return;
+      var r = A.res;
+      if (A.view === 'result' && r && r !== BT.seen && OKS[r.outcome]) {
+        BT.seen = r; var id = r.id || r.skill || ''; BT.last = { id: id, at: Date.now(), shown: false };
+        if (young() || calmNow(id)) { BT.last.shown = true; return; }
+        var last = BT.last;
+        setTimeout(function () { if (BT.last !== last) return; decide(id, function () { return A.view === 'result' && A.res === r; }).then(function (o) { if (o) last.shown = true; }); }, 1200);
+        return;
+      }
+      var L = W.SHK && SHK.landed;
+      if (A.view === 'hub' && L && L.id && BT.last && BT.last.id === L.id && !BT.last.shown && !BT.landSeen[L.id] && !busy() && Date.now() - BT.last.at < 600000) {
+        BT.landSeen[L.id] = 1; BT.last.shown = true; decide(L.id, function () { return A.view === 'hub' && !A.overlay; });
+      }
+    } catch (e) {}
+  }
+  setInterval(tick, 500);
+  /* his amounts load once he is signed in (no trip on the way to a lesson) */
+  var tried = {};   /* one try per boy, again after 5 minutes if it did not come back */
+  (function warm() { try { var s = sid(); if (tok() && s && (!BT.info || BT.info.sid !== s) && !young() && !(Date.now() - (tried[s] || 0) < 300000)) { tried[s] = Date.now(); BT.load(); } } catch (e) {} setTimeout(warm, 4000); })();
+})();
+</script>
