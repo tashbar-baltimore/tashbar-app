@@ -73,3 +73,4 @@ OPEN
 RUN
 - node -e 'console.log(require("./tests/lib/gamestars.js").server())'   (the game's server checks)
 - node tools/stars-runs.js <OSIS Tanach folder>   (after any bank change: copy its output into RUNS in tests/lib/gamestars.js; the Tanach text is never stored here; the Open Scriptures Hebrew Bible wlc/ folder works)
+- 2026-12-08 review 24 sent (pictures rv35: 142 scenes, 50-61 fps, no page errors) after the review 23 fixes.
