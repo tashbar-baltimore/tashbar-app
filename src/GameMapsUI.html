@@ -95,13 +95,13 @@
         var bench = S.box(1.6, 0.16, 0.5, 'wood', 1); bench.position.set(0.2, 0.75, 2.6); g.add(bench); }
       return g;
     }
-    Object.keys(VALLEY).forEach(function (k) { var g = building(k), p = wpos(VALLEY[k]); g.position.set(p[0], 0, p[1]); g.userData.v = k; sc.add(g); spotObj[k] = g; picks.push(g); });
+    Object.keys(VALLEY).forEach(function (k) { var g = building(k), p = wpos(VALLEY[k]); g.position.set(p[0], 0, p[1]); g.scale.setScalar(1.35); g.userData.v = k; sc.add(g); spotObj[k] = g; picks.push(g); });
     /* the key map (A3): four fields of colour and sign on the same valley floor, shown in place of the valley's buildings */
     var keyObj = {};
     (function () {
       var park = new T.Group(); var pf = S.mesh(new T.BoxGeometry(7, 0.3, 7), 'meadow', 2, 2); pf.position.y = 0.15; park.add(pf);
       [[-2, -2], [2, -1.5], [-1.5, 2.2], [2.2, 2]].forEach(function (p) { S.model('game-pine-2').then(function (o) { if (!o) return; o.scale.setScalar(1.3); o.position.set(p[0], 0.3, p[1]); park.add(o); }); });
-      var rd = new T.Group(); var rm = S.mesh(new T.BoxGeometry(3.4, 0.16, 26), 'slate', 1, 6); rm.position.y = 0.08; rd.add(rm);
+      var rd = new T.Group(); var rm = S.mesh(new T.BoxGeometry(3.4, 0.16, 26), 'slate', 1, 6); rm.material = rm.material.clone(); rm.material.color = new T.Color('#3a3a3a'); rm.position.y = 0.08; rd.add(rm);
       for (var i = -5; i <= 5; i++) { var dash = S.box(0.26, 0.04, 1.2, 'plaster', 1); dash.position.set(0, 0.18, i * 2.4); rd.add(dash); }
       var lake = new T.Group(); var lw = S.mesh(new T.CylinderGeometry(4, 4, 0.12, 40), 'water', 2, 2, { noShadow: true }); lw.position.y = 0.06; lake.add(lw);
       var lr = S.mesh(new T.TorusGeometry(4.05, 0.22, 8, 40), 'sand', 4, 1); lr.rotation.x = Math.PI / 2; lr.position.y = 0.1; lake.add(lr);
@@ -119,7 +119,7 @@
     });
     /* the lit rings: a glowing brass ring round each lit place, its name on a plate above (not for the key map: there the key is the skill) */
     function ringFor(k, obj, label) {
-      var rg = new T.Group(), t = S.mesh(new T.TorusGeometry(4.6, 0.28, 10, 48), 'brass', 6, 1); t.material.emissive = new T.Color('#ffb347'); t.material.emissiveIntensity = 0.55; t.rotation.x = Math.PI / 2; t.position.y = 0.3; rg.add(t);
+      var rg = new T.Group(), t = S.mesh(new T.TorusGeometry(5.6, 0.3, 10, 48), 'brass', 6, 1); t.material.emissive = new T.Color('#ffb347'); t.material.emissiveIntensity = 0.55; t.rotation.x = Math.PI / 2; t.position.y = 0.3; rg.add(t);
       if (label) { var pl = S.plate(label, { w: 8.4, h: 2.6, tex: 'plaster' }); pl.rotation.x = -1.0; pl.position.set(0, 2.2, 6.2); rg.add(pl); plates[k] = pl; }
       rg.position.copy(obj.position); rg.visible = false; rg.userData.v = k; rg.userData.ring = t; sc.add(rg); rings[k] = rg; picks.push(rg); return rg;
     }
