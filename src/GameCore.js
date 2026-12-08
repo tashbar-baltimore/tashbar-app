@@ -16,7 +16,7 @@
        gap map.
    Calls (boys; staff may look): gcMine(token, sid, game), gcStart(token, sid, game) -> a single-use round id, gcSave(token, sid, game, round). Kindergarten and Grade 1 boys: { ok:false, why:'k1' }. */
 var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
-var GC = { TAB: 'MS_Games', H: ['sid', 'game', 'json', 'updated'], CAP_CENTS: 2500, FAST_MS: 400, MIN_Q: 12, ACC: 0.9, MAX_ANS: 40, KEEP_DAYS: 21, ROUND_ACC: 0.8, OPEN: 5, MISS: 8, MIN_GAP_MS: 650 };
+var GC = { TAB: 'MS_Games', H: ['sid', 'game', 'json', 'updated'], CAP_CENTS: 2500, FAST_MS: 400, MIN_Q: 12, ACC: 0.9, MAX_ANS: 40, KEEP_DAYS: 21, ROUND_ACC: 0.8, REVIEW_GAP: 7, OPEN: 5, MISS: 8, MIN_GAP_MS: 650 };
 
 function gcDay_() { return moneyDay_(); }   /* tests replace this with the day of their made-up clock */
 function gcNow_() { return Date.now(); }    /* and this with their made-up clock in ms */
@@ -58,7 +58,7 @@ function gcRight_(G, lvId, d) {   /* the one right answer, or null when d is not
   return a == null ? null : String(a);
 }
 /* the same number: "0.75" and ".75", "-3" and "−3" (the page uses the same rule); anything else must match exactly */
-function gcSame_(g, right) { g = String(g == null ? '' : g).replace(/\u2212/g, '-').trim(); right = String(right); if (g === right) return true;
+function gcSame_(g, right) { g = String(g == null ? '' : g).replace(/\u2212/g, '-').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').trim(); right = String(right).replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"'); if (g === right) return true;   /* curly and straight quotes and apostrophes are the same (G-E4) */
   var num = /^-?(\d+\.?\d*|\.\d+)$/; if (!num.test(g) || !num.test(right)) return false; return Math.abs(Number(g) - Number(right)) < 1e-9; }
 function gcDone_(s) { return s === 'mastered' || s === 'placed' || s === 'built'; }   /* built = one strong day: the next level opens; mastered needs a second day */
 function gcCur_(G, st) { for (var i = 0; i < G.levels.length; i++) { var x = st.lv[G.levels[i].id]; if (!x || !gcDone_(x.s)) return G.levels[i].id; } return ''; }
@@ -256,12 +256,29 @@ function gcSave(token, sid, game, round) {
 /* ---------- Independent Study (src/ClassesBucket.js): his game line for today ----------
    { t:'game', k:'GAME', name, skill:'GAME.<id>', lesson, done } ; done = he played one round of it today; null for a K-1 boy and when every
    level is mastered or placed (a built level still waiting for its second day keeps the line). ClassMode.html opens TLGAME for skill ids that start with GAME. */
+/* THE GAMES ON THE SKILL LADDER (master prompt 1.5, section 1c): for each ladder rung (skill id), the game levels that practise it,
+   in the game's order: { skill: [{ g: game id, name, m: true when the game can master the rung, lv: [level names] }] }. Staff only, read-only, no money. */
+function gcLadder(token) { sgStaff_(token); return gcLadder_(); }
+function gcLadder_() {
+  var o = {};
+  Object.keys(GC_GAMES).forEach(function (k) { var G = GC_GAMES[k], M = G.masters || {};
+    (G.levels || []).forEach(function (l) { if (!l.skill) return; var a = o[l.skill] = o[l.skill] || [], e = null;
+      a.forEach(function (x) { if (x.g === k) e = x; });
+      if (!e) { e = { g: k, name: String(G.name || k), m: Object.prototype.hasOwnProperty.call(M, l.skill), lv: [] }; a.push(e); }
+      e.lv.push(String(l.name || l.id)); }); });
+  return o;
+}
 function gcBucketLine_(sid, game, day) {
   var G = GC_GAMES[String(game || '')]; if (!G) return null; G.id = String(game);
   if (gcYoung_(sid)) return null;
   var st = gcState_(sid, G.id), cur = gcCur_(G, st);
   if (!cur) G.levels.some(function (l) { var x = st.lv[l.id]; if (x && x.s === 'built') { cur = l.id; return true; } return false; });   /* every bridge built, one still waits for its second day */
-  if (!cur) return null;
-  var lv = G.levels[gcIdx_(G, cur)], d = st.days[day || gcDay_()] || {};
+  day = day || gcDay_(); var d = st.days[day] || {};
+  if (!cur) {   /* THE GAME IS THE REVIEW (master prompt 1.4): every level done, so he comes back for one round when he has played none in GC.REVIEW_GAP days */
+    var from = moneyShift_(day, -GC.REVIEW_GAP), recent = Object.keys(st.days).some(function (k) { var x = st.days[k] || {}; return k < day && k > from && (x.r || 0) >= 1; });
+    if (recent || !G.levels.length) return null;
+    return { t: 'game', k: 'GAME', name: G.name, subj: G.subj || '', skill: 'GAME.' + G.id, review: true, lesson: G.name + ': a short review round', done: (d.r || 0) >= 1 };
+  }
+  var lv = G.levels[gcIdx_(G, cur)];
   return { t: 'game', k: 'GAME', name: G.name, subj: G.subj || '', skill: 'GAME.' + G.id, lesson: G.name + ': ' + (st.placed ? lv.name : 'find your bridge'), done: (d.r || 0) >= 1 };
 }

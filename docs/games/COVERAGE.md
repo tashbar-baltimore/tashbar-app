@@ -26,11 +26,12 @@ The Word Tower (G-E1W) is live too; no other game is registered in `GC_GAMES` ye
 | Door | Sky Bridges | Every future game | Notes |
 |---|---|---|---|
 | Today's list | LIVE (#1272) | automatic | A MATH/READ/LANG line whose next step is in a game's `masters` IS the game (`src/DailyPlan.js:79`). Other subjects (KODESH, KNOW) need the same when they get games. |
+| Staff skill ladder | LIVE: each game level shows on its rung ("Practise: The Sky Bridges (Times 3, Times 4, Times 6)") | automatic | `gcLadder` (src/GameCore.js) from each level's `skill`; drawn in `src/StaffHub.html` `glLine`. |
 | Game Pavilion | LIVE (#1274) | automatic | Every `TLGAME.list()` game is a tile (`src/ShCity.html`). |
-| Lesson Done screen | LIVE for MATH.OPS L03-L06, grade 2+ | automatic | The core offers "Practice game: <name>" on the Done screen of any lesson a game `covers` (`src/GameCoreUI.html`, `TLGAME.gameFor`). |
+| Lesson Done screen | LIVE for MATH.OPS L03-L06, grade 2+ | automatic | The core offers "Practice game: <name>" on the Done screen of any lesson a game `covers` (`src/GameCoreUI.html`, `TLGAME.gameFor`). It opens straight into a round on that lesson's rung (the level he works on, else one he finished; `TLGAME.rungLevel`, master prompt 1.5). |
 | Independent Study, standard list | LIVE: the autopilot list includes `sky` (`src/ClassesBucket.js:274`) | automatic | The boy's card names the game's subject ("Math game", `src/ClassMode.html:307`, #1280). |
 | Teacher assigns | LIVE (#1280): Change his list has a Games row | automatic | Every game on the core (`ycGamesFor_`, `src/ClassesBucket.js`) with its subject; the boy gets the game itself. |
-| Review (Daily Mix, Quick review) | LIVE: a skill a game masters is kept strong inside the game | automatic | The Daily Mix (`src/Review.html`), Quick review and the review inside lessons (`src/MasteryReview.html`) and the Quick review line's count (`ycReviewDue_`) leave out every skill in a game's `skills` / `masters` (`TLGAME.practises`). The game's item picker brings mastered levels back. |
+| Review (Daily Mix, Quick review) | LIVE: a skill a game masters is kept strong inside the game | automatic | The Daily Mix (`src/Review.html`), Quick review and the review inside lessons (`src/MasteryReview.html`) and the Quick review line's count (`ycReviewDue_`) leave out every skill in a game's `skills` / `masters` (`TLGAME.practises`). The game's item picker brings mastered levels back; once every level is done, the game comes back on his Independent Study list for one short review round when he has played none in 7 days (`gcBucketLine_`, `GC.REVIEW_GAP`). |
 
 ## 3. Old practice for covered skills (moves to the staff shelf, never deleted)
 
@@ -64,7 +65,7 @@ Torah Games (outside games, pays and saves nothing), the K-1 games path (already
 
 1. (done in #1280) Teacher's list editor offers games; the card names the game's subject.
 2. (done) The Done-screen door is in the game core for every game (`covers`).
-3. (done) Review leaves game skills to the game.
+3. (done) Review leaves game skills to the game; a boy who finished every level gets a review round every 7 days.
 4. The staff shelf, then the old practice for MATH.OPS facts moves there (with a test that no boy is offered it).
 
 ## 6. The ladder inventory (master prompt 1.5, section 1c)
