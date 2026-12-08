@@ -16,7 +16,7 @@ const ONLY = (process.env.ONLY || '').split(',').filter(Boolean);   /* ONLY=C1,E
 const FIRSTS = ONLY.length ? ONLY.filter(id => /^[A-L][0-9]$/.test(id)) : ['A1', 'B1', 'C1', 'D1', 'E1', 'F1', 'G1', 'H1', 'I1', 'J1', 'K1', 'L1'];   /* ONLY may name any level, e.g. G3 */
 /* in the page: a fake server for the game (gcMine / gcPreview / gcStart / gcSave), every run open */
 function setup(o) {
-  const V0 = o.v, preview = o.p; window.TL_LOOK_KEEP3D = !o.slow;   /* headless 3D is drawn in software (slow): keep 3D for the pictures, except in the slow Chromebook run */
+  const V0 = o.v, preview = o.p; o.flat = o.flat || o.FLAT; window.TL_LOOK_KEEP3D = !o.slow; window.TL_LOOK_FLAT = !!o.flat;   /* headless 3D is drawn in software (slow): keep 3D for the pictures, except in the slow Chromebook run */
   const V = JSON.parse(JSON.stringify(V0)); if (preview) { V.levels.forEach(l => { l.state = 'open'; }); V.placed = true; V.preview = true; }
   else { V.placed = true; V.levels[0].state = 'placed'; V.cur = V.levels[1].id; }
   const chain = (okf, nof) => new Proxy({}, { get(_, k) { if (k === 'withSuccessHandler') return f => chain(f, nof); if (k === 'withFailureHandler') return f => chain(okf, f); if (k === 'withUserObject') return () => chain(okf, nof);
@@ -40,13 +40,13 @@ function setup(o) {
     const open = async (preview) => { await pg.evaluate(() => { try { TLGAME.close(); } catch (e) {} }); await pg.waitForTimeout(150); await pg.evaluate(p => TLGAME.open('snow', p ? { from: 'look', preview: 'staff' } : { from: 'look' }), preview); };
     /* 1. the story (a boy's first visit), then his map */
     if (!ONLY.length || ONLY.includes('map')) {
-    await pg.evaluate(setup, { v: V0, p: false });
+    await pg.evaluate(setup, { FLAT: !!process.env.FLAT, v: V0, p: false });
     await pg.evaluate(V0 => { const V = JSON.parse(JSON.stringify(V0)); V.placed = false; const run = window.google.script.run; window.google.script.run = new Proxy({}, { get(_, k) { const f = run[k]; if (k === 'withSuccessHandler') return okf => ({ withFailureHandler: () => ({ gcMine: () => setTimeout(() => okf(V), 20) }) }); return f; } }); TLGAME.open('snow', { from: 'look' }); window.google.script.run = run; }, V0);
     await pg.waitForSelector('#tlg [data-tlg="go"]'); await shot('01-story');
-    await pg.evaluate(setup, { v: V0, p: false }); await open(false); await pg.waitForSelector('#tlg [data-tlg="play"]'); await shot('02-map');
+    await pg.evaluate(setup, { FLAT: !!process.env.FLAT, v: V0, p: false }); await open(false); await pg.waitForSelector('#tlg [data-tlg="play"]'); await shot('02-map');
     }
     /* 2. the first run of every slope: the gate card (12 scenes) */
-    await pg.evaluate(setup, { v: V0, p: true });
+    await pg.evaluate(setup, { FLAT: !!process.env.FLAT, v: V0, p: true });
     for (const id of FIRSTS) {
       await open(true); await pg.waitForSelector('#tlg [data-tlg="old"]');
       await pg.evaluate(id => document.querySelector('#tlg [data-tlg="old"][data-lv="' + id + '"]').click(), id); await ready(); await pg.waitForTimeout(2600); await shot('10-slope-' + id);
@@ -55,20 +55,20 @@ function setup(o) {
     }
     if (!ONLY.length || ONLY.includes('slow')) {   /* ONLY=slow: the full run, race run, calm and slow Chromebook too */
     /* 3. a full run: 20 right gates to the end card, timing the game's own time between gates */
-    await pg.evaluate(setup, { v: V0, p: false }); await open(false); await pg.waitForSelector('#tlg [data-tlg="play"]'); await pg.click('#tlg [data-tlg="play"]');
+    await pg.evaluate(setup, { FLAT: !!process.env.FLAT, v: V0, p: false }); await open(false); await pg.waitForSelector('#tlg [data-tlg="play"]'); await pg.click('#tlg [data-tlg="play"]');
     const gaps = []; let n = 0;
     while (n++ < 40) { try { await ready(); } catch (e) { break; } const t = Date.now(); await pick(true); gaps.push(Date.now() - t); if (n === 10) await shot('20-run-middle'); await pg.waitForTimeout(nm === 'cb' ? 900 : 60); }
     await pg.waitForFunction(() => TLGAME.state() && TLGAME.state().screen === 'end', null, { timeout: 8000 }).catch(() => {}); await shot('21-end');
     /* 4. the race run (chapter test) */
-    await pg.evaluate(setup, { v: V0, p: true }); await open(true); await pg.waitForSelector('#tlg [data-tlg="boss"]').catch(() => {});
+    await pg.evaluate(setup, { FLAT: !!process.env.FLAT, v: V0, p: true }); await open(true); await pg.waitForSelector('#tlg [data-tlg="boss"]').catch(() => {});
     if (await pg.$('#tlg [data-tlg="boss"]')) { await pg.click('#tlg [data-tlg="boss"]'); await ready().catch(() => {}); await shot('30-race'); }
     /* 5. at 1366: calm version and a slow Chromebook */
     if (nm === 'cb') {
-      await pg.evaluate(() => { try { TLGAME.close(); } catch (e) {} document.body.classList.add('tl-reduce'); }); await pg.evaluate(setup, { v: V0, p: false }); await open(false);
+      await pg.evaluate(() => { try { TLGAME.close(); } catch (e) {} document.body.classList.add('tl-reduce'); }); await pg.evaluate(setup, { FLAT: !!process.env.FLAT, v: V0, p: false }); await open(false);
       await pg.waitForSelector('#tlg [data-tlg="play"]'); await pg.click('#tlg [data-tlg="play"]'); await ready(); await shot('40-calm');
       await pg.evaluate(() => { TLGAME.close(); document.body.classList.remove('tl-reduce'); });
       const cdp = await pg.context().newCDPSession(pg); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
-      await pg.evaluate(setup, { v: V0, p: false, slow: true }); await open(false); await pg.waitForSelector('#tlg [data-tlg="play"]'); await pg.click('#tlg [data-tlg="play"]'); await ready();
+      await pg.evaluate(setup, { FLAT: !!process.env.FLAT, v: V0, p: false, slow: true }); await open(false); await pg.waitForSelector('#tlg [data-tlg="play"]'); await pg.click('#tlg [data-tlg="play"]'); await ready();
       await pg.waitForTimeout(7000); lines.push('slow Chromebook: ' + (await pg.evaluate(() => document.querySelectorAll('#tlg canvas').length && !document.querySelector('#tlg canvas').getContext('2d') ? '3D' : 'went to the flat slope')));
       const fps = await pg.evaluate(() => new Promise(res => { let f = 0; const t0 = performance.now(); (function k() { f++; if (performance.now() - t0 < 3000) requestAnimationFrame(k); else res(Math.round(f / 3)); })(); }));
       await shot('41-slow'); lines.push('slow Chromebook (CPU 4x): ' + fps + ' frames a second');

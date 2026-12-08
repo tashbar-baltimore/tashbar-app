@@ -180,12 +180,17 @@
   function frame(ts) {
     if (!V || !X) return; V.t = ts / 1000; var w = V.w, h = V.h, g, night = V.ch === 'c8';
     g = X.createLinearGradient(0, 0, 0, h * 0.45); g.addColorStop(0, night ? '#1c2740' : '#8fc3ea'); g.addColorStop(1, night ? '#4a5a80' : '#e6f2fb'); X.fillStyle = g; X.fillRect(0, 0, w, h);
-    X.fillStyle = night ? '#55627e' : '#c9d8e6'; X.beginPath(); X.moveTo(0, h * 0.42); for (var i = 0; i <= 8; i++) X.lineTo(w * i / 8, h * (0.3 + 0.08 * ((i * 37) % 5) / 4)); X.lineTo(w, h * 0.45); X.closePath(); X.fill();
+    for (var m = 0; m < 7; m++) { var mx = w * (m + 0.5) / 6.5 - w * 0.04, mh = h * (0.16 + 0.07 * ((m * 37) % 5) / 4), mw = w * 0.13 + mh * 0.6, base = h * 0.43;   /* peaks: rock below, snow on top */
+      X.fillStyle = night ? '#4a5878' : '#9fb3c8'; X.beginPath(); X.moveTo(mx - mw, base); X.lineTo(mx, base - mh); X.lineTo(mx + mw, base); X.closePath(); X.fill();
+      X.fillStyle = night ? '#c9d3e8' : '#ffffff'; X.beginPath(); X.moveTo(mx - mw * 0.42, base - mh * 0.58); X.lineTo(mx, base - mh); X.lineTo(mx + mw * 0.42, base - mh * 0.58); X.lineTo(mx + mw * 0.2, base - mh * 0.64); X.lineTo(mx, base - mh * 0.55); X.lineTo(mx - mw * 0.2, base - mh * 0.66); X.closePath(); X.fill(); }
     V.pat = V.pat || snowPat(); X.fillStyle = V.pat || '#eef4fa'; X.save(); X.beginPath(); X.rect(0, h * 0.42, w, h); X.clip(); X.translate(0, V.reduce ? 0 : (V.t * 40) % 256); X.fillRect(0, h * 0.42 - 256, w, h + 256); X.restore();   /* only the texture scrolls; the horizon stays put */
     var off = V.reduce ? 0 : (V.t * 60) % 80;
     for (var k = 0; k < 10; k++) { var y = h * 0.45 + ((k * 80 + off) % (h * 0.6)), sc = (y - h * 0.4) / (h * 0.6); [0.08, 0.92].forEach(function (fx) { var x = fx < 0.5 ? w * (0.08 - sc * 0.05) : w * (0.92 + sc * 0.05); pine2d(x, y, sc); }); }
     for (var n = 0; n < (V.poles || 0) && n < 8; n++) { var q = n / 8, py = h * (0.98 - q * 0.36), k = 1 - q * 0.8, px = w * 0.5 + ((n % 2) ? 1 : -1) * w * 0.07 * k;   /* his poles behind him, smaller with distance, below the gates */
       X.fillStyle = 'rgba(40,60,90,.25)'; X.fillRect(px - 1, py - 1, 14 * k, 3 * k); X.fillStyle = '#3a6fd8'; X.fillRect(px, py - 30 * k, 3 * k, 30 * k); X.fillStyle = '#d84a3a'; X.fillRect(px + 3 * k, py - 30 * k, 11 * k, 7 * k); }
+    if (!V.skier) { V.skier = new Image(); V.skier.src = '/pics/snow-skier-back.webp'; }   /* the same skier as the 3D slope, from behind */
+    if (V.skier.complete && V.skier.naturalWidth && !V.sled) { var sh = Math.min(h * 0.22, 190), sw = sh * V.skier.naturalWidth / V.skier.naturalHeight, sx = (w / h > 1.2 ? w * 0.36 : w * 0.5), fy = h * (w / h > 1.2 ? 0.97 : 0.76), sy = fy - (V.reduce ? 0 : Math.abs(Math.sin(V.t * 4.5)) * 2);   /* phone: above the tiles */
+      X.fillStyle = 'rgba(30,42,70,.18)'; X.beginPath(); X.ellipse(sx, fy, sw * 0.45, sh * 0.05, 0, 0, Math.PI * 2); X.fill(); X.drawImage(V.skier, sx - sw / 2, sy - sh, sw, sh); }
     if (V.gate && V.gate.words.length) {   /* the gates, with their words, coming up the flat slope */
       var gw = V.gate.words, wide = w / h > 1.2, e = V.reduce ? 1 : Math.min(1, (V.t - V.gate.t) / 1.2), gy = h * (0.42 + 0.14 * e), sz = Math.round(Math.min(46, h * 0.06) * (0.5 + 0.5 * e));
       X.font = '800 ' + sz + 'px Inter, system-ui, sans-serif'; var room = w * (wide ? 0.15 : 0.3) - 12, most = Math.max.apply(null, gw.map(function (q) { return X.measureText(q).width; }));
@@ -214,7 +219,7 @@
   var MOOD = { c5: 'gold', c8: 'night', c9: 'dusk', c11: 'gold' };
   function moodOf(ch) { return MOOD[ch] || 'day'; }
   function make3d() {
-    if (!V || V.flat || !window.TLStage) return flat2d();
+    if (!V || V.flat || !window.TLStage || window.TL_LOOK_FLAT) return flat2d();   /* TL_LOOK_FLAT: the look harness can ask for the flat slope */
     var my = V.gen = (V.gen || 0) + 1, mood = moodOf(V.ch);
     TLStage.make(V.el, { mood: mood, reduce: V.reduce, onSlow: function () { V.flat = true; drop3d(); flat2d(); } }).then(function (st) {
       if (!V || my !== V.gen) { if (st) st.destroy(); return; }
