@@ -123,6 +123,9 @@ transition:transform .16s ease,box-shadow .16s ease}
 .shelf-note{text-align:center;margin:23px 0 0;font:600 .82rem/1.4 system-ui,sans-serif;color:#ffebd0}
 @media(max-width:680px){.shelf{--slot-gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px var(--slot-gap);padding:14px 12px 2px}.shelf::after{display:none}.shelf section{position:relative}.shelf section:nth-child(odd)::after{pointer-events:none;position:absolute;content:'';height:12px;bottom:-10px;left:0;width:calc(200% + var(--slot-gap));background:linear-gradient(#edb87c,#94502b 20%,#64351e 60%,#4e2616);border-bottom:1px solid #331c12;border-radius:1px;box-shadow:0 4px 5px #220e0bba}.spine{min-height:195px;padding:15px 7px}.library-welcome{margin-bottom:18px}}
 @media(max-width:380px){.shelf{border-width:2px 7px 0;--slot-gap:8px;gap:9px var(--slot-gap);padding-inline:7px}.shelf::after{left:-8px;right:-8px}.spine>strong{font-size:1.13rem}.spine .spine-action{font-size:.72rem}.spine-emblem{width:30px;height:30px}}
+.story figure{position:relative;container-type:inline-size;margin:1.1em auto;max-width:100%}.story figure img{width:100%;height:auto;border-radius:8px;box-shadow:0 3px 14px #1b120a55}
+.story figure .set-patch{position:absolute;transform:translate(-50%,-50%);background:#0a0a0c;border-radius:1.5cqw;box-shadow:0 0 1.4cqw 1cqw #0a0a0c}
+.story figure .set-letter{position:absolute;transform:translate(-50%,-50%);line-height:1;font-family:'Noto Serif Hebrew','Times New Roman',serif;font-weight:700;color:#f0c75a;text-shadow:0 0 .6cqw #8a6410,0 0 2cqw #f6d77a99}
 .skip{position:absolute;left:5px;top:-100px;padding:10px;background:var(--paper);z-index:1}.skip:focus{top:5px}
 @media(max-width:360px){.wrap,main{padding-inline:14px}.cover{width:105px}}
 `;
@@ -148,33 +151,82 @@ function build(src, dest) {
   }
   return total;
 }
+/* PICTURES (HoS 2026-12-09: the pictures go live with the books). Each chapter's "## Pictures" list names its
+   pictures; a line's id is its `ca-...` tag, else the order that holds it (art/orders/*.json "line"), else
+   ca-bN-chC-K. A picture shows only once its file is in the checkout: art/web/<id>.jpg (small web copy,
+   tools/layout/web_pics.py there), else art/pics/<id>.png|jpg|webp. The first picture opens the chapter; a
+   "Last page" picture goes on the chapter's last page; the rest are spread over its pages. Letters that the
+   picture rules keep out of the art are set on top, as in the printed book (tools/layout/pictures.json). */
+function pictureKit(src){
+  const orderIds={}, od=path.join(src,'art','orders');
+  if(fs.existsSync(od))for(const f of fs.readdirSync(od).filter(f=>f.endsWith('.json'))){
+    try{for(const p of JSON.parse(fs.readFileSync(path.join(od,f),'utf8')).pictures||[])if(p.line&&p.file)orderIds[p.line]=p.file;}catch(e){}
+  }
+  let set={};try{set=JSON.parse(fs.readFileSync(path.join(src,'tools','layout','pictures.json'),'utf8'));}catch(e){}
+  function file(id){
+    const w=path.join(src,'art','web',id+'.jpg');if(fs.existsSync(w))return w;
+    for(const ext of ['png','jpg','jpeg','webp']){const f=path.join(src,'art','pics',id+'.'+ext);if(fs.existsSync(f))return f;}
+    return null;
+  }
+  function list(book,chapter,section){
+    return (section||'').split('\n').map(l=>/^\d+\.\s+(.*)$/.exec(l.trim())).filter(Boolean).map((x,i)=>{
+      const t=x[1], id=(/`(ca-[a-z0-9-]+)`/.exec(t)||[])[1]||orderIds['b'+book+'-ch'+chapter+'-'+(i+1)]||('ca-b'+book+'-ch'+chapter+'-'+(i+1));
+      const alt=t.replace(/\s*\((?:Ordered|Order)[^)]*\)\.?/gi,'').replace(/`[^`]*`/g,'').replace(/^(?:Two-page spread|Full page|Last page|Opener|Half page)[^:]*:\s*/i,'').trim();
+      return {id,alt,last:/^last page/i.test(t),file:file(id)};
+    }).filter(p=>p.file);
+  }
+  function html(p,dir){
+    const ext=path.extname(p.file), name=p.id+ext;
+    fs.mkdirSync(path.join(dir,'pics'),{recursive:true});fs.copyFileSync(p.file,path.join(dir,'pics',name));
+    const s=set[p.id]||{};
+    const patch=s.patch?'<span class="set-patch" aria-hidden="true" style="left:'+s.letter_x+'%;top:'+s.letter_y+'%;width:'+s.patch+'cqw;height:'+s.patch+'cqw"></span>':'';
+    const letter=s.letter?'<span class="set-letter" lang="he" aria-hidden="true" style="left:'+(s.letter_x??50)+'%;top:'+(s.letter_y??50)+'%;font-size:'+(s.letter_size??30)+'cqw">'+esc(s.letter)+'</span>':'';
+    return '<figure>'+'<img src="pics/'+esc(name)+'" alt="'+esc(p.alt)+'" loading="lazy">'+patch+letter+'</figure>';
+  }
+  return {list,html};
+}
 function buildBook(src, dest, b) {
+  const kit=pictureKit(src);
   const chapters = Array.from({length:40},(_,i)=>{
     const n=i+1, file='ch'+String(n).padStart(2,'0'), md=fs.readFileSync(path.join(src,'books','book-'+b.num,file+'.md'),'utf8');
     const a=/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/.exec(md);
     if(!a)throw Error('No chapter metadata: book-'+b.num+'/'+file);
     const title=/^title:[ \t]*(.+)$/m.exec(a[1]), number=/^chapter:\s*(\d+)\s*$/m.exec(a[1]);
     if(!title||!number||Number(number[1])!==n)throw Error('Incorrect chapter metadata: book-'+b.num+'/'+file);
-    const student=a[2].split(/^##\s+Pictures\s*$/mi)[0];
+    const parts=a[2].split(/^##\s+Pictures\s*$/mi), student=parts[0];
     const section=student.search(/^##\s+(?:Kivi|Code corner)/mi);
     const story=section<0?student:student.slice(0,section), extras=section<0?'':student.slice(section);
     if(story.trim().split(/\s+/).length<300)throw Error('Incomplete chapter: book-'+b.num+'/'+file);
-    return {n,file,title:title[1].trim().replace(/^["']|["']$/g,''), story,extras};
+    return {n,file,title:title[1].trim().replace(/^["']|["']$/g,''), story,extras,pics:kit.list(b.num,n,parts[1])};
   });
   fs.mkdirSync(dest,{recursive:true});
-  const cover=path.join(src,'art','pics','ca-b'+b.num+'-cover.png');
-  if(fs.existsSync(cover))fs.copyFileSync(cover,path.join(dest,'cover.png'));
-  const coverImg=fs.existsSync(cover)?'<img class="cover" src="cover.png" alt="'+esc(b.title)+' cover" width="190" height="285">':'';
+  const cover=[path.join(src,'art','web','ca-b'+b.num+'-cover.jpg'),path.join(src,'art','pics','ca-b'+b.num+'-cover.png')].find(f=>fs.existsSync(f))||'';
+  const coverName='cover'+path.extname(cover);if(cover)fs.copyFileSync(cover,path.join(dest,coverName));
+  const coverImg=cover?'<img class="cover" src="'+coverName+'" alt="'+esc(b.title)+' cover" width="190" height="285">':'';
   const list=chapters.map(c=>'<li><a href="'+c.file+'.html">'+esc(c.title)+'</a></li>').join('');
   fs.writeFileSync(path.join(dest,'index.html'),page(b.title,false,coverImg+'<p class="kicker">Code Aleph · Book '+b.num+'</p><h1>'+esc(b.title)+'</h1><p>'+esc(b.blurb)+'</p><div class="actions"><a class="button" href="ch01.html">Start reading</a></div><h2>All 40 chapters</h2><ol class="list">'+list+'</ol>'));
-  const leaves = chapters.flatMap(c=>splitStory(c.story).map((body,i,all)=>({c,body,i,len:all.length,file:c.file+(i?'-p'+(i+1):'')+'.html'})));
+  const leaves = chapters.flatMap(c=>splitStory(c.story).map((body,i,all)=>({c,body,i,len:all.length,file:c.file+(i?'-p'+(i+1):'')+'.html',pics:[]})));
+  for(const c of chapters){
+    const mine=leaves.filter(l=>l.c===c), last=c.pics.filter(p=>p.last), mid=c.pics.filter(p=>!p.last);
+    if(mid.length)mine[0].pics.push(mid.shift());
+    mid.forEach((p,k)=>mine[Math.min(mine.length-1,Math.round(mine.length*(k+1)/(mid.length+1)))].pics.push(p));
+    for(const p of last)mine[mine.length-1].pics.push(p);
+  }
   for(const [i,l] of leaves.entries()){
     const {c}=l, prev=leaves[i-1], next=leaves[i+1];
     const extras=l.i===l.len-1&&c.extras?'<details><summary>Keeper Notebook and Code Corner</summary>'+studentMarkdown(c.extras)+'</details>':'';
-    const body=leafHeader('Chapter '+c.n+' of '+chapters.length, i+1,leaves.length)+'<h1>'+esc(c.title)+'</h1><article class="story">'+studentMarkdown(l.body)+'</article>'+extras+turns(prev?.file,next?.file,'./');
+    const body=leafHeader('Chapter '+c.n+' of '+chapters.length, i+1,leaves.length)+'<h1>'+esc(c.title)+'</h1><article class="story">'+storyWithPictures(l,dest,kit)+'</article>'+extras+turns(prev?.file,next?.file,'./');
     fs.writeFileSync(path.join(dest,l.file),page(c.title,true,body,'leaf'));
   }
   return chapters.length;
+}
+/* An opening picture goes first on the page; any other picture goes before the page's last paragraph. */
+function storyWithPictures(l,dest,kit){
+  if(!l.pics.length)return studentMarkdown(l.body);
+  const paras=l.body.trim().split(/\r?\n[ \t]*\r?\n/);
+  const opener=l.i===0&&!l.pics[0].last?l.pics[0]:null, rest=opener?l.pics.slice(1):l.pics;
+  const head=paras.length>1&&rest.length?paras.slice(0,-1).join('\n\n'):l.body, tail=paras.length>1&&rest.length?paras[paras.length-1]:'';
+  return (opener?kit.html(opener,dest):'')+studentMarkdown(head)+rest.map(p=>kit.html(p,dest)).join('')+(tail?studentMarkdown(tail):'');
 }
 /* Keep paragraph pauses and riddle lines. A short page is intentional on a
    Chromebook; it scrolls as necessary at larger zoom, never hides words. */
