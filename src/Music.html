@@ -14,9 +14,8 @@ function muLoadSfx(){ const c=muCtx(); if(!c) return; Object.keys(MU_SFX).forEac
 function muFx(k,vol,rate){ try{ if(!SND.on) return false; const c=muCtx(), b=MU.sfx[k]; if(!c||!b) return false; const s=c.createBufferSource(), g=c.createGain(); s.buffer=b; if(rate) s.playbackRate.value=rate; g.gain.value=(vol==null?.8:vol)*muSfxVol(); s.connect(g); g.connect(c.destination); s.start(); return true; }catch(e){ return false; } }
 function muSfxVol(){ const m=muPrefs(); return .35+.65*(m.vol==null?.6:m.vol); }
 function muPrefs(){ const st=A.st; if(!st) return {mood:'off',vol:.6}; st.music=st.music||{mood:'off',vol:.6}; if(st.music.mood==='niggun') st.music.mood='off'; if(st.music.mood==='club') st.music.mood='mix'; st.music.mood=muFour(st.music.mood); return st.music; }
-/* FOUR MOODS (HoS 2026-12-02: "insane simplicity"): Calm (focus), Happy (mix), Energy (power: the high-energy beats and the lively orchestra), Quiet (off).
-   A boy who saved one of the old 14 styles keeps the nearest of the four. */
-function muFour(m){ return m==='off'||m==='focus'||m==='mix'||m==='power'?m:['edm','trance','techno','dnb','energy'].indexOf(m)>=0?'power':m?'mix':'off'; }
+/* Keep saved choices, including Jewish Music. Old styles still map to their closest mood. */
+function muFour(m){ return m==='off'||m==='focus'||m==='mix'||m==='power'||m==='jewish'?m:['edm','trance','techno','dnb','energy'].indexOf(m)>=0?'power':m?'mix':'off'; }
 /* real sound effects in place of the synth beeps (synth stays as a fallback until the files decode).
    HoS 2026-12-01 ("use the library sounds for right and wrong ... everything means everything"): the shared sound library (TLK.sfx, src/UiKit.html) plays first;
    these five recordings play only when the library has not loaded yet. */
@@ -44,7 +43,8 @@ const MU_MOODS=[
  ['arcade','🕹️','Arcade','Beeps, bleeps and beats'],
  ['game','🎮','Game tunes','Fun and bouncy'],
  ['energy','🎻','Energy','Lively orchestra'],
- ['focus','🎹','Focus','Calm and steady']
+ ['focus','🎹','Focus','Calm and steady'],
+ ['jewish','🎻','Jewish Music','Jewish tunes without words']
 ];
 const MU_HAPPY=['happy','parade','swing','sunny','hero','arcade','game','energy'];
 const MU_CHEER=['happy','parade','swing','sunny','hero','arcade','game'];   /* Happy (four moods, 2026-12-02): the cheerful songs only; the beats and the lively orchestra are Energy */
@@ -150,7 +150,12 @@ function muClubPlayer(t){ const P=muClubPlan(t), A2={_v:0,onended:null}; let c=n
  A2.duration=P.steps*P.spb/4; return A2; }
 MU_MOODS.splice(1,0,...MU_CLUB_MOODS); MU_HAPPY.push(...MU_CLUB_GENRES); MU_MOODS[0][3]='Everything, shuffled: happy, EDM, trance, techno'; MU_MOODS.push(['power','⚡','Energy','Big beats, fast and strong']);
 function muIcon(mood){ const r=MU_MOODS.find(x=>x[0]===mood); return r?r[1]:'🎵'; }
-function muTracks(mood){ const all=((MU.info&&MU.info.tracks)||[]).concat(MU_CLUB); return mood==='mix'?all.filter(t=>MU_CHEER.indexOf(t.mood)>=0):mood==='power'?all.filter(t=>MU_CLUB_GENRES.indexOf(t.mood)>=0||t.mood==='energy'):mood==='club'?all.filter(t=>MU_CLUB_GENRES.indexOf(t.mood)>=0):all.filter(t=>t.mood===mood); }
+/* These recordings are hosted with the app, not streamed from an outside site. See art/CATALOG.md. */
+const MU_JEWISH=[
+ {id:'jewish-hava-nagila-v1',mood:'jewish',title:'Hava Nagila',by:'Madéquis',file:'/sounds/jewish-hava-nagila.ogg'},
+ {id:'jewish-back-to-zion-v1',mood:'jewish',title:'Back to Zion',by:'Victor Military Band',file:'/sounds/jewish-back-to-zion.ogg'}
+];
+function muTracks(mood){ if(mood==='jewish') return MU_JEWISH.slice(); const all=((MU.info&&MU.info.tracks)||[]).concat(MU_CLUB); return mood==='mix'?all.filter(t=>MU_CHEER.indexOf(t.mood)>=0):mood==='power'?all.filter(t=>MU_CLUB_GENRES.indexOf(t.mood)>=0||t.mood==='energy'):mood==='club'?all.filter(t=>MU_CLUB_GENRES.indexOf(t.mood)>=0):all.filter(t=>t.mood===mood); }
 function muNextTrack(mood){ const list=muTracks(mood); if(!list.length) return null; MU.q=MU.q||{};
  let q=(MU.q[mood]||[]).filter(id=>list.some(t=>t.id===id));
  if(!q.length){ q=list.map(t=>t.id); for(let i=q.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [q[i],q[j]]=[q[j],q[i]]; } if(q.length>1&&MU.track&&q[0]===MU.track.id) q.push(q.shift()); }
@@ -159,6 +164,7 @@ function muCacheGet(id){ try{ if(!window.caches) return Promise.resolve(null); r
 function muCachePut(id,blob){ try{ if(window.caches) caches.open(MU.cacheName).then(c=>c.put('/m/'+id,new Response(blob,{headers:{'Content-Type':'audio/ogg'}}))).catch(()=>{}); }catch(e){} }
 function muFetch(t){ if(MU.buf[t.id]) return Promise.resolve(MU.buf[t.id]);
  return muCacheGet(t.id).then(hit=>{ if(hit){ MU.buf[t.id]=URL.createObjectURL(hit); return MU.buf[t.id]; }
+  if(t.file) return fetch(t.file).then(r=>{ if(!r.ok||!/^audio\//.test(r.headers.get('Content-Type')||'')) throw new Error('Music file unavailable'); return r.blob(); }).then(blob=>{ muCachePut(t.id,blob); MU.buf[t.id]=URL.createObjectURL(blob); return MU.buf[t.id]; });
   const parts=[]; const get=k=>run('msMusicPart',SRV.token,t.id,k).then(r=>{ const bin=atob(r.data||''), u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i); parts.push(u); return r.done?null:get(k+1); });
   return get(0).then(()=>{ const blob=new Blob(parts,{type:'audio/ogg'}); muCachePut(t.id,blob); MU.buf[t.id]=URL.createObjectURL(blob); return MU.buf[t.id]; }); }); }
 function muTarget(){ const m=muPrefs(); let off=false; try{ off=typeof SND!=='undefined'&&SND.on===false; }catch(e){} return off?0:(m.vol==null?.6:m.vol)*MU.place*.7*(MU.duck?.18:1); }   /* HoS 2026-11-20: the speaker (Sound off) mutes the music too; the music keeps its place */
@@ -174,10 +180,10 @@ function muPause(){ const a=MU.audio; if(!a||MU.paused) return; MU.paused=true; 
 function muResume(){ const a=MU.audio; if(!a){ MU.paused=false; return muPlay(false); } if(!MU.paused) return; MU.paused=false; clearInterval(MU.fadeT); a.volume=0;
  let p=null; try{ p=a.play(); }catch(e){} Promise.resolve(p).then(()=>muFade(muTarget(),500)).catch(()=>{}); muUI(); }
 function muPlay(next){ const m=muPrefs(); if(!SRV.token||!A.st||m.mood==='off'||(MU.info&&MU.info.off)) return muStop();
-  if(!muTracks(m.mood).length) return;
+  if((m.mood==='jewish'&&!MU.info)||!muTracks(m.mood).length) return;
  if(MU.audio&&MU.track&&!next&&MU.track.pick===m.mood) return MU.paused?undefined:muFade(muTarget(),500);
  const t0=muNextTrack(m.mood); if(!t0) return; const t=Object.assign({},t0,{pick:m.mood}); MU.loading=true; MU.paused=false; muUI();
- (t.synth?Promise.resolve(''):muFetch(t)).then(url=>{ MU.loading=false; if(muPrefs().mood!==t.pick) return; if(MU.audio) MU.audio.pause(); const a=t.synth?muClubPlayer(t):new Audio(url); a.volume=0; a.onended=()=>{ if(MU.audio===a) muPlay(true); }; MU.audio=a; MU.track=t; a.play().then(()=>muFade(muTarget(),1200)).catch(()=>{}); muUI(); muToast(t); })
+ (t.synth?Promise.resolve(''):muFetch(t)).then(url=>{ MU.loading=false; if(!SRV.token||!A.st||muPrefs().mood!==t.pick||(MU.info&&MU.info.off)||(t.file&&!MU.info)) return; if(MU.audio) MU.audio.pause(); const a=t.synth?muClubPlayer(t):new Audio(url); a.volume=0; a.onended=()=>{ if(MU.audio===a) muPlay(true); }; MU.audio=a; MU.track=t; a.play().then(()=>muFade(muTarget(),1200)).catch(()=>{}); muUI(); muToast(t); })
   .catch(e=>{ MU.loading=false; console.error('Music',e); muUI(); toast('The music didn’t load. Check the Wi-Fi.'); }); }
 function muLoadInfo(){ if(MU.info||!SRV.token) return Promise.resolve(MU.info); return run('msMusicInfo',SRV.token).then(i=>{ MU.info=i; return i; }).catch(()=>null); }
 function muPlace(){ try{ if(window.tlQuiet&&window.tlQuiet()) return 0; }catch(e){} if(A.view==='play'&&A.play){ const it=A.play.items[A.play.i]; return A.play.c==='READ'||(it&&(it.p||it.t==='write'))?.25:.45; } return 1; }

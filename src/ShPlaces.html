@@ -89,15 +89,37 @@ function css(){ if(document.getElementById('shp-css')) return; const s=document.
 @keyframes shp-breathe{from{opacity:.5;transform:scale(.96)}to{opacity:1;transform:scale(1.04)}}
 @keyframes shp-tw{0%,100%{opacity:.4}50%{opacity:1}}
 /* the Music Pavilion */
-.shp-vol{display:flex;align-items:center;gap:10px;font-size:22px;margin:12px 0}.shp-vol input{flex:1;accent-color:#D97706;height:32px}
-.shp-eq{display:inline-flex;gap:3px;align-items:flex-end;height:22px}.shp-eq i{width:5px;background:#D97706;border-radius:2px;height:40%;animation:shp-eq 1s ease-in-out infinite alternate}.shp-eq i:nth-child(2){animation-delay:-.3s}.shp-eq i:nth-child(3){animation-delay:-.6s}
-@keyframes shp-eq{from{height:25%}to{height:100%}}
+/* The Music Pavilion is a picture first. One small, readable control strip rests on its lower edge. */
+#shk-music{display:flex;flex-direction:column}
+#shk-music>.shk-body{margin:auto auto 0;width:min(100%,510px);padding:10px 8px max(12px,env(safe-area-inset-bottom,0px))}
+.shp-mu-dock{min-width:0;padding:9px 12px 7px;border:1px solid #fff8e9;border-radius:22px;background:rgba(255,250,239,.94);color:#231b42;box-shadow:0 8px 26px #281c4a45}
+.shp-mu-choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;text-align:center}
+.shp-mu-choice{display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:750;font-size:clamp(10px,3vw,12px);line-height:1.15}
+#shk-music .shp-mu-choice .tlk-tool[aria-pressed="true"]{outline:2px solid #975415;outline-offset:1px}
+#shk-music .shp-mu-choice .tlk-tool:focus-visible{outline:3px solid #6537ab;outline-offset:3px}
+.shp-mu-choice .tlk-tool[aria-pressed="true"]+span{color:#86450f;text-decoration:underline;text-underline-offset:2px}
+.shp-mu-dock .tlk-tool:disabled{opacity:.42;cursor:default}
+.shp-mu-line{display:flex;align-items:center;gap:10px;margin-top:7px;padding-top:4px;border-top:1px solid #c8a97866;min-width:0}
+.shp-mu-line #shp-munow{min-width:0;flex:1 1 auto;font-size:13px;line-height:1.2;overflow-wrap:anywhere}
+.shp-mu-line #shp-munow small{display:block;font-size:11px}
+.shp-mu-line .shp-vol{display:flex;align-items:center;gap:3px;font-size:15px}
+.shp-mu-line .shp-vol input{width:clamp(54px,17vw,92px);min-width:0;accent-color:#94541b;height:30px;margin:0}
+.shp-mu-notice{font-size:13px;margin:0 0 7px;font-weight:750;text-align:center}
+.shp-mu-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Portrait crops toward the instruments instead of the empty center of the floor. */
+@media(max-aspect-ratio:1/1){#shk-music .shk-pic{transform:translate(-19%,-50%)}}
+@media(max-height:460px) and (min-width:600px){
+ #shk-music>.shk-body{width:min(100%,650px)}
+ .shp-mu-dock{display:grid;grid-template-columns:minmax(270px,1.2fr) minmax(210px,1fr);align-items:center;gap:10px 14px}
+ .shp-mu-notice{grid-column:1/-1;margin:0}
+ .shp-mu-line{margin:0;padding:0 0 0 10px;border-top:0;border-left:1px solid #c8a97866}
+}
 /* the Message Tower */
 .shp-form label{display:block;font-weight:900;font-size:18px;margin:12px 0 6px}
 .shp-form select,.shp-form textarea{width:100%;box-sizing:border-box;border:2px solid #C7D2FE;border-radius:14px;padding:12px;font:inherit;font-size:18px;background:#fff;color:#111827}
 .shp-form textarea{min-height:150px;resize:vertical}.shp-n{font-size:16px;opacity:.7;text-align:right;margin-top:4px}
 @media (max-width:600px){.shp-track{grid-template-columns:1fr}.shp-track>div{display:flex;gap:10px;align-items:center;text-align:left}.shp-track span{font-size:24px}.shp-tiles4{grid-template-columns:1fr 1fr;gap:10px}.shp-ways{grid-template-columns:1fr}.shp-grid{grid-template-columns:1fr 1fr}.shp-books{grid-template-columns:1fr 1fr}.shp-wallet .tlk-box b{font-size:24px}.shp-cloud{transform:scale(.8)}}
-@media (prefers-reduced-motion:reduce){.shp-cloud,.shp-ring,.shp-stars i,.shp-eq i{animation:none!important}}`; document.head.appendChild(s); }
+@media (prefers-reduced-motion:reduce){.shp-cloud,.shp-ring,.shp-stars i{animation:none!important}}`; document.head.appendChild(s); }
 
 /* ======================= THE CANTEEN COURT (city; door canteen) ======================= */
 const CN={info:null,infoAt:0,infoBusy:false,menu:null,cash:null,pf:1,story:[],order:null,recent:[],panel:'buy',step:'shop',tray:{},cid:null,busy:false,msg:'',last:null,lastStatus:null,poll:0,tip:0,cls:false};
@@ -392,27 +414,37 @@ S.place({id:'olamhaba',name:'Olam Haba',world:'c',icon:'ycw-ic-calm',scene:'ycw-
 /* ======================= THE MUSIC PAVILION (city; door music) =======================
    The panel only. The music player itself (sound effects, songs, fades, Next, school off switch) is the engine in src/Music.html
    (window.TashbarMusic, muPlay, muPrefs, muTracks); this page uses it and asks the server for the song list (msMusicInfo). Songs come in
-   parts from msMusicPart (the engine asks while a song loads). Music can always be turned off ("No music"). */
+   parts from msMusicPart or from local audio files (the engine asks while a song loads). Music can always be turned off ("No music"). */
 const MU_=()=>(window.TashbarMusic&&TashbarMusic.state)||null;
 const mu=()=>typeof muPlay==='function'&&typeof muPrefs==='function'&&!!MU_();
 function muInfo(){ const M=MU_(); if(!mu()||M.info) return Promise.resolve(); return S.call('msMusicInfo').then(i=>{ M.info=i||{tracks:[]}; }).catch(()=>{}); }
 /* the kinds of music the engine plays (the same keys as MU_MOODS in src/Music.html, which is private to that file) */
-/* FOUR MOODS (HoS 2026-12-02: "insane simplicity"): Calm, Happy, Energy, and Quiet (the off tile). Keys are the engine's (src/Music.html muFour). */
-const MOODS=[['focus','🌙','Calm','Soft and steady, for thinking'],['mix','😄','Happy','Bouncy and cheerful'],['power','⚡','Energy','Big beats, fast and strong']];
+/* These are the student-facing choices; Quiet is the off tile. Keys match src/Music.html. */
+const MOODS=[['focus','🌙','Calm','Soft and steady, for thinking'],['mix','😄','Happy','Bouncy and cheerful'],['power','⚡','Energy','Big beats, fast and strong'],['jewish','🎻','Jewish Music','Jewish tunes without words']];
 function muMoods(){ return MOODS; }
 function muCount(k){ try{ return muTracks(k).length; }catch(e){ return 0; } }
-function muNow(){ if(!mu()) return ''; const MU=MU_(); if(MU.loading) return card(`<div class="shp-row"><span class="shp-eq" aria-hidden="true"><i></i><i></i><i></i></span><b>Getting the music ready…</b></div>`);
- if(!MU.track) return ''; return card(`<div class="shp-row" style="justify-content:space-between"><div class="shp-row">${MU.paused?'':'<span class="shp-eq" aria-hidden="true"><i></i><i></i><i></i></span>'}<div><small>Now playing</small><br><b>${E(MU.track.title)}</b><br><small>${E(MU.track.by||'')}</small></div></div>${K().quiet('Next song','data-shp="mu-next"')}</div>`); }
-function muBody(){ if(!mu()) return card('<p>Music is not ready on this computer. Try again later.</p>');
- const MU=MU_(), m=muPrefs(), off=MU.info&&MU.info.off, wait=!MU.info;
- const tile=(k,ic,name,sub,dis)=>`<button type="button" class="tlk tlk-tile" data-shp="mu-mood" data-m="${E(k)}" aria-pressed="${m.mood===k}"${dis?' disabled':''}><span class="shp-em" aria-hidden="true">${ic}</span><b>${E(name)}</b><small>${E(sub)}</small>${m.mood===k?K().pill('now',k==='off'?'On now':'Playing'):''}</button>`;
- return (off?card(`<p>${K().pill('lock','Your teacher turned music off for the school right now.')} Sound effects still work.</p>`):'')
-  +card(`<p>${wait?'Getting the songs ready…':'Pick your music.'}</p><div class="shp-grid">${muMoods().map(r=>{ const n=muCount(r[0]); return tile(r[0],r[1],r[2],r[3],off||wait||!n); }).join('')}${tile('off','🤫','Quiet','No music. Game sounds stay on.',false)}</div>`)
-  +card(`<label class="shp-vol"><span aria-hidden="true">🔈</span><input type="range" min="0" max="100" value="${Math.round((m.vol==null?.6:m.vol)*100)}" aria-label="Volume" data-shp="mu-vol"><span aria-hidden="true">🔊</span></label><p class="shp-sm">🎧 Please use headphones, so the music is just for you.</p>`)
-  +`<div id="shp-munow">${muNow()}</div>`; }
-function muDraw(){ if(isOpen('music')) S.body('music',muBody()); }
-/* the engine says when a song starts or stops (muUI); the Now playing box follows it */
-try{ if(typeof window.muUI==='function'&&!window.muUI.__shp){ const _u=window.muUI; window.muUI=function(){ const r=_u.apply(this,arguments); try{ const n=document.getElementById('shp-munow'); if(n&&isOpen('music')) n.innerHTML=muNow(); }catch(e){} return r; }; window.muUI.__shp=true; } }catch(e){}
+function muNow(){ if(!mu()) return ''; const M=MU_();
+ if(M.loading) return 'Loading music…';
+ if(!M.track) return '🎧 Use headphones';
+ return `<small>${M.paused?'Paused':'Now playing'}</small><b>${E(M.track.title)}</b><small>${E(M.track.by||'')}</small>`; }
+function muNextOff(){ const M=MU_(); return !M||!M.track||M.loading||!!(M.info&&M.info.off); }
+function muBody(){ if(!mu()) return '<div class="shp-mu-dock">Music is not ready on this computer. Try again later.</div>';
+ const M=MU_(), m=muPrefs(), off=!!(M.info&&M.info.off), wait=!M.info;
+ const icon=(k,ic,name,sub,dis)=>`<span class="shp-mu-choice">${K().tool(ic,name,`data-shp="mu-mood" data-m="${E(k)}" aria-pressed="${m.mood===k}" aria-describedby="shp-mu-${E(k)}"${dis?' disabled':''}`)}<span aria-hidden="true">${E(name)}</span><span class="shp-mu-sr" id="shp-mu-${E(k)}">${E(sub)}</span></span>`;
+ const notice=off?'Your teacher turned music off. Game sounds still work.':wait?'Getting the songs ready…':'';
+ return `<section class="shp-mu-dock" aria-label="Music controls">${notice?`<p class="shp-mu-notice" role="status">${E(notice)}</p>`:''}
+ <div class="shp-mu-choices" role="group" aria-label="Pick your music">${muMoods().map(r=>icon(...r,off||wait||!muCount(r[0]))).join('')}${icon('off','🤫','Quiet','No music. Game sounds stay on.',false)}</div>
+ <div class="shp-mu-line"><div id="shp-munow" role="status">${muNow()}</div>
+ <label class="shp-vol"><span aria-hidden="true">🔊</span><input type="range" min="0" max="100" value="${Math.round((m.vol==null?.6:m.vol)*100)}" aria-label="Volume" data-shp="mu-vol"></label>
+ ${K().tool('⏭','Next song','data-shp="mu-next"'+(muNextOff()?' disabled':''))}</div></section>`; }
+function muDraw(){ if(!isOpen('music')) return; const a=document.activeElement, mood=a&&a.closest('#shk-music [data-m]')?.dataset.m;
+ S.body('music',muBody());
+ if(mood) document.querySelector('#shk-music [data-m="'+mood+'"]')?.focus({preventScroll:true}); }
+function muUpdateDock(){ if(!isOpen('music')) return;
+ const n=document.getElementById('shp-munow'), next=document.querySelector('#shk-music [data-shp="mu-next"]');
+ if(n){ const h=muNow(); if(n.innerHTML!==h) n.innerHTML=h; }
+ if(next) next.disabled=muNextOff(); }
+try{ if(typeof window.muUI==='function'&&!window.muUI.__shp){ const _u=window.muUI; window.muUI=function(){ const r=_u.apply(this,arguments); try{ muUpdateDock(); }catch(e){} return r; }; window.muUI.__shp=true; } }catch(e){}
 S.place({id:'music',name:'Music',world:'c',icon:'ycw-ic-music',scene:'ycw-c-music',door:'music',order:68,
  show:()=>S.on(),
  sub:()=>{ if(!mu()) return 'Pick your music'; const m=muPrefs(), r=muMoods().find(x=>x[0]===m.mood); return m.mood==='off'||!r?'Music is off':'Playing: '+r[2]; },
