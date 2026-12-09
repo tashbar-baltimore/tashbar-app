@@ -83,17 +83,18 @@
     var out = ''; for (var i = 0; i < 100; i++) { var r = Math.floor(i / 10), c = i % 10; out += '<rect x="' + (6 + c * 16) + '" y="' + (6 + r * 16) + '" width="14" height="14" rx="2" fill="' + (i < pct ? '#3d7fd0' : '#e6eef7') + '"/>'; }
     return svg(170, 170, out, pct + ' of 100 squares');
   }
-  function why(it) {
-    var a = it.d[0], b = it.d[1], op = it.op, r = calc(op, a, b);
+  function why(it, his) {
+    var a = it.d[0], b = it.d[1], op = it.op, r = calc(op, a, b), hn = his == null || his === '' ? NaN : Number(his);
     if ((op === '+' || op === '-') && a > 0 && b > 0 && it.lv.charAt(0) === 'H') {
       if (op === '+' && b < 10) { var up = 10 - a % 10; return jumps(a, [up, b - up], 'jumps') + '<div>' + a + ' + ' + up + ' = ' + (a + up) + ', then + ' + (b - up) + ' = ' + r + '.</div>'; }
       var r10 = Math.ceil(b / 10) * 10; return jumps(a, op === '+' ? [r10, -(r10 - b)] : [-r10, r10 - b], 'jumps') + '<div>' + (op === '+' ? '+ ' + r10 + ', then − ' + (r10 - b) : '− ' + r10 + ', then + ' + (r10 - b)) + ' lands on ' + r + '.</div>';
     }
     if (op === '+' || op === '-') return depth(a, b, op) + '<div>' + fact(op, a, b) + '</div>';
     if (op === '×' || op === '÷') return columns(a, b, op) + '<div>' + fact(op, a, b) + '</div>';
-    if (op === 'h') return grid(r) + '<div>' + a + ' fills ' + r + ' of 100 squares: ' + r + ' hundredths.</div>';
+    if (op === 'h') return grid(r) + (isFinite(hn) && hn !== r ? '<div>You set ' + hn + ' hundredths, but ' + a + ' is ' + r + ' hundredths.</div>' : '') + '<div>' + a + ' fills ' + r + ' of 100 squares: ' + r + ' hundredths.</div>';   /* his mistake first, then the picture's rule */
     if (op === 'm') return grid(b) + '<div>' + b + ' cents is ' + b + ' of the 100 cents in a dollar.</div>';
     var pct = op === '%.' ? a : clean(a / b * 100);
+    if (op === 'f.' && isFinite(hn) && hn !== r) return grid(pct) + '<div>You set ' + hn + ', which fills ' + clean(hn * 100) + ' of 100. ' + a + '/' + b + ' fills ' + pct + ' of 100: ' + r + '.</div>';   /* names his mistake: 0.25 fills 25 squares, 3/10 fills 30 */
     return grid(pct) + '<div>' + (op === '%.' ? a + ' of 100 squares is ' + r + '.' : a + '/' + b + ' fills ' + pct + ' of 100 squares: ' + (op === 'f%' ? pct + '%' : r) + '.') + '</div>';
   }
 
