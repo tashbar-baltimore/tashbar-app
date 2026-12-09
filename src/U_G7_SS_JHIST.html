@@ -1,0 +1,218 @@
+<script>
+/* U_G7_SS_JHIST.html: Grade 7 Jewish history, SS.JHIST.L08.01-.03 (Round 2, master prompt 5: the proven order, flow 'explicit').
+   Built by claude.ai/code/session_015qUdtiwmiKCRasRRzBriUM. Plan: docs/lesson-redesign/plans/G7-SS.JHIST.md.
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   - L(id, lesson): this unit's new-shape lesson. It replaces any older version of the same id (this file loads after every other
+     lesson file and after Core Growth; the old ones are in src/CoreDataS9.html).
+   - HOW(id, {'exact check question text': 'steps'}): "How to do it" boxes for this unit's check questions (packs/SocialMore.html, check).
+   Every lesson: hook, Try it 1 = review of the lesson it builds on (review:true), the learn cards (I do), then we do, then you do with
+   the big moment (a timeline he builds as he reads, or labels on a real map), then Show me. The book: texts S.WAND7.01 and S.WAND7.02.
+   Kodesh history: REBBE: review after live. Rules for the lesson itself: docs/lesson-redesign/PROMPTS.md (master prompt). No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
+  function P(id, file, w, h, alt) { return { type: 'photo', id: 'g7jh-' + id, file: file, w: w, h: h, alt: alt }; }
+  var READ = ['Read every page. Tap a blue word to see what it means.', 'Tap Next at the end.'];
+
+  /* .01 The Geonim and the Rishonim: after the Gemara, the Geonim of Sura and Pumbedisa lead and answer in teshuvos; Bavel grows weaker;
+     new Torah lands (North Africa, Spain, France, Germany); the Rishonim: Rashi (France, 1040), the Rambam (born in Spain 1138, settled in Egypt). */
+  L('SS.JHIST.L08.01', {
+    band: 'M68', style: 'story', flow: 'explicit', pic: '📜',
+    today: 'I can place the Geonim and the Rishonim in order',
+    bridge: 'SS.JHIST.L07.01',
+    why: 'Every time you open a Rashi, you learn from one of the Rishonim.',
+    hook: { kind: 'mystery', pic: '📜', m: P('01-hook', 'rashi-handwritten-chumash.webp', 844, 1034, 'A page of an old handwritten copy of Rashi on the Chumash from France, with a drawing of the Menorah'),
+      t: 'Someone in France copied this page by hand, long ago.',
+      q: 'Whose words explain the Chumash on this page?',
+      o: ['Rashi', 'A Gaon in Bavel'],
+      pay: 'It is *Rashi*! He lived in France, after the Geonim of Bavel.' },
+    learn: [
+      { t: 'Read Eli\'s story about the *Geonim* and the *Rishonim*.',
+        act: { type: 'read', text: 'S.WAND7.01', page: 2, say: 'Open the book. Read Eli\'s story about the Torah.', how: READ } },
+      { t: 'Watch me build the *chain* after the Gemara.',
+        m: { type: 'tiles', w: ['1. The Amoraim finish the Gemara in Bavel.', '2. The Geonim lead the yeshivos of Sura and Pumbedisa. They answer questions with teshuvos.', '3. Bavel grows weaker. Torah grows in North Africa, Spain, France and Germany.', '4. The Rishonim, "the first ones" (about 1000 to 1500): Rashi (France, born 1040), the Rambam (born in Spain, 1138; some say 1135).'], hi: [1] } },
+      { who: { q: 'Was the *Rambam* one of the Geonim?',
+        o: [['Nissim', 'Yes. He led a yeshiva in Bavel.'], ['Shmuel', 'No. He was one of the Rishonim, after the Geonim.']], a: 1,
+        why: 'The *Geonim* led in Bavel. The Rambam came later.' } },
+      { t: '*Teach it back*: who came first?',
+        act: { type: 'write', q: 'Your chavrusa thinks Rashi came before the Geonim. Teach him the right order.', what: 'sentence', sentence: true,
+          keys: [{ w: ['geonim'], tip: 'Name who led the yeshivos of Bavel right after the Gemara.' },
+            { w: ['rishonim', 'rishon', 'rashi'], tip: 'Name the group that came after them: Rashi was one of them.' }],
+          order: [0, 1], orderTip: 'Tell them in order: first the Geonim, then the Rishonim.',
+          traps: [{ w: ['rishonim came first', 'rashi came first', 'rashi was first', 'rishonim were first', 'rashi came before the geonim', 'rishonim came before the geonim', 'rishonim before the geonim', 'rashi before the geonim',
+              'geonim came after', 'geonim were after', 'geonim after the rishonim', 'geonim after rashi', 'geonim came last', 'rashi was right',
+              'first the rishonim', 'first came the rishonim', 'rishonim then the geonim', 'rishonim and then the geonim', 'geonim did not come first', 'geonim were not first', 'geonim did not come before', 'were before the geonim', 'way before the geonim', 'rashi and the rishonim were before', 'rishonim were before the geonim'], tip: 'Look at the chain card again: the Gemara, then the Geonim, then the Rishonim.' }],
+          caps: false, min: 6, max: 40, model: 'First the Geonim led the yeshivos of Bavel. After them came the Rishonim, like Rashi.',
+          say: 'Write who came first, the Geonim or the Rishonim.',
+          how: ['Use the numbered chain card.', 'Like this: "First came Moshe Rabbeinu. After him came Yehoshua."'] } }
+    ],
+    play: [
+      { review: true, type: 'cloze', q: 'Review: the Amoraim explained the Mishnah. Where did they finish the Gemara?',
+        m: P('01-review', 'talmud-printed-venice-1522.webp', 873, 633, 'An old printed Gemara lying open'),
+        t: 'The Amoraim finished the Gemara in ___.', o: ['Bavel', 'France', 'Spain'], a: 'Bavel',
+        say: 'Pick the land where the Gemara was finished.',
+        how: ['Think back to the great yeshiva cities, Sura and Pumbedisa.', 'Like this: Yavneh was a town in Eretz Yisroel.'] },
+      { type: 'storymap', q: 'Eli makes a card for each name in the chain. Put each name in its box.',
+        m: P('01-card', 'ner-israel-beis-medrash.webp', 960, 720, 'Bochurim learning Gemara, with Rashi beside it, in a bais medrash'),
+        slots: ['Led the yeshivos of Bavel after the Gemara', 'The answer letters they wrote', 'Explained Chumash and most of the Gemara', 'Born in Spain, then settled in Egypt'],
+        cards: ['the Geonim', 'teshuvos', 'Rashi', 'the Rambam'], extra: ['the Amoraim'],
+        say: 'Put each name in its box.',
+        how: ['Reread one part of Eli\'s story for each box.', 'Like this: "Finished the Gemara" would go with the Amoraim.'] },
+      { type: 'timeline', q: 'Eli builds the chain after the Gemara. Put each event on its card.',
+        m:{type:'photo', id:'ss-jhist-rambam-journey-map', file:'ss-jhist-rambam-journey-map.webp', w:1100, h:620, alt:'A map of the Rambam’s journey: a dotted line from Cordoba in Spain to Fez, then across the sea to Akko and Yerushalayim, and on to Fustat in Egypt', cap:'The Rambam’s journey'},
+        start: 'The Amoraim finish the Gemara in Bavel', end: 'Today: a boy learns Chumash with Rashi',
+        cards: ['The Geonim lead', 'New Torah lands', 'Rashi, born 1040', 'The Rambam, born in the 1130s'],
+        events: [['Sura and Pumbedisa lead the Jewish world', 0, 'Reread: who led right after the Gemara?'],
+          ['Teshuvos answer questions from far away', 0, 'Reread: who wrote the answer letters?'],
+          ['Torah grows in Spain, France and Germany', 1, 'Reread: what grew as the yeshivos of Bavel grew weaker?'],
+          ['A commentary on Chumash and most of the Gemara', 2, 'Reread the part about Rashi in France.'],
+          ['A family flees a cruel ruler in Spain', 3, 'Reread: whose family had to flee his city?'],
+          ['A doctor in Egypt writes the Mishneh Torah', 3, 'Reread the end of Eli\'s story.']],
+        say: 'Put each event on its card on the timeline.',
+        how: ['Tap an event, then the card of its time.', 'Ask: did it happen in Bavel, or in a new Torah land?'] }
+    ],
+    done: 'First the Geonim of Bavel, then the Rishonim, like Rashi and the Rambam.'
+  });
+
+  /* .02 Expulsions: an expulsion forces a group out; England 1290, France 1306, Spain 1492 (four months, near Tisha B'Av), Portugal 1497;
+     the refugees went to Italy, North Africa, Holland, Poland and the Ottoman Empire; Dona Gracia Nasi's money and ships; Teverya. */
+  L('SS.JHIST.L08.02', {
+    band: 'M68', style: 'build', flow: 'explicit', pic: '🧳',
+    today: 'I can trace the expulsions across Europe, in order',
+    bridge: 'SS.HIST.L08.01',
+    why: 'Again and again we lost our homes. Each time, the Torah came with us.',
+    hook: { kind: 'wouldyou', pic: '🧳', m:{type:'photo', id:'ss-jhist-leaving-spain-1492', file:'ss-jhist-leaving-spain-1492.webp', w:1100, h:620, alt:'In 1492, Jewish men and boys carry bundles and seforim up a plank onto a sailing ship; an old man holds a wrapped Sefer Torah', cap:'Spain, summer 1492'},
+      t: 'You must leave your country in four months. You may take only what you can carry.',
+      q: 'What would you pack first?',
+      o: ['My seforim', 'My gold'],
+      pay: 'In 1492, gold was not allowed. Jews carried their *Torah* with them.' },
+    learn: [
+      { t: 'Read Gavriel\'s story about the *expulsions*.',
+        act: { type: 'read', text: 'S.WAND7.02', page: 0, say: 'Open the book. Read Gavriel\'s story about the red pins.', how: READ } },
+      { t: 'An *expulsion* forces a whole group out. Watch me pin each one.',
+        m: { type: 'tiles', w: ['1. 1290: England expels its Jews. It is the first.', '2. 1306: France expels its Jews.', '3. 1492: Spain expels its Jews. Columbus sails that same year.', '4. 1497: Portugal forces its Jews to give up their Torah. Most are trapped there. Many keep it in secret, like Doña Gracia\'s family.'], hi: [1] } },
+      { t: 'Read where the *refugees* went, and who helped them.',
+        act: { type: 'read', text: 'S.WAND7.02', page: 1, say: 'Open the book. Read where the refugees went.', how: READ } },
+      { t: '*Teach it back*: what is an expulsion?',
+        act: { type: 'write', q: 'Your chavrusa asks what an expulsion is. Explain it, and name the first country.', what: 'sentence', sentence: true,
+          keys: [{ w: ['forced', 'force', 'forces', 'made', 'makes', 'ordered', 'orders', 'kick', 'kicks', 'kicked', 'expel', 'expels', 'expelled', 'sent', 'sends', 'threw', 'throws', 'must', 'had to', 'have to'], tip: 'Say that the Jews did not choose. Who made them go?' },
+            { w: ['leave', 'left', 'out', 'away'], tip: 'Say what they had to do.' },
+            { w: ['england was first', 'england was the first', 'first was england', 'first one was england', 'first country was england', 'england first', 'england did it first', 'england in 1290', 'england expelled', 'england, in 1290', 'first to do it was england', 'was england'], tip: 'Name the first country: which pin came first, in 1290?' }],
+          traps: [{ w: ['chose to leave', 'wanted to leave', 'decided to leave', 'spain was first', 'spain was the first', 'first was spain', 'first was france', 'first was portugal', 'france was the first', 'france was first', 'portugal was first', 'portugal was the first',
+              'spain then england', 'spain and then england', 'spain and england', 'then england', 'france expelled first', 'portugal did it first', 'spain did it first', 'france did it first', 'portugal expelled first', 'spain expelled first', 'vacation', 'did not have to', 'did not need to', 'they chose', 'they wanted'], tip: 'Reread Gavriel\'s pins: the country made them go, and the first pin is 1290.' }],
+          caps: false, min: 8, max: 40, model: 'An expulsion is when a country forces its Jews to leave. England was the first, in 1290.',
+          say: 'Write what an expulsion is, and name the first country.',
+          how: ['Use the numbered pin card.', 'Like this: "A flood is when water covers the land. The first one came in spring."'] } }
+    ],
+    play: [
+      { review: true, type: 'evidence', q: 'Review: Jews were not on the feudal ladder. Tap the sentence that tells who kept them safe.',
+        m: P('02-review', 'stone-castle-towers.webp', 1100, 645, 'A big stone castle with tall towers and thick stone walls'),
+        p: ['They lived on their own streets, close to the shul.', 'Their safety depended on the king or the local noble.', 'The peasants farmed the land for the noble.'], a: 1,
+        say: 'Tap the sentence that tells who kept the Jews safe.',
+        how: ['A true sentence is not always the answer. Find the word "safety."', 'Think: if that person turned against them, where could they go?'] },
+      { type: 'timeline', q: 'Gavriel puts his red pins in time order. England is done for you.',
+        m: P('02-pins', 'old-ship-model-sails.webp', 1100, 733, 'A model of an old wooden sailing ship with big cloth sails'),
+        start: 'Jews live in many lands of Europe', end: 'Refugees build new kehillos in safe lands', cards: ['1290', '1306', '1492', '1497'],
+        show: [['England sends its Jews away', 0]],
+        events: [['France expels its Jews', 1, 'Reread: France came next, in 1306.'],
+          ['The king and queen of Spain sign the order', 2, 'Reread: when did Spain order every Jew to leave?'],
+          ['Families sell their homes for almost nothing', 2, 'Reread: they had only about four months, in 1492.'],
+          ['The last Jews leave Spain, near Tisha B\'Av', 2, 'Reread: the Jews of Spain left in 1492.'],
+          ['Portugal forces its Jews to give up their Torah', 3, 'Reread the pin card: Portugal came five years after Spain.']],
+        say: 'Put each event on its year.',
+        how: ['Tap an event, then the year it belongs to.', 'Look at England: it is already on 1290, the first year.'] },
+      { type: 'label', photo: 'europe-1914-alliances-map', q: 'This map is from 1914. Do not look at its colors. The borders were different then. In 1492 the Ottomans also ruled Greece and the Balkans. Put each year on its land. Then find the safe city.',
+        spots: [{ x: 27, y: 50, lx: 22, ly: 33, name: '1290' },
+          { x: 27, y: 64, lx: 17, ly: 54, name: '1306' },
+          { x: 19, y: 80, lx: 30, ly: 88, name: '1492' },
+          { x: 9, y: 78, lx: 11, ly: 74, name: '1497' },
+          { x: 63, y: 84, lx: 78, ly: 68, name: 'Safe city' }],
+        extra: ['1776'],
+        say: 'Put each year on its land, and find the safe city.',
+        how: ['Find each land by its printed name. Put its year on its number. Start with England, 1290.', 'Then find Constantinople, which we call Istanbul. The sultan let the refugees in. One year fits no land.'] },
+      { type: 'storymap', q: 'Yoni writes about Doña Gracia Nasi for The Beacon. Put each card in its box.',
+        m: P('02-gracia', 'core-map-explorer-sea-routes.webp', 1100, 620, 'A map of the sea with old sailing ships on dotted routes from Europe'),
+        slots: ['Where she was born', 'What she used to help the refugees', 'Where many refugees found safety', 'The town she helped rebuild'],
+        cards: ['Portugal', 'her money and her ships', 'the Ottoman Empire', 'Teverya'], extra: ['England'],
+        say: 'Put each card in its box.',
+        how: ['Reread the part about Doña Gracia in the book.', 'Like this: "Where Rashi lived" would be France.'] }
+    ],
+    done: 'Like in galus Bavel, the Jews were forced out, and took their Torah along.'
+  });
+
+  /* .03 Poland and Lithuania: refugees went east; the Council of Four Lands (until 1764); Tach v'Tat (1648-49); the Baal Shem Tov (born 1698),
+     Chassidus and serving Hashem with joy; the Vilna Gaon (born 1720, Lithuania); Volozhin; Sarah Schenirer opens the first Bais Yaakov in Krakow, 1917. */
+  L('SS.JHIST.L08.03', {
+    band: 'M68', style: 'story', flow: 'explicit', pic: '🏘️',
+    today: 'I can tell who built Torah in Poland and Lithuania',
+    bridge: 'SS.JHIST.L08.02',
+    why: 'Many frum families today trace their roots to these towns.',
+    hook: { kind: 'fact', pic: '🏘️', m: P('03-hook', 'core-map-poland-lithuania-kehillos.webp', 1100, 620, 'A painted map of green plains, forests and rivers below a northern sea, with small wooden shuls in towns across the land'),
+      t: 'For hundreds of years, these lands had huge Jewish communities.',
+      q: 'Who built Torah here?',
+      pay: 'Great *builders*: the Baal Shem Tov, the Vilna Gaon, and Sarah Schenirer.' },
+    learn: [
+      { t: 'Read Yoni\'s story about *Poland* and *Lithuania*.',
+        act: { type: 'read', text: 'S.WAND7.02', page: 2, say: 'Open the book. Read about Yoni\'s Zeidy\'s old country.', how: READ } },
+      { t: 'Watch me match each *builder* to what was built.',
+        m: { type: 'tiles', w: ['1. Poland, about 1580 to 1764: the Council of Four Lands ran Jewish life at the big markets.', '2. 1648-49: Cossacks (horse soldiers of Ukraine) led by Chmielnicki destroy many kehillos. We call it Tach v\'Tat.', '3. Poland, born 1698: the Baal Shem Tov began Chassidus (the Chassidic movement): serve Hashem with joy!', '4. Lithuania, born 1720: the Vilna Gaon, one of the greatest Torah scholars ever.', '5. Krakow, 1917: Sarah Schenirer opened the first Bais Yaakov, for girls.'], hi: [3] } },
+      { t: '*Teach it back*: tell the two leaders apart.',
+        act: { type: 'write', q: 'Your chavrusa mixes up the Baal Shem Tov and the Vilna Gaon. Tell him what each one is known for.', what: 'sentence', sentence: true,
+          keys: [{ w: ['chassidus', 'chassidic', 'chasidus', 'chasidic', 'chassidism', 'hasidic', 'hasidism', 'joy', 'simcha'], tip: 'Tell what the Baal Shem Tov began.' },
+            { w: ['scholar', 'scholars', 'genius', 'gadol', 'talmid chacham', 'gaon knew', 'gaon learned', 'gaon loved learning', 'gaon was a great', 'gaon was known for learning', 'gaon was known for torah'], tip: 'Tell what the Vilna Gaon was known for.' }],
+          traps: [{ w: ['vilna gaon began chassidus', 'vilna gaon started chassidus', 'gaon began chassidus', 'gaon started chassidus', 'gaon began the chassidic', 'gaon started the chassidic', 'gaon began chassidism', 'gaon started chassidism',
+              'baal shem tov was from lithuania', 'baal shem tov lived in lithuania', 'gaon was from poland', 'gaon lived in poland',
+              'baal shem tov was a scholar in lithuania', 'baal shem tov was the genius', 'baal shem tov was a genius', 'scholar in lithuania and the vilna gaon', 'baal shem tov in lithuania',
+              'gaon taught joy', 'gaon taught us joy', 'gaon taught simcha', 'gaon was the one who taught', 'gaon taught serving', 'gaon taught to serve', 'gaon with joy', 'gaon was happy',
+              'both of them were chassidim', 'both were chassidim', 'both chassidim', 'were chassidim', 'both lived in lithuania', 'both from lithuania', 'chassidim in lithuania'], tip: 'Look at the card again: the Baal Shem Tov in Poland, the Vilna Gaon in Lithuania.' }],
+          caps: false, min: 8, max: 40, model: 'The Baal Shem Tov began Chassidus in Poland. The Vilna Gaon was a great Torah scholar in Lithuania.',
+          say: 'Write what each of the two leaders is known for.',
+          how: ['Use cards 3 and 4 of the builders.', 'Like this: "Rashi explained the Chumash. The Rambam wrote the Mishneh Torah."'] } }
+    ],
+    play: [
+      { review: true, type: 'cloze', q: 'Review: the expulsions sent Jews looking for safe lands. Look at the map.',
+        m: P('03-review', 'core-map-poland-lithuania-kehillos.webp', 1100, 620, 'A painted map of green plains, forests and rivers with small wooden shuls in towns across the land'),
+        t: 'After the expulsions, many Jews moved far east, to ___.', o: ['Poland', 'Holland', 'North Africa'], a: 'Poland',
+        say: 'Pick the land far to the east where many Jews moved.',
+        how: ['All three took in refugees. The clue word is east.', 'Like this: Holland is north, by the sea. North Africa is south.'] },
+      { type: 'storymap', q: 'Yoni makes a card for each great builder. Put each name in its box.',
+        m: P('03-card', 'lang-sent-sefer-torah-shul.webp', 1100, 620, 'Men and boys dance in shul around a new sefer Torah'),
+        slots: ['Ran Jewish life at the big markets', 'Began the Chassidic movement in Poland', 'A great Torah scholar of Lithuania', 'Opened the first Bais Yaakov'],
+        cards: ['the Council of Four Lands', 'the Baal Shem Tov', 'the Vilna Gaon', 'Sarah Schenirer'], extra: ['Doña Gracia Nasi'],
+        say: 'Put each name in its box.',
+        how: ['Reread one part of Yoni\'s story for each box.', 'Like this: "Helped refugees with her ships" would be Doña Gracia.'] },
+      { type: 'proof', text: 'S.WAND7.02', q: 'Why did Sarah Schenirer open Bais Yaakov? Find the sentence that shows the danger.',
+        m: P('03-proof', 'sefer-torah-yad.jpg', 960, 720, 'An open sefer Torah with a yad'),
+        proof: 'many Jewish girls knew little of their own Torah', look: 'the danger she saw',
+        say: 'Open the book. Tap the sentence that shows the danger.',
+        how: ['Find the part about Krakow, near the end.', 'Every sentence there is true. Only one tells the danger she saw.'] },
+      { type: 'timeline', q: 'Yoni builds a timeline of Jewish Poland and Lithuania. Put each event on its year.',
+        m: P('03-tl', 'old-shul-interior-wooden-benches.webp', 1024, 561, 'Inside an old shul: rows of wooden benches, white pillars and a balcony all around'),
+        start: 'Refugees settle in Poland and Lithuania', end: 'Today: Bais Yaakov schools around the world', cards: ['1648–49', '1698', '1720', '1764', '1917'],
+        events: [['Cossacks led by Chmielnicki destroy many kehillos: Tach v\'Tat', 0, 'Reread: the Cossacks attacked in 1648 and 1649.'],
+          ['The Baal Shem Tov is born', 1, 'Reread: when was the Baal Shem Tov born?'],
+          ['The Vilna Gaon is born in Lithuania', 2, 'Reread: when was the Vilna Gaon born?'],
+          ['The Council of Four Lands meets for the last time', 3, 'Reread: until when did the Council meet?'],
+          ['Sarah Schenirer opens the first Bais Yaakov in Krakow', 4, 'Reread the end of Yoni\'s story.']],
+        say: 'Put each event on its year.',
+        how: ['Tap an event, then its year. Find each year in the book.', 'The years go in order, from the oldest to the newest.'] }
+    ],
+    done: 'The Baal Shem Tov, the Vilna Gaon, and Bais Yaakov in 1917 built Torah there.'
+  });
+
+  /* How to do it boxes for every check question: they show the way and never name the answer (src/AnswerGuard.html). */
+  HOW('SS.JHIST.L08.01', {
+    'Who wrote a commentary on Chumash and most of the Gemara? Rashi, the Rambam, or Rabbi Yehuda HaNasi?': 'Think of the words printed beside the pasuk in your Chumash.\nAsk: which Rishon explained it word by word?\nLike this: the Mishneh Torah is a book of halacha, not a commentary.',
+    'Where was the Rambam born? Spain, France, or Egypt?': 'The Rambam lived in two lands: where he was born, and where he settled.\nAsk: which land did his family have to flee?\nLike this: Rashi was born in France and stayed there.',
+    'Who led the Jewish world right after the Gemara was finished? The Geonim, the Rishonim, or the Amoraim?': 'Picture the chain: the Amoraim made the Gemara.\nAsk: who led the yeshivos of Bavel right after them?\nLike this: the Tannaim came right before the Amoraim.' });
+  HOW('SS.JHIST.L08.02', {
+    'Which country expelled its Jews in 1306? France, Portugal, or England?': 'Picture Gavriel\'s red pins in time order.\nAsk: which country came right after the first one, in 1290?\nLike this: Portugal\'s pin says 1497, five years after Spain.',
+    'Who was the rich Jewish woman who helped refugees escape? Doña Gracia Nasi, Sarah Schenirer, or Rebecca Gratz?': 'Think of the refugees of Spain and Portugal, around 1500.\nAsk: who had ships that sailed from port to port?\nLike this: Sarah Schenirer lived much later, in Krakow, in 1917.',
+    'What does it mean that Jews were expelled? They were forced to leave, they chose a new king, or they won a war?': 'Think of the Jews of Spain in 1492 and their four months.\nAsk: did they want to go, or did the king make them?\nLike this: when a boy is sent home from school, someone else decided it.' });
+  HOW('SS.JHIST.L08.03', {
+    'Who was one of the greatest Torah scholars ever, from Lithuania? The Vilna Gaon, the Baal Shem Tov, or Haym Salomon?': 'Find the clue in the question: from Lithuania.\nAsk: which of the three lived in Lithuania?\nLike this: Haym Salomon lived in America, in 1776.',
+    'In what year did Sarah Schenirer start Bais Yaakov? 1917, 1776, or 1492?': 'Think of the timeline you built, from 1648 to the last card.\nAsk: which card held the first Bais Yaakov in Krakow?\nLike this: the Vilna Gaon was born in 1720.',
+    'Who began the Chassidic movement in Poland? The Baal Shem Tov, the Vilna Gaon, or Sarah Schenirer?': 'Think of the leader who taught: serve Hashem with joy.\nAsk: who taught that every Jew, even the simplest, can do it?\nLike this: Sarah Schenirer opened a school for girls.' });
+})(window.ONE_BITE, window.TL_DO);
+</script>

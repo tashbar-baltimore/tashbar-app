@@ -1,0 +1,792 @@
+<script>
+/* GameCoreUI.html: THE GAME CORE, the boy's page (Games Sprint, HoS 2026-12-02; docs/games/CORE-API.md, docs/GAME-PLAN.md section 4).
+   HoS: "real games that really matter, that kids really want to play ... both rewarding educationally and they feel satisfied that they
+   accomplished something". window.TLGAME is the one brain under every practice game. A game registers its world (TLGAME.register) and
+   TLGAME.open(id) runs it: the story opening (10 seconds, skippable), "find my level" placement on his first play, the trail map, rounds
+   (about 70% his level, 20% the level before, 10% older review; a missed item comes back 3 and 8 answers later), the answer pad (button
+   kit only; one gold button per screen), instant feedback (the world reacts in the same frame; a miss shows the right answer and a picture
+   of WHY for 2 seconds), the How to do it box for every item, read-aloud, his own best (never other boys), push mode, and the round's end.
+   Money, mastery and evidence are the server's (src/GameCore.js gcMine / gcSave): this page shows what the server paid, never decides it.
+   A skill the server says is mastered is marked mastered in his saved state (A.st.skills) and saved the app's normal way (saveStudent).
+   Never for Kindergarten or Grade 1 boys (they have their own games). Reduce motion and slow Chromebooks get the flat world.
+   No double slash in this file (HtmlService rule). */
+(function () {
+  if (window.TLGAME) return;
+  var W = window, GAMES = {}, G = null;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function K() { return W.TLK; }
+  function st() { try { return (typeof A !== 'undefined' && A && A.st) || null; } catch (e) { return null; } }
+  function tok() { try { return (typeof SRV !== 'undefined' && SRV && SRV.token) || ''; } catch (e) { return ''; } }
+  function sfx(n) { try { if (K() && K().sfx) K().sfx(n); } catch (e) {} }
+  function say(t) { try { if (W.TLWorld && TLWorld.say) TLWorld.say('', t, { force: true }); else { var u = new SpeechSynthesisUtterance(t); speechSynthesis.cancel(); speechSynthesis.speak(u); } } catch (e) {} }
+  /* THE GAME SOUNDS (ART AND SOUND seat, docs/games/ART-KIT.md): the kit's music, jingles and world sounds for every game, one line each.
+     A game calls api.sound('game-sfx-gate') or api.music('game-music-boss'); the core already plays the right music on the map, in a round
+     and in a chapter test, a jingle when a round starts, a chapter test is passed or a level is mastered, and stops it all when he leaves.
+     Rules: sound off (TLK) = nothing; music only when the school's music is on and his own music is not playing (his choice wins);
+     music quietly under the answer sounds (gain 0.3, 1 s fade in), lower while a line is being read aloud (the voice comes first, B5);
+     the .ogg loops with no gap (Web Audio), the .mp3 where ogg cannot play; nothing on staff screens (TLK.sfxOn is false there).
+     Every id is written out here so the site build ships its file (tools/art-use.js). */
+  var GS_IDS = ['game-music-kingdom', 'game-music-play', 'game-music-boss', 'game-music-city', 'game-jingle-start', 'game-jingle-chapter', 'game-jingle-summit',
+    'game-sfx-stone-1', 'game-sfx-stone-2', 'game-sfx-stone-3', 'game-sfx-step', 'game-sfx-wind', 'game-sfx-water', 'game-sfx-rise', 'game-sfx-sparkle',
+    'game-sfx-glide', 'game-sfx-crystal', 'game-sfx-fog', 'game-sfx-gate', 'game-sfx-soft-miss',
+    'game-sfx-lever', 'game-sfx-rails', 'game-sfx-couple', 'game-sfx-horn', 'game-sfx-carve', 'game-sfx-page', 'game-sfx-click'];
+  var GS = { ctx: null, buf: {}, wait: {}, mus: null, musId: '', want: '', gain: 0.3, played: [] };   /* want: the loop this screen asks for (it starts when sound and music allow) */
+  function gsOn() { try { return !K() || !K().sfxOn || K().sfxOn('done') !== false; } catch (e) { return true; } }
+  function gsMusicOk() {
+    if (!gsOn()) return false;
+    try { if (typeof MU !== 'undefined' && MU) { if (MU.info && MU.info.off) return false; if (MU.audio && !MU.paused) return false; } } catch (e) {}
+    return true;
+  }
+  function gsCtx() { try { if (!GS.ctx) { var AC = W.AudioContext || W.webkitAudioContext; if (!AC) return null; GS.ctx = new AC(); } if (GS.ctx.state === 'suspended') GS.ctx.resume(); return GS.ctx; } catch (e) { return null; } }
+  function gsUrl(id) { var ogg = false; try { var a = document.createElement('audio'); ogg = !!(a.canPlayType && a.canPlayType('audio/ogg; codecs="vorbis"')); } catch (e) {} return '/sounds/' + id + (ogg ? '.ogg' : '.mp3'); }
+  function gsLoad(id) {
+    if (GS.buf[id]) return Promise.resolve(GS.buf[id]); if (GS.wait[id]) return GS.wait[id];
+    var c = gsCtx(); if (!c || GS_IDS.indexOf(id) < 0 || !W.fetch) return Promise.resolve(null);
+    GS.wait[id] = fetch(gsUrl(id)).then(function (r) { return r.ok ? r.arrayBuffer() : null; }).then(function (a) {
+      return a ? new Promise(function (ok) { c.decodeAudioData(a, ok, function () { ok(null); }); }) : null;
+    }).then(function (b) { GS.buf[id] = b; delete GS.wait[id]; return b; }).catch(function () { delete GS.wait[id]; return null; });
+    return GS.wait[id];
+  }
+  function gsPreload(ids) { (ids || GS_IDS).forEach(function (id) { if (id.indexOf('game-music') < 0) gsLoad(id); }); }
+  function gsSound(id, o) {   /* o: { vol 0-1 (0.7), rate (1: a streak may step it up, e.g. 1 + 0.03 * streak) } */
+    o = o || {}; if (!gsOn() || !S) return false;
+    var c = gsCtx(), b = GS.buf[id]; if (!c) return false;
+    if (!b) { gsLoad(id); return false; }   /* the first call loads it; the core preloads every world sound when a game opens */
+    GS.played.push(id); if (GS.played.length > 40) GS.played.shift();
+    try { var s = c.createBufferSource(), g = c.createGain(); s.buffer = b; s.playbackRate.value = o.rate || 1; g.gain.value = o.vol == null ? 0.7 : o.vol; s.connect(g); g.connect(c.destination); s.start(); return true; } catch (e) { return false; }
+  }
+  function gsMusicStop(ms) {
+    var m = GS.mus; GS.mus = null; GS.musId = ''; if (!m) return;
+    try { var c = GS.ctx, t = c.currentTime; m.g.gain.cancelScheduledValues(t); m.g.gain.setValueAtTime(m.g.gain.value, t); m.g.gain.linearRampToValueAtTime(0, t + (ms == null ? 600 : ms) / 1000); m.s.stop(t + (ms == null ? 600 : ms) / 1000 + 0.05); } catch (e) {}
+  }
+  function gsMusic(id) {   /* one loop at a time; the same id again keeps it playing; '' stops it */
+    GS.want = id || ''; if (!id) return gsMusicStop();
+    if (GS.musId === id) return; gsMusicStop(); GS.want = id; if (!gsMusicOk() || !S) return;
+    GS.musId = id;
+    gsLoad(id).then(function (b) {
+      if (!b || GS.musId !== id || !S || !gsMusicOk()) return;
+      try { var c = gsCtx(), s = c.createBufferSource(), g = c.createGain(), t = c.currentTime; s.buffer = b; s.loop = true;
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(GS.gain, t + 1); s.connect(g); g.connect(c.destination); s.start(t); GS.mus = { s: s, g: g, id: id }; } catch (e) {}
+    });
+  }
+  function gsPick(k) { var m = S && GAMES[S.id] && GAMES[S.id].music; return (m && m[k]) || { map: 'game-music-kingdom', play: 'game-music-play', boss: 'game-music-boss' }[k]; }   /* register({ music: { map, play, boss } }) may choose other kit loops, e.g. map: 'game-music-city' */
+  function gsJingle(id) { GS.jingle = id; if (!gsOn() || !S) return; gsLoad(id).then(function (b) { if (b && S) gsSound(id, { vol: 0.6 }); }); }
+  setInterval(function () {   /* keep the music under the voice and off when sound is turned off */
+    var m = GS.mus;
+    if (!m) { if (GS.want && !GS.musId && S && gsMusicOk()) gsMusic(GS.want); return; }   /* sound or music turned back on: the screen's loop comes back */
+    if (!gsMusicOk()) { var w0 = GS.want; gsMusicStop(300); GS.want = w0; return; }
+    var talking = false; try { talking = !!(W.speechSynthesis && speechSynthesis.speaking); } catch (e) {}
+    try { var want = talking ? GS.gain * 0.35 : GS.gain, c = GS.ctx; if (Math.abs(m.g.gain.value - want) > 0.01) m.g.gain.setTargetAtTime(want, c.currentTime, 0.15); } catch (e) {}
+  }, 250);
+
+  function money(c) { c = Number(c) || 0; return '$' + (c / 100).toFixed(2); }
+  function call(fn) { var a = [].slice.call(arguments, 1); return new Promise(function (ok, no) { try { google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn].apply(null, a); } catch (e) { no(e); } }); }
+  function rnd(n) { try { var u = new Uint32Array(1); crypto.getRandomValues(u); return u[0] % n; } catch (e) { return Math.floor(Math.random() * n); } }
+  function pick(a) { return a[rnd(a.length)]; }
+  function now() { return (W.performance && performance.now) ? performance.now() : Date.now(); }
+  function reduce() { try { return W.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches || document.body.classList.contains('tl-reduce'); } catch (e) { return false; } }
+  function young() { try { if (W.K1O && K1O.on && K1O.on()) return true; } catch (e) {} if (document.body.classList.contains('k1-home')) return true; var s = st(); return !!(s && s.grade != null && s.grade !== '' && Number(s.grade) <= 1); }
+  function css() {
+    if (document.getElementById('tlg-css')) return;
+    var s = document.createElement('style'); s.id = 'tlg-css'; s.textContent = [
+      '#tlg{position:fixed;inset:0;z-index:2147480000;background:#7cc4f2;font-family:var(--w-font-body,"Fredoka",system-ui,sans-serif);color:#22324a;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}',
+      'body.tlg-on>*:not(#tlg){visibility:hidden!important}',   
+      '#tlg .tlg-prev{background:#fff4d6;border-radius:12px;padding:8px 12px;font-size:16px}',
+      '#tlg .tlg-world{position:absolute;inset:0}#tlg .tlg-world canvas{display:block;width:100%;height:100%}',
+      '#tlg .tlg-ui{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;pointer-events:none}',
+      '#tlg .tlg-ui>*{pointer-events:auto}',
+      '#tlg .tlg-top{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 64px 0;box-sizing:border-box;flex-wrap:wrap;min-height:58px}',
+      '#tlg .tlg-top .tlk-x{position:absolute;top:10px;right:12px}',
+      '#tlg .tlg-say{position:absolute;top:10px;left:12px}',
+      '#tlg .tlg-card{margin-top:clamp(8px,4vh,40px);background:#fff;border-radius:24px;box-shadow:0 12px 40px rgba(20,40,80,.25);padding:16px 28px;min-width:min(420px,88vw);max-width:92vw;text-align:center;box-sizing:border-box;transition:transform .12s ease}',
+      '#tlg .tlg-ui.tlg-fin #tlg-card,#tlg .tlg-ui.tlg-fin .tlg-pad{opacity:0;transition:opacity .25s;pointer-events:none}' +
+      '#tlg .tlg-q{font-size:min(clamp(44px,8vh,76px),11vw);font-weight:700;letter-spacing:1px;line-height:1.1;white-space:nowrap}',
+      '#tlg .tlg-q .tlg-in{display:inline-block;min-width:1.6em;border-bottom:5px solid #e8b53a;color:#1d5fa8}#tlg .tlg-q .tlg-in.fix{color:#1f8a4c;border-color:#1f8a4c}#tlg .tlg-typed{font-size:17px;color:#7a6a6a}#tlg .tlg-typed s{color:#b33a3a}',
+      '#tlg .tlg-sub{font-size:17px;color:#55657c;margin-top:4px;min-height:22px}',
+      '#tlg .tlg-card.ok{transform:scale(1.04)}#tlg .tlg-card.no{animation:tlgShake .35s}',
+      '@keyframes tlgShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}',
+      '#tlg .tlg-why{margin-top:8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:18px}',
+      '#tlg .tlg-why svg{max-width:100%;height:auto;max-height:24vh}',
+      '#tlg .tlg-pad{margin-top:auto;margin-bottom:clamp(10px,3vh,28px);display:grid;grid-template-columns:repeat(3,minmax(64px,92px));gap:10px;background:#f6f9fd;box-shadow:0 8px 28px rgba(20,40,80,.22);padding:12px;border-radius:24px}',
+      '#tlg .tlg-pad .tlk{min-height:clamp(52px,8vh,66px);font-size:28px;font-weight:700;margin:0;width:100%}',
+      '#tlg .tlg-pad .tlg-wide{grid-column:span 3}',
+      '#tlg .tlg-help{margin-top:10px}',
+      '#tlg .tlg-keys:not(.tlg-long)>.tlg-c:nth-child(odd):last-child{grid-column:1 / -1;justify-self:center;width:calc(50% - 5px)}' +
+      '#tlg .tlg-keys{grid-template-columns:repeat(2,minmax(110px,150px))}#tlg .tlg-keys.tlg-long{grid-template-columns:minmax(200px,300px)}',
+      '#tlg .tlg-keys .tlk{font-size:clamp(20px,3.2vh,28px);white-space:normal;line-height:1.15;min-height:clamp(56px,9vh,74px)}#tlg .tlg-keys.tlg-big .tlk{font-size:clamp(40px,6.4vh,48px);line-height:1.05}#tlg .tlg-keys.tlg-big.tlg-long{grid-template-columns:minmax(240px,440px)}#tlg .tlg-c{display:flex}#tlg .tlg-c>.tlk{flex:1}',
+      '#tlg .tlg-build{display:flex;flex-direction:column;gap:8px;grid-template-columns:none}#tlg .tlg-brow{display:flex;align-items:center;gap:8px}#tlg .tlg-blab{min-width:84px;font-weight:800;font-size:18px;line-height:1.1;text-align:right}#tlg .tlg-blab small{display:block;font-size:13px;font-weight:700;opacity:.7}',
+      '#tlg .tlg-pegs{display:grid;grid-template-columns:repeat(10,44px);gap:4px}#tlg .tlg-pegs .tlk{min-width:0;min-height:44px;padding:0;justify-content:center}#tlg .tlg-pegs .tlk[aria-pressed=true]{box-shadow:0 0 0 3px #1f8a4c}#tlg .tlg-bgo{display:flex;justify-content:center}#tlg .tlg-c-in{opacity:.55}#tlg .tlg-turn{display:inline-block;min-width:1.4em;border-radius:50%;background:#1f8a4c;color:#fff;font-size:.8em}',
+      '#tlg .tlg-line,#tlg .tlg-slide,#tlg .tlg-cents{display:flex;flex-direction:column;align-items:center;gap:10px;grid-template-columns:none}#tlg .tlg-lsvg{width:min(640px,88vw);height:auto;cursor:pointer;touch-action:none}#tlg .tlg-lsvg.tall{width:auto;height:min(300px,36vh)}#tlg .tlg-lkeys{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#tlg .tlg-lkeys .tlk{flex:0 0 auto;width:auto;min-width:64px;min-height:48px;font-size:20px}',
+      '#tlg .tlg-arm{display:flex;align-items:flex-end;gap:4px;background:#f3ede0;border:3px solid #8a6a32;border-radius:12px;padding:6px}#tlg .tlg-col{width:62px;display:flex;flex-direction:column;align-items:center;gap:4px}#tlg .tlg-col small{font-size:10px;font-weight:700;line-height:1.1;text-align:center;min-height:26px;overflow-wrap:anywhere;hyphens:auto}#tlg .tlg-pls{display:none}#tlg .tlg-col i{display:block;width:48px;height:56px;border:2px dashed #c9b48a;border-radius:8px}',
+      '#tlg .tlg-tile{display:flex;align-items:center;justify-content:center;width:48px;height:56px;border-radius:8px;background:#ffd36b;border:2px solid #8a5a12;font-size:34px;font-weight:800}#tlg .tlg-tile.z{background:#fff7dd;color:#8a5a12}#tlg .tlg-pt{font-size:44px;font-weight:900;align-self:flex-end;line-height:1}',
+      '#tlg .tlg-tray{display:flex;align-items:center;gap:10px;min-height:56px;flex-wrap:wrap;justify-content:center;font-size:20px}#tlg .tlg-coins{display:flex;flex-wrap:wrap;max-width:420px}#tlg .tlg-ct{font-size:24px}#tlg .tlg-cents .tlk svg{margin-right:6px;vertical-align:middle}',
+      '#tlg .tlg-wkeys{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}#tlg .tlg-wkeys:focus-within{position:static;width:auto;height:auto;overflow:visible}',
+      '#tlg .tlg-c-off>.tlk{opacity:1;color:#9aa3b2;background:#eef1f5;box-shadow:none}#tlg .tlg-c-right{border-radius:18px;box-shadow:0 0 0 4px #1f8a4c}',
+      '#tlg .tlg-spot{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;max-width:900px}#tlg .tlg-spot .tlk{font-size:clamp(40px,6.4vh,52px);font-weight:700;min-height:0;padding:2px 10px;line-height:1.2;white-space:nowrap}',
+      '#tlg .tlg-spot .tlk[aria-pressed="true"]{border-radius:14px;box-shadow:0 0 0 4px #2f6fb5}#tlg .tlg-spot .tlk.tlg-c-right{border-radius:14px;box-shadow:0 0 0 4px #1f8a4c}#tlg .tlg-blocks{grid-template-columns:repeat(6,minmax(52px,74px))}#tlg .tlg-blocks .tlk{font-size:clamp(40px,6.4vh,48px);text-transform:none;padding:0}#tlg .tlg-blocks .tlk-main{grid-column:span 2;font-size:22px}',
+      '#tlg .tlg-q.long{font-size:clamp(22px,3.6vh,32px);white-space:normal;line-height:1.35;letter-spacing:0;font-weight:600;max-width:640px}#tlg .tlg-q.long .tlg-in{min-width:3em}#tlg .tlg-q mark{background:#ffe9a8;color:inherit;border-radius:6px;padding:0 4px}',
+      '#tlg .tlg-tag{font-size:15px;font-weight:700;letter-spacing:1px;color:#8a5a12;text-transform:uppercase;margin-bottom:2px}',
+      '#tlg .tlg-panel{margin:auto;background:rgba(255,255,255,.96);border-radius:26px;box-shadow:0 16px 50px rgba(20,40,80,.3);padding:22px 26px;width:min(560px,92vw);max-height:86vh;overflow:auto;box-sizing:border-box;text-align:center}',
+      '#tlg .tlg-panel h2{margin:4px 0 8px;font-size:30px}#tlg .tlg-panel p{font-size:19px;margin:8px 0;line-height:1.4}',
+      '#tlg .tlg-acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}',
+      '#tlg .tlg-stars{font-size:46px;letter-spacing:6px;margin:6px 0;color:#f2b33a;text-shadow:0 2px 0 #c98a12}#tlg .tlg-stars .off{color:#c9d2de;text-shadow:none}',
+      '#tlg .tlg-stats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}',
+      '#tlg .tlg-map{display:flex;flex-direction:column;gap:10px;text-align:left;margin:12px 0}',
+      '#tlg .tlg-ch{background:#f3f7fc;border-radius:16px;padding:10px 12px}#tlg .tlg-ch b{font-size:17px}',
+      '#tlg .tlg-stones{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}',
+      '#tlg .tlg-st{font-size:14px;padding:5px 10px;border-radius:999px;background:#dfe6ef;color:#5a6a80}',
+      '#tlg .tlg-st.mastered,#tlg .tlg-st.placed,#tlg .tlg-st.built{background:#f4cf62;color:#5b4300}#tlg .tlg-st.working{background:#1d5fa8;color:#fff;box-shadow:0 0 0 3px rgba(29,95,168,.25)}',
+      '#tlg .tlg-hud{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;pointer-events:none}',
+      '#tlg .tlg-steps{text-align:left;font-size:19px;line-height:1.45;margin:10px 0}#tlg .tlg-steps li{margin:4px 0}',
+      '#tlg .tlg-ex{background:#fff7dd;border-radius:14px;padding:10px 14px;font-size:18px;margin-top:8px}',
+      '@media (max-width:600px){#tlg .tlg-keys{grid-template-columns:repeat(2,minmax(0,1fr))!important}#tlg .tlg-keys.tlg-long{grid-template-columns:minmax(0,1fr)!important}#tlg .tlg-pad{grid-template-columns:repeat(3,minmax(0,1fr));width:92vw;box-sizing:border-box}#tlg .tlg-brow{flex-direction:column;align-items:stretch;gap:2px}#tlg .tlg-blab{text-align:left}#tlg .tlg-pegs{grid-template-columns:repeat(5,minmax(0,1fr))}#tlg .tlg-col{width:40px}#tlg .tlg-tile,#tlg .tlg-col i{width:36px;height:46px;font-size:26px}#tlg .tlg-col small{font-size:14px;min-height:18px}#tlg .tlg-plf{display:none}#tlg .tlg-pls{display:inline}#tlg .tlg-arm{gap:2px;padding:4px}#tlg .tlg-pad .tlk{min-width:0;padding-left:4px;padding-right:4px}#tlg .tlg-hud{display:none}#tlg .tlg-lsvg.tall{height:min(260px,22vh)}#tlg .tlg-top{padding:10px 60px 0 68px}#tlg .tlg-top .tlk-pill{max-width:100%;white-space:normal;text-align:center;line-height:1.25}#tlg .tlg-sub:empty{min-height:0;margin:0}#tlg .tlg-help{margin-top:4px}#tlg .tlg-card{min-width:0;width:92vw;padding:10px 14px}}',
+      '@media (min-width:760px) and (min-aspect-ratio:6/5){#tlg .tlg-pad{position:absolute;right:3vw;top:54%;transform:translateY(-50%);margin:0}#tlg .tlg-card{margin-right:min(30vw,380px)}#tlg .tlg-card.tlg-mid{margin-right:0}}',   /* WORLD input: no pad takes the right side, so the card stays in the middle */   
+      '@media (max-height:640px){#tlg .tlg-pad .tlk{min-height:46px;font-size:24px}#tlg .tlg-card{padding:10px 20px}}'
+    ].join('\n'); document.head.appendChild(s);
+  }
+
+  /* ---------- the state of one open game ---------- */
+  var S = null;
+  function el() { return document.getElementById('tlg'); }
+  function ui() { var r = el(); return r && r.querySelector('.tlg-ui'); }
+  function lvOf(id) { return S.view.levels.filter(function (l) { return l.id === id; })[0]; }
+  function idxOf(id) { for (var i = 0; i < S.view.levels.length; i++) if (S.view.levels[i].id === id) return i; return -1; }
+  function done(l) { return l && (l.state === 'mastered' || l.state === 'placed' || l.state === 'built'); }
+  /* A GAME'S OWN WORDS (G-E1W, 2026-12-03): the core's screens name the game's things through w(); a game gives words: { level, Level, levels,
+     unit, units, Units, item, trail, build, builds, built, crossed, higher, rule, picked, test, Test, round } (the defaults are The Sky Bridges' words) */
+  var WD = { level: 'bridge', Level: 'Bridge', levels: 'bridges', unit: 'stone', units: 'stones', Units: 'Stones', item: 'fact', trail: 'trail', build: 'Build', builds: 'builds', built: 'built',
+    crossed: 'Bridge crossed!', higher: 'The trail goes higher!', rule: 'Each right answer puts down a stone. 20 stones build the bridge.', picked: '',
+    test: 'chapter test', Test: 'Chapter test', round: 'round' };
+  function w(k) { var g = S && GAMES[S.id], o = g && g.words; return o && o[k] != null ? String(o[k]) : WD[k]; }
+  function choicy() { var g = S && GAMES[S.id]; return !!(g && g.input === 'choices' && typeof g.choices === 'function'); }
+  /* INPUTS (G-E4, 2026-12-03): a game may choose the answer input per item with inputFor(item): 'pad' (numbers), 'choices' (2-4 tiles),
+     'spot' (the words of the document ARE the tap targets, plus a Clean key; the answer is the word's index or 'ok'; spot(item) gives the words)
+     or 'blocks' (letter blocks he builds the answer from, then Check; blocks(item) gives the blocks; letters typed on a keyboard work too)
+     (G-E5, 2026-12-03) or 'build' (he builds the number with + and - per place, no numerals shown; build(item) gives up to 4 places
+     [{ name: 'Slabs', place: 'hundreds', value: 100 }, ...], biggest first; the answer is the number he built; keys 1-4 add one, Shift takes one off)
+     or 'order' (he taps the 2-4 tiles of order(item) in order; the answer is the tiles joined with ', '; Backspace or the Undo key takes the last back)
+     (G-E6, 2026-12-08) or 'world' (the game's own scene draws the lit targets and he taps one there: the scene calls api.answer(value); targets(item)
+     gives the lit targets, ['value', ...] or [{ v: 'value', name: 'what it is called' }, ...]; the keys 1-9 and Tab step through them (the scene hears
+     world.focus({ i, v, name, item })) and Enter lands; a value that is not lit is ignored; a miss says "You picked <name>")
+     (G-E1X, 2026-12-08) or 'fill' / 'step' (he sets a value on a gauge or a line, step by step: fill(item) or step(item) gives
+     { min, max, step, start, big, marks: [{ at, label }], count }; the answer is the value where it stops, or with count:true the number of steps
+     from min; arrow keys and the four step keys move it, Enter checks) or 'slide' (the load of digits slides along the place-value arm, the
+     point fixed: slide(item) gives { digits: '564', at: exponent of the last digit, hi: 4, lo: -3 }; zero tiles fill the empty columns, so the
+     tiles always spell the answer; the arrow keys slide it) or 'cents' (he lays out coins: cents(item) gives { pre: '$7 and', coins: [{ name,
+     value, pic }], max }; the tray shows only the cents he laid out; the answer is that number of cents; keys 1-4 add a coin, Backspace takes the
+     last back) */
+  function inputOf(it) { var g = S && GAMES[S.id]; if (g && typeof g.inputFor === 'function') { try { var m = g.inputFor(it); if (m === 'spot' || m === 'multi' || m === 'blocks' || m === 'choices' || m === 'pad' || m === 'build' || m === 'order' || m === 'world' || m === 'fill' || m === 'step' || m === 'slide' || m === 'cents') return m; } catch (e) {} } return choicy() ? 'choices' : 'pad'; }
+  function rightOf(lv, d) { var g = GAMES[S.id]; return String(g.answer(lvOf(lv), d)); }
+  /* optional hooks a game may give (docs/games/CORE-API.md): mapTop(view) -> html or {html, say} at the top of the map screen; hud(round) ->
+     html (button-kit pills) on the play screen's top bar; endLines(sum) -> plain lines on the round's end card. A hook that throws is skipped. */
+  function hook(fn, a) { try { var g = GAMES[S.id]; return g && typeof g[fn] === 'function' ? g[fn](a) : null; } catch (e) { try { console.error('TLGAME hook', fn, e); } catch (x) {} return null; } }
+  /* MY KINGDOM (row G-META, src/GameKingdomUI.html): the one map of every game, opened from the core's map screen and from a round that mastered
+     something; it shows only when the Kingdom page is loaded */
+  function kingdomBtn(label) { return W.TLKINGDOM && W.TLKINGDOM.open ? K().quiet(label, 'data-tlg="kingdom"') : ''; }
+  function world(fn, a) { try { var gw = GAMES[S.id].world; if (gw && gw[fn]) return gw[fn](a, S.api); } catch (e) { try { console.error('TLGAME world', fn, e); } catch (x) {} } }
+  /* THE KEY GATE (B5: no answer lands before the targets are shown; G-E7, 2026-12-08). A game that registers liveGate: true keeps every answer
+     input of an item (the keys 1-9, Enter, Tab, its key buttons, a tap in the scene, api.answer) inert until the world calls api.live() (the
+     targets are on screen now) or api.live(ms) (they will be in ms; at most LIVE_MAX). The core's own fallback opens the gate LIVE_MS after the
+     item is drawn if the world says nothing, so the gate never stays shut. His clock starts when the gate opens. Games without liveGate: no gate. */
+  var LIVE_MS = 3000, LIVE_MAX = 8000;
+  function gateItem(R) {
+    clearTimeout(R.gateT); R.shut = false; var g = GAMES[S.id];
+    if (!g || !g.liveGate) return;
+    R.shut = true; R.gateT = setTimeout(function () { liveNow(R); }, LIVE_MS);
+  }
+  function liveNow(R) {
+    if (!S || S.round !== R || !R.shut) return;
+    clearTimeout(R.gateT); R.shut = false; R.t0 = now();
+    var p = document.querySelector('#tlg .tlg-pad'); if (p) { p.removeAttribute('inert'); p.removeAttribute('aria-disabled'); }
+  }
+  function liveCall(ms) {
+    var R = S && S.round; if (!R || !R.shut) return false; ms = Number(ms);
+    if (ms > 0) { clearTimeout(R.gateT); R.gateT = setTimeout(function () { liveNow(R); }, Math.min(LIVE_MAX, ms)); return true; }
+    liveNow(R); return true;
+  }
+
+  function top(title, extra) {
+    var k = K();
+    return '<div class="tlg-top">' + (k ? k.tool('🔊', k.WORDS.readToMe, 'data-tlg="say"').replace('class="tlk tlk-tool"', 'class="tlk tlk-tool tlg-say"') : '') +
+      (k ? k.pill('now', title) : '') + (extra || '') + (k ? k.x('data-tlg="close"', '', 'Close the game') : '') + '</div>';
+  }
+  function moneyPill() { var t = S.view.today || {}; return K() ? K().pill('money', 'Games today ' + money(t.cents) + ' of ' + money(t.cap)) : ''; }
+  function paint(html) { var u = ui(); if (u) { u.classList.remove('tlg-fin'); u.innerHTML = html; } }
+
+  /* ---------- screens ---------- */
+  function intro() {
+    var g = GAMES[S.id], st0 = g.story || {};
+    S.screen = 'intro'; gsMusic(gsPick('map')); S.say = st0.say || '';
+    paint(top(g.name) + '<div class="tlg-panel"><h2>' + esc(g.name) + '</h2>' + (st0.lines || []).map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') +
+      (S.view.placed ? '' : '<p style="font-size:16px;color:#617088">First, a quick check finds where you start. No money for this part.</p>') + '<div class="tlg-acts">' + K().main(S.view.placed ? 'Go to my ' + w('trail') : 'Find my ' + w('level'), 'data-tlg="go"') + '</div></div>');
+    world('scene', { kind: 'intro' });
+  }
+  function map(note) {
+    S.screen = 'map'; gsMusic(gsPick('map')); var v = S.view, g = GAMES[S.id], cur = lvOf(v.cur);
+    var chs = (v.chapters || []).map(function (c) {
+      var ls = v.levels.filter(function (l) { return l.ch === c.id; }), all = ls.length && ls.every(done), won = v.boss && v.boss[c.id];
+      return '<div class="tlg-ch"><b>' + esc(c.name) + '</b>' + (won ? ' ' + K().pill('prog', 'You passed the ' + w('test') + '!') : '') + '<div class="tlg-stones">' +
+        ls.map(function (l) { var s0 = l.id === v.cur ? 'working' : l.state; return '<span class="tlg-st ' + esc(s0) + '">' + esc(l.name) + (l.best ? ' · best ' + (l.best / 1000).toFixed(1) + ' seconds' : '') + '</span>'; }).join('') + '</div>' +
+        (S.preview ? '<div class="tlg-acts">' + ls.map(function (l) { return K().quiet('Play: ' + l.name, 'data-tlg="old" data-lv="' + esc(l.id) + '"'); }).join('') + K().quiet(w('Test') + ': ' + c.name, 'data-tlg="boss" data-ch="' + esc(c.id) + '"') + '</div>' : '') +
+        (!S.preview && all && (!won || ls.some(function (l) { return l.state === 'placed' || l.state === 'built'; })) ? '<div class="tlg-acts">' + K().quiet(w('Test') + ': ' + c.name, 'data-tlg="boss" data-ch="' + esc(c.id) + '"') + '</div>' : '') + '</div>';
+    }).join('');
+    var main = cur ? K().main(w('build') + ': ' + cur.name, 'data-tlg="play"') : '';
+    var old = v.levels.filter(function (l) { return l.state === 'placed' || l.state === 'built'; })[0] || v.levels.filter(function (l) { return l.state === 'mastered'; }).sort(function (a, b) { return (b.best || 9e9) - (a.best || 9e9); })[0];   /* a placed or built bridge first (one more strong day masters it), else his slowest mastered one */
+    var again = S.preview ? K().quiet('Try the placement check', 'data-tlg="replace"') : cur && cur.ch === ((v.chapters || [])[0] || {}).id && v.placed ? K().quiet('Find my ' + w('level') + ' again', 'data-tlg="replace"') : '';
+    var oldBtn = S.preview ? '' : old ? K().quiet('Practice an old ' + w('level') + ': ' + old.name, 'data-tlg="old" data-lv="' + esc(old.id) + '"') : '';
+    var mt = hook('mapTop', v), mtHtml = mt && typeof mt === 'object' ? mt.html || '' : mt || '', mtSay = mt && typeof mt === 'object' ? mt.say || '' : '';
+    S.say = (mtSay ? mtSay + ' ' : '') + (cur ? 'Your next ' + w('level') + ' is ' + cur.name + '.' : 'You ' + w('built') + ' every ' + w('level') + '!');
+    paint(top(g.name, moneyPill()) + '<div class="tlg-panel">' + (S.preview ? '<p class="tlg-prev"><b>Staff preview:</b> every ' + w('level') + ' and chapter test is open. Nothing is saved and no money is paid.</p>' : '') + mtHtml + (note ? '<p><b>' + esc(note) + '</b></p>' : '') +
+      (cur ? '<p>Next ' + w('level') + ': <b>' + esc(cur.name) + '</b>' + (cur.days ? '. Strong rounds: ' + cur.days + ' of 2 days. One more day ' + w('builds') + ' it for good.' : '') + '</p>' : '<h2>Every ' + w('level') + ' is ' + w('built') + '!</h2><p>Come back to keep them strong.</p>') +
+      '<div class="tlg-acts">' + main + K().quiet(S.push ? 'Hard mode: on' : 'Hard mode: off', 'data-tlg="push"') + oldBtn + again + kingdomBtn('My Kingdom') + '</div>' +
+      '<p style="font-size:15px;color:#617088">' + (S.push ? 'Hard mode: 30 ' + w('units') + ' and a faster goal. For when you want to push yourself.' : w('rule') + ' Goal: ' + (v.target / 1000).toFixed(0) + ' seconds a ' + w('item') + '.') + '</p>' +
+      '<div class="tlg-map">' + chs + '</div></div>');
+    world('scene', { kind: 'map', level: cur });
+  }
+
+  /* ---------- a round ---------- */
+  function startRound(mode, lvId) {
+    var v = S.view, cur = lvOf(lvId || v.cur); if (mode !== 'boss' && !cur && mode !== 'place') return map();
+    S.screen = 'starting';
+    (S.preview ? Promise.resolve({ ok: true, id: 'preview' }) : call('gcStart', tok(), st().id, S.id)).then(function (r0) {
+      if (!S) return; if (!r0 || !r0.ok) return map();
+      var R = S.round = { id: r0.id, mode: mode, lv: mode === 'boss' ? lvId : (cur && cur.id), answers: [], due: [], stones: 0, streak: 0, best: 0, onLv: 0,
+        need: mode === 'place' ? 0 : (S.push ? 30 : 20), started: Date.now(), helped: false, last: '' };
+      if (mode === 'place') { R.plan = v.levels.map(function (l) { return l.id; }); R.pi = 0; R.pn = 0; R.pfail = false; }
+      gsJingle('game-jingle-start'); gsMusic(gsPick(mode === 'boss' ? 'boss' : 'play'));
+      world('roundStart', { mode: mode, need: R.need, level: cur, ch: mode === 'boss' ? lvId : (cur && cur.ch) });
+      nextItem();
+    }).catch(function () { if (S) paint(top(GAMES[S.id].name) + '<div class="tlg-panel"><h2>The round could not start</h2><p>Check the internet and try again.</p><div class="tlg-acts">' + K().main(K().WORDS.tryAgain, 'data-tlg="map"') + '</div></div>'); });
+  }
+  function maxLen(lvId) { var l = lvOf(lvId); if (!l._max) l._max = l.items.reduce(function (m, d) { return Math.max(m, String(rightOf(lvId, d)).length); }, 1); return l._max; }
+  function itemFrom(lvId, fromMiss) {
+    var l = lvOf(lvId), pool = l.items;
+    var gR = GAMES[S.id]; if (S.round && S.round.mode === 'play' && gR && typeof gR.ramp === 'function') { try { var rp = gR.ramp(lvId, S.round.stones || 0, pool); if (rp && rp.length) pool = rp; } catch (e) {} }   /* optional ramp(level, stonesSoFar, items): the items for this point in the round, easy to hard (G-E1X) */
+    if (S.round && S.round.mode === 'place' && l.op === '×') { var hard = pool.filter(function (d) { return d[0] > 1 && d[1] > 1; }); if (hard.length) pool = hard; }   /* placement: no 0 or 1 facts on a times bridge */
+    var R0 = S.round, ms = fromMiss && l.miss ? l.miss.filter(function (m) { var k = JSON.stringify(m); return !(R0 && ((R0.fixed || {})[k] || ((R0.served || {})[k] || 0) >= 2)); }) : [];
+    var d = ms.length ? pick(ms) : pick(pool); if (R0 && ms.length) { R0.served = R0.served || {}; var kk = JSON.stringify(d); R0.served[kk] = (R0.served[kk] || 0) + 1; }
+    return { lv: lvId, d: d, a: rightOf(lvId, d), op: l.op };
+  }
+  function chooseItem() {
+    var R = S.round, v = S.view, n = R.answers.length;
+    if (R.follow) { var f0 = R.follow; R.follow = null; return f0; }   /* the item the game asked to come next (follow) */
+    for (var i = 0; i < R.due.length; i++) if (R.due[i].at <= n) return R.due.splice(i, 1)[0].item;
+    if (R.mode === 'place') return itemFrom(R.plan[R.pi]);
+    if (R.mode === 'boss') { var ls = v.levels.filter(function (l) { return l.ch === R.lv; }); return itemFrom(pick(ls).id); }
+    var ci = idxOf(R.lv), prev = [], old = [];
+    v.levels.forEach(function (l, i) { if (i < ci && done(l)) { if (i >= ci - 1) prev.push(l.id); else old.push(l.id); } });
+    if (!prev.length) { for (var j = ci - 1; j >= 0; j--) if (done(v.levels[j])) { prev.push(v.levels[j].id); break; } old = old.filter(function (x) { return prev.indexOf(x) < 0; }); }
+    var g0 = GAMES[S.id]; if (g0 && typeof g0.reviewOk === 'function') {   /* optional reviewOk(curLevel, otherLevel): which earlier levels may mix in as review and easy items */
+      var okf = function (id) { try { return !!g0.reviewOk(lvOf(R.lv), lvOf(id)); } catch (e) { return true; } }; prev = prev.filter(okf); old = old.filter(okf); }
+    if (R.ease > 0 && (prev.length || old.length)) { R.ease--; return itemFrom(pick(prev.length ? prev : old)); }   /* he is struggling: a few easier facts to get his feet back */
+    var left = R.need - R.stones, needCur = 12 - R.onLv;   /* the server counts a round only with 12+ answers on his level: never let that slip out of reach */
+    var r = rnd(100), id = needCur >= left || r < 70 || (!prev.length && !old.length) ? R.lv : r < 90 && prev.length ? pick(prev) : old.length ? pick(old) : (prev.length ? pick(prev) : R.lv);
+    var it, tries = 0; do { it = itemFrom(id, id === R.lv && rnd(100) < 30); tries++; } while (tries < 6 && JSON.stringify([it.lv, it.d]) === R.last);
+    return it;
+  }
+  function nextItem() {
+    var R = S.round; R.item = chooseItem(); if (R.item.lv === R.lv) R.onLv++; R.last = JSON.stringify([R.item.lv, R.item.d]); R.typed = ''; R.helped = false; R.t0 = now(); R.lock = false;
+    R.input = inputOf(R.item); R.spot = null; R.blocks = null; R.build = null; R.order = null; R.line = null; R.slide = null; R.coins = null; R.world = null; R.aim = null; R.shown = '';
+    if (R.input === 'fill' || R.input === 'step') { try { R.line = lineOf(GAMES[S.id][R.input](R.item) || {}, R.input); } catch (e) { R.line = null; } if (R.line) R.typed = lineVal(R.line); }
+    if (R.input === 'slide') { try { R.slide = slideOf(GAMES[S.id].slide(R.item) || {}); } catch (e) { R.slide = null; } if (R.slide) R.typed = slideVal(R.slide); }
+    if (R.input === 'cents') { try { R.coins = coinsOf(GAMES[S.id].cents(R.item) || {}); } catch (e) { R.coins = null; } }
+    if (R.input === 'world') { try { R.world = (GAMES[S.id].targets(R.item) || []).slice(0, 9).map(function (t) { return t && typeof t === 'object' ? { v: String(t.v), name: String(t.name != null ? t.name : t.v) } : { v: String(t), name: String(t) }; }); } catch (e) { R.world = []; } }
+    R.multi = null; if (R.input === 'multi') R.multi = [];
+    if (R.input === 'build') { try { R.build = (GAMES[S.id].build(R.item) || []).slice(0, 4).map(function (p) { return { name: String(p.name || ''), place: String(p.place || ''), value: Number(p.value) || 1, n: 0 }; }); } catch (e) { R.build = []; } }
+    if (R.input === 'order') { try { R.order = (GAMES[S.id].order(R.item) || []).map(String).slice(0, 4); } catch (e) { R.order = []; } R.picked = []; }
+    if (R.input === 'spot' || R.input === 'multi') { try { R.spot = (GAMES[S.id].spot(R.item) || []).map(String); } catch (e) { R.spot = []; } }
+    if (R.input === 'blocks') { try { R.blocks = (GAMES[S.id].blocks(R.item) || []).map(String).slice(0, 18); } catch (e) { R.blocks = []; } }
+    R.choices = null; if (R.input === 'choices' && typeof GAMES[S.id].choices === 'function') { try { R.choices = (GAMES[S.id].choices(R.item) || []).map(String).slice(0, 4); } catch (e) { R.choices = []; } if (R.choices.indexOf(String(R.item.a)) < 0) { R.choices = R.choices.slice(0, 3); R.choices.splice(rnd(R.choices.length + 1), 0, String(R.item.a)); } }   /* the right key is always on the ring */
+    gateItem(R); S.screen = 'play'; drawPlay(); world('item', R.item);
+    try { requestAnimationFrame(function () { requestAnimationFrame(function () { if (S && S.round === R && !R.typed) R.t0 = now(); }); }); } catch (e) {}   /* his clock starts when the fact is really on screen (playtest #1252) */
+  }
+  function show(it) { var g = GAMES[S.id]; return g.show ? g.show(it) : { text: it.d.join(' ' + it.op + ' '), say: '' }; }
+  function drawPlay(extra, fix) {
+    var R = S.round, g = GAMES[S.id], it = R.item, sh = show(it), k = K();
+    var title = R.mode === 'place' ? 'Finding your ' + w('level') : R.mode === 'boss' ? w('Test') : (lvOf(R.lv) || {}).name || g.name;
+    var prog = R.mode === 'place' ? k.pill('prog', w('Level') + ' ' + (R.pi + 1) + ' of ' + R.plan.length) : k.pill('prog', w('Units') + ' ' + R.stones + ' of ' + R.need);
+    var pace = '';
+    if (R.mode !== 'place' && R.answers.length >= 5) {
+      var oks = R.answers.filter(function (a) { return a.ok; }), acc = oks.length / R.answers.length;
+      if (acc >= 0.8) { var med = median(oks.map(function (a) { return a.ms; }).filter(function (x) { return x >= 400; })), gp = null;
+        if (typeof g.pace === 'function') { try { gp = g.pace(med, (lvOf(R.lv) || {}).best || null, R); } catch (e) { gp = null; } }   /* a game may tell his pace in its own story (a clock to Shabbos, the tide), or '' to show none */
+        pace = typeof gp === 'string' ? (gp ? k.pill('rank', gp) : '') : k.pill('rank', (med / 1000).toFixed(1) + ' seconds a ' + w('item') + ((lvOf(R.lv) || {}).best ? ' · your best ' + ((lvOf(R.lv).best) / 1000).toFixed(1) : '')); }
+    }
+    var keys = '', pad, spotQ = '';
+    if (R.multi) {   /* MULTI (G-E4): he taps every word that needs a fix (a tap again lets it go), then Check; the answer is the indices joined by ',' */
+      var want = fix ? String(it.a).split(',') : [];
+      R.spot.forEach(function (wd, i) { spotQ += k.quiet(wd, 'data-tlg="m" data-m="' + i + '" aria-pressed="' + (R.multi.indexOf(i) >= 0 ? 'true' : 'false') + '"', fix && want.indexOf(String(i)) >= 0 ? 'tlg-c-right' : ''); });
+      spotQ = '<div class="tlg-spot" role="group" aria-label="Tap every word that needs a fix">' + spotQ + '</div>';
+      pad = '<div class="tlg-pad tlg-keys tlg-long" role="group">' + k.main(k.WORDS.check, 'data-tlg="m" data-m="ok"') + '</div>';
+    } else if (R.spot) {   /* SPOT (G-E4): every word is a big tap target in the card; the Clean key says the document has no mistake */
+      R.spot.forEach(function (wd, i) { spotQ += k.quiet(wd, 'data-tlg="s" data-s="' + i + '"', fix && String(i) === String(it.a) ? 'tlg-c-right' : ''); });
+      spotQ = '<div class="tlg-spot" role="group" aria-label="Tap the mistake">' + spotQ + '</div>';
+      pad = '<div class="tlg-pad tlg-keys tlg-long" role="group"><div class="tlg-c' + (fix ? (String(it.a) === 'ok' ? ' tlg-c-right' : ' tlg-c-off') : '') + '">' + k.quiet(w('clean') || 'Clean: no mistake', 'data-tlg="s" data-s="ok"') + '</div></div>';
+    } else if (R.build) {   /* BUILD (G-E5): one row of pegs per place, 0-9 as tally marks (never a numeral, so it never shows the number he built); one tap sets that place; then Check */
+      R.build.forEach(function (p, i) { var pg = ''; for (var n = 0; n <= 9; n++) pg += k.quiet('', 'data-tlg="bd" data-bd="' + i + '" data-bn="' + n + '" aria-pressed="' + (p.n === n) + '" aria-label="' + n + ' ' + esc(p.name.toLowerCase()) + '"').replace('</button>', pips(n) + '</button>');   /* a quiet key with a tally picture: no title, so no numeral shows on hover */
+        keys += '<div class="tlg-brow"><span class="tlg-blab">' + esc(p.name) + (p.place ? '<small>' + esc(p.place) + '</small>' : '') + '</span><div class="tlg-pegs">' + pg + '</div></div>'; });
+      keys += '<div class="tlg-bgo">' + k.main(k.WORDS.check, 'data-tlg="bd" data-bd="ok"') + '</div>';
+      pad = '<div class="tlg-pad tlg-build" role="group" aria-label="Build it">' + keys + '</div>';
+    } else if (R.order) {   /* ORDER (G-E5): he taps the tiles in order; each tapped tile shows its turn; four taps (or all of them) answer */
+      R.order.forEach(function (c, i) { var at = R.picked.indexOf(i); keys += '<div class="tlg-c' + (at >= 0 ? ' tlg-c-in' : '') + '">' + k.quiet('\u0001' + c, 'data-tlg="o" data-o="' + i + '" aria-keyshortcuts="' + (i + 1) + '"' + (at >= 0 ? ' disabled' : '')).replace('\u0001', at >= 0 ? '<b class="tlg-turn">' + (at + 1) + '</b> ' : '') + '</div>'; });   /* the kit escapes a label, so his turn goes in after */
+      keys += '<div class="tlg-c">' + k.quiet(w('undo') || 'Undo', 'data-tlg="o" data-o="del"') + '</div>';
+      pad = '<div class="tlg-pad tlg-keys" role="group" aria-label="Tap them in order">' + keys + '</div>';
+    } else if (R.blocks) {   /* BLOCKS (G-E4): he builds the answer block by block, then Check */
+      R.blocks.forEach(function (b, i) { keys += k.quiet(b, 'data-tlg="b" data-b="' + i + '"'); });
+      keys += k.quiet('⌫', 'data-tlg="b" data-b="del" aria-label="Delete"') + k.main(k.WORDS.check, 'data-tlg="b" data-b="ok"');
+      pad = '<div class="tlg-pad tlg-blocks" role="group" aria-label="Letter blocks">' + keys + '</div>';
+    } else if (R.line) {   /* FILL and STEP (G-E1X): the gauge or the line, the marker where he set it, four step keys and Check */
+      pad = '<div class="tlg-pad tlg-line" role="group" aria-label="' + (R.line.kind === 'fill' ? 'Fill to the mark' : 'Move step by step') + '">' + lineSvg(R.line, fix ? it.a : null) +
+        '<div class="tlg-lkeys">' + [-R.line.big, -1, 1, R.line.big].map(function (n) { return k.quiet(stepLabel(R.line, n), 'data-tlg="ln" data-ln="' + n + '"'); }).join('') + '</div>' +
+        '<div class="tlg-bgo">' + k.main(k.WORDS.check, 'data-tlg="ln" data-ln="ok"') + '</div></div>';
+    } else if (R.slide) {   /* SLIDE (G-E1X): the load of digits on the place-value arm, the point fixed; zero tiles fill the empty columns */
+      pad = '<div class="tlg-pad tlg-slide" role="group" aria-label="Slide the load">' + slideHtml(R.slide) +
+        '<div class="tlg-lkeys">' + k.quiet('◀', 'data-tlg="sl" data-sl="1" aria-label="Slide left"') + k.quiet('▶', 'data-tlg="sl" data-sl="-1" aria-label="Slide right"') + '</div>' +
+        '<div class="tlg-bgo">' + k.main(k.WORDS.check, 'data-tlg="sl" data-sl="ok"') + '</div></div>';
+    } else if (R.coins) {   /* CENTS (G-E1X): tap a coin to lay it out; the tray shows only the cents he laid out */
+      pad = '<div class="tlg-pad tlg-cents" role="group" aria-label="Lay out the cents">' + coinTray(R.coins) +
+        '<div class="tlg-lkeys">' + R.coins.kinds.map(function (c, i) { return k.quiet(c.name, 'data-tlg="cn" data-cn="' + i + '" aria-keyshortcuts="' + (i + 1) + '"').replace(/(<button[^>]*>)/, '$1' + coinPic(c)); }).join('') + k.quiet(w('undo') || 'Undo', 'data-tlg="cn" data-cn="del"') + '</div>' +
+        '<div class="tlg-bgo">' + k.main(k.WORDS.check, 'data-tlg="cn" data-cn="ok"') + '</div></div>';
+    } else if (R.world) {   /* WORLD (G-E6): the scene is the input; these keys are for the keyboard and screen readers only (off screen until focused) */
+      R.world.forEach(function (t, i) { keys += '<div class="tlg-c' + (fix ? (t.v === String(it.a) ? ' tlg-c-right' : ' tlg-c-off') : '') + '">' + k.quiet(t.name, 'data-tlg="wt" data-wt="' + i + '" aria-keyshortcuts="' + (i + 1) + '"') + '</div>'; });
+      pad = '<div class="tlg-pad tlg-keys tlg-long tlg-wkeys" role="group" aria-label="' + esc(w('land') || 'Land on it') + '">' + keys + '</div>';
+    } else if (R.choices) {   /* CHOICES (G-E1W): 2-4 big tiles from the button kit; a tap (or the keys 1-4) is the answer; no Check */
+      var longC = R.choices.some(function (c) { return c.length > 14; });
+      R.choices.forEach(function (c, i) { var st0 = fix ? (c === String(it.a) ? ' tlg-c-right' : ' tlg-c-off') : ''; keys += '<div class="tlg-c' + st0 + '">' + k.quiet(c, 'data-tlg="c" data-c="' + i + '" aria-keyshortcuts="' + (i + 1) + '"') + '</div>'; });
+      pad = '<div class="tlg-pad tlg-keys' + (longC ? ' tlg-long' : '') + (g.keys === 'big' ? ' tlg-big' : '') + '" role="group" aria-label="Choose one">' + keys + '</div>';   /* keys: 'big' (G-E4): tiles at 48 px (40 on a phone), B4 */
+    } else {
+      ['1', '2', '3', '4', '5', '6', '7', '8', '9'].forEach(function (d) { keys += k.quiet(d, 'data-tlg="k" data-k="' + d + '"'); });
+      keys += k.quiet('⌫', 'data-tlg="k" data-k="del" aria-label="Delete"') + k.quiet('0', 'data-tlg="k" data-k="0"') + k.main(k.WORDS.check, 'data-tlg="k" data-k="ok"');
+      var pd = padOf();   /* a game may ask for a minus key and a point key: TLGAME.register({ pad: { neg: true, dot: true } }) */
+      if (pd.neg) keys += k.quiet('−', 'data-tlg="k" data-k="neg" aria-label="Minus"');
+      if (pd.dot) keys += k.quiet('.', 'data-tlg="k" data-k="dot" aria-label="Point"');
+      pad = '<div class="tlg-pad" role="group" aria-label="Number pad">' + keys + '</div>';
+    }
+    S.say = sh.say || '';
+    var inSpan = '<span class="tlg-in' + (fix ? ' fix' : '') + '" id="tlg-in">' + esc(fix ? R.item.a : R.build || R.line || R.slide || R.coins ? '' : (R.typed || '')) + '</span>';
+    var q = spotQ ? spotQ : sh.html != null ? String(sh.html).replace('{in}', inSpan) : esc(sh.pre != null ? sh.pre : sh.text + ' = ') + inSpan + esc(sh.post || '');   /* sh.html: the game's own (escaped) markup, {in} marks the answer's place */
+    paint(top(title, prog + (R.streak >= 3 ? k.pill('now', R.streak + ' in a row') : '') + pace + (hook('hud', R) || '')) +
+      '<div class="tlg-card' + (R.world ? ' tlg-mid' : '') + '" id="tlg-card">' + (sh.tag ? '<div class="tlg-tag">' + esc(sh.tag) + '</div>' : '') + '<div class="tlg-q' + (sh.long ? ' long' : '') + '">' + q + '</div>' +
+      '<div class="tlg-sub" id="tlg-sub">' + (extra || '') + '</div>' + (extra ? '' : '<div class="tlg-help">' + k.quiet('How to do it', 'data-tlg="how"', 'tlk-small') + '</div>') + '</div>' +
+      pad);
+    var qq = document.querySelector('#tlg .tlg-q'); if (qq && !qq.classList.contains('long') && qq.scrollWidth > qq.clientWidth + 2) qq.classList.add('long');   /* a question that does not fit the card wraps, never runs off it */
+    if (R.shut) { var p0 = document.querySelector('#tlg .tlg-pad'); if (p0) { p0.setAttribute('inert', ''); p0.setAttribute('aria-disabled', 'true'); } }   /* the key gate: no key or Tab reaches the keys yet */
+  }
+  function padOf() { var g = GAMES[S && S.id] || {}; return g.pad || {}; }
+  /* the same number: "0.75" and ".75", "-3" and "−3" (the server re-checks with the same rule, gcSame_) */
+  function same(g, a) { g = String(g == null ? '' : g).replace(/\u2212/g, '-').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').trim(); a = String(a).replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"'); if (g === a) return true;
+    if (!/^-?(\d+\.?\d*|\.\d+)$/.test(g) || !/^-?(\d+\.?\d*|\.\d+)$/.test(a)) return false; return Math.abs(Number(g) - Number(a)) < 1e-9; }
+  function median(a) { if (!a.length) return 0; var b = a.slice().sort(function (x, y) { return x - y; }); return b[Math.floor((b.length - 1) / 2)]; }
+  function type(k) {
+    var R = S.round; if (!R || R.lock || S.screen !== 'play') return;
+    if (k === 'del') R.typed = R.typed.slice(0, -1);
+    else if (k === 'ok') { if (R.typed && /\d/.test(R.typed)) submit(); return; }
+    else if (k === 'neg') { if (!padOf().neg) return; R.typed = R.typed.charAt(0) === '-' ? R.typed.slice(1) : '-' + R.typed; }
+    else if (k === 'dot') { if (!padOf().dot || R.typed.indexOf('.') >= 0) return; R.typed += '.'; }
+    else if (R.typed.replace(/[-.]/g, '').length < 6) R.typed += k;
+    var i = document.getElementById('tlg-in'); if (i) i.textContent = R.typed;
+    sfx('type');
+    if (k !== 'neg' && k !== 'dot' && /\d$/.test(R.typed) && R.typed.length >= maxLen(R.item.lv)) submit();   /* checks itself at the level's longest answer (so it never tells him how many digits); shorter answers: Check or Enter */
+  }
+  function spotIt(i) {
+    var R = S.round; if (!R || R.lock || S.screen !== 'play' || !R.spot) return;
+    R.typed = String(i); R.shown = i === 'ok' ? (w('clean') || 'Clean') : (R.spot[Number(i)] || ''); submit();
+  }
+  function multiIt(i) {
+    var R = S.round; if (!R || R.lock || S.screen !== 'play' || !R.multi) return;
+    if (i === 'ok') { if (!R.multi.length) return; var sel = R.multi.slice().sort(function (a, b) { return a - b; }); R.typed = sel.join(','); R.shown = sel.map(function (j) { return R.spot[j]; }).join(' '); return submit(); }
+    var n = Number(i), at = R.multi.indexOf(n); if (at >= 0) R.multi.splice(at, 1); else R.multi.push(n);
+    var b = document.querySelector('#tlg [data-tlg="m"][data-m="' + n + '"]'); if (b) b.setAttribute('aria-pressed', at >= 0 ? 'false' : 'true'); sfx('type');
+  }
+  function block(i) {
+    var R = S.round; if (!R || R.lock || S.screen !== 'play' || !R.blocks) return;
+    if (i === 'ok') { if (R.typed) submit(); return; }
+    if (i === 'del') R.typed = R.typed.slice(0, -1); else if (R.typed.length < 40) R.typed += (/^\d+$/.test(i) && R.blocks[Number(i)] != null ? R.blocks[Number(i)] : String(i));
+    var el = document.getElementById('tlg-in'); if (el) el.textContent = R.typed; sfx('type');
+  }
+  function pips(n) {   /* a count as tally marks, 4 strokes and a bar for 5 then up to 4 more (the counting pegs, never a numeral); 0 is an empty dashed ring */
+    var S0 = '<svg viewBox="0 0 44 40" width="40" height="36" aria-hidden="true">', L = function (x) { return '<path d="M' + x + ' 9V31" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>'; }, h = '', i;
+    if (!n) return S0 + '<circle cx="22" cy="20" r="11" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 4"/></svg>';
+    n = Math.min(9, n); if (n < 5) { for (i = 0; i < n; i++) h += L(22 - (n - 1) * 2.75 + i * 5.5); return S0 + h + '</svg>'; }
+    for (i = 0; i < 4; i++) h += L(4 + i * 5.5); h += '<path d="M1.5 27L23.5 13" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>';
+    for (i = 0; i < n - 5; i++) h += L(29 + i * 4.5); return S0 + h + '</svg>';
+  }
+  function buildIt(i, n) {   /* n: the count for place i (a peg), or with add the change (+1 / -1 from the keys) */
+    var R = S.round; if (!R || R.lock || S.screen !== 'play' || !R.build) return;
+    if (i === 'ok') { if (!R.typed) return; R.shown = R.build.map(function (p) { return p.n + ' ' + (p.place || p.name); }).join(', '); submit(); return; }
+    var p = R.build[Number(i)]; if (!p) return; n = Math.max(0, Math.min(9, n)); if (n === p.n) return; p.n = n;
+    R.typed = String(R.build.reduce(function (t, q) { return t + q.n * q.value; }, 0));
+    var bs = document.querySelectorAll('#tlg [data-tlg="bd"][data-bd="' + i + '"]'); for (var j = 0; j < bs.length; j++) bs[j].setAttribute('aria-pressed', String(Number(bs[j].getAttribute('data-bn')) === n));
+    sfx('type'); world('build', { i: Number(i), n: n, item: R.item });
+  }
+  /* FILL and STEP (G-E1X): values are whole steps from min, so no float ever drifts; dec() writes the number exactly */
+  function decs(x) { var m = /\.(\d+)$/.exec(String(x)); return m ? m[1].length : 0; }
+  function lineOf(o, kind) { var st = Number(o.step) > 0 ? Number(o.step) : 1, mn = Number(o.min) || 0, mx = Number(o.max), d = Math.max(decs(st), decs(mn)), n = Math.round((mx - mn) / st);
+    if (!(n >= 1 && n <= 1000)) return null; var at = o.start == null ? 0 : Math.round((Number(o.start) - mn) / st);
+    return { kind: kind, min: mn, step: st, n: n, k: Math.max(0, Math.min(n, at)), big: Math.max(2, Math.round(Number(o.big) || 10)), d: d, count: !!o.count,
+      marks: (o.marks || []).slice(0, 41).map(function (m) { return { k: Math.round((Number(m.at) - mn) / st), label: String(m.label == null ? '' : m.label) }; }).filter(function (m) { return m.k >= 0 && m.k <= n; }) }; }
+  function dec(units, d) { var neg = units < 0, s = String(Math.abs(units)); if (d) { while (s.length <= d) s = '0' + s; s = s.slice(0, -d) + '.' + s.slice(-d); s = s.replace(/0+$/, '').replace(/\.$/, ''); } return (neg && s !== '0' ? '-' : '') + s; }
+  function lineVal(L) { if (L.count) return String(L.k); var p = Math.pow(10, L.d); return dec(Math.round(L.min * p) + L.k * Math.round(L.step * p), L.d); }
+  function stepLabel(L, n) { var u = L.count ? String(Math.abs(n)) : dec(Math.abs(n) * Math.round(L.step * Math.pow(10, L.d)), L.d); return (n < 0 ? '− ' : '+ ') + u; }
+  function lineSvg(L, show) {   /* fill: a tall gauge, the water up to the mark; step: a long line, the boat on its mark; marks labelled only as the game gives */
+    var fill = L.kind === 'fill', W0 = fill ? 120 : 640, H0 = fill ? 300 : 120, pos = function (k) { return fill ? 280 - 260 * k / L.n : 20 + 600 * k / L.n; }, h = '';
+    var tick = fill && L.n >= 50 && L.n % 10 === 0 ? 10 : L.n <= 200 ? 1 : L.n <= 1000 ? 10 : 100;   /* a gauge with a zoom: only the tenths on the tube (100 hairlines read as a grey stripe); the zoom shows the hundredths */
+    for (var k = 0; k <= L.n; k += tick) { var mj = k % 10 === 0, p0 = pos(k); h += fill ? '<path d="M' + (mj ? 30 : 40) + ' ' + p0 + 'H62" stroke="#24405e" stroke-width="' + (mj ? 2.4 : 1) + '"/>' : '<path d="M' + p0 + ' ' + (mj ? 46 : 52) + 'V64" stroke="#24405e" stroke-width="' + (mj ? 2.4 : 1) + '"/>'; }
+    L.marks.forEach(function (m) { var p1 = pos(m.k); if (m.label) h += fill ? '<text x="70" y="' + (p1 + 6) + '" font-size="18" font-weight="700" fill="#24405e">' + esc(m.label) + '</text>' : '<text x="' + p1 + '" y="90" font-size="18" font-weight="700" text-anchor="middle" fill="#24405e">' + esc(m.label) + '</text>'; });
+    var pk = pos(L.k), out = fill ? '<rect x="22" y="20" width="44" height="260" rx="10" fill="#e8f2fb" stroke="#24405e" stroke-width="2"/><rect x="24" y="' + pk + '" width="40" height="' + (280 - pk) + '" rx="8" fill="#3d8fd6" opacity=".85"/>' + h + '<path d="M14 ' + pk + 'H70" stroke="#0e5aa6" stroke-width="4" stroke-linecap="round"/>'
+      : '<path d="M20 58H620" stroke="#24405e" stroke-width="3"/>' + h + '<circle cx="' + pk + '" cy="40" r="12" fill="#e0533d" stroke="#fff" stroke-width="3"/>';
+    var sk = show == null ? null : L.count ? Math.round(Number(show)) : Math.round((Number(show) - L.min) / L.step);   /* the right mark after a miss (a count gauge counts its steps) */
+    if (sk != null && sk >= 0 && sk <= L.n) { out += fill ? '<path d="M8 ' + pos(sk) + 'H76" stroke="#1f8a4c" stroke-width="4" stroke-dasharray="6 4"/>' : '<circle cx="' + pos(sk) + '" cy="40" r="15" fill="none" stroke="#1f8a4c" stroke-width="4"/>'; }
+    if (fill && L.n >= 50 && L.n % 10 === 0) {   /* a zoom on the tenth he is in: the hundredths spaced wide enough to count (gate 2 review: 2.6 px apart smeared together) */
+      var g = L.n / 10, zk0 = sk != null && sk >= 0 && sk <= L.n ? sk : L.k, t0 = Math.min(L.n - g, Math.floor(zk0 / g) * g), zp = function (k) { return 260 - 220 * (k - t0) / g; }, zv = function (k) { var q = { count: L.count, min: L.min, step: L.step, d: L.d, k: k }; return lineVal(q); };
+      out += '<path d="M108 ' + pos(t0 + g) + 'L150 40M108 ' + pos(t0) + 'L150 260" stroke="#7d93ab" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>';
+      out += '<rect x="150" y="40" width="44" height="220" rx="6" fill="#e8f2fb" stroke="#24405e" stroke-width="2"/>';
+      if (L.k > t0) { var zk = zp(Math.min(L.k, t0 + g)); out += '<rect x="152" y="' + zk + '" width="40" height="' + (260 - zk) + '" fill="#3d8fd6" opacity=".85"/>'; }
+      for (var zz = t0; zz <= t0 + g; zz++) { var zy = zp(zz), zm = zz === t0 || zz === t0 + g; out += '<path d="M' + (zm ? 150 : 166) + ' ' + zy + 'H194" stroke="#24405e" stroke-width="' + (zm ? 2.4 : 1.4) + '"/>'; }
+      out += '<text x="200" y="46" font-size="16" font-weight="700" fill="#24405e">' + esc(zv(t0 + g)) + '</text><text x="200" y="266" font-size="16" font-weight="700" fill="#24405e">' + esc(zv(t0)) + '</text>';
+      if (L.k >= t0 && L.k <= t0 + g) out += '<path d="M144 ' + zp(L.k) + 'H198" stroke="#0e5aa6" stroke-width="3.5" stroke-linecap="round"/>';
+      if (sk != null && sk >= t0 && sk <= t0 + g) out += '<path d="M140 ' + zp(sk) + 'H200" stroke="#1f8a4c" stroke-width="4" stroke-dasharray="6 4"/>';   /* the right mark in the zoom too: he counts the hundredths to it */
+      W0 = 252;
+    }
+    return '<svg class="tlg-lsvg' + (fill ? ' tall' : '') + '" viewBox="0 0 ' + W0 + ' ' + H0 + '" role="img" aria-label="' + (fill ? 'A gauge' : 'A number line') + '">' + out + '</svg>';
+  }
+  function linePtr(e, start) {   /* the mark goes where he touches: the tall gauge, its tenth zoom, or the long line */
+    var R = S && S.round; if (!R || !R.line || R.lock || S.screen !== 'play') return false;
+    var sv = start ? (e.target && e.target.closest && e.target.closest('#tlg .tlg-lsvg')) : document.querySelector('#tlg .tlg-lsvg'); if (!sv) return false;
+    var L = R.line, vb = sv.viewBox && sv.viewBox.baseVal, rc = sv.getBoundingClientRect(); if (!vb || !rc.width || !rc.height) return false;
+    var x = (e.clientX - rc.left) / rc.width * vb.width, y = (e.clientY - rc.top) / rc.height * vb.height, k;
+    if (L.kind === 'fill') { if (vb.width > 200 && x >= 140) { var g = L.n / 10, t0 = Math.min(L.n - g, Math.floor(L.k / g) * g); k = t0 + Math.round((260 - y) / 220 * g); } else k = Math.round((280 - y) / 260 * L.n); }
+    else k = Math.round((x - 20) / 600 * L.n);
+    k = Math.max(0, Math.min(L.n, k)); if (k !== L.k) lineIt(k - L.k); return true; }
+  function lineIt(n) {
+    var R = S.round; if (!R || R.lock || S.screen !== 'play' || !R.line) return;
+    if (n === 'ok') { R.shown = R.typed; submit(); return; }
+    var L = R.line, k0 = Math.max(0, Math.min(L.n, L.k + Number(n))); if (k0 === L.k) return; L.k = k0; R.typed = lineVal(L);
+    var sv = document.querySelector('#tlg .tlg-lsvg'); if (sv) sv.outerHTML = lineSvg(L, null); sfx('type'); world('line', { k: L.k, n: L.n, value: R.typed, item: R.item });
+  }
+  /* SLIDE (G-E1X): the digits keep their order; 'at' is the place of the last digit (0 ones, -1 tenths, 2 hundreds) */
+  var PLACES = { 4: 'ten-thousands', 3: 'thousands', 2: 'hundreds', 1: 'tens', 0: 'ones', '-1': 'tenths', '-2': 'hundredths', '-3': 'thousandths' },
+    PL_SHORT = { 4: 'TTh', 3: 'Th', 2: 'H', 1: 'T', 0: 'O', '-1': 't', '-2': 'h', '-3': 'th' };   /* the short names a phone shows, as on a class place-value chart */
+  function slideOf(o) { var ds = String(o.digits || '').replace(/\D/g, ''), hi = o.hi == null ? 4 : Math.min(4, Number(o.hi)), lo = o.lo == null ? -3 : Math.max(-3, Number(o.lo)), at = Number(o.at) || 0;
+    if (!ds || ds.length > hi - lo + 1) return null; at = Math.max(lo, Math.min(hi - ds.length + 1, at)); return { ds: ds, at: at, hi: hi, lo: lo }; }
+  function slideVal(L) { return L.at >= 0 ? String(Number(L.ds + new Array(L.at + 1).join('0'))) : dec(Number(L.ds), -L.at); }
+  function slideHtml(L) {   /* one column per place, the point fixed after the ones; a load tile per digit, a 0 tile in every empty column between the load and the point */
+    var top = L.at + L.ds.length - 1, h = '';
+    for (var p = L.hi; p >= L.lo; p--) { var j = top - p, tile = '';
+      if (j >= 0 && j < L.ds.length) tile = '<b class="tlg-tile">' + L.ds.charAt(j) + '</b>'; else if ((p >= 0 && p < L.at) || (p === 0 && top < 0) || (p < 0 && p > top)) tile = '<b class="tlg-tile z">0</b>';
+      h += '<div class="tlg-col' + (p === 0 ? ' one' : '') + '"><small aria-label="' + PLACES[p] + '"><span class="tlg-plf">' + PLACES[p] + '</span><span class="tlg-pls">' + PL_SHORT[p] + '</span></small>' + (tile || '<i></i>') + '</div>' + (p === 0 && L.lo < 0 ? '<div class="tlg-pt">.</div>' : ''); }
+    return '<div class="tlg-arm" aria-label="The load spells ' + slideVal(L) + '">' + h + '</div>';
+  }
+  function slideIt(n) {
+    var R = S.round; if (!R || R.lock || S.screen !== 'play' || !R.slide) return;
+    if (n === 'ok') { R.shown = R.typed; submit(); return; }
+    var L = R.slide, a2 = L.at + Number(n); if (a2 < L.lo || a2 + L.ds.length - 1 > L.hi) { sfx('tap'); return; } L.at = a2; R.typed = slideVal(L);
+    var el = document.querySelector('#tlg .tlg-arm'); if (el) el.outerHTML = slideHtml(L); sfx('type'); world('slide', { at: L.at, value: R.typed, item: R.item });
+  }
+  /* CENTS (G-E1X): up to 4 kinds of coin; the tray shows the coins and the cents he laid out, never the dollars added in */
+  function coinsOf(o) { var ks = (o.coins || []).slice(0, 4).map(function (c) { return { name: String(c.name || ''), value: Math.round(Number(c.value)) || 1, pic: String(c.pic || '') }; });
+    return ks.length ? { pre: String(o.pre || ''), kinds: ks, max: Math.round(Number(o.max)) || 99, laid: [] } : null; }
+  function coinPic(c) { var r = c.value >= 25 ? 15 : c.value >= 10 ? 11 : c.value >= 5 ? 13 : 12, col = c.value === 1 ? '#b8743a' : '#a9b3bd';
+    return '<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="' + r + '" fill="' + col + '" stroke="#5b4a2e" stroke-width="2"/></svg>'; }
+  function centsOf(C) { return C.laid.reduce(function (t, i) { return t + C.kinds[i].value; }, 0); }
+  function coinTray(C) { var c = centsOf(C);
+    return '<div class="tlg-tray" aria-live="polite">' + (C.pre ? '<span class="tlg-pre">' + esc(C.pre) + '</span> ' : '') + '<span class="tlg-coins">' + C.laid.map(function (i) { return coinPic(C.kinds[i]); }).join('') + '</span> <b class="tlg-ct">' + c + ' ' + (c === 1 ? 'cent' : 'cents') + '</b></div>'; }
+  function coinIt(i) {
+    var R = S.round; if (!R || R.lock || S.screen !== 'play' || !R.coins) return;
+    var C = R.coins;
+    if (i === 'ok') { if (!C.laid.length) return; R.typed = String(centsOf(C)); R.shown = C.kinds.map(function (k0, j) { var m = C.laid.filter(function (x) { return x === j; }).length; return m ? m + ' ' + (m === 1 ? k0.name : /[^aeiou]y$/.test(k0.name) ? k0.name.slice(0, -1) + 'ies' : k0.name + 's') : ''; }).filter(Boolean).join(', '); submit(); return; }
+    if (i === 'del') C.laid.pop(); else { i = Number(i); if (!C.kinds[i] || centsOf(C) + C.kinds[i].value > C.max) { sfx('tap'); return; } C.laid.push(i); }
+    R.typed = String(centsOf(C)); var el = document.querySelector('#tlg .tlg-tray'); if (el) el.outerHTML = coinTray(C); sfx('type'); world('cents', { cents: centsOf(C), item: R.item });
+  }
+  function orderIt(i) {
+    var R = S.round; if (!R || R.lock || R.shut || S.screen !== 'play' || !R.order) return;
+    var undo = i === 'del', j0;
+    if (undo) { if (!R.picked.length) return; j0 = R.picked.pop(); } else { i = Number(i); if (R.order[i] == null || R.picked.indexOf(i) >= 0) return; R.picked.push(i); j0 = i; }
+    R.typed = R.picked.map(function (j) { return R.order[j]; }).join(', '); R.shown = R.picked.map(function (j) { return R.order[j]; }).join(' → '); sfx('type');
+    world('pick', { i: j0, tile: R.order[j0], undo: undo, at: undo ? R.picked.length : R.picked.length - 1, picked: R.picked.slice(), n: R.order.length, item: R.item });   /* the scene plays that step on the model (Undo takes it back) */
+    if (R.picked.length === R.order.length) return submit();
+    drawPlay();
+  }
+  function land(i) {   /* WORLD: he landed on lit target i (a tap in the scene, a key, or Enter) */
+    var R = S && S.round; if (!R || R.lock || R.shut || S.screen !== 'play' || !R.world || !R.world[i]) return;
+    R.typed = R.world[i].v; R.shown = R.world[i].name; submit();
+  }
+  function aim(i) {   /* WORLD: the keys 1-9 and Tab put the keyboard on lit target i; the scene shows where it is */
+    var R = S && S.round; if (!R || R.lock || R.shut || !R.world || !R.world[i]) return; R.aim = i;
+    var b = document.querySelector('#tlg [data-tlg="wt"][data-wt="' + i + '"]'); if (b && document.activeElement !== b) b.focus();
+    world('focus', { i: i, v: R.world[i].v, name: R.world[i].name, item: R.item });
+  }
+  function choose(i) {
+    var R = S.round; if (!R || R.lock || S.screen !== 'play' || !R.choices || R.choices[i] == null) return;
+    R.typed = R.choices[i]; var b = document.querySelector('#tlg [data-tlg="c"][data-c="' + i + '"]'); if (b) b.setAttribute('aria-pressed', 'true');
+    submit();
+  }
+  function submit() {
+    var R = S.round, it = R.item; if (R.lock) return; R.lock = true;
+    var ms = Math.round(now() - R.t0), ok = same(R.typed, it.a);
+    R.answers.push({ lv: it.lv, d: it.d, g: R.typed, ms: ms, h: R.helped ? 1 : 0, ok: ok });
+    var card = document.getElementById('tlg-card');
+    if (ok) {
+      R.streak++; if (R.mode !== 'place') R.stones++; R.fixed = R.fixed || {}; R.fixed[JSON.stringify(it.d)] = 1;
+      if (card) card.classList.add('ok');
+      sfx(R.streak && R.streak % 10 === 0 ? 'combo' : 'right');
+      var hold = world('answer', { ok: true, item: it, ms: ms, streak: R.streak, stones: R.stones, need: R.need, n: R.answers.length });   /* a world may ask for its move to be seen first: up to 1.6 s */
+      if (R.mode === 'play' && typeof GAMES[S.id].follow === 'function') { try { var fd = GAMES[S.id].follow(it); if (fd && rightOf(it.lv, fd) != null && JSON.stringify(fd) !== JSON.stringify(it.d) && lvOf(it.lv).items.some(function (x) { return JSON.stringify(x) === JSON.stringify(fd); })) R.follow = { lv: it.lv, d: fd, a: rightOf(it.lv, fd), op: it.op, follow: true }; } catch (e) {} }   /* optional follow(item): after a right answer, an item of the same level to come next */
+      var ie = document.getElementById('tlg-in'); if (ie && !ie.textContent) { ie.textContent = it.a; ie.classList.add('fix'); }   /* a gauge, slide or coins answer: while the world plays its move he sees what he made, written ("47/100 = 0.47") */
+      R.timer = setTimeout(after, reduce() ? 120 : Math.max(260, Math.min(1600, Number(hold) || 0)));
+    } else {
+      R.streak = 0; if (card) card.classList.add('no'); sfx('wrong');
+      R.recent = (R.recent || []).concat([R.answers.length]).filter(function (x) { return x > R.answers.length - 5; }); if (R.recent.length >= 2) { R.ease = 3; R.recent = []; }
+      var n = R.answers.length; if (R.mode !== 'place') R.due.push({ at: n + 3, item: it }, { at: n + 8, item: it });   /* a miss comes back 3 and 8 answers later */
+      world('answer', { ok: false, item: it, ms: ms, streak: 0, stones: R.stones, need: R.need, n: R.answers.length });
+      var g = GAMES[S.id], pic = ''; try { pic = g.why ? g.why(it, R.typed) : '';   /* his own answer too, so the picture can name his mistake */ } catch (e) { pic = ''; }
+      drawPlay('<div class="tlg-typed">' + esc(w('picked') || (R.build ? 'You built' : R.line ? 'You set' : R.slide ? 'Your load spells' : R.coins ? 'You laid out' : R.choices || R.spot || R.order || R.world ? 'You picked' : 'You typed')) + ' <s>' + esc(R.shown || R.typed) + '</s></div><div class="tlg-why">' + pic + '</div>', true);
+      var ms0 = null; try { ms0 = g.missSay ? g.missSay(it) : null; } catch (e) { ms0 = null; }
+      S.say = ms0 || show(it).say + ' is ' + it.a + '.';
+      R.timer = setTimeout(after, 2200);
+    }
+  }
+  function after() {
+    var R = S.round; if (!R) return;
+    if (R.mode === 'place') {
+      var last = R.answers[R.answers.length - 1], tgt = S.view.target;
+      R.pn++; if (last.ok && last.ms <= tgt && last.ms >= 400) R.pok = (R.pok || 0) + 1;
+      var bad = R.pn - (R.pok || 0), pass = R.pok >= 2 && bad <= 1, fail = bad >= 2;   /* 2 right at speed out of at most 3: one slow or wrong answer may pass (playtest #1252) */
+      if (pass || fail || R.pn >= 3) { if (!pass || R.pi >= R.plan.length - 1 || R.answers.length >= 38) return endRound(); R.pi++; R.pn = 0; R.pok = 0; }
+      return nextItem();
+    }
+    if (R.stones >= R.need || R.answers.length >= 40) return endRound();
+    nextItem();
+  }
+  function endRound() {
+    var R = S.round; S.screen = 'saving'; R.lock = true; clearTimeout(R.timer); clearTimeout(R.gateT);
+    var gw = GAMES[S.id].world, hold = 0, me = S;   /* finale: the world's own moment when the goal is reached (a door swings open), at most 2 s; the save runs meanwhile */
+    if (!S.closeAfter && gw && typeof gw.finale === 'function' && R.stones >= R.need) { try { hold = Math.max(0, Math.min(2000, Number(gw.finale({ stones: R.stones, need: R.need, mode: R.mode, lv: R.lv }, S.api)) || 0)); } catch (e) { hold = 0; } }
+    var t0 = Date.now(), after = function (fn) { var left = hold - (Date.now() - t0); if (left > 0) setTimeout(function () { if (S === me) fn(); }, left); else fn(); };
+    if (!hold) paint(top(GAMES[S.id].name) + '<div class="tlg-panel"><h2>Saving your ' + w('level') + '…</h2></div>');
+    else { try { var pp = document.querySelector('#tlg .tlg-top .tlk-prog'); if (pp) pp.textContent = w('Units') + ' ' + R.stones + ' of ' + R.need;
+        Array.prototype.forEach.call(document.querySelectorAll('#tlg .tlg-top .tlk-now'), function (pn) { if (/ in a row$/.test(pn.textContent) && R.streak >= 3) pn.textContent = R.streak + ' in a row'; });
+        var u0 = ui(); if (u0) u0.classList.add('tlg-fin'); } catch (e) {}   /* the finale: the bar shows the goal reached; the card and tiles step aside so the world's moment shows */
+      after(function () { if (S.screen === 'saving') paint(top(GAMES[S.id].name) + '<div class="tlg-panel"><h2>Saving your ' + w('level') + '…</h2></div>'); }); }
+    var payload = { id: R.id, mode: R.mode, lv: R.lv, push: !!S.push, answers: R.answers.map(function (a) { return { lv: a.lv, d: a.d, g: a.g, ms: a.ms, h: a.h }; }) };
+    (S.preview ? Promise.resolve(previewResult(R)) : call('gcSave', tok(), st().id, S.id, payload)).then(function (res) { if (S === me) after(function () { saved(res); }); }).catch(function (e) {
+      if (S !== me) return; if (S.closeAfter) { S.closeAfter = false; S.round = null; S.screen = 'closing'; return close(); }
+      S.screen = 'error';
+      paint(top(GAMES[S.id].name) + '<div class="tlg-panel"><h2>We could not save that round</h2><p>Your answers are still here. Check the internet and try again.</p><div class="tlg-acts">' + K().main(K().WORDS.tryAgain, 'data-tlg="retry"') + '</div></div>');
+    });
+  }
+  function previewResult(R) {   /* staff preview: what a boy sees, worked out on the page; nothing is sent, saved or paid */
+    var v = S.view, ok = R.answers.filter(function (a) { return a.ok; }).length;
+    return { ok: true, preview: true, paid: [], cents: 0, bad: 0, qualified: false, newBest: false, best: 0, mastered: [], built: '', placedNow: [], cur: v.cur, levels: v.levels, today: v.today, bossDays: v.boss,
+      bossWon: R.mode === 'boss' && R.answers.length && ok / R.answers.length >= 0.9 ? R.lv : '', note: { n: R.onLv, need: 12, acc: R.answers.length ? Math.round(ok * 100 / R.answers.length) : 0, target: v.target } };
+  }
+  function saved(res) {
+    if (S.closeAfter) { S.round = null; S.closeAfter = false; S.screen = 'closing'; if (res && res.ok && res.balance != null && st()) st().balance = res.balance; return close(); }
+    var R = S.round; if (!res || !res.ok) { S.screen = 'error'; paint(top(GAMES[S.id].name) + '<div class="tlg-panel"><h2>That did not save</h2><p>' + esc(res && res.why === 'k1' ? 'This game is for older boys.' : res && (res.why === 'round' || res.why === 'time') ? 'That round could not count. Start a new one.' : 'Please try again.') + '</p><div class="tlg-acts">' + K().main(K().WORDS.close, 'data-tlg="close"') + '</div></div>'); return; }
+    S.view.levels = res.levels || S.view.levels; S.view.cur = res.cur; S.view.today = res.today || S.view.today; S.view.boss = res.bossDays || S.view.boss; if (R.mode === 'place') S.view.placed = true;
+    var s0 = st();
+    if (s0) {
+      if (res.balance != null) s0.balance = res.balance;
+      var changed = false;
+      (res.masteredSkills || []).forEach(function (id) { s0.skills = s0.skills || {}; if (!(s0.skills[id] && s0.skills[id].m)) { s0.skills[id] = { m: true, at: Date.now(), first: false, stars: 3, game: S.id }; changed = true; } });
+      if (changed && typeof saveStudent === 'function') { try { saveStudent(s0); } catch (e) {} }
+    }
+    if (res.cents) sfx('coin');
+    if (R.mode === 'place') {
+      var cur = lvOf(res.cur);
+      S.round = null;
+      return map((res.placedNow || []).length ? 'You already know ' + res.placedNow.length + (res.placedNow.length === 1 ? ' ' + w('level') : ' ' + w('levels')) + '! Your ' + w('trail') + ' starts at ' + (cur ? cur.name : 'the top') + '.' : 'Your ' + w('trail') + ' starts at the first ' + w('level') + '. Let\'s ' + w('build').toLowerCase() + ' it!');
+    }
+    var oks = R.answers.filter(function (a) { return a.ok; }), acc = R.answers.length ? oks.length / R.answers.length : 0, med = median(oks.map(function (a) { return a.ms; }).filter(function (x) { return x >= 400; }));
+    var tgt = S.view.target * (S.push ? 0.8 : 1);
+    var stars = [acc >= 0.9, med && med <= tgt, !R.answers.some(function (a) { return a.h; })];
+    var lv = lvOf(R.lv), mastered = (res.mastered || []).indexOf(R.lv) >= 0, others = (res.mastered || []).filter(function (id) { return id !== R.lv; }).map(function (id) { return (lvOf(id) || {}).name || id; }), k = K();
+    var boss = R.mode === 'boss', nt = res.note || {}, goal = ((nt.target || S.view.target) / 1000).toFixed(1);
+    var head = boss ? (res.bossWon ? 'You passed the ' + w('test') + '!' : w('Test') + ': not yet') : mastered || (others.length && !res.built) ? w('Level') + ' ' + w('built') + ' for good!' : res.built ? w('Level') + ' ' + w('built') + '!' : R.stones >= R.need ? w('crossed') : 'Good work!';
+    var lines = [];
+    if (boss) lines.push(res.bossWon ? 'Every ' + w('level') + ' in this chapter is yours.' : 'You got ' + oks.length + ' of ' + R.answers.length + '. Pass with 9 out of 10 right, at ' + goal + ' seconds a ' + w('item') + '.');
+    else if (mastered) lines.push('You mastered ' + (lv ? lv.name : 'this ' + w('level')) + '. ' + w('higher'));
+    else if (res.built) lines.push(w('Level') + ' ' + w('built') + '! The next ' + w('level') + ' is open. Come back another day to make this one strong for good.');
+    else if (res.qualified) lines.push('A strong round! Strong rounds on this ' + w('level') + ': ' + ((lv && lv.days) || 1) + ' of 2 days.');
+    else if (nt.n != null && nt.n < nt.need) lines.push('Good practice! Play another round on ' + (lv ? lv.name : 'this ' + w('level')) + ' to count it.');
+    else if (nt.acc != null && nt.acc < 90) lines.push('You got ' + nt.acc + ' out of 100 right. Aim for 9 out of 10.');
+    else if (nt.med) lines.push('Goal: ' + goal + ' seconds a ' + w('item') + '. You: ' + (nt.med / 1000).toFixed(1) + '. Try to get a little faster.');
+    if (!boss && others.length) lines.push('Your review made ' + others.join(' and ') + ' strong for good!');
+    if (res.preview) lines.push('Staff preview: nothing was saved and no money was paid.');
+    if (res.newBest) lines.push('New best: ' + (res.best / 1000).toFixed(1) + ' seconds a ' + w('item') + '!');
+    var mins = (Date.now() - S.opened) / 60000, enough = mins >= 8;
+    if (enough) lines.push('Great practice today. Time to go back to your list.');
+    var sum = { right: oks.length, of: R.answers.length, stars: stars, medianMs: med, cents: res.cents, newBest: res.newBest, qualified: res.qualified, mastered: mastered, bossWon: res.bossWon, mode: R.mode, lv: R.lv, stones: R.stones, need: R.need, enough: enough, cur: S.view.cur };
+    world('roundEnd', sum);
+    var extra = hook('endLines', sum); if (extra && extra.length) lines = lines.concat(extra.filter(Boolean).map(String));
+    sfx(mastered || res.bossWon ? 'mastered' : res.newBest ? 'best' : 'done');
+    gsMusic(gsPick('map')); if (mastered) gsJingle('game-jingle-summit'); else if (res.bossWon) gsJingle('game-jingle-chapter');
+    S.screen = 'end'; S.round = null; S.say = head + ' ' + lines.join(' ');
+    paint(top(GAMES[S.id].name, moneyPill()) + '<div class="tlg-panel"><h2>' + esc(head) + '</h2>' +
+      '<div class="tlg-stars" aria-label="' + stars.filter(Boolean).length + ' of 3 stars">' + stars.map(function (x) { return '<span class="' + (x ? '' : 'off') + '">★</span>'; }).join('') + '</div>' +
+      '<div class="tlg-stats">' + k.box('prog', 'Right', oks.length + ' of ' + R.answers.length) + (med ? k.box('rank', 'Speed', (med / 1000).toFixed(1) + ' seconds a ' + w('item')) : '') + k.box('money', 'Earned', money(res.cents)) + '</div>' +
+      lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') +
+      '<p style="font-size:14px;color:#617088">Get a star for: 9 out of 10 right. Fast enough. No help.</p>' +
+      '<div class="tlg-acts">' + (enough ? k.main('Back to my list', 'data-tlg="close"') + (S.view.cur ? k.quiet('One more ' + w('round'), 'data-tlg="play"') : '') : (S.view.cur ? k.main('Next ' + w('round'), 'data-tlg="play"') : '') + k.quiet('My ' + w('trail'), 'data-tlg="map"')) + (mastered || res.bossWon ? kingdomBtn('See it in my Kingdom') : '') + '</div></div>');
+  }
+  function how() {
+    var R = S.round; if (!R || S.screen !== 'play') return; R.helped = true;
+    var g = GAMES[S.id], h = g.howTo ? g.howTo(R.item) : { steps: [], example: '' }, k = K();
+    S.screen = 'how'; S.say = (h.steps || []).join(' ');
+    paint(top('How to do it') + '<div class="tlg-panel"><h2>How to do it</h2><ol class="tlg-steps">' + (h.steps || []).map(function (s0) { return '<li>' + esc(s0) + '</li>'; }).join('') + '</ol>' +
+      (h.example ? '<div class="tlg-ex"><b>Example:</b> ' + esc(h.example) + '</div>' : '') + (h.pic || '') + '<div class="tlg-acts">' + k.main('Back to my question', 'data-tlg="unhow"') + '</div></div>');
+  }
+
+  /* ---------- open and close ---------- */
+  function close() {
+    if (!S) return;
+    if (S.screen === 'saving') { S.closeAfter = true; return; }   /* saving: the game closes itself when the save comes back */
+    if (S && S.round && S.round.answers.length && (S.screen === 'play' || S.screen === 'how')) { S.closeAfter = true; return endRound(); }   /* never throw away answers he already gave */
+    try { var gw = GAMES[S.id].world; if (gw && gw.destroy) gw.destroy(S.api); } catch (e) {}
+    if (S.round) clearTimeout(S.round.gateT);
+    document.removeEventListener('keydown', onKey, true);
+    var r = el(); if (r) r.remove(); document.body.classList.remove('tlg-on');
+    gsMusicStop(400); GS.want = ''; var back = S && S.onClose; S = null; sfx('close');
+    try { if (back) back(); } catch (e) {}
+  }
+  function onKey(e) {
+    if (!S) return;
+    if (e.key === 'Escape') { e.preventDefault(); return close(); }
+    if (S.screen !== 'play') return;
+    if (S.round && S.round.shut) { if (!e.ctrlKey && !e.metaKey && !e.altKey) e.preventDefault(); return; }   /* the key gate: no key (1-9, Enter, Tab, letters) answers before the targets show */
+    if (S.round && S.round.blocks) { if (e.key === 'Enter') { e.preventDefault(); block('ok'); } else if (e.key === 'Backspace') { e.preventDefault(); block('del'); } else if (e.key.length === 1 && /[A-Za-z'\u2019.,!?\-\u2014]/.test(e.key)) { e.preventDefault(); block(e.key); } return; }
+    if (S.round && S.round.multi) { if (e.key === 'Enter') { e.preventDefault(); multiIt('ok'); } return; }
+    if (S.round && S.round.spot) return;
+    if (S.round && S.round.build) { var bi = /^Digit[1-4]$/.test(e.code || '') ? Number(e.code.slice(5)) - 1 : /^[1-4]$/.test(e.key) ? Number(e.key) - 1 : -1;
+      if (bi >= 0) { e.preventDefault(); buildIt(bi, S.round.build[bi] ? S.round.build[bi].n + (e.shiftKey ? -1 : 1) : 0); }
+      else if (e.key === 'Backspace') { e.preventDefault(); for (var bj = S.round.build.length - 1; bj >= 0; bj--) if (S.round.build[bj].n) { buildIt(bj, S.round.build[bj].n - 1); break; } }
+      else if (e.key === 'Enter') { e.preventDefault(); buildIt('ok'); } return; }
+    if (S.round && S.round.line) { var lm = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: S.round.line.big, PageDown: -S.round.line.big }[e.key];
+      if (lm) { e.preventDefault(); lineIt(lm); } else if (e.key === 'Enter') { e.preventDefault(); lineIt('ok'); } return; }
+    if (S.round && S.round.slide) { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); slideIt(e.key === 'ArrowLeft' ? 1 : -1); } else if (e.key === 'Enter') { e.preventDefault(); slideIt('ok'); } return; }
+    if (S.round && S.round.coins) { if (/^[1-4]$/.test(e.key)) { e.preventDefault(); coinIt(Number(e.key) - 1); } else if (e.key === 'Backspace') { e.preventDefault(); coinIt('del'); } else if (e.key === 'Enter') { e.preventDefault(); coinIt('ok'); } return; }
+    if (S.round && S.round.order) { if (/^[1-4]$/.test(e.key)) { e.preventDefault(); orderIt(Number(e.key) - 1); } else if (e.key === 'Backspace') { e.preventDefault(); orderIt('del'); } return; }
+    if (S.round && S.round.choices) { if (/^[1-4]$/.test(e.key)) { e.preventDefault(); choose(Number(e.key) - 1); } return; }
+    if (S.round && S.round.world) { var WR = S.round, wn = WR.world.length;
+      if (/^[1-9]$/.test(e.key) && Number(e.key) <= wn) { e.preventDefault(); aim(Number(e.key) - 1); }
+      return; }   /* Tab moves the focus through the lit targets' keys (focusin tells the scene) and Enter on one lands, as on any button */
+    if (/^[0-9]$/.test(e.key)) { e.preventDefault(); type(e.key); }
+    else if (e.key === '-' && padOf().neg) { e.preventDefault(); type('neg'); }
+    else if (e.key === '.' && padOf().dot) { e.preventDefault(); type('dot'); }
+    else if (e.key === 'Backspace') { e.preventDefault(); type('del'); }
+    else if (e.key === 'Enter') { e.preventDefault(); type('ok'); }
+  }
+  var GATED = { k: 1, c: 1, wt: 1, s: 1, b: 1, m: 1, bd: 1, o: 1, ln: 1, sl: 1, cn: 1 };
+  function onClick(e) {
+    var b = e.target.closest && e.target.closest('[data-tlg]'); if (!b || !S) return;
+    var a = b.getAttribute('data-tlg');
+    if (S.round && S.round.shut && S.screen === 'play' && GATED[a]) return;   /* the key gate: the key buttons are inert until the targets show */
+    if (a === 'k') return type(b.getAttribute('data-k'));
+    if (a === 'c') return choose(Number(b.getAttribute('data-c')));
+    if (a === 'wt') return land(Number(b.getAttribute('data-wt')));
+    if (a === 's') return spotIt(b.getAttribute('data-s'));
+    if (a === 'b') return block(b.getAttribute('data-b'));
+    if (a === 'm') return multiIt(b.getAttribute('data-m'));
+    if (a === 'bd') return buildIt(b.getAttribute('data-bd'), Number(b.getAttribute('data-bn')));
+    if (a === 'o') return orderIt(b.getAttribute('data-o'));
+    if (a === 'ln') { var lv0 = b.getAttribute('data-ln'); return lineIt(lv0 === 'ok' ? 'ok' : Number(lv0)); }
+    if (a === 'sl') { var sv0 = b.getAttribute('data-sl'); return slideIt(sv0 === 'ok' ? 'ok' : Number(sv0)); }
+    if (a === 'cn') return coinIt(b.getAttribute('data-cn'));
+    if (a === 'close') return close();
+    if (a === 'say') return say(S.say || '');
+    if (a === 'go') { sfx('tap'); return S.view.placed ? map() : startRound('place'); }
+    if (a === 'play') { sfx('lesson'); return startRound('play'); }
+    if (a === 'replace') { sfx('tap'); return startRound('place'); }
+    if (a === 'old') { sfx('lesson'); if (S.preview) S.view.cur = b.getAttribute('data-lv'); return startRound('play', b.getAttribute('data-lv')); }
+    if (a === 'boss') { sfx('lesson'); return startRound('boss', b.getAttribute('data-ch')); }
+    if (a === 'map') { sfx('tap'); return map(); }
+    if (a === 'push') { S.push = !S.push; sfx(S.push ? 'toggleOn' : 'toggleOff'); return map(); }
+    if (a === 'how') { sfx('tool'); return how(); }
+    if (a === 'unhow') { var R = S.round; S.screen = 'play'; drawPlay(); R.t0 = now(); return; }
+    if (a === 'retry') return endRound();
+    if (a === 'kingdom') { sfx('tap'); try { W.TLKINGDOM.open({ from: S.id }); } catch (x) {} return; }
+  }
+  W.TLGAME = {
+    register: function (g) { if (g && g.id) GAMES[g.id] = g; },
+    has: function (id) { return !!GAMES[id]; },
+    list: function () { return Object.keys(GAMES).map(function (k) { var g = GAMES[k]; return { id: k, name: g.name, subj: g.subj || '', blurb: g.blurb || '', icon: g.icon || '' }; }); },   /* the Game Pavilion lists every learning game from here (G-DOORS) */
+    open: function (id, opts) {
+      opts = opts || {};
+      if (!GAMES[id] || S || young()) return false;
+      var s0 = st(); if (!s0 || !s0.id || !tok()) return false;
+      css();
+      var r = document.createElement('div'); r.id = 'tlg'; r.setAttribute('role', 'dialog'); r.setAttribute('aria-label', GAMES[id].name);
+      r.innerHTML = '<div class="tlg-world"></div><div class="tlg-ui"></div>'; document.body.appendChild(r); document.body.classList.add('tlg-on');
+      r.addEventListener('click', onClick); document.addEventListener('keydown', onKey, true);
+      r.addEventListener('pointerdown', function (e) { if (linePtr(e, true)) { S.ldrag = true; e.preventDefault(); } });   /* tap or drag on the gauge or line sets his mark there */
+      r.addEventListener('pointermove', function (e) { if (S && S.ldrag) linePtr(e, false); });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) { r.addEventListener(ev, function () { if (S) S.ldrag = false; }); });
+      r.addEventListener('focusin', function (e) { var b = e.target && e.target.closest && e.target.closest('[data-tlg="wt"]'); if (b && S && S.round && S.round.aim !== Number(b.getAttribute('data-wt'))) aim(Number(b.getAttribute('data-wt'))); });
+      S = { id: id, from: opts.from || '', onClose: opts.onClose, opened: Date.now(), push: false, screen: 'load', view: null, preview: !!opts.preview,
+        api: { flat: reduce(), reduce: reduce(), sfx: sfx, say: say, sound: gsSound, music: gsMusic, setFlat: function (f) { if (S) S.api.flat = !!f; },
+          answer: function (v) { var R = S && S.round; if (!R || !R.world || R.shut) return false; for (var i = 0; i < R.world.length; i++) if (R.world[i].v === String(v)) { land(i); return true; } return false; },
+          live: liveCall,   /* the key gate (liveGate: true): api.live() the targets are shown now; api.live(ms) they will be in ms */
+          px: function (n) { if (S) S.wpx = Number(n) > 0 ? Number(n) : 0; } } };   /* a world-input scene reports the size of its smallest live target (B4) */
+      gsCtx(); gsPreload();   /* he just tapped to open the game: the audio may start now */
+      world('mount', r.querySelector('.tlg-world'));
+      paint(top(GAMES[id].name) + '<div class="tlg-panel"><h2>' + esc(GAMES[id].name) + '</h2><p>Getting your ' + w('trail') + ' ready…</p></div>');
+      sfx('open');
+      (opts.preview ? call('gcPreview', opts.preview, id, opts.grade || 5) : call('gcMine', tok(), s0.id, id)).then(function (v) {   /* opts.preview: a staff token from the Curriculum Preview */
+        if (!S) return;
+        if (!v || !v.ok) { close(); return; }
+        S.view = v; var rl = v.placed && opts.skill ? rungLevel(v, opts.skill) : '';
+        if (rl) startRound('play', rl); else if (v.placed) map(); else intro();   /* the story opens his first visit; after that he lands on his trail; from a lesson he plays that rung's level at once */
+      }).catch(function () { if (!S) return; paint(top(GAMES[id].name) + '<div class="tlg-panel"><h2>The game could not open</h2><p>Check the internet and try again.</p><div class="tlg-acts">' + K().main(K().WORDS.close, 'data-tlg="close"') + '</div></div>'); });
+      return true;
+    },
+    close: function () { if (S) close(); },
+    state: function () { return S; },
+    /* for the page checks (tests/lib/gamecheck.js) and test drivers, input: 'world' (docs/games/CORE-API.md):
+       isWorld() the item on screen (else the game) answers in the scene; targetPx() the smallest live target in px, from world.px(api) or the
+       last api.px(n), 0 when the world never said; pick(v) lands the lit target whose value is v as if he tapped it (a value that is not lit
+       lands a lit target that is not the answer, so a driver can miss on purpose), false while the key gate is shut; isLive() the gate is open */
+    isWorld: function () { if (!S) return false; var R = S.round; if (R && R.item && (S.screen === 'play' || S.screen === 'how')) return !!R.world; var g = GAMES[S.id]; return !!(g && g.input === 'world'); },
+    targetPx: function () { if (!S) return 0; var gw = GAMES[S.id].world, n = 0; if (gw && typeof gw.px === 'function') { try { n = Number(gw.px(S.api)) || 0; } catch (e) { n = 0; } } return n > 0 ? n : (S.wpx || 0); },
+    pick: function (v) {
+      var R = S && S.round; if (!R || !R.world || R.lock || R.shut || S.screen !== 'play') return false; v = String(v);
+      for (var i = 0; i < R.world.length; i++) if (R.world[i].v === v) { land(i); return true; }
+      for (var j = 0; j < R.world.length; j++) if (!same(R.world[j].v, R.item.a)) { land(j); return true; }
+      return false;
+    },
+    isLive: function () { var R = S && S.round; return !!(R && R.item && !R.shut && !R.lock && S.screen === 'play'); },
+    rungLevel: rungLevel
+  };
+
+  /* THE DOOR AT THE END OF A LESSON, FOR EVERY GAME (master prompt 1.4: "a lesson teaches, a game practises"; docs/GAME-PLAN.md section 2):
+     on the Done screen of a lesson a game covers (its register({covers}) : a RegExp or a list of lesson ids), after a good outcome, one quiet
+     button "Practice game: <name>" next to the lesson's own gold button (one gold button per screen). Never for K-1, in a quiet or solemn
+     lesson, or while a game is open. Moved here from GameSkyUI.html so every game gets it. */
+  var OKS = { mastered: 1, replayok: 1, bosswin: 1 };
+  function covers(g, id) { var c = g && g.covers; if (!c) return false; if (c instanceof RegExp) return c.test(id); return Array.isArray(c) && c.indexOf(id) >= 0; }
+  function gameFor(id) { var k = Object.keys(GAMES).filter(function (k) { return covers(GAMES[k], id); })[0]; return k || ''; }
+  /* THE RUNG'S OWN LEVEL (master prompt 1.5, section 1c): from a lesson, the game opens at a level for that lesson's skill that he may play now:
+     the one he is working on, else one he has built, mastered or was placed past (practice); a level he has not reached opens his trail instead. */
+  function rungLevel(v, skill) {
+    var ls = (v.levels || []).filter(function (l) { return l.skill === skill; }), pick = '';
+    ['working', 'built', 'mastered', 'placed'].some(function (s) { return ls.some(function (l) { if (l.state === s && l.id) { pick = l.id; return true; } return false; }); });
+    return pick;
+  }
+  function lessonDoor() {
+    try {
+      if (typeof A === 'undefined' || !A || A.view !== 'result' || !A.res || !OKS[A.res.outcome] || document.getElementById('tlg')) return;
+      var id = String(A.res.id || (A.play && A.play.id) || ''), k = gameFor(id); if (!k) return;
+      var b = document.body.classList; if (b.contains('tl-quiet') || b.contains('tlk-dark') || young()) return;
+      var foot = document.querySelector('#app .ob-foot'); if (!foot || foot.querySelector('[data-tlgdoor]') || !W.TLK) return;
+      foot.insertAdjacentHTML('afterbegin', TLK.quiet('Practice game: ' + GAMES[k].name, 'data-tlgdoor="' + esc(k) + '" data-skill="' + esc(id) + '"'));
+    } catch (e) {}
+  }
+  setInterval(lessonDoor, 700);
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-tlgdoor]'); if (!b) return; e.preventDefault(); W.TLGAME.open(b.getAttribute('data-tlgdoor'), { from: 'lesson', skill: b.getAttribute('data-skill') || '' }); });
+  W.TLGAME.sounds = function () { return { want: GS.want, music: GS.musId, jingle: GS.jingle || '', played: GS.played.slice(), loading: Object.keys(GS.wait).concat(Object.keys(GS.buf)) }; };   /* for the checks (tests/lib/games.js) */
+  W.TLGAME.gameFor = gameFor;   /* which game practises this lesson ('' for none) */
+  /* THE GAME IS THE PRACTICE (master prompt 1.4): a skill a game masters or practises (its register({skills}), the same lesson ids as the
+     server's GC_GAMES masters keys plus its practices list) is kept strong inside the game (the core's item picker brings mastered levels back), so the Daily Mix and the Quick
+     review no longer serve it as plain questions (Review.html, MasteryReview.html; ClassesBucket.js ycReviewDue_ on the server). */
+  W.TLGAME.practises = function (id) { id = String(id || ''); return Object.keys(GAMES).some(function (k) { var s = GAMES[k].skills; return Array.isArray(s) && s.indexOf(id) >= 0; }); };
+})();
+</script>

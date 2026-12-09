@@ -13,7 +13,7 @@ Each workstream edits **only its own files**. Nothing else.
 | A | `src/ShMoney.html` | `tests/lib/shell-money.js` | `bank` (My money, the Treasury), `store` (the Grand Market) |
 | B | `src/ShProfile.html` | `tests/lib/shell-profile.js` | `profile` (his room), `trophies` (the Trophy Hall), `passport` (Torah Tracks, Taryag Quest, Torah Plus, the Chumash page) |
 | C | `src/ShWork.html` | `tests/lib/shell-work.js` | `work` (My work), `map` (the Trail), and `SHK.subjects()` (set in its own file): the list of his subjects and levels that replaces the `tlFindLevelCard` chain |
-| D | `src/ShCity.html` | `tests/lib/shell-city.js` | `arena` (Chavrusa Arena), `games` (the Game Pavilion: Mistake Detective, Kodesh Quest), `workshop` (Block Builders, Chumash Lab) |
+| D | `src/ShCity.html` | `tests/lib/shell-city.js` | `arena` (Chavrusa Arena), `games` (the Game Pavilion: every learning game on the game core, Mistake Detective, Kodesh Quest), `workshop` (Block Builders, Chumash Lab) |
 | E | `src/ShPlaces.html` | `tests/lib/shell-places.js` | `canteen`, `library`, `olamhaba`, `music`, `talk` (Talk to my Rebbe) |
 
 - Your rows in `docs/SHELL-OVERHAUL.md`: tick only the rows for your places (other workstreams tick theirs; git merges different lines cleanly).

@@ -187,6 +187,22 @@ module.exports = async function keserServer() {
         t((await call('myRoom', [T])).result.trophies.find(x => x.id === 'lab-rashi').earned, 'finishing every Rashi Lab game earns the Rashi Reader trophy');
         /* a girl from before the room: her right answers are counted once from her saved steps */
         const old = db.docs.get('girls/' + gid); delete old.rights; const R3 = (await call('myRoom', [T])).result; t(R3.rights === 6, 'a girl from before the room gets her right answers counted from her saved steps (got ' + R3.rights + ')');
+        /* HER GEM SHOP (M. Heinemann 2026-12-02): she spends gems on her room; house points and her level still count every gem she earned */
+        const sg = db.docs.get('girls/' + gid), keep2 = sg.gems; sg.gems = 1100; delete sg.spent; delete sg.owned; delete sg.placed;
+        const hp0 = (await call('houses', [])).result.houses[sg.house];
+        let rr = (await call('myRoom', [T])).result.room; t(rr && rr.spend === 1100 && rr.placed.bed === 'bed-simple' && rr.owned.indexOf('bed-canopy') < 0 && rr.shop.every(x => typeof x.price === 'number'), 'shop: she starts with her room\'s free things and 1,100 gems to spend');
+        let b1 = await call('buyItem', [T, 'bed-canopy']); t(b1.ok && b1.result.spend === 500 && b1.result.placed.bed === 'bed-canopy' && b1.result.owned.indexOf('bed-canopy') >= 0, 'shop: buying the canopy bed (600) leaves 500 to spend and puts it in her room (got ' + JSON.stringify([b1.error, b1.result && b1.result.spend]) + ')');
+        t(/already have/.test(err(await call('buyItem', [T, 'bed-canopy']))), 'shop: she cannot buy the same thing twice');
+        t((await call('buyItem', [T, 'wall-gold'])).ok && (await call('myRoom', [T])).result.room.spend === 50, 'shop: royal gold (450) leaves 50');
+        t(/need 100 more gems/.test(err(await call('buyItem', [T, 'extra-fish']))), 'shop: not enough gems is refused and tells her how many more');
+        t((await call('myGems', [T])).result.gems === 1100 && (await call('myGems', [T])).result.spend === 50 && (await call('myRoom', [T])).result.level.name === 'Emerald', 'shop: spending never lowers her gems earned or her level');
+        t((await call('houses', [])).result.houses[sg.house] === hp0, 'shop: spending never takes points off her house');
+        t((await call('placeItem', [T, 'bed-simple'])).result.placed.bed === 'bed-simple' && (await call('placeItem', [T, 'bed-canopy'])).result.placed.bed === 'bed-canopy', 'shop: she can switch back and forth among what she owns, free');
+        t(/Buy it/.test(err(await call('placeItem', [T, 'lamp-chandelier']))) && /not in the shop/.test(err(await call('buyItem', [T, 'gold-car']))) && /not in the shop/.test(err(await call('buyItem', [T, { id: 'x' }]))), 'shop: she cannot put up what she has not bought, or buy what is not in the shop');
+        t(/girls only/.test(err(await call('buyItem', [ST, 'rug-round']))), 'shop: staff cannot buy');
+        const fr = (await call('placeItem', [T, 'chair-wood'])).result; t(fr && fr.placed.chair === 'chair-wood' && fr.owned.indexOf('frame-rainbow') >= 0 && fr.spend === 50 && (await call('myRoom', [T])).result.room.placed.rug === 'rug-none', 'shop: the free wooden chair goes up for nothing; the free rainbow picture is hers; her room still starts with a bare floor');
+        t(/already have/.test(err(await call('buyItem', [T, 'plant-small']))), 'shop: a free thing is never bought');
+        sg.gems = keep2;
       }
       for (let i = 0; i < 10; i++) await call('signUp', [{ first: 'Made', last: 'Up' + 'abcdefghij'[i], grade: '2', code: '10' + (10 + i), house: 'kehuna' }], '10.41.0.1');
       t(/Too many tries/.test(err(await call('signUp', [{ first: 'Made', last: 'Upk', grade: '2', code: '1099', house: 'malchus' }], '10.41.0.1'))), 'one device can make only 10 sign-ups in ten minutes');

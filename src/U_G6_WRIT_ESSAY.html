@@ -51,7 +51,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         m: P('04-sort', 'w48-best-evidence.webp', 800, 600, 'Two boys sort evidence cards: a folder with a chart on one side, a crumpled flyer on the other'),
         w: ['According to', 'the custodian,', 'we toss', 'six bags', 'of scraps a day.'], extra: ['everyone knows'],
         say: 'Build the sentence: the source, then the fact.',
-        how: ['Start with According to. Then who said it.', 'Like this: "According to the nurse, most boys sleep eight hours."'] },
+        how: ['Start with "According to." Then say who said it.', 'Like this: "According to the nurse, most boys sleep eight hours."'] },
       { type: 'sort', q: 'New claim: our yeshiva should add a bike rack. Sort each piece of evidence.',
         bins: ['Relevant and credible', 'Not relevant', 'Not credible'],
         cards: [['The office counted 14 bikes chained to the fence.', 0], ['The first bike was built in 1817.', 1], ['A bike-rack company says every school needs two.', 2],
@@ -134,7 +134,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       o: ['First person', 'Third person'],
       pay: '*First person*! The narrator is *I*. He knows only *his own* mind.' },
     learn: [
-      { t: '*First person*: the narrator says I. *Third person*: he and names.',
+      { t: '*First person*: the narrator says "I." *Third person*: he, his and names.',
         m: { type: 'tiles', w: ['First: I climbed the ladder.', 'Third: Gavriel climbed the ladder.', 'Others can be he: I saw Akiva wave.', 'Switch, told by Gavriel: I climbed. Gavriel held his camera.'], hi: [3] } },
       { t: 'An *I* narrator knows only what he sees and thinks.',
         act: { type: 'evidence', q: 'Told by Yoni, in first person. One line tells something Yoni cannot know.',
@@ -168,9 +168,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           { at: 'his', to: 'my', o: ['your', 'their'], why: 'It is his own tripod: my.' },
           { at: 'felt', to: 'looked', o: ['was', 'became'], why: 'Gavriel can see a face, not a feeling.' }],
         say: 'Find each point-of-view slip. Pick the fix.',
-        how: ['Look for he and names where I belongs.', 'Then look for feelings Gavriel cannot see. Like this: "Dov was sad" becomes "Dov looked sad".'] }
+        how: ['Look for "he," "his" and names where "I" belongs.', 'Then look for feelings Gavriel cannot see. Like this: "Dov was sad" becomes "Dov looked sad".'] }
     ],
-    done: 'Pick I or he, and keep it. An I narrator knows only his own mind.'
+    done: 'Pick "I" or "he," and keep it. An "I" narrator knows only his own mind.'
   });
 
   /* .07 Pick the pattern: the question's clue words choose definition, classification, compare and contrast, or cause and effect. The Beacon's harbor feature. */
@@ -208,19 +208,19 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         bins: ['Compare and contrast', 'Classification', 'Cause and effect'],
         cards: [['How is a tugboat like a ferry, and how is it different?', 0], ['What kinds of boats use the harbor?', 1], ['Why do storm drains carry trash?', 2], ['How are a pier and a dock alike and different?', 0], ['What types of jobs keep the harbor clean?', 1], ['What happens when a drain clogs?', 2]],
         say: 'Sort each question by its clue words.',
-        how: ['Find the clue words of each question.', 'What types means kinds. What happens when means cause and effect.'] },
+        how: ['Find the clue words of each question.', '"What types" means kinds. "What happens when" means cause and effect.'] },
       { type: 'write', q: 'Eli\'s question: "Why does Mr. Trash Wheel fill up after rain?" Finish his planning sentence.', what: 'sentence',
         m: P('07-plan', 'w48-glue-words.webp', 800, 600, 'A boy links paper notes on a corkboard with red string while a friend points to one link'),
-        start: 'The question asks', keys: [{ w: ['why'], neg: false, tip: 'Name the clue word in the question.' }, { w: ['cause', 'effect'], neg: false, tip: 'Name the pattern why asks for.' }],
-        traps: [{ w: ['classification', 'definition', 'compare'], tip: 'Why asks for causes and effects.' }],
+        start: 'The question asks', keys: [{ w: ['why'], neg: false, tip: 'Name the clue word in the question.' }, { w: ['cause', 'effect'], neg: false, tip: 'Name the pattern "why" asks for.' }],
+        traps: [{ w: ['classification', 'definition', 'compare'], tip: '"Why" asks for causes and effects.' }],
         caps: true, min: 5, max: 20, model: 'The question asks why, so I will use cause and effect.',
         say: 'Write the clue word and the pattern it picks.',
-        how: ['Name the clue word. Then the pattern.', 'Like this: "The question asks what kinds, so I will use classification."'] },
+        how: ['Name the clue word. Then name the pattern.', 'Like this: "The question asks what kinds, so I will use classification."'] },
       { type: 'edit', q: 'Fix the editor\'s planning board. Each plan has the wrong pattern.',
         t: 'What is a skimmer? Plan: classification. What kinds of birds live here? Plan: definition. Why do drains flood? Plan: compare.',
-        fix: [{ at: 'classification', to: 'definition', o: ['compare', 'causes'], why: 'What is asks for a definition.' },
-          { at: 'definition', to: 'classification', o: ['compare', 'causes'], why: 'What kinds asks for classification.' },
-          { at: 'compare', to: 'causes', o: ['definition', 'classification'], why: 'Why asks for causes and effects.' }],
+        fix: [{ at: 'classification', to: 'definition', o: ['compare', 'causes'], why: '"What is" asks for a definition.' },
+          { at: 'definition', to: 'classification', o: ['compare', 'causes'], why: '"What kinds" asks for classification.' },
+          { at: 'compare', to: 'causes', o: ['definition', 'classification'], why: '"Why" asks for causes and effects.' }],
         say: 'Read each question. Fix the pattern after it.',
         how: ['Find the clue words in each question first.', 'Like this: "How are they alike? Plan: compare" is right.'] }
     ],
@@ -271,7 +271,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         how: ['Topic first. Then the parts, in paragraph order.', 'Like this: "Our sukkah has walls, schach and decorations."'] },
       { type: 'edit', q: 'Fix Eli\'s thesis. His paragraphs go: wheel, belt, dumpster.',
         t: 'The amazing wheel has a belt, wheel and dumpster.',
-        fix: [{ at: 'amazing', to: 'trash', o: ['best', 'greatest'], why: 'Amazing is an opinion. A thesis states the topic.' },
+        fix: [{ at: 'amazing', to: 'trash', o: ['best', 'greatest'], why: '"Amazing" is an opinion. A thesis states the topic.' },
           { at: 'belt', to: 'wheel', o: ['dumpster', 'boat'], why: 'Paragraph 1 is the wheel: it comes first.' },
           { at: 'wheel', n: 1, to: 'belt', o: ['dumpster', 'boat'], why: 'Paragraph 2 is the belt: it comes second.' }],
         say: 'Find the opinion and the parts out of order. Fix them.',
@@ -372,7 +372,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         cards: [['Shmuel hides that he is stuck. He pushes the sefer away. This shows he would rather quit than ask.', 0], ['At the end, Shmuel is ready. He says, "Show me." This shows his pride is gone.', 0], ['Then he goes home. He tells Ima, "It\'s fine."', 1],
           ['The next morning comes. Pinchas sits down at the table.', 1], ['I had a hard Gemara once too.', 2], ['My cousin is a fast learner.', 2]],
         say: 'Sort each paragraph: keep it, fix it, or cut it.',
-        how: ['Is it from the story? If not, cut it.', 'From the story with no point? Fix it. Like this: "Then Ezra sat down" needs a point.'] },
+        how: ['Is it from the story? If not, cut it.', 'If it is from the story but makes no point, fix it. Like this: "Then Ezra sat down" needs a point.'] },
       { type: 'write', q: 'Fix this retelling: "Then Shmuel goes home. Ima asks about homework. He says, \'It\'s fine.\'" Write it as proof.', what: 'story',
         m: P('10-fix', 'open-lined-notebook.webp', 794, 853, 'An open notebook with lined pages and a pen, on a wooden table'),
         keys: [{ w: ['hides', 'hiding', 'hide', 'proud', 'pride', 'stuck', 'not ask', 'ask for help', 'alone', 'admit'], neg: false, tip: 'Start with a point about the claim: he keeps hiding.' },
@@ -398,7 +398,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   HOW('WRIT.ESSAY.L07.04', {
     'Claim: Boys should drink more water at school. Evidence: “An ad from a bottled-water company says boys need more water.” Is it relevant and credible, not relevant, or not credible?': 'Test 1: if it is true, is the claim stronger?\nTest 2: who said it? Does he know? Does he want something from you?\nLike this: a science teacher who weighed our lunch trash knows, and sells nothing.',
     'Claim: Our school should add a second recess. Evidence: “A history book says recess was longer fifty years ago.” Is it relevant and credible, not relevant, or not credible?': 'Test 1: does this fact prove we need a second recess today?\nTest 2: can you trust where it came from?\nLike this: "My cousin heard racks are great" is about racks, but nobody checked it.',
-    'Build a sentence of strong evidence. Tap the tiles in order.': 'Start with According to.\nThen name the source. Put a comma after it. Then the fact.\nLike this: "According to the nurse, most boys sleep eight hours."' });
+    'Build a sentence of strong evidence. Tap the tiles in order.': 'Start with "According to."\nThen name the source. Put a comma after it. Then the fact.\nLike this: "According to the nurse, most boys sleep eight hours."' });
   HOW('WRIT.ESSAY.L07.05', {
     'Opening: “Chaim Dovid was twelve. He lived in Baltimore. He had two brothers.” Does it hook and orient, or is it hook only, or facts only?': 'Ask: is there trouble that makes you read on? That is a hook.\nAsk: does it say who and where? That orients.\nLike this: "Eli was twelve. He liked chess." has no trouble.',
     'Opening: “The lights went out in the yeshiva lunchroom. In the dark, Shimon heard a chair scrape.” What does this opening still need?': 'Check the three: who? where? why care?\nWhy care is what he wants or could lose.\nLike this: "...and the siyum started in five minutes" gives a reason to care.',
@@ -410,7 +410,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   HOW('WRIT.ESSAY.L07.07', {
     'Question: “How is a shul’s sukkah like a family’s sukkah, and how is it different?” Which pattern fits?': 'Find the clue words in the question.\nAsk: what will each paragraph do? Name one thing, list kinds, weigh two things, or tell causes?\nLike this: "Why does ice melt?" needs causes and effects.',
     'Question: “What kinds of brachos do we say on food?” Which pattern fits?': 'Find the first clue words of the question.\nAsk: what will each paragraph do?\nLike this: "What is a skimmer?" needs a definition: one thing, explained.',
-    'Question: “What is a lulav?” Build the planning sentence. Tap the tiles in order.': 'Start: The question asks. Then the clue words.\nThen: so I will use, and the pattern they pick.\nLike this: "The question asks why, so I will use cause and effect."' });
+    'Question: “What is a lulav?” Build the planning sentence. Tap the tiles in order.': 'Start with "The question asks." Then the clue words.\nThen "so I will use," and the pattern they pick.\nLike this: "The question asks why, so I will use cause and effect."' });
   HOW('WRIT.ESSAY.L07.08', {
     'Thesis: “Our shul’s sukkah is the most beautiful in Baltimore.” What is wrong with it?': 'Ask: does it name parts? Does it say "I will"?\nAsk: could two people disagree about it?\nLike this: "Our sukkah has walls, schach and decorations" names its parts.',
     'Thesis: “Shabbos challah comes together in three stages: the dough, the braiding and the baking.” Which describes it?': 'Look after the topic. Is there a list?\nAsk: does it say "I will" or "this essay"?\nLike this: "Our shul is on Glen Avenue" gives a topic and nothing more.',

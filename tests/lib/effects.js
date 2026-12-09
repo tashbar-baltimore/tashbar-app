@@ -41,7 +41,7 @@ const run = (pg, M0) => pg.evaluate(async ({ OBID, QUIETID, M0 }) => {
     document.querySelectorAll('#app .ob-main > *, #app .ob-foot, #app .ob-head button, #app .ob-head .ob-dots, #app .ob-head .ob-stepname, #tlms, #app .qcard, #app .opts').forEach(el => { const r = vis(el); if (r) L.push({ left: r.left, right: r.right, top: el.closest('.ob-head') || el.id === 'tlms' ? r.top : Math.max(r.top, hb), bottom: r.bottom, n: el.className || el.id }); });
     const tw = document.createTreeWalker(document.getElementById('app'), NodeFilter.SHOW_TEXT); let n; while ((n = tw.nextNode())) { if (!/\S/.test(n.nodeValue) || !n.parentElement || !vis(n.parentElement)) continue; const g = document.createRange(); g.selectNodeContents(n); const r = g.getBoundingClientRect(); if (r.width > 1 && r.height > 1 && r.bottom > hb) L.push({ left: r.left, right: r.right, top: r.top, bottom: r.bottom, n: 'the words "' + n.nodeValue.trim().slice(0, 20) + '"' }); }
     return L.filter(r => r.bottom > r.top + 2); };
-  const keep = { st: A.st, states: SRV.states, view: A.view, map: window.TL_MAP, live: window.OB_LIVE, oilDay: window.TL_OIL_DAY, info: window.TLSTORE ? TLSTORE.info : undefined, D0: Object.getOwnPropertyDescriptor(window.google.script, 'run') };
+  const keep = { st: A.st, states: SRV.states, view: A.view, map: window.TL_MAP, live: window.OB_LIVE, oilDay: window.TL_OIL_DAY, info: window.TLSTORE ? TLSTORE.info : undefined, shm: window.SHM ? { info: SHM.info, at: SHM.at } : null, D0: Object.getOwnPropertyDescriptor(window.google.script, 'run') };
   const G = window.google.script.run, calls = [];
   const chain = (okf, nof) => new Proxy({}, { get(_, k) { if (k === 'withSuccessHandler') return f => chain(f, nof); if (k === 'withFailureHandler') return f => chain(okf, f); if (k === 'withUserObject') return () => chain(okf, nof);
     return (...a) => { calls.push([k, JSON.parse(JSON.stringify(a))]); let b = G; if (okf) b = b.withSuccessHandler(okf); if (nof) b = b.withFailureHandler(nof); return b[k](...a); }; } });
@@ -50,7 +50,7 @@ const run = (pg, M0) => pg.evaluate(async ({ OBID, QUIETID, M0 }) => {
   const ITEMS = { items: [{ id: 'pet-lion', cat: 'fun', emoji: '🦁', name: 'Lion cub buddy', kind: 'wear', slot: 'pet' }, { id: 'bonus-combo', cat: 'fun', emoji: '🎆', name: 'Combo fireworks', kind: 'wear', slot: 'combo' }, { id: 'trail', cat: 'fun', emoji: '⭐', name: 'Star trail', kind: 'wear', slot: 'trail' }], owned: ['pet-lion', 'bonus-combo', 'trail'] };
   const boy = (id, fx, trail) => { SRV.token = 't'; SRV.states = {}; const MP = JSON.parse(JSON.stringify(M0 || {})); if (M0) { MP.grade = 5; window.TL_MAP = MP; }
     A.overlay = null; A.play = null; A.res = null; A.st = loadStudent({ id: id || (M0 && M0.sid) || 'TEST-01', name: 'Made-up Boy A' }); A.st.grade = 5; A.st.balance = 12.5;
-    A.st.store = { wear: Object.assign({}, WEAR) }; if (!trail) delete A.st.store.wear.trail; if (fx === 'off') A.st.fx = 'off'; if (window.TLSTORE) TLSTORE.info = ITEMS; A.view = 'hub'; render(); };
+    A.st.store = { wear: Object.assign({}, WEAR) }; if (!trail) delete A.st.store.wear.trail; if (fx === 'off') A.st.fx = 'off'; if (window.TLSTORE) TLSTORE.info = ITEMS; if (window.SHM) { SHM.info = ITEMS; SHM.at = Date.now(); }   /* the shop list: the old Store (deleted 2026-12-02) or the new My money (ShMoney) */ A.view = 'hub'; render(); };
   const home = async () => { try { if (window.SHK) SHK.closeAll(); } catch (e) {} A.view = 'hub'; render(); await sleep(400); document.querySelectorAll('.shk-fly').forEach(f => f.remove()); };
   const map = async () => { let ok = false; try { ok = !!(window.SHK && SHK.go('map')); } catch (e) {} await sleep(2400); document.querySelectorAll('.shk-fly').forEach(f => f.remove()); return ok; };
   const lesson = async id => { window.OB_LIVE = 'test'; const keepStore = A.st.store, fx = A.st.fx; A.st = loadStudent({ id: 'TEST-01', name: 'Made-up Boy A' }); A.st.grade = 8; A.st.balance = 12.5; A.st.store = keepStore; if (fx) A.st.fx = fx;
@@ -73,21 +73,23 @@ const run = (pg, M0) => pg.evaluate(async ({ OBID, QUIETID, M0 }) => {
     boy(null, 'on', true); await home(); if (window.tlEffectsOff()) bad('a boy with no choice saved must have his effects on');
     const onHome = await poke(); if (!onHome) bad('effects on: taps, a swipe and a firework on his home showed no effect at all (this test could not see one, so it proves nothing)');
     out.notes.push('home on: ' + onHome + ' effect pieces'); if (!trailsOn()) bad('effects on, in Chanukah: the olive oil is not on (this test could not see it, so it proves nothing)');
-    /* 1. OFF, from the corner menu beside Sound */
-    const mb = document.querySelector('#tlmenu [data-item="effects"]');
-    if (!mb) bad('the corner menu has no Effects button beside Sound');
-    else { const snd = document.querySelector('#tlmenu [data-item="sound"]'); if (!snd || Math.abs(mb.getBoundingClientRect().width - snd.getBoundingClientRect().width) > 1 && document.getElementById('tlmenu').classList.contains('open')) bad('the Effects button is not the same size as the Sound button');
-      if (mb.getAttribute('aria-label') !== 'Effects on') bad('the corner menu Effects button says "' + mb.getAttribute('aria-label') + '" while his effects are on');
+    /* 1. OFF, from Me › Settings (the switch's one home; the old corner menu is deleted, 2026-12-02) */
+    const fxBtn = async () => { try { SHK.closeAll(); SHK.go('profile'); } catch (e) {} await sleep(1400); const sb = document.querySelector('#shk-profile [data-shp="set"]'); if (sb) sb.click(); await sleep(400); return document.querySelector('#shk-profile-set [data-shp="fx"]'); };
+    const fxSaid = () => ((document.querySelector('#shk-profile-set .shp-set:has([data-shp="fx"])') || {}).textContent || '');
+    const mb = await fxBtn();
+    if (!mb) bad('Me › Settings has no Effects switch');
+    else { if (!/On/.test(fxSaid()) || !/Turn off/.test(mb.textContent)) bad('Me › Settings Effects says "' + fxSaid().trim() + '" while his effects are on');
       const n0 = calls.length; mb.click(); await sleep(500);
-      if (!window.tlEffectsOff() || A.st.fx !== 'off') bad('the corner menu Effects button did not turn his effects off');
-      if (mb.getAttribute('aria-label') !== 'Effects off') bad('the corner menu Effects button does not say "Effects off" after he turned them off');
+      if (!window.tlEffectsOff() || A.st.fx !== 'off') bad('the Effects switch in Me › Settings did not turn his effects off');
+      if (!/Off/.test(fxSaid())) bad('the Effects switch in Me › Settings does not say "Off" after he turned them off');
       const sv = calls.slice(n0).filter(c => c[0] === 'msSave'); if (!sv.some(c => c[1][2] && c[1][2].fx === 'off')) bad('turning effects off did not save fx:"off" on his record (msSave)');
       out.saved = (sv.filter(c => c[1][2] && c[1][2].fx === 'off').pop() || [])[1]; }
+    try { SHK.closeAll(); } catch (e) {} await home();
     clean(); const offHome = await poke(); if (offHome) bad('effects off: ' + offHome + ' effect piece(s) showed on his home (' + shown().map(e => e.className || e.id).slice(0, 4).join(', ') + ')');
     if (trailsOn()) bad('effects off: the olive oil or jelly trail is still on, on his home');
     if (!document.body.classList.contains('tl-fx-off')) bad('effects off: the page is not marked tl-fx-off (the safety net that hides every effect layer)');
     /* the Store pop-up covers the corner menu, so it carries the same switch (a kit tool beside My money) */
-    if (window.tlStore) { try { tlStore(); } catch (e) {} await sleep(300); const st = document.querySelector('#tlstore [data-tlfx]');
+    if (window.tlStore && window.TLSTORE) { try { tlStore(); }   /* the old Store's own Effects button (StoreKid.html, deleted 2026-12-02: the switch's home is now Me, tests/lib/shell-profile.js) */ catch (e) {} await sleep(300); const st = document.querySelector('#tlstore [data-tlfx]');
       if (!st) bad('the Store has no Effects button (the pop-up covers the corner menu)');
       else { if (st.getAttribute('aria-label') !== 'Effects off' || !st.classList.contains('tlk-tool')) bad('the Store Effects button is not a kit tool that says "Effects off"');
         st.click(); await sleep(200); if (window.tlEffectsOff()) bad('the Store Effects button did not turn his effects on'); const st2 = document.querySelector('#tlstore [data-tlfx]');
@@ -107,7 +109,7 @@ const run = (pg, M0) => pg.evaluate(async ({ OBID, QUIETID, M0 }) => {
     /* 3. kept: read back from his saved record, as a reload does */
     if (out.saved) { const st = out.saved[2]; A.play = null; A.view = 'hub'; SRV.states[st.id] = JSON.parse(JSON.stringify(st)); A.st = loadStudent({ id: st.id, name: 'Made-up Boy A' }); render(); await sleep(900);
       if (!window.tlEffectsOff()) bad('after a reload (his saved record read back) his effects are on again');
-      const mb2 = document.querySelector('#tlmenu [data-item="effects"]'); if (!mb2 || mb2.getAttribute('aria-label') !== 'Effects off') bad('after a reload the corner menu does not say "Effects off"');
+      const mb2 = await fxBtn(); if (!mb2 || !/Off/.test(fxSaid())) bad('after a reload Me › Settings does not say Effects "Off"'); try { SHK.closeAll(); } catch (e) {} await home();
       clean(); const again = await poke(); if (again) bad('after a reload ' + again + ' effect piece(s) showed on his home'); }
     /* 2. ON in a lesson, turned back on with the lesson's own switch */
     p = await lesson(OBID);
@@ -125,7 +127,7 @@ const run = (pg, M0) => pg.evaluate(async ({ OBID, QUIETID, M0 }) => {
     else { if (document.querySelector('#app .ob-head .ob-fx')) bad('a quiet lesson (' + QUIETID + ') shows the Effects button (it is always quiet)');
       const r = await rightInLesson(); if (r.pets || r.sparks) bad('a quiet lesson (' + QUIETID + ') showed his pet or fireworks'); }
   } catch (e) { bad('crashed: ' + String(e && e.stack || e).slice(0, 240)); }
-  finally { Object.defineProperty(window.google.script, 'run', keep.D0); SRV.states = keep.states; window.OB_LIVE = keep.live; window.TL_OIL_DAY = keep.oilDay; if (window.TLSTORE) TLSTORE.info = keep.info; window.TL_MAP = keep.map; clean();
+  finally { Object.defineProperty(window.google.script, 'run', keep.D0); SRV.states = keep.states; window.OB_LIVE = keep.live; window.TL_OIL_DAY = keep.oilDay; if (window.TLSTORE) TLSTORE.info = keep.info; if (window.SHM && keep.shm) { SHM.info = keep.shm.info; SHM.at = keep.shm.at; } window.TL_MAP = keep.map; clean();
     A.play = null; A.res = null; A.overlay = null; A.st = keep.st; A.view = keep.view || 'hub'; try { if (window.SHK) SHK.closeAll(); } catch (e) {} try { render(); if (window.TL_OIL) TL_OIL.sync(); OB.quietSync(); } catch (e) {} }
   delete out.saved; return out;
 }, { OBID, QUIETID, M0 });

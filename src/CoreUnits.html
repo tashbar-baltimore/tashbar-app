@@ -151,6 +151,7 @@
     S.passed = right / n >= 0.8; if (S.passed) WON[S.u.id] = 1; var miss = {}; S.qs.forEach(function (q, k) { if (!(S.ans[k] && S.ans[k].ok)) miss[q.skill] = 1; });
     S.missed = Object.keys(miss); S.view = 'end'; draw();
     try { if (S.passed && W.TLK && W.TLK.sfx) W.TLK.sfx('level'); } catch (e) {}   /* he beat the boss: the big unlock sound (library) */
+    if (S.passed) setTimeout(function () { try { if (W.TLK && W.TLK.sfx) W.TLK.sfx('unlock'); } catch (e) {} }, 1000);   /* the next unit is open */
     if (S.passed && !RM) try { if (typeof confetti === 'function') confetti(); } catch (e) {}
     var uid = S.u.id; if (MINE) MINE[uid] = Object.assign({}, MINE[uid] || {}, { passed: (MINE[uid] && MINE[uid].passed) || S.passed }); save(uid, 'check', { right: right, total: n, missed: S.missed });
   }

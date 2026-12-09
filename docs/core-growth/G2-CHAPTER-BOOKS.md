@@ -34,13 +34,13 @@ The Grade 2 path runs: syllables (READ.PHON.L03.04-.06), then vowel teams (READ.
 
 | Path | Book | Texts | Right after | Pattern | Status |
 |---|---|---|---|---|---|
-| 1 | The Robot Rabbit | F.G2.05.1-3 | READ.PHON.L03.04 Open Door, Closed Door | ro-bot, rab-bit, bas-ket, si-lent | written, reviewed, pictures ordered |
+| 1 | The Robot Rabbit | F.G2.05.1-3 | READ.PHON.L03.04 Open Door, Closed Door | ro-bot, rab-bit, bas-ket, si-lent | written, reviewed, 13 pictures in; lesson READ.LIT.L03.09 goes live with them (2026-12-08) |
 | 2 | The Lemon Wagon | F.G2.06.1-3 | READ.PHON.L03.05 Slide the Line | lem-on, wag-on, sev-en, mel-on, vis-it | written, reviewed, pictures ordered |
 | 3 | The Backyard Campout | F.G2.07.1-3 | READ.PHON.L03.06 Silent E in Long Words | campout, sunrise, inside, homemade, cupcake | written, reviewed, pictures ordered |
-| 4 | Shaul Can Draw | F.G2.01.1-3 | READ.LV.L03.03 Saw, Haul, Ball | aw, au, al | written, pictures ordered |
-| 5 | The Blue Clues | F.G2.02.1-3 | READ.LV.L03.04 Blue Moon Team | ew, ue, ui | written, pictures ordered |
+| 4 | Shaul Can Draw | F.G2.01.1-3 | READ.LV.L03.03 Saw, Haul, Ball | aw, au, al | written, reviewed, 13 pictures in; lesson READ.LIT.L03.02 goes live with them (2026-12-02) |
+| 5 | The Blue Clues | F.G2.02.1-3 | READ.LV.L03.04 Blue Moon Team | ew, ue, ui | written, reviewed, 13 pictures in; lesson READ.LIT.L03.03 goes live with them (2026-12-03) |
 | 6 | The Rainbow Sailboat | F.G2.04.1-3 | READ.LV.L03.05 Teams in Long Words | rainbow, sailboat, seashell, weekend | written, reviewed, pictures ordered |
-| 7 | The Bear on the Stairs | F.G2.03.1-3 | READ.LV.L03.06 Chair, Share, Bear | air, are, ear | written, pictures ordered |
+| 7 | The Bear on the Stairs | F.G2.03.1-3 | READ.LV.L03.06 Chair, Share, Bear | air, are, ear | written, reviewed, 13 pictures in; lesson READ.LIT.L03.04 goes live with them (2026-12-03) |
 | 8 | The Turtle in the Puddle | F.G2.08.1-3 | READ.PHON.L03.07 Table or Puddle? | turtle, puddle, little, wiggle, pebbles, pickle, giggle, paddled | written, reviewed, pictures ordered |
 | 9 | The Badge on the Ledge | F.G2.09.1-3 | READ.PHON.L03.08 Catch the Bridge | badge, bridge, edge, ledge, catch, stretched, sketch, kitchen | written, reviewed, pictures ordered |
 | 10 | Shmuli's Story | F.G2.10.1-3 | READ.PHON.L03.18 Spell It Back | every Grade 2 pattern; calls back to every book of the year | written, reviewed, pictures ordered |

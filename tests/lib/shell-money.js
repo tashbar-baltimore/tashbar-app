@@ -8,8 +8,8 @@
    - the Store (reachable from My money, with Back): the 4 tabs (Give and the money week live in My money), Buy it with TLK.ask (main + Not now, no x), stBuy called with the right
      arguments, the balance shown is the server's, the savings goal and Use it / Stop using it save with msSave, send money to a friend,
      a price he cannot pay cannot be bought, payday opens My money history; the house closes the Store and My money together;
-   - the paycheck: a pop-up with one round x top right and one main;
-   - the money engine stays off while StoreKid.html is loaded (no double receipts), and its effect tables equal StoreKid's.
+   - no paycheck pop-up after a lesson (one result screen);
+   - the money engine runs (StoreKid.html is deleted) and window.TL_STORE_FX is its own effect tables.
    Restores the page afterwards. */
 module.exports.page = async function (pg) {
   const fails = [], oks = [];
@@ -135,17 +135,12 @@ module.exports.page = async function (pg) {
       K.go('store'); await sleep(150); o.noBack = !!q('#shk-store') && !q('#shk-store .shk-top .tlk-back');
       K.closeAll(); M.paydayShow(); await sleep(150); o.payday = !!q('#shk-bank') && /PAYDAY!/.test(q('#shk-bank').textContent) && title('bank') === 'My money history';
       K.closeAll(); M.payday = false;
-      /* the paycheck */
-      o.rec = M.receipt([{ at: now, amt: 5, why: 'Made-up lesson mastered' }, { at: now, amt: 1, why: 'Right answer' }, { at: now, amt: 1, why: 'Right answer' }]); await sleep(60);
-      const rp = q('#shk-shm-pay');
-      if (rp) { const x = qa('.tlk-x', rp), r = x[0] && x[0].getBoundingClientRect(), c = q('.shk-card', rp).getBoundingClientRect();
-        o.recX = x.length === 1 && r.left > c.left + c.width / 2 && r.top < c.top + 80; o.recMain = qa('.tlk-main', rp).length === 1 && /Put it in my bank/.test(rp.textContent) && onlyKit(rp);
-        o.recLines = /2 × Right answer/.test(rp.textContent) && /TOTAL/.test(rp.textContent) && /\$7\.00/.test(rp.textContent) && /PAID/.test(rp.textContent);
-        shmTap('#shk-shm-pay .tlk-main'); await sleep(60); o.recClosed = !q('#shk-shm-pay'); }
-      /* the money engine: off while StoreKid is loaded; the same effect tables */
-      o.engine = M.engine === !window.TLSTORE;
+      /* no paycheck pop-up after a lesson (one result screen, 2026-12-02): its lines are in My money, "My latest deposit" */
+      o.rec = !M.receipt && !M.paper && !q('#shk-shm-pay');
+      /* the money engine: StoreKid.html is deleted (2026-12-02), so ShMoney's own engine runs and the effect tables are its own */
+      o.engine = M.engine === true && !window.TLSTORE;
       const F = window.TL_STORE_FX, X = M.fx, strip = h => String(h).replace(/pvg\d+/g, 'pvg');
-      o.fxSame = !!F && ['TAPS', 'TAP_OF', 'TRAIL_OF', 'TRAILS', 'COLORS'].every(k => JSON.stringify(F[k]) === JSON.stringify(X[k]))
+      o.fxSame = !!F && F === X && ['TAPS', 'TAP_OF', 'TRAIL_OF', 'TRAILS', 'COLORS'].every(k => JSON.stringify(F[k]) === JSON.stringify(X[k]))
         && ['trail', 'trail-rainbow', 'tap-stars', 'hol-jelly', 'hol-donuts', 'tap-gold', 'hol-menorah'].every(id => JSON.stringify(F.tapOf(id)) === JSON.stringify(X.tapOf(id)) && JSON.stringify(F.trailOf(id)) === JSON.stringify(X.trailOf(id)) && strip(F.pvStatic(id, '⭐')) === strip(X.pvStatic(id, '⭐')));
     } catch (e) { o.err = String(e && e.stack || e).slice(0, 400); }
     try { K.closeAll(); } catch (e) {}
@@ -185,9 +180,9 @@ module.exports.page = async function (pg) {
     chk(o.homeClosed, 'the house closes the Store and My money together');
     chk(o.noBack, 'the Store opened from the home has no Back');
     chk(o.payday, 'payday opens My money history with PAYDAY');
-    chk(o.rec && o.recX && o.recMain && o.recLines && o.recClosed, 'the paycheck: one x top right, one main "Put it in my bank", its lines and total, and it closes');
-    chk(o.engine, 'the money engine is off while StoreKid.html is loaded and on when it is gone');
-    chk(o.fxSame, "the store items' effect tables in ShMoney equal StoreKid's (window.TL_STORE_FX)");
+    chk(o.rec, 'no paycheck pop-up after a lesson (the Done screen shows what he earned; My money shows the lines)');
+    chk(o.engine, 'the money engine runs (the old StoreKid.html is deleted)');
+    chk(o.fxSame, "the store items' effect tables are ShMoney's own (window.TL_STORE_FX)");
     chk(o.left === 0, 'no page is left open');
   }
   if (!fails.length) oks.push('new shell money: My money (story, statement, deposit slip, $1,000 Club, money lessons through SHK.openLesson) and the Store (6 tabs, TLK.ask, stBuy with the right arguments, the server\'s balance, goal, Use it, gift to a friend, payday), the paycheck pop-up, kit buttons only, house/x in place, grade 2+ only, effect tables equal');

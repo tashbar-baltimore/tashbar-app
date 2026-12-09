@@ -68,7 +68,7 @@ module.exports = async (browser) => {
       if (!(await pg.isVisible('#housebtn'))) say('her world has no House Points button');
       await pg.click('#housebtn'); await pg.waitForFunction(() => document.querySelectorAll('#bHouses .house').length === 3, null, { timeout: 8000 }).catch(() => say('the house points board does not show the three houses'));
       { const b = await pg.evaluate(() => ({ mine: (document.querySelector('#bHouses .house.mine span') || {}).textContent, me: document.getElementById('bMe').textContent, wide: document.documentElement.scrollWidth > innerWidth + 1 }));
-        if (b.mine !== 'כֶּתֶר מַלְכוּת' || !/You have 1[0156] gems/.test(b.me) || !/more to win a point for כֶּתֶר מַלְכוּת/.test(b.me)) say('the board does not show her house, her gems and how close she is (' + JSON.stringify(b) + ')');
+        if (b.mine !== 'כֶּתֶר מַלְכוּת' || !/You (have|earned) 1[0156] gems/.test(b.me) || !/more to win a point for כֶּתֶר מַלְכוּת/.test(b.me)) say('the board does not show her house, her gems and how close she is (' + JSON.stringify(b) + ')');
         if (b.wide) say('the house points board is wider than the screen'); }
       await pg.waitForTimeout(900); await snap('4-house-board'); { const ok = await pg.evaluate(() => { const x = document.getElementById('bClose').getBoundingClientRect(), e = document.elementFromPoint(x.left + x.width / 2, x.top + x.height / 2); return !!e && !!e.closest('#bClose'); }); if (!ok) say('something covers the X on the House Points board, so a tap does not reach it'); }
       await pg.click('#bClose', { force: true }); if (!(await pg.evaluate(() => document.getElementById('board').hidden))) say('the X does not close the House Points board');

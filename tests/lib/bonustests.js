@@ -122,6 +122,7 @@ async function page(pg) {
       window.google.script.run = chain(null, null);
       const offerCards = () => document.querySelectorAll('#bt-pop').length;
       const finish = async (id, wait) => { A.res = { id, outcome: 'mastered', payout: [] }; A.view = 'result'; await sleep(wait || 2600); };
+      const finishCard = async id => { A.res = { id, outcome: 'mastered', payout: [] }; A.view = 'result'; const t0 = Date.now(); while (!Q('#bt-pop') && Date.now() - t0 < 8000) await sleep(100); await sleep(300); };   /* a card is expected: wait for it (a slow test machine needs more than 2.6 s for the first one), then a moment more so a second card would show */
       const reset = () => { TLBT.info = null; TLBT.seen = null; TLBT.last = null; TLBT.open = null; const o = Q('#bt-pop'); if (o) o.remove(); try { Object.keys(localStorage).filter(k => /^tl-bt-skip:/.test(k)).forEach(k => localStorage.removeItem(k)); } catch (e) {} };
       try {
         SRV.token = 't'; A.overlay = null; A.st = loadStudent({ id: 'TEST-BT1', name: 'Made-up Boy' }); A.st.grade = 5; A.st.skills = {}; A.st.balance = 12.5;
@@ -129,9 +130,11 @@ async function page(pg) {
         window.TL_MAP = { sid: 'TEST-BT1', subjects: { MATH: { level: 5 }, READ: { level: 5 } }, lc: { MATH: [0, 0, 1, 1, 1, 1, 1, 1, 1], READ: [0, 0, 1, 1, 1, 1, 1, 1, 1], known: [], min: {} } };
         A.view = 'hub'; reset();
         /* 1. Done -> ONE card, the kit's two buttons, the server's amount */
-        await finish(mathL5);
+        await finishCard(mathL5);
         out.cards = offerCards(); const card = Q('#bt-pop');
-        if (out.cards !== 1) bad('finishing a lesson must show exactly one offer card (got ' + out.cards + ')');
+        if (out.cards !== 1) { const b = document.body.classList, I = TLBT.info || {};   /* why not: what the offer code checks (young, calm, busy, where, his offers) */
+          const why = { view: A.view, grade: A.st && A.st.grade, k1: !!(window.K1O && K1O.on && K1O.on()), body: ['k1-home', 'tl-quiet', 'tlk-dark', 'tl-solemn', 'yc-lock', 'tm-on'].filter(c => b.contains(c)), busy: ['#pf-cf', '#cun'].filter(q => Q(q)), open: !!TLBT.open, last: TLBT.last, info: { sid: I.sid, on: I.on, amounts: I.amounts }, offers: (TLBT.offers ? TLBT.offers(mathL5, null) : []).map(o => o.key), calls: calls.slice(-6) };
+          bad('finishing a lesson must show exactly one offer card (got ' + out.cards + '; ' + JSON.stringify(why).slice(0, 400) + ')'); }
         if (card) { const btns = [...card.querySelectorAll('button')], mains = card.querySelectorAll('.tlk-main'), quiets = card.querySelectorAll('.tlk-quiet');
           out.text = card.innerText.replace(/\s+/g, ' ');
           if (btns.length !== 2 || mains.length !== 1 || quiets.length !== 1 || btns.some(b => !b.classList.contains('tlk'))) bad('the card has exactly the kit\'s two buttons (got ' + btns.map(b => b.className + ':' + b.textContent).join(' | ') + ')');
@@ -147,7 +150,7 @@ async function page(pg) {
           if (offerCards()) bad('a skipped offer must not come back the same day');
         }
         /* 3. Take it: the Level Check runs, the bonus comes from the server's reply */
-        reset(); A.view = 'hub'; await sleep(50); amounts = { LEVEL_CHECK: 700, UNIT_CHECK: 500 }; await finish(mathL5);
+        reset(); A.view = 'hub'; await sleep(50); amounts = { LEVEL_CHECK: 700, UNIT_CHECK: 500 }; await finishCard(mathL5);
         const c2 = Q('#bt-pop'); if (!c2 || !/extra \$7\b/.test(c2.innerText)) bad('the amount on the card comes from the server (btMine), not the page');
         if (c2) { c2.querySelector('[data-bt=take]').click(); await sleep(200);
           if (!Q('#pf-cf')) bad('Take it must open the Level Check');
@@ -164,7 +167,7 @@ async function page(pg) {
         reset(); A.view = 'hub'; await sleep(50); window.TL_MAP.lc.MATH[4] = 2; window.TL_MAP.lc.READ[4] = 2;   /* both Level Checks taken: now the unit check */
         const ids = Object.keys(BANK_ALL).filter(id => /^READ\.COMP\.L05\.\d\d$/.test(id)).sort().slice(0, 3); ids.forEach(id => { A.st.skills[id] = { m: true }; });
         const U = TLCORE.units; const unit = { id: 'ZZTEST.U88', title: 'Made-up Bonus Unit', c: 'READ', grade: 4, skills: ids, n: 6 }; U.add(unit); U.reset();
-        await finish(ids[2]);
+        await finishCard(ids[2]);
         const c3 = Q('#bt-pop'); if (!c3 || !/unit check/.test(c3.innerText)) bad('a finished, never-taken unit offers its unit check (got "' + (c3 ? c3.innerText.replace(/\s+/g, ' ').slice(0, 100) : 'no card') + '")');
         if (c3) { c3.querySelector('[data-bt=take]').click(); await sleep(150);
           if (!Q('#cun')) bad('Take it must open the unit check');

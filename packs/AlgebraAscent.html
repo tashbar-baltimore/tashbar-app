@@ -32,11 +32,10 @@ try{ if(!document.getElementById('alga-css')){ const s=document.createElement('s
 .algaov .algabar{display:flex;justify-content:flex-end;padding:6px 10px;background:#E8EEF1}
 .algaov .algax{border:0;border-radius:12px;padding:10px 18px;font:inherit;font-weight:800;font-size:17px;background:#13202E;color:#fff;cursor:pointer;min-height:48px}
 .algaov iframe{flex:1;width:100%;border:0;background:#E8EEF1}`; document.head.appendChild(s); } }catch(e){}
-const _find=window.tlFindLevelCard;
-window.tlFindLevelCard=function(st){ let h=''; try{ h=_find?_find(st):''; }catch(e){}
+(window.TL_SUBJECT||Object)(function(st){ let h='';
   try{ me(); if(st&&A.view==='hub'&&on(st)){ const d=doneMap(st), n=Object.keys(d).filter(id=>!/\.99$/.test(id)).length;
     h+='<section class="algacard" data-algacard="1"><span class="ki" aria-hidden="true">⛰️</span><span class="kt"><b>Algebra Ascent</b><small>Climb from Algebra 1 to the summit: '+NLES+' lessons in 10 camps.'+(n?' You finished '+n+' of '+NLES+'.':'')+'</small></span><button type="button" data-alga="open">Climb</button></section>'; } }catch(e){}
-  return h; };
+  return h; });
 function open(id){ close(true); const st=A&&A.st; const ov=document.createElement('div'); ov.className='algaov'; ov.id='algaov';
   ov.innerHTML='<div class="algabar"><button class="algax" type="button" data-alga="close" aria-label="Close Algebra Ascent">✕ Done</button></div><iframe title="Algebra Ascent" sandbox="allow-scripts" allow="autoplay"></iframe>';
   document.body.appendChild(ov);
