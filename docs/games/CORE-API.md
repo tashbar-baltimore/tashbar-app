@@ -108,7 +108,7 @@ TLGAME.register({
   inputFor: function (item) { return 'spot'; }, spot: function (item) { return ['We', 'saw', 'dovid', 'today.']; }, blocks: function (item) { return ['c', 'a', 'n', "'", 't']; }, targets: function (item) { return [{ v: 'atlantic', name: 'the Atlantic Ocean' }, { v: 'pacific', name: 'the Pacific Ocean' }]; },
   pad: { neg: true, dot: true },                  /* optional (2026-12-03): a minus key (−) and a point key (.) on the pad, for integers and decimals; the page and the server both count the same number typed another way as right (".75" for 0.75, "7.0" for 7; gcSame_) */
   howTo: function (item) { return { steps: ['...', '...'], example: '...', pic: '' }; },   /* every item has a How to do it box */
-  why: function (item) { return svgOrHtml; },   /* the picture shown for 2 s after a miss (array, number line, map) */
+  why: function (item, his) { return svgOrHtml; },   /* the picture shown for 2 s after a miss (array, number line, map); his: what he answered (G-E1X, 2026-12-09), so it can name his mistake */
   world: {
     mount: function (el, api) {},  /* build your 3D world in el; api: { flat, reduce, sfx(name), say(text), sound(id, { vol, rate }), music(id), answer(v), live(ms), px(n) } */
     /* sound(id): a kit world sound or jingle (docs/games/ART-KIT.md), e.g. api.sound('game-sfx-stone-2', { rate: 1 + 0.03 * streak }); music(id): one kit loop ('' stops it).
@@ -121,6 +121,8 @@ TLGAME.register({
     destroy: function () {}
   },
   follow: function (item) { return null; },   /* optional (G-E3, 2026-12-03): after a right answer in a round, the data of another item of the SAME level to come next (e.g. the same word in a new sentence); it arrives with item.follow = true; null for none */
+  ramp: function (levelId, stones, items) { return null; },   /* optional (G-E1X, 2026-12-09): in a round (not placement), the items to draw from at this point (stones: right answers so far), so a level climbs from easy to hard inside one run; null or [] for all of them */
+  pace: function (ms, best, round) { return null; },   /* optional (G-E1X, 2026-12-09): his pace told in the game's story, in place of the "n seconds a <item>" pill (shown after 5 answers at 80% right). ms: his median ms per right answer; best: his best on this level (ms) or null. Return a short line ("Shabbos is 2 hours away"), '' for no pill, or null for the core's own */
   reviewOk: function (cur, other) { return other.op === cur.op; },   /* optional (G-E3, 2026-12-03): which earlier levels (level objects) may mix into a round as review and as the easier items after two misses; default: all */
   /* optional hooks (G-E1G, 2026-12-02): a game that grows chapter by chapter shows its own progress, goals and story with them */
   mapTop: function (view) { return { html: '<svg>...</svg>', say: '...' }; },   /* a picture or story moment at the top of the map screen (html, or { html, say }) */
