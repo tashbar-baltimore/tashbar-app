@@ -17,6 +17,7 @@ const C = {
   pine: '#2f7d4f', pineLight: '#3f9a60', trunk: '#6b4a2e', rock: '#8d8f94', rockLight: '#a9abb0', snow: '#f4f7fb', meadow: '#6cbf5a',
   cloud: '#ffffff', cloudShade: '#e3ecf7', eagle: '#6b4a2e', eagleHead: '#f4f1ea', beak: '#f2b632',
   skin: '#e8b98f', skinDeep: '#c98f65', shirt: '#f7f7f4', pants: '#2b2f3a', shoe: '#1d1f24', kippah: '#1f3a6b', hair: '#3b2a1e',
+  plaster: '#efe6d6', roof: '#b4553a', brick: '#a4553f', slate: '#5d6670', red: '#b8352a', funnel: '#2c3036',
   suit: '#23262e', hat: '#15161a', band: '#33343c', beard: '#5a5550', tzitzis: '#ffffff', crystal: '#7fd3ff', crystalDeep: '#3fa9e0', lantern: '#ffd56a'
 };
 
@@ -143,11 +144,71 @@ const MODELS = {
     return { parts: [P('pine', merge(tex(cyl(0.12, 0.09, 0.6, 6, C.trunk), 'game-tex-bark', 0.8), needles, caps))] }; },
   'game-peak-snow-2': () => { rs = 41; const m = tex(xf(ico(4, 1, C.rock, 0.12, 1), v => [v[0], Math.max(0, v[1] * 1.6 + 1.2), v[2]]), 'game-tex-granite', 4);
     return { parts: [P('peak', retag(m, y => y > 2.6 ? { id: 'game-tex-snow', tile: 2 } : undefined))] }; },
+  /* the harbour town (The Harbour Pilot, G-E1X): painted like Look A. A town house, the shul (a plain hall: no dome, no spire), a canal boat, one lock-gate leaf, a mooring bollard */
+  'game-house-2': () => { const w = 4, d = 4, h = 3.2, rh = 1.5, e = 0.3;
+    const walls = tex(merge(box(-w / 2, 0, -d / 2, w / 2, h, d / 2, C.plaster), gableEnds(w, d, h, rh, C.plaster)), 'game-tex-plaster', 2);
+    const roof = tex(gableRoof(w + 2 * e, d + 2 * e, h - 0.05, rh + 0.1, C.roof), 'game-tex-rooftile', 1.6);
+    const chim = tex(box(0.8, h + 0.6, -0.5, 1.3, h + 2.1, 0, C.brick), 'game-tex-brick', 1);
+    const wins = merge(win(-0.95, 1.9, d / 2), win(0.95, 1.9, d / 2), win(0.95, 0.75, d / 2), xf(merge(win(-0.8, 1.9, d / 2), win(0.8, 1.9, d / 2)), v => [v[2], v[1], -v[0]]), xf(merge(win(-0.8, 1.9, d / 2), win(0.8, 1.9, d / 2)), v => [-v[2], v[1], v[0]]));
+    const door = merge(tex(box(-1.35, 0, d / 2, -0.55, 1.9, d / 2 + 0.06, C.woodDark), 'game-tex-planks', 0.8), box(-1.45, 1.9, d / 2, -0.45, 2.0, d / 2 + 0.1, C.stoneLight), box(-0.7, 0.95, d / 2 + 0.06, -0.64, 1.01, d / 2 + 0.1, C.gold));
+    const base = tex(box(-w / 2 - 0.06, 0, -d / 2 - 0.06, w / 2 + 0.06, 0.35, d / 2 + 0.06, C.stoneDark), 'game-tex-granite', 1.5);
+    return { parts: [P('house', merge(walls, roof, chim, wins, door, base))] }; },
+  'game-shul-2': () => { const w = 8, d = 6, h = 4.6, rh = 1.3, e = 0.35;
+    const walls = tex(merge(box(-w / 2, 0, -d / 2, w / 2, h, d / 2, C.stone), gableEnds(w, d, h, rh, C.stone)), 'game-tex-sandstone', 2.5);
+    const cornice = tex(box(-w / 2 - 0.12, h - 0.25, -d / 2 - 0.12, w / 2 + 0.12, h, d / 2 + 0.12, C.stoneLight), 'game-tex-goldstone', 2);
+    const roof = tex(gableRoof(w + 2 * e, d + 2 * e, h - 0.02, rh + 0.1, C.slate), 'game-tex-slate', 2);
+    const wins = merge(...[-2.7, 2.7].map(x => arch(x, 1.2, d / 2, 0.9, 2.4)), ...[-2, 0, 2].map(z => xf(arch(z, 1.2, w / 2, 0.8, 2.2), v => [v[2], v[1], -v[0]])), ...[-2, 0, 2].map(z => xf(arch(z, 1.2, w / 2, 0.8, 2.2), v => [-v[2], v[1], v[0]])));
+    const door = merge(arch(0, 0.55, d / 2, 1.5, 2.6, C.woodDark, 'game-tex-planks'), box(-0.03, 0.55, d / 2 + 0.07, 0.03, 3.1, d / 2 + 0.1, C.woodDark), box(-0.3, 1.7, d / 2 + 0.08, -0.2, 1.8, d / 2 + 0.12, C.gold), box(0.2, 1.7, d / 2 + 0.08, 0.3, 1.8, d / 2 + 0.12, C.gold));
+    const stair = tex(merge(box(-1.6, 0, d / 2, 1.6, 0.18, d / 2 + 1.1, C.stoneDark), box(-1.4, 0.18, d / 2, 1.4, 0.36, d / 2 + 0.75, C.stoneDark), box(-1.2, 0.36, d / 2, 1.2, 0.55, d / 2 + 0.4, C.stoneDark)), 'game-tex-granite', 1.5);
+    const base = tex(box(-w / 2 - 0.08, 0, -d / 2 - 0.08, w / 2 + 0.08, 0.45, d / 2 + 0.08, C.stoneDark), 'game-tex-granite', 2);
+    return { parts: [P('shul', merge(walls, cornice, roof, wins, door, stair, base))] }; },
+  'game-boat-2': () => { const L = 6, W = 2.0, H = 0.75;   /* bow at +z */
+    const half = [[W / 2, -L / 2], [W / 2, L / 2 - 1.6], [W * 0.3, L / 2 - 0.5], [0, L / 2]], ring = half.concat(half.slice(0, -1).reverse().map(([x, z]) => [-x, z]));   /* stern right, round the bow, back to stern left */
+    const at = (k, y, f) => [ring[k][0] * f, y, ring[k][1] * (f < 1 ? 0.96 : 1)];
+    const band = (y0, y1, f0, f1, hx, k0) => { const g = G(), c = col(hx); for (let i = 0; i < ring.length; i++) { const j = (i + 1) % ring.length, a = at(i, y0, f0), b = at(j, y0, f0), cc = at(j, y1, f1), d = at(i, y1, f1), k = k0 * (0.82 + 0.18 * (i % 2));
+      quad(g, a, d, cc, b, shade(c, k)); quad(g, a, b, cc, d, shade(c, k)); } return g; };   /* both windings: whichever way the ring runs, the outside shows */
+    const hull = merge(band(0, H - 0.24, 0.72, 0.985, C.wood, 1), band(H - 0.12, H, 0.995, 1, C.wood, 1));
+    const stripe = band(H - 0.24, H - 0.12, 0.985, 0.995, C.red, 1);
+    const deck = G(), dc = shade(col(C.wood), 1.12); for (let i = 1; i < ring.length - 1; i++) { const A = [ring[0][0], H, ring[0][1]], B = [ring[i][0], H, ring[i][1]], Cc = [ring[i + 1][0], H, ring[i + 1][1]]; tri(deck, A, B, Cc, dc); tri(deck, A, Cc, B, dc); }
+    const keel = G(); for (let i = 1; i < ring.length - 1; i++) { const A = [ring[0][0] * 0.72, 0, ring[0][1] * 0.96], B = [ring[i][0] * 0.72, 0, ring[i][1] * 0.96], Cc = [ring[i + 1][0] * 0.72, 0, ring[i + 1][1] * 0.96]; tri(keel, A, B, Cc, shade(col(C.woodDark), 0.7)); tri(keel, A, Cc, B, shade(col(C.woodDark), 0.7)); }
+    const cabin = merge(tex(box(-0.7, H, -2.2, 0.7, H + 1.1, -0.6, C.plaster), 'game-tex-plaster', 1), tex(move(gableRoof(1.8, 1.9, H + 1.08, 0.45, C.roof, true), 0, 0, -1.4), 'game-tex-rooftile', 1),
+      ...[1.85, 0.95].map(z => xf(win(z, H + 0.45, 0.7, 0.42, 0.45), v => [v[2], v[1], -v[0]])), ...[-1.85, -0.95].map(z => xf(win(z, H + 0.45, 0.7, 0.42, 0.45), v => [-v[2], v[1], v[0]])), win(0, H + 0.45, -0.6, 0.7, 0.45));
+    const funnel = merge(tex(cyl(0.18, 0.16, 0.9, 10, C.funnel, { y0: H + 1.1 }), 'game-tex-slate', 0.6), move(cyl(0.19, 0.19, 0.1, 10, C.gold, { open: true }), 0, H + 1.75, 0));
+    const fz = -1.3, funnelAt = move(funnel, 0, 0, fz);
+    const rails = tex(merge(...[-1, 1].map(sd => merge(box(sd * 0.82 - 0.025, H + 0.42, -L / 2 + 0.2, sd * 0.82 + 0.025, H + 0.47, L / 2 - 1.7, C.gold), ...[-2.6, -0.2, 1.1].map(z => box(sd * 0.82 - 0.025, H, z, sd * 0.82 + 0.025, H + 0.45, z + 0.05, C.gold)))), box(-0.82, H + 0.42, -L / 2 + 0.17, 0.82, H + 0.47, -L / 2 + 0.22, C.gold)), 'game-tex-brass', 1);
+    const crates = tex(merge(box(-0.5, H, 0.2, 0.1, H + 0.6, 0.8, C.wood), box(0.15, H, 0.25, 0.7, H + 0.55, 0.8, C.wood), box(-0.25, H + 0.6, 0.3, 0.3, H + 1.1, 0.75, C.wood)), 'game-tex-planks', 0.6);
+    return { parts: [P('boat', merge(tex(hull, 'game-tex-planks', 1.2), tex(deck, 'game-tex-planks', 1.5), keel, stripe, cabin, funnelAt, rails, crates))] }; },
+  'game-lockgate-2': () => { const w = 2.3, h = 3.2, t = 0.28;   /* one leaf, hinged at x = 0, reaching to +x; the other side is the same leaf turned */
+    const leaf = tex(merge(box(0, 0, -t / 2, w, h, t / 2, C.wood), ...[0.5, 1.4, 2.3].map(y => box(0, y, t / 2, w, y + 0.2, t / 2 + 0.06, C.woodDark)), box(0, 0, t / 2, 0.2, h, t / 2 + 0.07, C.woodDark), box(w - 0.2, 0, t / 2, w, h, t / 2 + 0.07, C.woodDark)), 'game-tex-planks', 1.2);
+    const brace = tex(xf(box(-0.07, 0, -0.04, 0.07, 2.6, 0.04, C.woodDark), v => { const a = Math.atan2(w - 0.4, 2.6); return [0.2 + v[0] * Math.cos(a) + v[1] * Math.sin(a), 0.4 + v[1] * Math.cos(a) - v[0] * Math.sin(a), v[2] + t / 2 + 0.1]; }), 'game-tex-planks', 0.6);
+    const beam = tex(box(-2.6, h, -0.14, w - 0.1, h + 0.26, 0.14, C.woodDark), 'game-tex-planks', 1);
+    const walk = merge(tex(box(0, h + 0.26, -0.45, w, h + 0.32, 0.45, C.wood), 'game-tex-planks', 1), tex(merge(box(0, h + 0.32, -0.47, 0.04, h + 1.1, -0.43, C.gold), box(w - 0.04, h + 0.32, -0.47, w, h + 1.1, -0.43, C.gold), box(0, h + 1.06, -0.47, w, h + 1.1, -0.43, C.gold), box(0, h + 0.7, -0.47, w, h + 0.73, -0.43, C.gold)), 'game-tex-brass', 1));
+    const hinge = tex(merge(box(-0.06, 0.3, -0.18, 0.06, 0.55, 0.18, C.funnel), box(-0.06, h - 0.55, -0.18, 0.06, h - 0.3, 0.18, C.funnel)), 'game-tex-slate', 0.4);
+    return { parts: [P('leaf', merge(leaf, brace, beam, walk, hinge))] }; },
+  'game-bollard-2': () => ({ parts: [P('bollard', merge(cyl(0.26, 0.26, 0.06, 14, C.funnel), cyl(0.2, 0.14, 0.24, 14, C.funnel, { y0: 0.06, open: true }), cyl(0.14, 0.16, 0.12, 14, C.funnel, { y0: 0.3, open: true }), cyl(0.16, 0.26, 0.07, 14, C.funnel, { y0: 0.42, open: true }), cyl(0.26, 0.2, 0.1, 14, C.funnel, { y0: 0.49 })))] }),
   /* the boy (him, the player): 1.4 m, a kippah, a white long-sleeved shirt, tzitzis strings, dark trousers. Parts: head, armL, armR, legL, legR */
   'game-boy': () => person({ h: 1.0, shirt: C.shirt, pants: C.pants, kippah: true }),
   /* the guide (a rebbe): 1.8 m, a black hat, a beard, a dark suit, white shirt */
   'game-guide': () => person({ h: 1.28, shirt: C.suit, pants: C.suit, hat: true, beard: true, collar: true })
 };
+/* harbour helpers: a gable roof (ridge along x), the triangles under it, a lit window, an arched window or door */
+function gableRoof(w, d, y, rh, hx, small) { const g = G(), c = col(hx), x = w / 2, z = d / 2, th = small ? 0.06 : 0.12;
+  quad(g, [-x, y, z], [x, y, z], [x, y + rh, 0], [-x, y + rh, 0], shade(c, 1.05)); quad(g, [x, y, -z], [-x, y, -z], [-x, y + rh, 0], [x, y + rh, 0], shade(c, 0.85));
+  quad(g, [-x, y - th, z], [-x, y, z], [-x, y + rh, 0], [-x, y + rh - th, 0], shade(c, 0.7)); quad(g, [x, y - th, z], [x, y + rh - th, 0], [x, y + rh, 0], [x, y, z], shade(c, 0.7));
+  quad(g, [-x, y - th, -z], [-x, y + rh - th, 0], [-x, y + rh, 0], [-x, y, -z], shade(c, 0.7)); quad(g, [x, y - th, -z], [x, y, -z], [x, y + rh, 0], [x, y + rh - th, 0], shade(c, 0.7));
+  quad(g, [-x, y - th, z], [-x, y + rh - th, 0], [x, y + rh - th, 0], [x, y - th, z], shade(c, 0.5)); quad(g, [-x, y - th, -z], [x, y - th, -z], [x, y + rh - th, 0], [-x, y + rh - th, 0], shade(c, 0.5)); return g; }
+function gableEnds(w, d, h, rh, hx) { const g = G(), c = col(hx), x = w / 2, z = d / 2; tri(g, [x, h, z], [x, h, -z], [x, h + rh, 0], shade(c, 0.95)); tri(g, [-x, h, -z], [-x, h, z], [-x, h + rh, 0], shade(c, 0.9)); return g; }
+function win(x, y, z, ww, wh) { ww = ww || 0.7; wh = wh || 0.95; const a = ww / 2;   /* a lit window in the wall at z (facing +z): a frame, four panes with a cross bar, a sill */
+  return merge(box(x - a - 0.08, y - 0.08, z, x + a + 0.08, y + wh + 0.08, z + 0.05, C.shirt), box(x - a, y, z + 0.02, x + a, y + wh, z + 0.055, C.lantern),
+    box(x - 0.025, y, z + 0.05, x + 0.025, y + wh, z + 0.08, C.shirt), box(x - a, y + wh / 2 - 0.025, z + 0.05, x + a, y + wh / 2 + 0.025, z + 0.08, C.shirt), box(x - a - 0.14, y - 0.14, z, x + a + 0.14, y - 0.06, z + 0.14, C.stoneLight)); }
+function arch(x, y, z, ww, wh, hx, texId) { const a = ww / 2, g = G(), c = col(hx || C.lantern), n = 10, yt = y + wh - a;   /* a round-topped opening: a rectangle and a half disc, with a stone surround */
+  quad(g, [x - a, y, z + 0.04], [x + a, y, z + 0.04], [x + a, yt, z + 0.04], [x - a, yt, z + 0.04], c);
+  for (let i = 0; i < n; i++) { const t0 = Math.PI * i / n, t1 = Math.PI * (i + 1) / n; tri(g, [x, yt, z + 0.04], [x + a * Math.cos(t0), yt + a * Math.sin(t0), z + 0.04], [x + a * Math.cos(t1), yt + a * Math.sin(t1), z + 0.04], c); }
+  const rim = G(), rc = col(C.stoneLight), b = a + 0.14; for (let i = 0; i < n; i++) { const t0 = Math.PI * i / n, t1 = Math.PI * (i + 1) / n;
+    quad(rim, [x + a * Math.cos(t1), yt + a * Math.sin(t1), z + 0.05], [x + a * Math.cos(t0), yt + a * Math.sin(t0), z + 0.05], [x + b * Math.cos(t0), yt + b * Math.sin(t0), z + 0.05], [x + b * Math.cos(t1), yt + b * Math.sin(t1), z + 0.05], rc); }
+  const sides = merge(box(x - b, y - 0.1, z, x - a, yt, z + 0.06, C.stoneLight), box(x + a, y - 0.1, z, x + b, yt, z + 0.06, C.stoneLight), box(x - b, y - 0.16, z, x + b, y, z + 0.16, C.stoneLight));
+  const pane = texId ? tex(g, texId, 1) : merge(g, box(x - 0.025, y, z + 0.04, x + 0.025, yt + a, z + 0.07, C.shirt), box(x - a, yt - 0.02, z + 0.04, x + a, yt + 0.02, z + 0.07, C.shirt));
+  return merge(pane, tex(merge(rim, sides), 'game-tex-goldstone', 1)); }
 function person(o) { const s = o.h;   /* s scales a 1.4 m boy */
   const torso = merge(box(-0.2, 0, -0.12, 0.2, 0.46, 0.12, o.shirt), o.collar ? box(-0.07, 0.36, 0.115, 0.07, 0.47, 0.125, C.shirt) : G(),
     /* tzitzis: four white strings at the hips */
