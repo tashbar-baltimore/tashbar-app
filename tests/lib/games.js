@@ -630,6 +630,7 @@ async function page(pg) {
                 if (TLGAME.state().round.typed !== a || !new RegExp('\\b' + n + ' cents?\\b').test(Q('#tlg .tlg-tray').textContent) || /7\.\d\d/.test(Q('#tlg .tlg-tray').textContent)) bad('cents: the tray shows the cents laid out (' + n + '), never the dollars added in (got ' + Q('#tlg .tlg-tray').textContent + ')');
                 if (!missed.cents) { missed.cents = 1; key('2'); key('Enter'); if (!(await waitFor(() => Q('#tlg .tlg-typed'), 1500)) || !/^You laid out/.test(Q('#tlg .tlg-typed').textContent) || !/penn/.test(Q('#tlg .tlg-typed s').textContent)) bad('cents: a miss says "You laid out" with his coins'); await sleep(2400); continue; }
                 if (!HOLD.done) { HOLD.done = 1; HOLD.on = 1; const it0 = TLGAME.state().round.item, t0 = Date.now(); key('Enter');
+                  await waitFor(() => (Q('#tlg-in') || {}).textContent, 400); const wr = Q('#tlg-in'); if (!wr || wr.textContent !== String(it0.a) || !wr.classList.contains('fix')) bad('a right answer on a gauge, slide or coins writes the answer in green in the blank while the world plays (got ' + (wr && wr.textContent) + ', want ' + it0.a + ')');
                   await waitFor(() => TLGAME.state() && (TLGAME.state().screen !== 'play' || (TLGAME.state().round && TLGAME.state().round.item !== it0)), 3000); const held = Date.now() - t0; HOLD.on = 0;
                   if (held < 800 || held > 1750) bad('a world that asks to hold 900 ms gets it (the next item came after ' + held + ' ms)'); }
                 else key('Enter');

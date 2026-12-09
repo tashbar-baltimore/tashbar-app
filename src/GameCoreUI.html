@@ -527,6 +527,7 @@
       sfx(R.streak && R.streak % 10 === 0 ? 'combo' : 'right');
       var hold = world('answer', { ok: true, item: it, ms: ms, streak: R.streak, stones: R.stones, need: R.need, n: R.answers.length });   /* a world may ask for its move to be seen first: up to 1.6 s */
       if (R.mode === 'play' && typeof GAMES[S.id].follow === 'function') { try { var fd = GAMES[S.id].follow(it); if (fd && rightOf(it.lv, fd) != null && JSON.stringify(fd) !== JSON.stringify(it.d) && lvOf(it.lv).items.some(function (x) { return JSON.stringify(x) === JSON.stringify(fd); })) R.follow = { lv: it.lv, d: fd, a: rightOf(it.lv, fd), op: it.op, follow: true }; } catch (e) {} }   /* optional follow(item): after a right answer, an item of the same level to come next */
+      var ie = document.getElementById('tlg-in'); if (ie && !ie.textContent) { ie.textContent = it.a; ie.classList.add('fix'); }   /* a gauge, slide or coins answer: while the world plays its move he sees what he made, written ("47/100 = 0.47") */
       R.timer = setTimeout(after, reduce() ? 120 : Math.max(260, Math.min(1600, Number(hold) || 0)));
     } else {
       R.streak = 0; if (card) card.classList.add('no'); sfx('wrong');
