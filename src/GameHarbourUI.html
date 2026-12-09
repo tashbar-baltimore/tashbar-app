@@ -79,9 +79,11 @@
     out += row(a, 56, '#3d7fd0') + row(r, 104, '#b7791f') + t(182, 80, (op === '×' ? '× ' : '÷ ') + b + (op === '×' ? ': digits move left' : ': digits move right'), '#1d3a5c', 13);
     return svg(364, 118, out, 'place value columns');
   }
-  function grid(pct, his) {   /* 100 squares, the percent filled; his amount (after a miss) outlined in red */
-    var out = '', hs = isFinite(his) && his !== pct ? Math.max(0, Math.min(100, Math.round(his))) : -1; for (var i = 0; i < 100; i++) { var r = Math.floor(i / 10), c = i % 10; out += '<rect x="' + (6 + c * 16) + '" y="' + (6 + r * 16) + '" width="14" height="14" rx="2" fill="' + (i < pct ? '#3d7fd0' : '#e6eef7') + '"' + (i < hs ? ' stroke="#d0453a" stroke-width="2"' : '') + '/>'; }
-    return svg(170, 170, out, pct + ' of 100 squares' + (hs >= 0 ? ', his ' + hs + ' outlined' : ''));
+  function grid(pct, his) {   /* 100 squares, the percent filled; after a miss, his amount (red) beside the right one (blue), two grids side by side */
+    var hs = isFinite(his) && his !== pct ? Math.max(0, Math.min(100, Math.round(his))) : -1;
+    var one = function (x0, n, col) { var o = ''; for (var i = 0; i < 100; i++) { var r = Math.floor(i / 10), c = i % 10; o += '<rect x="' + (x0 + 6 + c * 16) + '" y="' + (6 + r * 16) + '" width="14" height="14" rx="2" fill="' + (i < n ? col : '#e6eef7') + '"/>'; } return o; };
+    if (hs < 0) return svg(170, 170, one(0, pct, '#3d7fd0'), pct + ' of 100 squares');
+    return svg(360, 196, one(0, hs, '#d0453a') + one(190, pct, '#3d7fd0') + '<text x="85" y="190" font-size="16" font-weight="700" text-anchor="middle" fill="#b23a2e">Yours: ' + hs + '</text><text x="275" y="190" font-size="16" font-weight="700" text-anchor="middle" fill="#2a64ad">Right: ' + pct + '</text>', 'yours ' + hs + ' of 100, right ' + pct + ' of 100');
   }
   function why(it, his) {
     var a = it.d[0], b = it.d[1], op = it.op, r = calc(op, a, b), hn = his == null || his === '' ? NaN : Number(his);
@@ -91,10 +93,12 @@
     }
     if (op === '+' || op === '-') return depth(a, b, op) + '<div>' + fact(op, a, b) + '</div>';
     if (op === '×' || op === '÷') return columns(a, b, op) + '<div>' + fact(op, a, b) + '</div>';
+    if (op === 'h' && isFinite(hn) && (hn > 100 || hn < 0 || hn !== Math.round(hn))) return grid(r) + '<div>You wrote ' + hn + '. Count whole hundredths: ' + a + ' is ' + r + ' hundredths.</div>';
     if (op === 'h') return grid(r, hn) + (isFinite(hn) && hn !== r ? '<div>You set ' + hn + ' hundredths, but ' + a + ' is ' + r + ' hundredths.</div>' : '') + '<div>' + a + ' fills ' + r + ' of 100 squares: ' + r + ' hundredths.</div>';   /* his mistake first, then the picture's rule */
     if (op === 'm') return grid(b) + '<div>' + b + ' cents is ' + b + ' of the 100 cents in a dollar.</div>';
     var pct = op === '%.' ? a : clean(a / b * 100);
-    if (op === 'f.' && isFinite(hn) && hn !== r) return grid(pct, clean(hn * 100)) + '<div>Red: your ' + hn + ' fills ' + clean(hn * 100) + ' of 100. Blue: ' + a + '/' + b + ' fills ' + pct + ' of 100, so it is ' + r + '.</div>';   /* names his mistake: 0.25 fills 25 squares, 3/10 fills 30 */
+    if (op === 'f.' && isFinite(hn) && (hn > 1 || hn < 0)) return grid(pct) + '<div>You wrote ' + hn + '. ' + (hn > 1 ? 'That is more than one whole lock, not ' + a + (b === 10 ? ' tenths' : ' hundredths') + '.' : 'A lock cannot hold less than empty.') + ' ' + a + '/' + b + ' fills ' + pct + ' of 100, so it is ' + r + '.</div>';   /* the common slip: 5 for 5/10 */
+    if (op === 'f.' && isFinite(hn) && hn !== r) return grid(pct, clean(hn * 100)) + '<div>Your ' + hn + ' fills ' + clean(hn * 100) + ' of 100. ' + a + '/' + b + ' fills ' + pct + ' of 100, so it is ' + r + '.</div>';   /* names his mistake: 0.25 fills 25 squares, 3/10 fills 30 */
     return grid(pct) + '<div>' + (op === '%.' ? a + ' of 100 squares is ' + r + '.' : a + '/' + b + ' fills ' + pct + ' of 100 squares: ' + (op === 'f%' ? pct + '%' : r) + '.') + '</div>';
   }
 
@@ -317,7 +321,7 @@
         [-1, 1].forEach(function (wx) { var wn = new T.Mesh(new T.PlaneGeometry(0.8, 1.0), Z.pane); wn.position.set(hx + wx * 1.1, ty0 + hh - 1.3, hz + 2.51); town.add(wn); }); } });
       /* a pennant on a staff at the stern that flutters: something always moves */
       Z.gauge = new T.Group(); var post = S.box(0.16, DEPTH + 0.5, 0.16, 'wood', 0.6); post.position.set(-0.1, (DEPTH + 0.5) / 2, -0.12); Z.gauge.add(post);
-      var paint = [new T.MeshStandardMaterial({ color: 0xf4efe4, roughness: 0.7 }), new T.MeshStandardMaterial({ color: 0xc23b2e, roughness: 0.7 })];
+      var paint = [new T.MeshStandardMaterial({ color: 0xece3cc, roughness: 0.6 }), new T.MeshStandardMaterial({ color: 0x2e4a63, roughness: 0.6 })];   /* painted cream and harbour blue, a gauge, not a barber's pole */
       for (i = 0; i < 10; i++) { var band = new T.Mesh(new T.BoxGeometry(0.5, DEPTH / 10 - 0.015, 0.08), paint[i % 2]); band.position.set(0.2, (i + 0.5) * DEPTH / 10, 0); Z.gauge.add(band); }   /* ten painted bands, one a tenth */
       [5, 10].forEach(function (b) { var mk = S.box(0.7, 0.05, 0.1, 'brass', 0.5); mk.position.set(0.3, b * DEPTH / 10, 0.04); Z.gauge.add(mk); });
       Z.mark = new T.Mesh(new T.ConeGeometry(0.16, 0.36, 3), new T.MeshStandardMaterial({ color: 0xffc83d, emissive: 0x8a5a00, emissiveIntensity: 0.4 })); Z.mark.rotation.z = Math.PI / 2; Z.mark.position.set(0.5, 0, 0.05); Z.gauge.add(Z.mark); Z.gauge.scale.set(1.7, 1, 1.7); Z.mark.scale.setScalar(1.5); sc.add(Z.gauge);   /* a gold arrow at his level; the post drawn wide, so it reads from the camera */
@@ -419,6 +423,10 @@
       destroy: function () { if (on === 'sketch') sketch.destroy(); if (Z && Z.S) Z.S.destroy(); Z = null; on = null; }
     };
   }
+  function rampStage(lv, st, items) {   /* easy to hard inside one run (core ramp hook): tenths, then whole tenths as hundredths (30/100), then 47/100, then all (the 0.07 trap) */
+      if (lv === 'D1') return st < 4 ? items.filter(function (d) { return d[1] === 10; }) : st < 8 ? items.filter(function (d) { return d[1] === 10 || d[0] % 10 === 0; }) : st < 12 ? items.filter(function (d) { return d[1] === 10 || d[0] >= 10; }) : null;
+      if (lv === 'D2') { var hu = function (d) { return Math.round(d[0] * 100); }; return st < 4 ? items.filter(function (d) { return hu(d) % 10 === 0; }) : st < 10 ? items.filter(function (d) { return hu(d) >= 10; }) : null; }
+      return null; }
   window.TLGAME.register({
     id: 'harbour',
     name: 'The Harbour Pilot',
@@ -432,15 +440,14 @@
       if (it.op === 'f.' && d[1] === 10) return late ? [d[0], 100] : [d[0] * 10, 100];
       if (it.op === 'h' && Math.round(d[0] * 100) % 10 === 0 && d[0] < 1 && late) return [clean(d[0] / 10), 0];
       return null; },
-    ramp: function (lv, st, items) {   /* easy to hard inside one run (core ramp hook): tenths, then whole tenths as hundredths (30/100), then 47/100, then all (the 0.07 trap) */
-      if (lv === 'D1') return st < 4 ? items.filter(function (d) { return d[1] === 10; }) : st < 8 ? items.filter(function (d) { return d[1] === 10 || d[0] % 10 === 0; }) : st < 12 ? items.filter(function (d) { return d[1] === 10 || d[0] >= 10; }) : null;
-      if (lv === 'D2') { var hu = function (d) { return Math.round(d[0] * 100); }; return st < 4 ? items.filter(function (d) { return hu(d) % 10 === 0; }) : st < 10 ? items.filter(function (d) { return hu(d) >= 10; }) : null; }
-      return null; },
+    ramp: function (lv, st, items) { var pool = rampStage(lv, st, items) || items, rs = window.TLGAME.state && window.TLGAME.state(), ans = (rs && rs.round && rs.round.answers) || [],
+        seen = ans.slice(-8).map(function (a) { return JSON.stringify(a.d); }), fresh = pool.filter(function (d) { return seen.indexOf(JSON.stringify(d)) < 0; });   /* no item twice within 8 locks (a missed one still comes back: the core brings it) */
+      return fresh.length ? fresh : pool; },
     pace: function (ms) { return !(ms > 0) || window.innerWidth < 600 ? '' : ms <= 6000 ? 'On time for Shabbos' : 'Keep climbing to Shabbos'; },   /* his pace as the story's clock (core pace hook), not seconds a number; none on a phone, where the top pills would stack */
     inputFor: function (it) { var s = window.TLGAME.state && window.TLGAME.state(), m = s && s.round && s.round.mode; if (m === 'boss' || m === 'place') return 'pad';
       var op = it.op; if ((op === 'f.' || op === 'h') && s && s.round && s.round.stones >= 10 && s.round.stones % 3 === 1 && !it.follow) return 'pad';   /* late in a run, every third lock he writes the number himself, as on the lesson's check */
       return op === 'f.' || op === 'h' ? 'fill' : op === 'm' ? 'cents' : op === '×' || op === '÷' ? 'slide' : op === '+' || op === '-' ? 'step' : 'pad'; },
-    fill: function (it) { var st = window.TLGAME.state && window.TLGAME.state(), tenths = [], bare = !!(st && st.round && st.round.stones >= 5); for (var t = 0; t <= 10; t++) tenths.push({ at: t / 10, label: t === 0 ? '0' : t === 10 ? '1' : bare && t !== 5 ? '' : '0.' + t });   /* only the tenths are labelled (in D2 he counts the hundredth lines himself); from the fifth lock only 0, 0.5 and 1, so he counts the tenths too */
+    fill: function (it) { var st = window.TLGAME.state && window.TLGAME.state(), tenths = [], bare = !!(st && st.round && st.round.stones >= 2); for (var t = 0; t <= 10; t++) tenths.push({ at: t / 10, label: t === 0 ? '0' : t === 10 ? '1' : bare && t !== 5 ? '' : '0.' + t });   /* only the tenths are labelled (in D2 he counts the hundredth lines himself); from the third lock only 0, 0.5 and 1, so he counts the tenths too (no label to copy) */
       return { min: 0, max: 1, step: 0.01, marks: tenths, count: it.op === 'h' }; },
     cents: function (it) { return { pre: '$' + it.d[0] + ' and', coins: [{ name: 'dime', value: 10 }, { name: 'penny', value: 1 }], max: 99 }; },   /* the dollars are already on the tray; he lays out only the cents */
     slide: function (it) { return load(it.d[0]); },
