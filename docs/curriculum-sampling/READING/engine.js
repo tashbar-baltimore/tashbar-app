@@ -98,15 +98,16 @@ function guided(T,lab,done){S.j=S.j||0;const st=T.steps[S.j],lit=new Set();
   const pre=(T.ask?`<p class="ask">${T.ask}</p>`:'')+T.steps.slice(0,S.j).map(x=>{(x.hl||[]).forEach(h=>lit.add(h));return `<div class="wstep"><i>✓</i><p><b>${x.q}</b><small>${x.a}</small></p></div>`;}).join('');
   item(Object.assign({text:T.text,vis:T.vis,pic:T.pic,pos:T.pos,small:true,why:st.a},st),{label:`${lab}Step ${S.j+1} of ${T.steps.length}`,pre,lit,done:()=>{S.j++;if(S.j>=T.steps.length){S.j=0;done();}else draw();}});}
 function watch(){
-  const L=S.L,W=L.watch,n=S.ws||0;
-  const lit=new Set();W.steps.slice(0,n).forEach(s=>(s.hl||[]).forEach(x=>lit.add(x)));
-  shell(`<div class="stage">Watch me</div><h1>${esc(W.title||'Watch me do one')}</h1>
+  // one idea on the screen at a time: the page marks itself, one short teacher line, then the answer
+  const L=S.L,W=L.watch,n=S.ws||1,st=W.steps[n-1],mark={};
+  W.steps.slice(0,n).forEach((s,k)=>(s.hl||[]).forEach(x=>mark[x]={k,tag:s.tag||''}));
+  const end=n>=W.steps.length;
+  shell(`<div class="stage">Watch me</div><h1>${esc((W.title||'').replace(/^Watch me:\s*/,''))}</h1>
   ${W.pic?`<img class="pic" src="${IMG(W.pic)}" alt="">`:''}${W.vis?`<div class="vis">${W.vis}</div>`:''}
-  ${W.text?`<div class="passage">${W.text.map((s,i)=>`<span class="s ${lit.has(i)?'lit':''}">${s}</span> `).join('')}</div>`:''}
-  ${W.steps.slice(0,n).map((s,i)=>`<div class="wstep"><i>${i+1}</i><p><b>${s.q}</b><small>${s.a}</small></p></div>`).join('')}
-  ${n>=W.steps.length&&W.result?`<div class="frame">${W.result}</div>`:''}
-  <button class="go" id="nx">${n<W.steps.length?(n?'Next step':'Show me'):'Let’s do one together'}</button>`);
-  $('#nx').onclick=()=>{if(n<W.steps.length){S.ws=n+1;watch();}else{S.scr=3;S.i=0;S.j=0;draw();}};
+  ${W.text?`<div class="passage">${W.text.map((s,i)=>mark[i]?`<span class="s mk mk${mark[i].k}">${s}${mark[i].tag?`<em>${mark[i].tag}</em>`:''}</span> `:`<span class="s">${s}</span> `).join('')}</div>`:''}
+  ${end&&W.result?`<div class="frame">${W.result}</div>`:`<div class="tsay">${st.say||`${st.q} <b>${st.a}</b>`}</div>`}
+  <button class="go" id="nx">${end?'Let’s do one together':'Next'}</button>`);
+  $('#nx').onclick=()=>{if(!end){S.ws=n+1;watch();}else{S.scr=3;S.i=0;S.j=0;draw();}};
 }
 
 function finish(){

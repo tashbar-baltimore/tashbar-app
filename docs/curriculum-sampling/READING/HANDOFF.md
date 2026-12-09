@@ -32,3 +32,4 @@ HoS 2026-12-09: "pick one subject and let's run it from 2nd grade to 8th grade .
 - Fix (model for every lesson): the whole lesson stays in ONE book (Why? = The Bear on the Stairs, in story order). On your own fades the steps: #1 is guided step by step (`steps` + `ask` on the own item), #2 shows the 3 steps on screen (`remind:true`), #3 alone. Every answer is on the page he reads.
 - Engine: `guided()` runs Together and guided practice; `pos` sets a picture's crop. Checker covers guided steps.
 - NEXT: once the HoS approves the Why? lesson, rebuild lessons 1, 2, 3, 5 the same way (one book each), then Unit 2.
+- Watch me simplified (HoS: "very complicated and wordy ... harder than the lesson"): one short teacher line per screen (`say`), the page marks itself with tags (`tag`: "what happened", "why"), no stacked step cards, then the answer in one sentence. Other lessons fall back to q + a in the same layout until rebuilt.

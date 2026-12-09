@@ -92,9 +92,9 @@ how:['Find what happened.','Look right before it or right after it for the reaso
 start:{
  warm:{k:'choice',q:'A “why” answer often starts with …',opts:[['because',true],['where','Where asks for a place.'],['who','Who asks for a person.']],why:'Why? Because …'},
  tryit:{k:'choice',pic:'g2-bear-c1p1',text:['It was late.','Eli was in bed.','But he could not sleep.','Tomorrow was his birthday!'],q:'Why couldn’t Eli sleep?',opts:[['because tomorrow was his birthday',true],['because he was hungry','The page does not say that. Read the last line.'],['because the bed was too small','The page does not say that.']],why:'“Tomorrow was his birthday!”'}},
-watch:{title:'Watch me: Why was Eli scared?',pic:'g2-bear-c1p2',text:['Creak. Creak.','Something was on the stairs.','Eli sat up in bed.','He was scared.'],
- steps:[{q:'Find what happened.',a:'Eli was scared.',hl:[3]},{q:'Look right before it or right after it for the reason.',a:'Right before: “Something was on the stairs.”',hl:[1]},{q:'Say it with “because”.',a:'Because something was on the stairs.'}],
- result:'Why was Eli scared? <b>Because something was on the stairs.</b>'},
+watch:{title:'Why was Eli scared?',pic:'g2-bear-c1p2',text:['Creak. Creak.','Something was on the stairs.','Eli sat up in bed.','He was scared.'],
+ steps:[{say:'First I find what happened. <b>He was scared.</b>',tag:'what happened',hl:[3]},{say:'Why? I look right before it. <b>Something was on the stairs!</b>',tag:'why',hl:[1]},{q:'Say it with “because”.'}],
+ result:'He was scared <b>because something was on the stairs.</b>'},
 Q:'Why?',
 together:{ask:'Why did Eli grab Shmuli’s arm?',pic:'g2-bear-c1p4',text:['Shmuli put on his glasses.','The boys peeked out the door.','A big brown shape came up the stairs!','Eli grabbed Shmuli’s arm.'],steps:[
  {q:'Find what happened. Tap it.',k:'tap',ok:[3],nomsg:'Find where Eli grabbed Shmuli’s arm.',a:'Eli grabbed Shmuli’s arm.',hl:[3]},
