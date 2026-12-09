@@ -1,0 +1,28 @@
+# Reading, Grades 2-8: HANDOFF
+
+HoS 2026-12-09: "pick one subject and let's run it from 2nd grade to 8th grade ... You don't have to finish it, but let's start it. Give me a sample of like grade 2. I want to see the whole thing. I want to see everything before it goes live. And again, dig very deep into the pictures."
+
+## Done
+- **The plan** (`plan.js`) covers two things:
+  - the Reading ladder: 11 skills × Grades 2-8, each grade one step up the same skill;
+  - the Grade 2 year: 10 units, about 48 lessons, with the source of the pages and pictures for each.
+- **Grade 2 Unit 1, "Good readers ask questions,"** is built in `g2u1.js`, 5 lessons: who, where and when, what happened, why, how he felt.
+  - Every page is a real page of the boys' Grade 2 chapter books, with its own painted picture. That is 42 library pictures, none new.
+  - `s4check.js` prints ALL OK.
+  - All 5 lessons play to the end at 1366×768 and 390×844 with no errors.
+- **Engine fixes asked for by the HoS:**
+  - The writing box starts empty ("Write here."); the shape stays in the frame above it.
+  - The right answer goes to the least-used spot and never the same spot twice in a row (`place()`).
+- **Shared in three places:**
+  - The artifact (link in the chat).
+  - Drive Curriculum Studio: `READING-G2-U1 (PLAYABLE)` html and the script.
+  - `WORKER-PROMPT.md`, for other accounts to build the next units.
+
+## Next step
+1. Grade 2 Unit 2, "Beginning, middle, end," on the Campout, Turtle and Bear books.
+2. Then Units 3-6, which are on the books.
+3. Units 7-10 are true texts. They need library photos, and possibly new picture orders.
+
+## Open questions
+- The Lemon Wagon, Rainbow Sailboat and Badge books have text but no pictures yet; their pictures were ordered earlier. Units 2-6 avoid those books for now.
+- Grade 2 "poems" in Unit 5 need about 4 new pictures. No order has been sent yet.

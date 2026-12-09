@@ -5,6 +5,12 @@ const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
 const IMG=window.IMGSRC||(f=>'img/'+f+'.webp');
 let S={};
+/* Put the right answer in a fair spot: the least-used place so far, never the same place twice in a row. */
+const POS={};
+function place(opts){const n=opts.length,right=opts.find(o=>o[1]===true),wrong=shuffle(opts.filter(o=>o!==right));if(!right)return shuffle(opts);
+ const k=POS[n]||(POS[n]={c:Array(n).fill(0),last:-1});let best=[],min=1e9;
+ for(let i=0;i<n;i++){if(i===k.last)continue;if(k.c[i]<min){min=k.c[i];best=[i];}else if(k.c[i]===min)best.push(i);}
+ const p=best[Math.random()*best.length|0];k.c[p]++;k.last=p;wrong.splice(p,0,right);return wrong;}
 
 /* ---------- math pictures ---------- */
 function clock(h,m){const a=(m/60)*360,b=((h%12)/12)*360+(m/60)*30;let t='';for(let i=1;i<=12;i++){const r=(i/12)*2*Math.PI;t+=`<text x="${100+70*Math.sin(r)}" y="${107-70*Math.cos(r)}" font-size="17" font-weight="700" text-anchor="middle" fill="#1f2a2e">${i}</text>`;}
@@ -109,7 +115,7 @@ function gameCard(){
   const g=S.gm,G=S.L.game;
   if(g.i>=g.cards.length){shell(`<div class="gm"><h1 style="color:#fff">${esc(G.name)}</h1><p class="q">${g.score} of ${g.cards.length}!</p><p style="text-align:center">${g.score>=7?'Champion.':g.score>=5?'Strong. Play again to beat it.':'Play again. You will get faster.'}</p><button class="go" id="ag">Play again</button></div><button class="go" id="back" style="background:#fff;border-color:#d8ccb1">All lessons</button>`);
     $('#ag').onclick=()=>{S.gm=null;finish();gameCard();};$('#back').onclick=hub;return;}
-  const c=g.cards[g.i],opts=shuffle(c.o.map((t,j)=>[t,j===0]));
+  const c=g.cards[g.i],opts=place(c.o.map((t,j)=>[t,j===0]));
   shell(`<div class="gm"><div class="score"><span>${esc(G.name)}</span><span>${g.i+1}/${g.cards.length} · ⭐ ${g.score}</span></div><div class="timer"><i id="tm"></i></div>
   ${c.v?`<div class="vis" style="background:#fff;border-radius:12px;padding:8px">${c.v}</div>`:''}<p class="q">${c.q}</p><div class="choices">${opts.map((o,j)=>`<button class="ch" data-j="${j}">${o[0]}</button>`).join('')}</div><div class="fb" id="fb"></div></div>`);
   let t=15,dead=false;const tm=$('#tm');const iv=setInterval(()=>{t-=.1;tm.style.width=(t/15*100)+'%';if(t<=0){clearInterval(iv);end(false);}},100);
@@ -137,7 +143,7 @@ function item(it,o){
   const lock=()=>document.querySelectorAll('.ch,.tile,.passage.tap .s').forEach(b=>{b.disabled=true;b.style.pointerEvents='none';});
   const nx='<div id="fb"></div><button class="go" id="nx" style="display:none">Next</button>';
   if(it.k==='choice'){
-    const opts=it.keep?it.opts:shuffle(it.opts);
+    const opts=it.keep?it.opts:place(it.opts);
     shell(head(it,o)+`<div class="choices">${opts.map((x,j)=>`<button class="ch" data-j="${j}"${x[1]===true?' data-ok="1"':''}>${x[0]}</button>`).join('')}</div>`+nx);
     document.querySelectorAll('.choices .ch').forEach(b=>b.onclick=()=>{const x=opts[b.dataset.j];if(x[1]===true){b.classList.add('ok');win();}else fail(x[1],b);});
   }else if(it.k==='tap'){
@@ -153,7 +159,7 @@ function item(it,o){
     shell(head(it,o)+`<div class="slotrow" id="slots"></div><div class="tiles">${tl.map((x,j)=>`<button class="tile ch" style="width:auto" data-j="${j}">${esc(x.t)}</button>`).join('')}</div>`+nx);paint();
     document.querySelectorAll('.tiles .tile').forEach(b=>b.onclick=()=>{const x=tl[b.dataset.j],cur=fill.length;if(x.s===cur){fill.push(x.t);b.classList.add('sel');b.disabled=true;paint();if(fill.length===it.slots.length)win();}else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),700);fail(x.r||'That piece does not go here yet. Read the label on the empty box.');}});
   }else if(it.k==='write'){
-    shell(head(it,o)+`${it.frame?`<div class="frame">${it.frame}</div>`:''}<textarea class="wr" id="wr" placeholder="${esc(it.ph||'Write it here.')}"></textarea><ul class="checks">${it.checks.map(c=>`<li>${c[0]}</li>`).join('')}</ul><button class="go" id="ck">Check my answer</button>`+nx);
+    shell(head(it,o)+`${it.frame?`<div class="frame">${it.frame}</div>`:''}<textarea class="wr" id="wr" placeholder="Write here."></textarea><ul class="checks">${it.checks.map(c=>`<li>${c[0]}</li>`).join('')}</ul><button class="go" id="ck">Check my answer</button>`+nx);
     const lis=document.querySelectorAll('.checks li');
     const test=()=>{const v=$('#wr').value,long=v.trim().split(/\s+/).length>=3;let all=true;it.checks.forEach((c,i)=>{const ok=long&&new RegExp(c[1],'i').test(v);lis[i].className=ok?'ok':'';if(!ok)all=false;});return all;};
     $('#wr').oninput=test;

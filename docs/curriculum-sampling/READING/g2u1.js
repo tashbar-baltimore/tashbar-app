@@ -1,0 +1,140 @@
+/* READING · GRADE 2 · UNIT 1: Good readers ask questions (RL.2.1)
+   Every page, picture and line comes from the Grade 2 chapter books the boys read (texts/F/F.G2.*). */
+const U1='Unit 1 · Good readers ask questions';
+window.LESSONS=[
+{id:'r2-u1-who',unit:U1,g:'Grade 2',subj:'Reading · Unit 1 · Lesson 1',title:'Who Did It?',skill:'Answer a “who” question from the page',pic:'g2-robot-c2p1',
+today:'answer “who” questions. The page tells you who.',
+why:'A good reader always knows who did what.',
+frame:'<b>Who</b> did it? <b>___</b> did.',
+how:['Does it ask “who”? Then the answer is a person.','Find the words from the question on the page.','The name next to them is your answer.'],
+start:{
+ warm:{k:'choice',q:'A “who” question asks about …',opts:[['a person',true],['a place','A place is a “where” question.'],['a time','A time is a “when” question.']],why:'Who = a person.'},
+ tryit:{k:'choice',pic:'g2-robot-c1p3',text:['Shmuli went to see Dov.','Dov was making a rocket from a box.','“I can’t bring Hop,” said Shmuli.'],q:'Who was making a rocket?',opts:[['Dov',true],['Shmuli','Shmuli went to see him. Find “making a rocket”.'],['Hop','Hop stayed home.']],why:'“Dov was making a rocket.”'}},
+watch:{title:'Watch me: Who made a plan?',pic:'g2-robot-c2p1',text:['They got a basket and two paper cups.','They got a tin can and some tape.','Dov made a plan on paper.'],
+ steps:[{q:'Does it ask “who”?',a:'Yes. So the answer is a person.'},{q:'Find “made a plan” on the page.',a:'Here: “Dov made a plan on paper.”',hl:[2]},{q:'Who is next to those words?',a:'Dov!'}],
+ result:'Who made a plan? <b>Dov</b> did.'},
+Q:'Who did it?',
+together:{pic:'g2-clue-c1p3',text:['They ran to the fruit trees.','A blue card hung on a branch.','Eli grabbed it.','“Clue two,” said Shmuli.'],steps:[
+ {q:'Who grabbed the card? Is the answer a person or a place?',k:'choice',opts:[['a person',true],['a place','“Who” asks for a person.']],a:'A person.'},
+ {q:'Find the word “grabbed”. Tap that sentence.',k:'tap',ok:[2],nomsg:'Look for “grabbed”.',a:'“Eli grabbed it.”',hl:[2]},
+ {q:'So who grabbed the card?',k:'choice',opts:[['Eli',true],['Shmuli','Shmuli read the clue. Who grabbed it?'],['Pita','Pita is not on this page.']],a:'Eli did.'}]},
+own:[
+ {k:'choice',pic:'g2-bear-c1p3',text:['Eli tiptoed to Shmuli’s bed.','He gave him a shake.','“Shmuli! Wake up!”'],q:'Who tiptoed to the bed?',opts:[['Eli',true],['Shmuli','Eli tiptoed TO Shmuli’s bed.'],['Abba','Abba is not on this page.']],walk:['It asks “who”: a person.','Find “tiptoed”.','“Eli tiptoed.”']},
+ {k:'choice',pic:'g2-camp-c2p2',text:['They set it up again.','Flop! Down it came again.','This time Hop was stuck inside.','Dov’s Abba came out to help.'],q:'Who came out to help?',opts:[['Dov’s Abba',true],['Hop','Hop was stuck. Who helped?'],['Eli','Find “came out to help”.']],walk:['A person.','Find “came out to help”.','“Dov’s Abba came out to help.”']},
+ {k:'choice',pic:'g2-robot-c3p2',text:['Shmuli pressed the red button.','Nothing!','Then the basket began to shake.','“He can hop!” said Dov.'],q:'Who pressed the button?',opts:[['Shmuli',true],['Dov','Dov said “He can hop!” Who pressed?'],['Rabbi Gold','Find “pressed”.']],walk:['A person.','Find “pressed”.','“Shmuli pressed the red button.”']}],
+show:[
+ {k:'choice',pic:'g2-turtle-c1p3',text:['Shmuli bent down to look.','It was a little turtle!','It had a green shell.'],q:'Who bent down to look?',opts:[['Shmuli',true],['Eli','Find “bent down”.'],['Abba','Find “bent down”.']]},
+ {k:'choice',pic:'g2-clue-c3p3',text:['Zeidy stepped out with a smile.','“Did you find all the clues?”','“Not all,” said Eli.','“Pita ate one!”'],q:'Who ate a clue?',opts:[['Pita',true],['Eli','Eli SAID it. Who ate it?'],['Zeidy','Find “ate one”.']]},
+ {k:'build',make:true,pic:'g2-draw-c2p1',text:['Shmuli found a crack in the wall.','He looked in.','He saw a boy with a box of chalk.'],q:'Who found a crack? Tap the pieces to answer.',slots:['Who','did what'],tiles:[['Shmuli',0],['found a crack in the wall.',1],['Shaul',-1,'Shaul is behind the wall. Who found the crack?'],['saw a hawk.',-1,'Read it again. What did he find?']],why:'Shmuli found a crack in the wall.'}],
+game:{name:'Who Did It?',intro:'Read the line. Who did it? Be fast!',cards:[
+ {q:'“Dov gave the ball a big kick.” Who kicked?',o:['Dov','Shmuli','Hop']},{q:'“Shmuli put on his glasses.” Who?',o:['Shmuli','Eli','Abba']},{q:'“Eli put on his boots.” Who?',o:['Eli','Dov','Pita']},{q:'“Pita smelled something sweet.” Who?',o:['Pita','Hop','Zeidy']},{q:'“Shaul held up the ball.” Who?',o:['Shaul','Dov','Shmuli']},{q:'“Rabbi Gold smiled.” Who?',o:['Rabbi Gold','Abba','Eli']},{q:'“Abba gave them a box of cupcakes.” Who?',o:['Abba','Dov','Zeidy']},{q:'“Hop hid behind the basket.” Who?',o:['Hop','Pickle','Pita']}]}},
+
+{id:'r2-u1-where',unit:U1,g:'Grade 2',subj:'Reading · Unit 1 · Lesson 2',title:'Where and When?',skill:'Answer “where” and “when” questions from the page',pic:'g2-draw-c1p1',
+today:'answer “where” and “when” questions.',
+why:'Where and when help you picture the story.',
+frame:'Where? <b>On ___</b>. When? <b>In ___</b>.',
+how:['Where asks for a place. When asks for a time.','Place words: in, at, on, by. Time words: day, night, morning.','Answer with the words on the page.'],
+start:{
+ warm:{k:'choice',q:'Which one is a <b>when</b> word?',opts:[['morning',true],['barn','A barn is a place. That is “where”.'],['Dov','Dov is a person. That is “who”.']],why:'Morning is a time.'},
+ tryit:{k:'choice',pic:'g2-clue-c1p1',text:['It was Tuesday at Zeidy’s farm.','Shmuli and Eli sat down to eat.'],q:'Where were the boys?',opts:[['at Zeidy’s farm',true],['on Tuesday','Tuesday is when, not where.'],['at school','Look for “at” on the page.']],why:'“at Zeidy’s farm”.'}},
+watch:{title:'Watch me: Where were the puddles? When?',pic:'g2-turtle-c1p1',text:['It rained all night.','In the morning, there were puddles all over the sidewalk.'],
+ steps:[{q:'Where asks for a place. Find a place word.',a:'“all over the sidewalk”. A place!',hl:[1]},{q:'When asks for a time. Find a time word.',a:'“In the morning”. A time!',hl:[1]},{q:'Say both.',a:'The puddles were on the sidewalk, in the morning.'}],
+ result:'Where? <b>On the sidewalk.</b> When? <b>In the morning.</b>'},
+Q:'Where? When?',
+together:{pic:'g2-draw-c1p1',text:['It was a warm day in August.','Shmuli and Dov played ball on the lawn.','Hop sat on the grass.'],steps:[
+ {q:'When did they play? Tap the time words.',k:'tap',ok:[0],nomsg:'Look for a day or a month.',a:'“a warm day in August”',hl:[0]},
+ {q:'Where did the boys play? Tap the place.',k:'tap',ok:[1],no:{2:'That is where Hop sat. Where did the boys play?'},nomsg:'Look for “on”.',a:'“on the lawn”',hl:[1]},
+ {q:'Put it together.',k:'choice',opts:[['They played on the lawn on a warm August day.',true],['They played on the grass at night.','Read it again. Was it night?'],['They played at school.','School is not on this page.']],a:'On the lawn, on a warm day in August.'}]},
+own:[
+ {k:'choice',pic:'g2-camp-c1p1',text:['On Sunday, Dov came over with a big smile.','“A campout in my backyard!”'],q:'When did Dov come over?',opts:[['on Sunday',true],['in the backyard','That is where, not when.'],['at night','Look for a day word.']],walk:['When = a time.','Find a day word.','“On Sunday.”']},
+ {k:'choice',pic:'g2-bear-c1p2',text:['Creak. Creak.','Something was on the stairs.','Eli sat up in bed.'],q:'Where was the something?',opts:[['on the stairs',true],['in bed','That is where Eli was.'],['at the farm','Find “something was”.']],walk:['Where = a place.','Find “Something was”.','“on the stairs”.']},
+ {k:'choice',pic:'g2-turtle-c3p4',text:['They took Pickle to the pond by the park.','He paddled away.'],q:'Where did they take Pickle?',opts:[['to the pond by the park',true],['to school','Find “took Pickle to”.'],['to the tub','He lived in the tub before. Where now?']],walk:['Where = a place.','Find “took Pickle to”.','“the pond by the park”.']}],
+show:[
+ {k:'choice',pic:'g2-camp-c3p1',text:['It was still dark.','Hop was thumping his foot on Shmuli’s sleeping bag.'],q:'When did Hop wake Shmuli?',opts:[['when it was still dark',true],['on the sleeping bag','That is where.'],['at lunch','Find a time word.']]},
+ {k:'choice',pic:'g2-clue-c3p1',text:['Sniff, sniff.','Pita smelled something sweet.','He went right to the old red barn.'],q:'Where did Pita go?',opts:[['to the old red barn',true],['to his pen','Read it: “He went right to …”'],['in the morning','That is when, not where.']]},
+ {k:'write',make:true,pic:'g2-robot-c1p1',text:['At school, Rabbi Gold had big news.','“Bring something fun for show and tell!”'],q:'Where did Rabbi Gold have big news? Write it.',frame:'Rabbi Gold had big news ___.',checks:[['It tells the place','school|class'],['It ends with a period','[.!]\\s*$']],model:'Rabbi Gold had big news at school.'}],
+game:{name:'Where or When?',intro:'Is it a place or a time? Go!',cards:[
+ {q:'“on the lawn”',o:['where','when']},{q:'“in the morning”',o:['when','where']},{q:'“at Zeidy’s farm”',o:['where','when']},{q:'“on Sunday”',o:['when','where']},{q:'“by the park”',o:['where','when']},{q:'“late at night”',o:['when','where']},{q:'“in the tent”',o:['where','when']},{q:'“in August”',o:['when','where']}]}},
+
+{id:'r2-u1-what',unit:U1,g:'Grade 2',subj:'Reading · Unit 1 · Lesson 3',title:'What Happened?',skill:'Tell what happened on a page',pic:'g2-camp-c2p1',
+today:'tell what happened on a page, in one short sentence.',
+why:'If you can say what happened, you understood it.',
+frame:'What happened? <b>___</b>.',
+how:['Who is on the page?','What did they do? Find the action words.','Say it in one short sentence.'],
+start:{
+ warm:{k:'choice',q:'Which one tells what <b>happened</b>?',opts:[['The ball went over the wall.',true],['The ball.','That only names a thing. What did it do?'],['A big red ball.','That tells what it looks like.']],why:'It tells what the ball did.'},
+ tryit:{k:'choice',pic:'g2-draw-c1p2',text:['The ball went over the tall wall.','Thump!','“Oh no,” said Shmuli.'],q:'What happened?',opts:[['The ball went over the wall.',true],['Shmuli kicked the wall.','Read it again.'],['The ball broke.','The page does not say that.']],why:'“The ball went over the tall wall.”'}},
+watch:{title:'Watch me: What happened?',pic:'g2-camp-c2p1',text:['The boys set up the tent.','Up it went.','Then flop! Down it came.','Eli was stuck inside.'],
+ steps:[{q:'Who is on the page?',a:'The boys, and Eli.'},{q:'What did they do? Find the action words.',a:'set up … came down … stuck.',hl:[0,2,3]},{q:'Say it in one short sentence.',a:'The tent fell down on Eli.'}],
+ result:'What happened? <b>The tent fell down on Eli.</b>'},
+Q:'What happened?',
+together:{pic:'g2-robot-c3p3',text:['Out of the basket hopped … the real Hop!','Robo-Hop fell on the rug.','Clank!'],steps:[
+ {q:'Who is on the page?',k:'choice',opts:[['Hop and Robo-Hop',true],['Rabbi Gold','He is not on this page.'],['Pita','Pita is at the farm.']],a:'Hop and Robo-Hop.'},
+ {q:'What did the real Hop do? Tap it.',k:'tap',ok:[0],nomsg:'Find “hopped”.',a:'He hopped out of the basket.',hl:[0]},
+ {q:'So what happened?',k:'choice',opts:[['The real Hop hopped out of the basket.',true],['Robo-Hop hopped away.','Robo-Hop fell. Who hopped?'],['Hop stayed home.','Read the first line.']],a:'The real Hop hopped out!'}]},
+own:[
+ {k:'choice',pic:'g2-clue-c1p4',text:['They ran to Pita’s pen.','Pita was chewing on something.','Something blue!','“Pita is eating clue three!”'],opts:[['Pita was eating a clue.',true],['Pita ran away.','Read it again.'],['Eli ate a clue.','Who was chewing?']],walk:['Who: Pita.','Action: chewing … eating.','Pita was eating a clue.']},
+ {k:'choice',pic:'g2-bear-c3p1',text:['Click! The light went on.','There stood Abba, in his slippers!','In his arms was a giant teddy bear.'],opts:[['The light went on. It was Abba with a teddy bear.',true],['A real bear came in.','Look again: who stood there?'],['Eli went to sleep.','Not on this page.']],walk:['Who: Abba.','Action: the light went on; Abba stood there.','It was Abba with a teddy bear!']},
+ {k:'choice',pic:'g2-turtle-c3p1',text:['The next morning, Eli ran to the tub.','It was empty!','“Pickle is gone!” he called.'],opts:[['Pickle was gone from the tub.',true],['Pickle ate an apple.','That was the day before.'],['Eli lost his boots.','Read it again.']],walk:['Who: Eli, and Pickle.','Action: ran … empty … gone.','Pickle was gone!']}],
+show:[
+ {k:'choice',pic:'g2-draw-c3p3',text:['Shaul gave the ball a big kick.','Up, up, up!','It sailed over the wall.'],opts:[['Shaul kicked the ball over the wall.',true],['Shaul fell down.','He was afraid he would. What happened?'],['Dov kicked the ball.','Who kicked it this time?']]},
+ {k:'choice',pic:'g2-story-c1p4',text:['He wrote one line.','Then he erased it.','He wrote another line.','He erased that too.'],opts:[['Shmuli kept writing and erasing.',true],['Shmuli finished his page.','Not yet!'],['Shmuli drew a hawk.','Read it again.']]},
+ {k:'write',make:true,pic:'g2-camp-c3p3',text:['The sun came up over the rooftops.','It was the best sunrise ever.','The boys sat and did not say a thing.'],q:'What happened? Write it in one short sentence.',frame:'The sun ___.',checks:[['It tells about the sun','sun'],['It says what the sun did','came up|rose|rise|up']],model:'The sun came up over the rooftops.'}],
+game:{name:'What Happened?',intro:'Pick what happened. Quick!',cards:[
+ {q:'“Splash! Eli jumped in the biggest puddle.”',o:['Eli jumped in a puddle.','Eli went to sleep.','Eli ate a plum.']},{q:'“Shaul’s face turned pink.”',o:['Shaul’s face got pink.','Shaul fell down.','Shaul drew a hawk.']},{q:'“Pickle hid in his shell.”',o:['Pickle hid.','Pickle ran away.','Pickle ate.']},{q:'“The boys tugged and tugged.”',o:['The boys pulled hard.','The boys slept.','The boys ate.']},{q:'“Robo-Hop fell on the rug.”',o:['Robo-Hop fell.','Robo-Hop hopped.','Robo-Hop talked.']},{q:'“Shmuli hugged him.”',o:['Shmuli gave a hug.','Shmuli cried.','Shmuli ran.']},{q:'“Click! The light went on.”',o:['The light went on.','The door shut.','The bear ran.']},{q:'“Hop ate the bits that fell.”',o:['Hop ate crumbs.','Hop hid.','Hop slept.']}]}},
+
+{id:'r2-u1-why',unit:U1,g:'Grade 2',subj:'Reading · Unit 1 · Lesson 4',title:'Why Did It Happen?',skill:'Answer a “why” question with “because”',pic:'g2-bear-c1p1',
+today:'answer “why” questions. Start your answer with “because”.',
+why:'“Why” is the question that makes a story make sense.',
+frame:'Why? <b>Because ___</b>.',
+how:['“Why” asks for a reason.','Find what happened. Look right before it or right after it.','Start your answer with “because”.'],
+start:{
+ warm:{k:'choice',q:'A “why” answer often starts with …',opts:[['because',true],['where','Where asks for a place.'],['who','Who asks for a person.']],why:'Why? Because …'},
+ tryit:{k:'choice',pic:'g2-robot-c1p2',text:['“Oh, no,” said Abba.','“No pets in class.','Hop has to stay home.”','Shmuli’s smile went away.'],q:'Why did Shmuli’s smile go away?',opts:[['because Hop had to stay home',true],['because he was sick','The page does not say that.'],['because Abba smiled','Abba said no. Read it again.']],why:'Hop could not come to class.'}},
+watch:{title:'Watch me: Why couldn’t Eli sleep?',pic:'g2-bear-c1p1',text:['It was late.','Eli was in bed.','But he could not sleep.','Tomorrow was his birthday!'],
+ steps:[{q:'What happened?',a:'Eli could not sleep.',hl:[2]},{q:'Look right before or after it for the reason.',a:'Right after: “Tomorrow was his birthday!”',hl:[3]},{q:'Start with “because”.',a:'Because tomorrow was his birthday. He was too excited!'}],
+ result:'Why? <b>Because tomorrow was his birthday.</b>'},
+Q:'Why?',
+together:{pic:'g2-turtle-c2p2',text:['“He needs a name,” said Eli.','“He is green and bumpy, like a pickle.”','So they called him Pickle.'],steps:[
+ {q:'What happened?',k:'choice',opts:[['They called him Pickle.',true],['He ate a pickle.','Read the last line.'],['He went home.','Not on this page.']],a:'They called the turtle Pickle.',hl:[2]},
+ {q:'Look right before it for the reason. Tap it.',k:'tap',ok:[1],nomsg:'Look at the line just before “So they called him Pickle.”',a:'“He is green and bumpy, like a pickle.”',hl:[1]},
+ {q:'Say it with “because”.',k:'choice',opts:[['Because he was green and bumpy, like a pickle.',true],['Because he liked pickles.','The page does not say that.'],['Because Eli was hungry.','Not on the page.']],a:'Because he was green and bumpy, like a pickle.'}]},
+own:[
+ {k:'choice',pic:'g2-turtle-c1p4',text:['“Can we keep him?” asked Eli.','“Just for one day,” said Abba.','“A turtle needs a pond.”'],q:'Why could they keep him for only one day?',opts:[['because a turtle needs a pond',true],['because Eli did not want him','Eli asked to keep him!'],['because the turtle was sad','The page does not say that.']],walk:['What happened: only one day.','Right after: “A turtle needs a pond.”','Because a turtle needs a pond.']},
+ {k:'choice',pic:'g2-draw-c3p1',text:['“Come play ball with us,” said Shmuli.','Shaul looked down.','“I can’t kick at all.','I always fall.”'],q:'Why didn’t Shaul want to play?',opts:[['because he thought he could not kick',true],['because he was busy drawing','Read what Shaul said.'],['because it was raining','Not on the page.']],walk:['What happened: Shaul looked down.','Right after: “I can’t kick at all.”','Because he thought he could not kick.']},
+ {k:'choice',pic:'g2-bear-c3p2',text:['“Shh!” said Abba.','“This bear is a surprise.','It is for tomorrow!','I had to hide it.”'],q:'Why was Abba on the stairs at night?',opts:[['because he had to hide a surprise',true],['because he heard a bear','He WAS the “bear”!'],['because he was hungry','Read what Abba said.']],walk:['What happened: Abba was on the stairs.','He says: “I had to hide it.”','Because he had to hide a surprise.']}],
+show:[
+ {k:'choice',pic:'g2-clue-c3p1',text:['Sniff, sniff.','Pita smelled something sweet.','He went right to the old red barn.'],q:'Why did Pita go to the barn?',opts:[['because he smelled something sweet',true],['because Zeidy called him','Not on the page.'],['because it was cold','Find “smelled”.']]},
+ {k:'choice',pic:'g2-camp-c3p4',text:['Eli was still asleep, with Hop on his chest.','Shmuli smiled.','“We will tell him all about it.”'],q:'Why will they tell Eli about the sunrise?',opts:[['because Eli slept and missed it',true],['because Eli asked them','He was asleep!'],['because Hop told them','Bunnies don’t talk!']]},
+ {k:'write',make:true,pic:'g2-bear-c2p3',text:['Shmuli grabbed the pear.','“If it is a bear,” he said,','“I will give it a pear.”'],q:'Why did Shmuli grab the pear? Write it.',frame:'Shmuli grabbed the pear because ___.',checks:[['It uses “because”','because'],['It tells about the bear','bear'],['It says what he will do','give|feed|eat']],model:'Shmuli grabbed the pear because he wanted to give it to the bear.'}],
+game:{name:'Because!',intro:'Match the why to its because.',cards:[
+ {q:'Why did Eli wear boots?',o:['because there were puddles','because it was hot','because he was sleepy']},{q:'Why did the boys giggle?',o:['because Pickle took a big bite','because they were sad','because it rained']},{q:'Why did Shmuli erase his line?',o:['because he could not pick one','because his pencil broke','because it was late']},{q:'Why did Hop thump his foot?',o:['because it was time for sunrise','because he was hungry','because he was cold']},{q:'Why did the class clap?',o:['because Hop hopped out','because it was over','because Dov fell']},{q:'Why was the clue wet?',o:['because Pita chewed it','because it rained','because Eli dropped it']},{q:'Why did Shaul’s face turn pink?',o:['because Shmuli said he draws well','because it was hot','because he fell']},{q:'A why answer starts with …',o:['because','who','where']}]}},
+
+{id:'r2-u1-how',unit:U1,g:'Grade 2',subj:'Reading · Unit 1 · Lesson 5',title:'How Did He Feel?',skill:'Tell how a person feels, with a clue from the page',pic:'g2-bear-c2p2',
+today:'tell how a person feels, and find the clue that shows it.',
+why:'Books don’t always say the feeling. They give you a clue.',
+frame:'He felt <b>___</b>. The clue is <b>___</b>.',
+how:['What did he do or say? How did his face look?','What feeling makes a person do that?','Say the feeling, then the clue.'],
+start:{
+ warm:{k:'choice',q:'Your friend says, “Great job!” Your face turns pink. You feel …',opts:[['shy and happy',true],['angry','Would a kind word make you angry?'],['sleepy','Pink cheeks are not sleepy.']],why:'A kind word can make you shy and happy.'},
+ tryit:{k:'choice',pic:'g2-bear-c1p2',text:['Creak. Creak.','Something was on the stairs.','Eli sat up in bed.','He stared at the door.'],q:'How did Eli feel?',opts:[['scared',true],['silly','Creaks at night are not silly.'],['hungry','Read what he did.']],why:'He sat up and stared. He was scared.'}},
+watch:{title:'Watch me: How did Shmuli feel?',pic:'g2-bear-c2p2',text:['“Bears do not live on Maple Street,” said Shmuli.','But his voice was very, very small.'],
+ steps:[{q:'What did he do or say?',a:'He said bears don’t live here. But his voice was very small.',hl:[1]},{q:'What feeling makes a voice small?',a:'Being scared.'},{q:'Say the feeling, then the clue.',a:'Shmuli felt scared. The clue: his voice was very, very small.'}],
+ result:'He felt <b>scared</b>. The clue is <b>his voice was very small</b>.'},
+Q:'How did he feel?',
+together:{pic:'g2-robot-c3p4',text:['All the boys clapped.','Rabbi Gold smiled.','“Hop can stay for the day,” he said.'],steps:[
+ {q:'What did Rabbi Gold do? Tap it.',k:'tap',ok:[1],no:{0:'That is what the boys did.'},nomsg:'Find Rabbi Gold.',a:'“Rabbi Gold smiled.”',hl:[1]},
+ {q:'What feeling makes you smile?',k:'choice',opts:[['happy',true],['angry','Do angry people smile?'],['scared','Scared people don’t smile.']],a:'Happy.'},
+ {q:'Say the feeling, then the clue.',k:'choice',opts:[['He felt happy. He smiled.',true],['He felt angry. He said no.','He said Hop can stay!'],['He felt sad. He clapped.','The boys clapped.']],a:'He felt happy. He smiled.'}]},
+own:[
+ {k:'choice',pic:'g2-clue-c2p4',text:['Eli sat on a hay bale.','“We will never find it,” he said.'],q:'How did Eli feel?',opts:[['like giving up',true],['excited','Would he say “never”?'],['proud','He did not find it.']],walk:['He sat down. He said “never”.','That feeling is giving up.','He felt like giving up.']},
+ {k:'choice',pic:'g2-draw-c2p4',text:['“You can draw so well!”','Shaul’s face turned pink.'],q:'How did Shaul feel?',opts:[['shy and happy',true],['angry','A kind word made his face pink.'],['cold','His face got pink from a kind word.']],walk:['A kind word. His face turned pink.','That is shy and happy.','He felt shy and happy.']},
+ {k:'choice',pic:'g2-turtle-c2p3',text:['Eli gave Pickle a bit of apple.','Pickle took a little bite.','Then he took a big bite.','The boys began to giggle.'],q:'How did the boys feel?',opts:[['happy and silly',true],['scared','Do scared boys giggle?'],['tired','Find “giggle”.']],walk:['They giggled.','Giggling is happy and silly.','They felt happy and silly.']}],
+show:[
+ {k:'choice',pic:'g2-robot-c1p2',text:['“No pets in class.','Hop has to stay home.”','Shmuli’s smile went away.'],q:'How did Shmuli feel?',opts:[['sad',true],['happy','His smile went AWAY.'],['scared','Find “smile went away”.']]},
+ {k:'choice',pic:'g2-story-c3p3',text:['“You wrote a whole book on one page!”','Shmuli smiled a big, happy smile.'],q:'How did Shmuli feel?',opts:[['proud',true],['bored','A big, happy smile is not bored.'],['worried','He smiled big.']]},
+ {k:'build',make:true,pic:'g2-bear-c1p4',text:['A big brown shape came up the stairs!','Eli grabbed Shmuli’s arm.'],q:'How did Eli feel? Tap the pieces.',slots:['He felt','The clue is'],tiles:[['scared',0],['he grabbed Shmuli’s arm.',1],['happy',-1,'Do you grab an arm when you are happy?'],['it was his birthday.',-1,'That is not on this page.']],why:'He felt scared. The clue is he grabbed Shmuli’s arm.'}],
+game:{name:'Feelings Detective',intro:'Read the clue. Name the feeling!',cards:[
+ {q:'His smile went away.',o:['sad','happy','silly']},{q:'He jumped up and cheered.',o:['excited','sleepy','scared']},{q:'His voice was very small.',o:['scared','proud','angry']},{q:'He giggled and giggled.',o:['silly','sad','angry']},{q:'He stomped his foot and yelled.',o:['angry','calm','shy']},{q:'He yawned and rubbed his eyes.',o:['tired','excited','proud']},{q:'His face turned pink after “Great job!”',o:['shy and happy','angry','cold']},{q:'He hugged his new teddy bear.',o:['happy','scared','bored']}]}}
+];
+window.HUB={title:'Reading, Grades 2 to 8',intro:'One subject, all the way up. Grade 2, Unit 1 is built in full: 5 lessons on the boys’ own Grade 2 chapter books, every page with its own picture. The whole plan for Grades 2 to 8 is below the lessons.'};

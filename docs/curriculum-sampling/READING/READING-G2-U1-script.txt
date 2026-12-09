@@ -1,0 +1,481 @@
+READING, GRADES 2 TO 8 · GRADE 2 UNIT 1 (5 lessons) · full script
+Made 2026-12-09 for Rabbi Khaver. Playable copy: the HTML file in this folder (open it in a browser). Every lesson follows the same 6 steps:
+1 TODAY (Today we’re learning to…, why, the end product) · 2 LET’S START (warm-up + first try) · 3 WATCH ME (I do) · 4 TOGETHER (we do, hint on screen) · 5 ON YOUR OWN (practice that climbs) · 6 SHOW WHAT YOU KNOW (3 in a row, first try; the 3rd is always him writing or building the answer). Then “You got it” and a game.
+The skill is named on every screen with a stage bar. “How to do it” = 3 plain questions a good reader asks, plus “Walk me through this one”. A slip in step 6 shows the walk-through and a new question; the 3-in-a-row starts again.
+Dot: please review as a teacher. For each lesson: is the skill right for the grade? Is any answer wrong or arguable? Is any line hard for the weakest reader? Which pictures should be new (send prompts)?
+
+════════════════════════════════════════
+GRADE 2 · Reading · Unit 1 · Lesson 1 · Who Did It?  (id r2-u1-who)
+SKILL: I can answer a “who” question from the page.
+THE ONE QUESTION (asked the same way all lesson): Who did it?
+Opening picture: g2-robot-c2p1
+1 TODAY: Today we’re learning to answer “who” questions. The page tells you who.
+   Why: A good reader always knows who did what.
+   End product: Who did it? ___ did.
+HOW TO DO IT: 1) Does it ask “who”? Then the answer is a person.  2) Find the words from the question on the page.  3) The name next to them is your answer.
+2 LET’S START
+Warm-up. [choice] A “who” question asks about …
+   ✔ a person
+   ✘ a place  → A place is a “where” question.
+   ✘ a time  → A time is a “when” question.
+   When right: Who = a person.
+First try. [choice] Who was making a rocket?
+   Picture: g2-robot-c1p3
+   Text: Shmuli went to see Dov. Dov was making a rocket from a box. “I can’t bring Hop,” said Shmuli.
+   ✔ Dov
+   ✘ Shmuli  → Shmuli went to see him. Find “making a rocket”.
+   ✘ Hop  → Hop stayed home.
+   When right: “Dov was making a rocket.”
+3 WATCH ME: Watch me: Who made a plan? (picture g2-robot-c2p1)
+   Text: They got a basket and two paper cups. They got a tin can and some tape. Dov made a plan on paper.
+   Step 1: Does it ask “who”? → Yes. So the answer is a person.
+   Step 2: Find “made a plan” on the page. → Here: “Dov made a plan on paper.”
+   Step 3: Who is next to those words? → Dov!
+   Result: Who made a plan? Dov did.
+4 TOGETHER (the same 3 steps as Watch me, on this text, one at a time)
+   Picture: g2-clue-c1p3
+   Text: They ran to the fruit trees. A blue card hung on a branch. Eli grabbed it. “Clue two,” said Shmuli.
+Step 1. [choice] Who grabbed the card? Is the answer a person or a place?
+   Text: They ran to the fruit trees. A blue card hung on a branch. Eli grabbed it. “Clue two,” said Shmuli.
+   ✔ a person
+   ✘ a place  → “Who” asks for a person.
+Step 2. [tap] Find the word “grabbed”. Tap that sentence.
+   Text: They ran to the fruit trees. A blue card hung on a branch. Eli grabbed it. “Clue two,” said Shmuli.
+   Right sentence(s): “Eli grabbed it.”
+Step 3. [choice] So who grabbed the card?
+   Text: They ran to the fruit trees. A blue card hung on a branch. Eli grabbed it. “Clue two,” said Shmuli.
+   ✔ Eli
+   ✘ Shmuli  → Shmuli read the clue. Who grabbed it?
+   ✘ Pita  → Pita is not on this page.
+5 ON YOUR OWN (climbs)
+1. [choice] Who tiptoed to the bed?
+   Picture: g2-bear-c1p3
+   Text: Eli tiptoed to Shmuli’s bed. He gave him a shake. “Shmuli! Wake up!”
+   ✔ Eli
+   ✘ Shmuli  → Eli tiptoed TO Shmuli’s bed.
+   ✘ Abba  → Abba is not on this page.
+   Walk me through it: It asks “who”: a person. / Find “tiptoed”. / “Eli tiptoed.”
+2. [choice] Who came out to help?
+   Picture: g2-camp-c2p2
+   Text: They set it up again. Flop! Down it came again. This time Hop was stuck inside. Dov’s Abba came out to help.
+   ✔ Dov’s Abba
+   ✘ Hop  → Hop was stuck. Who helped?
+   ✘ Eli  → Find “came out to help”.
+   Walk me through it: A person. / Find “came out to help”. / “Dov’s Abba came out to help.”
+3. [choice] Who pressed the button?
+   Picture: g2-robot-c3p2
+   Text: Shmuli pressed the red button. Nothing! Then the basket began to shake. “He can hop!” said Dov.
+   ✔ Shmuli
+   ✘ Dov  → Dov said “He can hop!” Who pressed?
+   ✘ Rabbi Gold  → Find “pressed”.
+   Walk me through it: A person. / Find “pressed”. / “Shmuli pressed the red button.”
+6 SHOW WHAT YOU KNOW (pool; he needs 3 in a row, the last is the make-it one)
+1. [choice] Who bent down to look?
+   Picture: g2-turtle-c1p3
+   Text: Shmuli bent down to look. It was a little turtle! It had a green shell.
+   ✔ Shmuli
+   ✘ Eli  → Find “bent down”.
+   ✘ Abba  → Find “bent down”.
+2. [choice] Who ate a clue?
+   Picture: g2-clue-c3p3
+   Text: Zeidy stepped out with a smile. “Did you find all the clues?” “Not all,” said Eli. “Pita ate one!”
+   ✔ Pita
+   ✘ Eli  → Eli SAID it. Who ate it?
+   ✘ Zeidy  → Find “ate one”.
+3. [build · he builds the answer] Who found a crack? Tap the pieces to answer.
+   Picture: g2-draw-c2p1
+   Text: Shmuli found a crack in the wall. He looked in. He saw a boy with a box of chalk.
+   Boxes: Who | did what
+   Right: Shmuli | found a crack in the wall.
+   Trap: Shaul → Shaul is behind the wall. Who found the crack?
+   Trap: saw a hawk. → Read it again. What did he find?
+   When right: Shmuli found a crack in the wall.
+GAME: Who Did It?: Read the line. Who did it? Be fast!
+   • “Dov gave the ball a big kick.” Who kicked? → Dov (not: Shmuli, Hop)
+   • “Shmuli put on his glasses.” Who? → Shmuli (not: Eli, Abba)
+   • “Eli put on his boots.” Who? → Eli (not: Dov, Pita)
+   • “Pita smelled something sweet.” Who? → Pita (not: Hop, Zeidy)
+   • “Shaul held up the ball.” Who? → Shaul (not: Dov, Shmuli)
+   • “Rabbi Gold smiled.” Who? → Rabbi Gold (not: Abba, Eli)
+   • “Abba gave them a box of cupcakes.” Who? → Abba (not: Dov, Zeidy)
+   • “Hop hid behind the basket.” Who? → Hop (not: Pickle, Pita)
+
+════════════════════════════════════════
+GRADE 2 · Reading · Unit 1 · Lesson 2 · Where and When?  (id r2-u1-where)
+SKILL: I can answer “where” and “when” questions from the page.
+THE ONE QUESTION (asked the same way all lesson): Where? When?
+Opening picture: g2-draw-c1p1
+1 TODAY: Today we’re learning to answer “where” and “when” questions.
+   Why: Where and when help you picture the story.
+   End product: Where? On ___. When? In ___.
+HOW TO DO IT: 1) Where asks for a place. When asks for a time.  2) Place words: in, at, on, by. Time words: day, night, morning.  3) Answer with the words on the page.
+2 LET’S START
+Warm-up. [choice] Which one is a when word?
+   ✔ morning
+   ✘ barn  → A barn is a place. That is “where”.
+   ✘ Dov  → Dov is a person. That is “who”.
+   When right: Morning is a time.
+First try. [choice] Where were the boys?
+   Picture: g2-clue-c1p1
+   Text: It was Tuesday at Zeidy’s farm. Shmuli and Eli sat down to eat.
+   ✔ at Zeidy’s farm
+   ✘ on Tuesday  → Tuesday is when, not where.
+   ✘ at school  → Look for “at” on the page.
+   When right: “at Zeidy’s farm”.
+3 WATCH ME: Watch me: Where were the puddles? When? (picture g2-turtle-c1p1)
+   Text: It rained all night. In the morning, there were puddles all over the sidewalk.
+   Step 1: Where asks for a place. Find a place word. → “all over the sidewalk”. A place!
+   Step 2: When asks for a time. Find a time word. → “In the morning”. A time!
+   Step 3: Say both. → The puddles were on the sidewalk, in the morning.
+   Result: Where? On the sidewalk. When? In the morning.
+4 TOGETHER (the same 3 steps as Watch me, on this text, one at a time)
+   Picture: g2-draw-c1p1
+   Text: It was a warm day in August. Shmuli and Dov played ball on the lawn. Hop sat on the grass.
+Step 1. [tap] When did they play? Tap the time words.
+   Text: It was a warm day in August. Shmuli and Dov played ball on the lawn. Hop sat on the grass.
+   Right sentence(s): “It was a warm day in August.”
+Step 2. [tap] Where did the boys play? Tap the place.
+   Text: It was a warm day in August. Shmuli and Dov played ball on the lawn. Hop sat on the grass.
+   Right sentence(s): “Shmuli and Dov played ball on the lawn.”
+Step 3. [choice] Put it together.
+   Text: It was a warm day in August. Shmuli and Dov played ball on the lawn. Hop sat on the grass.
+   ✔ They played on the lawn on a warm August day.
+   ✘ They played on the grass at night.  → Read it again. Was it night?
+   ✘ They played at school.  → School is not on this page.
+5 ON YOUR OWN (climbs)
+1. [choice] When did Dov come over?
+   Picture: g2-camp-c1p1
+   Text: On Sunday, Dov came over with a big smile. “A campout in my backyard!”
+   ✔ on Sunday
+   ✘ in the backyard  → That is where, not when.
+   ✘ at night  → Look for a day word.
+   Walk me through it: When = a time. / Find a day word. / “On Sunday.”
+2. [choice] Where was the something?
+   Picture: g2-bear-c1p2
+   Text: Creak. Creak. Something was on the stairs. Eli sat up in bed.
+   ✔ on the stairs
+   ✘ in bed  → That is where Eli was.
+   ✘ at the farm  → Find “something was”.
+   Walk me through it: Where = a place. / Find “Something was”. / “on the stairs”.
+3. [choice] Where did they take Pickle?
+   Picture: g2-turtle-c3p4
+   Text: They took Pickle to the pond by the park. He paddled away.
+   ✔ to the pond by the park
+   ✘ to school  → Find “took Pickle to”.
+   ✘ to the tub  → He lived in the tub before. Where now?
+   Walk me through it: Where = a place. / Find “took Pickle to”. / “the pond by the park”.
+6 SHOW WHAT YOU KNOW (pool; he needs 3 in a row, the last is the make-it one)
+1. [choice] When did Hop wake Shmuli?
+   Picture: g2-camp-c3p1
+   Text: It was still dark. Hop was thumping his foot on Shmuli’s sleeping bag.
+   ✔ when it was still dark
+   ✘ on the sleeping bag  → That is where.
+   ✘ at lunch  → Find a time word.
+2. [choice] Where did Pita go?
+   Picture: g2-clue-c3p1
+   Text: Sniff, sniff. Pita smelled something sweet. He went right to the old red barn.
+   ✔ to the old red barn
+   ✘ to his pen  → Read it: “He went right to …”
+   ✘ in the morning  → That is when, not where.
+3. [write · he builds the answer] Where did Rabbi Gold have big news? Write it.
+   Picture: g2-robot-c1p1
+   Text: At school, Rabbi Gold had big news. “Bring something fun for show and tell!”
+   Frame: Rabbi Gold had big news ___.
+   Self-check: It tells the place; It ends with a period
+   Model answer: Rabbi Gold had big news at school.
+GAME: Where or When?: Is it a place or a time? Go!
+   • “on the lawn” → where (not: when)
+   • “in the morning” → when (not: where)
+   • “at Zeidy’s farm” → where (not: when)
+   • “on Sunday” → when (not: where)
+   • “by the park” → where (not: when)
+   • “late at night” → when (not: where)
+   • “in the tent” → where (not: when)
+   • “in August” → when (not: where)
+
+════════════════════════════════════════
+GRADE 2 · Reading · Unit 1 · Lesson 3 · What Happened?  (id r2-u1-what)
+SKILL: I can tell what happened on a page.
+THE ONE QUESTION (asked the same way all lesson): What happened?
+Opening picture: g2-camp-c2p1
+1 TODAY: Today we’re learning to tell what happened on a page, in one short sentence.
+   Why: If you can say what happened, you understood it.
+   End product: What happened? ___.
+HOW TO DO IT: 1) Who is on the page?  2) What did they do? Find the action words.  3) Say it in one short sentence.
+2 LET’S START
+Warm-up. [choice] Which one tells what happened?
+   ✔ The ball went over the wall.
+   ✘ The ball.  → That only names a thing. What did it do?
+   ✘ A big red ball.  → That tells what it looks like.
+   When right: It tells what the ball did.
+First try. [choice] What happened?
+   Picture: g2-draw-c1p2
+   Text: The ball went over the tall wall. Thump! “Oh no,” said Shmuli.
+   ✔ The ball went over the wall.
+   ✘ Shmuli kicked the wall.  → Read it again.
+   ✘ The ball broke.  → The page does not say that.
+   When right: “The ball went over the tall wall.”
+3 WATCH ME: Watch me: What happened? (picture g2-camp-c2p1)
+   Text: The boys set up the tent. Up it went. Then flop! Down it came. Eli was stuck inside.
+   Step 1: Who is on the page? → The boys, and Eli.
+   Step 2: What did they do? Find the action words. → set up … came down … stuck.
+   Step 3: Say it in one short sentence. → The tent fell down on Eli.
+   Result: What happened? The tent fell down on Eli.
+4 TOGETHER (the same 3 steps as Watch me, on this text, one at a time)
+   Picture: g2-robot-c3p3
+   Text: Out of the basket hopped … the real Hop! Robo-Hop fell on the rug. Clank!
+Step 1. [choice] Who is on the page?
+   Text: Out of the basket hopped … the real Hop! Robo-Hop fell on the rug. Clank!
+   ✔ Hop and Robo-Hop
+   ✘ Rabbi Gold  → He is not on this page.
+   ✘ Pita  → Pita is at the farm.
+Step 2. [tap] What did the real Hop do? Tap it.
+   Text: Out of the basket hopped … the real Hop! Robo-Hop fell on the rug. Clank!
+   Right sentence(s): “Out of the basket hopped … the real Hop!”
+Step 3. [choice] So what happened?
+   Text: Out of the basket hopped … the real Hop! Robo-Hop fell on the rug. Clank!
+   ✔ The real Hop hopped out of the basket.
+   ✘ Robo-Hop hopped away.  → Robo-Hop fell. Who hopped?
+   ✘ Hop stayed home.  → Read the first line.
+5 ON YOUR OWN (climbs)
+1. [What happened?] [choice] 
+   Picture: g2-clue-c1p4
+   Text: They ran to Pita’s pen. Pita was chewing on something. Something blue! “Pita is eating clue three!”
+   ✔ Pita was eating a clue.
+   ✘ Pita ran away.  → Read it again.
+   ✘ Eli ate a clue.  → Who was chewing?
+   Walk me through it: Who: Pita. / Action: chewing … eating. / Pita was eating a clue.
+2. [What happened?] [choice] 
+   Picture: g2-bear-c3p1
+   Text: Click! The light went on. There stood Abba, in his slippers! In his arms was a giant teddy bear.
+   ✔ The light went on. It was Abba with a teddy bear.
+   ✘ A real bear came in.  → Look again: who stood there?
+   ✘ Eli went to sleep.  → Not on this page.
+   Walk me through it: Who: Abba. / Action: the light went on; Abba stood there. / It was Abba with a teddy bear!
+3. [What happened?] [choice] 
+   Picture: g2-turtle-c3p1
+   Text: The next morning, Eli ran to the tub. It was empty! “Pickle is gone!” he called.
+   ✔ Pickle was gone from the tub.
+   ✘ Pickle ate an apple.  → That was the day before.
+   ✘ Eli lost his boots.  → Read it again.
+   Walk me through it: Who: Eli, and Pickle. / Action: ran … empty … gone. / Pickle was gone!
+6 SHOW WHAT YOU KNOW (pool; he needs 3 in a row, the last is the make-it one)
+1. [What happened?] [choice] 
+   Picture: g2-draw-c3p3
+   Text: Shaul gave the ball a big kick. Up, up, up! It sailed over the wall.
+   ✔ Shaul kicked the ball over the wall.
+   ✘ Shaul fell down.  → He was afraid he would. What happened?
+   ✘ Dov kicked the ball.  → Who kicked it this time?
+2. [What happened?] [choice] 
+   Picture: g2-story-c1p4
+   Text: He wrote one line. Then he erased it. He wrote another line. He erased that too.
+   ✔ Shmuli kept writing and erasing.
+   ✘ Shmuli finished his page.  → Not yet!
+   ✘ Shmuli drew a hawk.  → Read it again.
+3. [write · he builds the answer] What happened? Write it in one short sentence.
+   Picture: g2-camp-c3p3
+   Text: The sun came up over the rooftops. It was the best sunrise ever. The boys sat and did not say a thing.
+   Frame: The sun ___.
+   Self-check: It tells about the sun; It says what the sun did
+   Model answer: The sun came up over the rooftops.
+GAME: What Happened?: Pick what happened. Quick!
+   • “Splash! Eli jumped in the biggest puddle.” → Eli jumped in a puddle. (not: Eli went to sleep., Eli ate a plum.)
+   • “Shaul’s face turned pink.” → Shaul’s face got pink. (not: Shaul fell down., Shaul drew a hawk.)
+   • “Pickle hid in his shell.” → Pickle hid. (not: Pickle ran away., Pickle ate.)
+   • “The boys tugged and tugged.” → The boys pulled hard. (not: The boys slept., The boys ate.)
+   • “Robo-Hop fell on the rug.” → Robo-Hop fell. (not: Robo-Hop hopped., Robo-Hop talked.)
+   • “Shmuli hugged him.” → Shmuli gave a hug. (not: Shmuli cried., Shmuli ran.)
+   • “Click! The light went on.” → The light went on. (not: The door shut., The bear ran.)
+   • “Hop ate the bits that fell.” → Hop ate crumbs. (not: Hop hid., Hop slept.)
+
+════════════════════════════════════════
+GRADE 2 · Reading · Unit 1 · Lesson 4 · Why Did It Happen?  (id r2-u1-why)
+SKILL: I can answer a “why” question with “because”.
+THE ONE QUESTION (asked the same way all lesson): Why?
+Opening picture: g2-bear-c1p1
+1 TODAY: Today we’re learning to answer “why” questions. Start your answer with “because”.
+   Why: “Why” is the question that makes a story make sense.
+   End product: Why? Because ___.
+HOW TO DO IT: 1) “Why” asks for a reason.  2) Find what happened. Look right before it or right after it.  3) Start your answer with “because”.
+2 LET’S START
+Warm-up. [choice] A “why” answer often starts with …
+   ✔ because
+   ✘ where  → Where asks for a place.
+   ✘ who  → Who asks for a person.
+   When right: Why? Because …
+First try. [choice] Why did Shmuli’s smile go away?
+   Picture: g2-robot-c1p2
+   Text: “Oh, no,” said Abba. “No pets in class. Hop has to stay home.” Shmuli’s smile went away.
+   ✔ because Hop had to stay home
+   ✘ because he was sick  → The page does not say that.
+   ✘ because Abba smiled  → Abba said no. Read it again.
+   When right: Hop could not come to class.
+3 WATCH ME: Watch me: Why couldn’t Eli sleep? (picture g2-bear-c1p1)
+   Text: It was late. Eli was in bed. But he could not sleep. Tomorrow was his birthday!
+   Step 1: What happened? → Eli could not sleep.
+   Step 2: Look right before or after it for the reason. → Right after: “Tomorrow was his birthday!”
+   Step 3: Start with “because”. → Because tomorrow was his birthday. He was too excited!
+   Result: Why? Because tomorrow was his birthday.
+4 TOGETHER (the same 3 steps as Watch me, on this text, one at a time)
+   Picture: g2-turtle-c2p2
+   Text: “He needs a name,” said Eli. “He is green and bumpy, like a pickle.” So they called him Pickle.
+Step 1. [choice] What happened?
+   Text: “He needs a name,” said Eli. “He is green and bumpy, like a pickle.” So they called him Pickle.
+   ✔ They called him Pickle.
+   ✘ He ate a pickle.  → Read the last line.
+   ✘ He went home.  → Not on this page.
+Step 2. [tap] Look right before it for the reason. Tap it.
+   Text: “He needs a name,” said Eli. “He is green and bumpy, like a pickle.” So they called him Pickle.
+   Right sentence(s): ““He is green and bumpy, like a pickle.””
+Step 3. [choice] Say it with “because”.
+   Text: “He needs a name,” said Eli. “He is green and bumpy, like a pickle.” So they called him Pickle.
+   ✔ Because he was green and bumpy, like a pickle.
+   ✘ Because he liked pickles.  → The page does not say that.
+   ✘ Because Eli was hungry.  → Not on the page.
+5 ON YOUR OWN (climbs)
+1. [choice] Why could they keep him for only one day?
+   Picture: g2-turtle-c1p4
+   Text: “Can we keep him?” asked Eli. “Just for one day,” said Abba. “A turtle needs a pond.”
+   ✔ because a turtle needs a pond
+   ✘ because Eli did not want him  → Eli asked to keep him!
+   ✘ because the turtle was sad  → The page does not say that.
+   Walk me through it: What happened: only one day. / Right after: “A turtle needs a pond.” / Because a turtle needs a pond.
+2. [choice] Why didn’t Shaul want to play?
+   Picture: g2-draw-c3p1
+   Text: “Come play ball with us,” said Shmuli. Shaul looked down. “I can’t kick at all. I always fall.”
+   ✔ because he thought he could not kick
+   ✘ because he was busy drawing  → Read what Shaul said.
+   ✘ because it was raining  → Not on the page.
+   Walk me through it: What happened: Shaul looked down. / Right after: “I can’t kick at all.” / Because he thought he could not kick.
+3. [choice] Why was Abba on the stairs at night?
+   Picture: g2-bear-c3p2
+   Text: “Shh!” said Abba. “This bear is a surprise. It is for tomorrow! I had to hide it.”
+   ✔ because he had to hide a surprise
+   ✘ because he heard a bear  → He WAS the “bear”!
+   ✘ because he was hungry  → Read what Abba said.
+   Walk me through it: What happened: Abba was on the stairs. / He says: “I had to hide it.” / Because he had to hide a surprise.
+6 SHOW WHAT YOU KNOW (pool; he needs 3 in a row, the last is the make-it one)
+1. [choice] Why did Pita go to the barn?
+   Picture: g2-clue-c3p1
+   Text: Sniff, sniff. Pita smelled something sweet. He went right to the old red barn.
+   ✔ because he smelled something sweet
+   ✘ because Zeidy called him  → Not on the page.
+   ✘ because it was cold  → Find “smelled”.
+2. [choice] Why will they tell Eli about the sunrise?
+   Picture: g2-camp-c3p4
+   Text: Eli was still asleep, with Hop on his chest. Shmuli smiled. “We will tell him all about it.”
+   ✔ because Eli slept and missed it
+   ✘ because Eli asked them  → He was asleep!
+   ✘ because Hop told them  → Bunnies don’t talk!
+3. [write · he builds the answer] Why did Shmuli grab the pear? Write it.
+   Picture: g2-bear-c2p3
+   Text: Shmuli grabbed the pear. “If it is a bear,” he said, “I will give it a pear.”
+   Frame: Shmuli grabbed the pear because ___.
+   Self-check: It uses “because”; It tells about the bear; It says what he will do
+   Model answer: Shmuli grabbed the pear because he wanted to give it to the bear.
+GAME: Because!: Match the why to its because.
+   • Why did Eli wear boots? → because there were puddles (not: because it was hot, because he was sleepy)
+   • Why did the boys giggle? → because Pickle took a big bite (not: because they were sad, because it rained)
+   • Why did Shmuli erase his line? → because he could not pick one (not: because his pencil broke, because it was late)
+   • Why did Hop thump his foot? → because it was time for sunrise (not: because he was hungry, because he was cold)
+   • Why did the class clap? → because Hop hopped out (not: because it was over, because Dov fell)
+   • Why was the clue wet? → because Pita chewed it (not: because it rained, because Eli dropped it)
+   • Why did Shaul’s face turn pink? → because Shmuli said he draws well (not: because it was hot, because he fell)
+   • A why answer starts with … → because (not: who, where)
+
+════════════════════════════════════════
+GRADE 2 · Reading · Unit 1 · Lesson 5 · How Did He Feel?  (id r2-u1-how)
+SKILL: I can tell how a person feels, with a clue from the page.
+THE ONE QUESTION (asked the same way all lesson): How did he feel?
+Opening picture: g2-bear-c2p2
+1 TODAY: Today we’re learning to tell how a person feels, and find the clue that shows it.
+   Why: Books don’t always say the feeling. They give you a clue.
+   End product: He felt ___. The clue is ___.
+HOW TO DO IT: 1) What did he do or say? How did his face look?  2) What feeling makes a person do that?  3) Say the feeling, then the clue.
+2 LET’S START
+Warm-up. [choice] Your friend says, “Great job!” Your face turns pink. You feel …
+   ✔ shy and happy
+   ✘ angry  → Would a kind word make you angry?
+   ✘ sleepy  → Pink cheeks are not sleepy.
+   When right: A kind word can make you shy and happy.
+First try. [choice] How did Eli feel?
+   Picture: g2-bear-c1p2
+   Text: Creak. Creak. Something was on the stairs. Eli sat up in bed. He stared at the door.
+   ✔ scared
+   ✘ silly  → Creaks at night are not silly.
+   ✘ hungry  → Read what he did.
+   When right: He sat up and stared. He was scared.
+3 WATCH ME: Watch me: How did Shmuli feel? (picture g2-bear-c2p2)
+   Text: “Bears do not live on Maple Street,” said Shmuli. But his voice was very, very small.
+   Step 1: What did he do or say? → He said bears don’t live here. But his voice was very small.
+   Step 2: What feeling makes a voice small? → Being scared.
+   Step 3: Say the feeling, then the clue. → Shmuli felt scared. The clue: his voice was very, very small.
+   Result: He felt scared. The clue is his voice was very small.
+4 TOGETHER (the same 3 steps as Watch me, on this text, one at a time)
+   Picture: g2-robot-c3p4
+   Text: All the boys clapped. Rabbi Gold smiled. “Hop can stay for the day,” he said.
+Step 1. [tap] What did Rabbi Gold do? Tap it.
+   Text: All the boys clapped. Rabbi Gold smiled. “Hop can stay for the day,” he said.
+   Right sentence(s): “Rabbi Gold smiled.”
+Step 2. [choice] What feeling makes you smile?
+   Text: All the boys clapped. Rabbi Gold smiled. “Hop can stay for the day,” he said.
+   ✔ happy
+   ✘ angry  → Do angry people smile?
+   ✘ scared  → Scared people don’t smile.
+Step 3. [choice] Say the feeling, then the clue.
+   Text: All the boys clapped. Rabbi Gold smiled. “Hop can stay for the day,” he said.
+   ✔ He felt happy. He smiled.
+   ✘ He felt angry. He said no.  → He said Hop can stay!
+   ✘ He felt sad. He clapped.  → The boys clapped.
+5 ON YOUR OWN (climbs)
+1. [choice] How did Eli feel?
+   Picture: g2-clue-c2p4
+   Text: Eli sat on a hay bale. “We will never find it,” he said.
+   ✔ like giving up
+   ✘ excited  → Would he say “never”?
+   ✘ proud  → He did not find it.
+   Walk me through it: He sat down. He said “never”. / That feeling is giving up. / He felt like giving up.
+2. [choice] How did Shaul feel?
+   Picture: g2-draw-c2p4
+   Text: “You can draw so well!” Shaul’s face turned pink.
+   ✔ shy and happy
+   ✘ angry  → A kind word made his face pink.
+   ✘ cold  → His face got pink from a kind word.
+   Walk me through it: A kind word. His face turned pink. / That is shy and happy. / He felt shy and happy.
+3. [choice] How did the boys feel?
+   Picture: g2-turtle-c2p3
+   Text: Eli gave Pickle a bit of apple. Pickle took a little bite. Then he took a big bite. The boys began to giggle.
+   ✔ happy and silly
+   ✘ scared  → Do scared boys giggle?
+   ✘ tired  → Find “giggle”.
+   Walk me through it: They giggled. / Giggling is happy and silly. / They felt happy and silly.
+6 SHOW WHAT YOU KNOW (pool; he needs 3 in a row, the last is the make-it one)
+1. [choice] How did Shmuli feel?
+   Picture: g2-robot-c1p2
+   Text: “No pets in class. Hop has to stay home.” Shmuli’s smile went away.
+   ✔ sad
+   ✘ happy  → His smile went AWAY.
+   ✘ scared  → Find “smile went away”.
+2. [choice] How did Shmuli feel?
+   Picture: g2-story-c3p3
+   Text: “You wrote a whole book on one page!” Shmuli smiled a big, happy smile.
+   ✔ proud
+   ✘ bored  → A big, happy smile is not bored.
+   ✘ worried  → He smiled big.
+3. [build · he builds the answer] How did Eli feel? Tap the pieces.
+   Picture: g2-bear-c1p4
+   Text: A big brown shape came up the stairs! Eli grabbed Shmuli’s arm.
+   Boxes: He felt | The clue is
+   Right: scared | he grabbed Shmuli’s arm.
+   Trap: happy → Do you grab an arm when you are happy?
+   Trap: it was his birthday. → That is not on this page.
+   When right: He felt scared. The clue is he grabbed Shmuli’s arm.
+GAME: Feelings Detective: Read the clue. Name the feeling!
+   • His smile went away. → sad (not: happy, silly)
+   • He jumped up and cheered. → excited (not: sleepy, scared)
+   • His voice was very small. → scared (not: proud, angry)
+   • He giggled and giggled. → silly (not: sad, angry)
+   • He stomped his foot and yelled. → angry (not: calm, shy)
+   • He yawned and rubbed his eyes. → tired (not: excited, proud)
+   • His face turned pink after “Great job!” → shy and happy (not: angry, cold)
+   • He hugged his new teddy bear. → happy (not: scared, bored)
