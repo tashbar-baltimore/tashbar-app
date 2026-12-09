@@ -398,6 +398,7 @@
       if (it.op === 'f.' && d[1] === 10) return [d[0], 100];
       if (it.op === 'h' && Math.round(d[0] * 100) % 10 === 0 && d[0] < 1) return [clean(d[0] / 10), 0];
       return null; },
+    pace: function (ms) { return !(ms > 0) ? '' : ms <= 6000 ? 'On time for Shabbos' : 'Faster: Shabbos is coming'; },   /* his pace as the story's clock (core pace hook), not seconds a number */
     inputFor: function (it) { var s = window.TLGAME.state && window.TLGAME.state(), m = s && s.round && s.round.mode; if (m === 'boss' || m === 'place') return 'pad';
       var op = it.op; return op === 'f.' || op === 'h' ? 'fill' : op === 'm' ? 'cents' : op === '×' || op === '÷' ? 'slide' : op === '+' || op === '-' ? 'step' : 'pad'; },
     fill: function (it) { var st = window.TLGAME.state && window.TLGAME.state(), tenths = [], bare = !!(st && st.round && st.round.stones >= 5); for (var t = 0; t <= 10; t++) tenths.push({ at: t / 10, label: t === 0 ? '0' : t === 10 ? '1' : bare && t !== 5 ? '' : '0.' + t });   /* only the tenths are labelled (in D2 he counts the hundredth lines himself); from the fifth lock only 0, 0.5 and 1, so he counts the tenths too */
