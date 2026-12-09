@@ -98,7 +98,7 @@
       '#tlg .tlg-top{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 64px 0;box-sizing:border-box;flex-wrap:wrap;min-height:58px}',
       '#tlg .tlg-top .tlk-x{position:absolute;top:10px;right:12px}',
       '#tlg .tlg-say{position:absolute;top:10px;left:12px}',
-      '#tlg .tlg-card{margin-top:clamp(8px,4vh,40px);background:rgba(255,255,255,.93);border-radius:24px;box-shadow:0 12px 40px rgba(20,40,80,.25);padding:16px 28px;min-width:min(420px,88vw);max-width:92vw;text-align:center;box-sizing:border-box;transition:transform .12s ease}',
+      '#tlg .tlg-card{margin-top:clamp(8px,4vh,40px);background:#fff;border-radius:24px;box-shadow:0 12px 40px rgba(20,40,80,.25);padding:16px 28px;min-width:min(420px,88vw);max-width:92vw;text-align:center;box-sizing:border-box;transition:transform .12s ease}',
       '#tlg .tlg-ui.tlg-fin #tlg-card,#tlg .tlg-ui.tlg-fin .tlg-pad{opacity:0;transition:opacity .25s;pointer-events:none}' +
       '#tlg .tlg-q{font-size:min(clamp(44px,8vh,76px),11vw);font-weight:700;letter-spacing:1px;line-height:1.1;white-space:nowrap}',
       '#tlg .tlg-q .tlg-in{display:inline-block;min-width:1.6em;border-bottom:5px solid #e8b53a;color:#1d5fa8}#tlg .tlg-q .tlg-in.fix{color:#1f8a4c;border-color:#1f8a4c}#tlg .tlg-typed{font-size:17px;color:#7a6a6a}#tlg .tlg-typed s{color:#b33a3a}',
@@ -140,7 +140,7 @@
       '#tlg .tlg-steps{text-align:left;font-size:19px;line-height:1.45;margin:10px 0}#tlg .tlg-steps li{margin:4px 0}',
       '#tlg .tlg-ex{background:#fff7dd;border-radius:14px;padding:10px 14px;font-size:18px;margin-top:8px}',
       '@media (max-width:600px){#tlg .tlg-keys{grid-template-columns:repeat(2,minmax(0,1fr))!important}#tlg .tlg-keys.tlg-long{grid-template-columns:minmax(0,1fr)!important}#tlg .tlg-pad{grid-template-columns:repeat(3,minmax(0,1fr));width:92vw;box-sizing:border-box}#tlg .tlg-brow{flex-direction:column;align-items:stretch;gap:2px}#tlg .tlg-blab{text-align:left}#tlg .tlg-pegs{grid-template-columns:repeat(5,minmax(0,1fr))}#tlg .tlg-col{width:40px}#tlg .tlg-tile,#tlg .tlg-col i{width:36px;height:46px;font-size:26px}#tlg .tlg-col small{font-size:14px;min-height:18px}#tlg .tlg-plf{display:none}#tlg .tlg-pls{display:inline}#tlg .tlg-arm{gap:2px;padding:4px}#tlg .tlg-pad .tlk{min-width:0;padding-left:4px;padding-right:4px}#tlg .tlg-hud{display:none}#tlg .tlg-top{padding:10px 56px 0}#tlg .tlg-card{min-width:0;width:92vw;padding:12px 14px}}',
-      '@media (min-width:760px) and (min-aspect-ratio:6/5){#tlg .tlg-pad{position:absolute;right:3vw;top:54%;transform:translateY(-50%);margin:0}#tlg .tlg-card{margin-right:min(30vw,380px)}}',   
+      '@media (min-width:760px) and (min-aspect-ratio:6/5){#tlg .tlg-pad{position:absolute;right:3vw;top:54%;transform:translateY(-50%);margin:0}#tlg .tlg-card{margin-right:min(30vw,380px)}#tlg .tlg-card.tlg-mid{margin-right:0}}',   /* WORLD input: no pad takes the right side, so the card stays in the middle */   
       '@media (max-height:640px){#tlg .tlg-pad .tlk{min-height:46px;font-size:24px}#tlg .tlg-card{padding:10px 20px}}'
     ].join('\n'); document.head.appendChild(s);
   }
@@ -363,7 +363,7 @@
     var inSpan = '<span class="tlg-in' + (fix ? ' fix' : '') + '" id="tlg-in">' + esc(fix ? R.item.a : R.build || R.line || R.slide || R.coins ? '' : (R.typed || '')) + '</span>';
     var q = spotQ ? spotQ : sh.html != null ? String(sh.html).replace('{in}', inSpan) : esc(sh.pre != null ? sh.pre : sh.text + ' = ') + inSpan + esc(sh.post || '');   /* sh.html: the game's own (escaped) markup, {in} marks the answer's place */
     paint(top(title, prog + (R.streak >= 3 ? k.pill('now', R.streak + ' in a row') : '') + pace + (hook('hud', R) || '')) +
-      '<div class="tlg-card" id="tlg-card">' + (sh.tag ? '<div class="tlg-tag">' + esc(sh.tag) + '</div>' : '') + '<div class="tlg-q' + (sh.long ? ' long' : '') + '">' + q + '</div>' +
+      '<div class="tlg-card' + (R.world ? ' tlg-mid' : '') + '" id="tlg-card">' + (sh.tag ? '<div class="tlg-tag">' + esc(sh.tag) + '</div>' : '') + '<div class="tlg-q' + (sh.long ? ' long' : '') + '">' + q + '</div>' +
       '<div class="tlg-sub" id="tlg-sub">' + (extra || '') + '</div>' + (extra ? '' : '<div class="tlg-help">' + k.quiet('How to do it', 'data-tlg="how"') + '</div>') + '</div>' +
       pad);
     if (R.shut) { var p0 = document.querySelector('#tlg .tlg-pad'); if (p0) { p0.setAttribute('inert', ''); p0.setAttribute('aria-disabled', 'true'); } }   /* the key gate: no key or Tab reaches the keys yet */
