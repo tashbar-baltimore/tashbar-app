@@ -54,7 +54,10 @@
 #tp .p-nd.hot{border-color:#f2b84b;background:#fffaf0}
 #tp .p-nd i{font-style:normal;font-size:24px;flex:0 0 auto}
 #tp .p-nd span{flex:1 1 auto;display:flex;flex-direction:column;gap:2px}#tp .p-nd small{color:var(--mut);font-size:14px}
-#tp .p-nm{color:var(--pri);font-weight:800;text-decoration:underline;text-decoration-color:rgba(36,72,201,.28);text-decoration-thickness:2px;text-underline-offset:5px}   /* a name is the button to his page: bold blue, soft underline (Moshe 2026-12-09) */
+#tp .p-nm{color:var(--pri);font-weight:800;text-decoration:underline;text-decoration-color:rgba(36,72,201,.28);text-decoration-thickness:2px;text-underline-offset:5px;transition:text-underline-offset .18s ease,text-decoration-color .18s ease}   /* a name is the button to his page: bold blue, soft underline (Moshe 2026-12-09) */
+#tp .p-nm:active{text-underline-offset:2px;text-decoration-color:rgba(36,72,201,.55)}   /* tap or click: the line lifts up to the word (never through it) */
+@media(hover:hover){#tp .p-nm:hover{text-underline-offset:2px;text-decoration-color:rgba(36,72,201,.55)}}   /* with a mouse, the same on hover */
+@media(prefers-reduced-motion:reduce){#tp .p-nm{transition:none}}
 @media(max-width:600px){#tp .p-nd{flex-wrap:wrap}#tp .p-nd span{flex:1 1 calc(100% - 60px);min-width:0}#tp .p-nd .p-td{margin-left:38px}}   /* phone: the icon stays beside the words; only the button drops below */
 #tp .p-hero{background:var(--navy);color:#fff}
 #tp .p-hero .p-w{padding-top:40px;padding-bottom:40px}
