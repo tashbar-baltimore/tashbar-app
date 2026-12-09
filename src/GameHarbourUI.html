@@ -183,25 +183,29 @@
   function W3(sketch) {
     var Z = null, on = null;   /* Z: the 3D state; on: 'stage' | 'sketch' */
     function lockY(i) { return i * RISE; }
-    function gable(S, w, h, d, id) { var T = S.THREE, sh = new T.Shape(); sh.moveTo(-w / 2, 0); sh.lineTo(w / 2, 0); sh.lineTo(0, h); sh.closePath();   /* a pitched roof, its ridge front to back */
-      var g = new T.ExtrudeGeometry(sh, { depth: d, bevelEnabled: false }); g.translate(0, 0, -d / 2); return S.mesh(g, id, 0.5, 0.5); }
-    function build(S) {
-      var T = S.THREE, sc = S.scene, i, n = Math.max(8, Math.min(24, (Z.need || 20) + 3));
-      S.ground('water', 500, 14).position.y = SEA;
-      Z.locks = []; Z.water = []; Z.gates = [];
-      for (i = 0; i < n; i++) {
-        var y0 = lockY(i) - DEPTH, z0 = -i * LOCK;
-        [-1, 1].forEach(function (sd) {   /* the two walls of the lock, capped in stone, with the quay beyond */
-          var wh = DEPTH + 0.9 + (y0 - SEA) + 0.2, wall = S.box(1.4, wh, LOCK, 'granite', 2); wall.position.set(sd * (WIDE / 2 + 0.7), lockY(i) + 0.9 - wh / 2, z0); sc.add(wall);
-          var cap = S.mesh(new T.BoxGeometry(1.6, 0.18, LOCK), 'granite', 1, LOCK / 1.6);   /* the top face's repeat follows its own length, so the stones stay square */ cap.position.set(sd * (WIDE / 2 + 0.7), lockY(i) + 0.99, z0); sc.add(cap);
-          [-LOCK / 4, LOCK / 4].forEach(function (dz) {   /* a lantern on a brass post, two to a wall */
+    function codeLantern(S, Z, sd, i, z0, dz) { var T = S.THREE, sc = S.scene;   /* the drawn lantern: only when the library model cannot load */
             var post = S.box(0.12, 1.1, 0.12, 'brass', 1); post.position.set(sd * (WIDE / 2 + 1.2), lockY(i) + 1.63, z0 + dz); sc.add(post);
             var lx = sd * (WIDE / 2 + 1.2), ly = lockY(i) + 2.38, lamp = new T.Mesh(new T.BoxGeometry(0.24, 0.32, 0.24), Z.glow || (Z.glow = new T.MeshStandardMaterial({ color: 0xffe2a0, emissive: 0xffb84a, emissiveIntensity: 0.9 })));
             lamp.position.set(lx, ly, z0 + dz); sc.add(lamp);
             var iron = Z.iron || (Z.iron = new T.MeshStandardMaterial({ color: 0x1f2226, roughness: 0.45, metalness: 0.6 }));   /* an iron frame round the glass */
             [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (q) { var bar = new T.Mesh(new T.BoxGeometry(0.04, 0.4, 0.04), iron); bar.position.set(lx + q[0] * 0.15, ly, z0 + dz + q[1] * 0.15); sc.add(bar); });
             var base = new T.Mesh(new T.BoxGeometry(0.36, 0.05, 0.36), iron); base.position.set(lx, ly - 0.21, z0 + dz); sc.add(base);
-            var hat = new T.Mesh(new T.ConeGeometry(0.28, 0.24, 4), Z.iron); hat.rotation.y = Math.PI / 4; hat.position.set(sd * (WIDE / 2 + 1.2), lockY(i) + 2.7, z0 + dz); sc.add(hat); });
+            var hat = new T.Mesh(new T.ConeGeometry(0.28, 0.24, 4), Z.iron); hat.rotation.y = Math.PI / 4; hat.position.set(sd * (WIDE / 2 + 1.2), lockY(i) + 2.7, z0 + dz); sc.add(hat);
+    }
+
+    function gable(S, w, h, d, id) { var T = S.THREE, sh = new T.Shape(); sh.moveTo(-w / 2, 0); sh.lineTo(w / 2, 0); sh.lineTo(0, h); sh.closePath();   /* a pitched roof, its ridge front to back */
+      var g = new T.ExtrudeGeometry(sh, { depth: d, bevelEnabled: false }); g.translate(0, 0, -d / 2); return S.mesh(g, id, 0.5, 0.5); }
+    function build(S) {
+      var T = S.THREE, sc = S.scene, i, n = Math.max(8, Math.min(24, (Z.need || 20) + 3));
+      S.ground('water', 500, 14).position.y = SEA;
+      Z.locks = []; Z.water = []; Z.gates = [];
+      Z.lamps = [];
+      for (i = 0; i < n; i++) {
+        var y0 = lockY(i) - DEPTH, z0 = -i * LOCK;
+        [-1, 1].forEach(function (sd) {   /* the two walls of the lock, capped in stone, with the quay beyond */
+          var wh = DEPTH + 0.9 + (y0 - SEA) + 0.2, wall = S.box(1.4, wh, LOCK, 'granite', 2); wall.position.set(sd * (WIDE / 2 + 0.7), lockY(i) + 0.9 - wh / 2, z0); sc.add(wall);
+          var cap = S.mesh(new T.BoxGeometry(1.6, 0.18, LOCK), 'granite', 1, LOCK / 1.6);   /* the top face's repeat follows its own length, so the stones stay square */ cap.position.set(sd * (WIDE / 2 + 0.7), lockY(i) + 0.99, z0); sc.add(cap);
+          [-LOCK / 4, LOCK / 4].forEach(function (dz) { Z.lamps.push([sd, i, z0, dz]); });   /* a lantern two to a wall: the library model (placed below) */
           var quay = S.mesh(new T.BoxGeometry(9, wh, LOCK), 'stone', 9 / 2.4, LOCK / 2.4); quay.position.set(sd * (WIDE / 2 + 1.4 + 4.5), lockY(i) + 0.85 - wh / 2, z0); sc.add(quay);
           if (i % 2 === 0) { var hx = sd * (WIDE / 2 + 7.5), house = S.box(4.2, 3.6, 5, i % 4 ? 'plaster' : 'brick', 1.5); house.position.set(hx, lockY(i) + 0.9 + 1.8, z0 - 1); sc.add(house);
             var roof = gable(S, 4.9, 1.8, 5.6, 'roof'); roof.position.set(hx, lockY(i) + 0.9 + 3.6, z0 - 1); sc.add(roof);
@@ -214,6 +218,9 @@
         gate.position.set(0, y0 + (DEPTH + 0.6) / 2, z0 - LOCK / 2); sc.add(gate); Z.gates.push(gate);
       }
       /* the tide gauge on the left wall of every lock: a plank post with ten brass marks; the marker shows his level in the boat's lock */
+      var fit = function (o, h) { var bb = new T.Box3().setFromObject(o), sz = new T.Vector3(); bb.getSize(sz); var k = h / (sz.y || 1); o.scale.multiplyScalar(k); bb.setFromObject(o); o.position.y -= bb.min.y; var g = new T.Group(); g.add(o); return g; };
+      S.model('game-lantern-2').then(function (m) { if (!Z || !Z.S) return; Z.lamps.forEach(function (L) { var sd = L[0], li = L[1];
+        if (!m) return codeLantern(S, Z, sd, li, L[2], L[3]); var g = fit(m.clone(true), 1.7); g.position.set(sd * (WIDE / 2 + 1.2), lockY(li) + 1.08, L[2] + L[3]); S.scene.add(g); }); });
       /* the town at the top of the stair, where the crates go: a terrace of houses round the shul (tall arched windows, a wide door, a stone stair) */
       var ty0 = lockY(n - 1) + 0.9, tz0 = -(n - 1) * LOCK - LOCK / 2 - 7, terr = S.mesh(new T.BoxGeometry(60, 2, 14), 'stone', 60 / 2.4, 14 / 2.4); terr.position.set(0, ty0 - 1, tz0); sc.add(terr);
       var shul = S.box(9, 7, 7, 'plaster', 2); shul.position.set(0, ty0 + 3.5, tz0 - 1); sc.add(shul);
@@ -248,7 +255,9 @@
       var band = new T.Mesh(new T.CylinderGeometry(0.135, 0.135, 0.12, 16), new T.MeshStandardMaterial({ color: 0xc8a24a, metalness: 0.6, roughness: 0.35 })); band.position.set(0.3, 2.25, 1.15); Z.boat.add(band);
       [[-0.33, -0.5], [0.33, -0.5], [-0.33, -1.15], [0.33, -1.15]].forEach(function (c) { var crate = S.box(0.6, 0.55, 0.6, 'wood', 0.8); crate.position.set(c[0], 0.9, c[1]); Z.boat.add(crate); });
       var top = S.box(0.6, 0.5, 0.6, 'wood', 0.8); top.position.set(0, 1.42, -0.82); Z.boat.add(top);
-      var pic = new Image(); pic.onload = function () { if (!Z || !Z.boat) return; var boy = S.cutout(pic, 1.35); boy.position.set(0.42, 0.62, -1.95); Z.boat.add(boy); }; pic.src = '/pics/game-boy-flat.webp';   /* the pilot: the player himself */
+      var fitB = function (o, h) { var bb = new T.Box3().setFromObject(o), sz = new T.Vector3(); bb.getSize(sz); o.scale.multiplyScalar(h / (sz.y || 1)); bb.setFromObject(o); o.position.y -= bb.min.y; var g = new T.Group(); g.add(o); return g; };
+      S.model('game-boy').then(function (m) { if (!Z || !Z.boat) return; if (m) { var boy = fitB(m, 1.3); boy.position.set(0.42, 0.62, -1.95); boy.rotation.y = Math.PI; Z.boat.add(boy); return; }   /* the pilot: the player himself, the library model, facing ahead */
+        var pic = new Image(); pic.onload = function () { if (!Z || !Z.boat) return; var boy = S.cutout(pic, 1.35); boy.position.set(0.42, 0.62, -1.95); Z.boat.add(boy); }; pic.src = '/pics/game-boy-flat.webp';   /* the pilot: the player himself */ });
       var staff = new T.Mesh(new T.CylinderGeometry(0.03, 0.03, 1.3, 8), new T.MeshStandardMaterial({ color: 0x5a3b22 })); staff.position.set(-0.55, 1.05, 1.55); Z.boat.add(staff);
       var pg = new T.BufferGeometry(); pg.setAttribute('position', new T.Float32BufferAttribute([0, 0, 0, 0, -0.32, 0, 0.62, -0.16, 0], 3)); pg.computeVertexNormals();
       Z.flag = new T.Mesh(pg, new T.MeshStandardMaterial({ color: 0x2b5fb3, side: T.DoubleSide })); Z.flag.position.set(-0.55, 1.68, 1.55); Z.boat.add(Z.flag);
