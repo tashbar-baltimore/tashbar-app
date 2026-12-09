@@ -1,0 +1,1687 @@
+CURR-W03 · THE NEW LESSON SHAPE: A SAMPLING OF 18 LESSONS, GRADES 2 TO 8
+Made 2026-12-09 for Rabbi Khaver. Playable copy: the HTML file in this folder (open it in a browser). Every lesson follows the same 6 steps:
+1 TODAY (Today we’re learning to…, why, the end product) · 2 LET’S START (warm-up + first try) · 3 WATCH ME (I do) · 4 TOGETHER (we do, hint on screen) · 5 ON YOUR OWN (practice that climbs) · 6 SHOW WHAT YOU KNOW (3 in a row, first try; the 3rd is always him writing or building the answer). Then “You got it” and a game.
+The skill is named on every screen with a stage bar. “How to do it” = 3 plain questions a good reader asks, plus “Walk me through this one”. A slip in step 6 shows the walk-through and a new question; the 3-in-a-row starts again.
+Dot: please review as a teacher. For each lesson: is the skill right for the grade? Is any answer wrong or arguable? Is any line hard for the weakest reader? Which pictures should be new (send prompts)?
+
+════════════════════════════════════════
+GRADE 2 · Reading · Tell the Story in Order  (id g2-retell)
+SKILL: I can retell a story in order.
+Opening picture: g2-camp-c2p1
+1 TODAY: Today we’re learning to retell a story in order: first, next, then, last.
+   Why: When you can tell a story in order, you really understood it. You can tell it to Abba, to a friend, or to your little brother.
+   End product: First … Next … Then … Last …
+HOW TO DO IT: 1) What happened at the very start?  2) What happened because of that?  3) How did it end?
+2 LET’S START
+Warm-up. [choice] Shmuli is packing a flashlight and a sleeping bag. What do you think he will do next?
+   Picture: g2-camp-c1p3
+   ✔ Sleep in a tent
+   ✘ Go to school  → Look at what he packed. A sleeping bag is for sleeping somewhere new.
+   ✘ Eat lunch  → Lunch does not need a sleeping bag. What is he packing for?
+   When right: A sleeping bag and a flashlight mean a night outside.
+First try. [order] Put the morning in order. Tap what happened first, then next.
+   Right order: Eli wakes up. → Eli puts on his clothes. → Eli eats breakfast. → Eli walks to school.
+   When right: You can’t walk to school before you wake up!
+3 WATCH ME: Watch me tell the tent story (picture g2-camp-c2p3)
+   Text: Dov came over with a tent. The boys set it up in the backyard. The tent flopped down, and Eli was stuck under it! Dov’s Abba came and helped them. At night the boys ate cupcakes in the tent.
+   Step 1: First: what happened at the very start? → Dov came with a tent, and they set it up.
+   Step 2: Next and then: what went wrong, and how did they fix it? → The tent flopped on Eli. Then Dov’s Abba helped.
+   Step 3: Last: how did it end? → They ate cupcakes in the tent at night.
+   Result: First they set up the tent. Next it fell on Eli. Then Abba helped. Last they ate cupcakes inside.
+4 TOGETHER
+1. [choice] In the tent story, what happened next, right after the tent flopped down?
+   Picture: g2-camp-c2p1
+   Hint on screen: Find the problem in the story. What fixed it?
+   ✔ Dov’s Abba came to help.
+   ✘ They ate cupcakes.  → That was at the very end, at night.
+   ✘ Dov came over with a tent.  → That was the very first thing.
+   When right: The tent fell, so Abba came to help. One thing leads to the next.
+2. [order] Put the tent story in order.
+   Hint on screen: Start with the very first thing. Then ask: what happened because of that?
+   Right order: Dov came with a tent. → The tent flopped on Eli. → Dov’s Abba helped. → They ate cupcakes in the tent.
+   Walk me through it: The story starts when Dov comes with a tent. / The problem: the tent falls on Eli. / The fix: Abba helps. The end: cupcakes!
+5 ON YOUR OWN (climbs)
+1. [order] Shabbos is coming! Put it in order.
+   Right order: Abba buys the challah. → Ima lights the candles. → Abba makes Kiddush. → Everyone eats the challah.
+   Walk me through it: What comes before Shabbos starts? Shopping. / Shabbos starts with the candles. / We make Kiddush, and then we eat.
+2. [choice] What happened last?
+   Text: Pickle the turtle was missing. The boys looked under the bed. They looked in the tub. At last they found him in Abba’s slipper!
+   ✔ They found Pickle in a slipper.
+   ✘ They looked under the bed.  → That was one of the first places they looked.
+   ✘ Pickle was missing.  → That is how the story started.
+   When right: “At last” tells you it is the end.
+3. [order] Put the snowman story in order.
+   Text: It snowed all night. In the morning, the boys ran outside. They rolled three big balls of snow. They put a hat on top. The sun came out, and the snowman began to melt.
+   Right order: It snowed all night. → The boys ran outside. → They rolled three snowballs. → They put a hat on top. → The snowman began to melt.
+   Walk me through it: What happened at night? Snow. / What did they do in the morning? Ran out and rolled snow. / How did it end? The sun came, and it melted.
+6 SHOW WHAT YOU KNOW (pool; he needs 3 in a row, the last is the make-it one)
+1. [order] Put it in order.
+   Text: Yaakov planted a seed in a cup. He gave it water every day. A tiny green sprout came up. Soon it grew a big yellow flower.
+   Right order: Yaakov planted a seed. → He gave it water. → A sprout came up. → It grew a flower.
+   Walk me through it: What comes first with a plant? The seed. / What does a seed need? Water. / Then it grows: sprout, then flower.
+2. [choice] What happened right before the bus came?
+   Text: The bus was late. Dovi waited and waited. Then it started to rain. Just then, the bus came around the corner!
+   ✔ It started to rain.
+   ✘ The bus was late.  → That was the start.
+   ✘ Dovi got on the bus.  → The story does not say that. It ends when the bus comes.
+   When right: “Then it started to rain. Just then, the bus came.”
+3. [order] Put it in order.
+   Text: Avi lost his kippah at the park. He looked on the slide. He looked by the swings. A boy ran over holding it up. Avi said, “Thank you!”
+   Right order: Avi lost his kippah. → He looked on the slide. → He looked by the swings. → A boy brought it back. → Avi said thank you.
+   Walk me through it: The problem comes first: the lost kippah. / Then he looks: slide, swings. / Then the fix, and last, “Thank you!”
+4. [build · he builds the answer] Build your own retell of the tent story. Tap the pieces in order.
+   Picture: g2-camp-c2p4
+   Boxes: First | Next | Then | Last
+   Right: they set up a tent. | the tent fell on Eli. | Dov’s Abba helped. | they ate cupcakes inside.
+   Trap: they went to school. → That was not in the story. Only tell what happened.
+   When right: You retold the whole story in order!
+GAME: Story Train: Which car comes next? Be quick!
+   • First: the cake goes in the oven. Next? → The cake bakes. (not: We eat the cake., We mix the eggs.)
+   • First: plant a seed. Next? → Water it. (not: Pick the flower., Smell the flower.)
+   • First: the alarm rings. Next? → You wake up. (not: You eat lunch., You go to sleep.)
+   • First: Abba says Hamotzi. Next? → We eat the challah. (not: We wash our hands., We bentch.)
+   • First: the glass falls. Next? → It breaks. (not: We buy a glass., We fill it.)
+   • Which word tells the end? → Last (not: First, Next)
+   • Which word tells the start? → First (not: Then, Last)
+   • First: it rains. Next? → There are puddles. (not: The sun dries the street., The clouds come.)
+   • First: you put on your coat. Next? → You go outside. (not: You take off your coat., You buy a coat.)
+
+════════════════════════════════════════
+GRADE 2 · Grammar and writing · Words That Paint a Picture  (id g2-adj)
+SKILL: I can use describing words.
+Opening picture: g2-bear-c2p1
+1 TODAY: Today we’re learning to use describing words that paint a picture.
+   Why: A describing word (an adjective) tells what something is like. It helps the reader see what you see.
+   End product: The ___ ___ thing.
+HOW TO DO IT: 1) What thing am I telling about?  2) What does it look, sound or feel like?  3) Which word helps a reader see it?
+2 LET’S START
+Warm-up. [choice] Which one helps you see it better?
+   ✔ a tiny, wet puppy
+   ✘ a puppy  → That is fine, but you can’t tell what it looks like.
+   When right: “Tiny” and “wet” paint a picture.
+First try. [tap] Tap the sentence that helps you see the shape best.
+   Picture: g2-bear-c2p1
+   Text: Something was on the stairs. A big, furry, brown shape climbed up the dark stairs.
+   Right sentence(s): “A big, furry, brown shape climbed up the dark stairs.”
+   When right: Big, furry, brown and dark: now you can see it.
+3 WATCH ME: Watch me paint a picture with words (picture g2-bear-c2p1)
+   Step 1: What thing am I telling about? → The shape on the stairs.
+   Step 2: What does it look like? → It is big. It is furry. It is brown.
+   Step 3: Put the words before the thing. → “A big, furry, brown shape.”
+   Result: A big, furry, brown shape climbed the dark stairs.
+4 TOGETHER
+1. [tap] Tap one describing word. (There are two!)
+   Text: The cold snow fell on the tall tree.
+   Hint on screen: Ask: which word tells what the snow or the tree is like?
+   Right sentence(s): “cold” or “tall”
+   When right: “Cold” tells what kind of snow. “Tall” tells what kind of tree.
+2. [choice] Pick the best words for this picture.
+   Picture: core-c45-p-snow
+   Hint on screen: Look hard at the picture. What do you see?
+   ✔ deep, white snow
+   ✘ hot, sunny sand  → Look again. Is it hot in the picture?
+   ✘ green, wet grass  → Can you see grass? What covers the ground?
+   When right: The picture shows deep, white snow.
+5 ON YOUR OWN (climbs)
+1. [tap] Tap the word that tells what color.
+   Text: Shmuli ate a sweet, red apple.
+   Right sentence(s): “red”
+   When right: Red is a color word.
+2. [choice] Which sentence paints the best picture?
+   ✔ The loud, old bus bumped down the road.
+   ✘ The bus went.  → You can’t see or hear this bus.
+   ✘ The bus was a bus.  → That says nothing new!
+   When right: Loud and old help you hear and see it.
+3. [build] Build a sentence that paints a picture.
+   Boxes: The | what kind? | what kind? | thing | did what?
+   Right: The | tiny | gray | mouse | ran fast.
+   Trap: ran → First tell what the mouse is like.
+   When right: “The tiny gray mouse ran fast.” Now we can see it!
+6 SHOW WHAT YOU KNOW (pool; he needs 3 in a row, the last is the make-it one)
+1. [tap] Tap a word that tells how the blanket feels.
+   Text: A soft, warm blanket was on the bed.
+   Right sentence(s): “soft,” or “warm”
+   When right: Soft and warm tell how it feels.
+2. [choice] Which word paints the best picture? “The ___ dog barked.”
+   ✔ shaggy
+   ✘ the  → “The” does not tell what the dog is like.
+   ✘ ran  → “Ran” is something it does, not what it is like.
+   When right: Shaggy tells what the dog looks like.
+3. [choice] Pick the best words for this picture.
+   Picture: g2-camp-c2p3
+   ✔ a glowing, orange tent
+   ✘ a dark, cold tent  → Look! Is the tent dark?
+   ✘ a tiny, wet tent  → Does it look wet?
+   When right: The tent glows orange in the picture.
+4. [write · he builds the answer] Write one sentence about the tent. Use two describing words.
+   Picture: g2-camp-c2p3
+   Frame: The ___ ___ tent …
+   Self-check: It tells about the tent; It has two describing words; It ends with a period
+   Model answer: The cozy, glowing tent kept the boys warm.
+GAME: Paint It!: Pick the word that paints the best picture.
+   • The ___ lion roared. → huge (not: the, ran)
+   • A ___ cup of cocoa. → steaming (not: a, drink)
+   • The ___ baby slept. → tiny (not: slept, and)
+   • Which is a describing word? → bumpy (not: jump, under)
+   • Which is a describing word? → shiny (not: sing, with)
+   • The ___ ice cream. → cold (not: ate, is)
+   • A ___ rock. → heavy (not: throw, it)
+   • Which tells color? → purple (not: soft, loud)
+   • Which tells sound? → noisy (not: round, green)
+
+════════════════════════════════════════
+GRADE 2 · Math · Read the Clock to 5 Minutes  (id g2-time)
+SKILL: I can tell time to 5 minutes.
+Opening picture: g3-clock-c10
+1 TODAY: Today we’re learning to tell time to 5 minutes on a clock with hands.
+   Why: Clocks are everywhere: in shul, in school, at home. If you can read one, you know when to daven, when recess ends, and when Shabbos starts.
+   End product: The time is __ : __
+HOW TO DO IT: 1) Where is the short hand? That is the hour.  2) Where is the long hand? Count by 5s from the 12.  3) Say the hour, then the minutes.
+2 LET’S START
+Warm-up. [choice] Count by 5s: 5, 10, 15, 20, __
+   ✔ 25
+   ✘ 21  → Count by 5s, not 1s.
+   ✘ 30  → Close! You skipped one.
+   When right: 5, 10, 15, 20, 25.
+First try. [choice] What time is it?
+   Picture: (drawn: clock / fraction bars / groups / price tags)
+   ✔ 3:00
+   ✘ 12:03  → The long hand on 12 means “o’clock”. Look at the short hand.
+   ✘ 3:12  → When the long hand is on 12, it is 0 minutes.
+   When right: Short hand on 3, long hand on 12: 3 o’clock.
+3 WATCH ME: Watch me read this clock
+   Step 1: Find the short hand. That is the hour. → It is just past the 4. So the hour is 4.
+   Step 2: Find the long hand. Count by 5s from the 12. → 1 → 5, 2 → 10, 3 → 15, 4 → 20, 5 → 25.
+   Step 3: Say the hour, then the minutes. → 4 and 25 minutes.
+   Result: The time is 4:25
+4 TOGETHER
+1. [choice] What time is it?
+   Picture: (drawn: clock / fraction bars / groups / price tags)
+   Hint on screen: The short hand is on 7. Count the long hand by 5s: 5, 10 …
+   ✔ 7:10
+   ✘ 2:35  → You switched the hands. The short one is the hour.
+   ✘ 7:02  → The long hand points at 2, but each number means 5 minutes.
+   When right: 7 and 10 minutes.
+   Walk me through it: Short hand: 7. / Long hand on 2. Count: 5, 10. / 7:10.
+2. [choice] What time is it?
+   Picture: (drawn: clock / fraction bars / groups / price tags)
+   Hint on screen: The short hand is almost at 10, but not yet. Count the long hand by 5s.
+   ✔ 9:45
+   ✘ 10:45  → The short hand has not reached 10 yet. It is still 9.
+   ✘ 9:09  → The long hand is on 9. That means 9 fives.
+   When right: 9 and 45 minutes.
+   Walk me through it: The short hand is between 9 and 10. It has not reached 10, so the hour is 9. / The long hand is on 9. Count 9 fives: 45. / 9:45.
+5 ON YOUR OWN (climbs)
+1. [choice] What time is it?
+   Picture: (drawn: clock / fraction bars / groups / price tags)
+   ✔ 2:20
+   ✘ 4:10  → You switched the hands.
+   ✘ 2:04  → Each number on the clock means 5 minutes.
+   When right: 2:20.
+   Walk me through it: Short hand: 2. / Long hand on 4. Count: 5, 10, 15, 20.
+2. [choice] What time is it?
+   Picture: (drawn: clock / fraction bars / groups / price tags)
+   ✔ 11:55
+   ✘ 12:55  → The short hand is almost at 12, but it is still 11.
+   ✘ 11:11  → The long hand on 11 means 55 minutes.
+   When right: 11:55. Almost 12!
+   Walk me through it: The short hand is just before 12. The hour is still 11. / The long hand is on 11. 11 fives = 55.
+3. [choice] Mincha is at 1:35. Which clock shows it?
+   Picture: (drawn: clock / fraction bars / groups / price tags)
+   ✔ A
+   ✘ B  → B shows 7:05. You switched the hands.
+   ✘ C  → C shows 1:05. The long hand on 1 means 5 minutes.
+   When right: A: short hand past 1, long hand on 7 (35 minutes).
+6 SHOW WHAT YOU KNOW (pool; he needs 3 in a row, the last is the make-it one)
+1. [choice] What time is it?
+   Picture: (drawn: clock / fraction bars / groups / price tags)
+   ✔ 6:15
+   ✘ 3:30  → You switched the hands.
+   ✘ 6:03  → The long hand on 3 means 15 minutes.
+   When right: 6:15.
+2. [choice] What time is it?
+   Picture: (drawn: clock / fraction bars / groups / price tags)
+   ✔ 8:50
+   ✘ 9:50  → The short hand has not reached 9 yet.
+   ✘ 8:10  → The long hand on 10 means 50 minutes.
+   When right: 8:50.
+3. [choice] What time is it?
+   Picture: (drawn: clock / fraction bars / groups / price tags)
+   ✔ 12:05
+   ✘ 1:00  → The long hand on 1 means 5 minutes, not 1 o’clock.
+   ✘ 5:00  → The long hand is the minutes, not the hours.
+   When right: 12:05.
+4. [choice] What time is it?
+   Picture: (drawn: clock / fraction bars / groups / price tags)
+   ✔ 5:40
+   ✘ 8:25  → You switched the hands.
+   ✘ 6:40  → The short hand has not reached 6 yet.
+   When right: 5:40.
+5. [build · he builds the answer] Build the time on this clock.
+   Picture: (drawn: clock / fraction bars / groups / price tags)
+   Boxes: hour | : | minutes
+   Right: 10 | : | 35
+   Trap: 7 → The 7 is where the long hand points. Count by 5s to find the minutes.
+   Trap: 11 → The short hand has not reached 11 yet.
+   When right: 10:35!
+GAME: Beat the Bell: Read the clock before the bell rings!
+   • What time? → 1:05 (not: 5:05, 1:01)
+   • What time? → 4:30 (not: 6:20, 4:06)
+   • What time? → 10:10 (not: 2:50, 10:02)
+   • What time? → 3:45 (not: 9:15, 4:45)
+   • What time? → 6:55 (not: 7:55, 11:30)
+   • What time? → 12:25 (not: 5:00, 12:05)
+   • What time? → 8:00 (not: 12:40, 8:12)
+   • What time? → 2:40 (not: 8:10, 3:40)
+
+════════════════════════════════════════
+GRADE 3 · Reading · What Is It Mostly About?  (id g3-main)
+SKILL: I can find the main idea and key details.
+Opening picture: core-c45-p-bees
+1 TODAY: Today we’re learning to find the main idea of a paragraph and the details that tell about it.
+   Why: Every true book has a big point. If you find it, you remember the whole thing, not just bits.
+   End product: This is mostly about ___. One detail is ___.
+HOW TO DO IT: 1) Who or what is it about?  2) What does almost every sentence tell about it?  3) Which sentence says the big point?
+2 LET’S START
+Warm-up. [choice] Apples, bananas and grapes are all …
+   ✔ fruit
+   ✘ red  → Bananas are not red!
+   ✘ apples  → Apples are just one of them.
+   When right: “Fruit” covers all three. That is a main idea!
+First try. [choice] What is this mostly about?
+   Picture: core-c45-p-bees
+   Text: Honeybees stay warm in winter in a clever way. They crowd into a tight ball inside the hive. They shiver their wing muscles to make heat. The bees take turns moving to the warm middle.
+   ✔ How bees stay warm in winter
+   ✘ Bees shiver  → That is one detail. What do all the sentences tell about?
+   ✘ Bees make honey  → The paragraph never talks about honey.
+   When right: Every sentence tells a way bees stay warm.
+3 WATCH ME: Watch me find the main idea (picture core-c45-p-bees)
+   Text: Honeybees stay warm in winter in a clever way. They crowd into a tight ball inside the hive. They shiver their wing muscles to make heat. The bees take turns moving to the warm middle.
+   Step 1: Who or what is it about? → Honeybees.
+   Step 2: What do the other sentences tell about them? → Ways they stay warm: a ball, shivering, taking turns.
+   Step 3: Which sentence says the big point? → The first one! It tells the main idea.
+   Result: This is mostly about how bees stay warm in winter. One detail is they shiver to make heat.
+4 TOGETHER
+1. [tap] Tap the sentence that tells the main idea.
+   Picture: core-c45-p-owls
+   Text: A barn owl hunts at night. It can hear a mouse moving under the snow. Soft feathers let it fly without a sound. Its big eyes see in the dark.
+   Hint on screen: Which sentence do all the others tell more about?
+   Right sentence(s): “A barn owl hunts at night.”
+   When right: Hearing, quiet feathers and big eyes all help it hunt at night.
+2. [tap] Now tap a detail that helps the owl hunt.
+   Text: A barn owl hunts at night. It can hear a mouse moving under the snow. Soft feathers let it fly without a sound. Its big eyes see in the dark.
+   Hint on screen: A detail is one small fact that tells more about the big point.
+   Right sentence(s): “It can hear a mouse moving under the snow.” or “Soft feathers let it fly without a sound.” or “Its big eyes see in the dark.”
+   When right: Yes. That fact shows how the owl hunts.
+5 ON YOUR OWN (climbs)
+1. [choice] What is this mostly about?
+   Picture: emperor-penguins-group
+   Text: Emperor penguins live in the coldest place on Earth. They huddle close together. Thick fat under their skin keeps heat in. Their feathers lock out the wind.
+   ✔ How penguins live in the cold
+   ✘ Penguin feathers  → That is just one detail.
+   ✘ The coldest place  → The paragraph is about the penguins, not the place.
+   When right: Huddling, fat and feathers all help them in the cold.
+2. [tap] Tap the main idea.
+   Text: Our class planted a garden. First we dug the dirt. Then we planted tomato seeds. We watered them every day.
+   Right sentence(s): “Our class planted a garden.”
+   When right: Digging, planting and watering are all part of planting the garden.
+3. [choice] Which detail best supports the main idea?
+   Picture: monarch-butterfly
+   Text: Monarch butterflies fly a very long way. Each fall they fly south to Mexico. Some fly 3,000 miles. In spring, they head north again.
+   ✔ Some fly 3,000 miles.
+   ✘ Monarchs are orange.  → That is true, but this paragraph never says it, and it is not about flying far.
+   ✘ Monarch butterflies fly a very long way.  → That is the main idea itself. Pick a detail that proves it.
+   When right: 3,000 miles shows how far they fly.
+6 SHOW WHAT YOU KNOW (pool; he needs 3 in a row, the last is the make-it one)
+1. [choice] What is this mostly about?
+   Text: Beavers are great builders. They cut down trees with their sharp teeth. They pile up sticks and mud to block a stream. They build a home with a door under the water.
+   ✔ Beavers are great builders.
+   ✘ Beavers have sharp teeth.  → That is one detail.
+   ✘ Streams have water.  → The paragraph is about beavers.
+   When right: Every detail shows how they build.
+2. [tap] Tap the main idea.
+   Text: The shul kitchen is busy before Shabbos. Men set up the urn for hot water. Boys fill bowls with pretzels. Someone wipes every table.
+   Right sentence(s): “The shul kitchen is busy before Shabbos.”
+   When right: All the jobs show how busy it is.
+3. [choice] Which detail supports the main idea?
+   Text: Camels are made for the desert. Their wide feet do not sink in the sand. Long eyelashes keep sand out of their eyes. They can go many days without water.
+   ✔ Wide feet do not sink in the sand.
+   ✘ Camels are made for the desert.  → That is the main idea. Pick a detail.
+   ✘ Horses are fast.  → The paragraph is not about horses.
+   When right: Wide feet help a camel in the desert.
+4. [build · he builds the answer] Build your answer about the beavers.
+   Text: Beavers are great builders. They cut down trees with their sharp teeth. They pile up sticks and mud to block a stream. They build a home with a door under the water.
+   Boxes: This is mostly about | One detail is
+   Right: how beavers build | they block a stream with sticks and mud
+   Trap: beavers are brown → The paragraph never says that. Use what it says.
+   Trap: streams → That is too small. What is the whole paragraph about?
+   When right: Main idea plus a detail that proves it. That is the whole skill!
+GAME: Umbrella Catch: Which big idea covers all three?
+   • hammer, saw, drill → tools (not: wood, nails)
+   • Pesach, Sukkos, Shavuos → Yomim Tovim (not: spring, food)
+   • rain, snow, wind → weather (not: winter, cold)
+   • robin, eagle, owl → birds (not: night, trees)
+   • chumash, siddur, gemara → seforim (not: shul, paper)
+   • carrot, pea, corn → vegetables (not: orange, soup)
+   • bus, car, train → ways to travel (not: wheels, roads)
+   • piano, drum, violin → instruments (not: music class, wood)
+
+════════════════════════════════════════
+GRADE 3 · Reading · Why Did It Happen?  (id g3-cause)
+SKILL: I can find cause and effect.
+Opening picture: g4-bridge-c4
+1 TODAY: Today we’re learning to find what happened and why it happened.
+   Why: Nothing just happens. When you know why things happen, you understand stories, science and your own day.
+   End product: ___ happened because ___.
+HOW TO DO IT: 1) What happened? (the effect)  2) Why did it happen? (the cause)  3) Does it make sense with “because”?
+2 LET’S START
+Warm-up. [choice] The ice cream melted because …
+   ✔ it was a hot day.
+   ✘ it was chocolate.  → Chocolate does not make it melt. What does?
+   ✘ we ate it.  → Eating it does not make it melt.
+   When right: Heat makes ice cream melt.
+First try. [choice] Why did the bridge snap?
+   Picture: g4-bridge-c4
+   Text: The boys put too much sand in the bucket. The craft-stick bridge snapped!
+   ✔ There was too much sand in the bucket.
+   ✘ The boys were in a basement.  → Where they were did not break it.
+   ✘ The bridge snapped.  → That is what happened. Why did it happen?
+   When right: Too much weight broke it.
+3 WATCH ME: Watch me find cause and effect (picture g4-bridge-c4)
+   Text: The boys built a bridge out of craft sticks. They used only a little glue at one end. When they hung the bucket of sand, that end broke first.
+   Step 1: What happened? (the effect) → One end of the bridge broke.
+   Step 2: Why? Look back for the reason. → They used only a little glue at that end.
+   Step 3: Say it with “because”. → “That end broke because it had only a little glue.” It makes sense!
+   Result: The end broke because it had only a little glue.
+4 TOGETHER
+1. [choice] What caused the puddles?
+   Text: It rained all night. In the morning, the street was full of puddles.
+   Hint on screen: Puddles are the effect. Look for what came before them.
+   ✔ It rained all night.
+   ✘ It was morning.  → Morning does not make puddles.
+   ✘ The street was full.  → That is the effect, not the cause.
+   When right: Rain made the puddles.
+2. [tap] Tap the cause of Dovi’s stomach growling.
+   Text: Dovi forgot his lunch at home. At noon his stomach growled. His friend shared half a sandwich.
+   Hint on screen: Why was he hungry? What came first?
+   Right sentence(s): “Dovi forgot his lunch at home.”
+   When right: No lunch, so he was hungry.
+5 ON YOUR OWN (climbs)
+1. [choice] What was the effect of the triangles?
+   Picture: g4-bridge-c9
+   Text: The boys added sticks in triangles. The new bridge held a full bucket of sand.
+   ✔ The bridge held a full bucket.
+   ✘ The boys added sticks.  → That is what they did, the cause.
+   ✘ They used sand.  → The sand was there both times.
+   When right: Triangles made it strong.
+2. [build] Build a cause-and-effect sentence.
+   Boxes: What happened | because | Why
+   Right: The plant died | because | nobody watered it.
+   Trap: so → Use “because” before the reason.
+   Trap: it was green. → Being green does not make a plant die.
+   When right: “The plant died because nobody watered it.”
+3. [choice] Which one is a cause and an effect?
+   Text: Shmuli left the gate open. The dog ran out. Everyone had to look for him all afternoon.
+   ✔ The dog ran out.
+   ✘ Shmuli left the gate open.  → That only starts it. Nothing caused it in the story.
+   ✘ They looked all afternoon.  → That is only an effect. It does not cause anything after.
+   When right: The open gate caused the dog to run out, and the dog running out caused the search. One thing can be both!
+6 SHOW WHAT YOU KNOW (pool; he needs 3 in a row, the last is the make-it one)
+1. [choice] Why did the branch fall?
+   Text: The wind blew hard. A big branch fell on the car.
+   ✔ The wind blew hard.
+   ✘ There was a car.  → The car did not make it fall.
+   ✘ It was big.  → Big branches do not fall by themselves.
+   When right: The wind caused it.
+2. [tap] Tap the cause of reading with no mistakes.
+   Text: Yehuda practiced his leining every night. On Shabbos he read without one mistake. His Zaidy smiled.
+   Right sentence(s): “Yehuda practiced his leining every night.”
+   When right: Practice made it perfect.
+3. [choice] What was the effect of the bakery running out?
+   Text: The bakery ran out of challah early on Friday. So Abba baked his own.
+   ✔ Abba baked challah.
+   ✘ It was Friday.  → That is when it happened, not what it caused.
+   ✘ The bakery ran out.  → That is the cause.
+   When right: “So” points to the effect.
+4. [write · he builds the answer] Write why the bridge broke. Use “because”.
+   Picture: g4-bridge-c4
+   Frame: ___ because ___.
+   Self-check: It tells what happened; It uses “because”; It gives a real reason
+   Model answer: The bridge broke because the bucket of sand was too heavy.
+GAME: Domino Run: Match the cause to its effect. Fast!
+   • You drop a glass, so … → it breaks. (not: it fills., it shines.)
+   • It snowed a lot, so … → school closed. (not: the grass grew., it got hot.)
+   • He studied hard, so … → he knew the answers. (not: he was late., he got wet.)
+   • The tire got a hole, so … → it went flat. (not: it got bigger., it turned red.)
+   • Why is the floor wet? → The cup spilled. (not: The floor is brown., It is Tuesday.)
+   • Why did the baby cry? → He was hungry. (not: He was asleep., He is little.)
+   • Why are the leaves falling? → It is fall. (not: Trees are tall., Birds sing.)
+   • Which word shows a cause? → because (not: and, the)
+
+════════════════════════════════════════
+GRADE 3 · Math · Equal Groups  (id g3-mult)
+SKILL: I can use multiplication for equal groups.
+Opening picture: core-math-ops0402-today
+1 TODAY: Today we’re learning to use multiplication to count equal groups fast.
+   Why: When things come in equal groups, like cookies on plates or chairs in rows, multiplying is a shortcut for adding again and again.
+   End product: __ groups of __ = __ × __ = __
+HOW TO DO IT: 1) How many groups are there?  2) How many are in each group?  3) Groups × in each = total.
+2 LET’S START
+Warm-up. [choice] 3 + 3 + 3 + 3 = ?
+   ✔ 12
+   ✘ 9  → Count again: there are four 3s.
+   ✘ 33  → We add the 3s, not write them next to each other.
+   When right: Four 3s make 12.
+First try. [choice] 4 plates, 3 cookies on each. How many cookies?
+   Picture: core-math-ops0402-today
+   Picture: (drawn: clock / fraction bars / groups / price tags)
+   ✔ 12
+   ✘ 7  → That is 4 + 3. But there are 3 cookies on each of the 4 plates.
+   ✘ 43  → Count the cookies.
+   When right: 4 groups of 3 is 12.
+3 WATCH ME: Watch me count equal groups
+   Step 1: How many groups? → 5 bowls.
+   Step 2: How many in each group? → 2 apples in each.
+   Step 3: Groups × in each. → 5 × 2 = 10. (Check: 2, 4, 6, 8, 10.)
+   Result: 5 groups of 2 = 5 × 2 = 10
+4 TOGETHER
+1. [choice] Which multiplication matches?
+   Picture: (drawn: clock / fraction bars / groups / price tags)
+   Hint on screen: Count the groups first. Then count how many are in one group.
+   ✔ 3 × 4
+   ✘ 3 + 4  → That adds the numbers. We need 3 groups of 4.
+   ✘ 4 × 4  → Count the groups again.
+   When right: 3 groups of 4.
+   Walk me through it: There are 3 plates. / Each plate has 4. / 3 × 4 = 12.
+2. [choice] Chairs in rows. How many chairs?
+   Picture: (drawn: clock / fraction bars / groups / price tags)
+   Hint on screen: Each row is a group. How many rows? How many in each row?
+   ✔ 15
+   ✘ 8  → That is 3 + 5. There are 3 rows of 5.
+   ✘ 35  → Count by 5s: 5, 10, 15.
+   When right: 3 rows × 5 = 15.
+   Walk me through it: 3 rows. / 5 chairs in each row. / 5, 10, 15.
+5 ON YOUR OWN (climbs)
+1. [choice] How many socks?
+   Picture: (drawn: clock / fraction bars / groups / price tags)
+   ✔ 12
+   ✘ 8  → That is 6 + 2.
+   ✘ 62  → Count the socks.
+   When right: 6 × 2 = 12.
+2. [choice] Which picture shows 4 × 3?
+   Picture: (drawn: clock / fraction bars / groups / price tags)
+   ✔ A
+   ✘ B  → B has 3 groups of 3. We need 4 groups of 3.
+   When right: 4 groups of 3.
+3. [choice] How many bottles?
+   Text: The shul has 6 tables for the kiddush. Each table gets 5 bottles of seltzer.
+   ✔ 30
+   ✘ 11  → That adds 6 + 5. Each of 6 tables gets 5.
+   ✘ 25  → That is 5 × 5. There are 6 tables.
+   When right: 6 × 5 = 30.
+   Walk me through it: Groups: 6 tables. / In each: 5 bottles. / 6 × 5 = 30.
+6 SHOW WHAT YOU KNOW (pool; he needs 3 in a row, the last is the make-it one)
+1. [choice] How many strawberries?
+   Picture: (drawn: clock / fraction bars / groups / price tags)
+   ✔ 10
+   ✘ 7  → That is 2 + 5.
+   ✘ 25  → There are 2 groups, not 5.
+   When right: 2 × 5 = 10.
+2. [choice] How many chairs?
+   Picture: (drawn: clock / fraction bars / groups / price tags)
+   ✔ 16
+   ✘ 8  → That is 4 + 4.
+   ✘ 12  → Count by 4s: 4, 8, 12, 16.
+   When right: 4 × 4 = 16.
+3. [choice] How many markers?
+   Text: Eli has 3 packs of markers. Each pack has 8 markers.
+   ✔ 24
+   ✘ 11  → That is 3 + 8.
+   ✘ 16  → That is 2 packs. He has 3.
+   When right: 3 × 8 = 24.
+4. [choice] Which shows it?
+   Text: 7 boys each bring 2 apples to the class party.
+   ✔ 7 × 2
+   ✘ 7 + 2  → Each boy brings 2. That is groups.
+   ✘ 7 × 7  → Each boy brings 2, not 7.
+   When right: 7 groups of 2.
+5. [build · he builds the answer] Build the number sentence.
+   Picture: (drawn: clock / fraction bars / groups / price tags)
+   Boxes: groups | × | in each | = | total
+   Right: 4 | × | 5 | = | 20
+   Trap: 9 → 9 is 4 + 5. We are multiplying.
+   Trap: + → Equal groups means ×.
+   When right: 4 × 5 = 20!
+GAME: Fast Groups: How many in all? Go!
+   • How many? → 6 (not: 5, 23)
+   • How many? → 5 (not: 6, 1)
+   • How many? → 9 (not: 6, 33)
+   • 4 × 2 = ? → 8 (not: 6, 42)
+   • 5 × 3 = ? → 15 (not: 8, 53)
+   • 3 rows of 6 chairs? → 18 (not: 9, 36)
+   • 2 groups of 10? → 20 (not: 12, 210)
+   • 6 × 2 = ? → 12 (not: 8, 62)
+
+════════════════════════════════════════
+GRADE 4 · Reading · Trait Detective  (id g4-trait)
+SKILL: I can tell what a person is like, and prove it.
+Opening picture: g7-lit-new-boy-seat
+1 TODAY: Today we’re learning to tell what a person in a story is like, and prove it with what he does.
+   Why: Authors almost never say “he was kind.” They show it. A good reader catches the clue and can prove it.
+   End product: He is ______ because ______.
+HOW TO DO IT: 1) What did he do or say?  2) What kind of person does that?  3) Which words prove it?
+2 LET’S START
+Warm-up. [choice] Which word tells what a person is like all the time, not just for a minute?
+   ✔ honest
+   ✘ hungry  → Hungry is a feeling. It goes away after lunch.
+   ✘ tired  → Tired is a feeling. It goes away after a nap.
+   When right: A trait stays. A feeling passes.
+First try. [choice] What is Gavriel like?
+   Picture: g7-lit-new-boy-seat
+   Text: The new boy stood in the lunchroom holding his tray. Every seat was taken. Gavriel slid over and patted the bench next to him.
+   ✔ kind
+   ✘ hungry  → Maybe, but what did he do?
+   ✘ quiet  → The story never shows him being quiet.
+   When right: He made room for someone who had nowhere to sit.
+3 WATCH ME: Watch me prove what Gavriel is like (picture g7-lit-new-boy-seat)
+   Text: The new boy stood in the lunchroom holding his tray. Every seat was taken. Gavriel slid over and patted the bench next to him.
+   Step 1: What did he do? → He slid over and patted the bench.
+   Step 2: What kind of person does that? → Someone who notices a boy alone and helps. Kind.
+   Step 3: Which words prove it? → “slid over and patted the bench next to him.”
+   Result: He is kind because he slid over to make room for the new boy.
+4 TOGETHER
+1. [tap] Tap what Moshe did that shows what he is like.
+   Picture: g7-lit-bus-wallet
+   Text: Moshe saw a wallet on the bus seat. He looked inside and saw a name. He got off at the next stop and walked it to the man’s house.
+   Hint on screen: Look for an action, something he chose to do.
+   Right sentence(s): “He got off at the next stop and walked it to the man’s house.”
+   When right: He went out of his way to return it.
+2. [choice] So Moshe is …
+   Text: Moshe saw a wallet on the bus seat. He looked inside and saw a name. He got off at the next stop and walked it to the man’s house.
+   Hint on screen: What kind of person brings back what is not his?
+   ✔ honest
+   ✘ lucky  → Finding it was luck. Bringing it back was a choice.
+   ✘ tired  → Nothing in the story shows that.
+   When right: He gave back what was not his.
+5 ON YOUR OWN (climbs)
+1. [choice] What is Abba like?
+   Picture: core-c45-p-snow
+   Text: At 5 in the morning, Abba was already outside shoveling. He cleared the whole walk before anyone woke up, so Zaidy would not slip on his way to shul.
+   ✔ caring
+   ✘ cold  → That is a feeling, and it is about the weather.
+   ✘ strong  → Maybe. But why did he do it? Think about Zaidy.
+   When right: He woke up early so Zaidy would be safe.
+2. [tap] Tap the words that prove Yossi is honest.
+   Text: Yossi broke the vase while playing ball. Nobody saw. He wrote a note, put it on the kitchen table, and waited for Ima.
+   Right sentence(s): “He wrote a note, put it on the kitchen table, and waited for Ima.”
+   When right: Nobody saw, and he still told.
+3. [choice] Which is true?
+   Text: Yehoshua waited his turn at the water fountain for a long time without a word. Zalman pushed to the front and said, “Hurry up!”
+   ✔ Yehoshua is patient. Zalman is not.
+   ✘ Both boys are patient.  → Did Zalman wait? What did he say?
+   ✘ Zalman is patient because he was fast.  → Fast is not patient. He pushed.
+   When right: One waited, one pushed.
+6 SHOW WHAT YOU KNOW (pool; he needs 3 in a row, the last is the make-it one)
+1. [choice] What is Shimmy like?
+   Text: Shimmy saw a first grader crying by the gate. He knelt down, tied the boy’s shoe, and walked him to his class.
+   ✔ kind
+   ✘ sad  → The first grader was sad, not Shimmy.
+   ✘ late  → The story does not say that.
+   When right: He stopped to help a little boy.
+2. [choice] What is Avi like?
+   Text: Every morning before school, Avi checks his bag twice: seforim, lunch, pencil case. He has never forgotten anything.
+   ✔ careful
+   ✘ nervous  → Nothing shows he is worried.
+   ✘ slow  → Checking twice is careful, not slow.
+   When right: He checks twice, every day.
+3. [choice] What is Dovid like?
+   Text: Dovid lost the spelling bee in the first round. He clapped for the winner and said, “Next year I’ll study more.”
+   ✔ a good sport
+   ✘ angry  → Did he act angry?
+   ✘ smart  → We don’t know. He lost in round one.
+   When right: He clapped for the winner.
+4. [build · he builds the answer] Build your answer about Eli.
+   Picture: g7-lit-polio-line
+   Text: The line for the polio shot was long. Eli was scared of needles. When his little brother started to cry, Eli held his hand and said, “Watch me go first.”
+   Boxes: He is | because
+   Right: brave | he went first so his brother would not be scared
+   Trap: scared → He was scared, but that is a feeling. What did he do?
+   Trap: there was a long line → That is not something Eli did.
+   When right: A trait, plus the action that proves it.
+GAME: Detective Board: Read the clue. Name the trait.
+   • He gave half his sandwich to a boy with no lunch. → generous (not: hungry, fast)
+   • He told the rebbe he copied, even though no one saw. → honest (not: tired, lucky)
+   • He tried the puzzle 10 times until he solved it. → determined (not: bored, sleepy)
+   • He waited quietly while his little brother tied his shoes. → patient (not: cold, late)
+   • He jumped into the cold lake to save a puppy. → brave (not: wet, tall)
+   • He laughed at the boy who fell. → unkind (not: funny, happy)
+   • He never misses a day of davening with Zaidy. → loyal (not: early, busy)
+   • Which is a trait? → responsible (not: hungry, sleepy)
+
+════════════════════════════════════════
+GRADE 4 · Reading · The Hidden Main Idea  (id g4-mainhidden)
+SKILL: I can find a main idea that is not written out.
+Opening picture: erie-canal-calm-water
+1 TODAY: Today we’re learning to find the main idea when the author does not say it.
+   Why: In many paragraphs no sentence says the big point. You have to put the details together and say it yourself.
+   End product: The main idea is ___. The details show it: ___.
+HOW TO DO IT: 1) What is it about? (the topic)  2) What do the details say about it?  3) Can I say that in one sentence that covers every detail?
+2 LET’S START
+Warm-up. [choice] Topic: Shabbos. Which is a main idea about it?
+   ✔ Shabbos is a day of rest.
+   ✘ Shabbos  → That is only the topic, one word. A main idea is a sentence.
+   ✘ We eat fish.  → That is one detail.
+   When right: A main idea says something about the topic.
+First try. [choice] What is the main idea?
+   Picture: erie-canal-calm-water
+   Text: Before the Erie Canal, moving a ton of flour across New York took 3 weeks. On the canal it took 8 days. The cost dropped from $100 to $10.
+   ✔ The canal made moving goods faster and cheaper.
+   ✘ It took 3 weeks.  → That is one detail.
+   ✘ The Erie Canal  → That is the topic. What does it say about the canal?
+   When right: Faster and cheaper covers every detail.
+3 WATCH ME: Watch me find a hidden main idea (picture erie-canal-calm-water)
+   Text: Before the Erie Canal, moving a ton of flour across New York took 3 weeks. On the canal it took 8 days. The cost dropped from $100 to $10.
+   Step 1: What is it about? → The Erie Canal.
+   Step 2: What do the details say? → 3 weeks became 8 days. $100 became $10.
+   Step 3: One sentence that covers every detail: → The canal made moving goods faster and cheaper. (Faster covers the days. Cheaper covers the money.)
+   Result: The main idea is the canal made moving goods faster and cheaper.
+4 TOGETHER
+1. [choice] Which main idea covers every detail?
+   Picture: emperor-penguins-group
+   Text: Emperor penguins stand in a huddle all winter. The ones on the outside slowly move in. The ones in the middle move out. That way no penguin freezes.
+   Hint on screen: Too small: covers one detail. Too big: talks about things the paragraph never says.
+   ✔ Penguins take turns to keep everyone warm.
+   ✘ Penguins stand in a huddle.  → Too small. It skips the moving in and out.
+   ✘ Animals live in cold places.  → Too big. The paragraph is only about penguins.
+   When right: Taking turns covers the huddle and the moving.
+2. [choice] Which main idea fits?
+   Text: Long ago a sofer used a feather quill. He made his own ink. He wrote on parchment from a kosher animal. One Sefer Torah took him about a year.
+   Hint on screen: What do all four details show about writing a Sefer Torah?
+   ✔ Writing a Sefer Torah takes great care and work.
+   ✘ A sofer used a quill.  → Too small.
+   ✘ Books are important.  → Too big, and it is about more than this paragraph.
+   When right: Quill, ink, parchment and a year all show care and work.
+5 ON YOUR OWN (climbs)
+1. [choice] What is the main idea?
+   Picture: monarch-butterfly
+   Text: A monarch butterfly weighs less than a paper clip. Yet each fall it flies up to 3,000 miles. It finds the same forest in Mexico that it has never seen.
+   ✔ A tiny monarch makes an amazing trip.
+   ✘ Monarchs are light.  → Too small.
+   ✘ Mexico has forests.  → That is not what the paragraph is about.
+   When right: Tiny + amazing trip covers it all.
+2. [choice] What is the main idea?
+   Picture: core-c45-p-hunters
+   Text: Hurricane hunters fly right into the storm. Their plane shakes in winds of 150 miles an hour. They drop tools that measure the wind. Their numbers warn whole towns to leave in time.
+   ✔ Hurricane hunters do dangerous work to keep people safe.
+   ✘ The plane shakes.  → Too small.
+   ✘ Weather can be bad.  → Too big.
+   When right: Dangerous (shaking, 150 mph) + safe (warn towns).
+3. [choice] What is the main idea?
+   Text: The B&O train “Tom Thumb” raced a horse in 1830. The train broke down and the horse won. But soon trains were pulling cars faster than any horse could.
+   ✔ Trains lost one race but soon beat horses.
+   ✘ The horse won.  → Too small. Read to the end.
+   ✘ Horses are fast.  → The paragraph is about trains winning in the end.
+   When right: It covers the race and what came after.
+6 SHOW WHAT YOU KNOW (pool; he needs 3 in a row, the last is the make-it one)
+1. [choice] What is the main idea?
+   Text: Camels can drink 30 gallons of water at once. They store fat in their humps for food. Their thick fur keeps out the hot sun.
+   ✔ Camels are built to live in the desert.
+   ✘ Camels drink a lot.  → Too small.
+   ✘ Deserts are hot.  → The paragraph is about camels.
+   When right: Water, fat and fur all help in the desert.
+2. [choice] What is the main idea?
+   Text: Zaidy opened the old clock. Inside were 40 tiny gears. Each one turned the next. If one tooth broke, the whole clock stopped.
+   ✔ Every part of a clock depends on the others.
+   ✘ The clock had 40 gears.  → Too small.
+   ✘ Zaidy likes clocks.  → The paragraph never says that.
+   When right: Each gear turns the next. One break stops it all.
+3. [choice] What is the main idea?
+   Text: At the chesed sale, boys sold blankets they knitted. Others sold cookies. A third grade sold drawings. By the end they had $900 for families in need.
+   ✔ Everyone helped raise money for families in need.
+   ✘ Boys knitted blankets.  → Too small.
+   ✘ Cookies are good.  → That is not the point.
+   When right: Blankets, cookies and drawings all raised money.
+4. [write · he builds the answer] Write the main idea in your own sentence. Then give one detail.
+   Picture: erie-canal-calm-water
+   Text: Before the canal, towns along the route were tiny. After it opened, stores, mills and docks sprang up. Buffalo grew from 2,000 people to 18,000.
+   Frame: The main idea is ___. One detail is ___.
+   Self-check: It names the canal or the towns; It tells they grew; It gives a detail from the text
+   Model answer: The canal made the towns grow. Buffalo grew from 2,000 people to 18,000.
+GAME: Headline Desk: You are the editor. Pick the best headline.
+   • Bees huddle, shiver and take turns in the middle. → How Bees Beat the Cold (not: Bees Shiver, Insects)
+   • Boys knit, bake and draw to raise money. → Students Raise Money to Help (not: Boys Knit, Cookies Sold)
+   • The storm closed schools, roads and stores. → Storm Shuts Down the Town (not: Roads Closed, Weather)
+   • A boy practiced daily and won the chess cup. → Practice Wins the Cup (not: Chess Is Fun, Boy Plays)
+   • Owls hear, see and fly silently at night. → Owls: Built to Hunt at Night (not: Owls Hear, Birds)
+   • Trains got faster, cheaper and safer every year. → Trains Keep Getting Better (not: Trains Got Faster, Travel)
+   • Which is too small for a headline? → Bees Shiver (not: How Bees Beat the Cold, Bees Survive Winter)
+   • Which is too big? → Animals (not: Penguins Take Turns, How Penguins Stay Warm)
+
+════════════════════════════════════════
+GRADE 4 · Language · Like a Lion: Similes and Metaphors  (id g4-simile)
+SKILL: I can explain what a simile or metaphor means.
+Opening picture: core-c45-b5-cover
+1 TODAY: Today we’re learning to find a simile or metaphor and explain what it really means.
+   Why: Writers compare two things to make you feel it. “The wind howled like a wolf” makes the storm come alive. You need to know what they really mean.
+   End product: It compares ___ to ___. It means ___.
+HOW TO DO IT: 1) Which two things are compared?  2) How are they alike?  3) So what does the writer really mean?
+2 LET’S START
+Warm-up. [choice] How are a lion and a brave boy alike?
+   ✔ Both are not scared.
+   ✘ Both have fur.  → Boys don’t have fur! Think about how a lion acts.
+   ✘ Both roar.  → Think about what a lion is known for.
+   When right: Lions are known for being bold.
+First try. [choice] What does it mean?
+   Picture: core-c45-b5-cover
+   Text: The wind howled like a wolf around the lighthouse.
+   ✔ The wind was loud and scary.
+   ✘ A wolf was outside.  → There was no wolf. It is a comparison.
+   ✘ The wind was quiet.  → Does a howling wolf sound quiet?
+   When right: A howl is loud and scary. So was the wind.
+3 WATCH ME: Watch me explain a comparison (picture core-c45-b5-cover)
+   Text: The waves were giant hands slapping the lighthouse.
+   Step 1: Which two things are compared? → Waves and giant hands.
+   Step 2: How are they alike? → Both hit hard. Both are big.
+   Step 3: What does the writer really mean? → The waves were huge and hit the lighthouse hard. No “like” or “as”, so it is a metaphor.
+   Result: It compares waves to giant hands. It means the waves hit hard.
+4 TOGETHER
+1. [choice] Which two things are compared?
+   Text: After the long hike, Avi was as hungry as a bear.
+   Hint on screen: Look for the word “as”. What is on each side?
+   ✔ Avi and a bear
+   ✘ the hike and a bear  → What was hungry?
+   ✘ Avi and the hike  → A hike is not compared to anything.
+   When right: Avi is compared to a bear.
+2. [choice] What does it really mean?
+   Text: After the long hike, Avi was as hungry as a bear.
+   Hint on screen: What is a bear known for when it is hungry?
+   ✔ Avi was very hungry.
+   ✘ Avi looked like a bear.  → It does not say he looked like one.
+   ✘ Avi saw a bear.  → There was no bear on the hike.
+   When right: Bears eat a LOT. Avi was very hungry.
+5 ON YOUR OWN (climbs)
+1. [choice] What does it mean?
+   Text: The classroom was a zoo before the rebbe came in.
+   ✔ The class was wild and noisy.
+   ✘ There were animals in class.  → It is a comparison, not real animals.
+   ✘ The class went on a trip.  → Nobody went anywhere.
+   When right: A zoo is loud and wild.
+2. [tap] Tap the metaphor.
+   Text: The snow fell for hours. It was a white blanket over the whole town. The boys ran out to play.
+   Right sentence(s): “It was a white blanket over the whole town.”
+   When right: Snow is called a blanket. No “like” or “as”.
+3. [choice] What does the simile show?
+   Picture: core-c45-p-hunters
+   Text: The plane bounced like a ping-pong ball in the storm.
+   ✔ The plane was tossed around fast and hard.
+   ✘ The plane was white and round.  → It is about how it moved, not how it looked.
+   ✘ They played ping-pong.  → No one played.
+   When right: A ping-pong ball bounces fast. So did the plane.
+6 SHOW WHAT YOU KNOW (pool; he needs 3 in a row, the last is the make-it one)
+1. [choice] What does it mean?
+   Text: Zaidy’s hands were as rough as sandpaper.
+   ✔ His hands were very rough.
+   ✘ He was holding sandpaper.  → It is a comparison.
+   ✘ His hands were soft.  → Sandpaper is not soft!
+   When right: Sandpaper is rough.
+2. [choice] What does it mean?
+   Text: Dovi was a rocket off the starting line.
+   ✔ Dovi started very fast.
+   ✘ Dovi built a rocket.  → No real rocket.
+   ✘ Dovi was loud.  → Think about what a rocket is known for.
+   When right: Rockets are super fast.
+3. [choice] Is this a simile or a metaphor?
+   Text: The library was as quiet as a mouse.
+   ✔ A simile. It uses “as”.
+   ✘ A metaphor. It uses “as”.  → A metaphor does not use like or as.
+   ✘ Not a comparison.  → It compares the library to a mouse.
+   When right: Like or as = simile.
+4. [write · he builds the answer] Write your own simile about the storm. Use “like” or “as”.
+   Picture: core-c45-b5-cover
+   Frame: The ___ was like ___.
+   Self-check: It tells about the storm; It uses “like” or “as”; It ends with a period
+   Model answer: The thunder was like a drum the size of a house.
+GAME: Comparison Catch: What does it really mean?
+   • He was as busy as a bee. → very busy (not: he can fly, he likes honey)
+   • The baby’s cheeks were roses. → pink and soft (not: smelled nice, had thorns)
+   • The test was a breeze. → very easy (not: windy, cold)
+   • He ran like the wind. → very fast (not: he was cold, he was loud)
+   • Her voice was music. → lovely to hear (not: very loud, a song)
+   • As cold as ice. → very cold (not: very wet, clear)
+   • Which is a simile? → as tall as a tree (not: He is a tree, The tree is tall)
+   • Which is a metaphor? → The night was a blanket (not: dark like night, very dark)
+
+════════════════════════════════════════
+GRADE 4 · Math · Same Amount, Different Pieces  (id g4-frac)
+SKILL: I can find equivalent fractions.
+Opening picture: core-math-frac0403-today
+1 TODAY: Today we’re learning to find fractions that are the same amount, even with different numbers.
+   Why: 1/2 of a pizza and 2/4 of a pizza fill you up the same. When you see why, fractions stop being scary.
+   End product: __/__ = __/__ because ___.
+HOW TO DO IT: 1) How much is shaded? Look at the picture.  2) If I cut each piece into more pieces, what happens to the top and bottom?  3) Multiply top and bottom by the same number.
+2 LET’S START
+Warm-up. [choice] What fraction is blue?
+   Picture: (drawn: clock / fraction bars / groups / price tags)
+   ✔ 1/2
+   ✘ 2/1  → The bottom tells how many pieces in all.
+   ✘ 1/3  → Count the pieces: there are 2.
+   When right: 1 of 2 pieces.
+First try. [choice] Who got more pizza: 1/2 or 2/4?
+   Picture: core-math-frac0403-today
+   Picture: (drawn: clock / fraction bars / groups / price tags)
+   ✔ The same!
+   ✘ 2/4. 2 and 4 are bigger numbers.  → Look at the blue. Is it longer?
+   ✘ 1/2. It has fewer pieces.  → Look at the blue. Same length?
+   When right: The blue is the same length.
+3 WATCH ME: Watch me make an equal fraction
+   Step 1: How much is shaded? → 2/3: 2 of 3 pieces.
+   Step 2: Cut every piece in 2. → Now there are 6 pieces, and 4 are shaded. The blue did not change!
+   Step 3: Multiply top and bottom by the same number. → 2 × 2 = 4. 3 × 2 = 6. So 2/3 = 4/6.
+   Result: 2/3 = 4/6 because I cut every piece in 2.
+4 TOGETHER
+1. [choice] 1/3 = ?/6
+   Picture: (drawn: clock / fraction bars / groups / price tags)
+   Hint on screen: 3 became 6. What did we multiply by? Do the same to the top.
+   ✔ 2/6
+   ✘ 1/6  → Each third was cut in 2. So 1 piece becomes 2 pieces.
+   ✘ 3/6  → 3/6 is a half. Is 1/3 a half?
+   When right: × 2 on top and bottom.
+   Walk me through it: 3 → 6 is × 2. / 1 × 2 = 2. / 1/3 = 2/6.
+2. [choice] Which equals 3/4?
+   Hint on screen: Try × 2 on top and bottom.
+   ✔ 6/8
+   ✘ 3/8  → The bottom changed but the top did not.
+   ✘ 4/5  → Adding 1 to each does not keep it equal.
+   When right: 3 × 2 = 6, 4 × 2 = 8.
+   Walk me through it: 3/4. Multiply top by 2: 6. / Multiply bottom by 2: 8. / 6/8.
+5 ON YOUR OWN (climbs)
+1. [choice] 1/2 = ?/8
+   Picture: (drawn: clock / fraction bars / groups / price tags)
+   ✔ 4/8
+   ✘ 2/8  → 2/8 is a quarter.
+   ✘ 1/8  → The bottom changed. Change the top too.
+   When right: × 4: 1/2 = 4/8.
+2. [choice] Which is NOT equal to 1/2?
+   ✔ 3/5
+   ✘ 5/10  → 5 is half of 10. Equal!
+   ✘ 4/8  → 4 is half of 8. Equal!
+   When right: 3 is not half of 5.
+3. [choice] Who ate more?
+   Picture: core-math-frac0405-today
+   Text: Yaakov ate 2/3 of a kugel. Zevi ate 6/9 of the same size kugel.
+   ✔ They ate the same.
+   ✘ Zevi. 6 is more than 2.  → His pieces were smaller. Check: 2/3 × 3/3 = ?
+   ✘ Yaakov. Thirds are bigger.  → Bigger pieces, but fewer. Multiply: 2/3 = 6/9.
+   When right: 2 × 3 = 6, 3 × 3 = 9.
+   Walk me through it: 3 → 9 is × 3. / 2 × 3 = 6. / 2/3 = 6/9. Same!
+6 SHOW WHAT YOU KNOW (pool; he needs 3 in a row, the last is the make-it one)
+1. [choice] 2/5 = ?/10
+   ✔ 4/10
+   ✘ 2/10  → Multiply the top too.
+   ✘ 7/10  → Adding 5 does not keep it equal.
+   When right: × 2.
+2. [choice] 3/4 = ?/12
+   Picture: (drawn: clock / fraction bars / groups / price tags)
+   ✔ 9/12
+   ✘ 3/12  → Multiply the top too.
+   ✘ 6/12  → 6/12 is a half.
+   When right: × 3.
+3. [choice] Which pair is equal?
+   ✔ 2/3 and 8/12
+   ✘ 2/3 and 3/4  → Different! 3/4 is bigger.
+   ✘ 1/4 and 2/4  → 2/4 is double.
+   When right: 2 × 4 = 8, 3 × 4 = 12.
+4. [build · he builds the answer] Build the proof.
+   Picture: (drawn: clock / fraction bars / groups / price tags)
+   Boxes: fraction | = | fraction | because
+   Right: 1/4 | = | 2/8 | × 2 top and bottom
+   Trap: + 1 top and bottom → Adding does not keep it equal. What did we multiply by?
+   Trap: 2/4 → Look at the bar: it has 8 pieces.
+   When right: You proved it!
+GAME: Fraction Match: Find the equal fraction!
+   • 1/2 = ? → 3/6 (not: 1/3, 2/3)
+   • 1/3 = ? → 2/6 (not: 3/3, 1/6)
+   • 2/4 = ? → 1/2 (not: 2/8, 4/4)
+   • 3/5 = ? → 6/10 (not: 3/10, 5/3)
+   • 1/4 = ? → 3/12 (not: 1/8, 4/1)
+   • Same as … → 1/2 (not: 2/8, 4/2)
+   • 4/8 = ? → 1/2 (not: 1/4, 4/4)
+   • 5/10 = ? → 1/2 (not: 1/5, 5/5)
+
+════════════════════════════════════════
+GRADE 5 · Reading · What Is the Story Teaching?  (id g5-theme)
+SKILL: I can find the theme of a story.
+Opening picture: g4-bridge-c5b
+1 TODAY: Today we’re learning to find the theme: the lesson a story teaches about life.
+   Why: The best stories teach you something true for your own life. The theme is that lesson. It is never written out; you find it.
+   End product: The story teaches that ___. I know because ___.
+HOW TO DO IT: 1) What problem did the main character have?  2) How did he change, or what did he learn?  3) Say the lesson so it is true for anyone, not just him.
+2 LET’S START
+Warm-up. [choice] Which is a lesson for life, not just a fact from a story?
+   ✔ Hard work pays off.
+   ✘ Binyamin built a bridge.  → That is what happened in the story. A lesson is true for anyone.
+   ✘ The bridge broke.  → That is a fact.
+   When right: A theme is true for everyone.
+First try. [choice] What is the story teaching?
+   Picture: g4-bridge-c5b
+   Text: Binyamin’s bridge snapped. He wanted to quit. Zaidy said, “Every broken bridge teaches you where to make it stronger.” Binyamin looked at the break, added triangles, and built it again. It held twice the weight.
+   ✔ Mistakes can teach us how to do better.
+   ✘ Bridges need triangles.  → That is a fact about bridges. What is the lesson for life?
+   ✘ Never build bridges.  → He built again, and it worked!
+   When right: He learned from the break.
+3 WATCH ME: Watch me find a theme (picture g4-bridge-c5b)
+   Text: Binyamin’s bridge snapped. He wanted to quit. Zaidy said, “Every broken bridge teaches you where to make it stronger.” Binyamin looked at the break, added triangles, and built it again. It held twice the weight.
+   Step 1: What problem did he have? → His bridge broke, and he wanted to quit.
+   Step 2: How did he change? → He studied the break and built it better.
+   Step 3: Say the lesson for anyone: → Not “Binyamin fixed a bridge.” Instead: “A mistake can teach you how to do better.”
+   Result: The story teaches that mistakes can teach us how to do better. I know because Binyamin studied the break and built a stronger bridge.
+4 TOGETHER
+1. [choice] What problem did Naftali have?
+   Picture: g3-clock-c6
+   Text: Naftali yelled at Chaim for losing the plan. Avi walked out. The club stopped meeting. A week later Naftali found the plan in his own coat. He went to Chaim’s house and said, “I was wrong. I’m sorry.” The club met again that night.
+   Hint on screen: What went wrong because of what Naftali did?
+   ✔ He blamed his friend, and the club fell apart.
+   ✘ He lost his coat.  → His coat was never lost.
+   ✘ It was raining.  → The weather was not the problem.
+   When right: Blaming broke the club.
+2. [choice] So what is the theme?
+   Text: Naftali yelled at Chaim for losing the plan. Avi walked out. The club stopped meeting. A week later Naftali found the plan in his own coat. He went to Chaim’s house and said, “I was wrong. I’m sorry.” The club met again that night.
+   Hint on screen: What did saying sorry do? Say it for anyone.
+   ✔ Saying “I was wrong” can fix a friendship.
+   ✘ Always check your coat.  → That is a tip, not a big lesson.
+   ✘ Clubs are fun.  → Too general. What did the story show?
+   When right: His apology brought the club back.
+5 ON YOUR OWN (climbs)
+1. [choice] What is the theme?
+   Text: Pinny was the slowest runner in class. Every morning he ran one more lap. By spring he finished third in the race.
+   ✔ Steady practice helps you improve.
+   ✘ Running is good exercise.  → True, but is that what the story shows?
+   ✘ Pinny came in third.  → That is a fact from the story.
+   When right: One more lap each day.
+2. [choice] What is the theme?
+   Text: Yanky bragged that he would win the chess game easily. He did not study. Sruly, who practiced quietly, beat him in ten moves.
+   ✔ Being too sure of yourself can make you fail.
+   ✘ Chess is hard.  → Not the lesson.
+   ✘ Sruly is good at chess.  → A fact, not a lesson.
+   When right: Bragging without work led to losing.
+3. [choice] Which detail best shows the theme “Doing the right thing helps others”?
+   Text: Meir found $20 on the floor of the store. He wanted a new ball. He thought of the person who lost it, and gave the money to the owner. The next day a woman came looking for it, and she cried with thanks.
+   ✔ The woman cried with thanks.
+   ✘ Meir wanted a new ball.  → That shows his struggle, not how it helped.
+   ✘ It was $20.  → The amount is not the point.
+   When right: It shows how his honesty helped someone.
+6 SHOW WHAT YOU KNOW (pool; he needs 3 in a row, the last is the make-it one)
+1. [choice] What is the theme?
+   Text: Eli was scared to read the haftorah. He practiced in front of his little brother, then his parents, then his rebbe. On Shabbos his voice shook a little, but he read every word.
+   ✔ Being brave means doing it even when you are scared.
+   ✘ Haftorah is long.  → Not the lesson.
+   ✘ Little brothers are helpful.  → Not the main lesson.
+   When right: He was scared and did it anyway.
+2. [choice] What is the theme?
+   Text: The two brothers fought over who would get the big room. While they argued, their cousin moved in and got it. They laughed and agreed to share next time.
+   ✔ Fighting can make everyone lose.
+   ✘ Big rooms are nice.  → A fact, not a lesson.
+   ✘ Cousins visit.  → Not the lesson.
+   When right: Their fight cost them both.
+3. [choice] Which is the theme?
+   Text: Mendy always finished his work first and laughed at slow boys. One day he rushed a test and got half wrong. Shloimy, who was slow and careful, got them all right.
+   ✔ Fast is not always best; care matters.
+   ✘ Tests are hard.  → Not the lesson.
+   ✘ Shloimy is slow.  → A fact.
+   When right: Rushing cost Mendy.
+4. [write · he builds the answer] Write the theme of Binyamin’s bridge story and one reason you know.
+   Picture: g4-bridge-c5b
+   Frame: The story teaches that ___. I know because ___.
+   Self-check: It says a lesson for anyone; It uses “because”; It names what happened
+   Model answer: The story teaches that mistakes can help us do better. I know because Binyamin studied the break and built a stronger bridge.
+GAME: Lesson Hunter: Each mini-story has a lesson. Find it!
+   • The ant saved food all summer. The grasshopper played. In winter, only the ant had food. → Plan ahead. (not: Ants are small., Summer is fun.)
+   • He shared his last cookie. The next day his friend shared his lunch. → Kindness comes back to you. (not: Cookies are good., Share lunch.)
+   • He told one lie, then needed three more to cover it. → Lies grow and grow. (not: Talk less., Three is a lot.)
+   • He kept trying the hard puzzle and finally solved it. → Don’t give up. (not: Puzzles are hard., He likes puzzles.)
+   • They each pulled the cart alone and failed. Together it moved. → Working together is stronger. (not: Carts are heavy., Pull harder.)
+   • He judged the new boy by his old coat, then learned he was the best learner. → Don’t judge by looks. (not: Coats get old., Learning is good.)
+   • Which is a theme? → Honesty builds trust. (not: Eli found a wallet., The wallet was brown.)
+   • Which is not a theme? → The boys went to camp. (not: Friends help each other., Patience pays off.)
+
+════════════════════════════════════════
+GRADE 5 · Reading · Prove It With the Exact Words  (id g5-quote)
+SKILL: I can quote the text exactly to prove an answer.
+Opening picture: core-c45-p-tomthumb
+1 TODAY: Today we’re learning to prove an answer by quoting the exact words from the text.
+   Why: “I think so” is not proof. When you copy the author’s exact words in quotation marks, no one can argue with you.
+   End product: The text says, “___” This shows ___.
+HOW TO DO IT: 1) What exactly am I trying to prove?  2) Where in the text is the proof? Find the exact sentence.  3) Copy it word for word, inside “quotation marks”.
+2 LET’S START
+Warm-up. [choice] Which one is a quote?
+   ✔ The text says, “The horse pulled ahead.”
+   ✘ The text says the horse kind of won.  → Those are your words. A quote uses the author’s exact words in “ ”.
+   ✘ I think the horse won.  → That is your idea, not the author’s words.
+   When right: Exact words, in quotation marks.
+First try. [tap] Why did Tom Thumb lose? Tap the sentence that proves it.
+   Picture: core-c45-p-tomthumb
+   Text: In 1830, a little steam engine named Tom Thumb raced a horse. At first the engine pulled ahead, and the passengers cheered. Then a belt slipped off, and the engine slowed to a crawl. The horse trotted past and won the race.
+   Right sentence(s): “Then a belt slipped off, and the engine slowed to a crawl.”
+   When right: “A belt slipped off” is the reason.
+3 WATCH ME: Watch me prove it with a quote (picture core-c45-p-tomthumb)
+   Text: In 1830, a little steam engine named Tom Thumb raced a horse. At first the engine pulled ahead, and the passengers cheered. Then a belt slipped off, and the engine slowed to a crawl. The horse trotted past and won the race.
+   Step 1: What am I proving? → That the engine was faster than the horse, at first.
+   Step 2: Where is the proof? → Sentence 2: “At first the engine pulled ahead.”
+   Step 3: Copy it exactly, in quotation marks, then explain. → Not “it was going better”. Exact words: “At first the engine pulled ahead.”
+   Result: The text says, “At first the engine pulled ahead.” This shows the engine was faster until it broke.
+4 TOGETHER
+1. [tap] Prove that bees are hard workers. Tap the best quote.
+   Text: A honeybee visits about 100 flowers on one trip. It carries pollen home in tiny “baskets” on its back legs. A whole hive can make 50 pounds of honey in a summer.
+   Hint on screen: Which sentence shows a lot of work?
+   Right sentence(s): “A honeybee visits about 100 flowers on one trip.” or “A whole hive can make 50 pounds of honey in a summer.”
+   When right: Big numbers prove hard work.
+2. [choice] Which is a correct quote?
+   Text: The text says: “The ranger found the red cap on a rock above the stream.”
+   Hint on screen: Same words, same order, inside “ ”.
+   ✔ “The ranger found the red cap on a rock above the stream.”
+   ✘ “The ranger found a cap by the water.”  → Those are not the exact words.
+   ✘ The ranger found the red cap on a rock above the stream.  → The words are right, but where are the quotation marks?
+   When right: Exact words and quotation marks.
+5 ON YOUR OWN (climbs)
+1. [choice] Which quote best proves that owls have amazing hearing?
+   Picture: core-c45-p-owls
+   Text: A barn owl’s face is shaped like a dish. The dish catches sound and sends it to the owl’s ears. An owl can hear a mouse’s heartbeat under a foot of snow.
+   ✔ “An owl can hear a mouse’s heartbeat under a foot of snow.”
+   ✘ “A barn owl’s face is shaped like a dish.”  → That tells the shape, not how well it hears.
+   ✘ “Owls hear well.”  → The text never says those exact words.
+   When right: A heartbeat under snow: that is amazing!
+2. [tap] Prove Dovid is generous. Tap the quote.
+   Text: Avrumi forgot to pack his poncho. When the rain came, he shivered under a tree. Dovid quietly handed him his own jacket and said, “I’m warm enough.”
+   Right sentence(s): “Dovid quietly handed him his own jacket and said, “I’m warm enough.””
+   When right: He gave away his own jacket.
+3. [choice] A boy wrote: The text says, “The lighthouse was weak.” What is wrong?
+   Text: The lighthouse stood on iron legs screwed into the mud of the bay. Ice could crush it in a hard winter. Still, its light shone for over 100 years.
+   ✔ Those are not the author’s words.
+   ✘ Nothing. It is a great quote.  → Look back. Does the text say “weak”?
+   ✘ He forgot the period.  → The real problem is bigger. Are those the exact words?
+   When right: A quote must be the author’s exact words.
+6 SHOW WHAT YOU KNOW (pool; he needs 3 in a row, the last is the make-it one)
+1. [tap] Prove that building the canal was hard work. Tap the best quote.
+   Text: The Erie Canal was dug mostly by hand. Workers used shovels, axes and horses. It took 8 years to dig 363 miles.
+   Right sentence(s): “It took 8 years to dig 363 miles.” or “The Erie Canal was dug mostly by hand.”
+   When right: By hand, or 8 years for 363 miles: real proof.
+2. [choice] Which quote proves the penguins share the warm spot?
+   Text: Emperor penguins huddle together all winter. The birds on the outside slowly move to the middle. In this way, every penguin gets a turn to warm up.
+   ✔ “every penguin gets a turn to warm up.”
+   ✘ “Emperor penguins huddle together.”  → That shows huddling, not sharing turns.
+   ✘ “penguins are fair.”  → Not the exact words.
+   When right: “Every penguin gets a turn.”
+3. [choice] Which sentence quotes correctly?
+   ✔ The text says, “The horse trotted past and won the race.”
+   ✘ The text says, the horse won the race.  → No quotation marks, and not the exact words.
+   ✘ The text says “the horse won”, the race.  → The quote marks are in the wrong place, and the words were changed.
+   When right: Exact words, all inside “ ”.
+4. [write · he builds the answer] Why did the horse win? Prove it with an exact quote.
+   Picture: core-c45-p-tomthumb
+   Text: In 1830, a little steam engine named Tom Thumb raced a horse. At first the engine pulled ahead, and the passengers cheered. Then a belt slipped off, and the engine slowed to a crawl. The horse trotted past and won the race.
+   Frame: The text says, “___” This shows ___.
+   Self-check: It has quotation marks; It quotes the reason; It explains it
+   Model answer: The text says, “Then a belt slipped off, and the engine slowed to a crawl.” This shows the horse only won because the engine broke.
+GAME: Exact or Not?: Text: “The tiny bird flew three thousand miles over the sea.” Which quote is exact?
+   • Pick the exact quote. → “flew three thousand miles” (not: “flew very far”, “went 3,000 miles”)
+   • Pick the exact quote. → “The tiny bird” (not: “The little bird”, “A tiny bird”)
+   • Pick the exact quote. → “over the sea” (not: “across the ocean”, “over water”)
+   • Which is proof, not a guess? → The text says, “It flew over the sea.” (not: I think it flew far., Birds fly a lot.)
+   • What goes around a quote? → “ ” (not: ( ), [ ])
+   • Text: “Eli ran home in the rain.” Exact? → “Eli ran home in the rain.” (not: “Eli went home.”, “Eli ran in rain.”)
+   • Text: “The shul was full.” Exact? → “The shul was full.” (not: “The shul was packed.”, “Shul was full.”)
+   • After a quote, you should … → explain what it shows (not: stop, copy another one)
+
+════════════════════════════════════════
+GRADE 6 · Writing · Claim, Reason, Evidence  (id g6-cre)
+SKILL: I can back up a claim with a reason and evidence.
+Opening picture: w48-best-evidence
+1 TODAY: Today we’re learning to back up a claim with a reason and real evidence.
+   Why: Anyone can say “I’m right.” A strong thinker shows why, with facts. This is how you win a fair argument, and how you write a strong paragraph.
+   End product: I think ___ (claim) because ___ (reason). For example, ___ (evidence).
+HOW TO DO IT: 1) What do I think? (claim)  2) Why? (reason)  3) What fact, number or example proves it? (evidence)
+2 LET’S START
+Warm-up. [choice] Which is a claim?
+   ✔ Our school should have a longer recess.
+   ✘ Recess is 20 minutes.  → That is a fact. A claim is something you can argue for or against.
+   ✘ Recess is after lunch.  → That is a fact.
+   When right: A claim is an opinion you can prove.
+First try. [choice] Claim: “Our class should start a reading club.” Which is the best evidence?
+   Picture: w48-best-evidence
+   ✔ Last year, boys in the club read twice as many books.
+   ✘ Reading is fun.  → That is an opinion, not proof.
+   ✘ My cousin likes books.  → One cousin does not prove much.
+   When right: A real result with a number.
+3 WATCH ME: Watch me build a claim (picture w48-g5u1-opener)
+   Step 1: Claim: what do I think? → Our school should plant a garden.
+   Step 2: Reason: why? → It would teach us science by doing.
+   Step 3: Evidence: what proves it? → At the school across town, test scores in science went up after they built one. (A fact, not a feeling.)
+   Result: I think our school should plant a garden because it would teach science by doing. For example, science scores at the school across town went up after they built one.
+4 TOGETHER
+1. [build] Put the paragraph in order.
+   Hint on screen: Claim first, then the reason, then the proof.
+   Boxes: Claim | Reason | Evidence
+   Right: Every class should have a fish tank. | Caring for a pet teaches responsibility. | Mrs. Green’s class fed their fish every day for a year, with no misses.
+   Trap: Fish are cute. → That is a feeling, not a reason or proof.
+   When right: Claim → reason → evidence.
+2. [choice] Which reason fits the claim?
+   Text: Claim: Boys should walk to school when they can.
+   Hint on screen: A reason tells why the claim is good.
+   ✔ Walking is good exercise.
+   ✘ Some boys live far away.  → That is a reason against.
+   ✘ Buses are yellow.  → That has nothing to do with it.
+   When right: It explains why walking is good.
+5 ON YOUR OWN (climbs)
+1. [choice] Claim: “The library should stay open later.” Which is evidence, not just opinion?
+   ✔ 40 boys signed a list asking for later hours.
+   ✘ Libraries are great.  → Opinion.
+   ✘ I like reading at night.  → One boy’s feeling.
+   When right: A count of 40 is proof.
+2. [tap] Tap the sentence that does not belong.
+   Text: Our school should have a chess team. Chess teaches boys to plan ahead. A study of 4,000 students found chess players did better in math. Also, chess boards are black and white.
+   Right sentence(s): “Also, chess boards are black and white.”
+   When right: The colors don’t prove anything.
+3. [choice] Which evidence is strongest for “Kids need more sleep”?
+   ✔ Doctors say kids 6–12 need 9 to 12 hours a night.
+   ✘ I am always tired.  → One person.
+   ✘ Sleep is nice.  → Opinion.
+   When right: Doctors plus a number.
+6 SHOW WHAT YOU KNOW (pool; he needs 3 in a row, the last is the make-it one)
+1. [choice] Which is a claim?
+   ✔ Every boy should learn to swim.
+   ✘ The pool is 25 meters.  → Fact.
+   ✘ Swimming uses arms and legs.  → Fact.
+   When right: You can argue for or against it.
+2. [choice] Claim: “Our shul should add a second minyan for Mincha.” Best evidence?
+   ✔ Last month, 30 men missed Mincha because of work hours.
+   ✘ Mincha is important.  → True, but it does not prove a second minyan is needed.
+   ✘ My father likes Mincha.  → One person.
+   When right: A number shows the need.
+3. [choice] What is this paragraph missing?
+   Text: I think we should have a class library. Books are good. I like books. Books are fun.
+   ✔ Real evidence
+   ✘ A claim  → It has one: “we should have a class library.”
+   ✘ Nothing  → Look again. Is there any fact or example?
+   When right: All feelings, no proof.
+4. [write · he builds the answer] Write a claim, a reason and evidence. Topic: should your class get 10 more minutes of recess?
+   Picture: w48-best-evidence
+   Frame: I think ___ because ___. For example, ___.
+   Self-check: A claim (I think …/should); A reason (because); Evidence (for example, a fact, number or study)
+   Model answer: I think we should get 10 more minutes of recess because moving helps us focus. For example, our class finished more math problems on days with gym.
+GAME: Evidence Court: Is it a claim, a reason or evidence?
+   • “Homework should be shorter.” → claim (not: evidence, reason)
+   • “A survey found 80% of boys finish in 30 minutes.” → evidence (not: claim, reason)
+   • “…because boys need time to rest.” → reason (not: claim, evidence)
+   • Strongest evidence? → A study of 500 kids (not: My friend said so, It feels true)
+   • Which is NOT evidence? → Everyone knows it. (not: The chart shows 12 more., The rabbi counted 40.)
+   • “The town should build a park.” → claim (not: evidence, reason)
+   • “Last year 200 kids used the old field.” → evidence (not: claim, reason)
+   • What comes after a claim? → a reason (not: the end, a question)
+
+════════════════════════════════════════
+GRADE 6 · Language · Crack the Word  (id g6-context)
+SKILL: I can use context clues to figure out a hard word.
+Opening picture: lang-use7-rain-hall
+1 TODAY: Today we’re learning to figure out a hard word from the words around it.
+   Why: You will meet thousands of new words in books. You can’t stop for a dictionary every time. The sentence around the word is a map to its meaning.
+   End product: ___ means ___. The clue is “___”.
+HOW TO DO IT: 1) What words near it give a hint?  2) Is the clue a same, an opposite, or an example?  3) Put my guess in the sentence. Does it still make sense?
+2 LET’S START
+Warm-up. [choice] Famished means …
+   Text: Shimon was famished. He had not eaten since breakfast.
+   ✔ very hungry
+   ✘ very happy  → Does “had not eaten” fit happy?
+   ✘ very tall  → What does the next sentence say?
+   When right: “Had not eaten” is the clue.
+First try. [choice] What does drenched mean?
+   Picture: lang-use7-rain-hall
+   Text: The boys ran in from the storm drenched. Water dripped from their coats onto the floor.
+   ✔ soaking wet
+   ✘ very cold  → Maybe, but what does the dripping water tell you?
+   ✘ very fast  → The clue is about water.
+   When right: Water dripping: soaking wet.
+3 WATCH ME: Watch me crack a word (picture lang-use7-rain-hall)
+   Text: The boys were elated when the sale raised $900. They cheered and slapped high fives all the way home.
+   Step 1: What words near it give a hint? → “cheered and slapped high fives”.
+   Step 2: Same, opposite or example? → An example: it shows how they acted.
+   Step 3: Try my guess in the sentence. → “The boys were very happy when the sale raised $900.” It makes sense!
+   Result: Elated means very happy. The clue is “cheered and slapped high fives”.
+4 TOGETHER
+1. [choice] What does frugal mean?
+   Text: Unlike his frugal brother, who saved every penny, Yossi spent all his money in one day.
+   Hint on screen: “Unlike” means opposite. Yossi spent everything, so his brother …
+   ✔ careful with money
+   ✘ spends a lot  → That is Yossi! “Unlike” means the opposite.
+   ✘ younger  → The clue is about money.
+   When right: “Saved every penny” and “unlike” Yossi.
+2. [tap] Tap the clue that shows what treacherous means.
+   Text: The trail was treacherous. Loose rocks slid under our feet, and one wrong step could send you down the cliff.
+   Hint on screen: Look for words that show it is dangerous.
+   Right sentence(s): “Loose rocks slid under our feet,” or “and one wrong step could send you down the cliff.”
+   When right: Loose rocks and a cliff: dangerous.
+5 ON YOUR OWN (climbs)
+1. [choice] What does ferocious mean?
+   Picture: core-c45-p-hunters
+   Text: The storm’s winds were so ferocious that they ripped roofs off houses.
+   ✔ wild and powerful
+   ✘ gentle  → Gentle winds don’t rip off roofs.
+   ✘ cold  → The clue is about strength.
+   When right: Ripping roofs takes power.
+2. [choice] What does reluctant mean?
+   Text: Dovi was reluctant to jump in the cold lake. He stood on the dock for ten minutes, dipping one toe in at a time.
+   ✔ not wanting to
+   ✘ excited  → Would an excited boy wait ten minutes?
+   ✘ able to  → The clue shows how he felt.
+   When right: He waited and waited.
+3. [choice] What does concise mean?
+   Text: The old man’s answers were always concise. He never used ten words when three would do.
+   ✔ short and clear
+   ✘ long and slow  → The clue says the opposite.
+   ✘ loud  → Not about sound.
+   When right: Three words, not ten.
+6 SHOW WHAT YOU KNOW (pool; he needs 3 in a row, the last is the make-it one)
+1. [choice] What does meager mean?
+   Text: The food was meager: one roll and a little soup for six hungry hikers.
+   ✔ too little
+   ✘ delicious  → The clue is about how much, not how it tasted.
+   ✘ hot  → Not the clue.
+   When right: One roll for six.
+2. [choice] What does candid mean?
+   Text: Instead of hiding the broken window, Moshe was candid and told his father everything.
+   ✔ honest
+   ✘ afraid  → “Instead of hiding”, so he was …
+   ✘ quiet  → He told everything.
+   When right: “Told everything” instead of hiding.
+3. [choice] What does hoisted mean?
+   Text: The crew hoisted the heavy sail up the tall mast with ropes.
+   ✔ lifted up
+   ✘ tore  → Ropes and “up” are the clue.
+   ✘ painted  → The clue is “up the mast with ropes”.
+   When right: Up, with ropes: lifted.
+4. [build · he builds the answer] Build your answer.
+   Text: After the long fast, the boys devoured the meal. In five minutes every plate was empty.
+   Boxes: The word | means | The clue is
+   Right: devoured | ate quickly and hungrily | “every plate was empty”
+   Trap: cooked → Did they cook it? Look at the clue.
+   Trap: “the boys” → That does not tell what the word means.
+   When right: Word, meaning, clue. You cracked it!
+GAME: Word Cracker: Crack each word from its clue!
+   • He was exhausted after running ten miles. → very tired (not: very fast, very hungry)
+   • The room was immaculate: not one speck of dust. → perfectly clean (not: huge, dark)
+   • Unlike the timid puppy, the big dog barked at everyone. → shy (not: loud, old)
+   • The ancient scroll was 2,000 years old. → very old (not: very long, torn)
+   • He scurried like a mouse to his seat. → ran quickly (not: sat slowly, sang)
+   • The baby was drowsy; his eyes kept closing. → sleepy (not: hungry, angry)
+   • The teacher was furious; his face turned red. → very angry (not: very calm, very funny)
+   • Best first step with a hard word? → Look at the words around it (not: Skip the page, Guess any word)
+
+════════════════════════════════════════
+GRADE 7 · Reading · The Fair Summary  (id g7-summary)
+SKILL: I can write an objective summary.
+Opening picture: core-c45-b5-ch1
+1 TODAY: Today we’re learning to write a short, fair summary: the main points, with no opinions.
+   Why: A summary tells someone what a text says, fast. A fair (objective) summary keeps your own opinion out. That is a skill you’ll use in every subject and in learning.
+   End product: ___ explains that ___. First, ___. Then, ___.
+HOW TO DO IT: 1) What is the whole text mostly about?  2) What are the 2–3 most important points?  3) Did I leave out my opinion and the small details?
+2 LET’S START
+Warm-up. [choice] Which sentence has an opinion in it?
+   ✔ The lighthouse was the most beautiful building ever.
+   ✘ The lighthouse stood on iron legs.  → That is a fact.
+   ✘ It was built in 1875.  → That is a fact.
+   When right: “Most beautiful” is an opinion.
+First try. [choice] Which is the best summary?
+   Picture: core-c45-b5-ch1
+   Text: Screwpile lighthouses stood on iron legs screwed deep into the soft mud of the bay. They were cheaper than stone towers. But in hard winters, sheets of ice crashed into the legs and knocked many of them down. Today only one stands in its original place in the Chesapeake Bay.
+   ✔ Screwpile lighthouses were cheap to build on mud, but ice destroyed most of them.
+   ✘ Screwpile lighthouses were so cool and the best kind.  → That is an opinion. A summary stays fair.
+   ✘ They had iron legs.  → Too small. It leaves out the main points.
+   When right: Main points, no opinion.
+3 WATCH ME: Watch me write a fair summary (picture core-c45-b5-ch1)
+   Text: Screwpile lighthouses stood on iron legs screwed deep into the soft mud of the bay. They were cheaper than stone towers. But in hard winters, sheets of ice crashed into the legs and knocked many of them down. Today only one stands in its original place in the Chesapeake Bay.
+   Step 1: What is it mostly about? → Screwpile lighthouses: how they were built and what happened to them.
+   Step 2: The 2–3 key points: → Built on iron legs in mud; cheaper; ice knocked many down.
+   Step 3: Leave out opinions and small details. → No “amazing”, no “sad”. Keep it short and fair.
+   Result: The passage explains that screwpile lighthouses stood on iron legs in the mud. They were cheaper than stone, but ice knocked many down.
+4 TOGETHER
+1. [tap] Tap the sentence that should not go in a summary.
+   Picture: core-c45-p-owls
+   Text: Barn owls hunt in total darkness. Their dish-shaped faces send sound to their ears. One ear is higher than the other, so they can tell exactly where a sound comes from. I think owls are the coolest birds.
+   Hint on screen: A summary leaves out the writer’s feelings.
+   Right sentence(s): “I think owls are the coolest birds.”
+   When right: “I think … coolest” is an opinion.
+2. [choice] Which summary is fair and complete?
+   Text: Barn owls hunt in total darkness. Their dish-shaped faces send sound to their ears. One ear is higher than the other, so they can tell exactly where a sound comes from.
+   Hint on screen: It should cover how owls hunt, with no opinion.
+   ✔ Barn owls hunt in the dark by using their special faces and ears to find sounds.
+   ✘ Barn owls are amazing hunters that everyone should love.  → Opinion.
+   ✘ One ear is higher than the other.  → Too small.
+   When right: Main idea + key points, fair.
+5 ON YOUR OWN (climbs)
+1. [choice] Best summary?
+   Text: In 1825 the Erie Canal opened. Before it, shipping a ton of flour from Buffalo to New York cost $100 and took three weeks. After, it cost $10 and took eight days. Towns along the canal grew fast.
+   ✔ The Erie Canal made shipping much cheaper and faster, and towns along it grew.
+   ✘ The Erie Canal was the greatest thing ever built in America.  → Opinion.
+   ✘ It cost $100 before.  → Too small.
+   When right: Main points, no opinion.
+2. [choice] A good summary is …
+   ✔ short, in your own words, with only the main points
+   ✘ long, with every detail  → Too long. A summary is short.
+   ✘ your opinion of the text  → No opinions in an objective summary.
+   When right: Short, fair, main points.
+3. [choice] Which summary is fair and includes the key points?
+   Picture: core-c45-p-hunters
+   Text: Hurricane hunters are pilots who fly into storms on purpose. They drop tools called dropsondes, which measure wind and pressure as they fall. Their data helps forecasters predict where a storm will hit, so towns can get ready.
+   ✔ Hurricane hunters fly into storms to collect data that helps warn towns.
+   ✘ Hurricane hunters are brave heroes who deserve medals.  → Opinion.
+   ✘ Dropsondes measure wind.  → Too small.
+   When right: Who, what, why, with no opinion.
+6 SHOW WHAT YOU KNOW (pool; he needs 3 in a row, the last is the make-it one)
+1. [tap] Tap the sentence to leave out of a summary.
+   Text: The B&O Railroad began in Baltimore in 1828. It was one of the first railroads in America. It helped Baltimore trade with towns far to the west. It is the most interesting railroad in history.
+   Right sentence(s): “It is the most interesting railroad in history.”
+   When right: “Most interesting” is an opinion.
+2. [choice] Best summary?
+   Text: Honeybees survive winter by forming a tight ball inside the hive. They shiver their muscles to make heat. Bees on the cold outside take turns moving to the warm center.
+   ✔ Honeybees survive winter by huddling, shivering for heat, and taking turns in the warm center.
+   ✘ Bees are hard workers and very smart.  → Opinion and not from the text.
+   ✘ Bees shiver.  → Too small.
+   When right: Covers all key points, fair.
+3. [choice] Which summary is fair and complete?
+   Text: A sofer writes a Sefer Torah by hand with a feather quill. He uses special ink and parchment from a kosher animal. If he makes one mistake in the Name of Hashem, he cannot erase it. The whole Torah takes about a year.
+   ✔ A sofer writes a Sefer Torah by hand with special materials, very carefully, over about a year.
+   ✘ Writing a Torah is the most beautiful job.  → Opinion.
+   ✘ He uses a quill.  → Too small.
+   When right: Main points, fair, short.
+4. [write · he builds the answer] Write a fair summary in 1 or 2 sentences.
+   Picture: core-c45-b5-ch1
+   Text: Screwpile lighthouses stood on iron legs screwed deep into the soft mud of the bay. They were cheaper than stone towers. But in hard winters, sheets of ice crashed into the legs and knocked many of them down. Today only one stands in its original place in the Chesapeake Bay.
+   Frame: The passage explains that ___.
+   Self-check: It names the topic; It has a key point; No opinion words; Short (under 45 words)
+   Model answer: The passage explains that screwpile lighthouses stood on iron legs in mud and were cheaper than stone, but ice knocked many of them down.
+GAME: Fact or Feeling: Keep it in the summary, or toss it?
+   • “The canal was 363 miles long.” → keep (not: toss)
+   • “The canal was so awesome.” → toss (not: keep)
+   • “I loved this article.” → toss (not: keep)
+   • “Ice knocked many lighthouses down.” → keep (not: toss)
+   • “Bees take turns in the warm middle.” → keep (not: toss)
+   • “Owls are the best birds.” → toss (not: keep)
+   • “The train lost the race when a belt slipped.” → keep (not: toss)
+   • “This was the most boring part.” → toss (not: keep)
+
+════════════════════════════════════════
+GRADE 7 · Math · The Better Buy  (id g7-rate)
+SKILL: I can use unit rate to compare prices.
+Opening picture: core-math-alg0702-today
+1 TODAY: Today we’re learning to use unit rate to find the better buy.
+   Why: The big box is not always cheaper. If you know the price for ONE ounce, you can never be fooled in a store.
+   End product: $___ ÷ ___ oz = $___ per oz, so ___ is the better buy.
+HOW TO DO IT: 1) What is the price, and how many ounces?  2) Divide: price ÷ amount = price for one.  3) Compare the price for one. Lower wins.
+2 LET’S START
+Warm-up. [choice] 4 pens cost $2. How much is one pen?
+   ✔ $0.50
+   ✘ $2  → That is all 4 pens.
+   ✘ $8  → You multiplied. Share $2 among 4.
+   When right: $2 ÷ 4 = $0.50.
+First try. [choice] Which cereal is the better buy?
+   Picture: core-math-alg0702-today
+   Picture: (drawn: clock / fraction bars / groups / price tags)
+   ✔ Big
+   ✘ Small. It costs less.  → It costs less, but you get half as much. Check the price per ounce.
+   ✘ Same  → Divide each one and see.
+   When right: Small: 30¢ an ounce. Big: 25¢ an ounce.
+3 WATCH ME: Watch me find the better buy
+   Step 1: Small box: price ÷ ounces. → $3.60 ÷ 12 = $0.30 per ounce.
+   Step 2: Big box: price ÷ ounces. → $4.68 ÷ 18 = $0.26 per ounce.
+   Step 3: Compare. Lower wins. → 26¢ < 30¢. The big box is the better buy.
+   Result: $4.68 ÷ 18 oz = $0.26 per oz, so the big box is the better buy.
+4 TOGETHER
+1. [choice] What is the price per ounce?
+   Picture: (drawn: clock / fraction bars / groups / price tags)
+   Hint on screen: Divide the price by the ounces: $3.20 ÷ 64.
+   ✔ $0.05
+   ✘ $20  → You divided the wrong way. Price ÷ ounces.
+   ✘ $0.50  → Check: 64 × $0.50 is $32, not $3.20.
+   When right: $3.20 ÷ 64 = $0.05.
+   Walk me through it: Price: $3.20. Amount: 64 oz. / $3.20 ÷ 64. / = $0.05 per ounce.
+2. [choice] Which is the better buy?
+   Picture: (drawn: clock / fraction bars / groups / price tags)
+   Hint on screen: Find the price of one bagel in each bag.
+   ✔ 12 bagels
+   ✘ 6 bagels  → 6: 70¢ each. 12: 65¢ each.
+   ✘ Same  → Divide and compare.
+   When right: 65¢ < 70¢.
+   Walk me through it: $4.20 ÷ 6 = $0.70. / $7.80 ÷ 12 = $0.65. / 65¢ is less. The 12-pack wins.
+5 ON YOUR OWN (climbs)
+1. [choice] A car goes 150 miles in 3 hours. What is the unit rate?
+   ✔ 50 miles per hour
+   ✘ 450 miles per hour  → You multiplied.
+   ✘ 3 miles per hour  → You divided the wrong way.
+   When right: 150 ÷ 3 = 50.
+2. [choice] Which is the better buy?
+   Picture: (drawn: clock / fraction bars / groups / price tags)
+   ✔ Brand A
+   ✘ Brand B. It is cheaper.  → Cheaper box, but more per ounce: 30¢ vs 25¢.
+   ✘ Same  → Check: 25¢ vs 30¢.
+   When right: A: 25¢/oz. B: 30¢/oz.
+3. [choice] Which store has the lower price per pound?
+   Text: Store 1 sells 3 pounds of apples for $4.50. Store 2 sells 5 pounds for $7.00.
+   ✔ Store 2
+   ✘ Store 1  → Store 1: $1.50/lb. Store 2: $1.40/lb.
+   ✘ Same  → Divide and compare.
+   When right: $1.40 < $1.50.
+   Walk me through it: $4.50 ÷ 3 = $1.50. / $7.00 ÷ 5 = $1.40. / Store 2 is cheaper per pound.
+6 SHOW WHAT YOU KNOW (pool; he needs 3 in a row, the last is the make-it one)
+1. [choice] Better buy?
+   Picture: (drawn: clock / fraction bars / groups / price tags)
+   ✔ 24 oz
+   ✘ 16 oz  → 16: 15¢/oz. 24: 14¢/oz.
+   ✘ Same  → Check: 15¢ vs 14¢.
+   When right: 14¢ < 15¢.
+2. [choice] Yaakov reads 90 pages in 3 days. At that rate, how many in 7 days?
+   ✔ 210
+   ✘ 30  → That is one day.
+   ✘ 97  → You added.
+   When right: 30 a day × 7 = 210.
+3. [choice] Better buy?
+   Picture: (drawn: clock / fraction bars / groups / price tags)
+   ✔ Pack of 4
+   ✘ Pack of 10  → Bigger is not always better: $1.30 vs $1.25 each.
+   ✘ Same  → Check: $1.25 vs $1.30.
+   When right: $1.25 < $1.30. The small pack wins!
+4. [build · he builds the answer] Build the proof for the better buy.
+   Picture: (drawn: clock / fraction bars / groups / price tags)
+   Boxes: Small per oz | Big per oz | Better buy
+   Right: $0.25 | $0.22 | Big
+   Trap: $4.00 → Divide price by ounces: $2.50 ÷ 10.
+   Trap: Small → Compare: which is lower, 25¢ or 22¢?
+   When right: 22¢ < 25¢: the big one wins.
+GAME: Smart Shopper: Quick! Which is the better buy?
+   • 2 for $1 or 5 for $3? → 2 for $1 (not: 5 for $3, same)
+   • 10 oz for $2 or 20 oz for $3? → 20 oz for $3 (not: 10 oz for $2, same)
+   • 3 lb for $6 or 4 lb for $8? → same (not: 3 lb for $6, 4 lb for $8)
+   • 60 miles in 2 hours = ? → 30 mph (not: 120 mph, 62 mph)
+   • $12 for 4 hours of work = ? → $3 an hour (not: $48 an hour, $16 an hour)
+   • 6 eggs $1.80 or 12 eggs $3.00? → 12 eggs (not: 6 eggs, same)
+   • Unit rate means … → the amount for one (not: the total, the biggest box)
+   • 5 pencils for $1 = ? → 20¢ each (not: $5 each, $1 each)
+
+════════════════════════════════════════
+GRADE 8 · Reading · Judge the Argument  (id g8-argue)
+SKILL: I can judge whether evidence is relevant and enough.
+Opening picture: w48-g7u1-opener
+1 TODAY: Today we’re learning to judge an argument: is the evidence relevant, and is there enough of it?
+   Why: Ads, speeches and articles all try to convince you. A sharp thinker asks: does this proof really connect to the claim, and is there enough of it?
+   End product: The claim is ___. The evidence is relevant / not relevant and enough / not enough because ___.
+HOW TO DO IT: 1) What exactly is the claim?  2) Does each piece of evidence connect to that claim? (relevant)  3) Is there enough, from good sources, to believe it? (sufficient)
+2 LET’S START
+Warm-up. [choice] Claim: “Our team is the best in the league.” Which evidence is relevant?
+   ✔ We won 11 of 12 games this season.
+   ✘ Our uniforms are blue.  → Uniforms have nothing to do with being best.
+   ✘ Our coach is nice.  → Nice is good, but does it prove the team is best?
+   When right: Wins connect to being the best.
+First try. [choice] Is this evidence enough?
+   Picture: w48-g7u1-opener
+   Text: Claim: “Our school should switch to a 4-day week.” Evidence: “My cousin’s school did it, and he loves it.”
+   ✔ No. One boy’s feeling is not enough.
+   ✘ Yes. He loves it.  → Loving it is one person’s feeling. What about learning?
+   ✘ Yes. It is a real school.  → One school, one opinion. Would that convince a principal?
+   When right: One person is not sufficient.
+3 WATCH ME: Watch me judge an argument (picture w48-g7u1-opener)
+   Text: Claim: Students should have a later start time. Doctors say teens need 8–10 hours of sleep. A study of 9,000 students found grades rose when schools started later. Also, the morning bus is old and noisy.
+   Step 1: What is the claim? → School should start later.
+   Step 2: Is each piece relevant? → Doctors and the study connect to sleep and learning: relevant. The noisy bus does not: not relevant.
+   Step 3: Is it enough? → Doctors + a big study of 9,000 = yes, strong and enough (once you drop the bus).
+   Result: The claim is start school later. The evidence is mostly relevant and enough because doctors and a study of 9,000 students back it, but the bus fact does not belong.
+4 TOGETHER
+1. [tap] Tap the evidence that is not relevant.
+   Text: Claim: Every school should have a garden. Gardens let students learn science by doing. A study of 30 schools found science scores went up after gardens were added. Tomatoes are red.
+   Hint on screen: Which sentence does not help prove the claim?
+   Right sentence(s): “Tomatoes are red.”
+   When right: Tomato color proves nothing.
+2. [choice] What is the problem?
+   Text: Claim: “This new cereal makes kids smarter.” Evidence: “A boy ate it and got 100 on his test.”
+   Hint on screen: Think: how many? Could anything else explain the 100?
+   ✔ Not enough: one boy, and he may have studied.
+   ✘ It is not relevant.  → It does connect: a test score. But is one boy enough?
+   ✘ Nothing. It proves it.  → One test proves very little.
+   When right: One case is not sufficient.
+5 ON YOUR OWN (climbs)
+1. [choice] Judge it.
+   Text: Claim: “Phones should not be used in class.” Evidence: “A study of 130,000 students found test scores went up when schools banned phones.”
+   ✔ Relevant and strong
+   ✘ Not relevant  → It is about phones and learning, so it connects.
+   ✘ Not enough. It is one study.  → One study, but huge: 130,000 students. That is strong.
+   When right: It connects and the study is large.
+2. [choice] Which part is the strongest evidence?
+   Text: Claim: “Our town needs a new library.” Evidence: “The old one is 80 years old, leaks in the rain, and turned away 300 people last month for lack of space.”
+   ✔ It turned away 300 people.
+   ✘ It is 80 years old.  → Old is not always bad. What shows the need?
+   ✘ It leaks.  → A leak can be fixed. What shows it is too small?
+   When right: 300 turned away shows real need.
+3. [tap] Tap the sentence an editor should cut.
+   Text: Claim: Boys should learn to cook. Cooking teaches measuring and fractions. People who cook eat healthier, says a big health study. My favorite food is pizza. Cooking helps you help at home before Shabbos.
+   Right sentence(s): “My favorite food is pizza.”
+   When right: A favorite food proves nothing.
+6 SHOW WHAT YOU KNOW (pool; he needs 3 in a row, the last is the make-it one)
+1. [choice] Judge it.
+   Text: Claim: “Reading every night helps students.” Evidence: “Everyone knows it is true.”
+   ✔ Not sufficient: “everyone knows” is not proof.
+   ✘ Strong evidence  → “Everyone knows” is not data or a source.
+   ✘ Not relevant  → It is about reading. The problem is it has no proof.
+   When right: No source, no numbers.
+2. [choice] Which evidence is weakest?
+   Text: Claim: “Our school should start a chess club.” Evidence: (1) 45 boys signed up in one day. (2) Chess builds planning skills, says a study of 4,000 students. (3) The chess boards are on sale.
+   ✔ (3) The boards are on sale.
+   ✘ (1) 45 boys signed up.  → That shows real interest.
+   ✘ (2) The study.  → A large study is strong.
+   When right: A sale does not show the club is needed or good.
+3. [choice] What is the problem?
+   Text: An ad says: “4 out of 5 dentists recommend Brite gum!” Small print: “We asked 5 dentists.”
+   ✔ Too few dentists to be sufficient.
+   ✘ Dentists are not relevant to gum.  → Dentists are relevant to teeth and gum.
+   ✘ No problem.  → 5 dentists is a tiny sample.
+   When right: 5 people is not enough.
+4. [write · he builds the answer] Judge the argument. Is the evidence relevant? Is it enough? Say why.
+   Picture: w48-g7u1-opener
+   Text: Claim: “Our class should get a class pet.” Evidence: “Pets are cute. My neighbor has a cat.”
+   Frame: The evidence is ___ because ___.
+   Self-check: You judge it (weak, not enough, not relevant …); You say why (because); You point to the evidence
+   Model answer: The evidence is weak and not enough because “cute” is an opinion and one neighbor’s cat does not show a class pet would help us learn.
+GAME: Fact Check Desk: Is the evidence strong or weak?
+   • “A study of 10,000 kids found …” → strong (not: weak)
+   • “Everyone says so.” → weak (not: strong)
+   • “My friend tried it once.” → weak (not: strong)
+   • “Doctors at 5 hospitals found …” → strong (not: weak)
+   • Claim about sleep, evidence about shoes: → not relevant (not: relevant)
+   • “9 out of 10 people we asked (we asked 10)” → weak (not: strong)
+   • “Test scores rose 20% at 50 schools.” → strong (not: weak)
+   • “It must be true; it’s on the internet.” → weak (not: strong)
+
+════════════════════════════════════════
+GRADE 8 · Writing · Write It Like You Mean It  (id g8-formal)
+SKILL: I can use a formal style for a serious reader.
+Opening picture: w48-formal-voice
+1 TODAY: Today we’re learning to change casual writing into formal writing for a serious reader.
+   Why: You talk to friends one way and to the menahel another way. Writing works the same. A letter, an essay or a request is taken seriously when it sounds formal and respectful.
+   End product: Casual: “___” → Formal: “___”
+HOW TO DO IT: 1) Who will read this?  2) Did I use slang, short-cuts or “you know”? Replace them.  3) Is it full sentences, polite, and clear?
+2 LET’S START
+Warm-up. [choice] Which would you write to the menahel?
+   ✔ Dear Rabbi Stern, I would like to ask about the trip.
+   ✘ Hey! What’s up with the trip?  → That is how you talk to a friend.
+   ✘ trip?? lmk  → That is a text message.
+   When right: Polite and full sentences.
+First try. [choice] Which is formal?
+   Picture: w48-formal-voice
+   Text: Casual: “The lunch line is super slow and kinda annoying.”
+   ✔ The lunch line moves slowly, and students often wait a long time.
+   ✘ The lunch line is, like, really slow.  → “Like” and “really” are casual.
+   ✘ Lunch line = slow!!  → Short-cuts and !! are casual.
+   When right: Full, calm, clear.
+3 WATCH ME: Watch me make it formal (picture w48-formal-voice)
+   Text: Hey Rabbi, can we get a basketball hoop? The old one is totally busted and everybody’s bummed.
+   Step 1: Who will read this? → The menahel. Serious and respectful.
+   Step 2: Find the casual words. → “Hey”, “totally busted”, “everybody’s bummed”.
+   Step 3: Replace them with clear, polite words. → “Dear Rabbi Stern”, “is broken”, “many students are disappointed”.
+   Result: Dear Rabbi Stern, I would like to ask for a new basketball hoop. The old one is broken, and many students are disappointed.
+4 TOGETHER
+1. [tap] Tap the sentence that is too casual.
+   Text: Dear Mr. Klein, I am writing about the science fair. It was awesome sauce! Thank you for organizing it.
+   Hint on screen: Which one sounds like talking to a friend?
+   Right sentence(s): “It was awesome sauce!”
+   When right: “Awesome sauce” is slang.
+2. [choice] Best formal version?
+   Text: Casual: “We gotta fix the bike rack ASAP.”
+   Hint on screen: Replace “gotta” and “ASAP” with full words.
+   ✔ The bike rack needs to be repaired as soon as possible.
+   ✘ We gotta fix it soon.  → “Gotta” is still casual.
+   ✘ Bike rack, ASAP!  → Short-cuts are casual.
+   When right: Full words, polite.
+5 ON YOUR OWN (climbs)
+1. [choice] Best formal version?
+   Text: Casual: “The book was kinda boring but the ending was cool.”
+   ✔ The book was slow at first, but the ending was exciting.
+   ✘ The book was boring, but cool.  → “Cool” is casual.
+   ✘ Book = meh. Ending = cool.  → Casual short-cuts.
+   When right: Clear and formal.
+2. [tap] Tap the line that breaks the formal style.
+   Text: In conclusion, the canal changed America. It made shipping cheaper and faster. Towns grew along it. It was a total game changer, for real.
+   Right sentence(s): “It was a total game changer, for real.”
+   When right: “Total game changer, for real” is casual.
+3. [choice] Which is the best formal closing to a letter to the principal?
+   ✔ Thank you for your time. Respectfully, Dovid Gold
+   ✘ Thx! Later!  → Too casual.
+   ✘ That’s all, bye.  → Too casual.
+   When right: Polite and complete.
+6 SHOW WHAT YOU KNOW (pool; he needs 3 in a row, the last is the make-it one)
+1. [choice] Best formal version?
+   Text: Casual: “Our class wants to do a chesed thing for the old people’s home.”
+   ✔ Our class would like to organize a chesed project for the senior home.
+   ✘ Our class wanna do chesed stuff.  → “Wanna” and “stuff” are casual.
+   ✘ Chesed thing for old people!  → Casual and not respectful.
+   When right: Clear, specific, respectful.
+2. [choice] Best formal version?
+   Text: Casual: “Lots of kids think recess is way too short.”
+   ✔ Many students feel that recess is too short.
+   ✘ Lots of kids think recess is super short.  → “Lots of kids” and “super” are casual.
+   ✘ Recess = too short!!  → Short-cuts.
+   When right: Formal word choice.
+3. [tap] Tap the line to fix.
+   Text: To the editor: Our town’s park needs new benches. The old ones are cracked and unsafe. Plz fix them, k?
+   Right sentence(s): “Plz fix them, k?”
+   When right: “Plz … k?” is texting.
+4. [write · he builds the answer] Rewrite it formally to the menahel.
+   Picture: w48-formal-voice
+   Text: Casual: “Hey, the water fountain is broken again and it’s super gross. Can u fix it?”
+   Frame: Dear Rabbi ___, …
+   Self-check: A polite greeting (Dear …); No slang (hey, super, gross, u, gonna, kinda); It names the problem; It asks politely
+   Model answer: Dear Rabbi Stern, The water fountain is broken again and is not clean. Could it please be repaired? Thank you.
+GAME: Formal or Casual?: Sort each line, fast!
+   • “I would appreciate your help.” → formal (not: casual)
+   • “That’s so cool!” → casual (not: formal)
+   • “Thx 4 the help” → casual (not: formal)
+   • “Respectfully yours,” → formal (not: casual)
+   • “Many students agree.” → formal (not: casual)
+   • “Everybody’s, like, mad.” → casual (not: formal)
+   • “Please let me know.” → formal (not: casual)
+   • “Gonna be late.” → casual (not: formal)
