@@ -143,7 +143,8 @@ const BOOKS = [
  {num:1,handle:'aleph',dir:'',title:BOOK,blurb:'A lights-out mystery. A clue in Hebrew. A key hidden in the snow.',tone:'blue',mark:'✧'},
  {num:2,handle:'aleph2',dir:'book-2',title:'The Tunnel under the Old City',blurb:'A map torn in two. A tunnel under Yerushalayim. A key hidden since 1948.',tone:'plum',mark:'✦'},
  {num:3,handle:'aleph3',dir:'book-3',title:'On Wings of Eagles',blurb:'A stolen sefer. A plane from Yemen. A key carried on wings of eagles.',tone:'green',mark:'❖'},
- {num:4,handle:'aleph4',dir:'book-4',title:'Thunder in the Night',blurb:'A storm at sea. A Chumash kept fifty years. A key hidden where the thunder falls.',tone:'amber',mark:'✧'}
+ {num:4,handle:'aleph4',dir:'book-4',title:'Thunder in the Night',blurb:'A storm at sea. A Chumash kept fifty years. A key hidden where the thunder falls.',tone:'amber',mark:'✧'},
+ {num:5,handle:'aleph5',dir:'book-5',title:'Paratroopers at the Gate',blurb:'A page in Rashi script. The Lions\' Gate of Yerushalayim. A key found and lost on Shavuos morning.',tone:'blue',mark:'❖'}
 ];
 function build(src, dest) {
   let total=0;
