@@ -1,8 +1,8 @@
 <script>
 /* GameHarbourUI.html: THE HARBOUR PILOT, the boy's world (Games Sprint row G-E1X; design docs/games/designs/G-E1X.md; server src/GameHarbour.js).
    The story: Erev Shabbos, and the shul's delivery (the challah flour, the wine, the fish) is still on the boat. He is the pilot. Every right
-   number is the channel he calls: the gate's buoys light and the boat glides through. 20 gates bring the crate to the dock. A miss never breaks
-   the story: the boat stops at the buoys, the picture of WHY shows for 2 seconds, and that number comes back soon. Chapters have their own
+   number is the level he fills the lock to: the gates open and the boat climbs one step. 20 locks bring the crates to the shul. A miss never breaks
+   the story: the water waits at his mark, a gold line shows the right level, the picture of WHY shows for 2 seconds, and that number comes back soon. Chapters have their own
    look, in the ladder's order: the Inner Harbour (calm water), the Tide Gauge (the tide pole fills in tenths and hundredths), the Crane Docks
    (crates of 10, 100 and 1000 hang from the crane) and the Ice Channel (ice floes and the depth line below 0).
    Drawn in code on one canvas (a top-down harbour, nothing downloaded; it stays still for "reduce motion"). The pad and cards are the core's
@@ -292,7 +292,7 @@
       S.model('game-boat-2').then(function (m) { if (!m || !Z || !Z.boat) return; var bb = new T.Box3().setFromObject(m), sz = bb.getSize(new T.Vector3()), k = 4.4 / (sz.z || 1);
         m.scale.setScalar(k); m.rotation.y = Math.PI; m.position.set(0, 0.62 - 0.75 * k, 0.45); m.traverse(function (e) { if (e.isMesh) { e.castShadow = true; e.receiveShadow = true; } }); Z.boat.add(m); Z.boatCode.visible = false; }).catch(function () {});
       S.model('game-lockgate-2').then(function (m) { if (!m || !Z) return; var lw = WIDE / 2 - 0.05, lh = DEPTH + 0.6;
-        Z.gates.forEach(function (gate) { gate.children.forEach(function (hg) { var sd = hg.userData.sd, leaf = m.clone(); leaf.scale.set(lw / 2.3, lh / 3.2, 1); leaf.rotation.y = sd > 0 ? Math.PI : 0; leaf.position.set(0, -lh / 2, 0);
+        Z.gates.forEach(function (gate) { gate.children.forEach(function (hg) { var sd = hg.userData.sd, leaf = m.clone(); leaf.scale.setScalar(lh / 3.2); leaf.rotation.y = sd > 0 ? Math.PI : 0; leaf.position.set(0, -lh / 2, 0);
           leaf.traverse(function (e) { if (e.isMesh) e.castShadow = true; }); hg.children.forEach(function (c) { c.visible = false; }); hg.add(leaf); }); }); }).catch(function () {});
       S.model('game-house-2').then(function (m) { if (!m || !Z || !Z.quayHouses) return; Z.quayHouses.forEach(function (q, k) { var o = m.clone(); o.scale.setScalar(1.05 + (k % 2) * 0.1); o.position.set(q.x, q.y, q.z); o.rotation.y = -q.sd * Math.PI / 2;   /* each quay house faces the lock */
         o.traverse(function (e) { if (e.isMesh) { e.castShadow = true; e.receiveShadow = true; } }); Z.S.scene.add(o); q.g.visible = false; }); }).catch(function () {});
@@ -300,7 +300,7 @@
         put(ms[0], 0, A.z - 1, 1.15);   /* the shul in the middle, facing the stair */
         [-1, 1].forEach(function (sd) { for (var h = 0; h < 3; h++) put(ms[1].clone(), sd * (9 + h * 5.5), A.z + (h % 2 ? -1.5 : 0.5), 1.1 + (h % 2) * 0.15, (h + (sd > 0 ? 1 : 0)) % 2 ? 0 : Math.PI / 2); });
         town.visible = false; }).catch(function () {});
-      Z.level = 0; Z.want = 0.15; Z.lock = 0; Z.boatZ = 0; Z.boatY = lockY(0) - DEPTH + 0.15 * DEPTH; Z.open = 0;
+      Z.level = 0; Z.want = 0; Z.lock = 0; Z.boatZ = 0; Z.boatY = lockY(0) - DEPTH; Z.open = 0;
       S.onFrame(function (dt, t) {
         if (!Z) return; var k = Math.min(1, dt * (Z.reduce ? 60 : 3));
         Z.level += (Z.want - Z.level) * k;
@@ -325,8 +325,8 @@
     }
     function next(r) { if (!Z || !Z.S || Z.S.flat) return; var t = Z.S.time;
       if (r.ok) { Z.want = 1; Z.openT = t + (Z.reduce ? 0 : 0.25); Z.goT = t; Z.busy = true; Z.pend = null;   /* he sees it: the lock tops up, the gates swing, then the boat glides on */
-        setTimeout(function () { if (!Z) return; Z.lock = Math.min(Z.water.length - 2, Z.lock + 1); Z.openT = null; Z.level = 0.15; Z.want = Z.pend != null ? Z.pend : 0.15; Z.busy = false; Z.pend = null; }, Z.reduce ? 30 : 1000); }
-      else { Z.missT = t; Z.want = Z.base == null ? 0.15 : Z.base; var it = r.item || {}, d = it.d || [];   /* his water stays at his mark; the right level glows gold beside it */
+        setTimeout(function () { if (!Z) return; Z.lock = Math.min(Z.water.length - 2, Z.lock + 1); Z.openT = null; Z.level = 0; Z.want = Z.pend != null ? Z.pend : 0; Z.busy = false; Z.pend = null; }, Z.reduce ? 30 : 1000); }
+      else { Z.missT = t; Z.want = Z.base == null ? 0 : Z.base; var it = r.item || {}, d = it.d || [];   /* his water stays at his mark; the right level glows gold beside it */
         Z.ghostV = it.op === 'f.' ? d[0] / d[1] : it.op === 'h' ? d[0] : null;
         if (Z.ghostV != null && !Z.ghost) { var T = Z.S.THREE; var gm = new T.MeshBasicMaterial({ color: 0xffd23f, transparent: true, opacity: 1, depthWrite: false, depthTest: false }); Z.ghost = new T.Group(); Z.ghost.material = gm; [-1, 1].forEach(function (sd) { var m = new T.Mesh(new T.BoxGeometry(0.1, 0.24, LOCK - 0.6), gm); m.position.x = sd * (WIDE / 2 - 0.04); m.renderOrder = 9; Z.ghost.add(m); }); Z.ghost.visible = false; Z.S.scene.add(Z.ghost); } } }
     function useSketch(el, api) { on = 'sketch'; sketch.mount(el, api); }
@@ -342,8 +342,8 @@
         }, function () { if (Z === my) useSketch(el, api); });
       },
       scene: function (o) { if (on === 'sketch') return sketch.scene(o); },
-      roundStart: function (o) { if (on === 'sketch') return sketch.roundStart(o); if (Z) { Z.need = o.need || 20; Z.lock = 0; Z.want = 0.15; Z.level = 0.15; Z.openT = null; } },
-      item: function (it) { if (on === 'sketch') return sketch.item(it); if (Z) { Z.base = 0.15; Z.want = 0.15; } },
+      roundStart: function (o) { if (on === 'sketch') return sketch.roundStart(o); if (Z) { Z.need = o.need || 20; Z.lock = 0; Z.want = 0; Z.level = 0; Z.openT = null; } },
+      item: function (it) { if (on === 'sketch') return sketch.item(it); if (Z) { Z.base = 0; Z.want = 0; } },
       line: function (o) { var a = Z && Z.api, now = Date.now(); if (a && a.sound && !(Z.slosh > now - 500)) { Z.slosh = now; a.sound('game-sfx-water', { vol: 0.35, rate: 0.9 + 0.3 * ((o && o.n) ? o.k / o.n : 0.5) }); }   /* a quiet slosh as he fills, higher as the water rises, at most twice a second */
         if (on === 'sketch') return; if (Z && o && o.n) { var v = Math.max(0.04, o.k / o.n); Z.base = v; if (Z.busy) Z.pend = v; else Z.want = v; } },
       answer: function (r, api) { var a = api && api.sound ? api : Z && Z.api;
@@ -357,10 +357,14 @@
     id: 'harbour',
     name: 'The Harbour Pilot',
     subj: 'Math', icon: '⛵', blurb: 'Grades 6-7 decimals, powers of ten and integers: every right number steers the boat through a gate',
-    story: { lines: ['It is Erev Shabbos, and the shul\'s delivery is still on the boat.', 'You are the pilot. Call the right number and the boat sails through that gate.', 'Bring every crate to the dock before Shabbos.'], say: 'It is Erev Shabbos, and the shul\'s delivery is still on the boat. You are the pilot. Call the right number and the boat sails through that gate. Bring every crate to the dock before Shabbos.' },
+    story: { lines: ['It is Erev Shabbos. The shul\'s crates are on your boat, at the bottom of the hill.', 'Each lock lifts the boat one step. Fill the lock to the right level and its gates open.', 'Climb all 20 locks and bring the crates to the shul before Shabbos.'], say: 'It is Erev Shabbos. The shul\'s crates are on your boat, at the bottom of the hill. Each lock lifts the boat one step. Fill the lock to the right level and its gates open. Climb all 20 locks and bring the crates to the shul before Shabbos.' },
     pad: { neg: true, dot: true },   /* the Storm Crossing (each chapter's test) and the placement check stay typed, like the lesson's check */
     /* THE ANSWER IS THE MOVE (design page, "The inputs these moves need"): he fills the lock to the mark (D1, D2), lays out the cents (D3),
        slides the crane's load of digits (K1-K5) and steps the boat on the depth line (I1, I2); the core's inputs (docs/games/CORE-API.md) */
+    follow: function (it) { var d = it.d || [];   /* a right tenth is followed by the hundredth that looks like it: 5/10 then 5/100; 0.3 (30 hundredths) then 0.03 (3 hundredths) */
+      if (it.op === 'f.' && d[1] === 10) return [d[0], 100];
+      if (it.op === 'h' && Math.round(d[0] * 100) % 10 === 0 && d[0] < 1) return [clean(d[0] / 10), 0];
+      return null; },
     inputFor: function (it) { var s = window.TLGAME.state && window.TLGAME.state(), m = s && s.round && s.round.mode; if (m === 'boss' || m === 'place') return 'pad';
       var op = it.op; return op === 'f.' || op === 'h' ? 'fill' : op === 'm' ? 'cents' : op === '×' || op === '÷' ? 'slide' : op === '+' || op === '-' ? 'step' : 'pad'; },
     fill: function (it) { var tenths = []; for (var t = 0; t <= 10; t++) tenths.push({ at: t / 10, label: t === 0 ? '0' : t === 10 ? '1' : '0.' + t });   /* only the tenths are labelled: in D2 he counts the hundredth lines himself */
@@ -369,7 +373,7 @@
     slide: function (it) { return load(it.d[0]); },
     step: function (it) { var mk = []; for (var t = -30; t <= 30; t += 10) mk.push({ at: t, label: sn(t) }); return { min: -30, max: 30, step: 1, start: it.d[0], big: 5, marks: mk }; },   /* the boat starts at the first number on the depth line */
     covers: /^(MATH\.PV\.L06\.01|MATH\.NUM\.L07\.01|MATH\.FRAC\.L06\.02)$/,   /* the core's door at the end of these lessons: "Practice game: The Harbour Pilot" */
-    words: { level: 'run', Level: 'Run', levels: 'runs', unit: 'gate', units: 'gates', Units: 'Gates', item: 'number', trail: 'harbour', build: 'Sail', builds: 'sails', built: 'sailed', crossed: 'Crate delivered!', higher: 'The harbour lights up!', rule: 'Each right number takes the boat through a gate. 20 gates bring the crate to the dock.' },
+    words: { level: 'run', Level: 'Run', levels: 'runs', unit: 'lock', units: 'locks', Units: 'Locks', item: 'number', trail: 'canal', build: 'Climb', builds: 'climbs', built: 'climbed', crossed: 'The crates are at the shul!', higher: 'The town lights up for Shabbos!', rule: 'Each right level opens a lock and lifts the boat one step. 20 locks bring the crates to the shul.' },
     answer: function (lv, d) { var l = typeof lv === 'string' ? lvOf(lv) : lv; return calc(l && l.op, d[0], d[1]); },   /* the core passes the level (with its op) */
     show: function (it) {
       var a = it.d[0], b = it.d[1], op = it.op;
@@ -383,7 +387,7 @@
     },
     howTo: function (it) { var lv = lvOf(it.lv) || { op: it.op, id: it.lv }; return { steps: steps(lv, it.d[0], it.d[1]).concat(['Now you try: ' + text(lv.op, it.d[0], it.d[1]) + '.']), example: example(it) }; },
     why: why,
-    hud: function (R) { var ch = (R && R.lv && (lvOf(R.lv) || {}).ch) || ''; var st = (R && R.stones) || 0, need = (R && R.need) || 20, left = need - st, goal = ch === 'c1' ? (st === 0 ? 'Lock 1: up to the shul' : left <= 3 ? 'Lock ' + (st + 1) + ': the shul is in sight!' : st >= need / 2 ? 'Lock ' + (st + 1) + ': past halfway up the hill' : 'Lock ' + (st + 1) + ': up to the shul') : { c2: 'Steer past the cranes', c3: 'Cross the Ice Channel' }[ch];   /* a story line that moves with every lock, not words about the app */ return goal && window.TLK ? TLK.pill('now', goal) : ''; },
+    hud: function (R) { var ch = (R && R.lv && (lvOf(R.lv) || {}).ch) || ''; var st = (R && R.stones) || 0, need = (R && R.need) || 20, left = need - st, goal = ch === 'c1' ? (left <= 3 ? 'The shul is in sight!' : st >= need / 2 ? 'Past halfway up the hill' : st >= 5 ? 'The market is busy today' : 'Up the hill to the shul') : { c2: 'Steer past the cranes', c3: 'Cross the Ice Channel' }[ch];   /* a story line that moves with every lock, not words about the app */ return goal && window.TLK ? TLK.pill('now', goal) : ''; },
     endLines: function (s) { var l = []; if (s && s.stones != null) l.push(s.stones + ' of ' + (s.need || 20) + ' locks climbed.'); if (s && s.stones >= (s.need || 20)) l.push('The crates are at the shul, in time for Shabbos!'); return l; },
     world: W3({
       mount: function (el, api) { V = W0(); V.reduce = !!api.reduce; V.flat = !!api.flat; C = document.createElement('canvas'); C.setAttribute('aria-hidden', 'true'); el.appendChild(C); X = C.getContext('2d'); size(); window.addEventListener('resize', size); V.raf = requestAnimationFrame(frame); },
