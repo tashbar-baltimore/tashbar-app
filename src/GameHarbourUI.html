@@ -359,6 +359,7 @@
         Z.gates.forEach(function (gate) { gate.children.forEach(function (hg) { var sd = hg.userData.sd, leaf = m.clone(); leaf.scale.setScalar(lh / 3.2); leaf.rotation.y = sd > 0 ? Math.PI : 0; leaf.position.set(0, -lh / 2, 0);
           leaf.traverse(function (e) { if (e.isMesh) e.castShadow = true; }); hg.children.forEach(function (c) { c.visible = false; }); hg.add(leaf); }); }); }).catch(function () {});
       S.model('game-house-2').then(function (m) { if (!m || !Z || !Z.quayHouses) return; Z.quayHouses.forEach(function (q, k) { var o = m.clone(); o.scale.setScalar(1.05 + (k % 2) * 0.1); o.position.set(q.x, q.y, q.z); o.rotation.y = -q.sd * Math.PI / 2;   /* each quay house faces the lock */
+          var tint = [0xffffff, 0xffe6c8, 0xdbe7f4, 0xf2dcae, 0xe8f0dc][k % 5]; o.scale.y *= 1 + ((k * 7) % 3) * 0.14; if (tint !== 0xffffff) o.traverse(function (e) { if (e.isMesh && e.material) { e.material = e.material.clone(); e.material.color.multiply(new Z.S.THREE.Color(tint)); } });   /* no two neighbours alike: a warm, a blue, an ochre house, some a storey taller */
         o.traverse(function (e) { if (e.isMesh) { e.castShadow = true; e.receiveShadow = true; } }); Z.S.scene.add(o); q.g.visible = false; }); }).catch(function () {});
       Promise.all([S.model('game-shul-2'), S.model('game-house-2')]).then(function (ms) { if (!ms[0] || !ms[1] || !Z || !Z.townAt) return; var A = Z.townAt, put = function (o, x, z, k, ry) { o.scale.setScalar(k); o.position.set(x, A.y, z); o.rotation.y = ry || 0; o.traverse(function (e) { if (e.isMesh) { e.castShadow = true; e.receiveShadow = true; } }); sc.add(o); };
         put(ms[0], 0, A.z - 4, 1.7); ms[0].position.y = A.y + 3;   /* the shul on a stone rise at the head of the stair, facing it: the goal in sight up the hill */
@@ -418,7 +419,7 @@
       answer: function (r, api) { var a = api && api.sound ? api : Z && Z.api;
         if (r && r.ok && a && a.sound) { var sk3 = r.streak || 0; a.sound('game-sfx-rise', { vol: 0.6, rate: 1 + 0.03 * Math.min(10, sk3) }); setTimeout(function () { if (Z) a.sound('game-sfx-gate', { vol: 0.7 }); }, Z && Z.reduce ? 30 : 600);
           setTimeout(function () { if (!Z) return; if (r.stones && r.stones % 5 === 0) a.sound('game-sfx-horn', { vol: 0.6 }); else if (sk3 >= 3) a.sound('game-sfx-sparkle', { vol: 0.45, rate: 1 + 0.04 * Math.min(10, sk3 - 3) }); }, Z && Z.reduce ? 60 : 900); }   /* the water rises (a little higher in pitch on a streak), the gates swing, then the boat's horn every 5 locks, or a sparkle on a run of 3 or more */
-        if (on === 'sketch') return sketch.answer(r, api); next(r); return r && r.ok && !(Z && Z.reduce) ? 1000 : undefined; },   /* ask the core (#1391) to hold the next item while the lock fills and the boat glides */
+        if (on === 'sketch') return sketch.answer(r, api); next(r); return r && r.ok && !(Z && Z.reduce) ? 1300 : undefined; },   /* ask the core (#1391) to hold the next item while the lock fills and the boat glides */
       roundEnd: function (s) { if (on === 'sketch') return sketch.roundEnd(s); },
       destroy: function () { if (on === 'sketch') sketch.destroy(); if (Z && Z.S) Z.S.destroy(); Z = null; on = null; }
     };
@@ -440,12 +441,13 @@
       if (it.op === 'f.' && d[1] === 10) return late ? [d[0], 100] : [d[0] * 10, 100];
       if (it.op === 'h' && Math.round(d[0] * 100) % 10 === 0 && d[0] < 1 && late) return [clean(d[0] / 10), 0];
       return null; },
-    ramp: function (lv, st, items) { var pool = rampStage(lv, st, items) || items, rs = window.TLGAME.state && window.TLGAME.state(), ans = (rs && rs.round && rs.round.answers) || [],
+    ramp: function (lv, st, items) { var rs = window.TLGAME.state && window.TLGAME.state(), ans = (rs && rs.round && rs.round.answers) || [], two = ans.length >= 2 && !ans[ans.length - 1].ok && !ans[ans.length - 2].ok,
+        pool = rampStage(lv, two ? Math.max(0, st - 4) : st, items) || items,   /* two misses in a row: one step easier until he is right again */
         seen = ans.slice(-8).map(function (a) { return JSON.stringify(a.d); }), fresh = pool.filter(function (d) { return seen.indexOf(JSON.stringify(d)) < 0; });   /* no item twice within 8 locks (a missed one still comes back: the core brings it) */
       return fresh.length ? fresh : pool; },
     pace: function (ms) { return !(ms > 0) || window.innerWidth < 600 ? '' : ms <= 6000 ? 'On time for Shabbos' : 'Keep climbing to Shabbos'; },   /* his pace as the story's clock (core pace hook), not seconds a number; none on a phone, where the top pills would stack */
     inputFor: function (it) { var s = window.TLGAME.state && window.TLGAME.state(), m = s && s.round && s.round.mode; if (m === 'boss' || m === 'place') return 'pad';
-      var op = it.op; if ((op === 'f.' || op === 'h') && s && s.round && s.round.stones >= 10 && s.round.stones % 3 === 1 && !it.follow) return 'pad';   /* late in a run, every third lock he writes the number himself, as on the lesson's check */
+      var op = it.op; if ((op === 'f.' || op === 'h') && s && s.round && s.round.stones >= 6 && s.round.stones % 2 === 1 && !it.follow) return 'pad';   /* from the 6th lock, every other lock he writes the number himself, as on the lesson's check */
       return op === 'f.' || op === 'h' ? 'fill' : op === 'm' ? 'cents' : op === '×' || op === '÷' ? 'slide' : op === '+' || op === '-' ? 'step' : 'pad'; },
     fill: function (it) { var st = window.TLGAME.state && window.TLGAME.state(), tenths = [], bare = !!(st && st.round && st.round.stones >= 2); for (var t = 0; t <= 10; t++) tenths.push({ at: t / 10, label: t === 0 ? '0' : t === 10 ? '1' : bare && t !== 5 ? '' : '0.' + t });   /* only the tenths are labelled (in D2 he counts the hundredth lines himself); from the third lock only 0, 0.5 and 1, so he counts the tenths too (no label to copy) */
       return { min: 0, max: 1, step: 0.01, marks: tenths, count: it.op === 'h' }; },
