@@ -303,7 +303,7 @@
       Z.flag = new T.Mesh(pg, new T.MeshStandardMaterial({ color: 0x2b5fb3, side: T.DoubleSide })); Z.flag.position.set(-0.55, 1.68, 1.55); Z.boat.add(Z.flag);
       sc.add(Z.boat);
       /* the harbour models from the shared library (game-boat-2, game-lockgate-2, game-shul-2, game-house-2); the drawn ones stay if a model cannot load */
-      S.model('game-boat-2').then(function (m) { if (!m || !Z || !Z.boat) return; var bb = new T.Box3().setFromObject(m), sz = bb.getSize(new T.Vector3()), k = 4.4 / (sz.z || 1);
+      S.model('game-boat-3').then(function (m) { if (!m || !Z || !Z.boat) return; var bb = new T.Box3().setFromObject(m), sz = bb.getSize(new T.Vector3()), k = 4.4 / (sz.z || 1);
         m.scale.setScalar(k); m.rotation.y = Math.PI; m.position.set(0, 0.62 - 0.75 * k, 0.45); m.traverse(function (e) { if (e.isMesh) { e.castShadow = true; e.receiveShadow = true; } }); Z.boat.add(m); Z.boatCode.visible = false; }).catch(function () {});
       S.model('game-lockgate-2').then(function (m) { if (!m || !Z) return; var lw = WIDE / 2 - 0.05, lh = DEPTH + 0.6;
         Z.gates.forEach(function (gate) { gate.children.forEach(function (hg) { var sd = hg.userData.sd, leaf = m.clone(); leaf.scale.setScalar(lh / 3.2); leaf.rotation.y = sd > 0 ? Math.PI : 0; leaf.position.set(0, -lh / 2, 0);
