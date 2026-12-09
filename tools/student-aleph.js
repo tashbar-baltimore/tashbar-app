@@ -141,7 +141,8 @@ function studentMarkdown(text) {
    on shared Chromebooks still open; later books get their own folder. */
 const BOOKS = [
  {num:1,handle:'aleph',dir:'',title:BOOK,blurb:'A lights-out mystery. A clue in Hebrew. A key hidden in the snow.',tone:'blue',mark:'✧'},
- {num:2,handle:'aleph2',dir:'book-2',title:'The Tunnel under the Old City',blurb:'A map torn in two. A tunnel under Yerushalayim. A key hidden since 1948.',tone:'plum',mark:'✦'}
+ {num:2,handle:'aleph2',dir:'book-2',title:'The Tunnel under the Old City',blurb:'A map torn in two. A tunnel under Yerushalayim. A key hidden since 1948.',tone:'plum',mark:'✦'},
+ {num:3,handle:'aleph3',dir:'book-3',title:'On Wings of Eagles',blurb:'A stolen sefer. A plane from Yemen. A key carried on wings of eagles.',tone:'green',mark:'❖'}
 ];
 function build(src, dest) {
   let total=0;
