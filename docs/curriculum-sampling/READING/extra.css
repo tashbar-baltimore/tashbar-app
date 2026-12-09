@@ -44,3 +44,8 @@ textarea.wr{width:100%;min-height:96px;border:2px solid #d8ccb1;border-radius:12
 .ask{font:700 19px Georgia,serif;text-align:center;margin:0 0 8px;color:#20352f}
 .remind{background:#eef6f1;border:2px solid #bcdccb;border-radius:14px;padding:10px 16px;margin:0 0 12px;font-size:16px}.remind ol{margin:4px 0 0;padding-left:22px}
 .tsay{background:#fff;border:2px solid #d8ccb1;border-radius:18px;padding:14px 18px;margin:0 0 14px;font:500 20px/1.45 system-ui;text-align:center}.tsay b{color:#1d6b52}
+.qtop{display:flex;align-items:center;gap:10px;margin:2px 0 14px}.qbar{flex:1;display:flex;gap:4px}.qbar i{flex:1;height:6px;border-radius:9px;background:#e6dcc5}.qbar i.on{background:#1d6b52}
+.qhelp{width:34px;height:34px;border-radius:50%;border:2px solid #d8ccb1;background:#fff;font:800 17px system-ui;color:#2f4a40;cursor:pointer}
+.passage.tap .s.lit{background:#fbe7a6;font-weight:600}
+h1.qh{font-size:clamp(22px,3.6vw,30px);margin:0 auto 12px}
+.remind{background:#eef6f1;border:0;border-radius:12px;padding:8px 14px;margin:0 0 12px;font:600 16px system-ui;text-align:center;color:#1d6b52}

@@ -89,6 +89,7 @@ why:'A “why” answer gives the reason. The page tells you.',
 frame:'Why? <b>Because ___.</b>',
 book:'The Bear on the Stairs',
 how:['Find what happened.','Look right before it or right after it for the reason.','Say it with “because”.'],
+steps1:['1. What happened?','2. Why? Look before or after.','3. Say “because”.'],
 start:{
  warm:{k:'choice',q:'A “why” answer often starts with …',opts:[['because',true],['where','Where asks for a place.'],['who','Who asks for a person.']],why:'Why? Because …'},
  tryit:{k:'choice',pic:'g2-bear-c1p1',text:['It was late.','Eli was in bed.','But he could not sleep.','Tomorrow was his birthday!'],q:'Why couldn’t Eli sleep?',opts:[['because tomorrow was his birthday',true],['because he was hungry','The page does not say that. Read the last line.'],['because the bed was too small','The page does not say that.']],why:'“Tomorrow was his birthday!”'}},
@@ -97,14 +98,14 @@ watch:{title:'Why was Eli scared?',pic:'g2-bear-c1p2',text:['Creak. Creak.','Som
  result:'He was scared <b>because something was on the stairs.</b>'},
 Q:'Why?',
 together:{ask:'Why did Eli grab Shmuli’s arm?',pic:'g2-bear-c1p4',text:['Shmuli put on his glasses.','The boys peeked out the door.','A big brown shape came up the stairs!','Eli grabbed Shmuli’s arm.'],steps:[
- {q:'Find what happened. Tap it.',k:'tap',ok:[3],nomsg:'Find where Eli grabbed Shmuli’s arm.',a:'Eli grabbed Shmuli’s arm.',hl:[3]},
- {q:'Now look right before it for the reason. Tap it.',k:'tap',ok:[2],nomsg:'Look at the line just before “Eli grabbed Shmuli’s arm.”',a:'“A big brown shape came up the stairs!”',hl:[2]},
- {q:'Say it with “because”.',k:'choice',opts:[['Because a big brown shape came up the stairs.',true],['Because he could not see.','Read the line before he grabbed the arm.'],['Because it was his birthday.','That is why he could not sleep.']],a:'Because a big brown shape came up the stairs.'}]},
+ {q:'What happened? Tap it.',k:'tap',ok:[3],nomsg:'Find where Eli grabbed Shmuli’s arm.',a:'Eli grabbed Shmuli’s arm.',hl:[3]},
+ {q:'Why? Tap the reason. Look right before it.',k:'tap',ok:[2],nomsg:'Look at the line just before “Eli grabbed Shmuli’s arm.”',a:'“A big brown shape came up the stairs!”',hl:[2]},
+ {q:'Now pick the “because” answer.',k:'choice',opts:[['Because a big brown shape came up the stairs.',true],['Because he could not see.','Read the line before he grabbed the arm.'],['Because it was his birthday.','That is why he could not sleep.']],a:'Because a big brown shape came up the stairs.'}]},
 own:[
  {ask:'Why did Eli think it was a bear?',pic:'g2-bear-c2p1',pos:'center 12%',text:['The shape had brown fur.','It had a big round head.','It was so big!','“It’s a bear!” said Eli.'],steps:[
-  {q:'Find what happened. Tap it.',k:'tap',ok:[3],nomsg:'Find where Eli says “bear”.',a:'Eli said, “It’s a bear!”',hl:[3]},
-  {q:'Now look right before it for the reason. Tap one.',k:'tap',ok:[0,1,2],nomsg:'Look at the lines before Eli talks.',a:'Brown fur. A big round head. So big!',hl:[0,1,2]},
-  {q:'Say it with “because”.',k:'choice',opts:[['Because it had brown fur and a big round head.',true],['Because it growled at him.','Did it growl? That is not on the page.'],['Because Abba told him.','That is not on the page.']],a:'Because it had brown fur and a big round head.'}]},
+  {q:'What happened? Tap it.',k:'tap',ok:[3],nomsg:'Find where Eli says “bear”.',a:'Eli said, “It’s a bear!”',hl:[3]},
+  {q:'Why? Tap a reason. Look right before it.',k:'tap',ok:[0,1,2],nomsg:'Look at the lines before Eli talks.',a:'Brown fur. A big round head. So big!',hl:[0,1,2]},
+  {q:'Now pick the “because” answer.',k:'choice',opts:[['Because it had brown fur and a big round head.',true],['Because it growled at him.','Did it growl? That is not on the page.'],['Because Abba told him.','That is not on the page.']],a:'Because it had brown fur and a big round head.'}]},
  {k:'choice',remind:true,pic:'g2-bear-c2p3',text:['Shmuli grabbed the pear.','“If it is a bear,” he said,','“I will give it a pear.”'],q:'Why did Shmuli grab the pear?',opts:[['because he would give it to the bear',true],['because he was hungry','Read what Shmuli said.'],['because Eli asked for it','That is not on the page.']],walk:['What happened: Shmuli grabbed the pear.','Right after, he says: “I will give it a pear.”','Because he would give it to the bear.']},
  {k:'choice',pic:'g2-bear-c2p4',text:['“Who is there?” called Shmuli.','The bear did not speak.','It just came up, step by step.','Eli hid behind a chair.'],q:'Why did Eli hide behind a chair?',opts:[['because the bear kept coming up',true],['because Shmuli called out','Shmuli asked who was there. Read what the bear did.'],['because he was playing a game','That is not on the page.']],walk:['What happened: Eli hid behind a chair.','Right before: “It just came up, step by step.”','Because the bear kept coming up.']}],
 show:[
