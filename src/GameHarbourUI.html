@@ -273,7 +273,7 @@
         if (Z.flag && !Z.reduce) Z.flag.rotation.y = Math.sin(t * 3.2) * 0.35;
         Z.gulls.forEach(function (gl) { var u = gl.userData, an = u.p + t * u.w * (Z.reduce ? 0 : 1); gl.position.set(Math.cos(an) * u.r, lockY(Z.lock) + u.h + Math.sin(t * 0.7 + u.p) * 0.3, Z.boatZ - 6 + Math.sin(an) * u.r); gl.rotation.y = -an; gl.scale.y = Z.reduce ? 1 : 1 + Math.sin(t * 6 + u.p) * 0.5; });
         var up = S.camera.aspect < 1;   /* a phone held upright: stand further back and look higher, so the boat shows above the keys */
-        var top = lockY(Z.lock) + 1; S.camera.position.set(up ? 0.6 : 1.4, top + (up ? 7.5 : 5.2), Z.boatZ + (up ? 12 : 8.5)); S.camera.lookAt(up ? 0 : 1.8, top - (up ? 2.6 : 1.2), Z.boatZ - (up ? -0.5 : 3));   /* the boat and the gauge low and left of centre: clear of the question card above and the keys at the right (a phone: above the keys) */ S.follow(S.camera.position);
+        var top = lockY(Z.lock) + 1; S.camera.position.set(up ? 0.6 : 1.4, top + (up ? 7.5 : 6.4), Z.boatZ + (up ? 12 : 7.5)); S.camera.lookAt(up ? 0 : 1.8, top - (up ? 2.6 : 1.4), Z.boatZ - (up ? -0.5 : 6.5));   /* the boat and the gauge low and left of centre: clear of the question card above and the keys at the right (a phone: above the keys) */ S.follow(S.camera.position);
       });
     }
     function next(r) { if (!Z || !Z.S || Z.S.flat) return; var t = Z.S.time;
