@@ -307,7 +307,9 @@
     var pace = '';
     if (R.mode !== 'place' && R.answers.length >= 5) {
       var oks = R.answers.filter(function (a) { return a.ok; }), acc = oks.length / R.answers.length;
-      if (acc >= 0.8) { var med = median(oks.map(function (a) { return a.ms; }).filter(function (x) { return x >= 400; })); pace = k.pill('rank', (med / 1000).toFixed(1) + ' seconds a ' + w('item') + ((lvOf(R.lv) || {}).best ? ' · your best ' + ((lvOf(R.lv).best) / 1000).toFixed(1) : '')); }
+      if (acc >= 0.8) { var med = median(oks.map(function (a) { return a.ms; }).filter(function (x) { return x >= 400; })), gp = null;
+        if (typeof g.pace === 'function') { try { gp = g.pace(med, (lvOf(R.lv) || {}).best || null, R); } catch (e) { gp = null; } }   /* a game may tell his pace in its own story (a clock to Shabbos, the tide), or '' to show none */
+        pace = typeof gp === 'string' ? (gp ? k.pill('rank', gp) : '') : k.pill('rank', (med / 1000).toFixed(1) + ' seconds a ' + w('item') + ((lvOf(R.lv) || {}).best ? ' · your best ' + ((lvOf(R.lv).best) / 1000).toFixed(1) : '')); }
     }
     var keys = '', pad, spotQ = '';
     if (R.multi) {   /* MULTI (G-E4): he taps every word that needs a fix (a tap again lets it go), then Check; the answer is the indices joined by ',' */
