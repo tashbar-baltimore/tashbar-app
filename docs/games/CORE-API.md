@@ -102,6 +102,7 @@ TLGAME.register({
      cents (G-E1X): cents(item) gives { pre: '$7 and', coins: [{ name: 'dime', value: 10 }, { name: 'penny', value: 1 }], max: 99 }; he taps a
      coin (or the keys 1-4) to lay it out, Undo or Backspace takes the last back; the tray shows the coins and the cents laid out, never the
      dollars added in; the answer is the number of cents; a miss says "You laid out 7 dimes, 9 pennies"; each change calls world.cents({ cents, item }).
+     A fill gauge of hundredths (50 or more steps, a multiple of 10) gets a zoom beside it on the tenth he is in, its lines 22 units apart, so he can count them.
      While he works with build, fill, step, slide or cents, his value never shows in the question's {in}. */
   inputFor: function (item) { return 'spot'; }, spot: function (item) { return ['We', 'saw', 'dovid', 'today.']; }, blocks: function (item) { return ['c', 'a', 'n', "'", 't']; }, targets: function (item) { return [{ v: 'atlantic', name: 'the Atlantic Ocean' }, { v: 'pacific', name: 'the Pacific Ocean' }]; },
   pad: { neg: true, dot: true },                  /* optional (2026-12-03): a minus key (−) and a point key (.) on the pad, for integers and decimals; the page and the server both count the same number typed another way as right (".75" for 0.75, "7.0" for 7; gcSame_) */
@@ -113,6 +114,7 @@ TLGAME.register({
        The core already plays the map, round and chapter-test music and the start, chapter and mastery jingles; register({ music: { map, play, boss } }) picks other kit loops. */
     item: function (item) {},      /* a new item is up (with liveGate: call api.live() once its targets are on screen) */
     answer: function (res) {},     /* res: { ok, item, ms, streak, stones, need, n (answers so far) } - make the world react within 100 ms */
+                                   /* on a right answer it may return a number of ms (up to 1600) for the core to wait before the next item, so the boy sees the move (the Harbour: the lock fills, the gates swing, the boat glides) */
     roundEnd: function (sum) {},   /* sum: { right, of, stars, medianMs, best, newBest, cents, qualified, mastered } */
     finale: function (o, api) { return 1600; },   /* optional: the goal was just reached (o: { stones, need, mode, lv }); play your big moment (a door swings open) and return how many ms to show it, at most 2000. The round is saved meanwhile; the end card waits for it. Not called when he closes mid-round. */
     destroy: function () {}
