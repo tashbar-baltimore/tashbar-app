@@ -11,8 +11,6 @@ function sgRoute_(e) {
   var p = (e && e.parameter) || {};
   if (p.canteen === '1' || p.so === '1') return null;                 /* canteen kiosk and daily sign-off: unchanged */
   if (p.pl === '1' && p.check === '1') return null;                   /* a boy's placement check: unchanged */
-  if (p.ms === '1' && p.staff === '1' && p.old === '1') return null;  /* old teacher page, only for checking written work */
-  if (p.pf === '1' && typeof pfDoGet_ === 'function') return pfDoGet_(e);   /* PATHFINDER (Phase 1): a boy's Pathfinder, or a staff report (&report=id) */
   if (p.sg === '1') return sgPage_();
   if (p.pp === '1' && typeof ppPage_ === 'function') return ppPage_();   /* Access.js: the parent portal */
   if (p.cp === '1' && typeof cpPage_ === 'function') return cpPage_();   /* Access.js: Curriculum Preview (staff) */
@@ -29,52 +27,29 @@ function sgQuest_() {
   try { bar += HtmlService.createHtmlOutputFromFile('JellyTrail').getContent(); } catch (e) {}   /* 2026-11-24 HoS: the Sufganiyah jelly trail, a Chanukah store item (window.tlJellyOn) */   /* 2026-11-23 HoS: Chanukah olive oil, the default trail through 3 Tevet 5787 (window.tlOilOn) */
   try { bar += HtmlService.createHtmlOutputFromFile('PathfinderCard').getContent(); } catch (e) {}
   try { bar += HtmlService.createHtmlOutputFromFile('FireLinks').getContent(); } catch (e) {}   /* EVERYTHING ON FIREBASE: links from web.app carry the sign-in (FireBridge.js) */
-  try { bar += HtmlService.createHtmlOutputFromFile('PathfinderGo').getContent(); } catch (e) {}   /* v7.2 Stage 5: opens the first lesson after a TEST boy's Pathfinder day-1 screens (inert otherwise) */
-  try { bar += HtmlService.createHtmlOutputFromFile('HomePage').getContent(); } catch (e) {}
-  try { bar += HtmlService.createHtmlOutputFromFile('SignInEnergy').getContent(); } catch (e) {}   /* 2026-11-18 HoS: the first page, super-upgraded energy look (off switch TL_SIGNIN_V6=false) */
-  try { bar += HtmlService.createHtmlOutputFromFile('Warp3D').getContent(); } catch (e) {}   /* 2026-11-23: the 3D journey: galaxy keypad, hyperspace sign-in, 3D welcome and map home (off switch TL_W3D=false) */
+  try { bar += HtmlService.createHtmlOutputFromFile('SignIn').getContent(); } catch (e) {}   /* HoS 2026-12-02: THE ONE SIGN-IN SCREEN (the Gate), replacing HomePage, SignInEnergy, Warp3D and CalmScreens. It lifts the cover below */
   try { bar += HtmlService.createHtmlOutputFromFile('KidReminders').getContent(); } catch (e) {}   /* Access.js: reminders from home pop up at their time */   /* the front home page: logo, code pad, flying subjects, encouraging messages */   /* PATHFINDER: "Start your Pathfinder" card on his home screen */
-  try { bar += HtmlService.createHtmlOutputFromFile('CalmScreens').getContent(); } catch (e) {}   /* HoS 2026-11-19: no flashing opening screens, pop-ups that do not blink, a calmer home. LAST: it lifts the cover below */
   var i = page.lastIndexOf('</body>');
   if (bar) page = i < 0 ? page + bar : page.slice(0, i) + bar + page.slice(i);
-  if (bar.indexOf('__tlCalm') >= 0) { var hd = page.indexOf('</head>');   /* the cover: nothing is drawn until the last layer is ready (CalmScreens lifts it; it lifts itself after 4 s) */
+  if (bar.indexOf('__tlSignIn') >= 0) { var hd = page.indexOf('</head>');   /* the cover: nothing is drawn until the sign-in is ready (SignIn.html lifts it; it lifts itself after 4 s) */
     var cover = '<style id="tl-boot-css">html.tl-boot,html.tl-boot body{background:#0B0630!important}html.tl-boot body>*{visibility:hidden!important}html.tl-boot::after{content:"";position:fixed;inset:0;z-index:2147483647;background:#0B0630}</style><script>document.documentElement.classList.add("tl-boot");setTimeout(function(){document.documentElement.classList.remove("tl-boot");},4000);</script>';
     if (hd >= 0) page = page.slice(0, hd) + cover + page.slice(hd); }
-  return HtmlService.createHtmlOutput(tlSound_(tlTheme_(page, 'boy')))
+  return HtmlService.createHtmlOutput(tlTheme_(page, 'boy'))   /* no tlSound_ (2026-12-02): its floating 🎵 (43 guest sounds) was a second music door on the sign-in; the boy's music is in Me (Music.html), which hid it after sign-in anyway */
     .setTitle('Tashbar Learning · Middle School')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.DEFAULT);
 }
 function sgPage_() {
   var page = HtmlService.createHtmlOutputFromFile('StaffScreen').getContent(), add = '';
-  try { add = HtmlService.createHtmlOutputFromFile('StaffMore').getContent(); } catch (e) {}
-  try { add += HtmlService.createHtmlOutputFromFile('StaffClasses').getContent(); } catch (e) {}   /* Your Classes & Bucket (ClassesBucket.js), right after StaffMore */
-  try { add += HtmlService.createHtmlOutputFromFile('StoreStaff').getContent(); } catch (e) {}   /* v162: Store orders (real prizes, refunds, tzedakah totals) */   /* v128 (DECISION 2230): Messages, My classes, My lessons */
-  try { add += HtmlService.createHtmlOutputFromFile('StaffPlus').getContent(); } catch (e) {}   /* v176: tabs (Today, General Studies, Limudei Kodesh grid, Levels), clean header, filters (StaffViews.js). LAST, so it sees every button */
-  try { add += HtmlService.createHtmlOutputFromFile('StaffDesk').getContent(); } catch (e) {}   /* v182: picks, notes, shout-outs, This week (StaffNotes.js); right AFTER StaffPlus (uses window.SPX) */
-  try { add += HtmlService.createHtmlOutputFromFile('StaffLive').getContent(); } catch (e) {}
-  try { add += HtmlService.createHtmlOutputFromFile('StaffAccess').getContent(); } catch (e) {}
-  try { add += HtmlService.createHtmlOutputFromFile('SchoolBuilderPage').getContent(); } catch (e) {}   /* v266 takeover3: Schools & Families front door + See what the kids see banner (SchoolBuilder.js) */   /* Access.js: schools, roles, parents (Head of School and school admins) */   /* v197: walk-around (phone), class Olam Haba sky, Torah moments, bechina day, Parsha of the week; LAST (uses SPX and SPD) */
   try { add += HtmlService.createHtmlOutputFromFile('FireLinks').getContent(); } catch (e) {}   /* EVERYTHING ON FIREBASE: links from web.app carry the sign-in (FireBridge.js) */
   try { add += HtmlService.createHtmlOutputFromFile('ScreenFit').getContent(); } catch (e) {}   /* SCREEN-FIT safety net (yosef@ audit 2026-11-18 0945-ET): full-screen boxes that do not fit scroll */
-  try { add += HtmlService.createHtmlOutputFromFile('StaffReviewPage').getContent(); } catch (e) {}
-  try { add += HtmlService.createHtmlOutputFromFile('StuckSpotsPage').getContent(); } catch (e) {}
-  try { add += HtmlService.createHtmlOutputFromFile('DepartmentsPage').getContent(); } catch (e) {}
-  try { add += HtmlService.createHtmlOutputFromFile('DeptTodoUI').getContent(); } catch (e) {}
-  try { add += HtmlService.createHtmlOutputFromFile('DeptCurrUI').getContent(); } catch (e) {}   /* HoS 2026-11-18: the department head's Curriculum tab + niche departments (DeptCurr.js) */   /* HoS 2026-11-18: Departments Phase 2, the To do board (DeptTodo.js) */   /* HoS 2026-11-18: Departments, Phase 1 (Departments.js) */   /* HoS 2026-11-18: Where kids get stuck (StuckSpots.js), read only */   /* v387 Teaching rule Stage C: rebbe view, automatic and slipping (StaffReview.js) */
-  try { add += HtmlService.createHtmlOutputFromFile('DeptMapUI').getContent(); } catch (e) {}
-  try { add += HtmlService.createHtmlOutputFromFile('SkillFlowUI').getContent(); } catch (e) {}   /* HoS 2026-11-19: the Skill flow chart (SkillFlow.js), opened from the Course map tab */   /* HoS 2026-11-18: the Course map (every subject, level and lesson in teaching order, gaps) + curriculum/placement band at the top (DeptMap.js) */
-  try { add += HtmlService.createHtmlOutputFromFile('StudentLookupUI').getContent(); } catch (e) {}   /* STUDENT LOOKUP (HoS 2026-11-18): Find a student, one page, everything changeable (StudentLookup.js) */
-  try { add += HtmlService.createHtmlOutputFromFile('GradeIntakeUI').getContent(); } catch (e) {}   /* LEARN BY LEVEL section 3: Class lists, Grades to confirm, Move up, Learn by level on the student page (GradeIntake.js) */
-  try { add += HtmlService.createHtmlOutputFromFile('StaffLibrary').getContent(); } catch (e) {}
-  try { add += HtmlService.createHtmlOutputFromFile('StaffTeach').getContent(); } catch (e) {}   /* HoS 2026-11-21 simplify step 5: WHAT WE TEACH, the Curriculum area's one view (StaffHome.html draws it there) */
-  try { add += HtmlService.createHtmlOutputFromFile('BlockBuildersData').getContent() + HtmlService.createHtmlOutputFromFile('BlockBuildersUI').getContent() + HtmlService.createHtmlOutputFromFile('BlockBuildersStaff').getContent(); } catch (e) {}   /* HoS 2026-11-22: Block Builders workbook teacher board (Reports), before StaffHome so its tile sees #bbs-btn */
-  try { add += HtmlService.createHtmlOutputFromFile('CoreWriteStaff').getContent(); } catch (e) {}   /* Core Growth (job T): the teacher's writing inbox (Reports), before StaffHome so its tile sees #cws-btn */
-  try { add += HtmlService.createHtmlOutputFromFile('StaffHome').getContent(); } catch (e) {}
+  try { add += HtmlService.createHtmlOutputFromFile('BlockBuildersData').getContent() + HtmlService.createHtmlOutputFromFile('BlockBuildersUI').getContent(); } catch (e) {}   /* HoS 2026-11-22: Block Builders workbook teacher board (Reports), before StaffHome so its tile sees #bbs-btn */
   try { add += HtmlService.createHtmlOutputFromFile('StaffHub').getContent(); } catch (e) {}   /* the curriculum pages, light (the server's saved list, no lessons loaded); StaffPortal puts them in its page */
   try { add += HtmlService.createHtmlOutputFromFile('StaffPortal').getContent(); } catch (e) {}
   try { add += HtmlService.createHtmlOutputFromFile('PortalProgress').getContent(); } catch (e) {}   /* HoS 2026-12-01: Progress (Today, General Studies, Limudei Kodesh) in the portal, one page */   /* HoS 2026-12-01: TASHBAR LEARNING, the new staff portal (front door over the classic screen; every box opens the real tool) */   /* HoS 2026-11-19: the new staff home (5 areas: Students, Today, Curriculum, Reports, School). LAST: it organizes all the others */   /* Library & One-Tap Command Center (Library.js); floating button, own overlay, LAST */
   try { add += HtmlService.createHtmlOutputFromFile('PortalMessages').getContent(); } catch (e) {}
+  try { add += HtmlService.createHtmlOutputFromFile('PortalWriting').getContent(); } catch (e) {}   /* Writing inbox */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalBechina').getContent(); } catch (e) {}   /* Bechina: who is ready, Passed with Undo, the sheet, Bechina day */
   try { add += HtmlService.createHtmlOutputFromFile('PortalBoy').getContent(); } catch (e) {}
   try { add += HtmlService.createHtmlOutputFromFile('PortalReports').getContent(); } catch (e) {}
   try { add += HtmlService.createHtmlOutputFromFile('PortalClasses').getContent(); } catch (e) {}
@@ -82,9 +57,25 @@ function sgPage_() {
   try { add += HtmlService.createHtmlOutputFromFile('PortalCanteen').getContent(); } catch (e) {}
   try { add += HtmlService.createHtmlOutputFromFile('PortalReportCard').getContent(); } catch (e) {}   /* Teachers › Track progress › Report cards (src/ReportCard.js) */   /* canteen hours and the Canteen Crew */   /* one door: My profile (the top bar button) */   /* one door: Administration › Grades and classes › Classes */   /* one door: Teachers › Track progress › Steps climbed (the classic Reports area) */   /* one door (docs/ONE-DOOR.md): the rest of a boy's page (his map, picks, work, parent report, parents) */   /* Messages: one inbox, answer a boy once */
   try { add += HtmlService.createHtmlOutputFromFile('PortalStudy').getContent(); } catch (e) {}   /* Teachers › Give work › Independent Study: the board (docs/staff/INDEPENDENT-STUDY-PLAN.md part 2) */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalYC').getContent(); } catch (e) {}   /* one door: Your Classes split into its own pages (Class schedule, Work for a day, right now, Worksheets, Who gets what, when, Teacher Time for the school) */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalWalk').getContent(); } catch (e) {}   /* one door: Walk-around and Same-step groups */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalFlow').getContent(); } catch (e) {}   /* one door: Skill flow chart */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalLib').getContent(); } catch (e) {}   /* one door: Playlists */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalAdmin').getContent(); } catch (e) {}   /* one door: Music for everyone, Store orders, Staff accounts */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalTrack').getContent(); } catch (e) {}   /* one door: Forgot a skill, Where boys get stuck, Lesson problem reports, Stars and certificates, Monthly prizes */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalGapMap').getContent(); } catch (e) {}   /* Games Sprint G-GAPMAP: Teachers › Track progress › Games gap map (src/GameGapMap.js) */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalLevels').getContent(); } catch (e) {}   /* one door: Set levels (and who has no level) */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalGrades').getContent(); } catch (e) {}   /* one door: Grades and class lists */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalAccess').getContent(); } catch (e) {}   /* one door: Parents, Who sees which boys, Move boys between schools */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalFamily').getContent(); } catch (e) {}   /* one door: Friday family message, Family contacts */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalWorkbook').getContent(); } catch (e) {}   /* one door: Workbook pages (needs BlockBuildersData and BlockBuildersUI, loaded above) */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalWeek').getContent(); } catch (e) {}   /* one door: This week (summary, Parsha and Chumash, the Arena, one goal for the class) */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalChidon').getContent(); } catch (e) {}   /* one door: Class Chidon */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalDept').getContent(); } catch (e) {}   /* one door: Departments */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalSchools').getContent(); } catch (e) {}   /* one door: Schools, families and pods */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalLessonPlan').getContent(); } catch (e) {}   /* one door: a lesson's plan, opened from the lesson in the curriculum */
+  try { add += HtmlService.createHtmlOutputFromFile('PortalMore').getContent(); } catch (e) {}   /* one door: Learn by level on his page, Work given log, Pathfinder export (the last classic features) */
   var i = page.lastIndexOf('</body>'); if (add) page = i < 0 ? page + add : page.slice(0, i) + add + page.slice(i);
-  if (add.indexOf('id="sh-css"') >= 0) { var hd = page.indexOf('</head>');   /* HoS 2026-11-20: no flash of the old pills, banners and header while the boys load (StaffHome.html styles html.sh-boot) */
-    if (hd >= 0) page = page.slice(0, hd) + '<script>try{var t=JSON.parse(sessionStorage.getItem("tl-session")||"null");if(t&&t.role==="staff"&&t.token&&Date.now()-(t.at||0)<216e5)document.documentElement.classList.add("sh-boot");}catch(e){}</script>' + page.slice(hd); }
   return HtmlService.createHtmlOutput(tlTheme_(page, 'staff'))
     .setTitle('Tashbar Learning · Staff')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1')

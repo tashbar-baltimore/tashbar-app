@@ -15,7 +15,9 @@ function seed() {
   const H = (s, c) => vm.runInContext('msHash_(' + JSON.stringify(s) + ',' + JSON.stringify(c) + ')', rt.ctx);
   const boys = [['TESTSS01', 'Made-up Fifth', '6501', 'grade 5'], ['TESTSS02', 'Made-up Third', '6502', 'grade 3'], ['TESTSS03', 'Made-up First', '6503', 'grade 1'], ['TESTSS04', 'Made-up Seventh', '6504', 'grade 7'], ['TESTSS05', 'Made-up Fourth', '6505', 'grade 4']];
   const roster = bk.tabs.MS_Roster.rows; boys.forEach((b, i) => { const row = roster[0].map(() => ''); row[0] = b[0]; row[1] = b[1]; row[5] = 'sssalt' + i; row[6] = H('sssalt' + i, b[2]); row[7] = true; row[8] = b[3]; roster.push(row); });
-  vm.runInContext("CacheService.getScriptCache().put('ms_tok_ss-staff', JSON.stringify({role:'staff',sid:null,pid:null,staff:null,who:{id:'SST',name:'Made-up Rebbe',role:'head'}}), 3600)", rt.ctx);
+  if (!bk.tabs.MS_Staff) { bk.tabs.MS_Staff = { rows: [['Staff ID', 'Name', 'Salt', 'Code hash', 'Active', 'Role', 'AM', 'PM']] }; bk.order.push('MS_Staff'); }
+  bk.tabs.MS_Staff.rows.push(['SST', 'Made-up Rebbe', 'sst', H('sst', '9911'), true, 'head', '', '']);   /* a staff record, as every real staff member has (the canteen tools check it) */
+  vm.runInContext("CacheService.getScriptCache().put('ms_tok_ss-staff', JSON.stringify({role:'staff',sid:null,pid:null,staff:{id:'SST',name:'Made-up Rebbe',role:'head'},who:{id:'SST',name:'Made-up Rebbe',role:'head'}}), 3600)", rt.ctx);
   const place = (sid, key, level) => { try { call('libApply', 'ss-staff', { action: 'place', boys: [sid], key, level }); } catch (e) {} };
   place('TESTSS01', 'MATH', 5); place('TESTSS01', 'READ', 5); place('TESTSS02', 'MATH', 3); place('TESTSS02', 'READ', 3); place('TESTSS03', 'MATH', 1); place('TESTSS04', 'MATH', 7); place('TESTSS05', 'READ', 4);
   place('TESTSS01', 'LANG', 5); place('TESTSS01', 'SCI', 5); place('TESTSS01', 'SOC', 5);   /* Students (2026-12-01): one boy with more subjects than fit on his row */

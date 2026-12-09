@@ -265,12 +265,21 @@ function ycBoyNow(token, sid) {
 YC.SUBJ = [['READ', 'Reading'], ['LANG', 'Writing'], ['MATH', 'Math'], ['K:CHU', 'Chumash'], ['K:RAS', 'Rashi'], ['K:MSH', 'Mishnah'], ['K:GEM', 'Gemara'], ['HEB', 'Lashon Hakodesh'],
   ['SCI', 'Science'], ['SOC', 'Social Studies'], ['COMP', 'Computing'], ['ELEC', 'Electives'], ['VOC', 'Trades'], ['LIFE', 'Life & Money']];
 YC.MAXCORE = 8; YC.MAXADD = 12;
+/* THE GAME IS THE PRACTICE (master prompt 1.4, school 2026-12-03: "when something's assigned, the game should be the drills"): the games a
+   teacher can put on a boy's list (Teachers > Give work > Change his list), from the game core (GameCore.js GC_GAMES). */
+function ycGamesFor_() {
+  if (typeof GC_GAMES !== 'object' || !GC_GAMES) return [];
+  return Object.keys(GC_GAMES).map(function (k) { return { k: k, name: GC_GAMES[k].name, subj: GC_GAMES[k].subj || '' }; });
+}
 /* THE STANDARD LIST (autopilot, HoS 2026-12-01: "the core subjects, then the add-ons. Kodesh should be separate."; plan:
    docs/staff/INDEPENDENT-STUDY-PLAN.md). A boy the afternoon covers who has no list of his own gets this one; a teacher's own list
    always wins. Kodesh, Electives and Trades are left out on purpose (each gets its own overhaul); a teacher may still add them by hand.
    Each "at his level" line opens his next lesson in that subject (ycNowIds_: his level, the lessons in teaching order, the first built
    one he has not mastered). The review line opens the Quick review of his due old lessons (MasteryReview.html's schedule, st.mr). */
-YC.AUTO = { core: [{ t: 'subj', k: 'MATH' }, { t: 'subj', k: 'READ' }, { t: 'subj', k: 'LANG' }, { t: 'review' }],
+/* GAMES (HoS 2026-12-02, docs/GAME-PLAN.md section 0: "when we talk about independent study, when we talk about what a kid needs to do every
+   day, and this is going to be part of the plan"): the standard list also has the math facts game, The Sky Bridges ({t:'game', k:'sky'}),
+   every day until he has built every bridge (src/GameCore.js gcBucketLine_: done = one round today; left out for K-1; once every level is done it comes back for one short review round when he has played none in 7 days). */
+YC.AUTO = { core: [{ t: 'subj', k: 'MATH' }, { t: 'game', k: 'sky' }, { t: 'subj', k: 'READ' }, { t: 'subj', k: 'LANG' }, { t: 'review' }],
   addons: [{ t: 'subj', k: 'SCI' }, { t: 'subj', k: 'SOC' }, { t: 'subj', k: 'COMP' }] };
 YC.REVIEW = 'MR.REVIEW';   /* the review line's id: ClassMode.html starts the Quick review for it */
 function ycSubjName_(k) { var x = YC.SUBJ.filter(function (y) { return y[0] === k; })[0]; return x ? x[1] : k; }
@@ -288,6 +297,7 @@ function ycCleanItems_(list, max) {
     x = x || {};
     if (x.t === 'subj' && YC.SUBJ.some(function (y) { return y[0] === x.k; })) return { t: 'subj', k: x.k, name: ycSubjName_(x.k) + ' at his level' };
     if (x.t === 'review') return { t: 'review', name: 'Review of old lessons' };
+    if (x.t === 'game' && typeof GC_GAMES === 'object' && GC_GAMES[x.k]) return { t: 'game', k: String(x.k), name: GC_GAMES[x.k].name + ' (game)' };
     var id = String(x.id || ''); if (x.t === 'lesson' && (names[id] || built[id])) return { t: 'lesson', id: id, name: names[id] || id };
     if (x.t === 'sheet') { var sh = ycSheetRow_(id); if (sh && sh.j.ready) return { t: 'sheet', id: sh.key, name: sh.j.title }; }
     return null;
@@ -316,7 +326,8 @@ function ycMasteredToday_(sid, day) {
 function ycReviewDue_(sid, date) {
   var st = {}; try { msStateRowOf_(sid).forEach(function (r) { if (String(r[0]) === sid) st = JSON.parse(r[1]) || {}; }); } catch (e) { return 0; }
   var M = st.mr || {}, p = String(date || '').split('-').map(Number), t = p.length === 3 ? Math.floor(Date.UTC(p[0], p[1] - 1, p[2]) / 864e5) : 0;
-  return Object.keys(M).filter(function (id) { return !/^(SIM|TCH)/.test(id) && Array.isArray(M[id]) && Number(M[id][1]) <= t; }).length;
+  var G = {}; try { Object.keys(GC_GAMES).forEach(function (k) { Object.keys(GC_GAMES[k].masters || {}).concat(Array.isArray(GC_GAMES[k].practices) ? GC_GAMES[k].practices : []).forEach(function (id) { G[id] = 1; }); }); } catch (e) {}   /* a skill a game keeps strong (masters) or practises (practices, BOTH skills: DailyPlan.js tdlPracticeFor_) is reviewed in the game (master prompt 1.4) */
+  return Object.keys(M).filter(function (id) { return !/^(SIM|TCH)/.test(id) && !G[id] && Array.isArray(M[id]) && Number(M[id][1]) <= t; }).length;
 }
 function ycMasteredEver_(sid) { var st = {}; try { msStateRowOf_(sid).forEach(function (r) { if (String(r[0]) === sid) st = JSON.parse(r[1]) || {}; }); } catch (e) {} try { return sgMastered_(st) || {}; } catch (e) { return {}; } }
 /* his bucket today, resolved: which lesson each line opens, what is done; null = no bucket / nothing he can do */
@@ -326,6 +337,7 @@ function ycBucketNow_(sid, st, now) {
   if (!b || !(b.j.core || []).length) return null;
   var N = ycNowIds_(sid), today = ycMasteredToday_(sid, st.date), ever = null, usedToday = {};
   var line = function (x) {
+    if (x.t === 'game') { try { return typeof gcBucketLine_ === 'function' ? gcBucketLine_(sid, x.k, st.date) : null; } catch (e) { return null; } }   /* a practice game (GameCore.js) */
     if (x.t === 'review') { var due = ycReviewDue_(sid, st.date); return due ? { t: 'review', k: 'REVIEW', name: 'Quick review', skill: YC.REVIEW, lesson: due + (due === 1 ? ' old lesson' : ' old lessons') + ' to keep strong' } : null; }
     var o = { t: x.t, name: x.name, k: x.t === 'subj' ? x.k : ycKeyOf_(x.id) };
     if (x.t === 'subj') {
@@ -594,7 +606,8 @@ function ycStudyBoard(token, sids) {
     });
     return { id: sid, name: ros[sid].name, grade: g, levels: lv, own: own, ownList: own ? { core: ownRow.j.core || [], addons: ownRow.j.addons || [] } : null, list: B ? B.view : null, yday: ycMasteredToday_(sid, yday).length, stuck: stuck, ready: ready };
   }).filter(Boolean);
-  return { auto: st0.auto, date: clk.date, boys: boys, standard: { core: ycCleanItems_(YC.AUTO.core, YC.MAXCORE), addons: ycCleanItems_(YC.AUTO.addons, YC.MAXADD) }, subjects: YC.SUBJ.map(function (y) { return { k: y[0], name: y[1] }; }) };
+  return { auto: st0.auto, date: clk.date, boys: boys, standard: { core: ycCleanItems_(YC.AUTO.core, YC.MAXCORE), addons: ycCleanItems_(YC.AUTO.addons, YC.MAXADD) }, subjects: YC.SUBJ.map(function (y) { return { k: y[0], name: y[1] }; }),
+    games: ycGamesFor_() };
 }
 /* move a level up or down (delta +1 / -1) or set it (level) for one boy or many; his list follows by itself */
 function ycStudyLevel(token, sids, k, delta, level) {

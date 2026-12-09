@@ -1,0 +1,98 @@
+<script>
+/* GameKitPlay.html: THE VOICE and THE DIRECTOR of the game kit (games master prompt 2.0, Part 4, gate 0 a and c; board row G-KIT).
+   TLVoice (B5, VOICE FIRST; HoS 2026-12-03: "the sound is behind the runner", "the voice is like a little bit double"):
+     - one queue: never two voices at once, and a line never plays over itself;
+     - a question line (say(text, { q: true })) goes first: it stops a waiting or playing extra line; extra lines wait for quiet and are
+       dropped when they waited too long (stale), never played late over the next question;
+     - lead(text): the seconds the line takes, so the game puts the choices (doors, gates, stars) at least max(3 s, the line) after it
+       starts: TLVoice.answerAt(text) = now + that; timed from the line, never from a timer that does not know the line;
+     - it speaks through the app's voice (TLWorld.say when there is one, else the browser's speech); recorded clips (clip: url) play first;
+     - log: every line { k: 'say', t, dur, text } (t in seconds since TLVoice.start()), the shape tools/game-check reads.
+   TLDirector (B1 and Part 1 item 9: never repetitive):
+     - make({ pieces: [{ id, hard, calm, own }], min: 6, max: 8, key }) then run() gives a run's order of set pieces (about 30 s each):
+       6-8 pieces, never the same piece twice in a row, a calm piece after every hard one, and never the same order as the last run
+       (kept per key on this device);
+     - mark(what): logs "something new" ({ k: 'new', t, what }); fresh() gives the longest stretch with nothing new (must be <= 15 s).
+   Both are game-neutral: a game gives its own lines and pieces. */
+(function () {
+  var W = window; if (W.TLVoice) return;
+  function now() { return (W.performance ? performance.now() : Date.now()) / 1000; }
+
+  /* ---------------- the voice ---------------- */
+  var V = { log: [], t0: now(), q: [], cur: null, rate: 0.42, quiet: false };
+  function est(text) { var w = String(text || '').trim().split(/\s+/).filter(Boolean).length; return Math.max(0.8, w * V.rate + 0.3); }
+  function speakRaw(line, done) {
+    var fin = false, end = function () { if (fin) return; fin = true; clearTimeout(line.guard); done(); };
+    line.guard = setTimeout(end, (line.dur + 1.5) * 1000);   /* the queue never sticks, even when speech gives no end */
+    if (V.quiet) return setTimeout(end, line.dur * 1000);
+    try {
+      if (line.clip) { var a = new Audio(line.clip), fell = false, fall = function () { if (fell) return; fell = true; line.clip = ''; try { a.pause(); } catch (e) {} speakText(line, end); };   /* once: a bad clip falls back to speech one time, never twice */
+        line.audio = a; a.onended = end; a.onerror = fall; try { var pr = a.play(); if (pr && pr.catch) pr.catch(fall); } catch (e) { fall(); } return; }
+      speakText(line, end);
+    } catch (e) { setTimeout(end, line.dur * 1000); }
+  }
+  function speakText(line, end) {
+    if (W.TLWorld && TLWorld.say) { line.utt = true; try { TLWorld.say('', line.text, { force: true }); } catch (e) {} setTimeout(end, line.dur * 1000); return; }   /* utt set, so stopping it cancels the speech */
+    if (!W.speechSynthesis) { setTimeout(end, line.dur * 1000); return; }
+    var u = new SpeechSynthesisUtterance(line.text); u.rate = 1; u.onend = end; u.onerror = end; line.utt = u; speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }
+  function stopCur() { var c = V.cur; if (!c) return; V.cur = null; try { if (c.audio) c.audio.pause(); } catch (e) {} try { if (c.utt && W.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} clearTimeout(c.guard);
+    var l = V.log[V.log.length - 1]; if (l && l.line === c) l.dur = +(now() - V.t0 - l.t).toFixed(2); }
+  function pump() {
+    if (V.cur || !V.q.length) return;
+    var line = V.q.shift(); if (!line.q && now() - line.at > (line.stale || 2.5)) return pump();   /* an extra line that waited too long is dropped, never played late */
+    V.cur = line; V.log.push({ k: 'say', t: +(now() - V.t0).toFixed(2), dur: line.dur, text: line.text, q: !!line.q, line: line });
+    speakRaw(line, function () { if (V.cur === line) V.cur = null; pump(); });
+  }
+  var TLVoice = {
+    start: function () { V.t0 = now(); V.log = []; V.q = []; stopCur(); },
+    say: function (text, o) { o = o || {}; if (!text) return 0; var line = { text: String(text), q: !!o.q, clip: o.clip || '', at: now(), stale: o.stale, dur: o.dur || est(text) };
+      if (line.q) { if (V.cur && V.cur.q && V.cur.text === line.text) return V.cur.dur; V.q = []; if (V.cur) stopCur(); V.q.push(line); }   /* a question goes first: extra lines and any older question give way (never an old question over the new one) */
+      else { if (V.q.some(function (l) { return l.text === line.text; }) || (V.cur && V.cur.text === line.text)) return 0; V.q.push(line); }   /* never the same line twice at once */
+      pump(); return line.dur; },
+    lead: function (text) { return Math.max(3, est(text)); },
+    /* call it right after say(text, { q: true }): the time the choices may arrive (the question now playing or waiting, then its lead) */
+    answerAt: function (text) { var wait = V.q.filter(function (l) { return l.q; }).reduce(function (a, l) { return a + l.dur; }, 0) + (V.cur && V.cur.q ? Math.max(0, V.cur.dur - (now() - V.t0 - V.log[V.log.length - 1].t)) : 0);
+      return now() + wait + TLVoice.lead(text); },
+    busy: function () { return !!V.cur || V.q.length > 0; },
+    cancel: function () { V.q = []; stopCur(); },
+    quiet: function (b) { V.quiet = !!b; },
+    log: function () { return V.log.map(function (l) { return { k: l.k, t: l.t, dur: l.dur, text: l.text, q: l.q }; }); },
+    est: est
+  };
+
+  /* ---------------- the director ---------------- */
+  function make(o) {
+    o = o || {}; var P = (o.pieces || []).slice(), min = o.min || 6, max = o.max || 8, key = 'tl-dir-' + (o.key || 'game'), seed = o.seed || Math.floor(Math.random() * 1e9), news = [], t0 = now();
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    function lastOrder() { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; } }
+    function ok(seq) { for (var i = 1; i < seq.length; i++) { if (seq[i].id === seq[i - 1].id) return false; if (seq[i - 1].hard && !seq[i].calm) return false; } return true; }
+    var D = {
+      pieces: P,
+      run: function (n) {
+        if (P.length < 2) return P.slice();
+        var len = n || (min + Math.floor(rnd() * (max - min + 1))), prev = lastOrder(), best = null, tries;
+        for (tries = 0; tries < 400; tries++) {
+          var seq = [], pool = [];
+          /* each piece once before any comes back; then the pool refills */
+          while (seq.length < len) { if (!pool.length) { pool = P.slice(); for (var i = pool.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = pool[i]; pool[i] = pool[j]; pool[j] = t; } }
+            var k = 0; while (k < pool.length && seq.length && ((pool[k].id === seq[seq.length - 1].id) || (seq[seq.length - 1].hard && !pool[k].calm))) k++;
+            seq.push(pool.splice(k < pool.length ? k : 0, 1)[0]); }
+          var ids = seq.map(function (p) { return p.id; }).join(',');
+          if (ok(seq) && (!prev || ids !== prev)) { best = seq; break; }
+          if (!best && ok(seq)) best = seq;
+        }
+        best = best || P.slice(0, len);
+        try { localStorage.setItem(key, JSON.stringify(best.map(function (p) { return p.id; }).join(','))); } catch (e) {}
+        t0 = now(); news = []; return best;
+      },
+      mark: function (what) { news.push({ k: 'new', t: +(now() - t0).toFixed(2), what: String(what) }); },
+      log: function () { return news.slice(); },
+      fresh: function (until) { var end = until == null ? now() - t0 : until, at = 0, gap = 0; news.concat([{ t: end }]).forEach(function (e) { if (e.t - at > gap) gap = e.t - at; at = e.t; }); return +gap.toFixed(2); }
+    };
+    return D;
+  }
+  W.TLVoice = TLVoice;
+  W.TLDirector = { make: make };
+})();
+</script>

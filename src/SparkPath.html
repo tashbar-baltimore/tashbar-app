@@ -751,7 +751,7 @@ function renderDone(){
   }
   const n=R.results.filter(Boolean).length, pass=n===3, L=R.L;
   let paid=false;
-  if(pass&&!S.done[L.id]){S.done[L.id]=true;S.cash+=20;paid=true;save();burst();}
+  if(pass&&!S.done[L.id]){S.done[L.id]=true;S.cash+=20;paid=true;save();burst(); setTimeout(()=>lib('unlock'),900);}
   spPost({done:L.id,pass});
   updCash();
   const nextI=R.i+1<LEVELS.length?R.i+1:null;
@@ -793,6 +793,7 @@ const ITEMS={
       const ok= it.goal==='lit'? s==='lit' : (s==='open'&&!hasGap);
       const why= s==='short'?'That made a short circuit. It gets hot!': s==='burnt'?'The LED popped. It needs a resistor.': s==='dim'?'Too much resistance: the flow is too small to light it.': s==='open'&&it.goal==='lit'?'The loop is still open somewhere.':'';
       if(!ok&&why&&!isCheck){ $('#fb').innerHTML=''; }
+      if(s==='lit') lib('zap');
       const fin=done(ok, why);
       if(!ok&&why&&!isCheck){ $('#fb').insertAdjacentHTML('afterbegin',`<div class="fb info">${why}</div>`); }
       if(fin||isCheck){ el.querySelectorAll('[data-slot]').forEach(g=>{g.style.pointerEvents='none';g.removeAttribute('tabindex');}); $('#test').disabled=true; }
@@ -818,7 +819,7 @@ const ITEMS={
     document.getElementById('gg').style.fill=`color-mix(in srgb, var(--glow) ${Math.round(b*100)}%, var(--glass))`;
     if(b>.7&&!fin) held+=dt; else if(!fin) held=Math.max(0,held-dt*.5);
     $('#gbar').style.width=Math.min(100,held/it.secs*100)+'%'; $('#gtxt').textContent=`Bright time: ${Math.min(held,it.secs).toFixed(1)} of ${it.secs} seconds`;
-    if(held>=it.secs&&!fin){fin=true; btn.disabled=true; done(true,'You made electricity with motion, just like a power plant.');}
+    if(held>=it.secs&&!fin){fin=true; btn.disabled=true; lib('zap'); done(true,'You made electricity with motion, just like a power plant.');}
     GEN=requestAnimationFrame(loop); };
   stopGen(); GEN=requestAnimationFrame(loop);
  },

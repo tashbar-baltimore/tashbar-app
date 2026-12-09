@@ -1,6 +1,6 @@
 <script>
 /* BLOCK BUILDERS WORKBOOK player (HoS 2026-11-22: "a mix of A and B, the full shebang").
-   The boy opens his workbook (the 📘 button on his Math map). Every job has two parts:
+   The boy opens his workbook from the Workshop in the Golden City (ShCity.html: a shell page, SHK.host, draws the top). Every job has two parts:
      1. WATCH ME (B): Dot or Tenzi says the job's words out loud, then the job's example plays one step per tap,
         with the numbers on the mat and the blocks moving (ones snap into a new ten, a ten breaks into 10 ones).
      2. THE WORKBOOK PAGE (A + B): the page itself, as printed, with the boy's name and today's date on it.
@@ -32,18 +32,13 @@
 
  /* ---------------- CSS ---------------- */
  function css(){ if(document.getElementById('bbx-css')) return; const s=document.createElement('style'); s.id='bbx-css'; s.textContent=`
-#bbx{position:fixed;inset:0;z-index:2147482000;background:#e9edf4;color:#1d2433;font:16px/1.4 'Nunito','Segoe UI',system-ui,sans-serif;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none}
+#bbx{position:relative;flex:1 1 auto;min-height:0;color:#1d2433;font:16px/1.4 'Nunito','Segoe UI',system-ui,sans-serif;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none}
 #bbx *{box-sizing:border-box}
 #bbx button:not(.tlk){font:inherit;color:inherit;cursor:pointer}
-.bbx-top{flex:none;display:flex;align-items:center;gap:8px;padding:8px 12px;background:#1d2433;color:#fff;min-height:56px}
-.bbx-top .tlk{flex:none}
-@media (max-width:520px){.bbx-top:has(.tlk-back.tlk-back-k3){flex-wrap:wrap}.bbx-top:has(.tlk-back.tlk-back-k3) .t{flex:1 1 calc(100% - 140px);order:2}.bbx-top:has(.tlk-back.tlk-back-k3) .tlk-pill{order:3}.bbx-top:has(.tlk-back.tlk-back-k3) .tlk-tool{margin-left:auto}}
-.bbx-top .t{flex:1;min-width:0;font-weight:800;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bbx-top .t small{display:block;font-weight:600;font-size:12px;opacity:.75}
-.bbx-ib{border:0;background:rgba(255,255,255,.14);color:#fff!important;border-radius:12px;min-width:44px;height:44px;padding:0 12px;font-weight:800;font-size:16px;display:inline-flex;align-items:center;gap:6px}
-.bbx-ib.on{background:#f08a24}
 .bbx-star{background:#ffd34d;color:#1d2433!important}
 .bbx-scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
+.bbx-row{flex:none;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:0 14px 6px;flex-wrap:wrap}
+.bbx-row .tlk-pill{flex:none}
 .bbx-wrap{max-width:900px;margin:0 auto;padding:14px 12px 120px}
 .bbx-cover{background:linear-gradient(135deg,#2a6fdb,#7b4fd6);color:#fff;border-radius:22px;padding:22px 20px;box-shadow:0 8px 24px rgba(42,111,219,.25);position:relative;overflow:hidden}
 .bbx-cover h1{margin:0 0 4px;font-size:28px;line-height:1.1;padding-right:70px}
@@ -68,7 +63,6 @@
 .bbx-jt .bbx-sh{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}.bbx-jt .bbx-sh .tlk-pill{font-size:11px;padding:2px 6px}
 .bbx-cover{box-shadow:none}#bbx .bbx-cover .who{background:none;padding:0;border:0;box-shadow:none;font-size:17px;line-height:1.35}
 .bbx-tools{align-items:center}.bbx-tools .tlk-pill{font-size:14px;padding:8px 12px}
-.bbx-top .tlk-pill{flex:none}
 .bbx-band>div:first-child{min-width:0}.bbx-band .tlk-pill{white-space:normal}
 #bbx .bbx-ph:has(.tlk-tool){align-items:center}#bbx .bbx-ph .tlk.tlk-tool{width:44px;height:44px;min-width:44px;font-size:17px}
 .bbx-pnote{border:0}.bbx-done{box-shadow:none}.bbx-job small .tlk-pill{font-size:12px;padding:2px 8px;margin-left:4px}.bbx-job.soon .tlk-pill{white-space:normal}.bbx-soon .tlk-pill{white-space:normal}
@@ -185,10 +179,7 @@
 .bbx-done h2{font-size:30px;margin:8px 0}
 .bbx-timer{font-variant-numeric:tabular-nums}
 /* the door on the map */
-#bbx-door{position:fixed;right:52px;top:calc(env(safe-area-inset-top) + 14px);z-index:60;border:2px solid rgba(255,255,255,.7);border-radius:999px;background:linear-gradient(135deg,#2a6fdb,#7b4fd6);color:#fff;font:900 14px/1 'Nunito',system-ui,sans-serif;height:38px;padding:0 12px 0 8px;box-shadow:0 4px 12px rgba(42,111,219,.45);display:flex;align-items:center;gap:6px;cursor:pointer;animation:bbxdoor 2.6s ease-in-out 3}
-#bbx-door .i{font-size:20px;line-height:1}
 @keyframes bbxdoor{0%,100%{transform:none}50%{transform:scale(1.07)}}
-body.bbx-open>:not(#bbx):not(script):not(style):not(#bbx-pad){visibility:hidden!important}
 @media (max-width:560px){ .bbx-cover .bl{display:none} .bbx-cover h1{padding-right:0} .bbx-paper{padding:14px 10px 50px} .bbx-band h2{font-size:21px} .bbx-it .tx{font-size:15px} .bbx-nd b{min-width:80px} .bbx-foot{left:10px;right:10px} }
 @media (prefers-reduced-motion:reduce){ #bbx *{animation:none!important;transition:none!important} }
 `; document.head.appendChild(s); }
@@ -452,24 +443,28 @@ body.bbx-open>:not(#bbx):not(script):not(style):not(#bbx-pad){visibility:hidden!
    ${sib&&sc/g.length<.8?`<p style="color:#a85a12;font-weight:800">Sheet B has the same job with new numbers. One more try makes it strong!</p>`:''}
    <div class="bbx-cta">${sib?KB(0,'Sheet B: more practice',`data-bb="job" data-j="${sib.id}" data-direct="1"`):''}${nx?KB(1,'Next job',`data-bb="job" data-j="${nx.id}"`):''}${KB(0,'My workbook','data-bb="home"')}</div></div></div>`; }
 
- function topHTML(){ const j=X.job; if(X.view==='home') return `${window.TLK?TLK.home('data-bb="close"','',TLK.young(window.TL_MAP&&TL_MAP.grade)):'<button type="button" class="bbx-ib" data-bb="close" aria-label="Home">🏠</button>'}<div class="t">📘 My Workbook<small>Block Builders</small></div>${KT(X.mute?'🔕':'🔔',X.mute?'Sound off: turn it on':'Sound on: turn it off','data-bb="mute"')}`;
-  const sec=secOf(j.sec); const g=X.cj?X.cj.filter(c=>c.graded):[], okN=g.filter(c=>X.ok[c.id]).length;
-  return `${window.TLK?TLK.back('data-bb="home"','',TLK.young(window.TL_MAP&&TL_MAP.grade))+TLK.home('data-bb="close"','',TLK.young(window.TL_MAP&&TL_MAP.grade)):'<button type="button" class="bbx-ib" data-bb="home" aria-label="Back to my workbook">◀ 📘</button>'}<div class="t">Job ${j.n} · ${E(j.title)}<small>${E(sec.name)}${j.sheet?' · Sheet '+j.sheet:''}</small></div>${X.view==='page'&&!X.pencil?KL('prog',okN+' of '+g.length+' right'):''}${KT(X.mute?'🔕':'🔔',X.mute?'Sound off: turn it on':'Sound on: turn it off','data-bb="mute"')}`; }
+ /* THE TOP IS THE SHELL'S (one-door cleanup, 2026-12-03): the house, Back, the plaque, the clock and his money come from SHK.host (ShCity.html).
+    The workbook names the page and says what Back does; one small row under it holds the page's progress and the sound switch. */
+ function head(){ const H=X.host; if(!H) return; const j=X.job;
+  if(X.view==='home'||!j){ H.title('Block Builders','My Workbook'); H.back(null); return; }
+  H.title('Job '+j.n+' · '+j.title,secOf(j.sec).name+(j.sheet?' · Sheet '+j.sheet:'')); H.back(()=>{ save(true); X.view='home'; X.job=null; X.sel=null; hush(); clearInterval(X.timer); draw(); }); }
+ function rowHTML(){ const g=X.job&&X.cj?X.cj.filter(c=>c.graded):[], okN=g.filter(c=>X.ok[c.id]).length;
+  return `${X.view==='page'&&!X.pencil&&X.job?KL('prog',okN+' of '+g.length+' right'):''}${KT(X.mute?'🔕':'🔔',X.mute?'Sound off: turn it on':'Sound on: turn it off','data-bb="mute"')}`; }
  function toolsHTML(){ const T=(k,lab)=>X.tool===k?KL('now',lab):KB(0,lab,`data-tool="${k}"`,'tlk-small');
   return `<div class="bbx-tools">${T('tap','Tap')}${T('pen','Pen')}${['#1d2433','#2a6fdb','#d64545'].map(c=>`<button type="button" class="bbx-tl${X.color===c&&X.tool==='pen'?' on':''}" data-color="${c}" aria-label="pen color"><i style="background:${c}"></i></button>`).join('')}${T('erase','Eraser')}${KB(0,'Undo','data-bb="undo"','tlk-small')}${KB(0,'Clear pen','data-bb="clear"','tlk-small')}${X.job.ex?KB(0,'Watch me','data-bb="watch"','tlk-small'):''}${X.pencil?KL('now','Pencil page')+KB(0,'Stop pencil page','data-bb="pencil"','tlk-small'):KB(0,'Pencil page','data-bb="pencil" title="Write every answer with the pen, like on paper"','tlk-small')}</div>`; }
 
- function draw(){ if(!X.open) return; css(); let r=document.getElementById('bbx'); if(!r){ r=document.createElement('div'); r.id='bbx'; document.body.appendChild(r); }
+ function draw(){ if(!X.open||!X.host) return; css(); let r=document.getElementById('bbx'); if(!r){ r=document.createElement('div'); r.id='bbx'; X.host.body.appendChild(r); } head();
   let body='';
   if(X.view==='home') body=`<div class="bbx-scroll">${homeHTML()}</div>`;
   else if(X.view==='watch') body=`<div class="bbx-scroll">${watchHTML()}</div>`;
   else if(X.view==='done') body=`<div class="bbx-scroll">${doneHTML()}</div>`;
   else body=toolsHTML()+`<div class="bbx-scroll" id="bbx-sc"><div class="bbx-wrap" style="${colVars()}"><div class="bbx-paper${X.tool!=='tap'?' pen':''}" id="bbx-paper">${paperHTML(X.job)}<canvas class="bbx-ink" id="bbx-ink"></canvas></div></div></div>`;
   const sc=document.getElementById('bbx-sc'), keep=sc?sc.scrollTop:0;
-  r.innerHTML=`<div class="bbx-top">${topHTML()}</div>${body}<div class="bbx-pad${X.sel?' on':''}${X.sel&&X.selLet?' let':''}" id="bbx-pad"></div>`;
+  r.innerHTML=`<div class="bbx-row">${rowHTML()}</div>${body}<div class="bbx-pad${X.sel?' on':''}${X.sel&&X.selLet?' let':''}" id="bbx-pad"></div>`;
   if(X.view==='page'){ const s2=document.getElementById('bbx-sc'); if(s2) s2.scrollTop=keep; inkSize(); padDraw(); }
  }
  /* redraw only one item (fast typing on a slow Chromebook) */
- function drawItem(c){ const el=document.querySelector(`#bbx [data-it="${c.id}"]`); if(!el){ draw(); return; } const n=el.querySelector('.no'); const tmp=document.createElement('div'); tmp.innerHTML=itemHTML(c,n?n.textContent:''); el.replaceWith(tmp.firstChild); const top=document.querySelector('#bbx .bbx-top'); if(top) top.innerHTML=topHTML(); padDraw(); }
+ function drawItem(c){ const el=document.querySelector(`#bbx [data-it="${c.id}"]`); if(!el){ draw(); return; } const n=el.querySelector('.no'); const tmp=document.createElement('div'); tmp.innerHTML=itemHTML(c,n?n.textContent:''); el.replaceWith(tmp.firstChild); const row=document.querySelector('#bbx .bbx-row'); if(row) row.innerHTML=rowHTML(); padDraw(); }
 
  /* ---------------- number pad ---------------- */
  function padDraw(){ const p=document.getElementById('bbx-pad'); if(!p) return; p.classList.toggle('on',!!X.sel); p.classList.toggle('let',!!(X.sel&&X.selLet)); if(!X.sel){ p.innerHTML=''; return; }
@@ -534,8 +529,9 @@ body.bbx-open>:not(#bbx):not(script):not(style):not(#bbx-pad){visibility:hidden!
   if(X.pencil) X.tool='pen';
   X.view=direct||started||(!j.ex&&!j.says)?'page':'watch'; if(X.view==='page') startTimer(); draw(); if(X.view==='watch') say(j.says); }
  function startTimer(){ if(!X.job||!X.job.timed||X.done) return; clearInterval(X.timer); X.t0=Date.now()-(X.vals._t||0)*1000; X.timer=setInterval(()=>{ const s=Math.round((Date.now()-X.t0)/1000); X.vals._t=s; X.timeTxt=Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); const el=document.querySelector('#bbx [data-bb="time"]'); if(el) el.textContent=X.timeTxt; if(X.view!=='page'){ clearInterval(X.timer); X.timer=null; } },1000); }
- X.openBook=function(jobId){ X.open=true; document.body.classList.add('bbx-open'); X.view='home'; X.sel=null; css(); draw(); loadMine().then(()=>{ if(X.view==='home') draw(); if(jobId) openJob(jobId); }); };
- X.close=function(){ save(true); X.open=false; document.body.classList.remove('bbx-open'); hush(); clearInterval(X.timer); const r=document.getElementById('bbx'); if(r) r.remove(); };
+ /* mount(h, jobId): the workbook inside a shell host page (h = SHK.host(...), ShCity.html place 'blockbuilders'); the host's onClose calls X.close() */
+ X.mount=function(h,jobId){ X.host=h; X.open=true; X.view='home'; X.job=null; X.sel=null; css(); draw(); loadMine().then(()=>{ if(X.view==='home') draw(); if(jobId) openJob(jobId); }); };
+ X.close=function(){ if(!X.open) return; save(true); X.open=false; X.host=null; hush(); clearInterval(X.timer); const r=document.getElementById('bbx'); if(r) r.remove(); };
 
  /* ---------------- events ---------------- */
  document.addEventListener('click',e=>{ const root=document.getElementById('bbx'); if(!root||!root.contains(e.target)) return;
@@ -547,13 +543,13 @@ body.bbx-open>:not(#bbx):not(script):not(style):not(#bbx-pad){visibility:hidden!
    if(filled(c,vals)) tryCheck(c); else { if(rest.length){ X.sel={id:c.id,k:rest[0]}; } save(); draw(); } return; }
   if(t.dataset.pc){ const c=X.cj.find(x=>x.id===t.dataset.pc); if(!c) return; const st=(X.picSt[c.id]=X.picSt[c.id]||{}); st[t.dataset.pk]=!st[t.dataset.pk]; bbS('tick'); X.dirty=1; save(); drawItem(c); return; }
   if(t.dataset.ring){ const c=X.cj.find(x=>x.id===t.dataset.ring); const st=(X.picSt[c.id]=X.picSt[c.id]||{}); st.ring=!st.ring; bbS('pop'); save(); drawItem(c); return; }
-  if(t.dataset.bd){ const c=X.cj.find(x=>x.id===t.dataset.bd); if(!c||X.ok[c.id]) return; const vals=(X.vals[c.id]=X.vals[c.id]||{}); const p=String(vals.b||'0,0').split(','); let tt=+p[0]||0, oo=+p[1]||0; const v=t.dataset.bv;
-   if(v==='ok'){ tryCheck(c); return; } if(v==='t+') tt=Math.min(12,tt+1); if(v==='o+') oo=Math.min(25,oo+1); if(v==='t-') tt=Math.max(0,tt-1); if(v==='o-') oo=Math.max(0,oo-1); bbS(v==='t+'||v==='o+'?'place':'pop'); vals.b=tt+','+oo; if(X.bad) delete X.bad[c.id]; save(); drawItem(c); return; }
+  if(t.dataset.bd){ const c=X.cj.find(x=>x.id===t.dataset.bd); if(!c||X.ok[c.id]) return; const vals=(X.vals[c.id]=X.vals[c.id]||{}); const p=String(vals.b||'0,0').split(','); let tt=+p[0]||0, oo=+p[1]||0; const v=t.dataset.bv, tt0=tt, oo0=oo;
+   if(v==='ok'){ tryCheck(c); return; } if(v==='t+') tt=Math.min(12,tt+1); if(v==='o+') oo=Math.min(25,oo+1); if(v==='t-') tt=Math.max(0,tt-1); if(v==='o-') oo=Math.max(0,oo-1); if(tt===tt0&&oo===oo0) bbS('bump'); else if(v==='t+'||v==='o+') bbS('land')||bbS('place'); else bbS('pop'); vals.b=tt+','+oo; if(X.bad) delete X.bad[c.id]; save(); drawItem(c); return; }
   if(t.dataset.teach){ const c=X.cj.find(x=>x.id===t.dataset.teach); const it=c.it; const op=it.op||'+'; X.wex={t:op==='-'?'borrow':'carry',a:it.a,b:it.b}; if(it.c!=null) X.wex={t:'text',lines:['Add the ones of all three numbers: '+[it.a,it.b,it.c].map(n=>n%10).join(' + ')+' = '+[it.a,it.b,it.c].reduce((s,n)=>s+n%10,0)+'.','Write the ones digit. Carry the tens of that number into the carry box.','Add all the tens and the carry.']}; X.wstep=0; X.view='watch'; X.sel=null; draw(); say(exLines(X.wex)[0]); return; }
   if(t.dataset.tool){ X.tool=t.dataset.tool; X.autoPen=0; X.sel=null; draw(); return; }
   if(t.dataset.color){ X.color=t.dataset.color; X.tool='pen'; X.autoPen=0; X.sel=null; draw(); return; }
   const a=t.dataset.bb;
-  if(a==='close'){ X.close(); return; }
+  if(a==='close'){ if(X.host) X.host.close('back'); else X.close(); return; }
   if(a==='home'){ save(true); X.view='home'; X.job=null; X.sel=null; hush(); clearInterval(X.timer); draw(); return; }
   if(a==='job'){ save(true); openJob(t.dataset.j,!!t.dataset.direct); return; }
   if(a==='mute'){ X.mute=!X.mute; if(X.mute) hush(); draw(); return; }
@@ -576,14 +572,9 @@ body.bbx-open>:not(#bbx):not(script):not(style):not(#bbx-pad){visibility:hidden!
  window.addEventListener('resize',()=>{ if(X.open&&X.view==='page'){ clearTimeout(X.rz); X.rz=setTimeout(draw,150); } });
  document.addEventListener('visibilitychange',()=>{ if(document.hidden&&X.open) save(true); });
 
- /* ---------------- the door on the boy's Math map ---------------- */
- function eligible(){ const live=window.BB_LIVE; if(live==='off') return false; const id=me().id; if(!id) return false; if(live==='all') return true; if(/^TEST/.test(id)) return true; if(live==='test') return false;
-  try{ const M=window.TL_MAP||(typeof TL_MAP!=='undefined'?TL_MAP:null); const m=M&&M.subjects&&M.subjects.MATH; const lv=m&&Number(m.level); return lv>=2&&lv<=4; }catch(e){ return false; } }
- function door(){ try{ const on=!X.open&&typeof A!=='undefined'&&A&&A.view==='hub'&&document.body.classList.contains('gm-on')&&typeof GM!=='undefined'&&GM&&(GM.tab==='map'&&(!GM.world||GM.world==='MATH')||GM.tab==='home')&&eligible();
-   let d=document.getElementById('bbx-door');
-   if(on&&!d){ css(); d=document.createElement('button'); d.type='button'; d.id='bbx-door'; d.setAttribute('aria-label','Open my Block Builders workbook'); d.innerHTML='<span class="i">📘</span><span>Workbook</span>'; d.addEventListener('click',()=>X.openBook()); document.body.appendChild(d); }
-   else if(!on&&d) d.remove(); }catch(e){} }
- if(!window.BBX_STAFF){ setInterval(door,800); if(/workbook/.test(location.hash)) setTimeout(()=>{ if(typeof A!=='undefined'&&A&&A.st) X.openBook(); },1500); }
+ /* (one-door cleanup, 2026-12-03: the floating "Workbook" button over the old map is deleted. The one door is the Workshop in the Golden City,
+    ShCity.html place 'blockbuilders'; a #workbook link opens that place.) */
+ if(!window.BBX_STAFF&&/workbook/.test(location.hash)) setTimeout(()=>{ try{ if(typeof A!=='undefined'&&A&&A.st&&window.SHK) SHK.go('blockbuilders'); }catch(e){} },1500);
 
  /* for the teacher board (BlockBuildersStaff.html): one boy's page, read only, with his writing */
  X.paper=function(jobId,saved,strokes,name,mount){ const j=B().byId[jobId]; if(!j) return; css(); const keep={cj:X.cj,vals:X.vals,ok:X.ok,first:X.first,miss:X.miss,bad:X.bad,picSt:X.picSt,sel:X.sel,done:X.done,pencil:X.pencil,checked:X.checked};

@@ -10,6 +10,13 @@
 5. **One gold button per screen.** On the boys' side, only today's lesson has a gold **Start**; every other way to practice is a quiet button.
 6. **No feature is lost.** Before an old file is deleted, every row for it in the feature lists below has a home in the new screens (or a written HoS decision to drop it).
 
+## No check before a lesson (HoS decision, 2026-12-01)
+His words: "lets take out all pathfinder tests and pre lesson checks for now. i think they are anticlimactic and drag the excitement a little down. maybe lets offer the pathfinder as a separate test and assessment ... a bonus option at the end of a lesson as a bonus round", and "Just jump right into the lesson, right into a hook, and then right into learning, and then right into earning money".
+- Start always opens the lesson. Nothing pops before it. Switches (all 'off'; 'on' brings one back): `PF_LC_BEFORE` (level check, `src/PathfinderCard.html`), `CU_PRE` (unit pre-check) and `CU_GATE` (unit check of an earlier unit he finished but did not pass), both `src/CoreUnits.html`, `AD_FAST` (Fast track, `src/Adapt.html`), `OB_READY` (One Bite ready check, `src/OneBite.html`).
+- The 25% pay cut for a level whose check is not taken is off: `PF_REWARD.ON = false` (`src/PathfinderGate.js`). Every lesson pays in full.
+- Nothing is deleted. The engines stay for a later opt-in, bonus or staff assessment (step 2: a bonus offer at the end of a lesson, unit or level). Today a boy can still take his level check by choice from My learning (the "Level check" stop, or the quiet "Level check" button).
+- Test: `tests/lib/shell-startnow.js`.
+
 ## How the tests hold it (`tests/lib/onedoor.js`)
 - They count what is left of the old screens: every use of an old screen in the boys' shell (`src/Sh*.html`, `src/ShellKit.html`), and on the staff portal (`src/StaffPortal.html`) every tool that opens the classic staff screen, two doors to the same classic tool, tools that are only a description, the "Classic staff screen" button, and words about the app.
 - Each count must be at or below its number in `tests/onedoor-baseline.json`. **The numbers may only go down.** When you remove a door, lower the number in the same pull request. Never raise a number; never add a new kind of old door.
@@ -27,7 +34,7 @@ HOME:  ★ Start  (today's lesson: the ONLY gold Start)
  Me:          my picture, ONE scoreboard (money and my rank: badges live inside the rank), My week, My stuff,
               settings (sound, finger effects, music), Talk to my Rebbe, notes from home, Olam Haba (no counter)
  Free time:   flies him up to THE GOLDEN CITY (HoS approval 2026-12-01: "don't make the student experience boring"):
-              the Game Pavilion (Mistake Detective, Kodesh Quest, Joke Book; opens after his work), the Store, the Canteen
+              the Game Pavilion (every learning game on the game core, Mistake Detective, Kodesh Quest, Joke Book; open all day), the Store, the Canteen
 ```
 - Clean and easy, never boring: the pictures, the flights, the petals behind the cards and the Golden City stay; what goes is the second and third door to the same thing.
 - Scoreboards: **money and one rank**. XP, the bosses-beaten count, the stamps and mitzvos counters and the Olam Haba pearls stop being shown as scores (the learning and the progress behind them stay).
@@ -50,5 +57,5 @@ TODAY (the front page): my class now, boys who need me, work waiting to be check
 1. This page, the feature lists and the counting test.
 2. Staff: the Today front page; the Classic button and the words about the app removed.
 3. Boys: the home with one Start and four doors; one money history; one scoreboard.
-4. Staff sections rebuilt one by one, until 0 tools open the classic screen; then the classic staff screen is deleted.
+4. Staff sections rebuilt one by one, until 0 tools open the classic screen; then the classic staff screen is deleted. **Done 2026-12-02** (StaffScreen.html keeps only sign-in and the staff data; `tests/lib/staffportal.js` opens every portal tool).
 5. Boys: the inner doors rebuilt (level checks, Chumash page, Daily Mix, Kinder Kriyah, Block Builders, Chumash Lab, the tour), the old layers switched off, then the old files deleted.
