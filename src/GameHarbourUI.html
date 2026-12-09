@@ -296,7 +296,7 @@
         if (on === 'sketch') return; if (Z && o && o.n) { var v = Math.max(0.04, o.k / o.n); Z.base = v; if (Z.busy) Z.pend = v; else Z.want = v; } },
       answer: function (r, api) { var a = api && api.sound ? api : Z && Z.api;
         if (r && r.ok && a && a.sound) { a.sound('game-sfx-rise', { vol: 0.6 }); setTimeout(function () { if (Z) a.sound('game-sfx-gate', { vol: 0.7 }); }, Z && Z.reduce ? 30 : 600); }   /* the water rises, then the gates swing */
-        if (on === 'sketch') return sketch.answer(r, api); next(r); },
+        if (on === 'sketch') return sketch.answer(r, api); next(r); return r && r.ok && !(Z && Z.reduce) ? 1300 : undefined; },   /* ask the core (#1391) to hold the next item while the lock fills and the boat glides */
       roundEnd: function (s) { if (on === 'sketch') return sketch.roundEnd(s); },
       destroy: function () { if (on === 'sketch') sketch.destroy(); if (Z && Z.S) Z.S.destroy(); Z = null; on = null; }
     };
