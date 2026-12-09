@@ -434,13 +434,13 @@
     if (show != null && !L.count) { var sk = Math.round((Number(show) - L.min) / L.step); if (sk >= 0 && sk <= L.n) out += fill ? '<path d="M8 ' + pos(sk) + 'H76" stroke="#1f8a4c" stroke-width="4" stroke-dasharray="6 4"/>' : '<circle cx="' + pos(sk) + '" cy="40" r="15" fill="none" stroke="#1f8a4c" stroke-width="4"/>'; }
     if (fill && L.n >= 50 && L.n % 10 === 0) {   /* a zoom on the tenth he is in: the hundredths spaced wide enough to count (gate 2 review: 2.6 px apart smeared together) */
       var g = L.n / 10, t0 = Math.min(L.n - g, Math.floor(L.k / g) * g), zp = function (k) { return 260 - 220 * (k - t0) / g; }, zv = function (k) { var q = { count: L.count, min: L.min, step: L.step, d: L.d, k: k }; return lineVal(q); };
-      out += '<path d="M66 ' + pos(t0 + g) + 'L134 40M66 ' + pos(t0) + 'L134 260" stroke="#7d93ab" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>';
-      out += '<rect x="134" y="40" width="44" height="220" rx="6" fill="#e8f2fb" stroke="#24405e" stroke-width="2"/>';
-      if (L.k > t0) { var zk = zp(Math.min(L.k, t0 + g)); out += '<rect x="136" y="' + zk + '" width="40" height="' + (260 - zk) + '" fill="#3d8fd6" opacity=".85"/>'; }
-      for (var zz = t0; zz <= t0 + g; zz++) { var zy = zp(zz), zm = zz === t0 || zz === t0 + g; out += '<path d="M' + (zm ? 134 : 150) + ' ' + zy + 'H178" stroke="#24405e" stroke-width="' + (zm ? 2.4 : 1.4) + '"/>'; }
-      out += '<text x="184" y="46" font-size="16" font-weight="700" fill="#24405e">' + esc(zv(t0 + g)) + '</text><text x="184" y="266" font-size="16" font-weight="700" fill="#24405e">' + esc(zv(t0)) + '</text>';
-      if (L.k >= t0 && L.k <= t0 + g) out += '<path d="M128 ' + zp(L.k) + 'H182" stroke="#0e5aa6" stroke-width="3.5" stroke-linecap="round"/>';
-      W0 = 236;
+      out += '<path d="M108 ' + pos(t0 + g) + 'L150 40M108 ' + pos(t0) + 'L150 260" stroke="#7d93ab" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>';
+      out += '<rect x="150" y="40" width="44" height="220" rx="6" fill="#e8f2fb" stroke="#24405e" stroke-width="2"/>';
+      if (L.k > t0) { var zk = zp(Math.min(L.k, t0 + g)); out += '<rect x="152" y="' + zk + '" width="40" height="' + (260 - zk) + '" fill="#3d8fd6" opacity=".85"/>'; }
+      for (var zz = t0; zz <= t0 + g; zz++) { var zy = zp(zz), zm = zz === t0 || zz === t0 + g; out += '<path d="M' + (zm ? 150 : 166) + ' ' + zy + 'H194" stroke="#24405e" stroke-width="' + (zm ? 2.4 : 1.4) + '"/>'; }
+      out += '<text x="200" y="46" font-size="16" font-weight="700" fill="#24405e">' + esc(zv(t0 + g)) + '</text><text x="200" y="266" font-size="16" font-weight="700" fill="#24405e">' + esc(zv(t0)) + '</text>';
+      if (L.k >= t0 && L.k <= t0 + g) out += '<path d="M144 ' + zp(L.k) + 'H198" stroke="#0e5aa6" stroke-width="3.5" stroke-linecap="round"/>';
+      W0 = 252;
     }
     return '<svg class="tlg-lsvg' + (fill ? ' tall' : '') + '" viewBox="0 0 ' + W0 + ' ' + H0 + '" role="img" aria-label="' + (fill ? 'A gauge' : 'A number line') + '">' + out + '</svg>';
   }
