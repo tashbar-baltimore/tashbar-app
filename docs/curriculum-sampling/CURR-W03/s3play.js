@@ -23,14 +23,14 @@ for(const id of (ONLY?[ONLY]:ids)){
   if(st.nx){await p.click('#nx');continue;}
   const tag=['','start','','together','own','show'][st.scr]+(st.k?'-'+st.k:'');
   const r=await p.evaluate(miss=>{const it=S.cur;const q=s=>[...document.querySelectorAll(s)];
-   if(it.k==='choice'){const t=it.opts.find(o=>o[1]===true)[0];const bs=q('.choices .ch');(miss?bs.find(b=>b.innerHTML!==t):bs.find(b=>b.innerHTML===t)).click();}
+   if(it.k==='choice'){const bs=q('.choices .ch');(miss?bs.find(b=>!b.dataset.ok):bs.find(b=>b.dataset.ok)).click();}
    else if(it.k==='tap'){const sp=q('.passage.tap .s');(miss?sp.find(s=>!it.ok.includes(+s.dataset.i)):sp[it.ok[0]]).click();}
    else if(it.k==='order'){for(const s of it.steps){q('.ordl .ch').find(b=>b.textContent===s).click();}}
    else if(it.k==='build'){for(let i=0;i<it.slots.length;i++){const t=it.tiles.find(x=>x[1]===i)[0];q('.tiles .tile').find(b=>b.textContent===t&&!b.disabled).click();}}
    else if(it.k==='write'){const w=document.querySelector('#wr');w.value=it.model;w.oninput();document.querySelector('#ck').click();}
    return it.k;},wantMiss&&st.k!=='order'&&st.k!=='build'&&st.k!=='write');
   if(wantMiss&&r!=='order'&&r!=='build'&&r!=='write'){missed=true;await snap('show-miss');continue;}
-  if(st.k==='write'||(st.scr===3&&st.i===0)||(st.scr===1&&st.i===1)||(st.scr===4&&st.i===2))await snap(tag);
+  if(st.k==='write'||st.scr===3||(st.scr===1&&st.i===1)||(st.scr===4&&st.i===2))await snap(tag);
  }
  const end=await p.evaluate(()=>S.scr);log.push(id+' ended scr '+end);console.log(log.join(' '));
  await p.evaluate(()=>{S.gm=null;});

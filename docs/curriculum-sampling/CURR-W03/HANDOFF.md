@@ -36,3 +36,23 @@ HoS 2026-12-09 asked for "a massive sampling ... 2nd through 8th grade, all the 
 **Open questions**
 - Pictures are reused within a lesson, and some G2 art is older-book art. New pictures may be ordered after the HoS reacts.
 - This is a sampling page, not app code. Nothing here goes live.
+
+## v2 (2026-12-09): simpler
+
+The HoS played v1: "it started off very strong ... then it got confusing halfway through the lesson ... simplify".
+I found 3 causes:
+- The question and the way to answer changed on almost every screen.
+- Together used new stories that had nothing to do with Watch me.
+- Twist questions ("which is NOT", "what is wrong", tier labels).
+
+`simple.js` rewrites each lesson's middle and end:
+- One question for the whole lesson (`Q`).
+- Together walks the same 3 steps as Watch me on one new text, one step at a time, and the finished steps stay on the screen (engine: `together.steps`).
+- On your own (3) and Show what you know (2 + the make-it one) use the same question and the same move.
+
+Fixed in the engine: the right answer could not be found when it held "&" (now found by `data-ok`).
+Shared:
+- Artifact: same link, new version.
+- Drive v2 html: 1trhJX8MARjQLlwuRbXD252OICEVFeJtm.
+- Drive v2 script: 1cgem4RtonMr17hpfbqYOOr8YvFrh2uW6.
+- START HERE: an UPDATE line.

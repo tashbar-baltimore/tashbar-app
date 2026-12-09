@@ -60,12 +60,14 @@ function draw(){
   }
   if(S.scr===1){
     const it=S.i===0?L.start.warm:L.start.tryit;
-    item(it,{label:S.i===0?'Warm-up':'First try. Just try it!',soft:S.i===1,done:()=>{if(S.i===0){S.i=1;draw();}else{S.scr=2;S.ws=0;draw();}}});
+    item(it,{label:S.i===0?'Warm-up':'First try. Just try it!',soft:S.i===1,done:()=>{if(S.i===0){S.i=1;draw();}else{S.scr=2;S.ws=1;draw();}}});
     return;
   }
   if(S.scr===2)return watch();
-  if(S.scr===3){const it=L.together[S.i];item(it,{label:`Together · ${S.i+1} of ${L.together.length}`,hint:true,done:()=>{S.i++;if(S.i>=L.together.length){S.scr=4;S.i=0;}draw();}});return;}
-  if(S.scr===4){const it=L.own[S.i];item(it,{label:`On your own · ${S.i+1} of ${L.own.length}${S.i>=L.own.length-1?' · hardest':S.i>0?' · harder':''}`,done:()=>{S.i++;if(S.i>=L.own.length){S.scr=5;S.i=0;S.streak=0;S.pool=L.show.slice();}draw();}});return;}
+  if(S.scr===3){const T=L.together,st=T.steps[S.i],lit=new Set();
+    const pre=T.steps.slice(0,S.i).map((x,j)=>{(x.hl||[]).forEach(h=>lit.add(h));return `<div class="wstep"><i>✓</i><p><b>${x.q}</b><small>${x.a}</small></p></div>`;}).join('');
+    item(Object.assign({text:T.text,vis:T.vis,pic:T.pic,small:true,why:st.a},st),{label:`Together · step ${S.i+1} of ${T.steps.length}`,pre,lit,done:()=>{S.i++;if(S.i>=T.steps.length){S.scr=4;S.i=0;}draw();}});return;}
+  if(S.scr===4){const it=L.own[S.i];item(it,{label:`On your own · ${S.i+1} of ${L.own.length}`,done:()=>{S.i++;if(S.i>=L.own.length){S.scr=5;S.i=0;S.streak=0;S.pool=L.show.slice();}draw();}});return;}
   if(S.scr===5){
     if(S.streak>=3){S.scr=6;return draw();}
     // the last of the 3 is always the make-it item (write/build); spares fill in after a slip
@@ -118,26 +120,26 @@ function gameCard(){
 /* ---------- items ---------- */
 function head(it,o){
   return `${o.label?`<div class="tierlab">${o.label}</div>`:''}${o.dots||''}
-  ${it.pic?`<img class="pic" src="${IMG(it.pic)}" alt="">`:''}${it.vis?`<div class="vis">${it.vis}</div>`:''}
-  ${it.text&&it.k!=='tap'?`<div class="passage">${[].concat(it.text).join(' ')}</div>`:''}
+  ${it.pic?`<img class="pic" ${it.small?'style="max-height:190px;object-position:center 30%"':''} src="${IMG(it.pic)}" alt="">`:''}${it.vis?`<div class="vis">${it.vis}</div>`:''}
+  ${it.text&&it.k!=='tap'?`<div class="passage">${[].concat(it.text).map((x,i)=>`<span class="s ${o.lit&&o.lit.has(i)?'lit':''}">${x}</span>`).join(' ')}</div>`:''}${it.k!=='tap'?(o.pre||''):''}
   ${o.hint&&it.hint?`<div class="hint"><b>Hint:</b> ${it.hint}</div>`:''}
-  <p class="q">${it.q}</p>`;
+  ${it.k==="tap"?"":`<p class="q">${it.q||S.L.Q}</p>`}`;
 }
 function item(it,o){
   S.cur=it;let tries=0;
   const fail=(msg,el)=>{tries++;if(el)el.classList.add('no');
     const fb=$('#fb');fb.className='why no';fb.innerHTML=(msg||'Not quite. Look again.')+(o.soft?'':tries>=2&&it.walk?' <b>Let’s walk through it:</b>'+it.walk.map((s,i)=>`<div class="wstep" style="margin-top:6px"><i>${i+1}</i><p>${s}</p></div>`).join(''):'');
-    if(o.soft||o.strict){lock();$('#nx').style.display='block';$('#nx').onclick=()=>o.done(false);if(o.strict){if(it.k==='choice')document.querySelectorAll('.choices .ch').forEach(b=>{if(b.innerHTML===it.opts.find(x=>x[1]===true)[0])b.classList.add('ok');});if(it.k==='tap')it.ok.forEach(i=>{const e=document.querySelector(`.passage.tap .s[data-i="${i}"]`);if(e)e.classList.add('ok');});fb.innerHTML+=' <b>Let’s look again. A new one is next.</b>'+(it.walk?it.walk.map((s,i)=>`<div class="wstep" style="margin-top:6px"><i>${i+1}</i><p>${s}</p></div>`).join(''):'');}}
+    if(o.soft||o.strict){lock();$('#nx').style.display='block';if(o.strict)$('#nx').textContent='Try a new one';$('#nx').onclick=()=>o.done(false);if(o.strict){if(it.k==='choice'){const r=document.querySelector('.choices .ch[data-ok]');if(r)r.classList.add('ok');}if(it.k==='tap')it.ok.forEach(i=>{const e=document.querySelector(`.passage.tap .s[data-i="${i}"]`);if(e)e.classList.add('ok');});fb.innerHTML+=' <b>Let’s look again. </b>'+(it.walk?it.walk.map((s,i)=>`<div class="wstep" style="margin-top:6px"><i>${i+1}</i><p>${s}</p></div>`).join(''):'');}}
   };
   const win=()=>{lock();const fb=$('#fb');fb.className='why';fb.innerHTML='<b>Yes!</b> '+(it.why||'');$('#nx').style.display='block';$('#nx').onclick=()=>o.done(tries===0);};
   const lock=()=>document.querySelectorAll('.ch,.tile,.passage.tap .s').forEach(b=>{b.disabled=true;b.style.pointerEvents='none';});
   const nx='<div id="fb"></div><button class="go" id="nx" style="display:none">Next</button>';
   if(it.k==='choice'){
     const opts=it.keep?it.opts:shuffle(it.opts);
-    shell(head(it,o)+`<div class="choices">${opts.map((x,j)=>`<button class="ch" data-j="${j}">${x[0]}</button>`).join('')}</div>`+nx);
+    shell(head(it,o)+`<div class="choices">${opts.map((x,j)=>`<button class="ch" data-j="${j}"${x[1]===true?' data-ok="1"':''}>${x[0]}</button>`).join('')}</div>`+nx);
     document.querySelectorAll('.choices .ch').forEach(b=>b.onclick=()=>{const x=opts[b.dataset.j];if(x[1]===true){b.classList.add('ok');win();}else fail(x[1],b);});
   }else if(it.k==='tap'){
-    shell(head(it,o)+`<div class="passage tap">${it.text.map((s,i)=>`<span class="s" data-i="${i}">${s}</span> `).join('')}</div>`+nx);
+    shell(head(it,o)+`<div class="passage tap">${it.text.map((s,i)=>`<span class="s ${o.lit&&o.lit.has(i)?'lit':''}" data-i="${i}">${s}</span> `).join('')}</div>${o.pre||''}<p class="q">${it.q||S.L.Q}</p>`+nx);
     document.querySelectorAll('.passage.tap .s').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(it.ok.includes(i)){b.classList.add('ok');win();}else fail((it.no&&it.no[i])||it.nomsg,b);});
   }else if(it.k==='order'){
     const ord=shuffle(it.steps.map((t,j)=>[t,j]));let next=0;
