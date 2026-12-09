@@ -615,7 +615,9 @@ async function page(pg) {
                   if (sv.getAttribute('viewBox') !== '0 0 252 300' || zt !== 11) bad('fill: hundredths get a zoom on the tenth he is in, its 11 lines wide apart (viewBox ' + sv.getAttribute('viewBox') + ', lines ' + zt + ')');
                   const mt = [...sv.querySelectorAll('path')].filter(e => /H62$/.test(e.getAttribute('d') || '')).length; if (mt !== 11) bad('fill: with the zoom, the tube shows only its 11 tenth lines, not 101 hairlines (got ' + mt + ')'); }
                 if (!missed[kind]) { missed[kind] = 1; key(want < L.n ? 'ArrowUp' : 'ArrowDown'); key('Enter');
-                  if (!(await waitFor(() => Q('#tlg .tlg-typed'), 1500)) || !/^You set/.test(Q('#tlg .tlg-typed').textContent)) bad(kind + ': a miss says "You set"'); await sleep(2400); continue; }
+                  if (!(await waitFor(() => Q('#tlg .tlg-typed'), 1500)) || !/^You set/.test(Q('#tlg .tlg-typed').textContent)) bad(kind + ': a miss says "You set"');
+                  if (kind === 'fill') { const zs = Q('#tlg .tlg-lsvg'), zd = zs ? [...zs.querySelectorAll('path')].filter(e => /^M140 /.test(e.getAttribute('d') || '') && e.getAttribute('stroke-dasharray')).length : 0; if (zd !== 1) bad('fill: after a miss the zoom shows the tenth the answer is in, with the right mark dashed in it (got ' + zd + ')'); }
+                  await sleep(2400); continue; }
                 if (g6 % 2) key('Enter'); else tap('[data-tlg="ln"][data-ln="ok"]');
               } else if (kind === 'slide') {
                 if (!Q('#tlg .tlg-arm') || document.querySelectorAll('#tlg .tlg-arm .tlg-col').length !== 8) { bad('slide: the arm has 8 places, ten-thousands to thousandths'); break; }
@@ -634,6 +636,7 @@ async function page(pg) {
                 if (TLGAME.state().round.typed !== a || !new RegExp('\\b' + n + ' cents?\\b').test(Q('#tlg .tlg-tray').textContent) || /7\.\d\d/.test(Q('#tlg .tlg-tray').textContent)) bad('cents: the tray shows the cents laid out (' + n + '), never the dollars added in (got ' + Q('#tlg .tlg-tray').textContent + ')');
                 if (!missed.cents) { missed.cents = 1; key('2'); key('Enter'); if (!(await waitFor(() => Q('#tlg .tlg-typed'), 1500)) || !/^You laid out/.test(Q('#tlg .tlg-typed').textContent) || !/penn/.test(Q('#tlg .tlg-typed s').textContent)) bad('cents: a miss says "You laid out" with his coins'); await sleep(2400); continue; }
                 if (!HOLD.done) { HOLD.done = 1; HOLD.on = 1; const it0 = TLGAME.state().round.item, t0 = Date.now(); key('Enter');
+                  await waitFor(() => (Q('#tlg-in') || {}).textContent, 400); const wr = Q('#tlg-in'); if (!wr || wr.textContent !== String(it0.a) || !wr.classList.contains('fix')) bad('a right answer on a gauge, slide or coins writes the answer in green in the blank while the world plays (got ' + (wr && wr.textContent) + ', want ' + it0.a + ')');
                   await waitFor(() => TLGAME.state() && (TLGAME.state().screen !== 'play' || (TLGAME.state().round && TLGAME.state().round.item !== it0)), 3000); const held = Date.now() - t0; HOLD.on = 0;
                   if (held < 800 || held > 1750) bad('a world that asks to hold 900 ms gets it (the next item came after ' + held + ' ms)'); }
                 else key('Enter');
