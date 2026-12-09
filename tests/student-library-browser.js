@@ -2,7 +2,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path'), {chromium} = require('playwright');
 const root = path.resolve(process.env.TL_OUT||'web/dist');
-const types={'.html':'text/html','.js':'text/javascript','.json':'application/json','.png':'image/png','.webp':'image/webp'};
+const types={'.html':'text/html','.js':'text/javascript','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp'};
 (async()=>{
  const r=path.join(root,'read','code-aleph');
  const index=fs.readFileSync(path.join(r,'index.html'),'utf8');
