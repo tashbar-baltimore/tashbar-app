@@ -436,7 +436,7 @@
       if (lv === 'D1') return st < 4 ? items.filter(function (d) { return d[1] === 10; }) : st < 8 ? items.filter(function (d) { return d[1] === 10 || d[0] % 10 === 0; }) : st < 12 ? items.filter(function (d) { return d[1] === 10 || d[0] >= 10; }) : null;
       if (lv === 'D2') { var hu = function (d) { return Math.round(d[0] * 100); }; return st < 4 ? items.filter(function (d) { return hu(d) % 10 === 0; }) : st < 10 ? items.filter(function (d) { return hu(d) >= 10; }) : null; }
       return null; },
-    pace: function (ms) { return !(ms > 0) ? '' : ms <= 6000 ? 'On time for Shabbos' : 'Keep climbing to Shabbos'; },   /* his pace as the story's clock (core pace hook), not seconds a number */
+    pace: function (ms) { return !(ms > 0) || window.innerWidth < 600 ? '' : ms <= 6000 ? 'On time for Shabbos' : 'Keep climbing to Shabbos'; },   /* his pace as the story's clock (core pace hook), not seconds a number; none on a phone, where the top pills would stack */
     inputFor: function (it) { var s = window.TLGAME.state && window.TLGAME.state(), m = s && s.round && s.round.mode; if (m === 'boss' || m === 'place') return 'pad';
       var op = it.op; if ((op === 'f.' || op === 'h') && s && s.round && s.round.stones >= 10 && s.round.stones % 3 === 1 && !it.follow) return 'pad';   /* late in a run, every third lock he writes the number himself, as on the lesson's check */
       return op === 'f.' || op === 'h' ? 'fill' : op === 'm' ? 'cents' : op === '×' || op === '÷' ? 'slide' : op === '+' || op === '-' ? 'step' : 'pad'; },
