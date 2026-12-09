@@ -261,6 +261,7 @@
   function maxLen(lvId) { var l = lvOf(lvId); if (!l._max) l._max = l.items.reduce(function (m, d) { return Math.max(m, String(rightOf(lvId, d)).length); }, 1); return l._max; }
   function itemFrom(lvId, fromMiss) {
     var l = lvOf(lvId), pool = l.items;
+    var gR = GAMES[S.id]; if (S.round && S.round.mode === 'play' && gR && typeof gR.ramp === 'function') { try { var rp = gR.ramp(lvId, S.round.stones || 0, pool); if (rp && rp.length) pool = rp; } catch (e) {} }   /* optional ramp(level, stonesSoFar, items): the items for this point in the round, easy to hard (G-E1X) */
     if (S.round && S.round.mode === 'place' && l.op === '×') { var hard = pool.filter(function (d) { return d[0] > 1 && d[1] > 1; }); if (hard.length) pool = hard; }   /* placement: no 0 or 1 facts on a times bridge */
     var R0 = S.round, ms = fromMiss && l.miss ? l.miss.filter(function (m) { var k = JSON.stringify(m); return !(R0 && ((R0.fixed || {})[k] || ((R0.served || {})[k] || 0) >= 2)); }) : [];
     var d = ms.length ? pick(ms) : pick(pool); if (R0 && ms.length) { R0.served = R0.served || {}; var kk = JSON.stringify(d); R0.served[kk] = (R0.served[kk] || 0) + 1; }
