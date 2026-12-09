@@ -633,7 +633,8 @@ async function page(pg) {
                 if (Number(TLGAME.state().round.typed) !== Number(a)) { bad(kind + ': set ' + TLGAME.state().round.typed + ' for ' + a); break; }
                 if ((Q('#tlg-in').textContent || '') !== '') bad(kind + ': his value never shows in the question while he works');
                 if (kind === 'fill') { const sv = Q('#tlg .tlg-lsvg'), zt = [...sv.querySelectorAll('path')].filter(e => /H194$/.test(e.getAttribute('d') || '')).length;
-                  if (sv.getAttribute('viewBox') !== '0 0 252 300' || zt !== 11) bad('fill: hundredths get a zoom on the tenth he is in, its 11 lines wide apart (viewBox ' + sv.getAttribute('viewBox') + ', lines ' + zt + ')'); }
+                  if (sv.getAttribute('viewBox') !== '0 0 252 300' || zt !== 11) bad('fill: hundredths get a zoom on the tenth he is in, its 11 lines wide apart (viewBox ' + sv.getAttribute('viewBox') + ', lines ' + zt + ')');
+                  const mt = [...sv.querySelectorAll('path')].filter(e => /H62$/.test(e.getAttribute('d') || '')).length; if (mt !== 11) bad('fill: with the zoom, the tube shows only its 11 tenth lines, not 101 hairlines (got ' + mt + ')'); }
                 if (!missed[kind]) { missed[kind] = 1; key(want < L.n ? 'ArrowUp' : 'ArrowDown'); key('Enter');
                   if (!(await waitFor(() => Q('#tlg .tlg-typed'), 1500)) || !/^You set/.test(Q('#tlg .tlg-typed').textContent)) bad(kind + ': a miss says "You set"'); await sleep(2400); continue; }
                 if (g6 % 2) key('Enter'); else tap('[data-tlg="ln"][data-ln="ok"]');
