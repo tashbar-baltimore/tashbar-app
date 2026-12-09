@@ -119,7 +119,7 @@ HoS 2026-12-09: "Leave the How-to boxes on the side for now as we are anyways re
 - [ ] SENT BACK 12-09: esti1@ | NEW-CURRICULUM-SOCIAL-STUDIES-JEWISH-HISTORY-LEVEL-6-GRADE-5-ROADS-WEST-4-skills-SS.JHIST.L06.03-.06-The-Peddl | 131JZ4FF_aWU7vtWM2v3Ei01Ol-hVDzjt | DONE
 - [ ] SENT BACK 12-09: esti1@ | NEW-CURRICULUM-SOCIAL-STUDIES-JEWISH-HISTORY-LEVEL-7-GRADE-6-TWO-LANDS-TWO-EMPIRES-4-skills-SS.JHIST.L07.02-.0 | 1-4ZDcr4u1C1yNiofF8eQ5bAFjkq-9Mko | DONE
 - [x] esti1@ | NEW-CURRICULUM-ELECTIVES-MUSIC-LEVEL-6-GRADE-5-READING-THE-STAFF-4-skills-ELEC.MUS.L06.02-.05-Step-Skip-or-Lea | 12wSlFDtm7ttU8aBG7ewaMUHQbiVjLxEv | DONE
-- [x] esti1@ | NEW-CURRICULUM-ELECTIVES-MUSIC-LEVEL-5-GRADE-4-READ-A-RHYTHM-4-skills-ELEC.MUS.L05.02-.05-Rests+Measures-and-T | 1k3J-GGmx8gYWtNqLbFKn1HXVeudl-lp4 | DONE
+- [ ] SENT BACK 12-09: esti1@ | NEW-CURRICULUM-ELECTIVES-MUSIC-LEVEL-5-GRADE-4-READ-A-RHYTHM-4-skills-ELEC.MUS.L05.02-.05-Rests+Measures-and-T | 1k3J-GGmx8gYWtNqLbFKn1HXVeudl-lp4 | DONE
 - [x] esti1@ | NEW-CURRICULUM-ELECTIVES-SPEAKING-LEVEL-6-GRADE-5-PERSUADE-POLITELY-4-skills-ELEC.SPEAK.L06.02-.05-Reasons-Tha | 1NqBhUNuixMocM5cG53bH08qLnU97iMDw | DONE
 - [x] esti1@ | NEW-CURRICULUM-ELECTIVES-SPEAKING-LEVEL-5-GRADE-4-LISTEN-AND-ASK-4-skills-ELEC.SPEAK.L05.02-.05-Follow-Spoken- | 17bnmLw7jHht1l8C49uj0y70Bq7v82QHI | DONE
 - [x] esti1@ | NEW-CURRICULUM-ELECTIVES-ART-LEVEL-5-GRADE-4-DESIGN-A-POSTER-4-skills-ELEC.ART.L05.02-.05-Group-It-Space-It+Co | 1VlSUGAvMOeROkbw9dtVK1uwAepC_JUWu | DONE
@@ -131,7 +131,8 @@ PR #1392's tests failed on them, so this PR ships only the 6 Electives levels. T
 1. **Units (tests/lib/ssunits.js):** S.U06–S.U10 (Grades 4–8) must hold EVERY Level 5–9 trail lesson. Each new SS.GEO/COMM/JHIST/CIV L05–L09 lesson needs its own unit-check question (3+ choices and a "how" line) in its unit (src/CoreDataS6.html, src/CoreDataS11.html, src/U_G4_SS_*.html).
 2. **Do not finish (lesson never reaches mastered):** SS.HIST.L13.03, SS.GEO.L01.05, SS.COMM.L05.04.
 3. **Check answer never taught (16; the teaching must say it):** SS.CIV.L02.04 "thankful", SS.CIV.L02.05 "all of us", SS.CIV.L03.02 "in the trash", SS.CIV.L03.05 "leads the line", SS.CIV.L04.03 "taking an oath", SS.CIV.L04.04 "the river is for everyone", SS.CIV.L04.05 "talk it over calmly", SS.CIV.L09.03 "letting the President close the courts", SS.COMM.L06.03 "call the people on her list", SS.COMM.L09.01 "the clash with the bus", SS.ECON.L01.02 "a pear", SS.ECON.L01.04 "shoppers", SS.GEO.L01.02 "over the house", SS.GEO.L01.03 "the left hand", SS.GEO.L02.04 "with bees", SS.HIST.L13.02 "what stayed the same".
-4. **Picture of boys' life:** SS.COMM.L09.01 is set in a "Bais Yaakov chesed club" (a girls' school) in the boys' app; make it a boys' setting.
+4. **Electives Music Level 5 (ELEC.MUS.L05.02-.05):** ELEC.MUS.L05.05 "Count 1 and 2 and" never reaches mastered (all answers right, 14 questions). Its lesson block and its How-to block were taken out of PR #1392.
+5. **Picture of boys' life:** SS.COMM.L09.01 is set in a "Bais Yaakov chesed club" (a girls' school) in the boys' app; make it a boys' setting.
 
 ## Not in this job
 - 1cc@ QA fixes (How-to boxes): left out by the HoS.
