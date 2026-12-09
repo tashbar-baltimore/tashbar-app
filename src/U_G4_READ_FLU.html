@@ -74,7 +74,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   L('READ.FLU.L05.04', { style:'teachback', flow: ['hook', 'learn:0', 'try:0', 'learn:1', 'try:1', 'try:2', 'try:3', 'check'], band:'E45', pic:'🛏️', today:'Let each punctuation mark tell your voice what to do',
     why:'Marks show how the words should sound.',
-    hook:{ kind:'riddle', pic:'🛏️', m:{type:'photo', id:'wooden-bunk-beds-dorm-room', file:'wooden-bunk-beds-dorm-room.webp', w:1100, h:733, alt:'A room with wooden bunk beds, made up neatly', cap:'Bedtime story for Shloimy'},
+    hook:{ kind:'riddle', pic:'🛏️', m:{type:'photo', id:'read-flu-bedtime-story', file:'read-flu-bedtime-story.webp', w:1100, h:825, alt:'On a bunk bed at night, a big brother reads a bear picture book to his little brother, who hugs a teddy bear', cap:'Bedtime story for Shloimy'},
       t:'Every night, Pinchas reads Shloimy a story.',
       q:'I make no sound, but I steer your voice. What am I?',
       pay:'A *punctuation mark*! It tells your voice what to do.' },
@@ -98,13 +98,13 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         traps:[{w:['stop and drop','whisper'], tip:'That is a different mark. Look at the !'}],
         sentence:false, min:1, max:15, model:'It tells your voice to say it with strong feeling.',
         say:'Write what ! tells your voice, for Shloimy.', how:['Say "We won!" out loud.','How does your voice sound?','Keep it short for a six-year-old.']},
-      {type:'voice', m:{type:'photo', id:'wooden-bunk-beds-dorm-room', file:'wooden-bunk-beds-dorm-room.webp', w:1100, h:733, alt:'A room with wooden bunk beds, made up neatly'}, story:'Pinchas reads Shloimy the bear story. Papa Bear checks the honey jar.', q:'Read the next lines the way the marks say.', text:'"Wait!" called Papa Bear. "Is the honey still here?" "No," said Baby Bear.', focus:'marks',
+      {type:'voice', m:{type:'photo', id:'read-flu-bedtime-story', file:'read-flu-bedtime-story.webp', w:1100, h:825, alt:'On a bunk bed at night, a big brother reads a bear picture book to his little brother, who hugs a teddy bear', cap:'Pinchas reads the bear story'}, story:'Pinchas reads Shloimy the bear story. Papa Bear checks the honey jar.', q:'Read the next lines the way the marks say.', text:'"Wait!" called Papa Bear. "Is the honey still here?" "No," said Baby Bear.', focus:'marks',
           say:'Listen first. Then read it out loud yourself.', how:['! means strong.','? from a yes-or-no question goes up.','A comma: a little pause.']} ],
     done:'Let the marks steer: *?* goes up, *!* is strong, *,* pauses, *.* stops.' });
 
   L('READ.FLU.L05.05', { style:'case', flow: 'case', band:'E45', pic:'🧁', today:'Notice a misread word, fix it and reread',
     why:'One wrong word can change the whole meaning.',
-    hook:{ kind:'whatswrong', pic:'🧁', m:{type:'photo', id:'muffins-in-tin', file:'muffins-in-tin.webp', w:1100, h:814, alt:'Twelve baked muffins in a muffin tin', cap:'Baking with Bubby'},
+    hook:{ kind:'whatswrong', pic:'🧁', m:{type:'photo', id:'read-flu-recipe-card', file:'read-flu-recipe-card.webp', w:1100, h:825, alt:'A boy in an apron frowns at a handwritten recipe card, his hand stopped over the salt shaker, beside a muffin tin', cap:'Baking with Bubby'},
       t:'Elchonon reads Bubby\'s recipe card: "Add two cups of salt."',
       q:'What is wrong with what he read?',
       pay:'Two cups of salt make *no sense*. The card says *sugar*. Fix it, then reread.' },
@@ -123,7 +123,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         cards:['yes, same meaning','keep reading','no sense','fix it and reread'], extra:['read faster'],
         say:'Fill in what Elchonon should do after each slip.', how:['Read what he read.','Does it still make sense?','Like this: "a tiny cup" for "a little cup" still makes sense.'],
         why:{q:'Why keep reading after "a small pinch"?', o:['Small and little mean the same here','Salt is always small','He read it fast'], a:'Small and little mean the same here'}},
-      {type:'voice', m:{type:'photo', id:'muffins-in-tin', file:'muffins-in-tin.webp', w:1100, h:814, alt:'Twelve baked muffins in a muffin tin'}, q:'Read Bubby\'s next steps out loud. Does each one make sense?', text:'Stir the batter / until it is smooth. / Fill each cup / halfway. / Bake for twenty minutes.', focus:'words',
+      {type:'voice', m:{type:'photo', id:'read-flu-recipe-card', file:'read-flu-recipe-card.webp', w:1100, h:825, alt:'A boy in an apron frowns at a handwritten recipe card, his hand stopped over the salt shaker, beside a muffin tin', cap:'Elchonon reads Bubby’s card'}, q:'Read Bubby\'s next steps out loud. Does each one make sense?', text:'Stir the batter / until it is smooth. / Fill each cup / halfway. / Bake for twenty minutes.', focus:'words',
           say:'Listen first. Then read it out loud yourself.', how:['Does each line make sense?','If not, look at the letters again.','Then reread the line.']},
       {type:'edit', story:'Elchonon reads the last step on Bubby\'s card. One word he read makes no sense.', q:'Find his two slips and fix them.', t:'He read: Bake the muffins in the hot even. Cool them on a rock.',
         fix:[{at:'even.', to:'oven.', o:['over.'], why:'You bake in an oven. Even makes no sense here.', hint:'Where do muffins bake?'},
