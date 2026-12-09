@@ -251,6 +251,37 @@
         put('kstamp', 'wood', 1, 1, -4.75, 1.08, -15.6, 0.1, 0.18, 0.1, 0, 0, { geo: 'cyl', tint: '#3a3a3e' });
         put('pletter', 'plaster', 1, 1, -4.72, 1.0, -15.95, 0.3, 0.02, 0.24, 0.2, 0, { tint: '#f4efe2' });
       }
+      if (pl === PLACE.c5) {   /* The Print Shop's three places (design, chapter 5), on the left as he walks: the type cases (a tall case of little
+                                 drawers), the ink room's barrels and pots, the loading dock with bundles of printed sheets */
+        put('tcase', 'wood', 1, 1, -5.0, 1.25, 0.9, 0.3, 2.3, 2.2, 0, 0, { tint: '#6b4a2b' });
+        for (var tr = 0; tr < 6; tr++) for (var tc = 0; tc < 5; tc++) put('tdraw', 'wood', 1, 1, -4.84, 0.35 + tr * 0.36, 0.1 + tc * 0.4, 0.04, 0.28, 0.34, 0, 0, { tint: (tr + tc) % 2 ? '#8a6a48' : '#9c7a54' });
+        [0, 1, 2].forEach(function (j) { put('tknob', 'stone', 1, 1, -4.8, 0.35 + j * 0.72, 0.9, 0.06, 0.06, 0.06, 0, 0, { geo: 'ball', tint: '#c9a24a' }); });
+        [[-4.6, -7.7], [-4.7, -6.9], [-4.5, -6.2]].forEach(function (q, j) { put('ibar', 'wood', 2, 1, q[0], 0.5, q[1], 0.75, 1.0, 0.75, 0, 0, { geo: 'cyl', tint: j === 1 ? '#3a3a3e' : '#5a3d24' }); });   /* the ink room */
+        [[-4.6, -7.7], [-4.5, -6.2]].forEach(function (q) { put('ipot', 'stone', 1, 1, q[0], 1.12, q[1], 0.26, 0.24, 0.26, 0, 0, { geo: 'cyl', tint: '#1f2a44', rough: 0.25 }); });
+        put('dock', 'wood', 3, 1, -4.4, 0.4, -16, 1.4, 0.8, 3.0);   /* the loading dock: a raised platform, bundles of sheets tied with string, a crate */
+        [[-4.6, -16.9, 0], [-4.2, -16.2, 1], [-4.6, -15.5, 0], [-4.5, -16.55, 2]].forEach(function (q) {
+          put('bundle', 'plaster', 1, 1, q[0], 0.95 + (q[2] === 2 ? 0.3 : 0), q[1], 0.6, 0.3, 0.45, q[2] * 0.3, 0, { tint: '#f4efe2' });
+          put('string', 'wood', 1, 1, q[0], 0.95 + (q[2] === 2 ? 0.3 : 0), q[1], 0.62, 0.32, 0.04, q[2] * 0.3, 0, { tint: '#b08a5a' }); });
+        put('crate', 'wood', 1, 1, -4.2, 1.1, -14.9, 0.6, 0.6, 0.6, 0.3);
+      }
+      if (pl === PLACE.c6) {   /* The Records Room's three places (design, chapter 6), on the left as he walks: the high shelves of old books with
+                                 a ladder, the reading table with an open book and a lamp, the clerk's office with its board of hanging keys */
+        put('shelf', 'wood', 1, 1, -5.0, 1.8, 0.9, 0.4, 3.4, 2.4, 0, 0, { tint: '#5a3d24' });
+        var BK = ['#7a1f1f', '#2f4f6f', '#4f6b3a', '#8a6a48', '#5a3d6b'];
+        for (var sr = 0; sr < 5; sr++) { put('shelfb', 'wood', 1, 1, -4.82, 0.3 + sr * 0.66, 0.9, 0.42, 0.05, 2.4, 0, 0, { tint: '#3e2a18' });
+          for (var sb = 0; sb < 9; sb++) put('book', 'plaster', 1, 1, -4.84, 0.3 + sr * 0.66 + 0.26, -0.15 + sb * 0.26, 0.3, 0.44 + ((sb + sr) % 3) * 0.06, 0.2, 0, 0, { tint: BK[(sb * 3 + sr) % 5] }); }
+        put('ladder', 'wood', 1, 1, -4.45, 1.7, 1.7, 0.06, 3.4, 0.06, 0, -0.18); put('ladder', 'wood', 1, 1, -4.45, 1.7, 2.2, 0.06, 3.4, 0.06, 0, -0.18);
+        for (var lr = 0; lr < 6; lr++) put('ladder', 'wood', 1, 1, -4.36 - lr * 0.1, 0.4 + lr * 0.52, 1.95, 0.05, 0.05, 0.5);
+        put('rtable', 'wood', 2, 1, -4.5, 0.8, -7, 0.9, 0.08, 1.6);   /* the reading table */
+        [[-4.9, -7.7], [-4.9, -6.3], [-4.1, -7.7], [-4.1, -6.3]].forEach(function (q) { put('dleg', 'wood', 1, 1, q[0], 0.4, q[1], 0.08, 0.8, 0.08); });
+        put('obook', 'plaster', 1, 1, -4.5, 0.87, -7.05, 0.42, 0.04, 0.6, 0, 0, { tint: '#f4efe2' }); put('obook', 'plaster', 1, 1, -4.5, 0.86, -7.05, 0.46, 0.03, 0.66, 0, 0, { tint: '#7a1f1f' });
+        put('lampst', 'stone', 1, 1, -4.75, 1.02, -7.6, 0.05, 0.4, 0.05, 0, 0, { tint: '#c9a24a', rough: 0.3 });
+        put('lampsh', 'plaster', 1, 1, -4.75, 1.25, -7.6, 0.3, 0.2, 0.3, 0, 0, { tint: '#ffd99a', geo: 'ball', rough: 0.2 });
+        put('kboard', 'wood', 1, 1, -5.08, 1.7, -16, 0.08, 1.0, 1.4, 0, 0, { tint: '#8a6a48' });   /* the clerk's office: a board of keys over a small desk */
+        for (var kk = 0; kk < 8; kk++) put('hkey', 'stone', 1, 1, -5.0, 1.5 + (kk > 3 ? 0.4 : 0), -16.5 + (kk % 4) * 0.33, 0.04, 0.22, 0.07, 0, 0, { tint: kk === 5 ? '#e0b84a' : '#b8954a', rough: 0.3 });
+        put('desk', 'wood', 2, 1, -4.6, 0.75, -16, 0.7, 0.08, 1.4); [[-4.9, -16.6], [-4.9, -15.4], [-4.3, -16.6], [-4.3, -15.4]].forEach(function (q) { put('dleg', 'wood', 1, 1, q[0], 0.37, q[1], 0.07, 0.74, 0.07); });
+        put('pletter', 'plaster', 1, 1, -4.55, 0.81, -16.1, 0.3, 0.02, 0.4, 0.15, 0, { tint: '#f4efe2' });
+      }
       var GEO = { box: new T.BoxGeometry(1, 1, 1), ball: new T.IcosahedronGeometry(0.5, 1), cyl: new T.CylinderGeometry(0.46, 0.5, 1, 12) };
       Object.keys(parts).forEach(function (key) {
         var P = parts[key], o = P.o || {}, im = new T.InstancedMesh(GEO[o.geo || 'box'], S.mat(P.tex, P.rx, P.ry, o.tint ? { tint: o.tint, rough: o.rough } : null), P.list.length);
@@ -374,6 +405,24 @@
         if (c4 && i === 5) {   /* the clerk's window, its ledge and bell */
           var kx = x0 + sw * 0.64, ky = hz - bh * 0.34; x.fillStyle = '#ffe3b0'; x.fillRect(kx, ky, sw * 0.2, bh * 0.16); x.fillStyle = '#6b4a2b'; x.fillRect(kx - 3, ky + bh * 0.16, sw * 0.2 + 6, bh * 0.03);
           x.fillStyle = '#c9a24a'; x.beginPath(); x.arc(kx + sw * 0.05, ky + bh * 0.14, Math.max(3, sw * 0.02), 0, Math.PI * 2); x.fill(); }
+        var c5 = pl === PLACE.c5, c6 = pl === PLACE.c6;
+        if (c5 && i === 1) {   /* The Print Shop's three places: the type cases, a grid of little drawers */
+          var ux = x0 + sw * 0.64, uy = hz - bh * 0.42, uw = sw * 0.26, uh = bh * 0.4; x.fillStyle = '#6b4a2b'; x.fillRect(ux, uy, uw, uh); x.fillStyle = '#9c7a54';
+          for (var ur = 0; ur < 5; ur++) for (var uc = 0; uc < 4; uc++) x.fillRect(ux + uc * uw / 4 + 2, uy + ur * uh / 5 + 2, uw / 4 - 4, uh / 5 - 4); }
+        if (c5 && i === 3) {   /* the ink room's barrels */
+          [0.06, 0.16, 0.26].forEach(function (fx, j) { x.fillStyle = j === 1 ? '#3a3a3e' : '#5a3d24'; x.fillRect(x0 + sw * fx, hz - bh * 0.16, sw * 0.08, bh * 0.16); x.fillStyle = '#1f2a44'; if (j !== 1) x.fillRect(x0 + sw * (fx + 0.02), hz - bh * 0.2, sw * 0.04, bh * 0.04); }); }
+        if (c5 && i === 5) {   /* the loading dock with bundles */
+          var lx = x0 + sw * 0.58, ly0 = hz - bh * 0.1; x.fillStyle = '#7a5434'; x.fillRect(lx, ly0, sw * 0.34, bh * 0.1); x.fillStyle = '#f4efe2';
+          [0.02, 0.12, 0.22, 0.07].forEach(function (fx, j) { x.fillRect(lx + sw * fx, ly0 - bh * (j === 3 ? 0.1 : 0.05), sw * 0.09, bh * 0.05); x.fillStyle = '#b08a5a'; x.fillRect(lx + sw * (fx + 0.04), ly0 - bh * (j === 3 ? 0.1 : 0.05), 2, bh * 0.05); x.fillStyle = '#f4efe2'; }); }
+        if (c6 && i === 1) {   /* The Records Room's three places: the high shelves of old books */
+          var bx6 = x0 + sw * 0.62, by6 = hz - bh * 0.6, bw6 = sw * 0.3, bh6 = bh * 0.58, BK6 = ['#7a1f1f', '#2f4f6f', '#4f6b3a', '#8a6a48', '#5a3d6b']; x.fillStyle = '#5a3d24'; x.fillRect(bx6, by6, bw6, bh6);
+          for (var r6 = 0; r6 < 5; r6++) for (var b6 = 0; b6 < 7; b6++) { x.fillStyle = BK6[(b6 * 3 + r6) % 5]; x.fillRect(bx6 + 3 + b6 * (bw6 - 6) / 7, by6 + r6 * bh6 / 5 + bh6 / 5 * 0.2, (bw6 - 6) / 7 - 1, bh6 / 5 * 0.75); } }
+        if (c6 && i === 3) {   /* the reading table, an open book and a lamp */
+          var rx = x0 + sw * 0.06, ry = hz - bh * 0.16; x.fillStyle = '#6b4a2b'; x.fillRect(rx, ry, sw * 0.3, bh * 0.035); x.fillRect(rx + 2, ry, 3, bh * 0.16); x.fillRect(rx + sw * 0.3 - 5, ry, 3, bh * 0.16);
+          x.fillStyle = '#f4efe2'; x.fillRect(rx + sw * 0.12, ry - 3, sw * 0.1, 3); x.fillStyle = '#ffd99a'; x.beginPath(); x.arc(rx + sw * 0.05, ry - bh * 0.06, Math.max(3, sw * 0.02), 0, Math.PI * 2); x.fill(); }
+        if (c6 && i === 5) {   /* the clerk's board of keys */
+          var kx6 = x0 + sw * 0.62, ky6 = hz - bh * 0.4; x.fillStyle = '#8a6a48'; x.fillRect(kx6, ky6, sw * 0.24, bh * 0.16); x.fillStyle = '#b8954a';
+          for (var k6 = 0; k6 < 8; k6++) x.fillRect(kx6 + sw * (0.02 + (k6 % 4) * 0.055), ky6 + bh * (0.02 + (k6 > 3 ? 0.07 : 0)), 3, bh * 0.05); }
       }
       for (i = 1; i < n; i += 2) {   /* a young tree in front of every other gap between shops, drawn after the shops so its trunk shows */
         var tx = i * sw - sw * 0.2 - 2, ty = hz - h * 0.09; x.fillStyle = '#6b4a2b'; x.fillRect(tx - 3, ty, 6, h * 0.09);
