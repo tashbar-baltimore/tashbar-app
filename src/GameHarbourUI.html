@@ -254,6 +254,22 @@
       /* people at the market: a man at each stall and a boy buying fruit (the library's cast) */
       Promise.all([S.model('game-guide'), S.model('game-boy')]).then(function (ms) { if (!ms[0] || !ms[1] || !Z || !Z.stalls) return;
         Z.stalls.forEach(function (st2, q) { var man = ms[0].clone(), boy2 = ms[1].clone(); man.position.set(0.3, 0, -1.0); man.rotation.y = 0; boy2.position.set(-0.5, 0, 1.2); boy2.rotation.y = Math.PI + 0.3 * (q % 2 ? 1 : -1); boy2.scale.setScalar(0.85); st2.add(man); st2.add(boy2); }); }).catch(function () {});
+      /* THE HILL: the lock stair climbs a green hillside; beyond each quay, terraced gardens behind low stone walls step up with the locks, and trees grow on them (one instanced mesh each for trunks and crowns, light for a Chromebook) */
+      var tq = [], tn = 0, rr = function (k) { var x = Math.sin(k * 127.1 + 311.7) * 43758.5; return x - Math.floor(x); };
+      for (i = 0; i < n; i++) { [-1, 1].forEach(function (sd) { var qy2 = lockY(i) + 0.85, z2 = -i * LOCK, x0 = WIDE / 2 + 1.4 + 9;
+        [[0, 14, 0.5], [14, 40, 2.2]].forEach(function (tr, ti) { var w2 = tr[1], top2 = qy2 + tr[2] + i * 0.12 * ti, hh2 = top2 - SEA + 1;
+          var g2 = S.mesh(new T.BoxGeometry(w2, hh2, LOCK + 0.02), 'meadow', w2 / 6, LOCK / 6); g2.position.set(sd * (x0 + tr[0] + w2 / 2), top2 - hh2 / 2, z2); g2.receiveShadow = true; sc.add(g2);
+          var rim = S.mesh(new T.BoxGeometry(0.6, tr[2] + 0.5 + i * 0.12 * ti, LOCK + 0.02), 'granite', 0.3, LOCK / 2); rim.position.set(sd * (x0 + tr[0] + 0.3), top2 - (tr[2] + 0.5 + i * 0.12 * ti) / 2 + 0.25, z2); sc.add(rim);   /* the stone wall that holds each terrace */
+          var front = S.mesh(new T.BoxGeometry(w2, RISE + 0.6, 0.5), 'granite', w2 / 3, 1); front.position.set(sd * (x0 + tr[0] + w2 / 2), top2 - (RISE + 0.6) / 2 + 0.15, z2 + LOCK / 2 - 0.24); sc.add(front);   /* and the stone face where each garden steps up from the one below */
+          for (var k = 0; k < (ti ? 3 : 1); k++) { var r1 = rr(i * 7 + k * 3 + (sd > 0 ? 50 : 0) + ti * 13); if (!ti && r1 < 0.5) continue;
+            tq.push([sd * (x0 + tr[0] + 2.5 + r1 * (w2 - 5)), top2, z2 + (rr(i * 5 + k + ti * 9 + sd) - 0.5) * (LOCK - 3), 0.8 + rr(i + k * 11 + sd * 3) * 0.6]); } }); }); }
+      var trunkG = new T.CylinderGeometry(0.16, 0.24, 1.6, 7); trunkG.translate(0, 0.8, 0);
+      var crownG = new T.IcosahedronGeometry(1.25, 1); crownG.translate(0, 2.55, 0);
+      var trunks = new T.InstancedMesh(trunkG, new T.MeshStandardMaterial({ color: 0x5a4030, roughness: 0.9 }), tq.length), crowns = new T.InstancedMesh(crownG, new T.MeshStandardMaterial({ color: 0x4f7a34, roughness: 0.85, flatShading: true }), tq.length), mt = new T.Matrix4(), cc = new T.Color();
+      tq.forEach(function (t, q) { mt.makeScale(t[3], t[3] * (0.9 + rr(q) * 0.3), t[3]); mt.setPosition(t[0], t[1], t[2]); trunks.setMatrixAt(q, mt); crowns.setMatrixAt(q, mt); crowns.setColorAt(q, cc.setHSL(0.26 + rr(q + 5) * 0.06, 0.42, 0.28 + rr(q + 9) * 0.1)); });
+      crowns.castShadow = true; trunks.castShadow = true; sc.add(trunks); sc.add(crowns);
+      /* the hill goes on behind the town, so the shul stands against green slopes and the sky */
+      (function () { var ty1 = lockY(n - 1) + 0.9, tz1 = -(n - 1) * LOCK - LOCK / 2 - 7; [[0, -22, 120, 30, 3], [0, -50, 160, 30, 8]].forEach(function (b) { var hb2 = S.mesh(new T.BoxGeometry(b[2], b[4] + 4, b[3]), 'meadow', b[2] / 8, b[3] / 8); hb2.position.set(b[0], ty1 + b[4] / 2 - 2, tz1 + b[1]); sc.add(hb2); }); })();
       /* the town at the top of the stair, where the crates go: a terrace of houses round the shul (tall arched windows, a wide door, a stone stair) */
       var ty0 = lockY(n - 1) + 0.9, tz0 = -(n - 1) * LOCK - LOCK / 2 - 7, terr = S.mesh(new T.BoxGeometry(60, 2, 14), 'stone', 60 / 2.4, 14 / 2.4); terr.position.set(0, ty0 - 1, tz0); sc.add(terr);
       var town = new T.Group(); sc.add(town); Z.townAt = { y: ty0, z: tz0 };   /* drawn town: the fallback until the library models load */
@@ -311,7 +327,9 @@
       S.model('game-house-2').then(function (m) { if (!m || !Z || !Z.quayHouses) return; Z.quayHouses.forEach(function (q, k) { var o = m.clone(); o.scale.setScalar(1.05 + (k % 2) * 0.1); o.position.set(q.x, q.y, q.z); o.rotation.y = -q.sd * Math.PI / 2;   /* each quay house faces the lock */
         o.traverse(function (e) { if (e.isMesh) { e.castShadow = true; e.receiveShadow = true; } }); Z.S.scene.add(o); q.g.visible = false; }); }).catch(function () {});
       Promise.all([S.model('game-shul-2'), S.model('game-house-2')]).then(function (ms) { if (!ms[0] || !ms[1] || !Z || !Z.townAt) return; var A = Z.townAt, put = function (o, x, z, k, ry) { o.scale.setScalar(k); o.position.set(x, A.y, z); o.rotation.y = ry || 0; o.traverse(function (e) { if (e.isMesh) { e.castShadow = true; e.receiveShadow = true; } }); sc.add(o); };
-        put(ms[0], 0, A.z - 1, 1.15);   /* the shul in the middle, facing the stair */
+        put(ms[0], 0, A.z - 4, 1.7); ms[0].position.y = A.y + 3;   /* the shul on a stone rise at the head of the stair, facing it: the goal in sight up the hill */
+        var rise = S.mesh(new T.BoxGeometry(16, 3.2, 14), 'granite', 4, 1); rise.position.set(0, A.y + 1.4, A.z - 4); rise.receiveShadow = true; sc.add(rise);
+        for (var sp = 0; sp < 6; sp++) { var step = S.mesh(new T.BoxGeometry(5, 0.5, 0.6), 'granite', 1.2, 0.2); step.position.set(0, A.y + 0.25 + sp * 0.5, A.z + 6.3 - sp * 0.6); sc.add(step); }   /* a wide stone stair up to the town */
         [-1, 1].forEach(function (sd) { for (var h = 0; h < 3; h++) put(ms[1].clone(), sd * (9 + h * 5.5), A.z + (h % 2 ? -1.5 : 0.5), 1.1 + (h % 2) * 0.15, (h + (sd > 0 ? 1 : 0)) % 2 ? 0 : Math.PI / 2); });
         town.visible = false; }).catch(function () {});
       Z.level = 0; Z.want = 0; Z.lock = 0; Z.boatZ = 0; Z.boatY = lockY(0) - DEPTH; Z.open = 0;
@@ -335,7 +353,7 @@
         var up = S.camera.aspect < 1;   /* a phone held upright: stand further back and look higher, so the boat shows above the keys */
         var top = lockY(Z.lock) + 1, pb = Z.goT != null && !Z.reduce && t - Z.goT < 1.8 ? Math.sin(Math.PI * Math.max(0, t - Z.goT) / 1.8) : 0;   /* after a right answer the camera lifts and pulls back for a moment: he sees the stair he has climbed */
         var swing = Z.reduce ? 0 : [0, 1.6, -1.2, 0.8, -1.8][Z.lock % 5]; Z.camX = Z.camX == null ? swing : Z.camX + (swing - Z.camX) * Math.min(1, dt * 0.8);   /* every lock seen from a new side: the stair turns as he climbs */
-        S.camera.position.set((up ? 0.6 : 1.4) + Z.camX * (up ? 0.6 : 1), top + (up ? 7.5 : 7.2) + pb * 2.6, Z.boatZ + (up ? 12 : 12.5) + pb * 4.5); S.camera.lookAt(up ? 0 : 2.4, top + (up ? -2.6 : -0.9), Z.boatZ - (up ? -0.5 : 11));   /* the boat and the gauge low and left of centre: clear of the question card above and the keys at the right (a phone: above the keys) */ S.follow(S.camera.position);
+        S.camera.position.set((up ? 0.6 : 2.2) + Z.camX * (up ? 0.6 : 0.5), top + (up ? 7.5 : 7.2) + pb * 2.6, Z.boatZ + (up ? 12 : 12.5) + pb * 4.5); S.camera.lookAt(up ? 0 : -2.6, top + (up ? -2.6 : -1.3), Z.boatZ - (up ? -0.5 : 11));   /* the boat and the gauge low and left of centre: clear of the question card above and the keys at the right (a phone: above the keys) */ S.follow(S.camera.position);
       });
     }
     function next(r) { if (!Z || !Z.S || Z.S.flat) return; var t = Z.S.time;
