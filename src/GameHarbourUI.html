@@ -393,7 +393,7 @@
         setTimeout(function () { if (!Z) return; Z.lock = Math.min(Z.water.length - 2, Z.lock + 1); Z.openT = null; Z.level = 0; Z.want = Z.pend != null ? Z.pend : 0; Z.busy = false; Z.pend = null; }, Z.reduce ? 30 : 1000); }
       else { Z.missT = t; Z.want = Z.base == null ? 0 : Z.base; var it = r.item || {}, d = it.d || [];   /* his water stays at his mark; the right level glows gold beside it */
         Z.ghostV = it.op === 'f.' ? d[0] / d[1] : it.op === 'h' ? d[0] : null;
-        if (Z.ghostV != null && !Z.ghost) { var T = Z.S.THREE; var gm = new T.MeshBasicMaterial({ color: 0xffd23f, transparent: true, opacity: 1, depthWrite: false, depthTest: false }); Z.ghost = new T.Group(); Z.ghost.material = gm; [-1, 1].forEach(function (sd) { var m = new T.Mesh(new T.BoxGeometry(0.1, 0.24, LOCK - 0.6), gm); m.position.x = sd * (WIDE / 2 - 0.04); m.renderOrder = 9; Z.ghost.add(m); }); Z.ghost.visible = false; Z.S.scene.add(Z.ghost); } } }
+        if (Z.ghostV != null && !Z.ghost) { var T = Z.S.THREE; var gm = new T.MeshBasicMaterial({ color: 0xffd23f, transparent: true, opacity: 1, depthWrite: false, depthTest: false }); Z.ghost = new T.Group(); Z.ghost.material = gm; var m = new T.Mesh(new T.BoxGeometry(1.5, 0.14, 0.5), gm); m.position.set(-WIDE / 2 + 0.75, 0, -1.6); m.renderOrder = 9; Z.ghost.add(m);   /* one bright gold bar across the gauge post, at the level the water should have reached */ Z.ghost.visible = false; Z.S.scene.add(Z.ghost); } } }
     function useSketch(el, api) { on = 'sketch'; sketch.mount(el, api); }
     return {
       mount: function (el, api) {
