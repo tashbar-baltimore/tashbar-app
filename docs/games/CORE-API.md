@@ -103,6 +103,7 @@ TLGAME.register({
      coin (or the keys 1-4) to lay it out, Undo or Backspace takes the last back; the tray shows the coins and the cents laid out, never the
      dollars added in; the answer is the number of cents; a miss says "You laid out 7 dimes, 9 pennies"; each change calls world.cents({ cents, item }).
      A fill gauge of hundredths (50 or more steps, a multiple of 10) gets a zoom beside it on the tenth he is in, its lines 22 units apart, so he can count them.
+     He can also tap or drag on the gauge, its zoom or the line to set his mark there (the step keys and arrow keys still work).
      While he works with build, fill, step, slide or cents, his value never shows in the question's {in}. */
   inputFor: function (item) { return 'spot'; }, spot: function (item) { return ['We', 'saw', 'dovid', 'today.']; }, blocks: function (item) { return ['c', 'a', 'n', "'", 't']; }, targets: function (item) { return [{ v: 'atlantic', name: 'the Atlantic Ocean' }, { v: 'pacific', name: 'the Pacific Ocean' }]; },
   pad: { neg: true, dot: true },                  /* optional (2026-12-03): a minus key (−) and a point key (.) on the pad, for integers and decimals; the page and the server both count the same number typed another way as right (".75" for 0.75, "7.0" for 7; gcSame_) */
