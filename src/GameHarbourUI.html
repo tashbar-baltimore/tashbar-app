@@ -239,7 +239,21 @@
         for (var sk = 0; sk < 6; sk++) { var aw = new T.Mesh(new T.BoxGeometry(2.5 / 6, 0.06, 1.9), new T.MeshStandardMaterial({ color: stallC[sk % 2], roughness: 0.8 })); aw.position.set(-1.25 + (sk + 0.5) * 2.5 / 6, 2.15, 0); aw.rotation.x = 0.12; aw.castShadow = true; stall.add(aw); }
         var tb = S.box(2.2, 0.08, 1.2, 'wood', 0.8); tb.position.set(0, 0.85, 0); stall.add(tb); var tl = S.box(2.1, 0.8, 1.1, 'wood', 0.8); tl.position.set(0, 0.4, 0); stall.add(tl);
         for (var fq = 0; fq < 4; fq++) { var fm = new T.MeshStandardMaterial({ color: fruitC[(fq + i) % 4], roughness: 0.6 }); for (var fr2 = 0; fr2 < 7; fr2++) { var ap = new T.Mesh(new T.SphereGeometry(0.09, 10, 8), fm); ap.position.set(-0.8 + fq * 0.53 + (fr2 % 3) * 0.13 - 0.13, 0.98 + (fr2 > 4 ? 0.12 : 0), -0.3 + (fr2 % 4) * 0.18); stall.add(ap); } }   /* apples, pears, oranges, lemons */
-        stall.position.set(sx, sy, szz); stall.rotation.y = ssd > 0 ? -Math.PI / 2 : Math.PI / 2; sc.add(stall); }
+        stall.position.set(sx, sy, szz); stall.rotation.y = ssd > 0 ? -Math.PI / 2 : Math.PI / 2; sc.add(stall); (Z.stalls = Z.stalls || []).push(stall); }
+      /* a quay crane every few locks, a crate swinging on its rope (the Crane Docks are next) */
+      Z.cranes = [];
+      for (i = 5; i < n - 1; i += 5) { var cy = lockY(i) + 0.85, cz = -i * LOCK - 2.5, csd = i % 10 === 5 ? 1 : -1, crn = new T.Group();
+        var mast = S.box(0.35, 4.2, 0.35, 'wood', 0.8); mast.position.set(0, 2.1, 0); crn.add(mast);
+        var jib = S.box(0.25, 0.25, 4.4, 'wood', 0.8); jib.position.set(0, 4.0, 1.7); jib.rotation.x = -0.12; crn.add(jib);
+        var strut = S.box(0.14, 0.14, 2.4, 'wood', 0.5); strut.position.set(0, 3.0, 0.9); strut.rotation.x = -0.9; crn.add(strut);
+        var foot = S.box(1.1, 0.25, 1.1, 'granite', 0.8); foot.position.set(0, 0.12, 0); crn.add(foot);
+        var swing = new T.Group(); swing.position.set(0, 4.25, 3.6); crn.add(swing);
+        var rope2 = new T.Mesh(new T.CylinderGeometry(0.025, 0.025, 1.6, 6), new T.MeshStandardMaterial({ color: 0xc8b48a, roughness: 0.9 })); rope2.position.y = -0.8; swing.add(rope2);
+        var cbox = S.box(0.7, 0.6, 0.7, 'wood', 0.8); cbox.position.y = -1.9; swing.add(cbox);
+        crn.position.set(csd * (WIDE / 2 + 2.6), cy, cz); crn.rotation.y = csd > 0 ? -Math.PI / 2 : Math.PI / 2; sc.add(crn); Z.cranes.push(swing); }
+      /* people at the market: a man at each stall and a boy buying fruit (the library's cast) */
+      Promise.all([S.model('game-guide'), S.model('game-boy')]).then(function (ms) { if (!ms[0] || !ms[1] || !Z || !Z.stalls) return;
+        Z.stalls.forEach(function (st2, q) { var man = ms[0].clone(), boy2 = ms[1].clone(); man.position.set(0.3, 0, -1.0); man.rotation.y = 0; boy2.position.set(-0.5, 0, 1.2); boy2.rotation.y = Math.PI + 0.3 * (q % 2 ? 1 : -1); boy2.scale.setScalar(0.85); st2.add(man); st2.add(boy2); }); }).catch(function () {});
       /* the town at the top of the stair, where the crates go: a terrace of houses round the shul (tall arched windows, a wide door, a stone stair) */
       var ty0 = lockY(n - 1) + 0.9, tz0 = -(n - 1) * LOCK - LOCK / 2 - 7, terr = S.mesh(new T.BoxGeometry(60, 2, 14), 'stone', 60 / 2.4, 14 / 2.4); terr.position.set(0, ty0 - 1, tz0); sc.add(terr);
       var town = new T.Group(); sc.add(town); Z.townAt = { y: ty0, z: tz0 };   /* drawn town: the fallback until the library models load */
@@ -317,6 +331,7 @@
         if (Z.sunL === undefined) { Z.sunL = null; S.scene.children.forEach(function (o) { if (o.isDirectionalLight && !Z.sunL) Z.sunL = o; }); if (Z.sunL) { Z.sun0 = Z.sunL.color.clone(); Z.sunI = Z.sunL.intensity; Z.warm = new T.Color(0xffa868); } }
         if (Z.sunL) { var day = Math.min(1, Z.lock / Math.max(1, (Z.need || 20) - 1)); Z.sunL.color.copy(Z.sun0).lerp(Z.warm, day * 0.7); Z.sunL.intensity = Z.sunI * (1 - 0.25 * day); }   /* Erev Shabbos: each crate delivered, the sun sinks warmer and lower */
         if (Z.flag && !Z.reduce) Z.flag.rotation.y = Math.sin(t * 3.2) * 0.35;
+        if (Z.cranes && !Z.reduce) Z.cranes.forEach(function (c, q) { c.rotation.z = Math.sin(t * 1.3 + q) * 0.08; });   /* the crate sways on its rope */
         var up = S.camera.aspect < 1;   /* a phone held upright: stand further back and look higher, so the boat shows above the keys */
         var top = lockY(Z.lock) + 1, pb = Z.goT != null && !Z.reduce && t - Z.goT < 1.8 ? Math.sin(Math.PI * Math.max(0, t - Z.goT) / 1.8) : 0;   /* after a right answer the camera lifts and pulls back for a moment: he sees the stair he has climbed */
         var swing = Z.reduce ? 0 : [0, 1.6, -1.2, 0.8, -1.8][Z.lock % 5]; Z.camX = Z.camX == null ? swing : Z.camX + (swing - Z.camX) * Math.min(1, dt * 0.8);   /* every lock seen from a new side: the stair turns as he climbs */
