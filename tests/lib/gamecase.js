@@ -228,6 +228,7 @@ async function page(pg) {
               await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && TLGAME.state().screen === 'play'); R = TLGAME.state().round; if (!R) break;
               const card = (Q('#tlg .tlg-card') || {}).innerText || '';
               if (!(Q('#tlg .tlg-tag') || {}).textContent || /undefined|NaN|null|\{in\}|___/.test(card)) bad(l.id + ': the card is broken (' + card.replace(/\s+/g, ' ').slice(0, 120) + ')');
+              document.querySelectorAll('#tlg .tlg-keys .tlk').forEach(b => { if (b.scrollWidth > b.clientWidth + 2) bad(l.id + ': the words on the key "' + b.textContent.trim() + '" run past its edge'); });   /* big keys (48 px) must fit their words */
               if (i === 0) { tap('[data-tlg="how"]'); await waitFor(() => Q('#tlg .tlg-steps')); if (!Q('#tlg .tlg-ex') || /undefined|NaN/.test(Q('#tlg .tlg-panel').innerText)) bad(l.id + ': How to do it is broken'); tap('[data-tlg="unhow"]'); await waitFor(() => TLGAME.state().screen === 'play'); R = TLGAME.state().round; }
               const n0 = R.answers.length; give(R, i !== 1);
               if (i === 1) { await waitFor(() => Q('#tlg .tlg-why div'), 1500); if (!Q('#tlg .tlg-why div') || /undefined|NaN/.test(Q('#tlg .tlg-why').innerText)) bad(l.id + ': the why box is broken'); await sleep(2300); }
