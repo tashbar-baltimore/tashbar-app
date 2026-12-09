@@ -41,6 +41,10 @@ module.exports = async (browser) => {
         if (!/Level 2!/.test(await pg.textContent('#fb')) || (await pg.evaluate(() => KGEM.level.lv)) !== 2) say('20 right answers should bring "Level 2!"');
         await fits('Level up'); await pg.screenshot({ path: path.join(shots, 'keser-gematria-' + tag + '-0-levelup.png') });
         await pg.click('#nx');
+        const lk = await pg.evaluate(() => [...document.querySelectorAll('#lvPick button')].map(b => b.disabled ? 'L' : 'o').join(''));
+        if (lk !== 'oooLLLL') say('Levels 4 to 7 should be locked until she reaches them, 1 to 3 open (got ' + lk + ')');
+        await pg.evaluate(() => { KGEM.level.top = 5; KGEM.draw(); });   /* as if she had climbed to Level 5 */
+        if (await pg.evaluate(() => document.querySelector('#lvPick [data-lv="5"]').disabled || !document.querySelector('#lvPick [data-lv="6"]').disabled)) say('reaching Level 5 should open 4 and 5 and keep 6 and 7 locked');
         await pg.click('#lvPick [data-lv="5"]'); const big = []; for (let i = 0; i < 8; i++) { big.push(await pg.evaluate(() => KGEM.state.q)); await pg.evaluate(() => KGEM.next()); }
         if (!big.every(x => x >= 100 && x <= 499)) say('Level 5 should ask 100 to 499 (got ' + big.join(',') + ')');
         await pg.reload(); await pg.waitForFunction(() => window.KGEM); if ((await pg.evaluate(() => KGEM.level.lv)) !== 5) say('her level is not kept when she comes back');

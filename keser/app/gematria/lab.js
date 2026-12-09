@@ -31,6 +31,8 @@ const LEVELS=[
  {name:'100 to 499', what:'the hundreds letters: <bdi>ק ר ש ת</bdi>',                    vals:false, hund:true,  pick:()=>{const h=rnd(1,4)*100,r=Math.random();return h+(r<.2?0:r<.35?[15,16][rnd(0,1)]:rnd(1,99))}},
  {name:'500 to 999', what:'two hundreds letters together, like <bdi>תק</bdi>',                    vals:false, hund:true,  pick:()=>rnd(500,999)},
  {name:'Expert',   what:'any number, and the famous ones', vals:false, hund:true,  pick:()=>{if(Math.random()<.3){const k=[613,248,365,120,787,18,89];return k[rnd(0,k.length-1)]}return rnd(1,999)}}];
+/* M. Heinemann 2026-12-09: "lock levels 4 through 7": Levels 1-3 are open; 4-7 open only by getting 20 right on the level before */
+const FREE=3, lvOpen=v=>v<=FREE||v<=G.top;
 const G={lv:1,n:0,top:1}, GKEY=()=>'gm-level.'+((window.KGIRL&&KGIRL.me()&&KGIRL.me().id)||'guest');
 try{const o=JSON.parse(localStorage.getItem(GKEY())||'null');if(o&&o.lv>=1&&o.lv<=LEVELS.length){G.lv=o.lv;G.n=Math.min(o.n||0,PER-1);G.top=Math.max(o.top||1,o.lv)}}catch(e){}
 function gsave(){try{localStorage.setItem(GKEY(),JSON.stringify(G))}catch(e){}}
@@ -40,7 +42,7 @@ function drawLevel(){const L1=LEVELS[G.lv-1], last=G.lv===LEVELS.length;
   $('lvName').textContent='Level '+G.lv+' · '+L1.name; $('lvWhat').innerHTML=L1.what;
   $('lvBar').style.width=(last?100:G.n/PER*100)+'%';
   $('lvLeft').textContent=last?'Top level! Keep going.':(G.n+' of '+PER+' right · '+(PER-G.n)+' more to Level '+(G.lv+1));
-  document.querySelectorAll('#lvPick button').forEach(b=>{const v=+b.dataset.lv;b.setAttribute('aria-pressed',v===G.lv);b.classList.toggle('got',v<=G.top)});}
+  document.querySelectorAll('#lvPick button').forEach(b=>{const v=+b.dataset.lv;b.setAttribute('aria-pressed',v===G.lv);b.classList.toggle('got',v<=G.top);const o=lvOpen(v);b.disabled=!o;b.textContent=o?String(v):v+' 🔒';b.setAttribute('aria-label','Level '+v+', '+LEVELS[v-1].name+(o?'':', locked: get 20 right on Level '+(v-1)+' to open it'));b.title=o?'':'Get 20 right on Level '+(v-1)+' to open it'});}
 /* one more right answer in a level game: 20 move her up (the message shows with the answer, or as a banner in Lightning) */
 function climb(){if(!LEVELED(S.mode)||G.lv>=LEVELS.length){return ''}
   G.n++; let up='';
@@ -257,8 +259,8 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{clearInterva
   $('levels').hidden=!LEVELED(S.mode); next()});
 /* any level, any time (nothing is locked); her count starts again in the level she picks */
 $('lvPick').innerHTML=LEVELS.map((l,i)=>`<button data-lv="${i+1}" aria-label="Level ${i+1}, ${l.name}">${i+1}</button>`).join('');
-document.querySelectorAll('#lvPick button').forEach(b=>b.onclick=()=>{const v=+b.dataset.lv;if(v!==G.lv){G.lv=v;G.n=0;G.top=Math.max(G.top,v);gsave()}drawLevel(); if(S.mode!=='light'||!S.timer) next()});
+document.querySelectorAll('#lvPick button').forEach(b=>b.onclick=()=>{const v=+b.dataset.lv;if(!lvOpen(v))return;if(v!==G.lv){G.lv=v;G.n=0;G.top=Math.max(G.top,v);gsave()}drawLevel(); if(S.mode!=='light'||!S.timer) next()});
 
 $('chart').innerHTML=ROWS.map(r=>'<tr>'+r.map(c=>`<td><span class="h">${c}</span><small>${L[c]}</small></td>`).join('')+'</tr>').join('');
 stats(); drawLevel(); next();
-window.KGEM={state:S,toHeb,mark,val,next,levels:LEVELS,level:G};
+window.KGEM={state:S,toHeb,mark,val,next,levels:LEVELS,level:G,draw:drawLevel,lvOpen};
