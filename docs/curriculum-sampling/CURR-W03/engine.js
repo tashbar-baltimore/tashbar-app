@@ -54,20 +54,20 @@ function draw(){
   if(S.scr===0){
     shell(`<div class="stage">Today</div><h1>Today we’re learning to ${esc(L.today)}</h1><img class="pic" src="${IMG(L.pic)}" alt="${esc(L.alt||'')}">
     <p style="text-align:center;font-size:18px;margin:0 0 12px">${L.why}</p>
-    <div class="stage">At the end you will make this</div><div class="frame">${L.frame}</div>
+    <div class="stage">At the end you’ll make</div><div class="frame">${L.frame}</div>
     <button class="go" id="nx">Let’s start</button>`);
     $('#nx').onclick=()=>{S.scr=1;S.i=0;draw();};return;
   }
   if(S.scr===1){
     const it=S.i===0?L.start.warm:L.start.tryit;
-    item(it,{label:S.i===0?'Warm-up':'First try. Just try it!',soft:S.i===1,done:()=>{if(S.i===0){S.i=1;draw();}else{S.scr=2;S.ws=1;draw();}}});
+    item(it,{label:S.i===0?'Warm-up':'Just try it!',soft:S.i===1,done:()=>{if(S.i===0){S.i=1;draw();}else{S.scr=2;S.ws=1;draw();}}});
     return;
   }
   if(S.scr===2)return watch();
   if(S.scr===3){const T=L.together,st=T.steps[S.i],lit=new Set();
     const pre=T.steps.slice(0,S.i).map((x,j)=>{(x.hl||[]).forEach(h=>lit.add(h));return `<div class="wstep"><i>✓</i><p><b>${x.q}</b><small>${x.a}</small></p></div>`;}).join('');
-    item(Object.assign({text:T.text,vis:T.vis,pic:T.pic,small:true,why:st.a},st),{label:`Together · step ${S.i+1} of ${T.steps.length}`,pre,lit,done:()=>{S.i++;if(S.i>=T.steps.length){S.scr=4;S.i=0;}draw();}});return;}
-  if(S.scr===4){const it=L.own[S.i];item(it,{label:`On your own · ${S.i+1} of ${L.own.length}`,done:()=>{S.i++;if(S.i>=L.own.length){S.scr=5;S.i=0;S.streak=0;S.pool=L.show.slice();}draw();}});return;}
+    item(Object.assign({text:T.text,vis:T.vis,pic:T.pic,small:true,why:st.a},st),{label:`Step ${S.i+1} of ${T.steps.length}`,pre,lit,done:()=>{S.i++;if(S.i>=T.steps.length){S.scr=4;S.i=0;}draw();}});return;}
+  if(S.scr===4){const it=L.own[S.i];item(it,{label:`${S.i+1} of ${L.own.length}`,done:()=>{S.i++;if(S.i>=L.own.length){S.scr=5;S.i=0;S.streak=0;S.pool=L.show.slice();}draw();}});return;}
   if(S.scr===5){
     if(S.streak>=3){S.scr=6;return draw();}
     // the last of the 3 is always the make-it item (write/build); spares fill in after a slip
@@ -76,7 +76,7 @@ function draw(){
     if(S.streak===2&&L.show.some(isMake))it=L.show.find(isMake);
     else{ if(!S.pool.some(x=>!isMake(x)))S.pool=L.show.slice().concat(L.own.slice(-2)); it=S.pool.find(x=>!isMake(x)); S.pool.splice(S.pool.indexOf(it),1); }
     const dots=[0,1,2].map(i=>`<span class="dot ${i<S.streak?'on':''}"></span>`).join('');
-    item(it,{label:'',dots:`<div class="dots">${dots}&nbsp;3 in a row, first try</div>`,strict:true,done:ok=>{
+    item(it,{label:'',dots:`<div class="dots">${dots}&nbsp;Get 3 in a row</div>`,strict:true,done:ok=>{
       if(ok){S.streak++;draw();}
       else{S.streak=0;draw();}
     }});
@@ -100,7 +100,7 @@ function watch(){
 function finish(){
   const L=S.L,G=L.game;
   if(!S.gm){S.gm={i:0,score:0,cards:shuffle(G.cards).slice(0,8)};
-    shell(`<div class="done-star">⭐</div><h1>You got it!</h1><p style="text-align:center;font-size:19px">Now you can ${esc(L.today.replace(/\.$/,''))}.</p><div class="frame">${L.frame}</div>
+    shell(`<div class="done-star">⭐</div><h1>You got it!</h1><p style="text-align:center;font-size:19px">Now you can ${esc(L.today.replace(/\.$/,''))}.</p>
     <div class="gm"><div class="stage" style="color:#cfe9d9">Game</div><h1 style="color:#fff;margin-bottom:6px">${esc(G.name)}</h1><p style="text-align:center;margin:0 0 10px">${esc(G.intro)}</p><button class="go" id="gs">Play</button></div>
     <button class="go" id="back" style="background:#fff;border-color:#d8ccb1">All lessons</button>`);
     $('#gs').onclick=()=>gameCard();$('#back').onclick=hub;return;}
@@ -118,12 +118,14 @@ function gameCard(){
 }
 
 /* ---------- items ---------- */
+const DO={choice:'Tap the best answer.',tap:'Tap the sentence (or word) in the text.',order:'Tap them in order: first, then next, to last.',build:'Tap the pieces to fill the boxes, left to right.',write:'Write it in the box. Then tap “Check my answer”.'};
+function qline(it){const q=it.q||S.L.Q;return `<p class="q">${q}</p>${/\b(tap|write|build|put)\b/i.test(q.replace(/<[^>]+>/g,''))?'':`<p class="do">${DO[it.k]||''}</p>`}`;}
 function head(it,o){
   return `${o.label?`<div class="tierlab">${o.label}</div>`:''}${o.dots||''}
   ${it.pic?`<img class="pic" ${it.small?'style="max-height:190px;object-position:center 30%"':''} src="${IMG(it.pic)}" alt="">`:''}${it.vis?`<div class="vis">${it.vis}</div>`:''}
   ${it.text&&it.k!=='tap'?`<div class="passage">${[].concat(it.text).map((x,i)=>`<span class="s ${o.lit&&o.lit.has(i)?'lit':''}">${x}</span>`).join(' ')}</div>`:''}${it.k!=='tap'?(o.pre||''):''}
   ${o.hint&&it.hint?`<div class="hint"><b>Hint:</b> ${it.hint}</div>`:''}
-  ${it.k==="tap"?"":`<p class="q">${it.q||S.L.Q}</p>`}`;
+  ${it.k==="tap"?"":qline(it)}`;
 }
 function item(it,o){
   S.cur=it;let tries=0;
@@ -139,7 +141,7 @@ function item(it,o){
     shell(head(it,o)+`<div class="choices">${opts.map((x,j)=>`<button class="ch" data-j="${j}"${x[1]===true?' data-ok="1"':''}>${x[0]}</button>`).join('')}</div>`+nx);
     document.querySelectorAll('.choices .ch').forEach(b=>b.onclick=()=>{const x=opts[b.dataset.j];if(x[1]===true){b.classList.add('ok');win();}else fail(x[1],b);});
   }else if(it.k==='tap'){
-    shell(head(it,o)+`<div class="passage tap">${it.text.map((s,i)=>`<span class="s ${o.lit&&o.lit.has(i)?'lit':''}" data-i="${i}">${s}</span> `).join('')}</div>${o.pre||''}<p class="q">${it.q||S.L.Q}</p>`+nx);
+    shell(head(it,o)+`<div class="passage tap">${it.text.map((s,i)=>`<span class="s ${o.lit&&o.lit.has(i)?'lit':''}" data-i="${i}">${s}</span> `).join('')}</div>${o.pre||''}${qline(it)}`+nx);
     document.querySelectorAll('.passage.tap .s').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(it.ok.includes(i)){b.classList.add('ok');win();}else fail((it.no&&it.no[i])||it.nomsg,b);});
   }else if(it.k==='order'){
     const ord=shuffle(it.steps.map((t,j)=>[t,j]));let next=0;

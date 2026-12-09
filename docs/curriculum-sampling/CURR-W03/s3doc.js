@@ -1,5 +1,5 @@
 global.window=global;global.document={querySelector(){}};global.location={};global.addEventListener=()=>{};
-const fs=require('fs'),D='s3';(0,eval)(['engine.js','lessons1.js','lessons2.js','lessons3.js','simple.js'].map(f=>fs.readFileSync(D+'/'+f,'utf8')).join('\n'));
+const fs=require('fs'),D='s3';(0,eval)(['engine.js','lessons1.js','lessons2.js','lessons3.js','simple.js','cut.js'].map(f=>fs.readFileSync(D+'/'+f,'utf8')).join('\n'));
 const t=s=>String(s==null?'':s).replace(/<svg[\s\S]*?<\/svg>/g,'[picture]').replace(/<div[\s\S]*<\/div>/g,'[picture]').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ');
 const out=[];let S_Q='';const P=x=>out.push(x);
 function item(it,n){

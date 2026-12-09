@@ -56,3 +56,21 @@ Shared:
 - Drive v2 html: 1trhJX8MARjQLlwuRbXD252OICEVFeJtm.
 - Drive v2 script: 1cgem4RtonMr17hpfbqYOOr8YvFrh2uW6.
 - START HERE: an UPDATE line.
+
+## v3 (2026-12-09): trimmed
+
+HoS: "cut all unnecessary lines but don't leave the student without clear instructions".
+
+What changed:
+- Shorter labels: "Step 1 of 3", "1 of 3", "Get 3 in a row".
+- A one-line "why" (`cut.js` WHY).
+- No repeated frame on the "You got it" screen.
+- Every practice question gets one short line telling the boy what to do (engine `DO` / `qline()`). It is skipped when the question already says tap, write or build.
+- Every make-it question names exactly what to tap or write (`cut.js` MAKEQ).
+
+All 18 lessons play to the end with no errors.
+
+Where it is shared:
+- The artifact (a new version).
+- Drive v3 html: 1wn_IqHjo186CxlI8-yj3DGYL9RgezgH1
+- Drive v3 script: 1DwL25QEhT1uW2fga3QwJX4ys7iDBjM0B

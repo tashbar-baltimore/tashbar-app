@@ -1,5 +1,5 @@
 global.window=global;global.document={querySelector(){}};global.location={};global.addEventListener=()=>{};
-const fs=require('fs'),D=process.argv[2];(0,eval)(['engine.js','lessons1.js','lessons2.js','lessons3.js','simple.js'].map(f=>fs.readFileSync(D+'/'+f,'utf8')).join('\n'));
+const fs=require('fs'),D=process.argv[2];(0,eval)(['engine.js','lessons1.js','lessons2.js','lessons3.js','simple.js','cut.js'].map(f=>fs.readFileSync(D+'/'+f,'utf8')).join('\n'));
 const bad=[];for(const L of LESSONS){if(!L.Q)bad.push(L.id+' no Q');if(L.together.steps.length!==3)bad.push(L.id+' together steps');}
 for(const L of LESSONS){
  const items=[['warm',L.start.warm],['try',L.start.tryit],...L.together.steps.map(x=>['tog',Object.assign({text:L.together.text},x)]),...L.own.map(x=>['own',x]),...L.show.map(x=>['show',x])];

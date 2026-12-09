@@ -10,7 +10,7 @@ SKILL: I can retell a story in order.
 THE ONE QUESTION (asked the same way all lesson): Put the story in order.
 Opening picture: g2-camp-c2p1
 1 TODAY: Today we’re learning to retell a story in order: first, next, then, last.
-   Why: When you can tell a story in order, you really understood it. You can tell it to Abba, to a friend, or to your little brother.
+   Why: If you can tell it in order, you understood it.
    End product: First … Next … Then … Last …
 HOW TO DO IT: 1) What happened at the very start?  2) What happened because of that?  3) How did it end?
 2 LET’S START
@@ -69,7 +69,7 @@ Step 3. [choice] How did it end?
    Text: The bus was late. Dovi waited and waited. Then it started to rain. Just then, the bus came around the corner!
    Right order: The bus was late. → Dovi waited. → It started to rain. → The bus came.
    Walk me through it: The problem: the bus was late. / He waited, then rain. / Last, the bus came.
-3. [build · he builds the answer] Now tell the tent story in order. Tap the pieces.
+3. [build · he builds the answer] Tap the pieces to tell the tent story in order.
    Picture: g2-camp-c2p4
    Boxes: First | Next | Then | Last
    Right: they set up a tent. | the tent fell on Eli. | Dov’s Abba helped. | they ate cupcakes inside.
@@ -92,7 +92,7 @@ SKILL: I can use describing words.
 THE ONE QUESTION (asked the same way all lesson): Tap the describing word.
 Opening picture: g2-bear-c2p1
 1 TODAY: Today we’re learning to use describing words that paint a picture.
-   Why: A describing word (an adjective) tells what something is like. It helps the reader see what you see.
+   Why: Describing words help the reader see what you see.
    End product: The ___ ___ thing.
 HOW TO DO IT: 1) What thing am I telling about?  2) What does it look, sound or feel like?  3) Which word helps a reader see it?
 2 LET’S START
@@ -146,7 +146,7 @@ Step 3. [choice] Does “cold” help you see or feel the snow?
    Text: The shaggy dog barked.
    Right sentence(s): “shaggy”
    When right: Shaggy.
-3. [write · he builds the answer] Now you write one. Tell about the tent with two describing words.
+3. [write · he builds the answer] Write one sentence about the tent. Use two describing words.
    Picture: g2-camp-c2p3
    Frame: The ___ ___ tent …
    Self-check: It tells about the tent; It has two describing words; It ends with a period
@@ -168,7 +168,7 @@ SKILL: I can tell time to 5 minutes.
 THE ONE QUESTION (asked the same way all lesson): What time is it?
 Opening picture: g3-clock-c10
 1 TODAY: Today we’re learning to tell time to 5 minutes on a clock with hands.
-   Why: Clocks are everywhere: in shul, in school, at home. If you can read one, you know when to daven, when recess ends, and when Shabbos starts.
+   Why: A clock tells you when to daven, eat and play.
    End product: The time is __ : __
 HOW TO DO IT: 1) Where is the short hand? That is the hour.  2) Where is the long hand? Count by 5s from the 12.  3) Say the hour, then the minutes.
 2 LET’S START
@@ -231,7 +231,7 @@ Step 3. [choice] So what time is it?
    ✔ 8:50
    ✘ 9:50  → The short hand has not reached 9 yet.
    ✘ 8:10  → The long hand on 10 means 50 minutes.
-3. [build · he builds the answer] Now build the time on this clock.
+3. [build · he builds the answer] Tap the pieces to build the time on this clock.
    Picture: (drawn: clock / fraction bars / groups / price tags)
    Boxes: hour | : | minutes
    Right: 10 | : | 35
@@ -254,7 +254,7 @@ SKILL: I can find the main idea and key details.
 THE ONE QUESTION (asked the same way all lesson): What is this mostly about?
 Opening picture: core-c45-p-bees
 1 TODAY: Today we’re learning to find the main idea of a paragraph and the details that tell about it.
-   Why: Every true book has a big point. If you find it, you remember the whole thing, not just bits.
+   Why: Find the big point, and you remember the whole thing.
    End product: This is mostly about ___. One detail is ___.
 HOW TO DO IT: 1) Who or what is it about?  2) What does almost every sentence tell about it?  3) Which sentence says the big point?
 2 LET’S START
@@ -323,7 +323,7 @@ Step 3. [choice] So what is it mostly about?
    ✔ Camels are made for the desert.
    ✘ Camels have long eyelashes.  → That is one detail.
    ✘ Sand  → The text is about camels.
-3. [build · he builds the answer] Now build your answer.
+3. [build · he builds the answer] Tap the pieces: what is it mostly about, and one detail.
    Text: The shul kitchen is busy before Shabbos. Men set up the urn for hot water. Boys fill bowls with pretzels. Someone wipes every table.
    Boxes: This is mostly about | One detail is
    Right: how busy the shul kitchen is | boys fill bowls with pretzels
@@ -346,7 +346,7 @@ SKILL: I can find cause and effect.
 THE ONE QUESTION (asked the same way all lesson): Why did it happen?
 Opening picture: g4-bridge-c4
 1 TODAY: Today we’re learning to find what happened and why it happened.
-   Why: Nothing just happens. When you know why things happen, you understand stories, science and your own day.
+   Why: Knowing why things happen helps you understand what you read.
    End product: ___ happened because ___.
 HOW TO DO IT: 1) What happened? (the effect)  2) Why did it happen? (the cause)  3) Does it make sense with “because”?
 2 LET’S START
@@ -412,7 +412,7 @@ Step 3. [choice] Say it with “because”. Which one makes sense?
    ✔ He practiced every night.
    ✘ It was Shabbos.  → That is when, not why.
    ✘ His Zaidy smiled.  → That came after.
-3. [write · he builds the answer] Now you write it. Why did the bridge break? Use “because”.
+3. [write · he builds the answer] Write why the bridge broke. Use “because”.
    Picture: g4-bridge-c4
    Text: The boys put too much sand in the bucket. The craft-stick bridge snapped!
    Frame: The bridge broke because ___.
@@ -434,7 +434,7 @@ SKILL: I can use multiplication for equal groups.
 THE ONE QUESTION (asked the same way all lesson): How many in all?
 Opening picture: core-math-ops0402-today
 1 TODAY: Today we’re learning to use multiplication to count equal groups fast.
-   Why: When things come in equal groups, like cookies on plates or chairs in rows, multiplying is a shortcut for adding again and again.
+   Why: Equal groups? Multiplying is the fast way to count them.
    End product: __ groups of __ = __ × __ = __
 HOW TO DO IT: 1) How many groups are there?  2) How many are in each group?  3) Groups × in each = total.
 2 LET’S START
@@ -498,7 +498,7 @@ Step 3. [choice] Groups × in each = ?
    ✔ 16
    ✘ 8  → That is 4 + 4.
    ✘ 12  → Count by 4s: 4, 8, 12, 16.
-3. [build · he builds the answer] Now build the number sentence.
+3. [build · he builds the answer] Tap the pieces to build the number sentence.
    Picture: (drawn: clock / fraction bars / groups / price tags)
    Boxes: groups | × | in each | = | in all
    Right: 4 | × | 5 | = | 20
@@ -521,7 +521,7 @@ SKILL: I can tell what a person is like, and prove it.
 THE ONE QUESTION (asked the same way all lesson): What is he like?
 Opening picture: g7-lit-new-boy-seat
 1 TODAY: Today we’re learning to tell what a person in a story is like, and prove it with what he does.
-   Why: Authors almost never say “he was kind.” They show it. A good reader catches the clue and can prove it.
+   Why: Authors show what a person is like. You prove it.
    End product: He is ______ because ______.
 HOW TO DO IT: 1) What did he do or say?  2) What kind of person does that?  3) Which words prove it?
 2 LET’S START
@@ -590,7 +590,7 @@ Step 3. [choice] Put it together.
    ✔ a good sport
    ✘ angry  → Did he act angry?
    ✘ smart  → We don’t know that.
-3. [build · he builds the answer] Now build your answer about Eli.
+3. [build · he builds the answer] Tap the pieces: what is Eli like, and what proves it?
    Picture: g7-lit-polio-line
    Text: The line for the polio shot was long. Eli was scared of needles. When his little brother started to cry, Eli held his hand and said, “Watch me go first.”
    Boxes: He is | because
@@ -614,7 +614,7 @@ SKILL: I can find a main idea that is not written out.
 THE ONE QUESTION (asked the same way all lesson): What is the main idea?
 Opening picture: erie-canal-calm-water
 1 TODAY: Today we’re learning to find the main idea when the author does not say it.
-   Why: In many paragraphs no sentence says the big point. You have to put the details together and say it yourself.
+   Why: Sometimes no sentence says the big point. You say it.
    End product: The main idea is ___. The details show it: ___.
 HOW TO DO IT: 1) What is it about? (the topic)  2) What do the details say about it?  3) Can I say that in one sentence that covers every detail?
 2 LET’S START
@@ -683,7 +683,7 @@ Step 3. [choice] One sentence that covers every detail:
    ✔ Everyone helped raise money for families in need.
    ✘ Boys knitted blankets.  → Too small.
    ✘ Cookies are good.  → Not the point.
-3. [write · he builds the answer] Now write the main idea in your own sentence.
+3. [write · he builds the answer] Write the main idea in your own sentence.
    Picture: erie-canal-calm-water
    Text: Before the canal, towns along the route were tiny. After it opened, stores, mills and docks sprang up. Buffalo grew from 2,000 people to 18,000.
    Frame: The main idea is ___.
@@ -705,7 +705,7 @@ SKILL: I can explain what a simile or metaphor means.
 THE ONE QUESTION (asked the same way all lesson): What does it really mean?
 Opening picture: core-c45-b5-cover
 1 TODAY: Today we’re learning to find a simile or metaphor and explain what it really means.
-   Why: Writers compare two things to make you feel it. “The wind howled like a wolf” makes the storm come alive. You need to know what they really mean.
+   Why: Writers compare things to make you feel it. Know what they mean.
    End product: It compares ___ to ___. It means ___.
 HOW TO DO IT: 1) Which two things are compared?  2) How are they alike?  3) So what does the writer really mean?
 2 LET’S START
@@ -775,7 +775,7 @@ Step 3. [choice] So what does it really mean?
    ✔ The library was very quiet.
    ✘ There was a mouse in the library.  → It is a comparison.
    ✘ The library was small.  → Think about what a mouse is known for.
-3. [build · he builds the answer] Now build your answer.
+3. [build · he builds the answer] Tap the pieces: what is compared, and what it means.
    Text: Dovi was a rocket off the starting line.
    Boxes: It compares | to | It means
    Right: Dovi | a rocket | Dovi started very fast
@@ -798,7 +798,7 @@ SKILL: I can find equivalent fractions.
 THE ONE QUESTION (asked the same way all lesson): Find the equal fraction.
 Opening picture: core-math-frac0403-today
 1 TODAY: Today we’re learning to find fractions that are the same amount, even with different numbers.
-   Why: 1/2 of a pizza and 2/4 of a pizza fill you up the same. When you see why, fractions stop being scary.
+   Why: Different numbers can be the same amount. See why.
    End product: __/__ = __/__ because ___.
 HOW TO DO IT: 1) How much is shaded? Look at the picture.  2) If I cut each piece into more pieces, what happens to the top and bottom?  3) Multiply top and bottom by the same number.
 2 LET’S START
@@ -861,7 +861,7 @@ Step 3. [choice] So 1/3 = ?
    ✔ 9/12
    ✘ 3/12  → Multiply the top too.
    ✘ 6/12  → 6/12 is a half.
-3. [build · he builds the answer] Now build the proof.
+3. [build · he builds the answer] Tap the pieces to build the proof.
    Picture: (drawn: clock / fraction bars / groups / price tags)
    Boxes: fraction | = | fraction | because
    Right: 1/4 | = | 2/8 | × 2 top and bottom
@@ -884,7 +884,7 @@ SKILL: I can find the theme of a story.
 THE ONE QUESTION (asked the same way all lesson): What is the story teaching?
 Opening picture: g4-bridge-c5b
 1 TODAY: Today we’re learning to find the theme: the lesson a story teaches about life.
-   Why: The best stories teach you something true for your own life. The theme is that lesson. It is never written out; you find it.
+   Why: Good stories teach a lesson for life. Find it.
    End product: The story teaches that ___. I know because ___.
 HOW TO DO IT: 1) What problem did the main character have?  2) How did he change, or what did he learn?  3) Say the lesson so it is true for anyone, not just him.
 2 LET’S START
@@ -951,7 +951,7 @@ Step 3. [choice] So what is the story teaching, for anyone?
    ✔ Fast is not always best; care matters.
    ✘ Tests are hard.  → Not the lesson.
    ✘ Shloimy is slow.  → A fact.
-3. [write · he builds the answer] Now you write it. What does the story teach? How do you know?
+3. [write · he builds the answer] Write what the story teaches, and how you know.
    Picture: g4-bridge-c5b
    Text: Binyamin’s bridge snapped. He wanted to quit. He studied the break, added triangles, and built it again. It held twice the weight.
    Frame: The story teaches that ___. I know because ___.
@@ -973,7 +973,7 @@ SKILL: I can quote the text exactly to prove an answer.
 THE ONE QUESTION (asked the same way all lesson): Tap the exact words that prove it.
 Opening picture: core-c45-p-tomthumb
 1 TODAY: Today we’re learning to prove an answer by quoting the exact words from the text.
-   Why: “I think so” is not proof. When you copy the author’s exact words in quotation marks, no one can argue with you.
+   Why: The author’s exact words are proof no one can argue with.
    End product: The text says, “___” This shows ___.
 HOW TO DO IT: 1) What exactly am I trying to prove?  2) Where in the text is the proof? Find the exact sentence.  3) Copy it word for word, inside “quotation marks”.
 2 LET’S START
@@ -1027,7 +1027,7 @@ Step 3. [choice] Which is the right way to write it?
    Picture: core-c45-p-tomthumb
    Text: In 1830, a little steam engine named Tom Thumb raced a horse. At first the engine pulled ahead. Then a belt slipped off. The horse won the race.
    Right sentence(s): “At first the engine pulled ahead.”
-3. [write · he builds the answer] Now you write it. Why did the horse win? Prove it with the exact words.
+3. [write · he builds the answer] Why did the horse win? Write it with the exact words.
    Picture: core-c45-p-tomthumb
    Text: In 1830, a little steam engine named Tom Thumb raced a horse. At first the engine pulled ahead. Then a belt slipped off, and the engine slowed to a crawl. The horse trotted past and won the race.
    Frame: The text says, “___” This shows ___.
@@ -1049,7 +1049,7 @@ SKILL: I can back up a claim with a reason and evidence.
 THE ONE QUESTION (asked the same way all lesson): Which is the best evidence?
 Opening picture: w48-best-evidence
 1 TODAY: Today we’re learning to back up a claim with a reason and real evidence.
-   Why: Anyone can say “I’m right.” A strong thinker shows why, with facts. This is how you win a fair argument, and how you write a strong paragraph.
+   Why: A strong argument shows why, with facts.
    End product: I think ___ (claim) because ___ (reason). For example, ___ (evidence).
 HOW TO DO IT: 1) What do I think? (claim)  2) Why? (reason)  3) What fact, number or example proves it? (evidence)
 2 LET’S START
@@ -1113,7 +1113,7 @@ Step 3. [choice] Which is the evidence (the proof)?
    ✔ A study of 4,000 students found chess players did better in math.
    ✘ Chess boards are black and white.  → Not about the claim.
    ✘ Chess is cool.  → Opinion.
-3. [write · he builds the answer] Now you write one. Should your class get 10 more minutes of recess? Give a claim, a reason and evidence.
+3. [write · he builds the answer] Should your class get 10 more minutes of recess? Write a claim, a reason and evidence.
    Picture: w48-best-evidence
    Frame: I think ___ because ___. For example, ___.
    Self-check: A claim; A reason (because); Evidence (a fact, number or example)
@@ -1134,7 +1134,7 @@ SKILL: I can use context clues to figure out a hard word.
 THE ONE QUESTION (asked the same way all lesson): What does the bold word mean?
 Opening picture: lang-use7-rain-hall
 1 TODAY: Today we’re learning to figure out a hard word from the words around it.
-   Why: You will meet thousands of new words in books. You can’t stop for a dictionary every time. The sentence around the word is a map to its meaning.
+   Why: The words around a hard word tell you what it means.
    End product: ___ means ___. The clue is “___”.
 HOW TO DO IT: 1) What words near it give a hint?  2) Is the clue a same, an opposite, or an example?  3) Put my guess in the sentence. Does it still make sense?
 2 LET’S START
@@ -1202,7 +1202,7 @@ Step 3. [choice] Try it in the sentence. Frugal means …
    ✔ honest
    ✘ afraid  → “Instead of hiding”, so he was …
    ✘ quiet  → He told everything.
-3. [build · he builds the answer] Now build your answer.
+3. [build · he builds the answer] Tap the pieces: the word, what it means, and the hint.
    Text: After the long fast, the boys devoured the meal. In five minutes every plate was empty.
    Boxes: The word | means | The hint is
    Right: devoured | ate fast and hungrily | “every plate was empty”
@@ -1225,7 +1225,7 @@ SKILL: I can write an objective summary.
 THE ONE QUESTION (asked the same way all lesson): Which is the best summary?
 Opening picture: core-c45-b5-ch1
 1 TODAY: Today we’re learning to write a short, fair summary: the main points, with no opinions.
-   Why: A summary tells someone what a text says, fast. A fair (objective) summary keeps your own opinion out. That is a skill you’ll use in every subject and in learning.
+   Why: A fair summary tells the main points, with no opinion.
    End product: ___ explains that ___. First, ___. Then, ___.
 HOW TO DO IT: 1) What is the whole text mostly about?  2) What are the 2–3 most important points?  3) Did I leave out my opinion and the small details?
 2 LET’S START
@@ -1293,7 +1293,7 @@ Step 3. [choice] Which summary is fair and complete?
    ✔ A sofer writes a Sefer Torah by hand with special materials over about a year.
    ✘ Writing a Torah is the most beautiful job.  → Opinion.
    ✘ He uses a quill.  → Too small.
-3. [write · he builds the answer] Now you write one. Summarize it in 1 or 2 sentences, with no opinion.
+3. [write · he builds the answer] Write a fair summary in 1 or 2 sentences.
    Picture: core-c45-b5-ch1
    Text: Screwpile lighthouses stood on iron legs screwed deep into the soft mud of the bay. They were cheaper than stone towers. But in hard winters, sheets of ice crashed into the legs and knocked many of them down. Today only one stands in its original place in the Chesapeake Bay.
    Frame: The passage explains that ___.
@@ -1315,7 +1315,7 @@ SKILL: I can use unit rate to compare prices.
 THE ONE QUESTION (asked the same way all lesson): Which is the better buy?
 Opening picture: core-math-alg0702-today
 1 TODAY: Today we’re learning to use unit rate to find the better buy.
-   Why: The big box is not always cheaper. If you know the price for ONE ounce, you can never be fooled in a store.
+   Why: The price for one tells you the real better buy.
    End product: $___ ÷ ___ oz = $___ per oz, so ___ is the better buy.
 HOW TO DO IT: 1) What is the price, and how many ounces?  2) Divide: price ÷ amount = price for one.  3) Compare the price for one. Lower wins.
 2 LET’S START
@@ -1379,7 +1379,7 @@ Step 3. [choice] Which is the better buy?
    ✔ 3 liters
    ✘ 2 liters  → 2 L: $1.50 a liter. 3 L: $1.40.
    ✘ Same  → Divide and compare.
-3. [build · he builds the answer] Now build the proof.
+3. [build · he builds the answer] Tap the pieces: price per ounce for each, then the better buy.
    Picture: (drawn: clock / fraction bars / groups / price tags)
    Boxes: Small, per oz | Big, per oz | Better buy
    Right: $0.25 | $0.22 | Big
@@ -1402,7 +1402,7 @@ SKILL: I can judge whether evidence is relevant and enough.
 THE ONE QUESTION (asked the same way all lesson): Is the evidence strong enough?
 Opening picture: w48-g7u1-opener
 1 TODAY: Today we’re learning to judge an argument: is the evidence relevant, and is there enough of it?
-   Why: Ads, speeches and articles all try to convince you. A sharp thinker asks: does this proof really connect to the claim, and is there enough of it?
+   Why: Don’t be fooled: check that the proof fits and is enough.
    End product: The claim is ___. The evidence is relevant / not relevant and enough / not enough because ___.
 HOW TO DO IT: 1) What exactly is the claim?  2) Does each piece of evidence connect to that claim? (relevant)  3) Is there enough, from good sources, to believe it? (sufficient)
 2 LET’S START
@@ -1467,7 +1467,7 @@ Step 3. [choice] Is what is left strong enough?
    ✔ Not strong: uniforms are not on topic.
    ✘ Strong: new uniforms.  → Do uniforms win games?
    ✘ Strong: it is a fact.  → A true fact can still be off topic.
-3. [write · he builds the answer] Now you judge it. Is the evidence strong enough? Say why.
+3. [write · he builds the answer] Write: is the evidence strong enough? Say why.
    Text: Claim: Our class should get a class pet. Evidence: Pets are cute. My neighbor has a cat.
    Frame: The evidence is ___ because ___.
    Self-check: You judge it; You say why (because); You point to the evidence
@@ -1488,7 +1488,7 @@ SKILL: I can use a formal style for a serious reader.
 THE ONE QUESTION (asked the same way all lesson): Which is the formal way to say it?
 Opening picture: w48-formal-voice
 1 TODAY: Today we’re learning to change casual writing into formal writing for a serious reader.
-   Why: You talk to friends one way and to the menahel another way. Writing works the same. A letter, an essay or a request is taken seriously when it sounds formal and respectful.
+   Why: Serious readers take formal writing seriously.
    End product: Casual: “___” → Formal: “___”
 HOW TO DO IT: 1) Who will read this?  2) Did I use slang, short-cuts or “you know”? Replace them.  3) Is it full sentences, polite, and clear?
 2 LET’S START
@@ -1554,7 +1554,7 @@ Step 3. [choice] Which is the formal way to say it?
    ✔ Please repair the benches; they are broken.
    ✘ Plz fix the benches.  → “Plz” is texting.
    ✘ The benches are totally busted.  → “Totally busted” is slang.
-3. [write · he builds the answer] Now you write it formally to the menahel.
+3. [write · he builds the answer] Write it formally to the menahel.
    Picture: w48-formal-voice
    Text: Casual: “Hey, the water fountain is broken again and it’s super gross. Can u fix it?”
    Frame: Dear Rabbi ___, …

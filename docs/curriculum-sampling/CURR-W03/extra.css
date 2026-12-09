@@ -40,3 +40,4 @@ textarea.wr{width:100%;min-height:96px;border:2px solid #d8ccb1;border-radius:12
 .gm{background:#20352f;color:#fff;border-radius:16px;padding:14px;margin:0 0 12px}
 .gm .q{color:#fff}.gm .ch{font-size:17px}
 @media (max-width:520px){.plan{grid-template-columns:1fr 1fr}.q{font-size:18px}}
+.do{text-align:center;font:600 15px system-ui;color:var(--soft);margin:-8px 0 12px}
