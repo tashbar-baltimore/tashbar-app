@@ -178,6 +178,24 @@ const MODELS = {
     const rails = tex(merge(...[-1, 1].map(sd => merge(box(sd * 0.82 - 0.025, H + 0.42, -L / 2 + 0.2, sd * 0.82 + 0.025, H + 0.47, L / 2 - 1.7, C.gold), ...[-2.6, -0.2, 1.1].map(z => box(sd * 0.82 - 0.025, H, z, sd * 0.82 + 0.025, H + 0.45, z + 0.05, C.gold)))), box(-0.82, H + 0.42, -L / 2 + 0.17, 0.82, H + 0.47, -L / 2 + 0.22, C.gold)), 'game-tex-brass', 1);
     const crates = tex(merge(box(-0.5, H, 0.2, 0.1, H + 0.6, 0.8, C.wood), box(0.15, H, 0.25, 0.7, H + 0.55, 0.8, C.wood), box(-0.25, H + 0.6, 0.3, 0.3, H + 1.1, 0.75, C.wood)), 'game-tex-planks', 0.6);
     return { parts: [P('boat', merge(tex(hull, 'game-tex-planks', 1.2), tex(deck, 'game-tex-planks', 1.5), keel, stripe, cabin, funnelAt, rails, crates))] }; },
+  'game-boat-3': () => {   /* game-boat-2 with a proper wheelhouse: planked walls, wide windows, a flat slate roof with an overhang (review: the tile roof read as a cottage) */
+    const L = 6, W = 2.0, H = 0.75;   /* bow at +z */
+    const half = [[W / 2, -L / 2], [W / 2, L / 2 - 1.6], [W * 0.3, L / 2 - 0.5], [0, L / 2]], ring = half.concat(half.slice(0, -1).reverse().map(([x, z]) => [-x, z]));   /* stern right, round the bow, back to stern left */
+    const at = (k, y, f) => [ring[k][0] * f, y, ring[k][1] * (f < 1 ? 0.96 : 1)];
+    const band = (y0, y1, f0, f1, hx, k0) => { const g = G(), c = col(hx); for (let i = 0; i < ring.length; i++) { const j = (i + 1) % ring.length, a = at(i, y0, f0), b = at(j, y0, f0), cc = at(j, y1, f1), d = at(i, y1, f1), k = k0 * (0.82 + 0.18 * (i % 2));
+      quad(g, a, d, cc, b, shade(c, k)); quad(g, a, b, cc, d, shade(c, k)); } return g; };   /* both windings: whichever way the ring runs, the outside shows */
+    const hull = merge(band(0, H - 0.24, 0.72, 0.985, C.wood, 1), band(H - 0.12, H, 0.995, 1, C.wood, 1));
+    const stripe = band(H - 0.24, H - 0.12, 0.985, 0.995, C.red, 1);
+    const deck = G(), dc = shade(col(C.wood), 1.12); for (let i = 1; i < ring.length - 1; i++) { const A = [ring[0][0], H, ring[0][1]], B = [ring[i][0], H, ring[i][1]], Cc = [ring[i + 1][0], H, ring[i + 1][1]]; tri(deck, A, B, Cc, dc); tri(deck, A, Cc, B, dc); }
+    const keel = G(); for (let i = 1; i < ring.length - 1; i++) { const A = [ring[0][0] * 0.72, 0, ring[0][1] * 0.96], B = [ring[i][0] * 0.72, 0, ring[i][1] * 0.96], Cc = [ring[i + 1][0] * 0.72, 0, ring[i + 1][1] * 0.96]; tri(keel, A, B, Cc, shade(col(C.woodDark), 0.7)); tri(keel, A, Cc, B, shade(col(C.woodDark), 0.7)); }
+    const cabin = merge(tex(box(-0.72, H, -2.2, 0.72, H + 1.15, -0.6, C.woodDark), 'game-tex-planks', 0.7), tex(box(-0.85, H + 1.15, -2.35, 0.85, H + 1.27, -0.45, C.slate), 'game-tex-slate', 0.8),
+      box(-0.85, H + 1.11, -2.35, 0.85, H + 1.15, -0.45, C.shirt), ...[1.85, 1.1].map(z => xf(win(z, H + 0.5, 0.72, 0.5, 0.42), v => [v[2], v[1], -v[0]])), ...[-1.85, -1.1].map(z => xf(win(z, H + 0.5, 0.72, 0.5, 0.42), v => [-v[2], v[1], v[0]])), win(-0.3, H + 0.5, -0.6, 0.45, 0.45), win(0.3, H + 0.5, -0.6, 0.45, 0.45),
+      tex(merge(box(-0.6, H, -2.25, 0.6, H + 0.1, -2.2, C.gold)), 'game-tex-brass', 0.5));
+    const funnel = merge(tex(cyl(0.18, 0.16, 0.9, 10, C.funnel, { y0: H + 1.1 }), 'game-tex-slate', 0.6), move(cyl(0.19, 0.19, 0.1, 10, C.gold, { open: true }), 0, H + 1.75, 0));
+    const fz = -1.3, funnelAt = move(funnel, 0, 0, fz);
+    const rails = tex(merge(...[-1, 1].map(sd => merge(box(sd * 0.82 - 0.025, H + 0.42, -L / 2 + 0.2, sd * 0.82 + 0.025, H + 0.47, L / 2 - 1.7, C.gold), ...[-2.6, -0.2, 1.1].map(z => box(sd * 0.82 - 0.025, H, z, sd * 0.82 + 0.025, H + 0.45, z + 0.05, C.gold)))), box(-0.82, H + 0.42, -L / 2 + 0.17, 0.82, H + 0.47, -L / 2 + 0.22, C.gold)), 'game-tex-brass', 1);
+    const crates = tex(merge(box(-0.5, H, 0.2, 0.1, H + 0.6, 0.8, C.wood), box(0.15, H, 0.25, 0.7, H + 0.55, 0.8, C.wood), box(-0.25, H + 0.6, 0.3, 0.3, H + 1.1, 0.75, C.wood)), 'game-tex-planks', 0.6);
+    return { parts: [P('boat', merge(tex(hull, 'game-tex-planks', 1.2), tex(deck, 'game-tex-planks', 1.5), keel, stripe, cabin, funnelAt, rails, crates))] }; },
   'game-lockgate-2': () => { const w = 2.3, h = 3.2, t = 0.28;   /* one leaf, hinged at x = 0, reaching to +x; the other side is the same leaf turned */
     const leaf = tex(merge(box(0, 0, -t / 2, w, h, t / 2, C.wood), ...[0.5, 1.4, 2.3].map(y => box(0, y, t / 2, w, y + 0.2, t / 2 + 0.06, C.woodDark)), box(0, 0, t / 2, 0.2, h, t / 2 + 0.07, C.woodDark), box(w - 0.2, 0, t / 2, w, h, t / 2 + 0.07, C.woodDark)), 'game-tex-planks', 1.2);
     const brace = tex(xf(box(-0.07, 0, -0.04, 0.07, 2.6, 0.04, C.woodDark), v => { const a = Math.atan2(w - 0.4, 2.6); return [0.2 + v[0] * Math.cos(a) + v[1] * Math.sin(a), 0.4 + v[1] * Math.cos(a) - v[0] * Math.sin(a), v[2] + t / 2 + 0.1]; }), 'game-tex-planks', 0.6);
