@@ -20,7 +20,10 @@ in our Drive library, so that we can put them into the app appropriately." Order
   (ch26-3, ch29-1), holly berries out (ch32-2), an unclear figure faded (ch8-empty-wall), the print fold seam out of 14 spreads.
   Order 30 (ca-b1-ch15-1, ca-b1-ch9-3) emailed to the image account.
 - 2026-12-09: Drive picture list made (above).
--## Next step
+-- 2026-12-09 20:30: Order 30 back; Code Aleph Book 1 has all 115 chapter pictures + cover in code-aleph (live at the next publish).
+  Print note: in ca-b1-ch15-1 Zeidy's face is about 7% left of the spread's middle; the designer should check the fold.
+
+## Next step
 1. (Checked 08:25) The 6 rd4-mainidea-* pictures match no order in any branch and no lesson now (no Erie Canal, monarch, umbrella or
    headline text in G4 Reading); another builder is likely making a new G4 main-idea unit. Leave them in Drive for that builder; place
    them only once a lesson for them is on main.
