@@ -2,7 +2,7 @@ global.window=global;global.document={querySelector(){}};global.location={};glob
 const fs=require('fs'),D=process.argv[2];(0,eval)(['engine.js','g2u1.js','plan.js'].map(f=>fs.readFileSync(D+'/'+f,'utf8')).join('\n'));
 const bad=[];for(const L of LESSONS){if(!L.Q)bad.push(L.id+' no Q');if(L.together.steps.length!==3)bad.push(L.id+' together steps');}
 for(const L of LESSONS){
- const items=[['warm',L.start.warm],['try',L.start.tryit],...L.together.steps.map(x=>['tog',Object.assign({text:L.together.text},x)]),...L.own.map(x=>['own',x]),...L.show.map(x=>['show',x])];
+ const items=[['warm',L.start.warm],['try',L.start.tryit],...L.together.steps.map(x=>['tog',Object.assign({text:L.together.text},x)]),...L.own.flatMap(x=>x.steps?x.steps.map(y=>['ownstep',Object.assign({text:x.text},y)]):[['own',x]]),...L.show.map(x=>['show',x])];
  for(const [w,it] of items){const t=`${L.id}/${w}: ${String(it.q).slice(0,40)}`;
   if(it.k==='choice'){const n=it.opts.filter(o=>o[1]===true).length;if(n!==1)bad.push(t+' trues='+n);it.opts.forEach(o=>{if(o[1]!==true&&typeof o[1]!=='string')bad.push(t+' no reason');});}
   if(it.k==='tap'){if(!Array.isArray(it.text))bad.push(t+' text');it.ok.forEach(i=>{if(i>=it.text.length)bad.push(t+' ok oob');});}

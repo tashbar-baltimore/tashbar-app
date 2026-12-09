@@ -26,3 +26,9 @@ HoS 2026-12-09: "pick one subject and let's run it from 2nd grade to 8th grade .
 ## Open questions
 - The Lemon Wagon, Rainbow Sailboat and Badge books have text but no pictures yet; their pictures were ordered earlier. Units 2-6 avoid those books for now.
 - Grade 2 "poems" in Unit 5 need about 4 new pictures. No order has been sent yet.
+
+## v2 of the "Why?" lesson (2026-12-09, HoS: "it still gets a little confusing in the middle")
+- Why it was confusing: the 3 steps vanished in On your own; 8 pages from 5 books in one lesson; two questions needed more than the page.
+- Fix (model for every lesson): the whole lesson stays in ONE book (Why? = The Bear on the Stairs, in story order). On your own fades the steps: #1 is guided step by step (`steps` + `ask` on the own item), #2 shows the 3 steps on screen (`remind:true`), #3 alone. Every answer is on the page he reads.
+- Engine: `guided()` runs Together and guided practice; `pos` sets a picture's crop. Checker covers guided steps.
+- NEXT: once the HoS approves the Why? lesson, rebuild lessons 1, 2, 3, 5 the same way (one book each), then Unit 2.

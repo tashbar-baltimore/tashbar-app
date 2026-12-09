@@ -70,10 +70,12 @@ function draw(){
     return;
   }
   if(S.scr===2)return watch();
-  if(S.scr===3){const T=L.together,st=T.steps[S.i],lit=new Set();
-    const pre=T.steps.slice(0,S.i).map((x,j)=>{(x.hl||[]).forEach(h=>lit.add(h));return `<div class="wstep"><i>✓</i><p><b>${x.q}</b><small>${x.a}</small></p></div>`;}).join('');
-    item(Object.assign({text:T.text,vis:T.vis,pic:T.pic,small:true,why:st.a},st),{label:`Step ${S.i+1} of ${T.steps.length}`,pre,lit,done:()=>{S.i++;if(S.i>=T.steps.length){S.scr=4;S.i=0;}draw();}});return;}
-  if(S.scr===4){const it=L.own[S.i];item(it,{label:`${S.i+1} of ${L.own.length}`,done:()=>{S.i++;if(S.i>=L.own.length){S.scr=5;S.i=0;S.streak=0;S.pool=L.show.slice();}draw();}});return;}
+  if(S.scr===3){guided(L.together,'',()=>{S.scr=4;S.i=0;S.j=0;draw();});return;}
+  if(S.scr===4){const it=L.own[S.i],n=L.own.length,lab=`${S.i+1} of ${n}`;
+    const next=()=>{S.i++;S.j=0;if(S.i>=n){S.scr=5;S.i=0;S.streak=0;S.pool=L.show.slice();}draw();};
+    if(it.steps){guided(it,lab+' · ',next);return;}
+    const pre=it.remind?`<div class="remind"><b>Use the 3 steps:</b><ol>${L.how.map(h=>`<li>${h}</li>`).join('')}</ol></div>`:'';
+    item(it,{label:lab+(it.remind?' · Steps on the screen':' · On your own'),pre,done:next});return;}
   if(S.scr===5){
     if(S.streak>=3){S.scr=6;return draw();}
     // the last of the 3 is always the make-it item (write/build); spares fill in after a slip
@@ -91,6 +93,10 @@ function draw(){
   if(S.scr===6)return finish();
 }
 
+// one question, done in its steps; finished steps stay on screen with a check
+function guided(T,lab,done){S.j=S.j||0;const st=T.steps[S.j],lit=new Set();
+  const pre=(T.ask?`<p class="ask">${T.ask}</p>`:'')+T.steps.slice(0,S.j).map(x=>{(x.hl||[]).forEach(h=>lit.add(h));return `<div class="wstep"><i>✓</i><p><b>${x.q}</b><small>${x.a}</small></p></div>`;}).join('');
+  item(Object.assign({text:T.text,vis:T.vis,pic:T.pic,pos:T.pos,small:true,why:st.a},st),{label:`${lab}Step ${S.j+1} of ${T.steps.length}`,pre,lit,done:()=>{S.j++;if(S.j>=T.steps.length){S.j=0;done();}else draw();}});}
 function watch(){
   const L=S.L,W=L.watch,n=S.ws||0;
   const lit=new Set();W.steps.slice(0,n).forEach(s=>(s.hl||[]).forEach(x=>lit.add(x)));
@@ -100,7 +106,7 @@ function watch(){
   ${W.steps.slice(0,n).map((s,i)=>`<div class="wstep"><i>${i+1}</i><p><b>${s.q}</b><small>${s.a}</small></p></div>`).join('')}
   ${n>=W.steps.length&&W.result?`<div class="frame">${W.result}</div>`:''}
   <button class="go" id="nx">${n<W.steps.length?(n?'Next step':'Show me'):'Let’s do one together'}</button>`);
-  $('#nx').onclick=()=>{if(n<W.steps.length){S.ws=n+1;watch();}else{S.scr=3;S.i=0;draw();}};
+  $('#nx').onclick=()=>{if(n<W.steps.length){S.ws=n+1;watch();}else{S.scr=3;S.i=0;S.j=0;draw();}};
 }
 
 function finish(){
@@ -128,7 +134,7 @@ const DO={choice:'Tap the best answer.',tap:'Tap the sentence (or word) in the t
 function qline(it){const q=it.q||S.L.Q;return `<p class="q">${q}</p>${/\b(tap|write|build|put)\b/i.test(q.replace(/<[^>]+>/g,''))?'':`<p class="do">${DO[it.k]||''}</p>`}`;}
 function head(it,o){
   return `${o.label?`<div class="tierlab">${o.label}</div>`:''}${o.dots||''}
-  ${it.pic?`<img class="pic" ${it.small?'style="max-height:190px;object-position:center 30%"':''} src="${IMG(it.pic)}" alt="">`:''}${it.vis?`<div class="vis">${it.vis}</div>`:''}
+  ${it.pic?`<img class="pic" ${it.small?`style="max-height:190px;object-position:${it.pos||'center 30%'}"`:''} src="${IMG(it.pic)}" alt="">`:''}${it.vis?`<div class="vis">${it.vis}</div>`:''}
   ${it.text&&it.k!=='tap'?`<div class="passage">${[].concat(it.text).map((x,i)=>`<span class="s ${o.lit&&o.lit.has(i)?'lit':''}">${x}</span>`).join(' ')}</div>`:''}${it.k!=='tap'?(o.pre||''):''}
   ${o.hint&&it.hint?`<div class="hint"><b>Hint:</b> ${it.hint}</div>`:''}
   ${it.k==="tap"?"":qline(it)}`;
