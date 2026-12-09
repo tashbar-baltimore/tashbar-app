@@ -108,7 +108,7 @@ TLGAME.register({
   inputFor: function (item) { return 'spot'; }, spot: function (item) { return ['We', 'saw', 'dovid', 'today.']; }, blocks: function (item) { return ['c', 'a', 'n', "'", 't']; }, targets: function (item) { return [{ v: 'atlantic', name: 'the Atlantic Ocean' }, { v: 'pacific', name: 'the Pacific Ocean' }]; },
   pad: { neg: true, dot: true },                  /* optional (2026-12-03): a minus key (−) and a point key (.) on the pad, for integers and decimals; the page and the server both count the same number typed another way as right (".75" for 0.75, "7.0" for 7; gcSame_) */
   howTo: function (item) { return { steps: ['...', '...'], example: '...', pic: '' }; },   /* every item has a How to do it box */
-  why: function (item) { return svgOrHtml; },   /* the picture shown for 2 s after a miss (array, number line, map) */
+  why: function (item, his) { return svgOrHtml; },   /* the picture shown for 2 s after a miss (array, number line, map); his: what he answered (G-E1X, 2026-12-09), so it can name his mistake */
   world: {
     mount: function (el, api) {},  /* build your 3D world in el; api: { flat, reduce, sfx(name), say(text), sound(id, { vol, rate }), music(id), answer(v), live(ms), px(n) } */
     /* sound(id): a kit world sound or jingle (docs/games/ART-KIT.md), e.g. api.sound('game-sfx-stone-2', { rate: 1 + 0.03 * streak }); music(id): one kit loop ('' stops it).
