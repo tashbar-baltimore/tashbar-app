@@ -29,7 +29,7 @@
 
  /* ---------------- progress (on this computer, for this girl) ---------------- */
  let P=null;
- const blank=()=>({done:{sh:[],ml:[],ps:[],tr:[],pw:[]},steps:{},tl:{lang:'en',done:{},best:{}}});
+ const blank=()=>({done:{sh:[],ml:[],ps:[],tr:[],pw:[]},steps:{},tl:{lang:'en',done:{},best:{},top:{},dstep:0}});
  function load(){ const k='clab:'+(me().id||'guest'); let p=null; try{ p=JSON.parse(localStorage.getItem(k)||'null'); }catch(e){} P=Object.assign(blank(),p||{}); P.done=Object.assign(blank().done,P.done||{}); P.tl=Object.assign(blank().tl,P.tl||{}); P._k=k; }
  function save(){ try{ const c=Object.assign({},P); delete c._k; localStorage.setItem(P._k,JSON.stringify(c)); }catch(e){} }
  const stepOK=(key,st)=>!!(P.steps[key]&&P.steps[key][st]);
@@ -97,7 +97,8 @@
 #clab .clab-opt .num{position:absolute;top:10px;left:10px;width:34px;height:34px;border-radius:50%;background:#5D2B88;color:#fff;display:grid;place-items:center;font-weight:800}
 #clab .clab-opt{position:relative}
 #clab .clab-fb{border-radius:14px;padding:12px 16px;text-align:center;font-weight:700;display:grid;gap:8px}
-#clab .clab-fb.good{background:#DCF3E8;color:#14532d} #clab .clab-fb.bad{background:#FDE7DC;color:#7c2d12}
+#clab .clab-fb.good{background:#DCF3E8;color:#14532d}
+#clab .tl-locked{background:#F6EEF4;border-style:dashed} #clab .tl-locked h3,#clab .tl-locked .clab-mut{opacity:.7} #clab .tl-why{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:#FFF6DB;color:#5b3a00;font-weight:700} #clab .tl-best{margin:4px 0 8px;font-weight:800;color:#7A4A6E;font-size:14px} #clab .tl-open{margin:10px 0} #clab .tl-steps{display:grid;gap:10px;margin:12px 0} #clab .tl-steps .tl-step{display:flex;align-items:center;gap:14px;width:100%;text-align:start;padding:12px 16px;min-height:56px} #clab .tl-step .tl-sn{flex:0 0 auto;min-width:64px} #clab .tl-step .tl-ev{flex:1 1 auto;line-height:1.35;font-weight:600} #clab .tl-step[disabled]{opacity:.6} #clab .clab-fb.bad{background:#FDE7DC;color:#7c2d12}
 #clab .clab-bar{height:12px;border-radius:99px;background:#F3D3E3;overflow:hidden} #clab .clab-bar i{display:block;height:100%;background:#0f7a6c;border-radius:99px;transition:width .3s}
 #clab .parts{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;direction:rtl}
 #clab .part{border-radius:10px;padding:4px 10px;font-size:14px;font-weight:700;background:#fff;border:2px solid #F3D3E3;direction:ltr;display:flex;gap:6px;align-items:center}
@@ -809,29 +810,67 @@
  const thow=part=>{ const h=TLHOW[part]||TLHOW.first; return `<div class="clab-how ${HEB()?'dir-rtl':''}"><b>${E(u('how'))}</b>${E(L2(h.en,h.he))}</div>`; };
  const nm=k=>{ const h=nameOf(k); return h!==k?`<span class="clab-he">${E(h)}</span>`:E(h); };
  const label=o=>typeof o==='object'?E(L2(o.en,o.he)):nm(o);
+ /* M. Heinemann 2026-12-09: Levels 1-3 (the card-order levels) open one by one: a level opens when she knows the one
+    before well, a whole round of it with at least 8 out of 10 right on her first try. Level 1 is always open.
+    The Important Dates are their own ladder: learn 1 or 2 new dates, test on every date so far, then the next ones. */
+ const TL_NEED=.8, TL_LOCK={l2:'l1',l3:'l2'}, TL_NEXT={l1:'l2',l2:'l3'};
+ const DSTEPS=[]; for(let i=0;i<DATES12.length;i+=2) DSTEPS.push(DATES12.slice(i,i+2).map((_,j)=>i+j));
+ const dLearned=()=>DSTEPS.slice(0,Math.min(P.tl.dstep||0,DSTEPS.length)).flat();
+ const tlOpen=k=>!TL_LOCK[k]||!!P.tl.done[TL_LOCK[k]]||!!P.tl.done[k];
+ const lvName=k=>L2(LEVELS[k].name.en,LEVELS[k].name.he);
+ const needOf=n=>Math.ceil(n*TL_NEED-1e-9);
  function tlHome(){ clearTimers(); BACK=()=>X.close(); X.view='tl';   /* Keser: Back from the Timeline goes back to her world */
   const tog=`<div class="clab-row clab-center" role="group" aria-label="Language">${HEB()?T().quiet('English','data-lang="en"')+T().main('עִבְרִית','data-lang="he" aria-pressed="true"'):T().main('English','data-lang="en" aria-pressed="true"')+T().quiet('עִבְרִית','data-lang="he"')}</div>`;
   frame(L2('Timeline','צִיר הַזְּמַן'),HEB()?'עִבְרִית':'English','page',`<div class="clab-card ${HEB()?'dir-rtl':''}"><h2>${E(u('title'))}</h2>
    <div class="tl-hero">${[3,9,14,17,24,30].map(n=>imgHTML(n,'','')).join('')}</div>
    <div class="clab-teach">${E(u('opener'))}</div><p class="clab-mut">${E(u('sub'))}</p>${tog}</div>
-   <div class="clab-grid">${Object.entries(LEVELS).map(([k,Lv])=>`<div class="clab-card ${HEB()?'dir-rtl':''}"><h3>${Lv.shape} ${E(L2(Lv.name.en,Lv.name.he))} ${P.tl.done[k]?pill('prog',L2('Done','הוּשְׁלַם')):''}</h3><p class="clab-mut">${E(L2(Lv.what.en,Lv.what.he))}</p>
-    <div class="clab-row">${T().main(u('qs'),'data-k="'+k+'" data-m="q"')}${T().quiet(u('game'),'data-k="'+k+'" data-m="g"')}</div></div>`).join('')}</div>`);
-  const B=bodyEl(); B.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{ snd('tap'); P.tl.lang=b.dataset.lang; save(); tlHome(); });
-  B.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ snd('tap'); if(b.dataset.m==='g') tlGame(b.dataset.k); else tlStart(b.dataset.k); }); }
+   <div class="clab-grid">${Object.entries(LEVELS).filter(([k])=>k!=='dates').map(([k,Lv])=>{ const open=tlOpen(k), top=P.tl.top[k], prev=TL_LOCK[k];
+    return `<div class="clab-card tl-lv ${open?'':'tl-locked'} ${HEB()?'dir-rtl':''}" data-lv="${k}"><h3>${Lv.shape} ${E(lvName(k))} ${P.tl.done[k]?pill('prog',L2('Done','הוּשְׁלַם')):open?'':pill('lock','🔒 '+L2('Locked','נָעוּל'))}</h3><p class="clab-mut">${E(L2(Lv.what.en,Lv.what.he))}</p>
+    ${open?(top?`<p class="tl-best">${E(L2('Your best: '+top[0]+' of '+top[1]+' right on the first try','הַשִּׂיא שֶׁלָּךְ: '+top[0]+' מִתּוֹךְ '+top[1]+' נְכוֹנוֹת בַּנִּסָּיוֹן הָרִאשׁוֹן'))}</p>`:'')
+     +`<div class="clab-row">${T().main(u('qs'),'data-k="'+k+'" data-m="q"')}${T().quiet(u('game'),'data-k="'+k+'" data-m="g"')}</div>`
+     :`<p class="tl-why"><b>${E(L2('How to open it:','אֵיךְ פּוֹתְחִים:'))}</b> ${E(L2('do a whole round of '+LEVELS[prev].name.en+' and get 8 out of 10 right on your first try.','עֲשִׂי סִבּוּב שָׁלֵם שֶׁל '+LEVELS[prev].name.he+' וְקַבְּלִי 8 מִתּוֹךְ 10 נְכוֹנוֹת בַּנִּסָּיוֹן הָרִאשׁוֹן.'))}${P.tl.top[prev]?' '+E(L2('Your best there: '+P.tl.top[prev][0]+' of '+P.tl.top[prev][1]+'.','הַשִּׂיא שֶׁלָּךְ שָׁם: '+P.tl.top[prev][0]+' מִתּוֹךְ '+P.tl.top[prev][1]+'.')):''}</p>`}</div>`; }).join('')}</div>
+   ${datesCard()}`);
+  const B=bodyEl(); const dg=B.querySelector('[data-a=dates]'); if(dg) dg.onclick=()=>{ snd('tap'); datesHome(); }; B.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{ snd('tap'); P.tl.lang=b.dataset.lang; save(); tlHome(); });
+  B.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ snd('tap'); if(!tlOpen(b.dataset.k)) return; if(b.dataset.m==='g') tlGame(b.dataset.k); else tlStart(b.dataset.k); }); }
+ function datesCard(){ const n=P.tl.dstep||0, all=DSTEPS.length, Lv=LEVELS.dates, kn=dLearned().length;
+  return `<div class="clab-card tl-dates ${HEB()?'dir-rtl':''}" data-lv="dates"><h3>${Lv.shape} ${E(lvName('dates'))} ${n>=all?pill('prog',L2('Done','הוּשְׁלַם')):pill('now',L2('Step '+(n+1)+' of '+all,'שָׁלָב '+(n+1)+' מִתּוֹךְ '+all))}</h3>
+   <p class="clab-mut">${E(L2('Learn the Important Dates one or two at a time. Each step tests you on every date so far.','לִמְדִי אֶת הַתַּאֲרִיכִים הַחֲשׁוּבִים אֶחָד אוֹ שְׁנַיִם בְּכׇל פַּעַם. בְּכׇל שָׁלָב בּוֹדְקִים אֶת כׇּל הַתַּאֲרִיכִים עַד עַכְשָׁו.'))}</p>
+   <p class="tl-best">${E(L2(kn+' of '+DATES12.length+' dates learned',kn+' מִתּוֹךְ '+DATES12.length+' תַּאֲרִיכִים נִלְמְדוּ'))}</p>
+   <div class="clab-row">${T().main(n>=all?L2('Review the dates','חֲזָרָה עַל הַתַּאֲרִיכִים'):n?L2('Keep going','לְהַמְשִׁיךְ'):L2('Start','לְהַתְחִיל'),'data-a="dates"')}</div></div>`; }
+ /* the Important Dates ladder: a path of steps; each step = learn its new dates, then a test on every date so far */
+ function datesHome(){ clearTimers(); BACK=tlHome; X.view='dates'; const n=P.tl.dstep||0, kn=dLearned();
+  frame(lvName('dates'),'','page',`<div class="clab-card ${HEB()?'dir-rtl':''}"><div class="clab-teach">${E(L2('Learn one or two new dates. Then test yourself on all the dates you know so far. Pass the test, and the next dates open.','לִמְדִי תַּאֲרִיךְ אֶחָד אוֹ שְׁנַיִם חֲדָשִׁים. אַחַר כָּךְ בִּדְקִי אֶת עַצְמֵךְ עַל כׇּל הַתַּאֲרִיכִים שֶׁאַתְּ כְּבָר יוֹדַעַת. עָבַרְתְּ אֶת הַמִּבְחָן? הַתַּאֲרִיכִים הַבָּאִים נִפְתָּחִים.'))}</div>
+   <div class="tl-steps">${DSTEPS.map((st,i)=>{ const d=i<n, open=i<=n; return tile('tl-step','data-ds="'+i+'" aria-label="'+E(L2('Step ','שָׁלָב ')+(i+1))+(d?', done':open?'':', locked')+'"',`<b class="tl-sn">${E(L2('Step ','שָׁלָב ')+(i+1))}</b><span class="tl-ev">${st.map(j=>(d?'<b>'+E(DATES12[j][0])+'</b> ':'')+nm(DATES12[j][1])).join('<br>')}</span>${d?pill('prog',L2('Done','הוּשְׁלַם')):i===n?pill('now',L2('Up next','הַבָּא')):pill('lock','🔒 '+L2('Locked','נָעוּל'))}`,!open); }).join('')}</div>
+   ${kn.length>=2?`<div class="clab-row clab-center">${T().quiet(L2('Timeline Game with your dates','מִשְׂחַק צִיר הַזְּמַן עִם הַתַּאֲרִיכִים שֶׁלָּךְ'),'data-a="dgame"')}</div>`:''}</div>`);
+  const B=bodyEl(); B.querySelectorAll('[data-ds]').forEach(b=>b.onclick=()=>{ snd('tap'); const i=+b.dataset.ds; if(i<=(P.tl.dstep||0)) dLearn(i); });
+  const g=B.querySelector('[data-a=dgame]'); if(g) g.onclick=()=>{ snd('tap'); tlGame('dates'); }; }
+ function dLearn(i){ clearTimers(); BACK=datesHome; QUIT=datesHome; const st=DSTEPS[i], old=DSTEPS.slice(0,i).flat();
+  const big=j=>{ const [y,key,,p]=DATES12[j]; return `<div class="tcard dnew">${imgHTML(p,nameOf(key),'')}<div class="ty" style="font-size:26px">${E(y)}</div><div class="tn">${nm(key)}</div></div>`; };
+  frame(L2('Step ','שָׁלָב ')+(i+1),lvName('dates'),'run',`<div class="clab-card ${HEB()?'dir-rtl':''}"><h3>${E(L2(st.length>1?'Learn these '+st.length+' dates':'Learn this date',st.length>1?'לִמְדִי אֶת '+st.length+' הַתַּאֲרִיכִים הָאֵלֶּה':'לִמְדִי אֶת הַתַּאֲרִיךְ הַזֶּה'))}</h3>
+   <div class="gpool dlearn">${st.map(big).join('')}</div>
+   <div class="clab-teach">${E(L2('Read each one out loud: the year, then what happened. Cover the year with your hand and say it from memory. When you know it, tap Test me.','קִרְאִי כׇּל אֶחָד בְּקוֹל: הַשָּׁנָה, וּמָה קָרָה. כַּסִּי אֶת הַשָּׁנָה בְּיָדֵךְ וְאִמְרִי אוֹתָהּ בְּעַל פֶּה. כְּשֶׁאַתְּ יוֹדַעַת, לַחֲצִי עַל ״בִּדְקִי אוֹתִי״.'))}</div>
+   ${old.length?`<h3>${E(L2('Dates you already know (they are in the test too)','תַּאֲרִיכִים שֶׁאַתְּ כְּבָר יוֹדַעַת (גַּם הֵם בַּמִּבְחָן)'))}</h3><div class="clab-wl dts">${old.map(j=>`<div><b style="font-size:18px">${DATES12[j][0]}</b><span>${nm(DATES12[j][1])}</span></div>`).join('')}</div>`:''}
+   <div class="clab-row clab-center">${T().main(L2('Test me','בִּדְקִי אוֹתִי'),'data-a="dtest"')}</div></div>`);
+  bodyEl().querySelector('[data-a=dtest]').onclick=()=>{ snd('tap'); dTest(i); }; }
+ const dQ=j=>{ const [y,k]=DATES12[j]; return Ty('year','when',+y,{ev:k,hint:around(j),f:DFACT[k]}); };
+ function dTest(i){ clearTimers(); const st=DSTEPS[i], old=DSTEPS.slice(0,i).flat();
+  /* every new date twice, every date she knows once (at most 8 of them, the newest first) */
+  const qs=shuffle([...st.map(dQ),...st.map(dQ),...old.slice(-8).map(dQ)]);
+  S={k:'dates',Lv:LEVELS.dates,qs,i:0,first:0,missed:[],pool:[],got:new Set(),full:true,dstep:i}; tlRender(); }
  let S=null;
  function meetDates(k){ BACK=tlHome; QUIT=tlHome;
   frame(L2('The Important Dates','הַתַּאֲרִיכִים הַחֲשׁוּבִים'),'','run',`<div class="clab-card ${HEB()?'dir-rtl':''}"><div class="clab-teach">${E(L2('These are the Important Dates. Read each one out loud: the year, then what happened. Then cover the years with your hand and say them from memory. When you know them, start.','אֵלֶּה הַתַּאֲרִיכִים הַחֲשׁוּבִים. קִרְאִי כׇּל אֶחָד בְּקוֹל: הַשָּׁנָה, וּמָה קָרָה. אַחַר כָּךְ כַּסִּי אֶת הַשָּׁנִים בְּיָדֵךְ וְאִמְרִי אוֹתָן בְּעַל פֶּה. כְּשֶׁאַתְּ יוֹדַעַת אוֹתָן, הַתְחִילִי.'))}</div>
    <div class="clab-wl dts">${DATES12.map(([y,key])=>`<div><b style="font-size:20px">${y}</b><span>${nm(key)}</span></div>`).join('')}</div>${thow('year')}<div class="clab-row clab-center">${T().main(T().WORDS.start,'data-a="go"')}</div></div>`);
   bodyEl().querySelector('[data-a=go]').onclick=()=>{ snd('tap'); tlStart(k,null,true); }; }
  function cardsIn(q){ const ks=[...(q.opts||[]),...(q.items||[])].filter(k=>typeof k==='string'&&PIC[k]); if(q.show) ks.push(q.show); if(q.ev){ const c=Object.keys(PIC).find(k=>PIC[k]===DPIC[q.ev]); if(c) ks.push(c); } return ks; }
- function tlStart(k,again,met){ clearTimers(); if(!again&&!met&&(k==='l3'||k==='dates')) return meetDates(k); const Lv=LEVELS[k], qs=again||Lv.build();
+ function tlStart(k,again,met){ clearTimers(); if(!tlOpen(k)) return tlHome(); if(!again&&!met&&(k==='l3'||k==='dates')) return meetDates(k); const Lv=LEVELS[k], qs=again||Lv.build();
   const pool=uniq(qs.flatMap(cardsIn)).sort((a,b)=>PIC[a]-PIC[b]);
-  S={k,Lv,qs,i:0,first:0,missed:[],pool,got:new Set()}; tlRender(); }
+  S={k,Lv,qs,i:0,first:0,missed:[],pool,got:new Set(),full:!again}; tlRender(); }
  const tlTop=()=>`<div class="clab-row" style="justify-content:space-between">${pill('subj',S.Lv.shape+' '+L2(S.Lv.name.en,S.Lv.name.he))}${pill('prog',(Math.min(S.i+1,S.qs.length))+' / '+S.qs.length)}</div><div class="clab-bar"><i style="width:${Math.round(S.i/S.qs.length*100)}%"></i></div>
    ${S.pool.length?`<div><p class="clab-mut" style="font-size:13px;font-weight:800">${E(u('tl'))} · ${S.got.size} / ${S.pool.length}</p><div class="tl-strip">${S.pool.map(k=>`<div class="tl-slot" title="${E(nameOf(k))}">${S.got.has(k)&&PICS[PIC[k]]?`<img src="/pics/${PICS[PIC[k]]}" alt="${E(nameOf(k))}">`:S.got.has(k)?'<span class="nopic" style="font-size:9px;border:0">✓</span>':''}</div>`).join('')}</div></div>`:''}`;
  function hintLines(q){ if(q.hint) return q.hint.map(h=>typeof h==='object'?L2(h.en,h.he):yearOf(h)?nameOf(h)+': '+yearOf(h):h); return (q.opts||q.items||[]).filter(n=>typeof n==='string'&&CY[n]).map(n=>nameOf(n)+': '+CY[n]); }
  function tlRender(){ if(S.i>=S.qs.length) return tlFinish(); const q=S.qs[S.i]; X.curTl=q; let tries=0, solved=false, order=[], typed='';
-  BACK=tlHome; QUIT=tlHome;
+  BACK=QUIT=S.dstep!=null?datesHome:tlHome;
   const optHTML=(o,i)=>{ const p=(typeof o==='string'&&!q.show)?picOf(o):0; const lab=label(o);
    return `<button type="button" class="tlk tlk-tile clab-opt ${p?'pic':''} ${HEB()?'he':''}" data-i="${i}">${p?imgHTML(p,'',''):''}<span>${lab}</span></button>`; };
   let body='';
@@ -867,23 +906,37 @@
    B.querySelector('[data-a=chk]').onclick=()=>{ if(solved) return; if(!typed){ fb(u('needNum'),false); return; } const v=parseInt(typed,10);
     if(v===q.ans){ B.querySelectorAll('[data-n],[data-a=del],[data-a=chk]').forEach(b=>b.disabled=true); B.querySelector('.numshow').style.borderColor='#1f8a5b'; solve(); }
     else { tries++; snd('wrong'); typed=''; show(); fb(tries>=2&&['years','use','chal'].indexOf(q.part)>=0?u('subtract'):u('notYet'),false); } }; } }
- function tlFinish(){ const n=S.qs.length, f=S.first, k=S.k; if(f/n>=.8){ P.tl.done[k]=1; save(); KG()&&KG().done('Timeline Level '+k); } snd('win');
+ function tlFinish(){ const n=S.qs.length, f=S.first, k=S.k, nx=TL_NEXT[k], wasOpen=nx&&tlOpen(nx);
+  if(S.dstep!=null) return dFinish();
+  /* only a whole round counts: practicing just the missed questions never opens a level */
+  if(S.full){ const t=P.tl.top[k]; if(!t||f/n>t[0]/t[1]) P.tl.top[k]=[f,n]; if(f>=needOf(n)){ P.tl.done[k]=1; KG()&&KG().done('Timeline Level '+k); } save(); } snd('win');
+  const unlock=nx&&!wasOpen?(tlOpen(nx)?`<div class="clab-fb good tl-open"><b style="font-size:20px">🔓 ${E(L2(lvName(nx)+' is open!','נִפְתַּח לָךְ: '+lvName(nx)+'!'))}</b><span>${E(L2('You know '+lvName(k)+' well. Try the next level when you are ready.','אַתְּ יוֹדַעַת הֵיטֵב אֶת '+lvName(k)+'. נַסִּי אֶת הָרָמָה הַבָּאָה כְּשֶׁתִּהְיִי מוּכָנָה.'))}</span></div>`
+   :S.full?`<p class="tl-why">${E(L2('To open '+lvName(nx)+', get '+needOf(n)+' of '+n+' right on your first try. You got '+f+'. Try again!','כְּדֵי לִפְתֹּחַ אֶת '+lvName(nx)+', צָרִיךְ '+needOf(n)+' מִתּוֹךְ '+n+' בַּנִּסָּיוֹן הָרִאשׁוֹן. קִבַּלְתְּ '+f+'. נַסִּי שׁוּב!'))}</p>`:''):'';
   const got=S.pool.filter(x=>S.got.has(x));
   const desc=q=>{ const ans=q.t==='pick'?label(q.opts[q.ans]):q.t==='order'?q.items.map(label).join(' → '):E(q.ans); return `<div class="clab-pas" style="font-size:15px"><b>${E(qtext(q.q))}</b>${q.ctx?`<div>${q.ctx.map(nm).join(' · ')}</div>`:q.ev?`<div>${nm(q.ev)}</div>`:''}<div style="color:#1f8a5b;font-weight:800">${ans}</div></div>`; };
   BACK=tlHome; QUIT=tlHome;
-  frame(u('title'),'','page',`<div class="clab-card ${HEB()?'dir-rtl':''}" style="text-align:center"><div class="clab-stage en">${f} / ${n}</div><p>${E(u('right'))}</p>
+  frame(u('title'),'','page',`<div class="clab-card ${HEB()?'dir-rtl':''}" style="text-align:center"><div class="clab-stage en">${f} / ${n}</div><p>${E(u('right'))}</p>${unlock}
    <h3>${E(u('built'))}</h3><div class="gpool">${got.map(x=>`<div class="tcard">${imgHTML(PIC[x],nameOf(x),'')}<div class="tn">${nm(x)}</div><div class="ty">${E(CY[x])}</div></div>`).join('')}</div>
    ${S.missed.length?`<h3>${E(u('practice'))}</h3><div style="display:grid;gap:8px;text-align:start">${S.missed.map(desc).join('')}</div>`:`<p><b>${E(u('perfect'))}</b></p>`}
    <div class="clab-row clab-center">${S.missed.length?T().main(L2('Practice these '+S.missed.length+' again','לְתַרְגֵּל אֶת '+S.missed.length+' אֵלֶּה שׁוּב'),'data-a="pr"'):T().main(u('again'),'data-a="ag"')}${T().quiet(L2('Pick a level','בַּחֲרִי רָמָה'),'data-a="hm"')}</div></div>`);
   const B=bodyEl(); const pr=B.querySelector('[data-a=pr]'), ag=B.querySelector('[data-a=ag]');
   if(pr) pr.onclick=()=>tlStart(k,S.missed.map(q=>Object.assign({},q,{shown:null}))); if(ag) ag.onclick=()=>tlStart(k);
   B.querySelector('[data-a=hm]').onclick=tlHome; }
+ function dFinish(){ const n=S.qs.length, f=S.first, i=S.dstep, ok=f>=needOf(n), first=ok&&i===(P.tl.dstep||0); snd('win');
+  if(first){ P.tl.dstep=i+1; if(P.tl.dstep>=DSTEPS.length){ P.tl.done.dates=1; } save(); KG()&&KG().done('Timeline Important Dates step '+(i+1)); }
+  const last=i+1>=DSTEPS.length; BACK=datesHome; QUIT=datesHome;
+  const msg=ok?`<div class="clab-fb good tl-open"><b style="font-size:20px">${E(last?L2('You know all the Important Dates!','אַתְּ יוֹדַעַת אֶת כׇּל הַתַּאֲרִיכִים הַחֲשׁוּבִים!'):L2('Step '+(i+1)+' done! Next: '+DSTEPS[i+1].length+' new date'+(DSTEPS[i+1].length>1?'s':'')+'.','שָׁלָב '+(i+1)+' הוּשְׁלַם! הַבָּא: תַּאֲרִיכִים חֲדָשִׁים.'))}</b></div>`
+   :`<p class="tl-why">${E(L2('To pass this step, get '+needOf(n)+' of '+n+' right on your first try. You got '+f+'. Look at the dates again and try once more!','כְּדֵי לַעֲבֹר אֶת הַשָּׁלָב, צָרִיךְ '+needOf(n)+' מִתּוֹךְ '+n+' בַּנִּסָּיוֹן הָרִאשׁוֹן. קִבַּלְתְּ '+f+'. הִסְתַּכְּלִי שׁוּב בַּתַּאֲרִיכִים וְנַסִּי שׁוּב!'))}</p>`;
+  frame(L2('Step ','שָׁלָב ')+(i+1),lvName('dates'),'page',`<div class="clab-card ${HEB()?'dir-rtl':''}" style="text-align:center"><div class="clab-stage en">${f} / ${n}</div><p>${E(u('right'))}</p>${msg}
+   <div class="clab-row clab-center">${ok&&!last?T().main(L2('Next step','לַשָּׁלָב הַבָּא'),'data-a="dnext"'):ok?'':T().main(L2('Look at the dates again','לִרְאוֹת שׁוּב אֶת הַתַּאֲרִיכִים'),'data-a="dagain"')}${(ok&&last?T().main:T().quiet)(L2('All the steps','כׇּל הַשְּׁלַבִּים'),'data-a="dhome"')}</div></div>`);
+  const B=bodyEl(); const nx=B.querySelector('[data-a=dnext]'), ag=B.querySelector('[data-a=dagain]');
+  if(nx) nx.onclick=()=>{ snd('tap'); dLearn(i+1); }; if(ag) ag.onclick=()=>{ snd('tap'); dLearn(i); }; B.querySelector('[data-a=dhome]').onclick=()=>{ snd('tap'); datesHome(); }; }
  /* the Timeline Game: tap the cards in order to build the whole timeline */
  let G=null;
- function gameItems(k){ if(k==='dates') return DATES12.map(([y,key,,p],i)=>({key,pic:p,year:y,rank:i,tie:y}));
+ function gameItems(k){ if(k==='dates'){ const kn=dLearned(); return DATES12.map(([y,key,,p],i)=>({key,pic:p,year:y,rank:i,tie:y})).filter((_,i)=>kn.indexOf(i)>=0); }
   return CARDS.filter(c=>c[3]<=LEVELS[k].range).map(([key,,y,p])=>({key,pic:p,year:y.indexOf('Year')===0?'?':y,rank:p,tie:(y==='2448'||y.indexOf('–')>=0)?'card'+p:y})); }
  const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
- function tlGame(k){ clearTimers(); const Lv=LEVELS[k], items=gameItems(k).sort((a,b)=>a.rank-b.rank); BACK=tlHome; QUIT=tlHome;
+ function tlGame(k){ clearTimers(); if(!tlOpen(k)) return tlHome(); const Lv=LEVELS[k], items=gameItems(k).sort((a,b)=>a.rank-b.rank), up=k==='dates'?datesHome:tlHome; BACK=up; QUIT=up;
   G=X.game={k,items,next:0,miss:0,row:0,hints:0,t0:Date.now(),done:false};
   const cardName=it=>nm(it.key);
   frame(u('game'),Lv.shape+' '+L2(Lv.name.en,Lv.name.he),'run',`<div class="clab-card ${HEB()?'dir-rtl':''}"><div class="clab-row"><span class="gc"></span><span class="gt"></span><span class="gm"></span>${P.tl.best[k]?pill('rank','Best '+mmss(P.tl.best[k])):''}</div>
@@ -904,7 +957,7 @@
     if(G.next===G.items.length){ G.done=true; clearInterval(G.iv); const secs=Math.round((Date.now()-G.t0)/1000), best=P.tl.best[k], isBest=!best||secs<best; if(isBest){ P.tl.best[k]=secs; save(); } snd('win');
      B.querySelector('.track .slot').remove(); gfb('',true);
      B.querySelector('.gpool').outerHTML=`<div class="clab-fb good"><b style="font-size:20px">${E(u('gdone'))}</b><span>⏱ ${mmss(secs)} · ✗ ${G.miss} · ${G.hints} ${L2('hints','רְמָזִים')}${isBest?' · '+L2('New best time!','שִׂיא חָדָשׁ!'):''}</span></div><div class="clab-row clab-center">${T().main(u('again'),'data-a="ga"')}${T().quiet(L2('Pick a level','בַּחֲרִי רָמָה'),'data-a="gh2"')}</div>`;
-     B.querySelector('[data-a=ga]').onclick=()=>tlGame(k); B.querySelector('[data-a=gh2]').onclick=tlHome; } }
+     B.querySelector('[data-a=ga]').onclick=()=>tlGame(k); B.querySelector('[data-a=gh2]').onclick=up; } }
    else { G.miss++; G.row++; st(); snd('wrong'); b.classList.add('wrong'); later(()=>b.classList.remove('wrong'),400); gfb(u('gwrong'),false); if(G.row>=3){ glow(); gfb(u('gglow'),false); } } }); }
  for(const Lv of Object.values(LEVELS)) Lv.build=()=>buildFrom(Lv);
 
@@ -921,7 +974,7 @@
   document.body.appendChild(root); X.open=true; document.body.classList.add('clab-open'); door();
   if(where==='tl') tlHome(); else if(where==='ps') psLab(); else if(where==='tr') trLab(); else if(where==='pw') pwLab(); else if(where==='sh'||where==='ml') listLab(where); else hub(); };
  X.close=function(){ clearTimers(); if(root&&root.parentNode) root.parentNode.removeChild(root); { const h=document.getElementById('clab-hall'); if(h) h.remove(); } X.open=false; document.body.classList.remove('clab-open'); door(); };
- X.hub=()=>hub(); X.tlHome=()=>tlHome(); X.prog=()=>P; X.save=()=>save(); X.LEVELS=LEVELS; X.CARDS=CARDS; X.PICS=PICS; X.trQ=trQ; X.breakQ=breakQ; X.listQ=listQ; X.psQ=psQ; X.groups=()=>{ groups(); return {SHG,MLG}; };
+ X.hub=()=>hub(); X.tlHome=()=>tlHome(); X.tlOpen=k=>tlOpen(k); X.datesHome=()=>datesHome(); X.DSTEPS=DSTEPS; X.prog=()=>P; X.save=()=>save(); X.LEVELS=LEVELS; X.CARDS=CARDS; X.PICS=PICS; X.trQ=trQ; X.breakQ=breakQ; X.listQ=listQ; X.psQ=psQ; X.groups=()=>{ groups(); return {SHG,MLG}; };
  function door(){ try{ const on=!X.open&&!!D()&&typeof A!=='undefined'&&A&&A.view==='hub'&&document.body.classList.contains('gm-on')&&typeof GM!=='undefined'&&GM&&GM.tab==='home'&&eligible();
    let d=document.getElementById('clab-door');
    if(on&&!d&&T()){ css(); d=document.createElement('button'); d.type='button'; d.id='clab-door'; d.className='tlk tlk-tile'; d.setAttribute('aria-label','Open the Chumash and Timeline Lab'); d.innerHTML='<span class="i" aria-hidden="true">📜</span><span>Chumash & Timeline Lab</span>'; d.addEventListener('click',()=>{ snd('tap'); X.openLab(); }); document.body.appendChild(d); }
