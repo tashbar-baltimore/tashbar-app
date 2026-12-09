@@ -10,6 +10,8 @@ _Games Lead 2026-12-03 04:40 UTC (HoS answers): every game has its own guide. En
 
 _Games Lead pass 2026-12-03 04:15 UTC: G-E3 The Switch Yard taken (03:53). The Word Tower and the gap map marked LIVE. G-SWITCH owner filled in (#1289, #1291). Nothing stuck. Plan #2-5 still need builders: starters in `docs/games/STATUS.md`._
 
+_Coordinator pass 2026-12-09 09:30 UTC: live since 06:30: games core phone fit and tenths-only keys (#1397), a right gauge answer in green (#1400), after a gauge miss the zoom shows the answer's tenth (#1402); harbour town models and the canal boat for The Harbour Pilot (#1401, #1403). Open: #1404 pace hook (in its tests). #925 Midbar Dash waits for the HoS (Kodesh). Nothing stuck._
+
 _Coordinator pass 2026-12-09 06:30 UTC: live since 03:30: games core: tap or drag the gauge, a solid keys panel, fits a phone (#1394). Open: #1397 phone question card (in its tests). #925 Midbar Dash waits for the HoS (Kodesh). Nothing stuck._
 
 _Coordinator pass 2026-12-09 03:30 UTC: live since 00:30: a solid question card, in the middle when the world is busy (#1388); a world may hold the next item, with a zoom on the tenth (#1391). No game pull request open except #925 (Midbar Dash, Kodesh: waits for the HoS). Nothing stuck. TAKE OVER FIRST unchanged from 00:30 (quiet rows listed there)._
