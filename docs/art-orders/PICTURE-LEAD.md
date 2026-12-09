@@ -21,8 +21,9 @@ in our Drive library, so that we can put them into the app appropriately." Order
   Order 30 (ca-b1-ch15-1, ca-b1-ch9-3) emailed to the image account.
 - 2026-12-09: Drive picture list made (above).
 -## Next step
-1. Find who ordered the 6 rd4-mainidea-* pictures (in Drive 2026-12-09 04:58; no order in this repo or the HoS mail) and read-flu-moon-pulls-tide;
-   if they are for a G4 Reading main-idea unit, place them.
+1. (Checked 08:25) The 6 rd4-mainidea-* pictures match no order in any branch and no lesson now (no Erie Canal, monarch, umbrella or
+   headline text in G4 Reading); another builder is likely making a new G4 main-idea unit. Leave them in Drive for that builder; place
+   them only once a lesson for them is on main.
 2. The 34 items with no unit (scratchpad todo-nounit.json is gone after a restart: rebuild from the Drive sheet "not yet" rows):
    G2 picture books g2-lemon (F.G2.06), g2-sail (F.G2.04); READ.VOC.L05.02/.07/.08; sign-in door pictures (likely replaced).
 3. Retouch or re-order the 4 rule-breakers above (steeples can be painted out; the girl needs a re-order).
