@@ -622,6 +622,11 @@ async function page(pg) {
               const kind = R6.input, a = String(R6.item.a); seen[kind] = 1;
               if (kind === 'fill' || kind === 'step') {
                 const L = R6.line; if (!L || !Q('#tlg .tlg-lsvg') || document.querySelectorAll('#tlg .tlg-line [data-tlg="ln"]').length !== 5) { bad(kind + ': the line, four step keys and Check'); break; }
+                { const q0 = Q('#tlg .tlg-q'); if (q0 && q0.scrollWidth > q0.clientWidth + 2) bad(kind + ': the question runs off its card (' + q0.scrollWidth + ' > ' + q0.clientWidth + ')'); }
+                if (kind === 'fill' && !missed.tap) { missed.tap = 1;   /* a tap on the gauge sets the mark there; a tap on the zoom sets hundredths */
+                  const tapAt = (vx, vy) => { const sv = Q('#tlg .tlg-lsvg'), rc = sv.getBoundingClientRect(), vb = sv.viewBox.baseVal; sv.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: rc.left + vx / vb.width * rc.width, clientY: rc.top + vy / vb.height * rc.height })); Q('#tlg').dispatchEvent(new PointerEvent('pointerup', { bubbles: true })); };
+                  tapAt(44, 150); if (TLGAME.state().round.typed !== '0.5') bad('fill: a tap halfway up the gauge sets 0.5 (got ' + TLGAME.state().round.typed + ')');
+                  tapAt(170, 260 - 220 * 3 / 10); if (TLGAME.state().round.typed !== '0.53') bad('fill: a tap 3 lines up the zoom on 0.5 to 0.6 sets 0.53 (got ' + TLGAME.state().round.typed + ')'); }
                 const want = Math.round((Number(a) - L.min) / L.step), big = Math.floor(Math.abs(want - L.k) / L.big), dir = want >= L.k ? 1 : -1;
                 for (let i = 0; i < big; i++) tap('[data-tlg="ln"][data-ln="' + dir * L.big + '"]');
                 while (TLGAME.state().round.line.k !== want) { const before = TLGAME.state().round.line.k; key(dir > 0 ? 'ArrowUp' : 'ArrowDown'); if (TLGAME.state().round.line.k === before) break; }
