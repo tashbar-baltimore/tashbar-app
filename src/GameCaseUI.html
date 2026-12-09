@@ -237,6 +237,20 @@
         [-16.45, -16, -15.55].forEach(function (z) { put('hpaper', 'plaster', 1, 1, -4.05, 1.27, z, 0.04, 0.4, 0.34, 0, 0.35, { tint: '#f4efe2' }); });
         put('bench', 'wood', 2, 1, -4.5, 0.48, -19.2, 0.5, 0.08, 2.0); [-20, -18.4].forEach(function (z) { put('bleg', 'stone', 1, 1, -4.5, 0.24, z, 0.45, 0.48, 0.08, 0, 0, { tint: '#3a3a3e' }); });
       }
+      if (pl === PLACE.c4) {   /* Town Hall's three places (design, chapter 4), on the left as he walks: the wide steps between two columns,
+                                 the council room's long table in its lit window, the clerk's window with its ledge, bell and stamp */
+        [0, 1, 2].forEach(function (j) { put('tstep', 'granite', 2, 1, -4.85 + j * 0.0, 0.12 + j * 0.24, 0.9, 1.2 - j * 0.35, 0.24, 2.6 - j * 0.3, 0, 0, null); });
+        [-0.25, 2.05].forEach(function (z) { put('tcol', 'plaster', 1, 2, -4.6, 1.95, z, 0.4, 3.2, 0.4, 0, 0, { geo: 'cyl', tint: '#ece4d4' }); });
+        put('tlint', 'granite', 2, 1, -4.7, 3.6, 0.9, 0.6, 0.25, 2.8);
+        put('cwin', 'plaster', 1, 1, -5.1, 1.6, -7, 0.12, 1.6, 2.6, 0, 0, { tint: '#ffe3b0', rough: 0.2 });   /* the council room */
+        put('ctable', 'wood', 2, 1, -4.6, 0.95, -7, 0.6, 0.1, 2.2, 0, 0, { tint: '#5a3d24' });
+        [-7.8, -7.2, -6.6, -6.0].forEach(function (z) { put('cchair', 'wood', 1, 1, -4.15, 0.95, z, 0.08, 0.7, 0.4, 0, 0, { tint: '#7a1f1f' }); });
+        put('kwin', 'plaster', 1, 1, -5.1, 1.5, -16, 0.12, 1.0, 1.2, 0, 0, { tint: '#ffe3b0', rough: 0.2 });   /* the clerk's window */
+        put('kframe', 'wood', 1, 1, -5.0, 2.05, -16, 0.18, 0.12, 1.4); put('kledge', 'wood', 2, 1, -4.8, 0.95, -16, 0.5, 0.08, 1.4);
+        put('kbell', 'stone', 1, 1, -4.75, 1.06, -16.4, 0.18, 0.14, 0.18, 0, 0, { geo: 'ball', tint: '#c9a24a', rough: 0.3 });
+        put('kstamp', 'wood', 1, 1, -4.75, 1.08, -15.6, 0.1, 0.18, 0.1, 0, 0, { geo: 'cyl', tint: '#3a3a3e' });
+        put('pletter', 'plaster', 1, 1, -4.72, 1.0, -15.95, 0.3, 0.02, 0.24, 0.2, 0, { tint: '#f4efe2' });
+      }
       var GEO = { box: new T.BoxGeometry(1, 1, 1), ball: new T.IcosahedronGeometry(0.5, 1), cyl: new T.CylinderGeometry(0.46, 0.5, 1, 12) };
       Object.keys(parts).forEach(function (key) {
         var P = parts[key], o = P.o || {}, im = new T.InstancedMesh(GEO[o.geo || 'box'], S.mat(P.tex, P.rx, P.ry, o.tint ? { tint: o.tint, rough: o.rough } : null), P.list.length);
@@ -350,6 +364,16 @@
         if (c3 && i === 5) {   /* the newspaper stand */
           var nx3 = x0 + sw * 0.62, ny3 = hz - bh * 0.24; x.fillStyle = '#6b4a2b'; x.fillRect(nx3, ny3, sw * 0.22, bh * 0.24); x.fillStyle = '#f4efe2';
           for (var np = 0; np < 3; np++) x.fillRect(nx3 + sw * (0.02 + np * 0.07), ny3 + bh * 0.03, sw * 0.05, bh * 0.08); }
+        var c4 = pl === PLACE.c4;
+        if (c4 && i === 1) {   /* Town Hall's three places: the steps between two columns */
+          var tx0 = x0 + sw * 0.3, tw0 = sw * 0.4; x.fillStyle = '#cfc6b6'; for (var st = 0; st < 3; st++) x.fillRect(tx0 - st * sw * 0.04, hz - bh * 0.03 * (3 - st), tw0 + st * sw * 0.08, bh * 0.03);
+          x.fillStyle = '#ece4d4'; x.fillRect(tx0, hz - bh * 0.62, sw * 0.05, bh * 0.53); x.fillRect(tx0 + tw0 - sw * 0.05, hz - bh * 0.62, sw * 0.05, bh * 0.53); x.fillRect(tx0 - 3, hz - bh * 0.66, tw0 + 6, bh * 0.05); }
+        if (c4 && i === 3) {   /* the council room's long table in its lit window */
+          var cx4 = x0 + sw * 0.08, cy4 = hz - bh * 0.4; x.fillStyle = '#ffe3b0'; x.fillRect(cx4, cy4, sw * 0.3, bh * 0.25); x.fillStyle = '#5a3d24'; x.fillRect(cx4 + 3, cy4 + bh * 0.17, sw * 0.3 - 6, bh * 0.03);
+          x.fillStyle = '#7a1f1f'; for (var ch4 = 0; ch4 < 4; ch4++) x.fillRect(cx4 + sw * (0.03 + ch4 * 0.07), cy4 + bh * 0.11, sw * 0.03, bh * 0.08); }
+        if (c4 && i === 5) {   /* the clerk's window, its ledge and bell */
+          var kx = x0 + sw * 0.64, ky = hz - bh * 0.34; x.fillStyle = '#ffe3b0'; x.fillRect(kx, ky, sw * 0.2, bh * 0.16); x.fillStyle = '#6b4a2b'; x.fillRect(kx - 3, ky + bh * 0.16, sw * 0.2 + 6, bh * 0.03);
+          x.fillStyle = '#c9a24a'; x.beginPath(); x.arc(kx + sw * 0.05, ky + bh * 0.14, Math.max(3, sw * 0.02), 0, Math.PI * 2); x.fill(); }
       }
       for (i = 1; i < n; i += 2) {   /* a young tree in front of every other gap between shops, drawn after the shops so its trunk shows */
         var tx = i * sw - sw * 0.2 - 2, ty = hz - h * 0.09; x.fillStyle = '#6b4a2b'; x.fillRect(tx - 3, ty, 6, h * 0.09);
