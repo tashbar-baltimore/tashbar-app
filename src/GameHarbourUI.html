@@ -221,6 +221,22 @@
       var fit = function (o, h) { var bb = new T.Box3().setFromObject(o), sz = new T.Vector3(); bb.getSize(sz); var k = h / (sz.y || 1); o.scale.multiplyScalar(k); bb.setFromObject(o); o.position.y -= bb.min.y; var g = new T.Group(); g.add(o); return g; };
       S.model('game-lantern-2').then(function (m) { if (!Z || !Z.S) return; Z.lamps.forEach(function (L) { var sd = L[0], li = L[1];
         if (!m) return codeLantern(S, Z, sd, li, L[2], L[3]); var g = fit(m.clone(true), 1.7); g.position.set(sd * (WIDE / 2 + 1.2), lockY(li) + 1.08, L[2] + L[3]); S.scene.add(g); }); });
+      /* the quays mean something: iron bollards along each edge, and at every other lock a stack of crates with a coil of rope */
+      var ironQ = new T.MeshStandardMaterial({ color: 0x23262b, roughness: 0.5, metalness: 0.5 }), rope = new T.MeshStandardMaterial({ color: 0xc8b48a, roughness: 0.9 });
+      for (i = 0; i < n; i++) { var qy = lockY(i) + 0.85, qz = -i * LOCK;
+        [-1, 1].forEach(function (sd) { [-4, 0, 4].forEach(function (bz) { var bo = new T.Mesh(new T.CylinderGeometry(0.16, 0.2, 0.45, 12), ironQ); bo.position.set(sd * (WIDE / 2 + 1.75), qy + 0.225, qz + bz); bo.castShadow = true; sc.add(bo);
+            var bc = new T.Mesh(new T.SphereGeometry(0.19, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), ironQ); bc.position.set(sd * (WIDE / 2 + 1.75), qy + 0.45, qz + bz); sc.add(bc); }); });
+        if (i % 2 === 1) { var sd2 = i % 4 === 1 ? 1 : -1, cx = sd2 * (WIDE / 2 + 3.6);
+          [[0, 0, 0], [0.75, 0, 0.1], [0.35, 0.7, 0.05]].forEach(function (c3) { var cr3 = S.box(0.7, 0.7, 0.7, 'wood', 0.8); cr3.position.set(cx + c3[0] * sd2, qy + 0.35 + c3[1], qz + 2 + c3[2]); cr3.rotation.y = c3[0] * 0.3; sc.add(cr3); });
+          var coil = new T.Mesh(new T.TorusGeometry(0.32, 0.09, 8, 20), rope); coil.rotation.x = Math.PI / 2; coil.position.set(cx - sd2 * 0.2, qy + 0.09, qz - 1.2); coil.castShadow = true; sc.add(coil);
+          var coil2 = coil.clone(); coil2.scale.setScalar(0.8); coil2.position.y += 0.15; sc.add(coil2); } }
+      /* a lighthouse on a rock out on the sea: the far view always has a landmark */
+      var lhx = -26, lhz = -LOCK * 2.5, rock = S.mesh(new T.CylinderGeometry(3.2, 4.2, 2, 9), 'rock', 2, 1); rock.position.set(lhx, SEA + 0.6, lhz); sc.add(rock);
+      var white = new T.MeshStandardMaterial({ color: 0xf2efe6, roughness: 0.7 }), red = new T.MeshStandardMaterial({ color: 0xb8352a, roughness: 0.7 });
+      for (i = 0; i < 6; i++) { var tw = new T.Mesh(new T.CylinderGeometry(1.25 - i * 0.08, 1.33 - i * 0.08, 1.6, 20), i % 2 ? red : white); tw.position.set(lhx, SEA + 1.6 + 0.8 + i * 1.6, lhz); tw.castShadow = true; sc.add(tw); }
+      var ltop = SEA + 1.6 + 9.6, gal = new T.Mesh(new T.CylinderGeometry(1.25, 1.25, 0.15, 20), ironQ); gal.position.set(lhx, ltop, lhz); sc.add(gal);
+      var lamp2 = new T.Mesh(new T.CylinderGeometry(0.7, 0.7, 1.1, 16), new T.MeshStandardMaterial({ color: 0xfff0c0, emissive: 0xffc45a, emissiveIntensity: 1.1 })); lamp2.position.set(lhx, ltop + 0.6, lhz); sc.add(lamp2);
+      var lcap = new T.Mesh(new T.ConeGeometry(0.95, 0.9, 16), red); lcap.position.set(lhx, ltop + 1.6, lhz); sc.add(lcap);
       /* the town at the top of the stair, where the crates go: a terrace of houses round the shul (tall arched windows, a wide door, a stone stair) */
       var ty0 = lockY(n - 1) + 0.9, tz0 = -(n - 1) * LOCK - LOCK / 2 - 7, terr = S.mesh(new T.BoxGeometry(60, 2, 14), 'stone', 60 / 2.4, 14 / 2.4); terr.position.set(0, ty0 - 1, tz0); sc.add(terr);
       var shul = S.box(9, 7, 7, 'plaster', 2); shul.position.set(0, ty0 + 3.5, tz0 - 1); sc.add(shul);
