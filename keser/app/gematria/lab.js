@@ -31,9 +31,10 @@ const LEVELS=[
  {name:'100 to 499', what:'the hundreds letters: <bdi>ק ר ש ת</bdi>',                    vals:false, hund:true,  pick:()=>{const h=rnd(1,4)*100,r=Math.random();return h+(r<.2?0:r<.35?[15,16][rnd(0,1)]:rnd(1,99))}},
  {name:'500 to 999', what:'two hundreds letters together, like <bdi>תק</bdi>',                    vals:false, hund:true,  pick:()=>rnd(500,999)},
  {name:'Expert',   what:'any number, and the famous ones', vals:false, hund:true,  pick:()=>{if(Math.random()<.3){const k=[613,248,365,120,787,18,89];return k[rnd(0,k.length-1)]}return rnd(1,999)}}];
-/* M. Heinemann 2026-12-09: "lock levels 4 through 7": Levels 1-3 are open; 4-7 open only by getting 20 right on the level before */
+/* M. Heinemann 2026-12-09: "lock levels 4 through 7": Levels 1-3 are open; 4-7 open only by getting 20 right on the level before.
+   (saved as gm-level2: the first look link let a tap open any level, so those saved levels are not used) */
 const FREE=3, lvOpen=v=>v<=FREE||v<=G.top;
-const G={lv:1,n:0,top:1}, GKEY=()=>'gm-level.'+((window.KGIRL&&KGIRL.me()&&KGIRL.me().id)||'guest');
+const G={lv:1,n:0,top:1}, GKEY=()=>'gm-level2.'+((window.KGIRL&&KGIRL.me()&&KGIRL.me().id)||'guest');
 try{const o=JSON.parse(localStorage.getItem(GKEY())||'null');if(o&&o.lv>=1&&o.lv<=LEVELS.length){G.lv=o.lv;G.n=Math.min(o.n||0,PER-1);G.top=Math.max(o.top||1,o.lv)}}catch(e){}
 function gsave(){try{localStorage.setItem(GKEY(),JSON.stringify(G))}catch(e){}}
 function pickNum(){return LEVELS[G.lv-1].pick()}
