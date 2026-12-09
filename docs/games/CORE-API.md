@@ -22,13 +22,16 @@ GC_GAMES.sky = {
   ],
   answer: function (lv, d) { /* the ONE right answer for item d of level lv, as a string; null if d is not an item of lv */ },
   target: function (grade) { return grade <= 3 ? 4000 : 3000; },   /* ms per answer for mastery speed */
-  masters: { 'MATH.OPS.L03.03': ['A1','A2','A3','A4','A5','A6','S1','S2'] }   /* skill -> levels that master it (GAME skills only) */
+  masters: { 'MATH.OPS.L03.03': ['A1','A2','A3','A4','A5','A6','S1','S2'] },   /* skill -> levels that master it (GAME skills only) */
+  practices: []   /* optional: BOTH skills the game practises but never masters, e.g. ['SCI.SKY.L03.02'] (a BOTH game has masters: {}) */
 };
 ```
 The server never trusts the page: it re-checks every answer with `answer()`, and refuses an item that is not in its level.
 
 ## A game is curriculum: today's list (school 2026-12-02)
 Every skill id your game lists as a key of `masters` joins the boy's day by itself (`src/DailyPlan.js` `tdlGameFor_`): when his next Reading, Writing or Math step is that lesson and he still has a level open in your game, his line for that subject IS your game (item `game: { id, name, skill: 'GAME.<id>' }`), the home's Start opens `TLGAME.open(id, { from: 'today' })`, and one full round (`GC.MIN_Q`+ answers, the core counts it in `st.days[day].f`) covers the line. So list in `masters` exactly the skills your game really teaches. Nothing else to wire.
+
+**BOTH games: `practices` (docs/GAME-PLAN.md section 8 item 2: "For BOTH and LESSON skills, the lesson check decides").** A game whose skills are BOTH skills (science, for example) keeps `masters: {}` and lists those skill ids in `practices` (each one must be the `skill` of one of its levels, and never also a `masters` key; the game checks, `tests/lib/gamecheck.js`, check this). The game never marks one of them mastered: its levels give evidence only, and the lesson's own check decides. They join the boy's day as the practice part (`src/DailyPlan.js` `tdlPracticeFor_`), on any line (Reading, Writing, Math, Science or Social Studies): while he is still on that skill his line stays the lesson, so he learns it first. Once the server has paid him "Mastered <id>" for a skill your game practises, his next line in that subject IS your game, the same `game` item as above, and one full round covers it. A full round played on or after that pass day means the practice is no longer due, so the line goes back to his next lesson (about half lesson, half game, as BOTH means). The review leaves these skills to the game too (`register.skills`, below; `ycReviewDue_`). A line a `masters` game already holds stays that game. A skill in neither `masters` nor `practices` gets nothing new.
 
 ## Server calls (the core)
 - `gcMine(token, sid, game)` -> `{ ok, game, name, grade, target, levels:[{id, name, ch, op, skill, items, state:'new'|'working'|'placed'|'mastered', best, days}], chapters, boss, cur, placed, today:{cents, cap, rounds, ms}, rates, masteredSkills }`
@@ -49,7 +52,7 @@ TLGAME.register({
   id: 'sky',
   name: 'The Sky Bridges',
   subj: 'Math', icon: '🌉', blurb: 'Math facts: every right answer lays a stone on the bridge',   /* its Game Pavilion tile and its subject on a boy's list */
-  skills: ['MATH.OPS.L03.03', '...'],   /* exactly the server's masters keys (a test checks): review leaves these to the game (TLGAME.practises) */
+  skills: ['MATH.OPS.L03.03', '...'],   /* exactly the server's masters keys plus its practices list (a test checks): review leaves these to the game (TLGAME.practises) */
   covers: /^MATH\.OPS\.L0[3-6]\./,   /* the lessons it practises (RegExp or list of ids): their Done screen offers "Practice game: <name>" (TLGAME.gameFor) */
   story: { lines: ['...'], say: '...' },        /* the opening, 10 seconds or less */
   answer: function (lv, d) { return 0; },        /* the right answer on the page (instant feedback); the server re-checks every one */

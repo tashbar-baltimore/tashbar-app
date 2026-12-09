@@ -14,7 +14,13 @@
      games should be curriculum ... I don't know why we're making it like a treat"; chosen: "Game is his Math"): when his next step in a
      subject is a skill a live game teaches (a key of the game's masters, src/GameCore.js), that line IS the game: the line names it
      (item.game) and ONE FULL ROUND of it today (GC.MIN_Q answers or more, 80%+ right, src/GameCore.js day.f) covers one thing on the line, like a mastered lesson.
-     Still the same number of things a day; the game is the work, not an extra. Fixed for the day with the rest of his list (tdlAvail_). */
+     Still the same number of things a day; the game is the work, not an extra. Fixed for the day with the rest of his list (tdlAvail_).
+   - BOTH GAMES: THE PRACTICE PART (docs/GAME-PLAN.md sections 2, 3 and 8 item 2; design G-E7 section 15): a game may list
+     practices: [skill ids] (BOTH skills, e.g. science). The game never masters those skills; the lesson's own check decides. So the
+     lesson comes first: while he is still on that skill, his line stays the lesson. After the server paid him "Mastered <id>" for a skill
+     the game practises, his next line in that subject (Reading, Writing, Math, or Science / Social Studies) IS the game, once: one full
+     round covers it, and a full round played on or after that pass day means the practice is no longer due, so the line goes back to his
+     next lesson. A skill in neither masters nor practices gets nothing new. */
 var TDL_LIVE = 'on';
 var TDL = {
   VERSION: 'tdl-0.1.0',
@@ -73,6 +79,9 @@ function tdlAvail_(sid, day) {
   var p = day.split('-'), dn = Math.floor(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 864e5), know = dn % 2 === 0 ? ['SCI', 'SOC'] : ['SOC', 'SCI'];   /* take turns by day */
   for (var i = 0; i < know.length; i++) if (S[know[i]] && S[know[i]].now) { av.KNOW = know[i]; break; }
   ['READ', 'LANG', 'MATH'].forEach(function (k) { var g = S[k] && S[k].now ? tdlGameFor_(sid, S[k].now, day) : null; if (g) (av.game = av.game || {})[k] = g; });
+  ['READ', 'LANG', 'MATH', 'KNOW'].forEach(function (k) {   /* BOTH games: the practice part after a passed lesson (never on a line a masters game already holds) */
+    if (!av[k] || (av.game && av.game[k])) return;
+    var g = tdlPracticeFor_(sid, k === 'KNOW' ? (av.KNOW === 'SOC' ? 'SS' : 'SCI') : k, day); if (g) (av.game = av.game || {})[k] = g; });
   try { if (c) c.put(ck, JSON.stringify(av), TDL.CACHE_S); } catch (e) {}
   return av;
 }
@@ -82,6 +91,28 @@ function tdlGameFor_(sid, lessonId, day) {
   var ids = Object.keys(GC_GAMES);
   for (var i = 0; i < ids.length; i++) {
     var G = GC_GAMES[ids[i]]; if (!G || !G.masters || !Object.prototype.hasOwnProperty.call(G.masters, String(lessonId))) continue;
+    var L = null; try { L = gcBucketLine_(sid, ids[i], day); } catch (e) { L = null; }
+    if (L) return { id: ids[i], name: String(G.name || ids[i]) };
+  }
+  return null;
+}
+/* BOTH GAMES (a game's practices list): the live game whose practice is due on this line, { id, name } or null. subj is the skill id's
+   first part for Science and Social Studies ('SCI' / 'SS') and the line (READ / LANG / MATH) otherwise. Due = the server paid him
+   "Mastered <id>" for a skill of that subject the game practises, and he has played no full round of that game (day.f) from that pass day
+   up to yesterday (today's round keeps the line the game for the rest of today). Never marks mastery: only masters keys do (GameCore.js). */
+function tdlPracticeFor_(sid, subj, day) {
+  if (typeof GC_GAMES !== 'object' || !GC_GAMES || typeof gcBucketLine_ !== 'function') return null;
+  var inSubj = function (id) { id = String(id || ''); return subj === 'SCI' || subj === 'SS' ? id.indexOf(subj + '.') === 0 : tdlSubjOf_(id) === subj; };
+  var ids = Object.keys(GC_GAMES).filter(function (k) { var G = GC_GAMES[k]; return G && Array.isArray(G.practices) && G.practices.some(inSubj); });
+  if (!ids.length) return null;
+  var pre = 'ms:' + sid + ':Mastered ', passed = {};   /* skill -> the newest day the server paid its mastery */
+  try { moneyRowsFor_(sid).forEach(function (r) { var key = String(r.key || ''); if (key.indexOf(pre) !== 0) return; var id = key.slice(pre.length), d = moneyDay_(r.at);
+    if (inSubj(id) && d <= day && (!passed[id] || d > passed[id])) passed[id] = d; }); } catch (e) { return null; }
+  for (var i = 0; i < ids.length; i++) {
+    var G = GC_GAMES[ids[i]], st = null; try { st = gcState_(sid, ids[i]); } catch (e) { st = null; }
+    var days = (st && st.days) || {}, full = Object.keys(days).filter(function (k) { return k < day && Number((days[k] || {}).f) >= 1; });
+    var due = G.practices.some(function (id) { var d = passed[String(id)]; return d && !full.some(function (k) { return k >= d; }); });
+    if (!due) continue;
     var L = null; try { L = gcBucketLine_(sid, ids[i], day); } catch (e) { L = null; }
     if (L) return { id: ids[i], name: String(G.name || ids[i]) };
   }
