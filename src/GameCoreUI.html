@@ -261,6 +261,7 @@
   function maxLen(lvId) { var l = lvOf(lvId); if (!l._max) l._max = l.items.reduce(function (m, d) { return Math.max(m, String(rightOf(lvId, d)).length); }, 1); return l._max; }
   function itemFrom(lvId, fromMiss) {
     var l = lvOf(lvId), pool = l.items;
+    var gR = GAMES[S.id]; if (S.round && S.round.mode === 'play' && gR && typeof gR.ramp === 'function') { try { var rp = gR.ramp(lvId, S.round.stones || 0, pool); if (rp && rp.length) pool = rp; } catch (e) {} }   /* optional ramp(level, stonesSoFar, items): the items for this point in the round, easy to hard (G-E1X) */
     if (S.round && S.round.mode === 'place' && l.op === '×') { var hard = pool.filter(function (d) { return d[0] > 1 && d[1] > 1; }); if (hard.length) pool = hard; }   /* placement: no 0 or 1 facts on a times bridge */
     var R0 = S.round, ms = fromMiss && l.miss ? l.miss.filter(function (m) { var k = JSON.stringify(m); return !(R0 && ((R0.fixed || {})[k] || ((R0.served || {})[k] || 0) >= 2)); }) : [];
     var d = ms.length ? pick(ms) : pick(pool); if (R0 && ms.length) { R0.served = R0.served || {}; var kk = JSON.stringify(d); R0.served[kk] = (R0.served[kk] || 0) + 1; }
@@ -307,7 +308,9 @@
     var pace = '';
     if (R.mode !== 'place' && R.answers.length >= 5) {
       var oks = R.answers.filter(function (a) { return a.ok; }), acc = oks.length / R.answers.length;
-      if (acc >= 0.8) { var med = median(oks.map(function (a) { return a.ms; }).filter(function (x) { return x >= 400; })); pace = k.pill('rank', (med / 1000).toFixed(1) + ' seconds a ' + w('item') + ((lvOf(R.lv) || {}).best ? ' · your best ' + ((lvOf(R.lv).best) / 1000).toFixed(1) : '')); }
+      if (acc >= 0.8) { var med = median(oks.map(function (a) { return a.ms; }).filter(function (x) { return x >= 400; })), gp = null;
+        if (typeof g.pace === 'function') { try { gp = g.pace(med, (lvOf(R.lv) || {}).best || null, R); } catch (e) { gp = null; } }   /* a game may tell his pace in its own story (a clock to Shabbos, the tide), or '' to show none */
+        pace = typeof gp === 'string' ? (gp ? k.pill('rank', gp) : '') : k.pill('rank', (med / 1000).toFixed(1) + ' seconds a ' + w('item') + ((lvOf(R.lv) || {}).best ? ' · your best ' + ((lvOf(R.lv).best) / 1000).toFixed(1) : '')); }
     }
     var keys = '', pad, spotQ = '';
     if (R.multi) {   /* MULTI (G-E4): he taps every word that needs a fix (a tap again lets it go), then Check; the answer is the indices joined by ',' */
@@ -536,7 +539,7 @@
       R.recent = (R.recent || []).concat([R.answers.length]).filter(function (x) { return x > R.answers.length - 5; }); if (R.recent.length >= 2) { R.ease = 3; R.recent = []; }
       var n = R.answers.length; if (R.mode !== 'place') R.due.push({ at: n + 3, item: it }, { at: n + 8, item: it });   /* a miss comes back 3 and 8 answers later */
       world('answer', { ok: false, item: it, ms: ms, streak: 0, stones: R.stones, need: R.need, n: R.answers.length });
-      var g = GAMES[S.id], pic = ''; try { pic = g.why ? g.why(it) : ''; } catch (e) { pic = ''; }
+      var g = GAMES[S.id], pic = ''; try { pic = g.why ? g.why(it, R.typed) : '';   /* his own answer too, so the picture can name his mistake */ } catch (e) { pic = ''; }
       drawPlay('<div class="tlg-typed">' + esc(w('picked') || (R.build ? 'You built' : R.line ? 'You set' : R.slide ? 'Your load spells' : R.coins ? 'You laid out' : R.choices || R.spot || R.order || R.world ? 'You picked' : 'You typed')) + ' <s>' + esc(R.shown || R.typed) + '</s></div><div class="tlg-why">' + pic + '</div>', true);
       var ms0 = null; try { ms0 = g.missSay ? g.missSay(it) : null; } catch (e) { ms0 = null; }
       S.say = ms0 || show(it).say + ' is ' + it.a + '.';

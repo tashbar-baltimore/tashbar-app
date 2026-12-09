@@ -346,18 +346,21 @@ async function page(pg) {
             if (lvs.some(x => x !== 'A6' && x !== 'A4') || lvs.indexOf('A4') < 0) bad('reviewOk: only the levels it allows mix in, and the easy items after two misses come from them (got ' + lvs.join(',') + ')');
             TLGAME.close(); await sleep(100);
             /* follow (G-E3): after a right answer, the item the game names comes next, marked follow; after a miss, no follow */
-            TLGAME.register({ id: 'followtest', name: 'Follow test', answer: (lv, d) => d[0] + d[1], follow: it => it.d[0] === 3 ? [4, 4] : [3, 3], show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+            TLGAME.register({ id: 'followtest', name: 'Follow test', answer: (lv, d) => d[0] + d[1], follow: it => it.d[0] === 3 ? [4, 4] : [3, 3], pace: ms => 'Storyclock ' + typeof ms, ramp: (lv, st, items) => st < 2 ? items.filter(d => d[0] === 3 || d[0] === 4) : null, show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
             V.levels.forEach(l => { l.state = 'new'; }); V.cur = 'A2';
             TLGAME.open('followtest', { from: 'test' }); const fl = [];
             if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
-              for (let g5 = 0; g5 < 6; g5++) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R5 = TLGAME.state().round; if (!R5) break; fl.push([R5.item.d.join(), !!R5.item.follow]); typeAns(R5.item.a); await sleep(300); } }
+              for (let g5 = 0; g5 < 6; g5++) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R5 = TLGAME.state().round; if (!R5) break; fl.push([R5.item.d.join(), !!R5.item.follow]); typeAns(R5.item.a); await sleep(300); }
+              await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const hudT = (Q('#tlg') || {}).textContent || '';
+              if (hudT.indexOf('Storyclock number') < 0 || /seconds a /.test(hudT)) bad('pace: a game\'s pace(ms) line takes the place of the seconds pill (got ' + hudT.slice(0, 160) + ')'); }
+            if (fl.length >= 2 && ['3,3', '4,4'].indexOf(fl[0][0]) < 0) bad('ramp: the first item comes from the items the game ramp gives (got ' + fl[0][0] + ')');
             if (fl.length < 6 || fl[1][0] !== (fl[0][0] === '3,3' ? '4,4' : '3,3') || !fl[1][1] || fl[0][1]) bad('follow: after a right answer the item the game names comes next, marked follow (got ' + JSON.stringify(fl) + ')');
             TLGAME.close(); await sleep(100); const k0 = JSON.parse(keep); V.levels = k0.lv; V.cur = k0.cur; V.placed = k0.placed; }
           /* 3b2. CHOICES and a game's own words (G-E1W, docs/games/CORE-API.md): big key tiles instead of the pad, a tap (or the key 1-4) is the
              answer, a miss names his pick and marks the right tile; the core's screens use the game's words (door, lock), never "bridge" */
           TLGAME.register({ id: 'choicetest', name: 'Choice test', input: 'choices', answer: (lv, d) => d[0] + d[1], choices: it => [String(it.a), String(Number(it.a) + 1), String(Number(it.a) + 2)],
             words: { level: 'door', Level: 'Door', levels: 'doors', unit: 'lock', units: 'locks', Units: 'Locks', item: 'word', trail: 'tower', build: 'Open', builds: 'opens', built: 'opened', crossed: 'Door open!', higher: 'The tower wakes up!', rule: 'Each right key turns a lock. 20 locks open the door.' },
-            show: it => ({ html: 'Pick: <b>' + it.d[0] + '</b> and ' + it.d[1] + ' make {in}', say: 'pick', long: true, tag: 'Twin lock' }), missSay: it => 'Choice miss ' + it.a, howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+            show: it => ({ html: 'Pick: <b>' + it.d[0] + '</b> and ' + it.d[1] + ' make {in}', say: 'pick', long: true, tag: 'Twin lock' }), missSay: it => 'Choice miss ' + it.a, why: (it, g) => 'Guessed ' + g, howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
           TLGAME.open('choicetest', { from: 'test' });
           if (!(await waitFor(() => Q('#tlg [data-tlg="play"]')))) bad('choices: the map did not open');
           else {
@@ -376,6 +379,7 @@ async function page(pg) {
             let Rc = TLGAME.state().round, wrongI = Rc.choices.indexOf(String(Number(Rc.item.a) + 1));
             tap('[data-tlg="c"][data-c="' + wrongI + '"]');
             if (!(await waitFor(() => Q('#tlg .tlg-typed'), 1500)) || !/^You picked/.test(Q('#tlg .tlg-typed').textContent) || !Q('#tlg .tlg-c-right') || TLGAME.state().say !== 'Choice miss ' + Rc.item.a) bad('choices: a miss says "You picked", marks the right tile and reads the game\'s missSay');
+            if (((Q('#tlg .tlg-why') || {}).textContent || '') !== 'Guessed ' + (Number(Rc.item.a) + 1)) bad('why: a miss passes his own answer to the game\'s why(item, his) (got ' + ((Q('#tlg .tlg-why') || {}).textContent || 'none') + ')');
             await sleep(2400);
             let g3 = 0; while (TLGAME.state() && TLGAME.state().round && g3++ < 60) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R3 = TLGAME.state().round; if (!R3) break;
               const i3 = R3.choices.indexOf(String(R3.item.a)); if (g3 % 2) document.dispatchEvent(new KeyboardEvent('keydown', { key: String(i3 + 1), bubbles: true })); else tap('[data-tlg="c"][data-c="' + i3 + '"]'); await sleep(300); }
