@@ -98,7 +98,7 @@
       '#tlg .tlg-top{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 64px 0;box-sizing:border-box;flex-wrap:wrap;min-height:58px}',
       '#tlg .tlg-top .tlk-x{position:absolute;top:10px;right:12px}',
       '#tlg .tlg-say{position:absolute;top:10px;left:12px}',
-      '#tlg .tlg-card{margin-top:clamp(8px,4vh,40px);background:rgba(255,255,255,.93);border-radius:24px;box-shadow:0 12px 40px rgba(20,40,80,.25);padding:16px 28px;min-width:min(420px,88vw);max-width:92vw;text-align:center;box-sizing:border-box;transition:transform .12s ease}',
+      '#tlg .tlg-card{margin-top:clamp(8px,4vh,40px);background:#fff;border-radius:24px;box-shadow:0 12px 40px rgba(20,40,80,.25);padding:16px 28px;min-width:min(420px,88vw);max-width:92vw;text-align:center;box-sizing:border-box;transition:transform .12s ease}',
       '#tlg .tlg-ui.tlg-fin #tlg-card,#tlg .tlg-ui.tlg-fin .tlg-pad{opacity:0;transition:opacity .25s;pointer-events:none}' +
       '#tlg .tlg-q{font-size:min(clamp(44px,8vh,76px),11vw);font-weight:700;letter-spacing:1px;line-height:1.1;white-space:nowrap}',
       '#tlg .tlg-q .tlg-in{display:inline-block;min-width:1.6em;border-bottom:5px solid #e8b53a;color:#1d5fa8}#tlg .tlg-q .tlg-in.fix{color:#1f8a4c;border-color:#1f8a4c}#tlg .tlg-typed{font-size:17px;color:#7a6a6a}#tlg .tlg-typed s{color:#b33a3a}',
@@ -107,7 +107,7 @@
       '@keyframes tlgShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}',
       '#tlg .tlg-why{margin-top:8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:18px}',
       '#tlg .tlg-why svg{max-width:100%;height:auto;max-height:24vh}',
-      '#tlg .tlg-pad{margin-top:auto;margin-bottom:clamp(10px,3vh,28px);display:grid;grid-template-columns:repeat(3,minmax(64px,92px));gap:10px;background:rgba(246,249,253,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:12px;border-radius:24px}',
+      '#tlg .tlg-pad{margin-top:auto;margin-bottom:clamp(10px,3vh,28px);display:grid;grid-template-columns:repeat(3,minmax(64px,92px));gap:10px;background:#f6f9fd;box-shadow:0 8px 28px rgba(20,40,80,.22);padding:12px;border-radius:24px}',
       '#tlg .tlg-pad .tlk{min-height:clamp(52px,8vh,66px);font-size:28px;font-weight:700;margin:0;width:100%}',
       '#tlg .tlg-pad .tlg-wide{grid-column:span 3}',
       '#tlg .tlg-help{margin-top:10px}',
@@ -116,7 +116,7 @@
       '#tlg .tlg-keys .tlk{font-size:clamp(20px,3.2vh,28px);white-space:normal;line-height:1.15;min-height:clamp(56px,9vh,74px)}#tlg .tlg-keys.tlg-big .tlk{font-size:clamp(40px,6.4vh,48px);line-height:1.05}#tlg .tlg-keys.tlg-big.tlg-long{grid-template-columns:minmax(240px,440px)}#tlg .tlg-c{display:flex}#tlg .tlg-c>.tlk{flex:1}',
       '#tlg .tlg-build{display:flex;flex-direction:column;gap:8px;grid-template-columns:none}#tlg .tlg-brow{display:flex;align-items:center;gap:8px}#tlg .tlg-blab{min-width:84px;font-weight:800;font-size:18px;line-height:1.1;text-align:right}#tlg .tlg-blab small{display:block;font-size:13px;font-weight:700;opacity:.7}',
       '#tlg .tlg-pegs{display:grid;grid-template-columns:repeat(10,44px);gap:4px}#tlg .tlg-pegs .tlk{min-width:0;min-height:44px;padding:0;justify-content:center}#tlg .tlg-pegs .tlk[aria-pressed=true]{box-shadow:0 0 0 3px #1f8a4c}#tlg .tlg-bgo{display:flex;justify-content:center}#tlg .tlg-c-in{opacity:.55}#tlg .tlg-turn{display:inline-block;min-width:1.4em;border-radius:50%;background:#1f8a4c;color:#fff;font-size:.8em}',
-      '#tlg .tlg-line,#tlg .tlg-slide,#tlg .tlg-cents{display:flex;flex-direction:column;align-items:center;gap:10px;grid-template-columns:none}#tlg .tlg-lsvg{width:min(640px,88vw);height:auto}#tlg .tlg-lsvg.tall{width:auto;height:min(300px,36vh)}#tlg .tlg-lkeys{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#tlg .tlg-lkeys .tlk{flex:0 0 auto;width:auto;min-width:64px;min-height:48px;font-size:20px}',
+      '#tlg .tlg-line,#tlg .tlg-slide,#tlg .tlg-cents{display:flex;flex-direction:column;align-items:center;gap:10px;grid-template-columns:none}#tlg .tlg-lsvg{width:min(640px,88vw);height:auto;cursor:pointer;touch-action:none}#tlg .tlg-lsvg.tall{width:auto;height:min(300px,36vh)}#tlg .tlg-lkeys{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#tlg .tlg-lkeys .tlk{flex:0 0 auto;width:auto;min-width:64px;min-height:48px;font-size:20px}',
       '#tlg .tlg-arm{display:flex;align-items:flex-end;gap:4px;background:#f3ede0;border:3px solid #8a6a32;border-radius:12px;padding:6px}#tlg .tlg-col{width:62px;display:flex;flex-direction:column;align-items:center;gap:4px}#tlg .tlg-col small{font-size:10px;font-weight:700;line-height:1.1;text-align:center;min-height:26px;overflow-wrap:anywhere;hyphens:auto}#tlg .tlg-pls{display:none}#tlg .tlg-col i{display:block;width:48px;height:56px;border:2px dashed #c9b48a;border-radius:8px}',
       '#tlg .tlg-tile{display:flex;align-items:center;justify-content:center;width:48px;height:56px;border-radius:8px;background:#ffd36b;border:2px solid #8a5a12;font-size:34px;font-weight:800}#tlg .tlg-tile.z{background:#fff7dd;color:#8a5a12}#tlg .tlg-pt{font-size:44px;font-weight:900;align-self:flex-end;line-height:1}',
       '#tlg .tlg-tray{display:flex;align-items:center;gap:10px;min-height:56px;flex-wrap:wrap;justify-content:center;font-size:20px}#tlg .tlg-coins{display:flex;flex-wrap:wrap;max-width:420px}#tlg .tlg-ct{font-size:24px}#tlg .tlg-cents .tlk svg{margin-right:6px;vertical-align:middle}',
@@ -139,8 +139,8 @@
       '#tlg .tlg-hud{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;pointer-events:none}',
       '#tlg .tlg-steps{text-align:left;font-size:19px;line-height:1.45;margin:10px 0}#tlg .tlg-steps li{margin:4px 0}',
       '#tlg .tlg-ex{background:#fff7dd;border-radius:14px;padding:10px 14px;font-size:18px;margin-top:8px}',
-      '@media (max-width:600px){#tlg .tlg-keys{grid-template-columns:repeat(2,minmax(0,1fr))!important}#tlg .tlg-keys.tlg-long{grid-template-columns:minmax(0,1fr)!important}#tlg .tlg-pad{grid-template-columns:repeat(3,minmax(0,1fr));width:92vw;box-sizing:border-box}#tlg .tlg-brow{flex-direction:column;align-items:stretch;gap:2px}#tlg .tlg-blab{text-align:left}#tlg .tlg-pegs{grid-template-columns:repeat(5,minmax(0,1fr))}#tlg .tlg-col{width:40px}#tlg .tlg-tile,#tlg .tlg-col i{width:36px;height:46px;font-size:26px}#tlg .tlg-col small{font-size:14px;min-height:18px}#tlg .tlg-plf{display:none}#tlg .tlg-pls{display:inline}#tlg .tlg-arm{gap:2px;padding:4px}#tlg .tlg-pad .tlk{min-width:0;padding-left:4px;padding-right:4px}#tlg .tlg-hud{display:none}#tlg .tlg-top{padding:10px 56px 0}#tlg .tlg-card{min-width:0;width:92vw;padding:12px 14px}}',
-      '@media (min-width:760px) and (min-aspect-ratio:6/5){#tlg .tlg-pad{position:absolute;right:3vw;top:54%;transform:translateY(-50%);margin:0}#tlg .tlg-card{margin-right:min(30vw,380px)}}',   
+      '@media (max-width:600px){#tlg .tlg-keys{grid-template-columns:repeat(2,minmax(0,1fr))!important}#tlg .tlg-keys.tlg-long{grid-template-columns:minmax(0,1fr)!important}#tlg .tlg-pad{grid-template-columns:repeat(3,minmax(0,1fr));width:92vw;box-sizing:border-box}#tlg .tlg-brow{flex-direction:column;align-items:stretch;gap:2px}#tlg .tlg-blab{text-align:left}#tlg .tlg-pegs{grid-template-columns:repeat(5,minmax(0,1fr))}#tlg .tlg-col{width:40px}#tlg .tlg-tile,#tlg .tlg-col i{width:36px;height:46px;font-size:26px}#tlg .tlg-col small{font-size:14px;min-height:18px}#tlg .tlg-plf{display:none}#tlg .tlg-pls{display:inline}#tlg .tlg-arm{gap:2px;padding:4px}#tlg .tlg-pad .tlk{min-width:0;padding-left:4px;padding-right:4px}#tlg .tlg-hud{display:none}#tlg .tlg-lsvg.tall{height:min(260px,22vh)}#tlg .tlg-top{padding:10px 60px 0 68px}#tlg .tlg-top .tlk-pill{max-width:100%;white-space:normal;text-align:center;line-height:1.25}#tlg .tlg-sub:empty{min-height:0;margin:0}#tlg .tlg-help{margin-top:4px}#tlg .tlg-card{min-width:0;width:92vw;padding:10px 14px}}',
+      '@media (min-width:760px) and (min-aspect-ratio:6/5){#tlg .tlg-pad{position:absolute;right:3vw;top:54%;transform:translateY(-50%);margin:0}#tlg .tlg-card{margin-right:min(30vw,380px)}#tlg .tlg-card.tlg-mid{margin-right:0}}',   /* WORLD input: no pad takes the right side, so the card stays in the middle */   
       '@media (max-height:640px){#tlg .tlg-pad .tlk{min-height:46px;font-size:24px}#tlg .tlg-card{padding:10px 20px}}'
     ].join('\n'); document.head.appendChild(s);
   }
@@ -183,7 +183,27 @@
   /* MY KINGDOM (row G-META, src/GameKingdomUI.html): the one map of every game, opened from the core's map screen and from a round that mastered
      something; it shows only when the Kingdom page is loaded */
   function kingdomBtn(label) { return W.TLKINGDOM && W.TLKINGDOM.open ? K().quiet(label, 'data-tlg="kingdom"') : ''; }
-  function world(fn, a) { try { var gw = GAMES[S.id].world; if (gw && gw[fn]) gw[fn](a, S.api); } catch (e) { try { console.error('TLGAME world', fn, e); } catch (x) {} } }
+  function world(fn, a) { try { var gw = GAMES[S.id].world; if (gw && gw[fn]) return gw[fn](a, S.api); } catch (e) { try { console.error('TLGAME world', fn, e); } catch (x) {} } }
+  /* THE KEY GATE (B5: no answer lands before the targets are shown; G-E7, 2026-12-08). A game that registers liveGate: true keeps every answer
+     input of an item (the keys 1-9, Enter, Tab, its key buttons, a tap in the scene, api.answer) inert until the world calls api.live() (the
+     targets are on screen now) or api.live(ms) (they will be in ms; at most LIVE_MAX). The core's own fallback opens the gate LIVE_MS after the
+     item is drawn if the world says nothing, so the gate never stays shut. His clock starts when the gate opens. Games without liveGate: no gate. */
+  var LIVE_MS = 3000, LIVE_MAX = 8000;
+  function gateItem(R) {
+    clearTimeout(R.gateT); R.shut = false; var g = GAMES[S.id];
+    if (!g || !g.liveGate) return;
+    R.shut = true; R.gateT = setTimeout(function () { liveNow(R); }, LIVE_MS);
+  }
+  function liveNow(R) {
+    if (!S || S.round !== R || !R.shut) return;
+    clearTimeout(R.gateT); R.shut = false; R.t0 = now();
+    var p = document.querySelector('#tlg .tlg-pad'); if (p) { p.removeAttribute('inert'); p.removeAttribute('aria-disabled'); }
+  }
+  function liveCall(ms) {
+    var R = S && S.round; if (!R || !R.shut) return false; ms = Number(ms);
+    if (ms > 0) { clearTimeout(R.gateT); R.gateT = setTimeout(function () { liveNow(R); }, Math.min(LIVE_MAX, ms)); return true; }
+    liveNow(R); return true;
+  }
 
   function top(title, extra) {
     var k = K();
@@ -241,6 +261,7 @@
   function maxLen(lvId) { var l = lvOf(lvId); if (!l._max) l._max = l.items.reduce(function (m, d) { return Math.max(m, String(rightOf(lvId, d)).length); }, 1); return l._max; }
   function itemFrom(lvId, fromMiss) {
     var l = lvOf(lvId), pool = l.items;
+    var gR = GAMES[S.id]; if (S.round && S.round.mode === 'play' && gR && typeof gR.ramp === 'function') { try { var rp = gR.ramp(lvId, S.round.stones || 0, pool); if (rp && rp.length) pool = rp; } catch (e) {} }   /* optional ramp(level, stonesSoFar, items): the items for this point in the round, easy to hard (G-E1X) */
     if (S.round && S.round.mode === 'place' && l.op === '×') { var hard = pool.filter(function (d) { return d[0] > 1 && d[1] > 1; }); if (hard.length) pool = hard; }   /* placement: no 0 or 1 facts on a times bridge */
     var R0 = S.round, ms = fromMiss && l.miss ? l.miss.filter(function (m) { var k = JSON.stringify(m); return !(R0 && ((R0.fixed || {})[k] || ((R0.served || {})[k] || 0) >= 2)); }) : [];
     var d = ms.length ? pick(ms) : pick(pool); if (R0 && ms.length) { R0.served = R0.served || {}; var kk = JSON.stringify(d); R0.served[kk] = (R0.served[kk] || 0) + 1; }
@@ -276,7 +297,7 @@
     if (R.input === 'spot' || R.input === 'multi') { try { R.spot = (GAMES[S.id].spot(R.item) || []).map(String); } catch (e) { R.spot = []; } }
     if (R.input === 'blocks') { try { R.blocks = (GAMES[S.id].blocks(R.item) || []).map(String).slice(0, 18); } catch (e) { R.blocks = []; } }
     R.choices = null; if (R.input === 'choices' && typeof GAMES[S.id].choices === 'function') { try { R.choices = (GAMES[S.id].choices(R.item) || []).map(String).slice(0, 4); } catch (e) { R.choices = []; } if (R.choices.indexOf(String(R.item.a)) < 0) { R.choices = R.choices.slice(0, 3); R.choices.splice(rnd(R.choices.length + 1), 0, String(R.item.a)); } }   /* the right key is always on the ring */
-    S.screen = 'play'; drawPlay(); world('item', R.item);
+    gateItem(R); S.screen = 'play'; drawPlay(); world('item', R.item);
     try { requestAnimationFrame(function () { requestAnimationFrame(function () { if (S && S.round === R && !R.typed) R.t0 = now(); }); }); } catch (e) {}   /* his clock starts when the fact is really on screen (playtest #1252) */
   }
   function show(it) { var g = GAMES[S.id]; return g.show ? g.show(it) : { text: it.d.join(' ' + it.op + ' '), say: '' }; }
@@ -287,7 +308,9 @@
     var pace = '';
     if (R.mode !== 'place' && R.answers.length >= 5) {
       var oks = R.answers.filter(function (a) { return a.ok; }), acc = oks.length / R.answers.length;
-      if (acc >= 0.8) { var med = median(oks.map(function (a) { return a.ms; }).filter(function (x) { return x >= 400; })); pace = k.pill('rank', (med / 1000).toFixed(1) + ' seconds a ' + w('item') + ((lvOf(R.lv) || {}).best ? ' · your best ' + ((lvOf(R.lv).best) / 1000).toFixed(1) : '')); }
+      if (acc >= 0.8) { var med = median(oks.map(function (a) { return a.ms; }).filter(function (x) { return x >= 400; })), gp = null;
+        if (typeof g.pace === 'function') { try { gp = g.pace(med, (lvOf(R.lv) || {}).best || null, R); } catch (e) { gp = null; } }   /* a game may tell his pace in its own story (a clock to Shabbos, the tide), or '' to show none */
+        pace = typeof gp === 'string' ? (gp ? k.pill('rank', gp) : '') : k.pill('rank', (med / 1000).toFixed(1) + ' seconds a ' + w('item') + ((lvOf(R.lv) || {}).best ? ' · your best ' + ((lvOf(R.lv).best) / 1000).toFixed(1) : '')); }
     }
     var keys = '', pad, spotQ = '';
     if (R.multi) {   /* MULTI (G-E4): he taps every word that needs a fix (a tap again lets it go), then Check; the answer is the indices joined by ',' */
@@ -343,9 +366,11 @@
     var inSpan = '<span class="tlg-in' + (fix ? ' fix' : '') + '" id="tlg-in">' + esc(fix ? R.item.a : R.build || R.line || R.slide || R.coins ? '' : (R.typed || '')) + '</span>';
     var q = spotQ ? spotQ : sh.html != null ? String(sh.html).replace('{in}', inSpan) : esc(sh.pre != null ? sh.pre : sh.text + ' = ') + inSpan + esc(sh.post || '');   /* sh.html: the game's own (escaped) markup, {in} marks the answer's place */
     paint(top(title, prog + (R.streak >= 3 ? k.pill('now', R.streak + ' in a row') : '') + pace + (hook('hud', R) || '')) +
-      '<div class="tlg-card" id="tlg-card">' + (sh.tag ? '<div class="tlg-tag">' + esc(sh.tag) + '</div>' : '') + '<div class="tlg-q' + (sh.long ? ' long' : '') + '">' + q + '</div>' +
-      '<div class="tlg-sub" id="tlg-sub">' + (extra || '') + '</div>' + (extra ? '' : '<div class="tlg-help">' + k.quiet('How to do it', 'data-tlg="how"') + '</div>') + '</div>' +
+      '<div class="tlg-card' + (R.world ? ' tlg-mid' : '') + '" id="tlg-card">' + (sh.tag ? '<div class="tlg-tag">' + esc(sh.tag) + '</div>' : '') + '<div class="tlg-q' + (sh.long ? ' long' : '') + '">' + q + '</div>' +
+      '<div class="tlg-sub" id="tlg-sub">' + (extra || '') + '</div>' + (extra ? '' : '<div class="tlg-help">' + k.quiet('How to do it', 'data-tlg="how"', 'tlk-small') + '</div>') + '</div>' +
       pad);
+    var qq = document.querySelector('#tlg .tlg-q'); if (qq && !qq.classList.contains('long') && qq.scrollWidth > qq.clientWidth + 2) qq.classList.add('long');   /* a question that does not fit the card wraps, never runs off it */
+    if (R.shut) { var p0 = document.querySelector('#tlg .tlg-pad'); if (p0) { p0.setAttribute('inert', ''); p0.setAttribute('aria-disabled', 'true'); } }   /* the key gate: no key or Tab reaches the keys yet */
   }
   function padOf() { var g = GAMES[S && S.id] || {}; return g.pad || {}; }
   /* the same number: "0.75" and ".75", "-3" and "−3" (the server re-checks with the same rule, gcSame_) */
@@ -405,14 +430,35 @@
   function stepLabel(L, n) { var u = L.count ? String(Math.abs(n)) : dec(Math.abs(n) * Math.round(L.step * Math.pow(10, L.d)), L.d); return (n < 0 ? '− ' : '+ ') + u; }
   function lineSvg(L, show) {   /* fill: a tall gauge, the water up to the mark; step: a long line, the boat on its mark; marks labelled only as the game gives */
     var fill = L.kind === 'fill', W0 = fill ? 120 : 640, H0 = fill ? 300 : 120, pos = function (k) { return fill ? 280 - 260 * k / L.n : 20 + 600 * k / L.n; }, h = '';
-    var tick = L.n <= 200 ? 1 : L.n <= 1000 ? 10 : 100;
+    var tick = fill && L.n >= 50 && L.n % 10 === 0 ? 10 : L.n <= 200 ? 1 : L.n <= 1000 ? 10 : 100;   /* a gauge with a zoom: only the tenths on the tube (100 hairlines read as a grey stripe); the zoom shows the hundredths */
     for (var k = 0; k <= L.n; k += tick) { var mj = k % 10 === 0, p0 = pos(k); h += fill ? '<path d="M' + (mj ? 30 : 40) + ' ' + p0 + 'H62" stroke="#24405e" stroke-width="' + (mj ? 2.4 : 1) + '"/>' : '<path d="M' + p0 + ' ' + (mj ? 46 : 52) + 'V64" stroke="#24405e" stroke-width="' + (mj ? 2.4 : 1) + '"/>'; }
-    L.marks.forEach(function (m) { var p1 = pos(m.k); if (m.label) h += fill ? '<text x="70" y="' + (p1 + 6) + '" font-size="18" font-weight="700" fill="#24405e">' + esc(m.label) + '</text>' : '<text x="' + p1 + '" y="90" font-size="18" font-weight="700" text-anchor="middle" fill="#24405e">' + esc(m.label) + '</text>'; });
+    var lfs = L.marks.filter(function (m) { return m.label; }).length <= 5 ? 26 : 20;   /* a gauge with few numbers draws them big (13 px or more on a phone); a full row of tenths stays apart at 20 */
+    L.marks.forEach(function (m) { var p1 = pos(m.k); if (m.label) h += fill ? '<text x="68" y="' + (p1 + 8) + '" font-size="' + lfs + '" font-weight="700" fill="#24405e">' + esc(m.label) + '</text>' : '<text x="' + p1 + '" y="90" font-size="18" font-weight="700" text-anchor="middle" fill="#24405e">' + esc(m.label) + '</text>'; });
     var pk = pos(L.k), out = fill ? '<rect x="22" y="20" width="44" height="260" rx="10" fill="#e8f2fb" stroke="#24405e" stroke-width="2"/><rect x="24" y="' + pk + '" width="40" height="' + (280 - pk) + '" rx="8" fill="#3d8fd6" opacity=".85"/>' + h + '<path d="M14 ' + pk + 'H70" stroke="#0e5aa6" stroke-width="4" stroke-linecap="round"/>'
       : '<path d="M20 58H620" stroke="#24405e" stroke-width="3"/>' + h + '<circle cx="' + pk + '" cy="40" r="12" fill="#e0533d" stroke="#fff" stroke-width="3"/>';
-    if (show != null && !L.count) { var sk = Math.round((Number(show) - L.min) / L.step); if (sk >= 0 && sk <= L.n) out += fill ? '<path d="M8 ' + pos(sk) + 'H76" stroke="#1f8a4c" stroke-width="4" stroke-dasharray="6 4"/>' : '<circle cx="' + pos(sk) + '" cy="40" r="15" fill="none" stroke="#1f8a4c" stroke-width="4"/>'; }
+    var sk = show == null ? null : L.count ? Math.round(Number(show)) : Math.round((Number(show) - L.min) / L.step);   /* the right mark after a miss (a count gauge counts its steps) */
+    if (sk != null && sk >= 0 && sk <= L.n) { out += fill ? '<path d="M8 ' + pos(sk) + 'H76" stroke="#1f8a4c" stroke-width="4" stroke-dasharray="6 4"/>' : '<circle cx="' + pos(sk) + '" cy="40" r="15" fill="none" stroke="#1f8a4c" stroke-width="4"/>'; }
+    if (fill && L.n >= 50 && L.n % 10 === 0) {   /* a zoom on the tenth he is in: the hundredths spaced wide enough to count (gate 2 review: 2.6 px apart smeared together) */
+      var g = L.n / 10, zk0 = sk != null && sk >= 0 && sk <= L.n ? sk : L.k, t0 = Math.min(L.n - g, Math.floor(zk0 / g) * g), zp = function (k) { return 260 - 220 * (k - t0) / g; }, zv = function (k) { var q = { count: L.count, min: L.min, step: L.step, d: L.d, k: k }; return lineVal(q); };
+      out += '<path d="M108 ' + pos(t0 + g) + 'L150 40M108 ' + pos(t0) + 'L150 260" stroke="#7d93ab" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>';
+      out += '<rect x="150" y="40" width="44" height="220" rx="6" fill="#e8f2fb" stroke="#24405e" stroke-width="2"/>';
+      if (L.k > t0) { var zk = zp(Math.min(L.k, t0 + g)); out += '<rect x="152" y="' + zk + '" width="40" height="' + (260 - zk) + '" fill="#3d8fd6" opacity=".85"/>'; }
+      for (var zz = t0; zz <= t0 + g; zz++) { var zy = zp(zz), zm = zz === t0 || zz === t0 + g; out += '<path d="M' + (zm ? 150 : 166) + ' ' + zy + 'H194" stroke="#24405e" stroke-width="' + (zm ? 2.4 : 1.4) + '"/>'; }
+      out += '<text x="198" y="47" font-size="21" font-weight="700" fill="#24405e">' + esc(zv(t0 + g)) + '</text><text x="198" y="268" font-size="21" font-weight="700" fill="#24405e">' + esc(zv(t0)) + '</text>';
+      if (L.k >= t0 && L.k <= t0 + g) out += '<path d="M144 ' + zp(L.k) + 'H198" stroke="#0e5aa6" stroke-width="3.5" stroke-linecap="round"/>';
+      if (sk != null && sk >= t0 && sk <= t0 + g) out += '<path d="M140 ' + zp(sk) + 'H200" stroke="#1f8a4c" stroke-width="4" stroke-dasharray="6 4"/>';   /* the right mark in the zoom too: he counts the hundredths to it */
+      W0 = 252;
+    }
     return '<svg class="tlg-lsvg' + (fill ? ' tall' : '') + '" viewBox="0 0 ' + W0 + ' ' + H0 + '" role="img" aria-label="' + (fill ? 'A gauge' : 'A number line') + '">' + out + '</svg>';
   }
+  function linePtr(e, start) {   /* the mark goes where he touches: the tall gauge, its tenth zoom, or the long line */
+    var R = S && S.round; if (!R || !R.line || R.lock || S.screen !== 'play') return false;
+    var sv = start ? (e.target && e.target.closest && e.target.closest('#tlg .tlg-lsvg')) : document.querySelector('#tlg .tlg-lsvg'); if (!sv) return false;
+    var L = R.line, vb = sv.viewBox && sv.viewBox.baseVal, rc = sv.getBoundingClientRect(); if (!vb || !rc.width || !rc.height) return false;
+    var x = (e.clientX - rc.left) / rc.width * vb.width, y = (e.clientY - rc.top) / rc.height * vb.height, k;
+    if (L.kind === 'fill') { if (vb.width > 200 && x >= 140) { var g = L.n / 10, t0 = Math.min(L.n - g, Math.floor(L.k / g) * g); k = t0 + Math.round((260 - y) / 220 * g); } else k = Math.round((280 - y) / 260 * L.n); }
+    else k = Math.round((x - 20) / 600 * L.n);
+    k = Math.max(0, Math.min(L.n, k)); if (k !== L.k) lineIt(k - L.k); return true; }
   function lineIt(n) {
     var R = S.round; if (!R || R.lock || S.screen !== 'play' || !R.line) return;
     if (n === 'ok') { R.shown = R.typed; submit(); return; }
@@ -454,18 +500,20 @@
     R.typed = String(centsOf(C)); var el = document.querySelector('#tlg .tlg-tray'); if (el) el.outerHTML = coinTray(C); sfx('type'); world('cents', { cents: centsOf(C), item: R.item });
   }
   function orderIt(i) {
-    var R = S.round; if (!R || R.lock || S.screen !== 'play' || !R.order) return;
-    if (i === 'del') R.picked.pop(); else { i = Number(i); if (R.order[i] == null || R.picked.indexOf(i) >= 0) return; R.picked.push(i); }
+    var R = S.round; if (!R || R.lock || R.shut || S.screen !== 'play' || !R.order) return;
+    var undo = i === 'del', j0;
+    if (undo) { if (!R.picked.length) return; j0 = R.picked.pop(); } else { i = Number(i); if (R.order[i] == null || R.picked.indexOf(i) >= 0) return; R.picked.push(i); j0 = i; }
     R.typed = R.picked.map(function (j) { return R.order[j]; }).join(', '); R.shown = R.picked.map(function (j) { return R.order[j]; }).join(' → '); sfx('type');
+    world('pick', { i: j0, tile: R.order[j0], undo: undo, at: undo ? R.picked.length : R.picked.length - 1, picked: R.picked.slice(), n: R.order.length, item: R.item });   /* the scene plays that step on the model (Undo takes it back) */
     if (R.picked.length === R.order.length) return submit();
     drawPlay();
   }
   function land(i) {   /* WORLD: he landed on lit target i (a tap in the scene, a key, or Enter) */
-    var R = S && S.round; if (!R || R.lock || S.screen !== 'play' || !R.world || !R.world[i]) return;
+    var R = S && S.round; if (!R || R.lock || R.shut || S.screen !== 'play' || !R.world || !R.world[i]) return;
     R.typed = R.world[i].v; R.shown = R.world[i].name; submit();
   }
   function aim(i) {   /* WORLD: the keys 1-9 and Tab put the keyboard on lit target i; the scene shows where it is */
-    var R = S && S.round; if (!R || R.lock || !R.world || !R.world[i]) return; R.aim = i;
+    var R = S && S.round; if (!R || R.lock || R.shut || !R.world || !R.world[i]) return; R.aim = i;
     var b = document.querySelector('#tlg [data-tlg="wt"][data-wt="' + i + '"]'); if (b && document.activeElement !== b) b.focus();
     world('focus', { i: i, v: R.world[i].v, name: R.world[i].name, item: R.item });
   }
@@ -483,15 +531,16 @@
       R.streak++; if (R.mode !== 'place') R.stones++; R.fixed = R.fixed || {}; R.fixed[JSON.stringify(it.d)] = 1;
       if (card) card.classList.add('ok');
       sfx(R.streak && R.streak % 10 === 0 ? 'combo' : 'right');
-      world('answer', { ok: true, item: it, ms: ms, streak: R.streak, stones: R.stones, need: R.need, n: R.answers.length });
+      var hold = world('answer', { ok: true, item: it, ms: ms, streak: R.streak, stones: R.stones, need: R.need, n: R.answers.length });   /* a world may ask for its move to be seen first: up to 1.6 s */
       if (R.mode === 'play' && typeof GAMES[S.id].follow === 'function') { try { var fd = GAMES[S.id].follow(it); if (fd && rightOf(it.lv, fd) != null && JSON.stringify(fd) !== JSON.stringify(it.d) && lvOf(it.lv).items.some(function (x) { return JSON.stringify(x) === JSON.stringify(fd); })) R.follow = { lv: it.lv, d: fd, a: rightOf(it.lv, fd), op: it.op, follow: true }; } catch (e) {} }   /* optional follow(item): after a right answer, an item of the same level to come next */
-      R.timer = setTimeout(after, reduce() ? 120 : 260);
+      var ie = document.getElementById('tlg-in'); if (ie && !ie.textContent) { ie.textContent = it.a; ie.classList.add('fix'); }   /* a gauge, slide or coins answer: while the world plays its move he sees what he made, written ("47/100 = 0.47") */
+      R.timer = setTimeout(after, reduce() ? 120 : Math.max(260, Math.min(1600, Number(hold) || 0)));
     } else {
       R.streak = 0; if (card) card.classList.add('no'); sfx('wrong');
       R.recent = (R.recent || []).concat([R.answers.length]).filter(function (x) { return x > R.answers.length - 5; }); if (R.recent.length >= 2) { R.ease = 3; R.recent = []; }
       var n = R.answers.length; if (R.mode !== 'place') R.due.push({ at: n + 3, item: it }, { at: n + 8, item: it });   /* a miss comes back 3 and 8 answers later */
       world('answer', { ok: false, item: it, ms: ms, streak: 0, stones: R.stones, need: R.need, n: R.answers.length });
-      var g = GAMES[S.id], pic = ''; try { pic = g.why ? g.why(it) : ''; } catch (e) { pic = ''; }
+      var g = GAMES[S.id], pic = ''; try { pic = g.why ? g.why(it, R.typed) : '';   /* his own answer too, so the picture can name his mistake */ } catch (e) { pic = ''; }
       drawPlay('<div class="tlg-typed">' + esc(w('picked') || (R.build ? 'You built' : R.line ? 'You set' : R.slide ? 'Your load spells' : R.coins ? 'You laid out' : R.choices || R.spot || R.order || R.world ? 'You picked' : 'You typed')) + ' <s>' + esc(R.shown || R.typed) + '</s></div><div class="tlg-why">' + pic + '</div>', true);
       var ms0 = null; try { ms0 = g.missSay ? g.missSay(it) : null; } catch (e) { ms0 = null; }
       S.say = ms0 || show(it).say + ' is ' + it.a + '.';
@@ -511,7 +560,7 @@
     nextItem();
   }
   function endRound() {
-    var R = S.round; S.screen = 'saving'; R.lock = true; clearTimeout(R.timer);
+    var R = S.round; S.screen = 'saving'; R.lock = true; clearTimeout(R.timer); clearTimeout(R.gateT);
     var gw = GAMES[S.id].world, hold = 0, me = S;   /* finale: the world's own moment when the goal is reached (a door swings open), at most 2 s; the save runs meanwhile */
     if (!S.closeAfter && gw && typeof gw.finale === 'function' && R.stones >= R.need) { try { hold = Math.max(0, Math.min(2000, Number(gw.finale({ stones: R.stones, need: R.need, mode: R.mode, lv: R.lv }, S.api)) || 0)); } catch (e) { hold = 0; } }
     var t0 = Date.now(), after = function (fn) { var left = hold - (Date.now() - t0); if (left > 0) setTimeout(function () { if (S === me) fn(); }, left); else fn(); };
@@ -595,6 +644,7 @@
     if (S.screen === 'saving') { S.closeAfter = true; return; }   /* saving: the game closes itself when the save comes back */
     if (S && S.round && S.round.answers.length && (S.screen === 'play' || S.screen === 'how')) { S.closeAfter = true; return endRound(); }   /* never throw away answers he already gave */
     try { var gw = GAMES[S.id].world; if (gw && gw.destroy) gw.destroy(S.api); } catch (e) {}
+    if (S.round) clearTimeout(S.round.gateT);
     document.removeEventListener('keydown', onKey, true);
     var r = el(); if (r) r.remove(); document.body.classList.remove('tlg-on');
     gsMusicStop(400); GS.want = ''; var back = S && S.onClose; S = null; sfx('close');
@@ -604,6 +654,7 @@
     if (!S) return;
     if (e.key === 'Escape') { e.preventDefault(); return close(); }
     if (S.screen !== 'play') return;
+    if (S.round && S.round.shut) { if (!e.ctrlKey && !e.metaKey && !e.altKey) e.preventDefault(); return; }   /* the key gate: no key (1-9, Enter, Tab, letters) answers before the targets show */
     if (S.round && S.round.blocks) { if (e.key === 'Enter') { e.preventDefault(); block('ok'); } else if (e.key === 'Backspace') { e.preventDefault(); block('del'); } else if (e.key.length === 1 && /[A-Za-z'\u2019.,!?\-\u2014]/.test(e.key)) { e.preventDefault(); block(e.key); } return; }
     if (S.round && S.round.multi) { if (e.key === 'Enter') { e.preventDefault(); multiIt('ok'); } return; }
     if (S.round && S.round.spot) return;
@@ -626,9 +677,11 @@
     else if (e.key === 'Backspace') { e.preventDefault(); type('del'); }
     else if (e.key === 'Enter') { e.preventDefault(); type('ok'); }
   }
+  var GATED = { k: 1, c: 1, wt: 1, s: 1, b: 1, m: 1, bd: 1, o: 1, ln: 1, sl: 1, cn: 1 };
   function onClick(e) {
     var b = e.target.closest && e.target.closest('[data-tlg]'); if (!b || !S) return;
     var a = b.getAttribute('data-tlg');
+    if (S.round && S.round.shut && S.screen === 'play' && GATED[a]) return;   /* the key gate: the key buttons are inert until the targets show */
     if (a === 'k') return type(b.getAttribute('data-k'));
     if (a === 'c') return choose(Number(b.getAttribute('data-c')));
     if (a === 'wt') return land(Number(b.getAttribute('data-wt')));
@@ -666,10 +719,15 @@
       var r = document.createElement('div'); r.id = 'tlg'; r.setAttribute('role', 'dialog'); r.setAttribute('aria-label', GAMES[id].name);
       r.innerHTML = '<div class="tlg-world"></div><div class="tlg-ui"></div>'; document.body.appendChild(r); document.body.classList.add('tlg-on');
       r.addEventListener('click', onClick); document.addEventListener('keydown', onKey, true);
+      r.addEventListener('pointerdown', function (e) { if (linePtr(e, true)) { S.ldrag = true; e.preventDefault(); } });   /* tap or drag on the gauge or line sets his mark there */
+      r.addEventListener('pointermove', function (e) { if (S && S.ldrag) linePtr(e, false); });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) { r.addEventListener(ev, function () { if (S) S.ldrag = false; }); });
       r.addEventListener('focusin', function (e) { var b = e.target && e.target.closest && e.target.closest('[data-tlg="wt"]'); if (b && S && S.round && S.round.aim !== Number(b.getAttribute('data-wt'))) aim(Number(b.getAttribute('data-wt'))); });
       S = { id: id, from: opts.from || '', onClose: opts.onClose, opened: Date.now(), push: false, screen: 'load', view: null, preview: !!opts.preview,
         api: { flat: reduce(), reduce: reduce(), sfx: sfx, say: say, sound: gsSound, music: gsMusic, setFlat: function (f) { if (S) S.api.flat = !!f; },
-          answer: function (v) { var R = S && S.round; if (!R || !R.world) return false; for (var i = 0; i < R.world.length; i++) if (R.world[i].v === String(v)) { land(i); return true; } return false; } } };
+          answer: function (v) { var R = S && S.round; if (!R || !R.world || R.shut) return false; for (var i = 0; i < R.world.length; i++) if (R.world[i].v === String(v)) { land(i); return true; } return false; },
+          live: liveCall,   /* the key gate (liveGate: true): api.live() the targets are shown now; api.live(ms) they will be in ms */
+          px: function (n) { if (S) S.wpx = Number(n) > 0 ? Number(n) : 0; } } };   /* a world-input scene reports the size of its smallest live target (B4) */
       gsCtx(); gsPreload();   /* he just tapped to open the game: the audio may start now */
       world('mount', r.querySelector('.tlg-world'));
       paint(top(GAMES[id].name) + '<div class="tlg-panel"><h2>' + esc(GAMES[id].name) + '</h2><p>Getting your ' + w('trail') + ' ready…</p></div>');
@@ -684,6 +742,19 @@
     },
     close: function () { if (S) close(); },
     state: function () { return S; },
+    /* for the page checks (tests/lib/gamecheck.js) and test drivers, input: 'world' (docs/games/CORE-API.md):
+       isWorld() the item on screen (else the game) answers in the scene; targetPx() the smallest live target in px, from world.px(api) or the
+       last api.px(n), 0 when the world never said; pick(v) lands the lit target whose value is v as if he tapped it (a value that is not lit
+       lands a lit target that is not the answer, so a driver can miss on purpose), false while the key gate is shut; isLive() the gate is open */
+    isWorld: function () { if (!S) return false; var R = S.round; if (R && R.item && (S.screen === 'play' || S.screen === 'how')) return !!R.world; var g = GAMES[S.id]; return !!(g && g.input === 'world'); },
+    targetPx: function () { if (!S) return 0; var gw = GAMES[S.id].world, n = 0; if (gw && typeof gw.px === 'function') { try { n = Number(gw.px(S.api)) || 0; } catch (e) { n = 0; } } return n > 0 ? n : (S.wpx || 0); },
+    pick: function (v) {
+      var R = S && S.round; if (!R || !R.world || R.lock || R.shut || S.screen !== 'play') return false; v = String(v);
+      for (var i = 0; i < R.world.length; i++) if (R.world[i].v === v) { land(i); return true; }
+      for (var j = 0; j < R.world.length; j++) if (!same(R.world[j].v, R.item.a)) { land(j); return true; }
+      return false;
+    },
+    isLive: function () { var R = S && S.round; return !!(R && R.item && !R.shut && !R.lock && S.screen === 'play'); },
     rungLevel: rungLevel
   };
 
@@ -714,8 +785,8 @@
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-tlgdoor]'); if (!b) return; e.preventDefault(); W.TLGAME.open(b.getAttribute('data-tlgdoor'), { from: 'lesson', skill: b.getAttribute('data-skill') || '' }); });
   W.TLGAME.sounds = function () { return { want: GS.want, music: GS.musId, jingle: GS.jingle || '', played: GS.played.slice(), loading: Object.keys(GS.wait).concat(Object.keys(GS.buf)) }; };   /* for the checks (tests/lib/games.js) */
   W.TLGAME.gameFor = gameFor;   /* which game practises this lesson ('' for none) */
-  /* THE GAME IS THE PRACTICE (master prompt 1.4): a skill a game masters (its register({skills}), the same lesson ids as the server's
-     GC_GAMES masters) is kept strong inside the game (the core's item picker brings mastered levels back), so the Daily Mix and the Quick
+  /* THE GAME IS THE PRACTICE (master prompt 1.4): a skill a game masters or practises (its register({skills}), the same lesson ids as the
+     server's GC_GAMES masters keys plus its practices list) is kept strong inside the game (the core's item picker brings mastered levels back), so the Daily Mix and the Quick
      review no longer serve it as plain questions (Review.html, MasteryReview.html; ClassesBucket.js ycReviewDue_ on the server). */
   W.TLGAME.practises = function (id) { id = String(id || ''); return Object.keys(GAMES).some(function (k) { var s = GAMES[k].skills; return Array.isArray(s) && s.indexOf(id) >= 0; }); };
 })();
