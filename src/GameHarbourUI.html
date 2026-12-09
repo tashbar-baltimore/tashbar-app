@@ -255,6 +255,14 @@
       /* people at the market: a man at each stall and a boy buying fruit (the library's cast) */
       Promise.all([S.model('game-guide'), S.model('game-boy')]).then(function (ms) { if (!ms[0] || !ms[1] || !Z || !Z.stalls) return;
         Z.stalls.forEach(function (st2, q) { var man = ms[0].clone(), boy2 = ms[1].clone(); man.position.set(0.3, 0, -1.0); man.rotation.y = 0; boy2.position.set(-0.5, 0, 1.2); boy2.rotation.y = Math.PI + 0.3 * (q % 2 ? 1 : -1); boy2.scale.setScalar(0.85); st2.add(man); st2.add(boy2); }); }).catch(function () {});
+      /* a stone road bridge over the canal every 5 locks: the boat passes under the town's street (the scene changes as he climbs) */
+      for (i = 3; i < n - 1; i += 5) { var bz2 = -i * LOCK - LOCK / 4, by2 = lockY(i) + 0.9, br = new T.Group();
+        var deck = S.mesh(new T.BoxGeometry(WIDE + 6.4, 0.5, 2.4), 'granite', 3, 1); deck.position.set(0, 3.1, 0); br.add(deck);
+        var road = S.mesh(new T.BoxGeometry(WIDE + 6.4, 0.06, 1.8), 'stone', 4, 1); road.position.set(0, 3.38, 0); br.add(road);
+        [-1, 1].forEach(function (sd) { var pier = S.mesh(new T.BoxGeometry(1.4, 3.1, 2.4), 'granite', 0.6, 1.2); pier.position.set(sd * (WIDE / 2 + 0.7), 1.55, 0); br.add(pier);
+          var para = S.mesh(new T.BoxGeometry(WIDE + 6.4, 0.55, 0.25), 'granite', 3, 0.3); para.position.set(0, 3.65, sd * 1.08); br.add(para);
+          var ramp = S.mesh(new T.BoxGeometry(2.4, 3.1, 2.4), 'granite', 1, 1.2); ramp.position.set(sd * (WIDE / 2 + 3.4), 1.55, 0); br.add(ramp); });
+        br.position.set(0, by2, bz2); br.traverse(function (e) { if (e.isMesh) { e.castShadow = true; e.receiveShadow = true; } }); sc.add(br); }
       /* THE HILL: the lock stair climbs a green hillside; beyond each quay, terraced gardens behind low stone walls step up with the locks, and trees grow on them (one instanced mesh each for trunks and crowns, light for a Chromebook) */
       var tq = [], tn = 0, rr = function (k) { var x = Math.sin(k * 127.1 + 311.7) * 43758.5; return x - Math.floor(x); };
       for (i = 0; i < n; i++) { [-1, 1].forEach(function (sd) { var qy2 = lockY(i) + 0.85, z2 = -i * LOCK, x0 = WIDE / 2 + 1.4 + 9;
@@ -335,6 +343,7 @@
         town.visible = false; }).catch(function () {});
       Z.level = 0; Z.want = 0; Z.lock = 0; Z.boatZ = 0; Z.boatY = lockY(0) - DEPTH; Z.open = 0;
       S.onFrame(function (dt, t) {
+        if (S.sun && Z.need) { var dk = Math.min(1, Z.lock / Z.need); if (Z.dk == null || Math.abs(Z.dk - dk) > 0.002) { Z.dk = Z.dk == null ? dk : Z.dk + (dk - Z.dk) * Math.min(1, dt * 1.5); S.sun.color.setRGB(1, 1 - 0.2 * Z.dk, 1 - 0.42 * Z.dk); if (S.skyDome) S.skyDome.material.color.setRGB(1, 1 - 0.12 * Z.dk, 1 - 0.3 * Z.dk); } }   /* the afternoon turns golden as he climbs: Erev Shabbos, the sun going down */
         if (!Z) return; var k = Math.min(1, dt * (Z.reduce ? 60 : 3));
         Z.level += (Z.want - Z.level) * k;
         var wl = Z.water[Z.lock]; if (wl) { var h = Math.max(0.02, Z.level * DEPTH); wl.scale.y = h; wl.position.y = lockY(Z.lock) - DEPTH + h / 2; }
