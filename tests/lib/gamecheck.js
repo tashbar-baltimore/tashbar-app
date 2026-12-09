@@ -5,7 +5,7 @@
        no list of its own, e.g. Lashon Kodesh LK.*, the curriculum index in id order, plIdxList_), and the levels run in the ladder's order
        (a level never comes after a level on a later rung of the same ladder);
      - ANSWER KEY: every level has items, no item twice, and the server gives every item ONE right answer (a non-empty string), the same
-       one the page will be told; masters only names real rungs and real levels;
+       one the page will be told; masters only names real rungs and real levels; practices only names real rungs, never a masters key;
      - its target speed is a number of milliseconds for every grade 2-8.
    Games that were live before these checks and break one are listed in tests/gamecheck-baseline.json with what they break; that list may
    only shrink (never add a game or a break to it), and a listed game may not break anything new.
@@ -27,7 +27,7 @@ function server() {
       return m >= 0 ? { lad: 'IDX-' + seg, at: m } : null;
     }
     Object.keys(GC_GAMES).forEach(function (g) {
-      var G = GC_GAMES[g], o = { levels: [], masters: G.masters || {}, target: [] };
+      var G = GC_GAMES[g], o = { levels: [], masters: G.masters || {}, practices: G.practices === undefined ? [] : G.practices, target: [] };
       for (var gr = 2; gr <= 8; gr++) o.target.push(G.target ? G.target(gr) : null);
       (G.levels || []).forEach(function (l) {
         var items = [], keys = {}, dup = 0, noAns = 0;
@@ -62,6 +62,12 @@ function server() {
       if (skills.indexOf(sk) < 0) bad.push('KEY masters names ' + sk + ', which no level teaches');
       (G.masters[sk] || []).forEach(id => { if (lvIds.indexOf(id) < 0) bad.push('KEY masters ' + sk + ' names level ' + id + ', which does not exist'); });
     });
+    /* practices (BOTH skills, docs/games/CORE-API.md): a list of real skills its levels practise, never also a masters key (the lesson check decides those) */
+    if (!Array.isArray(G.practices)) bad.push('KEY practices must be a list of skill ids (got ' + JSON.stringify(G.practices) + ')');
+    else G.practices.forEach(sk => {
+      if (skills.indexOf(sk) < 0) bad.push('KEY practices names ' + sk + ', which no level teaches');
+      if (Object.prototype.hasOwnProperty.call(G.masters, sk)) bad.push('KEY practices names ' + sk + ', which is also a masters key (a skill is GAME or BOTH, not both)');
+    });
     if (G.target.some(t => !(t > 0))) bad.push('KEY target(grade) must give milliseconds for grades 2-8 (got ' + G.target.join(',') + ')');
     const known = base[g] || [], fresh = bad.filter(b => known.indexOf(b) < 0);
     fresh.forEach(b => fails.push('game checks: ' + g + ': ' + b));
@@ -69,7 +75,7 @@ function server() {
     if (gone.length) fails.push('game checks: ' + g + ' no longer breaks ' + gone.length + ' line(s) of tests/gamecheck-baseline.json: take them out (the list only shrinks): ' + gone.slice(0, 3).join(' | '));
   });
   Object.keys(base).forEach(g => { if (ids.indexOf(g) < 0) fails.push('game checks: tests/gamecheck-baseline.json lists ' + g + ', which is not a game: take it out'); });
-  oks.push('game checks (server): ' + ids.length + ' games (' + ids.join(', ') + '): every level a real rung in ladder order, every item one right answer, masters real' + (Object.keys(base).length ? ' (known breaks of live games held in tests/gamecheck-baseline.json)' : ''));
+  oks.push('game checks (server): ' + ids.length + ' games (' + ids.join(', ') + '): every level a real rung in ladder order, every item one right answer, masters and practices real' + (Object.keys(base).length ? ' (known breaks of live games held in tests/gamecheck-baseline.json)' : ''));
   return { fails, oks };
 }
 
@@ -124,7 +130,8 @@ async function page(pg) {
             if (!Q('#tlg canvas')) bad('B6 the world draws nothing (no canvas) on level ' + lv);
             let n = 0, f0 = 0, t0 = performance.now(); const tick = () => { f0++; if (TLGAME.state() && TLGAME.state().round) requestAnimationFrame(tick); }; requestAnimationFrame(tick);
             while (TLGAME.state() && TLGAME.state().round && n < 6) {
-              const S = TLGAME.state(), Rr = S.round; m.items++;
+              if (TLGAME.isLive) await waitFor(() => !TLGAME.state() || !TLGAME.state().round || TLGAME.isLive(), 9000);   /* a game with the key gate (liveGate) takes answers once its targets show */
+              const S = TLGAME.state(), Rr = S.round; if (!Rr) break; m.items++;
               if ((S.say || '').trim()) m.say++;
               /* B4: the target's size */
               const q = Q('#tlg .tlg-q'), tiles = [...document.querySelectorAll('#tlg .tlg-keys [data-tlg="c"]')];

@@ -499,6 +499,43 @@ var GT_BUILD = (function () {
     ],
     AT: AT,
     answer: function (lv, d) { var k = key(lv, d); return k == null || !d || d[k] == null ? null : String(d[k]); },
+    /* THE GAME DUEL (row G-E8, docs/games/designs/G-E8.md): the question in plain words and the item's own other keys as the wrong answers
+       (each was checked not to fit when the item was made); the Arena adds the right key from answer(), drops a wrong one equal to it and
+       shuffles. CH says which fields of each lock kind are its keys. A flash lock (the word shows for a moment) is not a duel question. */
+    duel: function (lv, d) {
+      var op = OP[lv], x = d || [];
+      if (op === 'mix') { op = x[0]; x = x.slice(1); }
+      var CH = { end: [2, 4], endw: [2, 4], spell: [1, 3], name: [1, 3], odd: [1, 4], tile: [3, 5], part: [2, 4], pmean: [1, 3], lit: [0, 2], say: [1, 3],
+        twin: [2, 5], pair: [1, 3], root: [2, 5], rootw: [1, 4], pairf: [1, 3], fkind: [1, 3], fmean: [1, 3] }, r = CH[op], k = AT[op];
+      /* what a saying or a comparison MEANS (N2, F2) stays out of duels for now (review 2026-12-08): the right meaning is the single longest
+         choice in about half to nine in ten of their items, so a boy could win by length (issue 1354). They join when their wrong meanings
+         match the right one's length (tests/lib/gameduel.js lets them in by itself once they pass). */
+      if (op === 'say' || op === 'fmean') return null;
+      if (!r || k == null) return null;
+      var o = x.slice(r[0], r[1] + 1).filter(function (w, i) { return r[0] + i !== k; });
+      var blank = function (t) { return String(t).replace('_', '___'); }, plain = function (t) { return String(t).replace(/\*/g, ''); };
+      var star = function (t) { var m = /\*([^*]+)\*/.exec(t); return m ? m[1] : ''; };
+      var q = {
+        end: function () { return 'Which ending fits? ' + blank(x[0]); },
+        endw: function () { return x[0] + ' = ' + x[1] + ' + ___'; },
+        spell: function () { return 'Which spelling fits? ' + blank(x[4]); },
+        name: function () { return x[0] + ': they are all ___'; },
+        odd: function () { return 'Which one does not belong?'; },
+        tile: function () { return blank(x[1]) + ' (' + x[2] + ')'; },
+        part: function () { return 'Make a word that means \u201c' + x[0] + '\u201d: ' + (x[5] === 'suf' ? x[1] + ' + ___' : '___ + ' + x[1]); },
+        pmean: function () { return 'What does \u201c' + x[0] + '\u201d mean?'; },
+        lit: function () { return 'Which one is a saying?'; },
+        say: function () { return plain(x[0]) + ' What does \u201c' + star(x[0]) + '\u201d really mean?'; },
+        twin: function () { return 'Which word means ' + (x[1] === 'same' ? 'the same as' : 'the opposite of') + ' \u201c' + x[0] + '\u201d?'; },
+        pair: function () { return x[0] === 'same' ? 'Which pair mean the same?' : 'Which pair are opposites?'; },
+        root: function () { return 'In \u201c' + x[0] + '\u201d, what does the root \u201c' + x[1] + '\u201d mean?'; },
+        rootw: function () { return 'Which word has a root that means \u201c' + x[0] + '\u201d?'; },
+        pairf: function () { return x[0] + ' What two things are compared?'; },
+        fkind: function () { return 'Which one is a ' + x[0] + '?'; },
+        fmean: function () { return x[0] + ' What does it tell you?'; }
+      }[op]();
+      return { q: q, o: o };
+    },
     target: function (grade) { return grade != null && grade <= 3 ? 6000 : grade != null && grade <= 5 ? 5000 : 4500; },
     masters: { 'READ.PHON.L02.04': ['L1'], 'READ.VOC.L02.01': ['W1', 'W2'], 'READ.PHON.L03.03': ['L2'], 'READ.VOC.L03.01': ['P1'], 'READ.PHON.L04.01': ['P1', 'P2', 'P3'],
       'READ.VOC.L04.03': ['N1', 'N2'], 'READ.VOC.L05.01': ['S1', 'S2', 'S3'], 'READ.VOC.L06.01': ['R1', 'R2', 'R3'], 'READ.VOC.L06.02': ['F1', 'F2'] }
