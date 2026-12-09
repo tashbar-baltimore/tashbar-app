@@ -2,6 +2,9 @@
 
 HoS 2026-12-09: "Leave the How-to boxes on the side for now as we are anyways redoing the format of the lessons. Push in the rest into GitHub. Don't burn all my credits."
 
+## STOPPED (HoS 2026-12-09)
+The HoS: "I don't care so much about these lessons. We're making new lesson plans anyway." This job is stopped: no more Drive blocks are installed (not the Kodesh or Taryag ones either). The list below stays only as a record, in case a block is ever wanted for the new format.
+
 ## Decisions
 - Left out: the 1cc@ QA How-to box fixes (FIX55-72, B/C/D/E fixes) and the esti2@ lane A "08-HOW-TO-DO-IT-FIX" boxes (HoS: lessons are being reformatted).
 - New lessons keep their own How-to block (TL_..DO): every question needs one, and it is part of the new lesson.
