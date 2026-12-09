@@ -366,6 +366,7 @@
       '<div class="tlg-card' + (R.world ? ' tlg-mid' : '') + '" id="tlg-card">' + (sh.tag ? '<div class="tlg-tag">' + esc(sh.tag) + '</div>' : '') + '<div class="tlg-q' + (sh.long ? ' long' : '') + '">' + q + '</div>' +
       '<div class="tlg-sub" id="tlg-sub">' + (extra || '') + '</div>' + (extra ? '' : '<div class="tlg-help">' + k.quiet('How to do it', 'data-tlg="how"') + '</div>') + '</div>' +
       pad);
+    var qq = document.querySelector('#tlg .tlg-q'); if (qq && !qq.classList.contains('long') && qq.scrollWidth > qq.clientWidth + 2) qq.classList.add('long');   /* a question that does not fit the card wraps, never runs off it */
     if (R.shut) { var p0 = document.querySelector('#tlg .tlg-pad'); if (p0) { p0.setAttribute('inert', ''); p0.setAttribute('aria-disabled', 'true'); } }   /* the key gate: no key or Tab reaches the keys yet */
   }
   function padOf() { var g = GAMES[S && S.id] || {}; return g.pad || {}; }

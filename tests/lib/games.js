@@ -597,6 +597,7 @@ async function page(pg) {
               const kind = R6.input, a = String(R6.item.a); seen[kind] = 1;
               if (kind === 'fill' || kind === 'step') {
                 const L = R6.line; if (!L || !Q('#tlg .tlg-lsvg') || document.querySelectorAll('#tlg .tlg-line [data-tlg="ln"]').length !== 5) { bad(kind + ': the line, four step keys and Check'); break; }
+                { const q0 = Q('#tlg .tlg-q'); if (q0 && q0.scrollWidth > q0.clientWidth + 2) bad(kind + ': the question runs off its card (' + q0.scrollWidth + ' > ' + q0.clientWidth + ')'); }
                 if (kind === 'fill' && !missed.tap) { missed.tap = 1;   /* a tap on the gauge sets the mark there; a tap on the zoom sets hundredths */
                   const tapAt = (vx, vy) => { const sv = Q('#tlg .tlg-lsvg'), rc = sv.getBoundingClientRect(), vb = sv.viewBox.baseVal; sv.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: rc.left + vx / vb.width * rc.width, clientY: rc.top + vy / vb.height * rc.height })); Q('#tlg').dispatchEvent(new PointerEvent('pointerup', { bubbles: true })); };
                   tapAt(44, 150); if (TLGAME.state().round.typed !== '0.5') bad('fill: a tap halfway up the gauge sets 0.5 (got ' + TLGAME.state().round.typed + ')');
