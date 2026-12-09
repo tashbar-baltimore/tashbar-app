@@ -206,7 +206,7 @@
           var wh = DEPTH + 0.9 + (y0 - SEA) + 0.2, wall = S.box(1.4, wh, LOCK, 'granite', 2); wall.position.set(sd * (WIDE / 2 + 0.7), lockY(i) + 0.9 - wh / 2, z0); sc.add(wall);
           var cap = S.mesh(new T.BoxGeometry(1.6, 0.18, LOCK), 'granite', 1, LOCK / 1.6);   /* the top face's repeat follows its own length, so the stones stay square */ cap.position.set(sd * (WIDE / 2 + 0.7), lockY(i) + 0.99, z0); sc.add(cap);
           [-LOCK / 4, LOCK / 4].forEach(function (dz) { Z.lamps.push([sd, i, z0, dz]); });   /* a lantern two to a wall: the library model (placed below) */
-          var quay = S.mesh(new T.BoxGeometry(9, wh, LOCK), 'stone', 9 / 2.4, LOCK / 2.4); quay.position.set(sd * (WIDE / 2 + 1.4 + 4.5), lockY(i) + 0.85 - wh / 2, z0); sc.add(quay);
+          var quay = S.mesh(new T.BoxGeometry(9, wh, LOCK), 'stone', 9 / 1.1, LOCK / 1.1); quay.position.set(sd * (WIDE / 2 + 1.4 + 4.5), lockY(i) + 0.85 - wh / 2, z0); sc.add(quay);
           if (i % 2 === 0) { var qh = { x: sd * (WIDE / 2 + 7.5), y: lockY(i) + 0.9, z: z0 - 1, sd: sd, g: new T.Group() }; (Z.quayHouses = Z.quayHouses || []).push(qh); sc.add(qh.g); var hx = qh.x, house = S.box(4.2, 3.6, 5, i % 4 ? 'plaster' : 'brick', 1.5); house.position.set(hx, lockY(i) + 0.9 + 1.8, z0 - 1); qh.g.add(house);
             var roof = gable(S, 4.9, 1.8, 5.6, 'roof'); roof.position.set(hx, lockY(i) + 0.9 + 3.6, z0 - 1); qh.g.add(roof);
             [-1.2, 1.2].forEach(function (wz) { var win = new T.Mesh(new T.PlaneGeometry(0.8, 1.0), Z.pane || (Z.pane = new T.MeshStandardMaterial({ color: 0x3a4f66, emissive: 0xffb860, emissiveIntensity: 0.35, roughness: 0.3 }))); win.position.set(hx - sd * 2.11, lockY(i) + 0.9 + 2.5, z0 - 1 + wz); win.rotation.y = -sd * Math.PI / 2; qh.g.add(win); });   /* two lit windows facing the lock */
@@ -380,7 +380,8 @@
       line: function (o) { var a = Z && Z.api, now = Date.now(); if (a && a.sound && !(Z.slosh > now - 500)) { Z.slosh = now; a.sound('game-sfx-water', { vol: 0.35, rate: 0.9 + 0.3 * ((o && o.n) ? o.k / o.n : 0.5) }); }   /* a quiet slosh as he fills, higher as the water rises, at most twice a second */
         if (on === 'sketch') return; if (Z && o && o.n) { var v = Math.max(0.04, o.k / o.n); Z.base = v; if (Z.busy) Z.pend = v; else Z.want = v; } },
       answer: function (r, api) { var a = api && api.sound ? api : Z && Z.api;
-        if (r && r.ok && a && a.sound) { a.sound('game-sfx-rise', { vol: 0.6 }); setTimeout(function () { if (Z) a.sound('game-sfx-gate', { vol: 0.7 }); }, Z && Z.reduce ? 30 : 600); }   /* the water rises, then the gates swing */
+        if (r && r.ok && a && a.sound) { var sk3 = r.streak || 0; a.sound('game-sfx-rise', { vol: 0.6, rate: 1 + 0.03 * Math.min(10, sk3) }); setTimeout(function () { if (Z) a.sound('game-sfx-gate', { vol: 0.7 }); }, Z && Z.reduce ? 30 : 600);
+          setTimeout(function () { if (!Z) return; if (r.stones && r.stones % 5 === 0) a.sound('game-sfx-horn', { vol: 0.6 }); else if (sk3 >= 3) a.sound('game-sfx-sparkle', { vol: 0.45, rate: 1 + 0.04 * Math.min(10, sk3 - 3) }); }, Z && Z.reduce ? 60 : 900); }   /* the water rises (a little higher in pitch on a streak), the gates swing, then the boat's horn every 5 locks, or a sparkle on a run of 3 or more */
         if (on === 'sketch') return sketch.answer(r, api); next(r); return r && r.ok && !(Z && Z.reduce) ? 1000 : undefined; },   /* ask the core (#1391) to hold the next item while the lock fills and the boat glides */
       roundEnd: function (s) { if (on === 'sketch') return sketch.roundEnd(s); },
       destroy: function () { if (on === 'sketch') sketch.destroy(); if (Z && Z.S) Z.S.destroy(); Z = null; on = null; }
