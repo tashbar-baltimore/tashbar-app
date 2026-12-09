@@ -5,7 +5,8 @@
    Run: LV=S1 node tools/screens/case-files.js              (1366x768; LV = any level id, default M1)
         W=390 H=844 LV=S1 node tools/screens/case-files.js (phone)
         FLAT=1 LV=S1 node tools/screens/case-files.js      (reduce motion: the flat street)
-        AT=0,6,12,18 sets the answers after which a picture is taken. */
+        AT=0,6,12,18 sets the answers after which a picture is taken.
+        FPS=1 also counts frames a second for 6 s with the CPU slowed 4 times (as the kit check, B7). */
 const path = require('path'), fs = require('fs'), ROOT = path.join(__dirname, '..', '..'), vm = require('vm');
 const OUT = process.env.OUT || path.join(require('os').tmpdir(), 'case-files-shots'); fs.mkdirSync(OUT, { recursive: true });
 const src = fs.readFileSync(ROOT + '/tests/run.js', 'utf8');
@@ -48,6 +49,9 @@ view.levels.forEach(l => { l.state = 'open'; }); view.placed = true; view.previe
     if (R.input === 'order') { String(R.item.d[2]).split('|').forEach(x => tap('[data-tlg="o"][data-o="' + R.order.indexOf(x) + '"]')); return true; }
     if (R.input === 'choices') return tap('[data-tlg="c"][data-c="' + R.choices.indexOf(a) + '"]');
     return false; });
+  if (process.env.FPS) { const cdp = await ctx.newCDPSession(pg); await pg.waitForTimeout(3000); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+    const f = await pg.evaluate(() => new Promise(done => { let n = 0; const t0 = performance.now(); (function tick() { n++; if (performance.now() - t0 < 6000) requestAnimationFrame(tick); else done(+(n * 1000 / (performance.now() - t0)).toFixed(1)); })(); }));
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 }); console.log('frames a second (CPU slowed 4x): ' + f); }
   let n = 0;
   for (const k of AT) { while (n < k) { if (!(await answer())) break; n++; await pg.waitForTimeout(250); } await pg.waitForTimeout(1600); await shot(String(n).padStart(2, '0')); }
   console.log(JSON.stringify({ pictures: OUT, level: LV, answered: n, pageErrors: errs }));
