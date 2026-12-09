@@ -31,6 +31,20 @@ module.exports = async (browser) => {
       /* Code Breaker: type the right number */
       const n = await pg.evaluate(() => KGEM.state.q); await pg.fill('#ans', String(n)); await pg.click('#f .btn');
       if (!/Yes!/.test(await pg.textContent('#fb'))) say('a right answer in Code Breaker is not marked right');
+      /* LEVELS (M. Heinemann 2026-12-09): she starts at Level 1 (1 to 9); 20 right answers move her up; any level can be tapped; her level stays */
+      { const lv0 = await pg.evaluate(() => [KGEM.level.lv, KGEM.state.q]); if (lv0[0] !== 1 || !(lv0[1] >= 1 && lv0[1] <= 9)) say('she should start at Level 1 with a number from 1 to 9 (got ' + lv0 + ')');
+        if (!/Level 1 · 1 to 9/.test(await pg.textContent('#lvName')) || !/1 of 20 right/.test(await pg.textContent('#lvLeft'))) say('the level box should say "Level 1 · 1 to 9" and how many right of 20');
+        await pg.evaluate(() => KGEM.next()); let tries = 0;   /* the Code Breaker answer above was her first right one */
+        while ((await pg.evaluate(() => KGEM.level.lv)) === 1 && tries++ < 25) { const q = await pg.evaluate(() => KGEM.state.q); if (!(q >= 1 && q <= 9)) say('Level 1 asked ' + q);
+          await pg.fill('#ans', String(q)); await pg.click('#f .btn'); if ((await pg.evaluate(() => KGEM.level.lv)) === 1) await pg.click('#nx'); }
+        if (tries !== 19) say('Level 2 should come after 20 right answers (came after ' + (tries + 1) + ')');
+        if (!/Level 2!/.test(await pg.textContent('#fb')) || (await pg.evaluate(() => KGEM.level.lv)) !== 2) say('20 right answers should bring "Level 2!"');
+        await fits('Level up'); await pg.screenshot({ path: path.join(shots, 'keser-gematria-' + tag + '-0-levelup.png') });
+        await pg.click('#nx');
+        await pg.click('#lvPick [data-lv="5"]'); const big = []; for (let i = 0; i < 8; i++) { big.push(await pg.evaluate(() => KGEM.state.q)); await pg.evaluate(() => KGEM.next()); }
+        if (!big.every(x => x >= 100 && x <= 499)) say('Level 5 should ask 100 to 499 (got ' + big.join(',') + ')');
+        await pg.reload(); await pg.waitForFunction(() => window.KGEM); if ((await pg.evaluate(() => KGEM.level.lv)) !== 5) say('her level is not kept when she comes back');
+        await pg.click('#lvPick [data-lv="2"]'); }
       /* Number Builder: tap the right letters */
       await pg.click('#t-build'); const w2 = await pg.evaluate(() => KGEM.toHeb(KGEM.state.q));
       for (const c of w2) await pg.click('#pad .key >> text=' + c);
