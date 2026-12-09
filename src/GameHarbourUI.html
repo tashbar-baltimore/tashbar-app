@@ -196,6 +196,18 @@
 
     function gable(S, w, h, d, id) { var T = S.THREE, sh = new T.Shape(); sh.moveTo(-w / 2, 0); sh.lineTo(w / 2, 0); sh.lineTo(0, h); sh.closePath();   /* a pitched roof, its ridge front to back */
       var g = new T.ExtrudeGeometry(sh, { depth: d, bevelEnabled: false }); g.translate(0, 0, -d / 2); return S.mesh(g, id, 0.5, 0.5); }
+    /* BAKE: every still, textured mesh hung straight on the scene is merged with the others that share its painting and colour into one mesh
+       (its texture repeat baked into its UVs). Hundreds of draws and materials become a few dozen; moving things (water, gates, boat) stay apart. */
+    function bake(S, keep) { var T = S.THREE, sc = S.scene, groups = {}, gone = [];
+      sc.children.forEach(function (o) { if (!o.isMesh || o.isInstancedMesh || keep.indexOf(o) >= 0 || !o.visible) return; var m = o.material; if (!m || Array.isArray(m) || !m.map || m.transparent || !o.geometry.attributes.uv) return;
+        var k = m.map.source.uuid + '|' + m.color.getHexString() + '|' + m.roughness + '|' + m.metalness + '|' + o.castShadow; (groups[k] = groups[k] || []).push(o); });
+      Object.keys(groups).forEach(function (k) { var list = groups[k]; if (list.length < 2) return; var P = [], N = [], U = [];
+        list.forEach(function (o) { o.updateMatrixWorld(true); var g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone(); g.applyMatrix4(o.matrixWorld); var rp = o.material.map.repeat, pa = g.attributes.position.array, na = g.attributes.normal.array, ua = g.attributes.uv.array, i;
+          for (i = 0; i < pa.length; i++) { P.push(pa[i]); N.push(na[i]); } for (i = 0; i < ua.length; i += 2) { U.push(ua[i] * rp.x, ua[i + 1] * rp.y); } g.dispose(); gone.push(o); });
+        var G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(P, 3)); G.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); G.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); G.computeBoundingSphere();
+        var M = list[0].material.clone(); M.map = list[0].material.map.clone(); M.map.repeat.set(1, 1); M.map.needsUpdate = true;
+        var one = new T.Mesh(G, M); one.castShadow = list[0].castShadow; one.receiveShadow = true; sc.add(one); });
+      gone.forEach(function (o) { sc.remove(o); o.geometry.dispose(); }); }
     function build(S) {
       var T = S.THREE, sc = S.scene, i, n = Math.max(8, Math.min(24, (Z.need || 20) + 3));
       var sea = S.ground('water', 500, 14); sea.position.y = SEA; sea.material.roughness = 0.28; sea.material.metalness = 0.15;   /* the sun glints on the sea */
@@ -228,7 +240,7 @@
       var ironQ = new T.MeshStandardMaterial({ color: 0x23262b, roughness: 0.5, metalness: 0.5 }), rope = new T.MeshStandardMaterial({ color: 0xc8b48a, roughness: 0.9 });
       Z.bolG = new T.LatheGeometry([[0, 0], [0.24, 0], [0.24, 0.05], [0.17, 0.09], [0.13, 0.3], [0.15, 0.4], [0.24, 0.46], [0.25, 0.52], [0.2, 0.56], [0, 0.58]].map(function (p2) { return new T.Vector2(p2[0], p2[1]); }), 20);   /* a cast-iron mooring post: a waist for the rope and a flared head */
       for (i = 0; i < n; i++) { var qy = lockY(i) + 0.85, qz = -i * LOCK;
-        [-1, 1].forEach(function (sd) { [-3, 3].forEach(function (bz) { var bo = new T.Mesh(Z.bolG, ironQ); bo.position.set(sd * (WIDE / 2 + 1.75), qy, qz + bz); bo.castShadow = true; sc.add(bo); }); });
+        [-1, 1].forEach(function (sd) { [-3, 3].forEach(function (bz) { var bo = new T.Mesh(Z.bolG, ironQ); bo.position.set(sd * (WIDE / 2 + 1.75), qy, qz + bz); bo.castShadow = true; sc.add(bo); (Z.bols = Z.bols || []).push(bo); }); });
         if (i % 2 === 1) { var sd2 = i % 4 === 1 ? 1 : -1, cx = sd2 * (WIDE / 2 + 3.6);
           [[0, 0, 0], [0.75, 0, 0.1], [0.35, 0.7, 0.05]].forEach(function (c3) { var cr3 = S.box(0.7, 0.7, 0.7, 'wood', 0.8); cr3.position.set(cx + c3[0] * sd2, qy + 0.35 + c3[1], qz + 2 + c3[2]); cr3.rotation.y = c3[0] * 0.3; sc.add(cr3); });
           var coil = new T.Mesh(new T.TorusGeometry(0.32, 0.09, 8, 20), rope); coil.rotation.x = Math.PI / 2; coil.position.set(cx - sd2 * 0.2, qy + 0.09, qz - 1.2); coil.castShadow = true; sc.add(coil);
@@ -277,6 +289,15 @@
       var trunks = new T.InstancedMesh(trunkG, new T.MeshStandardMaterial({ color: 0x5a4030, roughness: 0.9 }), tq.length), crowns = new T.InstancedMesh(crownG, new T.MeshStandardMaterial({ color: 0x4f7a34, roughness: 0.85, flatShading: true }), tq.length), mt = new T.Matrix4(), cc = new T.Color();
       tq.forEach(function (t, q) { mt.makeScale(t[3], t[3] * (0.9 + rr(q) * 0.3), t[3]); mt.setPosition(t[0], t[1], t[2]); trunks.setMatrixAt(q, mt); crowns.setMatrixAt(q, mt); crowns.setColorAt(q, cc.setHSL(0.26 + rr(q + 5) * 0.06, 0.42, 0.28 + rr(q + 9) * 0.1)); });
       crowns.castShadow = true; trunks.castShadow = true; sc.add(trunks); sc.add(crowns);
+      /* the library's models where they load (game-pine-2 on the hill, game-bollard-2 on the quays), each drawn once for all its places (one instanced mesh per part, light for a Chromebook); the shapes above stay as the fallback */
+      var inst = function (m, places) { m.updateMatrixWorld(true); var g = new T.Group(), parts = []; m.traverse(function (e) { if (e.isMesh) parts.push(e); });
+        parts.forEach(function (e) { var im = new T.InstancedMesh(e.geometry, e.material, places.length), mm = new T.Matrix4(); places.forEach(function (pl, q) { mm.multiplyMatrices(pl, e.matrixWorld); im.setMatrixAt(q, mm); }); im.castShadow = true; im.receiveShadow = true; g.add(im); }); return g; };
+      S.model('game-pine-2').then(function (m) { if (!m || !Z || !Z.S) return; var bb = new T.Box3().setFromObject(m), hgt = (bb.max.y - bb.min.y) || 1;
+        sc.add(inst(m, tq.map(function (t, q) { var k = 4.2 * t[3] / hgt; return new T.Matrix4().compose(new T.Vector3(t[0], t[1] - bb.min.y * k, t[2]), new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 1, 0), rr(q + 3) * 6.28), new T.Vector3(k, k * (0.85 + rr(q) * 0.35), k)); })));
+        trunks.visible = false; crowns.visible = false; }).catch(function () {});
+      S.model('game-bollard-2').then(function (m) { if (!m || !Z || !Z.bols) return; var bb = new T.Box3().setFromObject(m), k = 0.58 / ((bb.max.y - bb.min.y) || 1);
+        sc.add(inst(m, Z.bols.map(function (b) { return new T.Matrix4().compose(b.position.clone(), new T.Quaternion(), new T.Vector3(k, k, k)); })));
+        Z.bols.forEach(function (b) { b.visible = false; }); }).catch(function () {});
       /* the hill goes on behind the town, so the shul stands against green slopes and the sky */
       (function () { var ty1 = lockY(n - 1) + 0.9, tz1 = -(n - 1) * LOCK - LOCK / 2 - 7; [[0, -22, 120, 30, 3], [0, -50, 160, 30, 8]].forEach(function (b) { var hb2 = S.mesh(new T.BoxGeometry(b[2], b[4] + 4, b[3]), 'meadow', b[2] / 8, b[3] / 8); hb2.position.set(b[0], ty1 + b[4] / 2 - 2, tz1 + b[1]); sc.add(hb2); }); })();
       /* the town at the top of the stair, where the crates go: a terrace of houses round the shul (tall arched windows, a wide door, a stone stair) */
@@ -341,6 +362,7 @@
         for (var sp = 0; sp < 6; sp++) { var step = S.mesh(new T.BoxGeometry(5, 0.5, 0.6), 'granite', 1.2, 0.2); step.position.set(0, A.y + 0.25 + sp * 0.5, A.z + 6.3 - sp * 0.6); sc.add(step); }   /* a wide stone stair up to the town */
         [-1, 1].forEach(function (sd) { for (var h = 0; h < 3; h++) put(ms[1].clone(), sd * (9 + h * 5.5), A.z + (h % 2 ? -1.5 : 0.5), 1.1 + (h % 2) * 0.15, (h + (sd > 0 ? 1 : 0)) % 2 ? 0 : Math.PI / 2); });
         town.visible = false; }).catch(function () {});
+      bake(S, [sea].concat(Z.water, Z.bols || [], [].concat.apply([], Z.foam)));   /* the still stone, paving and gardens drawn in a few batches, not hundreds (frames a second on a Chromebook) */
       Z.level = 0; Z.want = 0; Z.lock = 0; Z.boatZ = 0; Z.boatY = lockY(0) - DEPTH; Z.open = 0;
       S.onFrame(function (dt, t) {
         if (S.sun && Z.need) { var dk = Math.min(1, Z.lock / Z.need); if (Z.dk == null || Math.abs(Z.dk - dk) > 0.002) { Z.dk = Z.dk == null ? dk : Z.dk + (dk - Z.dk) * Math.min(1, dt * 1.5); S.sun.color.setRGB(1, 1 - 0.2 * Z.dk, 1 - 0.42 * Z.dk); if (S.skyDome) S.skyDome.material.color.setRGB(1, 1 - 0.12 * Z.dk, 1 - 0.3 * Z.dk); } }   /* the afternoon turns golden as he climbs: Erev Shabbos, the sun going down */
