@@ -351,7 +351,7 @@
       R.world.forEach(function (t, i) { keys += '<div class="tlg-c' + (fix ? (t.v === String(it.a) ? ' tlg-c-right' : ' tlg-c-off') : '') + '">' + k.quiet(t.name, 'data-tlg="wt" data-wt="' + i + '" aria-keyshortcuts="' + (i + 1) + '"') + '</div>'; });
       pad = '<div class="tlg-pad tlg-keys tlg-long tlg-wkeys" role="group" aria-label="' + esc(w('land') || 'Land on it') + '">' + keys + '</div>';
     } else if (R.choices) {   /* CHOICES (G-E1W): 2-4 big tiles from the button kit; a tap (or the keys 1-4) is the answer; no Check */
-      var longC = R.choices.some(function (c) { return c.length > 14 || (g.keys === 'big' && (c.length > 10 || String(c).split(/\s+/).some(function (x) { return x.length > 6; }))); });   /* big keys (48 px): a long word or label takes the one-column layout, so it never runs past its tile */
+      var longC = R.choices.some(function (c) { return c.length > 14 || (g.keys === 'big' && (c.length > 10 || String(c).split(/\s+/).some(function (x) { return x.length > 5; }))); });   /* big keys (48 px): a long word or label takes the one-column layout, so it never runs past its tile */
       R.choices.forEach(function (c, i) { var st0 = fix ? (c === String(it.a) ? ' tlg-c-right' : ' tlg-c-off') : ''; keys += '<div class="tlg-c' + st0 + '">' + k.quiet(c, 'data-tlg="c" data-c="' + i + '" aria-keyshortcuts="' + (i + 1) + '"') + '</div>'; });
       pad = '<div class="tlg-pad tlg-keys' + (longC ? ' tlg-long' : '') + (g.keys === 'big' ? ' tlg-big' : '') + '" role="group" aria-label="Choose one">' + keys + '</div>';   /* keys: 'big' (G-E4): tiles at 48 px (40 on a phone), B4 */
     } else {
