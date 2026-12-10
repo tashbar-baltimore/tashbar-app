@@ -50,11 +50,12 @@ module.exports = async (browser) => {
       /* home: three choices */
       await pg.waitForFunction(() => window.KHOME, null, { timeout: 15000 });
       const hm = await pg.evaluate(() => [...document.querySelectorAll('.choice')].map(c => ({ go: c.dataset.go, name: c.querySelector('b').textContent, he: c.querySelector('b').getAttribute('lang'), bg: getComputedStyle(c).backgroundColor })));
-      if (hm.map(c => c.go).join() !== 'kodesh,rashi,yedios,gematria,timeline') fails.push('Keser home (' + tag + '): expected חומש, רש״י, ידיעות כלליות, גימטריא and Timeline, got ' + hm.map(c => c.go));
+      if (hm.map(c => c.go).join() !== 'kodesh,rashi,yedios,dikduk,gematria,timeline') fails.push('Keser home (' + tag + '): expected חומש, רש״י, ידיעות כלליות, דקדוק, גימטריא and Timeline, got ' + hm.map(c => c.go));
       if (!hm[0] || hm[0].name !== 'חומש' || hm[0].he !== 'he') fails.push('Keser home (' + tag + '): חומש is not written in Hebrew');
       if (!hm[1] || hm[1].name !== 'רש״י' || hm[1].he !== 'he') fails.push('Keser home (' + tag + '): רש״י is not written in Hebrew');
       if (!hm[2] || hm[2].name !== 'ידיעות כלליות' || hm[2].he !== 'he') fails.push('Keser home (' + tag + '): ידיעות כלליות is not written in Hebrew');
-      const want = ['rgb(110, 20, 40)', 'rgb(138, 100, 32)', 'rgb(31, 63, 158)', 'rgb(75, 42, 133)', 'rgb(21, 94, 60)'];   /* burgundy, Keser gold (רש״י), royal blue, Keser purple, green */
+      if (!hm[3] || hm[3].name !== 'דקדוק' || hm[3].he !== 'he') fails.push('Keser home (' + tag + '): דקדוק is not written in Hebrew');
+      const want = ['rgb(110, 20, 40)', 'rgb(138, 100, 32)', 'rgb(31, 63, 158)', 'rgb(122, 31, 61)', 'rgb(75, 42, 133)', 'rgb(21, 94, 60)'];   /* burgundy, Keser gold (רש״י), royal blue, deep burgundy (דקדוק, M. Heinemann 2026-12-10), Keser purple, green */
       hm.forEach((c, i) => { if (c.bg !== want[i]) fails.push('Keser home (' + tag + '): ' + c.go + ' is not in its Keser color (' + c.bg + ')'); });
       await pg.waitForTimeout(500);
       const pics = await pg.evaluate(() => Promise.all([...document.querySelectorAll('.choice .pic')].map(p => new Promise(ok => { const i = new Image(); i.onload = () => ok(true); i.onerror = () => ok(false); i.src = getComputedStyle(p).backgroundImage.slice(5, -2); }))));
