@@ -191,7 +191,16 @@
     rimbox: function () { var c = cv(128, 256), x = c.getContext('2d'); x.lineWidth = 10; x.strokeStyle = 'rgba(255,214,102,1)'; x.shadowColor = 'rgba(255,190,80,.9)'; x.shadowBlur = 12; x.strokeRect(14, 14, 100, 228); return c; }
   };
   var CACHE = {};
-  function texOf(T, id, rx, ry) { var key = id; if (!CACHE[key]) { var t = new T.CanvasTexture(PAINT[id]()); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; CACHE[key] = t; }
+  /* THE ORDERED PAINTINGS (art order G-E7, art/pics/garden-tex-*.webp): a surface that has one starts in its code painting and wears the real
+     painting as soon as it loads (drawn into the same canvas, so every clone and the flat version's pattern take it at once). */
+  var GFILES = { leaf: 'garden-tex-leaf.webp', soil: 'garden-tex-tilled-soil.webp' }, GREAL = {};
+  function realInto(id, c, done) { if (!GFILES[id] || typeof Image === 'undefined' || !c || !c.getContext) return;
+    var r = GREAL[id]; if (!r) { r = GREAL[id] = { img: new Image(), ok: false, fns: [] }; r.img.decoding = 'async';
+      r.img.onload = function () { r.ok = true; r.fns.forEach(function (f) { try { f(); } catch (e) {} }); r.fns = []; };
+      r.img.onerror = function () { r.fns = []; }; r.img.src = '/pics/' + GFILES[id]; }
+    var put = function () { c.getContext('2d').drawImage(r.img, 0, 0, c.width, c.height); if (done) done(); };
+    if (r.ok) put(); else r.fns.push(put); }
+  function texOf(T, id, rx, ry) { var key = id; if (!CACHE[key]) { var t = new T.CanvasTexture(PAINT[id]()); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; CACHE[key] = t; realInto(id, t.image, function () { t.needsUpdate = true; }); }
     var tt = CACHE[key].clone(); tt.needsUpdate = true; tt.repeat.set(rx || 1, ry || rx || 1); return tt; }
   function own(S, id, rx, ry, o) { o = o || {}; var T = S.THREE, m = new T.MeshStandardMaterial({ map: texOf(T, id, rx, ry), roughness: o.rough == null ? 0.9 : o.rough, metalness: o.metal || 0, transparent: !!o.transparent, opacity: o.opacity == null ? 1 : o.opacity, side: o.side || T.FrontSide, depthWrite: o.depthWrite !== false });
     if (o.tint) m.color.set(o.tint); if (o.emissive) { m.emissive.set(o.emissive); m.emissiveMap = m.map; m.emissiveIntensity = o.ei == null ? 1 : o.ei; } return m; }
@@ -586,7 +595,7 @@
     if (d && d.k === 'sb') {   /* SORT the thing: the panel zooms onto the asked thing and where its light or shadow lands */
       var kp = keyPts(d), mx = 1e9, Mx = -1e9, mz = 1e9, Mz = -1e9; kp.forEach(function (q) { mx = Math.min(mx, q[0]); Mx = Math.max(Mx, q[0]); mz = Math.min(mz, q[2]); Mz = Math.max(Mz, q[2]); });
       mz -= 0.45; Mz += 0.45; sc = Math.min((R - L) / (Mx - mx + 0.6), (B - Tp) / (Mz - mz + 0.3)); ox = (mx + Mx) / 2; oz = (mz + Mz) / 2; cy = (Tp + B) / 2; }
-    var P = function (X, Z) { return [cx + (X - ox) * sc, cy + (Z - oz) * sc]; }, pat = function (id, s) { var p = x.createPattern(PAINT[id] ? (CACHE['2d' + id] = CACHE['2d' + id] || PAINT[id]()) : S.tex(id), 'repeat'); try { if (s && p.setTransform && W.DOMMatrix) p.setTransform(new W.DOMMatrix().scale(s)); } catch (e) {} return p; };
+    var P = function (X, Z) { return [cx + (X - ox) * sc, cy + (Z - oz) * sc]; }, pat = function (id, s) { if (PAINT[id] && !CACHE['2d' + id]) { CACHE['2d' + id] = PAINT[id](); realInto(id, CACHE['2d' + id], function () { if (G && G.stage && G.stage.flat) G.stage.paint(); }); } var p = x.createPattern(PAINT[id] ? CACHE['2d' + id] : S.tex(id), 'repeat'); try { if (s && p.setTransform && W.DOMMatrix) p.setTransform(new W.DOMMatrix().scale(s)); } catch (e) {} return p; };
     var f = G.run ? Math.min(1, (now() - G.run.t0) / 400) : 0, minR = (ph ? 26 : 32) * dpr;
     var circ = function (X, Z, r, fill, stroke, lw) { var q = P(X, Z); x.beginPath(); x.arc(q[0], q[1], r * sc, 0, 6.3); if (fill) { x.fillStyle = fill; x.fill(); } if (stroke) { x.lineWidth = lw * dpr; x.strokeStyle = stroke; x.stroke(); } };
     circ(0, 0, 10.5, pat('stone', 0.5 * dpr)); circ(0, 0, 10.5, 'rgba(60,40,20,.25)'); circ(0, 0, 9.5, pat('stone', 0.3 * dpr));
