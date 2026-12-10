@@ -2,24 +2,251 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tashbar Learning 2.0</title>
+<!-- THE ROYAL ROAD: the entrance and home of Tashbar Learning 2.0.
+     HoS 2026-12-10: "take the midbar dash type like 3D feel ... run through this door to do this, run through that door to do that" and
+     "this is going to be the 2.0 sign in for the 2.0 app ... only the upgraded final editions of all curriculum and all features from the 1.0".
+     - Sign in: the boy stands at the start of a royal avenue, the Academy's gate far away; he types his code (the same codes as 1.0).
+     - Then he runs up the avenue to the gate: five painted doors. The middle door is today's lesson (the one gold Start); the others are
+       My Learning, My Library, My Money and Me. A tap on a door: he sprints through it, the doors swing open, light, and that hall opens.
+     - A hall shows the rooms inside it. A room opens only once its 2.0 edition is finished and approved (v2/README.md); until then it says so.
+     - No 3D (an old computer): the same page with plain cards. Preview with a made-up boy: ?demo=1 (any 4 digits sign in; nothing is saved). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
 <style>
-:root{ --bg:#F6F1E7; --ink:#1F2A44; --soft:#5B6478; --card:#FFFFFF; --line:#E4DCCB; --green:#1E9E5A; }
-*{ box-sizing:border-box; }
-html,body{ margin:0; height:100%; background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-main{ min-height:100%; display:grid; place-items:center; padding:24px 16px; }
-.card{ width:100%; max-width:520px; background:var(--card); border:2px solid var(--line); border-radius:24px; padding:32px 24px; text-align:center; }
-h1{ margin:0 0 8px; font-size:32px; } p{ margin:8px 0; color:var(--soft); font-size:18px; line-height:1.4; }
-.tag{ display:inline-block; background:var(--green); color:#fff; border-radius:999px; padding:4px 14px; font-weight:700; font-size:14px; margin-bottom:16px; }
+:root{--gold:#C9A04A;--gold2:#F4DC97;--ivory:#FFFCF3;--ink:#1B1440;--soft:#4B3E6B;--serif:'Cormorant Garamond',Georgia,serif;--caps:'Cinzel','Trajan Pro',Georgia,serif;
+ --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(#2F7FE0,#9FD0FA 55%,#FFF1D2);color:var(--ink);font-family:var(--sans);-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+#world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+#world.hot{cursor:pointer}
+.ui{position:fixed;inset:0;pointer-events:none}
+.ui>*{pointer-events:auto}
+[hidden]{display:none!important}
+/* the buttons of 2.0: one gold button per screen, quiet ones for the rest */
+.gold{border:0;border-radius:999px;padding:12px 30px;font:800 20px/1 var(--sans);color:#3A2600;background:linear-gradient(180deg,#FFE08A,#F2B734 60%,#D99A1C);
+ box-shadow:0 4px 0 #A8740F,0 10px 22px rgba(120,80,0,.35),inset 0 1px 0 rgba(255,255,255,.7)}
+.gold:active{transform:translateY(2px);box-shadow:0 2px 0 #A8740F,0 6px 14px rgba(120,80,0,.3)}
+.quiet{border:0;border-radius:999px;padding:9px 18px;font:700 15px/1 var(--sans);color:var(--ink);background:rgba(255,253,246,.94);box-shadow:0 4px 14px rgba(20,30,80,.22),inset 0 0 0 1.5px rgba(201,160,74,.6)}
+:focus-visible{outline:3px solid #1E40AF;outline-offset:3px}
+.card{background:linear-gradient(160deg,rgba(255,252,243,.97),rgba(255,246,222,.94));border-radius:24px;
+ box-shadow:0 22px 50px rgba(20,40,90,.30),inset 0 0 0 1.5px var(--gold),inset 0 0 0 6px rgba(255,252,243,.9),inset 0 0 0 7px rgba(201,160,74,.55)}
+.crest{width:52px;height:60px;flex:0 0 52px;filter:drop-shadow(0 6px 12px rgba(80,50,0,.35))}
+/* ---- sign in ---- */
+#signin{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,calc(100% - 28px));padding:22px 24px 22px;text-align:center}
+#signin .crest{width:60px;height:70px;margin:0 auto 4px;display:block}
+#signin h1{margin:2px 0 0;font:800 30px/1.05 var(--caps);letter-spacing:.04em}
+#signin .sub{margin:6px 0 14px;font:italic 600 19px/1.2 var(--serif);color:var(--soft)}
+.dots{display:flex;justify-content:center;gap:14px;margin:4px 0 14px}
+.dots i{width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px var(--gold)}
+.dots i.on{background:radial-gradient(circle at 35% 30%,#FFF3C4,#E2A92C 70%);box-shadow:0 0 10px rgba(242,183,52,.7)}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.keys button{height:58px;border:0;border-radius:16px;background:#fff;font:800 24px/1 var(--sans);box-shadow:0 3px 0 #E2D3AE,inset 0 0 0 1.5px rgba(201,160,74,.5)}
+.keys button:active{transform:translateY(2px);box-shadow:0 1px 0 #E2D3AE}
+.keys .k-back{font-size:17px}
+#msg{min-height:22px;margin:12px 0 0;font:700 16px/1.3 var(--sans);color:#9F1239}
+#signin.shake{animation:shake .4s}
+@keyframes shake{20%{margin-left:-10px}40%{margin-left:9px}60%{margin-left:-6px}80%{margin-left:4px}}
+.demo{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:rgba(27,20,64,.78);color:#fff;font:600 13px/1.2 var(--sans)}
+/* ---- home ---- */
+.top{position:fixed;left:20px;right:20px;top:14px;display:flex;align-items:center;gap:14px}
+.hello{display:flex;flex-direction:column;line-height:1.05;text-shadow:0 1px 0 rgba(255,255,255,.75)}
+.hello i{font:italic 600 21px/1.1 var(--serif);color:#3B2A63}
+.hello b{font:700 27px/1.1 var(--caps);color:var(--ink);letter-spacing:.03em}
+.me{margin-left:auto;display:flex;align-items:center;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(255,253,246,.94);font:800 16px/1 var(--sans);box-shadow:0 4px 14px rgba(20,30,80,.22),inset 0 0 0 1.5px rgba(201,160,74,.6)}
+.chip i{width:22px;height:22px;border-radius:50%;background:#1E9E5A;color:#fff;font:800 14px/22px var(--sans);text-align:center;font-style:normal}
+.tag{position:absolute;left:0;top:0;will-change:transform}
+.sign-today{display:grid;grid-template-columns:auto auto;column-gap:18px;align-items:center;padding:10px 14px 10px 20px;border-radius:20px;max-width:440px}
+.sign-today small{font:700 12px/1 var(--caps);letter-spacing:.12em;color:#9A6B12}
+.sign-today h2{margin:3px 0 0;font:700 25px/1.04 var(--serif);white-space:nowrap}
+.sign-today p{margin:0;font:italic 600 15px/1.2 var(--serif);color:#5B4A86}
+.sign-today .gold{grid-column:2;grid-row:1/span 3}
+.hall{width:188px;padding:8px 12px 9px;display:grid;grid-template-columns:38px 1fr;column-gap:8px;align-items:center;text-align:left;border:0;border-radius:16px;
+ background:linear-gradient(180deg,#FFFDF6,#FFF3D4);box-shadow:0 14px 30px rgba(20,30,80,.32),inset 0 0 0 1.5px var(--gold),inset 0 -3px 0 rgba(201,160,74,.35)}
+.hall img{width:38px;height:38px;grid-row:1/span 2;object-fit:contain}
+.hall b{font:800 16px/1.1 var(--caps);letter-spacing:.06em;color:var(--c);white-space:nowrap}
+.hall small{font:italic 600 13px/1.1 var(--serif);color:var(--soft)}
+.tag.on .hall,.tag.on .sign-today{box-shadow:0 0 0 3px #F2C45A,0 0 28px 6px rgba(255,214,110,.75),0 14px 30px rgba(20,30,80,.32)}
+.flash{position:fixed;inset:0;z-index:50;pointer-events:none;display:none;background:radial-gradient(circle at 50% 46%,#fff 0,#FFF6D8 35%,#F8DC8E 75%,#E9B95A 100%)}
+/* ---- a hall (and today's lesson) ---- */
+.page{position:fixed;inset:0;z-index:40;overflow-y:auto;background:#FBF6EC}
+.page header{position:relative;height:min(42vh,340px);background:#d9c9a5 center/cover no-repeat;display:flex;align-items:flex-end}
+.page header::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(20,14,50,.65))}
+.page header h1{position:relative;z-index:1;margin:0 0 20px 28px;color:#fff;font:800 42px/1 var(--caps);letter-spacing:.05em;text-shadow:0 3px 16px rgba(0,0,0,.45)}
+.page .home{position:absolute;z-index:2;left:18px;top:16px}
+.page .rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;padding:22px 24px 40px;max-width:1100px;margin:0 auto}
+.room{display:flex;gap:12px;align-items:center;padding:14px 16px;text-align:left;border:0;border-radius:18px;background:#fff;box-shadow:0 8px 22px rgba(20,30,80,.14),inset 0 0 0 1.5px rgba(201,160,74,.55)}
+.room img{width:56px;height:56px;object-fit:contain;flex:0 0 56px}
+.room b{display:block;font:800 18px/1.15 var(--sans)}
+.room span{display:inline-block;margin-top:5px;padding:3px 10px;border-radius:999px;background:#F3ECDC;color:#6B5A2E;font:700 12.5px/1.2 var(--sans)}
+.page .lead{max-width:1100px;margin:18px auto 0;padding:0 24px;font:italic 600 20px/1.35 var(--serif);color:var(--soft)}
+/* ---- no 3D, and phones ---- */
+body.flat #world{display:none}
+body.flat .tag{position:static;transform:none!important}
+body.flat #home .doors{position:fixed;inset:96px 16px 16px;overflow-y:auto;display:flex;flex-wrap:wrap;gap:16px;align-content:flex-start;justify-content:center}
+@media (max-aspect-ratio:1/1){
+ #home .doors{position:fixed;left:10px;right:10px;bottom:10px;display:flex;flex-direction:column;gap:8px}
+ #home .tag{position:relative;transform:none!important}
+ #home .halls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ #home .hall{width:100%}
+ .sign-today{max-width:none}
+}
+@media (max-width:700px){
+ .top{left:10px;right:10px;top:10px;flex-wrap:wrap;gap:8px}
+ .crest{width:38px;height:44px;flex-basis:38px}
+ .hello b{font-size:20px}.hello i{font-size:16px}
+ .me{width:100%;justify-content:space-between}
+ .hall small{display:none}
+ .page header h1{font-size:30px}
+}
 </style>
 </head>
 <body>
-<main><div class="card">
-  <span class="tag">2.0</span>
-  <h1>Tashbar Learning</h1>
-  <p>The new, clean app is being built. Pieces appear here only after they are finished and approved.</p>
-  <p>Boys: please use the regular app for now.</p>
-</div></main>
+<canvas id="world" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE7A6"/><stop offset=".45" stop-color="#D4A646"/><stop offset="1" stop-color="#9C7224"/></linearGradient>
+<symbol id="crest" viewBox="0 0 52 60"><path d="M26 3 L48 10 V28 C48 43 38 53 26 58 C14 53 4 43 4 28 V10 Z" fill="url(#cg)"/><path d="M26 7 L44 13 V28 C44 40 36 49 26 53 C16 49 8 40 8 28 V13 Z" fill="#1E3A8A"/>
+<path d="M16 22 L19 15 L23 20 L26 13 L29 20 L33 15 L36 22 Z" fill="url(#cg)"/><path d="M14 33 Q20 29 26 33 Q32 29 38 33 V43 Q32 39 26 43 Q20 39 14 43 Z" fill="#FFFCF3"/><path d="M26 33 V43" stroke="#C9A04A" stroke-width="1.4"/></symbol></defs></svg>
+
+<main class="ui" id="signin-ui">
+ <section id="signin" class="card" aria-label="Sign in">
+  <svg class="crest" aria-hidden="true"><use href="#crest"/></svg>
+  <h1>Tashbar</h1>
+  <p class="sub">Type your code to come in.</p>
+  <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="keys" role="group" aria-label="Your code">
+   <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+   <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+   <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+   <button type="button" class="k-back" data-k="back" aria-label="Rub out">⌫</button><button type="button" data-k="0">0</button><span></span>
+  </div>
+  <p id="msg" role="status" aria-live="polite"></p>
+ </section>
+</main>
+
+<main class="ui" id="home" hidden aria-label="My home">
+ <div class="top">
+  <svg class="crest" aria-hidden="true"><use href="#crest"/></svg>
+  <div class="hello"><i id="hi">Good morning,</i><b id="who"></b></div>
+  <div class="me"><span class="chip" id="money" hidden><i>$</i><span></span></span><button type="button" class="quiet" id="out">Sign out</button></div>
+ </div>
+ <nav class="doors" aria-label="My doors">
+  <div class="tag" data-door="@today"><section class="card sign-today" aria-label="Today's lesson"><small>Today's lesson</small><h2 id="t-name"></h2><p id="t-sub"></p><button type="button" class="gold" data-go="@today">Start</button></section></div>
+  <div class="halls"></div>
+ </nav>
+</main>
+
+<div class="flash" id="flash" aria-hidden="true"></div>
+<div class="demo" id="demo" hidden>Preview: a made-up boy. Nothing is saved.</div>
+
+<script type="module">
+const DEMO = new URLSearchParams(location.search).has('demo');
+const API = '__V2_API_URL__';
+const HALLS = [
+ {id:'map', name:'My Learning', css:'#1E40AF', pic:'ycw-k-hall-1', ic:'/pics/ycw-ic-lessons.webp', head:'/pics/ycw-k-hall-1.webp',
+  lead:'Your lessons, your levels and the learning games.',
+  rooms:[['Lessons','/pics/ycw-ic-lessons.webp'],['Chumash Lab','/pics/ycw-ic-lab.webp'],['Torah Tracks','/pics/ycw-ic-kodesh.webp'],['The Arena','/pics/ycw-ic-arena.webp'],['Games','/pics/ycw-ic-games.webp']]},
+ {id:'library', name:'My Library', css:'#9F1239', pic:'ycw-k-library-1', ic:'/pics/ycw-ic-library.webp', head:'/pics/ycw-k-library-1.webp',
+  lead:'Books to read, and the books your rebbe picked for you.',
+  rooms:[['Read for fun','/pics/ycw-ic-library.webp'],['For me','/pics/ycw-ic-detective.webp']]},
+ {id:'bank', name:'My Money', css:'#047857', pic:'ycw-k-vault-1', ic:'/pics/ycw-ic-bank.webp', head:'/pics/ycw-k-vault-1.webp',
+  lead:'What you earned, and where you can spend it.',
+  rooms:[['The Bank','/pics/ycw-ic-bank.webp'],['The Store','/pics/ycb-ic-store.webp'],['The Canteen','/pics/ycb-ic-canteen.webp']]},
+ {id:'profile', name:'Me', css:'#6D28D9', pic:'ycw-k-room-1', ic:'/pics/ycw-ic-profile.webp', head:'/pics/ycw-k-room-1.webp',
+  lead:'Your trophies, your music, and notes from your rebbe.',
+  rooms:[['Talk to my Rebbe','/pics/ycw-ic-talk.webp'],['Music','/pics/ycw-ic-music.webp'],['Olam Haba','/pics/ycw-ic-calm.webp'],['My trophies','/pics/ycw-ic-trophy.webp']]}];
+const $ = s => document.querySelector(s), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let boy = null, road = null, busy = false, code = '';
+if (DEMO) $('#demo').hidden = false;
+
+/* ---------- the school server (the same as 1.0: same boys, codes and saved work) ---------- */
+function call(fn, ...args) {
+ return fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({api:1, fn, args})})
+  .then(r => r.json()).then(j => { if (!j || !j.ok) throw new Error((j && j.error) || 'no answer'); return j.result; });
+}
+async function signIn(c) {
+ if (DEMO) return {kind:'kid', name:'Preview Boy', money:12.5, today:{name:'Factor Hunt', sub:'Math · 0 of 3 done'}};
+ const r = await call('msSignInCode', c);
+ if (!r || !r.ok) return null;
+ if (r.role !== 'kid') return {kind:r.role};
+ let money = null; try { const L = await call('msLoad', r.token); const st = L && L.states && L.states[r.sid]; if (st && typeof st.balance === 'number') money = st.balance; } catch (e) {}
+ return {kind:'kid', token:r.token, name:r.name, money, today:null};
+}
+
+/* ---------- sign in ---------- */
+function dots() { document.querySelectorAll('.dots i').forEach((d, i) => d.classList.toggle('on', i < code.length)); }
+function say(t) { $('#msg').textContent = t || ''; }
+async function key(k) {
+ if (busy) return;
+ if (k === 'back') { code = code.slice(0, -1); dots(); say(''); return; }
+ if (!/^\d$/.test(k) || code.length >= 4) return;
+ code += k; dots(); say('');
+ if (code.length < 4) return;
+ busy = true; say('Checking...');
+ let r = null; try { r = await signIn(code); } catch (e) { r = {kind:'error'}; }
+ busy = false; code = ''; dots();
+ if (!r) { say("That code didn't work. Try again."); $('#signin').classList.remove('shake'); void $('#signin').offsetWidth; $('#signin').classList.add('shake'); return; }
+ if (r.kind === 'error') { say('The school server did not answer. Try again in a minute.'); return; }
+ if (r.kind !== 'kid') { say('Staff and parents: please use the regular app for now.'); return; }
+ say(''); enter(r);
+}
+document.querySelectorAll('.keys [data-k]').forEach(b => b.addEventListener('click', () => key(b.dataset.k)));
+document.addEventListener('keydown', e => { if ($('#signin-ui').hidden) return; if (/^\d$/.test(e.key)) key(e.key); else if (e.key === 'Backspace') key('back'); });
+
+/* ---------- home ---------- */
+function hello() { const h = new Date().getHours(); return h < 12 ? 'Good morning,' : h < 17 ? 'Good afternoon,' : 'Good evening,'; }
+function enter(b) {
+ boy = b; $('#signin-ui').hidden = true; $('#home').hidden = false;
+ $('#hi').textContent = hello(); $('#who').textContent = String(b.name || '').trim().split(/\s+/)[0] || 'Welcome';
+ const m = $('#money'); if (typeof b.money === 'number') { m.hidden = false; m.querySelector('span').textContent = '$' + b.money.toFixed(2); } else m.hidden = true;
+ $('#t-name').textContent = b.today ? b.today.name : 'Coming to 2.0';
+ $('#t-sub').textContent = b.today ? b.today.sub : 'Your lessons move in as they are approved.';
+ $('.halls').innerHTML = HALLS.map(h => `<div class="tag" data-door="${h.id}"><button type="button" class="hall" style="--c:${h.css}" data-go="${h.id}"><img src="${h.ic}" alt=""><b>${esc(h.name)}</b><small>${esc(h.rooms.map(r => r[0]).join(' · '))}</small></button></div>`).join('');
+ if (road) { road.layout(HALLS); road.arrive(); }
+}
+$('#out').addEventListener('click', () => { boy = null; closePage(); $('#home').hidden = true; $('#signin-ui').hidden = false; code = ''; dots(); say(''); if (road) road.wait(); });
+
+/* ---------- running through a door ---------- */
+const flash = v => { const f = $('#flash'); f.style.opacity = String(Math.max(0, Math.min(1, v))); f.style.display = v > .01 ? 'block' : 'none'; };
+function go(id) {
+ if (busy || !boy) return;
+ const open = () => { busy = false; openPage(id); setTimeout(() => flash(0), 380); };
+ if (!road || matchMedia('(prefers-reduced-motion: reduce)').matches) { open(); return; }
+ busy = true; setTimeout(() => { if (busy) open(); }, 2600); road.runTo(id, open);
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
+document.addEventListener('focusin', e => { const t = e.target.closest && e.target.closest('[data-door]'); if (t && road) road.focus(t.dataset.door); });
+document.addEventListener('keydown', e => { if ($('#home').hidden || document.querySelector('.page') || !road || busy) return;
+ if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); const id = road.step(e.key === 'ArrowRight' ? 1 : -1); const b = document.querySelector(`[data-door="${id}"] [data-go]`); if (b) b.focus({preventScroll:true}); }
+ if (e.key === 'ArrowUp' && road.mode === 'ready') { e.preventDefault(); const t = document.activeElement && document.activeElement.closest('[data-door]'); go(t ? t.dataset.door : '@today'); } });
+
+/* ---------- the pages behind the doors ---------- */
+function openPage(id) {
+ closePage(); const h = HALLS.find(x => x.id === id), p = document.createElement('section'); p.className = 'page'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', h ? h.name : "Today's lesson");
+ if (h) p.innerHTML = `<header style="background-image:url(${h.head})"><button type="button" class="quiet home">Home</button><h1>${esc(h.name)}</h1></header><p class="lead">${esc(h.lead)}</p>
+  <div class="rooms">${h.rooms.map(r => `<div class="room"><img src="${r[1]}" alt=""><div><b>${esc(r[0])}</b><span>Coming to 2.0</span></div></div>`).join('')}</div>`;
+ else p.innerHTML = `<header style="background-image:url(/pics/ycw-k-hall-1.webp)"><button type="button" class="quiet home">Home</button><h1>${esc(boy && boy.today ? boy.today.name : "Today's lesson")}</h1></header>
+  <p class="lead">${boy && boy.today ? esc(boy.today.sub) + '. ' : ''}Today's lesson opens here once the 2.0 lessons are approved.</p>`;
+ document.body.appendChild(p); p.querySelector('.home').addEventListener('click', () => { closePage(); if (road) road.arrive(); }); p.querySelector('.home').focus({preventScroll:true});
+ if (road) road.stop();
+}
+function closePage() { const p = document.querySelector('.page'); if (p) p.remove(); if (road) road.start(); }
+
+/* ---------- the 3D world ---------- */
+function flat() { document.body.classList.add('flat'); road = null; }
+(async () => {
+ let ok = false; try { const c = document.createElement('canvas'); ok = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
+ if (!ok) return flat();
+ try {
+  const THREE = await import('./lib/three.module.min.js'), {createRoad} = await import('./royal/road.js');
+  road = createRoad(THREE, $('#world'), {
+   dirty(){}, flash, open: id => go(id),
+   label: id => (!$('#home').hidden && document.querySelector(`#home [data-door="${id}"]`)) || null }, {start: boy ? 'arrive' : 'wait'});
+  road.layout(HALLS); road.start(); window.ROAD = road;
+ } catch (e) { console.error('Royal Road 3D', e); flat(); }
+})();
+</script>
 </body>
 </html>

@@ -24,3 +24,11 @@
 ## Check it
 - Look as a made-up boy: the screens harness (`tests/lib/screens.js`) with `window.SH_WORLDHOME='on'` set before the boy loads.
 - Shell checks with the switch off: shell-home, shell-money, shell-profile, shell-city, shell-work, shell-places, shell-kit all pass.
+
+## 2.0 (HoS 2026-12-10)
+"This is going to be the 2.0 sign in for the 2.0 app ... only the upgraded final editions of all curriculum and all features from the 1.0 into the 2.0. The 1.0 eventually will be discontinued ... we're going to need a fully functioning demo before we launch anything ... 2.0 ... the only place it's going to be launched. Unless we just want to take it for a test drive in 1.0 first."
+- 2.0's own copy: `v2/app/index.html` (sign-in at the start of the avenue, the run, the home, the hall pages), `v2/app/royal/road.js` (the 3D scene), `v2/app/lib/three.module.min.js`. Same school server and codes as 1.0 (`msSignInCode`, `msLoad`). `?demo=1`: a made-up boy, nothing saved.
+- A room in a hall says "Coming to 2.0" until its 2.0 edition is finished and approved; then it opens.
+- The 1.0 copy (`src/ShWorld.html`, switch off) stays only as a possible test drive in 1.0. **Before any pull request: split.** The 2.0 pull request carries only `v2/` and `art/` (CLAUDE.md, 2.0 rules); the 1.0 files go in their own pull request only if the HoS wants the test drive.
+- Picture order 2 (15 pictures, `PICTURE-ORDER-2.md`) sent 2026-12-10.
+- Next: when the pictures arrive, put them in (gate front, trees, fountains, sign-in view); the K-1 boys' door (their 2.0 games); real "today" once a 2.0 lesson exists; then a full demo for the HoS and a 2.0 approver.

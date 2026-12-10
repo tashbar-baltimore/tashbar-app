@@ -1,6 +1,6 @@
 # The Academy (new boys' home): picture order 1 (2026-12-10)
 
-Sent by email to the HoS image account (address not written here). Status: **ORDERED**, waiting.
+Sent by email to the HoS image account (address not written here). Status: **ORDERED**, waiting. 2026-12-10: #2-6 and #12 dropped (the home became the Royal Road; see PICTURE-ORDER-2.md).
 Style for every picture: **bright, royal, rich, high-end, "a grand university campus in the sky", but fun and inviting for boys 7-14.** Painted digital art, soft golden daylight, ivory marble, polished gold, deep royal blue, emerald, burgundy and royal purple accents. Crisp, detailed, premium, like the art of a top international company. Same style in every picture (reference: our ycw-k-gate-royal and ycw-c-square-1).
 Rules for every picture: **no people at all**, no words, letters or numbers, no statues or carved figures, no crosses, temples of other religions or any religious symbols, no Divine Name, no brand names or logos.
 
