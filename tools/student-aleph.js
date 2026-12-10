@@ -126,16 +126,26 @@ transition:transform .16s ease,box-shadow .16s ease}
 .story figure{position:relative;container-type:inline-size;margin:1.1em auto;max-width:100%}.story figure img{width:100%;height:auto;border-radius:8px;box-shadow:0 3px 14px #1b120a55}
 .story figure .set-patch{position:absolute;transform:translate(-50%,-50%);background:#0a0a0c;border-radius:1.5cqw;box-shadow:0 0 1.4cqw 1cqw #0a0a0c}
 .story figure .set-letter{position:absolute;transform:translate(-50%,-50%);line-height:1;font-family:'Noto Serif Hebrew','Times New Roman',serif;font-weight:700;color:#f0c75a;text-shadow:0 0 .6cqw #8a6410,0 0 2cqw #f6d77a99}
+.story blockquote.rashi{font-family:'Noto Rashi Hebrew','Noto Serif Hebrew',serif;font-size:1.15em;text-align:right}
 .skip{position:absolute;left:5px;top:-100px;padding:10px;background:var(--paper);z-index:1}.skip:focus{top:5px}
 @media(max-width:360px){.wrap,main{padding-inline:14px}.cover{width:105px}}
 `;
 function page(title, contents, body, mode) {
-  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>'+esc(title)+' · Code Aleph</title><style>'+css+'</style></head><body'+(mode==='shelf'?' class="library-room"':mode==='leaf'?' class="book-page"':'')+'><a class="skip" href="#reading">Skip to reading</a><header><nav class="wrap" aria-label="Book navigation"><a href="/" data-library-home>Tashbar Learning</a>'+(contents?'<a href="./">All chapters</a>':'')+'</nav></header><main id="reading"'+(mode==='leaf'?' data-leaf="1"':mode==='shelf'?' data-shelf="1"':'')+'>'+body+'</main><script src="/read/library/reader.js" defer></script></body></html>';
+  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>'+esc(title)+' · Code Aleph</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Rashi+Hebrew&display=swap"><style>'+css+'</style></head><body'+(mode==='shelf'?' class="library-room"':mode==='leaf'?' class="book-page"':'')+'><a class="skip" href="#reading">Skip to reading</a><header><nav class="wrap" aria-label="Book navigation"><a href="/" data-library-home>Tashbar Learning</a>'+(contents?'<a href="./">All chapters</a>':'')+'</nav></header><main id="reading"'+(mode==='leaf'?' data-leaf="1"':mode==='shelf'?' data-shelf="1"':'')+'>'+body+'</main><script src="/read/library/reader.js" defer></script></body></html>';
 }
 function studentMarkdown(text) {
   /* Retain authored verse/suspense lines but not author-only picture instructions.
      The private manuscript has no need for external links in the student reader. */
-  return md2html(text.replace(/^(\*[^*\n]+\*)(?=\n\*[^*\n]+\*\s*$)/gm,'$1\uE000'), () => '#').replace(/\uE000 ?/g,'<br>');
+  /* Book 4's Rashi-script lines ("> [rashi] ...") show in Rashi script, without the tag; the notebook's
+     print note "(printed upside down)" is for the paper book only (audit 2026-12-10). */
+  return md2html(text.replace(/^(\*[^*\n]+\*)(?=\n\*[^*\n]+\*\s*$)/gm,'$1\uE000').replace(/\s*\(printed upside down\)/gi,''), () => '#').replace(/\uE000 ?/g,'<br>')
+    .replace(/<blockquote>([\s\S]*?)<\/blockquote>/g,(m,inner)=>/\[rashi\]/i.test(inner)?'<blockquote class="rashi" lang="he">'+inner.replace(/\[rashi\]\s*/gi,'').replace(/<p dir="ltr">/g,'<p dir="rtl">')+'</blockquote>':m);
+}
+/* A title in Hebrew letters reads right to left (its "?" on the correct side); an English name, when the
+   chapter gives one (title_en:), comes first. */
+function titleHtml(c){
+  const he=/[\u0590-\u05FF]/.test(c.title), t=he?'<bdi dir="rtl" lang="he">'+esc(c.title)+'</bdi>':esc(c.title);
+  return c.titleEn&&he?esc(c.titleEn)+' · '+t:t;
 }
 /* The finished books (final round). Book 1 keeps its old address so bookmarks
    on shared Chromebooks still open; later books get their own folder. */
@@ -182,7 +192,9 @@ function pictureKit(src){
       const t=x[1], id=(/`(ca-[a-z0-9-]+)`/.exec(t)||[])[1]||orderIds['b'+book+'-ch'+chapter+'-'+(i+1)]||('ca-b'+book+'-ch'+chapter+'-'+(i+1));
       const after=(/\[after:\s*"([^"]+)"\s*\]/i.exec(t)||[])[1]||'';
       const alt=t.replace(/\s*\[after:[^\]]*\]/gi,'').replace(/\s*\((?:Ordered|Order)[^)]*\)\.?/gi,'').replace(/`[^`]*`/g,'').replace(/\s*\([^)]*(?:designer|printed upside|set in)[^)]*\)/gi,'').replace(/^(?:Two-page spread|Full page|Last page|Opener|Half page|Small picture|Big picture|Picture|Spot|Close-up)[^:]{0,40}:\s*/i,'').trim();
-      return {id,alt,after:squash(after),last:/^last page/i.test(t),file:file(id)};
+      let a2=alt.replace(/^[a-z]/,ch=>ch.toUpperCase());
+      if(a2.length>200){const cut=Math.max(a2.lastIndexOf(';',200),a2.lastIndexOf(',',200));a2=(cut>80?a2.slice(0,cut):a2.slice(0,200)).replace(/[\s,;:]+$/,'')+'.';}
+      return {id,alt:a2,after:squash(after),last:/^last page/i.test(t),file:file(id)};
     }).filter(p=>p.file);
   }
   function html(p,dir){
@@ -201,19 +213,19 @@ function buildBook(src, dest, b) {
     const n=i+1, file='ch'+String(n).padStart(2,'0'), md=fs.readFileSync(path.join(src,'books','book-'+b.num,file+'.md'),'utf8');
     const a=/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/.exec(md);
     if(!a)throw Error('No chapter metadata: book-'+b.num+'/'+file);
-    const title=/^title:[ \t]*(.+)$/m.exec(a[1]), number=/^chapter:\s*(\d+)\s*$/m.exec(a[1]);
+    const title=/^title:[ \t]*(.+)$/m.exec(a[1]), titleEn=/^title_en:[ \t]*(.+)$/m.exec(a[1]), number=/^chapter:\s*(\d+)\s*$/m.exec(a[1]);
     if(!title||!number||Number(number[1])!==n)throw Error('Incorrect chapter metadata: book-'+b.num+'/'+file);
     const parts=a[2].split(/^##\s+Pictures\s*$/mi), student=parts[0];
     const section=student.search(/^##\s+(?:Kivi|Code corner)/mi);
     const story=section<0?student:student.slice(0,section), extras=section<0?'':student.slice(section);
     if(story.trim().split(/\s+/).length<300)throw Error('Incomplete chapter: book-'+b.num+'/'+file);
-    return {n,file,title:title[1].trim().replace(/^["']|["']$/g,''), story,extras,pics:kit.list(b.num,n,parts[1])};
+    return {n,file,title:title[1].trim().replace(/^["']|["']$/g,''), titleEn:titleEn?titleEn[1].trim().replace(/^["']|["']$/g,''):'', story,extras,pics:kit.list(b.num,n,parts[1])};
   });
   fs.mkdirSync(dest,{recursive:true});
   const cover=[path.join(src,'art','web','ca-b'+b.num+'-cover.jpg'),path.join(src,'art','pics','ca-b'+b.num+'-cover.png')].find(f=>fs.existsSync(f))||'';
   const coverName='cover'+path.extname(cover);if(cover)fs.copyFileSync(cover,path.join(dest,coverName));
   const coverImg=cover?'<img class="cover" src="'+coverName+'" alt="'+esc(b.title)+' cover" width="190" height="285">':'';
-  const list=chapters.map(c=>'<li><a href="'+c.file+'.html">'+esc(c.title)+'</a></li>').join('');
+  const list=chapters.map(c=>'<li><a href="'+c.file+'.html">'+titleHtml(c)+'</a></li>').join('');
   fs.writeFileSync(path.join(dest,'index.html'),page(b.title,false,coverImg+'<p class="kicker">Code Aleph · Book '+b.num+'</p><h1>'+esc(b.title)+'</h1><p>'+esc(b.blurb)+'</p><div class="actions"><a class="button" href="ch01.html">Start reading</a></div><h2>All 40 chapters</h2><ol class="list">'+list+'</ol>'));
   const leaves = chapters.flatMap(c=>splitStory(c.story).map((body,i,all)=>({c,body,i,len:all.length,file:c.file+(i?'-p'+(i+1):'')+'.html',pics:[]})));
   for(const c of chapters){
@@ -227,8 +239,8 @@ function buildBook(src, dest, b) {
   for(const [i,l] of leaves.entries()){
     const {c}=l, prev=leaves[i-1], next=leaves[i+1];
     const extras=l.i===l.len-1&&c.extras?'<details><summary>Keeper Notebook and Code Corner</summary>'+studentMarkdown(c.extras)+'</details>':'';
-    const body=leafHeader('Chapter '+c.n+' of '+chapters.length, i+1,leaves.length)+'<h1>'+esc(c.title)+'</h1><article class="story">'+storyWithPictures(l,dest,kit)+'</article>'+extras+turns(prev?.file,next?.file,'./');
-    fs.writeFileSync(path.join(dest,l.file),page(c.title,true,body,'leaf'));
+    const body=leafHeader('Chapter '+c.n+' of '+chapters.length, i+1,leaves.length)+'<h1>'+titleHtml(c)+'</h1><article class="story">'+storyWithPictures(l,dest,kit)+'</article>'+extras+turns(prev?.file,next?.file,'./');
+    fs.writeFileSync(path.join(dest,l.file),page(c.titleEn||c.title,true,body,'leaf'));
   }
   return chapters.length;
 }
@@ -256,15 +268,21 @@ function storyWithPictures(l,dest,kit){
 /* Keep paragraph pauses and riddle lines. A short page is intentional on a
    Chromebook; it scrolls as necessary at larger zoom, never hides words. */
 function splitStory(text){
-  const groups=text.trim().split(/\r?\n[ \t]*\r?\n/), pages=[];
+  /* Pages of about 120-230 words. A scene break ("---") is the best place to turn the page, and never sits at
+     the top or bottom of one; a last scrap under 60 words joins the page before (audit 2026-12-10). */
+  const groups=text.trim().split(/\r?\n[ \t]*\r?\n/), pages=[], isBreak=g=>/^\s*(?:-{3,}|\*{3,})\s*$/.test(g);
+  const words=g=>isBreak(g)?0:g.trim().split(/\s+/).length;
   let acc=[], n=0;
-  for(const g of groups){
-    const w=g.trim().split(/\s+/).length;
-    if(n>=120&&n+w>230){pages.push(acc.join('\n\n')); acc=[]; n=0;}
+  const close=()=>{while(acc.length&&isBreak(acc[acc.length-1]))acc.pop();if(acc.length)pages.push(acc);acc=[];n=0;};
+  groups.forEach((g,k)=>{
+    if(isBreak(g)){ if(n>=120)close(); else if(acc.length)acc.push(g); return; }
+    const w=words(g);
+    if(n>=120&&n+w>230)close();
     acc.push(g); n+=w;
-  }
-  if(acc.length)pages.push(acc.join('\n\n'));
-  return pages;
+  });
+  if(acc.length){const tail=acc.filter(g=>!isBreak(g)).reduce((t,g)=>t+words(g),0);
+    if(tail<60&&pages.length){pages[pages.length-1].push('---',...acc);acc=[];}else close();}
+  return pages.map(p=>{while(p.length&&isBreak(p[0]))p.shift();while(p.length&&isBreak(p[p.length-1]))p.pop();return p.join('\n\n');});
 }
 const bookTools='<div class="reader-tools"><button type="button" class="button" data-bookmark hidden>Bookmark page</button><details class="reader-look" data-reading-look hidden><summary>Reading settings</summary><div class="reader-choices"><label>Font<select aria-label="Font" data-reading-pref="type"><option value="book">Book serif</option><option value="clear">Clear sans</option><option value="wide">Wide text</option></select></label><label>Text size<select aria-label="Text size" data-reading-pref="size"><option value="small">Smaller</option><option value="medium">Medium</option><option value="standard" selected>Standard</option><option value="large">Large</option><option value="largest">Largest</option></select></label><label>Paper<select aria-label="Paper" data-reading-pref="paper"><option value="warm">Warm paper</option><option value="white">White paper</option><option value="night">Night</option></select></label></div></details></div>';
 const leafHeader=(label,i,n)=>'<div class="page-head"><div><p class="kicker">'+esc(label)+'</p><span>Page '+i+' of '+n+'</span></div>'+bookTools+'</div><p class="status" data-book-status role="status"></p>';
