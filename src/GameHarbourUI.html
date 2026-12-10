@@ -382,6 +382,8 @@
         if (Z.ghost) { var ga = Z.missT != null && Z.ghostV != null ? Math.max(0, 1 - (t - Z.missT) / 2.4) : 0; Z.ghost.visible = ga > 0; if (ga > 0) { Z.ghost.position.set(0, lockY(Z.lock) - DEPTH + Z.ghostV * DEPTH + 0.03, -Z.lock * LOCK); Z.ghost.material.opacity = Math.min(1, ga * 2) * (Z.reduce ? 1 : 0.75 + 0.25 * Math.sin(t * 8)); } }   /* after a miss: a gold line where the water should be, above or below his own */
         var g = Z.gates[Z.lock]; if (g) g.children.forEach(function (hg) { hg.rotation.y = hg.userData.sd * (open * 1.35) + shake; });
         var tz = -Z.lock * LOCK, ty = lockY(Z.lock) - DEPTH + Z.level * DEPTH + 0.05;
+        if (!Z.spray) { var T9 = S.THREE, sm = new T9.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4, transparent: true, opacity: 0.9 }), sg = new T9.SphereGeometry(0.17, 7, 5); Z.spray = []; for (var sq = 0; sq < 22; sq++) { var dr = new T9.Mesh(sg, sm); dr.visible = false; S.scene.add(dr); Z.spray.push(dr); } Z.sprayM = sm; }
+        var sa = Z.splashT != null ? t - Z.splashT : 9; Z.spray.forEach(function (dr, q) { var on = sa < 0.9; dr.visible = on; if (!on) return; var an = q / 22 * Math.PI * 2, rr = 0.7 + sa * (2.4 + (q % 3) * 0.6); dr.position.set(Math.cos(an) * rr * 0.9, Z.boatY + 0.4 + sa * (3.6 + (q % 4) * 0.5) - sa * sa * 4.5, Z.boatZ - 2.2 + Math.sin(an) * rr * 0.5); }); if (Z.sprayM) Z.sprayM.opacity = Math.max(0, 0.9 - (sa / 0.9) * 0.9);   /* spray at the bow: up, out and gone in under a second */
         var gb = Z.gates[Z.lock - 1]; if (gb && Math.abs(Z.boatZ - tz) < 1.2) gb.children.forEach(function (hg) { hg.rotation.y += (0 - hg.rotation.y) * Math.min(1, dt * (Z.reduce ? 60 : 2)); });   /* once the boat is in, the gates behind it swing shut: a lock is only ever full with its gates closed */
         Z.boatZ += (tz - Z.boatZ) * Math.min(1, dt * (Z.reduce ? 60 : 1.4)); Z.boatY += (ty - Z.boatY) * k;
         Z.boat.position.set(0, Z.boatY + (Z.reduce ? 0 : Math.sin(t * 1.6) * 0.03), Z.boatZ); Z.boat.rotation.z = Z.reduce ? 0 : Math.sin(t * 1.1) * 0.015;
@@ -397,6 +399,7 @@
       });
     }
     function next(r) { if (!Z || !Z.S || Z.S.flat) return; var t = Z.S.time;
+      if (r.ok && !Z.reduce) Z.splashT = t;   /* a burst of spray at the boat: the right answer has a moment of its own */
       if (r.ok) { Z.want = 1; Z.openT = t + (Z.reduce ? 0 : 0.25); Z.goT = t; Z.busy = true; Z.pend = null;   /* he sees it: the lock tops up, the gates swing, then the boat glides on */
         setTimeout(function () { if (!Z) return; Z.lock = Math.min(Z.water.length - 2, Z.lock + 1); Z.openT = null; Z.level = 0; Z.want = Z.pend != null ? Z.pend : 0; Z.busy = false; Z.pend = null; }, Z.reduce ? 30 : 1000); }
       else { Z.missT = t; Z.want = Z.base == null ? 0 : Z.base; var it = r.item || {}, d = it.d || [];   /* his water stays at his mark; the right level glows gold beside it */
