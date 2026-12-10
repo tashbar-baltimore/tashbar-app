@@ -20,13 +20,27 @@ in our Drive library, so that we can put them into the app appropriately." Order
   (ch26-3, ch29-1), holly berries out (ch32-2), an unclear figure faded (ch8-empty-wall), the print fold seam out of 14 spreads.
   Order 30 (ca-b1-ch15-1, ca-b1-ch9-3) emailed to the image account.
 - 2026-12-09: Drive picture list made (above).
+-- 2026-12-09 20:30: Order 30 back; Code Aleph Book 1 has all 115 chapter pictures + cover in code-aleph (live at the next publish).
+  Print note: in ca-b1-ch15-1 Zeidy's face is about 7% left of the spread's middle; the designer should check the fold.
+
+- 2026-12-10: 13 returned reading pictures live (#1419; G4 READ.LIT x10, G5 READ.FLU x3; newsboy sign blurred). Took over from the
+  quiet "seat-pictures" session (session_013qb..., unreachable). Still open: read-lit-chanukah-bubby (candles visible; story says missing:
+  re-order), read-lit-soup-neighbor, read-lit-science-fair-volcano, read-lit-chain-of-events (cards rebuilt; no spot now).
+  world-* pictures in Drive belong to the Academy builder (branch sweet-euler); ycw-/ycb-/core-* uploads are copies of art/ already in the app.
 
 ## Next step
-Put the pictures that came back for waiting lessons into their lessons (about 96, ordered in `QUEUE.md` and `docs/art-orders/*.md`,
-in Drive since 2026-12-01..06, never installed). Per picture: download from Drive, check the picture rules, `install_pic.py` (webp <=1100 px,
-<=195 KB + original jpg), put it in the lesson spot its order names only where it fits the lesson as it is now, `node tools/art-catalog.js`
-and fill the row, mark the order line DONE. One pull request per few units.
-Then: the Code Aleph cast references and the Hidden Library map (11 files, in Drive, not yet in code-aleph art/pics).
+1. (Checked 08:25) The 6 rd4-mainidea-* pictures match no order in any branch and no lesson now (no Erie Canal, monarch, umbrella or
+   headline text in G4 Reading); another builder is likely making a new G4 main-idea unit. Leave them in Drive for that builder; place
+   them only once a lesson for them is on main.
+2. The 34 items with no unit (scratchpad todo-nounit.json is gone after a restart: rebuild from the Drive sheet "not yet" rows):
+   G2 picture books g2-lemon (F.G2.06), g2-sail (F.G2.04); READ.VOC.L05.02/.07/.08; sign-in door pictures (likely replaced).
+3. Re-order 2026-12-09 12:30 came back 2026-12-10 14:44: all 5 checked (no steeples, boy reads as a boy, exactly 5 cups)
+   and placed as openings: WRIT.PARA.L06.07, WRIT.PARA.L05.21, SS.HIST.L06.01, READ.LIT.L06.03, READ.COMP.L06.07.
+4. G5 READ.FLU batch (QUEUE G5-READ.FLU-6..15) came 2026-12-10 14:34-14:49 and is placed: L06.16 hook+Try 2, L06.17 hook+Try 1,
+   L06.18 Learn 1+Try 3 (chess hook kept: its words are about chess), L06.19 hook+Try 1, L06.20 hook, L06.22 Try 2 (trench hook from #1417 kept).
+5. read-lit-chanukah-bubby re-ordered 2026-12-10 (same thread): menorah EMPTY, Refael with empty box, Yaakov with the bag in his coat.
+   When it comes: READ.LIT.L05.03 hook (U_G4_READ_LIT.html), 1100x620.
+   The -alt versions stay in Drive. game-tower-* files in the inbox belong to a game builder (no order in QUEUE): left alone.
 
 ## Decisions
 - A picture that breaks a rule in a small way is retouched (crosses, holly, a fold seam); the Drive original stays untouched. The HoS is told.
