@@ -100,11 +100,11 @@ function watch(){
   const L=S.L,W=L.watch,n=S.ws||1,st=W.steps[n-1],mark={};
   W.steps.slice(0,n).forEach((s,k)=>(s.hl||[]).forEach(x=>mark[x]={k,tag:s.tag||''}));
   const end=n>=W.steps.length;
-  shell(`<h1>${esc((W.title||'').replace(/^Watch me:\s*/,''))}</h1>
+  shell(`<p class="lead">Watch me answer this question:</p><h1>${esc((W.title||'').replace(/^Watch me:\s*/,''))}</h1>
   ${W.pic?`<img class="pic" src="${IMG(W.pic)}" alt="">`:''}${W.vis?`<div class="vis">${W.vis}</div>`:''}
   ${W.text?`<div class="passage">${W.text.map((s,i)=>mark[i]?`<span class="s mk mk${mark[i].k}">${s}</span> `:`<span class="s">${s}</span> `).join('')}</div>`:''}
   ${end&&W.result?`<div class="frame">${W.result}</div>`:`<div class="tsay">${st.say||`${st.q} <b>${st.a}</b>`}</div>`}
-  <button class="go" id="nx">${end?'Let’s do one together':'Next'}</button>`);
+  <button class="go" id="nx">${end?'Now you try, with my help':'Next'}</button>`);
   $('#nx').onclick=()=>{if(!end){S.ws=n+1;watch();}else{S.scr=3;S.i=0;S.j=0;draw();}};
 }
 

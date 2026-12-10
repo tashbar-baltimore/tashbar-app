@@ -49,3 +49,4 @@ textarea.wr{width:100%;min-height:96px;border:2px solid #d8ccb1;border-radius:12
 .passage.tap .s.lit{background:#fbe7a6;font-weight:600}
 h1.qh{font-size:clamp(22px,3.6vw,30px);margin:0 auto 12px}
 .remind{background:#eef6f1;border:0;border-radius:12px;padding:8px 14px;margin:0 0 12px;font:600 16px system-ui;text-align:center;color:#1d6b52}
+.lead{text-align:center;font:600 16px system-ui;color:#6b6352;margin:0}
