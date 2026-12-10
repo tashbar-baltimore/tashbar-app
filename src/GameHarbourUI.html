@@ -99,6 +99,7 @@
     if (op === 'm') return grid(b) + '<div>' + b + ' cents is ' + b + ' of the 100 cents in a dollar.</div>';
     var pct = op === '%.' ? a : clean(a / b * 100);
     if (op === 'f.' && isFinite(hn) && (hn > 1 || hn < 0)) return grid(pct) + '<div>You wrote ' + hn + '. ' + (hn > 1 ? 'That is more than one whole lock, not ' + a + (b === 10 ? ' tenths' : ' hundredths') + '.' : 'A lock cannot hold less than empty.') + ' ' + a + '/' + b + ' fills ' + pct + ' of 100, so it is ' + r + '.</div>';   /* the common slip: 5 for 5/10 */
+    if (op === 'f.' && isFinite(hn) && hn !== r && Math.abs(hn * 100 - Math.round(hn * 100)) > 1e-9) return grid(pct) + '<div>Your ' + hn + ' has ' + (String(hn).split('.')[1] || '').length + ' digits after the point: ' + ((String(hn).split('.')[1] || '').length === 3 ? 'that is thousandths' : 'that is smaller than hundredths') + ', not hundredths. ' + a + '/' + b + ' fills ' + pct + ' of 100, so it is ' + r + '.</div>';   /* 0.037 for 37/100: no grid can show 3.7 squares, so name the place instead (review 9) */
     if (op === 'f.' && isFinite(hn) && hn !== r) return grid(pct, clean(hn * 100)) + '<div>Your ' + hn + ' fills ' + clean(hn * 100) + ' of 100. ' + a + '/' + b + ' fills ' + pct + ' of 100, so it is ' + r + '.</div>';   /* names his mistake: 0.25 fills 25 squares, 3/10 fills 30 */
     return grid(pct) + '<div>' + (op === '%.' ? a + ' of 100 squares is ' + r + '.' : a + '/' + b + ' fills ' + pct + ' of 100 squares: ' + (op === 'f%' ? pct + '%' : r) + '.') + '</div>';
   }
