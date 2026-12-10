@@ -23,6 +23,11 @@ in our Drive library, so that we can put them into the app appropriately." Order
 -- 2026-12-09 20:30: Order 30 back; Code Aleph Book 1 has all 115 chapter pictures + cover in code-aleph (live at the next publish).
   Print note: in ca-b1-ch15-1 Zeidy's face is about 7% left of the spread's middle; the designer should check the fold.
 
+- 2026-12-10: 13 returned reading pictures live (#1419; G4 READ.LIT x10, G5 READ.FLU x3; newsboy sign blurred). Took over from the
+  quiet "seat-pictures" session (session_013qb..., unreachable). Still open: read-lit-chanukah-bubby (candles visible; story says missing:
+  re-order), read-lit-soup-neighbor, read-lit-science-fair-volcano, read-lit-chain-of-events (cards rebuilt; no spot now).
+  world-* pictures in Drive belong to the Academy builder (branch sweet-euler); ycw-/ycb-/core-* uploads are copies of art/ already in the app.
+
 ## Next step
 1. (Checked 08:25) The 6 rd4-mainidea-* pictures match no order in any branch and no lesson now (no Erie Canal, monarch, umbrella or
    headline text in G4 Reading); another builder is likely making a new G4 main-idea unit. Leave them in Drive for that builder; place
