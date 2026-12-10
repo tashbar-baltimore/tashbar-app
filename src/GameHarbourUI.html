@@ -382,6 +382,7 @@
         if (Z.ghost) { var ga = Z.missT != null && Z.ghostV != null ? Math.max(0, 1 - (t - Z.missT) / 2.4) : 0; Z.ghost.visible = ga > 0; if (ga > 0) { Z.ghost.position.set(0, lockY(Z.lock) - DEPTH + Z.ghostV * DEPTH + 0.03, -Z.lock * LOCK); Z.ghost.material.opacity = Math.min(1, ga * 2) * (Z.reduce ? 1 : 0.75 + 0.25 * Math.sin(t * 8)); } }   /* after a miss: a gold line where the water should be, above or below his own */
         var g = Z.gates[Z.lock]; if (g) g.children.forEach(function (hg) { hg.rotation.y = hg.userData.sd * (open * 1.35) + shake; });
         var tz = -Z.lock * LOCK, ty = lockY(Z.lock) - DEPTH + Z.level * DEPTH + 0.05;
+        var gb = Z.gates[Z.lock - 1]; if (gb && Math.abs(Z.boatZ - tz) < 1.2) gb.children.forEach(function (hg) { hg.rotation.y += (0 - hg.rotation.y) * Math.min(1, dt * (Z.reduce ? 60 : 2)); });   /* once the boat is in, the gates behind it swing shut: a lock is only ever full with its gates closed */
         Z.boatZ += (tz - Z.boatZ) * Math.min(1, dt * (Z.reduce ? 60 : 1.4)); Z.boatY += (ty - Z.boatY) * k;
         Z.boat.position.set(0, Z.boatY + (Z.reduce ? 0 : Math.sin(t * 1.6) * 0.03), Z.boatZ); Z.boat.rotation.z = Z.reduce ? 0 : Math.sin(t * 1.1) * 0.015;
         Z.gauge.position.set(-WIDE / 2 + 0.12, lockY(Z.lock) - DEPTH, -Z.lock * LOCK - 1.6); Z.mark.position.y = Z.level * DEPTH;
@@ -426,7 +427,7 @@
       destroy: function () { if (on === 'sketch') sketch.destroy(); if (Z && Z.S) Z.S.destroy(); Z = null; on = null; }
     };
   }
-  function rainLock(it) {   /* every 4th lock (2, 6, 10 ...) a boat has just gone up, so the lock is full: he lets the water down to his mark (never a lock he types) */
+  function rainLock(it) {   /* every 4th lock (2, 6, 10 ...) too much water came in: the lock is full, he lets it down to his mark (never a lock he types) */
     var s = window.TLGAME && window.TLGAME.state && window.TLGAME.state(), n = s && s.round ? s.round.stones || 0 : 0; return !!(it && it.op === 'f.' && !it.follow && n % 4 === 2); }
   function rampStage(lv, st, items) {   /* easy to hard inside one run (core ramp hook): tenths, then whole tenths as hundredths (30/100), then 47/100, then all (the 0.07 trap) */
       if (lv === 'D1') return st < 2 ? items.filter(function (d) { return d[1] === 10 && d[0] !== 5; }) : st < 4 ? items.filter(function (d) { return (d[1] === 10 && d[0] !== 5) || d[0] >= 10; }) : null;   /* review 9: tenths for 2 locks, then 47/100 from lock 3, then everything (7/100) from lock 5; never 5/10 early */
@@ -473,7 +474,7 @@
     },
     howTo: function (it) { var lv = lvOf(it.lv) || { op: it.op, id: it.lv }; return { steps: steps(lv, it.d[0], it.d[1]).concat(['Now you try: ' + text(lv.op, it.d[0], it.d[1]) + '.']), example: example(it) }; },
     why: why,
-    hud: function (R) { var ch = (R && R.lv && (lvOf(R.lv) || {}).ch) || ''; var st = (R && R.stones) || 0, need = (R && R.need) || 20, left = need - st, goal = ch === 'c1' && R && R.item && rainLock(R.item) ? 'A boat just went up. Let the water down.' : ch === 'c1' ? (left <= 3 ? 'The shul is in sight!' : st >= need / 2 ? 'Past halfway up the hill' : st >= 5 ? 'Climbing the green hill' : 'Up the hill to the shul') : { c2: 'Steer past the cranes', c3: 'Cross the Ice Channel' }[ch];   /* a story line that moves with every lock, not words about the app */ return goal && window.TLK ? TLK.pill('now', goal) : ''; },
+    hud: function (R) { var ch = (R && R.lv && (lvOf(R.lv) || {}).ch) || ''; var st = (R && R.stones) || 0, need = (R && R.need) || 20, left = need - st, goal = ch === 'c1' && R && R.item && rainLock(R.item) ? 'Too much water came in. Let it down to the mark.' : ch === 'c1' ? (left <= 3 ? 'The shul is in sight!' : st >= need / 2 ? 'Past halfway up the hill' : st >= 5 ? 'Climbing the green hill' : 'Up the hill to the shul') : { c2: 'Steer past the cranes', c3: 'Cross the Ice Channel' }[ch];   /* a story line that moves with every lock, not words about the app */ return goal && window.TLK ? TLK.pill('now', goal) : ''; },
     endLines: function (s) { var l = []; if (s && s.stones != null) l.push(s.stones + ' of ' + (s.need || 20) + ' locks climbed.'); if (s && s.stones >= (s.need || 20)) l.push('The crates are at the shul, in time for Shabbos!'); return l; },
     world: W3({
       mount: function (el, api) { V = W0(); V.reduce = !!api.reduce; V.flat = !!api.flat; C = document.createElement('canvas'); C.setAttribute('aria-hidden', 'true'); el.appendChild(C); X = C.getContext('2d'); size(); window.addEventListener('resize', size); V.raf = requestAnimationFrame(frame); },
