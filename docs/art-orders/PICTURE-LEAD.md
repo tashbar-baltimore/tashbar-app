@@ -38,6 +38,8 @@ in our Drive library, so that we can put them into the app appropriately." Order
    and placed as openings: WRIT.PARA.L06.07, WRIT.PARA.L05.21, SS.HIST.L06.01, READ.LIT.L06.03, READ.COMP.L06.07.
 4. G5 READ.FLU batch (QUEUE G5-READ.FLU-6..15) came 2026-12-10 14:34-14:49 and is placed: L06.16 hook+Try 2, L06.17 hook+Try 1,
    L06.18 Learn 1+Try 3 (chess hook kept: its words are about chess), L06.19 hook+Try 1, L06.20 hook, L06.22 Try 2 (trench hook from #1417 kept).
+5. read-lit-chanukah-bubby re-ordered 2026-12-10 (same thread): menorah EMPTY, Refael with empty box, Yaakov with the bag in his coat.
+   When it comes: READ.LIT.L05.03 hook (U_G4_READ_LIT.html), 1100x620.
    The -alt versions stay in Drive. game-tower-* files in the inbox belong to a game builder (no order in QUEUE): left alone.
 
 ## Decisions
