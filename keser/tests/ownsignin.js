@@ -36,15 +36,15 @@ module.exports = async (browser) => {
       await snap('1-sign-in');
       /* new here */
       await pg.click('#toNew'); await pg.fill('#first', 'Rivka'); await pg.fill('#last', 'Made-up'); await pg.click('#grades button >> text=4');
-      await keys('2468'); await pg.waitForTimeout(700);
-      if (!/house/i.test(await pg.textContent('#msg'))) say('Make my sign-in does not ask her to tap her house');
-      await pg.click('#houses [data-h="malchus"]');
+      /* her house is not needed to make her sign-in (M. Heinemann 2026-12-10: "let someone create an account without clicking or choosing a house") */
+      if (!(await pg.isVisible('#hnote'))) say('Make my sign-in does not say she may skip her house');
       { const f = await fits(); f.bad.forEach(say); if (f.wide) say('Make my sign-in is wider than the screen'); }
       await snap('2-new-here');
       await keys('2468'); await pg.waitForTimeout(200);
-      if (!/again/i.test(await pg.textContent('#ask'))) say('after 4 numbers it does not ask for the same 4 again');
+      if (!/again/i.test(await pg.textContent('#ask'))) say('with no house tapped, 4 numbers do not go on to "the same 4 again" (' + (await pg.textContent('#msg')) + ')');
       await keys('1111'); await pg.waitForTimeout(700);
       if (!/not the same/i.test(await pg.textContent('#msg'))) say('two different entries are not caught');
+      await pg.click('#houses [data-h="malchus"]');   /* she may still tap it */
       await keys('2468'); await pg.waitForTimeout(200); await keys('2468');
       if (!(await pg.waitForURL(/world\.html/, { timeout: 10000 }).then(() => true, () => false))) { say('after Make my sign-in she does not go into her world (' + (await pg.textContent('#msg')) + ')'); await ctx.close(); continue; }
       await pg.waitForTimeout(800);
@@ -72,6 +72,20 @@ module.exports = async (browser) => {
         if (b.wide) say('the house points board is wider than the screen'); }
       await pg.waitForTimeout(900); await snap('4-house-board'); { const ok = await pg.evaluate(() => { const x = document.getElementById('bClose').getBoundingClientRect(), e = document.elementFromPoint(x.left + x.width / 2, x.top + x.height / 2); return !!e && !!e.closest('#bClose'); }); if (!ok) say('something covers the X on the House Points board, so a tap does not reach it'); }
       await pg.click('#bClose', { force: true }); if (!(await pg.evaluate(() => document.getElementById('board').hidden))) say('the X does not close the House Points board');
+      /* her gems show inside each game too (M. Heinemann 2026-12-10) */
+      await pg.goto(url + 'gematria/'); await pg.waitForFunction(() => window.KGEM);
+      if (!(await pg.waitForFunction(() => { const c = document.querySelector('.k-gemchip'); return c && !c.hidden && /^\d+$/.test(c.querySelector('b').textContent); }, null, { timeout: 6000 }).then(() => true, () => false))) say('Gematria does not show her gems');
+      else { const n = await pg.evaluate(() => document.querySelector('.k-gemchip b').textContent); if (n !== (await pg.evaluate(() => 0)) + '' && !/^1[0156]$/.test(n)) say('Gematria shows the wrong gem count (' + n + ')'); }
+      await snap('4b-gems-in-gematria');
+      if (!(await pg.evaluate(() => !!(window.SND && SND.keser && SND.right && SND.levelup)))) say('Gematria does not load the Keser sound kit (sound.js)');
+      await pg.goto(url + 'rashi/'); await pg.waitForTimeout(1500);
+      if (!(await pg.evaluate(() => { const c = document.querySelector('.k-gemchip'); return !!c && !c.hidden; }))) say('Rashi does not show her gems');
+      await snap('4c-gems-in-rashi');
+      await pg.goto(url + 'world.html'); await pg.waitForTimeout(800);
+      await pg.goto(url + 'home.html'); await pg.waitForFunction(() => window.KHOME); await pg.click('.choice[data-go="kodesh"]'); await pg.waitForSelector('#clab', { timeout: 20000 }); await pg.waitForTimeout(1500);
+      if (!(await pg.evaluate(() => { const c = document.querySelector('.k-gemchip'); return !!c && !c.hidden; }))) say('the Kodesh lab does not show her gems');
+      await snap('4d-gems-in-kodesh'); await pg.evaluate(() => window.CLAB && CLAB.close && CLAB.close()); await pg.waitForTimeout(900); await pg.goto(url + 'world.html'); await pg.waitForTimeout(900);
+      if (await pg.evaluate(() => { const c = document.querySelector('.k-gemchip'); return !!c && !c.hidden; })) say('the gem count stays on her world page after the lab closes (her world has its own)');
       /* sign out, then in again with her name and code */
       await pg.click('#signout'); if (!(await pg.waitForURL(/signin\.html/, { timeout: 8000 }).then(() => true, () => false))) say('Sign out does not go back to the sign-in');
       await pg.waitForFunction(() => window.KSIGN);
