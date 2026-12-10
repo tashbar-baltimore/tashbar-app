@@ -100,11 +100,11 @@ function watch(){
   const L=S.L,W=L.watch,n=S.ws||1,st=W.steps[n-1],mark={};
   W.steps.slice(0,n).forEach((s,k)=>(s.hl||[]).forEach(x=>mark[x]={k,tag:s.tag||''}));
   const end=n>=W.steps.length;
-  shell(`<p class="lead">Watch me answer this question:</p><h1>${esc((W.title||'').replace(/^Watch me:\s*/,''))}</h1>
+  shell(`<div class="watchjob">👀 This one is MY turn. You just watch how I do it.<br><span>Then it is your turn.</span></div><div class="qcard"><small>QUESTION</small>${esc((W.title||'').replace(/^Watch me:\s*/,''))}</div>
   ${W.pic?`<img class="pic" src="${IMG(W.pic)}" alt="">`:''}${W.vis?`<div class="vis">${W.vis}</div>`:''}
-  ${W.text?`<div class="passage">${W.text.map((s,i)=>mark[i]?`<span class="s mk mk${mark[i].k}">${s}</span> `:`<span class="s">${s}</span> `).join('')}</div>`:''}
-  ${end&&W.result?`<div class="frame">${W.result}</div>`:`<div class="tsay">${st.say||`${st.q} <b>${st.a}</b>`}</div>`}
-  <button class="go" id="nx">${end?'Now you try, with my help':'Next'}</button>`);
+  ${W.text?`<div class="passage">${W.text.map((s,i)=>mark[i]?`<span class="s mk mk${mark[i].k}${mark[i].k===n-1&&!end?' cur':''}">${s}</span> `:`<span class="s">${s}</span> `).join('')}</div>`:''}
+  ${end&&W.result?`<div class="tsay"><small>MY ANSWER</small>${W.result}</div>`:`<div class="tsay"><small>STEP ${n} · WHAT I DO</small>${st.say||`${st.q} <b>${st.a}</b>`}</div>`}
+  <button class="go" id="nx">${end?'Your turn! I will help':'Show me the next step'}</button>`);
   $('#nx').onclick=()=>{if(!end){S.ws=n+1;watch();}else{S.scr=3;S.i=0;S.j=0;draw();}};
 }
 
@@ -129,12 +129,13 @@ function gameCard(){
 }
 
 /* ---------- items ---------- */
-const DO={choice:'',tap:'Tap the sentence (or word) in the text.',order:'Tap them in order: first, then next, to last.',build:'Tap the pieces to fill the boxes, left to right.',write:'Write it in the box. Then tap “Check my answer”.'};
-function qline(it){if(it.ask)return `<p class="q">${it.q}</p>`;const d=DO[it.k]||'';return d&&!/\b(tap|write|build|put)\b/i.test((it.q||'').replace(/<[^>]+>/g,''))?`<p class="do">${d}</p>`:'';}
+const DO={choice:'Tap the answer that is right.',tap:'Tap the sentence (or word) in the text.',order:'Tap them in order: first, then next, to last.',build:'Tap the pieces to fill the boxes, left to right.',write:'Write it in the box. Then tap “Check my answer”.'};
+function todo(t){return t?`<div class="todo"><span class="ic">👇</span>${t.replace(/\b(tap|pick|find|read|write|fill)\b/gi,'<b>$1</b>')}</div>`:'';}
+function qline(it){if(it.ask)return todo(it.q);const d=DO[it.k]||'';return /\b(tap|write|build|put)\b/i.test((it.q||'').replace(/<[^>]+>/g,''))&&!it.ask?todo(d):todo(d);}
 function head(it,o){
   return `${o.dots||''}
-  <h1 class="qh">${it.ask||it.q||S.L.Q}</h1>
-  ${it.pic?`<img class="pic" ${it.small?`style="max-height:190px;object-position:${it.pos||'center 30%'}"`:''} src="${IMG(it.pic)}" alt="">`:''}${it.vis?`<div class="vis">${it.vis}</div>`:''}
+  <div class="qcard"><small>QUESTION</small>${it.ask||it.q||S.L.Q}</div>
+  ${it.pic?`<img class="pic" style="${it.small?'max-height:190px;':''}object-position:${it.pos||'center 30%'}" src="${IMG(it.pic)}" alt="">`:''}${it.vis?`<div class="vis">${it.vis}</div>`:''}
   ${it.text&&it.k!=='tap'?`<div class="passage">${[].concat(it.text).map((x,i)=>`<span class="s ${o.lit&&o.lit.has(i)?'lit':''}">${x}</span>`).join(' ')}</div>`:''}${it.k!=='tap'?(o.pre||''):''}
   ${o.hint&&it.hint?`<div class="hint"><b>Hint:</b> ${it.hint}</div>`:''}
   ${it.k==="tap"?"":qline(it)}`;
@@ -153,7 +154,7 @@ function item(it,o){
     shell(head(it,o)+`<div class="choices">${opts.map((x,j)=>`<button class="ch" data-j="${j}"${x[1]===true?' data-ok="1"':''}>${x[0]}</button>`).join('')}</div>`+nx);
     document.querySelectorAll('.choices .ch').forEach(b=>b.onclick=()=>{const x=opts[b.dataset.j];if(x[1]===true){b.classList.add('ok');win();}else fail(x[1],b);});
   }else if(it.k==='tap'){
-    shell(head(it,o)+`<div class="passage tap">${it.text.map((s,i)=>`<span class="s ${o.lit&&o.lit.has(i)?'lit':''}" data-i="${i}">${s}</span> `).join('')}</div>${o.pre||''}${qline(it)}`+nx);
+    shell(head(it,o)+qline(it)+`<div class="passage tap">${it.text.map((s,i)=>`<span class="s ${o.lit&&o.lit.has(i)?'lit':''}" data-i="${i}">${s}</span> `).join('')}</div>${o.pre||''}`+nx);
     document.querySelectorAll('.passage.tap .s').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(it.ok.includes(i)){b.classList.add('ok');win();}else fail((it.no&&it.no[i])||it.nomsg,b);});
   }else if(it.k==='order'){
     const ord=shuffle(it.steps.map((t,j)=>[t,j]));let next=0;

@@ -50,3 +50,14 @@ textarea.wr{width:100%;min-height:96px;border:2px solid #d8ccb1;border-radius:12
 h1.qh{font-size:clamp(22px,3.6vw,30px);margin:0 auto 12px}
 .remind{background:#eef6f1;border:0;border-radius:12px;padding:8px 14px;margin:0 0 12px;font:600 16px system-ui;text-align:center;color:#1d6b52}
 .lead{text-align:center;font:600 16px system-ui;color:#6b6352;margin:0}
+.qcard{background:#fff;border:3px solid #2c5d8f;border-radius:18px;padding:10px 18px 14px;margin:0 0 14px;text-align:center;font:700 clamp(22px,3.4vw,28px)/1.25 Georgia,serif;color:#1f2a2e}
+.qcard small{display:block;font:800 12px system-ui;letter-spacing:.14em;color:#2c5d8f;margin-bottom:4px}
+.todo{position:relative;background:#fff4cc;border:3px solid #f2b01e;border-radius:16px;padding:12px 16px;margin:6px 0 20px;font:600 clamp(19px,2.6vw,22px)/1.35 system-ui;text-align:center;color:#2a2105}
+.todo b{font-weight:900;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px;text-decoration-color:#f2b01e}
+.todo:after{content:'';position:absolute;left:50%;bottom:-15px;margin-left:-13px;border:13px solid transparent;border-top-color:#f2b01e;border-bottom:0}
+.todo .ic{font-size:24px;margin-right:8px}
+.watchjob{background:#e8f0fa;border:3px dashed #2c5d8f;border-radius:16px;padding:10px 14px;font:800 clamp(18px,2.4vw,21px)/1.35 system-ui;text-align:center;margin:0 0 14px;color:#1e4570}.watchjob span{font-weight:600;font-size:.85em}
+.tsay{position:relative;background:#fff;border:3px solid #1d6b52;border-radius:18px;padding:12px 18px 14px;margin:14px 0 16px;font:500 clamp(19px,2.6vw,22px)/1.45 system-ui;text-align:center}
+.tsay small{display:block;font:800 12px system-ui;letter-spacing:.12em;color:#1d6b52;margin-bottom:4px}
+.tsay:before{content:'';position:absolute;left:50%;top:-15px;margin-left:-13px;border:13px solid transparent;border-bottom-color:#1d6b52;border-top:0}
+.s.mk.cur:before{content:'👉 '}.s.mk.cur{outline:3px solid #1d6b52;outline-offset:2px}
