@@ -51,6 +51,7 @@ function climb(){if(!LEVELED(S.mode)||G.lv>=LEVELS.length){return ''}
     try{if(window.KGIRL&&KGIRL.on)KGIRL.done('Gematria Level '+(G.lv-1))}catch(e){}}
   gsave(); drawLevel();
   if(!up) return '';
+  try{if(window.SND)setTimeout(SND.levelup,380)}catch(e){}
   const msg='<div class="levelup" role="status"><b>Level '+up+'!</b> You did 20 right. Now: '+LEVELS[up-1].name+' — '+LEVELS[up-1].what+'.</div>';
   if(S.mode==='light'){const b=$('lvToast');b.innerHTML=msg;b.hidden=false;clearTimeout(b._t);b._t=setTimeout(()=>{b.hidden=true},2600);return ''}
   return msg}
@@ -75,7 +76,7 @@ const card=$('card');
 
 function stats(){$('score').textContent=S.score;$('streak').textContent=S.streak;$('best').textContent=S.best}
 const MODE={decode:'Code Breaker',build:'Number Builder',bamidbar:'Find It Bamidbar',puzzle:'Puzzles',light:'Lightning'};
-function gem(ok){ try{ if(window.KGIRL&&KGIRL.on){ const q=S.q==null?'':(typeof S.q==='object'?(S.q.q||S.q.stage||JSON.stringify(S.q).slice(0,80)):String(S.q)); KGIRL.step('Gematria '+MODE[S.mode],q,ok); } }catch(e){} }
+function gem(ok){ try{ if(window.SND) SND[ok?'right':'wrong'](); }catch(e){} try{ if(window.KGIRL&&KGIRL.on){ const q=S.q==null?'':(typeof S.q==='object'?(S.q.q||S.q.stage||JSON.stringify(S.q).slice(0,80)):String(S.q)); KGIRL.step('Gematria '+MODE[S.mode],q,ok); } }catch(e){} }
 function right(pts=10){gem(true);S.up=climb();S.score+=pts;S.streak++;if(S.streak>S.best){S.best=S.streak;try{localStorage.setItem('gm-best',S.best)}catch(e){}}stats()}
 function wrong(){gem(false);S.up='';S.streak=0;stats()}
 

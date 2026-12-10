@@ -68,7 +68,7 @@ const starStr=n=>"★".repeat(n)+"☆".repeat(3-n);
 /* her records (girl.js): each answer is a step (a right one earns a gem), a finished round is a finished lesson */
 const LESSON={look:"Rashi Lookalikes",finals:"Rashi Final letters",letters:"Rashi Letter match",memory:"Rashi Memory",words:"Rashi Word match",odd:"Rashi Odd one out",names:"Rashi Name tags"};
 const plainQ=h=>{const d=document.createElement("div");d.innerHTML=h;return d.textContent.replace(/\s+/g," ").trim()};
-function gem(k,q,ok){try{if(window.KGIRL&&KGIRL.on)KGIRL.step(LESSON[k]||"Rashi Lab",q,ok)}catch(e){}}
+function gem(k,q,ok){try{if(window.SND)SND[ok?'right':'wrong']()}catch(e){}try{if(window.KGIRL&&KGIRL.on)KGIRL.step(LESSON[k]||"Rashi Lab",q,ok)}catch(e){}}
 /* Practice stays locked until she has done the three Learn steps (M. Heinemann 2026-12-01: "make the practice locked until the student does
    the three steps for learn"): she opens the Letter chart, gets at least 5 of 6 right in a Lookalikes quick check, and matches all the final
    letters with at most 1 mistake ("don't check it off until she knows it well enough. doesn't need to be 100% but should know it well").
@@ -256,6 +256,7 @@ function runQuiz(root,make,total,key,onExit,rec){
     let stepNote="";
     if(rec==="look"){const was=learned().includes("look");if(score>=LOOK_PASS){learnDone("look");stepNote=was?"":`<p class="stepok">✓ Step 2 done! You know your lookalikes.</p>`}
       else if(!was)stepNote=`<p class="stepno">Get ${LOOK_PASS} out of ${total} right to finish Step 2. Look at the letters again, then try once more!</p>`}
+    try{if(window.SND)setTimeout(SND.win,250)}catch(e){}
     root.innerHTML=`<div class="panel done"><div class="big" aria-label="${s} of 3 stars">${starStr(s)}</div><h3>${score} out of ${total}</h3><p>${s===3?"Excellent! You are a Rashi reader.":s===2?"Very good! Try once more for 3 stars.":"Good work. Practice makes it easier!"}</p>${stepNote}
       <div class="btnrow"><button class="btn" id="ag">Play again</button>${onExit?`<button class="btn ghost" id="bk">Back</button>`:""}</div></div>`;
     $("#ag",root).onclick=()=>{n=0;score=0;res=[];next()};
