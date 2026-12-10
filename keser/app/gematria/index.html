@@ -58,6 +58,16 @@ input:focus-visible,button:focus-visible{ outline:3px solid #E9C46A; outline-off
 .chart td{ border:1px solid var(--line); text-align:center; padding:6px 2px; } .chart .h{ font-family:var(--heb); font-size:22px; font-weight:700; display:block; } .chart small{ color:var(--muted); }
 details{ background:rgba(255,255,255,.94); border-radius:14px; padding:12px 16px; } details summary{ cursor:pointer; color:var(--accent); font-weight:600; font-size:14px; }
 .tablewrap{ overflow-x:auto; margin-top:10px; }
+.lvbox{ display:grid; gap:6px; } .lvhead{ display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; } .lvhead b{ font-size:18px; color:var(--accent); } .lvhead small{ color:var(--muted); font-size:14px; }
+.lvbar{ height:10px; border-radius:99px; background:var(--accent-soft); overflow:hidden; box-shadow:inset 0 0 0 1px var(--line); } .lvbar i{ display:block; height:100%; width:0; border-radius:99px; background:linear-gradient(90deg,#A87C2E,#E9C46A); transition:width .4s ease; }
+.lvleft{ color:var(--muted); font-size:13px; font-weight:600; }
+.lvpick{ display:flex; flex-wrap:wrap; gap:6px; } .levels .lvpick button{ min-width:44px; min-height:44px; padding:0 12px; font-size:16px; }
+.levels .lvpick button.got{ border-color:#D4AA50; background:#FFF7E3; } .levels .lvpick button[aria-pressed="true"]{ background:var(--accent); color:#fff; border-color:var(--accent); }
+.levelup{ margin-top:10px; border-radius:12px; padding:12px 16px; text-align:center; font-size:16px; background:linear-gradient(135deg,#FFF9E8,#F6E3B0); color:#4A3A10; box-shadow:inset 0 0 0 1.5px #D4AA50; animation:lvpop .5s cubic-bezier(.34,1.56,.64,1); }
+.levelup b{ display:block; font-size:24px; color:var(--accent); }
+.lvtoast{ position:fixed; left:50%; top:90px; transform:translateX(-50%); z-index:20; width:min(420px,calc(100% - 32px)); }
+@keyframes lvpop{ from{ transform:scale(.8); opacity:0 } to{ transform:none; opacity:1 } }
+@media (prefers-reduced-motion:reduce){ .levelup{ animation:none } .lvbar i{ transition:none } }
 @media (max-width:480px){ .card{ padding:14px } .key{ font-size:22px } .row,.pad{ gap:4px } .stat{ min-width:58px; padding:4px 8px } }
 @media (prefers-reduced-motion:reduce){ .timer i{ transition:none } }
 </style>
@@ -82,13 +92,16 @@ details{ background:rgba(255,255,255,.94); border-radius:14px; padding:12px 16px
       <button id="t-puzzle" data-mode="puzzle" aria-pressed="false">Puzzles</button>
       <button id="t-light" data-mode="light" aria-pressed="false">60-Second Lightning</button>
     </nav>
-    <div class="levels" id="levels"><span>Range</span>
-      <button id="l-1" data-lv="1" aria-pressed="false">1–30</button>
-      <button id="l-2" data-lv="2" aria-pressed="true">1–99</button>
-      <button id="l-3" data-lv="3" aria-pressed="false">Up to 999</button>
+    <!-- her level (M. Heinemann 2026-12-09): 20 right answers move her up; she may tap any level -->
+    <div class="levels lvbox" id="levels">
+      <div class="lvhead"><b id="lvName"></b><small id="lvWhat"></small></div>
+      <div class="lvbar" aria-hidden="true"><i id="lvBar"></i></div>
+      <small class="lvleft" id="lvLeft" aria-live="polite"></small>
+      <div class="lvpick" id="lvPick" role="group" aria-label="Pick a level"></div>
     </div>
   </div>
   <section class="card" id="card" aria-live="polite"></section>
+  <div class="lvtoast" id="lvToast" hidden></div>
   <details><summary>Show the letter chart</summary><div class="tablewrap"><table class="chart" id="chart"></table></div></details>
 </div>
 <script src="../academy.js"></script>
