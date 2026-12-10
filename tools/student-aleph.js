@@ -161,7 +161,11 @@ function build(src, dest) {
    ca-bN-chC-K. A picture shows only once its file is in the checkout: art/web/<id>.jpg (small web copy,
    tools/layout/web_pics.py there), else art/pics/<id>.png|jpg|webp. The first picture opens the chapter; a
    "Last page" picture goes on the chapter's last page; the rest are spread over its pages. Letters that the
-   picture rules keep out of the art are set on top, as in the printed book (tools/layout/pictures.json). */
+   picture rules keep out of the art are set on top, as in the printed book (tools/layout/pictures.json).
+   PLACED BY ITS SCENE (HoS 2026-12-10: pictures must be "where they belong"): a picture line may end with
+   [after: "words copied from the story"]; the picture then goes right after the paragraph holding those words,
+   on that paragraph's page. A line without one (or whose words are not found) keeps the spread above. */
+const squash=t=>String(t||'').replace(/\s+/g,' ').trim();
 function pictureKit(src){
   const orderIds={}, od=path.join(src,'art','orders');
   if(fs.existsSync(od))for(const f of fs.readdirSync(od).filter(f=>f.endsWith('.json'))){
@@ -176,8 +180,9 @@ function pictureKit(src){
   function list(book,chapter,section){
     return (section||'').split('\n').map(l=>/^\d+\.\s+(.*)$/.exec(l.trim())).filter(Boolean).map((x,i)=>{
       const t=x[1], id=(/`(ca-[a-z0-9-]+)`/.exec(t)||[])[1]||orderIds['b'+book+'-ch'+chapter+'-'+(i+1)]||('ca-b'+book+'-ch'+chapter+'-'+(i+1));
-      const alt=t.replace(/\s*\((?:Ordered|Order)[^)]*\)\.?/gi,'').replace(/`[^`]*`/g,'').replace(/^(?:Two-page spread|Full page|Last page|Opener|Half page)[^:]*:\s*/i,'').trim();
-      return {id,alt,last:/^last page/i.test(t),file:file(id)};
+      const after=(/\[after:\s*"([^"]+)"\s*\]/i.exec(t)||[])[1]||'';
+      const alt=t.replace(/\s*\[after:[^\]]*\]/gi,'').replace(/\s*\((?:Ordered|Order)[^)]*\)\.?/gi,'').replace(/`[^`]*`/g,'').replace(/\s*\([^)]*(?:designer|printed upside|set in)[^)]*\)/gi,'').replace(/^(?:Two-page spread|Full page|Last page|Opener|Half page|Small picture|Big picture|Picture|Spot|Close-up)[^:]{0,40}:\s*/i,'').trim();
+      return {id,alt,after:squash(after),last:/^last page/i.test(t),file:file(id)};
     }).filter(p=>p.file);
   }
   function html(p,dir){
@@ -212,7 +217,9 @@ function buildBook(src, dest, b) {
   fs.writeFileSync(path.join(dest,'index.html'),page(b.title,false,coverImg+'<p class="kicker">Code Aleph · Book '+b.num+'</p><h1>'+esc(b.title)+'</h1><p>'+esc(b.blurb)+'</p><div class="actions"><a class="button" href="ch01.html">Start reading</a></div><h2>All 40 chapters</h2><ol class="list">'+list+'</ol>'));
   const leaves = chapters.flatMap(c=>splitStory(c.story).map((body,i,all)=>({c,body,i,len:all.length,file:c.file+(i?'-p'+(i+1):'')+'.html',pics:[]})));
   for(const c of chapters){
-    const mine=leaves.filter(l=>l.c===c), last=c.pics.filter(p=>p.last), mid=c.pics.filter(p=>!p.last);
+    const mine=leaves.filter(l=>l.c===c), placed=new Set();
+    for(const p of c.pics){const l=p.after&&mine.find(l=>squash(l.body).includes(p.after));if(l){l.pics.push(p);placed.add(p);}}
+    const loose=c.pics.filter(p=>!placed.has(p)), last=loose.filter(p=>p.last), mid=loose.filter(p=>!p.last);
     if(mid.length)mine[0].pics.push(mid.shift());
     mid.forEach((p,k)=>mine[Math.min(mine.length-1,Math.round(mine.length*(k+1)/(mid.length+1)))].pics.push(p));
     for(const p of last)mine[mine.length-1].pics.push(p);
@@ -225,10 +232,23 @@ function buildBook(src, dest, b) {
   }
   return chapters.length;
 }
-/* An opening picture goes first on the page; any other picture goes before the page's last paragraph. */
+/* A picture placed by its scene goes right after its paragraph. Otherwise an opening picture goes first on the
+   page and any other picture goes before the page's last paragraph. */
 function storyWithPictures(l,dest,kit){
   if(!l.pics.length)return studentMarkdown(l.body);
   const paras=l.body.trim().split(/\r?\n[ \t]*\r?\n/);
+  const at=l.pics.filter(p=>p.after&&paras.some(x=>squash(x).includes(p.after))), free=l.pics.filter(p=>!at.includes(p));
+  if(at.length){
+    let html='', run=[];
+    const flush=()=>{if(run.length){html+=studentMarkdown(run.join('\n\n'));run=[];}};
+    const opener=l.i===0&&free[0]&&!free[0].last?free.shift():null;
+    if(opener)html+=kit.html(opener,dest);
+    paras.forEach((x,k)=>{run.push(x);const mine=at.filter(p=>squash(x).includes(p.after));
+      if(mine.length){flush();html+=mine.map(p=>kit.html(p,dest)).join('');at.splice(0,at.length,...at.filter(p=>!mine.includes(p)));}
+      if(k===paras.length-2&&free.length){flush();html+=free.map(p=>kit.html(p,dest)).join('');free.length=0;}});
+    flush();
+    return html+free.map(p=>kit.html(p,dest)).join('');
+  }
   const opener=l.i===0&&!l.pics[0].last?l.pics[0]:null, rest=opener?l.pics.slice(1):l.pics;
   const head=paras.length>1&&rest.length?paras.slice(0,-1).join('\n\n'):l.body, tail=paras.length>1&&rest.length?paras[paras.length-1]:'';
   return (opener?kit.html(opener,dest):'')+studentMarkdown(head)+rest.map(p=>kit.html(p,dest)).join('')+(tail?studentMarkdown(tail):'');
