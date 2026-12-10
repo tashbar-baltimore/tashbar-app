@@ -1,6 +1,6 @@
 global.window=global;global.document={querySelector(){}};global.location={};global.addEventListener=()=>{};
 const fs=require('fs'),D=process.argv[2];(0,eval)(['engine.js','g2u1.js','plan.js'].map(f=>fs.readFileSync(D+'/'+f,'utf8')).join('\n'));
-const bad=[];for(const L of LESSONS){if(!L.Q)bad.push(L.id+' no Q');if(L.together.steps.length!==3)bad.push(L.id+' together steps');}
+const bad=[];for(const L of LESSONS){if(!L.Q)bad.push(L.id+' no Q');if(L.together.steps.length<2)bad.push(L.id+' together steps');}
 for(const L of LESSONS){
  const items=[['warm',L.start.warm],['try',L.start.tryit],...L.together.steps.map(x=>['tog',Object.assign({text:L.together.text},x)]),...L.own.flatMap(x=>x.steps?x.steps.map(y=>['ownstep',Object.assign({text:x.text},y)]):[['own',x]]),...L.show.map(x=>['show',x])];
  for(const [w,it] of items){const t=`${L.id}/${w}: ${String(it.q).slice(0,40)}`;

@@ -56,7 +56,7 @@ function howSheet(){
 function draw(){
   const L=S.L;
   if(S.scr===0){
-    shell(`<div class="stage">Today</div><h1>Today we’re learning to ${esc(L.today)}</h1><img class="pic" src="${IMG(L.pic)}" alt="${esc(L.alt||'')}">
+    shell(`<div class="stage">Today</div><h1>Today we’re learning to ${esc(L.today)}</h1>${L.hello?`<div class="talk"><span class="av">🙂</span><div>${L.hello}</div></div>`:''}<img class="pic" src="${IMG(L.pic)}" alt="${esc(L.alt||'')}">
     <p style="text-align:center;font-size:18px;margin:0 0 12px">${L.why}</p>
     <div class="stage">At the end, you will make this</div><div class="frame">${L.frame}</div>
     <button class="go" id="nx">Let’s start</button>`);
@@ -92,7 +92,7 @@ function draw(){
 }
 
 // one question, done in its steps; finished steps stay on screen with a check
-function guided(T,lab,done){S.j=S.j||0;const st=T.steps[S.j],lit=new Set();
+function guided(T,lab,done){S.j=S.j||0;const st=T.steps[S.j],lit=new Set(T.lit||[]);
   T.steps.slice(0,S.j).forEach(x=>(x.hl||[]).forEach(h=>lit.add(h)));const pre='';
   item(Object.assign({text:T.text,vis:T.vis,pic:T.pic,pos:T.pos,ask:T.ask,small:true,why:st.a},st),{label:`${lab}Step ${S.j+1} of ${T.steps.length}`,pre,lit,done:()=>{S.j++;if(S.j>=T.steps.length){S.j=0;done();}else draw();}});}
 function watch(){
@@ -100,10 +100,10 @@ function watch(){
   const L=S.L,W=L.watch,n=S.ws||1,st=W.steps[n-1],mark={};
   W.steps.slice(0,n).forEach((s,k)=>(s.hl||[]).forEach(x=>mark[x]={k,tag:s.tag||''}));
   const end=n>=W.steps.length;
-  shell(`<div class="watchjob">👀 This one is MY turn. You just watch how I do it.<br><span>Then it is your turn.</span></div><div class="qcard"><small>QUESTION</small>${esc((W.title||'').replace(/^Watch me:\s*/,''))}</div>
+  shell(`<div class="watchjob">👀 This one is MY turn. Just watch me!<br><span>Then it’s your turn.</span></div><div class="qcard"><small>QUESTION</small>${esc((W.title||'').replace(/^Watch me:\s*/,''))}</div>
   ${W.pic?`<img class="pic" src="${IMG(W.pic)}" alt="">`:''}${W.vis?`<div class="vis">${W.vis}</div>`:''}
   ${W.text?`<div class="passage">${W.text.map((s,i)=>mark[i]?`<span class="s mk mk${mark[i].k}${mark[i].k===n-1&&!end?' cur':''}">${s}</span> `:`<span class="s">${s}</span> `).join('')}</div>`:''}
-  ${end&&W.result?`<div class="tsay"><small>MY ANSWER</small>${W.result}</div>`:`<div class="tsay"><small>STEP ${n} · WHAT I DO</small>${st.say||`${st.q} <b>${st.a}</b>`}</div>`}
+  ${end&&W.result?`<div class="tsay">${W.result}</div>`:`<div class="tsay">${st.say||`${st.q} <b>${st.a}</b>`}</div>`}
   <button class="go" id="nx">${end?'Your turn! I will help':'Show me the next step'}</button>`);
   $('#nx').onclick=()=>{if(!end){S.ws=n+1;watch();}else{S.scr=3;S.i=0;S.j=0;draw();}};
 }
@@ -134,7 +134,7 @@ function todo(t){return t?`<div class="todo"><span class="ic">👇</span>${t.rep
 function qline(it){if(it.ask)return todo(it.q);const d=DO[it.k]||'';return /\b(tap|write|build|put)\b/i.test((it.q||'').replace(/<[^>]+>/g,''))&&!it.ask?todo(d):todo(d);}
 function head(it,o){
   return `${o.dots||''}
-  <div class="qcard"><small>QUESTION</small>${it.ask||it.q||S.L.Q}</div>
+  ${it.talk?`<div class="talk"><span class="av">🙂</span><div>${it.talk}</div></div>`:''}<div class="qcard"><small>QUESTION</small>${it.ask||it.q||S.L.Q}</div>
   ${it.pic?`<img class="pic" style="${it.small?'max-height:190px;':''}object-position:${it.pos||'center 30%'}" src="${IMG(it.pic)}" alt="">`:''}${it.vis?`<div class="vis">${it.vis}</div>`:''}
   ${it.text&&it.k!=='tap'?`<div class="passage">${[].concat(it.text).map((x,i)=>`<span class="s ${o.lit&&o.lit.has(i)?'lit':''}">${x}</span>`).join(' ')}</div>`:''}${it.k!=='tap'?(o.pre||''):''}
   ${o.hint&&it.hint?`<div class="hint"><b>Hint:</b> ${it.hint}</div>`:''}
