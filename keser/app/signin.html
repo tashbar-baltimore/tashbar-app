@@ -92,6 +92,7 @@ main{ padding-top:clamp(60px,12vh,110px) !important; }
 .houses button{ appearance:none; cursor:pointer; min-height:44px; padding:6px 4px; border-radius:12px; border:0; font:700 13px/1.15 system-ui,sans-serif; color:#fff; background:var(--c); box-shadow:inset 0 0 0 1px rgba(246,227,176,.45); opacity:.85; }
 .houses button span{ display:block; font:700 17px/1.2 "Frank Ruhl Libre","David","Times New Roman",serif; }
 .houses button[aria-pressed="true"]{ opacity:1; box-shadow:0 0 0 2px var(--gold1), 0 0 14px rgba(246,227,176,.6); }
+.hnote{ margin:-2px 0 0; font:600 12px/1.3 system-ui,sans-serif; color:#F6E3B0; opacity:.85; text-align:center; }
 .houses button:focus-visible{ outline:2px solid var(--gold1); outline-offset:3px; }
 .links{ flex-direction:row !important; flex-wrap:wrap; justify-content:center; column-gap:14px; }
 .key{ height:48px !important; }
@@ -111,7 +112,8 @@ main{ padding-top:clamp(60px,12vh,110px) !important; }
       <label class="sr" for="last">Last name</label><input class="k-field" id="last" placeholder="Last name" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="30">
     </div>
     <div class="grades" id="grades" role="group" aria-label="My grade" hidden></div>
-    <div class="houses" id="houses" role="group" aria-label="My house" hidden></div>
+    <div class="houses" id="houses" role="group" aria-label="My house (you can skip this)" hidden></div>
+    <p class="hnote" id="hnote" hidden>My house: tap it, or skip it. Your teacher can add it later.</p>
     <p class="ask" id="ask">My code</p>
     <div class="dots" id="dots" aria-hidden="true"></div>
     <div class="keys" id="keys"></div>
