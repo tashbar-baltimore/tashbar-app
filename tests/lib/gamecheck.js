@@ -143,14 +143,14 @@ async function page(pg) {
               const ta = performance.now();
               if (Rr.line) {   /* a fill or step lock (G-E1X): step the gauge to the answer with its own keys, then Check, as a boy does */
                 const L = Rr.line, keys = [...document.querySelectorAll('#tlg [data-tlg="ln"]')].map(k => k.getAttribute('data-ln')).filter(v => v !== 'ok').map(Number).filter(v => v).sort((x, y) => Math.abs(y) - Math.abs(x));
-                const want = Math.max(0, Math.min(L.n, (L.count ? Math.round(Number(right)) : Math.round((Number(right) - L.min) / L.step)) + (miss ? 1 : 0)));
+                const k0 = L.count ? Math.round(Number(right)) : Math.round((Number(right) - L.min) / L.step), want = !miss ? k0 : k0 < L.n ? k0 + 1 : k0 - 1;   /* the miss is one step off, downward when the answer is at the top, so it is never the answer itself */
                 for (let guard = 0; guard < 400 && TLGAME.state().round && TLGAME.state().round.line && TLGAME.state().round.line.k !== want; guard++) {
                   const d = want - TLGAME.state().round.line.k, k = keys.find(v => Math.sign(v) === Math.sign(d) && Math.abs(v) <= Math.abs(d)); if (k == null) break;
                   const el = Q('#tlg [data-tlg="ln"][data-ln="' + k + '"]'); if (!el) break; el.click(); }
                 const okb = Q('#tlg [data-tlg="ln"][data-ln="ok"]'); if (okb) okb.click(); }
-              else if (Rr.slide) {   /* a place-value slide (G-E1X): move the digits a place at a time until the number is the answer (a miss: one place off) */
+              else if (Rr.slide) {   /* a place-value slide (G-E1X): move the digits a place at a time until the number is the answer (a miss: not the answer) */
                 const sl = v => { const el = Q('#tlg [data-tlg="sl"][data-sl="' + v + '"]'); if (el) el.click(); return !!el; }, val = () => Number(TLGAME.state().round.typed);
-                if (miss) sl(val() > Number(right) ? -1 : 1);
+                if (miss) { if (val() === Number(right) && !sl(1)) sl(-1); }   /* the miss: Check the slide where it starts (never the answer); only if it starts on the answer, one place off */
                 else for (let guard = 0; guard < 10 && TLGAME.state().round && val() !== Number(right); guard++) if (!sl(val() < Number(right) ? 1 : -1)) break;
                 const okb = Q('#tlg [data-tlg="sl"][data-sl="ok"]'); if (okb) okb.click(); }
               else if (world) TLGAME.pick(miss ? right + ' (not this one)' : right);
