@@ -16,7 +16,7 @@
 ## Status and next steps (HANDOFF)
 - Done: the home (desktop 1366x768 and phone 390x844 looked at), the switch, the rooms per hall, the vortex dive.
 - Picture orders for the royal look: `docs/world-home/PICTURE-ORDER-1.md` (sent to the HoS image account). When they arrive: add to `art/` with catalog rows, then swap them in (`HALLS[].pic`, the sky, the facades).
-- Preview: a private, playable copy of the boys' app with a made-up boy and made-up server answers, the switch on (`tools/world-preview.js` builds it).
+- Preview: a private, playable copy of the boys' app with a made-up boy and made-up server answers, the switch on (`tools/world-preview.js` builds it). Published 2026-12-10 as a private Claude page "The Academy preview" (owner only). Rebuild: `node tools/world-preview.js <out> <list of pictures>`, then publish the folder (parts files and pictures in a second call).
 - Next: restyle the four hall pages (My Learning, My Library, My Money, Me) in the same royal look; then the HoS looks again.
 - **Go-live only after the HoS says so** (then: switch default 'on', update `tests/lib/shell-home.js` for the four halls, then remove the old home in a later pull request, each after his yes).
 
