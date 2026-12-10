@@ -33,6 +33,6 @@ window.SH_WORLDHOME='on'; window.SW_PICS='pics/'; window.SW_VENDOR='./vendor/thr
 let page = rel(K.page); page = page.replace(/<head([^>]*)>/i, m => m + '\n<title>The Academy preview</title><meta name="claude:search" content="A playable preview of a new home screen for a school learning app for boys: a bright royal 3D academy floating above the clouds with four halls. Made-up boy, made-up data.">' + boot);
 fs.writeFileSync(path.join(OUT, 'index.html'), page);
 ['three.module.min.js', 'LICENSE'].forEach(f => fs.copyFileSync(path.join(ROOT, 'web', 'vendor', 'three', f), path.join(OUT, 'vendor', 'three', f)));
-const list = process.argv[3] ? fs.readFileSync(process.argv[3], 'utf8').split(/\s+/).filter(Boolean) : fs.readdirSync(path.join(ROOT, 'art', 'pics')).filter(f => /^(yc[wb]-|core-gm-)/.test(f));
+const list = process.argv[3] ? fs.readFileSync(process.argv[3], 'utf8').split(/\s+/).filter(Boolean) : fs.readdirSync(path.join(ROOT, 'art', 'pics')).filter(f => /^(yc[wb]-|core-gm-|dash-(run|moves)-ari-)/.test(f));
 let n = 0; list.forEach(f => { const s = path.join(ROOT, 'art', 'pics', f); if (fs.existsSync(s)) { fs.copyFileSync(s, path.join(OUT, 'pics', f)); n++; } });
 console.log('preview in', OUT, '| parts files', chunks.length, '| pictures', n);
