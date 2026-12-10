@@ -46,10 +46,10 @@ function shell(inner){
 function howSheet(){
   const it=S.cur,L=S.L;
   const d=document.createElement('div');d.className='sheet';
-  d.innerHTML=`<b style="font:800 13px system-ui;letter-spacing:.1em;color:#1d6b52">HOW TO DO IT · ASK YOURSELF</b><ol>${L.how.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>${it&&it.walk?`<button class="ch" id="walk" style="text-align:center;font-weight:700">Walk me through this one</button><div id="wk"></div>`:''}<button class="go" id="cl" style="float:none">Got it</button>`;
+  d.innerHTML=`<b style="font:800 13px system-ui;letter-spacing:.1em;color:#1d6b52">STUCK? TRY THIS</b><ol>${L.how.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>${it&&it.walk?`<button class="ch" id="walk" style="text-align:center;font-weight:700">Show me on this page</button><div id="wk"></div>`:''}<button class="go" id="cl" style="float:none">OK, I’ll try</button>`;
   document.body.appendChild(d);
   d.querySelector('#cl').onclick=()=>d.remove();
-  const w=d.querySelector('#walk');if(w)w.onclick=()=>{w.remove();d.querySelector('#wk').innerHTML=it.walk.map((s,i)=>`<div class="wstep"><i>${i+1}</i><p>${s}</p></div>`).join('');};
+  const w=d.querySelector('#walk');if(w)w.onclick=()=>{w.remove();d.querySelector('ol').remove();d.querySelector('#wk').innerHTML=it.walk.map((s,i)=>`<div class="wstep"><i>${i+1}</i><p>${s}</p></div>`).join('');};
 }
 
 /* ---------- screens ---------- */
@@ -58,7 +58,7 @@ function draw(){
   if(S.scr===0){
     shell(`<div class="stage">Today</div><h1>Today we’re learning to ${esc(L.today)}</h1><img class="pic" src="${IMG(L.pic)}" alt="${esc(L.alt||'')}">
     <p style="text-align:center;font-size:18px;margin:0 0 12px">${L.why}</p>
-    <div class="stage">At the end you’ll make</div><div class="frame">${L.frame}</div>
+    <div class="stage">At the end, you will make this</div><div class="frame">${L.frame}</div>
     <button class="go" id="nx">Let’s start</button>`);
     $('#nx').onclick=()=>{S.scr=1;S.i=0;draw();};return;
   }
@@ -142,7 +142,7 @@ function head(it,o){
 function item(it,o){
   S.cur=it;let tries=0;
   const fail=(msg,el)=>{tries++;if(el)el.classList.add('no');
-    const fb=$('#fb');fb.className='why no';fb.innerHTML=(msg||'Not quite. Look again.')+(o.soft?'':tries>=2&&it.walk?' <b>Let’s walk through it:</b>'+it.walk.map((s,i)=>`<div class="wstep" style="margin-top:6px"><i>${i+1}</i><p>${s}</p></div>`).join(''):'');
+    const fb=$('#fb');fb.className='why no';fb.innerHTML=(msg||'Not quite. Look again.')+(o.soft?'':tries>=2&&it.walk?' <b>Let’s do it together:</b>'+it.walk.map((s,i)=>`<div class="wstep" style="margin-top:6px"><i>${i+1}</i><p>${s}</p></div>`).join(''):'');
     if(o.soft||o.strict){lock();$('#nx').style.display='block';if(o.strict)$('#nx').textContent='Try a new one';$('#nx').onclick=()=>o.done(false);if(o.strict){if(it.k==='choice'){const r=document.querySelector('.choices .ch[data-ok]');if(r)r.classList.add('ok');}if(it.k==='tap')it.ok.forEach(i=>{const e=document.querySelector(`.passage.tap .s[data-i="${i}"]`);if(e)e.classList.add('ok');});fb.innerHTML+=' <b>Let’s look again. </b>'+(it.walk?it.walk.map((s,i)=>`<div class="wstep" style="margin-top:6px"><i>${i+1}</i><p>${s}</p></div>`).join(''):'');}}
   };
   const win=()=>{lock();const fb=$('#fb');fb.className='why';fb.innerHTML='<b>Yes!</b> '+(it.why||'');$('#nx').style.display='block';$('#nx').onclick=()=>o.done(tries===0);};
@@ -169,7 +169,7 @@ function item(it,o){
     const lis=document.querySelectorAll('.checks li');
     const test=()=>{const v=$('#wr').value,long=v.trim().split(/\s+/).length>=3;let all=true;it.checks.forEach((c,i)=>{const ok=long&&new RegExp(c[1],'i').test(v);lis[i].className=ok?'ok':'';if(!ok)all=false;});return all;};
     $('#wr').oninput=test;
-    $('#ck').onclick=()=>{if(test()){$('#ck').style.display='none';$('#wr').readOnly=true;const fb=$('#fb');fb.className='why';fb.innerHTML='<b>You made it!</b> '+(it.why||'')+(it.model?`<div class="frame" style="margin-top:8px;font-size:18px">One good answer: ${it.model}</div>`:'');$('#nx').style.display='block';$('#nx').onclick=()=>o.done(true);}else{const fb=$('#fb');fb.className='why no';fb.innerHTML='Almost. Look at the list: every line needs a ✓.';}};
+    $('#ck').onclick=()=>{if(test()){$('#ck').style.display='none';$('#wr').readOnly=true;const fb=$('#fb');fb.className='why';fb.innerHTML='<b>You made it!</b> '+(it.why||'')+(it.model?`<div class="frame" style="margin-top:8px;font-size:18px">One good answer: ${it.model}</div>`:'');$('#nx').style.display='block';$('#nx').onclick=()=>o.done(true);}else{const fb=$('#fb');fb.className='why no';fb.innerHTML='Almost! Every line needs a ✓.';}};
   }
 }
 
