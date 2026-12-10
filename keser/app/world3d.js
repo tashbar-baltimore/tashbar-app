@@ -15,7 +15,7 @@ const TAU = Math.PI * 2, R = 5.0;
    Each place shows its own picture (places.js: art); the stage painting is tinted royal purple. */
 const ART = { crown: '/pics/keser-logo-mark.webp' };
 /* where each place's jewel sits on the Keser crown (0..1 across and down the picture): the diamond in the middle, and the two at the sides */
-const GEMS = { kodesh: [0.5, 0.67, 1.5], general: [0.045, 0.33, 1], yedios: [0.045, 0.33, 1], gematria: [0.27, 0.36, 1], rashi: [0.73, 0.36, 1], timeline: [0.955, 0.35, 1] };
+const GEMS = { kodesh: [0.5, 0.67, 1.5], general: [0.045, 0.33, 1], yedios: [0.045, 0.33, 1], gematria: [0.27, 0.36, 1], rashi: [0.73, 0.36, 1], dikduk: [0.62, 0.2, 1], timeline: [0.955, 0.35, 1] };
 
 export function start(o) {
   const { canvas, places, progress, calm } = o;
