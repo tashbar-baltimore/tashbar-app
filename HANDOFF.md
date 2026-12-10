@@ -82,3 +82,15 @@ RUN:
 - 3D pictures: a playwright script that serves web/vendor/three/three.module.min.js and art/pics/game-*.webp (route), opens harbour on D1 with a stubbed google.script.run (gcMine from gcView_), launch with --use-gl=swiftshader; fill to the answer with ArrowUp, Enter.
 - node -e "const g=require('./tests/lib/games.js').server(); console.log(g.fails)"
 - the page test: tests/lib/games.js page(pg) via the kid page (tests/lib/build.js kid() + tools/audit/fake.js), as in tests/run.js
+
+REVIEW 9 (2026-12-10, fresh reviewer, pictures scratchpad r9): NOT PASSED. Look 2; skill-is-mechanic 3; own game/not repetitive 2; answers/min 4; difficulty 2; feel 3; story 3; help 4; correct 5; wants 400 2; mastery=check 3; plot 2; taste 2.
+FIXED right after (this commit): (6) example() never shows an item with his own answer; (4) no printed 0.5 on the gauge (only 0 and 1), D1 ramp: tenths (never 5/10) for 2 locks, 47/100 from lock 3, everything (7/100) from lock 5; (8, part) the pace pill hides on a streak of 3+; (10) no minus key on decimals levels (pad getter; core reads g.pad each time).
+FOUND: tests/lib/gamecheck.js could not play fill/step/slide answers (B1 8 s, B3 999 ms for a game that is not slow). Fixed in its own PR #1416 (claude/games-gamecheck-fill, worktree scratchpad/gcfill). After it: the Harbour still fails B4 at 390 px: the question text is 30.4 px (needs 40) -> fix in the game (bigger .tlg-q on phone, or a shorter question) before the game PR.
+STILL NEXT from review 9, in order:
+ 1. art: the pilot (game-boy reads as Lego), pines (cones), terraces (flat slabs, aliased edges), houses (boxes), lock gates (flat plank boxes), lamp posts, paving scale/moire (one world scale), plain grey lock walls, the striped tide pole reads as a barber pole.
+ 2. the full lock must make sense: gates closed, our boat waiting BELOW; lowering the water opens the gates and lets him in. Gate leaves clip the bow (cb-5, cb-7).
+ 3. variety: chain the market quay (D3) and the buoy channel into chapter 1 (something new every ~15 s); show the shul and the sinking sun.
+ 5. write the decimal on every lock: after he fills, "You filled it. Now write it" (or type follow-ups too); typed every other non-follow-up lock.
+ 7. phone: one row of pills (shorten the level pill), question card off the boat, miss card covers the world, zoom labels ~11 px; 5 pills on Chromebook.
+ 8. feel: count the lock at once, a visible right-answer beat (splash/horn), pace pill already hidden on streaks.
+ 9. miss zoom keeps HIS mark in view; typed 0.037: grid label and text say the same number.

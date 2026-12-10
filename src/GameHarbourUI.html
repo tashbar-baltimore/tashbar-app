@@ -48,7 +48,8 @@
   function lvOf(id) { try { return window.TLGAME.state().view.levels.filter(function (l) { return l.id === id; })[0]; } catch (e) { return null; } }
   function example(it) {
     var lv = lvOf(it.lv); if (!lv) return '';
-    var others = lv.items.filter(function (d) { return JSON.stringify(d) !== JSON.stringify(it.d); }), d = others[Math.floor(Math.random() * others.length)] || it.d;
+    var mine = calc(lv.op, it.d[0], it.d[1]), others = lv.items.filter(function (d) { return calc(lv.op, d[0], d[1]) !== mine; }), d = others[Math.floor(Math.random() * others.length)];   /* never an example with his own answer (5/10 must not show 50/100 = 0.5) */
+    if (!d) return '';
     return text(lv.op, d[0], d[1]) + ': ' + steps(lv, d[0], d[1]).join(' ') + ' So ' + fact(lv.op, d[0], d[1]) + '.';
   }
 
@@ -428,7 +429,7 @@
   function rainLock(it) {   /* every 4th lock (2, 6, 10 ...) a boat has just gone up, so the lock is full: he lets the water down to his mark (never a lock he types) */
     var s = window.TLGAME && window.TLGAME.state && window.TLGAME.state(), n = s && s.round ? s.round.stones || 0 : 0; return !!(it && it.op === 'f.' && !it.follow && n % 4 === 2); }
   function rampStage(lv, st, items) {   /* easy to hard inside one run (core ramp hook): tenths, then whole tenths as hundredths (30/100), then 47/100, then all (the 0.07 trap) */
-      if (lv === 'D1') return st < 4 ? items.filter(function (d) { return d[1] === 10; }) : st < 8 ? items.filter(function (d) { return d[1] === 10 || d[0] % 10 === 0; }) : st < 12 ? items.filter(function (d) { return d[1] === 10 || d[0] >= 10; }) : null;
+      if (lv === 'D1') return st < 2 ? items.filter(function (d) { return d[1] === 10 && d[0] !== 5; }) : st < 4 ? items.filter(function (d) { return (d[1] === 10 && d[0] !== 5) || d[0] >= 10; }) : null;   /* review 9: tenths for 2 locks, then 47/100 from lock 3, then everything (7/100) from lock 5; never 5/10 early */
       if (lv === 'D2') { var hu = function (d) { return Math.round(d[0] * 100); }; return st < 4 ? items.filter(function (d) { return hu(d) % 10 === 0; }) : st < 10 ? items.filter(function (d) { return hu(d) >= 10; }) : null; }
       return null; }
   window.TLGAME.register({
@@ -436,7 +437,7 @@
     name: 'The Harbour Pilot',
     subj: 'Math', icon: '⛵', blurb: 'Grades 6-7 decimals, powers of ten and integers: every right number steers the boat through a gate',
     story: { lines: ['It is Erev Shabbos. The shul\'s crates are on your boat, at the bottom of the hill.', 'Each lock lifts the boat one step. Fill the lock to the right level and its gates open.', 'Climb all 20 locks and bring the crates to the shul before Shabbos.'], say: 'It is Erev Shabbos. The shul\'s crates are on your boat, at the bottom of the hill. Each lock lifts the boat one step. Fill the lock to the right level and its gates open. Climb all 20 locks and bring the crates to the shul before Shabbos.' },
-    pad: { neg: true, dot: true },   /* the Storm Crossing (each chapter's test) and the placement check stay typed, like the lesson's check */
+    get pad() { var s = window.TLGAME && window.TLGAME.state && window.TLGAME.state(), l = s && s.round ? lvOf(s.round.lv) : null; return { neg: !(l && (l.op === 'f.' || l.op === 'h')), dot: true }; },   /* no minus key on a decimals level */   /* the Storm Crossing (each chapter's test) and the placement check stay typed, like the lesson's check */
     /* THE ANSWER IS THE MOVE (design page, "The inputs these moves need"): he fills the lock to the mark (D1, D2), lays out the cents (D3),
        slides the crane's load of digits (K1-K5) and steps the boat on the depth line (I1, I2); the core's inputs (docs/games/CORE-API.md) */
     follow: function (it) { var d = it.d || [], st0 = window.TLGAME.state && window.TLGAME.state(), late = !!(st0 && st0.round && st0.round.stones >= 12);
@@ -448,11 +449,11 @@
         pool = rampStage(lv, two ? Math.max(0, st - 4) : st, items) || items,   /* two misses in a row: one step easier until he is right again */
         seen = ans.slice(-8).map(function (a) { return JSON.stringify(a.d); }), fresh = pool.filter(function (d) { return seen.indexOf(JSON.stringify(d)) < 0; });   /* no item twice within 8 locks (a missed one still comes back: the core brings it) */
       return fresh.length ? fresh : pool; },
-    pace: function (ms) { return !(ms > 0) || window.innerWidth < 600 ? '' : ms <= 6000 ? 'On time for Shabbos' : 'Keep climbing to Shabbos'; },   /* his pace as the story's clock (core pace hook), not seconds a number; none on a phone, where the top pills would stack */
+    pace: function (ms, best, R) { return !(ms > 0) || window.innerWidth < 600 || (R && R.streak >= 3) ? '' : ms <= 6000 ? 'On time for Shabbos' : 'Keep climbing to Shabbos'; },   /* his pace as the story's clock (core pace hook), not seconds a number; none on a phone, where the top pills would stack */
     inputFor: function (it) { var s = window.TLGAME.state && window.TLGAME.state(), m = s && s.round && s.round.mode; if (m === 'boss' || m === 'place') return 'pad';
       var op = it.op; if ((op === 'f.' || op === 'h') && s && s.round && s.round.stones >= 6 && s.round.stones % 2 === 1 && !it.follow) return 'pad';   /* from the 6th lock, every other lock he writes the number himself, as on the lesson's check */
       return op === 'f.' || op === 'h' ? 'fill' : op === 'm' ? 'cents' : op === '×' || op === '÷' ? 'slide' : op === '+' || op === '-' ? 'step' : 'pad'; },
-    fill: function (it) { var st = window.TLGAME.state && window.TLGAME.state(), tenths = [], bare = true; for (var t = 0; t <= 10; t++) tenths.push({ at: t / 10, label: t === 0 ? '0' : t === 10 ? '1' : bare && t !== 5 ? '' : '0.' + t });   /* only the tenths are labelled (in D2 he counts the hundredth lines himself); only 0, 0.5 and 1 are numbered, so he counts the tenths too (no label to copy) and the numbers stay big on a phone */
+    fill: function (it) { var st = window.TLGAME.state && window.TLGAME.state(), tenths = [], bare = true; for (var t = 0; t <= 10; t++) tenths.push({ at: t / 10, label: t === 0 ? '0' : t === 10 ? '1' : bare ? '' : '0.' + t });   /* only the tenths are labelled (in D2 he counts the hundredth lines himself); only 0 and 1 are numbered (review 9: a printed 0.5 answered 5/10 for him), so he counts the tenths too (no label to copy) and the numbers stay big on a phone */
       return { min: 0, max: 1, step: 0.01, marks: tenths, count: it.op === 'h', start: rainLock(it) ? 1 : 0 }; },   /* a lock that starts full: he lets the water DOWN to the mark */
     cents: function (it) { return { pre: '$' + it.d[0] + ' and', coins: [{ name: 'dime', value: 10 }, { name: 'penny', value: 1 }], max: 99 }; },   /* the dollars are already on the tray; he lays out only the cents */
     slide: function (it) { return load(it.d[0]); },
