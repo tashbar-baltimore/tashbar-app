@@ -141,7 +141,19 @@ async function page(pg) {
               const miss = n === 1, right = String(Rr.item.a);
               let mut = 0; const mo = new MutationObserver(() => { if (!mut) mut = performance.now(); }); mo.observe(Q('#tlg'), { subtree: true, childList: true, attributes: true, characterData: true });
               const ta = performance.now();
-              if (world) TLGAME.pick(miss ? right + ' (not this one)' : right);
+              if (Rr.line) {   /* a fill or step lock (G-E1X): step the gauge to the answer with its own keys, then Check, as a boy does */
+                const L = Rr.line, keys = [...document.querySelectorAll('#tlg [data-tlg="ln"]')].map(k => k.getAttribute('data-ln')).filter(v => v !== 'ok').map(Number).filter(v => v).sort((x, y) => Math.abs(y) - Math.abs(x));
+                const want = Math.max(0, Math.min(L.n, (L.count ? Math.round(Number(right)) : Math.round((Number(right) - L.min) / L.step)) + (miss ? 1 : 0)));
+                for (let guard = 0; guard < 400 && TLGAME.state().round && TLGAME.state().round.line && TLGAME.state().round.line.k !== want; guard++) {
+                  const d = want - TLGAME.state().round.line.k, k = keys.find(v => Math.sign(v) === Math.sign(d) && Math.abs(v) <= Math.abs(d)); if (k == null) break;
+                  const el = Q('#tlg [data-tlg="ln"][data-ln="' + k + '"]'); if (!el) break; el.click(); }
+                const okb = Q('#tlg [data-tlg="ln"][data-ln="ok"]'); if (okb) okb.click(); }
+              else if (Rr.slide) {   /* a place-value slide (G-E1X): move the digits a place at a time until the number is the answer (a miss: one place off) */
+                const sl = v => { const el = Q('#tlg [data-tlg="sl"][data-sl="' + v + '"]'); if (el) el.click(); return !!el; }, val = () => Number(TLGAME.state().round.typed);
+                if (miss) sl(val() > Number(right) ? -1 : 1);
+                else for (let guard = 0; guard < 10 && TLGAME.state().round && val() !== Number(right); guard++) if (!sl(val() < Number(right) ? 1 : -1)) break;
+                const okb = Q('#tlg [data-tlg="sl"][data-sl="ok"]'); if (okb) okb.click(); }
+              else if (world) TLGAME.pick(miss ? right + ' (not this one)' : right);
               else if (Rr.choices) { let i = Rr.choices.indexOf(right); if (miss) i = Rr.choices.findIndex(c => String(c) !== right); const k = Q('#tlg [data-tlg="c"][data-c="' + i + '"]'); if (k) k.click(); }
               else { const ans = miss ? (isNaN(Number(right)) ? right + 'x' : String(Number(right) + 1)) : right; for (const ch of ans) { const k = Q('#tlg [data-tlg="k"][data-k="' + ch + '"]'); if (k) k.click(); } const okb = Q('#tlg [data-tlg="k"][data-k="ok"]'); if (okb) okb.click(); }
               await sleep(120); mo.disconnect(); m.fb = Math.max(m.fb, mut ? mut - ta : 999);
