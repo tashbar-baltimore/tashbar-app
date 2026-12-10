@@ -7,8 +7,8 @@
 ## 1. The rungs, in the ladder's order (src/Placement.js MATH_K8)
 | # | Rung (skill id) | Rung name | Lesson that teaches it | Levels | Masters here? |
 |---|---|---|---|---|---|
-| 1 | MATH.FRAC.L06.02 | Decimal Dollars: decimals to hundredths; money as decimals | MATH.FRAC.L06.02 | D1 Tenths and hundredths as decimals (60/100 included); D2 How many hundredths?; D3 Dollars and cents | no: FRAC is a BOTH unit (docs/GAME-PLAN.md section 3), so the game is evidence for the lesson's practice half |
-| 2 | MATH.PV.L06.01 | Power of Ten: powers of 10 and place-value patterns | MATH.PV.L06.01 | K1 Times 10, 100 and 1000; K2 Divide by 10, 100 and 1000; K3 Decimals times 10, 100 and 1000; K4 Divide into decimals; K5 Crates of 10, 100 and 1000 | yes (PV is a GAME unit), K1-K5 all count, K5 included, at the same target |
+| 1 | MATH.FRAC.L06.02 | Decimal Dollars: decimals to hundredths; money as decimals | MATH.FRAC.L06.02 | D1 Fractions to decimals (60/100 included); D2 How many hundredths?; D3 Dollars and cents | no: FRAC is a BOTH unit (docs/GAME-PLAN.md section 3), so the game is evidence for the lesson's practice half |
+| 2 | MATH.PV.L06.01 | Power of Ten: powers of 10 and place-value patterns | MATH.PV.L06.01 | K1 Times 10, 100 and 1000; K2 Divide by 10, 100, 1000; K3 Decimals × 10, 100, 1000; K4 Divide into decimals; K5 Crates of 10, 100 and 1000 | yes (PV is a GAME unit), K1-K5 all count, K5 included, at the same target |
 | 3 | MATH.NUM.L07.01 | Integer Adventure: add and subtract negative numbers | MATH.NUM.L07.01 | I1 Add below zero; I2 Subtract below zero | yes (NUM is a GAME unit) |
 
 Chapter 1 = rung 1, chapter 2 = rung 2, chapter 3 = rung 3. Each level uses only its own rung and the rungs before it (D levels: decimals only; K levels: whole numbers and the decimals of rung 1; I levels: integers, which rest on MATH.NUM.L07.03 Below Zero, an earlier rung).
