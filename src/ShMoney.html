@@ -360,6 +360,8 @@ function bankMain(){ const s=sums(), b=bal(), ch=A.st&&A.st.chest, gi=goalItem()
  const tags=[gi?T(`data-shdoor="store" data-shm="store" data-t="${gi.cat==='real'?'real':'fun'}"`,'','🎯','Save',b>=price?P('now','Ready!'):''):T('data-shdoor="store" data-shm="store" data-t="fun"','','🎯','Save',''),
   T('data-shm="view" data-v="give"','','💝','Give',''), T('data-shm="view" data-v="history"','ycw-ic-bank','📜','My money history',''),
   T('data-shm="view" data-v="club"','','🏅','$1,000 Club',''), T('data-shm="view" data-v="learn"','','📚','Money lessons',learnPill())];
+ /* HIS WORLD (ShWorld.html, switch SH_WORLDHOME): the Store and the Canteen live inside My money there; with the switch off nothing is inside it */
+ (K.inside?K.inside('bank'):[]).forEach(d=>{ const t=K.placeTag(d.id); if(t) tags.push(t); });
  const goal=gi?`<div class="shm-line shm-goalrow">${E(gi.emoji||'🎯')} ${E(gi.name)} <span class="shm-bar"><i style="width:${pct(b,price)}%"></i></span>${P(b>=price?'now':'money',b>=price?'You can buy it!':$(Math.min(b,price))+' of '+$(price))}</div>`:'';
  return `${hero.replace('</section>',goal+'</section>')}${K.ledge({note:'What can I do with my money?',tags})}`; }
 function storyHTML(){ const L=ledger(), all=M.story==='all', s=sums(); let run=bal();

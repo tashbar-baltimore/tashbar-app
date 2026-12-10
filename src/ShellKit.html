@@ -527,6 +527,6 @@ try{ if(typeof SND!=='undefined'&&SND&&typeof SND.t==='function'){
   f.frequency.setValueAtTime(320,t); f.frequency.exponentialRampToValueAtTime(1600,t+.45); f.frequency.exponentialRampToValueAtTime(520,t+.9); g.gain.value=.07; s.connect(f); f.connect(g); g.connect(c.destination); s.start(t); }catch(e){} };
  if(!SND.chime) SND.chime=function(){ try{ if(window.TLK&&TLK.sfx&&TLK.sfx('star')) return; }catch(e){} [784,1175,1568].forEach((f,i)=>this.t(f,.5,'sine',i*.07,.045)); };
 } }catch(e){}
-window.SHK={round,lessonTop,host,ledge,placeTag,inside,shown,cash,clock,chips,shatter,get landed(){ return landed; },ART,has,img,pic,scene,esc,page,pop,body,close,closeAll,fly,place,unplace,places,tile,go,mark,openLesson,on,grade,young,money,call,ic,workDone,get reduce(){ return REDUCE; },get open(){ return stack.map(s=>s.id.replace(/^shk-/,'')); }};
+window.SHK={insideOf:INSIDE,round,lessonTop,host,ledge,placeTag,inside,shown,cash,clock,chips,shatter,get landed(){ return landed; },ART,has,img,pic,scene,esc,page,pop,body,close,closeAll,fly,place,unplace,places,tile,go,mark,openLesson,on,grade,young,money,call,ic,workDone,get reduce(){ return REDUCE; },get open(){ return stack.map(s=>s.id.replace(/^shk-/,'')); }};
 })();
 </script>
