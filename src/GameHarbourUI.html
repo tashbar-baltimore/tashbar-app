@@ -253,12 +253,20 @@
           var coil2 = coil.clone(); coil2.scale.setScalar(0.8); coil2.position.y += 0.15; sc.add(coil2); } }
       /* market stalls on the quay every few locks (fruit under striped awnings): the climb passes through the town's life */
       var stallC = [0xc23b2e, 0xf4efe4], fruitC = [0xd8432b, 0x7cb342, 0xf29b1d, 0xe6c229];
-      for (i = 2; i < n - 2; i += 5) { var sy = lockY(i) + 0.85, szz = -i * LOCK + 1.5, ssd = i % 10 === 2 ? -1 : 1, sx = ssd * (WIDE / 2 + 4.2), stall = new T.Group();
+      function makeStall(i, sy, szz, ssd, sx) { var stall = new T.Group();
         [[-1, -0.8], [1, -0.8], [-1, 0.8], [1, 0.8]].forEach(function (pp) { var po = S.box(0.08, 2.1, 0.08, 'wood', 0.4); po.position.set(pp[0] * 1.1, 1.05, pp[1]); stall.add(po); });
         for (var sk = 0; sk < 6; sk++) { var aw = new T.Mesh(new T.BoxGeometry(2.5 / 6, 0.06, 1.9), new T.MeshStandardMaterial({ color: stallC[sk % 2], roughness: 0.8 })); aw.position.set(-1.25 + (sk + 0.5) * 2.5 / 6, 2.15, 0); aw.rotation.x = 0.12; aw.castShadow = true; stall.add(aw); }
         var tb = S.box(2.2, 0.08, 1.2, 'wood', 0.8); tb.position.set(0, 0.85, 0); stall.add(tb); var tl = S.box(2.1, 0.8, 1.1, 'wood', 0.8); tl.position.set(0, 0.4, 0); stall.add(tl);
         for (var fq = 0; fq < 4; fq++) { var fm = new T.MeshStandardMaterial({ color: fruitC[(fq + i) % 4], roughness: 0.6 }); for (var fr2 = 0; fr2 < 7; fr2++) { var ap = new T.Mesh(new T.SphereGeometry(0.09, 10, 8), fm); ap.position.set(-0.8 + fq * 0.53 + (fr2 % 3) * 0.13 - 0.13, 0.98 + (fr2 > 4 ? 0.12 : 0), -0.3 + (fr2 % 4) * 0.18); stall.add(ap); } }   /* apples, pears, oranges, lemons */
-        stall.position.set(sx, sy, szz); stall.rotation.y = ssd > 0 ? -Math.PI / 2 : Math.PI / 2; sc.add(stall); (Z.stalls = Z.stalls || []).push(stall); }
+        stall.position.set(sx, sy, szz); stall.rotation.y = ssd > 0 ? -Math.PI / 2 : Math.PI / 2; sc.add(stall); (Z.stalls = Z.stalls || []).push(stall); return stall; }
+      for (i = 2; i < n - 2; i += 5) makeStall(i, lockY(i) + 0.85, -i * LOCK + 1.5, i % 10 === 2 ? -1 : 1, (i % 10 === 2 ? -1 : 1) * (WIDE / 2 + 4.2));
+      /* the market stop (D3): for a dollars-and-cents question a stall stands on the quay right beside the boat; the dollar notes are on its tray,
+         his dimes and pennies land there as he lays them out, and a right answer swings a crate of the shul's fruit onto the boat */
+      Z.mkt = makeStall(1, 0, 0, 1, 0); Z.mkt.visible = false;
+      var ctr = S.box(1.5, 0.7, 0.6, 'wood', 0.6); ctr.position.set(0.55, 0.35, 1.25); ctr.castShadow = true; Z.mkt.add(ctr);   /* the pay counter on the water side, the boy's tray on top */
+      Z.mktTray = new T.Group(); Z.mktTray.position.set(0.55, 0.71, 1.25); Z.mkt.add(Z.mktTray);
+      Z.mktCoin = { d: new T.MeshStandardMaterial({ color: 0xc9ced6, metalness: 0.7, roughness: 0.3 }), p: new T.MeshStandardMaterial({ color: 0xb8683a, metalness: 0.6, roughness: 0.35 }), n: new T.MeshStandardMaterial({ color: 0x7fae6e, roughness: 0.9 }) };
+      Z.mktCrate = S.box(0.7, 0.5, 0.6, 'wood', 0.7); Z.mktCrate.visible = false; sc.add(Z.mktCrate);
       /* a quay crane every few locks, a crate swinging on its rope (the Crane Docks are next) */
       Z.cranes = [];
       for (i = 5; i < n - 1; i += 5) { var cy = lockY(i) + 0.85, cz = -i * LOCK - 2.5, csd = i % 10 === 5 ? 1 : -1, crn = new T.Group();
@@ -384,6 +392,7 @@
         var g = Z.gates[Z.lock]; if (g) g.children.forEach(function (hg) { hg.rotation.y = hg.userData.sd * (open * 1.35) + shake; });
         var tz = -Z.lock * LOCK, ty = lockY(Z.lock) - DEPTH + Z.level * DEPTH + 0.05;
         if (!Z.spray) { var T9 = S.THREE, sm = new T9.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4, transparent: true, opacity: 0.9 }), sg = new T9.SphereGeometry(0.17, 7, 5); Z.spray = []; for (var sq = 0; sq < 22; sq++) { var dr = new T9.Mesh(sg, sm); dr.visible = false; S.scene.add(dr); Z.spray.push(dr); } Z.sprayM = sm; }
+        if (Z.crateT != null) { var cp = (t - Z.crateT) / (Z.reduce ? 0.05 : 1.1), cf = Z.crateFrom; if (cp >= 1) { Z.mktCrate.visible = false; Z.crateT = null; } else { var ce = cp * cp * (3 - 2 * cp); Z.mktCrate.visible = true; Z.mktCrate.position.set(cf.x + (0 - cf.x) * ce, cf.y + 1.1 + (Z.boatY + 0.9 - cf.y - 1.1) * ce + Math.sin(cp * Math.PI) * 1.2, cf.z + (Z.boatZ - 1.4 - cf.z) * ce); Z.mktCrate.rotation.y = cp * 1.2; } }
         var sa = Z.splashT != null ? t - Z.splashT : 9; Z.spray.forEach(function (dr, q) { var on = sa < 0.9; dr.visible = on; if (!on) return; var an = q / 22 * Math.PI * 2, rr = 0.7 + sa * (2.4 + (q % 3) * 0.6); dr.position.set(Math.cos(an) * rr * 0.9, Z.boatY + 0.4 + sa * (3.6 + (q % 4) * 0.5) - sa * sa * 4.5, Z.boatZ - 2.2 + Math.sin(an) * rr * 0.5); }); if (Z.sprayM) Z.sprayM.opacity = Math.max(0, 0.9 - (sa / 0.9) * 0.9);   /* spray at the bow: up, out and gone in under a second */
         var gb = Z.gates[Z.lock - 1]; if (gb && Math.abs(Z.boatZ - tz) < 1.2) gb.children.forEach(function (hg) { hg.rotation.y += (0 - hg.rotation.y) * Math.min(1, dt * (Z.reduce ? 60 : 2)); });   /* once the boat is in, the gates behind it swing shut: a lock is only ever full with its gates closed */
         Z.boatZ += (tz - Z.boatZ) * Math.min(1, dt * (Z.reduce ? 60 : 1.4)); Z.boatY += (ty - Z.boatY) * k;
@@ -399,7 +408,17 @@
         S.camera.position.set((up ? 0.6 : 2.2) + Z.camX * (up ? 0.6 : 0.5), top + (up ? 7.5 : 6.6) + pb * 2.6, Z.boatZ + (up ? 12 : 10.8) + pb * 4.5); S.camera.lookAt(up ? 0 : -2.6, top + (up ? -2.6 : -2.4), Z.boatZ - (up ? -0.5 : 7));   /* the boat and the gauge low and left of centre: clear of the question card above and the keys at the right (a phone: above the keys) */ S.follow(S.camera.position);
       });
     }
+    function tray(dollars, cents) {   /* the stall's tray: his dollar notes (already there), then the dimes and pennies he lays out */
+      var T = Z.S.THREE, g = Z.mktTray, M = Z.mktCoin, k; while (g.children.length) g.remove(g.children[0]);
+      for (k = 0; k < dollars; k++) { var nt = new T.Mesh(new T.BoxGeometry(0.4, 0.02, 0.2), M.n); nt.position.set(-0.55 + (k % 3) * 0.05, k * 0.022, -0.1 + (k % 2) * 0.06); nt.rotation.y = (k % 3 - 1) * 0.15; g.add(nt); }
+      var dimes = Math.floor(cents / 10), pen = cents % 10;
+      for (k = 0; k < dimes; k++) { var dc = new T.Mesh(new T.CylinderGeometry(0.1, 0.1, 0.03, 16), M.d); dc.position.set(-0.22 + (k % 4) * 0.19, 0.015, -0.2 + Math.floor(k / 4) * 0.19); g.add(dc); }
+      for (k = 0; k < pen; k++) { var pc = new T.Mesh(new T.CylinderGeometry(0.09, 0.09, 0.03, 16), M.p); pc.position.set(0.42 + (k % 3) * 0.16, 0.015, -0.2 + Math.floor(k / 3) * 0.16); g.add(pc); } }
+    function market(it) {   /* a dollars-and-cents question: the boat stops beside a fruit stall on the quay and he pays it */
+      if (!Z || !Z.mkt) return; var mk = !!(it && it.op === 'm'); Z.mkt.visible = mk; if (!mk) return;
+      var L = Math.min(Z.water.length - 2, Z.lock + (Z.busy ? 1 : 0)); Z.mktA = (it.d || [])[0] || 0; Z.mkt.position.set(-(WIDE / 2 + 2.4), lockY(L) + 0.85, -L * LOCK - 1.5); Z.mkt.rotation.y = Math.PI / 2; tray(Z.mktA, 0); }
     function next(r) { if (!Z || !Z.S || Z.S.flat) return; var t = Z.S.time;
+      if (r.ok && r.item && r.item.op === 'm' && Z.mkt && Z.mkt.visible) { Z.crateT = t; Z.crateFrom = Z.mkt.position.clone(); }   /* the paid crate swings onto the boat */
       if (r.ok && !Z.reduce) Z.splashT = t;   /* a burst of spray at the boat: the right answer has a moment of its own */
       if (r.ok) { Z.want = 1; Z.openT = t + (Z.reduce ? 0 : 0.25); Z.goT = t; Z.busy = true; Z.pend = null;   /* he sees it: the lock tops up, the gates swing, then the boat glides on */
         setTimeout(function () { if (!Z) return; Z.lock = Math.min(Z.water.length - 2, Z.lock + 1); Z.openT = null; Z.level = 0; Z.want = Z.pend != null ? Z.pend : 0; Z.busy = false; Z.pend = null; }, Z.reduce ? 30 : 1000); }
@@ -420,7 +439,8 @@
       },
       scene: function (o) { if (on === 'sketch') return sketch.scene(o); },
       roundStart: function (o) { if (on === 'sketch') return sketch.roundStart(o); if (Z) { Z.need = o.need || 20; Z.lock = 0; Z.want = 0; Z.level = 0; Z.openT = null; } },
-      item: function (it) { if (on === 'sketch') return sketch.item(it); if (Z) { var full = rainLock(it); Z.base = full ? 1 : 0; Z.want = Z.base; if (full && !Z.busy) Z.level = 1; } },
+      item: function (it) { if (on === 'sketch') return sketch.item(it); if (Z) { var full = rainLock(it); Z.base = full ? 1 : 0; Z.want = Z.base; if (full && !Z.busy) Z.level = 1; market(it); } },
+      cents: function (o) { if (on === 'sketch' || !Z || !Z.mkt || !Z.mkt.visible) return; tray(Z.mktA || 0, (o && o.cents) || 0); },
       line: function (o) { var a = Z && Z.api, now = Date.now(); if (a && a.sound && !(Z.slosh > now - 500)) { Z.slosh = now; a.sound('game-sfx-water', { vol: 0.35, rate: 0.9 + 0.3 * ((o && o.n) ? o.k / o.n : 0.5) }); }   /* a quiet slosh as he fills, higher as the water rises, at most twice a second */
         if (on === 'sketch') return; if (Z && o && o.n) { var v = Math.max(0.04, o.k / o.n); Z.base = v; if (Z.busy) Z.pend = v; else Z.want = v; } },
       answer: function (r, api) { var a = api && api.sound ? api : Z && Z.api;
@@ -480,7 +500,7 @@
     },
     howTo: function (it) { var lv = lvOf(it.lv) || { op: it.op, id: it.lv }; return { steps: steps(lv, it.d[0], it.d[1]).concat(['Now you try: ' + text(lv.op, it.d[0], it.d[1]) + '.']), example: example(it) }; },
     why: why,
-    hud: function (R) { var ch = (R && R.lv && (lvOf(R.lv) || {}).ch) || ''; var st = (R && R.stones) || 0, need = (R && R.need) || 20, left = need - st, goal = ch === 'c1' && R && R.item && rainLock(R.item) ? 'Too much water came in. Let it down to the mark.' : ch === 'c1' ? (left <= 3 ? 'The shul is in sight!' : st >= need / 2 ? 'Past halfway up the hill' : st >= 5 ? 'Climbing the green hill' : 'Up the hill to the shul') : { c2: 'Steer past the cranes', c3: 'Cross the Ice Channel' }[ch];   /* a story line that moves with every lock, not words about the app */ return goal && window.TLK ? TLK.pill('now', goal) : ''; },
+    hud: function (R) { var ch = (R && R.lv && (lvOf(R.lv) || {}).ch) || ''; var st = (R && R.stones) || 0, need = (R && R.need) || 20, left = need - st, goal = ch === 'c1' && R && R.item && rainLock(R.item) ? 'Too much water came in. Let it down to the mark.' : R && R.item && R.item.op === 'm' ? 'Pay the fruit stall for the shul.' : ch === 'c1' ? (left <= 3 ? 'The shul is in sight!' : st >= need / 2 ? 'Past halfway up the hill' : st >= 5 ? 'Climbing the green hill' : 'Up the hill to the shul') : { c2: 'Steer past the cranes', c3: 'Cross the Ice Channel' }[ch];   /* a story line that moves with every lock, not words about the app */ return goal && window.TLK ? TLK.pill('now', goal) : ''; },
     endLines: function (s) { var l = []; if (s && s.stones != null) l.push(s.stones + ' of ' + (s.need || 20) + ' locks climbed.'); if (s && s.stones >= (s.need || 20)) l.push('The crates are at the shul, in time for Shabbos!'); return l; },
     world: W3({
       mount: function (el, api) { V = W0(); V.reduce = !!api.reduce; V.flat = !!api.flat; C = document.createElement('canvas'); C.setAttribute('aria-hidden', 'true'); el.appendChild(C); X = C.getContext('2d'); size(); window.addEventListener('resize', size); V.raf = requestAnimationFrame(frame); },
