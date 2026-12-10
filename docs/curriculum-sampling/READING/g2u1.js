@@ -83,7 +83,7 @@ show:[
 game:{name:'What Happened?',intro:'Pick what happened. Quick!',cards:[
  {q:'“Splash! Eli jumped in the biggest puddle.”',o:['Eli jumped in a puddle.','Eli went to sleep.','Eli ate a plum.']},{q:'“Shaul’s face turned pink.”',o:['Shaul’s face got pink.','Shaul fell down.','Shaul drew a hawk.']},{q:'“Pickle hid in his shell.”',o:['Pickle hid.','Pickle ran away.','Pickle ate.']},{q:'“The boys tugged and tugged.”',o:['The boys pulled hard.','The boys slept.','The boys ate.']},{q:'“Robo-Hop fell on the rug.”',o:['Robo-Hop fell.','Robo-Hop hopped.','Robo-Hop talked.']},{q:'“Shmuli hugged him.”',o:['Shmuli gave a hug.','Shmuli cried.','Shmuli ran.']},{q:'“Click! The light went on.”',o:['The light went on.','The door shut.','The bear ran.']},{q:'“Hop ate the bits that fell.”',o:['Hop ate crumbs.','Hop hid.','Hop slept.']}]}},
 
-{id:'r2-u1-why',unit:U1,g:'Grade 2',subj:'Reading · Unit 1 · Lesson 4',title:'Why Did It Happen?',skill:'Answer a “why” question with “because”',pic:'g2-bear-c1p1',
+{id:'r2-u1-why',fresh:true,unit:U1,g:'Grade 2',subj:'Reading · Unit 1 · Lesson 4',title:'Why Did It Happen?',skill:'Answer a “why” question with “because”',pic:'g2-bear-c1p1',
 today:'find out WHY things happen in a story',
 hello:'Hi! Today you are a <b>WHY detective</b>. 🔎<br>Here is a secret: the book always tells you why. It hides the answer close by. I will show you where to look!',
 why:'You will read <b>The Bear on the Stairs</b>, one page at a time.',

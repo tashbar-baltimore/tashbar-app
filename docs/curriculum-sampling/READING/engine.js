@@ -30,7 +30,7 @@ function hub(){
   $('#app').innerHTML=`<div class="hubh"><h1>${(window.HUB||{}).title||'The new lesson shape: a sampling'}</h1><p>${(window.HUB||{}).intro||''}</p></div>
   <div class="six"><b>The 6 steps (the same in every lesson)</b><ol><li><b>Today</b>: “Today we’re learning to …”, why it matters, and what he will make at the end.</li><li><b>Let’s start</b>: a quick warm-up and a first try.</li><li><b>Watch me</b>: I do it, step by step.</li><li><b>Together</b>: we do it: the same steps as Watch me, one at a time, on a new page.</li><li><b>On your own</b>: practice that climbs.</li><li><b>Show what you know</b>: 3 hard ones in a row, first try, ending with him writing or building the answer. Then “You got it” and a game.</li></ol></div>
   <div class="gchips">${grades.map(g=>`<button aria-pressed="${g===f}" data-g="${g}">${g}</button>`).join('')}</div>
-  <div class="grid">${LESSONS.filter(l=>f==='All'||l.g===f).map(l=>`<button class="card" data-id="${l.id}"><img src="${IMG(l.pic)}" alt=""><div><small>${l.subj}</small><h3>${esc(l.title)}</h3><p>I can ${esc(l.skill.toLowerCase())}.</p></div></button>`).join('')}</div>${window.PLAN_HTML||''}`;
+  <div class="grid">${LESSONS.filter(l=>f==='All'||l.g===f).sort((a,b)=>(b.fresh?1:0)-(a.fresh?1:0)).map(l=>`<button class="card${l.fresh?' fresh':''}" data-id="${l.id}"><img src="${IMG(l.pic)}" alt=""><div>${LESSONS.some(x=>x.fresh)?(l.fresh?'<span class="badge new">NEW VERSION: play this one</span>':'<span class="badge old">Old version, not upgraded yet</span>'):''}<small>${l.subj}</small><h3>${esc(l.title)}</h3><p>I can ${esc(l.skill.toLowerCase())}.</p></div></button>`).join('')}</div>${window.PLAN_HTML||''}`;
   document.querySelectorAll('.gchips button').forEach(b=>b.onclick=()=>{window._gf=b.dataset.g;hub();});
   document.querySelectorAll('.card').forEach(b=>b.onclick=()=>start(b.dataset.id));
   scrollTo(0,0);
@@ -174,4 +174,4 @@ function item(it,o){
   }
 }
 
-window.addEventListener('load',()=>{const id=location.hash.slice(1);id?start(id):hub();});
+window.addEventListener('load',()=>{const id=location.hash.slice(1),f=LESSONS.find(l=>l.fresh);id?start(id):f?start(f.id):hub();});
