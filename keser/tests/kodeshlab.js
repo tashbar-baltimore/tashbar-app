@@ -124,6 +124,7 @@ module.exports = async (browser) => {
           X.openLab('tl'); await sleep(10); scan(); click('[data-lang=' + lang + ']'); await sleep(10); out['tlTitle_' + lang] = (root.querySelector('.clab-card h2') || {}).textContent;
           click('[data-k=l1][data-m=q]'); await sleep(10); let n = 0;
           for (; n < 60; n++) { scan(); const nx = root.querySelector('[data-a=nx]'); if (nx) { nx.click(); await sleep(5); continue; } const q = X.curTl; if (!root.querySelector('.numpad,.clab-opts') || !q) break;
+            if (lang === 'en') { const m = root.textContent.match(/\b(Flood|Exodus|[Ee]xile|Babylon\w*|Greek Empire|Era of Judges)\b/); if (m) out.oldWord = m[0]; }
             if (lang === 'he') { const qt = (root.querySelector('.clab-q') || {}).textContent || ''; if (/[\u05d0-\u05ea]/.test(qt)) out.heQ = qt; if ([...root.querySelectorAll('.clab-opt,.clab-pas')].some(b => /[\u05d0-\u05ea]/.test(b.textContent))) out.heNames = true; }
             if (q.t === 'pick') click(root.querySelector('.clab-opt[data-i="' + q.ans + '"]'));
             else if (q.t === 'order') { for (const it of q.items) click(root.querySelector('.clab-opt[data-i="' + q.shown.indexOf(it) + '"]')); }
@@ -180,6 +181,7 @@ module.exports = async (browser) => {
         if (D.steps !== 6 || !D.step2Locked || D.gameBefore || D.new1 !== 2 || D.q1 !== 'type' || D.after1 !== 1 || !/Step 1 done/.test(D.msg1) || D.new2 !== 2 || D.old2 !== 2 || D.after2 !== 1 || !/To pass this step/.test(D.msg2) || !D.gameAfter)
           fails.push('Keser Important Dates ladder: 6 steps of 1-2 new dates, each tested with the dates before; a weak test does not pass (got ' + JSON.stringify(D) + ')');
         else oks.push('Keser Important Dates ladder: 6 steps, 2 new dates at a time, each test also asks the dates she knows; a weak test stays on the step'); }
+      if (r.oldWord) fails.push('Keser Kodesh lab: the Timeline still says "' + r.oldWord + '" (M. Heinemann 2026-12-10: Galus, Bavel, Galus Yavan, Mabul, Yetziyas Mitzrayim, Yehoshua, Shoftim and Melachim)');
       if (!/Timeline/.test(r.tlTitle_en || '') || !/Timeline/.test(r.tlTitle_he || '') || r.heQ || !r.heNames) fails.push('Keser Kodesh lab: in the Hebrew timeline everything must be in English except the event names, which are in Hebrew (M. Heinemann 2026-12-10) (got title "' + r.tlTitle_he + '", Hebrew question "' + (r.heQ || '') + '", Hebrew names ' + !!r.heNames + ')');
       if (!fails.length) oks.push('Keser Kodesh lab: ' + r.builders + ' questions well formed; played by taps: Shorashim group 1, Prefix & Suffix unit 1, Stop Signs unit 1 and breaking up pesukim, a Workshop pasuk, Timeline Level 1 in English and Hebrew, the Timeline Game; How to do it on every question; kit buttons only; no money');
       /* 390 px: no sideways scroll on any screen played above */
