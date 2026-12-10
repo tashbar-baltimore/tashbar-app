@@ -34,8 +34,8 @@ in our Drive library, so that we can put them into the app appropriately." Order
    them only once a lesson for them is on main.
 2. The 34 items with no unit (scratchpad todo-nounit.json is gone after a restart: rebuild from the Drive sheet "not yet" rows):
    G2 picture books g2-lemon (F.G2.06), g2-sail (F.G2.04); READ.VOC.L05.02/.07/.08; sign-in door pictures (likely replaced).
-3. Re-order SENT 2026-12-09 12:30 (one email): writ-para-abba-shovels, wpara-trash-wheel, ss-hist-boston-tea-party,
-   read-lit-cheering-the-winners, read-comp-menorah-windowsill, same file names, with the fix named. When they come back: check, place.
+3. Re-order 2026-12-09 12:30 came back 2026-12-10 14:44: all 5 checked (no steeples, boy reads as a boy, exactly 5 cups)
+   and placed as openings: WRIT.PARA.L06.07, WRIT.PARA.L05.21, SS.HIST.L06.01, READ.LIT.L06.03, READ.COMP.L06.07.
 
 ## Decisions
 - A picture that breaks a rule in a small way is retouched (crosses, holly, a fold seam); the Drive original stays untouched. The HoS is told.
