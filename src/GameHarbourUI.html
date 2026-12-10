@@ -452,7 +452,7 @@
       return fresh.length ? fresh : pool; },
     pace: function (ms, best, R) { return !(ms > 0) || window.innerWidth < 600 || (R && R.streak >= 3) ? '' : ms <= 6000 ? 'On time for Shabbos' : 'Keep climbing to Shabbos'; },   /* his pace as the story's clock (core pace hook), not seconds a number; none on a phone, where the top pills would stack */
     inputFor: function (it) { var s = window.TLGAME.state && window.TLGAME.state(), m = s && s.round && s.round.mode; if (m === 'boss' || m === 'place') return 'pad';
-      var op = it.op; if ((op === 'f.' || op === 'h') && s && s.round && s.round.stones >= 6 && s.round.stones % 2 === 1 && !it.follow) return 'pad';   /* from the 6th lock, every other lock he writes the number himself, as on the lesson's check */
+      var op = it.op, n = s && s.round ? s.round.stones || 0 : 0; if ((op === 'f.' || op === 'h') && s && s.round && ((n >= 6 && n % 2 === 1) || (it.follow && n >= 2))) return 'pad';   /* from the 6th lock every other lock, and every follow-up (3/10 filled, then 30/100 written; late: 5/10 filled, then 5/100 written as 0.05), he writes the number himself, as on the lesson's check */
       return op === 'f.' || op === 'h' ? 'fill' : op === 'm' ? 'cents' : op === '×' || op === '÷' ? 'slide' : op === '+' || op === '-' ? 'step' : 'pad'; },
     fill: function (it) { var st = window.TLGAME.state && window.TLGAME.state(), tenths = [], bare = true; for (var t = 0; t <= 10; t++) tenths.push({ at: t / 10, label: t === 0 ? '0' : t === 10 ? '1' : bare ? '' : '0.' + t });   /* only the tenths are labelled (in D2 he counts the hundredth lines himself); only 0 and 1 are numbered (review 9: a printed 0.5 answered 5/10 for him), so he counts the tenths too (no label to copy) and the numbers stay big on a phone */
       return { min: 0, max: 1, step: 0.01, marks: tenths, count: it.op === 'h', start: rainLock(it) ? 1 : 0 }; },   /* a lock that starts full: he lets the water DOWN to the mark */
@@ -470,6 +470,8 @@
       if (op === 'm') return { pre: money(a, b) + ' = $' + a + ' + ', post: '¢', text: money(a, b) + ' is ' + a + ' dollars and how many cents?', say: a + ' dollars ' + b + '. How many cents after the ' + a + ' dollars?' };   /* short enough for the big question size on a phone (B4: 40 px) */
       if (it.lv === 'K5') return { pre: b + ' × $' + a + ' = $', text: b + ' cans at $' + a + ' each. How many dollars in all?', say: b + ' cans at ' + a + ' dollars each. How many dollars in all?' };
       if (op === '%.') return { pre: a + '% = ', text: a + '% as a decimal', say: a + ' percent as a decimal' };
+      var st9 = window.TLGAME.state && window.TLGAME.state(), md = st9 && st9.round && st9.round.mode;
+      if ((op === '×' || op === '÷' || op === '+' || op === '-') && md !== 'boss' && md !== 'place') return { html: text(op, a, b), say: say(a) + ' ' + OPW[op] + ' ' + say(b) };   /* a slide or depth-line lock: the answer is built on the slide or the line below, so the question has no blank and stays big on a phone (no overflow, B4) */
       return { text: text(op, a, b), say: say(a) + ' ' + OPW[op] + ' ' + say(b) };
     },
     howTo: function (it) { var lv = lvOf(it.lv) || { op: it.op, id: it.lv }; return { steps: steps(lv, it.d[0], it.d[1]).concat(['Now you try: ' + text(lv.op, it.d[0], it.d[1]) + '.']), example: example(it) }; },
