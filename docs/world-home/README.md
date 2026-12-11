@@ -32,3 +32,18 @@
 - The 1.0 copy (`src/ShWorld.html`, switch off) stays only as a possible test drive in 1.0. **Before any pull request: split.** The 2.0 pull request carries only `v2/` and `art/` (CLAUDE.md, 2.0 rules); the 1.0 files go in their own pull request only if the HoS wants the test drive.
 - Picture order 2 (15 pictures, `PICTURE-ORDER-2.md`) sent 2026-12-10.
 - Next: when the pictures arrive, put them in (gate front, trees, fountains, sign-in view); the K-1 boys' door (their 2.0 games); real "today" once a 2.0 lesson exists; then a full demo for the HoS and a 2.0 approver.
+
+## 2026-12-11: the pictures arrived
+- Orders 1 and 2 are in `art/` (20 pictures, catalog rows filled). Each one was checked against its order and the picture rules. Cut-outs were cleaned of coloured fringes, and the gate's magenta doorways were cut out.
+- Left out: `world-crest.png` (order 1 #7). Its crown has a cross on top, which breaks the rule against other religions' symbols. The page keeps the drawn crest. Not yet decided: cut the cross off, or reorder.
+- Not used (the rotunda was dropped): world-hall-*, world-temple-today, world-floor.
+- 2.0 `royal/road.js` changes:
+  - The painted gate front sits over the code-built gate. The code gate (`deco`) is hidden once the picture loads.
+  - DOOR x and size() now match the painted doorways.
+  - Painted garden pieces stand up as sprites (`prop()`). Flower beds and hedges are flat strips (`strip()`).
+  - Added: the sky panorama sphere, lawn and marble-path textures, light in the doorways as a door opens (`world-light-door`), and the four new hall rooms.
+- Added Rabbi Khaver to `v2/APPROVERS.json` on his word. It counts only once it is on main, through a 2.0 pull request.
+- Next step:
+  1. Split the branch: a 2.0 pull request (v2/ + art/) when the HoS asks for one.
+  2. Optionally do the same picture pass on the 1.0 copy (test-drive only).
+  3. Move the preview note above the phone hall buttons.
