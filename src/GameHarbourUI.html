@@ -367,7 +367,7 @@
       /* the harbour models from the shared library (game-boat-2, game-lockgate-2, game-shul-2, game-house-2); the drawn ones stay if a model cannot load */
       S.model('game-boat-4').then(function (m) { if (!m || !Z || !Z.boat) return; var bb = new T.Box3().setFromObject(m), sz = bb.getSize(new T.Vector3()), k = 4.4 / (sz.z || 1);
         m.scale.setScalar(k); m.rotation.y = Math.PI; m.position.set(0, 0.62 - 0.75 * k, 0.45); m.traverse(function (e) { if (e.isMesh) { e.castShadow = true; e.receiveShadow = true; } }); Z.boat.add(m); Z.boatCode.visible = false; }).catch(function () {});
-      S.model('game-lockgate-2').then(function (m) { if (!m || !Z) return; var lw = WIDE / 2 - 0.05, lh = DEPTH + 0.6;
+      S.model('game-lockgate-3').then(function (m) { if (!m || !Z) return; var lw = WIDE / 2 - 0.05, lh = DEPTH + 0.6;
         Z.gates.forEach(function (gate) { gate.children.forEach(function (hg) { var sd = hg.userData.sd, leaf = m.clone(); leaf.scale.setScalar(lh / 3.2); leaf.rotation.y = sd > 0 ? Math.PI : 0; leaf.position.set(0, -lh / 2, 0);
           leaf.traverse(function (e) { if (e.isMesh) e.castShadow = true; }); hg.children.forEach(function (c) { c.visible = false; }); hg.add(leaf); }); }); }).catch(function () {});
       S.model('game-house-2').then(function (m) { if (!m || !Z || !Z.quayHouses) return; Z.quayHouses.forEach(function (q, k) { var o = m.clone(); o.scale.setScalar(1.05 + (k % 2) * 0.1); o.position.set(q.x, q.y, q.z); o.rotation.y = -q.sd * Math.PI / 2;   /* each quay house faces the lock */
