@@ -226,13 +226,14 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  const blob=new THREE.Mesh(new THREE.PlaneGeometry(1.5,.8),new THREE.MeshBasicMaterial({map:blobTex,transparent:true,depthWrite:false})); blob.rotation.x=-Math.PI/2; blob.position.y=.03; scene.add(blob);
  function pose(sh,hh,f,sx,sy){ if(boyMat.map!==sh.t){ boyMat.map=sh.t; boyMat.needsUpdate=true; } sh.t.offset.x=f/sh.n; const h=BOY_H*hh[1]/hh[2]; boy.scale.set(h*hh[0]/hh[1]*(sx||1),h*(sy||1),1); }
  /* ---------- motion: arriving, standing ready, choosing, running through ---------- */
- const B={x:0,z:0,lean:0,dist:0,speed:0,mode:'arrive',t:0,target:null,cb:null,hop:0,cheer:0};
+ const REST=-5;                                     /* where he stands: the front of the plaza */
+ const B={x:0,z:REST,lean:0,dist:0,speed:0,mode:'arrive',t:0,target:null,cb:null,hop:0,cheer:0};
  let laneX=0, idleAt=performance.now();
  function wait(){ B.mode='wait'; B.t=0; B.z=30; B.x=0; laneX=0; B.target=null; B.cb=null; B.cheer=0; Object.values(doors).forEach(o=>{ o.want=0; }); flash=0; dirty(); }
- function arrive(){ B.mode='arrive'; B.t=0; B.z=reduce?0:30; B.x=0; laneX=0; B.target=null; B.cb=null; B.cheer=0; Object.values(doors).forEach(o=>{ o.want=0; o.open=reduce?0:o.open; }); flash=0; dirty(); }
- function runTo(id,cb){ const o=doors[id]; if(!o){ cb&&cb(); return; } if(reduce){ cb&&cb(); return; } B.mode='run'; B.t=0; B.target=o; B.cb=cb; B.speed=Math.max(B.speed,4); dirty(); }
+ function arrive(){ B.mode='arrive'; B.t=0; B.z=REST+(reduce?0:9); B.speed=0; B.x=0; laneX=0; B.target=null; B.cb=null; B.cheer=0; Object.values(doors).forEach(o=>{ o.want=0; o.open=reduce?0:o.open; }); flash=0; dirty(); }
+ function runTo(id,cb){ const o=doors[id]; if(!o){ cb&&cb(); return; } if(reduce){ cb&&cb(); return; } B.mode='run'; B.t=0; B.target=o; B.cb=cb; B.speed=1.5; dirty(); }
  let hot=null;
- function focus(id){ const o=doors[id]; if(!o||B.mode!=='ready') { hot=id; return; } hot=id; laneX=o.x*.55; idleAt=performance.now(); dirty(); }
+ function focus(id){ const o=doors[id]; if(!o||B.mode!=='ready') { hot=id; return; } hot=id; idleAt=performance.now(); dirty(); }
  const ORDER=['map','library','@today','bank','profile'];
  function step(n){ const ids=ORDER.filter(id=>doors[id]&&doors[id].g.visible); let i=ids.indexOf(hot||'@today'); if(i<0) i=ids.indexOf('@today'); i=Math.max(0,Math.min(ids.length-1,i+n)); focus(ids[i]); return ids[i]; }
  /* the halls on show (a hall a boy cannot open is not drawn: its door is walled up) */
@@ -259,35 +260,32 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   if(lite&&now-last<32) return; const dt=Math.min(.12,(now-(last||now))/1000); last=now;
   const moving=B.mode!=='ready'||Math.abs(B.x-laneX)>.01; if(reduce&&!moving&&dirtyN<=0) return; dirtyN--;
   sizeUp(); const t=(now-t0)/1000, tall=cam.aspect<1; B.t+=dt;
-  /* the boy */
-  if(B.mode==='wait'){ pose(MOV,MOV_H,2,1,1+(reduce?0:Math.sin(t*2.4)*.012)); boy.position.y=0; }
-  else if(B.mode==='arrive'){ const spd=B.z>6?12:Math.max(2.5,B.z*2); B.z=Math.max(0,B.z-spd*dt); B.dist+=spd*dt; B.x+=(laneX-B.x)*Math.min(1,dt*4);
-   if(B.t>3.2) B.z=0; pose(RUN,RUN_H,Math.floor(B.dist/.55)%10); if(B.z<=0){ B.mode='ready'; B.t=0; B.cheer=1.1; } }
-  else if(B.mode==='ready'){ const dx=laneX-B.x; B.x+=dx*Math.min(1,dt*5);
-   if(B.cheer>0){ B.cheer-=dt; pose(MOV,MOV_H,5,1,1+(reduce?0:Math.abs(Math.sin(t*7))*.03)); }
-   else if(Math.abs(dx)>.15) pose(MOV,MOV_H,dx<0?0:1);
-   else { const k=(t%5.5); if(!reduce&&k>4.6){ const f=k<4.85?2:k<5.25?3:4; pose(MOV,MOV_H,f); boy.position.y=f===3?Math.sin((k-4.85)/.4*Math.PI)*.45:0; } else { pose(MOV,MOV_H,2,1,1+(reduce?0:Math.sin(t*2.4)*.012)); boy.position.y=0; } } }
-  else if(B.mode==='run'){ const o=B.target; B.speed=Math.min(17,B.speed+dt*22); const tz=GZ-7, dz=B.speed*dt; B.z-=dz; B.dist+=dz;
-   const toGate=Math.max(.001,B.z-GZ), want=B.z>GZ+1?o.x:o.x; B.x+=(want-B.x)*Math.min(1,dt*(toGate<6?9:4)); B.lean=want-B.x;
-   if(Math.abs(B.lean)>.8&&B.z>GZ+3) pose(MOV,MOV_H,B.lean<0?0:1); else pose(RUN,RUN_H,Math.floor(B.dist/.55)%10);
-   if(B.z<GZ+9) o.want=1; if(B.z<GZ+2.5) flash=Math.min(1,flash+dt*3.2);
-   if((B.z<tz||B.t>1.6)&&B.cb){ const cb=B.cb; B.cb=null; cb(); }
-   if(B.z<tz-4) { B.mode='gone'; } }
-  else if(B.mode==='gone'){ flash=Math.min(1,flash+dt*2); }
-  if(B.mode!=='ready'||!boy.position.y) boy.position.y=B.mode==='ready'?boy.position.y:0;
+  /* the boy: he walks (no squats, no hops); STAND is his standing frame until his walking pictures come */
+  const STAND=9, STRIDE=.5;
+  boy.visible=B.mode!=='wait';
+  if(B.mode==='arrive'){ const spd=reduce?99:Math.min(4.2,1.2+(B.z-REST)*.9); B.z=Math.max(REST,B.z-spd*dt); B.dist+=spd*dt;
+   if(B.t>4.5) B.z=REST; pose(RUN,RUN_H,B.z>REST?Math.floor(B.dist/STRIDE)%10:STAND); if(B.z<=REST){ B.mode='ready'; B.t=0; } }
+  else if(B.mode==='ready'){ pose(RUN,RUN_H,STAND); }
+  else if(B.mode==='run'){ const o=B.target; B.speed=Math.min(5.2,B.speed+dt*6); const dz=B.speed*dt; B.z-=dz; B.dist+=dz;
+   const k=Math.min(1,Math.max(0,(REST-B.z)/(REST-GZ-.5))); B.x=o.x*ease(k);
+   pose(RUN,RUN_H,Math.floor(B.dist/STRIDE)%10);
+   if(B.z<GZ+9) o.want=1; if(B.z<GZ-.8) flash=Math.min(1,flash+dt*1.6);
+   if((B.z<GZ-3.2||B.t>6)&&B.cb){ const cb=B.cb; B.cb=null; cb(); }
+   if(B.z<GZ-4.5) { B.mode='gone'; } }
+  else if(B.mode==='gone'){ flash=Math.min(1,flash+dt*1.6); }
+  boy.position.y=0;
   boy.position.x=B.x; boy.position.z=B.z; blob.position.set(B.x,.03,B.z+.1); blob.visible=boy.position.y<.05||true;
   /* the doors swing, glow */
-  Object.values(doors).forEach(o=>{ const w=o.want?1:0; o.open+=(w-o.open)*Math.min(1,dt*(w?5:3)); const a=ease(Math.min(1,o.open))*1.75; o.L.rotation.y=-a; o.R.rotation.y=a;
+  Object.values(doors).forEach(o=>{ const w=o.want?1:0; o.open+=(w-o.open)*Math.min(1,dt*(w?1.6:3)); const a=ease(Math.min(1,o.open))*1.75; o.L.rotation.y=-a; o.R.rotation.y=a;
    const g=(o.id===hot&&B.mode==='ready'?.55+Math.sin(t*3)*.15:0)+o.open*.9; o.glow.material.opacity+=(g-o.glow.material.opacity)*.15; o.ld.material.opacity=Math.min(1,o.open*1.1); });
   /* the camera runs behind him */
-  const restDist=tall?23:15.5, restH=tall?7:5.2, lookY=tall?4.4:4.6;
-  let cz=B.z+restDist, cy=restH, cx=B.x*(tall?.25:.45), lz=GZ, ly=lookY, lx=B.x*(tall?.15:.3);
-  if(B.mode==='wait'){ cz=B.z+9.5; cy=4.2; ly=5.2; lz=GZ; lx=0; cx=0; }
-  if(B.mode==='arrive'){ const k=ease(Math.min(1,B.t/2.2)); cz=B.z+restDist+(1-k)*14; cy=restH+(1-k)*9; ly=lookY+(1-k)*2; }
-  if(B.mode==='run'||B.mode==='gone'){ const k=ease(Math.min(1,B.t/.9)); cz=B.z+restDist-(restDist-4.2)*k; cy=restH-(restH-2.1)*k; ly=lookY-(lookY-1.9)*k; lz=B.z-12; lx=B.x; cx=B.x*(.45+.55*k); }
-  if(!tall&&canvas.clientWidth>=900&&B.mode==='ready'){ /* nothing: the gate sits in the middle */ }
+  const restDist=tall?29:21.5, restH=tall?7:5.2, lookY=tall?4.4:4.6;
+  let cz=B.z+restDist, cy=restH, cx=0, lz=GZ, ly=lookY, lx=0;
+  if(B.mode==='wait'){ const k=ease(Math.min(1,B.t/16)); cz=26-k*8; cy=4.6+k*.4; ly=5.6; lz=GZ; }
+  if(B.mode==='arrive'){ cz=B.z+restDist+2*((B.z-REST)/9); }
+  if(B.mode==='run'||B.mode==='gone'){ const o=B.target, k=ease(Math.min(1,B.t/2.2)); cz=B.z+restDist-(restDist-6.5)*k; cy=restH-(restH-3)*k; ly=lookY-(lookY-2.4)*k; lz=B.z-14; lx=B.x*k; cx=B.x*k*.9; }
   camPos.set(cx,cy,cz); camLook.set(lx,ly,lz);
-  if(reduce||B.mode==='run'||B.mode==='gone'){ cam.position.copy(camPos); } else cam.position.lerp(camPos,Math.min(1,dt*6));
+  if(reduce){ cam.position.copy(camPos); } else cam.position.lerp(camPos,Math.min(1,dt*3));
   cam.lookAt(camLook);
   /* little life */
   if(!reduce){ flags.forEach(m=>m.uniforms.t.value=t); orbHalo.material.opacity=.75+Math.sin(t*2.2)*.25; lamps.forEach((h,i)=>h.material.opacity=.45+Math.sin(t*2+i)*.1);
@@ -297,9 +295,9 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   /* the names on their doors */
   const r=canvas.getBoundingClientRect(), hide=B.mode==='run'||B.mode==='gone'||B.mode==='wait';
   Object.values(doors).forEach(o=>{ const el=hooks.label(o.id); if(!el) return; if(!o.g.visible||tall){ el.style.transform=''; el.style.visibility=tall?'':'hidden'; return; }
-   tmp.set(o.x,o.id==='@today'?TH-1.1:archTop(o.id)+.8,GZ+.6); tmp.project(cam);
+   tmp.set(o.x,o.id==='@today'?archTop(o.id)+1.15:o.s.lh*.8,o.id==='@today'?GZ+.3:GZ-.5); tmp.project(cam);
    const x=r.left+(tmp.x+1)/2*r.width, y=r.top+(1-tmp.y)/2*r.height;
-   el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`; el.style.visibility=hide?'hidden':''; el.style.opacity=B.mode==='arrive'?String(Math.min(1,Math.max(0,(B.t-1.2)/.8))):'1'; el.classList.toggle('sw-on',o.id===hot); }); }
+   el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,${o.id==='@today'?'-100%':'-50%'})`; el.style.visibility=hide?'hidden':''; el.style.opacity=B.mode==='arrive'?String(Math.min(1,Math.max(0,(B.t-1)/.8))):String(Math.max(0,1-o.open*3)); el.classList.toggle('sw-on',o.id===hot); }); }
  if(opts.start==='wait') wait(); else arrive();
  return { layout, focus, step, cam, arrive, wait, runTo, get mode(){ return B.mode; },
   start(){ if(running) return; running=true; dirtyN=3; last=0; if(!raf) raf=requestAnimationFrame(frame); },
