@@ -40,6 +40,9 @@ in our Drive library, so that we can put them into the app appropriately." Order
    L06.18 Learn 1+Try 3 (chess hook kept: its words are about chess), L06.19 hook+Try 1, L06.20 hook, L06.22 Try 2 (trench hook from #1417 kept).
 5. read-lit-chanukah-bubby re-ordered 2026-12-10 (same thread): menorah EMPTY, Refael with empty box, Yaakov with the bag in his coat.
    When it comes: READ.LIT.L05.03 hook (U_G4_READ_LIT.html), 1100x620.
+7. 2026-12-11 02:23: ordered 4 G4 READ.COMP openings (QUEUE PL-G4RC-1..4: L05.05, .06, .08, .09; L05.07 skipped: a picture gives away the riddle).
+   When they come: replace the hook's scene m with the photo, keep the scene's t as cap (L05.09's quote line matters).
+   Next gaps to order (hooks with no photo): G4 READ.LIT (18), G2 READ.PHON (13), G7 WRIT.PARA (11). G4 READ.FLU (23) has work branches: ask first.
    The -alt versions stay in Drive. game-tower-* files in the inbox belong to a game builder (no order in QUEUE): left alone.
 
 ## Decisions
