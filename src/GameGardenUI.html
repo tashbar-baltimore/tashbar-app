@@ -50,7 +50,7 @@
   var WANT_CARD = { longest: "the stick's longest shadow", shortest: "the stick's shortest shadow", 'long-w': "the stick's shadow long, toward the west", 'long-e': "the stick's shadow long, toward the east" };
   /* the card (the full question, read aloud only on tap) and the one short spoken line (6 words or fewer, test g) */
   function card(d) {
-    if (d.k === 'pr') return (d.sun === 'none' ? 'A thick cloud hides the sun.' : TIME_CAP[d.sun] + ' sun.') + ' Where will ' + OWN[d.ob] + ' shadow fall?';
+    if (d.k === 'pr') return d.sun === 'none' ? 'A thick cloud hides the sun. Will ' + THING[d.ob] + ' make a shadow?' : TIME_CAP[d.sun] + ' sun. Where will ' + OWN[d.ob] + ' shadow fall?';
     if (d.k === 'sp') return TIME_CAP[d.sun] + ' sun. The stick blocks the light. Where will the dark spot fall?';
     if (d.k === 'st') return 'Make ' + WANT_CARD[d.want] + '. Where must the sun be?';
     if (d.k === 'sl') return SL_TIME[d.t] + '. Will ' + OWN[d.ob] + ' shadow be long, or short?';
@@ -59,7 +59,7 @@
     return '';
   }
   function speak(d) {
-    if (d.k === 'pr') return d.sun === 'none' ? 'The sun is hidden. Shadow?' : TIME_CAP[d.sun] + ". Where's the shadow?";
+    if (d.k === 'pr') return d.sun === 'none' ? 'The sun is hidden. Any shadow?' : TIME_CAP[d.sun] + ". Where's the shadow?";
     if (d.k === 'sp') return 'Where will the dark spot fall?';
     if (d.k === 'st') return d.want === 'longest' ? 'Make the longest shadow.' : d.want === 'shortest' ? 'Make the shortest shadow.' : d.want === 'long-w' ? 'Long shadow, toward the west.' : 'Long shadow, toward the east.';
     if (d.k === 'sl') return SL_TIME[d.t] + '. Long or short?';
