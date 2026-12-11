@@ -45,6 +45,9 @@ in our Drive library, so that we can put them into the app appropriately." Order
 7. 2026-12-11 02:23: ordered 4 G4 READ.COMP openings (QUEUE PL-G4RC-1..4: L05.05, .06, .08, .09; L05.07 skipped: a picture gives away the riddle).
    When they come: replace the hook's scene m with the photo, keep the scene's t as cap (L05.09's quote line matters).
    Next gaps to order (hooks with no photo): G4 READ.LIT (18), G2 READ.PHON (13), G7 WRIT.PARA (11). G4 READ.FLU (23) has work branches: ask first.
+8. 2026-12-11 14:23: G4 READ.COMP L05.05/.06/.08/.09 and READ.LIT.L05.03 (chanukah-bubby, re-made) placed.
+   L05.05 and L05.09 hook t now carries the line the old scene showed (a caption does not show on the opening).
+   Code Aleph: ca-b3-cover, ca-b4-cover (ORDER-03) and ca-cast-book6-uri-ages filed; they go live with the next publish.
    The -alt versions stay in Drive. game-tower-* files in the inbox belong to a game builder (no order in QUEUE): left alone.
 
 ## Decisions
