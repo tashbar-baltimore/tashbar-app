@@ -44,11 +44,16 @@ in our Drive library, so that we can put them into the app appropriately." Order
    Still to come: ca-cast-book6-uri-ages. game-*/garden-tex-* uploads of 19:32 belong to game builders: left alone.
 7. 2026-12-11 02:23: ordered 4 G4 READ.COMP openings (QUEUE PL-G4RC-1..4: L05.05, .06, .08, .09; L05.07 skipped: a picture gives away the riddle).
    When they come: replace the hook's scene m with the photo, keep the scene's t as cap (L05.09's quote line matters).
-   Next gaps to order (hooks with no photo): G4 READ.LIT (18), G2 READ.PHON (13), G7 WRIT.PARA (11). G4 READ.FLU (23) has work branches: ask first.
+   (That gap count was wrong: it missed hooks whose photo comes from a helper such as CH(n) in U_G4_READ_LIT. See item 9.)
 8. 2026-12-11 14:23: G4 READ.COMP L05.05/.06/.08/.09 and READ.LIT.L05.03 (chanukah-bubby, re-made) placed.
    L05.05 and L05.09 hook t now carries the line the old scene showed (a caption does not show on the opening).
    Code Aleph: ca-b3-cover, ca-b4-cover (ORDER-03) and ca-cast-book6-uri-ages filed; they go live with the next publish.
    The -alt versions stay in Drive. game-tower-* files in the inbox belong to a game builder (no order in QUEUE): left alone.
+9. 2026-12-11 20:23: re-counted hooks with no photo (counting helper calls like CH(n) as photos). G4 READ.LIT and G7 WRIT.PARA have none
+   missing (L05.05 waits on read-lit-soup-neighbor, ordered 11-30). G2 READ.PHON hooks are word tasks with kpic picture words: no order.
+   Ordered 11 openings (QUEUE PL-WR-1..11): G3 WRIT.ESSAY L04.01-.06 and G2 WRIT.PARA L03.04, .05, .06, .15, .16. Email sent 20:40 UTC.
+   When they come: add m:{type:'photo',...,w:1100,h:825} to the hook (G3 WRIT.ESSAY is JSON style; G2 WRIT.PARA is JS style); keep the hook t.
+   Remaining small gaps (1-5 each) are mostly math units; order only where a picture helps the question.
 
 ## Decisions
 - A picture that breaks a rule in a small way is retouched (crosses, holly, a fold seam); the Drive original stays untouched. The HoS is told.
