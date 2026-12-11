@@ -33,12 +33,12 @@ var GG_ = (function () {
   function bankA2() {
     var o = [];
     /* PREDICT the shadow: the sun is set, he taps the ghost shadow that will happen */
-    /* 2, 3 or 4 ghosts in turn (review 3, g): two keeps the answer and the wrong side; four adds "no shadow", the boy's own mistake */
+    /* 2, 3 or 4 ghosts in turn (review 3, g): two keeps the answer and the wrong side; four (the stick and the tree) adds "no shadow", the boy's own mistake */
     ['post', 'tree', 'boy', 'stake'].forEach(function (ob, oi) {
       ['early', 'am', 'noon', 'pm', 'late'].forEach(function (s, si) {
         var opts = s === 'am' || s === 'pm' ? ['mid-w', 'short', 'mid-e'] : ['long-w', 'short', 'long-e'], n = (oi * 5 + si) % 3;
         if (n === 1) opts = s === 'noon' ? ['long-w', 'short'] : [opts[0], opts[2]];
-        else if (n === 2) opts = opts.concat(['none']);
+        else if (n === 2 && (ob === 'post' || ob === 'tree')) opts = opts.concat(['none']);   /* only the tall things: the boy's and the stake's midday shadow is too short to stand apart from "no shadow" */
         var from = s === 'early' ? ['p3', 'p6', 'c2'] : s === 'late' ? ['p6', 'c2'] : s === 'noon' ? ['p3', 'p6', 'c1'] : ['c3'];
         o.push({ k: 'pr', ob: ob, sun: s, opts: opts, from: from });
       });

@@ -584,6 +584,11 @@
   function youTarget() { if (!G.run || G.run.ok) return null; return (G.tg || []).filter(function (t) { return t.state === 'mine'; })[0] || null; }
   function labelsApart(w) { var a = G.ew[0], b = G.ew[1], ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); if (ra.right + 8 <= rb.left) return;   /* never on top of each other: East to the left edge, West to the right */
     var y = Math.max(parseFloat(a.style.top) || 0, parseFloat(b.style.top) || 0); a.style.left = Math.round(w.l) + 'px'; b.style.left = Math.round(w.r - (b.offsetWidth || 90)) + 'px'; a.style.top = b.style.top = y + 'px'; }
+  /* a label never covers a target: it steps above the ring it would hide, or below when there is no room above */
+  function labelsOffTargets(hits, dpr, w) { if (!G.ew || !hits || !hits.length) return; G.ew.forEach(function (el) { if (el.style.display === 'none') return;
+    for (var k = 0; k < 3; k++) { var l = parseFloat(el.style.left) || 0, t = parseFloat(el.style.top) || 0, ow = el.offsetWidth || 90, oh = el.offsetHeight || 26, hit = null;
+      hits.forEach(function (h) { var hx = h.x / dpr, hy = h.y / dpr, hr = h.r / dpr + 4, nx = Math.max(l, Math.min(l + ow, hx)), ny = Math.max(t, Math.min(t + oh, hy)); if (!hit && Math.hypot(nx - hx, ny - hy) < hr) hit = { y: hy, r: hr }; });
+      if (!hit) return; var up = hit.y - hit.r - oh; el.style.top = Math.round(up >= w.t ? up : Math.min(w.b - oh, hit.y + hit.r)) + 'px'; } }); }
   function labelsAt3d() { if (!G.ew) return; var S = G.stage, w = winRect(G.item), v = _lv || (_lv = new S.THREE.Vector3());
     [-1, 1].forEach(function (sx, i) { v.set(sx * ARC_R, ARC_Y + 0.15, ARC_Z).project(S.camera); labelPlace(G.ew[i], (v.x + 1) / 2 * w.W, (1 - v.y) / 2 * w.H, w, false); }); labelsApart(w);
     var cs = null; try { cs = W.TLGAME.state && W.TLGAME.state(); } catch (e) {} if (cs && cs.screen && cs.screen !== 'play') { G.ew.forEach(function (e) { e.style.display = 'none'; }); }   /* the sun's labels belong to the question: never over the map, the opening or How to do it */
@@ -654,62 +659,66 @@
   /* ---------- the flat version (no WebGL, or a slow Chromebook): the court from above as a painted panel ----------
      the kit's painted textures and this file's paintings as pattern fills (never a plain fill), the same targets in the same places,
      and the run a short cross-fade to the result (design section 12) */
+  var FLAT_TH = rad(-35), flatAng = FLAT_TH, FLAT_LIFT = 0.45;   /* the arc and its suns lift by their height, so the stations stand apart as in 3D */   /* SORT faces the thing straight on, as its 3D camera does (yaw 0) */
+  function flatRot(X, Z) { var c = Math.cos(flatAng), n = Math.sin(flatAng); return [X * c - Z * n, X * n + Z * c]; }
   function flatDraw(x, w, h) {
     var d = G.item, dpr = Math.min(W.devicePixelRatio || 1, 2), S = G.stage, wr = winRect(d), ph = w < h;
     if (G.skyIm) { var sh0 = h * 0.6, sw = G.skyIm.width, sH = G.skyIm.height, cut = Math.min(sH, sw * sh0 / w); x.drawImage(G.skyIm, 0, sH - cut, sw, cut, 0, 0, w, sh0); }   /* the painted day sky over the kit's stand-in (#1383): its lower part, pale at the horizon */
-    var L = wr.l * dpr, R = wr.r * dpr, Tp = wr.t * dpr, B = wr.b * dpr, sc = Math.min((R - L) / 23, (B - Tp) / 23), cx = (L + R) / 2, cy = (Tp + B) / 2 + 1.0 * sc, ox = 0, oz = 0;
-    if (d && d.k === 'sb') {   /* SORT the thing: the panel zooms onto the asked thing and where its light or shadow lands */
-      var kp = keyPts(d), mx = 1e9, Mx = -1e9, mz = 1e9, Mz = -1e9; kp.forEach(function (q) { mx = Math.min(mx, q[0]); Mx = Math.max(Mx, q[0]); mz = Math.min(mz, q[2]); Mz = Math.max(Mz, q[2]); });
-      mz -= 0.45; Mz += 0.45; sc = Math.min((R - L) / (Mx - mx + 0.6), (B - Tp) / (Mz - mz + 0.3)); ox = (mx + Mx) / 2; oz = (mz + Mz) / 2; cy = (Tp + B) / 2; }
-    var P = function (X, Z) { return [cx + (X - ox) * sc, cy + (Z - oz) * sc]; }, pat = function (id, s) { if (PAINT[id] && !CACHE['2d' + id]) { CACHE['2d' + id] = PAINT[id](); realInto(id, CACHE['2d' + id], function () { if (G && G.stage && G.stage.flat) G.stage.paint(); }); } var p = x.createPattern(PAINT[id] ? CACHE['2d' + id] : S.tex(id), 'repeat'); try { if (s && p.setTransform && W.DOMMatrix) p.setTransform(new W.DOMMatrix().scale(s)); } catch (e) {} return p; };
+    /* the court from above, turned as the 3D camera sees it (east low on the left, west high on the right, FLAT_TH), so a shadow never
+       runs square to the boy's upright picture; and zoomed to what this item needs (its sun, its thing, its targets): real scale, not a far-off map */
+    var L = wr.l * dpr, R = wr.r * dpr, Tp = wr.t * dpr, B = wr.b * dpr, cx = (L + R) / 2, cy = (Tp + B) / 2, sc, ox, oz;
+    flatAng = d && d.k === 'sb' ? 0 : FLAT_TH; var lift = d && d.k === 'sb' ? 0 : FLAT_LIFT, ob1 = (d && d.ob) || 'post', kp = keyPts(d).filter(function (q) { return ob1 === 'tree' || !(q[2] === OBJ.tree.z && q[1] >= OBJ.tree.h); }),   /* the tree's crown points keep the 3D card clear; flat has no need of them */ mx = 1e9, Mx = -1e9, mz = 1e9, Mz = -1e9, sb = d && d.k === 'sb', mgx = sb ? 0.3 : 1.0, mgz = sb ? 0.6 : 1.0; kp.forEach(function (q) { var r = flatRot(q[0], q[2]); r[1] -= q[1] * lift; mx = Math.min(mx, r[0]); Mx = Math.max(Mx, r[0]); mz = Math.min(mz, r[1]); Mz = Math.max(Mz, r[1]); });
+    sc = Math.min((R - L) / (Mx - mx + 2 * mgx), (B - Tp) / (Mz - mz + 2 * mgz), sb ? 1e9 : (R - L) / 7); ox = (mx + Mx) / 2; oz = (mz + Mz) / 2;
+    var TH = flatAng, P = function (X, Z) { var r = flatRot(X, Z); return [cx + (r[0] - ox) * sc, cy + (r[1] - oz) * sc]; }, PS = function (p) { var q = P(p.x, p.z); return [q[0], q[1] - p.y * lift * sc]; }, pat = function (id, s) { if (PAINT[id] && !CACHE['2d' + id]) { CACHE['2d' + id] = PAINT[id](); realInto(id, CACHE['2d' + id], function () { if (G && G.stage && G.stage.flat) G.stage.paint(); }); } var p = x.createPattern(PAINT[id] ? CACHE['2d' + id] : S.tex(id), 'repeat'); try { if (s && p.setTransform && W.DOMMatrix) p.setTransform(new W.DOMMatrix().scale(s)); } catch (e) {} return p; };
     var f = G.run ? Math.min(1, (now() - G.run.t0) / 400) : 0, minR = (ph ? 26 : 32) * dpr;
     var circ = function (X, Z, r, fill, stroke, lw) { var q = P(X, Z); x.beginPath(); x.arc(q[0], q[1], r * sc, 0, 6.3); if (fill) { x.fillStyle = fill; x.fill(); } if (stroke) { x.lineWidth = lw * dpr; x.strokeStyle = stroke; x.stroke(); } };
     circ(0, 0, 10.5, pat('stone', 0.5 * dpr)); circ(0, 0, 10.5, 'rgba(60,40,20,.25)'); circ(0, 0, 9.5, pat('stone', 0.3 * dpr));
     /* the arc seen from above, its beads, the sun */
-    x.save(); x.lineCap = 'round'; x.strokeStyle = pat('brass', 0.5); x.lineWidth = 0.26 * sc; x.beginPath(); for (var a = 0; a <= 180; a += 4) { var pa = sunPos('noon'); var ar = rad(a), q0 = P(-Math.cos(ar) * ARC_R, ARC_Z - Math.sin(ar) * Math.sin(rad(TILT)) * ARC_R); void pa; if (a) x.lineTo(q0[0], q0[1]); else x.moveTo(q0[0], q0[1]); } x.stroke(); x.restore();
-    Object.keys(SUN).forEach(function (n) { var p = sunPos(n); circ(p.x, p.z, 0.2, pat('brass', 0.3)); });
+    x.save(); x.lineCap = 'round'; x.strokeStyle = pat('brass', 0.5); x.lineWidth = 0.26 * sc; x.beginPath(); for (var a = 0; a <= 180; a += 4) { var q0 = PS(sunPosA(a)); if (a) x.lineTo(q0[0], q0[1]); else x.moveTo(q0[0], q0[1]); } x.stroke(); x.restore();
+    Object.keys(SUN).forEach(function (n) { var q = PS(sunPos(n)); x.beginPath(); x.arc(q[0], q[1], 0.2 * sc, 0, 6.3); x.fillStyle = pat('brass', 0.3); x.fill(); });
     var sunN = G.run && SUN[G.run.station] != null ? G.run.station : G.step && d && d.k === 'sq' ? G.step : d ? (d.k === 'st' ? d.start : d.k === 'sb' ? sbSun(d.ob) : d.k === 'sq' ? 'early' : d.sun || 'am') : 'am';
-    var spn = sunPos(sunN === 'none' ? 'noon' : sunN), sq = P(spn.x, spn.z), sunC = G.sunC || (G.sunC = PAINT.sun()), glowC = G.glowC || (G.glowC = PAINT.glow()), rs = 0.55 * sc;
+    var spn = sunPos(sunN === 'none' ? 'noon' : sunN), sq = PS(spn), sunC = G.sunC || (G.sunC = PAINT.sun()), glowC = G.glowC || (G.glowC = PAINT.glow()), rs = 0.55 * sc;
     x.drawImage(glowC, sq[0] - rs * 3, sq[1] - rs * 3, rs * 6, rs * 6); x.save(); x.beginPath(); x.arc(sq[0], sq[1], rs, 0, 6.3); x.clip(); x.drawImage(sunC, sq[0] - rs, sq[1] - rs, rs * 2, rs * 2); x.restore();
     if (sunN === 'none') { var clC = G.clC || (G.clC = PAINT.cloud()); x.drawImage(clC, sq[0] - 4 * sc, sq[1] - 2 * sc, 8 * sc, 4 * sc); }
     /* a shape (real or ghost) laid on the ground from a thing's foot */
-    var lay = function (ob, s, ghost, alpha, tint) { var o = OBJ[ob], q = P(o.x, o.z), kind = o.sh === 'gap' ? 'fence' : o.sh, img = shapeCanvas(kind, ghost); x.save(); x.globalAlpha = alpha; x.translate(q[0], q[1]); x.rotate(Math.atan2(s.z, s.x));
+    var lay = function (ob, s, ghost, alpha, tint) { var o = OBJ[ob], q = P(o.x, o.z), kind = o.sh === 'gap' ? 'fence' : o.sh, img = shapeCanvas(kind, ghost); x.save(); x.globalAlpha = alpha; x.translate(q[0], q[1]); x.rotate(TH + Math.atan2(s.z, s.x));
       if (!ghost) { var tc = G.tint || (G.tint = cv(512, 128)), tx = tc.getContext('2d'); tx.clearRect(0, 0, 512, 128); tx.drawImage(img, 0, 0); tx.globalCompositeOperation = 'source-in'; tx.fillStyle = '#0a0d17'; tx.fillRect(0, 0, 512, 128); tx.globalCompositeOperation = 'source-over'; img = tc; }
       if (tint) x.filter = 'grayscale(1)'; x.drawImage(img, 0, -(ob === 'air' ? OBJ.fence.w : o.w) * sc / 2, s.len * sc, (ob === 'air' ? OBJ.fence.w : o.w) * sc); x.restore(); };
     var ob0 = (d && d.ob) || 'post';
     if (G.run && f > 0) { var rd = G.run.d, rob = rd.k === 'sp' ? 'post' : (rd.ob || 'post'), st = G.run.station; if (!(rd.k === 'sb' && (rob === 'window'))) { if (SUN[st] != null && !(rd.k === 'sb' && !BLOCKS[rob] && rob !== 'air')) { var s0 = shOf(rob === 'air' ? 'fence' : rob, st); if (s0.len) lay(rob, s0, false, 0.88 * f); } }
-      if (rd.k === 'sb' && (rob === 'window' || rob === 'air')) { var s1 = shOf(rob === 'air' ? 'fence' : rob, sbSun(rob)), o1 = OBJ[rob], q1 = P(o1.x, o1.z); x.save(); x.globalAlpha = f; x.translate(q1[0], q1[1]); x.rotate(Math.atan2(s1.z, s1.x)); x.drawImage(G.patchC || (G.patchC = PAINT.patch()), 0, -(rob === 'air' ? 0.56 : o1.w * 0.9) * sc / 2, s1.len * sc, (rob === 'air' ? 0.56 : o1.w * 0.9) * sc); x.restore(); }
-      if (!G.run.ok && rd.k !== 'sb' && rd.k !== 'sq' && SUN[st] != null && f > 0.5) { var so = shOf(rob, st); if (so.len) { var oo = OBJ[rob], qo = P(oo.x, oo.z); x.save(); x.globalAlpha = Math.min(1, (f - 0.5) * 3); x.translate(qo[0], qo[1]); x.rotate(Math.atan2(so.z, so.x)); x.drawImage(shapeCanvas(oo.sh, 'o'), -0.05 * sc, -(oo.w * 1.12 + 0.1) * sc / 2, (so.len * 1.04 + 0.1) * sc, (oo.w * 1.12 + 0.1) * sc); x.restore(); } } }
+      if (rd.k === 'sb' && (rob === 'window' || rob === 'air')) { var s1 = shOf(rob === 'air' ? 'fence' : rob, sbSun(rob)), o1 = OBJ[rob], q1 = P(o1.x, o1.z); x.save(); x.globalAlpha = f; x.translate(q1[0], q1[1]); x.rotate(TH + Math.atan2(s1.z, s1.x)); x.drawImage(G.patchC || (G.patchC = PAINT.patch()), 0, -(rob === 'air' ? 0.56 : o1.w * 0.9) * sc / 2, s1.len * sc, (rob === 'air' ? 0.56 : o1.w * 0.9) * sc); x.restore(); }
+      if (!G.run.ok && rd.k !== 'sb' && rd.k !== 'sq' && SUN[st] != null && f > 0.5) { var so = shOf(rob, st); if (so.len) { var oo = OBJ[rob], qo = P(oo.x, oo.z); x.save(); x.globalAlpha = Math.min(1, (f - 0.5) * 3); x.translate(qo[0], qo[1]); x.rotate(TH + Math.atan2(so.z, so.x)); x.drawImage(shapeCanvas(oo.sh, 'o'), -0.05 * sc, -(oo.w * 1.12 + 0.1) * sc / 2, (so.len * 1.04 + 0.1) * sc, (oo.w * 1.12 + 0.1) * sc); x.restore(); } } }
     else if (!d) lay('post', shOf('post', 'am'), false, 0.88);
     else if (d.k === 'sq' && G.step) lay('post', shOf('post', G.step), false, 0.88);
     /* the things, from above (the boy stands as the library's own picture of him) */
     var o = OBJ;
-    circ(o.post.x, o.post.z, 0.85, pat('stone', 0.25)); circ(o.post.x, o.post.z, 0.2, pat('brass', 0.3));
+    circ(o.post.x, o.post.z, 0.85, pat('stone', 0.25), 'rgba(60,45,30,.55)', 2); circ(o.post.x, o.post.z, 0.2, pat('brass', 0.3), 'rgba(90,60,20,.7)', 1.5);
     x.save(); if (d && d.k === 'sb' && d.ob !== 'tree') x.globalAlpha = 0; circ(o.tree.x, o.tree.z, 1.9, pat('leaf', 0.5)); circ(o.tree.x, o.tree.z, 1.9, null, 'rgba(30,60,25,.6)', 2); [[0.6, 0.4], [-0.7, -0.2], [0.1, -0.8], [-0.2, 0.9]].forEach(function (p) { circ(o.tree.x + p[0], o.tree.z + p[1], 0.14, pat('apple', 0.3)); }); x.restore();
-    var board = function (ob, len, wid, gapAt) { var q = P(o[ob].x, o[ob].z); x.save(); x.translate(q[0], q[1]);  x.fillStyle = pat('wood', 0.3); if (gapAt) { x.fillRect(-len / 2 * sc, -wid / 2 * sc, (len / 2 - 0.31) * sc, wid * sc); x.fillRect(0.31 * sc, -wid / 2 * sc, (len / 2 - 0.31) * sc, wid * sc); } else x.fillRect(-len / 2 * sc, -wid / 2 * sc, len * sc, wid * sc); x.restore(); };
+    var board = function (ob, len, wid, gapAt) { var q = P(o[ob].x, o[ob].z); x.save(); x.translate(q[0], q[1]); x.rotate(TH); x.fillStyle = pat('wood', 0.3); if (gapAt) { x.fillRect(-len / 2 * sc, -wid / 2 * sc, (len / 2 - 0.31) * sc, wid * sc); x.fillRect(0.31 * sc, -wid / 2 * sc, (len / 2 - 0.31) * sc, wid * sc); } else x.fillRect(-len / 2 * sc, -wid / 2 * sc, len * sc, wid * sc); x.restore(); };
     board('fence', 2.32, 0.18, true);
-    var qc = P(o.cart.x, o.cart.z); x.save(); x.translate(qc[0], qc[1]);  x.fillStyle = pat('wood', 0.3); x.fillRect(-0.7 * sc, -0.45 * sc, 1.4 * sc, 0.9 * sc); x.fillStyle = pat('soil', 0.3); x.fillRect(-0.55 * sc, -0.32 * sc, 1.1 * sc, 0.64 * sc); x.restore();
-    var qw = P(o.window.x, o.window.z); x.save(); x.translate(qw[0], qw[1]);  x.fillStyle = pat('wood', 0.3); x.fillRect(-0.98 * sc, -0.08 * sc, 1.96 * sc, 0.16 * sc); x.fillStyle = pat('glass'); x.fillRect(-0.84 * sc, -0.05 * sc, 1.68 * sc, 0.1 * sc); x.restore();
+    var qc = P(o.cart.x, o.cart.z); x.save(); x.translate(qc[0], qc[1]); x.rotate(TH); x.fillStyle = pat('wood', 0.3); x.fillRect(-0.7 * sc, -0.45 * sc, 1.4 * sc, 0.9 * sc); x.fillStyle = pat('soil', 0.3); x.fillRect(-0.55 * sc, -0.32 * sc, 1.1 * sc, 0.64 * sc); x.restore();
+    var qw = P(o.window.x, o.window.z); x.save(); x.translate(qw[0], qw[1]); x.rotate(TH); x.fillStyle = pat('wood', 0.3); x.fillRect(-0.98 * sc, -0.08 * sc, 1.96 * sc, 0.16 * sc); x.fillStyle = pat('glass'); x.fillRect(-0.84 * sc, -0.05 * sc, 1.68 * sc, 0.1 * sc); x.restore();
     if (d && d.ob === 'stake') { circ(o.stake.x, o.stake.z, 0.5, pat('soil', 0.3)); circ(o.stake.x, o.stake.z, 0.5, null, 'rgba(60,50,40,.7)', 2); circ(o.stake.x, o.stake.z, 0.09, pat('wood', 0.3)); [0, 2.1, 4.2].forEach(function (a) { circ(o.stake.x + Math.cos(a) * 0.2, o.stake.z + Math.sin(a) * 0.2, 0.12, pat('leaf', 0.5)); }); }
     if (d && d.ob === 'boy' && G.boyIm && G.boyIm.complete && G.boyIm.naturalWidth) { var qb = P(o.boy.x, o.boy.z), bh = 1.9 * sc, bw = bh * G.boyIm.naturalWidth / G.boyIm.naturalHeight; x.drawImage(G.boyIm, qb[0] - bw / 2, qb[1] - bh, bw, bh); }
     /* the gold rim on the thing he is asked about */
     if (d && d.k === 'sb') { var ro = o[d.ob], rq = P(ro.x, ro.z); x.save(); x.strokeStyle = 'rgba(255,211,90,1)'; x.lineWidth = 4 * dpr; x.shadowColor = 'rgba(255,190,80,.9)'; x.shadowBlur = 10 * dpr; x.beginPath(); x.arc(rq[0], rq[1], (d.ob === 'air' ? 0.6 : d.ob === 'boy' ? 1.1 : 1.6) * sc, 0, 6.3); x.stroke(); x.restore(); }
-    flatLabels(P, dpr); G.flatSc = sc / dpr;
+    flatLabels(P, dpr, PS); G.flatSc = sc / dpr;
     /* the targets: the same places as in 3D */
     G.flat2 = { hits: [], px: 0 }; if (!d || !(G.live || G.run)) return;
     var ring = function (t, X, Y, r) { x.save(); x.globalAlpha = t.state === 'off' ? 0.25 : 1; x.strokeStyle = t.state === 'mine' ? '#8d949c' : 'rgba(255,211,90,1)'; x.lineWidth = 5 * dpr; x.fillStyle = 'rgba(14,18,32,.3)'; x.beginPath(); x.arc(X, Y, r, 0, 6.3); x.fill(); x.stroke(); x.restore(); G.flat2.hits.push({ v: t.v, x: X, y: Y, r: r }); };
     G.tg.forEach(function (t) { if (t.state === 'gone') return;
-      if (d.k === 'pr') { var s = t.v === 'none' ? { x: 0, z: 0, len: 0 } : shOf(ob0, MAKER[t.v]); if (s.len) { x.save(); x.globalAlpha = t.state === 'off' ? 0.25 : 1; if (t.state === 'mine') x.filter = 'grayscale(1)'; x.restore(); lay(ob0, s, true, t.state === 'off' ? 0.25 : 1, t.state === 'mine'); } var tp = P(OBJ[ob0].x + s.x, OBJ[ob0].z + s.z); ring(t, tp[0], tp[1], s.len ? minR : minR * 1.2); }
+      if (d.k === 'pr') { var s = t.v === 'none' ? { x: 0, z: 0, len: 0 } : shOf(ob0, MAKER[t.v]); if (s.len) { x.save(); x.globalAlpha = t.state === 'off' ? 0.25 : 1; if (t.state === 'mine') x.filter = 'grayscale(1)'; x.restore(); lay(ob0, s, true, t.state === 'off' ? 0.25 : 1, t.state === 'mine'); } var tp = P(OBJ[ob0].x + s.x, OBJ[ob0].z + s.z), bp = P(OBJ[ob0].x, OBJ[ob0].z), dl = Math.hypot(tp[0] - bp[0], tp[1] - bp[1]), need = minR * 2.2 + 6 * dpr; if (s.len && d.opts.indexOf('none') >= 0 && dl && dl < need) tp = [bp[0] + (tp[0] - bp[0]) / dl * need, bp[1] + (tp[1] - bp[1]) / dl * need];   /* a short shadow's ring stands clear of the "no shadow" ring at the foot */
+      ring(t, tp[0], tp[1], s.len ? minR : minR * 1.2); }
       else if (d.k === 'sp') { var sp = spotAt(d, t.v), q = P(sp[0], sp[1]); ring(t, q[0], q[1], minR); }
-      else if (d.k === 'st') { var p = sunPos(t.v), q2 = P(p.x, p.z); ring(t, q2[0], q2[1], minR); }
+      else if (d.k === 'st') { var q2 = PS(sunPos(t.v)); ring(t, q2[0], q2[1], minR); }
     });
-    G.flat2.px = minR * 2 / dpr; flatLabels(P, dpr); G.flatSc = sc / dpr;
+    G.flat2.px = minR * 2 / dpr; flatLabels(P, dpr, PS); labelsOffTargets(G.flat2.hits, dpr, winRect(d)); G.flatSc = sc / dpr;
   }
   /* the same labels on the flat panel: East (sunrise) and West (sunset) at the foot-stones, "You" over his pick after a miss */
-  function flatLabels(P, dpr) { if (!G.ew) return; var w = winRect(G.item), d = G.item; [-1, 1].forEach(function (sx, i) { var q = P(sx * ARC_R, ARC_Z); labelPlace(G.ew[i], q[0] / dpr, q[1] / dpr + 8, w, false); }); labelsApart(w);
+  function flatLabels(P, dpr, PS) { if (!G.ew) return; var w = winRect(G.item), d = G.item; [-1, 1].forEach(function (sx, i) { var q = P(sx * ARC_R, ARC_Z); labelPlace(G.ew[i], q[0] / dpr, q[1] / dpr + 8, w, false); }); labelsApart(w);
     if (G.alm) G.alm.style.visibility = d && d.k === 'sq' && w.W < w.H ? 'hidden' : 'visible';
     var yt = G.run && !G.run.ok ? (G.tg || []).filter(function (t) { return t.state === 'mine'; })[0] : null, q2 = null;
-    if (yt && d) { if (d.k === 'pr') { var s = yt.v === 'none' ? { x: 0, z: 0 } : shOf(d.ob || 'post', MAKER[yt.v]); q2 = P(OBJ[d.ob || 'post'].x + s.x, OBJ[d.ob || 'post'].z + s.z); } else if (d.k === 'sp') { var sp = spotAt(d, yt.v); q2 = P(sp[0], sp[1]); } else if (d.k === 'st') { var p = sunPos(yt.v); q2 = P(p.x, p.z); } }
+    if (yt && d) { if (d.k === 'pr') { var s = yt.v === 'none' ? { x: 0, z: 0 } : shOf(d.ob || 'post', MAKER[yt.v]); q2 = P(OBJ[d.ob || 'post'].x + s.x, OBJ[d.ob || 'post'].z + s.z); } else if (d.k === 'sp') { var sp = spotAt(d, yt.v); q2 = P(sp[0], sp[1]); } else if (d.k === 'st') { q2 = PS(sunPos(yt.v)); } }
     if (q2) labelPlace(G.you, q2[0] / dpr, q2[1] / dpr - 34, w, true); else G.you.style.display = 'none'; }
   function flatTap(e) { var r = G.el.getBoundingClientRect(), dpr = Math.min(W.devicePixelRatio || 1, 2), X = (e.clientX - r.left) * dpr, Y = (e.clientY - r.top) * dpr;
     (G.flat2 ? G.flat2.hits : []).some(function (h) { if ((X - h.x) * (X - h.x) + (Y - h.y) * (Y - h.y) <= h.r * h.r) { G.api.sound('game-sfx-click', { vol: 0.5 }); G.api.answer(h.v); return true; } return false; }); }
@@ -807,7 +816,7 @@
   function crossCheck() { if (!G || !G.item || G.item.k !== 'pr') return { ok: true, angles: [] }; var d = G.item, ob = d.ob || 'post', o = OBJ[ob], flat = !G.stage || G.stage.flat, ang = [];
     var ax = flat ? [0, 1] : (function () { var a = scr(o.x, 0.25, o.z), b = scr(o.x, o.h, o.z); return [b[0] - a[0], b[1] - a[1]]; })();
     d.opts.forEach(function (v) { if (v === 'none') return; var s = shOf(ob, MAKER[v]); if (!s.len || v === 'short') return; var g;
-      if (flat) g = [s.x, s.z]; else { var a = scr(o.x, 0.26, o.z), b = scr(o.x + s.x, 0.26, o.z + s.z); g = [b[0] - a[0], b[1] - a[1]]; }
+      if (flat) g = flatRot(s.x, s.z);   /* the shadow as the turned flat panel draws it */ else { var a = scr(o.x, 0.26, o.z), b = scr(o.x + s.x, 0.26, o.z + s.z); g = [b[0] - a[0], b[1] - a[1]]; }
       var c = Math.abs(ax[0] * g[0] + ax[1] * g[1]) / (Math.hypot(ax[0], ax[1]) * Math.hypot(g[0], g[1]) || 1); ang.push(Math.round(Math.acos(Math.min(1, c)) * 180 / Math.PI)); });
     return { ok: !ang.some(function (a) { return a >= 80 && a <= 100; }), angles: ang }; }
   function sortCheck() { if (!G || !G.item || G.item.k !== 'sb') return null; var d = G.item, o = OBJ[d.ob], hw = (d.ob === 'air' ? OBJ.fence.w : o.w) / 2, thing, gap = null;

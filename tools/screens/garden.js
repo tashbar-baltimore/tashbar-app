@@ -6,6 +6,7 @@
    390x844, and saves a picture of each moment plus the numbers (voice lead per item, target size, frames a second, draw calls, plain
    shapes, page errors) into <out dir>/report.json.
      node tools/screens/garden.js <out dir> [scale] [flat]
+   CPU=4 slows the CPU 4 times (a weak Chromebook) and lets the game turn flat on its own when the frames drop; the report says when it did.
    Pictures go to <out dir> only (never into the project's docs). Prints a short report. */
 'use strict';
 const path = require('path'), fs = require('fs'), vm = require('vm');
@@ -57,7 +58,8 @@ const PLAN = [
   { d: { k: 'pr', ob: 'tree', sun: 'none', opts: ['none', 'short', 'long-e'], from: ['p3'] }, ok: true, tag: 'none-tree' },
   { d: { k: 'sb', ob: 'cart', sun: 'am', from: ['p7'] }, ok: true, tag: 'sort-cart' },
   /* review 3 (g): the bean stake, and 4 and 2 ghosts */
-  { d: { k: 'pr', ob: 'stake', sun: 'early', opts: ['long-w', 'short', 'long-e', 'none'], from: ['p3', 'p6', 'c2'] }, ok: true, tag: 'stake-early-4' },
+  { d: { k: 'pr', ob: 'tree', sun: 'early', opts: ['long-w', 'short', 'long-e', 'none'], from: ['p3', 'p6', 'c2'] }, ok: true, tag: 'tree-early-4' },
+  { d: { k: 'pr', ob: 'stake', sun: 'early', opts: ['long-w', 'short', 'long-e'], from: ['p3', 'p6', 'c2'] }, ok: true, tag: 'stake-early' },
   { d: { k: 'pr', ob: 'stake', sun: 'pm', opts: ['mid-w', 'mid-e'], from: ['c3'] }, ok: false, tag: 'stake-pm-2-miss' },
   { d: { k: 'pr', ob: 'post', sun: 'noon', opts: ['long-w', 'short'], from: ['p3', 'p6', 'c1'] }, ok: true, tag: 'post-noon-2' }
 ];
@@ -83,7 +85,9 @@ const PLAN = [
       errs.push('missing: ' + u.pathname); return r.fulfill({ status: 404, body: '' });
     });
     if (FLAT) await pg.addInitScript(() => { const gc = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, o) { return /webgl/.test(k) ? null : gc.call(this, k, o); }; });
-    await pg.addInitScript(() => { window.TLGARDEN_KEEP3D = true; });   /* the harness's software GPU is slow: keep the 3D garden to look at it (the flat version has its own run: flat) */
+    const CPU = Number(process.env.CPU || 0);
+    if (CPU > 1) { const cdp = await pg.context().newCDPSession(pg); await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU }); }
+    else await pg.addInitScript(() => { window.TLGARDEN_KEEP3D = true; });   /* the harness's software GPU is slow: keep the 3D garden to look at it (the flat version has its own run: flat) */
     await pg.goto('http://garden.test/');
     await pg.waitForFunction(() => window.TLGAME && TLGAME.has('garden'));
     const shot = async (tag) => { const f = name + '-' + tag + '.png'; await pg.screenshot({ path: path.join(outDir, f) }); return f; };
@@ -137,7 +141,7 @@ const PLAN = [
       await pg.waitForTimeout(p.ok ? 450 : 900);
       shots.push(await shot(String(i + 1).padStart(2, '0') + '-' + p.tag + '-c-run'));
       /* the why line shows in the c-run shot (the core moves on 2.2 s after a miss) */
-      items.push(Object.assign({ tag: p.tag, live, landed, ms: Date.now() - t0 }, info));
+      items.push(Object.assign({ tag: p.tag, live, landed, ms: Date.now() - t0, flat: await pg.evaluate(() => { const g = TLGARDEN.state(); return !!(g && g.stage && g.stage.flat); }) }, info));
       await pg.waitForTimeout(p.ok ? 400 : 900);
     }
     const voice = await pg.evaluate(() => window.TLVoice ? TLVoice.log() : []);
@@ -152,5 +156,5 @@ const PLAN = [
   console.log(small ? 'SORT FAIL: ' + small + ' item(s) frame the asked thing under 120 px or the gap under 60 px' : 'SORT ok: every asked thing 120 px+, the gap 60 px+');
   console.log(nolab ? 'LABELS FAIL: ' + nolab + ' item(s) without East/West on screen' : 'LABELS ok: East (sunrise) left and West (sunset) right on every item');
   console.log(unfit ? 'FIT FAIL: ' + unfit + ' item(s) have the sun, the thing or a target outside the space between the card and the bins' : 'FIT ok: every item fits between the card and the bins');
-  for (const n of Object.keys(report)) { const r = report[n]; console.log(n, 'errors:', r.errs.length, r.errs.slice(0, 5)); r.items.forEach(x => console.log(' ', x.tag, 'cross', JSON.stringify(x.cross && x.cross.angles), 'sort', JSON.stringify(x.sort), 'live', x.live, 'landed', x.landed, 'FIT', x.fit && x.fit.ok, x.fit && !x.fit.ok ? JSON.stringify(x.fit) : '', 'px', x.px, 'spoke', JSON.stringify(x.spoke), 'fps', x.stats && x.stats.fps, 'calls', x.stats && x.stats.calls, 'tris', x.stats && x.stats.tris, 'plain', x.stats && x.stats.plain && x.stats.plain.length)); }
+  for (const n of Object.keys(report)) { const r = report[n]; console.log(n, 'errors:', r.errs.length, r.errs.slice(0, 5)); r.items.forEach(x => console.log(' ', x.tag, 'cross', JSON.stringify(x.cross && x.cross.angles), 'sort', JSON.stringify(x.sort), 'live', x.live, 'landed', x.landed, 'FIT', x.fit && x.fit.ok, x.fit && !x.fit.ok ? JSON.stringify(x.fit) : '', 'px', x.px, 'spoke', JSON.stringify(x.spoke), 'fps', x.stats && x.stats.fps, 'flat', x.flat, 'ms', x.ms, 'calls', x.stats && x.stats.calls, 'tris', x.stats && x.stats.tris, 'plain', x.stats && x.stats.plain && x.stats.plain.length)); }
 })();
