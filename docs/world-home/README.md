@@ -47,3 +47,13 @@
   1. Split the branch: a 2.0 pull request (v2/ + art/) when the HoS asks for one.
   2. Optionally do the same picture pass on the 1.0 copy (test-drive only).
   3. Move the preview note above the phone hall buttons.
+
+## 2026-12-11 (later): tags, a calm walk, the crest
+- HoS: "Cut it off" (the cross on the crest), "I approve this. And don't put it live yet."
+  - The crest is cut (cross gone, a gold ball in its place). It is in art/ and on the sign-in card and the home bar.
+  - No pull request was opened, and none will be until he says to put it live.
+- HoS: "the doors should just have tags ... the movement should be much clearer, like the walking ... much more geschmack."
+  - Each hall door now carries a small gold name plate. Today's lesson card sits above the middle arch.
+  - The boy now walks: no squats, no hops, no sideways sliding. He stands at the front of the plaza (`REST`). When a door is picked, he walks to it, the doors swing open slowly, he steps into the light, and the hall opens (about 3.5 s; the page's cutoff is 4.5 s).
+  - Sign-in shows the avenue with a slow glide toward the gate and no boy.
+- Waiting on picture order 3 (`PICTURE-ORDER-3.md`: Ari walking, standing and stepping through a door). His standing frame is a running frame (`STAND` in road.js) until those pictures arrive. When they do, swap RUN/STAND in road.js for the walk and stand sheets.
