@@ -33,7 +33,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid #1E40AF;outline-offset:3px}
 .card{background:linear-gradient(160deg,rgba(255,252,243,.97),rgba(255,246,222,.94));border-radius:24px;
  box-shadow:0 22px 50px rgba(20,40,90,.30),inset 0 0 0 1.5px var(--gold),inset 0 0 0 6px rgba(255,252,243,.9),inset 0 0 0 7px rgba(201,160,74,.55)}
-.crest{width:52px;height:60px;flex:0 0 52px;filter:drop-shadow(0 6px 12px rgba(80,50,0,.35))}
+.crest{width:52px;height:60px;flex:0 0 52px;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(80,50,0,.35))}
 /* ---- sign in ---- */
 #signin{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,calc(100% - 28px));padding:22px 24px 22px;text-align:center}
 #signin .crest{width:60px;height:70px;margin:0 auto 4px;display:block}
@@ -112,7 +112,7 @@ body.flat #home .doors{position:fixed;inset:96px 16px 16px;overflow-y:auto;displ
 
 <main class="ui" id="signin-ui">
  <section id="signin" class="card" aria-label="Sign in">
-  <svg class="crest" aria-hidden="true"><use href="#crest"/></svg>
+  <img class="crest" src="/pics/world-crest.webp" alt="">
   <h1>Tashbar</h1>
   <p class="sub">Type your code to come in.</p>
   <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -128,7 +128,7 @@ body.flat #home .doors{position:fixed;inset:96px 16px 16px;overflow-y:auto;displ
 
 <main class="ui" id="home" hidden aria-label="My home">
  <div class="top">
-  <svg class="crest" aria-hidden="true"><use href="#crest"/></svg>
+  <img class="crest" src="/pics/world-crest.webp" alt="">
   <div class="hello"><i id="hi">Good morning,</i><b id="who"></b></div>
   <div class="me"><span class="chip" id="money" hidden><i>$</i><span></span></span><button type="button" class="quiet" id="out">Sign out</button></div>
  </div>
