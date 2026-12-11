@@ -200,6 +200,17 @@
       r.img.onerror = function () { r.fns = []; }; r.img.src = '/pics/' + GFILES[id]; }
     var put = function () { c.getContext('2d').drawImage(r.img, 0, 0, c.width, c.height); if (done) done(); };
     if (r.ok) put(); else r.fns.push(put); }
+  /* THE ORDERED PICTURES (art order G-E7 #8, #9): the opening picture and Reb Binyomin, the guide, open the game and top his almanac map;
+     Reb Binyomin also stands beside How to do it. (The far valley, #7, waits for the first scene whose camera sees the horizon: the Sun
+     Court's frames look down on the court and never show it.) */
+  var PIC = { hero: '/pics/garden-hero.webp', reb: '/pics/garden-cast-reb-binyomin.webp' };
+  var HERO_ALT = 'The Sky Garden at sunrise: a big sundial, a glass house and water running down a sand table', REB_ALT = 'Reb Binyomin, the almanac keeper';
+  function heroHtml(talk) { return '<div class="tlgg-hero"><img class="tlgg-heroim" src="' + PIC.hero + '" alt="' + esc(HERO_ALT) + '" decoding="async"><img class="tlgg-reb" src="' + PIC.reb + '" alt="' + esc(REB_ALT) + '" decoding="async">' +
+    (talk ? '<div class="tlgg-talk"><b>Reb Binyomin:</b> ' + esc(talk) + '</div>' : '') + '</div>'; }
+  var REB_TIP = '<div class="tlgg-tip"><img src="' + PIC.reb + '" alt="' + esc(REB_ALT) + '" decoding="async"><span><b>Reb Binyomin:</b> Find the sun first. Then tap.</span></div>';
+  function cssIn() { if (typeof document === 'undefined' || document.getElementById('tlgg-css')) return; var st = document.createElement('style'); st.id = 'tlgg-css'; st.textContent = CSS; document.head.appendChild(st); }
+  function heroIn() { if (typeof document === 'undefined') return; cssIn(); var p = document.querySelector('.tlg-panel'); if (!p || p.querySelector('.tlgg-hero')) return;
+    var h = p.querySelector('h2'), d = document.createElement('div'); d.innerHTML = heroHtml(''); p.insertBefore(d.firstChild, h ? h.nextSibling : p.firstChild); }
   function texOf(T, id, rx, ry) { var key = id; if (!CACHE[key]) { var t = new T.CanvasTexture(PAINT[id]()); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; CACHE[key] = t; realInto(id, t.image, function () { t.needsUpdate = true; }); }
     var tt = CACHE[key].clone(); tt.needsUpdate = true; tt.repeat.set(rx || 1, ry || rx || 1); return tt; }
   function own(S, id, rx, ry, o) { o = o || {}; var T = S.THREE, m = new T.MeshStandardMaterial({ map: texOf(T, id, rx, ry), roughness: o.rough == null ? 0.9 : o.rough, metalness: o.metal || 0, transparent: !!o.transparent, opacity: o.opacity == null ? 1 : o.opacity, side: o.side || T.FrontSide, depthWrite: o.depthWrite !== false });
@@ -534,6 +545,7 @@
     var y = Math.max(parseFloat(a.style.top) || 0, parseFloat(b.style.top) || 0); a.style.left = Math.round(w.l) + 'px'; b.style.left = Math.round(w.r - (b.offsetWidth || 90)) + 'px'; a.style.top = b.style.top = y + 'px'; }
   function labelsAt3d() { if (!G.ew) return; var S = G.stage, w = winRect(G.item), v = _lv || (_lv = new S.THREE.Vector3());
     [-1, 1].forEach(function (sx, i) { v.set(sx * ARC_R, ARC_Y + 0.15, ARC_Z).project(S.camera); labelPlace(G.ew[i], (v.x + 1) / 2 * w.W, (1 - v.y) / 2 * w.H, w, false); }); labelsApart(w);
+    var cs = null; try { cs = W.TLGAME.state && W.TLGAME.state(); } catch (e) {} if (cs && cs.screen && cs.screen !== 'play') G.ew.forEach(function (e) { e.style.display = 'none'; });   /* the sun's labels belong to the question: never over the map, the opening or How to do it */
     if (G.alm) G.alm.style.visibility = G.item && G.item.k === 'sq' && w.W < w.H ? 'hidden' : 'visible';   /* on a phone the order pad needs the corner */
     var yt = youTarget(); if (yt && yt.handle) { yt.handle.getWorldPosition(v); v.project(S.camera); labelPlace(G.you, (v.x + 1) / 2 * w.W, (1 - v.y) / 2 * w.H - 18, w, true); } else G.you.style.display = 'none'; }
   function sizeOnScreen(m, size) { if (!_v) _v = new G.stage.THREE.Vector3(); var c = G.stage.camera; m.getWorldPosition(_v); var dist = _v.distanceTo(c.position), H = G.el.clientHeight || 768; return size / (2 * dist * Math.tan(rad(c.fov) / 2)) * H; }
@@ -573,7 +585,13 @@
   function almMount() { var c = document.createElement('canvas'), ph = G.el.clientWidth < 700, w = ph ? 100 : 170, h = ph ? 66 : 112, dpr = Math.min(W.devicePixelRatio || 1, 2);
     c.width = w * dpr; c.height = h * dpr; c.className = 'tlgg-alm'; c.style.width = w + 'px'; c.style.height = h + 'px'; c.setAttribute('aria-hidden', 'true'); G.el.appendChild(c); G.alm = c; almDraw(); }
   function wake(n) { if (!G || !G.k) return; G.k.buds.forEach(function (b, i) { b.want = i < n ? 1 : 0; }); }
-  var CSS = '.tlgg-bins{position:absolute;left:0;right:0;bottom:22px;display:none;justify-content:center;gap:20px;padding:0 16px;transition:opacity .4s;z-index:3}' +
+  var CSS = '.tlgg-hero{position:relative;max-width:560px;margin:6px auto 10px;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.18)}' +
+    '.tlgg-heroim{display:block;width:100%;height:auto;max-height:26vh;object-fit:cover}' +
+    '.tlgg-reb{position:absolute;left:6px;bottom:0;height:90%;width:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}' +
+    '.tlgg-talk{position:absolute;right:10px;bottom:10px;max-width:58%;background:#fff7dd;border-radius:14px;padding:8px 12px;font-size:17px;line-height:1.3;text-align:left;color:#33261a}' +
+    '.tlgg-tip{display:flex;gap:12px;align-items:center;justify-content:center;margin:10px auto;max-width:460px;text-align:left;font-size:17px}.tlgg-tip img{height:120px;width:auto;flex:none}' +
+    '@media (max-width:600px){.tlgg-talk{font-size:15px;max-width:60%;padding:6px 10px}.tlgg-tip img{height:96px}}' +
+    '.tlgg-bins{position:absolute;left:0;right:0;bottom:22px;display:none;justify-content:center;gap:20px;padding:0 16px;transition:opacity .4s;z-index:3}' +
     '.tlgg-bins .tlk.tlk-quiet,#tlg .tlgg-bins .tlk{min-height:64px;min-width:260px;font-size:24px}'+
     '.tlgg-lab{position:absolute;left:0;top:0;display:none;z-index:2;pointer-events:none}.tlgg-lab .tlk-pill{font-size:15px;box-shadow:0 2px 8px rgba(20,40,80,.18)}.tlgg-you .tlk-pill{font-size:16px}' +
     '.tlgg-on #tlg .tlg-keys{grid-template-columns:minmax(0,1fr)!important;width:min(360px,92vw)}.tlgg-on #tlg .tlg-keys .tlk{justify-content:flex-start;text-align:left;min-height:58px}' +
@@ -654,7 +672,7 @@
   function mount(el, api) {
     G = { el: el, api: api, stage: null, k: null, tg: [], look: [0, 3, 0], sunA: SUN.am, first: true, idle: true, streak: 0, item: null, lines: 0, need: 20, aim: -1, dir: W.TLDirector ? W.TLDirector.make({ pieces: [{ id: 'court' }, { id: 'court2' }], key: 'garden' }) : { mark: function () {}, run: function () { return []; } } };
     G.dir.run(); var g0 = G;
-    if (!document.getElementById('tlgg-css')) { var st = document.createElement('style'); st.id = 'tlgg-css'; st.textContent = CSS; document.head.appendChild(st); }
+    cssIn();
     document.documentElement.classList.add('tlgg-on');
     try { if (getComputedStyle(el).position === 'static') el.style.position = 'relative'; } catch (e) {}
     almMount(); labelsMount();
@@ -717,14 +735,15 @@
     order: function (it) { return orderOf(it.d); },
     show: function (it) { return { html: esc(card(it.d)), say: card(it.d), long: true, tag: 'The Sun Court' }; },
     missSay: function (it) { return why(it.d, pickNow()); },
-    howTo: function (it) { return howTo(it.d); },
+    howTo: function (it) { var h = howTo(it.d); h.pic = REB_TIP; return h; },
+    mapTop: function () { return { html: (cssIn(), heroHtml("Let's prove each line together!")), say: "Reb Binyomin says: let's prove each line together!" }; },
     why: function (it) { return '<b style="font-size:22px;color:#7a4e12">' + esc(why(it.d, pickNow())) + '</b>'; },
     world: {
       mount: mount,
       item: itemIn,
       answer: answerIn,
       focus: function (f) { if (G) { G.aim = f.i; binsState(); } },
-      scene: function (s) { if (!G) return; G.idle = true; G.item = null; binsHide(); if (G.stage && !G.stage.flat) { clearTargets(); G.run = null; hideShades(); glide(fitFrame(null), 1200); sunTo('am', 1200); } },
+      scene: function (s) { if (s && s.kind === 'intro') heroIn(); if (!G) return; G.idle = true; G.item = null; binsHide(); if (G.stage && !G.stage.flat) { clearTargets(); G.run = null; hideShades(); glide(fitFrame(null), 1200); sunTo('am', 1200); } },
       roundStart: function () { if (G) { G.idle = false; G.lines = 0; G.proven = []; G.inkT = 0; almDraw(); wake(0); G.dir.run(); } },
       roundEnd: function () { if (!G || !G.stage || G.stage.flat) { binsHide(); return; } clearTargets(); hideShades(); G.idle = true; glide(fitFrame(null), 1400); sunTo('am', 1400); G.api.sound('game-sfx-rise', { vol: 0.4 }); },
       px: function () { return targetPx(); },   /* B4: the smallest live target, read by TLGAME.targetPx() */
