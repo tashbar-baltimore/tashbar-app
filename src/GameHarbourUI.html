@@ -227,7 +227,7 @@
           var wh = DEPTH + 0.9 + (y0 - SEA) + 0.2, wall = S.box(1.4, wh, LOCK, 'granite', 2); wall.position.set(sd * (WIDE / 2 + 0.7), lockY(i) + 0.9 - wh / 2, z0); sc.add(wall);
           var cap = S.mesh(new T.BoxGeometry(1.6, 0.18, LOCK), 'granite', 1, LOCK / 1.6);   /* the top face's repeat follows its own length, so the stones stay square */ cap.position.set(sd * (WIDE / 2 + 0.7), lockY(i) + 0.99, z0); sc.add(cap);
           [-LOCK / 4, LOCK / 4].forEach(function (dz) { Z.lamps.push([sd, i, z0, dz]); });   /* a lantern two to a wall: the library model (placed below) */
-          var quay = S.mesh(new T.BoxGeometry(9, wh, LOCK), 'stone', 9 / 1.1, LOCK / 1.1); quay.position.set(sd * (WIDE / 2 + 1.4 + 4.5), lockY(i) + 0.85 - wh / 2, z0); sc.add(quay);
+          var quay = S.mesh(new T.BoxGeometry(9, wh, LOCK), 'stone', 9 / 0.5, LOCK / 0.5, { tint: 0xd8d0c4 });   /* small warm setts (review 10: the big golden blocks read as brick wallpaper) */ quay.position.set(sd * (WIDE / 2 + 1.4 + 4.5), lockY(i) + 0.85 - wh / 2, z0); sc.add(quay);
           if (i % 2 === 0) { var qh = { x: sd * (WIDE / 2 + 7.5), y: lockY(i) + 0.9, z: z0 - 1, sd: sd, g: new T.Group() }; (Z.quayHouses = Z.quayHouses || []).push(qh); sc.add(qh.g); var hx = qh.x, house = S.box(4.2, 3.6, 5, i % 4 ? 'plaster' : 'brick', 1.5); house.position.set(hx, lockY(i) + 0.9 + 1.8, z0 - 1); qh.g.add(house);
             var roof = gable(S, 4.9, 1.8, 5.6, 'roof'); roof.position.set(hx, lockY(i) + 0.9 + 3.6, z0 - 1); qh.g.add(roof);
             [-1.2, 1.2].forEach(function (wz) { var win = new T.Mesh(new T.PlaneGeometry(0.8, 1.0), Z.pane || (Z.pane = new T.MeshStandardMaterial({ color: 0x3a4f66, emissive: 0xffb860, emissiveIntensity: 0.35, roughness: 0.3 }))); win.position.set(hx - sd * 2.11, lockY(i) + 0.9 + 2.5, z0 - 1 + wz); win.rotation.y = -sd * Math.PI / 2; qh.g.add(win); });   /* two lit windows facing the lock */
@@ -317,7 +317,7 @@
       /* the hill goes on behind the town, so the shul stands against green slopes and the sky */
       (function () { var ty1 = lockY(n - 1) + 0.9, tz1 = -(n - 1) * LOCK - LOCK / 2 - 7; [[0, -22, 120, 30, 3], [0, -50, 160, 30, 8]].forEach(function (b) { var hb2 = S.mesh(new T.BoxGeometry(b[2], b[4] + 4, b[3]), 'meadow', b[2] / 8, b[3] / 8); hb2.position.set(b[0], ty1 + b[4] / 2 - 2, tz1 + b[1]); sc.add(hb2); }); })();
       /* the town at the top of the stair, where the crates go: a terrace of houses round the shul (tall arched windows, a wide door, a stone stair) */
-      var ty0 = lockY(n - 1) + 0.9, tz0 = -(n - 1) * LOCK - LOCK / 2 - 7, terr = S.mesh(new T.BoxGeometry(60, 2, 14), 'stone', 60 / 2.4, 14 / 2.4); terr.position.set(0, ty0 - 1, tz0); sc.add(terr);
+      var ty0 = lockY(n - 1) + 0.9, tz0 = -(n - 1) * LOCK - LOCK / 2 - 7, terr = S.mesh(new T.BoxGeometry(60, 2, 14), 'stone', 60 / 0.5, 14 / 0.5, { tint: 0xd8d0c4 }); terr.position.set(0, ty0 - 1, tz0); sc.add(terr);
       var town = new T.Group(); sc.add(town); Z.townAt = { y: ty0, z: tz0 };   /* drawn town: the fallback until the library models load */
       var shul = S.box(9, 7, 7, 'plaster', 2); shul.position.set(0, ty0 + 3.5, tz0 - 1); town.add(shul);
       var sr = gable(S, 10, 2.6, 8, 'roof'); sr.rotation.y = Math.PI / 2; sr.position.set(0, ty0 + 7, tz0 - 1); town.add(sr);
