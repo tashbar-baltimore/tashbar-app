@@ -405,7 +405,9 @@
         var up = S.camera.aspect < 1;   /* a phone held upright: stand further back and look higher, so the boat shows above the keys */
         var top = lockY(Z.lock) + 1, pb = Z.goT != null && !Z.reduce && t - Z.goT < 1.8 ? Math.sin(Math.PI * Math.max(0, t - Z.goT) / 1.8) : 0;   /* after a right answer the camera lifts and pulls back for a moment: he sees the stair he has climbed */
         var swing = Z.reduce ? 0 : [0, 1.6, -1.2, 0.8, -1.8][Z.lock % 5]; Z.camX = Z.camX == null ? swing : Z.camX + (swing - Z.camX) * Math.min(1, dt * 0.8);   /* every lock seen from a new side: the stair turns as he climbs */
-        S.camera.position.set((up ? 0.6 : 2.2) + Z.camX * (up ? 0.6 : 0.5), top + (up ? 7.5 : 6.6) + pb * 2.6, Z.boatZ + (up ? 12 : 12.5) + pb * 4.5); S.camera.lookAt(up ? 0 : -2.6, top + (up ? -2.6 : -1.6), Z.boatZ - (up ? -0.5 : 10));   /* the boat and the gauge low and left of centre: clear of the question card above and the keys at the right (a phone: above the keys) */ S.follow(S.camera.position);
+        S.camera.position.set((up ? 0.6 : 2.2) + Z.camX * (up ? 0.6 : 0.5), top + (up ? 7.5 : 6.6) + pb * 2.6, Z.boatZ + (up ? 12 : 12.5) + pb * 4.5); var lx = up ? 0 : -2.6, ly = top + (up ? -2.6 : -1.6), lz = Z.boatZ - (up ? -0.5 : 10);
+        if (Z.lookT != null && Z.townAt) { var lp = Math.max(0, t - Z.lookT) / 1.5; if (lp >= 1) Z.lookT = null; else { var lw = Math.sin(lp * Math.PI); lw = lw * lw * 0.85; lx += (0 - lx) * lw; ly += (Z.townAt.y + 5 - ly) * lw; lz += (Z.townAt.z - 4 - lz) * lw; } }   /* every 5 locks the camera looks up the hill at the shul, then back to the boat */
+        S.camera.lookAt(lx, ly, lz);   /* the boat and the gauge low and left of centre: clear of the question card above and the keys at the right (a phone: above the keys) */ S.follow(S.camera.position);
       });
     }
     function tray(dollars, cents) {   /* the stall's tray: his dollar notes (already there), then the dimes and pennies he lays out */
@@ -419,7 +421,8 @@
       var L = Math.min(Z.water.length - 2, Z.lock + (Z.busy ? 1 : 0)); Z.mktA = (it.d || [])[0] || 0; Z.mkt.position.set(-(WIDE / 2 + 2.4), lockY(L) + 0.85, -L * LOCK - 1.5); Z.mkt.rotation.y = Math.PI / 2; tray(Z.mktA, 0); }
     function next(r) { if (!Z || !Z.S || Z.S.flat) return; var t = Z.S.time;
       if (r.ok && r.item && r.item.op === 'm' && Z.mkt && Z.mkt.visible) { Z.crateT = t; Z.crateFrom = Z.mkt.position.clone(); }   /* the paid crate swings onto the boat */
-      if (r.ok && !Z.reduce) Z.splashT = t;   /* a burst of spray at the boat: the right answer has a moment of its own */
+      if (r.ok && !Z.reduce) Z.splashT = t;
+      if (r.ok && !Z.reduce && r.stones && r.stones % 5 === 0 && r.stones < (r.need || 20)) Z.lookT = t + 0.05;   /* the horn locks: a look up at the shul */   /* a burst of spray at the boat: the right answer has a moment of its own */
       if (r.ok) { Z.want = 1; Z.openT = t + (Z.reduce ? 0 : 0.25); Z.goT = t; Z.busy = true; Z.pend = null;   /* he sees it: the lock tops up, the gates swing, then the boat glides on */
         setTimeout(function () { if (!Z) return; Z.lock = Math.min(Z.water.length - 2, Z.lock + 1); Z.openT = null; Z.level = 0; Z.want = Z.pend != null ? Z.pend : 0; Z.busy = false; Z.pend = null; }, Z.reduce ? 30 : 1000); }
       else { Z.missT = t; Z.want = Z.base == null ? 0 : Z.base; var it = r.item || {}, d = it.d || [];   /* his water stays at his mark; the right level glows gold beside it */
@@ -446,7 +449,7 @@
       answer: function (r, api) { var a = api && api.sound ? api : Z && Z.api;
         if (r && r.ok && a && a.sound) { var sk3 = r.streak || 0; a.sound('game-sfx-rise', { vol: 0.6, rate: 1 + 0.03 * Math.min(10, sk3) }); setTimeout(function () { if (Z) a.sound('game-sfx-gate', { vol: 0.7 }); }, Z && Z.reduce ? 30 : 600);
           setTimeout(function () { if (!Z) return; if (r.stones && r.stones % 5 === 0) a.sound('game-sfx-horn', { vol: 0.6 }); else if (sk3 >= 3) a.sound('game-sfx-sparkle', { vol: 0.45, rate: 1 + 0.04 * Math.min(10, sk3 - 3) }); }, Z && Z.reduce ? 60 : 900); }   /* the water rises (a little higher in pitch on a streak), the gates swing, then the boat's horn every 5 locks, or a sparkle on a run of 3 or more */
-        if (on === 'sketch') return sketch.answer(r, api); next(r); return r && r.ok && !(Z && Z.reduce) ? 1300 : undefined; },   /* ask the core (#1391) to hold the next item while the lock fills and the boat glides */
+        if (on === 'sketch') return sketch.answer(r, api); next(r); return r && r.ok && !(Z && Z.reduce) ? (Z && Z.lookT != null ? 1600 : 1300) : undefined; },   /* ask the core (#1391) to hold the next item while the lock fills and the boat glides */
       roundEnd: function (s) { if (on === 'sketch') return sketch.roundEnd(s); },
       destroy: function () { if (on === 'sketch') sketch.destroy(); if (Z && Z.S) Z.S.destroy(); Z = null; on = null; }
     };
