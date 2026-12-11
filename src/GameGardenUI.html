@@ -103,8 +103,17 @@
     if (d.k === 'st') return { steps: ['A low sun makes a long shadow.', 'A high sun makes a short shadow.', 'The shadow falls on the side away from the sun.'], example: 'For a long shadow toward the west, the sun is low in the east.', pic: '' };
     return { steps: ['Find the sun.', 'The shadow falls on the other side, away from the sun.', 'A low sun makes a long shadow. A high sun makes a short one.'], example: 'Sun low in the east: a long shadow toward the west.', pic: '' };
   }
+  /* the line he just proved, written in the almanac in words he can read (review 3: progress he can see) */
+  function inkOf(d, pick) { var cap = function (t) { t = t.replace(/^the /, ''); return t.charAt(0).toUpperCase() + t.slice(1); };
+    if (d.k === 'pr') return d.sun === 'none' ? 'Cloud: no shadow' : TIME_CAP[d.sun] + ': ' + SHADOW_NAME[SHADOW[d.sun]];
+    if (d.k === 'st') return SUN[pick] != null ? TIME_CAP[pick] + ': ' + SHADOW_NAME[SHADOW[pick]] : '';
+    if (d.k === 'sl') { var a = answer('A2', d); return a ? (SL_TIME[d.t] || TIME_CAP[d.sun] || '') + ': a ' + a + ' shadow' : ''; }
+    if (d.k === 'sp') return TIME_CAP[d.sun] + ': the dark spot is away from the sun';
+    if (d.k === 'sb') return cap(SHORT[d.ob]) + (BLOCKS[d.ob] ? ': makes a shadow' : ': lets the light through');
+    if (d.k === 'sq') return 'Long, short, then long again';
+    return ''; }
   function orderOf(d) { var t = TILES[d.from[0]]; return SHOWN[d.from[0]].map(function (i) { return t[i]; }); }
-  var TEXT = { WHY: WHY, LEN: LEN, sideOf: sideOf, SUN: SUN, SHADOW: SHADOW, SHADOW_NAME: SHADOW_NAME, BLOCKS: BLOCKS, TILES: TILES, SHOWN: SHOWN, answer: answer, card: card, speak: speak, why: why, targets: targetsOf, howTo: howTo, order: orderOf,
+  var TEXT = { WHY: WHY, LEN: LEN, sideOf: sideOf, SUN: SUN, SHADOW: SHADOW, SHADOW_NAME: SHADOW_NAME, BLOCKS: BLOCKS, TILES: TILES, SHOWN: SHOWN, answer: answer, ink: inkOf, card: card, speak: speak, why: why, targets: targetsOf, howTo: howTo, order: orderOf,
     parts: function (d) { return targetsOf(d).map(function (t) { return (d.k === 'pr' ? 'ghost-shadow:' : d.k === 'sp' ? 'spot:' : d.k === 'st' ? 'sun-station:' : 'bin:') + t.v; }); },
     story: ['The valley needs a new almanac.', 'Prove every line. Will you help?'] };
   W.TLGARDEN_TEXT = TEXT;
@@ -603,10 +612,16 @@
       var sa = st === 'none' ? 90 : SUN[st] || 90, sr = u * 0.42, sxp = gx - Math.cos(rad(sa)) * sr, syp = gy - sh * 0.35 - Math.sin(rad(sa)) * sr * 0.75;
       x.fillStyle = st === 'none' ? 'rgba(150,150,160,.9)' : '#e8a92a'; x.beginPath(); x.arc(sxp, syp, Math.max(1.4, u * 0.075), 0, 6.3); x.fill(); x.globalAlpha = 1; }
     if (G.inkT && now() - G.inkT < 650) requestAnimationFrame(almDraw); }
+  function inkShow(t) { if (!G || !G.el || !t || typeof document === 'undefined') return; var n = G.ink;
+    if (!n) { n = G.ink = document.createElement('div'); n.className = 'tlgg-ink'; n.setAttribute('aria-hidden', 'true'); G.el.appendChild(n); }
+    n.textContent = t; n.classList.remove('on'); void n.offsetWidth; n.classList.add('on'); }
   function almMount() { var c = document.createElement('canvas'), ph = G.el.clientWidth < 700, w = ph ? 100 : 170, h = ph ? 66 : 112, dpr = Math.min(W.devicePixelRatio || 1, 2);
     c.width = w * dpr; c.height = h * dpr; c.className = 'tlgg-alm'; c.style.width = w + 'px'; c.style.height = h + 'px'; c.setAttribute('aria-hidden', 'true'); G.el.appendChild(c); G.alm = c; var cs0 = null; try { cs0 = W.TLGAME.state && W.TLGAME.state(); } catch (e) {} if (ph && cs0 && cs0.screen && cs0.screen !== 'play') c.style.visibility = 'hidden'; almDraw(); }
   function wake(n) { if (!G || !G.k) return; G.k.buds.forEach(function (b, i) { b.want = i < n ? 1 : 0; }); }
-  var CSS = '.tlgg-on #tlg .tlg-card{background:#fffdf8}' +   /* opaque (review 3): nothing in the scene shows through the question */
+  var CSS = '.tlgg-ink{position:absolute;right:18px;top:196px;max-width:260px;z-index:2;pointer-events:none;opacity:0;background:#f4e8cc;color:#3b3355;border-radius:10px;padding:7px 12px;font:600 16px/1.3 Georgia,serif;box-shadow:0 3px 10px rgba(40,30,10,.3)}' +
+    '.tlgg-ink.on{animation:tlggInk 2.4s ease forwards}@keyframes tlggInk{0%{opacity:0;transform:translateY(-14px) scale(.9)}12%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0}}' +
+    '@media (max-width:600px){.tlgg-ink{top:auto;bottom:88px;right:12px;max-width:62vw;font-size:14px}}' +
+    '.tlgg-on #tlg .tlg-card{background:#fffdf8}' +   /* opaque (review 3): nothing in the scene shows through the question */
     '.tlgg-hero{position:relative;max-width:560px;margin:6px auto 10px;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.18)}' +
     '.tlgg-heroim{display:block;width:100%;height:auto;max-height:26vh;object-fit:cover}' +
     '.tlgg-reb{position:absolute;left:6px;bottom:0;height:90%;width:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}' +
@@ -727,7 +742,7 @@
     if (!G) return; var d = res.item.d, pick = ''; try { pick = String(W.TLGAME.state().round.typed); } catch (e) {}
     G.lastAns = now(); G.lastOk = !!res.ok; G.streak = res.ok ? res.streak : 0; G.live = false;
     if (res.ok) { G.proven = G.proven || []; G.proven.push(d.k === 'st' ? pick : d.k === 'sb' ? sbSun(d.ob) : d.k === 'sq' ? 'noon' : d.sun || 'am');
-      G.lines = Math.min(res.need || 20, res.stones || G.lines + 1); G.need = res.need || G.need; G.inkT = now(); almDraw(); wake(G.lines); setTimeout(function () { if (G) G.api.sound('game-sfx-page', { vol: 0.4 }); }, 200); }
+      G.lines = Math.min(res.need || 20, res.stones || G.lines + 1); G.need = res.need || G.need; G.inkT = now(); almDraw(); inkShow(inkOf(d, pick)); wake(G.lines); setTimeout(function () { if (G) G.api.sound('game-sfx-page', { vol: 0.4 }); }, 200); }
     if (G.stage && !G.stage.flat) { runFor(d, pick, !!res.ok); if (!res.ok) setTimeout(function () { if (G && G.item === d && G.stage && !G.stage.flat) glide(fitFrame(d), 500); }, 60); }   /* the card grows with the why line: keep the model clear of it */
     else if (G.stage && G.stage.flat) { var right0 = answer('A2', d); G.run = { station: d.k === 'st' ? (res.ok ? pick : right0) : d.k === 'sq' ? 'late' : d.k === 'sb' ? sbSun(d.ob) : d.sun, t0: now(), d: d };
       (G.tg || []).forEach(function (t) { t.state = t.v === pick ? (res.ok ? 'right' : 'mine') : (res.ok ? 'off' : 'gone'); });
@@ -770,7 +785,7 @@
       roundEnd: function () { if (!G || !G.stage || G.stage.flat) { binsHide(); return; } clearTargets(); hideShades(); G.idle = true; glide(fitFrame(null), 1400); sunTo('am', 1400); G.api.sound('game-sfx-rise', { vol: 0.4 }); },
       px: function () { return targetPx(); },   /* B4: the smallest live target, read by TLGAME.targetPx() */
       pick: stepIn,
-      destroy: function () { if (!G) return; try { G.el.removeEventListener('pointerdown', onTap); } catch (e) {} try { if (G.stage) G.stage.destroy(); } catch (e) {} try { if (W.TLVoice) W.TLVoice.cancel(); } catch (e) {} try { if (G.bins) G.bins.remove(); if (G.alm) G.alm.remove(); (G.ew || []).concat(G.you ? [G.you] : []).forEach(function (e) { e.remove(); }); } catch (e) {} document.documentElement.classList.remove('tlgg-on'); G = null; }
+      destroy: function () { if (!G) return; try { G.el.removeEventListener('pointerdown', onTap); } catch (e) {} try { if (G.stage) G.stage.destroy(); } catch (e) {} try { if (W.TLVoice) W.TLVoice.cancel(); } catch (e) {} try { if (G.bins) G.bins.remove(); if (G.alm) G.alm.remove(); if (G.ink) G.ink.remove(); (G.ew || []).concat(G.you ? [G.you] : []).forEach(function (e) { e.remove(); }); } catch (e) {} document.documentElement.classList.remove('tlgg-on'); G = null; }
     }
   });
   /* for the look harness and the checks: the scene's own state (never used by the game itself) */
