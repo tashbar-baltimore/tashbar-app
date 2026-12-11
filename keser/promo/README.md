@@ -9,4 +9,7 @@ Made by these scripts (not part of the site; `build.js` never copies this folder
 3. `node keser/promo/caps.js tall|wide`: the gold words under each scene.
 4. `node keser/promo/assemble.js tall|wide [music.mp3]`: joins the scenes with soft fades, mixes the chimes (and her music, under them), writes `keser-girls-preview-tall.mp4` (1080x1920, WhatsApp status) and `-wide.mp4` (1920x1080, website).
 
-Status: first cut sent to her 2026-12-11. Waiting on: her music track, and what she wants changed.
+**Version 2 (her change, 2026-12-11):** "I want them to be able to see that you press on one, it brings you in, then you can go back. Then you can press on a different one ... Then focus a little bit on the gems, and also on the store, the room, and also on the house points."
+So `film2.js` films ONE visit (a new segment at each page change, so every tap that opens a page is a straight cut): sign in, her world, into the Timeline and back, into Gematria (a gem) and back, into the Chumash Lab and back, her gems and House Points, the Gem Shop (she buys the Starry sky), her room, her crown, her trophies, the classroom board. `assemble2.js tall|wide [music]` joins it (words change as she goes; app parts 1.08x so the tall one stays under WhatsApp's minute). Run: `node keser/promo/film2.js tall` then `node keser/promo/assemble2.js tall`.
+
+Status: version 2 sent to her 2026-12-11 (tall 59.7 s, wide 68.6 s). Waiting on: her music track, and what she wants changed.
