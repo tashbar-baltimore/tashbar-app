@@ -32,7 +32,7 @@ const KODESH_SCAN = KODESH_OK.concat(['hashem', 'torah', 'pasuk', 'pesukim', 'ro
 const DIVINE = /[י][ה][ו][ה]|\bG-?d\b|\bGod\b|\bLord\b|\bElohim\b/;
 
 /* (a) the second function: the sun's real geometry, written apart from the game's tables */
-const ANG = { early: 18, am: 50, noon: 90, pm: 130, late: 162 }, TILT = 25, R = 6.8, CY = 1.0, CZ = -4.0;   /* the arc: radius, the height of its feet, its middle pushed south */
+const ANG = { early: 14, am: 34, noon: 90, pm: 146, late: 166 }, TILT = 35, R = 8.4, CY = 0.6, CZ = 0;   /* the arc: radius, the height of its feet, its feet due east and west of the stick (the spring sun), leaning south by TILT */
 function geo(n, h) {
   if (!(n in ANG)) return { kind: 'none' };
   const a = ANG[n] * Math.PI / 180, t = TILT * Math.PI / 180, up = Math.sin(a), sx = -Math.cos(a) * R, sy = CY + up * Math.cos(t) * R, sz = CZ - up * Math.sin(t) * R;   /* the sun's place, seen from the stick's foot */

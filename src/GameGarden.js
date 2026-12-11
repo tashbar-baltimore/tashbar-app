@@ -13,7 +13,7 @@ var GG_ = (function () {
   /* THE SUN COURT'S MODEL (the page draws the same numbers): the brass sun arc runs from the east wall up and over to the west wall,
      tilted 35 degrees toward the south (Baltimore's sun is never straight overhead); a station is the sun's angle along the arc from the
      east horizon. A shadow falls away from the sun; it is long when the sun is low, short when it is high (7a in the design page). */
-  var SUN = { early: 18, am: 50, noon: 90, pm: 130, late: 162 };
+  var SUN = { early: 14, am: 34, noon: 90, pm: 146, late: 166 };
   var SUN_NAME = { early: 'early morning', am: 'mid-morning', noon: 'midday', pm: 'mid-afternoon', late: 'late evening' };
   /* the shadow each station makes (the rung's rule in the lesson's own words: p6 "early morning: long, toward the west", "noon: short,
      under the stick", "late evening: long, toward the east"; c3 "long, shorter, shortest at noon, long again"); none: no sun, no shadow (p3) */

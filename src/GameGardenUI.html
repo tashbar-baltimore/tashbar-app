@@ -16,7 +16,7 @@
   var W = window; if (!W.TLGAME) return;
 
   /* ===================== THE TEXT (pure: tests/lib/gamegarden.js reads it in node) ===================== */
-  var SUN = { early: 18, am: 50, noon: 90, pm: 130, late: 162 }, TILT = 25, ARC_R = 6.8, ARC_Y = 1.0, ARC_Z = -4.0;   /* the arc's middle stands south of the court: low suns rise in the south-east, so morning and evening shadows reach north-west and north-east, toward the camera (a V, never a cross with the stick) */
+  var SUN = { early: 14, am: 34, noon: 90, pm: 146, late: 166 }, TILT = 35, ARC_R = 8.4, ARC_Y = 0.6, ARC_Z = 0;   /* the spring sun's true path (review 3): it rises due east and sets due west (the arc's feet stand due east and west of the stick) and leans south at midday. The camera looks from the north-east at a slant (fitFrame: yaw -58 degrees, 22-26 degrees up), so no shadow ever meets the upright stick at 80-100 degrees on screen (never a cross) */
   var SUN_NAME = { early: 'early morning', am: 'mid-morning', noon: 'midday', pm: 'mid-afternoon', late: 'late evening' };
   var TIME_CAP = { early: 'Early morning', am: 'Mid-morning', noon: 'Midday', pm: 'Mid-afternoon', late: 'Late evening' };
   var SHADOW = { early: 'long-w', am: 'mid-w', noon: 'short', pm: 'mid-e', late: 'long-e', none: 'none' };
@@ -208,6 +208,21 @@
   function heroHtml(talk) { return '<div class="tlgg-hero"><img class="tlgg-heroim" src="' + PIC.hero + '" alt="' + esc(HERO_ALT) + '" decoding="async"><img class="tlgg-reb" src="' + PIC.reb + '" alt="' + esc(REB_ALT) + '" decoding="async">' +
     (talk ? '<div class="tlgg-talk"><b>Reb Binyomin:</b> ' + esc(talk) + '</div>' : '') + '</div>'; }
   var REB_TIP = '<div class="tlgg-tip"><img src="' + PIC.reb + '" alt="' + esc(REB_ALT) + '" decoding="async"><span><b>Reb Binyomin:</b> Find the sun first. Then tap.</span></div>';
+  /* the far valley (art order G-E7 #7): the two ordered halves side by side on a half ring in front of the painted range, straight ahead
+     of the camera (south-west), its sides and top melted away so the painted range and the sky carry on round the rest of the ring */
+  var VAL = { r: 300, h: 157, y: -30, arc: 2.1, at: rad(-58) + Math.PI };
+  function valleyInto(T, sc) { if (typeof Image === 'undefined' || typeof document === 'undefined') return;
+    var o = Object.assign({}, VAL, W.TLGARDEN_VAL || {}), c = document.createElement('canvas'), x = c.getContext('2d'), ims = [new Image(), new Image()], n = 0; c.width = 2048; c.height = 512;
+    var tex = new T.CanvasTexture(c); tex.colorSpace = T.SRGBColorSpace;
+    var m = new T.Mesh(new T.CylinderGeometry(o.r, o.r, o.h, 64, 1, true, o.at - o.arc / 2, o.arc), new T.MeshBasicMaterial({ map: tex, transparent: true, side: T.BackSide, depthWrite: false, fog: false }));
+    m.position.y = o.y; m.renderOrder = -1; m.visible = false; sc.add(m);
+    var ready = function () { if (++n < 2) return;
+      x.save(); x.translate(2048, 0); x.scale(-1, 1); x.drawImage(ims[0], 0, 0, 1024, 512); x.drawImage(ims[1], 1024, 0, 1024, 512); x.restore();   /* seen from inside the ring, so drawn mirrored to read the right way round */
+      x.globalCompositeOperation = 'destination-in';
+      var gx = x.createLinearGradient(0, 0, 2048, 0); gx.addColorStop(0, 'rgba(0,0,0,0)'); gx.addColorStop(0.14, 'rgba(0,0,0,1)'); gx.addColorStop(0.86, 'rgba(0,0,0,1)'); gx.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gx; x.fillRect(0, 0, 2048, 512);
+      var gy = x.createLinearGradient(0, 0, 0, 512); gy.addColorStop(0, 'rgba(0,0,0,0)'); gy.addColorStop(0.16, 'rgba(0,0,0,1)'); gy.addColorStop(1, 'rgba(0,0,0,1)'); x.fillStyle = gy; x.fillRect(0, 0, 2048, 512);
+      x.globalCompositeOperation = 'source-over'; tex.needsUpdate = true; m.visible = true; };
+    ims.forEach(function (im, i) { im.decoding = 'async'; im.onload = ready; im.onerror = function () {}; im.src = i ? '/pics/garden-far-valley-2.webp' : '/pics/garden-far-valley-1.webp'; }); }
   function cssIn() { if (typeof document === 'undefined' || document.getElementById('tlgg-css')) return; var st = document.createElement('style'); st.id = 'tlgg-css'; st.textContent = CSS; document.head.appendChild(st); }
   function heroIn() { if (typeof document === 'undefined') return; cssIn(); var p = document.querySelector('.tlg-panel'); if (!p || p.querySelector('.tlgg-hero')) return;
     var h = p.querySelector('h2'), d = document.createElement('div'); d.innerHTML = heroHtml(''); p.insertBefore(d.firstChild, h ? h.nextSibling : p.firstChild); }
@@ -241,9 +256,12 @@
   function build(S) {
     var T = S.THREE, sc = S.scene, k = { buds: [] }, i;
     /* the high shelf: meadow, the cliff edge, the valley far below, and the far range painted all round */
-    var shelf = new T.Mesh(new T.CircleGeometry(520, 96), S.mat('meadow', 110, 110)); shelf.rotation.x = -Math.PI / 2; sc.add(shelf);   /* a wide meadow that runs to the foot of the far range: no edge of the world in view */
+    var SH = (W.TLGARDEN_VAL && W.TLGARDEN_VAL.shelf) || 36;   /* the shelf (review 3): a meadow that ends at a stone cliff just past the pines, with the ordered valley painting far below */
+    var shelf = new T.Mesh(new T.CircleGeometry(SH, 96), S.mat('meadow', SH / 4.7, SH / 4.7)); shelf.rotation.x = -Math.PI / 2; sc.add(shelf);
+    var cliff = new T.Mesh(new T.CylinderGeometry(SH, SH - 5, 16, 96, 1, true), S.mat('stone', 60, 3)); cliff.position.y = -8; sc.add(cliff);
     var pt = new T.CanvasTexture(PAINT.pano()); pt.colorSpace = T.SRGBColorSpace; pt.wrapS = T.RepeatWrapping; pt.repeat.set(2, 1);
     var pano = new T.Mesh(new T.CylinderGeometry(560, 560, 300, 96, 1, true), new T.MeshBasicMaterial({ map: pt, transparent: true, side: T.BackSide, depthWrite: false, fog: false })); pano.position.y = 120; pano.renderOrder = -1; sc.add(pano);
+    valleyInto(T, sc);
     var path = new T.Mesh(new T.PlaneGeometry(3.2, 40), S.mat('trail', 1, 12)); path.rotation.x = -Math.PI / 2; path.position.set(0, 0.012, 31); sc.add(path);
     /* the Sun Court: a round paved court, raised a step, with a low wall all round (open only where the path comes in) */
     var court = new T.Mesh(new T.CylinderGeometry(9.4, 9.6, 0.24, 72), [S.mat('stone', 18, 1), S.mat('stone', 14, 14), S.mat('stone', 14, 14)]); court.position.y = 0.12; sc.add(court);
@@ -335,7 +353,9 @@
     [-32, -22, 2.6], [33, -24, 2.5], [-29, -9, 2.8], [30, -11, 2.4]];   /* in two groves beside the court (|x| 17+): never in front of it, never behind the arc, the card or a zoomed thing */
   function kitModels(S, k) { var T = S.THREE; if (!S.model) return;
     S.model(BOY_ID).then(function (m) { if (!m || !G || G.k !== k) return; var bb = new T.Box3().setFromObject(m), hgt = bb.max.y - bb.min.y || 1.4;
-      m.scale.setScalar(OBJ.boy.h / hgt); m.position.y = -bb.min.y * OBJ.boy.h / hgt; m.traverse(function (q) { if (q.isMesh) q.castShadow = q.receiveShadow = false; });
+      m.scale.setScalar(OBJ.boy.h / hgt); m.position.y = -bb.min.y * OBJ.boy.h / hgt; m.traverse(function (q) { if (!q.isMesh) return; q.castShadow = q.receiveShadow = false;
+        q.material = [].concat(q.material).map(function (mt) { if (!mt || mt.map) return mt; var m2 = mt.clone(); m2.map = texOf(T, 'shirt', 2, 2); m2.needsUpdate = true; return m2; });   /* the kit model's untextured parts wear a fine painted cloth grain over their own colours (TASTE 22) */
+        if (q.material.length === 1) q.material = q.material[0]; });
       k.boy.children.slice().forEach(function (c) { k.boy.remove(c); }); k.boy.add(m); k.boyModel = true; });
     S.model(PINE_ID).then(function (m) { if (!m || !G || G.k !== k) return; m.updateMatrixWorld(true); var n = PINES.length, M = new T.Matrix4(), Q = new T.Quaternion(), Y = new T.Vector3(0, 1, 0);
       var at = PINES.map(function (p, i) { Q.setFromAxisAngle(Y, i * 2.4); return new T.Matrix4().compose(new T.Vector3(p[0], 0, p[1]), Q.clone(), new T.Vector3(p[2], p[2] * (0.92 + (i % 3) * 0.06), p[2])); });
@@ -381,8 +401,8 @@
     return { l: 18, r: right, t: top, b: Math.max(top + 120, bot), W: Wd, H: Hd }; }
   function fitFrame(d) { var S = G.stage, T = S.THREE, w = winRect(d), ph = w.W < w.H, cam = G.fitCam || (G.fitCam = new T.PerspectiveCamera(50, 1, 0.1, 3000));
     cam.aspect = w.W / w.H; cam.fov = ph ? 58 : 46; cam.updateProjectionMatrix();
-    var yaw = 0;
-    var el = rad(ph ? 34 : 30), dir = new T.Vector3(Math.sin(yaw) * Math.cos(el), Math.sin(el), Math.cos(yaw) * Math.cos(el)), up = new T.Vector3(-Math.sin(el) * Math.sin(yaw), Math.cos(el), -Math.sin(el) * Math.cos(yaw)), rt = new T.Vector3(Math.cos(yaw), 0, -Math.sin(yaw)), v = new T.Vector3();
+    var yaw = rad(d && d.k === 'sb' ? 0 : -58);   /* SORT looks at the wide thing face on from the north (no ghost to cross the stick; the East/West labels follow the view) */
+    var el = rad(d && d.k === 'sb' ? (ph ? 34 : 30) : ph ? 26 : 22),   /* SORT has no ghost shadow to cross the stick: the old steeper look frames the asked thing bigger */ dir = new T.Vector3(Math.sin(yaw) * Math.cos(el), Math.sin(el), Math.cos(yaw) * Math.cos(el)), up = new T.Vector3(-Math.sin(el) * Math.sin(yaw), Math.cos(el), -Math.sin(el) * Math.cos(yaw)), rt = new T.Vector3(Math.cos(yaw), 0, -Math.sin(yaw)), v = new T.Vector3();
     var pts = keyPts(d).map(function (a) { return new T.Vector3(a[0], a[1], a[2]); }), C = new T.Vector3(); pts.forEach(function (p) { C.add(p); }); C.multiplyScalar(1 / pts.length);
     var wx0 = w.l / w.W * 2 - 1, wx1 = w.r / w.W * 2 - 1, wy0 = 1 - w.b / w.H * 2, wy1 = 1 - w.t / w.H * 2, D = 22;
     for (var it = 0; it < 60; it++) { cam.position.copy(C).addScaledVector(dir, D); cam.lookAt(C); cam.updateMatrixWorld(true);
@@ -399,7 +419,7 @@
   function now() { return (W.performance ? performance.now() : Date.now()); }
   function ease(t) { return t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t); }
   function shOf(ob, n) { var o = OBJ[ob]; return shadowOf(n, o.h, o.cap); }
-  function sbSun(ob) { return ob === 'fence' || ob === 'air' ? 'pm' : 'am'; }
+  function sbSun(ob) { return 'noon'; }   /* SORT asks only shadow or light: the midday sun (south) throws every shadow north, out behind the thing and toward the camera */
   /* the dark-spot choices: behind the stick (away), toward the sun (front), and beside it at right angles, nudged toward the sun (side: lit for sure) */
   function spotAt(d, v) { var sv = sunVec(d.sun), hz = Math.sqrt(sv.x * sv.x + sv.z * sv.z), ux = -sv.x / hz, uz = -sv.z / hz, D = 2.2;
     var p = v === 'away' ? [ux * D, uz * D] : v === 'front' ? [-ux * D, -uz * D] : [uz * D - ux * 0.6, -ux * D - uz * 0.6]; return [OBJ.post.x + p[0], OBJ.post.z + p[1]]; }
@@ -585,7 +605,8 @@
   function almMount() { var c = document.createElement('canvas'), ph = G.el.clientWidth < 700, w = ph ? 100 : 170, h = ph ? 66 : 112, dpr = Math.min(W.devicePixelRatio || 1, 2);
     c.width = w * dpr; c.height = h * dpr; c.className = 'tlgg-alm'; c.style.width = w + 'px'; c.style.height = h + 'px'; c.setAttribute('aria-hidden', 'true'); G.el.appendChild(c); G.alm = c; almDraw(); }
   function wake(n) { if (!G || !G.k) return; G.k.buds.forEach(function (b, i) { b.want = i < n ? 1 : 0; }); }
-  var CSS = '.tlgg-hero{position:relative;max-width:560px;margin:6px auto 10px;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.18)}' +
+  var CSS = '.tlgg-on #tlg .tlg-card{background:#fffdf8}' +   /* opaque (review 3): nothing in the scene shows through the question */
+    '.tlgg-hero{position:relative;max-width:560px;margin:6px auto 10px;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.18)}' +
     '.tlgg-heroim{display:block;width:100%;height:auto;max-height:26vh;object-fit:cover}' +
     '.tlgg-reb{position:absolute;left:6px;bottom:0;height:90%;width:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}' +
     '.tlgg-talk{position:absolute;right:10px;bottom:10px;max-width:58%;background:#fff7dd;border-radius:14px;padding:8px 12px;font-size:17px;line-height:1.3;text-align:left;color:#33261a}' +
