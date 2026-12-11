@@ -784,10 +784,10 @@ async function harbourPage(pg) {
   const fs = require('fs'), path = require('path'), fails = [], view = harbourView();
   /* the page's own answer for EVERY item of every level is the server's (the page marks right and wrong as he plays; a wrong op would mark right answers wrong) */
   { let reg = null; const src = fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'GameHarbourUI.html'), 'utf8').replace(/^\s*<script>/, '').replace(/<\/script>\s*$/, '');
-    const ctx = { window: { TLGAME: { has: () => false, register: o => { reg = o; }, state: () => null } }, setInterval: () => 0, document: {}, Math, Number, String, JSON };
+    const ctx = { window: { TLGAME: { has: () => false, register: o => { reg = o; }, state: () => ({ view: { levels: view.levels } }) } }, setInterval: () => 0, document: {}, Math, Number, String, JSON };
     try { vm.runInNewContext(src, ctx); } catch (e) { fails.push('harbour: GameHarbourUI.html did not run: ' + e.message); }
     if (reg) { let n = 0; const wrong = []; view.levels.forEach(l => l.items.forEach((d, i) => { n++; const a = String(reg.answer(l, d)); if (a !== view.key[l.id][i]) wrong.push(l.id + ' ' + JSON.stringify(d) + ': page ' + a + ', server ' + view.key[l.id][i]); }));
-      const give = []; view.levels.forEach(l => l.items.forEach((d, i) => { const a = view.key[l.id][i], A = Number(a) < 0 ? '−' + a.slice(1) : a, st = (reg.howTo({ lv: l.id, d: d, op: l.op, a: a }).steps || []).slice(0, -1).join(' | ');
+      const give = []; view.levels.forEach(l => l.items.forEach((d, i) => { const a = view.key[l.id][i], A = Number(a) < 0 ? '−' + a.slice(1) : a, h0 = reg.howTo({ lv: l.id, d: d, op: l.op, a: a }), st = (h0.steps || []).slice(0, -1).concat([0, 1, 2, 3, 4].map(() => String(reg.howTo({ lv: l.id, d: d, op: l.op, a: a }).example || '').replace(/ So [^]*$/, ''))).join(' | ');   /* the worked example too (5 draws): its inner 'Like this' must not state his answer; its last 'So ...' is the example's own fact */
         if (new RegExp('(=|is) ' + A.replace(/[.]/g, '\\.') + '([^0-9]|$)').test(st)) give.push(l.id + ' ' + JSON.stringify(d) + ': ' + st); }));
       if (give.length) fails.push('harbour: How to do it must never say the answer of his own item (' + give.length + ', e.g. ' + give.slice(0, 2).join('; ') + ')');
       if (wrong.length) fails.push('harbour: the page and the server must agree on every answer (' + wrong.length + ' of ' + n + ' differ, e.g. ' + wrong.slice(0, 3).join('; ') + ')');

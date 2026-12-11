@@ -24,7 +24,7 @@
   function fact(op, a, b) { var r = calc(op, a, b); if (op === 'h') return a + ' = ' + r + ' hundredths'; if (op === 'm') return money(a, b) + ' = ' + a + ' dollars and ' + r + ' cents'; if (op === 'f%') return a + '/' + b + ' = ' + r + '%'; if (op === 'f.') return a + '/' + b + ' = ' + r; if (op === '%.') return a + '% = ' + r; return sn(a) + ' ' + OPS[op] + ' ' + sp(b) + ' = ' + sn(r); }
 
   /* ---------- How to do it: 2-3 steps for THIS kind of fact (they stop before the answer), and a worked example on other numbers ---------- */
-  function steps(lv, a, b) {
+  function steps(lv, a, b, av) {   /* av: the boy's own answer, when these steps are a worked example for another item: its 'Like this' never shows his answer */
     var op = lv.op, H = String(lv.id || '').charAt(0) === 'H';
     if (H && op === '+' && b < 10) { var up = 10 - a % 10; if (b === up) return ['Look at the ones: ' + (a % 10) + ' and ' + b + '.', 'Do they make exactly 10? Then the answer is the next ten.'];
       return ['Make the next ten first: ' + a + ' + ' + up + ' = ' + (a + up) + '.', 'You still have ' + (b - up) + ' left to add.', 'Add it to ' + (a + up) + '.']; }
@@ -38,8 +38,8 @@
     if (op === '×') return ['Count the zeros in ' + b + ': ' + z + '.', String(a).indexOf('.') >= 0 ? 'Move every digit ' + pl + ' to the LEFT. The point stays, so it looks like the point jumps right.' : 'Move every digit ' + pl + ' to the LEFT. Fill the empty places with 0.'];
     if (op === '÷' && a % b === 0) return ['Count the zeros in ' + b + ': ' + z + '.', 'Cross out ' + z + (z === 1 ? ' zero' : ' zeros') + ' from the end of ' + a + '.'];
     if (op === '÷') return ['Count the zeros in ' + b + ': ' + z + '.', 'Move every digit ' + pl + ' to the RIGHT, past the point.', 'No digit in the ones place? Write 0 there.'];
-    var ex = a === 7 ? 4 : 7;
-    if (op === 'h') { var e = [3, 4, 7].filter(function (x) { return a !== x / 10 && a !== x / 100; })[0]; return ['The first digit after the point is tenths. The second is hundredths.', 'Ten hundredths make one tenth.', 'Like this: 0.' + e + ' is ' + e + '0 hundredths, and 0.0' + e + ' is ' + e + ' hundredths.']; }
+    var ex = [7, 4, 3].filter(function (x) { return x !== a && (av == null || Math.abs(x / b - av) > 1e-9); })[0];
+    if (op === 'h') { var e = [3, 4, 7].filter(function (x) { return a !== x / 10 && a !== x / 100 && av !== x * 10 && av !== x; })[0]; return ['The first digit after the point is tenths. The second is hundredths.', 'Ten hundredths make one tenth.', 'Like this: 0.' + e + ' is ' + e + '0 hundredths, and 0.0' + e + ' is ' + e + ' hundredths.']; }
     if (op === 'm') return ['A cent is one hundredth of a dollar.', 'The two digits after the point are the cents.'];
     if (b === 10) return ['Tenths go 1 place after the point.', 'Like this: ' + ex + ' tenths is 0.' + ex + '.'];
     if (b === 100) return ['Hundredths go 2 places after the point.', 'Only one digit? Put a 0 in the tenths place first.', 'Like this: ' + ex + ' hundredths is 0.0' + ex + '.'];
@@ -50,7 +50,7 @@
     var lv = lvOf(it.lv); if (!lv) return '';
     var mine = calc(lv.op, it.d[0], it.d[1]), others = lv.items.filter(function (d) { return calc(lv.op, d[0], d[1]) !== mine; }), d = others[Math.floor(Math.random() * others.length)];   /* never an example with his own answer (5/10 must not show 50/100 = 0.5) */
     if (!d) return '';
-    return text(lv.op, d[0], d[1]) + ': ' + steps(lv, d[0], d[1]).join(' ') + ' So ' + fact(lv.op, d[0], d[1]) + '.';
+    return text(lv.op, d[0], d[1]) + ': ' + steps(lv, d[0], d[1], mine).join(' ') + ' So ' + fact(lv.op, d[0], d[1]) + '.';
   }
 
   /* ---------- the picture of WHY (SVG): a number line with jumps, the depth line, place-value columns, a 10 by 10 grid ---------- */
