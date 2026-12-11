@@ -357,6 +357,7 @@
         q.material = [].concat(q.material).map(function (mt) { if (!mt || mt.map) return mt; var m2 = mt.clone(); m2.map = texOf(T, 'shirt', 2, 2); m2.needsUpdate = true; return m2; });   /* the kit model's untextured parts wear a fine painted cloth grain over their own colours (TASTE 22) */
         if (q.material.length === 1) q.material = q.material[0]; });
       k.boy.children.slice().forEach(function (c) { k.boy.remove(c); }); k.boy.add(m); k.boyModel = true; });
+    if (!W.TLGARDEN_PINES) return;   /* review 3: the faceted pines looked cheap beside the painted valley; the shelf is open meadow to the cliff (TLGARDEN_PINES brings them back) */
     S.model(PINE_ID).then(function (m) { if (!m || !G || G.k !== k) return; m.updateMatrixWorld(true); var n = PINES.length, M = new T.Matrix4(), Q = new T.Quaternion(), Y = new T.Vector3(0, 1, 0);
       var at = PINES.map(function (p, i) { Q.setFromAxisAngle(Y, i * 2.4); return new T.Matrix4().compose(new T.Vector3(p[0], 0, p[1]), Q.clone(), new T.Vector3(p[2], p[2] * (0.92 + (i % 3) * 0.06), p[2])); });
       m.traverse(function (q) { if (!q.isMesh) return; var mt = q.material.clone(); if (mt.color) mt.color.multiplyScalar(1.7); var im = new T.InstancedMesh(q.geometry, mt, n);   /* the painted needles read near black in this light: lifted to the meadow's daylight */ at.forEach(function (a, i) { M.multiplyMatrices(a, q.matrixWorld); im.setMatrixAt(i, M); }); im.instanceMatrix.needsUpdate = true; S.scene.add(im); });
@@ -565,8 +566,8 @@
     var y = Math.max(parseFloat(a.style.top) || 0, parseFloat(b.style.top) || 0); a.style.left = Math.round(w.l) + 'px'; b.style.left = Math.round(w.r - (b.offsetWidth || 90)) + 'px'; a.style.top = b.style.top = y + 'px'; }
   function labelsAt3d() { if (!G.ew) return; var S = G.stage, w = winRect(G.item), v = _lv || (_lv = new S.THREE.Vector3());
     [-1, 1].forEach(function (sx, i) { v.set(sx * ARC_R, ARC_Y + 0.15, ARC_Z).project(S.camera); labelPlace(G.ew[i], (v.x + 1) / 2 * w.W, (1 - v.y) / 2 * w.H, w, false); }); labelsApart(w);
-    var cs = null; try { cs = W.TLGAME.state && W.TLGAME.state(); } catch (e) {} if (cs && cs.screen && cs.screen !== 'play') G.ew.forEach(function (e) { e.style.display = 'none'; });   /* the sun's labels belong to the question: never over the map, the opening or How to do it */
-    if (G.alm) G.alm.style.visibility = G.item && G.item.k === 'sq' && w.W < w.H ? 'hidden' : 'visible';   /* on a phone the order pad needs the corner */
+    var cs = null; try { cs = W.TLGAME.state && W.TLGAME.state(); } catch (e) {} if (cs && cs.screen && cs.screen !== 'play') { G.ew.forEach(function (e) { e.style.display = 'none'; }); }   /* the sun's labels belong to the question: never over the map, the opening or How to do it */
+    if (G.alm) G.alm.style.visibility = w.W < w.H && ((G.item && G.item.k === 'sq') || (cs && cs.screen && cs.screen !== 'play')) ? 'hidden' : 'visible';   /* on a phone the order pad needs the corner, and the map's buttons too */
     var yt = youTarget(); if (yt && yt.handle) { yt.handle.getWorldPosition(v); v.project(S.camera); labelPlace(G.you, (v.x + 1) / 2 * w.W, (1 - v.y) / 2 * w.H - 18, w, true); } else G.you.style.display = 'none'; }
   function sizeOnScreen(m, size) { if (!_v) _v = new G.stage.THREE.Vector3(); var c = G.stage.camera; m.getWorldPosition(_v); var dist = _v.distanceTo(c.position), H = G.el.clientHeight || 768; return size / (2 * dist * Math.tan(rad(c.fov) / 2)) * H; }
   function targetPx() { if (!G) return 0; if (G.binsOn && G.bins) { var m0 = 999; [].forEach.call(G.bins.querySelectorAll('[data-gv]'), function (b) { m0 = Math.min(m0, b.getBoundingClientRect().height); }); return Math.round(m0 === 999 ? 0 : m0); }
@@ -603,7 +604,7 @@
       x.fillStyle = st === 'none' ? 'rgba(150,150,160,.9)' : '#e8a92a'; x.beginPath(); x.arc(sxp, syp, Math.max(1.4, u * 0.075), 0, 6.3); x.fill(); x.globalAlpha = 1; }
     if (G.inkT && now() - G.inkT < 650) requestAnimationFrame(almDraw); }
   function almMount() { var c = document.createElement('canvas'), ph = G.el.clientWidth < 700, w = ph ? 100 : 170, h = ph ? 66 : 112, dpr = Math.min(W.devicePixelRatio || 1, 2);
-    c.width = w * dpr; c.height = h * dpr; c.className = 'tlgg-alm'; c.style.width = w + 'px'; c.style.height = h + 'px'; c.setAttribute('aria-hidden', 'true'); G.el.appendChild(c); G.alm = c; almDraw(); }
+    c.width = w * dpr; c.height = h * dpr; c.className = 'tlgg-alm'; c.style.width = w + 'px'; c.style.height = h + 'px'; c.setAttribute('aria-hidden', 'true'); G.el.appendChild(c); G.alm = c; var cs0 = null; try { cs0 = W.TLGAME.state && W.TLGAME.state(); } catch (e) {} if (ph && cs0 && cs0.screen && cs0.screen !== 'play') c.style.visibility = 'hidden'; almDraw(); }
   function wake(n) { if (!G || !G.k) return; G.k.buds.forEach(function (b, i) { b.want = i < n ? 1 : 0; }); }
   var CSS = '.tlgg-on #tlg .tlg-card{background:#fffdf8}' +   /* opaque (review 3): nothing in the scene shows through the question */
     '.tlgg-hero{position:relative;max-width:560px;margin:6px auto 10px;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.18)}' +
@@ -764,8 +765,8 @@
       item: itemIn,
       answer: answerIn,
       focus: function (f) { if (G) { G.aim = f.i; binsState(); } },
-      scene: function (s) { if (s && s.kind === 'intro') heroIn(); if (!G) return; G.idle = true; G.item = null; binsHide(); if (G.stage && !G.stage.flat) { clearTargets(); G.run = null; hideShades(); glide(fitFrame(null), 1200); sunTo('am', 1200); } },
-      roundStart: function () { if (G) { G.idle = false; G.lines = 0; G.proven = []; G.inkT = 0; almDraw(); wake(0); G.dir.run(); } },
+      scene: function (s) { if (s && s.kind === 'intro') heroIn(); if (!G) return; if (G.alm && G.el.clientWidth < G.el.clientHeight) G.alm.style.visibility = 'hidden';   /* on a phone the almanac never covers the map's buttons */ G.idle = true; G.item = null; binsHide(); if (G.stage && !G.stage.flat) { clearTargets(); G.run = null; hideShades(); glide(fitFrame(null), 1200); sunTo('am', 1200); } },
+      roundStart: function () { if (G) { if (G.alm) G.alm.style.visibility = 'visible'; G.idle = false; G.lines = 0; G.proven = []; G.inkT = 0; almDraw(); wake(0); G.dir.run(); } },
       roundEnd: function () { if (!G || !G.stage || G.stage.flat) { binsHide(); return; } clearTargets(); hideShades(); G.idle = true; glide(fitFrame(null), 1400); sunTo('am', 1400); G.api.sound('game-sfx-rise', { vol: 0.4 }); },
       px: function () { return targetPx(); },   /* B4: the smallest live target, read by TLGAME.targetPx() */
       pick: stepIn,
