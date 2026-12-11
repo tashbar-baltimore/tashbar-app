@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="academy.css">
+<style>
+*{box-sizing:border-box} html,body{margin:0;height:100%;overflow:hidden;color:#fff;background:var(--keser)}
+.sky{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,#341C62 0%,var(--keser) 55%,#1F1040 100%)}
+main{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2vh;text-align:center;padding:0 6vw}
+.crown{width:min(62vw,40vh,520px);animation:in 1s cubic-bezier(.2,.8,.2,1) both}
+.crown img{width:100%;display:block;filter:drop-shadow(0 12px 28px rgba(10,0,25,.55)) drop-shadow(0 0 30px rgba(246,227,176,.25))}
+h1{margin:0;font:800 min(11vw,8.4vh)/1.05 "Playfair Display",Georgia,serif;letter-spacing:.01em;background:linear-gradient(180deg,#FFF4D6 0%,#F6E3B0 30%,#D4AA50 65%,#A87C2E 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 8px rgba(0,0,0,.45));animation:in 1s .35s cubic-bezier(.2,.8,.2,1) both}
+p{margin:0;font:600 min(4.6vw,3.2vh)/1.35 system-ui,sans-serif;color:#efe6ff;letter-spacing:.06em;animation:in 1s .7s cubic-bezier(.2,.8,.2,1) both}
+.houses{display:flex;gap:10px;animation:in 1s .55s both}.houses i{width:44px;height:5px;border-radius:3px}
+@keyframes in{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@font-face{font-family:"Playfair Display";src:url(/playfair.ttf);font-weight:400 900}
+</style></head><body data-academy><main>
+<div class="crown"><img src="/pics/keser-logo.webp" alt=""></div>
+<div class="houses"><i style="background:var(--maroon2)"></i><i style="background:var(--emerald)"></i><i style="background:var(--blue2)"></i></div>
+<h1 id="h">Keser Girls 3.0</h1><p id="p">Our girls' own learning app</p>
+</main><script src="academy.js"></script><script src="sparkle.js"></script>
+<script>const q=new URLSearchParams(location.search);if(q.get('h'))h.textContent=q.get('h');if(q.has('p'))p.textContent=q.get('p');</script>
+</body></html>
