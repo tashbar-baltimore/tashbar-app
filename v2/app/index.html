@@ -18,7 +18,7 @@
 :root{--gold:#C9A04A;--gold2:#F4DC97;--ivory:#FFFCF3;--ink:#1B1440;--soft:#4B3E6B;--serif:'Cormorant Garamond',Georgia,serif;--caps:'Cinzel','Trajan Pro',Georgia,serif;
  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(#2F7FE0,#9FD0FA 55%,#FFF1D2);color:var(--ink);font-family:var(--sans);-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:url(/pics/world-signin-bg-1.webp) calc(50vw - max(88.85vh,50vw) + 1px) center/auto max(100vh,56.3vw) no-repeat,url(/pics/world-signin-bg-2.webp) 50vw center/auto max(100vh,56.3vw) no-repeat,linear-gradient(#2F7FE0,#9FD0FA 55%,#FFF1D2);color:var(--ink);font-family:var(--sans);-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer}
 #world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
 #world.hot{cursor:pointer}
@@ -145,16 +145,16 @@ body.flat #home .doors{position:fixed;inset:96px 16px 16px;overflow-y:auto;displ
 const DEMO = new URLSearchParams(location.search).has('demo');
 const API = '__V2_API_URL__';
 const HALLS = [
- {id:'map', name:'My Learning', css:'#1E40AF', pic:'ycw-k-hall-1', ic:'/pics/ycw-ic-lessons.webp', head:'/pics/ycw-k-hall-1.webp',
+ {id:'map', name:'My Learning', css:'#1E40AF', pic:'world-in-learning', ic:'/pics/ycw-ic-lessons.webp', head:'/pics/world-in-learning.webp',
   lead:'Your lessons, your levels and the learning games.',
   rooms:[['Lessons','/pics/ycw-ic-lessons.webp'],['Chumash Lab','/pics/ycw-ic-lab.webp'],['Torah Tracks','/pics/ycw-ic-kodesh.webp'],['The Arena','/pics/ycw-ic-arena.webp'],['Games','/pics/ycw-ic-games.webp']]},
- {id:'library', name:'My Library', css:'#9F1239', pic:'ycw-k-library-1', ic:'/pics/ycw-ic-library.webp', head:'/pics/ycw-k-library-1.webp',
+ {id:'library', name:'My Library', css:'#9F1239', pic:'world-in-library', ic:'/pics/ycw-ic-library.webp', head:'/pics/world-in-library.webp',
   lead:'Books to read, and the books your rebbe picked for you.',
   rooms:[['Read for fun','/pics/ycw-ic-library.webp'],['For me','/pics/ycw-ic-detective.webp']]},
- {id:'bank', name:'My Money', css:'#047857', pic:'ycw-k-vault-1', ic:'/pics/ycw-ic-bank.webp', head:'/pics/ycw-k-vault-1.webp',
+ {id:'bank', name:'My Money', css:'#047857', pic:'world-in-money', ic:'/pics/ycw-ic-bank.webp', head:'/pics/world-in-money.webp',
   lead:'What you earned, and where you can spend it.',
   rooms:[['The Bank','/pics/ycw-ic-bank.webp'],['The Store','/pics/ycb-ic-store.webp'],['The Canteen','/pics/ycb-ic-canteen.webp']]},
- {id:'profile', name:'Me', css:'#6D28D9', pic:'ycw-k-room-1', ic:'/pics/ycw-ic-profile.webp', head:'/pics/ycw-k-room-1.webp',
+ {id:'profile', name:'Me', css:'#6D28D9', pic:'world-in-me', ic:'/pics/ycw-ic-profile.webp', head:'/pics/world-in-me.webp',
   lead:'Your trophies, your music, and notes from your rebbe.',
   rooms:[['Talk to my Rebbe','/pics/ycw-ic-talk.webp'],['Music','/pics/ycw-ic-music.webp'],['Olam Haba','/pics/ycw-ic-calm.webp'],['My trophies','/pics/ycw-ic-trophy.webp']]}];
 const $ = s => document.querySelector(s), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -227,7 +227,7 @@ function openPage(id) {
  closePage(); const h = HALLS.find(x => x.id === id), p = document.createElement('section'); p.className = 'page'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', h ? h.name : "Today's lesson");
  if (h) p.innerHTML = `<header style="background-image:url(${h.head})"><button type="button" class="quiet home">Home</button><h1>${esc(h.name)}</h1></header><p class="lead">${esc(h.lead)}</p>
   <div class="rooms">${h.rooms.map(r => `<div class="room"><img src="${r[1]}" alt=""><div><b>${esc(r[0])}</b><span>Coming to 2.0</span></div></div>`).join('')}</div>`;
- else p.innerHTML = `<header style="background-image:url(/pics/ycw-k-hall-1.webp)"><button type="button" class="quiet home">Home</button><h1>${esc(boy && boy.today ? boy.today.name : "Today's lesson")}</h1></header>
+ else p.innerHTML = `<header style="background-image:url(/pics/world-in-learning.webp)"><button type="button" class="quiet home">Home</button><h1>${esc(boy && boy.today ? boy.today.name : "Today's lesson")}</h1></header>
   <p class="lead">${boy && boy.today ? esc(boy.today.sub) + '. ' : ''}Today's lesson opens here once the 2.0 lessons are approved.</p>`;
  document.body.appendChild(p); p.querySelector('.home').addEventListener('click', () => { closePage(); if (road) road.arrive(); }); p.querySelector('.home').focus({preventScroll:true});
  if (road) road.stop();

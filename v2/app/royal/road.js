@@ -1,7 +1,8 @@
 /* Tashbar Learning 2.0: THE ROYAL ROAD, the 3D entrance and home (three.js 0.160, our own copy in ../lib/).
    HoS 2026-12-10: "this is going to be the 2.0 sign in for the 2.0 app". Built first as a 1.0 preview (src/ShWorld.html); this is 2.0's own copy.
    Art from the shared library (art/), named here so v2/build.js copies it:
-   /pics/ycw-k-sky-1.webp /pics/ycw-k-sky-2.webp /pics/ycw-k-sky-3.webp /pics/ycw-k-far-1.webp /pics/ycw-k-far-2.webp /pics/ycw-k-far-3.webp /pics/ycw-k-fortress.webp /pics/ycw-k-gate-hd-door-l.webp /pics/ycw-k-gate-hd-door-r.webp /pics/dash-run-ari-1.webp /pics/dash-run-ari-2.webp /pics/dash-moves-ari-1.webp /pics/dash-moves-ari-2.webp /pics/ycw-k-clouds.webp /pics/ycw-k-hall-1.webp /pics/ycw-k-library-1.webp /pics/ycw-k-vault-1.webp /pics/ycw-k-room-1.webp */
+   /pics/ycw-k-sky-1.webp /pics/ycw-k-sky-2.webp /pics/ycw-k-sky-3.webp /pics/ycw-k-far-1.webp /pics/ycw-k-far-2.webp /pics/ycw-k-far-3.webp /pics/ycw-k-fortress.webp /pics/ycw-k-gate-hd-door-l.webp /pics/ycw-k-gate-hd-door-r.webp /pics/dash-run-ari-1.webp /pics/dash-run-ari-2.webp /pics/dash-moves-ari-1.webp /pics/dash-moves-ari-2.webp /pics/ycw-k-clouds.webp /pics/ycw-k-hall-1.webp /pics/ycw-k-library-1.webp /pics/ycw-k-vault-1.webp /pics/ycw-k-room-1.webp
+   /pics/world-sky-pano-1.webp /pics/world-sky-pano-2.webp /pics/world-sky-pano-3.webp /pics/world-lawn.webp /pics/world-marble-path.webp /pics/world-gate-facade-1.webp /pics/world-gate-facade-2.webp /pics/world-gate-facade-3.webp /pics/world-palace-far-1.webp /pics/world-palace-far-2.webp /pics/world-lamp.webp /pics/world-cypress.webp /pics/world-topiary-cone.webp /pics/world-topiary-ball.webp /pics/world-urn-flowers.webp /pics/world-fountain.webp /pics/world-flowerbed.webp /pics/world-hedge.webp /pics/world-light-door.webp */
 /* THE ROYAL ROAD (HoS 2026-12-10: "take the Midbar Dash type 3D feel ... as if someone's running through the different parts of the program. Run through
    this door to do this, run through that door to do that"). A painted boy (Ari, the Midbar Zoomers sheets) runs up a marble avenue to the Academy's
    great gate: five painted doors, today's lesson in the middle (gold), the four halls on the sides. He picks a door, the boy sprints, the doors swing
@@ -17,7 +18,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  const dirty=()=>{ dirtyN=Math.max(dirtyN,3); };
  /* ---------- pictures ---------- */
  const loadImg=src=>new Promise(res=>{ const im=new Image(); im.decoding='async'; im.onload=()=>res(im); im.onerror=()=>res(null); im.src=PICS+src+'.webp'; });
- function picTex(names,opts){ opts=opts||{}; const c=document.createElement('canvas'); c.width=c.height=4; const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4;
+ function picTex(names,opts){ opts=opts||{}; const c=document.createElement('canvas'); c.width=c.height=4; if(opts.fill){ const x0=c.getContext('2d'); x0.fillStyle=opts.fill; x0.fillRect(0,0,4,4); } const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4;
   Promise.all(names.map(loadImg)).then(ims=>{ if(ims.some(i=>!i)) return; const w=ims.reduce((a,i)=>a+i.naturalWidth,0), h=ims[0].naturalHeight, s=Math.min(1,(opts.max||4096)/w);
    c.width=Math.round(w*s); c.height=Math.round(h*s); const x=c.getContext('2d'); let at=0; ims.forEach(i=>{ const iw=i.naturalWidth*s; x.drawImage(i,at,0,iw,c.height); at+=iw; });
    if(opts.draw) opts.draw(x,c); t.dispose(); t.needsUpdate=true; if(opts.onload) opts.onload(c); dirty(); }); return t; }
@@ -38,13 +39,14 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  const GZ=-18;                                   /* the gate's front */
  function backdrop(names,w,h,y,z,opa){ const t=picTex(names,{max:4096}); const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:!!opa,fog:false,depthWrite:!opa}));
   m.position.set(0,y,z); scene.add(m); return m; }
- backdrop(slices('ycw-k-sky',3),420,236,70,-190,false);
+ { const t=picTex(slices('world-sky-pano',3),{max:4096,fill:'#8CC4F2'}); const m=new THREE.Mesh(new THREE.SphereGeometry(320,48,24),new THREE.MeshBasicMaterial({map:t,side:THREE.BackSide,fog:false,depthWrite:false,toneMapped:false})); m.rotation.y=-.9; m.renderOrder=-2; scene.add(m); }
  backdrop(slices('ycw-k-far',3),330,186,36,-150,true);
  const cloudT=picTex(['ycw-k-clouds']); const clouds=[];
  for(let i=0;i<0;i++){ const m=new THREE.Mesh(new THREE.PlaneGeometry(36,12),new THREE.MeshBasicMaterial({map:cloudT,transparent:true,depthWrite:false,fog:false,opacity:.92})); m.position.set(i?52:-58,44+i*6,-125); scene.add(m); clouds.push(m); }
  /* ground: lawns to the horizon */
  const grassTex=canvasTex(256,256,(x)=>{ x.fillStyle='#5DAA4E'; x.fillRect(0,0,256,256); for(let i=0;i<2600;i++){ const g=120+Math.random()*80|0; x.fillStyle=`rgba(${60+Math.random()*40|0},${g},${50+Math.random()*30|0},.55)`; x.fillRect(Math.random()*256,Math.random()*256,1.5,2.5); } },[40,40]);
- const ground=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.MeshStandardMaterial({map:grassTex,roughness:.95}));
+ const lawnT=picTex(['world-lawn'],{max:1024,fill:'#5DAA4E'}); lawnT.wrapS=lawnT.wrapT=THREE.RepeatWrapping; lawnT.repeat.set(40,40);
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.MeshStandardMaterial({map:lawnT,roughness:.95}));
  ground.rotation.x=-Math.PI/2; ground.position.set(0,-.02,-60); ground.receiveShadow=true; scene.add(ground);
  /* the avenue: cream marble tiles with gold inlay, then the plaza before the gate */
  const roadTex=canvasTex(512,1024,(x)=>{ x.drawImage(marbleTex.image,0,0,512,512); x.drawImage(marbleTex.image,0,512,512,512);
@@ -53,7 +55,8 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   x.save(); x.translate(256,512); x.rotate(Math.PI/4); x.fillStyle='rgba(201,154,60,.9)'; x.fillRect(-40,-40,80,80); x.fillStyle='#24418F'; x.fillRect(-26,-26,52,52); x.fillStyle='#F2C45A'; x.fillRect(-10,-10,20,20); x.restore(); },[1,7]);
  roadTex.wrapS=THREE.ClampToEdgeWrapping;
  const ROAD_W=7, ROAD_L=84;
- const road=new THREE.Mesh(new THREE.PlaneGeometry(ROAD_W,ROAD_L),new THREE.MeshStandardMaterial({map:roadTex,roughness:.35,envMapIntensity:.6}));
+ const pathT=picTex(['world-marble-path'],{max:1536,fill:'#F6EEDD'}); pathT.wrapT=THREE.RepeatWrapping; pathT.repeat.set(1,ROAD_L/(ROAD_W*2));
+ const road=new THREE.Mesh(new THREE.PlaneGeometry(ROAD_W,ROAD_L),new THREE.MeshStandardMaterial({map:pathT,roughness:.35,envMapIntensity:.6}));
  road.rotation.x=-Math.PI/2; road.position.set(0,.01,GZ+12+ROAD_L/2); road.receiveShadow=true; scene.add(road);
  const plazaTex=canvasTex(1024,512,(x,c)=>{ x.drawImage(marbleTex.image,0,0,512,512); x.drawImage(marbleTex.image,512,0,512,512);
   x.strokeStyle='rgba(180,150,110,.3)'; x.lineWidth=2; for(let i=0;i<=16;i++){ x.beginPath(); x.moveTo(i*64,0); x.lineTo(i*64,512); x.stroke(); } for(let j=0;j<=8;j++){ x.beginPath(); x.moveTo(0,j*64); x.lineTo(1024,j*64); x.stroke(); }
@@ -85,18 +88,26 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   g.setAttribute('color',new THREE.Float32BufferAttribute(col,3)); g.computeVertexNormals(); return g; })();
  const CYP=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.85});
  const trunkG=new THREE.CylinderGeometry(.12,.16,1,6), TRUNK=new THREE.MeshStandardMaterial({color:0x6B4A2B});
- function cypress(x,z,h,potted){ const g=new THREE.Group(); const tr=new THREE.Mesh(trunkG,TRUNK); tr.position.y=.5; g.add(tr);
+ function cypress(x,z,h,potted){ return prop('world-cypress',x,0,z,h+1.2); }
+ function cypress3d(x,z,h,potted){ const g=new THREE.Group(); const tr=new THREE.Mesh(trunkG,TRUNK); tr.position.y=.5; g.add(tr);
   const c=new THREE.Mesh(cypG,CYP); c.scale.set(.85,h/2,.85); c.position.y=h/2+.5; c.rotation.y=Math.random()*TAU; c.castShadow=true; g.add(c);
   if(potted){ const pot=new THREE.Mesh(new THREE.CylinderGeometry(.6,.45,.7,16),MARBLE); pot.position.y=.35; g.add(pot); const rim=new THREE.Mesh(new THREE.TorusGeometry(.6,.06,6,24),GOLD); rim.rotation.x=Math.PI/2; rim.position.y=.7; g.add(rim); }
   g.position.set(x,0,z); scene.add(g); return g; }
  /* topiaries by the path: clipped cones and balls in marble pots with gold rims (a royal garden) */
  const coneG=new THREE.ConeGeometry(.62,2.1,20,1), ballG=new THREE.SphereGeometry(.55,20,14), potG=new THREE.CylinderGeometry(.5,.38,.6,18), rimG=new THREE.TorusGeometry(.5,.05,6,24);
  const TOP=new THREE.MeshStandardMaterial({color:0x2F7D4A,roughness:.7});
- function topiary(x,z,kind){ const g=new THREE.Group(); const pot=new THREE.Mesh(potG,MARBLE); pot.position.y=.3; g.add(pot); const rim=new THREE.Mesh(rimG,GOLD); rim.rotation.x=Math.PI/2; rim.position.y=.6; g.add(rim);
+ function topiary(x,z,kind){ prop(kind?'world-topiary-cone':'world-topiary-ball',x,0,z,kind?2.9:2.6); }
+ function topiary3d(x,z,kind){ const g=new THREE.Group(); const pot=new THREE.Mesh(potG,MARBLE); pot.position.y=.3; g.add(pot); const rim=new THREE.Mesh(rimG,GOLD); rim.rotation.x=Math.PI/2; rim.position.y=.6; g.add(rim);
   if(kind){ const c=new THREE.Mesh(coneG,TOP); c.position.y=1.65; c.castShadow=true; g.add(c); } else { const b1=new THREE.Mesh(ballG,TOP); b1.position.y=1.15; b1.castShadow=true; g.add(b1); const b2=new THREE.Mesh(ballG,TOP); b2.scale.setScalar(.6); b2.position.y=2; g.add(b2); }
   g.position.set(x,0,z); scene.add(g); }
+ /* painted garden pieces (world-*): pictures that stand up and face us */
+ const propT={}; const propTex=n=>propT[n]||(propT[n]=picTex([n],{max:2048}));
+ const ASP={'world-lamp':.155,'world-cypress':.176,'world-topiary-cone':.458,'world-topiary-ball':.515,'world-urn-flowers':.96,'world-fountain':.99};
+ function prop(n,x,y,z,h,parent){ const m=new THREE.Sprite(new THREE.SpriteMaterial({map:propTex(n),transparent:true,alphaTest:.35,depthWrite:true,toneMapped:false})); m.center.set(.5,0); m.scale.set(h*ASP[n],h,1); m.position.set(x,y,z); (parent||scene).add(m); return m; }
+ function strip(n,x0,x1,y,z,asp,parent){ const w=Math.abs(x1-x0), h=w/asp; const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:propTex(n),transparent:true,alphaTest:.35,toneMapped:false})); m.position.set((x0+x1)/2,y+h/2,z); (parent||scene).add(m); return m; }
  const lamps=[];
- function lamp(x,z){ const g=new THREE.Group(); const p=new THREE.Mesh(new THREE.CylinderGeometry(.07,.1,3.4,8),GOLD); p.position.y=1.7; g.add(p);
+ function lamp(x,z){ prop('world-lamp',x,0,z,4.4); const h=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.55})); h.scale.set(1.5,1.5,1); h.position.set(x,4.4*.86,z+.05); scene.add(h); lamps.push(h); }
+ function lamp3d(x,z){ const g=new THREE.Group(); const p=new THREE.Mesh(new THREE.CylinderGeometry(.07,.1,3.4,8),GOLD); p.position.y=1.7; g.add(p);
   const b=new THREE.Mesh(new THREE.CylinderGeometry(.22,.28,.3,8),GOLD); b.position.y=.15; g.add(b);
   const lt=new THREE.Mesh(new THREE.SphereGeometry(.22,12,8),new THREE.MeshBasicMaterial({color:0xFFF0C0})); lt.position.y=3.55; g.add(lt);
   const cap=new THREE.Mesh(new THREE.ConeGeometry(.3,.3,8),GOLD); cap.position.y=3.85; g.add(cap);
@@ -104,7 +115,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   g.position.set(x,0,z); scene.add(g); }
  for(let z=FROM+1, i=0; z<TO; z+=6, i++){ [-1,1].forEach(s=>{
    const post=new THREE.Mesh(postG,MARBLE); post.position.set(s*SIDE,.5,z); scene.add(post);
-   const urn=new THREE.Mesh(urnG,GOLD); urn.position.set(s*SIDE,1,z); scene.add(urn);
+   prop('world-urn-flowers',s*SIDE,1,z,1.25);
    for(let f=0;f<5;f++){ const b=new THREE.Mesh(bushG,f%2?LEAF2:LEAF); b.scale.setScalar(.7+Math.random()*.3); b.position.set(s*(SIDE+.9+Math.random()*.4),.3,z+f*1.1-2.2); scene.add(b); }
    for(let f=0;f<26&&fk<900;f++){ fm.makeTranslation(s*(SIDE+.6+Math.random()*1.3),.55+Math.random()*.35,z+Math.random()*5.6-2.8); flowers.setMatrixAt(fk,fm); flowers.setColorAt(fk,fc.setHex(FLW[(Math.random()*FLW.length)|0])); fk++; }
    if(i%2===0) topiary(s*(SIDE+2.4),z+3,i%4===0); else lamp(s*(SIDE+2.4),z+3); }); }
@@ -113,42 +124,49 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  for(let z=GZ-6; z<TO; z+=5.5){ [-1,1].forEach(s=>{ if(z>GZ+8) cypress(s*(SIDE+7+Math.random()*1.5),z+Math.random()*2,6.5+Math.random()*1.5); cypress(s*(17.5+Math.random()*3),z+Math.random()*3,7+Math.random()*2.5); }); }
  /* ---------- the great gate ---------- */
  const gate=new THREE.Group(); gate.position.z=GZ; scene.add(gate);
+ const deco=new THREE.Group(); gate.add(deco); const codeBits=[]; let painted=false;   /* the gate built in code: shown until the painted front (world-gate-facade) comes */
  const WALL_W=31, WALL_H=8, WALL_D=1.4;
- const DOOR={map:{x:-11.2},library:{x:-5.6},bank:{x:5.6},profile:{x:11.2},'@today':{x:0}};
- const size=id=>id==='@today'?{lw:1.95,lh:3.7}:{lw:1.35,lh:2.6};      /* one door leaf: width, height (the painted leaves are about 1:1.9) */
+ const DOOR={map:{x:-10.82},library:{x:-5.66},bank:{x:5.65},profile:{x:10.82},'@today':{x:0}};   /* the doorways of world-gate-facade */
+ const size=id=>id==='@today'?{lw:1.99,lh:3.1}:{lw:1.35,lh:2.76};      /* one door leaf: width, height (the painted leaves are about 1:1.9) */
  const archTop=id=>{ const s=size(id); return s.lh+s.lw; };
  { const sh=new THREE.Shape(); sh.moveTo(-WALL_W/2,0); sh.lineTo(WALL_W/2,0); sh.lineTo(WALL_W/2,WALL_H); sh.lineTo(-WALL_W/2,WALL_H); sh.closePath();
    Object.keys(DOOR).forEach(id=>{ const s=size(id), x=DOOR[id].x, w=s.lw, h=s.lh; const p=new THREE.Path(); p.moveTo(x-w,0); p.lineTo(x-w,h); p.absarc(x,h,w,Math.PI,0,true); p.lineTo(x+w,0); p.closePath(); sh.holes.push(p); });
    const g=new THREE.ExtrudeGeometry(sh,{depth:WALL_D,bevelEnabled:false,curveSegments:24}); const uv=g.attributes.uv; for(let i=0;i<uv.count;i++) uv.setXY(i,uv.getX(i)*.12,uv.getY(i)*.12);
-   const wall=new THREE.Mesh(g,MARBLE); wall.position.z=-WALL_D; wall.receiveShadow=true; gate.add(wall); }
+   const wall=new THREE.Mesh(g,MARBLE); wall.position.z=-WALL_D; wall.receiveShadow=true; deco.add(wall); }
  /* cornice, base and balustrade on top */
- const corn=new THREE.Mesh(new THREE.BoxGeometry(WALL_W+.8,.5,WALL_D+.6),MARBLE); corn.position.set(0,WALL_H+.25,-WALL_D/2); gate.add(corn);
- const cornG=new THREE.Mesh(new THREE.BoxGeometry(WALL_W+.85,.14,WALL_D+.66),GOLD); cornG.position.set(0,WALL_H+.04,-WALL_D/2); gate.add(cornG);
- const plinth=new THREE.Mesh(new THREE.BoxGeometry(WALL_W+.6,.5,WALL_D+.5),MARBLE); plinth.position.set(0,.25,-WALL_D/2); gate.add(plinth);
- { const n=Math.floor(WALL_W/.45), inst=new THREE.InstancedMesh(balG,MARBLE,n), m4=new THREE.Matrix4(); for(let i=0;i<n;i++){ m4.makeTranslation(-WALL_W/2+.22+i*.45,WALL_H+.5,-WALL_D/2); inst.setMatrixAt(i,m4); } gate.add(inst);
-   const rail=new THREE.Mesh(new THREE.BoxGeometry(WALL_W,.14,.4),MARBLE); rail.position.set(0,WALL_H+1.28,-WALL_D/2); gate.add(rail); }
+ const corn=new THREE.Mesh(new THREE.BoxGeometry(WALL_W+.8,.5,WALL_D+.6),MARBLE); corn.position.set(0,WALL_H+.25,-WALL_D/2); deco.add(corn);
+ const cornG=new THREE.Mesh(new THREE.BoxGeometry(WALL_W+.85,.14,WALL_D+.66),GOLD); cornG.position.set(0,WALL_H+.04,-WALL_D/2); deco.add(cornG);
+ const plinth=new THREE.Mesh(new THREE.BoxGeometry(WALL_W+.6,.5,WALL_D+.5),MARBLE); plinth.position.set(0,.25,-WALL_D/2); deco.add(plinth);
+ { const n=Math.floor(WALL_W/.45), inst=new THREE.InstancedMesh(balG,MARBLE,n), m4=new THREE.Matrix4(); for(let i=0;i<n;i++){ m4.makeTranslation(-WALL_W/2+.22+i*.45,WALL_H+.5,-WALL_D/2); inst.setMatrixAt(i,m4); } deco.add(inst);
+   const rail=new THREE.Mesh(new THREE.BoxGeometry(WALL_W,.14,.4),MARBLE); rail.position.set(0,WALL_H+1.28,-WALL_D/2); deco.add(rail); }
  /* a navy frieze with a gold key pattern under the cornice */
  { const ft=canvasTex(1024,64,(x)=>{ x.fillStyle='#1E3A8A'; x.fillRect(0,0,1024,64); x.fillStyle='#E7BC5A'; x.fillRect(0,0,1024,6); x.fillRect(0,58,1024,6); x.strokeStyle='#E7BC5A'; x.lineWidth=5;
     for(let i=0;i<32;i++){ const a=i*32+4; x.beginPath(); x.moveTo(a,48); x.lineTo(a,16); x.lineTo(a+24,16); x.lineTo(a+24,40); x.lineTo(a+10,40); x.lineTo(a+10,28); x.stroke(); } },[4,1]);
-   ft.wrapS=THREE.RepeatWrapping; const f=new THREE.Mesh(new THREE.PlaneGeometry(WALL_W,.7),new THREE.MeshStandardMaterial({map:ft,roughness:.45,metalness:.3})); f.position.set(0,WALL_H-.45,.02); gate.add(f); }
+   ft.wrapS=THREE.RepeatWrapping; const f=new THREE.Mesh(new THREE.PlaneGeometry(WALL_W,.7),new THREE.MeshStandardMaterial({map:ft,roughness:.45,metalness:.3})); f.position.set(0,WALL_H-.45,.02); deco.add(f); }
  /* pilasters with gold capitals between the doors, gold urns above them */
  const PIL=[-14.6,-8.4,-2.9,2.9,8.4,14.6];
- PIL.forEach(x=>{ const p=new THREE.Mesh(new THREE.BoxGeometry(.9,WALL_H-.5,.35),MARBLE); p.position.set(x,(WALL_H-.5)/2+.5,.12); gate.add(p);
-  const cap=new THREE.Mesh(new THREE.BoxGeometry(1.1,.32,.5),GOLD); cap.position.set(x,WALL_H-.16,.14); gate.add(cap);
-  const b=new THREE.Mesh(new THREE.BoxGeometry(1.1,.3,.5),GOLD); b.position.set(x,.65,.14); gate.add(b);
-  const u=new THREE.Mesh(urnG,GOLD); u.scale.setScalar(1.6); u.position.set(x,WALL_H+.5,-WALL_D/2); gate.add(u); });
+ PIL.forEach(x=>{ const p=new THREE.Mesh(new THREE.BoxGeometry(.9,WALL_H-.5,.35),MARBLE); p.position.set(x,(WALL_H-.5)/2+.5,.12); deco.add(p);
+  const cap=new THREE.Mesh(new THREE.BoxGeometry(1.1,.32,.5),GOLD); cap.position.set(x,WALL_H-.16,.14); deco.add(cap);
+  const b=new THREE.Mesh(new THREE.BoxGeometry(1.1,.3,.5),GOLD); b.position.set(x,.65,.14); deco.add(b);
+  const u=new THREE.Mesh(urnG,GOLD); u.scale.setScalar(1.6); u.position.set(x,WALL_H+.5,-WALL_D/2); deco.add(u); });
  /* the middle rises: a tower with a pediment, a gold dome and a light on top */
  const TW=7.2, TH=13.2;
- const tower=new THREE.Mesh(new THREE.BoxGeometry(TW,TH-WALL_H,WALL_D+.3),MARBLE); tower.position.set(0,WALL_H+(TH-WALL_H)/2,-WALL_D/2-.05); gate.add(tower);
- const tg=new THREE.Mesh(new THREE.BoxGeometry(TW+.3,.16,WALL_D+.5),GOLD); tg.position.set(0,TH,-WALL_D/2); gate.add(tg);
- { const s=new THREE.Shape(); s.moveTo(-TW/2-.4,0); s.lineTo(TW/2+.4,0); s.lineTo(0,2.2); s.closePath(); const pg=new THREE.ExtrudeGeometry(s,{depth:WALL_D+.4,bevelEnabled:false}); const ped=new THREE.Mesh(pg,MARBLE); ped.position.set(0,TH+.08,-WALL_D-.25); gate.add(ped);
-   const s2=new THREE.Shape(); s2.moveTo(-TW/2+.5,.3); s2.lineTo(TW/2-.5,.3); s2.lineTo(0,1.75); s2.closePath(); const in2=new THREE.Mesh(new THREE.ShapeGeometry(s2),new THREE.MeshStandardMaterial({color:0x22408C,roughness:.5})); in2.position.set(0,TH+.08,.18); gate.add(in2); }
- const drum=new THREE.Mesh(new THREE.CylinderGeometry(2.2,2.2,1.4,40),MARBLE); drum.position.set(0,TH+2.6,-WALL_D/2-1.2); gate.add(drum);
- const dome=new THREE.Mesh(new THREE.SphereGeometry(2.25,40,20,0,TAU,0,Math.PI/2),GOLD); dome.position.set(0,TH+3.3,-WALL_D/2-1.2); gate.add(dome);
- const orb=new THREE.Mesh(new THREE.SphereGeometry(.38,20,14),new THREE.MeshBasicMaterial({color:0xFFF3C4})); orb.position.set(0,TH+5.95,-WALL_D/2-1.2); gate.add(orb);
- const orbHalo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})); orbHalo.scale.set(3.6,3.6,1); orbHalo.position.copy(orb.position); gate.add(orbHalo);
- /* the painted castle of the Academy behind the gate (ycw-k-fortress) */
- { const t=picTex(['ycw-k-fortress']); const m=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false})); m.scale.setScalar(1.1); m.position.set(-44,9,-62); m.renderOrder=-1; gate.add(m); }
+ const tower=new THREE.Mesh(new THREE.BoxGeometry(TW,TH-WALL_H,WALL_D+.3),MARBLE); tower.position.set(0,WALL_H+(TH-WALL_H)/2,-WALL_D/2-.05); deco.add(tower);
+ const tg=new THREE.Mesh(new THREE.BoxGeometry(TW+.3,.16,WALL_D+.5),GOLD); tg.position.set(0,TH,-WALL_D/2); deco.add(tg);
+ { const s=new THREE.Shape(); s.moveTo(-TW/2-.4,0); s.lineTo(TW/2+.4,0); s.lineTo(0,2.2); s.closePath(); const pg=new THREE.ExtrudeGeometry(s,{depth:WALL_D+.4,bevelEnabled:false}); const ped=new THREE.Mesh(pg,MARBLE); ped.position.set(0,TH+.08,-WALL_D-.25); deco.add(ped);
+   const s2=new THREE.Shape(); s2.moveTo(-TW/2+.5,.3); s2.lineTo(TW/2-.5,.3); s2.lineTo(0,1.75); s2.closePath(); const in2=new THREE.Mesh(new THREE.ShapeGeometry(s2),new THREE.MeshStandardMaterial({color:0x22408C,roughness:.5})); in2.position.set(0,TH+.08,.18); deco.add(in2); }
+ const drum=new THREE.Mesh(new THREE.CylinderGeometry(2.2,2.2,1.4,40),MARBLE); drum.position.set(0,TH+2.6,-WALL_D/2-1.2); deco.add(drum);
+ const dome=new THREE.Mesh(new THREE.SphereGeometry(2.25,40,20,0,TAU,0,Math.PI/2),GOLD); dome.position.set(0,TH+3.3,-WALL_D/2-1.2); deco.add(dome);
+ const orb=new THREE.Mesh(new THREE.SphereGeometry(.38,20,14),new THREE.MeshBasicMaterial({color:0xFFF3C4})); orb.position.set(0,TH+5.95,-WALL_D/2-1.2); deco.add(orb);
+ const orbHalo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})); orbHalo.scale.set(3.6,3.6,1); orbHalo.position.copy(orb.position); deco.add(orbHalo);
+ /* the painted gate front (world-gate-facade, 4096x2048: doorways measured at x 821/1406/2046/2688/3274, bottoms at y 1862) */
+ { const S=.00882, t=picTex(slices('world-gate-facade',3),{max:4096,onload:()=>{ painted=true; deco.visible=false; codeBits.forEach(m=>m.visible=false); }});
+   const m=new THREE.Mesh(new THREE.PlaneGeometry(4096*S,2048*S),new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.4,toneMapped:false}));
+   m.position.set(-2*S,(1862-1024)*S,.06); gate.add(m); }
+ /* the palace on its hill, far off to the side (world-palace-far) */
+ { const t=picTex(slices('world-palace-far',2),{max:4096}); const m=new THREE.Mesh(new THREE.PlaneGeometry(48,21.8),new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.3,depthWrite:false,toneMapped:false})); m.position.set(-46,8.5,-64); m.renderOrder=-1; gate.add(m); }
+ /* flower beds at the foot of the gate, hedges along the front of the plaza, fountains on the lawns */
+ [-1,1].forEach(k=>{ strip('world-flowerbed',k*12.5,k*17.2,-.05,.5,8.66,gate); strip('world-hedge',k*(ROAD_W/2+1.4),k*17,0,12.2,10.6,gate); prop('world-fountain',k*20.5,0,GZ+5,3.8); });
  /* banners: one in each hall's colour between the doors (waving) */
  const BANNER_V='uniform float t;varying vec2 vUv;void main(){vUv=uv;vec3 p=position;float k=1.-uv.y;p.z+=sin(uv.y*5.+t*2.2)*.08*k+sin(uv.x*3.+t*1.7)*.03;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}';
  const BANNER_F='uniform sampler2D map;varying vec2 vUv;void main(){vec4 c=texture2D(map,vUv);if(c.a<.5)discard;float s=.85+.15*sin(vUv.x*3.1416);gl_FragColor=vec4(c.rgb*s,1.);}';
@@ -157,34 +175,37 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   x.fillStyle='#F2C45A'; x.fillRect(0,0,128,16); x.fillRect(8,24,6,300); x.fillRect(114,24,6,300); x.beginPath(); x.arc(64,150,30,0,TAU); x.fill(); x.fillStyle=css; x.beginPath(); x.arc(64,150,20,0,TAU); x.fill();
   x.fillStyle='#F2C45A'; x.beginPath(); x.moveTo(64,136); x.lineTo(70,148); x.lineTo(64,164); x.lineTo(58,148); x.closePath(); x.fill(); }); }
  function banner(css,x,y,z,w,h){ const m=new THREE.ShaderMaterial({uniforms:{t:{value:0},map:{value:bannerTex(css)}},vertexShader:BANNER_V,fragmentShader:BANNER_F,side:THREE.DoubleSide});
-  flags.push(m); const f=new THREE.Mesh(new THREE.PlaneGeometry(w,h,4,12),m); f.position.set(x,y-h/2,z); gate.add(f);
-  const bar=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,w+.3,8),GOLD); bar.rotation.z=Math.PI/2; bar.position.set(x,y+.02,z); gate.add(bar); return f; }
+  flags.push(m); const f=new THREE.Mesh(new THREE.PlaneGeometry(w,h,4,12),m); f.position.set(x,y-h/2,z); deco.add(f);
+  const bar=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,w+.3,8),GOLD); bar.rotation.z=Math.PI/2; bar.position.set(x,y+.02,z); deco.add(bar); return f; }
  /* ---------- the doors: painted leaves on hinges (ycw-k-gate-hd-door-l/r), a room painted behind each ---------- */
  const leafL=picTex(['ycw-k-gate-hd-door-l']), leafR=picTex(['ycw-k-gate-hd-door-r']);
- function fanTex(css){ return canvasTex(512,256,(x)=>{ const g=x.createRadialGradient(256,256,10,256,256,256); g.addColorStop(0,'#FFF6D6'); g.addColorStop(.6,'#F2C45A'); g.addColorStop(1,'#B4842E'); x.fillStyle=g; x.beginPath(); x.arc(256,256,256,Math.PI,0); x.fill();
+ function fanTex(css){ return canvasTex(512,256,(x)=>{ x.fillStyle='#E2B65A'; x.fillRect(0,0,512,256); const g=x.createRadialGradient(256,256,10,256,256,256); g.addColorStop(0,'#FFF6D6'); g.addColorStop(.6,'#F2C45A'); g.addColorStop(1,'#B4842E'); x.fillStyle=g; x.beginPath(); x.arc(256,256,256,Math.PI,0); x.fill();
   for(let i=0;i<13;i++){ const a=Math.PI+(i+.5)/13*Math.PI; x.strokeStyle='rgba(120,80,20,.55)'; x.lineWidth=4; x.beginPath(); x.moveTo(256,256); x.lineTo(256+Math.cos(a)*250,256+Math.sin(a)*250); x.stroke(); }
   x.fillStyle=css; x.beginPath(); x.arc(256,256,70,Math.PI,0); x.fill(); x.strokeStyle='#F2C45A'; x.lineWidth=10; x.beginPath(); x.arc(256,256,70,Math.PI,0); x.stroke(); x.beginPath(); x.arc(256,256,250,Math.PI,0); x.stroke(); }); }
  const doors={};
  function door(id,css,pic){ const s=size(id), x=DOOR[id].x, g=new THREE.Group(); g.position.set(x,0,0); gate.add(g);
   const D=WALL_D;
   /* the room behind: a short tunnel and the hall's painting at its end, lit */
-  const tun=new THREE.Mesh(new THREE.BoxGeometry(s.lw*2,archTop(id)+.2,5,1,1,1),new THREE.MeshStandardMaterial({color:0xE8D6B4,roughness:.7,side:THREE.BackSide})); tun.position.set(0,(archTop(id)+.2)/2,-D-2.5); g.add(tun);
+  const tun=new THREE.Mesh(new THREE.BoxGeometry(s.lw*2,archTop(id)+.2,5,1,1,1),new THREE.MeshBasicMaterial({color:0xF1E2C2,side:THREE.BackSide})); tun.position.set(0,(archTop(id)+.2)/2,-D-2.5); g.add(tun);
   const room=new THREE.Mesh(new THREE.PlaneGeometry(s.lw*2,archTop(id)+.2),new THREE.MeshBasicMaterial({map:pic?picTex([pic]):null,color:pic?0xffffff:0xFFF4D0,fog:false})); room.position.set(0,(archTop(id)+.2)/2,-D-4.95); g.add(room);
+  const fl=new THREE.Mesh(new THREE.PlaneGeometry(s.lw*2+.6,D+5.2),MARBLE); fl.rotation.x=-Math.PI/2; fl.position.set(0,.03,-(D+5.2)/2+.05); g.add(fl);
   const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0})); glow.scale.set(s.lw*5,s.lw*5,1); glow.position.set(0,s.lh*.7,.4); g.add(glow);
   /* the fan of gold in the arch over the leaves */
-  const fan=new THREE.Mesh(new THREE.CircleGeometry(s.lw,32,0,Math.PI),new THREE.MeshStandardMaterial({map:fanTex(css),metalness:.55,roughness:.35})); fan.position.set(0,s.lh,-D*.5); g.add(fan);
+  const fan=new THREE.Mesh(new THREE.CircleGeometry(s.lw+.12,32,0,Math.PI),new THREE.MeshStandardMaterial({map:fanTex(css),metalness:.55,roughness:.35})); fan.position.set(0,s.lh,-.12); g.add(fan);
   /* the leaves: hinged at the outer edges, they swing in */
   const mk=(tex,side)=>{ const piv=new THREE.Group(); piv.position.set(side*s.lw,0,-D*.5); g.add(piv); const m=new THREE.Mesh(new THREE.BoxGeometry(s.lw,s.lh,.12),[WARM,WARM,WARM,WARM,new THREE.MeshStandardMaterial({map:tex,roughness:.5,metalness:.1}),WARM]);
    m.position.set(-side*s.lw/2,s.lh/2,0); m.castShadow=true; piv.add(m); return piv; };
   const L=mk(leafL,-1), Rr=mk(leafR,1);
   /* gold arch frame */
   const arc=new THREE.Mesh(new THREE.TorusGeometry(s.lw+.12,.14,10,40,Math.PI),GOLD); arc.position.set(0,s.lh,.04); g.add(arc);
-  [-1,1].forEach(k=>{ const sd=new THREE.Mesh(new THREE.BoxGeometry(.26,s.lh,.3),GOLD); sd.position.set(k*(s.lw+.12),s.lh/2,.04); g.add(sd); });
+  [-1,1].forEach(k=>{ const sd=new THREE.Mesh(new THREE.BoxGeometry(.26,s.lh,.3),GOLD); sd.position.set(k*(s.lw+.12),s.lh/2,.04); sd.userData.side=1; g.add(sd); });
   const key=new THREE.Mesh(new THREE.BoxGeometry(.6,.8,.36),new THREE.MeshStandardMaterial({color:new THREE.Color(css),roughness:.35,metalness:.2})); key.position.set(0,s.lh+s.lw+.3,.12); g.add(key);
   const keyG=new THREE.Mesh(new THREE.BoxGeometry(.7,.12,.4),GOLD); keyG.position.set(0,s.lh+s.lw-.1,.12); g.add(keyG);
   /* steps up to it */
   const st=new THREE.Mesh(new THREE.BoxGeometry(s.lw*2+1.2,.18,.9),MARBLE); st.position.set(0,.09,.45); st.receiveShadow=true; g.add(st);
-  g.userData.id=id; const o={id,g,L,R:Rr,glow,open:0,want:0,x,s,css}; doors[id]=o; return o; }
+  const ld=new THREE.Mesh(new THREE.PlaneGeometry(s.lw*2.3,(s.lh+s.lw)*1.12),new THREE.MeshBasicMaterial({map:propTex('world-light-door'),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0,toneMapped:false,fog:false})); ld.position.set(0,(s.lh+s.lw)*.53,-D*.5-.1); g.add(ld);
+  [arc,key,keyG,st].concat(g.children.filter(c=>c.userData.side)).forEach(m=>{ codeBits.push(m); if(painted) m.visible=false; });
+  g.userData.id=id; const o={id,g,L,R:Rr,glow,ld,open:0,want:0,x,s,css}; doors[id]=o; return o; }
  door('@today','#B8862B',null);
  /* the middle door opens on gold light; a soft sun stands in it */
  { const o=doors['@today']; const sun=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})); sun.scale.set(7,7,1); sun.position.set(0,2.6,-WALL_D-4.6); o.g.add(sun); }
@@ -257,7 +278,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   boy.position.x=B.x; boy.position.z=B.z; blob.position.set(B.x,.03,B.z+.1); blob.visible=boy.position.y<.05||true;
   /* the doors swing, glow */
   Object.values(doors).forEach(o=>{ const w=o.want?1:0; o.open+=(w-o.open)*Math.min(1,dt*(w?5:3)); const a=ease(Math.min(1,o.open))*1.75; o.L.rotation.y=-a; o.R.rotation.y=a;
-   const g=(o.id===hot&&B.mode==='ready'?.55+Math.sin(t*3)*.15:0)+o.open*.9; o.glow.material.opacity+=(g-o.glow.material.opacity)*.15; });
+   const g=(o.id===hot&&B.mode==='ready'?.55+Math.sin(t*3)*.15:0)+o.open*.9; o.glow.material.opacity+=(g-o.glow.material.opacity)*.15; o.ld.material.opacity=Math.min(1,o.open*1.1); });
   /* the camera runs behind him */
   const restDist=tall?23:15.5, restH=tall?7:5.2, lookY=tall?4.4:4.6;
   let cz=B.z+restDist, cy=restH, cx=B.x*(tall?.25:.45), lz=GZ, ly=lookY, lx=B.x*(tall?.15:.3);
