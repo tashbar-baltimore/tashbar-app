@@ -424,7 +424,14 @@
       for (k = 0; k < pen; k++) { var pc = new T.Mesh(new T.CylinderGeometry(0.09, 0.09, 0.03, 16), M.p); pc.position.set(0.42 + (k % 3) * 0.16, 0.015, -0.2 + Math.floor(k / 3) * 0.16); g.add(pc); } }
     function market(it) {   /* a dollars-and-cents question: the boat stops beside a fruit stall on the quay and he pays it */
       if (!Z || !Z.mkt) return; var mk = !!(it && it.op === 'm'); Z.mkt.visible = mk; if (!mk) return;
-      var L = Math.min(Z.water.length - 2, Z.lock + (Z.busy ? 1 : 0)); Z.mktA = (it.d || [])[0] || 0; var ph = Z.S && Z.S.camera && Z.S.camera.aspect < 1; Z.mkt.position.set(-(WIDE / 2 + (ph ? 1.4 : 2.4)), lockY(L) + 0.85, -L * LOCK - (ph ? 5 : 1.5));   /* on a phone the stall stands nearer the water and ahead of the bow, inside the narrow view */ Z.mkt.rotation.y = Math.PI / 2; tray(Z.mktA, (it.d || [])[1] || 0); }
+      var L = Math.min(Z.water.length - 2, Z.lock + (Z.busy ? 1 : 0)); Z.mktA = (it.d || [])[0] || 0; var ph = Z.S && Z.S.camera && Z.S.camera.aspect < 1; Z.mkt.position.set(-(WIDE / 2 + (ph ? 1.4 : 2.4)), lockY(L) + 0.85, -L * LOCK - (ph ? 5 : 1.5));   /* on a phone the stall stands nearer the water and ahead of the bow, inside the narrow view */ Z.mkt.rotation.y = Math.PI / 2; tray(Z.mktA, (it.d || [])[1] || 0); goods(stallOf()); }
+    function goods(kind) {   /* the stall's goods for this stop: fruit, fish on ice, sacks of flour, bottles of wine */
+      var T = Z.S.THREE; if (!Z.mktFruit) { Z.mktFruit = Z.mkt.children.filter(function (c) { return c.geometry && c.geometry.type === 'SphereGeometry'; }); Z.mktGoods = new T.Group(); Z.mkt.add(Z.mktGoods); }
+      Z.mktFruit.forEach(function (c) { c.visible = kind === 'fruit'; }); var g = Z.mktGoods; while (g.children.length) g.remove(g.children[0]); if (kind === 'fruit') return;
+      var k, M = function (c, o) { return new T.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.6 }, o || {})); };
+      if (kind === 'fish') { var ice = new T.Mesh(new T.BoxGeometry(1.9, 0.06, 0.9), M(0xe8f4f8, { roughness: 0.2 })); ice.position.set(0, 0.92, 0); g.add(ice); var fm = M(0x9fb3c2, { metalness: 0.5, roughness: 0.3 }); for (k = 0; k < 8; k++) { var f = new T.Mesh(new T.SphereGeometry(0.1, 10, 8), fm); f.scale.set(3.2, 0.8, 1); f.position.set(-0.6 + (k % 4) * 0.4, 0.99, -0.25 + Math.floor(k / 4) * 0.45); f.rotation.y = 0.3 * (k % 2 ? 1 : -1); g.add(f); } }
+      if (kind === 'flour') { var sk = M(0xeee6d2, { roughness: 0.95 }); for (k = 0; k < 4; k++) { var sa = new T.Mesh(new T.CylinderGeometry(0.2, 0.24, 0.5, 12), sk); sa.position.set(-0.7 + k * 0.46, 1.14, 0); g.add(sa); } }
+      if (kind === 'wine') { var gl = M(0x4a1020, { roughness: 0.15, metalness: 0.2 }); for (k = 0; k < 10; k++) { var bo = new T.Mesh(new T.CylinderGeometry(0.06, 0.07, 0.34, 10), gl); bo.position.set(-0.75 + (k % 5) * 0.36, 1.06, -0.18 + Math.floor(k / 5) * 0.36); g.add(bo); var nk = new T.Mesh(new T.CylinderGeometry(0.025, 0.03, 0.12, 8), gl); nk.position.set(bo.position.x, 1.29, bo.position.z); g.add(nk); } } }
     function next(r) { if (!Z || !Z.S || Z.S.flat) return; var t = Z.S.time;
       if (r.ok && r.item && r.item.op === 'm' && Z.mkt && Z.mkt.visible) { Z.crateT = t; Z.crateFrom = Z.mkt.position.clone(); }   /* the paid crate swings onto the boat */
       if (r.ok && !Z.reduce) Z.splashT = t;
@@ -460,6 +467,8 @@
       destroy: function () { if (on === 'sketch') sketch.destroy(); if (Z && Z.S) Z.S.destroy(); Z = null; on = null; }
     };
   }
+  var STALLS = ['fruit', 'fish', 'flour', 'wine'];   /* the shul's Shabbos order, one stall at each market stop */
+  function stallOf() { var s = window.TLGAME && window.TLGAME.state && window.TLGAME.state(), n = s && s.round ? s.round.stones || 0 : 0; return STALLS[n % 4]; }
   function rainLock(it) {   /* every 4th lock (2, 6, 10 ...) too much water came in: the lock is full, he lets it down to his mark (never a lock he types) */
     var s = window.TLGAME && window.TLGAME.state && window.TLGAME.state(), n = s && s.round ? s.round.stones || 0 : 0; return !!(it && it.op === 'f.' && !it.follow && n % 4 === 2); }
   function rampStage(lv, st, items) {   /* easy to hard inside one run (core ramp hook): tenths, then whole tenths as hundredths (30/100), then 47/100, then all (the 0.07 trap) */
@@ -509,7 +518,7 @@
     },
     howTo: function (it) { var lv = lvOf(it.lv) || { op: it.op, id: it.lv }; return { steps: steps(lv, it.d[0], it.d[1]).concat(['Now you try: ' + text(lv.op, it.d[0], it.d[1]) + '.']), example: example(it) }; },
     why: why,
-    hud: function (R) { var ch = (R && R.lv && (lvOf(R.lv) || {}).ch) || ''; var st = (R && R.stones) || 0, need = (R && R.need) || 20, left = need - st, goal = ch === 'c1' && R && R.item && rainLock(R.item) ? 'Let the water down to the mark' : R && R.item && R.item.op === 'm' ? 'Pay the fruit stall' : ch === 'c1' ? (left <= 3 ? 'The shul is in sight!' : st >= need / 2 ? 'Past halfway up the hill' : st >= 5 ? 'Climbing the green hill' : 'Up the hill to the shul') : { c2: 'Steer past the cranes', c3: 'Cross the Ice Channel' }[ch];   /* a story line that moves with every lock, not words about the app */ return goal && window.TLK ? TLK.pill('now', goal) : ''; },
+    hud: function (R) { var ch = (R && R.lv && (lvOf(R.lv) || {}).ch) || ''; var st = (R && R.stones) || 0, need = (R && R.need) || 20, left = need - st, goal = ch === 'c1' && R && R.item && rainLock(R.item) ? 'Let the water down to the mark' : R && R.item && R.item.op === 'm' ? { fruit: 'Pay for the fruit', fish: 'Pay for the fish', flour: 'Pay for the challah flour', wine: 'Pay for the wine' }[stallOf()] : ch === 'c1' ? (left <= 3 ? 'The shul is in sight!' : st >= need / 2 ? 'Past halfway up the hill' : st >= 5 ? 'Climbing the green hill' : 'Up the hill to the shul') : { c2: 'Steer past the cranes', c3: 'Cross the Ice Channel' }[ch];   /* a story line that moves with every lock, not words about the app */ return goal && window.TLK ? TLK.pill('now', goal) : ''; },
     endLines: function (s) { var l = []; if (s && s.stones != null) l.push(s.stones + ' of ' + (s.need || 20) + ' locks climbed.'); if (s && s.stones >= (s.need || 20)) l.push('The crates are at the shul, in time for Shabbos!'); return l; },
     world: W3({
       mount: function (el, api) { V = W0(); V.reduce = !!api.reduce; V.flat = !!api.flat; C = document.createElement('canvas'); C.setAttribute('aria-hidden', 'true'); el.appendChild(C); X = C.getContext('2d'); size(); window.addEventListener('resize', size); V.raf = requestAnimationFrame(frame); },
