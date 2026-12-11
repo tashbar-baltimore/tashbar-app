@@ -16,7 +16,7 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
     /* chapter 1, The Tide Gauge: decimals to hundredths, and money (MATH.FRAC.L06.02, "Decimal Dollars") */
     { id: 'D1', ch: 'c1', op: 'f.', skill: FDP, name: 'Fractions to decimals', items: function () { var o = []; range(1, 9).forEach(function (n) { for (var r = 0; r < 5; r++) o.push([n, 10]); });   /* tenths come up about a third of the time, next to the hundredths they look like (5/10 and 5/100) */ range(1, 99).forEach(function (n) { o.push([n, 100]); }); return o; } },
     { id: 'D2', ch: 'c1', op: 'h', skill: FDP, name: 'How many hundredths?', items: function () { var o = []; range(1, 9).forEach(function (n) { for (var r = 0; r < 5; r++) o.push([clean(n / 10), 0]); });   /* 0.3 is 30 hundredths, the one boys get wrong: about a third of the time */ range(1, 99).forEach(function (n) { if (n % 10) o.push([clean(n / 100), 0]); }); return o; } },
-    { id: 'D3', ch: 'c1', op: 'm', skill: FDP, name: 'Dollars and cents', items: function () { var o = []; range(1, 9).forEach(function (d) { range(1, 99).forEach(function (c) { if (c % 7 === d % 7) o.push([d, c]); }); }); return plus(o, [[7, 78], [5, 25], [9, 87]]); } },
+    { id: 'D3', ch: 'c1', op: 'm', skill: FDP, name: 'Dollars and cents', items: function () { var o = []; range(1, 20).forEach(function (d) { range(1, 99).forEach(function (c) { if (c % 7 === d % 7) o.push([d, c]); }); }); return plus(o, [[7, 78], [5, 25], [9, 87], [5, 7], [12, 5], [3, 60]]);   /* d dollar bills, then c cents as dimes and pennies (no dimes: 5.07, the trap); he writes the total in dollars, the lesson's own kind */ } },
     /* chapter 2, The Crane Docks: times and divide by 10, 100 and 1000 (MATH.PV.L06.01, "Power of Ten") */
     { id: 'K1', ch: 'c2', op: '×', skill: POW, name: 'Times 10, 100 and 1000', items: function () { var o = []; range(2, 99).forEach(function (n) { [10, 100, 1000].forEach(function (p) { o.push([n, p]); }); }); return o; } },
     { id: 'K2', ch: 'c2', op: '÷', skill: POW, name: 'Divide by 10, 100, 1000', items: function () { var o = []; range(2, 99).forEach(function (n) { [10, 100, 1000].forEach(function (p) { o.push([n * p, p]); }); }); return o; } },
@@ -42,7 +42,7 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
       if (op === '÷') return b ? clean(a / b) : null;
       if (op === 'f.') return b ? clean(a / b) : null;
       if (op === 'h') return clean(a * 100);   /* 0.3 is 30 hundredths */
-      if (op === 'm') return b;   /* $7.78 is 7 dollars and 78 hundredths */
+      if (op === 'm') return clean(a + b / 100);   /* 7 dollar bills, 7 dimes and 8 pennies are $7.78 */
       return null;
     },
     target: function (grade) { return grade != null && grade <= 5 ? 5000 : 4000; },

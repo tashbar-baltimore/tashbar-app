@@ -229,7 +229,7 @@ function server() {
       if (op === '×') return A * T !== X * Y;
       if (op === '÷' || op === 'f.') return A * Y !== X * T;
       if (op === 'h') return A !== X * 100n;   /* 0.3 is 30 hundredths */
-      if (op === 'm') return A !== Y;   /* $7.78: 78 hundredths */
+      if (op === 'm') return A * 100n !== X * 100n + Y;   /* 7 bills, 7 dimes and 8 pennies: $7.78 */
       return true; });
     if (hb.bad.length || hb.odd.length || wrong.length) f('Harbour Pilot answers: ' + hb.bad.concat(hb.odd, wrong.slice(0, 5).map(r => r[4] + ' ' + JSON.stringify([r[1], r[2]]) + ' -> ' + r[3])).join('; '));
     if (hb.foreign !== null) f('Harbour Pilot: an item not in its level must be refused');
@@ -797,7 +797,7 @@ async function harbourPage(pg) {
         if (l.op === '×' || l.op === '÷') { const ld = reg.slide(it), len = ld.digits.length; let ok = false; for (let at = -3; at + len - 1 <= 4; at++) if (Math.abs(Number(ld.digits) * Math.pow(10, at) - a) < 1e-9 * Math.max(1, a)) ok = true; if (!ok) cant.push(l.id + ' ' + JSON.stringify(d)); }
         else if (l.op === '+' || l.op === '-') { const st = reg.step(it); if (a < st.min || a > st.max || st.start < st.min || st.start > st.max) cant.push(l.id + ' ' + JSON.stringify(d)); }
         else if (l.op === 'f.' || l.op === 'h') { const f = reg.fill(it), k = f.count ? a : Math.round(a / f.step); if (!(k >= 0 && k <= Math.round((f.max - f.min) / f.step)) || (!f.count && Math.abs(k * f.step - a) > 1e-9)) cant.push(l.id + ' ' + JSON.stringify(d)); }
-        else if (l.op === 'm') { if (!(a >= 1 && a <= reg.cents(it).max)) cant.push(l.id + ' ' + JSON.stringify(d)); } }));
+        else if (l.op === 'm') { if (!(a > 0 && Math.abs(a * 100 - Math.round(a * 100)) < 1e-9 && reg.inputFor(it) === 'pad')) cant.push(l.id + ' ' + JSON.stringify(d)); }   /* bills, dimes and pennies to dollars: typed, whole cents */ }));
       if (cant.length) fails.push('harbour: every item must be answerable with its move (' + cant.length + ' are not, e.g. ' + cant.slice(0, 3).join('; ') + ')'); } }
   for (const vp of [{ width: 1366, height: 768 }, { width: 390, height: 844 }]) {
     await pg.setViewportSize(vp); const at = 'harbour page ' + vp.width + 'px: ';

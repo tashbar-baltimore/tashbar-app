@@ -2,7 +2,7 @@
 
 **Board row:** G-E1X (Grades 6-7 number gaps; the board's row text is older and is the coordinator's to update). Its own game: sailing a cargo boat through a harbour, not a bridge or a mountain.
 **The story in one line:** it is Erev Shabbos, and the shul's delivery (the challah flour, the wine, the fish) is still out in the harbour; he is the pilot, and every right number sets the boat's course, so the crates reach the shul's dock before candle lighting.
-**The mechanic in one sentence:** what he does IS the skill: he sets the lock's water to a decimal mark (D1, D2), pays the stall in dollars, dimes and cents (D3), slides the crane's load of digits along the place-value arm to the column where it lands (K1-K5), and steps the boat from the first number by the second along the depth line, above or below 0 (I1, I2); the boat sails only to where he put it, so a wrong setting parks it at his own mark, where he sees why.
+**The mechanic in one sentence:** what he does IS the skill: he sets the lock's water to a decimal mark (D1, D2), reads the stall's tray of bills, dimes and pennies and writes what it comes to in dollars (D3), slides the crane's load of digits along the place-value arm to the column where it lands (K1-K5), and steps the boat from the first number by the second along the depth line, above or below 0 (I1, I2); the boat sails only to where he put it, so a wrong setting parks it at his own mark, where he sees why.
 
 ## 1. The rungs, in the ladder's order (src/Placement.js MATH_K8)
 | # | Rung (skill id) | Rung name | Lesson that teaches it | Levels | Masters here? |
@@ -32,7 +32,7 @@ Every check question of these rungs is a typed number. The levels' items reach e
 |---|---|---|
 | MATH.FRAC.L06.02 | "Write 60/100 as a decimal" | D1 (n/10 and n/100 to a decimal) |
 | | "0.3 is how many hundredths?" | D2 (tenths and hundredths to a count of hundredths) |
-| | "$7.78 is 7 dollars and how many hundredths of a dollar?" | D3 (dollars and cents) |
+| | "You have 7 dollar bills, 7 dimes and 8 pennies. Write the total in dollars." ($7.78, the lesson's fourth kind; "7 dollars and 78 hundredths of a dollar") | D3 (dollars and cents) |
 | MATH.PV.L06.01 | "5,396 ÷ 1,000 = ?" (to thousandths), "647 ÷ 10", "8,560 ÷ 1,000" | K2 (whole answers), K4 (2- and 4-digit numbers ÷ 10, 100, 1000 into decimals) |
 | | "56.4 × 10", "7.46 × 100", "9.09 × 1,000", "29.5 × 1,000" | K1 (whole), K3 (one- and two-place decimals × 10, 100, 1000) |
 | | "A box holds 1,000 pencils at $0.59 each. What does the box cost?" | K5 (crates of 10, 100, 1000 at a price in cents) |
@@ -53,7 +53,7 @@ Each lesson example named above is in its level's item set, and a test (tests/li
 A run of 20 gates moves through 3-4 scenes of about 30 seconds (the kit's director, gate 0); never the same order twice.
 **Chapter 1, the Tide Gauge (decimals and money).** NEW TO DO: he SETS THE WATER. The lock's gauge is marked in tenths and hundredths; he drags the water up the gauge (it snaps to each hundredth; arrow keys too) to the mark the item names, and the boat floats up to the next basin.
 1. **The lock steps:** a stair of locks up from the sea; he drags each lock's water to the decimal mark (D1: 60/100 is the 0.6 mark) or to the count of hundredths (D2: the gauge counts hundredth lines; 0.3 fills 30).
-2. **The market quay:** he pays the stall keepers (D3): he counts the coins out onto the tray, and the stall loads its crate only when the amount is right.
+2. **The market quay:** he pays the stall keepers (D3): the tray holds bills, dimes and pennies, he writes the total in dollars on the pad, and the stall loads its crate only when the amount is right (review 10: counting out the cents of a written price was digit copying).
 3. **The buoy channel:** a straight channel ruled from 0 to 1 like a number line; he places each buoy at its decimal (a drop on the ruler, snapping to hundredths), and the boat sails the row of buoys he set. A different move from the locks: placing on a line, not filling up.
 **Chapter 2, the Crane Docks (powers of ten).** NEW TO DO: he MOVES THE LOAD. The crane's arm is painted as place-value columns (thousands to thousandths); × 10 lifts the digits one column left, ÷ 10 lowers them one column right; his number is where the load lands.
 4. **The crane row:** one crane per gate; he slides the load of digits along the arm to the column it lands in.
@@ -71,10 +71,10 @@ A run of 20 gates moves through 3-4 scenes of about 30 seconds (the kit's direct
 
 ### The inputs these moves need (a kit or core change, its own small pull request with tests)
 - **Slide the load (K1-K5):** the item's digits hang on the crane's hook as tiles over the place-value arm (ten-thousands to thousandths, the point fixed); he drags the whole load left or right column by column (or taps the arrow keys), then taps Check. The answer sent to the server is the number the tiles now spell. A boy who cannot drag (keyboard, switch access) uses the arrow buttons.
-- **Count out the cents (D3):** the dollars of the price are already on the stall's tray (for $7.78, seven dollar notes); he lays out only the cents, in dimes and pennies, and the tray shows the cents he laid out; Check sends that number (78), the item's one answer.
+- **Bills, dimes and pennies to dollars (D3), typed:** the card and the stall's tray show the same coins (for $7.78: 7 dollar bills, 7 dimes, 8 pennies); he types 7.78 on the pad. No dimes (5 bills and 7 pennies) is the trap: $5.07. The tray never adds them up for him.
 - **Fill to the mark (D1, D2) and step the boat (I1, I2):** a drag that snaps (to hundredths on the gauge, to whole steps on the depth line), with arrow keys and buttons for a boy who cannot drag. The value where it stops is the answer sent.
 - **Typed (every chapter's Storm Crossing, and a placement check):** the core's pad with its minus and point keys, as the lesson's check questions are typed.
-Details the inputs must get right: empty columns fill with 0 tiles as the load slides (56.4 × 100 lands as 5 6 4 0), and a 0 tile appears in the ones place for an answer under 1 (0.647), so the tiles always spell the answer. The gauge in D2 labels only the tenths (he counts the hundredth lines himself), and the tray in D3 never adds the dollars and cents together for him: neither ever shows the answer.
+Details the inputs must get right: empty columns fill with 0 tiles as the load slides (56.4 × 100 lands as 5 6 4 0), and a 0 tile appears in the ones place for an answer under 1 (0.647), so the tiles always spell the answer. The gauge in D2 labels only the tenths (he counts the hundredth lines himself), and the card in D3 never adds the coins together for him: neither ever shows the answer.
 These are added to the core (docs/games/CORE-API.md: a new `input` kind each), never a private copy in this game, after the kit (gate 0) lands.
 
 ## 5. One round, second by second (12-20 answers a minute)
@@ -93,7 +93,7 @@ These are added to the core (docs/games/CORE-API.md: a new `input` kind each), n
 |---|---|---|---|
 | D1 | n/10 (n 1-9), n/100 (n 1-99) | n ÷ 10 or n ÷ 100 | server `GC_GAMES.harbour.answer`; tests re-work it in whole millionths with BigInt |
 | D2 | 0.n and 0.nn | × 100 (hundredths) | same |
-| D3 | $d.cc (d 1-9) | cc | same |
+| D3 | d bills, cc as dimes and pennies (d 1-20) | d.cc | same |
 | K1, K2 | n 2-99 × 10, 100, 1000; and back | product, quotient | same |
 | K3 | 0.1-99.9 and 1.01-9.99 × 10, 100, 1000 | product | same |
 | K4 | 11-999 and 1001-9999 (some ending in 0) ÷ 10, 100, 1000 | quotient to thousandths | same |

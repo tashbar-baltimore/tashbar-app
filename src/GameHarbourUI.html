@@ -11,7 +11,7 @@
 (function () {
   if (!window.TLGAME || window.TLGAME.has('harbour')) return;
   function clean(x) { return Number(Number(x).toFixed(6)); }
-  function calc(op, a, b) { return op === '+' ? clean(a + b) : op === '-' ? clean(a - b) : op === '×' ? clean(a * b) : op === '÷' ? clean(a / b) : op === 'f%' ? clean(a / b * 100) : op === 'f.' || op === '%.' ? clean(a / b) : op === 'h' ? clean(a * 100) : op === 'm' ? b : NaN; }
+  function calc(op, a, b) { return op === '+' ? clean(a + b) : op === '-' ? clean(a - b) : op === '×' ? clean(a * b) : op === '÷' ? clean(a / b) : op === 'f%' ? clean(a / b * 100) : op === 'f.' || op === '%.' ? clean(a / b) : op === 'h' ? clean(a * 100) : op === 'm' ? clean(a + b / 100) : NaN; }
   function load(x) {   /* the crane's load: the digits of x with no zeros at either end, and the place of its last digit (4000 is '4' at the thousands; 0.59 is '59' at the hundredths) */
     var s = String(x); if (/e/i.test(s)) s = Number(x).toFixed(6); var p = s.replace('-', '').split('.'), ip = p[0], fp = (p[1] || '').replace(/0+$/, ''), all = (ip + fp).replace(/^0+/, ''), at = -fp.length;
     while (all.length > 1 && all.charAt(all.length - 1) === '0') { all = all.slice(0, -1); at++; } return { digits: all || '0', at: at }; }
@@ -20,8 +20,10 @@
   function say(n) { return n < 0 ? 'negative ' + (-n) : String(n); }
   var OPS = { '+': '+', '-': '−', '×': '×', '÷': '÷' }, OPW = { '+': 'plus', '-': 'minus', '×': 'times', '÷': 'divided by' };
   function money(d, c) { return '$' + d + '.' + (c < 10 ? '0' : '') + c; }
-  function text(op, a, b) { if (op === 'h') return a + ' = ? hundredths'; if (op === 'm') return money(a, b) + ': how many cents?'; if (op === 'f%') return a + '/' + b + ' = ? %'; if (op === 'f.') return a + '/' + b + ' as a decimal'; if (op === '%.') return a + '% as a decimal'; return sn(a) + ' ' + OPS[op] + ' ' + sp(b); }
-  function fact(op, a, b) { var r = calc(op, a, b); if (op === 'h') return a + ' = ' + r + ' hundredths'; if (op === 'm') return money(a, b) + ' = ' + a + ' dollars and ' + r + ' cents'; if (op === 'f%') return a + '/' + b + ' = ' + r + '%'; if (op === 'f.') return a + '/' + b + ' = ' + r; if (op === '%.') return a + '% = ' + r; return sn(a) + ' ' + OPS[op] + ' ' + sp(b) + ' = ' + sn(r); }
+  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+  function purse(d, c) { var di = Math.floor(c / 10), p = c % 10; return plural(d, 'dollar bill', 'dollar bills') + ', ' + (di ? plural(di, 'dime', 'dimes') : 'no dimes') + ', ' + (p ? plural(p, 'penny', 'pennies') : 'no pennies'); }   /* what is on the stall's tray */
+  function text(op, a, b) { if (op === 'h') return a + ' = ? hundredths'; if (op === 'm') return purse(a, b) + ' in dollars'; if (op === 'f%') return a + '/' + b + ' = ? %'; if (op === 'f.') return a + '/' + b + ' as a decimal'; if (op === '%.') return a + '% as a decimal'; return sn(a) + ' ' + OPS[op] + ' ' + sp(b); }
+  function fact(op, a, b) { var r = calc(op, a, b); if (op === 'h') return a + ' = ' + r + ' hundredths'; if (op === 'm') return purse(a, b) + ' = ' + money(a, b); if (op === 'f%') return a + '/' + b + ' = ' + r + '%'; if (op === 'f.') return a + '/' + b + ' = ' + r; if (op === '%.') return a + '% = ' + r; return sn(a) + ' ' + OPS[op] + ' ' + sp(b) + ' = ' + sn(r); }
 
   /* ---------- How to do it: 2-3 steps for THIS kind of fact (they stop before the answer), and a worked example on other numbers ---------- */
   function steps(lv, a, b, av) {   /* av: the boy's own answer, when these steps are a worked example for another item: its 'Like this' never shows his answer */
@@ -40,7 +42,7 @@
     if (op === '÷') return ['Count the zeros in ' + b + ': ' + z + '.', 'Move every digit ' + pl + ' to the RIGHT, past the point.', 'No digit in the ones place? Write 0 there.'];
     var ex = [7, 4, 3].filter(function (x) { return x !== a && (av == null || Math.abs(x / b - av) > 1e-9); })[0];
     if (op === 'h') { var e = [3, 4, 7].filter(function (x) { return a !== x / 10 && a !== x / 100 && av !== x * 10 && av !== x; })[0]; return ['The first digit after the point is tenths. The second is hundredths.', 'Ten hundredths make one tenth.', 'Like this: 0.' + e + ' is ' + e + '0 hundredths, and 0.0' + e + ' is ' + e + ' hundredths.']; }
-    if (op === 'm') return ['A cent is one hundredth of a dollar.', 'The two digits after the point are the cents.'];
+    if (op === 'm') return ['The dollar bills go before the point.', 'A dime is one tenth of a dollar: the first digit after the point.', 'A penny is one hundredth: the second digit. No dimes? Write 0 there.'];
     if (b === 10) return ['Tenths go 1 place after the point.', 'Like this: ' + ex + ' tenths is 0.' + ex + '.'];
     if (b === 100) return ['Hundredths go 2 places after the point.', 'Only one digit? Put a 0 in the tenths place first.', 'Like this: ' + ex + ' hundredths is 0.0' + ex + '.'];
     return ['What number times ' + b + ' makes 100? It is ' + (100 / b) + '.', 'Times the top number by the same number: ' + a + ' × ' + (100 / b) + '.', 'That many hundredths. Hundredths go 2 places after the point.'];
@@ -95,8 +97,8 @@
     if (op === '+' || op === '-') return depth(a, b, op) + '<div>' + fact(op, a, b) + '</div>';
     if (op === '×' || op === '÷') return columns(a, b, op) + '<div>' + fact(op, a, b) + '</div>';
     if (op === 'h' && isFinite(hn) && (hn > 100 || hn < 0 || hn !== Math.round(hn))) return grid(r) + '<div>You wrote ' + hn + '. Count whole hundredths: ' + a + ' is ' + r + ' hundredths.</div>';
-    if (op === 'h') return grid(r, hn) + (isFinite(hn) && hn !== r ? '<div>You set ' + hn + ' hundredths, but ' + a + ' is ' + r + ' hundredths.</div>' : '') + '<div>' + a + ' fills ' + r + ' of 100 squares: ' + r + ' hundredths.</div>';   /* his mistake first, then the picture's rule */
-    if (op === 'm') return grid(b) + '<div>' + b + ' cents is ' + b + ' of the 100 cents in a dollar.</div>';
+    if (op === 'h') return grid(r, hn) + (isFinite(hn) && hn !== r ? '<div>Your answer is ' + hn + ' hundredths, but ' + a + ' is ' + r + ' hundredths.</div>' : '') + '<div>' + a + ' fills ' + r + ' of 100 squares: ' + r + ' hundredths.</div>';   /* his mistake first, then the picture's rule */
+    if (op === 'm') { var di = Math.floor(b / 10), pe = b % 10; return grid(b, isFinite(hn) && hn !== r && Math.floor(hn) === a ? Math.round((hn - a) * 100) : undefined) + '<div>' + plural(a, 'dollar bill', 'dollar bills') + ': ' + a + ' before the point. ' + (di ? plural(di, 'dime', 'dimes') : 'No dimes') + ': ' + di + ' tenths. ' + (pe ? plural(pe, 'penny', 'pennies') : 'No pennies') + ': ' + pe + ' hundredths. So ' + money(a, b) + '.</div>'; }
     var pct = op === '%.' ? a : clean(a / b * 100);
     if (op === 'f.' && isFinite(hn) && (hn > 1 || hn < 0)) return grid(pct) + '<div>You wrote ' + hn + '. ' + (hn > 1 ? 'That is more than one whole lock, not ' + a + (b === 10 ? ' tenths' : ' hundredths') + '.' : 'A lock cannot hold less than empty.') + ' ' + a + '/' + b + ' fills ' + pct + ' of 100, so it is ' + r + '.</div>';   /* the common slip: 5 for 5/10 */
     if (op === 'f.' && isFinite(hn) && hn !== r && Math.abs(hn * 100 - Math.round(hn * 100)) > 1e-9) return grid(pct) + '<div>Your ' + hn + ' has ' + (String(hn).split('.')[1] || '').length + ' digits after the point: ' + ((String(hn).split('.')[1] || '').length === 3 ? 'that is thousandths' : 'that is smaller than hundredths') + ', not hundredths. ' + a + '/' + b + ' fills ' + pct + ' of 100, so it is ' + r + '.</div>';   /* 0.037 for 37/100: no grid can show 3.7 squares, so name the place instead (review 9) */
@@ -422,7 +424,7 @@
       for (k = 0; k < pen; k++) { var pc = new T.Mesh(new T.CylinderGeometry(0.09, 0.09, 0.03, 16), M.p); pc.position.set(0.42 + (k % 3) * 0.16, 0.015, -0.2 + Math.floor(k / 3) * 0.16); g.add(pc); } }
     function market(it) {   /* a dollars-and-cents question: the boat stops beside a fruit stall on the quay and he pays it */
       if (!Z || !Z.mkt) return; var mk = !!(it && it.op === 'm'); Z.mkt.visible = mk; if (!mk) return;
-      var L = Math.min(Z.water.length - 2, Z.lock + (Z.busy ? 1 : 0)); Z.mktA = (it.d || [])[0] || 0; var ph = Z.S && Z.S.camera && Z.S.camera.aspect < 1; Z.mkt.position.set(-(WIDE / 2 + (ph ? 1.4 : 2.4)), lockY(L) + 0.85, -L * LOCK - (ph ? 5 : 1.5));   /* on a phone the stall stands nearer the water and ahead of the bow, inside the narrow view */ Z.mkt.rotation.y = Math.PI / 2; tray(Z.mktA, 0); }
+      var L = Math.min(Z.water.length - 2, Z.lock + (Z.busy ? 1 : 0)); Z.mktA = (it.d || [])[0] || 0; var ph = Z.S && Z.S.camera && Z.S.camera.aspect < 1; Z.mkt.position.set(-(WIDE / 2 + (ph ? 1.4 : 2.4)), lockY(L) + 0.85, -L * LOCK - (ph ? 5 : 1.5));   /* on a phone the stall stands nearer the water and ahead of the bow, inside the narrow view */ Z.mkt.rotation.y = Math.PI / 2; tray(Z.mktA, (it.d || [])[1] || 0); }
     function next(r) { if (!Z || !Z.S || Z.S.flat) return; var t = Z.S.time;
       if (r.ok && r.item && r.item.op === 'm' && Z.mkt && Z.mkt.visible) { Z.crateT = t; Z.crateFrom = Z.mkt.position.clone(); }   /* the paid crate swings onto the boat */
       if (r.ok && !Z.reduce) Z.splashT = t;
@@ -469,7 +471,7 @@
     name: 'The Harbour Pilot',
     subj: 'Math', icon: '⛵', blurb: 'Grades 6-7 decimals, powers of ten and integers: every right number steers the boat through a gate',
     story: { lines: ['It is Erev Shabbos. The shul\'s crates are on your boat, at the bottom of the hill.', 'Each lock lifts the boat one step. Fill the lock to the right level and its gates open.', 'Climb all 20 locks and bring the crates to the shul before Shabbos.'], say: 'It is Erev Shabbos. The shul\'s crates are on your boat, at the bottom of the hill. Each lock lifts the boat one step. Fill the lock to the right level and its gates open. Climb all 20 locks and bring the crates to the shul before Shabbos.' },
-    get pad() { var s = window.TLGAME && window.TLGAME.state && window.TLGAME.state(), l = s && s.round ? lvOf(s.round.lv) : null; return { neg: !(l && (l.op === 'f.' || l.op === 'h')), dot: true }; },   /* no minus key on a decimals level */   /* the Storm Crossing (each chapter's test) and the placement check stay typed, like the lesson's check */
+    get pad() { var s = window.TLGAME && window.TLGAME.state && window.TLGAME.state(), l = s && s.round ? lvOf(s.round.lv) : null; return { neg: !(l && (l.op === 'f.' || l.op === 'h' || l.op === 'm')), dot: true }; },   /* no minus key on a decimals level */   /* the Storm Crossing (each chapter's test) and the placement check stay typed, like the lesson's check */
     /* THE ANSWER IS THE MOVE (design page, "The inputs these moves need"): he fills the lock to the mark (D1, D2), lays out the cents (D3),
        slides the crane's load of digits (K1-K5) and steps the boat on the depth line (I1, I2); the core's inputs (docs/games/CORE-API.md) */
     follow: function (it) { var d = it.d || [], st0 = window.TLGAME.state && window.TLGAME.state(), late = !!(st0 && st0.round && st0.round.stones >= 12);
@@ -484,7 +486,7 @@
     pace: function (ms, best, R) { return !(ms > 0) || window.innerWidth < 600 || (R && R.streak >= 3) ? '' : ms <= 6000 ? 'On time for Shabbos' : 'Keep climbing to Shabbos'; },   /* his pace as the story's clock (core pace hook), not seconds a number; none on a phone, where the top pills would stack */
     inputFor: function (it) { var s = window.TLGAME.state && window.TLGAME.state(), m = s && s.round && s.round.mode; if (m === 'boss' || m === 'place') return 'pad';
       var op = it.op, n = s && s.round ? s.round.stones || 0 : 0; if ((op === 'f.' || op === 'h') && s && s.round && ((n >= 6 && n % 2 === 1) || (it.follow && n >= 2))) return 'pad';   /* from the 6th lock every other lock, and every follow-up (3/10 filled, then 30/100 written; late: 5/10 filled, then 5/100 written as 0.05), he writes the number himself, as on the lesson's check */
-      return op === 'f.' || op === 'h' ? 'fill' : op === 'm' ? 'cents' : op === '×' || op === '÷' ? 'slide' : op === '+' || op === '-' ? 'step' : 'pad'; },
+      return op === 'f.' || op === 'h' ? 'fill' : op === 'm' ? 'pad' : op === '×' || op === '÷' ? 'slide' : op === '+' || op === '-' ? 'step' : 'pad'; },
     fill: function (it) { var st = window.TLGAME.state && window.TLGAME.state(), tenths = [], bare = true; for (var t = 0; t <= 10; t++) tenths.push({ at: t / 10, label: t === 0 ? '0' : t === 10 ? '1' : bare ? '' : '0.' + t });   /* only the tenths are labelled (in D2 he counts the hundredth lines himself); only 0 and 1 are numbered (review 9: a printed 0.5 answered 5/10 for him), so he counts the tenths too (no label to copy) and the numbers stay big on a phone */
       return { min: 0, max: 1, step: 0.01, marks: tenths, count: it.op === 'h', start: rainLock(it) ? 1 : 0 }; },   /* a lock that starts full: he lets the water DOWN to the mark */
     cents: function (it) { return { pre: '$' + it.d[0] + ' and', coins: [{ name: 'dime', value: 10 }, { name: 'penny', value: 1 }], max: 99 }; },   /* the dollars are already on the tray; he lays out only the cents */
@@ -498,7 +500,7 @@
       if (op === 'f%') return { pre: a + '/' + b + ' = ', post: ' %', text: a + '/' + b + ' = ?%', say: a + ' over ' + b + ' is what percent?' };
       if (op === 'f.') return { pre: a + '/' + b + ' = ', text: a + '/' + b + ' as a decimal', say: a + ' over ' + b + ' as a decimal' };
       if (op === 'h') return { pre: a + ' = ', post: ' hundredths', text: a + ' is how many hundredths?', say: a + ' is how many hundredths?' };
-      if (op === 'm') return { pre: money(a, b) + ' = $' + a + ' + ', post: '¢', text: money(a, b) + ' is ' + a + ' dollars and how many cents?', say: a + ' dollars ' + b + '. How many cents after the ' + a + ' dollars?' };   /* short enough for the big question size on a phone (B4: 40 px) */
+      if (op === 'm') { var sm = purse(a, b); return { html: '<span style="display:block;font-size:.4em;line-height:1.3;font-weight:600">On the tray: ' + sm + '</span>${in}', text: 'On the tray: ' + sm + '. How many dollars?', say: 'On the tray: ' + sm.replace(/, ([^,]*)$/, ', and $1') + '. How many dollars is that?' }; }   /* the lesson's own kind: bills, dimes and pennies to a total in dollars; the tray in the scene shows the same */
       if (it.lv === 'K5') return { pre: b + ' × $' + a + ' = $', text: b + ' cans at $' + a + ' each. How many dollars in all?', say: b + ' cans at ' + a + ' dollars each. How many dollars in all?' };
       if (op === '%.') return { pre: a + '% = ', text: a + '% as a decimal', say: a + ' percent as a decimal' };
       var st9 = window.TLGAME.state && window.TLGAME.state(), md = st9 && st9.round && st9.round.mode;
