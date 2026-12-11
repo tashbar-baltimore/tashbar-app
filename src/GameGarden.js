@@ -23,7 +23,7 @@ var GG_ = (function () {
     'mid-e': 'shorter, toward the east', 'long-e': 'long, toward the east', none: 'no shadow' };
   /* what blocks the light (p4, p7; the lesson's own lists; "a parked car" is the garden's cart, the same solid thing in the sun) */
   var BLOCKS = { tree: true, fence: true, boy: true, cart: true, window: false, air: false };
-  var THING_NAME = { post: 'the stick', tree: 'the apple tree', fence: 'the wooden fence', boy: 'a boy standing up', cart: 'the garden cart',
+  var THING_NAME = { post: 'the stick', tree: 'the apple tree', fence: 'the wooden fence', boy: 'a boy standing up', stake: 'the bean stake', cart: 'the garden cart',
     window: 'the clear glass window', air: 'the open air' };
   /* the order items, the lesson's own tiles in the right order (p1, c3) */
   var TILES = { p1: ['long in the morning', 'short at midday', 'long in the evening'], c3: ['long shadow', 'shorter shadow', 'shortest at noon', 'long again'] };
@@ -33,9 +33,12 @@ var GG_ = (function () {
   function bankA2() {
     var o = [];
     /* PREDICT the shadow: the sun is set, he taps the ghost shadow that will happen */
-    ['post', 'tree', 'boy'].forEach(function (ob) {
-      ['early', 'am', 'noon', 'pm', 'late'].forEach(function (s) {
-        var opts = s === 'am' || s === 'pm' ? ['mid-w', 'short', 'mid-e'] : ['long-w', 'short', 'long-e'];
+    /* 2, 3 or 4 ghosts in turn (review 3, g): two keeps the answer and the wrong side; four adds "no shadow", the boy's own mistake */
+    ['post', 'tree', 'boy', 'stake'].forEach(function (ob, oi) {
+      ['early', 'am', 'noon', 'pm', 'late'].forEach(function (s, si) {
+        var opts = s === 'am' || s === 'pm' ? ['mid-w', 'short', 'mid-e'] : ['long-w', 'short', 'long-e'], n = (oi * 5 + si) % 3;
+        if (n === 1) opts = s === 'noon' ? ['long-w', 'short'] : [opts[0], opts[2]];
+        else if (n === 2) opts = opts.concat(['none']);
         var from = s === 'early' ? ['p3', 'p6', 'c2'] : s === 'late' ? ['p6', 'c2'] : s === 'noon' ? ['p3', 'p6', 'c1'] : ['c3'];
         o.push({ k: 'pr', ob: ob, sun: s, opts: opts, from: from });
       });

@@ -55,7 +55,11 @@ const PLAN = [
   { d: { k: 'st', ob: 'post', want: 'long-w', notches: ['early', 'noon', 'late'], start: 'noon', from: ['p6'] }, ok: true, tag: 'set-longw' },
   { d: { k: 'sb', ob: 'air', sun: 'am', from: ['p4', 'p7'] }, ok: false, tag: 'sort-air-miss' },
   { d: { k: 'pr', ob: 'tree', sun: 'none', opts: ['none', 'short', 'long-e'], from: ['p3'] }, ok: true, tag: 'none-tree' },
-  { d: { k: 'sb', ob: 'cart', sun: 'am', from: ['p7'] }, ok: true, tag: 'sort-cart' }
+  { d: { k: 'sb', ob: 'cart', sun: 'am', from: ['p7'] }, ok: true, tag: 'sort-cart' },
+  /* review 3 (g): the bean stake, and 4 and 2 ghosts */
+  { d: { k: 'pr', ob: 'stake', sun: 'early', opts: ['long-w', 'short', 'long-e', 'none'], from: ['p3', 'p6', 'c2'] }, ok: true, tag: 'stake-early-4' },
+  { d: { k: 'pr', ob: 'stake', sun: 'pm', opts: ['mid-w', 'mid-e'], from: ['c3'] }, ok: false, tag: 'stake-pm-2-miss' },
+  { d: { k: 'pr', ob: 'post', sun: 'noon', opts: ['long-w', 'short'], from: ['p3', 'p6', 'c1'] }, ok: true, tag: 'post-noon-2' }
 ];
 
 (async () => {
