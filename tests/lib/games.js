@@ -619,7 +619,7 @@ async function page(pg) {
           const HA = d => HK(d) === 0 ? String(((d[0] * 7 + d[1]) % 100) / 100) : HK(d) === 1 ? String((d[0] + d[1]) % 21 - 10) : HK(d) === 2 ? (((d[0] + d[1]) % 2) ? '5640' : '5.64') : String((d[0] * 11 + d[1]) % 60 + 3);
           const HOLD = { on: 0, done: 0 };   /* a world may ask the core to hold the next item while its move plays (up to 1.6 s) */
           TLGAME.register({ id: 'harbourtest', name: 'Harbour test', answer: (lv, d) => HA(d), inputFor: it => ['fill', 'step', 'slide', 'cents'][HK(it.d)],
-            fill: () => ({ min: 0, max: 1, step: 0.01, marks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(t => ({ at: t / 10, label: t === 10 ? '1' : '0.' + t })) }),
+            fill: () => ({ min: 0, max: 1, step: 0.01, marks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(t => ({ at: t / 10, label: t === 10 ? '1' : '0.' + t })), zoomBare: true }),
             step: () => ({ min: -15, max: 15, step: 1, start: 0, big: 5, marks: [-15, -10, -5, 0, 5, 10, 15].map(t => ({ at: t, label: String(t) })) }),
             slide: () => ({ digits: '564', at: 0 }), cents: () => ({ pre: '$7 and', coins: [{ name: 'dime', value: 10 }, { name: 'penny', value: 1 }] }),
             show: it => ({ html: 'Set it {in}', say: 'harbour' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: { answer: r => (r.ok && HOLD.on ? 900 : undefined) } });
@@ -648,10 +648,12 @@ async function page(pg) {
                   if (sv.getAttribute('viewBox') !== '0 0 252 300' || zt !== 11) bad('fill: hundredths get a zoom on the tenth he is in, its 11 lines wide apart (viewBox ' + sv.getAttribute('viewBox') + ', lines ' + zt + ')');
                   const mt = [...sv.querySelectorAll('path')].filter(e => /H62$/.test(e.getAttribute('d') || '')).length; if (mt !== 11) bad('fill: with the zoom, the tube shows only its 11 tenth lines, not 101 hairlines (got ' + mt + ')');
                   const fsz = [...sv.querySelectorAll('text')].map(e => Number(e.getAttribute('font-size'))); if (!fsz.length || Math.min(...fsz) < 20) bad('fill: the gauge numbers are drawn at 20 or more (26 when there are 5 or fewer), so a phone shows them at about 13 px (got ' + fsz.join(',') + ')'); }
+                if (kind === 'fill' && [...Q('#tlg .tlg-lsvg').querySelectorAll('text')].some(e => e.getAttribute('x') === '198')) bad('fill: with zoomBare the zoom has no numbers while he works (its ends would print the tenth he must find)');
                 if (!missed[kind]) { missed[kind] = 1; key(want < L.n ? 'ArrowUp' : 'ArrowDown'); key('Enter');
                   if (!(await waitFor(() => Q('#tlg .tlg-typed'), 1500)) || !/^You set/.test(Q('#tlg .tlg-typed').textContent)) bad(kind + ': a miss says "You set"');
                   if (kind === 'fill') { const zs = Q('#tlg .tlg-lsvg'), zd = zs ? [...zs.querySelectorAll('path')].filter(e => /^M140 /.test(e.getAttribute('d') || '') && e.getAttribute('stroke-dasharray')).length : 0; if (zd !== 1) bad('fill: after a miss the zoom shows the tenth the answer is in, with the right mark dashed in it (got ' + zd + ')');
-                    const hm = zs ? [...zs.querySelectorAll('path')].filter(e => /^M144 /.test(e.getAttribute('d') || '')).length : 0; if (hm !== 1) bad('fill: after a miss one step off, his own mark stays in the zoom beside the right one (both tenths when they differ) (got ' + hm + ')'); }
+                    const hm = zs ? [...zs.querySelectorAll('path')].filter(e => /^M144 /.test(e.getAttribute('d') || '')).length : 0; if (hm !== 1) bad('fill: after a miss one step off, his own mark stays in the zoom beside the right one (both tenths when they differ) (got ' + hm + ')');
+                    if (!(zs && [...zs.querySelectorAll('text')].some(e => e.getAttribute('x') === '198'))) bad('fill: with zoomBare the zoom numbers come back after a miss, to explain'); }
                   await sleep(2400); continue; }
                 if (g6 % 2) key('Enter'); else tap('[data-tlg="ln"][data-ln="ok"]');
               } else if (kind === 'slide') {
