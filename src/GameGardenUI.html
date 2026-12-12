@@ -313,9 +313,11 @@
     /* the court wakes (review 4: the lamps meant nothing): 20 sunflowers along the wall top, green buds at first; each line he proves opens one (wake),
        and every open flower turns its face to the sun, as real sunflowers do; the proven station's ball glows */
     var fmat = new T.MeshBasicMaterial({ map: texOf(T, 'sunflower', 1, 1), transparent: true, alphaTest: 0.05, side: T.DoubleSide });
+    var gmat = own(S, 'leaf', 1, 1); gmat.emissive = new T.Color('#2c5a1c'); gmat.emissiveIntensity = 0.6;   /* a living green, not a dark stick in shade */
+    var budGeo = new T.LatheGeometry([[0, 0], [0.07, 0.03], [0.1, 0.1], [0.08, 0.18], [0.03, 0.25], [0, 0.28]].map(function (q) { return new T.Vector2(q[0], q[1]); }), 14);   /* a teardrop bud, closed sepals */
     for (i = 0; i < 20; i++) { var th = a0 + al * (i + 0.5) / 20, lx = 10.3 * Math.sin(th), lz = 10.3 * Math.cos(th);
-      var stem = new T.Mesh(new T.CylinderGeometry(0.035, 0.05, 0.95, 8), own(S, 'leaf', 1, 1)); stem.position.set(lx, 0.98, lz); sc.add(stem);
-      var bud = new T.Mesh(new T.SphereGeometry(0.12, 12, 10), own(S, 'leaf', 1, 1)); bud.scale.set(1, 1.25, 1); bud.position.set(lx, 1.48, lz); sc.add(bud);
+      var stem = new T.Mesh(new T.CylinderGeometry(0.03, 0.045, 0.95, 8), gmat); stem.position.set(lx, 0.98, lz); sc.add(stem);
+      var bud = new T.Mesh(budGeo, gmat); bud.position.set(lx, 1.44, lz); sc.add(bud);
       var fl = new T.Mesh(new T.CircleGeometry(0.46, 28), fmat); fl.position.set(lx, 1.52, lz); fl.scale.set(0.001, 0.001, 1); sc.add(fl);
       k.buds.push({ bud: bud, fl: fl, open: 0, want: 0 }); }
     /* the gnomon: one bronze upright on a round stone plinth, a brass ball on top; nothing crosses it */
@@ -470,7 +472,7 @@
   function fitFrame(d) { var S = G.stage, T = S.THREE, w = winRect(d), ph = w.W < w.H, cam = G.fitCam || (G.fitCam = new T.PerspectiveCamera(50, 1, 0.1, 3000));
     cam.aspect = w.W / w.H; cam.fov = ph ? 58 : 46; cam.updateProjectionMatrix();
     var yaw = rad(d && d.k === 'sb' ? 0 : -58);   /* SORT looks at the wide thing face on from the north (no ghost to cross the stick; the East/West labels follow the view) */
-    var el = rad(d && d.k === 'sb' ? (ph ? 34 : 30) : ph ? 26 : 22),   /* SORT has no ghost shadow to cross the stick: the old steeper look frames the asked thing bigger */ dir = new T.Vector3(Math.sin(yaw) * Math.cos(el), Math.sin(el), Math.cos(yaw) * Math.cos(el)), up = new T.Vector3(-Math.sin(el) * Math.sin(yaw), Math.cos(el), -Math.sin(el) * Math.cos(yaw)), rt = new T.Vector3(Math.cos(yaw), 0, -Math.sin(yaw)), v = new T.Vector3();
+    var el = rad(d && d.k === 'sb' ? (ph ? 42 : 40) : ph ? 26 : 22),   /* SORT has no ghost shadow to cross the stick: the old steeper look frames the asked thing bigger */ dir = new T.Vector3(Math.sin(yaw) * Math.cos(el), Math.sin(el), Math.cos(yaw) * Math.cos(el)), up = new T.Vector3(-Math.sin(el) * Math.sin(yaw), Math.cos(el), -Math.sin(el) * Math.cos(yaw)), rt = new T.Vector3(Math.cos(yaw), 0, -Math.sin(yaw)), v = new T.Vector3();
     var pts = keyPts(d).map(function (a) { return new T.Vector3(a[0], a[1], a[2]); }), C = new T.Vector3(); pts.forEach(function (p) { C.add(p); }); C.multiplyScalar(1 / pts.length);
     var wx0 = w.l / w.W * 2 - 1, wx1 = w.r / w.W * 2 - 1, wy0 = 1 - w.b / w.H * 2, wy1 = 1 - w.t / w.H * 2, D = 22;
     for (var it = 0; it < 60; it++) { cam.position.copy(C).addScaledVector(dir, D); cam.lookAt(C); cam.updateMatrixWorld(true);
