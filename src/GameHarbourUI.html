@@ -453,7 +453,15 @@
       if (!Z.buoyG) { var g = Z.buoyG = new T.Group(), wm = new T.MeshStandardMaterial({ color: 0x1d2b3a, roughness: 0.6 }), km = new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5, emissive: 0x333333 });   /* a dark boom with white marks: it reads against the pale stone */
         var strip = new T.Mesh(new T.BoxGeometry(0.42, 0.2, LOCK - 1.6), wm); g.add(strip);
         for (var q = 0; q <= 10; q++) { var big = q === 0 || q === 10 || q === 5; var tk = new T.Mesh(new T.BoxGeometry(big ? 0.5 : 0.32, 0.035, 0.05), km); tk.position.set(big ? 0 : 0.09, 0.1, (LOCK - 2) / 2 - q * (LOCK - 2) / 10); g.add(tk); }
-        var mk = function (c) { var b = new T.Group(), m = new T.MeshStandardMaterial({ color: c, roughness: 0.45 }); var body = new T.Mesh(new T.CylinderGeometry(0.22, 0.3, 0.5, 14), m); body.position.y = 0.25; b.add(body); var top = new T.Mesh(new T.ConeGeometry(0.2, 0.45, 14), m); top.position.y = 0.72; b.add(top); var band = new T.Mesh(new T.CylinderGeometry(0.235, 0.27, 0.1, 14), new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5 })); band.position.y = 0.32; b.add(band); return b; };
+        var mk = function (c) {   /* review 11: a pillar buoy (round float, white band, mast, ball top mark), not a cone; a pointer arm reaches the ruler so he reads exactly where it is */
+          var b = new T.Group(), m = new T.MeshStandardMaterial({ color: c, roughness: 0.45 }), wh = new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5 }), dk = new T.MeshStandardMaterial({ color: 0x1d2b3a, roughness: 0.6 });
+          var fl = new T.Mesh(new T.SphereGeometry(0.3, 16, 10), m); fl.scale.set(1, 0.6, 1); fl.position.y = 0.1; b.add(fl);
+          var col = new T.Mesh(new T.CylinderGeometry(0.13, 0.17, 0.6, 12), m); col.position.y = 0.45; b.add(col);
+          var band = new T.Mesh(new T.CylinderGeometry(0.145, 0.16, 0.14, 12), wh); band.position.y = 0.42; b.add(band);
+          var mast = new T.Mesh(new T.CylinderGeometry(0.025, 0.025, 0.3, 6), dk); mast.position.y = 0.9; b.add(mast);
+          var ball = new T.Mesh(new T.SphereGeometry(0.1, 12, 8), m); ball.position.y = 1.08; b.add(ball);
+          var arm = new T.Mesh(new T.BoxGeometry(0.62, 0.04, 0.05), dk); arm.position.set(-0.36, 0.14, 0); b.add(arm);
+          b.traverse(function (e) { if (e.isMesh) e.castShadow = true; }); return b; };
         Z.buoyB = mk(0xc8352a); Z.buoyGold = mk(0xffc72c); Z.buoyGold.visible = false; Z.S.scene.add(g, Z.buoyB, Z.buoyGold); }
       Z.buoyG.visible = Z.buoyB.visible = on2; Z.buoyGold.visible = false; Z.buoyB.userData.k = 0; if (!on2) return;
       Z.buoyAt = { L: L, z0: -L * LOCK, y: lockY(L) - DEPTH + 0.05 }; Z.buoyG.position.set(-(WIDE / 2 - 0.32), lockY(L) - DEPTH + 0.1, -L * LOCK); }
