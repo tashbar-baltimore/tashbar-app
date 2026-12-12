@@ -265,6 +265,13 @@ const MODELS = {
     const strut = rot(tex(box(-0.07, -0.07, 0, 0.07, 0.07, 2.4, '#7a5532'), 'game-tex-planks', 0.4, '#7a5532'), -0.75, 2.6, 0.1);
     const pulley = merge(move(xf(cyl(0.13, 0.13, 0.08, 14, iron), v => [v[1] - 0.04, v[0], v[2]]), 0, 4.25, 3.6), box(-0.06, 4.25, 3.52, 0.06, 4.33, 3.68, iron), box(-0.25, 4.0, -0.25, 0.25, 4.12, 0.25, iron));
     return { parts: [P('crane', merge(foot, mast, ...rungs, jib, strut, pulley))] }; },
+  'game-buoy-2': () => { const iron = '#1d2b3a';   /* a pillar buoy (float at y = 0.1, top mark ball at 1.08) with a pointer arm to -x; part 'body' is painted white so a game colours it (red, gold), part 'trim' keeps its own colours */
+    const float = tex(scale(move(ico(0.3, 2, '#ffffff'), 0, 0, 0), 1, 0.6, 1), 'game-tex-plaster', 0.5);
+    const body = merge(move(float, 0, 0.1, 0), tex(cyl(0.17, 0.13, 0.6, 16, '#ffffff', { y0: 0.15 }), 'game-tex-plaster', 0.5), tex(move(ico(0.1, 1, '#ffffff'), 0, 1.08, 0), 'game-tex-plaster', 0.3));
+    const band = cyl(0.165, 0.15, 0.14, 16, '#f4f2ec', { y0: 0.35, open: true });
+    const mast = cyl(0.025, 0.025, 0.3, 8, iron, { y0: 0.75 }), cage = merge(...[0, 1, 2, 3].map(i => { const a = i / 4 * Math.PI * 2; return box(Math.cos(a) * 0.09 - 0.012, 0.86, Math.sin(a) * 0.09 - 0.012, Math.cos(a) * 0.09 + 0.012, 0.98, Math.sin(a) * 0.09 + 0.012, iron); }));
+    const arm = tex(box(-0.67, 0.12, -0.025, -0.05, 0.16, 0.025, iron), 'game-tex-brass', 0.4, '#3a4654'), tip = box(-0.7, 0.08, -0.04, -0.66, 0.2, 0.04, iron);
+    return { parts: [P('body', body), P('trim', merge(band, mast, cage, arm, tip))] }; },
   'game-lighthouse-2': () => { rs = 97; const red = '#b8322a', white = '#f2eee6', iron = '#2a2a2e', bands = [];   /* a harbour lighthouse on its rock: banded tower (base at y = 0, 9.6 tall), an iron gallery, the glass lantern (part 'lamp', lit by the game), a red cap */
     const rock = merge(...[[0, 0, 0, 2.6], [1.6, -0.2, 1.0, 1.5], [-1.5, -0.3, 0.8, 1.6], [0.4, -0.3, -1.7, 1.5]].map(([x, y, z, r]) => move(scale(ico(r, 1, '#6e6a64', 0.18), 1, 0.45, 1), x, y, z)));
     for (let k = 0; k < 6; k++) { const y0 = 0.9 + k * 1.25, r0 = 1.35 - k * 0.09, r1 = 1.35 - (k + 1) * 0.09; bands.push(tex(cyl(r0, r1, 1.25, 20, k % 2 ? red : white, { y0, open: true }), 'game-tex-plaster', 1.2, k % 2 ? red : white)); }

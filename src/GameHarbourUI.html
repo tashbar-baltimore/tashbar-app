@@ -451,6 +451,7 @@
         (Z.mktMore || []).forEach(function (st, k) { var md2 = k ? Z.mdl.flour : Z.mdl.fish; if (!md2) return; st.children.forEach(function (c) { if (c.geometry && c.geometry.type === 'SphereGeometry') c.visible = false; }); var g2 = shad(md2.clone()); g2.position.set(0, 0.89, 0); g2.scale.setScalar(k ? 1.2 : 1); st.add(g2); });
         if (Z.mkt && Z.mkt.visible && Z.mktKind) goods(Z.mktKind);
       });
+      S.model('game-buoy-2').then(function (m) { if (!m || !Z) return; Z.buoyM = m; buoyDress(); }).catch(function () {});   /* review 13 (TASTE 22): the library's painted buoy, not drawn shapes */
       S.model('game-lighthouse-2').then(function (m) { if (!m || !Z || !Z.townAt) return;   /* the Storm Crossing's lighthouse on the headland by the shul: its lamp burns in the storm, and stays lit once he has won it */
         m.scale.setScalar(1.25); m.position.set(11, Z.townAt.y - 0.4, Z.townAt.z + 10); m.traverse(function (e) { if (!e.isMesh) return; e.castShadow = true; e.receiveShadow = true; if (/lamp/.test(e.name) || (e.parent && /lamp/.test(e.parent.name))) { e.material = new T.MeshStandardMaterial({ color: 0xfff1c4, emissive: 0xffc860, emissiveIntensity: 0, roughness: 0.3 }); Z.lampM = e.material; } });
         Z.S.scene.add(m); Z.lightH = m;
@@ -579,9 +580,12 @@
           var ball = new T.Mesh(new T.SphereGeometry(0.1, 12, 8), m); ball.position.y = 1.08; b.add(ball);
           var arm = new T.Mesh(new T.BoxGeometry(0.62, 0.04, 0.05), dk); arm.position.set(-0.36, 0.14, 0); b.add(arm);
           b.traverse(function (e) { if (e.isMesh) e.castShadow = true; }); return b; };
-        Z.buoyB = mk(0xc8352a); Z.buoyGold = mk(0xffc72c); Z.buoyGold.visible = false; Z.S.scene.add(g, Z.buoyB, Z.buoyGold); }
+        Z.buoyB = mk(0xc8352a); Z.buoyGold = mk(0xffc72c); Z.buoyGold.visible = false; Z.S.scene.add(g, Z.buoyB, Z.buoyGold); buoyDress(); }
       Z.buoyG.visible = Z.buoyB.visible = on2; Z.buoyGold.visible = false; Z.buoyB.userData.k = 0; if (!on2) return;
       Z.buoyAt = { L: L, z0: -L * LOCK, y: lockY(L) - DEPTH + 0.05 }; Z.buoyG.position.set(-(WIDE / 2 - 0.32), lockY(L) - DEPTH + 0.1, -L * LOCK); }
+    function buoyDress() { if (!Z || !Z.buoyM || !Z.buoyB || Z.buoyDressed) return; Z.buoyDressed = true;
+      [[Z.buoyB, 0xc8352a], [Z.buoyGold, 0xffc72c]].forEach(function (p) { var g = p[0]; g.children.forEach(function (c) { c.visible = false; }); var o = Z.buoyM.clone();
+        o.traverse(function (e) { if (!e.isMesh) return; e.castShadow = true; if (/body/.test(e.name) || (e.parent && /body/.test(e.parent.name))) { e.material = e.material.clone(); e.material.color.setHex(p[1]); } }); g.add(o); }); }
     function market(it) {   /* a dollars-and-cents question: the boat stops beside a fruit stall on the quay and he pays it */
       if (!Z || !Z.mkt) return; var mk = !!(it && it.op === 'm'); Z.mkt.visible = mk; (Z.mktMore || []).forEach(function (st) { st.visible = mk; }); if (!mk) return;
       var L = Math.min(Z.water.length - 2, Z.lock + (Z.busy ? 1 : 0)); Z.mktA = (it.d || [])[0] || 0; var ph = Z.S && Z.S.camera && Z.S.camera.aspect < 1; Z.mkt.position.set(-(WIDE / 2 + (ph ? 1.4 : 2.4)), lockY(L) + 0.85, -L * LOCK - (ph ? 5 : -3));   /* on a phone the stall stands nearer the water and ahead of the bow, inside the narrow view */ Z.mkt.rotation.y = Math.PI / 2; (Z.mktMore || []).forEach(function (st, k) { st.position.set(Z.mkt.position.x - 0.6 - k * 0.4, Z.mkt.position.y, Z.mkt.position.z + (k ? -2.9 : 2.9));   /* one nearer the camera, one up the quay */ st.rotation.y = Math.PI / 2; }); tray(Z.mktA, ((it.d || [])[1] || 0) % 100); goods(stallOf()); }
