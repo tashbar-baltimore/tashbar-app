@@ -40,6 +40,7 @@ function scene(name,world,o){ const w=W(world); o=o||{};
  return `<div class="shk-bg shk-w-${w}" aria-hidden="true"><div class="shk-paint"></div>${place}${clouds}${light}${drift}<div class="shk-veil${o.veil===false?' shk-noveil':''}"></div></div>`; }
 function css(){ if(document.getElementById('shk-css')) return; const s=document.createElement('style'); s.id='shk-css'; s.textContent=`
 .shk-page,.shk-pop,.shk-fly{position:fixed;inset:0;box-sizing:border-box;font-family:inherit;color:#1E1B4B}
+.shk-focus-edge{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);pointer-events:none}
 .shk-page{z-index:2147481000;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
 .shk-pop{z-index:2147481500;display:grid;place-items:center;padding:16px}
 .shk-fly{z-index:2147481900;overflow:hidden;cursor:pointer}
@@ -358,7 +359,22 @@ function call(fn,...a){ if(typeof run!=='function'||typeof SRV==='undefined'||!S
 const stack=[];
 /* body.shk-on while a shell page or the new home is showing: the old floating doors and hints step aside (set only when a page opens or closes, never on a timer) */
 function mark(){ const v=stack.length>0||!!document.getElementById('sh-home'), b=document.body.classList; if(b.contains('shk-on')!==v) b.toggle('shk-on',v); }
-function mount(el,o){ const old=document.getElementById(el.id); if(old) old.remove(); document.body.appendChild(el); stack.push({id:el.id,o:o}); mark(); return el; }
+/* Only the active shell is keyboard-reachable. Remember the actual opener, not a guessed route. */
+function shellTop(){return stack.length?document.getElementById(stack[stack.length-1].id):null}
+function ring(el){return Array.from(el.querySelectorAll('a[href],button,input,select,textarea,summary,iframe,[tabindex],[contenteditable=true]')).filter(x=>!x.matches(':disabled,[aria-disabled=true],.shk-focus-edge')&&x.tabIndex>=0&&x.getClientRects().length&&getComputedStyle(x).visibility!=='hidden'&&!x.closest('[hidden],[inert]'));}
+function shellDialog(el){return el.matches('[role=dialog]')?el:(el.querySelector('[role=dialog]')||el);}
+function shellFocus(el){const d=shellDialog(el); d.tabIndex=-1; d.focus({preventScroll:true});}
+function shellEdges(el){
+ const d=shellDialog(el);
+ [true,false].forEach(first=>{const x=document.createElement('span'); x.className='shk-focus-edge'; x.tabIndex=0;
+  x.addEventListener('focus',()=>{ if(shellTop()!==el) return; const q=ring(el), next=first?q[q.length-1]:q[0]; if(next) next.focus(); else shellFocus(el); });
+  if(first) d.prepend(x); else d.append(x);
+ });
+}
+function shellRestore(opener,top){if(opener&&opener.isConnected&&opener!==document.body&&opener.getClientRects().length&&(!top||top.contains(opener))) opener.focus({preventScroll:true}); else if(top) shellFocus(top);}
+function mount(el,o){ const old=document.getElementById(el.id), i=stack.findIndex(s=>s.id===el.id);
+ const opener=i>=0?stack.splice(i,1)[0].opener:document.activeElement;
+ if(old) old.remove(); document.body.appendChild(el); stack.push({id:el.id,o:o,opener}); mark(); shellEdges(el); shellFocus(el); return el; }
 function page(o){ o=o||{}; const K=window.TLK, w=W(o.world), el=document.createElement('div'); el.id='shk-'+o.id; el.className='shk-page shk-w-'+w+(o.cls?' '+o.cls:'');
  el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); el.setAttribute('aria-label',o.title||'');
  const top=`<div class="shk-top">${o.back&&K?K.back('data-shk="back"','',young()):''}${K?K.home('data-shk="home"','',young()):''}<div class="shk-plaque">${o.icon?ic(o.icon):''}<h1>${esc(o.title||'')}</h1></div>${chips(o.right!=null?o.right:(o.cash===false?'':undefined))}</div>`;
@@ -369,7 +385,7 @@ function pop(o){ o=o||{}; const K=window.TLK, w=W(o.world), el=document.createEl
  return mount(el,o); }
 function body(id,html){ const el=document.getElementById('shk-'+id); const b=el&&el.querySelector('.shk-body'); if(b) b.innerHTML=html; return b; }
 function close(id,how){ const i=id?stack.map(s=>s.id).lastIndexOf('shk-'+id):stack.length-1; if(i<0) return; const s=stack.splice(i,1)[0], el=document.getElementById(s.id);
- const fin=()=>{ if(el) el.remove(); mark(); try{ s.o.onClose&&s.o.onClose(how||''); }catch(e){ console.error('SHK close',e); } };
+ const wasTop=!stack[i]; const fin=()=>{ if(el) el.remove(); mark(); const previous=shellTop(); try{ s.o.onClose&&s.o.onClose(how||''); }catch(e){ console.error('SHK close',e); } if(wasTop&&previous===shellTop()) shellRestore(s.opener,previous); };
  if(how==='home'&&el&&el.classList.contains('shk-page')) fly('k',fin); else fin(); }
 /* A HOST PAGE (one-door cleanup, 2026-12-03): a full shell page (the house and Back on the left, the plaque, the clock and his money) whose body is
    handed to an activity that keeps its own engine (Kodesh Quest, Block Builders, the Chumash & Timeline Lab). The activity draws only inside
@@ -379,7 +395,7 @@ function host(o){ o=o||{}; const P={id:o.id,world:o.world,scene:o.scene,title:o.
  let backFn=null; P.onBack=()=>{ if(backFn) backFn(); else close(o.id,'back'); };
  const el=page(P), b=el.querySelector('.shk-body'), h1=el.querySelector('.shk-plaque h1');
  return {el,body:b,title(t,sm){ if(h1) h1.innerHTML=esc(t||'')+(sm?`<small>${esc(sm)}</small>`:''); el.setAttribute('aria-label',t||''); },back(fn){ backFn=typeof fn==='function'?fn:null; },close(how){ close(o.id,how||''); }}; }
-function closeAll(){ while(stack.length){ const s=stack.pop(), el=document.getElementById(s.id); if(el) el.remove(); try{ s.o.onClose&&s.o.onClose('all'); }catch(e){} } mark(); }
+function closeAll(){ const opener=stack.length?stack[0].opener:null; while(stack.length){ const s=stack.pop(), el=document.getElementById(s.id); if(el) el.remove(); try{ s.o.onClose&&s.o.onClose('all'); }catch(e){} } mark(); if(!shellTop()) shellRestore(opener,null); }
 /* an icon: the picture when it is in the library; a picture still on order shows the place's emoji (fb) instead of its name */
 const ic=(n,fb)=>has(n)?img(n,'shk-ic'):`<span class="shk-ic" aria-hidden="true">${esc(/^yc[bw]-/.test(String(n))?(fb||'⭐'):n)}</span>`;
 /* THE FLIGHT: open the place at once (under the flight), then about 2 s of camera push through the world's layers and a cloud; tap skips.
@@ -435,6 +451,16 @@ document.addEventListener('click',e=>{ const t=e.target; if(!t||!t.closest) retu
  const a=t.closest('[data-shk]'); if(!a) return; const box=a.closest('.shk-page,.shk-pop'); if(!box) return; const id=box.id.replace(/^shk-/,''), k=a.getAttribute('data-shk');
  const s=stack.find(x=>x.id===box.id); if(k==='back'&&s&&s.o.onBack){ s.o.onBack(); return; }
  if(k==='home'||k==='x'||k==='back') close(id,k); });
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Tab'||e.defaultPrevented) return; const top=shellTop(); if(!top) return;
+ const a=document.activeElement;
+ /* A different activity may open its own modal above the shell. Do not trap its input. */
+ const dialog=a&&a.closest('[role=dialog],[aria-modal=true],.overlay');
+ if(dialog&&!top.contains(dialog)&&!dialog.closest('.shk-pop,.shk-page')) return;
+ const items=ring(top); if(!items.length){ e.preventDefault(); shellFocus(top); return; }
+ const i=items.indexOf(a), target=e.shiftKey?(i<=0?items[items.length-1]:null):(i<0||i===items.length-1?items[0]:null);
+ if(target){ e.preventDefault(); target.focus(); }
+});
 document.addEventListener('keydown',e=>{ if(e.key!=='Escape'||!stack.length) return; const top=document.getElementById(stack[stack.length-1].id); if(top&&top.classList.contains('shk-pop')) close(stack[stack.length-1].id.replace(/^shk-/,''),'x'); });
 /* WHERE A FINISHED LESSON LANDS (the seam's way out: the done screen's data-act="tohub", and Leave; docs/SHELL-AND-LESSONS.md).
    Back on the Great Terrace (never the old map home) with a short flight; the home shows what he just finished until he opens a place.
