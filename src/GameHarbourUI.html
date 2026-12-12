@@ -630,7 +630,8 @@
           if (Z.pineG) Z.pineG.visible = !Z.iceOn; if (Z.pineSnowG) Z.pineSnowG.visible = !!Z.iceOn;
           var S5 = Z.S; if (S5 && S5.scene && S5.scene.fog) { if (Z.fogC0 == null) Z.fogC0 = S5.scene.fog.color.getHex(); S5.scene.fog.color.setHex(Z.iceOn ? 0xd6e2ea : Z.fogC0); }   /* cold haze */
           Z.coldK = Z.iceOn ? 1 : 0;
-          cold(Z.iceOn); Z.stormOn = o.mode === 'boss'; storm(Z.stormOn); if (!Z.reduce) Z.lookStart = true; Z.need = o.need || 20; Z.lock = 0; Z.want = 0; Z.level = 0; Z.openT = null; } },
+          cold(Z.iceOn); Z.stormOn = o.mode === 'boss'; try { var vw = window.TLGAME.state().view, chW = o.ch || (o.level && o.level.ch); if (vw && vw.boss && vw.boss[chW]) Z.lampWon = true; } catch (e) {}   /* review 13: a chapter test he has won keeps its lighthouse lamp lit on every later visit */
+          storm(Z.stormOn); if (!Z.reduce) Z.lookStart = true; Z.need = o.need || 20; Z.lock = 0; Z.want = 0; Z.level = 0; Z.openT = null; } },
       item: function (it) { if (on === 'sketch') return sketch.item(it); if (Z) { var full = rainLock(it); Z.base = full ? 1 : 0; Z.want = Z.base; if (full && !Z.busy) Z.level = 1; market(it); buoy(it); } },
       cents: function (o) { if (on === 'sketch' || !Z || !Z.mkt || !Z.mkt.visible) return; tray(Z.mktA || 0, (o && o.cents) || 0); },
       line: function (o) { var a = Z && Z.api, now = Date.now(); if (a && a.sound && !(Z.slosh > now - 500)) { Z.slosh = now; a.sound('game-sfx-water', { vol: 0.35, rate: 0.9 + 0.3 * ((o && o.n) ? o.k / o.n : 0.5) }); }   /* a quiet slosh as he fills, higher as the water rises, at most twice a second */
