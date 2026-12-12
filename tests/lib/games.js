@@ -208,6 +208,14 @@ function server() {
     if (sr.length !== 12 || sr.filter(r => r[2] === 'TEST.ODD.L01.01').length !== 6 || sr.filter(r => r[2] === 'TEST.LEVEL.L01.01').length !== 6) f('skillOf decides the evidence skill, and nothing from it falls back to the level\'s skill (got ' + JSON.stringify(sr.map(r => r[2])) + ')'); }
   vm.runInContext('delete GC_GAMES.sotest;', rt.ctx);
 
+  /* 9c. a goal per level: target(grade, levelId) lets a level played by moving tiles or a line have a longer goal than a typed one */
+  vm.runInContext('GC_GAMES.lttest = { name: "Level goal test", levels: [1, 2].map(function (k) { return { id: "Q" + k, ch: "c1", skill: "TEST.LEVEL.L01.01", items: function () { var o = []; for (var i = 1; i <= 20; i++) o.push([i]); return o; } }; }), chapters: [{ id: "c1", name: "C" }], answer: function (lv, d) { return d[0]; }, target: function (g, lv) { return lv === "Q2" ? 7000 : 3000; }, masters: {} };', rt.ctx);
+  { const lt = lv => { const a = []; for (let i = 1; i <= 12; i++) a.push({ lv, d: [i], g: String(i), ms: 5000 }); const s0 = res('gcStart', A.token, SID, 'lttest'); tick(600000); return res('gcSave', A.token, SID, 'lttest', { id: s0 && s0.id, mode: 'play', lv, answers: a }); };
+    const q1 = lt('Q1'), q2 = lt('Q2'), mv = res('gcMine', A.token, SID, 'lttest'), tq = mv && mv.levels ? mv.levels.map(l => l.target) : [];
+    if (!q1 || q1.qualified || !q2 || !q2.qualified || (q2.note || {}).target !== 7000) f('a level goal from target(grade, levelId): 5 s answers are too slow for a 3 s level and strong on a 7 s level (got ' + JSON.stringify([q1 && q1.qualified, q2 && q2.qualified, q2 && q2.note]) + ')');
+    if (tq.join(',') !== '3000,7000' || !mv || mv.target !== 3000) f('the game view gives each level its goal and keeps the game goal for chapter tests (got ' + JSON.stringify([tq, mv && mv.target]) + ')'); }
+  vm.runInContext('delete GC_GAMES.lttest;', rt.ctx);
+
   /* 10. every How to do it box and every picture of why says only true things, and the steps end on the answer */
   tipsTrue().forEach(f);
 

@@ -21,7 +21,7 @@ GC_GAMES.sky = {
     /* ... */
   ],
   answer: function (lv, d) { /* the ONE right answer for item d of level lv, as a string; null if d is not an item of lv */ },
-  target: function (grade) { return grade <= 3 ? 4000 : 3000; },   /* ms per answer for mastery speed */
+  target: function (grade, lvId) { return grade <= 3 ? 4000 : 3000; },   /* ms per answer for mastery speed; lvId (optional) lets a level that is played by moving tiles or a line have a longer goal than a typed one. Chapter tests use target(grade) */
   masters: { 'MATH.OPS.L03.03': ['A1','A2','A3','A4','A5','A6','S1','S2'] },   /* skill -> levels that master it (GAME skills only) */
   practices: []   /* optional: BOTH skills the game practises but never masters, e.g. ['SCI.SKY.L03.02'] (a BOTH game has masters: {}) */
 };
@@ -34,7 +34,7 @@ Every skill id your game lists as a key of `masters` joins the boy's day by itse
 **BOTH games: `practices` (docs/GAME-PLAN.md section 8 item 2: "For BOTH and LESSON skills, the lesson check decides").** A game whose skills are BOTH skills (science, for example) keeps `masters: {}` and lists those skill ids in `practices` (each one must be the `skill` of one of its levels, and never also a `masters` key; the game checks, `tests/lib/gamecheck.js`, check this). The game never marks one of them mastered: its levels give evidence only, and the lesson's own check decides. They join the boy's day as the practice part (`src/DailyPlan.js` `tdlPracticeFor_`), on any line (Reading, Writing, Math, Science or Social Studies): while he is still on that skill his line stays the lesson, so he learns it first. Once the server has paid him "Mastered <id>" for a skill your game practises, his next line in that subject IS your game, the same `game` item as above, and one full round covers it. A full round played on or after that pass day means the practice is no longer due, so the line goes back to his next lesson (about half lesson, half game, as BOTH means). The review leaves these skills to the game too (`register.skills`, below; `ycReviewDue_`). A line a `masters` game already holds stays that game. A skill in neither `masters` nor `practices` gets nothing new.
 
 ## Server calls (the core)
-- `gcMine(token, sid, game)` -> `{ ok, game, name, grade, target, levels:[{id, name, ch, op, skill, items, state:'new'|'working'|'placed'|'mastered', best, days}], chapters, boss, cur, placed, today:{cents, cap, rounds, ms}, rates, masteredSkills }`
+- `gcMine(token, sid, game)` -> `{ ok, game, name, grade, target, levels:[{id, name, ch, op, skill, items, state:'new'|'working'|'placed'|'mastered', best, days, target}], chapters, boss, cur, placed, today:{cents, cap, rounds, ms}, rates, masteredSkills }`
 - `gcSave(token, sid, game, round)` with `round = { id, mode:'place'|'play'|'boss', lv (a level id; a chapter id for boss), push, answers:[{lv, d, g, ms, h}] }` (at most 40 answers; h = he opened How to do it) -> `{ ok, paid:[{why, cents}], cents, bad, today, best, newBest, qualified, mastered:[levels], placedNow:[levels], bossWon, masteredSkills:[ids], levels, cur, boss, balance }`
 - Independent Study: `gcBucketLine_(sid, game, day)` gives his game line (`{t:'game', skill:'GAME.<id>', done}`); a list line `{t:'game', k:'<id>'}` puts a game in a bucket; the standard list has The Sky Bridges.
 
