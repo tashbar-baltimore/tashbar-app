@@ -265,6 +265,19 @@ const MODELS = {
     const strut = rot(tex(box(-0.07, -0.07, 0, 0.07, 0.07, 2.4, '#7a5532'), 'game-tex-planks', 0.4, '#7a5532'), -0.75, 2.6, 0.1);
     const pulley = merge(move(xf(cyl(0.13, 0.13, 0.08, 14, iron), v => [v[1] - 0.04, v[0], v[2]]), 0, 4.25, 3.6), box(-0.06, 4.25, 3.52, 0.06, 4.33, 3.68, iron), box(-0.25, 4.0, -0.25, 0.25, 4.12, 0.25, iron));
     return { parts: [P('crane', merge(foot, mast, ...rungs, jib, strut, pulley))] }; },
+  'game-lighthouse-2': () => { rs = 97; const red = '#b8322a', white = '#f2eee6', iron = '#2a2a2e', bands = [];   /* a harbour lighthouse on its rock: banded tower (base at y = 0, 9.6 tall), an iron gallery, the glass lantern (part 'lamp', lit by the game), a red cap */
+    const rock = merge(...[[0, 0, 0, 2.6], [1.6, -0.2, 1.0, 1.5], [-1.5, -0.3, 0.8, 1.6], [0.4, -0.3, -1.7, 1.5]].map(([x, y, z, r]) => move(scale(ico(r, 1, '#6e6a64', 0.18), 1, 0.45, 1), x, y, z)));
+    for (let k = 0; k < 6; k++) { const y0 = 0.9 + k * 1.25, r0 = 1.35 - k * 0.09, r1 = 1.35 - (k + 1) * 0.09; bands.push(tex(cyl(r0, r1, 1.25, 20, k % 2 ? red : white, { y0, open: true }), 'game-tex-plaster', 1.2, k % 2 ? red : white)); }
+    const plinth = tex(cyl(1.6, 1.5, 0.9, 20, '#a49e94'), 'game-tex-granite', 1);
+    const door = box(-0.32, 0.9, 1.22, 0.32, 2.2, 1.36, '#4a3424');
+    const wins = [3.4, 5.9].map(y => box(-0.16, y, 1.08, 0.16, y + 0.5, 1.22, '#2c3e50'));
+    const deck = cyl(1.25, 1.25, 0.16, 20, iron, { y0: 8.4 }), rails = [];
+    for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; rails.push(box(Math.cos(a) * 1.15 - 0.03, 8.56, Math.sin(a) * 1.15 - 0.03, Math.cos(a) * 1.15 + 0.03, 9.1, Math.sin(a) * 1.15 + 0.03, iron)); }
+    const railTop = cyl(1.18, 1.18, 0.05, 20, iron, { y0: 9.1, open: true });
+    const lamp = cyl(0.68, 0.68, 1.0, 12, '#ffe7a0', { y0: 8.56 });
+    const frame = merge(...Array.from({ length: 6 }, (_, i) => { const a = i / 6 * Math.PI * 2; return box(Math.cos(a) * 0.7 - 0.035, 8.56, Math.sin(a) * 0.7 - 0.035, Math.cos(a) * 0.7 + 0.035, 9.56, Math.sin(a) * 0.7 + 0.035, iron); }));
+    const cap = merge(cyl(0.82, 0.82, 0.12, 16, red, { y0: 9.56 }), cyl(0.82, 0, 0.7, 16, red, { y0: 9.68 }), move(ico(0.12, 1, iron), 0, 10.45, 0));
+    return { parts: [P('tower', merge(rock, plinth, ...bands, door, ...wins, deck, ...rails, railTop, frame, cap)), P('lamp', lamp)] }; },
   'game-bollard-2': () => ({ parts: [P('bollard', merge(cyl(0.26, 0.26, 0.06, 14, C.funnel), cyl(0.2, 0.14, 0.24, 14, C.funnel, { y0: 0.06, open: true }), cyl(0.14, 0.16, 0.12, 14, C.funnel, { y0: 0.3, open: true }), cyl(0.16, 0.26, 0.07, 14, C.funnel, { y0: 0.42, open: true }), cyl(0.26, 0.2, 0.1, 14, C.funnel, { y0: 0.49 })))] }),
   /* the boy (him, the player): 1.4 m, a kippah, a white long-sleeved shirt, tzitzis strings, dark trousers. Parts: head, armL, armR, legL, legR */
   'game-boy': () => person({ h: 1.0, shirt: C.shirt, pants: C.pants, kippah: true }),

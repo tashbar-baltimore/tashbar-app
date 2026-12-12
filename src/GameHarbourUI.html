@@ -421,6 +421,13 @@
         (Z.mktMore || []).forEach(function (st, k) { var md2 = k ? Z.mdl.flour : Z.mdl.fish; if (!md2) return; st.children.forEach(function (c) { if (c.geometry && c.geometry.type === 'SphereGeometry') c.visible = false; }); var g2 = shad(md2.clone()); g2.position.set(0, 0.89, 0); g2.scale.setScalar(k ? 1.2 : 1); st.add(g2); });
         if (Z.mkt && Z.mkt.visible && Z.mktKind) goods(Z.mktKind);
       });
+      S.model('game-lighthouse-2').then(function (m) { if (!m || !Z || !Z.townAt) return;   /* the Storm Crossing's lighthouse on the headland by the shul: its lamp burns in the storm, and stays lit once he has won it */
+        m.scale.setScalar(1.25); m.position.set(11, Z.townAt.y - 0.4, Z.townAt.z + 10); m.traverse(function (e) { if (!e.isMesh) return; e.castShadow = true; e.receiveShadow = true; if (/lamp/.test(e.name) || (e.parent && /lamp/.test(e.parent.name))) { e.material = new T.MeshStandardMaterial({ color: 0xfff1c4, emissive: 0xffc860, emissiveIntensity: 0, roughness: 0.3 }); Z.lampM = e.material; } });
+        Z.S.scene.add(m); Z.lightH = m;
+        var bm = new T.Mesh(new T.ConeGeometry(2.2, 40, 16, 1, true), new T.MeshBasicMaterial({ color: 0xfff0b8, transparent: true, opacity: 0.16, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, fog: false }));
+        bm.geometry.translate(0, -20, 0); bm.rotation.z = Math.PI / 2; var piv = new T.Group(); piv.position.set(0, 9.06, 0); piv.add(bm); m.add(piv); Z.beam = piv; piv.visible = false;
+        var gc = document.createElement('canvas'); gc.width = gc.height = 64; var gx = gc.getContext('2d'), gg = gx.createRadialGradient(32, 32, 0, 32, 32, 32); gg.addColorStop(0, 'rgba(255,236,170,1)'); gg.addColorStop(0.3, 'rgba(255,214,120,.55)'); gg.addColorStop(1, 'rgba(255,200,100,0)'); gx.fillStyle = gg; gx.fillRect(0, 0, 64, 64);
+        var glw = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(gc), blending: T.AdditiveBlending, depthWrite: false, transparent: true, fog: false })); glw.scale.set(7, 7, 1); glw.position.set(0, 9.06, 0); m.add(glw); Z.glow = glw; lamp(); }).catch(function () {});
       S.model('game-house-2').then(function (m) { if (!m || !Z || !Z.quayHouses) return; var HUE = [0xffffff, 0xf4c2ac, 0xc6d8e8, 0xe6ded4, 0xd4e2c4];   /* review 10: every house was the same yellow; soft plaster colours down the hill */
         Z.quayHouses.forEach(function (q, k) { var o = m.clone(), hu = HUE[(k + 1) % HUE.length]; if (hu !== 0xffffff) o.traverse(function (e) { if (e.isMesh && e.material) { e.material = e.material.clone(); e.material.color.multiply(new (Z.S.THREE.Color)(hu)); } }); o.scale.setScalar(1.05 + (k % 2) * 0.1); o.position.set(q.x, q.y, q.z); o.rotation.y = -q.sd * Math.PI / 2;   /* each quay house faces the lock */
           var tint = [0xffffff, 0xffe6c8, 0xdbe7f4, 0xf2dcae, 0xe8f0dc][k % 5]; o.scale.multiplyScalar(1 + ((k * 7) % 3) * 0.08);   /* evenly: a stretch in height only pulled the windows and roof tiles */ if (tint !== 0xffffff) o.traverse(function (e) { if (e.isMesh && e.material) { e.material = e.material.clone(); e.material.color.multiply(new Z.S.THREE.Color(tint)); } });   /* no two neighbours alike: a warm, a blue, an ochre house, some a storey taller */
@@ -431,7 +438,7 @@
         for (var sp = 0; sp < 6; sp++) { var step = S.mesh(new T.BoxGeometry(5, 0.5, 0.6), 'granite', 1.2, 0.2); step.position.set(0, A.y + 0.25 + sp * 0.5, A.z + 6.3 - sp * 0.6); sc.add(step); }   /* a wide stone stair up to the town */
         [-1, 1].forEach(function (sd) { for (var h = 0; h < 3; h++) put(ms[1].clone(), sd * (9 + h * 5.5), A.z + (h % 2 ? -1.5 : 0.5), 1.1 + (h % 2) * 0.15, (h + (sd > 0 ? 1 : 0)) % 2 ? 0 : Math.PI / 2); });
         town.visible = false; }).catch(function () {});
-      if (S.skyDome && T.TextureLoader) new T.TextureLoader().load('/pics/game-sky-gold-1.webp', function (tx) { if (!Z || !Z.S || !S.skyDome) return; tx.colorSpace = T.SRGBColorSpace; tx.wrapS = T.MirroredRepeatWrapping; tx.wrapT = T.ClampToEdgeWrapping; tx.repeat.set(4, 1.6); tx.offset.set(0, -0.5); Z.skyGold = tx; if (!Z.iceOn) { S.skyDome.material.map = tx; S.skyDome.material.needsUpdate = true; } });   /* the library's painted gold sky (review 11): mirrored round the dome, its gold edge on the horizon */
+      if (S.skyDome && T.TextureLoader) new T.TextureLoader().load('/pics/game-sky-gold-1.webp', function (tx) { if (!Z || !Z.S || !S.skyDome) return; tx.colorSpace = T.SRGBColorSpace; tx.wrapS = T.MirroredRepeatWrapping; tx.wrapT = T.ClampToEdgeWrapping; tx.repeat.set(4, 1.6); tx.offset.set(0, -0.5); Z.skyGold = tx; if (!Z.iceOn && !Z.stormOn) { S.skyDome.material.map = tx; S.skyDome.material.needsUpdate = true; } });   /* the library's painted gold sky (review 11): mirrored round the dome, its gold edge on the horizon */
       Z.sunD = new T.Mesh(new T.CircleGeometry(14, 40), new T.MeshBasicMaterial({ color: 0xffe0a0, fog: false, transparent: true, opacity: 0.95 })); Z.sunD.renderOrder = -5; sc.add(Z.sunD);   /* the Erev Shabbos sun behind the shul, lower with every lock */
       Z.sunH = new T.Mesh(new T.CircleGeometry(34, 40), new T.MeshBasicMaterial({ color: 0xffa040, fog: false, transparent: true, opacity: 0.4, depthWrite: false })); Z.sunH.renderOrder = -6; sc.add(Z.sunH);
       bake(S, [sea].concat(Z.water, Z.bols || [], [].concat.apply([], Z.foam)));   /* the still stone, paving and gardens drawn in a few batches, not hundreds (frames a second on a Chromebook) */
@@ -463,12 +470,17 @@
           Z.sprayM.opacity = Math.max(0, 1 - sa / 1.1); Z.foamR.position.set(0, Z.boatY + 0.07, bz + 0.6); Z.foamR.scale.setScalar(1 + sa * 2.6); Z.foamM.opacity = 0.65 * Math.max(0, 1 - sa / 1.1); }
         var gb = Z.gates[Z.lock - 1]; if (gb) { var gShut = Math.abs(Z.boatZ - tz) < 0.5; gb.children.forEach(function (hg) { var gTo = gShut ? 0 : hg.userData.sd * 1.5; hg.rotation.y += (gTo - hg.rotation.y) * Math.min(1, dt * (Z.reduce ? 60 : gShut ? 2 : 10)); }); }   /* review 12: the gate he is passing stays fully open (on a slow frame rate it froze half open across the boat), and shuts once he has settled   /* once the boat is in, the gates behind it swing shut: a lock is only ever full with its gates closed */
         Z.boatZ += (tz - Z.boatZ) * Math.min(1, dt * (Z.reduce ? 60 : 1.4)); Z.boatY += (ty - Z.boatY) * k;
-        Z.boatX = (Z.boatX || 0) + ((Z.buoyOn && Math.abs(Z.boatZ - tz) < 1 ? 0.95 : 0) - (Z.boatX || 0)) * Math.min(1, dt * (Z.reduce ? 60 : Z.buoyOn ? 2 : 8)); Z.boat.position.set(Z.boatX, Z.boatY + (Z.reduce ? 0 : Math.sin(t * 1.6) * 0.03), Z.boatZ); Z.boat.rotation.z = Z.reduce ? 0 : Math.sin(t * 1.1) * 0.015;
+        Z.boatX = (Z.boatX || 0) + ((Z.buoyOn && Math.abs(Z.boatZ - tz) < 1 ? 0.95 : 0) - (Z.boatX || 0)) * Math.min(1, dt * (Z.reduce ? 60 : Z.buoyOn ? 2 : 8)); Z.boat.position.set(Z.boatX, Z.boatY + (Z.reduce ? 0 : Math.sin(t * 1.6) * 0.03), Z.boatZ); Z.boat.rotation.z = Z.reduce ? 0 : Math.sin(t * 1.1) * (Z.stormOn ? 0.05 : 0.015);
         Z.gauge.position.set(-WIDE / 2 + 0.12, lockY(Z.lock) - DEPTH, -Z.lock * LOCK - 1.6); Z.mark.position.y = Z.level * DEPTH;
         if (Z.sunL === undefined) { Z.sunL = null; S.scene.children.forEach(function (o) { if (o.isDirectionalLight && !Z.sunL) Z.sunL = o; }); if (Z.sunL) { Z.sun0 = Z.sunL.color.clone(); Z.sunI = Z.sunL.intensity; Z.warm = new T.Color(0xffa868); } }
         if (Z.sunD && Z.townAt) { var sd2 = Math.min(1, Z.lock / Math.max(1, (Z.need || 20) - 1)), sy2 = Z.townAt.y + 70 - 55 * sd2; Z.sunD.position.set(38, sy2, Z.townAt.z - 330); Z.sunH.position.set(38, sy2, Z.townAt.z - 331); Z.sunD.lookAt(S.camera.position); Z.sunH.lookAt(S.camera.position); Z.sunD.material.color.setRGB(1, 0.97 - 0.2 * sd2, 0.78 - 0.35 * sd2); }
-        if (Z.sunL) { var day = Math.min(1, Z.lock / Math.max(1, (Z.need || 20) - 1)); Z.sunL.color.copy(Z.sun0).lerp(Z.coldK ? (Z.cool || (Z.cool = new T.Color(0xd4e2ff))) : Z.warm, Z.coldK ? 0.65 : day * 0.7); Z.sunL.intensity = Z.sunI * (1 - 0.25 * day); Z.dayK = day; }   /* Erev Shabbos: each crate delivered, the sun sinks warmer and lower */
-        if (Z.flag && !Z.reduce) Z.flag.rotation.y = Math.sin(t * 3.2) * 0.35;
+        if (Z.sunL) { var day = Math.min(1, Z.lock / Math.max(1, (Z.need || 20) - 1)); Z.sunL.color.copy(Z.sun0).lerp(Z.coldK ? (Z.cool || (Z.cool = new T.Color(0xd4e2ff))) : Z.warm, Z.coldK ? 0.65 : day * 0.7); Z.sunL.intensity = Z.sunI * (1 - 0.25 * day) * (Z.stormOn ? 0.45 : 1); Z.dayK = day; }   /* Erev Shabbos: each crate delivered, the sun sinks warmer and lower */
+        if (Z.flag && !Z.reduce) Z.flag.rotation.y = Math.sin(t * 3.2) * (Z.stormOn ? 0.8 : 0.35);
+        if (Z.rain && Z.rain.visible) { var rp2 = Z.rain.geometry.attributes.position, ra = rp2.array, cp2 = S.camera.position, fall = Z.reduce ? 0 : dt * 26, q2;   /* rain streaks around the camera, slanted by the wind; behind the panels, never over the item */
+          for (q2 = 0; q2 < Z.rainN; q2++) { var o2 = Z.rainO[q2]; o2[1] -= fall; o2[0] -= fall * 0.35; if (o2[1] < -14) { o2[1] += 28; o2[0] += 28 * 0.35 * (Math.random() * 0.4 + 0.8); } if (o2[0] < -24) o2[0] += 48;
+            var x2 = cp2.x + o2[0], y2 = cp2.y + o2[1], z2 = cp2.z + o2[2]; ra[q2 * 6] = x2; ra[q2 * 6 + 1] = y2; ra[q2 * 6 + 2] = z2; ra[q2 * 6 + 3] = x2 + 0.18; ra[q2 * 6 + 4] = y2 + 0.55; ra[q2 * 6 + 5] = z2; }
+          rp2.needsUpdate = true; }
+        if (Z.beam && Z.beam.visible && !Z.reduce) Z.beam.rotation.y = t * 0.9;
         if (Z.cranes && !Z.reduce) Z.cranes.forEach(function (c, q) { c.rotation.z = Math.sin(t * 1.3 + q) * 0.08; });   /* the crate sways on its rope */
         var up = S.camera.aspect < 1;   /* a phone held upright: stand further back and look higher, so the boat shows above the keys */
         var top = lockY(Z.lock) + 1, pb = Z.goT != null && !Z.reduce && t - Z.goT < 1.2 ? Math.sin(Math.PI * Math.max(0, t - Z.goT) / 1.2) : 0;   /* after a right answer the camera lifts and pulls back for a moment: he sees the stair he has climbed */
@@ -480,7 +492,7 @@
         if (Z.lookT != null && Z.townAt) { var gp = Math.max(0, t - Z.lookT) / 1.5; gw = Math.sin(Math.min(1, gp) * Math.PI); gw = gw * gw; }
         var dsh = Math.max(30, Math.abs(Z.boatZ - Z.townAt.z)), fz = Math.max(9, Math.min(Z.fov0, 2 * Math.atan(20 / dsh) * 180 / Math.PI)), fv = Z.fov0 + (fz - Z.fov0) * gw;   /* the glance zooms in, so the shul fills about a quarter of the frame */
         if (Math.abs(S.camera.fov - fv) > 0.01) { S.camera.fov = fv; S.camera.updateProjectionMatrix(); }
-        if (S.scene.fog) { S.scene.fog.near = 90 + 400 * gw; S.scene.fog.far = 420 + 500 * gw; }   /* and the haze lifts while he looks */
+        if (S.scene.fog) { S.scene.fog.near = (Z.stormOn ? 28 : 90) + 400 * gw; S.scene.fog.far = (Z.stormOn ? 190 : 420) + 500 * gw; }   /* and the haze lifts while he looks */
         S.camera.lookAt(lx, ly, lz);   /* the boat and the gauge low and left of centre: clear of the question card above and the keys at the right (a phone: above the keys) */ S.follow(S.camera.position); if (Z.sunL) { var cpz = S.camera.position, dk2 = Z.dayK || 0; Z.sunL.position.set(cpz.x + 30, cpz.y + 16 - 7 * dk2, cpz.z - 34); }   /* review 11: the light comes from the painted sun (ahead, right), low and sinking as he climbs, so shadows fall long toward him */
       });
     }
@@ -490,6 +502,17 @@
       var dimes = Math.floor(cents / 10), pen = cents % 10;
       for (k = 0; k < dimes; k++) { var dc = new T.Mesh(new T.CylinderGeometry(0.1, 0.1, 0.03, 16), M.d); dc.position.set(-0.22 + (k % 4) * 0.19, 0.015, -0.2 + Math.floor(k / 4) * 0.19); g.add(dc); }
       for (k = 0; k < pen; k++) { var pc = new T.Mesh(new T.CylinderGeometry(0.09, 0.09, 0.03, 16), M.p); pc.position.set(0.42 + (k % 3) * 0.16, 0.015, -0.2 + Math.floor(k / 3) * 0.16); g.add(pc); } }
+    function lamp() { var lit = !!(Z && (Z.stormOn || Z.lampWon)); if (Z && Z.lampM) Z.lampM.emissiveIntensity = lit ? 2.4 : 0; if (Z && Z.beam) Z.beam.visible = lit; if (Z && Z.glow) Z.glow.visible = lit; if (Z && Z.sunD) { Z.sunD.visible = !(Z && Z.stormOn); if (Z.sunH) Z.sunH.visible = Z.sunD.visible; } }
+    function storm(on) {   /* review 12: the Storm Crossing (each chapter's test) has its own scene: a dark sky, close grey haze, rain on the wind, rough water, the lighthouse lamp burning */
+      var S7 = Z && Z.S, T = S7 && S7.THREE; if (!T || !S7.scene) return;
+      if (on && !Z.rain) { var N = Z.rainN = 1100, g = new T.BufferGeometry(); Z.rainO = []; for (var i = 0; i < N; i++) Z.rainO.push([Math.random() * 48 - 24, Math.random() * 28 - 14, -Math.random() * 46 + 4]);
+        g.setAttribute('position', new T.Float32BufferAttribute(new Float32Array(N * 6), 3)); Z.rain = new T.LineSegments(g, new T.LineBasicMaterial({ color: 0xeef3f8, transparent: true, opacity: 0.7, depthWrite: false, fog: false })); Z.rain.frustumCulled = false; S7.scene.add(Z.rain); }
+      if (Z.rain) Z.rain.visible = !!on && !Z.reduce;
+      if (S7.renderer) { if (Z.exp0 == null) Z.exp0 = S7.renderer.toneMappingExposure; S7.renderer.toneMappingExposure = on ? Z.exp0 * 0.58 : Z.exp0; }   /* the whole scene goes storm-dark */
+      if (on) { if (!Z.skyStorm) { var c = document.createElement('canvas'); c.width = 8; c.height = 256; var x = c.getContext('2d'), gr = x.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#1f262f'); gr.addColorStop(0.45, '#3c4651'); gr.addColorStop(0.55, '#5d6874'); gr.addColorStop(1, '#4a545e'); x.fillStyle = gr; x.fillRect(0, 0, 8, 256); Z.skyStorm = new T.CanvasTexture(c); Z.skyStorm.colorSpace = T.SRGBColorSpace; }
+        if (S7.skyDome) { S7.skyDome.material.map = Z.skyStorm; S7.skyDome.material.needsUpdate = true; }
+        if (S7.scene.fog) S7.scene.fog.color.setHex(0x56616b); Z.water.forEach(function (w) { w.material.color.set(0x55707a); }); }
+      lamp(); }
     function cold(on) {   /* review 12: the Ice Channel (chapter 3) has its own cold set: snow on the meadows, ice-textured floes, a cool day sky; chapters 1-2 get the warm set back */
       var S6 = Z && Z.S, T = S6 && S6.THREE; if (!T || !S6.scene) return; var L6 = new T.TextureLoader();
       var get = function (k, url, f) { if (Z[k]) return f(Z[k]); L6.load(url, function (tx) { tx.colorSpace = T.SRGBColorSpace; tx.wrapS = tx.wrapT = T.RepeatWrapping; Z[k] = tx; f(tx); }); };
@@ -505,7 +528,7 @@
       if (on) get('snowTx', '/pics/game-tex-snow.webp', function (tx) { if (!Z.iceOn) return; Z.meadowMs.forEach(function (o) { var t2 = tx.clone(); t2.repeat.copy(o.map.repeat); t2.needsUpdate = true; o.m.map = t2; o.m.color.setHex(0xffffff); o.m.needsUpdate = true; }); });
       else Z.meadowMs.forEach(function (o) { if (o.m.map !== o.map) { o.m.map = o.map; o.m.color.setHex(o.c); o.m.needsUpdate = true; } });
       if (Z.iceM) { if (on) get('iceTx', '/pics/game-tex-ice.webp', function (tx) { Z.iceM.map = tx; Z.iceM.needsUpdate = true; }); }
-      if (S6.skyDome) { if (on) get('skyDay', '/pics/game-sky-day-1.webp', function (tx) { if (!Z.iceOn) return; tx.wrapS = T.MirroredRepeatWrapping; tx.wrapT = T.ClampToEdgeWrapping; tx.repeat.set(4, 1.6); tx.offset.set(0, -0.5); S6.skyDome.material.map = tx; S6.skyDome.material.needsUpdate = true; }); else if (Z.skyGold) { S6.skyDome.material.map = Z.skyGold; S6.skyDome.material.needsUpdate = true; } }
+      if (S6.skyDome) { if (on) get('skyDay', '/pics/game-sky-day-1.webp', function (tx) { if (!Z.iceOn || Z.stormOn) return; tx.wrapS = T.MirroredRepeatWrapping; tx.wrapT = T.ClampToEdgeWrapping; tx.repeat.set(4, 1.6); tx.offset.set(0, -0.5); S6.skyDome.material.map = tx; S6.skyDome.material.needsUpdate = true; }); else if (Z.skyGold) { S6.skyDome.material.map = Z.skyGold; S6.skyDome.material.needsUpdate = true; } }
     }
     function buoy(it) {   /* the buoy lock: a floating ruler boom along the left wall at the water (on the coping it sat 2.4 m above the buoy and the parallax misread it; the gauge panel covers the right), 0 by the boat's stern to 1 at the far gate, and a red marker buoy he moves along it */
       if (!Z || !Z.S) return; var on2 = buoyLock(it), T = Z.S.THREE, L = Math.min(Z.water.length - 2, Z.lock + (Z.busy ? 1 : 0)); Z.buoyOn = on2; Z.buoyK = 0; Z.buoyGk = null;
@@ -564,7 +587,7 @@
           if (Z.pineG) Z.pineG.visible = !Z.iceOn; if (Z.pineSnowG) Z.pineSnowG.visible = !!Z.iceOn;
           var S5 = Z.S; if (S5 && S5.scene && S5.scene.fog) { if (Z.fogC0 == null) Z.fogC0 = S5.scene.fog.color.getHex(); S5.scene.fog.color.setHex(Z.iceOn ? 0xd6e2ea : Z.fogC0); }   /* cold haze */
           Z.coldK = Z.iceOn ? 1 : 0;
-          cold(Z.iceOn); if (!Z.reduce) Z.lookStart = true; Z.need = o.need || 20; Z.lock = 0; Z.want = 0; Z.level = 0; Z.openT = null; } },
+          cold(Z.iceOn); Z.stormOn = o.mode === 'boss'; storm(Z.stormOn); if (!Z.reduce) Z.lookStart = true; Z.need = o.need || 20; Z.lock = 0; Z.want = 0; Z.level = 0; Z.openT = null; } },
       item: function (it) { if (on === 'sketch') return sketch.item(it); if (Z) { var full = rainLock(it); Z.base = full ? 1 : 0; Z.want = Z.base; if (full && !Z.busy) Z.level = 1; market(it); buoy(it); } },
       cents: function (o) { if (on === 'sketch' || !Z || !Z.mkt || !Z.mkt.visible) return; tray(Z.mktA || 0, (o && o.cents) || 0); },
       line: function (o) { var a = Z && Z.api, now = Date.now(); if (a && a.sound && !(Z.slosh > now - 500)) { Z.slosh = now; a.sound('game-sfx-water', { vol: 0.35, rate: 0.9 + 0.3 * ((o && o.n) ? o.k / o.n : 0.5) }); }   /* a quiet slosh as he fills, higher as the water rises, at most twice a second */
@@ -573,7 +596,7 @@
         if (r && r.ok && a && a.sound) { var sk3 = r.streak || 0; a.sound('game-sfx-rise', { vol: 0.6, rate: 1 + 0.03 * Math.min(10, sk3) }); setTimeout(function () { if (Z) a.sound('game-sfx-gate', { vol: 0.7 }); }, Z && Z.reduce ? 30 : 600);
           setTimeout(function () { if (!Z) return; if (r.stones && r.stones % 5 === 0) a.sound('game-sfx-horn', { vol: 0.6 }); else if (sk3 >= 3) a.sound('game-sfx-sparkle', { vol: 0.45, rate: 1 + 0.04 * Math.min(10, sk3 - 3) }); }, Z && Z.reduce ? 60 : 900); }   /* the water rises (a little higher in pitch on a streak), the gates swing, then the boat's horn every 5 locks, or a sparkle on a run of 3 or more */
         if (on === 'sketch') return sketch.answer(r, api); next(r); return r && r.ok && !(Z && Z.reduce) ? 900 : undefined; },   /* ask the core (#1391) to hold the next item while the lock fills and the boat glides */
-      roundEnd: function (s) { if (on === 'sketch') return sketch.roundEnd(s); },
+      roundEnd: function (s) { if (on === 'sketch') return sketch.roundEnd(s); if (Z && s && s.bossWon) { Z.lampWon = true; lamp(); } },
       destroy: function () { if (on === 'sketch') sketch.destroy(); if (Z && Z.S) Z.S.destroy(); Z = null; on = null; }
     };
   }
@@ -597,7 +620,7 @@
       if (ch === 'c2') return { lines: ['It is Erev Shabbos. Your boat is at the Crane Docks.', 'Each crane holds a load of digits. Slide it to the right place, and the gates open.', end], say: 'It is Erev Shabbos. Your boat is at the Crane Docks. Each crane holds a load of digits. Slide it to the right place, and the gates open. ' + end };
       if (ch === 'c3') return { lines: ['It is Erev Shabbos. Your boat is in the Ice Channel.', 'The depth line shows how high or low the water is. Step the boat up or down to the right number, and the gates open.', end], say: 'It is Erev Shabbos. Your boat is in the Ice Channel. The depth line shows how high or low the water is. Step the boat up or down to the right number, and the gates open. ' + end };
       return c1; },
-    get pad() { var s = window.TLGAME && window.TLGAME.state && window.TLGAME.state(), l = s && s.round ? lvOf(s.round.lv) : null; return { neg: !(l && (l.op === 'f.' || l.op === 'h' || l.op === 'm' || l.op === '×' || l.op === '÷')), dot: true }; },   /* no minus key on a decimals level */   /* the Storm Crossing (each chapter's test) and the placement check stay typed, like the lesson's check */
+    get pad() { var s = window.TLGAME && window.TLGAME.state && window.TLGAME.state(), l = s && s.round ? lvOf((s.round.item && s.round.item.lv) || s.round.lv) : null;   /* the item's level: in the Storm Crossing round.lv is the chapter */ return { neg: !(l && (l.op === 'f.' || l.op === 'h' || l.op === 'm' || l.op === '×' || l.op === '÷')), dot: true }; },   /* no minus key on a decimals level */   /* the Storm Crossing (each chapter's test) and the placement check stay typed, like the lesson's check */
     /* THE ANSWER IS THE MOVE (design page, "The inputs these moves need"): he fills the lock to the mark (D1, D2), lays out the cents (D3),
        slides the crane's load of digits (K1-K5) and steps the boat on the depth line (I1, I2); the core's inputs (docs/games/CORE-API.md) */
     follow: function (it) { var d = it.d || [], st0 = window.TLGAME.state && window.TLGAME.state(), late = !!(st0 && st0.round && st0.round.stones >= 12);
