@@ -299,6 +299,11 @@
     /* the high shelf: meadow, the cliff edge, the valley far below, and the far range painted all round */
     var SH = (W.TLGARDEN_VAL && W.TLGARDEN_VAL.shelf) || 36;   /* the shelf (review 3): a meadow that ends at a stone cliff just past the pines, with the ordered valley painting far below */
     var shelf = new T.Mesh(new T.CircleGeometry(SH, 96), S.mat('meadow', SH / 4.7, SH / 4.7)); shelf.rotation.x = -Math.PI / 2; sc.add(shelf);
+    /* review 5: the meadow met the painted valley in one hard curve; a ring of leafy bushes along the shelf's edge softens it and gives the meadow depth (one draw call) */
+    (function () { var NB = 130, hb = new T.InstancedMesh(blobGeo(T, 1, 5), own(S, 'leaf', 1.6, 1.6, { rough: 0.9 }), NB), M = new T.Matrix4(), Q = new T.Quaternion(), Y = new T.Vector3(0, 1, 0), C = new T.Color(), r01 = function (k) { var v = Math.sin(k * 12.9898 + 4.1) * 43758.5453; return v - Math.floor(v); };
+      for (var b = 0; b < NB; b++) { var a = b / NB * 6.2832 + r01(b) * 0.03, r = SH - 1.0 - r01(b + 0.5) * 1.6, s = 0.7 + r01(b + 1.7) * 1.7; Q.setFromAxisAngle(Y, r01(b + 2.9) * 6.3);
+        M.compose(new T.Vector3(Math.cos(a) * r, s * 0.45, Math.sin(a) * r), Q, new T.Vector3(s * 1.3, s * (0.55 + r01(b + 8.4) * 0.5), s * 1.3)); hb.setMatrixAt(b, M); var lt = 1.15 + r01(b + 6.1) * 0.45; hb.setColorAt(b, C.setRGB(lt * (0.95 + r01(b + 3.3) * 0.15), lt * 1.08, lt * 0.8)); }
+      hb.instanceMatrix.needsUpdate = true; if (hb.instanceColor) hb.instanceColor.needsUpdate = true; sc.add(hb); })();
     var cliff = new T.Mesh(new T.CylinderGeometry(SH, SH - 5, 16, 96, 1, true), S.mat('stone', 60, 3)); cliff.position.y = -8; sc.add(cliff);
     var pt = new T.CanvasTexture(PAINT.pano()); pt.colorSpace = T.SRGBColorSpace; pt.wrapS = T.RepeatWrapping; pt.repeat.set(2, 1);
     var pano = new T.Mesh(new T.CylinderGeometry(560, 560, 300, 96, 1, true), new T.MeshBasicMaterial({ map: pt, transparent: true, side: T.BackSide, depthWrite: false, fog: false })); pano.position.y = 120; pano.renderOrder = -1; sc.add(pano);
