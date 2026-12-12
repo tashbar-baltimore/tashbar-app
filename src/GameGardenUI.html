@@ -735,7 +735,6 @@
   function flatRot(X, Z) { var c = Math.cos(flatAng), n = Math.sin(flatAng); return [X * c - Z * n, X * n + Z * c]; }
   function flatDraw(x, w, h) {
     var d = G.item, dpr = Math.min(W.devicePixelRatio || 1, 2), S = G.stage, wr = winRect(d), ph = w < h;
-    if (G.skyIm) { var sh0 = h * 0.6, sw = G.skyIm.width, sH = G.skyIm.height, cut = Math.min(sH, sw * sh0 / w); x.drawImage(G.skyIm, 0, sH - cut, sw, cut, 0, 0, w, sh0); }   /* the painted day sky over the kit's stand-in (#1383): its lower part, pale at the horizon */
     /* the court from above, turned as the 3D camera sees it (east low on the left, west high on the right, FLAT_TH), so a shadow never
        runs square to the boy's upright picture; and zoomed to what this item needs (its sun, its thing, its targets): real scale, not a far-off map */
     var L = wr.l * dpr, R = wr.r * dpr, Tp = wr.t * dpr, B = wr.b * dpr, cx = (L + R) / 2, cy = (Tp + B) / 2, sc, ox, oz;
@@ -743,13 +742,16 @@
     sc = Math.min((R - L) / (Mx - mx + 2 * mgx), (B - Tp) / (Mz - mz + 2 * mgz), sb ? 1e9 : (R - L) / 7); ox = (mx + Mx) / 2; oz = (mz + Mz) / 2;
     var TH = flatAng, P = function (X, Z) { var r = flatRot(X, Z); return [cx + (r[0] - ox) * sc, cy + (r[1] - oz) * sc]; }, PS = function (p) { var q = P(p.x, p.z); return [q[0], q[1] - p.y * lift * sc]; }, pat = function (id, s) { if (PAINT[id] && !CACHE['2d' + id]) { CACHE['2d' + id] = PAINT[id](); realInto(id, CACHE['2d' + id], function () { if (G && G.stage && G.stage.flat) G.stage.paint(); }); } var p = x.createPattern(PAINT[id] ? CACHE['2d' + id] : S.tex(id), 'repeat'); try { if (s && p.setTransform && W.DOMMatrix) p.setTransform(new W.DOMMatrix().scale(s)); } catch (e) {} return p; };
     var f = G.run ? Math.min(1, (now() - G.run.t0) / 400) : 0, minR = (ph ? 26 : 32) * dpr;
+    /* review 4: a plan seen from above has no sky (it read as a half-disc on a blue sky), and every texture keeps its real size in the world (bricks never blow up when the view zooms in) */
+    var patW = function (id, tile) { var p0 = pat(id, 1), src = PAINT[id] ? CACHE['2d' + id] : S.tex(id), cw = (src && src.width) || 256; try { if (p0.setTransform && W.DOMMatrix) p0.setTransform(new W.DOMMatrix().scale(tile * sc / cw)); } catch (e) {} return p0; };
+    x.fillStyle = patW('meadow', 9.4); x.fillRect(0, 0, w, h);
     var circ = function (X, Z, r, fill, stroke, lw) { var q = P(X, Z); x.beginPath(); x.arc(q[0], q[1], r * sc, 0, 6.3); if (fill) { x.fillStyle = fill; x.fill(); } if (stroke) { x.lineWidth = lw * dpr; x.strokeStyle = stroke; x.stroke(); } };
-    circ(0, 0, 10.5, pat('stone', 0.5 * dpr)); circ(0, 0, 10.5, 'rgba(60,40,20,.25)'); circ(0, 0, 9.5, pat('stone', 0.3 * dpr));
+    circ(0, 0, 10.5, patW('stone', 1.6)); circ(0, 0, 10.5, 'rgba(60,40,20,.3)'); circ(0, 0, 9.5, patW('stone', 1.37));
     /* the arc seen from above, its beads, the sun */
-    x.save(); x.lineCap = 'round'; x.strokeStyle = pat('brass', 0.5); x.lineWidth = 0.26 * sc; x.beginPath(); for (var a = 0; a <= 180; a += 4) { var q0 = PS(sunPosA(a)); if (a) x.lineTo(q0[0], q0[1]); else x.moveTo(q0[0], q0[1]); } x.stroke(); x.restore();
-    Object.keys(SUN).forEach(function (n) { var q = PS(sunPos(n)); x.beginPath(); x.arc(q[0], q[1], 0.2 * sc, 0, 6.3); x.fillStyle = pat('brass', 0.3); x.fill(); });
+    x.save(); x.lineCap = 'round'; x.strokeStyle = pat('brass', 0.5); x.lineWidth = Math.min(0.26 * sc, 9 * dpr); x.beginPath(); for (var a = 0; a <= 180; a += 4) { var q0 = PS(sunPosA(a)); if (a) x.lineTo(q0[0], q0[1]); else x.moveTo(q0[0], q0[1]); } x.stroke(); x.restore();
+    Object.keys(SUN).forEach(function (n) { var q = PS(sunPos(n)); x.beginPath(); x.arc(q[0], q[1], Math.min(0.2 * sc, 8 * dpr), 0, 6.3); x.fillStyle = pat('brass', 0.3); x.fill(); });
     var sunN = G.run && SUN[G.run.station] != null ? G.run.station : G.step && d && d.k === 'sq' ? G.step : d ? (d.k === 'st' ? d.start : d.k === 'sb' ? sbSun(d.ob) : d.k === 'sq' ? 'early' : d.sun || 'am') : 'am';
-    var spn = sunPos(sunN === 'none' ? 'noon' : sunN), sq = PS(spn), sunC = G.sunC || (G.sunC = PAINT.sun()), glowC = G.glowC || (G.glowC = PAINT.glow()), rs = 0.55 * sc;
+    var spn = sunPos(sunN === 'none' ? 'noon' : sunN), sq = PS(spn), sunC = G.sunC || (G.sunC = PAINT.sun()), glowC = G.glowC || (G.glowC = PAINT.glow()), rs = Math.min(0.55 * sc, 26 * dpr);
     x.drawImage(glowC, sq[0] - rs * 3, sq[1] - rs * 3, rs * 6, rs * 6); x.save(); x.beginPath(); x.arc(sq[0], sq[1], rs, 0, 6.3); x.clip(); x.drawImage(sunC, sq[0] - rs, sq[1] - rs, rs * 2, rs * 2); x.restore();
     if (sunN === 'none') { var clC = G.clC || (G.clC = PAINT.thick()); x.drawImage(clC, sq[0] - 5 * sc, sq[1] - 2.5 * sc, 10 * sc, 5 * sc); }
     /* a shape (real or ghost) laid on the ground from a thing's foot */
@@ -774,6 +776,10 @@
     if (d && d.ob === 'stake') { circ(o.stake.x, o.stake.z, 0.5, pat('soil', 0.3)); circ(o.stake.x, o.stake.z, 0.5, null, 'rgba(60,50,40,.7)', 2); circ(o.stake.x, o.stake.z, 0.09, pat('wood', 0.3)); [0, 2.1, 4.2].forEach(function (a) { circ(o.stake.x + Math.cos(a) * 0.2, o.stake.z + Math.sin(a) * 0.2, 0.12, pat('leaf', 0.5)); }); }
     if (d && d.ob === 'gate') { circ(o.gate.x, o.gate.z, 0.42, null, 'rgba(60,55,50,.6)', 2); var qg = P(o.gate.x, o.gate.z); x.save(); x.translate(qg[0], qg[1]); x.rotate(TH); x.fillStyle = pat('wood', 0.3); x.fillRect(-0.16 * sc, -0.16 * sc, 0.32 * sc, 0.32 * sc); x.strokeStyle = 'rgba(60,40,20,.8)'; x.lineWidth = 2; x.strokeRect(-0.16 * sc, -0.16 * sc, 0.32 * sc, 0.32 * sc); x.restore(); circ(o.gate.x, o.gate.z, 0.09, pat('wood', 0.3)); }
     if (d && d.ob === 'boy' && G.boyIm && G.boyIm.complete && G.boyIm.naturalWidth) { var qb = P(o.boy.x, o.boy.z), bh = 1.9 * sc, bw = bh * G.boyIm.naturalWidth / G.boyIm.naturalHeight; x.drawImage(G.boyIm, qb[0] - bw / 2, qb[1] - bh, bw, bh); }
+    /* the 20 sunflowers on the wall top, as in 3D: a green bud, or open once he has proved that line */
+    var fc = G.flC || (G.flC = PAINT.sunflower()), nOpen = G.lines || 0;
+    for (var fi = 0; fi < 20; fi++) { var fth = Math.PI * 0.5 + 0.17 + (Math.PI * 2 - 0.34) * (fi + 0.5) / 20, fq = P(10.3 * Math.sin(fth), 10.3 * Math.cos(fth)), fr = Math.max(4 * dpr, Math.min(0.42 * sc, 22 * dpr));
+      if (fi < nOpen) x.drawImage(fc, fq[0] - fr, fq[1] - fr, fr * 2, fr * 2); else { x.beginPath(); x.arc(fq[0], fq[1], fr * 0.35, 0, 6.3); x.fillStyle = pat('leaf', 0.3); x.fill(); } }
     flatLabels(P, dpr, PS); G.flatSc = sc / dpr;
     /* the targets: the same places as in 3D */
     G.flat2 = { hits: [], px: 0 }; if (!d || !(G.live || G.run)) return;
@@ -788,7 +794,8 @@
     G.flat2.px = minR * 2 / dpr; flatLabels(P, dpr, PS); labelsOffTargets(G.flat2.hits, dpr, winRect(d)); G.flatSc = sc / dpr;
   }
   /* the same labels on the flat panel: East (sunrise) and West (sunset) at the foot-stones, "You" over his pick after a miss */
-  function flatLabels(P, dpr, PS) { if (!G.ew) return; var w = winRect(G.item), d = G.item; [-1, 1].forEach(function (sx, i) { var q = P(sx * ARC_R, ARC_Z); labelPlace(G.ew[i], q[0] / dpr, q[1] / dpr + 8, w, false); }); labelsApart(w);
+  function flatLabels(P, dpr, PS) { if (!G.ew) return; var w = winRect(G.item), d = G.item; [-1, 1].forEach(function (sx, i) { var q = P(sx * ARC_R, ARC_Z), X = q[0] / dpr, Y = q[1] / dpr + 8;
+      if (d && d.k === 'sb' && (X < w.l - 10 || X > w.r + 10 || Y < w.t - 10 || Y > w.b + 10)) G.ew[i].style.display = 'none'; else labelPlace(G.ew[i], X, Y, w, false); }); labelsApart(w);   /* SORT: a label whose foot-stone is off the screen hides (review 4) */
     if (G.alm) G.alm.style.visibility = d && d.k === 'sq' && w.W < w.H ? 'hidden' : 'visible';
     var yt = G.run && !G.run.ok ? (G.tg || []).filter(function (t) { return t.state === 'mine'; })[0] : null, q2 = null;
     if (yt && d) { if (d.k === 'pr') { var s = yt.v === 'none' ? { x: 0, z: 0 } : shOf(d.ob || 'post', MAKER[yt.v]); q2 = P(OBJ[d.ob || 'post'].x + s.x, OBJ[d.ob || 'post'].z + s.z); } else if (d.k === 'sp') { var sp = spotAt(d, yt.v); q2 = P(sp[0], sp[1]); } else if (d.k === 'st') { q2 = PS(sunPos(yt.v)); } }
