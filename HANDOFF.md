@@ -146,3 +146,4 @@ REVIEW 12 ART DIRECTOR: look 2. (1) chapters 2-3 no own world: c3 cold set (game
 - 2026-12-12: review 12 art items 8, 10 (part): the boat model sits 0.26 lower (the green bottom paint under the water); the gauge's gold arrow and brass marks end with the painted bands, so nothing pokes the bow.
 - 2026-12-12: review 12 art item 7: every round opens with the glance up the hill (0.8 s after the start, 1.5 s): the shul with the sun behind it fills the frame, then the camera drops back to the boat. Picture check: scratchpad hblook.js.
 - 2026-12-12: review 12 art item 6 (part): the garden greens are soft, darker leaf heads (subdivided, deeper green, squashed), not bright candy crystals. Still open in item 6: blocky figures, flat houses (library models; a model change needs a new id).
+- 2026-12-12: #1429 (place labels) merged; HQ LOG note written; worktree pl removed; main merged into this branch. Review 13 player-and-teacher reviewer running.
