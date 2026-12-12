@@ -330,6 +330,13 @@ async function page(pg) {
                 lvs.push(R4.item.lv); typeAns(g4 <= 2 ? '99' : R4.item.a); await sleep(g4 <= 2 ? 2300 : 300); } }
             if (lvs.some(x => x !== 'A6' && x !== 'A4') || lvs.indexOf('A4') < 0) bad('reviewOk: only the levels it allows mix in, and the easy items after two misses come from them (got ' + lvs.join(',') + ')');
             TLGAME.close(); await sleep(100);
+            /* levelFor (G-E1X): a game names the earlier level of the next item (every third gate); a level he has not finished is ignored */
+            TLGAME.register({ id: 'levelfortest', name: 'Level test', answer: (lv, d) => d[0] + d[1], levelFor: (cur, st) => st === 0 ? 'A9' : st % 3 === 2 ? 'A4' : null, show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+            TLGAME.open('levelfortest', { from: 'test' }); const lf = [];
+            if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+              for (let g7 = 0; g7 < 9; g7++) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R7 = TLGAME.state().round; if (!R7) break; lf.push([R7.stones || 0, R7.item.lv]); typeAns(R7.item.a); await sleep(300); } }
+            if (lf.length < 9 || lf.some(([st, lv]) => (st % 3 === 2 && lv !== 'A4') || lv === 'A9')) bad('levelFor: the level the game names comes next when he has finished it, never one he has not (got ' + lf.map(x => x.join(':')).join(' ') + ')');
+            TLGAME.close(); await sleep(100);
             /* follow (G-E3): after a right answer, the item the game names comes next, marked follow; after a miss, no follow */
             TLGAME.register({ id: 'followtest', name: 'Follow test', answer: (lv, d) => d[0] + d[1], follow: it => it.d[0] === 3 ? [4, 4] : [3, 3], pace: ms => 'Storyclock ' + typeof ms, ramp: (lv, st, items) => st < 2 ? items.filter(d => d[0] === 3 || d[0] === 4) : null, show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
             V.levels.forEach(l => { l.state = 'new'; }); V.cur = 'A2';
