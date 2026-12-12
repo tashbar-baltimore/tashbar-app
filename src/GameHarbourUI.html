@@ -426,7 +426,7 @@
         Z.gauge.position.set(-WIDE / 2 + 0.12, lockY(Z.lock) - DEPTH, -Z.lock * LOCK - 1.6); Z.mark.position.y = Z.level * DEPTH;
         if (Z.sunL === undefined) { Z.sunL = null; S.scene.children.forEach(function (o) { if (o.isDirectionalLight && !Z.sunL) Z.sunL = o; }); if (Z.sunL) { Z.sun0 = Z.sunL.color.clone(); Z.sunI = Z.sunL.intensity; Z.warm = new T.Color(0xffa868); } }
         if (Z.sunD && Z.townAt) { var sd2 = Math.min(1, Z.lock / Math.max(1, (Z.need || 20) - 1)), sy2 = Z.townAt.y + 70 - 55 * sd2; Z.sunD.position.set(38, sy2, Z.townAt.z - 330); Z.sunH.position.set(38, sy2, Z.townAt.z - 331); Z.sunD.lookAt(S.camera.position); Z.sunH.lookAt(S.camera.position); Z.sunD.material.color.setRGB(1, 0.97 - 0.2 * sd2, 0.78 - 0.35 * sd2); }
-        if (Z.sunL) { var day = Math.min(1, Z.lock / Math.max(1, (Z.need || 20) - 1)); Z.sunL.color.copy(Z.sun0).lerp(Z.warm, day * 0.7); Z.sunL.intensity = Z.sunI * (1 - 0.25 * day); }   /* Erev Shabbos: each crate delivered, the sun sinks warmer and lower */
+        if (Z.sunL) { var day = Math.min(1, Z.lock / Math.max(1, (Z.need || 20) - 1)); Z.sunL.color.copy(Z.sun0).lerp(Z.warm, day * 0.7); Z.sunL.intensity = Z.sunI * (1 - 0.25 * day); Z.dayK = day; }   /* Erev Shabbos: each crate delivered, the sun sinks warmer and lower */
         if (Z.flag && !Z.reduce) Z.flag.rotation.y = Math.sin(t * 3.2) * 0.35;
         if (Z.cranes && !Z.reduce) Z.cranes.forEach(function (c, q) { c.rotation.z = Math.sin(t * 1.3 + q) * 0.08; });   /* the crate sways on its rope */
         var up = S.camera.aspect < 1;   /* a phone held upright: stand further back and look higher, so the boat shows above the keys */
@@ -439,7 +439,7 @@
         var dsh = Math.max(30, Math.abs(Z.boatZ - Z.townAt.z)), fz = Math.max(9, Math.min(Z.fov0, 2 * Math.atan(20 / dsh) * 180 / Math.PI)), fv = Z.fov0 + (fz - Z.fov0) * gw;   /* the glance zooms in, so the shul fills about a quarter of the frame */
         if (Math.abs(S.camera.fov - fv) > 0.01) { S.camera.fov = fv; S.camera.updateProjectionMatrix(); }
         if (S.scene.fog) { S.scene.fog.near = 90 + 400 * gw; S.scene.fog.far = 420 + 500 * gw; }   /* and the haze lifts while he looks */
-        S.camera.lookAt(lx, ly, lz);   /* the boat and the gauge low and left of centre: clear of the question card above and the keys at the right (a phone: above the keys) */ S.follow(S.camera.position);
+        S.camera.lookAt(lx, ly, lz);   /* the boat and the gauge low and left of centre: clear of the question card above and the keys at the right (a phone: above the keys) */ S.follow(S.camera.position); if (Z.sunL) { var cpz = S.camera.position, dk2 = Z.dayK || 0; Z.sunL.position.set(cpz.x + 30, cpz.y + 16 - 7 * dk2, cpz.z - 34); }   /* review 11: the light comes from the painted sun (ahead, right), low and sinking as he climbs, so shadows fall long toward him */
       });
     }
     function tray(dollars, cents) {   /* the stall's tray: his dollar notes (already there), then the dimes and pennies he lays out */
