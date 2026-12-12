@@ -24,8 +24,8 @@
   var SHADOW_NAME = { 'long-w': 'long, toward the west', 'mid-w': 'shorter, toward the west', short: 'short, under the stick',
     'mid-e': 'shorter, toward the east', 'long-e': 'long, toward the east', none: 'no shadow' };
   var BLOCKS = { tree: true, fence: true, boy: true, cart: true, window: false, air: false };
-  var THING = { post: 'the stick', tree: 'the apple tree', fence: 'the wooden fence', boy: 'the boy', stake: 'the bean stake', cart: 'the garden cart', window: 'the clear glass window', air: 'the open air in the gap of the fence' };
-  var OWN = { post: "the stick's", tree: "the tree's", boy: "the boy's", stake: "the bean stake's" };
+  var THING = { post: 'the stick', tree: 'the apple tree', fence: 'the wooden fence', boy: 'the boy', stake: 'the bean stake', gate: 'the gate post', cart: 'the garden cart', window: 'the clear glass window', air: 'the open air in the gap of the fence' };
+  var OWN = { post: "the stick's", tree: "the tree's", boy: "the boy's", stake: "the bean stake's", gate: "the gate post's" };
   var SHORT = { tree: 'the tree', fence: 'the fence', boy: 'the boy', cart: 'the cart', window: 'the glass', air: 'open air' };
   var TILES = { p1: ['long in the morning', 'short at midday', 'long in the evening'], c3: ['long shadow', 'shorter shadow', 'shortest at noon', 'long again'] };
   var SHOWN = { p1: [1, 2, 0], c3: [2, 0, 3, 1] };   /* the order the tiles are laid out in (never already right) */
@@ -58,7 +58,7 @@
     if (d.k === 'sq') return (d.from[0] === 'p1' ? "Put the stick's shadow in order through the day." : 'Put the shadows in order, from morning to evening.') + (seqOn(d) ? ' Tap each shadow in turn.' : '');
     return '';
   }
-  var SAY_PR = { post: "Where's the shadow?", tree: "Find the tree's shadow.", boy: "Where's his shadow?", stake: "Find the stake's shadow." };
+  var SAY_PR = { post: "Where's the shadow?", tree: "Find the tree's shadow.", boy: "Where's his shadow?", stake: "Find the stake's shadow.", gate: "Find the gatepost's shadow." };
   function speak(d) {
     if (d.k === 'pr') return d.sun === 'none' ? 'The sun is hidden. Any shadow?' : TIME_CAP[d.sun] + '. ' + (SAY_PR[d.ob] || "Where's the shadow?");
     if (d.k === 'sp') return 'Where will the dark spot fall?';
@@ -89,8 +89,9 @@
     if (d.k === 'sq') return 'Long, short, long again.';
     return '';
   }
+  function shName(v, ob) { return v === 'short' && ob && ob !== 'post' && THING[ob] ? 'short, right under ' + THING[ob] : SHADOW_NAME[v]; }   /* "under the stick" is the stick's own (the lesson's words); every other thing names itself */
   function targetsOf(d) {
-    if (d.k === 'pr') return d.opts.map(function (o) { return { v: o, name: SHADOW_NAME[o] }; });
+    if (d.k === 'pr') return d.opts.map(function (o) { return { v: o, name: shName(o, d.ob) }; });
     if (d.k === 'sp') return d.opts.map(function (o) { return { v: o, name: SPOT_NAME[o] }; });
     if (d.k === 'st') return d.notches.map(function (n) { return { v: n, name: 'the sun at ' + SUN_NAME[n] }; });
     if (d.k === 'sl') return [{ v: 'long', name: 'Long shadow' }, { v: 'short', name: 'Short shadow' }];
@@ -143,7 +144,7 @@
   /* where every thing stands: all its predicted shadows lie on the court, and nothing stands on another thing's shadow (review fix 8) */
   var OBJ = { post: { x: 0, z: 0, h: 2.45, cap: 5.4, w: 1.0, sh: 'stick' }, tree: { x: 0, z: -6.0, h: 3.9, cap: 7.5, w: 2.6, sh: 'tree' }, boy: { x: 1.0, z: 3.8, h: 1.45, cap: 5.4, w: 0.9, sh: 'boy' },
     fence: { x: -3.6, z: -7.0, h: 1.3, cap: 3, w: 2.32, sh: 'fence' }, cart: { x: 3.6, z: -7.0, h: 1.0, cap: 3, w: 1.6, sh: 'block' }, window: { x: -8.0, z: 1.8, h: 1.8, cap: 3, w: 2.0, sh: 'block' }, air: { x: -3.6, z: -7.0, h: 1.3, cap: 3, w: 0.62, sh: 'gap' },
-    stake: { x: 1.0, z: 3.8, h: 1.45, cap: 5.4, w: 0.7, sh: 'stick' } };   /* the bean stake stands in its own bed where the boy stands, at his height, so its shadows fall where his do */
+    stake: { x: 1.0, z: 3.8, h: 1.45, cap: 5.4, w: 0.7, sh: 'stick' }, gate: { x: 1.0, z: 3.8, h: 1.45, cap: 5.4, w: 0.9, sh: 'stick' } };   /* the gate post too (review 3, g): a squared post in the same place and height */   /* the bean stake stands in its own bed where the boy stands, at his height, so its shadows fall where his do */
 
   /* ---------- paintings made in code (this game's own; the kit's set covers stone, brass, meadow, wood, granite, water, sand) ---------- */
   var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
@@ -335,6 +336,7 @@
     sc.add(wi); k.window = wi;
     k.boy = makeBoy(S); k.boy.position.set(OBJ.boy.x, 0.24, OBJ.boy.z); k.boy.rotation.y = -0.15; k.boy.visible = false; sc.add(k.boy);   /* he stands in the court only when an item asks about him */
     k.stake = makeStake(S); k.stake.position.set(OBJ.stake.x, 0, OBJ.stake.z); k.stake.visible = false; sc.add(k.stake);
+    k.gate = makeGate(S); k.gate.position.set(OBJ.gate.x, 0, OBJ.gate.z); k.gate.visible = false; sc.add(k.gate);
     kitModels(S, k);
     /* the garden around the court: herb beds along the path and apple trees on the meadow */
     [[-4, 14], [4, 14], [-4, 19], [4, 19]].forEach(function (p, j) { var hb = new T.Mesh(new T.BoxGeometry(3.2, 0.3, 1.6), [S.mat('stone', 2, 1), S.mat('stone', 2, 1), own(S, 'soil', 2, 1), own(S, 'soil', 2, 1), S.mat('stone', 2, 1), S.mat('stone', 2, 1)]); hb.position.set(p[0], 0.15, p[1]); sc.add(hb);
@@ -379,6 +381,13 @@
     var pole = new T.Mesh(new T.CylinderGeometry(0.06, 0.08, h - 0.25, 12), own(S, 'bark', 1, 2)); pole.position.y = 0.25 + (h - 0.25) / 2; g.add(pole);
     for (var i = 0; i < 9; i++) { var a = i * 1.9, y = 0.5 + i * (h - 0.65) / 8, lf = new T.Mesh(new T.SphereGeometry(0.11, 10, 8), own(S, 'leaf', 1, 1, { rough: 0.85 }));
       lf.scale.set(1, 0.45, 0.8); lf.position.set(Math.cos(a) * 0.12, y, Math.sin(a) * 0.12); lf.rotation.y = -a; g.add(lf); }
+    g.traverse(function (q) { if (q.isMesh) { q.castShadow = false; q.receiveShadow = true; } }); return g; }
+  /* the gate post: a squared wooden post on a flat stone, a flat cap and a round knob; no rail, hinge or band (nothing crosses the post) */
+  function makeGate(S) { var T = S.THREE, g = new T.Group(), h = OBJ.gate.h;
+    var pad = new T.Mesh(new T.CircleGeometry(0.42, 28), S.mat('stone', 1, 1, { tint: '#9a9184', rough: 0.8 })); pad.rotation.x = -Math.PI / 2; pad.position.y = 0.256; g.add(pad);   /* flat, under the ghost rings */
+    var post = new T.Mesh(new T.BoxGeometry(0.24, h - 0.31, 0.24), S.mat('wood', 1, 3, { tint: '#c89462' })); post.position.y = 0.25 + (h - 0.31) / 2; g.add(post);
+    var cap = new T.Mesh(new T.BoxGeometry(0.32, 0.05, 0.32), S.mat('wood', 1, 1, { tint: '#a8743f' })); cap.position.y = h - 0.035; g.add(cap);
+    var knob = new T.Mesh(new T.SphereGeometry(0.09, 16, 12), S.mat('wood', 1, 1, { tint: '#a8743f' })); knob.position.y = h + 0.06; g.add(knob);
     g.traverse(function (q) { if (q.isMesh) { q.castShadow = false; q.receiveShadow = true; } }); return g; }
   function makeTree(S, x0, z0, s, apples) { var T = S.THREE, g = new T.Group(); g.position.set(x0, 0, z0); g.scale.setScalar(s);
     var trunk = new T.Mesh(new T.CylinderGeometry(0.15, 0.3, 2.0, 14), own(S, 'bark', 1, 2)); trunk.position.y = 1.0 + 0.3; g.add(trunk);
@@ -491,7 +500,7 @@
     else ring = flatOnGround(new T.Mesh(new T.PlaneGeometry(1.5, 1.5), wash(S, 'ring', { opacity: 1 })), o.x, y + 0.01, o.z);
     ring.renderOrder = 5; parts.push(ring);
     var hit = flatOnGround(new T.Mesh(new T.CircleGeometry(s.len > 0.01 ? 0.75 : 0.85, 20), new T.MeshBasicMaterial()), ring.position.x, ring.position.y, ring.position.z); hits.unshift(hit);
-    return addTarget(v, SHADOW_NAME[v] || v, parts, hits, ring, s.len > 0.01 ? 1.0 : 1.5); }
+    return addTarget(v, shName(v, ob) || v, parts, hits, ring, s.len > 0.01 ? 1.0 : 1.5); }
   function spotTarget(d, v) { var S = G.stage, T = S.THREE, q = spotAt(d, v), sp = flatOnGround(new T.Mesh(new T.PlaneGeometry(1.3, 1.0), new T.MeshBasicMaterial({ map: shapeTex(T, 'spot', true), transparent: true, depthWrite: false })), q[0], 0.27, q[1]); sp.renderOrder = 5;
     var hit = flatOnGround(new T.Mesh(new T.CircleGeometry(0.75, 20), new T.MeshBasicMaterial()), q[0], 0.27, q[1]); return addTarget(v, SPOT_NAME[v], [sp], [hit], sp, 1.3); }
   function stationTarget(n) { var S = G.stage, T = S.THREE, p = sunPos(n), gs = new T.Sprite(new T.SpriteMaterial({ map: texOf(T, 'ring', 1, 1), transparent: true, depthWrite: false, opacity: 1 })); gs.scale.set(1.6, 1.6, 1); gs.position.set(p.x, p.y + 0.2, p.z + 0.3); gs.renderOrder = 6;
@@ -519,7 +528,7 @@
     clearTargets(); G.run = null; G.step = null; G.item = d; G.binSt = {}; hideShades(); G.aim = -1;
     var ob = d.ob || 'post', k = G.k;
     k.boy.visible = ob === 'boy'; if (k.boyShade) k.boyShade.visible = ob === 'boy';   /* the boy only when he is asked about */
-    k.stake.visible = ob === 'stake';   /* the bean stake too */
+    k.stake.visible = ob === 'stake'; k.gate.visible = ob === 'gate';   /* the bean stake and the gate post too */
     k.tree.visible = !(d.k === 'sb' && ob !== 'tree'); if (k.treeShade) k.treeShade.visible = k.tree.visible; k.bed.visible = k.tree.visible;   /* SORT another thing: the tree steps out of the picture */
     if (d.k === 'sl') binsShow(d);
     glide(fitFrame(d), G.first ? 1 : 900); G.first = false;
@@ -741,6 +750,7 @@
     var qc = P(o.cart.x, o.cart.z); x.save(); x.translate(qc[0], qc[1]); x.rotate(TH); x.fillStyle = pat('wood', 0.3); x.fillRect(-0.7 * sc, -0.45 * sc, 1.4 * sc, 0.9 * sc); x.fillStyle = pat('soil', 0.3); x.fillRect(-0.55 * sc, -0.32 * sc, 1.1 * sc, 0.64 * sc); x.restore();
     var qw = P(o.window.x, o.window.z); x.save(); x.translate(qw[0], qw[1]); x.rotate(TH); x.fillStyle = pat('wood', 0.3); x.fillRect(-0.98 * sc, -0.08 * sc, 1.96 * sc, 0.16 * sc); x.fillStyle = pat('glass'); x.fillRect(-0.84 * sc, -0.05 * sc, 1.68 * sc, 0.1 * sc); x.restore();
     if (d && d.ob === 'stake') { circ(o.stake.x, o.stake.z, 0.5, pat('soil', 0.3)); circ(o.stake.x, o.stake.z, 0.5, null, 'rgba(60,50,40,.7)', 2); circ(o.stake.x, o.stake.z, 0.09, pat('wood', 0.3)); [0, 2.1, 4.2].forEach(function (a) { circ(o.stake.x + Math.cos(a) * 0.2, o.stake.z + Math.sin(a) * 0.2, 0.12, pat('leaf', 0.5)); }); }
+    if (d && d.ob === 'gate') { circ(o.gate.x, o.gate.z, 0.42, null, 'rgba(60,55,50,.6)', 2); var qg = P(o.gate.x, o.gate.z); x.save(); x.translate(qg[0], qg[1]); x.rotate(TH); x.fillStyle = pat('wood', 0.3); x.fillRect(-0.16 * sc, -0.16 * sc, 0.32 * sc, 0.32 * sc); x.strokeStyle = 'rgba(60,40,20,.8)'; x.lineWidth = 2; x.strokeRect(-0.16 * sc, -0.16 * sc, 0.32 * sc, 0.32 * sc); x.restore(); circ(o.gate.x, o.gate.z, 0.09, pat('wood', 0.3)); }
     if (d && d.ob === 'boy' && G.boyIm && G.boyIm.complete && G.boyIm.naturalWidth) { var qb = P(o.boy.x, o.boy.z), bh = 1.9 * sc, bw = bh * G.boyIm.naturalWidth / G.boyIm.naturalHeight; x.drawImage(G.boyIm, qb[0] - bw / 2, qb[1] - bh, bw, bh); }
     flatLabels(P, dpr, PS); G.flatSc = sc / dpr;
     /* the targets: the same places as in 3D */

@@ -62,6 +62,8 @@ const PLAN = [
   { d: { k: 'pr', ob: 'tree', sun: 'early', opts: ['long-w', 'short', 'long-e', 'none'], from: ['p3', 'p6', 'c2'] }, ok: true, tag: 'tree-early-4' },
   { d: { k: 'pr', ob: 'stake', sun: 'early', opts: ['long-w', 'short', 'long-e'], from: ['p3', 'p6', 'c2'] }, ok: true, tag: 'stake-early' },
   { d: { k: 'pr', ob: 'stake', sun: 'pm', opts: ['mid-w', 'mid-e'], from: ['c3'] }, ok: false, tag: 'stake-pm-2-miss' },
+  { d: { k: 'pr', ob: 'gate', sun: 'late', opts: ['long-w', 'short', 'long-e'], from: ['p6', 'c2'] }, ok: true, tag: 'gate-late' },
+  { d: { k: 'pr', ob: 'gate', sun: 'am', opts: ['mid-w', 'short', 'mid-e'], from: ['c3'] }, ok: false, tag: 'gate-am-miss' },
   { d: { k: 'pr', ob: 'post', sun: 'noon', opts: ['long-w', 'short'], from: ['p3', 'p6', 'c1'] }, ok: true, tag: 'post-noon-2' }
 ];
 /* ONLY=<pattern> plays just the plan items whose tag matches (e.g. ONLY=sequence) */
