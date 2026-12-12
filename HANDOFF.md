@@ -159,3 +159,4 @@ REVIEW 12 ART DIRECTOR: look 2. (1) chapters 2-3 no own world: c3 cold set (game
 - 2026-12-12: core PR #1431 (number-line labels >= 12 px on phones; worktree scratchpad/ll) opened and subscribed. #1430 still running.
 - 2026-12-12: review 13 art item 5 (part): Ice Channel roofs wear snow (library materials are named after their painting: game-tex-rooftile), and the cold set runs again once the late library models have loaded. Hill snow UV streaks still open.
 - 2026-12-12: review 13 art item 2 (part): the phone camera looks down from higher (y+12, z+13), aimed behind the boat, so the boat sits whole in the gap between the card and the tall gauge panel (before: hidden under the panel). The town still does not show on phones; the panel height is core.
+- 2026-12-12: review 13 player-and-teacher (fresh agent) running. Open PRs: #1430 (Escape), #1431 (phone line labels).
