@@ -50,6 +50,7 @@ const PLAN = [
   { d: { k: 'sp', ob: 'post', sun: 'am', opts: ['front', 'away', 'side'], from: ['p5'] }, ok: true, tag: 'spot-am' },
   { d: { k: 'pr', ob: 'boy', sun: 'late', opts: ['long-w', 'short', 'long-e'], from: ['p6', 'c2'] }, ok: true, tag: 'predict-boy-late' },
   { d: { k: 'sq', ob: 'post', from: ['p1'] }, ok: true, tag: 'sequence' },
+  { d: { k: 'sq', ob: 'post', from: ['c3'] }, ok: true, tag: 'sequence-c3' },
   /* the reviewer's six extra items (gate-2 review): the hidden sun, a SET miss, SET long-west, the open air (a miss), the tree under cloud, the cart */
   { d: { k: 'pr', ob: 'post', sun: 'none', opts: ['long-w', 'short', 'none'], from: ['p3'] }, ok: true, tag: 'none-post' },
   { d: { k: 'st', ob: 'post', want: 'longest', notches: ['noon', 'pm', 'late'], start: 'pm', from: ['c2', 'p3'] }, ok: false, tag: 'set-longest-late-miss' },
@@ -63,6 +64,8 @@ const PLAN = [
   { d: { k: 'pr', ob: 'stake', sun: 'pm', opts: ['mid-w', 'mid-e'], from: ['c3'] }, ok: false, tag: 'stake-pm-2-miss' },
   { d: { k: 'pr', ob: 'post', sun: 'noon', opts: ['long-w', 'short'], from: ['p3', 'p6', 'c1'] }, ok: true, tag: 'post-noon-2' }
 ];
+/* ONLY=<pattern> plays just the plan items whose tag matches (e.g. ONLY=sequence) */
+if (process.env.ONLY) { const re = new RegExp(process.env.ONLY); for (let i = PLAN.length - 1; i >= 0; i--) if (!re.test(PLAN[i].tag)) PLAN.splice(i, 1); }
 
 (async () => {
   const { chromium } = require('playwright');
@@ -109,8 +112,13 @@ const PLAN = [
     await pg.waitForFunction(() => { const g = TLGARDEN.state(), R = TLGAME.state().round; return R && R.item && !R.lock && TLGAME.isLive() && (R.input === 'order' || (g && g.live)); }, null, { timeout: 20000 }).catch(() => {});
     await push(PLAN[0].d);
     /* SEQUENCE (#1385): each tile is tapped as a boy would; world.pick plays that step on the model. With tag, a picture after each step and one after an Undo */
+    let tapsOnModel = 0;
     const tapOrder = async (right, tag) => { const tiles = await pg.evaluate(() => TLGAME.state().round.order.slice()), seq = right.split(', ');
-      const tap = (o) => pg.evaluate((o) => document.querySelector('#tlg [data-tlg="o"][data-o="' + o + '"]').click(), String(o));
+      /* a step is tapped ON the model (its ghost shadow, api.order) as a boy would; Undo is the tile; with no ghost, the tile */
+      const tap = async (o) => { const xy = o === 'del' ? null : await pg.evaluate((o) => { const g = TLGARDEN.state(), r = g.el.getBoundingClientRect();
+          if (g.stage.flat) { const dpr = Math.min(window.devicePixelRatio || 1, 2), h = ((g.flat2 && g.flat2.hits) || []).find(x => x.oi === o); return h ? [r.left + h.x / dpr, r.top + h.y / dpr] : null; }
+          const t = (g.tg || []).find(x => x.oi === o); if (!t) return null; const p = t.hit.getWorldPosition(new g.stage.THREE.Vector3()).project(g.stage.camera); return [r.left + (p.x + 1) / 2 * r.width, r.top + (1 - p.y) / 2 * r.height]; }, Number(o));
+        if (xy) { tapsOnModel++; await pg.mouse.click(xy[0], xy[1]); } else await pg.evaluate((o) => document.querySelector('#tlg [data-tlg="o"][data-o="' + o + '"]').click(), String(o)); };
       for (let j = 0; j < seq.length; j++) {
         await tap(tiles.indexOf(seq[j]));
         if (tag && j < seq.length - 1) { await pg.waitForTimeout(900); const st = await pg.evaluate(() => [TLGARDEN.state().step, Math.round(TLGARDEN.state().sunA)]); console.log(name, 'step', j + 1, JSON.stringify(st)); shots.push(await shot(tag + '-step' + (j + 1)));
@@ -126,7 +134,7 @@ const PLAN = [
       const live = await pg.waitForFunction(() => { const g = TLGARDEN.state(); return g && TLGAME.isLive() && (g.live || TLGAME.state().round.input === 'order'); }, null, { timeout: 12000 }).then(() => true).catch(() => false);
       await pg.waitForTimeout(700);
       const info = await pg.evaluate(() => { const g = TLGARDEN.state(), log = window.TLVoice ? TLVoice.log() : [], last = log.filter(l => l.q).slice(-1)[0];
-        return { fit: TLGARDEN.fit(), cross: TLGARDEN.cross(), sort: TLGARDEN.sort(), labels: TLGARDEN.labels(), px: TLGARDEN.targetPx(), spoke: g.spoke, voiceAt: last ? last.t : null, liveAt: g.liveAt ? (g.liveAt - performance.now()) / 1000 : null, stats: g.stage && g.stage.stats ? g.stage.stats() : null, card: (document.querySelector('#tlg .tlg-q') || {}).innerText }; });
+        return { seqGap: TLGARDEN.seqGap ? TLGARDEN.seqGap() : null, fit: TLGARDEN.fit(), cross: TLGARDEN.cross(), sort: TLGARDEN.sort(), labels: TLGARDEN.labels(), px: TLGARDEN.targetPx(), spoke: g.spoke, voiceAt: last ? last.t : null, liveAt: g.liveAt ? (g.liveAt - performance.now()) / 1000 : null, stats: g.stage && g.stage.stats ? g.stage.stats() : null, card: (document.querySelector('#tlg .tlg-q') || {}).innerText }; });
       shots.push(await shot(String(i + 1).padStart(2, '0') + '-' + p.tag + '-b-targets'));
       /* answer: a tap ON the model where the target is (or the order tiles) */
       if (i < PLAN.length - 1) await push(PLAN[i + 1].d);   /* the next planned item waits on the core's list before he answers (the core asks 260 ms after) */
@@ -146,13 +154,15 @@ const PLAN = [
       await pg.waitForTimeout(p.ok ? 400 : 900);
     }
     const voice = await pg.evaluate(() => window.TLVoice ? TLVoice.log() : []);
-    report[name] = { items, voice, errs, shots };
+    console.log(name, 'order steps tapped on the model', tapsOnModel);
+    report[name] = { items, voice, errs, shots, tapsOnModel };
     await pg.close();
   }
   await browser.close();
   fs.writeFileSync(path.join(outDir, 'report.json'), JSON.stringify(report, null, 1));
   let unfit = 0; for (const n of Object.keys(report)) report[n].items.forEach(x => { if (x.fit && !x.fit.ok) unfit++; });
   let crossed = 0, small = 0, nolab = 0; for (const n of Object.keys(report)) report[n].items.forEach(x => { if (x.cross && !x.cross.ok) crossed++; if (x.sort && !x.sort.ok) small++; if (x.labels && !x.labels.ok) nolab++; });
+  { const sg = []; for (const n of Object.keys(report)) (report[n].items || []).forEach(it => { if (it.seqGap != null) sg.push(n + ' ' + it.tag + ' ' + it.seqGap); }); if (sg.length) console.log((sg.some(x => +x.split(' ').pop() < 4) ? 'SEQ FAIL' : 'SEQ ok') + ': gap between shadow rings (px) ' + sg.join(', ')); }
   console.log(crossed ? 'CROSS FAIL: ' + crossed + ' item(s) have a ghost at 80-100 degrees to the upright' : 'CROSS ok: no ghost meets an upright at 80-100 degrees');
   console.log(small ? 'SORT FAIL: ' + small + ' item(s) frame the asked thing under 120 px or the gap under 60 px' : 'SORT ok: every asked thing 120 px+, the gap 60 px+');
   console.log(nolab ? 'LABELS FAIL: ' + nolab + ' item(s) without East/West on screen' : 'LABELS ok: East (sunrise) left and West (sunset) right on every item');
