@@ -58,13 +58,13 @@ const PLAN = [
   { d: { k: 'sb', ob: 'air', sun: 'am', from: ['p4', 'p7'] }, ok: false, tag: 'sort-air-miss' },
   { d: { k: 'pr', ob: 'tree', sun: 'none', opts: ['none', 'short', 'long-e'], from: ['p3'] }, ok: true, tag: 'none-tree' },
   { d: { k: 'sb', ob: 'cart', sun: 'am', from: ['p7'] }, ok: true, tag: 'sort-cart' },
-  /* review 3 (g): the bean stake, and 4 and 2 ghosts */
+  /* review 3 (g): the bean stake and the gatepost, and 3 and 4 ghosts */
   { d: { k: 'pr', ob: 'tree', sun: 'early', opts: ['long-w', 'short', 'long-e', 'none'], from: ['p3', 'p6', 'c2'] }, ok: true, tag: 'tree-early-4' },
   { d: { k: 'pr', ob: 'stake', sun: 'early', opts: ['long-w', 'short', 'long-e'], from: ['p3', 'p6', 'c2'] }, ok: true, tag: 'stake-early' },
-  { d: { k: 'pr', ob: 'stake', sun: 'pm', opts: ['mid-w', 'mid-e'], from: ['c3'] }, ok: false, tag: 'stake-pm-2-miss' },
+  { d: { k: 'pr', ob: 'stake', sun: 'pm', opts: ['mid-w', 'short', 'mid-e'], from: ['c3'] }, ok: false, tag: 'stake-pm-miss' },
   { d: { k: 'pr', ob: 'gate', sun: 'late', opts: ['long-w', 'short', 'long-e'], from: ['p6', 'c2'] }, ok: true, tag: 'gate-late' },
   { d: { k: 'pr', ob: 'gate', sun: 'am', opts: ['mid-w', 'short', 'mid-e'], from: ['c3'] }, ok: false, tag: 'gate-am-miss' },
-  { d: { k: 'pr', ob: 'post', sun: 'noon', opts: ['long-w', 'short'], from: ['p3', 'p6', 'c1'] }, ok: true, tag: 'post-noon-2' }
+  { d: { k: 'pr', ob: 'post', sun: 'noon', opts: ['long-w', 'short', 'long-e', 'none'], from: ['p3', 'p6', 'c1'] }, ok: true, tag: 'post-noon-4' }
 ];
 /* ONLY=<pattern> plays just the plan items whose tag matches (e.g. ONLY=sequence) */
 if (process.env.ONLY) { const re = new RegExp(process.env.ONLY); for (let i = PLAN.length - 1; i >= 0; i--) if (!re.test(PLAN[i].tag)) PLAN.splice(i, 1); }
