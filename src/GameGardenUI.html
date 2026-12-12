@@ -50,8 +50,8 @@
   var WANT_CARD = { longest: "the stick's longest shadow", shortest: "the stick's shortest shadow", 'long-w': "the stick's shadow long, toward the west", 'long-e': "the stick's shadow long, toward the east" };
   /* the card (the full question, read aloud only on tap) and the one short spoken line (6 words or fewer, test g) */
   function card(d) {
-    if (d.k === 'pr') return d.sun === 'none' ? 'A thick cloud hides the sun. Will ' + THING[d.ob] + ' make a shadow?' : TIME_CAP[d.sun] + ' sun. Where will ' + OWN[d.ob] + ' shadow fall?';
-    if (d.k === 'sp') return TIME_CAP[d.sun] + ' sun. The stick blocks the light. Where will the dark spot fall?';
+    if (d.k === 'pr') return d.sun === 'none' ? 'A thick cloud hides the sun. Will ' + THING[d.ob] + ' make a shadow?' : sunAt(d.sun) + ' Where will ' + OWN[d.ob] + ' shadow fall?';
+    if (d.k === 'sp') return sunAt(d.sun) + ' The stick blocks the light. Where will the dark spot fall?';
     if (d.k === 'st') return 'Make ' + WANT_CARD[d.want] + '. Where must the sun be?';
     if (d.k === 'sl') return SL_TIME[d.t] + '. Will ' + OWN[d.ob] + ' shadow be long, or short?';
     if (d.k === 'sb') return 'Sunlight hits ' + THING[d.ob] + '. Tap where the light lands.';   /* on the thing (it stops there: a shadow) or on the ground behind (it goes through); review 4: one short line */
@@ -89,6 +89,7 @@
     if (d.k === 'sq') return 'Long, short, long again.';
     return '';
   }
+  function sunAt(n) { return n === 'late' ? 'The sun is about to set.' : TIME_CAP[n] + ' sun.'; }
   function shName(v, ob) { return v === 'short' && ob && ob !== 'post' && THING[ob] ? 'short, right under ' + THING[ob] : SHADOW_NAME[v]; }   /* "under the stick" is the stick's own (the lesson's words); every other thing names itself */
   function targetsOf(d) {
     if (d.k === 'pr') return d.opts.map(function (o) { return { v: o, name: shName(o, d.ob) }; });
@@ -278,7 +279,7 @@
     else { rr(pad, pad, Wc - 2 * pad, Hc - 2 * pad, 8); }
     if (out) { x.lineWidth = 10; x.strokeStyle = 'rgba(255,211,90,1)'; x.shadowColor = 'rgba(255,190,80,.9)'; x.shadowBlur = 8; x.stroke(); }   /* the truth after a miss: a gold outline round the real shadow */
     else if (ghost) { x.fillStyle = 'rgba(14,18,32,.62)'; x.fill(); x.lineWidth = 7; x.strokeStyle = 'rgba(255,211,90,1)'; x.stroke(); }
-    else { x.fillStyle = '#ffffff'; x.fill(); }
+    else { var sg = x.createLinearGradient(0, 0, Wc, 0); sg.addColorStop(0, 'rgba(255,255,255,1)'); sg.addColorStop(1, 'rgba(255,255,255,.72)'); x.filter = 'blur(11px)'; x.fillStyle = sg; x.fill(); x.filter = 'none'; }   /* a real shadow: soft-edged, a little lighter at its far end (review 4: not a hard bar) */
     return (SHAPES[key] = c); }
   function shapeTex(T, kind, ghost) { var key = 'tex' + kind + (ghost === 'o' ? 'o' : ghost ? 'g' : 'r'); if (!CACHE[key]) { var t = new T.CanvasTexture(shapeCanvas(kind, ghost)); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; CACHE[key] = t; } return CACHE[key]; }
 
@@ -352,12 +353,15 @@
       m.rotation.x = -Math.PI / 2; m.rotation.z = 0; m.position.set(o.x, 0.252, o.z); m.renderOrder = 1; sc.add(m); if (b[0] === 'boy') k.boyShade = m; if (b[0] === 'tree') k.treeShade = m; });
     if (k.boyShade) k.boyShade.visible = false;
     /* the drawn shadows: one crisp dark shape per kind, and the sunlit patch for light that goes through */
-    k.shade = {}; ['stick', 'tree', 'boy', 'fence', 'block'].forEach(function (kind) { var m = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ map: shapeTex(T, kind, false), color: '#0a0d17', transparent: true, opacity: 0.88, depthWrite: false }));
+    k.shade = {}; ['stick', 'tree', 'boy', 'fence', 'block'].forEach(function (kind) { var m = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ map: shapeTex(T, kind, false), color: '#0a0d17', transparent: true, opacity: 0.78, depthWrite: false }));
       m.rotation.x = -Math.PI / 2; m.renderOrder = 7; m.visible = false; sc.add(m); k.shade[kind] = m; });
     /* the truth after a miss: a gold outline round the real shadow, so it is the clearest thing on screen */
     k.outl = {}; ['stick', 'tree', 'boy'].forEach(function (kind) { var m = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ map: shapeTex(T, kind, 'o'), transparent: true, opacity: 0, depthWrite: false }));
       m.rotation.x = -Math.PI / 2; m.renderOrder = 8; m.visible = false; sc.add(m); k.outl[kind] = m; });
-    ['fence', 'block'].forEach(function (kind) { var m = k.shade[kind]; m.geometry = paraGeo(T); m.rotation.x = 0; });   /* a fence, a cart or a window throws a slanted shape: its own width, pushed along the light */
+    ['fence', 'block'].forEach(function (kind) { var m = k.shade[kind]; m.geometry = paraGeo(T); m.rotation.x = 0; });
+    /* every other lit thing casts its shadow in the run too (review 4: only the asked thing had one); never before he answers, so no shadow gives the answer away */
+    k.others = {}; [['post', 'stick'], ['tree', 'tree'], ['fence', 'fence'], ['cart', 'block']].forEach(function (q) { var m = new T.Mesh(q[1] === 'fence' || q[1] === 'block' ? paraGeo(T) : new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ map: shapeTex(T, q[1], false), color: '#0a0d17', transparent: true, opacity: 0.6, depthWrite: false }));
+      if (q[1] !== 'fence' && q[1] !== 'block') m.rotation.x = -Math.PI / 2; m.renderOrder = 6; m.visible = false; sc.add(m); k.others[q[0]] = m; });   /* a fence, a cart or a window throws a slanted shape: its own width, pushed along the light */
     k.patch = new T.Mesh(paraGeo(T), wash(S, 'patch', { opacity: 0, add: true, color: '#fff2c0' })); k.patch.renderOrder = 6; k.patch.visible = false; sc.add(k.patch);
     k.ray = new T.Mesh(new T.CylinderGeometry(0.5, 0.5, 1, 10, 1, true), wash(S, 'ray', { opacity: 0, color: '#fff3c8' })); k.ray.renderOrder = 4; k.ray.visible = false; sc.add(k.ray);
     /* the gold rim on the thing he is asked about */
@@ -566,7 +570,12 @@
     G.run = r; G.dir.mark('run');
     G.api.sound(ok ? 'game-sfx-crystal' : 'game-sfx-soft-miss', { vol: ok ? 0.55 : 0.4, rate: ok ? 1 + Math.min(10, G.streak) * 0.03 : 1 });
   }
-  function hideShades() { var k = G.k; if (!k) return; Object.keys(k.shade).forEach(function (q) { k.shade[q].visible = false; }); Object.keys(k.outl).forEach(function (q) { k.outl[q].visible = false; }); k.patch.visible = false; k.ray.visible = false; }
+  function othersAt(asked, n, f) { var k = G.k, e = ease(f); if (!k || !k.others || SUN[n] == null || n === 'none') return;
+    Object.keys(k.others).forEach(function (ob) { var m = k.others[ob], o = OBJ[ob], seen = ob === 'tree' ? k.tree.visible : ob === 'fence' ? !!(k.fence && k.fence.visible) : true; m.visible = false;
+      if (ob === asked || (asked === 'air' && ob === 'fence') || !seen) return; var s = shOf(ob, n); if (!s.len) return; m.visible = true; m.material.opacity = 0.6 * e;
+      if (o.sh === 'fence' || o.sh === 'block') paraSet(m, o.x, o.z, o.w / 2, s.x * e, s.z * e, 0.257);
+      else { var L = Math.max(0.02, s.len * e); m.scale.set(L, o.w, 1); m.rotation.z = Math.atan2(-s.z, s.x); m.position.set(o.x + s.x / s.len * L / 2, 0.257, o.z + s.z / s.len * L / 2); } }); }
+  function hideShades() { var k = G.k; if (!k) return; if (k.others) Object.keys(k.others).forEach(function (q) { k.others[q].visible = false; }); Object.keys(k.shade).forEach(function (q) { k.shade[q].visible = false; }); Object.keys(k.outl).forEach(function (q) { k.outl[q].visible = false; }); k.patch.visible = false; k.ray.visible = false; }
   /* one shadow (or sunlit patch) drawn for a thing at a sun station, f of the way out */
   function drawShade(ob, n, f, rayA) {
     var k = G.k, o = OBJ[ob], kind = o.sh === 'gap' ? 'fence' : o.sh; hideShades(); if (n === 'none' || SUN[n] == null) return;
@@ -612,9 +621,9 @@
     if (k.rim.visible) k.rim.material.opacity = 0.7 + 0.25 * Math.sin(time * 3); if (k.rimbox.visible) k.rimbox.material.opacity = 0.7 + 0.25 * Math.sin(time * 3);
     binsState(); labelsAt3d();
     if (G.run) { var r = G.run, f = Math.min(1, (t - r.t0) / r.dur), d = r.d, ob = d.ob || 'post';
-      if (d.k === 'sq' || d.k === 'st') { SUN._fly = G.sunA; drawShade('post', '_fly', 1, d.k === 'st' ? Math.min(1, f * 1.5) : 0); delete SUN._fly; }   /* the shadow follows the sun as it slides */
+      if (d.k === 'sq' || d.k === 'st') { SUN._fly = G.sunA; drawShade('post', '_fly', 1, d.k === 'st' ? Math.min(1, f * 1.5) : 0); othersAt('post', '_fly', 1); delete SUN._fly; }   /* the shadow follows the sun as it slides */
       else if (d.k === 'sb' && !BLOCKS[ob] && ob !== 'air' && ob !== 'window') hideShades();
-      else drawShade(d.k === 'sp' ? 'post' : ob, r.station, f, d.k === 'sb' && BLOCKS[ob] ? 0 : Math.min(1, f * 1.5)); }   /* SORT on a thing that stops the light: no ray, which would run through it on screen (review 4) */
+      else { drawShade(d.k === 'sp' ? 'post' : ob, r.station, f, d.k === 'sb' && BLOCKS[ob] ? 0 : Math.min(1, f * 1.5)); othersAt(d.k === 'sp' ? 'post' : ob, r.station, f); } }   /* SORT on a thing that stops the light: no ray, which would run through it on screen (review 4) */
     else if (G.step && G.item && G.item.k === 'sq') { SUN._fly = G.sunA; drawShade('post', '_fly', 1, 0); delete SUN._fly; }   /* his taps so far: the shadow at the sun's place */
     else if (G.idle) drawShade('post', 'am', 1, 0);
   }
