@@ -168,6 +168,12 @@
       x.globalCompositeOperation = 'destination-in'; var h = x.createLinearGradient(0, 0, 0, 256); h.addColorStop(0, 'rgba(0,0,0,0)'); h.addColorStop(0.5, 'rgba(0,0,0,.8)'); h.addColorStop(1, 'rgba(0,0,0,1)'); x.fillStyle = h; x.fillRect(0, 0, 64, 256); return c; },
     cloud: function () { seed = 91; var c = cv(512, 256), x = c.getContext('2d'); for (var i = 0; i < 26; i++) { var px = 90 + rnd() * 330, py = 120 + (rnd() - 0.5) * 70 - Math.sin((px - 90) / 330 * Math.PI) * 30, r = 40 + rnd() * 50, g = x.createRadialGradient(px, py - r * 0.2, r * 0.1, px, py, r);
       g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(0.6, 'rgba(244,248,255,.7)'); g.addColorStop(1, 'rgba(230,238,250,0)'); x.fillStyle = g; x.beginPath(); x.arc(px, py, r, 0, 6.3); x.fill(); } return c; },
+    /* the thick cloud that hides the sun: a heavy grey belly under bright tops, solid enough that no sun shows through */
+    thick: function () { seed = 57; var c = cv(512, 256), x = c.getContext('2d'), i, px, py, r, g;
+      for (i = 0; i < 34; i++) { px = 70 + rnd() * 370; py = 150 + (rnd() - 0.5) * 50 - Math.sin((px - 70) / 370 * Math.PI) * 55; r = 46 + rnd() * 46;
+        g = x.createRadialGradient(px, py - r * 0.35, r * 0.1, px, py, r); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.55, 'rgba(214,220,232,.96)'); g.addColorStop(0.85, 'rgba(150,160,178,.75)'); g.addColorStop(1, 'rgba(130,140,160,0)');
+        x.fillStyle = g; x.beginPath(); x.arc(px, py, r, 0, 6.3); x.fill(); }
+      g = x.createLinearGradient(0, 120, 0, 230); g.addColorStop(0, 'rgba(110,120,140,0)'); g.addColorStop(1, 'rgba(110,120,140,.55)'); x.globalCompositeOperation = 'source-atop'; x.fillStyle = g; x.fillRect(0, 0, 512, 256); return c; },
     apple: function () { var c = cv(64), x = c.getContext('2d'), g = x.createRadialGradient(24, 22, 2, 32, 32, 34); g.addColorStop(0, '#ff8a6a'); g.addColorStop(0.5, '#d2352a'); g.addColorStop(1, '#8a1a14'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return c; },
     /* cloth and skin for the boy built in code (the cast boy: kippah, white shirt, tzitzis, dark trousers) */
     shirt: function () { return clothOf('#f3f2ec', [30, 30, 28], 17); },
@@ -317,7 +323,7 @@
     var sun = new T.Group(); var orb = new T.Sprite(new T.SpriteMaterial({ map: texOf(T, 'sunsoft', 1, 1), transparent: true, depthWrite: false, fog: false })); orb.scale.set(0.95, 0.95, 1); orb.renderOrder = 5; sun.add(orb);
     var halo = new T.Sprite(new T.SpriteMaterial({ map: texOf(T, 'glow', 1, 1), color: '#fff1c4', transparent: true, depthWrite: false, opacity: 0.7, fog: false })); halo.scale.set(1.9, 1.9, 1); sun.add(halo);
     sc.add(sun); k.sun = sun; k.halo = halo;
-    var cloud = new T.Sprite(new T.SpriteMaterial({ map: texOf(T, 'cloud', 1, 1), transparent: true, depthWrite: false, opacity: 0 })); cloud.scale.set(8, 4, 1); cloud.renderOrder = 8; sc.add(cloud); k.cover = cloud;
+    var cloud = new T.Sprite(new T.SpriteMaterial({ map: texOf(T, 'thick', 1, 1), transparent: true, depthWrite: false, opacity: 0 })); cloud.scale.set(10, 5, 1); cloud.renderOrder = 8; sc.add(cloud); k.cover = cloud;
     k.sky = []; [[-60, 40, -160, 50], [40, 52, -200, 64], [120, 36, -170, 44], [-140, 46, -220, 70]].forEach(function (c0) { var cs = new T.Sprite(new T.SpriteMaterial({ map: texOf(T, 'cloud', 1, 1), transparent: true, depthWrite: false, opacity: 0.85, fog: false })); cs.scale.set(c0[3], c0[3] / 2, 1); cs.position.set(c0[0], c0[1], c0[2]); sc.add(cs); k.sky.push(cs); });
     /* soft contact shade under every thing (no direction: the sun's shadow is the one the run draws) */
     [['post', 2.0, 2.0], ['tree', 2.6, 2.6], ['boy', 0.9, 0.7], ['cart', 2.0, 1.6], ['fence', 3.0, 0.8], ['window', 2.4, 0.7]].forEach(function (b) { var o = OBJ[b[0]], m = new T.Mesh(new T.PlaneGeometry(b[1], b[2]), wash(S, 'glow', { opacity: 0.38, color: '#000000' }));
@@ -550,6 +556,7 @@
     c.lookAt(G.look[0], G.look[1], G.look[2]);
     if (G.sunGo) { var u = ease((t - G.sunGo.t0) / G.sunGo.ms); placeSun(G.sunGo.from + (G.sunGo.to - G.sunGo.from) * u); if (u >= 1) G.sunGo = null; }
     k.cover.material.opacity += ((G.hidden ? 0.97 : 0) - k.cover.material.opacity) * Math.min(1, dt * 5); k.halo.material.opacity = 0.9 * (1 - k.cover.material.opacity * 0.85);
+    var SL = G.stage && G.stage.sun; if (SL) { if (G.sunI0 == null) G.sunI0 = SL.intensity; SL.intensity = G.sunI0 * (1 - 0.65 * k.cover.material.opacity); }   /* under the thick cloud the court goes dim */
     k.halo.scale.setScalar(1.9 + Math.sin(time * 1.7) * 0.08);
     if (!G.api.reduce) { k.crown.rotation.z = Math.sin(time * 0.9) * 0.02; k.sky.forEach(function (s, i) { s.position.x += dt * (0.6 + i * 0.15); if (s.position.x > 260) s.position.x = -260; }); }
     k.buds.forEach(function (b) { b.open += ((b.want ? 1 : 0) - b.open) * Math.min(1, dt * 4); var s = 0.001 + 0.5 * b.open; b.fl.scale.set(s, s, 1); b.bud.material.opacity = 1 - b.open; });
@@ -679,7 +686,7 @@
     var sunN = G.run && SUN[G.run.station] != null ? G.run.station : G.step && d && d.k === 'sq' ? G.step : d ? (d.k === 'st' ? d.start : d.k === 'sb' ? sbSun(d.ob) : d.k === 'sq' ? 'early' : d.sun || 'am') : 'am';
     var spn = sunPos(sunN === 'none' ? 'noon' : sunN), sq = PS(spn), sunC = G.sunC || (G.sunC = PAINT.sun()), glowC = G.glowC || (G.glowC = PAINT.glow()), rs = 0.55 * sc;
     x.drawImage(glowC, sq[0] - rs * 3, sq[1] - rs * 3, rs * 6, rs * 6); x.save(); x.beginPath(); x.arc(sq[0], sq[1], rs, 0, 6.3); x.clip(); x.drawImage(sunC, sq[0] - rs, sq[1] - rs, rs * 2, rs * 2); x.restore();
-    if (sunN === 'none') { var clC = G.clC || (G.clC = PAINT.cloud()); x.drawImage(clC, sq[0] - 4 * sc, sq[1] - 2 * sc, 8 * sc, 4 * sc); }
+    if (sunN === 'none') { var clC = G.clC || (G.clC = PAINT.thick()); x.drawImage(clC, sq[0] - 5 * sc, sq[1] - 2.5 * sc, 10 * sc, 5 * sc); }
     /* a shape (real or ghost) laid on the ground from a thing's foot */
     var lay = function (ob, s, ghost, alpha, tint) { var o = OBJ[ob], q = P(o.x, o.z), kind = o.sh === 'gap' ? 'fence' : o.sh, img = shapeCanvas(kind, ghost); x.save(); x.globalAlpha = alpha; x.translate(q[0], q[1]); x.rotate(TH + Math.atan2(s.z, s.x));
       if (!ghost) { var tc = G.tint || (G.tint = cv(512, 128)), tx = tc.getContext('2d'); tx.clearRect(0, 0, 512, 128); tx.drawImage(img, 0, 0); tx.globalCompositeOperation = 'source-in'; tx.fillStyle = '#0a0d17'; tx.fillRect(0, 0, 512, 128); tx.globalCompositeOperation = 'source-over'; img = tc; }
