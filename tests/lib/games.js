@@ -217,7 +217,7 @@ function server() {
     G.levels.forEach(function (lv) { lv.items().forEach(function (d) { n++; var a = gcRight_(G, lv.id, d); if (a == null) { bad.push(lv.id + ' ' + JSON.stringify(d) + ' -> null'); return; }
       if (!/^-?(0|[1-9][0-9]*)(\.[0-9]*[1-9])?$/.test(a)) odd.push(lv.id + ' ' + JSON.stringify(d) + ' -> ' + a);
       bad.push.apply(bad, []); G._chk = G._chk || []; G._chk.push([lv.op, d[0], d[1], a, lv.id]); }); });
-    var need = { D1: [[60, 100]], D2: [[0.3, 0]], D3: [[7, 78]], K3: [[56.4, 10], [7.46, 100], [9.09, 1000], [29.5, 1000]], K4: [[647, 10], [5396, 1000], [8560, 1000]], K5: [[0.59, 1000]], I1: [[-7, -4]], I2: [[14, -9], [-13, -8], [11, -13]] }, miss = [];
+    var need = { D1: [[60, 100]], D2: [[0.3, 0]], D3: [[7, 78], [7, 178], [12, 0], [12, 100]], K3: [[56.4, 10], [7.46, 100], [9.09, 1000], [29.5, 1000]], K4: [[647, 10], [5396, 1000], [8560, 1000]], K5: [[0.59, 1000]], I1: [[-7, -4]], I2: [[14, -9], [-13, -8], [11, -13]] }, miss = [];
     Object.keys(need).forEach(function (id) { var L = G.levels.filter(function (l) { return l.id === id; })[0], it = L ? L.items().map(function (d) { return d.join(','); }) : []; need[id].forEach(function (d) { if (it.indexOf(d.join(',')) < 0) miss.push(id + ' ' + d.join(',')); }); });
     return { n: n, bad: bad.slice(0, 5), odd: odd.slice(0, 5), rows: G._chk, masters: G.masters, foreign: gcRight_(G, 'K1', [3, 7]), miss: miss }; })()`);
   if (hb.miss && hb.miss.length) f('The Harbour Pilot must hold every kind of its lessons\' check questions (design page section 2); missing: ' + hb.miss.join('; '));
@@ -229,7 +229,7 @@ function server() {
       if (op === '×') return A * T !== X * Y;
       if (op === '÷' || op === 'f.') return A * Y !== X * T;
       if (op === 'h') return A !== X * 100n;   /* 0.3 is 30 hundredths */
-      if (op === 'm') return A * 100n !== X * 100n + Y;   /* 7 bills, 7 dimes and 8 pennies: $7.78 */
+      if (op === 'm') return Y >= 100n * 1000000n ? A !== Y - 100n * 1000000n : A * 100n !== X * 100n + Y;   /* 7 bills, 7 dimes and 8 pennies: $7.78; [7, 178]: $7.78 is 7 dollars and 78 hundredths */
       return true; });
     if (hb.bad.length || hb.odd.length || wrong.length) f('Harbour Pilot answers: ' + hb.bad.concat(hb.odd, wrong.slice(0, 5).map(r => r[4] + ' ' + JSON.stringify([r[1], r[2]]) + ' -> ' + r[3])).join('; '));
     if (hb.foreign !== null) f('Harbour Pilot: an item not in its level must be refused');
@@ -797,7 +797,7 @@ async function harbourPage(pg) {
         if (l.op === '×' || l.op === '÷') { const ld = reg.slide(it), len = ld.digits.length; let ok = false; for (let at = -3; at + len - 1 <= 4; at++) if (Math.abs(Number(ld.digits) * Math.pow(10, at) - a) < 1e-9 * Math.max(1, a)) ok = true; if (!ok) cant.push(l.id + ' ' + JSON.stringify(d)); }
         else if (l.op === '+' || l.op === '-') { const st = reg.step(it); if (a < st.min || a > st.max || st.start < st.min || st.start > st.max) cant.push(l.id + ' ' + JSON.stringify(d)); }
         else if (l.op === 'f.' || l.op === 'h') { const f = reg.fill(it), k = f.count ? a : Math.round(a / f.step); if (!(k >= 0 && k <= Math.round((f.max - f.min) / f.step)) || (!f.count && Math.abs(k * f.step - a) > 1e-9)) cant.push(l.id + ' ' + JSON.stringify(d)); }
-        else if (l.op === 'm') { if (!(a > 0 && Math.abs(a * 100 - Math.round(a * 100)) < 1e-9 && reg.inputFor(it) === 'pad')) cant.push(l.id + ' ' + JSON.stringify(d)); }   /* bills, dimes and pennies to dollars: typed, whole cents */ }));
+        else if (l.op === 'm') { if (!(a >= 0 && Math.abs(a * 100 - Math.round(a * 100)) < 1e-9 && (d[1] < 100 || (a === Math.round(a) && a < 100)) && reg.inputFor(it) === 'pad')) cant.push(l.id + ' ' + JSON.stringify(d)); }   /* bills, dimes and pennies to dollars: typed, whole cents */ }));
       if (cant.length) fails.push('harbour: every item must be answerable with its move (' + cant.length + ' are not, e.g. ' + cant.slice(0, 3).join('; ') + ')'); } }
   for (const vp of [{ width: 1366, height: 768 }, { width: 390, height: 844 }]) {
     await pg.setViewportSize(vp); const at = 'harbour page ' + vp.width + 'px: ';

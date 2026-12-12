@@ -33,6 +33,7 @@ Every check question of these rungs is a typed number. The levels' items reach e
 | MATH.FRAC.L06.02 | "Write 60/100 as a decimal" | D1 (n/10 and n/100 to a decimal) |
 | | "0.3 is how many hundredths?" | D2 (tenths and hundredths to a count of hundredths) |
 | | "You have 7 dollar bills, 7 dimes and 8 pennies. Write the total in dollars." ($7.78, the lesson's fourth kind; "7 dollars and 78 hundredths of a dollar") | D3 (dollars and cents) |
+| | "$7.78 is 7 dollars and how many hundredths of a dollar?" (78; also $12.00: 0 hundredths) | D3 (dollars and cents, the second kind, items [d, 100 + c], from lock 4) |
 | MATH.PV.L06.01 | "5,396 ÷ 1,000 = ?" (to thousandths), "647 ÷ 10", "8,560 ÷ 1,000" | K2 (whole answers), K4 (2- and 4-digit numbers ÷ 10, 100, 1000 into decimals) |
 | | "56.4 × 10", "7.46 × 100", "9.09 × 1,000", "29.5 × 1,000" | K1 (whole), K3 (one- and two-place decimals × 10, 100, 1000) |
 | | "A box holds 1,000 pencils at $0.59 each. What does the box cost?" | K5 (crates of 10, 100, 1000 at a price in cents) |
