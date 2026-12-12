@@ -555,10 +555,10 @@
       Z.meadowMs = []; Z.frostMs = []; S6.scene.traverse(function (e) {   /* every call looks again: baking and late models make new materials */
         var m = e.isMesh && !e.isInstancedMesh && e.material; if (!m || Array.isArray(m) || !m.map) return; var src = (m.map.image && (m.map.image.currentSrc || m.map.image.src)) || '';
         if (m.userData.c0 == null) { m.userData.c0 = m.color.getHex(); m.userData.map0 = m.map; }
-        var s0 = m.userData.map0.source; if (s0 === Z.texS.stone || s0 === Z.texS.roof) Z.frostMs.push(m);
+        var s0 = m.userData.map0.source; m.userData.roof = s0 === Z.texS.roof || /game-tex-rooftile/.test(m.name || ''); if (s0 === Z.texS.stone || m.userData.roof) Z.frostMs.push(m);   /* library models name each material after its painting */
         else if ((m.userData.map0 && m.userData.map0.source === Z.texS.meadow) || /game-tex-meadow/.test(src)) Z.meadowMs.push({ m: m, map: m.userData.map0, c: m.userData.c0 }); });
       Z.frostMs.forEach(function (m) { var m0 = m.userData.map0, t;   /* grey setts on the quays and snow on the roofs (a cool tint over the gold stone still read warm) */
-        if (on && m.map === m0) { t = (m0.source === Z.texS.roof ? Z.texS.snow : Z.texS.granite).clone(); t.repeat.copy(m0.repeat); t.needsUpdate = true; m.map = t; m.color.setHex(m0.source === Z.texS.roof ? 0xf2f6fb : 0xd6dce4); m.needsUpdate = true; }
+        if (on && m.map === m0) { t = (m.userData.roof ? Z.texS.snow : Z.texS.granite).clone(); t.repeat.copy(m0.repeat); t.needsUpdate = true; m.map = t; m.color.setHex(m.userData.roof ? 0xf2f6fb : 0xd6dce4); m.needsUpdate = true; }
         else if (!on && m.map !== m0) { m.map = m0; m.color.setHex(m.userData.c0); m.needsUpdate = true; } });
       if (on) get('snowTx', '/pics/game-tex-snow.webp', function (tx) { if (!Z.iceOn) return; Z.meadowMs.forEach(function (o) { var t2 = tx.clone(); t2.repeat.copy(o.map.repeat); t2.needsUpdate = true; o.m.map = t2; o.m.color.setHex(0xffffff); o.m.needsUpdate = true; }); });
       else Z.meadowMs.forEach(function (o) { if (o.m.map !== o.map) { o.m.map = o.map; o.m.color.setHex(o.c); o.m.needsUpdate = true; } });
@@ -618,7 +618,7 @@
           if (S.canvas && !Z.reduce) { S.canvas.style.opacity = '0'; S.canvas.style.transition = 'opacity .6s ease'; }
           build(S); S.start();
           var shown = function () { if (Z !== my || Z.shown) return; Z.shown = true; if (S.canvas) S.canvas.style.opacity = '1'; };
-          Promise.all(Z.loads).then(function () { setTimeout(shown, 250); }); setTimeout(shown, 6000);   /* a slow line still shows the world after 6 s */
+          Promise.all(Z.loads).then(function () { if (Z === my && Z.iceOn) cold(true); setTimeout(shown, 250); });   /* the late models get the cold set too */ setTimeout(shown, 6000);   /* a slow line still shows the world after 6 s */
         }, function () { if (Z === my) useSketch(el, api); });
       },
       scene: function (o) { if (on === 'sketch') return sketch.scene(o); },
