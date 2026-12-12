@@ -48,6 +48,7 @@
     if (b === 100) return ['Hundredths go 2 places after the point.', 'Only one digit? Put a 0 in the tenths place first.', 'Like this: ' + ex + ' hundredths is 0.0' + ex + '.'];
     return ['What number times ' + b + ' makes 100? It is ' + (100 / b) + '.', 'Times the top number by the same number: ' + a + ' × ' + (100 / b) + '.', 'That many hundredths. Hundredths go 2 places after the point.'];
   }
+  function chTyped(op, n) { return (op === '×' || op === '÷' || op === '+' || op === '-') && n >= 6 && n % 3 === 0; }   /* chapters 2-3: locks 6, 9, 12, ... are typed (play mode; the chapter test and placement are all typed) */
   function trayCard(d, c) {   /* review 11 item 4: the tray as big pictures with big counts, readable on a phone (was one 13 px line) */
     var di = Math.floor(c / 10), pe = c % 10,
       chip = function (svg, n, one, many) { return '<span style="display:inline-flex;flex-direction:column;align-items:center;margin:0 .25em;opacity:' + (n ? 1 : 0.45) + '"><span style="display:inline-flex;align-items:center;gap:.12em;font-size:.75em;font-weight:800">' + svg + '× ' + n + '</span><span style="font-size:.4em;font-weight:600">' + (n === 1 ? one : many) + '</span></span>'; },
@@ -518,7 +519,7 @@
     name: 'The Harbour Pilot',
     subj: 'Math', icon: '⛵', blurb: 'Grades 6-7 decimals, powers of ten and integers: every right number steers the boat through a gate',
     story: { lines: ['It is Erev Shabbos. The shul\'s crates are on your boat, at the bottom of the hill.', 'Each lock lifts the boat one step. Fill the lock to the right level and its gates open.', 'Climb all 20 locks and bring the crates to the shul before Shabbos.'], say: 'It is Erev Shabbos. The shul\'s crates are on your boat, at the bottom of the hill. Each lock lifts the boat one step. Fill the lock to the right level and its gates open. Climb all 20 locks and bring the crates to the shul before Shabbos.' },
-    get pad() { var s = window.TLGAME && window.TLGAME.state && window.TLGAME.state(), l = s && s.round ? lvOf(s.round.lv) : null; return { neg: !(l && (l.op === 'f.' || l.op === 'h' || l.op === 'm')), dot: true }; },   /* no minus key on a decimals level */   /* the Storm Crossing (each chapter's test) and the placement check stay typed, like the lesson's check */
+    get pad() { var s = window.TLGAME && window.TLGAME.state && window.TLGAME.state(), l = s && s.round ? lvOf(s.round.lv) : null; return { neg: !(l && (l.op === 'f.' || l.op === 'h' || l.op === 'm' || l.op === '×' || l.op === '÷')), dot: true }; },   /* no minus key on a decimals level */   /* the Storm Crossing (each chapter's test) and the placement check stay typed, like the lesson's check */
     /* THE ANSWER IS THE MOVE (design page, "The inputs these moves need"): he fills the lock to the mark (D1, D2), lays out the cents (D3),
        slides the crane's load of digits (K1-K5) and steps the boat on the depth line (I1, I2); the core's inputs (docs/games/CORE-API.md) */
     follow: function (it) { var d = it.d || [], st0 = window.TLGAME.state && window.TLGAME.state(), late = !!(st0 && st0.round && st0.round.stones >= 12);
@@ -534,6 +535,7 @@
     inputFor: function (it) { var s = window.TLGAME.state && window.TLGAME.state(), m = s && s.round && s.round.mode; if (m === 'boss' || m === 'place') return 'pad';
       var op = it.op, n = s && s.round ? s.round.stones || 0 : 0; if ((op === 'f.' || op === 'h') && s && s.round && ((n >= 6 && n % 2 === 1) || (it.follow && n >= 2))) return 'pad';   /* from the 6th lock every other lock, and every follow-up (3/10 filled, then 30/100 written; late: 5/10 filled, then 5/100 written as 0.05), he writes the number himself, as on the lesson's check */
       if (buoyLock(it)) return 'step';
+      if (chTyped(op, n)) return 'pad';   /* review 11: chapters 2-3 get typed locks too (locks 6, 9, 12 ...), as on the lesson's check */
       return op === 'f.' || op === 'h' ? 'fill' : op === 'm' ? 'pad' : op === '×' || op === '÷' ? 'slide' : op === '+' || op === '-' ? 'step' : 'pad'; },
     fill: function (it) { var st = window.TLGAME.state && window.TLGAME.state(), tenths = [], bare = true; for (var t = 0; t <= 10; t++) tenths.push({ at: t / 10, label: t === 0 ? '0' : t === 10 ? '1' : bare ? '' : '0.' + t });   /* only the tenths are labelled (in D2 he counts the hundredth lines himself); only 0 and 1 are numbered (review 9: a printed 0.5 answered 5/10 for him), so he counts the tenths too (no label to copy) and the numbers stay big on a phone */
       return { min: 0, max: 1, step: 0.01, marks: tenths, count: it.op === 'h', start: rainLock(it) ? 1 : 0 }; },   /* a lock that starts full: he lets the water DOWN to the mark */
@@ -554,7 +556,7 @@
       if (it.lv === 'K5') return { pre: b + ' × $' + a + ' = $', text: b + ' cans at $' + a + ' each. How many dollars in all?', say: b + ' cans at ' + a + ' dollars each. How many dollars in all?' };
       if (op === '%.') return { pre: a + '% = ', text: a + '% as a decimal', say: a + ' percent as a decimal' };
       var st9 = window.TLGAME.state && window.TLGAME.state(), md = st9 && st9.round && st9.round.mode;
-      if ((op === '×' || op === '÷' || op === '+' || op === '-') && md !== 'boss' && md !== 'place') return { html: text(op, a, b), say: say(a) + ' ' + OPW[op] + ' ' + say(b) };   /* a slide or depth-line lock: the answer is built on the slide or the line below, so the question has no blank and stays big on a phone (no overflow, B4) */
+      if ((op === '×' || op === '÷' || op === '+' || op === '-') && md !== 'boss' && md !== 'place' && !chTyped(op, (st9 && st9.round && st9.round.stones) || 0)) return { html: text(op, a, b), say: say(a) + ' ' + OPW[op] + ' ' + say(b) };   /* a slide or depth-line lock: the answer is built on the slide or the line below, so the question has no blank and stays big on a phone (no overflow, B4) */
       return { text: text(op, a, b), say: say(a) + ' ' + OPW[op] + ' ' + say(b) };
     },
     howTo: function (it) { var lv = lvOf(it.lv) || { op: it.op, id: it.lv }; return { steps: steps(lv, it.d[0], it.d[1]).concat(['Now you try: ' + text(lv.op, it.d[0], it.d[1]) + '.']), example: example(it) }; },
