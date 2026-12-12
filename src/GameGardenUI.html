@@ -548,7 +548,7 @@
   /* the voice first (B5): the short line, then the targets fade in max(3 s, the line) after it starts */
   function speakAndShow(d) {
     var line = speak(d), V = W.TLVoice; G.spoke = line;
-    if (V && line) { V.say(line, { q: true }); G.liveAt = (V.answerAt(line) - (now() / 1000)) * 1000 + now(); }
+    if (V && line) { var dur = V.say(line, { q: true }) || 0; G.liveAt = now() + Math.max(3200, dur * 1000 + 300); }   /* B5 from the line's own start: 3.2 s, or the whole line if longer (review 4: the kit's answerAt adds 3 s after the line ends, about 5.4 s an item) */
     else G.liveAt = now() + 3000;
     G.api.live(Math.min(8000, Math.max(0, G.liveAt - now())));   /* the key gate (#1385): the core holds every answer until the targets fade in (goLive opens it then) */
   }
