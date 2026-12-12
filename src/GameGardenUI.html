@@ -870,6 +870,8 @@
       crossed: 'Page filled!', higher: 'The garden wakes up!', rule: 'Each right answer opens a sunflower. 20 sunflowers fill a page of the sun book.', test: 'garden test', Test: 'Garden test', round: 'page', land: 'Tap your prediction' },
     answer: answer,
     liveGate: true,   /* the key gate (#1385): no answer lands before the targets have faded in; goLive calls api.live() */
+    /* review 4 (never repetitive): the kinds take turns through a round, never the same kind twice in a row, PREDICT 3 in 8 (it was about half) */
+    ramp: function (lv, stones, items) { var cyc = ['pr', 'sb', 'st', 'pr', 'sp', 'sl', 'pr', 'sq'], k = cyc[(Number(stones) || 0) % cyc.length], p = (items || []).filter(function (d) { return d && d.k === k; }); return p.length ? p : items; },
     inputFor: function (it) { return it && it.d && it.d.k === 'sq' ? 'order' : 'world'; },
     targets: function (it) { return targetsOf(it.d); },
     order: function (it) { return orderOf(it.d); },
