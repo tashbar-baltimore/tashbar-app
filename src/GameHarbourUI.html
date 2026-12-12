@@ -39,7 +39,7 @@
       return ['Start at ' + sn(a) + ' on the depth line. 0 is sea level.', op === '-' && b < 0 ? 'Taking away a negative is the same as adding: move UP ' + (-b) + '.' : mv >= 0 ? 'Move UP ' + mv + '.' : 'Move DOWN ' + (-mv) + '.', 'Where you stop is the answer.'];
     }
     var z = String(b).length - 1, pl = z + (z === 1 ? ' place' : ' places');
-    if (op === '×') return ['Count the zeros in ' + grp(b) + ': ' + z + '.', String(a).indexOf('.') >= 0 ? 'Move every digit ' + pl + ' to the LEFT. The point stays, so it looks like the point jumps right.' : 'Move every digit ' + pl + ' to the LEFT. Fill the empty places with 0.'];
+    if (op === '×') return ['Count the zeros in ' + grp(b) + ': ' + z + '.', String(a).indexOf('.') >= 0 ? 'Move every digit ' + pl + ' to the LEFT. The point stays, so it looks like the point jumps right. Fill empty places with 0.' : 'Move every digit ' + pl + ' to the LEFT. Fill the empty places with 0.'];
     if (op === '÷' && a % b === 0 && av == null) return ['Count the zeros in the number you divide by.', 'Cross out that many zeros from the end of the big number.'];
     if (op === '÷' && a % b === 0) return ['Count the zeros in ' + grp(b) + ': ' + z + '.', 'Cross out ' + z + (z === 1 ? ' zero' : ' zeros') + ' from the end of ' + grp(a) + '.'];
     if (op === '÷') return ['Count the zeros in ' + grp(b) + ': ' + z + '.', 'Move every digit ' + pl + ' to the RIGHT, past the point.', 'No digit in the ones place? Write 0 there.'];
@@ -634,7 +634,7 @@
       answer: function (r, api) { var a = api && api.sound ? api : Z && Z.api;
         if (r && r.ok && a && a.sound) { var sk3 = r.streak || 0; a.sound('game-sfx-rise', { vol: 0.6, rate: 1 + 0.03 * Math.min(10, sk3) }); setTimeout(function () { if (Z) a.sound('game-sfx-gate', { vol: 0.7 }); }, Z && Z.reduce ? 30 : 600);
           setTimeout(function () { if (!Z) return; if (r.stones && r.stones % 5 === 0) a.sound('game-sfx-horn', { vol: 0.6 }); else if (sk3 >= 3) a.sound('game-sfx-sparkle', { vol: 0.45, rate: 1 + 0.04 * Math.min(10, sk3 - 3) }); }, Z && Z.reduce ? 60 : 900); }   /* the water rises (a little higher in pitch on a streak), the gates swing, then the boat's horn every 5 locks, or a sparkle on a run of 3 or more */
-        if (on === 'sketch') return sketch.answer(r, api); next(r); return r && r.ok && !(Z && Z.reduce) ? 900 : undefined; },   /* ask the core (#1391) to hold the next item while the lock fills and the boat glides */
+        if (on === 'sketch') return sketch.answer(r, api); next(r); return r && r.ok && !(Z && Z.reduce) ? 650 : undefined; },   /* ask the core (#1391) to hold the next item while the lock fills and the boat glides */
       roundEnd: function (s) { if (on === 'sketch') return sketch.roundEnd(s); if (Z && s && s.bossWon) { Z.lampWon = true; lamp(); } },
       destroy: function () { if (on === 'sketch') sketch.destroy(); if (Z && Z.S) Z.S.destroy(); Z = null; on = null; }
     };
@@ -650,7 +650,7 @@
       if (lv === 'D2') { var hu = function (d) { return Math.round(d[0] * 100); }; return st < 4 ? items.filter(function (d) { return hu(d) % 10 === 0; }) : st < 10 ? items.filter(function (d) { return hu(d) >= 10; }) : null; }
       if (lv === 'D3') return st < 3 ? items.filter(function (d) { return d[0] <= 9 && d[1] >= 10 && d[1] < 100 && d[1] % 10 !== 0; }) : st < 8 ? items.filter(function (d) { return d[1] % 100 >= 10; }) : null;   /* the hundredths kind ([d, 100 + c]) joins from lock 4 */   /* review 11: bills, dimes and pennies first (3.45), then any bills, then no dimes (5.07) and no pennies (3.60) */
       return null; }
-  window.TLGAME.register({
+  var GH; window.TLGAME.register(GH = {
     id: 'harbour',
     name: 'The Harbour Pilot',
     subj: 'Math', icon: '⛵', blurb: 'Grades 6-7 decimals, powers of ten and integers: every right number steers the boat through a gate',
@@ -673,7 +673,7 @@
       return fresh.length ? fresh : pool; },
     pace: function (ms, best, R) { return !(ms > 0) || window.innerWidth < 600 || (R && R.streak >= 3) ? '' : ms <= 6000 ? 'On time for Shabbos' : 'Keep climbing to Shabbos'; },   /* his pace as the story's clock (core pace hook), not seconds a number; none on a phone, where the top pills would stack */
     inputFor: function (it) { var s = window.TLGAME.state && window.TLGAME.state(), m = s && s.round && s.round.mode; if (m === 'boss' || m === 'place') return 'pad';
-      var op = it.op, n = s && s.round ? s.round.stones || 0 : 0; if ((op === 'f.' || op === 'h') && s && s.round && ((n >= 6 && n % 2 === 1) || (it.follow && n >= 2))) return 'pad';   /* from the 6th lock every other lock, and every follow-up (3/10 filled, then 30/100 written; late: 5/10 filled, then 5/100 written as 0.05), he writes the number himself, as on the lesson's check */
+      var op = it.op, n = s && s.round ? s.round.stones || 0 : 0; if ((op === 'f.' || op === 'h') && s && s.round && ((n >= 6 && n % 2 === 1) || it.follow)) return 'pad';   /* from the 6th lock every other lock, and every follow-up (3/10 filled, then 30/100 written; late: 5/10 filled, then 5/100 written as 0.05), he writes the number himself, as on the lesson's check */
       if (buoyLock(it)) return 'step';
       if (chTyped(op, n)) return 'pad';   /* review 11: chapters 2-3 get typed locks too (locks 6, 9, 12 ...), as on the lesson's check */
       return op === 'f.' || op === 'h' ? 'fill' : op === 'm' ? 'pad' : op === '×' || op === '÷' ? 'slide' : op === '+' || op === '-' ? 'step' : 'pad'; },
@@ -687,7 +687,10 @@
     words: { level: 'run', Level: 'Run', levels: 'runs', unit: 'lock', units: 'locks', Units: 'Locks', item: 'number', trail: 'canal', build: 'Climb', builds: 'climbs', built: 'climbed', crossed: 'The crates are at the shul!', higher: 'The town lights up for Shabbos!', rule: 'Each right level opens a lock and lifts the boat one step. 20 locks bring the crates to the shul.' },
     answer: function (lv, d) { var l = typeof lv === 'string' ? lvOf(lv) : lv; return calc(l && l.op, d[0], d[1]); },   /* the core passes the level (with its op) */
     show: function (it) {
-      var a = it.d[0], b = it.d[1], op = it.op;
+      var a = it.d[0], b = it.d[1], op = it.op, built = GH && GH.inputFor && GH.inputFor(it) !== 'pad';   /* review 13: a lock he builds (gauge, buoy, slide) shows no blank he cannot type into */
+      if (built && op === 'f.') return { html: a + '/' + b, say: a + ' over ' + b + ' as a decimal' };
+      if (built && op === 'h') return { html: a + ' = ? hundredths', say: a + ' is how many hundredths?' };
+      if (built && it.lv === 'K5') return { html: grp(b) + ' × $' + a, say: b + ' cans at ' + a + ' dollars each. How many dollars in all?' };
       if (op === 'f%') return { pre: a + '/' + b + ' = ', post: ' %', text: a + '/' + b + ' = ?%', say: a + ' over ' + b + ' is what percent?' };
       if (op === 'f.') return { pre: a + '/' + b + ' = ', text: a + '/' + b + ' as a decimal', say: a + ' over ' + b + ' as a decimal' };
       if (op === 'h') return { pre: a + ' = ', post: ' hundredths', text: a + ' is how many hundredths?', say: a + ' is how many hundredths?' };
@@ -699,14 +702,14 @@
       if ((op === '×' || op === '÷' || op === '+' || op === '-') && md !== 'boss' && md !== 'place' && !chTyped(op, (st9 && st9.round && st9.round.stones) || 0)) return { html: text(op, a, b), say: say(a) + ' ' + OPW[op] + ' ' + say(b) };   /* a slide or depth-line lock: the answer is built on the slide or the line below, so the question has no blank and stays big on a phone (no overflow, B4) */
       return { text: text(op, a, b), say: say(a) + ' ' + OPW[op] + ' ' + say(b) };
     },
-    howTo: function (it) { var lv = lvOf(it.lv) || { op: it.op, id: it.lv }; return { steps: steps(lv, it.d[0], it.d[1]).concat(['Now you try: ' + text(lv.op, it.d[0], it.d[1]) + '.']), example: example(it) }; },
+    howTo: function (it) { var lv = lvOf(it.lv) || { op: it.op, id: it.lv }; return { steps: steps(lv, it.d[0], it.d[1]).concat(it.lv === 'K5' ? ['The answer is in dollars.', 'Now you try: ' + grp(it.d[1]) + ' × $' + it.d[0] + '.'] : ['Now you try: ' + text(lv.op, it.d[0], it.d[1]) + '.']), example: example(it) }; },
     why: why,
-    hud: function (R) { var ch = (R && R.lv && (lvOf(R.lv) || {}).ch) || ''; var st = (R && R.stones) || 0, need = (R && R.need) || 20, left = need - st, goal = ch === 'c1' && R && R.item && rainLock(R.item) ? 'Let the water down to the mark' : R && R.item && buoyLock(R.item) ? 'Set the buoy on the ruler' : R && R.item && R.item.op === 'm' ? { fruit: 'Pay for the fruit', fish: 'Pay for the fish', flour: 'Pay for the challah flour', wine: 'Pay for the wine' }[stallOf()] : ch === 'c1' ? (left <= 3 ? 'The shul is in sight!' : st >= need / 2 ? 'Past halfway up the hill' : st >= 5 ? 'Climbing the green hill' : 'Up the hill to the shul') : { c2: 'Steer past the cranes', c3: 'Cross the Ice Channel' }[ch];   /* a story line that moves with every lock, not words about the app */ return goal && window.TLK ? TLK.pill('now', goal) : ''; },
+    hud: function (R) { var ch = (R && R.lv && (lvOf(R.lv) || {}).ch) || ''; var st = (R && R.stones) || 0, need = (R && R.need) || 20, left = need - st, goal = ch === 'c1' && R && R.item && rainLock(R.item) ? 'Let the water down to the mark' : R && R.item && buoyLock(R.item) ? 'Set the buoy on the ruler' : R && R.item && R.item.op === 'm' ? { fruit: 'Pay for the fruit', fish: 'Pay for the fish', flour: 'Pay for the challah flour', wine: 'Pay for the wine' }[stallOf()] : ch === 'c1' ? (left <= 3 ? 'The shul is in sight!' : st >= need / 2 ? 'Past halfway up the hill' : st >= 5 ? 'Climbing the green hill' : 'Up the hill to the shul') : ch === 'c2' ? (left <= 3 ? 'The shul is in sight!' : st >= Math.ceil(need / 3) * 2 ? 'Past the warehouse' : st >= Math.ceil(need / 3) ? 'Through the crate stacks' : 'Steer past the cranes') : ch === 'c3' ? (left <= 3 ? 'The shul is in sight!' : st >= Math.ceil(need / 3) * 2 ? 'By the cold store' : st >= Math.ceil(need / 3) ? 'Under the old bridge' : 'Cross the Ice Channel') : '';   /* review 13: the line moves with each scene of the climb */   /* a story line that moves with every lock, not words about the app */ return goal && window.TLK ? TLK.pill('now', goal) : ''; },
     endLines: function (s) { var l = []; if (s && s.stones != null) l.push(s.stones + ' of ' + (s.need || 20) + ' locks climbed.'); if (s && s.stones >= (s.need || 20)) l.push('The crates are at the shul, in time for Shabbos!');
-      try { var st = window.TLGAME.state(), lvs = (st.view && st.view.levels) || [], k = lvs.map(function (x) { return x.id; }).indexOf(s.lv), nx = k >= 0 ? lvs[k + 1] : null, NM = { c1: 'the Lock Stair', c2: 'the Crane Docks', c3: 'the Ice Channel' };   /* review 13: a 'Next time' line, so he knows what is coming */
+      try { var st = window.TLGAME.state(), lvs = (st.view && st.view.levels) || [], k = lvs.map(function (x) { return x.id; }).indexOf(s.lv), nx = k >= 0 ? lvs[k + 1] : null, NM = { c1: 'the Tide Gauge', c2: 'the Crane Docks', c3: 'the Ice Channel' };   /* review 13: a 'Next time' line, so he knows what is coming */
         if (s.mode === 'play' && s.stones < (s.need || 20)) l.push('Next time: climb past lock ' + s.stones + '.');
         else if (s.mode === 'play' && nx && nx.ch !== (lvs[k] || {}).ch && NM[nx.ch]) l.push('Next time: on to ' + NM[nx.ch] + '.');
-        else if (s.mode === 'play' && nx) l.push('Next time: the next level, a little harder.'); } catch (e) {}
+        else if (s.mode === 'play' && nx) l.push('Next time: ' + (nx.name || 'the next level') + '.'); } catch (e) {}
       return l; },
     world: W3({
       mount: function (el, api) { V = W0(); V.reduce = !!api.reduce; V.flat = !!api.flat; C = document.createElement('canvas'); C.setAttribute('aria-hidden', 'true'); el.appendChild(C); X = C.getContext('2d'); size(); window.addEventListener('resize', size); V.raf = requestAnimationFrame(frame); },
