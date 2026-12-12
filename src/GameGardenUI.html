@@ -188,6 +188,12 @@
       for (i = 0; i < 60; i++) { x.fillStyle = 'rgba(60,35,15,' + (0.08 + rnd() * 0.1) + ')'; x.fillRect(rnd() * 256, rnd() * 256, 1 + rnd() * 2, 10 + rnd() * 40); }
       x.lineWidth = 22; x.strokeStyle = '#4a4744'; x.beginPath(); x.arc(128, 128, 116, 0, 6.3); x.stroke(); x.lineWidth = 3; x.strokeStyle = '#8a8580'; x.beginPath(); x.arc(128, 128, 106, 0, 6.3); x.stroke();
       var g = x.createRadialGradient(122, 122, 2, 128, 128, 26); g.addColorStop(0, '#9a948c'); g.addColorStop(1, '#3e3b38'); x.fillStyle = g; x.beginPath(); x.arc(128, 128, 24, 0, 6.3); x.fill(); return c; },
+    /* a sunflower head, face on: 18 petals round a seed disc (seeds scattered, never in rows); transparent round it */
+    sunflower: function () { seed = 91; var n = 256, c = cv(n), x = c.getContext('2d'), m = n / 2, i;
+      for (i = 0; i < 18; i++) { x.save(); x.translate(m, m); x.rotate(i * Math.PI * 2 / 18 + (i % 2) * 0.08); var g = x.createLinearGradient(0, 0, 0, -m); g.addColorStop(0, '#e9a512'); g.addColorStop(1, '#ffd43b'); x.fillStyle = g; x.beginPath(); x.ellipse(0, -m * 0.6, m * 0.13, m * 0.36, 0, 0, 6.3); x.fill(); x.strokeStyle = 'rgba(150,90,10,.5)'; x.lineWidth = 1.5; x.stroke(); x.restore(); }
+      var d = x.createRadialGradient(m - 8, m - 8, 4, m, m, m * 0.36); d.addColorStop(0, '#7a4a1c'); d.addColorStop(1, '#3d230c'); x.fillStyle = d; x.beginPath(); x.arc(m, m, m * 0.34, 0, 6.3); x.fill();
+      for (i = 0; i < 160; i++) { var a = rnd() * 6.3, r = Math.sqrt(rnd()) * m * 0.31; x.fillStyle = rnd() < 0.5 ? 'rgba(20,10,4,.55)' : 'rgba(160,110,40,.45)'; x.beginPath(); x.arc(m + Math.cos(a) * r, m + Math.sin(a) * r, 1.6 + rnd() * 1.4, 0, 6.3); x.fill(); }
+      return c; },
     apple: function () { var c = cv(64), x = c.getContext('2d'), g = x.createRadialGradient(24, 22, 2, 32, 32, 34); g.addColorStop(0, '#ff8a6a'); g.addColorStop(0.5, '#d2352a'); g.addColorStop(1, '#8a1a14'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return c; },
     /* cloth and skin for the boy built in code (the cast boy: kippah, white shirt, tzitzis, dark trousers) */
     shirt: function () { return clothOf('#f3f2ec', [30, 30, 28], 17); },
@@ -304,11 +310,13 @@
     [-1, 1].forEach(function (sx) { var pd = new T.Mesh(new T.CylinderGeometry(0.34, 0.42, ARC_Y, 20), S.mat('stone', 2, 1)); pd.position.set(sx * ARC_R, ARC_Y / 2 + 0.2, ARC_Z); sc.add(pd); });
     var arc = new T.Mesh(new T.TorusGeometry(ARC_R, 0.11, 10, 128, Math.PI), S.mat('brass', 24, 1, { rough: 0.42, metal: 0.25 })); arc.position.set(0, ARC_Y + 0.2, ARC_Z); arc.rotation.x = -rad(TILT); sc.add(arc);
     k.balls = {}; Object.keys(SUN).forEach(function (n) { var p = sunPos(n), b = new T.Mesh(new T.SphereGeometry(0.19, 16, 12), S.mat('brass', 1, 1, { rough: 0.4, metal: 0.25 }).clone()); b.position.set(p.x, p.y + 0.2, p.z); sc.add(b); k.balls[n] = b; });
-    /* the court wakes: 20 brass lamps along the wall top, one lit for each line he proves (wake), and the proven station's ball glows */
+    /* the court wakes (review 4: the lamps meant nothing): 20 sunflowers along the wall top, green buds at first; each line he proves opens one (wake),
+       and every open flower turns its face to the sun, as real sunflowers do; the proven station's ball glows */
+    var fmat = new T.MeshBasicMaterial({ map: texOf(T, 'sunflower', 1, 1), transparent: true, alphaTest: 0.05, side: T.DoubleSide });
     for (i = 0; i < 20; i++) { var th = a0 + al * (i + 0.5) / 20, lx = 10.3 * Math.sin(th), lz = 10.3 * Math.cos(th);
-      var cup = new T.Mesh(new T.CylinderGeometry(0.09, 0.06, 0.1, 12), S.mat('brass', 1, 1, { rough: 0.4, metal: 0.3 })); cup.position.set(lx, 0.55, lz); sc.add(cup);
-      var bud = new T.Mesh(new T.SphereGeometry(0.06, 10, 8), new T.MeshBasicMaterial({ map: texOf(T, 'glow', 1, 1), color: '#5a4a30', transparent: true, opacity: 1 })); bud.position.set(lx, 0.63, lz); sc.add(bud);
-      var fl = new T.Sprite(new T.SpriteMaterial({ map: texOf(T, 'glow', 1, 1), color: '#ffb02e', transparent: true, depthWrite: false, opacity: 1 })); fl.position.set(lx, 0.72, lz); fl.scale.set(0.001, 0.001, 1); fl.renderOrder = 6; sc.add(fl);
+      var stem = new T.Mesh(new T.CylinderGeometry(0.035, 0.05, 0.95, 8), own(S, 'leaf', 1, 1)); stem.position.set(lx, 0.98, lz); sc.add(stem);
+      var bud = new T.Mesh(new T.SphereGeometry(0.12, 12, 10), own(S, 'leaf', 1, 1)); bud.scale.set(1, 1.25, 1); bud.position.set(lx, 1.48, lz); sc.add(bud);
+      var fl = new T.Mesh(new T.CircleGeometry(0.46, 28), fmat); fl.position.set(lx, 1.52, lz); fl.scale.set(0.001, 0.001, 1); sc.add(fl);
       k.buds.push({ bud: bud, fl: fl, open: 0, want: 0 }); }
     /* the gnomon: one bronze upright on a round stone plinth, a brass ball on top; nothing crosses it */
     var pl = new T.Mesh(new T.CylinderGeometry(0.42, 0.5, 0.12, 40), [S.mat('stone', 2, 1), S.mat('stone', 1, 1), S.mat('stone', 1, 1)]); pl.position.y = 0.3; sc.add(pl);   /* a low plinth, so the stick's short shadow is never hidden under it */
@@ -605,7 +613,8 @@
     var SL = G.stage && G.stage.sun; if (SL) { if (G.sunI0 == null) G.sunI0 = SL.intensity; SL.intensity = G.sunI0 * (1 - 0.65 * k.cover.material.opacity); }   /* under the thick cloud the court goes dim */
     k.halo.scale.setScalar(1.9 + Math.sin(time * 1.7) * 0.08);
     if (!G.api.reduce) { k.crown.rotation.z = Math.sin(time * 0.9) * 0.02; k.sky.forEach(function (s, i) { s.position.x += dt * (0.6 + i * 0.15); if (s.position.x > 260) s.position.x = -260; }); }
-    k.buds.forEach(function (b) { b.open += ((b.want ? 1 : 0) - b.open) * Math.min(1, dt * 4); var s = 0.001 + 0.5 * b.open; b.fl.scale.set(s * 2.6, s * 2.6, 1); b.bud.material.opacity = 1 - b.open; });
+    k.buds.forEach(function (b) { b.open += ((b.want ? 1 : 0) - b.open) * Math.min(1, dt * 3); var s = 0.001 + b.open; b.fl.scale.set(s, s, 1); b.fl.visible = b.open > 0.01; b.bud.visible = b.open < 0.6;
+      if (b.fl.visible) b.fl.lookAt(k.sun.position); });
     var pz = G.pulse && SUN[G.pulse.n] != null ? Math.max(0, 1 - (t - G.pulse.t) / 1400) : 0; Object.keys(k.balls).forEach(function (n) { var m = k.balls[n].material; m.emissive.set('#ffb640'); m.emissiveIntensity = G.pulse && n === G.pulse.n ? 0.25 + 1.6 * pz : 0; });   /* the proven station's ball flares, then keeps a warm glow */
     if (!G.live && G.liveAt && t >= G.liveAt && (G.tg.length || G.binsOn || (G.item && G.item.k === 'sq'))) goLive();   /* SEQUENCE: the order tiles open with the line too */
     var minPx = (G.el.clientWidth < 700 ? 52 : 64);
@@ -850,8 +859,8 @@
     skills: [],   /* SCI is BOTH: the game masters no skill (the server's masters is empty); the lesson's check decides */
     covers: ['SCI.SKY.L03.02'],
     story: { lines: TEXT.story, say: TEXT.story.join(' ') },
-    words: { level: 'page', Level: 'Page', levels: 'pages', unit: 'line', units: 'lines', Units: 'Lines', item: 'prediction', trail: 'sun book', build: 'Fill', builds: 'fills', built: 'filled',
-      crossed: 'Page filled!', higher: 'The garden wakes up!', rule: 'Each right answer writes a line in the sun book. 20 lines fill a page.', test: 'garden test', Test: 'Garden test', round: 'page', land: 'Tap your prediction' },
+    words: { level: 'page', Level: 'Page', levels: 'pages', unit: 'sunflower', units: 'sunflowers', Units: 'Sunflowers', item: 'prediction', trail: 'sun book', build: 'Fill', builds: 'fills', built: 'filled',
+      crossed: 'Page filled!', higher: 'The garden wakes up!', rule: 'Each right answer opens a sunflower. 20 sunflowers fill a page of the sun book.', test: 'garden test', Test: 'Garden test', round: 'page', land: 'Tap your prediction' },
     answer: answer,
     liveGate: true,   /* the key gate (#1385): no answer lands before the targets have faded in; goLive calls api.live() */
     inputFor: function (it) { return it && it.d && it.d.k === 'sq' ? 'order' : 'world'; },
