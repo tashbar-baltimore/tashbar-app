@@ -95,6 +95,8 @@ TLGAME.register({
      e.g. "+ 0.01") and the arrow keys (PageUp and PageDown for big) move it, Enter or Check answers; only the marks the game gives are
      labelled (label only the tenths for "count the hundredths"); the answer is the value where it stops, or with count: true the number of
      steps from min; values are counted in whole steps, so 0.1 + 0.2 never drifts; each move calls world.line({ k, n, value, item }).
+     zoomBare: true (fill) leaves the numbers off the hundredths zoom while he works (its ends would print the tenth he must find,
+     0.6 for 6/10); after a miss they come back to explain.
      slide (G-E1X): slide(item) gives { digits: '564', at: 0, hi: 4, lo: -3 }; at is the place of the last digit (0 ones, -1 tenths, 2
      hundreds); the load of digit tiles slides along the place-value arm (◀ ▶ or the arrow keys), the point fixed; a 0 tile fills every empty
      column between the load and the point (564 slid one left is 5 6 4 0; slid three right is 0.564), so the tiles always spell the answer;

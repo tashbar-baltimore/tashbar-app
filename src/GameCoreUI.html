@@ -423,7 +423,7 @@
   function decs(x) { var m = /\.(\d+)$/.exec(String(x)); return m ? m[1].length : 0; }
   function lineOf(o, kind) { var st = Number(o.step) > 0 ? Number(o.step) : 1, mn = Number(o.min) || 0, mx = Number(o.max), d = Math.max(decs(st), decs(mn)), n = Math.round((mx - mn) / st);
     if (!(n >= 1 && n <= 1000)) return null; var at = o.start == null ? 0 : Math.round((Number(o.start) - mn) / st);
-    return { kind: kind, min: mn, step: st, n: n, k: Math.max(0, Math.min(n, at)), big: Math.max(2, Math.round(Number(o.big) || 10)), d: d, count: !!o.count,
+    return { kind: kind, min: mn, step: st, n: n, k: Math.max(0, Math.min(n, at)), big: Math.max(2, Math.round(Number(o.big) || 10)), d: d, count: !!o.count, zb: !!o.zoomBare,   /* zoomBare: the gauge's zoom has no numbers while he works (its ends would print the tenth he must find: 0.6 for 6/10); after a miss they come back to explain */
       marks: (o.marks || []).slice(0, 41).map(function (m) { return { k: Math.round((Number(m.at) - mn) / st), label: String(m.label == null ? '' : m.label) }; }).filter(function (m) { return m.k >= 0 && m.k <= n; }) }; }
   function dec(units, d) { var neg = units < 0, s = String(Math.abs(units)); if (d) { while (s.length <= d) s = '0' + s; s = s.slice(0, -d) + '.' + s.slice(-d); s = s.replace(/0+$/, '').replace(/\.$/, ''); } return (neg && s !== '0' ? '-' : '') + s; }
   function lineVal(L) { if (L.count) return String(L.k); var p = Math.pow(10, L.d); return dec(Math.round(L.min * p) + L.k * Math.round(L.step * p), L.d); }
@@ -446,7 +446,7 @@
       out += '<rect x="150" y="40" width="44" height="220" rx="6" fill="#e8f2fb" stroke="#24405e" stroke-width="2"/>';
       if (L.k > t0) { var zk = zp(Math.min(L.k, t0 + span)); out += '<rect x="152" y="' + zk + '" width="40" height="' + (260 - zk) + '" fill="#3d8fd6" opacity=".85"/>'; }
       for (var zz = t0; zz <= t0 + span; zz++) { var zy = zp(zz), zm = zz === t0 || zz === t0 + g || zz === t0 + span; out += '<path d="M' + (zm ? 150 : 166) + ' ' + zy + 'H194" stroke="#24405e" stroke-width="' + (zm ? 2.4 : 1.4) + '"/>'; }
-      out += '<text x="198" y="47" font-size="21" font-weight="700" fill="#24405e">' + esc(zv(t0 + span)) + '</text>' + (span > g ? '<text x="198" y="' + (zp(t0 + g) + 7) + '" font-size="21" font-weight="700" fill="#24405e">' + esc(zv(t0 + g)) + '</text>' : '') + '<text x="198" y="268" font-size="21" font-weight="700" fill="#24405e">' + esc(zv(t0)) + '</text>';
+      if (!L.zb || show != null) out += '<text x="198" y="47" font-size="21" font-weight="700" fill="#24405e">' + esc(zv(t0 + span)) + '</text>' + (span > g ? '<text x="198" y="' + (zp(t0 + g) + 7) + '" font-size="21" font-weight="700" fill="#24405e">' + esc(zv(t0 + g)) + '</text>' : '') + '<text x="198" y="268" font-size="21" font-weight="700" fill="#24405e">' + esc(zv(t0)) + '</text>';
       if (L.k >= t0 && L.k <= t0 + span) out += '<path d="M144 ' + zp(L.k) + 'H198" stroke="#0e5aa6" stroke-width="3.5" stroke-linecap="round"/>';
       if (sk != null && sk >= t0 && sk <= t0 + span) out += '<path d="M140 ' + zp(sk) + 'H200" stroke="#1f8a4c" stroke-width="4" stroke-dasharray="6 4"/>';   /* the right mark in the zoom too: he counts the hundredths to it */
       W0 = 252;
