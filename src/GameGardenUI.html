@@ -744,6 +744,7 @@
      and the run a short cross-fade to the result (design section 12) */
   var FLAT_TH = rad(-35), flatAng = FLAT_TH, FLAT_LIFT = 0.45;   /* the arc and its suns lift by their height, so the stations stand apart as in 3D */   /* SORT faces the thing straight on, as its 3D camera does (yaw 0) */
   function flatRot(X, Z) { var c = Math.cos(flatAng), n = Math.sin(flatAng); return [X * c - Z * n, X * n + Z * c]; }
+  function flatSbSun(d) { if (!d || d.k !== 'sb') return null; var o = OBJ[d.ob], s = shOf(d.ob === 'air' ? 'fence' : d.ob, sbSun(d.ob)), u = s.len ? [s.x / s.len, s.z / s.len] : [0, 1], D = Math.max(o.h, 1.3) + 1.6; return [o.x - u[0] * D, o.z - u[1] * D]; }   /* review 5: a plan has no sky, so the SORT sun stands on the ground beyond the thing, straight against its shadow (never on the shadow's side) */
   function flatDraw(x, w, h) {
     var d = G.item, dpr = Math.min(W.devicePixelRatio || 1, 2), S = G.stage, wr = winRect(d), ph = w < h;
     /* the court from above, turned as the 3D camera sees it (east low on the left, west high on the right, FLAT_TH), so a shadow never
@@ -759,17 +760,18 @@
     var circ = function (X, Z, r, fill, stroke, lw) { var q = P(X, Z); x.beginPath(); x.arc(q[0], q[1], r * sc, 0, 6.3); if (fill) { x.fillStyle = fill; x.fill(); } if (stroke) { x.lineWidth = lw * dpr; x.strokeStyle = stroke; x.stroke(); } };
     circ(0, 0, 10.5, patW('stone', 1.6)); circ(0, 0, 10.5, 'rgba(60,40,20,.3)'); circ(0, 0, 9.5, patW('stone', 1.37));
     /* the arc seen from above, its beads, the sun */
-    x.save(); x.lineCap = 'round'; x.strokeStyle = pat('brass', 0.5); x.lineWidth = Math.min(0.26 * sc, 9 * dpr); x.beginPath(); for (var a = 0; a <= 180; a += 4) { var q0 = PS(sunPosA(a)); if (a) x.lineTo(q0[0], q0[1]); else x.moveTo(q0[0], q0[1]); } x.stroke(); x.restore();
-    Object.keys(SUN).forEach(function (n) { var q = PS(sunPos(n)); x.beginPath(); x.arc(q[0], q[1], Math.min(0.2 * sc, 8 * dpr), 0, 6.3); x.fillStyle = pat('brass', 0.3); x.fill(); });
+    if (!sb) { x.save(); x.lineCap = 'round'; x.strokeStyle = pat('brass', 0.5); x.lineWidth = Math.min(0.26 * sc, 9 * dpr); x.beginPath(); for (var a = 0; a <= 180; a += 4) { var q0 = PS(sunPosA(a)); if (a) x.lineTo(q0[0], q0[1]); else x.moveTo(q0[0], q0[1]); } x.stroke(); x.restore();
+    Object.keys(SUN).forEach(function (n) { var q = PS(sunPos(n)); x.beginPath(); x.arc(q[0], q[1], Math.min(0.2 * sc, 8 * dpr), 0, 6.3); x.fillStyle = pat('brass', 0.3); x.fill(); }); }   /* SORT asks only shadow or light: no sun path */
     var sunN = G.run && SUN[G.run.station] != null ? G.run.station : G.step && d && d.k === 'sq' ? G.step : d ? (d.k === 'st' ? d.start : d.k === 'sb' ? sbSun(d.ob) : d.k === 'sq' ? 'early' : d.sun || 'am') : 'am';
-    var spn = sunPos(sunN === 'none' ? 'noon' : sunN), sq = PS(spn), sunC = G.sunC || (G.sunC = PAINT.sun()), glowC = G.glowC || (G.glowC = PAINT.glow()), rs = Math.min(0.55 * sc, 26 * dpr);
+    var spn = sunPos(sunN === 'none' ? 'noon' : sunN), sq = sb ? (function () { var fs = flatSbSun(d), a = P(OBJ[d.ob].x, OBJ[d.ob].z), b = P(fs[0], fs[1]), top = Tp + 1.3 * Math.min(0.55 * sc, 26 * dpr); if (b[1] >= top) return b; var k = (a[1] - top) / ((a[1] - b[1]) || 1); return [a[0] + (b[0] - a[0]) * k, top]; })() : PS(spn), sunC = G.sunC || (G.sunC = PAINT.sun()), glowC = G.glowC || (G.glowC = PAINT.glow()), rs = Math.min(0.55 * sc, 26 * dpr);
     x.drawImage(glowC, sq[0] - rs * 3, sq[1] - rs * 3, rs * 6, rs * 6); x.save(); x.beginPath(); x.arc(sq[0], sq[1], rs, 0, 6.3); x.clip(); x.drawImage(sunC, sq[0] - rs, sq[1] - rs, rs * 2, rs * 2); x.restore();
     if (sunN === 'none') { var clC = G.clC || (G.clC = PAINT.thick()); x.drawImage(clC, sq[0] - 5 * sc, sq[1] - 2.5 * sc, 10 * sc, 5 * sc); }
     /* a shape (real or ghost) laid on the ground from a thing's foot */
-    var lay = function (ob, s, ghost, alpha, tint) { var o = OBJ[ob], q = P(o.x, o.z), kind = o.sh === 'gap' ? 'fence' : o.sh, img = shapeCanvas(kind, ghost); x.save(); x.globalAlpha = alpha; x.translate(q[0], q[1]); x.rotate(TH + Math.atan2(s.z, s.x));
+      /* a box's shadow reaches its full length past the box's far edge: the cart's runs on from under its 0.45 m half-depth (review 5: it hid under the cart) */
+  var lay = function (ob, s, ghost, alpha, tint) { var o = OBJ[ob], q = P(o.x, o.z), kind = o.sh === 'gap' ? 'fence' : o.sh, img = shapeCanvas(kind, ghost); x.save(); x.globalAlpha = alpha; x.translate(q[0], q[1]); x.rotate(TH + Math.atan2(s.z, s.x));
       if (!ghost) { var tc = G.tint || (G.tint = cv(512, 128)), tx = tc.getContext('2d'); tx.clearRect(0, 0, 512, 128); tx.drawImage(img, 0, 0); tx.globalCompositeOperation = 'source-in'; tx.fillStyle = '#2a2740'; tx.fillRect(0, 0, 512, 128); tx.globalCompositeOperation = 'source-over'; img = tc;
         x.filter = 'blur(' + Math.max(1.5, 0.07 * sc).toFixed(1) + 'px)'; x.globalCompositeOperation = 'multiply'; }   /* a painted wash: soft edges, the bricks still showing through it */
-      if (tint) x.filter = 'grayscale(1)'; x.drawImage(img, 0, -(ob === 'air' ? OBJ.fence.w : o.w) * sc / 2, s.len * sc, (ob === 'air' ? OBJ.fence.w : o.w) * sc); x.restore(); };
+      if (tint) x.filter = 'grayscale(1)'; x.drawImage(img, 0, -(ob === 'air' ? OBJ.fence.w : o.w) * sc / 2, (s.len + (ob === 'cart' ? 0.45 : 0)) * sc, (ob === 'air' ? OBJ.fence.w : o.w) * sc); x.restore(); };
     var ob0 = (d && d.ob) || 'post';
     if (G.run && f > 0) { var rd = G.run.d, rob = rd.k === 'sp' ? 'post' : (rd.ob || 'post'), st = G.run.station; if (!(rd.k === 'sb' && (rob === 'window'))) { if (SUN[st] != null && !(rd.k === 'sb' && !BLOCKS[rob] && rob !== 'air')) { var s0 = shOf(rob === 'air' ? 'fence' : rob, st); if (s0.len) lay(rob, s0, false, 0.88 * f); } }
       if (rd.k === 'sb' && (rob === 'window' || rob === 'air')) { var s1 = shOf(rob === 'air' ? 'fence' : rob, sbSun(rob)), o1 = OBJ[rob], q1 = P(o1.x, o1.z); x.save(); x.globalAlpha = f; x.translate(q1[0], q1[1]); x.rotate(TH + Math.atan2(s1.z, s1.x)); x.drawImage(G.patchC || (G.patchC = PAINT.patch()), 0, -(rob === 'air' ? 0.56 : o1.w * 0.9) * sc / 2, s1.len * sc, (rob === 'air' ? 0.56 : o1.w * 0.9) * sc); x.restore(); }
@@ -810,7 +812,7 @@
     if (G.alm) G.alm.style.visibility = d && d.k === 'sq' && w.W < w.H ? 'hidden' : 'visible';
     var yt = G.run && !G.run.ok ? (G.tg || []).filter(function (t) { return t.state === 'mine'; })[0] : null, q2 = null;
     if (yt && d) { if (d.k === 'pr') { var s = yt.v === 'none' ? { x: 0, z: 0 } : shOf(d.ob || 'post', MAKER[yt.v]); q2 = P(OBJ[d.ob || 'post'].x + s.x, OBJ[d.ob || 'post'].z + s.z); } else if (d.k === 'sp') { var sp = spotAt(d, yt.v); q2 = P(sp[0], sp[1]); } else if (d.k === 'st') { q2 = PS(sunPos(yt.v)); } }
-    if (q2) labelPlace(G.you, q2[0] / dpr, q2[1] / dpr - 34, w, true); else G.you.style.display = 'none'; }
+    if (q2) { labelPlace(G.you, q2[0] / dpr, q2[1] / dpr - 34, w, true); if (youOverEW()) labelPlace(G.you, q2[0] / dpr, q2[1] / dpr + 38, w, false); } else G.you.style.display = 'none'; }
   function flatTap(e) { var r = G.el.getBoundingClientRect(), dpr = Math.min(W.devicePixelRatio || 1, 2), X = (e.clientX - r.left) * dpr, Y = (e.clientY - r.top) * dpr;
     (G.flat2 ? G.flat2.hits : []).some(function (h) { if ((X - h.x) * (X - h.x) + (Y - h.y) * (Y - h.y) <= h.r * h.r) { if (h.oi != null) { if (!h.off) G.api.order(h.oi); return true; } G.api.sound('game-sfx-click', { vol: 0.5 }); G.api.answer(h.v); return true; } return false; }); }
   function flatSetup(d) { G.tg = (d.k === 'sq' ? (seqOn(d) ? seqTargets(d) : []) : targetsOf(d)).map(function (t) { return { v: t.v, name: t.name, oi: t.oi, state: '', parts: [], hits: [], hit: null }; }); if (d.k === 'sl') { G.tg = []; binsShow(d); } else binsHide();
@@ -924,7 +926,7 @@
     var T = G.stage.THREE, c = (G.tg || []).filter(function (t) { return t.oi != null && t.handle; }).map(function (t) { var h = t.handle, p = h.getWorldPosition(new T.Vector3()), q = scr(p.x, p.y, p.z), b = h.userData.base ? h.scale.x / h.userData.base.x : 1; return { q: q, r: sizeOnScreen(h, (t.minPx || 1) * b) / 2 }; }), g = 999;
     c.forEach(function (a, i) { c.slice(i + 1).forEach(function (b) { g = Math.min(g, Math.hypot(a.q[0] - b.q[0], a.q[1] - b.q[1]) - a.r - b.r); }); }); return c.length ? Math.round(g) : null; }
   function labelCheck() { if (!G || !G.ew) return { ok: false }; var r = G.ew.map(function (e) { var b = e.getBoundingClientRect(); return e.style.display !== 'none' && b.width > 0 ? [Math.round(b.left), Math.round(b.top)] : null; });
-    var shown = r.filter(Boolean), sortItem = G.item && G.item.k === 'sb', you = G.you && G.you.style.display !== 'none' && G.stage && !G.stage.flat ? youOverEW() : false;
+    var shown = r.filter(Boolean), sortItem = G.item && G.item.k === 'sb', you = G.you && G.you.style.display !== 'none' && G.stage ? youOverEW() : false;
     return { ok: !you && (sortItem ? (shown.length < 2 || r[0][0] < r[1][0]) : (r.every(Boolean) && r[0][0] < r[1][0])), at: r, youOver: you }; }
   W.TLGARDEN = { state: function () { return G; }, targetPx: function () { return targetPx(); }, fit: fitCheck, fitFrame: function (d) { return fitFrame(d); }, cross: crossCheck, sort: sortCheck, labels: labelCheck, seqGap: seqGap };
 })();
