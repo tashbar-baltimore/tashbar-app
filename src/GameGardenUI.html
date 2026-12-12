@@ -174,6 +174,12 @@
         g = x.createRadialGradient(px, py - r * 0.35, r * 0.1, px, py, r); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.55, 'rgba(214,220,232,.96)'); g.addColorStop(0.85, 'rgba(150,160,178,.75)'); g.addColorStop(1, 'rgba(130,140,160,0)');
         x.fillStyle = g; x.beginPath(); x.arc(px, py, r, 0, 6.3); x.fill(); }
       g = x.createLinearGradient(0, 120, 0, 230); g.addColorStop(0, 'rgba(110,120,140,0)'); g.addColorStop(1, 'rgba(110,120,140,.55)'); x.globalCompositeOperation = 'source-atop'; x.fillStyle = g; x.fillRect(0, 0, 512, 256); return c; },
+    /* a cart wheel's face: solid boards side by side (parallel joints only, no spokes), an iron tyre and a round hub */
+    wheel: function () { var c = cv(256), x = c.getContext('2d'), i; x.fillStyle = '#9a6a3a'; x.fillRect(0, 0, 256, 256);
+      for (i = 0; i < 5; i++) { x.fillStyle = i % 2 ? '#a8763f' : '#8f6033'; x.fillRect(i * 51.2, 0, 51.2, 256); x.fillStyle = 'rgba(40,25,10,.55)'; x.fillRect(i * 51.2, 0, 3, 256); }
+      for (i = 0; i < 60; i++) { x.fillStyle = 'rgba(60,35,15,' + (0.08 + rnd() * 0.1) + ')'; x.fillRect(rnd() * 256, rnd() * 256, 1 + rnd() * 2, 10 + rnd() * 40); }
+      x.lineWidth = 22; x.strokeStyle = '#4a4744'; x.beginPath(); x.arc(128, 128, 116, 0, 6.3); x.stroke(); x.lineWidth = 3; x.strokeStyle = '#8a8580'; x.beginPath(); x.arc(128, 128, 106, 0, 6.3); x.stroke();
+      var g = x.createRadialGradient(122, 122, 2, 128, 128, 26); g.addColorStop(0, '#9a948c'); g.addColorStop(1, '#3e3b38'); x.fillStyle = g; x.beginPath(); x.arc(128, 128, 24, 0, 6.3); x.fill(); return c; },
     apple: function () { var c = cv(64), x = c.getContext('2d'), g = x.createRadialGradient(24, 22, 2, 32, 32, 34); g.addColorStop(0, '#ff8a6a'); g.addColorStop(0.5, '#d2352a'); g.addColorStop(1, '#8a1a14'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return c; },
     /* cloth and skin for the boy built in code (the cast boy: kippah, white shirt, tzitzis, dark trousers) */
     shirt: function () { return clothOf('#f3f2ec', [30, 30, 28], 17); },
@@ -303,8 +309,10 @@
     sc.add(fe); k.fence = fe;
     var ca = new T.Group(); ca.position.set(OBJ.cart.x, 0.24, OBJ.cart.z); ca.rotation.y = 0;
     var body = S.box(1.4, 0.45, 0.9, 'wood', 1); body.position.y = 0.62; ca.add(body);
-    [-0.5, 0.5].forEach(function (z) { var wh = new T.Mesh(new T.CylinderGeometry(0.4, 0.4, 0.1, 28), [S.mat('wood', 2, 1), S.mat('brass', 1, 1, { rough: 0.5, metal: 0.4, tint: '#8c6a3c' }), S.mat('brass', 1, 1, { rough: 0.5, metal: 0.4, tint: '#8c6a3c' })]); wh.rotation.x = Math.PI / 2; wh.position.set(0.1, 0.4, z); ca.add(wh); });
-    var hd = new T.Mesh(new T.CylinderGeometry(0.04, 0.04, 1.1, 10), S.mat('wood', 1, 2)); hd.rotation.z = Math.PI / 2 - 0.3; hd.position.set(-1.1, 0.72, 0); ca.add(hd);
+    [-0.5, 0.5].forEach(function (z) { var wh = new T.Mesh(new T.CylinderGeometry(0.4, 0.4, 0.1, 28), [S.mat('stone', 3, 1, { tint: '#77736e', rough: 0.6 }), own(S, 'wheel', 1, 1, { rough: 0.8 }), own(S, 'wheel', 1, 1, { rough: 0.8 })]); wh.rotation.x = Math.PI / 2; wh.position.set(0.1, 0.4, z); ca.add(wh); });
+    [-0.3, 0.3].forEach(function (z) { var hd = new T.Mesh(new T.CylinderGeometry(0.04, 0.04, 1.1, 10), S.mat('wood', 1, 2)); hd.rotation.z = Math.PI / 2 - 0.3; hd.position.set(-1.1, 0.72, z); ca.add(hd); });   /* two handles side by side */
+    [0.45, -0.45].forEach(function (z) { var lip = S.box(1.46, 0.06, 0.06, 'wood', 1); lip.position.set(0, 0.87, z); ca.add(lip); });   /* a board edge along each long side */
+    [[-0.25, 0.1], [0.12, -0.15], [0.3, 0.18]].forEach(function (p) { var cb = new T.Mesh(new T.SphereGeometry(0.13, 12, 10), own(S, 'leaf', 1, 1, { rough: 0.85 })); cb.scale.y = 0.8; cb.position.set(p[0], 1.0, p[1]); ca.add(cb); });   /* three cabbages on the soil */
     var load = new T.Mesh(new T.SphereGeometry(0.46, 16, 10, 0, 6.3, 0, 1.4), own(S, 'soil', 1, 1)); load.scale.y = 0.45; load.position.y = 0.84; ca.add(load);
     sc.add(ca);
     /* the clear glass window in its standing frame (the frame meets only at the corners), with a sheen on the glass */
