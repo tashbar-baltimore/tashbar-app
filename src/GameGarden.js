@@ -14,7 +14,7 @@ var GG_ = (function () {
      tilted 35 degrees toward the south (Baltimore's sun is never straight overhead); a station is the sun's angle along the arc from the
      east horizon. A shadow falls away from the sun; it is long when the sun is low, short when it is high (7a in the design page). */
   var SUN = { early: 14, am: 34, noon: 90, pm: 146, late: 166 };
-  var SUN_NAME = { early: 'early morning', am: 'mid-morning', noon: 'midday', pm: 'mid-afternoon', late: 'late evening' };
+  var SUN_NAME = { early: 'early morning', am: 'mid-morning', noon: 'midday', pm: 'mid-afternoon', late: 'near sunset' };   /* "late evening" reads as after sunset (review 4) */
   /* the shadow each station makes (the rung's rule in the lesson's own words: p6 "early morning: long, toward the west", "noon: short,
      under the stick", "late evening: long, toward the east"; c3 "long, shorter, shortest at noon, long again"); none: no sun, no shadow (p3) */
   var SHADOW = { early: 'long-w', am: 'mid-w', noon: 'short', pm: 'mid-e', late: 'long-e', none: 'none' };
@@ -23,7 +23,7 @@ var GG_ = (function () {
     'mid-e': 'shorter, toward the east', 'long-e': 'long, toward the east', none: 'no shadow' };
   /* what blocks the light (p4, p7; the lesson's own lists; "a parked car" is the garden's cart, the same solid thing in the sun) */
   var BLOCKS = { tree: true, fence: true, boy: true, cart: true, window: false, air: false };
-  var THING_NAME = { post: 'the stick', tree: 'the apple tree', fence: 'the wooden fence', boy: 'a boy standing up', stake: 'the bean stake', gate: 'the gate post', cart: 'the garden cart',
+  var THING_NAME = { post: 'the stick', tree: 'the apple tree', fence: 'the wooden fence', boy: 'a boy standing up', stake: 'the bean stake', gate: 'the gatepost', cart: 'the garden cart',
     window: 'the clear glass window', air: 'the open air' };
   /* the order items, the lesson's own tiles in the right order (p1, c3) */
   var TILES = { p1: ['long in the morning', 'short at midday', 'long in the evening'], c3: ['long shadow', 'shorter shadow', 'shortest at noon', 'long again'] };

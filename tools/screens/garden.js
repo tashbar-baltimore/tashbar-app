@@ -152,7 +152,8 @@ if (process.env.ONLY) { const re = new RegExp(process.env.ONLY); for (let i = PL
       await pg.waitForTimeout(p.ok ? 150 : 900);   /* a right answer: inside the hold, so the picture shows his shadow fall */
       shots.push(await shot(String(i + 1).padStart(2, '0') + '-' + p.tag + '-c-run'));
       /* the why line shows in the c-run shot (the core moves on 2.2 s after a miss) */
-      items.push(Object.assign({ tag: p.tag, live, landed, ms: Date.now() - t0, flat: await pg.evaluate(() => { const g = TLGARDEN.state(); return !!(g && g.stage && g.stage.flat); }) }, info));
+      const youOver = await pg.evaluate(() => { const l = TLGARDEN.labels(); return !!(l && l.youOver); });   /* after a miss: "You" never covers East or West */
+      items.push(Object.assign({ tag: p.tag, live, landed, youOver, ms: Date.now() - t0, flat: await pg.evaluate(() => { const g = TLGARDEN.state(); return !!(g && g.stage && g.stage.flat); }) }, info));
       await pg.waitForTimeout(p.ok ? 400 : 900);
     }
     const voice = await pg.evaluate(() => window.TLVoice ? TLVoice.log() : []);
@@ -167,6 +168,7 @@ if (process.env.ONLY) { const re = new RegExp(process.env.ONLY); for (let i = PL
   { const sg = []; for (const n of Object.keys(report)) (report[n].items || []).forEach(it => { if (it.seqGap != null) sg.push(n + ' ' + it.tag + ' ' + it.seqGap); }); if (sg.length) console.log((sg.some(x => +x.split(' ').pop() < 4) ? 'SEQ FAIL' : 'SEQ ok') + ': gap between shadow rings (px) ' + sg.join(', ')); }
   console.log(crossed ? 'CROSS FAIL: ' + crossed + ' item(s) have a ghost at 80-100 degrees to the upright' : 'CROSS ok: no ghost meets an upright at 80-100 degrees');
   console.log(small ? 'SORT FAIL: ' + small + ' item(s) frame the asked thing under 120 px or the gap under 60 px' : 'SORT ok: every asked thing 120 px+, the gap 60 px+');
+  { const yo = []; for (const n of Object.keys(report)) (report[n].items || []).forEach(it => { if (it.youOver) yo.push(n + ' ' + it.tag); }); console.log(yo.length ? 'YOU FAIL: "You" covers East/West on ' + yo.join(', ') : 'YOU ok: "You" never covers East/West'); }
   console.log(nolab ? 'LABELS FAIL: ' + nolab + ' item(s) without East/West on screen' : 'LABELS ok: East (sunrise) left and West (sunset) right on every item');
   console.log(unfit ? 'FIT FAIL: ' + unfit + ' item(s) have the sun, the thing or a target outside the space between the card and the bins' : 'FIT ok: every item fits between the card and the bins');
   for (const n of Object.keys(report)) { const r = report[n]; console.log(n, 'errors:', r.errs.length, r.errs.slice(0, 5)); r.items.forEach(x => console.log(' ', x.tag, 'cross', JSON.stringify(x.cross && x.cross.angles), 'sort', JSON.stringify(x.sort), 'live', x.live, 'landed', x.landed, 'FIT', x.fit && x.fit.ok, x.fit && !x.fit.ok ? JSON.stringify(x.fit) : '', 'px', x.px, 'spoke', JSON.stringify(x.spoke), 'fps', x.stats && x.stats.fps, 'flat', x.flat, 'ms', x.ms, 'calls', x.stats && x.stats.calls, 'tris', x.stats && x.stats.tris, 'plain', x.stats && x.stats.plain && x.stats.plain.length)); }

@@ -17,22 +17,22 @@
 
   /* ===================== THE TEXT (pure: tests/lib/gamegarden.js reads it in node) ===================== */
   var SUN = { early: 14, am: 34, noon: 90, pm: 146, late: 166 }, TILT = 35, ARC_R = 8.4, ARC_Y = 0.6, ARC_Z = 0;   /* the spring sun's true path (review 3): it rises due east and sets due west (the arc's feet stand due east and west of the stick) and leans south at midday. The camera looks from the north-east at a slant (fitFrame: yaw -58 degrees, 22-26 degrees up), so no shadow ever meets the upright stick at 80-100 degrees on screen (never a cross) */
-  var SUN_NAME = { early: 'early morning', am: 'mid-morning', noon: 'midday', pm: 'mid-afternoon', late: 'late evening' };
-  var TIME_CAP = { early: 'Early morning', am: 'Mid-morning', noon: 'Midday', pm: 'Mid-afternoon', late: 'Late evening' };
+  var SUN_NAME = { early: 'early morning', am: 'mid-morning', noon: 'midday', pm: 'mid-afternoon', late: 'near sunset' };   /* "late evening" reads as after sunset (review 4) */
+  var TIME_CAP = { early: 'Early morning', am: 'Mid-morning', noon: 'Midday', pm: 'Mid-afternoon', late: 'Near sunset' };
   var SHADOW = { early: 'long-w', am: 'mid-w', noon: 'short', pm: 'mid-e', late: 'long-e', none: 'none' };
   var LEN = { 'long-w': 3, 'long-e': 3, 'mid-w': 2, 'mid-e': 2, short: 1, none: 0 };
   var SHADOW_NAME = { 'long-w': 'long, toward the west', 'mid-w': 'shorter, toward the west', short: 'short, under the stick',
     'mid-e': 'shorter, toward the east', 'long-e': 'long, toward the east', none: 'no shadow' };
   var BLOCKS = { tree: true, fence: true, boy: true, cart: true, window: false, air: false };
-  var THING = { post: 'the stick', tree: 'the apple tree', fence: 'the wooden fence', boy: 'the boy', stake: 'the bean stake', gate: 'the gate post', cart: 'the garden cart', window: 'the clear glass window', air: 'the open air in the gap of the fence' };
-  var OWN = { post: "the stick's", tree: "the tree's", boy: "the boy's", stake: "the bean stake's", gate: "the gate post's" };
+  var THING = { post: 'the stick', tree: 'the apple tree', fence: 'the wooden fence', boy: 'the boy', stake: 'the bean stake', gate: 'the gatepost', cart: 'the garden cart', window: 'the clear glass window', air: 'the gap in the fence' };
+  var OWN = { post: "the stick's", tree: "the tree's", boy: "the boy's", stake: "the bean stake's", gate: "the gatepost's" };
   var SHORT = { tree: 'the tree', fence: 'the fence', boy: 'the boy', cart: 'the cart', window: 'the glass', air: 'open air' };
   var TILES = { p1: ['long in the morning', 'short at midday', 'long in the evening'], c3: ['long shadow', 'shorter shadow', 'shortest at noon', 'long again'] };
   var SHOWN = { p1: [1, 2, 0], c3: [2, 0, 3, 1] };   /* the order the tiles are laid out in (never already right) */
   /* SEQUENCE: each tile is one moment of the day on the model; a tap (world.pick, #1385) slides the sun there and the stick's shadow follows */
   var STEP = { 'long in the morning': 'early', 'short at midday': 'noon', 'long in the evening': 'late', 'long shadow': 'early', 'shorter shadow': 'am', 'shortest at noon': 'noon', 'long again': 'late' };
   var SPOT_NAME = { away: 'behind the stick, away from the sun', front: 'in front, toward the sun', side: 'off to the side, in the sun' };
-  var SL_TIME = { early: 'Early morning', late: 'Late evening', midday: 'Midday', lunch: 'Lunchtime' };
+  var SL_TIME = { early: 'Early morning', late: 'Near sunset', midday: 'Midday', lunch: 'Lunchtime' };
   function lenOf(n) { return LEN[SHADOW[n]]; }
   function answer(lv, d) {
     var id = lv && typeof lv === 'object' ? lv.id : lv; if (id !== 'A2' || !d) return null;
@@ -54,7 +54,7 @@
     if (d.k === 'sp') return TIME_CAP[d.sun] + ' sun. The stick blocks the light. Where will the dark spot fall?';
     if (d.k === 'st') return 'Make ' + WANT_CARD[d.want] + '. Where must the sun be?';
     if (d.k === 'sl') return SL_TIME[d.t] + '. Will ' + OWN[d.ob] + ' shadow be long, or short?';
-    if (d.k === 'sb') return 'The sun shines on ' + THING[d.ob] + '. Does the light stop there? Tap it. Does the light go through? Tap the ground behind it.';
+    if (d.k === 'sb') return 'Sunlight hits ' + THING[d.ob] + '. Tap where the light lands.';   /* on the thing (it stops there: a shadow) or on the ground behind (it goes through); review 4: one short line */
     if (d.k === 'sq') return (d.from[0] === 'p1' ? "Put the stick's shadow in order through the day." : 'Put the shadows in order, from morning to evening.') + (seqOn(d) ? ' Tap each shadow in turn.' : '');
     return '';
   }
@@ -94,8 +94,8 @@
     if (d.k === 'pr') return d.opts.map(function (o) { return { v: o, name: shName(o, d.ob) }; });
     if (d.k === 'sp') return d.opts.map(function (o) { return { v: o, name: SPOT_NAME[o] }; });
     if (d.k === 'st') return d.notches.map(function (n) { return { v: n, name: 'the sun at ' + SUN_NAME[n] }; });
-    if (d.k === 'sl') return [{ v: 'long', name: 'Long shadow' }, { v: 'short', name: 'Short shadow' }];
-    if (d.k === 'sb') return [{ v: 'shadow', name: 'Makes a shadow' }, { v: 'light', name: 'Light goes through' }];
+    if (d.k === 'sl') return [{ v: 'long', name: 'long shadow' }, { v: 'short', name: 'short shadow' }];   /* lower case: the core says "You picked long shadow" */
+    if (d.k === 'sb') return [{ v: 'shadow', name: 'the light stops: a shadow' }, { v: 'light', name: 'the light goes through' }];
     return [];
   }
   function howTo(d) {
@@ -123,7 +123,7 @@
   function seqTargets(d) { return orderOf(d).map(function (tx, i) { return { v: SHADOW[STEP[tx]], name: tx, oi: i }; }); }
   var TEXT = { WHY: WHY, LEN: LEN, sideOf: sideOf, SUN: SUN, SHADOW: SHADOW, SHADOW_NAME: SHADOW_NAME, BLOCKS: BLOCKS, TILES: TILES, SHOWN: SHOWN, answer: answer, ink: inkOf, card: card, speak: speak, why: why, targets: targetsOf, howTo: howTo, order: orderOf,
     parts: function (d) { return targetsOf(d).map(function (t) { return (d.k === 'pr' ? 'ghost-shadow:' : d.k === 'sp' ? 'spot:' : d.k === 'st' ? 'sun-station:' : 'bin:') + t.v; }); },
-    story: ['The valley needs a new almanac.', 'Prove every line. Will you help?'] };
+    story: ['The farmers plant by the sun.', 'Help fill the sun book!'] };
   W.TLGARDEN_TEXT = TEXT;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   if (typeof document === 'undefined') return;   /* node (the tests): the text above is all they read */
@@ -234,7 +234,7 @@
      Reb Binyomin also stands beside How to do it. (The far valley, #7, waits for the first scene whose camera sees the horizon: the Sun
      Court's frames look down on the court and never show it.) */
   var PIC = { hero: '/pics/garden-hero.webp', reb: '/pics/garden-cast-reb-binyomin.webp' };
-  var HERO_ALT = 'The Sky Garden at sunrise: a big sundial, a glass house and water running down a sand table', REB_ALT = 'Reb Binyomin, the almanac keeper';
+  var HERO_ALT = 'The Sky Garden at sunrise: a big sundial, a glass house and water running down a sand table', REB_ALT = 'Reb Binyomin, keeper of the sun book';
   function heroHtml(talk) { return '<div class="tlgg-hero"><img class="tlgg-heroim" src="' + PIC.hero + '" alt="' + esc(HERO_ALT) + '" decoding="async"><img class="tlgg-reb" src="' + PIC.reb + '" alt="' + esc(REB_ALT) + '" decoding="async">' +
     (talk ? '<div class="tlgg-talk"><b>Reb Binyomin:</b> ' + esc(talk) + '</div>' : '') + '</div>'; }
   var REB_TIP = '<div class="tlgg-tip"><img src="' + PIC.reb + '" alt="' + esc(REB_ALT) + '" decoding="async"><span><b>Reb Binyomin:</b> Find the sun first. Then tap.</span></div>';
@@ -514,7 +514,7 @@
   /* the two sort bins: the kit's own buttons (TLK) at the foot of the world; each names its bin in the card's words */
   function binsShow(d) { var b = G.bins; if (!b) { b = G.bins = document.createElement('div'); b.className = 'tlgg-bins'; G.el.appendChild(b);
       b.addEventListener('click', function (e) { var t = e.target.closest ? e.target.closest('[data-gv]') : null; if (!t || !G || !G.live || G.run) return; G.api.sound('game-sfx-click', { vol: 0.5 }); G.api.answer(t.getAttribute('data-gv')); }); }
-    var K = W.TLK; b.innerHTML = targetsOf(d).map(function (t) { var at = 'data-gv="' + esc(t.v) + '"'; return K ? K.quiet(t.name, at) : '<button type="button" class="tlk tlk-quiet" ' + at + '>' + esc(t.name) + '</button>'; }).join('');
+    var K = W.TLK; b.innerHTML = targetsOf(d).map(function (t) { var at = 'data-gv="' + esc(t.v) + '"'; var nm = t.name.charAt(0).toUpperCase() + t.name.slice(1); return K ? K.quiet(nm, at) : '<button type="button" class="tlk tlk-quiet" ' + at + '>' + esc(nm) + '</button>'; }).join('');
     b.style.display = 'flex'; b.style.opacity = '0'; b.style.pointerEvents = 'none'; G.binsOn = true; }
   function binsHide() { if (G && G.bins) { G.bins.style.display = 'none'; G.bins.innerHTML = ''; } if (G) G.binsOn = false; }
   function binsState() { if (!G || !G.bins || !G.binsOn) return; var live = G.live && !G.run; G.bins.style.opacity = G.live || G.run ? '1' : '0'; G.bins.style.pointerEvents = live ? 'auto' : 'none';
@@ -614,7 +614,7 @@
     if (G.run) { var r = G.run, f = Math.min(1, (t - r.t0) / r.dur), d = r.d, ob = d.ob || 'post';
       if (d.k === 'sq' || d.k === 'st') { SUN._fly = G.sunA; drawShade('post', '_fly', 1, d.k === 'st' ? Math.min(1, f * 1.5) : 0); delete SUN._fly; }   /* the shadow follows the sun as it slides */
       else if (d.k === 'sb' && !BLOCKS[ob] && ob !== 'air' && ob !== 'window') hideShades();
-      else drawShade(d.k === 'sp' ? 'post' : ob, r.station, f, Math.min(1, f * 1.5)); }
+      else drawShade(d.k === 'sp' ? 'post' : ob, r.station, f, d.k === 'sb' && BLOCKS[ob] ? 0 : Math.min(1, f * 1.5)); }   /* SORT on a thing that stops the light: no ray, which would run through it on screen (review 4) */
     else if (G.step && G.item && G.item.k === 'sq') { SUN._fly = G.sunA; drawShade('post', '_fly', 1, 0); delete SUN._fly; }   /* his taps so far: the shadow at the sun's place */
     else if (G.idle) drawShade('post', 'am', 1, 0);
   }
@@ -635,11 +635,15 @@
       hits.forEach(function (h) { var hx = h.x / dpr, hy = h.y / dpr, hr = h.r / dpr + 4, nx = Math.max(l, Math.min(l + ow, hx)), ny = Math.max(t, Math.min(t + oh, hy)); if (!hit && Math.hypot(nx - hx, ny - hy) < hr) hit = { y: hy, r: hr }; });
       if (!hit) return; var up = hit.y - hit.r - oh; el.style.top = Math.round(up >= w.t ? up : Math.min(w.b - oh, hit.y + hit.r)) + 'px'; } }); }
   function labelsAt3d() { if (!G.ew) return; var S = G.stage, w = winRect(G.item), v = _lv || (_lv = new S.THREE.Vector3());
-    [-1, 1].forEach(function (sx, i) { v.set(sx * ARC_R, ARC_Y + 0.15, ARC_Z).project(S.camera); labelPlace(G.ew[i], (v.x + 1) / 2 * w.W, (1 - v.y) / 2 * w.H, w, false); }); labelsApart(w);
+    var sortOff = G.item && G.item.k === 'sb';   /* SORT looks at the thing face on: when a foot-stone is off the screen its label hides (review 4: both labels side by side at the bottom meant nothing) */
+    [-1, 1].forEach(function (sx, i) { v.set(sx * ARC_R, ARC_Y + 0.15, ARC_Z).project(S.camera); var X = (v.x + 1) / 2 * w.W, Y = (1 - v.y) / 2 * w.H;
+      if (sortOff && (v.z > 1 || X < w.l - 10 || X > w.r + 10 || Y < w.t - 10 || Y > w.b + 10)) G.ew[i].style.display = 'none'; else labelPlace(G.ew[i], X, Y, w, false); }); labelsApart(w);
     labelsOffTargets((G.tg || []).filter(function (t) { return t.handle && t.state !== 'gone'; }).map(function (t) { var c0 = t.handle.getWorldPosition(new S.THREE.Vector3()), p = c0.clone().project(S.camera), e = c0.clone().add(new S.THREE.Vector3(Math.max(t.handle.scale.x, 1) / 2, 0, 0)).project(S.camera); return { x: (p.x + 1) / 2 * w.W, y: (1 - p.y) / 2 * w.H, r: Math.max(30, Math.abs(e.x - p.x) / 2 * w.W) }; }), 1, w);   /* each ring's own size on screen */
     var cs = null; try { cs = W.TLGAME.state && W.TLGAME.state(); } catch (e) {} if (cs && cs.screen && cs.screen !== 'play') { G.ew.forEach(function (e) { e.style.display = 'none'; }); }   /* the sun's labels belong to the question: never over the map, the opening or How to do it */
     if (G.alm) G.alm.style.visibility = w.W < w.H && ((G.item && G.item.k === 'sq') || (cs && cs.screen && cs.screen !== 'play')) ? 'hidden' : 'visible';   /* on a phone the order pad needs the corner, and the map's buttons too */
-    var yt = youTarget(); if (yt && yt.handle) { yt.handle.getWorldPosition(v); v.project(S.camera); labelPlace(G.you, (v.x + 1) / 2 * w.W, (1 - v.y) / 2 * w.H - 18, w, true); } else G.you.style.display = 'none'; }
+    var yt = youTarget(); if (yt && yt.handle) { yt.handle.getWorldPosition(v); v.project(S.camera); var yx = (v.x + 1) / 2 * w.W, yy = (1 - v.y) / 2 * w.H; labelPlace(G.you, yx, yy - 18, w, true);
+      if (youOverEW()) labelPlace(G.you, yx, yy + 22, w, false); } else G.you.style.display = 'none'; }   /* "You" never covers East or West (review 4): above his ring, or else below it */
+  function youOverEW() { var a = G.you.getBoundingClientRect(); return G.ew.some(function (e) { if (e.style.display === 'none') return false; var b = e.getBoundingClientRect(); return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom; }); }
   function sizeOnScreen(m, size) { if (!_v) _v = new G.stage.THREE.Vector3(); var c = G.stage.camera; m.getWorldPosition(_v); var dist = _v.distanceTo(c.position), H = G.el.clientHeight || 768; return size / (2 * dist * Math.tan(rad(c.fov) / 2)) * H; }
   function targetPx() { if (!G) return 0; if (G.binsOn && G.bins) { var m0 = 999; [].forEach.call(G.bins.querySelectorAll('[data-gv]'), function (b) { m0 = Math.min(m0, b.getBoundingClientRect().height); }); return Math.round(m0 === 999 ? 0 : m0); }
     if (!G.stage || G.stage.flat || !G.tg || !G.tg.length) return G.flat2 ? G.flat2.px : 0; var m = 999;
@@ -684,7 +688,7 @@
   function almMount() { var c = document.createElement('canvas'), ph = G.el.clientWidth < 700, w = ph ? 100 : 170, h = ph ? 66 : 112, dpr = Math.min(W.devicePixelRatio || 1, 2);
     c.width = w * dpr; c.height = h * dpr; c.className = 'tlgg-alm'; c.style.width = w + 'px'; c.style.height = h + 'px'; c.setAttribute('aria-hidden', 'true'); G.el.appendChild(c); G.alm = c; var cs0 = null; try { cs0 = W.TLGAME.state && W.TLGAME.state(); } catch (e) {} if (ph && cs0 && cs0.screen && cs0.screen !== 'play') c.style.visibility = 'hidden'; almDraw(); }
   function wake(n) { if (!G || !G.k) return; G.k.buds.forEach(function (b, i) { b.want = i < n ? 1 : 0; }); }
-  var CSS = '.tlgg-ink{position:absolute;right:18px;top:196px;max-width:260px;z-index:2;pointer-events:none;opacity:0;background:#f4e8cc;color:#3b3355;border-radius:10px;padding:7px 12px;font:600 16px/1.3 Georgia,serif;box-shadow:0 3px 10px rgba(40,30,10,.3)}' +
+  var CSS = '.tlgg-ink{position:absolute;right:18px;top:196px;max-width:260px;z-index:2;pointer-events:none;opacity:0;background:#f4e8cc;color:#3b3355;border-radius:10px;padding:7px 12px;font-weight:600;font-size:16px;line-height:1.3;font-family:inherit;box-shadow:0 3px 10px rgba(40,30,10,.3)}' +
     '.tlgg-ink.on{animation:tlggInk 2.4s ease forwards}@keyframes tlggInk{0%{opacity:0;transform:translateY(-14px) scale(.9)}12%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0}}' +
     '@media (max-width:600px){.tlgg-ink{top:auto;bottom:88px;right:12px;max-width:62vw;font-size:14px}}' +
     '.tlgg-on #tlg .tlg-card{background:#fffdf8}' +   /* opaque (review 3): nothing in the scene shows through the question */
@@ -837,8 +841,8 @@
     skills: [],   /* SCI is BOTH: the game masters no skill (the server's masters is empty); the lesson's check decides */
     covers: ['SCI.SKY.L03.02'],
     story: { lines: TEXT.story, say: TEXT.story.join(' ') },
-    words: { level: 'page', Level: 'Page', levels: 'pages', unit: 'line', units: 'lines', Units: 'Lines', item: 'prediction', trail: 'almanac', build: 'Prove', builds: 'proves', built: 'proved',
-      crossed: 'Page proved!', higher: 'The garden wakes up!', rule: 'Each right prediction writes one line in the almanac. 20 lines prove the page.', test: 'garden test', Test: 'Garden test', round: 'page', land: 'Tap your prediction' },
+    words: { level: 'page', Level: 'Page', levels: 'pages', unit: 'line', units: 'lines', Units: 'Lines', item: 'prediction', trail: 'sun book', build: 'Fill', builds: 'fills', built: 'filled',
+      crossed: 'Page filled!', higher: 'The garden wakes up!', rule: 'Each right answer writes a line in the sun book. 20 lines fill a page.', test: 'garden test', Test: 'Garden test', round: 'page', land: 'Tap your prediction' },
     answer: answer,
     liveGate: true,   /* the key gate (#1385): no answer lands before the targets have faded in; goLive calls api.live() */
     inputFor: function (it) { return it && it.d && it.d.k === 'sq' ? 'order' : 'world'; },
@@ -847,7 +851,7 @@
     show: function (it) { return { html: esc(card(it.d)), say: card(it.d), long: true, tag: 'The Sun Court' }; },
     missSay: function (it) { return why(it.d, pickNow()); },
     howTo: function (it) { var h = howTo(it.d); h.pic = REB_TIP; return h; },
-    mapTop: function () { return { html: (cssIn(), heroHtml("Let's prove each line together!")), say: "Reb Binyomin says: let's prove each line together!" }; },
+    mapTop: function () { return { html: (cssIn(), heroHtml("Let's fill the sun book together!")), say: "Reb Binyomin says: let's fill the sun book together!" }; },
     why: function (it) { return '<b style="font-size:22px;color:#7a4e12">' + esc(why(it.d, pickNow())) + '</b>'; },
     world: {
       mount: mount,
@@ -881,7 +885,9 @@
     if (G.stage.flat) { var fh = (G.flat2 && G.flat2.hits || []).filter(function (h) { return h.oi != null; }), gf = 999; fh.forEach(function (a, i) { fh.slice(i + 1).forEach(function (b) { gf = Math.min(gf, (Math.hypot(a.x - b.x, a.y - b.y) - a.r - b.r) / dpr); }); }); return fh.length ? Math.round(gf) : null; }
     var T = G.stage.THREE, c = (G.tg || []).filter(function (t) { return t.oi != null && t.handle; }).map(function (t) { var h = t.handle, p = h.getWorldPosition(new T.Vector3()), q = scr(p.x, p.y, p.z), b = h.userData.base ? h.scale.x / h.userData.base.x : 1; return { q: q, r: sizeOnScreen(h, (t.minPx || 1) * b) / 2 }; }), g = 999;
     c.forEach(function (a, i) { c.slice(i + 1).forEach(function (b) { g = Math.min(g, Math.hypot(a.q[0] - b.q[0], a.q[1] - b.q[1]) - a.r - b.r); }); }); return c.length ? Math.round(g) : null; }
-  function labelCheck() { if (!G || !G.ew) return { ok: false }; var r = G.ew.map(function (e) { var b = e.getBoundingClientRect(); return e.style.display !== 'none' && b.width > 0 ? [Math.round(b.left), Math.round(b.top)] : null; }); return { ok: r.every(Boolean) && r[0][0] < r[1][0], at: r }; }
+  function labelCheck() { if (!G || !G.ew) return { ok: false }; var r = G.ew.map(function (e) { var b = e.getBoundingClientRect(); return e.style.display !== 'none' && b.width > 0 ? [Math.round(b.left), Math.round(b.top)] : null; });
+    var shown = r.filter(Boolean), sortItem = G.item && G.item.k === 'sb', you = G.you && G.you.style.display !== 'none' && G.stage && !G.stage.flat ? youOverEW() : false;
+    return { ok: !you && (sortItem ? (shown.length < 2 || r[0][0] < r[1][0]) : (r.every(Boolean) && r[0][0] < r[1][0])), at: r, youOver: you }; }
   W.TLGARDEN = { state: function () { return G; }, targetPx: function () { return targetPx(); }, fit: fitCheck, fitFrame: function (d) { return fitFrame(d); }, cross: crossCheck, sort: sortCheck, labels: labelCheck, seqGap: seqGap };
 })();
 </script>
