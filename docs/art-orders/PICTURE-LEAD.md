@@ -54,6 +54,8 @@ in our Drive library, so that we can put them into the app appropriately." Order
    Ordered 11 openings (QUEUE PL-WR-1..11): G3 WRIT.ESSAY L04.01-.06 and G2 WRIT.PARA L03.04, .05, .06, .15, .16. Email sent 20:40 UTC.
    When they come: add m:{type:'photo',...,w:1100,h:825} to the hook (G3 WRIT.ESSAY is JSON style; G2 WRIT.PARA is JS style); keep the hook t.
    Remaining small gaps (1-5 each) are mostly math units; order only where a picture helps the question.
+10. 2026-12-11 22:23: all 11 PL-WR pictures came back (20:40), passed the picture rules, placed in their hooks (1100x825).
+   WRIT.ESSAY.L04.04: the scene held the jumbled tortoise facts, so they moved into hook t ("Yehoshua's page: ...").
 
 ## Decisions
 - A picture that breaks a rule in a small way is retouched (crosses, holly, a fold seam); the Drive original stays untouched. The HoS is told.
