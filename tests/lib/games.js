@@ -865,7 +865,7 @@ async function harbourPage(pg) {
         if (!Q('#tlg canvas')) bad('the harbour world (a canvas) is missing');
         if (golds() !== 1) bad('the map has exactly one gold button (got ' + golds() + ')');
         tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play' && Q('#tlg .tlg-pad'));
-        { const R0 = TLGAME.state().round, want = { 'f.': 'fill', h: 'fill', m: 'cents', '×': 'slide', '÷': 'slide', '+': 'step', '-': 'step' }[R0.item.op];   /* the first item may be a review from an earlier level */
+        { const R0 = TLGAME.state().round, want = { 'f.': 'fill', h: 'fill', m: 'pad', '×': 'slide', '÷': 'slide', '+': 'step', '-': 'step' }[R0.item.op];   /* the first item may be a review from an earlier level; D3 (m): he reads the tray and writes the total in dollars (G-E1X design, 2026-12-11) */
           if (R0.input !== want) bad('each item uses its own move (' + R0.item.lv + ' should be ' + want + ', got ' + R0.input + ')');
           if (R0.input === 'step' && (!Q('#tlg .tlg-line .tlg-lsvg') || document.querySelectorAll('#tlg .tlg-line [data-tlg="ln"]').length !== 5)) bad('the Ice Channel steps the boat on the depth line (the line, four step keys and Check)'); }
         fits('#tlg .tlg-pad', 'the depth line and its keys'); fits('#tlg .tlg-card', 'the question card');
