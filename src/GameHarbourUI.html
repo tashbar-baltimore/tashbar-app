@@ -367,8 +367,8 @@
       Z.gauge = new T.Group(); var post = S.box(0.16, DEPTH + 0.5, 0.16, 'wood', 0.6); post.position.set(-0.1, (DEPTH + 0.5) / 2, -0.12); Z.gauge.add(post);
       var paint = [new T.MeshStandardMaterial({ color: 0xece3cc, roughness: 0.6 }), new T.MeshStandardMaterial({ color: 0x2e4a63, roughness: 0.6 })];   /* painted cream and harbour blue, a gauge, not a barber's pole */
       for (i = 0; i < 10; i++) { var band = new T.Mesh(new T.BoxGeometry(0.5, DEPTH / 10 - 0.015, 0.08), paint[i % 2]); band.position.set(0.2, (i + 0.5) * DEPTH / 10, 0); Z.gauge.add(band); }   /* ten painted bands, one a tenth */
-      [5, 10].forEach(function (b) { var mk = S.box(0.7, 0.05, 0.1, 'brass', 0.5); mk.position.set(0.3, b * DEPTH / 10, 0.04); Z.gauge.add(mk); });
-      Z.mark = new T.Mesh(new T.ConeGeometry(0.16, 0.36, 3), new T.MeshStandardMaterial({ color: 0xffc83d, emissive: 0x8a5a00, emissiveIntensity: 0.4 })); Z.mark.rotation.z = Math.PI / 2; Z.mark.position.set(0.5, 0, 0.05); Z.gauge.add(Z.mark); Z.gauge.scale.set(1.7, 1, 1.7); Z.mark.scale.setScalar(1.5); sc.add(Z.gauge);   /* a gold arrow at his level; the post drawn wide, so it reads from the camera */
+      [5, 10].forEach(function (b) { var mk = S.box(0.56, 0.05, 0.1, 'brass', 0.5); mk.position.set(0.22, b * DEPTH / 10, 0.04);   /* the brass marks end with the bands */ Z.gauge.add(mk); });
+      Z.mark = new T.Mesh(new T.ConeGeometry(0.16, 0.36, 3), new T.MeshStandardMaterial({ color: 0xffc83d, emissive: 0x8a5a00, emissiveIntensity: 0.4 })); Z.mark.rotation.z = Math.PI / 2; Z.mark.position.set(0.56, 0, 0.05); Z.gauge.add(Z.mark); Z.gauge.scale.set(1.7, 1, 1.7); Z.mark.scale.setScalar(1.1);   /* review 12: the arrow sits on the bands, it no longer pokes the bow */ sc.add(Z.gauge);   /* a gold arrow at his level; the post drawn wide, so it reads from the camera */
       /* the boat: a plank hull with a pointed bow, a plaster cabin with a tile roof, and the crates for the shul */
       Z.boat = new T.Group(); var boatCode = Z.boatCode = new T.Group(); Z.boat.add(boatCode);   /* a wooden canal launch: pointed hull with a red stripe, a wheelhouse with windows and a pitched roof, a funnel, the shul's crates forward, the pilot at the stern */
       var hs = new T.Shape(); hs.moveTo(-0.85, -1.7); hs.lineTo(0.85, -1.7); hs.lineTo(0.85, 0.9); hs.quadraticCurveTo(0.85, 1.9, 0, 2.6); hs.quadraticCurveTo(-0.85, 1.9, -0.85, 0.9); hs.closePath();
@@ -398,7 +398,7 @@
       sc.add(Z.boat);
       /* the harbour models from the shared library (game-boat-2, game-lockgate-2, game-shul-2, game-house-2); the drawn ones stay if a model cannot load */
       S.model('game-boat-4').then(function (m) { if (!m || !Z || !Z.boat) return; var bb = new T.Box3().setFromObject(m), sz = bb.getSize(new T.Vector3()), k = 4.4 / (sz.z || 1);
-        m.scale.setScalar(k); m.rotation.y = Math.PI; m.position.set(0, 0.62 - 0.75 * k, 0.45); m.traverse(function (e) { if (e.isMesh) { e.castShadow = true; e.receiveShadow = true; } }); Z.boat.add(m); Z.boatCode.visible = false; }).catch(function () {});
+        m.scale.setScalar(k); m.rotation.y = Math.PI; m.position.set(0, 0.36 - 0.75 * k, 0.45);   /* review 12: sit lower, the green bottom paint under the water */ m.traverse(function (e) { if (e.isMesh) { e.castShadow = true; e.receiveShadow = true; } }); Z.boat.add(m); Z.boatCode.visible = false; }).catch(function () {});
       S.model('game-lockgate-3').then(function (m) { if (!m || !Z) return; var lw = WIDE / 2 - 0.05, lh = DEPTH + 0.6;
         Z.gates.forEach(function (gate) { gate.children.forEach(function (hg) { var sd = hg.userData.sd, leaf = m.clone(); leaf.scale.setScalar(lh / 3.2); leaf.rotation.y = sd > 0 ? Math.PI : 0; leaf.position.set(0, -lh / 2, 0);
           leaf.traverse(function (e) { if (e.isMesh) e.castShadow = true; }); hg.children.forEach(function (c) { c.visible = false; }); hg.add(leaf); }); }); }).catch(function () {});
