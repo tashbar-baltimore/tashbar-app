@@ -295,7 +295,13 @@
     /* the two slim plinths the brass sun arc stands on, east and west */
     [-1, 1].forEach(function (sx) { var pd = new T.Mesh(new T.CylinderGeometry(0.34, 0.42, ARC_Y, 20), S.mat('stone', 2, 1)); pd.position.set(sx * ARC_R, ARC_Y / 2 + 0.2, ARC_Z); sc.add(pd); });
     var arc = new T.Mesh(new T.TorusGeometry(ARC_R, 0.11, 10, 128, Math.PI), S.mat('brass', 24, 1, { rough: 0.42, metal: 0.25 })); arc.position.set(0, ARC_Y + 0.2, ARC_Z); arc.rotation.x = -rad(TILT); sc.add(arc);
-    Object.keys(SUN).forEach(function (n) { var p = sunPos(n), b = new T.Mesh(new T.SphereGeometry(0.19, 16, 12), S.mat('brass', 1, 1, { rough: 0.4, metal: 0.25 })); b.position.set(p.x, p.y + 0.2, p.z); sc.add(b); });
+    k.balls = {}; Object.keys(SUN).forEach(function (n) { var p = sunPos(n), b = new T.Mesh(new T.SphereGeometry(0.19, 16, 12), S.mat('brass', 1, 1, { rough: 0.4, metal: 0.25 }).clone()); b.position.set(p.x, p.y + 0.2, p.z); sc.add(b); k.balls[n] = b; });
+    /* the court wakes: 20 brass lamps along the wall top, one lit for each line he proves (wake), and the proven station's ball glows */
+    for (i = 0; i < 20; i++) { var th = a0 + al * (i + 0.5) / 20, lx = 10.3 * Math.sin(th), lz = 10.3 * Math.cos(th);
+      var cup = new T.Mesh(new T.CylinderGeometry(0.09, 0.06, 0.1, 12), S.mat('brass', 1, 1, { rough: 0.4, metal: 0.3 })); cup.position.set(lx, 0.55, lz); sc.add(cup);
+      var bud = new T.Mesh(new T.SphereGeometry(0.06, 10, 8), new T.MeshBasicMaterial({ map: texOf(T, 'glow', 1, 1), color: '#5a4a30', transparent: true, opacity: 1 })); bud.position.set(lx, 0.63, lz); sc.add(bud);
+      var fl = new T.Sprite(new T.SpriteMaterial({ map: texOf(T, 'glow', 1, 1), color: '#ffb02e', transparent: true, depthWrite: false, opacity: 1 })); fl.position.set(lx, 0.72, lz); fl.scale.set(0.001, 0.001, 1); fl.renderOrder = 6; sc.add(fl);
+      k.buds.push({ bud: bud, fl: fl, open: 0, want: 0 }); }
     /* the gnomon: one bronze upright on a round stone plinth, a brass ball on top; nothing crosses it */
     var pl = new T.Mesh(new T.CylinderGeometry(0.42, 0.5, 0.12, 40), [S.mat('stone', 2, 1), S.mat('stone', 1, 1), S.mat('stone', 1, 1)]); pl.position.y = 0.3; sc.add(pl);   /* a low plinth, so the stick's short shadow is never hidden under it */
     var post = new T.Mesh(new T.CylinderGeometry(0.07, 0.1, OBJ.post.h - 0.36, 20), S.mat('brass', 1, 4, { rough: 0.42, metal: 0.25, tint: '#d8b77a' })); post.position.y = 0.36 + (OBJ.post.h - 0.36) / 2; sc.add(post);
@@ -567,7 +573,8 @@
     var SL = G.stage && G.stage.sun; if (SL) { if (G.sunI0 == null) G.sunI0 = SL.intensity; SL.intensity = G.sunI0 * (1 - 0.65 * k.cover.material.opacity); }   /* under the thick cloud the court goes dim */
     k.halo.scale.setScalar(1.9 + Math.sin(time * 1.7) * 0.08);
     if (!G.api.reduce) { k.crown.rotation.z = Math.sin(time * 0.9) * 0.02; k.sky.forEach(function (s, i) { s.position.x += dt * (0.6 + i * 0.15); if (s.position.x > 260) s.position.x = -260; }); }
-    k.buds.forEach(function (b) { b.open += ((b.want ? 1 : 0) - b.open) * Math.min(1, dt * 4); var s = 0.001 + 0.5 * b.open; b.fl.scale.set(s, s, 1); b.bud.material.opacity = 1 - b.open; });
+    k.buds.forEach(function (b) { b.open += ((b.want ? 1 : 0) - b.open) * Math.min(1, dt * 4); var s = 0.001 + 0.5 * b.open; b.fl.scale.set(s * 2.6, s * 2.6, 1); b.bud.material.opacity = 1 - b.open; });
+    var pz = G.pulse && SUN[G.pulse.n] != null ? Math.max(0, 1 - (t - G.pulse.t) / 1400) : 0; Object.keys(k.balls).forEach(function (n) { var m = k.balls[n].material; m.emissive.set('#ffb640'); m.emissiveIntensity = G.pulse && n === G.pulse.n ? 0.25 + 1.6 * pz : 0; });   /* the proven station's ball flares, then keeps a warm glow */
     if (!G.live && G.liveAt && t >= G.liveAt && (G.tg.length || G.binsOn || (G.item && G.item.k === 'sq'))) goLive();   /* SEQUENCE: the order tiles open with the line too */
     var minPx = (G.el.clientWidth < 700 ? 52 : 64);
     G.tg.forEach(function (tg, i) {
@@ -778,7 +785,7 @@
     if (!G) return; var d = res.item.d, pick = ''; try { pick = String(W.TLGAME.state().round.typed); } catch (e) {}
     G.lastAns = now(); G.lastOk = !!res.ok; G.streak = res.ok ? res.streak : 0; G.live = false;
     if (res.ok) { G.proven = G.proven || []; G.proven.push(d.k === 'st' ? pick : d.k === 'sb' ? sbSun(d.ob) : d.k === 'sq' ? 'noon' : d.sun || 'am');
-      G.lines = Math.min(res.need || 20, res.stones || G.lines + 1); G.need = res.need || G.need; G.inkT = now(); almDraw(); inkShow(inkOf(d, pick)); wake(G.lines); setTimeout(function () { if (G) G.api.sound('game-sfx-page', { vol: 0.4 }); }, 200); }
+      G.lines = Math.min(res.need || 20, res.stones || G.lines + 1); G.need = res.need || G.need; G.inkT = now(); G.pulse = { n: G.proven[G.proven.length - 1], t: now() }; almDraw(); inkShow(inkOf(d, pick)); wake(G.lines); setTimeout(function () { if (G) G.api.sound('game-sfx-page', { vol: 0.4 }); }, 200); }
     if (G.stage && !G.stage.flat) { runFor(d, pick, !!res.ok); if (!res.ok) setTimeout(function () { if (G && G.item === d && G.stage && !G.stage.flat) glide(fitFrame(d), 500); }, 60); }   /* the card grows with the why line: keep the model clear of it */
     else if (G.stage && G.stage.flat) { var right0 = answer('A2', d); G.run = { station: d.k === 'st' ? (res.ok ? pick : right0) : d.k === 'sq' ? 'late' : d.k === 'sb' ? sbSun(d.ob) : d.sun, t0: now(), d: d };
       (G.tg || []).forEach(function (t) { t.state = t.v === pick ? (res.ok ? 'right' : 'mine') : (res.ok ? 'off' : 'gone'); });
@@ -817,7 +824,7 @@
       answer: answerIn,
       focus: function (f) { if (G) { G.aim = f.i; binsState(); } },
       scene: function (s) { if (s && s.kind === 'intro') heroIn(); if (!G) return; if (G.alm && G.el.clientWidth < G.el.clientHeight) G.alm.style.visibility = 'hidden';   /* on a phone the almanac never covers the map's buttons */ G.idle = true; G.item = null; binsHide(); if (G.stage && !G.stage.flat) { clearTargets(); G.run = null; hideShades(); glide(fitFrame(null), 1200); sunTo('am', 1200); } },
-      roundStart: function () { if (G) { if (G.alm) G.alm.style.visibility = 'visible'; G.idle = false; G.lines = 0; G.proven = []; G.inkT = 0; almDraw(); wake(0); G.dir.run(); } },
+      roundStart: function () { if (G) { if (G.alm) G.alm.style.visibility = 'visible'; G.idle = false; G.lines = 0; G.proven = []; G.inkT = 0; G.pulse = null; almDraw(); wake(0); G.dir.run(); } },
       roundEnd: function () { if (!G || !G.stage || G.stage.flat) { binsHide(); return; } clearTargets(); hideShades(); G.idle = true; glide(fitFrame(null), 1400); sunTo('am', 1400); G.api.sound('game-sfx-rise', { vol: 0.4 }); },
       px: function () { return targetPx(); },   /* B4: the smallest live target, read by TLGAME.targetPx() */
       pick: stepIn,
