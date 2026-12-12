@@ -641,6 +641,8 @@
       (h.example ? '<div class="tlg-ex"><b>Example:</b> ' + esc(h.example) + '</div>' : '') + (h.pic || '') + '<div class="tlg-acts">' + k.main('Back to my question', 'data-tlg="unhow"') + '</div></div>');
   }
 
+  function unhow() { var R = S.round; if (!R || S.screen !== 'how') return; S.screen = 'play'; drawPlay(); R.t0 = now(); }
+
   /* ---------- open and close ---------- */
   function close() {
     if (!S) return;
@@ -655,7 +657,7 @@
   }
   function onKey(e) {
     if (!S) return;
-    if (e.key === 'Escape') { e.preventDefault(); return close(); }
+    if (e.key === 'Escape') { e.preventDefault(); return S.screen === 'how' ? unhow() : close(); }   /* Escape in How to do it goes back to his question, not out of the game */
     if (S.screen !== 'play') return;
     if (S.round && S.round.shut) { if (!e.ctrlKey && !e.metaKey && !e.altKey) e.preventDefault(); return; }   /* the key gate: no key (1-9, Enter, Tab, letters) answers before the targets show */
     if (S.round && S.round.blocks) { if (e.key === 'Enter') { e.preventDefault(); block('ok'); } else if (e.key === 'Backspace') { e.preventDefault(); block('del'); } else if (e.key.length === 1 && /[A-Za-z'\u2019.,!?\-\u2014]/.test(e.key)) { e.preventDefault(); block(e.key); } return; }
@@ -706,7 +708,7 @@
     if (a === 'map') { sfx('tap'); return map(); }
     if (a === 'push') { S.push = !S.push; sfx(S.push ? 'toggleOn' : 'toggleOff'); return map(); }
     if (a === 'how') { sfx('tool'); return how(); }
-    if (a === 'unhow') { var R = S.round; S.screen = 'play'; drawPlay(); R.t0 = now(); return; }
+    if (a === 'unhow') return unhow();
     if (a === 'retry') return endRound();
     if (a === 'kingdom') { sfx('tap'); try { W.TLKINGDOM.open({ from: S.id }); } catch (x) {} return; }
   }
