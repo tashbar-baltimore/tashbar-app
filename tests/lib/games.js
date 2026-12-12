@@ -453,8 +453,8 @@ async function page(pg) {
           const BA = d => (d[0] % 2) ? String((d[0] % 10) * 10 + (d[1] % 10)) : 'a, b, c, d';
           TLGAME.register({ id: 'buildtest', name: 'Build test', answer: (lv, d) => BA(d), inputFor: it => (it.d[0] % 2) ? 'build' : 'order',
             build: () => [{ name: 'Beams', place: 'tens', value: 10 }, { name: 'Blocks', place: 'ones', value: 1 }], order: () => ['c', 'a', 'd', 'b'],
-            show: it => ({ html: 'Load {in}', say: 'build' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: { pick: p => oPicks.push(p) } });
-          let oPicks = [], oPickDone = false;
+            show: it => ({ html: 'Load {in}', say: 'build' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: { pick: (p, api) => { oPicks.push(p); oApi = api; } } });
+          let oPicks = [], oPickDone = false, oApi = null, oApiDone = false;
           TLGAME.open('buildtest', { from: 'test' });
           if (!(await waitFor(() => Q('#tlg [data-tlg="play"]')))) bad('build: the map did not open');
           else {
@@ -484,6 +484,15 @@ async function page(pg) {
                 oSeen = true;
                 if (document.querySelectorAll('#tlg .tlg-pad [data-tlg="o"]').length !== 5) { bad('order: four tiles and Undo'); break; }
                 if (TLGAME.isWorld() || !TLGAME.isLive()) bad('order: a game with no world input and no liveGate is not a world game and takes answers at once');
+                if (oPickDone && !oApiDone && oApi) {   /* api.order (G-E7): the scene places a tile as a tap does; Undo with 'del'; a bad index is refused; the last one answers */
+                  oApiDone = true; const n0 = oPicks.length;
+                  if (!oApi.order(1) || !oApi.order(2) || !oApi.order('del')) bad('api.order: placing tiles and Undo from the scene');
+                  if (TLGAME.state().round.typed !== 'a') bad('api.order: Undo from the scene takes the last tile back (got ' + TLGAME.state().round.typed + ')');
+                  if (oApi.order(1) || oApi.order(9)) bad('api.order: a tile already placed, or one that does not exist, is refused');
+                  oApi.order(3); oApi.order(0); oApi.order(2);
+                  if (oPicks.length - n0 !== 6) bad('api.order: the scene hears world.pick for every step it plays (got ' + (oPicks.length - n0) + ')');
+                  if (!(await waitFor(() => TLGAME.state().round && TLGAME.state().round.lock, 1000))) bad('api.order: the last tile answers');
+                  await sleep(300); continue; }
                 oPicks = [];
                 key('2'); tap('[data-o="2"]'); tap('[data-o="del"]');
                 if (TLGAME.state().round.typed !== 'a') bad('order: Undo takes the last tap back (got ' + TLGAME.state().round.typed + ')');
@@ -498,6 +507,7 @@ async function page(pg) {
             }
             if (!bSeen || !oSeen) bad('build: one round must use both build and order');
             if (oSeen && !oPickDone) bad('order: the world pick hook was never checked');
+            if (oPickDone && !oApiDone) bad('api.order: never checked (one round needs two order items)');
             if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000))) bad('build: right loads and right orders must end the round');
           }
           TLGAME.close(); await sleep(100);
