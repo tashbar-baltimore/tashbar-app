@@ -388,6 +388,16 @@
       S.model('game-lockgate-3').then(function (m) { if (!m || !Z) return; var lw = WIDE / 2 - 0.05, lh = DEPTH + 0.6;
         Z.gates.forEach(function (gate) { gate.children.forEach(function (hg) { var sd = hg.userData.sd, leaf = m.clone(); leaf.scale.setScalar(lh / 3.2); leaf.rotation.y = sd > 0 ? Math.PI : 0; leaf.position.set(0, -lh / 2, 0);
           leaf.traverse(function (e) { if (e.isMesh) e.castShadow = true; }); hg.children.forEach(function (c) { c.visible = false; }); hg.add(leaf); }); }); }).catch(function () {});
+      /* review 11 (player item 5): the stalls' goods, the crates and the cranes are library models; the drawn shapes stay only if a model cannot load */
+      Promise.all(['game-crate-2', 'game-fruit-crate', 'game-fish-ice', 'game-flour-sacks', 'game-wine-crate', 'game-crane-2'].map(function (id) { return S.model(id).catch(function () { return null; }); })).then(function (ms) { if (!Z) return;
+        Z.mdl = { crate: ms[0], fruit: ms[1], fish: ms[2], flour: ms[3], wine: ms[4], crane: ms[5] };
+        var shad = function (o) { o.traverse(function (e) { if (e.isMesh) { e.castShadow = true; e.receiveShadow = true; } }); return o; };
+        if (Z.mdl.fruit) (Z.stalls || []).forEach(function (st) { if (st === Z.mkt) return; st.children.forEach(function (c) { if (c.geometry && c.geometry.type === 'SphereGeometry') c.visible = false; }); var fc = shad(Z.mdl.fruit.clone()); fc.position.set(0, 0.89, 0); fc.scale.setScalar(1.6); st.add(fc); });
+        if (Z.mdl.crane) (Z.cranes || []).forEach(function (sw) { var crn = sw.parent; if (!crn) return; crn.children.forEach(function (c) { if (c !== sw) c.visible = false; }); crn.add(shad(Z.mdl.crane.clone())); });
+        if (Z.mdl.crate) { (Z.cranes || []).forEach(function (sw) { sw.children.forEach(function (c) { if (c.geometry && c.geometry.type === 'BoxGeometry') { c.visible = false; var cr = shad(Z.mdl.crate.clone()); cr.position.set(0, c.position.y - 0.3, 0); sw.add(cr); } }); });
+          if (Z.mktCrate) { Z.mktCrate.material = Z.mktCrate.material.clone(); Z.mktCrate.material.visible = false; var mc = shad(Z.mdl.crate.clone()); mc.position.y = -0.25; Z.mktCrate.add(mc); } }
+        if (Z.mkt && Z.mkt.visible && Z.mktKind) goods(Z.mktKind);
+      });
       S.model('game-house-2').then(function (m) { if (!m || !Z || !Z.quayHouses) return; var HUE = [0xffffff, 0xf4c2ac, 0xc6d8e8, 0xe6ded4, 0xd4e2c4];   /* review 10: every house was the same yellow; soft plaster colours down the hill */
         Z.quayHouses.forEach(function (q, k) { var o = m.clone(), hu = HUE[(k + 1) % HUE.length]; if (hu !== 0xffffff) o.traverse(function (e) { if (e.isMesh && e.material) { e.material = e.material.clone(); e.material.color.multiply(new (Z.S.THREE.Color)(hu)); } }); o.scale.setScalar(1.05 + (k % 2) * 0.1); o.position.set(q.x, q.y, q.z); o.rotation.y = -q.sd * Math.PI / 2;   /* each quay house faces the lock */
           var tint = [0xffffff, 0xffe6c8, 0xdbe7f4, 0xf2dcae, 0xe8f0dc][k % 5]; o.scale.multiplyScalar(1 + ((k * 7) % 3) * 0.08);   /* evenly: a stretch in height only pulled the windows and roof tiles */ if (tint !== 0xffffff) o.traverse(function (e) { if (e.isMesh && e.material) { e.material = e.material.clone(); e.material.color.multiply(new Z.S.THREE.Color(tint)); } });   /* no two neighbours alike: a warm, a blue, an ochre house, some a storey taller */
@@ -477,7 +487,10 @@
       var L = Math.min(Z.water.length - 2, Z.lock + (Z.busy ? 1 : 0)); Z.mktA = (it.d || [])[0] || 0; var ph = Z.S && Z.S.camera && Z.S.camera.aspect < 1; Z.mkt.position.set(-(WIDE / 2 + (ph ? 1.4 : 2.4)), lockY(L) + 0.85, -L * LOCK - (ph ? 5 : -3));   /* on a phone the stall stands nearer the water and ahead of the bow, inside the narrow view */ Z.mkt.rotation.y = Math.PI / 2; tray(Z.mktA, ((it.d || [])[1] || 0) % 100); goods(stallOf()); }
     function goods(kind) {   /* the stall's goods for this stop: fruit, fish on ice, sacks of flour, bottles of wine */
       var T = Z.S.THREE; if (!Z.mktFruit) { Z.mktFruit = Z.mkt.children.filter(function (c) { return c.geometry && c.geometry.type === 'SphereGeometry'; }); Z.mktGoods = new T.Group(); Z.mkt.add(Z.mktGoods); }
-      Z.mktFruit.forEach(function (c) { c.visible = kind === 'fruit'; }); var g = Z.mktGoods; while (g.children.length) g.remove(g.children[0]); if (kind === 'fruit') return;
+      Z.mktKind = kind; var g = Z.mktGoods; while (g.children.length) g.remove(g.children[0]);
+      var md = Z.mdl && Z.mdl[kind]; Z.mktFruit.forEach(function (c) { c.visible = kind === 'fruit' && !md; });
+      if (md) { var gm = md.clone(); gm.traverse(function (e) { if (e.isMesh) { e.castShadow = true; e.receiveShadow = true; } }); gm.position.set(0, 0.89, 0); if (kind === 'fruit') gm.scale.setScalar(1.6); g.add(gm); return; }   /* the library model for this stall's goods */
+      if (kind === 'fruit') return;
       var k, M = function (c, o) { return new T.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.6 }, o || {})); };
       if (kind === 'fish') { var ice = new T.Mesh(new T.BoxGeometry(1.9, 0.06, 0.9), M(0xe8f4f8, { roughness: 0.2 })); ice.position.set(0, 0.92, 0); g.add(ice); var fm = M(0x9fb3c2, { metalness: 0.5, roughness: 0.3 }); for (k = 0; k < 8; k++) { var f = new T.Mesh(new T.SphereGeometry(0.1, 10, 8), fm); f.scale.set(3.2, 0.8, 1); f.position.set(-0.6 + (k % 4) * 0.4, 0.99, -0.25 + Math.floor(k / 4) * 0.45); f.rotation.y = 0.3 * (k % 2 ? 1 : -1); g.add(f); } }
       if (kind === 'flour') { var sk = M(0xeee6d2, { roughness: 0.95 }); for (k = 0; k < 4; k++) { var sa = new T.Mesh(new T.CylinderGeometry(0.2, 0.24, 0.5, 12), sk); sa.position.set(-0.7 + k * 0.46, 1.14, 0); g.add(sa); } }

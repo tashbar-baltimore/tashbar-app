@@ -231,6 +231,40 @@ const MODELS = {
     const walk = merge(box(0, h + 0.26, -0.45, w, h + 0.32, 0.45, oak), tex(merge(box(0, h + 0.32, -0.47, 0.04, h + 1.1, -0.43, white), box(w - 0.04, h + 0.32, -0.47, w, h + 1.1, -0.43, white), box(0, h + 1.06, -0.47, w, h + 1.1, -0.43, white), box(0, h + 0.7, -0.47, w, h + 0.73, -0.43, white)), 'game-tex-slate', 0.3));
     const hinge = tex(merge(box(-0.06, 0.3, -0.18, 0.06, 0.55, 0.18, C.funnel), box(-0.06, h - 0.55, -0.18, 0.06, h - 0.3, 0.18, C.funnel)), 'game-tex-slate', 0.4);
     return { parts: [P('leaf', merge(leaf, brace, beam, walk, hinge))] }; },
+  /* the market and dock props (review 11, player item 5: "fruit balls, bottles, crates and cranes are code shapes: library models") */
+  'game-crate-2': () => { const w = 0.7, h = 0.5, d = 0.6, x = w / 2, z = d / 2, dk = '#5e4128';   /* a planked shipping crate: base at y = 0, centred */
+    const body = tex(box(-x, 0, -z, x, h, z, '#a8794c'), 'game-tex-planks', 0.6, '#a07650');
+    const slats = [0.06, h / 2, h - 0.06].map(y => merge(box(-x - 0.012, y - 0.04, -z - 0.012, x + 0.012, y + 0.04, z + 0.012, dk)));
+    const posts = [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => box(a * x - 0.05 * (a > 0 ? 1 : 0) - (a < 0 ? 0.012 : -0.012), 0, b * z - (b > 0 ? 0.05 : 0) - (b < 0 ? 0.012 : -0.012), a * x + (a < 0 ? 0.05 : 0) - (a < 0 ? 0.012 : -0.012), h, b * z + (b < 0 ? 0.05 : 0) - (b < 0 ? 0.012 : -0.012), dk));
+    return { parts: [P('crate', merge(body, ...slats, ...posts))] }; },
+  'game-fruit-crate': () => { rs = 71; const w = 1.0, h = 0.26, d = 0.6, x = w / 2, z = d / 2, t = 0.04, wood = '#a8794c';   /* an open crate heaped with apples, oranges and pears */
+    const crate = tex(merge(box(-x, 0, -z, x, 0.04, z, wood), box(-x, 0, -z, x, h, -z + t, wood), box(-x, 0, z - t, x, h, z, wood), box(-x, 0, -z, -x + t, h, z, wood), box(x - t, 0, -z, x, h, z, wood)), 'game-tex-planks', 0.5, '#a07650');
+    const F = ['#c8352a', '#e8892a', '#b9c24a', '#d8432e', '#f0a030'], fruit = [];
+    for (let k = 0; k < 2; k++) for (let i = 0; i < 6; i++) for (let j = 0; j < 3; j++) { const r = 0.068 + ((i * 7 + j * 3 + k) % 3) * 0.008; fruit.push(move(ico(r, 1, F[(i * 3 + j + k * 2) % F.length], 0.04), -x + 0.1 + i * 0.16 + k * 0.08, 0.12 + k * 0.1 + r * 0.6, -z + 0.12 + j * 0.18 + k * 0.06)); }
+    return { parts: [P('fruit', merge(crate, ...fruit.slice(0, 32)))] }; },
+  'game-fish-ice': () => { rs = 83; const w = 1.9, d = 0.9;   /* fish laid on a tray of crushed ice: top of the tray at y = 0.08 */
+    const tray = merge(box(-w / 2, 0, -d / 2, w / 2, 0.08, d / 2, '#e8f4f8'), ...Array.from({ length: 26 }, (_, i) => move(ico(0.05, 0, '#f6fbfd', 0.3), -w / 2 + 0.08 + (i * 0.37) % (w - 0.16), 0.08, -d / 2 + 0.08 + ((i * 0.23) % (d - 0.16)))));
+    const fish = []; for (let i = 0; i < 8; i++) { const fx = -0.72 + (i % 4) * 0.48, fz = i < 4 ? -0.18 : 0.2;
+      fish.push(move(merge(scale(ico(0.1, 1, '#9fb3c2', 0), 3.2, 0.8, 1), move(scale(cyl(0.11, 0, 0.16, 4, '#7d93a4'), 1, 1, 0.25), 0, 0, 0)), fx, 0.14, fz));
+      fish.push(move(xf(scale(cyl(0.1, 0, 0.18, 3, '#7d93a4'), 1, 1, 0.3), v => [-v[1] - 0.3, v[0] * 0.8, v[2]]), fx, 0.14, fz)); }
+    return { parts: [P('fish', merge(tray, ...fish))] }; },
+  'game-flour-sacks': () => { const S0 = '#eee6d2', tie = '#7a5a36', sacks = [];   /* four tied sacks of challah flour in a row, 0.46 apart, centred */
+    for (let k = 0; k < 4; k++) { const sx = -0.69 + k * 0.46; sacks.push(move(merge(cyl(0.21, 0.24, 0.4, 12, S0), cyl(0.1, 0.21, 0.12, 12, S0, { y0: 0.4 }), cyl(0.05, 0.05, 0.05, 8, tie, { y0: 0.52 }), cyl(0.08, 0.04, 0.08, 8, S0, { y0: 0.57 })), sx, 0, 0)); }
+    return { parts: [P('sacks', merge(...sacks))] }; },
+  'game-wine-crate': () => { const w = 1.9, d = 0.75, x = w / 2, z = d / 2, wood = '#a8794c', glass = '#3a0e1a', bottles = [];   /* a low crate of kosher wine bottles (no labels with words): base at y = 0 */
+    const crate = tex(merge(box(-x, 0, -z, x, 0.04, z, wood), box(-x, 0, -z, x, 0.14, -z + 0.04, wood), box(-x, 0, z - 0.04, x, 0.14, z, wood), box(-x, 0, -z, -x + 0.04, 0.14, z, wood), box(x - 0.04, 0, -z, x, 0.14, z, wood)), 'game-tex-planks', 0.5, '#a07650');
+    for (let k = 0; k < 10; k++) { const bx = -0.72 + (k % 5) * 0.36, bz = -0.18 + Math.floor(k / 5) * 0.36;
+      bottles.push(move(merge(cyl(0.06, 0.065, 0.24, 12, glass), box(-0.061, 0.08, -0.061, 0.061, 0.15, 0.061, '#f1e9d8'), cyl(0.024, 0.06, 0.06, 12, glass, { y0: 0.24 }), cyl(0.022, 0.022, 0.08, 10, glass, { y0: 0.3 }), cyl(0.026, 0.026, 0.03, 10, '#c9a24a', { y0: 0.37 })), bx, 0.04, bz)); }
+    return { parts: [P('wine', merge(crate, ...bottles))] }; },
+  'game-crane-2': () => { const iron = '#2a2a2e';   /* a wooden quay crane: granite foot, planked mast with rungs, a jib leaning out to +z, a strut, an iron pulley at (0, 4.25, 3.6) where the rope hangs */
+    const foot = tex(box(-0.55, 0, -0.55, 0.55, 0.25, 0.55, '#9a958c'), 'game-tex-granite', 0.6);
+    const mast = tex(box(-0.17, 0.25, -0.17, 0.17, 4.3, 0.17, '#8a6038'), 'game-tex-planks', 0.5, '#8a6038');
+    const rungs = []; for (let y = 0.6; y < 3.9; y += 0.4) rungs.push(box(-0.2, y, 0.17, 0.2, y + 0.04, 0.21, '#5e4128'));
+    const rot = (g, a, oy, oz) => xf(g, v => [v[0], oy + (v[1]) * Math.cos(a) - v[2] * Math.sin(a), oz + v[1] * Math.sin(a) + v[2] * Math.cos(a)]);
+    const jib = rot(tex(box(-0.12, -0.12, -0.3, 0.12, 0.12, 4.0, '#8a6038'), 'game-tex-planks', 0.5, '#8a6038'), -0.06, 4.05, 0);
+    const strut = rot(tex(box(-0.07, -0.07, 0, 0.07, 0.07, 2.4, '#7a5532'), 'game-tex-planks', 0.4, '#7a5532'), -0.75, 2.6, 0.1);
+    const pulley = merge(move(xf(cyl(0.13, 0.13, 0.08, 14, iron), v => [v[1] - 0.04, v[0], v[2]]), 0, 4.25, 3.6), box(-0.06, 4.25, 3.52, 0.06, 4.33, 3.68, iron), box(-0.25, 4.0, -0.25, 0.25, 4.12, 0.25, iron));
+    return { parts: [P('crane', merge(foot, mast, ...rungs, jib, strut, pulley))] }; },
   'game-bollard-2': () => ({ parts: [P('bollard', merge(cyl(0.26, 0.26, 0.06, 14, C.funnel), cyl(0.2, 0.14, 0.24, 14, C.funnel, { y0: 0.06, open: true }), cyl(0.14, 0.16, 0.12, 14, C.funnel, { y0: 0.3, open: true }), cyl(0.16, 0.26, 0.07, 14, C.funnel, { y0: 0.42, open: true }), cyl(0.26, 0.2, 0.1, 14, C.funnel, { y0: 0.49 })))] }),
   /* the boy (him, the player): 1.4 m, a kippah, a white long-sleeved shirt, tzitzis strings, dark trousers. Parts: head, armL, armR, legL, legR */
   'game-boy': () => person({ h: 1.0, shirt: C.shirt, pants: C.pants, kippah: true }),
