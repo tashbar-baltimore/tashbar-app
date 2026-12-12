@@ -47,6 +47,15 @@
     if (b === 100) return ['Hundredths go 2 places after the point.', 'Only one digit? Put a 0 in the tenths place first.', 'Like this: ' + ex + ' hundredths is 0.0' + ex + '.'];
     return ['What number times ' + b + ' makes 100? It is ' + (100 / b) + '.', 'Times the top number by the same number: ' + a + ' × ' + (100 / b) + '.', 'That many hundredths. Hundredths go 2 places after the point.'];
   }
+  function trayCard(d, c) {   /* review 11 item 4: the tray as big pictures with big counts, readable on a phone (was one 13 px line) */
+    var di = Math.floor(c / 10), pe = c % 10,
+      chip = function (svg, n, one, many) { return '<span style="display:inline-flex;flex-direction:column;align-items:center;margin:0 .25em;opacity:' + (n ? 1 : 0.45) + '"><span style="display:inline-flex;align-items:center;gap:.12em;font-size:.75em;font-weight:800">' + svg + '× ' + n + '</span><span style="font-size:.4em;font-weight:600">' + (n === 1 ? one : many) + '</span></span>'; },
+      bill = '<svg width="1.6em" height="0.9em" viewBox="0 0 48 26" aria-hidden="true"><rect x="1" y="1" width="46" height="24" rx="3" fill="#6fae6a" stroke="#2f5f2c" stroke-width="2"/><ellipse cx="24" cy="13" rx="7" ry="8" fill="#cfe6c4" stroke="#2f5f2c" stroke-width="1.5"/></svg>',
+      dime = '<svg width="0.8em" height="0.8em" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#d9dde2" stroke="#6b7480" stroke-width="2"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#9aa2ad" stroke-width="1.2"/></svg>',
+      penny = '<svg width="0.9em" height="0.9em" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#c8784a" stroke="#7a3f1f" stroke-width="2"/><circle cx="12" cy="12" r="7" fill="none" stroke="#9c5531" stroke-width="1.2"/></svg>';
+    return '<span style="display:block;font-size:.4em;font-weight:600">On the tray:</span><span style="display:flex;justify-content:center;align-items:flex-end;flex-wrap:wrap;line-height:1.15;margin:.05em 0 .15em">' +
+      chip(bill, d, 'dollar bill', 'dollar bills') + chip(dime, di, 'dime', 'dimes') + chip(penny, pe, 'penny', 'pennies') + '</span>';
+  }
   function lvOf(id) { try { return window.TLGAME.state().view.levels.filter(function (l) { return l.id === id; })[0]; } catch (e) { return null; } }
   function example(it) {
     var lv = lvOf(it.lv); if (!lv) return '';
@@ -538,7 +547,7 @@
       if (op === 'f%') return { pre: a + '/' + b + ' = ', post: ' %', text: a + '/' + b + ' = ?%', say: a + ' over ' + b + ' is what percent?' };
       if (op === 'f.') return { pre: a + '/' + b + ' = ', text: a + '/' + b + ' as a decimal', say: a + ' over ' + b + ' as a decimal' };
       if (op === 'h') return { pre: a + ' = ', post: ' hundredths', text: a + ' is how many hundredths?', say: a + ' is how many hundredths?' };
-      if (op === 'm') { var sm = purse(a, b); return { html: '<span style="display:block;font-size:.4em;line-height:1.3;font-weight:600">On the tray: ' + sm + '</span>${in}', text: 'On the tray: ' + sm + '. How many dollars?', say: 'On the tray: ' + sm.replace(/, ([^,]*)$/, ', and $1') + '. How many dollars is that?' }; }   /* the lesson's own kind: bills, dimes and pennies to a total in dollars; the tray in the scene shows the same */
+      if (op === 'm') { var sm = purse(a, b); return { html: trayCard(a, b) + '${in}', text: 'On the tray: ' + sm + '. How many dollars?', say: 'On the tray: ' + sm.replace(/, ([^,]*)$/, ', and $1') + '. How many dollars is that?' }; }   /* the lesson's own kind: bills, dimes and pennies to a total in dollars; the tray in the scene shows the same */
       if (it.lv === 'K5') return { pre: b + ' × $' + a + ' = $', text: b + ' cans at $' + a + ' each. How many dollars in all?', say: b + ' cans at ' + a + ' dollars each. How many dollars in all?' };
       if (op === '%.') return { pre: a + '% = ', text: a + '% as a decimal', say: a + ' percent as a decimal' };
       var st9 = window.TLGAME.state && window.TLGAME.state(), md = st9 && st9.round && st9.round.mode;
