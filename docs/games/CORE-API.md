@@ -21,8 +21,9 @@ GC_GAMES.sky = {
     /* ... */
   ],
   answer: function (lv, d) { /* the ONE right answer for item d of level lv, as a string; null if d is not an item of lv */ },
-  target: function (grade) { return grade <= 3 ? 4000 : 3000; },   /* ms per answer for mastery speed */
-  masters: { 'MATH.OPS.L03.03': ['A1','A2','A3','A4','A5','A6','S1','S2'] }   /* skill -> levels that master it (GAME skills only) */
+  target: function (grade, lvId) { return grade <= 3 ? 4000 : 3000; },   /* ms per answer for mastery speed; lvId (optional) lets a level that is played by moving tiles or a line have a longer goal than a typed one. Chapter tests use target(grade) */
+  masters: { 'MATH.OPS.L03.03': ['A1','A2','A3','A4','A5','A6','S1','S2'] },   /* skill -> levels that master it (GAME skills only) */
+  practices: []   /* optional: BOTH skills the game practises but never masters, e.g. ['SCI.SKY.L03.02'] (a BOTH game has masters: {}) */
 };
 ```
 The server never trusts the page: it re-checks every answer with `answer()`, and refuses an item that is not in its level.
@@ -30,8 +31,10 @@ The server never trusts the page: it re-checks every answer with `answer()`, and
 ## A game is curriculum: today's list (school 2026-12-02)
 Every skill id your game lists as a key of `masters` joins the boy's day by itself (`src/DailyPlan.js` `tdlGameFor_`): when his next Reading, Writing or Math step is that lesson and he still has a level open in your game, his line for that subject IS your game (item `game: { id, name, skill: 'GAME.<id>' }`), the home's Start opens `TLGAME.open(id, { from: 'today' })`, and one full round (`GC.MIN_Q`+ answers, the core counts it in `st.days[day].f`) covers the line. So list in `masters` exactly the skills your game really teaches. Nothing else to wire.
 
+**BOTH games: `practices` (docs/GAME-PLAN.md section 8 item 2: "For BOTH and LESSON skills, the lesson check decides").** A game whose skills are BOTH skills (science, for example) keeps `masters: {}` and lists those skill ids in `practices` (each one must be the `skill` of one of its levels, and never also a `masters` key; the game checks, `tests/lib/gamecheck.js`, check this). The game never marks one of them mastered: its levels give evidence only, and the lesson's own check decides. They join the boy's day as the practice part (`src/DailyPlan.js` `tdlPracticeFor_`), on any line (Reading, Writing, Math, Science or Social Studies): while he is still on that skill his line stays the lesson, so he learns it first. Once the server has paid him "Mastered <id>" for a skill your game practises, his next line in that subject IS your game, the same `game` item as above, and one full round covers it. A full round played on or after that pass day means the practice is no longer due, so the line goes back to his next lesson (about half lesson, half game, as BOTH means). The review leaves these skills to the game too (`register.skills`, below; `ycReviewDue_`). A line a `masters` game already holds stays that game. A skill in neither `masters` nor `practices` gets nothing new.
+
 ## Server calls (the core)
-- `gcMine(token, sid, game)` -> `{ ok, game, name, grade, target, levels:[{id, name, ch, op, skill, items, state:'new'|'working'|'placed'|'mastered', best, days}], chapters, boss, cur, placed, today:{cents, cap, rounds, ms}, rates, masteredSkills }`
+- `gcMine(token, sid, game)` -> `{ ok, game, name, grade, target, levels:[{id, name, ch, op, skill, items, state:'new'|'working'|'placed'|'mastered', best, days, target}], chapters, boss, cur, placed, today:{cents, cap, rounds, ms}, rates, masteredSkills }`
 - `gcSave(token, sid, game, round)` with `round = { id, mode:'place'|'play'|'boss', lv (a level id; a chapter id for boss), push, answers:[{lv, d, g, ms, h}] }` (at most 40 answers; h = he opened How to do it) -> `{ ok, paid:[{why, cents}], cents, bad, today, best, newBest, qualified, mastered:[levels], placedNow:[levels], bossWon, masteredSkills:[ids], levels, cur, boss, balance }`
 - Independent Study: `gcBucketLine_(sid, game, day)` gives his game line (`{t:'game', skill:'GAME.<id>', done}`); a list line `{t:'game', k:'<id>'}` puts a game in a bucket; the standard list has The Sky Bridges.
 
@@ -49,7 +52,7 @@ TLGAME.register({
   id: 'sky',
   name: 'The Sky Bridges',
   subj: 'Math', icon: '🌉', blurb: 'Math facts: every right answer lays a stone on the bridge',   /* its Game Pavilion tile and its subject on a boy's list */
-  skills: ['MATH.OPS.L03.03', '...'],   /* exactly the server's masters keys (a test checks): review leaves these to the game (TLGAME.practises) */
+  skills: ['MATH.OPS.L03.03', '...'],   /* exactly the server's masters keys plus its practices list (a test checks): review leaves these to the game (TLGAME.practises) */
   covers: /^MATH\.OPS\.L0[3-6]\./,   /* the lessons it practises (RegExp or list of ids): their Done screen offers "Practice game: <name>" (TLGAME.gameFor) */
   story: { lines: ['...'], say: '...' },        /* the opening, 10 seconds or less */
   answer: function (lv, d) { return 0; },        /* the right answer on the page (instant feedback); the server re-checks every one */
@@ -92,6 +95,8 @@ TLGAME.register({
      e.g. "+ 0.01") and the arrow keys (PageUp and PageDown for big) move it, Enter or Check answers; only the marks the game gives are
      labelled (label only the tenths for "count the hundredths"); the answer is the value where it stops, or with count: true the number of
      steps from min; values are counted in whole steps, so 0.1 + 0.2 never drifts; each move calls world.line({ k, n, value, item }).
+     zoomBare: true (fill) leaves the numbers off the hundredths zoom while he works (its ends would print the tenth he must find,
+     0.6 for 6/10); after a miss they come back to explain.
      slide (G-E1X): slide(item) gives { digits: '564', at: 0, hi: 4, lo: -3 }; at is the place of the last digit (0 ones, -1 tenths, 2
      hundreds); the load of digit tiles slides along the place-value arm (◀ ▶ or the arrow keys), the point fixed; a 0 tile fills every empty
      column between the load and the point (564 slid one left is 5 6 4 0; slid three right is 0.564), so the tiles always spell the answer;
@@ -99,23 +104,29 @@ TLGAME.register({
      cents (G-E1X): cents(item) gives { pre: '$7 and', coins: [{ name: 'dime', value: 10 }, { name: 'penny', value: 1 }], max: 99 }; he taps a
      coin (or the keys 1-4) to lay it out, Undo or Backspace takes the last back; the tray shows the coins and the cents laid out, never the
      dollars added in; the answer is the number of cents; a miss says "You laid out 7 dimes, 9 pennies"; each change calls world.cents({ cents, item }).
+     A fill gauge of hundredths (50 or more steps, a multiple of 10) gets a zoom beside it on the tenth he is in, its lines 22 units apart, so he can count them.
+     He can also tap or drag on the gauge, its zoom or the line to set his mark there (the step keys and arrow keys still work).
      While he works with build, fill, step, slide or cents, his value never shows in the question's {in}. */
   inputFor: function (item) { return 'spot'; }, spot: function (item) { return ['We', 'saw', 'dovid', 'today.']; }, blocks: function (item) { return ['c', 'a', 'n', "'", 't']; }, targets: function (item) { return [{ v: 'atlantic', name: 'the Atlantic Ocean' }, { v: 'pacific', name: 'the Pacific Ocean' }]; },
   pad: { neg: true, dot: true },                  /* optional (2026-12-03): a minus key (−) and a point key (.) on the pad, for integers and decimals; the page and the server both count the same number typed another way as right (".75" for 0.75, "7.0" for 7; gcSame_) */
   howTo: function (item) { return { steps: ['...', '...'], example: '...', pic: '' }; },   /* every item has a How to do it box */
-  why: function (item) { return svgOrHtml; },   /* the picture shown for 2 s after a miss (array, number line, map) */
+  why: function (item, his) { return svgOrHtml; },   /* the picture shown for 2 s after a miss (array, number line, map); his: what he answered (G-E1X, 2026-12-09), so it can name his mistake */
   world: {
     mount: function (el, api) {},  /* build your 3D world in el; api: { flat, reduce, sfx(name), say(text), sound(id, { vol, rate }), music(id), answer(v), live(ms), px(n) } */
     /* sound(id): a kit world sound or jingle (docs/games/ART-KIT.md), e.g. api.sound('game-sfx-stone-2', { rate: 1 + 0.03 * streak }); music(id): one kit loop ('' stops it).
        The core already plays the map, round and chapter-test music and the start, chapter and mastery jingles; register({ music: { map, play, boss } }) picks other kit loops. */
     item: function (item) {},      /* a new item is up (with liveGate: call api.live() once its targets are on screen) */
     answer: function (res) {},     /* res: { ok, item, ms, streak, stones, need, n (answers so far) } - make the world react within 100 ms */
+                                   /* on a right answer it may return a number of ms (up to 1600) for the core to wait before the next item, so the boy sees the move (the Harbour: the lock fills, the gates swing, the boat glides) */
     roundEnd: function (sum) {},   /* sum: { right, of, stars, medianMs, best, newBest, cents, qualified, mastered } */
     finale: function (o, api) { return 1600; },   /* optional: the goal was just reached (o: { stones, need, mode, lv }); play your big moment (a door swings open) and return how many ms to show it, at most 2000. The round is saved meanwhile; the end card waits for it. Not called when he closes mid-round. */
     destroy: function () {}
   },
   follow: function (item) { return null; },   /* optional (G-E3, 2026-12-03): after a right answer in a round, the data of another item of the SAME level to come next (e.g. the same word in a new sentence); it arrives with item.follow = true; null for none */
+  ramp: function (levelId, stones, items) { return null; },   /* optional (G-E1X, 2026-12-09): in a round (not placement), the items to draw from at this point (stones: right answers so far), so a level climbs from easy to hard inside one run; null or [] for all of them */
+  pace: function (ms, best, round) { return null; },   /* optional (G-E1X, 2026-12-09): his pace told in the game's story, in place of the "n seconds a <item>" pill (shown after 5 answers at 80% right). ms: his median ms per right answer; best: his best on this level (ms) or null. Return a short line ("Shabbos is 2 hours away"), '' for no pill, or null for the core's own */
   reviewOk: function (cur, other) { return other.op === cur.op; },   /* optional (G-E3, 2026-12-03): which earlier levels (level objects) may mix into a round as review and as the easier items after two misses; default: all */
+  levelFor: function (cur, stones, earlier) { return stones % 3 === 2 ? 'D2' : null; },   /* optional (G-E1X, 2026-12-12): the earlier level of the next item in play (a carry-over at fixed gates); only a finished earlier level the round may mix in counts, and never when his 12 answers on his own level would slip out of reach */
   /* optional hooks (G-E1G, 2026-12-02): a game that grows chapter by chapter shows its own progress, goals and story with them */
   mapTop: function (view) { return { html: '<svg>...</svg>', say: '...' }; },   /* a picture or story moment at the top of the map screen (html, or { html, say }) */
   hud: function (round) { return TLK.pill('now', 'Goal: ...'); },             /* button-kit pills on the play screen's top bar (redrawn every item) */

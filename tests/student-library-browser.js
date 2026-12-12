@@ -2,9 +2,11 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path'), {chromium} = require('playwright');
 const root = path.resolve(process.env.TL_OUT||'web/dist');
-const types={'.html':'text/html','.js':'text/javascript','.json':'application/json','.png':'image/png','.webp':'image/webp'};
+const types={'.html':'text/html','.js':'text/javascript','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp'};
 (async()=>{
  const r=path.join(root,'read','code-aleph');
+ /* 7 school stories + every Code Aleph book the build made (tools/student-aleph.js BOOKS). */
+ const SPINES=7+require('../tools/student-aleph.js').BOOKS.filter(b=>fs.existsSync(path.join(r,b.dir,'index.html'))).length;
  const index=fs.readFileSync(path.join(r,'index.html'),'utf8');
  const chapters=[...index.matchAll(/<li><a href="(ch\d\d\.html)">/g)];
  assert.equal(chapters.length,40);
@@ -40,9 +42,9 @@ const types={'.html':'text/html','.js':'text/javascript','.json':'application/js
   },id);
   await asKid('FIXTURE-A'); await p.getByRole('button',{name:'Take a book out'}).click();
   const frame = p.frameLocator('#shk-student-reader iframe');
-  await frame.getByRole('heading',{name:'Take a book out'}).waitFor(); assert.equal(await frame.locator('.shelf section').count(),9);
+  await frame.getByRole('heading',{name:'Take a book out'}).waitFor(); assert.equal(await frame.locator('.shelf section').count(),SPINES);
   const entries=await frame.locator('.spine').evaluateAll(xs=>xs.map(x=>[x.dataset.bookResume,x.pathname,x.querySelector('strong').textContent]));
-  assert.equal(new Set(entries.map(x=>x[0])).size,9);
+  assert.equal(new Set(entries.map(x=>x[0])).size,SPINES);
   for(const [handle,href,title] of entries){
    const file=path.join(root,href.endsWith('/')?href+'index.html':href);
    assert.ok(fs.readFileSync(file,'utf8').includes('<h1>'+title+'</h1>'),handle+' opens a real matching book');
@@ -53,7 +55,7 @@ const types={'.html':'text/html','.js':'text/javascript','.json':'application/js
    for(const [w,h] of [[1366,768],[800,600],[390,740]]){
     await p.setViewportSize({width:w,height:h});
     const seen=await frame.locator('.spine').evaluateAll(all=>all.map(a=>({w:a.getBoundingClientRect().width,h:a.getBoundingClientRect().height,c:a.querySelector('strong').textContent,img:getComputedStyle(document.body).backgroundImage,overflow:document.documentElement.scrollWidth-innerWidth})));
-    assert.equal(seen.length,9);assert(seen.every(x=>x.w>=44&&x.h>=44&&x.c&&x.img.includes('ycw-k-library')&&x.overflow<=1),JSON.stringify(seen));
+    assert.equal(seen.length,SPINES);assert(seen.every(x=>x.w>=44&&x.h>=44&&x.c&&x.img.includes('ycw-k-library')&&x.overflow<=1),JSON.stringify(seen));
     await p.screenshot({path:path.join(proof,'Tashbar-Bookshelf-'+w+'.png'),animations:'disabled'});
    }
    await p.setViewportSize({width:800,height:600});
@@ -134,6 +136,6 @@ const types={'.html':'text/html','.js':'text/javascript','.json':'application/js
   await p.locator('body[data-type=clear][data-paper=white]').waitFor();
   assert.equal(await p.getByRole('button',{name:'Bookmark page'}).count(),0);
 
-  console.log('PASS: nine original books/readings, four named sections, 40 chapters, '+n+' sequential pages, Chromebook and tablet, arrows, bookmark reopening and two-student separation, direct reading unlocked; warm book layout, three fonts, five sizes and three paper tones; settings persist across turns and reload, separately for each child.');
+  console.log('PASS: '+SPINES+' original books/readings, four named sections, 40 chapters, '+n+' sequential pages, Chromebook and tablet, arrows, bookmark reopening and two-student separation, direct reading unlocked; warm book layout, three fonts, five sizes and three paper tones; settings persist across turns and reload, separately for each child.');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

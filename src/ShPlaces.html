@@ -255,8 +255,8 @@ S.place({id:'crew',name:'Canteen orders',world:'k',icon:'ycb-ic-canteen',emoji:'
 /* ======================= THE LIBRARY TOWER: My Library (kingdom; door library) ======================= */
 const LB={d:null,sid:null,busy:false,tab:0,reader:null,key:null,keyOwner:null,bookmarks:null};
 const LB_SHELF='/read/library/';
-function lbValidPath(p){ return typeof p==='string'&&(/^\/read\/code-aleph\/(?:book-2\/)?ch(?:0[1-9]|[1-3][0-9]|40)(?:-p(?:[2-9]|1[0-9]))?\.html$/.test(p)||/^\/read\/library\/story[1-7]-p[1-9]\.html$/.test(p)); }
-const lbBookId=p=>p.startsWith('/read/code-aleph/book-2/')?'aleph2':p.startsWith('/read/code-aleph/')?'aleph':(/story[1-7]/.exec(p)||[])[0];
+function lbValidPath(p){ return typeof p==='string'&&(/^\/read\/code-aleph\/(?:book-[2-7]\/)?ch(?:0[1-9]|[1-3][0-9]|40)(?:-p(?:[2-9]|[1-3][0-9]))?\.html$/.test(p)||/^\/read\/library\/story[1-7]-p[1-9]\.html$/.test(p)); }
+const lbBookId=p=>/^\/read\/code-aleph\/book-[2-7]\//.test(p)?'aleph'+p.charAt(22):p.startsWith('/read/code-aleph/')?'aleph':(/story[1-7]/.exec(p)||[])[0];
 async function lbPrepare(){
  const owner=sid(); if(!owner||LB.keyOwner===owner) return;
  LB.keyOwner=owner; LB.key=null; LB.bookmarks=null;
@@ -269,7 +269,7 @@ async function lbPrepare(){
   const saved=JSON.parse(localStorage.getItem(LB.key)||'null');
   if(saved&&saved.paths&&typeof saved.paths==='object'){
    const paths={};
-   for(const book of ['aleph','aleph2','story1','story2','story3','story4','story5','story6','story7']){const p=saved.paths[book];if(lbValidPath(p)&&lbBookId(p)===book)paths[book]=p;}
+   for(const book of ['aleph','aleph2','aleph3','aleph4','aleph5','aleph6','aleph7','story1','story2','story3','story4','story5','story6','story7']){const p=saved.paths[book];if(lbValidPath(p)&&lbBookId(p)===book)paths[book]=p;}
    LB.bookmarks={paths,last:lbValidPath(saved.last)?saved.last:''};
   }
  }catch(e){}
@@ -279,7 +279,7 @@ function lbMessage(e){
  const r=LB.reader, m=e.data;
  if(!r||!r.frame.isConnected||e.origin!==location.origin||e.source!==r.frame.contentWindow||m?.channel!=='tashbar-books-v1'||sid()!==r.owner)return;
  let path; try{path=r.frame.contentWindow.location.pathname;}catch(e){return;}
- if(path!==LB_SHELF&&path!=='/read/code-aleph/'&&path!=='/read/code-aleph/book-2/'&&!lbValidPath(path))return;
+ if(path!==LB_SHELF&&path!=='/read/code-aleph/'&&!/^\/read\/code-aleph\/book-[2-7]\/$/.test(path)&&!lbValidPath(path))return;
  const reply=message=>r.frame.contentWindow.postMessage({channel:'tashbar-books-v1',...message},location.origin);
  if(m.type==='ready'){clearTimeout(r.timeout);return;}
  if(!r.frame.getClientRects().length)return; /* the classroom door is shut: ignore activity and bookmarks from the hidden reader */

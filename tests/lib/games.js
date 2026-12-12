@@ -68,10 +68,10 @@ function server() {
   if (JSON.stringify(rules) !== JSON.stringify([10, 100, 300, 2500, 400])) f('the game money must be 10c / $1 per 10 in a row / $3 best / $25 a day / 0.4 s (HoS 2026-12-02), got ' + JSON.stringify(rules));
 
   /* 1. every item has one right answer, and only items of a level are accepted */
-  /* the page's skills (GameSkyUI.html register({skills}), used to keep these skills out of plain review) are exactly the server's masters */
+  /* the page's skills (GameSkyUI.html register({skills}), used to keep these skills out of plain review) are exactly the server's masters keys plus practices */
   { const ui = require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'src', 'GameSkyUI.html'), 'utf8'), m = /skills: \[([^\]]*)\]/.exec(ui), page = m ? (m[1].match(/'[^']+'/g) || []).map(x => x.slice(1, -1)).sort() : [];
-    const srv = ev('Object.keys(GC_GAMES.sky.masters)').sort();
-    if (JSON.stringify(page) !== JSON.stringify(srv)) fails.push('games: The Sky Bridges page skills ' + JSON.stringify(page) + ' must be exactly its server masters ' + JSON.stringify(srv)); }
+    const srv = ev('Object.keys(GC_GAMES.sky.masters).concat(GC_GAMES.sky.practices || [])').sort();
+    if (JSON.stringify(page) !== JSON.stringify(srv)) fails.push('games: The Sky Bridges page skills ' + JSON.stringify(page) + ' must be exactly its server masters keys plus practices ' + JSON.stringify(srv)); }
   const check = ev(`(function(){ var G = GC_GAMES.sky, bad = [], n = 0;
     G.levels.forEach(function (lv) { lv.items().forEach(function (d) { n++; var a = gcRight_(G, lv.id, d), op = lv.op, x = d[0], y = d[1];
       var want = op === '+' ? x + y : op === '+?' ? y - x : op === '-' ? x - y : op === '×' ? x * y : x / y;
@@ -208,6 +208,14 @@ function server() {
     if (sr.length !== 12 || sr.filter(r => r[2] === 'TEST.ODD.L01.01').length !== 6 || sr.filter(r => r[2] === 'TEST.LEVEL.L01.01').length !== 6) f('skillOf decides the evidence skill, and nothing from it falls back to the level\'s skill (got ' + JSON.stringify(sr.map(r => r[2])) + ')'); }
   vm.runInContext('delete GC_GAMES.sotest;', rt.ctx);
 
+  /* 9c. a goal per level: target(grade, levelId) lets a level played by moving tiles or a line have a longer goal than a typed one */
+  vm.runInContext('GC_GAMES.lttest = { name: "Level goal test", levels: [1, 2].map(function (k) { return { id: "Q" + k, ch: "c1", skill: "TEST.LEVEL.L01.01", items: function () { var o = []; for (var i = 1; i <= 20; i++) o.push([i]); return o; } }; }), chapters: [{ id: "c1", name: "C" }], answer: function (lv, d) { return d[0]; }, target: function (g, lv) { return lv === "Q2" ? 7000 : 3000; }, masters: {} };', rt.ctx);
+  { const lt = lv => { const a = []; for (let i = 1; i <= 12; i++) a.push({ lv, d: [i], g: String(i), ms: 5000 }); const s0 = res('gcStart', A.token, SID, 'lttest'); tick(600000); return res('gcSave', A.token, SID, 'lttest', { id: s0 && s0.id, mode: 'play', lv, answers: a }); };
+    const q1 = lt('Q1'), q2 = lt('Q2'), mv = res('gcMine', A.token, SID, 'lttest'), tq = mv && mv.levels ? mv.levels.map(l => l.target) : [];
+    if (!q1 || q1.qualified || !q2 || !q2.qualified || (q2.note || {}).target !== 7000) f('a level goal from target(grade, levelId): 5 s answers are too slow for a 3 s level and strong on a 7 s level (got ' + JSON.stringify([q1 && q1.qualified, q2 && q2.qualified, q2 && q2.note]) + ')');
+    if (tq.join(',') !== '3000,7000' || !mv || mv.target !== 3000) f('the game view gives each level its goal and keeps the game goal for chapter tests (got ' + JSON.stringify([tq, mv && mv.target]) + ')'); }
+  vm.runInContext('delete GC_GAMES.lttest;', rt.ctx);
+
   /* 10. every How to do it box and every picture of why says only true things, and the steps end on the answer */
   tipsTrue().forEach(f);
 
@@ -275,6 +283,8 @@ async function page(pg) {
         tap('[data-tlg="how"]'); await waitFor(() => Q('#tlg .tlg-steps'));
         const steps = document.querySelectorAll('#tlg .tlg-steps li').length; if (steps < 2 || !Q('#tlg .tlg-ex')) bad('How to do it must give 2-3 steps and a worked example (got ' + steps + ' steps)');
         tap('[data-tlg="unhow"]'); await waitFor(() => TLGAME.state().screen === 'play' && Q('#tlg .tlg-pad'));
+        tap('[data-tlg="how"]'); await waitFor(() => Q('#tlg .tlg-steps')); document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'play' && Q('#tlg .tlg-pad'), 1500))) bad('Escape in How to do it must go back to his question, not close the game');
         let R = TLGAME.state().round; typeAns(Number(R.item.a) + 1);
         if (!(await waitFor(() => Q('#tlg .tlg-why svg, #tlg .tlg-why div'), 1500))) bad('a miss must show the right answer and a picture of why');
         else { const big = (Q('#tlg #tlg-in') || {}).textContent, typed = (Q('#tlg .tlg-typed s') || {}).textContent; if (big !== String(R.item.a) || !typed) bad('a miss shows the RIGHT answer big and his answer small and crossed out (big "' + big + '", typed "' + typed + '")'); }
@@ -320,19 +330,29 @@ async function page(pg) {
                 lvs.push(R4.item.lv); typeAns(g4 <= 2 ? '99' : R4.item.a); await sleep(g4 <= 2 ? 2300 : 300); } }
             if (lvs.some(x => x !== 'A6' && x !== 'A4') || lvs.indexOf('A4') < 0) bad('reviewOk: only the levels it allows mix in, and the easy items after two misses come from them (got ' + lvs.join(',') + ')');
             TLGAME.close(); await sleep(100);
+            /* levelFor (G-E1X): a game names the earlier level of the next item (every third gate); a level he has not finished is ignored */
+            TLGAME.register({ id: 'levelfortest', name: 'Level test', answer: (lv, d) => d[0] + d[1], levelFor: (cur, st) => st === 0 ? 'A9' : st % 3 === 2 ? 'A4' : null, show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+            TLGAME.open('levelfortest', { from: 'test' }); const lf = [];
+            if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+              for (let g7 = 0; g7 < 9; g7++) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R7 = TLGAME.state().round; if (!R7) break; lf.push([R7.stones || 0, R7.item.lv]); typeAns(R7.item.a); await sleep(300); } }
+            if (lf.length < 9 || lf.some(([st, lv]) => (st % 3 === 2 && lv !== 'A4') || lv === 'A9')) bad('levelFor: the level the game names comes next when he has finished it, never one he has not (got ' + lf.map(x => x.join(':')).join(' ') + ')');
+            TLGAME.close(); await sleep(100);
             /* follow (G-E3): after a right answer, the item the game names comes next, marked follow; after a miss, no follow */
-            TLGAME.register({ id: 'followtest', name: 'Follow test', answer: (lv, d) => d[0] + d[1], follow: it => it.d[0] === 3 ? [4, 4] : [3, 3], show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+            TLGAME.register({ id: 'followtest', name: 'Follow test', answer: (lv, d) => d[0] + d[1], follow: it => it.d[0] === 3 ? [4, 4] : [3, 3], pace: ms => 'Storyclock ' + typeof ms, ramp: (lv, st, items) => st < 2 ? items.filter(d => d[0] === 3 || d[0] === 4) : null, show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
             V.levels.forEach(l => { l.state = 'new'; }); V.cur = 'A2';
             TLGAME.open('followtest', { from: 'test' }); const fl = [];
             if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
-              for (let g5 = 0; g5 < 6; g5++) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R5 = TLGAME.state().round; if (!R5) break; fl.push([R5.item.d.join(), !!R5.item.follow]); typeAns(R5.item.a); await sleep(300); } }
+              for (let g5 = 0; g5 < 6; g5++) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R5 = TLGAME.state().round; if (!R5) break; fl.push([R5.item.d.join(), !!R5.item.follow]); typeAns(R5.item.a); await sleep(300); }
+              await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const hudT = (Q('#tlg') || {}).textContent || '';
+              if (hudT.indexOf('Storyclock number') < 0 || /seconds a /.test(hudT)) bad('pace: a game\'s pace(ms) line takes the place of the seconds pill (got ' + hudT.slice(0, 160) + ')'); }
+            if (fl.length >= 2 && ['3,3', '4,4'].indexOf(fl[0][0]) < 0) bad('ramp: the first item comes from the items the game ramp gives (got ' + fl[0][0] + ')');
             if (fl.length < 6 || fl[1][0] !== (fl[0][0] === '3,3' ? '4,4' : '3,3') || !fl[1][1] || fl[0][1]) bad('follow: after a right answer the item the game names comes next, marked follow (got ' + JSON.stringify(fl) + ')');
             TLGAME.close(); await sleep(100); const k0 = JSON.parse(keep); V.levels = k0.lv; V.cur = k0.cur; V.placed = k0.placed; }
           /* 3b2. CHOICES and a game's own words (G-E1W, docs/games/CORE-API.md): big key tiles instead of the pad, a tap (or the key 1-4) is the
              answer, a miss names his pick and marks the right tile; the core's screens use the game's words (door, lock), never "bridge" */
           TLGAME.register({ id: 'choicetest', name: 'Choice test', input: 'choices', answer: (lv, d) => d[0] + d[1], choices: it => [String(it.a), String(Number(it.a) + 1), String(Number(it.a) + 2)],
             words: { level: 'door', Level: 'Door', levels: 'doors', unit: 'lock', units: 'locks', Units: 'Locks', item: 'word', trail: 'tower', build: 'Open', builds: 'opens', built: 'opened', crossed: 'Door open!', higher: 'The tower wakes up!', rule: 'Each right key turns a lock. 20 locks open the door.' },
-            show: it => ({ html: 'Pick: <b>' + it.d[0] + '</b> and ' + it.d[1] + ' make {in}', say: 'pick', long: true, tag: 'Twin lock' }), missSay: it => 'Choice miss ' + it.a, howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+            show: it => ({ html: 'Pick: <b>' + it.d[0] + '</b> and ' + it.d[1] + ' make {in}', say: 'pick', long: true, tag: 'Twin lock' }), missSay: it => 'Choice miss ' + it.a, why: (it, g) => 'Guessed ' + g, howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
           TLGAME.open('choicetest', { from: 'test' });
           if (!(await waitFor(() => Q('#tlg [data-tlg="play"]')))) bad('choices: the map did not open');
           else {
@@ -351,6 +371,7 @@ async function page(pg) {
             let Rc = TLGAME.state().round, wrongI = Rc.choices.indexOf(String(Number(Rc.item.a) + 1));
             tap('[data-tlg="c"][data-c="' + wrongI + '"]');
             if (!(await waitFor(() => Q('#tlg .tlg-typed'), 1500)) || !/^You picked/.test(Q('#tlg .tlg-typed').textContent) || !Q('#tlg .tlg-c-right') || TLGAME.state().say !== 'Choice miss ' + Rc.item.a) bad('choices: a miss says "You picked", marks the right tile and reads the game\'s missSay');
+            if (((Q('#tlg .tlg-why') || {}).textContent || '') !== 'Guessed ' + (Number(Rc.item.a) + 1)) bad('why: a miss passes his own answer to the game\'s why(item, his) (got ' + ((Q('#tlg .tlg-why') || {}).textContent || 'none') + ')');
             await sleep(2400);
             let g3 = 0; while (TLGAME.state() && TLGAME.state().round && g3++ < 60) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R3 = TLGAME.state().round; if (!R3) break;
               const i3 = R3.choices.indexOf(String(R3.item.a)); if (g3 % 2) document.dispatchEvent(new KeyboardEvent('keydown', { key: String(i3 + 1), bubbles: true })); else tap('[data-tlg="c"][data-c="' + i3 + '"]'); await sleep(300); }
@@ -580,11 +601,12 @@ async function page(pg) {
              out coins and the tray shows only the cents laid out. While he works, his value never shows in the question; a miss names what he set */
           const HKM = new Map(); let hkn = 0; const HK = d => { const k = JSON.stringify(d); if (!HKM.has(k)) HKM.set(k, hkn++ % 4); return HKM.get(k); };   /* each new item gets the next of the four moves, so every round meets all four */
           const HA = d => HK(d) === 0 ? String(((d[0] * 7 + d[1]) % 100) / 100) : HK(d) === 1 ? String((d[0] + d[1]) % 21 - 10) : HK(d) === 2 ? (((d[0] + d[1]) % 2) ? '5640' : '5.64') : String((d[0] * 11 + d[1]) % 60 + 3);
+          const HOLD = { on: 0, done: 0 };   /* a world may ask the core to hold the next item while its move plays (up to 1.6 s) */
           TLGAME.register({ id: 'harbourtest', name: 'Harbour test', answer: (lv, d) => HA(d), inputFor: it => ['fill', 'step', 'slide', 'cents'][HK(it.d)],
-            fill: () => ({ min: 0, max: 1, step: 0.01, marks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(t => ({ at: t / 10, label: t === 10 ? '1' : '0.' + t })) }),
+            fill: () => ({ min: 0, max: 1, step: 0.01, marks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(t => ({ at: t / 10, label: t === 10 ? '1' : '0.' + t })), zoomBare: true }),
             step: () => ({ min: -15, max: 15, step: 1, start: 0, big: 5, marks: [-15, -10, -5, 0, 5, 10, 15].map(t => ({ at: t, label: String(t) })) }),
             slide: () => ({ digits: '564', at: 0 }), cents: () => ({ pre: '$7 and', coins: [{ name: 'dime', value: 10 }, { name: 'penny', value: 1 }] }),
-            show: it => ({ html: 'Set it {in}', say: 'harbour' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+            show: it => ({ html: 'Set it {in}', say: 'harbour' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: { answer: r => (r.ok && HOLD.on ? 900 : undefined) } });
           TLGAME.open('harbourtest', { from: 'test' });
           if (!(await waitFor(() => Q('#tlg [data-tlg="play"]')))) bad('harbour inputs: the map did not open');
           else {
@@ -596,16 +618,32 @@ async function page(pg) {
               const kind = R6.input, a = String(R6.item.a); seen[kind] = 1;
               if (kind === 'fill' || kind === 'step') {
                 const L = R6.line; if (!L || !Q('#tlg .tlg-lsvg') || document.querySelectorAll('#tlg .tlg-line [data-tlg="ln"]').length !== 5) { bad(kind + ': the line, four step keys and Check'); break; }
+                { const q0 = Q('#tlg .tlg-q'); if (q0 && q0.scrollWidth > q0.clientWidth + 2) bad(kind + ': the question runs off its card (' + q0.scrollWidth + ' > ' + q0.clientWidth + ')'); }
+                { const sv = Q('#tlg .tlg-lsvg'), kx = sv.getBoundingClientRect().width / sv.viewBox.baseVal.width, tiny = [...sv.querySelectorAll('text')].map(e => Math.round(Number(e.getAttribute('font-size')) * kx * 10) / 10).filter(px => px < 11.5); if (tiny.length && !seen['tiny' + kind]) { seen['tiny' + kind] = 1; bad(kind + ': the line\'s numbers must be at least 12 px at ' + innerWidth + ' px (got ' + tiny.join(', ') + ')'); } }
+                if (kind === 'fill' && !missed.tap) { missed.tap = 1;   /* a tap on the gauge sets the mark there; a tap on the zoom sets hundredths */
+                  const tapAt = (vx, vy) => { const sv = Q('#tlg .tlg-lsvg'), rc = sv.getBoundingClientRect(), vb = sv.viewBox.baseVal; sv.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: rc.left + vx / vb.width * rc.width, clientY: rc.top + vy / vb.height * rc.height })); Q('#tlg').dispatchEvent(new PointerEvent('pointerup', { bubbles: true })); };
+                  tapAt(44, 150); if (TLGAME.state().round.typed !== '0.5') bad('fill: a tap halfway up the gauge sets 0.5 (got ' + TLGAME.state().round.typed + ')');
+                  tapAt(170, 260 - 220 * 3 / 10); if (TLGAME.state().round.typed !== '0.53') bad('fill: a tap 3 lines up the zoom on 0.5 to 0.6 sets 0.53 (got ' + TLGAME.state().round.typed + ')'); }
                 const want = Math.round((Number(a) - L.min) / L.step), big = Math.floor(Math.abs(want - L.k) / L.big), dir = want >= L.k ? 1 : -1;
                 for (let i = 0; i < big; i++) tap('[data-tlg="ln"][data-ln="' + dir * L.big + '"]');
                 while (TLGAME.state().round.line.k !== want) { const before = TLGAME.state().round.line.k; key(dir > 0 ? 'ArrowUp' : 'ArrowDown'); if (TLGAME.state().round.line.k === before) break; }
                 if (Number(TLGAME.state().round.typed) !== Number(a)) { bad(kind + ': set ' + TLGAME.state().round.typed + ' for ' + a); break; }
                 if ((Q('#tlg-in').textContent || '') !== '') bad(kind + ': his value never shows in the question while he works');
+                if (kind === 'fill') { const sv = Q('#tlg .tlg-lsvg'), zt = [...sv.querySelectorAll('path')].filter(e => /H194$/.test(e.getAttribute('d') || '')).length;
+                  if (sv.getAttribute('viewBox') !== '0 0 252 300' || zt !== 11) bad('fill: hundredths get a zoom on the tenth he is in, its 11 lines wide apart (viewBox ' + sv.getAttribute('viewBox') + ', lines ' + zt + ')');
+                  const mt = [...sv.querySelectorAll('path')].filter(e => /H62$/.test(e.getAttribute('d') || '')).length; if (mt !== 11) bad('fill: with the zoom, the tube shows only its 11 tenth lines, not 101 hairlines (got ' + mt + ')');
+                  const fsz = [...sv.querySelectorAll('text')].map(e => Number(e.getAttribute('font-size'))); if (!fsz.length || Math.min(...fsz) < 20) bad('fill: the gauge numbers are drawn at 20 or more (26 when there are 5 or fewer), so a phone shows them at about 13 px (got ' + fsz.join(',') + ')'); }
+                if (kind === 'fill' && [...Q('#tlg .tlg-lsvg').querySelectorAll('text')].some(e => e.getAttribute('x') === '198')) bad('fill: with zoomBare the zoom has no numbers while he works (its ends would print the tenth he must find)');
                 if (!missed[kind]) { missed[kind] = 1; key(want < L.n ? 'ArrowUp' : 'ArrowDown'); key('Enter');
-                  if (!(await waitFor(() => Q('#tlg .tlg-typed'), 1500)) || !/^You set/.test(Q('#tlg .tlg-typed').textContent)) bad(kind + ': a miss says "You set"'); await sleep(2400); continue; }
+                  if (!(await waitFor(() => Q('#tlg .tlg-typed'), 1500)) || !/^You set/.test(Q('#tlg .tlg-typed').textContent)) bad(kind + ': a miss says "You set"');
+                  if (kind === 'fill') { const zs = Q('#tlg .tlg-lsvg'), zd = zs ? [...zs.querySelectorAll('path')].filter(e => /^M140 /.test(e.getAttribute('d') || '') && e.getAttribute('stroke-dasharray')).length : 0; if (zd !== 1) bad('fill: after a miss the zoom shows the tenth the answer is in, with the right mark dashed in it (got ' + zd + ')');
+                    const hm = zs ? [...zs.querySelectorAll('path')].filter(e => /^M144 /.test(e.getAttribute('d') || '')).length : 0; if (hm !== 1) bad('fill: after a miss one step off, his own mark stays in the zoom beside the right one (both tenths when they differ) (got ' + hm + ')');
+                    if (!(zs && [...zs.querySelectorAll('text')].some(e => e.getAttribute('x') === '198'))) bad('fill: with zoomBare the zoom numbers come back after a miss, to explain'); }
+                  await sleep(2400); continue; }
                 if (g6 % 2) key('Enter'); else tap('[data-tlg="ln"][data-ln="ok"]');
               } else if (kind === 'slide') {
                 if (!Q('#tlg .tlg-arm') || document.querySelectorAll('#tlg .tlg-arm .tlg-col').length !== 8) { bad('slide: the arm has 8 places, ten-thousands to thousandths'); break; }
+                { const pl = [...document.querySelectorAll('#tlg .tlg-arm .tlg-col small')]; if (pl.map(e => e.getAttribute('aria-label')).join(',') !== 'ten thousands,thousands,hundreds,tens,ones,tenths,hundredths,thousandths' || pl.map(e => (e.querySelector('.tlg-pls') || {}).textContent).join(',') !== '10000,1000,100,10,1,0.1,0.01,0.001') bad('slide: each place has its full name, and on a phone its value (10 and 0.1, never T and t)'); }
                 if (!missed.slide) { missed.slide = 1; key('ArrowRight'); key('ArrowRight'); key('ArrowRight');
                   if (TLGAME.state().round.typed !== '0.564' || !Q('#tlg .tlg-col.one .tlg-tile.z')) bad('slide: 564 slid 3 places right is 0.564, with a 0 tile in the ones (got ' + TLGAME.state().round.typed + ')');
                   key('Enter'); if (!(await waitFor(() => Q('#tlg .tlg-typed'), 1500)) || !/^Your load spells/.test(Q('#tlg .tlg-typed').textContent)) bad('slide: a miss says "Your load spells"'); await sleep(2400); continue; }
@@ -620,7 +658,11 @@ async function page(pg) {
                 for (let i = 0; i < dimes; i++) key('1'); tap('[data-tlg="cn"][data-cn="1"]'); tap('[data-tlg="cn"][data-cn="del"]'); for (let i = 0; i < pennies; i++) tap('[data-tlg="cn"][data-cn="1"]');
                 if (TLGAME.state().round.typed !== a || !new RegExp('\\b' + n + ' cents?\\b').test(Q('#tlg .tlg-tray').textContent) || /7\.\d\d/.test(Q('#tlg .tlg-tray').textContent)) bad('cents: the tray shows the cents laid out (' + n + '), never the dollars added in (got ' + Q('#tlg .tlg-tray').textContent + ')');
                 if (!missed.cents) { missed.cents = 1; key('2'); key('Enter'); if (!(await waitFor(() => Q('#tlg .tlg-typed'), 1500)) || !/^You laid out/.test(Q('#tlg .tlg-typed').textContent) || !/penn/.test(Q('#tlg .tlg-typed s').textContent)) bad('cents: a miss says "You laid out" with his coins'); await sleep(2400); continue; }
-                key('Enter');
+                if (!HOLD.done) { HOLD.done = 1; HOLD.on = 1; const it0 = TLGAME.state().round.item, t0 = Date.now(); key('Enter');
+                  await waitFor(() => (Q('#tlg-in') || {}).textContent, 400); const wr = Q('#tlg-in'); if (!wr || wr.textContent !== String(it0.a) || !wr.classList.contains('fix')) bad('a right answer on a gauge, slide or coins writes the answer in green in the blank while the world plays (got ' + (wr && wr.textContent) + ', want ' + it0.a + ')');
+                  await waitFor(() => TLGAME.state() && (TLGAME.state().screen !== 'play' || (TLGAME.state().round && TLGAME.state().round.item !== it0)), 3000); const held = Date.now() - t0; HOLD.on = 0;
+                  if (held < 800 || held > 1750) bad('a world that asks to hold 900 ms gets it (the next item came after ' + held + ' ms)'); }
+                else key('Enter');
               } else { bad('harbour inputs: inputFor must choose fill, step, slide or cents (got ' + kind + ')'); break; }
               await sleep(300);
             }

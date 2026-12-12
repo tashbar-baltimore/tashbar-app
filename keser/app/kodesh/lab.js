@@ -29,7 +29,7 @@
 
  /* ---------------- progress (on this computer, for this girl) ---------------- */
  let P=null;
- const blank=()=>({done:{sh:[],ml:[],ps:[],tr:[],pw:[]},steps:{},tl:{lang:'en',done:{},best:{}}});
+ const blank=()=>({done:{sh:[],ml:[],ps:[],tr:[],pw:[]},steps:{},tl:{lang:'en',done:{},best:{},top:{},dstep:0}});
  function load(){ const k='clab:'+(me().id||'guest'); let p=null; try{ p=JSON.parse(localStorage.getItem(k)||'null'); }catch(e){} P=Object.assign(blank(),p||{}); P.done=Object.assign(blank().done,P.done||{}); P.tl=Object.assign(blank().tl,P.tl||{}); P._k=k; }
  function save(){ try{ const c=Object.assign({},P); delete c._k; localStorage.setItem(P._k,JSON.stringify(c)); }catch(e){} }
  const stepOK=(key,st)=>!!(P.steps[key]&&P.steps[key][st]);
@@ -97,7 +97,8 @@
 #clab .clab-opt .num{position:absolute;top:10px;left:10px;width:34px;height:34px;border-radius:50%;background:#5D2B88;color:#fff;display:grid;place-items:center;font-weight:800}
 #clab .clab-opt{position:relative}
 #clab .clab-fb{border-radius:14px;padding:12px 16px;text-align:center;font-weight:700;display:grid;gap:8px}
-#clab .clab-fb.good{background:#DCF3E8;color:#14532d} #clab .clab-fb.bad{background:#FDE7DC;color:#7c2d12}
+#clab .clab-fb.good{background:#DCF3E8;color:#14532d}
+#clab .tl-locked{background:#F6EEF4;border-style:dashed} #clab .tl-locked h3,#clab .tl-locked .clab-mut{opacity:.7} #clab .tl-why{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:#FFF6DB;color:#5b3a00;font-weight:700} #clab .tl-best{margin:4px 0 8px;font-weight:800;color:#7A4A6E;font-size:14px} #clab .tl-open{margin:10px 0} #clab .tl-steps{display:grid;gap:10px;margin:12px 0} #clab .tl-steps .tl-step{display:flex;align-items:center;gap:14px;width:100%;text-align:start;padding:12px 16px;min-height:56px} #clab .tl-step .tl-sn{flex:0 0 auto;min-width:64px} #clab .tl-step .tl-ev{flex:1 1 auto;line-height:1.35;font-weight:600} #clab .tl-step[disabled]{opacity:.6} #clab .clab-fb.bad{background:#FDE7DC;color:#7c2d12}
 #clab .clab-bar{height:12px;border-radius:99px;background:#F3D3E3;overflow:hidden} #clab .clab-bar i{display:block;height:100%;background:#0f7a6c;border-radius:99px;transition:width .3s}
 #clab .parts{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;direction:rtl}
 #clab .part{border-radius:10px;padding:4px 10px;font-size:14px;font-weight:700;background:#fff;border:2px solid #F3D3E3;direction:ltr;display:flex;gap:6px;align-items:center}
@@ -634,12 +635,18 @@
   "The Second Bais Hamikdash is built":"The second Bais Hamikdash was built 70 years after the first was destroyed, just as Yirmiyahu said.","Chanuka":"The Chashmonaim found one jar of pure oil, and it burned for eight days.",
   "The Second Bais Hamikdash is destroyed":"The Romans destroyed the second Bais Hamikdash on Tisha B'Av. We are still in Galus Edom today."};
  const FHE={"The Tower of Bavel was built 340 years after the Flood. Avraham was 48 years old then!": "מִגְדַּל בָּבֶל נִבְנָה 340 שָׁנָה אַחֲרֵי הַמַּבּוּל. אַבְרָהָם הָיָה אָז בֶּן 48!", "425 years passed from the time Avraham went Lech-Lecha until Matan Torah.": "425 שָׁנָה עָבְרוּ מִלֶּךְ לְךָ שֶׁל אַבְרָהָם עַד מַתַּן תּוֹרָה.", "Avraham was Yosef's great-grandfather: Avraham → Yitzchak → Yaakov → Yosef.": "אַבְרָהָם הָיָה סַבָּא רַבָּא שֶׁל יוֹסֵף: אַבְרָהָם ← יִצְחָק ← יַעֲקֹב ← יוֹסֵף.", "Yitzchak was 60 years old when Yaakov and Eisav were born.": "יִצְחָק הָיָה בֶּן 60 כְּשֶׁנּוֹלְדוּ יַעֲקֹב וְעֵשָׂו.", "Bnei Yisrael were in Mitzrayim for 210 years before Hashem took them out.": "בְּנֵי יִשְׂרָאֵל הָיוּ בְּמִצְרַיִם 210 שָׁנָה עַד שֶׁה׳ הוֹצִיא אוֹתָם.", "After 40 years in the midbar, Yehoshua brought Bnei Yisrael into Eretz Yisrael. Then came the Shoftim.": "אַחֲרֵי 40 שָׁנָה בַּמִּדְבָּר הֵבִיא יְהוֹשֻׁעַ אֶת בְּנֵי יִשְׂרָאֵל לְאֶרֶץ יִשְׂרָאֵל. אַחֲרָיו בָּאוּ הַשּׁוֹפְטִים.", "The first Bais Hamikdash stood for 410 years. The second stood for 420 years.": "בַּיִת רִאשׁוֹן עָמַד 410 שָׁנָה. בַּיִת שֵׁנִי עָמַד 420 שָׁנָה.", "Persia ruled first. Then Alexander of Greece took over the Persian empire.": "קֹדֶם מָשְׁלָה פָּרַס. אַחַר כָּךְ כָּבַשׁ אֲלֶכְּסַנְדֶּר מוּקְדוֹן אֶת מַלְכוּת פָּרַס.", "Purim happened when Persia ruled. Chanuka happened when Greece ruled, 217 years later.": "נֵס פּוּרִים הָיָה בִּזְמַן מַלְכוּת פָּרַס. נֵס חֲנֻכָּה הָיָה בִּזְמַן מַלְכוּת יָוָן, 217 שָׁנָה אַחַר כָּךְ.", "There are four galuyos: Bavel, Paras, Yavan and Edom. We are still in Galus Edom today.": "יֵשׁ אַרְבַּע גָּלֻיּוֹת: בָּבֶל, פָּרַס, יָוָן וֶאֱדוֹם. הַיּוֹם אֲנַחְנוּ עֲדַיִן בְּגָלוּת אֱדוֹם.", "Yosef was 17 years old when his brothers sold him.": "יוֹסֵף הָיָה בֶּן 17 כְּשֶׁאֶחָיו מָכְרוּ אוֹתוֹ.", "The Ten Makos came almost 200 years after Yaakov passed away.": "עֶשֶׂר הַמַּכּוֹת בָּאוּ כִּמְעַט 200 שָׁנָה אַחֲרֵי פְּטִירַת יַעֲקֹב.", "Nevuchadnetzar, king of Bavel, destroyed the first Bais Hamikdash on Tisha B'Av.": "נְבוּכַדְנֶצַּר מֶלֶךְ בָּבֶל הֶחֱרִיב אֶת בַּיִת רִאשׁוֹן בְּתִשְׁעָה בְּאָב.", "Only three years after Purim, the second Bais Hamikdash was built.": "רַק שָׁלֹשׁ שָׁנִים אַחֲרֵי פּוּרִים נִבְנָה בַּיִת שֵׁנִי.", "The Romans destroyed the second Bais Hamikdash 206 years after the miracle of Chanuka.": "הָרוֹמָאִים הֶחֱרִיבוּ אֶת בַּיִת שֵׁנִי 206 שָׁנָה אַחֲרֵי נֵס חֲנֻכָּה.", "Noach lived until Avraham was 58 years old!": "נֹחַ חַי עַד שֶׁאַבְרָהָם הָיָה בֶּן 58!", "We count the Omer for seven weeks, from Pesach until Shavuos, the day of Matan Torah.": "סוֹפְרִים אֶת הָעֹמֶר שִׁבְעָה שָׁבוּעוֹת, מִפֶּסַח עַד שָׁבוּעוֹת, יוֹם מַתַּן תּוֹרָה.", "Galus Bavel lasted 70 years, just as the navi Yirmiyahu said.": "גָּלוּת בָּבֶל נִמְשְׁכָה 70 שָׁנָה, כְּמוֹ שֶׁאָמַר יִרְמְיָהוּ הַנָּבִיא.", "From Avraham Avinu all the way to Shlomo Hamelech building the Bais Hamikdash.": "מֵאַבְרָהָם אָבִינוּ וְעַד שֶׁשְּׁלֹמֹה הַמֶּלֶךְ בָּנָה אֶת בֵּית הַמִּקְדָּשׁ.", "These are the four galuyos in order: Bavel, Paras (Purim), Yavan (Chanuka) and Edom.": "אֵלֶּה אַרְבַּע הַגָּלֻיּוֹת לְפִי הַסֵּדֶר: בָּבֶל, פָּרַס (פּוּרִים), יָוָן (חֲנֻכָּה) וֶאֱדוֹם.", "Purim was just 3 years before the second Bais Hamikdash was built.": "פּוּרִים הָיָה רַק 3 שָׁנִים לִפְנֵי שֶׁנִּבְנָה בַּיִת שֵׁנִי.", "A trick to remember: 3338 + 70 = 3408.": "דֶּרֶךְ לִזְכֹּר: 3338 + 70 = 3408.", "That was 1,959 years ago. We daven every day for the third Bais Hamikdash.": "זֶה הָיָה לִפְנֵי 1,959 שָׁנָה. אֲנַחְנוּ מִתְפַּלְּלִים כָּל יוֹם עַל בַּיִת שְׁלִישִׁי.", "Avraham was 48 at the Tower of Bavel and 75 when he went Lech-Lecha.": "אַבְרָהָם הָיָה בֶּן 48 בְּמִגְדַּל בָּבֶל וּבֶן 75 בְּלֶךְ לְךָ.", "Yaakov was 91 years old when Yosef was born.": "יַעֲקֹב הָיָה בֶּן 91 כְּשֶׁנּוֹלַד יוֹסֵף.", "Achashveirosh was the king of Persia.": "אֲחַשְׁוֵרוֹשׁ הָיָה מֶלֶךְ פָּרַס.", "Rashi was still alive during the First Crusade.": "רַשִׁ״י עוֹד הָיָה חַי בְּמַסַּע הַצְּלָב הָרִאשׁוֹן.", "Rav Chaim of Volozhin, a talmid of the Vilna Gaon, opened the famous Volozhin yeshiva.": "רַבִּי חַיִּים מִוּוֹלוֹזִ׳ין, תַּלְמִיד הַגְּרָ״א, פָּתַח אֶת יְשִׁיבַת וּוֹלוֹזִ׳ין הַמְּפֻרְסֶמֶת.", "The second Bais Hamikdash was built while Persia ruled. Greece took over later.": "בַּיִת שֵׁנִי נִבְנָה בִּזְמַן מַלְכוּת פָּרַס. יָוָן מָשְׁלָה אַחַר כָּךְ.", "Rav Yosef Karo was a small child when his family was forced out of Spain.": "רַבִּי יוֹסֵף קָארוֹ הָיָה יֶלֶד קָטָן כְּשֶׁמִּשְׁפַּחְתּוֹ גֹּרְשָׁה מִסְּפָרַד.", "After the Gemara was finished, the Gaonim in Bavel led Klal Yisrael.": "אַחֲרֵי שֶׁנִּגְמְרָה הַגְּמָרָא, הַגְּאוֹנִים בְּבָבֶל הִנְהִיגוּ אֶת כְּלַל יִשְׂרָאֵל.", "Bnei Yisrael stayed in the midbar for 40 years because of the Chet Hameraglim.": "בְּנֵי יִשְׂרָאֵל נִשְׁאֲרוּ בַּמִּדְבָּר 40 שָׁנָה בִּגְלַל חֵטְא הַמְּרַגְּלִים.", "Rabbi Yehuda Hanasi wrote down the Mishna so that the Torah Sheb'al Peh would not be forgotten.": "רַבִּי יְהוּדָה הַנָּשִׂיא כָּתַב אֶת הַמִּשְׁנָה כְּדֵי שֶׁהַתּוֹרָה שֶׁבְּעַל פֶּה לֹא תִּשָּׁכַח.", "We still use the Shulchan Aruch to learn halacha today.": "גַּם הַיּוֹם לוֹמְדִים הֲלָכָה מֵהַשֻּׁלְחָן עָרוּךְ.", "There were 10 generations from Noach to Avraham.": "הָיוּ 10 דּוֹרוֹת מִנֹּחַ עַד אַבְרָהָם.", "Avraham was 48 when he saw the Tower of Bavel. He did not join them.": "אַבְרָהָם הָיָה בֶּן 48 כְּשֶׁרָאָה אֶת מִגְדַּל בָּבֶל. הוּא לֹא הִצְטָרֵף אֲלֵיהֶם.", "The pasuk tells us: Avraham was 75 years old when he left Charan.": "הַפָּסוּק אוֹמֵר: אַבְרָהָם הָיָה בֶּן 75 כְּשֶׁיָּצָא מֵחָרָן.", "One year for each day that the Meraglim spied out the land.": "שָׁנָה אַחַת לְכָל יוֹם שֶׁהַמְּרַגְּלִים תָּרוּ אֶת הָאָרֶץ.", "We wait every day for Mashiach to come, the third Bais Hamikdash to be built, and Techias Hamesim.": "כָּל יוֹם אֲנַחְנוּ מְחַכִּים לְבִיאַת הַמָּשִׁיחַ, לְבִנְיַן בַּיִת שְׁלִישִׁי וְלִתְחִיַּת הַמֵּתִים.", "Noach was born in 1056 and lived until 2006, when Avraham was 58.": "נֹחַ נוֹלַד בִּשְׁנַת 1056 וְחַי עַד שְׁנַת 2006, כְּשֶׁאַבְרָהָם הָיָה בֶּן 58.", "Avraham lived until Yaakov was 15. Rashi says Yaakov cooked the lentil soup on the day Avraham passed away.": "אַבְרָהָם חַי עַד שֶׁיַּעֲקֹב הָיָה בֶּן 15. רַשִׁ״י אוֹמֵר שֶׁיַּעֲקֹב בִּשֵּׁל אֶת נְזִיד הָעֲדָשִׁים בַּיּוֹם שֶׁאַבְרָהָם נִפְטַר.", "Yitzchak was even still alive when Yosef was sold!": "יִצְחָק עוֹד הָיָה חַי אֲפִלּוּ כְּשֶׁיּוֹסֵף נִמְכַּר!", "Yosef was born 76 years after Avraham passed away.": "יוֹסֵף נוֹלַד 76 שָׁנָה אַחֲרֵי פְּטִירַת אַבְרָהָם.", "The hard work in Mitzrayim began only after Yosef and his brothers had passed away.": "הַשִּׁעְבּוּד בְּמִצְרַיִם הִתְחִיל רַק אַחֲרֵי שֶׁיּוֹסֵף וְאֶחָיו נִפְטְרוּ.", "From the Mishna to the Holocaust is more than 1,700 years.": "מֵהַמִּשְׁנָה עַד הַשּׁוֹאָה עָבְרוּ יוֹתֵר מִ-1,700 שָׁנָה.", "Chazal say that Daryavesh, who allowed the Bais Hamikdash to be built, was the son of Esther.": "חֲזַ״ל אוֹמְרִים שֶׁדָּרְיָוֶשׁ, שֶׁהִרְשָׁה לִבְנוֹת אֶת בֵּית הַמִּקְדָּשׁ, הָיָה בְּנָהּ שֶׁל אֶסְתֵּר.", "The pasuk in Melachim says it was 480 years. Your math matches the pasuk!": "הַפָּסוּק בִּמְלָכִים אוֹמֵר 480 שָׁנָה. הַחֶשְׁבּוֹן שֶׁלָּךְ מַתְאִים לַפָּסוּק!", "Matan Torah was 3,339 years ago, and we still learn the same Torah today!": "מַתַּן תּוֹרָה הָיָה לִפְנֵי 3,339 שָׁנָה, וְהַיּוֹם אֲנַחְנוּ עֲדַיִן לוֹמְדִים אֶת אוֹתָהּ תּוֹרָה!", "Noach was 600 years old when the Mabul came.": "נֹחַ הָיָה בֶּן 600 כְּשֶׁבָּא הַמַּבּוּל.", "Avraham was born 292 years after the Flood, and Noach was still alive!": "אַבְרָהָם נוֹלַד 292 שָׁנָה אַחֲרֵי הַמַּבּוּל, וְנֹחַ עוֹד הָיָה חַי!", "The second Bais Hamikdash was built 70 years after the first was destroyed, just as Yirmiyahu said.": "בַּיִת שֵׁנִי נִבְנָה 70 שָׁנָה אַחֲרֵי חֻרְבַּן בַּיִת רִאשׁוֹן, כְּמוֹ שֶׁאָמַר יִרְמְיָהוּ.", "Avraham was 100 years old and Sarah was 90 when Yitzchak was born.": "אַבְרָהָם הָיָה בֶּן 100 וְשָׂרָה בַּת 90 כְּשֶׁנּוֹלַד יִצְחָק.", "Yetzias Mitzrayim, Krias Yam Suf and Matan Torah were all in one year!": "יְצִיאַת מִצְרַיִם, קְרִיעַת יַם סוּף וּמַתַּן תּוֹרָה הָיוּ כֻּלָּם בְּשָׁנָה אַחַת!", "After 40 years in the midbar, Yehoshua led Bnei Yisrael into Eretz Yisrael.": "אַחֲרֵי 40 שָׁנָה בַּמִּדְבָּר הִכְנִיס יְהוֹשֻׁעַ אֶת בְּנֵי יִשְׂרָאֵל לְאֶרֶץ יִשְׂרָאֵל.", "Shlomo Hamelech built the first Bais Hamikdash 480 years after Yetzias Mitzrayim.": "שְׁלֹמֹה הַמֶּלֶךְ בָּנָה אֶת בַּיִת רִאשׁוֹן 480 שָׁנָה אַחֲרֵי יְצִיאַת מִצְרַיִם.", "Haman's plan was turned upside down. That is the idea of וְנַהֲפוֹךְ הוּא!": "הַתָּכְנִית שֶׁל הָמָן הִתְהַפְּכָה. זֶה הָרַעְיוֹן שֶׁל וְנַהֲפוֹךְ הוּא!", "The Chashmonaim found one jar of pure oil, and it burned for eight days.": "הַחַשְׁמוֹנָאִים מָצְאוּ פַּךְ אֶחָד שֶׁל שֶׁמֶן טָהוֹר, וְהוּא דָּלַק שְׁמוֹנָה יָמִים.", "The Romans destroyed the second Bais Hamikdash on Tisha B'Av. We are still in Galus Edom today.": "הָרוֹמָאִים הֶחֱרִיבוּ אֶת בַּיִת שֵׁנִי בְּתִשְׁעָה בְּאָב. הַיּוֹם אֲנַחְנוּ עֲדַיִן בְּגָלוּת אֱדוֹם."};
- const factOf=f=>HEB()&&FHE[f]?FHE[f]:f;
+ const factOf=f=>EN(f);   /* facts stay in English (M. Heinemann 2026-12-10) */
  const HEW={BEFORE:'לִפְנֵי',AFTER:'אַחֲרֵי',Yes:'כֵּן',No:'לֹא'};
  const HEB=()=>P.tl.lang==='he';
- const L2=(en,he)=>HEB()&&he?he:en;
+ /* M. Heinemann 2026-12-10: in the Hebrew timeline everything is in English except the names of the events (nameOf) */
+ /* M. Heinemann 2026-12-10: the names she uses: Galus, Bavel, Galus Yavan, Mabul, Yetziyas Mitzrayim, Yehoshua, Shoftim and Melachim */
+ const ENW=[[/^The Flood$/,'Mabul'],[/\b([Tt]he) Flood\b/g,'$1 Mabul'],[/\b[Tt]he Egyptian Exile\b/g,'Galus Mitzrayim'],[/\b[Tt]he Babylonian Exile\b/g,'Galus Bavel'],
+  [/Galus Edom \(The Roman Exile\)/g,'Galus Edom'],[/\b[Tt]he Roman Exile\b/g,'Galus Edom'],[/\b[Tt]he Greek Empire\b/g,'Galus Yavan'],[/\b[Tt]he Exodus\b/g,'Yetziyas Mitzrayim'],[/\bExodus\b/g,'Yetziyas Mitzrayim'],
+  [/\b(the )?Era of Judges\b/g,'Yehoshua, Shoftim and Melachim'],[/\bBabylonian\b/g,'Bavel'],[/\bBabylon\b/g,'Bavel'],[/\bexiles\b/g,'galuyos'],[/\bExiles\b/g,'Galuyos'],[/\bexile\b/g,'galus'],[/\bExile\b/g,'Galus']];
+ const EN=t=>{ t=String(t); for(const [a,b] of ENW) t=t.replace(a,b); return t; };
+ const L2=(en,he)=>EN(en);
  const Qx=(en,he)=>({en,he});
- const nameOf=k=>HEB()&&HEW[k]?HEW[k]:HEB()&&HE[k]?HE[k]:k;
+ const nameOf=k=>HEB()&&HE[k]?HE[k]:EN(k);   /* only the event names turn Hebrew; BEFORE/AFTER and Yes/No stay English (M. Heinemann 2026-12-10) */
  const yearOf=k=>CY[k]||DY[k];
  const picOf=k=>PIC[k]||DPIC[k]||0;
  const imgHTML=(p,name,cls)=>p&&PICS[p]?`<img src="/pics/${PICS[p]}" alt="${E(name||'')}" class="${cls||''}${TALL[p]?' tall':''}" loading="lazy">`:`<span class="nopic">${E(name||'')}</span>`;
@@ -700,7 +707,9 @@
  function buildFrom(Lv){ const cur=Lv.cur(), seen=new Set(), out=[];
   for(const [part,nc,gen,ng] of Lv.plan){ const sec=sample(cur.filter(q=>q.part===part),nc);
    for(let t=0;sec.length<nc+ng&&gen&&t<ng*6;t++){ const q=gen(); if(!q) continue; const key=q.part+'|'+qtext(q.q)+'|'+[...(q.opts||q.items||[]),...(q.ctx||[])].map(String).sort().join(','); if(seen.has(key)) continue; seen.add(key); sec.push(q); }
-   out.push(...shuffle(sec)); } return out; }
+   out.push(...shuffle(sec)); }
+  /* a before/after sentence names its events in English: in the Hebrew timeline, ask it with the two event cards instead */
+  return out.map(q=>HEB()&&q.part==='ba'&&!q.ctx&&q.hint&&q.hint.length===2&&q.hint.every(h=>typeof h==='string')?Object.assign({},q,{q:Qx('Did the first one happen BEFORE or AFTER the second one?',''),ctx:q.hint}):q); }
  const LEVELS={
   l1:{shape:'●',name:Qx('Level 1','רָמָה א׳'),what:Qx('Which came first? Which came last? Before or after? From Creation to Galus Edom.','מָה הָיָה קֹדֶם? מָה הָיָה אַחֲרוֹן? מִבְּרִיאַת הָעוֹלָם עַד גָּלוּת אֱדוֹם.'),range:26,cur:()=>[
    Pk('first','first',["The Flood","Tower of Bavel"],0,{f:"The Tower of Bavel was built 340 years after the Flood. Avraham was 48 years old then!"}),
@@ -732,7 +741,7 @@
    Pk('match',Qx("When was the Second Bais Hamikdash built?","בְּאֵיזוֹ שָׁנָה נִבְנָה בַּיִת שֵׁנִי?"),["3828","3408","1948"],1,{hint:around(idxD("The Second Bais Hamikdash is built")),f:"A trick to remember: 3338 + 70 = 3408."}),
    Pk('match',Qx("When was the First Bais Hamikdash destroyed?","בְּאֵיזוֹ שָׁנָה נֶחֱרַב בַּיִת רִאשׁוֹן?"),["3338","3622","2928"],0,{hint:around(idxD("The First Bais Hamikdash is destroyed"))}),
    Pk('match',Qx("When was the Second Bais Hamikdash destroyed?","בְּאֵיזוֹ שָׁנָה נֶחֱרַב בַּיִת שֵׁנִי?"),["3405","1656","3828"],2,{hint:around(idxD("The Second Bais Hamikdash is destroyed")),f:"That was 1,959 years ago. We daven every day for the third Bais Hamikdash."})],
-   plan:[['first',4,gFirst(poolTo(26)),5],['last',3,gLast(poolTo(26)),3],['ba',3,gBA(poolTo(26)),3],['order',1,gOrder(poolTo(26),4),1],['match',2,gMatch(3828),2]]},
+   plan:[['first',4,gFirst(poolTo(26)),5],['last',3,gLast(poolTo(26)),3],['ba',3,gBA(poolTo(26)),3],['order',1,gOrder(poolTo(26),4),1]]},   /* M. Heinemann 2026-12-10: no Important Dates questions in the levels (they have their own ladder) */
   l2:{shape:'■',name:Qx('Level 2','רָמָה ב׳'),what:Qx('First and last of four, what comes in between, and counting the years.','רִאשׁוֹן וְאַחֲרוֹן, מָה בָּאֶמְצַע, וְחֶשְׁבּוֹן שָׁנִים.'),range:40,cur:()=>[
    Pk('first','first',["Tower of Bavel","Lech-Lecha"],0,{f:"Avraham was 48 at the Tower of Bavel and 75 when he went Lech-Lecha."}),
    Pk('first','first',["Life of Yaakov","Life of Yosef"],0,{f:"Yaakov was 91 years old when Yosef was born."}),
@@ -762,7 +771,7 @@
    Pk('think',Qx("Mashiach, the Third Bais Hamikdash and Techias Hamesim have no year on their cards. Why?","לָמָּה אֵין שָׁנָה עַל הַכְּרָטִיסִים שֶׁל מָשִׁיחַ, בַּיִת שְׁלִישִׁי וּתְחִיַּת הַמֵּתִים?"),
     [Qx("Nobody remembers the year","לֹא זוֹכְרִים אֶת הַשָּׁנָה"),Qx("They haven't happened yet","הֵם עֲדַיִן לֹא קָרוּ"),Qx("They happened before Creation","הֵם הָיוּ לִפְנֵי בְּרִיאַת הָעוֹלָם")],1,{hint:[Qx("Look at the last three cards on your timeline.","הִסְתַּכְּלִי עַל שְׁלֹשֶׁת הַכְּרָטִיסִים הָאַחֲרוֹנִים.")],f:"We wait every day for Mashiach to come, the third Bais Hamikdash to be built, and Techias Hamesim."})],
    plan:[['first',4,gFirst(poolTo(40)),4],['fl',4,gFL(poolTo(40)),2],['order',0,gOrder(poolTo(40),6),2],['between',2,gBetween(40),2],['years',3,gYears(poolTo(40)),3],['think',1,null,0]]},
-  l3:{shape:'▲',name:Qx('Level 3','רָמָה ג׳'),what:Qx('Who was alive together, picture dates, and the Important Dates from memory.','מִי חַי בְּאוֹתוֹ זְמַן, וְהַתַּאֲרִיכִים הַחֲשׁוּבִים בְּעַל פֶּה.'),range:44,cur:()=>[
+  l3:{shape:'▲',name:Qx('Level 3','רָמָה ג׳'),what:Qx('Who was alive together, the whole timeline in order, and counting the years.','מִי חַי בְּאוֹתוֹ זְמַן, כׇּל צִיר הַזְּמַן לְפִי הַסֵּדֶר, וְחֶשְׁבּוֹן שָׁנִים.'),range:44,cur:()=>[
    Pk('alive',Qx("Was Noach still alive when Avraham was born?","הַאִם נֹחַ עוֹד הָיָה חַי כְּשֶׁנּוֹלַד אַבְרָהָם?"),["Yes","No"],0,{hint:["The Flood","Avraham is born",Qx("Noach was 600 at the Flood and lived 950 years.","נֹחַ הָיָה בֶּן 600 בַּמַּבּוּל, וְחַי 950 שָׁנָה.")],f:"Noach was born in 1056 and lived until 2006, when Avraham was 58."}),
    Pk('alive',Qx("Was Avraham still alive when Yaakov was born?","הַאִם אַבְרָהָם עוֹד הָיָה חַי כְּשֶׁנּוֹלַד יַעֲקֹב?"),["Yes","No"],0,{hint:H("Life of Avraham","Life of Yaakov"),f:"Avraham lived until Yaakov was 15. Rashi says Yaakov cooked the lentil soup on the day Avraham passed away."}),
    Pk('alive',Qx("Was Yitzchak still alive when Yosef was born?","הַאִם יִצְחָק עוֹד הָיָה חַי כְּשֶׁנּוֹלַד יוֹסֵף?"),["Yes","No"],0,{hint:H("Life of Yitzchak","Life of Yosef"),f:"Yitzchak was even still alive when Yosef was sold!"}),
@@ -789,7 +798,7 @@
    Ty('use',Qx("How many years after the First Bais Hamikdash was destroyed was the Second Bais Hamikdash built?","כַּמָּה שָׁנִים אַחֲרֵי חֻרְבַּן בַּיִת רִאשׁוֹן נִבְנָה בַּיִת שֵׁנִי?"),70,{hint:["The First Bais Hamikdash is destroyed","The Second Bais Hamikdash is built"],f:DFACT["The Second Bais Hamikdash is built"]}),
    Ty('use',Qx("How many years after Chanuka was the Second Bais Hamikdash destroyed?","כַּמָּה שָׁנִים אַחֲרֵי חֲנֻכָּה נֶחֱרַב בַּיִת שֵׁנִי?"),206,{hint:["Chanuka","The Second Bais Hamikdash is destroyed"]}),
    Ty('chal',Qx("This year is 5787. How many years ago was Matan Torah?","הַשָּׁנָה הִיא 5787. לִפְנֵי כַּמָּה שָׁנִים הָיָה מַתַּן תּוֹרָה?"),3339,{hint:[Qx("This year: 5787","הַשָּׁנָה: 5787"),"The Ten Makos, the Exodus and Matan Torah"],f:"Matan Torah was 3,339 years ago, and we still learn the same Torah today!"})],
-   plan:[['alive',3,null,0],['order',0,gOrder(poolTo(40),8),1],['what',6,null,0],['year',6,null,0],['mem',2,gMem,3],['use',4,gDiff,2],['chal',1,null,0]]},
+   plan:[['alive',5,null,0],['fl',0,gFL(poolTo(40)),4],['between',0,gBetween(40),3],['order',0,gOrder(poolTo(40),8),2],['years',0,gYears(poolTo(40)),3]]},   /* no Important Dates questions (M. Heinemann 2026-12-10) */
   dates:{shape:'★',name:Qx('Important Dates','תַּאֲרִיכִים חֲשׁוּבִים'),what:Qx('Learn the Important Dates by heart. Tap the year for each event.','לִמְדִי בְּעַל פֶּה אֶת הַתַּאֲרִיכִים הַחֲשׁוּבִים. בַּחֲרִי אֶת הַשָּׁנָה שֶׁל כׇּל מְאֹרָע.'),range:44,cur:()=>[
    ...shuffle(DATES12.map(([y,k],i)=>Ty('year','when',+y,{ev:k,hint:around(i),f:DFACT[k]}))),
    Ty('year',Qx('What year is it now?','אֵיזוֹ שָׁנָה עַכְשָׁו?'),5787,{hint:[Qx('Last year was 5786.','שָׁנָה שֶׁעָבְרָה הָיְתָה 5786.')],f:'5787 is the year ה׳תשפ״ז.'})],plan:[['year',12,null,0]]}};
@@ -806,32 +815,70 @@
   gwrong:Qx('Not yet! That card comes later on the timeline.','עוֹד לֹא! הַכַּרְטִיס הַזֶּה בָּא מְאֻחָר יוֹתֵר.'),gglow:Qx('Look for the glowing card. It comes next!','חַפְּשִׂי אֶת הַכַּרְטִיס הַזּוֹהֵר. הוּא הַבָּא!'),
   gdone:Qx('You built the whole timeline!','בָּנִית אֶת כׇּל צִיר הַזְּמַן!'),hint:Qx('Show me','הַרְאִי לִי'),again:Qx('Play again','שׁוּב'),cards:Qx('cards','כְּרָטִיסִים')};
  const u=k=>{ const q=UI_[k]; return L2(q.en,q.he); };
- const thow=part=>{ const h=TLHOW[part]||TLHOW.first; return `<div class="clab-how ${HEB()?'dir-rtl':''}"><b>${E(u('how'))}</b>${E(L2(h.en,h.he))}</div>`; };
- const nm=k=>{ const h=nameOf(k); return h!==k?`<span class="clab-he">${E(h)}</span>`:E(h); };
+ const thow=part=>{ const h=TLHOW[part]||TLHOW.first; return `<div class="clab-how "><b>${E(u('how'))}</b>${E(L2(h.en,h.he))}</div>`; };
+ const nm=k=>{ const h=nameOf(k); return HEB()&&HE[k]?`<span class="clab-he">${E(h)}</span>`:E(h); };
  const label=o=>typeof o==='object'?E(L2(o.en,o.he)):nm(o);
+ /* M. Heinemann 2026-12-09: Levels 1-3 (the card-order levels) open one by one: a level opens when she knows the one
+    before well, a whole round of it with at least 8 out of 10 right on her first try. Level 1 is always open.
+    The Important Dates are their own ladder: learn 1 or 2 new dates, test on every date so far, then the next ones. */
+ const TL_NEED=.8, TL_LOCK={l2:'l1',l3:'l2'}, TL_NEXT={l1:'l2',l2:'l3'};
+ const DSTEPS=[]; for(let i=0;i<DATES12.length;i+=2) DSTEPS.push(DATES12.slice(i,i+2).map((_,j)=>i+j));
+ const dLearned=()=>DSTEPS.slice(0,Math.min(P.tl.dstep||0,DSTEPS.length)).flat();
+ const tlOpen=k=>!TL_LOCK[k]||!!P.tl.done[TL_LOCK[k]]||!!P.tl.done[k];
+ const lvName=k=>L2(LEVELS[k].name.en,LEVELS[k].name.he);
+ const needOf=n=>Math.ceil(n*TL_NEED-1e-9);
  function tlHome(){ clearTimers(); BACK=()=>X.close(); X.view='tl';   /* Keser: Back from the Timeline goes back to her world */
   const tog=`<div class="clab-row clab-center" role="group" aria-label="Language">${HEB()?T().quiet('English','data-lang="en"')+T().main('עִבְרִית','data-lang="he" aria-pressed="true"'):T().main('English','data-lang="en" aria-pressed="true"')+T().quiet('עִבְרִית','data-lang="he"')}</div>`;
-  frame(L2('Timeline','צִיר הַזְּמַן'),HEB()?'עִבְרִית':'English','page',`<div class="clab-card ${HEB()?'dir-rtl':''}"><h2>${E(u('title'))}</h2>
+  frame(L2('Timeline','צִיר הַזְּמַן'),HEB()?'עִבְרִית':'English','page',`<div class="clab-card "><h2>${E(u('title'))}</h2>
    <div class="tl-hero">${[3,9,14,17,24,30].map(n=>imgHTML(n,'','')).join('')}</div>
    <div class="clab-teach">${E(u('opener'))}</div><p class="clab-mut">${E(u('sub'))}</p>${tog}</div>
-   <div class="clab-grid">${Object.entries(LEVELS).map(([k,Lv])=>`<div class="clab-card ${HEB()?'dir-rtl':''}"><h3>${Lv.shape} ${E(L2(Lv.name.en,Lv.name.he))} ${P.tl.done[k]?pill('prog',L2('Done','הוּשְׁלַם')):''}</h3><p class="clab-mut">${E(L2(Lv.what.en,Lv.what.he))}</p>
-    <div class="clab-row">${T().main(u('qs'),'data-k="'+k+'" data-m="q"')}${T().quiet(u('game'),'data-k="'+k+'" data-m="g"')}</div></div>`).join('')}</div>`);
-  const B=bodyEl(); B.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{ snd('tap'); P.tl.lang=b.dataset.lang; save(); tlHome(); });
-  B.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ snd('tap'); if(b.dataset.m==='g') tlGame(b.dataset.k); else tlStart(b.dataset.k); }); }
+   <div class="clab-grid">${Object.entries(LEVELS).filter(([k])=>k!=='dates').map(([k,Lv])=>{ const open=tlOpen(k), top=P.tl.top[k], prev=TL_LOCK[k];
+    return `<div class="clab-card tl-lv ${open?'':'tl-locked'} " data-lv="${k}"><h3>${Lv.shape} ${E(lvName(k))} ${P.tl.done[k]?pill('prog',L2('Done','הוּשְׁלַם')):open?'':pill('lock','🔒 '+L2('Locked','נָעוּל'))}</h3><p class="clab-mut">${E(L2(Lv.what.en,Lv.what.he))}</p>
+    ${open?(top?`<p class="tl-best">${E(L2('Your best: '+top[0]+' of '+top[1]+' right on the first try','הַשִּׂיא שֶׁלָּךְ: '+top[0]+' מִתּוֹךְ '+top[1]+' נְכוֹנוֹת בַּנִּסָּיוֹן הָרִאשׁוֹן'))}</p>`:'')
+     +`<div class="clab-row">${T().main(u('qs'),'data-k="'+k+'" data-m="q"')}${T().quiet(u('game'),'data-k="'+k+'" data-m="g"')}</div>`
+     :`<p class="tl-why"><b>${E(L2('How to open it:','אֵיךְ פּוֹתְחִים:'))}</b> ${E(L2('do a whole round of '+LEVELS[prev].name.en+' and get 8 out of 10 right on your first try.','עֲשִׂי סִבּוּב שָׁלֵם שֶׁל '+LEVELS[prev].name.he+' וְקַבְּלִי 8 מִתּוֹךְ 10 נְכוֹנוֹת בַּנִּסָּיוֹן הָרִאשׁוֹן.'))}${P.tl.top[prev]?' '+E(L2('Your best there: '+P.tl.top[prev][0]+' of '+P.tl.top[prev][1]+'.','הַשִּׂיא שֶׁלָּךְ שָׁם: '+P.tl.top[prev][0]+' מִתּוֹךְ '+P.tl.top[prev][1]+'.')):''}</p>`}</div>`; }).join('')}</div>
+   ${datesCard()}`);
+  const B=bodyEl(); const dg=B.querySelector('[data-a=dates]'); if(dg) dg.onclick=()=>{ snd('tap'); datesHome(); }; B.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{ snd('tap'); P.tl.lang=b.dataset.lang; save(); tlHome(); });
+  B.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ snd('tap'); if(!tlOpen(b.dataset.k)) return; if(b.dataset.m==='g') tlGame(b.dataset.k); else tlStart(b.dataset.k); }); }
+ function datesCard(){ const n=P.tl.dstep||0, all=DSTEPS.length, Lv=LEVELS.dates, kn=dLearned().length;
+  return `<div class="clab-card tl-dates " data-lv="dates"><h3>${Lv.shape} ${E(lvName('dates'))} ${n>=all?pill('prog',L2('Done','הוּשְׁלַם')):pill('now',L2('Step '+(n+1)+' of '+all,'שָׁלָב '+(n+1)+' מִתּוֹךְ '+all))}</h3>
+   <p class="clab-mut">${E(L2('Learn the Important Dates one or two at a time. Each step tests you on every date so far.','לִמְדִי אֶת הַתַּאֲרִיכִים הַחֲשׁוּבִים אֶחָד אוֹ שְׁנַיִם בְּכׇל פַּעַם. בְּכׇל שָׁלָב בּוֹדְקִים אֶת כׇּל הַתַּאֲרִיכִים עַד עַכְשָׁו.'))}</p>
+   <p class="tl-best">${E(L2(kn+' of '+DATES12.length+' dates learned',kn+' מִתּוֹךְ '+DATES12.length+' תַּאֲרִיכִים נִלְמְדוּ'))}</p>
+   <div class="clab-row">${T().main(n>=all?L2('Review the dates','חֲזָרָה עַל הַתַּאֲרִיכִים'):n?L2('Keep going','לְהַמְשִׁיךְ'):L2('Start','לְהַתְחִיל'),'data-a="dates"')}</div></div>`; }
+ /* the Important Dates ladder: a path of steps; each step = learn its new dates, then a test on every date so far */
+ function datesHome(){ clearTimers(); BACK=tlHome; X.view='dates'; const n=P.tl.dstep||0, kn=dLearned();
+  frame(lvName('dates'),'','page',`<div class="clab-card "><div class="clab-teach">${E(L2('Learn one or two new dates. Then test yourself on all the dates you know so far. Pass the test, and the next dates open.','לִמְדִי תַּאֲרִיךְ אֶחָד אוֹ שְׁנַיִם חֲדָשִׁים. אַחַר כָּךְ בִּדְקִי אֶת עַצְמֵךְ עַל כׇּל הַתַּאֲרִיכִים שֶׁאַתְּ כְּבָר יוֹדַעַת. עָבַרְתְּ אֶת הַמִּבְחָן? הַתַּאֲרִיכִים הַבָּאִים נִפְתָּחִים.'))}</div>
+   <div class="tl-steps">${DSTEPS.map((st,i)=>{ const d=i<n, open=i<=n; return tile('tl-step','data-ds="'+i+'" aria-label="'+E(L2('Step ','שָׁלָב ')+(i+1))+(d?', done':open?'':', locked')+'"',`<b class="tl-sn">${E(L2('Step ','שָׁלָב ')+(i+1))}</b><span class="tl-ev">${st.map(j=>(d?'<b>'+E(DATES12[j][0])+'</b> ':'')+nm(DATES12[j][1])).join('<br>')}</span>${d?pill('prog',L2('Done','הוּשְׁלַם')):i===n?pill('now',L2('Up next','הַבָּא')):pill('lock','🔒 '+L2('Locked','נָעוּל'))}`,!open); }).join('')}</div>
+   ${kn.length>=2?`<div class="clab-row clab-center">${T().quiet(L2('Timeline Game with your dates','מִשְׂחַק צִיר הַזְּמַן עִם הַתַּאֲרִיכִים שֶׁלָּךְ'),'data-a="dgame"')}</div>`:''}</div>`);
+  const B=bodyEl(); B.querySelectorAll('[data-ds]').forEach(b=>b.onclick=()=>{ snd('tap'); const i=+b.dataset.ds; if(i<=(P.tl.dstep||0)) dLearn(i); });
+  const g=B.querySelector('[data-a=dgame]'); if(g) g.onclick=()=>{ snd('tap'); tlGame('dates'); }; }
+ function dLearn(i){ clearTimers(); BACK=datesHome; QUIT=datesHome; const st=DSTEPS[i], old=DSTEPS.slice(0,i).flat();
+  const big=j=>{ const [y,key,,p]=DATES12[j]; return `<div class="tcard dnew">${imgHTML(p,nameOf(key),'')}<div class="ty" style="font-size:26px">${E(y)}</div><div class="tn">${nm(key)}</div></div>`; };
+  frame(L2('Step ','שָׁלָב ')+(i+1),lvName('dates'),'run',`<div class="clab-card "><h3>${E(L2(st.length>1?'Learn these '+st.length+' dates':'Learn this date',st.length>1?'לִמְדִי אֶת '+st.length+' הַתַּאֲרִיכִים הָאֵלֶּה':'לִמְדִי אֶת הַתַּאֲרִיךְ הַזֶּה'))}</h3>
+   <div class="gpool dlearn">${st.map(big).join('')}</div>
+   <div class="clab-teach">${E(L2('Read each one out loud: the year, then what happened. Cover the year with your hand and say it from memory. When you know it, tap Test me.','קִרְאִי כׇּל אֶחָד בְּקוֹל: הַשָּׁנָה, וּמָה קָרָה. כַּסִּי אֶת הַשָּׁנָה בְּיָדֵךְ וְאִמְרִי אוֹתָהּ בְּעַל פֶּה. כְּשֶׁאַתְּ יוֹדַעַת, לַחֲצִי עַל ״בִּדְקִי אוֹתִי״.'))}</div>
+   ${old.length?`<h3>${E(L2('Dates you already know (they are in the test too)','תַּאֲרִיכִים שֶׁאַתְּ כְּבָר יוֹדַעַת (גַּם הֵם בַּמִּבְחָן)'))}</h3><div class="clab-wl dts">${old.map(j=>`<div><b style="font-size:18px">${DATES12[j][0]}</b><span>${nm(DATES12[j][1])}</span></div>`).join('')}</div>`:''}
+   <div class="clab-row clab-center">${T().main(L2('Test me','בִּדְקִי אוֹתִי'),'data-a="dtest"')}</div></div>`);
+  bodyEl().querySelector('[data-a=dtest]').onclick=()=>{ snd('tap'); dTest(i); }; }
+ const dQ=j=>{ const [y,k]=DATES12[j]; return Ty('year','when',+y,{ev:k,hint:around(j),f:DFACT[k]}); };
+ function dTest(i){ clearTimers(); const st=DSTEPS[i], old=DSTEPS.slice(0,i).flat();
+  /* every new date twice, every date she knows once (at most 8 of them, the newest first) */
+  const qs=shuffle([...st.map(dQ),...st.map(dQ),...old.slice(-8).map(dQ)]);
+  S={k:'dates',Lv:LEVELS.dates,qs,i:0,first:0,missed:[],pool:[],got:new Set(),full:true,dstep:i}; tlRender(); }
  let S=null;
  function meetDates(k){ BACK=tlHome; QUIT=tlHome;
-  frame(L2('The Important Dates','הַתַּאֲרִיכִים הַחֲשׁוּבִים'),'','run',`<div class="clab-card ${HEB()?'dir-rtl':''}"><div class="clab-teach">${E(L2('These are the Important Dates. Read each one out loud: the year, then what happened. Then cover the years with your hand and say them from memory. When you know them, start.','אֵלֶּה הַתַּאֲרִיכִים הַחֲשׁוּבִים. קִרְאִי כׇּל אֶחָד בְּקוֹל: הַשָּׁנָה, וּמָה קָרָה. אַחַר כָּךְ כַּסִּי אֶת הַשָּׁנִים בְּיָדֵךְ וְאִמְרִי אוֹתָן בְּעַל פֶּה. כְּשֶׁאַתְּ יוֹדַעַת אוֹתָן, הַתְחִילִי.'))}</div>
+  frame(L2('The Important Dates','הַתַּאֲרִיכִים הַחֲשׁוּבִים'),'','run',`<div class="clab-card "><div class="clab-teach">${E(L2('These are the Important Dates. Read each one out loud: the year, then what happened. Then cover the years with your hand and say them from memory. When you know them, start.','אֵלֶּה הַתַּאֲרִיכִים הַחֲשׁוּבִים. קִרְאִי כׇּל אֶחָד בְּקוֹל: הַשָּׁנָה, וּמָה קָרָה. אַחַר כָּךְ כַּסִּי אֶת הַשָּׁנִים בְּיָדֵךְ וְאִמְרִי אוֹתָן בְּעַל פֶּה. כְּשֶׁאַתְּ יוֹדַעַת אוֹתָן, הַתְחִילִי.'))}</div>
    <div class="clab-wl dts">${DATES12.map(([y,key])=>`<div><b style="font-size:20px">${y}</b><span>${nm(key)}</span></div>`).join('')}</div>${thow('year')}<div class="clab-row clab-center">${T().main(T().WORDS.start,'data-a="go"')}</div></div>`);
   bodyEl().querySelector('[data-a=go]').onclick=()=>{ snd('tap'); tlStart(k,null,true); }; }
  function cardsIn(q){ const ks=[...(q.opts||[]),...(q.items||[])].filter(k=>typeof k==='string'&&PIC[k]); if(q.show) ks.push(q.show); if(q.ev){ const c=Object.keys(PIC).find(k=>PIC[k]===DPIC[q.ev]); if(c) ks.push(c); } return ks; }
- function tlStart(k,again,met){ clearTimers(); if(!again&&!met&&(k==='l3'||k==='dates')) return meetDates(k); const Lv=LEVELS[k], qs=again||Lv.build();
+ function tlStart(k,again,met){ clearTimers(); if(!tlOpen(k)) return tlHome(); if(!again&&!met&&k==='dates') return meetDates(k); const Lv=LEVELS[k], qs=again||Lv.build();
   const pool=uniq(qs.flatMap(cardsIn)).sort((a,b)=>PIC[a]-PIC[b]);
-  S={k,Lv,qs,i:0,first:0,missed:[],pool,got:new Set()}; tlRender(); }
+  S={k,Lv,qs,i:0,first:0,missed:[],pool,got:new Set(),full:!again}; tlRender(); }
  const tlTop=()=>`<div class="clab-row" style="justify-content:space-between">${pill('subj',S.Lv.shape+' '+L2(S.Lv.name.en,S.Lv.name.he))}${pill('prog',(Math.min(S.i+1,S.qs.length))+' / '+S.qs.length)}</div><div class="clab-bar"><i style="width:${Math.round(S.i/S.qs.length*100)}%"></i></div>
    ${S.pool.length?`<div><p class="clab-mut" style="font-size:13px;font-weight:800">${E(u('tl'))} · ${S.got.size} / ${S.pool.length}</p><div class="tl-strip">${S.pool.map(k=>`<div class="tl-slot" title="${E(nameOf(k))}">${S.got.has(k)&&PICS[PIC[k]]?`<img src="/pics/${PICS[PIC[k]]}" alt="${E(nameOf(k))}">`:S.got.has(k)?'<span class="nopic" style="font-size:9px;border:0">✓</span>':''}</div>`).join('')}</div></div>`:''}`;
  function hintLines(q){ if(q.hint) return q.hint.map(h=>typeof h==='object'?L2(h.en,h.he):yearOf(h)?nameOf(h)+': '+yearOf(h):h); return (q.opts||q.items||[]).filter(n=>typeof n==='string'&&CY[n]).map(n=>nameOf(n)+': '+CY[n]); }
  function tlRender(){ if(S.i>=S.qs.length) return tlFinish(); const q=S.qs[S.i]; X.curTl=q; let tries=0, solved=false, order=[], typed='';
-  BACK=tlHome; QUIT=tlHome;
+  BACK=QUIT=S.dstep!=null?datesHome:tlHome;
   const optHTML=(o,i)=>{ const p=(typeof o==='string'&&!q.show)?picOf(o):0; const lab=label(o);
    return `<button type="button" class="tlk tlk-tile clab-opt ${p?'pic':''} ${HEB()?'he':''}" data-i="${i}">${p?imgHTML(p,'',''):''}<span>${lab}</span></button>`; };
   let body='';
@@ -843,7 +890,7 @@
   if(q.ctx) big+=`<div class="chips">${q.ctx.map((k,i)=>`<span class="chipx">${q.num?(i+1)+'. ':''}${nm(k)}</span>`).join(q.num?'':' <span class="clab-mut">'+E(u('and'))+'</span> ')}</div>`;
   if(q.ev){ const p=DPIC[q.ev]; big=(p&&PICS[p]?`<img class="bigpic" src="/pics/${PICS[p]}" alt="">`:'')+`<div class="chips"><span class="chipx" style="font-size:22px">${nm(q.ev)}</span></div>`; }
   const pt=PARTS[q.part]||PARTS.first;
-  frame(u('title'),'','run',`<div class="clab-card ${HEB()?'dir-rtl':''}">${tlTop()}<div>${pill('now',L2(pt.en,pt.he))}</div><p class="clab-q">${E(qtext(q.q))}</p>${big}
+  frame(u('title'),'','run',`<div class="clab-card ">${tlTop()}<div>${pill('now',L2(pt.en,pt.he))}</div><p class="clab-q">${E(qtext(q.q))}</p>${big}
    <div>${T().quiet(u('dates'),'data-a="hint" aria-expanded="false"','tlk-small')}</div><div class="clab-how hb" hidden style="background:#E0F2FE;color:#075985">${hintLines(q).map(l=>`<div>${E(l)}</div>`).join('')}</div>
    ${body}${thow(q.part)}<div class="fbx" aria-live="polite"></div><div class="factbox"></div><div class="clab-row clab-center nxr"></div></div>`);
   const B=bodyEl(); const fb=(m,g)=>{ B.querySelector('.fbx').innerHTML=`<div class="clab-fb ${g?'good':'bad'}">${E(m)}</div>`; };
@@ -852,7 +899,7 @@
   const solve=()=>{ solved=true; KG()&&KG().step('Timeline Level '+S.k,qtext(q.q),tries===0&&!S.usedHint); if(tries===0&&!S.usedHint) S.first++; else S.missed.push(q); snd('right');
    const add=cardsIn(q).filter(k=>!S.got.has(k)); const keep=q.t==='order'?add:add.filter(k=>k===q.show||(q.ev&&PIC[k]===DPIC[q.ev])||(q.opts&&q.opts[q.ans]===k)); keep.forEach(k=>S.got.add(k));
    const pr=pick(UI_.praise); fb(L2(pr.en,pr.he),true);
-   if(q.f) B.querySelector('.factbox').innerHTML=`<div class="fact"><b>${E(u('dyk'))}</b><div ${HEB()&&FHE[q.f]?'dir="rtl"':'style="direction:ltr;text-align:left"'}>${E(factOf(q.f))}</div></div>`;
+   if(q.f) B.querySelector('.factbox').innerHTML=`<div class="fact"><b>${E(u('dyk'))}</b><div ${false?'dir="rtl"':'style="direction:ltr;text-align:left"'}>${E(factOf(q.f))}</div></div>`;
    B.querySelector('.nxr').innerHTML=T().main(T().WORDS.next,'data-a="nx"'); const nx=B.querySelector('[data-a=nx]'); nx.onclick=()=>{ snd('tap'); S.i++; tlRender(); }; try{ nx.scrollIntoView({block:'nearest'}); }catch(e){} };
   if(q.t==='pick') B.querySelectorAll('.clab-opt').forEach(b=>b.onclick=()=>{ if(solved||b.classList.contains('wrong')) return; if(+b.dataset.i===q.ans){ b.classList.add('right'); B.querySelectorAll('.clab-opt').forEach(o=>o.disabled=true); solve(); } else { b.classList.add('wrong'); tries++; snd('wrong'); fb(u('wrong')+(['first','last','fl','mem','ba','between'].indexOf(q.part)>=0?' '+u('compare'):''),false); } });
   if(q.t==='order'){ const reset=()=>{ if(solved) return; order=[]; B.querySelectorAll('.clab-opt').forEach(o=>{ o.classList.remove('picked','wrong'); const n=o.querySelector('.num'); if(n) n.remove(); }); B.querySelector('.fbx').innerHTML=''; };
@@ -867,26 +914,40 @@
    B.querySelector('[data-a=chk]').onclick=()=>{ if(solved) return; if(!typed){ fb(u('needNum'),false); return; } const v=parseInt(typed,10);
     if(v===q.ans){ B.querySelectorAll('[data-n],[data-a=del],[data-a=chk]').forEach(b=>b.disabled=true); B.querySelector('.numshow').style.borderColor='#1f8a5b'; solve(); }
     else { tries++; snd('wrong'); typed=''; show(); fb(tries>=2&&['years','use','chal'].indexOf(q.part)>=0?u('subtract'):u('notYet'),false); } }; } }
- function tlFinish(){ const n=S.qs.length, f=S.first, k=S.k; if(f/n>=.8){ P.tl.done[k]=1; save(); KG()&&KG().done('Timeline Level '+k); } snd('win');
+ function tlFinish(){ const n=S.qs.length, f=S.first, k=S.k, nx=TL_NEXT[k], wasOpen=nx&&tlOpen(nx);
+  if(S.dstep!=null) return dFinish();
+  /* only a whole round counts: practicing just the missed questions never opens a level */
+  if(S.full){ const t=P.tl.top[k]; if(!t||f/n>t[0]/t[1]) P.tl.top[k]=[f,n]; if(f>=needOf(n)){ P.tl.done[k]=1; KG()&&KG().done('Timeline Level '+k); } save(); } snd('win');
+  const unlock=nx&&!wasOpen?(tlOpen(nx)?`<div class="clab-fb good tl-open"><b style="font-size:20px">🔓 ${E(L2(lvName(nx)+' is open!','נִפְתַּח לָךְ: '+lvName(nx)+'!'))}</b><span>${E(L2('You know '+lvName(k)+' well. Try the next level when you are ready.','אַתְּ יוֹדַעַת הֵיטֵב אֶת '+lvName(k)+'. נַסִּי אֶת הָרָמָה הַבָּאָה כְּשֶׁתִּהְיִי מוּכָנָה.'))}</span></div>`
+   :S.full?`<p class="tl-why">${E(L2('To open '+lvName(nx)+', get '+needOf(n)+' of '+n+' right on your first try. You got '+f+'. Try again!','כְּדֵי לִפְתֹּחַ אֶת '+lvName(nx)+', צָרִיךְ '+needOf(n)+' מִתּוֹךְ '+n+' בַּנִּסָּיוֹן הָרִאשׁוֹן. קִבַּלְתְּ '+f+'. נַסִּי שׁוּב!'))}</p>`:''):'';
   const got=S.pool.filter(x=>S.got.has(x));
   const desc=q=>{ const ans=q.t==='pick'?label(q.opts[q.ans]):q.t==='order'?q.items.map(label).join(' → '):E(q.ans); return `<div class="clab-pas" style="font-size:15px"><b>${E(qtext(q.q))}</b>${q.ctx?`<div>${q.ctx.map(nm).join(' · ')}</div>`:q.ev?`<div>${nm(q.ev)}</div>`:''}<div style="color:#1f8a5b;font-weight:800">${ans}</div></div>`; };
   BACK=tlHome; QUIT=tlHome;
-  frame(u('title'),'','page',`<div class="clab-card ${HEB()?'dir-rtl':''}" style="text-align:center"><div class="clab-stage en">${f} / ${n}</div><p>${E(u('right'))}</p>
+  frame(u('title'),'','page',`<div class="clab-card " style="text-align:center"><div class="clab-stage en">${f} / ${n}</div><p>${E(u('right'))}</p>${unlock}
    <h3>${E(u('built'))}</h3><div class="gpool">${got.map(x=>`<div class="tcard">${imgHTML(PIC[x],nameOf(x),'')}<div class="tn">${nm(x)}</div><div class="ty">${E(CY[x])}</div></div>`).join('')}</div>
    ${S.missed.length?`<h3>${E(u('practice'))}</h3><div style="display:grid;gap:8px;text-align:start">${S.missed.map(desc).join('')}</div>`:`<p><b>${E(u('perfect'))}</b></p>`}
    <div class="clab-row clab-center">${S.missed.length?T().main(L2('Practice these '+S.missed.length+' again','לְתַרְגֵּל אֶת '+S.missed.length+' אֵלֶּה שׁוּב'),'data-a="pr"'):T().main(u('again'),'data-a="ag"')}${T().quiet(L2('Pick a level','בַּחֲרִי רָמָה'),'data-a="hm"')}</div></div>`);
   const B=bodyEl(); const pr=B.querySelector('[data-a=pr]'), ag=B.querySelector('[data-a=ag]');
   if(pr) pr.onclick=()=>tlStart(k,S.missed.map(q=>Object.assign({},q,{shown:null}))); if(ag) ag.onclick=()=>tlStart(k);
   B.querySelector('[data-a=hm]').onclick=tlHome; }
+ function dFinish(){ const n=S.qs.length, f=S.first, i=S.dstep, ok=f>=needOf(n), first=ok&&i===(P.tl.dstep||0); snd('win');
+  if(first){ P.tl.dstep=i+1; if(P.tl.dstep>=DSTEPS.length){ P.tl.done.dates=1; } save(); KG()&&KG().done('Timeline Important Dates step '+(i+1)); }
+  const last=i+1>=DSTEPS.length; BACK=datesHome; QUIT=datesHome;
+  const msg=ok?`<div class="clab-fb good tl-open"><b style="font-size:20px">${E(last?L2('You know all the Important Dates!','אַתְּ יוֹדַעַת אֶת כׇּל הַתַּאֲרִיכִים הַחֲשׁוּבִים!'):L2('Step '+(i+1)+' done! Next: '+DSTEPS[i+1].length+' new date'+(DSTEPS[i+1].length>1?'s':'')+'.','שָׁלָב '+(i+1)+' הוּשְׁלַם! הַבָּא: תַּאֲרִיכִים חֲדָשִׁים.'))}</b></div>`
+   :`<p class="tl-why">${E(L2('To pass this step, get '+needOf(n)+' of '+n+' right on your first try. You got '+f+'. Look at the dates again and try once more!','כְּדֵי לַעֲבֹר אֶת הַשָּׁלָב, צָרִיךְ '+needOf(n)+' מִתּוֹךְ '+n+' בַּנִּסָּיוֹן הָרִאשׁוֹן. קִבַּלְתְּ '+f+'. הִסְתַּכְּלִי שׁוּב בַּתַּאֲרִיכִים וְנַסִּי שׁוּב!'))}</p>`;
+  frame(L2('Step ','שָׁלָב ')+(i+1),lvName('dates'),'page',`<div class="clab-card " style="text-align:center"><div class="clab-stage en">${f} / ${n}</div><p>${E(u('right'))}</p>${msg}
+   <div class="clab-row clab-center">${ok&&!last?T().main(L2('Next step','לַשָּׁלָב הַבָּא'),'data-a="dnext"'):ok?'':T().main(L2('Look at the dates again','לִרְאוֹת שׁוּב אֶת הַתַּאֲרִיכִים'),'data-a="dagain"')}${(ok&&last?T().main:T().quiet)(L2('All the steps','כׇּל הַשְּׁלַבִּים'),'data-a="dhome"')}</div></div>`);
+  const B=bodyEl(); const nx=B.querySelector('[data-a=dnext]'), ag=B.querySelector('[data-a=dagain]');
+  if(nx) nx.onclick=()=>{ snd('tap'); dLearn(i+1); }; if(ag) ag.onclick=()=>{ snd('tap'); dLearn(i); }; B.querySelector('[data-a=dhome]').onclick=()=>{ snd('tap'); datesHome(); }; }
  /* the Timeline Game: tap the cards in order to build the whole timeline */
  let G=null;
- function gameItems(k){ if(k==='dates') return DATES12.map(([y,key,,p],i)=>({key,pic:p,year:y,rank:i,tie:y}));
+ function gameItems(k){ if(k==='dates'){ const kn=dLearned(); return DATES12.map(([y,key,,p],i)=>({key,pic:p,year:y,rank:i,tie:y})).filter((_,i)=>kn.indexOf(i)>=0); }
   return CARDS.filter(c=>c[3]<=LEVELS[k].range).map(([key,,y,p])=>({key,pic:p,year:y.indexOf('Year')===0?'?':y,rank:p,tie:(y==='2448'||y.indexOf('–')>=0)?'card'+p:y})); }
  const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
- function tlGame(k){ clearTimers(); const Lv=LEVELS[k], items=gameItems(k).sort((a,b)=>a.rank-b.rank); BACK=tlHome; QUIT=tlHome;
+ function tlGame(k){ clearTimers(); if(!tlOpen(k)) return tlHome(); const Lv=LEVELS[k], items=gameItems(k).sort((a,b)=>a.rank-b.rank), up=k==='dates'?datesHome:tlHome; BACK=up; QUIT=up;
   G=X.game={k,items,next:0,miss:0,row:0,hints:0,t0:Date.now(),done:false};
   const cardName=it=>nm(it.key);
-  frame(u('game'),Lv.shape+' '+L2(Lv.name.en,Lv.name.he),'run',`<div class="clab-card ${HEB()?'dir-rtl':''}"><div class="clab-row"><span class="gc"></span><span class="gt"></span><span class="gm"></span>${P.tl.best[k]?pill('rank','Best '+mmss(P.tl.best[k])):''}</div>
+  frame(u('game'),Lv.shape+' '+L2(Lv.name.en,Lv.name.he),'run',`<div class="clab-card "><div class="clab-row"><span class="gc"></span><span class="gt"></span><span class="gm"></span>${P.tl.best[k]?pill('rank','Best '+mmss(P.tl.best[k])):''}</div>
    <div class="track" aria-label="${E(u('tl'))}"><div class="tcard slot">?</div></div>
    <div class="clab-row" style="justify-content:space-between"><b>${E(u('gtap'))}</b>${T().quiet(u('hint'),'data-a="gh"','tlk-small')}</div>
    ${thow('game')}<div class="gfb" aria-live="polite" style="font-weight:800;min-height:24px"></div>
@@ -900,11 +961,11 @@
    if(it===want||it.tie===want.tie){ if(it!==want){ const j=G.items.indexOf(want); G.items[i]=want; G.items[j]=it; B.querySelectorAll('.gpool .clab-opt').forEach(o=>{ const v=+o.dataset.i; if(v===i) o.dataset.i=j; else if(v===j) o.dataset.i=i; }); }
     G.next++; G.row=0; b.remove(); B.querySelectorAll('.glow').forEach(o=>o.classList.remove('glow')); snd('right');
     B.querySelector('.track .slot').insertAdjacentHTML('beforebegin',`<div class="tcard">${imgHTML(it.pic,nameOf(it.key),'')}<div class="tn">${nm(it.key)}</div><div class="ty">${E(it.year)}</div></div>`);
-    const tr=B.querySelector('.track'); tr.scrollLeft=HEB()?-tr.scrollWidth:tr.scrollWidth; st(); gfb(L2(pick(['Yes!','Right!','Great!','Keep going!']),pick(['כֵּן!','נָכוֹן!','יָפֶה!','הָלְאָה!'])),true);
+    const tr=B.querySelector('.track'); tr.scrollLeft=tr.scrollWidth; st(); gfb(L2(pick(['Yes!','Right!','Great!','Keep going!']),pick(['כֵּן!','נָכוֹן!','יָפֶה!','הָלְאָה!'])),true);
     if(G.next===G.items.length){ G.done=true; clearInterval(G.iv); const secs=Math.round((Date.now()-G.t0)/1000), best=P.tl.best[k], isBest=!best||secs<best; if(isBest){ P.tl.best[k]=secs; save(); } snd('win');
      B.querySelector('.track .slot').remove(); gfb('',true);
      B.querySelector('.gpool').outerHTML=`<div class="clab-fb good"><b style="font-size:20px">${E(u('gdone'))}</b><span>⏱ ${mmss(secs)} · ✗ ${G.miss} · ${G.hints} ${L2('hints','רְמָזִים')}${isBest?' · '+L2('New best time!','שִׂיא חָדָשׁ!'):''}</span></div><div class="clab-row clab-center">${T().main(u('again'),'data-a="ga"')}${T().quiet(L2('Pick a level','בַּחֲרִי רָמָה'),'data-a="gh2"')}</div>`;
-     B.querySelector('[data-a=ga]').onclick=()=>tlGame(k); B.querySelector('[data-a=gh2]').onclick=tlHome; } }
+     B.querySelector('[data-a=ga]').onclick=()=>tlGame(k); B.querySelector('[data-a=gh2]').onclick=up; } }
    else { G.miss++; G.row++; st(); snd('wrong'); b.classList.add('wrong'); later(()=>b.classList.remove('wrong'),400); gfb(u('gwrong'),false); if(G.row>=3){ glow(); gfb(u('gglow'),false); } } }); }
  for(const Lv of Object.values(LEVELS)) Lv.build=()=>buildFrom(Lv);
 
@@ -921,7 +982,7 @@
   document.body.appendChild(root); X.open=true; document.body.classList.add('clab-open'); door();
   if(where==='tl') tlHome(); else if(where==='ps') psLab(); else if(where==='tr') trLab(); else if(where==='pw') pwLab(); else if(where==='sh'||where==='ml') listLab(where); else hub(); };
  X.close=function(){ clearTimers(); if(root&&root.parentNode) root.parentNode.removeChild(root); { const h=document.getElementById('clab-hall'); if(h) h.remove(); } X.open=false; document.body.classList.remove('clab-open'); door(); };
- X.hub=()=>hub(); X.tlHome=()=>tlHome(); X.prog=()=>P; X.save=()=>save(); X.LEVELS=LEVELS; X.CARDS=CARDS; X.PICS=PICS; X.trQ=trQ; X.breakQ=breakQ; X.listQ=listQ; X.psQ=psQ; X.groups=()=>{ groups(); return {SHG,MLG}; };
+ X.hub=()=>hub(); X.tlHome=()=>tlHome(); X.tlOpen=k=>tlOpen(k); X.datesHome=()=>datesHome(); X.DSTEPS=DSTEPS; X.prog=()=>P; X.save=()=>save(); X.LEVELS=LEVELS; X.CARDS=CARDS; X.PICS=PICS; X.trQ=trQ; X.breakQ=breakQ; X.listQ=listQ; X.psQ=psQ; X.groups=()=>{ groups(); return {SHG,MLG}; };
  function door(){ try{ const on=!X.open&&!!D()&&typeof A!=='undefined'&&A&&A.view==='hub'&&document.body.classList.contains('gm-on')&&typeof GM!=='undefined'&&GM&&GM.tab==='home'&&eligible();
    let d=document.getElementById('clab-door');
    if(on&&!d&&T()){ css(); d=document.createElement('button'); d.type='button'; d.id='clab-door'; d.className='tlk tlk-tile'; d.setAttribute('aria-label','Open the Chumash and Timeline Lab'); d.innerHTML='<span class="i" aria-hidden="true">📜</span><span>Chumash & Timeline Lab</span>'; d.addEventListener('click',()=>{ snd('tap'); X.openLab(); }); document.body.appendChild(d); }

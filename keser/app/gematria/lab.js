@@ -17,11 +17,44 @@ function val(s){return [...s].reduce((t,c)=>t+(L[c]||0),0)}
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 
 const SPECIAL={613:'all the mitzvos',248:'mitzvos aseh',365:'mitzvos lo saaseh',120:"Moshe Rabbeinu's age",18:'חַי, life',787:'this year, 5787',89:'the most pesukim in one perek'};
-function pickNum(){const max=[0,30,99,999][S.lv];
-  const r=Math.random();
-  if(r<.18) return [15,16][rnd(0,1)] + (S.lv===3&&Math.random()<.5? rnd(1,8)*100:0);
-  if(S.lv===3&&r<.3){const k=[613,248,365,120,787];return k[rnd(0,k.length-1)]}
-  return rnd(S.lv===1?1:5,max)}
+/* LEVELS (M. Heinemann 2026-12-09: "make the gematria into levels ... they start at the lower numbers and they work up to the higher numbers.
+   It doesn't necessarily have to be locked ... go through 20 examples and, oh, you got to the next level, got the harder ones").
+   Code Breaker, Number Builder and Lightning share one ladder. 20 right answers in a level move her up to the next one; she may tap any level
+   (nothing is locked). Her level is kept on this computer for her (by her sign-in). Each level she reaches is saved as a finished lesson
+   ("Gematria Level 2"), so her teacher sees it and she earns the gems for a finished lesson. */
+const PER=20, notRound=(a,b)=>{let n;do n=rnd(a,b);while(n%10===0);return n};
+const LEVELS=[
+ {name:'1 to 9',   what:'one letter each',            vals:true,  hund:false, pick:()=>rnd(1,9)},
+ {name:'Tens',     what:'the tens, and 1 to 9',       vals:true,  hund:false, pick:()=>Math.random()<.6?rnd(1,9)*10:rnd(1,9)},
+ {name:'11 to 30', what:'two letters, and the special <bdi>ט״ו</bdi> and <bdi>ט״ז</bdi>',   vals:false, hund:false, pick:()=>Math.random()<.25?[15,16][rnd(0,1)]:notRound(11,29)},
+ {name:'31 to 99', what:'any two letters',                vals:false, hund:false, pick:()=>notRound(31,99)},
+ {name:'100 to 499', what:'the hundreds letters: <bdi>ק ר ש ת</bdi>',                    vals:false, hund:true,  pick:()=>{const h=rnd(1,4)*100,r=Math.random();return h+(r<.2?0:r<.35?[15,16][rnd(0,1)]:rnd(1,99))}},
+ {name:'500 to 999', what:'two hundreds letters together, like <bdi>תק</bdi>',                    vals:false, hund:true,  pick:()=>rnd(500,999)},
+ {name:'Expert',   what:'any number, and the famous ones', vals:false, hund:true,  pick:()=>{if(Math.random()<.3){const k=[613,248,365,120,787,18,89];return k[rnd(0,k.length-1)]}return rnd(1,999)}}];
+/* M. Heinemann 2026-12-09: "lock levels 4 through 7": Levels 1-3 are open; 4-7 open only by getting 20 right on the level before.
+   (saved as gm-level2: the first look link let a tap open any level, so those saved levels are not used) */
+const FREE=3, lvOpen=v=>v<=FREE||v<=G.top;
+const G={lv:1,n:0,top:1}, GKEY=()=>'gm-level2.'+((window.KGIRL&&KGIRL.me()&&KGIRL.me().id)||'guest');
+try{const o=JSON.parse(localStorage.getItem(GKEY())||'null');if(o&&o.lv>=1&&o.lv<=LEVELS.length){G.lv=o.lv;G.n=Math.min(o.n||0,PER-1);G.top=Math.max(o.top||1,o.lv)}}catch(e){}
+function gsave(){try{localStorage.setItem(GKEY(),JSON.stringify(G))}catch(e){}}
+function pickNum(){return LEVELS[G.lv-1].pick()}
+const LEVELED=m=>m==='decode'||m==='build'||m==='light';
+function drawLevel(){const L1=LEVELS[G.lv-1], last=G.lv===LEVELS.length;
+  $('lvName').textContent='Level '+G.lv+' · '+L1.name; $('lvWhat').innerHTML=L1.what;
+  $('lvBar').style.width=(last?100:G.n/PER*100)+'%';
+  $('lvLeft').textContent=last?'Top level! Keep going.':(G.n+' of '+PER+' right · '+(PER-G.n)+' more to Level '+(G.lv+1));
+  document.querySelectorAll('#lvPick button').forEach(b=>{const v=+b.dataset.lv;b.setAttribute('aria-pressed',v===G.lv);b.classList.toggle('got',v<=G.top);const o=lvOpen(v);b.disabled=!o;b.textContent=o?String(v):v+' 🔒';b.setAttribute('aria-label','Level '+v+', '+LEVELS[v-1].name+(o?'':', locked: get 20 right on Level '+(v-1)+' to open it'));b.title=o?'':'Get 20 right on Level '+(v-1)+' to open it'});}
+/* one more right answer in a level game: 20 move her up (the message shows with the answer, or as a banner in Lightning) */
+function climb(){if(!LEVELED(S.mode)||G.lv>=LEVELS.length){return ''}
+  G.n++; let up='';
+  if(G.n>=PER){G.lv++;G.n=0;G.top=Math.max(G.top,G.lv);up=G.lv;
+    try{if(window.KGIRL&&KGIRL.on)KGIRL.done('Gematria Level '+(G.lv-1))}catch(e){}}
+  gsave(); drawLevel();
+  if(!up) return '';
+  try{if(window.SND)setTimeout(SND.levelup,380)}catch(e){}
+  const msg='<div class="levelup" role="status"><b>Level '+up+'!</b> You did 20 right. Now: '+LEVELS[up-1].name+' — '+LEVELS[up-1].what+'.</div>';
+  if(S.mode==='light'){const b=$('lvToast');b.innerHTML=msg;b.hidden=false;clearTimeout(b._t);b._t=setTimeout(()=>{b.hidden=true},2600);return ''}
+  return msg}
 
 const POS=[
  ['בְּרֵאשִׁית',1,1,'The very first posuk of the Torah'],['בְּרֵאשִׁית',1,27,'ה׳ creates man in His image'],['בְּרֵאשִׁית',2,7,'Adam is formed from the earth'],
@@ -36,16 +69,16 @@ const POS=[
  ['דְּבָרִים',11,13,'The second parsha of Shema'],['דְּבָרִים',16,20,'צֶדֶק צֶדֶק תִּרְדֹּף'],['דְּבָרִים',31,19,'The mitzvah to write a Sefer Torah'],
  ['דְּבָרִים',34,12,'The last posuk of the Torah']];
 
-let S={mode:'decode',lv:2,score:0,streak:0,best:0,q:null,built:'',done:false,timer:null,left:0,lscore:0};
+let S={mode:'decode',up:'',score:0,streak:0,best:0,q:null,built:'',done:false,timer:null,left:0,lscore:0};
 try{S.best=+localStorage.getItem('gm-best')||0; S.lbest=+localStorage.getItem('gm-lbest')||0}catch(e){S.lbest=0}
 const $=id=>document.getElementById(id);
 const card=$('card');
 
 function stats(){$('score').textContent=S.score;$('streak').textContent=S.streak;$('best').textContent=S.best}
 const MODE={decode:'Code Breaker',build:'Number Builder',bamidbar:'Find It Bamidbar',puzzle:'Puzzles',light:'Lightning'};
-function gem(ok){ try{ if(window.KGIRL&&KGIRL.on){ const q=S.q==null?'':(typeof S.q==='object'?(S.q.q||S.q.stage||JSON.stringify(S.q).slice(0,80)):String(S.q)); KGIRL.step('Gematria '+MODE[S.mode],q,ok); } }catch(e){} }
-function right(pts=10){gem(true);S.score+=pts;S.streak++;if(S.streak>S.best){S.best=S.streak;try{localStorage.setItem('gm-best',S.best)}catch(e){}}stats()}
-function wrong(){gem(false);S.streak=0;stats()}
+function gem(ok){ try{ if(window.SND) SND[ok?'right':'wrong'](); }catch(e){} try{ if(window.KGIRL&&KGIRL.on){ const q=S.q==null?'':(typeof S.q==='object'?(S.q.q||S.q.stage||JSON.stringify(S.q).slice(0,80)):String(S.q)); KGIRL.step('Gematria '+MODE[S.mode],q,ok); } }catch(e){} }
+function right(pts=10){gem(true);S.up=climb();S.score+=pts;S.streak++;if(S.streak>S.best){S.best=S.streak;try{localStorage.setItem('gm-best',S.best)}catch(e){}}stats()}
+function wrong(){gem(false);S.up='';S.streak=0;stats()}
 
 function explain(n){const h=toHeb(n);return [...h].map(c=>`<span class="heb">${c}</span> ${L[c]}`).join(' + ')+` = ${n}`}
 function extra(n){return SPECIAL[n]?`<br>${n} is ${SPECIAL[n]}.`:''}
@@ -71,11 +104,11 @@ function build(){
   card.innerHTML=`<p class="prompt">Build this number in Hebrew letters. Biggest letter first.</p>
   <div class="stage num">${n}</div>
   <div class="built" id="built"></div>
-  <div class="pad ${S.lv===1?'':'hidevals'}" id="pad"></div>
+  <div class="pad ${LEVELS[G.lv-1].vals?'':'hidevals'}" id="pad"></div>
   <div class="actions"><button class="btn ghost" id="undo">Undo</button><button class="btn ghost" id="clr">Clear</button><button class="btn" id="chk">Check</button></div>
   <div id="fb"></div>`;
   const pad=$('pad');
-  const rows=S.lv===3?ROWS:ROWS.slice(0,2);
+  const rows=LEVELS[G.lv-1].hund?ROWS:ROWS.slice(0,2);
   rows.forEach((r,i)=>{const d=document.createElement('div');d.className='row';
     r.forEach(c=>{const b=document.createElement('button');b.className='key';b.innerHTML=`${c}<small>${L[c]}</small>`;b.setAttribute('aria-label',`${c}, ${L[c]}`);
       b.onclick=()=>{if(S.done)return;if(S.built.length<6){S.built+=c;show()}};d.appendChild(b)});
@@ -207,7 +240,7 @@ function lq(){const n=pickNum(); $('lq').textContent=mark(toHeb(n));
   const arr=[...opts].slice(0,4).sort(()=>Math.random()-.5);
   const ch=$('ch'); ch.innerHTML='';
   arr.forEach(v=>{const b=document.createElement('button');b.textContent=v;b.onclick=()=>{
-    if(v===n){S.q=n;gem(true);S.lscore++;S.score+=5;stats();$('ls').textContent=S.lscore;lq()}
+    if(v===n){S.q=n;gem(true);climb();S.lscore++;S.score+=5;stats();$('ls').textContent=S.lscore;lq()}
     else{b.disabled=true;b.style.opacity=.35}};ch.appendChild(b)});
 }
 function stopLight(){clearInterval(S.timer);
@@ -218,17 +251,18 @@ function stopLight(){clearInterval(S.timer);
   $('again').onclick=runLight;
 }
 
-function fb(ok,html){$('fb').innerHTML=`<div class="feedback ${ok?'good':'bad'}">${html}</div>
+function fb(ok,html){$('fb').innerHTML=`<div class="feedback ${ok?'good':'bad'}">${html}</div>${ok&&S.up?S.up:''}
   <div class="actions" style="margin-top:12px"><button class="btn" id="nx">Next</button></div>`;
   $('nx').onclick=next; $('nx').focus()}
 function next(){({decode,build,address:()=>address(),light,puzzle,bamidbar})[S.mode]()}
 
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{clearInterval(S.timer);S.mode=b.dataset.mode;
   document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  $('levels').hidden=['address','puzzle','bamidbar'].includes(S.mode); next()});
-document.querySelectorAll('.levels button').forEach(b=>b.onclick=()=>{S.lv=+b.dataset.lv;
-  document.querySelectorAll('.levels button').forEach(x=>x.setAttribute('aria-pressed',x===b)); if(S.mode!=='light') next()});
+  $('levels').hidden=!LEVELED(S.mode); next()});
+/* any level, any time (nothing is locked); her count starts again in the level she picks */
+$('lvPick').innerHTML=LEVELS.map((l,i)=>`<button data-lv="${i+1}" aria-label="Level ${i+1}, ${l.name}">${i+1}</button>`).join('');
+document.querySelectorAll('#lvPick button').forEach(b=>b.onclick=()=>{const v=+b.dataset.lv;if(!lvOpen(v))return;if(v!==G.lv){G.lv=v;G.n=0;G.top=Math.max(G.top,v);gsave()}drawLevel(); if(S.mode!=='light'||!S.timer) next()});
 
 $('chart').innerHTML=ROWS.map(r=>'<tr>'+r.map(c=>`<td><span class="h">${c}</span><small>${L[c]}</small></td>`).join('')+'</tr>').join('');
-stats(); next();
-window.KGEM={state:S,toHeb,mark,val,next};
+stats(); drawLevel(); next();
+window.KGEM={state:S,toHeb,mark,val,next,levels:LEVELS,level:G,draw:drawLevel,lvOpen};

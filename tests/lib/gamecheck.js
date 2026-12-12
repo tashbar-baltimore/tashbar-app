@@ -5,7 +5,7 @@
        no list of its own, e.g. Lashon Kodesh LK.*, the curriculum index in id order, plIdxList_), and the levels run in the ladder's order
        (a level never comes after a level on a later rung of the same ladder);
      - ANSWER KEY: every level has items, no item twice, and the server gives every item ONE right answer (a non-empty string), the same
-       one the page will be told; masters only names real rungs and real levels;
+       one the page will be told; masters only names real rungs and real levels; practices only names real rungs, never a masters key;
      - its target speed is a number of milliseconds for every grade 2-8.
    Games that were live before these checks and break one are listed in tests/gamecheck-baseline.json with what they break; that list may
    only shrink (never add a game or a break to it), and a listed game may not break anything new.
@@ -27,7 +27,7 @@ function server() {
       return m >= 0 ? { lad: 'IDX-' + seg, at: m } : null;
     }
     Object.keys(GC_GAMES).forEach(function (g) {
-      var G = GC_GAMES[g], o = { levels: [], masters: G.masters || {}, target: [] };
+      var G = GC_GAMES[g], o = { levels: [], masters: G.masters || {}, practices: G.practices === undefined ? [] : G.practices, target: [] };
       for (var gr = 2; gr <= 8; gr++) o.target.push(G.target ? G.target(gr) : null);
       (G.levels || []).forEach(function (l) {
         var items = [], keys = {}, dup = 0, noAns = 0;
@@ -62,6 +62,12 @@ function server() {
       if (skills.indexOf(sk) < 0) bad.push('KEY masters names ' + sk + ', which no level teaches');
       (G.masters[sk] || []).forEach(id => { if (lvIds.indexOf(id) < 0) bad.push('KEY masters ' + sk + ' names level ' + id + ', which does not exist'); });
     });
+    /* practices (BOTH skills, docs/games/CORE-API.md): a list of real skills its levels practise, never also a masters key (the lesson check decides those) */
+    if (!Array.isArray(G.practices)) bad.push('KEY practices must be a list of skill ids (got ' + JSON.stringify(G.practices) + ')');
+    else G.practices.forEach(sk => {
+      if (skills.indexOf(sk) < 0) bad.push('KEY practices names ' + sk + ', which no level teaches');
+      if (Object.prototype.hasOwnProperty.call(G.masters, sk)) bad.push('KEY practices names ' + sk + ', which is also a masters key (a skill is GAME or BOTH, not both)');
+    });
     if (G.target.some(t => !(t > 0))) bad.push('KEY target(grade) must give milliseconds for grades 2-8 (got ' + G.target.join(',') + ')');
     const known = base[g] || [], fresh = bad.filter(b => known.indexOf(b) < 0);
     fresh.forEach(b => fails.push('game checks: ' + g + ': ' + b));
@@ -69,7 +75,7 @@ function server() {
     if (gone.length) fails.push('game checks: ' + g + ' no longer breaks ' + gone.length + ' line(s) of tests/gamecheck-baseline.json: take them out (the list only shrinks): ' + gone.slice(0, 3).join(' | '));
   });
   Object.keys(base).forEach(g => { if (ids.indexOf(g) < 0) fails.push('game checks: tests/gamecheck-baseline.json lists ' + g + ', which is not a game: take it out'); });
-  oks.push('game checks (server): ' + ids.length + ' games (' + ids.join(', ') + '): every level a real rung in ladder order, every item one right answer, masters real' + (Object.keys(base).length ? ' (known breaks of live games held in tests/gamecheck-baseline.json)' : ''));
+  oks.push('game checks (server): ' + ids.length + ' games (' + ids.join(', ') + '): every level a real rung in ladder order, every item one right answer, masters and practices real' + (Object.keys(base).length ? ' (known breaks of live games held in tests/gamecheck-baseline.json)' : ''));
   return { fails, oks };
 }
 
@@ -135,7 +141,19 @@ async function page(pg) {
               const miss = n === 1, right = String(Rr.item.a);
               let mut = 0; const mo = new MutationObserver(() => { if (!mut) mut = performance.now(); }); mo.observe(Q('#tlg'), { subtree: true, childList: true, attributes: true, characterData: true });
               const ta = performance.now();
-              if (world) TLGAME.pick(miss ? right + ' (not this one)' : right);
+              if (Rr.line) {   /* a fill or step lock (G-E1X): step the gauge to the answer with its own keys, then Check, as a boy does */
+                const L = Rr.line, keys = [...document.querySelectorAll('#tlg [data-tlg="ln"]')].map(k => k.getAttribute('data-ln')).filter(v => v !== 'ok').map(Number).filter(v => v).sort((x, y) => Math.abs(y) - Math.abs(x));
+                const k0 = L.count ? Math.round(Number(right)) : Math.round((Number(right) - L.min) / L.step), want = !miss ? k0 : k0 < L.n ? k0 + 1 : k0 - 1;   /* the miss is one step off, downward when the answer is at the top, so it is never the answer itself */
+                for (let guard = 0; guard < 400 && TLGAME.state().round && TLGAME.state().round.line && TLGAME.state().round.line.k !== want; guard++) {
+                  const d = want - TLGAME.state().round.line.k, k = keys.find(v => Math.sign(v) === Math.sign(d) && Math.abs(v) <= Math.abs(d)); if (k == null) break;
+                  const el = Q('#tlg [data-tlg="ln"][data-ln="' + k + '"]'); if (!el) break; el.click(); }
+                const okb = Q('#tlg [data-tlg="ln"][data-ln="ok"]'); if (okb) okb.click(); }
+              else if (Rr.slide) {   /* a place-value slide (G-E1X): move the digits a place at a time until the number is the answer (a miss: not the answer) */
+                const sl = v => { const el = Q('#tlg [data-tlg="sl"][data-sl="' + v + '"]'); if (el) el.click(); return !!el; }, val = () => Number(TLGAME.state().round.typed);
+                if (miss) { if (val() === Number(right) && !sl(1)) sl(-1); }   /* the miss: Check the slide where it starts (never the answer); only if it starts on the answer, one place off */
+                else for (let guard = 0; guard < 10 && TLGAME.state().round && val() !== Number(right); guard++) if (!sl(val() < Number(right) ? 1 : -1)) break;
+                const okb = Q('#tlg [data-tlg="sl"][data-sl="ok"]'); if (okb) okb.click(); }
+              else if (world) TLGAME.pick(miss ? right + ' (not this one)' : right);
               else if (Rr.choices) { let i = Rr.choices.indexOf(right); if (miss) i = Rr.choices.findIndex(c => String(c) !== right); const k = Q('#tlg [data-tlg="c"][data-c="' + i + '"]'); if (k) k.click(); }
               else { const ans = miss ? (isNaN(Number(right)) ? right + 'x' : String(Number(right) + 1)) : right; for (const ch of ans) { const k = Q('#tlg [data-tlg="k"][data-k="' + ch + '"]'); if (k) k.click(); } const okb = Q('#tlg [data-tlg="k"][data-k="ok"]'); if (okb) okb.click(); }
               await sleep(120); mo.disconnect(); m.fb = Math.max(m.fb, mut ? mut - ta : 999);
