@@ -279,8 +279,11 @@
     if (!prev.length) { for (var j = ci - 1; j >= 0; j--) if (done(v.levels[j])) { prev.push(v.levels[j].id); break; } old = old.filter(function (x) { return prev.indexOf(x) < 0; }); }
     var g0 = GAMES[S.id]; if (g0 && typeof g0.reviewOk === 'function') {   /* optional reviewOk(curLevel, otherLevel): which earlier levels may mix in as review and easy items */
       var okf = function (id) { try { return !!g0.reviewOk(lvOf(R.lv), lvOf(id)); } catch (e) { return true; } }; prev = prev.filter(okf); old = old.filter(okf); }
-    if (R.ease > 0 && (prev.length || old.length)) { R.ease--; return itemFrom(pick(prev.length ? prev : old)); }   /* he is struggling: a few easier facts to get his feet back */
     var left = R.need - R.stones, needCur = 12 - R.onLv;   /* the server counts a round only with 12+ answers on his level: never let that slip out of reach */
+    if (g0 && typeof g0.levelFor === 'function' && needCur < left) {   /* optional levelFor(curLevel, stonesSoFar, earlierLevels): a game names the earlier level of the next item, e.g. every third gate a lock again (G-E1X carry-over); only a finished earlier level the round may mix in counts */
+      var lf = null; try { lf = g0.levelFor(lvOf(R.lv), R.stones || 0, prev.concat(old).map(lvOf)); } catch (e) { lf = null; } if (lf && typeof lf === 'object') lf = lf.id;
+      if (lf && (prev.indexOf(lf) >= 0 || old.indexOf(lf) >= 0)) return itemFrom(lf); }
+    if (R.ease > 0 && (prev.length || old.length)) { R.ease--; return itemFrom(pick(prev.length ? prev : old)); }   /* he is struggling: a few easier facts to get his feet back */
     var r = rnd(100), id = needCur >= left || r < 70 || (!prev.length && !old.length) ? R.lv : r < 90 && prev.length ? pick(prev) : old.length ? pick(old) : (prev.length ? pick(prev) : R.lv);
     var it, tries = 0; do { it = itemFrom(id, id === R.lv && rnd(100) < 30); tries++; } while (tries < 6 && JSON.stringify([it.lv, it.d]) === R.last);
     return it;
