@@ -660,7 +660,9 @@
     if (G.inkT && now() - G.inkT < 650) requestAnimationFrame(almDraw); }
   function inkShow(t) { if (!G || !G.el || !t || typeof document === 'undefined') return; var n = G.ink;
     if (!n) { n = G.ink = document.createElement('div'); n.className = 'tlgg-ink'; n.setAttribute('aria-hidden', 'true'); G.el.appendChild(n); }
-    n.textContent = t; n.classList.remove('on'); void n.offsetWidth; n.classList.add('on'); }
+    n.textContent = t; n.style.top = ''; n.style.bottom = ''; n.classList.remove('on'); void n.offsetWidth; n.classList.add('on');
+    var er = G.el.getBoundingClientRect(), r = n.getBoundingClientRect();   /* never over the East/West labels: step above the one it would cover */
+    (G.ew || []).forEach(function (e) { if (e.style.display === 'none') return; var q = e.getBoundingClientRect(); if (q.right > r.left && q.left < r.right && q.bottom > r.top && q.top < r.bottom) { n.style.bottom = 'auto'; n.style.top = Math.max(0, q.top - er.top - r.height - 6) + 'px'; r = n.getBoundingClientRect(); } }); }
   function almMount() { var c = document.createElement('canvas'), ph = G.el.clientWidth < 700, w = ph ? 100 : 170, h = ph ? 66 : 112, dpr = Math.min(W.devicePixelRatio || 1, 2);
     c.width = w * dpr; c.height = h * dpr; c.className = 'tlgg-alm'; c.style.width = w + 'px'; c.style.height = h + 'px'; c.setAttribute('aria-hidden', 'true'); G.el.appendChild(c); G.alm = c; var cs0 = null; try { cs0 = W.TLGAME.state && W.TLGAME.state(); } catch (e) {} if (ph && cs0 && cs0.screen && cs0.screen !== 'play') c.style.visibility = 'hidden'; almDraw(); }
   function wake(n) { if (!G || !G.k) return; G.k.buds.forEach(function (b, i) { b.want = i < n ? 1 : 0; }); }
@@ -799,6 +801,7 @@
       (G.tg || []).forEach(function (t) { t.state = t.v === pick ? (res.ok ? 'right' : 'mine') : (res.ok ? 'off' : 'gone'); });
       G.binSt = {}; targetsOf(d).forEach(function (t) { G.binSt[t.v] = t.v === pick ? (res.ok ? 'right' : 'mine') : (!res.ok && t.v === right0 ? 'truth' : 'off'); }); flatLoop(); }
     if (!res.ok && W.TLVoice) setTimeout(function () { if (G) W.TLVoice.say(why(d, pick), { q: true }); }, 100);   /* the why line, from 0.1 s, at most 4 words (about 2 s): it ends before the core's 2.2 s advance */
+    return res.ok ? (W.TLGARDEN_HOLD || 900) : 0;   /* the core holds the next question 0.9 s after a right answer, so he sees his shadow fall and the lamp light (world.answer's hold; the look harness sets TLGARDEN_HOLD so a slow software GPU can catch it) */
   }
 
   /* SEQUENCE (#1385): a tap plays that tile's moment on the model; Undo goes back to the last tile still picked (or the start, the early sun, no shadow) */

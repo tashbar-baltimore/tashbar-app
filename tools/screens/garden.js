@@ -88,6 +88,7 @@ const PLAN = [
     const CPU = Number(process.env.CPU || 0);
     if (CPU > 1) { const cdp = await pg.context().newCDPSession(pg); await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU }); }
     else await pg.addInitScript(() => { window.TLGARDEN_KEEP3D = true; });   /* the harness's software GPU is slow: keep the 3D garden to look at it (the flat version has its own run: flat) */
+    await pg.addInitScript(() => { window.TLGARDEN_HOLD = 1600; });   /* the right run held 1.6 s (the game holds 0.9 s) so the software GPU's slow screenshot catches it; the ms per item here are 0.7 s longer than a boy's */
     await pg.goto('http://garden.test/');
     await pg.waitForFunction(() => window.TLGAME && TLGAME.has('garden'));
     const shot = async (tag) => { const f = name + '-' + tag + '.png'; await pg.screenshot({ path: path.join(outDir, f) }); return f; };
@@ -138,7 +139,7 @@ const PLAN = [
         if (xy) await pg.mouse.click(xy[0], xy[1]); else await pg.evaluate((v) => TLGAME.state().api.answer(v), ans);
       }
       const landed = await pg.waitForFunction(() => TLGAME.state().round.lock, null, { timeout: 2000 }).then(() => true).catch(() => false);
-      await pg.waitForTimeout(p.ok ? 450 : 900);
+      await pg.waitForTimeout(p.ok ? 150 : 900);   /* a right answer: inside the hold, so the picture shows his shadow fall */
       shots.push(await shot(String(i + 1).padStart(2, '0') + '-' + p.tag + '-c-run'));
       /* the why line shows in the c-run shot (the core moves on 2.2 s after a miss) */
       items.push(Object.assign({ tag: p.tag, live, landed, ms: Date.now() - t0, flat: await pg.evaluate(() => { const g = TLGARDEN.state(); return !!(g && g.stage && g.stage.flat); }) }, info));
