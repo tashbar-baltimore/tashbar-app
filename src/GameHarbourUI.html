@@ -480,8 +480,8 @@
         if (!Z) return; var k = Math.min(1, dt * (Z.reduce ? 60 : 3));
         Z.level += (Z.want - Z.level) * k;
         var wl = Z.water[Z.lock]; if (wl) { var h = Math.max(0.02, Z.level * DEPTH); wl.scale.y = h; wl.position.y = lockY(Z.lock) - DEPTH + h / 2; }
-        if (Z.dockCrane) { Z.dockCrane.visible = !!Z.craneOn; if (Z.craneOn) { var dL = Math.min(Z.water.length - 2, Z.lock); Z.dockCrane.position.set(-(WIDE / 2 + 2.6), lockY(dL) + 0.85, -dL * LOCK - 1.5); if (Z.dock) Z.dock.position.set(0, lockY(dL) + 0.85, -dL * LOCK); if (Z.dockCrane2) Z.dockCrane2.position.set(WIDE / 2 + 2.6, lockY(dL) + 0.85, -dL * LOCK - LOCK + 1.2); }
-          if (Z.dock) Z.dock.visible = !!Z.craneOn; if (Z.dockCrane2) Z.dockCrane2.visible = !!Z.craneOn; }
+        if (Z.dockCrane) { var cOn = !!(Z.craneOn || Z.fuel); Z.dockCrane.visible = cOn; if (cOn) {   /* chapter 3's fuel gate (the carry-over): the crane comes to the lock with the ice-breaker's crates */ var dL = Math.min(Z.water.length - 2, Z.lock); Z.dockCrane.position.set(-(WIDE / 2 + 2.6), lockY(dL) + 0.85, -dL * LOCK - 1.5); if (Z.dock) Z.dock.position.set(0, lockY(dL) + 0.85, -dL * LOCK); if (Z.dockCrane2) Z.dockCrane2.position.set(WIDE / 2 + 2.6, lockY(dL) + 0.85, -dL * LOCK - LOCK + 1.2); }
+          if (Z.dock) Z.dock.visible = cOn; if (Z.dockCrane2) Z.dockCrane2.visible = !!Z.craneOn; }
           if (Z.zones) { var zL = Math.min(Z.water.length - 2, Z.lock), zSt = Math.max(1, Math.ceil((Z.need || 20) / 3)), zOf = function (j) { var zs = Z.stormOn ? 0 : Math.min(2, Math.floor(j / zSt)); return Z.craneOn ? ['', 'stacks', 'warehouse'][zs] : Z.iceOn ? ['', 'bridge', 'cold'][zs] : ''; };   /* the chapter's scene for each stretch of the climb */
             Object.keys(Z.zones).forEach(function (k2) { Z.zones[k2].forEach(function (g) { g.visible = false; }); });
             for (var zj = zL - 1; zj <= zL + 1; zj++) { if (zj < 0 || zj > Z.water.length - 2) continue; var zk = zOf(zj); if (!zk || (zk === 'bridge' && zj < zL)) continue;   /* a bridge he has passed would cross the camera */ var zg2 = Z.zones[zk][zj - zL + 1]; zg2.visible = true; zg2.position.set(0, lockY(zj) + 0.85, -zj * LOCK); }   /* each lock shows its own scene, so the next scene comes into view ahead of him and nothing pops beside the boat */
@@ -632,7 +632,7 @@
           Z.coldK = Z.iceOn ? 1 : 0;
           cold(Z.iceOn); Z.stormOn = o.mode === 'boss'; try { var vw = window.TLGAME.state().view, chW = o.ch || (o.level && o.level.ch); if (vw && vw.boss && vw.boss[chW]) Z.lampWon = true; } catch (e) {}   /* review 13: a chapter test he has won keeps its lighthouse lamp lit on every later visit */
           storm(Z.stormOn); if (!Z.reduce) Z.lookStart = true; Z.need = o.need || 20; Z.lock = 0; Z.want = 0; Z.level = 0; Z.openT = null; } },
-      item: function (it) { if (on === 'sketch') return sketch.item(it); if (Z) { var full = rainLock(it); Z.base = full ? 1 : 0; Z.want = Z.base; if (full && !Z.busy) Z.level = 1; market(it); buoy(it); } },
+      item: function (it) { if (on === 'sketch') return sketch.item(it); if (Z) { Z.fuel = !!Z.iceOn && (it.op === '×' || it.op === '÷'); var full = rainLock(it); Z.base = full ? 1 : 0; Z.want = Z.base; if (full && !Z.busy) Z.level = 1; market(it); buoy(it); } },
       cents: function (o) { if (on === 'sketch' || !Z || !Z.mkt || !Z.mkt.visible) return; tray(Z.mktA || 0, (o && o.cents) || 0); },
       line: function (o) { var a = Z && Z.api, now = Date.now(); if (a && a.sound && !(Z.slosh > now - 500)) { Z.slosh = now; a.sound('game-sfx-water', { vol: 0.35, rate: 0.9 + 0.3 * ((o && o.n) ? o.k / o.n : 0.5) }); }   /* a quiet slosh as he fills, higher as the water rises, at most twice a second */
         if (on === 'sketch') return; if (Z && Z.buoyOn && o && o.n) { Z.buoyK = o.k / o.n; return; } if (Z && o && o.n) { var v = Math.max(0.04, o.k / o.n); Z.base = v; if (Z.busy) Z.pend = v; else Z.want = v; } },
