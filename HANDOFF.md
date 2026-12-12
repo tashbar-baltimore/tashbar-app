@@ -188,3 +188,4 @@ REVIEW 12 ART DIRECTOR: look 2. (1) chapters 2-3 no own world: c3 cold set (game
   14 C blank breaks onto its own line, first line left-aligned on phone; 15 C top pills jump/crowd; 16 C place-value panel (frame, header wrap, tiny arrows, empty area);
   17 C tube '1' on the rim; 18 C miss line cramped, card widens; 19 G figures blocky (GAME-3D-1); 20 not a flaw (the picture script refuses app pictures, ycb-/ycw-, not game files).
   Plan: fix G items 2, 3, 5, 6, 9, 10, 7, 8, 4, 13 here; C items in small core PRs (12+17 first, then 14, 15, 18, 16, 1).
+- 2026-12-12 21:00: review 14 #2 FIXED: the finale camera glides (1.1 s) to a view of the boat in the top lock with the shul and lighthouse whole above it, under the pills, at 1366 and 390 (pictures f3p, f4). #20 closed (not a flaw). Next: #9 brick scale, #10 c2 opening on the crane, #3 storm light, #5/#6 ice and snow, #7, #8, #4, #13.
