@@ -658,6 +658,7 @@ async function page(pg) {
                 if (g6 % 2) key('Enter'); else tap('[data-tlg="ln"][data-ln="ok"]');
               } else if (kind === 'slide') {
                 if (!Q('#tlg .tlg-arm') || document.querySelectorAll('#tlg .tlg-arm .tlg-col').length !== 8) { bad('slide: the arm has 8 places, ten-thousands to thousandths'); break; }
+                { const pl = [...document.querySelectorAll('#tlg .tlg-arm .tlg-col small')]; if (pl.map(e => e.getAttribute('aria-label')).join(',') !== 'ten thousands,thousands,hundreds,tens,ones,tenths,hundredths,thousandths' || pl.map(e => (e.querySelector('.tlg-pls') || {}).textContent).join(',') !== '10000,1000,100,10,1,0.1,0.01,0.001') bad('slide: each place has its full name, and on a phone its value (10 and 0.1, never T and t)'); }
                 if (!missed.slide) { missed.slide = 1; key('ArrowRight'); key('ArrowRight'); key('ArrowRight');
                   if (TLGAME.state().round.typed !== '0.564' || !Q('#tlg .tlg-col.one .tlg-tile.z')) bad('slide: 564 slid 3 places right is 0.564, with a 0 tile in the ones (got ' + TLGAME.state().round.typed + ')');
                   key('Enter'); if (!(await waitFor(() => Q('#tlg .tlg-typed'), 1500)) || !/^Your load spells/.test(Q('#tlg .tlg-typed').textContent)) bad('slide: a miss says "Your load spells"'); await sleep(2400); continue; }
