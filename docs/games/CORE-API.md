@@ -78,6 +78,8 @@ TLGAME.register({
      takes the last back, the last tap answers; the answer is the tiles joined with ', ' (e.g. '239, 352, 407, 861'). words.undo names Undo.
      Each tap (and each Undo) calls world.pick({ i, tile, undo, at, picked, n, item }) (G-E7, 2026-12-08): i is the tile's index in order(item),
      at his turn (0 first), picked the indices tapped so far, n how many tiles; so the scene can play that step on the model (or take it back).
+     The scene can also BE the input (G-E7, 2026-12-12): api.order(i) places tile i as a tap on it does (api.order('del') is Undo), so he can
+     tap the step on the model; it returns false when refused (a tile already placed, no such tile, the key gate shut, the item answered).
      world (G-E6, 2026-12-08): the game's own scene is the input. targets(item) gives the lit targets, ['value', ...] or
      [{ v: 'value', name: 'the Atlantic Ocean' }, ...] (up to 9); the scene draws them and, on a tap, calls api.answer(value) (true when the
      value is lit; anything else is ignored). The core still shows the question card, How to do it and read-aloud. The keys 1-9 and Tab put

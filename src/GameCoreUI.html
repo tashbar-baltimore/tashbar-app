@@ -734,6 +734,7 @@
       S = { id: id, from: opts.from || '', onClose: opts.onClose, opened: Date.now(), push: false, screen: 'load', view: null, preview: !!opts.preview,
         api: { flat: reduce(), reduce: reduce(), sfx: sfx, say: say, sound: gsSound, music: gsMusic, setFlat: function (f) { if (S) S.api.flat = !!f; },
           answer: function (v) { var R = S && S.round; if (!R || !R.world || R.shut) return false; for (var i = 0; i < R.world.length; i++) if (R.world[i].v === String(v)) { land(i); return true; } return false; },
+          order: function (i) { var R = S && S.round; if (!R || !R.order || R.lock || R.shut || S.screen !== 'play') return false; var n = R.picked.length, ok = i === 'del' ? n > 0 : (R.order[Number(i)] != null && R.picked.indexOf(Number(i)) < 0); if (!ok) return false; orderIt(i === 'del' ? 'del' : Number(i)); return true; },   /* an order item played on the model (G-E7, 2026-12-12): a tap in the scene places tile i (or 'del' takes the last back) exactly as a tile tap does; false when refused */
           live: liveCall,   /* the key gate (liveGate: true): api.live() the targets are shown now; api.live(ms) they will be in ms */
           px: function (n) { if (S) S.wpx = Number(n) > 0 ? Number(n) : 0; } } };   /* a world-input scene reports the size of its smallest live target (B4) */
       gsCtx(); gsPreload();   /* he just tapped to open the game: the audio may start now */
