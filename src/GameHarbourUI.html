@@ -468,7 +468,7 @@
         var up = S.camera.aspect < 1;   /* a phone held upright: stand further back and look higher, so the boat shows above the keys */
         var top = lockY(Z.lock) + 1, pb = Z.goT != null && !Z.reduce && t - Z.goT < 1.2 ? Math.sin(Math.PI * Math.max(0, t - Z.goT) / 1.2) : 0;   /* after a right answer the camera lifts and pulls back for a moment: he sees the stair he has climbed */
         var swing = Z.reduce ? 0 : [0, 1.6, -1.2, 0.8, -1.8][Z.lock % 5]; Z.camX = Z.camX == null ? swing : Z.camX + (swing - Z.camX) * Math.min(1, dt * 0.8);   /* every lock seen from a new side: the stair turns as he climbs */
-        S.camera.position.set((up ? 0.6 : 2.2) + Z.camX * (up ? 0.6 : 0.5), top + (up ? 7.5 : 6.6) + pb * 2.6, Z.boatZ + (up ? 12 : 12.5) + pb * 4.5); var lx = up ? 0 : -2.6, ly = top + (up ? -2.6 : -1.6), lz = Z.boatZ - (up ? -0.5 : 10);
+        S.camera.position.set((up ? 0.6 : 2.2) + Z.camX * (up ? 0.6 : 0.5), top + (up ? 7.5 : 6.6) + pb * 2.6, Z.boatZ + (up ? 12 : 12.5) + pb * 4.5); var lx = up ? 0 : -2.6, ly = top + (up ? -2.5 : -1.6), lz = Z.boatZ - (up ? 1 : 10);   /* review 12: a phone looks ahead up the stair, the boat low in the band between the card and the keys */
         if (Z.lookT != null && Z.townAt) { var lp = Math.max(0, t - Z.lookT) / 1.5; if (lp >= 1) Z.lookT = null; else { var lw = Math.sin(lp * Math.PI); lw = lw * lw * 0.85; lx += (0 - lx) * lw; ly += (Z.townAt.y + 5 - ly) * lw; lz += (Z.townAt.z - 4 - lz) * lw; } }   /* every 5 locks the camera looks up the hill at the shul, then back to the boat */
         if (Z.fov0 == null) Z.fov0 = S.camera.fov; var gw = 0;
         if (Z.lookT != null && Z.townAt) { var gp = Math.max(0, t - Z.lookT) / 1.5; gw = Math.sin(Math.min(1, gp) * Math.PI); gw = gw * gw; }
