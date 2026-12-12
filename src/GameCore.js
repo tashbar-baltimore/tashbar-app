@@ -46,7 +46,7 @@ function gcPutState_(sid, game, st) {
 function gcGame_(game) { var G = GC_GAMES[String(game || '')]; if (!G) throw new Error('Unknown game.'); return G; }
 function gcGrade_(sid) { var g = null; try { g = kmGradeOf_(sid); } catch (e) { g = null; } return g; }
 function gcYoung_(sid) { var g = gcGrade_(sid); return g != null && g >= 0 && g <= 1; }
-function gcTarget_(G, grade) { var t = 3000; try { t = Number(G.target(grade)) || 3000; } catch (e) {} return t; }
+function gcTarget_(G, grade, lvId) { var t = 3000; try { t = Number(G.target(grade, lvId)) || 3000; } catch (e) {} return t; }   /* lvId (optional): a game may give each level its own goal (moving tiles or stepping a line takes longer than typing); without it, the game's one goal */
 function gcItemsOf_(G, lv) {   /* cached per level: the game's item list and a set of its keys */
   G._items = G._items || {};
   if (!G._items[lv.id]) { var list = lv.items(), set = {}; list.forEach(function (d) { set[JSON.stringify(d)] = 1; }); G._items[lv.id] = { list: list, set: set }; }
@@ -87,7 +87,7 @@ function gcView_(G, st, sid, grade, day) {
   var cur = gcCur_(G, st), today = st.days[day] || {};
   return {
     ok: true, game: G.id, name: G.name, grade: grade, cur: cur, placed: !!st.placed, target: gcTarget_(G, grade),
-    levels: G.levels.map(function (lv) { var x = st.lv[lv.id] || {}; return { id: lv.id, name: lv.name, ch: lv.ch || '', op: lv.op || '', skill: lv.skill, items: gcItemsOf_(G, lv).list, state: x.s || (lv.id === cur ? 'working' : 'new'), best: x.best || 0, days: (x.q || []).length, miss: x.miss || [] }; }),
+    levels: G.levels.map(function (lv) { var x = st.lv[lv.id] || {}; return { id: lv.id, name: lv.name, ch: lv.ch || '', op: lv.op || '', skill: lv.skill, items: gcItemsOf_(G, lv).list, state: x.s || (lv.id === cur ? 'working' : 'new'), best: x.best || 0, days: (x.q || []).length, miss: x.miss || [], target: gcTarget_(G, grade, lv.id) }; }),
     chapters: G.chapters || [], boss: st.boss,
     today: { cents: gcTodayCents_(sid, day), cap: GC.CAP_CENTS, rounds: today.r || 0, ms: today.ms || 0 },
     rates: { right: moneyRule_('gameRight'), streak: moneyRule_('gameStreak'), best: moneyRule_('gameBest') },
@@ -176,7 +176,7 @@ function gcSave(token, sid, game, round) {
       var ms = Math.max(0, Math.min(600000, Math.round(Number(a.ms) || 0))), ok = gcSame_(a.g, right);
       var lv = G.levels[gcIdx_(G, lvId)], s = stats[lvId] = stats[lvId] || { n: 0, ok: 0, ms: [], allFast: true };
       var helped = !!a.h; s.n++; if (ok && !helped && ms >= GC.FAST_MS) s.ms.push(ms); if (ok && !helped) s.ok++;   /* after How to do it: practice, not proof (no pay, no strong-round count) */
-      if (ok && ms <= target && ms >= GC.FAST_MS) s.good = (s.good || 0) + 1;   /* placement counts right answers at speed (not slower than the goal, not too fast to be real) */
+      if (ok && ms <= gcTarget_(G, grade, lvId) && ms >= GC.FAST_MS) s.good = (s.good || 0) + 1;   /* placement counts right answers at speed (not slower than the goal, not too fast to be real) */
       ev.push([new Date(), sid, String(gcSkillOf_(G, lv, a.d) || '').slice(0, 40), 'game', (G.id + ' ' + lvId + ' ' + JSON.stringify(a.d)).slice(0, 120), ok ? 1 : 0, a.h ? 0 : 1, 1, a.h ? 1 : 0, Math.round(ms / 1000)]);
       /* the facts he missed come back in later rounds (kept per level, at most GC.MISS) until he gets them right */
       var xl = st.lv[lvId] = st.lv[lvId] || {}, key = JSON.stringify(a.d); xl.miss = (xl.miss || []).filter(function (m) { return JSON.stringify(m) !== key; });
@@ -205,13 +205,13 @@ function gcSave(token, sid, game, round) {
     } else if (mode === 'play') {
       var lvId0 = String(round.lv || ''), s1 = stats[lvId0], i0 = gcIdx_(G, lvId0);
       if (i0 >= 0) {
-        var x1 = st.lv[lvId0] = st.lv[lvId0] || {}, acc = s1 && s1.n ? s1.ok / s1.n : 0, med = s1 ? gcMedian_(s1.ms) : 0;
-        out.best = x1.best || 0; out.note = { n: s1 ? s1.n : 0, need: GC.MIN_Q, acc: Math.round(acc * 100), med: med, target: target };
+        var x1 = st.lv[lvId0] = st.lv[lvId0] || {}, acc = s1 && s1.n ? s1.ok / s1.n : 0, med = s1 ? gcMedian_(s1.ms) : 0, tg0 = gcTarget_(G, grade, lvId0);
+        out.best = x1.best || 0; out.note = { n: s1 ? s1.n : 0, need: GC.MIN_Q, acc: Math.round(acc * 100), med: med, target: tg0 };
         if (s1 && s1.n >= GC.MIN_Q && s1.ms.length >= Math.ceil(GC.MIN_Q * GC.ACC) && acc >= GC.ACC) {
           var mine = i0 >= curIdx - 1;   /* his level, or the one just below */
           if (mine && x1.best && med <= x1.best * 0.95) { pay('gameBest', 'best:' + lvId0, 'beat your best on ' + G.levels[i0].name); out.newBest = true; }
-          if (med <= target && (!x1.best || med < x1.best)) { x1.best = med; out.best = med; }   /* a best is saved only at the goal speed or faster */
-          if (med <= target) {
+          if (med <= tg0 && (!x1.best || med < x1.best)) { x1.best = med; out.best = med; }   /* a best is saved only at the goal speed or faster */
+          if (med <= tg0) {
             out.qualified = true; x1.q = x1.q || [];
             if (x1.q.indexOf(day) < 0) x1.q.push(day);
             if (x1.q.length >= 2 && x1.s !== 'mastered') { x1.s = 'mastered'; out.mastered.push(lvId0); }
@@ -225,7 +225,7 @@ function gcSave(token, sid, game, round) {
     if (mode === 'play' && rn >= GC.MIN_Q && rok / rn >= GC.ACC) {   /* review counts only inside a real round: 12+ answers, 90%+ right (review 2026-12-02) */
       Object.keys(stats).forEach(function (id) {
         var sx = stats[id], xl = st.lv[id]; if (!xl || xl.s !== 'built' || id === String(round.lv || '')) return;
-        if (sx.n >= 4 && sx.ok === sx.n && sx.ms.length === sx.n && gcMedian_(sx.ms) <= target) {   /* review facts in a later round: a second strong day for that bridge */
+        if (sx.n >= 4 && sx.ok === sx.n && sx.ms.length === sx.n && gcMedian_(sx.ms) <= gcTarget_(G, grade, id)) {   /* review facts in a later round: a second strong day for that bridge */
           xl.q = xl.q || []; if (xl.q.indexOf(day) < 0) xl.q.push(day);
           if (xl.q.length >= 2) { xl.s = 'mastered'; out.mastered.push(id); }
         }
