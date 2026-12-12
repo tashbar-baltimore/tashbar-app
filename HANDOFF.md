@@ -167,3 +167,4 @@ REVIEW 12 ART DIRECTOR: look 2. (1) chapters 2-3 no own world: c3 cold set (game
 - 2026-12-12: review 13 player 10 (part): a chapter test he has won (view.boss[ch]) keeps the lighthouse lamp lit when he comes back (progress he can see across runs).
 - 2026-12-12 06:40: #1431 part 1 failed on the lesson check "Calm celebrations (390 px)" (calmshow.js), the same check that hit #1430 part 2. It is not this PR's (one font line in games). Re-ran once and commented once (7646457510). Do not re-run either PR again for this check. On merge of each: HQ LOG note, remove worktree, merge main.
 - 2026-12-12 06:45: #1430 (Escape) merged; HQ LOG note written; worktree esc removed; main merged into this branch. Still open: #1431.
+- 2026-12-12 07:25: #1431 re-run failed on another unrelated lesson check (Effects switch, pet in lessons). Merged main into the PR branch (b557bab35, #1430 touched the same files), which starts a fresh run; one comment posted. No more re-runs.
