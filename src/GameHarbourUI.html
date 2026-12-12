@@ -282,6 +282,7 @@
       /* the market stop (D3): for a dollars-and-cents question a stall stands on the quay right beside the boat; the dollar notes are on its tray,
          his dimes and pennies land there as he lays them out, and a right answer swings a crate of the shul's fruit onto the boat */
       Z.mkt = makeStall(1, 0, 0, 1, 0); Z.mkt.visible = false;
+      Z.mktMore = [makeStall(3, 0, 0, 1, 0), makeStall(4, 0, 0, 1, 0)]; Z.mktMore.forEach(function (st) { st.visible = false; });   /* review 12: a real market row, a fish stall and a flour stall beside the fruit stall he pays at */
       var ctr = S.box(1.5, 0.7, 0.6, 'wood', 0.6); ctr.position.set(0.55, 0.35, 1.25); ctr.castShadow = true; Z.mkt.add(ctr);   /* the pay counter on the water side, the boy's tray on top */
       Z.mktTray = new T.Group(); Z.mktTray.position.set(0.55, 0.71, 1.25); Z.mkt.add(Z.mktTray);
       Z.mktCoin = { d: new T.MeshStandardMaterial({ color: 0xc9ced6, metalness: 0.7, roughness: 0.3 }), p: new T.MeshStandardMaterial({ color: 0xb8683a, metalness: 0.6, roughness: 0.35 }), n: new T.MeshStandardMaterial({ color: 0x7fae6e, roughness: 0.9 }) };
@@ -405,7 +406,7 @@
       Promise.all(['game-crate-2', 'game-fruit-crate', 'game-fish-ice', 'game-flour-sacks', 'game-wine-crate', 'game-crane-2'].map(function (id) { return S.model(id).catch(function () { return null; }); })).then(function (ms) { if (!Z) return;
         Z.mdl = { crate: ms[0], fruit: ms[1], fish: ms[2], flour: ms[3], wine: ms[4], crane: ms[5] };
         var shad = function (o) { o.traverse(function (e) { if (e.isMesh) { e.castShadow = true; e.receiveShadow = true; } }); return o; };
-        if (Z.mdl.fruit) (Z.stalls || []).forEach(function (st) { if (st === Z.mkt) return; st.children.forEach(function (c) { if (c.geometry && c.geometry.type === 'SphereGeometry') c.visible = false; }); var fc = shad(Z.mdl.fruit.clone()); fc.position.set(0, 0.89, 0); fc.scale.setScalar(1.6); st.add(fc); });
+        if (Z.mdl.fruit) (Z.stalls || []).forEach(function (st) { if (st === Z.mkt || (Z.mktMore || []).indexOf(st) >= 0) return; st.children.forEach(function (c) { if (c.geometry && c.geometry.type === 'SphereGeometry') c.visible = false; }); var fc = shad(Z.mdl.fruit.clone()); fc.position.set(0, 0.89, 0); fc.scale.setScalar(1.6); st.add(fc); });
         if (Z.mdl.crane) (Z.cranes || []).forEach(function (sw) { var crn = sw.parent; if (!crn) return; crn.children.forEach(function (c) { if (c !== sw) c.visible = false; }); crn.add(shad(Z.mdl.crane.clone())); });
         if (Z.mdl.crate) { (Z.cranes || []).forEach(function (sw) { sw.children.forEach(function (c) { if (c.geometry && c.geometry.type === 'BoxGeometry') { c.visible = false; var cr = shad(Z.mdl.crate.clone()); cr.position.set(0, c.position.y - 0.3, 0); sw.add(cr); } }); });
           if (Z.mktCrate) { Z.mktCrate.material = Z.mktCrate.material.clone(); Z.mktCrate.material.visible = false; var mc = shad(Z.mdl.crate.clone()); mc.position.y = -0.25; Z.mktCrate.add(mc); } }
@@ -414,6 +415,7 @@
             [[-0.72, 0], [0, 0], [0.72, 0]].forEach(function (q, j) { var a2 = at(q[0], q[1]); put(Z.mdl.crate, a2[0], 0, a2[1], p[2] + (j - 1) * 0.06, 1.25); });
             var t2 = at(-0.36, 0); put(Z.mdl.crate, t2[0], 0.63, t2[1], p[2] + 0.1, 1.25); if (k % 2 === 0) { var t3 = at(0.36, 0); put(Z.mdl.crate, t3[0], 0.63, t3[1], p[2] - 0.08, 1.25); }
             if (Z.mdl.flour) { var f2 = at(0, 0.95); put(Z.mdl.flour, f2[0], 0, f2[1], p[2]); } }); }
+        (Z.mktMore || []).forEach(function (st, k) { var md2 = k ? Z.mdl.flour : Z.mdl.fish; if (!md2) return; st.children.forEach(function (c) { if (c.geometry && c.geometry.type === 'SphereGeometry') c.visible = false; }); var g2 = shad(md2.clone()); g2.position.set(0, 0.89, 0); g2.scale.setScalar(k ? 1.2 : 1); st.add(g2); });
         if (Z.mkt && Z.mkt.visible && Z.mktKind) goods(Z.mktKind);
       });
       S.model('game-house-2').then(function (m) { if (!m || !Z || !Z.quayHouses) return; var HUE = [0xffffff, 0xf4c2ac, 0xc6d8e8, 0xe6ded4, 0xd4e2c4];   /* review 10: every house was the same yellow; soft plaster colours down the hill */
@@ -519,8 +521,8 @@
       Z.buoyG.visible = Z.buoyB.visible = on2; Z.buoyGold.visible = false; Z.buoyB.userData.k = 0; if (!on2) return;
       Z.buoyAt = { L: L, z0: -L * LOCK, y: lockY(L) - DEPTH + 0.05 }; Z.buoyG.position.set(-(WIDE / 2 - 0.32), lockY(L) - DEPTH + 0.1, -L * LOCK); }
     function market(it) {   /* a dollars-and-cents question: the boat stops beside a fruit stall on the quay and he pays it */
-      if (!Z || !Z.mkt) return; var mk = !!(it && it.op === 'm'); Z.mkt.visible = mk; if (!mk) return;
-      var L = Math.min(Z.water.length - 2, Z.lock + (Z.busy ? 1 : 0)); Z.mktA = (it.d || [])[0] || 0; var ph = Z.S && Z.S.camera && Z.S.camera.aspect < 1; Z.mkt.position.set(-(WIDE / 2 + (ph ? 1.4 : 2.4)), lockY(L) + 0.85, -L * LOCK - (ph ? 5 : -3));   /* on a phone the stall stands nearer the water and ahead of the bow, inside the narrow view */ Z.mkt.rotation.y = Math.PI / 2; tray(Z.mktA, ((it.d || [])[1] || 0) % 100); goods(stallOf()); }
+      if (!Z || !Z.mkt) return; var mk = !!(it && it.op === 'm'); Z.mkt.visible = mk; (Z.mktMore || []).forEach(function (st) { st.visible = mk; }); if (!mk) return;
+      var L = Math.min(Z.water.length - 2, Z.lock + (Z.busy ? 1 : 0)); Z.mktA = (it.d || [])[0] || 0; var ph = Z.S && Z.S.camera && Z.S.camera.aspect < 1; Z.mkt.position.set(-(WIDE / 2 + (ph ? 1.4 : 2.4)), lockY(L) + 0.85, -L * LOCK - (ph ? 5 : -3));   /* on a phone the stall stands nearer the water and ahead of the bow, inside the narrow view */ Z.mkt.rotation.y = Math.PI / 2; (Z.mktMore || []).forEach(function (st, k) { st.position.set(Z.mkt.position.x - 0.6 - k * 0.4, Z.mkt.position.y, Z.mkt.position.z + (k ? -2.9 : 2.9));   /* one nearer the camera, one up the quay */ st.rotation.y = Math.PI / 2; }); tray(Z.mktA, ((it.d || [])[1] || 0) % 100); goods(stallOf()); }
     function goods(kind) {   /* the stall's goods for this stop: fruit, fish on ice, sacks of flour, bottles of wine */
       var T = Z.S.THREE; if (!Z.mktFruit) { Z.mktFruit = Z.mkt.children.filter(function (c) { return c.geometry && c.geometry.type === 'SphereGeometry'; }); Z.mktGoods = new T.Group(); Z.mkt.add(Z.mktGoods); }
       Z.mktKind = kind; var g = Z.mktGoods; while (g.children.length) g.remove(g.children[0]);
