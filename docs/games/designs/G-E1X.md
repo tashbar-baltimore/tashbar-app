@@ -108,7 +108,7 @@ Every answer is a plain number the pad can type (digits, one minus, one point, a
 - Pay and mastery: only the server (src/GameCore.js). Mastery for PV and NUM: 90% at the target (5 s a number in Grade 5, 4 s from Grade 6) on two days, or the chapter's Storm Crossing.
 
 ## 7b. Mastery and the old practice
-- Mastery counts the chapter's typed Storm Crossing, or 90% on two days at a target set per input (typed: 5 s a number in Grade 5, 4 s from Grade 6; slide, fill and step: the target is fixed from the gate 4 playtest, never faster than a boy can drag). The core's per-level target hook carries it.
+- Mastery counts the chapter's typed Storm Crossing, or 90% on two days at a target set per input (typed: 5 s a number in Grade 5, 4 s from Grade 6; slide, fill and step: the target is fixed from the gate 4 playtest, never faster than a boy can drag). The core's per-level target hook carries it (core #1428, live): for now K and I levels (slide, step) 6 s, D1 and D2 (fill) 5 s, D3 (typed) and the Storm Crossings 4 s, each 1 s more in Grade 5; the gate 4 playtest sets the final numbers.
 - PV.L06.01 and NUM.L07.01 are GAME units: when this game passes gate 6, their old practice moves to the staff shelf (Part 1, item 2), and docs/games/COVERAGE.md and docs/one-door/STUDENT-FEATURES.md are updated in that pull request. FRAC.L06.02 is a BOTH unit: the lesson keeps its own practice; the game adds practice and evidence but replaces nothing.
 
 ## 8. What waits for the kit (gate 0) and the HoS's look

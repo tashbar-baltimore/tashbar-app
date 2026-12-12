@@ -45,7 +45,7 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
       if (op === 'm') return b >= 100 ? b - 100 : clean(a + b / 100);   /* 7 dollar bills, 7 dimes and 8 pennies are $7.78 */
       return null;
     },
-    target: function (grade) { return grade != null && grade <= 5 ? 5000 : 4000; },
+    target: function (grade, lv) { var b = grade != null && grade <= 5 ? 5000 : 4000, c = String(lv || '').charAt(0); return b + (c === 'K' || c === 'I' ? 2000 : lv === 'D1' || lv === 'D2' ? 1000 : 0); },   /* goal per level (core #1428): moving the crane's tiles or stepping the depth line takes longer than typing; the fill gauge a little; chapter tests (no level) are typed */
     masters: { 'MATH.PV.L06.01': ['K1', 'K2', 'K3', 'K4', 'K5'], 'MATH.NUM.L07.01': ['I1', 'I2'] }
   };
 })();
