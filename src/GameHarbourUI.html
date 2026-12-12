@@ -15,8 +15,9 @@
   function load(x) {   /* the crane's load: the digits of x with no zeros at either end, and the place of its last digit (4000 is '4' at the thousands; 0.59 is '59' at the hundredths) */
     var s = String(x); if (/e/i.test(s)) s = Number(x).toFixed(6); var p = s.replace('-', '').split('.'), ip = p[0], fp = (p[1] || '').replace(/0+$/, ''), all = (ip + fp).replace(/^0+/, ''), at = -fp.length;
     while (all.length > 1 && all.charAt(all.length - 1) === '0') { all = all.slice(0, -1); at++; } return { digits: all || '0', at: at }; }
-  function sn(n) { return n < 0 ? '−' + (-n) : String(n); }   /* a minus sign a boy reads */
-  function sp(n) { return n < 0 ? '(' + sn(n) + ')' : String(n); }   /* a negative number after a sign goes in brackets */
+  function grp(n) { var t = String(n).split('.'); t[0] = t[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); return t.join('.'); }   /* review 12: 4,353 and 1,000 with a comma, as the lesson writes them */
+  function sn(n) { return n < 0 ? '−' + grp(-n) : grp(n); }   /* a minus sign a boy reads */
+  function sp(n) { return n < 0 ? '(' + sn(n) + ')' : grp(n); }   /* a negative number after a sign goes in brackets */
   function say(n) { return n < 0 ? 'negative ' + (-n) : String(n); }
   var OPS = { '+': '+', '-': '−', '×': '×', '÷': '÷' }, OPW = { '+': 'plus', '-': 'minus', '×': 'times', '÷': 'divided by' };
   function money(d, c) { return '$' + d + '.' + (c < 10 ? '0' : '') + c; }
@@ -37,9 +38,9 @@
       return ['Start at ' + sn(a) + ' on the depth line. 0 is sea level.', op === '-' && b < 0 ? 'Taking away a negative is the same as adding: move UP ' + (-b) + '.' : mv >= 0 ? 'Move UP ' + mv + '.' : 'Move DOWN ' + (-mv) + '.', 'Where you stop is the answer.'];
     }
     var z = String(b).length - 1, pl = z + (z === 1 ? ' place' : ' places');
-    if (op === '×') return ['Count the zeros in ' + b + ': ' + z + '.', String(a).indexOf('.') >= 0 ? 'Move every digit ' + pl + ' to the LEFT. The point stays, so it looks like the point jumps right.' : 'Move every digit ' + pl + ' to the LEFT. Fill the empty places with 0.'];
-    if (op === '÷' && a % b === 0) return ['Count the zeros in ' + b + ': ' + z + '.', 'Cross out ' + z + (z === 1 ? ' zero' : ' zeros') + ' from the end of ' + a + '.'];
-    if (op === '÷') return ['Count the zeros in ' + b + ': ' + z + '.', 'Move every digit ' + pl + ' to the RIGHT, past the point.', 'No digit in the ones place? Write 0 there.'];
+    if (op === '×') return ['Count the zeros in ' + grp(b) + ': ' + z + '.', String(a).indexOf('.') >= 0 ? 'Move every digit ' + pl + ' to the LEFT. The point stays, so it looks like the point jumps right.' : 'Move every digit ' + pl + ' to the LEFT. Fill the empty places with 0.'];
+    if (op === '÷' && a % b === 0) return ['Count the zeros in ' + grp(b) + ': ' + z + '.', 'Cross out ' + z + (z === 1 ? ' zero' : ' zeros') + ' from the end of ' + grp(a) + '.'];
+    if (op === '÷') return ['Count the zeros in ' + grp(b) + ': ' + z + '.', 'Move every digit ' + pl + ' to the RIGHT, past the point.', 'No digit in the ones place? Write 0 there.'];
     var ex = [7, 4, 3].filter(function (x) { return x !== a && (av == null || Math.abs(x / b - av) > 1e-9); })[0];
     if (op === 'h') { var eo = [3, 4, 7, 6, 2, 8].filter(function (x) { return a !== x / 10 && a !== x / 100 && av !== x * 10 && av !== x; }), e = eo[Math.floor(Math.random() * eo.length)];   /* review 11: not always 0.3 */ return ['The first digit after the point is tenths. The second is hundredths.', 'Ten hundredths make one tenth.', 'Like this: 0.' + e + ' is ' + e + '0 hundredths, and 0.0' + e + ' is ' + e + ' hundredths.']; }
     if (op === 'm' && b >= 100) { var mx = [[9, 40], [5, 7], [3, 25]].filter(function (x) { return x[1] !== b - 100 && x[1] !== av && x[0] !== av && x[0] !== b - 100; })[0]; return ['The digits after the point are part of one dollar.', 'Read the 2 digits after the point as one number. That many hundredths.', 'Like this: ' + money(mx[0], mx[1]) + ' is ' + mx[0] + ' dollars and ' + mx[1] + ' hundredths.']; }
