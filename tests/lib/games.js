@@ -308,6 +308,8 @@ async function page(pg) {
         tap('[data-tlg="how"]'); await waitFor(() => Q('#tlg .tlg-steps'));
         const steps = document.querySelectorAll('#tlg .tlg-steps li').length; if (steps < 2 || !Q('#tlg .tlg-ex')) bad('How to do it must give 2-3 steps and a worked example (got ' + steps + ' steps)');
         tap('[data-tlg="unhow"]'); await waitFor(() => TLGAME.state().screen === 'play' && Q('#tlg .tlg-pad'));
+        tap('[data-tlg="how"]'); await waitFor(() => Q('#tlg .tlg-steps')); document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'play' && Q('#tlg .tlg-pad'), 1500))) bad('Escape in How to do it must go back to his question, not close the game');
         let R = TLGAME.state().round; typeAns(Number(R.item.a) + 1);
         if (!(await waitFor(() => Q('#tlg .tlg-why svg, #tlg .tlg-why div'), 1500))) bad('a miss must show the right answer and a picture of why');
         else { const big = (Q('#tlg #tlg-in') || {}).textContent, typed = (Q('#tlg .tlg-typed s') || {}).textContent; if (big !== String(R.item.a) || !typed) bad('a miss shows the RIGHT answer big and his answer small and crossed out (big "' + big + '", typed "' + typed + '")'); }
