@@ -712,7 +712,8 @@
     if (sunN === 'none') { var clC = G.clC || (G.clC = PAINT.thick()); x.drawImage(clC, sq[0] - 5 * sc, sq[1] - 2.5 * sc, 10 * sc, 5 * sc); }
     /* a shape (real or ghost) laid on the ground from a thing's foot */
     var lay = function (ob, s, ghost, alpha, tint) { var o = OBJ[ob], q = P(o.x, o.z), kind = o.sh === 'gap' ? 'fence' : o.sh, img = shapeCanvas(kind, ghost); x.save(); x.globalAlpha = alpha; x.translate(q[0], q[1]); x.rotate(TH + Math.atan2(s.z, s.x));
-      if (!ghost) { var tc = G.tint || (G.tint = cv(512, 128)), tx = tc.getContext('2d'); tx.clearRect(0, 0, 512, 128); tx.drawImage(img, 0, 0); tx.globalCompositeOperation = 'source-in'; tx.fillStyle = '#0a0d17'; tx.fillRect(0, 0, 512, 128); tx.globalCompositeOperation = 'source-over'; img = tc; }
+      if (!ghost) { var tc = G.tint || (G.tint = cv(512, 128)), tx = tc.getContext('2d'); tx.clearRect(0, 0, 512, 128); tx.drawImage(img, 0, 0); tx.globalCompositeOperation = 'source-in'; tx.fillStyle = '#2a2740'; tx.fillRect(0, 0, 512, 128); tx.globalCompositeOperation = 'source-over'; img = tc;
+        x.filter = 'blur(' + Math.max(1.5, 0.07 * sc).toFixed(1) + 'px)'; x.globalCompositeOperation = 'multiply'; }   /* a painted wash: soft edges, the bricks still showing through it */
       if (tint) x.filter = 'grayscale(1)'; x.drawImage(img, 0, -(ob === 'air' ? OBJ.fence.w : o.w) * sc / 2, s.len * sc, (ob === 'air' ? OBJ.fence.w : o.w) * sc); x.restore(); };
     var ob0 = (d && d.ob) || 'post';
     if (G.run && f > 0) { var rd = G.run.d, rob = rd.k === 'sp' ? 'post' : (rd.ob || 'post'), st = G.run.station; if (!(rd.k === 'sb' && (rob === 'window'))) { if (SUN[st] != null && !(rd.k === 'sb' && !BLOCKS[rob] && rob !== 'air')) { var s0 = shOf(rob === 'air' ? 'fence' : rob, st); if (s0.len) lay(rob, s0, false, 0.88 * f); } }
@@ -722,7 +723,7 @@
     else if (d.k === 'sq' && G.step) lay('post', shOf('post', G.step), false, 0.88);
     /* the things, from above (the boy stands as the library's own picture of him) */
     var o = OBJ;
-    circ(o.post.x, o.post.z, 0.85, pat('stone', 0.25), 'rgba(60,45,30,.55)', 2); circ(o.post.x, o.post.z, 0.2, pat('brass', 0.3), 'rgba(90,60,20,.7)', 1.5);
+    var qp = P(o.post.x, o.post.z), gp = x.createRadialGradient(qp[0] - 0.2 * sc, qp[1] - 0.2 * sc, 0.05 * sc, qp[0], qp[1], 0.85 * sc); gp.addColorStop(0, '#e2d6c2'); gp.addColorStop(1, '#b9a88e'); circ(o.post.x, o.post.z, 0.85, gp, 'rgba(60,45,30,.55)', 2);   /* the plinth: plain smooth stone, no joints (joints crossing inside a ring would read as a cross) */ circ(o.post.x, o.post.z, 0.2, pat('brass', 0.3), 'rgba(90,60,20,.7)', 1.5);
     x.save(); if (d && d.k === 'sb' && d.ob !== 'tree') x.globalAlpha = 0; circ(o.tree.x, o.tree.z, 1.9, pat('leaf', 0.5)); circ(o.tree.x, o.tree.z, 1.9, null, 'rgba(30,60,25,.6)', 2); [[0.6, 0.4], [-0.7, -0.2], [0.1, -0.8], [-0.2, 0.9]].forEach(function (p) { circ(o.tree.x + p[0], o.tree.z + p[1], 0.14, pat('apple', 0.3)); }); x.restore();
     var board = function (ob, len, wid, gapAt) { var q = P(o[ob].x, o[ob].z); x.save(); x.translate(q[0], q[1]); x.rotate(TH); x.fillStyle = pat('wood', 0.3); if (gapAt) { x.fillRect(-len / 2 * sc, -wid / 2 * sc, (len / 2 - 0.31) * sc, wid * sc); x.fillRect(0.31 * sc, -wid / 2 * sc, (len / 2 - 0.31) * sc, wid * sc); } else x.fillRect(-len / 2 * sc, -wid / 2 * sc, len * sc, wid * sc); x.restore(); };
     board('fence', 2.32, 0.18, true);
