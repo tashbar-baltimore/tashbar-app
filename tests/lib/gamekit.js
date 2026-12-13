@@ -59,6 +59,11 @@ async function page(pg) {
         } catch (e) { bad(mood + ': ' + String(e).slice(0, 160)); }
         el.remove();
       }
+      /* hold: a game that waits for its models keeps the canvas hidden until it calls S.show() */
+      if (T) { const el = document.createElement('div'); el.style.cssText = 'position:fixed;left:0;top:0;width:400px;height:300px;z-index:99999'; document.body.appendChild(el);
+        try { const S = await TLStage.make(el, { mood: 'day', hold: true }); S.start(); await sleep(400); const o1 = getComputedStyle(S.canvas).opacity; S.show(); await sleep(700); const o2 = getComputedStyle(S.canvas).opacity;
+          if (o1 !== '0' || o2 !== '1') bad('hold: the canvas stays hidden until the game calls S.show() (opacity ' + o1 + ' then ' + o2 + ')'); S.destroy(); } catch (e) { bad('hold: ' + String(e).slice(0, 160)); }
+        el.remove(); }
       /* the flat version on request */
       const el = document.createElement('div'); el.style.cssText = 'width:300px;height:200px'; document.body.appendChild(el);
       try { const F = await TLStage.make(el, { flat: true, mood: 'night' }); F.start(); if (!F.flat || !el.querySelector('canvas')) bad('the flat version must draw on a canvas'); F.destroy(); } catch (e) { bad('flat: ' + String(e).slice(0, 120)); }
