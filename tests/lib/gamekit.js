@@ -38,7 +38,9 @@ async function page(pg) {
       for (const mood of TLStage.MOODS) {
         const el = document.createElement('div'); el.style.cssText = 'position:fixed;left:0;top:0;width:800px;height:450px;z-index:99999'; document.body.appendChild(el);
         try {
-          const S = await TLStage.make(el, { mood });
+          const mk = TLStage.make(el, { mood });
+          if (!/gradient/.test(el.style.backgroundImage)) bad(mood + ': the mood\'s sky shows at once, while three.js and the world load (no flat screen)');
+          const S = await mk;
           if (!T) { if (!S.flat) bad('with no three.js the stage must be the flat one'); S.start(); S.destroy(); el.remove(); continue; }
           if (S.flat) { bad('three.js loaded but the stage is flat (' + mood + ')'); S.destroy(); el.remove(); continue; }
           const K = S.THREE; S.ground('sand', 200);
@@ -46,7 +48,9 @@ async function page(pg) {
           const pc = document.createElement('canvas'); pc.width = 64; pc.height = 128; const x = pc.getContext('2d'); x.fillStyle = '#6a3b1a'; x.beginPath(); x.ellipse(32, 70, 22, 54, 0, 0, 7); x.fill();
           const cut = S.cutout(pc, 1.8); cut.position.set(2, 0, -4); S.scene.add(cut);
           const p = S.plate('Answer'); p.position.set(0, 2.6, 5); S.scene.add(p);
+          if (S.canvas.style.opacity !== '0') bad(mood + ': the canvas stays hidden until its first frame is drawn (no black flash)');
           S.start(); await sleep(900);
+          if (getComputedStyle(S.canvas).opacity !== '1') bad(mood + ': the canvas fades in once its first frame is drawn (opacity ' + getComputedStyle(S.canvas).opacity + ')');
           const st = S.stats(), px = S.px(p); out.moods[mood] = { fps: st.fps, calls: st.calls, tris: st.tris, px: Math.round(px) };
           if (st.plain.length) bad(mood + ': plain shapes with no texture: ' + st.plain.slice(0, 4).join(', '));
           if (st.calls > 250 || st.tris > 400000) bad(mood + ': over the budget (' + st.calls + ' draw calls, ' + st.tris + ' triangles)');
