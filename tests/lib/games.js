@@ -357,7 +357,10 @@ async function page(pg) {
               const w0 = Q('#tlg-card').getBoundingClientRect().width; typeAns('999'); await waitFor(() => Q('#tlg .tlg-why') && Q('#tlg .tlg-typed')); await sleep(400);
               const cw = Q('#tlg-card').getBoundingClientRect(), wy = Q('#tlg .tlg-why').getBoundingClientRect(), ty = Q('#tlg .tlg-typed').getBoundingClientRect(), bi = Q('#tlg-in').getBoundingClientRect();
               if (cw.width > w0 + 4 || wy.right > cw.right + 1 || wy.left < cw.left - 1) bad('miss line: a long why wraps inside the card and never widens it (card ' + Math.round(w0) + ' -> ' + Math.round(cw.width) + ' px)');
-              if (ty.top < bi.bottom + 6) bad('miss line: "You typed" has room under the blank (' + Math.round(ty.top - bi.bottom) + ' px)'); }
+              if (ty.top < bi.bottom + 6) bad('miss line: "You typed" has room under the blank (' + Math.round(ty.top - bi.bottom) + ' px)');
+              const tf = parseFloat(getComputedStyle(Q('#tlg .tlg-typed')).fontSize), fc = getComputedStyle(Q('#tlg-in')).color;   /* review 16 #12 (G-E1X): a miss never looks like a right answer: his answer is big enough to read, the right one in plain ink (green read as "you got it") */
+              if (tf < 20) bad('miss line: "You typed" is big enough to read at a glance, 20 px or more (got ' + tf + ' px)');
+              if (fc === 'rgb(31, 138, 76)') bad('miss line: the right answer is in plain ink, not the green of a right answer'); }
             TLGAME.close(); await sleep(100);
             /* the miss card (review 15, G-E1X): the card keeps one width from a short question to a usual one, and the worked answer (the why's last line) is big, bold and dark */
             TLGAME.register({ id: 'cardtest', name: 'Card test', answer: (lv, d) => d[0] + d[1], show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), why: it => '<div>Count on from ' + it.d[0] + '.</div><div>So ' + it.d[0] + ' + ' + it.d[1] + ' = ' + it.a + '.</div>', howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
