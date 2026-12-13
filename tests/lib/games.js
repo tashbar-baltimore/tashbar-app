@@ -748,6 +748,19 @@ async function page(pg) {
             if (ar.left < pr2.left - 0.5 || ar.right > pr2.right + 0.5) bad('slide: the place-value strip fits inside its panel (strip ' + Math.round(ar.left) + '-' + Math.round(ar.right) + ', panel ' + Math.round(pr2.left) + '-' + Math.round(pr2.right) + ' px)'); }
           else bad('strip test: the slide panel did not open'); }
         TLGAME.close(); await sleep(100);
+        /* a short question that just misses the card shrinks a little instead of dropping to the small wrapped font (gamecheck B4 failed at 390 on CI,
+           where the fallback font is wider: Sky's '100 \u00f7 10 = ___' needed more than the card's 303 px); a question that fits at the smallest size (40 px phone, 48 px wide) never wraps */
+        for (const wt of ['100 \u00f7 10', '1000 \u00f7 10', '1000 \u00f7 1.5', '1000 \u00f7 100', '10000 \u00f7 100', '10000 \u00f7 1000', '100000 \u00f7 1000']) {
+          TLGAME.register({ id: 'widetest', name: 'Wide test', answer: () => '10', show: () => ({ text: wt, say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+          TLGAME.open('widetest', { from: 'test' });
+          if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]');
+            if (await waitFor(() => Q('#tlg .tlg-q'))) { await sleep(100); const q = Q('#tlg .tlg-q'), lo = innerWidth < 600 ? 40 : 48, fs = parseFloat(getComputedStyle(q).fontSize);
+              const m = document.createElement('div'); m.className = 'tlg-q'; m.style.cssText = 'position:absolute;visibility:hidden;font-size:' + lo + 'px'; m.innerHTML = q.innerHTML; q.parentNode.appendChild(m); const need = m.scrollWidth; m.remove(); const cs = getComputedStyle(q.parentNode), maxW = Math.floor(parseFloat(cs.maxWidth) - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+              if (q.scrollWidth > q.clientWidth + 2) bad('wide test: "' + wt + '" runs off its card');
+              else if (q.classList.contains('long') && need <= maxW) bad('wide test: "' + wt + '" fits at ' + lo + ' px (' + need + ' of ' + maxW + ' px) but dropped to the small wrapped font (' + fs + ' px)');
+              else if (!q.classList.contains('long') && fs < lo - 0.5) bad('wide test: "' + wt + '" shrank below ' + lo + ' px (' + fs + ' px)'); }
+            else bad('wide test: the question did not open'); }
+          TLGAME.close(); await sleep(100); }
         /* 3c. THE SKY BRIDGES GROWS (G-E1G): the trail map and Reb Ezra's chapter moment on the map; the River Gorge (3 in a row lifts the
            stones high and dry) and the High Falls (a gust at stone 6: 5 in a row ties the anchor ropes) react to his answers and report on the
            end card; "Next time" ends a visit */
