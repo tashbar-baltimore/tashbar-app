@@ -69,6 +69,11 @@ in our Drive library, so that we can put them into the app appropriately." Order
    did they arrive; do NOT start 20-23; go ahead with 29 if it arrived.
    Next: rebuild the Book 5 order from books/book-5/PICTURES.md (code-aleph tools/layout/pictures_to_order.py) and send it in batches
    of about 20; re-send Order 29 if the image account says it never came.
+14. 2026-12-13 14:23: the image account has Orders 20-23 and 29. 20-23 are set aside; 29 is queued (their image service hit a usage limit).
+   I approved the 4 Book 7 cast refs in the thread so all 54 can go ahead.
+   Sent ORDER-31 (Book 5 Ch 1-10, 20 pictures, fresh from the rewritten chapters; prompts in an attached ORDER-31.txt, references as web JPGs).
+   How: /tmp scratchpad fresh_order.py = pictures_to_order.py that ignores ORDER-20..23.json; then make_order.py; attachments must be copied to the scratchpad.
+   Next: when 31 comes back, file it and send Book 5 Ch 11-20 as ORDER-32 the same way (then 21-30, 31-40).
 
 ## Decisions
 - A picture that breaks a rule in a small way is retouched (crosses, holly, a fold seam); the Drive original stays untouched. The HoS is told.
