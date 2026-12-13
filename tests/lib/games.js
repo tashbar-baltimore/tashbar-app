@@ -357,7 +357,10 @@ async function page(pg) {
               const w0 = Q('#tlg-card').getBoundingClientRect().width; typeAns('999'); await waitFor(() => Q('#tlg .tlg-why') && Q('#tlg .tlg-typed')); await sleep(400);
               const cw = Q('#tlg-card').getBoundingClientRect(), wy = Q('#tlg .tlg-why').getBoundingClientRect(), ty = Q('#tlg .tlg-typed').getBoundingClientRect(), bi = Q('#tlg-in').getBoundingClientRect();
               if (cw.width > w0 + 4 || wy.right > cw.right + 1 || wy.left < cw.left - 1) bad('miss line: a long why wraps inside the card and never widens it (card ' + Math.round(w0) + ' -> ' + Math.round(cw.width) + ' px)');
-              if (ty.top < bi.bottom + 6) bad('miss line: "You typed" has room under the blank (' + Math.round(ty.top - bi.bottom) + ' px)'); }
+              if (ty.top < bi.bottom + 6) bad('miss line: "You typed" has room under the blank (' + Math.round(ty.top - bi.bottom) + ' px)');
+              const tf = parseFloat(getComputedStyle(Q('#tlg .tlg-typed')).fontSize), fc = getComputedStyle(Q('#tlg-in')).color;   /* review 16 #12 (G-E1X): a miss never looks like a right answer: his answer is big enough to read, the right one in plain ink (green read as "you got it") */
+              if (tf < 20) bad('miss line: "You typed" is big enough to read at a glance, 20 px or more (got ' + tf + ' px)');
+              if (fc === 'rgb(31, 138, 76)') bad('miss line: the right answer is in plain ink, not the green of a right answer'); }
             TLGAME.close(); await sleep(100);
             /* the miss card (review 15, G-E1X): the card keeps one width from a short question to a usual one, and the worked answer (the why's last line) is big, bold and dark */
             TLGAME.register({ id: 'cardtest', name: 'Card test', answer: (lv, d) => d[0] + d[1], show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), why: it => '<div>Count on from ' + it.d[0] + '.</div><div>So ' + it.d[0] + ' + ' + it.d[1] + ' = ' + it.a + '.</div>', howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
@@ -810,6 +813,14 @@ async function page(pg) {
             if (ks.length !== 4 || new Set(tops).size !== 1 || ks.some(k => k.getBoundingClientRect().left < pd.left || k.getBoundingClientRect().right > pd.right)) bad('lines: the four step keys sit in one row inside the panel (tops ' + tops.join(',') + ')');
             if (Math.min(...room) < 8) bad('lines: each step key has room around its words, 8 px or more each side (got ' + room.join(',') + ' px at ' + innerWidth + ' px)'); }
           else bad('key test: the gauge panel did not open'); }
+        TLGAME.close(); await sleep(100);
+        /* on a phone the number pad leaves room for the world (review 15 #19, G-E1X: the panel took most of the screen): keys 48 to 58 px tall, the pad at most 45% of the screen */
+        TLGAME.register({ id: 'padhtest', name: 'Pad height test', answer: () => '2', show: () => ({ text: '1 + 1', say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+        TLGAME.open('padhtest', { from: 'test' });
+        if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]');
+          if (await waitFor(() => Q('#tlg .tlg-pad [data-tlg="k"][data-k="1"]'))) { await sleep(100); const kh = Q('#tlg .tlg-pad [data-tlg="k"][data-k="1"]').getBoundingClientRect().height, ph = Q('#tlg .tlg-pad').getBoundingClientRect().height;
+            if (innerWidth < 600 && (kh < 48 || kh > 58 || ph > innerHeight * 0.45)) bad('a phone\'s number pad leaves room for the world: keys 48-58 px, the pad at most 45% of the screen (keys ' + Math.round(kh) + ' px, pad ' + Math.round(ph) + ' of ' + innerHeight + ' px)'); }
+          else bad('pad height test: the number pad did not open'); }
         TLGAME.close(); await sleep(100);
         /* 3c. THE SKY BRIDGES GROWS (G-E1G): the trail map and Reb Ezra's chapter moment on the map; the River Gorge (3 in a row lifts the
            stones high and dry) and the High Falls (a gust at stone 6: 5 in a row ties the anchor ropes) react to his answers and report on the

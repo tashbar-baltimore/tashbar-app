@@ -1,0 +1,1586 @@
+{
+ "note": "Every 1.0 Electives (ELEC), Trades (VOC) and Life (LIFE) lesson, from src/CurriculumIndex.js (built 2026-11-18) plus lesson ids found in packs/ElectivesMore.html, KElectives.html and LifeMore.html. VOC.ELEC is in src but not counted yet.",
+ "count": 316,
+ "lessons": [
+  {
+   "id": "ELEC.ART.L01.01",
+   "name": "Colors All Around",
+   "course": "ELEC.ART"
+  },
+  {
+   "id": "ELEC.ART.L01.02",
+   "name": "Lines and Dots",
+   "course": "ELEC.ART"
+  },
+  {
+   "id": "ELEC.ART.L01.03",
+   "name": "Mix Two Colors",
+   "course": "ELEC.ART"
+  },
+  {
+   "id": "ELEC.ART.L01.04",
+   "name": "Border Patterns",
+   "course": "ELEC.ART"
+  },
+  {
+   "id": "ELEC.ART.L02.01",
+   "name": "Shapes All Around",
+   "course": "ELEC.ART"
+  },
+  {
+   "id": "ELEC.ART.L02.02",
+   "name": "Big and Small, Near and Far",
+   "course": "ELEC.ART"
+  },
+  {
+   "id": "ELEC.ART.L02.03",
+   "name": "Rough and Smooth",
+   "course": "ELEC.ART"
+  },
+  {
+   "id": "ELEC.ART.L02.04",
+   "name": "Shapes Make Pictures",
+   "course": "ELEC.ART"
+  },
+  {
+   "id": "ELEC.ART.L03.01",
+   "name": "Shapes and Colors",
+   "course": "ELEC.ART"
+  },
+  {
+   "id": "ELEC.ART.L04.01",
+   "name": "Draw What You See",
+   "course": "ELEC.ART"
+  },
+  {
+   "id": "ELEC.ART.L05.01",
+   "name": "Design a Poster",
+   "course": "ELEC.ART"
+  },
+  {
+   "id": "ELEC.ART.L06.01",
+   "name": "Depth on Paper",
+   "course": "ELEC.ART"
+  },
+  {
+   "id": "ELEC.ART.L07.01",
+   "name": "Digital Design",
+   "course": "ELEC.ART"
+  },
+  {
+   "id": "ELEC.ART.L08.01",
+   "name": "Craft and Building",
+   "course": "ELEC.ART"
+  },
+  {
+   "id": "ELEC.ART.L09.01",
+   "name": "My Portfolio",
+   "course": "ELEC.ART"
+  },
+  {
+   "id": "ELEC.ART.L10.01",
+   "name": "Perspective Drawing",
+   "course": "ELEC.ART"
+  },
+  {
+   "id": "ELEC.ART.L11.01",
+   "name": "Color Theory",
+   "course": "ELEC.ART"
+  },
+  {
+   "id": "ELEC.ART.L12.01",
+   "name": "Composition and Layout",
+   "course": "ELEC.ART"
+  },
+  {
+   "id": "ELEC.ART.L13.01",
+   "name": "Lettering and Typography",
+   "course": "ELEC.ART"
+  },
+  {
+   "id": "ELEC.ART.L14.01",
+   "name": "Design for a Purpose",
+   "course": "ELEC.ART"
+  },
+  {
+   "id": "ELEC.ART.L15.01",
+   "name": "Technical Drawing: Plans and Elevations",
+   "course": "ELEC.ART"
+  },
+  {
+   "id": "ELEC.ART.L16.01",
+   "name": "Capstone: My Exhibition",
+   "course": "ELEC.ART"
+  },
+  {
+   "id": "ELEC.BEAT.L06.01",
+   "name": "Steady Beat",
+   "course": "ELEC.BEAT"
+  },
+  {
+   "id": "ELEC.BEAT.L06.02",
+   "name": "Note Lengths",
+   "course": "ELEC.BEAT"
+  },
+  {
+   "id": "ELEC.BEAT.L06.03",
+   "name": "Rests and Reading Rhythms",
+   "course": "ELEC.BEAT"
+  },
+  {
+   "id": "ELEC.BEAT.L06.04",
+   "name": "Loud, Soft, Fast, Slow",
+   "course": "ELEC.BEAT"
+  },
+  {
+   "id": "ELEC.BEAT.L06.05",
+   "name": "Write a Melody",
+   "course": "ELEC.BEAT"
+  },
+  {
+   "id": "ELEC.BEAT.L06.06",
+   "name": "Capstone: Compose and Perform",
+   "course": "ELEC.BEAT"
+  },
+  {
+   "id": "ELEC.FIX.L06.01",
+   "name": "Meet the Toolbox",
+   "course": "ELEC.FIX"
+  },
+  {
+   "id": "ELEC.FIX.L06.02",
+   "name": "Righty-Tighty",
+   "course": "ELEC.FIX"
+  },
+  {
+   "id": "ELEC.FIX.L06.03",
+   "name": "Squeak Stopper",
+   "course": "ELEC.FIX"
+  },
+  {
+   "id": "ELEC.FIX.L06.04",
+   "name": "Patch a Nail Hole",
+   "course": "ELEC.FIX"
+  },
+  {
+   "id": "ELEC.FIX.L06.05",
+   "name": "Stick It Right",
+   "course": "ELEC.FIX"
+  },
+  {
+   "id": "ELEC.FIX.L06.06",
+   "name": "Capstone: Fix-It Day",
+   "course": "ELEC.FIX"
+  },
+  {
+   "id": "ELEC.FNATURE.L01.01",
+   "name": "Four Seasons",
+   "course": "ELEC.FNATURE"
+  },
+  {
+   "id": "ELEC.FNATURE.L02.01",
+   "name": "Animal Homes",
+   "course": "ELEC.FNATURE"
+  },
+  {
+   "id": "ELEC.FNATURE.L03.01",
+   "name": "Parts of a Plant",
+   "course": "ELEC.FNATURE"
+  },
+  {
+   "id": "ELEC.FNATURE.L04.01",
+   "name": "Animal Groups",
+   "course": "ELEC.FNATURE"
+  },
+  {
+   "id": "ELEC.FNATURE.L05.01",
+   "name": "The Solar System",
+   "course": "ELEC.FNATURE"
+  },
+  {
+   "id": "ELEC.FNATURE.L06.01",
+   "name": "The Water Cycle",
+   "course": "ELEC.FNATURE"
+  },
+  {
+   "id": "ELEC.FNATURE.L07.01",
+   "name": "Earth's Layers and Volcanoes",
+   "course": "ELEC.FNATURE"
+  },
+  {
+   "id": "ELEC.FNATURE.L08.01",
+   "name": "Body Systems",
+   "course": "ELEC.FNATURE"
+  },
+  {
+   "id": "ELEC.FNATURE.L09.01",
+   "name": "Elements and the Periodic Table",
+   "course": "ELEC.FNATURE"
+  },
+  {
+   "id": "ELEC.FNATURE.L10.01",
+   "name": "Newton's Laws of Motion",
+   "course": "ELEC.FNATURE"
+  },
+  {
+   "id": "ELEC.FNATURE.L11.01",
+   "name": "Acids, Bases and pH",
+   "course": "ELEC.FNATURE"
+  },
+  {
+   "id": "ELEC.FNATURE.L12.01",
+   "name": "Medicine Milestones",
+   "course": "ELEC.FNATURE"
+  },
+  {
+   "id": "ELEC.FNATURE.L13.01",
+   "name": "Stars and Galaxies",
+   "course": "ELEC.FNATURE"
+  },
+  {
+   "id": "ELEC.FNUM.L01.01",
+   "name": "Days of the Week",
+   "course": "ELEC.FNUM"
+  },
+  {
+   "id": "ELEC.FNUM.L02.01",
+   "name": "Months of the Year",
+   "course": "ELEC.FNUM"
+  },
+  {
+   "id": "ELEC.FNUM.L03.01",
+   "name": "Time Facts",
+   "course": "ELEC.FNUM"
+  },
+  {
+   "id": "ELEC.FNUM.L04.01",
+   "name": "Measuring Length",
+   "course": "ELEC.FNUM"
+  },
+  {
+   "id": "ELEC.FNUM.L05.01",
+   "name": "Big Numbers in Our World",
+   "course": "ELEC.FNUM"
+  },
+  {
+   "id": "ELEC.FNUM.L06.01",
+   "name": "Roman Numerals",
+   "course": "ELEC.FNUM"
+  },
+  {
+   "id": "ELEC.FNUM.L07.01",
+   "name": "The Metric System",
+   "course": "ELEC.FNUM"
+  },
+  {
+   "id": "ELEC.FNUM.L08.01",
+   "name": "Distances and Speeds in Space",
+   "course": "ELEC.FNUM"
+  },
+  {
+   "id": "ELEC.FNUM.L09.01",
+   "name": "Percents in Our World",
+   "course": "ELEC.FNUM"
+  },
+  {
+   "id": "ELEC.FNUM.L10.01",
+   "name": "Powers of Ten",
+   "course": "ELEC.FNUM"
+  },
+  {
+   "id": "ELEC.FNUM.L11.01",
+   "name": "Famous Numbers in Science",
+   "course": "ELEC.FNUM"
+  },
+  {
+   "id": "ELEC.FNUM.L12.01",
+   "name": "Interest and the Rule of 72",
+   "course": "ELEC.FNUM"
+  },
+  {
+   "id": "ELEC.FNUM.L13.01",
+   "name": "Probability and Statistics",
+   "course": "ELEC.FNUM"
+  },
+  {
+   "id": "ELEC.FPAST.L01.01",
+   "name": "Long Ago and Today",
+   "course": "ELEC.FPAST"
+  },
+  {
+   "id": "ELEC.FPAST.L02.01",
+   "name": "How People Traveled",
+   "course": "ELEC.FPAST"
+  },
+  {
+   "id": "ELEC.FPAST.L03.01",
+   "name": "Great Inventors",
+   "course": "ELEC.FPAST"
+  },
+  {
+   "id": "ELEC.FPAST.L04.01",
+   "name": "Famous Explorers",
+   "course": "ELEC.FPAST"
+  },
+  {
+   "id": "ELEC.FPAST.L05.01",
+   "name": "The Birth of America",
+   "course": "ELEC.FPAST"
+  },
+  {
+   "id": "ELEC.FPAST.L06.01",
+   "name": "Inventions That Changed the World",
+   "course": "ELEC.FPAST"
+  },
+  {
+   "id": "ELEC.FPAST.L07.01",
+   "name": "Ancient Civilizations",
+   "course": "ELEC.FPAST"
+  },
+  {
+   "id": "ELEC.FPAST.L08.01",
+   "name": "The Age of Exploration",
+   "course": "ELEC.FPAST"
+  },
+  {
+   "id": "ELEC.FPAST.L09.01",
+   "name": "The Industrial Revolution",
+   "course": "ELEC.FPAST"
+  },
+  {
+   "id": "ELEC.FPAST.L10.01",
+   "name": "The World Wars",
+   "course": "ELEC.FPAST"
+  },
+  {
+   "id": "ELEC.FPAST.L11.01",
+   "name": "The Cold War and the Space Race",
+   "course": "ELEC.FPAST"
+  },
+  {
+   "id": "ELEC.FPAST.L12.01",
+   "name": "Great Scientists",
+   "course": "ELEC.FPAST"
+  },
+  {
+   "id": "ELEC.FPAST.L13.01",
+   "name": "Modern Tech Milestones",
+   "course": "ELEC.FPAST"
+  },
+  {
+   "id": "ELEC.FTECH.L01.01",
+   "name": "What Is It Made Of?",
+   "course": "ELEC.FTECH"
+  },
+  {
+   "id": "ELEC.FTECH.L02.01",
+   "name": "Tools and Their Jobs",
+   "course": "ELEC.FTECH"
+  },
+  {
+   "id": "ELEC.FTECH.L03.01",
+   "name": "Solid, Liquid, Gas",
+   "course": "ELEC.FTECH"
+  },
+  {
+   "id": "ELEC.FTECH.L04.01",
+   "name": "Magnets",
+   "course": "ELEC.FTECH"
+  },
+  {
+   "id": "ELEC.FTECH.L05.01",
+   "name": "Electricity and Circuits",
+   "course": "ELEC.FTECH"
+  },
+  {
+   "id": "ELEC.FTECH.L06.01",
+   "name": "Simple Machines",
+   "course": "ELEC.FTECH"
+  },
+  {
+   "id": "ELEC.FTECH.L07.01",
+   "name": "Light and Sound",
+   "course": "ELEC.FTECH"
+  },
+  {
+   "id": "ELEC.FTECH.L08.01",
+   "name": "How Computers Work",
+   "course": "ELEC.FTECH"
+  },
+  {
+   "id": "ELEC.FTECH.L09.01",
+   "name": "Energy Sources",
+   "course": "ELEC.FTECH"
+  },
+  {
+   "id": "ELEC.FTECH.L10.01",
+   "name": "How Flight Works",
+   "course": "ELEC.FTECH"
+  },
+  {
+   "id": "ELEC.FTECH.L11.01",
+   "name": "How the Internet Works",
+   "course": "ELEC.FTECH"
+  },
+  {
+   "id": "ELEC.FTECH.L12.01",
+   "name": "Engines and Electric Cars",
+   "course": "ELEC.FTECH"
+  },
+  {
+   "id": "ELEC.FTECH.L13.01",
+   "name": "AI and Digital Smarts",
+   "course": "ELEC.FTECH"
+  },
+  {
+   "id": "ELEC.FUSA.L01.01",
+   "name": "Our Flag",
+   "course": "ELEC.FUSA"
+  },
+  {
+   "id": "ELEC.FUSA.L02.01",
+   "name": "Symbols of America",
+   "course": "ELEC.FUSA"
+  },
+  {
+   "id": "ELEC.FUSA.L03.01",
+   "name": "Our State: Maryland",
+   "course": "ELEC.FUSA"
+  },
+  {
+   "id": "ELEC.FUSA.L04.01",
+   "name": "The 50 States",
+   "course": "ELEC.FUSA"
+  },
+  {
+   "id": "ELEC.FUSA.L05.01",
+   "name": "Three Branches of Government",
+   "course": "ELEC.FUSA"
+  },
+  {
+   "id": "ELEC.FUSA.L06.01",
+   "name": "Famous Presidents",
+   "course": "ELEC.FUSA"
+  },
+  {
+   "id": "ELEC.FUSA.L07.01",
+   "name": "The Constitution and the Bill of Rights",
+   "course": "ELEC.FUSA"
+  },
+  {
+   "id": "ELEC.FUSA.L08.01",
+   "name": "Elections and Terms",
+   "course": "ELEC.FUSA"
+  },
+  {
+   "id": "ELEC.FUSA.L09.01",
+   "name": "America Grows",
+   "course": "ELEC.FUSA"
+  },
+  {
+   "id": "ELEC.FUSA.L10.01",
+   "name": "How the Economy Works",
+   "course": "ELEC.FUSA"
+  },
+  {
+   "id": "ELEC.FUSA.L11.01",
+   "name": "Landmark Supreme Court Cases",
+   "course": "ELEC.FUSA"
+  },
+  {
+   "id": "ELEC.FUSA.L12.01",
+   "name": "Citizenship and Civic Duties",
+   "course": "ELEC.FUSA"
+  },
+  {
+   "id": "ELEC.FUSA.L13.01",
+   "name": "The Citizenship Test",
+   "course": "ELEC.FUSA"
+  },
+  {
+   "id": "ELEC.FWORLD.L01.01",
+   "name": "Land and Water",
+   "course": "ELEC.FWORLD"
+  },
+  {
+   "id": "ELEC.FWORLD.L02.01",
+   "name": "Maps and Globes",
+   "course": "ELEC.FWORLD"
+  },
+  {
+   "id": "ELEC.FWORLD.L03.01",
+   "name": "The Seven Continents",
+   "course": "ELEC.FWORLD"
+  },
+  {
+   "id": "ELEC.FWORLD.L04.01",
+   "name": "The Five Oceans",
+   "course": "ELEC.FWORLD"
+  },
+  {
+   "id": "ELEC.FWORLD.L05.01",
+   "name": "Countries and Capitals",
+   "course": "ELEC.FWORLD"
+  },
+  {
+   "id": "ELEC.FWORLD.L06.01",
+   "name": "World Record Places",
+   "course": "ELEC.FWORLD"
+  },
+  {
+   "id": "ELEC.FWORLD.L07.01",
+   "name": "Latitude, Longitude and Hemispheres",
+   "course": "ELEC.FWORLD"
+  },
+  {
+   "id": "ELEC.FWORLD.L08.01",
+   "name": "Biggest Countries, Most People",
+   "course": "ELEC.FWORLD"
+  },
+  {
+   "id": "ELEC.FWORLD.L09.01",
+   "name": "Eretz Yisrael on the Map",
+   "course": "ELEC.FWORLD"
+  },
+  {
+   "id": "ELEC.FWORLD.L10.01",
+   "name": "Climate Zones and Biomes",
+   "course": "ELEC.FWORLD"
+  },
+  {
+   "id": "ELEC.FWORLD.L11.01",
+   "name": "Great Rivers and Mountain Ranges",
+   "course": "ELEC.FWORLD"
+  },
+  {
+   "id": "ELEC.FWORLD.L12.01",
+   "name": "World Money and Economies",
+   "course": "ELEC.FWORLD"
+  },
+  {
+   "id": "ELEC.FWORLD.L13.01",
+   "name": "World Organizations",
+   "course": "ELEC.FWORLD"
+  },
+  {
+   "id": "ELEC.KITCH.L06.01",
+   "name": "Measure It Right",
+   "course": "ELEC.KITCH"
+  },
+  {
+   "id": "ELEC.KITCH.L06.02",
+   "name": "Why Dough Rises",
+   "course": "ELEC.KITCH"
+  },
+  {
+   "id": "ELEC.KITCH.L06.03",
+   "name": "Mix, Whisk, Fold",
+   "course": "ELEC.KITCH"
+  },
+  {
+   "id": "ELEC.KITCH.L06.04",
+   "name": "Melt and Freeze",
+   "course": "ELEC.KITCH"
+  },
+  {
+   "id": "ELEC.KITCH.L06.05",
+   "name": "Color-Change Cabbage",
+   "course": "ELEC.KITCH"
+  },
+  {
+   "id": "ELEC.KITCH.L06.06",
+   "name": "Capstone: Bake Pareve Muffins",
+   "course": "ELEC.KITCH"
+  },
+  {
+   "id": "ELEC.KNOT.L06.01",
+   "name": "Stopper Knots",
+   "course": "ELEC.KNOT"
+  },
+  {
+   "id": "ELEC.KNOT.L06.02",
+   "name": "Square Knot",
+   "course": "ELEC.KNOT"
+  },
+  {
+   "id": "ELEC.KNOT.L06.03",
+   "name": "Clove Hitch",
+   "course": "ELEC.KNOT"
+  },
+  {
+   "id": "ELEC.KNOT.L06.04",
+   "name": "Bowline",
+   "course": "ELEC.KNOT"
+  },
+  {
+   "id": "ELEC.KNOT.L06.05",
+   "name": "Taut-Line Hitch",
+   "course": "ELEC.KNOT"
+  },
+  {
+   "id": "ELEC.KNOT.L06.06",
+   "name": "Capstone: Tarp Shade",
+   "course": "ELEC.KNOT"
+  },
+  {
+   "id": "ELEC.LOGIC.L01.01",
+   "name": "Same or Different",
+   "course": "ELEC.LOGIC"
+  },
+  {
+   "id": "ELEC.LOGIC.L01.02",
+   "name": "What Comes Next?",
+   "course": "ELEC.LOGIC"
+  },
+  {
+   "id": "ELEC.LOGIC.L01.03",
+   "name": "More, Less or the Same",
+   "course": "ELEC.LOGIC"
+  },
+  {
+   "id": "ELEC.LOGIC.L01.04",
+   "name": "Before and After",
+   "course": "ELEC.LOGIC"
+  },
+  {
+   "id": "ELEC.LOGIC.L02.01",
+   "name": "First, Next, Last",
+   "course": "ELEC.LOGIC"
+  },
+  {
+   "id": "ELEC.LOGIC.L02.02",
+   "name": "Sort by Two Rules",
+   "course": "ELEC.LOGIC"
+  },
+  {
+   "id": "ELEC.LOGIC.L02.03",
+   "name": "Odd One Out",
+   "course": "ELEC.LOGIC"
+  },
+  {
+   "id": "ELEC.LOGIC.L02.04",
+   "name": "If This, Then That",
+   "course": "ELEC.LOGIC"
+  },
+  {
+   "id": "ELEC.LOGIC.L03.01",
+   "name": "Pattern Puzzles",
+   "course": "ELEC.LOGIC"
+  },
+  {
+   "id": "ELEC.LOGIC.L04.01",
+   "name": "If–Then Puzzles",
+   "course": "ELEC.LOGIC"
+  },
+  {
+   "id": "ELEC.LOGIC.L05.01",
+   "name": "Logic Grids",
+   "course": "ELEC.LOGIC"
+  },
+  {
+   "id": "ELEC.LOGIC.L06.01",
+   "name": "True, False or Can't Tell",
+   "course": "ELEC.LOGIC"
+  },
+  {
+   "id": "ELEC.LOGIC.L07.01",
+   "name": "Spot the Flaw",
+   "course": "ELEC.LOGIC"
+  },
+  {
+   "id": "ELEC.LOGIC.L08.01",
+   "name": "If and Only If",
+   "course": "ELEC.LOGIC"
+  },
+  {
+   "id": "ELEC.LOGIC.L09.01",
+   "name": "Prove It Step by Step",
+   "course": "ELEC.LOGIC"
+  },
+  {
+   "id": "ELEC.LOGIC.L10.01",
+   "name": "Syllogisms and Venn Diagrams",
+   "course": "ELEC.LOGIC"
+  },
+  {
+   "id": "ELEC.LOGIC.L11.01",
+   "name": "Truth Tables",
+   "course": "ELEC.LOGIC"
+  },
+  {
+   "id": "ELEC.LOGIC.L12.01",
+   "name": "Name That Fallacy",
+   "course": "ELEC.LOGIC"
+  },
+  {
+   "id": "ELEC.LOGIC.L13.01",
+   "name": "Odds and Evidence",
+   "course": "ELEC.LOGIC"
+  },
+  {
+   "id": "ELEC.LOGIC.L14.01",
+   "name": "Proof by Cases and Contradiction",
+   "course": "ELEC.LOGIC"
+  },
+  {
+   "id": "ELEC.LOGIC.L15.01",
+   "name": "Strategy and Game Thinking",
+   "course": "ELEC.LOGIC"
+  },
+  {
+   "id": "ELEC.LOGIC.L16.01",
+   "name": "Capstone: Map an Argument",
+   "course": "ELEC.LOGIC"
+  },
+  {
+   "id": "ELEC.MUS.L01.01",
+   "name": "Loud and Soft",
+   "course": "ELEC.MUS"
+  },
+  {
+   "id": "ELEC.MUS.L01.02",
+   "name": "Keep the Beat",
+   "course": "ELEC.MUS"
+  },
+  {
+   "id": "ELEC.MUS.L01.03",
+   "name": "Echo Me",
+   "course": "ELEC.MUS"
+  },
+  {
+   "id": "ELEC.MUS.L01.04",
+   "name": "Clap the Word Parts",
+   "course": "ELEC.MUS"
+  },
+  {
+   "id": "ELEC.MUS.L02.01",
+   "name": "High and Low, Fast and Slow",
+   "course": "ELEC.MUS"
+  },
+  {
+   "id": "ELEC.MUS.L02.02",
+   "name": "Instrument Families",
+   "course": "ELEC.MUS"
+  },
+  {
+   "id": "ELEC.MUS.L02.03",
+   "name": "Sound and Silence",
+   "course": "ELEC.MUS"
+  },
+  {
+   "id": "ELEC.MUS.L02.04",
+   "name": "Up and Down",
+   "course": "ELEC.MUS"
+  },
+  {
+   "id": "ELEC.MUS.L03.01",
+   "name": "Keep the Beat",
+   "course": "ELEC.MUS"
+  },
+  {
+   "id": "ELEC.MUS.L04.01",
+   "name": "High and Low",
+   "course": "ELEC.MUS"
+  },
+  {
+   "id": "ELEC.MUS.L05.01",
+   "name": "Read a Rhythm",
+   "course": "ELEC.MUS"
+  },
+  {
+   "id": "ELEC.MUS.L06.01",
+   "name": "Notes on the Staff",
+   "course": "ELEC.MUS"
+  },
+  {
+   "id": "ELEC.MUS.L07.01",
+   "name": "Compose a Melody",
+   "course": "ELEC.MUS"
+  },
+  {
+   "id": "ELEC.MUS.L08.01",
+   "name": "Harmony",
+   "course": "ELEC.MUS"
+  },
+  {
+   "id": "ELEC.MUS.L09.01",
+   "name": "Arrange a Song",
+   "course": "ELEC.MUS"
+  },
+  {
+   "id": "ELEC.MUS.L10.01",
+   "name": "Scales and Intervals",
+   "course": "ELEC.MUS"
+  },
+  {
+   "id": "ELEC.MUS.L11.01",
+   "name": "Chords and Keys",
+   "course": "ELEC.MUS"
+  },
+  {
+   "id": "ELEC.MUS.L12.01",
+   "name": "Meter and Syncopation",
+   "course": "ELEC.MUS"
+  },
+  {
+   "id": "ELEC.MUS.L13.01",
+   "name": "Instruments and the Orchestra",
+   "course": "ELEC.MUS"
+  },
+  {
+   "id": "ELEC.MUS.L14.01",
+   "name": "Form and Analysis",
+   "course": "ELEC.MUS"
+  },
+  {
+   "id": "ELEC.MUS.L15.01",
+   "name": "Compose a Melody",
+   "course": "ELEC.MUS"
+  },
+  {
+   "id": "ELEC.MUS.L16.01",
+   "name": "Capstone: Arrange for an Ensemble",
+   "course": "ELEC.MUS"
+  },
+  {
+   "id": "ELEC.NUC.L03.01",
+   "name": "Zoom In!",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L03.02",
+   "name": "Light You Can’t See",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L03.03",
+   "name": "Hidden Helpers",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L04.01",
+   "name": "Push and Pull Without Touching",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L04.02",
+   "name": "Energy Changes Form",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L04.03",
+   "name": "Where Electricity Comes From",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L05.01",
+   "name": "The Atom’s Parts",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L05.02",
+   "name": "Build an Atom",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L05.03",
+   "name": "Atom Size and Scale",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L06.01",
+   "name": "Meet the Elements",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L06.02",
+   "name": "Isotope Cousins",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L06.03",
+   "name": "The Light Family",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L06.04",
+   "name": "Radiation Is Natural",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L07.01",
+   "name": "Stable or Unstable?",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L07.02",
+   "name": "Alpha, Beta, Gamma",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L07.03",
+   "name": "Stop That Ray",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L07.04",
+   "name": "Half-Life",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L07.05",
+   "name": "Counting Clicks",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L08.01",
+   "name": "How Much Is a Dose?",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L08.02",
+   "name": "Time, Distance, Shielding",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L08.03",
+   "name": "Irradiated or Contaminated?",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L08.04",
+   "name": "Radiation at Work",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L09.01",
+   "name": "Mass Becomes Energy",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L09.02",
+   "name": "Splitting and Joining",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L09.03",
+   "name": "The Chain Reaction, Controlled",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L09.04",
+   "name": "Inside a Power Plant",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L09.05",
+   "name": "Compare Energy Sources Fairly",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L10.01",
+   "name": "Nuclear Notation",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L10.02",
+   "name": "Balance a Decay",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L10.03",
+   "name": "Decay Chains",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L10.04",
+   "name": "Half-Life Math",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L10.05",
+   "name": "Radon in the Home",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L10.06",
+   "name": "The Bombs of 1945",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L11.01",
+   "name": "Binding Energy",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L11.02",
+   "name": "Parts of a Reactor",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L11.03",
+   "name": "Keeping It Steady",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L11.04",
+   "name": "Accidents and Their Lessons",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L11.05",
+   "name": "Used Fuel and Waste",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L12.01",
+   "name": "Detector Lab",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L12.02",
+   "name": "Distance and Shielding Math",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L12.03",
+   "name": "Dose and ALARA",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L12.04",
+   "name": "Survey a Room (sim)",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L12.05",
+   "name": "Nuclear Medicine",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L13.01",
+   "name": "Reactor Simulator I: Startup",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L13.02",
+   "name": "Reactor Simulator II: Power Changes and Scram",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L13.03",
+   "name": "Careers in Nuclear",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L13.04",
+   "name": "Energy Decision Capstone",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L14.01",
+   "name": "Nuclear Physics I",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L14.02",
+   "name": "Radiation Meets Matter",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L14.03",
+   "name": "Detection and Counting Statistics",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L15.01",
+   "name": "Reactor Physics I",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L15.02",
+   "name": "Reactor Kinetics",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L15.03",
+   "name": "Health Physics",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L16.01",
+   "name": "Heat Removal",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L16.02",
+   "name": "Licensing and Safety Analysis",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L16.03",
+   "name": "Simulator Operator Check",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.NUC.L16.04",
+   "name": "Capstone Research Project",
+   "course": "ELEC.NUC"
+  },
+  {
+   "id": "ELEC.PHOTO.L06.01",
+   "name": "Sharp Shot",
+   "course": "ELEC.PHOTO"
+  },
+  {
+   "id": "ELEC.PHOTO.L06.02",
+   "name": "Rule of Thirds",
+   "course": "ELEC.PHOTO"
+  },
+  {
+   "id": "ELEC.PHOTO.L06.03",
+   "name": "Chase the Light",
+   "course": "ELEC.PHOTO"
+  },
+  {
+   "id": "ELEC.PHOTO.L06.04",
+   "name": "Bug's-Eye, Bird's-Eye",
+   "course": "ELEC.PHOTO"
+  },
+  {
+   "id": "ELEC.PHOTO.L06.05",
+   "name": "Lines and Patterns",
+   "course": "ELEC.PHOTO"
+  },
+  {
+   "id": "ELEC.PHOTO.L06.06",
+   "name": "Capstone: Photo Story",
+   "course": "ELEC.PHOTO"
+  },
+  {
+   "id": "ELEC.PIANO.L06.01",
+   "name": "Find Any Key",
+   "course": "ELEC.PIANO"
+  },
+  {
+   "id": "ELEC.PIANO.L06.02",
+   "name": "Five-Finger Tune",
+   "course": "ELEC.PIANO"
+  },
+  {
+   "id": "ELEC.PIANO.L06.03",
+   "name": "Left Hand Joins",
+   "course": "ELEC.PIANO"
+  },
+  {
+   "id": "ELEC.PIANO.L06.04",
+   "name": "Notes on the Staff",
+   "course": "ELEC.PIANO"
+  },
+  {
+   "id": "ELEC.PIANO.L06.05",
+   "name": "Hands Together",
+   "course": "ELEC.PIANO"
+  },
+  {
+   "id": "ELEC.PIANO.L06.06",
+   "name": "Capstone: Family Recital",
+   "course": "ELEC.PIANO"
+  },
+  {
+   "id": "ELEC.SEW.L06.01",
+   "name": "Thread and Knot",
+   "course": "ELEC.SEW"
+  },
+  {
+   "id": "ELEC.SEW.L06.02",
+   "name": "Sew On a Button",
+   "course": "ELEC.SEW"
+  },
+  {
+   "id": "ELEC.SEW.L06.03",
+   "name": "Running Stitch",
+   "course": "ELEC.SEW"
+  },
+  {
+   "id": "ELEC.SEW.L06.04",
+   "name": "Backstitch a Rip",
+   "course": "ELEC.SEW"
+  },
+  {
+   "id": "ELEC.SEW.L06.05",
+   "name": "Hem It",
+   "course": "ELEC.SEW"
+  },
+  {
+   "id": "ELEC.SEW.L06.06",
+   "name": "Capstone: Drawstring Pouch",
+   "course": "ELEC.SEW"
+  },
+  {
+   "id": "ELEC.SPEAK.L01.01",
+   "name": "Be a Good Listener",
+   "course": "ELEC.SPEAK"
+  },
+  {
+   "id": "ELEC.SPEAK.L01.02",
+   "name": "Ask a Good Question",
+   "course": "ELEC.SPEAK"
+  },
+  {
+   "id": "ELEC.SPEAK.L01.03",
+   "name": "Please, Thank You, Sorry",
+   "course": "ELEC.SPEAK"
+  },
+  {
+   "id": "ELEC.SPEAK.L01.04",
+   "name": "Tell How It Looks",
+   "course": "ELEC.SPEAK"
+  },
+  {
+   "id": "ELEC.SPEAK.L02.01",
+   "name": "Show and Tell",
+   "course": "ELEC.SPEAK"
+  },
+  {
+   "id": "ELEC.SPEAK.L02.02",
+   "name": "Tell It in 3 Steps",
+   "course": "ELEC.SPEAK"
+  },
+  {
+   "id": "ELEC.SPEAK.L02.03",
+   "name": "Take Turns When We Talk",
+   "course": "ELEC.SPEAK"
+  },
+  {
+   "id": "ELEC.SPEAK.L02.04",
+   "name": "Speak So They Hear",
+   "course": "ELEC.SPEAK"
+  },
+  {
+   "id": "ELEC.SPEAK.L03.01",
+   "name": "Speak Up Clearly",
+   "course": "ELEC.SPEAK"
+  },
+  {
+   "id": "ELEC.SPEAK.L04.01",
+   "name": "Tell It in Order",
+   "course": "ELEC.SPEAK"
+  },
+  {
+   "id": "ELEC.SPEAK.L05.01",
+   "name": "Listen and Ask",
+   "course": "ELEC.SPEAK"
+  },
+  {
+   "id": "ELEC.SPEAK.L06.01",
+   "name": "Persuade Politely",
+   "course": "ELEC.SPEAK"
+  },
+  {
+   "id": "ELEC.SPEAK.L07.01",
+   "name": "Deliver a Dvar Torah",
+   "course": "ELEC.SPEAK"
+  },
+  {
+   "id": "ELEC.SPEAK.L08.01",
+   "name": "Debate",
+   "course": "ELEC.SPEAK"
+  },
+  {
+   "id": "ELEC.SPEAK.L09.01",
+   "name": "Speak to an Audience",
+   "course": "ELEC.SPEAK"
+  },
+  {
+   "id": "ELEC.SPEAK.L10.01",
+   "name": "Think on Your Feet",
+   "course": "ELEC.SPEAK"
+  },
+  {
+   "id": "ELEC.SPEAK.L11.01",
+   "name": "Debate: Case and Rebuttal",
+   "course": "ELEC.SPEAK"
+  },
+  {
+   "id": "ELEC.SPEAK.L12.01",
+   "name": "Interviews: Answer Well",
+   "course": "ELEC.SPEAK"
+  },
+  {
+   "id": "ELEC.SPEAK.L13.01",
+   "name": "Explain Something Hard",
+   "course": "ELEC.SPEAK"
+  },
+  {
+   "id": "ELEC.SPEAK.L14.01",
+   "name": "Run a Meeting",
+   "course": "ELEC.SPEAK"
+  },
+  {
+   "id": "ELEC.SPEAK.L15.01",
+   "name": "Persuade with Evidence",
+   "course": "ELEC.SPEAK"
+  },
+  {
+   "id": "ELEC.SPEAK.L16.01",
+   "name": "Capstone: The Keynote",
+   "course": "ELEC.SPEAK"
+  },
+  {
+   "id": "ELEC.WOOD.L06.01",
+   "name": "Measure Twice",
+   "course": "ELEC.WOOD"
+  },
+  {
+   "id": "ELEC.WOOD.L06.02",
+   "name": "Mark It Square",
+   "course": "ELEC.WOOD"
+  },
+  {
+   "id": "ELEC.WOOD.L06.03",
+   "name": "Sand With the Grain",
+   "course": "ELEC.WOOD"
+  },
+  {
+   "id": "ELEC.WOOD.L06.04",
+   "name": "Hammer a Nail",
+   "course": "ELEC.WOOD"
+  },
+  {
+   "id": "ELEC.WOOD.L06.05",
+   "name": "Pilot Holes and Screws",
+   "course": "ELEC.WOOD"
+  },
+  {
+   "id": "ELEC.WOOD.L06.06",
+   "name": "Capstone: Build a Book Stand",
+   "course": "ELEC.WOOD"
+  },
+  {
+   "id": "LIFE.BUD.L04.01",
+   "name": "Spend, Save, Give",
+   "course": "LIFE.BUD"
+  },
+  {
+   "id": "LIFE.BUD.L04.02",
+   "name": "Saving Goal",
+   "course": "LIFE.BUD"
+  },
+  {
+   "id": "LIFE.BUD.L05.01",
+   "name": "Weekly Budget",
+   "course": "LIFE.BUD"
+  },
+  {
+   "id": "LIFE.BUD.L06.01",
+   "name": "Track Every Dollar",
+   "course": "LIFE.BUD"
+  },
+  {
+   "id": "LIFE.BUD.L07.01",
+   "name": "Monthly Budget",
+   "course": "LIFE.BUD"
+  },
+  {
+   "id": "LIFE.BUD.L08.01",
+   "name": "Big Purchase Plan",
+   "course": "LIFE.BUD"
+  },
+  {
+   "id": "LIFE.BUD.L09.01",
+   "name": "Year Plan Budget",
+   "course": "LIFE.BUD"
+  },
+  {
+   "id": "LIFE.BUD.L09.02",
+   "name": "My First Year Out",
+   "course": "LIFE.BUD"
+  },
+  {
+   "id": "LIFE.FIN.L04.01",
+   "name": "Earning Money",
+   "course": "LIFE.FIN"
+  },
+  {
+   "id": "LIFE.FIN.L04.02",
+   "name": "Count and Pay",
+   "course": "LIFE.FIN"
+  },
+  {
+   "id": "LIFE.FIN.L05.01",
+   "name": "Smart Shopper",
+   "course": "LIFE.FIN"
+  },
+  {
+   "id": "LIFE.FIN.L05.02",
+   "name": "Borrowing Costs",
+   "course": "LIFE.FIN"
+  },
+  {
+   "id": "LIFE.FIN.L05.03",
+   "name": "Keeping Things Safe",
+   "course": "LIFE.FIN"
+  },
+  {
+   "id": "LIFE.FIN.L06.01",
+   "name": "Interest Grows",
+   "course": "LIFE.FIN"
+  },
+  {
+   "id": "LIFE.FIN.L06.02",
+   "name": "Ads and Pressure",
+   "course": "LIFE.FIN"
+  },
+  {
+   "id": "LIFE.FIN.L07.01",
+   "name": "Jobs and Skills",
+   "course": "LIFE.FIN"
+  },
+  {
+   "id": "LIFE.FIN.L07.02",
+   "name": "Paycheck Math",
+   "course": "LIFE.FIN"
+  },
+  {
+   "id": "LIFE.FIN.L07.03",
+   "name": "Credit Cards and Loans",
+   "course": "LIFE.FIN"
+  },
+  {
+   "id": "LIFE.FIN.L07.04",
+   "name": "Scams and Fraud",
+   "course": "LIFE.FIN"
+  },
+  {
+   "id": "LIFE.FIN.L08.01",
+   "name": "Investing Basics",
+   "course": "LIFE.FIN"
+  },
+  {
+   "id": "LIFE.FIN.L08.02",
+   "name": "Insurance",
+   "course": "LIFE.FIN"
+  },
+  {
+   "id": "LIFE.FIN.L08.03",
+   "name": "Run a Small Business",
+   "course": "LIFE.FIN"
+  },
+  {
+   "id": "LIFE.FIN.L09.01",
+   "name": "Credit Score",
+   "course": "LIFE.FIN"
+  },
+  {
+   "id": "LIFE.FIN.L09.02",
+   "name": "Banking for Real",
+   "course": "LIFE.FIN"
+  },
+  {
+   "id": "LIFE.FIN.L09.03",
+   "name": "Planning for the Future",
+   "course": "LIFE.FIN"
+  },
+  {
+   "id": "LIFE.STUDY.L04.01",
+   "name": "My Daily Plan",
+   "course": "LIFE.STUDY"
+  },
+  {
+   "id": "LIFE.STUDY.L04.02",
+   "name": "Ready to Learn",
+   "course": "LIFE.STUDY"
+  },
+  {
+   "id": "LIFE.STUDY.L05.01",
+   "name": "Remember It",
+   "course": "LIFE.STUDY"
+  },
+  {
+   "id": "LIFE.STUDY.L05.02",
+   "name": "Check Your Work",
+   "course": "LIFE.STUDY"
+  },
+  {
+   "id": "LIFE.STUDY.L06.01",
+   "name": "Notes That Work",
+   "course": "LIFE.STUDY"
+  },
+  {
+   "id": "LIFE.STUDY.L06.02",
+   "name": "Big Project Planner",
+   "course": "LIFE.STUDY"
+  },
+  {
+   "id": "LIFE.STUDY.L06.03",
+   "name": "Goals and Habits",
+   "course": "LIFE.STUDY"
+  },
+  {
+   "id": "LIFE.STUDY.L07.01",
+   "name": "Test Prep",
+   "course": "LIFE.STUDY"
+  },
+  {
+   "id": "LIFE.STUDY.L08.01",
+   "name": "Manage Your Time",
+   "course": "LIFE.STUDY"
+  },
+  {
+   "id": "LIFE.STUDY.L08.02",
+   "name": "Read to Learn",
+   "course": "LIFE.STUDY"
+  },
+  {
+   "id": "LIFE.STUDY.L09.01",
+   "name": "Learn Anything",
+   "course": "LIFE.STUDY"
+  },
+  {
+   "id": "VOC.CREW.01",
+   "name": "Honest Service",
+   "course": "VOC.CREW"
+  },
+  {
+   "id": "VOC.CREW.02",
+   "name": "Running the Kiosk",
+   "course": "VOC.CREW"
+  },
+  {
+   "id": "VOC.CREW.03",
+   "name": "Money Math and Change",
+   "course": "VOC.CREW"
+  },
+  {
+   "id": "VOC.CREW.04",
+   "name": "Stock and Restocking",
+   "course": "VOC.CREW"
+  },
+  {
+   "id": "VOC.CREW.05",
+   "name": "End-of-Day Report",
+   "course": "VOC.CREW"
+  },
+  {
+   "id": "VOC.CREW.06",
+   "name": "Price, Cost and Profit",
+   "course": "VOC.CREW"
+  },
+  {
+   "id": "VOC.MEAS.L07.01",
+   "name": "Read a tape measure to 1/16 inch",
+   "course": "VOC.MEAS"
+  },
+  {
+   "id": "VOC.MEAS.L07.02",
+   "name": "Read a simple plan and cut list",
+   "course": "VOC.MEAS"
+  },
+  {
+   "id": "VOC.SAFE.L07.01",
+   "name": "Shop rules, eye and ear protection",
+   "course": "VOC.SAFE"
+  }
+ ]
+}
