@@ -748,6 +748,19 @@ async function page(pg) {
             if (ar.left < pr2.left - 0.5 || ar.right > pr2.right + 0.5) bad('slide: the place-value strip fits inside its panel (strip ' + Math.round(ar.left) + '-' + Math.round(ar.right) + ', panel ' + Math.round(pr2.left) + '-' + Math.round(pr2.right) + ' px)'); }
           else bad('strip test: the slide panel did not open'); }
         TLGAME.close(); await sleep(100);
+        /* a short question that just misses the card shrinks a little instead of dropping to the small wrapped font (gamecheck B4 failed at 390 on CI,
+           where the fallback font is wider: Sky's '100 \u00f7 10 = ___' needed more than the card's 303 px); a question that fits at the smallest size (40 px phone, 48 px wide) never wraps */
+        for (const wt of ['100 \u00f7 10', '1000 \u00f7 10', '1000 \u00f7 1.5', '1000 \u00f7 100', '10000 \u00f7 100', '10000 \u00f7 1000', '100000 \u00f7 1000']) {
+          TLGAME.register({ id: 'widetest', name: 'Wide test', answer: () => '10', show: () => ({ text: wt, say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+          TLGAME.open('widetest', { from: 'test' });
+          if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]');
+            if (await waitFor(() => Q('#tlg .tlg-q'))) { await sleep(100); const q = Q('#tlg .tlg-q'), lo = innerWidth < 600 ? 40 : 48, fs = parseFloat(getComputedStyle(q).fontSize);
+              const m = document.createElement('div'); m.className = 'tlg-q'; m.style.cssText = 'position:absolute;visibility:hidden;font-size:' + lo + 'px'; m.innerHTML = q.innerHTML; q.parentNode.appendChild(m); const need = m.scrollWidth; m.remove(); const cs = getComputedStyle(q.parentNode), maxW = Math.floor(parseFloat(cs.maxWidth) - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+              if (q.scrollWidth > q.clientWidth + 2) bad('wide test: "' + wt + '" runs off its card');
+              else if (q.classList.contains('long') && need <= maxW) bad('wide test: "' + wt + '" fits at ' + lo + ' px (' + need + ' of ' + maxW + ' px) but dropped to the small wrapped font (' + fs + ' px)');
+              else if (!q.classList.contains('long') && fs < lo - 0.5) bad('wide test: "' + wt + '" shrank below ' + lo + ' px (' + fs + ' px)'); }
+            else bad('wide test: the question did not open'); }
+          TLGAME.close(); await sleep(100); }
         /* the step keys breathe (review 15 #18, G-E1X): on a phone the four step keys of a gauge sit in one row inside the panel, each with room around its words */
         TLGAME.register({ id: 'lkeytest', name: 'Key test', answer: () => '0.37', inputFor: () => 'fill', fill: () => ({ min: 0, max: 1, step: 0.01, marks: [{ at: 0, label: '0' }, { at: 1, label: '1' }] }), show: () => ({ html: 'Set it {in}', say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
         TLGAME.open('lkeytest', { from: 'test' });
