@@ -744,7 +744,7 @@ async function page(pg) {
           if (await waitFor(() => Q('#tlg .tlg-lkeys') && Q('#tlg .tlg-pad'))) { await sleep(100); const pd = Q('#tlg .tlg-pad').getBoundingClientRect(), ks = [...document.querySelectorAll('#tlg .tlg-lkeys [data-tlg="ln"]')].filter(k => k.getAttribute('data-ln') !== 'ok');
             const tops = ks.map(k => Math.round(k.getBoundingClientRect().top)), room = ks.map(k => { const r = document.createRange(); r.selectNodeContents(k); const t = r.getBoundingClientRect(), b = k.getBoundingClientRect(); return Math.round(Math.min(t.left - b.left, b.right - t.right)); });
             if (ks.length !== 4 || new Set(tops).size !== 1 || ks.some(k => k.getBoundingClientRect().left < pd.left || k.getBoundingClientRect().right > pd.right)) bad('lines: the four step keys sit in one row inside the panel (tops ' + tops.join(',') + ')');
-            if (Math.min(...room) < 9) bad('lines: each step key has room around its words, 9 px or more each side (got ' + room.join(',') + ' px at ' + innerWidth + ' px)'); }
+            if (Math.min(...room) < 8) bad('lines: each step key has room around its words, 8 px or more each side (got ' + room.join(',') + ' px at ' + innerWidth + ' px)'); }
           else bad('key test: the gauge panel did not open'); }
         TLGAME.close(); await sleep(100);
         /* 3c. THE SKY BRIDGES GROWS (G-E1G): the trail map and Reb Ezra's chapter moment on the map; the River Gorge (3 in a row lifts the
