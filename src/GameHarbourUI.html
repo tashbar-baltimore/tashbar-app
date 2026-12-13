@@ -53,13 +53,29 @@
     return ['What number times ' + b + ' makes 100? It is ' + (100 / b) + '.', 'Times the top number by the same number: ' + a + ' × ' + (100 / b) + '.', 'That many hundredths. Hundredths go 2 places after the point.'];
   }
   function chTyped(op, n) { return (op === '×' || op === '÷' || op === '+' || op === '-') && n >= 6 && n % 3 === 0; }   /* chapters 2-3: locks 6, 9, 12, ... are typed (play mode; the chapter test and placement are all typed) */
-  function trayCard(d, c) {   /* review 11 item 4: the tray as big pictures with big counts, readable on a phone (was one 13 px line) */
-    var di = Math.floor(c / 10), pe = c % 10,
-      chip = function (svg, n, one, many) { return '<span style="display:inline-flex;flex-direction:column;align-items:center;margin:0 .25em;opacity:' + (n ? 1 : 0.45) + '"><span style="display:inline-flex;align-items:center;gap:.12em;font-size:.75em;font-weight:800">' + svg + '× ' + n + '</span><span style="font-size:.4em;font-weight:600">' + (n === 1 ? one : many) + '</span></span>'; },
-      bill = '<svg width="1.6em" height="0.9em" viewBox="0 0 48 26" aria-hidden="true"><rect x="1" y="1" width="46" height="24" rx="3" fill="#6fae6a" stroke="#2f5f2c" stroke-width="2"/><ellipse cx="24" cy="13" rx="7" ry="8" fill="#cfe6c4" stroke="#2f5f2c" stroke-width="1.5"/></svg>',
-      dime = '<svg width="0.8em" height="0.8em" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#d9dde2" stroke="#6b7480" stroke-width="2"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#9aa2ad" stroke-width="1.2"/></svg>',
-      penny = '<svg width="0.9em" height="0.9em" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#c8784a" stroke="#7a3f1f" stroke-width="2"/><circle cx="12" cy="12" r="7" fill="none" stroke="#9c5531" stroke-width="1.2"/></svg>';
-    return '<span style="display:block;font-size:.4em;font-weight:600">On the tray:</span><span style="display:flex;justify-content:center;align-items:flex-end;flex-wrap:wrap;line-height:1.15;margin:.05em 0 .15em">' +
+  var trayN = 0;
+  function trayCard(d, c) {   /* review 11 item 4: the tray as big pictures with big counts; review 14 #13: minted coins and an engraved note, one row on a phone */
+    var di = Math.floor(c / 10), pe = c % 10, k = 'hbt' + (++trayN),
+      chip = function (svg, n, one, many) { return '<span style="display:inline-flex;flex-direction:column;align-items:center;margin:0 .14em;min-width:0;opacity:' + (n ? 1 : 0.45) + '"><span style="display:inline-flex;align-items:center;gap:.1em;font-size:.75em;font-weight:800;white-space:nowrap">' + svg + '\u00d7\u2009' + n + '</span><span style="font-size:.4em;font-weight:600;white-space:nowrap">' + (n === 1 ? one : many) + '</span></span>'; },
+      coin = function (id, r, hi, mid, lo, rim, reeds) {
+        var t = '';
+        if (reeds) for (var i = 0; i < 40; i++) { var an = i * Math.PI / 20, x1 = 12 + 10.9 * Math.cos(an), y1 = 12 + 10.9 * Math.sin(an), x2 = 12 + 9.7 * Math.cos(an), y2 = 12 + 9.7 * Math.sin(an); t += 'M' + x1.toFixed(2) + ' ' + y1.toFixed(2) + 'L' + x2.toFixed(2) + ' ' + y2.toFixed(2); }
+        return '<svg width="' + r + 'em" height="' + r + 'em" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="' + id + '" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="' + hi + '"/><stop offset=".55" stop-color="' + mid + '"/><stop offset="1" stop-color="' + lo + '"/></radialGradient></defs>' +
+          '<circle cx="12" cy="12.6" r="11" fill="rgba(0,0,0,.22)"/><circle cx="12" cy="12" r="11" fill="url(#' + id + ')" stroke="' + rim + '" stroke-width="1.1"/>' +
+          (reeds ? '<path d="' + t + '" stroke="' + rim + '" stroke-width=".55" opacity=".7"/>' : '') +
+          '<circle cx="12" cy="12" r="8.2" fill="none" stroke="' + rim + '" stroke-width=".8" opacity=".75"/><circle cx="12" cy="12" r="8.9" fill="none" stroke="#fff" stroke-width=".5" opacity=".45"/>' +
+          '<ellipse cx="8.6" cy="7.4" rx="3.4" ry="1.6" transform="rotate(-35 8.6 7.4)" fill="#fff" opacity=".5"/></svg>';
+      },
+      bill = '<svg width="1.7em" height="0.95em" viewBox="0 0 52 28" aria-hidden="true"><defs><linearGradient id="' + k + 'b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3eedb"/><stop offset="1" stop-color="#bcd3b0"/></linearGradient></defs>' +
+        '<rect x="2" y="2.8" width="49" height="24.6" rx="2" fill="rgba(0,0,0,.2)"/><rect x="1" y="1" width="49" height="25" rx="2" fill="url(#' + k + 'b)" stroke="#3d6b3a" stroke-width="1.2"/>' +
+        '<rect x="3.4" y="3.4" width="44.2" height="20.2" rx="1" fill="none" stroke="#4f7f4a" stroke-width="1.6" stroke-dasharray="1.2 .8"/>' +
+        '<ellipse cx="25.5" cy="13.5" rx="7" ry="8" fill="#cfe2c5" stroke="#3d6b3a" stroke-width="1.1"/><ellipse cx="25.5" cy="13.5" rx="5.2" ry="6.2" fill="none" stroke="#6f9a68" stroke-width=".6"/>' +
+        '<circle cx="25.5" cy="11.4" r="2.3" fill="#7da376"/><path d="M21.6 18.6c.6-2.6 2.1-3.8 3.9-3.8s3.3 1.2 3.9 3.8z" fill="#7da376"/>' +
+        '<circle cx="9.5" cy="13.5" r="3.6" fill="none" stroke="#4f7f4a" stroke-width="1.1"/><circle cx="41.5" cy="13.5" r="3.6" fill="none" stroke="#4f7f4a" stroke-width="1.1"/>' +
+        '<path d="M6 7h7M38 7h7M6 20h7M38 20h7" stroke="#6f9a68" stroke-width=".9"/></svg>',
+      dime = coin(k + 'd', 0.8, '#ffffff', '#cfd5dc', '#7d8792', '#5d6670', true),
+      penny = coin(k + 'p', 0.9, '#f6c39a', '#c8784a', '#7e3f1d', '#6a3416', false);
+    return '<span style="display:block;font-size:.4em;font-weight:600">On the tray:</span><span style="display:flex;justify-content:center;align-items:flex-end;flex-wrap:nowrap;line-height:1.15;margin:.05em 0 .15em;max-width:100%">' +
       chip(bill, d, 'dollar bill', 'dollar bills') + chip(dime, di, 'dime', 'dimes') + chip(penny, pe, 'penny', 'pennies') + '</span>';
   }
   function lvOf(id) { try { return window.TLGAME.state().view.levels.filter(function (l) { return l.id === id; })[0]; } catch (e) { return null; } }
@@ -363,9 +379,9 @@
           [4.2, 8.6].forEach(function (bx, bk) { if (rr(gi * 3 + bk + (sd > 0 ? 40 : 0)) < 0.25) return; beds.push([sd * (gx0 + bx), gy, gz]); for (var a = 0; a < 3; a++) for (var b = 0; b < 6; b++) greens.push([sd * (gx0 + bx) + (a - 1) * 0.7, gy + 0.18, gz + (b - 2.5) * 1.35, rr(gi + a * 7 + b * 13 + bk)]); });
           for (var f = 0; f < 10; f++) flowers.push([sd * (gx0 + 0.9), gy, gz - LOCK / 2 + 0.6 + f * (LOCK - 1.2) / 9, rr(gi * 11 + f + (sd > 0 ? 7 : 0))]); });
         var mt2 = new T.Matrix4(), c2 = new T.Color();
-        var bedM = new T.InstancedMesh(new T.BoxGeometry(2.6, 0.2, LOCK - 4), new T.MeshStandardMaterial({ color: 0x6b4a2e, roughness: 1 }), beds.length); beds.forEach(function (b, q) { mt2.makeTranslation(b[0], b[1] + 0.08, b[2]); bedM.setMatrixAt(q, mt2); }); bedM.receiveShadow = true; sc.add(bedM);
-        var grM = new T.InstancedMesh(new T.IcosahedronGeometry(0.28, 1), new T.MeshStandardMaterial({ color: 0xffffff, roughness: 1, flatShading: true }), greens.length); greens.forEach(function (g, q) { var k = 0.8 + g[3] * 0.5; mt2.makeScale(k, k * 0.55, k);   /* review 12: soft, darker leaf heads, not bright crystals */ mt2.setPosition(g[0], g[1] + 0.12, g[2]); grM.setMatrixAt(q, mt2); grM.setColorAt(q, c2.setHSL(0.27 + g[3] * 0.05, 0.55, 0.12 + g[3] * 0.08)); }); grM.castShadow = true; sc.add(grM);
-        var FC = [0xd94a5a, 0xf2c14e, 0xffffff, 0xb05cc8, 0xf08a3c], flM = new T.InstancedMesh(new T.IcosahedronGeometry(0.2, 0), new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.7, flatShading: true }), flowers.length); flowers.forEach(function (f, q) { mt2.makeScale(1, 0.8, 1); mt2.setPosition(f[0], f[1] + 0.18, f[2]); flM.setMatrixAt(q, mt2); flM.setColorAt(q, c2.setHex(FC[Math.floor(f[3] * FC.length)])); }); sc.add(flM);
+        var bedM = new T.InstancedMesh(new T.BoxGeometry(2.6, 0.2, LOCK - 4), new T.MeshStandardMaterial({ color: 0x6b4a2e, roughness: 1 }), beds.length); beds.forEach(function (b, q) { mt2.makeTranslation(b[0], b[1] + 0.08, b[2]); bedM.setMatrixAt(q, mt2); }); bedM.receiveShadow = true; sc.add(bedM); Z.garden = { bed: bedM };
+        var grM = new T.InstancedMesh(new T.IcosahedronGeometry(0.28, 1), new T.MeshStandardMaterial({ color: 0xffffff, roughness: 1, flatShading: true }), greens.length); greens.forEach(function (g, q) { var k = 0.8 + g[3] * 0.5; mt2.makeScale(k, k * 0.55, k);   /* review 12: soft, darker leaf heads, not bright crystals */ mt2.setPosition(g[0], g[1] + 0.12, g[2]); grM.setMatrixAt(q, mt2); grM.setColorAt(q, c2.setHSL(0.27 + g[3] * 0.05, 0.55, 0.12 + g[3] * 0.08)); }); grM.castShadow = true; sc.add(grM); Z.garden.gr = grM;
+        var FC = [0xd94a5a, 0xf2c14e, 0xffffff, 0xb05cc8, 0xf08a3c], flM = new T.InstancedMesh(new T.IcosahedronGeometry(0.2, 0), new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.7, flatShading: true }), flowers.length); flowers.forEach(function (f, q) { mt2.makeScale(1, 0.8, 1); mt2.setPosition(f[0], f[1] + 0.18, f[2]); flM.setMatrixAt(q, mt2); flM.setColorAt(q, c2.setHex(FC[Math.floor(f[3] * FC.length)])); }); sc.add(flM); Z.garden.fl = flM;
       })();
       /* the library's models where they load (game-pine-2 on the hill, game-bollard-2 on the quays), each drawn once for all its places (one instanced mesh per part, light for a Chromebook); the shapes above stay as the fallback */
       var inst = function (m, places) { m.updateMatrixWorld(true); var g = new T.Group(), parts = []; m.traverse(function (e) { if (e.isMesh) parts.push(e); });
@@ -655,7 +671,7 @@
       },
       scene: function (o) { if (on === 'sketch') return sketch.scene(o); },
       roundStart: function (o) { if (on === 'sketch') return sketch.roundStart(o); if (Z) { Z.fin = null; Z.iceOn = (o.ch || (o.level && o.level.ch)) === 'c3'; Z.craneOn = (o.ch || (o.level && o.level.ch)) === 'c2'; Z.water.forEach(function (w) { w.material.color.set(Z.iceOn ? 0x86aab0 : 0x8fc4cf); });   /* the Ice Channel's water is colder: grey-teal */
-          if (Z.pineG) Z.pineG.visible = !Z.iceOn; if (Z.pineSnowG) Z.pineSnowG.visible = !!Z.iceOn;
+          if (Z.pineG) Z.pineG.visible = !Z.iceOn; if (Z.pineSnowG) Z.pineSnowG.visible = !!Z.iceOn; if (Z.garden) { Z.garden.gr.visible = Z.garden.fl.visible = !Z.iceOn; Z.garden.bed.material.color.set(Z.iceOn ? 0xe9eef2 : 0x6b4a2e); }   /* review 14: the gardens lie under snow in the Ice Channel */
           var S5 = Z.S; if (S5 && S5.scene && S5.scene.fog) { if (Z.fogC0 == null) Z.fogC0 = S5.scene.fog.color.getHex(); S5.scene.fog.color.setHex(Z.iceOn ? 0xd6e2ea : Z.fogC0); }   /* cold haze */
           Z.coldK = Z.iceOn ? 1 : 0;
           cold(Z.iceOn); Z.stormOn = o.mode === 'boss'; try { var vw = window.TLGAME.state().view, chW = o.ch || (o.level && o.level.ch); if (vw && vw.boss && vw.boss[chW]) Z.lampWon = true; } catch (e) {}   /* review 13: a chapter test he has won keeps its lighthouse lamp lit on every later visit */
