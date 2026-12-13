@@ -718,6 +718,14 @@ async function page(pg) {
           }
           TLGAME.close(); await sleep(100);
         }
+        /* the place-value strip fits its panel (review 15, G-E1X): on a phone the eight places and the point stay inside the panel, never past its edges */
+        TLGAME.register({ id: 'striptest', name: 'Strip test', answer: () => '5640', inputFor: () => 'slide', slide: () => ({ digits: '564', at: 0 }), show: () => ({ html: 'Set it {in}', say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+        TLGAME.open('striptest', { from: 'test' });
+        if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]');
+          if (await waitFor(() => Q('#tlg .tlg-arm') && Q('#tlg .tlg-pad'))) { await sleep(100); const ar = Q('#tlg .tlg-arm').getBoundingClientRect(), pr2 = Q('#tlg .tlg-pad').getBoundingClientRect();
+            if (ar.left < pr2.left - 0.5 || ar.right > pr2.right + 0.5) bad('slide: the place-value strip fits inside its panel (strip ' + Math.round(ar.left) + '-' + Math.round(ar.right) + ', panel ' + Math.round(pr2.left) + '-' + Math.round(pr2.right) + ' px)'); }
+          else bad('strip test: the slide panel did not open'); }
+        TLGAME.close(); await sleep(100);
         /* 3c. THE SKY BRIDGES GROWS (G-E1G): the trail map and Reb Ezra's chapter moment on the map; the River Gorge (3 in a row lifts the
            stones high and dry) and the High Falls (a gust at stone 6: 5 in a row ties the anchor ropes) react to his answers and report on the
            end card; "Next time" ends a visit */
