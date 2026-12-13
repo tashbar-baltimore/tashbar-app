@@ -332,10 +332,11 @@ async function page(pg) {
             TLGAME.close(); await sleep(100);
             /* levelFor (G-E1X): a game names the earlier level of the next item (every third gate); a level he has not finished is ignored */
             TLGAME.register({ id: 'levelfortest', name: 'Level test', answer: (lv, d) => d[0] + d[1], levelFor: (cur, st) => st === 0 ? 'A9' : st % 3 === 2 ? 'A4' : null, show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
-            TLGAME.open('levelfortest', { from: 'test' }); const lf = [];
+            TLGAME.open('levelfortest', { from: 'test' }); const lf = [], lfp = [];
             if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
-              for (let g7 = 0; g7 < 9; g7++) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R7 = TLGAME.state().round; if (!R7) break; lf.push([R7.stones || 0, R7.item.lv]); typeAns(R7.item.a); await sleep(300); } }
+              for (let g7 = 0; g7 < 9; g7++) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R7 = TLGAME.state().round; if (!R7) break; lf.push([R7.stones || 0, R7.item.lv]); await sleep(60); { const pl = Q('#tlg .tlg-tbl'), nm = ((TLGAME.state().view.levels || []).find(l => l.id === R7.item.lv) || {}).name; if (pl && nm && pl.textContent.trim() !== nm) lfp.push(R7.item.lv + ':' + pl.textContent.trim()); } typeAns(R7.item.a); await sleep(300); } }
             if (lf.length < 9 || lf.some(([st, lv]) => (st % 3 === 2 && lv !== 'A4') || lv === 'A9')) bad('levelFor: the level the game names comes next when he has finished it, never one he has not (got ' + lf.map(x => x.join(':')).join(' ') + ')');
+            if (lfp.length) bad('skill pill: names the skill of the question on screen, not the round\'s (review 15, G-E1X; got ' + lfp.join(' ') + ')');
             TLGAME.close(); await sleep(100);
             /* pad rows (review 14, G-E1X): the point and the minus sit on the 0 row and Check fills the last row; no key is ever alone on a row */
             for (const pdx of [{ dot: true }, { neg: true, dot: true }]) {
