@@ -25,7 +25,7 @@ export function createRing(THREE, canvas, o) {
   tex(o.bg, t => { bgM.map = t; bgM.needsUpdate = true; bgAsp = t.image.width / t.image.height; size(true); });
 
   /* the ring */
-  const R = Math.max(2.1, n * .62), STEP = n >= 4 ? TAU / n : TAU / 6, wrap = n >= 4;   /* fewer than four: a fan in front, so none hides behind another */
+  const R = Math.min(4.6, Math.max(2.1, n * .62)), STEP = n >= 4 ? TAU / n : TAU / 6, wrap = n >= 4;   /* fewer than four: a fan in front, so none hides behind another */
   const ring = new THREE.Group(); scene.add(ring);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(R * 2.5, R * 2.5), new THREE.MeshBasicMaterial({ map: ringT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .55, toneMapped: false }));
   floor.visible = false;   /* HoS 2026-12-13: only the icons, floating in midair */

@@ -191,20 +191,23 @@ const HALLS = [
   lead:'Play against the other boys with what you learned.',
   /* HoS 2026-12-13: all learning goes through the middle door (each lesson's practice is its game; Chumash Lab and Torah Tracks join the
      Kodesh curriculum); "the arena is fine by itself", so this door is The Arena */
-  rooms:[['The Arena','/pics/ycw-ic-arena.webp']]},
+  rooms:[['The Arena','/pics/ycw-ic-arena.webp'],['Duels','/pics/ycb-ic-duels.webp'],['Trophies','/pics/ycw-ic-trophy.webp']]},
  {id:'library', name:'My Library', css:'#9F1239', pic:'world-r-room-library', ic:'/pics/ycw-ic-library.webp', head:'/pics/world-r-room-library.webp',
   lead:'Books to read, and the books your rebbe picked for you.',
-  rooms:[['Read for fun','/pics/ycw-ic-library.webp'],['For me','/pics/ycw-ic-detective.webp']]},
+  rooms:[['Read for fun','/pics/ycw-ic-library.webp'],['For me','/pics/ycw-ic-detective.webp'],['Homework','/pics/ycw-ic-work.webp']]},
  {id:'bank', name:'My Money', css:'#047857', pic:'world-r-room-money', ic:'/pics/ycw-ic-bank.webp', head:'/pics/world-r-room-money.webp',
   lead:'What you earned, and where you can spend it.',
-  rooms:[['The Bank','/pics/ycw-ic-bank.webp'],['The Store','/pics/ycb-ic-store.webp'],['The Canteen','/pics/ycb-ic-canteen.webp']]},
+  rooms:[['The Bank','/pics/ycw-ic-bank.webp'],['The Store','/pics/ycb-ic-store.webp'],['The Canteen','/pics/ycb-ic-canteen.webp'],['Locked prizes','/pics/ycb-ic-lock.webp']]},
  {id:'profile', name:'My Room', css:'#6D28D9', pic:'world-r-room-me', ic:'/pics/ycw-ic-profile.webp', head:'/pics/world-r-room-me.webp',
   lead:'Your trophies, your music, and notes from your rebbe.',
-  rooms:[['Talk to my Rebbe','/pics/ycw-ic-talk.webp'],['Music','/pics/ycw-ic-music.webp'],['Olam Haba','/pics/ycw-ic-calm.webp'],['My trophies','/pics/ycw-ic-trophy.webp']]}];
+  rooms:[['Talk to my Rebbe','/pics/ycw-ic-talk.webp'],['Music','/pics/ycw-ic-music.webp'],['Olam Haba','/pics/ycw-ic-calm.webp'],['My trophies','/pics/ycw-ic-trophy.webp'],['My Passport','/pics/ycw-ic-passport.webp']]}];
 /* behind the middle door: the subjects (HoS 2026-12-13: "today's lesson ... the middle door also into this ... English, math, elective, vocational ... Kodesh");
    Vocational: ycb-ic-trades (the HoS allowed it here, 2026-12-13: "That's not a cross ... That's fine.") */
 const TODAY_ROOM = {id:'@today', name:"Today's Lesson", head:'/pics/world-r-room-today.webp',
- rooms:[['Kodesh','/pics/ycb-ic-chumash.webp'],['English','/pics/ycb-ic-writing.webp'],['Math','/pics/ycb-ic-math.webp'],['Electives','/pics/ycb-ic-electives.webp'],['Vocational','/pics/ycb-ic-trades.webp']]};
+ /* HoS 2026-12-13: "for now, let's put all the potential icons in it so we can see what options we have ... take in and take out" */
+ rooms:[['Kodesh','/pics/ycb-ic-chumash.webp'],['Chumash Lab','/pics/ycw-ic-lab.webp'],['Torah Tracks','/pics/ycw-ic-tracks.webp'],['English','/pics/ycb-ic-writing.webp'],['Reading','/pics/ycb-ic-reading.webp'],
+  ['Math','/pics/ycb-ic-math.webp'],['Science','/pics/ycb-ic-science.webp'],['Electives','/pics/ycb-ic-electives.webp'],['Vocational','/pics/ycb-ic-trades.webp'],['Lessons','/pics/ycw-ic-lessons.webp'],
+  ['Games','/pics/ycw-ic-games.webp'],['Skills','/pics/ycw-ic-skills.webp'],['This Week','/pics/ycw-ic-week.webp'],['Worksheets','/pics/ycb-ic-worksheet.webp'],['My Path','/pics/ycw-ic-trail.webp'],['Building','/pics/ycw-ic-blocks.webp']]};
 const $ = s => document.querySelector(s), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let boy = null, road = null, busy = false, code = '', T3 = null, ring3 = null;
 if (DEMO) $('#demo').hidden = false;
@@ -215,7 +218,7 @@ function call(fn, ...args) {
   .then(r => r.json()).then(j => { if (!j || !j.ok) throw new Error((j && j.error) || 'no answer'); return j.result; });
 }
 async function signIn(c) {
- if (DEMO) return {kind:'kid', name:'Preview Boy', money:12.5, today:{name:'Factor Hunt', sub:'Math · 0 of 3 done'}, subjects:['Kodesh','English','Math']};
+ if (DEMO) return {kind:'kid', name:'Preview Boy', money:12.5, today:{name:'Factor Hunt', sub:'Math · 0 of 3 done'}};
  const r = await call('msSignInCode', c);
  if (!r || !r.ok) return null;
  if (r.role !== 'kid') return {kind:r.role};
