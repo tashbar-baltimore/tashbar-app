@@ -117,7 +117,10 @@ body:not(.flat) .brand{display:none}
 .room3d .rcv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .room3d::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(25,14,4,.5),rgba(25,14,4,0) 22%,rgba(25,14,4,0) 66%,rgba(25,14,4,.62))}
 .room3d>*:not(.rcv){z-index:2}
-.room3d .rtitle{position:absolute;left:0;right:0;top:18px;margin:0;text-align:center;pointer-events:none;font:700 40px/1 var(--caps);letter-spacing:.08em;text-transform:uppercase;
+.room3d .rhead{position:absolute;left:0;right:0;top:12px;text-align:center;pointer-events:none}
+.room3d .rcrumb{display:block;min-height:16px;font:700 13px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#FFE7A8;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.room3d .rback{position:absolute;left:104px;top:16px}
+.room3d .rtitle{position:relative;margin:2px 0 0;text-align:center;pointer-events:none;font:700 40px/1 var(--caps);letter-spacing:.08em;text-transform:uppercase;
  background:linear-gradient(180deg,#FFF3C4,#E7B54A 55%,#B07A22);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 2px rgba(40,20,0,.75)) drop-shadow(0 0 16px rgba(0,0,0,.35))}
 .room3d .rname{position:absolute;left:0;right:0;bottom:26px;text-align:center;pointer-events:none}
 .room3d .rname b{display:block;font:700 34px/1.1 var(--caps);letter-spacing:.06em;color:#FFF6DA;text-shadow:0 2px 3px rgba(30,15,0,.8),0 0 22px rgba(255,200,90,.55)}
@@ -128,7 +131,7 @@ body:not(.flat) .brand{display:none}
  background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),0 8px 20px rgba(0,0,0,.25)}
 .room3d .rarrow:hover{background:rgba(255,226,150,.32)} .room3d .rarrow.l{left:18px} .room3d .rarrow.r{right:18px}
 .room3d .rlist{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media (max-width:640px){ .room3d .rtitle{font-size:28px;top:64px} .room3d .rname b{font-size:26px} .room3d .rarrow{top:auto;bottom:22px;width:46px;height:46px} }
+@media (max-width:640px){ .room3d .rhead{top:60px} .room3d .rtitle{font-size:28px} .room3d .rname b{font-size:26px} .room3d .rarrow{top:auto;bottom:22px;width:46px;height:46px} }
 .page .lead{max-width:1100px;margin:18px auto 0;padding:0 24px;font:italic 600 20px/1.35 var(--serif);color:var(--soft)}
 /* ---- no 3D, and phones ---- */
 body.flat #world{display:none}
@@ -201,12 +204,18 @@ const HALLS = [
  {id:'profile', name:'My Room', css:'#6D28D9', pic:'world-r-room-me', ic:'/pics/ycw-ic-profile.webp', head:'/pics/world-r-room-me.webp',
   lead:'Your trophies, your music, and notes from your rebbe.',
   rooms:[['Talk to my Rebbe','/pics/ycw-ic-talk.webp'],['Music','/pics/ycw-ic-music.webp'],['Olam Haba','/pics/ycw-ic-calm.webp'],['My trophies','/pics/ycw-ic-trophy.webp'],['My Passport','/pics/ycw-ic-passport.webp']]}];
+/* the courses inside Electives (HoS 2026-12-13). A fourth item true = this course still borrows a near icon; its own is in picture order 6 */
+const TRADES = [['Wood Shop','/pics/ycb-ic-trades.webp',null,true],['Fix It','/pics/ycb-ic-trades.webp',null,true],['Sewing','/pics/ycb-ic-trades.webp',null,true],['Knots','/pics/ycb-ic-trades.webp',null,true],['Kitchen','/pics/ycb-ic-canteen.webp',null,true]];
+const STUDIO = [['Art','/pics/ycw-ic-music.webp',null,true],['Music','/pics/ycw-ic-music.webp'],['Photography','/pics/ycw-ic-music.webp',null,true],['Piano','/pics/ycw-ic-music.webp',null,true],['Rhythm','/pics/ycw-ic-music.webp',null,true]];
+const THINKING = [['Speaking','/pics/ycw-ic-talk.webp',null,true],['Logic','/pics/ycw-ic-games.webp',null,true]];
+const LIFE = [['Money','/pics/ycw-ic-bank.webp'],['Budgeting','/pics/ycb-ic-store.webp',null,true],['Study Skills','/pics/ycb-ic-worksheet.webp',null,true]];
+const ELECTIVES = [['Trades','/pics/ycb-ic-trades.webp',TRADES],['Studio','/pics/ycw-ic-music.webp',STUDIO,true],['Thinking','/pics/ycb-ic-electives.webp',THINKING,true],['Life Skills','/pics/ycw-ic-skills.webp',LIFE,true]];
 /* behind the middle door: the subjects (HoS 2026-12-13: "today's lesson ... the middle door also into this ... English, math, elective, vocational ... Kodesh");
    Vocational: ycb-ic-trades (the HoS allowed it here, 2026-12-13: "That's not a cross ... That's fine.") */
 const TODAY_ROOM = {id:'@today', name:"Today's Lesson", head:'/pics/world-r-room-today.webp',
  /* HoS 2026-12-13: "for now, let's put all the potential icons in it so we can see what options we have ... take in and take out" */
  rooms:[['Kodesh','/pics/ycb-ic-chumash.webp'],['Chumash Lab','/pics/ycw-ic-lab.webp'],['Torah Tracks','/pics/ycw-ic-tracks.webp'],['English','/pics/ycb-ic-writing.webp'],['Reading','/pics/ycb-ic-reading.webp'],
-  ['Math','/pics/ycb-ic-math.webp'],['Science','/pics/ycb-ic-science.webp'],['Electives','/pics/ycb-ic-electives.webp'],['Vocational','/pics/ycb-ic-trades.webp'],['Lessons','/pics/ycw-ic-lessons.webp'],
+  ['Math','/pics/ycb-ic-math.webp'],['Science','/pics/ycb-ic-science.webp'],['Electives','/pics/ycb-ic-electives.webp',ELECTIVES],['Vocational','/pics/ycb-ic-trades.webp',TRADES],['Lessons','/pics/ycw-ic-lessons.webp'],
   ['Games','/pics/ycw-ic-games.webp'],['Skills','/pics/ycw-ic-skills.webp'],['This Week','/pics/ycw-ic-week.webp'],['Worksheets','/pics/ycb-ic-worksheet.webp'],['My Path','/pics/ycw-ic-trail.webp'],['Building','/pics/ycw-ic-blocks.webp']]};
 const $ = s => document.querySelector(s), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let boy = null, road = null, busy = false, code = '', T3 = null, ring3 = null;
@@ -290,24 +299,37 @@ function openPage(id) {
 /* the room behind a hall door: its picture fills the screen and its places turn on a gold ring (royal/ring.js) */
 async function openRoom(h, p) {
  p.classList.add('room3d');
- p.innerHTML = `<canvas class="rcv" aria-hidden="true"></canvas><button type="button" class="quiet home">Home</button><h1 class="rtitle">${esc(h.name)}</h1>
+ p.innerHTML = `<canvas class="rcv" aria-hidden="true"></canvas><button type="button" class="quiet home">Home</button><button type="button" class="quiet rback" hidden>&#8249; Back</button>
+  <div class="rhead"><small class="rcrumb"></small><h1 class="rtitle"></h1></div>
   <button type="button" class="rarrow l" aria-label="Turn left">&#8249;</button><button type="button" class="rarrow r" aria-label="Turn right">&#8250;</button>
-  <div class="rname" aria-live="polite"><b></b><span>Coming to 2.0</span></div>
-  <div class="rlist">${h.rooms.map((r, i) => `<button type="button" data-ri="${i}">${esc(r[0])}</button>`).join('')}</div>`;
+  <div class="rname" aria-live="polite"><b></b><span>Coming to 2.0</span></div><div class="rlist"></div>`;
  document.body.appendChild(p); if (road) road.stop();
- const name = p.querySelector('.rname b'), note = p.querySelector('.rname span');
+ const name = p.querySelector('.rname b'), note = p.querySelector('.rname span'), back = p.querySelector('.rback');
+ /* layers: each place may hold more places (r[2]); tapping it opens the next layer, Back goes up one (HoS 2026-12-13: "layers and layers to click on") */
+ const stack = [{name: h.name, rooms: h.rooms}], cur = () => stack[stack.length - 1];
  const today = h.id === '@today' && boy && boy.today ? boy.today : null, tIx = today ? Math.max(0, h.rooms.findIndex(r => String(today.sub || '').toLowerCase().startsWith(r[0].toLowerCase()))) : 0;
- const status = i => today && i === tIx ? 'Today: ' + today.name : 'Coming to 2.0';
- const open = i => { note.textContent = h.rooms[i][0] + ' is coming to 2.0'; note.classList.remove('pop'); void note.offsetWidth; note.classList.add('pop'); };
+ const status = i => { const r = cur().rooms[i]; if (!r) return ''; if (stack.length === 1 && today && i === tIx) return 'Today: ' + today.name; if (r[2]) return r[2].length + ' to choose from'; return r[3] ? 'Coming to 2.0 · picture coming' : 'Coming to 2.0'; };
+ const pop = t => { note.textContent = t; note.classList.remove('pop'); void note.offsetWidth; note.classList.add('pop'); };
+ const items = () => cur().rooms.map(r => ({name: r[0], pic: r[1]}));
+ function show() { const L = cur(); p.querySelector('.rtitle').textContent = L.name; p.querySelector('.rcrumb').textContent = stack.length > 1 ? stack.slice(0, -1).map(x => x.name).join(' › ') : '';
+  back.hidden = stack.length === 1;
+  const list = p.querySelector('.rlist'); list.innerHTML = L.rooms.map((r, i) => `<button type="button" data-ri="${i}">${esc(r[0])}</button>`).join('');
+  list.querySelectorAll('[data-ri]').forEach(b => { b.addEventListener('focus', () => ring3 && ring3.goTo(+b.dataset.ri)); b.addEventListener('click', () => open(+b.dataset.ri)); }); }
+ function open(i) { const r = cur().rooms[i]; if (!r) return;
+  if (r[2] && r[2].length) { stack.push({name: r[0], rooms: r[2], from: i}); show(); if (ring3) ring3.setItems(items(), 0); return; }
+  pop(r[0] + ' is coming to 2.0'); }
+ function up() { if (stack.length < 2) return; const L = stack.pop(); show(); if (ring3) ring3.setItems(items(), L.from || 0); }
+ back.addEventListener('click', up);
  p.querySelector('.home').addEventListener('click', () => { closePage(); if (road) road.arrive(); }); p.querySelector('.home').focus({preventScroll:true});
+ show();
  try { const {createRing} = await import('./royal/ring.js'); if (!p.isConnected) return;
-  ring3 = createRing(T3, p.querySelector('.rcv'), {bg: h.head, items: h.rooms.map(r => ({name: r[0], pic: r[1]})), start: tIx, open,
-   front: i => { name.textContent = h.rooms[i][0]; note.textContent = status(i); note.classList.remove('pop'); }});
+  ring3 = createRing(T3, p.querySelector('.rcv'), {bg: h.head, items: items(), start: tIx, open,
+   front: i => { const r = cur().rooms[i]; name.textContent = r ? r[0] : ''; note.textContent = status(i); note.classList.remove('pop'); }});
  } catch (e) { p.remove(); document.body.classList.add('flat'); openPage(h.id); return; }
  p.querySelector('.rarrow.l').addEventListener('click', () => ring3 && ring3.turn(-1));
  p.querySelector('.rarrow.r').addEventListener('click', () => ring3 && ring3.turn(1));
- p.querySelectorAll('[data-ri]').forEach(b => { b.addEventListener('focus', () => ring3 && ring3.goTo(+b.dataset.ri)); b.addEventListener('click', () => open(+b.dataset.ri)); });
- p.addEventListener('keydown', e => { if (!ring3) return; if (e.key === 'ArrowLeft') { e.preventDefault(); ring3.turn(-1); } else if (e.key === 'ArrowRight') { e.preventDefault(); ring3.turn(1); } else if (e.key === 'Enter' && e.target.classList.contains('rcv')) open(ring3.front); });
+ p.addEventListener('keydown', e => { if (!ring3) return; if (e.key === 'ArrowLeft') { e.preventDefault(); ring3.turn(-1); } else if (e.key === 'ArrowRight') { e.preventDefault(); ring3.turn(1); }
+  else if (e.key === 'Escape' || (e.key === 'Backspace' && stack.length > 1)) { e.preventDefault(); up(); } else if (e.key === 'Enter' && e.target.classList.contains('rcv')) open(ring3.front); });
 }
 function closePage() { if (ring3) { ring3.dispose(); ring3 = null; } const p = document.querySelector('.page'); if (p) p.remove(); if (road) road.start(); }
 
