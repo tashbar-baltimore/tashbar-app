@@ -251,3 +251,4 @@ REVIEW 12 ART DIRECTOR: look 2. (1) chapters 2-3 no own world: c3 cold set (game
 - 2026-12-13 16:50 UTC: #1448 MERGED (HQ LOG; pcard removed). Merged main into gauge (#1446) and sayi (#1449), gm2 FAILS [] each, pushed: #1446 now runs with the fit fix + B4 diagnostics.
 - 2026-12-13 17:30 UTC: #1446 gauge MERGED (HQ LOG; gauge removed; main merged here). Open: #1449 say icon. Next: core #19 phone panels/camera, #22 coins, #23 labels; then review 16.
 - 2026-12-13 18:05 UTC: review 15 #19 here: harbour phone camera lower/further back (8.6 up, 15.5 back, aimed 4.5 in front of the boat); core PR tashbar-baltimore/tashbar-app#1450 (worktree scratchpad/ppad; subscribed): phone number pad keys clamp(48px,6.2vh,56px), padhtest (fails on old core: 66 px keys, pad 318/844). Open: #1449 say icon, #1450 pad. Next core: #22 coins (3D tray), #23 place-value labels/number-line marker; then review 16.
+- 2026-12-13 18:10 UTC: #1449 MERGED (HQ LOG; sayi removed; main merged here).
