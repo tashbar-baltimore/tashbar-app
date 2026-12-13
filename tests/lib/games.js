@@ -778,13 +778,14 @@ async function page(pg) {
           TLGAME.close(); await sleep(100); }
         /* the same questions in a wide font (DejaVu Sans, GitHub's fallback): a short question that cannot fit at the smallest size wraps at that size, never the small font (gamecheck B4) */
         { const ff = document.createElement('style'); ff.textContent = '#tlg{font-family:"DejaVu Sans",sans-serif!important}'; document.head.appendChild(ff);
-          for (const wt of ['100 \u00f7 10', '1000 \u00f7 1.5', '100000 \u00f7 1000']) {
-            TLGAME.register({ id: 'widetest', name: 'Wide test', answer: () => '10', show: () => ({ text: wt, say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+          for (const wt of ['100 \u00f7 10', '1000 \u00f7 1.5', '100000 \u00f7 1000', { html: '0.3 = {in} hundredths' }]) {   /* review 18 #5 (G-E1X): a short question with a blank that cannot fit on a line even when wrapped ran off the card on a phone */
+            TLGAME.register({ id: 'widetest', name: 'Wide test', answer: () => '10', show: () => (typeof wt === 'string' ? { text: wt, say: '' } : { html: wt.html, say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
             TLGAME.open('widetest', { from: 'test' });
             if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]');
               if (await waitFor(() => Q('#tlg .tlg-q'))) { await sleep(100); const q = Q('#tlg .tlg-q'), lo = innerWidth < 600 ? 40 : 48, fs = parseFloat(getComputedStyle(q).fontSize);
-                if (q.scrollWidth > q.clientWidth + 2) bad('wide font: "' + wt + '" runs off its card');
-                else if (fs < lo - 0.5) bad('wide font: "' + wt + '" dropped below ' + lo + ' px (' + fs + ' px); a short question wraps at ' + lo + ' px instead'); }
+                const rg = document.createRange(); rg.selectNodeContents(q); const tr = rg.getBoundingClientRect(), cr = Q('#tlg .tlg-card').getBoundingClientRect(), nm = typeof wt === 'string' ? wt : wt.html;
+                if (q.scrollWidth > q.clientWidth + 2 || tr.left < cr.left - 1 || tr.right > cr.right + 1) bad('wide font: "' + nm + '" runs off its card (text ' + Math.round(tr.left) + '-' + Math.round(tr.right) + ', card ' + Math.round(cr.left) + '-' + Math.round(cr.right) + ' px)');
+                else if (typeof wt === 'string' && fs < lo - 0.5) bad('wide font: "' + wt + '" dropped below ' + lo + ' px (' + fs + ' px); a short question wraps at ' + lo + ' px instead'); }
               else bad('wide font: the question did not open'); }
             TLGAME.close(); await sleep(100); }
           ff.remove(); }
