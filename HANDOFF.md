@@ -303,3 +303,4 @@ REVIEW 12 ART DIRECTOR: look 2. (1) chapters 2-3 no own world: c3 cold set (game
   KEPT #16: each leaf has ONE brace; the two leaves mirror into an inverted V, never an X. #4: the black head-on storm shots were the round-start glance (removed).
   OPEN: #6 plain surfaces (partly the machine: no anisotropy), #9 ice banks (frozen edges), #11 storm card gap (core), #12 phone '=' line break (core #1455), #13 pv labels words vs numerals (core #1451), #14 phone camera shows little world.
   NEXT: rv30 full set (rv22.sh template) + NEW art director (review 20).
+- 23:09 UTC: #1450, #1452, #1455 LIVE (HQ LOG note written; worktrees removed; main merged here). #1451 had a conflict with #1450 (one phone CSS line: kept pv-labels .tlg-pls/.tlg-col + phone-pad key sizes), gm2 passes, pushed. #1456 failed the unrelated Effects-switch check, commented + re-ran once. rv30 full set running (SP/rv30).
