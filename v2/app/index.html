@@ -187,9 +187,11 @@ body.flat #home .doors{position:fixed;inset:96px 16px 16px;overflow-y:auto;displ
 const DEMO = new URLSearchParams(location.search).has('demo');
 const API = '__V2_API_URL__';
 const HALLS = [
- {id:'map', name:'My Learning', css:'#1E40AF', pic:'world-r-room-learning', ic:'/pics/ycw-ic-lessons.webp', head:'/pics/world-r-room-learning.webp',
-  lead:'Your lessons, your levels and the learning games.',
-  rooms:[['Lessons','/pics/ycw-ic-lessons.webp'],['Chumash Lab','/pics/ycw-ic-lab.webp'],['Torah Tracks','/pics/ycw-ic-kodesh.webp'],['The Arena','/pics/ycw-ic-arena.webp'],['Games','/pics/ycw-ic-games.webp']]},
+ {id:'map', name:'The Arena', css:'#1E40AF', pic:'world-r-room-learning', ic:'/pics/ycw-ic-arena.webp', head:'/pics/world-r-room-learning.webp',
+  lead:'Play against the other boys with what you learned.',
+  /* HoS 2026-12-13: all learning goes through the middle door (each lesson's practice is its game; Chumash Lab and Torah Tracks join the
+     Kodesh curriculum); "the arena is fine by itself", so this door is The Arena */
+  rooms:[['The Arena','/pics/ycw-ic-arena.webp']]},
  {id:'library', name:'My Library', css:'#9F1239', pic:'world-r-room-library', ic:'/pics/ycw-ic-library.webp', head:'/pics/world-r-room-library.webp',
   lead:'Books to read, and the books your rebbe picked for you.',
   rooms:[['Read for fun','/pics/ycw-ic-library.webp'],['For me','/pics/ycw-ic-detective.webp']]},
