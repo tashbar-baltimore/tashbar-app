@@ -109,7 +109,7 @@
       '#tlg .tlg-why svg{max-width:100%;height:auto;max-height:24vh}',
       '#tlg .tlg-pad{margin-top:auto;margin-bottom:clamp(10px,3vh,28px);display:grid;grid-template-columns:repeat(3,minmax(64px,92px));gap:10px;background:#f6f9fd;box-shadow:0 8px 28px rgba(20,40,80,.22);padding:12px;border-radius:24px}',
       '#tlg .tlg-pad .tlk{min-height:clamp(52px,8vh,66px);font-size:28px;font-weight:700;margin:0;width:100%}',
-      '#tlg .tlg-pad .tlg-wide{grid-column:span 3}',
+      '#tlg .tlg-pad .tlg-wide{grid-column:span 3}#tlg .tlg-pad .tlg-w2{grid-column:span 2}',
       '#tlg .tlg-help{margin-top:10px}',
       '#tlg .tlg-keys:not(.tlg-long)>.tlg-c:nth-child(odd):last-child{grid-column:1 / -1;justify-self:center;width:calc(50% - 5px)}' +
       '#tlg .tlg-keys{grid-template-columns:repeat(2,minmax(110px,150px))}#tlg .tlg-keys.tlg-long{grid-template-columns:minmax(200px,300px)}',
@@ -360,10 +360,12 @@
       pad = '<div class="tlg-pad tlg-keys' + (longC ? ' tlg-long' : '') + (g.keys === 'big' ? ' tlg-big' : '') + '" role="group" aria-label="Choose one">' + keys + '</div>';   /* keys: 'big' (G-E4): tiles at 48 px (40 on a phone), B4 */
     } else {
       ['1', '2', '3', '4', '5', '6', '7', '8', '9'].forEach(function (d) { keys += k.quiet(d, 'data-tlg="k" data-k="' + d + '"'); });
-      keys += k.quiet('⌫', 'data-tlg="k" data-k="del" aria-label="Delete"') + k.quiet('0', 'data-tlg="k" data-k="0"') + k.main(k.WORDS.check, 'data-tlg="k" data-k="ok"');
-      var pd = padOf();   /* a game may ask for a minus key and a point key: TLGAME.register({ pad: { neg: true, dot: true } }) */
-      if (pd.neg) keys += k.quiet('−', 'data-tlg="k" data-k="neg" aria-label="Minus"');
-      if (pd.dot) keys += k.quiet('.', 'data-tlg="k" data-k="dot" aria-label="Point"');
+      var pd = padOf(), kDel = k.quiet('⌫', 'data-tlg="k" data-k="del" aria-label="Delete"'), kZero = k.quiet('0', 'data-tlg="k" data-k="0"'), kOk = k.main(k.WORDS.check, 'data-tlg="k" data-k="ok"'),   /* a game may ask for a minus key and a point key: TLGAME.register({ pad: { neg: true, dot: true } }) */
+        kNeg = k.quiet('−', 'data-tlg="k" data-k="neg" aria-label="Minus"'), kDot = k.quiet('.', 'data-tlg="k" data-k="dot" aria-label="Point"');
+      /* review 14 (G-E1X): the point and the minus sit on the 0 row, as on a real number pad, and Check gets its own wide row; no key is ever alone on a row */
+      if (pd.neg && pd.dot) keys += kNeg + kZero + kDot + kDel + '<div class="tlg-w2">' + kOk + '</div>';
+      else if (pd.neg || pd.dot) keys += (pd.neg ? kNeg : kDot) + kZero + kDel + '<div class="tlg-wide">' + kOk + '</div>';
+      else keys += kDel + kZero + kOk;
       pad = '<div class="tlg-pad" role="group" aria-label="Number pad">' + keys + '</div>';
     }
     S.say = sh.say || '';
@@ -437,7 +439,7 @@
     var tick = fill && L.n >= 50 && L.n % 10 === 0 ? 10 : L.n <= 200 ? 1 : L.n <= 1000 ? 10 : 100;   /* a gauge with a zoom: only the tenths on the tube (100 hairlines read as a grey stripe); the zoom shows the hundredths */
     for (var k = 0; k <= L.n; k += tick) { var mj = k % 10 === 0, p0 = pos(k); h += fill ? '<path d="M' + (mj ? 30 : 40) + ' ' + p0 + 'H62" stroke="#24405e" stroke-width="' + (mj ? 2.4 : 1) + '"/>' : '<path d="M' + p0 + ' ' + (mj ? 46 : 52) + 'V64" stroke="#24405e" stroke-width="' + (mj ? 2.4 : 1) + '"/>'; }
     var lfs = L.marks.filter(function (m) { return m.label; }).length <= 5 ? 26 : 20;   /* a gauge with few numbers draws them big (13 px or more on a phone); a full row of tenths stays apart at 20 */
-    L.marks.forEach(function (m) { var p1 = pos(m.k); if (m.label) h += fill ? '<text x="68" y="' + (p1 + 8) + '" font-size="' + lfs + '" font-weight="700" fill="#24405e">' + esc(m.label) + '</text>' : '<text x="' + p1 + '" y="92" font-size="' + (W.innerWidth < 600 ? 24 : 18) + '" font-weight="700" text-anchor="middle" fill="#24405e">' + esc(m.label) + '</text>'; });
+    L.marks.forEach(function (m) { var p1 = pos(m.k); if (m.label) h += fill ? '<text x="76" y="' + (p1 + 8) + '" font-size="' + lfs + '" font-weight="700" fill="#24405e">' + esc(m.label) + '</text>' : '<text x="' + p1 + '" y="92" font-size="' + (W.innerWidth < 600 ? 24 : 18) + '" font-weight="700" text-anchor="middle" fill="#24405e">' + esc(m.label) + '</text>'; });
     var pk = pos(L.k), out = fill ? '<rect x="22" y="20" width="44" height="260" rx="10" fill="#e8f2fb" stroke="#24405e" stroke-width="2"/><rect x="24" y="' + pk + '" width="40" height="' + (280 - pk) + '" rx="8" fill="#3d8fd6" opacity=".85"/>' + h + '<path d="M14 ' + pk + 'H70" stroke="#0e5aa6" stroke-width="4" stroke-linecap="round"/>'
       : '<path d="M20 58H620" stroke="#24405e" stroke-width="3"/>' + h + '<circle cx="' + pk + '" cy="40" r="12" fill="#e0533d" stroke="#fff" stroke-width="3"/>';
     var sk = show == null ? null : L.count ? Math.round(Number(show)) : Math.round((Number(show) - L.min) / L.step);   /* the right mark after a miss (a count gauge counts its steps) */
