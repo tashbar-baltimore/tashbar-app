@@ -337,6 +337,28 @@ async function page(pg) {
               for (let g7 = 0; g7 < 9; g7++) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R7 = TLGAME.state().round; if (!R7) break; lf.push([R7.stones || 0, R7.item.lv]); typeAns(R7.item.a); await sleep(300); } }
             if (lf.length < 9 || lf.some(([st, lv]) => (st % 3 === 2 && lv !== 'A4') || lv === 'A9')) bad('levelFor: the level the game names comes next when he has finished it, never one he has not (got ' + lf.map(x => x.join(':')).join(' ') + ')');
             TLGAME.close(); await sleep(100);
+            /* pad rows (review 14, G-E1X): the point and the minus sit on the 0 row and Check fills the last row; no key is ever alone on a row */
+            for (const pdx of [{ dot: true }, { neg: true, dot: true }]) {
+              TLGAME.register({ id: 'padrowtest', name: 'Pad test', answer: (lv, d) => d[0] + d[1], pad: pdx, show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+              TLGAME.open('padrowtest', { from: 'test' });
+              if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play' && Q('#tlg .tlg-pad'));
+                const pr = Q('#tlg .tlg-pad').getBoundingClientRect(), bs = [...document.querySelectorAll('#tlg .tlg-pad [data-tlg="k"]')].map(b => ({ k: b.getAttribute('data-k'), r: b.getBoundingClientRect() })), rows = {};
+                bs.forEach(b => { const y = Math.round(b.r.top / 8); (rows[y] = rows[y] || []).push(b); });
+                const lone = Object.values(rows).filter(r => r.length === 1 && r[0].r.width < pr.width * 0.55), dot = bs.find(b => b.k === 'dot'), zero = bs.find(b => b.k === '0'), ok = bs.find(b => b.k === 'ok');
+                if (lone.length) bad('pad ' + JSON.stringify(pdx) + ': a key sits alone on its row (' + lone.map(r => r[0].k).join(',') + ')');
+                if (!dot || !zero || Math.abs(dot.r.top - zero.r.top) > 4) bad('pad ' + JSON.stringify(pdx) + ': the point key sits on the 0 row');
+                if (!ok || ok.r.width < (pdx.neg ? 0.6 : 0.85) * (pr.width - 30)) bad('pad ' + JSON.stringify(pdx) + ': Check fills its own row (' + (ok ? Math.round(ok.r.width) : 0) + ' of ' + Math.round(pr.width) + ' px)'); }
+              TLGAME.close(); await sleep(100); }
+            /* a still top bar (review 14, G-E1X): from item to item the card does not move, and on a wide screen the progress pill keeps its place when the streak pill comes and the story line changes */
+            TLGAME.register({ id: 'toptest', name: 'Top test', answer: (lv, d) => d[0] + d[1], show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }),
+              world: { hud: Rr => window.TLK.pill('now', ['Short', 'A much longer story line for this lock', 'Mid length line'][(Rr.stones || 0) % 3]) } });
+            TLGAME.open('toptest', { from: 'test' }); const tp = [];
+            if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+              for (let g8 = 0; g8 < 6; g8++) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && Q('#tlg-card')); await sleep(80); const R8 = TLGAME.state().round; if (!R8) break;
+                const cr = Q('#tlg-card').getBoundingClientRect(), pr8 = Q('#tlg .tlg-top .tlk-prog').getBoundingClientRect(); tp.push([Math.round(cr.top), Math.round(pr8.left + pr8.width / 2), R8.streak || 0]); typeAns(R8.item.a); await sleep(300); } }
+            const wide8 = innerWidth > 600, tops8 = tp.map(x => x[0]), mids8 = tp.map(x => x[1]);
+            if (tp.length < 6 || Math.max(...tops8) - Math.min(...tops8) > 2 || (wide8 && Math.max(...mids8) - Math.min(...mids8) > 2)) bad('top bar: the card and the progress pill keep their places from item to item (card tops ' + tops8.join(',') + '; progress centres ' + mids8.join(',') + ')');
+            TLGAME.close(); await sleep(100);
             /* follow (G-E3): after a right answer, the item the game names comes next, marked follow; after a miss, no follow */
             TLGAME.register({ id: 'followtest', name: 'Follow test', answer: (lv, d) => d[0] + d[1], follow: it => it.d[0] === 3 ? [4, 4] : [3, 3], pace: ms => 'Storyclock ' + typeof ms, ramp: (lv, st, items) => st < 2 ? items.filter(d => d[0] === 3 || d[0] === 4) : null, show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
             V.levels.forEach(l => { l.state = 'new'; }); V.cur = 'A2';
@@ -654,6 +676,10 @@ async function page(pg) {
               } else if (kind === 'slide') {
                 if (!Q('#tlg .tlg-arm') || document.querySelectorAll('#tlg .tlg-arm .tlg-col').length !== 8) { bad('slide: the arm has 8 places, ten-thousands to thousandths'); break; }
                 { const pl = [...document.querySelectorAll('#tlg .tlg-arm .tlg-col small')]; if (pl.map(e => e.getAttribute('aria-label')).join(',') !== 'ten thousands,thousands,hundreds,tens,ones,tenths,hundredths,thousandths' || pl.map(e => (e.querySelector('.tlg-pls') || {}).textContent).join(',') !== '10000,1000,100,10,1,0.1,0.01,0.001') bad('slide: each place has its full name, and on a phone its value (10 and 0.1, never T and t)'); }
+                { /* the panel (review 14, G-E1X): big arrows on Check's row; every place name ends on the same line, so the header reads as one row */
+                  const ab = [...document.querySelectorAll('#tlg [data-tlg="sl"]')].map(b => b.getBoundingClientRect()), lb = [...document.querySelectorAll('#tlg .tlg-arm .tlg-col small')].map(e => { const sp = [...e.children].find(c => getComputedStyle(c).display !== 'none'); const rs = sp ? sp.getClientRects() : []; return rs.length ? rs[rs.length - 1].bottom : 0; });
+                  if (ab.length !== 3 || ab.some(r => Math.abs((r.top + r.height / 2) - (ab[1].top + ab[1].height / 2)) > 4) || ab.some(r => r.height < 52) || ab[0].width < 72 || ab[2].width < 72) bad('slide: the arrows are big (72 x 52 px or more) and sit on Check\'s row (got ' + ab.map(r => Math.round(r.width) + 'x' + Math.round(r.height) + '@' + Math.round(r.top)).join(' ') + ')');
+                  if (Math.max(...lb) - Math.min(...lb) > 2) bad('slide: every place name ends on the same line (bottoms ' + lb.map(Math.round).join(',') + ')'); }
                 if (!missed.slide) { missed.slide = 1; key('ArrowRight'); key('ArrowRight'); key('ArrowRight');
                   if (TLGAME.state().round.typed !== '0.564' || !Q('#tlg .tlg-col.one .tlg-tile.z')) bad('slide: 564 slid 3 places right is 0.564, with a 0 tile in the ones (got ' + TLGAME.state().round.typed + ')');
                   key('Enter'); if (!(await waitFor(() => Q('#tlg .tlg-typed'), 1500)) || !/^Your load spells/.test(Q('#tlg .tlg-typed').textContent)) bad('slide: a miss says "Your load spells"'); await sleep(2400); continue; }
