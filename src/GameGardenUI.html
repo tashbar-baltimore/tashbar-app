@@ -717,16 +717,17 @@
       x.fillStyle = st === 'none' ? 'rgba(150,150,160,.9)' : '#e8a92a'; x.beginPath(); x.arc(sxp, syp, Math.max(1.4, u * 0.075), 0, 6.3); x.fill(); x.globalAlpha = 1; }
     if (G.inkT && now() - G.inkT < 650) requestAnimationFrame(almDraw); }
   function inkShow(t) { if (!G || !G.el || !t || typeof document === 'undefined') return; var n = G.ink;
+    if (G.alm && !(G.api && G.api.reduce)) { var al = G.alm; al.classList.add('pop'); clearTimeout(G.popT); G.popT = setTimeout(function () { al.classList.remove('pop'); }, 1900); }
     if (!n) { n = G.ink = document.createElement('div'); n.className = 'tlgg-ink'; n.setAttribute('aria-hidden', 'true'); G.el.appendChild(n); }
     n.textContent = t; n.style.top = ''; n.style.bottom = ''; n.classList.remove('on'); void n.offsetWidth; n.classList.add('on');
     var er = G.el.getBoundingClientRect(), r = n.getBoundingClientRect();   /* never over the East/West labels: step above the one it would cover */
     (G.ew || []).forEach(function (e) { if (e.style.display === 'none') return; var q = e.getBoundingClientRect(); if (q.right > r.left && q.left < r.right && q.bottom > r.top && q.top < r.bottom) { n.style.bottom = 'auto'; n.style.top = Math.max(0, q.top - er.top - r.height - 6) + 'px'; r = n.getBoundingClientRect(); } }); }
   function almMount() { var c = document.createElement('canvas'), ph = G.el.clientWidth < 700, w = ph ? 100 : 170, h = ph ? 66 : 112, dpr = Math.min(W.devicePixelRatio || 1, 2);
-    c.width = w * dpr; c.height = h * dpr; c.className = 'tlgg-alm'; c.style.width = w + 'px'; c.style.height = h + 'px'; c.setAttribute('aria-hidden', 'true'); G.el.appendChild(c); G.alm = c; var cs0 = null; try { cs0 = W.TLGAME.state && W.TLGAME.state(); } catch (e) {} if (ph && cs0 && cs0.screen && cs0.screen !== 'play') c.style.visibility = 'hidden'; almDraw(); }
+    c.width = w * dpr * 1.6; c.height = h * dpr * 1.6; c.className = 'tlgg-alm';   /* drawn at 1.6 x so it stays sharp when it grows to show a new line */ c.style.width = w + 'px'; c.style.height = h + 'px'; c.setAttribute('aria-hidden', 'true'); G.el.appendChild(c); G.alm = c; var cs0 = null; try { cs0 = W.TLGAME.state && W.TLGAME.state(); } catch (e) {} if (ph && cs0 && cs0.screen && cs0.screen !== 'play') c.style.visibility = 'hidden'; almDraw(); }
   function wake(n) { if (!G || !G.k) return; G.k.buds.forEach(function (b, i) { b.want = i < n ? 1 : 0; }); }
-  var CSS = '.tlgg-ink{position:absolute;right:18px;top:196px;max-width:260px;z-index:2;pointer-events:none;opacity:0;background:#f4e8cc;color:#3b3355;border-radius:10px;padding:7px 12px;font-weight:600;font-size:16px;line-height:1.3;font-family:inherit;box-shadow:0 3px 10px rgba(40,30,10,.3)}' +
+  var CSS = '.tlgg-ink{position:absolute;right:18px;top:266px;max-width:260px;z-index:2;pointer-events:none;opacity:0;background:#f4e8cc;color:#3b3355;border-radius:10px;padding:7px 12px;font-weight:600;font-size:16px;line-height:1.3;font-family:inherit;box-shadow:0 3px 10px rgba(40,30,10,.3)}' +
     '.tlgg-ink.on{animation:tlggInk 2.4s ease forwards}@keyframes tlggInk{0%{opacity:0;transform:translateY(-14px) scale(.9)}12%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0}}' +
-    '@media (max-width:600px){.tlgg-ink{top:auto;bottom:88px;right:12px;max-width:62vw;font-size:14px}}' +
+    '@media (max-width:600px){.tlgg-ink{top:auto;bottom:128px;right:12px;max-width:62vw;font-size:14px}}' +
     '.tlgg-on #tlg .tlg-card{background:#fffdf8}' +   /* opaque (review 3): nothing in the scene shows through the question */
     '.tlgg-hero{position:relative;max-width:560px;margin:6px auto 10px;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.18)}' +
     '.tlgg-heroim{display:block;width:100%;height:auto;max-height:26vh;object-fit:cover}' +
@@ -741,8 +742,8 @@
     '.tlgg-on #tlg .tlg-keys .tlg-c:not(.tlg-c-in) [data-o]:not([data-o="del"])::before{content:"";flex:0 0 auto;width:30px;height:30px;margin-right:12px;border:2px dashed #9aa6b8;border-radius:50%;box-sizing:border-box}' +
     '.tlgg-on #tlg .tlg-keys .tlg-turn{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:30px;height:30px;margin-right:12px;border-radius:50%;background:#f2c14e;color:#3b2a06;font-size:17px}' +
     '.tlgg-bins .tlk.is-aim{outline:3px solid #FDE047;outline-offset:3px}.tlgg-bins .tlk.is-mine{opacity:.55;filter:grayscale(1)}.tlgg-bins .tlk.is-right{box-shadow:0 0 0 4px #f2c14e}.tlgg-bins .tlk.is-off{opacity:.5}' +
-    '.tlgg-alm{position:absolute;right:18px;top:76px;z-index:2;pointer-events:none}' +
-    '@media (max-width:600px){.tlgg-bins{gap:10px;bottom:84px;padding:0 12px}.tlgg-bins .tlk.tlk-quiet,#tlg .tlgg-bins .tlk{min-width:0;flex:1 1 0;min-height:56px;font-size:18px}.tlgg-lab .tlk-pill{font-size:13px}.tlgg-alm{top:auto;bottom:14px;right:12px}' +
+    '.tlgg-alm{position:absolute;right:18px;top:76px;z-index:2;pointer-events:none;transform-origin:top right;transition:transform .35s ease}.tlgg-alm.pop{transform:scale(1.6)}' +   /* review 5: the sun book grows for a moment after a right answer, so its new line can be read */
+    '@media (max-width:600px){.tlgg-bins{gap:10px;bottom:84px;padding:0 12px}.tlgg-bins .tlk.tlk-quiet,#tlg .tlgg-bins .tlk{min-width:0;flex:1 1 0;min-height:56px;font-size:18px}.tlgg-lab .tlk-pill{font-size:13px}.tlgg-alm{top:auto;bottom:14px;right:12px;transform-origin:bottom right}' +
     '.tlgg-on #tlg .tlg-q.long{font-size:19px;line-height:1.28}.tlgg-on #tlg .tlg-card{padding:10px 16px;margin-top:6px}}' +
     '.tlgg-on #tlg .tlg-typed s{color:#6b7280;text-decoration:none}.tlgg-on #tlg .tlg-c:has([data-o="del"]){grid-column:1/-1;margin-top:16px}';
 
