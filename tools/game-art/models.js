@@ -274,6 +274,17 @@ const MODELS = {
       fish.push(move(merge(scale(ico(0.1, 1, '#9fb3c2', 0), 3.2, 0.8, 1), move(scale(cyl(0.11, 0, 0.16, 4, '#7d93a4'), 1, 1, 0.25), 0, 0, 0)), fx, 0.14, fz));
       fish.push(move(xf(scale(cyl(0.1, 0, 0.18, 3, '#7d93a4'), 1, 1, 0.3), v => [-v[1] - 0.3, v[0] * 0.8, v[2]]), fx, 0.14, fz)); }
     return { parts: [P('fish', merge(tray, ...fish))] }; },
+  'game-fish-ice-2': () => { rs = 83; const w = 1.9, d = 0.9;   /* review 17 #11: fish that read as fish (dark back, silver belly, an eye, a back fin and a forked tail), on crushed ice with parsley and lemon; top of the tray at y = 0.08 (game-fish-ice untouched) */
+    const tray = merge(box(-w / 2, 0, -d / 2, w / 2, 0.08, d / 2, '#e8f4f8'), ...Array.from({ length: 40 }, (_, i) => move(ico(0.045, 0, '#f6fbfd', 0.3), -w / 2 + 0.07 + (i * 0.37) % (w - 0.14), 0.08, -d / 2 + 0.07 + ((i * 0.23) % (d - 0.14)))));
+    const fish = []; for (let i = 0; i < 6; i++) { const fx = -0.6 + (i % 3) * 0.6, fz = i < 3 ? -0.2 : 0.2, fl = i % 2 ? -1 : 1;
+      const back = scale(ico(0.1, 1, i % 3 === 1 ? '#5b6f80' : '#4e6476', 0), 3.0, 0.62, 0.9), belly = move(scale(ico(0.096, 1, '#d9e2e8', 0), 2.9, 0.55, 0.86), 0, -0.02, 0);
+      const eye = merge(move(ico(0.026, 0, '#f4f4ee', 0), 0.22, 0.015, 0.068), move(ico(0.014, 0, '#141414', 0), 0.232, 0.016, 0.084), move(ico(0.026, 0, '#f4f4ee', 0), 0.22, 0.015, -0.068), move(ico(0.014, 0, '#141414', 0), 0.232, 0.016, -0.084));
+      const fin = xf(scale(cyl(0.09, 0, 0.09, 3, '#3f5263'), 1, 1, 0.2), v => [v[0] * 1.4 - 0.02, v[1] + 0.05, v[2]]);
+      const tail = merge(xf(scale(cyl(0.07, 0, 0.16, 3, '#4e6476'), 1, 1, 0.25), v => [-v[1] - 0.27, v[0] * 0.9 + 0.05, v[2]]), xf(scale(cyl(0.07, 0, 0.16, 3, '#4e6476'), 1, 1, 0.25), v => [-v[1] - 0.27, v[0] * 0.9 - 0.05, v[2]]));
+      fish.push(xf(merge(back, belly, eye, fin, tail), v => [v[0] * fl + fx, v[1] + 0.14, v[2] + fz])); }
+    const parsley = Array.from({ length: 14 }, (_, i) => move(ico(0.05, 0, i % 2 ? '#3f7a2e' : '#4f8f36', 0.35), -0.86 + i * 0.132, 0.11, i % 2 ? 0.0 : -0.02));
+    const lemon = [-0.62, 0.0, 0.62].map(x => merge(move(cyl(0.07, 0.07, 0.02, 12, '#f2d34a'), x + 0.3, 0.09, 0.4), move(cyl(0.055, 0.055, 0.024, 12, '#fbeea0'), x + 0.3, 0.09, 0.4)));
+    return { parts: [P('fish', merge(tray, ...fish, ...parsley, ...lemon))] }; },
   'game-flour-sacks': () => { const S0 = '#eee6d2', tie = '#7a5a36', sacks = [];   /* four tied sacks of challah flour in a row, 0.46 apart, centred */
     for (let k = 0; k < 4; k++) { const sx = -0.69 + k * 0.46; sacks.push(move(merge(cyl(0.21, 0.24, 0.4, 12, S0), cyl(0.1, 0.21, 0.12, 12, S0, { y0: 0.4 }), cyl(0.05, 0.05, 0.05, 8, tie, { y0: 0.52 }), cyl(0.08, 0.04, 0.08, 8, S0, { y0: 0.57 })), sx, 0, 0)); }
     return { parts: [P('sacks', merge(...sacks))] }; },
