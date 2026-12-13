@@ -134,7 +134,7 @@ async function page(pg) {
               const S = TLGAME.state(), Rr = S.round; if (!Rr) break; m.items++;
               if ((S.say || '').trim()) m.say++;
               /* B4: the target's size */
-              const q = Q('#tlg .tlg-q'), tiles = [...document.querySelectorAll('#tlg .tlg-keys [data-tlg="c"]')];
+              const q = Q('#tlg .tlg-q'), tiles = [...document.querySelectorAll('#tlg .tlg-keys [data-tlg="c"], #tlg [data-tlg="o"]:not([data-o="del"])')];   /* choice tiles, or an order item's tiles */
               const fsz = e => e ? parseFloat(getComputedStyle(e).fontSize) : 0;
               const world = !!(TLGAME.isWorld && TLGAME.isWorld()), target = world ? Number(TLGAME.targetPx && TLGAME.targetPx()) || 0 : tiles.length ? Math.min(...tiles.map(fsz)) : fsz(q); m.px = Math.min(m.px, target);   /* a world-input game (input: 'world') reports the size of the star or lamp he answers */
               await sleep(wide ? 300 : 120);
@@ -153,6 +153,9 @@ async function page(pg) {
                 if (miss) { if (val() === Number(right) && !sl(1)) sl(-1); }   /* the miss: Check the slide where it starts (never the answer); only if it starts on the answer, one place off */
                 else for (let guard = 0; guard < 10 && TLGAME.state().round && val() !== Number(right); guard++) if (!sl(val() < Number(right) ? 1 : -1)) break;
                 const okb = Q('#tlg [data-tlg="sl"][data-sl="ok"]'); if (okb) okb.click(); }
+              else if (Rr.order) {   /* an order item (G-E5): tap the tiles in the right order; the miss taps them as they are laid out (never already right), or reversed */
+                const want = right.split(', ').map(t => Rr.order.indexOf(t)), laid = Rr.order.map((t, i) => i), seq = !miss ? want : laid.join() !== want.join() ? laid : laid.slice().reverse();
+                for (const i of seq) { const k = Q('#tlg [data-tlg="o"][data-o="' + i + '"]'); if (k) k.click(); } }
               else if (world) TLGAME.pick(miss ? right + ' (not this one)' : right);
               else if (Rr.choices) { let i = Rr.choices.indexOf(right); if (miss) i = Rr.choices.findIndex(c => String(c) !== right); const k = Q('#tlg [data-tlg="c"][data-c="' + i + '"]'); if (k) k.click(); }
               else { const ans = miss ? (isNaN(Number(right)) ? right + 'x' : String(Number(right) + 1)) : right; for (const ch of ans) { const k = Q('#tlg [data-tlg="k"][data-k="' + ch + '"]'); if (k) k.click(); } const okb = Q('#tlg [data-tlg="k"][data-k="ok"]'); if (okb) okb.click(); }

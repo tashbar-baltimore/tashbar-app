@@ -332,10 +332,11 @@ async function page(pg) {
             TLGAME.close(); await sleep(100);
             /* levelFor (G-E1X): a game names the earlier level of the next item (every third gate); a level he has not finished is ignored */
             TLGAME.register({ id: 'levelfortest', name: 'Level test', answer: (lv, d) => d[0] + d[1], levelFor: (cur, st) => st === 0 ? 'A9' : st % 3 === 2 ? 'A4' : null, show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
-            TLGAME.open('levelfortest', { from: 'test' }); const lf = [];
+            TLGAME.open('levelfortest', { from: 'test' }); const lf = [], lfp = [];
             if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
-              for (let g7 = 0; g7 < 9; g7++) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R7 = TLGAME.state().round; if (!R7) break; lf.push([R7.stones || 0, R7.item.lv]); typeAns(R7.item.a); await sleep(300); } }
+              for (let g7 = 0; g7 < 9; g7++) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R7 = TLGAME.state().round; if (!R7) break; lf.push([R7.stones || 0, R7.item.lv]); await sleep(60); { const pl = Q('#tlg .tlg-tbl'), nm = ((TLGAME.state().view.levels || []).find(l => l.id === R7.item.lv) || {}).name; if (pl && nm && pl.textContent.trim() !== nm) lfp.push(R7.item.lv + ':' + pl.textContent.trim()); } typeAns(R7.item.a); await sleep(300); } }
             if (lf.length < 9 || lf.some(([st, lv]) => (st % 3 === 2 && lv !== 'A4') || lv === 'A9')) bad('levelFor: the level the game names comes next when he has finished it, never one he has not (got ' + lf.map(x => x.join(':')).join(' ') + ')');
+            if (lfp.length) bad('skill pill: names the skill of the question on screen, not the round\'s (review 15, G-E1X; got ' + lfp.join(' ') + ')');
             TLGAME.close(); await sleep(100);
             /* pad rows (review 14, G-E1X): the point and the minus sit on the 0 row and Check fills the last row; no key is ever alone on a row */
             for (const pdx of [{ dot: true }, { neg: true, dot: true }]) {
@@ -507,8 +508,8 @@ async function page(pg) {
           const BA = d => (d[0] % 2) ? String((d[0] % 10) * 10 + (d[1] % 10)) : 'a, b, c, d';
           TLGAME.register({ id: 'buildtest', name: 'Build test', answer: (lv, d) => BA(d), inputFor: it => (it.d[0] % 2) ? 'build' : 'order',
             build: () => [{ name: 'Beams', place: 'tens', value: 10 }, { name: 'Blocks', place: 'ones', value: 1 }], order: () => ['c', 'a', 'd', 'b'],
-            show: it => ({ html: 'Load {in}', say: 'build' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: { pick: p => oPicks.push(p) } });
-          let oPicks = [], oPickDone = false;
+            show: it => ({ html: 'Load {in}', say: 'build' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: { pick: (p, api) => { oPicks.push(p); oApi = api; } } });
+          let oPicks = [], oPickDone = false, oApi = null, oApiDone = false;
           TLGAME.open('buildtest', { from: 'test' });
           if (!(await waitFor(() => Q('#tlg [data-tlg="play"]')))) bad('build: the map did not open');
           else {
@@ -538,6 +539,15 @@ async function page(pg) {
                 oSeen = true;
                 if (document.querySelectorAll('#tlg .tlg-pad [data-tlg="o"]').length !== 5) { bad('order: four tiles and Undo'); break; }
                 if (TLGAME.isWorld() || !TLGAME.isLive()) bad('order: a game with no world input and no liveGate is not a world game and takes answers at once');
+                if (oPickDone && !oApiDone && oApi) {   /* api.order (G-E7): the scene places a tile as a tap does; Undo with 'del'; a bad index is refused; the last one answers */
+                  oApiDone = true; const n0 = oPicks.length;
+                  if (!oApi.order(1) || !oApi.order(2) || !oApi.order('del')) bad('api.order: placing tiles and Undo from the scene');
+                  if (TLGAME.state().round.typed !== 'a') bad('api.order: Undo from the scene takes the last tile back (got ' + TLGAME.state().round.typed + ')');
+                  if (oApi.order(1) || oApi.order(9)) bad('api.order: a tile already placed, or one that does not exist, is refused');
+                  oApi.order(3); oApi.order(0); oApi.order(2);
+                  if (oPicks.length - n0 !== 6) bad('api.order: the scene hears world.pick for every step it plays (got ' + (oPicks.length - n0) + ')');
+                  if (!(await waitFor(() => TLGAME.state().round && TLGAME.state().round.lock, 1000))) bad('api.order: the last tile answers');
+                  await sleep(300); continue; }
                 oPicks = [];
                 key('2'); tap('[data-o="2"]'); tap('[data-o="del"]');
                 if (TLGAME.state().round.typed !== 'a') bad('order: Undo takes the last tap back (got ' + TLGAME.state().round.typed + ')');
@@ -552,6 +562,7 @@ async function page(pg) {
             }
             if (!bSeen || !oSeen) bad('build: one round must use both build and order');
             if (oSeen && !oPickDone) bad('order: the world pick hook was never checked');
+            if (oPickDone && !oApiDone) bad('api.order: never checked (one round needs two order items)');
             if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000))) bad('build: right loads and right orders must end the round');
           }
           TLGAME.close(); await sleep(100);
@@ -729,6 +740,14 @@ async function page(pg) {
           }
           TLGAME.close(); await sleep(100);
         }
+        /* the place-value strip fits its panel (review 15, G-E1X): on a phone the eight places and the point stay inside the panel, never past its edges */
+        TLGAME.register({ id: 'striptest', name: 'Strip test', answer: () => '5640', inputFor: () => 'slide', slide: () => ({ digits: '564', at: 0 }), show: () => ({ html: 'Set it {in}', say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+        TLGAME.open('striptest', { from: 'test' });
+        if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]');
+          if (await waitFor(() => Q('#tlg .tlg-arm') && Q('#tlg .tlg-pad'))) { await sleep(100); const ar = Q('#tlg .tlg-arm').getBoundingClientRect(), pr2 = Q('#tlg .tlg-pad').getBoundingClientRect();
+            if (ar.left < pr2.left - 0.5 || ar.right > pr2.right + 0.5) bad('slide: the place-value strip fits inside its panel (strip ' + Math.round(ar.left) + '-' + Math.round(ar.right) + ', panel ' + Math.round(pr2.left) + '-' + Math.round(pr2.right) + ' px)'); }
+          else bad('strip test: the slide panel did not open'); }
+        TLGAME.close(); await sleep(100);
         /* 3c. THE SKY BRIDGES GROWS (G-E1G): the trail map and Reb Ezra's chapter moment on the map; the River Gorge (3 in a row lifts the
            stones high and dry) and the High Falls (a gust at stone 6: 5 in a row ties the anchor ropes) react to his answers and report on the
            end card; "Next time" ends a visit */
