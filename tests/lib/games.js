@@ -745,6 +745,22 @@ async function page(pg) {
           }
           TLGAME.close(); await sleep(100);
         }
+        /* the place names read easily and line up; the number line's marker stands on its line (review 15 #23, G-E1X) */
+        TLGAME.register({ id: 'pvltest', name: 'Place test', answer: () => '5640', inputFor: () => 'slide', slide: () => ({ digits: '564', at: 0 }), show: () => ({ html: 'Set it {in}', say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+        TLGAME.open('pvltest', { from: 'test' });
+        if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]');
+          if (await waitFor(() => Q('#tlg .tlg-col small'))) { await sleep(100); const ls = [...document.querySelectorAll('#tlg .tlg-col small')], fz = ls.map(e => parseFloat(getComputedStyle(e).fontSize)), bt = ls.map(e => Math.round(e.getBoundingClientRect().bottom));
+            const wide = ls.filter(e => { const r = document.createRange(); r.selectNodeContents(e.querySelector(innerWidth < 600 ? '.tlg-pls' : '.tlg-plf') || e); return r.getBoundingClientRect().width > e.getBoundingClientRect().width + 0.5; }).map(e => e.textContent);
+            if (Math.min(...fz) < (innerWidth < 600 ? 12 : 13) || new Set(bt).size !== 1 || wide.length) bad('the place names are ' + (innerWidth < 600 ? 12 : 13) + ' px or more, line up along one line, and each fits its own column (sizes ' + [...new Set(fz)].join(',') + ', bottoms ' + [...new Set(bt)].join(',') + ', too wide: ' + wide.join('|') + ')'); }
+          else bad('place test: the slide did not open'); }
+        TLGAME.close(); await sleep(100);
+        TLGAME.register({ id: 'mrktest', name: 'Marker test', answer: () => '3', inputFor: () => 'step', step: () => ({ min: -10, max: 10, step: 1, start: 0, big: 5, marks: [{ at: -10, label: '-10' }, { at: 0, label: '0' }, { at: 10, label: '10' }] }), show: () => ({ html: 'Go to {in}', say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+        TLGAME.open('mrktest', { from: 'test' });
+        if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]');
+          if (await waitFor(() => Q('#tlg .tlg-lsvg'))) { await sleep(100); const sv = Q('#tlg .tlg-lsvg'), tip = [...sv.querySelectorAll('path')].filter(e => e.getAttribute('fill') === '#e0533d').map(e => Math.max(...(e.getAttribute('d').match(/-?[\d.]+/g) || []).filter((v, i) => i % 2).map(Number)));
+            if (!tip.length || Math.abs(tip[0] - 58) > 2) bad('the number line\'s marker stands on its line, a point from the marker down to it (tip at ' + (tip[0] == null ? 'none' : tip[0]) + ', line at 58)'); }
+          else bad('marker test: the line did not open'); }
+        TLGAME.close(); await sleep(100);
         /* Read it to me is a drawn speaker, not an emoji (review 15 #21, G-E1X): the same on every screen and system */
         TLGAME.register({ id: 'saytest', name: 'Say test', answer: () => '2', show: () => ({ text: '1 + 1', say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
         TLGAME.open('saytest', { from: 'test' });
