@@ -279,3 +279,4 @@ REVIEW 12 ART DIRECTOR: look 2. (1) chapters 2-3 no own world: c3 cold set (game
   Not changed: house/boat 4-pane rectangular windows (ordinary sash windows, not flagged).
 
 - 20:05 UTC: review 17 #6 (part). In winter the garden beds keep their rows: soft snow caps over each plant (Z.garden.sn), not a flat white slab. Seen in rv27a/fin3. Next: terrace walls, the crate cube in hblf gate 3, then rv27 full set and a NEW art director.
+- 20:15 UTC: review 17 #6 (part). The place-value crate stacks are smaller (0.36 m crates) and set back from the lane, so the 1000-block no longer walls off the left of the screen (rv27a/hblf gate3). Next: empty terrace walls, then rv27 full set and a NEW art director.

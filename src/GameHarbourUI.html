@@ -339,10 +339,10 @@
       /* review 12 (player 2, TASTE 23): each chapter moves through 3 scenes as he climbs (a stretch of about 7 locks each); each scene is a group placed at his lock */
       Z.zones = {}; (function () { var Wq = WIDE / 2, zg = function (k) { var g = new T.Group(); Z.zones[k] = g; return g; };   /* each scene is cloned 3 times below: the lock behind him, his lock, the lock ahead */
         var st = zg('stacks');   /* the container stacks (powers of ten): a stack of 10 crates, a block of 100, a great block of 1000, side by side on the left quay */
-        var crM = S.mat('wood', 1, 1, { tint: 0xf0d2a8 }), crG = new T.BoxGeometry(0.42, 0.42, 0.42), cells = [], m4 = new T.Matrix4(), cc4 = new T.Color();   /* a rod of 10, a flat of 100, a cube of 1000 crates: place value he can see (one draw call) */
-        for (var a = 0; a < 10; a++) cells.push([-(Wq + 2.0), 0.25 + a * 0.5, -2.4]);
-        for (a = 0; a < 10; a++) for (var b = 0; b < 10; b++) cells.push([-(Wq + 3.0), 0.25 + a * 0.5, -1.2 - b * 0.5]);
-        for (a = 0; a < 10; a++) for (b = 0; b < 10; b++) for (var c = 0; c < 10; c++) if (a === 0 || a === 9 || b === 0 || b === 9 || c === 9) cells.push([-(Wq + 4.2) - b * 0.5, 0.25 + c * 0.5, -7.2 - a * 0.5]);   /* the cube's hidden middle is left out */
+        var crM = S.mat('wood', 1, 1, { tint: 0xf0d2a8 }), crG = new T.BoxGeometry(0.31, 0.31, 0.31), cells = [], m4 = new T.Matrix4(), cc4 = new T.Color();   /* a rod of 10, a flat of 100, a cube of 1000 crates: place value he can see (one draw call) */
+        for (var a = 0; a < 10; a++) cells.push([-(Wq + 3.0), 0.18 + a * 0.36, -2.4]);
+        for (a = 0; a < 10; a++) for (var b = 0; b < 10; b++) cells.push([-(Wq + 4.0), 0.18 + a * 0.36, -1.2 - b * 0.36]);
+        for (a = 0; a < 10; a++) for (b = 0; b < 10; b++) for (var c = 0; c < 10; c++) if (a === 0 || a === 9 || b === 0 || b === 9 || c === 9) cells.push([-(Wq + 5.4) - b * 0.36, 0.18 + c * 0.36, -6.4 - a * 0.36]);   /* the cube's hidden middle is left out; review 17 (art item 6): crates at 0.36 m, set back from the lane, so the 1000-block is a stack of cargo (3.6 m), not a wall over the houses */
         var crI = new T.InstancedMesh(crG, crM, cells.length); cells.forEach(function (p3, q) { m4.makeTranslation(p3[0], p3[1], p3[2]); crI.setMatrixAt(q, m4); crI.setColorAt(q, cc4.setHSL(0.1, 0.2, 0.72 + ((q * 37) % 11) / 40)); }); crI.castShadow = true; crI.receiveShadow = true; st.add(crI);
         var wh = zg('warehouse');   /* the warehouse of canned goods: a long plastered store with wide open doors and crates of cans at the door */
         var wb = S.box(6, 4.4, 11, 'plaster', 2); wb.position.set(-(Wq + 6.2), 2.2, -6); wh.add(wb); var wr = gable(S, 6.6, 2, 11.6, 'roof'); wr.position.set(-(Wq + 6.2), 4.4, -6); wh.add(wr);
