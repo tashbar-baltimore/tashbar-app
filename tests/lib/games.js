@@ -776,6 +776,18 @@ async function page(pg) {
               else if (!q.classList.contains('long') && fs < lo - 0.5) bad('wide test: "' + wt + '" shrank below ' + lo + ' px (' + fs + ' px)'); }
             else bad('wide test: the question did not open'); }
           TLGAME.close(); await sleep(100); }
+        /* the same questions in a wide font (DejaVu Sans, GitHub's fallback): a short question that cannot fit at the smallest size wraps at that size, never the small font (gamecheck B4) */
+        { const ff = document.createElement('style'); ff.textContent = '#tlg{font-family:"DejaVu Sans",sans-serif!important}'; document.head.appendChild(ff);
+          for (const wt of ['100 \u00f7 10', '1000 \u00f7 1.5', '100000 \u00f7 1000']) {
+            TLGAME.register({ id: 'widetest', name: 'Wide test', answer: () => '10', show: () => ({ text: wt, say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+            TLGAME.open('widetest', { from: 'test' });
+            if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]');
+              if (await waitFor(() => Q('#tlg .tlg-q'))) { await sleep(100); const q = Q('#tlg .tlg-q'), lo = innerWidth < 600 ? 40 : 48, fs = parseFloat(getComputedStyle(q).fontSize);
+                if (q.scrollWidth > q.clientWidth + 2) bad('wide font: "' + wt + '" runs off its card');
+                else if (fs < lo - 0.5) bad('wide font: "' + wt + '" dropped below ' + lo + ' px (' + fs + ' px); a short question wraps at ' + lo + ' px instead'); }
+              else bad('wide font: the question did not open'); }
+            TLGAME.close(); await sleep(100); }
+          ff.remove(); }
         /* the step keys breathe (review 15 #18, G-E1X): on a phone the four step keys of a gauge sit in one row inside the panel, each with room around its words */
         TLGAME.register({ id: 'lkeytest', name: 'Key test', answer: () => '0.37', inputFor: () => 'fill', fill: () => ({ min: 0, max: 1, step: 0.01, marks: [{ at: 0, label: '0' }, { at: 1, label: '1' }] }), show: () => ({ html: 'Set it {in}', say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
         TLGAME.open('lkeytest', { from: 'test' });
