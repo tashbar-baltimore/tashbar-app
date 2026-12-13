@@ -750,7 +750,7 @@ async function page(pg) {
         TLGAME.open('pvltest', { from: 'test' });
         if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]');
           if (await waitFor(() => Q('#tlg .tlg-col small'))) { await sleep(100); const ls = [...document.querySelectorAll('#tlg .tlg-col small')], fz = ls.map(e => parseFloat(getComputedStyle(e).fontSize)), bt = ls.map(e => Math.round(e.getBoundingClientRect().bottom));
-            const wide = ls.filter(e => { const r = document.createRange(); r.selectNodeContents(e.querySelector(innerWidth < 600 ? '.tlg-pls' : '.tlg-plf') || e); return r.getBoundingClientRect().width > e.getBoundingClientRect().width + 0.5; }).map(e => e.textContent);
+            const wide = ls.filter(e => { const r = document.createRange(); r.selectNodeContents(e.querySelector(innerWidth < 600 ? '.tlg-pls' : '.tlg-plf') || e); return r.getBoundingClientRect().width > e.getBoundingClientRect().width + 0.5; }).map(e => { const r = document.createRange(); r.selectNodeContents(e.querySelector(innerWidth < 600 ? '.tlg-pls' : '.tlg-plf') || e); return e.getAttribute('aria-label') + ' ' + r.getBoundingClientRect().width.toFixed(1) + '/' + e.getBoundingClientRect().width.toFixed(1) + ' px'; });
             if (Math.min(...fz) < (innerWidth < 600 ? 12 : 13) || new Set(bt).size !== 1 || wide.length) bad('the place names are ' + (innerWidth < 600 ? 12 : 13) + ' px or more, line up along one line, and each fits its own column (sizes ' + [...new Set(fz)].join(',') + ', bottoms ' + [...new Set(bt)].join(',') + ', too wide: ' + wide.join('|') + ')'); }
           else bad('place test: the slide did not open'); }
         TLGAME.close(); await sleep(100);
