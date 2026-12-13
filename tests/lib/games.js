@@ -358,6 +358,16 @@ async function page(pg) {
               if (cw.width > w0 + 4 || wy.right > cw.right + 1 || wy.left < cw.left - 1) bad('miss line: a long why wraps inside the card and never widens it (card ' + Math.round(w0) + ' -> ' + Math.round(cw.width) + ' px)');
               if (ty.top < bi.bottom + 6) bad('miss line: "You typed" has room under the blank (' + Math.round(ty.top - bi.bottom) + ' px)'); }
             TLGAME.close(); await sleep(100);
+            /* a still top bar (review 14, G-E1X): from item to item the card does not move, and on a wide screen the progress pill keeps its place when the streak pill comes and the story line changes */
+            TLGAME.register({ id: 'toptest', name: 'Top test', answer: (lv, d) => d[0] + d[1], show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }),
+              world: { hud: Rr => window.TLK.pill('now', ['Short', 'A much longer story line for this lock', 'Mid length line'][(Rr.stones || 0) % 3]) } });
+            TLGAME.open('toptest', { from: 'test' }); const tp = [];
+            if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+              for (let g8 = 0; g8 < 6; g8++) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && Q('#tlg-card')); await sleep(80); const R8 = TLGAME.state().round; if (!R8) break;
+                const cr = Q('#tlg-card').getBoundingClientRect(), pr8 = Q('#tlg .tlg-top .tlk-prog').getBoundingClientRect(); tp.push([Math.round(cr.top), Math.round(pr8.left + pr8.width / 2), R8.streak || 0]); typeAns(R8.item.a); await sleep(300); } }
+            const wide8 = innerWidth > 600, tops8 = tp.map(x => x[0]), mids8 = tp.map(x => x[1]);
+            if (tp.length < 6 || Math.max(...tops8) - Math.min(...tops8) > 2 || (wide8 && Math.max(...mids8) - Math.min(...mids8) > 2)) bad('top bar: the card and the progress pill keep their places from item to item (card tops ' + tops8.join(',') + '; progress centres ' + mids8.join(',') + ')');
+            TLGAME.close(); await sleep(100);
             /* follow (G-E3): after a right answer, the item the game names comes next, marked follow; after a miss, no follow */
             TLGAME.register({ id: 'followtest', name: 'Follow test', answer: (lv, d) => d[0] + d[1], follow: it => it.d[0] === 3 ? [4, 4] : [3, 3], pace: ms => 'Storyclock ' + typeof ms, ramp: (lv, st, items) => st < 2 ? items.filter(d => d[0] === 3 || d[0] === 4) : null, show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
             V.levels.forEach(l => { l.state = 'new'; }); V.cur = 'A2';
