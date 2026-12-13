@@ -56,4 +56,4 @@
   - Each hall door now carries a small gold name plate. Today's lesson card sits above the middle arch.
   - The boy now walks: no squats, no hops, no sideways sliding. He stands at the front of the plaza (`REST`). When a door is picked, he walks to it, the doors swing open slowly, he steps into the light, and the hall opens (about 3.5 s; the page's cutoff is 4.5 s).
   - Sign-in shows the avenue with a slow glide toward the gate and no boy.
-- Waiting on picture order 3 (`PICTURE-ORDER-3.md`: Ari walking, standing and stepping through a door). His standing frame is a running frame (`STAND` in road.js) until those pictures arrive. When they do, swap RUN/STAND in road.js for the walk and stand sheets.
+- Picture order 3 ARRIVED (2026-12-11) and is in (2026-12-13): WALK, STAND, PUSH sheets in road.js; the boy stands at REST=-8, walks to the door, pushes it open, steps in (about 4 s; page cutoff 7 s).
