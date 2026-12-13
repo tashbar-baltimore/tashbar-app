@@ -791,7 +791,7 @@
     answer: function (lv, d) { var l = typeof lv === 'string' ? lvOf(lv) : lv; return calc(l && l.op, d[0], d[1]); },   /* the core passes the level (with its op) */
     show: function (it) {
       var a = it.d[0], b = it.d[1], op = it.op, built = GH && GH.inputFor && GH.inputFor(it) !== 'pad';   /* review 13: a lock he builds (gauge, buoy, slide) shows no blank he cannot type into */
-      if (built && op === 'f.') return { html: a + '/' + b, say: a + ' over ' + b + ' as a decimal' };
+      if (built && op === 'f.') return { html: a + '/' + b, tag: buoyLock(it) ? 'Set the buoy on' : rainLock(it) ? 'Let the water down to' : 'Fill the lock to', say: (buoyLock(it) ? 'Set the buoy on ' : rainLock(it) ? 'Let the water down to ' : 'Fill the lock to ') + a + ' over ' + b };   /* review 17 #14: the card says what to do with the number (it showed 2/10 alone) */
       if (built && op === 'h') return { html: a + ' = ? hundredths', say: a + ' is how many hundredths?' };
       if (built && it.lv === 'K5') return { html: grp(b) + ' × $' + a, say: b + ' cans at ' + a + ' dollars each. How many dollars in all?' };
       if (op === 'f%') return { pre: a + '/' + b + ' = ', post: ' %', text: a + '/' + b + ' = ?%', say: a + ' over ' + b + ' is what percent?' };
