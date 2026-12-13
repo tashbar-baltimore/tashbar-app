@@ -211,12 +211,12 @@
 
   function top(title, extra) {
     var k = K();
-    return '<div class="tlg-top">' + (k ? k.tool('🔊', k.WORDS.readToMe, 'data-tlg="say"').replace('class="tlk tlk-tool"', 'class="tlk tlk-tool tlg-say"') : '') +
+    return '<div class="tlg-top">' + (k ? k.tool(SAY_SVG, k.WORDS.readToMe, 'data-tlg="say"').replace('class="tlk tlk-tool"', 'class="tlk tlk-tool tlg-say"') : '') +
       (k ? k.pill('now', title) : '') + (extra || '') + (k ? k.x('data-tlg="close"', '', 'Close the game') : '') + '</div>';
   }
   function topPlay(title, prog, streak, more) {   /* review 14 (G-E1X): the play screen's top bar never jumps: the progress pill keeps one place, the streak appears beside it, the story line has its own row */
     var k = K(); if (!k) return top(title, prog + streak + more);
-    return '<div class="tlg-top tlg-play">' + k.tool('🔊', k.WORDS.readToMe, 'data-tlg="say"').replace('class="tlk tlk-tool"', 'class="tlk tlk-tool tlg-say"') +
+    return '<div class="tlg-top tlg-play">' + k.tool(SAY_SVG, k.WORDS.readToMe, 'data-tlg="say"').replace('class="tlk tlk-tool"', 'class="tlk tlk-tool tlg-say"') +
       '<span class="tlg-tbl">' + k.pill('now', title) + '</span><span class="tlg-tbp">' + prog + '</span><span class="tlg-tbs">' + streak + '</span><div class="tlg-tb2">' + more + '</div>' +
       k.x('data-tlg="close"', '', 'Close the game') + '</div>';
   }
@@ -313,6 +313,7 @@
     gateItem(R); S.screen = 'play'; drawPlay(); world('item', R.item);
     try { requestAnimationFrame(function () { requestAnimationFrame(function () { if (S && S.round === R && !R.typed) R.t0 = now(); }); }); } catch (e) {}   /* his clock starts when the fact is really on screen (playtest #1252) */
   }
+  var SAY_SVG = '<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3.5 8.5h3.2L11 4.8v12.4L6.7 13.5H3.5z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14.2 8.2a4 4 0 0 1 0 5.6M16.9 5.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';   /* review 15 #21 (G-E1X): Read it to me is a drawn speaker in the kit's line style, not an emoji (the kit sizes a tool's svg) */
   function show(it) { var g = GAMES[S.id]; return g.show ? g.show(it) : { text: it.d.join(' ' + it.op + ' '), say: '' }; }
   function drawPlay(extra, fix) {
     var R = S.round, g = GAMES[S.id], it = R.item, sh = show(it), k = K();
