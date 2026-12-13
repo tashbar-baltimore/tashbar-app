@@ -579,6 +579,11 @@
           for (q2 = 0; q2 < Z.rainN; q2++) { var o2 = Z.rainO[q2]; o2[1] -= fall * (0.7 + o2[3] * 0.6); o2[0] -= fall * 0.42; if (o2[1] < -14) { o2[1] += 28; o2[0] += 28 * 0.35 * (Math.random() * 0.4 + 0.8); } if (o2[0] < -24) o2[0] += 48;
             var x2 = cp2.x + o2[0], y2 = cp2.y + o2[1], z2 = cp2.z + o2[2]; ra[q2 * 6] = x2; ra[q2 * 6 + 1] = y2; ra[q2 * 6 + 2] = z2; ra[q2 * 6 + 3] = x2 + 0.18 * o2[3]; ra[q2 * 6 + 4] = y2 + 0.5 * o2[3]; ra[q2 * 6 + 5] = z2; }
           rp2.needsUpdate = true; }
+        if (Z.rings && Z.rings[0].visible && Z.boat) { var wy = Z.boatY + 0.03;   /* review 16 #3: each ring grows and fades in 0.9 s, then drops again at a new spot in the boat's chamber */
+          Z.rings.forEach(function (r) { var u = r.userData; u.t += dt / 0.9; if (u.t >= 1 || u.x == null) { u.t = u.t % 1; u.x = (Math.random() - 0.5) * (WIDE - 0.8); u.z = Z.boatZ + (Math.random() - 0.5) * (LOCK - 1.2); }
+            r.position.set(u.x, wy, u.z); var sc = 1 + u.t * 5; r.scale.set(sc, 1, sc); r.material.opacity = 0.55 * (1 - u.t); }); }
+        if (Z.stormOn && !Z.reduce && Z.hemi) { Z.flashT = (Z.flashT == null ? 6 : Z.flashT) - dt; var fl = Z.flashT < 0 ? Math.max(0, 1 + Z.flashT / 0.35) : 0; if (Z.flashT < -0.35) Z.flashT = 7 + Math.random() * 6;   /* a soft far-off flash of lightning every 7-13 s: the fill light lifts and falls in 0.35 s (no strobe) */
+          Z.hemi.forEach(function (h) { h.l.intensity = h.i * (0.85 + 0.9 * fl * fl); }); }
         if (Z.beam && Z.beam.visible && !Z.reduce) Z.beam.rotation.y = t * 0.9;
         if (Z.cranes && !Z.reduce) Z.cranes.forEach(function (c, q) { c.rotation.z = Math.sin(t * 1.3 + q) * 0.08; });   /* the crate sways on its rope */
         var up = S.camera.aspect < 1;   /* a phone held upright: stand further back and look higher, so the boat shows above the keys */
@@ -620,7 +625,11 @@
       if (S7.renderer) { if (Z.exp0 == null) Z.exp0 = S7.renderer.toneMappingExposure; S7.renderer.toneMappingExposure = on ? Z.exp0 * 0.9 : Z.exp0; }   /* the whole scene goes storm-dark */
       if (on) { if (!Z.skyStorm) { var c = document.createElement('canvas'); c.width = 8; c.height = 256; var x = c.getContext('2d'), gr = x.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#1f262f'); gr.addColorStop(0.45, '#3c4651'); gr.addColorStop(0.55, '#5d6874'); gr.addColorStop(1, '#4a545e'); x.fillStyle = gr; x.fillRect(0, 0, 8, 256); Z.skyStorm = new T.CanvasTexture(c); Z.skyStorm.colorSpace = T.SRGBColorSpace; }
         if (S7.skyDome) { S7.skyDome.material.map = Z.skyStorm; S7.skyDome.material.needsUpdate = true; }
-        if (S7.scene.fog) S7.scene.fog.color.setHex(0x56616b); Z.water.forEach(function (w) { w.material.color.set(0x5f818c); }); }
+        if (S7.scene.fog) S7.scene.fog.color.setHex(0x56616b); }
+      Z.water.forEach(function (w) { var m = w.material, u = m.userData; if (u.c0 == null) { u.c0 = m.color.getHex(); u.m0 = m.metalness; u.r0 = m.roughness; }   /* review 16 #3: storm water is a lit, rough grey-green surface, not a black well (the low painted room left the mirror water nothing to show); the day water comes back after the storm */
+        m.color.setHex(on ? 0x86a8ad : u.c0); m.metalness = on ? 0.04 : u.m0; m.roughness = on ? 0.42 : u.r0; });
+      if (on && !Z.rings && !Z.reduce) { var rg = new T.RingGeometry(0.05, 0.11, 20); rg.rotateX(-Math.PI / 2); Z.rings = []; for (var ri = 0; ri < 26; ri++) { var rm = new T.Mesh(rg, new T.MeshBasicMaterial({ color: 0xe6eef2, transparent: true, opacity: 0, depthWrite: false })); rm.renderOrder = 3; rm.userData.t = Math.random(); S7.scene.add(rm); Z.rings.push(rm); } }   /* rain rings open and fade on the water round the boat */
+      if (Z.rings) Z.rings.forEach(function (r) { r.visible = !!on; });
       lamp(); }
     function cold(on) {   /* (the sky dome takes a cool tint in the cold: a pale winter sunset) */
       if (Z && Z.S && Z.S.skyDome && Z.S.skyDome.material && Z.S.skyDome.material.color) { Z.S.skyDome.material.color.setHex(on ? 0xc6d3e4 : 0xffffff); Z.dk = null; }   /* review 12: the Ice Channel (chapter 3) has its own cold set: snow on the meadows, ice-textured floes, a cool day sky; chapters 1-2 get the warm set back */
@@ -690,15 +699,17 @@
         Z = { el: el, api: api, reduce: !!api.reduce, need: 20 };
         if (api.flat || !window.TLStage) return useSketch(el, api);
         var my = Z; on = 'stage';
+        var root = el.parentNode; Z.root = root;   /* review 16 #1: the question and keys wait for the harbour to come into view, so a quick tap on Play never shows a card over an empty sky */
+        if (root && root.classList && !Z.reduce) { root.classList.add('tlg-hbwait'); if (!document.getElementById('tlg-hbwait-css')) { var st = document.createElement('style'); st.id = 'tlg-hbwait-css'; st.textContent = '#tlg .tlg-ui:has(.tlg-play)>:not(.tlg-top){transition:opacity .45s ease}#tlg.tlg-hbwait .tlg-ui:has(.tlg-play)>:not(.tlg-top){opacity:0;pointer-events:none}'; document.head.appendChild(st); } }
         window.TLStage.make(el, { mood: 'gold', shine: true, reduce: my.reduce, flat: false, hold: true })   /* hold: the kit leaves the canvas hidden; shown() below reveals it once the library models are in */.then(function (S) {
           if (Z !== my) { S.destroy(); return; }
-          if (S.flat) { S.destroy(); return useSketch(el, api); }
+          if (S.flat) { S.destroy(); if (my.root && my.root.classList) my.root.classList.remove('tlg-hbwait'); return useSketch(el, api); }
           my.S = S; Z.loads = []; var m0 = S.model; S.model = function (id) { var pm = m0(id); Z.loads.push(pm.catch(function () { return null; })); return pm; };   /* review 13: the boy never sees the drawn stand-ins swap to the library models */
           if (S.canvas && !Z.reduce) { S.canvas.style.opacity = '0'; S.canvas.style.transition = 'opacity .6s ease'; }
           build(S); S.start();
-          var shown = function () { if (Z !== my || Z.shown) return; Z.shown = true; if (S.show) S.show(); else if (S.canvas) S.canvas.style.opacity = '1'; };
+          var shown = function () { if (Z !== my || Z.shown) return; Z.shown = true; if (my.root && my.root.classList) my.root.classList.remove('tlg-hbwait'); if (S.show) S.show(); else if (S.canvas) S.canvas.style.opacity = '1'; };
           Promise.all(Z.loads).then(function () { if (Z === my && Z.iceOn) cold(true); setTimeout(shown, 250); });   /* the late models get the cold set too */ setTimeout(shown, 6000);   /* a slow line still shows the world after 6 s */
-        }, function () { if (Z === my) useSketch(el, api); });
+        }, function () { if (Z === my) { if (my.root && my.root.classList) my.root.classList.remove('tlg-hbwait'); useSketch(el, api); } });
       },
       scene: function (o) { if (on === 'sketch') return sketch.scene(o); },
       roundStart: function (o) { if (on === 'sketch') return sketch.roundStart(o); if (Z) { Z.fin = null; Z.iceOn = (o.ch || (o.level && o.level.ch)) === 'c3'; Z.craneOn = (o.ch || (o.level && o.level.ch)) === 'c2'; Z.water.forEach(function (w) { w.material.color.set(Z.iceOn ? 0x5f8496 : 0x8fc4cf); });   /* the Ice Channel's water is colder: grey-teal */
@@ -717,7 +728,7 @@
         if (on === 'sketch') return sketch.answer(r, api); next(r); return r && r.ok && !(Z && Z.reduce) ? 650 : undefined; },   /* ask the core (#1391) to hold the next item while the lock fills and the boat glides */
       finale: function (o) { if (on === 'sketch' || !Z) return 0; var L = lvOf(o && o.lv); Z.fin = { t: -1, ch: (L && L.ch) || (o && o.lv) || 'c1' }; return Z.reduce ? 600 : 1800; },   /* review 13: each chapter ends its own way: the shul lights up for Shabbos (chapter 1), the crane swings the wine and flour ashore (chapter 2), the ice breaks up behind the fish (chapter 3) */
       roundEnd: function (s) { if (on === 'sketch') return sketch.roundEnd(s); if (Z && s && s.bossWon) { Z.lampWon = true; lamp(); } },
-      destroy: function () { if (on === 'sketch') sketch.destroy(); if (Z && Z.S) Z.S.destroy(); Z = null; on = null; }
+      destroy: function () { if (Z && Z.root && Z.root.classList) Z.root.classList.remove('tlg-hbwait'); if (on === 'sketch') sketch.destroy(); if (Z && Z.S) Z.S.destroy(); Z = null; on = null; }
     };
   }
   var STALLS = ['fruit', 'fish', 'flour', 'wine'];   /* the shul's Shabbos order, one stall at each market stop */

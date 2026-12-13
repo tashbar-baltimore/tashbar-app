@@ -264,3 +264,4 @@ REVIEW 12 ART DIRECTOR: look 2. (1) chapters 2-3 no own world: c3 cold set (game
   12 C miss: right answer big green, his answer small red struck; split '8 pennies'; 13 C gauge: zoom tube empty/copy, gate3 starts full with no mark; 14 C place-value labels tiny, 'ten thousands' wraps, phone '10000' no comma, $ dropped in row;
   15 C card 746 in storm vs 640, empty band under content, pills 3 rows on phone, storm pill says 'Pay for the fruit'; 16 C number line -30..30 crowded (check: which game?); 17 C pad covers town, hbcr/hbice frames identical start to late (idle motion).
   Plan: verify each against the frames first (some may be picture-runner artefacts), then G 1, 2, 4, 5, 3, 6, 7, 8, 9, 10; C items in small core PRs.
+- 19:25 UTC review 16 #1 (question waits for the harbour, max 6 s; class tlg-hbwait) and #3 (storm water lit rough surface, rain rings, soft lightning; day water restored after the storm) on the tree; checks + pictures rv23 running.
