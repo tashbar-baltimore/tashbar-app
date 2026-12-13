@@ -776,6 +776,14 @@ async function page(pg) {
             if (Math.min(...room) < 8) bad('lines: each step key has room around its words, 8 px or more each side (got ' + room.join(',') + ' px at ' + innerWidth + ' px)'); }
           else bad('key test: the gauge panel did not open'); }
         TLGAME.close(); await sleep(100);
+        /* on a phone the number pad leaves room for the world (review 15 #19, G-E1X: the panel took most of the screen): keys 48 to 58 px tall, the pad at most 45% of the screen */
+        TLGAME.register({ id: 'padhtest', name: 'Pad height test', answer: () => '2', show: () => ({ text: '1 + 1', say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+        TLGAME.open('padhtest', { from: 'test' });
+        if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]');
+          if (await waitFor(() => Q('#tlg .tlg-pad [data-tlg="k"][data-k="1"]'))) { await sleep(100); const kh = Q('#tlg .tlg-pad [data-tlg="k"][data-k="1"]').getBoundingClientRect().height, ph = Q('#tlg .tlg-pad').getBoundingClientRect().height;
+            if (innerWidth < 600 && (kh < 48 || kh > 58 || ph > innerHeight * 0.45)) bad('a phone\'s number pad leaves room for the world: keys 48-58 px, the pad at most 45% of the screen (keys ' + Math.round(kh) + ' px, pad ' + Math.round(ph) + ' of ' + innerHeight + ' px)'); }
+          else bad('pad height test: the number pad did not open'); }
+        TLGAME.close(); await sleep(100);
         /* 3c. THE SKY BRIDGES GROWS (G-E1G): the trail map and Reb Ezra's chapter moment on the map; the River Gorge (3 in a row lifts the
            stones high and dry) and the High Falls (a gust at stone 6: 5 in a row ties the anchor ropes) react to his answers and report on the
            end card; "Next time" ends a visit */
