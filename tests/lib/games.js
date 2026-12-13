@@ -745,6 +745,13 @@ async function page(pg) {
           }
           TLGAME.close(); await sleep(100);
         }
+        /* Read it to me is a drawn speaker, not an emoji (review 15 #21, G-E1X): the same on every screen and system */
+        TLGAME.register({ id: 'saytest', name: 'Say test', answer: () => '2', show: () => ({ text: '1 + 1', say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+        TLGAME.open('saytest', { from: 'test' });
+        { const sy = () => Q('#tlg [data-tlg="say"]'), drawn = () => !!(sy() && sy().querySelector('svg') && !/\p{Extended_Pictographic}/u.test(sy().textContent));
+          if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { if (!drawn()) bad('the map\'s Read it to me is a drawn speaker, not an emoji (' + (sy() ? JSON.stringify(sy().textContent) : 'no button') + ')'); tap('[data-tlg="play"]');
+            if (await waitFor(() => Q('#tlg .tlg-q'))) { if (!drawn()) bad('the play screen\'s Read it to me is a drawn speaker, not an emoji (' + (sy() ? JSON.stringify(sy().textContent) : 'no button') + ')'); } } }
+        TLGAME.close(); await sleep(100);
         /* the place-value strip fits its panel (review 15, G-E1X): on a phone the eight places and the point stay inside the panel, never past its edges */
         TLGAME.register({ id: 'striptest', name: 'Strip test', answer: () => '5640', inputFor: () => 'slide', slide: () => ({ digits: '564', at: 0 }), show: () => ({ html: 'Set it {in}', say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
         TLGAME.open('striptest', { from: 'test' });
