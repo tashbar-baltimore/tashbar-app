@@ -19,7 +19,7 @@ People review, comment and change statuses there. Read it first (with the Claude
 
 ## Rules that matter most here
 - **The bar above all (HoS 2026-12-13):** "the lessons have to be incredible, have to be exciting, have to be full of pictures and very clear commands ... they should be learning the skill, not to learn how to read the instructions ... walk away with something real." So: a real job to finish on screen (Woodshop 2: every board measured right goes into Yosef's shelf), commands of two or three words, pictures on answer buttons, a home task he can really do. Model: the Extras Review Room, lesson Measure Twice (https://claude.ai/artifact/YJAqtTeGN8ykvh118UrNxw; source `docs/extras/review-room/index.html`).
-- **Pictures (HoS 2026-12-13):** use the art library and free stock photos (Wikimedia Commons is reachable; CC0, public domain, CC BY or CC BY-SA, recorded in the catalog) instead of ordering from the image account.
+- **Pictures, in this order (HoS 2026-12-13):** (1) the art library (`art/CATALOG.md`); (2) free stock photos (Wikimedia Commons is reachable; CC0, public domain, CC BY or CC BY-SA, recorded in the catalog); (3) only when neither has it, order from the HoS's ChatGPT image account the usual way (CLAUDE.md, "Shared art library" (d); one numbered list per course in `docs/art-orders/EXTRAS-<COURSE>.md`).
 - Every lesson meets the nine points of the standard, scored 4 or 5 by a reviewer who did not build it.
 - Trades: teach the safety rule and practise it. Home work only with a grown-up, and never on Shabbos or Yom Tov.
 - Food: kosher only; check every recipe.

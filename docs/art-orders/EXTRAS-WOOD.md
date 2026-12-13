@@ -1,6 +1,6 @@
 # Picture orders: Extras, Woodshop Basics (2.0 extras pilot)
 
-**Changed 2026-12-13 (HoS): these are filled from free stock photos and the art library, not ordered from the image account.** This list stays as the description of what each picture must show.
+**Changed 2026-12-13 (HoS): fill these from the art library first, then free stock photos; order from the ChatGPT image account only what neither has.** This list stays as the description of what each picture must show.
 
 Course plan: `docs/extras/WOOD.md`. The board: https://claude.ai/artifact/6ceRvfGZBcnc82XEN8sQgd
 Already in the library and reused: tape-measure-hook, try-square-on-wood, pencil-between-wood-boards, wood-screws-pile, hammer-and-nails, sandpaper-sheet, shop-tools-and-safety-glasses, carpenter-tool-chest, blue-cordless-drill-drawing, core-math-geo0501-today.
