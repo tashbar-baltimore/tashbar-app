@@ -325,11 +325,12 @@
     var fmat = new T.MeshBasicMaterial({ map: texOf(T, 'sunflower', 1, 1), transparent: true, alphaTest: 0.05, side: T.DoubleSide });
     var gmat = own(S, 'leaf', 1, 1); gmat.emissive = new T.Color('#2c5a1c'); gmat.emissiveIntensity = 0.6;   /* a living green, not a dark stick in shade */
     var budGeo = new T.LatheGeometry([[0, 0], [0.07, 0.03], [0.1, 0.1], [0.08, 0.18], [0.03, 0.25], [0, 0.28]].map(function (q) { return new T.Vector2(q[0], q[1]); }), 14);   /* a teardrop bud, closed sepals */
+    /* three draw calls for all 20 (stems, buds, heads), not 60 */
+    var stI = new T.InstancedMesh(new T.CylinderGeometry(0.03, 0.045, 0.95, 8), gmat, 20), buI = new T.InstancedMesh(budGeo, gmat, 20), flI = new T.InstancedMesh(new T.CircleGeometry(0.46, 28), fmat, 20), m4 = new T.Matrix4();
     for (i = 0; i < 20; i++) { var th = a0 + al * (i + 0.5) / 20, lx = 10.3 * Math.sin(th), lz = 10.3 * Math.cos(th);
-      var stem = new T.Mesh(new T.CylinderGeometry(0.03, 0.045, 0.95, 8), gmat); stem.position.set(lx, 0.98, lz); sc.add(stem);
-      var bud = new T.Mesh(budGeo, gmat); bud.position.set(lx, 1.44, lz); sc.add(bud);
-      var fl = new T.Mesh(new T.CircleGeometry(0.46, 28), fmat); fl.position.set(lx, 1.52, lz); fl.scale.set(0.001, 0.001, 1); sc.add(fl);
-      k.buds.push({ bud: bud, fl: fl, open: 0, want: 0 }); }
+      m4.makeTranslation(lx, 0.98, lz); stI.setMatrixAt(i, m4); m4.makeTranslation(lx, 1.44, lz); buI.setMatrixAt(i, m4); m4.makeScale(0, 0, 0); flI.setMatrixAt(i, m4);
+      k.buds.push({ p: new T.Vector3(lx, 1.52, lz), b: new T.Vector3(lx, 1.44, lz), open: 0, want: 0 }); }
+    [stI, buI, flI].forEach(function (q) { q.frustumCulled = false; q.instanceMatrix.needsUpdate = true; sc.add(q); }); k.buI = buI; k.flI = flI; k.fo = new T.Object3D();
     /* the gnomon: one bronze upright on a round stone plinth, a brass ball on top; nothing crosses it */
     var pl = new T.Mesh(new T.CylinderGeometry(0.42, 0.5, 0.12, 40), [S.mat('stone', 2, 1), S.mat('stone', 1, 1), S.mat('stone', 1, 1)]); pl.position.y = 0.3; sc.add(pl);   /* a low plinth, so the stick's short shadow is never hidden under it */
     var post = new T.Mesh(new T.CylinderGeometry(0.07, 0.1, OBJ.post.h - 0.36, 20), S.mat('brass', 1, 4, { rough: 0.42, metal: 0.25, tint: '#d8b77a' })); post.position.y = 0.36 + (OBJ.post.h - 0.36) / 2; sc.add(post);
@@ -360,8 +361,11 @@
     k.gate = makeGate(S); k.gate.position.set(OBJ.gate.x, 0, OBJ.gate.z); k.gate.visible = false; sc.add(k.gate);
     kitModels(S, k);
     /* the garden around the court: herb beds along the path and apple trees on the meadow */
-    [[-4, 14], [4, 14], [-4, 19], [4, 19]].forEach(function (p, j) { var hb = new T.Mesh(new T.BoxGeometry(3.2, 0.3, 1.6), [S.mat('stone', 2, 1), S.mat('stone', 2, 1), own(S, 'soil', 2, 1), own(S, 'soil', 2, 1), S.mat('stone', 2, 1), S.mat('stone', 2, 1)]); hb.position.set(p[0], 0.15, p[1]); sc.add(hb);
-      for (var q = 0; q < 5; q++) { var hs = new T.Mesh(blobGeo(T, 0.3 + ((q + j) % 3) * 0.05, q + j), own(S, 'leaf', 0.6, 0.6)); hs.scale.y = 0.75; hs.position.set(p[0] - 1.2 + q * 0.6, 0.48, p[1] + ((q % 2) - 0.5) * 0.5); sc.add(hs); } });
+    (function () { var HP = [[-4, 14], [4, 14], [-4, 19], [4, 19]], hb = new T.InstancedMesh(new T.BoxGeometry(3.2, 0.3, 1.6), [S.mat('stone', 2, 1), S.mat('stone', 2, 1), own(S, 'soil', 2, 1), own(S, 'soil', 2, 1), S.mat('stone', 2, 1), S.mat('stone', 2, 1)], 4),
+        hs = new T.InstancedMesh(blobGeo(T, 1, 3), own(S, 'leaf', 0.6, 0.6), 20), o = new T.Object3D();   /* two instanced meshes for the 4 herb beds and their 20 herbs */
+      HP.forEach(function (p, j) { o.position.set(p[0], 0.15, p[1]); o.scale.set(1, 1, 1); o.updateMatrix(); hb.setMatrixAt(j, o.matrix);
+        for (var q = 0; q < 5; q++) { var r = 0.3 + ((q + j) % 3) * 0.05; o.position.set(p[0] - 1.2 + q * 0.6, 0.48, p[1] + ((q % 2) - 0.5) * 0.5); o.rotation.y = (q + j) * 1.3; o.scale.set(r, r * 0.75, r); o.updateMatrix(); hs.setMatrixAt(j * 5 + q, o.matrix); o.rotation.y = 0; } });
+      [hb, hs].forEach(function (m) { m.instanceMatrix.needsUpdate = true; sc.add(m); }); })();
     /* review 5 (the hero's rich planting): a ring of planted beds on the meadow round the court, three rows of young plants each; the path side stays open. Two draw calls */
     (function () { var A = [], i0; for (i0 = 0; i0 < 12; i0++) { var an = i0 / 12 * 6.2832 + 0.26; if (Math.sin(an) > 0.55) continue; A.push(an); }
       var NB = A.length, RB = 12.6, bm = [S.mat('stone', 2, 1), S.mat('stone', 2, 1), own(S, 'soil', 2, 1), own(S, 'soil', 2, 1), S.mat('stone', 2, 1), S.mat('stone', 2, 1)],
@@ -644,8 +648,10 @@
     var SL = G.stage && G.stage.sun; if (SL) { if (G.sunI0 == null) G.sunI0 = SL.intensity; SL.intensity = G.sunI0 * (1 - 0.65 * k.cover.material.opacity); }   /* under the thick cloud the court goes dim */
     k.halo.scale.setScalar(1.9 + Math.sin(time * 1.7) * 0.08);
     if (!G.api.reduce) { k.crown.rotation.z = Math.sin(time * 0.9) * 0.02; k.sky.forEach(function (s, i) { s.position.x += dt * (0.6 + i * 0.15); if (s.position.x > 260) s.position.x = -260; }); }
-    k.buds.forEach(function (b) { b.open += ((b.want ? 1 : 0) - b.open) * Math.min(1, dt * 3); var s = 0.001 + b.open; b.fl.scale.set(s, s, 1); b.fl.visible = b.open > 0.01; b.bud.visible = b.open < 0.6;
-      if (b.fl.visible) b.fl.lookAt(k.sun.position); });
+    k.buds.forEach(function (b, j) { b.open += ((b.want ? 1 : 0) - b.open) * Math.min(1, dt * 3); var s = b.open > 0.01 ? 0.001 + b.open : 0, o = k.fo;
+      o.position.copy(b.p); o.scale.set(s, s, 1); if (s) o.lookAt(k.sun.position); o.updateMatrix(); k.flI.setMatrixAt(j, o.matrix);
+      o.position.copy(b.b); o.rotation.set(0, 0, 0); var u = b.open < 0.6 ? 1 : 0; o.scale.set(u, u, u); o.updateMatrix(); k.buI.setMatrixAt(j, o.matrix); });
+    k.flI.instanceMatrix.needsUpdate = true; k.buI.instanceMatrix.needsUpdate = true;
     var pz = G.pulse && SUN[G.pulse.n] != null ? Math.max(0, 1 - (t - G.pulse.t) / 1400) : 0; Object.keys(k.balls).forEach(function (n) { var m = k.balls[n].material; m.emissive.set('#ffb640'); m.emissiveIntensity = G.pulse && n === G.pulse.n ? 0.25 + 1.6 * pz : 0; });   /* the proven station's ball flares, then keeps a warm glow */
     if (!G.live && G.liveAt && t >= G.liveAt && (G.tg.length || G.binsOn || (G.item && G.item.k === 'sq'))) goLive();   /* SEQUENCE: the order tiles open with the line too */
     var minPx = (G.el.clientWidth < 700 ? 52 : 64);
