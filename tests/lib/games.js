@@ -785,6 +785,15 @@ async function page(pg) {
               else bad('wide font: the question did not open'); }
             TLGAME.close(); await sleep(100); }
           ff.remove(); }
+        /* the finale fade is quick (review 18 #10, G-E1X): when the goal is reached the card and the controls step aside in 150 ms or less, so no frame shows a see-through card and a muddy Check over the world's moment */
+        TLGAME.register({ id: 'fintest', name: 'Fin test', answer: () => '10', show: () => ({ text: '5 + 5', say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+        TLGAME.open('fintest', { from: 'test' });
+        if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]');
+          if (await waitFor(() => Q('#tlg .tlg-q') && Q('#tlg .tlg-ui'))) { const u = Q('#tlg .tlg-ui'); u.classList.add('tlg-fin'); const ms = e => { const d = getComputedStyle(e).transitionDuration.split(',')[0]; return /ms$/.test(d) ? parseFloat(d) : parseFloat(d) * 1000; };
+            [['#tlg-card', 'the card fades'], ['#tlg .tlg-pad', 'the controls fade']].forEach(([sel, nm]) => { const e = Q(sel); if (e && ms(e) > 150) bad('finale: ' + nm + ' in ' + ms(e) + ' ms (150 ms or less, so no frame shows it half see-through)'); });
+            await sleep(200); const c = Q('#tlg-card'); if (c && parseFloat(getComputedStyle(c).opacity) > 0.02) bad('finale: the card is still showing 200 ms after the goal (opacity ' + getComputedStyle(c).opacity + ')'); u.classList.remove('tlg-fin'); }
+          else bad('finale test: the question did not open'); }
+        TLGAME.close(); await sleep(100);
         /* the step keys breathe (review 15 #18, G-E1X): on a phone the four step keys of a gauge sit in one row inside the panel, each with room around its words */
         TLGAME.register({ id: 'lkeytest', name: 'Key test', answer: () => '0.37', inputFor: () => 'fill', fill: () => ({ min: 0, max: 1, step: 0.01, marks: [{ at: 0, label: '0' }, { at: 1, label: '1' }] }), show: () => ({ html: 'Set it {in}', say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
         TLGAME.open('lkeytest', { from: 'test' });
