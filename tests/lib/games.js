@@ -349,6 +349,15 @@ async function page(pg) {
                 if (!dot || !zero || Math.abs(dot.r.top - zero.r.top) > 4) bad('pad ' + JSON.stringify(pdx) + ': the point key sits on the 0 row');
                 if (!ok || ok.r.width < (pdx.neg ? 0.6 : 0.85) * (pr.width - 30)) bad('pad ' + JSON.stringify(pdx) + ': Check fills its own row (' + (ok ? Math.round(ok.r.width) : 0) + ' of ' + Math.round(pr.width) + ' px)'); }
               TLGAME.close(); await sleep(100); }
+            /* the miss line (review 14, G-E1X): a long why wraps inside the card, the card does not widen, and "You typed" has room under the blank */
+            TLGAME.register({ id: 'whytest', name: 'Why test', answer: (lv, d) => d[0] + d[1], show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), why: it => 'Start at ' + it.d[0] + ' and count on ' + it.d[1] + ' more, one at a time, on the number line. So the answer is ' + it.a + ', not what you typed.', howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+            TLGAME.open('whytest', { from: 'test' });
+            if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && Q('#tlg-card'));
+              const w0 = Q('#tlg-card').getBoundingClientRect().width; typeAns('999'); await waitFor(() => Q('#tlg .tlg-why') && Q('#tlg .tlg-typed')); await sleep(400);
+              const cw = Q('#tlg-card').getBoundingClientRect(), wy = Q('#tlg .tlg-why').getBoundingClientRect(), ty = Q('#tlg .tlg-typed').getBoundingClientRect(), bi = Q('#tlg-in').getBoundingClientRect();
+              if (cw.width > w0 + 4 || wy.right > cw.right + 1 || wy.left < cw.left - 1) bad('miss line: a long why wraps inside the card and never widens it (card ' + Math.round(w0) + ' -> ' + Math.round(cw.width) + ' px)');
+              if (ty.top < bi.bottom + 6) bad('miss line: "You typed" has room under the blank (' + Math.round(ty.top - bi.bottom) + ' px)'); }
+            TLGAME.close(); await sleep(100);
             /* the blank keeps its words (review 14, G-E1X): in a long question that wraps, the blank never starts or ends a line alone; the word before and the word after stay on its line */
             TLGAME.register({ id: 'gluetest', name: 'Glue test', answer: (lv, d) => d[0] + d[1], show: it => ({ html: 'Twelve dollars plus fifty nine cents is twelve dollars and {in} hundredths of a dollar', say: '', long: true }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
             TLGAME.open('gluetest', { from: 'test' });
