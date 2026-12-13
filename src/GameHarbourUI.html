@@ -482,6 +482,7 @@
       /* review 11 (player item 5): the stalls' goods, the crates and the cranes are library models; the drawn shapes stay only if a model cannot load */
       Promise.all(['game-crate-2', 'game-fruit-crate', 'game-fish-ice', 'game-flour-sacks', 'game-wine-crate', 'game-crane-2'].map(function (id) { return S.model(id).catch(function () { return null; }); })).then(function (ms) { if (!Z) return;
         Z.mdl = { crate: ms[0], fruit: ms[1], fish: ms[2], flour: ms[3], wine: ms[4], crane: ms[5] };
+        if (Z.mdl.flour) { var bur = new T.Color(0xd9c08f); Z.mdl.flour.traverse(function (e) { if (e.isMesh && e.material && !Array.isArray(e.material)) { e.material = e.material.clone(); e.material.color.multiply(bur); } }); }   /* review 15: sacks in sacking (white ones read as milk churns) */
         if (Z.mdl.crate) Z.mdl.crate.traverse(function (e) { if (e.isMesh && e.material && e.material.map) { e.material = e.material.clone(); e.material.color.multiply(new T.Color(0xb4c4c4)); } });   /* review 13: warm pine, not brick-red, under the gold sun */
         var shad = function (o) { o.traverse(function (e) { if (e.isMesh) { e.castShadow = true; e.receiveShadow = true; } }); return o; };
         if (Z.mdl.fruit) (Z.stalls || []).forEach(function (st) { if (st === Z.mkt || (Z.mktMore || []).indexOf(st) >= 0) return; st.children.forEach(function (c) { if (c.geometry && c.geometry.type === 'SphereGeometry') c.visible = false; }); var fc = shad(Z.mdl.fruit.clone()); fc.position.set(0, 0.89, 0); fc.scale.setScalar(1.6); st.add(fc); });
@@ -614,7 +615,8 @@
         if (S7.skyDome) { S7.skyDome.material.map = Z.skyStorm; S7.skyDome.material.needsUpdate = true; }
         if (S7.scene.fog) S7.scene.fog.color.setHex(0x56616b); Z.water.forEach(function (w) { w.material.color.set(0x5f818c); }); }
       lamp(); }
-    function cold(on) {   /* review 12: the Ice Channel (chapter 3) has its own cold set: snow on the meadows, ice-textured floes, a cool day sky; chapters 1-2 get the warm set back */
+    function cold(on) {   /* (the sky dome takes a cool tint in the cold: a pale winter sunset) */
+      if (Z && Z.S && Z.S.skyDome && Z.S.skyDome.material && Z.S.skyDome.material.color) Z.S.skyDome.material.color.setHex(on ? 0xc6d3e4 : 0xffffff);   /* review 12: the Ice Channel (chapter 3) has its own cold set: snow on the meadows, ice-textured floes, a cool day sky; chapters 1-2 get the warm set back */
       var S6 = Z && Z.S, T = S6 && S6.THREE; if (!T || !S6.scene) return; var L6 = new T.TextureLoader();
       var get = function (k, url, f) { if (Z[k]) return f(Z[k]); L6.load(url, function (tx) { tx.colorSpace = T.SRGBColorSpace; tx.wrapS = tx.wrapT = T.RepeatWrapping; Z[k] = tx; f(tx); }); };
       if (!Z.texS) { var srcOf = function (id) { return S6.mat(id, 1, 1).map.source; }; Z.texS = { meadow: srcOf('meadow'), stone: srcOf('stone'), roof: srcOf('roof'), granite: S6.mat('granite', 1, 1).map, snow: S6.mat('snow', 1, 1).map }; }   /* a kit texture is known by its shared source, loaded or not */
@@ -624,7 +626,7 @@
         var s0 = m.userData.map0.source; m.userData.roof = s0 === Z.texS.roof || /game-tex-rooftile/.test(m.name || ''); if (s0 === Z.texS.stone || m.userData.roof) Z.frostMs.push(m);   /* library models name each material after its painting */
         else if ((m.userData.map0 && m.userData.map0.source === Z.texS.meadow) || /game-tex-meadow/.test(src)) Z.meadowMs.push({ m: m, map: m.userData.map0, c: m.userData.c0 }); });
       Z.frostMs.forEach(function (m) { var m0 = m.userData.map0, t;   /* grey setts on the quays and snow on the roofs (a cool tint over the gold stone still read warm) */
-        if (on && m.map === m0) { t = (m.userData.roof ? Z.texS.snow : Z.texS.granite).clone(); t.repeat.copy(m0.repeat); t.needsUpdate = true; m.map = t; m.color.setHex(m.userData.roof ? 0xf2f6fb : 0xd6dce4); m.needsUpdate = true; }
+        if (on && m.map === m0) { t = Z.texS.snow.clone(); t.repeat.copy(m0.repeat); t.needsUpdate = true; m.map = t; m.color.setHex(m.userData.roof ? 0xf2f6fb : 0xe8edf2);   /* review 15: snow on the quays too (grey setts read as dirty snow) */ m.needsUpdate = true; }
         else if (!on && m.map !== m0) { m.map = m0; m.color.setHex(m.userData.c0); m.needsUpdate = true; } });
       if (on) get('snowTx', '/pics/game-tex-snow.webp', function (tx) { if (!Z.iceOn) return; Z.meadowMs.forEach(function (o) { var t2 = tx.clone(); t2.repeat.copy(o.map.repeat); t2.needsUpdate = true; o.m.map = t2; o.m.color.setHex(0xffffff); o.m.needsUpdate = true; }); });
       else Z.meadowMs.forEach(function (o) { if (o.m.map !== o.map) { o.m.map = o.map; o.m.color.setHex(o.c); o.m.needsUpdate = true; } });
@@ -692,7 +694,7 @@
         }, function () { if (Z === my) useSketch(el, api); });
       },
       scene: function (o) { if (on === 'sketch') return sketch.scene(o); },
-      roundStart: function (o) { if (on === 'sketch') return sketch.roundStart(o); if (Z) { Z.fin = null; Z.iceOn = (o.ch || (o.level && o.level.ch)) === 'c3'; Z.craneOn = (o.ch || (o.level && o.level.ch)) === 'c2'; Z.water.forEach(function (w) { w.material.color.set(Z.iceOn ? 0x86aab0 : 0x8fc4cf); });   /* the Ice Channel's water is colder: grey-teal */
+      roundStart: function (o) { if (on === 'sketch') return sketch.roundStart(o); if (Z) { Z.fin = null; Z.iceOn = (o.ch || (o.level && o.level.ch)) === 'c3'; Z.craneOn = (o.ch || (o.level && o.level.ch)) === 'c2'; Z.water.forEach(function (w) { w.material.color.set(Z.iceOn ? 0x5f8496 : 0x8fc4cf); });   /* the Ice Channel's water is colder: grey-teal */
           if (Z.pineG) Z.pineG.visible = !Z.iceOn; if (Z.pineSnowG) Z.pineSnowG.visible = !!Z.iceOn; if (Z.garden) { Z.garden.gr.visible = Z.garden.fl.visible = !Z.iceOn; Z.garden.bed.material.color.set(Z.iceOn ? 0xe9eef2 : 0x6b4a2e); }   /* review 14: the gardens lie under snow in the Ice Channel */
           var S5 = Z.S; if (S5 && S5.scene && S5.scene.fog) { if (Z.fogC0 == null) Z.fogC0 = S5.scene.fog.color.getHex(); S5.scene.fog.color.setHex(Z.iceOn ? 0xd6e2ea : Z.fogC0); }   /* cold haze */
           Z.coldK = Z.iceOn ? 1 : 0;
