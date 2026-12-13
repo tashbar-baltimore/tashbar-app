@@ -315,7 +315,7 @@
   function show(it) { var g = GAMES[S.id]; return g.show ? g.show(it) : { text: it.d.join(' ' + it.op + ' '), say: '' }; }
   function drawPlay(extra, fix) {
     var R = S.round, g = GAMES[S.id], it = R.item, sh = show(it), k = K();
-    var title = R.mode === 'place' ? 'Finding your ' + w('level') : R.mode === 'boss' ? w('Test') : (lvOf(R.lv) || {}).name || g.name;
+    var title = R.mode === 'place' ? 'Finding your ' + w('level') : R.mode === 'boss' ? w('Test') : (lvOf((R.item && R.item.lv) || R.lv) || lvOf(R.lv) || {}).name || g.name;   /* review 15 (G-E1X): the skill pill names the skill of the question on screen (an earlier level mixed in names its own skill) */
     var prog = R.mode === 'place' ? k.pill('prog', w('Level') + ' ' + (R.pi + 1) + ' of ' + R.plan.length) : k.pill('prog', w('Units') + ' ' + R.stones + ' of ' + R.need);
     var pace = '';
     if (R.mode !== 'place' && R.answers.length >= 5) {
