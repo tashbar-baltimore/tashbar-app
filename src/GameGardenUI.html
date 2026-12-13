@@ -361,6 +361,15 @@
     /* the garden around the court: herb beds along the path and apple trees on the meadow */
     [[-4, 14], [4, 14], [-4, 19], [4, 19]].forEach(function (p, j) { var hb = new T.Mesh(new T.BoxGeometry(3.2, 0.3, 1.6), [S.mat('stone', 2, 1), S.mat('stone', 2, 1), own(S, 'soil', 2, 1), own(S, 'soil', 2, 1), S.mat('stone', 2, 1), S.mat('stone', 2, 1)]); hb.position.set(p[0], 0.15, p[1]); sc.add(hb);
       for (var q = 0; q < 5; q++) { var hs = new T.Mesh(blobGeo(T, 0.3 + ((q + j) % 3) * 0.05, q + j), own(S, 'leaf', 0.6, 0.6)); hs.scale.y = 0.75; hs.position.set(p[0] - 1.2 + q * 0.6, 0.48, p[1] + ((q % 2) - 0.5) * 0.5); sc.add(hs); } });
+    /* review 5 (the hero's rich planting): a ring of planted beds on the meadow round the court, three rows of young plants each; the path side stays open. Two draw calls */
+    (function () { var A = [], i0; for (i0 = 0; i0 < 12; i0++) { var an = i0 / 12 * 6.2832 + 0.26; if (Math.sin(an) > 0.55) continue; A.push(an); }
+      var NB = A.length, RB = 12.6, bm = [S.mat('stone', 2, 1), S.mat('stone', 2, 1), own(S, 'soil', 2, 1), own(S, 'soil', 2, 1), S.mat('stone', 2, 1), S.mat('stone', 2, 1)],
+        beds = new T.InstancedMesh(new T.BoxGeometry(3.4, 0.3, 1.7), bm, NB), pl = new T.InstancedMesh(blobGeo(T, 0.3, 9, 2), own(S, 'leaf', 0.7, 0.7, { rough: 0.85 }), NB * 15),
+        M = new T.Matrix4(), Q = new T.Quaternion(), Y = new T.Vector3(0, 1, 0), C = new T.Color(), r01 = function (k) { var v = Math.sin(k * 7.13 + 2.7) * 43758.5453; return v - Math.floor(v); };
+      A.forEach(function (an, j) { var cx = Math.cos(an) * RB, cz = Math.sin(an) * RB, rot = -an + Math.PI / 2; Q.setFromAxisAngle(Y, rot); M.compose(new T.Vector3(cx, 0.15, cz), Q, new T.Vector3(1, 1, 1)); beds.setMatrixAt(j, M);
+        for (var q = 0; q < 15; q++) { var u = (q % 5) * 0.62 - 1.24, v = (Math.floor(q / 5) - 1) * 0.48, ps = 0.8 + r01(j * 15 + q) * 0.5, px = cx + Math.cos(rot) * u + Math.sin(rot) * v, pz = cz - Math.sin(rot) * u + Math.cos(rot) * v;
+          M.compose(new T.Vector3(px, 0.36 + ps * 0.14, pz), Q, new T.Vector3(ps, ps * 0.75, ps)); pl.setMatrixAt(j * 15 + q, M); var g = 0.95 + r01(j * 15 + q + 0.5) * 0.35; pl.setColorAt(j * 15 + q, C.setRGB(g * 0.92, g * 1.08, g * 0.8)); } });
+      beds.instanceMatrix.needsUpdate = true; pl.instanceMatrix.needsUpdate = true; if (pl.instanceColor) pl.instanceColor.needsUpdate = true; sc.add(beds); sc.add(pl); })();
     /* the sun: a soft glow on the arc (a bright heart in a warm haze, never a matte ball); the cloud that hides it */
     var sun = new T.Group(); var orb = new T.Sprite(new T.SpriteMaterial({ map: texOf(T, 'sunsoft', 1, 1), transparent: true, depthWrite: false, fog: false })); orb.scale.set(0.95, 0.95, 1); orb.renderOrder = 5; sun.add(orb);
     var halo = new T.Sprite(new T.SpriteMaterial({ map: texOf(T, 'glow', 1, 1), color: '#fff1c4', transparent: true, depthWrite: false, opacity: 0.7, fog: false })); halo.scale.set(1.9, 1.9, 1); sun.add(halo);
