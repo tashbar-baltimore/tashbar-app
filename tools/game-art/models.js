@@ -304,6 +304,21 @@ const MODELS = {
     const strut = rot(tex(box(-0.07, -0.07, 0, 0.07, 0.07, 2.4, '#7a5532'), 'game-tex-planks', 0.4, '#7a5532'), -0.75, 2.6, 0.1);
     const pulley = merge(move(xf(cyl(0.13, 0.13, 0.08, 14, iron), v => [v[1] - 0.04, v[0], v[2]]), 0, 4.25, 3.6), box(-0.06, 4.25, 3.52, 0.06, 4.33, 3.68, iron), box(-0.25, 4.0, -0.25, 0.25, 4.12, 0.25, iron));
     return { parts: [P('crane', merge(foot, mast, ...rungs, jib, strut, pulley))] }; },
+  'game-crane-3': () => { const red = '#8a3426', redD = '#6a2519', iron = '#2a2a2e', cream = '#e8dcc4';   /* review 18 #6: an iron harbour crane for the Crane Docks (game-crane-2's planked mast read as brickwork): a granite foot, a painted lattice tower braced in zigzags (never crossed bars), a cab, a counterweight, a lattice jib to +z, the cable and hook; pulley at (0, 4.25, 3.6) as game-crane-2 */
+    const beam = (p, q, t, c) => { const d = [q[0] - p[0], q[1] - p[1], q[2] - p[2]], L = Math.hypot(...d), w = d.map(v => v / L); let u = [w[2], 0, -w[0]]; const ul = Math.hypot(...u); u = ul < 1e-6 ? [1, 0, 0] : u.map(v => v / ul); const v2 = [w[1] * u[2] - w[2] * u[1], w[2] * u[0] - w[0] * u[2], w[0] * u[1] - w[1] * u[0]];
+      return xf(box(-t, -t, 0, t, t, L, c), v => [p[0] + u[0] * v[0] + v2[0] * v[1] + w[0] * v[2], p[1] + u[1] * v[0] + v2[1] * v[1] + w[1] * v[2], p[2] + u[2] * v[0] + v2[2] * v[1] + w[2] * v[2]]); };
+    const foot = tex(box(-0.6, 0, -0.6, 0.6, 0.3, 0.6, '#9a958c'), 'game-tex-granite', 0.6);
+    const a = 0.24, y0 = 0.3, y1 = 3.7, n = 6, tw = [];
+    [[-a, -a], [a, -a], [a, a], [-a, a]].forEach(([x, z]) => tw.push(beam([x, y0, z], [x, y1, z], 0.04, red)));
+    [[[-a, -a], [a, -a]], [[a, -a], [a, a]], [[a, a], [-a, a]], [[-a, a], [-a, -a]]].forEach(([P0, P1]) => { for (let i = 0; i < n; i++) { const ya = y0 + (y1 - y0) * i / n, yb = y0 + (y1 - y0) * (i + 1) / n, A = i % 2 ? P1 : P0, B = i % 2 ? P0 : P1; tw.push(beam([A[0], ya, A[1]], [B[0], yb, B[1]], 0.022, redD)); } tw.push(beam([P0[0], y1, P0[1]], [P1[0], y1, P1[1]], 0.03, red)); });
+    const deck = box(-0.42, 3.7, -0.7, 0.42, 3.78, 0.5, iron);
+    const cab = merge(tex(box(-0.36, 3.78, -0.62, 0.36, 4.42, 0.12, cream), 'game-tex-plaster', 0.6), box(-0.42, 4.42, -0.68, 0.42, 4.5, 0.18, redD), box(-0.2, 3.98, 0.12, 0.2, 4.28, 0.135, '#3a4f66'), box(0.36, 3.98, -0.4, 0.375, 4.28, -0.1, '#3a4f66'), box(-0.375, 3.98, -0.4, -0.36, 4.28, -0.1, '#3a4f66'));
+    const cw = tex(box(-0.3, 3.5, -1.25, 0.3, 4.0, -0.7, '#7d7a74'), 'game-tex-granite', 0.5);
+    const jb = [], jz0 = 0.15, jz1 = 3.75, jy0 = 4.05, jy1 = 4.35, jw = 0.13, jn = 7, jy = z => jy0 + (jy1 - jy0) * (z - jz0) / (jz1 - jz0);
+    [-jw, jw].forEach(x => { jb.push(beam([x, jy0, jz0], [x, jy1, jz1], 0.035, red)); jb.push(beam([x, jy0 + 0.32, jz0], [0, jy1 + 0.06, jz1], 0.025, red)); for (let i = 0; i < jn; i++) { const za = jz0 + (jz1 - jz0) * i / jn, zb = jz0 + (jz1 - jz0) * (i + 1) / jn, lo = i % 2 === 0; jb.push(beam([x, jy(za) + (lo ? 0 : 0.32 * (1 - i / jn)), za], [x, jy(zb) + (lo ? 0.32 * (1 - (i + 1) / jn) : 0), zb], 0.018, redD)); } });
+    const pulley = merge(move(xf(cyl(0.13, 0.13, 0.08, 14, iron), v => [v[1] - 0.04, v[0], v[2]]), 0, 4.25, 3.6), box(-0.06, 4.25, 3.52, 0.06, 4.33, 3.68, iron));
+    const stay = beam([0, 4.5, -0.9], [0, jy1 + 0.06, jz1], 0.012, iron);
+    return { parts: [P('crane', merge(foot, ...tw, deck, cab, cw, ...jb, pulley, stay))] }; },
   'game-buoy-2': () => { const iron = '#1d2b3a';   /* a pillar buoy (float at y = 0.1, top mark ball at 1.08) with a pointer arm to -x; part 'body' is painted white so a game colours it (red, gold), part 'trim' keeps its own colours */
     const float = tex(scale(move(ico(0.3, 2, '#ffffff'), 0, 0, 0), 1, 0.6, 1), 'game-tex-plaster', 0.5);
     const body = merge(move(float, 0, 0.1, 0), tex(cyl(0.17, 0.13, 0.6, 16, '#ffffff', { y0: 0.15 }), 'game-tex-plaster', 0.5), tex(move(ico(0.1, 1, '#ffffff'), 0, 1.08, 0), 'game-tex-plaster', 0.3));
