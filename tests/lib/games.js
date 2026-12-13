@@ -332,10 +332,11 @@ async function page(pg) {
             TLGAME.close(); await sleep(100);
             /* levelFor (G-E1X): a game names the earlier level of the next item (every third gate); a level he has not finished is ignored */
             TLGAME.register({ id: 'levelfortest', name: 'Level test', answer: (lv, d) => d[0] + d[1], levelFor: (cur, st) => st === 0 ? 'A9' : st % 3 === 2 ? 'A4' : null, show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
-            TLGAME.open('levelfortest', { from: 'test' }); const lf = [];
+            TLGAME.open('levelfortest', { from: 'test' }); const lf = [], lfp = [];
             if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
-              for (let g7 = 0; g7 < 9; g7++) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R7 = TLGAME.state().round; if (!R7) break; lf.push([R7.stones || 0, R7.item.lv]); typeAns(R7.item.a); await sleep(300); } }
+              for (let g7 = 0; g7 < 9; g7++) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R7 = TLGAME.state().round; if (!R7) break; lf.push([R7.stones || 0, R7.item.lv]); await sleep(60); { const pl = Q('#tlg .tlg-tbl'), nm = ((TLGAME.state().view.levels || []).find(l => l.id === R7.item.lv) || {}).name; if (pl && nm && pl.textContent.trim() !== nm) lfp.push(R7.item.lv + ':' + pl.textContent.trim()); } typeAns(R7.item.a); await sleep(300); } }
             if (lf.length < 9 || lf.some(([st, lv]) => (st % 3 === 2 && lv !== 'A4') || lv === 'A9')) bad('levelFor: the level the game names comes next when he has finished it, never one he has not (got ' + lf.map(x => x.join(':')).join(' ') + ')');
+            if (lfp.length) bad('skill pill: names the skill of the question on screen, not the round\'s (review 15, G-E1X; got ' + lfp.join(' ') + ')');
             TLGAME.close(); await sleep(100);
             /* pad rows (review 14, G-E1X): the point and the minus sit on the 0 row and Check fills the last row; no key is ever alone on a row */
             for (const pdx of [{ dot: true }, { neg: true, dot: true }]) {
@@ -349,6 +350,27 @@ async function page(pg) {
                 if (!dot || !zero || Math.abs(dot.r.top - zero.r.top) > 4) bad('pad ' + JSON.stringify(pdx) + ': the point key sits on the 0 row');
                 if (!ok || ok.r.width < (pdx.neg ? 0.6 : 0.85) * (pr.width - 30)) bad('pad ' + JSON.stringify(pdx) + ': Check fills its own row (' + (ok ? Math.round(ok.r.width) : 0) + ' of ' + Math.round(pr.width) + ' px)'); }
               TLGAME.close(); await sleep(100); }
+            /* the miss line (review 14, G-E1X): a long why wraps inside the card, the card does not widen, and "You typed" has room under the blank */
+            TLGAME.register({ id: 'whytest', name: 'Why test', answer: (lv, d) => d[0] + d[1], show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), why: it => 'Start at ' + it.d[0] + ' and count on ' + it.d[1] + ' more, one at a time, on the number line. So the answer is ' + it.a + ', not what you typed.', howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+            TLGAME.open('whytest', { from: 'test' });
+            if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && Q('#tlg-card'));
+              const w0 = Q('#tlg-card').getBoundingClientRect().width; typeAns('999'); await waitFor(() => Q('#tlg .tlg-why') && Q('#tlg .tlg-typed')); await sleep(400);
+              const cw = Q('#tlg-card').getBoundingClientRect(), wy = Q('#tlg .tlg-why').getBoundingClientRect(), ty = Q('#tlg .tlg-typed').getBoundingClientRect(), bi = Q('#tlg-in').getBoundingClientRect();
+              if (cw.width > w0 + 4 || wy.right > cw.right + 1 || wy.left < cw.left - 1) bad('miss line: a long why wraps inside the card and never widens it (card ' + Math.round(w0) + ' -> ' + Math.round(cw.width) + ' px)');
+              if (ty.top < bi.bottom + 6) bad('miss line: "You typed" has room under the blank (' + Math.round(ty.top - bi.bottom) + ' px)'); }
+            TLGAME.close(); await sleep(100);
+            /* the blank keeps its words (review 14, G-E1X): in a long question that wraps, the blank never starts or ends a line alone; the word before and the word after stay on its line */
+            TLGAME.register({ id: 'gluetest', name: 'Glue test', answer: (lv, d) => d[0] + d[1], show: it => ({ html: 'Twelve dollars plus fifty nine cents is twelve dollars and {in} hundredths of a dollar', say: '', long: true }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+            TLGAME.open('gluetest', { from: 'test' });
+            if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play' && Q('#tlg-in'));
+              const gq = Q('#tlg .tlg-q'), gl = [];
+              for (const wd of [200, 240, 280, 320, 360]) { gq.style.width = wd + 'px'; gq.style.maxWidth = wd + 'px'; await sleep(30);
+                const bi = Q('#tlg-in').getBoundingClientRect(), wr = w => { const tw = document.createTreeWalker(gq, NodeFilter.SHOW_TEXT); let nd; while ((nd = tw.nextNode())) { const ix = nd.data.indexOf(w); if (ix >= 0) { const rg = document.createRange(); rg.setStart(nd, ix); rg.setEnd(nd, ix + w.length); return rg.getBoundingClientRect(); } } return null; },
+                  ra = wr('and '), rb = wr(' hundredths') || wr('hundredths'),
+                lh = (parseFloat(getComputedStyle(gq).lineHeight) || 40) * 0.5;   /* an empty blank is only its 5 px line: compare against half a line */
+                if (!ra || !rb || Math.abs(ra.bottom - bi.bottom) > lh || Math.abs(rb.bottom - bi.bottom) > lh) gl.push(wd); }
+              if (gl.length) bad('blank: in a long question the blank keeps the word before and after it on its line (alone at ' + gl.join(',') + ' px)'); }
+            TLGAME.close(); await sleep(100);
             /* a still top bar (review 14, G-E1X): from item to item the card does not move, and on a wide screen the progress pill keeps its place when the streak pill comes and the story line changes */
             TLGAME.register({ id: 'toptest', name: 'Top test', answer: (lv, d) => d[0] + d[1], show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }),
               world: { hud: Rr => window.TLK.pill('now', ['Short', 'A much longer story line for this lock', 'Mid length line'][(Rr.stones || 0) % 3]) } });
