@@ -659,13 +659,13 @@
         Z = { el: el, api: api, reduce: !!api.reduce, need: 20 };
         if (api.flat || !window.TLStage) return useSketch(el, api);
         var my = Z; on = 'stage';
-        window.TLStage.make(el, { mood: 'gold', shine: true, reduce: my.reduce, flat: false }).then(function (S) {
+        window.TLStage.make(el, { mood: 'gold', shine: true, reduce: my.reduce, flat: false, hold: true })   /* hold: the kit leaves the canvas hidden; shown() below reveals it once the library models are in */.then(function (S) {
           if (Z !== my) { S.destroy(); return; }
           if (S.flat) { S.destroy(); return useSketch(el, api); }
           my.S = S; Z.loads = []; var m0 = S.model; S.model = function (id) { var pm = m0(id); Z.loads.push(pm.catch(function () { return null; })); return pm; };   /* review 13: the boy never sees the drawn stand-ins swap to the library models */
           if (S.canvas && !Z.reduce) { S.canvas.style.opacity = '0'; S.canvas.style.transition = 'opacity .6s ease'; }
           build(S); S.start();
-          var shown = function () { if (Z !== my || Z.shown) return; Z.shown = true; if (S.canvas) S.canvas.style.opacity = '1'; };
+          var shown = function () { if (Z !== my || Z.shown) return; Z.shown = true; if (S.show) S.show(); else if (S.canvas) S.canvas.style.opacity = '1'; };
           Promise.all(Z.loads).then(function () { if (Z === my && Z.iceOn) cold(true); setTimeout(shown, 250); });   /* the late models get the cold set too */ setTimeout(shown, 6000);   /* a slow line still shows the world after 6 s */
         }, function () { if (Z === my) useSketch(el, api); });
       },
