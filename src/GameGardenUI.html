@@ -161,6 +161,10 @@
     leaf: function () { seed = 53; var n = 512, c = cv(n), x = c.getContext('2d'); x.fillStyle = '#3f7d34'; x.fillRect(0, 0, n, n); noiseInto(x, n, [60, 90, 40], 1, 6);
       for (var i = 0; i < 1500; i++) { var px = rnd() * n, py = rnd() * n, r = 6 + rnd() * 10, rot = rnd() * 6.3, lit = rnd(), col = lit > 0.62 ? 'rgba(150,200,90,.85)' : lit > 0.3 ? 'rgba(78,140,58,.85)' : 'rgba(36,82,34,.9)';
         [-n, 0, n].forEach(function (dx) { [-n, 0, n].forEach(function (dy) { x.save(); x.translate(px + dx, py + dy); x.rotate(rot); x.fillStyle = col; x.beginPath(); x.ellipse(0, 0, r, r * 0.45, 0, 0, 6.3); x.fill(); x.strokeStyle = 'rgba(30,60,25,.35)'; x.lineWidth = 1; x.beginPath(); x.moveTo(-r, 0); x.lineTo(r, 0); x.stroke(); x.restore(); }); }); } return c; },
+    flag: function () { var c = cv(1024), x = c.getContext('2d'); x.fillStyle = '#e6c590'; x.fillRect(0, 0, 1024, 1024); return c; },
+    sandwall: function () { var c = cv(1024), x = c.getContext('2d'); x.fillStyle = '#e8c58c'; x.fillRect(0, 0, 1024, 1024); return c; },
+    bronze: function () { var c = cv(1024), x = c.getContext('2d'); x.fillStyle = '#c47a26'; x.fillRect(0, 0, 1024, 1024); return c; },
+    oak: function () { var c = cv(1024), x = c.getContext('2d'); x.fillStyle = '#e0a957'; x.fillRect(0, 0, 1024, 1024); return c; },
     soil: function () { seed = 71; var n = 256, c = cv(n), x = c.getContext('2d'); x.fillStyle = '#5a3d27'; x.fillRect(0, 0, n, n); noiseInto(x, n, [70, 50, 35], 1, 8); noiseInto(x, n, [50, 40, 30], 1, 64);
       for (var i = 0; i < 220; i++) { var px = rnd() * n, py = rnd() * n, r = 1 + rnd() * 2.5; x.fillStyle = rnd() < 0.5 ? 'rgba(30,18,10,.6)' : 'rgba(150,115,80,.5)'; x.beginPath(); x.arc(px, py, r, 0, 6.3); x.fill(); } return c; },
     glass: function () { var c = cv(256), x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 256, 256); g.addColorStop(0, 'rgba(225,240,255,.55)'); g.addColorStop(0.45, 'rgba(190,220,245,.18)'); g.addColorStop(0.55, 'rgba(255,255,255,.42)'); g.addColorStop(0.62, 'rgba(190,220,245,.14)'); g.addColorStop(1, 'rgba(170,205,235,.3)'); x.fillStyle = g; x.fillRect(0, 0, 256, 256); return c; },
@@ -235,7 +239,7 @@
   var CACHE = {};
   /* THE ORDERED PAINTINGS (art order G-E7, art/pics/garden-tex-*.webp): a surface that has one starts in its code painting and wears the real
      painting as soon as it loads (drawn into the same canvas, so every clone and the flat version's pattern take it at once). */
-  var GFILES = { leaf: 'garden-tex-leaf.webp', soil: 'garden-tex-tilled-soil.webp' }, GREAL = {};
+  var GFILES = { leaf: 'garden-tex-leaf.webp', soil: 'garden-tex-tilled-soil.webp', flag: 'garden-tex-flagstone.webp', sandwall: 'garden-tex-sandstone-wall.webp', bronze: 'garden-tex-bronze.webp', oak: 'garden-tex-weathered-wood.webp' }, GREAL = {};
   function realInto(id, c, done) { if (!GFILES[id] || typeof Image === 'undefined' || !c || !c.getContext) return;
     var r = GREAL[id]; if (!r) { r = GREAL[id] = { img: new Image(), ok: false, fns: [] }; r.img.decoding = 'async';
       r.img.onload = function () { r.ok = true; r.fns.forEach(function (f) { try { f(); } catch (e) {} }); r.fns = []; };
@@ -268,8 +272,8 @@
   function cssIn() { if (typeof document === 'undefined' || document.getElementById('tlgg-css')) return; var st = document.createElement('style'); st.id = 'tlgg-css'; st.textContent = CSS; document.head.appendChild(st); }
   function heroIn() { if (typeof document === 'undefined') return; cssIn(); var p = document.querySelector('.tlg-panel'); if (!p || p.querySelector('.tlgg-hero')) return;
     var h = p.querySelector('h2'), d = document.createElement('div'); d.innerHTML = heroHtml(''); p.insertBefore(d.firstChild, h ? h.nextSibling : p.firstChild); }
-  function texOf(T, id, rx, ry) { var key = id; if (!CACHE[key]) { var t = new T.CanvasTexture(PAINT[id]()); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; CACHE[key] = t; realInto(id, t.image, function () { t.needsUpdate = true; }); }
-    var tt = CACHE[key].clone(); tt.needsUpdate = true; tt.repeat.set(rx || 1, ry || rx || 1); return tt; }
+  function texOf(T, id, rx, ry) { var key = id; if (!CACHE[key]) { var t = new T.CanvasTexture(PAINT[id]()); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; CACHE[key] = t; t.users = []; realInto(id, t.image, function () { t.needsUpdate = true; t.users.forEach(function (u) { u.needsUpdate = true; }); }); }   /* every copy uploads the painting again when it arrives */
+    var tt = CACHE[key].clone(); tt.needsUpdate = true; CACHE[key].users.push(tt); tt.repeat.set(rx || 1, ry || rx || 1); return tt; }
   function own(S, id, rx, ry, o) { o = o || {}; var T = S.THREE, m = new T.MeshStandardMaterial({ map: texOf(T, id, rx, ry), roughness: o.rough == null ? 0.9 : o.rough, metalness: o.metal || 0, transparent: !!o.transparent, opacity: o.opacity == null ? 1 : o.opacity, side: o.side || T.FrontSide, depthWrite: o.depthWrite !== false });
     if (o.tint) m.color.set(o.tint); if (o.emissive) { m.emissive.set(o.emissive); m.emissiveMap = m.map; m.emissiveIntensity = o.ei == null ? 1 : o.ei; } return m; }
   function wash(S, id, o) { o = o || {}; var T = S.THREE; return new T.MeshBasicMaterial({ map: texOf(T, id), transparent: true, opacity: o.opacity == null ? 1 : o.opacity, depthWrite: false, blending: o.add ? T.AdditiveBlending : T.NormalBlending, side: T.DoubleSide, color: o.color || '#ffffff', fog: o.fog !== false }); }
@@ -311,15 +315,15 @@
     valleyInto(T, sc);
     var path = new T.Mesh(new T.PlaneGeometry(3.2, 40), S.mat('trail', 1, 12)); path.rotation.x = -Math.PI / 2; path.position.set(0, 0.012, 31); sc.add(path);
     /* the Sun Court: a round paved court, raised a step, with a low wall all round (open only where the path comes in) */
-    var court = new T.Mesh(new T.CylinderGeometry(9.4, 9.6, 0.24, 72), [S.mat('stone', 18, 1), S.mat('stone', 14, 14), S.mat('stone', 14, 14)]); court.position.y = 0.12; sc.add(court);
+    var court = new T.Mesh(new T.CylinderGeometry(9.4, 9.6, 0.24, 72), [own(S, 'sandwall', 30, 0.15), own(S, 'flag', 4, 4), own(S, 'flag', 4, 4)]); court.position.y = 0.12; sc.add(court);
     var gap = 0.34, a0 = Math.PI * 0.5 + gap / 2, al = Math.PI * 2 - gap;   /* the opening faces north, where the path comes in */
-    var wallO = new T.Mesh(new T.CylinderGeometry(10.5, 10.5, 0.5, 96, 1, true, a0, al), S.mat('stone', 30, 1)); wallO.position.y = 0.25; sc.add(wallO);
-    var wallI = new T.Mesh(new T.CylinderGeometry(10.1, 10.1, 0.5, 96, 1, true, a0, al), S.mat('stone', 29, 1, { side: T.BackSide })); wallI.position.y = 0.25; sc.add(wallI);
-    var wallT = new T.Mesh(new T.RingGeometry(10.1, 10.5, 96, 1, -a0 + Math.PI, -al), S.mat('stone', 20, 1, { side: T.DoubleSide })); wallT.rotation.x = -Math.PI / 2; wallT.position.y = 0.5; sc.add(wallT);
+    var wallO = new T.Mesh(new T.CylinderGeometry(10.5, 10.5, 0.5, 96, 1, true, a0, al), own(S, 'sandwall', 40, 0.3, { emissive: '#ffffff', ei: 0.3 })); wallO.position.y = 0.25; sc.add(wallO);
+    var wallI = new T.Mesh(new T.CylinderGeometry(10.1, 10.1, 0.5, 96, 1, true, a0, al), own(S, 'sandwall', 38, 0.3, { side: T.BackSide, emissive: '#ffffff', ei: 0.3 })); wallI.position.y = 0.25; sc.add(wallI);
+    var wallT = new T.Mesh(new T.RingGeometry(10.1, 10.5, 96, 1, -a0 + Math.PI, -al), own(S, 'sandwall', 40, 0.25, { side: T.DoubleSide })); wallT.rotation.x = -Math.PI / 2; wallT.position.y = 0.5; sc.add(wallT);
     /* the two slim plinths the brass sun arc stands on, east and west */
-    [-1, 1].forEach(function (sx) { var pd = new T.Mesh(new T.CylinderGeometry(0.34, 0.42, ARC_Y, 20), S.mat('stone', 2, 1)); pd.position.set(sx * ARC_R, ARC_Y / 2 + 0.2, ARC_Z); sc.add(pd); });
-    var arc = new T.Mesh(new T.TorusGeometry(ARC_R, 0.11, 10, 128, Math.PI), S.mat('brass', 24, 1, { rough: 0.42, metal: 0.25 })); arc.position.set(0, ARC_Y + 0.2, ARC_Z); arc.rotation.x = -rad(TILT); sc.add(arc);
-    k.balls = {}; Object.keys(SUN).forEach(function (n) { var p = sunPos(n), b = new T.Mesh(new T.SphereGeometry(0.19, 16, 12), S.mat('brass', 1, 1, { rough: 0.4, metal: 0.25 }).clone()); b.position.set(p.x, p.y + 0.2, p.z); sc.add(b); k.balls[n] = b; });
+    [-1, 1].forEach(function (sx) { var pd = new T.Mesh(new T.CylinderGeometry(0.34, 0.42, ARC_Y, 20), own(S, 'sandwall', 1, 0.6)); pd.position.set(sx * ARC_R, ARC_Y / 2 + 0.2, ARC_Z); sc.add(pd); });
+    var arc = new T.Mesh(new T.TorusGeometry(ARC_R, 0.11, 10, 128, Math.PI), own(S, 'bronze', 24, 1, { rough: 0.42, metal: 0.25 })); arc.position.set(0, ARC_Y + 0.2, ARC_Z); arc.rotation.x = -rad(TILT); sc.add(arc);
+    k.balls = {}; Object.keys(SUN).forEach(function (n) { var p = sunPos(n), b = new T.Mesh(new T.SphereGeometry(0.19, 16, 12), own(S, 'bronze', 1, 1, { rough: 0.4, metal: 0.25 })); b.position.set(p.x, p.y + 0.2, p.z); sc.add(b); k.balls[n] = b; });
     /* the court wakes (review 4: the lamps meant nothing): 20 sunflowers along the wall top, green buds at first; each line he proves opens one (wake),
        and every open flower turns its face to the sun, as real sunflowers do; the proven station's ball glows */
     var fmat = new T.MeshBasicMaterial({ map: texOf(T, 'sunflower', 1, 1), transparent: true, alphaTest: 0.05, side: T.DoubleSide });
@@ -332,21 +336,21 @@
       k.buds.push({ p: new T.Vector3(lx, 1.52, lz), b: new T.Vector3(lx, 1.44, lz), open: 0, want: 0 }); }
     [stI, buI, flI].forEach(function (q) { q.frustumCulled = false; q.instanceMatrix.needsUpdate = true; sc.add(q); }); k.buI = buI; k.flI = flI; k.fo = new T.Object3D();
     /* the gnomon: one bronze upright on a round stone plinth, a brass ball on top; nothing crosses it */
-    var pl = new T.Mesh(new T.CylinderGeometry(0.42, 0.5, 0.12, 40), [S.mat('stone', 2, 1), S.mat('stone', 1, 1), S.mat('stone', 1, 1)]); pl.position.y = 0.3; sc.add(pl);   /* a low plinth, so the stick's short shadow is never hidden under it */
-    var post = new T.Mesh(new T.CylinderGeometry(0.07, 0.1, OBJ.post.h - 0.36, 20), S.mat('brass', 1, 4, { rough: 0.42, metal: 0.25, tint: '#d8b77a' })); post.position.y = 0.36 + (OBJ.post.h - 0.36) / 2; sc.add(post);
-    var ball = new T.Mesh(new T.SphereGeometry(0.15, 20, 14), S.mat('brass', 1, 1, { rough: 0.4, metal: 0.25 })); ball.position.y = OBJ.post.h; sc.add(ball);
+    var pl = new T.Mesh(new T.CylinderGeometry(0.42, 0.5, 0.12, 40), [own(S, 'sandwall', 2, 0.1), own(S, 'flag', 0.3, 0.3), own(S, 'flag', 0.3, 0.3)]); pl.position.y = 0.3; sc.add(pl);   /* a low plinth, so the stick's short shadow is never hidden under it */
+    var post = new T.Mesh(new T.CylinderGeometry(0.07, 0.1, OBJ.post.h - 0.36, 20), own(S, 'bronze', 1, 2, { rough: 0.42, metal: 0.25 })); post.position.y = 0.36 + (OBJ.post.h - 0.36) / 2; sc.add(post);
+    var ball = new T.Mesh(new T.SphereGeometry(0.15, 20, 14), own(S, 'bronze', 1, 1, { rough: 0.4, metal: 0.25 })); ball.position.y = OBJ.post.h; sc.add(ball);
     k.tree = makeTree(S, OBJ.tree.x, OBJ.tree.z, 1, true); k.crown = k.tree.crown;
-    var bed = new T.Mesh(new T.CylinderGeometry(1.0, 1.05, 0.2, 28), [S.mat('stone', 3, 1), own(S, 'soil', 1.5, 1.5), own(S, 'soil', 1.5, 1.5)]); bed.position.set(OBJ.tree.x, 0.34, OBJ.tree.z); sc.add(bed); k.bed = bed;
+    var bed = new T.Mesh(new T.CylinderGeometry(1.0, 1.05, 0.2, 28), [own(S, 'sandwall', 3, 0.12), own(S, 'soil', 1.5, 1.5), own(S, 'soil', 1.5, 1.5)]); bed.position.set(OBJ.tree.x, 0.34, OBJ.tree.z); sc.add(bed); k.bed = bed;
     /* the fence of upright boards, with two boards missing in the middle: the open gap (the open air), wide enough to see and tap */
     var fe = new T.Group(); fe.position.set(OBJ.fence.x, 0.24, OBJ.fence.z); fe.rotation.y = 0;
-    for (i = 0; i < 8; i++) { if (i === 3 || i === 4) continue; var bh = 1.25 + (i % 2) * 0.05, bd = S.box(0.27, bh, 0.06, 'wood', 1); bd.position.set((i - 3.5) * 0.29, bh / 2, 0); fe.add(bd);
-      var tip = new T.Mesh(new T.ConeGeometry(0.19, 0.18, 4), S.mat('wood', 1, 1)); tip.scale.z = 0.22; tip.rotation.y = Math.PI / 4; tip.position.set((i - 3.5) * 0.29, bh + 0.09, 0); fe.add(tip); }
+    for (i = 0; i < 8; i++) { if (i === 3 || i === 4) continue; var bh = 1.25 + (i % 2) * 0.05, bd = new T.Mesh(new T.BoxGeometry(0.27, bh, 0.06), own(S, 'oak', 0.14, 0.5)); bd.position.set((i - 3.5) * 0.29, bh / 2, 0); fe.add(bd);
+      var tip = new T.Mesh(new T.ConeGeometry(0.19, 0.18, 4), own(S, 'oak', 0.2, 0.2)); tip.scale.z = 0.22; tip.rotation.y = Math.PI / 4; tip.position.set((i - 3.5) * 0.29, bh + 0.09, 0); fe.add(tip); }
     sc.add(fe); k.fence = fe;
     var ca = new T.Group(); ca.position.set(OBJ.cart.x, 0.24, OBJ.cart.z); ca.rotation.y = 0;
-    var body = S.box(1.4, 0.45, 0.9, 'wood', 1); body.position.y = 0.62; ca.add(body);
+    var body = new T.Mesh(new T.BoxGeometry(1.4, 0.45, 0.9), own(S, 'oak', 0.7, 0.25)); body.position.y = 0.62; ca.add(body);
     [-0.5, 0.5].forEach(function (z) { var wh = new T.Mesh(new T.CylinderGeometry(0.4, 0.4, 0.1, 28), [S.mat('stone', 3, 1, { tint: '#77736e', rough: 0.6 }), own(S, 'wheel', 1, 1, { rough: 0.8 }), own(S, 'wheel', 1, 1, { rough: 0.8 })]); wh.rotation.x = Math.PI / 2; wh.position.set(0.1, 0.4, z); ca.add(wh); });
     [-0.3, 0.3].forEach(function (z) { var hd = new T.Mesh(new T.CylinderGeometry(0.04, 0.04, 1.1, 10), S.mat('wood', 1, 2)); hd.rotation.z = Math.PI / 2 - 0.3; hd.position.set(-1.1, 0.72, z); ca.add(hd); });   /* two handles side by side */
-    [0.45, -0.45].forEach(function (z) { var lip = S.box(1.46, 0.06, 0.06, 'wood', 1); lip.position.set(0, 0.87, z); ca.add(lip); });   /* a board edge along each long side */
+    [0.45, -0.45].forEach(function (z) { var lip = new T.Mesh(new T.BoxGeometry(1.46, 0.06, 0.06), own(S, 'oak', 0.7, 0.04)); lip.position.set(0, 0.87, z); ca.add(lip); });   /* a board edge along each long side */
     [[-0.25, 0.1], [0.12, -0.15], [0.3, 0.18]].forEach(function (p) { var cb = new T.Mesh(new T.SphereGeometry(0.13, 12, 10), own(S, 'leaf', 1, 1, { rough: 0.85 })); cb.scale.y = 0.8; cb.position.set(p[0], 1.0, p[1]); ca.add(cb); });   /* three cabbages on the soil */
     var load = new T.Mesh(new T.SphereGeometry(0.46, 16, 10, 0, 6.3, 0, 1.4), own(S, 'soil', 1, 1)); load.scale.y = 0.45; load.position.y = 0.84; ca.add(load);
     sc.add(ca);
@@ -786,10 +790,10 @@
     var patW = function (id, tile) { var p0 = pat(id, 1), src = PAINT[id] ? CACHE['2d' + id] : S.tex(id), cw = (src && src.width) || 256; try { if (p0.setTransform && W.DOMMatrix) p0.setTransform(new W.DOMMatrix().scale(tile * sc / cw)); } catch (e) {} return p0; };
     x.fillStyle = patW('meadow', 9.4); x.fillRect(0, 0, w, h);
     var circ = function (X, Z, r, fill, stroke, lw) { var q = P(X, Z); x.beginPath(); x.arc(q[0], q[1], r * sc, 0, 6.3); if (fill) { x.fillStyle = fill; x.fill(); } if (stroke) { x.lineWidth = lw * dpr; x.strokeStyle = stroke; x.stroke(); } };
-    circ(0, 0, 10.5, patW('stone', 1.6)); circ(0, 0, 10.5, 'rgba(60,40,20,.3)'); circ(0, 0, 9.5, patW('stone', 1.37));
+    circ(0, 0, 10.5, patW('sandwall', 1.6)); circ(0, 0, 10.5, 'rgba(60,40,20,.3)'); circ(0, 0, 9.5, patW('flag', 4.7));
     /* the arc seen from above, its beads, the sun */
-    if (!sb) { x.save(); x.lineCap = 'round'; x.strokeStyle = pat('brass', 0.5); x.lineWidth = Math.min(0.26 * sc, 9 * dpr); x.beginPath(); for (var a = 0; a <= 180; a += 4) { var q0 = PS(sunPosA(a)); if (a) x.lineTo(q0[0], q0[1]); else x.moveTo(q0[0], q0[1]); } x.stroke(); x.restore();
-    Object.keys(SUN).forEach(function (n) { var q = PS(sunPos(n)); x.beginPath(); x.arc(q[0], q[1], Math.min(0.2 * sc, 8 * dpr), 0, 6.3); x.fillStyle = pat('brass', 0.3); x.fill(); }); }   /* SORT asks only shadow or light: no sun path */
+    if (!sb) { x.save(); x.lineCap = 'round'; x.strokeStyle = pat('bronze', 0.5); x.lineWidth = Math.min(0.26 * sc, 9 * dpr); x.beginPath(); for (var a = 0; a <= 180; a += 4) { var q0 = PS(sunPosA(a)); if (a) x.lineTo(q0[0], q0[1]); else x.moveTo(q0[0], q0[1]); } x.stroke(); x.restore();
+    Object.keys(SUN).forEach(function (n) { var q = PS(sunPos(n)); x.beginPath(); x.arc(q[0], q[1], Math.min(0.2 * sc, 8 * dpr), 0, 6.3); x.fillStyle = pat('bronze', 0.3); x.fill(); }); }   /* SORT asks only shadow or light: no sun path */
     var sunN = G.run && SUN[G.run.station] != null ? G.run.station : G.step && d && d.k === 'sq' ? G.step : d ? (d.k === 'st' ? d.start : d.k === 'sb' ? sbSun(d.ob) : d.k === 'sq' ? 'early' : d.sun || 'am') : 'am';
     var spn = sunPos(sunN === 'none' ? 'noon' : sunN), sq = sb ? (function () { var fs = flatSbSun(d), a = P(OBJ[d.ob].x, OBJ[d.ob].z), b = P(fs[0], fs[1]), top = Tp + 1.3 * Math.min(0.55 * sc, 26 * dpr); if (b[1] >= top) return b; var k = (a[1] - top) / ((a[1] - b[1]) || 1); return [a[0] + (b[0] - a[0]) * k, top]; })() : PS(spn), sunC = G.sunC || (G.sunC = PAINT.sun()), glowC = G.glowC || (G.glowC = PAINT.glow()), rs = Math.min(0.55 * sc, 26 * dpr);
     if (sb) { var lg = x.createLinearGradient(0, Tp, 0, Tp + (B - Tp) * 0.45); lg.addColorStop(0, 'rgba(255,236,170,.55)'); lg.addColorStop(1, 'rgba(255,236,170,0)'); x.fillStyle = lg; x.fillRect(0, Tp - 40 * dpr, w, (B - Tp) * 0.45 + 40 * dpr); }   /* review 6: on SORT the sun's disc sat on a ring; the light comes down from beyond the thing as a warm wash */
@@ -809,14 +813,14 @@
     else if (d.k === 'sq' && G.step) lay('post', shOf('post', G.step), false, 0.88);
     /* the things, from above (the boy stands as the library's own picture of him) */
     var o = OBJ;
-    var qp = P(o.post.x, o.post.z), gp = x.createRadialGradient(qp[0] - 0.2 * sc, qp[1] - 0.2 * sc, 0.05 * sc, qp[0], qp[1], 0.85 * sc); gp.addColorStop(0, '#e2d6c2'); gp.addColorStop(1, '#b9a88e'); circ(o.post.x, o.post.z, 0.85, gp, 'rgba(60,45,30,.55)', 2);   /* the plinth: plain smooth stone, no joints (joints crossing inside a ring would read as a cross) */ circ(o.post.x, o.post.z, 0.2, pat('brass', 0.3), 'rgba(90,60,20,.7)', 1.5);
+    var qp = P(o.post.x, o.post.z), gp = x.createRadialGradient(qp[0] - 0.2 * sc, qp[1] - 0.2 * sc, 0.05 * sc, qp[0], qp[1], 0.85 * sc); gp.addColorStop(0, '#e2d6c2'); gp.addColorStop(1, '#b9a88e'); circ(o.post.x, o.post.z, 0.85, gp, 'rgba(60,45,30,.55)', 2);   /* the plinth: plain smooth stone, no joints (joints crossing inside a ring would read as a cross) */ circ(o.post.x, o.post.z, 0.2, pat('bronze', 0.3), 'rgba(90,60,20,.7)', 1.5);
     x.save(); if (d && d.k === 'sb' && d.ob !== 'tree') x.globalAlpha = 0; circ(o.tree.x, o.tree.z, 1.9, pat('leaf', 0.5)); circ(o.tree.x, o.tree.z, 1.9, null, 'rgba(30,60,25,.6)', 2); [[0.6, 0.4], [-0.7, -0.2], [0.1, -0.8], [-0.2, 0.9]].forEach(function (p) { circ(o.tree.x + p[0], o.tree.z + p[1], 0.14, pat('apple', 0.3)); }); x.restore();
-    var board = function (ob, len, wid, gapAt) { var q = P(o[ob].x, o[ob].z); x.save(); x.translate(q[0], q[1]); x.rotate(TH); x.fillStyle = pat('wood', 0.3); if (gapAt) { x.fillRect(-len / 2 * sc, -wid / 2 * sc, (len / 2 - 0.31) * sc, wid * sc); x.fillRect(0.31 * sc, -wid / 2 * sc, (len / 2 - 0.31) * sc, wid * sc); } else x.fillRect(-len / 2 * sc, -wid / 2 * sc, len * sc, wid * sc); x.restore(); };
+    var board = function (ob, len, wid, gapAt) { var q = P(o[ob].x, o[ob].z); x.save(); x.translate(q[0], q[1]); x.rotate(TH); x.fillStyle = pat('oak', 0.3); if (gapAt) { x.fillRect(-len / 2 * sc, -wid / 2 * sc, (len / 2 - 0.31) * sc, wid * sc); x.fillRect(0.31 * sc, -wid / 2 * sc, (len / 2 - 0.31) * sc, wid * sc); } else x.fillRect(-len / 2 * sc, -wid / 2 * sc, len * sc, wid * sc); x.restore(); };
     board('fence', 2.32, 0.18, true);
-    var qc = P(o.cart.x, o.cart.z); x.save(); x.translate(qc[0], qc[1]); x.rotate(TH); x.fillStyle = pat('wood', 0.3); x.fillRect(-0.7 * sc, -0.45 * sc, 1.4 * sc, 0.9 * sc); x.fillStyle = pat('soil', 0.3); x.fillRect(-0.55 * sc, -0.32 * sc, 1.1 * sc, 0.64 * sc); x.restore();
-    var qw = P(o.window.x, o.window.z); if (d && d.ob === 'window') { x.save(); x.translate(qw[0], qw[1]); x.rotate(TH); x.fillStyle = pat('wood', 0.3); x.fillRect(-0.98 * sc, -0.08 * sc, 1.96 * sc, 0.16 * sc); x.fillStyle = pat('glass'); x.fillRect(-0.84 * sc, -0.05 * sc, 1.68 * sc, 0.1 * sc); x.restore(); }   /* flat: the window only when it is asked about, as in 3D */
-    if (d && d.ob === 'stake') { circ(o.stake.x, o.stake.z, 0.5, pat('soil', 0.3)); circ(o.stake.x, o.stake.z, 0.5, null, 'rgba(60,50,40,.7)', 2); circ(o.stake.x, o.stake.z, 0.09, pat('wood', 0.3)); [0, 2.1, 4.2].forEach(function (a) { circ(o.stake.x + Math.cos(a) * 0.2, o.stake.z + Math.sin(a) * 0.2, 0.12, pat('leaf', 0.5)); }); }
-    if (d && d.ob === 'gate') { circ(o.gate.x, o.gate.z, 0.42, null, 'rgba(60,55,50,.6)', 2); var qg = P(o.gate.x, o.gate.z); x.save(); x.translate(qg[0], qg[1]); x.rotate(TH); x.fillStyle = pat('wood', 0.3); x.fillRect(-0.16 * sc, -0.16 * sc, 0.32 * sc, 0.32 * sc); x.strokeStyle = 'rgba(60,40,20,.8)'; x.lineWidth = 2; x.strokeRect(-0.16 * sc, -0.16 * sc, 0.32 * sc, 0.32 * sc); x.restore(); circ(o.gate.x, o.gate.z, 0.09, pat('wood', 0.3)); }
+    var qc = P(o.cart.x, o.cart.z); x.save(); x.translate(qc[0], qc[1]); x.rotate(TH); x.fillStyle = pat('oak', 0.3); x.fillRect(-0.7 * sc, -0.45 * sc, 1.4 * sc, 0.9 * sc); x.fillStyle = pat('soil', 0.3); x.fillRect(-0.55 * sc, -0.32 * sc, 1.1 * sc, 0.64 * sc); x.restore();
+    var qw = P(o.window.x, o.window.z); if (d && d.ob === 'window') { x.save(); x.translate(qw[0], qw[1]); x.rotate(TH); x.fillStyle = pat('oak', 0.3); x.fillRect(-0.98 * sc, -0.08 * sc, 1.96 * sc, 0.16 * sc); x.fillStyle = pat('glass'); x.fillRect(-0.84 * sc, -0.05 * sc, 1.68 * sc, 0.1 * sc); x.restore(); }   /* flat: the window only when it is asked about, as in 3D */
+    if (d && d.ob === 'stake') { circ(o.stake.x, o.stake.z, 0.5, pat('soil', 0.3)); circ(o.stake.x, o.stake.z, 0.5, null, 'rgba(60,50,40,.7)', 2); circ(o.stake.x, o.stake.z, 0.09, pat('oak', 0.3)); [0, 2.1, 4.2].forEach(function (a) { circ(o.stake.x + Math.cos(a) * 0.2, o.stake.z + Math.sin(a) * 0.2, 0.12, pat('leaf', 0.5)); }); }
+    if (d && d.ob === 'gate') { circ(o.gate.x, o.gate.z, 0.42, null, 'rgba(60,55,50,.6)', 2); var qg = P(o.gate.x, o.gate.z); x.save(); x.translate(qg[0], qg[1]); x.rotate(TH); x.fillStyle = pat('oak', 0.3); x.fillRect(-0.16 * sc, -0.16 * sc, 0.32 * sc, 0.32 * sc); x.strokeStyle = 'rgba(60,40,20,.8)'; x.lineWidth = 2; x.strokeRect(-0.16 * sc, -0.16 * sc, 0.32 * sc, 0.32 * sc); x.restore(); circ(o.gate.x, o.gate.z, 0.09, pat('oak', 0.3)); }
     if (d && d.ob === 'boy' && G.boyIm && G.boyIm.complete && G.boyIm.naturalWidth) { var qb = P(o.boy.x, o.boy.z), bh = 1.9 * sc, bw = bh * G.boyIm.naturalWidth / G.boyIm.naturalHeight; x.drawImage(G.boyIm, qb[0] - bw / 2, qb[1] - bh, bw, bh); }
     /* the 20 sunflowers on the wall top, as in 3D: a green bud, or open once he has proved that line */
     var fc = G.flC || (G.flC = PAINT.sunflower()), nOpen = G.lines || 0;

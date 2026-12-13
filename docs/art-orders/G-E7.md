@@ -21,10 +21,10 @@ Review 6 scored the look 2: the court is brown brick with a dark wall, the hero 
 
 | # | File name | Screen | Size | Status |
 |---|---|---|---|---|
-| 11 | `garden-tex-flagstone-1.png` | the Sun Court floor | 1024 x 1024, seamless | ordered |
-| 12 | `garden-tex-sandstone-wall-1.png` | the court's low wall, the plinths, the bed edges | 1024 x 1024, seamless | ordered |
-| 13 | `garden-tex-bronze-1.png` | the gnomon, the sun arc, the balls | 1024 x 1024, seamless | ordered |
-| 14 | `garden-tex-weathered-wood-1.png` | the fence boards and the garden cart | 1024 x 1024, seamless | ordered |
+| 11 | `garden-tex-flagstone-1.png` | the Sun Court floor | 1024 x 1024, seamless | DONE 2026-12-13, art/pics/garden-tex-flagstone.webp (in: the court floor, plinth tops, flat plan) |
+| 12 | `garden-tex-sandstone-wall-1.png` | the court's low wall, the plinths, the bed edges | 1024 x 1024, seamless | DONE 2026-12-13, art/pics/garden-tex-sandstone-wall.webp (in: the wall, its cap, the plinths, the tree bed) |
+| 13 | `garden-tex-bronze-1.png` | the gnomon, the sun arc, the balls | 1024 x 1024, seamless | DONE 2026-12-13, art/pics/garden-tex-bronze.webp (app copy made seamless; in: the stick, arc, balls) |
+| 14 | `garden-tex-weathered-wood-1.png` | the fence boards and the garden cart | 1024 x 1024, seamless | DONE 2026-12-13, art/pics/garden-tex-weathered-wood.webp (app copy made seamless; in: the fence, the cart) |
 
 Prompts:
 
