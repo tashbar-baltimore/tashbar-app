@@ -8,6 +8,9 @@ module.exports = async function canteenDay() {
   const fails = [], ms = {}, db = fake(0), MAIN = 'SELFTEST_900001', CANT = 'SELFTEST_900002', props = { SCHOOL_STAGING_DATABASE_ID: MAIN, CANTEEN_SHEET_ID: CANT };
   const mk = () => new FsServer(db, { ns: MAIN, props, preload: true }), srv = mk();
   const probe = createRuntime({ store: { books: {}, props: {} } }), H = (s, c) => vm.runInContext('msHash_(' + JSON.stringify(s) + ',' + JSON.stringify(c) + ')', probe.ctx);
+  { /* the school's calendar day, whatever zone the server runs in (Firebase runs in UTC): Sunday 2026-12-13 is day 0, its week starts that Sunday, the next day is Monday the 14th */
+    const D = x => vm.runInContext(x, probe.ctx), got = [D("cnDow_('2026-12-13')"), D("cnDow_('2026-12-12')"), D("cnAddDays_('2026-12-13', 1)"), D("cnAddDays_('2026-12-31', 1)"), D("cnWeekStart_('2026-12-16')"), D("cnAmOnly_('2026-12-18')")];
+    if (JSON.stringify(got) !== JSON.stringify([0, 6, '2026-12-14', '2027-01-01', '2026-12-13', true])) fails.push('canteen days: the weekday and the next day are the school\'s own, in any server zone (got ' + JSON.stringify(got) + ')'); }
   const per = n => (/Evidence|Money|Ledger|Log|Audit|History|Throttle/i.test(n) ? 400 : 20);
   const seed = async (book, tabs) => { await srv.bookRef(book).set({ tabs: Object.keys(tabs) });
     for (const [n, rows] of Object.entries(tabs)) { const p = per(n); await srv.tabRef(book, n).set({ ver: 1, nRows: rows.length, per: p, shift: 0, incFrom: 1, text: {} });

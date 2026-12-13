@@ -15,6 +15,7 @@
      game (opts.onSlow) so it can turn to its flat version. Reduce motion is read from the core (api.reduce).
    - The check log: stage.stats() gives frames a second, draw calls, triangles, and every plain (untextured) mesh in view.
    API: TLStage.ready() -> Promise(THREE or null); TLStage.make(el, opts) -> Promise(stage or a flat stage {flat: true, ctx}).
+   The 3D canvas fades in on its first frame; with opts.hold it stays hidden until the game calls S.show().
    opts: { mood: 'day'|'gold'|'dusk'|'night', fov, reduce, onSlow(), shadows: true, shine: false (true: metals reflect a soft painted room) }.
    stage.sun is the sun, so a small indoor scene can tighten its shadow box (stage.sun.shadow.camera). */
 (function () {
@@ -126,6 +127,7 @@
   /* ---------- the 3D stage ---------- */
   function make(el, opts) {
     opts = opts || {};
+    if (el && el.style) { var m0 = MOODS[opts.mood] || MOODS.day; el.style.backgroundImage = 'linear-gradient(' + m0[0] + ' 0%,' + m0[1] + ' 42%,' + m0[2] + ' 50%,' + m0[2] + ' 100%)'; }   /* review 14 (G-E1X): while three.js and the world load, the mood's own sky shows at once, never a flat blue screen */
     return (opts.flat ? Promise.resolve(null) : ready()).then(function (T) {
       if (!el) throw new Error('TLStage.make needs an element');
       if (!T) return flatStage(el, opts);
@@ -139,7 +141,7 @@
       renderer.setPixelRatio(Math.min(W.devicePixelRatio || 1, 2)); renderer.setSize(Math.max(2, r0.width), Math.max(2, r0.height));
       renderer.outputColorSpace = T.SRGBColorSpace; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
       renderer.shadowMap.enabled = opts.shadows !== false; renderer.shadowMap.type = T.PCFSoftShadowMap;
-      var canvas = renderer.domElement; canvas.setAttribute('aria-hidden', 'true'); canvas.style.cssText = 'display:block;width:100%;height:100%'; el.appendChild(canvas);
+      var canvas = renderer.domElement; canvas.setAttribute('aria-hidden', 'true'); canvas.style.cssText = 'display:block;width:100%;height:100%;opacity:0' + (reduce ? '' : ';transition:opacity .45s ease'); el.appendChild(canvas);   /* hidden until its first frame is drawn, then it fades in over the painted sky */
       var scene = new T.Scene(), camera = new T.PerspectiveCamera(opts.fov || 55, Math.max(2, r0.width) / Math.max(2, r0.height), 0.1, 900);
       var cache = {}, mats = [], frameFns = [], alive = true, raf = 0, last = 0, t0 = 0;
       var S = { THREE: T, scene: scene, camera: camera, renderer: renderer, canvas: canvas, flat: false, mood: mood, reduce: reduce, time: 0, slow: 0 };
@@ -195,11 +197,12 @@
       var fr = { n: 0, ms: 0, worst: 0, win: [], calls: 0, tris: 0 };
       function loop(now) { if (!alive) return; raf = requestAnimationFrame(loop); var dt = last ? Math.min(0.1, (now - last) / 1000) : 0; last = now; if (!t0) t0 = now; S.time += reduce ? dt * 0.5 : dt;
         for (var i = 0; i < frameFns.length; i++) try { frameFns[i](dt, S.time); } catch (e) { console.error('TLStage frame', e); }
-        var a = performance.now(); renderer.render(scene, camera); var ms = performance.now() - a;
+        var a = performance.now(); renderer.render(scene, camera); var ms = performance.now() - a; if (!opts.hold && canvas.style.opacity === '0') canvas.style.opacity = '1';   /* opts.hold: the game shows the canvas itself (S.show()), e.g. once its library models are in */
         fr.n++; if (dt) { fr.win.push(dt * 1000); if (fr.win.length > 90) fr.win.shift(); } fr.calls = Math.max(fr.calls, renderer.info.render.calls); fr.tris = Math.max(fr.tris, renderer.info.render.triangles); void ms;
         if (fr.win.length === 90 && now - t0 > 3000) { var avg = fr.win.reduce(function (p, q) { return p + q; }, 0) / 90;
           if (avg > 34 && S.slow === 0) { S.slow = 1; renderer.setPixelRatio(1); renderer.shadowMap.enabled = false; mats.forEach(function (m) { m.needsUpdate = true; }); resize(); fr.win = []; t0 = now; }
           else if (avg > 34 && S.slow === 1) { S.slow = 2; fr.win = []; if (opts.onSlow) try { opts.onSlow(); } catch (e) {} } } }
+      S.show = function () { canvas.style.opacity = '1'; };
       S.start = function () { if (!raf) raf = requestAnimationFrame(loop); };
       S.stop = function () { cancelAnimationFrame(raf); raf = 0; last = 0; };
       /* the check log: frames a second, draw calls, triangles, and every plain (untextured) mesh in view */
