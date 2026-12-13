@@ -199,6 +199,10 @@ const HALLS = [
  {id:'profile', name:'Me', css:'#6D28D9', pic:'world-r-room-me', ic:'/pics/ycw-ic-profile.webp', head:'/pics/world-r-room-me.webp',
   lead:'Your trophies, your music, and notes from your rebbe.',
   rooms:[['Talk to my Rebbe','/pics/ycw-ic-talk.webp'],['Music','/pics/ycw-ic-music.webp'],['Olam Haba','/pics/ycw-ic-calm.webp'],['My trophies','/pics/ycw-ic-trophy.webp']]}];
+/* behind the middle door: the subjects (HoS 2026-12-13: "today's lesson ... the middle door also into this ... English, math, elective, vocational ... Kodesh");
+   Vocational: ycb-ic-trades (the HoS allowed it here, 2026-12-13: "That's not a cross ... That's fine.") */
+const TODAY_ROOM = {id:'@today', name:"Today's Lesson", head:'/pics/world-r-room-today.webp',
+ rooms:[['Kodesh','/pics/ycb-ic-chumash.webp'],['English','/pics/ycb-ic-writing.webp'],['Math','/pics/ycb-ic-math.webp'],['Electives','/pics/ycb-ic-electives.webp'],['Vocational','/pics/ycb-ic-trades.webp']]};
 const $ = s => document.querySelector(s), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let boy = null, road = null, busy = false, code = '', T3 = null, ring3 = null;
 if (DEMO) $('#demo').hidden = false;
@@ -268,7 +272,7 @@ document.addEventListener('keydown', e => { if ($('#home').hidden || document.qu
 /* ---------- the pages behind the doors ---------- */
 function openPage(id) {
  closePage(); const h = HALLS.find(x => x.id === id), p = document.createElement('section'); p.className = 'page'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', h ? h.name : "Today's lesson");
- if (h && T3 && !document.body.classList.contains('flat')) { openRoom(h, p); return; }
+ if (T3 && !document.body.classList.contains('flat')) { openRoom(h || TODAY_ROOM, p); return; }
  if (h) p.innerHTML = `<header style="background-image:url(${h.head})"><button type="button" class="quiet home">Home</button><h1>${esc(h.name)}</h1></header><p class="lead">${esc(h.lead)}</p>
   <div class="rooms">${h.rooms.map(r => `<div class="room"><img src="${r[1]}" alt=""><div><b>${esc(r[0])}</b><span>Coming to 2.0</span></div></div>`).join('')}</div>`;
  else p.innerHTML = `<header style="background-image:url(/pics/world-r-room-today.webp)"><button type="button" class="quiet home">Home</button><h1>${esc(boy && boy.today ? boy.today.name : "Today's lesson")}</h1></header>
@@ -285,11 +289,13 @@ async function openRoom(h, p) {
   <div class="rlist">${h.rooms.map((r, i) => `<button type="button" data-ri="${i}">${esc(r[0])}</button>`).join('')}</div>`;
  document.body.appendChild(p); if (road) road.stop();
  const name = p.querySelector('.rname b'), note = p.querySelector('.rname span');
+ const today = h.id === '@today' && boy && boy.today ? boy.today : null, tIx = today ? Math.max(0, h.rooms.findIndex(r => String(today.sub || '').toLowerCase().startsWith(r[0].toLowerCase()))) : 0;
+ const status = i => today && i === tIx ? 'Today: ' + today.name : 'Coming to 2.0';
  const open = i => { note.textContent = h.rooms[i][0] + ' is coming to 2.0'; note.classList.remove('pop'); void note.offsetWidth; note.classList.add('pop'); };
  p.querySelector('.home').addEventListener('click', () => { closePage(); if (road) road.arrive(); }); p.querySelector('.home').focus({preventScroll:true});
  try { const {createRing} = await import('./royal/ring.js'); if (!p.isConnected) return;
-  ring3 = createRing(T3, p.querySelector('.rcv'), {bg: h.head, items: h.rooms.map(r => ({name: r[0], pic: r[1]})), open,
-   front: i => { name.textContent = h.rooms[i][0]; note.textContent = 'Coming to 2.0'; note.classList.remove('pop'); }});
+  ring3 = createRing(T3, p.querySelector('.rcv'), {bg: h.head, items: h.rooms.map(r => ({name: r[0], pic: r[1]})), start: tIx, open,
+   front: i => { name.textContent = h.rooms[i][0]; note.textContent = status(i); note.classList.remove('pop'); }});
  } catch (e) { p.remove(); document.body.classList.add('flat'); openPage(h.id); return; }
  p.querySelector('.rarrow.l').addEventListener('click', () => ring3 && ring3.turn(-1));
  p.querySelector('.rarrow.r').addEventListener('click', () => ring3 && ring3.turn(1));
