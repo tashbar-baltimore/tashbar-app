@@ -14,3 +14,21 @@ Sent by email to the HoS's image account on 2026-12-08 (one numbered list of 10)
 | 8 | `garden-hero-1.png` | the opening (8 s) and the map screen | 1920 x 1080 | DONE 2026-12-11, art/pics/garden-hero.webp (in: the opening and the top of the almanac map) |
 | 9 | `garden-cast-reb-binyomin-1.png` | the guide: story moments, How to do it | 1024 x 1536, transparent cut-out, plus a 3-view sheet | DONE 2026-12-11, art/pics/garden-cast-reb-binyomin.webp (in: the opening, the map and How to do it). The magnifier's top loop came as a small flared cross: retouched to a plain gold ring. The 3-view sheet keeps that cross, so it stays in the Art Inbox and is not in the library |
 | 10 | `garden-bee-1.png` | the glass house (pollination) | 512 x 512, transparent cut-out, 3 wing frames | DONE 2026-12-11, art/pics/garden-bee-1.webp, -2, -3 (in art/, used from the glass house chapter) |
+
+## Order 2 (2026-12-13): the Sun Court to match the hero picture
+
+Review 6 scored the look 2: the court is brown brick with a dark wall, the hero (`garden-hero`) has warm cream flagstones and sandstone. Sent by email to the HoS's image account on 2026-12-13. All four are seamless, seen straight on, even light, no shadows of anything, no text, no people, no symbols.
+
+| # | File name | Screen | Size | Status |
+|---|---|---|---|---|
+| 11 | `garden-tex-flagstone-1.png` | the Sun Court floor | 1024 x 1024, seamless | ordered |
+| 12 | `garden-tex-sandstone-wall-1.png` | the court's low wall, the plinths, the bed edges | 1024 x 1024, seamless | ordered |
+| 13 | `garden-tex-bronze-1.png` | the gnomon, the sun arc, the balls | 1024 x 1024, seamless | ordered |
+| 14 | `garden-tex-weathered-wood-1.png` | the fence boards and the garden cart | 1024 x 1024, seamless | ordered |
+
+Prompts:
+
+11. Painted game texture, seamless tile, seen from straight above: warm cream and honey sandstone flagstones of uneven sizes and shapes (irregular crazy paving), thin soft grey-beige joints with a little moss, gentle worn surfaces, soft morning light, the same warm palette as a sunny storybook garden. No shadows of objects, no text, no people, no symbols, no lines that cross in a plus shape.
+12. Painted game texture, seamless tile, seen straight on: a low garden wall of warm cream sandstone blocks in rough courses, slightly rounded worn edges, light mortar, a few tiny moss spots, soft even light. No text, no people, no symbols.
+13. Painted game texture, seamless tile: warm polished bronze with a soft brushed grain and a few gentle darker patina patches, no engraving, no marks, no text, no symbols.
+14. Painted game texture, seamless tile, seen straight on: vertical boards of sun-faded light oak with soft grain and a few small knots, a thin gap between boards, warm even light. No nails in a cross pattern, no text, no symbols.
