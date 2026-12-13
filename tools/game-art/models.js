@@ -259,6 +259,18 @@ const MODELS = {
     const walk = merge(box(0, h + 0.26, -0.45, w, h + 0.32, 0.45, oak), tex(merge(box(0, h + 0.32, -0.47, 0.04, h + 1.1, -0.43, white), box(w - 0.04, h + 0.32, -0.47, w, h + 1.1, -0.43, white), box(0, h + 1.06, -0.47, w, h + 1.1, -0.43, white), box(0, h + 0.7, -0.47, w, h + 0.73, -0.43, white)), 'game-tex-slate', 0.3));
     const hinge = tex(merge(box(-0.06, 0.3, -0.18, 0.06, 0.55, 0.18, C.funnel), box(-0.06, h - 0.55, -0.18, 0.06, h - 0.3, 0.18, C.funnel)), 'game-tex-slate', 0.4);
     return { parts: [P('leaf', merge(leaf, brace, beam, walk, hinge))] }; },
+  'game-lockgate-4': () => { const w = 2.3, h = 3.2, t = 0.28, oak = '#5e4029', tar = '#1f1f22', white = '#ece6da';   /* review 18 #13: game-lockgate-3 with its seams, iron straps and brace on BOTH faces (from downstream the camera saw the plain back: "a flat brown box with one black line"), a lighter oiled oak so the planks read, and a capping rail; game-lockgate-3 untouched */
+    const zb = (sg, z0, z1) => sg > 0 ? [z0, z1] : [-z1, -z0];
+    const face = sg => { const g = []; for (let x = 0.29; x < w - 0.2; x += 0.29) { const [a0, a1] = zb(sg, t / 2, t / 2 + 0.02); g.push(box(x - 0.015, 0.05, a0, x + 0.015, h - 0.05, a1, '#2e1f15')); }
+      [0.5, 1.4, 2.3].forEach(y => { const [a0, a1] = zb(sg, t / 2, t / 2 + 0.05); g.push(box(0, y, a0, w, y + 0.16, a1, tar)); for (let x = 0.35; x < w - 0.2; x += 0.55) { const [b0, b1] = zb(sg, t / 2 + 0.05, t / 2 + 0.075); g.push(box(x - 0.03, y + 0.05, b0, x + 0.03, y + 0.11, b1, '#55555a')); } });
+      { const [a0, a1] = zb(sg, t / 2, t / 2 + 0.06); g.push(box(0, 0, a0, 0.18, h, a1, tar), box(w - 0.18, 0, a0, w, h, a1, tar)); }
+      const ang = Math.atan2(w - 0.4, 2.6); g.push(xf(box(-0.06, 0, -0.035, 0.06, 2.6, 0.035, tar), v => [0.2 + v[0] * Math.cos(ang) + v[1] * Math.sin(ang), 0.4 + v[1] * Math.cos(ang) - v[0] * Math.sin(ang), v[2] + sg * (t / 2 + 0.09)]));
+      return merge(...g); };
+    const leaf = merge(tex(box(0, 0, -t / 2, w, h, t / 2, oak), 'game-tex-planks', 2.2, '#6a4a32'), tex(merge(face(1), face(-1)), 'game-tex-slate', 0.4, '#2a2a2e'), box(-0.02, h - 0.06, -t / 2 - 0.04, w + 0.02, h, t / 2 + 0.04, '#3a2a1c'));
+    const beam = merge(tex(box(-2.2, h, -0.14, w - 0.1, h + 0.26, 0.14, tar), 'game-tex-slate', 0.5, '#2a2a2e'), box(-2.6, h, -0.145, -2.2, h + 0.265, 0.145, white));
+    const walk = merge(box(0, h + 0.26, -0.45, w, h + 0.32, 0.45, oak), tex(merge(box(0, h + 0.32, -0.47, 0.04, h + 1.1, -0.43, white), box(w - 0.04, h + 0.32, -0.47, w, h + 1.1, -0.43, white), box(0, h + 1.06, -0.47, w, h + 1.1, -0.43, white), box(0, h + 0.7, -0.47, w, h + 0.73, -0.43, white)), 'game-tex-slate', 0.3));
+    const hinge = tex(merge(box(-0.06, 0.3, -0.18, 0.06, 0.55, 0.18, C.funnel), box(-0.06, h - 0.55, -0.18, 0.06, h - 0.3, 0.18, C.funnel)), 'game-tex-slate', 0.4);
+    return { parts: [P('leaf', merge(leaf, beam, walk, hinge))] }; },
   /* the market and dock props (review 11, player item 5: "fruit balls, bottles, crates and cranes are code shapes: library models") */
   'game-crate-2': () => { const w = 0.7, h = 0.5, d = 0.6, x = w / 2, z = d / 2, dk = '#5e4128';   /* a planked shipping crate: base at y = 0, centred */
     const body = tex(box(-x, 0, -z, x, h, z, '#a8794c'), 'game-tex-planks', 0.6, '#a07650');
