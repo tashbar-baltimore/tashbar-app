@@ -126,7 +126,7 @@
       '#tlg .tlg-c-off>.tlk{opacity:1;color:#9aa3b2;background:#eef1f5;box-shadow:none}#tlg .tlg-c-right{border-radius:18px;box-shadow:0 0 0 4px #1f8a4c}',
       '#tlg .tlg-spot{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;max-width:900px}#tlg .tlg-spot .tlk{font-size:clamp(40px,6.4vh,52px);font-weight:700;min-height:0;padding:2px 10px;line-height:1.2;white-space:nowrap}',
       '#tlg .tlg-spot .tlk[aria-pressed="true"]{border-radius:14px;box-shadow:0 0 0 4px #2f6fb5}#tlg .tlg-spot .tlk.tlg-c-right{border-radius:14px;box-shadow:0 0 0 4px #1f8a4c}#tlg .tlg-blocks{grid-template-columns:repeat(6,minmax(52px,74px))}#tlg .tlg-blocks .tlk{font-size:clamp(40px,6.4vh,48px);text-transform:none;padding:0}#tlg .tlg-blocks .tlk-main{grid-column:span 2;font-size:22px}',
-      '#tlg .tlg-q.long{font-size:clamp(22px,3.6vh,32px);white-space:normal;line-height:1.35;letter-spacing:0;font-weight:600;max-width:640px}#tlg .tlg-q.long .tlg-in{min-width:3em}#tlg .tlg-q mark{background:#ffe9a8;color:inherit;border-radius:6px;padding:0 4px}',
+      '#tlg .tlg-q.long{font-size:clamp(22px,3.6vh,32px);white-space:normal;line-height:1.35;letter-spacing:0;font-weight:600;max-width:640px}#tlg .tlg-q.long .tlg-in{min-width:3em}#tlg .tlg-glue{white-space:nowrap}#tlg .tlg-q mark{background:#ffe9a8;color:inherit;border-radius:6px;padding:0 4px}',
       '#tlg .tlg-tag{font-size:15px;font-weight:700;letter-spacing:1px;color:#8a5a12;text-transform:uppercase;margin-bottom:2px}',
       '#tlg .tlg-panel{margin:auto;background:rgba(255,255,255,.96);border-radius:26px;box-shadow:0 16px 50px rgba(20,40,80,.3);padding:22px 26px;width:min(560px,92vw);max-height:86vh;overflow:auto;box-sizing:border-box;text-align:center}',
       '#tlg .tlg-panel h2{margin:4px 0 8px;font-size:30px}#tlg .tlg-panel p{font-size:19px;margin:8px 0;line-height:1.4}',
@@ -377,7 +377,12 @@
     }
     S.say = sh.say || '';
     var inSpan = '<span class="tlg-in' + (fix ? ' fix' : '') + '" id="tlg-in">' + esc(fix ? R.item.a : R.build || R.line || R.slide || R.coins ? '' : (R.typed || '')) + '</span>';
-    var q = spotQ ? spotQ : sh.html != null ? String(sh.html).replace('{in}', inSpan) : esc(sh.pre != null ? sh.pre : sh.text + ' = ') + inSpan + esc(sh.post || '');   /* sh.html: the game's own (escaped) markup, {in} marks the answer's place */
+    var glue = function (a, b) {   /* review 14 (G-E1X): the blank never stands alone on a line; it keeps the word before it and the word after it on its own line */
+      var ma = /(\S+ ?)$/.exec(a), mb = /^( ?[^\s<]+)/.exec(b), wa = ma ? ma[1].slice(ma[1].lastIndexOf('>') + 1) : '', wb = mb ? mb[1] : '';
+      return a.slice(0, a.length - wa.length) + '<span class="tlg-glue">' + wa + inSpan + wb + '</span>' + b.slice(wb.length);
+    };
+    var hs = sh.html != null ? String(sh.html) : null, hi = hs != null ? hs.indexOf('{in}') : -1;
+    var q = spotQ ? spotQ : hs != null ? (hi < 0 ? hs : glue(hs.slice(0, hi), hs.slice(hi + 4))) : glue(esc(sh.pre != null ? sh.pre : sh.text + ' = '), esc(sh.post || ''));   /* sh.html: the game's own (escaped) markup, {in} marks the answer's place */
     paint(topPlay(title, prog, R.streak >= 3 ? k.pill('now', R.streak + ' in a row') : '', pace + (hook('hud', R) || '')) +
       '<div class="tlg-card' + (R.world ? ' tlg-mid' : '') + '" id="tlg-card">' + (sh.tag ? '<div class="tlg-tag">' + esc(sh.tag) + '</div>' : '') + '<div class="tlg-q' + (sh.long ? ' long' : '') + '">' + q + '</div>' +
       '<div class="tlg-sub" id="tlg-sub">' + (extra || '') + '</div>' + (extra ? '' : '<div class="tlg-help">' + k.quiet('How to do it', 'data-tlg="how"', 'tlk-small') + '</div>') + '</div>' +
