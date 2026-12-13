@@ -49,7 +49,7 @@ async function page(pg) {
           const cut = S.cutout(pc, 1.8); cut.position.set(2, 0, -4); S.scene.add(cut);
           const p = S.plate('Answer'); p.position.set(0, 2.6, 5); S.scene.add(p);
           if (S.canvas.style.opacity !== '0') bad(mood + ': the canvas stays hidden until its first frame is drawn (no black flash)');
-          S.start(); await sleep(900);
+          S.start(); await sleep(900); for (let t = 0; t < 21 && getComputedStyle(S.canvas).opacity !== '1'; t++) await sleep(100);   /* the fade is a 0.45 s transition; a busy machine may need longer (up to 3 s) */
           if (getComputedStyle(S.canvas).opacity !== '1') bad(mood + ': the canvas fades in once its first frame is drawn (opacity ' + getComputedStyle(S.canvas).opacity + ')');
           const st = S.stats(), px = S.px(p); out.moods[mood] = { fps: st.fps, calls: st.calls, tris: st.tris, px: Math.round(px) };
           if (st.plain.length) bad(mood + ': plain shapes with no texture: ' + st.plain.slice(0, 4).join(', '));
@@ -61,7 +61,7 @@ async function page(pg) {
       }
       /* hold: a game that waits for its models keeps the canvas hidden until it calls S.show() */
       if (T) { const el = document.createElement('div'); el.style.cssText = 'position:fixed;left:0;top:0;width:400px;height:300px;z-index:99999'; document.body.appendChild(el);
-        try { const S = await TLStage.make(el, { mood: 'day', hold: true }); S.start(); await sleep(400); const o1 = getComputedStyle(S.canvas).opacity; S.show(); await sleep(700); const o2 = getComputedStyle(S.canvas).opacity;
+        try { const S = await TLStage.make(el, { mood: 'day', hold: true }); S.start(); await sleep(400); const o1 = getComputedStyle(S.canvas).opacity; S.show(); let o2 = ''; for (let t = 0; t < 30 && o2 !== '1'; t++) { await sleep(100); o2 = getComputedStyle(S.canvas).opacity; }   /* the fade is a 0.45 s transition; a busy machine may need longer, so wait up to 3 s */
           if (o1 !== '0' || o2 !== '1') bad('hold: the canvas stays hidden until the game calls S.show() (opacity ' + o1 + ' then ' + o2 + ')'); S.destroy(); } catch (e) { bad('hold: ' + String(e).slice(0, 160)); }
         el.remove(); }
       /* the flat version on request */
