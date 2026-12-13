@@ -392,7 +392,7 @@
     var qq = document.querySelector('#tlg .tlg-q'); if (qq && !qq.classList.contains('long') && qq.scrollWidth > qq.clientWidth + 2) {   /* a question that does not fit the card wraps, never runs off it */
       var qf = parseFloat(getComputedStyle(qq).fontSize), qlo = W.innerWidth < 600 ? 40 : 48, qfit = Math.floor(qf * qq.clientWidth / qq.scrollWidth * 10) / 10;   /* one that just misses shrinks first, never below 40 px on a phone or 48 px wide (gamecheck B4); on CI's wider fallback font Sky's 100 ÷ 10 just missed */
       if (qfit >= qlo && qfit < qf) { qq.style.fontSize = qfit + 'px'; if (qq.scrollWidth > qq.clientWidth + 2) qq.style.fontSize = Math.max(qlo, qfit - 1) + 'px'; }
-      if (qq.scrollWidth > qq.clientWidth + 2) { qq.style.fontSize = ''; qq.classList.add('long'); } }
+      if (qq.scrollWidth > qq.clientWidth + 2) { if ((qq.textContent || '').length <= 24) { qq.style.fontSize = qlo + 'px'; qq.style.whiteSpace = 'normal'; qq.style.lineHeight = '1.2'; } else { qq.style.fontSize = ''; qq.classList.add('long'); } } }   /* a short one that still misses wraps at the smallest size (40 px phone, 48 px wide) and never drops to the small font: CI's wider fallback font failed gamecheck B4 on Sky's '100 \u00f7 10 = ___' at 30 px */
     if (R.shut) { var p0 = document.querySelector('#tlg .tlg-pad'); if (p0) { p0.setAttribute('inert', ''); p0.setAttribute('aria-disabled', 'true'); } }   /* the key gate: no key or Tab reaches the keys yet */
   }
   function padOf() { var g = GAMES[S && S.id] || {}; return g.pad || {}; }
