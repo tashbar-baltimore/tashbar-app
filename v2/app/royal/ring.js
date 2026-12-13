@@ -25,7 +25,7 @@ export function createRing(THREE, canvas, o) {
   tex(o.bg, t => { bgM.map = t; bgM.needsUpdate = true; bgAsp = t.image.width / t.image.height; size(true); });
 
   /* the ring */
-  const R = Math.max(2.1, n * .62), STEP = TAU / Math.max(n, 4), wrap = n >= 4;
+  const R = Math.max(2.1, n * .62), STEP = n >= 4 ? TAU / n : TAU / 6, wrap = n >= 4;   /* fewer than four: a fan in front, so none hides behind another */
   const ring = new THREE.Group(); scene.add(ring);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(R * 2.5, R * 2.5), new THREE.MeshBasicMaterial({ map: ringT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .55, toneMapped: false }));
   floor.visible = false;   /* HoS 2026-12-13: only the icons, floating in midair */
@@ -43,7 +43,7 @@ export function createRing(THREE, canvas, o) {
   let idx = Math.max(0, Math.min(n - 1, o.start || 0)), ang = -idx * STEP, drag = null, idleAt = performance.now(), lastFront = -1;
   const mod = (a, m) => ((a % m) + m) % m;
   function front() { return wrap ? mod(Math.round(-ang / STEP), n) : Math.max(0, Math.min(n - 1, Math.round(-ang / STEP))); }
-  function turn(d) { if (wrap) idx += d; else idx = Math.max(0, Math.min(n - 1, idx + d)); idleAt = performance.now(); dirtyN = 4; }
+  function turn(d) { if (wrap) idx += d; else idx = mod(idx + d, n); idleAt = performance.now(); dirtyN = 4; }
   function goTo(i) { if (wrap) { let d = mod(i - mod(idx, n), n); if (d > n / 2) d -= n; idx += d; } else idx = i; idleAt = performance.now(); }
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   function hit(e) { const r = canvas.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(ndc, cam);

@@ -198,7 +198,7 @@ const HALLS = [
  {id:'bank', name:'My Money', css:'#047857', pic:'world-r-room-money', ic:'/pics/ycw-ic-bank.webp', head:'/pics/world-r-room-money.webp',
   lead:'What you earned, and where you can spend it.',
   rooms:[['The Bank','/pics/ycw-ic-bank.webp'],['The Store','/pics/ycb-ic-store.webp'],['The Canteen','/pics/ycb-ic-canteen.webp']]},
- {id:'profile', name:'Me', css:'#6D28D9', pic:'world-r-room-me', ic:'/pics/ycw-ic-profile.webp', head:'/pics/world-r-room-me.webp',
+ {id:'profile', name:'My Room', css:'#6D28D9', pic:'world-r-room-me', ic:'/pics/ycw-ic-profile.webp', head:'/pics/world-r-room-me.webp',
   lead:'Your trophies, your music, and notes from your rebbe.',
   rooms:[['Talk to my Rebbe','/pics/ycw-ic-talk.webp'],['Music','/pics/ycw-ic-music.webp'],['Olam Haba','/pics/ycw-ic-calm.webp'],['My trophies','/pics/ycw-ic-trophy.webp']]}];
 /* behind the middle door: the subjects (HoS 2026-12-13: "today's lesson ... the middle door also into this ... English, math, elective, vocational ... Kodesh");
@@ -215,7 +215,7 @@ function call(fn, ...args) {
   .then(r => r.json()).then(j => { if (!j || !j.ok) throw new Error((j && j.error) || 'no answer'); return j.result; });
 }
 async function signIn(c) {
- if (DEMO) return {kind:'kid', name:'Preview Boy', money:12.5, today:{name:'Factor Hunt', sub:'Math · 0 of 3 done'}};
+ if (DEMO) return {kind:'kid', name:'Preview Boy', money:12.5, today:{name:'Factor Hunt', sub:'Math · 0 of 3 done'}, subjects:['Kodesh','English','Math']};
  const r = await call('msSignInCode', c);
  if (!r || !r.ok) return null;
  if (r.role !== 'kid') return {kind:r.role};
@@ -274,7 +274,9 @@ document.addEventListener('keydown', e => { if ($('#home').hidden || document.qu
 /* ---------- the pages behind the doors ---------- */
 function openPage(id) {
  closePage(); const h = HALLS.find(x => x.id === id), p = document.createElement('section'); p.className = 'page'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', h ? h.name : "Today's lesson");
- if (T3 && !document.body.classList.contains('flat')) { openRoom(h || TODAY_ROOM, p); return; }
+ /* a boy sees only the subjects assigned to him (HoS 2026-12-13); until the server sends his list (boy.subjects), all of them */
+ const mine = !h && boy && Array.isArray(boy.subjects) && boy.subjects.length ? {...TODAY_ROOM, rooms: TODAY_ROOM.rooms.filter(r => boy.subjects.includes(r[0]))} : TODAY_ROOM;
+ if (T3 && !document.body.classList.contains('flat')) { openRoom(h || mine, p); return; }
  if (h) p.innerHTML = `<header style="background-image:url(${h.head})"><button type="button" class="quiet home">Home</button><h1>${esc(h.name)}</h1></header><p class="lead">${esc(h.lead)}</p>
   <div class="rooms">${h.rooms.map(r => `<div class="room"><img src="${r[1]}" alt=""><div><b>${esc(r[0])}</b><span>Coming to 2.0</span></div></div>`).join('')}</div>`;
  else p.innerHTML = `<header style="background-image:url(/pics/world-r-room-today.webp)"><button type="button" class="quiet home">Home</button><h1>${esc(boy && boy.today ? boy.today.name : "Today's lesson")}</h1></header>
