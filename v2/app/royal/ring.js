@@ -28,11 +28,11 @@ export function createRing(THREE, canvas, o) {
   const R = Math.max(2.1, n * .62), STEP = TAU / Math.max(n, 4), wrap = n >= 4;
   const ring = new THREE.Group(); scene.add(ring);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(R * 2.5, R * 2.5), new THREE.MeshBasicMaterial({ map: ringT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .55, toneMapped: false }));
-  floor.rotation.x = -Math.PI / 2; floor.position.y = .01; scene.add(floor);
+  floor.visible = false;   /* HoS 2026-12-13: only the icons, floating in midair */
   const nodes = items.map((it, i) => { const g = new THREE.Group(); ring.add(g); const th = i * STEP; g.position.set(Math.sin(th) * R, 0, Math.cos(th) * R);
-    const disc = new THREE.Mesh(new THREE.CircleGeometry(.62, 48), new THREE.MeshBasicMaterial({ map: discT, transparent: true, toneMapped: false })); disc.rotation.x = -Math.PI / 2; disc.position.y = .03; g.add(disc);
-    const sh = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.5), new THREE.MeshBasicMaterial({ map: shadowT, transparent: true, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.position.y = .02; g.add(sh);
-    const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0, toneMapped: false })); glow.position.y = .8; glow.scale.set(2.2, 2.2, 1); g.add(glow);
+    const disc = new THREE.Mesh(new THREE.CircleGeometry(.62, 48), new THREE.MeshBasicMaterial({ map: discT, transparent: true, toneMapped: false })); disc.visible = false;
+    const sh = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.5), new THREE.MeshBasicMaterial({ map: shadowT, transparent: true, depthWrite: false })); 
+    const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0, toneMapped: false })); glow.visible = false;
     const icM = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: .05, toneMapped: false, side: THREE.DoubleSide, opacity: 0, color: 0xffffff });
     const ic = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), icM); ic.position.y = 1.1; g.add(ic);
     tex(it.pic, t => { icM.map = t; icM.opacity = 1; icM.needsUpdate = true; const a = t.image.width / t.image.height; ic.scale.set(a >= 1 ? 1.15 : 1.15 * a, a >= 1 ? 1.15 / a : 1.15, 1); });
@@ -47,7 +47,7 @@ export function createRing(THREE, canvas, o) {
   function goTo(i) { if (wrap) { let d = mod(i - mod(idx, n), n); if (d > n / 2) d -= n; idx += d; } else idx = i; idleAt = performance.now(); }
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   function hit(e) { const r = canvas.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(ndc, cam);
-    const h = ray.intersectObjects(nodes.flatMap(nd => [nd.ic, nd.disc]), false)[0]; return h ? h.object.userData.i : -1; }
+    const h = ray.intersectObjects(nodes.map(nd => nd.ic), false)[0]; return h ? h.object.userData.i : -1; }
   canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, a: ang, moved: false, t: performance.now() }; canvas.setPointerCapture && canvas.setPointerCapture(e.pointerId); });
   canvas.addEventListener('pointermove', e => { if (drag) { const dx = e.clientX - drag.x; if (Math.abs(dx) > 6) drag.moved = true; if (drag.moved) { ang = drag.a + dx / canvas.clientWidth * 3.2; dirtyN = 4; } }
     else if (e.pointerType === 'mouse') canvas.style.cursor = hit(e) >= 0 ? 'pointer' : ''; });
@@ -69,7 +69,7 @@ export function createRing(THREE, canvas, o) {
     const tall = cam.aspect < 1, f = front();
     nodes.forEach((nd, i) => { const want = i === f ? 1 : 0; nd.f += (want - nd.f) * Math.min(1, dt * 6);
       nd.g.rotation.y = -ang; /* each faces him */
-      const s = .9 + nd.f * .3, hov = reduce ? 0 : (Math.sin(t * 1.4 + i) * .5 + .5) * .08; nd.ic.position.y = nd.ic.scale.y / 2 + .12 + nd.f * .1 + hov;
+      const s = .9 + nd.f * .3, hov = reduce ? 0 : (Math.sin(t * 1.4 + i) * .5 + .5) * .08; nd.ic.position.y = .95 + nd.f * .08 + hov * 1.5;
       nd.ic.rotation.y = reduce ? 0 : Math.sin(t * .9 + i) * (.08 + nd.f * .12); nd.g.scale.setScalar(s);
       nd.glow.material.opacity = nd.f * (.75 + Math.sin(t * 2.2) * .12); nd.glow.position.y = nd.ic.position.y;
       const wp = nd.g.getWorldPosition(new THREE.Vector3()), depth = Math.max(0, Math.min(1, (wp.z + R) / (2 * R))), k = .55 + .45 * depth; nd.ic.material.color.setRGB(k, k, k); nd.disc.material.color.setRGB(k, k, k); });
