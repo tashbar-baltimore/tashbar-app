@@ -122,6 +122,9 @@ const MODELS = {
      by the model itself: three.js GLTFLoader fetches ../pics/<id>.webp next to /models/). New ids; the flat-coloured files above never change. ---- */
   'game-stone-2': () => ({ parts: [P('stone', tex(slab(1.2, 0.35, 1.0, 0.06, C.stone), 'game-tex-goldstone', 3))] }),
   'game-plank-2': () => ({ parts: [P('plank', tex(merge(slab(1.3, 0.12, 0.34, 0.025, C.wood), box(-0.6, -0.08, -0.17, -0.5, 0, 0.17, C.woodDark), box(0.5, -0.08, -0.17, 0.6, 0, 0.17, C.woodDark)), 'game-tex-planks', 1.4))] }),
+  'game-tree-2': () => { rs = 53; const trunk = tex(merge(cyl(0.14, 0.1, 1.3, 7, C.trunk), move(rotX(cyl(0.05, 0.03, 0.6, 5, C.trunk), 0.7), 0, 0.9, 0.12)), 'game-tex-bark', 0.8);   /* review 19 #8: a round leafy tree to stand among the pines (hundreds of identical cones read as cheap) */
+    const crown = tex(merge(move(ico(0.78, 1, C.pine, 0.1, 0.9, true), 0, 1.75, 0), move(ico(0.58, 1, C.pineLight, 0.12, 0.9, true), 0.5, 1.55, 0.15), move(ico(0.55, 1, C.pine, 0.12, 0.9, true), -0.45, 1.6, -0.2), move(ico(0.5, 1, C.pineLight, 0.1, 0.9, true), 0.05, 2.25, 0.1)), 'game-tex-meadow', 1.0, '#8fb878');
+    return { parts: [P('tree', merge(trunk, crown))] }; },
   'game-pine-2': () => ({ parts: [P('pine', merge(tex(cyl(0.12, 0.09, 0.6, 6, C.trunk), 'game-tex-bark', 0.8), tex(merge(cyl(0.85, 0, 1.3, 7, C.pine, { y0: 0.45 }), cyl(0.68, 0, 1.1, 7, C.pineLight, { y0: 1.05 }), cyl(0.48, 0, 0.9, 7, C.pine, { y0: 1.6 })), 'game-tex-meadow', 1.2, '#7fae86')))] }),
   'game-rock-2': () => { rs = 19; return { parts: [P('rock', tex(move(ico(0.55, 1, C.rock, 0.18, 0.7), 0, 0.3, 0), 'game-tex-granite', 1.5))] }; },
   'game-peak-2': () => { rs = 41; const m = tex(xf(ico(4, 1, C.rock, 0.12, 1), v => [v[0], Math.max(0, v[1] * 1.6 + 1.2), v[2]]), 'game-tex-granite', 4);
