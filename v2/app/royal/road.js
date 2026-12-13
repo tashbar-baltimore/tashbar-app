@@ -399,7 +399,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   if(badT>0){ badT-=dt; if(badT<=0){ const n=afterBad==null?0:afterBad; afterBad=null; lit=0; codeLights(0,''); codeIn(n,''); } } }
  let burst=0; const burstS=new THREE.Sprite(sparkMat.clone()); burstS.renderOrder=30; burstS.visible=false; scene.add(burstS);
  const sunS=new THREE.Sprite(sparkMat.clone()); sunS.renderOrder=29; sunS.visible=false; entry.add(sunS); sunS.position.set(0,(2048-1039)*ES,.3);
- function stepCoins(dt,t,tall){ const show=B.mode==='gate'&&B.ph==='stand'||B.mode==='enter'&&!coinsGone;
+ function stepCoins(dt,t,tall){ const show=B.mode==='gate'&&B.ph==='stand'&&intro>=1||B.mode==='enter'&&!coinsGone;
   if(show&&!coinG.visible){ coinG.visible=true; coinsT=0; coins.forEach(c=>{ c.in=reduce?1:0; c.out=0; }); }
   if(!show&&coinG.visible&&B.mode!=='enter'){ coinG.visible=false; }
   if(!coinG.visible) return; coinsT+=dt; layoutCoins(tall);
@@ -422,7 +422,8 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  let laneX=0, idleAt=performance.now();
  /* signing in: he walks up the avenue to the entry doors and waits by the keypad; the right code opens them and he walks on to the plaza */
  let snap=true;
- function wait(){ B.mode='gate'; B.ph=reduce?'stand':'walk'; B.t=0; B.z=ENT+(reduce?1.6:9.5); B.x=0; B.speed=0; laneX=0; B.target=null; B.cb=null; B.cheer=0; Object.values(doors).forEach(o=>{ o.want=0; o.open=0; }); ENTD.want=0; ENTD.open=0; flash=0; snap=true; dropSparks(); lit=0; badT=0; badPend=false; afterBad=null; codeDone=false; coinsGone=false; unlockFx=0; coinG.visible=false; codeLights(0,''); dirty(); }
+ let intro=1;   /* the soaring opening: 0..1 while the camera sweeps down from the sky (HoS 2026-12-13: "much more soaring, much more majestic and breathtaking") */
+ function wait(){ intro=reduce?1:0; B.mode='gate'; B.ph=reduce?'stand':'walk'; B.t=0; B.z=ENT+(reduce?1.6:17); B.x=0; B.speed=0; laneX=0; B.target=null; B.cb=null; B.cheer=0; Object.values(doors).forEach(o=>{ o.want=0; o.open=0; }); ENTD.want=0; ENTD.open=0; flash=0; snap=true; dropSparks(); lit=0; badT=0; badPend=false; afterBad=null; codeDone=false; coinsGone=false; unlockFx=0; coinG.visible=false; codeLights(0,''); dirty(); }
  function enter(){ if(B.mode!=='gate'||reduce){ dropSparks(); codeLights(4,'done'); codeDone=true; arrive(); return; } B.mode='enter'; B.ph='unlock'; B.ut=0; B.pt=0; B.t=0; B.speed=0; dirty(); }
  function arrive(){ B.mode='arrive'; B.t=0; B.z=REST+(reduce?0:9); B.speed=0; B.x=0; laneX=0; B.target=null; B.cb=null; B.cheer=0; Object.values(doors).forEach(o=>{ o.want=0; o.open=reduce?0:o.open; }); flash=0; dirty(); }
  function runTo(id,cb){ const o=doors[id]; if(!o){ cb&&cb(); return; } if(reduce){ cb&&cb(); return; } B.mode='run'; B.ph='walk'; B.t=0; B.target=o; B.cb=cb; B.speed=1.2; dirty(); }
@@ -487,13 +488,20 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   const restDist=tall?29:21.5, restH=tall?7:5.2, lookY=tall?4.4:4.6;
   let cz=B.z+restDist, cy=restH, cx=0, lz=GZ, ly=lookY, lx=0;
   if(B.mode==='gate'){ cz=B.z+(tall?14:10.5); cy=tall?3.4:3.3; cx=0; lx=0; ly=tall?4.4:3.9; lz=B.z-14; }
+  let flyCam=false;
+  if(B.mode==='gate'&&intro<1){ intro=Math.min(1,intro+dt/6.5); const k=1-Math.pow(1-intro,2.4);
+   /* from high over the gardens, the whole palace ahead under the sky, down behind the boy at the gatehouse */
+   const hx=tall?-6:-11, hy=tall?9:7.5, hz=ENT+(tall?46:38), hly=tall?8.5:7.2, hlz=ENT-6;   /* a low sweeping glide in along the avenue: the gatehouse grows tall against the sky */
+   cx=hx*(1-k)+cx*k; cy=hy+(cy-hy)*k; cz=hz+(cz-hz)*k; lx=lx*k; ly=hly+(ly-hly)*k; lz=hlz+(lz-hlz)*k; flyCam=true; }
   if(B.mode==='enter'){ const k=ease(Math.min(1,Math.max(0,(ENT-B.z)/(ENT-REST-5)))), d0=tall?14:10.5, h0=tall?3.4:3.3; cz=B.z+d0+(tall?2:.6)*k; cy=h0+.6*k; ly=(tall?4.4:3.9)+(lookY-(tall?4.4:3.9))*k; lz=B.z-14+(GZ-B.z+14)*k; cx=0; lx=0; }
+  if(B.mode==='enter'&&B.ph==='walk'){ const k=Math.min(1,Math.max(0,(ENT-B.z)/(ENT-REST-5))), q=Math.max(0,(k-.3)/.7), up=Math.sin(q*Math.PI);   /* through the gate the camera soars up and the palace rises into view */
+   cy+=up*(tall?6:4.5); cz+=up*(tall?4:3); ly+=up*(tall?2:1.5); }
   if(B.mode==='arrive'){ cz=B.z+restDist+2*((B.z-REST)/9); }
   if(B.mode==='run'||B.mode==='gone'){ const o=B.target, k=ease(Math.min(1,B.t/2.2)); cz=B.z+restDist-(restDist-6.5)*k; cy=restH-(restH-3)*k; ly=lookY-(lookY-2.4)*k; lz=B.z-14; lx=B.x*k; cx=B.x*k*.9; }
   camPos.set(cx,cy,cz); camLook.set(lx,ly,lz);
   /* on a tall screen the keypad sits at the bottom: lift the picture so the doors stand above it */
   { const vt=B.mode==='gate'?(tall?.07:.1):0; vo=snap?vt:vo+(vt-vo)*Math.min(1,dt*1.5); if(vo>.002){ cam.setViewOffset(lastW,lastH,0,vo*lastH,lastW,lastH); } else if(cam.view&&cam.view.enabled){ cam.clearViewOffset(); } }
-  if(reduce||snap){ cam.position.copy(camPos); snap=false; } else cam.position.lerp(camPos,Math.min(1,dt*3));
+  if(reduce||snap||flyCam){ cam.position.copy(camPos); snap=false; } else cam.position.lerp(camPos,Math.min(1,dt*3));
   cam.lookAt(camLook);
   /* little life */
   if(!reduce){ flags.forEach(m=>m.uniforms.t.value=t); orbHalo.material.opacity=.75+Math.sin(t*2.2)*.25; lamps.forEach((h,i)=>h.material.opacity=.45+Math.sin(t*2+i)*.1);
