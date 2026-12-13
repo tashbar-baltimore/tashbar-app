@@ -1,6 +1,12 @@
 /* Tashbar Learning 2.0: THE ROYAL ROAD, the 3D entrance and home (three.js 0.160, our own copy in ../lib/).
    HoS 2026-12-10: "this is going to be the 2.0 sign in for the 2.0 app". Built first as a 1.0 preview (src/ShWorld.html); this is 2.0's own copy.
    Art from the shared library (art/), named here so v2/build.js copies it:
+   /pics/world-r-gate-1.webp /pics/world-r-gate-2.webp /pics/world-r-gate-3.webp /pics/world-r-gate-4.webp /pics/world-r-entry-1.webp /pics/world-r-entry-2.webp
+   /pics/world-r-door-l.webp /pics/world-r-door-r.webp /pics/world-r-keyplate.webp /pics/world-r-room-today.webp /pics/world-r-room-learning.webp /pics/world-r-room-library.webp /pics/world-r-room-money.webp /pics/world-r-room-me.webp
+   /pics/world-r-sky-1.webp /pics/world-r-sky-2.webp /pics/world-r-sky-3.webp /pics/world-lawn.webp /pics/world-r-avenue.webp /pics/world-r-plaza-1.webp /pics/world-r-plaza-2.webp
+   /pics/world-r-cypress.webp /pics/world-r-lamp.webp /pics/world-r-topiary-cone.webp /pics/world-r-urn.webp /pics/world-r-fountain.webp
+   /pics/world-r-flowerbed-1.webp /pics/world-r-flowerbed-2.webp /pics/world-r-flowerbed-3.webp /pics/world-r-hedge-1.webp /pics/world-r-hedge-2.webp /pics/world-r-hedge-3.webp /pics/world-r-balustrade-1.webp /pics/world-r-balustrade-2.webp
+   /pics/world-r-ari-walk-1.webp /pics/world-r-ari-walk-2.webp /pics/world-r-ari-stand.webp /pics/world-r-ari-door.webp
    /pics/ycw-k-sky-1.webp /pics/ycw-k-sky-2.webp /pics/ycw-k-sky-3.webp /pics/ycw-k-far-1.webp /pics/ycw-k-far-2.webp /pics/ycw-k-far-3.webp /pics/ycw-k-fortress.webp /pics/ycw-k-gate-hd-door-l.webp /pics/ycw-k-gate-hd-door-r.webp /pics/dash-run-ari-1.webp /pics/dash-run-ari-2.webp /pics/dash-moves-ari-1.webp /pics/dash-moves-ari-2.webp /pics/ycw-k-clouds.webp /pics/ycw-k-hall-1.webp /pics/ycw-k-library-1.webp /pics/ycw-k-vault-1.webp /pics/ycw-k-room-1.webp
    /pics/world-sky-pano-1.webp /pics/world-sky-pano-2.webp /pics/world-sky-pano-3.webp /pics/world-lawn.webp /pics/world-marble-path.webp /pics/world-gate-facade-1.webp /pics/world-gate-facade-2.webp /pics/world-gate-facade-3.webp /pics/world-palace-far-1.webp /pics/world-palace-far-2.webp /pics/world-lamp.webp /pics/world-cypress.webp /pics/world-topiary-cone.webp /pics/world-topiary-ball.webp /pics/world-urn-flowers.webp /pics/world-fountain.webp /pics/world-flowerbed.webp /pics/world-hedge.webp /pics/world-light-door.webp /pics/world-ari-walk-1.webp /pics/world-ari-walk-2.webp /pics/world-ari-stand.webp /pics/world-ari-door.webp */
 /* THE ROYAL ROAD (HoS 2026-12-10: "take the Midbar Dash type 3D feel ... as if someone's running through the different parts of the program. Run through
@@ -13,7 +19,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  const R3=new THREE.WebGLRenderer({canvas,antialias:!lite,powerPreference:'high-performance'});
  R3.setPixelRatio(Math.min(window.devicePixelRatio||1,lite?1:1.5)); R3.outputColorSpace=THREE.SRGBColorSpace; R3.toneMapping=THREE.ACESFilmicToneMapping; R3.toneMappingExposure=1.08;
  if(!lite){ R3.shadowMap.enabled=true; R3.shadowMap.type=THREE.PCFSoftShadowMap; }
- const scene=new THREE.Scene(); scene.background=new THREE.Color(0x8CC4F2); scene.fog=new THREE.Fog(0xCFE5FB,70,190);
+ const scene=new THREE.Scene(); scene.background=new THREE.Color(0x63B5F8); scene.fog=new THREE.Fog(0xCFE3F2,80,200);
  const cam=new THREE.PerspectiveCamera(42,1,0.1,700);
  const dirty=()=>{ dirtyN=Math.max(dirtyN,3); };
  /* ---------- pictures ---------- */
@@ -39,13 +45,13 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  const GZ=-18;                                   /* the gate's front */
  function backdrop(names,w,h,y,z,opa){ const t=picTex(names,{max:4096}); const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:!!opa,fog:false,depthWrite:!opa}));
   m.position.set(0,y,z); scene.add(m); return m; }
- { const t=picTex(slices('world-sky-pano',3),{max:4096,fill:'#8CC4F2'}); const m=new THREE.Mesh(new THREE.SphereGeometry(320,48,24),new THREE.MeshBasicMaterial({map:t,side:THREE.BackSide,fog:false,depthWrite:false,toneMapped:false})); m.rotation.y=-.9; m.renderOrder=-2; scene.add(m); }
- backdrop(slices('ycw-k-far',3),330,186,36,-150,true);
+ { const t=picTex(slices('world-r-sky',3),{max:4096,fill:'#63B5F8'}); t.wrapS=THREE.RepeatWrapping; t.repeat.set(2,1);
+   const m=new THREE.Mesh(new THREE.CylinderGeometry(300,300,236,64,1,true),new THREE.MeshBasicMaterial({map:t,side:THREE.BackSide,fog:false,depthWrite:false,toneMapped:false})); m.position.y=108; m.renderOrder=-2; scene.add(m); }
  const cloudT=picTex(['ycw-k-clouds']); const clouds=[];
  for(let i=0;i<0;i++){ const m=new THREE.Mesh(new THREE.PlaneGeometry(36,12),new THREE.MeshBasicMaterial({map:cloudT,transparent:true,depthWrite:false,fog:false,opacity:.92})); m.position.set(i?52:-58,44+i*6,-125); scene.add(m); clouds.push(m); }
  /* ground: lawns to the horizon */
  const grassTex=canvasTex(256,256,(x)=>{ x.fillStyle='#5DAA4E'; x.fillRect(0,0,256,256); for(let i=0;i<2600;i++){ const g=120+Math.random()*80|0; x.fillStyle=`rgba(${60+Math.random()*40|0},${g},${50+Math.random()*30|0},.55)`; x.fillRect(Math.random()*256,Math.random()*256,1.5,2.5); } },[40,40]);
- const lawnT=picTex(['world-lawn'],{max:1024,fill:'#5DAA4E'}); lawnT.wrapS=lawnT.wrapT=THREE.RepeatWrapping; lawnT.repeat.set(40,40);
+ const lawnT=picTex(['world-lawn'],{max:1024,fill:'#4E9A1C'}); lawnT.wrapS=lawnT.wrapT=THREE.RepeatWrapping; lawnT.repeat.set(50,50);
  const ground=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.MeshStandardMaterial({map:lawnT,roughness:.95}));
  ground.rotation.x=-Math.PI/2; ground.position.set(0,-.02,-60); ground.receiveShadow=true; scene.add(ground);
  /* the avenue: cream marble tiles with gold inlay, then the plaza before the gate */
@@ -55,7 +61,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   x.save(); x.translate(256,512); x.rotate(Math.PI/4); x.fillStyle='rgba(201,154,60,.9)'; x.fillRect(-40,-40,80,80); x.fillStyle='#24418F'; x.fillRect(-26,-26,52,52); x.fillStyle='#F2C45A'; x.fillRect(-10,-10,20,20); x.restore(); },[1,7]);
  roadTex.wrapS=THREE.ClampToEdgeWrapping;
  const ROAD_W=7, ROAD_L=84;
- const pathT=picTex(['world-marble-path'],{max:1536,fill:'#F6EEDD'}); pathT.wrapT=THREE.RepeatWrapping; pathT.repeat.set(1,ROAD_L/(ROAD_W*2));
+ const pathT=picTex(['world-r-avenue'],{max:1024,fill:'#F2EADB'}); pathT.wrapT=THREE.RepeatWrapping; pathT.repeat.set(1,ROAD_L/ROAD_W);
  const road=new THREE.Mesh(new THREE.PlaneGeometry(ROAD_W,ROAD_L),new THREE.MeshStandardMaterial({map:pathT,roughness:.35,envMapIntensity:.6}));
  road.rotation.x=-Math.PI/2; road.position.set(0,.01,GZ+12+ROAD_L/2); road.receiveShadow=true; scene.add(road);
  const plazaTex=canvasTex(1024,512,(x,c)=>{ x.drawImage(marbleTex.image,0,0,512,512); x.drawImage(marbleTex.image,512,0,512,512);
@@ -65,17 +71,18 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   ring(150,22,'#24418F'); ring(150,6,'#E6B954'); ring(118,5,'#C99A3C'); x.fillStyle='rgba(36,65,143,.12)'; x.beginPath(); x.ellipse(cx,cy,230,115,0,0,TAU); x.fill();
   for(let i=0;i<16;i++){ const a=i/16*TAU, r=i%2?60:108; x.fillStyle=i%2?'#24418F':'#D9A944'; x.beginPath(); x.moveTo(cx,cy); x.lineTo(cx+Math.cos(a-.12)*30*2,cy+Math.sin(a-.12)*30); x.lineTo(cx+Math.cos(a)*r*2,cy+Math.sin(a)*r); x.lineTo(cx+Math.cos(a+.12)*30*2,cy+Math.sin(a+.12)*30); x.closePath(); x.fill(); } });
  const PLZ_W=34, PLZ_D=12;
- const plaza=new THREE.Mesh(new THREE.PlaneGeometry(PLZ_W,PLZ_D),new THREE.MeshStandardMaterial({map:plazaTex,roughness:.3,envMapIntensity:.7}));
+ const plazaPic=(()=>{ const c=document.createElement('canvas'); c.width=4; c.height=4; const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; c.getContext('2d').fillStyle='#F4EEE4'; c.getContext('2d').fillRect(0,0,4,4);
+  Promise.all(slices('world-r-plaza',2).map(loadImg)).then(ims=>{ if(ims.some(i=>!i)) return; const h=ims[0].naturalHeight, w=ims[0].naturalWidth*2, W=Math.round(h*PLZ_W/PLZ_D), side=(W-w)/2;
+   c.width=W; c.height=h; const x=c.getContext('2d'); x.drawImage(ims[0],side,0); x.drawImage(ims[1],side+ims[0].naturalWidth,0);
+   x.save(); x.translate(side,0); x.scale(-1,1); x.drawImage(c,side,0,side,h,0,0,side,h); x.restore();
+   x.save(); x.translate(W-side,0); x.scale(-1,1); x.drawImage(c,W-2*side,0,side,h,-side,0,side,h); x.restore(); t.dispose(); t.needsUpdate=true; dirty(); }); return t; })();
+ const plaza=new THREE.Mesh(new THREE.PlaneGeometry(PLZ_W,PLZ_D),new THREE.MeshStandardMaterial({map:plazaPic,roughness:.25,envMapIntensity:.7}));
  plaza.rotation.x=-Math.PI/2; plaza.position.set(0,.02,GZ+PLZ_D/2); plaza.receiveShadow=true; scene.add(plaza);
  /* low gold-trimmed curbs along the avenue */
  [-1,1].forEach(s=>{ const c=new THREE.Mesh(new THREE.BoxGeometry(.28,.22,ROAD_L-0.2),GOLD); c.position.set(s*(ROAD_W/2+.14),.11,GZ+12+ROAD_L/2); scene.add(c); });
  /* ---------- the avenue's furniture: balustrades, urns, cypresses, lamps, flowers, banners ---------- */
  const balG=new THREE.LatheGeometry([[0,0],[.12,0],[.12,.06],[.07,.12],[.1,.3],[.13,.42],[.07,.6],[.1,.66],[.12,.72],[0,.72]].map(p=>new THREE.Vector2(p[0],p[1])),10);
  const FROM=GZ+13, TO=GZ+12+ROAD_L-2, SIDE=ROAD_W/2+1.1;
- { const n=Math.floor((TO-FROM)/.42), inst=new THREE.InstancedMesh(balG,MARBLE,n*2), m4=new THREE.Matrix4(); let k=0;
-   [-1,1].forEach(s=>{ for(let i=0;i<n;i++){ m4.makeTranslation(s*SIDE,0,FROM+i*.42); inst.setMatrixAt(k++,m4); } }); scene.add(inst);
-   [-1,1].forEach(s=>{ const rail=new THREE.Mesh(new THREE.BoxGeometry(.34,.12,TO-FROM),MARBLE); rail.position.set(s*SIDE,.78,(FROM+TO)/2); scene.add(rail);
-     const base=new THREE.Mesh(new THREE.BoxGeometry(.4,.1,TO-FROM),MARBLE); base.position.set(s*SIDE,.05,(FROM+TO)/2); scene.add(base); }); }
  const urnG=new THREE.LatheGeometry([[0,0],[.18,0],[.12,.08],[.1,.16],[.24,.3],[.28,.44],[.2,.56],[.24,.6],[0,.6]].map(p=>new THREE.Vector2(p[0],p[1])),16);
  const postG=new THREE.BoxGeometry(.5,1,.5), FLW=[0xF06292,0xBA68C8,0xFFFFFF,0xFFB74D,0xE57373];
  const flowerG=new THREE.SphereGeometry(.12,6,4); const flowers=new THREE.InstancedMesh(flowerG,new THREE.MeshStandardMaterial({roughness:.8}),900); let fk=0; const fm=new THREE.Matrix4(), fc=new THREE.Color();
@@ -96,18 +103,20 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  /* topiaries by the path: clipped cones and balls in marble pots with gold rims (a royal garden) */
  const coneG=new THREE.ConeGeometry(.62,2.1,20,1), ballG=new THREE.SphereGeometry(.55,20,14), potG=new THREE.CylinderGeometry(.5,.38,.6,18), rimG=new THREE.TorusGeometry(.5,.05,6,24);
  const TOP=new THREE.MeshStandardMaterial({color:0x2F7D4A,roughness:.7});
- function topiary(x,z,kind){ prop(kind?'world-topiary-cone':'world-topiary-ball',x,0,z,kind?2.9:2.6); }
+ function topiary(x,z,kind){ prop('world-topiary-cone',x,0,z,2.7); }
  function topiary3d(x,z,kind){ const g=new THREE.Group(); const pot=new THREE.Mesh(potG,MARBLE); pot.position.y=.3; g.add(pot); const rim=new THREE.Mesh(rimG,GOLD); rim.rotation.x=Math.PI/2; rim.position.y=.6; g.add(rim);
   if(kind){ const c=new THREE.Mesh(coneG,TOP); c.position.y=1.65; c.castShadow=true; g.add(c); } else { const b1=new THREE.Mesh(ballG,TOP); b1.position.y=1.15; b1.castShadow=true; g.add(b1); const b2=new THREE.Mesh(ballG,TOP); b2.scale.setScalar(.6); b2.position.y=2; g.add(b2); }
   g.position.set(x,0,z); scene.add(g); }
  /* painted garden pieces (world-*): pictures that stand up and face us */
- const propT={}; const propTex=n=>propT[n]||(propT[n]=picTex([n],{max:2048}));
- const ASP={'world-lamp':.155,'world-cypress':.176,'world-topiary-cone':.458,'world-topiary-ball':.515,'world-urn-flowers':.96,'world-fountain':.99};
+ const RP={'world-lamp':'world-r-lamp','world-cypress':'world-r-cypress','world-topiary-cone':'world-r-topiary-cone','world-topiary-ball':'world-r-topiary-cone','world-urn-flowers':'world-r-urn','world-fountain':'world-r-fountain','world-flowerbed':['world-r-flowerbed',3],'world-hedge':['world-r-hedge',3],'world-balustrade':['world-r-balustrade',2]};
+ const propT={}; const propTex=n=>{ const r=RP[n]||n; return propT[n]||(propT[n]=picTex(Array.isArray(r)?slices(r[0],r[1]):[r],{max:4096})); };
+ const ASP={'world-lamp':.146,'world-cypress':.176,'world-topiary-cone':.42,'world-topiary-ball':.42,'world-urn-flowers':.94,'world-fountain':1.333};
  const propG=new THREE.PlaneGeometry(1,1).translate(0,.5,0), shadowG=new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2), shadowM=new THREE.MeshBasicMaterial({map:blobTex,transparent:true,depthWrite:false,opacity:.8});
  function prop(n,x,y,z,h,parent){ /* a painted piece standing upright (it does not tip with the camera), with a soft shadow at its foot */
   const m=new THREE.Mesh(propG,new THREE.MeshBasicMaterial({map:propTex(n),transparent:true,alphaTest:.35,toneMapped:false})); m.scale.set(h*ASP[n],h,1); m.position.set(x,y,z); (parent||scene).add(m);
   const w=h*ASP[n]; const sh=new THREE.Mesh(shadowG,shadowM); sh.scale.set(w*1.25,1,Math.min(1.6,w*.55)); sh.position.set(x+w*.12,y+.025,z+.05); (parent||scene).add(sh); return m; }
  function strip(n,x0,x1,y,z,asp,parent){ const w=Math.abs(x1-x0), h=w/asp; const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:propTex(n),transparent:true,alphaTest:.35,toneMapped:false})); m.position.set((x0+x1)/2,y+h/2,z); (parent||scene).add(m); return m; }
+ { const L=4.4, h=L/4.938; for(let z=FROM+L/2; z<TO; z+=L) [-1,1].forEach(k=>{ const m=new THREE.Mesh(new THREE.PlaneGeometry(L,h),new THREE.MeshBasicMaterial({map:propTex('world-balustrade'),transparent:true,alphaTest:.35,toneMapped:false,side:THREE.DoubleSide})); m.position.set(k*SIDE,h/2,z); m.rotation.y=-k*Math.PI/2; scene.add(m); }); }
  const lamps=[];
  function lamp(x,z){ prop('world-lamp',x,0,z,4.4); const h=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.55})); h.scale.set(1.5,1.5,1); h.position.set(x,4.4*.86,z+.05); scene.add(h); lamps.push(h); }
  function lamp3d(x,z){ const g=new THREE.Group(); const p=new THREE.Mesh(new THREE.CylinderGeometry(.07,.1,3.4,8),GOLD); p.position.y=1.7; g.add(p);
@@ -117,9 +126,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   const h=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.55})); h.scale.set(1.6,1.6,1); h.position.y=3.55; g.add(h); lamps.push(h);
   g.position.set(x,0,z); scene.add(g); }
  for(let z=FROM+1, i=0; z<TO; z+=6, i++){ [-1,1].forEach(s=>{
-   const post=new THREE.Mesh(postG,MARBLE); post.position.set(s*SIDE,.5,z); scene.add(post);
-   prop('world-urn-flowers',s*SIDE,1,z,1.25);
-   { const m=strip('world-flowerbed',0,5.9,0,0,8.66); m.position.set(s*(SIDE+1.05),m.position.y,z+.3); m.rotation.y=-s*Math.PI/2; }   /* a painted flower bed along the rail, facing the avenue */
+   { const m=strip('world-flowerbed',0,5.9,0,0,6.41); m.position.set(s*(SIDE+1.05),m.position.y,z+.3); m.rotation.y=-s*Math.PI/2; }   /* a painted flower bed along the rail, facing the avenue */
    if(i%2===0) topiary(s*(SIDE+2.4),z+3,i%4===0); else lamp(s*(SIDE+2.4),z+3); }); }
  /* rows of trees further out, so the lawns are a park */
  for(let z=GZ-6; z<TO; z+=5.5){ [-1,1].forEach(s=>{ if(z>GZ+8) cypress(s*(SIDE+7+Math.random()*1.5),z+Math.random()*2,6.5+Math.random()*1.5); cypress(s*(17.5+Math.random()*3),z+Math.random()*3,7+Math.random()*2.5); }); }
@@ -127,9 +134,11 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  const gate=new THREE.Group(); gate.position.z=GZ; scene.add(gate);
  const deco=new THREE.Group(); gate.add(deco); const codeBits=[]; let painted=false;   /* the gate built in code: shown until the painted front (world-gate-facade) comes */
  const WALL_W=31, WALL_H=8, WALL_D=1.4;
- const DOOR={map:{x:-10.82},library:{x:-5.66},bank:{x:5.65},profile:{x:10.82},'@today':{x:0}};   /* the doorways of world-gate-facade */
- const size=id=>id==='@today'?{lw:1.99,lh:3.1}:{lw:1.35,lh:2.76};      /* one door leaf: width, height (the painted leaves are about 1:1.9) */
- const archTop=id=>{ const s=size(id); return s.lh+s.lw; };
+ /* the doorways of world-r-gate, measured (px of 4096: centre, width, top; plate centre y, width): one door each */
+ const GS=.00882, GM={map:[817,350,1496,1449.5,221],library:[1395,324,1496,1449.5,212],'@today':[2048,503,1479,1429,268],bank:[2699,328,1496,1449.5,214],profile:[3277,347,1496,1449.5,222]};
+ const DOOR={}; Object.keys(GM).forEach(id=>{ const g=GM[id]; DOOR[id]={x:(g[0]-2048)*GS,lw:g[1]*GS/2,lh:(2048-g[2])*GS,py:(2048-g[3])*GS,pw:g[4]*GS}; });
+ const size=id=>({lw:DOOR[id].lw,lh:DOOR[id].lh});      /* one door leaf: width, height */
+ const archTop=id=>size(id).lh;
  { const sh=new THREE.Shape(); sh.moveTo(-WALL_W/2,0); sh.lineTo(WALL_W/2,0); sh.lineTo(WALL_W/2,WALL_H); sh.lineTo(-WALL_W/2,WALL_H); sh.closePath();
    Object.keys(DOOR).forEach(id=>{ const s=size(id), x=DOOR[id].x, w=s.lw, h=s.lh; const p=new THREE.Path(); p.moveTo(x-w,0); p.lineTo(x-w,h); p.absarc(x,h,w,Math.PI,0,true); p.lineTo(x+w,0); p.closePath(); sh.holes.push(p); });
    const g=new THREE.ExtrudeGeometry(sh,{depth:WALL_D,bevelEnabled:false,curveSegments:24}); const uv=g.attributes.uv; for(let i=0;i<uv.count;i++) uv.setXY(i,uv.getX(i)*.12,uv.getY(i)*.12);
@@ -160,14 +169,12 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  const dome=new THREE.Mesh(new THREE.SphereGeometry(2.25,40,20,0,TAU,0,Math.PI/2),GOLD); dome.position.set(0,TH+3.3,-WALL_D/2-1.2); deco.add(dome);
  const orb=new THREE.Mesh(new THREE.SphereGeometry(.38,20,14),new THREE.MeshBasicMaterial({color:0xFFF3C4})); orb.position.set(0,TH+5.95,-WALL_D/2-1.2); deco.add(orb);
  const orbHalo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})); orbHalo.scale.set(3.6,3.6,1); orbHalo.position.copy(orb.position); deco.add(orbHalo);
- /* the painted gate front (world-gate-facade, 4096x2048: doorways measured at x 821/1406/2046/2688/3274, bottoms at y 1862) */
- { const S=.00882, t=picTex(slices('world-gate-facade',3),{max:4096,onload:()=>{ painted=true; deco.visible=false; codeBits.forEach(m=>m.visible=false); }});
-   const m=new THREE.Mesh(new THREE.PlaneGeometry(4096*S,2048*S),new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.4,toneMapped:false}));
-   m.position.set(-2*S,(1862-1024)*S,.06); gate.add(m); }
- /* the palace on its hill, far off to the side (world-palace-far) */
- { const t=picTex(slices('world-palace-far',2),{max:4096}); const m=new THREE.Mesh(new THREE.PlaneGeometry(48,21.8),new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.3,depthWrite:false,toneMapped:false})); m.position.set(-46,8.5,-64); m.renderOrder=-1; gate.add(m); }
+ /* the palace front (world-r-gate, 4 slices of 4000x2000): its doorways are empty, the doors and rooms are set in behind */
+ { const t=picTex(slices('world-r-gate',4),{max:4096,onload:()=>{ painted=true; deco.visible=false; codeBits.forEach(m=>m.visible=false); }});
+   const m=new THREE.Mesh(new THREE.PlaneGeometry(4096*GS,2048*GS),new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.4,toneMapped:false}));
+   m.position.set(0,1024*GS,.06); gate.add(m); }
  /* flower beds at the foot of the gate, hedges along the front of the plaza, fountains on the lawns */
- [-1,1].forEach(k=>{ strip('world-flowerbed',k*12.5,k*17.2,-.05,.5,8.66,gate); strip('world-hedge',k*(ROAD_W/2+1.4),k*17,0,12.2,10.6,gate); prop('world-fountain',k*20.5,0,GZ+5,3.8); });
+ [-1,1].forEach(k=>{ strip('world-flowerbed',k*12.5,k*17.2,-.05,.5,6.41,gate); strip('world-hedge',k*(ROAD_W/2+1.4),k*17,0,12.2,10.91,gate); prop('world-fountain',k*20.5,0,GZ+5,3.8); });
  /* banners: one in each hall's colour between the doors (waving) */
  const BANNER_V='uniform float t;varying vec2 vUv;void main(){vUv=uv;vec3 p=position;float k=1.-uv.y;p.z+=sin(uv.y*5.+t*2.2)*.08*k+sin(uv.x*3.+t*1.7)*.03;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}';
  const BANNER_F='uniform sampler2D map;varying vec2 vUv;void main(){vec4 c=texture2D(map,vUv);if(c.a<.5)discard;float s=.85+.15*sin(vUv.x*3.1416);gl_FragColor=vec4(c.rgb*s,1.);}';
@@ -199,7 +206,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   /* the outer stile darker, a long soft gleam of varnish */
   const e=x.createLinearGradient(0,0,512,0); e.addColorStop(side<0?0:1,'rgba(0,0,0,.35)'); e.addColorStop(.15,'rgba(0,0,0,0)'); e.addColorStop(side<0?1:0,'rgba(0,0,0,0)'); x.fillStyle=e; x.fillRect(0,0,512,1024);
   const v=x.createLinearGradient(0,0,512,0); v.addColorStop(.25,'rgba(255,220,190,0)'); v.addColorStop(.38,'rgba(255,220,190,.10)'); v.addColorStop(.5,'rgba(255,220,190,0)'); x.fillStyle=v; x.fillRect(0,0,512,1024); }); }
- const leafL=mahogany(-1), leafR=mahogany(1), LEAFM=t=>new THREE.MeshStandardMaterial({map:t,roughness:.3,metalness:.05,envMapIntensity:1.1}), WOOD=new THREE.MeshStandardMaterial({color:0x34120A,roughness:.4});
+ const leafL=picTex(['world-r-door-l'],{max:1024,fill:'#5A1E12'}), leafR=picTex(['world-r-door-r'],{max:1024,fill:'#5A1E12'}), LEAFM=t=>new THREE.MeshStandardMaterial({map:t,roughness:.3,metalness:.05,envMapIntensity:1.1}), WOOD=new THREE.MeshStandardMaterial({color:0x34120A,roughness:.4});
  function fanTex(css){ return canvasTex(512,256,(x)=>{ x.fillStyle='#E2B65A'; x.fillRect(0,0,512,256); const g=x.createRadialGradient(256,256,10,256,256,256); g.addColorStop(0,'#FFF6D6'); g.addColorStop(.6,'#F2C45A'); g.addColorStop(1,'#B4842E'); x.fillStyle=g; x.beginPath(); x.arc(256,256,256,Math.PI,0); x.fill();
   for(let i=0;i<13;i++){ const a=Math.PI+(i+.5)/13*Math.PI; x.strokeStyle='rgba(120,80,20,.55)'; x.lineWidth=4; x.beginPath(); x.moveTo(256,256); x.lineTo(256+Math.cos(a)*250,256+Math.sin(a)*250); x.stroke(); }
   x.fillStyle=css; x.beginPath(); x.arc(256,256,70,Math.PI,0); x.fill(); x.strokeStyle='#F2C45A'; x.lineWidth=10; x.beginPath(); x.arc(256,256,70,Math.PI,0); x.stroke(); x.beginPath(); x.arc(256,256,250,Math.PI,0); x.stroke(); }); }
@@ -212,25 +219,29 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   const cut=(t,size,y,wt)=>{ let f=size; const set=()=>{ x.font=`${wt} ${f}px Cinzel, 'Trajan Pro', Georgia, serif`; }; set(); while(x.measureText(t).width>W-150&&f>24){ f-=2; set(); }
    x.textAlign='center'; x.textBaseline='middle'; x.fillStyle='rgba(0,0,20,.6)'; x.fillText(t,W/2+3,y+4); x.fillStyle=goldG(x,0,y-f/2,0,y+f/2); x.fillText(t,W/2,y); };
   if(kicker){ cut(kicker.toUpperCase(),50,H*.3,700); cut(title.toUpperCase(),104,H*.64,800); } else cut(title.toUpperCase(),132,H*.52,800); }
- function plateMesh(w,title,kicker){ const W=1024,H=320, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); plateDraw(x,W,H,title,kicker);
-  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8;
-  const face=new THREE.MeshStandardMaterial({map:t,metalness:.35,roughness:.3,envMapIntensity:1,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.45});
-  const m=new THREE.Mesh(new THREE.BoxGeometry(w,w/3.2,.05),[GOLD,GOLD,GOLD,GOLD,face,GOLD]); m.castShadow=true;
-  m.userData.set=(ti,k)=>{ plateDraw(x,W,H,ti,k); t.needsUpdate=true; dirty(); m.userData.text=[ti,k]; }; m.userData.text=[title,kicker];
-  if(document.fonts&&document.fonts.load) document.fonts.load('800 80px Cinzel').then(()=>m.userData.set(...m.userData.text)).catch(()=>{});
+ function plateMesh(w,h,title){ const W=1024,H=Math.round(1024*h/w), c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
+  const draw=t=>{ x.clearRect(0,0,W,H); let f=Math.round(H*.62); const set=()=>{ x.font=`700 ${f}px Cinzel, 'Trajan Pro', Georgia, serif`; }; set(); while(x.measureText(t).width>W*.86&&f>12){ f-=2; set(); }
+   x.textAlign='center'; x.textBaseline='middle'; x.fillStyle='rgba(0,0,25,.55)'; x.fillText(t,W/2+2,H*.54+3); x.fillStyle=goldG(x,0,H*.54-f/2,0,H*.54+f/2); x.fillText(t,W/2,H*.54); };
+  const tex=new THREE.CanvasTexture(c); tex.colorSpace=THREE.SRGBColorSpace; tex.anisotropy=8;
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,toneMapped:false}));
+  m.renderOrder=5;   /* after the painted front, so the letters sit on its plate */
+  m.userData.paint=f=>{ f(x,W,H); tex.needsUpdate=true; try{ dirty(); }catch(e){} };
+  m.userData.set=t=>{ m.userData.text=t; draw(String(t||'').toUpperCase()); tex.needsUpdate=true; dirty(); }; m.userData.text=title; draw(String(title||'').toUpperCase());
+  if(document.fonts&&document.fonts.load) document.fonts.load('700 80px Cinzel').then(()=>m.userData.set(m.userData.text)).catch(()=>{});
   return m; }
+ const ROOM={map:'world-r-room-learning',library:'world-r-room-library','@today':'world-r-room-today',bank:'world-r-room-money',profile:'world-r-room-me'};
+ function roomTex(n,aspect){ const t=picTex([n],{max:1100}); const k=Math.min(1,aspect/1.5); t.repeat.set(k,1); t.offset.set((1-k)/2,0); return t; }
  const doors={}, HNAME={};
  function door(id,css,pic){ const s=size(id), x=DOOR[id].x, g=new THREE.Group(); g.position.set(x,0,0); gate.add(g);
-  const D=WALL_D;
+  const D=0;
   /* the room behind: a short tunnel and the hall's painting at its end, lit */
   const tun=new THREE.Mesh(new THREE.BoxGeometry(s.lw*2,archTop(id)+.2,5,1,1,1),new THREE.MeshBasicMaterial({color:0xF1E2C2,side:THREE.BackSide})); tun.position.set(0,(archTop(id)+.2)/2,-D-2.5); g.add(tun);
-  const room=new THREE.Mesh(new THREE.PlaneGeometry(s.lw*2,archTop(id)+.2),new THREE.MeshBasicMaterial({map:pic?picTex([pic]):null,color:pic?0xffffff:0xFFF4D0,fog:false})); room.position.set(0,(archTop(id)+.2)/2,-D-4.95); g.add(room);
+  const room=new THREE.Mesh(new THREE.PlaneGeometry(s.lw*2,archTop(id)+.2),new THREE.MeshBasicMaterial({map:roomTex(ROOM[id],s.lw*2/(archTop(id)+.2)),fog:false,toneMapped:false})); room.position.set(0,(archTop(id)+.2)/2,-D-4.95); g.add(room);
   const fl=new THREE.Mesh(new THREE.PlaneGeometry(s.lw*2+.6,D+5.2),MARBLE); fl.rotation.x=-Math.PI/2; fl.position.set(0,.03,-(D+5.2)/2+.05); g.add(fl);
   const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0})); glow.scale.set(s.lw*5,s.lw*5,1); glow.position.set(0,s.lh*.7,.4); g.add(glow);
   /* the fan of gold in the arch over the leaves */
-  const fan=new THREE.Mesh(new THREE.CircleGeometry(s.lw+.12,32,0,Math.PI),new THREE.MeshStandardMaterial({map:fanTex(css),metalness:.55,roughness:.35})); fan.position.set(0,s.lh,-.12); g.add(fan);
   /* the leaves: hinged at the outer edges, they swing in */
-  const mk=(tex,side)=>{ const piv=new THREE.Group(); piv.position.set(side*s.lw,0,-D*.5); g.add(piv); const m=new THREE.Mesh(new THREE.BoxGeometry(s.lw,s.lh,.12),[WOOD,WOOD,WOOD,WOOD,LEAFM(tex),LEAFM(tex)]);
+  const mk=(tex,side)=>{ const piv=new THREE.Group(); piv.position.set(side*s.lw,0,-.03); g.add(piv); const m=new THREE.Mesh(new THREE.BoxGeometry(s.lw,s.lh,.12),[WOOD,WOOD,WOOD,WOOD,LEAFM(tex),LEAFM(tex)]);
    m.position.set(-side*s.lw/2,s.lh/2,0); m.castShadow=true; piv.add(m); return piv; };
   const L=mk(leafL,-1), Rr=mk(leafR,1);
   /* gold arch frame */
@@ -242,27 +253,33 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   const st=new THREE.Mesh(new THREE.BoxGeometry(s.lw*2+1.2,.18,.9),MARBLE); st.position.set(0,.09,.45); st.receiveShadow=true; g.add(st);
   const ld=new THREE.Mesh(new THREE.PlaneGeometry(s.lw*2.3,(s.lh+s.lw)*1.12),new THREE.MeshBasicMaterial({map:propTex('world-light-door'),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0,toneMapped:false,fog:false})); ld.position.set(0,(s.lh+s.lw)*.53,-D*.5-.1); g.add(ld);
   [arc,key,keyG,st].concat(g.children.filter(c=>c.userData.side)).forEach(m=>{ codeBits.push(m); if(painted) m.visible=false; });
-  const plate=plateMesh(s.lw*1.8,id==='@today'?'Today':(HNAME[id]||id),id==='@today'?"Today's lesson":null); plate.position.set(0,s.lh+s.lw*.28+.12,-.06); g.add(plate);
+  const plate=plateMesh(DOOR[id].pw*.94,DOOR[id].pw*.94/4.6,id==='@today'?'Today':(HNAME[id]||id)); plate.position.set(0,DOOR[id].py,.075); g.add(plate);
   g.userData.id=id; const o={id,g,L,R:Rr,glow,ld,open:0,want:0,x,s,css,plate}; doors[id]=o; return o; }
- function setPlate(id,title,kicker){ const o=doors[id]; if(o) o.plate.userData.set(title,kicker); }
+ let rattle=0;
+ function codeLights(n,state){ const pl=ENTD.plate; if(!pl||(codeDone&&state!=='done')) return; pl.userData.paint((x,W,H)=>{ x.clearRect(0,0,W,H); const r=H*.24, gap=W*.17, y=H*.52;
+  for(let i=0;i<4;i++){ const cx=W/2+(i-1.5)*gap; x.beginPath(); x.arc(cx,y,r,0,TAU);
+   if(i<n){ const bad=state==='bad', g=x.createRadialGradient(cx-r*.3,y-r*.3,1,cx,y,r*1.6); g.addColorStop(0,bad?'#FFD0D0':'#FFF8DC'); g.addColorStop(.5,bad?'#E0424A':'#F4C24E'); g.addColorStop(1,bad?'rgba(160,20,30,0)':'rgba(200,140,30,0)'); x.shadowColor=bad?'#FF4050':'#FFD86A'; x.shadowBlur=r*1.4; x.fillStyle=g; x.fill(); x.shadowBlur=0; }
+   x.lineWidth=r*.22; x.strokeStyle=goldG(x,0,y-r,0,y+r); x.beginPath(); x.arc(cx,y,r,0,TAU); x.stroke(); } }); if(state==='bad') rattle=1; }
+ let codeDone=false;
+ function setPlate(id,title){ const o=doors[id]; if(o) o.plate.userData.set(title); }
  door('@today','#B8862B',null);
  /* the middle door opens on gold light; a soft sun stands in it */
- { const o=doors['@today']; const sun=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})); sun.scale.set(7,7,1); sun.position.set(0,2.6,-WALL_D-4.6); o.g.add(sun); }
- /* ---------- the entry: the gate's middle bay again, out on the avenue (world-gate-facade, px 1604-2496); its doors carry the keypad ---------- */
+ /* ---------- the entry: a gatehouse out on the avenue (world-r-entry); its right door carries the keypad ---------- */
  const ENT=12, entry=new THREE.Group(); entry.position.z=ENT; scene.add(entry);
- const ENTD={lw:1.99,lh:3.1,open:0,want:0};
- { const S=.00882, x0=1604, x1=2496, t=picTex(slices('world-gate-facade',3),{max:2400,crop:[x0/4096,x1/4096]});
-   const m=new THREE.Mesh(new THREE.PlaneGeometry((x1-x0)*S,2048*S),new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.4,toneMapped:false}));
-   m.position.set(((x0+x1)/2-2046)*S,(1862-1024)*S,.06); entry.add(m);
-   const fan=new THREE.Mesh(new THREE.CircleGeometry(ENTD.lw+.12,32,0,Math.PI),new THREE.MeshStandardMaterial({map:fanTex('#1E3A8A'),metalness:.55,roughness:.35})); fan.position.set(0,ENTD.lh,-.12); entry.add(fan);
-   const mk=(tex,side)=>{ const piv=new THREE.Group(); piv.position.set(side*ENTD.lw,0,-.04); entry.add(piv); const d=new THREE.Mesh(new THREE.BoxGeometry(ENTD.lw,ENTD.lh,.12),[WOOD,WOOD,WOOD,WOOD,LEAFM(tex),LEAFM(tex)]);
+ const ES=4.0/833, ENTD={lw:2.0,lh:(2048-1155)*ES,open:0,want:0};
+ { const t=picTex(slices('world-r-entry',2),{max:2048});
+   const m=new THREE.Mesh(new THREE.PlaneGeometry(2048*ES,2048*ES),new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.4,toneMapped:false}));
+   m.position.set((1024-1023)*ES,1024*ES,.06); entry.add(m);
+   const p1=plateMesh(701*ES*.92,701*ES*.92/6.4,'Tashbar'); p1.position.set(0,(2048-678.5)*ES,.075); entry.add(p1);
+   const p2=plateMesh(423*ES*.92,423*ES*.92/5.9,''); p2.position.set(0,(2048-1039)*ES,.075); entry.add(p2); ENTD.plate=p2; codeLights(0,'');
+   const mk=(tex,side)=>{ const piv=new THREE.Group(); piv.position.set(side*ENTD.lw,0,-.03); entry.add(piv); const d=new THREE.Mesh(new THREE.BoxGeometry(ENTD.lw,ENTD.lh,.12),[WOOD,WOOD,WOOD,WOOD,LEAFM(tex),LEAFM(tex)]);
     d.position.set(-side*ENTD.lw/2,ENTD.lh/2,0); d.castShadow=true; piv.add(d); return piv; };
    ENTD.L=mk(leafL,-1); ENTD.R=mk(leafR,1);
-   /* clipped hedges run off to either side, with a cypress at each corner and a lamp before it */
-   [-1,1].forEach(k=>{ strip('world-hedge',k*3.9,k*16,0,-.1,10.6,entry); prop('world-cypress',k*4.7,0,-.4,6.4,entry); prop('world-lamp',k*3.2,0,1.6,3.6,entry); prop('world-urn-flowers',k*2.75,0,.7,1.05,entry); }); }
+   /* clipped hedges run off to either side, a cypress at each corner and a lamp before it */
+   [-1,1].forEach(k=>{ strip('world-hedge',k*4.8,k*18,0,-.3,10.91,entry); prop('world-cypress',k*5.4,0,-.5,7.2,entry); prop('world-lamp',k*6.2,0,1.2,4.2,entry); }); }
  const sparks=[];
  { const n=lite?60:140, g=new THREE.BufferGeometry(), p=new Float32Array(n*3); for(let i=0;i<n;i++){ p[i*3]=(Math.random()-.5)*30; p[i*3+1]=Math.random()*12; p[i*3+2]=GZ+Math.random()*24; } g.setAttribute('position',new THREE.BufferAttribute(p,3));
-   const m=new THREE.Points(g,new THREE.PointsMaterial({map:glowTex,size:.35,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,color:0xFFE7A0})); scene.add(m); sparks.push(m); }
+   const m=new THREE.Points(g,new THREE.PointsMaterial({map:glowTex,size:.35,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,color:0xFFE7A0})); sparks.push(m); }
  /* ---------- light ---------- */
  scene.add(new THREE.HemisphereLight(0xEAF4FF,0xA88C5C,1.05));
  const sunL=new THREE.DirectionalLight(0xFFF1D6,2.3); sunL.position.set(-24,34,22); sunL.target.position.set(0,0,GZ+8); scene.add(sunL); scene.add(sunL.target);
@@ -272,7 +289,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  const RUN=sheet(slices('dash-run-ari',2),10), MOV=sheet(slices('dash-moves-ari',2),6);
  const RUN_H=[148,301,293], MOV_H=[203,301,277];
  /* Ari walking, standing, opening the doors (world-ari-walk 8 frames, world-ari-stand 4, world-ari-door 4; frames 256x450, feet on the bottom) */
- const WALK=sheet(slices('world-ari-walk',2),8), STAND=sheet(['world-ari-stand'],4), PUSH=sheet(['world-ari-door'],4), ARI_H=[256,450,437];
+ const WALK=sheet(slices('world-r-ari-walk',2),8), STAND=sheet(['world-r-ari-stand'],4), PUSH=sheet(['world-r-ari-door'],4), ARI_H=[256,471,460];
  const BOY_H=1.9;
  const boyMat=new THREE.MeshBasicMaterial({map:RUN.t,transparent:true,alphaTest:.45,depthWrite:true,fog:false});
  const boy=new THREE.Mesh(new THREE.PlaneGeometry(1,1),boyMat); boy.geometry.translate(0,.5,0); scene.add(boy);
@@ -284,8 +301,8 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  let laneX=0, idleAt=performance.now();
  /* signing in: he walks up the avenue to the entry doors and waits by the keypad; the right code opens them and he walks on to the plaza */
  let snap=true;
- function wait(){ B.mode='gate'; B.ph=reduce?'stand':'walk'; B.t=0; B.z=ENT+(reduce?1.6:9.5); B.x=-.9; B.speed=0; laneX=0; B.target=null; B.cb=null; B.cheer=0; Object.values(doors).forEach(o=>{ o.want=0; o.open=0; }); ENTD.want=0; ENTD.open=0; flash=0; snap=true; dirty(); }
- function enter(){ if(B.mode!=='gate'||reduce){ arrive(); return; } B.mode='enter'; B.ph='push'; B.pt=0; B.t=0; B.speed=0; dirty(); }
+ function wait(){ B.mode='gate'; B.ph=reduce?'stand':'walk'; B.t=0; B.z=ENT+(reduce?1.6:9.5); B.x=0; B.speed=0; laneX=0; B.target=null; B.cb=null; B.cheer=0; Object.values(doors).forEach(o=>{ o.want=0; o.open=0; }); ENTD.want=0; ENTD.open=0; flash=0; snap=true; dirty(); }
+ function enter(){ codeLights(4,'done'); codeDone=true; if(B.mode!=='gate'||reduce){ arrive(); return; } B.mode='enter'; B.ph='push'; B.pt=0; B.t=0; B.speed=0; dirty(); }
  function arrive(){ B.mode='arrive'; B.t=0; B.z=REST+(reduce?0:9); B.speed=0; B.x=0; laneX=0; B.target=null; B.cb=null; B.cheer=0; Object.values(doors).forEach(o=>{ o.want=0; o.open=reduce?0:o.open; }); flash=0; dirty(); }
  function runTo(id,cb){ const o=doors[id]; if(!o){ cb&&cb(); return; } if(reduce){ cb&&cb(); return; } B.mode='run'; B.ph='walk'; B.t=0; B.target=o; B.cb=cb; B.speed=1.2; dirty(); }
  let hot=null;
@@ -339,19 +356,19 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   boy.position.y=0;
   boy.position.x=B.x; boy.position.z=B.z; blob.position.set(B.x,.03,B.z+.1); blob.visible=boy.position.y<.05||true;
   /* the doors swing, glow */
-  { const w=ENTD.want?1:0; ENTD.open+=(w-ENTD.open)*Math.min(1,dt*(w?1.8:3)); const a=ease(Math.min(1,ENTD.open))*1.55; ENTD.L.rotation.y=a; ENTD.R.rotation.y=-a; }
+  { const w=ENTD.want?1:0; ENTD.open+=(w-ENTD.open)*Math.min(1,dt*(w?1.8:3)); rattle=Math.max(0,rattle-dt*2.2); const a=ease(Math.min(1,ENTD.open))*1.55+Math.abs(Math.sin(t*38))*.035*rattle; ENTD.L.rotation.y=a; ENTD.R.rotation.y=-a; }
   Object.values(doors).forEach(o=>{ const w=o.want?1:0; o.open+=(w-o.open)*Math.min(1,dt*(w?2.2:3)); const a=ease(Math.min(1,o.open))*1.45; o.L.rotation.y=a; o.R.rotation.y=-a;
-   const g=(o.id===hot&&B.mode==='ready'?.55+Math.sin(t*3)*.15:0)+o.open*.9; o.glow.material.opacity+=(g-o.glow.material.opacity)*.15; o.ld.material.opacity=Math.min(1,o.open*1.1); });
+   const g=(o.id===hot&&B.mode==='ready'?.55+Math.sin(t*3)*.15:0)+o.open*.9; o.glow.material.opacity+=(g-o.glow.material.opacity)*.15; o.ld.material.opacity=Math.min(.35,o.open*.5); });
   /* the camera runs behind him */
   const restDist=tall?29:21.5, restH=tall?7:5.2, lookY=tall?4.4:4.6;
   let cz=B.z+restDist, cy=restH, cx=0, lz=GZ, ly=lookY, lx=0;
-  if(B.mode==='gate'){ cz=B.z+(tall?10.5:7.5); cy=tall?3.3:2.95; cx=tall?0:.35; lx=tall?0:.45; ly=tall?3.1:2.45; lz=B.z-14; }
-  if(B.mode==='enter'){ const k=ease(Math.min(1,Math.max(0,(ENT-B.z)/(ENT-REST-5)))), d0=tall?10.5:7.5, h0=tall?3.3:2.95; cz=B.z+d0+(tall?2:.6)*k; cy=h0+.6*k; ly=(tall?3.1:2.45)+.9*k; lz=B.z-14+(GZ-B.z+14)*k; cx=(tall?0:.35)*(1-k); lx=cx; }
+  if(B.mode==='gate'){ cz=B.z+(tall?14:10.5); cy=tall?3.4:3.3; cx=0; lx=0; ly=tall?4.4:3.9; lz=B.z-14; }
+  if(B.mode==='enter'){ const k=ease(Math.min(1,Math.max(0,(ENT-B.z)/(ENT-REST-5)))), d0=tall?14:10.5, h0=tall?3.4:3.3; cz=B.z+d0+(tall?2:.6)*k; cy=h0+.6*k; ly=(tall?4.4:3.9)+(lookY-(tall?4.4:3.9))*k; lz=B.z-14+(GZ-B.z+14)*k; cx=0; lx=0; }
   if(B.mode==='arrive'){ cz=B.z+restDist+2*((B.z-REST)/9); }
   if(B.mode==='run'||B.mode==='gone'){ const o=B.target, k=ease(Math.min(1,B.t/2.2)); cz=B.z+restDist-(restDist-6.5)*k; cy=restH-(restH-3)*k; ly=lookY-(lookY-2.4)*k; lz=B.z-14; lx=B.x*k; cx=B.x*k*.9; }
   camPos.set(cx,cy,cz); camLook.set(lx,ly,lz);
   /* on a tall screen the keypad sits at the bottom: lift the picture so the doors stand above it */
-  { const vt=tall&&B.mode==='gate'?.22:0; vo=snap?vt:vo+(vt-vo)*Math.min(1,dt*1.5); if(vo>.002){ cam.setViewOffset(lastW,lastH,0,vo*lastH,lastW,lastH); } else if(cam.view&&cam.view.enabled){ cam.clearViewOffset(); } }
+  { const vt=tall&&B.mode==='gate'?.08:0; vo=snap?vt:vo+(vt-vo)*Math.min(1,dt*1.5); if(vo>.002){ cam.setViewOffset(lastW,lastH,0,vo*lastH,lastW,lastH); } else if(cam.view&&cam.view.enabled){ cam.clearViewOffset(); } }
   if(reduce||snap){ cam.position.copy(camPos); snap=false; } else cam.position.lerp(camPos,Math.min(1,dt*3));
   cam.lookAt(camLook);
   /* little life */
@@ -369,7 +386,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
    const x=r.left+(tmp.x+1)/2*r.width, y=r.top+(1-tmp.y)/2*r.height;
    el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,${o.id==='@today'?'-100%':'-50%'})`; el.style.visibility=hide?'hidden':''; el.style.opacity=B.mode==='arrive'?String(Math.min(1,Math.max(0,(B.t-1)/.8))):String(Math.max(0,1-o.open*3)); el.classList.toggle('sw-on',o.id===hot); }); }
  if(opts.start==='wait') wait(); else arrive();
- return { layout, focus, step, cam, arrive, wait, enter, runTo, plate:setPlate, get mode(){ return B.mode; },
+ return { layout, focus, step, cam, arrive, wait, enter, runTo, plate:setPlate, code:codeLights, get mode(){ return B.mode; },
   start(){ if(running) return; running=true; dirtyN=3; last=0; if(!raf) raf=requestAnimationFrame(frame); },
   stop(){ running=false; if(raf){ cancelAnimationFrame(raf); raf=0; } },
   dirty, dive(id,ms,cb){ runTo(id,cb); } }; }

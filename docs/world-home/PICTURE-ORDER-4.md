@@ -1,5 +1,7 @@
 # The Royal Road: picture order 4, everything realistic (2026-12-13)
 
+**ARRIVED 2026-12-13: all 26 pictures are in art/ (world-r-*) and used by the Royal Road. world-r-lawn was the same file as world-lawn, so world-lawn is used. world-r-topiary-ball came with a dark box behind it and is not used.**
+
 Sent by email to the HoS image account (address not written here) on 2026-12-13, with two attachments: `layout-reference-gate.jpg` (the present gate, for where the doorways go) and `ari-reference.png` (the boy). Status: **ORDERED**, waiting.
 
 Asked for (HoS 2026-12-13): "order the realistic pictures ... the things that you need to make it ... what each door opens to ... Everything should be realistic, very very easy, very realistic and clean and sharp and simple, but very awe-inspiring, beautiful, magnificent, breathtaking."

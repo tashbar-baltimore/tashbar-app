@@ -35,36 +35,33 @@ button{font:inherit;color:inherit;cursor:pointer}
  box-shadow:0 22px 50px rgba(20,40,90,.30),inset 0 0 0 1.5px var(--gold),inset 0 0 0 6px rgba(255,252,243,.9),inset 0 0 0 7px rgba(201,160,74,.55)}
 .crest{width:52px;height:60px;flex:0 0 52px;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(80,50,0,.35))}
 /* ---- sign in ---- */
-#signin{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,calc(100% - 28px));padding:22px 24px 22px;text-align:center}
+/* sign in: a slim row of glass keys low on the screen; the code shows as four lights on the plate over the entry doors (road.js) */
+#signin{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);padding:9px 12px;border-radius:999px;text-align:center;
+ background:rgba(18,14,36,.24);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 12px 34px rgba(0,0,0,.22),inset 0 0 0 1px rgba(255,255,255,.28)}
+#signin .keys{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+#signin .keys button{width:46px;height:46px;border:0;border-radius:50%;padding:0;background:rgba(255,255,255,.14);color:#fff;font:600 20px/1 var(--sans);
+ text-shadow:0 1px 3px rgba(0,0,0,.45);box-shadow:inset 0 0 0 1.5px rgba(255,232,170,.75),0 2px 8px rgba(0,0,0,.18);transition:background .15s,transform .1s}
+#signin .keys button:hover{background:rgba(255,226,150,.28)} #signin .keys button:active{transform:scale(.92);background:rgba(255,214,120,.45)}
+#signin .keys .k-back{font-size:17px}
+#signin #msg{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);white-space:nowrap;margin:0;min-height:0;font:700 16px/1.2 var(--sans);color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+#signin #msg:empty::before{content:'Type your code';opacity:.92} body.flat #signin #msg:empty::before{content:none}
+#signin .dots{display:none} body.flat #signin .dots{display:flex}
+body.flat #signin{top:50%;bottom:auto;transform:translate(-50%,-50%);border-radius:24px;background:rgba(255,252,243,.97);width:min(380px,calc(100% - 28px))}
+body.flat #signin .keys button{color:var(--ink);background:#fff;text-shadow:none}
+body.flat #signin #msg{position:static;transform:none;color:#9F1239;text-shadow:none;margin-top:10px}
+body:not(.flat) .brand{display:none}
+@media (max-width:640px){ #signin{bottom:14px;width:min(320px,calc(100% - 24px));border-radius:28px} #signin .keys button{width:48px;height:48px} }
 .brand{position:fixed;left:50%;top:14px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:8px 22px 8px 12px;border-radius:999px;
  background:linear-gradient(160deg,rgba(255,252,243,.94),rgba(255,244,214,.9));box-shadow:0 10px 26px rgba(20,40,90,.25),inset 0 0 0 1.5px var(--gold);white-space:nowrap}
 .brand .crest{width:42px;height:48px;flex:0 0 42px}
 .brand h1{margin:0;font:800 26px/1 var(--caps);letter-spacing:.05em}
 .brand .sub{margin:3px 0 0;font:italic 600 16px/1.1 var(--serif);color:var(--soft)}
-/* the keypad is a brass plate on the right door of the entry (road.js places it there); on a tall screen it sits at the bottom */
-#signin.sw-door{left:0;top:0;width:250px;padding:14px 14px 10px;border-radius:16px;transform-origin:50% 50%;transition:opacity .4s}
-#signin.sw-door,body:not(.flat) #signin{
- background:linear-gradient(155deg,#FFF0C2 0%,#E9C46C 38%,#C9973A 70%,#E8C470 100%);
- box-shadow:0 18px 36px rgba(30,10,0,.5),inset 0 0 0 2px #FFF4CC,inset 0 0 0 5px #A8741C,inset 0 0 0 7px rgba(255,236,170,.8)}
-#signin.sw-door .dots{margin:4px 0 12px}
-#signin.sw-door .keys{gap:8px}
-#signin.sw-door .keys button,body:not(.flat) #signin .keys button{height:44px;border-radius:12px;font-size:21px;background:linear-gradient(#FFFDF6,#F4E7C6);box-shadow:0 3px 0 #8A5A12,0 5px 8px rgba(60,30,0,.35),inset 0 0 0 1.5px rgba(168,116,28,.6)}
-#signin.sw-door #msg{min-height:18px;margin:8px 0 0;font-size:14px;color:#6E0F23}
-@media (min-aspect-ratio:1/1){ body:not(.flat) #signin:not(.sw-door){visibility:hidden}
- /* the names are engraved on brass plates in the scene; these stay over their doors only for taps and keys, unseen until focused by keyboard */
- body:not(.flat) #home .tag{opacity:0!important} body:not(.flat) #home .tag:focus-within{opacity:1!important} }
-@media (max-aspect-ratio:1/1){ #signin{top:auto;bottom:12px;transform:translateX(-50%);padding:12px 14px 6px;width:min(340px,calc(100% - 28px))} #signin .dots{margin:2px 0 10px} #signin .keys{gap:8px} #signin .keys button{height:46px;font-size:22px} #signin #msg{min-height:18px;margin:6px 0 0;font-size:14px} .brand{top:10px} body .demo{bottom:auto;top:112px} }
 .dots{display:flex;justify-content:center;gap:14px;margin:4px 0 14px}
 .dots i{width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px var(--gold)}
 .dots i.on{background:radial-gradient(circle at 35% 30%,#FFF3C4,#E2A92C 70%);box-shadow:0 0 10px rgba(242,183,52,.7)}
-.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.keys button{height:58px;border:0;border-radius:16px;background:#fff;font:800 24px/1 var(--sans);box-shadow:0 3px 0 #E2D3AE,inset 0 0 0 1.5px rgba(201,160,74,.5)}
-.keys button:active{transform:translateY(2px);box-shadow:0 1px 0 #E2D3AE}
-.keys .k-back{font-size:17px}
-#msg{min-height:22px;margin:12px 0 0;font:700 16px/1.3 var(--sans);color:#9F1239}
 #signin.shake{animation:shake .4s}
 @keyframes shake{20%{margin-left:-10px}40%{margin-left:9px}60%{margin-left:-6px}80%{margin-left:4px}}
-.demo{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:rgba(27,20,64,.78);color:#fff;font:600 13px/1.2 var(--sans)}
+.demo{position:fixed;left:50%;top:10px;transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:rgba(27,20,64,.78);color:#fff;font:600 13px/1.2 var(--sans)}
 /* ---- home ---- */
 .top{position:fixed;left:20px;right:20px;top:14px;display:flex;align-items:center;gap:14px}
 .hello{display:flex;flex-direction:column;line-height:1.05;text-shadow:0 1px 0 rgba(255,255,255,.75)}
@@ -138,13 +135,10 @@ body.flat #home .doors{position:fixed;inset:96px 16px 16px;overflow-y:auto;displ
 
 <main class="ui" id="signin-ui">
  <header class="brand"><img class="crest" src="/pics/world-crest.webp" alt=""><div><h1>Tashbar</h1><p class="sub">Type your code to come in.</p></div></header>
- <section id="signin" class="card" aria-label="Sign in">
+ <section id="signin" aria-label="Sign in: type your code">
   <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="keys" role="group" aria-label="Your code">
-   <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
-   <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
-   <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
-   <button type="button" class="k-back" data-k="back" aria-label="Rub out">⌫</button><button type="button" data-k="0">0</button><span></span>
+   <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k="0">0</button><button type="button" class="k-back" data-k="back" aria-label="Rub out">⌫</button>
   </div>
   <p id="msg" role="status" aria-live="polite"></p>
  </section>
@@ -169,16 +163,16 @@ body.flat #home .doors{position:fixed;inset:96px 16px 16px;overflow-y:auto;displ
 const DEMO = new URLSearchParams(location.search).has('demo');
 const API = '__V2_API_URL__';
 const HALLS = [
- {id:'map', name:'My Learning', css:'#1E40AF', pic:'world-in-learning', ic:'/pics/ycw-ic-lessons.webp', head:'/pics/world-in-learning.webp',
+ {id:'map', name:'My Learning', css:'#1E40AF', pic:'world-r-room-learning', ic:'/pics/ycw-ic-lessons.webp', head:'/pics/world-r-room-learning.webp',
   lead:'Your lessons, your levels and the learning games.',
   rooms:[['Lessons','/pics/ycw-ic-lessons.webp'],['Chumash Lab','/pics/ycw-ic-lab.webp'],['Torah Tracks','/pics/ycw-ic-kodesh.webp'],['The Arena','/pics/ycw-ic-arena.webp'],['Games','/pics/ycw-ic-games.webp']]},
- {id:'library', name:'My Library', css:'#9F1239', pic:'world-in-library', ic:'/pics/ycw-ic-library.webp', head:'/pics/world-in-library.webp',
+ {id:'library', name:'My Library', css:'#9F1239', pic:'world-r-room-library', ic:'/pics/ycw-ic-library.webp', head:'/pics/world-r-room-library.webp',
   lead:'Books to read, and the books your rebbe picked for you.',
   rooms:[['Read for fun','/pics/ycw-ic-library.webp'],['For me','/pics/ycw-ic-detective.webp']]},
- {id:'bank', name:'My Money', css:'#047857', pic:'world-in-money', ic:'/pics/ycw-ic-bank.webp', head:'/pics/world-in-money.webp',
+ {id:'bank', name:'My Money', css:'#047857', pic:'world-r-room-money', ic:'/pics/ycw-ic-bank.webp', head:'/pics/world-r-room-money.webp',
   lead:'What you earned, and where you can spend it.',
   rooms:[['The Bank','/pics/ycw-ic-bank.webp'],['The Store','/pics/ycb-ic-store.webp'],['The Canteen','/pics/ycb-ic-canteen.webp']]},
- {id:'profile', name:'Me', css:'#6D28D9', pic:'world-in-me', ic:'/pics/ycw-ic-profile.webp', head:'/pics/world-in-me.webp',
+ {id:'profile', name:'Me', css:'#6D28D9', pic:'world-r-room-me', ic:'/pics/ycw-ic-profile.webp', head:'/pics/world-r-room-me.webp',
   lead:'Your trophies, your music, and notes from your rebbe.',
   rooms:[['Talk to my Rebbe','/pics/ycw-ic-talk.webp'],['Music','/pics/ycw-ic-music.webp'],['Olam Haba','/pics/ycw-ic-calm.webp'],['My trophies','/pics/ycw-ic-trophy.webp']]}];
 const $ = s => document.querySelector(s), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -200,7 +194,7 @@ async function signIn(c) {
 }
 
 /* ---------- sign in ---------- */
-function dots() { document.querySelectorAll('.dots i').forEach((d, i) => d.classList.toggle('on', i < code.length)); }
+function dots() { document.querySelectorAll('.dots i').forEach((d, i) => d.classList.toggle('on', i < code.length)); if (road && road.code) road.code(code.length); }
 function say(t) { $('#msg').textContent = t || ''; }
 async function key(k) {
  if (busy) return;
@@ -211,7 +205,7 @@ async function key(k) {
  busy = true; say('Checking...');
  let r = null; try { r = await signIn(code); } catch (e) { r = {kind:'error'}; }
  busy = false; code = ''; dots();
- if (!r) { say("That code didn't work. Try again."); $('#signin').classList.remove('shake'); void $('#signin').offsetWidth; $('#signin').classList.add('shake'); return; }
+ if (!r) { if (road && road.code) { road.code(4, 'bad'); setTimeout(() => road.code(code.length), 900); } say("That code didn't work. Try again."); $('#signin').classList.remove('shake'); void $('#signin').offsetWidth; $('#signin').classList.add('shake'); return; }
  if (r.kind === 'error') { say('The school server did not answer. Try again in a minute.'); return; }
  if (r.kind !== 'kid') { say('Staff and parents: please use the regular app for now.'); return; }
  say(''); enter(r);
@@ -251,7 +245,7 @@ function openPage(id) {
  closePage(); const h = HALLS.find(x => x.id === id), p = document.createElement('section'); p.className = 'page'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', h ? h.name : "Today's lesson");
  if (h) p.innerHTML = `<header style="background-image:url(${h.head})"><button type="button" class="quiet home">Home</button><h1>${esc(h.name)}</h1></header><p class="lead">${esc(h.lead)}</p>
   <div class="rooms">${h.rooms.map(r => `<div class="room"><img src="${r[1]}" alt=""><div><b>${esc(r[0])}</b><span>Coming to 2.0</span></div></div>`).join('')}</div>`;
- else p.innerHTML = `<header style="background-image:url(/pics/world-in-learning.webp)"><button type="button" class="quiet home">Home</button><h1>${esc(boy && boy.today ? boy.today.name : "Today's lesson")}</h1></header>
+ else p.innerHTML = `<header style="background-image:url(/pics/world-r-room-learning.webp)"><button type="button" class="quiet home">Home</button><h1>${esc(boy && boy.today ? boy.today.name : "Today's lesson")}</h1></header>
   <p class="lead">${boy && boy.today ? esc(boy.today.sub) + '. ' : ''}Today's lesson opens here once the 2.0 lessons are approved.</p>`;
  document.body.appendChild(p); p.querySelector('.home').addEventListener('click', () => { closePage(); if (road) road.arrive(); }); p.querySelector('.home').focus({preventScroll:true});
  if (road) road.stop();
@@ -267,7 +261,7 @@ function flat() { document.body.classList.add('flat'); road = null; }
   const THREE = await import('./lib/three.module.min.js'), {createRoad} = await import('./royal/road.js');
   road = createRoad(THREE, $('#world'), {
    dirty(){}, flash, open: id => go(id),
-   label: id => id === '@entry' ? ((!$('#signin-ui').hidden && $('#signin')) || null) : (!$('#home').hidden && document.querySelector(`#home [data-door="${id}"]`)) || null }, {start: boy ? 'arrive' : 'wait'});
+   label: id => id === '@entry' ? null : (!$('#home').hidden && document.querySelector(`#home [data-door="${id}"]`)) || null }, {start: boy ? 'arrive' : 'wait'});
   road.layout(HALLS); road.start(); window.ROAD = road;
  } catch (e) { console.error('Royal Road 3D', e); flat(); }
 })();
