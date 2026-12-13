@@ -12,7 +12,7 @@ Extras Review Room (play the lessons): https://claude.ai/artifact/YJAqtTeGN8ykvh
 - Canteen Crew audited and planned (`CREW.md`, board).
 
 ## Next step (exact)
-1. Add the stock photos a helper found (art library, Commons) into Woodshop lessons; put a real photo on each learn screen.
+1. Woodshop pictures: 6 ordered from the image account (EX-WOOD-1,2,4,5,6,7; see `docs/art-orders/EXTRAS-WOOD.md`); grain and workbench come from the library. When the replies arrive (account 03's inbox), check each against its order, add it to `art/` with its catalog row, and put it in the lessons. Wikimedia was rate-limiting this machine (429) on 2026-12-13; Pixabay isn't on the network allowlist.
 2. Build Woodshop lesson 1, Safety First (dress the boy for the shop, spot the unsafe bench), the same way as Measure Twice. Then lessons 3 to 7.
 3. Then Canteen Crew lesson 2, the practice kiosk.
 
