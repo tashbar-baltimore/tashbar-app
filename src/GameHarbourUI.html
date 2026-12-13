@@ -319,8 +319,8 @@
          his dimes and pennies land there as he lays them out, and a right answer swings a crate of the shul's fruit onto the boat */
       Z.mkt = makeStall(1, 0, 0, 1, 0); Z.mkt.visible = false;
       Z.mktMore = [makeStall(3, 0, 0, 1, 0), makeStall(4, 0, 0, 1, 0)]; Z.mktMore.forEach(function (st) { st.visible = false; });   /* review 12: a real market row, a fish stall and a flour stall beside the fruit stall he pays at */
-      var ctr = S.box(1.5, 0.7, 0.6, 'wood', 0.6); ctr.position.set(0.55, 0.35, 1.25); ctr.castShadow = true; Z.mkt.add(ctr);   /* the pay counter on the water side, the boy's tray on top */
-      Z.mktTray = new T.Group(); Z.mktTray.position.set(0.55, 0.71, 1.25); Z.mkt.add(Z.mktTray);
+      var ctr = S.box(2.3, 0.7, 0.85, 'wood', 0.6); ctr.position.set(0.55, 0.35, 1.25); ctr.castShadow = true; Z.mkt.add(ctr);   /* the pay counter on the water side, the boy's tray on top */
+      Z.mktTray = new T.Group(); Z.mktTray.position.set(0.55, 0.71, 1.25); Z.mktTray.scale.setScalar(1.5); Z.mkt.add(Z.mktTray);   /* review 16 #11: the notes and coins big enough to see from the boat */
       Z.mktCoin = { d: new T.MeshStandardMaterial({ color: 0xc9ced6, metalness: 0.7, roughness: 0.3 }), p: new T.MeshStandardMaterial({ color: 0xb8683a, metalness: 0.6, roughness: 0.35 }), n: new T.MeshStandardMaterial({ color: 0x7fae6e, roughness: 0.9 }) };
       Z.mktCrate = S.box(0.7, 0.5, 0.6, 'wood', 0.7); Z.mktCrate.visible = false; sc.add(Z.mktCrate);
       /* a quay crane every few locks, a crate swinging on its rope (the Crane Docks are next) */
