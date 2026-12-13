@@ -63,6 +63,12 @@ in our Drive library, so that we can put them into the app appropriately." Order
    Skipped (the m is the task itself, or Ima is in the scene): LANG.GRAM.L05.02, LANG.MECH L04.03/.05, math area/rect models.
 12. 2026-12-13 02:23: PL-WR-12..16 came back (00:41), passed the picture rules, placed. LANG.GRAM.L05.03 and MATH.MEAS.L04.05 scene lines moved into hook t.
    No orders are open now. Remaining gaps: lessons whose hook m is the task itself (math models, tiles, Cleveland Ohio); leave those.
+13. 2026-12-13 12:23: found Code Aleph orders never filled: ORDER-20..23 (Book 5 Ch 1-40, 135 pictures, sent 12-03 by Builder-RZHT)
+   and ORDER-29 (Book 7 Ch 1-27, 54 pictures, sent 12-09 from another account). None in the Art Inbox (only ca-b5-cover); no thread here.
+   Book 5 PICTURES.md changed 12-09 (final-round rewrites), so 20-23 are out of date. Emailed the image account 12:40 UTC:
+   did they arrive; do NOT start 20-23; go ahead with 29 if it arrived.
+   Next: rebuild the Book 5 order from books/book-5/PICTURES.md (code-aleph tools/layout/pictures_to_order.py) and send it in batches
+   of about 20; re-send Order 29 if the image account says it never came.
 
 ## Decisions
 - A picture that breaks a rule in a small way is retouched (crosses, holly, a fold seam); the Drive original stays untouched. The HoS is told.
