@@ -358,6 +358,17 @@ async function page(pg) {
               if (cw.width > w0 + 4 || wy.right > cw.right + 1 || wy.left < cw.left - 1) bad('miss line: a long why wraps inside the card and never widens it (card ' + Math.round(w0) + ' -> ' + Math.round(cw.width) + ' px)');
               if (ty.top < bi.bottom + 6) bad('miss line: "You typed" has room under the blank (' + Math.round(ty.top - bi.bottom) + ' px)'); }
             TLGAME.close(); await sleep(100);
+            /* the miss card (review 15, G-E1X): the card keeps one width from a short question to a long one, and the worked answer (the why's last line) is big, bold and dark */
+            TLGAME.register({ id: 'cardtest', name: 'Card test', answer: (lv, d) => d[0] + d[1], show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), why: it => '<div>Count on from ' + it.d[0] + '.</div><div>So ' + it.d[0] + ' + ' + it.d[1] + ' = ' + it.a + '.</div>', howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+            TLGAME.open('cardtest', { from: 'test' });
+            if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && Q('#tlg-card') && Q('#tlg .tlg-q'));
+              const cq = Q('#tlg .tlg-q'), ws = [];
+              for (const tx of ['1 + 2', 'Twelve dollars and fifty nine cents is how many hundredths of a dollar in all']) { cq.textContent = tx; await sleep(40); ws.push(Math.round(Q('#tlg-card').getBoundingClientRect().width)); }
+              if (Math.abs(ws[0] - ws[1]) > 2) bad('miss card: the card keeps one width from a short question to a long one (' + ws.join(' -> ') + ' px)');
+              typeAns('999'); await waitFor(() => Q('#tlg .tlg-why > div:last-child')); await sleep(300);
+              const lw = Q('#tlg .tlg-why > div:last-child'), cs = getComputedStyle(lw), rgb = (cs.color.match(/[\d.]+/g) || [255, 255, 255]).map(Number), lum = (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255;
+              if (parseFloat(cs.fontSize) < 19 || Number(cs.fontWeight) < 700 || lum > 0.25) bad('miss card: the worked answer is big, bold and dark (' + cs.fontSize + ', weight ' + cs.fontWeight + ', ' + cs.color + ')'); }
+            TLGAME.close(); await sleep(100);
             /* the blank keeps its words (review 14, G-E1X): in a long question that wraps, the blank never starts or ends a line alone; the word before and the word after stay on its line */
             TLGAME.register({ id: 'gluetest', name: 'Glue test', answer: (lv, d) => d[0] + d[1], show: it => ({ html: 'Twelve dollars plus fifty nine cents is twelve dollars and {in} hundredths of a dollar', say: '', long: true }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
             TLGAME.open('gluetest', { from: 'test' });

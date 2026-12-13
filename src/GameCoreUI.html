@@ -100,7 +100,7 @@
       '#tlg .tlg-top.tlg-play{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:34px auto;column-gap:8px;row-gap:6px;align-items:center}#tlg .tlg-play .tlg-tbl{grid-column:1;grid-row:1;justify-self:end;min-width:0}#tlg .tlg-play .tlg-tbp{grid-column:2;grid-row:1}#tlg .tlg-play .tlg-tbs{grid-column:3;grid-row:1;justify-self:start;min-width:0}#tlg .tlg-play .tlg-tb2{grid-column:1/-1;grid-row:2;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:28px}',
       '@media (max-width:600px){#tlg .tlg-top.tlg-play{grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr);grid-template-rows:34px 30px auto;row-gap:5px}#tlg .tlg-play .tlg-tbp{grid-column:2}#tlg .tlg-play .tlg-tbs{grid-column:3}#tlg .tlg-play .tlg-tbl{grid-column:1/-1;grid-row:2;justify-self:center}#tlg .tlg-play .tlg-tb2{grid-row:3;margin:0 -52px}}',   /* a phone: the progress and streak between the round buttons, the level on its own row, the story line under it */
       '#tlg .tlg-say{position:absolute;top:10px;left:12px}',
-      '#tlg .tlg-card{margin-top:clamp(8px,4vh,40px);background:#fff;border-radius:24px;box-shadow:0 12px 40px rgba(20,40,80,.25);padding:16px 28px;min-width:min(420px,88vw);max-width:92vw;text-align:center;box-sizing:border-box;transition:transform .12s ease}',
+      '#tlg .tlg-card{margin-top:clamp(8px,4vh,40px);background:#fff;border-radius:24px;box-shadow:0 12px 40px rgba(20,40,80,.25);padding:16px 28px;width:min(560px,92vw);text-align:center;box-sizing:border-box;transition:transform .12s ease}',
       '#tlg .tlg-ui.tlg-fin #tlg-card,#tlg .tlg-ui.tlg-fin .tlg-pad{opacity:0;transition:opacity .25s;pointer-events:none}' +
       '#tlg .tlg-q{font-size:min(clamp(44px,8vh,76px),11vw);font-weight:700;letter-spacing:1px;line-height:1.1;white-space:nowrap}',
       '#tlg .tlg-q .tlg-in{display:inline-block;min-width:1.6em;border-bottom:5px solid #e8b53a;color:#1d5fa8}#tlg .tlg-q .tlg-in.fix{color:#1f8a4c;border-color:#1f8a4c}#tlg .tlg-typed{font-size:17px;color:#7a6a6a;margin-top:10px}#tlg .tlg-typed s{color:#b33a3a}',
@@ -109,6 +109,7 @@
       '@keyframes tlgShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}',
       '#tlg .tlg-why{margin-top:8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:18px;line-height:1.45;color:#3d4c63;width:0;min-width:100%;box-sizing:border-box}#tlg .tlg-why:not(:empty){background:#f3f6fa;border-radius:14px;padding:10px 16px}',   /* review 14 (G-E1X): the why wraps inside the card it is in, never widens it, with room to breathe */
       '#tlg .tlg-why svg{max-width:100%;height:auto;max-height:24vh}',
+      '#tlg .tlg-why > div:last-child{font-size:20px;font-weight:800;color:#1d2b44}',   /* review 15 (G-E1X): the worked answer, a why's last line, reads big and dark; the card keeps one width (above) from question to question */
       '#tlg .tlg-pad{margin-top:auto;margin-bottom:clamp(10px,3vh,28px);display:grid;grid-template-columns:repeat(3,minmax(64px,92px));gap:10px;background:#f6f9fd;box-shadow:0 8px 28px rgba(20,40,80,.22);padding:12px;border-radius:24px}',
       '#tlg .tlg-pad .tlk{min-height:clamp(52px,8vh,66px);font-size:28px;font-weight:700;margin:0;width:100%}',
       '#tlg .tlg-pad .tlg-wide{grid-column:span 3}#tlg .tlg-pad .tlg-w2{grid-column:span 2}',
