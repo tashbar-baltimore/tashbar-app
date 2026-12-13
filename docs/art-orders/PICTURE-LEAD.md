@@ -61,6 +61,8 @@ in our Drive library, so that we can put them into the app appropriately." Order
    When they come: L05.03 and MEAS L04.05 have a scene m; move its t into the hook t before replacing m with the photo.
    These QUEUE rows are on the work branch only; they go in with the pull request that places the pictures.
    Skipped (the m is the task itself, or Ima is in the scene): LANG.GRAM.L05.02, LANG.MECH L04.03/.05, math area/rect models.
+12. 2026-12-13 02:23: PL-WR-12..16 came back (00:41), passed the picture rules, placed. LANG.GRAM.L05.03 and MATH.MEAS.L04.05 scene lines moved into hook t.
+   No orders are open now. Remaining gaps: lessons whose hook m is the task itself (math models, tiles, Cleveland Ohio); leave those.
 
 ## Decisions
 - A picture that breaks a rule in a small way is retouched (crosses, holly, a fold seam); the Drive original stays untouched. The HoS is told.
