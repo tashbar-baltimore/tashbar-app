@@ -21,7 +21,7 @@
 html,body{margin:0;height:100%;overflow:hidden;background:url(/pics/world-signin-bg-1.webp) calc(50vw - max(88.85vh,50vw) + 1px) center/auto max(100vh,56.3vw) no-repeat,url(/pics/world-signin-bg-2.webp) 50vw center/auto max(100vh,56.3vw) no-repeat,linear-gradient(#2F7FE0,#9FD0FA 55%,#FFF1D2);color:var(--ink);font-family:var(--sans);-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer}
 #world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
-#world.hot{cursor:pointer}
+#world.hot,#world.sw-hot{cursor:pointer}
 .ui{position:fixed;inset:0;pointer-events:none}
 .ui>*{pointer-events:auto}
 [hidden]{display:none!important}
@@ -46,6 +46,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 #signin #msg{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);white-space:nowrap;margin:0;min-height:0;font:700 16px/1.2 var(--sans);color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6)}
 #signin #msg:empty::before{content:'Type your code';opacity:.92} body.flat #signin #msg:empty::before{content:none}
 #signin .dots{display:none} body.flat #signin .dots{display:flex}
+/* with the 3D world on, the keys are the gold coins before the gatehouse (road.js); the glass row stays for keyboard and screen readers only */
+body:not(.flat) #signin{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none;bottom:6px;padding:0}
+body:not(.flat) #signin .keys{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body:not(.flat) #signin #msg{position:static;transform:none;font-size:15px}
 body.flat #signin{top:50%;bottom:auto;transform:translate(-50%,-50%);border-radius:24px;background:rgba(255,252,243,.97);width:min(380px,calc(100% - 28px))}
 body.flat #signin .keys button{color:var(--ink);background:#fff;text-shadow:none}
 body.flat #signin #msg{position:static;transform:none;color:#9F1239;text-shadow:none;margin-top:10px}
@@ -92,6 +96,10 @@ body:not(.flat) .brand{display:none}
  body:not(.flat) #home .sign-today h2{font-size:19px}
  body:not(.flat) #home .sign-today p{font-size:13px}
  body:not(.flat) #home .tag.on .hall{box-shadow:inset 0 0 0 1.5px #8A6418,0 0 0 3px #FFF3C4,0 0 24px 6px rgba(255,214,110,.8)}
+ /* the hall names are cut into the stone over each door (road.js): these stay only as keyboard targets, shown while one has focus */
+ body:not(.flat) #home .halls .tag{opacity:0!important} body:not(.flat) #home .halls .tag:focus-within{opacity:1!important}
+ /* today's lesson and its one gold Start sit low in the middle of the screen, not hung over the door */
+ body:not(.flat) #home .tag[data-door="@today"]{position:fixed;left:50%;top:auto;bottom:18px;transform:translateX(-50%)!important;visibility:visible!important}
 }
 .flash{position:fixed;inset:0;z-index:50;pointer-events:none;display:none;background:radial-gradient(circle at 50% 46%,#fff 0,#FFF6D8 35%,#F8DC8E 75%,#E9B95A 100%)}
 /* ---- a hall (and today's lesson) ---- */
@@ -198,16 +206,17 @@ function dots() { document.querySelectorAll('.dots i').forEach((d, i) => d.class
 function say(t) { $('#msg').textContent = t || ''; }
 async function key(k) {
  if (busy) return;
+ if (road && road.press && (k === 'back' || (/^\d$/.test(k) && code.length < 4))) road.press(k);
  if (k === 'back') { code = code.slice(0, -1); dots(); say(''); return; }
  if (!/^\d$/.test(k) || code.length >= 4) return;
  code += k; dots(); say('');
  if (code.length < 4) return;
  busy = true; say('Checking...');
  let r = null; try { r = await signIn(code); } catch (e) { r = {kind:'error'}; }
- busy = false; code = ''; dots();
- if (!r) { if (road && road.code) { road.code(4, 'bad'); setTimeout(() => road.code(code.length), 900); } say("That code didn't work. Try again."); $('#signin').classList.remove('shake'); void $('#signin').offsetWidth; $('#signin').classList.add('shake'); return; }
- if (r.kind === 'error') { say('The school server did not answer. Try again in a minute.'); return; }
- if (r.kind !== 'kid') { say('Staff and parents: please use the regular app for now.'); return; }
+ busy = false; code = '';
+ if (!r) { if (road && road.code) { road.code(4, 'bad'); setTimeout(dots, 900); } else dots(); say("That code didn't work. Try again."); $('#signin').classList.remove('shake'); void $('#signin').offsetWidth; $('#signin').classList.add('shake'); return; }
+  if (r.kind === 'error') { dots(); say('The school server did not answer. Try again in a minute.'); return; }
+  if (r.kind !== 'kid') { dots(); say('Staff and parents: please use the regular app for now.'); return; }
  say(''); enter(r);
 }
 document.querySelectorAll('.keys [data-k]').forEach(b => b.addEventListener('click', () => key(b.dataset.k)));
@@ -260,7 +269,7 @@ function flat() { document.body.classList.add('flat'); road = null; }
  try {
   const THREE = await import('./lib/three.module.min.js'), {createRoad} = await import('./royal/road.js');
   road = createRoad(THREE, $('#world'), {
-   dirty(){}, flash, open: id => go(id),
+   dirty(){}, flash, open: id => go(id), key: k => key(k),
    label: id => id === '@entry' ? null : (!$('#home').hidden && document.querySelector(`#home [data-door="${id}"]`)) || null }, {start: boy ? 'arrive' : 'wait'});
   road.layout(HALLS); road.start(); window.ROAD = road;
  } catch (e) { console.error('Royal Road 3D', e); flat(); }

@@ -170,7 +170,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  const orb=new THREE.Mesh(new THREE.SphereGeometry(.38,20,14),new THREE.MeshBasicMaterial({color:0xFFF3C4})); orb.position.set(0,TH+5.95,-WALL_D/2-1.2); deco.add(orb);
  const orbHalo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})); orbHalo.scale.set(3.6,3.6,1); orbHalo.position.copy(orb.position); deco.add(orbHalo);
  /* the palace front (world-r-gate, 4 slices of 4000x2000): its doorways are empty, the doors and rooms are set in behind */
- { const t=picTex(slices('world-r-gate',4),{max:4096,onload:()=>{ painted=true; deco.visible=false; codeBits.forEach(m=>m.visible=false); }});
+ { const t=picTex(slices('world-r-gate',4),{max:4096,draw:(x,c)=>{ gateCv={x,c,t}; goldTablets(x,c); Object.keys(carved).forEach(id=>carve(id,carved[id])); if(document.fonts&&document.fonts.load) document.fonts.load('700 40px Cinzel').then(()=>Object.keys(carved).forEach(id=>carve(id,carved[id]))).catch(()=>{}); },onload:()=>{ painted=true; deco.visible=false; codeBits.forEach(m=>m.visible=false); }});
    const m=new THREE.Mesh(new THREE.PlaneGeometry(4096*GS,2048*GS),new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.4,toneMapped:false}));
    m.position.set(0,1024*GS,.06); gate.add(m); }
  /* flower beds at the foot of the gate, hedges along the front of the plaza, fountains on the lawns */
@@ -232,6 +232,41 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  const ROOM={map:'world-r-room-learning',library:'world-r-room-library','@today':'world-r-room-today',bank:'world-r-room-money',profile:'world-r-room-me'};
  function roomTex(n,aspect){ const t=picTex([n],{max:1100}); const k=Math.min(1,aspect/1.5); t.repeat.set(k,1); t.offset.set((1-k)/2,0); return t; }
  const doors={}, HNAME={};
+ /* ---------- the door names, cut into the marble frieze over each door (HoS 2026-12-13: not "a sign hanging above it"; "carved in the stone").
+    The navy key-pattern panel over each door (measured in px of the 4000x2000 world-r-gate) becomes polished marble with the name cut in and
+    gilded; the navy tablets in the gold shells become plain gold. Today's door has the keystone in the middle, so its name sits either side. ---------- */
+ const FRIEZE={map:[[535,1034]],library:[[1156,1573]],'@today':[[1700,1948],[2056,2301]],bank:[[2444,2847]],profile:[[2967,3466]]}, FZ=[1132,1202];
+ let gateCv=null; const carved={};
+ function marble(x,x0,y0,w,h,seed){ let r=Math.floor(seed*7919)%233280; const rnd=()=>((r=(r*9301+49297)%233280)/233280);
+  let g=x.createLinearGradient(0,y0,0,y0+h); g.addColorStop(0,'#F3E9DA'); g.addColorStop(1,'#E7D8C3'); x.fillStyle=g; x.fillRect(x0,y0,w,h);
+  x.save(); x.beginPath(); x.rect(x0,y0,w,h); x.clip();
+  for(let i=0;i<w*h/26;i++){ x.fillStyle=rnd()<.5?`rgba(150,122,95,${.04+rnd()*.06})`:`rgba(255,253,248,${.05+rnd()*.08})`; x.fillRect(x0+rnd()*w,y0+rnd()*h,1+rnd()*2.5,1); }
+  x.lineCap='round'; for(let i=0;i<Math.max(2,Math.round(w/70));i++){ x.strokeStyle=`rgba(160,136,112,${.16+rnd()*.16})`; x.lineWidth=.5+rnd()*1.2; x.beginPath(); let px=x0+rnd()*w, py=y0-3; x.moveTo(px,py); for(let k=0;k<3;k++){ const nx=px+(rnd()-.35)*h*1.4, ny=py+h*.4; x.quadraticCurveTo(px+(rnd()-.5)*h,py+h*.2,nx,ny); px=nx; py=ny; } x.stroke(); }
+  g=x.createLinearGradient(0,y0,0,y0+7); g.addColorStop(0,'rgba(95,68,40,.42)'); g.addColorStop(1,'rgba(95,68,40,0)'); x.fillStyle=g; x.fillRect(x0,y0,w,7);
+  g=x.createLinearGradient(x0,0,x0+6,0); g.addColorStop(0,'rgba(95,68,40,.3)'); g.addColorStop(1,'rgba(95,68,40,0)'); x.fillStyle=g; x.fillRect(x0,y0,6,h);
+  g=x.createLinearGradient(0,y0+h-5,0,y0+h); g.addColorStop(0,'rgba(255,255,250,0)'); g.addColorStop(1,'rgba(255,255,250,.75)'); x.fillStyle=g; x.fillRect(x0,y0+h-5,w,5);
+  x.restore(); x.strokeStyle=goldG(x,0,y0,0,y0+h); x.lineWidth=2.6; x.strokeRect(x0+1.3,y0+1.3,w-2.6,h-2.6); }
+ function cutText(x,t,cx,cy,f){ x.textAlign='center'; x.textBaseline='middle'; x.font=`700 ${f}px Cinzel, 'Trajan Pro', Georgia, serif`; x.letterSpacing=Math.round(f*.1)+'px';
+  x.fillStyle='rgba(255,253,244,.95)'; x.fillText(t,cx,cy+Math.max(1,f*.05));      /* the lit lower wall of the cut */
+  x.fillStyle='rgba(52,30,8,.95)'; x.fillText(t,cx,cy-Math.max(1.2,f*.06));         /* the shaded upper wall */
+  const g=x.createLinearGradient(0,cy-f*.5,0,cy+f*.5); g.addColorStop(0,'#6E440A'); g.addColorStop(.4,'#B57F22'); g.addColorStop(.7,'#DDA53A'); g.addColorStop(1,'#9C6A18'); x.fillStyle=g; x.fillText(t,cx,cy); x.letterSpacing='0px'; }
+ function carveIn(x,t,x0,y0,w,h){ const fit=(s,f)=>{ x.font=`700 ${f}px Cinzel, 'Trajan Pro', Georgia, serif`; x.letterSpacing=Math.round(f*.1)+'px'; const m=x.measureText(s).width; x.letterSpacing='0px'; return m; };
+  let f=Math.round(h*.58); while(fit(t,f)>w*.88&&f>8) f--;
+  if(f>=h*.42||t.indexOf(' ')<0){ cutText(x,t,x0+w/2,y0+h*.54,f); return; }
+  const ws=t.split(' '); let best=1,bd=1e9; for(let i=1;i<ws.length;i++){ const d=Math.abs(ws.slice(0,i).join(' ').length-ws.slice(i).join(' ').length); if(d<bd){ bd=d; best=i; } }
+  const a=ws.slice(0,best).join(' '), b=ws.slice(best).join(' '); f=Math.round(h*.36); while(Math.max(fit(a,f),fit(b,f))>w*.9&&f>8) f--;
+  cutText(x,a,x0+w/2,y0+h*.3,f); cutText(x,b,x0+w/2,y0+h*.73,f); }
+ function carve(id,title){ carved[id]=title; if(!gateCv) return; const {x,c}=gateCv, k=c.width/4000, segs=FRIEZE[id]; if(!segs) return;
+  const t=String(title||'').toUpperCase(); let parts=[t];
+  if(segs.length===2){ const ws=t.split(' '); if(ws.length>1){ let best=1,bd=1e9; for(let i=1;i<ws.length;i++){ const d=Math.abs(ws.slice(0,i).join(' ').length-ws.slice(i).join(' ').length); if(d<bd){ bd=d; best=i; } } parts=[ws.slice(0,best).join(' '),ws.slice(best).join(' ')]; } else parts=[t,'★']; }
+  segs.forEach((sg,i)=>{ const x0=sg[0]*k, w=(sg[1]-sg[0])*k, y0=FZ[0]*k, h=(FZ[1]-FZ[0])*k; marble(x,x0,y0,w,h,i+1+id.length*3); if(parts[i]==='★') return; if(parts[i]) carveIn(x,parts[i],x0,y0,w,h); });
+  gateCv.t.needsUpdate=true; try{ dirty(); }catch(e){} }
+ function goldTablets(x,c){ const k=c.width/4096; Object.keys(GM).forEach(id=>{ const g=GM[id], w=g[4]*k*1.12, h=w/3.6, x0=Math.round(g[0]*k-w/2), y0=Math.round(g[3]*k-h/2);
+   const im=x.getImageData(x0,y0,Math.round(w),Math.round(h)), d=im.data, W=im.width, H=im.height;
+   for(let j=0;j<H;j++) for(let i=0;i<W;i++){ const o=(j*W+i)*4, r=d[o], gg=d[o+1], b=d[o+2]; const nv=Math.max(0,Math.min(1,((b-r)-6)/30))*(r<140?1:0); if(nv<=0) continue;
+    const v=j/H, L=.9+.22*(1-v)-.1*Math.abs(i/W-.5); const R=Math.min(255,246*L), G=Math.min(255,200*L), Bq=Math.min(255,96*L);
+    d[o]=r+(R-r)*nv; d[o+1]=gg+(G-gg)*nv; d[o+2]=b+(Bq-b)*nv; }
+   x.putImageData(im,x0,y0); }); }
  function door(id,css,pic){ const s=size(id), x=DOOR[id].x, g=new THREE.Group(); g.position.set(x,0,0); gate.add(g);
   const D=0;
   /* the room behind: a short tunnel and the hall's painting at its end, lit */
@@ -253,7 +288,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   const st=new THREE.Mesh(new THREE.BoxGeometry(s.lw*2+1.2,.18,.9),MARBLE); st.position.set(0,.09,.45); st.receiveShadow=true; g.add(st);
   const ld=new THREE.Mesh(new THREE.PlaneGeometry(s.lw*2.3,(s.lh+s.lw)*1.12),new THREE.MeshBasicMaterial({map:propTex('world-light-door'),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0,toneMapped:false,fog:false})); ld.position.set(0,(s.lh+s.lw)*.53,-D*.5-.1); g.add(ld);
   [arc,key,keyG,st].concat(g.children.filter(c=>c.userData.side)).forEach(m=>{ codeBits.push(m); if(painted) m.visible=false; });
-  const plate=plateMesh(DOOR[id].pw*.94,DOOR[id].pw*.94/4.6,id==='@today'?'Today':(HNAME[id]||id)); plate.position.set(0,DOOR[id].py,.075); g.add(plate);
+  const plate={userData:{set:tt=>carve(id,tt)}}; carve(id,id==='@today'?"Today's Lesson":(HNAME[id]||id));
   g.userData.id=id; const o={id,g,L,R:Rr,glow,ld,open:0,want:0,x,s,css,plate}; doors[id]=o; return o; }
  let rattle=0;
  function codeLights(n,state){ const pl=ENTD.plate; if(!pl||(codeDone&&state!=='done')) return; pl.userData.paint((x,W,H)=>{ x.clearRect(0,0,W,H); const r=H*.24, gap=W*.17, y=H*.52;
@@ -295,14 +330,100 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  const boy=new THREE.Mesh(new THREE.PlaneGeometry(1,1),boyMat); boy.geometry.translate(0,.5,0); scene.add(boy);
  const blob=new THREE.Mesh(new THREE.PlaneGeometry(1.5,.8),new THREE.MeshBasicMaterial({map:blobTex,transparent:true,depthWrite:false})); blob.rotation.x=-Math.PI/2; blob.position.y=.03; scene.add(blob);
  function pose(sh,hh,f,sx,sy){ if(boyMat.map!==sh.t){ boyMat.map=sh.t; boyMat.needsUpdate=true; } sh.t.offset.x=f/sh.n; const h=BOY_H*hh[1]/hh[2]; boy.scale.set(h*hh[0]/hh[1]*(sx||1),h*(sy||1),1); }
+ /* ---------- the code: ten gold coins float before the gatehouse (HoS: "natural ... super cool and smooth ... immersive"; "gold coin keys").
+    He taps a coin: it sinks, spins, and a spark of gold flies up to the gatehouse plate, where a jewel lights with a chime.
+    After four the jewels flash, the sun over the door glows and the doors swing in. The coins ride with the camera, so they always sit
+    in the bottom of the picture on any screen; the door names are cut into the marble above each door. ---------- */
+ scene.add(cam);
+ const coinG=new THREE.Group(); cam.add(coinG); coinG.visible=false;
+ const COINS=['1','2','3','4','5','6','7','8','9','0','back'], coins=[];
+ function coinFace(d){ const S=256, c=document.createElement('canvas'); c.width=c.height=S; const x=c.getContext('2d'), C=S/2;
+  const paint=()=>{ x.clearRect(0,0,S,S);
+   let g=x.createRadialGradient(C-30,C-34,8,C,C,C); g.addColorStop(0,'#FFF0B8'); g.addColorStop(.55,'#EDBE55'); g.addColorStop(1,'#B07C22'); x.fillStyle=g; x.beginPath(); x.arc(C,C,C-2,0,TAU); x.fill();
+   g=x.createLinearGradient(0,0,S,S); g.addColorStop(0,'#FFF6D0'); g.addColorStop(.5,'#D9A23A'); g.addColorStop(1,'#7E5210'); x.strokeStyle=g; x.lineWidth=13; x.beginPath(); x.arc(C,C,C-9,0,TAU); x.stroke();
+   g=x.createLinearGradient(S,S,0,0); g.addColorStop(0,'rgba(255,246,208,.9)'); g.addColorStop(1,'rgba(110,70,15,.8)'); x.strokeStyle=g; x.lineWidth=2.5; x.beginPath(); x.arc(C,C,C-17,0,TAU); x.stroke();
+   for(let i=0;i<40;i++){ const a=i/40*TAU, r=C-26; x.fillStyle='rgba(120,78,16,.55)'; x.beginPath(); x.arc(C+Math.cos(a)*r+.8,C+Math.sin(a)*r+.8,2.6,0,TAU); x.fill(); x.fillStyle='#FFE69A'; x.beginPath(); x.arc(C+Math.cos(a)*r,C+Math.sin(a)*r,2.2,0,TAU); x.fill(); }
+   g=x.createRadialGradient(C-40,C-48,4,C-40,C-48,70); g.addColorStop(0,'rgba(255,255,240,.45)'); g.addColorStop(1,'rgba(255,255,240,0)'); x.fillStyle=g; x.beginPath(); x.arc(C,C,C-30,0,TAU); x.fill();
+   const emboss=(drawP)=>{ x.save(); x.translate(3.5,4.5); x.fillStyle='rgba(90,50,4,.85)'; drawP(); x.restore(); x.save(); x.translate(1.5,2); x.fillStyle='rgba(120,72,10,.9)'; drawP(); x.restore(); x.save(); x.translate(-2,-2); x.fillStyle='rgba(255,250,222,.95)'; drawP(); x.restore();
+    g=x.createLinearGradient(0,C-60,0,C+60); g.addColorStop(0,'#FFF1BC'); g.addColorStop(.5,'#D49A30'); g.addColorStop(1,'#9A6614'); x.fillStyle=g; drawP(); };
+   if(d==='back') emboss(()=>{ x.beginPath(); x.moveTo(C-58,C); x.lineTo(C-14,C-40); x.lineTo(C-14,C-17); x.lineTo(C+52,C-17); x.lineTo(C+52,C+17); x.lineTo(C-14,C+17); x.lineTo(C-14,C+40); x.closePath(); x.fill(); });
+   else emboss(()=>{ x.font=`700 132px Cinzel, 'Trajan Pro', Georgia, serif`; x.textAlign='center'; x.textBaseline='middle'; x.fillText(d,C,C+8); }); };
+  paint(); const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8;
+  if(document.fonts&&document.fonts.load) document.fonts.load('700 100px Cinzel').then(()=>{ paint(); t.needsUpdate=true; dirty(); }).catch(()=>{}); return t; }
+ const edgeTex=canvasTex(512,16,(x)=>{ for(let i=0;i<128;i++){ x.fillStyle=i%2?'#B9852A':'#F6D27A'; x.fillRect(i*4,0,4,16); } const g=x.createLinearGradient(0,0,512,0); g.addColorStop(0,'rgba(60,35,5,.45)'); g.addColorStop(.25,'rgba(255,240,200,.25)'); g.addColorStop(.5,'rgba(60,35,5,.45)'); g.addColorStop(.75,'rgba(255,240,200,.25)'); g.addColorStop(1,'rgba(60,35,5,.45)'); x.fillStyle=g; x.fillRect(0,0,512,16); });
+ const edgeGeo=new THREE.CylinderGeometry(1,1,.16,48,1,true); edgeGeo.rotateX(Math.PI/2);
+ const faceGeo=new THREE.CircleGeometry(1,48);
+ const COIN_VS='varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }';
+ const COIN_FS='uniform sampler2D map; uniform float glint, glow, press; varying vec2 vUv; void main(){ vec4 c=texture2D(map,vUv); if(c.a<.04) discard; float d=(vUv.x+vUv.y)*.5-glint; float b=exp(-d*d*260.); vec3 col=c.rgb*(1.-press*.22)+vec3(1.,.96,.82)*b*.5*c.a+vec3(1.,.82,.36)*glow*.4; gl_FragColor=vec4(col,c.a);\n#include <colorspace_fragment>\n}';
+ COINS.forEach((d,i)=>{ const g=new THREE.Group(); coinG.add(g);
+  const u={map:{value:coinFace(d)},glint:{value:-1},glow:{value:0},press:{value:0}};
+  const face=new THREE.Mesh(faceGeo,new THREE.ShaderMaterial({uniforms:u,vertexShader:COIN_VS,fragmentShader:COIN_FS,transparent:true,fog:false})); face.position.z=.081; face.renderOrder=20;
+  const back=new THREE.Mesh(faceGeo,face.material); back.rotation.y=Math.PI; back.position.z=-.081; back.renderOrder=20;
+  const edge=new THREE.Mesh(edgeGeo,new THREE.MeshBasicMaterial({map:edgeTex,fog:false,toneMapped:false})); edge.renderOrder=19;
+  g.add(edge,face,back); face.userData.key=d; back.userData.key=d; edge.userData.key=d;
+  coins.push({d,g,u,face,back,edge,i,p:0,spin:0,hov:0,in:0,out:0,home:new THREE.Vector3(),r:.1}); });
+ let coinsOn=false, coinsT=0, coinsGone=false;
+ function layoutCoins(tall){ const D=4, hh=D*Math.tan(cam.fov*Math.PI/360), hw=hh*cam.aspect, lift=vo*2*hh;
+  if(!tall){ const n=11, span=Math.min(hw*1.62,hh*2.5), step=span/(n-1), r=Math.min(step*.43,hh*.105);
+   coins.forEach((c,i)=>{ const u=(i-(n-1)/2)/((n-1)/2); c.r=i===10?r*.82:r; c.home.set(u*span/2,-hh*.78+u*u*r*.9-lift,-D); }); }
+  else { const r=Math.min(hw*2*.88/6*.43,hh*.085), step=r*2.32;
+   coins.forEach((c,i)=>{ const row=i<6?0:1, k=row?i-6:i, n=row?5:6; const u=k-(n-1)/2; c.r=i===10?r*.82:r; c.home.set(u*step,-hh*(row?.84:.84)+(row?0:step*.98)+Math.abs(u)*Math.abs(u)*r*.06-lift,-D); }); } }
+ /* flies: from the coin he tapped up to the next jewel on the plate */
+ const flies=[]; let lit=0, lastCoin=null, unlockFx=0, badT=0, badPend=false, afterBad=null;
+ const sparkMat=new THREE.SpriteMaterial({map:glowTex,transparent:true,depthWrite:false,depthTest:false,blending:THREE.AdditiveBlending,toneMapped:false,fog:false});
+ function jewelPos(i,v){ const pw=423*ES*.92, ph=pw/5.9; v.set((i-1.5)*.17*pw,(2048-1039)*ES+(.5-.52)*ph,.12); return entry.localToWorld(v); }
+ function launch(idx){ const s={idx,t:0,a:new THREE.Vector3(),b:new THREE.Vector3(),m:new THREE.Vector3(),trail:[]};
+  const c=lastCoin||coins[4]; c.face.getWorldPosition(s.a); jewelPos(idx,s.b); s.m.copy(s.a).lerp(s.b,.5); s.m.y+=1.2; s.m.z+=1.5;
+  for(let k=0;k<7;k++){ const sp=new THREE.Sprite(sparkMat.clone()); sp.renderOrder=30; sp.material.opacity=1-k/7; scene.add(sp); s.trail.push(sp); }
+  flies.push(s); }
+ function dropSparks(){ flies.forEach(s=>s.trail.forEach(sp=>{ scene.remove(sp); sp.material.dispose(); })); flies.length=0; }
+ /* a few quiet sounds, made here (no files): a clink, a ting, a chord */
+ let AC=null; function snd(kind){ if(reduce) return; try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); const t0=AC.currentTime;
+  const tone=(f,at,len,vol,type)=>{ const o=AC.createOscillator(), g=AC.createGain(); o.type=type||'sine'; o.frequency.value=f; g.gain.setValueAtTime(0,t0+at); g.gain.linearRampToValueAtTime(vol,t0+at+.008); g.gain.exponentialRampToValueAtTime(.0001,t0+at+len); o.connect(g); g.connect(AC.destination); o.start(t0+at); o.stop(t0+at+len+.05); };
+  if(kind==='clink'){ tone(2637,0,.18,.035,'triangle'); tone(3951,.012,.14,.02); }
+  else if(kind==='ting'){ tone(1568+lit*196,0,.6,.04); tone(3136+lit*392,0,.3,.012); }
+  else if(kind==='done'){ [784,988,1175,1568].forEach((f,i)=>tone(f,i*.07,1.3,.035)); }
+  else if(kind==='bad'){ tone(233,0,.28,.05,'triangle'); tone(220,.14,.32,.05,'triangle'); } }catch(e){} }
+ function press(d){ const c=coins.find(c=>c.d===d); if(!c) return; lastCoin=c; c.p=1; if(d!=='back') c.spin=1; snd('clink'); dirty(); }
+ function codeIn(n,state){ if(codeDone&&state!=='done') return;
+  if(state==='bad'){ if(flies.length){ badPend=true; return; } fireBad(); return; }
+  if(badPend||badT>0){ afterBad=n; return; }
+  const want=lit+flies.length;
+  if(n>want&&!reduce){ for(let i=want;i<n;i++) launch(i); }
+  else if(n!==want||reduce){ dropSparks(); lit=n; codeLights(n,''); } dirty(); }
+ function fireBad(){ badPend=false; lit=4; codeLights(4,'bad'); snd('bad'); badT=.9; }
+ function stepSparks(dt){ for(let j=flies.length-1;j>=0;j--){ const s=flies[j]; s.t+=dt/.55; const k=Math.min(1,s.t), e=1-Math.pow(1-k,2.2);
+   s.trail.forEach((sp,q)=>{ const kk=Math.max(0,e-q*.035), a=1-kk; sp.position.set(a*a*s.a.x+2*a*kk*s.m.x+kk*kk*s.b.x,a*a*s.a.y+2*a*kk*s.m.y+kk*kk*s.b.y,a*a*s.a.z+2*a*kk*s.m.z+kk*kk*s.b.z); const sc=(q?.42:.8)*(1-q/10); sp.scale.set(sc,sc,1); });
+   if(k>=1){ s.trail.forEach(sp=>{ scene.remove(sp); sp.material.dispose(); }); flies.splice(j,1); lit=Math.max(lit,s.idx+1); codeLights(lit,''); burst=1; snd('ting'); } }
+  if(badPend&&!flies.length) fireBad();
+  if(badT>0){ badT-=dt; if(badT<=0){ const n=afterBad==null?0:afterBad; afterBad=null; lit=0; codeLights(0,''); codeIn(n,''); } } }
+ let burst=0; const burstS=new THREE.Sprite(sparkMat.clone()); burstS.renderOrder=30; burstS.visible=false; scene.add(burstS);
+ const sunS=new THREE.Sprite(sparkMat.clone()); sunS.renderOrder=29; sunS.visible=false; entry.add(sunS); sunS.position.set(0,(2048-1039)*ES,.3);
+ function stepCoins(dt,t,tall){ const show=B.mode==='gate'&&B.ph==='stand'||B.mode==='enter'&&!coinsGone;
+  if(show&&!coinG.visible){ coinG.visible=true; coinsT=0; coins.forEach(c=>{ c.in=reduce?1:0; c.out=0; }); }
+  if(!show&&coinG.visible&&B.mode!=='enter'){ coinG.visible=false; }
+  if(!coinG.visible) return; coinsT+=dt; layoutCoins(tall);
+  coins.forEach((c,i)=>{ if(!reduce){ c.in=Math.min(1,c.in+dt*2.6*(coinsT>i*.05?1:0)); } const ein=1-Math.pow(1-c.in,3);
+   c.p=Math.max(0,c.p-dt*3.2); c.spin=Math.max(0,c.spin-dt*1.8); c.hov+=((hotCoin===c?1:0)-c.hov)*Math.min(1,dt*10);
+   if(B.mode==='enter') c.out=Math.min(1,c.out+dt*2.2*(B.pt>i*.03?1:0));
+   const bob=reduce?0:Math.sin(t*1.6+i*.7)*c.r*.06, pz=Math.sin(Math.min(1,c.p)*Math.PI)*c.r*.9, eo=c.out*c.out;
+   c.g.position.set(c.home.x,c.home.y+bob-(1-ein)*c.r*6-eo*c.r*7,c.home.z-pz+c.hov*c.r*.4+eo*1.2);
+   const s=c.r*(1+c.hov*.08-Math.sin(Math.min(1,c.p)*Math.PI)*.1)*(1-eo*.6); c.g.scale.set(s,s,s);
+   const spinE=1-Math.pow(1-(1-c.spin),3); c.g.rotation.set(reduce?0:Math.sin(t*.9+i)*.08,(reduce?0:Math.sin(t*.7+i*1.3)*.12)+(c.spin>0?spinE*TAU:0)+eo*3,0);
+   c.u.press.value=Math.min(1,c.p*1.4); c.u.glow.value=c.hov*.5+unlockFx; c.u.glint.value=-1;
+   if(!reduce){ const gl=((t*.55-i*.08)%2.4+2.4)%2.4; c.u.glint.value=gl*1.4-.2; } });
+  if(B.mode==='enter'&&coins.every(c=>c.out>=1)){ coinG.visible=false; coinsGone=true; } }
+ let hotCoin=null;
+ function pickCoin(ev){ if(!coinG.visible) return null; const r=canvas.getBoundingClientRect(); ndc.set((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1); ray.setFromCamera(ndc,cam);
+  const hit=ray.intersectObjects(coins.map(c=>c.face),false)[0]; return hit?coins.find(c=>c.face===hit.object):null; }
  /* ---------- motion: arriving, standing ready, choosing, running through ---------- */
  const REST=-8;                                     /* where he stands: the front of the plaza */
  const B={x:0,z:REST,lean:0,dist:0,speed:0,mode:'arrive',t:0,target:null,cb:null,hop:0,cheer:0};
  let laneX=0, idleAt=performance.now();
  /* signing in: he walks up the avenue to the entry doors and waits by the keypad; the right code opens them and he walks on to the plaza */
  let snap=true;
- function wait(){ B.mode='gate'; B.ph=reduce?'stand':'walk'; B.t=0; B.z=ENT+(reduce?1.6:9.5); B.x=0; B.speed=0; laneX=0; B.target=null; B.cb=null; B.cheer=0; Object.values(doors).forEach(o=>{ o.want=0; o.open=0; }); ENTD.want=0; ENTD.open=0; flash=0; snap=true; dirty(); }
- function enter(){ codeLights(4,'done'); codeDone=true; if(B.mode!=='gate'||reduce){ arrive(); return; } B.mode='enter'; B.ph='push'; B.pt=0; B.t=0; B.speed=0; dirty(); }
+ function wait(){ B.mode='gate'; B.ph=reduce?'stand':'walk'; B.t=0; B.z=ENT+(reduce?1.6:9.5); B.x=0; B.speed=0; laneX=0; B.target=null; B.cb=null; B.cheer=0; Object.values(doors).forEach(o=>{ o.want=0; o.open=0; }); ENTD.want=0; ENTD.open=0; flash=0; snap=true; dropSparks(); lit=0; badT=0; badPend=false; afterBad=null; codeDone=false; coinsGone=false; unlockFx=0; coinG.visible=false; codeLights(0,''); dirty(); }
+ function enter(){ if(B.mode!=='gate'||reduce){ dropSparks(); codeLights(4,'done'); codeDone=true; arrive(); return; } B.mode='enter'; B.ph='unlock'; B.ut=0; B.pt=0; B.t=0; B.speed=0; dirty(); }
  function arrive(){ B.mode='arrive'; B.t=0; B.z=REST+(reduce?0:9); B.speed=0; B.x=0; laneX=0; B.target=null; B.cb=null; B.cheer=0; Object.values(doors).forEach(o=>{ o.want=0; o.open=reduce?0:o.open; }); flash=0; dirty(); }
  function runTo(id,cb){ const o=doors[id]; if(!o){ cb&&cb(); return; } if(reduce){ cb&&cb(); return; } B.mode='run'; B.ph='walk'; B.t=0; B.target=o; B.cb=cb; B.speed=1.2; dirty(); }
  let hot=null;
@@ -324,6 +445,8 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  function pick(ev){ const r=canvas.getBoundingClientRect(); ndc.set((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1); ray.setFromCamera(ndc,cam);
   const hit=ray.intersectObjects(Object.values(doors).filter(o=>o.g.visible).map(o=>o.g),true)[0]; let o=hit&&hit.object; while(o&&!(o.userData&&o.userData.id)) o=o.parent; return o?o.userData.id:null; }
  canvas.addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse') return; const id=pick(e); canvas.classList.toggle('sw-hot',!!id); if(id&&id!==hot) focus(id); });
+ canvas.addEventListener('pointerdown',e=>{ if(B.mode!=='gate') return; const c=pickCoin(e); if(c){ e.preventDefault(); hooks.key&&hooks.key(c.d); } });
+ canvas.addEventListener('pointermove',e=>{ if(B.mode!=='gate'){ if(hotCoin){ hotCoin=null; canvas.classList.remove('sw-hot'); } return; } const c=e.pointerType==='mouse'?pickCoin(e):null; if(c!==hotCoin){ hotCoin=c; canvas.classList.toggle('sw-hot',!!c); dirty(); } });
  canvas.addEventListener('pointerup',e=>{ if(B.mode!=='ready') return; const id=pick(e); if(id) hooks.open(id,e.clientX,e.clientY); });
  /* ---------- the frame ---------- */
  let vo=0, raf=0, running=false, last=0, t0=performance.now(), dirtyN=3, lastW=0, lastH=0, flash=0; const tmp=new THREE.Vector3(), camPos=new THREE.Vector3(), camLook=new THREE.Vector3();
@@ -339,7 +462,8 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   if(B.mode==='gate'){ if(B.ph==='walk'){ const stopZ=ENT+1.6; B.speed=Math.min(2.6,B.speed+dt*3); const dz=Math.min(B.speed*dt,B.z-stopZ); B.z-=dz; B.dist+=dz; pose(WALK,ARI_H,Math.floor(B.dist/STEP)%8); if(B.z<=stopZ+.001){ B.ph='stand'; B.t=0; } }
    else pose(STAND,ARI_H,reduce?0:(B.t<1.6&&B.t>.5?3:(t%5>4.3?3:0))); }
   else if(B.mode==='enter'){ B.x+=(0-B.x)*Math.min(1,dt*2.2);
-   if(B.ph==='push'){ B.pt+=dt; ENTD.want=1; const dz=Math.min(.5*dt,B.z-(ENT+.9)); B.z-=Math.max(0,dz); pose(PUSH,ARI_H,B.pt<.3?0:1); if(B.pt>.8){ B.ph='walk'; B.speed=1.4; } }
+   if(B.ph==='unlock'){ pose(STAND,ARI_H,0); if(!flies.length){ if(!B.ut){ codeLights(4,'done'); codeDone=true; snd('done'); } B.ut+=dt; unlockFx=Math.sin(Math.min(1,B.ut/1)*Math.PI); if(B.ut>=1){ B.ph='push'; B.pt=0; unlockFx=0; } } }
+   else if(B.ph==='push'){ B.pt+=dt; ENTD.want=1; const dz=Math.min(.5*dt,B.z-(ENT+.9)); B.z-=Math.max(0,dz); pose(PUSH,ARI_H,B.pt<.3?0:1); if(B.pt>.8){ B.ph='walk'; B.speed=1.4; } }
    else { B.speed=Math.min(4.6,B.speed+dt*3); const dz=B.speed*dt; B.z-=dz; B.dist+=dz; pose(WALK,ARI_H,Math.floor(B.dist/STEP)%8); if(B.z<=REST+5){ B.mode='arrive'; B.t=0; } } }
   else if(B.mode==='arrive'){ const spd=reduce?99:Math.min(3.4,1+(B.z-REST)*.8); B.z=Math.max(REST,B.z-spd*dt); B.dist+=spd*dt;
    if(B.t>5) B.z=REST; if(B.z>REST) pose(WALK,ARI_H,Math.floor(B.dist/STEP)%8); else pose(STAND,ARI_H,0); if(B.z<=REST){ B.mode='ready'; B.t=0; } }
@@ -368,12 +492,15 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   if(B.mode==='run'||B.mode==='gone'){ const o=B.target, k=ease(Math.min(1,B.t/2.2)); cz=B.z+restDist-(restDist-6.5)*k; cy=restH-(restH-3)*k; ly=lookY-(lookY-2.4)*k; lz=B.z-14; lx=B.x*k; cx=B.x*k*.9; }
   camPos.set(cx,cy,cz); camLook.set(lx,ly,lz);
   /* on a tall screen the keypad sits at the bottom: lift the picture so the doors stand above it */
-  { const vt=tall&&B.mode==='gate'?.08:0; vo=snap?vt:vo+(vt-vo)*Math.min(1,dt*1.5); if(vo>.002){ cam.setViewOffset(lastW,lastH,0,vo*lastH,lastW,lastH); } else if(cam.view&&cam.view.enabled){ cam.clearViewOffset(); } }
+  { const vt=B.mode==='gate'?(tall?.07:.1):0; vo=snap?vt:vo+(vt-vo)*Math.min(1,dt*1.5); if(vo>.002){ cam.setViewOffset(lastW,lastH,0,vo*lastH,lastW,lastH); } else if(cam.view&&cam.view.enabled){ cam.clearViewOffset(); } }
   if(reduce||snap){ cam.position.copy(camPos); snap=false; } else cam.position.lerp(camPos,Math.min(1,dt*3));
   cam.lookAt(camLook);
   /* little life */
   if(!reduce){ flags.forEach(m=>m.uniforms.t.value=t); orbHalo.material.opacity=.75+Math.sin(t*2.2)*.25; lamps.forEach((h,i)=>h.material.opacity=.45+Math.sin(t*2+i)*.1);
    const P=sparks[0].geometry.attributes.position; for(let i=0;i<P.count;i++){ let y=P.array[i*3+1]+dt*.6; if(y>12) y=0; P.array[i*3+1]=y; } P.needsUpdate=true; }
+  stepSparks(dt); stepCoins(dt,t,tall);
+  burst=Math.max(0,burst-dt*2.4); burstS.visible=burst>.01; if(burstS.visible){ jewelPos(Math.max(0,lit-1),burstS.position); const b=.25+(1-burst)*.7; burstS.scale.set(b,b,1); burstS.material.opacity=burst; }
+  sunS.visible=unlockFx>.01; if(sunS.visible){ const b=1.2+unlockFx*2.6; sunS.scale.set(b*1.6,b,1); sunS.material.opacity=unlockFx; }
   R3.render(scene,cam);
   hooks.flash&&hooks.flash(flash);
   /* the names on their doors */
@@ -386,7 +513,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
    const x=r.left+(tmp.x+1)/2*r.width, y=r.top+(1-tmp.y)/2*r.height;
    el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,${o.id==='@today'?'-100%':'-50%'})`; el.style.visibility=hide?'hidden':''; el.style.opacity=B.mode==='arrive'?String(Math.min(1,Math.max(0,(B.t-1)/.8))):String(Math.max(0,1-o.open*3)); el.classList.toggle('sw-on',o.id===hot); }); }
  if(opts.start==='wait') wait(); else arrive();
- return { layout, focus, step, cam, arrive, wait, enter, runTo, plate:setPlate, code:codeLights, get mode(){ return B.mode; },
+ return { layout, focus, step, cam, arrive, wait, enter, runTo, plate:setPlate, code:codeIn, press, get mode(){ return B.mode; },
   start(){ if(running) return; running=true; dirtyN=3; last=0; if(!raf) raf=requestAnimationFrame(frame); },
   stop(){ running=false; if(raf){ cancelAnimationFrame(raf); raf=0; } },
   dirty, dive(id,ms,cb){ runTo(id,cb); } }; }
