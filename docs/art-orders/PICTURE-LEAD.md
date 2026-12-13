@@ -56,6 +56,13 @@ in our Drive library, so that we can put them into the app appropriately." Order
    Remaining small gaps (1-5 each) are mostly math units; order only where a picture helps the question.
 10. 2026-12-11 22:23: all 11 PL-WR pictures came back (20:40), passed the picture rules, placed in their hooks (1100x825).
    WRIT.ESSAY.L04.04: the scene held the jumbled tortoise facts, so they moved into hook t ("Yehoshua's page: ...").
+11. 2026-12-12: paused the 2-hour check over Shabbos (04:23 to 23:40 UTC), then turned it back on.
+   Ordered 5 more openings (QUEUE PL-WR-12..16): READ.VOC L04.04, .05, .07; LANG.GRAM.L05.03; MATH.MEAS.L04.05. Email sent 23:45 UTC.
+   When they come: L05.03 and MEAS L04.05 have a scene m; move its t into the hook t before replacing m with the photo.
+   These QUEUE rows are on the work branch only; they go in with the pull request that places the pictures.
+   Skipped (the m is the task itself, or Ima is in the scene): LANG.GRAM.L05.02, LANG.MECH L04.03/.05, math area/rect models.
+12. 2026-12-13 02:23: PL-WR-12..16 came back (00:41), passed the picture rules, placed. LANG.GRAM.L05.03 and MATH.MEAS.L04.05 scene lines moved into hook t.
+   No orders are open now. Remaining gaps: lessons whose hook m is the task itself (math models, tiles, Cleveland Ohio); leave those.
 
 ## Decisions
 - A picture that breaks a rule in a small way is retouched (crosses, holly, a fold seam); the Drive original stays untouched. The HoS is told.
