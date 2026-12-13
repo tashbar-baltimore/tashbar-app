@@ -225,7 +225,7 @@ function go(id) {
  if (busy || !boy) return;
  const open = () => { busy = false; openPage(id); setTimeout(() => flash(0), 380); };
  if (!road || matchMedia('(prefers-reduced-motion: reduce)').matches) { open(); return; }
- busy = true; setTimeout(() => { if (busy) open(); }, 4500); road.runTo(id, open);
+ busy = true; setTimeout(() => { if (busy) open(); }, 7000); road.runTo(id, open);
 }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
 document.addEventListener('focusin', e => { const t = e.target.closest && e.target.closest('[data-door]'); if (t && road) road.focus(t.dataset.door); });

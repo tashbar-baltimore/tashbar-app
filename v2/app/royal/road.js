@@ -2,7 +2,7 @@
    HoS 2026-12-10: "this is going to be the 2.0 sign in for the 2.0 app". Built first as a 1.0 preview (src/ShWorld.html); this is 2.0's own copy.
    Art from the shared library (art/), named here so v2/build.js copies it:
    /pics/ycw-k-sky-1.webp /pics/ycw-k-sky-2.webp /pics/ycw-k-sky-3.webp /pics/ycw-k-far-1.webp /pics/ycw-k-far-2.webp /pics/ycw-k-far-3.webp /pics/ycw-k-fortress.webp /pics/ycw-k-gate-hd-door-l.webp /pics/ycw-k-gate-hd-door-r.webp /pics/dash-run-ari-1.webp /pics/dash-run-ari-2.webp /pics/dash-moves-ari-1.webp /pics/dash-moves-ari-2.webp /pics/ycw-k-clouds.webp /pics/ycw-k-hall-1.webp /pics/ycw-k-library-1.webp /pics/ycw-k-vault-1.webp /pics/ycw-k-room-1.webp
-   /pics/world-sky-pano-1.webp /pics/world-sky-pano-2.webp /pics/world-sky-pano-3.webp /pics/world-lawn.webp /pics/world-marble-path.webp /pics/world-gate-facade-1.webp /pics/world-gate-facade-2.webp /pics/world-gate-facade-3.webp /pics/world-palace-far-1.webp /pics/world-palace-far-2.webp /pics/world-lamp.webp /pics/world-cypress.webp /pics/world-topiary-cone.webp /pics/world-topiary-ball.webp /pics/world-urn-flowers.webp /pics/world-fountain.webp /pics/world-flowerbed.webp /pics/world-hedge.webp /pics/world-light-door.webp */
+   /pics/world-sky-pano-1.webp /pics/world-sky-pano-2.webp /pics/world-sky-pano-3.webp /pics/world-lawn.webp /pics/world-marble-path.webp /pics/world-gate-facade-1.webp /pics/world-gate-facade-2.webp /pics/world-gate-facade-3.webp /pics/world-palace-far-1.webp /pics/world-palace-far-2.webp /pics/world-lamp.webp /pics/world-cypress.webp /pics/world-topiary-cone.webp /pics/world-topiary-ball.webp /pics/world-urn-flowers.webp /pics/world-fountain.webp /pics/world-flowerbed.webp /pics/world-hedge.webp /pics/world-light-door.webp /pics/world-ari-walk-1.webp /pics/world-ari-walk-2.webp /pics/world-ari-stand.webp /pics/world-ari-door.webp */
 /* THE ROYAL ROAD (HoS 2026-12-10: "take the Midbar Dash type 3D feel ... as if someone's running through the different parts of the program. Run through
    this door to do this, run through that door to do that"). A painted boy (Ari, the Midbar Zoomers sheets) runs up a marble avenue to the Academy's
    great gate: five painted doors, today's lesson in the middle (gold), the four halls on the sides. He picks a door, the boy sprints, the doors swing
@@ -220,18 +220,20 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  const sheet=(names,n)=>{ const t=picTex(names,{max:4096}); t.repeat.set(1/n,1); t.anisotropy=1; return {t,n}; };
  const RUN=sheet(slices('dash-run-ari',2),10), MOV=sheet(slices('dash-moves-ari',2),6);
  const RUN_H=[148,301,293], MOV_H=[203,301,277];
+ /* Ari walking, standing, opening the doors (world-ari-walk 8 frames, world-ari-stand 4, world-ari-door 4; frames 256x450, feet on the bottom) */
+ const WALK=sheet(slices('world-ari-walk',2),8), STAND=sheet(['world-ari-stand'],4), PUSH=sheet(['world-ari-door'],4), ARI_H=[256,450,437];
  const BOY_H=1.9;
  const boyMat=new THREE.MeshBasicMaterial({map:RUN.t,transparent:true,alphaTest:.45,depthWrite:true,fog:false});
  const boy=new THREE.Mesh(new THREE.PlaneGeometry(1,1),boyMat); boy.geometry.translate(0,.5,0); scene.add(boy);
  const blob=new THREE.Mesh(new THREE.PlaneGeometry(1.5,.8),new THREE.MeshBasicMaterial({map:blobTex,transparent:true,depthWrite:false})); blob.rotation.x=-Math.PI/2; blob.position.y=.03; scene.add(blob);
  function pose(sh,hh,f,sx,sy){ if(boyMat.map!==sh.t){ boyMat.map=sh.t; boyMat.needsUpdate=true; } sh.t.offset.x=f/sh.n; const h=BOY_H*hh[1]/hh[2]; boy.scale.set(h*hh[0]/hh[1]*(sx||1),h*(sy||1),1); }
  /* ---------- motion: arriving, standing ready, choosing, running through ---------- */
- const REST=-5;                                     /* where he stands: the front of the plaza */
+ const REST=-8;                                     /* where he stands: the front of the plaza */
  const B={x:0,z:REST,lean:0,dist:0,speed:0,mode:'arrive',t:0,target:null,cb:null,hop:0,cheer:0};
  let laneX=0, idleAt=performance.now();
  function wait(){ B.mode='wait'; B.t=0; B.z=30; B.x=0; laneX=0; B.target=null; B.cb=null; B.cheer=0; Object.values(doors).forEach(o=>{ o.want=0; }); flash=0; dirty(); }
  function arrive(){ B.mode='arrive'; B.t=0; B.z=REST+(reduce?0:9); B.speed=0; B.x=0; laneX=0; B.target=null; B.cb=null; B.cheer=0; Object.values(doors).forEach(o=>{ o.want=0; o.open=reduce?0:o.open; }); flash=0; dirty(); }
- function runTo(id,cb){ const o=doors[id]; if(!o){ cb&&cb(); return; } if(reduce){ cb&&cb(); return; } B.mode='run'; B.t=0; B.target=o; B.cb=cb; B.speed=1.5; dirty(); }
+ function runTo(id,cb){ const o=doors[id]; if(!o){ cb&&cb(); return; } if(reduce){ cb&&cb(); return; } B.mode='run'; B.ph='walk'; B.t=0; B.target=o; B.cb=cb; B.speed=1.2; dirty(); }
  let hot=null;
  function focus(id){ const o=doors[id]; if(!o||B.mode!=='ready') { hot=id; return; } hot=id; idleAt=performance.now(); dirty(); }
  const ORDER=['map','library','@today','bank','profile'];
@@ -260,23 +262,25 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   if(lite&&now-last<32) return; const dt=Math.min(.12,(now-(last||now))/1000); last=now;
   const moving=B.mode!=='ready'||Math.abs(B.x-laneX)>.01; if(reduce&&!moving&&dirtyN<=0) return; dirtyN--;
   sizeUp(); const t=(now-t0)/1000, tall=cam.aspect<1; B.t+=dt;
-  /* the boy: he walks (no squats, no hops); STAND is his standing frame until his walking pictures come */
-  const STAND=9, STRIDE=.5;
+  /* the boy: he walks calmly, stands, pushes the doors open and steps in */
+  const STEP=.3;
   boy.visible=B.mode!=='wait';
-  if(B.mode==='arrive'){ const spd=reduce?99:Math.min(4.2,1.2+(B.z-REST)*.9); B.z=Math.max(REST,B.z-spd*dt); B.dist+=spd*dt;
-   if(B.t>4.5) B.z=REST; pose(RUN,RUN_H,B.z>REST?Math.floor(B.dist/STRIDE)%10:STAND); if(B.z<=REST){ B.mode='ready'; B.t=0; } }
-  else if(B.mode==='ready'){ pose(RUN,RUN_H,STAND); }
-  else if(B.mode==='run'){ const o=B.target; B.speed=Math.min(5.2,B.speed+dt*6); const dz=B.speed*dt; B.z-=dz; B.dist+=dz;
-   const k=Math.min(1,Math.max(0,(REST-B.z)/(REST-GZ-.5))); B.x=o.x*ease(k);
-   pose(RUN,RUN_H,Math.floor(B.dist/STRIDE)%10);
-   if(B.z<GZ+9) o.want=1; if(B.z<GZ-.8) flash=Math.min(1,flash+dt*1.6);
-   if((B.z<GZ-3.2||B.t>6)&&B.cb){ const cb=B.cb; B.cb=null; cb(); }
-   if(B.z<GZ-4.5) { B.mode='gone'; } }
-  else if(B.mode==='gone'){ flash=Math.min(1,flash+dt*1.6); }
+  if(B.mode==='arrive'){ const spd=reduce?99:Math.min(3.4,1+(B.z-REST)*.8); B.z=Math.max(REST,B.z-spd*dt); B.dist+=spd*dt;
+   if(B.t>5) B.z=REST; if(B.z>REST) pose(WALK,ARI_H,Math.floor(B.dist/STEP)%8); else pose(STAND,ARI_H,0); if(B.z<=REST){ B.mode='ready'; B.t=0; } }
+  else if(B.mode==='ready'){ const o=hot&&doors[hot], look=o&&o.x<-1?2:o&&o.x>1?3:(t%4.2>3.6?1:0); pose(STAND,ARI_H,reduce?0:look); }
+  else if(B.mode==='run'){ const o=B.target, stopZ=GZ+1.3;
+   if(B.ph==='walk'){ B.speed=Math.min(4,B.speed+dt*5); const dz=Math.min(B.speed*dt,B.z-stopZ); B.z-=dz; B.dist+=dz;
+    const k=Math.min(1,Math.max(0,(REST-B.z)/(REST-stopZ))); B.x=o.x*ease(k); pose(WALK,ARI_H,Math.floor(B.dist/STEP)%8);
+    if(B.z<=stopZ+.001){ B.ph='push'; B.pt=0; } }
+   else if(B.ph==='push'){ B.pt+=dt; o.want=1; pose(PUSH,ARI_H,B.pt<.3?0:1); if(B.pt>.75){ B.ph='in'; B.speed=2.2; } }
+   else { const dz=B.speed*dt; B.z-=dz; B.dist+=dz; pose(PUSH,ARI_H,2+Math.floor(B.dist/.45)%2); if(B.z<GZ-.4) flash=Math.min(1,flash+dt*1.5); }
+   if((B.z<GZ-2.8||B.t>8)&&B.cb){ const cb=B.cb; B.cb=null; cb(); }
+   if(B.z<GZ-4) { B.mode='gone'; } }
+  else if(B.mode==='gone'){ flash=Math.min(1,flash+dt*1.5); }
   boy.position.y=0;
   boy.position.x=B.x; boy.position.z=B.z; blob.position.set(B.x,.03,B.z+.1); blob.visible=boy.position.y<.05||true;
   /* the doors swing, glow */
-  Object.values(doors).forEach(o=>{ const w=o.want?1:0; o.open+=(w-o.open)*Math.min(1,dt*(w?1.6:3)); const a=ease(Math.min(1,o.open))*1.75; o.L.rotation.y=-a; o.R.rotation.y=a;
+  Object.values(doors).forEach(o=>{ const w=o.want?1:0; o.open+=(w-o.open)*Math.min(1,dt*(w?2.2:3)); const a=ease(Math.min(1,o.open))*1.75; o.L.rotation.y=-a; o.R.rotation.y=a;
    const g=(o.id===hot&&B.mode==='ready'?.55+Math.sin(t*3)*.15:0)+o.open*.9; o.glow.material.opacity+=(g-o.glow.material.opacity)*.15; o.ld.material.opacity=Math.min(1,o.open*1.1); });
   /* the camera runs behind him */
   const restDist=tall?29:21.5, restH=tall?7:5.2, lookY=tall?4.4:4.6;
