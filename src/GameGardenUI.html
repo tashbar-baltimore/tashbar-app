@@ -54,7 +54,7 @@
     if (d.k === 'sp') return sunAt(d.sun) + ' The stick blocks the light. Where will the dark spot fall?';
     if (d.k === 'st') return 'Make ' + WANT_CARD[d.want] + '. Where must the sun be?';
     if (d.k === 'sl') return SL_TIME[d.t] + '. Will ' + OWN[d.ob] + ' shadow be long, or short?';
-    if (d.k === 'sb') return 'Sunlight hits ' + THING[d.ob] + '. Tap where the light lands.';   /* on the thing (it stops there: a shadow) or on the ground behind (it goes through); review 4: one short line */
+    if (d.k === 'sb') return 'Sunlight hits ' + THING[d.ob] + '. Does the light stop there, or go through?';   /* review 6: 'where the light lands' sent a boy to the ground behind a fence */   /* on the thing (it stops there: a shadow) or on the ground behind (it goes through); review 4: one short line */
     if (d.k === 'sq') return (d.from[0] === 'p1' ? "Put the stick's shadow in order through the day." : 'Put the shadows in order, from morning to evening.') + (seqOn(d) ? ' Tap each shadow in turn.' : '');
     return '';
   }
@@ -683,7 +683,8 @@
     var sortOff = G.item && G.item.k === 'sb';   /* SORT looks at the thing face on: when a foot-stone is off the screen its label hides (review 4: both labels side by side at the bottom meant nothing) */
     [-1, 1].forEach(function (sx, i) { v.set(sx * ARC_R, ARC_Y + 0.15, ARC_Z).project(S.camera); var X = (v.x + 1) / 2 * w.W, Y = (1 - v.y) / 2 * w.H;
       if (sortOff && (v.z > 1 || X < w.l - 10 || X > w.r + 10 || Y < w.t - 10 || Y > w.b + 10)) G.ew[i].style.display = 'none'; else labelPlace(G.ew[i], X, Y, w, false); }); labelsApart(w);
-    labelsOffTargets((G.tg || []).filter(function (t) { return t.handle && t.state !== 'gone'; }).map(function (t) { var c0 = t.handle.getWorldPosition(new S.THREE.Vector3()), p = c0.clone().project(S.camera), e = c0.clone().add(new S.THREE.Vector3(Math.max(t.handle.scale.x, 1) / 2, 0, 0)).project(S.camera); return { x: (p.x + 1) / 2 * w.W, y: (1 - p.y) / 2 * w.H, r: Math.max(30, Math.abs(e.x - p.x) / 2 * w.W) }; }), 1, w);   /* each ring's own size on screen */
+    G.labHits = (G.tg || []).filter(function (t) { return t.handle && t.state !== 'gone'; }).map(function (t) { var h = t.handle, c0 = h.getWorldPosition(new S.THREE.Vector3()), p = c0.clone().project(S.camera), b = h.userData.base ? h.scale.x / h.userData.base.x : 1; return { x: (p.x + 1) / 2 * w.W, y: (1 - p.y) / 2 * w.H, r: Math.max(30, sizeOnScreen(h, (t.minPx || 1) * b) / 2) }; });   /* review 6: each ring's real size on screen (it was taken too small, and East sat on the right ghost) */
+    labelsOffTargets(G.labHits, 1, w);
     var cs = null; try { cs = W.TLGAME.state && W.TLGAME.state(); } catch (e) {} if (cs && cs.screen && cs.screen !== 'play') { G.ew.forEach(function (e) { e.style.display = 'none'; }); }   /* the sun's labels belong to the question: never over the map, the opening or How to do it */
     if (G.alm) G.alm.style.visibility = w.W < w.H && ((G.item && G.item.k === 'sq') || (cs && cs.screen && cs.screen !== 'play')) ? 'hidden' : 'visible';   /* on a phone the order pad needs the corner, and the map's buttons too */
     var yt = youTarget(); if (yt && yt.handle) { yt.handle.getWorldPosition(v); v.project(S.camera); var yx = (v.x + 1) / 2 * w.W, yy = (1 - v.y) / 2 * w.H; labelPlace(G.you, yx, yy - 18, w, true);
@@ -781,7 +782,8 @@
     Object.keys(SUN).forEach(function (n) { var q = PS(sunPos(n)); x.beginPath(); x.arc(q[0], q[1], Math.min(0.2 * sc, 8 * dpr), 0, 6.3); x.fillStyle = pat('brass', 0.3); x.fill(); }); }   /* SORT asks only shadow or light: no sun path */
     var sunN = G.run && SUN[G.run.station] != null ? G.run.station : G.step && d && d.k === 'sq' ? G.step : d ? (d.k === 'st' ? d.start : d.k === 'sb' ? sbSun(d.ob) : d.k === 'sq' ? 'early' : d.sun || 'am') : 'am';
     var spn = sunPos(sunN === 'none' ? 'noon' : sunN), sq = sb ? (function () { var fs = flatSbSun(d), a = P(OBJ[d.ob].x, OBJ[d.ob].z), b = P(fs[0], fs[1]), top = Tp + 1.3 * Math.min(0.55 * sc, 26 * dpr); if (b[1] >= top) return b; var k = (a[1] - top) / ((a[1] - b[1]) || 1); return [a[0] + (b[0] - a[0]) * k, top]; })() : PS(spn), sunC = G.sunC || (G.sunC = PAINT.sun()), glowC = G.glowC || (G.glowC = PAINT.glow()), rs = Math.min(0.55 * sc, 26 * dpr);
-    x.drawImage(glowC, sq[0] - rs * 3, sq[1] - rs * 3, rs * 6, rs * 6); x.save(); x.beginPath(); x.arc(sq[0], sq[1], rs, 0, 6.3); x.clip(); x.drawImage(sunC, sq[0] - rs, sq[1] - rs, rs * 2, rs * 2); x.restore();
+    if (sb) { var lg = x.createLinearGradient(0, Tp, 0, Tp + (B - Tp) * 0.45); lg.addColorStop(0, 'rgba(255,236,170,.55)'); lg.addColorStop(1, 'rgba(255,236,170,0)'); x.fillStyle = lg; x.fillRect(0, Tp - 40 * dpr, w, (B - Tp) * 0.45 + 40 * dpr); }   /* review 6: on SORT the sun's disc sat on a ring; the light comes down from beyond the thing as a warm wash */
+    else { x.drawImage(glowC, sq[0] - rs * 3, sq[1] - rs * 3, rs * 6, rs * 6); x.save(); x.beginPath(); x.arc(sq[0], sq[1], rs, 0, 6.3); x.clip(); x.drawImage(sunC, sq[0] - rs, sq[1] - rs, rs * 2, rs * 2); x.restore(); }
     if (sunN === 'none') { var clC = G.clC || (G.clC = PAINT.thick()); x.drawImage(clC, sq[0] - 5 * sc, sq[1] - 2.5 * sc, 10 * sc, 5 * sc); }
     /* a shape (real or ghost) laid on the ground from a thing's foot */
       /* a box's shadow reaches its full length past the box's far edge: the cart's runs on from under its 0.45 m half-depth (review 5: it hid under the cart) */
@@ -821,7 +823,7 @@
       else if (d.k === 'st') { var q2 = PS(sunPos(t.v)); ring(t, q2[0], q2[1], minR); }
       else if (d.k === 'sb') { var so = OBJ[d.ob], ss = shOf(d.ob === 'air' ? 'fence' : d.ob, sbSun(d.ob)), sl = Math.max(ss.len * 0.7, 1.6), su = ss.len ? [ss.x / ss.len, ss.z / ss.len] : [0, -1], qs = t.v === 'shadow' ? P(so.x + (d.ob === 'fence' ? -0.75 : 0), so.z) : P(so.x + su[0] * sl, so.z + su[1] * sl); ring(t, qs[0], qs[1], minR); }
     });
-    G.flat2.px = minR * 2 / dpr; flatLabels(P, dpr, PS); labelsOffTargets(G.flat2.hits, dpr, winRect(d)); G.flatSc = sc / dpr;
+    G.flat2.px = minR * 2 / dpr; flatLabels(P, dpr, PS); labelsOffTargets(G.flat2.hits, dpr, winRect(d)); G.labHits = G.flat2.hits.map(function (h) { return { x: h.x / dpr, y: h.y / dpr, r: h.r / dpr }; }); G.flatSc = sc / dpr;
   }
   /* the same labels on the flat panel: East (sunrise) and West (sunset) at the foot-stones, "You" over his pick after a miss */
   function flatLabels(P, dpr, PS) { if (!G.ew) return; var w = winRect(G.item), d = G.item; [-1, 1].forEach(function (sx, i) { var q = P(sx * ARC_R, ARC_Z), X = q[0] / dpr, Y = q[1] / dpr + 8;
@@ -944,7 +946,8 @@
     c.forEach(function (a, i) { c.slice(i + 1).forEach(function (b) { g = Math.min(g, Math.hypot(a.q[0] - b.q[0], a.q[1] - b.q[1]) - a.r - b.r); }); }); return c.length ? Math.round(g) : null; }
   function labelCheck() { if (!G || !G.ew) return { ok: false }; var r = G.ew.map(function (e) { var b = e.getBoundingClientRect(); return e.style.display !== 'none' && b.width > 0 ? [Math.round(b.left), Math.round(b.top)] : null; });
     var shown = r.filter(Boolean), sortItem = G.item && G.item.k === 'sb', you = G.you && G.you.style.display !== 'none' && G.stage ? youOverEW() : false;
-    return { ok: !you && (sortItem ? (shown.length < 2 || r[0][0] < r[1][0]) : (r.every(Boolean) && r[0][0] < r[1][0])), at: r, youOver: you }; }
+    var er = G.el.getBoundingClientRect(), onT = G.ew.some(function (e) { if (e.style.display === 'none') return false; var b = e.getBoundingClientRect(), l = b.left - er.left, t = b.top - er.top; return (G.labHits || []).some(function (h) { var nx = Math.max(l, Math.min(l + b.width, h.x)), ny = Math.max(t, Math.min(t + b.height, h.y)); return Math.hypot(nx - h.x, ny - h.y) < h.r - 2; }); });   /* review 6: East or West never covers a target */
+    return { ok: !you && (sortItem ? (shown.length < 2 || r[0][0] < r[1][0]) : (r.every(Boolean) && r[0][0] < r[1][0])), at: r, youOver: you, onTarget: onT }; }
   W.TLGARDEN = { state: function () { return G; }, targetPx: function () { return targetPx(); }, fit: fitCheck, fitFrame: function (d) { return fitFrame(d); }, cross: crossCheck, sort: sortCheck, labels: labelCheck, seqGap: seqGap };
 })();
 </script>
