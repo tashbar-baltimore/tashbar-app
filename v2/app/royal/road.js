@@ -19,8 +19,8 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  /* ---------- pictures ---------- */
  const loadImg=src=>new Promise(res=>{ const im=new Image(); im.decoding='async'; im.onload=()=>res(im); im.onerror=()=>res(null); im.src=PICS+src+'.webp'; });
  function picTex(names,opts){ opts=opts||{}; const c=document.createElement('canvas'); c.width=c.height=4; if(opts.fill){ const x0=c.getContext('2d'); x0.fillStyle=opts.fill; x0.fillRect(0,0,4,4); } const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4;
-  Promise.all(names.map(loadImg)).then(ims=>{ if(ims.some(i=>!i)) return; const w=ims.reduce((a,i)=>a+i.naturalWidth,0), h=ims[0].naturalHeight, s=Math.min(1,(opts.max||4096)/w);
-   c.width=Math.round(w*s); c.height=Math.round(h*s); const x=c.getContext('2d'); let at=0; ims.forEach(i=>{ const iw=i.naturalWidth*s; x.drawImage(i,at,0,iw,c.height); at+=iw; });
+  Promise.all(names.map(loadImg)).then(ims=>{ if(ims.some(i=>!i)) return; const w=ims.reduce((a,i)=>a+i.naturalWidth,0), h=ims[0].naturalHeight, k0=opts.crop?opts.crop[0]:0, k1=opts.crop?opts.crop[1]:1, s=Math.min(1,(opts.max||4096)/(w*(k1-k0)));
+   c.width=Math.round(w*s*(k1-k0)); c.height=Math.round(h*s); const x=c.getContext('2d'); let at=-k0*w*s; ims.forEach(i=>{ const iw=i.naturalWidth*s; x.drawImage(i,at,0,iw,c.height); at+=iw; });
    if(opts.draw) opts.draw(x,c); t.dispose(); t.needsUpdate=true; if(opts.onload) opts.onload(c); dirty(); }); return t; }
  const slices=(b,n)=>Array.from({length:n},(_,i)=>b+'-'+(i+1));
  function canvasTex(w,h,draw,rep){ const c=document.createElement('canvas'); c.width=w; c.height=h; draw(c.getContext('2d'),c); const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; if(rep){ t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(rep[0],rep[1]); } return t; }
@@ -103,7 +103,10 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  /* painted garden pieces (world-*): pictures that stand up and face us */
  const propT={}; const propTex=n=>propT[n]||(propT[n]=picTex([n],{max:2048}));
  const ASP={'world-lamp':.155,'world-cypress':.176,'world-topiary-cone':.458,'world-topiary-ball':.515,'world-urn-flowers':.96,'world-fountain':.99};
- function prop(n,x,y,z,h,parent){ const m=new THREE.Sprite(new THREE.SpriteMaterial({map:propTex(n),transparent:true,alphaTest:.35,depthWrite:true,toneMapped:false})); m.center.set(.5,0); m.scale.set(h*ASP[n],h,1); m.position.set(x,y,z); (parent||scene).add(m); return m; }
+ const propG=new THREE.PlaneGeometry(1,1).translate(0,.5,0), shadowG=new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2), shadowM=new THREE.MeshBasicMaterial({map:blobTex,transparent:true,depthWrite:false,opacity:.8});
+ function prop(n,x,y,z,h,parent){ /* a painted piece standing upright (it does not tip with the camera), with a soft shadow at its foot */
+  const m=new THREE.Mesh(propG,new THREE.MeshBasicMaterial({map:propTex(n),transparent:true,alphaTest:.35,toneMapped:false})); m.scale.set(h*ASP[n],h,1); m.position.set(x,y,z); (parent||scene).add(m);
+  const w=h*ASP[n]; const sh=new THREE.Mesh(shadowG,shadowM); sh.scale.set(w*1.25,1,Math.min(1.6,w*.55)); sh.position.set(x+w*.12,y+.025,z+.05); (parent||scene).add(sh); return m; }
  function strip(n,x0,x1,y,z,asp,parent){ const w=Math.abs(x1-x0), h=w/asp; const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:propTex(n),transparent:true,alphaTest:.35,toneMapped:false})); m.position.set((x0+x1)/2,y+h/2,z); (parent||scene).add(m); return m; }
  const lamps=[];
  function lamp(x,z){ prop('world-lamp',x,0,z,4.4); const h=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.55})); h.scale.set(1.5,1.5,1); h.position.set(x,4.4*.86,z+.05); scene.add(h); lamps.push(h); }
@@ -116,10 +119,8 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  for(let z=FROM+1, i=0; z<TO; z+=6, i++){ [-1,1].forEach(s=>{
    const post=new THREE.Mesh(postG,MARBLE); post.position.set(s*SIDE,.5,z); scene.add(post);
    prop('world-urn-flowers',s*SIDE,1,z,1.25);
-   for(let f=0;f<5;f++){ const b=new THREE.Mesh(bushG,f%2?LEAF2:LEAF); b.scale.setScalar(.7+Math.random()*.3); b.position.set(s*(SIDE+.9+Math.random()*.4),.3,z+f*1.1-2.2); scene.add(b); }
-   for(let f=0;f<26&&fk<900;f++){ fm.makeTranslation(s*(SIDE+.6+Math.random()*1.3),.55+Math.random()*.35,z+Math.random()*5.6-2.8); flowers.setMatrixAt(fk,fm); flowers.setColorAt(fk,fc.setHex(FLW[(Math.random()*FLW.length)|0])); fk++; }
+   { const m=strip('world-flowerbed',0,5.9,0,0,8.66); m.position.set(s*(SIDE+1.05),m.position.y,z+.3); m.rotation.y=-s*Math.PI/2; }   /* a painted flower bed along the rail, facing the avenue */
    if(i%2===0) topiary(s*(SIDE+2.4),z+3,i%4===0); else lamp(s*(SIDE+2.4),z+3); }); }
- flowers.count=fk; scene.add(flowers);
  /* rows of trees further out, so the lawns are a park */
  for(let z=GZ-6; z<TO; z+=5.5){ [-1,1].forEach(s=>{ if(z>GZ+8) cypress(s*(SIDE+7+Math.random()*1.5),z+Math.random()*2,6.5+Math.random()*1.5); cypress(s*(17.5+Math.random()*3),z+Math.random()*3,7+Math.random()*2.5); }); }
  /* ---------- the great gate ---------- */
@@ -177,8 +178,28 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  function banner(css,x,y,z,w,h){ const m=new THREE.ShaderMaterial({uniforms:{t:{value:0},map:{value:bannerTex(css)}},vertexShader:BANNER_V,fragmentShader:BANNER_F,side:THREE.DoubleSide});
   flags.push(m); const f=new THREE.Mesh(new THREE.PlaneGeometry(w,h,4,12),m); f.position.set(x,y-h/2,z); deco.add(f);
   const bar=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,w+.3,8),GOLD); bar.rotation.z=Math.PI/2; bar.position.set(x,y+.02,z); deco.add(bar); return f; }
- /* ---------- the doors: painted leaves on hinges (ycw-k-gate-hd-door-l/r), a room painted behind each ---------- */
- const leafL=picTex(['ycw-k-gate-hd-door-l']), leafR=picTex(['ycw-k-gate-hd-door-r']);
+ /* ---------- the doors: carved mahogany leaves on hinges, gold mouldings and a gold ring pull; a room painted behind each ---------- */
+ const goldG=(x,x0,y0,x1,y1)=>{ const g=x.createLinearGradient(x0,y0,x1,y1); g.addColorStop(0,'#8A5A12'); g.addColorStop(.28,'#F7D77A'); g.addColorStop(.5,'#B8862B'); g.addColorStop(.72,'#FFF1B0'); g.addColorStop(1,'#9C6B1C'); return g; };
+ function mahogany(side){ return canvasTex(512,1024,(x)=>{ let seed=side>0?7:3; const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
+  const g=x.createLinearGradient(0,0,512,0); g.addColorStop(0,'#3A1309'); g.addColorStop(.5,'#5C2213'); g.addColorStop(1,'#38120A'); x.fillStyle=g; x.fillRect(0,0,512,1024);
+  const grain=(x0,y0,w,h,n)=>{ x.save(); x.beginPath(); x.rect(x0,y0,w,h); x.clip(); for(let i=0;i<n;i++){ const px=x0+rnd()*w, a=.05+rnd()*.12, ph=rnd()*9; x.strokeStyle=rnd()<.55?`rgba(140,58,28,${a})`:`rgba(18,5,2,${a})`; x.lineWidth=.5+rnd()*2.2; x.beginPath(); x.moveTo(px,y0); for(let y=y0;y<=y0+h;y+=24) x.lineTo(px+Math.sin(y*.011+ph)*5+Math.sin(y*.047+ph*2)*1.5,y); x.stroke(); } x.restore(); };
+  grain(0,0,512,1024,300);
+  const panel=(x0,y0,w,h)=>{ /* a raised panel: shadowed groove, lit bevel, gold bead, grain on the field */
+   x.fillStyle='rgba(10,3,1,.55)'; x.fillRect(x0-6,y0-6,w+12,h+12);
+   const b=x.createLinearGradient(x0,y0,x0+w,y0+h); b.addColorStop(0,'#8C3A1E'); b.addColorStop(.5,'#5A2112'); b.addColorStop(1,'#2A0C05'); x.fillStyle=b; x.fillRect(x0,y0,w,h);
+   const f=x.createLinearGradient(x0,0,x0+w,0); f.addColorStop(0,'#4E1C0F'); f.addColorStop(.45,'#6E2A16'); f.addColorStop(1,'#46180C'); x.fillStyle=f; x.fillRect(x0+22,y0+22,w-44,h-44); grain(x0+22,y0+22,w-44,h-44,90);
+   x.strokeStyle=goldG(x,x0,y0,x0+w,y0+h); x.lineWidth=7; x.strokeRect(x0+11,y0+11,w-22,h-22);
+   x.strokeStyle='rgba(255,236,180,.35)'; x.lineWidth=1.5; x.strokeRect(x0+8,y0+8,w-16,h-16); };
+  panel(64,64,384,500); panel(64,660,384,300);
+  /* a gold rail with studs between the panels */
+  x.fillStyle=goldG(x,0,590,0,626); x.fillRect(40,596,432,26); for(let i=0;i<7;i++){ const cx=76+i*60; const r=x.createRadialGradient(cx-3,605,1,cx,609,10); r.addColorStop(0,'#FFF6CF'); r.addColorStop(.5,'#E0AE45'); r.addColorStop(1,'#7A4E10'); x.fillStyle=r; x.beginPath(); x.arc(cx,609,9,0,TAU); x.fill(); }
+  /* the ring pull on the inner edge */
+  const hx=side<0?470:42; x.fillStyle=goldG(x,hx-20,520,hx+20,700); x.beginPath(); x.roundRect(hx-18,520,36,170,18); x.fill(); x.strokeStyle='rgba(80,50,0,.6)'; x.lineWidth=2; x.stroke();
+  x.strokeStyle=goldG(x,hx-30,600,hx+30,680); x.lineWidth=9; x.beginPath(); x.arc(hx,640,27,0,TAU); x.stroke();
+  /* the outer stile darker, a long soft gleam of varnish */
+  const e=x.createLinearGradient(0,0,512,0); e.addColorStop(side<0?0:1,'rgba(0,0,0,.35)'); e.addColorStop(.15,'rgba(0,0,0,0)'); e.addColorStop(side<0?1:0,'rgba(0,0,0,0)'); x.fillStyle=e; x.fillRect(0,0,512,1024);
+  const v=x.createLinearGradient(0,0,512,0); v.addColorStop(.25,'rgba(255,220,190,0)'); v.addColorStop(.38,'rgba(255,220,190,.10)'); v.addColorStop(.5,'rgba(255,220,190,0)'); x.fillStyle=v; x.fillRect(0,0,512,1024); }); }
+ const leafL=mahogany(-1), leafR=mahogany(1), LEAFM=t=>new THREE.MeshStandardMaterial({map:t,roughness:.3,metalness:.05,envMapIntensity:1.1}), WOOD=new THREE.MeshStandardMaterial({color:0x34120A,roughness:.4});
  function fanTex(css){ return canvasTex(512,256,(x)=>{ x.fillStyle='#E2B65A'; x.fillRect(0,0,512,256); const g=x.createRadialGradient(256,256,10,256,256,256); g.addColorStop(0,'#FFF6D6'); g.addColorStop(.6,'#F2C45A'); g.addColorStop(1,'#B4842E'); x.fillStyle=g; x.beginPath(); x.arc(256,256,256,Math.PI,0); x.fill();
   for(let i=0;i<13;i++){ const a=Math.PI+(i+.5)/13*Math.PI; x.strokeStyle='rgba(120,80,20,.55)'; x.lineWidth=4; x.beginPath(); x.moveTo(256,256); x.lineTo(256+Math.cos(a)*250,256+Math.sin(a)*250); x.stroke(); }
   x.fillStyle=css; x.beginPath(); x.arc(256,256,70,Math.PI,0); x.fill(); x.strokeStyle='#F2C45A'; x.lineWidth=10; x.beginPath(); x.arc(256,256,70,Math.PI,0); x.stroke(); x.beginPath(); x.arc(256,256,250,Math.PI,0); x.stroke(); }); }
@@ -193,7 +214,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   /* the fan of gold in the arch over the leaves */
   const fan=new THREE.Mesh(new THREE.CircleGeometry(s.lw+.12,32,0,Math.PI),new THREE.MeshStandardMaterial({map:fanTex(css),metalness:.55,roughness:.35})); fan.position.set(0,s.lh,-.12); g.add(fan);
   /* the leaves: hinged at the outer edges, they swing in */
-  const mk=(tex,side)=>{ const piv=new THREE.Group(); piv.position.set(side*s.lw,0,-D*.5); g.add(piv); const m=new THREE.Mesh(new THREE.BoxGeometry(s.lw,s.lh,.12),[WARM,WARM,WARM,WARM,new THREE.MeshStandardMaterial({map:tex,roughness:.5,metalness:.1}),WARM]);
+  const mk=(tex,side)=>{ const piv=new THREE.Group(); piv.position.set(side*s.lw,0,-D*.5); g.add(piv); const m=new THREE.Mesh(new THREE.BoxGeometry(s.lw,s.lh,.12),[WOOD,WOOD,WOOD,WOOD,LEAFM(tex),LEAFM(tex)]);
    m.position.set(-side*s.lw/2,s.lh/2,0); m.castShadow=true; piv.add(m); return piv; };
   const L=mk(leafL,-1), Rr=mk(leafR,1);
   /* gold arch frame */
@@ -209,6 +230,18 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  door('@today','#B8862B',null);
  /* the middle door opens on gold light; a soft sun stands in it */
  { const o=doors['@today']; const sun=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})); sun.scale.set(7,7,1); sun.position.set(0,2.6,-WALL_D-4.6); o.g.add(sun); }
+ /* ---------- the entry: the gate's middle bay again, out on the avenue (world-gate-facade, px 1604-2496); its doors carry the keypad ---------- */
+ const ENT=12, entry=new THREE.Group(); entry.position.z=ENT; scene.add(entry);
+ const ENTD={lw:1.99,lh:3.1,open:0,want:0};
+ { const S=.00882, x0=1604, x1=2496, t=picTex(slices('world-gate-facade',3),{max:2400,crop:[x0/4096,x1/4096]});
+   const m=new THREE.Mesh(new THREE.PlaneGeometry((x1-x0)*S,2048*S),new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.4,toneMapped:false}));
+   m.position.set(((x0+x1)/2-2046)*S,(1862-1024)*S,.06); entry.add(m);
+   const fan=new THREE.Mesh(new THREE.CircleGeometry(ENTD.lw+.12,32,0,Math.PI),new THREE.MeshStandardMaterial({map:fanTex('#1E3A8A'),metalness:.55,roughness:.35})); fan.position.set(0,ENTD.lh,-.12); entry.add(fan);
+   const mk=(tex,side)=>{ const piv=new THREE.Group(); piv.position.set(side*ENTD.lw,0,-.04); entry.add(piv); const d=new THREE.Mesh(new THREE.BoxGeometry(ENTD.lw,ENTD.lh,.12),[WOOD,WOOD,WOOD,WOOD,LEAFM(tex),LEAFM(tex)]);
+    d.position.set(-side*ENTD.lw/2,ENTD.lh/2,0); d.castShadow=true; piv.add(d); return piv; };
+   ENTD.L=mk(leafL,-1); ENTD.R=mk(leafR,1);
+   /* clipped hedges run off to either side, with a cypress at each corner and a lamp before it */
+   [-1,1].forEach(k=>{ strip('world-hedge',k*3.9,k*16,0,-.1,10.6,entry); prop('world-cypress',k*4.7,0,-.4,6.4,entry); prop('world-lamp',k*3.2,0,1.6,3.6,entry); prop('world-urn-flowers',k*2.75,0,.7,1.05,entry); }); }
  const sparks=[];
  { const n=lite?60:140, g=new THREE.BufferGeometry(), p=new Float32Array(n*3); for(let i=0;i<n;i++){ p[i*3]=(Math.random()-.5)*30; p[i*3+1]=Math.random()*12; p[i*3+2]=GZ+Math.random()*24; } g.setAttribute('position',new THREE.BufferAttribute(p,3));
    const m=new THREE.Points(g,new THREE.PointsMaterial({map:glowTex,size:.35,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,color:0xFFE7A0})); scene.add(m); sparks.push(m); }
@@ -231,7 +264,10 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  const REST=-8;                                     /* where he stands: the front of the plaza */
  const B={x:0,z:REST,lean:0,dist:0,speed:0,mode:'arrive',t:0,target:null,cb:null,hop:0,cheer:0};
  let laneX=0, idleAt=performance.now();
- function wait(){ B.mode='wait'; B.t=0; B.z=30; B.x=0; laneX=0; B.target=null; B.cb=null; B.cheer=0; Object.values(doors).forEach(o=>{ o.want=0; }); flash=0; dirty(); }
+ /* signing in: he walks up the avenue to the entry doors and waits by the keypad; the right code opens them and he walks on to the plaza */
+ let snap=true;
+ function wait(){ B.mode='gate'; B.ph=reduce?'stand':'walk'; B.t=0; B.z=ENT+(reduce?1.6:9.5); B.x=-.9; B.speed=0; laneX=0; B.target=null; B.cb=null; B.cheer=0; Object.values(doors).forEach(o=>{ o.want=0; o.open=0; }); ENTD.want=0; ENTD.open=0; flash=0; snap=true; dirty(); }
+ function enter(){ if(B.mode!=='gate'||reduce){ arrive(); return; } B.mode='enter'; B.ph='push'; B.pt=0; B.t=0; B.speed=0; dirty(); }
  function arrive(){ B.mode='arrive'; B.t=0; B.z=REST+(reduce?0:9); B.speed=0; B.x=0; laneX=0; B.target=null; B.cb=null; B.cheer=0; Object.values(doors).forEach(o=>{ o.want=0; o.open=reduce?0:o.open; }); flash=0; dirty(); }
  function runTo(id,cb){ const o=doors[id]; if(!o){ cb&&cb(); return; } if(reduce){ cb&&cb(); return; } B.mode='run'; B.ph='walk'; B.t=0; B.target=o; B.cb=cb; B.speed=1.2; dirty(); }
  let hot=null;
@@ -255,7 +291,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  canvas.addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse') return; const id=pick(e); canvas.classList.toggle('sw-hot',!!id); if(id&&id!==hot) focus(id); });
  canvas.addEventListener('pointerup',e=>{ if(B.mode!=='ready') return; const id=pick(e); if(id) hooks.open(id,e.clientX,e.clientY); });
  /* ---------- the frame ---------- */
- let raf=0, running=false, last=0, t0=performance.now(), dirtyN=3, lastW=0, lastH=0, flash=0; const tmp=new THREE.Vector3(), camPos=new THREE.Vector3(), camLook=new THREE.Vector3();
+ let vo=0, raf=0, running=false, last=0, t0=performance.now(), dirtyN=3, lastW=0, lastH=0, flash=0; const tmp=new THREE.Vector3(), camPos=new THREE.Vector3(), camLook=new THREE.Vector3();
  function sizeUp(){ const w=canvas.clientWidth, h=canvas.clientHeight; if(!w||!h) return; if(w!==lastW||h!==lastH){ lastW=w; lastH=h; R3.setSize(w,h,false); cam.aspect=w/h; cam.fov=w/h<1?64:40; cam.updateProjectionMatrix(); dirtyN=3; } }
  const ease=k=>k*k*(3-2*k);
  function frame(now){ raf=0; if(!running) return; raf=requestAnimationFrame(frame);
@@ -264,8 +300,13 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   sizeUp(); const t=(now-t0)/1000, tall=cam.aspect<1; B.t+=dt;
   /* the boy: he walks calmly, stands, pushes the doors open and steps in */
   const STEP=.3;
-  boy.visible=B.mode!=='wait';
-  if(B.mode==='arrive'){ const spd=reduce?99:Math.min(3.4,1+(B.z-REST)*.8); B.z=Math.max(REST,B.z-spd*dt); B.dist+=spd*dt;
+  boy.visible=true; entry.visible=B.mode==='gate'||B.mode==='enter';
+  if(B.mode==='gate'){ if(B.ph==='walk'){ const stopZ=ENT+1.6; B.speed=Math.min(2.6,B.speed+dt*3); const dz=Math.min(B.speed*dt,B.z-stopZ); B.z-=dz; B.dist+=dz; pose(WALK,ARI_H,Math.floor(B.dist/STEP)%8); if(B.z<=stopZ+.001){ B.ph='stand'; B.t=0; } }
+   else pose(STAND,ARI_H,reduce?0:(B.t<1.6&&B.t>.5?3:(t%5>4.3?3:0))); }
+  else if(B.mode==='enter'){ B.x+=(0-B.x)*Math.min(1,dt*2.2);
+   if(B.ph==='push'){ B.pt+=dt; ENTD.want=1; const dz=Math.min(.5*dt,B.z-(ENT+.9)); B.z-=Math.max(0,dz); pose(PUSH,ARI_H,B.pt<.3?0:1); if(B.pt>.8){ B.ph='walk'; B.speed=1.4; } }
+   else { B.speed=Math.min(4.6,B.speed+dt*3); const dz=B.speed*dt; B.z-=dz; B.dist+=dz; pose(WALK,ARI_H,Math.floor(B.dist/STEP)%8); if(B.z<=REST+5){ B.mode='arrive'; B.t=0; } } }
+  else if(B.mode==='arrive'){ const spd=reduce?99:Math.min(3.4,1+(B.z-REST)*.8); B.z=Math.max(REST,B.z-spd*dt); B.dist+=spd*dt;
    if(B.t>5) B.z=REST; if(B.z>REST) pose(WALK,ARI_H,Math.floor(B.dist/STEP)%8); else pose(STAND,ARI_H,0); if(B.z<=REST){ B.mode='ready'; B.t=0; } }
   else if(B.mode==='ready'){ const o=hot&&doors[hot], look=o&&o.x<-1?2:o&&o.x>1?3:(t%4.2>3.6?1:0); pose(STAND,ARI_H,reduce?0:look); }
   else if(B.mode==='run'){ const o=B.target, stopZ=GZ+1.3;
@@ -280,16 +321,20 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   boy.position.y=0;
   boy.position.x=B.x; boy.position.z=B.z; blob.position.set(B.x,.03,B.z+.1); blob.visible=boy.position.y<.05||true;
   /* the doors swing, glow */
+  { const w=ENTD.want?1:0; ENTD.open+=(w-ENTD.open)*Math.min(1,dt*(w?1.8:3)); const a=ease(Math.min(1,ENTD.open))*1.6; ENTD.L.rotation.y=-a; ENTD.R.rotation.y=a; }
   Object.values(doors).forEach(o=>{ const w=o.want?1:0; o.open+=(w-o.open)*Math.min(1,dt*(w?2.2:3)); const a=ease(Math.min(1,o.open))*1.75; o.L.rotation.y=-a; o.R.rotation.y=a;
    const g=(o.id===hot&&B.mode==='ready'?.55+Math.sin(t*3)*.15:0)+o.open*.9; o.glow.material.opacity+=(g-o.glow.material.opacity)*.15; o.ld.material.opacity=Math.min(1,o.open*1.1); });
   /* the camera runs behind him */
   const restDist=tall?29:21.5, restH=tall?7:5.2, lookY=tall?4.4:4.6;
   let cz=B.z+restDist, cy=restH, cx=0, lz=GZ, ly=lookY, lx=0;
-  if(B.mode==='wait'){ const k=ease(Math.min(1,B.t/16)); cz=26-k*8; cy=4.6+k*.4; ly=5.6; lz=GZ; }
+  if(B.mode==='gate'){ cz=B.z+(tall?10.5:7.5); cy=tall?3.3:2.95; cx=tall?0:.35; lx=tall?0:.45; ly=tall?3.1:2.45; lz=B.z-14; }
+  if(B.mode==='enter'){ const k=ease(Math.min(1,Math.max(0,(ENT-B.z)/(ENT-REST-5)))), d0=tall?10.5:7.5, h0=tall?3.3:2.95; cz=B.z+d0+(tall?2:.6)*k; cy=h0+.6*k; ly=(tall?3.1:2.45)+.9*k; lz=B.z-14+(GZ-B.z+14)*k; cx=(tall?0:.35)*(1-k); lx=cx; }
   if(B.mode==='arrive'){ cz=B.z+restDist+2*((B.z-REST)/9); }
   if(B.mode==='run'||B.mode==='gone'){ const o=B.target, k=ease(Math.min(1,B.t/2.2)); cz=B.z+restDist-(restDist-6.5)*k; cy=restH-(restH-3)*k; ly=lookY-(lookY-2.4)*k; lz=B.z-14; lx=B.x*k; cx=B.x*k*.9; }
   camPos.set(cx,cy,cz); camLook.set(lx,ly,lz);
-  if(reduce){ cam.position.copy(camPos); } else cam.position.lerp(camPos,Math.min(1,dt*3));
+  /* on a tall screen the keypad sits at the bottom: lift the picture so the doors stand above it */
+  { const vt=tall&&B.mode==='gate'?.22:0; vo=snap?vt:vo+(vt-vo)*Math.min(1,dt*1.5); if(vo>.002){ cam.setViewOffset(lastW,lastH,0,vo*lastH,lastW,lastH); } else if(cam.view&&cam.view.enabled){ cam.clearViewOffset(); } }
+  if(reduce||snap){ cam.position.copy(camPos); snap=false; } else cam.position.lerp(camPos,Math.min(1,dt*3));
   cam.lookAt(camLook);
   /* little life */
   if(!reduce){ flags.forEach(m=>m.uniforms.t.value=t); orbHalo.material.opacity=.75+Math.sin(t*2.2)*.25; lamps.forEach((h,i)=>h.material.opacity=.45+Math.sin(t*2+i)*.1);
@@ -297,13 +342,16 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   R3.render(scene,cam);
   hooks.flash&&hooks.flash(flash);
   /* the names on their doors */
-  const r=canvas.getBoundingClientRect(), hide=B.mode==='run'||B.mode==='gone'||B.mode==='wait';
+  const r=canvas.getBoundingClientRect(), hide=B.mode==='run'||B.mode==='gone'||B.mode==='gate'||B.mode==='enter';
+  { const el=hooks.label('@entry'); if(el){ if(tall||B.mode!=='gate'){ if(el.classList.contains('sw-door')){ el.classList.remove('sw-door'); el.style.transform=''; el.style.opacity=''; el.style.visibility=''; } }
+    else { tmp.set(ENTD.lw*.5,ENTD.lh*.5,ENT-.2); tmp.project(cam); const x=r.left+(tmp.x+1)/2*r.width, y=r.top+(1-tmp.y)/2*r.height; tmp.set(ENTD.lw*.08,ENTD.lh*.5,ENT-.2); tmp.project(cam); const x2=r.left+(tmp.x+1)/2*r.width;
+     const k=Math.max(.85,Math.min(1.25,(x-x2)*2.26/250)), op=B.ph==='stand'?Math.min(1,B.t/.5):0; el.classList.add('sw-door'); el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%) scale(${k.toFixed(3)})`; el.style.opacity=String(op); el.style.visibility=op<.02?'hidden':''; } } }
   Object.values(doors).forEach(o=>{ const el=hooks.label(o.id); if(!el) return; if(!o.g.visible||tall){ el.style.transform=''; el.style.visibility=tall?'':'hidden'; return; }
    tmp.set(o.x,o.id==='@today'?archTop(o.id)+1.15:o.s.lh*.8,o.id==='@today'?GZ+.3:GZ-.5); tmp.project(cam);
    const x=r.left+(tmp.x+1)/2*r.width, y=r.top+(1-tmp.y)/2*r.height;
    el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,${o.id==='@today'?'-100%':'-50%'})`; el.style.visibility=hide?'hidden':''; el.style.opacity=B.mode==='arrive'?String(Math.min(1,Math.max(0,(B.t-1)/.8))):String(Math.max(0,1-o.open*3)); el.classList.toggle('sw-on',o.id===hot); }); }
  if(opts.start==='wait') wait(); else arrive();
- return { layout, focus, step, cam, arrive, wait, runTo, get mode(){ return B.mode; },
+ return { layout, focus, step, cam, arrive, wait, enter, runTo, get mode(){ return B.mode; },
   start(){ if(running) return; running=true; dirtyN=3; last=0; if(!raf) raf=requestAnimationFrame(frame); },
   stop(){ running=false; if(raf){ cancelAnimationFrame(raf); raf=0; } },
   dirty, dive(id,ms,cb){ runTo(id,cb); } }; }

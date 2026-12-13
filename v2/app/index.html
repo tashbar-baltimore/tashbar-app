@@ -36,9 +36,22 @@ button{font:inherit;color:inherit;cursor:pointer}
 .crest{width:52px;height:60px;flex:0 0 52px;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(80,50,0,.35))}
 /* ---- sign in ---- */
 #signin{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,calc(100% - 28px));padding:22px 24px 22px;text-align:center}
-#signin .crest{width:60px;height:70px;margin:0 auto 4px;display:block}
-#signin h1{margin:2px 0 0;font:800 30px/1.05 var(--caps);letter-spacing:.04em}
-#signin .sub{margin:6px 0 14px;font:italic 600 19px/1.2 var(--serif);color:var(--soft)}
+.brand{position:fixed;left:50%;top:14px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:8px 22px 8px 12px;border-radius:999px;
+ background:linear-gradient(160deg,rgba(255,252,243,.94),rgba(255,244,214,.9));box-shadow:0 10px 26px rgba(20,40,90,.25),inset 0 0 0 1.5px var(--gold);white-space:nowrap}
+.brand .crest{width:42px;height:48px;flex:0 0 42px}
+.brand h1{margin:0;font:800 26px/1 var(--caps);letter-spacing:.05em}
+.brand .sub{margin:3px 0 0;font:italic 600 16px/1.1 var(--serif);color:var(--soft)}
+/* the keypad is a brass plate on the right door of the entry (road.js places it there); on a tall screen it sits at the bottom */
+#signin.sw-door{left:0;top:0;width:250px;padding:14px 14px 10px;border-radius:16px;transform-origin:50% 50%;transition:opacity .4s}
+#signin.sw-door,body:not(.flat) #signin{
+ background:linear-gradient(155deg,#FFF0C2 0%,#E9C46C 38%,#C9973A 70%,#E8C470 100%);
+ box-shadow:0 18px 36px rgba(30,10,0,.5),inset 0 0 0 2px #FFF4CC,inset 0 0 0 5px #A8741C,inset 0 0 0 7px rgba(255,236,170,.8)}
+#signin.sw-door .dots{margin:4px 0 12px}
+#signin.sw-door .keys{gap:8px}
+#signin.sw-door .keys button,body:not(.flat) #signin .keys button{height:44px;border-radius:12px;font-size:21px;background:linear-gradient(#FFFDF6,#F4E7C6);box-shadow:0 3px 0 #8A5A12,0 5px 8px rgba(60,30,0,.35),inset 0 0 0 1.5px rgba(168,116,28,.6)}
+#signin.sw-door #msg{min-height:18px;margin:8px 0 0;font-size:14px;color:#6E0F23}
+@media (min-aspect-ratio:1/1){ body:not(.flat) #signin:not(.sw-door){visibility:hidden} }
+@media (max-aspect-ratio:1/1){ #signin{top:auto;bottom:12px;transform:translateX(-50%);padding:12px 14px 6px;width:min(340px,calc(100% - 28px))} #signin .dots{margin:2px 0 10px} #signin .keys{gap:8px} #signin .keys button{height:46px;font-size:22px} #signin #msg{min-height:18px;margin:6px 0 0;font-size:14px} .brand{top:10px} body .demo{bottom:auto;top:112px} }
 .dots{display:flex;justify-content:center;gap:14px;margin:4px 0 14px}
 .dots i{width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px var(--gold)}
 .dots i.on{background:radial-gradient(circle at 35% 30%,#FFF3C4,#E2A92C 70%);box-shadow:0 0 10px rgba(242,183,52,.7)}
@@ -122,10 +135,8 @@ body.flat #home .doors{position:fixed;inset:96px 16px 16px;overflow-y:auto;displ
 <path d="M16 22 L19 15 L23 20 L26 13 L29 20 L33 15 L36 22 Z" fill="url(#cg)"/><path d="M14 33 Q20 29 26 33 Q32 29 38 33 V43 Q32 39 26 43 Q20 39 14 43 Z" fill="#FFFCF3"/><path d="M26 33 V43" stroke="#C9A04A" stroke-width="1.4"/></symbol></defs></svg>
 
 <main class="ui" id="signin-ui">
+ <header class="brand"><img class="crest" src="/pics/world-crest.webp" alt=""><div><h1>Tashbar</h1><p class="sub">Type your code to come in.</p></div></header>
  <section id="signin" class="card" aria-label="Sign in">
-  <img class="crest" src="/pics/world-crest.webp" alt="">
-  <h1>Tashbar</h1>
-  <p class="sub">Type your code to come in.</p>
   <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="keys" role="group" aria-label="Your code">
    <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
@@ -215,7 +226,7 @@ function enter(b) {
  $('#t-name').textContent = b.today ? b.today.name : 'Coming to 2.0';
  $('#t-sub').textContent = b.today ? b.today.sub : 'Your lessons move in as they are approved.';
  $('.halls').innerHTML = HALLS.map(h => `<div class="tag" data-door="${h.id}"><button type="button" class="hall" style="--c:${h.css}" data-go="${h.id}"><img src="${h.ic}" alt=""><b>${esc(h.name)}</b><small>${esc(h.rooms.map(r => r[0]).join(' · '))}</small></button></div>`).join('');
- if (road) { road.layout(HALLS); road.arrive(); }
+ if (road) { road.layout(HALLS); if (road.mode === 'gate') road.enter(); else road.arrive(); }
 }
 $('#out').addEventListener('click', () => { boy = null; closePage(); $('#home').hidden = true; $('#signin-ui').hidden = false; code = ''; dots(); say(''); if (road) road.wait(); });
 
@@ -254,7 +265,7 @@ function flat() { document.body.classList.add('flat'); road = null; }
   const THREE = await import('./lib/three.module.min.js'), {createRoad} = await import('./royal/road.js');
   road = createRoad(THREE, $('#world'), {
    dirty(){}, flash, open: id => go(id),
-   label: id => (!$('#home').hidden && document.querySelector(`#home [data-door="${id}"]`)) || null }, {start: boy ? 'arrive' : 'wait'});
+   label: id => id === '@entry' ? ((!$('#signin-ui').hidden && $('#signin')) || null) : (!$('#home').hidden && document.querySelector(`#home [data-door="${id}"]`)) || null }, {start: boy ? 'arrive' : 'wait'});
   road.layout(HALLS); road.start(); window.ROAD = road;
  } catch (e) { console.error('Royal Road 3D', e); flat(); }
 })();
