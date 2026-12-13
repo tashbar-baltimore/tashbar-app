@@ -203,7 +203,23 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  function fanTex(css){ return canvasTex(512,256,(x)=>{ x.fillStyle='#E2B65A'; x.fillRect(0,0,512,256); const g=x.createRadialGradient(256,256,10,256,256,256); g.addColorStop(0,'#FFF6D6'); g.addColorStop(.6,'#F2C45A'); g.addColorStop(1,'#B4842E'); x.fillStyle=g; x.beginPath(); x.arc(256,256,256,Math.PI,0); x.fill();
   for(let i=0;i<13;i++){ const a=Math.PI+(i+.5)/13*Math.PI; x.strokeStyle='rgba(120,80,20,.55)'; x.lineWidth=4; x.beginPath(); x.moveTo(256,256); x.lineTo(256+Math.cos(a)*250,256+Math.sin(a)*250); x.stroke(); }
   x.fillStyle=css; x.beginPath(); x.arc(256,256,70,Math.PI,0); x.fill(); x.strokeStyle='#F2C45A'; x.lineWidth=10; x.beginPath(); x.arc(256,256,70,Math.PI,0); x.stroke(); x.beginPath(); x.arc(256,256,250,Math.PI,0); x.stroke(); }); }
- const doors={};
+ /* engraved brass name plates, mounted in the arch over each door (Cinzel, cut into the brass) */
+ function plateDraw(x,W,H,title,kicker){ x.clearRect(0,0,W,H);   /* navy enamel in a gold frame, the letters raised in gold */
+  const gF=goldG(x,0,0,0,H); x.fillStyle=gF; x.fillRect(0,0,W,H);
+  const e=x.createLinearGradient(0,0,0,H); e.addColorStop(0,'#2B4BA8'); e.addColorStop(.5,'#1A3482'); e.addColorStop(1,'#0F2160'); x.fillStyle=e; x.fillRect(22,22,W-44,H-44);
+  const sh=x.createLinearGradient(0,22,0,H*.55); sh.addColorStop(0,'rgba(255,255,255,.16)'); sh.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=sh; x.fillRect(22,22,W-44,H*.5);
+  x.strokeStyle='#5E3C0C'; x.lineWidth=4; x.strokeRect(22,22,W-44,H-44); x.strokeStyle=goldG(x,0,30,0,H-30); x.lineWidth=5; x.strokeRect(36,36,W-72,H-72);
+  const cut=(t,size,y,wt)=>{ let f=size; const set=()=>{ x.font=`${wt} ${f}px Cinzel, 'Trajan Pro', Georgia, serif`; }; set(); while(x.measureText(t).width>W-150&&f>24){ f-=2; set(); }
+   x.textAlign='center'; x.textBaseline='middle'; x.fillStyle='rgba(0,0,20,.6)'; x.fillText(t,W/2+3,y+4); x.fillStyle=goldG(x,0,y-f/2,0,y+f/2); x.fillText(t,W/2,y); };
+  if(kicker){ cut(kicker.toUpperCase(),50,H*.3,700); cut(title.toUpperCase(),104,H*.64,800); } else cut(title.toUpperCase(),132,H*.52,800); }
+ function plateMesh(w,title,kicker){ const W=1024,H=320, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); plateDraw(x,W,H,title,kicker);
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8;
+  const face=new THREE.MeshStandardMaterial({map:t,metalness:.35,roughness:.3,envMapIntensity:1,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.45});
+  const m=new THREE.Mesh(new THREE.BoxGeometry(w,w/3.2,.05),[GOLD,GOLD,GOLD,GOLD,face,GOLD]); m.castShadow=true;
+  m.userData.set=(ti,k)=>{ plateDraw(x,W,H,ti,k); t.needsUpdate=true; dirty(); m.userData.text=[ti,k]; }; m.userData.text=[title,kicker];
+  if(document.fonts&&document.fonts.load) document.fonts.load('800 80px Cinzel').then(()=>m.userData.set(...m.userData.text)).catch(()=>{});
+  return m; }
+ const doors={}, HNAME={};
  function door(id,css,pic){ const s=size(id), x=DOOR[id].x, g=new THREE.Group(); g.position.set(x,0,0); gate.add(g);
   const D=WALL_D;
   /* the room behind: a short tunnel and the hall's painting at its end, lit */
@@ -226,7 +242,9 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   const st=new THREE.Mesh(new THREE.BoxGeometry(s.lw*2+1.2,.18,.9),MARBLE); st.position.set(0,.09,.45); st.receiveShadow=true; g.add(st);
   const ld=new THREE.Mesh(new THREE.PlaneGeometry(s.lw*2.3,(s.lh+s.lw)*1.12),new THREE.MeshBasicMaterial({map:propTex('world-light-door'),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0,toneMapped:false,fog:false})); ld.position.set(0,(s.lh+s.lw)*.53,-D*.5-.1); g.add(ld);
   [arc,key,keyG,st].concat(g.children.filter(c=>c.userData.side)).forEach(m=>{ codeBits.push(m); if(painted) m.visible=false; });
-  g.userData.id=id; const o={id,g,L,R:Rr,glow,ld,open:0,want:0,x,s,css}; doors[id]=o; return o; }
+  const plate=plateMesh(s.lw*1.8,id==='@today'?'Today':(HNAME[id]||id),id==='@today'?"Today's lesson":null); plate.position.set(0,s.lh+s.lw*.28+.12,-.06); g.add(plate);
+  g.userData.id=id; const o={id,g,L,R:Rr,glow,ld,open:0,want:0,x,s,css,plate}; doors[id]=o; return o; }
+ function setPlate(id,title,kicker){ const o=doors[id]; if(o) o.plate.userData.set(title,kicker); }
  door('@today','#B8862B',null);
  /* the middle door opens on gold light; a soft sun stands in it */
  { const o=doors['@today']; const sun=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})); sun.scale.set(7,7,1); sun.position.set(0,2.6,-WALL_D-4.6); o.g.add(sun); }
@@ -277,7 +295,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  /* the halls on show (a hall a boy cannot open is not drawn: its door is walled up) */
  let sig='';
  function layout(Hs){ const k=Hs.map(h=>h.id).join(); if(k===sig) return; sig=k;
-  ['map','library','bank','profile'].forEach(id=>{ const h=Hs.find(x=>x.id===id); if(!doors[id]&&h) door(id,h.css,h.pic); if(doors[id]) doors[id].g.visible=!!h; });
+  ['map','library','bank','profile'].forEach(id=>{ const h=Hs.find(x=>x.id===id); if(h) HNAME[id]=h.name; if(!doors[id]&&h) door(id,h.css,h.pic); if(doors[id]) doors[id].g.visible=!!h; });
   dirty(); }
  /* hall banners: hung on the wall next to each hall door, in its colour */
  const HCSS={map:'#1E40AF',library:'#9F1239',bank:'#047857',profile:'#6D28D9'};
@@ -321,8 +339,8 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   boy.position.y=0;
   boy.position.x=B.x; boy.position.z=B.z; blob.position.set(B.x,.03,B.z+.1); blob.visible=boy.position.y<.05||true;
   /* the doors swing, glow */
-  { const w=ENTD.want?1:0; ENTD.open+=(w-ENTD.open)*Math.min(1,dt*(w?1.8:3)); const a=ease(Math.min(1,ENTD.open))*1.6; ENTD.L.rotation.y=-a; ENTD.R.rotation.y=a; }
-  Object.values(doors).forEach(o=>{ const w=o.want?1:0; o.open+=(w-o.open)*Math.min(1,dt*(w?2.2:3)); const a=ease(Math.min(1,o.open))*1.75; o.L.rotation.y=-a; o.R.rotation.y=a;
+  { const w=ENTD.want?1:0; ENTD.open+=(w-ENTD.open)*Math.min(1,dt*(w?1.8:3)); const a=ease(Math.min(1,ENTD.open))*1.55; ENTD.L.rotation.y=a; ENTD.R.rotation.y=-a; }
+  Object.values(doors).forEach(o=>{ const w=o.want?1:0; o.open+=(w-o.open)*Math.min(1,dt*(w?2.2:3)); const a=ease(Math.min(1,o.open))*1.45; o.L.rotation.y=a; o.R.rotation.y=-a;
    const g=(o.id===hot&&B.mode==='ready'?.55+Math.sin(t*3)*.15:0)+o.open*.9; o.glow.material.opacity+=(g-o.glow.material.opacity)*.15; o.ld.material.opacity=Math.min(1,o.open*1.1); });
   /* the camera runs behind him */
   const restDist=tall?29:21.5, restH=tall?7:5.2, lookY=tall?4.4:4.6;
@@ -351,7 +369,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
    const x=r.left+(tmp.x+1)/2*r.width, y=r.top+(1-tmp.y)/2*r.height;
    el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,${o.id==='@today'?'-100%':'-50%'})`; el.style.visibility=hide?'hidden':''; el.style.opacity=B.mode==='arrive'?String(Math.min(1,Math.max(0,(B.t-1)/.8))):String(Math.max(0,1-o.open*3)); el.classList.toggle('sw-on',o.id===hot); }); }
  if(opts.start==='wait') wait(); else arrive();
- return { layout, focus, step, cam, arrive, wait, enter, runTo, get mode(){ return B.mode; },
+ return { layout, focus, step, cam, arrive, wait, enter, runTo, plate:setPlate, get mode(){ return B.mode; },
   start(){ if(running) return; running=true; dirtyN=3; last=0; if(!raf) raf=requestAnimationFrame(frame); },
   stop(){ running=false; if(raf){ cancelAnimationFrame(raf); raf=0; } },
   dirty, dive(id,ms,cb){ runTo(id,cb); } }; }

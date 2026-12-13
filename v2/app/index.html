@@ -50,7 +50,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 #signin.sw-door .keys{gap:8px}
 #signin.sw-door .keys button,body:not(.flat) #signin .keys button{height:44px;border-radius:12px;font-size:21px;background:linear-gradient(#FFFDF6,#F4E7C6);box-shadow:0 3px 0 #8A5A12,0 5px 8px rgba(60,30,0,.35),inset 0 0 0 1.5px rgba(168,116,28,.6)}
 #signin.sw-door #msg{min-height:18px;margin:8px 0 0;font-size:14px;color:#6E0F23}
-@media (min-aspect-ratio:1/1){ body:not(.flat) #signin:not(.sw-door){visibility:hidden} }
+@media (min-aspect-ratio:1/1){ body:not(.flat) #signin:not(.sw-door){visibility:hidden}
+ /* the names are engraved on brass plates in the scene; these stay over their doors only for taps and keys, unseen until focused by keyboard */
+ body:not(.flat) #home .tag{opacity:0!important} body:not(.flat) #home .tag:focus-within{opacity:1!important} }
 @media (max-aspect-ratio:1/1){ #signin{top:auto;bottom:12px;transform:translateX(-50%);padding:12px 14px 6px;width:min(340px,calc(100% - 28px))} #signin .dots{margin:2px 0 10px} #signin .keys{gap:8px} #signin .keys button{height:46px;font-size:22px} #signin #msg{min-height:18px;margin:6px 0 0;font-size:14px} .brand{top:10px} body .demo{bottom:auto;top:112px} }
 .dots{display:flex;justify-content:center;gap:14px;margin:4px 0 14px}
 .dots i{width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px var(--gold)}
@@ -226,7 +228,7 @@ function enter(b) {
  $('#t-name').textContent = b.today ? b.today.name : 'Coming to 2.0';
  $('#t-sub').textContent = b.today ? b.today.sub : 'Your lessons move in as they are approved.';
  $('.halls').innerHTML = HALLS.map(h => `<div class="tag" data-door="${h.id}"><button type="button" class="hall" style="--c:${h.css}" data-go="${h.id}"><img src="${h.ic}" alt=""><b>${esc(h.name)}</b><small>${esc(h.rooms.map(r => r[0]).join(' · '))}</small></button></div>`).join('');
- if (road) { road.layout(HALLS); if (road.mode === 'gate') road.enter(); else road.arrive(); }
+ if (road) { road.layout(HALLS); road.plate('@today', b.today ? b.today.name : 'Coming soon', "Today's lesson"); if (road.mode === 'gate') road.enter(); else road.arrive(); }
 }
 $('#out').addEventListener('click', () => { boy = null; closePage(); $('#home').hidden = true; $('#signin-ui').hidden = false; code = ''; dots(); say(''); if (road) road.wait(); });
 
