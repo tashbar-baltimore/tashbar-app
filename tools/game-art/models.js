@@ -153,6 +153,8 @@ const MODELS = {
     const door = merge(tex(box(-1.35, 0, d / 2, -0.55, 1.9, d / 2 + 0.06, C.woodDark), 'game-tex-planks', 0.8), box(-1.45, 1.9, d / 2, -0.45, 2.0, d / 2 + 0.1, C.stoneLight), box(-0.7, 0.95, d / 2 + 0.06, -0.64, 1.01, d / 2 + 0.1, C.gold));
     const base = tex(box(-w / 2 - 0.06, 0, -d / 2 - 0.06, w / 2 + 0.06, 0.35, d / 2 + 0.06, C.stoneDark), 'game-tex-granite', 1.5);
     return { parts: [P('house', merge(walls, roof, chim, wins, door, base))] }; },
+  'game-house-3': () => { ONEBAR = true; try { return MODELS['game-house-2'](); } finally { ONEBAR = false; } },   /* review 18 #1: game-house-2 with every window of two tall panes (one upright bar, no cross bar); game-house-2 untouched */
+  'game-boat-5': () => { ONEBAR = true; try { return MODELS['game-boat-4'](); } finally { ONEBAR = false; } },   /* review 18 #1: game-boat-4 with wheelhouse windows of one upright bar, no cross bar; game-boat-4 untouched */
   'game-shul-2': () => { const w = 8, d = 6, h = 4.6, rh = 1.3, e = 0.35;
     const walls = tex(merge(box(-w / 2, 0, -d / 2, w / 2, h, d / 2, C.stone), gableEnds(w, d, h, rh, C.stone)), 'game-tex-sandstone', 2.5);
     const cornice = tex(box(-w / 2 - 0.12, h - 0.25, -d / 2 - 0.12, w / 2 + 0.12, h, d / 2 + 0.12, C.stoneLight), 'game-tex-goldstone', 2);
@@ -335,7 +337,8 @@ function gableRoof(w, d, y, rh, hx, small) { const g = G(), c = col(hx), x = w /
   quad(g, [-x, y - th, -z], [-x, y + rh - th, 0], [-x, y + rh, 0], [-x, y, -z], shade(c, 0.7)); quad(g, [x, y - th, -z], [x, y, -z], [x, y + rh, 0], [x, y + rh - th, 0], shade(c, 0.7));
   quad(g, [-x, y - th, z], [-x, y + rh - th, 0], [x, y + rh - th, 0], [x, y - th, z], shade(c, 0.5)); quad(g, [-x, y - th, -z], [x, y - th, -z], [x, y + rh - th, 0], [-x, y + rh - th, 0], shade(c, 0.5)); return g; }
 function gableEnds(w, d, h, rh, hx) { const g = G(), c = col(hx), x = w / 2, z = d / 2; tri(g, [x, h, z], [x, h, -z], [x, h + rh, 0], shade(c, 0.95)); tri(g, [-x, h, -z], [-x, h, z], [-x, h + rh, 0], shade(c, 0.9)); return g; }
-function win(x, y, z, ww, wh) { ww = ww || 0.7; wh = wh || 0.95; const a = ww / 2;   /* a lit window in the wall at z (facing +z): a frame, four panes with a cross bar, a sill */
+let ONEBAR = false;   /* review 18 #1: set while a model builds windows with one upright bar and no cross bar (game-house-3) */
+function win(x, y, z, ww, wh) { ww = ww || 0.7; wh = wh || 0.95; const a = ww / 2; if (ONEBAR) return merge(box(x - a - 0.08, y - 0.08, z, x + a + 0.08, y + wh + 0.08, z + 0.05, C.shirt), box(x - a, y, z + 0.02, x + a, y + wh, z + 0.055, C.lantern), box(x - 0.025, y, z + 0.05, x + 0.025, y + wh, z + 0.08, C.shirt), box(x - a - 0.14, y - 0.14, z, x + a + 0.14, y - 0.06, z + 0.14, C.stoneLight));   /* a lit window in the wall at z (facing +z): a frame, four panes with a cross bar, a sill */
   return merge(box(x - a - 0.08, y - 0.08, z, x + a + 0.08, y + wh + 0.08, z + 0.05, C.shirt), box(x - a, y, z + 0.02, x + a, y + wh, z + 0.055, C.lantern),
     box(x - 0.025, y, z + 0.05, x + 0.025, y + wh, z + 0.08, C.shirt), box(x - a, y + wh / 2 - 0.025, z + 0.05, x + a, y + wh / 2 + 0.025, z + 0.08, C.shirt), box(x - a - 0.14, y - 0.14, z, x + a + 0.14, y - 0.06, z + 0.14, C.stoneLight)); }
 function arch(x, y, z, ww, wh, hx, texId, mull) { const a = ww / 2, g = G(), c = col(hx || C.lantern), n = 10, yt = y + wh - a;   /* a round-topped opening: a rectangle and a half disc, with a stone surround */
