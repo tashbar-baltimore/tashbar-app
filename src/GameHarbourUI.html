@@ -363,6 +363,12 @@
       /* people at the market: a man at each stall and a boy buying fruit (the library's cast) */
       Promise.all([S.model('game-guide'), S.model('game-boy')]).then(function (ms) { if (!ms[0] || !ms[1] || !Z || !Z.stalls) return;
         Z.stalls.forEach(function (st2, q) { var man = ms[0].clone(), boy2 = ms[1].clone(); man.position.set(0.3, 0, -1.0); man.rotation.y = 0; boy2.position.set(-0.5, 0, 1.2); boy2.rotation.y = Math.PI + 0.3 * (q % 2 ? 1 : -1); boy2.scale.setScalar(0.85); st2.add(man); st2.add(boy2); }); }).catch(function () {});
+      /* review 15: people on the quays of the locks with no house (the plazas stood empty): a man by his crates watching the boats, and here and there his son */
+      Promise.all([S.model('game-guide'), S.model('game-boy'), S.model('game-crate-2')].map(function (p5) { return p5.catch(function () { return null; }); })).then(function (ms) { if (!ms[0] || !Z || !Z.S) return;
+        for (var j5 = 2; j5 < 2 * (n - 1); j5++) { var i5 = j5 >> 1, sd5 = j5 % 2 ? 1 : -1; if (i5 % 2 === 0) continue; var g5 = new T.Group(), man5 = ms[0].clone(); man5.rotation.y = -sd5 * Math.PI / 2 + (i5 % 3 - 1) * 0.35; g5.add(man5);
+          if (ms[2] && sd5 !== (i5 % 4 === 1 ? 1 : -1)) { var c5 = fit(ms[2].clone(true), 0.7); c5.position.set(sd5 * 0.9, 0, 0.7); c5.rotation.y = i5 * 0.7; g5.add(c5); if (i5 % 3 === 0) { var c6 = fit(ms[2].clone(true), 0.7); c6.position.set(sd5 * 0.9, 0.7, 0.7); c6.rotation.y = i5 * 1.3; g5.add(c6); } }
+          if (ms[1] && i5 % 4 === 3) { var b5 = ms[1].clone(); b5.scale.setScalar(0.85); b5.position.set(sd5 * -0.2, 0, -0.9); b5.rotation.y = man5.rotation.y + 0.5; g5.add(b5); }
+          g5.position.set(sd5 * (WIDE / 2 + 3.6), lockY(i5) + 0.85, -i5 * LOCK - 1.8);   /* beside the cargo stack at +2, between the lanterns */ g5.traverse(function (e) { if (e.isMesh) { e.castShadow = true; e.receiveShadow = true; } }); sc.add(g5); } });
       /* a stone road bridge over the canal every 5 locks: the boat passes under the town's street (the scene changes as he climbs) */
       for (i = 3; i < n - 1; i += 5) { var bz2 = -i * LOCK - LOCK / 4, by2 = lockY(i) + 0.9, br = new T.Group();
         var deck = S.mesh(boxUV(new T.BoxGeometry(WIDE + 6.4, 0.5, 2.4), WIDE + 6.4, 0.5, 2.4, 3.5), 'granite', 1, 1); deck.position.set(0, 3.1, 0); br.add(deck);
