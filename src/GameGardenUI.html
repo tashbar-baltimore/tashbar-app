@@ -251,7 +251,13 @@
      Court's frames look down on the court and never show it.) */
   var PIC = { hero: '/pics/garden-hero.webp', reb: '/pics/garden-cast-reb-binyomin.webp' };
   var HERO_ALT = 'The Sky Garden at sunrise: a big sundial, a glass house and water running down a sand table', REB_ALT = 'Reb Binyomin, keeper of the sun book';
-  function heroHtml(talk) { return '<div class="tlgg-hero"><img class="tlgg-heroim" src="' + PIC.hero + '" alt="' + esc(HERO_ALT) + '" decoding="async"><img class="tlgg-reb" src="' + PIC.reb + '" alt="' + esc(REB_ALT) + '" decoding="async">' +
+  /* THE OPENING (review 6, TASTE: a designed first 8 s): the first time the garden opens on this visit, the mist lifts off the picture,
+     Reb Binyomin steps in, a blank sun book opens beside him and he asks for help while his line is spoken; after that the picture is still */
+  var OPENED = false;
+  function openGo(n) { if (typeof document === 'undefined') return; setTimeout(function () { var h = document.querySelector('.tlgg-open:not(.tlgg-go)'), im = h && h.querySelector('.tlgg-heroim');
+    if (!im) { if (n < 40) openGo(n + 1); return; } var go = function () { h.classList.add('tlgg-go'); }; if (im.complete && im.naturalWidth) go(); else { im.addEventListener('load', go); im.addEventListener('error', go); setTimeout(go, 4000); } }, n ? 100 : 0); }   /* the opening starts once the picture is there */
+  function heroHtml(talk, open) { return '<div class="tlgg-hero' + (open ? ' tlgg-open' : '') + '"><img class="tlgg-heroim" src="' + PIC.hero + '" alt="' + esc(HERO_ALT) + '" decoding="async">' +
+    (open ? '<div class="tlgg-mist" aria-hidden="true"></div><div class="tlgg-book" aria-hidden="true"></div>' : '') + '<img class="tlgg-reb" src="' + PIC.reb + '" alt="' + esc(REB_ALT) + '" decoding="async">' +
     (talk ? '<div class="tlgg-talk"><b>Reb Binyomin:</b> ' + esc(talk) + '</div>' : '') + '</div>'; }
   var REB_TIP = '<div class="tlgg-tip"><img src="' + PIC.reb + '" alt="' + esc(REB_ALT) + '" decoding="async"><span><b>Reb Binyomin:</b> Find the sun first. Then tap.</span></div>';
   /* the far valley (art order G-E7 #7): the two ordered halves side by side on a half ring in front of the painted range, straight ahead
@@ -756,6 +762,11 @@
     '.tlgg-hero{position:relative;max-width:560px;margin:6px auto 10px;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.18)}' +
     '.tlgg-heroim{display:block;width:100%;height:auto;max-height:26vh;object-fit:cover}' +
     '.tlgg-reb{position:absolute;left:6px;bottom:0;height:90%;width:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}' +
+    '.tlgg-mist{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(246,248,250,.92) 60%,rgba(255,255,255,.97));pointer-events:none}.tlgg-go .tlgg-mist{animation:tlggMist 2.6s ease-out .3s forwards}' +
+    '.tlgg-book{position:absolute;right:12px;top:12px;width:21%;aspect-ratio:1.6;background:linear-gradient(90deg,#f4e8cc 48%,#6b4423 48%,#6b4423 52%,#f4e8cc 52%);border:4px solid #6b4423;border-radius:4px;box-shadow:0 3px 10px rgba(0,0,0,.3);opacity:0}.tlgg-go .tlgg-book{animation:tlggIn .6s ease-out 2.6s both}' +
+    '.tlgg-open .tlgg-reb,.tlgg-open .tlgg-talk{opacity:0}.tlgg-go .tlgg-reb{animation:tlggStep .8s ease-out 1.8s both}.tlgg-go .tlgg-talk{animation:tlggIn .5s ease-out 3.4s both}' +
+    '@keyframes tlggMist{to{opacity:0}}@keyframes tlggIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}@keyframes tlggStep{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}' +
+    '@media (prefers-reduced-motion:reduce){.tlgg-open .tlgg-mist{display:none}.tlgg-open *{animation:none!important;opacity:1!important}}' +
     '.tlgg-talk{position:absolute;right:10px;bottom:10px;max-width:58%;background:#fff7dd;border-radius:14px;padding:8px 12px;font-size:17px;line-height:1.3;text-align:left;color:#33261a}' +
     '.tlgg-tip{display:flex;gap:12px;align-items:center;justify-content:center;margin:10px auto;max-width:460px;text-align:left;font-size:17px}.tlgg-tip img{height:120px;width:auto;flex:none}' +
     '@media (max-width:600px){.tlgg-talk{font-size:15px;max-width:60%;padding:6px 10px}.tlgg-tip img{height:96px}}' +
@@ -924,7 +935,8 @@
     show: function (it) { return { html: esc(card(it.d)), say: card(it.d), long: true, tag: 'The Sun Court' }; },
     missSay: function (it) { return why(it.d, pickNow()); },
     howTo: function (it) { var h = howTo(it.d); h.pic = REB_TIP; return h; },
-    mapTop: function () { return { html: (cssIn(), heroHtml("Let's fill the sun book together!")), say: "Reb Binyomin says: let's fill the sun book together!" }; },
+    mapTop: function () { cssIn(); if (!OPENED) { OPENED = true; openGo(0); return { html: heroHtml('Our sun book is empty. Will you help me fill it?', true), say: 'Reb Binyomin says: our sun book is empty. Will you help me fill it?' }; }
+      return { html: heroHtml("Let's fill the sun book together!"), say: "Reb Binyomin says: let's fill the sun book together!" }; },
     why: function (it) { return '<b style="font-size:22px;color:#7a4e12">' + esc(why(it.d, pickNow())) + '</b>'; },
     world: {
       mount: mount,
