@@ -37,6 +37,8 @@
 3. OPEN (core): question card height; end card "Get a star for: 9 out of 10"; map card opacity.
 4. Art 1-4 ARRIVED (in). Art orders 8-9 ARRIVED 2026-12-14 (in art/ and the game); were SENT 2026-12-14 (thread 1a2732a6c6ac4a75): check the inbox; add arrivals to art/ with catalog rows. Sounds 5-7 not found yet. Rim light on cut-outs and the waterfall wait on that art.
 
+2. BEFORE ANY PR from this branch: tests/lib/games.js page() fails 9 checks on this branch (found 2026-12-14, the same with and without the round-16 count change): placement saves only 2 answers (needs 4) at 1366 and 390; mapTop / trail map / chapter goal at the top of the map; the River Gorge and High Falls 'grows' checks (stones lifted by runs of 3, gust counts, 20 in a row anchors every gust). They test the old world's hooks; the rebuild must either bring those back or the test must be updated to the 3.1 design in the same PR (never weakened). Run alone with a scratch runner like scratchpad flow/games.js.
+
 ## Decided and why
 - Rebuild, not polish: the old mechanic fails D1 ("type, a stone appears"); the 2D canvas fails Look A / TASTE 22, 24.
 - Level ids stay, so no boy loses progress; L03.03 mastery is kept.

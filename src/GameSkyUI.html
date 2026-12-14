@@ -321,10 +321,10 @@
       else if (dk < 0.45) D.g.rotation.z = 0.55 * (1 - easeIn(dk / 0.45));
       else if (!D.k) { var df = Math.min(1, (dk - 0.45) / 0.9); D.g.rotation.z = -0.35 - 0.3 * df; D.g.position.y = 0.02 - 2.4 * df * df; D.g.children.forEach(function (c) { if (c.material) c.material.opacity = 0.8 * (1 - df); }); if (df >= 1) demoEnd(); }   /* round 14: the demo is only a swing that falls short (no slab left standing that looks like a bridge already there) */   /* too short falls ... */
       else { var dz = dk - 0.45; if (dz < 0) D.g.rotation.z = 0.55; else { D.g.rotation.z = 0; if (!D.hit) { D.hit = 1; try { V.api.sound('sfx-thunk', { vol: 0.35 }); } catch (e) {} } var fo = Math.min(1, Math.max(0, dz - 0.7) / 0.5); D.g.children.forEach(function (c) { if (c.material) c.material.opacity = 0.8 * (1 - fo); }); if (fo >= 1) demoEnd(); } } }   /* ... the right length fits, clicks, and fades */
-    var B = V.b; if (B) { B.t += dt; var sw = 0.12, land = sw + 0.38;
+    var B = V.b; if (B) { if (B.lead > 0) B.lead -= dt; else B.t += dt; var sw = 0.12, land = sw + 0.38;   /* during THE COUNT the beam waits on the cart, lifted */
       /* round 15: THE COUNT. The beam grows plank by plank off the cart as it swings, a rising tick for each, so the number he typed becomes planks he sees */
       if (!B.pk) { B.pk = B.g.children.filter(function (c) { return c.userData.part != null; }).sort(function (p, q) { return p.position.x - q.position.x; }); B.shown = V.reduce ? B.pk.length : 0; if (!V.reduce) B.pk.forEach(function (c) { c.visible = false; }); }
-      if (B.shown < B.pk.length) { var want = Math.min(B.pk.length, Math.ceil(B.pk.length * Math.min(1, B.t / 0.4))); while (B.shown < want) { var pc = B.pk[B.shown]; pc.visible = true; B.shown++; if (B.pk.length <= 12 || B.shown % 2 === 0) try { V.api.sound('sfx-tap-1', { vol: 0.18, rate: 0.9 + Math.min(B.shown, 20) * 0.03 }); } catch (e) {} } }
+      if (B.shown < B.pk.length) { var want = Math.min(B.pk.length, Math.ceil(B.pk.length * (B.lead0 ? 1 - Math.max(0, B.lead) / B.lead0 : 1))); while (B.shown < want) { var pc = B.pk[B.shown]; pc.visible = true; B.shown++; try { V.api.sound('sfx-tap-1', { vol: 0.18, rate: 0.9 + Math.min(B.shown, 20) * 0.03 }); } catch (e) {} } }
       if (B.t < sw) B.g.rotation.z = 0.55 + Math.sin(B.t / sw * Math.PI) * 0.05;   /* the saw's zip: it lifts a little */
       else if (B.t < land) { var kk = easeIn((B.t - sw) / (land - sw)); B.g.rotation.z = 0.55 * (1 - kk) + B.rest * kk; B.g.position.y = 0.02 + 0.5 * (1 - kk); }
       else { if (!B.hit) { B.hit = 1; impact(B); } var f = B.t - land; B.g.scale.y = B.ok && !V.reduce ? 1 - 0.25 * Math.max(0, 1 - f / 0.12) : 1;   /* round 10: the beam squashes as it lands */ var sl = B.drop < 0 && !V.reduce ? ease(Math.min(1, Math.max(0, f - 0.6) / 0.5)) : 0; B.g.rotation.z = B.rest - sl * 0.25 + Math.sin(f * 20) * Math.exp(-f * 7) * (B.ok ? 0.1 : 0.12); B.g.position.y = 0.02 + (B.drop || 0) * ease(Math.min(1, f * 2.5)) - sl * 0.6 - Math.sin(Math.min(1, f * 6) * Math.PI) * 0.14; if (B.drop < 0 && !V.reduce && f > 1.2) { var fl = f - 1.2; if (!B.fell) { B.fell = 1; try { V.api.sound('sfx-whoosh-2', { vol: 0.25, rate: 0.7 }); } catch (e) {} } B.g.position.y -= Math.min(40, 9 * fl * fl); B.g.rotation.z -= Math.min(0.9, fl * 0.8); } }   /* a short beam slips down into the gorge; round 13: after a beat it falls away, and only the glowing missing piece is left */
@@ -381,14 +381,15 @@
     demoEnd(); if (V.b && V.b.g) V.chain.remove(V.b.g);
     var g = beam(it, ok ? Number(it.a) : v, ok), len = g.userData.len, short = !ok && len < V.gap.w - 0.01;
     var long = !ok && len > V.gap.w + 0.01, rest = short ? -0.35 : long ? Math.min(0.12, Math.atan2(0.45, Math.max(0.5, len))) : 0;   /* round 8: it rests on the far rim and the extra lies over the far island */   /* about 25 degrees: the extra length sticks up into the air */   /* short dips into the gorge; long props on the far rim with its tail in the air */
-    g.rotation.z = 0.55; V.b = { g: g, t: 0, ok: ok, rest: rest, drop: short ? -0.35 : 0, streak: res.streak, big: ok && res.stones >= res.need && res.need > 0 };
+    var nPl = g.children.filter(function (c) { return c.userData.part != null; }).length, lead = V.reduce ? 0 : Math.min(0.75, nPl * 0.05); V.leadMs = Math.round(lead * 1000);   /* round 16: THE COUNT takes about 50 ms a plank (at most 0.75 s); everything after waits for it */
+    g.rotation.z = 0.55; V.b = { g: g, t: 0, lead: lead, lead0: lead, ok: ok, rest: rest, drop: short ? -0.35 : 0, streak: res.streak, big: ok && res.stones >= res.need && res.need > 0 };
     V.glow.visible = false;
     if (!ok && V.gap.a !== v) {   /* the missing or extra piece glows */
       if (V.storm && V.storm.visible) { V.stormD = Math.max(3, (V.stormD || 6) - 1); V.flashT = 0; V.darkT = Math.max(V.darkT || 0, 0.7); if (V.storm) V.storm.position.x += 1.5; }   /* round 13: a miss lets the storm roll closer, with a flash */
       var lo = Math.min(len, V.gap.w), hi = Math.max(len, V.gap.w); V.glowT = 0; missMark(it, v, lo, long ? len : hi, short);
       if (long && V.farIsl) { V.faded = []; V.farIsl.children.forEach(function (c, ci) { if (ci < 3 || !c.visible) return; V.faded.push(c); c.visible = false; }); }   /* round 8: the far landmark steps out of the beam's way while the miss shows */
       if (long) { g.children.forEach(function (c) { if (c.userData.part != null && c.userData.idx >= V.gap.a) { c.material = c.material.clone(); c.material.color.set('#d9472b'); c.material.emissive = new V.T.Color('#7a1a08'); c.material.emissiveIntensity = 0.5; c.rotation.y = (Math.random() - 0.5) * 0.16; V.missMats.push(c.material); } }); V.chain.remove(V.glow); g.add(V.glow); V.glow.position.set(lo, 0, 0); } else { if (V.glow.parent !== V.chain) { V.glow.parent && V.glow.parent.remove(V.glow); V.chain.add(V.glow); } V.glow.position.set(V.edge + lo, 0.02, 0); }
-      later(function () { if (V && V.b && V.b.g === g) V.glow.visible = true; }, 300);
+      later(function () { if (V && V.b && V.b.g === g) V.glow.visible = true; }, 300 + (V.leadMs || 0));
       /* the right beam replaces his during the miss screen, then the cloud closes over the far cliff again (a miss lays no stone) */
       /* his beam and the glowing piece stay for the whole miss; the right beam fades in as a ghost just above it */
       /* round 7: no ghost bridge (the card cut it in half); the framed piece is the right length */
@@ -404,18 +405,18 @@
     if (V.storm && V.storm.visible && !V.reduce) { V.flareT = 0.6; V.gusts = V.gusts || []; for (var gi = 0; gi < 6; gi++) { var gp0 = puff(V.T, 2 + Math.random() * 2, 0.9); gp0.material.color.set('#5a6478'); gp0.position.set(V.storm.position.x + Math.random() * 2, 1 + Math.random() * 5, -1.5); V.chain.add(gp0); V.gusts.push({ s: gp0, t: 0, v: 8 + Math.random() * 6 }); } }   /* a right beam pushes the storm back */
     if (rush) { V.rushT = 1.4; if (V.fast === 3) V.swoop = 1; if (V.fast === 3) try { V.api.sound('sfx-whoosh-2', { vol: 0.5 }); } catch (e) {} }
     if (!V.reduce && st >= 3) { V.kick = st >= 5 ? 0.12 : 0.07; }
-    later(function () { try { V.api.sound('game-sfx-stone-2', { vol: 0.3, rate: 1 + Math.min(st, 12) * 0.05 }); } catch (e) {} }, 520);   /* each right answer in a row rings a little higher */
-    if (!V.reduce && V.boy) later(function () { if (V) V.hop = 0.45; }, 520);
+    later(function () { try { V.api.sound('game-sfx-stone-2', { vol: 0.3, rate: 1 + Math.min(st, 12) * 0.05 }); } catch (e) {} }, 520 + (V.leadMs || 0));   /* each right answer in a row rings a little higher */
+    if (!V.reduce && V.boy) later(function () { if (V) V.hop = 0.45; }, 520 + (V.leadMs || 0));
     var newBest = st > (V.bestSt || 0) && st >= 3; if (st > (V.bestSt || 0)) V.bestSt = st;
     if (st === 3 || (st > 0 && st % 5 === 0) || (newBest && st > 5)) {   /* every 5 in a row: the camera swoops along the new bridge, a louder stone, and a villager crosses it (the village comes to life on his bridges) */
       if (!V.reduce) V.swoop = 1;
-      later(function () { try { V.api.sound('game-sfx-stone-2', { vol: 0.85, rate: 0.9 }); } catch (e) {} }, 300);
+      later(function () { try { V.api.sound('game-sfx-stone-2', { vol: 0.85, rate: 0.9 }); } catch (e) {} }, 300 + (V.leadMs || 0));
       walker(x0 - 1.2, x0 + V.gap.w + 1.5, Math.floor(st / 5) % 4, 0.35, 1.6);
     }
     if (V.b.big) {   /* the last span: the camera stays on the Great Gap, he runs onto the market island, and the finale lights it */
       V.last = { x0: x0 + V.gap.w, len: V.farIsl.userData.len };
-      later(function () { if (!V) return; if (V.boy) V.run = { t: 0, x0: V.boy.position.x, x1: x0 + V.gap.w + 1.6 }; try { V.api.sound('game-sfx-step', { vol: 0.4 }); } catch (e) {} }, 820);
-      return 1600;
+      later(function () { if (!V) return; if (V.boy) V.run = { t: 0, x0: V.boy.position.x, x1: x0 + V.gap.w + 1.6 }; try { V.api.sound('game-sfx-step', { vol: 0.4 }); } catch (e) {} }, 820 + (V.leadMs || 0));
+      return (1600) + (V.leadMs || 0);
     }
     later(function () {
       if (!V || !V.b) return; V.done.push(V.b.g); V.b = null;
@@ -426,8 +427,8 @@
       V.craneX0 = V.crane.position.x; V.craneT = 0;
       if (V.done.length > 3) { var old = V.done.shift(); V.chain.remove(old); }   /* only the bridges still in view are kept (draw-call budget) */
       if (V.islands.length > 5) V.chain.remove(V.islands.shift());
-    }, rush ? 1050 : 1500);   /* round 6: the payoff (lit planks, ticks) plays in full before the next gap; in a rush he keeps moving */
-    return rush ? 1150 : 1600;
+    }, (rush ? 1050 : 1500) + (V.leadMs || 0));   /* round 6: the payoff (lit planks, ticks) plays in full before the next gap; in a rush he keeps moving */
+    return (rush ? 1150 : 1600) + (V.leadMs || 0);
   }
   function flock(x, y) { if (!V.birdImg) return; var T = V.T, tx0 = new T.Texture(V.birdImg); tx0.colorSpace = T.SRGBColorSpace; tx0.needsUpdate = true; V.flock = V.flock || []; for (var q = 0; q < 5; q++) { var sp = new T.Sprite(new T.SpriteMaterial({ map: tx0, transparent: true, depthWrite: false })); sp.scale.set(1.5, 1, 1); sp.position.set(x + (Math.random() - 0.5) * 3, y + Math.random(), 0.5 - Math.random() * 1.5); V.chain.add(sp); V.flock.push({ s: sp, t: -q * 0.08, vx: -1.5 - Math.random(), vy: 1.6 + Math.random() * 0.8 }); } }
   function surprise() { var k = Math.floor(Math.random() * 3), back = V.prevSpan || 0;
