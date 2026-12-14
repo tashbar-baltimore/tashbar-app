@@ -50,7 +50,7 @@ function server() {
   }
   { /* C-FLOW: the game is the lesson's second half, so the lesson player's "hide everything but the lesson" rule must leave the game overlay (#tlg) showing */
     const ob = require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'src', 'OneBite.html'), 'utf8'), m = /body\.ob-on > ([^{]+)\{[^}]*display:\s*none/.exec(ob);
-    if (m && !/:not\(#tlg\)/.test(m[1])) f('C-FLOW: OneBite.html hides every page part but the lesson (body.ob-on > ...) and that hides the game that opens after Show me; add :not(#tlg)');
+    if (m && !/:not\(\[id="tlg"\]\)/.test(m[1])) f('C-FLOW: OneBite.html hides every page part but the lesson (body.ob-on > ...) and that hides the game that opens after Show me; add :not([id="tlg"]) (an attribute: #tlg would outrank the shows allowed on the Done screen)');
   }
   { /* the finale stays in view (G-E1X review 26 #2): after a world's finale the save shows as a small pill in the top bar, never a panel over the middle of the world */
     const core = require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'src', 'GameCoreUI.html'), 'utf8'), i = core.indexOf('function endRound()'), seg = i < 0 ? '' : core.slice(i, core.indexOf('var payload', i)), fin = seg.slice(seg.indexOf('after(function () {'));
