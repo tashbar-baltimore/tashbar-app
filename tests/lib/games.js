@@ -48,6 +48,11 @@ function server() {
     ids.forEach(id => { ['ogg', 'mp3'].forEach(x => { if (!fs.existsSync(path.join(root, 'art', 'sounds', id + '.' + x))) f('sound ' + id + '.' + x + ' is named by the game core but missing from art/sounds'); }); if (cat.indexOf(id) < 0) f('sound ' + id + ' has no catalog row'); });
     if (ids.length >= 20) oks.push('games: the core\'s ' + ids.length + ' kit sounds are all in the art library');
   }
+  { /* the finale stays in view (G-E1X review 26 #2): after a world's finale the save shows as a small pill in the top bar, never a panel over the middle of the world */
+    const core = require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'src', 'GameCoreUI.html'), 'utf8'), i = core.indexOf('function endRound()'), seg = i < 0 ? '' : core.slice(i, core.indexOf('var payload', i)), fin = seg.slice(seg.indexOf('after(function () {'));
+    if (!seg || fin.length === seg.length) f('the game core has no endRound finale branch to check');
+    else if (/tlg-panel/.test(fin)) f('after a finale the core paints a "Saving" panel over the world; show the save as a small top-bar pill instead');
+    else oks.push('games: after a finale the save is a top-bar pill, the world\'s moment stays in view'); }
   const ev = s => JSON.parse(vm.runInContext('JSON.stringify(' + s + ')', rt.ctx));
   const res = (fn, ...a) => { try { return rt.call(fn, a); } catch (e) { return { error: String(e && e.message || e) }; } };
   const TABLES = ev('TABLES'), bk = store.books[BOOK] = { tabs: {}, order: [] };
