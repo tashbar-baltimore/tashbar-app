@@ -15,18 +15,16 @@
   "mixed": "n/a",
   "check": 3,
   "walkaway": "n/a",
-  "pictures": 2,
+  "pictures": 4,
   "words": 4,
   "replay": 3
  },
- "overall": 3,
+ "overall": 4,
  "minutes": "about 24 for the whole path (8 games)",
  "missing": [
-  "pictures: a woman (Bubby) is in the Unit 5 story (story5.js), and Mommy remains in Unit 3's story",
   "practice: Look-Alike Detective 14 cards (Gimmel/Nun, Tes/Mem), Sound Match review 6 cards, Alef-Beis Train 2 rounds with the newest letters (Yud..Nun), Find the Mistake 6; each game under 15 rounds apart from the detective"
  ],
  "change": [
-  "Picture rule (boys and men only): this unit's story uses a painted woman (Bubby, light sheitel, in story5.js). Under the picture rules this needs the lesson creator to see it and allow it as a written exception, or the woman comes out of the story.",
   "Letter sounds are the computer voice ('buh', 'vuh') with a small on-screen note 'The letter sounds are the computer voice for now'; audio/sounds.json is empty, so the sound half of the skill is taught by a robot until the rebbe's recording is in.",
   "Mastery check: 'Show what you know' passes at 6 of 9 (2 stars, 67%) and 3 stars needs 8 of 9; the standard is 5 of 6. A missed question comes back once but is not counted, and a fail gives the same questions, not a new set; each question is a 3-way tap (a guess is right 1 time in 3).",
   "Good: the train now covers the last six letters so far, and Gimmel/Nun and Tes/Mem lookalikes are named by where they differ ('flat at the bottom', 'closed at the bottom'). The cues are the right ones for a boy to remember.",
@@ -36,7 +34,7 @@
   "Make the train a 16-car race the boy fills over several visits: each unit adds cars, and the finished train is his trophy.",
   "Have Eli's picnic basket fill with the letters he got right so he can see what he now knows."
  ],
- "ready": "Needs work",
+ "ready": "Ready for final review",
  "fit": {
   "verdict": "Both",
   "why": "A new letter needs one short teaching story (what it is called, what it sounds like, how it differs from its look-alike) and then fast play to build recognition; the piece does exactly that, so the form matches."
@@ -44,5 +42,8 @@
  "appeal": {
   "score": 4,
   "why": "Picnic story, train and basket are friendly pictures; repeat of the same sorting and tapping patterns as earlier units."
- }
+ },
+ "notes": [
+  "HoS 2026-12-14: \"The woman is fine.\" The painted Mommy/Bubby in this unit's story is allowed (picture-rule exception by the HoS)."
+ ]
 }

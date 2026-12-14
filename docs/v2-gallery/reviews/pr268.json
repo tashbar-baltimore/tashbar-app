@@ -15,19 +15,17 @@
   "mixed": "n/a",
   "check": 3,
   "walkaway": "n/a",
-  "pictures": 2,
+  "pictures": 4,
   "words": 4,
   "replay": 3
  },
- "overall": 3,
+ "overall": 4,
  "minutes": "about 24 for the whole path (8 games)",
  "missing": [
-  "pictures: a woman (Mommy) is in the story (story3.js, near Vov and Ches pictures), against the picture rules",
   "skill: Ches's sound 'ch' is never asked ('no Which letter says ch?' in the check) so one of the three skills is untested",
   "practice: Look-Alike Detective 14 cards (2 pairs x 7), Letter Hunt 7 finds, Find the Mistake 6, Sound Match review 6 cards; each game alone under 15 rounds besides the detective's 14"
  ],
  "change": [
-  "Picture rule (boys and men only): this unit's story uses a painted woman (Mommy, long dress and sheitel, in story3.js). Under the picture rules this needs the lesson creator to see it and allow it as a written exception, or the woman comes out of the story.",
   "Letter sounds are the computer voice ('buh', 'vuh') with a small on-screen note 'The letter sounds are the computer voice for now'; audio/sounds.json is empty, so the sound half of the skill is taught by a robot until the rebbe's recording is in. Ches is worse: the computer cannot say it, so the line is 'the sound at the start of challah'.",
   "Mastery check: 'Show what you know' passes at 6 of 9 (2 stars, 67%) and 3 stars needs 8 of 9; the standard is 5 of 6. A missed question comes back once but is not counted, and a fail gives the same questions, not a new set; each question is a 3-way tap (a guess is right 1 time in 3).",
   "The new Look-Alike Detective with arrows at the difference (Zayin's crown, Hei/Ches leg on the roof) is clear and well explained; the mastery check always shows look-alikes side by side."
@@ -36,7 +34,7 @@
   "Let him tap the crown on Zayin himself (like Unit 9's Spot the Difference) before the sort starts.",
   "Get the rebbe's Ches recording in so the sound is really checked."
  ],
- "ready": "Needs work",
+ "ready": "Ready for final review",
  "fit": {
   "verdict": "Both",
   "why": "A new letter needs one short teaching story (what it is called, what it sounds like, how it differs from its look-alike) and then fast play to build recognition; the piece does exactly that, so the form matches."
@@ -44,5 +42,8 @@
  "appeal": {
   "score": 4,
   "why": "The garden scene with crates and big blue letters is bright and clear, but the crates and arrows are repeated look-alike sorting; the sound line is still a robot voice."
- }
+ },
+ "notes": [
+  "HoS 2026-12-14: \"The woman is fine.\" The painted Mommy/Bubby in this unit's story is allowed (picture-rule exception by the HoS)."
+ ]
 }

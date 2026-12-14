@@ -7,6 +7,8 @@ import json, sys, os, html, glob
 SITE = sys.argv[1]
 HERE = os.path.dirname(os.path.abspath(__file__))
 pieces = json.load(open(os.path.join(HERE, 'pieces.json')))
+ACT = json.load(open(sys.argv[3])) if len(sys.argv) > 3 else None   # activity.json from activity.py
+WORK = json.load(open(os.path.join(HERE, 'WORKING.json')))['rows']
 caps = {}
 for f in sorted(glob.glob(os.path.join(sys.argv[2], '*.json'))):  # later files (zz-live-*) replace earlier captures
     for m in json.load(open(f)):
@@ -57,6 +59,7 @@ h2{font-size:24px;margin:28px 0 10px;border-bottom:3px solid var(--gold);display
 .pill.ok{background:#e8f3ec;color:var(--green)}.pill.nw{background:#fdf0dc;color:#a35a00}
 .rv{background:#fff;border:3px solid #e9a23b;border-radius:16px;padding:6px 22px 14px;margin:18px 0}.rv.ok{border-color:var(--green)}.rv h2{border:0;margin:12px 0 4px}.rv h3{margin:12px 0 2px;font-size:18px}.rv ul{margin:4px 0;padding-left:22px}.rvx{margin:10px 0 0}.rvm{color:var(--soft);margin:0 0 8px}
 .scs{display:flex;flex-wrap:wrap;gap:6px}.sc{font-size:14px;border-radius:10px;padding:3px 10px;background:#f1ece2}.sc b{font-size:16px;margin-right:6px}.sc.s1,.sc.s2{background:#fbe0dc;color:#8a1f12}.sc.s3{background:#fdf0dc}.sc.s4,.sc.s5{background:#e8f3ec}
+.now{border-collapse:collapse;width:100%;font-size:15px;background:#fff}.now td,.now th{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}.now th{background:#f1ece2}.now code{font-size:13px}
 .toc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.toc a{font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:2px 10px;text-decoration:none}
 """
 def page(title, body):
@@ -67,6 +70,16 @@ for p in pieces:
     if p['group'] not in groups: groups.append(p['group'])
 done = [p for p in pieces if p['id'] in caps]
 home = [f'<header><div class="wrap"><h1>Tashbar Learning 2.0: everything in the works</h1><p>Every piece being prepared for 2.0, new or moving over from 1.0. Open a piece and scroll: every screen, as a boy sees it. Nothing to click, nothing locked.</p><p>{len(done)} of {len(pieces)} pieces shown. Each piece has a review against <a href=\"{STD}\">What a Full Lesson Has</a>: what is missing, what to change, what to upgrade. {sum(1 for r in reviews.values() if ready(r))} ready for final review, {sum(1 for r in reviews.values() if not ready(r))} need work.</p></div></header><main class="wrap">']
+def board():
+    o = ['<h2 id="now">Now being worked on</h2><p class="rvm">Everyone can see what everyone else is doing. Rows by hand from the builders (WORKING.json), then every branch with work in the last ' + (str(ACT['days']) if ACT else '7') + ' days, read from GitHub' + (' at ' + e(ACT['made']) if ACT else '') + '.</p><table class="now"><tr><th>Area</th><th>What</th><th>Who / where</th><th>Last</th></tr>']
+    for w in WORK: o.append(f'<tr><td>{e(w["area"])}</td><td>{e(w["what"])}</td><td>{e(w["who"])}</td><td><b>{e(w["status"])}</b> · {e(w["since"])}</td></tr>')
+    if ACT:
+        for r in sorted(ACT['rows'], key=lambda r: (r['area'], r['when']), reverse=False):
+            pr = f' · <a href="https://github.com/tashbar-baltimore/tashbar-app/pull/{r["pr"]["n"]}">pull request #{r["pr"]["n"]}</a>' if r.get('pr') else ' · no pull request yet'
+            o.append(f'<tr><td>{e(r["area"])}</td><td>{e(r["last"])}</td><td><code>{e(r["branch"])}</code>{pr}</td><td>{e(r["when"])} UTC</td></tr>')
+    o.append('</table>')
+    return ''.join(o)
+home.append(board())
 for g in groups:
     home.append(f'<h2>{e(g)}</h2><div class="grid">')
     for p in [x for x in pieces if x['group'] == g]:

@@ -15,19 +15,17 @@
   "mixed": "n/a",
   "check": 3,
   "walkaway": "n/a",
-  "pictures": 2,
+  "pictures": 4,
   "words": 4,
   "replay": 3
  },
- "overall": 3,
+ "overall": 4,
  "minutes": "about 24 for the whole path (8 games)",
  "missing": [
-  "pictures: Mommy is in the kitchen story (story8.js sets the table with Mommy), against the picture rules",
   "pictures: four ordered pictures (shoe, sheep, sock, teapot) were not in art/obj yet; stand-ins (3D sneaker, striped sock, teapot, lamb for sheep) show until they arrive",
   "practice: Look-Alike Detective 14 cards (Shin/Sin, Ches/Tav), Sound Match 6 cards, Find the Mistake 6 (+demo), review Look-Alikes 14; each game under 15 rounds apart from the detectives"
  ],
  "change": [
-  "Picture rule (boys and men only): this unit's story uses a painted woman (Mommy in story8.js). Under the picture rules this needs the lesson creator to see it and allow it as a written exception, or the woman comes out of the story.",
   "Letter sounds are the computer voice ('buh', 'vuh') with a small on-screen note 'The letter sounds are the computer voice for now'; audio/sounds.json is empty, so the sound half of the skill is taught by a robot until the rebbe's recording is in.",
   "Mastery check: 'Show what you know' passes at 6 of 9 (2 stars, 67%) and 3 stars needs 8 of 9; the standard is 5 of 6. A missed question comes back once but is not counted, and a fail gives the same questions, not a new set; each question is a 3-way tap (a guess is right 1 time in 3).",
   "Hard letters: Shin/Sin differ only by dot side and Sin/Sav/Samech all say s; the unit handles this well (dots in the story, 'Shin has its dot on the right. Sin has its dot on the left.') but Sav appears only at the end of Sound Match and the story, so Sav gets least practice.",
@@ -37,7 +35,7 @@
   "Dot Builder (the next PR) is the fun part: let him drag the dot from the right to the left head to make Sin and see Shin turn into Sin.",
   "Record Shin and Sin sounds so 'sh' and 's' are real."
  ],
- "ready": "Needs work",
+ "ready": "Ready for final review",
  "fit": {
   "verdict": "Both",
   "why": "A new letter needs one short teaching story (what it is called, what it sounds like, how it differs from its look-alike) and then fast play to build recognition; the piece does exactly that, so the form matches. The dot-side idea for Shin and Sin is a real concept that gets only a short telling."
@@ -45,5 +43,8 @@
  "appeal": {
   "score": 4,
   "why": "The kitchen painting and big letters look good; stand-in 3D objects (sneaker, sock) are plainer than the painted pictures."
- }
+ },
+ "notes": [
+  "HoS 2026-12-14: \"The woman is fine.\" The painted Mommy/Bubby in this unit's story is allowed (picture-rule exception by the HoS)."
+ ]
 }
