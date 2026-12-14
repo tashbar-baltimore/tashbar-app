@@ -10,8 +10,7 @@
   var WHY = { join: 'More came: <b>add</b>.', sep: 'Some went away: <b>take away</b>.', cmp: '"How many more" compares: <b>take away</b>.', tot: '"In all" puts them together: <b>add</b>.' };
   var nums = function (sub) { for (;;) { var a = R(sub ? 312 : 128, sub ? 899 : 589), b = R(105, sub ? a - 100 : 899 - a); if (b < 105 || a % 10 === 0 || b % 10 === 0) continue; if (sub ? a - b >= 100 : a + b <= 999) return [a, b]; } };
   var calc = function (a, b, op) { var A = H(a), B = H(b);
-    if (op === '+') return 'Ones, then tens, then hundreds. Trade when you pass 9. ' + a + ' + ' + b + ' = <b>' + (a + b) + '</b>.';
-    return 'Ones, then tens, then hundreds. Break when there are too few. ' + a + ' − ' + b + ' = <b>' + (a - b) + '</b>. Check: ' + (a - b) + ' + ' + b + ' = ' + a + '.'; };
+    return op === '+' ? PV.whyAdd(a, b) : PV.whySub(a, b); };
   var story = function (kind) {
     var n = P(NAMES), m = P(NAMES.filter(function (x) { return x !== n; })), t = P(THINGS), sub = kind === 'sep' || kind === 'cmp', p = nums(sub), a = p[0], b = p[1], it;
     if (kind === 'join') it = { lines: [n + ' has ' + a + ' ' + t + '.', 'He gets ' + b + ' more.', 'How many <b>in all</b>?'], op: '+' };
@@ -24,7 +23,7 @@
   };
   var LEVELS = [
     { name: 'Level 1: in all or left?', n: 4, gen: function (k) { return story(['join', 'sep', 'sep', 'join'][k]); } },
-    { name: 'Level 2: two people', n: 4, gen: function (k) { return story(['tot', 'cmp', 'tot', 'sep'][k]); } },
+    { name: 'Level 2: two people', n: 4, gen: function (k) { return story(['tot', 'cmp', 'tot', 'cmp'][k]); } },
     { name: 'Level 3: mixed stories', n: 4, gen: function (k) { return story(['cmp', 'join', 'cmp', 'tot'][k]); } }
   ];
   var checkSet = function () { return [story('join'), story('sep'), story('cmp'), story('tot'), story('sep'), story('cmp')]; };

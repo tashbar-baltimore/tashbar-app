@@ -21,8 +21,8 @@
   var I = {
     chart: function (p) { return { kind: 'diff', n: p[0] - p[1], places: 3, say: 'Take away. Write what is left.', short: p[0] + ' − ' + p[1], why: why(p[0], p[1]), show: expr(p[0], p[1]) }; },
     mat: function (p) { return { kind: 'build', n: p[0] - p[1], start: H(p[0]), bins: [0, 0, 0], brk: true, say: 'This is ' + p[0] + '. Take away <em>' + p[1] + '</em>.', short: p[0] + ' − ' + p[1], why: why(p[0], p[1]) }; },
-    check: function (p) { var d = p[0] - p[1]; return { kind: 'sum', n: p[0], places: 3, say: 'Check it! Add back.', show: '<div class="num" style="text-align:center">' + d + ' + ' + p[1] + '</div><p style="text-align:center;font-size:22px">We said ' + p[0] + ' − ' + p[1] + ' = ' + d + '.</p>',
-      short: d + ' + ' + p[1], why: 'Adding back gives where we started: <b>' + p[0] + '</b>.' }; }
+    check: function (p) { var d = p[0] - p[1]; return { kind: 'pad', n: p[0], say: 'What did we start with? Add back.', show: '<div class="num" style="text-align:center"><span style="color:#e0452b">?</span> − ' + p[1] + ' = ' + d + '</div>',
+      short: '? − ' + p[1] + ' = ' + d, why: 'Add back: ' + d + ' + ' + p[1] + ' = <b>' + p[0] + '</b>.' }; }
   };
   var LEVELS = [
     { name: 'Level 1: break a tray', n: 4, gen: function (k) { var p = pair(k === 0 ? 0 : 1); return [I.mat, I.mat, I.chart, I.chart][k](p); } },
@@ -33,9 +33,9 @@
 
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'The big store', run: function (sc) {
-    PV.show(sc, STAGE.say('Zaidy baked <em>500</em> rugelach!') +
+    PV.show(sc, STAGE.say('Zaidy has a <em>big</em> store!') +
       '<div class="scene"><img src="' + PIC.scene + '" alt="Zaidy packs rugelach into boxes while the boys watch"><div class="side">' +
-      '<p>He has <b>5 boxes</b> of 100.</p><p>The yeshiva takes <b>235</b>.</p><p>How many are left?</p></div></div>');
+      '<p>He has <b>427</b> left from Shabbos.</p><p>The yeshiva takes <b>75</b>.</p><p>How many are left?</p></div></div>');
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'The big store', run: function (sc) {
@@ -82,7 +82,7 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { var it = I.chart([645, 281]); it.say = 'Look at the trays. Enough?'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = I.check([645, 281]); PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  var OUT = [[500, 235, 'The yeshiva'], [265, 128, 'Bikur cholim'], [137, 64, 'The shul Kiddush']], gi = 0;
+  var OUT = [[503, 235, 'The yeshiva'], [265, 128, 'Bikur cholim'], [137, 64, 'The shul Kiddush']], gi = 0;
   S.push({ id: 'big', sec: 'build', label: 'The big store', run: function bigRun(sc) {
     var o = OUT[gi], n = o[0] - o[1]; window.__big = { n: n, start: H(o[0]) }; STAGE.item();
     PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy">' + STAGE.say('Order ' + (gi + 1) + ' of 3. Take it out.') + '</div>' +
@@ -96,18 +96,18 @@
     });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'The big store', run: function (sc) {
-    PV.ask(sc, { kind: 'sum', n: 427, places: 3, say: 'How many went out in all?', show: '<div class="num" style="text-align:center;font-size:44px">235 + 128 + 64</div>', why: '235 + 128 = 363. 363 + 64 = 427. <b>427</b>.', pay: '427 out, 73 left. 427 + 73 = 500!' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'sum', n: 427, places: 3, say: 'How many went out in all?', show: '<div class="num" style="text-align:center;font-size:44px">235 + 128 + 64</div>', why: '235 + 128 = 363. 363 + 64 = 427. <b>427</b>.', pay: '427 rugelach went out!' }, 'learn', PV.go);
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Naftali got 445. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.naftali + '" alt="Naftali"><b class="num">600 − 245 = 445</b></div>',
-      opts: ['He flipped: 5 − 0, not 0 − 5.', 'He added.', 'He broke too many boxes.'], right: 0, n: 'flipped',
-      why: '0 take 5 is not 5! Break a box, then a tray: 10 − 5 = 5, 9 − 4 = 5, 5 − 2 = 3.', pay: 'Never flip! Break across the zeros.' }, 'learn', function () {
-      PV.ask(sc, { kind: 'diff', n: 355, places: 3, say: 'Fix it. What is 600 − 245?', show: expr(600, 245), why: '10 − 5 = 5. 9 − 4 = 5. 5 − 2 = 3. <b>355</b>. Check: 355 + 245 = 600.', pay: '355! Add back: 600.' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pick', say: 'Naftali got 441. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.naftali + '" alt="Naftali"><b class="num">604 − 245 = 441</b></div>',
+      opts: ['He flipped: 5 − 4, not 4 − 5.', 'He broke too many boxes.', 'He took away the hundreds wrong.'], right: 0, n: 'flipped',
+      why: '4 take 5? No trays! Break a box, then a tray: 14 − 5 = 9, 9 − 4 = 5, 5 − 2 = 3.', pay: 'Never flip! Break across the zeros.' }, 'learn', function () {
+      PV.ask(sc, { kind: 'diff', n: 359, places: 3, say: 'Fix it. What is 604 − 245?', show: expr(604, 245), why: '14 − 5 = 9. 9 − 4 = 5. 5 − 2 = 3. <b>359</b>. Check: 359 + 245 = 604.', pay: '359! Add back: 604.' }, 'learn', PV.go);
     });
   } });
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
     var a = R(31, 89), b = R(11, a - 10); while (a % 10 >= b % 10) { a = R(31, 89); b = R(11, a - 10); }
-    var c = R(2, 6) * 100 + R(1, 8) * 10 + R(1, 9), e = R(1, 3) * 100 + R(1, 9) * 10 + R(1, 9);
+    var c = R(2, 6) * 100 + R(1, 8) * 10 + R(1, 9), e = R(1, 2) * 100 + R(1, 9) * 10 + R(1, 9);
     var items = [
       { kind: 'sum', n: c + e, places: 3, say: 'Add them.', show: '<div class="num" style="text-align:center">' + c + ' + ' + e + '</div>' },
       { kind: 'story', lines: ['Moshe has ' + a + ' plates.', 'Dovid has ' + b + '.', 'How many <b>more</b> does Moshe have?'], op: '-', a: a, b: b, n: a - b, whyOp: '"How many more" compares: <b>take away</b>.', why: a + ' − ' + b + ' = <b>' + (a - b) + '</b>.' },

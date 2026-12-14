@@ -72,8 +72,8 @@
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) {
     PV.ask(sc, { kind: 'who', say: '<em>456 + 278</em>. Who\'s right?', show: expr(456, 278),
-      opts: [{ name: 'Dovid', say: '6134', pic: PIC.dovid }, { name: 'Avi', say: '734', pic: PIC.avi }], right: 1,
-      why: 'Dovid wrote 6, 13, 14 side by side. Trade 14 ones, then 13 trays: <b>734</b>.', pay: 'Avi traded twice: 734.' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: '61214', pic: PIC.dovid }, { name: 'Avi', say: '734', pic: PIC.avi }], right: 1,
+      why: 'Dovid wrote 6, 12, 14 side by side. Trade 14 ones, then 13 trays: <b>734</b>.', pay: 'Avi traded twice: 734.' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { var it = I.chart([158, 236], true); it.say = 'Ones first. Then trays. Then boxes.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.chart([489, 237]), 'learn', PV.go); } });
@@ -96,7 +96,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Naftali got 513. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.naftali + '" alt="Naftali"><b class="num">367 + 256 = 513</b></div>',
-      opts: ['He forgot the traded 1s.', 'He took away.', 'He added the ones wrong.'], right: 0, n: 'forgot the trades',
+      opts: ['He forgot the traded 1s.', 'He traded too many.', 'He added the ones wrong.'], right: 0, n: 'forgot the trades',
       why: '7 + 6 = 13: one tray to trade. 1 + 6 + 5 = 12: one box to trade. He left them out.', pay: 'Never lose a trade!' }, 'learn', function () {
       PV.ask(sc, { kind: 'sum', n: 623, places: 3, say: 'Fix it. What is 367 + 256?', show: expr(367, 256), why: why(367, 256), pay: '623!' }, 'learn', PV.go);
     });
@@ -106,7 +106,7 @@
     var c = R(2, 8) * 100 + R(1, 8) * 10 + R(1, 9), p = pair(2);
     var items = [
       { kind: 'diff', n: a - b, places: 2, say: 'Take away.', show: '<div class="num" style="text-align:center">' + a + ' − ' + b + '</div>', why: 'Break a tray if the ones are too few. <b>' + (a - b) + '</b>.' },
-      { kind: 'story', lines: ['Eli has ' + a + ' cups.', 'He gives ' + b + ' away.', 'How many are <b>left</b>?'], op: '-', a: a, b: b, n: a - b, whyOp: 'Some went away: <b>take away</b>.', why: a + ' − ' + b + ' = <b>' + (a - b) + '</b>.' },
+      { kind: 'story', lines: ['Eli has ' + (a + 7) + ' cups.', 'He gives ' + (b - 3) + ' away.', 'How many are <b>left</b>?'], op: '-', a: a + 7, b: b - 3, n: a - b + 10, whyOp: 'Some went away: <b>take away</b>.', why: a + ' − ' + b + ' = <b>' + (a - b) + '</b>.' },
       { kind: 'sign', a: c, b: c + 100, n: '<', say: 'Tap the right sign.' },
       I.chart(p)
     ];

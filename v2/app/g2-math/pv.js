@@ -139,6 +139,19 @@
       marks.map(function (v) { return '<line x1="' + x(v) + '" y1="60" x2="' + x(v) + '" y2="80" stroke="#3a2400" stroke-width="4"/><text x="' + x(v) + '" y="104" font-size="' + (v === lo || v === to ? 24 : 18) + '" font-weight="800" text-anchor="middle" fill="' + (v === to ? '#2e7a3c' : '#3a2400') + '">' + v + '</text>'; }).join('') +
       '<circle cx="' + x(at) + '" cy="70" r="11" fill="#e0452b"/></svg>';
   };
+  /* coins: drawn as clean value tokens (the math model, like the base-ten pieces); q 25, d 10, n 5, p 1 */
+  PV.CV = { q: 25, d: 10, n: 5, p: 1 }; PV.CN = { q: 'quarter', d: 'dime', n: 'nickel', p: 'penny' };
+  PV.coin = function (c, attr) { return '<button class="coin c-' + c + '" ' + (attr || '') + ' aria-label="' + PV.CN[c] + ', ' + PV.CV[c] + ' cents"><span>' + PV.CV[c] + '¢</span></button>'; };
+  PV.csum = function (cs) { return cs.reduce(function (t, c) { return t + PV.CV[c]; }, 0); };
+  PV.fewest = function (n) { var out = []; ['q', 'd', 'n', 'p'].forEach(function (c) { while (n >= PV.CV[c]) { out.push(c); n -= PV.CV[c]; } }); return out; };
+  /* the why for any add or take away within 1,000, column by column, with the boy's own digits */
+  PV.whyAdd = function (a, b) { var A = PV.hto(a), B = PV.hto(b), c = 0, out = [], nm = ['Hundreds', 'Tens', 'Ones'], i, t;
+    for (i = 2; i >= 0; i--) { t = A[i] + B[i] + c; if (A[i] || B[i] || c) out.push(nm[i] + ': ' + (c ? '1 + ' : '') + A[i] + ' + ' + B[i] + ' = ' + t + (t > 9 ? ', trade' : '')); c = t > 9 ? 1 : 0; }
+    return out.join('. ') + '. <b>' + (a + b) + '</b>.'; };
+  PV.whySub = function (a, b) { var A = PV.hto(a), B = PV.hto(b), out = [], nm = ['Hundreds', 'Tens', 'Ones'], i, j;
+    for (i = 2; i >= 0; i--) { if (A[i] < B[i]) { for (j = i - 1; j >= 0 && A[j] === 0; j--) ; if (j < 0) break; A[j]--; for (var k = j + 1; k < i; k++) A[k] = 9; A[i] += 10; out.push(nm[i] + ': not enough, break' + (i - j > 1 ? ' across the 0' : '')); }
+      if (A[i] || B[i] || i === 2) out.push(nm[i] + ': ' + A[i] + ' − ' + B[i] + ' = ' + (A[i] - B[i])); }
+    return out.join('. ') + '. <b>' + (a - b) + '</b>.'; };
   PV.ask = function (sc, it, mode, done, extra) {
     var quiet = mode === 'check'; STAGE.item(); STAGE.quiet(quiet); window.__ai = it;
     var head = (extra && extra.head) || '';
@@ -156,6 +169,27 @@
         finish(val === it.n, val, el, it.why || PV.whyMat(it.n, v));
       });
       return;
+    }
+    if (it.kind === 'count') {   /* count coins: tap each coin to count on (not in the check), then write the total */
+      var run = 0, seq = [];
+      PV.show(sc, head + STAGE.say(it.say || 'How much money? Count on.') + '<div class="coins">' + it.coins.map(function (c, i) { return PV.coin(c, 'data-cc="' + i + '"'); }).join('') + '</div>' +
+        '<div class="runline" id="rl">' + (quiet ? '' : 'Tap the biggest coin first.') + '</div><div id="w"></div>');
+      if (!quiet) $$('[data-cc]').forEach(function (b) { b.onclick = function () { if (b.classList.contains('used')) return; b.classList.add('used'); run += PV.CV[it.coins[+b.dataset.cc]]; seq.push(run); $('#rl').innerHTML = seq.join(' → ') + '¢'; STAGE.tone([[520 + seq.length * 40, .05, .08, 'triangle']]); }; });
+      PV.pad($('#w'), function (val, el) { finish(val === it.n, val, el, it.why); });
+      return;
+    }
+    if (it.kind === 'pay') {   /* make an amount: tap coins from the bank into the tray; tap a coin in the tray to take it back */
+      var tray = [];
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="bank">' + ['q', 'd', 'n', 'p'].map(function (c) { return PV.coin(c, 'data-coin="' + c + '"'); }).join('') + '</div>' +
+        '<div class="tray" id="tr"></div><div class="runline" id="rl"></div><div style="text-align:right"><button class="trade" id="mkc" style="font-size:22px;padding:12px 26px">Check</button></div>');
+      var drawT = function () { $('#tr').innerHTML = tray.length ? tray.map(function (c, i) { return PV.coin(c, 'data-tc="' + i + '"'); }).join('') : '<em>Tap coins to put them here.</em>';
+        $('#rl').innerHTML = quiet || it.noTotal ? '' : 'In the tray: <b>' + PV.csum(tray) + '¢</b>';
+        $$('[data-tc]').forEach(function (b) { b.onclick = function () { tray = tray.filter(function (x, j) { return j !== +b.dataset.tc; }); drawT(); }; }); };
+      $$('[data-coin]').forEach(function (b) { b.onclick = function () { if (tray.length >= 12) return; tray.push(b.dataset.coin); STAGE.tone([[700, .04, .06, 'triangle']]); drawT(); }; });
+      $('#mkc').onclick = function () { var t = PV.csum(tray), ok = t === it.n && (!it.fewest || tray.length === PV.fewest(it.n).length);
+        if (!ok && t === it.n && it.fewest && !quiet) { PV.info('Right amount! Can you use fewer coins?'); return; }
+        finish(ok, tray.join(''), $('#mkc'), it.why || ('You made ' + t + '¢. We need ' + it.n + '¢.')); };
+      drawT(); return;
     }
     if (it.kind === 'three') {   /* add three numbers: tap the two that make a ten first, then the total */
       var pk = [];

@@ -2,6 +2,11 @@
 
 Plan: `docs/v2-g2-math/PLAN.md`. Art order: `docs/art-orders/G2-MATH-KIT.md`. Claim: row in `docs/v2-gallery/WORKING.json` (this branch adds the row; account 03's branch `claude/charming-shannon-e36b4o` holds the board file, so merge the row there).
 
+## 2026-12-14 (morning): Unit 3 reviewed and fixed; Unit 4 Lesson 1 (coins) built
+- Fresh review of add4, sub2, word2 (`docs/v2-gallery/reviews/g2-unit3.json`): overall 3 / 2 / 4. Fixed: sub2 mixed review could make a sum over 999 (range cut); the "add back" item no longer shows its answer (now "? − b = d"); add4 Who's right why matches 61214; mixed items no longer repeat numbers; two-zero cases replaced by one-zero cases (taught); every generated story's why now uses the boy's own digits (`PV.whyAdd`, `PV.whySub`); level labels and decoy options fixed.
+- Unit 4 (measurement): `money1` count coins (pushka scene from the library; coins drawn as clean value tokens; new kinds `count` and `pay`). Passes at both sizes.
+- Next (exact): Unit 4 Lesson 2 money: dollars and cents, make change (count up from the price); then Lesson 3 time to 5 minutes (library has g3 clock art; order a clock cut-out if needed); then Lesson 4 length.
+
 ## 2026-12-14 (before dawn): Unit 2 reviewed and fixed; Unit 3 Lessons 1-2 built
 - Fresh review of sub1, add2, word1, add3 (`docs/v2-gallery/reviews/g2-unit2.json`): no wrong answers; overall 4 / 4 / 3 / 4. Fixed: word1 drops the untaught "how many did he get" stories; word1 Done shows the sorted cards; add3 check has no method prompts; sub1 missing-number why uses take away (count up comes next lesson); mixed review has today's skill; no 3-number sums before add3; hop screen gives no hints in the check; sub1 "What went wrong?" options are clean.
 - Not fixed yet (judgement, for the next pass): big moments in add2/add3 repeat the practice tool (3 orders/tables); same oven picture on hook and Done (waits on the kit art).
