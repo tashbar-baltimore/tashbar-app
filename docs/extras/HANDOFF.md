@@ -41,7 +41,7 @@ Then: a last line edit of all 7 lessons, the board, and this HANDOFF.
 
 ## Next step (exact)
 1. On the board, set Woodshop lessons 1, 2 and 3 to "In review" and note that all Woodshop pictures are in.
-2. All 7 Woodshop lessons are built and in the Review Room (version 1797213541-ce84). Lesson 7 = `buildStand()`, `standSVG()` (side view, tappable parts), `buildSim()` over `BSTEPS` (8 build steps; the stand grows with each right choice). NEXT: the last line edit of all 7 (work prompt below), replay all 7 at both sizes (scratchpad play1-7.js), publish, push; then mark 1-7 "In review" on the Extras board; then Canteen Crew lesson 2.
+2. All 7 Woodshop lessons are built and in the Review Room (version 1797213541-ce84). Lesson 7 = `buildStand()`, `standSVG()` (side view, tappable parts), `buildSim()` over `BSTEPS` (8 build steps; the stand grows with each right choice). Last line edit of all 7 done (check intros shortened to "Your score comes at the end", long feedback trimmed, Shmuel/Tuvia/Meir lines cut). NEXT: then mark 1-7 "In review" on the Extras board; then Canteen Crew lesson 2.
 3. Then Canteen Crew lesson 2, the practice kiosk (`CREW.md`).
 How to check a lesson: copy `review-room/index.html` and the pictures it names (from `art/pics/`) into a scratch folder, open `index.html#<lesson-id>` with Playwright at 1366x768 and 390 px, play it to the end, look at the pictures. Republish with publish_files (slug above), listing index.html and any new picture.
 Pixabay: `curl -s "https://pixabay.com/api/?key=$PIXABAY_API_KEY&q=<words>&image_type=photo&safesearch=true&per_page=20"` (never print the key); `pageURL` is the catalog source, licence Pixabay Content License.

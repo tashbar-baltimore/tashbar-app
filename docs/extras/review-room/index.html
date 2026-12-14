@@ -418,9 +418,9 @@ S.push(()=>{let step=0;const LEN=8.75,PILE=[8.5,9,8.75];
 S.push(()=>{shell(`<p class="kick">Your turn · 3 of 3</p><h2>What went wrong?</h2><p class="say">Avi says this board is 5 and ½ inches. Hmm. <mark>Something's off.</mark> Look at the close-up.</p>
  <div class="panel">${tape({len:4.5,hooked:true,pulled:6.4,end:true,caseOn:false,from:-.6,to:7})}${zoomBox(4.5)}</div>
  <p class="cmd">Tap the reason.</p><div class="who" style="grid-template-columns:1fr"><button data-r="1">He read the number after the end, not the number it passed.</button><button data-r="0">He counted the quarter lines wrong.</button><button data-r="0">He forgot to hook the tape.</button></div><p class="fb" id="fb"></p>`);
- let m=0;document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const fb=$('#fb');if(b.dataset.r=='1'||m>=1){if(b.dataset.r=='1')b.classList.add('tile','yes');fb.className='fb ok';fb.textContent='Yes. The board passed the 4, not the 5. Then it stops at the ½ line. It is 4 and ½ inches.';log.you.push(m==0&&b.dataset.r=='1');document.querySelectorAll('[data-r]').forEach(x=>x.disabled=true);$('main').insertAdjacentHTML('beforeend','<div class="nav"><button class="go" id="next">Next</button></div>');$('#next').onclick=go;}else{m++;fb.className='fb no';fb.textContent='Not yet. Look at the red line. Which number is just before it?';}});});
+ let m=0;document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const fb=$('#fb');if(b.dataset.r=='1'||m>=1){if(b.dataset.r=='1')b.classList.add('tile','yes');fb.className='fb ok';fb.textContent='Yes! It passed the 4, then stops at the ½ line. 4 and ½ inches.';log.you.push(m==0&&b.dataset.r=='1');document.querySelectorAll('[data-r]').forEach(x=>x.disabled=true);$('main').insertAdjacentHTML('beforeend','<div class="nav"><button class="go" id="next">Next</button></div>');$('#next').onclick=go;}else{m++;fb.className='fb no';fb.textContent='Not yet. Look at the red line. Which number is just before it?';}});});
 
-S.push(()=>shell(`<p class="kick">Check</p><h2>Now on your own</h2><p class="say">Three jobs for Yosef. <mark>No hints</mark> this time. I'll show you how you did at the end. You've got this!</p>`,'Start the check'));
+S.push(()=>shell(`<p class="kick">Check</p><h2>Now on your own</h2><p class="say">Three jobs for Yosef. <mark>No hints</mark>. Your score comes at the end. You've got this!</p>`,'Start the check'));
 S.push(()=>{shell(`<p class="kick">Check · 1 of 3 · no hints</p><h2>Measure the middle shelf</h2>${mission(3)}<div id="ex"></div>`);exercise($('#ex'),5.75,'check',(ok,ans)=>{log.check.push({len:5.75,ok,ans});if(ok)have.add(3);go();});});
 S.push(()=>{shell(`<p class="kick">Check · 2 of 3 · no hints</p><h2>Read Yosef's tape</h2>${mission(4)}<p class="say">Yosef pulled the tape on the base. He needs your sharp eyes. <mark>Read it</mark> for him.</p><div id="ex"></div>`);exercise($('#ex'),7.25,'check',(ok,ans)=>{log.check.push({len:7.25,ok,ans});if(ok)have.add(4);go();},{pre:true});});
 S.push(()=>{const L=[1.75,1.5,1.25];shell(`<p class="kick">Check · 3 of 3 · no hints</p><h2>Find the front lip</h2>${mission(5)}<p class="say">Last piece! The front lip is <mark>1 and ½ inches</mark>. Three little pieces sit on the bench.</p><p class="cmd">Tap the 1 and ½ inch piece.</p>
@@ -540,7 +540,7 @@ S.push(()=>{const order=['me','board','bench','floor','teacher'];const st={j:{},
   this.textContent=n<5?'Check: '+['Me','Board','Bench','Floor','Teacher'][n]:'Press START';}
   else{$('#win').innerHTML=`<p class="fb ok"><b>Clean, safe hole!</b> That's the routine. Every time, every tool.</p><figure class="win">${pic('px-drill-into-wood')}</figure>`;this.textContent='Next';this.onclick=go;}};});
 
-S.push(()=>{shell(`<p class="kick">Who's right?</p><h2>Just one quick cut</h2><p class="say">Shmuel just learned the drill. Now he wants the saw, "just for <mark>one quick cut</mark>." Baruch says, "First ask Rabbi Gold to teach you the saw."</p>
+S.push(()=>{shell(`<p class="kick">Who's right?</p><h2>Just one quick cut</h2><p class="say">Shmuel learned the drill. Now he wants the saw: "Just <mark>one quick cut</mark>!" Baruch says, "Ask Rabbi Gold first."</p>
  <div class="who"><button data-pk="0">Shmuel is right: one cut is fine.</button><button data-pk="1">Baruch is right: learn the saw first.</button></div><p class="fb" id="fb"></p>`);
  pickRow(0,1,'Baruch is right! Every tool needs its own lesson. The drill is not the saw.',{0:'Not yet. Can you drive a car because you can ride a bike? Same with the saw.'},()=>addNext());});
 
@@ -562,9 +562,9 @@ S.push(()=>{shell(`<p class="kick">Your turn · the big one</p><h2>Press START</
 S.push(()=>{shell(`<p class="kick">Your turn</p><h2>What went wrong?</h2><p class="say">Moshe spots a <mark>cut in the drill's cord</mark>. He wraps it in tape and keeps going.</p>
  <figure class="photo">${pic('px-taped-cord')}</figure>
  <p class="cmd">What should Moshe do?</p><div class="who" style="grid-template-columns:1fr"><button data-pk="0">Wrap more tape around it so it holds.</button><button data-pk="1">Stop, unplug it and tell the teacher.</button><button data-pk="2">Finish the hole fast, then tell the teacher.</button></div><p class="fb" id="fb"></p>`);
- pickRow(0,1,'Yes! A cut cord can shock you. Stop, unplug it, and tell Rabbi Gold. A broken tool is never used.',{0:'Not yet. Tape can\'t fix a cut cord. It can still shock him!',2:'Not yet. One more hole could be one shock too many!'},ok=>{log.you.push(ok);addNext();});});
+ pickRow(0,1,'Yes! A cut cord can shock you. Stop, unplug, tell. Never use a broken tool.',{0:'Not yet. Tape can\'t fix a cut cord. It can still shock him!',2:'Not yet. One more hole could be one shock too many!'},ok=>{log.you.push(ok);addNext();});});
 
-S.push(()=>shell(`<p class="kick">Check</p><h2>Now on your own</h2><p class="say">Four jobs. <mark>No hints</mark> this time. I'll show you how you did at the end. You've got this!</p>`,'Start the check'));
+S.push(()=>shell(`<p class="kick">Check</p><h2>Now on your own</h2><p class="say">Four jobs. <mark>No hints</mark>. Your score comes at the end. You've got this!</p>`,'Start the check'));
 const CHECKS=[
  {h:'The right gear',gear:'power',why:'The power sander needs all three: glasses for chips, ear muffs for the noise, a mask for the dust.'},
  {h:'Carry the chisel',img:'px-chisel',s:'You need to carry this <mark>chisel</mark> to your bench.',q:'How do you carry it?',t:['Blade down, at your side.','In your back pocket.','Blade up, near your face.'],r:0,why:'Blade down, at your side, just like the knife! In a pocket, it stabs you. Blade up, it can reach your face.'},
@@ -673,7 +673,7 @@ S.push(()=>{const st=[{v:5},{v:5,sq:5},{v:5,sq:5,line:1,lineAt:5},{v:5,line:1,li
  <div class="panel" id="wm">${markSVG(st[0])}</div><ol class="steps">${steps.map((s,i)=>`<li class="${i?'dim':''}">${s}</li>`).join('')}</ol><div class="nav"><button class="go" id="more">Show the next step</button></div>`);
  $('#more').onclick=function(){n++;$('#wm').innerHTML=markSVG(st[n]);document.querySelectorAll('.steps li')[n].classList.remove('dim');if(n==3){this.textContent='Next';this.onclick=go;}};});
 
-S.push(()=>{shell(`<p class="kick">Who's right?</p><h2>Close enough?</h2><p class="say">Tuvia held his square <mark>near</mark> the edge, not on it. "Close enough," he says. Meir says, "Your line leans. The shelf will wobble."</p>
+S.push(()=>{shell(`<p class="kick">Who's right?</p><h2>Close enough?</h2><p class="say">Tuvia held his square <mark>near</mark> the edge. "Close enough!" he says. Meir says, "Your line leans. The shelf will wobble."</p>
  <div class="two"><figure><figcaption><b>Tuvia's square</b></figcaption>${markSVG({v:4,sq:4,rot:7,line:1,lineAt:4,aria:'Tuvia: the lip is tilted off the edge and his line leans'})}</figure><figure><figcaption><b>Meir's square</b></figcaption>${markSVG({v:4,sq:4,line:1,lineAt:4,aria:'Meir: the lip is tight on the edge and his line is straight across'})}</figure></div>
  <div class="who"><button data-pk="0">Tuvia is right: close enough.</button><button data-pk="1">Meir is right: the line leans.</button></div><p class="fb" id="fb"></p>`);
  pickRow(0,1,'Meir is right. When the lip comes off the edge, the blade tilts and the line leans. A leaning cut makes a wobbly shelf. Lip tight, every time.',{0:'Not yet. Look at Tuvia\'s line. Does it go straight across?'},()=>addNext());});
@@ -687,14 +687,14 @@ S.push(()=>{const L=[[7,'Levi'],[0,'Gavriel'],[-6,'Uri']],on=new Set();
  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const j=+b.dataset.c;$('#c'+j).innerHTML=card(j,true);on.add(j);
   const fb=$('#fb');fb.className='fb';fb.textContent=L[j][0]?'Look at the blue edge. The line moves away from it. That line leans.':'The line runs right along the blue edge, top to bottom.';
   if(on.size==3&&!$('#q').innerHTML){$('#q').innerHTML='<p class="cmd">Which line can Yosef cut?</p><div class="row">'+L.map((l,k)=>`<button class="tile" data-pk="${k}">${l[1]}</button>`).join('')+'</div>';
-   pickRow(0,1,'Yes! Gavriel\'s line runs right along the blade. Levi\'s and Uri\'s lean. They would make a wobbly shelf.',{0:'Not yet. Look at Levi\'s board. Does the line stay on the blue edge?',2:'Not yet. Look at Uri\'s board. Does the line stay on the blue edge?'},ok=>{log.you.push(ok);have.add(2);addNext();});}});});
+   pickRow(0,1,'Yes! Gavriel\'s line hugs the blade. The other two lean. Wobbly shelf!',{0:'Not yet. Look at Levi\'s board. Does the line stay on the blue edge?',2:'Not yet. Look at Uri\'s board. Does the line stay on the blue edge?'},ok=>{log.you.push(ok);have.add(2);addNext();});}});});
 
-S.push(()=>{shell(`<p class="kick">Your turn · 3 of 3</p><h2>What went wrong?</h2><p class="say">Meir's V is right. His X is on the waste. But Yosef scratches his head: <mark>where do I cut?</mark></p>
+S.push(()=>{shell(`<p class="kick">Your turn · 3 of 3</p><h2>What went wrong?</h2><p class="say">Meir's V is right. His X is on the waste. But Yosef asks: <mark>where do I cut?</mark></p>
  <div class="panel">${markSVG({v:4.5,line:1,lineAt:4.5,xSide:'waste',fat:true,aria:'A board with a very wide, fuzzy line at 4 and a half inches'})}</div>
  <p class="cmd">Tap the reason.</p><div class="who" style="grid-template-columns:1fr"><button data-pk="0">His pencil was dull. The line is too fat to cut on.</button><button data-pk="1">His X is on the wrong side.</button><button data-pk="2">He forgot to mark a V.</button></div><p class="fb" id="fb"></p>`);
- pickRow(0,0,'Yes! A fat line is almost ¼ inch wide. Left, middle or right? Nobody knows! Sharpen that pencil, and keep it tight on the blade.',{1:'Look again: the X is on the waste, the right side. What else is wrong?',2:'Look at the bottom edge: the V is there. What about the line itself?'},ok=>{log.you.push(ok);addNext();});});
+ pickRow(0,0,'Yes! A fat line is almost ¼ inch wide. Cut where? Nobody knows! Keep that pencil sharp.',{1:'Look again: the X is on the waste, the right side. What else is wrong?',2:'Look at the bottom edge: the V is there. What about the line itself?'},ok=>{log.you.push(ok);addNext();});});
 
-S.push(()=>shell(`<p class="kick">Check</p><h2>Now on your own</h2><p class="say">Mark three boards for Yosef. <mark>No hints</mark> this time. I'll show you how you did at the end.</p>`,'Start the check'));
+S.push(()=>shell(`<p class="kick">Check</p><h2>Now on your own</h2><p class="say">Mark three boards for Yosef. <mark>No hints</mark>. Your score comes at the end. Go!</p>`,'Start the check'));
 [5.75,7.25,1.5].forEach((len,i)=>S.push(()=>{shell(`<p class="kick">Check · board ${i+1} of 3 · no hints</p><h2>Mark ${PIECES[i+3].n}</h2>${mmission(i+3)}<div id="ex"></div>`);markEx($('#ex'),len,'check',(ok,at)=>{log.check.push({len,ok,at});if(ok)have.add(i+3);go();});}));
 
 S.push(()=>{const right=log.check.filter(c=>c.ok).length;
@@ -845,7 +845,7 @@ S.push(()=>{shell(`<p class="kick">Your turn</p><h2>What went wrong?</h2><p clas
  <p class="cmd">Why is it still scratchy?</p><div class="who" style="grid-template-columns:1fr"><button data-pk="0">He needed to press much harder.</button><button data-pk="1">He skipped 120. Fine paper can't take out deep 80 scratches.</button><button data-pk="2">He should have sanded in circles.</button></div><p class="fb" id="fb"></p>`);paintBoards();
  pickRow(0,1,'Yes! 180 is too fine to reach the deep 80 scratches. Go one step at a time: 80, 120, 180.',{0:'Not yet. Pressing hard makes new dips and scratches. What did he skip?',2:'Not yet. Circles make swirly scratches. Look at the numbers he used.'},ok=>{log.you.push(ok);addNext();});});
 
-S.push(()=>shell(`<p class="kick">Check</p><h2>Now on your own</h2><p class="say">Three jobs for Yosef. <mark>No hints</mark> this time. I'll show you how you did at the end. You've got this!</p>`,'Start the check'));
+S.push(()=>shell(`<p class="kick">Check</p><h2>Now on your own</h2><p class="say">Three jobs for Yosef. <mark>No hints</mark>. Your score comes at the end. You've got this!</p>`,'Start the check'));
 S.push(()=>{shell(`<p class="kick">Check · 1 of 3 · no hints</p><h2>Sand the middle shelf</h2><p class="say">Sand it smooth, start to finish.</p><div id="sim"></div>`);
  sandSim($('#sim'),'check',ok=>{log.check.push({ok,h:'Sand the middle shelf',why:ok?'80, 120, 180, all along the grain.':'Go 80, 120, 180, one step at a time, and always along the grain.'});addNext();});});
 S.push(()=>{shell(`<p class="kick">Check · 2 of 3 · no hints</p><h2>What comes next?</h2><p class="say">You just finished with <mark>80 grit</mark>.</p><p class="cmd">Which paper is next?</p>
@@ -955,7 +955,7 @@ S.push(()=>{shell(`<p class="kick">Your turn</p><h2>What went wrong?</h2><p clas
  <div class="who" style="grid-template-columns:1fr"><button data-pk="0">Hammer the bent nail flat into the wood.</button><button data-pk="1">Pull it out with the claw. Start again with taps.</button><button data-pk="2">Hit it from the side to straighten it.</button></div><p class="fb" id="fb"></p>`);
  pickRow(0,1,'Yes! The claw pulls it out. Fresh nail, and start with taps.',{0:'Not yet. A flat bent nail is weak, and it scratches.',2:'Not yet. Side hits can fly off at someone.'},ok=>{log.you.push(ok);addNext();});});
 
-S.push(()=>shell(`<p class="kick">Check</p><h2>Now on your own</h2><p class="say">Three jobs. <mark>No hints</mark> this time. I'll show you how you did at the end. You've got this!</p>`,'Start the check'));
+S.push(()=>shell(`<p class="kick">Check</p><h2>Now on your own</h2><p class="say">Three jobs. <mark>No hints</mark>. Your score comes at the end. You've got this!</p>`,'Start the check'));
 S.push(()=>{shell(`<p class="kick">Check · 1 of 3 · no hints</p><h2>Nail the base</h2><p class="say">One nail, start to finish.</p><div id="sim"></div>`);
  hammerSim($('#sim'),'check',ok=>{log.check.push({ok,h:'Nail the base',why:ok?'Clothespin, tap, let go, swing, tap. Perfect.':'Clothespin and taps to start, swings in the middle, taps to finish.'});addNext();});});
 S.push(()=>{shell(`<p class="kick">Check · 2 of 3 · no hints</p><h2>Eyes where?</h2><p class="cmd">When you swing, where do you look?</p>
@@ -1066,7 +1066,7 @@ S.push(()=>{shell(`<p class="kick">Your turn</p><h2>What went wrong?</h2><p clas
  <div class="who" style="grid-template-columns:1fr"><button data-pk="0">Push down harder.</button><button data-pk="1">Drill a pilot hole first.</button><button data-pk="2">Use a hammer on the screw.</button></div><p class="fb" id="fb"></p>`);
  pickRow(0,1,'Yes! A pilot hole makes room for the core. No room means the wood cracks.',{0:'Not yet. Harder pushing makes a worse crack.',2:'Not yet. A hammer cracks it more. Screws turn, nails get hit.'},ok=>{log.you.push(ok);addNext();});});
 
-S.push(()=>shell(`<p class="kick">Check</p><h2>Now on your own</h2><p class="say">Three jobs. <mark>No hints</mark> this time. I'll show you how you did at the end. You've got this!</p>`,'Start the check'));
+S.push(()=>shell(`<p class="kick">Check</p><h2>Now on your own</h2><p class="say">Three jobs. <mark>No hints</mark>. Your score comes at the end. You've got this!</p>`,'Start the check'));
 S.push(()=>{shell(`<p class="kick">Check · 1 of 3 · no hints</p><h2>Screw on the base</h2><p class="say">Pick, drill and drive.</p><div id="sim"></div>`);
  screwSim($('#sim'),'check',ok=>{log.check.push({ok,h:'Screw on the base',why:ok?'Right bit, right screwdriver, righty-tighty.':'Pick the bit that hides just the core. Match the screwdriver. Turn right.'});addNext();},{core:38,outer:60,head:'ph'});});
 S.push(()=>{shell(`<p class="kick">Check · 2 of 3 · no hints</p><h2>Which screwdriver?</h2><div class="row">${headSVG('flat',110)}</div><p class="cmd">This head needs a...</p>
@@ -1176,9 +1176,9 @@ S.push(()=>{shell(`<p class="kick">Your turn · the big one</p><h2>Finish the st
 S.push(()=>{shell(`<p class="kick">Your turn</p><h2>What went wrong?</h2><p class="say">Yaakov's stand is done. But every time, his sefer <mark>falls on its face</mark>.</p>
  <figure class="photo">${standSVG({parts:new Set(['base','back','lip','book']),lean:0,fall:true,aria:'A stand with a straight-up back and no braces; the sefer has fallen forward'})}</figure><p class="cmd">What should he fix?</p>
  <div class="who" style="grid-template-columns:1fr"><button data-pk="0">Make the lip taller.</button><button data-pk="1">Lean the back a little and add braces.</button><button data-pk="2">Sand it more.</button></div><p class="fb" id="fb"></p>`);
- pickRow(0,1,'Yes! The back stands straight up, with no braces. A little lean, held by braces, keeps the sefer up.',{0:'Not yet. The lip stops sliding. But the sefer falls forward. Look at the back.',2:'Not yet. Smooth is nice. But look at the back. Is it leaning?'},ok=>{log.you.push(ok);addNext();});});
+ pickRow(0,1,'Yes! The back stands straight up, with no braces. Give it a little lean, and add braces.',{0:'Not yet. The lip stops sliding. But the sefer falls forward. Look at the back.',2:'Not yet. Smooth is nice. But look at the back. Is it leaning?'},ok=>{log.you.push(ok);addNext();});});
 
-S.push(()=>shell(`<p class="kick">Check</p><h2>Now on your own</h2><p class="say">Three questions. <mark>No hints</mark> this time. I'll show you how you did at the end. You've got this!</p>`,'Start the check'));
+S.push(()=>shell(`<p class="kick">Check</p><h2>Now on your own</h2><p class="say">Three questions. <mark>No hints</mark>. Your score comes at the end. You've got this!</p>`,'Start the check'));
 S.push(()=>{shell(`<p class="kick">Check · 1 of 3 · no hints</p><h2>First step</h2><p class="cmd">What comes first in any build?</p>
  <div class="who" style="grid-template-columns:1fr"><button data-pk="0">Sand the boards.</button><button data-pk="1">Cut the biggest board.</button><button data-pk="2">A plan and a cut list.</button></div><p class="fb" id="fb"></p>`);
  pickRow(0,2,'','',ok=>{log.check.push({ok,h:'First step',why:'A plan and a cut list come first. Then measure, mark, cut.'});setTimeout(go,350);},true);});
