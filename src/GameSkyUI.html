@@ -116,7 +116,7 @@
     /* distant islands in the haze (far and middle depths) */
     V.far = new T.Group(); sc.add(V.far);
     for (i = 0; i < 8; i++) { var isl = island(S, 9 + r() * 12, 7, true); isl.position.set(-50 + i * 30 + r() * 14, -27 + r() * 5, -80 - r() * 110); isl.scale.setScalar(0.7 + r() * 0.7); V.far.add(isl); if (r() < 0.45) decorate(S, isl, r, isl.userData.len, true); }
-    for (i = 0; i < 9; i++) { var isl2 = island(S, 6 + r() * 5, 5, true); isl2.position.set(-30 + i * 22 + r() * 8, -21 - r() * 5, -34 - r() * 16);   /* below the band between the cliffs: nothing a boy could aim at */ isl2.scale.setScalar(0.75 + r() * 0.5); V.far.add(isl2); decorate(S, isl2, r, isl2.userData.len, true); }
+    for (i = 0; i < 9; i++) { var isl2 = island(S, 6 + r() * 5, 5, true); isl2.position.set(-30 + i * 22 + r() * 8, -28 - r() * 5, -34 - r() * 16);   /* below the band between the cliffs: nothing a boy could aim at */ isl2.scale.setScalar(0.75 + r() * 0.5); V.far.add(isl2); decorate(S, isl2, r, isl2.userData.len, true); }
     /* the near island he stands on, the crane, the boy and Reb Ezra */
     V.chain = new T.Group(); sc.add(V.chain);
     /* THE GOAL (D5: he always sees where he is going): the market island with a lit beacon waits on the horizon from the first fact and comes closer with every beam */
@@ -238,9 +238,9 @@
   function colAt(it, j) { var ps = parts(it, Number(it.a), true), k = 0; for (var i = 0; i < ps.length; i++) { k += ps[i][0]; if (j < k) return ps[i][1]; } return GOLD; }
   /* the miss marker: a red frame from lo to hi (beam units), with the missing planks inside it for a short beam */
   function missMark(it, v, lo, hi, fill) {
-    var T = V.T, u = V.gap.u || 0.5, w = Math.max(0.05, hi - lo), M = V.glow; while (M.children.length) M.remove(M.children[0]);
-    if (fill && V.gap.u) { var n = Math.round(w / u); for (var j = 0; j < n && j < 30; j++) { var m = plankMat(colAt(it, v + j)).clone(); m.transparent = true; m.opacity = 0.62; m.emissiveIntensity = 0.3; var pl = new T.Mesh(new T.BoxGeometry(u * 0.86, 0.3, 1.5), m); pl.position.set((j + 0.5) * u, 0, 0); pl.userData.miss = 1; M.add(pl); } }
-    [[w + 0.2, 0.14, 0.12, w / 2, 0.2, 0.84], [w + 0.2, 0.14, 0.12, w / 2, 0.2, -0.84], [0.12, 0.14, 1.8, -0.06, 0.2, 0], [0.12, 0.14, 1.8, w + 0.06, 0.2, 0], [w + 0.2, 0.1, 0.1, w / 2, -0.2, 0.84], [w + 0.2, 0.1, 0.1, w / 2, -0.2, -0.84]].forEach(function (b) { var f = new T.Mesh(new T.BoxGeometry(b[0], b[1], b[2]), V.frameMat); f.position.set(b[3], b[4], b[5]); f.renderOrder = 5; f.userData.miss = 1; M.add(f); });
+    var T = V.T, u = V.gap.u || 0.5, w = Math.max(0.05, hi - lo), M = V.glow; while (M.children.length) M.remove(M.children[0]); V.missMats = [];
+    if (fill && V.gap.u) { var n = Math.round(w / u); for (var j = 0; j < n && j < 30; j++) { var m = plankMat(colAt(it, v + j)).clone(); m.transparent = true; m.opacity = 0.7; m.emissiveIntensity = 0.5; V.missMats = (V.missMats || []).concat([m]); var pl = new T.Mesh(new T.BoxGeometry(u * 0.86, 0.3, 1.5), m); pl.position.set((j + 0.5) * u, 0, 0); pl.userData.miss = 1; M.add(pl); } }
+    var gs = new T.Sprite(new T.SpriteMaterial({ map: V.glowTex, color: '#ff6a3a', transparent: true, opacity: 0.85, depthWrite: false, fog: false })); gs.scale.set(w + 1.6, 2.2, 1); gs.position.set(w / 2, 0.1, 0.9); gs.userData.miss = 1; gs.renderOrder = 4; M.add(gs); V.missGlow = gs;   /* round 9: a soft glow, not a wire cage */
   }
   function beam(it, v, ok) {
     var S = V.S, T = V.T, u = V.gap.u || 0.5, g = new T.Group(), x = 0, ps = parts(it, v, ok), n = 0;
@@ -263,8 +263,8 @@
     /* the camera dollies along the chain from the side, so the beam's length reads at a glance; a view offset puts the gap in the free
        part of the screen (left of the pad and under the card on a Chromebook, between the card and the pad on a phone) */
     var cam = V.S.camera, W0 = V.S.canvas.clientWidth || 1366, H0 = V.S.canvas.clientHeight || 768, asp = W0 / H0, wide = asp >= 1.2, gw = V.gap ? V.gap.w : 6;
-    var miss = V.b && !V.b.ok, hit = V.b && V.b.ok && !V.b.big, lm = miss && V.b.rest > 0, fx = wide ? 0.34 : (miss || hit ? 0.66 : 0.56), fy = wide ? (lm ? 0.75 : 0.69) : V.fin ? 0.6 : freeBand(V.S.canvas).mid + (lm ? 0.04 : 0),   /* the phone finale sits lower: no empty half */   /* a long miss sits lower, so its tail stays under the card */ fw = wide ? 0.62 : 0.98;   /* a miss: the camera moves in so the gap fills the free area; a right landing: it leans in on the bridge */   /* the free area's centre and width, as parts of the screen */
-    var span = Math.max(gw, V.b && V.b.g ? V.b.g.userData.len : 0), back = miss || hit ? 0 : V.pull > 0 ? 26 : Math.min(9, V.prevSpan || 0), need = (Math.max(span, miss ? 4 : 6) + back + (miss ? (wide ? 3.5 : 1.5) : hit ? (wide ? 5 : 3) : wide ? 10 : 7)) / fw, fovH = 2 * Math.atan(Math.tan(cam.fov * Math.PI / 360) * asp), d = need / 2 / Math.tan(fovH / 2);
+    var miss = V.b && !V.b.ok, hit = V.b && V.b.ok && !V.b.big, lm = miss && V.b.rest > 0, fx = wide ? 0.34 : (hit ? 0.62 : 0.5), fy = wide ? (lm ? 0.75 : 0.69) : V.fin ? 0.6 : freeBand(V.S.canvas).mid + (lm ? 0.04 : 0),   /* the phone finale sits lower: no empty half */   /* a long miss sits lower, so its tail stays under the card */ fw = wide ? 0.62 : 0.98;   /* a miss: the camera moves in so the gap fills the free area; a right landing: it leans in on the bridge */   /* the free area's centre and width, as parts of the screen */
+    var span = Math.max(gw, V.b && V.b.g ? V.b.g.userData.len : 0), back = miss || hit ? 0 : V.pull > 0 ? 26 : Math.min(9, V.prevSpan || 0), need = (Math.max(span, miss ? 4 : 6) + back + (miss ? (wide ? 3.5 : 4.5) : hit ? (wide ? 5 : 3) : wide ? 10 : 7)) / fw, fovH = 2 * Math.atan(Math.tan(cam.fov * Math.PI / 360) * asp), d = need / 2 / Math.tan(fovH / 2);
     var tx = V.fin && V.last ? V.last.x0 - 2 : V.edge + (span - back) / 2 + (V.swoop > 0 ? Math.sin(V.swoop * Math.PI) * 1.5 : 0); V.pull = Math.max(0, (V.pull || 0) - dt);
     V.cx += (tx - V.cx) * Math.min(1, dt * (V.reduce ? 20 : 3.2)); V.cd += (d - V.cd) * Math.min(1, dt * 2.5);
     var kick = V.kick > 0 ? Math.sin(V.kick * 70) * V.kick * 0.5 : 0; V.kick = Math.max(0, V.kick - dt);
@@ -290,7 +290,7 @@
     if (V.walkers && V.walkers.length) V.walkers = V.walkers.filter(function (wk) { wk.t += dt; if (wk.t < 0) return true; var k = Math.min(1, wk.t / wk.dur); wk.s.visible = true; wk.s.position.x = wk.x0 + (wk.x1 - wk.x0) * k; wk.s.position.y = 0.04 + Math.abs(Math.sin(wk.t * 9)) * 0.06; if (wk.sh) wk.sh.position.x = wk.s.position.x; if (k >= 1 && !wk.stay) { V.chain.remove(wk.s); if (wk.sh) V.chain.remove(wk.sh); return false; } return k < 1; });
     if (!V.reduce && !V.fin && !(V.b && !V.b.ok)) { V.surT = (V.surT || 0) + dt; if (V.surT > (V.surNext || 13)) { V.surT = 0; V.surNext = 12 + Math.random() * 6; surprise(); } }
     if (V.ghost) { V.ghost.t += dt; var go = Math.min(0.38, V.ghost.t * 1.2); V.ghost.g.traverse(function (k) { if (k.isMesh) k.material.opacity = go; }); }
-    if (V.glow.visible && V.frameMat) { V.glowT += dt; V.frameMat.opacity = 0.85 + 0.15 * Math.sin(V.glowT * 7); }
+    if (V.glow.visible) { V.glowT += dt; var pz = 0.5 + 0.5 * Math.sin(V.glowT * 6); if (V.missGlow) V.missGlow.material.opacity = 0.55 + 0.35 * pz; (V.missMats || []).forEach(function (m) { m.emissiveIntensity = 0.35 + 0.55 * pz; }); }
     /* the boy runs across after a right answer */
     if (V.boy && V.run) { V.run.t += dt; var q = ease(V.run.t / (V.run.dur || 0.9)); V.boy.position.x = V.run.x0 + (V.run.x1 - V.run.x0) * q; V.boy.position.y = Math.abs(Math.sin(V.run.t * 14)) * 0.12 * (q < 1 ? 1 : 0); if (q >= 1) V.run = null; }
     else if (V.boy && V.hop > 0) { V.hop = Math.max(0, V.hop - dt); V.boy.position.y = Math.sin((1 - V.hop / 0.45) * Math.PI) * 0.35; }   /* a little hop of joy when the beam lands */
@@ -313,7 +313,7 @@
     if (V.fin) finTick(dt);
   }
   function impact(B) {
-    var api = V.api; V.kick = B.big ? 0.15 : B.ok && B.streak && B.streak % 5 === 0 ? 0.1 : B.ok ? 0.05 : 0;
+    var api = V.api; V.kick = B.big ? 0.15 : B.ok && B.streak && B.streak % 5 === 0 ? 0.1 : B.ok ? 0.035 + Math.min(0.07, B.g.userData.len * 0.006) : 0.03;   /* round 9: a long beam lands heavier */
     if (!V.reduce) { V.dust = V.dust || []; var ends = B.ok ? [V.edge, V.edge + B.g.userData.len] : [V.edge]; ends.forEach(function (ex) { for (var q = 0; q < 3; q++) { var sp = puff(V.T, 1, 0.75); var d = { s: sp, t: 0, z: 0.9 + Math.random() * 0.6, y: -0.1 }; sp.position.set(ex + (Math.random() - 0.5) * 0.8, d.y, 0.9 - q * 0.9); V.chain.add(sp); V.dust.push(d); } }); } if (B.big || (B.ok && B.streak && B.streak % 5 === 0)) V.freeze = V.reduce ? 0 : B.big ? 0.1 : 0.07;
     if (V.reduce) V.kick = 0;
     try { api.sound('sfx-thunk', { vol: 0.9, rate: 0.92 + Math.min(10, B.streak || 0) * 0.025 }); } catch (e) {}
@@ -337,7 +337,7 @@
     if (!ok && V.gap.a !== v) {   /* the missing or extra piece glows */
       var lo = Math.min(len, V.gap.w), hi = Math.max(len, V.gap.w); V.glowT = 0; missMark(it, v, lo, long ? len : hi, short);
       if (long && V.farIsl) { V.faded = []; V.farIsl.children.forEach(function (c, ci) { if (ci < 3 || !c.visible) return; V.faded.push(c); c.visible = false; }); }   /* round 8: the far landmark steps out of the beam's way while the miss shows */
-      if (long) { V.chain.remove(V.glow); g.add(V.glow); V.glow.position.set(lo, 0, 0); } else { if (V.glow.parent !== V.chain) { V.glow.parent && V.glow.parent.remove(V.glow); V.chain.add(V.glow); } V.glow.position.set(V.edge + lo, 0.02, 0); }
+      if (long) { g.children.forEach(function (c) { if (c.userData.part != null && c.userData.idx >= V.gap.a) { c.material = c.material.clone(); c.material.emissive = new V.T.Color('#ff4a1a'); c.material.emissiveIntensity = 0.5; V.missMats.push(c.material); } }); V.chain.remove(V.glow); g.add(V.glow); V.glow.position.set(lo, 0, 0); } else { if (V.glow.parent !== V.chain) { V.glow.parent && V.glow.parent.remove(V.glow); V.chain.add(V.glow); } V.glow.position.set(V.edge + lo, 0.02, 0); }
       later(function () { if (V && V.b && V.b.g === g) V.glow.visible = true; }, 300);
       /* the right beam replaces his during the miss screen, then the cloud closes over the far cliff again (a miss lays no stone) */
       /* his beam and the glowing piece stay for the whole miss; the right beam fades in as a ghost just above it */
