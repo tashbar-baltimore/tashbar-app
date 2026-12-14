@@ -90,6 +90,14 @@ button:disabled{opacity:.45;cursor:default}
 .eye{fill:var(--card);stroke:var(--ink);stroke-width:2}
 .sight{stroke-width:2.5;stroke-dasharray:7 6;fill:none}
 .lbl{font:700 16px "Atkinson Hyperlegible",sans-serif;fill:var(--ink);text-anchor:middle}
+.figpanel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}.figpanel>svg{width:240px;max-width:100%}
+.hit.lit2{fill:var(--tape);fill-opacity:.35}
+.tray{display:flex;flex-wrap:wrap;gap:8px}.tile.nope{text-decoration:line-through;opacity:.5}
+.spotpic{position:relative;border-radius:16px;overflow:hidden;margin:10px 0}.spotpic img{width:100%;display:block}
+.spot{position:absolute;min-height:0;padding:0;border:3px solid transparent;background:transparent;border-radius:12px}.spot:hover{border-color:rgba(246,197,19,.7)}.spot.found{border-color:var(--ok);background:rgba(31,122,61,.18);opacity:1}
+.pin{position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:var(--tape);border:3px solid #2a1d12;color:#2a1d12;font-weight:700;display:grid;place-items:center;transition:opacity .3s}.pin.off{opacity:0}
+.lineup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.pick{display:grid;justify-items:center;gap:4px;padding:10px;font-weight:700}.pick svg{width:100%;max-width:170px}.pick.on{border-color:var(--tape2);background:var(--band)}
+@media(max-width:700px){.figpanel{grid-template-columns:1fr;justify-items:center}}
 @media(max-width:700px){.hero,.opening{grid-template-columns:1fr}.who{grid-template-columns:1fr}.say{font-size:18px}}
 </style>
 </head>
@@ -99,7 +107,7 @@ button:disabled{opacity:.45;cursor:default}
 {
 const BOARD_URL='https://claude.ai/artifact/6ceRvfGZBcnc82XEN8sQgd';
 const COURSE=[
- {t:'Safety First',c:'I can dress and set up safely before I use any tool.'},
+ {t:'Safety First',c:'I can dress and set up safely before I use any tool.',id:'safety-first'},
  {t:'Measure Twice',c:'I can read a tape measure to the quarter inch.',id:'measure-twice'},
  {t:'Mark It Square',c:'I can mark a straight, square cut line.'},
  {t:'Sand With the Grain',c:'I can sand a board smooth without scratches.'},
@@ -201,10 +209,12 @@ function lineIcon(q){let s='<svg viewBox="0 0 54 30" aria-hidden="true"><rect x=
  return s+'</svg>';}
 
 /* ---------- the lesson ---------- */
-const S=[];let idx=0;const log={you:[],check:[]};
-function shell(html,next){app.innerHTML=`<div class="bar"><a href="#home">← Review Room</a><span>Woodshop Basics · Lesson 2 of 7 · review copy</span><span class="sp"></span><span>${idx+1} / ${S.length}</span></div><div class="prog"><i style="width:${(idx+1)/S.length*100}%"></i></div><main class="stage">${html}${next?`<div class="nav"><button class="go" id="next">${next}</button></div>`:''}</main>`;const n=$('#next');if(n)n.onclick=go;window.scrollTo(0,0);}
+const S=[];let idx=0,LNUM=2;const log={you:[],check:[]};
+function shell(html,next){app.innerHTML=`<div class="bar"><a href="#home">← Review Room</a><span>Woodshop Basics · Lesson ${LNUM} of 7 · review copy</span><span class="sp"></span><span>${idx+1} / ${S.length}</span></div><div class="prog"><i style="width:${(idx+1)/S.length*100}%"></i></div><main class="stage">${html}${next?`<div class="nav"><button class="go" id="next">${next}</button></div>`:''}</main>`;const n=$('#next');if(n)n.onclick=go;window.scrollTo(0,0);}
 function go(){idx++;S[idx]();}
+function addNext(){if($('#next'))return;$('main').insertAdjacentHTML('beforeend','<div class="nav"><button class="go" id="next">Next</button></div>');$('#next').onclick=go;}
 
+function buildMeasure(){
 S.push(()=>shell(`<div class="opening"><div><p class="kick">Woodshop Basics · Lesson 2</p><h1>Measure Twice</h1>
 <p class="say">Every good shelf starts with one good number.</p>
 <div class="mission"><div><b>Your job today:</b> Yosef is building a stepped shelf for his sefarim. You measure each board. He cuts it.</div><svg viewBox="0 0 170 200" role="img" aria-label="The finished stepped shelf">${(()=>{PIECES.forEach((p,i)=>have.add(i));const x=shelfSVG(true);have.clear();return x.replace(/^<svg[^>]*>|<\/svg>$/g,'');})()}</svg></div>
@@ -268,6 +278,138 @@ S.push(()=>{const right=log.check.filter(c=>c.ok).length;
  <li>Not yet: read-aloud voice (waits on the voice decision), the stretch to sixteenths (from Trades), saving his result.</li></ul>
  <p>Comment on the <a href="${BOARD_URL}">Extras board</a>.</p></div>`,'Back to the Review Room');
  $('#next').onclick=()=>{location.hash='home';};});
+}
+/* ---------- Lesson 1: Safety First ---------- */
+/* a boy drawn in code; g = what he has on: glasses, muffs, rolled, tucked, scarf, phones, chisel ('down'|'pocket'|'up') */
+function boySVG(g,o){o=o||{};const sk='#f1c9a5';let s=`<svg viewBox="0 0 200 270" role="img" aria-label="${o.aria||'A boy getting ready for the shop'}" ${o.w?`style="width:${o.w}px;max-width:100%"`:''}>`;
+ s+=`<rect x="70" y="205" width="60" height="58" rx="6" fill="#2b2f3a"/>`;
+ s+=`<path d="M58 104 Q100 92 142 104 L138 210 H62 Z" fill="#f7f7f4" stroke="#9aa0a6" stroke-width="2"/>`;
+ if(!g.tucked)s+=`<g stroke="#e9e6dc" stroke-width="3"><path d="M66 206 v38"/><path d="M71 206 v32"/><path d="M129 206 v38"/><path d="M134 206 v32"/></g>`;
+ [[-1,58],[1,142]].forEach(([d,x])=>{const x2=x+d*14;
+  if(g.rolled)s+=`<path d="M${x} 106 L${x2} 150 L${x2-d*16} 154 L${x-d*12} 112 Z" fill="#f7f7f4" stroke="#9aa0a6" stroke-width="2"/><rect x="${Math.min(x2,x2-d*16)-1}" y="146" width="18" height="9" rx="4" fill="#e4e1d6"/><path d="M${x2-d*2} 154 L${x2+d*4} 196 L${x2-d*10} 198 L${x2-d*14} 156 Z" fill="${sk}"/>`;
+  else s+=`<path d="M${x} 106 L${x2+d*4} 196 L${x2-d*12} 200 L${x-d*12} 112 Z" fill="#f7f7f4" stroke="#9aa0a6" stroke-width="2"/><path d="M${x2+d*6} 194 q${d*10} 10 ${d*2} 14" stroke="#f7f7f4" stroke-width="7" fill="none"/>`;
+  s+=`<circle cx="${x2-d*4}" cy="203" r="9" fill="${sk}"/>`;});
+ if(g.chisel=='down')s+=`<g><rect x="149" y="196" width="7" height="22" rx="2" fill="#8a5a2b"/><path d="M150 218 h5 v26 l-2.5 5 l-2.5 -5 Z" fill="#9aa6b2" stroke="#4b5560"/></g>`;
+ if(g.chisel=='up')s+=`<g><rect x="149" y="196" width="7" height="22" rx="2" fill="#8a5a2b"/><path d="M150 196 h5 v-30 l-2.5 -5 l-2.5 5 Z" fill="#9aa6b2" stroke="#4b5560"/></g>`;
+ if(g.chisel=='pocket')s+=`<g><path d="M76 214 h5 v-30 l-2.5 -5 l-2.5 5 Z" fill="#9aa6b2" stroke="#4b5560"/><rect x="72" y="214" width="14" height="14" fill="#3b4150"/></g>`;
+ s+=`<rect x="92" y="84" width="16" height="16" fill="${sk}"/><circle cx="100" cy="58" r="32" fill="${sk}"/>`;
+ s+=`<path d="M68 54 Q70 22 100 24 Q130 22 132 54 Q124 36 100 36 Q76 36 68 54 Z" fill="#6b4226"/><path d="M80 32 Q100 14 120 32 Q100 26 80 32 Z" fill="#1d2a44"/>`;
+ s+=`<circle cx="68" cy="62" r="6" fill="${sk}"/><circle cx="132" cy="62" r="6" fill="${sk}"/>`;
+ s+=`<circle cx="88" cy="60" r="3.5" fill="#2a1d12"/><circle cx="112" cy="60" r="3.5" fill="#2a1d12"/><path d="M90 74 q10 7 20 0" stroke="#8a4b3b" stroke-width="2.5" fill="none"/>`;
+ if(g.glasses)s+=`<g><rect x="76" y="50" width="48" height="20" rx="8" fill="#bfe3f5" fill-opacity=".45" stroke="#3a4a55" stroke-width="2.5"/><path d="M76 58 h-8 M124 58 h8" stroke="#3a4a55" stroke-width="2.5"/></g>`;
+ if(g.muffs)s+=`<g><path d="M62 60 Q60 14 100 14 Q140 14 138 60" stroke="#2a2a2a" stroke-width="6" fill="none"/><ellipse cx="64" cy="64" rx="11" ry="15" fill="#f08a1c" stroke="#9a4f00" stroke-width="2"/><ellipse cx="136" cy="64" rx="11" ry="15" fill="#f08a1c" stroke="#9a4f00" stroke-width="2"/></g>`;
+ if(g.phones)s+=`<g><path d="M64 58 Q62 20 100 20 Q138 20 136 58" stroke="#7a4fb5" stroke-width="4" fill="none"/><circle cx="66" cy="62" r="7" fill="#7a4fb5"/><circle cx="134" cy="62" r="7" fill="#7a4fb5"/><text x="150" y="40" font-size="18" fill="#7a4fb5">♪</text></g>`;
+ if(g.scarf)s+=`<g><path d="M72 92 Q100 108 128 92 L130 102 Q100 118 70 102 Z" fill="#c0392b"/><path d="M112 104 l8 60 l-14 2 l-4 -58 Z" fill="#c0392b"/></g>`;
+ if(o.hits)s+=`<g class="hits"><rect class="hit" data-p="eyes" x="74" y="46" width="52" height="26"/><rect class="hit" data-p="ears" x="52" y="44" width="22" height="36"/><rect class="hit" data-p="ears" x="126" y="44" width="22" height="36"/><rect class="hit" data-p="sleeves" x="34" y="104" width="34" height="96"/><rect class="hit" data-p="sleeves" x="132" y="104" width="34" height="96"/><rect class="hit" data-p="strings" x="58" y="200" width="84" height="48"/></g>`;
+ return s+'</svg>';}
+const GEAR={glasses:{n:'Safety glasses',ok:true,why:'Chips fly at the very first cut. Glasses go on before any tool starts.'},
+ muffs:{n:'Ear muffs',ok:true,why:'Saws and drills are loud. Ear muffs keep your hearing for life.'},
+ rolled:{n:'Roll up sleeves',ok:true,why:'A spinning drill can grab a loose sleeve and pull your hand in.'},
+ tucked:{n:'Tuck in tzitzis',ok:true,why:'Loose strings can wrap around a spinning bit. Tuck them in.'},
+ scarf:{n:'Long scarf',ok:false,why:'A scarf hangs down loose. A spinning tool can grab it. Leave it on the hook.'},
+ phones:{n:'Music headphones',ok:false,why:'Music headphones do not block the noise, and you would not hear the teacher. Ear muffs, not music.'}};
+function gearIcon(k){const m={glasses:'<rect x="6" y="10" width="42" height="16" rx="7" fill="#bfe3f5" stroke="#3a4a55" stroke-width="3"/>',muffs:'<path d="M12 22 Q10 2 27 2 Q44 2 42 22" stroke="#2a2a2a" stroke-width="4" fill="none"/><ellipse cx="12" cy="22" rx="7" ry="9" fill="#f08a1c"/><ellipse cx="42" cy="22" rx="7" ry="9" fill="#f08a1c"/>',
+ rolled:'<path d="M10 4 h16 v14 h-16 Z" fill="#f7f7f4" stroke="#9aa0a6" stroke-width="2"/><rect x="8" y="16" width="20" height="6" rx="3" fill="#e4e1d6"/><path d="M12 22 h12 v10 h-12 Z" fill="#f1c9a5"/><path d="M34 14 l8 -8 l8 8" stroke="#2a1d12" stroke-width="3" fill="none"/>',
+ tucked:'<path d="M14 4 v16 M20 4 v12 M34 4 v16 M40 4 v12" stroke="#bdb6a3" stroke-width="3"/><path d="M8 24 h40" stroke="#2b2f3a" stroke-width="6"/>',
+ scarf:'<path d="M6 6 Q27 18 48 6 L48 14 Q27 26 6 14 Z" fill="#c0392b"/><path d="M34 16 l4 16 l-8 0 l-2 -14 Z" fill="#c0392b"/>',
+ phones:'<path d="M12 22 Q10 4 27 4 Q44 4 42 22" stroke="#7a4fb5" stroke-width="3" fill="none"/><circle cx="12" cy="22" r="6" fill="#7a4fb5"/><circle cx="42" cy="22" r="6" fill="#7a4fb5"/>'};
+ return `<svg viewBox="0 0 54 34" aria-hidden="true">${m[k]}</svg>`;}
+/* a photo with spots to find; spots: [x,y,w,h] in % of the picture */
+function spotPic(src,alt,spots){return `<div class="spotpic"><img src="${src}" alt="${alt}">${spots.map((p,i)=>`<button class="spot" data-i="${i}" style="left:${p.b[0]}%;top:${p.b[1]}%;width:${p.b[2]}%;height:${p.b[3]}%" aria-label="${p.a}"></button>`).join('')}</div>`;}
+function pickRow(items,right,fbOk,fbNo,onDone,check){/* items: html strings in .pick buttons */
+ let m=0;document.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{const fb=$('#fb'),ok=+b.dataset.pk===right;
+  if(check){document.querySelectorAll('[data-pk]').forEach(x=>x.disabled=true);b.classList.add('on');onDone(ok);return;}
+  if(ok||m>=1){document.querySelectorAll('[data-pk]').forEach(x=>x.disabled=true);document.querySelector(`[data-pk="${right}"]`).classList.add('yes');fb.className='fb ok';fb.textContent=fbOk;onDone(ok&&m==0);}
+  else{m++;b.disabled=true;fb.className='fb no';fb.textContent=fbNo[+b.dataset.pk]||'Look again.';}});}
+const BENCH=[
+ {a:'The saw',b:[2,62,42,20],t:'The saw hangs off the edge.',f:'Lay it flat, teeth away from you, back from the edge. A falling saw cuts feet.'},
+ {a:'The glass of water',b:[26,38,8,20],t:'Water next to a power tool.',f:'Water and electricity never mix. Drinks stay away from the bench.'},
+ {a:'The cord on the floor',b:[72,40,27,50],t:'A cord across the floor.',f:'Someone can trip on it. Run cords along the wall, or unplug them.'},
+ {a:'The loose board',b:[49,42,28,18],t:'The board is not clamped.',f:'A loose board slips when you cut it. Clamp it down first.'},
+ {a:'The safety glasses on the hook',b:[92,4,8,20],t:'The glasses are far away on a hook.',f:'Glasses do no good on a hook. Put them on before any tool starts.'},
+ {a:'The pile of sawdust',b:[34,40,15,14],t:'A big pile of sawdust.',f:'Sawdust is slippery and hides things. Sweep it up as you go.'}];
+const SAFE_SPOTS=[{a:'The window',b:[0,0,28,36]},{a:'The tools in the wooden box',b:[35,23,14,17]},{a:'The basket under the bench',b:[36,84,22,16]}];
+
+function buildSafety(){
+const RB='wood-shop-ready-boy.webp',RBA='A boy in safety glasses, orange ear muffs and a shop apron stands at a workbench with a board clamped to it, while his teacher watches';
+const UB='wood-shop-unsafe-bench.webp',UBA='A messy workbench: a saw hangs off the edge, a glass of water stands by a sander, sawdust is piled up, a board lies loose, a cord runs across the floor, and safety glasses hang on a far hook';
+S.push(()=>shell(`<div class="opening"><div><p class="kick">Woodshop Basics · Lesson 1</p><h1>Safety First</h1>
+<p class="say">Real builders keep ten fingers and two eyes for life.</p>
+<div class="goal"><b>Your job today:</b> Dovi starts woodshop tomorrow. Get him dressed for the shop. Then fix a bench before his class walks in.</div>
+<div class="goal"><b>Today:</b> I can dress and set up safely before I use any tool.</div>
+<p class="tag">Builds on: being careful with sharp and hot things at home. Next: Measure Twice.</p></div>
+<img src="${RB}" alt="${RBA}"></div>`,'Start'));
+
+S.push(()=>{shell(`<p class="kick">Warm-up</p><h2>You already know this</h2><p class="say">You walk across the kitchen with a sharp knife. How do you hold it?</p>
+<div class="row">${['Point down, at your side','Point up, near your face','Swinging in your hand'].map((t,i)=>`<button class="tile" data-pk="${i}">${t}</button>`).join('')}</div><p class="fb" id="fb"></p>`);
+ pickRow(0,0,'Yes! Point down, at your side. If you trip, the point stays away from you. Shop tools work the same way.',{1:'If you trip, where does the point go? Near your face. Try again.',2:'A swinging knife can cut someone near you. Try again.'},()=>addNext());});
+
+S.push(()=>{const seen=new Set();const info={eyes:['Eyes: safety glasses','Chips fly at the very first cut. Glasses go on before any tool starts.'],ears:['Ears: ear muffs','Saws and drills are loud. Cover your ears for loud power tools.'],sleeves:['Sleeves: roll them up','A spinning drill can grab a loose sleeve. Roll sleeves to the elbow.'],strings:['Strings: tuck them in','Tzitzis and loose strings can wrap around a spinning bit. Tuck them in.']};
+ shell(`<p class="kick">Learn</p><h2>Four checks before any tool</h2><p class="say">Tap his eyes, his ears, his sleeves and his strings. Find out what each one needs.</p>
+ <div class="panel figpanel">${boySVG({},{hits:true,w:260,aria:'Dovi in his school clothes. Tap his eyes, ears, sleeves and strings.'})}<div><p class="fb" id="fb">Tap a part of Dovi.</p><p class="tag" id="cnt">Found 0 of 4.</p></div></div>`);
+ document.querySelectorAll('.hit[data-p]').forEach(h=>h.onclick=()=>{const p=h.dataset.p;seen.add(p);document.querySelectorAll('.hit').forEach(x=>x.classList.toggle('lit2',x.dataset.p==p));
+  $('#fb').className='fb';$('#fb').innerHTML=`<b>${info[p][0]}.</b> ${info[p][1]}`;$('#cnt').textContent=`Found ${seen.size} of 4: eyes, ears, sleeves, strings.`;if(seen.size==4)addNext();});});
+
+S.push(()=>{const pts=[[37,19,'Glasses on, before any tool starts.'],[28,16,'Ear muffs on, for loud tools.'],[45,53,'Sleeves rolled up to the elbow, strings tucked in.'],[67,73,'The board is clamped tight to the bench.']];let n=0;
+ shell(`<p class="kick">Watch me</p><h2>Ready in four steps</h2><p class="say">This is Dovi's big brother Ari, ready for his first cut. Watch me check him, one step at a time.</p>
+ <div class="spotpic"><img src="${RB}" alt="${RBA}">${pts.map((p,i)=>`<span class="pin${i?' off':''}" style="left:${p[0]}%;top:${p[1]}%">${i+1}</span>`).join('')}</div>
+ <ol class="steps">${pts.map((p,i)=>`<li class="${i?'dim':''}"><b>${i+1}.</b> ${p[2]}</li>`).join('')}</ol><div class="nav"><button class="go" id="more">Show the next step</button></div>`);
+ $('#more').onclick=function(){n++;document.querySelectorAll('.steps li')[n].classList.remove('dim');document.querySelectorAll('.pin')[n].classList.remove('off');if(n==3){this.textContent='Next';this.onclick=go;}};});
+
+S.push(()=>{shell(`<p class="kick">Who's right?</p><h2>Just one quick cut</h2><p class="say">Shmuel has a drill license. He wants to use the saw for one quick cut. "It's only one cut," he says. Baruch says, "Ask the teacher for a saw license first."</p>
+ <div class="who"><button data-pk="0">Shmuel is right: one cut is fine.</button><button data-pk="1">Baruch is right: ask for the saw license first.</button></div><p class="fb" id="fb"></p>`);
+ pickRow(0,1,'Baruch is right. Each tool needs its own license. A drill license is for the drill only. The teacher shows you each tool first.',{0:'A bike license lets you ride a bike, not drive a car. Does a drill license cover the saw?'},()=>addNext());});
+
+S.push(()=>{const on={},bad={};let miss=0;
+ function draw(){const need=['glasses','muffs','rolled','tucked'].filter(k=>!on[k]);
+  $('#dress').innerHTML=`<div class="panel figpanel">${boySVG(on,{w:240,aria:'Dovi, getting dressed for the shop'})}<div><p><b>Tap what Dovi needs.</b> ${need.length?`<span class="tag">${4-need.length} of 4 on.</span>`:''}</p><div class="tray">${Object.keys(GEAR).map(k=>`<button class="tile ftile gear${on[k]?' yes':''}${bad[k]?' nope':''}" data-g="${k}" ${on[k]||bad[k]?'disabled':''}>${gearIcon(k)}${GEAR[k].n}</button>`).join('')}</div><p class="fb" id="fb"></p></div></div>`;
+  document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const k=b.dataset.g,fb=$('#fb');
+   if(GEAR[k].ok){on[k]=true;draw();const f=$('#fb');f.className='fb ok';f.textContent=GEAR[k].why;if(['glasses','muffs','rolled','tucked'].every(x=>on[x])){f.textContent+=' Dovi is ready for the shop!';addNext();}}
+   else{miss++;bad[k]=true;b.disabled=true;b.classList.add('nope');fb.className='fb no';fb.textContent=GEAR[k].why;}});}
+ shell(`<p class="kick">We do it together</p><h2>Dress Dovi for the shop</h2><p class="say">Dovi is in his school clothes. Put on what keeps him safe. Two of these do not belong.</p><div id="dress"></div>`);draw();});
+
+S.push(()=>{const found=new Set();let miss=0;
+ shell(`<p class="kick">Your turn</p><h2>Spot the unsafe bench</h2><p class="say">Dovi's class comes in soon. This bench has 6 problems. Tap each one.</p>
+ ${spotPic(UB,UBA,BENCH.concat(SAFE_SPOTS))}<p class="tag" id="cnt">Found 0 of 6.</p><p class="fb" id="fb"></p><ul class="steps" id="list"></ul>`);
+ document.querySelectorAll('.spot').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,fb=$('#fb');
+  if(i>=BENCH.length){miss++;fb.className='fb no';fb.textContent='That one is fine. Look for something that could cut, shock, trip or slip.';return;}
+  if(found.has(i))return;found.add(i);b.classList.add('found');b.disabled=true;fb.className='fb ok';fb.innerHTML=`<b>${BENCH[i].t}</b> ${BENCH[i].f}`;
+  $('#list').insertAdjacentHTML('beforeend',`<li>✓ <b>${BENCH[i].t}</b> ${BENCH[i].f}</li>`);$('#cnt').textContent=`Found ${found.size} of 6.`;
+  if(found.size==6){log.you.push(miss<=1);fb.textContent='All 6! The bench is safe for Dovi\'s class.';addNext();}});});
+
+S.push(()=>{shell(`<p class="kick">Your turn</p><h2>What went wrong?</h2><p class="say">Moshe sees that the drill's cord is cut open. He wraps tape around it and keeps drilling.</p>
+ <div class="panel"><svg class="tape" viewBox="0 0 600 110" role="img" aria-label="A power cord with a cut in it, wrapped with tape"><path d="M10 60 C150 20 250 100 400 60 S560 40 590 60" stroke="#222" stroke-width="12" fill="none"/><rect x="270" y="52" width="60" height="24" rx="4" fill="#c9c2a8" stroke="#8a8370" transform="rotate(-8 300 64)"/><path d="M290 48 l6 -14 M304 50 l4 -16 M316 52 l8 -12" stroke="#d6262b" stroke-width="3"/><text class="lbl" x="300" y="104">tape on a cut cord</text></svg></div>
+ <p><b>What should Moshe do?</b></p><div class="who" style="grid-template-columns:1fr"><button data-pk="0">Wrap more tape around it so it holds.</button><button data-pk="1">Stop, unplug it and tell the teacher.</button><button data-pk="2">Finish the hole fast, then tell the teacher.</button></div><p class="fb" id="fb"></p>`);
+ pickRow(0,1,'Yes. A damaged tool can shock you. Stop, unplug it and tell the adult in charge. Damaged tools get reported, never used.',{0:'Tape does not make a cut cord safe. It can still shock him. What stops the danger now?',2:'Even one more hole could shock him. What should he do right now?'},ok=>{log.you.push(ok);addNext();});});
+
+S.push(()=>shell(`<p class="kick">Check</p><h2>Now on your own</h2><p class="say">Three questions. No hints this time. You will see how you did at the end.</p>`,'Start the check'));
+const CHECKS=[
+ {h:'Who is ready to drill?',s:'Tap the boy who is ready to use the drill.',o:[{glasses:true,muffs:true,rolled:false,tucked:true},{glasses:true,muffs:true,rolled:true,tucked:true},{muffs:true,rolled:true,tucked:true}],r:1,lab:['Boy A','Boy B','Boy C'],
+  why:'Boy B has all four: glasses, ear muffs, sleeves rolled up, strings tucked in. Boy A\'s sleeves are down. Boy C has no glasses.'},
+ {h:'Carry the chisel',s:'Tap the boy who carries the chisel the safe way.',o:[{rolled:true,tucked:true,chisel:'up'},{rolled:true,tucked:true,chisel:'pocket'},{rolled:true,tucked:true,chisel:'down'}],r:2,lab:['Boy A','Boy B','Boy C'],
+  why:'Boy C holds it blade down, at his side, just like the knife. In a pocket the blade can stab him. Blade up can reach his face.'},
+ {h:'Someone is hurt',s:'Yaakov cut his finger at the next bench. What do you do first?',t:['Tell the teacher right away.','Finish your cut, then help.','Look for a bandage in the cabinet.'],r:0,
+  why:'The adult in charge must know first, and fast. The teacher brings the right help.'}];
+CHECKS.forEach((c,i)=>S.push(()=>{shell(`<p class="kick">Check · ${i+1} of 3 · no hints</p><h2>${c.h}</h2><p class="say">${c.s}</p>
+ ${c.o?`<div class="lineup">${c.o.map((g,j)=>`<button class="pick" data-pk="${j}">${boySVG(g,{aria:c.lab[j]})}<span>${c.lab[j]}</span></button>`).join('')}</div>`:`<div class="who" style="grid-template-columns:1fr">${c.t.map((t,j)=>`<button data-pk="${j}">${t}</button>`).join('')}</div>`}<p class="fb" id="fb"></p>`);
+ pickRow(0,c.r,'','',ok=>{log.check.push({ok,why:c.why,h:c.h});setTimeout(go,350);},true);}));
+
+S.push(()=>{const right=log.check.filter(c=>c.ok).length;
+ shell(`<div class="done"><p class="kick">Done</p><div class="big">${right} of 3</div><h2>${right==3?'You are ready for the shop!':right==2?'Almost there!':'Let\'s go over it once more.'}</h2></div>
+ <div class="opening"><img src="${RB}" alt="${RBA}"><div class="goal"><b>Glasses, ears, sleeves, strings:</b> check all four, every time. Then a clean bench and a clamped board.</div></div>
+ <div class="panel"><ul class="steps">${log.check.map(c=>`<li>${c.ok?'✓':'✗'} <b>${c.h}${/[?.!]$/.test(c.h)?'':'.'}</b> ${c.why}</li>`).join('')}</ul></div>
+ <div class="goal"><b>I can</b> dress and set up safely before I use any tool.</div>
+ <div class="panel"><h3>At home, with a grown-up</h3><p>Find three things at home that need care: something sharp, something loud and something with a cord. Tell your grown-up how you stay safe with each one. Do not plug in or switch on anything.</p></div>
+ <p class="tag">Tomorrow: the four checks come back as a warm-up. Next lesson: Measure Twice.</p>
+ <div class="panel"><h3>For reviewers: what changed from 1.0</h3><ul>
+ <li>1.0 (Trades, Shop Safety) was 9 word taps: tap every line, match, sort, put in order. Now he dresses a boy for the shop and finds 6 dangers on a real bench picture.</li>
+ <li>Two new pictures made for this lesson; the boy, his gear and the check lineup are drawn in code.</li>
+ <li>Taught in order: warm-up, learn the four checks, watch me, who's right, we do, your turn (with a "what went wrong"), a check with no hints, and a next-day check.</li>
+ <li>Kept from 1.0: glasses, ears, sleeves, the tool license rule, the frayed cord, carrying a chisel, telling an adult first.</li>
+ <li>Not yet: read-aloud voice (waits on the voice decision), saving his result.</li></ul>
+ <p>Comment on the <a href="${BOARD_URL}">Extras board</a>.</p></div>`,'Back to the Review Room');
+ $('#next').onclick=()=>{location.hash='home';};});
+}
 
 /* ---------- home ---------- */
 function home(){app.innerHTML=`<header class="band hero"><div class="wrap" style="max-width:none"><p class="kick">2.0 Extras · review copy</p><h1>Extras Review Room</h1>
@@ -279,10 +421,11 @@ function home(){app.innerHTML=`<header class="band hero"><div class="wrap" style
 <section class="band" style="background:var(--band)"><div class="wrap notes">
 <div><h3>How to review</h3><ul><li>Play the whole lesson. Try a wrong answer too.</li><li>Try it on a Chromebook and on a phone.</li><li>Comment on the board: what to keep, fix or cut.</li></ul></div>
 <div><h3>Every lesson must have</h3><ul><li>One skill, taught in order.</li><li>One big hands-on moment.</li><li>Real pictures, a miss that teaches, and a check he does alone.</li></ul></div>
-<div><h3>Still to come</h3><ul><li>Read-aloud voice.</li><li>New pictures (ordered for lessons 1 and 3 to 7).</li><li>Fix-It, Sewing, Knots and Kitchen.</li></ul></div></div></section>`;
+<div><h3>Still to come</h3><ul><li>Read-aloud voice.</li><li>Lessons 3 to 7 (their pictures are in).</li><li>Fix-It, Sewing, Knots and Kitchen.</li></ul></div></div></section>`;
  document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.play;});window.scrollTo(0,0);}
 
-function route(){const h=location.hash.slice(1);if(h=='measure-twice'){idx=0;have.clear();log.you=[];log.check=[];S[0]();}else home();}
+const LESSONS={'safety-first':[1,()=>buildSafety()],'measure-twice':[2,()=>buildMeasure()]};
+function route(){const h=location.hash.slice(1),L=LESSONS[h];if(L){S.length=0;idx=0;LNUM=L[0];have.clear();log.you=[];log.check=[];L[1]();S[0]();}else home();}
 window.addEventListener('hashchange',route);route();
 }
 </script>
