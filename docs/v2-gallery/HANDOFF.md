@@ -66,3 +66,6 @@ HoS: "This is what I was talking about the whole entire time ... We need to inte
 - **HoS 2026-12-14, later:** "build the hammer and nail as the test, but ... switch over to the actual curriculum, the reading, the writing."
   - New order: (1) the stage, tested on Hammer a Nail; (2) the stage on the 2.0 reading and writing lessons (the comprehension Review Rooms on branch claude/focused-cerf-9arl4f first).
   - The rest of the Extras come after that.
+- **2026-12-14:** Extras Review Room artifact republished: version 1797224936-96d4, https://claude.ai/artifact/YJAqtTeGN8ykvh118UrNxw. It has Woodshop 1-7 as full lessons, plus "Test the new look: Hammer a Nail".
+- The rules for every builder are published in pull request https://github.com/tashbar-baltimore/tashbar-app/pull/1465 (`docs/LESSON-STAGE.md`, `docs/v2-gallery/STANDARD.md` and a CLAUDE.md banner). Documents only; it goes in when the tests pass.
+- **Exact next step:** put the same `FX` stage on the 2.0 comprehension Review Rooms (worktree of branch `claude/focused-cerf-9arl4f`). There the growing thing is the boy's own reading: a story map, or a stack of books he has read. Then show the HoS.
