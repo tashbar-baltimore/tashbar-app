@@ -79,12 +79,12 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) {
     PV.ask(sc, { kind: 'build', n: 273, start: [2, 6, 3], counts: true, hint: true, brk: true, say: 'This is 263. Show <em>10 more</em>. The glow helps.', pay: 'One more tray: 273.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) {
+  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['10 more changes the tens.', true];
     PV.ask(sc, { kind: 'who', say: '10 more than 195? <em>Who\'s right?</em>', show: '<div class="num" style="text-align:center">195 + 10</div>',
       opts: [{ name: 'Chaim', say: '196', pic: PIC.chaim }, { name: 'Avi', say: '205', pic: PIC.avi }], right: 1,
       why: '196 is only 1 more. 10 trays make a new box: <b>205</b>.', pay: 'Avi traded 10 trays for a box: 205.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) {
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Only the hundreds digit changes.', true];
     PV.ask(sc, { kind: 'jump', n: 508, say: '<em>100 less</em> than 608? Only the hundreds change.', show: '<div class="num" style="text-align:center">608 − 100</div>', why: 'One box less: 6 hundreds become 5. <b>508</b>.', pay: '6 hundreds became 5: 508.' }, 'learn', PV.go);
   } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) {

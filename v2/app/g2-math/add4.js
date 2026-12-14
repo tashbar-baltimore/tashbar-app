@@ -70,12 +70,12 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) {
     PV.ask(sc, { kind: 'build', n: 541, start: [3, 6, 7], bins: [1, 1, 1], counts: true, hint: true, say: 'This is 367. Add <em>174</em>. The glow helps.', why: why(367, 174), pay: 'Two trades: 541.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) {
+  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['14 ones make 1 ten and 4 ones.', true];
     PV.ask(sc, { kind: 'who', say: '<em>456 + 278</em>. Who\'s right?', show: expr(456, 278),
       opts: [{ name: 'Dovid', say: '61214', pic: PIC.dovid }, { name: 'Avi', say: '734', pic: PIC.avi }], right: 1,
       why: 'Dovid wrote 6, 12, 14 side by side. Trade 14 ones, then 13 trays: <b>734</b>.', pay: 'Avi traded twice: 734.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { var it = I.chart([158, 236], true); it.say = 'Ones first. Then trays. Then boxes.'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Add the ones first.', true]; var it = I.chart([158, 236], true); it.say = 'Ones first. Then trays. Then boxes.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.chart([489, 237]), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   var ORD = [[245, 178, 'School Chanukah party'], [367, 256, 'Shul melava malka'], [189, 511, 'Purim seudah']], oi = 0;

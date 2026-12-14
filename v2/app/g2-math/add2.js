@@ -64,12 +64,12 @@
       ['62 − 38 asks: how far from 38 to 62?', 'We just hopped it: <b>24</b>. No breaking!'], '62 − 38 = 24');
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.hop([56, 90], 'Hop to 60 first. Then hop tens.'), 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) {
+  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Hop to the next ten first.', true];
     PV.ask(sc, { kind: 'who', say: 'How far from 46 to 70? Who\'s right?', show: big('46 → 70'),
       opts: [{ name: 'Chaim', say: '36', pic: PIC.chaim }, { name: 'Avi', say: '24', pic: PIC.avi }], right: 1,
       why: 'Chaim did 7 − 4 and 6 − 0. Hop it: 46 to 50 is 4. 50 to 70 is 20. <b>24</b>.', pay: 'Avi counted up: 24.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.hop([29, 65]), 'learn', PV.go); } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Hop to a ten. Then hop the rest.', true]; PV.ask(sc, I.hop([29, 65]), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = I.miss([38, 70]); it.say = 'Count up in your head.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   var ORD = [[54, 90, 'The shul'], [35, 72, 'The Levi simcha'], [68, 100, 'Zaidy\'s shiur']], oi = 0;

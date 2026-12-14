@@ -64,12 +64,12 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) {
     PV.ask(sc, { kind: 'build', n: 37, start: [0, 7, 4], bins: [0, 0, 0], brk: true, counts: true, hint: true, say: 'This is 74. Take away <em>37</em>. The glow helps.', why: why(74, 37), pay: 'You broke a tray: 37 left.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) {
+  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Can you take 7 from 2?', true];
     PV.ask(sc, { kind: 'who', say: '<em>52 − 27</em>. Who\'s right?', show: expr(52, 27),
       opts: [{ name: 'Chaim', say: '35', pic: PIC.chaim }, { name: 'Avi', say: '25', pic: PIC.avi }], right: 1,
       why: 'Chaim did 7 − 2. But we take 7 from 2! Break a tray: 12 − 7 = 5. <b>25</b>.', pay: 'Avi broke a tray: 25.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { var it = I.chart([61, 24], true); it.say = 'Look at the ones first.'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Not enough ones? Break a tray.', true]; var it = I.chart([61, 24], true); it.say = 'Look at the ones first.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.chart([85, 49]), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   var GIVE = [[64, 28, 'Mrs. Levi\'s family'], [90, 45, 'The Cohen family'], [73, 36, 'Rabbi Toledano\'s shul']], gi = 0;

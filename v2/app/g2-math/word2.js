@@ -71,12 +71,12 @@
     PV.ask(sc, { kind: 'story', say: 'Find the clue word first.', lines: ['Yossi has 437 pretzels.', 'Chaim has 285.', 'How many do they have <b>in all</b>?'], op: '+', a: 437, b: 285, n: 722,
       whyOp: WHY.tot + ' 437 + 285 = 722.', why: '7 + 5 = 12: trade. 1 + 3 + 8 = 12: trade. 1 + 4 + 2 = 7. <b>722</b>.', pay: '722 pretzels!' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) {
+  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Find the action word first.', true];
     PV.ask(sc, { kind: 'who', say: 'Who\'s right? Does it make sense?', show: '<div class="story"><div><p>Eli had 600 cups.</p><p>He gave 250 away.</p><p>How many are <b>left</b>?</p></div></div>',
       opts: [{ name: 'Chaim', say: '850', pic: PIC.chaim }, { name: 'Avi', say: '350', pic: PIC.avi }], right: 1,
       why: 'Chaim added. But left must be less than 600! 600 − 250 = <b>350</b>.', pay: 'Avi took away: 350.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { var it = story('cmp'); it.say = '"How many more"? Think!'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Is it joining or taking away?', true]; var it = story('cmp'); it.say = '"How many more"? Think!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = story('join'); it.say = 'Read it. Then tap add or take away.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: he makes his own story (start, what happens, how many), then solves it. Twice: once adding, once taking away. */

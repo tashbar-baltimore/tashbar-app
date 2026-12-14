@@ -57,13 +57,13 @@
     worked(sc, 'More parts means <em>smaller</em> pieces.', [[['circle', 2, [0]], ['circle', 4]], [['circle', 2, [0]], ['circle', 4, [0]]], [['circle', 2, [0]], ['circle', 4, [0, 1, 2, 3]]]],
       ['One half of a cake.', 'One fourth is smaller than one half.', '4 fourths make the whole cake.'], '4 fourths make one whole. So do 2 halves.');
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { var it = I.shade(4, 'rect'); it.say = '4 boys share the kugel. Shade one share.'; PV.ask(sc, it, 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) {
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the parts: 4. Tap just one.', false]; var it = I.shade(4, 'rect'); it.say = '4 boys share the kugel. Shade one share.'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Are both parts the same size?', true];
     PV.ask(sc, { kind: 'who', say: 'Is this cake cut in halves?', show: '<div class="partshow">' + PV.part('circle', 2, { unequal: true }) + '</div>',
       opts: [{ name: 'Chaim', say: 'Yes, 2 parts', pic: PIC.chaim }, { name: 'Avi', say: 'No, not equal', pic: PIC.avi }], right: 1,
       why: 'Halves must be equal. One part is bigger. Not halves!', pay: 'Avi checked: not equal.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { var it = I.name(3, 'circle'); it.say = 'Count the parts. Then name it.'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the parts first.', true]; var it = I.name(3, 'circle'); it.say = 'Count the parts. Then name it.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.equal(3), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: pick how to cut for the boys at the table, then shade one boy's share */

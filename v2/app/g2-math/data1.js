@@ -70,14 +70,14 @@
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: compare', run: function (sc) {
     worked(sc, 'Graphs help us <em>compare</em>.', graph(D2), ['Potato has 8. Rice has 3.', 'Take away: 8 − 3 = 5.', '5 more chose Potato.'], 'How many more? Subtract.');
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { var it = I.count(true); PV.ask(sc, it, 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) {
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the pictures in his row.', false]; var it = I.count(true); PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Look across from the top of the bar.', true];
     var d = { s: SETS[1], v: [5, 6, 2, 4], pic: false };
     PV.ask(sc, { kind: 'who', say: 'How many chose Lokshen? Who\'s right?', show: graph(d),
       opts: [{ name: 'Chaim', say: '7, I counted the lines', pic: PIC.chaim }, { name: 'Avi', say: '6, I read the number', pic: PIC.avi }], right: 1,
       why: 'Chaim counted the bottom line. Read the number: 6.', pay: 'Avi read the number!' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { var it = I.more(); PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find both numbers. Then subtract.', true]; var it = I.more(); PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = I.build(true, 1); PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: the class votes on the Chol Hamoed trip; he makes the bar graph from the tally, then reads it */

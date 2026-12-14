@@ -57,13 +57,13 @@
     worked(sc, 'Big numbers? Look at the <em>ones</em>.', '<div class="num" style="text-align:center">3<span style="color:#e0452b">6</span> &nbsp; 4<span style="color:#e0452b">7</span></div>',
       ['Even ones: 0, 2, 4, 6, 8.', 'Odd ones: 1, 3, 5, 7, 9.', '36 ends in 6. 36 is even.', '47 ends in 7. 47 is odd.'], 'The ones digit tells you.');
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { var it = I.pairs(9, 9); it.say = 'Pair them with me. Odd or even?'; PV.ask(sc, it, 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) {
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap two. Then tap two more.', false]; var it = I.pairs(9, 9); it.say = 'Pair them with me. Odd or even?'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Look at the ones digit.', true];
     PV.ask(sc, { kind: 'who', say: 'Is 10 odd or even? Who\'s right?', show: '<div class="num" style="text-align:center">1<span style="color:#e0452b">0</span></div>',
       opts: [{ name: 'Chaim', say: 'Odd, because 1 is odd', pic: PIC.chaim }, { name: 'Avi', say: 'Even, look at the 0', pic: PIC.avi }], right: 1,
       why: 'Look at the ones, not the tens. 0 is even.', pay: 'Avi looked at the ones!' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.double(), 'learn', PV.go); } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count one row.', true]; PV.ask(sc, I.double(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.digit(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: pair the boys at three tables into learning partners */

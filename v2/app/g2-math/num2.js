@@ -58,13 +58,13 @@
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: write it', run: function (sc) {
     worked(sc, 'Write it as <em>adding</em>.', A(2, 5), ['2 rows of 5.', 'Write 5 for each row.', '5 + 5 = 10.'], 'One number for each row.');
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { var it = I.build(2); it.r = 2; it.c = 4; it.ansText = '2 rows of 4'; it.say = 'Make <em>2 rows of 4</em> with me.'; it.why = 'Go down 2 rows. Go across 4. Tap that circle.'; PV.ask(sc, it, 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) {
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Go down 2 rows. Then across 4.', false]; var it = I.build(2); it.r = 2; it.c = 4; it.ansText = '2 rows of 4'; it.say = 'Make <em>2 rows of 4</em> with me.'; it.why = 'Go down 2 rows. Go across 4. Tap that circle.'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Add one number for each row.', true];
     PV.ask(sc, { kind: 'who', say: 'How many in all? Who\'s right?', show: A(2, 5),
       opts: [{ name: 'Chaim', say: '5 + 5 = 10', pic: PIC.chaim }, { name: 'Avi', say: '2 + 5 = 7', pic: PIC.avi }], right: 0,
       why: 'Add the rows: 5 + 5. Not 2 + 5.', pay: 'Chaim added the rows!' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.match(), 'learn', PV.go); } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the rows. Write that many numbers.', true]; PV.ask(sc, I.match(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.total(2, 3), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: set up shtenders for three shiurim, then count them by adding rows */

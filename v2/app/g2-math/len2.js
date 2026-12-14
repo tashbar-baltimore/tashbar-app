@@ -58,13 +58,13 @@
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: how much longer', run: function (sc) {
     worked(sc, 'How much <em>longer</em>? Subtract.', two(15, 9), ['Red is 15 cm.', 'Blue is 9 cm.', '15 − 9 = 6. Red is 6 cm longer.'], 'Longer minus shorter.');
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { var it = I.tap(7, 7); it.say = 'Measure with me. Where does it end?'; PV.ask(sc, it, 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) {
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Start at 0. Find the end.', false]; var it = I.tap(7, 7); it.say = 'Measure with me. Where does it end?'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Where does it start?', true];
     PV.ask(sc, { kind: 'who', say: 'How long is it? Who\'s right?', show: PV.ruler(3, 8, { cm: true }),
       opts: [{ name: 'Chaim', say: '11 cm, it ends at 11', pic: PIC.chaim }, { name: 'Avi', say: '8 cm, from 3 to 11', pic: PIC.avi }], right: 1,
       why: 'It starts at 3. 11 − 3 = 8 cm.', pay: 'Avi saw it starts at 3!' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.longer(), 'learn', PV.go); } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find both numbers. Then subtract.', true]; PV.ask(sc, I.longer(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.est(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: cut three bookmarks for the Chumash party, then compare two */

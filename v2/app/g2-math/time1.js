@@ -58,12 +58,12 @@
       ['At 3:00 it points right at the 3.', 'At 3:40 it is past the 3, near the 4.', 'It is not 4 yet! Still the 3 hour: <b>3:55</b>.'], 'The hour is the number it just passed.');
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { var it = I.read([9, 25], true); it.say = 'Use the blue numbers to help.'; PV.ask(sc, it, 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) {
+  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Has the short hand reached 3 yet?', true];
     PV.ask(sc, { kind: 'who', say: 'What time is it? Who\'s right?', show: PV.clock(2, 50),
       opts: [{ name: 'Chaim', say: '3:50', pic: PIC.chaim }, { name: 'Avi', say: '2:50', pic: PIC.avi }], right: 1,
       why: 'The short hand is close to 3. It is not there yet. <b>2:50</b>.', pay: 'Avi read the hour right: 2:50.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { var it = I.set([6, 35]); it.say = 'Set Zeidy\'s clock to <em>6:35</em>.'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Long hand first. Count by 5s.', true]; var it = I.set([6, 35]); it.say = 'Set Zeidy\'s clock to <em>6:35</em>.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = I.read([11, 10], false); it.say = 'No helper numbers now. Count by 5s.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   var DAY = [[8, 5, 'Shacharis'], [1, 40, 'Mincha'], [3, 55, 'The bus']], di = 0;

@@ -71,12 +71,12 @@
     PV.ask(sc, { kind: 'story', say: 'Find the clue word first.', lines: ['Yossi has 63 pretzels.', 'He gives 21 away.', 'How many are <b>left</b>?'], op: '-', a: 63, b: 21, n: 42,
       whyOp: '"Left" and "gives away": take away. 63 − 21 = 42.', why: '3 − 1 = 2. 6 − 2 = 4 tens. <b>42</b>.', pay: '42 left!' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) {
+  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Gave away means take away.', true];
     PV.ask(sc, { kind: 'who', say: 'Chaim had 52 plates. He gave 20 away. Who\'s right?', show: '<div class="story"><div><p>Chaim had 52 plates.</p><p>He gave 20 away.</p><p>How many are <b>left</b>?</p></div></div>',
       opts: [{ name: 'Dovid', say: '72', pic: PIC.dovid }, { name: 'Avi', say: '32', pic: PIC.avi }], right: 1,
       why: 'Dovid added. But plates went away! 52 − 20 = <b>32</b>.', pay: 'Avi took away: 32.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { var it = story('join', true); it.say = 'Read it. Then tap add or take away.'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the action word.', true]; var it = story('join', true); it.say = 'Read it. Then tap add or take away.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = story('cmp', false); it.say = '"How many more"? Think!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: sort 6 story cards into the add pile and the take-away pile */

@@ -86,3 +86,9 @@ Plan: `docs/v2-g2-math/PLAN.md`. Art order: `docs/art-orders/G2-MATH-KIT.md`. Cl
 - PV.check never gives the same question twice in a row (it was a rare random repeat in len1's check).
 - Full run 2026-12-14: all 22 G2 lessons reach Done at 1366 and at 390 with misses; no fails.
 - Next (exact): a feet and yards lesson (len3) or a 3-digit word-problem lesson with a bar model (word3); then a full run of every G2 lesson; then a fresh review of len2.
+
+## 2026-12-14 (self-audit)
+- Self-audit against STANDARD.md and LESSON-STAGE.md: docs/v2-g2-math/SELF-AUDIT.md. The teaching meets the standard; appeal is about 3 (plain mid-lesson screens).
+- Changed for all 22 lessons: the guide's picture sits beside every instruction (PV.run `guide`, default Zaidy); teach lines appear one at a time in big type; Together hints shrink (`PV.nextHint = [text, behindButton]` before the ask; open on we1, a Hint button on we2-we3); counters are bigger.
+- Waits on: the picture service the HoS offered (host name, then a secure key form), or sending art order G2M-1..21. Then build mid-lesson screens from real pictures and turn keypad/word answers into acting on the scene.
+- Next (exact): once pictures are available, start with money1 (real coins) and pv1 (rugelach trays); meanwhile make wrong moves in big moments show their result.

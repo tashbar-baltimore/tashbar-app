@@ -118,8 +118,15 @@
     var app = $('#app'), idx = 0, total = L.screens.length;
     PV.log = { practiceMiss: 0, checkA: null, checkB: null, product: [] };
     PV.show = function (sc, html) {
-      app.innerHTML = STAGE.frame(sc.sec, sc.label, idx + 1, total) + '<main class="st-card">' + (idx === 0 && L.skill ? '<p class="skill">Today: ' + L.skill + '</p>' : '') + html + '<div class="st-fb" id="fb" aria-live="polite"></div><div class="st-nav" id="nav"></div></main>';
+      /* the guide who speaks: his picture beside every instruction (unless the screen already shows a guide) */
+      var gd = L.guide === undefined ? '/pics/core-f-cast-zaidy.webp' : L.guide;
+      if (gd && html.indexOf('class="guide"') < 0) html = html.replace('<div class="st-cmd">', '<div class="st-cmd"><img class="st-guide" src="' + gd + '" alt="">');
+      /* a hint from PV.ask: open, or behind a Hint button (hints shrink across Together) */
+      var hn = PV._hint; PV._hint = null;
+      var hh = hn ? (hn.open ? '<p class="hintline">💡 ' + hn.text + '</p>' : '<p class="hintwrap"><button class="trade hintb" id="hintb">💡 Hint</button><span class="hintline" id="hintt" hidden>💡 ' + hn.text + '</span></p>') : '';
+      app.innerHTML = STAGE.frame(sc.sec, sc.label, idx + 1, total) + '<main class="st-card">' + (idx === 0 && L.skill ? '<p class="skill">Today: ' + L.skill + '</p>' : '') + html + hh + '<div class="st-fb" id="fb" aria-live="polite"></div><div class="st-nav" id="nav"></div></main>';
       STAGE.wire(); window.scrollTo(0, 0);
+      var hb = $('#hintb'); if (hb) hb.onclick = function () { hb.hidden = true; $('#hintt').hidden = false; STAGE.speak(hn.text); };
       var h = $('.st-cmd h1'); if (h) setTimeout(function () { STAGE.speak(h.innerHTML); }, 200);
     };
     PV.next = function (label, cb) { var n = $('#nav'); n.innerHTML = '<button class="st-go" id="next">' + (label || 'Next') + '</button>'; $('#next').onclick = cb || go; };
@@ -231,6 +238,9 @@
   PV.FN = { 2: ['half', 'halves'], 3: ['third', 'thirds'], 4: ['fourth', 'fourths'] };
   PV.ask = function (sc, it, mode, done, extra) {
     var quiet = mode === 'check'; STAGE.item(); STAGE.quiet(quiet); window.__ai = it;
+    var nh = PV.nextHint; PV.nextHint = null;   /* a Together screen can set PV.nextHint = [text, behindButton] before it asks */
+    if (nh && !it.hint) { it.hint = nh[0]; it.hintBtn = nh[1]; }
+    PV._hint = (!quiet && it.hint && typeof it.hint === 'string') ? { text: it.hint, open: !it.hintBtn } : null;
     var head = (extra && extra.head) || '';
     var finish = function (ok, ans, el, why) {
       if (quiet) { done(ok, it, ans); return; }

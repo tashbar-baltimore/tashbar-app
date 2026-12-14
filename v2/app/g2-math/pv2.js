@@ -87,10 +87,10 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) {
     PV.ask(sc, { kind: 'stretch', n: 245, say: 'Let\'s stretch <em>245</em>. Look at the pieces.', show: '<div class="ask2"><div class="num" style="text-align:center">245</div><div class="picbox" style="min-height:0">' + PV.pieces(2, 4, 5, 7) + '</div></div>', pay: '200 + 40 + 5.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) {
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['The 5 is worth 50 in the tens place.', true];
     PV.ask(sc, { kind: 'digits', num: 352, right: 1, n: 5, say: 'Tap the digit worth <em>50</em>. Read the labels.', why: '50 is 5 tens. The 5 is in the tens place.', pay: 'The 5 is in the tens: 50.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) {
+  S.push({ id: 'we3', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['400 has no tens. Put a 0 there.', true];
     PV.ask(sc, { kind: 'who', say: 'Squeeze <em>400 + 6</em>. Who\'s right?', show: expr([400, 6]),
       opts: [{ name: 'Chaim', say: '46', pic: PIC.chaim }, { name: 'Avi', say: '406', pic: PIC.avi }], right: 1,
       why: '400 is 4 hundreds. 46 has no hundreds! No tens, so write 0: <b>406</b>.', pay: 'Avi kept the 0 in the tens: 406.' }, 'learn', PV.go);

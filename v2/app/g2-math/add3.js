@@ -61,12 +61,12 @@
       [[[], ''], [[0, 2], '7 + 3 = 10'], [[0, 2], '17 + 13 = 30'], [[0, 1, 2], '30 + 25 = 55']], 'Any order gives the same total.');
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { var it = I.three([18, 24, 12], 'Look at the ones. Which make a ten?'); PV.ask(sc, it, 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) {
+  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Find two that make a ten.', true];
     PV.ask(sc, { kind: 'who', say: '<em>35 + 21 + 15</em>. Who\'s right?', show: big('35 + 21 + 15'),
       opts: [{ name: 'Chaim', say: '61', pic: PIC.chaim }, { name: 'Avi', say: '71', pic: PIC.avi }], right: 1,
       why: '5 + 5 make a ten. 35 + 15 = 50. 50 + 21 = <b>71</b>. Chaim forgot the ten.', pay: 'Avi found the ten: 71.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.three(trio(false)), 'learn', PV.go); } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Look for two that make 10.', true]; PV.ask(sc, I.three(trio(false)), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = I.story(trio(false)); PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   var TABLES = [[[23, 31, 17], 'Table 1'], [[16, 22, 34], 'Table 2'], [[28, 19, 12], 'Table 3']], ti = 0;

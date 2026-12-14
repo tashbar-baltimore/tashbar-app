@@ -109,10 +109,10 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) {
     PV.ask(sc, { kind: 'build', n: 132, counts: true, hint: true, say: 'Let\'s pack <em>132</em>. The glow shows where.', pay: '1 box, 3 trays, 2 ones.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) {
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the boxes first.', true];
     PV.ask(sc, { kind: 'read', n: 416, v: [4, 1, 6], say: 'Count the boxes first. Then trays, then ones.', pay: '4 hundreds, 1 ten, 6 ones.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) {
+  S.push({ id: 'we3', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Count each kind. Then read the number.', true];
     PV.ask(sc, { kind: 'who', say: 'Zaidy packed this. <em>Who\'s right?</em>', show: '<div class="picbox" style="min-height:0">' + PV.pieces(5, 0, 7, 8) + '</div>',
       opts: [{ name: 'Dovid', say: '57', pic: PIC.dovid }, { name: 'Avi', say: '507', pic: PIC.avi }], right: 1,
       why: 'Count the boxes: 5 hundreds. 57 is too small. No trays? Write 0: <b>507</b>.', pay: 'Avi kept the 0 in the tens place: 507.' }, 'learn', PV.go);

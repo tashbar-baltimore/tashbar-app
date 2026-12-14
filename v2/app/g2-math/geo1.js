@@ -62,13 +62,13 @@
       '<p style="font-size:22px;text-align:center">Any shape with 4 sides is a <b>quadrilateral</b>.</p><p style="font-size:22px;text-align:center">Squares and rectangles are quadrilaterals too.</p>');
     PV.next();
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { var it = I.sides(4); it.say = 'Count with me. Tap each <em>side</em>.'; PV.ask(sc, it, 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) {
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Start at the top. Tap each side once.', false]; var it = I.sides(4); it.say = 'Count with me. Tap each <em>side</em>.'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Count the sides first.', true];
     PV.ask(sc, { kind: 'who', say: 'Is this a hexagon? Who\'s right?', show: '<div class="partshow">' + PV.poly(SHP.hex2) + '</div>',
       opts: [{ name: 'Chaim', say: 'No, it has a dent', pic: PIC.chaim }, { name: 'Avi', say: 'Yes, it has 6 sides', pic: PIC.avi }], right: 1,
       why: 'Count: 6 sides. Any 6-sided shape is a hexagon.', pay: 'Avi counted the sides!' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { var it = I.corners(5); it.say = 'Now tap each <em>corner</em>.'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['A corner is where two sides meet.', true]; var it = I.corners(5); it.say = 'Now tap each <em>corner</em>.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = I.dots(3); it.say = 'Tap 3 dots. Make a triangle!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: cut four paper shapes for the sukkah on the dot grid */

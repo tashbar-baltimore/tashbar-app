@@ -63,12 +63,12 @@
     PV.fb('ok', 'Store workers count up to make change.', false); PV.next();
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { var it = I.hop(48); it.say = 'It costs 48¢. Hop to 50 first.'; PV.ask(sc, it, 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) {
+  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Count up from 35 to 100.', true];
     PV.ask(sc, { kind: 'who', say: 'It costs 35¢. Paid $1. Who\'s right?', show: big('35¢ from $1'),
       opts: [{ name: 'Chaim', say: '60¢', pic: PIC.chaim }, { name: 'Avi', say: '65¢', pic: PIC.avi }], right: 1,
       why: 'Count up: 35 to 40 is 5. 40 to 100 is 60. <b>65¢</b>. Chaim forgot the 5 small steps.', pay: 'Avi counted up: 65¢.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { var it = I.give(80, 'a juice box'); it.say = 'Juice is 80¢. Give change from $1.'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count up from 80 to 100.', true]; var it = I.give(80, 'a juice box'); it.say = 'Juice is 80¢. Give change from $1.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.story(56, 'a ruler'), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   var BUY = [['Shmuli', 'a granola bar', 45], ['Naftali', 'a notebook', 72], ['Chaim', 'a sticker sheet', 39]], bi = 0, fund = 0;

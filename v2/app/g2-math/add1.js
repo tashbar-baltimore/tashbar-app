@@ -65,12 +65,12 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) {
     PV.ask(sc, { kind: 'build', n: 73, start: [0, 4, 6], bins: [0, 1, 1], counts: true, hint: true, say: 'This is 46. Add <em>27</em>. The glow helps.', why: why(46, 27), pay: '13 ones became a tray: 73.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) {
+  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['12 ones make 1 ten and 2 ones.', true];
     PV.ask(sc, { kind: 'who', say: '<em>47 + 35</em>. Who\'s right?', show: expr(47, 35),
       opts: [{ name: 'Dovid', say: '712', pic: PIC.dovid }, { name: 'Avi', say: '82', pic: PIC.avi }], right: 1,
       why: 'Dovid wrote 7 tens and 12 ones side by side. Trade 10 ones for a ten: <b>82</b>.', pay: 'Avi traded the 12 ones: 82.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) {
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Add the trays. Then add the ones.', true];
     var it = I.chart([29, 14], true); it.say = 'Count the trays, then the ones.'; PV.ask(sc, it, 'learn', PV.go);
   } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.chart([55, 36]), 'learn', PV.go); } });

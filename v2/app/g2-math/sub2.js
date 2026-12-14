@@ -74,12 +74,12 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) {
     PV.ask(sc, { kind: 'build', n: 381, start: [5, 3, 6], bins: [0, 0, 0], brk: true, counts: true, hint: true, say: 'This is 536. Take away <em>155</em>. The glow helps.', why: why(536, 155), pay: 'You broke a box: 381 left.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) {
+  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['0 tens? Break a box first.', true];
     PV.ask(sc, { kind: 'who', say: '<em>302 − 127</em>. Who\'s right?', show: expr(302, 127),
       opts: [{ name: 'Chaim', say: '225', pic: PIC.chaim }, { name: 'Avi', say: '175', pic: PIC.avi }], right: 1,
       why: 'Chaim flipped: 7 − 2 and 2 − 0. Break a box, then a tray: 12 − 7 = 5, 9 − 2 = 7, 2 − 1 = 1. <b>175</b>.', pay: 'Avi broke across the zero: 175.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { var it = I.chart([645, 281]); it.say = 'Look at the trays. Enough?'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Not enough trays? Break a box.', true]; var it = I.chart([645, 281]); it.say = 'Look at the trays. Enough?'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = I.check([645, 281]); PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   var OUT = [[503, 235, 'The yeshiva'], [265, 128, 'Bikur cholim'], [137, 64, 'The shul Kiddush']], gi = 0;

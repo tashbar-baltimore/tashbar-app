@@ -58,12 +58,12 @@
       ['This ribbon starts at 2 and ends at 7.', 'Count the spaces: 3, 4, 5, 6, 7. Or 7 − 2 = <b>5 inches</b>.'], 'End minus start.');
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { var it = I.zero(9); it.say = 'Start at 0. Tap where it ends.'; PV.ask(sc, it, 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) {
+  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Where does it start?', true];
     PV.ask(sc, { kind: 'who', say: 'How long is it? Who\'s right?', show: PV.ruler(1, 5, {}),
       opts: [{ name: 'Chaim', say: '6 inches', pic: PIC.chaim }, { name: 'Avi', say: '5 inches', pic: PIC.avi }], right: 1,
       why: 'It ends at 6, but starts at 1. 6 − 1 = <b>5 inches</b>.', pay: 'Avi counted from the start: 5.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { var it = I.off(); it.say = 'Where does it start? Where does it end?'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Subtract the start from the end.', true]; var it = I.off(); it.say = 'Where does it start? Where does it end?'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.cut(8), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   var BOX = [[7, 'The small box'], [10, 'The big box'], [4, 'The tiny box']], bi = 0;

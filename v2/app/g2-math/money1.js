@@ -67,12 +67,12 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) {
     PV.ask(sc, { kind: 'count', coins: ['d', 'd', 'd', 'n', 'p', 'p', 'p'], n: 38, say: 'Count on: 10, 20, 30 ...', why: '10, 20, 30, 35, 36, 37, 38. <b>38¢</b>.', pay: '38¢!' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) {
+  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['A dime is 10¢. A nickel is 5¢.', true];
     PV.ask(sc, { kind: 'who', say: '3 dimes or 4 nickels. Which is more?', show: '<div class="coins">' + ['d', 'd', 'd'].map(function (c) { return PV.coin(c, 'tabindex="-1"'); }).join('') + '<b style="font-size:30px;margin:0 14px">or</b>' + ['n', 'n', 'n', 'n'].map(function (c) { return PV.coin(c, 'tabindex="-1"'); }).join('') + '</div>',
       opts: [{ name: 'Chaim', say: '4 nickels', pic: PIC.chaim }, { name: 'Avi', say: '3 dimes', pic: PIC.avi }], right: 1,
       why: 'More coins is not more money! 3 dimes = 30¢. 4 nickels = 20¢.', pay: 'Avi counted the cents: 30¢.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { var it = I.count(['q', 'd', 'd', 'n', 'n', 'p'], true); it.say = 'Mixed up! Find the biggest first.'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Start with the quarter. Then dimes.', true]; var it = I.count(['q', 'd', 'd', 'n', 'n', 'p'], true); it.say = 'Mixed up! Find the biggest first.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = I.make(47); it.say = 'Make <em>47¢</em>. Try a quarter first.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   var ENV = [[45, 'Hatzolah'], [72, 'Tomchei Shabbos'], [90, 'Yeshiva']], ei = 0;

@@ -71,10 +71,10 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) {
     PV.ask(sc, { kind: 'sign', a: 341, b: 329, pics: true, n: '>', say: 'Let\'s compare. Count the trays.', pay: 'Same boxes. 4 trays beat 2: 341 > 329.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) {
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Same hundreds? Look at the tens.', true];
     PV.ask(sc, I.decide([728, 795]), 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) {
+  S.push({ id: 'we3', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Compare the hundreds. Then the tens.', true];
     PV.ask(sc, { kind: 'who', say: 'Which is bigger? <em>Who\'s right?</em>', show: '<div class="num" style="text-align:center">298 &nbsp;or&nbsp; 312</div>',
       opts: [{ name: 'Dovid', say: '298', pic: PIC.dovid }, { name: 'Chaim', say: '312', pic: PIC.chaim }], right: 1,
       why: 'Start with the hundreds: 3 beats 2. Big digits later do not matter. <b>312</b>.', pay: 'Chaim looked at the hundreds first.' }, 'learn', PV.go);
